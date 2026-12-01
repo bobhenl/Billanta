@@ -13,7 +13,35 @@ import type { AbstractIntlMessages } from 'next-intl';
  */
 
 /** Read only by server components; never sent to the browser. */
-const SERVER_ONLY = ['legal', 'featurePages', 'municipalityPages', 'comparePage', 'pricing', 'accountants', 'about', 'partnerSegments', 'learnPages', 'embeds', 'paymentReminders', 'coworkingPoster', 'securityPage'];
+const SERVER_ONLY = [
+  'legal',
+  'featurePages',
+  'municipalityPages',
+  'comparePage',
+  'pricing',
+  'accountants',
+  'about',
+  'partnerSegments',
+  'learnPages',
+  'embeds',
+  'paymentReminders',
+  'coworkingPoster',
+  'securityPage',
+  'switchPage',
+  'posters',
+  'adminPosters',
+  'schools',
+  'schoolLessons',
+  'businessDirectory',
+  'creators',
+  'events',
+  'glossaryPages',
+  'contact',
+  'blog',
+  'clientPortal',
+  'partners',
+  'og'
+];
 
 /** Used only by client components of the signed-in app; the dashboard layout adds them. */
 const DASHBOARD_ONLY = [
@@ -39,7 +67,16 @@ const DASHBOARD_ONLY = [
   'adminPromoCodes',
   'classroom',
   'adminClassroom',
-  'vault'
+  'vault',
+  'bankRules',
+  'accountantDirectory',
+  'paymentAudit',
+  'audit',
+  'adminBlog',
+  'adminNewsletter',
+  'adminAccountants',
+  'billing',
+  'taxReturn'
 ];
 
 function omit(messages: AbstractIntlMessages, namespaces: string[]): AbstractIntlMessages {

@@ -8,7 +8,7 @@
  * dropped instead; a dropped page is simply rendered again on the next visit.
  *
  * Wired up in next.config.mjs (`cacheHandler`, with the built-in memory
- * layer turned off). Size: ISR_CACHE_MB, default 64 – the container has 384 MB.
+ * layer turned off). Size: ISR_CACHE_MB, default 64 – the heap is 384 MB (docker-compose.prod.yml).
  */
 const MAX_BYTES = (Number(process.env.ISR_CACHE_MB) || 64) * 1024 * 1024;
 const TAGS_HEADER = 'x-next-cache-tags';
@@ -21,9 +21,12 @@ let total = 0;
 
 function bytes(x) {
   if (x == null) return 0;
-  if (typeof x === 'string' || Buffer.isBuffer(x)) return x.length;
+  if (Buffer.isBuffer(x)) return x.length;
+  // V8 keeps a string with any non-Latin-1 character (every Czech page) at
+  // two bytes per character, so .length alone undercounted the heap by half.
+  if (typeof x === 'string') return x.length * 2;
   try {
-    return JSON.stringify(x)?.length ?? 0;
+    return (JSON.stringify(x)?.length ?? 0) * 2;
   } catch {
     return 0;
   }

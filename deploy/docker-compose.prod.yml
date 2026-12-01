@@ -91,11 +91,14 @@ services:
       DATABASE_URL: postgres://faktur_app:${APP_DB_PASSWORD}@postgres:5432/${POSTGRES_DB}
       BACKEND_URL: http://backend:3000
       AUTH_TRUST_HOST: "true"
+      # A fixed heap below mem_limit: Node's own guess left ~256 MB, which the
+      # page cache plus a crawler burst of renders kept running out of.
+      NODE_OPTIONS: --max-old-space-size=384
     ports:
       - "127.0.0.1:3110:3000"
     depends_on:
       - backend
-    mem_limit: 384m
+    mem_limit: 576m
     logging: *logging
     networks: [internal]
 
