@@ -1014,7 +1014,8 @@
       "incoming": "Eingänge ({currency})",
       "outgoing": "Ausgänge ({currency})",
       "toReviewIn": "{n} ein {amount}",
-      "toReviewOut": "{n} aus {amount}"
+      "toReviewOut": "{n} aus {amount}",
+      "ignoredLeftOut": "ohne {n, plural, one {# ignorierte Zahlung} other {# ignorierte Zahlungen}}"
     },
     "detail": {
       "title": "Bankumsatz",

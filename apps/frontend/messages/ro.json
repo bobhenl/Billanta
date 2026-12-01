@@ -1014,7 +1014,8 @@
       "incoming": "Încasări ({currency})",
       "outgoing": "Plăți ieșite ({currency})",
       "toReviewIn": "{n} intrări {amount}",
-      "toReviewOut": "{n} ieșiri {amount}"
+      "toReviewOut": "{n} ieșiri {amount}",
+      "ignoredLeftOut": "fără {n, plural, one {# plată ignorată} few {# plăți ignorate} other {# de plăți ignorate}}"
     },
     "detail": {
       "title": "Tranzacție bancară",

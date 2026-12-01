@@ -1015,7 +1015,8 @@
       "incoming": "Příchozí ({currency})",
       "outgoing": "Odchozí ({currency})",
       "toReviewIn": "{n} příchozí {amount}",
-      "toReviewOut": "{n} odchozí {amount}"
+      "toReviewOut": "{n} odchozí {amount}",
+      "ignoredLeftOut": "bez {n, plural, one {# ignorované platby} few {# ignorovaných plateb} other {# ignorovaných plateb}}"
     },
     "detail": {
       "title": "Bankovní transakce",

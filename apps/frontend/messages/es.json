@@ -1014,7 +1014,8 @@
       "incoming": "Entradas ({currency})",
       "outgoing": "Salidas ({currency})",
       "toReviewIn": "{n} entrantes {amount}",
-      "toReviewOut": "{n} salientes {amount}"
+      "toReviewOut": "{n} salientes {amount}",
+      "ignoredLeftOut": "sin {n, plural, one {# pago ignorado} other {# pagos ignorados}}"
     },
     "detail": {
       "title": "Movimiento bancario",

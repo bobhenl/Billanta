@@ -1014,7 +1014,8 @@
       "incoming": "Вхідні ({currency})",
       "outgoing": "Вихідні ({currency})",
       "toReviewIn": "{n} вхідні {amount}",
-      "toReviewOut": "{n} вихідні {amount}"
+      "toReviewOut": "{n} вихідні {amount}",
+      "ignoredLeftOut": "без {n, plural, one {# ігнорованого платежу} few {# ігнорованих платежів} many {# ігнорованих платежів} other {# ігнорованих платежів}}"
     },
     "detail": {
       "title": "Банківська транзакція",

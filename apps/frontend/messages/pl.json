@@ -1014,7 +1014,8 @@
       "incoming": "Wpływy ({currency})",
       "outgoing": "Wypływy ({currency})",
       "toReviewIn": "{n} przych. {amount}",
-      "toReviewOut": "{n} wych. {amount}"
+      "toReviewOut": "{n} wych. {amount}",
+      "ignoredLeftOut": "bez {n, plural, one {# zignorowanej płatności} few {# zignorowanych płatności} many {# zignorowanych płatności} other {# zignorowanych płatności}}"
     },
     "detail": {
       "title": "Transakcja bankowa",

@@ -1014,7 +1014,8 @@
       "incoming": "Bejövő ({currency})",
       "outgoing": "Kimenő ({currency})",
       "toReviewIn": "{n} bejövő {amount}",
-      "toReviewOut": "{n} kimenő {amount}"
+      "toReviewOut": "{n} kimenő {amount}",
+      "ignoredLeftOut": "{n, plural, one {# figyelmen kívül hagyott fizetés nélkül} other {# figyelmen kívül hagyott fizetés nélkül}}"
     },
     "detail": {
       "title": "Banki tranzakció",

@@ -1014,7 +1014,8 @@
       "incoming": "Recebimentos ({currency})",
       "outgoing": "Pagamentos ({currency})",
       "toReviewIn": "{n} recebidos {amount}",
-      "toReviewOut": "{n} enviados {amount}"
+      "toReviewOut": "{n} enviados {amount}",
+      "ignoredLeftOut": "sem {n, plural, one {# pagamento ignorado} other {# pagamentos ignorados}}"
     },
     "detail": {
       "title": "Transação bancária",

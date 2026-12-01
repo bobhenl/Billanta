@@ -147,11 +147,16 @@ export default async function BankReconciliationPage(props: {
   ]
     .filter(Boolean)
     .join(' · ');
+  const ignored = scoped.filter((tx) => tx.status === 'ignored' && !paypalMovement(tx));
+  const ignoredNote = (sign: 1 | -1) => {
+    const n = ignored.filter((tx) => Math.sign(Number(tx.amount)) === sign).length;
+    return n ? t('kpi.ignoredLeftOut', { n }) : '';
+  };
   const cards = [
     { key: 'unmatched', label: t('kpi.toReview'), value: String(unmatched.length), href: href('unmatched'), tone: unmatched.length ? 'text-warning' : '', note: reviewNote },
     { key: 'matched', label: t('kpi.matched'), value: String(matchedCount), href: href('matched'), tone: 'text-success', note: '' },
-    { key: 'in', label: t('kpi.incoming', { currency: home }), value: formatMoney(incoming, home, locale), href: null, tone: 'text-primary', note: '' },
-    { key: 'out', label: t('kpi.outgoing', { currency: home }), value: formatMoney(outgoing, home, locale), href: null, tone: '', note: '' }
+    { key: 'in', label: t('kpi.incoming', { currency: home }), value: formatMoney(incoming, home, locale), href: null, tone: 'text-primary', note: ignoredNote(1) },
+    { key: 'out', label: t('kpi.outgoing', { currency: home }), value: formatMoney(outgoing, home, locale), href: null, tone: '', note: ignoredNote(-1) }
   ];
 
   const chip = (active: boolean) =>

@@ -1014,7 +1014,8 @@
       "incoming": "Inkomend ({currency})",
       "outgoing": "Uitgaand ({currency})",
       "toReviewIn": "{n} inkomend {amount}",
-      "toReviewOut": "{n} uitgaand {amount}"
+      "toReviewOut": "{n} uitgaand {amount}",
+      "ignoredLeftOut": "zonder {n, plural, one {# genegeerde betaling} other {# genegeerde betalingen}}"
     },
     "detail": {
       "title": "Banktransactie",

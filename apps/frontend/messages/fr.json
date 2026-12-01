@@ -1014,7 +1014,8 @@
       "incoming": "Entrées ({currency})",
       "outgoing": "Sorties ({currency})",
       "toReviewIn": "{n} entrants {amount}",
-      "toReviewOut": "{n} sortants {amount}"
+      "toReviewOut": "{n} sortants {amount}",
+      "ignoredLeftOut": "hors {n, plural, one {# paiement ignoré} other {# paiements ignorés}}"
     },
     "detail": {
       "title": "Opération bancaire",

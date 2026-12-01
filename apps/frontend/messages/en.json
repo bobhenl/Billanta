@@ -1015,7 +1015,8 @@
       "incoming": "Incoming ({currency})",
       "outgoing": "Outgoing ({currency})",
       "toReviewIn": "{n} in {amount}",
-      "toReviewOut": "{n} out {amount}"
+      "toReviewOut": "{n} out {amount}",
+      "ignoredLeftOut": "excluding {n, plural, one {# ignored payment} other {# ignored payments}}"
     },
     "detail": {
       "title": "Bank transaction",

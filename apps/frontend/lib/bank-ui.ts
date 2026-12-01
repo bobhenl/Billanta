@@ -58,9 +58,10 @@ export interface BankTransactionDetail extends BankTransaction {
 }
 
 /**
- * The "Příchozí / Odchozí" sums in the home currency. A foreign payment that
- * PayPal converted to the home currency counts with what was credited, so a
- * USD sale shows up in the CZK total; other foreign rows stay out.
+ * The "Příchozí / Odchozí" sums in the home currency, without ignored
+ * payments. A foreign payment that PayPal converted to the home currency
+ * counts with what was credited, so a USD sale shows up in the CZK total;
+ * other foreign rows stay out.
  */
 /**
  * The company moving its own money: a PayPal withdrawal, the bank credit it
@@ -86,6 +87,9 @@ export function homeCurrencyTotals(transactions: BankTransaction[], home: string
   for (const tx of transactions) {
     // Counted once already, as the PayPal payments the money came from.
     if (paypalMovement(tx)) continue;
+    // Ignored = not the business earning or spending: own transfers, tax and
+    // insurance payments, refunds.
+    if (tx.status === 'ignored') continue;
     const value =
       tx.currency === home ? Number(tx.amount) : tx.netCurrency === home && tx.netAmount ? Math.sign(Number(tx.amount)) * Number(tx.netAmount) : 0;
     if (value > 0) incoming += value;
