@@ -1,4 +1,4 @@
-import { INDEXED_LOCALES } from '@/i18n/locales';
+import { FULL_LOCALES, INDEXED_LOCALES } from '@/i18n/locales';
 import { routing } from '@/i18n/routing';
 import { brandsFor, comparedPages } from '@/lib/competitors';
 import { FEATURE_PAGES } from '@/lib/feature-pages';
@@ -27,7 +27,10 @@ type Faq = { q: string; a: string }[];
 type Messages = typeof en;
 
 const MESSAGES: Record<string, Messages> = { cs: cs as Messages, sk: sk as Messages, en };
-const LANGUAGE_NAMES: Record<string, string> = { cs: 'Czech', sk: 'Slovak', en: 'English' };
+const LANGUAGE_NAMES: Record<string, string> = {
+  cs: 'Czech', sk: 'Slovak', en: 'English', de: 'German', pl: 'Polish', uk: 'Ukrainian', hu: 'Hungarian',
+  ro: 'Romanian', fr: 'French', es: 'Spanish', it: 'Italian', nl: 'Dutch', pt: 'Portuguese'
+};
 
 const url = (locale: string, path: string) => `${SITE_URL}/${locale}${path === '/' ? '' : path}`;
 /** The page's first published locale, preferring the default one. */
@@ -247,7 +250,8 @@ export function buildLlmsFullTxt(): string {
     '',
     ...featureLines('en', true),
     '',
-    ...INDEXED_LOCALES.flatMap((loc) => [`## FAQ in ${LANGUAGE_NAMES[loc] ?? loc}`, ...faqs(loc)]),
+    // FAQs only in the languages with their own complete catalog; elsewhere the page shows English text.
+    ...FULL_LOCALES.filter((loc) => INDEXED_LOCALES.includes(loc)).flatMap((loc) => [`## FAQ in ${LANGUAGE_NAMES[loc] ?? loc}`, ...faqs(loc)]),
     ''
   ].join('\n');
 }
