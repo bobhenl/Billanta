@@ -672,7 +672,8 @@
       "quantity": "Qté",
       "unitPrice": "Prix unitaire",
       "vatRate": "TVA",
-      "lineTotal": "Total"
+      "lineTotal": "Total",
+      "discount": "Remise"
     },
     "subtotalLabel": "Sous-total",
     "vatTotalLabel": "Total TVA",
@@ -2371,7 +2372,8 @@
           "reverse_charge_dic_missing": "Documents en autoliquidation sans numéro de TVA du client, exclus de la section A.1 : {documents}.",
           "received_reverse_charge_code_missing": "Documents reçus en autoliquidation sans code de livraison : {documents}. Ajoutez le code sur la dépense et téléchargez à nouveau le fichier, sinon EPO le rejettera.",
           "received_reverse_charge_dic_missing": "Documents reçus en autoliquidation sans numéro de TVA du fournisseur, exclus de la section B.1 : {documents}.",
-          "received_reverse_charge_number_missing": "Documents reçus en autoliquidation sans numéro de document (affichés par date), exclus de la section B.1 : {documents}."
+          "received_reverse_charge_number_missing": "Documents reçus en autoliquidation sans numéro de document (affichés par date), exclus de la section B.1 : {documents}.",
+          "foreign_purchase_unmarked": "Dépenses de fournisseurs étrangers sans autoliquidation ou sans taux de TVA : {documents}. S’il s’agit d’un service (une publicité, par exemple), indiquez l’autoliquidation et le taux sur la dépense, puis téléchargez à nouveau le fichier."
         },
         "formBlocked": "L'administration fiscale a modifié ce formulaire et notre export ne respecte pas encore la nouvelle version. Le téléchargement est coupé le temps de corriger, nous vous préviendrons dès qu'il revient.",
         "confirm": {
@@ -2400,6 +2402,11 @@
           "documents": "Pièces",
           "invoices": "Factures",
           "expenses": "Dépenses"
+        },
+        "identified": {
+          "dp3Hint": "DPHDP3 pour le mois – taxe sur les services achetés à l’étranger (lignes 5 et 6, hors UE lignes 12 et 13) et services vers l’UE (ligne 21), sans déduction.",
+          "noControlStatement": "Une personne identifiée ne dépose pas d’état de contrôle, seulement la déclaration et, si besoin, l’état récapitulatif.",
+          "nothingToReport": "Aucun service acheté à l’étranger ni vendu dans l’UE ce mois-ci, donc aucune déclaration à déposer."
         }
       },
       "annual": {
@@ -5304,7 +5311,8 @@
       "rotateLink": "Nouveau lien client",
       "editAnyway": "Modifier quand même",
       "markPaidShort": "Payée",
-      "viewPdf": "Ouvrir le PDF"
+      "viewPdf": "Ouvrir le PDF",
+      "previewPdf": "Aperçu PDF (brouillon, sans numéro ni QR de paiement)"
     },
     "confirm": {
       "back": "Retour",
@@ -15419,5 +15427,9 @@
       "record_read_only": "Vous pouvez seulement consulter cet élément : vous ne pouvez modifier que les vôtres."
     },
     "filingNeedsFullView": "Une déclaration se calcule à partir des documents de toute l’entreprise, et certains vous sont cachés (vous ne voyez que les vôtres, ou ils sont verrouillés). Le propriétaire de l’entreprise ou un membre disposant d’un accès complet peut la préparer."
+  },
+  "amounts": {
+    "hide": "Masquer les montants",
+    "show": "Afficher les montants"
   }
 }

@@ -8550,7 +8550,27 @@
         "osvc": {
           "name": "Daň a poistenie OSVČ (Česko)",
           "title": "Kalkulačka dane a poistenia OSVČ (Česko)",
-          "description": "Orientačná daň z príjmov a odvody českej OSVČ. Platí len podľa českých pravidiel."
+          "description": "Orientačná daň z príjmov a odvody českej OSVČ. Platí len podľa českých pravidiel.",
+          "lead": "Zadajte príjmy a výdavky za rok. Kalkulačka vypočíta daň z príjmov, sociálne a zdravotné poistenie a mesačné preddavky, ktoré budete platiť budúci rok.",
+          "keywords": "daň z príjmov dpfo sociálne zdravotné poistenie prehľad čssz preddavky zálohy výdavkový paušál osvč česko",
+          "how": [
+            "Zisk sú príjmy mínus skutočné výdavky, alebo mínus paušálne výdavky (percento z príjmov so stropom).",
+            "Daň z príjmov je 15 % zo zisku zaokrúhleného nadol na stovky a 23 % z časti nad 36-násobkom priemernej mzdy. Potom sa odpočíta zľava na poplatníka.",
+            "Sociálne poistenie je 29,2 % z 55 % zisku, najmenej z minimálneho a najviac z maximálneho vymeriavacieho základu.",
+            "Zdravotné poistenie je 13,5 % z 50 % zisku, najmenej z polovice priemernej mzdy za každý mesiac.",
+            "Preddavky na budúci rok vychádzajú z tohtoročného základu, nikdy však nie sú nižšie ako minimálne preddavky budúceho roka."
+          ],
+          "rates": {
+            "30": "30 % – prenájom obchodného majetku (max. {cap} Kč)",
+            "40": "40 % – slobodné povolania, autorské príjmy (max. {cap} Kč)",
+            "60": "60 % – ostatné živnosti (max. {cap} Kč)",
+            "80": "80 % – remeselné živnosti, poľnohospodárstvo (max. {cap} Kč)"
+          },
+          "result": {
+            "tax": "Daň z príjmov po zľave",
+            "social": "Sociálne poistenie",
+            "health": "Zdravotné poistenie"
+          }
         },
         "flatTax": {
           "name": "Oplatí sa paušálna daň? (Česko)",
@@ -8691,7 +8711,9 @@
           },
           "notesTitle": "Kedy sa platí",
           "notesCz": [
-            "V Česku sa sociálne poistenie (ČSSZ) platí za každý mesiac najneskôr jeho posledný deň, zdravotné do 8. dňa nasledujúceho mesiaca a paušálna daň do 20. dňa daného mesiaca."
+            "V Česku sa sociálne poistenie (ČSSZ) platí za každý mesiac najneskôr v jeho posledný deň.",
+            "Zdravotné poistenie sa v Česku platí do 8. dňa nasledujúceho mesiaca.",
+            "Česká paušálna daň sa platí do 20. dňa daného mesiaca."
           ],
           "notesSk": [
             "Na Slovensku sa poistné platí do 8. dňa nasledujúceho mesiaca: sociálne Sociálnej poisťovni a zdravotné vašej zdravotnej poisťovni."
@@ -8758,8 +8780,10 @@
             "invalidIban": "IBAN nemá správny tvar alebo kontrolné číslice."
           },
           "how": [
-            "QR kód je vo formáte QR Platba (SPAYD), ktorý čítajú české bankové aplikácie.",
-            "Kód sa vytvára vo vašom prehliadači a nikam sa neodosiela."
+            "Kód používa formát QR Platba (SPAYD) od Českej bankovej asociácie, ktorý prečíta každá česká banková aplikácia.",
+            "Tuzemské číslo účtu sa prevedie na IBAN a obe časti sa skontrolujú, takže preklep odhalíte skôr, ako kód pošlete.",
+            "Kód sa vytvára vo vašom prehliadači. Číslo účtu ani suma sa nikam neodosielajú.",
+            "Eurá použite len pri eurovom účte. Slovenské banky namiesto QR Platby používajú formát PAY by square."
           ],
           "howTitle": "Ako to funguje"
         },
@@ -8836,7 +8860,9 @@
             "empty": "Zadajte číslo účtu alebo IBAN."
           },
           "how": [
-            "Český IBAN má 24 znakov: CZ, dve kontrolné číslice, kód banky, predčíslie a číslo účtu."
+            "Český IBAN má 24 znakov: CZ, dve kontrolné číslice, kód banky, 6-miestne predčíslie a 10-miestne číslo účtu.",
+            "Predčíslie aj číslo účtu majú vlastný kontrolný súčet (modulo 11) a IBAN pridáva ešte jeden (modulo 97).",
+            "Platné číslo znamená, že účet môže existovať. Či je otvorený a komu patrí, žiadna kontrola nepovie."
           ],
           "howTitle": "Ako to funguje"
         },
@@ -9233,12 +9259,83 @@
         "vatFiling": {
           "name": "Priznanie k DPH, kontrolné a súhrnné hlásenie (Česko)",
           "title": "Ako podať priznanie k DPH, kontrolné a súhrnné hlásenie v Česku",
-          "description": "Návod k českej DPH. Platí len podľa českých pravidiel."
+          "description": "Návod k českej DPH. Platí len podľa českých pravidiel.",
+          "lead": "Platiteľ DPH v Česku podáva finančnému úradu pravidelne až tri výkazy. Tu je prehľad, kto ich podáva, dokedy a ako na to.",
+          "keywords": "priznanie k dph kontrolné hlásenie súhrnné hlásenie dphdp3 dphkh1 dphshv epo moje daně lehota 25 česko",
+          "deadlinesTitle": "Najbližšie termíny",
+          "monthly": "Mesační platitelia: za {period}",
+          "quarterly": "Štvrťroční platitelia: za {quarter}. štvrťrok {year}",
+          "inDays": "{days, plural, =0 {dnes} one {o # deň} few {o # dni} other {o # dní}}",
+          "deadlinesNote": "Ak 25. pripadne na víkend alebo sviatok, lehota sa posúva na najbližší pracovný deň.",
+          "sections": [
+            {
+              "title": "Priznanie k DPH (DPHDP3)",
+              "body": "Podáva ho každý platiteľ DPH za každé zdaňovacie obdobie, aj keď nič nefakturoval. Zdaňovacím obdobím je mesiac, alebo štvrťrok, ak obrat za predchádzajúci rok neprekročil 15 miliónov Kč, nie ste nespoľahlivý platiteľ ani člen skupiny DPH a štvrťrok si zvolíte. Priznanie sa podáva a daň sa platí do 25. dňa po skončení obdobia."
+            },
+            {
+              "title": "Kontrolné hlásenie (DPHKH1)",
+              "body": "Podávajú ho platitelia, ktorí v období uskutočnili alebo prijali tuzemské plnenia. Právnické osoby (napríklad s. r. o.) ho podávajú vždy mesačne do 25. dňa nasledujúceho mesiaca, fyzické osoby v rovnakej lehote ako priznanie, teda pri štvrťročnom období aj štvrťročne. Doklady nad 10 000 Kč vrátane DPH sa uvádzajú jednotlivo (oddiely A.4 a B.2), menšie súhrnne. Kontrolné hlásenie sa dá podať len elektronicky a za oneskorené podanie hrozia pevné pokuty od 1 000 Kč."
+            },
+            {
+              "title": "Súhrnné hlásenie (DPHSHV)",
+              "body": "Podáva sa za každý mesiac, v ktorom ste dodali tovar alebo poskytli službu podnikateľovi v inom štáte EÚ v režime prenesenia daňovej povinnosti. Lehota je 25 dní po skončení mesiaca. Ak poskytujete len služby, môžete ho podávať aj štvrťročne. Podáva ho aj identifikovaná osoba, ktorá poskytla službu do EÚ."
+            },
+            {
+              "title": "Ako podať elektronicky",
+              "body": "Priznanie aj hlásenia sa podávajú elektronicky vo formáte XML. Najčastejšie súbor nahráte na portál Moje daně (aplikácia EPO), skontrolujete ho a odošlete cez dátovú schránku alebo s kvalifikovaným elektronickým podpisom. Daň zaplaťte na účet svojho finančného úradu a ako variabilný symbol uveďte svoje DIČ bez predpony CZ."
+            }
+          ],
+          "stepsTitle": "Postup krok za krokom",
+          "steps": [
+            "Skontrolujte, že máte za obdobie všetky vydané aj prijaté faktúry a že sedí DUZP (dátum uskutočnenia zdaniteľného plnenia).",
+            "Vytvorte súbory XML. V Billante ich nájdete v Nastavenia → Exporty → DPH.",
+            "Na portáli Moje daně otvorte EPO, zvoľte načítanie súboru a nahrajte XML.",
+            "Doplňte finančný úrad a údaje, ktoré export nevyplní, a spustite kontrolu.",
+            "Podanie odošlite cez dátovú schránku alebo s elektronickým podpisom a uložte si potvrdenie.",
+            "Daň zaplaťte do 25. dňa po skončení obdobia."
+          ],
+          "beforeTitle": "Skôr než podáte",
+          "before": [
+            "Faktúry v cudzej mene prepočítajte kurzom ČNB ku dňu, keď vznikla povinnosť priznať daň.",
+            "Pri prijatých faktúrach do kontrolného hlásenia potrebujete DIČ dodávateľa a číslo faktúry.",
+            "Opravné daňové doklady (dobropisy) patria do obdobia, v ktorom ste ich vystavili alebo dostali.",
+            "Služby zo zahraničia v režime prenesenia daňovej povinnosti priznáte na výstupe a ako platiteľ si ich zároveň môžete odpočítať na vstupe."
+          ],
+          "formsLine": "Opísané formuláre: DPHDP3 verzia {dp3}, DPHKH1 verzia {kh1}, DPHSHV verzia {shv}."
         },
         "identified": {
           "name": "Identifikovaná osoba k DPH (Česko)",
           "title": "Identifikovaná osoba k DPH v Česku",
-          "description": "Návod k českej DPH. Platí len podľa českých pravidiel."
+          "description": "Návod k českej DPH. Platí len podľa českých pravidiel.",
+          "lead": "Aj keď nie ste platiteľ DPH, môžete sa stať identifikovanou osobou. Zvyčajne stačí zaplatiť reklamu na Facebooku alebo Googli. Z takého nákupu potom musíte priznať a zaplatiť českú DPH.",
+          "keywords": "identifikovaná osoba dph reverse charge prenesenie daňovej povinnosti reklama facebook google služby zo zahraničia registrácia 15 dní česko",
+          "sections": [
+            {
+              "title": "Kto je identifikovaná osoba",
+              "body": "Podnikateľ alebo firma, ktorá nie je platiteľom DPH, ale kvôli obchodom so zahraničím sa musí k DPH registrovať. Identifikovanou osobou sa stanete hlavne vtedy, keď:"
+            },
+            {
+              "title": "Nákup reklamy a služieb zo zahraničia",
+              "body": "Google Ads, reklama na Facebooku a Instagrame, predplatné softvéru alebo iné služby od zahraničného dodávateľa: miesto plnenia je v Česku, pretože ste podnikateľ. Dodávateľ vám vystaví faktúru bez DPH a daň (zvyčajne 21 %) priznáte a zaplatíte vy. Tomu sa hovorí prenesenie daňovej povinnosti (reverse charge). Ako identifikovaná osoba si túto daň nemôžete odpočítať, takže je pre vás skutočným nákladom."
+            },
+            {
+              "title": "Čo a kedy podávať",
+              "body": "Priznanie k DPH podávate len za mesiace, v ktorých vám vznikla povinnosť priznať daň, do 25. dňa nasledujúceho mesiaca, a v rovnakej lehote daň zaplatíte. Ak ste poskytli službu podnikateľovi v inom štáte EÚ, podáte za ten mesiac aj súhrnné hlásenie. Kontrolné hlásenie identifikovaná osoba nepodáva. Všetko sa podáva elektronicky."
+            },
+            {
+              "title": "Kedy sa stanete platiteľom",
+              "body": "Identifikovaná osoba stále nie je platiteľom DPH. Platiteľom sa stanete, keď obrat za kalendárny rok prekročí 2 000 000 Kč, a to od 1. januára nasledujúceho roka. Ak počas roka prekročí 2 536 500 Kč, stávate sa platiteľom hneď nasledujúci deň."
+            }
+          ],
+          "who": [
+            "prijmete službu od zahraničného dodávateľa (napríklad reklamu od Googlu alebo Mety),",
+            "poskytnete službu podnikateľovi v inom štáte EÚ,",
+            "nakúpite tovar z iného štátu EÚ za viac ako 326 000 Kč za kalendárny rok."
+          ],
+          "registrationTitle": "Registrácia",
+          "registration": "Prihlášku na registráciu podajte finančnému úradu do 15 dní odo dňa, keď ste sa stali identifikovanou osobou. Dostanete DIČ, ktoré potom uvádzate zahraničným dodávateľom, aby vám fakturovali bez DPH.",
+          "exampleTitle": "Príklad",
+          "example": "V marci zaplatíte za reklamu na Facebooku 10 000 Kč. Meta vám vystaví faktúru bez DPH. Do 25. apríla podáte priznanie k DPH za marec, v ktorom uvediete daň 2 100 Kč, a rovnakú sumu zaplatíte finančnému úradu. V mesiacoch bez takého nákupu nepodávate nič."
         },
         "skEinvoicing": {
           "name": "Elektronická fakturácia na Slovensku 2027",
@@ -13911,7 +14008,8 @@
         ],
         "pitfalls": [
           "Medzi odoslaním výzvy a podaním žaloby musí uplynúť najmenej 7 dní.",
-          "Pošlite ju doporučene alebo do dátovej schránky a odložte si doklad o odoslaní."
+          "Pošlite ju doporučene alebo do dátovej schránky a odložte si doklad o odoslaní.",
+          "Výzva poslaná len e-mailom sa preukazuje ťažšie."
         ]
       }
     }

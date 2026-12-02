@@ -672,7 +672,8 @@
       "quantity": "Aantal",
       "unitPrice": "Prijs per eenheid",
       "vatRate": "Btw",
-      "lineTotal": "Totaal"
+      "lineTotal": "Totaal",
+      "discount": "Korting"
     },
     "subtotalLabel": "Subtotaal",
     "vatTotalLabel": "Totaal btw",
@@ -2371,7 +2372,8 @@
           "reverse_charge_dic_missing": "Documenten met verlegde btw zonder btw-nummer van de afnemer, weggelaten uit sectie A.1: {documents}.",
           "received_reverse_charge_code_missing": "Ontvangen documenten met verlegde btw zonder leveringscode: {documents}. Vul de code in bij de uitgave en download het bestand opnieuw, anders weigert EPO het.",
           "received_reverse_charge_dic_missing": "Ontvangen documenten met verlegde btw zonder btw-nummer van de leverancier, weggelaten uit sectie B.1: {documents}.",
-          "received_reverse_charge_number_missing": "Ontvangen documenten met verlegde btw zonder documentnummer (getoond op datum), weggelaten uit sectie B.1: {documents}."
+          "received_reverse_charge_number_missing": "Ontvangen documenten met verlegde btw zonder documentnummer (getoond op datum), weggelaten uit sectie B.1: {documents}.",
+          "foreign_purchase_unmarked": "Uitgaven bij buitenlandse leveranciers zonder verlegde btw of zonder btw-tarief: {documents}. Gaat het om een dienst (bijvoorbeeld een advertentie), zet dan verlegde btw en het tarief bij de uitgave en download het bestand opnieuw."
         },
         "formBlocked": "De belastingdienst heeft dit formulier gewijzigd en onze export voldoet nog niet aan de nieuwe versie. Downloaden staat uit tot we het hebben opgelost. We laten het weten zodra het weer kan.",
         "confirm": {
@@ -2400,6 +2402,11 @@
           "documents": "Documenten",
           "invoices": "Facturen",
           "expenses": "Uitgaven"
+        },
+        "identified": {
+          "dp3Hint": "DPHDP3 voor de maand – btw over diensten gekocht in het buitenland (regels 5 en 6, buiten de EU regels 12 en 13) en diensten naar de EU (regel 21), zonder aftrek.",
+          "noControlStatement": "Een geïdentificeerde persoon dient geen controleoverzicht in, alleen de aangifte en zo nodig de opgaaf intracommunautaire prestaties.",
+          "nothingToReport": "Deze maand geen diensten in het buitenland gekocht of aan de EU verkocht, dus er hoeft geen aangifte te worden gedaan."
         }
       },
       "annual": {
@@ -5304,7 +5311,8 @@
       "rotateLink": "Nieuwe klantlink",
       "editAnyway": "Toch bewerken",
       "markPaidShort": "Betaald",
-      "viewPdf": "PDF openen"
+      "viewPdf": "PDF openen",
+      "previewPdf": "PDF-voorbeeld (concept, zonder nummer en betaal-QR)"
     },
     "confirm": {
       "back": "Terug",
@@ -15419,5 +15427,9 @@
       "record_read_only": "U kunt dit item alleen bekijken: u mag alleen uw eigen items bewerken."
     },
     "filingNeedsFullView": "Een aangifte wordt berekend uit de documenten van het hele bedrijf, en sommige ziet u niet (u ziet alleen uw eigen, of ze zijn vergrendeld). De eigenaar van het bedrijf of een lid met volledige toegang kan hem opstellen."
+  },
+  "amounts": {
+    "hide": "Bedragen verbergen",
+    "show": "Bedragen tonen"
   }
 }

@@ -22,6 +22,8 @@ env:
   # Repository variables override the defaults without editing this file.
   NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://billanta.com' }}
   NEXT_PUBLIC_CONTACT_EMAIL: ${{ vars.NEXT_PUBLIC_CONTACT_EMAIL || 'hello@billanta.com' }}
+  # Which of the newer UI languages are routed (i18n/locales.ts): 'all', a list like 'de,pl', or 'none'.
+  NEXT_PUBLIC_EXTRA_LOCALES: ${{ vars.NEXT_PUBLIC_EXTRA_LOCALES || 'all' }}
 
 jobs:
   build:
@@ -58,6 +60,7 @@ jobs:
           build-args: |
             NEXT_PUBLIC_SITE_URL=${{ env.NEXT_PUBLIC_SITE_URL }}
             NEXT_PUBLIC_CONTACT_EMAIL=${{ env.NEXT_PUBLIC_CONTACT_EMAIL }}
+            NEXT_PUBLIC_EXTRA_LOCALES=${{ env.NEXT_PUBLIC_EXTRA_LOCALES }}
           labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
           tags: |
             ${{ env.REGISTRY }}/billanta-${{ matrix.name }}:${{ github.sha }}

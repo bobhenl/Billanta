@@ -16,16 +16,16 @@ export const LOCALE_INFO = {
   cs: { name: 'Čeština', intl: 'cs-CZ', indexed: true },
   sk: { name: 'Slovenčina', intl: 'sk-SK', indexed: true },
   en: { name: 'English', intl: 'en-GB', indexed: true },
-  de: { name: 'Deutsch', intl: 'de-DE', indexed: false },
-  pl: { name: 'Polski', intl: 'pl-PL', indexed: false },
-  uk: { name: 'Українська', intl: 'uk-UA', indexed: false },
-  hu: { name: 'Magyar', intl: 'hu-HU', indexed: false },
-  ro: { name: 'Română', intl: 'ro-RO', indexed: false },
-  fr: { name: 'Français', intl: 'fr-FR', indexed: false },
-  es: { name: 'Español', intl: 'es-ES', indexed: false },
-  it: { name: 'Italiano', intl: 'it-IT', indexed: false },
-  nl: { name: 'Nederlands', intl: 'nl-NL', indexed: false },
-  pt: { name: 'Português', intl: 'pt-PT', indexed: false }
+  de: { name: 'Deutsch', intl: 'de-DE', indexed: true },
+  pl: { name: 'Polski', intl: 'pl-PL', indexed: true },
+  uk: { name: 'Українська', intl: 'uk-UA', indexed: true },
+  hu: { name: 'Magyar', intl: 'hu-HU', indexed: true },
+  ro: { name: 'Română', intl: 'ro-RO', indexed: true },
+  fr: { name: 'Français', intl: 'fr-FR', indexed: true },
+  es: { name: 'Español', intl: 'es-ES', indexed: true },
+  it: { name: 'Italiano', intl: 'it-IT', indexed: true },
+  nl: { name: 'Nederlands', intl: 'nl-NL', indexed: true },
+  pt: { name: 'Português', intl: 'pt-PT', indexed: true }
 } as const satisfies Record<string, { name: string; intl: string; indexed: boolean }>;
 
 export type AppLocale = keyof typeof LOCALE_INFO;

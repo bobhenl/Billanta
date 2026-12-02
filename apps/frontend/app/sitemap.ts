@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { INDEXED_LOCALES, isIndexedLocale } from '@/i18n/locales';
+import { FULL_LOCALES, INDEXED_LOCALES, isIndexedLocale } from '@/i18n/locales';
 import { routing } from '@/i18n/routing';
 import { comparedPages } from '@/lib/competitors';
 import { FEATURE_PAGES } from '@/lib/feature-pages';
@@ -13,7 +13,7 @@ import { SWITCH_BRANDS } from '@/lib/switch';
 import { fetchAccountants } from '@/lib/accountant-directory';
 import { fetchDirectory, isThin, MIN_INDEXED_LISTINGS, townsOf } from '@/lib/business-directory';
 import { DIRECTORY_TRADES } from '@/lib/business-presets';
-import { SCHOOL_LESSONS } from '@/lib/school-lessons';
+import { SCHOOL_LESSONS, lessonTextLocales } from '@/lib/school-lessons';
 
 /**
  * Sitemap for the whole public site, sharded via Next's `generateSitemaps()`.
@@ -100,7 +100,7 @@ const STATIC_ENTRIES: UrlEntry[] = [
   { path: '/guides', changeFrequency: 'monthly', priority: 0.6, locales: GUIDES_HUB_LOCALES },
   ...GUIDES.map((g): UrlEntry => ({ path: '/guides/' + g.slug, changeFrequency: 'monthly', priority: 0.7, locales: g.locales })),
   // Glossary: one-country terms only in their own language (lib/glossary.ts).
-  { path: '/glossary', changeFrequency: 'monthly', priority: 0.6 },
+  { path: '/glossary', changeFrequency: 'monthly', priority: 0.6, locales: FULL_LOCALES },
   ...GLOSSARY.map((term): UrlEntry => ({ path: '/glossary/' + term.slug, changeFrequency: 'monthly', priority: 0.6, locales: glossaryLocales(term) })),
   // Invoice templates: cs/en follow Czech law, sk Slovak law.
   { path: '/invoice-templates', changeFrequency: 'monthly', priority: 0.8 },
@@ -109,8 +109,8 @@ const STATIC_ENTRIES: UrlEntry[] = [
   { path: '/payment-reminder-templates', changeFrequency: 'monthly', priority: 0.7 },
   ...REMINDERS.map((x): UrlEntry => ({ path: '/payment-reminder-templates/' + x.slug, changeFrequency: 'monthly', priority: 0.7, locales: x.locales })),
   // School lessons; the Czech-only ones (flat tax) are noindex in sk.
-  { path: '/for-schools/lessons', changeFrequency: 'monthly', priority: 0.6 },
-  ...SCHOOL_LESSONS.map((l): UrlEntry => ({ path: '/for-schools/lessons/' + l.slug, changeFrequency: 'yearly', priority: 0.5, locales: l.locales }))
+  { path: '/for-schools/lessons', changeFrequency: 'monthly', priority: 0.6, locales: FULL_LOCALES },
+  ...SCHOOL_LESSONS.map((l): UrlEntry => ({ path: '/for-schools/lessons/' + l.slug, changeFrequency: 'yearly', priority: 0.5, locales: lessonTextLocales(l) }))
 ];
 
 /** The static public pages with their locales, for llms.txt to list whatever it doesn't describe itself. */

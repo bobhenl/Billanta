@@ -672,7 +672,8 @@
       "quantity": "Cant.",
       "unitPrice": "Preț unitar",
       "vatRate": "TVA",
-      "lineTotal": "Total"
+      "lineTotal": "Total",
+      "discount": "Reducere"
     },
     "subtotalLabel": "Subtotal",
     "vatTotalLabel": "Total TVA",
@@ -2371,7 +2372,13 @@
           "reverse_charge_dic_missing": "Documente cu taxare inversă fără codul de TVA al clientului, omise din secțiunea A.1: {documents}.",
           "received_reverse_charge_code_missing": "Documente primite cu taxare inversă fără cod de livrare: {documents}. Adăugați codul pe cheltuială și descărcați din nou fișierul, altfel EPO îl respinge.",
           "received_reverse_charge_dic_missing": "Documente primite cu taxare inversă fără codul de TVA al furnizorului, omise din secțiunea B.1: {documents}.",
-          "received_reverse_charge_number_missing": "Documente primite cu taxare inversă fără număr de document (afișate după dată), omise din secțiunea B.1: {documents}."
+          "received_reverse_charge_number_missing": "Documente primite cu taxare inversă fără număr de document (afișate după dată), omise din secțiunea B.1: {documents}.",
+          "foreign_purchase_unmarked": "Cheltuieli de la furnizori străini fără taxare inversă sau fără cotă de TVA: {documents}. Dacă este un serviciu (de exemplu, publicitate), marcați la cheltuială taxarea inversă și cota, apoi descărcați din nou fișierul."
+        },
+        "identified": {
+          "dp3Hint": "DPHDP3 pentru lună – taxa pentru serviciile cumpărate din străinătate (rândurile 5 și 6, din afara UE rândurile 12 și 13) și serviciile prestate în UE (rândul 21), fără deducere.",
+          "noControlStatement": "Persoana identificată nu depune declarația de control, doar decontul și, dacă este cazul, declarația recapitulativă.",
+          "nothingToReport": "În această lună nu ați cumpărat servicii din străinătate și nici nu ați vândut servicii în UE, deci nu trebuie depus decont."
         },
         "formBlocked": "Administrația fiscală a modificat acest formular, iar exportul nostru nu respectă încă noua versiune. Am oprit descărcarea până îl reparăm și vă anunțăm când revine.",
         "confirm": {
@@ -5304,7 +5311,8 @@
       "rotateLink": "Link nou pentru client",
       "editAnyway": "Editați oricum",
       "markPaidShort": "Plătită",
-      "viewPdf": "Deschide PDF"
+      "viewPdf": "Deschide PDF",
+      "previewPdf": "Previzualizare PDF (ciornă, fără număr și cod QR de plată)"
     },
     "confirm": {
       "back": "Înapoi",
@@ -5602,7 +5610,6 @@
       "transactionId": "ID tranzacție",
       "open": "Deschide în bancă"
     },
-    "partnerDefaultShares": "cote implicite",
     "lockedRow": "Detalii ascunse",
     "lock": {
       "title": "Detaliile sunt ascunse",
@@ -5626,7 +5633,8 @@
         "generic": "Nu a funcționat. Încercați din nou."
       },
       "privacyLink": "Restricționează accesul"
-    }
+    },
+    "partnerDefaultShares": "cote implicite"
   },
   "invite": {
     "title": "Invitație în echipă",
@@ -14592,6 +14600,10 @@
       "hint": "Majusculele nu contează, diacriticele da. Un cuvânt poate apărea oriunde în numele partenerului, numărul de cont sau mesaj. Se aplică de la următoarea sincronizare, niciodată plăților deja salvate. Cu mai multe astfel de reguli, o mișcare se păstrează dacă se potrivește cu oricare.",
       "summary": "{account}: doar mișcări care conțin {words}"
     }
+  },
+  "amounts": {
+    "hide": "Ascundeți sumele",
+    "show": "Afișați sumele"
   },
   "updateNotice": {
     "text": "Există o versiune nouă Billanta. Reîncărcați pagina ca totul să funcționeze.",

@@ -1,5 +1,4 @@
-import { contentLocale } from '@/i18n/locales';
-import { routing } from '@/i18n/routing';
+import { FULL_LOCALES, contentLocale } from '@/i18n/locales';
 
 /**
  * Public glossary (/glossary and /glossary/[slug]): one short page per term.
@@ -7,7 +6,7 @@ import { routing } from '@/i18n/routing';
  * Slugs are English and the same in every language. A term belongs to a
  * market:
  * - `both`: the idea exists in both countries. The cs page explains Czech
- *   law, the sk page Slovak law, the en page both. Indexed in all languages.
+ *   law, the sk page Slovak law, the en page both. Indexed in cs, sk and en; other languages show the en text, noindex.
  * - `cz` / `sk`: a term of one country only (DUZP, kontrolný výkaz …). The
  *   page is written in that country's language and in English; it is indexed
  *   only in that country's language, like the town pages. The other national
@@ -368,7 +367,8 @@ export function getGlossaryTerm(slug: string): GlossaryTerm | undefined {
 export function glossaryLocales(term: Pick<GlossaryTerm, 'market'>): readonly string[] {
   if (term.market === 'cz') return ['cs'];
   if (term.market === 'sk') return ['sk'];
-  return routing.locales;
+  // The texts exist in cs/sk/en only; another language shows the English one, which is not indexed there.
+  return FULL_LOCALES;
 }
 
 /** Languages the term has a full text in (en always; the term's own country language). */

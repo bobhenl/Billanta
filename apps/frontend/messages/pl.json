@@ -672,7 +672,8 @@
       "quantity": "Ilość",
       "unitPrice": "Cena jedn.",
       "vatRate": "VAT",
-      "lineTotal": "Razem"
+      "lineTotal": "Razem",
+      "discount": "Rabat"
     },
     "subtotalLabel": "Suma częściowa",
     "vatTotalLabel": "VAT razem",
@@ -2371,7 +2372,13 @@
           "reverse_charge_dic_missing": "Dokumenty z odwrotnym obciążeniem bez NIP klienta, pominięte w sekcji A.1: {documents}.",
           "received_reverse_charge_code_missing": "Otrzymane dokumenty z odwrotnym obciążeniem bez kodu dostawy: {documents}. Uzupełnij kod przy wydatku i pobierz plik ponownie, inaczej EPO go odrzuci.",
           "received_reverse_charge_dic_missing": "Otrzymane dokumenty z odwrotnym obciążeniem bez NIP dostawcy, pominięte w sekcji B.1: {documents}.",
-          "received_reverse_charge_number_missing": "Otrzymane dokumenty z odwrotnym obciążeniem bez numeru dokumentu (pokazane według daty), pominięte w sekcji B.1: {documents}."
+          "received_reverse_charge_number_missing": "Otrzymane dokumenty z odwrotnym obciążeniem bez numeru dokumentu (pokazane według daty), pominięte w sekcji B.1: {documents}.",
+          "foreign_purchase_unmarked": "Wydatki od zagranicznych dostawców bez odwrotnego obciążenia lub bez stawki VAT: {documents}. Jeśli to usługa (np. reklama), zaznacz przy wydatku odwrotne obciążenie i stawkę, a potem pobierz plik ponownie."
+        },
+        "identified": {
+          "dp3Hint": "DPHDP3 za miesiąc – podatek od usług kupionych za granicą (wiersze 5 i 6, spoza UE wiersze 12 i 13) i usługi do UE (wiersz 21), bez odliczenia.",
+          "noControlStatement": "Osoba zidentyfikowana nie składa informacji kontrolnej, tylko deklarację i w razie potrzeby informację podsumowującą.",
+          "nothingToReport": "W tym miesiącu nie kupiono usługi za granicą ani nie sprzedano usługi do UE, więc deklaracji nie trzeba składać."
         },
         "formBlocked": "Administracja podatkowa zmieniła ten formularz, a nasz eksport nie spełnia jeszcze nowej wersji. Pobieranie wyłączyliśmy do czasu poprawki. Damy znać, gdy znów będzie dostępne.",
         "confirm": {
@@ -14593,6 +14600,10 @@
       "hint": "Wielkość liter nie ma znaczenia, znaki diakrytyczne tak. Słowo może być w dowolnym miejscu nazwy kontrahenta, numeru konta lub tytułu. Działa od następnej synchronizacji, nigdy dla już zapisanych płatności. Przy kilku takich regułach operacja zostaje, jeśli pasuje do którejkolwiek.",
       "summary": "{account}: tylko operacje zawierające {words}"
     }
+  },
+  "amounts": {
+    "hide": "Ukryj kwoty",
+    "show": "Pokaż kwoty"
   },
   "updateNotice": {
     "text": "Jest nowa wersja Billanty. Odśwież stronę, żeby wszystko działało.",

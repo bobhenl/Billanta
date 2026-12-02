@@ -672,7 +672,8 @@
       "quantity": "Qtd.",
       "unitPrice": "Preço unitário",
       "vatRate": "IVA",
-      "lineTotal": "Total"
+      "lineTotal": "Total",
+      "discount": "Desconto"
     },
     "subtotalLabel": "Subtotal",
     "vatTotalLabel": "Total de IVA",
@@ -2371,7 +2372,8 @@
           "reverse_charge_dic_missing": "Documentos com autoliquidação sem o número de IVA do cliente, excluídos da secção A.1: {documents}.",
           "received_reverse_charge_code_missing": "Documentos recebidos com autoliquidação sem código de operação: {documents}. Adicione o código na despesa e descarregue o ficheiro novamente; caso contrário, o EPO rejeita-o.",
           "received_reverse_charge_dic_missing": "Documentos recebidos com autoliquidação sem o número de IVA do fornecedor, excluídos da secção B.1: {documents}.",
-          "received_reverse_charge_number_missing": "Documentos recebidos com autoliquidação sem número de documento (indicados pela data), excluídos da secção B.1: {documents}."
+          "received_reverse_charge_number_missing": "Documentos recebidos com autoliquidação sem número de documento (indicados pela data), excluídos da secção B.1: {documents}.",
+          "foreign_purchase_unmarked": "Despesas de fornecedores estrangeiros sem autoliquidação ou sem taxa de IVA: {documents}. Se for um serviço (um anúncio, por exemplo), assinale a autoliquidação e a taxa na despesa e descarregue o ficheiro novamente."
         },
         "formBlocked": "A administração fiscal alterou este formulário e a nossa exportação ainda não cumpre a nova versão. Desligámos a transferência até corrigirmos e avisamos quando voltar.",
         "confirm": {
@@ -2400,6 +2402,11 @@
           "documents": "Documentos",
           "invoices": "Faturas",
           "expenses": "Despesas"
+        },
+        "identified": {
+          "dp3Hint": "DPHDP3 do mês – imposto sobre serviços comprados no estrangeiro (linhas 5 e 6, fora da UE linhas 12 e 13) e serviços para a UE (linha 21), sem dedução.",
+          "noControlStatement": "Uma pessoa identificada não entrega a declaração de controlo, apenas a declaração de IVA e, se necessário, a declaração recapitulativa.",
+          "nothingToReport": "Este mês não comprou serviços no estrangeiro nem vendeu serviços para a UE, por isso não há declaração a entregar."
         }
       },
       "annual": {
@@ -5304,7 +5311,8 @@
       "rotateLink": "Nova ligação para o cliente",
       "editAnyway": "Editar mesmo assim",
       "markPaidShort": "Paga",
-      "viewPdf": "Abrir PDF"
+      "viewPdf": "Abrir PDF",
+      "previewPdf": "Pré-visualização do PDF (rascunho, sem número nem QR de pagamento)"
     },
     "confirm": {
       "back": "Voltar",
@@ -15419,5 +15427,9 @@
       "record_read_only": "Só pode ver este registo: só pode editar os seus."
     },
     "filingNeedsFullView": "Uma declaração é calculada com os documentos de toda a empresa e alguns não os vê (só vê os seus ou estão bloqueados). Pode prepará-la o proprietário da empresa ou um membro com acesso total."
+  },
+  "amounts": {
+    "hide": "Ocultar montantes",
+    "show": "Mostrar montantes"
   }
 }

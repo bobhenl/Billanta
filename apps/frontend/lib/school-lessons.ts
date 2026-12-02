@@ -17,7 +17,7 @@ import {
   BellRing,
   type LucideIcon
 } from 'lucide-react';
-import { contentLocale } from '@/i18n/locales';
+import { FULL_LOCALES, contentLocale } from '@/i18n/locales';
 import type { DemoKind } from '@/lib/demo';
 import { scenarioKind, type DemoScenarioKey } from '@/lib/demo-scenarios';
 
@@ -86,6 +86,9 @@ export const SCHOOL_LESSONS: SchoolLesson[] = [
 ];
 
 export const getLesson = (slug: string) => SCHOOL_LESSONS.find((l) => l.slug === slug);
+
+/** Languages a lesson has its own text in, for hreflang and indexing; elsewhere it is shown in English. */
+export const lessonTextLocales = (lesson: SchoolLesson): readonly string[] => lesson.locales ?? FULL_LOCALES;
 
 export const lessonPublishedIn = (lesson: SchoolLesson, locale: string) => !lesson.locales || lesson.locales.includes(locale);
 

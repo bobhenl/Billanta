@@ -672,7 +672,8 @@
       "quantity": "Menge",
       "unitPrice": "Einzelpreis",
       "vatRate": "USt.",
-      "lineTotal": "Gesamt"
+      "lineTotal": "Gesamt",
+      "discount": "Rabatt"
     },
     "subtotalLabel": "Zwischensumme",
     "vatTotalLabel": "USt. gesamt",
@@ -2371,7 +2372,13 @@
           "reverse_charge_dic_missing": "Reverse-Charge-Belege ohne USt-IdNr. des Kunden, nicht in Abschnitt A.1 enthalten: {documents}.",
           "received_reverse_charge_code_missing": "Eingegangene Reverse-Charge-Belege ohne Leistungscode: {documents}. Ergänzen Sie den Code bei der Ausgabe und laden Sie die Datei erneut herunter, sonst lehnt EPO sie ab.",
           "received_reverse_charge_dic_missing": "Eingegangene Reverse-Charge-Belege ohne USt-IdNr. des Lieferanten, nicht in Abschnitt B.1 enthalten: {documents}.",
-          "received_reverse_charge_number_missing": "Eingegangene Reverse-Charge-Belege ohne Belegnummer (nach Datum angezeigt), nicht in Abschnitt B.1 enthalten: {documents}."
+          "received_reverse_charge_number_missing": "Eingegangene Reverse-Charge-Belege ohne Belegnummer (nach Datum angezeigt), nicht in Abschnitt B.1 enthalten: {documents}.",
+          "foreign_purchase_unmarked": "Ausgaben von ausländischen Lieferanten ohne Reverse-Charge oder ohne USt.-Satz: {documents}. Wenn es eine Dienstleistung ist (etwa Werbung), markieren Sie bei der Ausgabe Reverse-Charge und den Steuersatz und laden Sie die Datei erneut herunter."
+        },
+        "identified": {
+          "dp3Hint": "DPHDP3 für den Monat – Steuer auf im Ausland eingekaufte Dienstleistungen (Zeilen 5 und 6, außerhalb der EU Zeilen 12 und 13) und Dienstleistungen in die EU (Zeile 21), ohne Vorsteuerabzug.",
+          "noControlStatement": "Eine identifizierte Person reicht keine Kontrollmeldung ein, nur die USt.-Erklärung und bei Bedarf die Zusammenfassende Meldung.",
+          "nothingToReport": "In diesem Monat wurde keine Dienstleistung im Ausland eingekauft und keine in die EU verkauft, daher ist keine Erklärung fällig."
         },
         "formBlocked": "Die Finanzverwaltung hat dieses Formular geändert und unser Export erfüllt die neue Fassung noch nicht. Der Download ist bis zur Korrektur ausgeschaltet. Wir melden uns, sobald er wieder geht.",
         "confirm": {
@@ -14593,6 +14600,10 @@
       "hint": "Groß- und Kleinschreibung spielt keine Rolle, Akzente schon. Ein Wort kann irgendwo in Name, Kontonummer oder Verwendungszweck stehen. Gilt ab der nächsten Synchronisierung, nie für bereits gespeicherte Zahlungen. Bei mehreren solchen Regeln wird ein Umsatz behalten, wenn er zu einer davon passt.",
       "summary": "{account}: nur Umsätze mit {words}"
     }
+  },
+  "amounts": {
+    "hide": "Beträge ausblenden",
+    "show": "Beträge anzeigen"
   },
   "updateNotice": {
     "text": "Es gibt eine neue Version von Billanta. Laden Sie die Seite neu, damit alles funktioniert.",

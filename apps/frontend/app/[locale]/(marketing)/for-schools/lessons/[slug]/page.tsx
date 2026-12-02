@@ -15,6 +15,7 @@ import {
   lessonDemoKind,
   lessonNumberInTrack,
   lessonPublishedIn,
+  lessonTextLocales,
   type LessonTrack
 } from '@/lib/school-lessons';
 import { breadcrumbLd, jsonLd, publicPageMetadata } from '@/lib/seo';
@@ -47,7 +48,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     const cs = (await lessonContent(slug, 'cs'))!;
     return { title: cs.name, robots: { index: false, follow: true } };
   }
-  return publicPageMetadata({ locale, path: `${HUB}/${slug}`, title: content.title, description: content.metaDescription, locales: lesson.locales });
+  return publicPageMetadata({ locale, path: `${HUB}/${slug}`, title: content.title, description: content.metaDescription, locales: lessonTextLocales(lesson) });
 }
 
 function Section({ title, children, className }: { title: string; children: React.ReactNode; className?: string }) {

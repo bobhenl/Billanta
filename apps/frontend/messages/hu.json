@@ -672,7 +672,8 @@
       "quantity": "Menny.",
       "unitPrice": "Egységár",
       "vatRate": "ÁFA",
-      "lineTotal": "Összesen"
+      "lineTotal": "Összesen",
+      "discount": "Kedvezmény"
     },
     "subtotalLabel": "Részösszeg",
     "vatTotalLabel": "ÁFA összesen",
@@ -2371,7 +2372,13 @@
           "reverse_charge_dic_missing": "Fordított adózású bizonylatok a vevő ÁFA-azonosítója nélkül, kimaradtak az A.1 részből: {documents}.",
           "received_reverse_charge_code_missing": "Teljesítési kód nélküli befogadott, fordított adózású bizonylatok: {documents}. Adja meg a kódot a költségnél, és töltse le újra a fájlt, különben az EPO elutasítja.",
           "received_reverse_charge_dic_missing": "Befogadott, fordított adózású bizonylatok a szállító ÁFA-azonosítója nélkül, kimaradtak a B.1 részből: {documents}.",
-          "received_reverse_charge_number_missing": "Befogadott, fordított adózású bizonylatok bizonylatszám nélkül (dátum szerint feltüntetve), kimaradtak a B.1 részből: {documents}."
+          "received_reverse_charge_number_missing": "Befogadott, fordított adózású bizonylatok bizonylatszám nélkül (dátum szerint feltüntetve), kimaradtak a B.1 részből: {documents}.",
+          "foreign_purchase_unmarked": "Külföldi szállítóktól származó költségek fordított adózás vagy ÁFA-kulcs nélkül: {documents}. Ha szolgáltatásról van szó (például hirdetésről), jelölje be a költségnél a fordított adózást és a kulcsot, majd töltse le újra a fájlt."
+        },
+        "identified": {
+          "dp3Hint": "DPHDP3 a hónapra – a külföldön vásárolt szolgáltatások adója (5. és 6. sor, EU-n kívülről 12. és 13. sor) és az EU-ba nyújtott szolgáltatások (21. sor), levonás nélkül.",
+          "noControlStatement": "Az azonosított személy nem nyújt be ellenőrző kimutatást, csak bevallást és szükség esetén összesítő nyilatkozatot.",
+          "nothingToReport": "Ebben a hónapban nem vásárolt szolgáltatást külföldről, és nem értékesített szolgáltatást az EU-ba, ezért bevallást nem kell benyújtani."
         },
         "formBlocked": "Az adóhatóság módosította ezt a nyomtatványt, és az exportunk még nem felel meg az új változatnak. A letöltést a javításig kikapcsoltuk, és szólunk, ha újra elérhető.",
         "confirm": {
@@ -5304,7 +5311,8 @@
       "rotateLink": "Új ügyfélhivatkozás",
       "editAnyway": "Szerkesztés mégis",
       "markPaidShort": "Kifizetve",
-      "viewPdf": "PDF megnyitása"
+      "viewPdf": "PDF megnyitása",
+      "previewPdf": "PDF-előnézet (piszkozat, sorszám és fizetési QR-kód nélkül)"
     },
     "confirm": {
       "back": "Vissza",
@@ -5602,7 +5610,6 @@
       "transactionId": "Tranzakcióazonosító",
       "open": "Megnyitás a banknál"
     },
-    "partnerDefaultShares": "alapértelmezett arányok",
     "lockedRow": "Rejtett részletek",
     "lock": {
       "title": "A részletek rejtettek",
@@ -5626,7 +5633,8 @@
         "generic": "Nem sikerült. Próbálja újra."
       },
       "privacyLink": "Hozzáférés zárolása"
-    }
+    },
+    "partnerDefaultShares": "alapértelmezett arányok"
   },
   "invite": {
     "title": "Meghívás a csapatba",
@@ -14592,6 +14600,10 @@
       "hint": "A kis- és nagybetű nem számít, az ékezet igen. A szó bárhol lehet a partner nevében, a számlaszámban vagy a közleményben. A következő szinkronizálástól érvényes, a már mentett fizetésekre soha. Több ilyen szabálynál a tétel megmarad, ha bármelyiknek megfelel.",
       "summary": "{account}: csak a(z) {words} szavakat tartalmazó tételek"
     }
+  },
+  "amounts": {
+    "hide": "Összegek elrejtése",
+    "show": "Összegek megjelenítése"
   },
   "updateNotice": {
     "text": "Elérhető a Billanta új verziója. Töltse újra az oldalt, hogy minden működjön.",

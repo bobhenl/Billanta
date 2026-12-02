@@ -71,7 +71,8 @@ export function publicPageMetadata({
     ...(title ? { title } : {}),
     description,
     alternates,
-    ...(isIndexedLocale(locale) ? {} : { robots: UNINDEXED_LOCALE }),
+    // A page not published in this language (its text falls back to another one) stays out of the index here.
+    ...(isIndexedLocale(locale) && (!locales || locales.includes(locale)) ? {} : { robots: UNINDEXED_LOCALE }),
     openGraph: {
       ...(social ? { title: social } : {}),
       description,

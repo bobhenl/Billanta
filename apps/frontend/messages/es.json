@@ -672,7 +672,8 @@
       "quantity": "Cant.",
       "unitPrice": "Precio unitario",
       "vatRate": "IVA",
-      "lineTotal": "Total"
+      "lineTotal": "Total",
+      "discount": "Descuento"
     },
     "subtotalLabel": "Subtotal",
     "vatTotalLabel": "Total IVA",
@@ -2371,7 +2372,8 @@
           "reverse_charge_dic_missing": "Documentos con inversión del sujeto pasivo sin NIF-IVA del cliente, excluidos de la sección A.1: {documents}.",
           "received_reverse_charge_code_missing": "Documentos recibidos con inversión del sujeto pasivo sin código de operación: {documents}. Añada el código en el gasto y vuelva a descargar el archivo; de lo contrario, EPO lo rechazará.",
           "received_reverse_charge_dic_missing": "Documentos recibidos con inversión del sujeto pasivo sin NIF-IVA del proveedor, excluidos de la sección B.1: {documents}.",
-          "received_reverse_charge_number_missing": "Documentos recibidos con inversión del sujeto pasivo sin número de documento (mostrados por fecha), excluidos de la sección B.1: {documents}."
+          "received_reverse_charge_number_missing": "Documentos recibidos con inversión del sujeto pasivo sin número de documento (mostrados por fecha), excluidos de la sección B.1: {documents}.",
+          "foreign_purchase_unmarked": "Gastos de proveedores extranjeros sin inversión del sujeto pasivo o sin tipo de IVA: {documents}. Si se trata de un servicio (por ejemplo, un anuncio), marque la inversión del sujeto pasivo y el tipo en el gasto y vuelva a descargar el archivo."
         },
         "formBlocked": "La administración tributaria cambió este formulario y nuestra exportación aún no cumple la nueva versión. Hemos desactivado la descarga hasta corregirlo y le avisaremos cuando vuelva.",
         "confirm": {
@@ -2400,6 +2402,11 @@
           "documents": "Documentos",
           "invoices": "Facturas",
           "expenses": "Gastos"
+        },
+        "identified": {
+          "dp3Hint": "DPHDP3 del mes – impuesto sobre servicios comprados en el extranjero (líneas 5 y 6, fuera de la UE líneas 12 y 13) y servicios a la UE (línea 21), sin deducción.",
+          "noControlStatement": "Una persona identificada no presenta la declaración de control, solo la declaración de IVA y, si procede, la declaración recapitulativa.",
+          "nothingToReport": "Este mes no ha comprado servicios en el extranjero ni vendido servicios a la UE, así que no hay que presentar declaración."
         }
       },
       "annual": {
@@ -5304,7 +5311,8 @@
       "rotateLink": "Nuevo enlace para el cliente",
       "editAnyway": "Editar de todos modos",
       "markPaidShort": "Pagada",
-      "viewPdf": "Abrir PDF"
+      "viewPdf": "Abrir PDF",
+      "previewPdf": "Vista previa del PDF (borrador, sin número ni QR de pago)"
     },
     "confirm": {
       "back": "Atrás",
@@ -10721,7 +10729,7 @@
     "invite": {
       "title": "Invitar a un compañero",
       "body": "Un compañero de {school} se convierte en profesor aprobado en cuanto se registra.",
-      "placeholder": "colleague@school.cz",
+      "placeholder": "colega@escuela.cz",
       "submit": "Enviar invitación",
       "sent": "Invitación enviada."
     },
@@ -15419,5 +15427,9 @@
       "record_read_only": "Solo puede ver este registro: solo puede editar los suyos."
     },
     "filingNeedsFullView": "Una declaración se calcula con los documentos de toda la empresa y algunos no los ve (solo ve los suyos o están bloqueados). La puede preparar el propietario de la empresa o un miembro con acceso completo."
+  },
+  "amounts": {
+    "hide": "Ocultar importes",
+    "show": "Mostrar importes"
   }
 }

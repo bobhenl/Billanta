@@ -1,3 +1,4 @@
+import { FULL_LOCALES } from '@/i18n/locales';
 import type { Metadata } from 'next';
 import { ArrowRight, Clock } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -14,7 +15,7 @@ const PATH = '/for-schools/lessons';
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'schoolLessons' });
-  return publicPageMetadata({ locale, path: PATH, title: t('indexMetaTitle'), description: t('indexMeta') });
+  return publicPageMetadata({ locale, path: PATH, title: t('indexMetaTitle'), description: t('indexMeta'), locales: FULL_LOCALES });
 }
 
 export default async function SchoolLessonsIndex({ params }: { params: Promise<Params> }) {
