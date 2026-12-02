@@ -1038,7 +1038,7 @@
         "email": "Ten sam e-mail",
         "date": "Bliska data"
       },
-      "outgoingHint": "Płatność wychodząca – jeśli to wydatek, zapisz go w Wydatkach, a tę transakcję zignoruj.",
+      "outgoingHint": "Płatność wychodząca. Jeśli to koszt, utwórz z niej wydatek. Jeśli nie (przelew, podatek), zignoruj ją.",
       "ignoredHint": "Ta transakcja jest ignorowana i wyłączona z parowania.",
       "match": "Sparuj",
       "ignore": "Ignoruj",
@@ -1060,7 +1060,10 @@
       "expenseNeedsReview": "Wydatek czeka na sprawdzenie",
       "transactionId": "ID transakcji",
       "noFitTitle": "Żadna faktura nie pasuje do tej płatności",
-      "weakSuggestions": "Może powiązane"
+      "weakSuggestions": "Może powiązane",
+      "createExpense": "Utwórz wydatek",
+      "expenseDone": "Wydatek utworzony i powiązany z płatnością. Sprawdź go.",
+      "expenseFromTemplateDone": "Wydatek utworzony na podstawie poprzedniego od tego samego dostawcy i powiązany z płatnością. Sprawdź go."
     },
     "connections": {
       "title": "Połączenie z bankiem",

@@ -1038,7 +1038,7 @@
         "email": "Același e-mail",
         "date": "Dată apropiată"
       },
-      "outgoingHint": "Plată ieșită – dacă este o cheltuială, înregistrați-o la Cheltuieli și apoi ignorați această tranzacție.",
+      "outgoingHint": "Plată ieșită. Dacă este un cost, creați din ea o cheltuială. Dacă nu (transfer, taxă), ignorați-o.",
       "ignoredHint": "Această tranzacție este ignorată și exclusă din potrivire.",
       "match": "Potriviți",
       "ignore": "Ignorați",
@@ -1060,7 +1060,10 @@
       "expenseNeedsReview": "Cheltuială în așteptarea verificării",
       "transactionId": "ID tranzacție",
       "noFitTitle": "Nicio factură nu se potrivește cu această plată",
-      "weakSuggestions": "Posibil legat"
+      "weakSuggestions": "Posibil legat",
+      "createExpense": "Creează cheltuială",
+      "expenseDone": "Cheltuiala a fost creată și legată de plată. Verificați-o.",
+      "expenseFromTemplateDone": "Cheltuiala a fost creată după ultima de la același furnizor și legată de plată. Verificați-o."
     },
     "connections": {
       "title": "Conexiune bancară",

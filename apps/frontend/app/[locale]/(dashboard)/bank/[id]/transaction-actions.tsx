@@ -1,20 +1,20 @@
 'use client';
 
 import { useTransition } from 'react';
-import { EyeOff, FilePlus2, Link2, Loader2, RotateCcw } from 'lucide-react';
+import { EyeOff, FilePlus2, Link2, Loader2, Receipt, RotateCcw } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/navigation';
 import { buttonClass } from '@/components/modal';
 import { toast } from '@/components/toaster';
 import { useCanWrite } from '@/components/access-provider';
 import type { TransactionStatus } from '@/lib/bank-ui';
-import { draftInvoiceFromTransaction, ignoreTransaction, matchTransaction, restoreTransaction, type ActionResult } from '../actions';
+import { draftInvoiceFromTransaction, expenseFromTransaction, ignoreTransaction, matchTransaction, restoreTransaction, type ActionResult } from '../actions';
 
 /**
  * Header actions (ignore / restore) or, with `matchInvoiceId`, the
  * "Spárovat" button of one suggested invoice (`matchPaid`: it is already
  * paid and only gets linked), or with `createDraft` the "Vytvořit fakturu
- * z platby" button. `primary` / `secondary` pick which of them leads.
+ * z platby" button, with `createExpense` "Vytvořit výdaj z platby". `primary` / `secondary` pick which of them leads.
  */
 export function TransactionActions({
   id,
@@ -22,6 +22,7 @@ export function TransactionActions({
   matchInvoiceId,
   matchPaid,
   createDraft,
+  createExpense,
   primary,
   secondary
 }: {
@@ -30,6 +31,7 @@ export function TransactionActions({
   matchInvoiceId?: string;
   matchPaid?: boolean;
   createDraft?: boolean;
+  createExpense?: boolean;
   primary?: boolean;
   secondary?: boolean;
 }) {
@@ -72,6 +74,29 @@ export function TransactionActions({
       >
         {spin || <FilePlus2 className="h-4 w-4" />}
         {t('createDraft')}
+      </button>
+    );
+  }
+  if (createExpense) {
+    return (
+      <button
+        type="button"
+        className={buttonClass.primary}
+        disabled={pending}
+        onClick={() =>
+          startTransition(async () => {
+            const result = await expenseFromTransaction(id);
+            if (!result.ok) {
+              toast({ text: `${t('actionFailed')}: ${result.error}`, tone: 'err' });
+              return;
+            }
+            toast({ text: t(result.fromTemplate ? 'expenseFromTemplateDone' : 'expenseDone'), tone: 'ok' });
+            router.push(`/expenses/${result.expenseId}`);
+          })
+        }
+      >
+        {spin || <Receipt className="h-4 w-4" />}
+        {t('createExpense')}
       </button>
     );
   }

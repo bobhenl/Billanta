@@ -1038,7 +1038,7 @@
         "email": "Mesmo e-mail",
         "date": "Data próxima"
       },
-      "outgoingHint": "Pagamento efetuado – se for uma despesa, registe-a em Despesas e depois ignore esta transação.",
+      "outgoingHint": "Pagamento de saída. Se for um custo, crie uma despesa a partir dele. Se não (transferência, imposto), ignore-o.",
       "ignoredHint": "Esta transação está ignorada e excluída da conciliação.",
       "match": "Conciliar",
       "ignore": "Ignorar",
@@ -1060,7 +1060,10 @@
       "expenseNeedsReview": "Despesa a aguardar revisão",
       "transactionId": "ID da transação",
       "noFitTitle": "Nenhuma fatura corresponde a este pagamento",
-      "weakSuggestions": "Possivelmente relacionado"
+      "weakSuggestions": "Possivelmente relacionado",
+      "createExpense": "Criar despesa",
+      "expenseDone": "Despesa criada e ligada ao pagamento. Verifique-a.",
+      "expenseFromTemplateDone": "Despesa criada a partir da última do mesmo fornecedor e ligada ao pagamento. Verifique-a."
     },
     "connections": {
       "title": "Ligação bancária",

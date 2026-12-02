@@ -1038,7 +1038,7 @@
         "email": "Stessa e-mail",
         "date": "Data vicina"
       },
-      "outgoingHint": "Pagamento in uscita – se si tratta di una spesa, la registri in Spese e poi ignori questo movimento.",
+      "outgoingHint": "Pagamento in uscita. Se è un costo, crea una spesa. Altrimenti (bonifico, imposta), ignoralo.",
       "ignoredHint": "Questo movimento è ignorato ed escluso dall'abbinamento.",
       "match": "Abbina",
       "ignore": "Ignora",
@@ -1060,7 +1060,10 @@
       "expenseNeedsReview": "Spesa in attesa di verifica",
       "transactionId": "ID transazione",
       "noFitTitle": "Nessuna fattura corrisponde a questo pagamento",
-      "weakSuggestions": "Forse collegato"
+      "weakSuggestions": "Forse collegato",
+      "createExpense": "Crea spesa",
+      "expenseDone": "Spesa creata e collegata al pagamento. Controllala.",
+      "expenseFromTemplateDone": "Spesa creata in base all’ultima dello stesso fornitore e collegata al pagamento. Controllala."
     },
     "connections": {
       "title": "Collegamento bancario",

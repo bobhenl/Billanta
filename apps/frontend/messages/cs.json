@@ -1039,7 +1039,7 @@
         "email": "Shoda e-mailu",
         "date": "Blízké datum"
       },
-      "outgoingHint": "Odchozí platba – pokud jde o náklad, zapište ho v Nákladech, a transakci pak ignorujte.",
+      "outgoingHint": "Odchozí platba. Pokud jde o náklad, vytvořte z ní výdaj. Pokud ne (převod, daň), ignorujte ji.",
       "ignoredHint": "Transakce je ignorovaná a nepočítá se do párování.",
       "match": "Spárovat",
       "ignore": "Ignorovat",
@@ -1061,7 +1061,10 @@
       "expenseNeedsReview": "Výdaj čeká na kontrolu",
       "transactionId": "ID transakce",
       "noFitTitle": "K platbě nesedí žádná faktura",
-      "weakSuggestions": "Možná souvisí"
+      "weakSuggestions": "Možná souvisí",
+      "createExpense": "Vytvořit výdaj",
+      "expenseDone": "Výdaj vytvořen a propojen s platbou. Zkontrolujte ho.",
+      "expenseFromTemplateDone": "Výdaj vytvořen podle minulého od stejného dodavatele a propojen s platbou. Zkontrolujte ho."
     },
     "connections": {
       "title": "Napojení na banku",

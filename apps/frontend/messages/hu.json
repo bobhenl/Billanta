@@ -1038,7 +1038,7 @@
         "email": "Azonos e-mail",
         "date": "Közeli dátum"
       },
-      "outgoingHint": "Kimenő fizetés – ha költségről van szó, rögzítse a Költségek között, majd hagyja figyelmen kívül ezt a tranzakciót.",
+      "outgoingHint": "Kimenő fizetés. Ha költség, hozzon létre belőle kiadást. Ha nem (átutalás, adó), hagyja figyelmen kívül.",
       "ignoredHint": "Ez a tranzakció figyelmen kívül van hagyva, és kimarad a párosításból.",
       "match": "Párosítás",
       "ignore": "Figyelmen kívül hagyás",
@@ -1060,7 +1060,10 @@
       "expenseNeedsReview": "Ellenőrzésre váró költség",
       "transactionId": "Tranzakcióazonosító",
       "noFitTitle": "Egyik számla sem illik ehhez a fizetéshez",
-      "weakSuggestions": "Talán kapcsolódik"
+      "weakSuggestions": "Talán kapcsolódik",
+      "createExpense": "Kiadás létrehozása",
+      "expenseDone": "A kiadás létrejött és a fizetéshez kapcsolódik. Ellenőrizze.",
+      "expenseFromTemplateDone": "A kiadás ugyanannak a szállítónak az előző kiadása alapján jött létre, és a fizetéshez kapcsolódik. Ellenőrizze."
     },
     "connections": {
       "title": "Bankkapcsolat",

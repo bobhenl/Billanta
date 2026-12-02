@@ -1038,7 +1038,7 @@
         "email": "Mismo correo electrónico",
         "date": "Fecha cercana"
       },
-      "outgoingHint": "Pago saliente – si es un gasto, regístrelo en Gastos y después ignore este movimiento.",
+      "outgoingHint": "Pago saliente. Si es un gasto, cree un gasto a partir de él. Si no (transferencia, impuesto), ignórelo.",
       "ignoredHint": "Este movimiento está ignorado y excluido de la conciliación.",
       "match": "Conciliar",
       "ignore": "Ignorar",
@@ -1060,7 +1060,10 @@
       "expenseNeedsReview": "Gasto pendiente de revisión",
       "transactionId": "ID de la transacción",
       "noFitTitle": "Ninguna factura encaja con este pago",
-      "weakSuggestions": "Posiblemente relacionado"
+      "weakSuggestions": "Posiblemente relacionado",
+      "createExpense": "Crear gasto",
+      "expenseDone": "Gasto creado y vinculado al pago. Revíselo.",
+      "expenseFromTemplateDone": "Gasto creado a partir del último del mismo proveedor y vinculado al pago. Revíselo."
     },
     "connections": {
       "title": "Conexión bancaria",

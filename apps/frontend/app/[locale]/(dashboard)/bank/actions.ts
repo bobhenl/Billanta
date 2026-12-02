@@ -60,6 +60,19 @@ export async function draftInvoiceFromTransaction(id: string): Promise<DraftFrom
   }
 }
 
+export type ExpenseFromPaymentResult = { ok: true; expenseId: string; fromTemplate: boolean } | { ok: false; error: string };
+
+/** An expense to review from an unmatched outgoing payment, copied from last time's when there is one. */
+export async function expenseFromTransaction(id: string): Promise<ExpenseFromPaymentResult> {
+  try {
+    const result = await apiFetch<{ expenseId: string; fromTemplate: boolean }>(tx(id, 'expense'), { method: 'POST' });
+    revalidatePath('/[locale]/(dashboard)', 'layout');
+    return { ok: true, expenseId: result.expenseId, fromTemplate: result.fromTemplate };
+  } catch (error) {
+    return { ok: false, error: errorCode(error) };
+  }
+}
+
 export async function ignoreTransaction(id: string) {
   return post(tx(id, 'ignore'));
 }

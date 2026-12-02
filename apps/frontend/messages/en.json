@@ -1039,7 +1039,7 @@
         "email": "Same e-mail",
         "date": "Close date"
       },
-      "outgoingHint": "Outgoing payment – if it is an expense, record it under Expenses and then ignore this transaction.",
+      "outgoingHint": "Outgoing payment. If it is a cost, create an expense from it. If not (a transfer, a tax), ignore it.",
       "ignoredHint": "This transaction is ignored and excluded from matching.",
       "match": "Match",
       "ignore": "Ignore",
@@ -1061,7 +1061,10 @@
       "expenseNeedsReview": "Expense waiting for review",
       "transactionId": "Transaction ID",
       "noFitTitle": "No invoice fits this payment",
-      "weakSuggestions": "Possibly related"
+      "weakSuggestions": "Possibly related",
+      "createExpense": "Create expense",
+      "expenseDone": "Expense created and linked to the payment. Please check it.",
+      "expenseFromTemplateDone": "Expense created from the last one by the same supplier and linked to the payment. Please check it."
     },
     "connections": {
       "title": "Bank connection",

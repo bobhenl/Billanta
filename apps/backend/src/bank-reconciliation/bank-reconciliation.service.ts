@@ -22,6 +22,7 @@ import { amountsSealed } from "../vault/sealed-amounts";
 import { appendNoteLine, paypalPaymentNote } from "./payment-note";
 import { convertHeldPayments, type BalanceConversion } from "./paypal-conversions";
 import { pairTransfers } from "./transfer-pairing";
+import { expenseFromPayment } from "./expense-from-payment";
 import { tenantHomeCurrencyOf } from "../tenants/home-currency";
 
 const czNumber = (n: number) => n.toLocaleString("cs-CZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -639,6 +640,56 @@ export class BankReconciliationService {
     if (!(Number(tx.amount) > 0)) throw new BadRequestException("transaction_not_incoming");
     const { transaction, invoice } = await this.draftAndLink(db, tenantId, tx, null);
     return { transaction, invoiceId: invoice.id };
+  }
+
+  /**
+   * "Vytvořit výdaj z platby": an unmatched outgoing payment becomes an
+   * expense linked to it, copied from the newest expense an earlier payment
+   * to the same counterparty was matched to (a monthly bill), else a bare
+   * draft. It waits for review either way.
+   */
+  async createExpenseFromPayment(db: TenantDb, tenantId: string, transactionId: string) {
+    const t = schema.bankTransactions;
+    const e = schema.expenses;
+    const [tx] = await db.select().from(t).where(eq(t.id, transactionId)).limit(1);
+    if (!tx) throw new NotFoundException("Bank transaction not found");
+    if (tx.status !== "unmatched") throw new BadRequestException("transaction_not_unmatched");
+    if (!(Number(tx.amount) < 0)) throw new BadRequestException("transaction_not_outgoing");
+    const sameParty = tx.counterpartyName
+      ? eq(t.counterpartyName, tx.counterpartyName)
+      : tx.message
+        ? and(isNull(t.counterpartyName), eq(t.message, tx.message))
+        : null;
+    const [template] = sameParty
+      ? await db
+          .select({
+            paymentDate: t.transactionDate,
+            supplierNameRaw: e.supplierNameRaw,
+            supplierContactId: e.supplierContactId,
+            supplierIco: e.supplierIco,
+            supplierDic: e.supplierDic,
+            description: e.description,
+            vatRate: e.vatRate,
+            category: e.category,
+            expenseDate: e.expenseDate,
+            reverseCharge: e.reverseCharge,
+            reverseChargeCode: e.reverseChargeCode,
+            note: e.note,
+          })
+          .from(t)
+          .innerJoin(e, eq(e.id, t.matchedExpenseId))
+          .where(and(sameParty, lt(t.amount, "0"), ne(t.id, tx.id)))
+          .orderBy(desc(t.transactionDate))
+          .limit(1)
+      : [];
+    const expense = await this.expensesService.create(db, tenantId, expenseFromPayment(tx, template ?? null), { needsReview: true });
+    const [transaction] = await db
+      .update(t)
+      .set({ matchedExpenseId: expense!.id, status: "matched" })
+      .where(and(eq(t.id, tx.id), eq(t.status, "unmatched")))
+      .returning();
+    if (!transaction) throw new BadRequestException("transaction_not_unmatched");
+    return { transaction, expenseId: expense!.id, fromTemplate: Boolean(template) };
   }
 
   private async draftAndLink(

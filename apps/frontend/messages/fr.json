@@ -1038,7 +1038,7 @@
         "email": "E-mail identique",
         "date": "Date proche"
       },
-      "outgoingHint": "Paiement sortant – s’il s’agit d’une dépense, enregistrez-la dans Dépenses, puis ignorez cette opération.",
+      "outgoingHint": "Paiement sortant. S’il s’agit d’un coût, créez-en une dépense. Sinon (virement, impôt), ignorez-le.",
       "ignoredHint": "Cette opération est ignorée et exclue du rapprochement.",
       "match": "Rapprocher",
       "ignore": "Ignorer",
@@ -1060,7 +1060,10 @@
       "expenseNeedsReview": "Dépense en attente de vérification",
       "transactionId": "ID de transaction",
       "noFitTitle": "Aucune facture ne correspond à ce paiement",
-      "weakSuggestions": "Peut-être lié"
+      "weakSuggestions": "Peut-être lié",
+      "createExpense": "Créer une dépense",
+      "expenseDone": "Dépense créée et liée au paiement. Vérifiez-la.",
+      "expenseFromTemplateDone": "Dépense créée d’après la dernière du même fournisseur et liée au paiement. Vérifiez-la."
     },
     "connections": {
       "title": "Connexion bancaire",

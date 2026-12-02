@@ -127,6 +127,12 @@ export class BankReconciliationController {
     return this.bankReconciliationService.createDraftFromPayment(req.tenantDb!, req.user!.tenantId, id);
   }
 
+  @Post("transactions/:id/expense")
+  @ApiOperation({ summary: "Create an expense (to review) from an unmatched outgoing payment and link it" })
+  expenseFromPayment(@Req() req: TenantScopedRequest, @Param("id", ParseUUIDPipe) id: string) {
+    return this.bankReconciliationService.createExpenseFromPayment(req.tenantDb!, req.user!.tenantId, id);
+  }
+
   @Post("transactions/:id/ignore")
   @ApiOperation({ summary: "Mark a bank transaction as ignored (not an invoice payment)" })
   ignore(@Req() req: TenantScopedRequest, @Param("id") id: string) {

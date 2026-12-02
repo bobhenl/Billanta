@@ -1038,7 +1038,7 @@
         "email": "Zelfde e-mailadres",
         "date": "Datum ligt dichtbij"
       },
-      "outgoingHint": "Uitgaande betaling – als het een uitgave is, registreer die dan onder Uitgaven en negeer daarna deze transactie.",
+      "outgoingHint": "Uitgaande betaling. Is het een kostenpost, maak er dan een uitgave van. Zo niet (overboeking, belasting), negeer haar.",
       "ignoredHint": "Deze transactie wordt genegeerd en niet meegenomen bij het koppelen.",
       "match": "Koppelen",
       "ignore": "Negeren",
@@ -1060,7 +1060,10 @@
       "expenseNeedsReview": "Uitgave wacht op controle",
       "transactionId": "Transactie-ID",
       "noFitTitle": "Geen factuur past bij deze betaling",
-      "weakSuggestions": "Mogelijk gerelateerd"
+      "weakSuggestions": "Mogelijk gerelateerd",
+      "createExpense": "Uitgave aanmaken",
+      "expenseDone": "Uitgave aangemaakt en gekoppeld aan de betaling. Controleer haar.",
+      "expenseFromTemplateDone": "Uitgave aangemaakt naar de vorige van dezelfde leverancier en gekoppeld aan de betaling. Controleer haar."
     },
     "connections": {
       "title": "Bankkoppeling",

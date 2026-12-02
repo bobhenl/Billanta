@@ -1038,7 +1038,7 @@
         "email": "Gleiche E-Mail",
         "date": "Ähnliches Datum"
       },
-      "outgoingHint": "Zahlungsausgang – handelt es sich um eine Ausgabe, erfassen Sie sie unter Ausgaben und ignorieren Sie dann diesen Umsatz.",
+      "outgoingHint": "Ausgehende Zahlung. Wenn es sich um Kosten handelt, erstellen Sie daraus eine Ausgabe. Wenn nicht (Überweisung, Steuer), ignorieren Sie sie.",
       "ignoredHint": "Dieser Umsatz wird ignoriert und ist von der Zuordnung ausgenommen.",
       "match": "Zuordnen",
       "ignore": "Ignorieren",
@@ -1060,7 +1060,10 @@
       "expenseNeedsReview": "Ausgabe wartet auf Prüfung",
       "transactionId": "Transaktions-ID",
       "noFitTitle": "Keine Rechnung passt zu dieser Zahlung",
-      "weakSuggestions": "Möglicherweise verwandt"
+      "weakSuggestions": "Möglicherweise verwandt",
+      "createExpense": "Ausgabe erstellen",
+      "expenseDone": "Ausgabe erstellt und mit der Zahlung verknüpft. Bitte prüfen.",
+      "expenseFromTemplateDone": "Ausgabe nach der letzten vom selben Lieferanten erstellt und mit der Zahlung verknüpft. Bitte prüfen."
     },
     "connections": {
       "title": "Bankverbindung",

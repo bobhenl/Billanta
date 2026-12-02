@@ -203,7 +203,12 @@ export default async function BankTransactionPage(props: { params: Promise<{ id:
             </section>
           )}
 
-          {tx.status === 'unmatched' && amount < 0 && <Banner tone="info">{t('detail.outgoingHint')}</Banner>}
+          {tx.status === 'unmatched' && amount < 0 && (
+            <section className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card p-4">
+              <p className="min-w-0 flex-1 text-sm text-muted-foreground">{t('detail.outgoingHint')}</p>
+              <TransactionActions id={tx.id} status={tx.status} createExpense />
+            </section>
+          )}
           {tx.status === 'ignored' && <Banner tone="info">{t('detail.ignoredHint')}</Banner>}
           {rule && (
             <Link href="/bank/rules" className="flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-3 text-sm hover:border-primary/50">
