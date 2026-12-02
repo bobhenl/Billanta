@@ -844,7 +844,7 @@
       "reverseChargeHintIdentified": "Adja meg az ÁFA nélküli összeget. A(z) {rate} %-os ÁFÁ-t a bizonylat hónapjára vonatkozó ÁFA-bevallásban vallja be, és a következő hónap 25. napjáig fizeti meg. Azonosított személyként nem vonhatja le.",
       "amountLabelReverseCharge": "Nettó összeg",
       "vatBreakdownReverseCharge": "Alap {base}, önadózással megállapítandó ÁFA {vat}",
-      "reverseChargeRequiredHint": "A B.1 szakaszhoz szükséges a szállító közösségi adószáma és a bizonylatszám.",
+      "reverseChargeRequiredHint": "Az ellenőrző jelentéshez kell a szállító adószáma és a bizonylat száma.",
       "datesSection": "Dátumok és fizetés",
       "moreDetails": "További adatok",
       "dueDateLabel": "Fizetési határidő",
@@ -863,7 +863,8 @@
       "aiOptInHint": "Bejelölés nélkül csak a QR-kódot olvassa, közvetlenül a böngészőben, a többit Ön tölti ki.",
       "receiptKeptLocal": "A blokk a böngészőben maradt. Mentéskor titkosítva csatoljuk a költséghez.",
       "receiptWillEncrypt": "Mentéskor titkosítva csatoljuk: {name}",
-      "receiptNotStored": "A költség mentve, de a blokkot nem sikerült csatolni. Adja hozzá a költség részleteinél."
+      "receiptNotStored": "A költség mentve, de a blokkot nem sikerült csatolni. Adja hozzá a költség részleteinél.",
+      "reverseChargeHintForeign": "Adja meg az összeget áfa nélkül. Az adót Ön vallja be és vonja le, a bizonylat az ellenőrző jelentés A.2 szakaszába kerül."
     },
     "noTenant": "Először állítsa be a cégét.",
     "loadError": "A költségeket nem sikerült betölteni",
@@ -926,13 +927,15 @@
       "done": {
         "paid": "Kifizetettként megjelölve",
         "unpaid": "Kifizetetlenként megjelölve",
-        "deleted": "Költség törölve"
+        "deleted": "Költség törölve",
+        "confirmed": "Kiadás megerősítve"
       },
       "back": "Vissza",
       "needsReview": "Ellenőrizendő",
       "needsReviewHint": "Ez a kiadás banki fizetésből jött létre. Ellenőrizze a szállítót, az áfakulcsot és a kategóriát, majd mentse, és a címke eltűnik.",
       "reverseChargeEu": "Fordított adózás – szolgáltatás az EU-ból",
-      "reverseChargeThird": "Fordított adózás – szolgáltatás EU-n kívülről"
+      "reverseChargeThird": "Fordított adózás – szolgáltatás EU-n kívülről",
+      "confirm": "Megerősítés"
     },
     "filters": {
       "receipt": "Bizonylat",

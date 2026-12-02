@@ -1,16 +1,16 @@
 'use client';
 
 import { useState, useTransition } from 'react';
-import { CheckCircle2, Copy, Pencil, Trash2, Undo2 } from 'lucide-react';
+import { BadgeCheck, CheckCircle2, Copy, Pencil, Trash2, Undo2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Link, useRouter } from '@/i18n/navigation';
 import { buttonClass, inputClass, Modal } from '@/components/modal';
 import { toast } from '@/components/toaster';
 import { useCanDo, useCanWrite } from '@/components/access-provider';
-import { deleteExpense, setExpensePaid, type ActionResult } from '../actions';
+import { confirmExpense, deleteExpense, setExpensePaid, type ActionResult } from '../actions';
 
 /** Toolbar of the expense detail (every action changes the expense, so none for a read-only member). */
-export function ExpenseActions({ id, paid }: { id: string; paid: boolean }) {
+export function ExpenseActions({ id, paid, needsReview = false }: { id: string; paid: boolean; needsReview?: boolean }) {
   const t = useTranslations('expenses.detail');
   const tLock = useTranslations('recordLock');
   const router = useRouter();
@@ -41,6 +41,13 @@ export function ExpenseActions({ id, paid }: { id: string; paid: boolean }) {
   return (
     <>
       <div className="flex flex-wrap gap-2">
+        {/* Made from a bank payment and checked here: confirming needs no trip through the form. */}
+        {needsReview && canCreate && (
+          <button type="button" className={buttonClass.primary} disabled={pending} onClick={() => act(() => confirmExpense(id), t('done.confirmed'))}>
+            <BadgeCheck className="h-4 w-4" />
+            {t('confirm')}
+          </button>
+        )}
         {!canApprove ? null : paid ? (
           <button type="button" className={buttonClass.secondary} disabled={pending} onClick={() => act(() => setExpensePaid(id, null), t('done.unpaid'))}>
             <Undo2 className="h-4 w-4" />

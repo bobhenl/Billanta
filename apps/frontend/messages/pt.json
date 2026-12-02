@@ -844,7 +844,7 @@
       "reverseChargeHintIdentified": "Introduza o montante sem IVA. Declara o IVA de {rate} % na declaração de IVA do mês do documento e paga-o até ao dia 25 do mês seguinte. Como pessoa identificada, não o pode deduzir.",
       "amountLabelReverseCharge": "Montante s/ IVA",
       "vatBreakdownReverseCharge": "Base {base}, IVA a autoliquidar {vat}",
-      "reverseChargeRequiredHint": "A secção B.1 exige o NIF de IVA do fornecedor e o número do documento.",
+      "reverseChargeRequiredHint": "A declaração de controlo precisa do NIF-IVA do fornecedor e do número do documento.",
       "datesSection": "Datas e pagamento",
       "moreDetails": "Mais detalhes",
       "dueDateLabel": "Data de vencimento",
@@ -863,7 +863,8 @@
       "aiOptInHint": "Sem esta opção, só é lido o código QR, no próprio navegador, e o resto preenche você.",
       "receiptKeptLocal": "O recibo ficou no seu navegador. Ao guardar, será anexado cifrado.",
       "receiptWillEncrypt": "Será anexado cifrado ao guardar: {name}",
-      "receiptNotStored": "A despesa foi guardada, mas não foi possível anexar o recibo. Adicione-o na página da despesa."
+      "receiptNotStored": "A despesa foi guardada, mas não foi possível anexar o recibo. Adicione-o na página da despesa.",
+      "reverseChargeHintForeign": "Introduza o valor sem IVA. Declara e deduz o imposto você mesmo, e o documento vai para a secção A.2 da declaração de controlo."
     },
     "noTenant": "Configure primeiro a sua empresa.",
     "loadError": "Não foi possível carregar as despesas",
@@ -926,13 +927,15 @@
       "done": {
         "paid": "Marcada como paga",
         "unpaid": "Marcada como por pagar",
-        "deleted": "Despesa eliminada"
+        "deleted": "Despesa eliminada",
+        "confirmed": "Despesa confirmada"
       },
       "back": "Voltar",
       "needsReview": "Por rever",
       "needsReviewHint": "Esta despesa foi criada a partir de um pagamento bancário. Verifique o fornecedor, a taxa de IVA e a categoria e guarde-a para a etiqueta desaparecer.",
       "reverseChargeEu": "Autoliquidação – serviço da UE",
-      "reverseChargeThird": "Autoliquidação – serviço de fora da UE"
+      "reverseChargeThird": "Autoliquidação – serviço de fora da UE",
+      "confirm": "Confirmar"
     },
     "filters": {
       "receipt": "Comprovativo",

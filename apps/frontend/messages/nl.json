@@ -844,7 +844,7 @@
       "reverseChargeHintIdentified": "Vul het bedrag zonder btw in. De btw van {rate} % geef je aan in de btw-aangifte over de maand van het document en betaal je uiterlijk de 25e van de volgende maand. Als geïdentificeerde persoon kun je die niet aftrekken.",
       "amountLabelReverseCharge": "Bedrag excl. btw",
       "vatBreakdownReverseCharge": "Grondslag {base}, zelf af te dragen btw {vat}",
-      "reverseChargeRequiredHint": "Voor deel B.1 zijn het btw-nummer van de leverancier en het documentnummer nodig.",
+      "reverseChargeRequiredHint": "De controleopgave heeft het btw-nummer van de leverancier en het documentnummer nodig.",
       "datesSection": "Data & betaling",
       "moreDetails": "Meer gegevens",
       "dueDateLabel": "Vervaldatum",
@@ -863,7 +863,8 @@
       "aiOptInHint": "Zonder vinkje wordt alleen een QR-code gelezen, direct in je browser, en vul je de rest zelf in.",
       "receiptKeptLocal": "De bon is in je browser gebleven. Bij opslaan wordt hij versleuteld bijgevoegd.",
       "receiptWillEncrypt": "Wordt bij opslaan versleuteld bijgevoegd: {name}",
-      "receiptNotStored": "De uitgave is opgeslagen, maar de bon kon niet worden bijgevoegd. Voeg hem toe op de pagina van de uitgave."
+      "receiptNotStored": "De uitgave is opgeslagen, maar de bon kon niet worden bijgevoegd. Voeg hem toe op de pagina van de uitgave.",
+      "reverseChargeHintForeign": "Vul het bedrag zonder btw in. U geeft de btw zelf aan en trekt haar af, het document gaat naar sectie A.2 van de controleopgave."
     },
     "noTenant": "Stel eerst je bedrijf in.",
     "loadError": "Kosten konden niet worden geladen",
@@ -926,13 +927,15 @@
       "done": {
         "paid": "Gemarkeerd als betaald",
         "unpaid": "Gemarkeerd als onbetaald",
-        "deleted": "Kost verwijderd"
+        "deleted": "Kost verwijderd",
+        "confirmed": "Uitgave bevestigd"
       },
       "back": "Terug",
       "needsReview": "Te controleren",
       "needsReviewHint": "Deze uitgave is gemaakt van een bankbetaling. Controleer leverancier, btw-tarief en categorie en sla haar op, dan verdwijnt het label.",
       "reverseChargeEu": "Verleggingsregeling – dienst uit de EU",
-      "reverseChargeThird": "Verleggingsregeling – dienst van buiten de EU"
+      "reverseChargeThird": "Verleggingsregeling – dienst van buiten de EU",
+      "confirm": "Bevestigen"
     },
     "filters": {
       "receipt": "Bewijsstuk",

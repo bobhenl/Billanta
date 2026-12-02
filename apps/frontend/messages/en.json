@@ -845,7 +845,7 @@
       "reverseChargeHintIdentified": "Enter the amount without VAT. You report the {rate}% VAT in the VAT return for the document's month and pay it by the 25th of the following month. As an identified person you cannot deduct it.",
       "amountLabelReverseCharge": "Amount excl. VAT",
       "vatBreakdownReverseCharge": "Base {base}, VAT to self-assess {vat}",
-      "reverseChargeRequiredHint": "Section B.1 needs the supplier's VAT ID and the document number.",
+      "reverseChargeRequiredHint": "The control statement needs the supplier’s VAT ID and the document number.",
       "datesSection": "Dates & payment",
       "moreDetails": "More details",
       "dueDateLabel": "Due date",
@@ -864,7 +864,8 @@
       "aiOptInHint": "Without this, only a QR code is read, right in your browser, and you fill in the rest.",
       "receiptKeptLocal": "The receipt stayed in your browser. It will be attached, encrypted, when you save.",
       "receiptWillEncrypt": "Will be attached encrypted when you save: {name}",
-      "receiptNotStored": "The expense is saved, but the receipt could not be attached. Add it on the expense page."
+      "receiptNotStored": "The expense is saved, but the receipt could not be attached. Add it on the expense page.",
+      "reverseChargeHintForeign": "Enter the amount without VAT. You declare and deduct the tax yourself, and the document goes into section A.2 of the control statement."
     },
     "noTenant": "Set up your company first.",
     "loadError": "Could not load expenses",
@@ -927,13 +928,15 @@
       "done": {
         "paid": "Marked as paid",
         "unpaid": "Marked as unpaid",
-        "deleted": "Expense deleted"
+        "deleted": "Expense deleted",
+        "confirmed": "Expense confirmed"
       },
       "back": "Back",
       "needsReview": "To review",
       "needsReviewHint": "This expense was created from a bank payment. Check the supplier, VAT rate and category, then save it and the label goes away.",
       "reverseChargeEu": "Reverse charge – service from the EU",
-      "reverseChargeThird": "Reverse charge – service from outside the EU"
+      "reverseChargeThird": "Reverse charge – service from outside the EU",
+      "confirm": "Confirm"
     },
     "filters": {
       "receipt": "Receipt",

@@ -844,7 +844,7 @@
       "reverseChargeHintIdentified": "Inserisca l'importo senza IVA. L'IVA del {rate} % va dichiarata nella dichiarazione IVA del mese del documento e versata entro il 25 del mese successivo. Come persona identificata non può detrarla.",
       "amountLabelReverseCharge": "Importo IVA esclusa",
       "vatBreakdownReverseCharge": "Imponibile {base}, IVA da autoliquidare {vat}",
-      "reverseChargeRequiredHint": "La sezione B.1 richiede la partita IVA del fornitore e il numero del documento.",
+      "reverseChargeRequiredHint": "La comunicazione di controllo richiede la partita IVA del fornitore e il numero del documento.",
       "datesSection": "Date e pagamento",
       "moreDetails": "Altri dettagli",
       "dueDateLabel": "Scadenza",
@@ -863,7 +863,8 @@
       "aiOptInHint": "Senza spunta viene letto solo il codice QR, direttamente nel browser, e il resto lo compili tu.",
       "receiptKeptLocal": "Lo scontrino è rimasto nel browser. Al salvataggio verrà allegato cifrato.",
       "receiptWillEncrypt": "Verrà allegato cifrato al salvataggio: {name}",
-      "receiptNotStored": "La spesa è salvata, ma non è stato possibile allegare lo scontrino. Aggiungilo nella pagina della spesa."
+      "receiptNotStored": "La spesa è salvata, ma non è stato possibile allegare lo scontrino. Aggiungilo nella pagina della spesa.",
+      "reverseChargeHintForeign": "Inserisci l’importo senza IVA. L’imposta la dichiari e la detrai tu, e il documento va nella sezione A.2 della comunicazione di controllo."
     },
     "noTenant": "Configuri prima la Sua azienda.",
     "loadError": "Impossibile caricare le spese",
@@ -926,13 +927,15 @@
       "done": {
         "paid": "Segnata come pagata",
         "unpaid": "Segnata come non pagata",
-        "deleted": "Spesa eliminata"
+        "deleted": "Spesa eliminata",
+        "confirmed": "Spesa confermata"
       },
       "back": "Indietro",
       "needsReview": "Da verificare",
       "needsReviewHint": "Questa spesa è stata creata da un pagamento bancario. Controlla fornitore, aliquota IVA e categoria, poi salvala e l’etichetta scompare.",
       "reverseChargeEu": "Inversione contabile – servizio dall’UE",
-      "reverseChargeThird": "Inversione contabile – servizio extra UE"
+      "reverseChargeThird": "Inversione contabile – servizio extra UE",
+      "confirm": "Conferma"
     },
     "filters": {
       "receipt": "Giustificativo",

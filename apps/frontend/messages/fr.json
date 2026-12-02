@@ -844,7 +844,7 @@
       "reverseChargeHintIdentified": "Saisissez le montant HT. Vous déclarez la TVA de {rate} % dans la déclaration de TVA du mois du document et la payez au plus tard le 25 du mois suivant. En tant que personne identifiée, vous ne pouvez pas la déduire.",
       "amountLabelReverseCharge": "Montant HT",
       "vatBreakdownReverseCharge": "Base {base}, TVA à autoliquider {vat}",
-      "reverseChargeRequiredHint": "La section B.1 exige le numéro de TVA du fournisseur et le numéro du document.",
+      "reverseChargeRequiredHint": "Le relevé de contrôle exige le numéro de TVA du fournisseur et le numéro de la pièce.",
       "datesSection": "Dates et paiement",
       "moreDetails": "Plus de détails",
       "dueDateLabel": "Date d’échéance",
@@ -863,7 +863,8 @@
       "aiOptInHint": "Sans cette case, seul un code QR est lu, directement dans le navigateur, et vous remplissez le reste.",
       "receiptKeptLocal": "Le ticket est resté dans votre navigateur. Il sera joint, chiffré, à l’enregistrement.",
       "receiptWillEncrypt": "Sera joint chiffré à l’enregistrement : {name}",
-      "receiptNotStored": "La dépense est enregistrée, mais le ticket n’a pas pu être joint. Ajoutez-le sur la page de la dépense."
+      "receiptNotStored": "La dépense est enregistrée, mais le ticket n’a pas pu être joint. Ajoutez-le sur la page de la dépense.",
+      "reverseChargeHintForeign": "Saisissez le montant hors TVA. Vous déclarez et déduisez la taxe vous-même, et la pièce va dans la section A.2 du relevé de contrôle."
     },
     "noTenant": "Configurez d’abord votre entreprise.",
     "loadError": "Impossible de charger les dépenses",
@@ -926,13 +927,15 @@
       "done": {
         "paid": "Marquée comme payée",
         "unpaid": "Marquée comme non payée",
-        "deleted": "Dépense supprimée"
+        "deleted": "Dépense supprimée",
+        "confirmed": "Dépense confirmée"
       },
       "back": "Retour",
       "needsReview": "À vérifier",
       "needsReviewHint": "Cette dépense a été créée à partir d’un paiement bancaire. Vérifiez le fournisseur, le taux de TVA et la catégorie, puis enregistrez-la et l’étiquette disparaît.",
       "reverseChargeEu": "Autoliquidation – service de l’UE",
-      "reverseChargeThird": "Autoliquidation – service hors UE"
+      "reverseChargeThird": "Autoliquidation – service hors UE",
+      "confirm": "Confirmer"
     },
     "filters": {
       "receipt": "Justificatif",

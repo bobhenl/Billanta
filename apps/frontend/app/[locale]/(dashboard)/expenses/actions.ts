@@ -53,6 +53,11 @@ export async function updateExpense(id: string, input: ExpenseInput) {
   return run<Expense>(`/api/v1/expenses/${id}`, json('PATCH', input));
 }
 
+/** Clears "Ke kontrole" on an expense a bank payment made, leaving everything else as it is. */
+export async function confirmExpense(id: string) {
+  return run<Expense>(`/api/v1/expenses/${id}`, json('PATCH', { needsReview: false }));
+}
+
 export async function setExpensePaid(id: string, paidAt: string | null) {
   return run<Expense>(`/api/v1/expenses/${id}`, json('PATCH', { paidAt }));
 }

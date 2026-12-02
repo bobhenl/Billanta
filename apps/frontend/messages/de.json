@@ -844,7 +844,7 @@
       "reverseChargeHintIdentified": "Geben Sie den Nettobetrag ein. Die USt. von {rate} % melden Sie in der Umsatzsteuererklärung für den Monat des Belegs und zahlen sie bis zum 25. des Folgemonats. Als identifizierte Person können Sie sie nicht als Vorsteuer abziehen.",
       "amountLabelReverseCharge": "Betrag netto",
       "vatBreakdownReverseCharge": "Netto {base}, selbst abzuführende USt. {vat}",
-      "reverseChargeRequiredHint": "Abschnitt B.1 erfordert die USt-IdNr. des Lieferanten und die Belegnummer.",
+      "reverseChargeRequiredHint": "Die Kontrollmeldung braucht die USt-IdNr. des Lieferanten und die Belegnummer.",
       "datesSection": "Daten & Zahlung",
       "moreDetails": "Weitere Angaben",
       "dueDateLabel": "Fälligkeitsdatum",
@@ -863,7 +863,8 @@
       "aiOptInHint": "Ohne Häkchen wird nur ein QR-Code direkt im Browser gelesen, den Rest füllen Sie selbst aus.",
       "receiptKeptLocal": "Der Beleg ist in Ihrem Browser geblieben. Beim Speichern wird er verschlüsselt angehängt.",
       "receiptWillEncrypt": "Wird beim Speichern verschlüsselt angehängt: {name}",
-      "receiptNotStored": "Die Ausgabe ist gespeichert, der Beleg konnte aber nicht angehängt werden. Fügen Sie ihn in der Detailansicht hinzu."
+      "receiptNotStored": "Die Ausgabe ist gespeichert, der Beleg konnte aber nicht angehängt werden. Fügen Sie ihn in der Detailansicht hinzu.",
+      "reverseChargeHintForeign": "Geben Sie den Betrag ohne USt. ein. Sie melden und ziehen die Steuer selbst ab, der Beleg kommt in Abschnitt A.2 der Kontrollmeldung."
     },
     "noTenant": "Richten Sie zuerst Ihr Unternehmen ein.",
     "loadError": "Die Ausgaben konnten nicht geladen werden",
@@ -926,13 +927,15 @@
       "done": {
         "paid": "Als bezahlt markiert",
         "unpaid": "Als unbezahlt markiert",
-        "deleted": "Ausgabe gelöscht"
+        "deleted": "Ausgabe gelöscht",
+        "confirmed": "Ausgabe bestätigt"
       },
       "back": "Zurück",
       "needsReview": "Zu prüfen",
       "needsReviewHint": "Diese Ausgabe wurde aus einer Bankzahlung erstellt. Prüfen Sie Lieferant, USt.-Satz und Kategorie und speichern Sie sie dann – die Markierung verschwindet.",
       "reverseChargeEu": "Reverse-Charge – Leistung aus der EU",
-      "reverseChargeThird": "Reverse-Charge – Leistung aus einem Drittland"
+      "reverseChargeThird": "Reverse-Charge – Leistung aus einem Drittland",
+      "confirm": "Bestätigen"
     },
     "filters": {
       "receipt": "Beleg",

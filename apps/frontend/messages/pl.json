@@ -844,7 +844,7 @@
       "reverseChargeHintIdentified": "Wpisz kwotę bez VAT. VAT {rate} % wykazujesz w deklaracji VAT za miesiąc dokumentu i płacisz do 25. dnia następnego miesiąca. Jako osoba zidentyfikowana nie możesz go odliczyć.",
       "amountLabelReverseCharge": "Kwota bez VAT",
       "vatBreakdownReverseCharge": "Podstawa {base}, VAT do samonaliczenia {vat}",
-      "reverseChargeRequiredHint": "Sekcja B.1 wymaga NIP dostawcy i numeru dokumentu.",
+      "reverseChargeRequiredHint": "Raport kontrolny wymaga numeru VAT dostawcy i numeru dokumentu.",
       "datesSection": "Daty i płatność",
       "moreDetails": "Więcej szczegółów",
       "dueDateLabel": "Termin płatności",
@@ -863,7 +863,8 @@
       "aiOptInHint": "Bez zaznaczenia czytany jest tylko kod QR, bezpośrednio w przeglądarce, a resztę uzupełniasz sam.",
       "receiptKeptLocal": "Paragon został w przeglądarce. Po zapisaniu zostanie dołączony w postaci zaszyfrowanej.",
       "receiptWillEncrypt": "Po zapisaniu zostanie dołączony zaszyfrowany: {name}",
-      "receiptNotStored": "Koszt jest zapisany, ale nie udało się dołączyć paragonu. Dodaj go w szczegółach kosztu."
+      "receiptNotStored": "Koszt jest zapisany, ale nie udało się dołączyć paragonu. Dodaj go w szczegółach kosztu.",
+      "reverseChargeHintForeign": "Wpisz kwotę bez VAT. Podatek deklarujesz i odliczasz sam, a dokument trafi do sekcji A.2 raportu kontrolnego."
     },
     "noTenant": "Najpierw skonfiguruj swoją firmę.",
     "loadError": "Nie udało się wczytać wydatków",
@@ -926,13 +927,15 @@
       "done": {
         "paid": "Oznaczono jako zapłacony",
         "unpaid": "Oznaczono jako niezapłacony",
-        "deleted": "Wydatek usunięty"
+        "deleted": "Wydatek usunięty",
+        "confirmed": "Wydatek potwierdzony"
       },
       "back": "Wstecz",
       "needsReview": "Do sprawdzenia",
       "needsReviewHint": "Ten wydatek powstał z płatności bankowej. Sprawdź dostawcę, stawkę VAT i kategorię, a potem go zapisz – etykieta zniknie.",
       "reverseChargeEu": "Odwrotne obciążenie – usługa z UE",
-      "reverseChargeThird": "Odwrotne obciążenie – usługa spoza UE"
+      "reverseChargeThird": "Odwrotne obciążenie – usługa spoza UE",
+      "confirm": "Potwierdź"
     },
     "filters": {
       "receipt": "Dokument",

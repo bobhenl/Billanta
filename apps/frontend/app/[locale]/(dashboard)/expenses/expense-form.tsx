@@ -3,7 +3,7 @@
 import { type FormEvent, useEffect, useRef, useState, useTransition } from 'react';
 import { ChevronDown, Link2, Loader2, LockKeyhole, QrCode, ScanLine, Upload } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
-import { REVERSE_CHARGE_CODE_VALUES, isReverseChargeCode, isSealed } from '@faktur/cz-compliance';
+import { REVERSE_CHARGE_CODE_VALUES, isReverseChargeCode, isSealed, supplierOrigin } from '@faktur/cz-compliance';
 import { useRouter } from '@/i18n/navigation';
 import { buttonClass, inputClass } from '@/components/modal';
 import { toast } from '@/components/toaster';
@@ -83,6 +83,7 @@ export function ExpenseForm({
   const tCat = useTranslations('expenses.category');
   // Code names are shared with the invoice form.
   const tRc = useTranslations('invoiceForm.settings');
+  const tDetail = useTranslations('expenses.detail');
   const locale = useLocale();
   const router = useRouter();
   const fileRef = useRef<HTMLInputElement>(null);
@@ -132,6 +133,9 @@ export function ExpenseForm({
   const [reverseChargeCode, setReverseChargeCode] = useState(src?.reverseChargeCode ?? '');
   // Reverse charge needs a rate to self-assess; at 0 % there is nothing to report.
   const isReverseCharge = reverseCharge && Number(vatRate) > 0;
+  // A service from abroad is not § 92a: the return files it by the DIČ prefix (ř. 5 EU, ř. 12 elsewhere).
+  const rcOrigin = supplierOrigin({ supplierDic: supplierDic.trim() || null, supplierCountry: null });
+  const rcLabel = rcOrigin === 'eu' ? tDetail('reverseChargeEu') : rcOrigin === 'third_country' ? tDetail('reverseChargeThird') : t('reverseChargeLabel');
   const [moreOpen, setMoreOpen] = useState(
     Boolean(src?.supplierDic || src?.documentNumber || src?.variableSymbol || src?.note || src?.receiptFileUrl)
   );
@@ -267,7 +271,7 @@ export function ExpenseForm({
       amount: Number(amount),
       vatRate: Number(vatRate),
       reverseCharge: isReverseCharge,
-      reverseChargeCode: isReverseCharge && isReverseChargeCode(reverseChargeCode) ? reverseChargeCode : null,
+      reverseChargeCode: isReverseCharge && rcOrigin === 'domestic' && isReverseChargeCode(reverseChargeCode) ? reverseChargeCode : null,
       currency,
       expenseDate,
       dueDate: dueDate || null,
@@ -512,12 +516,17 @@ export function ExpenseForm({
                 onChange={(e) => setReverseCharge(e.target.checked)}
                 className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
               />
-              <InfoHint hint={identified ? t('reverseChargeHintIdentified', { rate: Number(vatRate) }) : t('reverseChargeHint')} label={t('reverseChargeLabel')} className="min-w-0">
-                <span className="font-medium">{t('reverseChargeLabel')}</span>
+              <InfoHint
+                hint={identified ? t('reverseChargeHintIdentified', { rate: Number(vatRate) }) : rcOrigin === 'domestic' ? t('reverseChargeHint') : t('reverseChargeHintForeign')}
+                label={rcLabel}
+                className="min-w-0"
+              >
+                <span className="font-medium">{rcLabel}</span>
               </InfoHint>
             </label>
           )}
-          {isReverseCharge && (
+          {/* The codes are the domestic § 92a kinds; a service from abroad has none. */}
+          {isReverseCharge && rcOrigin === 'domestic' && (
             <label className="mt-3 block">
               <span className={label}>{tRc('reverseChargeCode')}</span>
               <select className={field} value={reverseChargeCode} onChange={(e) => setReverseChargeCode(e.target.value)}>
@@ -580,7 +589,7 @@ export function ExpenseForm({
             </label>
             <label className="block">
               <span className={label}>{t('documentNumberLabel')}</span>
-              <input className={field} maxLength={64} required={isReverseCharge} value={documentNumber} onChange={(e) => setDocumentNumber(e.target.value)} />
+              <input className={field} maxLength={64} required={isReverseCharge && !identified} value={documentNumber} onChange={(e) => setDocumentNumber(e.target.value)} />
             </label>
             <label className="block">
               <span className={label}>{t('variableSymbolLabel')}</span>

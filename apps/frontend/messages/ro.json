@@ -844,7 +844,7 @@
       "reverseChargeHintIdentified": "Introduceți suma fără TVA. TVA-ul de {rate} % îl declarați în decontul de TVA pentru luna documentului și îl plătiți până la data de 25 a lunii următoare. Ca persoană identificată nu îl puteți deduce.",
       "amountLabelReverseCharge": "Sumă fără TVA",
       "vatBreakdownReverseCharge": "Bază {base}, TVA de autolichidat {vat}",
-      "reverseChargeRequiredHint": "Secțiunea B.1 necesită codul de TVA al furnizorului și numărul documentului.",
+      "reverseChargeRequiredHint": "Declarația de control are nevoie de codul TVA al furnizorului și de numărul documentului.",
       "datesSection": "Date și plată",
       "moreDetails": "Mai multe detalii",
       "dueDateLabel": "Scadență",
@@ -863,7 +863,8 @@
       "aiOptInHint": "Fără bifă se citește doar codul QR, direct în browser, iar restul completați dvs.",
       "receiptKeptLocal": "Bonul a rămas în browser. La salvare va fi atașat criptat.",
       "receiptWillEncrypt": "Va fi atașat criptat la salvare: {name}",
-      "receiptNotStored": "Cheltuiala este salvată, dar bonul nu a putut fi atașat. Adăugați-l pe pagina cheltuielii."
+      "receiptNotStored": "Cheltuiala este salvată, dar bonul nu a putut fi atașat. Adăugați-l pe pagina cheltuielii.",
+      "reverseChargeHintForeign": "Introduceți suma fără TVA. Declarați și deduceți taxa dvs., iar documentul intră în secțiunea A.2 a declarației de control."
     },
     "noTenant": "Configurați mai întâi firma.",
     "loadError": "Cheltuielile nu au putut fi încărcate",
@@ -926,13 +927,15 @@
       "done": {
         "paid": "Marcată ca plătită",
         "unpaid": "Marcată ca neplătită",
-        "deleted": "Cheltuiala a fost ștearsă"
+        "deleted": "Cheltuiala a fost ștearsă",
+        "confirmed": "Cheltuială confirmată"
       },
       "back": "Înapoi",
       "needsReview": "De verificat",
       "needsReviewHint": "Această cheltuială a fost creată dintr-o plată bancară. Verificați furnizorul, cota TVA și categoria, apoi salvați-o și eticheta dispare.",
       "reverseChargeEu": "Taxare inversă – serviciu din UE",
-      "reverseChargeThird": "Taxare inversă – serviciu din afara UE"
+      "reverseChargeThird": "Taxare inversă – serviciu din afara UE",
+      "confirm": "Confirmă"
     },
     "filters": {
       "receipt": "Document",

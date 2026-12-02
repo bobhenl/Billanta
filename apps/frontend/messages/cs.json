@@ -845,7 +845,7 @@
       "reverseChargeHintIdentified": "Zadejte částku bez DPH. Daň {rate} % přiznáte v přiznání k DPH za měsíc dokladu a zaplatíte do 25. dne dalšího měsíce. Odpočet si jako identifikovaná osoba neuplatníte.",
       "amountLabelReverseCharge": "Částka bez DPH",
       "vatBreakdownReverseCharge": "Základ {base}, DPH k přiznání {vat}",
-      "reverseChargeRequiredHint": "Oddíl B.1 potřebuje DIČ dodavatele a číslo dokladu.",
+      "reverseChargeRequiredHint": "Kontrolní hlášení potřebuje DIČ dodavatele a číslo dokladu.",
       "datesSection": "Data a úhrada",
       "moreDetails": "Další údaje",
       "dueDateLabel": "Splatnost",
@@ -864,7 +864,8 @@
       "aiOptInHint": "Bez zaškrtnutí se čte jen QR kód přímo v prohlížeči a ostatní pole vyplníte sami.",
       "receiptKeptLocal": "Účtenka zůstala v prohlížeči. Po uložení se k nákladu přiloží zašifrovaná.",
       "receiptWillEncrypt": "Po uložení se přiloží zašifrovaná: {name}",
-      "receiptNotStored": "Náklad je uložený, ale účtenku se nepodařilo přiložit. Přidejte ji v detailu nákladu."
+      "receiptNotStored": "Náklad je uložený, ale účtenku se nepodařilo přiložit. Přidejte ji v detailu nákladu.",
+      "reverseChargeHintForeign": "Zadejte částku bez DPH. Daň přiznáte i odečtete vy a doklad půjde do oddílu A.2 kontrolního hlášení."
     },
     "noTenant": "Nejdřív je potřeba založit firmu.",
     "loadError": "Výdaje se nepodařilo načíst",
@@ -927,13 +928,15 @@
       "done": {
         "paid": "Označeno jako uhrazené",
         "unpaid": "Vráceno na neuhrazené",
-        "deleted": "Výdaj smazán"
+        "deleted": "Výdaj smazán",
+        "confirmed": "Výdaj potvrzen"
       },
       "back": "Zpět",
       "needsReview": "Ke kontrole",
       "needsReviewHint": "Výdaj vznikl z bankovní platby. Zkontrolujte dodavatele, sazbu DPH a kategorii a uložte ho, tím štítek zmizí.",
       "reverseChargeEu": "Přenesená daňová povinnost – služba z EU (ř. 5 přiznání)",
-      "reverseChargeThird": "Přenesená daňová povinnost – služba ze třetí země (ř. 12 přiznání)"
+      "reverseChargeThird": "Přenesená daňová povinnost – služba ze třetí země (ř. 12 přiznání)",
+      "confirm": "Potvrdit"
     },
     "filters": {
       "receipt": "Účtenka",

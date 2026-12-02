@@ -137,7 +137,7 @@ export default async function ExpenseDetailPage(props: { params: Promise<{ id: s
       </div>
 
       <div className="mt-5">
-        <ExpenseActions id={expense.id} paid={Boolean(expense.paidAt)} />
+        <ExpenseActions id={expense.id} paid={Boolean(expense.paidAt)} needsReview={Boolean(expense.needsReview)} />
       </div>
 
       <div className="mt-4">
