@@ -2396,7 +2396,10 @@
             "Parcurgeți Protokol chyb. Corectați erorile, avertismentele sunt doar informative.",
             "Trimiteți prin căsuța de date sau cu semnătură electronică și păstrați confirmarea."
           ],
-          "responsibility": "Am verificat datele. Billanta întocmește declarația din documentele mele, dar eu răspund de conținutul și depunerea ei."
+          "responsibility": "Am verificat datele. Billanta întocmește declarația din documentele mele, dar eu răspund de conținutul și depunerea ei.",
+          "documents": "Documente",
+          "invoices": "Facturi",
+          "expenses": "Cheltuieli"
         }
       },
       "annual": {

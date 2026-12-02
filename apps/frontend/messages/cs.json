@@ -2403,7 +2403,10 @@
             "Projděte Protokol chyb. Chyby opravte, upozornění jsou jen informativní.",
             "Odešlete podání přes datovou schránku nebo s elektronickým podpisem a uložte si potvrzení."
           ],
-          "responsibility": "Zkontroloval(a) jsem údaje. Billanta přiznání sestavuje z mých dokladů, ale za jeho obsah a podání odpovídám já."
+          "responsibility": "Zkontroloval(a) jsem údaje. Billanta přiznání sestavuje z mých dokladů, ale za jeho obsah a podání odpovídám já.",
+          "documents": "Doklady",
+          "invoices": "Faktury",
+          "expenses": "Výdaje"
         }
       },
       "annual": {

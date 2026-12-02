@@ -2396,7 +2396,10 @@
             "Przejrzyj Protokol chyb. Popraw błędy, ostrzeżenia mają charakter informacyjny.",
             "Wyślij przez skrzynkę danych lub z podpisem elektronicznym i zachowaj potwierdzenie."
           ],
-          "responsibility": "Sprawdziłem(-am) dane. Billanta tworzy deklarację z moich dokumentów, ale za jej treść i złożenie odpowiadam ja."
+          "responsibility": "Sprawdziłem(-am) dane. Billanta tworzy deklarację z moich dokumentów, ale za jej treść i złożenie odpowiadam ja.",
+          "documents": "Dokumenty",
+          "invoices": "Faktury",
+          "expenses": "Wydatki"
         }
       },
       "annual": {

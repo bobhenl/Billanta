@@ -2396,7 +2396,10 @@
             "Reveja o Protokol chyb. Corrija os erros; os avisos são apenas informativos.",
             "Envie pela caixa de dados ou com assinatura eletrónica e guarde a confirmação."
           ],
-          "responsibility": "Verifiquei os dados. A Billanta prepara a declaração a partir dos meus documentos, mas sou eu o responsável pelo conteúdo e pela entrega."
+          "responsibility": "Verifiquei os dados. A Billanta prepara a declaração a partir dos meus documentos, mas sou eu o responsável pelo conteúdo e pela entrega.",
+          "documents": "Documentos",
+          "invoices": "Faturas",
+          "expenses": "Despesas"
         }
       },
       "annual": {

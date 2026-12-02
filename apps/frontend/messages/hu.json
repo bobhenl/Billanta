@@ -2396,7 +2396,10 @@
             "Nézze át a Protokol chyb listát. A hibákat javítsa, a figyelmeztetések csak tájékoztató jellegűek.",
             "Küldje el adatfiókon vagy elektronikus aláírással, és őrizze meg a visszaigazolást."
           ],
-          "responsibility": "Ellenőriztem az adatokat. A Billanta a bevallást a bizonylataimból állítja össze, de a tartalmáért és a benyújtásáért én felelek."
+          "responsibility": "Ellenőriztem az adatokat. A Billanta a bevallást a bizonylataimból állítja össze, de a tartalmáért és a benyújtásáért én felelek.",
+          "documents": "Bizonylatok",
+          "invoices": "Számlák",
+          "expenses": "Kiadások"
         }
       },
       "annual": {

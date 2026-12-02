@@ -2403,7 +2403,10 @@
             "Go through Protokol chyb. Fix the errors; warnings are for information only.",
             "Send it through your data box or with an electronic signature and keep the confirmation."
           ],
-          "responsibility": "I have checked the details. Billanta builds the return from my documents, but I am responsible for its content and for filing it."
+          "responsibility": "I have checked the details. Billanta builds the return from my documents, but I am responsible for its content and for filing it.",
+          "documents": "Documents",
+          "invoices": "Invoices",
+          "expenses": "Expenses"
         }
       },
       "annual": {

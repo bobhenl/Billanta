@@ -100,6 +100,10 @@ export function VatFilings({
   const periodText = monthly
     ? new Date(Number(year), Number(month) - 1, 1).toLocaleDateString(locale, { month: 'long', year: 'numeric' })
     : `${common('quarter', { q: quarter })} ${year}`;
+  // The documents behind the numbers, by the same dates the return uses (DUZP for invoices).
+  const firstMonth = monthly ? Number(month) : (Number(quarter) - 1) * 3 + 1;
+  const lastMonth = monthly ? firstMonth : firstMonth + 2;
+  const periodRange = `from=${year}-${String(firstMonth).padStart(2, '0')}-01&to=${year}-${String(lastMonth).padStart(2, '0')}-${String(new Date(Number(year), lastMonth, 0).getDate()).padStart(2, '0')}`;
   const money = new Intl.NumberFormat(locale, { style: 'currency', currency: sk ? 'EUR' : 'CZK', maximumFractionDigits: 0 });
 
   const nothingToReport = (key: string) => (identified && key === 'dp3' ? common('identified.nothingToReport') : t('nothingToReport'));
@@ -281,6 +285,16 @@ export function VatFilings({
               <dd className="font-medium">{t(`files.${pending.key}.title`)}</dd>
               <dt className="text-muted-foreground">{common('confirm.period')}</dt>
               <dd className="font-medium">{periodText}</dd>
+              <dt className="text-muted-foreground">{common('confirm.documents')}</dt>
+              <dd className="flex flex-wrap gap-x-3">
+                {/* A new tab keeps this dialog and the built file where they are. */}
+                <Link href={`/invoices?date_field=taxable&${periodRange}`} target="_blank" className="font-medium text-primary hover:underline">
+                  {common('confirm.invoices')}
+                </Link>
+                <Link href={`/expenses?date_field=expense&${periodRange}`} target="_blank" className="font-medium text-primary hover:underline">
+                  {common('confirm.expenses')}
+                </Link>
+              </dd>
               {pending.summary && (
                 <>
                   <dt className="text-muted-foreground">{common('confirm.office')}</dt>

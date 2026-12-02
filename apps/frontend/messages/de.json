@@ -2396,7 +2396,10 @@
             "Gehen Sie das Protokol chyb durch. Fehler beheben, Hinweise sind nur informativ.",
             "Senden Sie über die Datenbox oder mit elektronischer Signatur und bewahren Sie die Bestätigung auf."
           ],
-          "responsibility": "Ich habe die Angaben geprüft. Billanta erstellt die Erklärung aus meinen Belegen, für Inhalt und Einreichung bin aber ich verantwortlich."
+          "responsibility": "Ich habe die Angaben geprüft. Billanta erstellt die Erklärung aus meinen Belegen, für Inhalt und Einreichung bin aber ich verantwortlich.",
+          "documents": "Belege",
+          "invoices": "Rechnungen",
+          "expenses": "Ausgaben"
         }
       },
       "annual": {

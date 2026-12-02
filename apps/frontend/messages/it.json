@@ -2396,7 +2396,10 @@
             "Controlla il Protokol chyb. Correggi gli errori, gli avvisi sono solo informativi.",
             "Invia tramite casella dati o con firma elettronica e conserva la conferma."
           ],
-          "responsibility": "Ho controllato i dati. Billanta prepara la dichiarazione dai miei documenti, ma del contenuto e dell'invio rispondo io."
+          "responsibility": "Ho controllato i dati. Billanta prepara la dichiarazione dai miei documenti, ma del contenuto e dell'invio rispondo io.",
+          "documents": "Documenti",
+          "invoices": "Fatture",
+          "expenses": "Spese"
         }
       },
       "annual": {

@@ -2396,7 +2396,10 @@
             "Revise el Protokol chyb. Corrija los errores; los avisos son solo informativos.",
             "Envíelo por el buzón de datos o con firma electrónica y guarde la confirmación."
           ],
-          "responsibility": "He revisado los datos. Billanta prepara la declaración con mis documentos, pero yo respondo de su contenido y de su presentación."
+          "responsibility": "He revisado los datos. Billanta prepara la declaración con mis documentos, pero yo respondo de su contenido y de su presentación.",
+          "documents": "Documentos",
+          "invoices": "Facturas",
+          "expenses": "Gastos"
         }
       },
       "annual": {

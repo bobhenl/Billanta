@@ -2396,7 +2396,10 @@
             "Loop het Protokol chyb na. Herstel de fouten, waarschuwingen zijn alleen ter informatie.",
             "Verstuur via de databox of met een elektronische handtekening en bewaar de bevestiging."
           ],
-          "responsibility": "Ik heb de gegevens gecontroleerd. Billanta stelt de aangifte samen uit mijn documenten, maar ik ben verantwoordelijk voor de inhoud en het indienen."
+          "responsibility": "Ik heb de gegevens gecontroleerd. Billanta stelt de aangifte samen uit mijn documenten, maar ik ben verantwoordelijk voor de inhoud en het indienen.",
+          "documents": "Documenten",
+          "invoices": "Facturen",
+          "expenses": "Uitgaven"
         }
       },
       "annual": {

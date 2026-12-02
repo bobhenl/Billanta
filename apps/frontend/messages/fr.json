@@ -2396,7 +2396,10 @@
             "Parcourez le Protokol chyb. Corrigez les erreurs, les avertissements sont seulement informatifs.",
             "Envoyez via la boîte de données ou avec une signature électronique et gardez la confirmation."
           ],
-          "responsibility": "J'ai vérifié les données. Billanta établit la déclaration à partir de mes pièces, mais j'en reste responsable, contenu et dépôt compris."
+          "responsibility": "J'ai vérifié les données. Billanta établit la déclaration à partir de mes pièces, mais j'en reste responsable, contenu et dépôt compris.",
+          "documents": "Pièces",
+          "invoices": "Factures",
+          "expenses": "Dépenses"
         }
       },
       "annual": {
