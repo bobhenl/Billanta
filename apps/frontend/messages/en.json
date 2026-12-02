@@ -931,7 +931,9 @@
       },
       "back": "Back",
       "needsReview": "To review",
-      "needsReviewHint": "A bank rule created this expense from an outgoing payment. Check the supplier, VAT rate and category, then save it and the label goes away."
+      "needsReviewHint": "This expense was created from a bank payment. Check the supplier, VAT rate and category, then save it and the label goes away.",
+      "reverseChargeEu": "Reverse charge – service from the EU",
+      "reverseChargeThird": "Reverse charge – service from outside the EU"
     },
     "filters": {
       "receipt": "Receipt",

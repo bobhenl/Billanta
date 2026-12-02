@@ -930,7 +930,9 @@
       },
       "back": "Indietro",
       "needsReview": "Da verificare",
-      "needsReviewHint": "Questa spesa è stata creata da una regola bancaria a partire da un pagamento in uscita. Controlli fornitore, aliquota IVA e categoria, poi salvi e l’etichetta scompare."
+      "needsReviewHint": "Questa spesa è stata creata da un pagamento bancario. Controlla fornitore, aliquota IVA e categoria, poi salvala e l’etichetta scompare.",
+      "reverseChargeEu": "Inversione contabile – servizio dall’UE",
+      "reverseChargeThird": "Inversione contabile – servizio extra UE"
     },
     "filters": {
       "receipt": "Giustificativo",

@@ -930,7 +930,9 @@
       },
       "back": "Volver",
       "needsReview": "Para revisar",
-      "needsReviewHint": "Una regla bancaria ha creado este gasto a partir de un pago saliente. Compruebe el proveedor, el tipo de IVA y la categoría y guárdelo; la etiqueta desaparecerá."
+      "needsReviewHint": "Este gasto se creó a partir de un pago bancario. Revise el proveedor, el tipo de IVA y la categoría y guárdelo para que desaparezca la etiqueta.",
+      "reverseChargeEu": "Inversión del sujeto pasivo – servicio de la UE",
+      "reverseChargeThird": "Inversión del sujeto pasivo – servicio de fuera de la UE"
     },
     "filters": {
       "receipt": "Justificante",

@@ -930,7 +930,9 @@
       },
       "back": "Vissza",
       "needsReview": "Ellenőrizendő",
-      "needsReviewHint": "Ezt a költséget egy banki szabály hozta létre egy kimenő fizetésből. Ellenőrizze a szállítót, az ÁFA-kulcsot és a kategóriát, majd mentse el, és a címke eltűnik."
+      "needsReviewHint": "Ez a kiadás banki fizetésből jött létre. Ellenőrizze a szállítót, az áfakulcsot és a kategóriát, majd mentse, és a címke eltűnik.",
+      "reverseChargeEu": "Fordított adózás – szolgáltatás az EU-ból",
+      "reverseChargeThird": "Fordított adózás – szolgáltatás EU-n kívülről"
     },
     "filters": {
       "receipt": "Bizonylat",

@@ -930,7 +930,9 @@
       },
       "back": "Zurück",
       "needsReview": "Zu prüfen",
-      "needsReviewHint": "Eine Bankregel hat diese Ausgabe aus einem Zahlungsausgang erstellt. Prüfen Sie Lieferant, USt.-Satz und Kategorie und speichern Sie sie dann – die Markierung verschwindet."
+      "needsReviewHint": "Diese Ausgabe wurde aus einer Bankzahlung erstellt. Prüfen Sie Lieferant, USt.-Satz und Kategorie und speichern Sie sie dann – die Markierung verschwindet.",
+      "reverseChargeEu": "Reverse-Charge – Leistung aus der EU",
+      "reverseChargeThird": "Reverse-Charge – Leistung aus einem Drittland"
     },
     "filters": {
       "receipt": "Beleg",

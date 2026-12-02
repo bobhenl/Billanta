@@ -930,7 +930,9 @@
       },
       "back": "Terug",
       "needsReview": "Te controleren",
-      "needsReviewHint": "Een bankregel heeft deze uitgave gemaakt uit een uitgaande betaling. Controleer de leverancier, het btw-tarief en de categorie en sla op; dan verdwijnt het label."
+      "needsReviewHint": "Deze uitgave is gemaakt van een bankbetaling. Controleer leverancier, btw-tarief en categorie en sla haar op, dan verdwijnt het label.",
+      "reverseChargeEu": "Verleggingsregeling – dienst uit de EU",
+      "reverseChargeThird": "Verleggingsregeling – dienst van buiten de EU"
     },
     "filters": {
       "receipt": "Bewijsstuk",

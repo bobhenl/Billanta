@@ -930,7 +930,9 @@
       },
       "back": "Voltar",
       "needsReview": "Por rever",
-      "needsReviewHint": "Uma regra bancária criou esta despesa a partir de um pagamento efetuado. Verifique o fornecedor, a taxa de IVA e a categoria e depois guarde-a; a etiqueta desaparece."
+      "needsReviewHint": "Esta despesa foi criada a partir de um pagamento bancário. Verifique o fornecedor, a taxa de IVA e a categoria e guarde-a para a etiqueta desaparecer.",
+      "reverseChargeEu": "Autoliquidação – serviço da UE",
+      "reverseChargeThird": "Autoliquidação – serviço de fora da UE"
     },
     "filters": {
       "receipt": "Comprovativo",

@@ -931,7 +931,9 @@
       },
       "back": "Zpět",
       "needsReview": "Ke kontrole",
-      "needsReviewHint": "Výdaj vytvořilo bankovní pravidlo z odchozí platby. Zkontrolujte dodavatele, sazbu DPH a kategorii a uložte ho, tím štítek zmizí."
+      "needsReviewHint": "Výdaj vznikl z bankovní platby. Zkontrolujte dodavatele, sazbu DPH a kategorii a uložte ho, tím štítek zmizí.",
+      "reverseChargeEu": "Přenesená daňová povinnost – služba z EU (ř. 5 přiznání)",
+      "reverseChargeThird": "Přenesená daňová povinnost – služba ze třetí země (ř. 12 přiznání)"
     },
     "filters": {
       "receipt": "Účtenka",

@@ -8,7 +8,7 @@ import { apiFetch, ApiError, NotSignedInError } from '@/lib/api-client';
 import { formatDate, formatMoney } from '@/lib/invoice-ui';
 import { EXPENSE_STATE_CLASSES, expenseState, isKnownCategory, vatOfGross, type Expense } from '@/lib/expense-ui';
 import { cn } from '@/lib/utils';
-import { isReverseChargeCode } from '@faktur/cz-compliance';
+import { isReverseChargeCode, supplierOrigin } from '@faktur/cz-compliance';
 import { AttachmentsPanel, type Attachment } from '../../invoices/[id]/attachments-panel';
 import { ExpenseActions } from './expense-actions';
 import { RecordLock } from '@/components/record-lock';
@@ -77,6 +77,8 @@ export default async function ExpenseDetailPage(props: { params: Promise<{ id: s
   const rate = Number(expense.vatRate);
   // Reverse charge: the amount is the net and the self-assessed VAT comes on top (as in the form).
   const reverseCharge = expense.reverseCharge && rate > 0;
+  // The VAT return files it by where the supplier is (its DIČ prefix), so say which kind it is.
+  const origin = reverseCharge ? supplierOrigin({ supplierDic: expense.supplierDic ?? null, supplierCountry: null }) : null;
   const vat = reverseCharge ? Math.round(amount * rate) / 100 : vatOfGross(amount, rate);
   const base = reverseCharge ? amount : amount - vat;
   const money = (n: number) => formatMoney(n, expense.currency, locale);
@@ -161,7 +163,11 @@ export default async function ExpenseDetailPage(props: { params: Promise<{ id: s
                   <dd className="mt-1 truncate text-lg font-bold tabular-nums"><span className="amount">{money(vat)}</span></dd>
                 </div>
               </dl>
-              {reverseCharge && <p className="mt-2 text-xs text-muted-foreground">{tForm('reverseChargeLabel')}</p>}
+              {reverseCharge && (
+                <p className="mt-2 text-xs text-muted-foreground">
+                  {origin === 'eu' ? t('reverseChargeEu') : origin === 'third_country' ? t('reverseChargeThird') : tForm('reverseChargeLabel')}
+                </p>
+              )}
             </div>
           )}
 

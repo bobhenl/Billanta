@@ -930,7 +930,9 @@
       },
       "back": "Wstecz",
       "needsReview": "Do sprawdzenia",
-      "needsReviewHint": "Ten wydatek utworzyła reguła bankowa z płatności wychodzącej. Sprawdź dostawcę, stawkę VAT i kategorię, a potem go zapisz – etykieta zniknie."
+      "needsReviewHint": "Ten wydatek powstał z płatności bankowej. Sprawdź dostawcę, stawkę VAT i kategorię, a potem go zapisz – etykieta zniknie.",
+      "reverseChargeEu": "Odwrotne obciążenie – usługa z UE",
+      "reverseChargeThird": "Odwrotne obciążenie – usługa spoza UE"
     },
     "filters": {
       "receipt": "Dokument",

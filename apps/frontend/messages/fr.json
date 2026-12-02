@@ -930,7 +930,9 @@
       },
       "back": "Retour",
       "needsReview": "À vérifier",
-      "needsReviewHint": "Une règle bancaire a créé cette dépense à partir d’un paiement sortant. Vérifiez le fournisseur, le taux de TVA et la catégorie, puis enregistrez : l’étiquette disparaîtra."
+      "needsReviewHint": "Cette dépense a été créée à partir d’un paiement bancaire. Vérifiez le fournisseur, le taux de TVA et la catégorie, puis enregistrez-la et l’étiquette disparaît.",
+      "reverseChargeEu": "Autoliquidation – service de l’UE",
+      "reverseChargeThird": "Autoliquidation – service hors UE"
     },
     "filters": {
       "receipt": "Justificatif",

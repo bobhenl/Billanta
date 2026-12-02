@@ -930,7 +930,9 @@
       },
       "back": "Înapoi",
       "needsReview": "De verificat",
-      "needsReviewHint": "O regulă bancară a creat această cheltuială dintr-o plată ieșită. Verificați furnizorul, cota de TVA și categoria, apoi salvați-o, iar eticheta dispare."
+      "needsReviewHint": "Această cheltuială a fost creată dintr-o plată bancară. Verificați furnizorul, cota TVA și categoria, apoi salvați-o și eticheta dispare.",
+      "reverseChargeEu": "Taxare inversă – serviciu din UE",
+      "reverseChargeThird": "Taxare inversă – serviciu din afara UE"
     },
     "filters": {
       "receipt": "Document",
