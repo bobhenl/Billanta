@@ -1,0 +1,262 @@
+import { BadRequestException, ConflictException, Inject, Injectable, Logger, ServiceUnavailableException } from "@nestjs/common";
+import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
+import type Stripe from "stripe";
+import * as schema from "../../drizzle/schema";
+import { addonHoldings, syncCardAddons } from "./addons.repository";
+import { addonProformaAmounts, platformBillingEntity, type ProformaMonths } from "./bank-transfer";
+import { assertBusinessBuyer, businessBuyerStatus } from "./business-buyer";
+import { planSummary } from "./plan-access";
+import {
+  PACKS,
+  PACK_KEYS,
+  RECURRING_ADDON_KEYS,
+  addonOnPlan,
+  addonPeriodPriceMinor,
+  addonPriceList,
+  addonUnitPriceMinor,
+  packOnPlan,
+  type PackKey,
+  type PlanCurrency,
+  type RecurringAddonKey,
+} from "./plans";
+import { STRIPE_CLIENT } from "./stripe-client.provider";
+import { cardAddonItems, subscriptionItem } from "./stripe-subscription";
+import { SubscriptionService } from "./subscription.service";
+import { usageDay } from "./usage";
+import { packBalances } from "./usage.repository";
+
+type TenantDb = PostgresJsDatabase<typeof schema>;
+
+/** UI languages; Stripe gets the ones it has, the rest fall back to "auto". */
+const SITE_LOCALES = ["cs", "sk", "en", "de", "pl", "uk", "hu", "ro", "fr", "es", "it", "nl", "pt"] as const;
+const STRIPE_LOCALES = new Set(["cs", "sk", "en", "de", "pl", "hu", "ro", "fr", "es", "it", "nl", "pt"]);
+
+const PACK_NAMES: Record<PackKey, string> = {
+  documents: "Billanta: 10 documents",
+  ai_credits: "Billanta: 50 AI credits",
+  api_requests: "Billanta: 10,000 API requests",
+  vat_filings: "Billanta: VAT filing download",
+  accounting_export: "Billanta: accountant export",
+};
+const ADDON_NAMES: Record<RecurringAddonKey, string> = {
+  extra_user: "Billanta: extra user",
+  extra_partner: "Billanta: extra net-income partner",
+  company_slots: "Billanta: 10 more companies",
+};
+
+function siteUrl(): string {
+  return (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3100").replace(/\/$/, "");
+}
+
+function siteLocale(locale: string | undefined): string {
+  return (SITE_LOCALES as readonly string[]).includes(locale ?? "") ? locale! : "cs";
+}
+
+/**
+ * Packs (one-off, kept until used up) and recurring add-ons (extra users,
+ * partners, company slots). Card packs are a Checkout in payment mode and
+ * are credited by the webhook; card add-ons are extra items of the live
+ * subscription; both can be paid by transfer through a proforma, credited
+ * when a platform admin marks it paid. Sold to businesses only, like plans.
+ */
+@Injectable()
+export class AddonsService {
+  private readonly logger = new Logger(AddonsService.name);
+
+  constructor(
+    @Inject(STRIPE_CLIENT) private readonly stripe: Stripe,
+    private readonly subscriptions: SubscriptionService,
+  ) {}
+
+  async status(db: TenantDb, tenantId: string) {
+    const t = await this.subscriptions.tenant(db, tenantId);
+    const summary = planSummary(t, new Date());
+    const today = usageDay();
+    const payee = platformBillingEntity();
+    const holdings = await addonHoldings(db, tenantId, today);
+    const onCard = summary.source === "subscription" && Boolean(t.stripeSubscriptionId);
+    return {
+      plan: summary.plan,
+      prices: addonPriceList(),
+      balances: await packBalances(db, tenantId),
+      packs: holdings.packs.map((p) => ({ ...p, left: p.units - p.used })),
+      addons: holdings.addons,
+      card: {
+        enabled: this.subscriptions.stripeConfigured,
+        // Card add-ons ride on the plan's subscription, in its currency and interval.
+        subscription: onCard ? { currency: t.subscriptionCurrency, interval: t.subscriptionInterval } : null,
+      },
+      bankTransfer: payee
+        ? {
+            enabled: true,
+            vatRate: payee.vatRate,
+            packs: Object.fromEntries(PACK_KEYS.map((k) => [k, addonProformaAmounts({ kind: "pack", key: k }, 1, payee.vatRate)])),
+            monthly: Object.fromEntries(
+              RECURRING_ADDON_KEYS.map((k) => [k, addonProformaAmounts({ kind: "addon", key: k, months: 1 }, 1, payee.vatRate)]),
+            ),
+            yearly: Object.fromEntries(
+              RECURRING_ADDON_KEYS.map((k) => [k, addonProformaAmounts({ kind: "addon", key: k, months: 12 }, 1, payee.vatRate)]),
+            ),
+          }
+        : { enabled: false },
+      buyer: businessBuyerStatus(t),
+    };
+  }
+
+  /** The tenant, refused unless it may buy `item` on its current plan. */
+  private async buyer(db: TenantDb, tenantId: string, item: { kind: "pack"; key: PackKey } | { kind: "addon"; key: RecurringAddonKey }) {
+    const t = await this.subscriptions.tenant(db, tenantId);
+    const plan = planSummary(t, new Date()).plan;
+    const fits = item.kind === "pack" ? packOnPlan(item.key, plan) : addonOnPlan(item.key, plan);
+    if (!fits) throw new ConflictException(item.kind === "pack" ? "pack_not_on_plan" : "addon_not_on_plan");
+    await assertBusinessBuyer(t);
+    return t;
+  }
+
+  /** Stripe Checkout in payment mode; the webhook credits the pack once it is paid. */
+  async packCheckout(
+    db: TenantDb,
+    tenantId: string,
+    email: string | undefined,
+    input: { pack: PackKey; quantity: number; currency: PlanCurrency; locale?: string },
+  ): Promise<{ url: string }> {
+    if (!this.subscriptions.stripeConfigured) throw new ServiceUnavailableException("billing_not_configured");
+    const t = await this.buyer(db, tenantId, { kind: "pack", key: input.pack });
+    const lang = siteLocale(input.locale);
+    const metadata = { tenantId, purpose: "pack", pack: input.pack, quantity: String(input.quantity) };
+    const session = await this.stripe.checkout.sessions.create({
+      mode: "payment",
+      client_reference_id: tenantId,
+      metadata,
+      payment_intent_data: { metadata },
+      line_items: [
+        {
+          quantity: input.quantity,
+          price_data: {
+            currency: input.currency.toLowerCase(),
+            unit_amount: addonUnitPriceMinor({ kind: "pack", key: input.pack }, input.currency),
+            product_data: { name: PACK_NAMES[input.pack] },
+          },
+        },
+      ],
+      ...(t.stripeCustomerId
+        ? { customer: t.stripeCustomerId, customer_update: { address: "auto" as const, name: "auto" as const } }
+        : { customer_creation: "always" as const, ...(email ? { customer_email: email } : {}) }),
+      // A paid invoice is the tax document for a one-off payment.
+      invoice_creation: { enabled: true, invoice_data: { metadata } },
+      billing_address_collection: "required",
+      tax_id_collection: { enabled: true },
+      locale: STRIPE_LOCALES.has(lang) ? (lang as Stripe.Checkout.SessionCreateParams.Locale) : "auto",
+      success_url: `${siteUrl()}/${lang}/billing?pack=success#addons`,
+      cancel_url: `${siteUrl()}/${lang}/billing?pack=canceled#addons`,
+    });
+    if (!session.url) throw new ServiceUnavailableException("billing_not_configured");
+    return { url: session.url };
+  }
+
+  /** A proforma for `quantity` packs, with the transfer surcharge; credited when paid. */
+  async packTransfer(db: TenantDb, tenantId: string, userId: string | undefined, pack: PackKey, quantity: number) {
+    const payee = platformBillingEntity();
+    if (!payee) throw new ServiceUnavailableException("bank_transfer_not_configured");
+    await this.buyer(db, tenantId, { kind: "pack", key: pack });
+    const amounts = addonProformaAmounts({ kind: "pack", key: pack }, quantity, payee.vatRate);
+    const number = await this.subscriptions.issueProforma(db, tenantId, userId, {
+      kind: "pack",
+      item: pack,
+      months: 0,
+      quantity,
+      units: PACKS[pack].units * quantity,
+      ...amounts,
+    });
+    this.logger.log(`tenant ${tenantId} requested proforma ${number} (${quantity}x ${pack} pack)`);
+    return this.proforma(db, tenantId, number);
+  }
+
+  /** A proforma for `quantity` units of an add-on for a month or a year. */
+  async addonTransfer(db: TenantDb, tenantId: string, userId: string | undefined, addon: RecurringAddonKey, quantity: number, months: ProformaMonths) {
+    const payee = platformBillingEntity();
+    if (!payee) throw new ServiceUnavailableException("bank_transfer_not_configured");
+    await this.buyer(db, tenantId, { kind: "addon", key: addon });
+    const amounts = addonProformaAmounts({ kind: "addon", key: addon, months }, quantity, payee.vatRate);
+    const number = await this.subscriptions.issueProforma(db, tenantId, userId, {
+      kind: "addon",
+      item: addon,
+      months,
+      quantity,
+      units: null,
+      ...amounts,
+    });
+    this.logger.log(`tenant ${tenantId} requested proforma ${number} (${quantity}x ${addon}, ${months} months)`);
+    return this.proforma(db, tenantId, number);
+  }
+
+  private async proforma(db: TenantDb, tenantId: string, number: string) {
+    const list = await this.subscriptions.proformas(db, tenantId);
+    return list.find((p) => p.number === number) ?? null;
+  }
+
+  /**
+   * Sets how many units of a recurring add-on the card subscription carries;
+   * 0 removes it. More units are charged right away for the rest of the
+   * period; fewer are credited on the next invoice. Cancelling is always
+   * allowed, even when the plan no longer takes the add-on.
+   */
+  async setCardAddon(db: TenantDb, tenantId: string, addon: RecurringAddonKey, quantity: number) {
+    if (quantity > 0) await this.buyer(db, tenantId, { kind: "addon", key: addon });
+    const { sub } = await this.subscriptions.liveSubscription(db, tenantId);
+    if (sub.status === "past_due") throw new ConflictException("subscription_past_due");
+    const plan = subscriptionItem(sub);
+    const currency = plan?.price.currency.toUpperCase();
+    const rawInterval: string | undefined = plan?.price.recurring?.interval;
+    const interval = rawInterval === "month" || rawInterval === "year" ? rawInterval : null;
+    if (!plan || (currency !== "CZK" && currency !== "EUR") || !interval) {
+      throw new BadRequestException("subscription_not_changeable");
+    }
+    const current = sub.items.data.find((i) => i.metadata?.addon === addon) ?? null;
+    const was = current?.quantity ?? 0;
+    if (quantity === was) throw new ConflictException("addon_unchanged");
+    const proration_behavior = quantity > was ? "always_invoice" : "create_prorations";
+
+    if (!current) {
+      await this.stripe.subscriptionItems.create({
+        subscription: sub.id,
+        quantity,
+        metadata: { addon },
+        price_data: {
+          currency: plan.price.currency,
+          product: await this.addonProduct(addon),
+          unit_amount: addonPeriodPriceMinor(addon, currency, interval),
+          recurring: { interval },
+        },
+        proration_behavior,
+      });
+    } else if (quantity === 0) {
+      await this.stripe.subscriptionItems.del(current.id, { proration_behavior });
+    } else {
+      await this.stripe.subscriptionItems.update(current.id, { quantity, proration_behavior });
+    }
+    const updated = await this.stripe.subscriptions.retrieve(sub.id);
+    // The webhook does the same; writing now keeps the page right before it arrives.
+    await syncCardAddons(db, tenantId, cardAddonItems(updated), usageDay());
+    this.logger.log(`tenant ${tenantId} set ${addon} to ${quantity} on ${sub.id}`);
+    return this.status(db, tenantId);
+  }
+
+  /**
+   * One Stripe product per add-on with a fixed id, created the first time
+   * it is sold, so no price or product ids have to be configured.
+   */
+  private async addonProduct(addon: RecurringAddonKey): Promise<string> {
+    const id = `billanta_addon_${addon}`;
+    const existing = await this.stripe.products.retrieve(id).catch(() => null);
+    if (existing) return existing.id;
+    try {
+      return (await this.stripe.products.create({ id, name: ADDON_NAMES[addon], metadata: { addon } })).id;
+    } catch (err) {
+      // Created by a parallel request in the meantime.
+      const again = await this.stripe.products.retrieve(id).catch(() => null);
+      if (again) return again.id;
+      throw err;
+    }
+  }
+}

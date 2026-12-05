@@ -149,6 +149,18 @@ describe("SubscriptionService card subscription", () => {
     );
   });
 
+  it("moves the add-on items to the new interval with the plan", async () => {
+    const addon = { id: "si_u", quantity: 2, metadata: { addon: "extra_user" }, price: { currency: "czk", product: "billanta_addon_extra_user", recurring: { interval: "month" } } };
+    const sub = live();
+    const { service, stripe, db } = setup({ ...sub, items: { data: [addon, ...sub.items.data] } });
+    await service.changeInterval(db as never, "tenant-1", "year");
+    const params = stripe.subscriptions.update.mock.calls[0][1] as { items: { id: string; price_data: { unit_amount: number } }[] };
+    expect(params.items.map((i) => [i.id, i.price_data.unit_amount])).toEqual([
+      ["si_1", 239 * 12 * 100],
+      ["si_u", 79 * 12 * 100],
+    ]);
+  });
+
   it("refuses to switch to the interval it already has, or while a payment is overdue", async () => {
     await expect(setup(live()).service.changeInterval({} as never, "tenant-1", "month")).rejects.toMatchObject({ message: "same_interval" });
     await expect(setup(live({ status: "past_due" })).service.changeInterval({} as never, "tenant-1", "year")).rejects.toMatchObject({

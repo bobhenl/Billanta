@@ -3,9 +3,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   loadPlanSummary: vi.fn(),
-  consumeUsage: vi.fn(),
+  consumeUsage: vi.fn<(...args: unknown[]) => Promise<{ ok: boolean; count: number }>>(),
   readUsage: vi.fn(async (_db: unknown, _t: string, _metrics: string[], _period: string) => [] as { metric: string; count: number }[]),
-  spendPack: vi.fn(async (): Promise<string | null> => null),
+  spendPack: vi.fn(async (..._args: unknown[]): Promise<string | null> => null),
   packBalances: vi.fn(async (): Promise<Record<string, number>> => ({})),
   activeAddons: vi.fn(async (): Promise<Record<string, number>> => ({})),
 }));

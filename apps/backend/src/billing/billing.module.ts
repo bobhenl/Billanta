@@ -1,6 +1,8 @@
 import { Module } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
 import { PlatformAdminGuard } from "../partners/platform-admin.guard";
+import { AddonsController } from "./addons.controller";
+import { AddonsService } from "./addons.service";
 import { AdminBillingController, AdminBillingService } from "./admin-billing.controller";
 import { BillingController } from "./billing.controller";
 import { BillingService } from "./billing.service";
@@ -18,8 +20,9 @@ import { WelcomeTrialModule } from "./welcome-trial.module";
 
 @Module({
   imports: [WelcomeTrialModule],
-  controllers: [BillingController, SubscriptionController, AdminBillingController],
+  controllers: [BillingController, SubscriptionController, AddonsController, AdminBillingController],
   providers: [
+    AddonsService,
     BillingService,
     GopayClient,
     TenantBillingRepository,

@@ -19,6 +19,7 @@ import {
   BANK_TRANSFER_SURCHARGE_PERCENT,
   CARD_TRIAL_DAYS,
   PLAN_PRICES_MINOR,
+  addonPeriodPriceMinor,
   cardTrialEnabled,
   isPaidPlan,
   periodPriceMinor,
@@ -28,7 +29,7 @@ import {
   type PlanCurrency,
 } from "./plans";
 import { STRIPE_CLIENT } from "./stripe-client.provider";
-import { stripeSubscriptionDetails, subscriptionItem } from "./stripe-subscription";
+import { cardAddonItems, stripeSubscriptionDetails, subscriptionItem } from "./stripe-subscription";
 import { WelcomeTrialService } from "./welcome-trial.service";
 import type { CardTrialOutcome } from "./welcome-trial";
 
@@ -78,11 +79,11 @@ export class SubscriptionService {
     private readonly welcomeTrial: WelcomeTrialService,
   ) {}
 
-  private get stripeConfigured(): boolean {
+  get stripeConfigured(): boolean {
     return Boolean(this.config.get<string>("STRIPE_SECRET_KEY"));
   }
 
-  private async tenant(db: TenantDb, tenantId: string) {
+  async tenant(db: TenantDb, tenantId: string) {
     const [t] = await db.select().from(schema.tenants).where(eq(schema.tenants.id, tenantId)).limit(1);
     if (!t) throw new BadRequestException("tenant_not_found");
     return t;
@@ -280,9 +281,9 @@ export class SubscriptionService {
    * The company's live Stripe subscription. The stored id is checked against
    * the company's own customer, so a stale or foreign id can't be acted on;
    * without one (subscribed before 0063) the customer's subscriptions are
-   * searched for the one still running.
+   * searched for the one still running. AddonsService adds its items to it.
    */
-  private async liveSubscription(db: TenantDb, tenantId: string) {
+  async liveSubscription(db: TenantDb, tenantId: string) {
     if (!this.stripeConfigured) throw new ServiceUnavailableException("billing_not_configured");
     const t = await this.tenant(db, tenantId);
     if (!t.stripeCustomerId) throw new BadRequestException("no_stripe_customer");
@@ -349,18 +350,32 @@ export class SubscriptionService {
     const plan = isPaidPlan(metaPlan) ? metaPlan : t.subscriptionPlan;
     const currency = item.price.currency.toUpperCase();
     if (!isPaidPlan(plan) || (currency !== "CZK" && currency !== "EUR")) throw new BadRequestException("subscription_not_changeable");
-    const product = typeof item.price.product === "string" ? item.price.product : item.price.product.id;
+    const productOf = (i: Stripe.SubscriptionItem) => (typeof i.price.product === "string" ? i.price.product : i.price.product.id);
+    // Stripe wants one interval per subscription, so add-on items move with the plan.
+    const addonItems = cardAddonItems(sub).map((a) => {
+      const addonItem = sub.items.data.find((i) => i.id === a.stripeItemId)!;
+      return {
+        id: a.stripeItemId,
+        price_data: {
+          currency: item.price.currency,
+          product: productOf(addonItem),
+          unit_amount: addonPeriodPriceMinor(a.addon, currency, interval),
+          recurring: { interval },
+        },
+      };
+    });
     const updated = await this.stripe.subscriptions.update(sub.id, {
       items: [
         {
           id: item.id,
           price_data: {
             currency: item.price.currency,
-            product,
+            product: productOf(item),
             unit_amount: periodPriceMinor(plan, currency, interval),
             recurring: { interval },
           },
         },
+        ...addonItems,
       ],
       proration_behavior: "always_invoice",
       metadata: { ...sub.metadata, interval },
