@@ -54,7 +54,9 @@ export type HolidayKey =
   | 'freedomDemocracy'
   | 'christmasEve'
   | 'christmasDay'
-  | 'stStephen';
+  | 'stStephen'
+  /** A holiday from a country pack, which lists dates without names. */
+  | 'publicHoliday';
 
 type Rule = {
   key: HolidayKey;

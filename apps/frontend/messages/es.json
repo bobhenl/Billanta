@@ -792,7 +792,8 @@
       "forget": "Olvidar la clave en este navegador",
       "forgotten": "La clave se ha borrado de este navegador. El texto completo está en el enlace del correo original."
     },
-    "confidentialAmount": "Importe confidencial"
+    "confidentialAmount": "Importe confidencial",
+    "paymentDisclaimerEpc": "Este es un código QR estándar para transferencia SEPA (EPC QR), no un pago con tarjeta."
   },
   "expenses": {
     "title": "Gastos",
@@ -2159,7 +2160,8 @@
         "residenceHint": "Su domicilio permanente, si es distinto de la dirección del negocio. Las autoridades registran a una persona física por su domicilio, así que las declaraciones lo usan en lugar de la dirección del negocio. Déjelo vacío si es el mismo.",
         "contact": "Contacto para la administración",
         "contactHint": "Correo y teléfono que se escriben en las declaraciones (IVA y otras). No se imprimen en las facturas. Si los deja vacíos, se usa el contacto de la empresa."
-      }
+      },
+      "taxIdInvalid": "{label} no es válido."
     },
     "team": {
       "title": "Equipo",

@@ -7,6 +7,7 @@ import {
   documentKeyWrap,
   generateIsdocXml,
   generateUblInvoiceXml,
+  isLegacyCountry,
   validatePeppolInvoice,
   type PeppolIssue,
   type RequirementIssue,
@@ -64,7 +65,7 @@ import { paymentDraftDescriptionAlwaysOf, paymentDraftDescriptionOf } from "../t
 import { BRAND_CREDIT_TENANT_FIELDS, brandCreditFor, creditLangOf } from "./brand-credit";
 import { amountLeftToPay, isRemindableDocument } from "./invoice-reminders.util";
 import { appendNoteLine } from "../bank-reconciliation/payment-note";
-import { tenantHomeCurrencyOf } from "../tenants/home-currency";
+import { assertLegacyCountry, tenantHomeCurrencyOf, tenantTaxCountry } from "../tenants/home-currency";
 import type { AuthenticatedUser } from "../tenancy/tenant-context.middleware";
 import { lockBlocks } from "./invoice-lock";
 import { lockWidens, mayChangeLock, visibilityError } from "../tenancy/visibility";
@@ -412,7 +413,8 @@ export class InvoicesService {
       if (prefs.attachPdf) {
         attachments.push({ filename: `${base}.pdf`, content: await this.generateInvoicePdf(db, tenantId, invoice.id), contentType: "application/pdf" });
       }
-      if (prefs.attachIsdoc) {
+      // ISDOC is Czech; a pack-country company's e-mail goes out with the PDF only.
+      if (prefs.attachIsdoc && isLegacyCountry(tenantTaxCountry(liveTenant))) {
         const xml = await this.generateInvoiceIsdoc(db, tenantId, invoice.id);
         attachments.push({ filename: `${base}.isdoc`, content: Buffer.from(xml, "utf8"), contentType: "application/xml" });
       }
@@ -2630,6 +2632,8 @@ export class InvoicesService {
       tenantId,
       invoiceId,
     );
+    // ISDOC is the Czech format with Czech tax fields; a company of another country has none.
+    assertLegacyCountry(tenant);
     assertAmountsReadable(invoice);
     const totals = computeVatBreakdown(lineItems, { reverseCharge: invoice.reverseCharge });
     const input = buildIsdocInvoiceInput(invoice, contact, tenant, lineItems, totals);
@@ -2665,6 +2669,7 @@ export class InvoicesService {
     invoiceId: string,
   ): Promise<{ filename: string; input: IsdocInvoiceInput; sealedAmounts: SealedInputAmounts | null }> {
     const { invoice, contact, tenant, lineItems, related } = await this.loadIssuedInvoiceForDocument(db, tenantId, invoiceId);
+    assertLegacyCountry(tenant);
     const totals = computeVatBreakdown(lineItems, { reverseCharge: invoice.reverseCharge });
     const input = buildIsdocInvoiceInputSealed(invoice, contact, tenant, lineItems, totals);
     const deposit = proformaDeposit(invoice, related);

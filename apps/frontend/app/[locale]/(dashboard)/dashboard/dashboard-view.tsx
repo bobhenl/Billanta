@@ -51,7 +51,7 @@ import {
   type TaxDeadline,
   type TaxDeadlineKind
 } from '@/lib/tax-deadlines';
-import { advanceForDeadline, homeCurrencyOf, isTaxAdvanceKind } from '@faktur/cz-compliance';
+import { advanceForDeadline, countryFeatures, homeCurrencyForCountry, isTaxAdvanceKind } from '@faktur/cz-compliance';
 import type { TaxAdvances } from '@/lib/vat-status';
 import { formatElapsed, formatMinutes, type TimeSummary } from '@/lib/time-ui';
 
@@ -387,11 +387,11 @@ export function DashboardView({
       {taxReturnYear != null && <TaxReturnNudge year={taxReturnYear} />}
       {referral && <ReferralNudge {...referral} />}
       {time && <TimeCard time={time} />}
-      {config.showTaxDeadlines && <TaxDeadlines kinds={taxKindsOf(config, profile)} profile={profile} advances={advances} amounts={config.taxAmounts ?? {}} country={country} abilities={abilities} />}
-      {country !== 'SK' && (config.showFxRates ?? true) && <FxRates currencies={config.fxCurrencies ?? DEFAULT_FX} />}
+      {config.showTaxDeadlines && countryFeatures(country).taxDeadlines && <TaxDeadlines kinds={taxKindsOf(config, profile)} profile={profile} advances={advances} amounts={config.taxAmounts ?? {}} country={country} abilities={abilities} />}
+      {country === 'CZ' && (config.showFxRates ?? true) && <FxRates currencies={config.fxCurrencies ?? DEFAULT_FX} />}
 
       <div className={cn('mt-6 grid gap-4', config.showChart && config.showTopCustomers && 'lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]')}>
-        {config.showChart && hasData && (stats ? <PeriodReport initial={stats} compact usage={usage} home={homeCurrencyOf(country)} /> : <RevenueChart chart={summary.chart} money={money} />)}
+        {config.showChart && hasData && (stats ? <PeriodReport initial={stats} compact usage={usage} home={homeCurrencyForCountry(country)} /> : <RevenueChart chart={summary.chart} money={money} />)}
         {config.showTopCustomers && summary.topCustomers.length > 0 && (
           <section className="rounded-xl border border-border bg-card p-4">
             <h2 className="font-bold">
@@ -767,7 +767,7 @@ function CustomizeModal({
       <h3 className="mt-5 text-xs font-bold uppercase tracking-wider text-muted-foreground">{t('customizeSections')}</h3>
       <div className="mt-2 space-y-2 text-sm">
         {(['showDueSoon', 'showTaxDeadlines', 'showFxRates', 'showChart', 'showTopCustomers', 'showRecent'] as const)
-          .filter((key) => key !== 'showFxRates' || country !== 'SK')
+          .filter((key) => (key !== 'showFxRates' || country === 'CZ') && (key !== 'showTaxDeadlines' || countryFeatures(country).taxDeadlines))
           .map((key) => (
           <label key={key} className="flex cursor-pointer items-center gap-2">
             <input
@@ -784,7 +784,7 @@ function CustomizeModal({
         ))}
       </div>
 
-      {sections.showFxRates && country !== 'SK' && (
+      {sections.showFxRates && country === 'CZ' && (
         <>
           <h3 className="mt-5 text-xs font-bold uppercase tracking-wider text-muted-foreground">{t('fxRates.customizeTitle')}</h3>
           <div className="mt-2 flex flex-wrap items-center gap-2 text-sm">
@@ -854,7 +854,7 @@ function CustomizeModal({
             ))}
           </div>
           <p className="mt-2 text-xs text-muted-foreground">{t('taxDeadlines.manualKindsHint')}</p>
-          {!profile.legalEntity && profile.country.toUpperCase() !== 'SK' && profile.flatTax == null && (
+          {!profile.legalEntity && profile.country.toUpperCase() === 'CZ' && profile.flatTax == null && (
             <p className="mt-1 text-xs text-muted-foreground">
               {t('taxDeadlines.regimeUnknown')}{' '}
               {abilities.manage && (

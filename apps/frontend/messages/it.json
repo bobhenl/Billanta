@@ -792,7 +792,8 @@
       "forget": "Dimentica la chiave in questo browser",
       "forgotten": "La chiave è stata eliminata da questo browser. Il testo completo è nel link dell’e-mail originale."
     },
-    "confidentialAmount": "Importo riservato"
+    "confidentialAmount": "Importo riservato",
+    "paymentDisclaimerEpc": "Questo è un codice QR standard per bonifico SEPA (EPC QR), non un pagamento con carta."
   },
   "expenses": {
     "title": "Spese",
@@ -2159,7 +2160,8 @@
         "residenceHint": "Il suo indirizzo di residenza, se diverso da quello dell’attività. Gli uffici registrano una persona fisica alla sua residenza, quindi le dichiarazioni usano questo indirizzo al posto di quello dell’attività. Lasci vuoto se è lo stesso.",
         "contact": "Contatto per gli uffici",
         "contactHint": "E-mail e telefono scritti nelle dichiarazioni (IVA e altre). Non vengono stampati sulle fatture. Se li lasci vuoti, si usa il contatto dell’azienda."
-      }
+      },
+      "taxIdInvalid": "{label} non è valido."
     },
     "team": {
       "title": "Team",

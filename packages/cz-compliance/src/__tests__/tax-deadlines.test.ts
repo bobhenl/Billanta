@@ -21,6 +21,13 @@ describe('relevantTaxDeadlineKinds', () => {
     expect(kinds).not.toContain('vat_identified');
   });
 
+  it('a pack country (DE) gets no Czech or Slovak deadlines; a row without a country stays Czech', () => {
+    expect(relevantTaxDeadlineKinds(all, profile({ country: 'DE' }))).toEqual([]);
+    expect(taxDeadlinesFor(all, profile({ country: 'pl' }), null, new Date(2026, 0, 10), 60)).toEqual([]);
+    expect(relevantTaxDeadlineKinds(all, profile({ country: '' }))).toContain('vat_monthly');
+    expect(relevantTaxDeadlineKinds(all, profile({ country: 'SK' }))).toContain('vat_monthly');
+  });
+
   it('identified person: own return and souhrnné hlášení only', () => {
     const kinds = relevantTaxDeadlineKinds(all, profile({ vatStatus: 'identified' }));
     expect(kinds.filter((k) => k.startsWith('vat_') || k === 'ec_sales_list')).toEqual(['vat_identified', 'ec_sales_list']);

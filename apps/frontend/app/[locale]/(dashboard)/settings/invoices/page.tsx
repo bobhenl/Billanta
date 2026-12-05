@@ -1,4 +1,4 @@
-import { homeCurrencyOf } from '@faktur/cz-compliance';
+import { homeCurrencyForCountry } from '@faktur/cz-compliance';
 import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { redirect } from '@/i18n/navigation';
@@ -77,7 +77,7 @@ export default async function InvoiceSettingsPage() {
         bankAccounts={accounts.map((a) => ({ id: a.id, label: a.label, line: bankAccountLine(a) }))}
         vatPayer={tenant.dicVatPayer}
         vatStatus={vatStatusOf(tenant)}
-        home={homeCurrencyOf(taxCountryOf(tenant))}
+        home={homeCurrencyForCountry(taxCountryOf(tenant))}
         uniformRates={uniformRates}
         linkCompany={tenant.publicProfile?.slug || tenant.companyName}
         canHideCredit={canHideCredit}

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-import { homeCurrencyOf } from '@faktur/cz-compliance';
+import { homeCurrencyForCountry } from '@faktur/cz-compliance';
 import { fetchTenant, taxCountryOf, vatStatusOf } from '@/lib/tenant';
 import { apiFetch } from '@/lib/api-client';
 import type { Expense } from '@/lib/expense-ui';
@@ -34,7 +34,7 @@ export default async function NewExpensePage(props: { searchParams: Promise<{ fr
     : searchParams.description
       ? prefill(searchParams.description, searchParams.amount)
       : undefined;
-  return <ExpenseForm autoScan={searchParams.scan === '1'} initial={initial} suppliers={suppliers.map(({ id, legalName, ico }) => ({ id, legalName, ico }))} home={homeCurrencyOf(taxCountryOf(tenant))} identified={vatStatusOf(tenant) === 'identified'} />;
+  return <ExpenseForm autoScan={searchParams.scan === '1'} initial={initial} suppliers={suppliers.map(({ id, legalName, ico }) => ({ id, legalName, ico }))} home={homeCurrencyForCountry(taxCountryOf(tenant))} identified={vatStatusOf(tenant) === 'identified'} />;
 }
 
 function prefill(description: string, amount?: string): Expense {

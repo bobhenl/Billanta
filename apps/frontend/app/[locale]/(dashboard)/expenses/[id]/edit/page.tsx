@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { homeCurrencyOf } from '@faktur/cz-compliance';
+import { homeCurrencyForCountry } from '@faktur/cz-compliance';
 import { fetchTenant, taxCountryOf, vatStatusOf } from '@/lib/tenant';
 import { apiFetch, ApiError } from '@/lib/api-client';
 import type { Expense } from '@/lib/expense-ui';
@@ -32,7 +32,7 @@ export default async function EditExpensePage(props: { params: Promise<{ id: str
     <ExpenseForm
       expense={expense}
       suppliers={suppliers.map(({ id, legalName, ico }) => ({ id, legalName, ico }))}
-      home={homeCurrencyOf(taxCountryOf(tenant))}
+      home={homeCurrencyForCountry(taxCountryOf(tenant))}
       identified={vatStatusOf(tenant) === 'identified'}
     />
   );

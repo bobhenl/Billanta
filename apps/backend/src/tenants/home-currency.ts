@@ -1,4 +1,5 @@
-import { homeCurrencyOf, type HomeCurrency } from "@faktur/cz-compliance";
+import { homeCurrencyForCountry, isLegacyCountry, type HomeCurrency } from "@faktur/cz-compliance";
+import { BadRequestException } from "@nestjs/common";
 import { eq } from "drizzle-orm";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import * as schema from "../../drizzle/schema";
@@ -6,24 +7,40 @@ import * as schema from "../../drizzle/schema";
 type TaxCountryFields = { country?: string | null; homeCurrency?: string | null };
 
 /**
- * The tax country of a tenant row (`tenants.country`, 0087): VAT rules,
- * deadlines and exports follow it. Never the postal address, which the
- * company may change freely, and never the UI language. CZ for a row that
- * somehow lacks it, which was the rule before the column existed.
+ * The CZ/SK rule set a tenant row follows (`tenants.country`, 0087): the
+ * Czech and Slovak VAT forms, deadlines and exports key on it. Never the
+ * postal address and never the UI language. A pack country (DE, PL…) also
+ * reads "CZ" here, which is why every CZ/SK-only feature checks
+ * `assertLegacyCountry` / `countryFeatures` first; generic code reads
+ * `tenantTaxCountry`.
  */
 export function tenantCountry(tenant: TaxCountryFields | null | undefined): "CZ" | "SK" {
-  // Only CZ and SK can be chosen yet (ACTIVE_COUNTRIES); anything else would
-  // fall back to the Czech rules, exactly as an unknown address did before.
   return tenant?.country?.trim().toUpperCase() === "SK" ? "SK" : "CZ";
 }
 
+/** The real tax country code (CZ, SK, DE, PL…); CZ for a row that somehow lacks it. */
+export function tenantTaxCountry(tenant: TaxCountryFields | null | undefined): string {
+  const code = tenant?.country?.trim().toUpperCase();
+  return code && /^[A-Z]{2}$/.test(code) ? code : "CZ";
+}
+
 /**
- * The currency the company keeps its books in: CZK, or EUR for a company
- * registered in Slovakia. Stored as `tenants.home_currency` next to the
- * country; while only CZ and SK exist it always equals `homeCurrencyOf`.
+ * Refuses a CZ/SK-only feature (VAT filings, EPO files, ISDOC, the OSVČ
+ * tools) for a company of another country, instead of silently running the
+ * Czech rules on its data.
+ */
+export function assertLegacyCountry(tenant: TaxCountryFields | null | undefined): void {
+  if (!isLegacyCountry(tenantTaxCountry(tenant))) throw new BadRequestException("country_not_supported");
+}
+
+/**
+ * The currency the company keeps its books in: CZK, EUR for a company
+ * registered in Slovakia, the pack's currency for any other country (EUR in
+ * Germany, PLN in Poland). Derived from the country like the stored
+ * `tenants.home_currency`, so a row is never read half-migrated.
  */
 export function tenantHomeCurrencyOf(tenant: TaxCountryFields | null | undefined): HomeCurrency {
-  return homeCurrencyOf(tenantCountry(tenant));
+  return homeCurrencyForCountry(tenantTaxCountry(tenant));
 }
 
 export async function tenantHomeCurrency(db: PostgresJsDatabase<typeof schema>, tenantId: string): Promise<HomeCurrency> {

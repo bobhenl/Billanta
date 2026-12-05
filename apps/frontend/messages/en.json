@@ -792,7 +792,8 @@
       "forget": "Forget the key in this browser",
       "forgotten": "The key is deleted from this browser. The full text is in the link from the original e-mail."
     },
-    "confidentialAmount": "Confidential amount"
+    "confidentialAmount": "Confidential amount",
+    "paymentDisclaimerEpc": "This is a standard SEPA bank-transfer QR code (EPC QR), not a card payment."
   },
   "expenses": {
     "title": "Expenses",
@@ -2159,7 +2160,8 @@
         "residenceHint": "Your permanent address, if it differs from the business address. Authorities record a person under their residence, so the filings use it instead of the business address. Leave empty if it is the same.",
         "contact": "Contact for the authorities",
         "contactHint": "E-mail and phone written into the filings (VAT return and others). They are not printed on invoices. Leave empty to use the company contact."
-      }
+      },
+      "taxIdInvalid": "{label} is not valid."
     },
     "team": {
       "title": "Team",

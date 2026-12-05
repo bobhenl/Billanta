@@ -1,6 +1,6 @@
 import { BadRequestException, Body, Controller, Get, Put, Query, Req, UseGuards } from "@nestjs/common";
 import { ApiBearerAuth, ApiOperation, ApiTags } from "@nestjs/swagger";
-import { homeCurrencyOf } from "@faktur/cz-compliance";
+import { homeCurrencyForCountry } from "@faktur/cz-compliance";
 import { createZodDto } from "nestjs-zod";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
@@ -89,7 +89,7 @@ export class DashboardController {
       .where(eq(schema.tenants.id, req.user!.tenantId));
     return this.dashboardService.stats(req.tenantDb!, start, end, filters, {
       allTime,
-      rates: ReportRates.fromPrefs(tenant?.invoiceFormPrefs, now, homeCurrencyOf(tenant?.country)),
+      rates: ReportRates.fromPrefs(tenant?.invoiceFormPrefs, now, homeCurrencyForCountry(tenant?.country)),
     });
   }
 

@@ -60,14 +60,22 @@ export const updateTenantSchema = z
   .object({
     company_name: z.string().trim().min(1).max(200),
     legal_name: z.string().trim().min(1).max(200),
+    // The shape only: CZ/SK keep their 8-digit IČO and CZ/SK DIČ, a pack country
+    // its own formats, both checked against the tax country in taxIdValues().
     ico: z
       .string()
-      .regex(/^\d{8}$/)
+      .trim()
+      .max(20)
+      .regex(/^([A-Za-z0-9][A-Za-z0-9 ./-]*)?$/)
       .nullish(),
     dic: z
       .string()
-      .regex(/^[A-Z]{2}\d{8,10}$/)
+      .trim()
+      .max(20)
+      .regex(/^([A-Za-z0-9][A-Za-z0-9 ./-]*)?$/)
       .nullish(),
+    /** Further IDs of a pack country keyed as taxIdFields() names them (DE `tax` = Steuernummer…). */
+    tax_ids: z.record(z.string().regex(/^[a-z]+\d*$/).max(20), z.string().trim().max(40)).nullish(),
     /** Legacy: true = payer, false = non_payer (an identified person stays identified). `vat_status` wins when both are sent. */
     dic_vat_payer: z.boolean(),
     vat_status: z.enum(VAT_STATUSES),

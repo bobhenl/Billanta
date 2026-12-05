@@ -5,8 +5,9 @@ import QRCode from "qrcode";
 import {
   czechAccountToIban,
   generateQrInvoiceString,
+  epcQrPayload,
   generateSpaydString,
-  paymentQrScheme,
+  paymentQrSchemeFor,
   qrInvoiceForSpayd,
   type SealedPdfQrPlan,
 } from "@faktur/cz-compliance";
@@ -155,6 +156,7 @@ export default async function PublicInvoicePage({
   const remainingToPay = Math.max(0, Math.round((total - (invoice.amountPaid ?? 0)) * 100) / 100);
   let qrCodeSvg: string | null = null;
   let qrBySquare = false;
+  let qrEpc = false;
   const supplier = invoice.supplier;
   const iban =
     supplier?.bankAccountIban ??
@@ -171,7 +173,15 @@ export default async function PublicInvoicePage({
   const amountToPay = remainingToPay;
   const paid = invoice.status === "paid";
   const showPayment = !invoice.quote && !paid && invoice.status !== "cancelled" && (amountsSealed || remainingToPay > 0);
-  const qrScheme = iban ? paymentQrScheme({ payeeIban: iban, currency: invoice.currency, buyerCountry: invoice.buyerCountry }) : null;
+  // A pack-country supplier gets the EPC (SEPA) code for EUR and no QR otherwise, as on its PDF.
+  const qrScheme = iban ? paymentQrSchemeFor(supplier?.country, { payeeIban: iban, currency: invoice.currency, buyerCountry: invoice.buyerCountry }) : null;
+  if (iban && showPayment && isTransfer && !amountsSealed && qrScheme === "epc") {
+    const epc = epcQrPayload({ iban, name: supplier?.companyName ?? "", amount: amountToPay, text: invoice.invoiceNumber ?? undefined });
+    if (epc) {
+      qrCodeSvg = await QRCode.toString(epc, { type: "svg", margin: 1 });
+      qrEpc = true;
+    }
+  }
   // Slovak payers get PAY by square, same rule as the PDF (paymentQrScheme).
   // It validates the IBAN; on failure we fall back to SPAYD like the PDF does.
   if (iban && showPayment && isTransfer && !amountsSealed && qrScheme === "pay_by_square") {
@@ -192,7 +202,7 @@ export default async function PublicInvoicePage({
       qrCodeSvg = null;
     }
   }
-  if (iban && showPayment && isTransfer && !amountsSealed && !qrCodeSvg) {
+  if (iban && showPayment && isTransfer && !amountsSealed && !qrCodeSvg && (qrScheme === "spayd" || qrScheme === "pay_by_square")) {
     const spayd = generateSpaydString({
       iban,
       amount: amountToPay,
@@ -263,7 +273,7 @@ export default async function PublicInvoicePage({
       : [];
   // The QR of a sealed document is drawn in the browser once the amount is known, from the same data the server would use.
   const sealedQrPlan: SealedPdfQrPlan | null =
-    amountsSealed && iban && isTransfer && qrScheme
+    amountsSealed && iban && isTransfer && (qrScheme === "spayd" || qrScheme === "pay_by_square")
       ? qrScheme === "pay_by_square"
         ? {
             kind: "pay_by_square",
@@ -469,7 +479,7 @@ export default async function PublicInvoicePage({
                       dangerouslySetInnerHTML={{ __html: qrCodeSvg }}
                     />
                     <InfoHint
-                      hint={t(qrBySquare ? "paymentDisclaimerBySquare" : "paymentDisclaimer")}
+                      hint={t(qrEpc ? "paymentDisclaimerEpc" : qrBySquare ? "paymentDisclaimerBySquare" : "paymentDisclaimer")}
                       className="max-w-[16rem]"
                       rowClassName="justify-center text-center text-xs text-muted-foreground"
                     >

@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { Bell, BellRing, Blocks, Bot, Braces, Briefcase, Building2, Calculator, Coins, CreditCard, DatabaseBackup, Download, FileSliders, FolderInput, Gift, Globe, Hash, History, ChevronRight, KeyRound, LockKeyhole, Mail, MessageCircle, Plug, Receipt, ShieldCheck, Store, UserCog, Users, Wallet, Webhook, type LucideIcon } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import { canManage, fetchMyAccess, forbiddenSettings } from '@/lib/tenant';
+import { isLegacyCountry } from '@faktur/cz-compliance';
+import { canManage, fetchMyAccess, fetchTenant, forbiddenSettings, taxCountryOf } from '@/lib/tenant';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('settings');
@@ -71,12 +72,14 @@ const GROUPS: { key: string; items: { key: string; href: string; icon: LucideIco
 /** Settings hub: every company-, invoicing-, personal-, data- and integration-level page as a row in its group. */
 export default async function SettingsPage() {
   const t = await getTranslations('settings.hub');
-  const access = await fetchMyAccess().catch(() => null);
+  const [access, tenant] = await Promise.all([fetchMyAccess().catch(() => null), fetchTenant().catch(() => null)]);
   // Pages the role can't use are left out; opened by URL, they say who manages them (settingsGate).
   // Switched-off modules drop their settings card too (the page itself stays reachable by URL).
   const hidden = new Set<string>(forbiddenSettings(access));
   if (access && !access.modules.reports) hidden.add('exports');
   if (access && !access.modules.ai) hidden.add('ai');
+  // EET is a Czech register; a pack-country company has nothing to set there.
+  if (tenant && !isLegacyCountry(taxCountryOf(tenant))) hidden.add('eet');
   const manager = !access || canManage(access.role);
   const groups = GROUPS.map((group) => ({ ...group, items: group.items.filter((item) => !hidden.has(item.key)) })).filter((group) => group.items.length > 0);
 

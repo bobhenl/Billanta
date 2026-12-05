@@ -67,8 +67,11 @@ interface SealedFile {
   build: (key: VaultKey, inputs: any) => Promise<{ body: string | null; missing: number }>;
 }
 
-/** `accounting` is the Pohoda/Money S3 plan access; CSV is on every plan. */
-export function ExportPicker({ home = 'CZK', accounting }: { home?: string; accounting?: FeatureUsage | null }) {
+/**
+ * `accounting` is the Pohoda/Money S3 plan access; CSV is on every plan.
+ * `czAccounting` false (a pack country) leaves the Czech accounting XML out.
+ */
+export function ExportPicker({ home = 'CZK', accounting, czAccounting = true }: { home?: string; accounting?: FeatureUsage | null; czAccounting?: boolean }) {
   const t = useTranslations('settings.exports');
   const now = new Date();
   const prev = new Date(now.getFullYear(), now.getMonth() - 1, 1);
@@ -170,7 +173,7 @@ export function ExportPicker({ home = 'CZK', accounting }: { home?: string; acco
 
       <FeatureBadge usage={accounting} className="-mb-2 justify-end" />
       <div className="grid gap-3 sm:grid-cols-2">
-        {FILES.map(({ key, path, icon: Icon, ...file }) => {
+        {FILES.filter((f) => czAccounting || !('gated' in f)).map(({ key, path, icon: Icon, ...file }) => {
           const open = !!query && !('gated' in file && accounting?.access === 'locked');
           return (
           <a

@@ -63,7 +63,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
         {/* Related pages as one swipeable row on a phone, so they never wrap under each other. */}
         <nav className="-mx-4 flex w-[calc(100%+2rem)] gap-1.5 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:w-auto sm:flex-wrap sm:px-0">
           {/* The paušální režim is for Czech sole traders only. */}
-          {tenant && taxCountryOf(tenant) !== 'SK' && !isLegalEntityName(tenant.legalName) && (
+          {tenant && taxCountryOf(tenant) === 'CZ' && !isLegalEntityName(tenant.legalName) && (
             <Link href={inAppCalculatorPath('flat-tax')!} className={link}>
               {t('flatTaxLink')}
             </Link>

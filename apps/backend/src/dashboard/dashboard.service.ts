@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common";
-import { homeCurrencyOf, type SealedSummaryDoc } from "@faktur/cz-compliance";
+import { homeCurrencyForCountry, type SealedSummaryDoc } from "@faktur/cz-compliance";
 import { and, count, desc, eq, gte, inArray, isNull, min, sql } from "drizzle-orm";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import * as schema from "../../drizzle/schema";
@@ -484,7 +484,7 @@ export class DashboardService {
       templateCount: templates?.n ?? 0,
       contactCount: contacts?.n ?? 0,
       tenant: tenant ?? { vatStatus: null, dicVatPayer: false, legalName: null },
-      homeCurrency: homeCurrencyOf(tenant?.country),
+      homeCurrency: homeCurrencyForCountry(tenant?.country),
     });
   }
 

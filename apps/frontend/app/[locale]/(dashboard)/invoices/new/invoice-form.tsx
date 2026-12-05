@@ -18,7 +18,7 @@ import { Typeahead, type TypeaheadGroup } from '@/components/typeahead';
 import { RegistryPicker, useCompanyRegistry } from '@/components/registry-picker';
 import { fetchContactSearch } from '@/components/company-lookup';
 import { hasSlowRegistryPart, type RegistryPart } from '@/lib/company-lookup';
-import { REVERSE_CHARGE_CODE_VALUES, homeCurrencyOf, isReverseChargeCode, isWorkingDay, nextWorkingDay, publicHolidayOn } from '@faktur/cz-compliance';
+import { REVERSE_CHARGE_CODE_VALUES, countryHolidayOn, homeCurrencyForCountry, isCountryWorkingDay, isLegacyCountry, isReverseChargeCode, nextCountryWorkingDay, standardVatRate, vatRateChoices } from '@faktur/cz-compliance';
 import { Link, useRouter } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
 import { fieldKey, formattedVars, resolveVars } from '@/lib/custom-fields';
@@ -267,7 +267,7 @@ export function InvoiceForm({
     [offline.items]
   );
   const sellerCountry = defaults.sellerCountry ?? 'CZ';
-  const home = homeCurrencyOf(sellerCountry);
+  const home = homeCurrencyForCountry(sellerCountry);
   // The rate field shows the rate the way its source quotes it (ČNB: CZK per unit, ECB: units per
   // euro); the API stores home currency per unit. For EUR that is 1/x, which is its own inverse.
   const quoted = (rate: number) => (home === 'EUR' ? 1 / rate : rate);
@@ -278,7 +278,11 @@ export function InvoiceForm({
   const issuedEdit = mode.kind === 'edit' && Boolean(mode.issued);
   const [editReason, setEditReason] = useState(mode.kind === 'edit' ? mode.reason ?? '' : '');
   const { vatPayer } = defaults;
-  const defaultVat = vatPayer ? '21' : '';
+  // CZ/SK keep the fixed list; a pack country offers its own rates in force today.
+  const legacySeller = isLegacyCountry(sellerCountry);
+  const vatRates = legacySeller ? VAT_RATES : vatRateChoices(sellerCountry, today()).map(String);
+  const packStandard = legacySeller ? null : standardVatRate(sellerCountry, today());
+  const defaultVat = !vatPayer ? '' : legacySeller ? '21' : packStandard == null ? '0' : String(packStandard);
   // A blank new invoice (no copy, no template; a chosen customer alone still
   // counts) starts from Settings → Faktury → Výchozí hodnoty.
   const blank = mode.kind === 'create' && !template?.items && !template?.templateName && template?.sourceNumber === undefined ? defaults.blank : undefined;
@@ -331,7 +335,10 @@ export function InvoiceForm({
   const [dueDate, setDueDate] = useState(
     () => isoDate(template?.dueDate) || addDays(isoDate(template?.issueDate) || today(), template?.dueInDays ?? defaults.dueDays)
   );
-  const dueHoliday = /^\d{4}-\d{2}-\d{2}$/.test(dueDate) ? publicHolidayOn(localDay(dueDate), sellerCountry) : null;
+  const dueHoliday = /^\d{4}-\d{2}-\d{2}$/.test(dueDate) ? countryHolidayOn(localDay(dueDate), sellerCountry) : null;
+  // Pack holidays carry no name yet, so the warning names the country instead.
+  const holidayName = (h: { key: string; name: string }) =>
+    h.name ? (tHoliday.has(h.key) ? tHoliday(h.key) : h.name) : (new Intl.DisplayNames([locale], { type: 'region' }).of(sellerCountry) ?? sellerCountry);
   const [taxableSupplyDate, setTaxableSupplyDate] = useState(() => isoDate(template?.taxableSupplyDate));
   const [currency, setCurrency] = useState(() => {
     const wanted = template?.currency ?? blank?.currency;
@@ -381,7 +388,7 @@ export function InvoiceForm({
   });
   // Kontrolní hlášení A.1 needs the code only when the buyer has a Czech DIČ.
   const customerDic = customer?.kind === 'contact' ? customer.contact.dic : (customer?.ares.dic ?? null);
-  const domesticReverseCharge = vatPayer && reverseCharge && /^CZ/i.test(customerDic?.trim() ?? '');
+  const domesticReverseCharge = vatPayer && reverseCharge && legacySeller && /^CZ/i.test(customerDic?.trim() ?? '');
   // bitfaktura-style "I enter prices incl. VAT"; the default lives in Settings → Invoices.
   const [grossPrices, setGrossPricesState] = useState(defaults.prefs.pricesIncludeVat);
   const [noteAbove, setNoteAbove] = useState(template?.noteAbove ?? blank?.noteAbove ?? '');
@@ -1414,7 +1421,7 @@ export function InvoiceForm({
                       onChange={(event) => updateRow(row.key, { vatRate: event.target.value })}
                       className={cn(field, 'px-2')}
                     >
-                      {VAT_RATES.map((rate) => (
+                      {vatRates.map((rate) => (
                         <option key={rate} value={rate}>
                           {rate} %
                         </option>
@@ -1746,15 +1753,15 @@ export function InvoiceForm({
               ))}
             </div>
             {/* Already paid in full (e.g. a draft from a PayPal payment): a weekend due date does not matter. */}
-            {!paidInFull && /^\d{4}-\d{2}-\d{2}$/.test(dueDate) && !isWorkingDay(localDay(dueDate), sellerCountry) && (
+            {!paidInFull && /^\d{4}-\d{2}-\d{2}$/.test(dueDate) && !isCountryWorkingDay(localDay(dueDate), sellerCountry) && (
               <p className="flex flex-wrap items-center gap-x-2 text-xs text-warning">
                 {dueHoliday
-                  ? t('dates.dueOnHoliday', { name: tHoliday.has(dueHoliday.key) ? tHoliday(dueHoliday.key) : dueHoliday.name })
+                  ? t('dates.dueOnHoliday', { name: holidayName(dueHoliday) })
                   : t('dates.dueOnWeekend')}
                 <button
                   type="button"
                   className="font-semibold underline underline-offset-2"
-                  onClick={() => setDueDate(localIso(nextWorkingDay(localDay(dueDate), sellerCountry)))}
+                  onClick={() => setDueDate(localIso(nextCountryWorkingDay(localDay(dueDate), sellerCountry)))}
                 >
                   {t('dates.shiftToWorkday')}
                 </button>

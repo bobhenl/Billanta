@@ -20,6 +20,20 @@ describe("getHomeRateDay", () => {
     expect(await getHomeRateDay("EUR", "CZK", day)).toEqual({ rate: 1 / 25.2, date: "2026-03-13", source: "ecb" });
     expect(fx.getEcbFixing).toHaveBeenCalledWith("CZK", day);
   });
+  it("a Polish company gets PLN per unit through the euro", async () => {
+    fx.getEcbFixing.mockImplementation(async (currency: string) =>
+      currency === "PLN" ? { rate: 4.25, day: "2026-03-13" } : currency === "USD" ? { rate: 1.0625, day: "2026-03-12" } : null,
+    );
+    try {
+      expect(await getHomeRateDay("PLN", "EUR", day)).toEqual({ rate: 4.25, date: "2026-03-13", source: "ecb" });
+      // 4.25 PLN per EUR / 1.0625 USD per EUR = 4 PLN per USD; the older of the two days.
+      expect(await getHomeRateDay("PLN", "usd", day)).toEqual({ rate: 4, date: "2026-03-12", source: "ecb" });
+      expect(await getHomeRateDay("PLN", "XYZ", day)).toBeNull();
+      expect(await getHomeRateDay("PLN", "PLN", day)).toBeNull();
+    } finally {
+      fx.getEcbFixing.mockImplementation(async (currency: string) => (currency === "CZK" ? { rate: 25.2, day: "2026-03-13" } : null));
+    }
+  });
   it("is null at home and for a currency the source does not quote", async () => {
     expect(await getHomeRateDay("EUR", "EUR", day)).toBeNull();
     expect(await getHomeRateDay("EUR", "XYZ", day)).toBeNull();

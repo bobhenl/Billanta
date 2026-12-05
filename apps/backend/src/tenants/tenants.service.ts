@@ -10,7 +10,7 @@ import type { EmailLocale } from "../email/email-render";
 import { NotificationsService } from "../notifications/notifications.service";
 import { assertMayDo, sectionsForTenantPatch, type Actor } from "../tenancy/permissions";
 import { findBankAccount, listBankAccounts } from "./bank-accounts";
-import { countryChange, isCountryLocked } from "./country-change";
+import { countryChange, isCountryLocked, taxIdValues } from "./country-change";
 import type { BankAccountDto } from "./dto/bank-account.dto";
 import type { UpdateTenantDto } from "./dto/update-tenant.dto";
 import { getNumberFormats, saveNumberFormats, type NumberFormatsInput } from "./number-formats";
@@ -213,9 +213,21 @@ export class TenantsService {
     }
     Object.assign(values, vatFields(dto, row?.vatStatus));
     Object.assign(values, secondaryPeriodFields(dto, row));
+    let change: ReturnType<typeof countryChange> = null;
     if (dto.country !== undefined) {
-      const change = countryChange(row?.country, dto.country, await isCountryLocked(db));
+      change = countryChange(row?.country, dto.country, await isCountryLocked(db));
       if (change) Object.assign(values, change);
+    }
+    // Checked against the country as it will be stored: onboarding sends both in one patch.
+    if (dto.ico !== undefined || dto.dic !== undefined || dto.tax_ids != null) {
+      const ids = taxIdValues(change?.country ?? row?.country ?? "CZ", {
+        ico: dto.ico === undefined ? undefined : blankToNull(dto.ico),
+        dic: dto.dic === undefined ? undefined : blankToNull(dto.dic),
+        taxIds: dto.tax_ids,
+      });
+      if (ids.ico !== undefined) values.ico = ids.ico;
+      if (ids.dic !== undefined) values.dic = ids.dic;
+      if (ids.taxIds) values.taxIds = ids.taxIds;
     }
     if (dto.tax_advances) values.taxAdvances = cleanAdvances(dto.tax_advances);
     await db

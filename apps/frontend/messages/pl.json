@@ -792,7 +792,8 @@
       "forget": "Zapomnij klucz w tej przeglądarce",
       "forgotten": "Klucz został usunięty z tej przeglądarki. Pełna treść jest w linku z pierwotnego e-maila."
     },
-    "confidentialAmount": "Kwota poufna"
+    "confidentialAmount": "Kwota poufna",
+    "paymentDisclaimerEpc": "To standardowy kod QR do przelewu SEPA (EPC QR), a nie płatność kartą."
   },
   "expenses": {
     "title": "Wydatki",
@@ -2159,7 +2160,8 @@
         "residenceHint": "Stały adres zamieszkania, jeśli różni się od adresu firmy. Urzędy prowadzą osobę fizyczną pod adresem zamieszkania, dlatego w zgłoszeniach użyjemy go zamiast adresu firmy. Zostaw puste, jeśli jest taki sam.",
         "contact": "Kontakt dla urzędów",
         "contactHint": "E-mail i telefon wpisywane do zgłoszeń (deklaracja VAT i inne). Nie są drukowane na fakturach. Jeśli zostawisz puste, użyty zostanie kontakt firmy."
-      }
+      },
+      "taxIdInvalid": "{label} jest nieprawidłowy."
     },
     "team": {
       "title": "Zespół",

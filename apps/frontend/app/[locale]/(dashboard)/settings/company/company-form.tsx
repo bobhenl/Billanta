@@ -14,7 +14,7 @@ import { lookupCompanyById } from '@/lib/company-lookup-actions';
 import { buttonClass, inputClass } from '@/components/modal';
 import { toast } from '@/components/toaster';
 import { cn } from '@/lib/utils';
-import { homeCurrencyOf, isLegalEntityName, type VatStatus } from '@faktur/cz-compliance';
+import { countryFeatures, homeCurrencyForCountry, isLegacyCountry, isLegalEntityName, localized, taxIdFields, type VatStatus } from '@faktur/cz-compliance';
 import { taxCountryOf } from '@/lib/tax-country';
 import type { BankAccount, TenantSettings } from '@/lib/tenant';
 import { vatStatusOf } from '@/lib/vat-status';
@@ -80,9 +80,24 @@ export function CompanyForm({
   trialHintDays?: number | null;
 }) {
   const t = useTranslations('settings.company');
+  const locale = useLocale();
   const router = useRouter();
   const initial = useMemo(() => toValues(tenant), [tenant]);
   const [values, setValues] = useState<Values>(initial);
+  // A pack country (DE, PL…) names and checks its IDs its own way and has none of the CZ/SK-only tools.
+  const taxCountry = taxCountryOf(tenant);
+  const pack = !isLegacyCountry(taxCountry);
+  const features = countryFeatures(taxCountry);
+  const idFields = useMemo(() => taxIdFields(taxCountry), [taxCountry]);
+  const idField = (column: 'ico' | 'dic') => idFields.find((f) => f.column === column);
+  const extraIdFields = idFields.filter((f) => f.column === 'tax_ids');
+  const initialTaxIds = useMemo(() => ({ ...(tenant.taxIds ?? {}) }), [tenant]);
+  const [taxIds, setTaxIds] = useState<Record<string, string>>(initialTaxIds);
+  const taxIdsDirty = extraIdFields.some((f) => (taxIds[f.key] ?? '') !== (initialTaxIds[f.key] ?? ''));
+  const idLabel = (column: 'ico' | 'dic') => {
+    const field = idField(column);
+    return field ? localized(field.label, locale) : t(column);
+  };
   const initialAdvances = useMemo(() => rowsFromAdvances(tenant.taxAdvances), [tenant]);
   const [advanceRows, setAdvanceRows] = useState<AdvanceRow[]>(initialAdvances);
   const advancesDirty = rowsKey(advanceRows) !== rowsKey(initialAdvances);
@@ -104,7 +119,7 @@ export function CompanyForm({
       return { ...v, bankAccountNumber: a.number, bankAccountBankCode: a.code, bankAccountIban: a.iban, bankAccountSwift: a.swift };
     });
   const dirty = (Object.keys(values) as (keyof Values)[]).filter((k) => values[k] !== initial[k]);
-  const dirtyCount = dirty.length + (advancesDirty ? 1 : 0);
+  const dirtyCount = dirty.length + (advancesDirty ? 1 : 0) + (taxIdsDirty ? 1 : 0);
 
   // Not the remembered pick of the customer search: "auto" here follows the company's own country.
   const [registry, setRegistry] = useState<CompanyRegistry>('auto');
@@ -185,6 +200,18 @@ export function CompanyForm({
       }
       patch.tax_advances = advances.value;
     }
+    if (pack) {
+      // The backend checks the same rules; asking here names the field instead of a code.
+      const bad = idFields.find((f) => {
+        const value = (f.column === 'tax_ids' ? (taxIds[f.key] ?? '') : values[f.column]).trim();
+        return value && !f.validate(f.normalize(value));
+      });
+      if (bad) {
+        toast({ text: t('taxIdInvalid', { label: localized(bad.label, locale) }), tone: 'err' });
+        return;
+      }
+      if (taxIdsDirty) patch.tax_ids = Object.fromEntries(Object.entries(taxIds).map(([k, v]) => [k, v.trim()]));
+    }
     startSave(async () => {
       const result = await updateCompany(patch);
       toast(result.ok ? { text: t('saved'), tone: 'ok' } : { text: `${t('saveFailed')}: ${result.error}`, tone: 'err' });
@@ -254,12 +281,15 @@ export function CompanyForm({
               </div>
             </div>
           )}
+          {(!pack || idField('ico') || values.ico) && (
           <label className="block text-sm">
-            <span className="mb-1 block font-medium">{t('ico')}</span>
+            <span className="mb-1 block font-medium">{idLabel('ico')}</span>
             <div className="flex gap-2">
-              {input('ico', { inputMode: 'numeric', pattern: '\\d{8}', maxLength: 8, placeholder: '12345678', className: cn(inputClass, 'min-w-0 flex-1') })}
+              {pack
+                ? input('ico', { maxLength: 20, placeholder: idField('ico')?.example, className: cn(inputClass, 'min-w-0 flex-1') })
+                : input('ico', { inputMode: 'numeric', pattern: '\\d{8}', maxLength: 8, placeholder: '12345678', className: cn(inputClass, 'min-w-0 flex-1') })}
               {/* Icon only: with its label the button wrapped under the field on a phone. */}
-              {!readOnly && (
+              {!readOnly && features.registryLookup && (
                 <button
                   type="button"
                   className={cn(buttonClass.secondary, 'h-10 w-10 shrink-0 px-0')}
@@ -272,17 +302,33 @@ export function CompanyForm({
                 </button>
               )}
             </div>
-            {trialHintDays != null && !readOnly && (
+            {trialHintDays != null && !readOnly && !pack && (
               <span className="mt-1 block text-xs text-muted-foreground">{t('icoTrialHint', { days: trialHintDays })}</span>
             )}
           </label>
+          )}
           <div className="block text-sm">
             <InfoHint hint={t('dicKeepHint')} className="mb-1" rowClassName="flex-wrap gap-x-2">
-              <span className="font-medium">{t('dic')}</span>
+              <span className="font-medium">{idLabel('dic')}</span>
               <VatStatusBadge dic={values.dic} onResult={setVatCheck} />
             </InfoHint>
-            {input('dic', { placeholder: 'CZ12345678', maxLength: 12, 'aria-label': t('dic') })}
+            {pack
+              ? input('dic', { placeholder: idField('dic')?.example, maxLength: 20, 'aria-label': idLabel('dic') })
+              : input('dic', { placeholder: 'CZ12345678', maxLength: 12, 'aria-label': t('dic') })}
           </div>
+          {extraIdFields.map((f) => (
+            <label key={f.key} className="block text-sm">
+              <span className="mb-1 block font-medium">{localized(f.label, locale)}</span>
+              <input
+                className={inputClass}
+                value={taxIds[f.key] ?? ''}
+                disabled={readOnly}
+                maxLength={40}
+                placeholder={f.example}
+                onChange={(e) => setTaxIds((ids) => ({ ...ids, [f.key]: e.target.value }))}
+              />
+            </label>
+          ))}
           {field('companyName', t('companyName'), { required: true, maxLength: 200 }, '', t('companyNameHint'))}
           {field('legalName', t('legalName'), { required: true, maxLength: 200 }, '', t('legalNameHint'))}
         </div>
@@ -356,7 +402,7 @@ export function CompanyForm({
         </fieldset>
       </Section>
 
-      {!isLegalEntityName(values.legalName) && (
+      {!isLegalEntityName(values.legalName) && features.selfEmployedTaxTools && (
         <section id="zalohy" className="scroll-mt-24">
           <Section icon={Landmark} title={t('advances.title')} hint={t('advances.hint')}>
             <TaxAdvancesEditor
@@ -377,16 +423,21 @@ export function CompanyForm({
           {field('phone', t('phone'), { type: 'tel', maxLength: 32 })}
           {field('website', t('website'), { maxLength: 200, placeholder: 'https://' })}
           {field('registryNote', t('registryNote'), { maxLength: 500, placeholder: t('registryNotePlaceholder') }, '', t('registryNoteHint'))}
-          {field('dataBoxId', t('dataBoxId'), { maxLength: 7, pattern: '[A-Za-z0-9]{7}', autoComplete: 'off' }, '', t('dataBoxIdHint'))}
+          {!pack && field('dataBoxId', t('dataBoxId'), { maxLength: 7, pattern: '[A-Za-z0-9]{7}', autoComplete: 'off' }, '', t('dataBoxIdHint'))}
         </div>
       </Section>
 
       <Section icon={CreditCard} title={t('sections.bank')} hint={t('sections.bankHint')}>
         <div className="grid gap-3 sm:grid-cols-4">
-          {field('bankAccountNumber', t('accountNumber'), { placeholder: '123456789', maxLength: 17 }, 'sm:col-span-3')}
-          {field('bankAccountBankCode', t('bankCode'), { placeholder: '0100', maxLength: 4, inputMode: 'numeric', list: 'company-bank-codes' }, 'sm:col-span-1')}
-          <BankCodeOptions id="company-bank-codes" />
-          {field('bankAccountIban', 'IBAN', { placeholder: 'CZ65 0800 0000 1920 0014 5399', maxLength: 42 }, 'sm:col-span-3', t('ibanHint'))}
+          {/* Account number and bank code are the Czech / Slovak domestic form; a pack country pays by IBAN. */}
+          {!pack && (
+            <>
+              {field('bankAccountNumber', t('accountNumber'), { placeholder: '123456789', maxLength: 17 }, 'sm:col-span-3')}
+              {field('bankAccountBankCode', t('bankCode'), { placeholder: '0100', maxLength: 4, inputMode: 'numeric', list: 'company-bank-codes' }, 'sm:col-span-1')}
+              <BankCodeOptions id="company-bank-codes" />
+            </>
+          )}
+          {field('bankAccountIban', 'IBAN', { placeholder: pack ? undefined : 'CZ65 0800 0000 1920 0014 5399', maxLength: 42 }, 'sm:col-span-3', t('ibanHint'))}
           {field('bankAccountSwift', 'SWIFT / BIC', { maxLength: 11 }, 'sm:col-span-1')}
         </div>
         <BankAccounts accounts={accounts} readOnly={readOnly} />
@@ -409,6 +460,7 @@ export function CompanyForm({
             <button type="button" className={buttonClass.secondary} onClick={() => {
               setValues(initial);
               setAdvanceRows(initialAdvances);
+              setTaxIds(initialTaxIds);
             }}>
               {t('discard')}
             </button>
@@ -448,7 +500,7 @@ function TaxCountry({ tenant, readOnly }: { tenant: TenantSettings; readOnly: bo
   const locale = useLocale();
   const code = taxCountryOf(tenant);
   const name = new Intl.DisplayNames([locale], { type: 'region' }).of(code) ?? code;
-  const currency = tenant.homeCurrency ?? homeCurrencyOf(code);
+  const currency = tenant.homeCurrency ?? homeCurrencyForCountry(code);
   return (
     <div className="mt-3 rounded-lg border border-border p-3 text-sm">
       <p className="flex flex-wrap items-center gap-2">

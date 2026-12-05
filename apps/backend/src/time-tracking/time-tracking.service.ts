@@ -3,6 +3,8 @@ import { and, asc, desc, eq, gte, inArray, isNotNull, isNull, lt, sql } from "dr
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import * as schema from "../../drizzle/schema";
 import { InvoicesService } from "../invoices/invoices.service";
+import { isLegacyCountry, standardVatRate } from "@faktur/cz-compliance";
+import { tenantTaxCountry } from "../tenants/home-currency";
 import type {
   CreateProjectDto,
   CreateTimeEntryDto,
@@ -315,10 +317,16 @@ export class TimeTrackingService {
     const currency = [...currencies][0]!;
 
     const [tenant] = await db
-      .select({ defaultDueDays: schema.tenants.defaultDueDays, vatPayer: schema.tenants.dicVatPayer })
+      .select({ defaultDueDays: schema.tenants.defaultDueDays, vatPayer: schema.tenants.dicVatPayer, country: schema.tenants.country })
       .from(schema.tenants)
       .where(eq(schema.tenants.id, tenantId));
-    const vatRate = tenant?.vatPayer ? 21 : null;
+    // CZ/SK keep the rate they always had; a pack country starts on its own standard rate.
+    const taxCountry = tenantTaxCountry(tenant);
+    const vatRate = !tenant?.vatPayer
+      ? null
+      : isLegacyCountry(taxCountry)
+        ? 21
+        : (standardVatRate(taxCountry, new Date().toISOString().slice(0, 10)) ?? 21);
 
     type Group = { label: string; minutes: number; rate: number; first: Date; last: Date };
     const groups = new Map<string, Group>();
