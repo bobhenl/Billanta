@@ -135,8 +135,9 @@ export async function MarketingFooter() {
   return (
     <footer className="border-t border-border bg-card/40">
       <div className="container py-10">
-        <div className="grid gap-x-8 sm:grid-cols-3 sm:gap-y-8 lg:grid-cols-[1.5fr_repeat(5,1fr)]">
-          <div className="mb-4 max-w-xs sm:col-span-3 sm:mb-0 lg:col-span-1">
+        {/* Two link columns on a small tablet, three from md, the full row of six from lg. */}
+        <div className="grid gap-x-8 sm:grid-cols-2 sm:gap-y-8 md:grid-cols-3 lg:grid-cols-[1.5fr_repeat(5,1fr)]">
+          <div className="mb-4 max-w-xs sm:col-span-2 sm:mb-0 md:col-span-3 lg:col-span-1">
             <p className="flex items-center gap-2 text-base font-bold tracking-tight">
               <BrandMark />
               {tApp('name')}

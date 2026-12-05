@@ -17,16 +17,19 @@ import '../globals.css';
 
 const inter = Inter({ subsets: ['latin', 'latin-ext'], variable: '--font-sans', display: 'swap' });
 
-// Brand indigo (--primary in globals.css), one value for both schemes. Chat
-// apps read it as the accent of a link preview: Discord draws it as the
-// embed side bar. Mobile address bars take it too, which
-// reads as branding in both themes. A media-split value would leave the
-// unfurl colour to whichever tag the scraper happens to pick first.
+// Brand indigo (--primary in globals.css) first: chat apps read it as the
+// accent of a link preview (Discord draws it as the embed side bar), and a
+// scraper that ignores the media query takes the first tag. Browsers honour
+// the query, so a phone in dark mode gets the dark background (--background) as its address
+// bar instead of a bright indigo strip above a near-black page.
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#4f46e5'
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#4f46e5' },
+    { media: '(prefers-color-scheme: dark)', color: '#0b0c14' }
+  ]
 };
 
 export function generateStaticParams() {
