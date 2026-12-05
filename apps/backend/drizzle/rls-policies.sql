@@ -627,7 +627,9 @@ RETURNS TABLE (
   company_name text,
   bank_account_iban text,
   bank_account_number text,
-  bank_account_bank_code varchar(4)
+  bank_account_bank_code varchar(4),
+  -- The tax country picks the payment QR (EPC for a pack country), as on the PDF.
+  tax_country text
 )
 LANGUAGE sql
 SECURITY DEFINER
@@ -645,7 +647,8 @@ AS $$
     CASE WHEN i.seller_snapshot -> 'bankAccountNumber' IS NOT NULL THEN i.seller_snapshot->>'bankAccountNumber'
       ELSE coalesce(a.account_number, CASE WHEN a.id IS NULL THEN t.bank_account_number END) END,
     CASE WHEN i.seller_snapshot -> 'bankAccountBankCode' IS NOT NULL THEN (i.seller_snapshot->>'bankAccountBankCode')::varchar(4)
-      ELSE coalesce(a.bank_code, CASE WHEN a.id IS NULL THEN t.bank_account_bank_code END) END
+      ELSE coalesce(a.bank_code, CASE WHEN a.id IS NULL THEN t.bank_account_bank_code END) END,
+    t.country::text
   FROM tenants t
   JOIN invoices i ON i.tenant_id = t.id
   LEFT JOIN LATERAL (

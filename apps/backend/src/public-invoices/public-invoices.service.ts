@@ -63,6 +63,8 @@ type PublicInvoiceSupplierRow = {
   bank_account_iban: string | null;
   bank_account_number: string | null;
   bank_account_bank_code: string | null;
+  /** Missing until rls-policies.sql is re-applied after deploy. */
+  tax_country?: string | null;
 };
 
 type PublicQrDetailsRow = {
@@ -103,6 +105,8 @@ export interface PublicInvoiceSupplierView {
   bankAccountIban: string | null;
   bankAccountNumber: string | null;
   bankAccountBankCode: string | null;
+  /** Tax country (tenants.country): a pack country gets an EPC QR, not SPAYD. */
+  country: string | null;
 }
 
 export interface PublicInvoiceView {
@@ -402,6 +406,7 @@ export class PublicInvoicesService {
             bankAccountIban: demo ? null : supplierRow.bank_account_iban,
             bankAccountNumber: demo ? null : supplierRow.bank_account_number,
             bankAccountBankCode: demo ? null : supplierRow.bank_account_bank_code,
+            country: supplierRow.tax_country ?? null,
           }
         : null,
       attachments: attachmentRows.map((r) => ({ id: r.id, filename: r.filename, mime: r.mime, sizeBytes: r.size_bytes })),
