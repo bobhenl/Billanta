@@ -72,7 +72,7 @@ REVOKE UPDATE, DELETE ON einvoice_status_events FROM faktur_app;
 -- Plan-limit counters (migration 0105) only go up or get a failed AI call
 -- refunded; deleting a row would hand the month's allowance back.
 REVOKE DELETE ON tenant_usage FROM faktur_app;
--- Prepaid packs (migration 0127): the app credits a paid pack and moves
+-- Prepaid packs (migration 0130): the app credits a paid pack and moves
 -- `used`; editing `units` or deleting a row would hand paid units back.
 -- The table-level REVOKE drops column grants too, so the column grant follows it.
 REVOKE UPDATE, DELETE ON tenant_packs FROM faktur_app;

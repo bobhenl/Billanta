@@ -1960,7 +1960,7 @@ export const platformProformas = pgTable("platform_proformas", {
     .references(() => tenants.id, { onDelete: "cascade" }),
   number: varchar("number", { length: 20 }).notNull(),
   variableSymbol: varchar("variable_symbol", { length: 10 }).notNull(),
-  // What it pays for (0127): a plan period, a pack (`item` = PACKS key,
+  // What it pays for (0130): a plan period, a pack (`item` = PACKS key,
   // `units` credited, months 0) or a recurring add-on (`item` =
   // RECURRING_ADDONS key, `quantity` units for `months`). `plan` is set for plans only.
   kind: varchar("kind", { length: 8 }).$type<"plan" | "pack" | "addon">().notNull().default("plan"),
@@ -2674,7 +2674,7 @@ export const tenantUsage = pgTable(
 );
 
 // ---------------------------------------------------------------------------
-// tenant_packs – tenant-scoped (0127). Prepaid packs (PACKS in
+// tenant_packs – tenant-scoped (0130). Prepaid packs (PACKS in
 // src/billing/plans.ts): `units` bought, `used` spent so far. Spent only
 // after the plan's own allowance, oldest first (usage.repository.ts).
 // `reference` (Stripe Checkout session or proforma id) is unique, so a
@@ -2702,7 +2702,7 @@ export const tenantPacks = pgTable(
 );
 
 // ---------------------------------------------------------------------------
-// tenant_addons – tenant-scoped (0127). Recurring add-ons (RECURRING_ADDONS).
+// tenant_addons – tenant-scoped (0130). Recurring add-ons (RECURRING_ADDONS).
 // A card row mirrors one item of the Stripe subscription (`stripe_item_id`,
 // quantity synced from Stripe, `ended_at` once the item is gone); a transfer
 // row is one paid proforma, live from `active_from` to `active_until`
