@@ -1,0 +1,5 @@
+Purchase ID,Purchase Date,Status,Resource,Price,Platform Fee,Gateway Fee,Currency
+bbb-100201,2026-09-28,Completed,AdvancedShops,15.00,1.20,0.74,USD
+bbb-100202,2026-10-02,Completed,AdvancedShops,15.00,1.20,0.74,USD
+bbb-100203,2026-10-05,Chargeback,AdvancedShops,15.00,1.20,0.74,USD
+bbb-100204,2026-10-09,Completed,LobbyCore,8.50,0.68,0.55,USD

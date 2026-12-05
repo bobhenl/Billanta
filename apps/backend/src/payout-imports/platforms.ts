@@ -1,0 +1,55 @@
+/**
+ * Who a creator platform is in the books. The research behind each entry,
+ * with sources, is in docs/payout-imports.md; the model decides which drafts
+ * an import creates (payout-plan.ts).
+ *
+ * - `mor`: the platform buys the content and resells it (merchant of
+ *   record). The creator's income is the net amount, a supply to the
+ *   platform; the platform's fees are its margin, not an expense.
+ * - `direct`: the creator sells to fans; the platform takes a commission,
+ *   which is an expense from the platform.
+ * - `unclear`: the terms don't say who the seller is. Drafts follow the
+ *   `direct` reading, with a note that explains the other one.
+ */
+export const PAYOUT_PLATFORMS = ["tebex", "builtbybit", "voxel", "herohero", "forendors"] as const;
+export type PayoutPlatform = (typeof PAYOUT_PLATFORMS)[number];
+
+export const isPayoutPlatform = (v: unknown): v is PayoutPlatform => typeof v === "string" && (PAYOUT_PLATFORMS as readonly string[]).includes(v);
+
+export interface PlatformParty {
+  legalName: string;
+  country: string;
+  ico?: string;
+}
+
+export interface PlatformInfo {
+  label: string;
+  model: "mor" | "direct" | "unclear";
+  /** The platform issues the invoice for the creator's supply itself: never issue a second one. */
+  selfBilled: boolean;
+  /** The merchant of record (mor) or the party that charges the fees (direct, unclear). */
+  party: PlatformParty;
+  /** VAT rate already included in the platform's commission, for a domestic platform. */
+  commissionVatIncluded?: number;
+  /** Currency when the export has no currency column. */
+  defaultCurrency?: string;
+}
+
+const TEBEX: PlatformParty = { legalName: "Tebex Limited", country: "GB" };
+
+export const PLATFORMS: Record<PayoutPlatform, PlatformInfo> = {
+  tebex: { label: "Tebex", model: "mor", selfBilled: true, party: TEBEX },
+  // Checkout and wallet run on Tebex, which is the merchant of record for BuiltByBit sales.
+  builtbybit: { label: "BuiltByBit", model: "mor", selfBilled: true, party: TEBEX },
+  voxel: { label: "voxel.shop", model: "unclear", selfBilled: false, party: { legalName: "Voxel Game Services LLC", country: "US" } },
+  herohero: { label: "Herohero", model: "direct", selfBilled: false, party: { legalName: "Herohero a.s.", country: "CZ" }, commissionVatIncluded: 21 },
+  // Payouts go only to a Czech account, in CZK.
+  forendors: {
+    label: "Forendors",
+    model: "direct",
+    selfBilled: false,
+    party: { legalName: "NEBUDE s.r.o.", country: "CZ", ico: "09650504" },
+    commissionVatIncluded: 21,
+    defaultCurrency: "CZK",
+  },
+};

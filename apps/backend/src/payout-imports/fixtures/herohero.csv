@@ -1,0 +1,5 @@
+ID platby;Datum;Typ;Typ předplatného;Částka;Provize;Částka k výplatě;Měna
+hh-55001;1. 10. 2026;Předplatné;Podporovatel;100;12,10;87,90;CZK
+hh-55002;5. 10. 2026;Předplatné;Mecenáš;250;30,25;219,75;CZK
+hh-55003;12. 10. 2026;Vrácení;Podporovatel;100;12,10;87,90;CZK
+hh-55004;30. 10. 2026;Předplatné;Podporovatel;4,50;0,54;3,96;EUR

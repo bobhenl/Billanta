@@ -1,0 +1,4 @@
+Order ID,Created At,Status,Product,Amount,Tax,Platform Fee,Processor Fee,Net Amount,Currency
+vx_ord_9a1,2026-11-02T10:15:00Z,paid,SkyBlock Setup,20.00,0.00,0.40,0.88,18.72,USD
+vx_ord_9a2,2026-11-14T22:40:00Z,paid,SkyBlock Setup,24.20,4.20,0.40,1.00,18.60,USD
+vx_ord_9a3,2026-11-20T08:05:00Z,failed,SkyBlock Setup,20.00,0.00,0.40,0.88,18.72,USD
