@@ -41,16 +41,23 @@ export interface OnboardingCountry {
 }
 
 /**
- * "Where is your business registered?": CZ and SK, then the registered
- * country packs named in `preview` as "coming soon". Off by default: a
- * pack shows up only when the deployment lists it (EXTRA_COUNTRIES in the
- * frontend), or every pack with `'all'`.
+ * "Where is your business registered?": CZ and SK, then the packs the
+ * deployment opened (`enabled`, EXTRA_COUNTRIES) as selectable, then the
+ * packs named in `preview` as "coming soon". Both are empty by default, so
+ * production shows CZ and SK until a country is switched on.
  */
-export function onboardingCountries(preview: readonly string[] | 'all' = []): OnboardingCountry[] {
-  const wanted = preview === 'all' ? null : new Set(preview.map((c) => c.toUpperCase()));
-  const soon = Object.keys(COUNTRY_PACKS)
-    .map((c) => c.toUpperCase())
-    .filter((c) => COUNTRY_CODE_PATTERN.test(c) && !isActiveCountry(c) && (!wanted || wanted.has(c)))
-    .sort();
-  return [...ACTIVE_COUNTRIES.map((code) => ({ code, active: true })), ...[...new Set(soon)].map((code) => ({ code, active: false }))];
+export function onboardingCountries(enabled: readonly string[] | 'all' = [], preview: readonly string[] | 'all' = []): OnboardingCountry[] {
+  const pick = (list: readonly string[] | 'all') => {
+    const wanted = list === 'all' ? null : new Set(list.map((c) => c.toUpperCase()));
+    return Object.keys(COUNTRY_PACKS)
+      .map((c) => c.toUpperCase())
+      .filter((c) => COUNTRY_CODE_PATTERN.test(c) && !isActiveCountry(c) && (!wanted || wanted.has(c)));
+  };
+  const open = new Set(pick(enabled));
+  const soon = new Set(pick(preview).filter((c) => !open.has(c)));
+  return [
+    ...ACTIVE_COUNTRIES.map((code) => ({ code, active: true })),
+    ...[...open].sort().map((code) => ({ code, active: true })),
+    ...[...soon].sort().map((code) => ({ code, active: false })),
+  ];
 }

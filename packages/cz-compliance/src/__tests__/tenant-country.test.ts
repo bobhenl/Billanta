@@ -28,16 +28,24 @@ describe('tenant country', () => {
     ]);
   });
 
-  it('adds the named packs as coming soon, unknown codes ignored', () => {
+  it('opens the enabled packs, unknown codes ignored', () => {
     expect(onboardingCountries(['pl', 'de', 'XX']).slice(2)).toEqual([
-      { code: 'DE', active: false },
-      { code: 'PL', active: false },
+      { code: 'DE', active: true },
+      { code: 'PL', active: true },
+    ]);
+  });
+
+  it('adds preview packs as coming soon after the open ones', () => {
+    expect(onboardingCountries(['DE'], ['AT', 'DE']).slice(2)).toEqual([
+      { code: 'DE', active: true },
+      { code: 'AT', active: false },
     ]);
   });
 
   it('lists every registered pack with all', () => {
-    const list = onboardingCountries('all');
+    const list = onboardingCountries([], 'all');
     expect(list.length).toBeGreaterThan(40);
     expect(list.slice(2).every((c) => !c.active && /^[A-Z]{2}$/.test(c.code))).toBe(true);
+    expect(onboardingCountries('all').slice(2).every((c) => c.active)).toBe(true);
   });
 });
