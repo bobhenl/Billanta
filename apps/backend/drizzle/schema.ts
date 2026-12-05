@@ -419,6 +419,8 @@ export const users = pgTable(
     // Optional signup checkboxes (0079): keeps clients' books, teaches.
     managesClients: boolean("manages_clients").notNull().default(false),
     isTeacher: boolean("is_teacher").notNull().default(false),
+    // "What's new" dot in the dashboard (0132): changelog entries published after this are unread.
+    lastSeenChangelogAt: timestamp("last_seen_changelog_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
@@ -2252,6 +2254,41 @@ export const newsletterIssues = pgTable("newsletter_issues", {
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+// ---------------------------------------------------------------------------
+// changelog_entries – GLOBAL (no tenant, no RLS) like blog_posts: what
+// shipped, behind /changelog and the dashboard's "Novinky" panel
+// (migration 0132, `src/changelog/`). One row per locale; rows of the same
+// change share `series_key`, so a locale without its own row falls back to
+// another one (requested locale, then cs/sk/en, then en).
+// ---------------------------------------------------------------------------
+export const CHANGELOG_KINDS = ["new", "improved", "fixed"] as const;
+export type ChangelogKind = (typeof CHANGELOG_KINDS)[number];
+
+export const changelogEntries = pgTable(
+  "changelog_entries",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    seriesKey: varchar("series_key", { length: 100 }).notNull(),
+    locale: varchar("locale", { length: 2 }).notNull(),
+    slug: varchar("slug", { length: 100 }).notNull(),
+    title: text("title").notNull(),
+    /** Restricted markdown like blog_posts.body. */
+    body: text("body").notNull(),
+    kind: varchar("kind", { length: 16 }).$type<ChangelogKind>().notNull().default("new"),
+    /** The date shown on the entry; set on the first publish unless the admin picked one. */
+    publishedAt: timestamp("published_at", { withTimezone: true }),
+    published: boolean("published").notNull().default(false),
+    /** When the series was posted to the platform Discord, so it is posted once. */
+    announcedAt: timestamp("announced_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => ({
+    localeSlugUnique: uniqueIndex("changelog_entries_locale_slug_unique").on(table.locale, table.slug),
+    seriesLocaleUnique: uniqueIndex("changelog_entries_series_locale_unique").on(table.seriesKey, table.locale),
+  }),
+);
 
 // ---------------------------------------------------------------------------
 // accountant_listings — an accountant's entry in the public directory

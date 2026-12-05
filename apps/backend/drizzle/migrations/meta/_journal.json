@@ -862,6 +862,13 @@
       "when": 1793603500000,
       "tag": "0129_marketplace_connections",
       "breakpoints": true
+    },
+    {
+      "idx": 124,
+      "version": "7",
+      "when": 1793603600000,
+      "tag": "0132_changelog",
+      "breakpoints": true
     }
   ]
 }

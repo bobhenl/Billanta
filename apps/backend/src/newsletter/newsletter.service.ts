@@ -7,6 +7,7 @@ import { DbService } from "../db/db.service";
 import { emailLocaleOf } from "../email/email-render";
 import { listUnsubscribeHeaders, unsubscribePageUrl, unsubscribeSecret } from "../email/unsubscribe-token";
 import { TAX_LABELS } from "../integrations/integrations.service";
+import { ChangelogService } from "../changelog/changelog.service";
 import { buildNewsletterDraft } from "./newsletter-draft";
 import { renderNewsletterConfirmation, renderNewsletterIssue } from "./newsletter-render";
 import type { IssueInput, MeNewsletterInput, SubscribeInput } from "./newsletter.schemas";
@@ -41,7 +42,10 @@ export class NewsletterService {
   private readonly logger = new Logger(NewsletterService.name);
   private readonly sending = new Set<string>();
 
-  constructor(private readonly dbService: DbService) {}
+  constructor(
+    private readonly dbService: DbService,
+    private readonly changelog: ChangelogService,
+  ) {}
 
   private get db() {
     return this.dbService.db;
@@ -317,7 +321,8 @@ export class NewsletterService {
         date: d.date,
       }));
     }
-    const draft = buildNewsletterDraft({ locale, now, posts, deadlines });
+    const changes = await this.changelog.forNewsletter(locale, since);
+    const draft = buildNewsletterDraft({ locale, now, posts, changes, deadlines });
     return this.createIssue({ locale, country, topics: [...schema.NEWSLETTER_TOPICS], ...draft }, userId);
   }
 
