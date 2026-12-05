@@ -11411,6 +11411,10 @@
         "hosting": {
           "title": "Hostingi",
           "body": "Hostingi serwerów gier, stron i VPS. Kod dla klientów, którzy zarabiają na serwerze, i kredyt za każdego, kto zacznie płacić."
+        },
+        "sellers": {
+          "title": "Platformy e-commerce",
+          "body": "Platformy sklepów, bramki płatnicze i agencje e-commerce. Kod dla sprzedawców i kredyt za każdego, kto zacznie płacić."
         }
       }
     },
@@ -11783,6 +11787,68 @@
       "mailSubject": "Billanta dla klientów naszego hostingu",
       "contactTitle": "Odbierz kod dla swoich klientów",
       "contactBody": "Napisz nam o swoim hostingu i klientach. Wyślemy kod, kod QR i krótki tekst do wykorzystania."
+    },
+    "sellers": {
+      "eyebrow": "Dla platform e-commerce",
+      "title": "Fakturowanie dla sprzedawców, którzy sprzedają przez Ciebie",
+      "seoTitle": "Program partnerski dla platform sklepów i bramek płatniczych",
+      "lead": "Dla platform sklepów internetowych, marketplace’ów, bramek płatniczych i agencji e-commerce. Oprócz zamówień Twoi sprzedawcy zajmują się fakturami dla firm, wypłatami z płatności kartą i dokumentami dla księgowej. Daj im do tego fakturowanie z jednym kodem od nas.",
+      "demoButton": "Wypróbuj demo",
+      "offerTitle": "Co oferujemy Tobie i Twoim sprzedawcom",
+      "offers": {
+        "code": {
+          "title": "Kod dla Twoich sprzedawców",
+          "body": "Jeden kod do panelu, centrum pomocy, newslettera lub onboardingu nowych sklepów. Sprzedawcy rejestrują się sami."
+        },
+        "benefit": {
+          "title": "Korzyść, z której skorzystają",
+          "body": "Okres za darmo lub zniżka na płatny plan, uzgodnione z Tobą. Coś konkretnego do Twojej listy dodatków."
+        },
+        "credit": {
+          "title": "Kredyt dla Ciebie",
+          "body": "Za każdą firmę sprzedawcy, która zacznie płacić, otrzymujesz kredyt (domyślnie do {reward} kredytów, zależnie od pierwszej płatności)."
+        },
+        "api": {
+          "title": "API i webhooki",
+          "body": "Kto chce więcej, podłączy Billantę przez REST API i webhooki. Gotowej wtyczki dla Twojej platformy jeszcze nie mamy, chętnie o niej porozmawiamy."
+        },
+        "guide": {
+          "title": "Poradnik dla Twoich sprzedawców",
+          "body": "Krótki artykuł o fakturach ze sklepu: faktura dla firmy, płatności kartą, waluta obca i próg VAT. Możesz go bezpłatnie opublikować u siebie."
+        },
+        "private": {
+          "title": "Dane sprzedawców należą do nich",
+          "body": "Widzisz, ilu sprzedawców przyszło i ilu płaci. Ich faktur nie zobaczysz nigdy."
+        }
+      },
+      "customers": {
+        "title": "Z czym mierzą się Twoi sprzedawcy",
+        "lead": "Typowe pytania małych sklepów i sprzedawców:",
+        "points": [
+          "Wypłaty ze Stripe, PayPala lub Revoluta trzeba dopasować do faktur. Billanta potrafi je wczytać.",
+          "Sprzedaż za granicę to faktury w euro z kursem banku centralnego i przeliczenie na korony do VAT.",
+          "Klienci firmowi chcą porządnej faktury z numerem firmy, NIP i kodem QR do płatności, a nie tylko potwierdzenia zamówienia.",
+          "Na koniec miesiąca księgowa chce mieć dokumenty w jednym miejscu i w formacie, który zaimportuje."
+        ],
+        "note": "Billanta nie wystawia sama z siebie dokumentów do zamówień. Połączenie z konkretną platformą można zbudować przez API."
+      },
+      "faq": [
+        {
+          "q": "Dla kogo jest partnerstwo?",
+          "a": "Dla platform sklepów, marketplace’ów, bramek płatniczych, agencji e-commerce i wszystkich, którzy pracują ze sprzedawcami w Czechach lub na Słowacji."
+        },
+        {
+          "q": "Czy musimy coś integrować?",
+          "a": "Nie. Wystarczy udostępnić link lub kod. Integracja przez API to opcja, nie warunek."
+        },
+        {
+          "q": "Gdzie możemy opublikować kod?",
+          "a": "Wszędzie: w panelu, w centrum pomocy, w e-mailu lub na webinarze. Dostaniesz link, kod QR i krótki tekst."
+        }
+      ],
+      "mailSubject": "Billanta dla naszych sprzedawców",
+      "contactTitle": "Odbierz kod dla swoich sprzedawców",
+      "contactBody": "Napisz nam o swojej platformie i sprzedawcach. Wyślemy kod, kod QR i krótki tekst do wykorzystania."
     }
   },
   "adminPosters": {

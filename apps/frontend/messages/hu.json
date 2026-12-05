@@ -11411,6 +11411,10 @@
         "hosting": {
           "title": "Tárhelyszolgáltatók",
           "body": "Játékszerver-, web- és VPS-szolgáltatók. Kód az ügyfeleknek, akik a szerverükön vállalkoznak, és kredit mindenkiért, aki fizetni kezd."
+        },
+        "sellers": {
+          "title": "E-kereskedelmi platformok",
+          "body": "Webshopplatformok, fizetési szolgáltatók és e-kereskedelmi ügynökségek. Kód a kereskedőknek és kredit mindenkiért, aki fizetni kezd."
         }
       }
     },
@@ -11783,6 +11787,68 @@
       "mailSubject": "Billanta a tárhelyügyfeleinknek",
       "contactTitle": "Kérjen kódot az ügyfeleinek",
       "contactBody": "Írjon nekünk a tárhelyszolgáltatásáról és az ügyfeleiről. Küldünk kódot, QR-kódot és egy rövid szöveget, amit felhasználhat."
+    },
+    "sellers": {
+      "eyebrow": "E-kereskedelmi platformoknak",
+      "title": "Számlázás azoknak a kereskedőknek, akik Önön keresztül árulnak",
+      "seoTitle": "Partnerprogram webshopplatformoknak és fizetési szolgáltatóknak",
+      "lead": "Webshopplatformoknak, piactereknek, fizetési szolgáltatóknak és e-kereskedelmi ügynökségeknek. A rendelések mellett kereskedőinek céges számlákkal, kártyás kifizetésekkel és a könyvelőnek szóló iratokkal is foglalkozniuk kell. Adjon nekik ehhez számlázást, egyetlen kóddal tőlünk.",
+      "demoButton": "Demó kipróbálása",
+      "offerTitle": "Amit Önnek és kereskedőinek kínálunk",
+      "offers": {
+        "code": {
+          "title": "Kód a kereskedőinek",
+          "body": "Egy kód az adminfelületre, súgóba, hírlevélbe vagy az új boltok bevezetésébe. A kereskedők maguk regisztrálnak."
+        },
+        "benefit": {
+          "title": "Előny, amit ki is használnak",
+          "body": "Ingyenes időszak vagy kedvezmény egy fizetős csomagra, Önnel egyeztetve. Valami konkrét a kiegészítők listájára."
+        },
+        "credit": {
+          "title": "Kredit Önnek",
+          "body": "Minden kereskedőcégért, amely fizetni kezd, kreditet kap (alapból legfeljebb {reward} kreditet, az első fizetés alapján)."
+        },
+        "api": {
+          "title": "API és webhookok",
+          "body": "Aki többet szeretne, REST API-n és webhookokon keresztül kötheti be a Billantát. Kész bővítményünk az Ön platformjához még nincs, szívesen beszélünk róla."
+        },
+        "guide": {
+          "title": "Útmutató a kereskedőinek",
+          "body": "Rövid cikk a webshopos számlázásról: céges számla, kártyás fizetés, devizák és az áfahatár. Ingyen közzéteheti a saját oldalán."
+        },
+        "private": {
+          "title": "A kereskedők adatai az övék maradnak",
+          "body": "Látja, hány kereskedő érkezett és hányan fizetnek. A számláikat soha nem látja."
+        }
+      },
+      "customers": {
+        "title": "Amivel a kereskedői küzdenek",
+        "lead": "Kis webshopok és eladók tipikus kérdései:",
+        "points": [
+          "A Stripe-, PayPal- vagy Revolut-kifizetéseket párosítani kell a számlákkal. A Billanta be tudja olvasni őket.",
+          "A külföldi eladás euróban kiállított számlát jelent a jegybanki árfolyammal, és átszámítást koronára az áfához.",
+          "A céges vevők rendes számlát kérnek cégazonosítóval, adószámmal és QR-fizetési kóddal, nem csak rendelés-visszaigazolást.",
+          "A hónap végén a könyvelő egy helyen és importálható formátumban kéri az iratokat."
+        ],
+        "note": "A Billanta magától nem állít ki bizonylatot a rendelésekhez. Egy adott platformhoz API-n keresztül lehet kapcsolatot építeni."
+      },
+      "faq": [
+        {
+          "q": "Kinek szól a partnerség?",
+          "a": "Webshopplatformoknak, piactereknek, fizetési szolgáltatóknak, e-kereskedelmi ügynökségeknek és mindenkinek, aki csehországi vagy szlovákiai kereskedőkkel dolgozik."
+        },
+        {
+          "q": "Kell valamit integrálnunk?",
+          "a": "Nem. Elég megosztani egy linket vagy kódot. Az API-integráció lehetőség, nem feltétel."
+        },
+        {
+          "q": "Hol tehetjük közzé a kódot?",
+          "a": "Bárhol: az adminfelületen, a súgóban, e-mailben vagy webináriumon. Kap egy linket, egy QR-kódot és egy rövid szöveget."
+        }
+      ],
+      "mailSubject": "Billanta a kereskedőinknek",
+      "contactTitle": "Kérjen kódot a kereskedőinek",
+      "contactBody": "Írjon nekünk a platformjáról és a kereskedőiről. Küldünk kódot, QR-kódot és egy rövid szöveget, amit felhasználhat."
     }
   },
   "adminPosters": {

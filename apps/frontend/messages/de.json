@@ -11411,6 +11411,10 @@
         "hosting": {
           "title": "Hoster",
           "body": "Gameserver-, Web- und VPS-Hoster. Ein Code für Kunden, die mit ihrem Server Geld verdienen, und Guthaben für jeden, der zu zahlen beginnt."
+        },
+        "sellers": {
+          "title": "E-Commerce-Plattformen",
+          "body": "Shop-Plattformen, Zahlungsanbieter und E-Commerce-Agenturen. Ein Code für Händler und Guthaben für jeden, der zu zahlen beginnt."
         }
       }
     },
@@ -11783,6 +11787,68 @@
       "mailSubject": "Billanta für unsere Hosting-Kunden",
       "contactTitle": "Holen Sie sich einen Code für Ihre Kunden",
       "contactBody": "Erzählen Sie uns von Ihrem Hosting und Ihren Kunden. Wir schicken einen Code, einen QR-Code und einen kurzen Text, den Sie verwenden können."
+    },
+    "sellers": {
+      "eyebrow": "Für E-Commerce-Plattformen",
+      "title": "Rechnungen für Händler, die über Sie verkaufen",
+      "seoTitle": "Partnerprogramm für Shop-Plattformen und Zahlungsanbieter",
+      "lead": "Für Shop-Plattformen, Marktplätze, Zahlungsanbieter und E-Commerce-Agenturen. Neben Bestellungen kümmern sich Ihre Händler um Rechnungen an Firmen, Auszahlungen aus Kartenzahlungen und Unterlagen für die Buchhaltung. Geben Sie ihnen die passende Rechnungssoftware, mit einem Code von uns.",
+      "demoButton": "Demo ausprobieren",
+      "offerTitle": "Was wir Ihnen und Ihren Händlern bieten",
+      "offers": {
+        "code": {
+          "title": "Ein Code für Ihre Händler",
+          "body": "Ein Code für Admin, Hilfecenter, Newsletter oder das Onboarding neuer Shops. Händler registrieren sich selbst."
+        },
+        "benefit": {
+          "title": "Ein Vorteil, den sie nutzen",
+          "body": "Ein kostenloser Zeitraum oder ein Rabatt auf einen bezahlten Tarif, mit Ihnen abgestimmt. Etwas Konkretes für Ihre Liste an Erweiterungen."
+        },
+        "credit": {
+          "title": "Guthaben für Sie",
+          "body": "Für jede Händlerfirma, die zu zahlen beginnt, erhalten Sie Guthaben (standardmäßig bis zu {reward} Credits, je nach erster Zahlung)."
+        },
+        "api": {
+          "title": "API und Webhooks",
+          "body": "Wer mehr will, bindet Billanta über die REST-API und Webhooks an. Eine fertige Erweiterung für Ihre Plattform gibt es noch nicht, wir sprechen gern darüber."
+        },
+        "guide": {
+          "title": "Eine Anleitung für Ihre Händler",
+          "body": "Ein kurzer Artikel über Rechnungen aus dem Onlineshop: Rechnungen an Firmen, Kartenzahlungen, Fremdwährung und die Umsatzsteuergrenze. Kostenlos auf Ihrer Website veröffentlichbar."
+        },
+        "private": {
+          "title": "Händlerdaten bleiben bei den Händlern",
+          "body": "Sie sehen, wie viele Händler gekommen sind und wie viele zahlen. Ihre Rechnungen sehen Sie nie."
+        }
+      },
+      "customers": {
+        "title": "Womit Ihre Händler zu tun haben",
+        "lead": "Typische Fragen kleiner Onlineshops und Verkäufer:",
+        "points": [
+          "Auszahlungen von Stripe, PayPal oder Revolut müssen den Rechnungen zugeordnet werden. Billanta kann sie einlesen.",
+          "Verkauf ins Ausland bedeutet Rechnungen in Euro mit dem Kurs der Zentralbank und eine Umrechnung in Kronen für die Umsatzsteuer.",
+          "Geschäftskunden wollen eine ordentliche Rechnung mit Firmennummer, USt-ID und QR-Zahlungscode, nicht nur eine Bestellbestätigung.",
+          "Am Monatsende will die Buchhaltung die Unterlagen gesammelt und in einem Format, das sie importieren kann."
+        ],
+        "note": "Billanta stellt zu Bestellungen nicht von selbst Belege aus. Eine Anbindung an eine bestimmte Plattform lässt sich über die API bauen."
+      },
+      "faq": [
+        {
+          "q": "Für wen ist die Partnerschaft?",
+          "a": "Für Shop-Plattformen, Marktplätze, Zahlungsanbieter, E-Commerce-Agenturen und alle, die mit Händlern in Tschechien oder der Slowakei arbeiten."
+        },
+        {
+          "q": "Müssen wir etwas integrieren?",
+          "a": "Nein. Es reicht, einen Link oder Code zu teilen. Eine API-Integration ist eine Option, keine Bedingung."
+        },
+        {
+          "q": "Wo können wir den Code veröffentlichen?",
+          "a": "Überall: im Admin, im Hilfecenter, in einer E-Mail oder in einem Webinar. Sie erhalten einen Link, einen QR-Code und einen kurzen Text."
+        }
+      ],
+      "mailSubject": "Billanta für unsere Händler",
+      "contactTitle": "Holen Sie sich einen Code für Ihre Händler",
+      "contactBody": "Erzählen Sie uns von Ihrer Plattform und Ihren Händlern. Wir schicken einen Code, einen QR-Code und einen kurzen Text, den Sie verwenden können."
     }
   },
   "adminPosters": {

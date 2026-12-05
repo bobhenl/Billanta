@@ -11411,6 +11411,10 @@
         "hosting": {
           "title": "Fornecedores de alojamento",
           "body": "Alojamento de servidores de jogos, web e VPS. Um código para clientes que ganham dinheiro com o servidor e crédito por cada um que comece a pagar."
+        },
+        "sellers": {
+          "title": "Plataformas de e-commerce",
+          "body": "Plataformas de lojas online, gateways de pagamento e agências de e-commerce. Um código para os comerciantes e crédito por cada um que comece a pagar."
         }
       }
     },
@@ -11783,6 +11787,68 @@
       "mailSubject": "Billanta para os nossos clientes de alojamento",
       "contactTitle": "Obtenha um código para os seus clientes",
       "contactBody": "Fale-nos do seu alojamento e dos seus clientes. Enviamos um código, um código QR e um texto curto que pode usar."
+    },
+    "sellers": {
+      "eyebrow": "Para plataformas de e-commerce",
+      "title": "Faturação para os comerciantes que vendem através de si",
+      "seoTitle": "Programa de parceiros para plataformas de lojas e gateways de pagamento",
+      "lead": "Para plataformas de lojas online, marketplaces, gateways de pagamento e agências de e-commerce. Além das encomendas, os seus comerciantes tratam de faturas para empresas, liquidações de pagamentos com cartão e documentos para o contabilista. Dê-lhes faturação para isso, com um só código nosso.",
+      "demoButton": "Experimentar a demo",
+      "offerTitle": "O que oferecemos a si e aos seus comerciantes",
+      "offers": {
+        "code": {
+          "title": "Um código para os seus comerciantes",
+          "body": "Um código para o painel, centro de ajuda, newsletter ou onboarding de novas lojas. Os comerciantes registam-se sozinhos."
+        },
+        "benefit": {
+          "title": "Uma vantagem que vão usar",
+          "body": "Um período grátis ou um desconto num plano pago, combinado consigo. Algo concreto para a sua lista de extensões."
+        },
+        "credit": {
+          "title": "Crédito para si",
+          "body": "Por cada empresa comerciante que comece a pagar recebe crédito (por defeito até {reward} créditos, conforme o primeiro pagamento)."
+        },
+        "api": {
+          "title": "API e webhooks",
+          "body": "Quem quiser mais liga a Billanta através da API REST e de webhooks. Ainda não temos uma extensão pronta para a sua plataforma e falamos disso com gosto."
+        },
+        "guide": {
+          "title": "Um guia para os seus comerciantes",
+          "body": "Um artigo curto sobre faturar a partir de uma loja online: faturas a empresas, pagamentos com cartão, moeda estrangeira e o limiar do IVA. Pode publicá-lo grátis no seu site."
+        },
+        "private": {
+          "title": "Os dados dos comerciantes continuam deles",
+          "body": "Vê quantos comerciantes chegaram e quantos pagam. Nunca vê as faturas deles."
+        }
+      },
+      "customers": {
+        "title": "Com o que lidam os seus comerciantes",
+        "lead": "Perguntas típicas de pequenas lojas online e vendedores:",
+        "points": [
+          "As liquidações do Stripe, PayPal ou Revolut têm de ser conciliadas com as faturas. A Billanta consegue importá-las.",
+          "Vender para o estrangeiro significa faturas em euros à taxa do banco central e conversão para coroas para o IVA.",
+          "Os clientes empresariais querem uma fatura em ordem com número da empresa, número de IVA e código QR de pagamento, não só uma confirmação de encomenda.",
+          "No fim do mês o contabilista quer os documentos num só sítio e num formato que possa importar."
+        ],
+        "note": "A Billanta não emite documentos para encomendas por si só. Uma ligação a uma plataforma concreta pode ser construída através da API."
+      },
+      "faq": [
+        {
+          "q": "Para quem é a parceria?",
+          "a": "Para plataformas de lojas, marketplaces, gateways de pagamento, agências de e-commerce e qualquer pessoa que trabalhe com comerciantes na Chéquia ou na Eslováquia."
+        },
+        {
+          "q": "Temos de integrar alguma coisa?",
+          "a": "Não. Basta partilhar um link ou um código. A integração por API é uma opção, não uma condição."
+        },
+        {
+          "q": "Onde podemos publicar o código?",
+          "a": "Onde quiser: no painel, no centro de ajuda, num e-mail ou num webinar. Recebe um link, um código QR e um texto curto."
+        }
+      ],
+      "mailSubject": "Billanta para os nossos comerciantes",
+      "contactTitle": "Obtenha um código para os seus comerciantes",
+      "contactBody": "Fale-nos da sua plataforma e dos seus comerciantes. Enviamos um código, um código QR e um texto curto que pode usar."
     }
   },
   "adminPosters": {

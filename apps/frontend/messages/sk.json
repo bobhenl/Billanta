@@ -11414,6 +11414,10 @@
         "hosting": {
           "title": "Hostingy",
           "body": "Herné, webové aj VPS hostingy. Kód pre zákazníkov, ktorí na serveri podnikajú, a kredit za každého, kto začne platiť."
+        },
+        "sellers": {
+          "title": "E-shopy a platformy",
+          "body": "E-shopové platformy, platobné brány a e-commerce agentúry. Kód pre obchodníkov a kredit za každého, kto začne platiť."
         }
       }
     },
@@ -11786,6 +11790,68 @@
       "mailSubject": "Billanta pre zákazníkov nášho hostingu",
       "contactTitle": "Získajte kód pre svojich zákazníkov",
       "contactBody": "Napíšte nám o svojom hostingu a zákazníkoch. Pošleme kód, QR a krátky text, ktorý môžete použiť."
+    },
+    "sellers": {
+      "eyebrow": "Pre e-shopové platformy",
+      "title": "Fakturácia pre obchodníkov, ktorí predávajú cez vás",
+      "seoTitle": "Partnerský program pre e-shopové platformy a platobné brány",
+      "lead": "Pre e-shopové platformy, marketplacy, platobné brány a e-commerce agentúry. Vaši obchodníci okrem objednávok riešia aj faktúry pre firmy, výplaty z platieb kartou a podklady pre účtovníka. Dajte im na to fakturáciu s jedným kódom od nás.",
+      "demoButton": "Vyskúšať demo",
+      "offerTitle": "Čo ponúkame vám a vašim obchodníkom",
+      "offers": {
+        "code": {
+          "title": "Kód pre vašich obchodníkov",
+          "body": "Jeden kód do administrácie, nápovedy, newslettra alebo do onboardingu nových obchodov. Obchodníci sa registrujú sami."
+        },
+        "benefit": {
+          "title": "Výhoda, ktorú využijú",
+          "body": "Obdobie zadarmo alebo zľava na platený tarif, na ktorej sa dohodneme. Niečo konkrétne do vášho zoznamu doplnkov."
+        },
+        "credit": {
+          "title": "Kredit pre vás",
+          "body": "Za každú firmu obchodníka, ktorá začne platiť, získate kredit (štandardne až {reward} kreditov podľa prvej platby)."
+        },
+        "api": {
+          "title": "API a webhooky",
+          "body": "Kto chce viac, napojí Billantu cez REST API a webhooky. Hotový doplnok pre vašu platformu zatiaľ nemáme, radi sa o ňom porozprávame."
+        },
+        "guide": {
+          "title": "Návod pre vašich obchodníkov",
+          "body": "Krátky článok o faktúrach z e-shopu: faktúra pre firmu, platby kartou, cudzia mena a hranica pre DPH. Môžete ho zadarmo zverejniť u seba."
+        },
+        "private": {
+          "title": "Dáta obchodníkov zostávajú ich",
+          "body": "Uvidíte, koľko obchodníkov prišlo a koľkí platia. Ich faktúry neuvidíte nikdy."
+        }
+      },
+      "customers": {
+        "title": "S čím sa vaši obchodníci stretávajú",
+        "lead": "Typické otázky malých e-shopov a predajcov:",
+        "points": [
+          "Výplaty zo Stripe, PayPalu alebo Revolutu treba spárovať s faktúrami. Billanta ich vie načítať.",
+          "Predaj do zahraničia znamená faktúry v cudzej mene a správny kurz.",
+          "Firemní zákazníci chcú riadnu faktúru s IČO, DIČ a QR platbou, nie iba potvrdenie objednávky.",
+          "Na konci mesiaca chce účtovník podklady pokope a vo formáte, ktorý si načíta."
+        ],
+        "note": "Billanta nevystavuje doklady k objednávkam automaticky sama od seba. Napojenie na konkrétnu platformu sa dá postaviť cez API."
+      },
+      "faq": [
+        {
+          "q": "Pre koho je partnerstvo?",
+          "a": "Pre e-shopové platformy, marketplacy, platobné brány, e-commerce agentúry a ďalších, kto pracuje s obchodníkmi na Slovensku alebo v Česku."
+        },
+        {
+          "q": "Musíme niečo integrovať?",
+          "a": "Nie. Stačí zdieľať odkaz alebo kód. Integrácia cez API je možnosť, nie podmienka."
+        },
+        {
+          "q": "Kde môžeme kód zverejniť?",
+          "a": "Kdekoľvek: v administrácii, v nápovede, v e-maile alebo na webinároch. Dostanete odkaz, QR kód a krátky text."
+        }
+      ],
+      "mailSubject": "Billanta pre našich obchodníkov",
+      "contactTitle": "Získajte kód pre svojich obchodníkov",
+      "contactBody": "Napíšte nám o svojej platforme a obchodníkoch. Pošleme kód, QR a krátky text, ktorý môžete použiť."
     }
   },
   "adminPosters": {

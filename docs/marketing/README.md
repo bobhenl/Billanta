@@ -33,4 +33,5 @@ e-maily ani DM, žádné automatizace, žádné vyplňování formulářů za ow
    ownerovi.
 5. **Hostingy a e-shop platformy** mají partnerské programy a zákazníky,
    kteří podnikají. Stránka `/for-hosting` je hotová (kód pro zákazníky,
-   kredit, návod). Pro e-shop platformy by šla podobná `/for-sellers`.
+   kredit, návod) a pro e-shopové platformy, brány a agentury je
+   `/for-sellers` (navíc API a webhooky, bez slibu hotového doplňku).

@@ -11411,6 +11411,10 @@
         "hosting": {
           "title": "Hosting providers",
           "body": "Game server, web and VPS hosts. A code for customers who run a business on their server, and credit for every one who starts paying."
+        },
+        "sellers": {
+          "title": "E-commerce platforms",
+          "body": "E-shop platforms, payment gateways and e-commerce agencies. A code for merchants and credit for every one who starts paying."
         }
       }
     },
@@ -11783,6 +11787,68 @@
       "mailSubject": "Billanta for our hosting customers",
       "contactTitle": "Get a code for your customers",
       "contactBody": "Tell us about your hosting and your customers. We will send a code, a QR code and a short text you can use."
+    },
+    "sellers": {
+      "eyebrow": "For e-commerce platforms",
+      "title": "Invoicing for merchants who sell through you",
+      "seoTitle": "Partner programme for e-shop platforms and payment gateways",
+      "lead": "For e-shop platforms, marketplaces, payment gateways and e-commerce agencies. Besides orders, your merchants deal with invoices for businesses, card payment payouts and paperwork for their accountant. Give them invoicing for that, with one code from us.",
+      "demoButton": "Try the demo",
+      "offerTitle": "What we offer you and your merchants",
+      "offers": {
+        "code": {
+          "title": "A code for your merchants",
+          "body": "One code for your admin, help centre, newsletter or the onboarding of new shops. Merchants sign up on their own."
+        },
+        "benefit": {
+          "title": "A perk they will use",
+          "body": "A free period or a discount on a paid plan, agreed with you. Something concrete for your list of add-ons."
+        },
+        "credit": {
+          "title": "Credit for you",
+          "body": "For every merchant company that starts paying, you get credit (by default up to {reward} credits, based on the first payment)."
+        },
+        "api": {
+          "title": "API and webhooks",
+          "body": "Those who want more can connect Billanta through the REST API and webhooks. We have no ready-made add-on for your platform yet and are happy to talk about one."
+        },
+        "guide": {
+          "title": "A guide for your merchants",
+          "body": "A short article on invoicing from a web shop: invoices for businesses, card payments, foreign currency and the VAT threshold. Free to publish on your site."
+        },
+        "private": {
+          "title": "Merchant data stays theirs",
+          "body": "You see how many merchants came and how many pay. You never see their invoices."
+        }
+      },
+      "customers": {
+        "title": "What your merchants deal with",
+        "lead": "Typical questions from small e-shops and sellers:",
+        "points": [
+          "Payouts from Stripe, PayPal or Revolut have to be matched to invoices. Billanta can read them in.",
+          "Selling abroad means invoices in euros with the central bank rate and a conversion to crowns for VAT.",
+          "Business customers want a proper invoice with company ID, VAT number and a QR payment code, not just an order confirmation.",
+          "At the end of the month the accountant wants the paperwork in one place and in a format they can import."
+        ],
+        "note": "Billanta does not issue documents for orders on its own. A connection to a specific platform can be built through the API."
+      },
+      "faq": [
+        {
+          "q": "Who is the partnership for?",
+          "a": "For e-shop platforms, marketplaces, payment gateways, e-commerce agencies and anyone else who works with merchants in Czechia or Slovakia."
+        },
+        {
+          "q": "Do we have to integrate anything?",
+          "a": "No. Sharing a link or a code is enough. An API integration is an option, not a requirement."
+        },
+        {
+          "q": "Where can we publish the code?",
+          "a": "Anywhere: in your admin, help centre, an e-mail or a webinar. You get a link, a QR code and a short text."
+        }
+      ],
+      "mailSubject": "Billanta for our merchants",
+      "contactTitle": "Get a code for your merchants",
+      "contactBody": "Tell us about your platform and your merchants. We will send a code, a QR code and a short text you can use."
     }
   },
   "adminPosters": {
