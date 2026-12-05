@@ -225,7 +225,8 @@
         "firstInvoice": "Your first invoice",
         "beginners": "For beginners",
         "advanced": "For advanced users",
-        "teamRoles": "Team roles"
+        "teamRoles": "Team roles",
+        "developers": "For developers"
       },
       "company": {
         "title": "Company",
@@ -1530,7 +1531,16 @@
         "submit": "Generate key",
         "generating": "Generating…",
         "readOnly": "Read-only",
-        "readOnlyHint": "The key can only read data (GET). Creating, updating or deleting returns 403. Good for reports and integrations that change nothing."
+        "readOnlyHint": "The key can only read data (GET). Creating, updating or deleting returns 403. Good for reports and integrations that change nothing.",
+        "accessLabel": "Access",
+        "access": {
+          "full": "Read and write",
+          "fullHint": "The key can read data and create or edit drafts. It cannot issue, send or delete anything.",
+          "read": "Read-only",
+          "readHint": "The key can only read data (GET). Creating, updating or deleting returns 403. Good for reports and integrations that change nothing.",
+          "orders": "Read, write and issue order invoices",
+          "ordersHint": "Like read and write, and it may also issue invoices for paid orders (POST /api/v1/invoices/from-order), but only after you switch order issuing on in Settings → Connected apps."
+        }
       },
       "reveal": {
         "title": "Your new API key",
@@ -1602,7 +1612,8 @@
           "title": "Treat the key like a password",
           "body": "Anyone with your key can see your company data. Keep it out of shared files and repositories. If it leaks, revoke it under API keys straight away and create a new one."
         }
-      }
+      },
+      "ordersBadge": "issues order invoices"
     },
     "backup": {
       "title": "Backup destinations",
@@ -1871,6 +1882,10 @@
         "eet": {
           "title": "EET",
           "description": "Recording cash sales (EET 2.0)"
+        },
+        "connectedApps": {
+          "title": "Connected apps",
+          "description": "Shops and platforms connected to your company"
         }
       },
       "managedByAdmins": "Company details, the team, the subscription and other company settings are managed by the owner or an admin."
@@ -3864,6 +3879,50 @@
         "eet_record_not_pending": "The record has already been settled.",
         "eet_record_not_found": "Record not found.",
         "invalid_body": "Invalid data."
+      }
+    },
+    "connectedApps": {
+      "title": "Connected apps",
+      "description": "Shops, marketplaces and other platforms you connected to this company with “Connect Billanta”.",
+      "loadError": "Connected apps could not be loaded.",
+      "appsTitle": "Apps",
+      "empty": "No app is connected yet.",
+      "appDisabled": "(turned off by Billanta)",
+      "scopes": {
+        "read": "Sees invoices, contacts and company settings",
+        "write": "Creates and edits invoice drafts and contacts",
+        "issueOrders": "May issue invoices for its orders, if order issuing is on"
+      },
+      "connectedAt": "Connected {date}",
+      "lastUsed": "last used {date}",
+      "neverUsed": "not used yet",
+      "confirmDisconnect": "Disconnect {app}? It stops working right away and has to be connected again.",
+      "disconnect": "Disconnect",
+      "disconnecting": "Disconnecting…",
+      "disconnected": "{app} is disconnected.",
+      "disconnectFailed": "The app could not be disconnected.",
+      "developersHint": "Building an integration?",
+      "developersLink": "Read the developer docs",
+      "issuing": {
+        "title": "Issuing order invoices",
+        "description": "By default, apps and API keys only create drafts that you review and issue yourself. Here you can let them issue invoices for paid orders on their own.",
+        "statusOn": "On. Invoices are issued in the name of {name}, who switched it on {date}.",
+        "statusOff": "Off. Every order lands as a draft for review.",
+        "today": "Issued today: {used} of {limit}",
+        "enable": "Let connected apps and keys issue invoices for paid orders",
+        "enableHint": "Only apps and keys that have the “issue order invoices” permission. AI assistants never issue anything.",
+        "dailyLimit": "Invoices per day at most",
+        "maxAmount": "Largest invoice ({currency})",
+        "maxAmountHint": "Leave empty for the default of {amount}.",
+        "overLimit": "An order over a limit is not refused: it stays a draft with the reason, and you issue it yourself.",
+        "save": "Save",
+        "saved": "Saved.",
+        "saveFailed": "The settings could not be saved.",
+        "invalid": "Check the limits: the daily limit must be at least 1 and the amount must be positive.",
+        "errors": {
+          "max_amount_too_high": "This amount is above the allowed maximum.",
+          "owner_or_admin_required": "Only an owner or admin can change this."
+        }
       }
     }
   },
@@ -7642,7 +7701,8 @@
       "member": "Team",
       "api_key": "API keys",
       "import": "Imports",
-      "expense": "Expenses"
+      "expense": "Expenses",
+      "oauth_app": "Connected apps"
     },
     "docTypes": {
       "invoice": "an invoice",
@@ -7681,7 +7741,8 @@
         "locked": "locked",
         "unlocked": "unlocked",
         "made_private": "locked access to",
-        "made_shared": "unlocked access to"
+        "made_shared": "unlocked access to",
+        "order_invoice": "created from a platform order:"
       },
       "tenant": {
         "updated": "edited the company details",
@@ -7694,7 +7755,8 @@
         "vault_recovery_replaced": "replaced the vault recovery code",
         "vault_enabled": "turned on Confidential mode",
         "vault_categories_changed": "changed the Confidential mode categories",
-        "vault_passkey_added": "added a passkey that confirms sensitive changes"
+        "vault_passkey_added": "added a passkey that confirms sensitive changes",
+        "order_issuing_changed": "changed issuing of order invoices"
       },
       "bank_account": {
         "created": "added the bank account",
@@ -7728,6 +7790,10 @@
       "expense": {
         "made_private": "locked access to expense",
         "made_shared": "unlocked access to expense"
+      },
+      "oauth_app": {
+        "oauth_granted": "connected the app",
+        "oauth_revoked": "disconnected the app"
       }
     },
     "fields": {
@@ -7818,7 +7884,13 @@
       "accessLock": "Access lock",
       "accessLockUserId": "Locked by",
       "invoiceScope": "Sees invoices",
-      "expenseScope": "Sees expenses"
+      "expenseScope": "Sees expenses",
+      "orderId": "Order",
+      "oauthClientId": "App",
+      "draftReason": "Left as a draft because",
+      "orderIssuing": "Issuing order invoices",
+      "orderIssuingDailyLimit": "Invoices per day",
+      "orderIssuingMaxAmount": "Largest invoice"
     },
     "values": {
       "invoice": "Invoice",
@@ -7842,7 +7914,15 @@
       "private": "Private",
       "own": "Only own",
       "edit_own": "Edits only own",
-      "all": "Whole company"
+      "all": "Whole company",
+      "issue_not_requested": "issuing was not requested",
+      "scope_missing": "the app or key may not issue",
+      "order_issuing_off": "order issuing is off",
+      "issuer_missing": "whoever switched it on is no longer an owner or admin",
+      "daily_limit_reached": "the daily limit was reached",
+      "amount_over_limit": "the amount is over the limit",
+      "rate_unavailable": "the exchange rate was not available",
+      "issue_failed": "issuing failed"
     },
     "cleared": "cleared",
     "filters": {
@@ -15431,5 +15511,132 @@
       "record_read_only": "You can only view this record: you may edit only your own."
     },
     "filingNeedsFullView": "A filing is calculated from the whole company's documents, and some of them are hidden from you (you see only your own, or they are locked). The company owner or a member with full access can prepare it."
+  },
+  "oauthConsent": {
+    "title": "Connect an app",
+    "heading": "Connect {app} to Billanta",
+    "company": "Company",
+    "forCompany": "For the company {company}",
+    "willBeAble": "{app} will be able to:",
+    "scopes": {
+      "read": "See your invoices, contacts and company settings",
+      "write": "Create and edit invoice drafts and contacts",
+      "issueOrders": "Issue invoices for its orders, but only once you switch it on in Settings and within your limits"
+    },
+    "never": "It can never send, cancel or delete invoices, or change your bank details.",
+    "revokeHint": "You can disconnect the app at any time in Settings → Connected apps.",
+    "allow": "Allow",
+    "deny": "Deny",
+    "notManager": "Only an owner or admin of a company can connect an app. Ask one of them to do it.",
+    "errors": {
+      "oauth_client_not_found": "This app is not registered with Billanta, or it has been turned off.",
+      "invalid_redirect_uri": "The app sent an address to return to that it has not registered. Nothing was shared.",
+      "invalid_scope": "The app asked for permissions it is not allowed to request.",
+      "unsupported_response_type": "The app sent an incomplete request. Let its developer know.",
+      "invalid_request": "The app sent an incomplete request. Let its developer know.",
+      "no_company": "You do not have a company in Billanta yet. Create one first, then connect the app again.",
+      "unknown": "Something went wrong. Try again in a moment."
+    }
+  },
+  "developers": {
+    "seoTitle": "Billanta for platforms: connect companies and invoice orders",
+    "title": "Billanta for platforms",
+    "lead": "Let the companies on your platform connect their Billanta account in a few clicks, then send each paid order and get a Czech or Slovak invoice back. OAuth 2.0 with PKCE, one endpoint for orders, safe to retry.",
+    "cta": "Ask for an app",
+    "apiReference": "Full API reference",
+    "register": {
+      "title": "1. Register your app",
+      "body": "Write to us with your app’s name, website and the exact redirect URIs (https, or http on localhost for development). We register the app and send you a client_id and, for server apps, a client_secret. The secret is shown once; we keep only its hash.",
+      "keys": "Building for a single company? An API key from Settings → API keys works with the same endpoints and needs no OAuth."
+    },
+    "oauth": {
+      "title": "2. Connect a company (OAuth 2.0 + PKCE)",
+      "intro": "The flow is the standard authorization code flow. PKCE with S256 is required for every app.",
+      "step1": "Send the user to the authorize URL below with your client_id, redirect_uri, scope, state and code_challenge.",
+      "step2": "The user signs in, picks the company and sees what your app will be able to do. Only an owner or admin can allow it.",
+      "step3": "We redirect back to your redirect_uri with code and state (or error=access_denied). The code is valid for 5 minutes and works once.",
+      "step4": "Your server exchanges the code for tokens at the token endpoint.",
+      "token": "Exchange the code (client authentication via HTTP Basic or client_id and client_secret in the body; public apps send only client_id):",
+      "refresh": "Access tokens last one hour. Refresh tokens last 90 days and rotate: every refresh returns a new one, and the old one stops working. Using an old refresh token again disconnects the app, because it means the token leaked.",
+      "revoke": "To disconnect from your side, POST the token to /api/v1/oauth/revoke. The company can also disconnect your app at any time in Settings → Connected apps."
+    },
+    "scopes": {
+      "title": "Scopes",
+      "read": "read invoices, contacts and company settings.",
+      "write": "create and edit drafts and contacts. Includes read.",
+      "issueOrders": "issue invoices for orders through from-order. Includes write. It works only after the company switches order issuing on in its settings."
+    },
+    "fromOrder": {
+      "title": "3. Send an order: POST /api/v1/invoices/from-order",
+      "body": "One call per order, with the access token as a Bearer token. Billanta finds or creates the customer and creates the invoice.",
+      "fieldOrder": "order.id is your own order id (up to 100 characters). order.paid (default true) marks the invoice as paid and due the same day.",
+      "fieldCustomer": "customer is the buyer as you know them. We match an existing contact by company ID, then VAT ID, then e-mail. You can send contact_id instead.",
+      "fieldIssue": "issue: true asks for an issued invoice. Without it, or when something does not allow it, you get a draft for the company to review.",
+      "fieldRest": "The rest is the usual invoice body: currency, line_items, dates, variable symbol, notes and so on. See the API reference.",
+      "response": "The response says whether the invoice was issued, and if not, why:"
+    },
+    "idempotency": {
+      "title": "Retries are safe",
+      "body": "Each app (or API key) and order id gives exactly one invoice. Sending the same order again returns the first invoice with replayed: true, even if the first call is still running. If the company deleted that invoice since, you get 409 order_invoice_deleted and no new invoice is created."
+    },
+    "issuing": {
+      "title": "When an invoice gets issued",
+      "body": "Issuing is opt-in on both sides: your token needs the invoices:issue_orders scope, and the company has to switch order issuing on in Settings → Connected apps. The company also sets a daily count and a largest amount. An order over a limit is never refused; it becomes a draft with a reason, and the company issues it with one click.",
+      "reasonsIntro": "Values of draft_reason:"
+    },
+    "reasons": {
+      "issue_not_requested": "you sent issue: false.",
+      "scope_missing": "the token does not have invoices:issue_orders.",
+      "order_issuing_off": "the company has not switched order issuing on.",
+      "issuer_missing": "the person who switched it on is no longer an owner or admin.",
+      "daily_limit_reached": "the daily limit of issued order invoices was reached.",
+      "amount_over_limit": "the invoice is larger than the company allows.",
+      "rate_unavailable": "the exchange rate for the currency was not available.",
+      "issue_failed": "issuing itself failed, for example because of the plan’s monthly limit."
+    },
+    "webhooks": {
+      "title": "Webhooks",
+      "body": "A company can add webhooks in Settings → Integrations, for example for invoice_paid, and pick JSON as the format. Each request is a POST with this body. When the webhook has a secret, the X-Billanta-Signature header carries sha256= plus the HMAC-SHA256 of the raw body, so you can check it came from us."
+    },
+    "examples": {
+      "title": "Examples",
+      "node": "Node.js (18 or newer), using the built-in fetch:",
+      "curl": "The same with curl:"
+    }
+  },
+  "adminOAuthClients": {
+    "title": "Platform apps",
+    "description": "Apps that can offer “Connect Billanta”. Apps are turned off, never deleted.",
+    "loadError": "The apps could not be loaded.",
+    "new": "Register an app",
+    "newTitle": "New app",
+    "editTitle": "Edit app",
+    "edit": "Edit",
+    "rotate": "New secret",
+    "disable": "Turn off",
+    "enable": "Turn on",
+    "disabled": "(off)",
+    "public": "public app, no secret",
+    "empty": "No app is registered yet.",
+    "cancel": "Cancel",
+    "save": "Save",
+    "saved": "Saved.",
+    "created": "The app is registered: {clientId}",
+    "saveFailed": "Not saved: {error}",
+    "confirmDisable": "Turn off {name}? All its tokens stop working at once.",
+    "confirmRotate": "Create a new secret for {name}? The current one stops working at once.",
+    "secretTitle": "Client secret for {clientId}",
+    "secretWarning": "Copy it now and send it to the developer safely. It will not be shown again.",
+    "copy": "Copy",
+    "done": "Done",
+    "fields": {
+      "name": "Name shown to users",
+      "homepage": "Website",
+      "redirectUris": "Redirect URIs",
+      "redirectUrisHint": "One per line. Must match exactly. https only, or http on localhost.",
+      "confidential": "Server app with a client secret",
+      "confidentialHint": "Leave unchecked for a mobile or browser app that cannot keep a secret.",
+      "scopes": "Scopes the app may ask for"
+    }
   }
 }

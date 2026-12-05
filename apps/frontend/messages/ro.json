@@ -225,7 +225,8 @@
         "firstInvoice": "Prima dumneavoastră factură",
         "beginners": "Pentru începători",
         "advanced": "Pentru utilizatori avansați",
-        "teamRoles": "Roluri în echipă"
+        "teamRoles": "Roluri în echipă",
+        "developers": "Pentru dezvoltatori"
       },
       "company": {
         "title": "Companie",
@@ -1530,7 +1531,16 @@
         "submit": "Generați cheia",
         "generating": "Se generează…",
         "readOnly": "Doar citire",
-        "readOnlyHint": "Cheia poate doar să citească date (GET). Crearea, modificarea sau ștergerea returnează 403. Potrivită pentru rapoarte și integrări care nu modifică nimic."
+        "readOnlyHint": "Cheia poate doar să citească date (GET). Crearea, modificarea sau ștergerea returnează 403. Potrivită pentru rapoarte și integrări care nu modifică nimic.",
+        "accessLabel": "Acces",
+        "access": {
+          "full": "Citire și scriere",
+          "fullHint": "Cheia poate citi date și poate crea sau edita ciorne. Nu poate emite, trimite sau șterge nimic.",
+          "read": "Doar citire",
+          "readHint": "Cheia poate doar citi date (GET). Crearea, modificarea sau ștergerea întoarce 403. Bună pentru rapoarte și integrări care nu schimbă nimic.",
+          "orders": "Citire, scriere și emiterea facturilor pentru comenzi",
+          "ordersHint": "Ca citire și scriere, plus poate emite facturi pentru comenzi plătite (POST /api/v1/invoices/from-order), dar doar după ce activezi emiterea în Setări → Aplicații conectate."
+        }
       },
       "reveal": {
         "title": "Noua dumneavoastră cheie API",
@@ -1602,7 +1612,8 @@
           "title": "Păstrați cheia ca pe o parolă",
           "body": "Oricine are cheia dvs. vede datele firmei. Nu o puneți în fișiere sau depozite partajate. Dacă ajunge la altcineva, revocați-o imediat la Chei API și creați una nouă."
         }
-      }
+      },
+      "ordersBadge": "emite facturi pentru comenzi"
     },
     "backup": {
       "title": "Destinații de backup",
@@ -1871,6 +1882,10 @@
         "eet": {
           "title": "EET",
           "description": "Evidența vânzărilor în numerar (EET 2.0)"
+        },
+        "connectedApps": {
+          "title": "Aplicații conectate",
+          "description": "Magazine și platforme conectate la firma ta"
         }
       },
       "managedByAdmins": "Datele firmei, echipa, abonamentul și celelalte setări ale firmei sunt administrate de proprietar sau de un administrator."
@@ -3864,6 +3879,50 @@
         "eet_record_not_pending": "Înregistrarea este deja rezolvată.",
         "eet_record_not_found": "Înregistrarea nu a fost găsită.",
         "invalid_body": "Date nevalide."
+      }
+    },
+    "connectedApps": {
+      "title": "Aplicații conectate",
+      "description": "Magazine, marketplace-uri și alte platforme pe care le-ai conectat la această firmă prin „Conectează Billanta”.",
+      "loadError": "Aplicațiile conectate nu au putut fi încărcate.",
+      "appsTitle": "Aplicații",
+      "empty": "Nicio aplicație conectată încă.",
+      "appDisabled": "(dezactivată de Billanta)",
+      "scopes": {
+        "read": "Vede facturile, contactele și setările firmei",
+        "write": "Creează și editează ciorne de facturi și contacte",
+        "issueOrders": "Poate emite facturi pentru comenzile sale, dacă emiterea este activă"
+      },
+      "connectedAt": "Conectată la {date}",
+      "lastUsed": "folosită ultima dată {date}",
+      "neverUsed": "nefolosită încă",
+      "confirmDisconnect": "Deconectezi {app}? Se oprește imediat și va trebui conectată din nou.",
+      "disconnect": "Deconectează",
+      "disconnecting": "Se deconectează…",
+      "disconnected": "{app} a fost deconectată.",
+      "disconnectFailed": "Aplicația nu a putut fi deconectată.",
+      "developersHint": "Construiești o integrare?",
+      "developersLink": "Citește documentația pentru dezvoltatori",
+      "issuing": {
+        "title": "Emiterea facturilor pentru comenzi",
+        "description": "Implicit, aplicațiile și cheile API creează doar ciorne pe care le verifici și le emiți tu. Aici le poți permite să emită singure facturi pentru comenzile plătite.",
+        "statusOn": "Activ. Facturile se emit în numele lui {name}, care a activat asta la {date}.",
+        "statusOff": "Inactiv. Fiecare comandă ajunge ca ciornă pentru verificare.",
+        "today": "Emise azi: {used} din {limit}",
+        "enable": "Permite aplicațiilor și cheilor conectate să emită facturi pentru comenzi plătite",
+        "enableHint": "Doar aplicațiile și cheile cu permisiunea „emite facturi pentru comenzi”. Asistenții AI nu emit niciodată nimic.",
+        "dailyLimit": "Maximum facturi pe zi",
+        "maxAmount": "Cea mai mare factură ({currency})",
+        "maxAmountHint": "Lasă gol pentru valoarea implicită de {amount}.",
+        "overLimit": "O comandă peste limită nu este refuzată: rămâne ciornă cu motivul, iar tu o emiți.",
+        "save": "Salvează",
+        "saved": "Salvat.",
+        "saveFailed": "Setările nu au putut fi salvate.",
+        "invalid": "Verifică limitele: limita zilnică trebuie să fie cel puțin 1, iar suma pozitivă.",
+        "errors": {
+          "max_amount_too_high": "Suma depășește maximul permis.",
+          "owner_or_admin_required": "Doar proprietarul sau un administrator poate schimba asta."
+        }
       }
     }
   },
@@ -7642,7 +7701,8 @@
       "member": "Echipă",
       "api_key": "Chei API",
       "import": "Importuri",
-      "expense": "Cheltuieli"
+      "expense": "Cheltuieli",
+      "oauth_app": "Aplicații conectate"
     },
     "docTypes": {
       "invoice": "o factură",
@@ -7681,7 +7741,8 @@
         "locked": "a blocat",
         "unlocked": "a deblocat",
         "made_private": "a restricționat accesul la",
-        "made_shared": "a eliminat restricția de acces la"
+        "made_shared": "a eliminat restricția de acces la",
+        "order_invoice": "creată dintr-o comandă de pe platformă:"
       },
       "tenant": {
         "updated": "a editat datele firmei",
@@ -7694,7 +7755,8 @@
         "vault_recovery_replaced": "a înlocuit codul de recuperare al seifului",
         "vault_enabled": "a activat modul confidențial",
         "vault_categories_changed": "a schimbat categoriile modului confidențial",
-        "vault_passkey_added": "a adăugat o cheie de acces care confirmă modificările sensibile"
+        "vault_passkey_added": "a adăugat o cheie de acces care confirmă modificările sensibile",
+        "order_issuing_changed": "a schimbat emiterea facturilor pentru comenzi"
       },
       "bank_account": {
         "created": "a adăugat contul bancar",
@@ -7728,6 +7790,10 @@
       "expense": {
         "made_private": "a restricționat accesul la cheltuiala",
         "made_shared": "a eliminat restricția de acces la cheltuiala"
+      },
+      "oauth_app": {
+        "oauth_granted": "a conectat aplicația",
+        "oauth_revoked": "a deconectat aplicația"
       }
     },
     "fields": {
@@ -7818,7 +7884,13 @@
       "accessLock": "Restricție de acces",
       "accessLockUserId": "Blocat de",
       "invoiceScope": "Vede facturi",
-      "expenseScope": "Vede cheltuieli"
+      "expenseScope": "Vede cheltuieli",
+      "orderId": "Comandă",
+      "oauthClientId": "Aplicație",
+      "draftReason": "A rămas ciornă pentru că",
+      "orderIssuing": "Emiterea facturilor pentru comenzi",
+      "orderIssuingDailyLimit": "Facturi pe zi",
+      "orderIssuingMaxAmount": "Cea mai mare factură"
     },
     "values": {
       "invoice": "Factură",
@@ -7842,7 +7914,15 @@
       "private": "Privat",
       "own": "Doar ale sale",
       "edit_own": "Editează doar ale sale",
-      "all": "Toată firma"
+      "all": "Toată firma",
+      "issue_not_requested": "nu s-a cerut emiterea",
+      "scope_missing": "aplicația sau cheia nu poate emite",
+      "order_issuing_off": "emiterea pentru comenzi este inactivă",
+      "issuer_missing": "cine a activat-o nu mai este proprietar sau administrator",
+      "daily_limit_reached": "s-a atins limita zilnică",
+      "amount_over_limit": "suma depășește limita",
+      "rate_unavailable": "cursul de schimb nu era disponibil",
+      "issue_failed": "emiterea a eșuat"
     },
     "cleared": "șters",
     "filters": {
@@ -15431,5 +15511,97 @@
       "record_read_only": "Această înregistrare o puteți doar vizualiza: puteți edita doar pe ale dumneavoastră."
     },
     "filingNeedsFullView": "Declarația se calculează din documentele întregii firme, iar pe unele nu le vedeți (vedeți doar pe ale dumneavoastră sau sunt blocate). O poate pregăti proprietarul firmei sau un membru cu acces complet."
+  },
+  "oauthConsent": {
+    "title": "Conectează o aplicație",
+    "heading": "Conectează {app} la Billanta",
+    "company": "Firmă",
+    "forCompany": "Pentru firma {company}",
+    "willBeAble": "{app} va putea:",
+    "scopes": {
+      "read": "Să vadă facturile, contactele și setările firmei",
+      "write": "Să creeze și să editeze ciorne de facturi și contacte",
+      "issueOrders": "Să emită facturi pentru comenzile sale, dar doar după ce activezi asta în Setări și în limitele tale"
+    },
+    "never": "Nu poate niciodată să trimită, să anuleze sau să șteargă facturi și nici să-ți schimbe datele bancare.",
+    "revokeHint": "Poți deconecta aplicația oricând din Setări → Aplicații conectate.",
+    "allow": "Permite",
+    "deny": "Refuză",
+    "notManager": "Doar proprietarul sau un administrator al firmei poate conecta o aplicație. Cere-i uneia dintre aceste persoane.",
+    "errors": {
+      "oauth_client_not_found": "Această aplicație nu este înregistrată la Billanta sau a fost dezactivată.",
+      "invalid_redirect_uri": "Aplicația a trimis o adresă de întoarcere pe care nu a înregistrat-o. Nu s-a partajat nimic.",
+      "invalid_scope": "Aplicația cere permisiuni pe care nu are voie să le ceară.",
+      "unsupported_response_type": "Aplicația a trimis o cerere incompletă. Anunță-l pe dezvoltatorul ei.",
+      "invalid_request": "Aplicația a trimis o cerere incompletă. Anunță-l pe dezvoltatorul ei.",
+      "no_company": "Încă nu ai o firmă în Billanta. Creează una mai întâi, apoi conectează din nou aplicația.",
+      "unknown": "Ceva n-a mers. Încearcă din nou peste câteva momente."
+    }
+  },
+  "developers": {
+    "seoTitle": "Billanta pentru platforme: conectează firme și facturează comenzi",
+    "title": "Billanta pentru platforme",
+    "lead": "Firmele de pe platforma ta își conectează contul Billanta în câteva clicuri. Apoi trimiți fiecare comandă plătită și primești înapoi o factură cehă sau slovacă. OAuth 2.0 cu PKCE, un singur endpoint pentru comenzi, reîncercări sigure.",
+    "cta": "Cere o aplicație",
+    "apiReference": "Referința API completă",
+    "register": {
+      "title": "1. Înregistrează aplicația",
+      "body": "Scrie-ne numele aplicației, site-ul și redirect URI-urile exacte (https, sau http pe localhost pentru dezvoltare). Înregistrăm aplicația și îți trimitem un client_id și, pentru aplicațiile de server, un client_secret. Secretul se arată o singură dată; păstrăm doar hash-ul lui.",
+      "keys": "Construiești pentru o singură firmă? O cheie API din Setări → Chei API funcționează cu aceleași endpoint-uri și nu are nevoie de OAuth."
+    },
+    "oauth": {
+      "title": "2. Conectează o firmă (OAuth 2.0 + PKCE)",
+      "intro": "Este fluxul standard authorization code. PKCE cu S256 este obligatoriu pentru orice aplicație.",
+      "step1": "Trimite utilizatorul la URL-ul authorize de mai jos cu client_id, redirect_uri, scope, state și code_challenge.",
+      "step2": "Utilizatorul se autentifică, alege firma și vede ce va putea face aplicația. Doar proprietarul sau un administrator poate permite.",
+      "step3": "Îl redirecționăm înapoi la redirect_uri cu code și state (sau error=access_denied). Codul este valabil 5 minute și funcționează o singură dată.",
+      "step4": "Serverul tău schimbă codul pe tokenuri la endpoint-ul de token.",
+      "token": "Schimbul codului (autentificarea clientului prin HTTP Basic sau client_id și client_secret în corp; aplicațiile publice trimit doar client_id):",
+      "refresh": "Access token-urile țin o oră. Refresh token-urile țin 90 de zile și se rotesc: fiecare reîmprospătare dă unul nou, iar cel vechi nu mai funcționează. Folosirea din nou a unui refresh token vechi deconectează aplicația, pentru că înseamnă că tokenul a scăpat.",
+      "revoke": "Ca să deconectezi din partea ta, trimite tokenul prin POST la /api/v1/oauth/revoke. Firma poate deconecta și ea aplicația oricând din Setări → Aplicații conectate."
+    },
+    "scopes": {
+      "title": "Permisiuni (scopes)",
+      "read": "citirea facturilor, contactelor și setărilor firmei.",
+      "write": "crearea și editarea ciornelor și contactelor. Include read.",
+      "issueOrders": "emiterea facturilor pentru comenzi prin from-order. Include write. Funcționează doar după ce firma activează emiterea pentru comenzi în setări."
+    },
+    "fromOrder": {
+      "title": "3. Trimite o comandă: POST /api/v1/invoices/from-order",
+      "body": "Un apel pe comandă, cu access token-ul ca Bearer. Billanta găsește sau creează clientul și creează factura.",
+      "fieldOrder": "order.id este id-ul tău de comandă (până la 100 de caractere). order.paid (implicit true) marchează factura ca plătită, scadentă în aceeași zi.",
+      "fieldCustomer": "customer este cumpărătorul așa cum îl știi tu. Căutăm un contact existent după numărul de înregistrare, apoi codul de TVA, apoi e-mail. Poți trimite în schimb contact_id.",
+      "fieldIssue": "issue: true cere o factură emisă. Fără el, sau când ceva nu permite, primești o ciornă pe care firma o verifică.",
+      "fieldRest": "Restul este corpul obișnuit al facturii: currency, line_items, date, simbol variabil, note etc. Vezi referința API.",
+      "response": "Răspunsul spune dacă factura a fost emisă și, dacă nu, de ce:"
+    },
+    "idempotency": {
+      "title": "Reîncercările sunt sigure",
+      "body": "Fiecare aplicație (sau cheie API) și id de comandă dau exact o factură. Dacă trimiți din nou aceeași comandă, primești prima factură cu replayed: true, chiar dacă primul apel încă rulează. Dacă firma a șters între timp factura, primești 409 order_invoice_deleted și nu se creează o factură nouă."
+    },
+    "issuing": {
+      "title": "Când se emite o factură",
+      "body": "Ambele părți trebuie să activeze: tokenul tău are nevoie de scope-ul invoices:issue_orders, iar firma trebuie să activeze emiterea pentru comenzi în Setări → Aplicații conectate. Firma stabilește și un număr zilnic și o sumă maximă. O comandă peste limită nu este refuzată niciodată; devine ciornă cu motiv, iar firma o emite cu un clic.",
+      "reasonsIntro": "Valorile draft_reason:"
+    },
+    "reasons": {
+      "issue_not_requested": "ai trimis issue: false.",
+      "scope_missing": "tokenul nu are invoices:issue_orders.",
+      "order_issuing_off": "firma nu a activat emiterea pentru comenzi.",
+      "issuer_missing": "cine a activat-o nu mai este proprietar sau administrator.",
+      "daily_limit_reached": "s-a atins limita zilnică de facturi pentru comenzi.",
+      "amount_over_limit": "factura este mai mare decât permite firma.",
+      "rate_unavailable": "cursul monedei nu era disponibil.",
+      "issue_failed": "emiterea însăși a eșuat, de exemplu din cauza limitei lunare a planului."
+    },
+    "webhooks": {
+      "title": "Webhook-uri",
+      "body": "O firmă poate adăuga webhook-uri în Setări → Integrări, de exemplu pentru invoice_paid, și poate alege formatul JSON. Fiecare cerere este un POST cu acest corp. Când webhook-ul are un secret, antetul X-Billanta-Signature conține sha256= plus HMAC-SHA256 al corpului brut, ca să verifici că vine de la noi."
+    },
+    "examples": {
+      "title": "Exemple",
+      "node": "Node.js (18 sau mai nou), cu fetch-ul integrat:",
+      "curl": "Același lucru cu curl:"
+    }
   }
 }

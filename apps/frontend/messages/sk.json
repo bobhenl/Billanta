@@ -225,7 +225,8 @@
         "firstInvoice": "Vaša prvá faktúra",
         "beginners": "Pre začiatočníkov",
         "advanced": "Pre pokročilých",
-        "teamRoles": "Roly v tíme"
+        "teamRoles": "Roly v tíme",
+        "developers": "Pre vývojárov"
       },
       "company": {
         "title": "Spoločnosť",
@@ -1530,7 +1531,16 @@
         "submit": "Vygenerovať kľúč",
         "generating": "Generujem…",
         "readOnly": "Len na čítanie",
-        "readOnlyHint": "Kľúč môže dáta len čítať (GET). Pokus o vytvorenie, úpravu alebo zmazanie skončí chybou 403. Hodí sa na reporty a napojenia, ktoré nič nemenia."
+        "readOnlyHint": "Kľúč môže dáta len čítať (GET). Pokus o vytvorenie, úpravu alebo zmazanie skončí chybou 403. Hodí sa na reporty a napojenia, ktoré nič nemenia.",
+        "accessLabel": "Prístup",
+        "access": {
+          "full": "Čítanie aj zápis",
+          "fullHint": "Kľúč môže čítať dáta a vytvárať či upravovať koncepty. Nič nevystaví, neodošle ani nezmaže.",
+          "read": "Len na čítanie",
+          "readHint": "Kľúč môže dáta len čítať (GET). Vytvorenie, úprava alebo zmazanie vráti 403. Hodí sa na reporty a napojenia, ktoré nič nemenia.",
+          "orders": "Čítanie, zápis a vystavovanie faktúr k objednávkam",
+          "ordersHint": "Ako čítanie aj zápis a navyše smie vystaviť faktúru k zaplatenej objednávke (POST /api/v1/invoices/from-order), ale až keď v Nastavenia → Prepojené aplikácie zapnete vystavovanie."
+        }
       },
       "reveal": {
         "title": "Váš nový API kľúč",
@@ -1602,7 +1612,8 @@
           "title": "Kľúč chráňte ako heslo",
           "body": "Kto má váš kľúč, vidí údaje vašej firmy. Nevkladajte ho do zdieľaných súborov ani do repozitára. Keď unikne, hneď ho v API kľúčoch zneplatnite a vytvorte nový."
         }
-      }
+      },
+      "ordersBadge": "vystavuje faktúry k objednávkam"
     },
     "backup": {
       "title": "Zálohovanie dát",
@@ -1871,6 +1882,10 @@
         "eet": {
           "title": "EET",
           "description": "Česká evidencia tržieb 2.0 pre platby v hotovosti"
+        },
+        "connectedApps": {
+          "title": "Prepojené aplikácie",
+          "description": "E-shopy a platformy napojené na vašu firmu"
         }
       },
       "managedByAdmins": "Údaje firmy, tím, predplatné a ďalšie nastavenia firmy spravuje vlastník alebo administrátor."
@@ -3864,6 +3879,50 @@
         "eet_record_not_pending": "Záznam je už vybavený.",
         "eet_record_not_found": "Záznam sa nenašiel.",
         "invalid_body": "Neplatné údaje."
+      }
+    },
+    "connectedApps": {
+      "title": "Prepojené aplikácie",
+      "description": "E-shopy, trhoviská a ďalšie platformy, ktoré ste s touto firmou prepojili cez „Prepojiť s Billantou“.",
+      "loadError": "Prepojené aplikácie sa nepodarilo načítať.",
+      "appsTitle": "Aplikácie",
+      "empty": "Zatiaľ nie je prepojená žiadna aplikácia.",
+      "appDisabled": "(vypnutá Billantou)",
+      "scopes": {
+        "read": "Vidí faktúry, kontakty a nastavenia firmy",
+        "write": "Vytvára a upravuje koncepty faktúr a kontakty",
+        "issueOrders": "Smie vystavovať faktúry k svojim objednávkam, ak je vystavovanie zapnuté"
+      },
+      "connectedAt": "Prepojená {date}",
+      "lastUsed": "naposledy použitá {date}",
+      "neverUsed": "zatiaľ nepoužitá",
+      "confirmDisconnect": "Odpojiť {app}? Okamžite prestane fungovať a bude ju treba prepojiť znova.",
+      "disconnect": "Odpojiť",
+      "disconnecting": "Odpájam…",
+      "disconnected": "{app} je odpojená.",
+      "disconnectFailed": "Aplikáciu sa nepodarilo odpojiť.",
+      "developersHint": "Robíte napojenie?",
+      "developersLink": "Prečítajte si dokumentáciu pre vývojárov",
+      "issuing": {
+        "title": "Vystavovanie faktúr k objednávkam",
+        "description": "Aplikácie a API kľúče bežne vytvárajú len koncepty, ktoré skontrolujete a vystavíte sami. Tu im môžete dovoliť, aby faktúry k zaplateným objednávkam vystavovali samy.",
+        "statusOn": "Zapnuté. Faktúry sa vystavujú v mene používateľa {name}, ktorý to zapol {date}.",
+        "statusOff": "Vypnuté. Každá objednávka príde ako koncept na kontrolu.",
+        "today": "Dnes vystavené: {used} z {limit}",
+        "enable": "Dovoliť prepojeným aplikáciám a kľúčom vystavovať faktúry k zaplateným objednávkam",
+        "enableHint": "Len aplikáciám a kľúčom s oprávnením „vystavovať faktúry k objednávkam“. AI asistenti nikdy nič nevystavujú.",
+        "dailyLimit": "Najviac faktúr za deň",
+        "maxAmount": "Najvyššia suma faktúry ({currency})",
+        "maxAmountHint": "Prázdne pole znamená predvolených {amount}.",
+        "overLimit": "Objednávka nad limit sa neodmietne: zostane konceptom s dôvodom a vystavíte ju sami.",
+        "save": "Uložiť",
+        "saved": "Uložené.",
+        "saveFailed": "Nastavenia sa nepodarilo uložiť.",
+        "invalid": "Skontrolujte limity: denný limit musí byť aspoň 1 a suma kladná.",
+        "errors": {
+          "max_amount_too_high": "Suma je nad povoleným maximom.",
+          "owner_or_admin_required": "Toto môže zmeniť len vlastník alebo správca."
+        }
       }
     }
   },
@@ -7642,7 +7701,8 @@
       "member": "Tím",
       "api_key": "API kľúče",
       "import": "Importy",
-      "expense": "Výdavky"
+      "expense": "Výdavky",
+      "oauth_app": "Prepojené aplikácie"
     },
     "docTypes": {
       "invoice": "faktúru",
@@ -7681,7 +7741,8 @@
         "locked": "zamkol(-kla)",
         "unlocked": "odomkol(-kla)",
         "made_private": "zamkol(-kla) prístup k dokladu",
-        "made_shared": "odomkol(-kla) prístup k dokladu"
+        "made_shared": "odomkol(-kla) prístup k dokladu",
+        "order_invoice": "vytvorené z objednávky na platforme:"
       },
       "tenant": {
         "updated": "upravil(a) údaje firmy",
@@ -7694,7 +7755,8 @@
         "vault_recovery_replaced": "vymenil(a) záchranný kód trezoru",
         "vault_enabled": "zapol(-la) dôverný režim",
         "vault_categories_changed": "zmenil(a) kategórie dôverného režimu",
-        "vault_passkey_added": "pridal(a) passkey, ktorý potvrdzuje citlivé zmeny"
+        "vault_passkey_added": "pridal(a) passkey, ktorý potvrdzuje citlivé zmeny",
+        "order_issuing_changed": "zmenil(a) vystavovanie faktúr k objednávkam"
       },
       "bank_account": {
         "created": "pridal(a) bankový účet",
@@ -7728,6 +7790,10 @@
       "expense": {
         "made_private": "zamkol(-kla) prístup k výdavku",
         "made_shared": "odomkol(-kla) prístup k výdavku"
+      },
+      "oauth_app": {
+        "oauth_granted": "prepojil(a) aplikáciu",
+        "oauth_revoked": "odpojil(a) aplikáciu"
       }
     },
     "fields": {
@@ -7818,7 +7884,13 @@
       "accessLock": "Zámok prístupu",
       "accessLockUserId": "Zamkol(-kla)",
       "invoiceScope": "Vidí faktúry",
-      "expenseScope": "Vidí výdavky"
+      "expenseScope": "Vidí výdavky",
+      "orderId": "Objednávka",
+      "oauthClientId": "Aplikácia",
+      "draftReason": "Zostalo konceptom, pretože",
+      "orderIssuing": "Vystavovanie faktúr k objednávkam",
+      "orderIssuingDailyLimit": "Faktúr za deň",
+      "orderIssuingMaxAmount": "Najvyššia suma faktúry"
     },
     "values": {
       "invoice": "Faktúra",
@@ -7842,7 +7914,15 @@
       "private": "Súkromné",
       "own": "Len svoje",
       "edit_own": "Upravuje len svoje",
-      "all": "Celá firma"
+      "all": "Celá firma",
+      "issue_not_requested": "vystavenie nebolo požadované",
+      "scope_missing": "aplikácia alebo kľúč nesmie vystavovať",
+      "order_issuing_off": "vystavovanie k objednávkam je vypnuté",
+      "issuer_missing": "kto ho zapol, už nie je vlastník ani správca",
+      "daily_limit_reached": "bol dosiahnutý denný limit",
+      "amount_over_limit": "suma je nad limitom",
+      "rate_unavailable": "kurz nebol k dispozícii",
+      "issue_failed": "vystavenie sa nepodarilo"
     },
     "cleared": "vymazané",
     "filters": {
@@ -15433,5 +15513,132 @@
       "record_read_only": "Tento záznam si môžete len prezerať: upravovať smiete len svoje vlastné."
     },
     "filingNeedsFullView": "Podanie sa počíta z dokladov celej firmy a niektoré z nich nevidíte (máte prístup len k svojim alebo sú zamknuté). Pripraví ho vlastník firmy alebo člen s plným prístupom."
+  },
+  "oauthConsent": {
+    "title": "Prepojenie aplikácie",
+    "heading": "Prepojiť {app} s Billantou",
+    "company": "Firma",
+    "forCompany": "Pre firmu {company}",
+    "willBeAble": "{app} bude môcť:",
+    "scopes": {
+      "read": "Vidieť vaše faktúry, kontakty a nastavenia firmy",
+      "write": "Vytvárať a upravovať koncepty faktúr a kontakty",
+      "issueOrders": "Vystavovať faktúry k svojim objednávkam, ale len keď to zapnete v Nastaveniach, a v rámci vašich limitov"
+    },
+    "never": "Nikdy nemôže faktúry odosielať, stornovať ani mazať ani meniť vaše bankové údaje.",
+    "revokeHint": "Aplikáciu môžete kedykoľvek odpojiť v Nastavenia → Prepojené aplikácie.",
+    "allow": "Povoliť",
+    "deny": "Zamietnuť",
+    "notManager": "Aplikáciu môže prepojiť len vlastník alebo správca firmy. Požiadajte niektorého z nich.",
+    "errors": {
+      "oauth_client_not_found": "Táto aplikácia nie je v Billante registrovaná alebo bola vypnutá.",
+      "invalid_redirect_uri": "Aplikácia poslala adresu na návrat, ktorú nemá registrovanú. Nič sme nezdieľali.",
+      "invalid_scope": "Aplikácia žiada o oprávnenia, o ktoré žiadať nesmie.",
+      "unsupported_response_type": "Aplikácia poslala neúplnú požiadavku. Dajte vedieť jej vývojárovi.",
+      "invalid_request": "Aplikácia poslala neúplnú požiadavku. Dajte vedieť jej vývojárovi.",
+      "no_company": "V Billante zatiaľ nemáte žiadnu firmu. Najprv ju založte a potom aplikáciu prepojte znova.",
+      "unknown": "Niečo sa pokazilo. Skúste to o chvíľu znova."
+    }
+  },
+  "developers": {
+    "seoTitle": "Billanta pre platformy: prepojenie firiem a faktúry k objednávkam",
+    "title": "Billanta pre platformy",
+    "lead": "Firmy na vašej platforme si prepoja účet v Billante na pár kliknutí. Vy potom pošlete každú zaplatenú objednávku a dostanete späť českú alebo slovenskú faktúru. OAuth 2.0 s PKCE, jeden endpoint pre objednávky a bezpečné opakovanie.",
+    "cta": "Požiadať o aplikáciu",
+    "apiReference": "Kompletná API referencia",
+    "register": {
+      "title": "1. Registrácia aplikácie",
+      "body": "Napíšte nám názov aplikácie, web a presné redirect URI (https, pre vývoj http na localhoste). Aplikáciu zaregistrujeme a pošleme vám client_id a pri serverových aplikáciách aj client_secret. Secret uvidíte len raz, my si držíme len jeho hash.",
+      "keys": "Robíte napojenie len pre jednu firmu? API kľúč z Nastavenia → API kľúče funguje s rovnakými endpointmi a OAuth nepotrebuje."
+    },
+    "oauth": {
+      "title": "2. Prepojenie firmy (OAuth 2.0 + PKCE)",
+      "intro": "Ide o štandardný authorization code flow. PKCE s S256 je povinné pre všetky aplikácie.",
+      "step1": "Pošlite používateľa na authorize URL nižšie s client_id, redirect_uri, scope, state a code_challenge.",
+      "step2": "Používateľ sa prihlási, vyberie firmu a uvidí, čo vaša aplikácia bude smieť. Povoliť to môže len vlastník alebo správca.",
+      "step3": "Vrátime ho na vaše redirect_uri s parametrami code a state (alebo error=access_denied). Kód platí 5 minút a funguje raz.",
+      "step4": "Váš server vymení kód za tokeny na token endpointe.",
+      "token": "Výmena kódu (overenie klienta cez HTTP Basic alebo client_id a client_secret v tele; verejné aplikácie posielajú len client_id):",
+      "refresh": "Access token platí hodinu. Refresh token platí 90 dní a rotuje: každé obnovenie vráti nový a starý prestane fungovať. Keď niekto starý refresh token použije znova, aplikáciu odpojíme, pretože to znamená, že token unikol.",
+      "revoke": "Na odpojenie z vašej strany pošlite token metódou POST na /api/v1/oauth/revoke. Firma môže vašu aplikáciu kedykoľvek odpojiť aj sama v Nastavenia → Prepojené aplikácie."
+    },
+    "scopes": {
+      "title": "Oprávnenia (scopes)",
+      "read": "čítanie faktúr, kontaktov a nastavení firmy.",
+      "write": "vytváranie a úpravy konceptov a kontaktov. Zahŕňa read.",
+      "issueOrders": "vystavovanie faktúr k objednávkam cez from-order. Zahŕňa write. Funguje, až keď firma vystavovanie k objednávkam zapne v nastaveniach."
+    },
+    "fromOrder": {
+      "title": "3. Odoslanie objednávky: POST /api/v1/invoices/from-order",
+      "body": "Jedno volanie na objednávku, s access tokenom ako Bearer. Billanta nájde alebo založí zákazníka a vytvorí faktúru.",
+      "fieldOrder": "order.id je vaše vlastné číslo objednávky (do 100 znakov). order.paid (predvolene true) označí faktúru ako zaplatenú so splatnosťou v ten istý deň.",
+      "fieldCustomer": "customer je kupujúci, ako ho poznáte vy. Existujúci kontakt hľadáme podľa IČO, potom DIČ/IČ DPH, potom e-mailu. Namiesto toho môžete poslať contact_id.",
+      "fieldIssue": "issue: true žiada o vystavenú faktúru. Bez neho, alebo keď to niečo nedovolí, vznikne koncept, ktorý firma skontroluje.",
+      "fieldRest": "Zvyšok je bežné telo faktúry: currency, line_items, dátumy, variabilný symbol, poznámky atď. Pozrite API referenciu.",
+      "response": "Odpoveď povie, či bola faktúra vystavená, a ak nie, prečo:"
+    },
+    "idempotency": {
+      "title": "Opakovanie je bezpečné",
+      "body": "Každá aplikácia (alebo API kľúč) a číslo objednávky dajú práve jednu faktúru. Keď rovnakú objednávku pošlete znova, vrátime prvú faktúru s replayed: true, aj keď prvé volanie ešte beží. Ak firma tú faktúru medzitým zmazala, dostanete 409 order_invoice_deleted a nová faktúra nevznikne."
+    },
+    "issuing": {
+      "title": "Kedy sa faktúra vystaví",
+      "body": "Vystavovanie musia zapnúť obe strany: váš token potrebuje oprávnenie invoices:issue_orders a firma musí vystavovanie k objednávkam zapnúť v Nastavenia → Prepojené aplikácie. Firma si tiež nastaví denný počet a najvyššiu sumu. Objednávka nad limit sa nikdy neodmietne. Vznikne koncept s dôvodom a firma ho vystaví jedným kliknutím.",
+      "reasonsIntro": "Hodnoty draft_reason:"
+    },
+    "reasons": {
+      "issue_not_requested": "poslali ste issue: false.",
+      "scope_missing": "token nemá oprávnenie invoices:issue_orders.",
+      "order_issuing_off": "firma nemá vystavovanie k objednávkam zapnuté.",
+      "issuer_missing": "kto ho zapol, už nie je vlastník ani správca.",
+      "daily_limit_reached": "bol dosiahnutý denný limit vystavených faktúr k objednávkam.",
+      "amount_over_limit": "faktúra je vyššia, než firma dovoľuje.",
+      "rate_unavailable": "kurz meny nebol k dispozícii.",
+      "issue_failed": "samotné vystavenie zlyhalo, napríklad pre mesačný limit tarify."
+    },
+    "webhooks": {
+      "title": "Webhooky",
+      "body": "Firma si môže v Nastavenia → Integrácie pridať webhooky, napríklad na invoice_paid, a zvoliť formát JSON. Každá požiadavka je POST s týmto telom. Ak má webhook secret, hlavička X-Billanta-Signature nesie sha256= a HMAC-SHA256 surového tela, takže si overíte, že prišla od nás."
+    },
+    "examples": {
+      "title": "Príklady",
+      "node": "Node.js (18 alebo novší) so vstavaným fetch:",
+      "curl": "To isté cez curl:"
+    }
+  },
+  "adminOAuthClients": {
+    "title": "Aplikácie platforiem",
+    "description": "Aplikácie, ktoré smú ponúkať „Prepojiť s Billantou“. Aplikácie sa vypínajú, nikdy nemažú.",
+    "loadError": "Aplikácie sa nepodarilo načítať.",
+    "new": "Registrovať aplikáciu",
+    "newTitle": "Nová aplikácia",
+    "editTitle": "Upraviť aplikáciu",
+    "edit": "Upraviť",
+    "rotate": "Nový secret",
+    "disable": "Vypnúť",
+    "enable": "Zapnúť",
+    "disabled": "(vypnutá)",
+    "public": "verejná aplikácia, bez secretu",
+    "empty": "Zatiaľ nie je registrovaná žiadna aplikácia.",
+    "cancel": "Zrušiť",
+    "save": "Uložiť",
+    "saved": "Uložené.",
+    "created": "Aplikácia je registrovaná: {clientId}",
+    "saveFailed": "Neuložené: {error}",
+    "confirmDisable": "Vypnúť {name}? Všetky jej tokeny okamžite prestanú fungovať.",
+    "confirmRotate": "Vytvoriť pre {name} nový secret? Ten súčasný okamžite prestane fungovať.",
+    "secretTitle": "Client secret pre {clientId}",
+    "secretWarning": "Skopírujte ho teraz a odovzdajte vývojárovi bezpečnou cestou. Znova sa už nezobrazí.",
+    "copy": "Kopírovať",
+    "done": "Hotovo",
+    "fields": {
+      "name": "Názov, ktorý uvidia používatelia",
+      "homepage": "Web",
+      "redirectUris": "Redirect URI",
+      "redirectUrisHint": "Jedno na riadok. Musí presne sedieť. Len https, alebo http na localhoste.",
+      "confidential": "Serverová aplikácia s client secretom",
+      "confidentialHint": "Nechajte nezaškrtnuté pri mobilnej alebo prehliadačovej aplikácii, ktorá secret neudrží.",
+      "scopes": "Oprávnenia, o ktoré smie aplikácia žiadať"
+    }
   }
 }

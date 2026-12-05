@@ -40,6 +40,7 @@ const SERVER_ONLY = [
   'blog',
   'clientPortal',
   'partners',
+  'developers',
   'og'
 ];
 
@@ -64,6 +65,7 @@ const DASHBOARD_ONLY = [
   'welcome',
   'offline',
   'promo',
+  'adminOAuthClients',
   'adminPromoCodes',
   'classroom',
   'adminClassroom',

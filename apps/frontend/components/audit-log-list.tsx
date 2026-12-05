@@ -6,7 +6,7 @@ import { useFormatter, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { fetchAuditLog, type AuditChange, type AuditEntityType, type AuditItem, type AuditPage } from '@/lib/audit';
 
-const FILTERS: (AuditEntityType | 'all')[] = ['all', 'invoice', 'contact', 'expense', 'tenant', 'bank_account', 'member', 'api_key', 'import'];
+const FILTERS: (AuditEntityType | 'all')[] = ['all', 'invoice', 'contact', 'expense', 'tenant', 'bank_account', 'member', 'api_key', 'oauth_app', 'import'];
 const MONEY_FIELDS = new Set(['amountPaid', 'total', 'exchangeRate']);
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}(T[\d:.]+Z?)?$/;
 /** Date-only columns come back as midnight UTC; they have no time worth showing. */
@@ -34,6 +34,8 @@ function hrefOf(item: AuditItem): string | null {
       return '/settings/import';
     case 'api_key':
       return '/settings/api-keys';
+    case 'oauth_app':
+      return '/settings/connected-apps';
   }
 }
 

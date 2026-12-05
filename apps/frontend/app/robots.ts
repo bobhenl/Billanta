@@ -38,6 +38,8 @@ const PRIVATE = [
   'unsubscribe/',
   'newsletter/',
   'demo/expired',
+  // The "Connect Billanta" consent screen: only reached from a platform, with one-off parameters.
+  'oauth/',
   // Counting redirects to partner sites (VoxelRank: /partners/go/).
   'partners/go/'
 ].map(

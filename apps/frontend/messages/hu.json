@@ -225,7 +225,8 @@
         "firstInvoice": "Az első számlája",
         "beginners": "Kezdőknek",
         "advanced": "Haladóknak",
-        "teamRoles": "Csapatszerepkörök"
+        "teamRoles": "Csapatszerepkörök",
+        "developers": "Fejlesztőknek"
       },
       "company": {
         "title": "Cég",
@@ -1530,7 +1531,16 @@
         "submit": "Kulcs létrehozása",
         "generating": "Létrehozás…",
         "readOnly": "Csak olvasás",
-        "readOnlyHint": "A kulcs csak adatokat olvashat (GET). Létrehozás, módosítás vagy törlés esetén 403-at ad vissza. Jelentésekhez és olyan integrációkhoz ideális, amelyek semmit sem módosítanak."
+        "readOnlyHint": "A kulcs csak adatokat olvashat (GET). Létrehozás, módosítás vagy törlés esetén 403-at ad vissza. Jelentésekhez és olyan integrációkhoz ideális, amelyek semmit sem módosítanak.",
+        "accessLabel": "Hozzáférés",
+        "access": {
+          "full": "Olvasás és írás",
+          "fullHint": "A kulcs olvashat adatokat, és piszkozatokat hozhat létre vagy szerkeszthet. Semmit nem állít ki, nem küld el és nem töröl.",
+          "read": "Csak olvasás",
+          "readHint": "A kulcs csak olvashat (GET). Létrehozás, módosítás vagy törlés 403-at ad. Riportokhoz és olyan integrációkhoz jó, amelyek semmit nem változtatnak.",
+          "orders": "Olvasás, írás és rendelési számlák kiállítása",
+          "ordersHint": "Mint az olvasás és írás, és emellett számlát állíthat ki fizetett rendeléshez (POST /api/v1/invoices/from-order), de csak miután a Beállítások → Kapcsolt alkalmazások alatt bekapcsolta a kiállítást."
+        }
       },
       "reveal": {
         "title": "Az Ön új API-kulcsa",
@@ -1602,7 +1612,8 @@
           "title": "Úgy vigyázzon a kulcsra, mint egy jelszóra",
           "body": "Akinél a kulcsa van, látja a cége adatait. Ne tegye megosztott fájlokba vagy tárolókba. Ha kiszivárog, azonnal vonja vissza az API-kulcsoknál, és hozzon létre újat."
         }
-      }
+      },
+      "ordersBadge": "rendelési számlákat állít ki"
     },
     "backup": {
       "title": "Biztonsági mentés célhelyei",
@@ -1871,6 +1882,10 @@
         "eet": {
           "title": "EET",
           "description": "Készpénzes eladások nyilvántartása (EET 2.0)"
+        },
+        "connectedApps": {
+          "title": "Kapcsolt alkalmazások",
+          "description": "A cégéhez kapcsolt webshopok és platformok"
         }
       },
       "managedByAdmins": "A cégadatokat, a csapatot, az előfizetést és a többi cégbeállítást a tulajdonos vagy egy adminisztrátor kezeli."
@@ -3864,6 +3879,50 @@
         "eet_record_not_pending": "A rekord már le van zárva.",
         "eet_record_not_found": "A rekord nem található.",
         "invalid_body": "Érvénytelen adatok."
+      }
+    },
+    "connectedApps": {
+      "title": "Kapcsolt alkalmazások",
+      "description": "Webshopok, piacterek és más platformok, amelyeket a „Kapcsolódás a Billantához” gombbal kapcsolt ehhez a céghez.",
+      "loadError": "A kapcsolt alkalmazásokat nem sikerült betölteni.",
+      "appsTitle": "Alkalmazások",
+      "empty": "Még nincs kapcsolt alkalmazás.",
+      "appDisabled": "(a Billanta kikapcsolta)",
+      "scopes": {
+        "read": "Látja a számlákat, partnereket és a cég beállításait",
+        "write": "Számlapiszkozatokat és partnereket hoz létre és szerkeszt",
+        "issueOrders": "Számlát állíthat ki a saját rendeléseihez, ha a kiállítás be van kapcsolva"
+      },
+      "connectedAt": "Összekapcsolva: {date}",
+      "lastUsed": "utoljára használva: {date}",
+      "neverUsed": "még nem használták",
+      "confirmDisconnect": "Leválasztja: {app}? Azonnal leáll, és újra össze kell kapcsolni.",
+      "disconnect": "Leválasztás",
+      "disconnecting": "Leválasztás…",
+      "disconnected": "{app} leválasztva.",
+      "disconnectFailed": "Az alkalmazást nem sikerült leválasztani.",
+      "developersHint": "Integrációt fejleszt?",
+      "developersLink": "Olvassa el a fejlesztői dokumentációt",
+      "issuing": {
+        "title": "Számlakiállítás rendelésekhez",
+        "description": "Alapból az alkalmazások és API-kulcsok csak piszkozatot hoznak létre, amelyet Ön ellenőriz és állít ki. Itt megengedheti, hogy a fizetett rendelésekhez maguk állítsanak ki számlát.",
+        "statusOn": "Bekapcsolva. A számlák {name} nevében készülnek, aki ezt {date} bekapcsolta.",
+        "statusOff": "Kikapcsolva. Minden rendelés piszkozatként érkezik ellenőrzésre.",
+        "today": "Ma kiállítva: {used} / {limit}",
+        "enable": "A kapcsolt alkalmazások és kulcsok kiállíthatnak számlát a fizetett rendelésekhez",
+        "enableHint": "Csak a „rendelési számlák kiállítása” jogosultsággal rendelkező alkalmazások és kulcsok. Az AI-asszisztensek soha nem állítanak ki semmit.",
+        "dailyLimit": "Legfeljebb számla naponta",
+        "maxAmount": "Legnagyobb számla ({currency})",
+        "maxAmountHint": "Üresen hagyva az alapértelmezett {amount}.",
+        "overLimit": "A limit feletti rendelést nem utasítjuk el: piszkozat marad az okkal együtt, és Ön állítja ki.",
+        "save": "Mentés",
+        "saved": "Mentve.",
+        "saveFailed": "A beállításokat nem sikerült menteni.",
+        "invalid": "Ellenőrizze a limiteket: a napi limit legalább 1, az összeg pozitív legyen.",
+        "errors": {
+          "max_amount_too_high": "Ez az összeg meghaladja a megengedett maximumot.",
+          "owner_or_admin_required": "Ezt csak tulajdonos vagy adminisztrátor módosíthatja."
+        }
       }
     }
   },
@@ -7642,7 +7701,8 @@
       "member": "Csapat",
       "api_key": "API-kulcsok",
       "import": "Importálások",
-      "expense": "Kiadások"
+      "expense": "Kiadások",
+      "oauth_app": "Kapcsolt alkalmazások"
     },
     "docTypes": {
       "invoice": "számla",
@@ -7681,7 +7741,8 @@
         "locked": "zárolta",
         "unlocked": "feloldotta",
         "made_private": "zárolta a hozzáférést ehhez:",
-        "made_shared": "feloldotta a hozzáférést ehhez:"
+        "made_shared": "feloldotta a hozzáférést ehhez:",
+        "order_invoice": "platformrendelésből létrehozva:"
       },
       "tenant": {
         "updated": "szerkesztette a cégadatokat",
@@ -7694,7 +7755,8 @@
         "vault_recovery_replaced": "lecserélte a széf helyreállítási kódját",
         "vault_enabled": "bekapcsolta a bizalmas módot",
         "vault_categories_changed": "módosította a bizalmas mód kategóriáit",
-        "vault_passkey_added": "hozzáadott egy hozzáférési kulcsot, amely megerősíti az érzékeny módosításokat"
+        "vault_passkey_added": "hozzáadott egy hozzáférési kulcsot, amely megerősíti az érzékeny módosításokat",
+        "order_issuing_changed": "módosította a rendelési számlák kiállítását"
       },
       "bank_account": {
         "created": "hozzáadta a bankszámlát",
@@ -7728,6 +7790,10 @@
       "expense": {
         "made_private": "zárolta a hozzáférést ehhez a kiadáshoz:",
         "made_shared": "feloldotta a hozzáférést ehhez a kiadáshoz:"
+      },
+      "oauth_app": {
+        "oauth_granted": "összekapcsolta az alkalmazást",
+        "oauth_revoked": "leválasztotta az alkalmazást"
       }
     },
     "fields": {
@@ -7818,7 +7884,13 @@
       "accessLock": "Hozzáférés zárolása",
       "accessLockUserId": "Zárolta",
       "invoiceScope": "Számlákat lát",
-      "expenseScope": "Kiadásokat lát"
+      "expenseScope": "Kiadásokat lát",
+      "orderId": "Rendelés",
+      "oauthClientId": "Alkalmazás",
+      "draftReason": "Piszkozat maradt, mert",
+      "orderIssuing": "Rendelési számlák kiállítása",
+      "orderIssuingDailyLimit": "Számla naponta",
+      "orderIssuingMaxAmount": "Legnagyobb számla"
     },
     "values": {
       "invoice": "Számla",
@@ -7842,7 +7914,15 @@
       "private": "Privát",
       "own": "Csak a sajátját",
       "edit_own": "Csak a sajátját szerkeszti",
-      "all": "Az egész cég"
+      "all": "Az egész cég",
+      "issue_not_requested": "nem kértek kiállítást",
+      "scope_missing": "az alkalmazás vagy kulcs nem állíthat ki",
+      "order_issuing_off": "a rendelési kiállítás ki van kapcsolva",
+      "issuer_missing": "aki bekapcsolta, már nem tulajdonos vagy adminisztrátor",
+      "daily_limit_reached": "elérték a napi limitet",
+      "amount_over_limit": "az összeg a limit felett van",
+      "rate_unavailable": "az árfolyam nem volt elérhető",
+      "issue_failed": "a kiállítás nem sikerült"
     },
     "cleared": "törölve",
     "filters": {
@@ -15431,5 +15511,97 @@
       "record_read_only": "Ezt a tételt csak megtekintheti: csak a sajátjait szerkesztheti."
     },
     "filingNeedsFullView": "A bevallás a teljes cég bizonylataiból készül, és ezek egy részét Ön nem látja (csak a sajátjait látja, vagy zárolva vannak). A cég tulajdonosa vagy egy teljes hozzáférésű tag készítheti el."
+  },
+  "oauthConsent": {
+    "title": "Alkalmazás összekapcsolása",
+    "heading": "{app} összekapcsolása a Billantával",
+    "company": "Cég",
+    "forCompany": "A(z) {company} cég számára",
+    "willBeAble": "{app} ezeket teheti:",
+    "scopes": {
+      "read": "Láthatja a számláit, partnereit és a cég beállításait",
+      "write": "Számlapiszkozatokat és partnereket hozhat létre és szerkeszthet",
+      "issueOrders": "Számlát állíthat ki a saját rendeléseihez, de csak ha ezt a Beállításokban bekapcsolja, és csak a limitjein belül"
+    },
+    "never": "Soha nem küldhet, sztornózhat vagy törölhet számlát, és nem módosíthatja a bankadatait.",
+    "revokeHint": "Az alkalmazást bármikor leválaszthatja: Beállítások → Kapcsolt alkalmazások.",
+    "allow": "Engedélyezés",
+    "deny": "Elutasítás",
+    "notManager": "Alkalmazást csak a cég tulajdonosa vagy adminisztrátora kapcsolhat össze. Kérje meg valamelyiküket.",
+    "errors": {
+      "oauth_client_not_found": "Ez az alkalmazás nincs regisztrálva a Billantában, vagy ki van kapcsolva.",
+      "invalid_redirect_uri": "Az alkalmazás olyan visszatérési címet küldött, amelyet nem regisztrált. Semmit nem osztottunk meg.",
+      "invalid_scope": "Az alkalmazás olyan jogosultságot kér, amelyet nem kérhet.",
+      "unsupported_response_type": "Az alkalmazás hiányos kérést küldött. Szóljon a fejlesztőjének.",
+      "invalid_request": "Az alkalmazás hiányos kérést küldött. Szóljon a fejlesztőjének.",
+      "no_company": "Még nincs cége a Billantában. Először hozzon létre egyet, majd kapcsolja össze újra az alkalmazást.",
+      "unknown": "Valami hiba történt. Próbálja újra egy perc múlva."
+    }
+  },
+  "developers": {
+    "seoTitle": "Billanta platformoknak: cégek összekapcsolása és rendelések számlázása",
+    "title": "Billanta platformoknak",
+    "lead": "A platformján lévő cégek néhány kattintással összekapcsolják Billanta-fiókjukat. Ezután minden fizetett rendelést elküld, és cseh vagy szlovák számlát kap vissza. OAuth 2.0 PKCE-vel, egy végpont a rendelésekhez, biztonságos ismétlés.",
+    "cta": "Alkalmazás igénylése",
+    "apiReference": "Teljes API-referencia",
+    "register": {
+      "title": "1. Az alkalmazás regisztrálása",
+      "body": "Írja meg nekünk az alkalmazás nevét, weboldalát és a pontos redirect URI-kat (https, fejlesztéshez http a localhoston). Regisztráljuk az alkalmazást, és küldünk egy client_id-t, szerveralkalmazásnál client_secret-et is. A secretet csak egyszer mutatjuk meg; csak a hash-ét tároljuk.",
+      "keys": "Csak egy cégnek fejleszt? A Beállítások → API-kulcsok alatti kulcs ugyanazokkal a végpontokkal működik, OAuth nélkül."
+    },
+    "oauth": {
+      "title": "2. Egy cég összekapcsolása (OAuth 2.0 + PKCE)",
+      "intro": "A szokásos authorization code flow. A PKCE S256-tal minden alkalmazásnál kötelező.",
+      "step1": "Küldje a felhasználót az alábbi authorize URL-re client_id, redirect_uri, scope, state és code_challenge paraméterekkel.",
+      "step2": "A felhasználó belép, kiválasztja a céget, és látja, mit tehet az alkalmazása. Engedélyt csak tulajdonos vagy adminisztrátor adhat.",
+      "step3": "Visszairányítjuk a redirect_uri-ra code és state paraméterrel (vagy error=access_denied). A kód 5 percig érvényes, és egyszer használható.",
+      "step4": "A szervere a token végponton tokenekre cseréli a kódot.",
+      "token": "A kód cseréje (kliens-hitelesítés HTTP Basic-kel vagy client_id és client_secret a törzsben; nyilvános alkalmazások csak client_id-t küldenek):",
+      "refresh": "Az access token egy óráig érvényes. A refresh token 90 napig érvényes és rotálódik: minden frissítés újat ad, a régi pedig megszűnik. Ha valaki újra használ egy régi refresh tokent, leválasztjuk az alkalmazást, mert ez azt jelenti, hogy a token kiszivárgott.",
+      "revoke": "A saját oldali leválasztáshoz küldje a tokent POST-tal a /api/v1/oauth/revoke címre. A cég is bármikor leválaszthatja az alkalmazást: Beállítások → Kapcsolt alkalmazások."
+    },
+    "scopes": {
+      "title": "Jogosultságok (scopes)",
+      "read": "számlák, partnerek és cégbeállítások olvasása.",
+      "write": "piszkozatok és partnerek létrehozása és szerkesztése. Tartalmazza a read-et.",
+      "issueOrders": "számlák kiállítása rendelésekhez a from-order végponton. Tartalmazza a write-ot. Csak akkor működik, ha a cég bekapcsolja a rendelési kiállítást a beállításaiban."
+    },
+    "fromOrder": {
+      "title": "3. Rendelés küldése: POST /api/v1/invoices/from-order",
+      "body": "Rendelésenként egy hívás, az access tokennel Bearer tokenként. A Billanta megkeresi vagy létrehozza a vevőt, és elkészíti a számlát.",
+      "fieldOrder": "order.id az Ön saját rendelésazonosítója (legfeljebb 100 karakter). Az order.paid (alapból true) fizetettnek jelöli a számlát, ugyanaznapi esedékességgel.",
+      "fieldCustomer": "customer a vevő, ahogy Ön ismeri. Meglévő partnert cégjegyzékszám, majd adószám, majd e-mail alapján keresünk. Helyette küldhet contact_id-t is.",
+      "fieldIssue": "Az issue: true kiállított számlát kér. Enélkül, vagy ha valami nem engedi, piszkozat készül, amelyet a cég ellenőriz.",
+      "fieldRest": "A többi a szokásos számlatörzs: currency, line_items, dátumok, változó szimbólum, megjegyzések stb. Lásd az API-referenciát.",
+      "response": "A válasz megmondja, hogy kiállították-e a számlát, és ha nem, miért:"
+    },
+    "idempotency": {
+      "title": "Az ismétlés biztonságos",
+      "body": "Minden alkalmazás (vagy API-kulcs) és rendelésazonosító pontosan egy számlát ad. Ha ugyanazt a rendelést újra elküldi, az első számlát kapja vissza replayed: true értékkel, akkor is, ha az első hívás még fut. Ha a cég azóta törölte azt a számlát, 409 order_invoice_deleted választ kap, és új számla nem készül."
+    },
+    "issuing": {
+      "title": "Mikor állítjuk ki a számlát",
+      "body": "Mindkét félnek be kell kapcsolnia: a tokennek kell az invoices:issue_orders scope, a cégnek pedig be kell kapcsolnia a rendelési kiállítást a Beállítások → Kapcsolt alkalmazások alatt. A cég napi darabszámot és legnagyobb összeget is beállít. A limit feletti rendelést soha nem utasítjuk el; piszkozat lesz belőle okkal együtt, és a cég egy kattintással kiállítja.",
+      "reasonsIntro": "A draft_reason értékei:"
+    },
+    "reasons": {
+      "issue_not_requested": "issue: false értéket küldött.",
+      "scope_missing": "a tokennek nincs invoices:issue_orders jogosultsága.",
+      "order_issuing_off": "a cég nem kapcsolta be a rendelési kiállítást.",
+      "issuer_missing": "aki bekapcsolta, már nem tulajdonos vagy adminisztrátor.",
+      "daily_limit_reached": "elérték a rendelési számlák napi limitjét.",
+      "amount_over_limit": "a számla nagyobb, mint amit a cég megenged.",
+      "rate_unavailable": "a pénznem árfolyama nem volt elérhető.",
+      "issue_failed": "maga a kiállítás nem sikerült, például a csomag havi limitje miatt."
+    },
+    "webhooks": {
+      "title": "Webhookok",
+      "body": "A cég a Beállítások → Integrációk alatt webhookokat adhat hozzá, például az invoice_paid eseményre, és JSON formátumot választhat. Minden kérés egy POST ezzel a törzzsel. Ha a webhooknak van secretje, az X-Billanta-Signature fejléc sha256= után a nyers törzs HMAC-SHA256 értékét tartalmazza, így ellenőrizheti, hogy tőlünk jött."
+    },
+    "examples": {
+      "title": "Példák",
+      "node": "Node.js (18 vagy újabb) a beépített fetch-csel:",
+      "curl": "Ugyanez curl-lel:"
+    }
   }
 }

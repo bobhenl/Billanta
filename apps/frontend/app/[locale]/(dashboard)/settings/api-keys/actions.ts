@@ -8,12 +8,17 @@ import type { ApiKeyListItem } from './api-keys-manager';
 type Result<T> = { ok: true; data: T } | { ok: false; error: string };
 
 /** `POST /api/v1/api-keys` – the only response that ever carries the full key. */
-export async function createApiKey(name: string, readOnlyKey = false): Promise<Result<ApiKeyListItem & { key: string }>> {
+/** full: read and write drafts; read: read-only; orders: may also issue order invoices once the company switches it on. */
+export type ApiKeyAccess = 'full' | 'read' | 'orders';
+
+const SCOPES: Record<ApiKeyAccess, string[]> = { full: [], read: ['read'], orders: ['read', 'write', 'invoices:issue_orders'] };
+
+export async function createApiKey(name: string, access: ApiKeyAccess = 'full'): Promise<Result<ApiKeyListItem & { key: string }>> {
   try {
     const data = await apiFetch<ApiKeyListItem & { key: string }>('/api/v1/api-keys', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: name.trim(), scopes: readOnlyKey ? ['read'] : [] })
+      body: JSON.stringify({ name: name.trim(), scopes: SCOPES[access] })
     });
     revalidatePath('/[locale]/(dashboard)/settings/api-keys', 'page');
     return { ok: true, data: { ...data, lastUsedAt: null, revokedAt: null } };
