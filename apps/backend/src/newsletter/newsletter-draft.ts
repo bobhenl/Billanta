@@ -13,6 +13,12 @@ export interface DraftPost {
   slug: string;
 }
 
+/** A changelog entry published since the last issue. */
+export interface DraftChange {
+  title: string;
+  slug: string;
+}
+
 export interface DraftDeadline {
   label: string;
   date: Date;
@@ -20,12 +26,13 @@ export interface DraftDeadline {
 
 const T: Record<
   EmailLocale,
-  { subject: (month: string) => string; intro: string; posts: string; deadlines: string; deadlinesNote: string; outro: string; empty: string }
+  { subject: (month: string) => string; intro: string; posts: string; changes: string; deadlines: string; deadlinesNote: string; outro: string; empty: string }
 > = {
   cs: {
     subject: (m) => `Co se mění: ${m}`,
     intro: "Krátký přehled toho, co se mění v daních, limitech a fakturaci a co vás čeká v příštích týdnech.",
     posts: "Nové na blogu",
+    changes: "Novinky v Billantě",
     deadlines: "Daňové termíny v příštích 30 dnech",
     deadlinesNote: "Termíny platí pro Česko. Ne všechny se týkají každého, záleží na tom, jestli jste plátce DPH, OSVČ nebo firma.",
     outro: "Na všechny termíny vám Billanta připomene i v aplikaci.",
@@ -35,6 +42,7 @@ const T: Record<
     subject: (m) => `Čo sa mení: ${m}`,
     intro: "Krátky prehľad toho, čo sa mení v daniach, limitoch a fakturácii a čo vás čaká v najbližších týždňoch.",
     posts: "Nové na blogu",
+    changes: "Novinky v Billante",
     deadlines: "Daňové termíny v najbližších 30 dňoch (Česko)",
     deadlinesNote: "Termíny platia pre Česko. Nie všetky sa týkajú každého, závisí to od toho, či ste platiteľ DPH, SZČO alebo firma.",
     outro: "Na všetky termíny vám Billanta pripomenie aj v aplikácii.",
@@ -44,6 +52,7 @@ const T: Record<
     subject: (m) => `What's changing: ${m}`,
     intro: "A short summary of what is changing in taxes, limits and invoicing, and what is coming up in the next few weeks.",
     posts: "New on the blog",
+    changes: "New in Billanta",
     deadlines: "Czech tax deadlines in the next 30 days",
     deadlinesNote: "These are Czech deadlines. Not all of them apply to everyone: it depends on whether you are a VAT payer, self-employed or a company.",
     outro: "Billanta reminds you of every deadline in the app as well.",
@@ -57,6 +66,8 @@ export function buildNewsletterDraft(input: {
   locale: EmailLocale;
   now: Date;
   posts: DraftPost[];
+  /** Optional so older callers keep working; the admin can delete the section before sending. */
+  changes?: DraftChange[];
   deadlines: DraftDeadline[];
 }): { subject: string; body: string } {
   const t = T[input.locale];
@@ -70,10 +81,14 @@ export function buildNewsletterDraft(input: {
         .join("\n")}`,
     );
   }
+  const changes = input.changes ?? [];
+  if (changes.length) {
+    parts.push(`## ${t.changes}\n${changes.map((c) => `- [${oneLine(c.title)}](/${input.locale}/changelog/${c.slug})`).join("\n")}`);
+  }
   if (input.deadlines.length) {
     parts.push(`## ${t.deadlines}\n${input.deadlines.map((d) => `- ${day.format(d.date)} – ${oneLine(d.label)}`).join("\n")}`, t.deadlinesNote);
   }
-  if (!input.posts.length && !input.deadlines.length) parts.push(t.empty);
+  if (!input.posts.length && !changes.length && !input.deadlines.length) parts.push(t.empty);
   parts.push(t.outro);
   return { subject: t.subject(month), body: parts.join("\n\n") };
 }

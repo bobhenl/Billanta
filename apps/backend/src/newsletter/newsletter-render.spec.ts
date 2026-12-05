@@ -72,6 +72,12 @@ describe("buildNewsletterDraft", () => {
     expect(draft.body).not.toContain("—");
   });
 
+  it("lists changelog entries as their own section", () => {
+    const draft = buildNewsletterDraft({ locale: "sk", now, posts: [], changes: [{ title: "Import [výplat]", slug: "payout-imports" }], deadlines: [] });
+    expect(draft.body).toContain("## Novinky v Billante\n- [Import výplat](/sk/changelog/payout-imports)");
+    expect(draft.body).not.toContain("Tento mesiac sa nič zásadné nemení.");
+  });
+
   it("still gives something to edit when there is nothing new", () => {
     const draft = buildNewsletterDraft({ locale: "en", now, posts: [], deadlines: [] });
     expect(draft.body).toContain("Nothing major changes this month.");

@@ -115,3 +115,11 @@ REVOKE DELETE ON oauth_clients, oauth_grants, order_invoices FROM faktur_app;
 -- Marketplace orders (0129) are the record that an order was already invoiced.
 -- Deleting one would let the next sync invoice the order again.
 REVOKE DELETE ON marketplace_orders FROM faktur_app;
+
+-- Feedback board (0133): global tables, no tenant and no RLS (an idea is about
+-- Billanta, not a company's books). A vote is cast or taken back, never edited.
+-- Status e-mails go out only through enqueue_feedback_status_email.
+REVOKE UPDATE ON feedback_votes FROM faktur_app;
+
+-- Site banner (0134): one settings row, edited in place, never added or removed.
+REVOKE INSERT, DELETE ON site_banner FROM faktur_app;

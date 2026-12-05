@@ -85,6 +85,9 @@ import { OAuthModule } from "./oauth/oauth.module";
 import { OAuthAuthorizeController } from "./oauth/oauth.controller";
 import { PlatformConnectionsController } from "./oauth/platform-connections.controller";
 import { BlogModule } from "./blog/blog.module";
+import { ChangelogModule } from "./changelog/changelog.module";
+import { FeedbackModule } from "./feedback/feedback.module";
+import { SiteBannerModule } from "./site-banner/site-banner.module";
 import { NewsletterModule } from "./newsletter/newsletter.module";
 import { MeNewsletterController } from "./newsletter/newsletter.controller";
 import { AccountantDirectoryModule } from "./accountant-directory/accountant-directory.module";
@@ -179,6 +182,12 @@ import { ReferralsModule } from "./referrals/referrals.module";
     OAuthModule,
     // Public /blog + staff review queue for AI drafts (no tenant context).
     BlogModule,
+    // Public /changelog, the dashboard "Novinky" panel and staff editing (global table, no tenant context).
+    ChangelogModule,
+    // Public feedback board and roadmap, voting and staff moderation (global tables, no tenant context).
+    FeedbackModule,
+    // The one site-wide banner (maintenance, incident, new feature) staff set from /admin/site-banner.
+    SiteBannerModule,
     // Double opt-in newsletter (global subscribers table) + staff compose-and-send.
     NewsletterModule,
     // Accountant directory (/accountants): own listing, public list, admin review.

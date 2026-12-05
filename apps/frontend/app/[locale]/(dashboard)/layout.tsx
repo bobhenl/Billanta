@@ -20,6 +20,8 @@ import { LanguageSwitcher } from '@/components/language-switcher';
 import { MobileBottomNav } from '@/components/mobile-bottom-nav';
 import { NavProgress } from '@/components/nav-progress';
 import { NotificationBell } from '@/components/notification-bell';
+import { WhatsNew } from '@/components/whats-new';
+import { SiteBanner } from '@/components/site-banner';
 import { OfflineIndicator, OfflineProvider } from '@/components/offline-sync';
 import { PromoClaim } from '@/components/promo-claim';
 import { ReferralClaim } from '@/components/referral-claim';
@@ -150,6 +152,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
                 <OfflineIndicator />
                 <CommandPalette hidden={paletteHidden} />
                 <AmountsToggle />
+                <WhatsNew />
                 <NotificationBell />
                 <LanguageSwitcher className="hidden md:inline-flex" />
                 <ThemeToggle className="hidden md:inline-flex" />
@@ -164,6 +167,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
           </header>
 
           <main className="container pb-tabbar flex-1 overflow-x-auto py-6 md:py-8">
+            <SiteBanner className="mb-4" />
             {role === 'viewer' && (
               <p className="mb-4 rounded-lg border border-border bg-secondary/60 px-3 py-2 text-sm text-muted-foreground">{tApp('readOnlyRole')}</p>
             )}

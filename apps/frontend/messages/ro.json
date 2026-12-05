@@ -237,7 +237,10 @@
         "schools": "Pentru școli",
         "creators": "Pentru creatori",
         "events": "Pentru evenimente și comunități",
-        "forPartners": "Pentru parteneri"
+        "forPartners": "Pentru parteneri",
+        "changelog": "Noutăți",
+        "feedback": "Idei și roadmap",
+        "community": "Comunitatea Discord"
       },
       "legal": {
         "title": "Informații legale",
@@ -10660,7 +10663,8 @@
       "all": "toate notificările opționale prin e-mail",
       "newsletter": "noutăți Billanta despre schimbările fiscale și de facturare",
       "bank_consent": "e-mailuri despre expirarea accesului la contul bancar",
-      "vat_filing_due": "e-mailuri despre termenele de TVA"
+      "vat_filing_due": "e-mailuri despre termenele de TVA",
+      "feedback_status": "e-mailuri despre starea ideilor și raportărilor tale"
     },
     "errors": {
       "invalid": "Acest link este invalid sau incomplet. Încercați să copiați întregul link din e-mail.",
@@ -16032,6 +16036,107 @@
       "title": "Exemple",
       "node": "Node.js (18 sau mai nou), cu fetch-ul integrat:",
       "curl": "Același lucru cu curl:"
+    }
+  },
+  "changelog": {
+    "seoTitle": "Noutăți Billanta – ce am adăugat și ce am reparat",
+    "title": "Noutăți",
+    "lead": "Ce e nou în Billanta, ce am îmbunătățit și ce am reparat. Cele mai noi schimbări sunt sus.",
+    "rss": "RSS",
+    "empty": "Nimic aici deocamdată. Primele noutăți vin curând.",
+    "kind": {
+      "new": "Nou",
+      "improved": "Îmbunătățire",
+      "fixed": "Reparație"
+    },
+    "breadcrumb": "Navigare",
+    "fallbackNote": "Această noutate nu e încă tradusă în limba ta, așa că o afișăm în original.",
+    "allEntries": "← Toate noutățile",
+    "feedbackCta": "Îți lipsește ceva? <link>Propune sau votează ideile altora.</link>"
+  },
+  "whatsNew": {
+    "button": "Noutăți",
+    "buttonUnseen": "Noutăți – {count, plural, one {# nouă} few {# noi} other {# noi}}",
+    "title": "Ce e nou",
+    "empty": "Nicio noutate deocamdată.",
+    "all": "Toate noutățile",
+    "kind": {
+      "new": "Nou",
+      "improved": "Îmbunătățire",
+      "fixed": "Reparație"
+    }
+  },
+  "siteBanner": {
+    "maintenance": "Mentenanță planificată pe {time}. Billanta poate fi indisponibilă pentru scurt timp.",
+    "maintenanceNoTime": "Are loc o mentenanță planificată. Billanta poate fi indisponibilă pentru scurt timp.",
+    "incident": "Avem probleme tehnice și lucrăm la remediere.",
+    "newFeature": "E ceva nou în Billanta. <link>Vezi noutățile.</link>",
+    "dismiss": "Închide anunțul"
+  },
+  "feedback": {
+    "seoTitle": "Idei și roadmap Billanta",
+    "title": "Idei și roadmap",
+    "lead": "Propune ce să știe Billanta și votează ideile altora. Vezi la ce lucrăm și ce e gata.",
+    "views": {
+      "board": "Idei",
+      "roadmap": "Roadmap"
+    },
+    "filterAll": "Toate",
+    "status": {
+      "open": "Deschise",
+      "planned": "Planificate",
+      "done": "Gata",
+      "declined": "Respinse"
+    },
+    "sortLabel": "Sortare",
+    "sort": {
+      "votes": "Cele mai votate",
+      "new": "Cele mai noi"
+    },
+    "empty": "Nimic aici deocamdată. Fii primul care propune ceva.",
+    "roadmap": {
+      "planned": "Planificate",
+      "done": "Gata",
+      "empty": "Nimic deocamdată."
+    },
+    "kind": {
+      "idea": "Idee",
+      "bug": "Eroare",
+      "other": "Altele"
+    },
+    "vote": "Votează ({count})",
+    "voteHint": "Votează această idee",
+    "votes": "{count, plural, one {# vot} few {# voturi} other {# de voturi}}",
+    "teamNote": "Echipa Billanta:",
+    "signIn": "Autentificare",
+    "signInToVote": "Autentifică-te pentru a vota.",
+    "signInToPost": "Utilizatorii autentificați pot propune idei. Oricine le poate citi și poate urmări roadmap-ul.",
+    "mine": {
+      "title": "Postările mele",
+      "private": "privat",
+      "review": {
+        "pending": "în verificare",
+        "approved": "publicat",
+        "rejected": "nepublicat"
+      }
+    },
+    "emails": "Trimite-mi un e-mail când se schimbă starea ideii mele.",
+    "form": {
+      "title": "Propune o idee",
+      "kind": "Tip",
+      "bugPrivate": "Raportările de erori le vede doar echipa noastră. Nu apar public.",
+      "subject": "Pe scurt, despre ce e vorba",
+      "body": "Descriere",
+      "review": "Echipa noastră verifică ideile înainte de publicare.",
+      "send": "Trimite",
+      "sent": "Mulțumim! Publicăm ideea după ce o verificăm.",
+      "sentBug": "Mulțumim pentru raportare! Ne uităm."
+    },
+    "errors": {
+      "generic": "Ceva n-a mers. Încearcă din nou.",
+      "rate_limited": "Prea multe cereri deodată. Încearcă puțin mai târziu.",
+      "voting_closed": "Votul pentru acest element s-a închis.",
+      "not_signed_in": "Autentifică-te mai întâi."
     }
   }
 }

@@ -32,6 +32,28 @@ export const PROFILE_DOMAIN = (process.env.NEXT_PUBLIC_PROFILE_DOMAIN ?? '').tri
  */
 export const CONTACT_EMAIL = (process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? '').trim();
 
+/**
+ * Invite link of the community Discord, or '' when there is none. Only an
+ * https discord.gg / discord.com invite counts, so a mistyped build variable
+ * hides the link instead of pointing the footer and `sameAs` somewhere else.
+ */
+export function discordInvite(raw: string | undefined): string {
+  const value = (raw ?? '').trim();
+  if (!value) return '';
+  try {
+    const url = new URL(value);
+    const host = url.hostname.toLowerCase();
+    const invite =
+      host === 'discord.gg' ? /^\/[\w-]{2,64}\/?$/ : host === 'discord.com' || host === 'www.discord.com' ? /^\/invite\/[\w-]{2,64}\/?$/ : null;
+    if (url.protocol !== 'https:' || url.username || url.password || url.port || !invite?.test(url.pathname)) return '';
+    return `https://${host}${url.pathname.replace(/\/$/, '')}`;
+  } catch {
+    return '';
+  }
+}
+
+export const DISCORD_INVITE_URL = discordInvite(process.env.NEXT_PUBLIC_DISCORD_INVITE_URL);
+
 /** The shareable address of a published profile. */
 export function profileUrl(slug: string, locale = 'cs', origin = SITE_URL): string {
   return PROFILE_DOMAIN ? `https://${slug}.${PROFILE_DOMAIN}` : `${origin}/${locale}/p/${slug}`;

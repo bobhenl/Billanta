@@ -237,7 +237,10 @@
         "schools": "Iskoláknak",
         "creators": "Alkotóknak",
         "events": "Rendezvényeknek és közösségeknek",
-        "forPartners": "Partnereknek"
+        "forPartners": "Partnereknek",
+        "changelog": "Újdonságok",
+        "feedback": "Ötletek és ütemterv",
+        "community": "Discord-közösség"
       },
       "legal": {
         "title": "Jogi információk",
@@ -10660,7 +10663,8 @@
       "all": "semmilyen opcionális e-mail-értesítést",
       "newsletter": "Billanta-híreket az adózási és számlázási változásokról",
       "bank_consent": "e-maileket a bankszámla-hozzáférés lejártáról",
-      "vat_filing_due": "e-mailek az áfa-határidőkről"
+      "vat_filing_due": "e-mailek az áfa-határidőkről",
+      "feedback_status": "e-mailek az ötleteid és bejelentéseid állapotáról"
     },
     "errors": {
       "invalid": "Ez a link érvénytelen vagy hiányos. Próbálja meg a teljes linket kimásolni az e-mailből.",
@@ -16032,6 +16036,107 @@
       "title": "Példák",
       "node": "Node.js (18 vagy újabb) a beépített fetch-csel:",
       "curl": "Ugyanez curl-lel:"
+    }
+  },
+  "changelog": {
+    "seoTitle": "Billanta újdonságok – mit adtunk hozzá és mit javítottunk",
+    "title": "Újdonságok",
+    "lead": "Mi új a Billantában, mit fejlesztettünk és mit javítottunk. A legfrissebb változások vannak felül.",
+    "rss": "RSS",
+    "empty": "Még nincs itt semmi. Az első újdonságok hamarosan jönnek.",
+    "kind": {
+      "new": "Új",
+      "improved": "Fejlesztés",
+      "fixed": "Javítás"
+    },
+    "breadcrumb": "Morzsamenü",
+    "fallbackNote": "Ez az újdonság még nincs lefordítva a nyelvedre, ezért eredetiben mutatjuk.",
+    "allEntries": "← Minden újdonság",
+    "feedbackCta": "Hiányzik valami? <link>Javasold, vagy szavazz mások ötleteire.</link>"
+  },
+  "whatsNew": {
+    "button": "Újdonságok",
+    "buttonUnseen": "Újdonságok – {count, plural, one {# új} other {# új}}",
+    "title": "Mi újság",
+    "empty": "Még nincsenek újdonságok.",
+    "all": "Minden újdonság",
+    "kind": {
+      "new": "Új",
+      "improved": "Fejlesztés",
+      "fixed": "Javítás"
+    }
+  },
+  "siteBanner": {
+    "maintenance": "Tervezett karbantartás: {time}. A Billanta rövid ideig elérhetetlen lehet.",
+    "maintenanceNoTime": "Tervezett karbantartás zajlik. A Billanta rövid ideig elérhetetlen lehet.",
+    "incident": "Műszaki problémáink vannak, dolgozunk a javításon.",
+    "newFeature": "Valami új van a Billantában. <link>Nézd meg az újdonságokat.</link>",
+    "dismiss": "Értesítés bezárása"
+  },
+  "feedback": {
+    "seoTitle": "Billanta ötletek és ütemterv",
+    "title": "Ötletek és ütemterv",
+    "lead": "Javasold, mit tudjon a Billanta, és szavazz mások ötleteire. Lásd, min dolgozunk és mi készült el.",
+    "views": {
+      "board": "Ötletek",
+      "roadmap": "Ütemterv"
+    },
+    "filterAll": "Mind",
+    "status": {
+      "open": "Nyitott",
+      "planned": "Tervezett",
+      "done": "Kész",
+      "declined": "Elutasítva"
+    },
+    "sortLabel": "Rendezés",
+    "sort": {
+      "votes": "Legtöbb szavazat",
+      "new": "Legújabb"
+    },
+    "empty": "Még nincs itt semmi. Légy az első, aki javasol valamit.",
+    "roadmap": {
+      "planned": "Tervezett",
+      "done": "Kész",
+      "empty": "Még semmi."
+    },
+    "kind": {
+      "idea": "Ötlet",
+      "bug": "Hiba",
+      "other": "Egyéb"
+    },
+    "vote": "Szavazás ({count})",
+    "voteHint": "Szavazz erre az ötletre",
+    "votes": "{count, plural, one {# szavazat} other {# szavazat}}",
+    "teamNote": "A Billanta csapata:",
+    "signIn": "Bejelentkezés",
+    "signInToVote": "A szavazáshoz jelentkezz be.",
+    "signInToPost": "Ötletet bejelentkezett felhasználók küldhetnek. Olvasni és az ütemtervet követni bárki tudja.",
+    "mine": {
+      "title": "Saját bejegyzéseim",
+      "private": "nem nyilvános",
+      "review": {
+        "pending": "ellenőrzésre vár",
+        "approved": "közzétéve",
+        "rejected": "nincs közzétéve"
+      }
+    },
+    "emails": "Küldj e-mailt, ha változik az ötletem állapota.",
+    "form": {
+      "title": "Ötlet beküldése",
+      "kind": "Típus",
+      "bugPrivate": "A hibabejelentéseket csak a csapatunk látja, nyilvánosan nem jelennek meg.",
+      "subject": "Röviden, miről van szó",
+      "body": "Leírás",
+      "review": "A csapatunk közzététel előtt átnézi az ötleteket.",
+      "send": "Küldés",
+      "sent": "Köszönjük! Átnézés után közzétesszük az ötletet.",
+      "sentBug": "Köszönjük a bejelentést! Megnézzük."
+    },
+    "errors": {
+      "generic": "Valami hiba történt. Próbáld újra.",
+      "rate_limited": "Túl sok kérés egyszerre. Próbáld újra kicsit később.",
+      "voting_closed": "Erre a tételre már nem lehet szavazni.",
+      "not_signed_in": "Előbb jelentkezz be."
     }
   }
 }

@@ -237,7 +237,10 @@
         "schools": "Per le scuole",
         "creators": "Per i creator",
         "events": "Per eventi e community",
-        "forPartners": "Per i partner"
+        "forPartners": "Per i partner",
+        "changelog": "Novità",
+        "feedback": "Idee e roadmap",
+        "community": "Community su Discord"
       },
       "legal": {
         "title": "Note legali",
@@ -10660,7 +10663,8 @@
       "all": "tutte le notifiche e-mail facoltative",
       "newsletter": "gli aggiornamenti di Billanta sulle novità fiscali e di fatturazione",
       "bank_consent": "le e-mail sulla scadenza dell’accesso al conto bancario",
-      "vat_filing_due": "e-mail sulle scadenze IVA"
+      "vat_filing_due": "e-mail sulle scadenze IVA",
+      "feedback_status": "le e-mail sullo stato delle tue idee e segnalazioni"
     },
     "errors": {
       "invalid": "Questo link non è valido o è incompleto. Provi a copiare l'intero link dall'e-mail.",
@@ -16032,6 +16036,107 @@
       "title": "Esempi",
       "node": "Node.js (18 o successivo), con il fetch integrato:",
       "curl": "Lo stesso con curl:"
+    }
+  },
+  "changelog": {
+    "seoTitle": "Novità di Billanta – cosa abbiamo aggiunto e corretto",
+    "title": "Novità",
+    "lead": "Cosa c’è di nuovo in Billanta, cosa abbiamo migliorato e cosa abbiamo corretto. Le modifiche più recenti sono in alto.",
+    "rss": "RSS",
+    "empty": "Ancora niente. Le prime novità arriveranno presto.",
+    "kind": {
+      "new": "Nuovo",
+      "improved": "Migliorato",
+      "fixed": "Corretto"
+    },
+    "breadcrumb": "Percorso di navigazione",
+    "fallbackNote": "Questa novità non è ancora tradotta nella tua lingua, quindi la mostriamo in originale.",
+    "allEntries": "← Tutte le novità",
+    "feedbackCta": "Ti manca qualcosa? <link>Proponilo o vota le idee degli altri.</link>"
+  },
+  "whatsNew": {
+    "button": "Novità",
+    "buttonUnseen": "Novità – {count, plural, one {# nuova} other {# nuove}}",
+    "title": "Cosa c’è di nuovo",
+    "empty": "Ancora nessuna novità.",
+    "all": "Tutte le novità",
+    "kind": {
+      "new": "Nuovo",
+      "improved": "Migliorato",
+      "fixed": "Corretto"
+    }
+  },
+  "siteBanner": {
+    "maintenance": "Manutenzione programmata il {time}. Billanta potrebbe non essere disponibile per poco tempo.",
+    "maintenanceNoTime": "È in corso una manutenzione programmata. Billanta potrebbe non essere disponibile per poco tempo.",
+    "incident": "Abbiamo problemi tecnici e stiamo lavorando per risolverli.",
+    "newFeature": "C’è qualcosa di nuovo in Billanta. <link>Guarda le novità.</link>",
+    "dismiss": "Chiudi avviso"
+  },
+  "feedback": {
+    "seoTitle": "Idee e roadmap di Billanta",
+    "title": "Idee e roadmap",
+    "lead": "Proponi cosa dovrebbe fare Billanta e vota le idee degli altri. Guarda a cosa stiamo lavorando e cosa è pronto.",
+    "views": {
+      "board": "Idee",
+      "roadmap": "Roadmap"
+    },
+    "filterAll": "Tutte",
+    "status": {
+      "open": "Aperte",
+      "planned": "Pianificate",
+      "done": "Fatte",
+      "declined": "Rifiutate"
+    },
+    "sortLabel": "Ordina",
+    "sort": {
+      "votes": "Più votate",
+      "new": "Più recenti"
+    },
+    "empty": "Ancora niente. Sii il primo a proporre qualcosa.",
+    "roadmap": {
+      "planned": "Pianificate",
+      "done": "Fatte",
+      "empty": "Ancora niente."
+    },
+    "kind": {
+      "idea": "Idea",
+      "bug": "Bug",
+      "other": "Altro"
+    },
+    "vote": "Vota ({count})",
+    "voteHint": "Vota questa idea",
+    "votes": "{count, plural, one {# voto} other {# voti}}",
+    "teamNote": "Team Billanta:",
+    "signIn": "Accedi",
+    "signInToVote": "Accedi per votare.",
+    "signInToPost": "Gli utenti che hanno effettuato l’accesso possono proporre idee. Chiunque può leggerle e seguire la roadmap.",
+    "mine": {
+      "title": "I miei contributi",
+      "private": "privato",
+      "review": {
+        "pending": "in revisione",
+        "approved": "pubblicata",
+        "rejected": "non pubblicata"
+      }
+    },
+    "emails": "Mandami un’e-mail quando cambia lo stato della mia idea.",
+    "form": {
+      "title": "Proponi un’idea",
+      "kind": "Tipo",
+      "bugPrivate": "Le segnalazioni di bug le vede solo il nostro team. Non vengono mai pubblicate.",
+      "subject": "In breve, di cosa si tratta",
+      "body": "Descrizione",
+      "review": "Il nostro team esamina le idee prima di pubblicarle.",
+      "send": "Invia",
+      "sent": "Grazie! Pubblicheremo l’idea dopo averla esaminata.",
+      "sentBug": "Grazie per la segnalazione! Ci daremo un’occhiata."
+    },
+    "errors": {
+      "generic": "Qualcosa è andato storto. Riprova.",
+      "rate_limited": "Troppe richieste insieme. Riprova tra poco.",
+      "voting_closed": "Le votazioni per questo elemento sono chiuse.",
+      "not_signed_in": "Accedi prima."
     }
   }
 }

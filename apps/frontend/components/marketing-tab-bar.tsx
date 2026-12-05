@@ -1,6 +1,6 @@
 'use client';
 
-import { BadgePercent, BellRing, BookA, BookOpenCheck, Calculator, CircleHelp, FileText, Handshake, Home, LayoutDashboard, LogIn, Mail, Megaphone, Newspaper, Plus, Sparkles, SquarePercent, Store, UserRound, Users, UserSearch } from 'lucide-react';
+import { BadgePercent, BellRing, BookA, BookOpenCheck, Calculator, CircleHelp, FileText, Handshake, History, Home, LayoutDashboard, Lightbulb, LogIn, Mail, Megaphone, Newspaper, Plus, Sparkles, SquarePercent, Store, UserRound, Users, UserSearch } from 'lucide-react';
 import { useSession } from 'next-auth/react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
@@ -25,6 +25,7 @@ export function MarketingTabBar() {
   const tMenu = useTranslations('tools.menu');
   const tTemplates = useTranslations('invoiceTemplates');
   const tLegal = useTranslations('marketing.footer.legal');
+  const tCompany = useTranslations('marketing.footer.company');
   const locale = useLocale();
   const { status } = useSession();
   const signedIn = status === 'authenticated';
@@ -67,6 +68,8 @@ export function MarketingTabBar() {
         ].map((link) => ({ ...link, group: 'partners', groupLabel: tMobile('groupPartners') })),
         ...[
           { key: 'faq', href: '/#faq', label: t('faq'), icon: CircleHelp },
+          { key: 'changelog', href: '/changelog', label: tCompany('changelog'), icon: History },
+          { key: 'feedback', href: '/feedback', label: tCompany('feedback'), icon: Lightbulb },
           { key: 'contact', href: '/contact', label: tLegal('contact'), icon: Mail }
         ].map((link) => ({ ...link, group: 'help', groupLabel: tMobile('groupHelp') }))
       ]}

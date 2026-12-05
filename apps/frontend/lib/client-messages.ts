@@ -41,7 +41,8 @@ const SERVER_ONLY = [
   'clientPortal',
   'partners',
   'developers',
-  'og'
+  'og',
+  'changelog'
 ];
 
 /** Used only by client components of the signed-in app; the dashboard layout adds them. */
@@ -78,7 +79,11 @@ const DASHBOARD_ONLY = [
   'adminNewsletter',
   'adminAccountants',
   'billing',
-  'taxReturn'
+  'taxReturn',
+  'whatsNew',
+  'adminChangelog',
+  'adminFeedback',
+  'adminSiteBanner'
 ];
 
 function omit(messages: AbstractIntlMessages, namespaces: string[]): AbstractIntlMessages {

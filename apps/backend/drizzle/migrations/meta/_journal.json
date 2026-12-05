@@ -869,6 +869,27 @@
       "when": 1793603600000,
       "tag": "0130_plan_addons",
       "breakpoints": true
+    },
+    {
+      "idx": 125,
+      "version": "7",
+      "when": 1793603700000,
+      "tag": "0132_changelog",
+      "breakpoints": true
+    },
+    {
+      "idx": 126,
+      "version": "7",
+      "when": 1793603800000,
+      "tag": "0133_feedback",
+      "breakpoints": true
+    },
+    {
+      "idx": 127,
+      "version": "7",
+      "when": 1793603900000,
+      "tag": "0134_site_banner",
+      "breakpoints": true
     }
   ]
 }
