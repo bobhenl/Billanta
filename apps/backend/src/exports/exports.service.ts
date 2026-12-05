@@ -20,7 +20,7 @@ import {
   type SealedAccountingInputs,
   buildSkVatFiling,
   csvSheet,
-  homeCurrencyOf,
+  homeCurrencyForCountry,
   invoicesCsvBody,
   vatPartsOf,
   type CzVatFilingKind,
@@ -158,7 +158,7 @@ export class ExportsService {
     const rows = await this.loadInvoices(db, period, filters, dateBy);
     // RLS scopes this to the caller's own company — its number variables feed the formulas.
     const [tenant] = await db.select({ templateVars: schema.tenants.templateVars, country: schema.tenants.country }).from(schema.tenants).limit(1);
-    return invoicesCsvBody(rows, templateVarsOf(tenant?.templateVars), homeCurrencyOf(tenant?.country));
+    return invoicesCsvBody(rows, templateVarsOf(tenant?.templateVars), homeCurrencyForCountry(tenant?.country));
   }
 
   /**
@@ -170,7 +170,7 @@ export class ExportsService {
     const rows = await this.loadInvoices(db, period, filters, dateBy, "envelope");
     const [tenant] = await db.select({ templateVars: schema.tenants.templateVars, country: schema.tenants.country }).from(schema.tenants).limit(1);
     return {
-      home: homeCurrencyOf(tenant?.country),
+      home: homeCurrencyForCountry(tenant?.country),
       companyVars: templateVarsOf(tenant?.templateVars).map((v) => ({ key: v.key, value: v.value })),
       rows: rows.map(({ invoice: i, contact, totals, encAmounts }) => ({
         invoice: {

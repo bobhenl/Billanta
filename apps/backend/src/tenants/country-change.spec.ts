@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { countryChange } from "./country-change";
+import { countryChange, taxIdValues } from "./country-change";
 
 describe("countryChange", () => {
   it("does nothing when the field is left out or unchanged", () => {
@@ -17,6 +17,32 @@ describe("countryChange", () => {
   });
 
   it("refuses a country that is not open yet", () => {
-    expect(() => countryChange("CZ", "DE", false)).toThrow("country_not_supported");
+    expect(() => countryChange("CZ", "DE", false, [])).toThrow("country_not_supported");
+    expect(() => countryChange("CZ", "XX", false, "all")).toThrow("country_not_supported");
+  });
+
+  it("opens a pack country listed in EXTRA_COUNTRIES, with the pack's currency", () => {
+    expect(countryChange("CZ", "de", false, ["DE", "PL"])).toEqual({ country: "DE", homeCurrency: "EUR" });
+    expect(countryChange("CZ", "PL", false, ["DE", "PL"])).toEqual({ country: "PL", homeCurrency: "PLN" });
+    expect(countryChange("CZ", "HU", false, "all")).toEqual({ country: "HU", homeCurrency: "HUF" });
+    expect(() => countryChange("CZ", "HU", false, ["DE", "PL"])).toThrow("country_not_supported");
+    expect(() => countryChange("CZ", "DE", true, ["DE"])).toThrow("country_locked");
+  });
+});
+
+describe("taxIdValues", () => {
+  it("keeps the Czech and Slovak formats as they were", () => {
+    expect(taxIdValues("CZ", { ico: "12345678", dic: "CZ12345678" })).toMatchObject({ ico: "12345678", dic: "CZ12345678" });
+    expect(() => taxIdValues("CZ", { ico: "HRB 12345" })).toThrow("invalid_tax_id_ico");
+    expect(() => taxIdValues("SK", { dic: "DE123456789X" })).toThrow("invalid_tax_id_dic");
+  });
+
+  it("checks and normalises a pack country's IDs with its pack", () => {
+    expect(taxIdValues("DE", { dic: "de 811 907 980" }).dic).toBe("DE811907980");
+    // DE123456789 has the right shape but fails the USt-IdNr. check digit.
+    expect(() => taxIdValues("DE", { dic: "DE123456789" })).toThrow("invalid_tax_id_dic");
+    expect(() => taxIdValues("PL", { dic: "PL1234567890" })).toThrow("invalid_tax_id_dic");
+    // The PL pack stores the bare NIP.
+    expect(taxIdValues("PL", { dic: "PL5260250995" }).dic).toBe("5260250995");
   });
 });

@@ -207,6 +207,7 @@ export const TENANT_FIELD_SECTIONS: Record<string, PermissionAction> = {
   legal_name: "settings.company",
   ico: "settings.company",
   dic: "settings.company",
+  tax_ids: "settings.company",
   dic_vat_payer: "settings.company",
   vat_status: "settings.company",
   tax_advances: "settings.company",
