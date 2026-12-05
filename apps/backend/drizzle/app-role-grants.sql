@@ -113,3 +113,6 @@ REVOKE DELETE ON marketplace_orders FROM faktur_app;
 -- Billanta, not a company's books). A vote is cast or taken back, never edited.
 -- Status e-mails go out only through enqueue_feedback_status_email.
 REVOKE UPDATE ON feedback_votes FROM faktur_app;
+
+-- Site banner (0134): one settings row, edited in place, never added or removed.
+REVOKE INSERT, DELETE ON site_banner FROM faktur_app;
