@@ -2689,3 +2689,35 @@ export const vatFilingReminders = pgTable(
     pk: primaryKey({ columns: [table.tenantId, table.kind, table.period, table.stage] }),
   }),
 );
+
+// ---------------------------------------------------------------------------
+// payout_import_rows – tenant-scoped. Every payment of a creator platform
+// export (Tebex, Herohero, …) that went into drafts (src/payout-imports/),
+// keyed by the platform's own payment id, so a second or overlapping upload
+// creates nothing twice. A row whose drafts were all deleted is released and
+// can be imported again; a row that never got a document (a month netting
+// to zero) stays imported.
+// ---------------------------------------------------------------------------
+export const payoutImportRows = pgTable(
+  "payout_import_rows",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    tenantId: uuid("tenant_id")
+      .notNull()
+      .references(() => tenants.id, { onDelete: "cascade" }),
+    platform: varchar("platform", { length: 24 }).notNull(),
+    externalId: varchar("external_id", { length: 200 }).notNull(),
+    period: varchar("period", { length: 7 }).notNull(),
+    currency: varchar("currency", { length: 3 }).notNull(),
+    invoiceId: uuid("invoice_id").references(() => invoices.id, { onDelete: "set null" }),
+    expenseId: uuid("expense_id").references(() => expenses.id, { onDelete: "set null" }),
+    /** The income draft is the platform's self-billed invoice: recorded under its number, never issued. */
+    selfBilled: boolean("self_billed").notNull().default(false),
+    hadDocuments: boolean("had_documents").notNull().default(true),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => ({
+    externalUnique: uniqueIndex("payout_import_rows_external_uniq").on(table.tenantId, table.platform, table.externalId),
+    invoiceIdx: index("payout_import_rows_invoice_idx").on(table.invoiceId),
+  }),
+);

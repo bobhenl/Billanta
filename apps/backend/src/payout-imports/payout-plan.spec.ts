@@ -143,6 +143,16 @@ describe("buildPayoutPlan", () => {
     expect(group!.expense).toMatchObject({ vatRate: 21, reverseCharge: true });
   });
 
+  it("line VAT: none outside the VAT system, 0 for a supply to Tebex, 21 included in a payer's fan payments", () => {
+    expect(buildPayoutPlan("herohero", heroRows(), ctx())[0]!.income!.vatRate).toBeNull();
+    expect(buildPayoutPlan("tebex", tebexRows(), ctx())[0]!.income!.vatRate).toBeNull();
+    expect(buildPayoutPlan("tebex", tebexRows(), ctx({ vatStatus: "payer" }))[0]!.income!.vatRate).toBe(0);
+    const payer = buildPayoutPlan("herohero", heroRows(), ctx({ vatStatus: "payer" }))[0]!.income!;
+    expect(payer.vatRate).toBe(21);
+    expect(payer.note).toContain("zahrnuje DPH 21 %");
+    expect(buildPayoutPlan("herohero", heroRows(), ctx({ vatStatus: "payer", country: "SK", locale: "sk" }))[0]!.income!.vatRate).toBeNull();
+  });
+
   it("leaves the home amount empty when no rate was found", () => {
     const [group] = buildPayoutPlan("voxel", voxelRows(), ctx({ rate: () => null }));
     expect(group!.income).toMatchObject({ rate: null, homeAmount: null });

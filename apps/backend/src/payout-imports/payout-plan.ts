@@ -49,6 +49,8 @@ export interface PlannedIncome extends PlannedBase {
   customer: PlatformParty & { isPerson: boolean };
   /** Printed below the items, e.g. the place-of-supply clause. */
   noteBelow: string | null;
+  /** Line VAT rate: null outside the VAT system, 0 for a supply taxed abroad, else the amount includes it. */
+  vatRate: number | null;
 }
 
 export interface PlannedExpense extends PlannedBase {
@@ -91,7 +93,8 @@ export function ratesNeeded(rows: PayoutRow[]): { currency: string; day: string 
 }
 
 type Lang = "cs" | "sk" | "en";
-const langOf = (locale: string): Lang => (locale === "cs" || locale === "sk" ? locale : "en");
+/** The language of the draft texts: Czech, Slovak, otherwise English. */
+export const langOf = (locale: string): Lang => (locale === "cs" || locale === "sk" ? locale : "en");
 
 const TEXT = {
   cs: {
@@ -113,6 +116,7 @@ const TEXT = {
     voxelFeeNote: "Služba od dodavatele mimo EU. Poplatek zpracovatele plateb může být osvobozená finanční služba; zkontrolujte rozpis.",
     rcNote: "Daň z ní přiznáte v řádcích 12/13 přiznání k DPH (§ 108 odst. 1 písm. c).",
     nonPayerNote: "Přijetí služby ze zahraničí vás může učinit identifikovanou osobou (§ 6h zákona o DPH).",
+    vatIncluded: "Částka zahrnuje DPH 21 %; návrh z ní počítá základ a daň. Zkontrolujte, že jde o tuzemská plnění.",
     skNote: "Poznámky vycházejí z českého zákona o DPH; slovenská pravidla ověřte.",
   },
   sk: {
@@ -134,6 +138,7 @@ const TEXT = {
     voxelFeeNote: "Služba od dodávateľa mimo EÚ. Poplatok spracovateľa platieb môže byť oslobodená finančná služba; skontrolujte rozpis.",
     rcNote: "Daň z nej priznáte v českom priznaní k DPH, riadky 12/13 (§ 108 ods. 1 písm. c).",
     nonPayerNote: "Prijatie služby zo zahraničia vás môže urobiť identifikovanou osobou (§ 6h českého zákona o DPH).",
+    vatIncluded: "Suma zahŕňa DPH 21 %; návrh z nej počíta základ a daň. Skontrolujte, či ide o tuzemské plnenia.",
     skNote: "Poznámky vychádzajú z českého zákona o DPH; slovenské pravidlá overte.",
   },
   en: {
@@ -155,6 +160,7 @@ const TEXT = {
     voxelFeeNote: "A service from a supplier outside the EU. The payment processor fee may be an exempt financial service; check the breakdown.",
     rcNote: "You declare its VAT in lines 12/13 of the VAT return (Section 108(1)(c)).",
     nonPayerNote: "Receiving a service from abroad can make you an identified person (Section 6h of the VAT Act).",
+    vatIncluded: "The amount includes 21% VAT; the draft splits it into base and tax. Check that these are domestic supplies.",
     skNote: "These notes follow Czech VAT law; check the Slovak rules.",
   },
 } satisfies Record<Lang, unknown>;
@@ -203,12 +209,15 @@ export function buildPayoutPlan(platform: PayoutPlatform, rows: PayoutRow[], ctx
             description: t.morLine(info.party.legalName, p),
             note: t.morNote(info.label) + skNote,
             noteBelow: cz && ctx.vatStatus !== "non_payer" ? t.outside : null,
+            vatRate: cz && ctx.vatStatus === "payer" ? 0 : null,
           };
         }
       } else {
         // The creator sold to the fans: the income is what they paid, less any tax the platform collected for them.
         const sales = totals.gross - totals.tax;
         if (sales > 0) {
+          // A payer owes Czech VAT on fan payments, which the platforms pass on gross.
+          const vatRate = cz && ctx.vatStatus === "payer" ? 21 : null;
           const extra = ctx.vatStatus === "payer" ? ` ${t.oss}` : "";
           income = {
             type: "income",
@@ -222,8 +231,10 @@ export function buildPayoutPlan(platform: PayoutPlatform, rows: PayoutRow[], ctx
             note:
               (platform === "herohero" ? t.heroheroNote : platform === "forendors" ? t.forendorsNote : `${t.voxelNote(money(totals.net), currency)} ${t.oss}`) +
               (platform === "voxel" ? "" : extra) +
+              (vatRate ? ` ${t.vatIncluded}` : "") +
               skNote,
             noteBelow: null,
+            vatRate,
           };
         }
         if (totals.fee > 0) {
