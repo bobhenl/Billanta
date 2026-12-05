@@ -19,7 +19,7 @@ import { MarketingHeroSlides } from '@/components/marketing-hero-slides';
 import { FaqAccordion } from '@/components/segment-page';
 import { TEASER_ROW_KEYS, brandsFor, comparedAtLabel, rowsFor } from '@/lib/competitors';
 import { defaultCurrency, formatPlanPrice, startingPrice } from '@/lib/plans';
-import { jsonLd, publicPageMetadata } from '@/lib/seo';
+import { jsonLd, organizationLd, publicPageMetadata } from '@/lib/seo';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 
 /**
@@ -106,13 +106,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const TEASER_ROWS = rowsFor(locale).filter((r) => (TEASER_ROW_KEYS as readonly string[]).includes(r.key));
 
   const structuredData = [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Organization',
-      name: SITE_NAME,
-      url: SITE_URL,
-      logo: `${SITE_URL}/brand/logo.png`
-    },
+    organizationLd(),
     {
       '@context': 'https://schema.org',
       '@type': 'WebSite',

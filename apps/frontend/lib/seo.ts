@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { INDEXED_LOCALES, isIndexedLocale } from '@/i18n/locales';
 import { routing } from '@/i18n/routing';
 import { getTranslations } from 'next-intl/server';
-import { PRIVATE_CARD, SITE_NAME, SITE_URL } from '@/lib/site';
+import { DISCORD_INVITE_URL, PRIVATE_CARD, SITE_NAME, SITE_URL } from '@/lib/site';
 
 /**
  * Fallback social preview, a static file (public/og.png). Public pages get
@@ -118,6 +118,21 @@ export async function privateLinkMetadata(locale: string): Promise<Metadata> {
 /** Serialises JSON-LD safely for a <script> tag (no `</script>` breakout). */
 export function jsonLd(data: unknown): { __html: string } {
   return { __html: JSON.stringify(data).replace(/</g, '\\u003c') };
+}
+
+/**
+ * Billanta as an Organization. `sameAs` lists the community Discord only
+ * when NEXT_PUBLIC_DISCORD_INVITE_URL is set, since the footer links it then.
+ */
+export function organizationLd(invite: string = DISCORD_INVITE_URL) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE_NAME,
+    url: SITE_URL,
+    logo: `${SITE_URL}/brand/logo.png`,
+    ...(invite ? { sameAs: [invite] } : {})
+  };
 }
 
 /** BreadcrumbList for a public page; `crumbs` are [name, locale-less path], home first. */

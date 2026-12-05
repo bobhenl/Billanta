@@ -24,6 +24,8 @@ env:
   NEXT_PUBLIC_CONTACT_EMAIL: ${{ vars.NEXT_PUBLIC_CONTACT_EMAIL || 'hello@billanta.com' }}
   # Which of the newer UI languages are routed (i18n/locales.ts): 'all', a list like 'de,pl', or 'none'.
   NEXT_PUBLIC_EXTRA_LOCALES: ${{ vars.NEXT_PUBLIC_EXTRA_LOCALES || 'all' }}
+  # Community Discord invite; empty hides the footer link (lib/site.ts).
+  NEXT_PUBLIC_DISCORD_INVITE_URL: ${{ vars.NEXT_PUBLIC_DISCORD_INVITE_URL || '' }}
 
 jobs:
   build:
@@ -61,6 +63,7 @@ jobs:
             NEXT_PUBLIC_SITE_URL=${{ env.NEXT_PUBLIC_SITE_URL }}
             NEXT_PUBLIC_CONTACT_EMAIL=${{ env.NEXT_PUBLIC_CONTACT_EMAIL }}
             NEXT_PUBLIC_EXTRA_LOCALES=${{ env.NEXT_PUBLIC_EXTRA_LOCALES }}
+            NEXT_PUBLIC_DISCORD_INVITE_URL=${{ env.NEXT_PUBLIC_DISCORD_INVITE_URL }}
           labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
           tags: |
             ${{ env.REGISTRY }}/billanta-${{ matrix.name }}:${{ github.sha }}
