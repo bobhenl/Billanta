@@ -56,17 +56,17 @@ INSERT INTO "changelog_entries" ("series_key", "locale", "slug", "title", "body"
 $t$Objednávky z Allegra, Kauflandu a eMAGu se teď mohou stahovat do Billanty. Z každé objednávky vznikne koncept faktury, který zkontrolujete a vystavíte sami.
 
 Automatické vystavení je volitelné a má denní limit. Napojení najdete v Nastavení → Marketplace.$t$,
-'new', '2026-12-05T12:00:00+01:00', true, now()),
+'new', '2026-12-05T12:00:00+01:00', false, NULL),
 ('marketplace-connectors', 'sk', 'marketplace-connectors', 'Napojenie na Allegro, Kaufland a eMAG',
 $t$Objednávky z Allegra, Kauflandu a eMAGu sa teraz môžu sťahovať do Billanty. Z každej objednávky vznikne koncept faktúry, ktorý skontrolujete a vystavíte sami.
 
 Automatické vystavenie je voliteľné a má denný limit. Napojenie nájdete v sekcii Nastavenia → Marketplace.$t$,
-'new', '2026-12-05T12:00:00+01:00', true, now()),
+'new', '2026-12-05T12:00:00+01:00', false, NULL),
 ('marketplace-connectors', 'en', 'marketplace-connectors', 'Allegro, Kaufland and eMAG connectors',
 $t$Orders from Allegro, Kaufland and eMAG can now flow into Billanta. Each order becomes a draft invoice that you check and issue yourself.
 
 Automatic issuing is opt-in and capped per day. You'll find the connectors under Settings → Marketplaces.$t$,
-'new', '2026-12-05T12:00:00+01:00', true, now()),
+'new', '2026-12-05T12:00:00+01:00', false, NULL),
 
 ('connect-billanta', 'cs', 'connect-billanta', 'Přihlášení přes Billantu pro další platformy',
 $t$E-shopy a další služby se teď mohou napojit na váš účet přes „Connect Billanta“ (OAuth). Uvidíte, co aplikace žádá, a přístup můžete kdykoli odebrat v Nastavení → Propojené aplikace.
@@ -140,13 +140,13 @@ We fixed a bug where feature, glossary, comparison and template pages sometimes 
 
 ('all-ui-languages', 'cs', 'all-ui-languages', 'Billanta ve 13 jazycích',
 $t$Rozhraní je teď kromě češtiny, slovenštiny a angličtiny také v němčině, polštině, ukrajinštině, maďarštině, rumunštině, francouzštině, španělštině, italštině, nizozemštině a portugalštině. Jazyk přepnete v hlavičce.$t$,
-'new', '2026-12-02T12:00:00+01:00', true, now()),
+'new', '2026-12-02T12:00:00+01:00', false, NULL),
 ('all-ui-languages', 'sk', 'all-ui-languages', 'Billanta v 13 jazykoch',
 $t$Rozhranie je teraz okrem češtiny, slovenčiny a angličtiny aj v nemčine, poľštine, ukrajinčine, maďarčine, rumunčine, francúzštine, španielčine, taliančine, holandčine a portugalčine. Jazyk prepnete v hlavičke.$t$,
-'new', '2026-12-02T12:00:00+01:00', true, now()),
+'new', '2026-12-02T12:00:00+01:00', false, NULL),
 ('all-ui-languages', 'en', 'all-ui-languages', 'Billanta in 13 languages',
 $t$Besides Czech, Slovak and English, the interface is now also in German, Polish, Ukrainian, Hungarian, Romanian, French, Spanish, Italian, Dutch and Portuguese. Switch the language in the header.$t$,
-'new', '2026-12-02T12:00:00+01:00', true, now()),
+'new', '2026-12-02T12:00:00+01:00', false, NULL),
 
 ('expense-from-bank-payment', 'cs', 'expense-from-bank-payment', 'Výdaj přímo z odchozí platby',
 $t$Z odchozí platby na bankovním účtu teď jedním krokem založíte výdaj a platba se s ním rovnou spáruje. Pokud jste u stejné protistrany už výdaj měli, převezme se z něj dodavatel, sazba DPH a režim přenesení daňové povinnosti. Výdaj pak jen zkontrolujete.$t$,
