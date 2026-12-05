@@ -1,5 +1,7 @@
 import type { ComponentType } from 'react';
+import { Plus } from 'lucide-react';
 import { CONTACT_EMAIL } from '@/lib/site';
+import { cn } from '@/lib/utils';
 
 type Icon = ComponentType<{ className?: string }>;
 
@@ -28,15 +30,27 @@ export function FaqList({ title, faq }: { title: string; faq: { q: string; a: st
   return (
     <>
       <h2 className="mt-12 text-xl font-bold tracking-tight">{title}</h2>
-      <div className="mt-4 divide-y divide-border rounded-xl border border-border bg-card">
-        {faq.map(({ q, a }) => (
-          <details key={q} className="group p-4">
-            <summary className="cursor-pointer list-none font-semibold marker:hidden">{q}</summary>
-            <p className="mt-2 text-sm text-muted-foreground">{a}</p>
-          </details>
-        ))}
-      </div>
+      <FaqAccordion faq={faq} className="mt-4" />
     </>
+  );
+}
+
+/** The one FAQ accordion of the public site (home, pricing, segment pages), so every FAQ opens and closes the same way. */
+export function FaqAccordion({ faq, className }: { faq: { q: string; a: string }[]; className?: string }) {
+  return (
+    <div className={cn('divide-y divide-border overflow-hidden rounded-xl border border-border bg-card', className)}>
+      {faq.map(({ q, a }) => (
+        <details key={q} className="group">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-3.5 text-sm font-semibold [&::-webkit-details-marker]:hidden">
+            <h3>{q}</h3>
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-secondary text-muted-foreground transition-transform group-open:rotate-45">
+              <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+            </span>
+          </summary>
+          <p className="px-4 pb-4 text-sm leading-relaxed text-muted-foreground">{a}</p>
+        </details>
+      ))}
+    </div>
   );
 }
 
