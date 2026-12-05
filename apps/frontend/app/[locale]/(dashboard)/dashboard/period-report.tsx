@@ -387,9 +387,9 @@ export function PeriodReport({
             money={money}
             empty={t('pies.empty')}
             slices={[
-              { key: 'paid', label: t('statuses.paid'), value: stats.payment.paid, color: 'text-emerald-500' },
-              { key: 'unpaid', label: t('pies.unpaidNotDue'), value: stats.payment.unpaid, color: 'text-amber-500' },
-              { key: 'overdue', label: t('statuses.overdue'), value: stats.payment.overdue, color: 'text-rose-500' }
+              { key: 'paid', label: t('statuses.paid'), value: stats.payment.paid, color: 'text-success' },
+              { key: 'unpaid', label: t('pies.unpaidNotDue'), value: stats.payment.unpaid, color: 'text-warning' },
+              { key: 'overdue', label: t('statuses.overdue'), value: stats.payment.overdue, color: 'text-destructive' }
             ]}
           />
         </div>
@@ -600,7 +600,7 @@ function Change({ now, before, invert, label }: { now: number; before: number; i
   const good = invert ? pct <= 0 : pct >= 0;
   const Icon = pct >= 0 ? ArrowUp : ArrowDown;
   return (
-    <p className={cn('flex items-center gap-0.5 text-[11px] font-semibold', good ? 'text-emerald-600 dark:text-emerald-400' : 'text-destructive')}>
+    <p className={cn('flex items-center gap-0.5 text-[11px] font-semibold', good ? 'text-success' : 'text-destructive')}>
       <Icon className="h-3 w-3" aria-hidden="true" />
       {Math.abs(pct)} %<span className="font-normal text-muted-foreground"> {label}</span>
     </p>
