@@ -1871,6 +1871,10 @@
         "eet": {
           "title": "EET",
           "description": "Evidența vânzărilor în numerar (EET 2.0)"
+        },
+        "payoutImports": {
+          "title": "Plăți de la platforme",
+          "description": "Tebex, BuiltByBit, Herohero, Forendors…"
         }
       },
       "managedByAdmins": "Datele firmei, echipa, abonamentul și celelalte setări ale firmei sunt administrate de proprietar sau de un administrator."
@@ -3865,6 +3869,104 @@
         "eet_record_not_found": "Înregistrarea nu a fost găsită.",
         "invalid_body": "Date nevalide."
       }
+    },
+    "payoutImports": {
+      "title": "Plăți de la platforme",
+      "description": "Un export din Tebex, BuiltByBit, voxel.shop, Herohero sau Forendors devine ciorne lunare de venituri și cheltuieli.",
+      "readOnly": "Puteți vedea pagina, dar pentru import aveți nevoie de dreptul de a crea facturi și cheltuieli.",
+      "platformLabel": "Platformă",
+      "models": {
+        "mor": "Merchant of record: platforma vinde clienților dvs. și cumpără de la dvs.",
+        "direct": "Vânzare directă: vindeți fanilor, platforma ia un comision",
+        "unclear": "Rol neclar: verificați tratamentul cu contabilul"
+      },
+      "platforms": {
+        "tebex": {
+          "treatment": "Tebex vinde jucătorilor în nume propriu și vă plătește partea dvs. Fiecare lună devine o ciornă de venit către Tebex pentru plata netă. Factura o emite Tebex în locul dvs. (autofacturare), deci doar îi introduceți numărul.",
+          "howTo": "În panoul de creator Tebex, exportați plățile lunii în CSV. Se importă doar plățile finalizate; rambursările și chargeback-urile reduc luna."
+        },
+        "builtbybit": {
+          "treatment": "Vânzările plătite pe BuiltByBit trec prin Tebex ca merchant of record. Fiecare lună devine o ciornă de venit către Tebex pentru suma netă primită.",
+          "howTo": "În panoul de creator BuiltByBit, exportați vânzările în CSV. Retragerile în contul dvs. sunt omise."
+        },
+        "voxel": {
+          "treatment": "Termenii voxel.shop nu spun clar cine vinde cumpărătorului. Primiți venit pentru vânzări și o cheltuială pentru taxe, ambele marcate pentru verificare.",
+          "howTo": "În panoul voxel.shop, exportați comenzile sau tranzacțiile în CSV. Dacă nu există export, cereți-l de la suport."
+        },
+        "herohero": {
+          "treatment": "Pe Herohero vindeți direct fanilor. Venitul înseamnă plățile fără TVA-ul deja colectat, iar comisionul Herohero devine o cheltuială de la un furnizor ceh, cu TVA inclus.",
+          "howTo": "Pe Herohero, descărcați prezentarea plăților lunii în CSV sau XLSX."
+        },
+        "forendors": {
+          "treatment": "Pe Forendors vindeți direct fanilor. Venitul înseamnă plățile fanilor, iar comisionul Forendors devine o cheltuială de la un furnizor ceh, cu TVA inclus.",
+          "howTo": "Pe Forendors, descărcați prezentarea plăților lunii în CSV sau XLSX."
+        }
+      },
+      "howToTitle": "Cum obțineți exportul",
+      "chooseFile": "Alegeți CSV sau XLSX",
+      "previewButton": "Previzualizare",
+      "draftsOnly": "Nu se emite nimic. Primiți ciorne de verificat, iar plățile importate anterior sunt omise.",
+      "previewTitle": "Previzualizare",
+      "summary": "Plăți în fișier: {rows}. Importate anterior: {already}. Omise: {skipped}.",
+      "skip": {
+        "not_completed": "Nefinalizate (rândurile {lines})",
+        "withdrawal": "Plăți către dvs., nu vânzări (rândurile {lines})",
+        "duplicate_id": "ID de plată repetat (rândurile {lines})",
+        "invalid_date": "Dată ilizibilă (rândurile {lines})",
+        "invalid_amount": "Sumă ilizibilă (rândurile {lines})",
+        "invalid_currency": "Monedă necunoscută (rândurile {lines})",
+        "missing_id": "Lipsește ID-ul plății (rândurile {lines})"
+      },
+      "nothingNew": "Nimic nou de importat. Toate plățile din fișier sunt deja în Billanta.",
+      "payments": "Plăți: {n}",
+      "totals": {
+        "gross": "Plătit de clienți",
+        "tax": "TVA colectat",
+        "fee": "Comisioane",
+        "net": "Net"
+      },
+      "docIncome": "Ciornă de venit",
+      "docIncomeSelfBilled": "Ciornă de venit (factura o emite platforma)",
+      "docExpense": "Cheltuială",
+      "rate": "Curs {rate} ({date}) = {home}",
+      "rateMissing": "Cursul nu a fost găsit. Completați-l în ciornă.",
+      "reverseCharge": "Taxare inversă, TVA {rate} %",
+      "vatRate": "TVA {rate} %",
+      "reviewNote": "De verificat",
+      "noDocuments": "Nimic de înregistrat pentru această lună.",
+      "confirm": "Creează ciorne ({n})",
+      "cancel": "Anulează",
+      "done": "Create: ciorne de venit {invoices}, cheltuieli {expenses}.",
+      "openInvoices": "Deschide facturile",
+      "openExpenses": "Deschide cheltuielile",
+      "fields": {
+        "id": "ID plată",
+        "date": "dată",
+        "amount": "sumă",
+        "currency": "monedă"
+      },
+      "errors": {
+        "payout_import_empty": "Fișierul nu are rânduri.",
+        "payout_import_unknown_columns": "Unele coloane nu au fost găsite: {missing}. Coloane în fișier: {headers}.",
+        "payout_import_unknown_platform": "Alegeți o platformă.",
+        "payout_import_in_progress": "Acest fișier se importă chiar acum. Încercați din nou peste puțin timp.",
+        "xls_unsupported": "Fișierele vechi .xls nu sunt acceptate. Salvați fișierul ca .xlsx sau CSV.",
+        "xlsx_unreadable": "Fișierul XLSX nu a putut fi citit.",
+        "no_file": "Alegeți un fișier.",
+        "invoice_number_taken": "Există deja o factură cu acest număr.",
+        "payout_draft_not_found": "Ciorna nu a fost găsită. Poate a fost ștearsă.",
+        "payout_draft_not_pending": "Această ciornă este deja emisă sau înregistrată.",
+        "generic": "Ceva nu a mers. Încercați din nou."
+      },
+      "pending": {
+        "title": "Așteaptă numărul facturii de la platformă",
+        "description": "Aceste facturi le emite platforma în locul dvs. (autofacturare). După ce o emite, introduceți aici numărul ei. Ciorna se înregistrează apoi ca plătită cu acest număr, în afara seriei dvs. de numerotare.",
+        "empty": "Nu așteaptă nimic.",
+        "numberPlaceholder": "ex. TBX-2026-1234",
+        "numberLabel": "Numărul facturii platformei",
+        "record": "Înregistrează",
+        "recorded": "Înregistrat."
+      }
     }
   },
   "billing": {
@@ -5634,7 +5736,8 @@
       },
       "privacyLink": "Restricționează accesul"
     },
-    "partnerDefaultShares": "cote implicite"
+    "partnerDefaultShares": "cote implicite",
+    "selfBilledByPlatform": "Această factură o emite chiar platforma (autofacturare). Introduceți numărul ei în Setări → Plăți de la platforme."
   },
   "invite": {
     "title": "Invitație în echipă",

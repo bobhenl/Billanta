@@ -242,7 +242,9 @@ export function InvoiceActions({
               ? tVaultRoot('emailSealed')
               : result.error === 'record_read_only'
                 ? tLock('errors.record_read_only')
-                : `${t('actionFailed')}: ${result.error}`;
+                : result.error === 'self_billed_by_platform'
+                  ? t('selfBilledByPlatform')
+                  : `${t('actionFailed')}: ${result.error}`;
         toast({ text, tone: 'err' });
         return;
       }

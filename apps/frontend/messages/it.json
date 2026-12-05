@@ -1871,6 +1871,10 @@
         "eet": {
           "title": "EET",
           "description": "Registrazione delle vendite in contanti (EET 2.0)"
+        },
+        "payoutImports": {
+          "title": "Pagamenti dalle piattaforme",
+          "description": "Tebex, BuiltByBit, Herohero, Forendors…"
         }
       },
       "managedByAdmins": "I dati aziendali, il team, l'abbonamento e le altre impostazioni dell'azienda sono gestiti dal proprietario o da un amministratore."
@@ -3865,6 +3869,104 @@
         "eet_record_not_found": "Record non trovato.",
         "invalid_body": "Dati non validi."
       }
+    },
+    "payoutImports": {
+      "title": "Pagamenti dalle piattaforme",
+      "description": "Un export da Tebex, BuiltByBit, voxel.shop, Herohero o Forendors diventa bozze mensili di entrate e spese.",
+      "readOnly": "Puoi guardare la pagina, ma per l'importazione serve il permesso di creare fatture e spese.",
+      "platformLabel": "Piattaforma",
+      "models": {
+        "mor": "Merchant of record: la piattaforma vende ai tuoi clienti e acquista da te",
+        "direct": "Vendita diretta: vendi ai fan, la piattaforma trattiene una commissione",
+        "unclear": "Ruolo non chiaro: verifica il trattamento con il commercialista"
+      },
+      "platforms": {
+        "tebex": {
+          "treatment": "Tebex vende ai giocatori a proprio nome e ti versa la tua quota. Ogni mese diventa una bozza di entrata verso Tebex per il pagamento netto. La fattura la emette Tebex al posto tuo (autofatturazione), quindi registri solo il suo numero.",
+          "howTo": "Nel pannello creator di Tebex, esporta i pagamenti del mese in CSV. Si importano solo i pagamenti completati; rimborsi e chargeback riducono il mese."
+        },
+        "builtbybit": {
+          "treatment": "Le vendite a pagamento su BuiltByBit passano per Tebex come merchant of record. Ogni mese diventa una bozza di entrata verso Tebex per l’importo netto che ricevi.",
+          "howTo": "Nella dashboard creator di BuiltByBit, esporta le vendite in CSV. I prelievi sul tuo conto vengono saltati."
+        },
+        "voxel": {
+          "treatment": "Le condizioni di voxel.shop non dicono chiaramente chi vende all'acquirente. Ottieni un'entrata per le vendite e una spesa per le commissioni, entrambe da verificare.",
+          "howTo": "Nella dashboard di voxel.shop, esporta ordini o transazioni in CSV. Se l'export non c'è, chiedilo al supporto."
+        },
+        "herohero": {
+          "treatment": "Su Herohero vendi direttamente ai fan. L’entrata sono i pagamenti senza l’IVA già riscossa, e la commissione di Herohero diventa una spesa da un fornitore ceco con IVA inclusa.",
+          "howTo": "Su Herohero, scarica il riepilogo dei pagamenti del mese in CSV o XLSX."
+        },
+        "forendors": {
+          "treatment": "Su Forendors vendi direttamente ai fan. L’entrata sono i pagamenti dei fan, e la commissione di Forendors diventa una spesa da un fornitore ceco con IVA inclusa.",
+          "howTo": "Su Forendors, scarica il riepilogo dei pagamenti del mese in CSV o XLSX."
+        }
+      },
+      "howToTitle": "Come ottenere l'export",
+      "chooseFile": "Scegli CSV o XLSX",
+      "previewButton": "Anteprima",
+      "draftsOnly": "Non viene emesso nulla. Ricevi bozze da verificare e i pagamenti già importati vengono saltati.",
+      "previewTitle": "Anteprima",
+      "summary": "Pagamenti nel file: {rows}. Già importati: {already}. Saltati: {skipped}.",
+      "skip": {
+        "not_completed": "Non completati (righe {lines})",
+        "withdrawal": "Pagamenti a te, non vendite (righe {lines})",
+        "duplicate_id": "ID pagamento ripetuto (righe {lines})",
+        "invalid_date": "Data illeggibile (righe {lines})",
+        "invalid_amount": "Importo illeggibile (righe {lines})",
+        "invalid_currency": "Valuta sconosciuta (righe {lines})",
+        "missing_id": "ID pagamento mancante (righe {lines})"
+      },
+      "nothingNew": "Niente di nuovo da importare. Tutti i pagamenti del file sono già in Billanta.",
+      "payments": "Pagamenti: {n}",
+      "totals": {
+        "gross": "Pagato dai clienti",
+        "tax": "IVA riscossa",
+        "fee": "Commissioni",
+        "net": "Netto"
+      },
+      "docIncome": "Bozza di entrata",
+      "docIncomeSelfBilled": "Bozza di entrata (fattura emessa dalla piattaforma)",
+      "docExpense": "Spesa",
+      "rate": "Cambio {rate} ({date}) = {home}",
+      "rateMissing": "Tasso di cambio non trovato. Inseriscilo nella bozza.",
+      "reverseCharge": "Inversione contabile, IVA {rate} %",
+      "vatRate": "IVA {rate} %",
+      "reviewNote": "Da verificare",
+      "noDocuments": "Niente da registrare per questo mese.",
+      "confirm": "Crea bozze ({n})",
+      "cancel": "Annulla",
+      "done": "Create: bozze di entrata {invoices}, spese {expenses}.",
+      "openInvoices": "Apri fatture",
+      "openExpenses": "Apri spese",
+      "fields": {
+        "id": "ID pagamento",
+        "date": "data",
+        "amount": "importo",
+        "currency": "valuta"
+      },
+      "errors": {
+        "payout_import_empty": "Il file non ha righe.",
+        "payout_import_unknown_columns": "Alcune colonne non sono state trovate: {missing}. Colonne nel file: {headers}.",
+        "payout_import_unknown_platform": "Scegli una piattaforma.",
+        "payout_import_in_progress": "Questo file è in corso di importazione. Riprova tra poco.",
+        "xls_unsupported": "I vecchi file .xls non sono supportati. Salva il file come .xlsx o CSV.",
+        "xlsx_unreadable": "Impossibile leggere il file XLSX.",
+        "no_file": "Scegli un file.",
+        "invoice_number_taken": "Esiste già una fattura con questo numero.",
+        "payout_draft_not_found": "Bozza non trovata. Forse è stata eliminata.",
+        "payout_draft_not_pending": "Questa bozza è già emessa o registrata.",
+        "generic": "Qualcosa è andato storto. Riprova."
+      },
+      "pending": {
+        "title": "In attesa del numero di fattura della piattaforma",
+        "description": "Queste fatture le emette la piattaforma al posto tuo (autofatturazione). Quando la emette, inserisci qui il suo numero. La bozza viene poi registrata come pagata con quel numero, fuori dalla tua numerazione.",
+        "empty": "Niente in attesa.",
+        "numberPlaceholder": "es. TBX-2026-1234",
+        "numberLabel": "Numero di fattura della piattaforma",
+        "record": "Registra",
+        "recorded": "Registrato."
+      }
     }
   },
   "billing": {
@@ -5634,7 +5736,8 @@
         "generic": "Non ha funzionato. Riprova."
       },
       "privacyLink": "Limita accesso"
-    }
+    },
+    "selfBilledByPlatform": "Questa fattura la emette la piattaforma stessa (autofatturazione). Registra il suo numero in Impostazioni → Pagamenti dalle piattaforme."
   },
   "invite": {
     "title": "Invito al team",

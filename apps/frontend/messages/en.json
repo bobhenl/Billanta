@@ -1871,6 +1871,10 @@
         "eet": {
           "title": "EET",
           "description": "Recording cash sales (EET 2.0)"
+        },
+        "payoutImports": {
+          "title": "Platform payouts",
+          "description": "Tebex, BuiltByBit, Herohero, Forendors…"
         }
       },
       "managedByAdmins": "Company details, the team, the subscription and other company settings are managed by the owner or an admin."
@@ -3865,6 +3869,104 @@
         "eet_record_not_found": "Record not found.",
         "invalid_body": "Invalid data."
       }
+    },
+    "payoutImports": {
+      "title": "Platform payouts",
+      "description": "Turn a Tebex, BuiltByBit, voxel.shop, Herohero or Forendors export into monthly income and expense drafts.",
+      "readOnly": "You can look around, but importing needs permission to create invoices and expenses.",
+      "platformLabel": "Platform",
+      "models": {
+        "mor": "Merchant of record: the platform sells to your customers and buys from you",
+        "direct": "Direct sales: you sell to fans, the platform takes a commission",
+        "unclear": "Unclear role: check the treatment with your accountant"
+      },
+      "platforms": {
+        "tebex": {
+          "treatment": "Tebex sells to players in its own name and pays you your share. Each month becomes one income draft to Tebex for the net payout. Tebex issues that invoice for you (self-billing), so you record its number instead of issuing your own.",
+          "howTo": "In the Tebex creator panel, export the payments for the month as CSV. Only completed payments are imported; refunds and chargebacks lower the month."
+        },
+        "builtbybit": {
+          "treatment": "Paid sales on BuiltByBit go through Tebex as the merchant of record. Each month becomes one income draft to Tebex for the net amount you receive.",
+          "howTo": "In the BuiltByBit creator dashboard, export your sales as CSV. Withdrawals to your account are skipped."
+        },
+        "voxel": {
+          "treatment": "voxel.shop's terms do not say clearly who sells to the buyer. You get income for the sales and an expense for the fees, both marked for review.",
+          "howTo": "In the voxel.shop dashboard, export your orders or transactions as CSV. If there is no export, ask their support for one."
+        },
+        "herohero": {
+          "treatment": "On Herohero you sell to fans directly. Income is the payments minus the VAT already collected, and Herohero's commission becomes an expense from a Czech supplier with VAT included.",
+          "howTo": "On Herohero, download the overview of payments for the month as CSV or XLSX."
+        },
+        "forendors": {
+          "treatment": "On Forendors you sell to fans directly. Income is the fan payments and the Forendors commission becomes an expense from a Czech supplier with VAT included.",
+          "howTo": "On Forendors, download the overview of payments for the month as CSV or XLSX."
+        }
+      },
+      "howToTitle": "How to get the export",
+      "chooseFile": "Choose CSV or XLSX",
+      "previewButton": "Preview",
+      "draftsOnly": "Nothing gets issued. You get drafts to check, and payments imported before are skipped.",
+      "previewTitle": "Preview",
+      "summary": "Payments in the file: {rows}. Imported before: {already}. Skipped: {skipped}.",
+      "skip": {
+        "not_completed": "Not completed (lines {lines})",
+        "withdrawal": "Payouts to you, not sales (lines {lines})",
+        "duplicate_id": "Repeated payment ID (lines {lines})",
+        "invalid_date": "Unreadable date (lines {lines})",
+        "invalid_amount": "Unreadable amount (lines {lines})",
+        "invalid_currency": "Unknown currency (lines {lines})",
+        "missing_id": "No payment ID (lines {lines})"
+      },
+      "nothingNew": "Nothing new to import. All payments in the file are already in Billanta.",
+      "payments": "Payments: {n}",
+      "totals": {
+        "gross": "Paid by customers",
+        "tax": "VAT collected",
+        "fee": "Fees",
+        "net": "Net"
+      },
+      "docIncome": "Income draft",
+      "docIncomeSelfBilled": "Income draft (the platform issues the invoice)",
+      "docExpense": "Expense",
+      "rate": "Rate {rate} ({date}) = {home}",
+      "rateMissing": "Exchange rate not found. Fill it in on the draft.",
+      "reverseCharge": "Reverse charge, VAT {rate} %",
+      "vatRate": "VAT {rate} %",
+      "reviewNote": "To check",
+      "noDocuments": "Nothing to record for this month.",
+      "confirm": "Create drafts ({n})",
+      "cancel": "Cancel",
+      "done": "Created income drafts: {invoices}, expenses: {expenses}.",
+      "openInvoices": "Open invoices",
+      "openExpenses": "Open expenses",
+      "fields": {
+        "id": "payment ID",
+        "date": "date",
+        "amount": "amount",
+        "currency": "currency"
+      },
+      "errors": {
+        "payout_import_empty": "The file has no rows.",
+        "payout_import_unknown_columns": "Some columns were not found: {missing}. Columns in the file: {headers}.",
+        "payout_import_unknown_platform": "Choose a platform.",
+        "payout_import_in_progress": "This file is being imported right now. Try again in a moment.",
+        "xls_unsupported": "Old .xls files are not supported. Save the file as .xlsx or CSV.",
+        "xlsx_unreadable": "The XLSX file could not be read.",
+        "no_file": "Choose a file.",
+        "invoice_number_taken": "An invoice with this number already exists.",
+        "payout_draft_not_found": "Draft not found. It may have been deleted.",
+        "payout_draft_not_pending": "This draft has already been issued or recorded.",
+        "generic": "Something went wrong. Try again."
+      },
+      "pending": {
+        "title": "Waiting for the platform's invoice number",
+        "description": "The platform issues these invoices for you (self-billing). Once its invoice is out, enter its number here. The draft is then recorded as paid under that number, outside your own number series.",
+        "empty": "Nothing is waiting.",
+        "numberPlaceholder": "e.g. TBX-2026-1234",
+        "numberLabel": "Platform invoice number",
+        "record": "Record",
+        "recorded": "Recorded."
+      }
     }
   },
   "billing": {
@@ -5634,7 +5736,8 @@
       },
       "privacyLink": "Lock access"
     },
-    "partnerDefaultShares": "default shares"
+    "partnerDefaultShares": "default shares",
+    "selfBilledByPlatform": "The platform issues this invoice itself (self-billing). Record its number in Settings → Platform payouts instead."
   },
   "invite": {
     "title": "Team invitation",

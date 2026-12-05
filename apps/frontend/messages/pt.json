@@ -1871,6 +1871,10 @@
         "eet": {
           "title": "EET",
           "description": "Registo de vendas em numerário (EET 2.0)"
+        },
+        "payoutImports": {
+          "title": "Pagamentos de plataformas",
+          "description": "Tebex, BuiltByBit, Herohero, Forendors…"
         }
       },
       "managedByAdmins": "Os dados da empresa, a equipa, a subscrição e outras definições da empresa são geridos pelo proprietário ou por um administrador."
@@ -3865,6 +3869,104 @@
         "eet_record_not_found": "Registo não encontrado.",
         "invalid_body": "Dados inválidos."
       }
+    },
+    "payoutImports": {
+      "title": "Pagamentos de plataformas",
+      "description": "Uma exportação do Tebex, BuiltByBit, voxel.shop, Herohero ou Forendors torna-se rascunhos mensais de receitas e despesas.",
+      "readOnly": "Pode ver a página, mas para importar precisa de permissão para criar faturas e despesas.",
+      "platformLabel": "Plataforma",
+      "models": {
+        "mor": "Merchant of record: a plataforma vende aos seus clientes e compra-lhe a si",
+        "direct": "Venda direta: vende aos fãs, a plataforma cobra uma comissão",
+        "unclear": "Papel pouco claro: confirme o tratamento com o seu contabilista"
+      },
+      "platforms": {
+        "tebex": {
+          "treatment": "O Tebex vende aos jogadores em nome próprio e paga-lhe a sua parte. Cada mês torna-se um rascunho de receita para o Tebex pelo pagamento líquido. O Tebex emite a fatura por si (autofaturação), por isso só regista o número.",
+          "howTo": "No painel de criador do Tebex, exporte os pagamentos do mês em CSV. Só os pagamentos concluídos são importados; reembolsos e chargebacks reduzem o mês."
+        },
+        "builtbybit": {
+          "treatment": "As vendas pagas no BuiltByBit passam pelo Tebex como merchant of record. Cada mês torna-se um rascunho de receita para o Tebex pelo valor líquido que recebe.",
+          "howTo": "No painel de criador do BuiltByBit, exporte as suas vendas em CSV. Os levantamentos para a sua conta são ignorados."
+        },
+        "voxel": {
+          "treatment": "Os termos do voxel.shop não dizem claramente quem vende ao comprador. Recebe uma receita pelas vendas e uma despesa pelas comissões, ambas marcadas para rever.",
+          "howTo": "No painel do voxel.shop, exporte as encomendas ou transações em CSV. Se não houver exportação, peça-a ao suporte."
+        },
+        "herohero": {
+          "treatment": "No Herohero vende diretamente aos fãs. A receita são os pagamentos sem o IVA já cobrado, e a comissão do Herohero torna-se uma despesa de um fornecedor checo com IVA incluído.",
+          "howTo": "No Herohero, descarregue o resumo de pagamentos do mês em CSV ou XLSX."
+        },
+        "forendors": {
+          "treatment": "No Forendors vende diretamente aos fãs. A receita são os pagamentos dos fãs, e a comissão do Forendors torna-se uma despesa de um fornecedor checo com IVA incluído.",
+          "howTo": "No Forendors, descarregue o resumo de pagamentos do mês em CSV ou XLSX."
+        }
+      },
+      "howToTitle": "Como obter a exportação",
+      "chooseFile": "Escolher CSV ou XLSX",
+      "previewButton": "Pré-visualizar",
+      "draftsOnly": "Nada é emitido. Recebe rascunhos para rever e os pagamentos importados antes são ignorados.",
+      "previewTitle": "Pré-visualizar",
+      "summary": "Pagamentos no ficheiro: {rows}. Importados antes: {already}. Ignorados: {skipped}.",
+      "skip": {
+        "not_completed": "Não concluídos (linhas {lines})",
+        "withdrawal": "Pagamentos a si, não vendas (linhas {lines})",
+        "duplicate_id": "ID de pagamento repetido (linhas {lines})",
+        "invalid_date": "Data ilegível (linhas {lines})",
+        "invalid_amount": "Valor ilegível (linhas {lines})",
+        "invalid_currency": "Moeda desconhecida (linhas {lines})",
+        "missing_id": "Sem ID de pagamento (linhas {lines})"
+      },
+      "nothingNew": "Nada de novo para importar. Todos os pagamentos do ficheiro já estão no Billanta.",
+      "payments": "Pagamentos: {n}",
+      "totals": {
+        "gross": "Pago pelos clientes",
+        "tax": "IVA cobrado",
+        "fee": "Comissões",
+        "net": "Líquido"
+      },
+      "docIncome": "Rascunho de receita",
+      "docIncomeSelfBilled": "Rascunho de receita (fatura emitida pela plataforma)",
+      "docExpense": "Despesa",
+      "rate": "Câmbio {rate} ({date}) = {home}",
+      "rateMissing": "Taxa de câmbio não encontrada. Preencha-a no rascunho.",
+      "reverseCharge": "Autoliquidação, IVA {rate} %",
+      "vatRate": "IVA {rate} %",
+      "reviewNote": "A rever",
+      "noDocuments": "Nada a registar neste mês.",
+      "confirm": "Criar rascunhos ({n})",
+      "cancel": "Cancelar",
+      "done": "Criados: rascunhos de receita {invoices}, despesas {expenses}.",
+      "openInvoices": "Abrir faturas",
+      "openExpenses": "Abrir despesas",
+      "fields": {
+        "id": "ID de pagamento",
+        "date": "data",
+        "amount": "valor",
+        "currency": "moeda"
+      },
+      "errors": {
+        "payout_import_empty": "O ficheiro não tem linhas.",
+        "payout_import_unknown_columns": "Algumas colunas não foram encontradas: {missing}. Colunas no ficheiro: {headers}.",
+        "payout_import_unknown_platform": "Escolha uma plataforma.",
+        "payout_import_in_progress": "Este ficheiro está a ser importado agora. Tente novamente daqui a pouco.",
+        "xls_unsupported": "Os ficheiros .xls antigos não são suportados. Guarde o ficheiro como .xlsx ou CSV.",
+        "xlsx_unreadable": "Não foi possível ler o ficheiro XLSX.",
+        "no_file": "Escolha um ficheiro.",
+        "invoice_number_taken": "Já existe uma fatura com este número.",
+        "payout_draft_not_found": "Rascunho não encontrado. Talvez tenha sido apagado.",
+        "payout_draft_not_pending": "Este rascunho já foi emitido ou registado.",
+        "generic": "Algo correu mal. Tente novamente."
+      },
+      "pending": {
+        "title": "À espera do número de fatura da plataforma",
+        "description": "A plataforma emite estas faturas por si (autofaturação). Assim que a emitir, introduza aqui o número. O rascunho fica então registado como pago com esse número, fora da sua numeração.",
+        "empty": "Nada à espera.",
+        "numberPlaceholder": "ex. TBX-2026-1234",
+        "numberLabel": "Número de fatura da plataforma",
+        "record": "Registar",
+        "recorded": "Registado."
+      }
     }
   },
   "billing": {
@@ -5634,7 +5736,8 @@
         "generic": "Não funcionou. Tente novamente."
       },
       "privacyLink": "Restringir acesso"
-    }
+    },
+    "selfBilledByPlatform": "Esta fatura é emitida pela própria plataforma (autofaturação). Registe o número em Definições → Pagamentos de plataformas."
   },
   "invite": {
     "title": "Convite para a equipa",

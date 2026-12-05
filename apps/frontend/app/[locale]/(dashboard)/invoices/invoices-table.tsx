@@ -808,7 +808,13 @@ function RowMenu({ row, inline }: { row: InvoiceRow; inline: boolean }) {
     startTransition(async () => {
       const result = await fn();
       if (!result.ok) {
-        toast({ text: result.error === 'contact_email_sealed' ? tVaultRoot('emailSealed') : `${t('actionFailed')}: ${result.error}`, tone: 'err' });
+        const text =
+          result.error === 'contact_email_sealed'
+            ? tVaultRoot('emailSealed')
+            : result.error === 'self_billed_by_platform'
+              ? t('selfBilledByPlatform')
+              : `${t('actionFailed')}: ${result.error}`;
+        toast({ text, tone: 'err' });
         return;
       }
       toast({ text: okText, tone: 'ok' });

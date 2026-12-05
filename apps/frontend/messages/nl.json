@@ -1871,6 +1871,10 @@
         "eet": {
           "title": "EET",
           "description": "Registratie van contante verkopen (EET 2.0)"
+        },
+        "payoutImports": {
+          "title": "Uitbetalingen van platforms",
+          "description": "Tebex, BuiltByBit, Herohero, Forendors…"
         }
       },
       "managedByAdmins": "Bedrijfsgegevens, het team, het abonnement en andere bedrijfsinstellingen worden beheerd door de eigenaar of een beheerder."
@@ -3865,6 +3869,104 @@
         "eet_record_not_found": "Record niet gevonden.",
         "invalid_body": "Ongeldige gegevens."
       }
+    },
+    "payoutImports": {
+      "title": "Uitbetalingen van platforms",
+      "description": "Een export van Tebex, BuiltByBit, voxel.shop, Herohero of Forendors wordt maandelijkse concepten voor inkomsten en uitgaven.",
+      "readOnly": "Je kunt rondkijken, maar voor importeren heb je het recht nodig om facturen en uitgaven aan te maken.",
+      "platformLabel": "Platform",
+      "models": {
+        "mor": "Merchant of record: het platform verkoopt aan je klanten en koopt van jou",
+        "direct": "Directe verkoop: je verkoopt aan fans, het platform houdt commissie in",
+        "unclear": "Onduidelijke rol: overleg de verwerking met je boekhouder"
+      },
+      "platforms": {
+        "tebex": {
+          "treatment": "Tebex verkoopt op eigen naam aan spelers en betaalt jouw deel uit. Elke maand wordt één inkomstenconcept aan Tebex voor de netto uitbetaling. Tebex maakt de factuur voor je (self-billing), je vult alleen het nummer in.",
+          "howTo": "Exporteer in het creatorpaneel van Tebex de betalingen van de maand als CSV. Alleen voltooide betalingen worden geïmporteerd; terugbetalingen en chargebacks verlagen de maand."
+        },
+        "builtbybit": {
+          "treatment": "Betaalde verkopen op BuiltByBit lopen via Tebex als merchant of record. Elke maand wordt één inkomstenconcept aan Tebex voor het netto bedrag dat je ontvangt.",
+          "howTo": "Exporteer in het creatordashboard van BuiltByBit je verkopen als CSV. Opnames naar je rekening worden overgeslagen."
+        },
+        "voxel": {
+          "treatment": "De voorwaarden van voxel.shop zeggen niet duidelijk wie aan de koper verkoopt. Je krijgt inkomsten voor de verkopen en een uitgave voor de kosten, beide gemarkeerd om te controleren.",
+          "howTo": "Exporteer in het dashboard van voxel.shop bestellingen of transacties als CSV. Is er geen export, vraag er dan om bij de support."
+        },
+        "herohero": {
+          "treatment": "Op Herohero verkoop je direct aan fans. De inkomsten zijn de betalingen zonder de al geïnde btw, en de commissie van Herohero wordt een uitgave van een Tsjechische leverancier inclusief btw.",
+          "howTo": "Download op Herohero het betalingsoverzicht van de maand als CSV of XLSX."
+        },
+        "forendors": {
+          "treatment": "Op Forendors verkoop je direct aan fans. De inkomsten zijn de betalingen van fans, en de commissie van Forendors wordt een uitgave van een Tsjechische leverancier inclusief btw.",
+          "howTo": "Download op Forendors het betalingsoverzicht van de maand als CSV of XLSX."
+        }
+      },
+      "howToTitle": "Zo krijg je de export",
+      "chooseFile": "Kies CSV of XLSX",
+      "previewButton": "Voorbeeld",
+      "draftsOnly": "Er wordt niets uitgegeven. Je krijgt concepten om te controleren en eerder geïmporteerde betalingen worden overgeslagen.",
+      "previewTitle": "Voorbeeld",
+      "summary": "Betalingen in het bestand: {rows}. Eerder geïmporteerd: {already}. Overgeslagen: {skipped}.",
+      "skip": {
+        "not_completed": "Niet voltooid (regels {lines})",
+        "withdrawal": "Uitbetalingen aan jou, geen verkopen (regels {lines})",
+        "duplicate_id": "Herhaalde betalings-ID (regels {lines})",
+        "invalid_date": "Onleesbare datum (regels {lines})",
+        "invalid_amount": "Onleesbaar bedrag (regels {lines})",
+        "invalid_currency": "Onbekende valuta (regels {lines})",
+        "missing_id": "Geen betalings-ID (regels {lines})"
+      },
+      "nothingNew": "Niets nieuws om te importeren. Alle betalingen uit het bestand staan al in Billanta.",
+      "payments": "Betalingen: {n}",
+      "totals": {
+        "gross": "Betaald door klanten",
+        "tax": "Geïnde btw",
+        "fee": "Kosten",
+        "net": "Netto"
+      },
+      "docIncome": "Inkomstenconcept",
+      "docIncomeSelfBilled": "Inkomstenconcept (factuur door het platform)",
+      "docExpense": "Uitgave",
+      "rate": "Koers {rate} ({date}) = {home}",
+      "rateMissing": "Geen wisselkoers gevonden. Vul hem in op het concept.",
+      "reverseCharge": "Btw verlegd, btw {rate} %",
+      "vatRate": "Btw {rate} %",
+      "reviewNote": "Te controleren",
+      "noDocuments": "Niets te boeken voor deze maand.",
+      "confirm": "Concepten aanmaken ({n})",
+      "cancel": "Annuleren",
+      "done": "Aangemaakt: inkomstenconcepten {invoices}, uitgaven {expenses}.",
+      "openInvoices": "Facturen openen",
+      "openExpenses": "Uitgaven openen",
+      "fields": {
+        "id": "betalings-ID",
+        "date": "datum",
+        "amount": "bedrag",
+        "currency": "valuta"
+      },
+      "errors": {
+        "payout_import_empty": "Het bestand heeft geen regels.",
+        "payout_import_unknown_columns": "Sommige kolommen zijn niet gevonden: {missing}. Kolommen in het bestand: {headers}.",
+        "payout_import_unknown_platform": "Kies een platform.",
+        "payout_import_in_progress": "Dit bestand wordt nu geïmporteerd. Probeer het zo opnieuw.",
+        "xls_unsupported": "Oude .xls-bestanden worden niet ondersteund. Sla het bestand op als .xlsx of CSV.",
+        "xlsx_unreadable": "Het XLSX-bestand kon niet worden gelezen.",
+        "no_file": "Kies een bestand.",
+        "invoice_number_taken": "Er bestaat al een factuur met dit nummer.",
+        "payout_draft_not_found": "Concept niet gevonden. Misschien is het verwijderd.",
+        "payout_draft_not_pending": "Dit concept is al uitgegeven of vastgelegd.",
+        "generic": "Er ging iets mis. Probeer het opnieuw."
+      },
+      "pending": {
+        "title": "Wacht op het factuurnummer van het platform",
+        "description": "Deze facturen maakt het platform voor je (self-billing). Zodra die er is, vul je hier het nummer in. Het concept wordt dan als betaald vastgelegd onder dat nummer, buiten je eigen nummerreeks.",
+        "empty": "Er wacht niets.",
+        "numberPlaceholder": "bijv. TBX-2026-1234",
+        "numberLabel": "Factuurnummer van het platform",
+        "record": "Vastleggen",
+        "recorded": "Vastgelegd."
+      }
     }
   },
   "billing": {
@@ -5634,7 +5736,8 @@
         "generic": "Dat lukte niet. Probeer het opnieuw."
       },
       "privacyLink": "Toegang beperken"
-    }
+    },
+    "selfBilledByPlatform": "Deze factuur maakt het platform zelf (self-billing). Vul het nummer in bij Instellingen → Uitbetalingen van platforms."
   },
   "invite": {
     "title": "Uitnodiging voor het team",

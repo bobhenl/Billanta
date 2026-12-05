@@ -1871,6 +1871,10 @@
         "eet": {
           "title": "EET",
           "description": "Ewidencja sprzedaży gotówkowej (EET 2.0)"
+        },
+        "payoutImports": {
+          "title": "Wypłaty z platform",
+          "description": "Tebex, BuiltByBit, Herohero, Forendors…"
         }
       },
       "managedByAdmins": "Danymi firmy, zespołem, subskrypcją i innymi ustawieniami firmy zarządza właściciel lub administrator."
@@ -3865,6 +3869,104 @@
         "eet_record_not_found": "Nie znaleziono rekordu.",
         "invalid_body": "Nieprawidłowe dane."
       }
+    },
+    "payoutImports": {
+      "title": "Wypłaty z platform",
+      "description": "Eksport z Tebex, BuiltByBit, voxel.shop, Herohero lub Forendors zamieniamy na miesięczne szkice przychodów i wydatków.",
+      "readOnly": "Możesz się rozejrzeć, ale do importu potrzebujesz uprawnień do tworzenia faktur i wydatków.",
+      "platformLabel": "Platforma",
+      "models": {
+        "mor": "Merchant of record: platforma sprzedaje Twoim klientom i kupuje od Ciebie",
+        "direct": "Sprzedaż bezpośrednia: sprzedajesz fanom, platforma pobiera prowizję",
+        "unclear": "Niejasna rola: sprawdź rozliczenie z księgową"
+      },
+      "platforms": {
+        "tebex": {
+          "treatment": "Tebex sprzedaje graczom we własnym imieniu i wypłaca Ci Twój udział. Każdy miesiąc to jeden szkic przychodu dla Tebex na kwotę netto wypłaty. Fakturę wystawia za Ciebie Tebex (samofakturowanie), więc tylko wpisujesz jej numer.",
+          "howTo": "W panelu twórcy Tebex wyeksportuj płatności z miesiąca do CSV. Importowane są tylko zakończone płatności, zwroty i chargebacki obniżają miesiąc."
+        },
+        "builtbybit": {
+          "treatment": "Płatna sprzedaż na BuiltByBit idzie przez Tebex jako merchant of record. Każdy miesiąc to jeden szkic przychodu dla Tebex na kwotę netto, którą otrzymujesz.",
+          "howTo": "W panelu twórcy BuiltByBit wyeksportuj sprzedaż do CSV. Wypłaty na Twoje konto są pomijane."
+        },
+        "voxel": {
+          "treatment": "Warunki voxel.shop nie mówią jasno, kto sprzedaje kupującemu. Dostajesz przychód ze sprzedaży i wydatek za opłaty, oba oznaczone do sprawdzenia.",
+          "howTo": "W panelu voxel.shop wyeksportuj zamówienia lub transakcje do CSV. Jeśli eksportu nie ma, poproś o niego wsparcie."
+        },
+        "herohero": {
+          "treatment": "Na Herohero sprzedajesz fanom bezpośrednio. Przychód to płatności bez już pobranego VAT, a prowizja Herohero to wydatek od czeskiego dostawcy z VAT.",
+          "howTo": "Na Herohero pobierz zestawienie płatności z miesiąca w CSV lub XLSX."
+        },
+        "forendors": {
+          "treatment": "Na Forendors sprzedajesz fanom bezpośrednio. Przychód to płatności fanów, a prowizja Forendors to wydatek od czeskiego dostawcy z VAT.",
+          "howTo": "Na Forendors pobierz zestawienie płatności z miesiąca w CSV lub XLSX."
+        }
+      },
+      "howToTitle": "Jak zdobyć eksport",
+      "chooseFile": "Wybierz CSV lub XLSX",
+      "previewButton": "Podgląd",
+      "draftsOnly": "Nic nie zostanie wystawione. Dostajesz szkice do sprawdzenia, a wcześniej zaimportowane płatności są pomijane.",
+      "previewTitle": "Podgląd",
+      "summary": "Płatności w pliku: {rows}. Zaimportowane wcześniej: {already}. Pominięte: {skipped}.",
+      "skip": {
+        "not_completed": "Niezakończone (wiersze {lines})",
+        "withdrawal": "Wypłaty dla Ciebie, nie sprzedaż (wiersze {lines})",
+        "duplicate_id": "Powtórzone ID płatności (wiersze {lines})",
+        "invalid_date": "Nieczytelna data (wiersze {lines})",
+        "invalid_amount": "Nieczytelna kwota (wiersze {lines})",
+        "invalid_currency": "Nieznana waluta (wiersze {lines})",
+        "missing_id": "Brak ID płatności (wiersze {lines})"
+      },
+      "nothingNew": "Nie ma nic nowego do importu. Wszystkie płatności z pliku są już w Billanta.",
+      "payments": "Płatności: {n}",
+      "totals": {
+        "gross": "Zapłacili klienci",
+        "tax": "Pobrany VAT",
+        "fee": "Opłaty",
+        "net": "Netto"
+      },
+      "docIncome": "Szkic przychodu",
+      "docIncomeSelfBilled": "Szkic przychodu (fakturę wystawia platforma)",
+      "docExpense": "Wydatek",
+      "rate": "Kurs {rate} ({date}) = {home}",
+      "rateMissing": "Nie znaleziono kursu. Uzupełnij go w szkicu.",
+      "reverseCharge": "Odwrotne obciążenie, VAT {rate} %",
+      "vatRate": "VAT {rate} %",
+      "reviewNote": "Do sprawdzenia",
+      "noDocuments": "W tym miesiącu nie ma czego księgować.",
+      "confirm": "Utwórz szkice ({n})",
+      "cancel": "Anuluj",
+      "done": "Utworzono szkice przychodów: {invoices}, wydatki: {expenses}.",
+      "openInvoices": "Otwórz faktury",
+      "openExpenses": "Otwórz wydatki",
+      "fields": {
+        "id": "ID płatności",
+        "date": "data",
+        "amount": "kwota",
+        "currency": "waluta"
+      },
+      "errors": {
+        "payout_import_empty": "Plik nie ma żadnych wierszy.",
+        "payout_import_unknown_columns": "Nie znaleziono niektórych kolumn: {missing}. Kolumny w pliku: {headers}.",
+        "payout_import_unknown_platform": "Wybierz platformę.",
+        "payout_import_in_progress": "Ten plik jest właśnie importowany. Spróbuj za chwilę.",
+        "xls_unsupported": "Stare pliki .xls nie są obsługiwane. Zapisz plik jako .xlsx lub CSV.",
+        "xlsx_unreadable": "Nie udało się odczytać pliku XLSX.",
+        "no_file": "Wybierz plik.",
+        "invoice_number_taken": "Faktura o tym numerze już istnieje.",
+        "payout_draft_not_found": "Nie znaleziono szkicu. Mógł zostać usunięty.",
+        "payout_draft_not_pending": "Ten szkic jest już wystawiony lub zapisany.",
+        "generic": "Coś poszło nie tak. Spróbuj ponownie."
+      },
+      "pending": {
+        "title": "Czeka na numer faktury od platformy",
+        "description": "Te faktury wystawia za Ciebie platforma (samofakturowanie). Gdy ją wystawi, wpisz tu jej numer. Szkic zostanie zapisany jako opłacony pod tym numerem, poza Twoją numeracją.",
+        "empty": "Nic nie czeka.",
+        "numberPlaceholder": "np. TBX-2026-1234",
+        "numberLabel": "Numer faktury od platformy",
+        "record": "Zapisz",
+        "recorded": "Zapisano."
+      }
     }
   },
   "billing": {
@@ -5634,7 +5736,8 @@
         "generic": "Nie udało się. Spróbuj ponownie."
       },
       "privacyLink": "Zablokuj dostęp"
-    }
+    },
+    "selfBilledByPlatform": "Tę fakturę wystawia sama platforma (samofakturowanie). Wpisz jej numer w Ustawieniach → Wypłaty z platform."
   },
   "invite": {
     "title": "Zaproszenie do zespołu",

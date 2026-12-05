@@ -50,7 +50,9 @@ What Billanta does:
   gross, tax and fees.
 - The draft is flagged self-billed. `POST /invoices/:id/issue` refuses it
   (`self_billed_by_platform`); the user records it with Tebex's invoice
-  number instead ("Zapsat jako samofakturu"), which stores it as an issued,
+  number instead (list "Čeká na číslo faktury od platformy" on the same
+  settings page, `POST /v1/payout-imports/self-billed/:id`, needs
+  `invoices.issue`), which stores it as an issued,
   paid document with that number (`source = import`), CNB rate of the
   taxable date. No second invoice is ever issued for the same supply.
 - VAT wording (CZ, payer or identified person): place of supply outside the

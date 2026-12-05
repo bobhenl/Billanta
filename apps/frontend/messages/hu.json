@@ -1871,6 +1871,10 @@
         "eet": {
           "title": "EET",
           "description": "Készpénzes eladások nyilvántartása (EET 2.0)"
+        },
+        "payoutImports": {
+          "title": "Platformkifizetések",
+          "description": "Tebex, BuiltByBit, Herohero, Forendors…"
         }
       },
       "managedByAdmins": "A cégadatokat, a csapatot, az előfizetést és a többi cégbeállítást a tulajdonos vagy egy adminisztrátor kezeli."
@@ -3865,6 +3869,104 @@
         "eet_record_not_found": "A rekord nem található.",
         "invalid_body": "Érvénytelen adatok."
       }
+    },
+    "payoutImports": {
+      "title": "Platformkifizetések",
+      "description": "A Tebex, BuiltByBit, voxel.shop, Herohero vagy Forendors exportjából havi bevétel- és kiadástervezetek lesznek.",
+      "readOnly": "Körülnézhet, de az importhoz számla- és kiadás-létrehozási jog kell.",
+      "platformLabel": "Platform",
+      "models": {
+        "mor": "Merchant of record: a platform ad el a vásárlóinak, és öntől vásárol",
+        "direct": "Közvetlen értékesítés: ön ad el a rajongóknak, a platform jutalékot von le",
+        "unclear": "Nem egyértelmű szerep: egyeztessen a könyvelőjével"
+      },
+      "platforms": {
+        "tebex": {
+          "treatment": "A Tebex saját nevében ad el a játékosoknak, és kifizeti az ön részét. Minden hónapból egy bevételtervezet lesz a Tebex felé a nettó kifizetésre. A számlát a Tebex állítja ki ön helyett (önszámlázás), így csak a számát rögzíti.",
+          "howTo": "A Tebex alkotói paneljén exportálja a hónap fizetéseit CSV-be. Csak a lezárt fizetések kerülnek be, a visszatérítések és chargebackek csökkentik a hónapot."
+        },
+        "builtbybit": {
+          "treatment": "A BuiltByBit fizetős eladásai a Tebexen mint merchant of recordon mennek át. Minden hónapból egy bevételtervezet lesz a Tebex felé a kapott nettó összegre.",
+          "howTo": "A BuiltByBit alkotói felületén exportálja az eladásait CSV-be. A saját számlára történő kivétek kimaradnak."
+        },
+        "voxel": {
+          "treatment": "A voxel.shop feltételei nem mondják ki egyértelműen, ki ad el a vevőnek. Bevételt kap az eladásokra és kiadást a díjakra, mindkettő ellenőrzésre jelölve.",
+          "howTo": "A voxel.shop felületén exportálja a rendeléseket vagy tranzakciókat CSV-be. Ha nincs export, kérje az ügyfélszolgálattól."
+        },
+        "herohero": {
+          "treatment": "A Herohero-n közvetlenül a rajongóknak ad el. A bevétel a befizetések a már beszedett áfa nélkül, a Herohero jutaléka pedig kiadás egy cseh szállítótól, áfával.",
+          "howTo": "A Herohero-n töltse le a hónap fizetési áttekintését CSV vagy XLSX formátumban."
+        },
+        "forendors": {
+          "treatment": "A Forendors-on közvetlenül a rajongóknak ad el. A bevétel a rajongók befizetései, a Forendors jutaléka pedig kiadás egy cseh szállítótól, áfával.",
+          "howTo": "A Forendors-on töltse le a hónap fizetési áttekintését CSV vagy XLSX formátumban."
+        }
+      },
+      "howToTitle": "Hogyan szerezze be az exportot",
+      "chooseFile": "CSV vagy XLSX kiválasztása",
+      "previewButton": "Előnézet",
+      "draftsOnly": "Semmi sem lesz kiállítva. Ellenőrizendő tervezeteket kap, a korábban importált fizetések kimaradnak.",
+      "previewTitle": "Előnézet",
+      "summary": "Fizetések a fájlban: {rows}. Korábban importálva: {already}. Kihagyva: {skipped}.",
+      "skip": {
+        "not_completed": "Nem lezárt (sorok {lines})",
+        "withdrawal": "Önnek szóló kifizetések, nem eladások (sorok {lines})",
+        "duplicate_id": "Ismétlődő fizetési azonosító (sorok {lines})",
+        "invalid_date": "Olvashatatlan dátum (sorok {lines})",
+        "invalid_amount": "Olvashatatlan összeg (sorok {lines})",
+        "invalid_currency": "Ismeretlen pénznem (sorok {lines})",
+        "missing_id": "Nincs fizetési azonosító (sorok {lines})"
+      },
+      "nothingNew": "Nincs új importálnivaló. A fájl minden fizetése már a Billantában van.",
+      "payments": "Fizetések: {n}",
+      "totals": {
+        "gross": "Vásárlók fizették",
+        "tax": "Beszedett áfa",
+        "fee": "Díjak",
+        "net": "Nettó"
+      },
+      "docIncome": "Bevételtervezet",
+      "docIncomeSelfBilled": "Bevételtervezet (a számlát a platform állítja ki)",
+      "docExpense": "Kiadás",
+      "rate": "Árfolyam {rate} ({date}) = {home}",
+      "rateMissing": "Nem található árfolyam. Adja meg a tervezetben.",
+      "reverseCharge": "Fordított adózás, áfa {rate} %",
+      "vatRate": "Áfa {rate} %",
+      "reviewNote": "Ellenőrizendő",
+      "noDocuments": "Erre a hónapra nincs mit könyvelni.",
+      "confirm": "Tervezetek létrehozása ({n})",
+      "cancel": "Mégse",
+      "done": "Létrehozva: bevételtervezetek {invoices}, kiadások {expenses}.",
+      "openInvoices": "Számlák megnyitása",
+      "openExpenses": "Kiadások megnyitása",
+      "fields": {
+        "id": "fizetési azonosító",
+        "date": "dátum",
+        "amount": "összeg",
+        "currency": "pénznem"
+      },
+      "errors": {
+        "payout_import_empty": "A fájlban nincsenek sorok.",
+        "payout_import_unknown_columns": "Néhány oszlop nem található: {missing}. Oszlopok a fájlban: {headers}.",
+        "payout_import_unknown_platform": "Válasszon platformot.",
+        "payout_import_in_progress": "Ez a fájl éppen importálás alatt áll. Próbálja újra egy perc múlva.",
+        "xls_unsupported": "A régi .xls fájlok nem támogatottak. Mentse a fájlt .xlsx vagy CSV formátumban.",
+        "xlsx_unreadable": "Az XLSX fájlt nem sikerült beolvasni.",
+        "no_file": "Válasszon fájlt.",
+        "invoice_number_taken": "Ilyen számú számla már létezik.",
+        "payout_draft_not_found": "A tervezet nem található. Lehet, hogy törölték.",
+        "payout_draft_not_pending": "Ez a tervezet már ki van állítva vagy rögzítve van.",
+        "generic": "Valami hiba történt. Próbálja újra."
+      },
+      "pending": {
+        "title": "A platform számlaszámára vár",
+        "description": "Ezeket a számlákat a platform állítja ki ön helyett (önszámlázás). Amint kiállította, írja be ide a számát. A tervezet ezután fizetettként kerül rögzítésre ezzel a számmal, a saját számsorán kívül.",
+        "empty": "Semmi sem vár.",
+        "numberPlaceholder": "pl. TBX-2026-1234",
+        "numberLabel": "A platform számlaszáma",
+        "record": "Rögzítés",
+        "recorded": "Rögzítve."
+      }
     }
   },
   "billing": {
@@ -5634,7 +5736,8 @@
       },
       "privacyLink": "Hozzáférés zárolása"
     },
-    "partnerDefaultShares": "alapértelmezett arányok"
+    "partnerDefaultShares": "alapértelmezett arányok",
+    "selfBilledByPlatform": "Ezt a számlát maga a platform állítja ki (önszámlázás). A számát a Beállítások → Platformkifizetések oldalon rögzítse."
   },
   "invite": {
     "title": "Meghívás a csapatba",
