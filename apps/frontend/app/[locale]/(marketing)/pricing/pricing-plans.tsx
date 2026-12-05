@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Check, ChevronDown, Gift, Minus } from 'lucide-react';
+import { Check, ChevronDown, Gift, Minus, MoveHorizontal } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { buttonClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
@@ -12,12 +12,17 @@ const CARD_FEATURES = 5;
 
 export type PlanCopy = { name: string; tagline: string; cta: string; features: string[] };
 
+/** The pinned feature column of the comparison table; the edge line shows what scrolls under it. */
+const STICKY = 'sticky left-0 z-[1] w-36 min-w-[9rem] shadow-[1px_0_0_hsl(var(--border))] sm:w-auto';
+
 /** The comparison table, resolved on the server. */
 export type CompareCopy = {
   title: string;
   feature: string;
   yes: string;
   no: string;
+  /** Phone-only hint that the table scrolls sideways. */
+  swipe: string;
   groups: { label: string; rows: { label: string; cells: (string | boolean)[] }[] }[];
 };
 
@@ -127,12 +132,13 @@ export function PricingPlans({
                 <span className="text-3xl font-extrabold tracking-tight">{money(shown)}</span>
                 <span className="text-sm text-muted-foreground">{free ? labels.forever : labels.perMonth}</span>
               </p>
-              <p className="mt-0.5 h-4 text-xs text-muted-foreground">
+              {/* Empty lines keep the prices of side-by-side cards level; a phone stacks them, so they need no room there. */}
+              <p className={cn('mt-0.5 h-4 text-xs text-muted-foreground', free && 'hidden sm:block')}>
                 {free ? '' : yearly ? labels.billedYearly.replace('{total}', money(price.yearly * 12)) : labels.billedMonthly}
               </p>
               {/* The headline is the card price; transfer is CZK-only, so the
                   dearer line only shows next to koruna prices. */}
-              <p className="mt-0.5 h-4 text-xs text-muted-foreground">
+              <p className={cn('mt-0.5 h-4 text-xs text-muted-foreground', (free || currency !== 'CZK') && 'hidden sm:block')}>
                 {free || currency !== 'CZK' ? '' : labels.transferPrice.replace('{price}', money(transferPrice(shown, currency)))}
               </p>
               <ul className="mt-4 flex-1 space-y-1.5 text-sm">
@@ -173,57 +179,66 @@ export function PricingPlans({
           {comparison.title}
           <ChevronDown className="h-5 w-5 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
         </summary>
-        {/* Scrolls sideways on its own on a phone; the feature column stays put. */}
-        <div className="mt-4 overflow-x-auto rounded-2xl border border-border bg-card">
-          <table className="w-full min-w-[640px] text-sm">
-            <thead>
-              <tr className="border-b border-border">
-                <th scope="col" className="sticky left-0 bg-card px-4 py-3 text-left font-semibold">
-                  {comparison.feature}
-                </th>
-                {plans.map((plan) => (
-                  <th
-                    key={plan.key}
-                    scope="col"
-                    className={cn('px-3 py-3 text-center font-bold', plan.popular && 'text-primary')}
-                  >
-                    {copy[plan.key]?.name}
+        {/* Scrolls sideways on its own on a phone; the feature column stays put
+            (narrower there, so more than one plan fits beside it) and a fade on the right
+            edge plus a hint say there is more. */}
+        <p className="mt-4 flex items-center gap-1.5 text-xs text-muted-foreground md:hidden">
+          <MoveHorizontal className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          {comparison.swipe}
+        </p>
+        <div className="relative mt-2 md:mt-4">
+          <div className="overflow-x-auto rounded-2xl border border-border bg-card">
+            <table className="w-full min-w-[640px] text-sm">
+              <thead>
+                <tr className="border-b border-border">
+                  <th scope="col" className={cn(STICKY, 'bg-card px-4 py-3 text-left font-semibold')}>
+                    {comparison.feature}
                   </th>
-                ))}
-              </tr>
-            </thead>
-            {comparison.groups.map((group) => (
-              <tbody key={group.label}>
-                <tr className="bg-muted/50">
-                  <th
-                    scope="colgroup"
-                    colSpan={plans.length + 1}
-                    className="sticky left-0 px-4 py-2 text-left text-xs font-bold uppercase tracking-wide text-muted-foreground"
-                  >
-                    {group.label}
-                  </th>
-                </tr>
-                {group.rows.map((row) => (
-                  <tr key={row.label} className="border-t border-border/60">
-                    <th scope="row" className="sticky left-0 bg-card px-4 py-2.5 text-left font-normal">
-                      {row.label}
+                  {plans.map((plan) => (
+                    <th
+                      key={plan.key}
+                      scope="col"
+                      className={cn('px-3 py-3 text-center font-bold', plan.popular && 'text-primary')}
+                    >
+                      {copy[plan.key]?.name}
                     </th>
-                    {row.cells.map((cell, i) => (
-                      <td key={i} className={cn('px-3 py-2.5 text-center', plans[i]?.popular && 'bg-primary/[0.04]')}>
-                        {cell === true ? (
-                          <Check className="mx-auto h-4 w-4 text-primary" aria-label={comparison.yes} />
-                        ) : cell === false ? (
-                          <Minus className="mx-auto h-4 w-4 text-muted-foreground/50" aria-label={comparison.no} />
-                        ) : (
-                          <span className="text-xs font-medium sm:text-sm">{cell}</span>
-                        )}
-                      </td>
-                    ))}
+                  ))}
+                </tr>
+              </thead>
+              {comparison.groups.map((group) => (
+                <tbody key={group.label}>
+                  <tr className="bg-muted/50">
+                    <th
+                      scope="colgroup"
+                      colSpan={plans.length + 1}
+                      className="sticky left-0 px-4 py-2 text-left text-xs font-bold uppercase tracking-wide text-muted-foreground"
+                    >
+                      {group.label}
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            ))}
-          </table>
+                  {group.rows.map((row) => (
+                    <tr key={row.label} className="border-t border-border/60">
+                      <th scope="row" className={cn(STICKY, 'bg-card px-4 py-2.5 text-left font-normal')}>
+                        {row.label}
+                      </th>
+                      {row.cells.map((cell, i) => (
+                        <td key={i} className={cn('px-3 py-2.5 text-center', plans[i]?.popular && 'bg-primary/[0.04]')}>
+                          {cell === true ? (
+                            <Check className="mx-auto h-4 w-4 text-primary" aria-label={comparison.yes} />
+                          ) : cell === false ? (
+                            <Minus className="mx-auto h-4 w-4 text-muted-foreground/50" aria-label={comparison.no} />
+                          ) : (
+                            <span className="text-xs font-medium sm:text-sm">{cell}</span>
+                          )}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              ))}
+            </table>
+          </div>
+          <div className="pointer-events-none absolute inset-y-px right-px w-10 rounded-r-2xl bg-gradient-to-l from-card to-transparent md:hidden" aria-hidden="true" />
         </div>
       </details>
     </>

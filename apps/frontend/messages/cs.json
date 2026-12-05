@@ -4738,7 +4738,8 @@
         "oneAccountant": "1 + účetní",
         "tenAccountant": "10 + účetní",
         "ownPlan": "Až 10, každá má svůj tarif"
-      }
+      },
+      "swipe": "Tabulku posuňte do strany, uvidíte všechny tarify."
     },
     "compareCompetitors": "Jak si Billanta stojí proti Fakturoidu, iDokladu a dalším",
     "trialNote": "{days, plural, one {# den} few {# dny} other {# dní}} tarifu {plan} zdarma, jednou pro každé IČO. Pak firma sama přejde na Zdarma a data zůstanou.",

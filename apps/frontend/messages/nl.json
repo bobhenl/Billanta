@@ -4738,7 +4738,8 @@
         "oneAccountant": "1 + boekhouder",
         "tenAccountant": "10 + boekhouder",
         "ownPlan": "Tot 10, elk met een eigen abonnement"
-      }
+      },
+      "swipe": "Veeg de tabel opzij om alle abonnementen te zien."
     },
     "compareCompetitors": "Hoe Billanta zich verhoudt tot Fakturoid, iDoklad en andere",
     "trialNote": "{days, plural, one {# dag} other {# dagen}} {plan} gratis, zonder creditcard, één keer per bedrijfsnummer (IČO). De proefperiode begint zodra het bedrijf zijn IČO invult en gaat daarna vanzelf over naar Free. Je gegevens blijven bewaard.",

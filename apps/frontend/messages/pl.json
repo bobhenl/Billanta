@@ -4738,7 +4738,8 @@
         "oneAccountant": "1 + księgowa",
         "tenAccountant": "10 + księgowa",
         "ownPlan": "Do 10, każda z własnym planem"
-      }
+      },
+      "swipe": "Przesuń tabelę w bok, aby zobaczyć wszystkie plany."
     },
     "compareCompetitors": "Jak Billanta wypada na tle Fakturoid, iDoklad i innych",
     "trialNote": "{days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}} planu {plan} za darmo, bez karty, raz na numer firmy. Okres próbny zaczyna się, gdy firma uzupełni swój numer identyfikacyjny, a potem sam przechodzi na Free. Dane zostają.",

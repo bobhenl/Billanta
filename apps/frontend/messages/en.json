@@ -4738,7 +4738,8 @@
         "oneAccountant": "1 + accountant",
         "tenAccountant": "10 + accountant",
         "ownPlan": "Up to 10, each on its own plan"
-      }
+      },
+      "swipe": "Swipe the table sideways to see every plan."
     },
     "compareCompetitors": "How Billanta compares with Fakturoid, iDoklad and others",
     "trialNote": "{days, plural, one {# day} other {# days}} of {plan} free, once per company ID (IČO). Then the company moves to Free by itself and the data stays.",

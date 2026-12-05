@@ -4738,7 +4738,8 @@
         "oneAccountant": "1 + contabil",
         "tenAccountant": "10 + contabil",
         "ownPlan": "Până la 10, fiecare cu planul ei"
-      }
+      },
+      "swipe": "Glisați tabelul lateral pentru a vedea toate planurile."
     },
     "compareCompetitors": "Cum se compară Billanta cu Fakturoid, iDoklad și alții",
     "trialNote": "{days, plural, one {# zi} few {# zile} other {# de zile}} de {plan} gratuit, fără card, o singură dată per cod de identificare (IČO). Perioada de probă începe când firma își completează IČO, iar apoi trece singură la Free. Datele rămân.",

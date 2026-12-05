@@ -4738,7 +4738,8 @@
         "oneAccountant": "1 + comptable",
         "tenAccountant": "10 + comptable",
         "ownPlan": "Jusqu’à 10, chacune avec sa formule"
-      }
+      },
+      "swipe": "Faites défiler le tableau sur le côté pour voir toutes les offres."
     },
     "compareCompetitors": "Billanta face à Fakturoid, iDoklad et les autres",
     "trialNote": "{days, plural, one {# jour} other {# jours}} de {plan} offerts, sans carte bancaire, une seule fois par numéro d’entreprise (IČO). L’essai démarre lorsque l’entreprise renseigne son IČO, puis bascule automatiquement sur Free. Vos données sont conservées.",

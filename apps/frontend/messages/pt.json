@@ -4738,7 +4738,8 @@
         "oneAccountant": "1 + contabilista",
         "tenAccountant": "10 + contabilista",
         "ownPlan": "Até 10, cada uma com o seu plano"
-      }
+      },
+      "swipe": "Deslize a tabela para o lado para ver todos os planos."
     },
     "compareCompetitors": "Como a Billanta se compara com o Fakturoid, o iDoklad e outros",
     "trialNote": "{days, plural, one {# dia} other {# dias}} de {plan} grátis, sem cartão, uma vez por número de empresa (IČO). O período experimental começa quando a empresa preenche o IČO e, no fim, passa automaticamente para o Free. Os dados mantêm-se.",

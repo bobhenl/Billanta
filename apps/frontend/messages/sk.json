@@ -4738,7 +4738,8 @@
         "oneAccountant": "1 + účtovník",
         "tenAccountant": "10 + účtovník",
         "ownPlan": "Až 10, každá má vlastný tarif"
-      }
+      },
+      "swipe": "Tabuľku posuňte do strany, uvidíte všetky tarify."
     },
     "compareCompetitors": "Ako si Billanta stojí oproti SuperFaktúre, Fakturoidu a ďalším",
     "trialNote": "{days, plural, one {# deň} few {# dni} other {# dní}} tarifu {plan} zadarmo, raz pre každé IČO. Potom firma sama prejde na Zadarmo a dáta zostanú.",

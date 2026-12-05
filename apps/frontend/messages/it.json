@@ -4738,7 +4738,8 @@
         "oneAccountant": "1 + commercialista",
         "tenAccountant": "10 + commercialista",
         "ownPlan": "Fino a 10, ognuna con il suo piano"
-      }
+      },
+      "swipe": "Scorri la tabella di lato per vedere tutti i piani."
     },
     "compareCompetitors": "Billanta a confronto con Fakturoid, iDoklad e altri",
     "trialNote": "{days, plural, one {# giorno} many {# giorni} other {# giorni}} di {plan} gratis, senza carta, una volta per numero di identificazione (IČO). La prova inizia quando l'azienda inserisce il proprio IČO e al termine passa automaticamente al piano Free. I dati restano.",

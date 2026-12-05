@@ -4738,7 +4738,8 @@
         "oneAccountant": "1 + Buchhaltung",
         "tenAccountant": "10 + Buchhaltung",
         "ownPlan": "Bis zu 10, jedes mit eigenem Tarif"
-      }
+      },
+      "swipe": "Wischen Sie die Tabelle zur Seite, um alle Tarife zu sehen."
     },
     "compareCompetitors": "Wie Billanta im Vergleich zu Fakturoid, iDoklad und anderen abschneidet",
     "trialNote": "{days, plural, one {# Tag} other {# Tage}} {plan} kostenlos, ohne Karte, einmal pro Firmennummer (IČO). Die Testphase beginnt, sobald das Unternehmen seine IČO einträgt, und wechselt danach automatisch zu Free. Die Daten bleiben erhalten.",
