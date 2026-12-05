@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Bell, BellRing, Blocks, Braces, Bot, Briefcase, Building2, Calculator, ChevronRight, Coins, CreditCard, DatabaseBackup, Download, FileSliders, FolderInput, Gift, Globe, Hash, History, KeyRound, LockKeyhole, Mail, MessageCircle, Plug, Receipt, ShieldCheck, UserCog, Users, Wallet, Webhook, type LucideIcon } from 'lucide-react';
+import { Bell, BellRing, Blocks, Bot, Braces, Briefcase, Building2, Calculator, Coins, CreditCard, DatabaseBackup, Download, FileSliders, FolderInput, Gift, Globe, Hash, History, ChevronRight, KeyRound, LockKeyhole, Mail, MessageCircle, Plug, Receipt, ShieldCheck, Store, UserCog, Users, Wallet, Webhook, type LucideIcon } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { canManage, fetchMyAccess, forbiddenSettings } from '@/lib/tenant';
@@ -60,6 +60,7 @@ const GROUPS: { key: string; items: { key: string; href: string; icon: LucideIco
     items: [
       { key: 'channels', href: '/settings/channels', icon: MessageCircle },
       { key: 'ai', href: '/settings/ai', icon: Bot },
+      { key: 'marketplaces', href: '/settings/marketplaces', icon: Store },
       { key: 'integrations', href: '/settings/integrations', icon: Webhook },
       { key: 'apiKeys', href: '/settings/api-keys', icon: KeyRound },
       { key: 'connectedApps', href: '/settings/connected-apps', icon: Plug }

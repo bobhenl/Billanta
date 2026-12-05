@@ -104,3 +104,7 @@ REVOKE DELETE ON eet_records FROM faktur_app;
 -- Billanta for platforms (0128): apps are disabled and connections revoked,
 -- never deleted, so the history of who had access survives.
 REVOKE DELETE ON oauth_clients, oauth_grants, order_invoices FROM faktur_app;
+
+-- Marketplace orders (0129) are the record that an order was already invoiced.
+-- Deleting one would let the next sync invoice the order again.
+REVOKE DELETE ON marketplace_orders FROM faktur_app;

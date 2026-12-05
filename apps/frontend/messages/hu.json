@@ -663,7 +663,8 @@
     "profileOrder": {
       "badge": "Rendelés a profilból",
       "banner": "Ezt a piszkozatot egy vevő hozta létre, amikor a nyilvános profiljáról rendelt. Ellenőrizze a tételeket és az árakat, majd állítsa ki. A vevőnek semmit nem küldtünk."
-    }
+    },
+    "marketplaceBadge": "Piactér"
   },
   "publicInvoice": {
     "title": "{number} számú számla",
@@ -1901,6 +1902,10 @@
         "connectedApps": {
           "title": "Kapcsolt alkalmazások",
           "description": "A cégéhez kapcsolt webshopok és platformok"
+        },
+        "marketplaces": {
+          "title": "Piacterek",
+          "description": "Allegro-, Kaufland- és eMAG-rendelések számlaként"
         }
       },
       "managedByAdmins": "A cégadatokat, a csapatot, az előfizetést és a többi cégbeállítást a tulajdonos vagy egy adminisztrátor kezeli."
@@ -4037,6 +4042,136 @@
           "owner_or_admin_required": "Ezt csak tulajdonos vagy adminisztrátor módosíthatja."
         }
       }
+    },
+    "marketplaces": {
+      "title": "Piacterek",
+      "description": "Az Allegro, a Kaufland és az eMAG kifizetett rendeléseiből automatikusan számla lesz, a kiállított számla pedig visszakerül a rendeléshez.",
+      "loadError": "Nem sikerült betölteni a piactér-beállításokat.",
+      "connectedBanner": "A(z) {marketplace} csatlakoztatva. Az új kifizetett rendeléseket 30 percenként töltjük le.",
+      "draftsNote": "A rendelésekből ellenőrzendő piszkozatok lesznek. Az automatikus kiállítást kapcsolatonként bekapcsolhatja; azok a rendelések, ahol az áfa vagy az összeg bizonytalan, mindig piszkozatok maradnak.",
+      "connectionsTitle": "Csatlakoztatott fiókok",
+      "noConnections": "Még nincs csatlakoztatott piactér.",
+      "connectTitle": "Piactér csatlakoztatása",
+      "noneOffered": "Ezen a szerveren még nem érhető el piactér.",
+      "managersOnly": "Piacteret a cég tulajdonosa vagy adminisztrátora csatlakoztathat.",
+      "saved": "Mentve",
+      "syncDone": "Kész. Piszkozatok: {drafted}, kiállítva: {issued}, hiba: {failed}, feltöltve: {uploaded}.",
+      "confirmDisconnect": "Leválasztja ezt a fiókot? A hozzáférési adatokat töröljük, a rendelések nyilvántartása megmarad, így egy rendelés sem kerül kétszer számlázásra.",
+      "disconnected": "Leválasztva",
+      "sandbox": "tesztkörnyezet",
+      "capInvalid": "A napi korlát 1 és 500 között lehet.",
+      "status": {
+        "active": "Aktív",
+        "pending": "Csatlakozásra vár",
+        "error": "Hiba"
+      },
+      "paused": "Szüneteltetve",
+      "lastSync": "Utoljára letöltve: {date}",
+      "neverSynced": "Még nem volt letöltés",
+      "syncNow": "Letöltés most",
+      "disconnect": "Leválasztás",
+      "reconnectHint": "Válassza le a fiókot, és csatlakoztassa újra.",
+      "enabled": "Rendelések letöltése",
+      "enabledHint": "Kikapcsolva a letöltés szünetel, a kapcsolat megmarad.",
+      "oss": "OSS-regisztrációm van",
+      "ossHint": "A más uniós országbeli fogyasztóknak történő eladások a vevő országának áfakulcsát kapják. Ezeket a számlákat mindig Ön ellenőrzi.",
+      "autoIssue": "Számlák automatikus kiállítása",
+      "autoIssueHint": "Csak kérdés nélküli rendeléseknél és csak a napi korlátig. A számlák az Ön nevében készülnek.",
+      "autoIssueConfirm": "Bekapcsolja az automatikus kiállítást? A számlák az Ön sorszámtartományából kapnak számot, és ellenőrzés nélkül kerülnek a rendeléshez.",
+      "dailyCap": "Napi korlát",
+      "dailyCapHint": "A korlát felett piszkozatok készülnek.",
+      "showOrders": "Legutóbbi rendelések",
+      "hideOrders": "Rendelések elrejtése",
+      "noOrders": "Még nincs rendelés.",
+      "orders": {
+        "order": "Rendelés",
+        "outcome": "Eredmény",
+        "invoice": "Számla",
+        "upload": "Feltöltés",
+        "draft": "Piszkozat"
+      },
+      "outcome": {
+        "drafted": "Piszkozat",
+        "issued": "Kiállítva",
+        "skipped": "Kihagyva",
+        "failed": "Hiba"
+      },
+      "notes": {
+        "review_needed": "Ellenőrzést igényel, ezért piszkozat.",
+        "daily_cap": "Elérte a napi korlátot, ezért piszkozat.",
+        "no_issuer": "Aki bekapcsolta az automatikus kiállítást, már nem tulajdonos vagy adminisztrátor.",
+        "issue_failed": "A kiállítás nem sikerült, a piszkozat megmaradt.",
+        "cancelled": "Törölt rendelés.",
+        "marketplace_invoices": "A számlát maga a piactér állítja ki.",
+        "not_billable": "A rendelés nincs kifizetve, és nem áll készen a szállításra.",
+        "draft_failed": "Nem sikerült létrehozni a piszkozatot."
+      },
+      "reasons": {
+        "not_paid": "A rendelés még nincs kifizetve (utánvét vagy ismeretlen fizetés).",
+        "buyer_country_missing": "A piactér nem küldte el a vevő országát.",
+        "buyer_name_missing": "Hiányzik a vevő neve.",
+        "company_without_vat_id": "A vevő céget adott meg cégjegyzékszám és adószám nélkül.",
+        "eu_b2b_cross_border": "Másik uniós ország cége: ellenőrizze a közösségi adószámot a VIES-ben, és alkalmazzon fordított adózást.",
+        "eu_b2c_cross_border": "Eladás másik uniós ország fogyasztójának: ellenőrizze a távértékesítési értékhatárt és az OSS-t.",
+        "oss_rate": "A vevő országának általános áfakulcsát használtuk (OSS); ellenőrizze erre az árura.",
+        "oss_rate_unknown": "Nem ismerjük a vevő országának áfakulcsait; adja meg az OSS-kulcsot.",
+        "export_outside_eu": "Kivitel az EU-n kívülre: áfamentes csak kiviteli igazolással.",
+        "vat_rate_missing": "A piactér nem adott meg áfakulcsot; az általánosat használtuk.",
+        "vat_rate_unexpected": "A piactér olyan áfakulcsot adott meg, amely Önnél nem érvényes; az általánosat használtuk.",
+        "shipping_mixed_rates": "Az áruk áfakulcsa eltérő; ossza meg köztük a szállítási díjat.",
+        "total_mismatch": "A számla végösszege nem egyezik a vevő által fizetett összeggel.",
+        "rounding_difference": "A nettó árak nem kerekíthetők pontosan a kifizetett összegre.",
+        "no_lines": "A rendelésben nincsenek tételek.",
+        "discount_applied": "A rendelésben kedvezmény vagy utalvány van; ellenőrizze az árakat."
+      },
+      "upload": {
+        "pending": "Várakozik",
+        "uploaded": "Feltöltve",
+        "failed": "Sikertelen",
+        "unsupported": "Nem támogatott"
+      },
+      "intro": {
+        "allegro": "Jelentkezzen be az Allegróba, és engedélyezze, hogy a Billanta olvassa a rendeléseket és számlát töltsön fel hozzájuk. Működik az allegro.pl, .cz, .sk és .hu oldalakon.",
+        "kaufland": "Az ügyfélkulcsot és a titkos kulcsot a Kaufland Seller Portal Fiókbeállítások → API-hozzáférés menüpontjában találja.",
+        "emag": "Használjon API-felhasználót az eMAG Marketplace-ből, és vegye fel az alábbi címet az eMAG IP-fehérlistájára."
+      },
+      "emagIp": "IP-cím az eMAG fehérlistájához: {ip}",
+      "label": "Név (nem kötelező)",
+      "labelPlaceholder": "Pl. fő bolt",
+      "storefront": "Áruház",
+      "allStorefronts": "Mind",
+      "emagRegion": "Ország",
+      "clientKey": "Ügyfélkulcs",
+      "secretKey": "Titkos kulcs",
+      "username": "API-felhasználó",
+      "password": "Jelszó",
+      "useSandbox": "Allegro sandbox (tesztkörnyezet)",
+      "connectAllegro": "Csatlakozás Allegróval",
+      "connect": "Csatlakoztatás",
+      "invoiceSource": "{marketplace}-rendelés: {order}",
+      "invoiceBanner": "Ez a piszkozat egy piactéri rendelésből készült. Ellenőrizze, majd állítsa ki.",
+      "uploadFailedBanner": "A számlát nem sikerült feltölteni a(z) {marketplace} rendeléshez. Töltse fel ott kézzel.",
+      "errors": {
+        "generic": "Valami hiba történt. Próbálja újra.",
+        "marketplace_not_configured": "Ez a piactér nincs beállítva a szerveren.",
+        "marketplace_not_connected": "A fiók nincs csatlakoztatva.",
+        "marketplace_state_invalid": "A csatlakozás lejárt, vagy másik céghez tartozik. Kezdje újra.",
+        "marketplace_access_denied": "Nem engedélyezte a hozzáférést a piactéren.",
+        "marketplace_auth_failed": "A piactér elutasította a bejelentkezést. Ellenőrizze az adatokat.",
+        "marketplace_unreachable": "A piactér nem válaszol. Próbálja később.",
+        "marketplace_region_invalid": "Ismeretlen ország vagy áruház.",
+        "marketplace_credentials_missing": "Töltse ki mindkét kulcsot.",
+        "marketplace_auto_issue_forbidden": "Az automatikus kiállítást csak tulajdonos vagy adminisztrátor kapcsolhatja be.",
+        "marketplace_encryption_not_configured": "A szerveren nincs titkosítási kulcs a hozzáférési adatokhoz.",
+        "two_factor_required": "Előbb kapcsolja be a kétlépcsős azonosítást.",
+        "plan_required": "A piacterek a fizetős csomagok részei.",
+        "auth_expired": "A hozzáférés lejárt.",
+        "auth_failed": "A piactér elutasította a hozzáférési adatokat.",
+        "forbidden": "A piactér megtagadta a hozzáférést.",
+        "rate_limited": "A piactér ideiglenesen korlátoz minket; legközelebb újra próbáljuk.",
+        "sync_failed": "A letöltés nem sikerült.",
+        "api_error": "A piactér hibát jelzett."
+      }
     }
   },
   "billing": {
@@ -5604,7 +5739,8 @@
         "api": "API",
         "recurring": "Ismétlődő számla",
         "import": "Importálás",
-        "profile_order": "Megrendelés a profilból"
+        "profile_order": "Megrendelés a profilból",
+        "marketplace": "Piactér"
       },
       "bankAccount": "Bankszámla",
       "attachments": "Van melléklete",

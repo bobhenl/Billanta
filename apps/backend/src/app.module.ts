@@ -46,6 +46,8 @@ import { CardPaymentsModule } from "./card-payments/card-payments.module";
 import { CardPaymentsSettingsController } from "./card-payments/card-payments.controller";
 import { EetController } from "./eet/eet.controller";
 import { EetModule } from "./eet/eet.module";
+import { MarketplacesController } from "./marketplaces/marketplaces.controller";
+import { MarketplacesModule } from "./marketplaces/marketplaces.module";
 import { InvoicesController } from "./invoices/invoices.controller";
 import { InvoicesModule } from "./invoices/invoices.module";
 import { MeModule } from "./me/me.module";
@@ -153,6 +155,8 @@ import { ReferralsModule } from "./referrals/referrals.module";
     CardPaymentsModule,
     // EET 2.0: settings, certificate and the 5-minute resend (docs/eet.md).
     EetModule,
+    // Allegro, Kaufland and eMAG orders turned into invoice drafts (src/marketplaces).
+    MarketplacesModule,
     DashboardModule,
     ExportsModule,
     // Report "Po zdanění": the company's tax model and net income per partner.
@@ -288,6 +292,7 @@ export class AppModule implements NestModule {
         ChannelLinksController,
         CardPaymentsSettingsController,
         EetController,
+        MarketplacesController,
         AuditController,
         ReferralsController,
         PromoCodesController,

@@ -99,6 +99,9 @@ export const invoiceSourceEnum = pgEnum("invoice_source", [
   // A voice note recorded in the dashboard (often offline), transcribed into a
   // pending_review draft once it synced. See docs/offline-drafts-plan.md.
   "ai_voice",
+  // A paid order from a connected marketplace (src/marketplaces/). A draft
+  // unless the owner turned on auto-issue for that connection.
+  "marketplace",
 ]);
 
 // What kind of document an `invoices` row is. Quotes and proformas are not
@@ -1556,6 +1559,90 @@ export const bankConnections = pgTable("bank_connections", {
   currency: varchar("currency", { length: 3 }),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+// ---------------------------------------------------------------------------
+// marketplace_connections / marketplace_orders: paid marketplace orders
+// (Allegro, Kaufland, eMAG) turned into invoices (`src/marketplaces/`),
+// migration 0129. A connection holds the seller's encrypted credentials and
+// the sync cursor. Every order seen gets one marketplace_orders row, and its
+// unique key is what keeps an order from being invoiced twice.
+// ---------------------------------------------------------------------------
+export type MarketplaceId = "allegro" | "kaufland" | "emag";
+
+export const marketplaceConnections = pgTable(
+  "marketplace_connections",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    tenantId: uuid("tenant_id")
+      .notNull()
+      .references(() => tenants.id, { onDelete: "cascade" }),
+    marketplace: text("marketplace").$type<MarketplaceId>().notNull(),
+    label: text("label"),
+    /** Allegro: the sandbox environment instead of allegro.pl. */
+    sandbox: boolean("sandbox").notNull().default(false),
+    /** eMAG: ro | hu | bg. Kaufland: one storefront (cz, sk, de…) or null for all. */
+    region: varchar("region", { length: 8 }),
+    /** `pending` until Allegro's OAuth redirect comes back, `error` once the credentials stop working. */
+    status: text("status").$type<"pending" | "active" | "error">().notNull().default("pending"),
+    /** JSON with the tokens or keys, encrypted like bank tokens. Never returned by the API. */
+    credentialsEncrypted: text("credentials_encrypted"),
+    /** Allegro: random value sent through the OAuth redirect, cleared once used. */
+    authState: text("auth_state"),
+    externalAccountId: text("external_account_id"),
+    /** Adapter-specific position: Allegro's last order event id, an ISO time for the others. */
+    cursor: text("cursor"),
+    enabled: boolean("enabled").notNull().default(true),
+    /** Off by default; only an owner or admin may turn it on (`autoIssueUserId` records who). */
+    autoIssue: boolean("auto_issue").notNull().default(false),
+    autoIssueDailyCap: integer("auto_issue_daily_cap").notNull().default(20),
+    /** Recorded as `issued_by` on auto-issued invoices. */
+    autoIssueUserId: uuid("auto_issue_user_id").references(() => users.id, { onDelete: "set null" }),
+    /** The company is registered for OSS: EU B2C orders from other countries get the buyer country's rate. */
+    ossEnabled: boolean("oss_enabled").notNull().default(false),
+    lastSyncedAt: timestamp("last_synced_at", { withTimezone: true }),
+    lastError: text("last_error"),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => ({
+    tenantIdx: index("marketplace_connections_tenant_idx").on(table.tenantId),
+  }),
+);
+
+export const marketplaceOrders = pgTable(
+  "marketplace_orders",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    tenantId: uuid("tenant_id")
+      .notNull()
+      .references(() => tenants.id, { onDelete: "cascade" }),
+    connectionId: uuid("connection_id").references(() => marketplaceConnections.id, { onDelete: "set null" }),
+    marketplace: text("marketplace").$type<MarketplaceId>().notNull(),
+    externalOrderId: varchar("external_order_id", { length: 64 }).notNull(),
+    invoiceId: uuid("invoice_id").references(() => invoices.id, { onDelete: "set null" }),
+    outcome: text("outcome").$type<"drafted" | "issued" | "skipped" | "failed">().notNull(),
+    /** Stable codes (marketplace-mapping.ts) for why the order needs a human look. */
+    reviewReasons: text("review_reasons").array().notNull().default(sql`'{}'::text[]`),
+    /** Why auto-issue fell back to a draft (cap reached, review needed, issue failed). */
+    autoIssueNote: text("auto_issue_note"),
+    uploadStatus: text("upload_status")
+      .$type<"not_needed" | "pending" | "uploaded" | "failed" | "unsupported">()
+      .notNull()
+      .default("not_needed"),
+    uploadError: text("upload_error"),
+    externalDocumentId: text("external_document_id"),
+    uploadedAt: timestamp("uploaded_at", { withTimezone: true }),
+    orderTotal: numeric("order_total", { precision: 14, scale: 2 }),
+    currency: varchar("currency", { length: 3 }),
+    orderedAt: timestamp("ordered_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => ({
+    orderUnique: uniqueIndex("marketplace_orders_order_unique").on(table.tenantId, table.marketplace, table.externalOrderId),
+    invoiceIdx: index("marketplace_orders_invoice_idx").on(table.invoiceId),
+  }),
+);
 
 // ---------------------------------------------------------------------------
 // backup_destinations — tenant-scoped, tenant-configurable APPLICATION-LEVEL

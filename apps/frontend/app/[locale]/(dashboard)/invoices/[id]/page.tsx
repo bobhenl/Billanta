@@ -19,6 +19,7 @@ import { NetEstimate } from '@/components/net-estimate';
 import { displayCustomField, documentVars } from '@/lib/custom-fields';
 import { canManage, fetchCanWrite, fetchMyRole, fetchTaxModelAccess, fetchTenant, taxCountryOf, type BuyerDetailsField } from '@/lib/tenant';
 import { apiFetch, ApiError, NotSignedInError } from '@/lib/api-client';
+import { MARKETPLACE_NAMES, type MarketplaceId } from '../../settings/marketplaces/types';
 import {
   buyerDetailsState,
   displayStatus,
@@ -57,6 +58,7 @@ function LawRef({ rule }: { rule?: string }) {
   );
 }
 
+type MarketplaceOrderInfo = { marketplace: MarketplaceId; externalOrderId: string; reviewReasons: string[]; uploadStatus: string };
 type CheckIssue = { scheme: 'law' | 'peppol'; rule?: string; field: string; code: string; severity: 'error' | 'warning' };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -74,6 +76,7 @@ export default async function InvoiceDetailPage(props: { params: Promise<{ id: s
   const tStatus = await getTranslations('invoices.status');
   const tBuyer = await getTranslations('invoices.buyerDetails');
   const tProfileOrder = await getTranslations('invoices.profileOrder');
+  const tMarketplace = await getTranslations('settings.marketplaces');
   const tGloss = await getTranslations('glossary');
   const tServer = await getTranslations('vault.serverView');
 
@@ -138,6 +141,11 @@ export default async function InvoiceDetailPage(props: { params: Promise<{ id: s
           .catch(() => [])
       : [];
   const lawIssues = checkIssues.filter((i) => i.scheme === 'law');
+  // The marketplace order behind the invoice: where it came from and what the import left to check.
+  const marketplaceOrder =
+    invoice.source === 'marketplace'
+      ? await apiFetch<MarketplaceOrderInfo | null>(`/api/v1/marketplaces/invoice/${invoice.id}`).catch(() => null)
+      : null;
   // A draft without a customer: the "fill in" box offers sending the link or picking a contact right there.
   const customerMissing =
     (invoice.status === 'draft' || invoice.status === 'pending_review') &&
@@ -290,6 +298,12 @@ export default async function InvoiceDetailPage(props: { params: Promise<{ id: s
                 <span>{tProfileOrder('badge')}</span>
               </>
             )}
+            {marketplaceOrder && (
+              <>
+                <span aria-hidden>·</span>
+                <span>{tMarketplace('invoiceSource', { marketplace: MARKETPLACE_NAMES[marketplaceOrder.marketplace], order: marketplaceOrder.externalOrderId })}</span>
+              </>
+            )}
             {buyerState && !buyerBoxShown && (
               <>
                 <span aria-hidden>·</span>
@@ -384,6 +398,22 @@ export default async function InvoiceDetailPage(props: { params: Promise<{ id: s
       {invoice.source === 'profile_order' && invoice.status === 'pending_review' && (
         <Banner tone="info" className="mt-4">
           {tProfileOrder('banner')}
+        </Banner>
+      )}
+      {marketplaceOrder && invoice.status === 'pending_review' && (
+        <Banner tone={marketplaceOrder.reviewReasons.length ? 'warn' : 'info'} title={tMarketplace('invoiceBanner')} className="mt-4">
+          {marketplaceOrder.reviewReasons.length > 0 && (
+            <ul className="list-disc space-y-0.5 pl-5">
+              {marketplaceOrder.reviewReasons.map((r) => (
+                <li key={r}>{tMarketplace.has(`reasons.${r}`) ? tMarketplace(`reasons.${r}`) : r}</li>
+              ))}
+            </ul>
+          )}
+        </Banner>
+      )}
+      {marketplaceOrder && marketplaceOrder.uploadStatus === 'failed' && (
+        <Banner tone="warn" className="mt-4">
+          {tMarketplace('uploadFailedBanner', { marketplace: MARKETPLACE_NAMES[marketplaceOrder.marketplace] })}
         </Banner>
       )}
       {invoice.source.startsWith('ai_') && invoice.status === 'pending_review' && (

@@ -249,7 +249,8 @@ export const MANAGER_SETTINGS = [
   'channels',
   'ai',
   'apiKeys',
-  'connectedApps'
+  'connectedApps',
+  'marketplaces'
 ] as const;
 export type SettingsKey = (typeof MANAGER_SETTINGS)[number] | 'integrations' | 'exports';
 

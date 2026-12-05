@@ -663,7 +663,8 @@
     "profileOrder": {
       "badge": "Bestelling via profiel",
       "banner": "Een klant heeft dit concept aangemaakt door te bestellen via je openbare profiel. Controleer de artikelen en prijzen en geef de factuur daarna uit. Er is niets naar de klant verstuurd."
-    }
+    },
+    "marketplaceBadge": "Marktplaats"
   },
   "publicInvoice": {
     "title": "Factuur {number}",
@@ -1901,6 +1902,10 @@
         "connectedApps": {
           "title": "Gekoppelde apps",
           "description": "Webshops en platforms die aan je bedrijf gekoppeld zijn"
+        },
+        "marketplaces": {
+          "title": "Marktplaatsen",
+          "description": "Bestellingen van Allegro, Kaufland en eMAG als facturen"
         }
       },
       "managedByAdmins": "Bedrijfsgegevens, het team, het abonnement en andere bedrijfsinstellingen worden beheerd door de eigenaar of een beheerder."
@@ -4037,6 +4042,136 @@
           "owner_or_admin_required": "Alleen een eigenaar of beheerder kan dit wijzigen."
         }
       }
+    },
+    "marketplaces": {
+      "title": "Marktplaatsen",
+      "description": "Betaalde bestellingen van Allegro, Kaufland en eMAG worden vanzelf facturen, en de uitgegeven factuur gaat terug naar de bestelling.",
+      "loadError": "De instellingen voor marktplaatsen konden niet worden geladen.",
+      "connectedBanner": "{marketplace} is gekoppeld. Nieuwe betaalde bestellingen worden elke 30 minuten opgehaald.",
+      "draftsNote": "Bestellingen worden concepten die je controleert. Automatisch uitgeven zet je per koppeling aan; bestellingen met onzekere btw of bedragen blijven altijd concept.",
+      "connectionsTitle": "Gekoppelde accounts",
+      "noConnections": "Nog geen marktplaats gekoppeld.",
+      "connectTitle": "Marktplaats koppelen",
+      "noneOffered": "Op deze server is nog geen marktplaats beschikbaar.",
+      "managersOnly": "Een marktplaats kan alleen de eigenaar of een beheerder van het bedrijf koppelen.",
+      "saved": "Opgeslagen",
+      "syncDone": "Klaar. Concepten: {drafted}, uitgegeven: {issued}, mislukt: {failed}, geüpload: {uploaded}.",
+      "confirmDisconnect": "Dit account ontkoppelen? De inloggegevens worden gewist, de bestelhistorie blijft zodat geen bestelling twee keer wordt gefactureerd.",
+      "disconnected": "Ontkoppeld",
+      "sandbox": "testomgeving",
+      "capInvalid": "De daglimiet moet tussen 1 en 500 liggen.",
+      "status": {
+        "active": "Actief",
+        "pending": "Wacht op koppeling",
+        "error": "Fout"
+      },
+      "paused": "Gepauzeerd",
+      "lastSync": "Laatst opgehaald {date}",
+      "neverSynced": "Nog niet opgehaald",
+      "syncNow": "Nu ophalen",
+      "disconnect": "Ontkoppelen",
+      "reconnectHint": "Ontkoppel het account en koppel het opnieuw.",
+      "enabled": "Bestellingen ophalen",
+      "enabledHint": "Uitzetten pauzeert het ophalen; de koppeling blijft.",
+      "oss": "Ik ben aangemeld voor OSS",
+      "ossHint": "Verkopen aan consumenten in andere EU-landen krijgen het btw-tarief van het land van de klant. Die facturen controleer je altijd zelf.",
+      "autoIssue": "Facturen automatisch uitgeven",
+      "autoIssueHint": "Alleen voor bestellingen zonder twijfel en tot de daglimiet. De facturen worden op jouw naam uitgegeven.",
+      "autoIssueConfirm": "Automatisch uitgeven aanzetten? Facturen krijgen een nummer uit je reeks en worden zonder jouw controle bij de bestelling geüpload.",
+      "dailyCap": "Daglimiet",
+      "dailyCapHint": "Boven de limiet worden concepten gemaakt.",
+      "showOrders": "Recente bestellingen tonen",
+      "hideOrders": "Bestellingen verbergen",
+      "noOrders": "Nog geen bestellingen.",
+      "orders": {
+        "order": "Bestelling",
+        "outcome": "Resultaat",
+        "invoice": "Factuur",
+        "upload": "Upload",
+        "draft": "Concept"
+      },
+      "outcome": {
+        "drafted": "Concept",
+        "issued": "Uitgegeven",
+        "skipped": "Overgeslagen",
+        "failed": "Fout"
+      },
+      "notes": {
+        "review_needed": "Moet gecontroleerd worden, daarom concept.",
+        "daily_cap": "Daglimiet bereikt, daarom concept.",
+        "no_issuer": "Wie automatisch uitgeven aanzette, is geen eigenaar of beheerder meer.",
+        "issue_failed": "Uitgeven mislukt; het concept blijft.",
+        "cancelled": "Geannuleerde bestelling.",
+        "marketplace_invoices": "De marktplaats geeft de factuur zelf uit.",
+        "not_billable": "De bestelling is niet betaald en niet klaar voor verzending.",
+        "draft_failed": "Het concept kon niet worden gemaakt."
+      },
+      "reasons": {
+        "not_paid": "De bestelling is nog niet betaald (rembours of onbekende betaling).",
+        "buyer_country_missing": "De marktplaats heeft het land van de klant niet doorgegeven.",
+        "buyer_name_missing": "De naam van de klant ontbreekt.",
+        "company_without_vat_id": "De klant gaf een bedrijf op zonder KvK- of btw-nummer.",
+        "eu_b2b_cross_border": "Bedrijf in een ander EU-land: controleer het btw-nummer in VIES en pas btw-verlegging toe.",
+        "eu_b2c_cross_border": "Verkoop aan een consument in een ander EU-land: controleer de drempel voor afstandsverkopen en OSS.",
+        "oss_rate": "We gebruikten het normale tarief van het land van de klant (OSS); controleer het voor deze producten.",
+        "oss_rate_unknown": "We kennen de btw-tarieven van het land van de klant niet; vul het OSS-tarief in.",
+        "export_outside_eu": "Export buiten de EU: nultarief alleen met uitvoerbewijs.",
+        "vat_rate_missing": "De marktplaats gaf geen btw-tarief op; we gebruikten het normale tarief.",
+        "vat_rate_unexpected": "De marktplaats gaf een btw-tarief op dat voor jou niet geldt; we gebruikten het normale tarief.",
+        "shipping_mixed_rates": "De producten hebben verschillende btw-tarieven; verdeel de verzendkosten.",
+        "total_mismatch": "Het factuurtotaal komt niet overeen met wat de klant betaalde.",
+        "rounding_difference": "De prijzen excl. btw laten zich niet precies afronden op het betaalde bedrag.",
+        "no_lines": "De bestelling heeft geen regels.",
+        "discount_applied": "De bestelling heeft een korting of voucher; controleer de prijzen."
+      },
+      "upload": {
+        "pending": "Wachtend",
+        "uploaded": "Geüpload",
+        "failed": "Mislukt",
+        "unsupported": "Niet ondersteund"
+      },
+      "intro": {
+        "allegro": "Log in bij Allegro en geef Billanta toestemming om bestellingen te lezen en er facturen aan toe te voegen. Werkt voor allegro.pl, .cz, .sk en .hu.",
+        "kaufland": "De client key en secret key vind je in het Kaufland Seller Portal onder Accountinstellingen → API-toegang.",
+        "emag": "Gebruik een API-gebruiker uit eMAG Marketplace en zet het adres hieronder op de IP-whitelist bij eMAG."
+      },
+      "emagIp": "IP-adres voor de eMAG-whitelist: {ip}",
+      "label": "Naam (optioneel)",
+      "labelPlaceholder": "Bijv. hoofdwinkel",
+      "storefront": "Winkel",
+      "allStorefronts": "Alle",
+      "emagRegion": "Land",
+      "clientKey": "Client key",
+      "secretKey": "Secret key",
+      "username": "API-gebruiker",
+      "password": "Wachtwoord",
+      "useSandbox": "Allegro-sandbox (testomgeving)",
+      "connectAllegro": "Koppelen met Allegro",
+      "connect": "Koppelen",
+      "invoiceSource": "{marketplace}-bestelling {order}",
+      "invoiceBanner": "Dit concept komt uit een marktplaatsbestelling. Controleer het en geef het uit.",
+      "uploadFailedBanner": "De factuur kon niet bij de bestelling op {marketplace} worden geüpload. Upload hem daar handmatig.",
+      "errors": {
+        "generic": "Er ging iets mis. Probeer het opnieuw.",
+        "marketplace_not_configured": "Deze marktplaats is niet ingesteld op de server.",
+        "marketplace_not_connected": "Het account is niet gekoppeld.",
+        "marketplace_state_invalid": "De koppeling is verlopen of hoort bij een ander bedrijf. Begin opnieuw.",
+        "marketplace_access_denied": "Je hebt geen toegang gegeven op de marktplaats.",
+        "marketplace_auth_failed": "De marktplaats weigerde de aanmelding. Controleer de gegevens.",
+        "marketplace_unreachable": "De marktplaats reageert niet. Probeer het later.",
+        "marketplace_region_invalid": "Onbekend land of onbekende winkel.",
+        "marketplace_credentials_missing": "Vul beide sleutels in.",
+        "marketplace_auto_issue_forbidden": "Alleen de eigenaar of een beheerder kan automatisch uitgeven aanzetten.",
+        "marketplace_encryption_not_configured": "De server heeft geen sleutel om inloggegevens te versleutelen.",
+        "two_factor_required": "Zet eerst tweestapsverificatie aan.",
+        "plan_required": "Marktplaatsen horen bij de betaalde abonnementen.",
+        "auth_expired": "De toegang is verlopen.",
+        "auth_failed": "De marktplaats weigerde de inloggegevens.",
+        "forbidden": "De marktplaats weigerde de toegang.",
+        "rate_limited": "De marktplaats remt ons af; we proberen het de volgende keer opnieuw.",
+        "sync_failed": "Ophalen mislukt.",
+        "api_error": "De marktplaats gaf een fout terug."
+      }
     }
   },
   "billing": {
@@ -5604,7 +5739,8 @@
         "api": "API",
         "recurring": "Terugkerende factuur",
         "import": "Import",
-        "profile_order": "Bestelling via profiel"
+        "profile_order": "Bestelling via profiel",
+        "marketplace": "Marktplaats"
       },
       "bankAccount": "Bankrekening",
       "attachments": "Heeft bijlagen",

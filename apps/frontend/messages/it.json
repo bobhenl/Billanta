@@ -663,7 +663,8 @@
     "profileOrder": {
       "badge": "Ordine dal profilo",
       "banner": "Un cliente ha creato questa bozza ordinando dal Suo profilo pubblico. Controlli voci e prezzi, poi la emetta. Al cliente non è stato inviato nulla."
-    }
+    },
+    "marketplaceBadge": "Marketplace"
   },
   "publicInvoice": {
     "title": "Fattura {number}",
@@ -1901,6 +1902,10 @@
         "connectedApps": {
           "title": "App collegate",
           "description": "Negozi e piattaforme collegati alla tua azienda"
+        },
+        "marketplaces": {
+          "title": "Marketplace",
+          "description": "Ordini da Allegro, Kaufland ed eMAG come fatture"
         }
       },
       "managedByAdmins": "I dati aziendali, il team, l'abbonamento e le altre impostazioni dell'azienda sono gestiti dal proprietario o da un amministratore."
@@ -4037,6 +4042,136 @@
           "owner_or_admin_required": "Solo il titolare o un amministratore può modificarlo."
         }
       }
+    },
+    "marketplaces": {
+      "title": "Marketplace",
+      "description": "Gli ordini pagati su Allegro, Kaufland ed eMAG diventano fatture da soli, e la fattura emessa viene caricata sull’ordine.",
+      "loadError": "Impossibile caricare le impostazioni dei marketplace.",
+      "connectedBanner": "{marketplace} è collegato. I nuovi ordini pagati vengono scaricati ogni 30 minuti.",
+      "draftsNote": "Dagli ordini nascono bozze che Lei controlla. L’emissione automatica si attiva per ogni collegamento; gli ordini con IVA o importo incerti restano sempre bozze.",
+      "connectionsTitle": "Account collegati",
+      "noConnections": "Nessun marketplace collegato.",
+      "connectTitle": "Collega un marketplace",
+      "noneOffered": "Su questo server non è ancora disponibile alcun marketplace.",
+      "managersOnly": "Un marketplace può essere collegato dal titolare o da un amministratore dell’azienda.",
+      "saved": "Salvato",
+      "syncDone": "Fatto. Bozze: {drafted}, emesse: {issued}, non riuscite: {failed}, caricate: {uploaded}.",
+      "confirmDisconnect": "Scollegare questo account? Le credenziali vengono cancellate, lo storico degli ordini resta così nessun ordine viene fatturato due volte.",
+      "disconnected": "Scollegato",
+      "sandbox": "ambiente di test",
+      "capInvalid": "Il limite giornaliero deve essere tra 1 e 500.",
+      "status": {
+        "active": "Attivo",
+        "pending": "In attesa di collegamento",
+        "error": "Errore"
+      },
+      "paused": "In pausa",
+      "lastSync": "Ultimo download {date}",
+      "neverSynced": "Mai scaricato",
+      "syncNow": "Scarica ora",
+      "disconnect": "Scollega",
+      "reconnectHint": "Scolleghi l’account e lo colleghi di nuovo.",
+      "enabled": "Scarica gli ordini",
+      "enabledHint": "Disattivando si mette in pausa il download; il collegamento resta.",
+      "oss": "Sono iscritto allo sportello unico (OSS)",
+      "ossHint": "Le vendite a consumatori di altri paesi UE usano l’aliquota IVA del paese del cliente. Queste fatture le controlla sempre Lei.",
+      "autoIssue": "Emetti le fatture automaticamente",
+      "autoIssueHint": "Solo per ordini senza dubbi e fino al limite giornaliero. Le fatture vengono emesse a Suo nome.",
+      "autoIssueConfirm": "Attivare l’emissione automatica? Le fatture ricevono un numero dalla Sua serie e vengono caricate sull’ordine senza il Suo controllo.",
+      "dailyCap": "Limite giornaliero",
+      "dailyCapHint": "Oltre il limite vengono create bozze.",
+      "showOrders": "Mostra gli ultimi ordini",
+      "hideOrders": "Nascondi gli ordini",
+      "noOrders": "Ancora nessun ordine.",
+      "orders": {
+        "order": "Ordine",
+        "outcome": "Esito",
+        "invoice": "Fattura",
+        "upload": "Caricamento",
+        "draft": "Bozza"
+      },
+      "outcome": {
+        "drafted": "Bozza",
+        "issued": "Emessa",
+        "skipped": "Saltato",
+        "failed": "Errore"
+      },
+      "notes": {
+        "review_needed": "Da controllare, quindi bozza.",
+        "daily_cap": "Raggiunto il limite giornaliero, quindi bozza.",
+        "no_issuer": "Chi ha attivato l’emissione automatica non è più titolare né amministratore.",
+        "issue_failed": "Emissione non riuscita; la bozza resta.",
+        "cancelled": "Ordine annullato.",
+        "marketplace_invoices": "La fattura la emette il marketplace stesso.",
+        "not_billable": "L’ordine non è pagato né pronto per la spedizione.",
+        "draft_failed": "Impossibile creare la bozza."
+      },
+      "reasons": {
+        "not_paid": "L’ordine non è ancora pagato (contrassegno o pagamento sconosciuto).",
+        "buyer_country_missing": "Il marketplace non ha inviato il paese del cliente.",
+        "buyer_name_missing": "Manca il nome del cliente.",
+        "company_without_vat_id": "Il cliente ha indicato un’azienda senza numero di registro né partita IVA.",
+        "eu_b2b_cross_border": "Azienda di un altro paese UE: verifichi la partita IVA in VIES e applichi l’inversione contabile.",
+        "eu_b2c_cross_border": "Vendita a un consumatore di un altro paese UE: verifichi la soglia delle vendite a distanza e l’OSS.",
+        "oss_rate": "È stata usata l’aliquota ordinaria del paese del cliente (OSS); la verifichi per questi prodotti.",
+        "oss_rate_unknown": "Non conosciamo le aliquote IVA del paese del cliente; inserisca l’aliquota OSS.",
+        "export_outside_eu": "Esportazione fuori UE: non imponibile solo con prova dell’esportazione.",
+        "vat_rate_missing": "Il marketplace non ha indicato l’aliquota IVA; è stata usata quella ordinaria.",
+        "vat_rate_unexpected": "Il marketplace ha indicato un’aliquota IVA che per Lei non vale; è stata usata quella ordinaria.",
+        "shipping_mixed_rates": "I prodotti hanno aliquote IVA diverse; ripartisca la spedizione tra loro.",
+        "total_mismatch": "Il totale della fattura non corrisponde a quanto pagato dal cliente.",
+        "rounding_difference": "I prezzi netti non si arrotondano esattamente all’importo pagato.",
+        "no_lines": "L’ordine non ha righe.",
+        "discount_applied": "L’ordine ha uno sconto o un buono; controlli i prezzi."
+      },
+      "upload": {
+        "pending": "In attesa",
+        "uploaded": "Caricata",
+        "failed": "Non riuscito",
+        "unsupported": "Non supportato"
+      },
+      "intro": {
+        "allegro": "Acceda ad Allegro e consenta a Billanta di leggere gli ordini e di allegarvi le fatture. Funziona per allegro.pl, .cz, .sk e .hu.",
+        "kaufland": "La chiave client e la chiave segreta si trovano nel Kaufland Seller Portal, in Impostazioni account → Accesso API.",
+        "emag": "Usi un utente API di eMAG Marketplace e aggiunga l’indirizzo qui sotto alla whitelist IP di eMAG."
+      },
+      "emagIp": "Indirizzo IP per la whitelist eMAG: {ip}",
+      "label": "Nome (facoltativo)",
+      "labelPlaceholder": "Es. negozio principale",
+      "storefront": "Negozio",
+      "allStorefronts": "Tutti",
+      "emagRegion": "Paese",
+      "clientKey": "Chiave client",
+      "secretKey": "Chiave segreta",
+      "username": "Utente API",
+      "password": "Password",
+      "useSandbox": "Sandbox Allegro (ambiente di test)",
+      "connectAllegro": "Collega con Allegro",
+      "connect": "Collega",
+      "invoiceSource": "Ordine {marketplace} n. {order}",
+      "invoiceBanner": "Questa bozza deriva da un ordine marketplace. La controlli e la emetta.",
+      "uploadFailedBanner": "Non è stato possibile caricare la fattura sull’ordine in {marketplace}. La carichi lì manualmente.",
+      "errors": {
+        "generic": "Qualcosa è andato storto. Riprovi.",
+        "marketplace_not_configured": "Questo marketplace non è configurato sul server.",
+        "marketplace_not_connected": "L’account non è collegato.",
+        "marketplace_state_invalid": "Il collegamento è scaduto o appartiene a un’altra azienda. Ricominci.",
+        "marketplace_access_denied": "Non ha consentito l’accesso sul marketplace.",
+        "marketplace_auth_failed": "Il marketplace ha rifiutato l’accesso. Controlli i dati.",
+        "marketplace_unreachable": "Il marketplace non risponde. Riprovi più tardi.",
+        "marketplace_region_invalid": "Paese o negozio sconosciuto.",
+        "marketplace_credentials_missing": "Compili entrambe le chiavi.",
+        "marketplace_auto_issue_forbidden": "Solo il titolare o un amministratore può attivare l’emissione automatica.",
+        "marketplace_encryption_not_configured": "Il server non ha una chiave per cifrare le credenziali.",
+        "two_factor_required": "Attivi prima l’autenticazione a due fattori.",
+        "plan_required": "I marketplace fanno parte dei piani a pagamento.",
+        "auth_expired": "L’accesso è scaduto.",
+        "auth_failed": "Il marketplace ha rifiutato le credenziali.",
+        "forbidden": "Il marketplace ha negato l’accesso.",
+        "rate_limited": "Il marketplace ci sta limitando; riproveremo la prossima volta.",
+        "sync_failed": "Download non riuscito.",
+        "api_error": "Il marketplace ha restituito un errore."
+      }
     }
   },
   "billing": {
@@ -5604,7 +5739,8 @@
         "api": "API",
         "recurring": "Fattura ricorrente",
         "import": "Importazione",
-        "profile_order": "Ordine dal profilo"
+        "profile_order": "Ordine dal profilo",
+        "marketplace": "Marketplace"
       },
       "bankAccount": "Conto bancario",
       "attachments": "Con allegati",

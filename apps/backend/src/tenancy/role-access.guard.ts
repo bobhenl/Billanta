@@ -28,6 +28,7 @@ export const ADMIN_PREFIXES = [
   // Connecting a platform app hands it the company like an API key does.
   "v1/oauth/authorize",
   "v1/platform-connections",
+  "v1/marketplaces",
 ];
 
 export const under = (path: string, prefix: string) => path === prefix || path.startsWith(`${prefix}/`);

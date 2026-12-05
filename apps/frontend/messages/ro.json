@@ -663,7 +663,8 @@
     "profileOrder": {
       "badge": "Comandă din profil",
       "banner": "Un client a creat această ciornă comandând din profilul dumneavoastră public. Verificați articolele și prețurile, apoi emiteți-o. Clientului nu i s-a trimis nimic."
-    }
+    },
+    "marketplaceBadge": "Marketplace"
   },
   "publicInvoice": {
     "title": "Factura {number}",
@@ -1901,6 +1902,10 @@
         "connectedApps": {
           "title": "Aplicații conectate",
           "description": "Magazine și platforme conectate la firma ta"
+        },
+        "marketplaces": {
+          "title": "Marketplace-uri",
+          "description": "Comenzi Allegro, Kaufland și eMAG ca facturi"
         }
       },
       "managedByAdmins": "Datele firmei, echipa, abonamentul și celelalte setări ale firmei sunt administrate de proprietar sau de un administrator."
@@ -4037,6 +4042,136 @@
           "owner_or_admin_required": "Doar proprietarul sau un administrator poate schimba asta."
         }
       }
+    },
+    "marketplaces": {
+      "title": "Marketplace-uri",
+      "description": "Comenzile plătite de pe Allegro, Kaufland și eMAG devin singure facturi, iar factura emisă este încărcată înapoi la comandă.",
+      "loadError": "Setările pentru marketplace nu au putut fi încărcate.",
+      "connectedBanner": "{marketplace} este conectat. Comenzile noi plătite sunt preluate la fiecare 30 de minute.",
+      "draftsNote": "Din comenzi se creează ciorne pe care le verificați. Emiterea automată se poate activa separat pentru fiecare conexiune; comenzile cu TVA sau sumă nesigure rămân mereu ciorne.",
+      "connectionsTitle": "Conturi conectate",
+      "noConnections": "Niciun marketplace conectat încă.",
+      "connectTitle": "Conectați un marketplace",
+      "noneOffered": "Pe acest server nu este încă disponibil niciun marketplace.",
+      "managersOnly": "Un marketplace poate fi conectat de proprietarul sau un administrator al firmei.",
+      "saved": "Salvat",
+      "syncDone": "Gata. Ciorne: {drafted}, emise: {issued}, erori: {failed}, încărcate: {uploaded}.",
+      "confirmDisconnect": "Deconectați acest cont? Ștergem datele de acces și păstrăm evidența comenzilor, astfel încât nicio comandă să nu fie facturată de două ori.",
+      "disconnected": "Deconectat",
+      "sandbox": "mediu de test",
+      "capInvalid": "Limita zilnică trebuie să fie între 1 și 500.",
+      "status": {
+        "active": "Activ",
+        "pending": "Așteaptă conectarea",
+        "error": "Eroare"
+      },
+      "paused": "Întrerupt",
+      "lastSync": "Ultima preluare {date}",
+      "neverSynced": "Nepreluat încă",
+      "syncNow": "Preluați acum",
+      "disconnect": "Deconectați",
+      "reconnectHint": "Deconectați contul și conectați-l din nou.",
+      "enabled": "Preluați comenzile",
+      "enabledHint": "Dezactivarea întrerupe preluarea; conexiunea rămâne.",
+      "oss": "Sunt înregistrat în OSS",
+      "ossHint": "Vânzările către consumatori din alte țări UE primesc cota TVA a țării clientului. Aceste facturi le verificați mereu personal.",
+      "autoIssue": "Emiteți facturile automat",
+      "autoIssueHint": "Doar pentru comenzile fără nelămuriri și doar până la limita zilnică. Facturile sunt emise în numele dumneavoastră.",
+      "autoIssueConfirm": "Activați emiterea automată? Facturile primesc un număr din seria dumneavoastră și sunt încărcate la comandă fără verificarea dumneavoastră.",
+      "dailyCap": "Limită zilnică",
+      "dailyCapHint": "Peste limită se creează ciorne.",
+      "showOrders": "Afișați comenzile recente",
+      "hideOrders": "Ascundeți comenzile",
+      "noOrders": "Nicio comandă încă.",
+      "orders": {
+        "order": "Comandă",
+        "outcome": "Rezultat",
+        "invoice": "Factură",
+        "upload": "Încărcare",
+        "draft": "Ciornă"
+      },
+      "outcome": {
+        "drafted": "Ciornă",
+        "issued": "Emisă",
+        "skipped": "Omisă",
+        "failed": "Eroare"
+      },
+      "notes": {
+        "review_needed": "Necesită verificare, deci ciornă.",
+        "daily_cap": "Limita zilnică a fost atinsă, deci ciornă.",
+        "no_issuer": "Cine a activat emiterea automată nu mai este proprietar sau administrator.",
+        "issue_failed": "Emiterea a eșuat; ciorna rămâne.",
+        "cancelled": "Comandă anulată.",
+        "marketplace_invoices": "Factura este emisă chiar de marketplace.",
+        "not_billable": "Comanda nu este plătită și nici pregătită de expediere.",
+        "draft_failed": "Ciorna nu a putut fi creată."
+      },
+      "reasons": {
+        "not_paid": "Comanda nu este încă plătită (ramburs sau plată necunoscută).",
+        "buyer_country_missing": "Marketplace-ul nu a trimis țara clientului.",
+        "buyer_name_missing": "Lipsește numele clientului.",
+        "company_without_vat_id": "Clientul a indicat o firmă fără număr de înregistrare sau cod TVA.",
+        "eu_b2b_cross_border": "Firmă din alt stat UE: verificați codul TVA în VIES și aplicați taxarea inversă.",
+        "eu_b2c_cross_border": "Vânzare către un consumator din alt stat UE: verificați pragul vânzărilor la distanță și OSS.",
+        "oss_rate": "Am folosit cota standard de TVA a țării clientului (OSS); verificați-o pentru aceste bunuri.",
+        "oss_rate_unknown": "Nu cunoaștem cotele de TVA ale țării clientului; completați cota OSS.",
+        "export_outside_eu": "Export în afara UE: scutire de TVA doar cu dovada exportului.",
+        "vat_rate_missing": "Marketplace-ul nu a indicat cota TVA; am folosit cota standard.",
+        "vat_rate_unexpected": "Marketplace-ul a indicat o cotă TVA care nu se aplică la dumneavoastră; am folosit cota standard.",
+        "shipping_mixed_rates": "Bunurile au cote TVA diferite; împărțiți transportul între ele.",
+        "total_mismatch": "Totalul facturii nu corespunde cu suma plătită de client.",
+        "rounding_difference": "Prețurile fără TVA nu pot fi rotunjite exact la suma plătită.",
+        "no_lines": "Comanda nu are produse.",
+        "discount_applied": "Comanda are o reducere sau un voucher; verificați prețurile."
+      },
+      "upload": {
+        "pending": "În așteptare",
+        "uploaded": "Încărcată",
+        "failed": "Eșuată",
+        "unsupported": "Neacceptată"
+      },
+      "intro": {
+        "allegro": "Conectați-vă la Allegro și permiteți Billanta să citească comenzile și să încarce facturi la ele. Funcționează pentru allegro.pl, .cz, .sk și .hu.",
+        "kaufland": "Cheia de client și cheia secretă se găsesc în Kaufland Seller Portal, la Setări cont → Acces API.",
+        "emag": "Folosiți un utilizator API din eMAG Marketplace și adăugați adresa de mai jos în lista albă de IP-uri din eMAG."
+      },
+      "emagIp": "Adresa IP pentru lista albă eMAG: {ip}",
+      "label": "Nume (opțional)",
+      "labelPlaceholder": "De ex. magazinul principal",
+      "storefront": "Magazin",
+      "allStorefronts": "Toate",
+      "emagRegion": "Țară",
+      "clientKey": "Cheie de client",
+      "secretKey": "Cheie secretă",
+      "username": "Utilizator API",
+      "password": "Parolă",
+      "useSandbox": "Sandbox Allegro (mediu de test)",
+      "connectAllegro": "Conectați cu Allegro",
+      "connect": "Conectați",
+      "invoiceSource": "Comanda {marketplace} nr. {order}",
+      "invoiceBanner": "Această ciornă provine dintr-o comandă de pe marketplace. Verificați-o, apoi emiteți-o.",
+      "uploadFailedBanner": "Factura nu a putut fi încărcată la comanda de pe {marketplace}. Încărcați-o acolo manual.",
+      "errors": {
+        "generic": "Ceva nu a mers. Încercați din nou.",
+        "marketplace_not_configured": "Acest marketplace nu este configurat pe server.",
+        "marketplace_not_connected": "Contul nu este conectat.",
+        "marketplace_state_invalid": "Conectarea a expirat sau aparține altei firme. Începeți din nou.",
+        "marketplace_access_denied": "Nu ați permis accesul pe marketplace.",
+        "marketplace_auth_failed": "Marketplace-ul a refuzat autentificarea. Verificați datele.",
+        "marketplace_unreachable": "Marketplace-ul nu răspunde. Încercați mai târziu.",
+        "marketplace_region_invalid": "Țară sau magazin necunoscut.",
+        "marketplace_credentials_missing": "Completați ambele chei.",
+        "marketplace_auto_issue_forbidden": "Doar proprietarul sau un administrator poate activa emiterea automată.",
+        "marketplace_encryption_not_configured": "Serverul nu are o cheie de criptare pentru datele de acces.",
+        "two_factor_required": "Activați mai întâi autentificarea în doi pași.",
+        "plan_required": "Marketplace-urile fac parte din planurile plătite.",
+        "auth_expired": "Accesul a expirat.",
+        "auth_failed": "Marketplace-ul a refuzat datele de acces.",
+        "forbidden": "Marketplace-ul a refuzat accesul.",
+        "rate_limited": "Marketplace-ul ne limitează temporar; vom încerca din nou data viitoare.",
+        "sync_failed": "Preluarea a eșuat.",
+        "api_error": "Marketplace-ul a returnat o eroare."
+      }
     }
   },
   "billing": {
@@ -5604,7 +5739,8 @@
         "api": "API",
         "recurring": "Factură recurentă",
         "import": "Import",
-        "profile_order": "Comandă din profil"
+        "profile_order": "Comandă din profil",
+        "marketplace": "Marketplace"
       },
       "bankAccount": "Cont bancar",
       "attachments": "Are atașamente",

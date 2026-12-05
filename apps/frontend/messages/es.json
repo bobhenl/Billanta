@@ -663,7 +663,8 @@
     "profileOrder": {
       "badge": "Pedido desde el perfil",
       "banner": "Un cliente ha creado este borrador al hacer un pedido desde su perfil público. Revise los conceptos y los precios y luego emítala. No se ha enviado nada al cliente."
-    }
+    },
+    "marketplaceBadge": "Marketplace"
   },
   "publicInvoice": {
     "title": "Factura {number}",
@@ -1901,6 +1902,10 @@
         "connectedApps": {
           "title": "Aplicaciones conectadas",
           "description": "Tiendas y plataformas conectadas a tu empresa"
+        },
+        "marketplaces": {
+          "title": "Marketplaces",
+          "description": "Pedidos de Allegro, Kaufland y eMAG como facturas"
         }
       },
       "managedByAdmins": "Los datos de la empresa, el equipo, la suscripción y otros ajustes de la empresa los gestiona el propietario o un administrador."
@@ -4037,6 +4042,136 @@
           "owner_or_admin_required": "Solo un propietario o administrador puede cambiar esto."
         }
       }
+    },
+    "marketplaces": {
+      "title": "Marketplaces",
+      "description": "Los pedidos pagados en Allegro, Kaufland y eMAG se convierten en facturas, y la factura emitida se sube de vuelta al pedido.",
+      "loadError": "No se pudieron cargar los ajustes de marketplaces.",
+      "connectedBanner": "{marketplace} está conectado. Los nuevos pedidos pagados se descargan cada 30 minutos.",
+      "draftsNote": "Los pedidos se convierten en borradores que usted revisa. Puede activar la emisión automática en cada conexión; los pedidos con IVA o importe dudoso siempre quedan como borradores.",
+      "connectionsTitle": "Cuentas conectadas",
+      "noConnections": "Todavía no hay ningún marketplace conectado.",
+      "connectTitle": "Conectar un marketplace",
+      "noneOffered": "En este servidor todavía no hay marketplaces disponibles.",
+      "managersOnly": "Solo el propietario o un administrador de la empresa puede conectar un marketplace.",
+      "saved": "Guardado",
+      "syncDone": "Listo. Borradores: {drafted}, emitidas: {issued}, fallidas: {failed}, subidas: {uploaded}.",
+      "confirmDisconnect": "¿Desconectar esta cuenta? Se borran las credenciales y se conserva el registro de pedidos para que ningún pedido se facture dos veces.",
+      "disconnected": "Desconectado",
+      "sandbox": "entorno de pruebas",
+      "capInvalid": "El límite diario debe estar entre 1 y 500.",
+      "status": {
+        "active": "Activa",
+        "pending": "Esperando conexión",
+        "error": "Error"
+      },
+      "paused": "En pausa",
+      "lastSync": "Última descarga {date}",
+      "neverSynced": "Aún sin descargar",
+      "syncNow": "Descargar ahora",
+      "disconnect": "Desconectar",
+      "reconnectHint": "Desconecte la cuenta y vuelva a conectarla.",
+      "enabled": "Descargar pedidos",
+      "enabledHint": "Al desactivarlo se pausa la descarga; la conexión se mantiene.",
+      "oss": "Estoy registrado en la ventanilla única (OSS)",
+      "ossHint": "Las ventas a consumidores de otros países de la UE llevan el tipo de IVA del país del cliente. Esas facturas siempre las revisa usted.",
+      "autoIssue": "Emitir facturas automáticamente",
+      "autoIssueHint": "Solo para pedidos sin dudas y hasta el límite diario. Las facturas se emiten en su nombre.",
+      "autoIssueConfirm": "¿Activar la emisión automática? Las facturas reciben un número de su serie y se suben al pedido sin su revisión.",
+      "dailyCap": "Límite diario",
+      "dailyCapHint": "Por encima del límite se crean borradores.",
+      "showOrders": "Mostrar pedidos recientes",
+      "hideOrders": "Ocultar pedidos",
+      "noOrders": "Todavía no hay pedidos.",
+      "orders": {
+        "order": "Pedido",
+        "outcome": "Resultado",
+        "invoice": "Factura",
+        "upload": "Subida",
+        "draft": "Borrador"
+      },
+      "outcome": {
+        "drafted": "Borrador",
+        "issued": "Emitida",
+        "skipped": "Omitido",
+        "failed": "Error"
+      },
+      "notes": {
+        "review_needed": "Requiere revisión, por eso es borrador.",
+        "daily_cap": "Se alcanzó el límite diario, por eso es borrador.",
+        "no_issuer": "Quien activó la emisión automática ya no es propietario ni administrador.",
+        "issue_failed": "La emisión falló; el borrador se mantiene.",
+        "cancelled": "Pedido cancelado.",
+        "marketplace_invoices": "La factura la emite el propio marketplace.",
+        "not_billable": "El pedido no está pagado ni listo para envío.",
+        "draft_failed": "No se pudo crear el borrador."
+      },
+      "reasons": {
+        "not_paid": "El pedido aún no está pagado (contra reembolso o pago desconocido).",
+        "buyer_country_missing": "El marketplace no envió el país del cliente.",
+        "buyer_name_missing": "Falta el nombre del cliente.",
+        "company_without_vat_id": "El cliente indicó una empresa sin número de registro ni NIF-IVA.",
+        "eu_b2b_cross_border": "Empresa de otro país de la UE: compruebe el NIF-IVA en VIES y aplique la inversión del sujeto pasivo.",
+        "eu_b2c_cross_border": "Venta a un consumidor de otro país de la UE: compruebe el umbral de ventas a distancia y la OSS.",
+        "oss_rate": "Se aplicó el tipo general del país del cliente (OSS); compruébelo para estos productos.",
+        "oss_rate_unknown": "No conocemos los tipos de IVA del país del cliente; indique el tipo OSS.",
+        "export_outside_eu": "Exportación fuera de la UE: exenta solo con prueba de exportación.",
+        "vat_rate_missing": "El marketplace no indicó el tipo de IVA; se aplicó el general.",
+        "vat_rate_unexpected": "El marketplace indicó un tipo de IVA que no le corresponde; se aplicó el general.",
+        "shipping_mixed_rates": "Los productos tienen distintos tipos de IVA; reparta el envío entre ellos.",
+        "total_mismatch": "El total de la factura no coincide con lo que pagó el cliente.",
+        "rounding_difference": "Los precios sin IVA no se pueden redondear exactamente al importe pagado.",
+        "no_lines": "El pedido no tiene líneas.",
+        "discount_applied": "El pedido tiene un descuento o cupón; revise los precios."
+      },
+      "upload": {
+        "pending": "Pendiente",
+        "uploaded": "Subida",
+        "failed": "Fallida",
+        "unsupported": "No compatible"
+      },
+      "intro": {
+        "allegro": "Inicie sesión en Allegro y permita que Billanta lea los pedidos y les adjunte facturas. Funciona para allegro.pl, .cz, .sk y .hu.",
+        "kaufland": "La clave de cliente y la clave secreta están en Kaufland Seller Portal, en Ajustes de la cuenta → Acceso a la API.",
+        "emag": "Use un usuario de API de eMAG Marketplace y añada la dirección de abajo a la lista blanca de IP en eMAG."
+      },
+      "emagIp": "Dirección IP para la lista blanca de eMAG: {ip}",
+      "label": "Nombre (opcional)",
+      "labelPlaceholder": "P. ej. tienda principal",
+      "storefront": "Tienda",
+      "allStorefronts": "Todas",
+      "emagRegion": "País",
+      "clientKey": "Clave de cliente",
+      "secretKey": "Clave secreta",
+      "username": "Usuario de API",
+      "password": "Contraseña",
+      "useSandbox": "Sandbox de Allegro (entorno de pruebas)",
+      "connectAllegro": "Conectar con Allegro",
+      "connect": "Conectar",
+      "invoiceSource": "Pedido de {marketplace} n.º {order}",
+      "invoiceBanner": "Este borrador procede de un pedido de marketplace. Revíselo y emítalo.",
+      "uploadFailedBanner": "No se pudo subir la factura al pedido en {marketplace}. Súbala allí manualmente.",
+      "errors": {
+        "generic": "Algo ha fallado. Inténtelo de nuevo.",
+        "marketplace_not_configured": "Este marketplace no está configurado en el servidor.",
+        "marketplace_not_connected": "La cuenta no está conectada.",
+        "marketplace_state_invalid": "La conexión caducó o pertenece a otra empresa. Empiece de nuevo.",
+        "marketplace_access_denied": "No permitió el acceso en el marketplace.",
+        "marketplace_auth_failed": "El marketplace rechazó el inicio de sesión. Revise los datos.",
+        "marketplace_unreachable": "El marketplace no responde. Inténtelo más tarde.",
+        "marketplace_region_invalid": "País o tienda desconocidos.",
+        "marketplace_credentials_missing": "Rellene ambas claves.",
+        "marketplace_auto_issue_forbidden": "Solo el propietario o un administrador puede activar la emisión automática.",
+        "marketplace_encryption_not_configured": "El servidor no tiene una clave para cifrar las credenciales.",
+        "two_factor_required": "Active primero la verificación en dos pasos.",
+        "plan_required": "Los marketplaces forman parte de los planes de pago.",
+        "auth_expired": "El acceso ha caducado.",
+        "auth_failed": "El marketplace rechazó las credenciales.",
+        "forbidden": "El marketplace denegó el acceso.",
+        "rate_limited": "El marketplace nos está limitando; lo intentaremos la próxima vez.",
+        "sync_failed": "La descarga falló.",
+        "api_error": "El marketplace devolvió un error."
+      }
     }
   },
   "billing": {
@@ -5604,7 +5739,8 @@
         "api": "API",
         "recurring": "Factura recurrente",
         "import": "Importación",
-        "profile_order": "Pedido desde el perfil"
+        "profile_order": "Pedido desde el perfil",
+        "marketplace": "Marketplace"
       },
       "bankAccount": "Cuenta bancaria",
       "attachments": "Tiene adjuntos",
