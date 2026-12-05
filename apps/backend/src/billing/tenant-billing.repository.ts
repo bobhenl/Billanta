@@ -4,6 +4,8 @@ import * as schema from "../../drizzle/schema";
 import { DbService } from "../db/db.service";
 import { drizzleTx } from "../db/drizzle-tx";
 import { referralPaymentArgs, type ReferralPayment } from "../referrals/rewards";
+import { creditPack, syncCardAddons } from "./addons.repository";
+import type { PackKey } from "./plans";
 
 export type SubscriptionStatus = (typeof schema.subscriptionStatusEnum.enumValues)[number];
 
@@ -106,6 +108,24 @@ export class TenantBillingRepository {
         .where(eq(schema.tenants.id, tenantId));
     });
     this.logger.log(`tenant ${tenantId} subscription_status -> ${status}`);
+  }
+
+  /** A pack paid by card (`checkout.session.completed`); the session id makes a repeat a no-op. */
+  async creditPack(tenantId: string, pack: PackKey, quantity: number, sessionId: string): Promise<boolean> {
+    const credited = await this.dbService.sql.begin(async (tx) => {
+      await tx`SELECT set_config('app.current_tenant_id', ${tenantId}, true)`;
+      return creditPack(drizzleTx(tx, schema), tenantId, pack, quantity, "card", sessionId);
+    });
+    if (credited) this.logger.log(`tenant ${tenantId}: ${quantity}x ${pack} pack credited (card)`);
+    return credited;
+  }
+
+  /** Card add-on rows follow the subscription's add-on items (`customer.subscription.*`). */
+  async syncCardAddons(tenantId: string, items: Parameters<typeof syncCardAddons>[2], today: string): Promise<void> {
+    await this.dbService.sql.begin(async (tx) => {
+      await tx`SELECT set_config('app.current_tenant_id', ${tenantId}, true)`;
+      await syncCardAddons(drizzleTx(tx, schema), tenantId, items, today);
+    });
   }
 
   /**

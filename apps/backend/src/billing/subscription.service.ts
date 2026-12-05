@@ -7,11 +7,12 @@ import {
   ServiceUnavailableException,
 } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
-import { and, count, desc, eq, sql } from "drizzle-orm";
+import { and, count, desc, eq, ne, sql } from "drizzle-orm";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import QRCode from "qrcode";
 import type Stripe from "stripe";
 import * as schema from "../../drizzle/schema";
+import { assertBusinessBuyer, businessBuyerStatus } from "./business-buyer";
 import { platformBillingEntity, proformaAmounts, proformaIdentifiers, proformaSpayd, type ProformaMonths } from "./bank-transfer";
 import { planSummary } from "./plan-access";
 import {
@@ -110,6 +111,8 @@ export class SubscriptionService {
       transferPrices: transferPricesMinor(),
       transferSurchargePercent: BANK_TRANSFER_SURCHARGE_PERCENT,
       card: { enabled: this.stripeConfigured },
+      // "ok", "needs_vies" (checked at purchase) or what to fill in before buying.
+      buyer: businessBuyerStatus(t),
       trialOffer: this.trialOffer(t, plan.source),
       bankTransfer: payee
         ? {
@@ -149,6 +152,7 @@ export class SubscriptionService {
     const current = planSummary(t, new Date());
     // A second subscription would bill twice; changes go through the portal.
     if (current.source === "subscription") throw new ConflictException("already_subscribed");
+    await assertBusinessBuyer(t);
 
     const pmc = this.config.get<string>("STRIPE_PAYMENT_METHOD_CONFIGURATION");
     const metadata = { tenantId, plan: input.plan, interval: input.interval };
@@ -379,37 +383,68 @@ export class SubscriptionService {
     userId: string | undefined,
     plan: PaidPlan,
     months: ProformaMonths,
-    opts: { dueDate?: string } = {},
+    opts: { dueDate?: string; renewal?: boolean } = {},
   ) {
+    const payee = platformBillingEntity();
+    if (!payee) throw new ServiceUnavailableException("bank_transfer_not_configured");
+    if (!opts.renewal) await assertBusinessBuyer(await this.tenant(db, tenantId));
+    const amounts = proformaAmounts(plan, payee.vatRate, months);
+    const number = await this.issueProforma(db, tenantId, userId, { kind: "plan", plan, months, ...amounts }, opts.dueDate);
+    this.logger.log(`tenant ${tenantId} requested proforma ${number} (${plan}, ${months} months)`);
+    const list = await this.proformas(db, tenantId);
+    return list.find((p) => p.number === number) ?? null;
+  }
+
+  /**
+   * Writes a pending proforma and returns its number. Plan proformas and
+   * pack or add-on ones are capped separately, so buying a pack never
+   * blocks the plan's renewal proforma, or the other way round.
+   */
+  async issueProforma(
+    db: TenantDb,
+    tenantId: string,
+    userId: string | undefined,
+    item:
+      | { kind: "plan"; plan: PaidPlan; months: ProformaMonths; amountMinor: number; totalMinor: number }
+      | { kind: "pack" | "addon"; item: string; months: 0 | ProformaMonths; quantity: number; units: number | null; amountMinor: number; totalMinor: number },
+    dueDate?: string,
+  ): Promise<string> {
     const payee = platformBillingEntity();
     if (!payee) throw new ServiceUnavailableException("bank_transfer_not_configured");
     const [{ pending }] = await db
       .select({ pending: count() })
       .from(schema.platformProformas)
-      .where(and(eq(schema.platformProformas.tenantId, tenantId), eq(schema.platformProformas.status, "pending")));
+      .where(
+        and(
+          eq(schema.platformProformas.tenantId, tenantId),
+          eq(schema.platformProformas.status, "pending"),
+          item.kind === "plan" ? eq(schema.platformProformas.kind, "plan") : ne(schema.platformProformas.kind, "plan"),
+        ),
+      );
     if (pending >= MAX_PENDING_PROFORMAS) throw new ConflictException("too_many_pending_proformas");
 
     const [{ seq }] = await db.execute<{ seq: string }>(sql`SELECT nextval('platform_proforma_seq')::text AS seq`);
     const now = new Date();
     const ids = proformaIdentifiers(now.getUTCFullYear(), Number(seq));
-    const amounts = proformaAmounts(plan, payee.vatRate, months);
     const due = new Date(now.getTime() + payee.dueDays * 86_400_000);
     await db.insert(schema.platformProformas).values({
       tenantId,
       number: ids.number,
       variableSymbol: ids.variableSymbol,
-      plan,
-      months,
+      kind: item.kind,
+      plan: item.kind === "plan" ? item.plan : null,
+      item: item.kind === "plan" ? null : item.item,
+      quantity: item.kind === "plan" ? 1 : item.quantity,
+      units: item.kind === "plan" ? null : item.units,
+      months: item.months,
       currency: "CZK",
-      amountMinor: amounts.amountMinor,
+      amountMinor: item.amountMinor,
       vatRate: payee.vatRate,
-      totalMinor: amounts.totalMinor,
-      dueDate: opts.dueDate ?? isoDate(due),
+      totalMinor: item.totalMinor,
+      dueDate: dueDate ?? isoDate(due),
       createdByUserId: userId ?? null,
     });
-    this.logger.log(`tenant ${tenantId} requested proforma ${ids.number} (${plan}, ${months} months)`);
-    const list = await this.proformas(db, tenantId);
-    return list.find((p) => p.number === ids.number) ?? null;
+    return ids.number;
   }
 
   /** Newest first; pending ones carry the payee's account and a QR Platba image. */
@@ -427,7 +462,10 @@ export class SubscriptionService {
           id: p.id,
           number: p.number,
           variableSymbol: p.variableSymbol,
+          kind: p.kind,
           plan: p.plan,
+          item: p.item,
+          quantity: p.quantity,
           months: p.months,
           currency: p.currency,
           amountMinor: p.amountMinor,

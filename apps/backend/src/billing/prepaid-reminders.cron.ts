@@ -128,6 +128,8 @@ export class PrepaidRemindersCron {
           and(
             eq(schema.platformProformas.tenantId, tenantId),
             eq(schema.platformProformas.status, "pending"),
+            // A pending pack or add-on proforma is no renewal of the plan.
+            eq(schema.platformProformas.kind, "plan"),
             ...(forPlan ? [eq(schema.platformProformas.plan, plan)] : []),
           ),
         )
@@ -154,7 +156,8 @@ export class PrepaidRemindersCron {
     const soonest = addDays(today, 3);
     const dueDate = until > soonest ? until : soonest;
     try {
-      await this.subscriptions.requestProforma(db, tenantId, undefined, plan, months, { dueDate });
+      // A renewal of a period already paid: the buyer was checked when it first bought.
+      await this.subscriptions.requestProforma(db, tenantId, undefined, plan, months, { dueDate, renewal: true });
     } catch (err) {
       // Three unpaid proformas already (other plans): point at the newest of them.
       if (err instanceof ConflictException) return pending(false);

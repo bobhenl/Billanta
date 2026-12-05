@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { platformBillingEntity, proformaAmounts, proformaIdentifiers, proformaSpayd } from "./bank-transfer";
+import { addonProformaAmounts, platformBillingEntity, proformaAmounts, proformaIdentifiers, proformaSpayd } from "./bank-transfer";
 
 const ENV = {
   PLATFORM_BILLING_NAME: "Billanta s.r.o.",
@@ -53,5 +53,15 @@ describe("proformaSpayd", () => {
     expect(s).toContain("AM:3470.28");
     expect(s).toContain("X-VS:2026000042");
     expect(s).toContain("DT:20261101");
+  });
+});
+
+describe("addonProformaAmounts", () => {
+  it("prices packs once and add-ons per period, with the transfer surcharge", () => {
+    // 49 Kč + 10 % = 53.90, rounded up to 54 Kč; three packs.
+    expect(addonProformaAmounts({ kind: "pack", key: "documents" }, 3, 0)).toEqual({ amountMinor: 16200, totalMinor: 16200 });
+    // 79 Kč + 10 % = 87 Kč a user and month; two users for a year, no yearly discount.
+    expect(addonProformaAmounts({ kind: "addon", key: "extra_user", months: 12 }, 2, 0)).toEqual({ amountMinor: 87 * 12 * 2 * 100, totalMinor: 87 * 12 * 2 * 100 });
+    expect(addonProformaAmounts({ kind: "addon", key: "extra_partner", months: 1 }, 1, 21)).toEqual({ amountMinor: 3200, totalMinor: 3872 });
   });
 });

@@ -1,5 +1,5 @@
 import { generateSpaydString } from "@faktur/cz-compliance";
-import { periodPriceMinor, type PaidPlan } from "./plans";
+import { addonPeriodPriceMinor, addonUnitPriceMinor, periodPriceMinor, type PackKey, type PaidPlan, type RecurringAddonKey } from "./plans";
 
 /**
  * Billanta's own billing entity, the payee on proformas for plans paid by
@@ -56,6 +56,23 @@ export type ProformaMonths = (typeof PROFORMA_MONTHS)[number];
 /** `months` of `plan` in haléře, plus VAT rounded to whole haléře. */
 export function proformaAmounts(plan: PaidPlan, vatRate: number, months: ProformaMonths): { amountMinor: number; totalMinor: number } {
   const amountMinor = periodPriceMinor(plan, "CZK", months === 12 ? "year" : "month", "transfer");
+  return { amountMinor, totalMinor: amountMinor + Math.round((amountMinor * vatRate) / 100) };
+}
+
+/**
+ * A pack (one-off, `months` 0) or a recurring add-on for a month or a year,
+ * `quantity` times, by transfer. Same surcharge and VAT rounding as a plan.
+ */
+export function addonProformaAmounts(
+  item: { kind: "pack"; key: PackKey } | { kind: "addon"; key: RecurringAddonKey; months: ProformaMonths },
+  quantity: number,
+  vatRate: number,
+): { amountMinor: number; totalMinor: number } {
+  const unit =
+    item.kind === "pack"
+      ? addonUnitPriceMinor(item, "CZK", "transfer")
+      : addonPeriodPriceMinor(item.key, "CZK", item.months === 12 ? "year" : "month", "transfer");
+  const amountMinor = unit * quantity;
   return { amountMinor, totalMinor: amountMinor + Math.round((amountMinor * vatRate) / 100) };
 }
 

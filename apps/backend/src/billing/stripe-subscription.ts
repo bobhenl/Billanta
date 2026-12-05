@@ -1,11 +1,44 @@
 import type Stripe from "stripe";
 import type { ReferralPayment } from "../referrals/rewards";
-import type { BillingInterval } from "./plans";
+import {
+  isPackKey,
+  isRecurringAddonKey,
+  MAX_ADDON_QUANTITY,
+  MAX_PACK_QUANTITY,
+  type BillingInterval,
+  type PackKey,
+  type RecurringAddonKey,
+} from "./plans";
 import type { SubscriptionDetails } from "./tenant-billing.repository";
 
-/** The one item our Checkout creates (`SubscriptionService.checkout`). */
+/**
+ * The plan's item, the one our Checkout creates (`SubscriptionService.checkout`).
+ * Recurring add-ons are further items marked with `metadata.addon`.
+ */
 export function subscriptionItem(sub: Stripe.Subscription): Stripe.SubscriptionItem | null {
-  return sub.items?.data?.[0] ?? null;
+  const items = sub.items?.data ?? [];
+  return items.find((i) => !isRecurringAddonKey(i.metadata?.addon)) ?? null;
+}
+
+/** The add-on items of a subscription, for `tenant_addons` (AddonsService.setCardAddon adds them). */
+export function cardAddonItems(sub: Stripe.Subscription): { stripeItemId: string; addon: RecurringAddonKey; quantity: number }[] {
+  return (sub.items?.data ?? []).flatMap((i) => {
+    const addon = i.metadata?.addon;
+    return isRecurringAddonKey(addon) ? [{ stripeItemId: i.id, addon, quantity: Math.min(i.quantity ?? 1, MAX_ADDON_QUANTITY) }] : [];
+  });
+}
+
+/**
+ * A paid pack Checkout (`AddonsService.packCheckout`), or null for any other
+ * session. Card payments are paid at `checkout.session.completed`; a delayed
+ * method (bank debit) only at `checkout.session.async_payment_succeeded`.
+ */
+export function paidPackSession(session: Stripe.Checkout.Session): { pack: PackKey; quantity: number } | null {
+  if (session.mode !== "payment" || session.metadata?.purpose !== "pack" || session.payment_status !== "paid") return null;
+  const pack = session.metadata?.pack;
+  const quantity = Number(session.metadata?.quantity);
+  if (!isPackKey(pack) || !Number.isInteger(quantity) || quantity < 1 || quantity > MAX_PACK_QUANTITY) return null;
+  return { pack, quantity };
 }
 
 /**
