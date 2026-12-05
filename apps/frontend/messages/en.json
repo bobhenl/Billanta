@@ -4823,7 +4823,8 @@
         "oneAccountant": "1 + accountant",
         "tenAccountant": "10 + accountant",
         "ownPlan": "Up to 10, each on its own plan"
-      }
+      },
+      "addonHint": "More with an add-on"
     },
     "compareCompetitors": "How Billanta compares with Fakturoid, iDoklad and others",
     "trialNote": "{days, plural, one {# day} other {# days}} of {plan} free, once per company ID (IČO). Then the company moves to Free by itself and the data stays.",
@@ -4871,8 +4872,67 @@
         {
           "q": "Why do invoices say “Made with Billanta”?",
           "a": "On the free plan every document carries a small link to Billanta in the footer of the PDF, the email and the online invoice. That is how the Free plan pays for itself. On a paid plan and during a trial you can turn it off in Settings under invoices."
+        },
+        {
+          "q": "What if I run out of documents or AI credits?",
+          "a": "Buy a one-off pack: 10 documents for {documentsPack} on the Free plan, or 50 AI credits for {aiCreditsPack} on any plan. A pack doesn't expire and is used only once the plan's monthly limit runs out."
+        },
+        {
+          "q": "Can I add users or companies without a bigger plan?",
+          "a": "Yes. On Plus and Business you can add a user for {extraUser} a month, on paid plans a partner in the net income split for {extraPartner}, and on any plan 10 more companies for {companySlots} a month. Cancel an add-on any time."
         }
       ]
+    },
+    "addons": {
+      "title": "Packs and add-ons",
+      "lead": "Short of just a little? You don't have to move up a plan. Buy a one-off pack or a monthly add-on in the app under Plan and billing.",
+      "packsTitle": "One-off packs",
+      "recurringTitle": "Monthly add-ons",
+      "transferPrice": "by transfer {price}",
+      "allPlans": "On every plan",
+      "forPlans": "On {plans}",
+      "notes": {
+        "packs": "Packs don't expire and are used only after the plan's monthly limit runs out.",
+        "recurring": "Monthly add-ons are paid while you use them, and you can cancel them any time.",
+        "payment": "By card you pay once or with your subscription. By bank transfer against a proforma in Czech koruna, {percent} % more.",
+        "business": "Paid plans and add-ons are sold to businesses with an IČO or an EU VAT ID. Prices exclude VAT."
+      },
+      "packs": {
+        "documents": {
+          "name": "10 documents",
+          "body": "Ten extra documents once the monthly limit is used up."
+        },
+        "ai_credits": {
+          "name": "50 AI credits",
+          "body": "For AI features once the monthly credits run out."
+        },
+        "api_requests": {
+          "name": "10,000 API requests",
+          "body": "For API integrations once the monthly limit runs out."
+        },
+        "vat_filings": {
+          "name": "One VAT filing download",
+          "body": "The VAT return, control statement and EC sales list for one period, without changing plans."
+        },
+        "accounting_export": {
+          "name": "One accountant export",
+          "body": "One export for your accountant on top of the monthly one."
+        }
+      },
+      "recurring": {
+        "extra_user": {
+          "name": "Extra user",
+          "body": "One more team member over the seats your plan includes."
+        },
+        "extra_partner": {
+          "name": "Extra partner",
+          "body": "One more partner in the net income split."
+        },
+        "company_slots": {
+          "name": "10 company slots",
+          "body": "Create 10 more companies as their owner."
+        }
+      }
     }
   },
   "cookies": {

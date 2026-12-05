@@ -6,6 +6,7 @@ import { Link } from '@/i18n/navigation';
 import { buttonClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
 import { transferPrice, type Plan, type PlanCurrency } from '@/lib/plans';
+import { PricingAddons, type AddonsCopy } from './pricing-addons';
 
 /** The card names the five things that decide a plan; the table below has the rest. */
 const CARD_FEATURES = 5;
@@ -18,7 +19,8 @@ export type CompareCopy = {
   feature: string;
   yes: string;
   no: string;
-  groups: { label: string; rows: { label: string; cells: (string | boolean)[] }[] }[];
+  /** `hint`: a pack or add-on raises this row's limit; links to the add-ons section. */
+  groups: { label: string; rows: { label: string; cells: (string | boolean)[]; hint?: string }[] }[];
 };
 
 type Labels = {
@@ -55,6 +57,7 @@ export function PricingPlans({
   locale,
   initialCurrency,
   comparison,
+  addons,
   trial
 }: {
   plans: Plan[];
@@ -63,6 +66,8 @@ export function PricingPlans({
   locale: string;
   initialCurrency: PlanCurrency;
   comparison: CompareCopy;
+  /** Packs and recurring add-ons, priced in the currency the switch shows. */
+  addons: AddonsCopy;
   /** The plan every new company tries for free, with its card line; null when the trial is off. */
   trial: { plan: string; label: string } | null;
 }) {
@@ -207,6 +212,11 @@ export function PricingPlans({
                   <tr key={row.label} className="border-t border-border/60">
                     <th scope="row" className="sticky left-0 bg-card px-4 py-2.5 text-left font-normal">
                       {row.label}
+                      {row.hint && (
+                        <a href="#addons" className="block text-xs text-primary hover:underline">
+                          {row.hint}
+                        </a>
+                      )}
                     </th>
                     {row.cells.map((cell, i) => (
                       <td key={i} className={cn('px-3 py-2.5 text-center', plans[i]?.popular && 'bg-primary/[0.04]')}>
@@ -226,6 +236,8 @@ export function PricingPlans({
           </table>
         </div>
       </details>
+
+      <PricingAddons copy={addons} currency={currency} money={money} />
     </>
   );
 }

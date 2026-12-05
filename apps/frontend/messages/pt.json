@@ -4823,7 +4823,8 @@
         "oneAccountant": "1 + contabilista",
         "tenAccountant": "10 + contabilista",
         "ownPlan": "Até 10, cada uma com o seu plano"
-      }
+      },
+      "addonHint": "Mais com um extra"
     },
     "compareCompetitors": "Como a Billanta se compara com o Fakturoid, o iDoklad e outros",
     "trialNote": "{days, plural, one {# dia} other {# dias}} de {plan} grátis, sem cartão, uma vez por número de empresa (IČO). O período experimental começa quando a empresa preenche o IČO e, no fim, passa automaticamente para o Free. Os dados mantêm-se.",
@@ -4871,8 +4872,67 @@
         {
           "q": "Porque é que as faturas dizem «Feito com Billanta»?",
           "a": "No plano gratuito, cada documento tem uma pequena ligação para a Billanta no rodapé do PDF, do e-mail e da fatura online. É assim que o plano Free se paga a si próprio. Num plano pago e durante o período experimental, pode desativá-la nas Definições, na secção de faturas."
+        },
+        {
+          "q": "E se ficar sem documentos ou créditos de IA?",
+          "a": "Compre um pacote avulso: 10 documentos por {documentsPack} no plano Free ou 50 créditos de IA por {aiCreditsPack} em qualquer plano. O pacote não expira e só é usado quando acaba o limite mensal do plano."
+        },
+        {
+          "q": "Posso adicionar utilizadores ou empresas sem um plano maior?",
+          "a": "Sim. No Plus e no Business um utilizador extra custa {extraUser} por mês, nos planos pagos um sócio na divisão do rendimento líquido {extraPartner}, e em qualquer plano 10 empresas extra {companySlots} por mês. Um extra cancela-se quando quiser."
         }
       ]
+    },
+    "addons": {
+      "title": "Pacotes e extras",
+      "lead": "Falta só um pouco? Não precisa de mudar já de plano. Compre um pacote avulso ou um extra mensal na app, em Plano e faturação.",
+      "packsTitle": "Pacotes avulsos",
+      "recurringTitle": "Extras mensais",
+      "transferPrice": "por transferência {price}",
+      "allPlans": "Em todos os planos",
+      "forPlans": "No plano {plans}",
+      "notes": {
+        "packs": "Os pacotes não expiram e só são usados depois do limite mensal do plano.",
+        "recurring": "Os extras mensais pagam-se enquanto os usa e cancelam-se quando quiser.",
+        "payment": "Com cartão paga uma vez ou com a subscrição. Por transferência contra fatura pró-forma em coroas, {percent} % mais caro.",
+        "business": "Os planos pagos e extras são vendidos a empresas com IČO ou NIF-IVA europeu. Preços sem IVA."
+      },
+      "packs": {
+        "documents": {
+          "name": "10 documentos",
+          "body": "Dez documentos extra quando o limite mensal acaba."
+        },
+        "ai_credits": {
+          "name": "50 créditos de IA",
+          "body": "Para as funções de IA quando os créditos mensais acabam."
+        },
+        "api_requests": {
+          "name": "10 000 pedidos API",
+          "body": "Para integrações API quando o limite mensal acaba."
+        },
+        "vat_filings": {
+          "name": "Um download das declarações de IVA",
+          "body": "As declarações de IVA de um período, sem mudar de plano."
+        },
+        "accounting_export": {
+          "name": "Uma exportação para o contabilista",
+          "body": "Uma exportação para o contabilista além da mensal."
+        }
+      },
+      "recurring": {
+        "extra_user": {
+          "name": "Utilizador extra",
+          "body": "Mais um membro da equipa além dos lugares do plano."
+        },
+        "extra_partner": {
+          "name": "Sócio extra",
+          "body": "Mais um sócio na divisão do rendimento líquido."
+        },
+        "company_slots": {
+          "name": "10 empresas extra",
+          "body": "Crie mais 10 empresas como proprietário."
+        }
+      }
     }
   },
   "cookies": {

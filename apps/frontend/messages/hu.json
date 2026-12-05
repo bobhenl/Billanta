@@ -4823,7 +4823,8 @@
         "oneAccountant": "1 + könyvelő",
         "tenAccountant": "10 + könyvelő",
         "ownPlan": "Legfeljebb 10, mindegyik saját csomaggal"
-      }
+      },
+      "addonHint": "Több kiegészítővel"
     },
     "compareCompetitors": "Így teljesít a Billanta a Fakturoiddal, az iDokladdal és a többiekkel szemben",
     "trialNote": "A {plan} csomag {days, plural, one {# napig} other {# napig}} ingyenes, bankkártya nélkül, cégazonosítónként (IČO) egyszer. A próbaidőszak akkor indul, amikor a cég megadja az IČO-ját, utána magától átvált a Free csomagra. Az adatai megmaradnak.",
@@ -4871,8 +4872,67 @@
         {
           "q": "Miért szerepel a számlákon, hogy „Made with Billanta”?",
           "a": "Az ingyenes csomagban minden bizonylaton egy apró Billanta-hivatkozás található a PDF láblécében, az e-mailben és az online számlán. Így tartja el magát a Free csomag. Fizetős csomagban és a próbaidőszak alatt a Beállításokban, a számlákra vonatkozó résznél kikapcsolhatja."
+        },
+        {
+          "q": "Mi van, ha elfogynak a bizonylatok vagy az AI kreditek?",
+          "a": "Vegyen egyszeri csomagot: 10 bizonylat {documentsPack} a Free csomagban, 50 AI kredit {aiCreditsPack} bármely csomagban. A csomag nem jár le, és csak a havi keret elfogyása után használjuk."
+        },
+        {
+          "q": "Adhatok hozzá felhasználókat vagy cégeket nagyobb csomag nélkül?",
+          "a": "Igen. A Plus és Business csomagban egy további felhasználó havi {extraUser}, a fizetős csomagokban egy társ a nettó jövedelem felosztásában {extraPartner}, és bármely csomagban 10 további cég havi {companySlots}. A kiegészítő bármikor lemondható."
         }
       ]
+    },
+    "addons": {
+      "title": "Csomagok és kiegészítők",
+      "lead": "Csak egy kicsi hiányzik? Nem kell rögtön nagyobb csomagra váltani. Egyszeri csomagot vagy havi kiegészítőt az alkalmazásban, a Csomag és számlázás oldalon vehet.",
+      "packsTitle": "Egyszeri csomagok",
+      "recurringTitle": "Havi kiegészítők",
+      "transferPrice": "átutalással {price}",
+      "allPlans": "Minden csomagban",
+      "forPlans": "Csomag: {plans}",
+      "notes": {
+        "packs": "A csomagok nem járnak le, és csak a havi keret elfogyása után használjuk őket.",
+        "recurring": "A havi kiegészítőket addig fizeti, amíg használja, és bármikor lemondhatja.",
+        "payment": "Kártyával egyszer vagy az előfizetéssel együtt fizet. Átutalással díjbekérő alapján, koronában, {percent} %-kal drágábban.",
+        "business": "Fizetős csomagokat és kiegészítőket IČO-val vagy közösségi adószámmal rendelkező cégeknek árusítunk. Az árak ÁFA nélkül értendők."
+      },
+      "packs": {
+        "documents": {
+          "name": "10 bizonylat",
+          "body": "Tíz további bizonylat, ha elfogyott a havi keret."
+        },
+        "ai_credits": {
+          "name": "50 AI kredit",
+          "body": "AI funkciókhoz, ha elfogytak a havi kreditek."
+        },
+        "api_requests": {
+          "name": "10 000 API kérés",
+          "body": "API integrációkhoz, ha elfogyott a havi keret."
+        },
+        "vat_filings": {
+          "name": "Egy ÁFA bevallás letöltése",
+          "body": "Egy időszak ÁFA bevallásai csomagváltás nélkül."
+        },
+        "accounting_export": {
+          "name": "Egy export a könyvelőnek",
+          "body": "Egy export a könyvelőnek a havin felül."
+        }
+      },
+      "recurring": {
+        "extra_user": {
+          "name": "Plusz felhasználó",
+          "body": "Még egy csapattag a csomag helyein felül."
+        },
+        "extra_partner": {
+          "name": "Plusz társ",
+          "body": "Még egy társ a nettó jövedelem felosztásában."
+        },
+        "company_slots": {
+          "name": "10 további cég",
+          "body": "Tulajdonosként 10-zel több céget hozhat létre."
+        }
+      }
     }
   },
   "cookies": {

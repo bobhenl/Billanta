@@ -6,8 +6,21 @@ import { ShareQr } from '@/components/share-qr';
 import { Link } from '@/i18n/navigation';
 import { breadcrumbLd, jsonLd, publicPageMetadata } from '@/lib/seo';
 import { TRIAL_PLAN, trialDays } from '@/lib/plan';
-import { BANK_TRANSFER_SURCHARGE_PERCENT, COMPARISON, defaultCurrency, PLANS } from '@/lib/plans';
+import {
+  BANK_TRANSFER_SURCHARGE_PERCENT,
+  COMPARISON,
+  COMPARISON_ADDONS,
+  addonFaqParams,
+  defaultCurrency,
+  PACK_KEYS,
+  PACKS,
+  PLANS,
+  RECURRING_ADDON_KEYS,
+  RECURRING_ADDONS,
+  type PlanKey
+} from '@/lib/plans';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
+import type { AddonItemCopy, AddonsCopy } from './pricing-addons';
 import { PricingPlans, type CompareCopy, type PlanCopy } from './pricing-plans';
 
 /**
@@ -51,19 +64,52 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
       label: t(`compare.groups.${group}`),
       rows: rows.map(([row, cells]) => ({
         label: t(`compare.rows.${row}`),
-        cells: cells.map((c) => (typeof c === 'number' ? number.format(c) : typeof c === 'string' ? t(`compare.cell.${c}`) : c))
+        cells: cells.map((c) => (typeof c === 'number' ? number.format(c) : typeof c === 'string' ? t(`compare.cell.${c}`) : c)),
+        hint: COMPARISON_ADDONS[row] ? t('compare.addonHint') : undefined
       }))
     }))
   };
 
+  // "Free", "Start, Plus and Business": who may buy a pack or add-on.
+  const planList = new Intl.ListFormat(locale, { type: 'conjunction' });
+  const forPlans = (plans: readonly PlanKey[]) =>
+    plans.length === PLANS.length ? t('addons.allPlans') : t('addons.forPlans', { plans: planList.format(plans.map((p) => t(`plans.${p}.name`))) });
+  const addonItem = (kind: 'packs' | 'recurring', key: AddonItemCopy['key'], plans: readonly PlanKey[]): AddonItemCopy => ({
+    key,
+    name: t(`addons.${kind}.${key}.name`),
+    body: t(`addons.${kind}.${key}.body`),
+    plans: forPlans(plans)
+  });
+  const addons: AddonsCopy = {
+    title: t('addons.title'),
+    lead: t('addons.lead'),
+    packsTitle: t('addons.packsTitle'),
+    recurringTitle: t('addons.recurringTitle'),
+    perMonth: t('perMonth'),
+    transferPrice: t.raw('addons.transferPrice') as string,
+    packs: PACK_KEYS.map((k) => addonItem('packs', k, PACKS[k].plans)),
+    recurring: RECURRING_ADDON_KEYS.map((k) => addonItem('recurring', k, RECURRING_ADDONS[k].plans)),
+    notes: [t('addons.notes.packs'), t('addons.notes.recurring'), t('addons.notes.payment', { percent: BANK_TRANSFER_SURCHARGE_PERCENT }), t('addons.notes.business')]
+  };
+
   // Questions people ask before paying, mirrored 1:1 in FAQPage data.
-  const faqParams = { percent: BANK_TRANSFER_SURCHARGE_PERCENT };
+  // Add-on prices in the answers come from the same catalogue as the cards.
+  const faqParams = { percent: BANK_TRANSFER_SURCHARGE_PERCENT, ...addonFaqParams(currency, locale) };
   const faq = (t.raw('faq.items') as { q: string }[]).map(({ q }, i) => ({ q, a: t(`faq.items.${i}.a`, faqParams) }));
 
   // One Offer per plan at its yearly-billed monthly price, in the currency
   // this locale shows first. That is the card-subscription price, the one the
   // cards show as the headline; the dearer bank-transfer price is a secondary
-  // line on the page and deliberately not a second Offer.
+  // line on the page and deliberately not a second Offer. Packs and add-ons
+  // are listed on the page in the same currency, so they get an Offer each
+  // too, at the card price shown; nothing the page does not show.
+  const addonOffer = (item: AddonItemCopy, price: number) => ({
+    '@type': 'Offer',
+    name: item.name,
+    price: String(price),
+    priceCurrency: currency,
+    url: `${SITE_URL}/${locale}/pricing#addons`
+  });
   const structuredData = [
     {
       '@context': 'https://schema.org',
@@ -72,13 +118,17 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
       url: `${SITE_URL}/${locale}`,
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Web',
-      offers: PLANS.map((plan) => ({
-        '@type': 'Offer',
-        name: copy[plan.key]?.name ?? plan.key,
-        price: String(plan.price[currency].yearly),
-        priceCurrency: currency,
-        url: `${SITE_URL}/${locale}/pricing`
-      }))
+      offers: [
+        ...PLANS.map((plan) => ({
+          '@type': 'Offer',
+          name: copy[plan.key]?.name ?? plan.key,
+          price: String(plan.price[currency].yearly),
+          priceCurrency: currency,
+          url: `${SITE_URL}/${locale}/pricing`
+        })),
+        ...addons.packs.map((item) => addonOffer(item, PACKS[item.key as keyof typeof PACKS].price[currency])),
+        ...addons.recurring.map((item) => addonOffer(item, RECURRING_ADDONS[item.key as keyof typeof RECURRING_ADDONS].price[currency]))
+      ]
     },
     breadcrumbLd(locale, [
       [SITE_NAME, '/'],
@@ -120,6 +170,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
           transferPrice: t.raw('transferPrice') as string
         }}
         comparison={comparison}
+        addons={addons}
         trial={trial > 0 ? { plan: TRIAL_PLAN, label: t('trialCard', { days: trial }) } : null}
       />
 

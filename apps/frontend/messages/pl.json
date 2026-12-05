@@ -4823,7 +4823,8 @@
         "oneAccountant": "1 + księgowa",
         "tenAccountant": "10 + księgowa",
         "ownPlan": "Do 10, każda z własnym planem"
-      }
+      },
+      "addonHint": "Więcej z dodatkiem"
     },
     "compareCompetitors": "Jak Billanta wypada na tle Fakturoid, iDoklad i innych",
     "trialNote": "{days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}} planu {plan} za darmo, bez karty, raz na numer firmy. Okres próbny zaczyna się, gdy firma uzupełni swój numer identyfikacyjny, a potem sam przechodzi na Free. Dane zostają.",
@@ -4871,8 +4872,67 @@
         {
           "q": "Dlaczego na fakturach jest napis „Stworzono w Billanta”?",
           "a": "W darmowym planie każdy dokument ma w stopce PDF, e-maila i faktury online mały link do Billanta. Dzięki temu plan Free się utrzymuje. W płatnym planie i w okresie próbnym możesz to wyłączyć w Ustawieniach w sekcji faktur."
+        },
+        {
+          "q": "Co, jeśli skończą mi się dokumenty lub kredyty AI?",
+          "a": "Kup jednorazowy pakiet: 10 dokumentów za {documentsPack} w planie Free albo 50 kredytów AI za {aiCreditsPack} w każdym planie. Pakiet nie wygasa i jest używany dopiero po wyczerpaniu limitu miesięcznego."
+        },
+        {
+          "q": "Czy mogę dodać użytkowników lub firmy bez wyższego planu?",
+          "a": "Tak. W planach Plus i Business dodatkowy użytkownik kosztuje {extraUser} miesięcznie, w płatnych planach wspólnik w podziale dochodu netto {extraPartner}, a w każdym planie 10 kolejnych firm {companySlots} miesięcznie. Dodatek anulujesz w każdej chwili."
         }
       ]
+    },
+    "addons": {
+      "title": "Pakiety i dodatki",
+      "lead": "Brakuje tylko trochę? Nie musisz od razu zmieniać planu. Jednorazowy pakiet lub miesięczny dodatek kupisz w aplikacji w sekcji Plan i płatności.",
+      "packsTitle": "Pakiety jednorazowe",
+      "recurringTitle": "Dodatki miesięczne",
+      "transferPrice": "przelewem {price}",
+      "allPlans": "W każdym planie",
+      "forPlans": "W planie {plans}",
+      "notes": {
+        "packs": "Pakiety nie wygasają i są używane dopiero po wyczerpaniu limitu miesięcznego planu.",
+        "recurring": "Za dodatki miesięczne płacisz, dopóki z nich korzystasz, i możesz je anulować w każdej chwili.",
+        "payment": "Kartą płacisz jednorazowo lub razem z subskrypcją. Przelewem na fakturę proforma w koronach, o {percent} % drożej.",
+        "business": "Płatne plany i dodatki sprzedajemy firmom z IČO lub numerem VAT UE. Ceny bez VAT."
+      },
+      "packs": {
+        "documents": {
+          "name": "10 dokumentów",
+          "body": "Dziesięć dodatkowych dokumentów po wyczerpaniu limitu miesięcznego."
+        },
+        "ai_credits": {
+          "name": "50 kredytów AI",
+          "body": "Do funkcji AI, gdy skończą się kredyty miesięczne."
+        },
+        "api_requests": {
+          "name": "10 000 zapytań API",
+          "body": "Do integracji przez API, gdy skończy się limit miesięczny."
+        },
+        "vat_filings": {
+          "name": "Jedno pobranie deklaracji VAT",
+          "body": "Deklaracje VAT za jeden okres bez zmiany planu."
+        },
+        "accounting_export": {
+          "name": "Jeden eksport dla księgowej",
+          "body": "Jeden eksport dla księgowej ponad miesięczny."
+        }
+      },
+      "recurring": {
+        "extra_user": {
+          "name": "Dodatkowy użytkownik",
+          "body": "Kolejny członek zespołu ponad miejsca w planie."
+        },
+        "extra_partner": {
+          "name": "Dodatkowy wspólnik",
+          "body": "Kolejny wspólnik w podziale dochodu netto."
+        },
+        "company_slots": {
+          "name": "10 dodatkowych firm",
+          "body": "Jako właściciel założysz 10 firm więcej."
+        }
+      }
     }
   },
   "cookies": {

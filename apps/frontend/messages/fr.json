@@ -4823,7 +4823,8 @@
         "oneAccountant": "1 + comptable",
         "tenAccountant": "10 + comptable",
         "ownPlan": "Jusqu’à 10, chacune avec sa formule"
-      }
+      },
+      "addonHint": "Plus avec une option"
     },
     "compareCompetitors": "Billanta face à Fakturoid, iDoklad et les autres",
     "trialNote": "{days, plural, one {# jour} other {# jours}} de {plan} offerts, sans carte bancaire, une seule fois par numéro d’entreprise (IČO). L’essai démarre lorsque l’entreprise renseigne son IČO, puis bascule automatiquement sur Free. Vos données sont conservées.",
@@ -4871,8 +4872,67 @@
         {
           "q": "Pourquoi les factures portent-elles la mention « Made with Billanta » ?",
           "a": "Avec la formule gratuite, chaque document comporte un petit lien vers Billanta en pied de page du PDF, de l’e-mail et de la facture en ligne. C’est ainsi que la formule Free se finance. Avec une formule payante et pendant l’essai, vous pouvez le désactiver dans Paramètres, rubrique factures."
+        },
+        {
+          "q": "Et si je n'ai plus de documents ou de crédits IA ?",
+          "a": "Achetez un pack ponctuel : 10 documents pour {documentsPack} avec la formule Free, ou 50 crédits IA pour {aiCreditsPack} avec n'importe quelle formule. Un pack n'expire pas et ne sert qu'une fois la limite mensuelle atteinte."
+        },
+        {
+          "q": "Puis-je ajouter des utilisateurs ou des entreprises sans changer de formule ?",
+          "a": "Oui. Avec Plus et Business, un utilisateur de plus coûte {extraUser} par mois ; avec une formule payante, un associé dans la répartition du revenu net coûte {extraPartner} ; et avec toute formule, 10 entreprises de plus coûtent {companySlots} par mois. Une option se résilie à tout moment."
         }
       ]
+    },
+    "addons": {
+      "title": "Packs et options",
+      "lead": "Il vous manque juste un peu ? Pas besoin de changer de formule tout de suite. Achetez un pack ponctuel ou une option mensuelle dans l'application, sous Formule et facturation.",
+      "packsTitle": "Packs ponctuels",
+      "recurringTitle": "Options mensuelles",
+      "transferPrice": "par virement {price}",
+      "allPlans": "Avec toutes les formules",
+      "forPlans": "Avec {plans}",
+      "notes": {
+        "packs": "Les packs n'expirent pas et ne servent qu'après la limite mensuelle de la formule.",
+        "recurring": "Les options mensuelles se paient tant que vous les utilisez et se résilient à tout moment.",
+        "payment": "Par carte, vous payez une fois ou avec l'abonnement. Par virement contre facture proforma en couronnes, {percent} % plus cher.",
+        "business": "Formules payantes et options sont vendues aux entreprises ayant un IČO ou un numéro de TVA intracommunautaire. Prix hors TVA."
+      },
+      "packs": {
+        "documents": {
+          "name": "10 documents",
+          "body": "Dix documents de plus une fois la limite mensuelle atteinte."
+        },
+        "ai_credits": {
+          "name": "50 crédits IA",
+          "body": "Pour les fonctions IA une fois les crédits mensuels épuisés."
+        },
+        "api_requests": {
+          "name": "10 000 requêtes API",
+          "body": "Pour les intégrations API une fois la limite mensuelle atteinte."
+        },
+        "vat_filings": {
+          "name": "Un téléchargement des déclarations de TVA",
+          "body": "Les déclarations de TVA d'une période, sans changer de formule."
+        },
+        "accounting_export": {
+          "name": "Un export pour le comptable",
+          "body": "Un export pour votre comptable en plus de celui du mois."
+        }
+      },
+      "recurring": {
+        "extra_user": {
+          "name": "Utilisateur supplémentaire",
+          "body": "Un membre d'équipe de plus au-delà des places de la formule."
+        },
+        "extra_partner": {
+          "name": "Associé supplémentaire",
+          "body": "Un associé de plus dans la répartition du revenu net."
+        },
+        "company_slots": {
+          "name": "10 entreprises de plus",
+          "body": "Créez 10 entreprises de plus en tant que propriétaire."
+        }
+      }
     }
   },
   "cookies": {

@@ -4823,7 +4823,8 @@
         "oneAccountant": "1 + contabil",
         "tenAccountant": "10 + contabil",
         "ownPlan": "Până la 10, fiecare cu planul ei"
-      }
+      },
+      "addonHint": "Mai mult cu un supliment"
     },
     "compareCompetitors": "Cum se compară Billanta cu Fakturoid, iDoklad și alții",
     "trialNote": "{days, plural, one {# zi} few {# zile} other {# de zile}} de {plan} gratuit, fără card, o singură dată per cod de identificare (IČO). Perioada de probă începe când firma își completează IČO, iar apoi trece singură la Free. Datele rămân.",
@@ -4871,8 +4872,67 @@
         {
           "q": "De ce apare pe facturi „Realizat cu Billanta”?",
           "a": "Pe planul gratuit, fiecare document conține un mic link către Billanta în subsolul PDF-ului, al e-mailului și al facturii online. Astfel se autofinanțează planul Free. Pe un plan plătit și în perioada de probă îl puteți dezactiva în Setări, la secțiunea facturi."
+        },
+        {
+          "q": "Ce fac dacă rămân fără documente sau credite AI?",
+          "a": "Cumpără un pachet unic: 10 documente cu {documentsPack} în planul Free sau 50 de credite AI cu {aiCreditsPack} în orice plan. Pachetul nu expiră și se folosește doar după ce se termină limita lunară a planului."
+        },
+        {
+          "q": "Pot adăuga utilizatori sau firme fără un plan mai mare?",
+          "a": "Da. În Plus și Business un utilizator în plus costă {extraUser} pe lună, în planurile plătite un asociat în împărțirea venitului net {extraPartner}, iar în orice plan 10 firme în plus {companySlots} pe lună. Suplimentul se anulează oricând."
         }
       ]
+    },
+    "addons": {
+      "title": "Pachete și suplimente",
+      "lead": "Îți lipsește doar puțin? Nu trebuie să treci imediat pe un plan mai mare. Un pachet unic sau un supliment lunar îl cumperi în aplicație, la Plan și facturare.",
+      "packsTitle": "Pachete unice",
+      "recurringTitle": "Suplimente lunare",
+      "transferPrice": "prin transfer {price}",
+      "allPlans": "În orice plan",
+      "forPlans": "În planul {plans}",
+      "notes": {
+        "packs": "Pachetele nu expiră și se folosesc doar după ce se termină limita lunară a planului.",
+        "recurring": "Suplimentele lunare le plătești cât le folosești și le poți anula oricând.",
+        "payment": "Cu cardul plătești o dată sau împreună cu abonamentul. Prin transfer pe factură proformă în coroane, cu {percent} % mai scump.",
+        "business": "Planurile plătite și suplimentele se vând firmelor cu IČO sau cod de TVA UE. Prețurile sunt fără TVA."
+      },
+      "packs": {
+        "documents": {
+          "name": "10 documente",
+          "body": "Zece documente în plus după ce limita lunară s-a epuizat."
+        },
+        "ai_credits": {
+          "name": "50 de credite AI",
+          "body": "Pentru funcțiile AI, după ce se termină creditele lunare."
+        },
+        "api_requests": {
+          "name": "10.000 de cereri API",
+          "body": "Pentru integrări API, după ce se termină limita lunară."
+        },
+        "vat_filings": {
+          "name": "O descărcare a declarațiilor TVA",
+          "body": "Declarațiile TVA pentru o perioadă, fără să schimbi planul."
+        },
+        "accounting_export": {
+          "name": "Un export pentru contabil",
+          "body": "Un export pentru contabil peste cel lunar."
+        }
+      },
+      "recurring": {
+        "extra_user": {
+          "name": "Utilizator în plus",
+          "body": "Încă un membru al echipei peste locurile din plan."
+        },
+        "extra_partner": {
+          "name": "Asociat în plus",
+          "body": "Încă un asociat în împărțirea venitului net."
+        },
+        "company_slots": {
+          "name": "10 firme în plus",
+          "body": "Ca proprietar, creezi cu 10 firme mai multe."
+        }
+      }
     }
   },
   "cookies": {

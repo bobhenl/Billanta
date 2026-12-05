@@ -4823,7 +4823,8 @@
         "oneAccountant": "1 + Buchhaltung",
         "tenAccountant": "10 + Buchhaltung",
         "ownPlan": "Bis zu 10, jedes mit eigenem Tarif"
-      }
+      },
+      "addonHint": "Mehr mit Zusatzoption"
     },
     "compareCompetitors": "Wie Billanta im Vergleich zu Fakturoid, iDoklad und anderen abschneidet",
     "trialNote": "{days, plural, one {# Tag} other {# Tage}} {plan} kostenlos, ohne Karte, einmal pro Firmennummer (IČO). Die Testphase beginnt, sobald das Unternehmen seine IČO einträgt, und wechselt danach automatisch zu Free. Die Daten bleiben erhalten.",
@@ -4871,8 +4872,67 @@
         {
           "q": "Warum steht auf Rechnungen „Erstellt mit Billanta“?",
           "a": "Im kostenlosen Tarif trägt jeder Beleg einen kleinen Link zu Billanta in der Fußzeile des PDFs, der E-Mail und der Online-Rechnung. So finanziert sich der Free-Tarif. In einem kostenpflichtigen Tarif und während der Testphase können Sie ihn in den Einstellungen unter Rechnungen ausschalten."
+        },
+        {
+          "q": "Was, wenn mir Belege oder KI-Credits ausgehen?",
+          "a": "Kaufen Sie ein einmaliges Paket: 10 Belege für {documentsPack} im Tarif Free oder 50 KI-Credits für {aiCreditsPack} in jedem Tarif. Ein Paket verfällt nicht und wird erst genutzt, wenn das Monatslimit des Tarifs aufgebraucht ist."
+        },
+        {
+          "q": "Kann ich Nutzer oder Firmen ohne größeren Tarif hinzufügen?",
+          "a": "Ja. In Plus und Business kostet ein weiterer Nutzer {extraUser} im Monat, in bezahlten Tarifen ein Partner bei der Aufteilung des Nettoeinkommens {extraPartner}, und in jedem Tarif 10 weitere Firmen {companySlots} im Monat. Zusatzoptionen sind jederzeit kündbar."
         }
       ]
+    },
+    "addons": {
+      "title": "Pakete und Zusatzoptionen",
+      "lead": "Fehlt nur ein wenig? Dann müssen Sie nicht gleich den Tarif wechseln. Ein einmaliges Paket oder eine monatliche Zusatzoption kaufen Sie in der App unter Tarif und Abrechnung.",
+      "packsTitle": "Einmalige Pakete",
+      "recurringTitle": "Monatliche Zusatzoptionen",
+      "transferPrice": "per Überweisung {price}",
+      "allPlans": "In jedem Tarif",
+      "forPlans": "Im Tarif {plans}",
+      "notes": {
+        "packs": "Pakete verfallen nicht und werden erst nach dem Monatslimit des Tarifs genutzt.",
+        "recurring": "Monatliche Zusatzoptionen zahlen Sie, solange Sie sie nutzen, und können sie jederzeit kündigen.",
+        "payment": "Mit Karte zahlen Sie einmalig oder mit dem Abo. Per Überweisung gegen Vorausrechnung in Kronen, {percent} % teurer.",
+        "business": "Bezahlte Tarife und Zusatzoptionen verkaufen wir an Unternehmen mit IČO oder EU-USt-IdNr. Preise ohne MwSt."
+      },
+      "packs": {
+        "documents": {
+          "name": "10 Belege",
+          "body": "Zehn Belege extra, wenn das Monatslimit aufgebraucht ist."
+        },
+        "ai_credits": {
+          "name": "50 KI-Credits",
+          "body": "Für KI-Funktionen, wenn die monatlichen Credits aufgebraucht sind."
+        },
+        "api_requests": {
+          "name": "10.000 API-Anfragen",
+          "body": "Für API-Anbindungen, wenn das Monatslimit aufgebraucht ist."
+        },
+        "vat_filings": {
+          "name": "Ein Download der USt-Meldungen",
+          "body": "Die USt-Meldungen für einen Zeitraum, ohne den Tarif zu wechseln."
+        },
+        "accounting_export": {
+          "name": "Ein Export für die Buchhaltung",
+          "body": "Ein Export für Ihre Buchhaltung zusätzlich zum monatlichen."
+        }
+      },
+      "recurring": {
+        "extra_user": {
+          "name": "Zusätzlicher Nutzer",
+          "body": "Ein weiteres Teammitglied über die Plätze Ihres Tarifs hinaus."
+        },
+        "extra_partner": {
+          "name": "Zusätzlicher Partner",
+          "body": "Ein weiterer Partner bei der Aufteilung des Nettoeinkommens."
+        },
+        "company_slots": {
+          "name": "10 weitere Firmen",
+          "body": "Legen Sie als Inhaber 10 Firmen mehr an."
+        }
+      }
     }
   },
   "cookies": {

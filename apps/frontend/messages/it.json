@@ -4823,7 +4823,8 @@
         "oneAccountant": "1 + commercialista",
         "tenAccountant": "10 + commercialista",
         "ownPlan": "Fino a 10, ognuna con il suo piano"
-      }
+      },
+      "addonHint": "Di più con un componente"
     },
     "compareCompetitors": "Billanta a confronto con Fakturoid, iDoklad e altri",
     "trialNote": "{days, plural, one {# giorno} many {# giorni} other {# giorni}} di {plan} gratis, senza carta, una volta per numero di identificazione (IČO). La prova inizia quando l'azienda inserisce il proprio IČO e al termine passa automaticamente al piano Free. I dati restano.",
@@ -4871,8 +4872,67 @@
         {
           "q": "Perché sulle fatture compare “Creato con Billanta”?",
           "a": "Con il piano gratuito ogni documento riporta un piccolo link a Billanta nel piè di pagina del PDF, dell'e-mail e della fattura online. È così che il piano Free si ripaga. Con un piano a pagamento e durante la prova può disattivarlo in Impostazioni, nella sezione fatture."
+        },
+        {
+          "q": "E se finisco i documenti o i crediti IA?",
+          "a": "Compra un pacchetto una tantum: 10 documenti a {documentsPack} nel piano Free o 50 crediti IA a {aiCreditsPack} in qualsiasi piano. Il pacchetto non scade e si usa solo quando finisce il limite mensile del piano."
+        },
+        {
+          "q": "Posso aggiungere utenti o aziende senza un piano più grande?",
+          "a": "Sì. In Plus e Business un utente in più costa {extraUser} al mese, nei piani a pagamento un socio nella ripartizione del reddito netto {extraPartner}, e in qualsiasi piano 10 aziende in più {companySlots} al mese. Un componente si disdice quando vuoi."
         }
       ]
+    },
+    "addons": {
+      "title": "Pacchetti e componenti aggiuntivi",
+      "lead": "Ti manca solo un po'? Non serve passare subito a un piano più grande. Compra un pacchetto una tantum o un componente mensile nell'app, in Piano e fatturazione.",
+      "packsTitle": "Pacchetti una tantum",
+      "recurringTitle": "Componenti aggiuntivi mensili",
+      "transferPrice": "con bonifico {price}",
+      "allPlans": "In tutti i piani",
+      "forPlans": "Nel piano {plans}",
+      "notes": {
+        "packs": "I pacchetti non scadono e si usano solo dopo il limite mensile del piano.",
+        "recurring": "I componenti mensili si pagano finché li usi e si disdicono quando vuoi.",
+        "payment": "Con carta paghi una volta o insieme all'abbonamento. Con bonifico su fattura proforma in corone, il {percent} % in più.",
+        "business": "Piani a pagamento e componenti aggiuntivi sono venduti ad aziende con IČO o partita IVA UE. Prezzi IVA esclusa."
+      },
+      "packs": {
+        "documents": {
+          "name": "10 documenti",
+          "body": "Dieci documenti in più quando il limite mensile è esaurito."
+        },
+        "ai_credits": {
+          "name": "50 crediti IA",
+          "body": "Per le funzioni IA quando finiscono i crediti mensili."
+        },
+        "api_requests": {
+          "name": "10.000 richieste API",
+          "body": "Per le integrazioni API quando finisce il limite mensile."
+        },
+        "vat_filings": {
+          "name": "Un download delle dichiarazioni IVA",
+          "body": "Le dichiarazioni IVA di un periodo senza cambiare piano."
+        },
+        "accounting_export": {
+          "name": "Un export per il commercialista",
+          "body": "Un export per il commercialista oltre a quello mensile."
+        }
+      },
+      "recurring": {
+        "extra_user": {
+          "name": "Utente extra",
+          "body": "Un membro del team in più oltre ai posti del piano."
+        },
+        "extra_partner": {
+          "name": "Socio extra",
+          "body": "Un socio in più nella ripartizione del reddito netto."
+        },
+        "company_slots": {
+          "name": "10 aziende in più",
+          "body": "Crea 10 aziende in più come titolare."
+        }
+      }
     }
   },
   "cookies": {

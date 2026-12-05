@@ -140,6 +140,18 @@ export function formatPlanPrice(value: number, currency: PlanCurrency, locale: s
   }).format(value);
 }
 
+/** The pack and add-on prices the pricing FAQ quotes, for the page and llms-full.txt alike. */
+export function addonFaqParams(currency: PlanCurrency, locale: string) {
+  const price = (value: number) => formatPlanPrice(value, currency, locale);
+  return {
+    documentsPack: price(PACKS.documents.price[currency]),
+    aiCreditsPack: price(PACKS.ai_credits.price[currency]),
+    extraUser: price(RECURRING_ADDONS.extra_user.price[currency]),
+    extraPartner: price(RECURRING_ADDONS.extra_partner.price[currency]),
+    companySlots: price(RECURRING_ADDONS.company_slots.price[currency])
+  };
+}
+
 /** The cheapest paid plan's yearly-billed monthly price, for "paid plans start at …" copy. */
 export function startingPrice(currency: PlanCurrency): number {
   return Math.min(...PLANS.filter((p) => p.price[currency].yearly > 0).map((p) => p.price[currency].yearly));
@@ -209,3 +221,16 @@ export const COMPARISON: { group: string; rows: [row: string, cells: [CompareCel
     ]
   }
 ];
+
+/** Comparison rows whose limit a pack or add-on raises; the table points them at the add-ons section. */
+export const COMPARISON_ADDONS: Partial<Record<string, PackKey | RecurringAddonKey>> = {
+  docs: 'documents',
+  aiCredits: 'ai_credits',
+  api: 'api_requests',
+  vatFilings: 'vat_filings',
+  vatFilingsSk: 'vat_filings',
+  accountantExport: 'accounting_export',
+  users: 'extra_user',
+  netIncome: 'extra_partner',
+  companies: 'company_slots'
+};

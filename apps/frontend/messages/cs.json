@@ -4823,7 +4823,8 @@
         "oneAccountant": "1 + účetní",
         "tenAccountant": "10 + účetní",
         "ownPlan": "Až 10, každá má svůj tarif"
-      }
+      },
+      "addonHint": "Víc s doplňkem"
     },
     "compareCompetitors": "Jak si Billanta stojí proti Fakturoidu, iDokladu a dalším",
     "trialNote": "{days, plural, one {# den} few {# dny} other {# dní}} tarifu {plan} zdarma, jednou pro každé IČO. Pak firma sama přejde na Zdarma a data zůstanou.",
@@ -4871,8 +4872,67 @@
         {
           "q": "Proč je na fakturách řádek „Vystaveno v aplikaci Billanta“?",
           "a": "Na bezplatném tarifu nese každý doklad v patičce PDF, e-mailu a online faktury malý odkaz na Billantu. Tak tarif Zdarma platí. Na placeném tarifu a během zkušebního období ho vypnete v Nastavení u faktur."
+        },
+        {
+          "q": "Co když mi dojdou doklady nebo AI kredity?",
+          "a": "Kupte si jednorázový balíček: 10 dokladů za {documentsPack} na tarifu Zdarma, 50 AI kreditů za {aiCreditsPack} na každém tarifu. Balíček nepropadá a čerpá se, až když dojde měsíční limit tarifu."
+        },
+        {
+          "q": "Můžu přidat uživatele nebo firmy bez vyššího tarifu?",
+          "a": "Ano. Na tarifech Plus a Firma si přikoupíte uživatele za {extraUser} měsíčně, na placených tarifech společníka do rozdělení čistého příjmu za {extraPartner} a na každém tarifu 10 dalších firem za {companySlots} měsíčně. Doplněk kdykoli zrušíte."
         }
       ]
+    },
+    "addons": {
+      "title": "Balíčky a doplňky",
+      "lead": "Když vám kousek chybí, nemusíte hned na vyšší tarif. Jednorázový balíček nebo měsíční doplněk si koupíte v aplikaci v sekci Tarif a platby.",
+      "packsTitle": "Jednorázové balíčky",
+      "recurringTitle": "Měsíční doplňky",
+      "transferPrice": "převodem {price}",
+      "allPlans": "Pro všechny tarify",
+      "forPlans": "Pro tarif {plans}",
+      "notes": {
+        "packs": "Balíčky nepropadají a čerpají se až po vyčerpání měsíčního limitu tarifu.",
+        "recurring": "Měsíční doplňky platíte, dokud je používáte, a kdykoli je zrušíte.",
+        "payment": "Kartou je platíte jednorázově nebo spolu s předplatným. Převodem proti zálohové faktuře v korunách, o {percent} % dráž.",
+        "business": "Placené tarify a doplňky prodáváme firmám a podnikatelům s IČO nebo evropským DIČ. Ceny jsou bez DPH."
+      },
+      "packs": {
+        "documents": {
+          "name": "10 dokladů",
+          "body": "Deset dokladů navíc, když vyčerpáte měsíční limit."
+        },
+        "ai_credits": {
+          "name": "50 AI kreditů",
+          "body": "Pro funkce s AI, když dojdou měsíční kredity."
+        },
+        "api_requests": {
+          "name": "10 000 požadavků API",
+          "body": "Pro napojení přes API, když dojde měsíční limit."
+        },
+        "vat_filings": {
+          "name": "Jedno stažení podání DPH",
+          "body": "Přiznání, kontrolní a souhrnné hlášení za jedno období bez změny tarifu."
+        },
+        "accounting_export": {
+          "name": "Jeden export pro účetní",
+          "body": "Jeden export dokladů pro účetní navíc k měsíčnímu."
+        }
+      },
+      "recurring": {
+        "extra_user": {
+          "name": "Uživatel navíc",
+          "body": "Další člen týmu nad počet, který tarif zahrnuje."
+        },
+        "extra_partner": {
+          "name": "Společník navíc",
+          "body": "Další společník v rozdělení čistého příjmu."
+        },
+        "company_slots": {
+          "name": "10 firem navíc",
+          "body": "Jako vlastník založíte o 10 firem víc."
+        }
+      }
     }
   },
   "cookies": {

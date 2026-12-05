@@ -4823,7 +4823,8 @@
         "oneAccountant": "1 + contable",
         "tenAccountant": "10 + contable",
         "ownPlan": "Hasta 10, cada una con su plan"
-      }
+      },
+      "addonHint": "Más con un complemento"
     },
     "compareCompetitors": "Cómo se compara Billanta con Fakturoid, iDoklad y otros",
     "trialNote": "{days, plural, one {# día} other {# días}} de {plan} gratis, sin tarjeta, una vez por número de identificación de empresa (IČO). La prueba empieza cuando la empresa introduce su IČO y, al terminar, pasa a Free automáticamente. Los datos se conservan.",
@@ -4871,8 +4872,67 @@
         {
           "q": "¿Por qué las facturas dicen «Made with Billanta»?",
           "a": "En el plan gratuito, cada documento lleva un pequeño enlace a Billanta en el pie del PDF, del correo electrónico y de la factura en línea. Así es como el plan Free se financia. En un plan de pago y durante la prueba gratuita puede desactivarlo en Ajustes, en la sección de facturas."
+        },
+        {
+          "q": "¿Y si me quedo sin documentos o créditos de IA?",
+          "a": "Compra un paquete suelto: 10 documentos por {documentsPack} en el plan Free o 50 créditos de IA por {aiCreditsPack} en cualquier plan. El paquete no caduca y solo se usa cuando se agota el límite mensual del plan."
+        },
+        {
+          "q": "¿Puedo añadir usuarios o empresas sin un plan mayor?",
+          "a": "Sí. En Plus y Business un usuario extra cuesta {extraUser} al mes; en los planes de pago, un socio en el reparto del ingreso neto {extraPartner}; y en cualquier plan, 10 empresas más {companySlots} al mes. Un complemento se cancela cuando quieras."
         }
       ]
+    },
+    "addons": {
+      "title": "Paquetes y complementos",
+      "lead": "¿Te falta solo un poco? No hace falta subir de plan. Compra un paquete suelto o un complemento mensual en la app, en Plan y facturación.",
+      "packsTitle": "Paquetes sueltos",
+      "recurringTitle": "Complementos mensuales",
+      "transferPrice": "por transferencia {price}",
+      "allPlans": "En todos los planes",
+      "forPlans": "En el plan {plans}",
+      "notes": {
+        "packs": "Los paquetes no caducan y solo se usan cuando se agota el límite mensual del plan.",
+        "recurring": "Los complementos mensuales se pagan mientras los usas y se cancelan cuando quieras.",
+        "payment": "Con tarjeta pagas una vez o con la suscripción. Por transferencia contra factura proforma en coronas, un {percent} % más caro.",
+        "business": "Los planes de pago y complementos se venden a empresas con IČO o NIF-IVA europeo. Precios sin IVA."
+      },
+      "packs": {
+        "documents": {
+          "name": "10 documentos",
+          "body": "Diez documentos más cuando se agota el límite mensual."
+        },
+        "ai_credits": {
+          "name": "50 créditos de IA",
+          "body": "Para las funciones de IA cuando se acaban los créditos mensuales."
+        },
+        "api_requests": {
+          "name": "10.000 peticiones API",
+          "body": "Para integraciones por API cuando se acaba el límite mensual."
+        },
+        "vat_filings": {
+          "name": "Una descarga de declaraciones de IVA",
+          "body": "Las declaraciones de IVA de un periodo sin cambiar de plan."
+        },
+        "accounting_export": {
+          "name": "Una exportación para el gestor",
+          "body": "Una exportación para tu gestor además de la mensual."
+        }
+      },
+      "recurring": {
+        "extra_user": {
+          "name": "Usuario extra",
+          "body": "Un miembro más del equipo además de las plazas del plan."
+        },
+        "extra_partner": {
+          "name": "Socio extra",
+          "body": "Un socio más en el reparto del ingreso neto."
+        },
+        "company_slots": {
+          "name": "10 empresas más",
+          "body": "Crea 10 empresas más como propietario."
+        }
+      }
     }
   },
   "cookies": {

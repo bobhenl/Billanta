@@ -4823,7 +4823,8 @@
         "oneAccountant": "1 + boekhouder",
         "tenAccountant": "10 + boekhouder",
         "ownPlan": "Tot 10, elk met een eigen abonnement"
-      }
+      },
+      "addonHint": "Meer met een extra"
     },
     "compareCompetitors": "Hoe Billanta zich verhoudt tot Fakturoid, iDoklad en andere",
     "trialNote": "{days, plural, one {# dag} other {# dagen}} {plan} gratis, zonder creditcard, één keer per bedrijfsnummer (IČO). De proefperiode begint zodra het bedrijf zijn IČO invult en gaat daarna vanzelf over naar Free. Je gegevens blijven bewaard.",
@@ -4871,8 +4872,67 @@
         {
           "q": "Waarom staat er ‘Gemaakt met Billanta’ op facturen?",
           "a": "In het gratis abonnement staat op elk document een kleine link naar Billanta in de voettekst van de pdf, de e-mail en de online factuur. Zo betaalt het Free-abonnement zichzelf terug. Met een betaald abonnement en tijdens een proefperiode kun je dit uitzetten in Instellingen onder facturen."
+        },
+        {
+          "q": "Wat als mijn documenten of AI-credits op zijn?",
+          "a": "Koop een losse bundel: 10 documenten voor {documentsPack} bij Free, of 50 AI-credits voor {aiCreditsPack} bij elk abonnement. Een bundel verloopt niet en wordt pas gebruikt als de maandlimiet op is."
+        },
+        {
+          "q": "Kan ik gebruikers of bedrijven toevoegen zonder groter abonnement?",
+          "a": "Ja. Bij Plus en Business kost een extra gebruiker {extraUser} per maand, bij betaalde abonnementen een partner in de verdeling van het netto-inkomen {extraPartner}, en bij elk abonnement 10 extra bedrijven {companySlots} per maand. Een extra zegt u op wanneer u wilt."
         }
       ]
+    },
+    "addons": {
+      "title": "Bundels en extra's",
+      "lead": "Komt u net iets tekort? Dan hoeft u niet meteen een groter abonnement. Koop een losse bundel of een maandelijkse extra in de app onder Abonnement en betaling.",
+      "packsTitle": "Losse bundels",
+      "recurringTitle": "Maandelijkse extra's",
+      "transferPrice": "per overschrijving {price}",
+      "allPlans": "Bij elk abonnement",
+      "forPlans": "Bij {plans}",
+      "notes": {
+        "packs": "Bundels verlopen niet en worden pas gebruikt als de maandlimiet van het abonnement op is.",
+        "recurring": "Maandelijkse extra's betaalt u zolang u ze gebruikt, en u zegt ze op wanneer u wilt.",
+        "payment": "Met kaart betaalt u eenmalig of met het abonnement. Per overschrijving tegen een pro-formafactuur in kronen, {percent} % duurder.",
+        "business": "Betaalde abonnementen en extra's verkopen we aan bedrijven met een IČO of EU-btw-nummer. Prijzen exclusief btw."
+      },
+      "packs": {
+        "documents": {
+          "name": "10 documenten",
+          "body": "Tien extra documenten als de maandlimiet op is."
+        },
+        "ai_credits": {
+          "name": "50 AI-credits",
+          "body": "Voor AI-functies als de maandelijkse credits op zijn."
+        },
+        "api_requests": {
+          "name": "10.000 API-verzoeken",
+          "body": "Voor API-koppelingen als de maandlimiet op is."
+        },
+        "vat_filings": {
+          "name": "Eén download van btw-aangiften",
+          "body": "De btw-aangiften voor één periode, zonder ander abonnement."
+        },
+        "accounting_export": {
+          "name": "Eén export voor de boekhouder",
+          "body": "Eén export voor uw boekhouder bovenop de maandelijkse."
+        }
+      },
+      "recurring": {
+        "extra_user": {
+          "name": "Extra gebruiker",
+          "body": "Nog een teamlid boven de plaatsen van uw abonnement."
+        },
+        "extra_partner": {
+          "name": "Extra partner",
+          "body": "Nog een partner in de verdeling van het netto-inkomen."
+        },
+        "company_slots": {
+          "name": "10 extra bedrijven",
+          "body": "Maak als eigenaar 10 bedrijven meer aan."
+        }
+      }
     }
   },
   "cookies": {
