@@ -4838,7 +4838,18 @@
     "close": "Close",
     "showPassword": "Show password",
     "hidePassword": "Hide password",
-    "moreActions": "More actions"
+    "moreActions": "More actions",
+    "actionErrors": {
+      "forbidden": "Your role in this company doesn't allow this.",
+      "not_found": "This record no longer exists. Refresh the page.",
+      "server_error": "Something went wrong on the server. Please try again.",
+      "transaction_not_unmatched": "This payment is already matched or resolved.",
+      "transaction_not_incoming": "This only works for incoming payments.",
+      "transaction_not_outgoing": "This only works for outgoing payments.",
+      "invoice_already_linked": "The invoice is already matched to another payment.",
+      "contact_not_found": "This contact no longer exists.",
+      "contact_in_use": "The contact is used on documents and can't be deleted."
+    }
   },
   "municipalityPages": {
     "regionLabel": "Region",

@@ -4838,7 +4838,18 @@
     "close": "Schließen",
     "showPassword": "Passwort anzeigen",
     "hidePassword": "Passwort verbergen",
-    "moreActions": "Weitere Aktionen"
+    "moreActions": "Weitere Aktionen",
+    "actionErrors": {
+      "forbidden": "Ihre Rolle in dieser Firma erlaubt das nicht.",
+      "not_found": "Dieser Eintrag existiert nicht mehr. Laden Sie die Seite neu.",
+      "server_error": "Auf dem Server ist etwas schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "transaction_not_unmatched": "Diese Zahlung ist bereits zugeordnet oder erledigt.",
+      "transaction_not_incoming": "Das geht nur bei eingehenden Zahlungen.",
+      "transaction_not_outgoing": "Das geht nur bei ausgehenden Zahlungen.",
+      "invoice_already_linked": "Die Rechnung ist bereits einer anderen Zahlung zugeordnet.",
+      "contact_not_found": "Dieser Kontakt existiert nicht mehr.",
+      "contact_in_use": "Der Kontakt wird in Belegen verwendet und kann nicht gelöscht werden."
+    }
   },
   "municipalityPages": {
     "regionLabel": "Region",

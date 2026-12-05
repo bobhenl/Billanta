@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react';
 import { BadgeCheck, CheckCircle2, Copy, Pencil, Trash2, Undo2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { useActionError } from '@/lib/use-action-error';
 import { Link, useRouter } from '@/i18n/navigation';
 import { buttonClass, inputClass, Modal } from '@/components/modal';
 import { toast } from '@/components/toaster';
@@ -13,6 +14,7 @@ import { confirmExpense, deleteExpense, setExpensePaid, type ActionResult } from
 export function ExpenseActions({ id, paid, needsReview = false }: { id: string; paid: boolean; needsReview?: boolean }) {
   const t = useTranslations('expenses.detail');
   const tLock = useTranslations('recordLock');
+  const errorText = useActionError();
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [dialog, setDialog] = useState<null | 'paid' | 'delete'>(null);
@@ -28,7 +30,7 @@ export function ExpenseActions({ id, paid, needsReview = false }: { id: string; 
       const result = await fn();
       setDialog(null);
       if (!result.ok) {
-        toast({ text: result.error === 'record_read_only' ? tLock('errors.record_read_only') : `${t('actionFailed')}: ${result.error}`, tone: 'err' });
+        toast({ text: result.error === 'record_read_only' ? tLock('errors.record_read_only') : errorText(result.error, t('actionFailed')), tone: 'err' });
         return;
       }
       toast({ text: okText, tone: 'ok' });

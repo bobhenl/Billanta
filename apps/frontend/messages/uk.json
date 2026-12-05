@@ -4838,7 +4838,18 @@
     "close": "Закрити",
     "showPassword": "Показати пароль",
     "hidePassword": "Приховати пароль",
-    "moreActions": "Інші дії"
+    "moreActions": "Інші дії",
+    "actionErrors": {
+      "forbidden": "Ваша роль у цій компанії не дозволяє цього.",
+      "not_found": "Цей запис більше не існує. Оновіть сторінку.",
+      "server_error": "На сервері щось пішло не так. Спробуйте ще раз.",
+      "transaction_not_unmatched": "Цей платіж уже зіставлено або опрацьовано.",
+      "transaction_not_incoming": "Це можна зробити лише для вхідного платежу.",
+      "transaction_not_outgoing": "Це можна зробити лише для вихідного платежу.",
+      "invoice_already_linked": "Рахунок уже зіставлено з іншим платежем.",
+      "contact_not_found": "Цей контакт більше не існує.",
+      "contact_in_use": "Контакт використовується в документах, його не можна видалити."
+    }
   },
   "municipalityPages": {
     "regionLabel": "Край",

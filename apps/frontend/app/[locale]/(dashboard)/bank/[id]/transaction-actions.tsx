@@ -3,6 +3,7 @@
 import { useTransition } from 'react';
 import { EyeOff, FilePlus2, Link2, Loader2, Receipt, RotateCcw } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { useActionError } from '@/lib/use-action-error';
 import { useRouter } from '@/i18n/navigation';
 import { buttonClass } from '@/components/modal';
 import { toast } from '@/components/toaster';
@@ -36,6 +37,7 @@ export function TransactionActions({
   secondary?: boolean;
 }) {
   const t = useTranslations('bank.detail');
+  const errorText = useActionError();
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const canEdit = useCanWrite('bank');
@@ -43,7 +45,7 @@ export function TransactionActions({
   const run = (fn: () => Promise<ActionResult>, done: string) =>
     startTransition(async () => {
       const result = await fn();
-      const failure = !result.ok && result.error === 'invoice_already_linked' ? t('alreadyLinked') : `${t('actionFailed')}: ${result.ok ? '' : result.error}`;
+      const failure = !result.ok && result.error === 'invoice_already_linked' ? t('alreadyLinked') : errorText(result.ok ? undefined : result.error, t('actionFailed'));
       toast(result.ok ? { text: done, tone: 'ok' } : { text: failure, tone: 'err' });
       router.refresh();
     });
@@ -63,7 +65,7 @@ export function TransactionActions({
           startTransition(async () => {
             const result = await draftInvoiceFromTransaction(id);
             if (!result.ok) {
-              toast({ text: `${t('actionFailed')}: ${result.error}`, tone: 'err' });
+              toast({ text: errorText(result.error, t('actionFailed')), tone: 'err' });
               return;
             }
             // A draft to review, never issued: open it so the member checks and issues it.
@@ -87,7 +89,7 @@ export function TransactionActions({
           startTransition(async () => {
             const result = await expenseFromTransaction(id);
             if (!result.ok) {
-              toast({ text: `${t('actionFailed')}: ${result.error}`, tone: 'err' });
+              toast({ text: errorText(result.error, t('actionFailed')), tone: 'err' });
               return;
             }
             toast({ text: t(result.fromTemplate ? 'expenseFromTemplateDone' : 'expenseDone'), tone: 'ok' });

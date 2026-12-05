@@ -4838,7 +4838,18 @@
     "close": "Chiudi",
     "showPassword": "Mostra password",
     "hidePassword": "Nascondi password",
-    "moreActions": "Altre azioni"
+    "moreActions": "Altre azioni",
+    "actionErrors": {
+      "forbidden": "Il tuo ruolo in questa azienda non lo consente.",
+      "not_found": "Questo elemento non esiste più. Ricarica la pagina.",
+      "server_error": "Qualcosa è andato storto sul server. Riprova.",
+      "transaction_not_unmatched": "Questo pagamento è già abbinato o gestito.",
+      "transaction_not_incoming": "Funziona solo per i pagamenti in entrata.",
+      "transaction_not_outgoing": "Funziona solo per i pagamenti in uscita.",
+      "invoice_already_linked": "La fattura è già abbinata a un altro pagamento.",
+      "contact_not_found": "Questo contatto non esiste più.",
+      "contact_in_use": "Il contatto è usato nei documenti e non può essere eliminato."
+    }
   },
   "municipalityPages": {
     "regionLabel": "Regione",

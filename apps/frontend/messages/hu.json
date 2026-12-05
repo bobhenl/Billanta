@@ -4838,7 +4838,18 @@
     "close": "Bezárás",
     "showPassword": "Jelszó megjelenítése",
     "hidePassword": "Jelszó elrejtése",
-    "moreActions": "További műveletek"
+    "moreActions": "További műveletek",
+    "actionErrors": {
+      "forbidden": "A szerepköre ebben a cégben ezt nem engedi.",
+      "not_found": "Ez a tétel már nem létezik. Frissítse az oldalt.",
+      "server_error": "Hiba történt a szerveren. Kérjük, próbálja újra.",
+      "transaction_not_unmatched": "Ez a fizetés már párosítva vagy lezárva van.",
+      "transaction_not_incoming": "Ez csak bejövő fizetésnél működik.",
+      "transaction_not_outgoing": "Ez csak kimenő fizetésnél működik.",
+      "invoice_already_linked": "A számla már egy másik fizetéshez van párosítva.",
+      "contact_not_found": "Ez a partner már nem létezik.",
+      "contact_in_use": "A partner bizonylatokon szerepel, nem törölhető."
+    }
   },
   "municipalityPages": {
     "regionLabel": "Kerület",

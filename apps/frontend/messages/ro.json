@@ -4838,7 +4838,18 @@
     "close": "Închideți",
     "showPassword": "Afișați parola",
     "hidePassword": "Ascundeți parola",
-    "moreActions": "Mai multe acțiuni"
+    "moreActions": "Mai multe acțiuni",
+    "actionErrors": {
+      "forbidden": "Rolul tău în această firmă nu permite acest lucru.",
+      "not_found": "Această înregistrare nu mai există. Reîncarcă pagina.",
+      "server_error": "Ceva n-a mers bine pe server. Încearcă din nou.",
+      "transaction_not_unmatched": "Această plată este deja asociată sau rezolvată.",
+      "transaction_not_incoming": "Funcționează doar pentru plăți primite.",
+      "transaction_not_outgoing": "Funcționează doar pentru plăți efectuate.",
+      "invoice_already_linked": "Factura este deja asociată cu altă plată.",
+      "contact_not_found": "Acest contact nu mai există.",
+      "contact_in_use": "Contactul este folosit pe documente și nu poate fi șters."
+    }
   },
   "municipalityPages": {
     "regionLabel": "Regiune",

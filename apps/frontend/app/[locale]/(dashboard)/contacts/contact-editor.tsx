@@ -9,6 +9,7 @@ import { isSealed } from '@faktur/cz-compliance';
 import { useVault } from '@/components/vault/vault-provider';
 import { contactIsSealed, contactsConfidential, openContact, sealContact, sealsContacts } from '@/lib/vault/contacts';
 import { useTranslations } from 'next-intl';
+import { useActionError } from '@/lib/use-action-error';
 import { InfoHint } from '@/components/info-hint';
 import { VatStatusBadge } from '@/components/vat-status-badge';
 import { lookupCompanyById } from '@/lib/company-lookup-actions';
@@ -70,6 +71,7 @@ export function ContactEditor({
   const tLookup = useTranslations('companyLookup');
   const tVault = useTranslations('vault.contactEditor');
   const tLock = useTranslations('recordLock');
+  const errorText = useActionError();
   const { vault, key, requestUnlock } = useVault();
   const storedSealed = contactIsSealed(contact);
   // An encrypted contact stays encrypted on save, also below Plus (the server takes ciphertext over ciphertext).
@@ -137,7 +139,7 @@ export function ContactEditor({
     const result = await lookupCompanyById(ico, form.addressCountry, confidential);
     setLoadingAres(false);
     if (!result.ok) {
-      toast({ text: result.error === 'not_found' ? t('aresNotFound') : `${t('aresFailed')}: ${result.error}`, tone: 'err' });
+      toast({ text: result.error === 'not_found' ? t('aresNotFound') : errorText(result.error, t('aresFailed')), tone: 'err' });
       return;
     }
     const d = result.data;
@@ -217,7 +219,7 @@ export function ContactEditor({
       }
       if (!result.ok) {
         toast({
-          text: result.error === 'ico_taken' ? t('icoTaken') : result.error === 'record_read_only' ? tLock('errors.record_read_only') : VAULT_CODES.includes(result.error) ? tVault(`errors.${result.error}`) : `${t('saveFailed')}: ${result.error}`,
+          text: result.error === 'ico_taken' ? t('icoTaken') : result.error === 'record_read_only' ? tLock('errors.record_read_only') : VAULT_CODES.includes(result.error) ? tVault(`errors.${result.error}`) : errorText(result.error, t('saveFailed')),
           tone: 'err'
         });
         return;

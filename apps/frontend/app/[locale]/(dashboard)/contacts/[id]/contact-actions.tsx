@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react';
 import { FilePlus2, Loader2, Pencil, RefreshCw, Star, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { useActionError } from '@/lib/use-action-error';
 import { Link, useRouter } from '@/i18n/navigation';
 import { Modal } from '@/components/modal';
 import { toast } from '@/components/toaster';
@@ -26,6 +27,7 @@ export function ContactActions({ contact }: { contact: Contact }) {
   const canEdit = useCanWrite('contacts');
   const canInvoice = useCanWrite('invoices');
   const tLocked = useTranslations('vault.text');
+  const errorText = useActionError();
   const { vault, requestUnlock } = useVault();
   const sealed = contactIsSealed(contact);
 
@@ -49,12 +51,12 @@ export function ContactActions({ contact }: { contact: Contact }) {
       if (sealed && !key) return;
       const ares = await lookupAres(contact.ico, sealed || contactsConfidential(vault));
       if (!ares.ok) {
-        toast({ text: ares.error === 'not_found' ? t('aresNotFound') : `${t('actionFailed')}: ${ares.error}`, tone: 'err' });
+        toast({ text: ares.error === 'not_found' ? t('aresNotFound') : errorText(ares.error, t('actionFailed')), tone: 'err' });
         return;
       }
       const { ico: _ico, ...fields } = ares.data;
       const saved = await updateContact(contact.id, { ...(key ? await sealContact(key, fields, { email: false }) : fields), aresVerified: true });
-      toast(saved.ok ? { text: t('aresUpdated'), tone: 'ok' } : { text: `${t('actionFailed')}: ${saved.error}`, tone: 'err' });
+      toast(saved.ok ? { text: t('aresUpdated'), tone: 'ok' } : { text: errorText(saved.error, t('actionFailed')), tone: 'err' });
       router.refresh();
     });
 
@@ -62,7 +64,7 @@ export function ContactActions({ contact }: { contact: Contact }) {
     startTransition(async () => {
       const result = await deleteContact(contact.id);
       if (!result.ok) {
-        toast({ text: result.error === 'contact_in_use' ? t('inUse') : `${t('actionFailed')}: ${result.error}`, tone: 'err' });
+        toast({ text: result.error === 'contact_in_use' ? t('inUse') : errorText(result.error, t('actionFailed')), tone: 'err' });
         setConfirmDelete(false);
         return;
       }

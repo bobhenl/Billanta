@@ -4838,7 +4838,18 @@
     "close": "Fermer",
     "showPassword": "Afficher le mot de passe",
     "hidePassword": "Masquer le mot de passe",
-    "moreActions": "Plus d’actions"
+    "moreActions": "Plus d’actions",
+    "actionErrors": {
+      "forbidden": "Votre rôle dans cette entreprise ne le permet pas.",
+      "not_found": "Cet élément n'existe plus. Actualisez la page.",
+      "server_error": "Une erreur est survenue sur le serveur. Veuillez réessayer.",
+      "transaction_not_unmatched": "Ce paiement est déjà rapproché ou traité.",
+      "transaction_not_incoming": "Possible uniquement pour un paiement entrant.",
+      "transaction_not_outgoing": "Possible uniquement pour un paiement sortant.",
+      "invoice_already_linked": "La facture est déjà rapprochée d'un autre paiement.",
+      "contact_not_found": "Ce contact n'existe plus.",
+      "contact_in_use": "Le contact figure sur des documents et ne peut pas être supprimé."
+    }
   },
   "municipalityPages": {
     "regionLabel": "Région",

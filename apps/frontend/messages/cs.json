@@ -4838,7 +4838,18 @@
     "close": "Zavřít",
     "showPassword": "Zobrazit heslo",
     "hidePassword": "Skrýt heslo",
-    "moreActions": "Další akce"
+    "moreActions": "Další akce",
+    "actionErrors": {
+      "forbidden": "Na tuto akci nemáte ve firmě oprávnění.",
+      "not_found": "Záznam už neexistuje. Obnovte stránku.",
+      "server_error": "Na serveru se něco pokazilo. Zkuste to prosím znovu.",
+      "transaction_not_unmatched": "Platba už je spárovaná nebo vyřízená.",
+      "transaction_not_incoming": "Tato akce jde jen u příchozí platby.",
+      "transaction_not_outgoing": "Tato akce jde jen u odchozí platby.",
+      "invoice_already_linked": "Faktura už je spárovaná s jinou platbou.",
+      "contact_not_found": "Kontakt už neexistuje.",
+      "contact_in_use": "Kontakt je použitý na dokladech, nejde smazat."
+    }
   },
   "municipalityPages": {
     "regionLabel": "Kraj",

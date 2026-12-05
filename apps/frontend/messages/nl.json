@@ -4838,7 +4838,18 @@
     "close": "Sluiten",
     "showPassword": "Wachtwoord tonen",
     "hidePassword": "Wachtwoord verbergen",
-    "moreActions": "Meer acties"
+    "moreActions": "Meer acties",
+    "actionErrors": {
+      "forbidden": "Je rol in dit bedrijf staat dit niet toe.",
+      "not_found": "Dit item bestaat niet meer. Vernieuw de pagina.",
+      "server_error": "Er ging iets mis op de server. Probeer het opnieuw.",
+      "transaction_not_unmatched": "Deze betaling is al gekoppeld of afgehandeld.",
+      "transaction_not_incoming": "Dit kan alleen bij inkomende betalingen.",
+      "transaction_not_outgoing": "Dit kan alleen bij uitgaande betalingen.",
+      "invoice_already_linked": "De factuur is al aan een andere betaling gekoppeld.",
+      "contact_not_found": "Dit contact bestaat niet meer.",
+      "contact_in_use": "Het contact staat op documenten en kan niet worden verwijderd."
+    }
   },
   "municipalityPages": {
     "regionLabel": "Regio",

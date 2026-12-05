@@ -4838,7 +4838,18 @@
     "close": "Cerrar",
     "showPassword": "Mostrar contraseña",
     "hidePassword": "Ocultar contraseña",
-    "moreActions": "Más acciones"
+    "moreActions": "Más acciones",
+    "actionErrors": {
+      "forbidden": "Tu rol en esta empresa no lo permite.",
+      "not_found": "Este registro ya no existe. Recarga la página.",
+      "server_error": "Algo falló en el servidor. Inténtalo de nuevo.",
+      "transaction_not_unmatched": "Este pago ya está conciliado o resuelto.",
+      "transaction_not_incoming": "Solo funciona con pagos entrantes.",
+      "transaction_not_outgoing": "Solo funciona con pagos salientes.",
+      "invoice_already_linked": "La factura ya está conciliada con otro pago.",
+      "contact_not_found": "Este contacto ya no existe.",
+      "contact_in_use": "El contacto se usa en documentos y no se puede eliminar."
+    }
   },
   "municipalityPages": {
     "regionLabel": "Región",

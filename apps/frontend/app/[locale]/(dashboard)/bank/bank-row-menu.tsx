@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useTransition } from 'react';
 import { ExternalLink, EyeOff, FilePlus2, FileText, Link2, ListFilter, MoreHorizontal, Receipt, RotateCcw, SquareArrowOutUpRight } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
+import { useActionError } from '@/lib/use-action-error';
 import { useRouter } from '@/i18n/navigation';
 import { toast } from '@/components/toaster';
 import { useCanWrite } from '@/components/access-provider';
@@ -28,6 +29,7 @@ function ruleFromPayment(tx: BankTransaction): string {
 /** The "⋯" menu of one statement line, like the one on the invoice list. */
 export function BankRowMenu({ tx }: { tx: BankTransaction }) {
   const t = useTranslations('bank');
+  const errorText = useActionError();
   const locale = useLocale();
   const router = useRouter();
   const canEdit = useCanWrite('bank');
@@ -56,7 +58,7 @@ export function BankRowMenu({ tx }: { tx: BankTransaction }) {
     setPos(null);
     startTransition(async () => {
       const result = await fn();
-      toast(result.ok ? { text: done, tone: 'ok' } : { text: `${t('detail.actionFailed')}: ${result.error}`, tone: 'err' });
+      toast(result.ok ? { text: done, tone: 'ok' } : { text: errorText(result.error, t('detail.actionFailed')), tone: 'err' });
       router.refresh();
     });
   };
@@ -85,7 +87,7 @@ export function BankRowMenu({ tx }: { tx: BankTransaction }) {
               startTransition(async () => {
                 const result = await draftInvoiceFromTransaction(tx.id);
                 if (!result.ok) {
-                  toast({ text: `${t('detail.actionFailed')}: ${result.error}`, tone: 'err' });
+                  toast({ text: errorText(result.error, t('detail.actionFailed')), tone: 'err' });
                   return;
                 }
                 // A draft to review, never issued: open it so the member checks and issues it.

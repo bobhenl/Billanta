@@ -4838,7 +4838,18 @@
     "close": "Fechar",
     "showPassword": "Mostrar palavra-passe",
     "hidePassword": "Ocultar palavra-passe",
-    "moreActions": "Mais ações"
+    "moreActions": "Mais ações",
+    "actionErrors": {
+      "forbidden": "A sua função nesta empresa não permite isto.",
+      "not_found": "Este registo já não existe. Atualize a página.",
+      "server_error": "Algo correu mal no servidor. Tente novamente.",
+      "transaction_not_unmatched": "Este pagamento já está associado ou resolvido.",
+      "transaction_not_incoming": "Só funciona com pagamentos recebidos.",
+      "transaction_not_outgoing": "Só funciona com pagamentos enviados.",
+      "invoice_already_linked": "A fatura já está associada a outro pagamento.",
+      "contact_not_found": "Este contacto já não existe.",
+      "contact_in_use": "O contacto é usado em documentos e não pode ser eliminado."
+    }
   },
   "municipalityPages": {
     "regionLabel": "Região",
