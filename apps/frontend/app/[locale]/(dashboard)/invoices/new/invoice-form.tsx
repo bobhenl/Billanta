@@ -467,7 +467,22 @@ export function InvoiceForm({
   const [paidOpen, setPaidOpen] = useState(() => paidValue !== '');
 
   const [prefilledByAi, setPrefilledByAi] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setErrorText] = useState<string | null>(null);
+  // On a phone the banner sits below the whole form, out of sight of the save button that
+  // failed; every new error (even the same text again) scrolls it into view and focuses it.
+  const [errorTick, setErrorTick] = useState(0);
+  const errorRef = useRef<HTMLDivElement>(null);
+  const setError = (message: string | null) => {
+    setErrorText(message);
+    if (message) setErrorTick((n) => n + 1);
+  };
+  useEffect(() => {
+    const box = errorRef.current;
+    if (!errorTick || !box) return;
+    const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    box.scrollIntoView({ block: 'center', behavior: smooth ? 'smooth' : 'auto' });
+    box.focus({ preventScroll: true });
+  }, [errorTick]);
   const [saving, startSaving] = useTransition();
   const [savingIntent, setSavingIntent] = useState<'draft' | 'issue' | null>(null);
 
@@ -892,6 +907,8 @@ export function InvoiceForm({
   const area = 'w-full resize-y rounded-lg border border-input bg-background px-3 py-2 text-sm max-sm:text-base outline-none focus:border-primary focus:ring-2 focus:ring-ring/30';
   const label = 'text-xs font-bold uppercase tracking-wider text-muted-foreground';
   const card = 'rounded-xl border border-border bg-card p-4';
+  // A phone stacks an item's fields without the column header row, so each gets its own small label.
+  const itemLabel = 'mb-1 block text-[11px] font-semibold uppercase tracking-wide text-muted-foreground md:hidden';
   // An issued document keeps its type (the number series belongs to it).
   const typeChoices =
     documentType === 'credit_note' || issuedEdit
@@ -1041,39 +1058,44 @@ export function InvoiceForm({
         {!editing && (
           <div>
             {/* Two pre-fill options side by side; the open one expands full width below. */}
+            {/* The heading wraps the toggle (not the other way round), so heading navigation lands on a named, operable control. */}
             <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => { setAiOpen((v) => !v); setCopyOpen(false); }}
-                aria-expanded={aiOpen}
-                className={cn(
-                  'flex min-w-0 items-center gap-1.5 rounded-xl border p-3 text-left transition-colors',
-                  aiOpen ? 'border-primary/30 bg-accent/40' : 'border-border bg-card hover:bg-secondary',
-                )}
-              >
-                <Sparkles className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                <h2 className="min-w-0 flex-1 truncate text-sm font-bold">
-                  <span className="sm:hidden">{t('ai.short')}</span>
-                  <span className="hidden sm:inline">{t('ai.title')}</span>
-                </h2>
-                <ChevronDown className={cn('h-4 w-4 shrink-0 text-muted-foreground transition-transform', aiOpen && 'rotate-180')} />
-              </button>
-              <button
-                type="button"
-                onClick={() => { setCopyOpen((v) => !v); setAiOpen(false); }}
-                aria-expanded={copyOpen}
-                className={cn(
-                  'flex min-w-0 items-center gap-1.5 rounded-xl border p-3 text-left transition-colors',
-                  copyOpen ? 'border-primary/30 bg-accent/40' : 'border-border bg-card hover:bg-secondary',
-                )}
-              >
-                <Copy className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                <h2 className="min-w-0 flex-1 truncate text-sm font-bold">
-                  <span className="sm:hidden">{t('copy.short')}</span>
-                  <span className="hidden sm:inline">{t('copy.title')}</span>
-                </h2>
-                <ChevronDown className={cn('h-4 w-4 shrink-0 text-muted-foreground transition-transform', copyOpen && 'rotate-180')} />
-              </button>
+              <h2 className="min-w-0">
+                <button
+                  type="button"
+                  onClick={() => { setAiOpen((v) => !v); setCopyOpen(false); }}
+                  aria-expanded={aiOpen}
+                  className={cn(
+                    'flex h-full w-full min-w-0 items-center gap-1.5 rounded-xl border p-3 text-left transition-colors',
+                    aiOpen ? 'border-primary/30 bg-accent/40' : 'border-border bg-card hover:bg-secondary',
+                  )}
+                >
+                  <Sparkles className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                  <span className="min-w-0 flex-1 truncate text-sm font-bold">
+                    <span className="sm:hidden">{t('ai.short')}</span>
+                    <span className="hidden sm:inline">{t('ai.title')}</span>
+                  </span>
+                  <ChevronDown className={cn('h-4 w-4 shrink-0 text-muted-foreground transition-transform', aiOpen && 'rotate-180')} />
+                </button>
+              </h2>
+              <h2 className="min-w-0">
+                <button
+                  type="button"
+                  onClick={() => { setCopyOpen((v) => !v); setAiOpen(false); }}
+                  aria-expanded={copyOpen}
+                  className={cn(
+                    'flex h-full w-full min-w-0 items-center gap-1.5 rounded-xl border p-3 text-left transition-colors',
+                    copyOpen ? 'border-primary/30 bg-accent/40' : 'border-border bg-card hover:bg-secondary',
+                  )}
+                >
+                  <Copy className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                  <span className="min-w-0 flex-1 truncate text-sm font-bold">
+                    <span className="sm:hidden">{t('copy.short')}</span>
+                    <span className="hidden sm:inline">{t('copy.title')}</span>
+                  </span>
+                  <ChevronDown className={cn('h-4 w-4 shrink-0 text-muted-foreground transition-transform', copyOpen && 'rotate-180')} />
+                </button>
+              </h2>
             </div>
             {copyOpen && (
               <section className="mt-2 rounded-xl border border-border bg-card p-4">
@@ -1312,78 +1334,96 @@ export function InvoiceForm({
                   )}
                 />
                 {shown.itemCode && (
-                  <input
-                    data-field="itemCode"
-                    aria-label={t('fields.itemCode')}
-                    placeholder={t('fields.itemCodePlaceholder')}
-                    value={row.code}
-                    maxLength={32}
-                    onChange={(event) => updateRow(row.key, { code: event.target.value })}
-                    className={cn(field, 'px-2')}
-                  />
-                )}
-                <input
-                  inputMode="decimal"
-                  aria-label={t('items.quantity')}
-                  value={row.quantity}
-                  onChange={(event) => updateRow(row.key, { quantity: event.target.value })}
-                  className={cn(field, 'px-2 text-right')}
-                />
-                {shown.unit && (
-                  <input
-                    data-field="unit"
-                    list="invoice-units"
-                    aria-label={t('items.unit')}
-                    placeholder={t('items.unitPlaceholder')}
-                    value={row.unit}
-                    maxLength={16}
-                    onChange={(event) => updateRow(row.key, { unit: event.target.value })}
-                    className={cn(field, 'px-2')}
-                  />
-                )}
-                <input
-                  inputMode="decimal"
-                  aria-label={grossMode ? t('items.unitPriceGross') : t('items.unitPrice')}
-                  placeholder="0"
-                  value={grossMode ? (row.gross ?? grossOf(row.unitPrice, grossRate(row))) : row.unitPrice}
-                  onChange={(event) =>
-                    grossMode
-                      ? updateRow(row.key, { gross: event.target.value, unitPrice: netOf(event.target.value, grossRate(row)) })
-                      : updateRow(row.key, { unitPrice: event.target.value })
-                  }
-                  className={cn(field, 'px-2 text-right')}
-                />
-                {shown.discount && (
-                  <div className="relative">
+                  <label className="min-w-0">
+                    <span className={itemLabel}>{t('fields.itemCode')}</span>
                     <input
-                      data-field="discount"
-                      inputMode="decimal"
-                      aria-label={t('items.discount')}
-                      placeholder="0"
-                      value={row.discount}
-                      onChange={(event) => updateRow(row.key, { discount: event.target.value })}
-                      className={cn(field, 'pl-2 pr-5 text-right')}
+                      data-field="itemCode"
+                      aria-label={t('fields.itemCode')}
+                      placeholder={t('fields.itemCodePlaceholder')}
+                      value={row.code}
+                      maxLength={32}
+                      onChange={(event) => updateRow(row.key, { code: event.target.value })}
+                      className={cn(field, 'px-2')}
                     />
-                    <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-xs text-muted-foreground">%</span>
-                  </div>
+                  </label>
+                )}
+                <label className="min-w-0">
+                  <span className={itemLabel}>{t('items.quantity')}</span>
+                  <input
+                    inputMode="decimal"
+                    aria-label={t('items.quantity')}
+                    value={row.quantity}
+                    onChange={(event) => updateRow(row.key, { quantity: event.target.value })}
+                    className={cn(field, 'px-2 text-right')}
+                  />
+                </label>
+                {shown.unit && (
+                  <label className="min-w-0">
+                    <span className={itemLabel}>{t('items.unit')}</span>
+                    <input
+                      data-field="unit"
+                      list="invoice-units"
+                      aria-label={t('items.unit')}
+                      placeholder={t('items.unitPlaceholder')}
+                      value={row.unit}
+                      maxLength={16}
+                      onChange={(event) => updateRow(row.key, { unit: event.target.value })}
+                      className={cn(field, 'px-2')}
+                    />
+                  </label>
+                )}
+                <label className="min-w-0">
+                  <span className={itemLabel}>{grossMode ? t('items.unitPriceGross') : t('items.unitPrice')}</span>
+                  <input
+                    inputMode="decimal"
+                    aria-label={grossMode ? t('items.unitPriceGross') : t('items.unitPrice')}
+                    placeholder="0"
+                    value={grossMode ? (row.gross ?? grossOf(row.unitPrice, grossRate(row))) : row.unitPrice}
+                    onChange={(event) =>
+                      grossMode
+                        ? updateRow(row.key, { gross: event.target.value, unitPrice: netOf(event.target.value, grossRate(row)) })
+                        : updateRow(row.key, { unitPrice: event.target.value })
+                    }
+                    className={cn(field, 'px-2 text-right')}
+                  />
+                </label>
+                {shown.discount && (
+                  <label className="min-w-0">
+                    <span className={itemLabel}>{t('items.discount')}</span>
+                    <span className="relative block">
+                      <input
+                        data-field="discount"
+                        inputMode="decimal"
+                        aria-label={t('items.discount')}
+                        placeholder="0"
+                        value={row.discount}
+                        onChange={(event) => updateRow(row.key, { discount: event.target.value })}
+                        className={cn(field, 'pl-2 pr-5 text-right')}
+                      />
+                      <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-xs text-muted-foreground">%</span>
+                    </span>
+                  </label>
                 )}
                 {vatPayer && (
-                  <select
-                    data-field="vatRate"
-                    aria-label={t('items.vat')}
-                    value={row.vatRate}
-                    onChange={(event) => updateRow(row.key, { vatRate: event.target.value })}
-                    className={cn(field, 'px-2')}
-                  >
-                    {VAT_RATES.map((rate) => (
-                      <option key={rate} value={rate}>
-                        {rate} %
-                      </option>
-                    ))}
-                  </select>
+                  <label className="min-w-0">
+                    <span className={itemLabel}>{t('items.vat')}</span>
+                    <select
+                      data-field="vatRate"
+                      aria-label={t('items.vat')}
+                      value={row.vatRate}
+                      onChange={(event) => updateRow(row.key, { vatRate: event.target.value })}
+                      className={cn(field, 'px-2')}
+                    >
+                      {VAT_RATES.map((rate) => (
+                        <option key={rate} value={rate}>
+                          {rate} %
+                        </option>
+                      ))}
+                    </select>
+                  </label>
                 )}
-                <span className="flex h-10 items-center justify-end text-sm font-semibold tabular-nums">{money.format(grossMode ? lineBase(row) * (1 + grossRate(row) / 100) : lineBase(row))}</span>
-                <span className="flex items-center justify-end">
+                <span className="flex h-10 items-center justify-end self-end text-sm font-semibold tabular-nums">{money.format(grossMode ? lineBase(row) * (1 + grossRate(row) / 100) : lineBase(row))}</span>
+                <span className="flex items-center justify-end self-end">
                   <button
                     type="button"
                     onClick={() => duplicateRow(row.key)}
@@ -1632,10 +1672,12 @@ export function InvoiceForm({
       {/* Sidebar: dates, payment, settings, totals, save */}
       <aside className="grid gap-4 sm:grid-cols-2 xl:block xl:space-y-4 xl:sticky xl:top-20">
         <section className={cn(card, 'sm:col-span-2 xl:col-span-1')}>
-          <button type="button" onClick={togglePreview} aria-expanded={previewOpen} className="flex w-full items-center gap-1.5 text-left">
-            <h2 className={cn(label, 'flex-1')}>{t('preview.title')}</h2>
-            <ChevronDown className={cn('h-4 w-4 text-muted-foreground transition-transform', previewOpen && 'rotate-180')} />
-          </button>
+          <h2>
+            <button type="button" onClick={togglePreview} aria-expanded={previewOpen} className="flex w-full items-center gap-1.5 text-left">
+              <span className={cn(label, 'flex-1')}>{t('preview.title')}</span>
+              <ChevronDown className={cn('h-4 w-4 text-muted-foreground transition-transform', previewOpen && 'rotate-180')} aria-hidden="true" />
+            </button>
+          </h2>
           {previewOpen && (
             <div className="mt-3">
               <InvoicePreview
@@ -1994,9 +2036,9 @@ export function InvoiceForm({
           )}
 
           {error && (
-            <Banner tone="err" className="mt-3">
-              {error}
-            </Banner>
+            <div ref={errorRef} tabIndex={-1} className="mt-3 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              <Banner tone="err">{error}</Banner>
+            </div>
           )}
 
           {issuedEdit && (
@@ -2131,10 +2173,12 @@ function Collapsible({
   const open = !collapsed.has(id);
   return (
     <section className={cn(className, 'space-y-3')}>
-      <button type="button" onClick={() => onToggle(id)} aria-expanded={open} className="flex w-full items-center gap-1.5 text-left">
-        <h2 className={cn(labelClass, 'flex-1')}>{title}</h2>
-        <ChevronDown className={cn('h-4 w-4 text-muted-foreground transition-transform', open && 'rotate-180')} />
-      </button>
+      <h2>
+        <button type="button" onClick={() => onToggle(id)} aria-expanded={open} className="flex w-full items-center gap-1.5 text-left">
+          <span className={cn(labelClass, 'flex-1')}>{title}</span>
+          <ChevronDown className={cn('h-4 w-4 text-muted-foreground transition-transform', open && 'rotate-180')} aria-hidden="true" />
+        </button>
+      </h2>
       {open && children}
     </section>
   );
