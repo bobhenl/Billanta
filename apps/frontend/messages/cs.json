@@ -7220,7 +7220,8 @@
       "where": "Pamatuje si je jen tento prohlížeč a po 90 dnech je sám smaže – na sdíleném počítači je smažte tlačítkem Zapomenout."
     },
     "lookup": {
-      "placeholder": "Název firmy nebo IČO – doplníme z registru"
+      "placeholder": "Název firmy nebo IČO – doplníme z registru",
+      "placeholderShort": "Název firmy nebo IČO"
     },
     "requiredLegend": "Hvězdička * označuje údaje, které tento doklad musí obsahovat.",
     "addIbanSwift": "Přidat IBAN a SWIFT",

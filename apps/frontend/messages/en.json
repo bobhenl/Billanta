@@ -7220,7 +7220,8 @@
       "where": "Only this browser keeps them, and it deletes them after 90 days – on a shared computer, use Forget them."
     },
     "lookup": {
-      "placeholder": "Company name or IČO – we fill in the rest"
+      "placeholder": "Company name or IČO – we fill in the rest",
+      "placeholderShort": "Company name or IČO"
     },
     "requiredLegend": "An asterisk * marks what this document must contain.",
     "addIbanSwift": "Add IBAN and SWIFT",

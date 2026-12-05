@@ -7220,7 +7220,8 @@
       "where": "Solo este navegador las conserva y las borra a los 90 días – en un ordenador compartido, use Olvidarlas."
     },
     "lookup": {
-      "placeholder": "Nombre de la empresa o IČO: completamos el resto"
+      "placeholder": "Nombre de la empresa o IČO: completamos el resto",
+      "placeholderShort": "Nombre de la empresa o IČO"
     },
     "requiredLegend": "Un asterisco * indica lo que este documento debe contener.",
     "addIbanSwift": "Añadir IBAN y SWIFT",

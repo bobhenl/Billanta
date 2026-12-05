@@ -7220,7 +7220,8 @@
       "where": "Csak ez a böngésző őrzi őket, és 90 nap után törli – közös számítógépen használja az Elfelejtés gombot."
     },
     "lookup": {
-      "placeholder": "Cégnév vagy IČO – a többit mi kitöltjük"
+      "placeholder": "Cégnév vagy IČO – a többit mi kitöltjük",
+      "placeholderShort": "Cégnév vagy IČO"
     },
     "requiredLegend": "A csillag * jelöli, mit kell tartalmaznia ennek a bizonylatnak.",
     "addIbanSwift": "IBAN és SWIFT hozzáadása",

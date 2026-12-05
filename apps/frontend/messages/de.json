@@ -7220,7 +7220,8 @@
       "where": "Nur dieser Browser bewahrt sie auf und löscht sie nach 90 Tagen – auf einem gemeinsam genutzten Computer verwenden Sie Vergessen."
     },
     "lookup": {
-      "placeholder": "Firmenname oder IČO – den Rest füllen wir aus"
+      "placeholder": "Firmenname oder IČO – den Rest füllen wir aus",
+      "placeholderShort": "Firmenname oder IČO"
     },
     "requiredLegend": "Ein Sternchen * kennzeichnet, was dieser Beleg enthalten muss.",
     "addIbanSwift": "IBAN und SWIFT hinzufügen",

@@ -7220,7 +7220,8 @@
       "where": "Le păstrează doar acest browser și le șterge după 90 de zile – pe un calculator partajat folosiți Uitați-le."
     },
     "lookup": {
-      "placeholder": "Numele firmei sau IČO – restul îl completăm noi"
+      "placeholder": "Numele firmei sau IČO – restul îl completăm noi",
+      "placeholderShort": "Numele firmei sau IČO"
     },
     "requiredLegend": "Un asterisc * marchează ce trebuie să conțină acest document.",
     "addIbanSwift": "Adăugați IBAN și SWIFT",

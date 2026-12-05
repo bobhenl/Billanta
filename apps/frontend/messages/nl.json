@@ -7220,7 +7220,8 @@
       "where": "Alleen deze browser bewaart ze, en wist ze na 90 dagen – gebruik op een gedeelde computer Vergeten."
     },
     "lookup": {
-      "placeholder": "Bedrijfsnaam of IČO – wij vullen de rest in"
+      "placeholder": "Bedrijfsnaam of IČO – wij vullen de rest in",
+      "placeholderShort": "Bedrijfsnaam of IČO"
     },
     "requiredLegend": "Een sterretje * geeft aan wat dit document moet bevatten.",
     "addIbanSwift": "IBAN en SWIFT toevoegen",

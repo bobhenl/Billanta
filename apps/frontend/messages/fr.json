@@ -7220,7 +7220,8 @@
       "where": "Seul ce navigateur les conserve, et il les supprime après 90 jours – sur un ordinateur partagé, utilisez Les oublier."
     },
     "lookup": {
-      "placeholder": "Nom de l’entreprise ou IČO – nous complétons le reste"
+      "placeholder": "Nom de l’entreprise ou IČO – nous complétons le reste",
+      "placeholderShort": "Nom de l’entreprise ou IČO"
     },
     "requiredLegend": "Un astérisque * signale ce que ce document doit contenir.",
     "addIbanSwift": "Ajouter l’IBAN et le SWIFT",
