@@ -6,9 +6,9 @@ import { AuditService } from "../audit/audit.service";
 import { DbService } from "../db/db.service";
 import { drizzleTx } from "../db/drizzle-tx";
 import { loadPlanSummary } from "../billing/plan.guard";
-import { upgradeFor } from "../billing/plans";
+import { packFor, upgradeFor } from "../billing/plans";
 import { usageLimit, usagePeriod } from "../billing/usage";
-import { consumeUsage } from "../billing/usage.repository";
+import { consumeWithPacks } from "../billing/usage.repository";
 import { generateApiKey, hashApiKey } from "./api-key.util";
 import type { CreateApiKeyDto } from "./dto/create-api-key.dto";
 
@@ -177,8 +177,10 @@ export class ApiKeysService {
       const db = drizzleTx(tx, schema);
       const summary = await loadPlanSummary(db, tenantId, now);
       const limit = usageLimit(summary, "api_requests");
-      const spent = await consumeUsage(db, tenantId, "api_requests", usagePeriod(now), limit);
-      return spent.ok ? null : { limit, used: spent.count, plan: summary ? upgradeFor("api_requests", summary.plan) : null };
+      const { spent, count } = await consumeWithPacks(db, tenantId, "api_requests", usagePeriod(now), limit, "api_requests");
+      return spent
+        ? null
+        : { limit, used: count, plan: summary ? upgradeFor("api_requests", summary.plan) : null, pack: summary ? packFor("api_requests", summary.plan) : null };
     });
     if (refused) {
       throw new HttpException({ error: "api_quota_exceeded", message: "The monthly API quota of this plan is used up", ...refused }, HttpStatus.TOO_MANY_REQUESTS);

@@ -22,9 +22,9 @@ import type { AresContactPrefill } from "../contacts/ares-mapper.util";
 import type { DashboardRole } from "../tenancy/tenant-context.middleware";
 import type { UpdateAiSettingsDto } from "./dto/update-ai-settings.dto";
 import { planSummary } from "../billing/plan-access";
-import { upgradeFor } from "../billing/plans";
+import { packFor, upgradeFor } from "../billing/plans";
 import { remaining, usageLimit, usagePeriod } from "../billing/usage";
-import { consumeUsage, readUsage, refundUsage } from "../billing/usage.repository";
+import { consumeWithPacks, packBalances, readUsage, refundSpent } from "../billing/usage.repository";
 import { assertPlainFile } from "../vault/sealed-files";
 
 type TenantDb = PostgresJsDatabase<typeof schema>;
@@ -363,11 +363,17 @@ export class AiService {
     const summary = planSummary(tenant);
     const limit = usageLimit(summary, "ai_credits");
     const period = usagePeriod();
-    const spent = await consumeUsage(db, tenant.id, "ai_credits", period, limit);
-    if (!spent.ok) {
-      throw new ForbiddenException({ error: "ai_credits_exhausted", limit, used: spent.count, plan: upgradeFor("ai_credits", summary.plan) });
+    const { spent, count } = await consumeWithPacks(db, tenant.id, "ai_credits", period, limit, "ai_credits");
+    if (!spent) {
+      throw new ForbiddenException({
+        error: "ai_credits_exhausted",
+        limit,
+        used: count,
+        plan: upgradeFor("ai_credits", summary.plan),
+        pack: packFor("ai_credits", summary.plan),
+      });
     }
-    const refund = () => refundUsage(db, tenant.id, "ai_credits", period);
+    const refund = () => refundSpent(db, tenant.id, spent);
     try {
       this.countPlatformUse(tenant.id);
     } catch (error) {
@@ -382,7 +388,8 @@ export class AiService {
     const limit = usageLimit(planSummary(tenant), "ai_credits");
     const [row] = await readUsage(db, tenant.id, ["ai_credits"], usagePeriod());
     const used = row?.count ?? 0;
-    return { used, limit, remaining: remaining(limit, used) };
+    const packLeft = (await packBalances(db, tenant.id)).ai_credits ?? 0;
+    return { used, limit, remaining: remaining(limit, used), packLeft };
   }
 
   /** In-memory, per process: enough for the single-VPS deployment; move to Redis if the backend scales out. */
