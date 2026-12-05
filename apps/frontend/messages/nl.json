@@ -11407,6 +11407,10 @@
         "banks": {
           "title": "Banken",
           "body": "Een aanbod voor klanten met een zakelijke rekening, banksynchronisatie en codes met beide merken."
+        },
+        "hosting": {
+          "title": "Hostingproviders",
+          "body": "Gameserver-, web- en VPS-hosts. Een code voor klanten die met hun server geld verdienen, en tegoed voor iedereen die gaat betalen."
         }
       }
     },
@@ -11717,6 +11721,68 @@
       "mailSubject": "Billanta en onze bank",
       "contactTitle": "Laten we praten over een samenwerking",
       "contactBody": "Schrijf ons met de contactpersoon en wat je in gedachten hebt. We maken een voorstel op maat van je bank."
+    },
+    "hosting": {
+      "eyebrow": "Voor hostingproviders",
+      "title": "Facturatie voor klanten die op jouw servers verdienen",
+      "seoTitle": "Partnerprogramma voor gameserver- en webhosts",
+      "lead": "Voor hosts van Minecraft- en andere gameservers, webhosts en VPS-aanbieders. Veel van je klanten verkopen ranks via Tebex, runnen een webshop of factureren klanten. Geef ze facturatie die past, met één code van ons.",
+      "demoButton": "Probeer de demo",
+      "offerTitle": "Wat we jou en je klanten bieden",
+      "offers": {
+        "code": {
+          "title": "Een code voor je klanten",
+          "body": "Eén code voor je klantenportaal, kennisbank, nieuwsbrief of Discord. Klanten melden zich zelf aan."
+        },
+        "benefit": {
+          "title": "Een voordeel dat ze gebruiken",
+          "body": "Een gratis periode of korting op een betaald abonnement, in overleg met jou. Iets concreets naast je hostingpakketten."
+        },
+        "credit": {
+          "title": "Tegoed voor jou",
+          "body": "Voor elk klantbedrijf dat gaat betalen krijg je tegoed (standaard tot {reward} credits, op basis van de eerste betaling)."
+        },
+        "guide": {
+          "title": "Een handleiding voor je klanten",
+          "body": "Een kort artikel over inkomsten uit Tebex of een webshop: wat telt als inkomen, vreemde valuta, de btw-drempel. Gratis te publiceren op je eigen site."
+        },
+        "listing": {
+          "title": "Een plek op onze partnerpagina",
+          "body": "Met jouw toestemming zetten we je bij de partners van Billanta, met een gemarkeerde partnerlink."
+        },
+        "private": {
+          "title": "Klantgegevens blijven van hen",
+          "body": "Je ziet hoeveel klanten er kwamen en hoeveel er betalen. Hun facturen zie je nooit."
+        }
+      },
+      "customers": {
+        "title": "Waar je klanten mee te maken hebben",
+        "lead": "Typische vragen van mensen die verdienen met een server of website:",
+        "points": [
+          "Uitbetalingen van Tebex komen in euro’s, ponden of dollars en moeten voor de belasting naar kronen worden omgerekend.",
+          "Een snel groeiende server of shop kan ongemerkt de drempel voor btw-registratie passeren. Billanta laat zien waar ze staan.",
+          "Sponsors, partners en klanten willen een nette factuur met een QR-betaalcode.",
+          "Inkomsten van platforms komen zonder factuur, maar moeten toch worden vastgelegd."
+        ],
+        "note": "Een import van uitbetalingen van Tebex en BuiltByBit is in voorbereiding."
+      },
+      "faq": [
+        {
+          "q": "Werken jullie alleen met Minecraft-hosts?",
+          "a": "Nee. Elke game-, web- of VPS-host in Tsjechië of Slowakije met klanten die ondernemen is welkom."
+        },
+        {
+          "q": "Kunnen we de code in ons klantenportaal zetten?",
+          "a": "Ja. Je krijgt een link en een QR-code die werken in een klantenportaal, een e-mail of een Discord-bericht."
+        },
+        {
+          "q": "Hebben jullie iets uit onze systemen nodig?",
+          "a": "Nee. Er valt niets te koppelen. Klanten melden zich zelf aan via de link."
+        }
+      ],
+      "mailSubject": "Billanta voor onze hostingklanten",
+      "contactTitle": "Vraag een code aan voor je klanten",
+      "contactBody": "Vertel ons over je hosting en je klanten. We sturen een code, een QR-code en een korte tekst die je kunt gebruiken."
     }
   },
   "adminPosters": {

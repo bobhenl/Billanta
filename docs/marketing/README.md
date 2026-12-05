@@ -32,5 +32,5 @@ e-maily ani DM, žádné automatizace, žádné vyplňování formulářů za ow
    12 měsíců u Vyfakturuj. Rozhodnutí o peněžním affiliate je na
    ownerovi.
 5. **Hostingy a e-shop platformy** mají partnerské programy a zákazníky,
-   kteří podnikají. Stojí za vlastní stránku `/for-hosting` (a případně
-   `/for-sellers`), podobně jako `/for-creators`.
+   kteří podnikají. Stránka `/for-hosting` je hotová (kód pro zákazníky,
+   kredit, návod). Pro e-shop platformy by šla podobná `/for-sellers`.

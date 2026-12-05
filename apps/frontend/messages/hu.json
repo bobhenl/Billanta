@@ -11407,6 +11407,10 @@
         "banks": {
           "title": "Bankok",
           "body": "Ajánlat az üzleti számlás ügyfeleknek, banki szinkronizálás és közös márkajelzésű kódok."
+        },
+        "hosting": {
+          "title": "Tárhelyszolgáltatók",
+          "body": "Játékszerver-, web- és VPS-szolgáltatók. Kód az ügyfeleknek, akik a szerverükön vállalkoznak, és kredit mindenkiért, aki fizetni kezd."
         }
       }
     },
@@ -11717,6 +11721,68 @@
       "mailSubject": "A Billanta és a bankunk",
       "contactTitle": "Beszéljünk a partnerségről",
       "contactBody": "Írjon nekünk a kapcsolattartó megadásával, és arról, mit tervez. A bankjára szabott javaslatot készítünk."
+    },
+    "hosting": {
+      "eyebrow": "Tárhelyszolgáltatóknak",
+      "title": "Számlázás azoknak az ügyfeleknek, akik az Ön szerverein keresnek",
+      "seoTitle": "Partnerprogram játékszerver- és webtárhely-szolgáltatóknak",
+      "lead": "Minecraft- és más játékszerver-szolgáltatóknak, webtárhely- és VPS-szolgáltatóknak. Sok ügyfele Tebexen keresztül árul rangokat, webshopot üzemeltet vagy számlát állít ki ügyfeleinek. Adjon nekik hozzájuk illő számlázást, egyetlen kóddal tőlünk.",
+      "demoButton": "Demó kipróbálása",
+      "offerTitle": "Amit Önnek és ügyfeleinek kínálunk",
+      "offers": {
+        "code": {
+          "title": "Kód az ügyfeleinek",
+          "body": "Egy kód az ügyfélportálra, tudásbázisba, hírlevélbe vagy Discordra. Az ügyfelek maguk regisztrálnak."
+        },
+        "benefit": {
+          "title": "Előny, amit ki is használnak",
+          "body": "Ingyenes időszak vagy kedvezmény egy fizetős csomagra, Önnel egyeztetve. Valami konkrét a tárhelycsomagjai mellé."
+        },
+        "credit": {
+          "title": "Kredit Önnek",
+          "body": "Minden ügyfélcégért, amely fizetni kezd, kreditet kap (alapból legfeljebb {reward} kreditet, az első fizetés alapján)."
+        },
+        "guide": {
+          "title": "Útmutató az ügyfeleinek",
+          "body": "Rövid cikk a Tebexből vagy webshopból származó bevételről: mi számít bevételnek, devizák, az áfahatár. Ingyen közzéteheti a saját oldalán."
+        },
+        "listing": {
+          "title": "Hely a partneroldalunkon",
+          "body": "Az Ön hozzájárulásával felvesszük a Billanta partnerei közé, jelölt partnerlinkkel."
+        },
+        "private": {
+          "title": "Az ügyfelek adatai az övék maradnak",
+          "body": "Látja, hány ügyfél érkezett és hányan fizetnek. A számláikat soha nem látja."
+        }
+      },
+      "customers": {
+        "title": "Amivel az ügyfelei küzdenek",
+        "lead": "Tipikus kérdések azoktól, akik szerverből vagy weboldalból keresnek:",
+        "points": [
+          "A Tebex-kifizetések euróban, fontban vagy dollárban érkeznek, és az adózáshoz koronára kell átszámítani őket.",
+          "Egy gyorsan növő szerver vagy bolt észrevétlenül átlépheti az áfaregisztrációs határt. A Billanta megmutatja, hol tartanak.",
+          "A szponzorok, partnerek és ügyfelek rendes számlát kérnek QR-fizetési kóddal.",
+          "A platformokról érkező bevétel számla nélkül jön, de ugyanúgy nyilván kell tartani."
+        ],
+        "note": "A Tebex- és BuiltByBit-kifizetések importja előkészületben van."
+      },
+      "faq": [
+        {
+          "q": "Csak Minecraft-szolgáltatókkal dolgoznak?",
+          "a": "Nem. Szívesen látunk minden csehországi vagy szlovákiai játékszerver-, web- vagy VPS-szolgáltatót, akinek az ügyfelei vállalkoznak."
+        },
+        {
+          "q": "Betehetjük a kódot az ügyfélportálunkba?",
+          "a": "Igen. Kap egy linket és egy QR-kódot, amelyek működnek ügyfélportálon, e-mailben és Discord-üzenetben is."
+        },
+        {
+          "q": "Szükségük van valamire a rendszereinkből?",
+          "a": "Nem. Nincs mit integrálni. Az ügyfelek a linken keresztül maguk regisztrálnak."
+        }
+      ],
+      "mailSubject": "Billanta a tárhelyügyfeleinknek",
+      "contactTitle": "Kérjen kódot az ügyfeleinek",
+      "contactBody": "Írjon nekünk a tárhelyszolgáltatásáról és az ügyfeleiről. Küldünk kódot, QR-kódot és egy rövid szöveget, amit felhasználhat."
     }
   },
   "adminPosters": {

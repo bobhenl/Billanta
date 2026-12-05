@@ -23,6 +23,8 @@ export const DEMO_AUDIENCES = {
   communities: { kind: 'cz_pausal', preset: 'flatTax', empty: false },
   expats: { kind: 'cz_freelancer', preset: 'flatTax', empty: false },
   banks: { kind: 'cz_vat_sro', preset: 'withAccountant', empty: false },
+  // Hosting customers mostly sell ranks or run a shop on a flat-tax trade licence.
+  hosting: { kind: 'cz_pausal', preset: 'flatTax', empty: false },
   // The segment pages (/for-schools, /for-creators, /events) can link here too.
   schools: { kind: 'cz_freelancer', preset: 'invoicingOnly', empty: true },
   creators: { kind: 'cz_pausal', preset: 'flatTax', empty: false },

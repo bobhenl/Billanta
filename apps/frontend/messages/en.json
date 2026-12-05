@@ -11407,6 +11407,10 @@
         "banks": {
           "title": "Banks",
           "body": "An offer for business-account clients, bank sync and co-branded codes."
+        },
+        "hosting": {
+          "title": "Hosting providers",
+          "body": "Game server, web and VPS hosts. A code for customers who run a business on their server, and credit for every one who starts paying."
         }
       }
     },
@@ -11717,6 +11721,68 @@
       "mailSubject": "Billanta and our bank",
       "contactTitle": "Let's talk about a partnership",
       "contactBody": "Write to us with the contact person and what you have in mind. We prepare a proposal tailored to your bank."
+    },
+    "hosting": {
+      "eyebrow": "For hosting providers",
+      "title": "Invoicing for customers who earn on your servers",
+      "seoTitle": "Partner programme for game server and web hosts",
+      "lead": "For Minecraft and other game server hosts, web hosts and VPS providers. Many of your customers sell ranks through Tebex, run a web shop or invoice clients. Give them invoicing that fits, with one code from us.",
+      "demoButton": "Try the demo",
+      "offerTitle": "What we offer you and your customers",
+      "offers": {
+        "code": {
+          "title": "A code for your customers",
+          "body": "One code for your client area, knowledge base, newsletter or Discord. Customers sign up on their own."
+        },
+        "benefit": {
+          "title": "A perk they will use",
+          "body": "A free period or a discount on a paid plan, agreed with you. Something concrete to list next to your hosting plans."
+        },
+        "credit": {
+          "title": "Credit for you",
+          "body": "For every customer company that starts paying, you get credit (by default up to {reward} credits, based on the first payment)."
+        },
+        "guide": {
+          "title": "A guide for your customers",
+          "body": "A short article on income from Tebex or a web shop: what counts as income, foreign currency, the VAT threshold. Free to publish on your site."
+        },
+        "listing": {
+          "title": "A spot on our partner page",
+          "body": "With your consent we list you among Billanta partners, with a disclosed partner link."
+        },
+        "private": {
+          "title": "Customer data stays theirs",
+          "body": "You see how many customers came and how many pay. You never see their invoices."
+        }
+      },
+      "customers": {
+        "title": "What your customers deal with",
+        "lead": "Typical questions from people who earn on a server or a website:",
+        "points": [
+          "Tebex payouts arrive in euros, pounds or dollars and have to be converted to crowns for tax.",
+          "A server or shop that grows fast can cross the VAT registration threshold without noticing. Billanta shows where they stand.",
+          "Sponsors, partners and clients want a proper invoice with a QR payment code.",
+          "Income from platforms comes without an invoice, but it still has to be recorded."
+        ],
+        "note": "An import of Tebex and BuiltByBit payouts is in the works."
+      },
+      "faq": [
+        {
+          "q": "Do you only work with Minecraft hosts?",
+          "a": "No. Any game server, web or VPS host in Czechia or Slovakia whose customers run a business is welcome."
+        },
+        {
+          "q": "Can we put the code in our client area?",
+          "a": "Yes. You get a link and a QR code that work in a client area, an e-mail or a Discord message."
+        },
+        {
+          "q": "Do you need anything from our systems?",
+          "a": "No. There is nothing to integrate. Customers sign up through the link themselves."
+        }
+      ],
+      "mailSubject": "Billanta for our hosting customers",
+      "contactTitle": "Get a code for your customers",
+      "contactBody": "Tell us about your hosting and your customers. We will send a code, a QR code and a short text you can use."
     }
   },
   "adminPosters": {

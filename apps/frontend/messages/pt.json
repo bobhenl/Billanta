@@ -11407,6 +11407,10 @@
         "banks": {
           "title": "Bancos",
           "body": "Uma oferta para clientes com conta empresarial, sincronização bancária e códigos com as duas marcas."
+        },
+        "hosting": {
+          "title": "Fornecedores de alojamento",
+          "body": "Alojamento de servidores de jogos, web e VPS. Um código para clientes que ganham dinheiro com o servidor e crédito por cada um que comece a pagar."
         }
       }
     },
@@ -11717,6 +11721,68 @@
       "mailSubject": "A Billanta e o nosso banco",
       "contactTitle": "Vamos falar sobre uma parceria",
       "contactBody": "Escreva-nos com a pessoa de contacto e o que tem em mente. Preparamos uma proposta à medida do seu banco."
+    },
+    "hosting": {
+      "eyebrow": "Para fornecedores de alojamento",
+      "title": "Faturação para os clientes que ganham dinheiro nos seus servidores",
+      "seoTitle": "Programa de parceiros para alojamento de jogos e web",
+      "lead": "Para alojamentos de Minecraft e outros servidores de jogos, alojamento web e fornecedores de VPS. Muitos dos seus clientes vendem ranks através do Tebex, têm uma loja online ou faturam a clientes. Dê-lhes uma faturação à medida, com um só código nosso.",
+      "demoButton": "Experimentar a demo",
+      "offerTitle": "O que oferecemos a si e aos seus clientes",
+      "offers": {
+        "code": {
+          "title": "Um código para os seus clientes",
+          "body": "Um código para a área de cliente, base de conhecimento, newsletter ou Discord. Os clientes registam-se sozinhos."
+        },
+        "benefit": {
+          "title": "Uma vantagem que vão usar",
+          "body": "Um período grátis ou um desconto num plano pago, combinado consigo. Algo concreto ao lado dos seus planos de alojamento."
+        },
+        "credit": {
+          "title": "Crédito para si",
+          "body": "Por cada empresa cliente que comece a pagar recebe crédito (por defeito até {reward} créditos, conforme o primeiro pagamento)."
+        },
+        "guide": {
+          "title": "Um guia para os seus clientes",
+          "body": "Um artigo curto sobre receitas do Tebex ou de uma loja online: o que conta como receita, moeda estrangeira, o limiar do IVA. Pode publicá-lo grátis no seu site."
+        },
+        "listing": {
+          "title": "Um lugar na nossa página de parceiros",
+          "body": "Com o seu consentimento, listamo-lo entre os parceiros da Billanta, com um link de parceiro assinalado."
+        },
+        "private": {
+          "title": "Os dados dos clientes continuam deles",
+          "body": "Vê quantos clientes chegaram e quantos pagam. Nunca vê as faturas deles."
+        }
+      },
+      "customers": {
+        "title": "Com o que lidam os seus clientes",
+        "lead": "Perguntas típicas de quem ganha dinheiro com um servidor ou um site:",
+        "points": [
+          "Os pagamentos do Tebex chegam em euros, libras ou dólares e têm de ser convertidos em coroas para efeitos fiscais.",
+          "Um servidor ou loja que cresce depressa pode ultrapassar sem dar conta o limiar de registo de IVA. A Billanta mostra onde estão.",
+          "Patrocinadores, parceiros e clientes querem uma fatura em ordem com código QR de pagamento.",
+          "As receitas das plataformas chegam sem fatura, mas têm de ser registadas na mesma."
+        ],
+        "note": "Está em preparação uma importação de pagamentos do Tebex e do BuiltByBit."
+      },
+      "faq": [
+        {
+          "q": "Só trabalham com alojamentos de Minecraft?",
+          "a": "Não. Qualquer alojamento de jogos, web ou VPS na Chéquia ou na Eslováquia cujos clientes tenham um negócio é bem-vindo."
+        },
+        {
+          "q": "Podemos pôr o código na nossa área de cliente?",
+          "a": "Sim. Recebe um link e um código QR que funcionam numa área de cliente, num e-mail ou numa mensagem no Discord."
+        },
+        {
+          "q": "Precisam de algo dos nossos sistemas?",
+          "a": "Não. Não há nada para integrar. Os clientes registam-se sozinhos através do link."
+        }
+      ],
+      "mailSubject": "Billanta para os nossos clientes de alojamento",
+      "contactTitle": "Obtenha um código para os seus clientes",
+      "contactBody": "Fale-nos do seu alojamento e dos seus clientes. Enviamos um código, um código QR e um texto curto que pode usar."
     }
   },
   "adminPosters": {

@@ -11410,6 +11410,10 @@
         "banks": {
           "title": "Banky",
           "body": "Ponuka pre klientov s podnikateľským účtom, prepojenie s bankou a spoločné kódy."
+        },
+        "hosting": {
+          "title": "Hostingy",
+          "body": "Herné, webové aj VPS hostingy. Kód pre zákazníkov, ktorí na serveri podnikajú, a kredit za každého, kto začne platiť."
         }
       }
     },
@@ -11720,6 +11724,68 @@
       "mailSubject": "Billanta a naša banka",
       "contactTitle": "Porozprávajme sa o partnerstve",
       "contactBody": "Napíšte nám kontaktnú osobu a čo máte na mysli. Pripravíme návrh na mieru vašej banke."
+    },
+    "hosting": {
+      "eyebrow": "Pre hostingy",
+      "title": "Fakturácia pre zákazníkov, ktorí na vašich serveroch zarábajú",
+      "seoTitle": "Partnerský program pre herné a webové hostingy",
+      "lead": "Pre hostingy Minecraftu a ďalších herných serverov, webhostingy a poskytovateľov VPS. Veľa vašich zákazníkov predáva VIP cez Tebex, prevádzkuje e-shop alebo fakturuje klientom. Dajte im fakturáciu, ktorá im sedí, s jedným kódom od nás.",
+      "demoButton": "Vyskúšať demo",
+      "offerTitle": "Čo ponúkame vám a vašim zákazníkom",
+      "offers": {
+        "code": {
+          "title": "Kód pre vašich zákazníkov",
+          "body": "Jeden kód do klientskej zóny, znalostnej bázy, newslettra alebo na Discord. Zákazníci sa registrujú sami."
+        },
+        "benefit": {
+          "title": "Výhoda, ktorú využijú",
+          "body": "Obdobie zadarmo alebo zľava na platený tarif, na ktorej sa dohodneme. Konkrétny benefit, ktorý môžete uviesť vedľa svojich tarifov."
+        },
+        "credit": {
+          "title": "Kredit pre vás",
+          "body": "Za každú firmu zákazníka, ktorá začne platiť, získate kredit (štandardne až {reward} kreditov podľa prvej platby)."
+        },
+        "guide": {
+          "title": "Návod pre vašich zákazníkov",
+          "body": "Krátky článok o príjmoch z Tebexu alebo z e-shopu: čo je príjem, cudzia mena, hranica pre DPH. Môžete ho zadarmo zverejniť u seba."
+        },
+        "listing": {
+          "title": "Miesto na našej stránke partnerov",
+          "body": "S vaším súhlasom vás uvedieme medzi partnermi Billanty, s označeným partnerským odkazom."
+        },
+        "private": {
+          "title": "Dáta zákazníkov zostávajú ich",
+          "body": "Uvidíte, koľko zákazníkov prišlo a koľkí platia. Ich faktúry neuvidíte nikdy."
+        }
+      },
+      "customers": {
+        "title": "S čím sa vaši zákazníci stretávajú",
+        "lead": "Typické otázky ľudí, ktorí zarábajú na serveri alebo na webe:",
+        "points": [
+          "Výplaty z Tebexu prichádzajú v eurách, librách alebo dolároch a niekedy ich treba prepočítať.",
+          "Server alebo e-shop, ktorý rýchlo rastie, môže nepozorovane prekročiť hranicu pre registráciu k DPH. Billanta ukáže, ako na tom sú.",
+          "Sponzori, partneri a klienti chcú riadnu faktúru s QR platbou.",
+          "Príjmy z platforiem prichádzajú bez faktúry, ale evidovať sa musia rovnako."
+        ],
+        "note": "Import výplat z Tebexu a BuiltByBitu pripravujeme."
+      },
+      "faq": [
+        {
+          "q": "Spolupracujete len s hostingami Minecraftu?",
+          "a": "Nie. Vítame každý herný, webový alebo VPS hosting na Slovensku aj v Česku, ktorého zákazníci podnikajú."
+        },
+        {
+          "q": "Môžeme kód dať do klientskej zóny?",
+          "a": "Áno. Dostanete odkaz a QR kód, ktoré fungujú v klientskej zóne, v e-maile aj v správe na Discorde."
+        },
+        {
+          "q": "Potrebujete niečo z našich systémov?",
+          "a": "Nie. Nič sa neintegruje. Zákazníci sa cez odkaz zaregistrujú sami."
+        }
+      ],
+      "mailSubject": "Billanta pre zákazníkov nášho hostingu",
+      "contactTitle": "Získajte kód pre svojich zákazníkov",
+      "contactBody": "Napíšte nám o svojom hostingu a zákazníkoch. Pošleme kód, QR a krátky text, ktorý môžete použiť."
     }
   },
   "adminPosters": {

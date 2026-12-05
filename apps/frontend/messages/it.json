@@ -11407,6 +11407,10 @@
         "banks": {
           "title": "Banche",
           "body": "Un'offerta per i clienti con conto business, sincronizzazione bancaria e codici co-branded."
+        },
+        "hosting": {
+          "title": "Provider di hosting",
+          "body": "Hosting di server di gioco, web e VPS. Un codice per i clienti che guadagnano con il loro server e credito per ognuno che inizia a pagare."
         }
       }
     },
@@ -11717,6 +11721,68 @@
       "mailSubject": "Billanta e la nostra banca",
       "contactTitle": "Parliamo di una partnership",
       "contactBody": "Ci scriva indicando la persona di riferimento e ciò che ha in mente. Prepariamo una proposta su misura per la vostra banca."
+    },
+    "hosting": {
+      "eyebrow": "Per i provider di hosting",
+      "title": "Fatturazione per i clienti che guadagnano sui vostri server",
+      "seoTitle": "Programma partner per hosting di giochi e siti web",
+      "lead": "Per gli hosting di Minecraft e altri server di gioco, gli hosting web e i provider di VPS. Molti dei vostri clienti vendono gradi tramite Tebex, gestiscono un negozio online o fatturano ai clienti. Date loro una fatturazione adatta, con un solo codice da parte nostra.",
+      "demoButton": "Prova la demo",
+      "offerTitle": "Cosa offriamo a voi e ai vostri clienti",
+      "offers": {
+        "code": {
+          "title": "Un codice per i vostri clienti",
+          "body": "Un codice per l’area clienti, la knowledge base, la newsletter o Discord. I clienti si registrano da soli."
+        },
+        "benefit": {
+          "title": "Un vantaggio che useranno",
+          "body": "Un periodo gratuito o uno sconto su un piano a pagamento, concordato con voi. Qualcosa di concreto accanto ai vostri piani di hosting."
+        },
+        "credit": {
+          "title": "Credito per voi",
+          "body": "Per ogni azienda cliente che inizia a pagare ricevete credito (di norma fino a {reward} crediti, in base al primo pagamento)."
+        },
+        "guide": {
+          "title": "Una guida per i vostri clienti",
+          "body": "Un breve articolo sui ricavi da Tebex o da un negozio online: cosa conta come ricavo, valute estere, la soglia IVA. Pubblicabile gratis sul vostro sito."
+        },
+        "listing": {
+          "title": "Un posto nella nostra pagina partner",
+          "body": "Con il vostro consenso vi elenchiamo tra i partner di Billanta, con un link partner segnalato."
+        },
+        "private": {
+          "title": "I dati dei clienti restano loro",
+          "body": "Vedete quanti clienti sono arrivati e quanti pagano. Le loro fatture non le vedete mai."
+        }
+      },
+      "customers": {
+        "title": "Con cosa hanno a che fare i vostri clienti",
+        "lead": "Domande tipiche di chi guadagna con un server o un sito:",
+        "points": [
+          "I pagamenti di Tebex arrivano in euro, sterline o dollari e vanno convertiti in corone ai fini fiscali.",
+          "Un server o un negozio che cresce in fretta può superare senza accorgersene la soglia di registrazione IVA. Billanta mostra a che punto sono.",
+          "Sponsor, partner e clienti vogliono una fattura regolare con codice QR di pagamento.",
+          "I ricavi dalle piattaforme arrivano senza fattura, ma vanno comunque registrati."
+        ],
+        "note": "Un’importazione dei pagamenti di Tebex e BuiltByBit è in preparazione."
+      },
+      "faq": [
+        {
+          "q": "Lavorate solo con hosting di Minecraft?",
+          "a": "No. Ogni hosting di giochi, web o VPS in Cechia o Slovacchia i cui clienti hanno un’attività è il benvenuto."
+        },
+        {
+          "q": "Possiamo mettere il codice nell’area clienti?",
+          "a": "Sì. Ricevete un link e un codice QR che funzionano in un’area clienti, in un’e-mail o in un messaggio Discord."
+        },
+        {
+          "q": "Vi serve qualcosa dai nostri sistemi?",
+          "a": "No. Non c’è nulla da integrare. I clienti si registrano da soli tramite il link."
+        }
+      ],
+      "mailSubject": "Billanta per i nostri clienti di hosting",
+      "contactTitle": "Ottenete un codice per i vostri clienti",
+      "contactBody": "Raccontateci del vostro hosting e dei vostri clienti. Vi mandiamo un codice, un codice QR e un breve testo da usare."
     }
   },
   "adminPosters": {

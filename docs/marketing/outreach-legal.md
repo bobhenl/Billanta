@@ -60,15 +60,81 @@ Zdroj: [Podnikajte.sk](https://www.podnikajte.sk/zakonne-povinnosti-podnikatela/
 
 ## Zprávy přes sociální sítě
 
-Předběžně, rozbor k DM ještě nebyl dokončený:
+**Závěr: DM je pro zákon totéž co e-mail.** Rozhodnutí ÚOOÚ přímo o DM
+na Instagramu nebo LinkedInu jsem nenašel, ale znění zákona i praxe
+úřadu ukazují jedním směrem:
 
-- § 7 zákona 480/2004 mluví o elektronické poště. Jestli pod ni ÚOOÚ
-  počítá i DM na sociálních sítích, jsem zatím neověřil. Bezpečnější je
-  počítat s tím, že ano, a psát DM stejně opatrně jako e-mail: osobně,
-  jednou, s možností odmítnout.
-- Pravidla platforem jsou ve skutečnosti přísnější než zákon: hromadné
-  nebo automatické DM vedou k omezení nebo zablokování firemního profilu.
-- YouTube soukromé zprávy nemá.
+- **Definice:** § 2 písm. b) zákona 480/2004 bere jako elektronickou
+  poštu každou textovou, hlasovou nebo obrazovou zprávu poslanou přes
+  veřejnou síť, která se uloží, dokud si ji příjemce nevyzvedne. To
+  přesně sedí na DM na Instagramu, X, LinkedInu i Discordu. Stejně to
+  definuje směrnice ePrivacy (čl. 2 písm. h).
+- **ÚOOÚ** v otázkách a odpovědích pro e-shopy uvádí „zprávy na
+  sociálních sítích“ mezi kanály obchodních sdělení, hned po e-mailu a
+  SMS.
+- **Soudní dvůr EU** (C-102/20 StWL, 2021) vykládá elektronickou poštu
+  podle toho, co zpráva dělá, ne podle kanálu.
+- **Zákon o digitální ekonomice** podle komentáře na epravo.cz výslovně
+  počítá se zprávami „na sociálních sítích či v komunikačních
+  aplikacích“. Pokuty mají vzrůst až na 20 mil. € nebo 4 % obratu.
+  Výjimka pro vlastní zákazníky se zúží (odhlášení hned od prvního
+  kontaktu, nejdéle dva roky od poslední zprávy).
+- **Slovensko:** § 116 zákona 452/2021 má stejnou širokou definici.
+  Výjimka pro zveřejněný kontakt podnikatele platí i tady, ale jen pro
+  podnikatele (SZČO, firma). Kontakt soukromé osoby na sociální síti pod
+  ni nespadá.
+- **Co zůstává otevřené:** jestli je jedna osobně napsaná poptávka
+  placené spolupráce vůbec obchodní sdělení. Může jít spíš o poptávku
+  služby. Nabídka affiliate (tvůrce má propagovat náš produkt) má k
+  reklamě blíž. Judikaturu k tomu jsem nenašel, rozhodne advokát.
+
+**Pravidla platforem jsou v praxi přísnější než zákon:**
+
+| Síť | Co platí pro DM |
+|---|---|
+| Instagram | Cizímu člověku jde poslat jen jedna textová žádost o zprávu, další až po přijetí. Oficiální denní limit Meta nezveřejňuje. Omezení spouští hlavně nahlášení spamu. |
+| X | Zakázané hromadné, agresivní a automatické nevyžádané DM. |
+| TikTok | DM jen od 16 let, u 16–17letých jsou ve výchozím stavu vypnuté. Dospělým většinou píšou jen přátelé, studené DM často nejde poslat vůbec. |
+| LinkedIn | Zakázané necílené a zjevně nechtěné obchodní zprávy a reklama v pozvánkách. Zdarma jen 5 pozvánek s poznámkou měsíčně. |
+| Discord | Zakázané nevyžádané hromadné zprávy a reklama v DM. Filtr spamu od cizích je zapnutý. |
+| Twitch | Šeptání od cizích jde zablokovat, nové účty mají přísnější limity. |
+| Kick | Zakázaný spam a podvody, pravidla přímo pro DM jsem nenašel. |
+| YouTube | Soukromé zprávy nemá. |
+
+Profil omezí hlavně: nový účet, který píše hodně cizím lidem, stejný
+text všem, odkaz v první zprávě, málo odpovědí a nahlášení „tohoto
+člověka neznám“.
+
+**Jak psát DM, aby to bylo co nejčistší:**
+
+1. **Nejdřív zveřejněný obchodní kontakt.** Adresa nebo formulář pro
+   spolupráce, media kit, agentura. Když tvůrce kontakt sám nabízí, je
+   zpráva blíž odpovědi než reklamě.
+2. **DM jen jedna, krátká a osobní, bez reklamy.** Zeptat se, jestli
+   berou placenou spolupráci a kam poslat podrobnosti. Žádný popis
+   produktu, žádný odkaz, žádný follow-up, když neodpoví. Jasně napsat,
+   že jde o obchodní dotaz od Billanty.
+3. **Jen dospělí.** Na TikToku a Twitchi to hlídat zvlášť.
+4. **Přednost mají tvůrci, kteří podnikají** (IČO, firma). Na
+   Slovensku je to právní rozdíl, v Česku aspoň snižuje riziko.
+5. **`do_not_contact` platí napříč sítěmi.** Kdo odmítne na Instagramu,
+   nedostane zprávu ani na X.
+6. **U každého kontaktu zapsat, kde a jak jsme ho našli** (kvůli GDPR).
+7. **Nové profily zahřát** (viz [outreach-plan.md](outreach-plan.md)),
+   psát jen pár DM denně, žádné nástroje na automatizaci.
+
+Zdroje:
+[480/2004 Sb.](https://www.zakonyprolidi.cz/cs/2004-480),
+[ÚOOÚ – informace pro e-shopy](https://uoou.gov.cz/profesional/qa-otazky-a-odpovedi/informace-pro-e-shopy),
+[epravo.cz – obchodní sdělení podle návrhu zákona o digitální ekonomice](https://www.epravo.cz/top/clanky/regulace-obchodnich-sdeleni-ve-staronovem-kabate-podle-navrhu-zakona-o-digitalni-ekonomice-118675.html),
+[C-102/20 StWL](https://www.thomashelbing.com/en/wissen/dsgvo-hub/rechtsprechung/1.4.35-eugh-stwl-pegnitz),
+[Halada & Partners k § 116](https://haladapartners.sk/blog/pravna-uprava-priameho-marketingu-formou-nevyziadanej-posty),
+[Instagram](https://www.engadget.com/instagram-fights-dm-spam-with-limits-on-text-and-photos-165013992.html),
+[X](https://help.x.com/rules-and-policies/platform-manipulation),
+[TikTok](https://support.tiktok.com/en/using-tiktok/messaging-and-notifications/direct-message-settings),
+[LinkedIn](https://www.linkedin.com/legal/professional-community-policies),
+[Discord](https://discord.com/guidelines),
+[Twitch](https://dev.twitch.tv/docs/chat/whispers/).
 
 ## GDPR: seznam kontaktů
 

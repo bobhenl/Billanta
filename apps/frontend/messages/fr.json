@@ -11407,6 +11407,10 @@
         "banks": {
           "title": "Banques",
           "body": "Une offre pour les titulaires d’un compte professionnel, la synchronisation bancaire et des codes co-brandés."
+        },
+        "hosting": {
+          "title": "Hébergeurs",
+          "body": "Hébergeurs de serveurs de jeu, web et VPS. Un code pour les clients qui gagnent de l’argent avec leur serveur, et un crédit pour chacun qui commence à payer."
         }
       }
     },
@@ -11717,6 +11721,68 @@
       "mailSubject": "Billanta et notre banque",
       "contactTitle": "Parlons d’un partenariat",
       "contactBody": "Écrivez-nous en indiquant la personne à contacter et ce que vous envisagez. Nous préparons une proposition adaptée à votre banque."
+    },
+    "hosting": {
+      "eyebrow": "Pour les hébergeurs",
+      "title": "La facturation pour les clients qui gagnent leur vie sur vos serveurs",
+      "seoTitle": "Programme partenaire pour hébergeurs de jeux et de sites web",
+      "lead": "Pour les hébergeurs de serveurs Minecraft et d’autres jeux, les hébergeurs web et les fournisseurs de VPS. Beaucoup de vos clients vendent des grades via Tebex, tiennent une boutique en ligne ou facturent des clients. Offrez-leur une facturation adaptée, avec un seul code de notre part.",
+      "demoButton": "Essayer la démo",
+      "offerTitle": "Ce que nous offrons à vous et à vos clients",
+      "offers": {
+        "code": {
+          "title": "Un code pour vos clients",
+          "body": "Un code pour votre espace client, votre base de connaissances, votre newsletter ou Discord. Les clients s’inscrivent eux-mêmes."
+        },
+        "benefit": {
+          "title": "Un avantage qu’ils utiliseront",
+          "body": "Une période gratuite ou une remise sur un forfait payant, convenue avec vous. Quelque chose de concret à côté de vos offres d’hébergement."
+        },
+        "credit": {
+          "title": "Du crédit pour vous",
+          "body": "Pour chaque entreprise cliente qui commence à payer, vous recevez du crédit (par défaut jusqu’à {reward} crédits, selon le premier paiement)."
+        },
+        "guide": {
+          "title": "Un guide pour vos clients",
+          "body": "Un court article sur les revenus de Tebex ou d’une boutique en ligne : ce qui compte comme revenu, les devises, le seuil de TVA. À publier gratuitement chez vous."
+        },
+        "listing": {
+          "title": "Une place sur notre page partenaires",
+          "body": "Avec votre accord, nous vous listons parmi les partenaires de Billanta, avec un lien partenaire signalé."
+        },
+        "private": {
+          "title": "Les données des clients restent les leurs",
+          "body": "Vous voyez combien de clients sont venus et combien paient. Vous ne voyez jamais leurs factures."
+        }
+      },
+      "customers": {
+        "title": "Ce que vivent vos clients",
+        "lead": "Questions typiques de ceux qui gagnent de l’argent avec un serveur ou un site :",
+        "points": [
+          "Les versements Tebex arrivent en euros, en livres ou en dollars et doivent être convertis en couronnes pour l’impôt.",
+          "Un serveur ou une boutique qui grandit vite peut dépasser sans s’en rendre compte le seuil d’immatriculation à la TVA. Billanta montre où ils en sont.",
+          "Les sponsors, partenaires et clients veulent une vraie facture avec un code QR de paiement.",
+          "Les revenus des plateformes arrivent sans facture, mais doivent quand même être enregistrés."
+        ],
+        "note": "Un import des versements Tebex et BuiltByBit est en préparation."
+      },
+      "faq": [
+        {
+          "q": "Travaillez-vous seulement avec des hébergeurs Minecraft ?",
+          "a": "Non. Tout hébergeur de jeux, web ou VPS en Tchéquie ou en Slovaquie dont les clients ont une activité est le bienvenu."
+        },
+        {
+          "q": "Pouvons-nous mettre le code dans notre espace client ?",
+          "a": "Oui. Vous recevez un lien et un code QR qui fonctionnent dans un espace client, un e-mail ou un message Discord."
+        },
+        {
+          "q": "Avez-vous besoin de quelque chose de nos systèmes ?",
+          "a": "Non. Il n’y a rien à intégrer. Les clients s’inscrivent eux-mêmes via le lien."
+        }
+      ],
+      "mailSubject": "Billanta pour nos clients d’hébergement",
+      "contactTitle": "Obtenez un code pour vos clients",
+      "contactBody": "Parlez-nous de votre hébergement et de vos clients. Nous vous envoyons un code, un code QR et un court texte à utiliser."
     }
   },
   "adminPosters": {
