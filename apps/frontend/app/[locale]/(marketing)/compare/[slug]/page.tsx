@@ -30,7 +30,8 @@ export function generateStaticParams({ params }: { params: { locale: string } })
   return comparedBrandsFor(params.locale).map((b) => ({ slug: b.key }));
 }
 
-export const dynamicParams = false;
+// No `dynamicParams = false`: with the memory cacheHandler a cold cache made Next
+// answer every prerendered slug with a cached 404. Unknown slugs hit notFound() below.
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { locale, slug } = await params;

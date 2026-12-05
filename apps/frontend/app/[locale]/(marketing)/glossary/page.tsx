@@ -1,11 +1,10 @@
-import { FULL_LOCALES } from '@/i18n/locales';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { ChipRow, chipClass } from '@/components/chip-row';
 import { SignupCta } from '@/components/public-tools/parts';
 import { glossaryTermsFor, type GlossaryMarket } from '@/lib/glossary';
-import { glossaryText } from '@/lib/glossary-content';
+import { GLOSSARY_LOCALES, glossaryText } from '@/lib/glossary-content';
 import { breadcrumbLd, jsonLd, publicPageMetadata } from '@/lib/seo';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 
@@ -25,7 +24,7 @@ const GROUPS: { market: GlossaryMarket; key: 'groupBoth' | 'groupCz' | 'groupSk'
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'glossaryPages' });
-  return publicPageMetadata({ locale, path: '/glossary', title: t('indexTitle'), description: t('indexDescription'), locales: FULL_LOCALES });
+  return publicPageMetadata({ locale, path: '/glossary', title: t('indexTitle'), description: t('indexDescription'), locales: GLOSSARY_LOCALES });
 }
 
 export default async function GlossaryHub({ params }: { params: Promise<Params> }) {

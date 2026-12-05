@@ -36,7 +36,8 @@ export function generateStaticParams() {
   return SCHOOL_LESSONS.map((l) => ({ slug: l.slug }));
 }
 
-export const dynamicParams = false;
+// No `dynamicParams = false`: with the memory cacheHandler a cold cache made Next
+// answer every prerendered slug with a cached 404. Unknown slugs hit notFound() below.
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const { locale, slug } = await params;

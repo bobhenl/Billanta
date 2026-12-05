@@ -28,7 +28,8 @@ export function generateStaticParams() {
   return GLOSSARY.map((term) => ({ slug: term.slug }));
 }
 
-export const dynamicParams = false;
+// No `dynamicParams = false`: with the memory cacheHandler a cold cache made Next
+// answer every prerendered slug with a cached 404. Unknown slugs hit notFound() below.
 
 /** The language a one-country term is written in. */
 function originalLocale(term: GlossaryTerm): string {

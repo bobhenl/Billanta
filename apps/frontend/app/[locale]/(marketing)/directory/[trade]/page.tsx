@@ -18,7 +18,8 @@ export function generateStaticParams() {
   return DIRECTORY_TRADES.map((trade) => ({ trade }));
 }
 
-export const dynamicParams = false;
+// No `dynamicParams = false`: with the memory cacheHandler a cold cache made Next
+// answer every prerendered slug with a cached 404. Unknown slugs hit notFound() below.
 
 const listingsOf = async (trade: string) => (await fetchDirectory()).filter((l) => l.trade === trade);
 

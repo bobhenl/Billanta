@@ -127,7 +127,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       operatingSystem: 'Web',
       description: t('seo.description'),
       url: `${SITE_URL}/${locale}`,
-      inLanguage: ['cs', 'sk', 'en'],
+      inLanguage: routing.locales,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'CZK' }
     },
     {

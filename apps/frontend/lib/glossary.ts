@@ -1,4 +1,4 @@
-import { FULL_LOCALES, contentLocale } from '@/i18n/locales';
+import { GLOSSARY_LOCALES } from '@/lib/glossary-content';
 
 /**
  * Public glossary (/glossary and /glossary/[slug]): one short page per term.
@@ -367,13 +367,12 @@ export function getGlossaryTerm(slug: string): GlossaryTerm | undefined {
 export function glossaryLocales(term: Pick<GlossaryTerm, 'market'>): readonly string[] {
   if (term.market === 'cz') return ['cs'];
   if (term.market === 'sk') return ['sk'];
-  // The texts exist in cs/sk/en only; another language shows the English one, which is not indexed there.
-  return FULL_LOCALES;
+  return GLOSSARY_LOCALES;
 }
 
-/** Languages the term has a full text in (en always; the term's own country language). */
+/** Languages the term has a full text in (every non-CZ/SK language explains both markets; cs and sk their own). */
 export function glossaryHasText(term: Pick<GlossaryTerm, 'market'>, locale: string): boolean {
-  if (contentLocale(locale) === 'en' || term.market === 'both') return true;
+  if ((locale !== 'cs' && locale !== 'sk') || term.market === 'both') return true;
   return (term.market === 'cz' && locale === 'cs') || (term.market === 'sk' && locale === 'sk');
 }
 

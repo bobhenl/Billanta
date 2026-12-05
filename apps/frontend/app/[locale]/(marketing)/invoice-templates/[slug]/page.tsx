@@ -22,7 +22,8 @@ import { cn } from '@/lib/utils';
 type Params = { locale: string; slug: string };
 type Field = { name: string; text: string; rule?: string };
 
-export const dynamicParams = false;
+// No `dynamicParams = false`: with the memory cacheHandler a cold cache made Next
+// answer every prerendered slug with a cached 404. Unknown slugs hit notFound() below.
 
 export function generateStaticParams() {
   return TEMPLATES.map((x) => ({ slug: x.slug }));

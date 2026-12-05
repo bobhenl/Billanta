@@ -4,6 +4,7 @@ import { routing } from '@/i18n/routing';
 import { comparedPages } from '@/lib/competitors';
 import { FEATURE_PAGES } from '@/lib/feature-pages';
 import { GLOSSARY, glossaryLocales } from '@/lib/glossary';
+import { GLOSSARY_LOCALES } from '@/lib/glossary-content';
 import { CALCULATORS, GUIDES, GUIDES_HUB_LOCALES, REMINDERS, TEMPLATES } from '@/lib/public-tools';
 import { fetchBlogSitemap } from '@/lib/blog';
 import { getAllMunicipalities, isIndexedMunicipality, municipalityLocale } from '@/lib/municipalities';
@@ -100,7 +101,7 @@ const STATIC_ENTRIES: UrlEntry[] = [
   { path: '/guides', changeFrequency: 'monthly', priority: 0.6, locales: GUIDES_HUB_LOCALES },
   ...GUIDES.map((g): UrlEntry => ({ path: '/guides/' + g.slug, changeFrequency: 'monthly', priority: 0.7, locales: g.locales })),
   // Glossary: one-country terms only in their own language (lib/glossary.ts).
-  { path: '/glossary', changeFrequency: 'monthly', priority: 0.6, locales: FULL_LOCALES },
+  { path: '/glossary', changeFrequency: 'monthly', priority: 0.6, locales: GLOSSARY_LOCALES },
   ...GLOSSARY.map((term): UrlEntry => ({ path: '/glossary/' + term.slug, changeFrequency: 'monthly', priority: 0.6, locales: glossaryLocales(term) })),
   // Invoice templates: cs/en follow Czech law, sk Slovak law.
   { path: '/invoice-templates', changeFrequency: 'monthly', priority: 0.8 },
