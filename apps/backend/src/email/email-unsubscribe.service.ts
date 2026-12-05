@@ -6,6 +6,7 @@ import { DbService } from "../db/db.service";
 import { drizzleTx } from "../db/drizzle-tx";
 import { mergeNotificationPrefs, notificationPrefsOf } from "../notifications/notification-prefs";
 import { isUnsubscribed, unsubscribePatch } from "./email-types";
+import { verifyFeedbackUnsubscribeToken } from "../feedback/feedback-email";
 import { verifyNewsletterUnsubscribeToken } from "../newsletter/newsletter-token";
 import { unsubscribeSecret, verifyUnsubscribeToken, type UnsubscribeClaims } from "./unsubscribe-token";
 
@@ -15,19 +16,24 @@ import { unsubscribeSecret, verifyUnsubscribeToken, type UnsubscribeClaims } fro
  * other prefs write; nothing here can touch another tenant or member.
  *
  * Newsletter footers use the same page with their own token kind (it names a
- * subscriber of the global newsletter_subscribers table, not a member).
+ * subscriber of the global newsletter_subscribers table, not a member), and
+ * so do feedback status e-mails (it names a user; users has no RLS).
  */
 @Injectable()
 export class EmailUnsubscribeService {
   constructor(private readonly dbService: DbService) {}
 
-  private claimsOf(token: string): UnsubscribeClaims | { type: "newsletter"; subscriberId: string } {
+  private claimsOf(
+    token: string,
+  ): UnsubscribeClaims | { type: "newsletter"; subscriberId: string } | { type: "feedback_status"; userId: string } {
     const secret = unsubscribeSecret();
     if (!secret) throw new ServiceUnavailableException("unsubscribe_unavailable");
     const claims = verifyUnsubscribeToken(token, secret);
     if (claims) return claims;
     const subscriberId = verifyNewsletterUnsubscribeToken(token, secret);
     if (subscriberId) return { type: "newsletter", subscriberId };
+    const userId = verifyFeedbackUnsubscribeToken(token, secret);
+    if (userId) return { type: "feedback_status", userId };
     throw new BadRequestException("invalid_unsubscribe_link");
   }
 
@@ -48,6 +54,14 @@ export class EmailUnsubscribeService {
         .where(eq(schema.newsletterSubscribers.id, claims.subscriberId))
         .limit(1);
       return { type: claims.type, companyName: null, unsubscribed: !row || row.status === "unsubscribed" };
+    }
+    if (claims.type === "feedback_status") {
+      const [row] = await this.dbService.db
+        .select({ on: schema.users.feedbackEmails })
+        .from(schema.users)
+        .where(eq(schema.users.id, claims.userId))
+        .limit(1);
+      return { type: claims.type, companyName: null, unsubscribed: !row?.on };
     }
     return this.inTenant(claims.tenantId, async (db) => {
       const [row] = await db
@@ -73,6 +87,10 @@ export class EmailUnsubscribeService {
         .update(T)
         .set({ status: "unsubscribed", unsubscribedAt: now, confirmTokenHash: null, updatedAt: now })
         .where(and(eq(T.id, claims.subscriberId), ne(T.status, "unsubscribed")));
+      return { type: claims.type, unsubscribed: true };
+    }
+    if (claims.type === "feedback_status") {
+      await this.dbService.db.update(schema.users).set({ feedbackEmails: false }).where(eq(schema.users.id, claims.userId));
       return { type: claims.type, unsubscribed: true };
     }
     await this.inTenant(claims.tenantId, async (db) => {

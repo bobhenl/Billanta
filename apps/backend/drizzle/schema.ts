@@ -421,6 +421,8 @@ export const users = pgTable(
     isTeacher: boolean("is_teacher").notNull().default(false),
     // "What's new" dot in the dashboard (0132): changelog entries published after this are unread.
     lastSeenChangelogAt: timestamp("last_seen_changelog_at", { withTimezone: true }),
+    // Status e-mails about the user's own feedback items (0133); the unsubscribe link turns it off.
+    feedbackEmails: boolean("feedback_emails").notNull().default(true),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
@@ -2289,6 +2291,86 @@ export const changelogEntries = pgTable(
     seriesLocaleUnique: uniqueIndex("changelog_entries_series_locale_unique").on(table.seriesKey, table.locale),
   }),
 );
+
+// ---------------------------------------------------------------------------
+// feedback / feedback_votes – GLOBAL (no tenant, no RLS): ideas and bug
+// reports about Billanta itself, behind /feedback and /admin/feedback
+// (migration 0133, `src/feedback/`). Privacy lives in the API: public reads
+// use a fixed column list and only approved non-bug rows; email, user_id
+// and page_url never leave the admin endpoints.
+// ---------------------------------------------------------------------------
+export const FEEDBACK_KINDS = ["bug", "idea", "other"] as const;
+export const FEEDBACK_STATUSES = ["open", "planned", "done", "declined"] as const;
+export const FEEDBACK_REVIEWS = ["pending", "approved", "rejected"] as const;
+export type FeedbackKind = (typeof FEEDBACK_KINDS)[number];
+export type FeedbackStatus = (typeof FEEDBACK_STATUSES)[number];
+export type FeedbackReview = (typeof FEEDBACK_REVIEWS)[number];
+
+export const feedback = pgTable("feedback", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  kind: varchar("kind", { length: 8 }).$type<FeedbackKind>().notNull().default("idea"),
+  subject: varchar("subject", { length: 120 }).notNull(),
+  body: text("body").notNull(),
+  /** The page the author was on (path only). Private: it may hold a token path. */
+  pageUrl: varchar("page_url", { length: 500 }),
+  userId: uuid("user_id").references(() => users.id, { onDelete: "set null" }),
+  /** The author's address when they wrote it, for staff to reply. Private. */
+  email: varchar("email", { length: 320 }),
+  /** UI language of the author, for the status e-mail. */
+  locale: varchar("locale", { length: 2 }).notNull().default("cs"),
+  status: varchar("status", { length: 12 }).$type<FeedbackStatus>().notNull().default("open"),
+  /** Nothing is public until staff approve it; bug reports never are. */
+  review: varchar("review", { length: 12 }).$type<FeedbackReview>().notNull().default("pending"),
+  /** Cache of feedback_votes rows, for sorting. */
+  votes: integer("votes").notNull().default(0),
+  /** Staff reply shown on the public board. */
+  adminNote: text("admin_note"),
+  statusChangedAt: timestamp("status_changed_at", { withTimezone: true }),
+  /** The status the author was last e-mailed about (claimed by enqueue_feedback_status_email). */
+  mailedStatus: varchar("mailed_status", { length: 12 }),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const feedbackVotes = pgTable(
+  "feedback_votes",
+  {
+    feedbackId: uuid("feedback_id")
+      .notNull()
+      .references(() => feedback.id, { onDelete: "cascade" }),
+    userId: uuid("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => ({
+    pk: primaryKey({ columns: [table.feedbackId, table.userId] }),
+  }),
+);
+
+// ---------------------------------------------------------------------------
+// site_banner – GLOBAL single row (id = 1, migration 0134): the banner staff
+// set at /admin/site-banner, shown on the public site and the dashboard.
+// ---------------------------------------------------------------------------
+export const SITE_BANNER_PRESETS = ["", "maintenance", "incident", "new_feature"] as const;
+export const SITE_BANNER_SEVERITIES = ["info", "warn", "err"] as const;
+export type SiteBannerPreset = (typeof SITE_BANNER_PRESETS)[number];
+export type SiteBannerSeverity = (typeof SITE_BANNER_SEVERITIES)[number];
+
+export const siteBanner = pgTable("site_banner", {
+  id: smallint("id").primaryKey().default(1),
+  enabled: boolean("enabled").notNull().default(false),
+  /** A translated message in the frontend (`banner.presets.*`); '' = custom text only. */
+  preset: varchar("preset", { length: 24 }).$type<SiteBannerPreset>().notNull().default(""),
+  /** Preset params, e.g. `{ at: ISO time }` for maintenance. */
+  params: jsonb("params").$type<{ at?: string }>().notNull().default({}),
+  /** Staff's own text, shown as is in every language (after the preset, if both are set). */
+  customText: text("custom_text"),
+  severity: varchar("severity", { length: 8 }).$type<SiteBannerSeverity>().notNull().default("info"),
+  expiresAt: timestamp("expires_at", { withTimezone: true }),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedBy: uuid("updated_by").references(() => users.id, { onDelete: "set null" }),
+});
 
 // ---------------------------------------------------------------------------
 // accountant_listings — an accountant's entry in the public directory
