@@ -1,4 +1,4 @@
-import { FEATURE_MIN_PLAN, type PlanFeature, type PlanKey } from './plans';
+import { FEATURE_MIN_PLAN, isPackKey, type PackKey, type PlanFeature, type PlanKey, type RecurringAddonKey } from './plans';
 import type { PaidPlanKey, PlanSummary } from './plan';
 
 /** One monthly counter; `limit` null = the plan doesn't cap it (or the company predates limits). */
@@ -6,13 +6,18 @@ export interface UsageMeter {
   used: number;
   limit: number | null;
   remaining: number | null;
+  /** Bought units left, used after the plan's own allowance. */
+  packLeft?: number;
 }
 
 export interface FeatureUsage {
-  /** taste = not on this plan, but a free try is left. */
-  access: 'plan' | 'taste' | 'locked';
+  /** taste = not on this plan, but a free try is left; pack = the try is gone, bought uses are left. */
+  access: 'plan' | 'taste' | 'pack' | 'locked';
   plan: PaidPlanKey;
   tasteLeft: number | null;
+  packLeft?: number;
+  /** The pack this plan may buy for the feature, or null. */
+  pack?: PackKey | null;
 }
 
 /** `GET /api/v1/tenants/me/usage` (`usageOverview` in apps/backend/src/billing/plan-limits.ts). */
@@ -25,6 +30,9 @@ export interface UsageOverview {
   apiRequests: UsageMeter;
   features: Partial<Record<PlanFeature, FeatureUsage>>;
   partnersLimit: number | null;
+  /** Recurring add-ons running today; `counts` is false while the plan doesn't take them. */
+  addons?: Partial<Record<RecurringAddonKey, { quantity: number; counts: boolean }>>;
+  packs?: Partial<Record<PackKey, number>>;
 }
 
 /** The plan a locked feature needs, or null when this company may use it (included or a free try left). */
@@ -46,6 +54,8 @@ interface PlanRefusal {
   plan: PaidPlanKey;
   feature: string | null;
   limit: number | null;
+  /** A pack that would let this go through without upgrading. */
+  pack: PackKey | null;
 }
 
 /** A `plan_required` refusal from an API error body, or null for any other error. */
@@ -53,12 +63,15 @@ export function planRefusalIn(body: string): PlanRefusal | null {
   try {
     const parsed = JSON.parse(body) as { error?: string; message?: unknown };
     // Nest puts the object either at the top or under `message`.
-    const err = (parsed.error === 'plan_required' ? parsed : parsed.message) as { error?: string; plan?: string; feature?: unknown; limit?: unknown } | undefined;
+    const err = (parsed.error === 'plan_required' ? parsed : parsed.message) as
+      | { error?: string; plan?: string; feature?: unknown; limit?: unknown; pack?: unknown }
+      | undefined;
     if (err?.error !== 'plan_required') return null;
     return {
       plan: err.plan === 'plus' || err.plan === 'business' ? err.plan : 'start',
       feature: typeof err.feature === 'string' ? err.feature : null,
-      limit: typeof err.limit === 'number' ? err.limit : null
+      limit: typeof err.limit === 'number' ? err.limit : null,
+      pack: isPackKey(err.pack) ? err.pack : null
     };
   } catch {
     return null;

@@ -2258,7 +2258,7 @@
         "picked": "{email} is filled in. Check the role and send the invitation."
       },
       "copyLink": "Copy link",
-      "seatLimit": "Your plan has no free seat left. Plus has 3 users, Business 10. Accountants don't count (up to 2).",
+      "seatLimit": "Your plan has no free seat left. Plus has 3 users, Business 10. Accountants don't count (up to 2). You can add extra users under Plan and billing.",
       "actions": {
         "invoices": {
           "create": "Create and edit drafts",
@@ -3642,7 +3642,8 @@
         "tos": "I am at least 18 and, for this company, accept the <tos>terms of service</tos> and the <dpa>data processing agreement</dpa>.",
         "submit": "Create company",
         "creating": "Creating…",
-        "nameHint": "For a sole trader, your own name is enough."
+        "nameHint": "For a sole trader, your own name is enough.",
+        "buySlots": "Add 10 more company slots"
       },
       "errors": {
         "generic": "Something went wrong. Please try again.",
@@ -4267,7 +4268,15 @@
       "subscription_not_changeable": "This subscription can't be changed here. Write to us and we'll sort it out.",
       "trial_card_disabled": "Extending the trial with a card is not switched on right now.",
       "trial_card_not_available": "This company cannot extend its trial with a card.",
-      "no_ico": "Fill in the company IČO in the company settings first."
+      "no_ico": "Fill in the company IČO in the company settings first.",
+      "business_ico_required": "Paid plans and add-ons are sold to businesses only. Fill in a valid IČO in the company settings first.",
+      "business_vat_id_required": "Fill in the company's EU VAT ID in the company settings first.",
+      "business_country_unsupported": "For now, paid plans and add-ons are only sold to businesses in the EU.",
+      "business_vat_id_invalid": "The EU VIES register doesn't know this VAT ID. Check it in the company settings.",
+      "business_vat_check_unavailable": "We can't check the VAT ID in VIES right now. Please try again in a moment.",
+      "pack_not_on_plan": "Your plan doesn't offer this pack.",
+      "addon_not_on_plan": "Your plan doesn't offer this add-on.",
+      "addon_unchanged": "The subscription already has this quantity."
     },
     "portalHint": "In the Stripe portal you can change your card or billing details and download invoices.",
     "sub": {
@@ -4307,6 +4316,86 @@
         "trial_card_incomplete": "Saving the card did not finish. Please try again.",
         "trial_card_disabled": "Extending the trial with a card is not switched on right now."
       }
+    },
+    "buyer": {
+      "business_ico_required": "Paid plans and add-ons are sold to businesses. Fill in a valid IČO in the company settings first.",
+      "business_vat_id_required": "Paid plans and add-ons are sold to businesses. Fill in the company's EU VAT ID in the company settings first.",
+      "business_country_unsupported": "For now, paid plans and add-ons are only sold to businesses in the EU.",
+      "link": "Open company settings"
+    },
+    "addons": {
+      "title": "Packs and add-ons",
+      "description": "Need a bit more than your plan gives? Buy a pack or an add-on and keep your plan.",
+      "packsTitle": "One-off packs",
+      "packs": {
+        "documents": {
+          "name": "10 documents",
+          "body": "Ten extra documents once the monthly limit is used up."
+        },
+        "ai_credits": {
+          "name": "50 AI credits",
+          "body": "For AI features once the monthly credits run out."
+        },
+        "api_requests": {
+          "name": "10,000 API requests",
+          "body": "For API integrations once the monthly limit runs out."
+        },
+        "vat_filings": {
+          "name": "One VAT filing download",
+          "body": "The VAT return, control statement and EC sales list for one period, without changing plans."
+        },
+        "accounting_export": {
+          "name": "One accountant export",
+          "body": "One export for your accountant on top of the monthly one."
+        }
+      },
+      "left": "{left} left",
+      "quantity": "Quantity",
+      "less": "Fewer",
+      "more": "More",
+      "payCard": "Pay {total} by card",
+      "payTransfer": "Pay {total} by transfer",
+      "transferCreated": "The proforma is ready. You'll find it under bank transfers above; we credit it once the payment arrives.",
+      "recurringTitle": "Monthly add-ons",
+      "transferMonths": "{n, plural, one {# month} other {# months}}",
+      "recurring": {
+        "extra_user": {
+          "name": "Extra user",
+          "body": "One more team member over the seats your plan includes."
+        },
+        "extra_partner": {
+          "name": "Extra partner",
+          "body": "One more partner in the net income split."
+        },
+        "company_slots": {
+          "name": "10 company slots",
+          "body": "Create 10 more companies as their owner."
+        }
+      },
+      "perMonth": "/ month",
+      "activeCard": "{n}× on the card subscription",
+      "activeTransfer": "{n}× paid until {date}",
+      "paused": "Your current plan doesn't use this add-on. It applies again once you move to a plan that does.",
+      "removed": "Add-on removed.",
+      "updated": "Add-on updated.",
+      "removeCard": "Remove from subscription",
+      "setCardMonthly": "Set to {n}× for {total} / month",
+      "setCardYearly": "Set to {n}× for {total} / year",
+      "payTransferAddon": "{n}× for {months, plural, one {# month} other {# months}} by transfer, {total}",
+      "terms": {
+        "packs": "Packs don't expire. They are used only after the plan's monthly limit runs out, oldest first.",
+        "cardAddons": "Card add-ons are billed with your subscription. Adding one is charged right away for the rest of the period; removing one is credited on the next payment.",
+        "cardNeedsSubscription": "Monthly add-ons by card go on a running card subscription.",
+        "cardUnavailable": "Card payments aren't switched on yet.",
+        "transfer": "By transfer we issue a proforma, {percent} % more than by card. Packs are credited once the payment arrives.",
+        "transferCzkOnly": "Bank transfer is in CZK only.",
+        "business": "Packs and add-ons are sold to businesses with an IČO or an EU VAT ID.",
+        "vat": "Prices exclude VAT."
+      },
+      "heldTitle": "Your packs",
+      "heldLeft": "{left} of {units} left, bought {date}",
+      "packSuccess": "Payment received. The pack will be credited in a moment.",
+      "packCanceled": "The pack payment was canceled. Nothing was charged."
     }
   },
   "auth": {
@@ -5055,7 +5144,8 @@
         "tenAccountant": "10 + accountant",
         "ownPlan": "Up to 10, each on its own plan"
       },
-      "swipe": "Swipe the table sideways to see every plan."
+      "swipe": "Swipe the table sideways to see every plan.",
+      "addonHint": "More with an add-on"
     },
     "compareCompetitors": "How Billanta compares with Fakturoid, iDoklad and others",
     "trialNote": "{days, plural, one {# day} other {# days}} of {plan} free, once per company ID (IČO). Then the company moves to Free by itself and the data stays.",
@@ -5103,8 +5193,67 @@
         {
           "q": "Why do invoices say “Made with Billanta”?",
           "a": "On the free plan every document carries a small link to Billanta in the footer of the PDF, the email and the online invoice. That is how the Free plan pays for itself. On a paid plan and during a trial you can turn it off in Settings under invoices."
+        },
+        {
+          "q": "What if I run out of documents or AI credits?",
+          "a": "Buy a one-off pack: 10 documents for {documentsPack} on the Free plan, or 50 AI credits for {aiCreditsPack} on any plan. A pack doesn't expire and is used only once the plan's monthly limit runs out."
+        },
+        {
+          "q": "Can I add users or companies without a bigger plan?",
+          "a": "Yes. On Plus and Business you can add a user for {extraUser} a month, on paid plans a partner in the net income split for {extraPartner}, and on any plan 10 more companies for {companySlots} a month. Cancel an add-on any time."
         }
       ]
+    },
+    "addons": {
+      "title": "Packs and add-ons",
+      "lead": "Short of just a little? You don't have to move up a plan. Buy a one-off pack or a monthly add-on in the app under Plan and billing.",
+      "packsTitle": "One-off packs",
+      "recurringTitle": "Monthly add-ons",
+      "transferPrice": "by transfer {price}",
+      "allPlans": "On every plan",
+      "forPlans": "On {plans}",
+      "notes": {
+        "packs": "Packs don't expire and are used only after the plan's monthly limit runs out.",
+        "recurring": "Monthly add-ons are paid while you use them, and you can cancel them any time.",
+        "payment": "By card you pay once or with your subscription. By bank transfer against a proforma in Czech koruna, {percent} % more.",
+        "business": "Paid plans and add-ons are sold to businesses with an IČO or an EU VAT ID. Prices exclude VAT."
+      },
+      "packs": {
+        "documents": {
+          "name": "10 documents",
+          "body": "Ten extra documents once the monthly limit is used up."
+        },
+        "ai_credits": {
+          "name": "50 AI credits",
+          "body": "For AI features once the monthly credits run out."
+        },
+        "api_requests": {
+          "name": "10,000 API requests",
+          "body": "For API integrations once the monthly limit runs out."
+        },
+        "vat_filings": {
+          "name": "One VAT filing download",
+          "body": "The VAT return, control statement and EC sales list for one period, without changing plans."
+        },
+        "accounting_export": {
+          "name": "One accountant export",
+          "body": "One export for your accountant on top of the monthly one."
+        }
+      },
+      "recurring": {
+        "extra_user": {
+          "name": "Extra user",
+          "body": "One more team member over the seats your plan includes."
+        },
+        "extra_partner": {
+          "name": "Extra partner",
+          "body": "One more partner in the net income split."
+        },
+        "company_slots": {
+          "name": "10 company slots",
+          "body": "Create 10 more companies as their owner."
+        }
+      }
     }
   },
   "cookies": {
@@ -14779,7 +14928,7 @@
       "expense_range_invalid": "An expense ends before it starts.",
       "duplicate_partner_user": "A team member can be linked to one partner only.",
       "partner_user_not_member": "That person is no longer in the team.",
-      "partner_limit": "More partners need a higher plan. Free 1, Start 2, Plus 3, Business 10."
+      "partner_limit": "More partners need a higher plan. Free 1, Start 2, Plus 3, Business 10. On paid plans you can add more partners under Plan and billing."
     },
     "noAccess": {
       "title": "For owners, admins and partners only",
@@ -14979,7 +15128,10 @@
     "apiRequests": "{used} of {limit} API requests this month",
     "tasteLeft": "Free to try: {left}×",
     "planRequired": "This comes with the {plan} plan.",
-    "documentsOut": "You've issued all {limit} documents your plan includes this month. Issue more from the {plan} plan, or from the 1st of next month."
+    "documentsOut": "You've issued all {limit} documents your plan includes this month. Issue more from the {plan} plan, or from the 1st of next month.",
+    "buyPack": "Buy a pack",
+    "packLeft": "{left} left in packs",
+    "documentsOutPack": "Or buy a pack of 10 documents, which stays until you use it up."
   },
   "vault": {
     "settingsLink": "Confidential mode settings",

@@ -18,6 +18,8 @@ function fakeDb(selects: unknown[][]) {
     select: () => chain(selects.shift() ?? []),
     delete: () => chain(undefined),
     insert: () => chain([{ id: "inv-1", email: "ucetni@example.cz", role: "accountant" }]),
+    // Raw SQL is only the add-on lookup here: no extra users bought.
+    execute: async () => [],
   };
 }
 

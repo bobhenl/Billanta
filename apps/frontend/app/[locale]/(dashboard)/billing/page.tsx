@@ -1,13 +1,15 @@
 import type { Metadata } from 'next';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { auth } from '@/auth';
-import { redirect } from '@/i18n/navigation';
+import { Link, redirect } from '@/i18n/navigation';
 import { Banner } from '@/components/banner';
 import { InfoHint } from '@/components/info-hint';
 import { backendMessage } from '@/lib/action-error';
 import { apiFetch, NotSignedInError } from '@/lib/api-client';
 import { CARD_TRIAL_DAYS } from '@/lib/plan';
+import { isPackKey, isRecurringAddonKey } from '@/lib/plans';
 import { canManage, fetchMyRole } from '@/lib/tenant';
+import { AddonsPanel, type AddonsStatus } from './addons-panel';
 import { BillingPanel, type BillingStatus } from './billing-panel';
 import { PromoCodeCard, type PromoRedemption } from './promo-code-card';
 import { settingsGate } from '@/components/settings-gate';
@@ -41,27 +43,32 @@ async function confirmTrialCard(sessionId: string): Promise<{ ok: true } | { ok:
   }
 }
 
-export default async function BillingPage({ searchParams }: { searchParams: Promise<{ checkout?: string; trial_card?: string }> }) {
+export default async function BillingPage({ searchParams }: { searchParams: Promise<{ checkout?: string; trial_card?: string; pack?: string; addon?: string }> }) {
   const gate = await settingsGate('billing');
   if (gate) return gate;
   const locale = await getLocale();
   const t = await getTranslations('billing');
-  const { checkout, trial_card: trialCardSession } = await searchParams;
+  const { checkout, trial_card: trialCardSession, pack, addon } = await searchParams;
+  // A "Buy pack" link names the pack; the Checkout comes back with pack=success|canceled.
+  const focus = isPackKey(pack) ? pack : isRecurringAddonKey(addon) ? addon : null;
 
   let status: BillingStatus;
   let role: string | null;
   let promo: { redemption: PromoRedemption | null } | null;
+  let addons: AddonsStatus | null;
   // A demo company can't redeem a code, so it doesn't get the card at all.
   const isDemo = Boolean((await auth().catch(() => null))?.isDemo);
   let trialCard: Awaited<ReturnType<typeof confirmTrialCard>> | null = null;
   try {
     // Before the status, so the page already shows the longer trial.
     if (trialCardSession) trialCard = await confirmTrialCard(trialCardSession);
-    [status, role, promo] = await Promise.all([
+    [status, role, promo, addons] = await Promise.all([
       apiFetch<BillingStatus>('/api/v1/billing/subscription'),
       fetchMyRole(),
       // The promo card is optional: the page still works without it.
-      isDemo ? null : apiFetch<{ redemption: PromoRedemption | null }>('/api/v1/billing/promo-code').catch(() => null)
+      isDemo ? null : apiFetch<{ redemption: PromoRedemption | null }>('/api/v1/billing/promo-code').catch(() => null),
+      // Optional as well: an older backend has no add-ons yet.
+      apiFetch<AddonsStatus>('/api/v1/billing/addons').catch(() => null)
     ]);
   } catch (error) {
     if (error instanceof NotSignedInError) redirect({ href: '/login', locale });
@@ -75,11 +82,22 @@ export default async function BillingPage({ searchParams }: { searchParams: Prom
       </InfoHint>
       {checkout === 'success' && <Banner tone="ok" title={t('checkoutSuccess')} className="mt-4" />}
       {checkout === 'canceled' && <Banner tone="info" title={t('checkoutCanceled')} className="mt-4" />}
+      {pack === 'success' && <Banner tone="ok" title={t('addons.packSuccess')} className="mt-4" />}
+      {pack === 'canceled' && <Banner tone="info" title={t('addons.packCanceled')} className="mt-4" />}
+      {/* Paid plans and add-ons are sold to businesses; say what is missing before a purchase fails. */}
+      {status.buyer && status.buyer !== 'ok' && status.buyer !== 'needs_vies' && (
+        <Banner tone="info" title={t.has(`buyer.${status.buyer}`) ? t(`buyer.${status.buyer}`) : t('buyer.business_ico_required')} className="mt-4">
+          <Link href="/settings/company" className="font-medium underline underline-offset-2 hover:no-underline">
+            {t('buyer.link')}
+          </Link>
+        </Banner>
+      )}
       {trialCard?.ok && <Banner tone="ok" title={t('trialCard.extended', { days: CARD_TRIAL_DAYS })} className="mt-4" />}
       {trialCard && !trialCard.ok && (
         <Banner tone="err" title={t.has(`trialCard.errors.${trialCard.error}`) ? t(`trialCard.errors.${trialCard.error}`) : t('trialCard.errors.generic')} className="mt-4" />
       )}
       <BillingPanel status={status} locale={locale} readOnly={!canManage(role)} />
+      {addons && <AddonsPanel status={addons} locale={locale} readOnly={!canManage(role)} focus={focus} />}
       {promo && <PromoCodeCard redemption={promo.redemption} readOnly={!canManage(role)} />}
     </div>
   );

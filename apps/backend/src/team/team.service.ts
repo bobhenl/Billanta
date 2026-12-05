@@ -14,6 +14,7 @@ import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import * as schema from "../../drizzle/schema";
 import { assertCanSendEmail, recordEmailSent } from "../abuse/sending-guard";
 import { AuditService } from "../audit/audit.service";
+import { addonExtra } from "../billing/plan-limits";
 import { loadPlanSummary } from "../billing/plan.guard";
 import { DbService } from "../db/db.service";
 import { appUrlOf, emailLocaleOf } from "../email/email-render";
@@ -313,7 +314,8 @@ export class TeamService {
       ...members.filter((m) => m.id !== except.membershipId).map((m) => m.role),
       ...invitations.filter((i) => i.email !== except.email).map((i) => i.role),
     ];
-    const refusal = seatRefusal(summary.plan, taken, role);
+    const extra = role === "accountant" ? 0 : await addonExtra(db, tenantId, summary.plan, "extra_user");
+    const refusal = seatRefusal(summary.plan, taken, role, extra);
     if (refusal) throw new ForbiddenException({ error: "seat_limit", message: "seat_limit", ...refusal });
   }
 

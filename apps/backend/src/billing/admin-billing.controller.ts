@@ -44,14 +44,25 @@ export class AdminBillingService {
   }
 
   async markPaid(id: string, adminEmail: string) {
-    const rows = await this.dbService.db.execute<{ result: string; tenant_id: string | null; plan: string | null; prepaid_until: string | null }>(
-      sql`SELECT * FROM mark_platform_proforma_paid(${id}::uuid, ${adminEmail})`,
-    );
+    const rows = await this.dbService.db.execute<{
+      result: string;
+      tenant_id: string | null;
+      kind: string | null;
+      plan: string | null;
+      item: string | null;
+      prepaid_until: string | null;
+    }>(sql`SELECT * FROM mark_platform_proforma_paid(${id}::uuid, ${adminEmail})`);
     const r = rows[0];
     if (!r || r.result === "not_found") throw new NotFoundException("proforma_not_found");
-    if (r.result !== "paid" || !r.tenant_id || !r.plan || !r.prepaid_until) throw new BadRequestException("proforma_not_pending");
+    if (r.result !== "paid" || !r.tenant_id) throw new BadRequestException("proforma_not_pending");
     const tenantId = r.tenant_id;
-    const until = String(r.prepaid_until).slice(0, 10);
+    const until = r.prepaid_until ? String(r.prepaid_until).slice(0, 10) : null;
+    // Packs and add-ons are credited by the function itself; they earn no referral reward and send no plan notice.
+    if (r.kind === "pack" || r.kind === "addon") {
+      this.logger.log(`proforma ${id} marked paid by a platform admin; tenant ${tenantId} got ${r.kind} ${r.item}${until ? ` until ${until}` : ""}`);
+      return { id, tenantId, kind: r.kind, item: r.item, plan: null, prepaidUntil: until };
+    }
+    if (!r.plan || !until) throw new BadRequestException("proforma_not_pending");
     this.logger.log(`proforma ${id} marked paid by a platform admin; tenant ${tenantId} prepaid ${r.plan} until ${until}`);
 
     let locale: string | null = null;
@@ -77,7 +88,7 @@ export class AdminBillingService {
         this.logger.warn(`plan-paid notice for tenant ${tenantId} failed: ${err.message}`);
       });
     }
-    return { id, tenantId, plan: r.plan, prepaidUntil: until };
+    return { id, tenantId, kind: "plan", item: null, plan: r.plan, prepaidUntil: until };
   }
 }
 

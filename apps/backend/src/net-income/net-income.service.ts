@@ -2,8 +2,9 @@ import { BadRequestException, ForbiddenException, Injectable, NotFoundException 
 import { and, eq, gte, inArray, isNotNull, lt } from "drizzle-orm";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import * as schema from "../../drizzle/schema";
+import { addonExtra } from "../billing/plan-limits";
 import { loadPlanSummary } from "../billing/plan.guard";
-import { PLAN_PARTNERS, planFor } from "../billing/plans";
+import { addonOnPlan, PLAN_PARTNERS, planFor, planRank } from "../billing/plans";
 import { getHomeRate } from "../exports/home-rates";
 import { ReportRates } from "../exports/uniform-rate";
 import { computeVatBreakdown, round2 } from "../invoices/invoice-total.util";
@@ -37,14 +38,17 @@ export class NetIncomeService {
     // Adding partners past the plan is refused; a company already over it after a downgrade can still edit or remove them.
     const summary = await loadPlanSummary(db, tenantId);
     if (summary?.enforced && model.partners.length > PLAN_PARTNERS[summary.plan]) {
-      const before = await this.model(db, tenantId);
-      if (model.partners.length > before.partners.length) {
+      const limit = PLAN_PARTNERS[summary.plan] + (await addonExtra(db, tenantId, summary.plan, "extra_partner"));
+      const before = model.partners.length > limit ? await this.model(db, tenantId) : null;
+      if (before && model.partners.length > before.partners.length) {
+        const upgrade = planFor(PLAN_PARTNERS, model.partners.length);
         throw new ForbiddenException({
           error: "plan_required",
           message: "partner_limit",
           feature: "partners",
-          limit: PLAN_PARTNERS[summary.plan],
-          plan: planFor(PLAN_PARTNERS, model.partners.length),
+          limit,
+          plan: upgrade && planRank(upgrade) > planRank(summary.plan) ? upgrade : null,
+          addon: addonOnPlan("extra_partner", summary.plan) ? "extra_partner" : null,
         });
       }
     }

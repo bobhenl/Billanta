@@ -18,6 +18,11 @@ export function usagePeriod(now: Date = new Date()): string {
   return `${year}-${month}`;
 }
 
+/** Today in Prague as `YYYY-MM-DD`, the day a transfer-paid add-on period starts and ends on. */
+export function usageDay(now: Date = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Prague", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+}
+
 /**
  * The monthly limit a company is held to for `resource`; null means
  * unlimited. Companies from before plan limits (`enforced: false`) are

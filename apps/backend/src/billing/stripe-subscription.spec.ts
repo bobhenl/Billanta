@@ -1,6 +1,6 @@
 import type Stripe from "stripe";
 import { describe, expect, it } from "vitest";
-import { stripeSubscriptionDetails } from "./stripe-subscription";
+import { cardAddonItems, paidPackSession, stripeSubscriptionDetails, subscriptionItem } from "./stripe-subscription";
 
 const END = 1_800_000_000;
 
@@ -47,5 +47,43 @@ describe("stripeSubscriptionDetails", () => {
     const d = stripeSubscriptionDetails(sub({}, { price: { currency: "usd", recurring: { interval: "week" } } }));
     expect(d.subscriptionCurrency).toBeNull();
     expect(d.subscriptionInterval).toBeNull();
+  });
+});
+
+describe("add-on items", () => {
+  const withAddons = {
+    items: {
+      data: [
+        { id: "si_u", quantity: 2, metadata: { addon: "extra_user" } },
+        { id: "si_plan", quantity: 1, metadata: {} },
+        { id: "si_x", quantity: 1, metadata: { addon: "not_an_addon" } },
+      ],
+    },
+  } as unknown as Stripe.Subscription;
+
+  it("picks the plan's item even when an add-on comes first", () => {
+    expect(subscriptionItem(withAddons)?.id).toBe("si_plan");
+  });
+
+  it("lists only known add-on items", () => {
+    expect(cardAddonItems(withAddons)).toEqual([{ stripeItemId: "si_u", addon: "extra_user", quantity: 2 }]);
+  });
+});
+
+describe("paidPackSession", () => {
+  const session = (over: Record<string, unknown> = {}, meta: Record<string, string> = {}) =>
+    ({ mode: "payment", payment_status: "paid", ...over, metadata: { purpose: "pack", pack: "ai_credits", quantity: "3", ...meta } }) as unknown as Stripe.Checkout.Session;
+
+  it("reads a paid pack session", () => {
+    expect(paidPackSession(session())).toEqual({ pack: "ai_credits", quantity: 3 });
+  });
+
+  it("ignores unpaid, subscription and malformed sessions", () => {
+    expect(paidPackSession(session({ payment_status: "unpaid" }))).toBeNull();
+    expect(paidPackSession(session({ mode: "subscription" }))).toBeNull();
+    expect(paidPackSession(session({}, { pack: "gold" }))).toBeNull();
+    expect(paidPackSession(session({}, { quantity: "0" }))).toBeNull();
+    expect(paidPackSession(session({}, { quantity: "21" }))).toBeNull();
+    expect(paidPackSession(session({}, { purpose: "plan" }))).toBeNull();
   });
 });

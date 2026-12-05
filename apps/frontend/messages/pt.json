@@ -2258,7 +2258,7 @@
         "picked": "{email} foi preenchido. Verifique a função e envie o convite."
       },
       "copyLink": "Copiar ligação",
-      "seatLimit": "O seu plano já não tem lugares livres. O Plus tem 3 utilizadores, o Business 10. Os contabilistas não contam (até 2).",
+      "seatLimit": "O seu plano já não tem lugares livres. O Plus tem 3 utilizadores, o Business 10. Os contabilistas não contam (até 2). Pode adicionar utilizadores extra em Plano e faturação.",
       "actions": {
         "invoices": {
           "create": "Criar e editar rascunhos",
@@ -3642,7 +3642,8 @@
         "tos": "Tenho pelo menos 18 anos e, para esta empresa, aceito os <tos>termos de serviço</tos> e o <dpa>acordo de tratamento de dados</dpa>.",
         "submit": "Criar empresa",
         "creating": "A criar…",
-        "nameHint": "Para um empresário em nome individual, basta o seu próprio nome."
+        "nameHint": "Para um empresário em nome individual, basta o seu próprio nome.",
+        "buySlots": "Adicionar mais 10 empresas"
       },
       "errors": {
         "generic": "Algo correu mal. Tente novamente.",
@@ -4267,7 +4268,15 @@
       "subscription_not_changeable": "Esta subscrição não pode ser alterada aqui. Escreva-nos e resolvemos a situação.",
       "trial_card_disabled": "De momento não é possível prolongar o período experimental com cartão.",
       "trial_card_not_available": "Esta empresa não pode prolongar o período experimental com cartão.",
-      "no_ico": "Preencha primeiro o IČO da empresa nas definições da empresa."
+      "no_ico": "Preencha primeiro o IČO da empresa nas definições da empresa.",
+      "business_ico_required": "Os planos pagos e extras são só para empresas. Preencha primeiro um IČO válido nas definições da empresa.",
+      "business_vat_id_required": "Preencha primeiro o NIF-IVA europeu nas definições da empresa.",
+      "business_country_unsupported": "Por agora só vendemos planos pagos e extras a empresas da UE.",
+      "business_vat_id_invalid": "O registo VIES não conhece este NIF-IVA. Verifique-o nas definições da empresa.",
+      "business_vat_check_unavailable": "Não conseguimos verificar o NIF-IVA no VIES agora. Tente de novo daqui a pouco.",
+      "pack_not_on_plan": "O seu plano não oferece este pacote.",
+      "addon_not_on_plan": "O seu plano não oferece este extra.",
+      "addon_unchanged": "A subscrição já tem esta quantidade."
     },
     "portalHint": "No portal da Stripe pode alterar o cartão ou os dados de faturação e descarregar faturas.",
     "sub": {
@@ -4307,6 +4316,86 @@
         "trial_card_incomplete": "O cartão não chegou a ser guardado. Tente novamente.",
         "trial_card_disabled": "De momento não é possível prolongar o período experimental com cartão."
       }
+    },
+    "buyer": {
+      "business_ico_required": "Os planos pagos e extras são vendidos a empresas. Preencha primeiro um IČO válido nas definições da empresa.",
+      "business_vat_id_required": "Os planos pagos e extras são vendidos a empresas. Preencha primeiro o NIF-IVA europeu nas definições da empresa.",
+      "business_country_unsupported": "Por agora só vendemos planos pagos e extras a empresas da UE.",
+      "link": "Abrir definições da empresa"
+    },
+    "addons": {
+      "title": "Pacotes e extras",
+      "description": "Precisa de um pouco mais do que o plano dá? Compre um pacote ou um extra e mantenha o seu plano.",
+      "packsTitle": "Pacotes avulsos",
+      "packs": {
+        "documents": {
+          "name": "10 documentos",
+          "body": "Dez documentos extra quando o limite mensal acaba."
+        },
+        "ai_credits": {
+          "name": "50 créditos de IA",
+          "body": "Para as funções de IA quando os créditos mensais acabam."
+        },
+        "api_requests": {
+          "name": "10 000 pedidos API",
+          "body": "Para integrações API quando o limite mensal acaba."
+        },
+        "vat_filings": {
+          "name": "Um download das declarações de IVA",
+          "body": "As declarações de IVA de um período, sem mudar de plano."
+        },
+        "accounting_export": {
+          "name": "Uma exportação para o contabilista",
+          "body": "Uma exportação para o contabilista além da mensal."
+        }
+      },
+      "left": "Restam {left}",
+      "quantity": "Quantidade",
+      "less": "Menos",
+      "more": "Mais",
+      "payCard": "Pagar {total} com cartão",
+      "payTransfer": "Pagar {total} por transferência",
+      "transferCreated": "A fatura pró-forma está pronta. Encontra-a acima nas transferências; creditamo-la quando o pagamento chegar.",
+      "recurringTitle": "Extras mensais",
+      "transferMonths": "{n, plural, one {# mês} other {# meses}}",
+      "recurring": {
+        "extra_user": {
+          "name": "Utilizador extra",
+          "body": "Mais um membro da equipa além dos lugares do plano."
+        },
+        "extra_partner": {
+          "name": "Sócio extra",
+          "body": "Mais um sócio na divisão do rendimento líquido."
+        },
+        "company_slots": {
+          "name": "10 empresas extra",
+          "body": "Crie mais 10 empresas como proprietário."
+        }
+      },
+      "perMonth": "/ mês",
+      "activeCard": "{n}× na subscrição com cartão",
+      "activeTransfer": "{n}× pago até {date}",
+      "paused": "O plano atual não usa este extra. Volta a aplicar-se quando passar para um plano que o inclua.",
+      "removed": "Extra removido.",
+      "updated": "Extra atualizado.",
+      "removeCard": "Remover da subscrição",
+      "setCardMonthly": "Definir {n}× por {total} / mês",
+      "setCardYearly": "Definir {n}× por {total} / ano",
+      "payTransferAddon": "{n}× por {months, plural, one {# mês} other {# meses}} por transferência, {total}",
+      "terms": {
+        "packs": "Os pacotes não expiram. Só são usados depois do limite mensal do plano, o mais antigo primeiro.",
+        "cardAddons": "Os extras com cartão são pagos com a subscrição. Adicionar é cobrado logo pelo resto do período; remover é creditado no pagamento seguinte.",
+        "cardNeedsSubscription": "Os extras mensais com cartão juntam-se a uma subscrição com cartão ativa.",
+        "cardUnavailable": "O pagamento com cartão ainda não está ativo.",
+        "transfer": "Por transferência emitimos uma fatura pró-forma, {percent} % mais cara do que com cartão. Os pacotes são creditados quando o pagamento chegar.",
+        "transferCzkOnly": "A transferência é só em CZK.",
+        "business": "Pacotes e extras são vendidos a empresas com IČO ou NIF-IVA europeu.",
+        "vat": "Preços sem IVA."
+      },
+      "heldTitle": "Os seus pacotes",
+      "heldLeft": "restam {left} de {units}, comprado em {date}",
+      "packSuccess": "Pagamento recebido. O pacote será creditado dentro de instantes.",
+      "packCanceled": "O pagamento do pacote foi cancelado. Nada foi cobrado."
     }
   },
   "auth": {
@@ -5055,7 +5144,8 @@
         "tenAccountant": "10 + contabilista",
         "ownPlan": "Até 10, cada uma com o seu plano"
       },
-      "swipe": "Deslize a tabela para o lado para ver todos os planos."
+      "swipe": "Deslize a tabela para o lado para ver todos os planos.",
+      "addonHint": "Mais com um extra"
     },
     "compareCompetitors": "Como a Billanta se compara com o Fakturoid, o iDoklad e outros",
     "trialNote": "{days, plural, one {# dia} other {# dias}} de {plan} grátis, sem cartão, uma vez por número de empresa (IČO). O período experimental começa quando a empresa preenche o IČO e, no fim, passa automaticamente para o Free. Os dados mantêm-se.",
@@ -5103,8 +5193,67 @@
         {
           "q": "Porque é que as faturas dizem «Feito com Billanta»?",
           "a": "No plano gratuito, cada documento tem uma pequena ligação para a Billanta no rodapé do PDF, do e-mail e da fatura online. É assim que o plano Free se paga a si próprio. Num plano pago e durante o período experimental, pode desativá-la nas Definições, na secção de faturas."
+        },
+        {
+          "q": "E se ficar sem documentos ou créditos de IA?",
+          "a": "Compre um pacote avulso: 10 documentos por {documentsPack} no plano Free ou 50 créditos de IA por {aiCreditsPack} em qualquer plano. O pacote não expira e só é usado quando acaba o limite mensal do plano."
+        },
+        {
+          "q": "Posso adicionar utilizadores ou empresas sem um plano maior?",
+          "a": "Sim. No Plus e no Business um utilizador extra custa {extraUser} por mês, nos planos pagos um sócio na divisão do rendimento líquido {extraPartner}, e em qualquer plano 10 empresas extra {companySlots} por mês. Um extra cancela-se quando quiser."
         }
       ]
+    },
+    "addons": {
+      "title": "Pacotes e extras",
+      "lead": "Falta só um pouco? Não precisa de mudar já de plano. Compre um pacote avulso ou um extra mensal na app, em Plano e faturação.",
+      "packsTitle": "Pacotes avulsos",
+      "recurringTitle": "Extras mensais",
+      "transferPrice": "por transferência {price}",
+      "allPlans": "Em todos os planos",
+      "forPlans": "No plano {plans}",
+      "notes": {
+        "packs": "Os pacotes não expiram e só são usados depois do limite mensal do plano.",
+        "recurring": "Os extras mensais pagam-se enquanto os usa e cancelam-se quando quiser.",
+        "payment": "Com cartão paga uma vez ou com a subscrição. Por transferência contra fatura pró-forma em coroas, {percent} % mais caro.",
+        "business": "Os planos pagos e extras são vendidos a empresas com IČO ou NIF-IVA europeu. Preços sem IVA."
+      },
+      "packs": {
+        "documents": {
+          "name": "10 documentos",
+          "body": "Dez documentos extra quando o limite mensal acaba."
+        },
+        "ai_credits": {
+          "name": "50 créditos de IA",
+          "body": "Para as funções de IA quando os créditos mensais acabam."
+        },
+        "api_requests": {
+          "name": "10 000 pedidos API",
+          "body": "Para integrações API quando o limite mensal acaba."
+        },
+        "vat_filings": {
+          "name": "Um download das declarações de IVA",
+          "body": "As declarações de IVA de um período, sem mudar de plano."
+        },
+        "accounting_export": {
+          "name": "Uma exportação para o contabilista",
+          "body": "Uma exportação para o contabilista além da mensal."
+        }
+      },
+      "recurring": {
+        "extra_user": {
+          "name": "Utilizador extra",
+          "body": "Mais um membro da equipa além dos lugares do plano."
+        },
+        "extra_partner": {
+          "name": "Sócio extra",
+          "body": "Mais um sócio na divisão do rendimento líquido."
+        },
+        "company_slots": {
+          "name": "10 empresas extra",
+          "body": "Crie mais 10 empresas como proprietário."
+        }
+      }
     }
   },
   "cookies": {
@@ -14779,7 +14928,7 @@
       "expense_range_invalid": "Uma despesa termina antes de começar.",
       "duplicate_partner_user": "Um membro da equipa só pode estar ligado a um sócio.",
       "partner_user_not_member": "Essa pessoa já não está na equipa.",
-      "partner_limit": "Mais sócios exigem um plano superior. Free 1, Start 2, Plus 3, Business 10."
+      "partner_limit": "Mais sócios exigem um plano superior. Free 1, Start 2, Plus 3, Business 10. Nos planos pagos pode adicionar mais sócios em Plano e faturação."
     },
     "noAccess": {
       "title": "Apenas para proprietários, administradores e sócios",
@@ -14975,7 +15124,10 @@
     "apiRequests": "{used} de {limit} pedidos de API este mês",
     "tasteLeft": "Para experimentar grátis: {left}×",
     "planRequired": "Isto está disponível a partir do plano {plan}.",
-    "documentsOut": "Este mês já emitiu os {limit} documentos incluídos no seu plano. Pode emitir mais com o plano {plan} ou a partir do dia 1 do próximo mês."
+    "documentsOut": "Este mês já emitiu os {limit} documentos incluídos no seu plano. Pode emitir mais com o plano {plan} ou a partir do dia 1 do próximo mês.",
+    "buyPack": "Comprar pacote",
+    "packLeft": "Restam {left} em pacotes",
+    "documentsOutPack": "Ou compre um pacote de 10 documentos, que fica até o gastar."
   },
   "vault": {
     "settingsLink": "Definições do Modo confidencial",

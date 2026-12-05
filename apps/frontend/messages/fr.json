@@ -2258,7 +2258,7 @@
         "picked": "{email} a été renseigné. Vérifiez le rôle et envoyez l’invitation."
       },
       "copyLink": "Copier le lien",
-      "seatLimit": "Votre offre n'a plus de place libre. Plus compte 3 utilisateurs, Business 10. Les comptables ne comptent pas (jusqu'à 2).",
+      "seatLimit": "Votre offre n'a plus de place libre. Plus compte 3 utilisateurs, Business 10. Les comptables ne comptent pas (jusqu'à 2). Vous pouvez ajouter des utilisateurs dans Formule et facturation.",
       "actions": {
         "invoices": {
           "create": "Créer et modifier des brouillons",
@@ -3642,7 +3642,8 @@
         "tos": "J’ai au moins 18 ans et, pour cette entreprise, j’accepte les <tos>conditions d’utilisation</tos> et l’<dpa>accord de traitement des données</dpa>.",
         "submit": "Créer l’entreprise",
         "creating": "Création…",
-        "nameHint": "Pour un entrepreneur individuel, votre propre nom suffit."
+        "nameHint": "Pour un entrepreneur individuel, votre propre nom suffit.",
+        "buySlots": "Ajouter 10 entreprises de plus"
       },
       "errors": {
         "generic": "Une erreur s’est produite. Veuillez réessayer.",
@@ -4267,7 +4268,15 @@
       "subscription_not_changeable": "Cet abonnement ne peut pas être modifié ici. Écrivez-nous et nous nous en occupons.",
       "trial_card_disabled": "La prolongation de l’essai avec une carte n’est pas activée pour le moment.",
       "trial_card_not_available": "Cette entreprise ne peut pas prolonger son essai avec une carte.",
-      "no_ico": "Renseignez d’abord l’IČO de l’entreprise dans les paramètres de l’entreprise."
+      "no_ico": "Renseignez d’abord l’IČO de l’entreprise dans les paramètres de l’entreprise.",
+      "business_ico_required": "Les formules payantes et options sont réservées aux entreprises. Renseignez d'abord un IČO valide dans les paramètres de l'entreprise.",
+      "business_vat_id_required": "Renseignez d'abord le numéro de TVA intracommunautaire dans les paramètres de l'entreprise.",
+      "business_country_unsupported": "Pour l'instant, les formules payantes et options sont vendues uniquement aux entreprises de l'UE.",
+      "business_vat_id_invalid": "Le registre VIES ne connaît pas ce numéro de TVA. Vérifiez-le dans les paramètres de l'entreprise.",
+      "business_vat_check_unavailable": "Impossible de vérifier le numéro de TVA dans VIES pour le moment. Réessayez dans un instant.",
+      "pack_not_on_plan": "Votre formule ne propose pas ce pack.",
+      "addon_not_on_plan": "Votre formule ne propose pas cette option.",
+      "addon_unchanged": "L'abonnement a déjà cette quantité."
     },
     "portalHint": "Dans le portail Stripe, vous pouvez changer de carte ou de coordonnées de facturation et télécharger vos factures.",
     "sub": {
@@ -4307,6 +4316,86 @@
         "trial_card_incomplete": "L’enregistrement de la carte n’a pas abouti. Veuillez réessayer.",
         "trial_card_disabled": "La prolongation de l’essai avec une carte n’est pas activée pour le moment."
       }
+    },
+    "buyer": {
+      "business_ico_required": "Les formules payantes et options sont réservées aux entreprises. Renseignez d'abord un IČO valide dans les paramètres de l'entreprise.",
+      "business_vat_id_required": "Les formules payantes et options sont réservées aux entreprises. Renseignez d'abord le numéro de TVA intracommunautaire dans les paramètres de l'entreprise.",
+      "business_country_unsupported": "Pour l'instant, les formules payantes et options sont vendues uniquement aux entreprises de l'UE.",
+      "link": "Ouvrir les paramètres de l'entreprise"
+    },
+    "addons": {
+      "title": "Packs et options",
+      "description": "Besoin d'un peu plus que ce que donne votre formule ? Achetez un pack ou une option et gardez votre formule.",
+      "packsTitle": "Packs ponctuels",
+      "packs": {
+        "documents": {
+          "name": "10 documents",
+          "body": "Dix documents de plus une fois la limite mensuelle atteinte."
+        },
+        "ai_credits": {
+          "name": "50 crédits IA",
+          "body": "Pour les fonctions IA une fois les crédits mensuels épuisés."
+        },
+        "api_requests": {
+          "name": "10 000 requêtes API",
+          "body": "Pour les intégrations API une fois la limite mensuelle atteinte."
+        },
+        "vat_filings": {
+          "name": "Un téléchargement des déclarations de TVA",
+          "body": "Les déclarations de TVA d'une période, sans changer de formule."
+        },
+        "accounting_export": {
+          "name": "Un export pour le comptable",
+          "body": "Un export pour votre comptable en plus de celui du mois."
+        }
+      },
+      "left": "Reste {left}",
+      "quantity": "Quantité",
+      "less": "Moins",
+      "more": "Plus",
+      "payCard": "Payer {total} par carte",
+      "payTransfer": "Payer {total} par virement",
+      "transferCreated": "La facture proforma est prête. Elle figure plus haut dans les virements ; nous la créditons dès réception du paiement.",
+      "recurringTitle": "Options mensuelles",
+      "transferMonths": "{n, plural, one {# mois} other {# mois}}",
+      "recurring": {
+        "extra_user": {
+          "name": "Utilisateur supplémentaire",
+          "body": "Un membre d'équipe de plus au-delà des places de la formule."
+        },
+        "extra_partner": {
+          "name": "Associé supplémentaire",
+          "body": "Un associé de plus dans la répartition du revenu net."
+        },
+        "company_slots": {
+          "name": "10 entreprises de plus",
+          "body": "Créez 10 entreprises de plus en tant que propriétaire."
+        }
+      },
+      "perMonth": "/ mois",
+      "activeCard": "{n}× dans l'abonnement par carte",
+      "activeTransfer": "{n}× payé jusqu'au {date}",
+      "paused": "Votre formule actuelle n'utilise pas cette option. Elle s'applique de nouveau avec une formule qui la prend.",
+      "removed": "Option retirée.",
+      "updated": "Option mise à jour.",
+      "removeCard": "Retirer de l'abonnement",
+      "setCardMonthly": "Passer à {n}× pour {total} / mois",
+      "setCardYearly": "Passer à {n}× pour {total} / an",
+      "payTransferAddon": "{n}× pour {months, plural, one {# mois} other {# mois}} par virement, {total}",
+      "terms": {
+        "packs": "Les packs n'expirent pas. Ils servent seulement après la limite mensuelle de la formule, le plus ancien d'abord.",
+        "cardAddons": "Les options par carte sont facturées avec l'abonnement. Un ajout est facturé tout de suite pour le reste de la période, un retrait est crédité au prochain paiement.",
+        "cardNeedsSubscription": "Les options mensuelles par carte s'ajoutent à un abonnement par carte en cours.",
+        "cardUnavailable": "Le paiement par carte n'est pas encore activé.",
+        "transfer": "Par virement, nous émettons une facture proforma, {percent} % plus chère que par carte. Les packs sont crédités dès réception du paiement.",
+        "transferCzkOnly": "Le virement se fait uniquement en CZK.",
+        "business": "Packs et options sont vendus aux entreprises ayant un IČO ou un numéro de TVA intracommunautaire.",
+        "vat": "Prix hors TVA."
+      },
+      "heldTitle": "Vos packs",
+      "heldLeft": "reste {left} sur {units}, acheté le {date}",
+      "packSuccess": "Paiement reçu. Le pack sera crédité dans un instant.",
+      "packCanceled": "Le paiement du pack a été annulé. Rien n'a été débité."
     }
   },
   "auth": {
@@ -5055,7 +5144,8 @@
         "tenAccountant": "10 + comptable",
         "ownPlan": "Jusqu’à 10, chacune avec sa formule"
       },
-      "swipe": "Faites défiler le tableau sur le côté pour voir toutes les offres."
+      "swipe": "Faites défiler le tableau sur le côté pour voir toutes les offres.",
+      "addonHint": "Plus avec une option"
     },
     "compareCompetitors": "Billanta face à Fakturoid, iDoklad et les autres",
     "trialNote": "{days, plural, one {# jour} other {# jours}} de {plan} offerts, sans carte bancaire, une seule fois par numéro d’entreprise (IČO). L’essai démarre lorsque l’entreprise renseigne son IČO, puis bascule automatiquement sur Free. Vos données sont conservées.",
@@ -5103,8 +5193,67 @@
         {
           "q": "Pourquoi les factures portent-elles la mention « Made with Billanta » ?",
           "a": "Avec la formule gratuite, chaque document comporte un petit lien vers Billanta en pied de page du PDF, de l’e-mail et de la facture en ligne. C’est ainsi que la formule Free se finance. Avec une formule payante et pendant l’essai, vous pouvez le désactiver dans Paramètres, rubrique factures."
+        },
+        {
+          "q": "Et si je n'ai plus de documents ou de crédits IA ?",
+          "a": "Achetez un pack ponctuel : 10 documents pour {documentsPack} avec la formule Free, ou 50 crédits IA pour {aiCreditsPack} avec n'importe quelle formule. Un pack n'expire pas et ne sert qu'une fois la limite mensuelle atteinte."
+        },
+        {
+          "q": "Puis-je ajouter des utilisateurs ou des entreprises sans changer de formule ?",
+          "a": "Oui. Avec Plus et Business, un utilisateur de plus coûte {extraUser} par mois ; avec une formule payante, un associé dans la répartition du revenu net coûte {extraPartner} ; et avec toute formule, 10 entreprises de plus coûtent {companySlots} par mois. Une option se résilie à tout moment."
         }
       ]
+    },
+    "addons": {
+      "title": "Packs et options",
+      "lead": "Il vous manque juste un peu ? Pas besoin de changer de formule tout de suite. Achetez un pack ponctuel ou une option mensuelle dans l'application, sous Formule et facturation.",
+      "packsTitle": "Packs ponctuels",
+      "recurringTitle": "Options mensuelles",
+      "transferPrice": "par virement {price}",
+      "allPlans": "Avec toutes les formules",
+      "forPlans": "Avec {plans}",
+      "notes": {
+        "packs": "Les packs n'expirent pas et ne servent qu'après la limite mensuelle de la formule.",
+        "recurring": "Les options mensuelles se paient tant que vous les utilisez et se résilient à tout moment.",
+        "payment": "Par carte, vous payez une fois ou avec l'abonnement. Par virement contre facture proforma en couronnes, {percent} % plus cher.",
+        "business": "Formules payantes et options sont vendues aux entreprises ayant un IČO ou un numéro de TVA intracommunautaire. Prix hors TVA."
+      },
+      "packs": {
+        "documents": {
+          "name": "10 documents",
+          "body": "Dix documents de plus une fois la limite mensuelle atteinte."
+        },
+        "ai_credits": {
+          "name": "50 crédits IA",
+          "body": "Pour les fonctions IA une fois les crédits mensuels épuisés."
+        },
+        "api_requests": {
+          "name": "10 000 requêtes API",
+          "body": "Pour les intégrations API une fois la limite mensuelle atteinte."
+        },
+        "vat_filings": {
+          "name": "Un téléchargement des déclarations de TVA",
+          "body": "Les déclarations de TVA d'une période, sans changer de formule."
+        },
+        "accounting_export": {
+          "name": "Un export pour le comptable",
+          "body": "Un export pour votre comptable en plus de celui du mois."
+        }
+      },
+      "recurring": {
+        "extra_user": {
+          "name": "Utilisateur supplémentaire",
+          "body": "Un membre d'équipe de plus au-delà des places de la formule."
+        },
+        "extra_partner": {
+          "name": "Associé supplémentaire",
+          "body": "Un associé de plus dans la répartition du revenu net."
+        },
+        "company_slots": {
+          "name": "10 entreprises de plus",
+          "body": "Créez 10 entreprises de plus en tant que propriétaire."
+        }
+      }
     }
   },
   "cookies": {
@@ -14779,7 +14928,7 @@
       "expense_range_invalid": "Une dépense se termine avant de commencer.",
       "duplicate_partner_user": "Un membre de l'équipe ne peut être lié qu'à un seul associé.",
       "partner_user_not_member": "Cette personne ne fait plus partie de l'équipe.",
-      "partner_limit": "Davantage d'associés nécessitent une offre supérieure. Free 1, Start 2, Plus 3, Business 10."
+      "partner_limit": "Davantage d'associés nécessitent une offre supérieure. Free 1, Start 2, Plus 3, Business 10. Avec une formule payante, vous pouvez ajouter des associés dans Formule et facturation."
     },
     "noAccess": {
       "title": "Réservé aux propriétaires, administrateurs et associés",
@@ -14975,7 +15124,10 @@
     "apiRequests": "{used} sur {limit} requêtes API ce mois-ci",
     "tasteLeft": "À essayer gratuitement : {left}×",
     "planRequired": "C’est inclus dès la formule {plan}.",
-    "documentsOut": "Vous avez émis ce mois-ci les {limit} documents inclus dans votre formule. Pour en émettre d’autres : formule {plan}, ou le 1er du mois prochain."
+    "documentsOut": "Vous avez émis ce mois-ci les {limit} documents inclus dans votre formule. Pour en émettre d’autres : formule {plan}, ou le 1er du mois prochain.",
+    "buyPack": "Acheter un pack",
+    "packLeft": "Reste {left} dans les packs",
+    "documentsOutPack": "Ou achetez un pack de 10 documents, qui reste disponible jusqu'à épuisement."
   },
   "vault": {
     "settingsLink": "Réglages du Mode confidentiel",

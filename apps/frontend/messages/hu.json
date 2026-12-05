@@ -2258,7 +2258,7 @@
         "picked": "A(z) {email} ki van töltve. Ellenőrizze a szerepkört, és küldje el a meghívást."
       },
       "copyLink": "Link másolása",
-      "seatLimit": "A csomagjában nincs több szabad hely. A Plus 3 felhasználós, a Business 10. A könyvelők nem számítanak bele (legfeljebb 2).",
+      "seatLimit": "A csomagjában nincs több szabad hely. A Plus 3 felhasználós, a Business 10. A könyvelők nem számítanak bele (legfeljebb 2). További felhasználókat a Csomag és számlázás oldalon vásárolhat.",
       "actions": {
         "invoices": {
           "create": "Piszkozatok létrehozása és szerkesztése",
@@ -3642,7 +3642,8 @@
         "tos": "Elmúltam 18 éves, és erre a cégre elfogadom az <tos>általános szerződési feltételeket</tos> és az <dpa>adatfeldolgozási szerződést</dpa>.",
         "submit": "Cég létrehozása",
         "creating": "Létrehozás…",
-        "nameHint": "Egyéni vállalkozó esetén elég a saját neve."
+        "nameHint": "Egyéni vállalkozó esetén elég a saját neve.",
+        "buySlots": "További 10 cég vásárlása"
       },
       "errors": {
         "generic": "Hiba történt. Kérjük, próbálja újra.",
@@ -4267,7 +4268,15 @@
       "subscription_not_changeable": "Ezt az előfizetést itt nem lehet módosítani. Írjon nekünk, és elintézzük.",
       "trial_card_disabled": "A próbaidőszak kártyával történő meghosszabbítása jelenleg nincs bekapcsolva.",
       "trial_card_not_available": "Ez a cég nem hosszabbíthatja meg a próbaidőszakát kártyával.",
-      "no_ico": "Először töltse ki a cég IČO-ját a cég beállításaiban."
+      "no_ico": "Először töltse ki a cég IČO-ját a cég beállításaiban.",
+      "business_ico_required": "Fizetős csomagok és kiegészítők csak cégeknek érhetők el. Előbb adjon meg érvényes IČO-t a cégbeállításokban.",
+      "business_vat_id_required": "Előbb adja meg a közösségi adószámot a cégbeállításokban.",
+      "business_country_unsupported": "Fizetős csomagokat és kiegészítőket egyelőre csak EU-s cégeknek árusítunk.",
+      "business_vat_id_invalid": "A VIES nyilvántartás nem ismeri ezt az adószámot. Ellenőrizze a cégbeállításokban.",
+      "business_vat_check_unavailable": "Az adószámot most nem tudjuk ellenőrizni a VIES-ben. Próbálja újra kicsit később.",
+      "pack_not_on_plan": "Az Ön csomagja nem kínálja ezt a csomagot.",
+      "addon_not_on_plan": "Az Ön csomagja nem kínálja ezt a kiegészítőt.",
+      "addon_unchanged": "Az előfizetésben már ennyi van."
     },
     "portalHint": "A Stripe portálon módosíthatja a kártyáját vagy a számlázási adatait, és letöltheti a számlákat.",
     "sub": {
@@ -4307,6 +4316,86 @@
         "trial_card_incomplete": "A kártya mentése nem fejeződött be. Kérjük, próbálja újra.",
         "trial_card_disabled": "A próbaidőszak kártyával történő meghosszabbítása jelenleg nincs bekapcsolva."
       }
+    },
+    "buyer": {
+      "business_ico_required": "Fizetős csomagokat és kiegészítőket cégeknek árusítunk. Előbb adjon meg érvényes IČO-t a cégbeállításokban.",
+      "business_vat_id_required": "Fizetős csomagokat és kiegészítőket cégeknek árusítunk. Előbb adja meg a közösségi adószámot a cégbeállításokban.",
+      "business_country_unsupported": "Fizetős csomagokat és kiegészítőket egyelőre csak EU-s cégeknek árusítunk.",
+      "link": "Cégbeállítások megnyitása"
+    },
+    "addons": {
+      "title": "Csomagok és kiegészítők",
+      "description": "Kicsit több kell, mint amit a csomag ad? Vegyen egy csomagot vagy kiegészítőt, és maradjon a mostani csomagnál.",
+      "packsTitle": "Egyszeri csomagok",
+      "packs": {
+        "documents": {
+          "name": "10 bizonylat",
+          "body": "Tíz további bizonylat, ha elfogyott a havi keret."
+        },
+        "ai_credits": {
+          "name": "50 AI kredit",
+          "body": "AI funkciókhoz, ha elfogytak a havi kreditek."
+        },
+        "api_requests": {
+          "name": "10 000 API kérés",
+          "body": "API integrációkhoz, ha elfogyott a havi keret."
+        },
+        "vat_filings": {
+          "name": "Egy ÁFA bevallás letöltése",
+          "body": "Egy időszak ÁFA bevallásai csomagváltás nélkül."
+        },
+        "accounting_export": {
+          "name": "Egy export a könyvelőnek",
+          "body": "Egy export a könyvelőnek a havin felül."
+        }
+      },
+      "left": "Maradt: {left}",
+      "quantity": "Mennyiség",
+      "less": "Kevesebb",
+      "more": "Több",
+      "payCard": "Fizetés kártyával: {total}",
+      "payTransfer": "Fizetés átutalással: {total}",
+      "transferCreated": "A díjbekérő elkészült. Fent, az átutalásoknál találja; jóváírjuk, amint megérkezik a fizetés.",
+      "recurringTitle": "Havi kiegészítők",
+      "transferMonths": "{n, plural, one {# hónap} other {# hónap}}",
+      "recurring": {
+        "extra_user": {
+          "name": "Plusz felhasználó",
+          "body": "Még egy csapattag a csomag helyein felül."
+        },
+        "extra_partner": {
+          "name": "Plusz társ",
+          "body": "Még egy társ a nettó jövedelem felosztásában."
+        },
+        "company_slots": {
+          "name": "10 további cég",
+          "body": "Tulajdonosként 10-zel több céget hozhat létre."
+        }
+      },
+      "perMonth": "/ hó",
+      "activeCard": "{n}× a kártyás előfizetésben",
+      "activeTransfer": "{n}× kifizetve eddig: {date}",
+      "paused": "A jelenlegi csomag nem használja ezt a kiegészítőt. Újra érvényes lesz, ha megfelelő csomagra vált.",
+      "removed": "Kiegészítő eltávolítva.",
+      "updated": "Kiegészítő módosítva.",
+      "removeCard": "Eltávolítás az előfizetésből",
+      "setCardMonthly": "Beállítás: {n}×, {total} / hó",
+      "setCardYearly": "Beállítás: {n}×, {total} / év",
+      "payTransferAddon": "{n}×, {months, plural, one {# hónap} other {# hónap}}, átutalással {total}",
+      "terms": {
+        "packs": "A csomagok nem járnak le. Csak a havi keret után használjuk őket, a legrégebbit először.",
+        "cardAddons": "A kártyás kiegészítőket az előfizetéssel együtt fizeti. A hozzáadást azonnal számlázzuk az időszak hátralévő részére, az eltávolítást a következő fizetésnél írjuk jóvá.",
+        "cardNeedsSubscription": "Havi kiegészítőt kártyával futó kártyás előfizetéshez lehet adni.",
+        "cardUnavailable": "A kártyás fizetés még nincs bekapcsolva.",
+        "transfer": "Átutalásnál díjbekérőt állítunk ki, {percent} %-kal drágábban, mint kártyával. A csomagokat a fizetés beérkezése után írjuk jóvá.",
+        "transferCzkOnly": "Átutalással csak CZK-ban lehet fizetni.",
+        "business": "Csomagokat és kiegészítőket IČO-val vagy közösségi adószámmal rendelkező cégeknek árusítunk.",
+        "vat": "Az árak ÁFA nélkül értendők."
+      },
+      "heldTitle": "Az Ön csomagjai",
+      "heldLeft": "{units}-ból maradt {left}, vásárolva: {date}",
+      "packSuccess": "A fizetés megérkezett. A csomagot hamarosan jóváírjuk.",
+      "packCanceled": "A csomag fizetése megszakadt. Semmit sem terheltünk."
     }
   },
   "auth": {
@@ -5055,7 +5144,8 @@
         "tenAccountant": "10 + könyvelő",
         "ownPlan": "Legfeljebb 10, mindegyik saját csomaggal"
       },
-      "swipe": "Húzza oldalra a táblázatot, hogy minden csomagot lásson."
+      "swipe": "Húzza oldalra a táblázatot, hogy minden csomagot lásson.",
+      "addonHint": "Több kiegészítővel"
     },
     "compareCompetitors": "Így teljesít a Billanta a Fakturoiddal, az iDokladdal és a többiekkel szemben",
     "trialNote": "A {plan} csomag {days, plural, one {# napig} other {# napig}} ingyenes, bankkártya nélkül, cégazonosítónként (IČO) egyszer. A próbaidőszak akkor indul, amikor a cég megadja az IČO-ját, utána magától átvált a Free csomagra. Az adatai megmaradnak.",
@@ -5103,8 +5193,67 @@
         {
           "q": "Miért szerepel a számlákon, hogy „Made with Billanta”?",
           "a": "Az ingyenes csomagban minden bizonylaton egy apró Billanta-hivatkozás található a PDF láblécében, az e-mailben és az online számlán. Így tartja el magát a Free csomag. Fizetős csomagban és a próbaidőszak alatt a Beállításokban, a számlákra vonatkozó résznél kikapcsolhatja."
+        },
+        {
+          "q": "Mi van, ha elfogynak a bizonylatok vagy az AI kreditek?",
+          "a": "Vegyen egyszeri csomagot: 10 bizonylat {documentsPack} a Free csomagban, 50 AI kredit {aiCreditsPack} bármely csomagban. A csomag nem jár le, és csak a havi keret elfogyása után használjuk."
+        },
+        {
+          "q": "Adhatok hozzá felhasználókat vagy cégeket nagyobb csomag nélkül?",
+          "a": "Igen. A Plus és Business csomagban egy további felhasználó havi {extraUser}, a fizetős csomagokban egy társ a nettó jövedelem felosztásában {extraPartner}, és bármely csomagban 10 további cég havi {companySlots}. A kiegészítő bármikor lemondható."
         }
       ]
+    },
+    "addons": {
+      "title": "Csomagok és kiegészítők",
+      "lead": "Csak egy kicsi hiányzik? Nem kell rögtön nagyobb csomagra váltani. Egyszeri csomagot vagy havi kiegészítőt az alkalmazásban, a Csomag és számlázás oldalon vehet.",
+      "packsTitle": "Egyszeri csomagok",
+      "recurringTitle": "Havi kiegészítők",
+      "transferPrice": "átutalással {price}",
+      "allPlans": "Minden csomagban",
+      "forPlans": "Csomag: {plans}",
+      "notes": {
+        "packs": "A csomagok nem járnak le, és csak a havi keret elfogyása után használjuk őket.",
+        "recurring": "A havi kiegészítőket addig fizeti, amíg használja, és bármikor lemondhatja.",
+        "payment": "Kártyával egyszer vagy az előfizetéssel együtt fizet. Átutalással díjbekérő alapján, koronában, {percent} %-kal drágábban.",
+        "business": "Fizetős csomagokat és kiegészítőket IČO-val vagy közösségi adószámmal rendelkező cégeknek árusítunk. Az árak ÁFA nélkül értendők."
+      },
+      "packs": {
+        "documents": {
+          "name": "10 bizonylat",
+          "body": "Tíz további bizonylat, ha elfogyott a havi keret."
+        },
+        "ai_credits": {
+          "name": "50 AI kredit",
+          "body": "AI funkciókhoz, ha elfogytak a havi kreditek."
+        },
+        "api_requests": {
+          "name": "10 000 API kérés",
+          "body": "API integrációkhoz, ha elfogyott a havi keret."
+        },
+        "vat_filings": {
+          "name": "Egy ÁFA bevallás letöltése",
+          "body": "Egy időszak ÁFA bevallásai csomagváltás nélkül."
+        },
+        "accounting_export": {
+          "name": "Egy export a könyvelőnek",
+          "body": "Egy export a könyvelőnek a havin felül."
+        }
+      },
+      "recurring": {
+        "extra_user": {
+          "name": "Plusz felhasználó",
+          "body": "Még egy csapattag a csomag helyein felül."
+        },
+        "extra_partner": {
+          "name": "Plusz társ",
+          "body": "Még egy társ a nettó jövedelem felosztásában."
+        },
+        "company_slots": {
+          "name": "10 további cég",
+          "body": "Tulajdonosként 10-zel több céget hozhat létre."
+        }
+      }
     }
   },
   "cookies": {
@@ -14779,7 +14928,7 @@
       "expense_range_invalid": "A kiadás előbb ér véget, mint ahogy kezdődik.",
       "duplicate_partner_user": "Egy csapattag csak egy társhoz kapcsolható.",
       "partner_user_not_member": "Ez a személy már nincs a csapatban.",
-      "partner_limit": "Több társhoz magasabb csomag kell. Free 1, Start 2, Plus 3, Business 10."
+      "partner_limit": "Több társhoz magasabb csomag kell. Free 1, Start 2, Plus 3, Business 10. Fizetős csomagokban további társakat a Csomag és számlázás oldalon vásárolhat."
     },
     "noAccess": {
       "title": "Csak tulajdonosoknak, adminisztrátoroknak és partnereknek",
@@ -14979,7 +15128,10 @@
     "apiRequests": "{used} / {limit} API-kérés ebben a hónapban",
     "tasteLeft": "Ingyen kipróbálható: {left}×",
     "planRequired": "Ez a {plan} csomagtól érhető el.",
-    "documentsOut": "Ebben a hónapban kiállította a csomagjában lévő mind a(z) {limit} bizonylatot. Továbbiakat a {plan} csomagtól, vagy a következő hónap 1-jétől állíthat ki."
+    "documentsOut": "Ebben a hónapban kiállította a csomagjában lévő mind a(z) {limit} bizonylatot. Továbbiakat a {plan} csomagtól, vagy a következő hónap 1-jétől állíthat ki.",
+    "buyPack": "Csomag vásárlása",
+    "packLeft": "Csomagokból maradt: {left}",
+    "documentsOutPack": "Vagy vegyen egy 10 bizonylatos csomagot, amely megmarad, amíg el nem használja."
   },
   "vault": {
     "settingsLink": "Bizalmas mód beállításai",

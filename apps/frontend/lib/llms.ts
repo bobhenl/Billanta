@@ -4,7 +4,7 @@ import { brandsFor, comparedPages } from '@/lib/competitors';
 import { FEATURE_PAGES } from '@/lib/feature-pages';
 import { GLOSSARY } from '@/lib/glossary';
 import { glossaryText } from '@/lib/glossary-content';
-import { BANK_TRANSFER_SURCHARGE_PERCENT, COMPARISON, formatPlanPrice, PLANS, type PlanCurrency } from '@/lib/plans';
+import { addonFaqParams, BANK_TRANSFER_SURCHARGE_PERCENT, COMPARISON, formatPlanPrice, PLANS, type PlanCurrency } from '@/lib/plans';
 import { CALCULATORS, GUIDES, GUIDES_HUB_LOCALES } from '@/lib/public-tools';
 import { REFERRAL_REWARDS } from '@/lib/referral';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
@@ -222,7 +222,8 @@ function faqs(locale: string): string[] {
     price: formatPlanPrice(cheapest, currency, locale),
     percent: BANK_TRANSFER_SURCHARGE_PERCENT,
     welcome: REFERRAL_REWARDS.accountant.welcome,
-    reward: REFERRAL_REWARDS.accountant.reward
+    reward: REFERRAL_REWARDS.accountant.reward,
+    ...addonFaqParams(currency, locale)
   };
   const groups: [path: string, faq: Faq][] = [
     ['/', Object.values(m.marketing.faq.items as Record<string, { q: string; a: string }>)],

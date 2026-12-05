@@ -17,7 +17,12 @@ interface Proforma {
   id: string;
   number: string;
   variableSymbol: string;
-  plan: PaidPlanKey;
+  /** Missing from an older backend, where every proforma is a plan. */
+  kind?: 'plan' | 'pack' | 'addon';
+  plan: PaidPlanKey | null;
+  /** The pack or add-on of a non-plan proforma. */
+  item?: string | null;
+  quantity?: number;
   months: number;
   currency: string;
   amountMinor: number;
@@ -63,6 +68,8 @@ export interface BillingStatus {
       }
     | { enabled: false };
   proformas: Proforma[];
+  /** "ok", "needs_vies" (checked at purchase) or what the company must fill in before buying. */
+  buyer?: string;
 }
 
 const PAID: PaidPlanKey[] = ['start', 'plus', 'business'];
@@ -94,6 +101,13 @@ export function BillingPanel({ status, locale, readOnly }: { status: BillingStat
     subPlan && otherInterval
       ? money(otherInterval === 'year' ? status.prices[subPlan][subCurrency].yearly : status.prices[subPlan][subCurrency].monthly, subCurrency)
       : '';
+
+  const proformaLabel = (p: Proforma) => {
+    const qty = p.quantity && p.quantity > 1 ? `${p.quantity}× ` : '';
+    if (p.kind === 'pack' && p.item) return `${qty}${t(`addons.packs.${p.item}.name` as 'addons.packs.documents.name')}`;
+    if (p.kind === 'addon' && p.item) return `${qty}${t(`addons.recurring.${p.item}.name` as 'addons.recurring.extra_user.name')} · ${t('transfer.months', { n: p.months })}`;
+    return `${p.plan ? planName(p.plan) : ''} · ${t('transfer.months', { n: p.months })}`;
+  };
 
   const fail = (code: string) => {
     const key = `errors.${code}`;
@@ -355,7 +369,7 @@ export function BillingPanel({ status, locale, readOnly }: { status: BillingStat
               <li key={p.id} className="rounded-lg border border-border p-3 text-sm">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <span className="font-semibold">
-                    {p.number} · {planName(p.plan)} · {t('transfer.months', { n: p.months })}
+                    {p.number} · {proformaLabel(p)}
                   </span>
                   <span className={cn('text-xs font-semibold', p.status === 'paid' ? 'text-success' : 'text-muted-foreground')}>
                     {t(`transfer.status.${p.status}`)}

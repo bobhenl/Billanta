@@ -2258,7 +2258,7 @@
         "picked": "E-mail {email} je vyplnený. Skontrolujte rolu a pošlite pozvánku."
       },
       "copyLink": "Kopírovať odkaz",
-      "seatLimit": "Váš tarif už nemá voľné miesto v tíme. Plus má 3 používateľov, Firma 10. Účtovníci sa nepočítajú (max. 2).",
+      "seatLimit": "Váš tarif už nemá voľné miesto v tíme. Plus má 3 používateľov, Firma 10. Účtovníci sa nepočítajú (max. 2). Ďalších používateľov si môžete prikúpiť v sekcii Tarif a platby.",
       "actions": {
         "invoices": {
           "create": "Vytvárať a upravovať koncepty",
@@ -3642,7 +3642,8 @@
         "tos": "Mám aspoň 18 rokov a pre túto firmu súhlasím s <tos>obchodnými podmienkami</tos> a so <dpa>sprostredkovateľskou zmluvou</dpa>.",
         "submit": "Založiť firmu",
         "creating": "Zakladám…",
-        "nameHint": "Pri živnosti stačí vaše meno a priezvisko."
+        "nameHint": "Pri živnosti stačí vaše meno a priezvisko.",
+        "buySlots": "Prikúpiť 10 ďalších firiem"
       },
       "errors": {
         "generic": "Niečo sa pokazilo. Skúste to prosím znova.",
@@ -4267,7 +4268,15 @@
       "subscription_not_changeable": "Toto predplatné sa tu zmeniť nedá. Napíšte nám a vyriešime to.",
       "trial_card_disabled": "Predĺženie skúšobnej doby kartou teraz nie je zapnuté.",
       "trial_card_not_available": "Táto firma nemôže využiť predĺženie skúšobnej doby kartou.",
-      "no_ico": "Najprv v nastaveniach firmy vyplňte IČO."
+      "no_ico": "Najprv v nastaveniach firmy vyplňte IČO.",
+      "business_ico_required": "Platené tarify a doplnky predávame len firmám a podnikateľom. Najprv v nastaveniach firmy vyplňte platné IČO.",
+      "business_vat_id_required": "Najprv v nastaveniach firmy vyplňte európske IČ DPH (VAT ID).",
+      "business_country_unsupported": "Platené tarify a doplnky zatiaľ predávame len firmám z EÚ.",
+      "business_vat_id_invalid": "Európsky register VIES toto IČ DPH nepozná. Skontrolujte ho v nastaveniach firmy.",
+      "business_vat_check_unavailable": "IČ DPH teraz nevieme overiť v registri VIES. Skúste to, prosím, o chvíľu.",
+      "pack_not_on_plan": "Tento balík váš tarif neponúka.",
+      "addon_not_on_plan": "Tento doplnok váš tarif neponúka.",
+      "addon_unchanged": "Predplatné už tento počet má."
     },
     "portalHint": "V portáli Stripe zmeníte kartu alebo fakturačné údaje a stiahnete faktúry.",
     "sub": {
@@ -4307,6 +4316,86 @@
         "trial_card_incomplete": "Uloženie karty sa nedokončilo. Skúste to, prosím, znova.",
         "trial_card_disabled": "Predĺženie skúšobnej doby kartou teraz nie je zapnuté."
       }
+    },
+    "buyer": {
+      "business_ico_required": "Platené tarify a doplnky predávame firmám a podnikateľom. Najprv v nastaveniach firmy vyplňte platné IČO.",
+      "business_vat_id_required": "Platené tarify a doplnky predávame firmám a podnikateľom. Najprv v nastaveniach firmy vyplňte európske IČ DPH (VAT ID).",
+      "business_country_unsupported": "Platené tarify a doplnky zatiaľ predávame len firmám z EÚ.",
+      "link": "Otvoriť nastavenia firmy"
+    },
+    "addons": {
+      "title": "Balíky a doplnky",
+      "description": "Chýba vám kúsok k tomu, čo dáva tarif? Kúpte si balík alebo doplnok a tarif meniť nemusíte.",
+      "packsTitle": "Jednorazové balíky",
+      "packs": {
+        "documents": {
+          "name": "10 dokladov",
+          "body": "Desať dokladov navyše, keď minete mesačný limit."
+        },
+        "ai_credits": {
+          "name": "50 AI kreditov",
+          "body": "Na funkcie s AI, keď sa minú mesačné kredity."
+        },
+        "api_requests": {
+          "name": "10 000 požiadaviek API",
+          "body": "Na prepojenia cez API, keď sa minie mesačný limit."
+        },
+        "vat_filings": {
+          "name": "Jedno stiahnutie podania DPH",
+          "body": "Priznanie, kontrolný a súhrnný výkaz za jedno obdobie bez zmeny tarifu."
+        },
+        "accounting_export": {
+          "name": "Jeden export pre účtovníka",
+          "body": "Jeden export dokladov pre účtovníka navyše k mesačnému."
+        }
+      },
+      "left": "Zostáva {left}",
+      "quantity": "Počet",
+      "less": "Menej",
+      "more": "Viac",
+      "payCard": "Zaplatiť kartou {total}",
+      "payTransfer": "Zaplatiť prevodom {total}",
+      "transferCreated": "Zálohová faktúra je pripravená. Nájdete ju v platbách prevodom vyššie; pripíšeme ju, keď platba príde.",
+      "recurringTitle": "Mesačné doplnky",
+      "transferMonths": "{n, plural, one {# mesiac} few {# mesiace} other {# mesiacov}}",
+      "recurring": {
+        "extra_user": {
+          "name": "Používateľ navyše",
+          "body": "Ďalší člen tímu nad počet, ktorý tarif zahŕňa."
+        },
+        "extra_partner": {
+          "name": "Spoločník navyše",
+          "body": "Ďalší spoločník v rozdelení čistého príjmu."
+        },
+        "company_slots": {
+          "name": "10 firiem navyše",
+          "body": "Ako vlastník založíte o 10 firiem viac."
+        }
+      },
+      "perMonth": "/ mesiac",
+      "activeCard": "{n}× v predplatnom kartou",
+      "activeTransfer": "{n}× zaplatené do {date}",
+      "paused": "Váš súčasný tarif tento doplnok nevyužíva. Znova začne platiť, keď prejdete na taký tarif.",
+      "removed": "Doplnok je odobratý.",
+      "updated": "Doplnok je upravený.",
+      "removeCard": "Odobrať z predplatného",
+      "setCardMonthly": "Nastaviť na {n}× za {total} / mesiac",
+      "setCardYearly": "Nastaviť na {n}× za {total} / rok",
+      "payTransferAddon": "{n}× na {months, plural, one {# mesiac} few {# mesiace} other {# mesiacov}} prevodom za {total}",
+      "terms": {
+        "packs": "Balíky nepropadajú. Čerpajú sa až po minutí mesačného limitu tarifu, najstarší prvý.",
+        "cardAddons": "Doplnky kartou platíte spolu s predplatným. Pridanie vám zaúčtujeme hneď za zvyšok obdobia, odobratie odpočítame z ďalšej platby.",
+        "cardNeedsSubscription": "Mesačné doplnky kartou sa dajú pridať k aktívnemu predplatnému kartou.",
+        "cardUnavailable": "Platba kartou zatiaľ nie je zapnutá.",
+        "transfer": "Pri prevode vystavíme zálohovú faktúru, o {percent} % drahšie ako kartou. Balíky pripíšeme, keď platba príde.",
+        "transferCzkOnly": "Prevodom sa dá platiť len v korunách.",
+        "business": "Balíky a doplnky predávame firmám a podnikateľom s IČO alebo európskym IČ DPH.",
+        "vat": "Ceny sú bez DPH."
+      },
+      "heldTitle": "Vaše balíky",
+      "heldLeft": "zostáva {left} z {units}, kúpené {date}",
+      "packSuccess": "Platba prešla. Balík pripíšeme o chvíľu.",
+      "packCanceled": "Platba balíka bola zrušená. Nič sme nestrhli."
     }
   },
   "auth": {
@@ -5055,7 +5144,8 @@
         "tenAccountant": "10 + účtovník",
         "ownPlan": "Až 10, každá má vlastný tarif"
       },
-      "swipe": "Tabuľku posuňte do strany, uvidíte všetky tarify."
+      "swipe": "Tabuľku posuňte do strany, uvidíte všetky tarify.",
+      "addonHint": "Viac s doplnkom"
     },
     "compareCompetitors": "Ako si Billanta stojí oproti SuperFaktúre, Fakturoidu a ďalším",
     "trialNote": "{days, plural, one {# deň} few {# dni} other {# dní}} tarifu {plan} zadarmo, raz pre každé IČO. Potom firma sama prejde na Zadarmo a dáta zostanú.",
@@ -5103,8 +5193,67 @@
         {
           "q": "Prečo je na faktúrach riadok „Vystavené v aplikácii Billanta“?",
           "a": "Na bezplatnom tarife má každý doklad v pätičke PDF, e-mailu a online faktúry malý odkaz na Billantu. Tak sa platí tarif Zadarmo. Na platenom tarife a počas skúšobného obdobia ho vypnete v Nastaveniach pri faktúrach."
+        },
+        {
+          "q": "Čo ak mi dôjdu doklady alebo AI kredity?",
+          "a": "Kúpte si jednorazový balík: 10 dokladov za {documentsPack} na tarife Zadarmo, 50 AI kreditov za {aiCreditsPack} na každom tarife. Balík nepropadá a čerpá sa, až keď sa minie mesačný limit tarifu."
+        },
+        {
+          "q": "Môžem pridať používateľov alebo firmy bez vyššieho tarifu?",
+          "a": "Áno. Na tarifoch Plus a Firma si prikúpite používateľa za {extraUser} mesačne, na platených tarifoch spoločníka do rozdelenia čistého príjmu za {extraPartner} a na každom tarife 10 ďalších firiem za {companySlots} mesačne. Doplnok kedykoľvek zrušíte."
         }
       ]
+    },
+    "addons": {
+      "title": "Balíky a doplnky",
+      "lead": "Keď vám kúsok chýba, nemusíte hneď na vyšší tarif. Jednorazový balík alebo mesačný doplnok si kúpite v aplikácii v sekcii Tarif a platby.",
+      "packsTitle": "Jednorazové balíky",
+      "recurringTitle": "Mesačné doplnky",
+      "transferPrice": "prevodom {price}",
+      "allPlans": "Pre všetky tarify",
+      "forPlans": "Pre tarif {plans}",
+      "notes": {
+        "packs": "Balíky nepropadajú a čerpajú sa až po minutí mesačného limitu tarifu.",
+        "recurring": "Mesačné doplnky platíte, kým ich používate, a kedykoľvek ich zrušíte.",
+        "payment": "Kartou ich platíte jednorazovo alebo spolu s predplatným. Prevodom na zálohovú faktúru v českých korunách, o {percent} % drahšie.",
+        "business": "Platené tarify a doplnky predávame firmám a podnikateľom s IČO alebo európskym IČ DPH. Ceny sú bez DPH."
+      },
+      "packs": {
+        "documents": {
+          "name": "10 dokladov",
+          "body": "Desať dokladov navyše, keď minete mesačný limit."
+        },
+        "ai_credits": {
+          "name": "50 AI kreditov",
+          "body": "Na funkcie s AI, keď sa minú mesačné kredity."
+        },
+        "api_requests": {
+          "name": "10 000 požiadaviek API",
+          "body": "Na prepojenia cez API, keď sa minie mesačný limit."
+        },
+        "vat_filings": {
+          "name": "Jedno stiahnutie podania DPH",
+          "body": "Priznanie, kontrolný a súhrnný výkaz za jedno obdobie bez zmeny tarifu."
+        },
+        "accounting_export": {
+          "name": "Jeden export pre účtovníka",
+          "body": "Jeden export dokladov pre účtovníka navyše k mesačnému."
+        }
+      },
+      "recurring": {
+        "extra_user": {
+          "name": "Používateľ navyše",
+          "body": "Ďalší člen tímu nad počet, ktorý tarif zahŕňa."
+        },
+        "extra_partner": {
+          "name": "Spoločník navyše",
+          "body": "Ďalší spoločník v rozdelení čistého príjmu."
+        },
+        "company_slots": {
+          "name": "10 firiem navyše",
+          "body": "Ako vlastník založíte o 10 firiem viac."
+        }
+      }
     }
   },
   "cookies": {
@@ -14781,7 +14930,7 @@
       "expense_range_invalid": "Pri výdavku je mesiac „do“ skôr ako „od“.",
       "duplicate_partner_user": "Jeden člen tímu môže byť len pri jednom spoločníkovi.",
       "partner_user_not_member": "Vybraný človek už nie je v tíme.",
-      "partner_limit": "Ďalších spoločníkov umožňuje vyšší tarif. Zadarmo 1, Start 2, Plus 3, Firma 10."
+      "partner_limit": "Ďalších spoločníkov umožňuje vyšší tarif. Zadarmo 1, Start 2, Plus 3, Firma 10. Na platených tarifoch si ďalších spoločníkov prikúpite v sekcii Tarif a platby."
     },
     "noAccess": {
       "title": "Len pre majiteľov, administrátorov a spoločníkov",
@@ -14981,7 +15130,10 @@
     "apiRequests": "{used} z {limit} požiadaviek API tento mesiac",
     "tasteLeft": "Na skúšku zadarmo: {left}×",
     "planRequired": "Toto je od tarifu {plan}.",
-    "documentsOut": "Tento mesiac ste vystavili všetkých {limit} dokladov, ktoré tarif zahŕňa. Ďalšie vystavíte od tarifu {plan} alebo od prvého dňa ďalšieho mesiaca."
+    "documentsOut": "Tento mesiac ste vystavili všetkých {limit} dokladov, ktoré tarif zahŕňa. Ďalšie vystavíte od tarifu {plan} alebo od prvého dňa ďalšieho mesiaca.",
+    "buyPack": "Kúpiť balík",
+    "packLeft": "Z balíkov zostáva {left}",
+    "documentsOutPack": "Alebo si kúpte balík 10 dokladov, ktorý vám zostane, kým ho neminiete."
   },
   "vault": {
     "settingsLink": "Nastavenia Dôverného režimu",

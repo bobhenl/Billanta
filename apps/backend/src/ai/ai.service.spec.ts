@@ -11,11 +11,25 @@ const { parseMock, retrieveMock, ctorKeys, ctorOpts, FakeAuthError } = vi.hoiste
 
 // The credit counter is SQL with its own spec; here it records what it was asked.
 const usage = vi.hoisted(() => ({
-  consumeUsage: vi.fn(async () => ({ ok: true, count: 1 })),
-  refundUsage: vi.fn(async () => undefined),
+  consumeUsage: vi.fn(async (..._args: unknown[]) => ({ ok: true, count: 1 })),
+  refundUsage: vi.fn(async (..._args: unknown[]) => undefined),
   readUsage: vi.fn(async () => [] as { metric: string; count: number }[]),
+  spendPack: vi.fn(async (..._args: unknown[]): Promise<string | null> => null),
+  refundPack: vi.fn(async (..._args: unknown[]) => undefined),
+  packBalances: vi.fn(async () => ({})),
 }));
-vi.mock("../billing/usage.repository", () => usage);
+vi.mock("../billing/usage.repository", () => ({
+  ...usage,
+  // The real fallthrough over the recorded halves: plan credits, then a pack.
+  consumeWithPacks: async (db: unknown, t: string, metric: string, period: string, limit: number | null, pack: string) => {
+    const plan = await usage.consumeUsage(db, t, metric, period, limit);
+    if (plan.ok) return { spent: { from: "plan", metric, period, amount: 1 }, count: plan.count };
+    const packId = await usage.spendPack(db, t, pack);
+    return { spent: packId ? { from: "pack", packId, amount: 1 } : null, count: plan.count };
+  },
+  refundSpent: async (db: unknown, t: string, s: { from: string; metric?: string; period?: string; packId?: string }) =>
+    s.from === "plan" ? usage.refundUsage(db, t, s.metric, s.period) : usage.refundPack(db, t, s.packId),
+}));
 
 vi.mock("@anthropic-ai/sdk", () => {
   class Anthropic {
@@ -81,6 +95,8 @@ describe("AiService", () => {
     ctorOpts.length = 0;
     usage.consumeUsage.mockReset().mockResolvedValue({ ok: true, count: 1 });
     usage.refundUsage.mockClear();
+    usage.spendPack.mockReset().mockResolvedValue(null);
+    usage.refundPack.mockClear();
   });
   afterEach(() => {
     delete process.env.ANTHROPIC_API_KEY;
@@ -200,8 +216,18 @@ describe("AiService", () => {
       usage.consumeUsage.mockResolvedValue({ ok: false, count: 5 });
       const err = await new AiService(contacts).suggestInvoice(fakeDb([[FREE]]).db as never, "t1", "x y z").catch((e: unknown) => e);
       expect(err).toBeInstanceOf(ForbiddenException);
-      expect((err as ForbiddenException).getResponse()).toMatchObject({ error: "ai_credits_exhausted", limit: 5, used: 5, plan: "start" });
+      expect((err as ForbiddenException).getResponse()).toMatchObject({ error: "ai_credits_exhausted", limit: 5, used: 5, plan: "start", pack: "ai_credits" });
       expect(parseMock).not.toHaveBeenCalled();
+    });
+
+    it("draws on a credit pack once the month's credits are gone, and refunds it there", async () => {
+      usage.consumeUsage.mockResolvedValue({ ok: false, count: 5 });
+      usage.spendPack.mockResolvedValueOnce("pack-1");
+      parseMock.mockRejectedValue(new Error("overloaded"));
+      await expect(new AiService(contacts).suggestInvoice(fakeDb([[FREE]]).db as never, "t1", "x y z")).rejects.toBeDefined();
+      expect(usage.spendPack).toHaveBeenCalledWith(expect.anything(), "t1", "ai_credits");
+      expect(usage.refundPack).toHaveBeenCalledWith(expect.anything(), "t1", "pack-1");
+      expect(usage.refundUsage).not.toHaveBeenCalled();
     });
 
     it("gives the credit back when the provider fails", async () => {

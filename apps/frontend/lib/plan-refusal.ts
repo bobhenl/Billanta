@@ -7,5 +7,6 @@ export async function documentsOutText(body: string): Promise<string | null> {
   const refusal = planRefusalIn(body);
   if (refusal?.feature !== 'documents') return null;
   const t = await getTranslations('planLimits');
-  return t('documentsOut', { limit: refusal.limit ?? 10, plan: t(`plans.${refusal.plan}`) });
+  const text = t('documentsOut', { limit: refusal.limit ?? 10, plan: t(`plans.${refusal.plan}`) });
+  return refusal.pack ? `${text} ${t('documentsOutPack')}` : text;
 }

@@ -2258,7 +2258,7 @@
         "picked": "{email} a fost completat. Verificați rolul și trimiteți invitația."
       },
       "copyLink": "Copiați linkul",
-      "seatLimit": "Planul dvs. nu mai are locuri libere. Plus are 3 utilizatori, Business 10. Contabilii nu se numără (până la 2).",
+      "seatLimit": "Planul dvs. nu mai are locuri libere. Plus are 3 utilizatori, Business 10. Contabilii nu se numără (până la 2). Poți adăuga utilizatori în plus la Plan și facturare.",
       "actions": {
         "invoices": {
           "create": "Creare și editare ciorne",
@@ -3642,7 +3642,8 @@
         "tos": "Am cel puțin 18 ani și, pentru această firmă, accept <tos>termenii și condițiile</tos> și <dpa>acordul de prelucrare a datelor</dpa>.",
         "submit": "Creați firma",
         "creating": "Se creează…",
-        "nameHint": "Pentru un liber-profesionist este suficient numele dumneavoastră."
+        "nameHint": "Pentru un liber-profesionist este suficient numele dumneavoastră.",
+        "buySlots": "Adaugă încă 10 firme"
       },
       "errors": {
         "generic": "Ceva nu a funcționat. Încercați din nou.",
@@ -4267,7 +4268,15 @@
       "subscription_not_changeable": "Acest abonament nu poate fi modificat aici. Scrieți-ne și rezolvăm.",
       "trial_card_disabled": "Prelungirea perioadei de probă cu cardul nu este activă momentan.",
       "trial_card_not_available": "Această firmă nu își poate prelungi perioada de probă cu cardul.",
-      "no_ico": "Completați mai întâi IČO al firmei în setările firmei."
+      "no_ico": "Completați mai întâi IČO al firmei în setările firmei.",
+      "business_ico_required": "Planurile plătite și suplimentele sunt doar pentru firme. Completează mai întâi un IČO valid în setările firmei.",
+      "business_vat_id_required": "Completează mai întâi codul de TVA UE în setările firmei.",
+      "business_country_unsupported": "Deocamdată vindem planuri plătite și suplimente doar firmelor din UE.",
+      "business_vat_id_invalid": "Registrul VIES nu cunoaște acest cod de TVA. Verifică-l în setările firmei.",
+      "business_vat_check_unavailable": "Nu putem verifica acum codul de TVA în VIES. Încearcă din nou peste puțin timp.",
+      "pack_not_on_plan": "Planul tău nu oferă acest pachet.",
+      "addon_not_on_plan": "Planul tău nu oferă acest supliment.",
+      "addon_unchanged": "Abonamentul are deja această cantitate."
     },
     "portalHint": "În portalul Stripe puteți schimba cardul sau datele de facturare și puteți descărca facturile.",
     "sub": {
@@ -4307,6 +4316,86 @@
         "trial_card_incomplete": "Salvarea cardului nu s-a finalizat. Vă rugăm să încercați din nou.",
         "trial_card_disabled": "Prelungirea perioadei de probă cu cardul nu este activă momentan."
       }
+    },
+    "buyer": {
+      "business_ico_required": "Planurile plătite și suplimentele se vând firmelor. Completează mai întâi un IČO valid în setările firmei.",
+      "business_vat_id_required": "Planurile plătite și suplimentele se vând firmelor. Completează mai întâi codul de TVA UE în setările firmei.",
+      "business_country_unsupported": "Deocamdată vindem planuri plătite și suplimente doar firmelor din UE.",
+      "link": "Deschide setările firmei"
+    },
+    "addons": {
+      "title": "Pachete și suplimente",
+      "description": "Ai nevoie de puțin mai mult decât îți dă planul? Cumpără un pachet sau un supliment și păstrează-ți planul.",
+      "packsTitle": "Pachete unice",
+      "packs": {
+        "documents": {
+          "name": "10 documente",
+          "body": "Zece documente în plus după ce limita lunară s-a epuizat."
+        },
+        "ai_credits": {
+          "name": "50 de credite AI",
+          "body": "Pentru funcțiile AI, după ce se termină creditele lunare."
+        },
+        "api_requests": {
+          "name": "10.000 de cereri API",
+          "body": "Pentru integrări API, după ce se termină limita lunară."
+        },
+        "vat_filings": {
+          "name": "O descărcare a declarațiilor TVA",
+          "body": "Declarațiile TVA pentru o perioadă, fără să schimbi planul."
+        },
+        "accounting_export": {
+          "name": "Un export pentru contabil",
+          "body": "Un export pentru contabil peste cel lunar."
+        }
+      },
+      "left": "Au rămas {left}",
+      "quantity": "Cantitate",
+      "less": "Mai puțin",
+      "more": "Mai mult",
+      "payCard": "Plătește {total} cu cardul",
+      "payTransfer": "Plătește {total} prin transfer",
+      "transferCreated": "Factura proformă e gata. O găsești mai sus la transferuri; o creditam când sosește plata.",
+      "recurringTitle": "Suplimente lunare",
+      "transferMonths": "{n, plural, one {# lună} few {# luni} other {# de luni}}",
+      "recurring": {
+        "extra_user": {
+          "name": "Utilizator în plus",
+          "body": "Încă un membru al echipei peste locurile din plan."
+        },
+        "extra_partner": {
+          "name": "Asociat în plus",
+          "body": "Încă un asociat în împărțirea venitului net."
+        },
+        "company_slots": {
+          "name": "10 firme în plus",
+          "body": "Ca proprietar, creezi cu 10 firme mai multe."
+        }
+      },
+      "perMonth": "/ lună",
+      "activeCard": "{n}× în abonamentul cu cardul",
+      "activeTransfer": "{n}× plătit până la {date}",
+      "paused": "Planul actual nu folosește acest supliment. Se aplică din nou când treci pe un plan potrivit.",
+      "removed": "Supliment eliminat.",
+      "updated": "Supliment actualizat.",
+      "removeCard": "Elimină din abonament",
+      "setCardMonthly": "Setează {n}× pentru {total} / lună",
+      "setCardYearly": "Setează {n}× pentru {total} / an",
+      "payTransferAddon": "{n}× pentru {months, plural, one {# lună} few {# luni} other {# de luni}} prin transfer, {total}",
+      "terms": {
+        "packs": "Pachetele nu expiră. Se folosesc doar după limita lunară a planului, cel mai vechi primul.",
+        "cardAddons": "Suplimentele cu cardul se plătesc odată cu abonamentul. Adăugarea se taxează imediat pentru restul perioadei, eliminarea se creditează la plata următoare.",
+        "cardNeedsSubscription": "Suplimentele lunare cu cardul se adaugă la un abonament activ cu cardul.",
+        "cardUnavailable": "Plata cu cardul nu este încă pornită.",
+        "transfer": "Prin transfer emitem o factură proformă, cu {percent} % mai scump decât cu cardul. Pachetele le creditam când sosește plata.",
+        "transferCzkOnly": "Prin transfer se poate plăti doar în CZK.",
+        "business": "Pachetele și suplimentele se vând firmelor cu IČO sau cod de TVA UE.",
+        "vat": "Prețurile sunt fără TVA."
+      },
+      "heldTitle": "Pachetele tale",
+      "heldLeft": "au rămas {left} din {units}, cumpărat {date}",
+      "packSuccess": "Plata a fost primită. Pachetul va fi creditat imediat.",
+      "packCanceled": "Plata pachetului a fost anulată. Nu s-a încasat nimic."
     }
   },
   "auth": {
@@ -5055,7 +5144,8 @@
         "tenAccountant": "10 + contabil",
         "ownPlan": "Până la 10, fiecare cu planul ei"
       },
-      "swipe": "Glisați tabelul lateral pentru a vedea toate planurile."
+      "swipe": "Glisați tabelul lateral pentru a vedea toate planurile.",
+      "addonHint": "Mai mult cu un supliment"
     },
     "compareCompetitors": "Cum se compară Billanta cu Fakturoid, iDoklad și alții",
     "trialNote": "{days, plural, one {# zi} few {# zile} other {# de zile}} de {plan} gratuit, fără card, o singură dată per cod de identificare (IČO). Perioada de probă începe când firma își completează IČO, iar apoi trece singură la Free. Datele rămân.",
@@ -5103,8 +5193,67 @@
         {
           "q": "De ce apare pe facturi „Realizat cu Billanta”?",
           "a": "Pe planul gratuit, fiecare document conține un mic link către Billanta în subsolul PDF-ului, al e-mailului și al facturii online. Astfel se autofinanțează planul Free. Pe un plan plătit și în perioada de probă îl puteți dezactiva în Setări, la secțiunea facturi."
+        },
+        {
+          "q": "Ce fac dacă rămân fără documente sau credite AI?",
+          "a": "Cumpără un pachet unic: 10 documente cu {documentsPack} în planul Free sau 50 de credite AI cu {aiCreditsPack} în orice plan. Pachetul nu expiră și se folosește doar după ce se termină limita lunară a planului."
+        },
+        {
+          "q": "Pot adăuga utilizatori sau firme fără un plan mai mare?",
+          "a": "Da. În Plus și Business un utilizator în plus costă {extraUser} pe lună, în planurile plătite un asociat în împărțirea venitului net {extraPartner}, iar în orice plan 10 firme în plus {companySlots} pe lună. Suplimentul se anulează oricând."
         }
       ]
+    },
+    "addons": {
+      "title": "Pachete și suplimente",
+      "lead": "Îți lipsește doar puțin? Nu trebuie să treci imediat pe un plan mai mare. Un pachet unic sau un supliment lunar îl cumperi în aplicație, la Plan și facturare.",
+      "packsTitle": "Pachete unice",
+      "recurringTitle": "Suplimente lunare",
+      "transferPrice": "prin transfer {price}",
+      "allPlans": "În orice plan",
+      "forPlans": "În planul {plans}",
+      "notes": {
+        "packs": "Pachetele nu expiră și se folosesc doar după ce se termină limita lunară a planului.",
+        "recurring": "Suplimentele lunare le plătești cât le folosești și le poți anula oricând.",
+        "payment": "Cu cardul plătești o dată sau împreună cu abonamentul. Prin transfer pe factură proformă în coroane, cu {percent} % mai scump.",
+        "business": "Planurile plătite și suplimentele se vând firmelor cu IČO sau cod de TVA UE. Prețurile sunt fără TVA."
+      },
+      "packs": {
+        "documents": {
+          "name": "10 documente",
+          "body": "Zece documente în plus după ce limita lunară s-a epuizat."
+        },
+        "ai_credits": {
+          "name": "50 de credite AI",
+          "body": "Pentru funcțiile AI, după ce se termină creditele lunare."
+        },
+        "api_requests": {
+          "name": "10.000 de cereri API",
+          "body": "Pentru integrări API, după ce se termină limita lunară."
+        },
+        "vat_filings": {
+          "name": "O descărcare a declarațiilor TVA",
+          "body": "Declarațiile TVA pentru o perioadă, fără să schimbi planul."
+        },
+        "accounting_export": {
+          "name": "Un export pentru contabil",
+          "body": "Un export pentru contabil peste cel lunar."
+        }
+      },
+      "recurring": {
+        "extra_user": {
+          "name": "Utilizator în plus",
+          "body": "Încă un membru al echipei peste locurile din plan."
+        },
+        "extra_partner": {
+          "name": "Asociat în plus",
+          "body": "Încă un asociat în împărțirea venitului net."
+        },
+        "company_slots": {
+          "name": "10 firme în plus",
+          "body": "Ca proprietar, creezi cu 10 firme mai multe."
+        }
+      }
     }
   },
   "cookies": {
@@ -14779,7 +14928,7 @@
       "expense_range_invalid": "O cheltuială se termină înainte să înceapă.",
       "duplicate_partner_user": "Un membru al echipei poate fi legat de un singur asociat.",
       "partner_user_not_member": "Persoana nu mai face parte din echipă.",
-      "partner_limit": "Mai mulți asociați necesită un plan superior. Free 1, Start 2, Plus 3, Business 10."
+      "partner_limit": "Mai mulți asociați necesită un plan superior. Free 1, Start 2, Plus 3, Business 10. Pe planurile plătite poți adăuga asociați în plus la Plan și facturare."
     },
     "noAccess": {
       "title": "Doar pentru proprietari, administratori și parteneri",
@@ -14979,7 +15128,10 @@
     "apiRequests": "{used} din {limit} cereri API luna aceasta",
     "tasteLeft": "De încercat gratuit: {left}×",
     "planRequired": "Este disponibil de la planul {plan}.",
-    "documentsOut": "Luna aceasta ați emis toate cele {limit} documente incluse în plan. Puteți emite mai multe de la planul {plan} sau de la 1 luna viitoare."
+    "documentsOut": "Luna aceasta ați emis toate cele {limit} documente incluse în plan. Puteți emite mai multe de la planul {plan} sau de la 1 luna viitoare.",
+    "buyPack": "Cumpără un pachet",
+    "packLeft": "Au rămas {left} din pachete",
+    "documentsOutPack": "Sau cumpără un pachet de 10 documente, care rămâne până îl folosești."
   },
   "vault": {
     "settingsLink": "Setările Modului confidențial",

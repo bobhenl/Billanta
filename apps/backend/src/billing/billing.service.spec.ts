@@ -19,6 +19,8 @@ type MockTenantBilling = {
   clearPastDue: ReturnType<typeof vi.fn>;
   recordReferralPayment: ReturnType<typeof vi.fn>;
   voidReferralReward: ReturnType<typeof vi.fn>;
+  creditPack: ReturnType<typeof vi.fn>;
+  syncCardAddons: ReturnType<typeof vi.fn>;
 };
 type MockSubscriptionEvents = {
   insertIfNew: ReturnType<typeof vi.fn>;
@@ -43,6 +45,8 @@ describe("BillingService", () => {
       clearPastDue: vi.fn().mockResolvedValue(undefined),
       recordReferralPayment: vi.fn().mockResolvedValue(0),
       voidReferralReward: vi.fn().mockResolvedValue(false),
+      creditPack: vi.fn().mockResolvedValue(true),
+      syncCardAddons: vi.fn().mockResolvedValue(undefined),
     };
     subscriptionEvents = {
       insertIfNew: vi.fn(),
@@ -198,6 +202,54 @@ describe("BillingService", () => {
       await service.handleStripeWebhook(Buffer.from("{}"), "sig");
 
       expect(tenantBilling.updateSubscriptionStatus).toHaveBeenCalledWith("tenant-8", "active", { stripeCustomerId: "cus_q" });
+    });
+
+    it("a paid pack Checkout credits the pack and leaves the plan alone", async () => {
+      const session = { id: "cs_pack", mode: "payment", payment_status: "paid", metadata: { tenantId: "tenant-9", purpose: "pack", pack: "ai_credits", quantity: "2" } };
+      stripe.webhooks.constructEvent.mockReturnValue({ id: "evt_pack", type: "checkout.session.completed", data: { object: session } });
+      subscriptionEvents.insertIfNew.mockResolvedValue(true);
+
+      await service.handleStripeWebhook(Buffer.from("{}"), "sig");
+
+      expect(tenantBilling.creditPack).toHaveBeenCalledWith("tenant-9", "ai_credits", 2, "cs_pack");
+      expect(tenantBilling.updateSubscriptionStatus).not.toHaveBeenCalled();
+    });
+
+    it("waits for a delayed pack payment, then credits it", async () => {
+      const session = { id: "cs_sepa", mode: "payment", payment_status: "unpaid", metadata: { tenantId: "tenant-9", purpose: "pack", pack: "documents", quantity: "1" } };
+      stripe.webhooks.constructEvent.mockReturnValue({ id: "evt_sepa1", type: "checkout.session.completed", data: { object: session } });
+      subscriptionEvents.insertIfNew.mockResolvedValue(true);
+      await service.handleStripeWebhook(Buffer.from("{}"), "sig");
+      expect(tenantBilling.creditPack).not.toHaveBeenCalled();
+
+      stripe.webhooks.constructEvent.mockReturnValue({
+        id: "evt_sepa2",
+        type: "checkout.session.async_payment_succeeded",
+        data: { object: { ...session, payment_status: "paid" } },
+      });
+      await service.handleStripeWebhook(Buffer.from("{}"), "sig");
+      expect(tenantBilling.creditPack).toHaveBeenCalledWith("tenant-9", "documents", 1, "cs_sepa");
+      expect(tenantBilling.updateSubscriptionStatus).not.toHaveBeenCalled();
+    });
+
+    it("copies the subscription's add-on items, and ends them with it", async () => {
+      const sub = {
+        customer: "cus_1",
+        status: "active",
+        metadata: { plan: "plus" },
+        items: { data: [{ id: "si_plan", price: { currency: "czk", recurring: { interval: "month" } } }, { id: "si_u", quantity: 2, metadata: { addon: "extra_user" } }] },
+      };
+      stripe.webhooks.constructEvent.mockReturnValue({ id: "evt_upd", type: "customer.subscription.updated", data: { object: sub } });
+      tenantBilling.findTenantIdByStripeCustomerId.mockResolvedValue("tenant-1");
+      subscriptionEvents.insertIfNew.mockResolvedValue(true);
+      await service.handleStripeWebhook(Buffer.from("{}"), "sig");
+      expect(tenantBilling.syncCardAddons).toHaveBeenCalledWith("tenant-1", [{ stripeItemId: "si_u", addon: "extra_user", quantity: 2 }], expect.any(String));
+      // The plan's own item is still the one priced, not the add-on.
+      expect(tenantBilling.updateSubscriptionStatus).toHaveBeenCalledWith("tenant-1", "active", expect.objectContaining({ subscriptionCurrency: "CZK", subscriptionInterval: "month" }));
+
+      stripe.webhooks.constructEvent.mockReturnValue({ id: "evt_end", type: "customer.subscription.deleted", data: { object: { customer: "cus_1" } } });
+      await service.handleStripeWebhook(Buffer.from("{}"), "sig");
+      expect(tenantBilling.syncCardAddons).toHaveBeenLastCalledWith("tenant-1", [], expect.any(String));
     });
 
     it("customer.subscription.deleted downgrades the tenant to canceled", async () => {

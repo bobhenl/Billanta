@@ -2258,7 +2258,7 @@
         "picked": "Wpisano {email}. Sprawdź rolę i wyślij zaproszenie."
       },
       "copyLink": "Kopiuj link",
-      "seatLimit": "Twój plan nie ma już wolnego miejsca. Plus ma 3 użytkowników, Business 10. Księgowi się nie liczą (do 2).",
+      "seatLimit": "Twój plan nie ma już wolnego miejsca. Plus ma 3 użytkowników, Business 10. Księgowi się nie liczą (do 2). Dodatkowych użytkowników dokupisz w sekcji Plan i płatności.",
       "actions": {
         "invoices": {
           "create": "Tworzenie i edycja szkiców",
@@ -3642,7 +3642,8 @@
         "tos": "Mam ukończone 18 lat i w imieniu tej firmy akceptuję <tos>regulamin</tos> oraz <dpa>umowę powierzenia przetwarzania danych</dpa>.",
         "submit": "Utwórz firmę",
         "creating": "Tworzenie…",
-        "nameHint": "W przypadku jednoosobowej działalności wystarczy Twoje imię i nazwisko."
+        "nameHint": "W przypadku jednoosobowej działalności wystarczy Twoje imię i nazwisko.",
+        "buySlots": "Dokup 10 kolejnych firm"
       },
       "errors": {
         "generic": "Coś poszło nie tak. Spróbuj ponownie.",
@@ -4267,7 +4268,15 @@
       "subscription_not_changeable": "Tej subskrypcji nie można zmienić tutaj. Napisz do nas, a to załatwimy.",
       "trial_card_disabled": "Przedłużanie okresu próbnego kartą jest w tej chwili wyłączone.",
       "trial_card_not_available": "Ta firma nie może przedłużyć okresu próbnego kartą.",
-      "no_ico": "Najpierw uzupełnij IČO firmy w ustawieniach firmy."
+      "no_ico": "Najpierw uzupełnij IČO firmy w ustawieniach firmy.",
+      "business_ico_required": "Płatne plany i dodatki sprzedajemy tylko firmom. Najpierw wpisz poprawne IČO w ustawieniach firmy.",
+      "business_vat_id_required": "Najpierw wpisz numer VAT UE w ustawieniach firmy.",
+      "business_country_unsupported": "Na razie płatne plany i dodatki sprzedajemy tylko firmom z UE.",
+      "business_vat_id_invalid": "Rejestr VIES nie zna tego numeru VAT. Sprawdź go w ustawieniach firmy.",
+      "business_vat_check_unavailable": "Nie możemy teraz sprawdzić numeru VAT w VIES. Spróbuj ponownie za chwilę.",
+      "pack_not_on_plan": "Twój plan nie oferuje tego pakietu.",
+      "addon_not_on_plan": "Twój plan nie oferuje tego dodatku.",
+      "addon_unchanged": "Subskrypcja ma już tę liczbę."
     },
     "portalHint": "W portalu Stripe możesz zmienić kartę lub dane rozliczeniowe i pobrać faktury.",
     "sub": {
@@ -4307,6 +4316,86 @@
         "trial_card_incomplete": "Zapisywanie karty nie zostało ukończone. Spróbuj ponownie.",
         "trial_card_disabled": "Przedłużanie okresu próbnego kartą jest w tej chwili wyłączone."
       }
+    },
+    "buyer": {
+      "business_ico_required": "Płatne plany i dodatki sprzedajemy firmom. Najpierw wpisz poprawne IČO w ustawieniach firmy.",
+      "business_vat_id_required": "Płatne plany i dodatki sprzedajemy firmom. Najpierw wpisz numer VAT UE w ustawieniach firmy.",
+      "business_country_unsupported": "Na razie płatne plany i dodatki sprzedajemy tylko firmom z UE.",
+      "link": "Otwórz ustawienia firmy"
+    },
+    "addons": {
+      "title": "Pakiety i dodatki",
+      "description": "Potrzebujesz trochę więcej, niż daje plan? Kup pakiet lub dodatek i zostań przy swoim planie.",
+      "packsTitle": "Pakiety jednorazowe",
+      "packs": {
+        "documents": {
+          "name": "10 dokumentów",
+          "body": "Dziesięć dodatkowych dokumentów po wyczerpaniu limitu miesięcznego."
+        },
+        "ai_credits": {
+          "name": "50 kredytów AI",
+          "body": "Do funkcji AI, gdy skończą się kredyty miesięczne."
+        },
+        "api_requests": {
+          "name": "10 000 zapytań API",
+          "body": "Do integracji przez API, gdy skończy się limit miesięczny."
+        },
+        "vat_filings": {
+          "name": "Jedno pobranie deklaracji VAT",
+          "body": "Deklaracje VAT za jeden okres bez zmiany planu."
+        },
+        "accounting_export": {
+          "name": "Jeden eksport dla księgowej",
+          "body": "Jeden eksport dla księgowej ponad miesięczny."
+        }
+      },
+      "left": "Zostało {left}",
+      "quantity": "Liczba",
+      "less": "Mniej",
+      "more": "Więcej",
+      "payCard": "Zapłać kartą {total}",
+      "payTransfer": "Zapłać przelewem {total}",
+      "transferCreated": "Faktura proforma jest gotowa. Znajdziesz ją wyżej przy przelewach; zaksięgujemy ją, gdy płatność dotrze.",
+      "recurringTitle": "Dodatki miesięczne",
+      "transferMonths": "{n, plural, one {# miesiąc} few {# miesiące} many {# miesięcy} other {# miesiąca}}",
+      "recurring": {
+        "extra_user": {
+          "name": "Dodatkowy użytkownik",
+          "body": "Kolejny członek zespołu ponad miejsca w planie."
+        },
+        "extra_partner": {
+          "name": "Dodatkowy wspólnik",
+          "body": "Kolejny wspólnik w podziale dochodu netto."
+        },
+        "company_slots": {
+          "name": "10 dodatkowych firm",
+          "body": "Jako właściciel założysz 10 firm więcej."
+        }
+      },
+      "perMonth": "/ mies.",
+      "activeCard": "{n}× w subskrypcji kartą",
+      "activeTransfer": "{n}× opłacone do {date}",
+      "paused": "Obecny plan nie korzysta z tego dodatku. Zacznie działać znów po przejściu na odpowiedni plan.",
+      "removed": "Dodatek usunięty.",
+      "updated": "Dodatek zmieniony.",
+      "removeCard": "Usuń z subskrypcji",
+      "setCardMonthly": "Ustaw na {n}× za {total} / mies.",
+      "setCardYearly": "Ustaw na {n}× za {total} / rok",
+      "payTransferAddon": "{n}× na {months, plural, one {# miesiąc} few {# miesiące} many {# miesięcy} other {# miesiąca}} przelewem, {total}",
+      "terms": {
+        "packs": "Pakiety nie wygasają. Są używane dopiero po wyczerpaniu limitu miesięcznego, najstarszy najpierw.",
+        "cardAddons": "Dodatki kartą płacisz razem z subskrypcją. Dodanie naliczamy od razu za resztę okresu, usunięcie odliczamy od następnej płatności.",
+        "cardNeedsSubscription": "Dodatki miesięczne kartą dodaje się do aktywnej subskrypcji kartą.",
+        "cardUnavailable": "Płatności kartą nie są jeszcze włączone.",
+        "transfer": "Przy przelewie wystawiamy fakturę proforma, o {percent} % drożej niż kartą. Pakiety zaksięgujemy, gdy płatność dotrze.",
+        "transferCzkOnly": "Przelewem można płacić tylko w CZK.",
+        "business": "Pakiety i dodatki sprzedajemy firmom z IČO lub numerem VAT UE.",
+        "vat": "Ceny nie zawierają VAT."
+      },
+      "heldTitle": "Twoje pakiety",
+      "heldLeft": "zostało {left} z {units}, kupiono {date}",
+      "packSuccess": "Płatność przyjęta. Pakiet zaksięgujemy za chwilę.",
+      "packCanceled": "Płatność za pakiet została anulowana. Nic nie pobraliśmy."
     }
   },
   "auth": {
@@ -5055,7 +5144,8 @@
         "tenAccountant": "10 + księgowa",
         "ownPlan": "Do 10, każda z własnym planem"
       },
-      "swipe": "Przesuń tabelę w bok, aby zobaczyć wszystkie plany."
+      "swipe": "Przesuń tabelę w bok, aby zobaczyć wszystkie plany.",
+      "addonHint": "Więcej z dodatkiem"
     },
     "compareCompetitors": "Jak Billanta wypada na tle Fakturoid, iDoklad i innych",
     "trialNote": "{days, plural, one {# dzień} few {# dni} many {# dni} other {# dnia}} planu {plan} za darmo, bez karty, raz na numer firmy. Okres próbny zaczyna się, gdy firma uzupełni swój numer identyfikacyjny, a potem sam przechodzi na Free. Dane zostają.",
@@ -5103,8 +5193,67 @@
         {
           "q": "Dlaczego na fakturach jest napis „Stworzono w Billanta”?",
           "a": "W darmowym planie każdy dokument ma w stopce PDF, e-maila i faktury online mały link do Billanta. Dzięki temu plan Free się utrzymuje. W płatnym planie i w okresie próbnym możesz to wyłączyć w Ustawieniach w sekcji faktur."
+        },
+        {
+          "q": "Co, jeśli skończą mi się dokumenty lub kredyty AI?",
+          "a": "Kup jednorazowy pakiet: 10 dokumentów za {documentsPack} w planie Free albo 50 kredytów AI za {aiCreditsPack} w każdym planie. Pakiet nie wygasa i jest używany dopiero po wyczerpaniu limitu miesięcznego."
+        },
+        {
+          "q": "Czy mogę dodać użytkowników lub firmy bez wyższego planu?",
+          "a": "Tak. W planach Plus i Business dodatkowy użytkownik kosztuje {extraUser} miesięcznie, w płatnych planach wspólnik w podziale dochodu netto {extraPartner}, a w każdym planie 10 kolejnych firm {companySlots} miesięcznie. Dodatek anulujesz w każdej chwili."
         }
       ]
+    },
+    "addons": {
+      "title": "Pakiety i dodatki",
+      "lead": "Brakuje tylko trochę? Nie musisz od razu zmieniać planu. Jednorazowy pakiet lub miesięczny dodatek kupisz w aplikacji w sekcji Plan i płatności.",
+      "packsTitle": "Pakiety jednorazowe",
+      "recurringTitle": "Dodatki miesięczne",
+      "transferPrice": "przelewem {price}",
+      "allPlans": "W każdym planie",
+      "forPlans": "W planie {plans}",
+      "notes": {
+        "packs": "Pakiety nie wygasają i są używane dopiero po wyczerpaniu limitu miesięcznego planu.",
+        "recurring": "Za dodatki miesięczne płacisz, dopóki z nich korzystasz, i możesz je anulować w każdej chwili.",
+        "payment": "Kartą płacisz jednorazowo lub razem z subskrypcją. Przelewem na fakturę proforma w koronach, o {percent} % drożej.",
+        "business": "Płatne plany i dodatki sprzedajemy firmom z IČO lub numerem VAT UE. Ceny bez VAT."
+      },
+      "packs": {
+        "documents": {
+          "name": "10 dokumentów",
+          "body": "Dziesięć dodatkowych dokumentów po wyczerpaniu limitu miesięcznego."
+        },
+        "ai_credits": {
+          "name": "50 kredytów AI",
+          "body": "Do funkcji AI, gdy skończą się kredyty miesięczne."
+        },
+        "api_requests": {
+          "name": "10 000 zapytań API",
+          "body": "Do integracji przez API, gdy skończy się limit miesięczny."
+        },
+        "vat_filings": {
+          "name": "Jedno pobranie deklaracji VAT",
+          "body": "Deklaracje VAT za jeden okres bez zmiany planu."
+        },
+        "accounting_export": {
+          "name": "Jeden eksport dla księgowej",
+          "body": "Jeden eksport dla księgowej ponad miesięczny."
+        }
+      },
+      "recurring": {
+        "extra_user": {
+          "name": "Dodatkowy użytkownik",
+          "body": "Kolejny członek zespołu ponad miejsca w planie."
+        },
+        "extra_partner": {
+          "name": "Dodatkowy wspólnik",
+          "body": "Kolejny wspólnik w podziale dochodu netto."
+        },
+        "company_slots": {
+          "name": "10 dodatkowych firm",
+          "body": "Jako właściciel założysz 10 firm więcej."
+        }
+      }
     }
   },
   "cookies": {
@@ -14779,7 +14928,7 @@
       "expense_range_invalid": "Wydatek kończy się, zanim się zaczyna.",
       "duplicate_partner_user": "Członek zespołu może być powiązany tylko z jednym wspólnikiem.",
       "partner_user_not_member": "Ta osoba nie należy już do zespołu.",
-      "partner_limit": "Więcej wspólników wymaga wyższego planu. Free 1, Start 2, Plus 3, Business 10."
+      "partner_limit": "Więcej wspólników wymaga wyższego planu. Free 1, Start 2, Plus 3, Business 10. W płatnych planach dodatkowych wspólników dokupisz w sekcji Plan i płatności."
     },
     "noAccess": {
       "title": "Tylko dla właścicieli, administratorów i wspólników",
@@ -14979,7 +15128,10 @@
     "apiRequests": "{used} z {limit} zapytań API w tym miesiącu",
     "tasteLeft": "Za darmo na próbę: {left}×",
     "planRequired": "To jest dostępne od planu {plan}.",
-    "documentsOut": "W tym miesiącu wystawiono już wszystkie {limit} dokumentów z Twojego planu. Kolejne wystawisz od planu {plan} albo od 1. dnia następnego miesiąca."
+    "documentsOut": "W tym miesiącu wystawiono już wszystkie {limit} dokumentów z Twojego planu. Kolejne wystawisz od planu {plan} albo od 1. dnia następnego miesiąca.",
+    "buyPack": "Kup pakiet",
+    "packLeft": "Z pakietów zostało {left}",
+    "documentsOutPack": "Albo kup pakiet 10 dokumentów, który zostaje, dopóki go nie wykorzystasz."
   },
   "vault": {
     "settingsLink": "Ustawienia Trybu poufnego",

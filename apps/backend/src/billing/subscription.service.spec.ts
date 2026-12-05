@@ -25,6 +25,9 @@ function fakeDb(result: unknown[]) {
   return { db, inserted };
 }
 
+/** A Czech company with a valid IČO: allowed to buy without asking VIES. */
+const BUYER = { country: "CZ", ico: "27604977", dic: null };
+
 describe("SubscriptionService bank transfer", () => {
   beforeEach(() => {
     vi.stubEnv("PLATFORM_BILLING_NAME", "Billanta s.r.o.");
@@ -40,13 +43,13 @@ describe("SubscriptionService bank transfer", () => {
   const service = () => new SubscriptionService({ get: () => undefined } as never, {} as never, {} as never);
 
   it("issues a month at the monthly transfer price (card price plus the surcharge)", async () => {
-    const { db, inserted } = fakeDb([{ pending: 0, seq: "42" }]);
+    const { db, inserted } = fakeDb([{ ...BUYER, pending: 0, seq: "42" }]);
     await service().requestProforma(db as never, "tenant-1", "user-1", "start", 1);
     expect(inserted).toEqual([expect.objectContaining({ plan: "start", months: 1, amountMinor: 16400, vatRate: 21, totalMinor: 19844 })]);
   });
 
   it("still issues a year at the yearly transfer rate", async () => {
-    const { db, inserted } = fakeDb([{ pending: 0, seq: "43" }]);
+    const { db, inserted } = fakeDb([{ ...BUYER, pending: 0, seq: "43" }]);
     await service().requestProforma(db as never, "tenant-1", "user-1", "plus", 12);
     expect(inserted).toEqual([expect.objectContaining({ plan: "plus", months: 12, amountMinor: 315600, totalMinor: 381876 })]);
   });
@@ -64,9 +67,19 @@ describe("SubscriptionService bank transfer", () => {
   });
 
   it("refuses a fourth open proforma", async () => {
-    const { db, inserted } = fakeDb([{ pending: 3, seq: "44" }]);
+    const { db, inserted } = fakeDb([{ ...BUYER, pending: 3, seq: "44" }]);
     await expect(service().requestProforma(db as never, "tenant-1", "user-1", "plus", 1)).rejects.toMatchObject({ message: "too_many_pending_proformas" });
     expect(inserted).toEqual([]);
+  });
+
+  it("sells only to a business, but renews a period already bought without asking again", async () => {
+    const { db, inserted } = fakeDb([{ country: "CZ", ico: null, dic: null, pending: 0, seq: "45" }]);
+    await expect(service().requestProforma(db as never, "tenant-1", "user-1", "plus", 1)).rejects.toMatchObject({
+      response: { error: "business_ico_required" },
+    });
+    expect(inserted).toEqual([]);
+    await service().requestProforma(db as never, "tenant-1", undefined, "plus", 1, { renewal: true });
+    expect(inserted).toEqual([expect.objectContaining({ kind: "plan", plan: "plus", item: null })]);
   });
 });
 
@@ -134,6 +147,18 @@ describe("SubscriptionService card subscription", () => {
         proration_behavior: "always_invoice",
       }),
     );
+  });
+
+  it("moves the add-on items to the new interval with the plan", async () => {
+    const addon = { id: "si_u", quantity: 2, metadata: { addon: "extra_user" }, price: { currency: "czk", product: "billanta_addon_extra_user", recurring: { interval: "month" } } };
+    const sub = live();
+    const { service, stripe, db } = setup({ ...sub, items: { data: [addon, ...sub.items.data] } });
+    await service.changeInterval(db as never, "tenant-1", "year");
+    const params = stripe.subscriptions.update.mock.calls[0][1] as { items: { id: string; price_data: { unit_amount: number } }[] };
+    expect(params.items.map((i) => [i.id, i.price_data.unit_amount])).toEqual([
+      ["si_1", 239 * 12 * 100],
+      ["si_u", 79 * 12 * 100],
+    ]);
   });
 
   it("refuses to switch to the interval it already has, or while a payment is overdue", async () => {

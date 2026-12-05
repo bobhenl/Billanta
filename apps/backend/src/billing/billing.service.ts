@@ -14,7 +14,8 @@ import type Stripe from "stripe";
 import { GopayClient, type GopayPaymentStatus } from "./gopay.client";
 import { isPaidPlan } from "./plans";
 import { STRIPE_CLIENT } from "./stripe-client.provider";
-import { stripeInvoiceReferralPayment, stripeSubscriptionDetails } from "./stripe-subscription";
+import { cardAddonItems, paidPackSession, stripeInvoiceReferralPayment, stripeSubscriptionDetails } from "./stripe-subscription";
+import { usageDay } from "./usage";
 import { SubscriptionEventsRepository } from "./subscription-events.repository";
 import { TenantBillingRepository, type SubscriptionStatus } from "./tenant-billing.repository";
 
@@ -150,7 +151,7 @@ export class BillingService {
    * the known RLS-bootstrap gap on that specific lookup.
    */
   private async resolveStripeTenantId(event: Stripe.Event): Promise<string | null> {
-    if (event.type === "checkout.session.completed") {
+    if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
       const session = event.data.object as Stripe.Checkout.Session;
       const metadataTenantId = session.metadata?.tenantId;
       if (metadataTenantId) {
@@ -182,6 +183,13 @@ export class BillingService {
         // A card saved for the longer trial (SubscriptionService.trialCard)
         // pays for nothing; the confirm call extends the trial instead.
         if (session.mode === "setup") return;
+        // A pack bought by card is a one-off payment: it credits units and
+        // must not touch the plan's subscription status.
+        if (session.mode === "payment") {
+          const pack = paidPackSession(session);
+          if (pack) await this.tenantBilling.creditPack(tenantId, pack.pack, pack.quantity, session.id);
+          return;
+        }
         const customerId =
           typeof session.customer === "string" ? session.customer : session.customer?.id;
         // Our own Checkout (SubscriptionService) puts the plan in metadata.
@@ -212,6 +220,8 @@ export class BillingService {
           ...(subscriptionInterval ? { subscriptionInterval } : {}),
           ...details,
         });
+        // Add-ons end with the subscription; a quantity changed in the portal is copied.
+        await this.tenantBilling.syncCardAddons(tenantId, status === "canceled" ? [] : cardAddonItems(subscription), usageDay());
         // Ended before the reward was released. A plan merely set to cancel
         // at period end was still paid for in full, so it keeps the reward.
         if (status === "canceled") await this.tenantBilling.voidReferralReward(tenantId, "canceled");
@@ -219,7 +229,15 @@ export class BillingService {
       }
       case "customer.subscription.deleted": {
         await this.tenantBilling.updateSubscriptionStatus(tenantId, "canceled", { stripeSubscriptionId: null, subscriptionCancelAt: null });
+        await this.tenantBilling.syncCardAddons(tenantId, [], usageDay());
         await this.tenantBilling.voidReferralReward(tenantId, "canceled");
+        return;
+      }
+      case "checkout.session.async_payment_succeeded": {
+        // A pack paid by a delayed method (SEPA debit) is credited only now.
+        const session = event.data.object as Stripe.Checkout.Session;
+        const pack = paidPackSession(session);
+        if (pack) await this.tenantBilling.creditPack(tenantId, pack.pack, pack.quantity, session.id);
         return;
       }
       case "invoice.payment_failed": {

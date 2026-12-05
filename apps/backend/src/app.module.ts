@@ -13,6 +13,7 @@ import { BankConnectionsController } from "./bank-reconciliation/bank-connection
 import { BankRulesController } from "./bank-reconciliation/bank-rules.controller";
 import { BankReconciliationModule } from "./bank-reconciliation/bank-reconciliation.module";
 import { BillingModule } from "./billing/billing.module";
+import { AddonsController } from "./billing/addons.controller";
 import { SubscriptionController } from "./billing/subscription.controller";
 import { ChannelLinksController } from "./channel-links/channel-links.controller";
 import { ChannelLinksModule } from "./channel-links/channel-links.module";
@@ -298,6 +299,7 @@ export class AppModule implements NestModule {
         PromoCodesController,
         AccountantListingController,
         SubscriptionController,
+        AddonsController,
         DemoTenantController,
         ClassroomStudentController,
         // JWT only, unlike InvoicesController: sending over Peppol is not in the public API yet.

@@ -3,6 +3,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const guard = vi.hoisted(() => ({ loadPlanSummary: vi.fn() }));
 vi.mock("../billing/plan.guard", () => guard);
+const limits = vi.hoisted(() => ({ addonExtra: vi.fn(async () => 0) }));
+vi.mock("../billing/plan-limits", () => limits);
 
 import { activityOf, NetIncomeService } from "./net-income.service";
 import { DEFAULT_TAX_MODEL } from "./tax-model";
@@ -27,6 +29,7 @@ const save = (fake: ReturnType<typeof db>, n: number) => new NetIncomeService().
 
 beforeEach(() => {
   guard.loadPlanSummary.mockReset();
+  limits.addonExtra.mockReset().mockResolvedValue(0);
 });
 
 describe("NetIncomeService.saveModel – partner cap", () => {
@@ -38,7 +41,15 @@ describe("NetIncomeService.saveModel – partner cap", () => {
 
     guard.loadPlanSummary.mockResolvedValue({ plan: "start", enforced: true });
     await save(db(1), 2);
-    expect(await refusal(save(db(2), 3))).toMatchObject({ limit: 2, plan: "plus" });
+    expect(await refusal(save(db(2), 3))).toMatchObject({ limit: 2, plan: "plus", addon: "extra_partner" });
+  });
+
+  it("adds bought extra partners to the plan's cap", async () => {
+    guard.loadPlanSummary.mockResolvedValue({ plan: "business", enforced: true });
+    limits.addonExtra.mockResolvedValue(2);
+    await save(db(10), 12);
+    expect(limits.addonExtra).toHaveBeenCalledWith(expect.anything(), "t1", "business", "extra_partner");
+    expect(await refusal(save(db(12), 13))).toMatchObject({ limit: 12, plan: null, addon: "extra_partner" });
   });
 
   it("lets a model already over the cap be edited, but not grow", async () => {

@@ -1,5 +1,6 @@
 import { BadRequestException, Injectable } from "@nestjs/common";
 import { sql } from "drizzle-orm";
+import { RECURRING_ADDONS } from "../billing/plans";
 import { DbService } from "../db/db.service";
 
 export interface TenantMembershipSummary {
@@ -70,7 +71,13 @@ export class MeService {
   async createTenant(userId: string, companyName: string, tosVersion: string, ipAddress: string | null) {
     const owned = (await this.listTenantMemberships(userId)).filter((m) => m.role === "owner" && !m.classroom).length;
     if (owned >= MAX_OWNED_TENANTS) {
-      throw new BadRequestException({ error: "tenant_limit", message: `At most ${MAX_OWNED_TENANTS} companies per account` });
+      // Company-slot add-ons sit on the owner's companies, which this pooled
+      // connection can't read past RLS; the definer function sums them.
+      const [slots] = await this.dbService.db.execute<{ n: number }>(sql`SELECT owned_company_slots(${userId}::uuid) AS n`);
+      const max = MAX_OWNED_TENANTS + Number(slots?.n ?? 0) * RECURRING_ADDONS.company_slots.units;
+      if (owned >= max) {
+        throw new BadRequestException({ error: "tenant_limit", message: `At most ${max} companies per account`, limit: max, addon: "company_slots" });
+      }
     }
     const [row] = await this.dbService.db.execute<{ tenant_id: string }>(
       sql`SELECT bootstrap_tenant_for_user(${userId}, ${companyName}, ${tosVersion}, ${ipAddress}) AS tenant_id`,
