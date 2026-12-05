@@ -39,7 +39,7 @@ export interface PublicProfileView {
   services: { id: string | null; title: string; description: string | null; price: string | null; unitPrice: number | null; unit: string | null }[];
   contactCta: boolean;
   /** "Přijímat objednávky z profilu"; customItems = the visitor may add their own unpriced lines; prepay = payment details after ordering. */
-  orders: { enabled: boolean; customItems: boolean; prepay: boolean; currency: "CZK" | "EUR" };
+  orders: { enabled: boolean; customItems: boolean; prepay: boolean; currency: string };
   /** "Kontaktovat": a message form whose messages land in the owner's notifications. */
   contactForm: boolean;
   /** Set only when the owner lists the profile in the business directory: links the profile to its trade and town pages. */

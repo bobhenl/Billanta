@@ -106,7 +106,11 @@ const CZ_ONLY: readonly TaxDeadlineKind[] = ['flat_tax', 'overviews'];
  * `control_statement` is never picked by hand, it follows from `vat_quarterly` (see `withImpliedTaxDeadlineKinds`).
  */
 export function relevantTaxDeadlineKinds(kinds: readonly TaxDeadlineKind[], profile: TaxProfile): TaxDeadlineKind[] {
-  const sk = profile.country.toUpperCase() === 'SK';
+  const country = profile.country.toUpperCase();
+  // Every kind here is a Czech or Slovak deadline; a pack country (DE, PL…)
+  // would otherwise get the Czech calendar, so it gets none until it has its own.
+  if (country && country !== 'CZ' && country !== 'SK') return [];
+  const sk = country === 'SK';
   return kinds.filter((k) => {
     if (k === 'control_statement') return false;
     if (profile.legalEntity && OSVC_ONLY.includes(k)) return false;

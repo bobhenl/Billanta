@@ -25,7 +25,7 @@ import {
   type TaxReturnInputs,
 } from "@faktur/cz-compliance";
 import { taxReturnCsv, taxReturnFileName, taxReturnPdf, type TaxReturnReport } from "./tax-return-basis";
-import { tenantCountry, tenantHomeCurrencyOf } from "../tenants/home-currency";
+import { assertLegacyCountry, tenantCountry, tenantHomeCurrencyOf } from "../tenants/home-currency";
 import { spendFeature } from "../billing/plan-limits";
 import { FormSchemasService } from "../form-schemas/form-schemas.service";
 import type { PlanFeature } from "../billing/plans";
@@ -208,6 +208,8 @@ export class ExportsController {
   async pohoda(@Req() req: TenantScopedRequest, @Query() query: Record<string, string>, @Res() res: Response) {
     const period = parsePeriod(query);
     const [tenant] = await req.tenantDb!.select().from(schema.tenants).where(eq(schema.tenants.id, req.user!.tenantId));
+    // Czech / Slovak formats and tax rules; another tax country gets a clear refusal.
+    assertLegacyCountry(tenant);
     const body = await this.exportsService.pohodaXml(req.tenantDb!, period, tenant!);
     await this.spend(req, "accounting_export");
     this.send(res, body, "application/xml; charset=utf-8", `pohoda-${period.label}.xml`);
@@ -218,6 +220,8 @@ export class ExportsController {
   async moneyS3(@Req() req: TenantScopedRequest, @Query() query: Record<string, string>, @Res() res: Response) {
     const period = parsePeriod(query);
     const [tenant] = await req.tenantDb!.select().from(schema.tenants).where(eq(schema.tenants.id, req.user!.tenantId));
+    // Czech / Slovak formats and tax rules; another tax country gets a clear refusal.
+    assertLegacyCountry(tenant);
     const body = await this.exportsService.moneyS3Xml(req.tenantDb!, period, tenant!);
     await this.spend(req, "accounting_export");
     this.send(res, body, "application/xml; charset=utf-8", `money-s3-${period.label}.xml`);
@@ -233,6 +237,8 @@ export class ExportsController {
     if (!format.success) throw new BadRequestException("invalid_format");
     const period = parsePeriod(query);
     const [tenant] = await req.tenantDb!.select().from(schema.tenants).where(eq(schema.tenants.id, req.user!.tenantId));
+    // Czech / Slovak formats and tax rules; another tax country gets a clear refusal.
+    assertLegacyCountry(tenant);
     const inputs = await this.exportsService.accountingInputs(req.tenantDb!, format.data, period, tenant!);
     // The file is built in the browser, so the plan counts it here.
     await this.spend(req, "accounting_export");
@@ -291,6 +297,8 @@ export class ExportsController {
     if (!parsed.success) throw new BadRequestException("Invalid year summary query");
     const { year, expenses, paidSocial, paidHealth, basis } = parsed.data;
     const [tenant] = await req.tenantDb!.select().from(schema.tenants).where(eq(schema.tenants.id, req.user!.tenantId));
+    // Czech / Slovak formats and tax rules; another tax country gets a clear refusal.
+    assertLegacyCountry(tenant);
     // Without a typed amount, the paid advances come from Settings → Měsíční zálohy (per month, as they applied then).
     const paid = paidAdvances(normalizeTaxAdvances(tenant?.taxAdvances), year, { paidSocial, paidHealth });
     const country = tenantCountry(tenant);
@@ -372,6 +380,8 @@ export class ExportsController {
     await this.assertCompleteView(req);
     const { year, rate } = parsed.data;
     const [tenant] = await req.tenantDb!.select().from(schema.tenants).where(eq(schema.tenants.id, req.user!.tenantId));
+    // Czech / Slovak formats and tax rules; another tax country gets a clear refusal.
+    assertLegacyCountry(tenant);
     const country = tenantCountry(tenant);
     const legalEntity = isLegalEntityName(tenant?.legalName);
     const basis = legalEntity ? ("accrual" as const) : ("cash" as const);
@@ -587,6 +597,8 @@ export class ExportsController {
   /** The company, if it may file Slovak VAT forms: they identify the payer by the IČ DPH (SK + 10 digits). */
   private async skTenant(req: TenantScopedRequest) {
     const [tenant] = await req.tenantDb!.select().from(schema.tenants).where(eq(schema.tenants.id, req.user!.tenantId));
+    // Czech / Slovak formats and tax rules; another tax country gets a clear refusal.
+    assertLegacyCountry(tenant);
     if (!tenant?.dic || !/^SK\d{10}$/i.test(tenant.dic.replace(/\s/g, ""))) {
       throw new BadRequestException("sk_vat_id_required");
     }
@@ -596,6 +608,8 @@ export class ExportsController {
   /** The company, if it may file this Czech VAT form for this period. */
   private async czTenant(req: TenantScopedRequest, kind: "dp3" | "kh1" | "shv", vat: VatPeriod) {
     const [tenant] = await req.tenantDb!.select().from(schema.tenants).where(eq(schema.tenants.id, req.user!.tenantId));
+    // Czech / Slovak formats and tax rules; another tax country gets a clear refusal.
+    assertLegacyCountry(tenant);
     if (!tenant?.dic) throw new BadRequestException("Company has no DIČ – VAT filings need it");
     if (tenant.vatStatus === "identified") {
       // Only payers file kontrolní hlášení (§ 101c ZDPH); an identified

@@ -1,5 +1,5 @@
 import { randomInt } from "node:crypto";
-import { czechAccountToIban, VAT_RATES, type VatStatus } from "@faktur/cz-compliance";
+import { czechAccountToIban, homeCurrencyForCountry, standardVatRate, VAT_RATES, type VatStatus } from "@faktur/cz-compliance";
 import { z } from "zod";
 import { buyerDetailsSchema, type BuyerDetails } from "../invoices/buyer-details.util";
 import { computeInvoiceTotal } from "../invoices/invoice-total.util";
@@ -118,15 +118,20 @@ export function orderLines(
   return { lines, needsAttention, serviceTitle };
 }
 
-/** The rate a draft line starts with: the standard rate for a VAT payer, none otherwise. The owner can change it before issuing. */
-export function defaultVatRate(vatStatus: VatStatus, country: string): number | null {
+/**
+ * The rate a draft line starts with: the standard rate for a VAT payer, none
+ * otherwise. The owner can change it before issuing. `country` is the tax
+ * country; a pack country gets its standard rate on `today`.
+ */
+export function defaultVatRate(vatStatus: VatStatus, country: string, today = new Date().toISOString().slice(0, 10)): number | null {
   if (vatStatus !== "payer") return null;
-  return (country === "SK" ? VAT_RATES.SK : VAT_RATES.CZ).rates[0] ?? null;
+  if (country === "SK" || country === "CZ") return VAT_RATES[country].rates[0] ?? null;
+  return standardVatRate(country, today) ?? VAT_RATES.CZ.rates[0] ?? null;
 }
 
-/** SK companies invoice in euros by default, everyone else in crowns. */
-export function orderCurrency(country: string): "CZK" | "EUR" {
-  return country === "SK" ? "EUR" : "CZK";
+/** The company invoices in its home currency by default: crowns in CZ, euros in SK, the pack currency elsewhere (PLN in PL). */
+export function orderCurrency(country: string | null | undefined): string {
+  return homeCurrencyForCountry(country);
 }
 
 /** The draft's internal note (never printed): where it came from and what the customer wrote. */

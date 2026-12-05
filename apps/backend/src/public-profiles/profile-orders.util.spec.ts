@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { publicProfileSchema } from "../tenants/public-profile";
-import { defaultVatRate, orderBlock, orderInternalNote, orderLines, orderPayment, parseProfileOrder, pragueDayStart, prepayVariableSymbol } from "./profile-orders.util";
+import { defaultVatRate, orderBlock, orderCurrency, orderInternalNote, orderLines, orderPayment, parseProfileOrder, pragueDayStart, prepayVariableSymbol } from "./profile-orders.util";
 
 const buyer = {
   name: "Nová firma s.r.o.",
@@ -104,6 +104,16 @@ describe("helpers", () => {
     expect(defaultVatRate("payer", "SK")).toBe(23);
     expect(defaultVatRate("non_payer", "CZ")).toBeNull();
     expect(defaultVatRate("identified", "CZ")).toBeNull();
+  });
+
+  it("a pack country starts on its own standard rate for the day and invoices in its currency", () => {
+    expect(defaultVatRate("payer", "DE", "2025-05-01")).toBe(19);
+    expect(defaultVatRate("payer", "DE", "2020-09-01")).toBe(16);
+    expect(defaultVatRate("payer", "PL", "2025-05-01")).toBe(23);
+    expect(orderCurrency("PL")).toBe("PLN");
+    expect(orderCurrency("DE")).toBe("EUR");
+    expect(orderCurrency("SK")).toBe("EUR");
+    expect(orderCurrency("CZ")).toBe("CZK");
   });
 
   it("writes the customer's e-mail and note into the internal note", () => {
