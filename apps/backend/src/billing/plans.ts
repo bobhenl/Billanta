@@ -183,3 +183,110 @@ export function upgradeFor(resource: LimitedResource, current: PlanKey): PaidPla
   }
   return null;
 }
+
+/**
+ * Pay-as-you-go add-ons next to the plans. Every add-on price is here and
+ * nowhere else in the backend; apps/frontend/lib/plans.ts mirrors PACKS and
+ * RECURRING_ADDONS for the pricing page and plans.spec.ts keeps them equal.
+ * Card prices without VAT in minor units; bank transfer adds
+ * BANK_TRANSFER_SURCHARGE_PERCENT as it does for plans.
+ *
+ * A pack is bought once and kept until used up. It is drawn on only after
+ * the plan's own allowance for the month (or the taste) is gone, oldest pack
+ * first (usage.repository.ts). `plans` says on which plans it can be bought;
+ * one bought earlier stays usable after a plan change, because it was paid.
+ * The keys are the resource or feature the pack tops up.
+ */
+export const PACKS = {
+  /** Issued documents on Free, for a busy month without moving to Start. */
+  documents: { units: 10, price: { CZK: 4900, EUR: 200 }, plans: ["free"] },
+  ai_credits: { units: 50, price: { CZK: 9900, EUR: 400 }, plans: ["free", "start", "plus", "business"] },
+  api_requests: { units: 10000, price: { CZK: 4900, EUR: 200 }, plans: ["start", "plus", "business"] },
+  /** One more VAT filing download (CZ return + control statement + summary, or the SK set) after the trial one. */
+  vat_filings: { units: 1, price: { CZK: 4900, EUR: 200 }, plans: ["free", "start"] },
+  /** One more accountant export (CSV, Pohoda, Money S3) on Free after the monthly one. */
+  accounting_export: { units: 1, price: { CZK: 1900, EUR: 100 }, plans: ["free"] },
+} as const satisfies Record<string, { units: number; price: Record<PlanCurrency, number>; plans: readonly PlanKey[] }>;
+export type PackKey = keyof typeof PACKS;
+export const PACK_KEYS = Object.keys(PACKS) as PackKey[];
+
+/**
+ * Add-ons billed every month while they run, per unit. On a card
+ * subscription they are extra items of it (so they end with it); paid by
+ * transfer they are prepaid for a month or a year like a plan period.
+ * `units` is what one unit adds (company slots come in tens). Units bought
+ * count only while the company's plan is one of `plans`.
+ */
+export const RECURRING_ADDONS = {
+  /** A team member over PLAN_SEATS. */
+  extra_user: { units: 1, price: { CZK: 7900, EUR: 300 }, plans: ["plus", "business"] },
+  /** A partner in the net-income split over PLAN_PARTNERS. */
+  extra_partner: { units: 1, price: { CZK: 2900, EUR: 100 }, plans: ["start", "plus", "business"] },
+  /** Ten more companies the owners may create over MAX_OWNED_TENANTS (me.service.ts). */
+  company_slots: { units: 10, price: { CZK: 9900, EUR: 400 }, plans: ["free", "start", "plus", "business"] },
+} as const satisfies Record<string, { units: number; price: Record<PlanCurrency, number>; plans: readonly PlanKey[] }>;
+export type RecurringAddonKey = keyof typeof RECURRING_ADDONS;
+export const RECURRING_ADDON_KEYS = Object.keys(RECURRING_ADDONS) as RecurringAddonKey[];
+
+/** Caps per order, so a typo can't buy a thousand of something. */
+export const MAX_PACK_QUANTITY = 20;
+export const MAX_ADDON_QUANTITY = 50;
+
+export function isPackKey(value: unknown): value is PackKey {
+  return typeof value === "string" && Object.prototype.hasOwnProperty.call(PACKS, value);
+}
+
+export function isRecurringAddonKey(value: unknown): value is RecurringAddonKey {
+  return typeof value === "string" && Object.prototype.hasOwnProperty.call(RECURRING_ADDONS, value);
+}
+
+export function packOnPlan(pack: PackKey, plan: PlanKey): boolean {
+  return (PACKS[pack].plans as readonly PlanKey[]).includes(plan);
+}
+
+export function addonOnPlan(addon: RecurringAddonKey, plan: PlanKey): boolean {
+  return (RECURRING_ADDONS[addon].plans as readonly PlanKey[]).includes(plan);
+}
+
+/** The pack a `plan_required` refusal can offer for `resource` on `plan`, or null. */
+export function packFor(resource: string, plan: PlanKey): PackKey | null {
+  return isPackKey(resource) && packOnPlan(resource, plan) ? resource : null;
+}
+
+/** One pack or one unit of a recurring add-on for a month, by payment method. */
+export function addonUnitPriceMinor(
+  item: { kind: "pack"; key: PackKey } | { kind: "addon"; key: RecurringAddonKey },
+  currency: PlanCurrency,
+  method: PaymentMethod = "card",
+): number {
+  const card = item.kind === "pack" ? PACKS[item.key].price[currency] : RECURRING_ADDONS[item.key].price[currency];
+  return method === "transfer" ? transferPriceMinor(card, currency) : card;
+}
+
+/**
+ * A recurring add-on for one billing period. A yearly card subscription
+ * bills its items yearly too (Stripe wants one interval per subscription),
+ * at twelve monthly prices: add-ons have no yearly discount.
+ */
+export function addonPeriodPriceMinor(addon: RecurringAddonKey, currency: PlanCurrency, interval: BillingInterval, method: PaymentMethod = "card"): number {
+  const unit = addonUnitPriceMinor({ kind: "addon", key: addon }, currency, method);
+  return interval === "year" ? unit * 12 : unit;
+}
+
+type AddonPrice = { units: number; plans: readonly PlanKey[]; card: Record<PlanCurrency, number>; transfer: Record<PlanCurrency, number> };
+
+/** Every pack and add-on with its card and transfer price in both currencies, for the billing page. */
+export function addonPriceList(): { packs: Record<PackKey, AddonPrice>; recurring: Record<RecurringAddonKey, AddonPrice> } {
+  const entry = (units: number, plans: readonly PlanKey[], card: Record<PlanCurrency, number>): AddonPrice => ({
+    units,
+    plans,
+    card: { CZK: card.CZK, EUR: card.EUR },
+    transfer: { CZK: transferPriceMinor(card.CZK, "CZK"), EUR: transferPriceMinor(card.EUR, "EUR") },
+  });
+  return {
+    packs: Object.fromEntries(PACK_KEYS.map((k) => [k, entry(PACKS[k].units, PACKS[k].plans, PACKS[k].price)])) as Record<PackKey, AddonPrice>,
+    recurring: Object.fromEntries(
+      RECURRING_ADDON_KEYS.map((k) => [k, entry(RECURRING_ADDONS[k].units, RECURRING_ADDONS[k].plans, RECURRING_ADDONS[k].price)]),
+    ) as Record<RecurringAddonKey, AddonPrice>,
+  };
+}

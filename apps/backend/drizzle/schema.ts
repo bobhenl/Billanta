@@ -1960,7 +1960,14 @@ export const platformProformas = pgTable("platform_proformas", {
     .references(() => tenants.id, { onDelete: "cascade" }),
   number: varchar("number", { length: 20 }).notNull(),
   variableSymbol: varchar("variable_symbol", { length: 10 }).notNull(),
-  plan: varchar("plan", { length: 16 }).notNull(),
+  // What it pays for (0127): a plan period, a pack (`item` = PACKS key,
+  // `units` credited, months 0) or a recurring add-on (`item` =
+  // RECURRING_ADDONS key, `quantity` units for `months`). `plan` is set for plans only.
+  kind: varchar("kind", { length: 8 }).$type<"plan" | "pack" | "addon">().notNull().default("plan"),
+  plan: varchar("plan", { length: 16 }),
+  item: varchar("item", { length: 32 }),
+  quantity: integer("quantity").notNull().default(1),
+  units: integer("units"),
   months: integer("months").notNull(),
   currency: varchar("currency", { length: 3 }).notNull().default("CZK"),
   // Without VAT; total = amount + VAT at vat_rate (percent).
@@ -2663,6 +2670,66 @@ export const tenantUsage = pgTable(
   },
   (table) => ({
     pk: primaryKey({ columns: [table.tenantId, table.metric, table.period] }),
+  }),
+);
+
+// ---------------------------------------------------------------------------
+// tenant_packs – tenant-scoped (0127). Prepaid packs (PACKS in
+// src/billing/plans.ts): `units` bought, `used` spent so far. Spent only
+// after the plan's own allowance, oldest first (usage.repository.ts).
+// `reference` (Stripe Checkout session or proforma id) is unique, so a
+// webhook delivered twice credits once. The app may insert and move `used`;
+// no other update and no delete.
+// ---------------------------------------------------------------------------
+export const tenantPacks = pgTable(
+  "tenant_packs",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    tenantId: uuid("tenant_id")
+      .notNull()
+      .references(() => tenants.id, { onDelete: "cascade" }),
+    pack: varchar("pack", { length: 32 }).notNull(),
+    units: integer("units").notNull(),
+    used: integer("used").notNull().default(0),
+    source: varchar("source", { length: 10 }).$type<"card" | "transfer" | "admin">().notNull(),
+    reference: varchar("reference", { length: 120 }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => ({
+    referenceUnique: uniqueIndex("tenant_packs_reference_unique").on(table.reference),
+    tenantPackIdx: index("tenant_packs_tenant_idx").on(table.tenantId, table.pack, table.createdAt),
+  }),
+);
+
+// ---------------------------------------------------------------------------
+// tenant_addons – tenant-scoped (0127). Recurring add-ons (RECURRING_ADDONS).
+// A card row mirrors one item of the Stripe subscription (`stripe_item_id`,
+// quantity synced from Stripe, `ended_at` once the item is gone); a transfer
+// row is one paid proforma, live from `active_from` to `active_until`
+// (inclusive, like tenants.prepaid_until). No delete.
+// ---------------------------------------------------------------------------
+export const tenantAddons = pgTable(
+  "tenant_addons",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    tenantId: uuid("tenant_id")
+      .notNull()
+      .references(() => tenants.id, { onDelete: "cascade" }),
+    addon: varchar("addon", { length: 32 }).notNull(),
+    quantity: integer("quantity").notNull(),
+    source: varchar("source", { length: 10 }).$type<"card" | "transfer">().notNull(),
+    stripeItemId: varchar("stripe_item_id", { length: 64 }),
+    reference: varchar("reference", { length: 120 }),
+    activeFrom: date("active_from").notNull(),
+    activeUntil: date("active_until"),
+    endedAt: timestamp("ended_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => ({
+    stripeItemUnique: uniqueIndex("tenant_addons_stripe_item_unique").on(table.stripeItemId),
+    referenceUnique: uniqueIndex("tenant_addons_reference_unique").on(table.reference),
+    tenantAddonIdx: index("tenant_addons_tenant_idx").on(table.tenantId, table.addon),
   }),
 );
 
