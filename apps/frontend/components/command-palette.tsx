@@ -13,6 +13,7 @@ import {
   Briefcase,
   Building2,
   Calculator,
+  Coins,
   CreditCard,
   DatabaseBackup,
   Eye,
@@ -153,6 +154,7 @@ const PAGES: Entry[] = [
   { key: 'publicProfile', href: '/settings/public-profile', icon: Globe, label: 'settings.hub.items.publicProfile.title', section: 'manage' },
   { key: 'accountantProfile', href: '/settings/accountant-profile', icon: Calculator, label: 'settings.hub.items.accountantProfile.title', section: 'manage' },
   { key: 'import', href: '/settings/import', icon: FolderInput, label: 'settings.hub.items.import.title', section: 'manage' },
+  { key: 'payoutImports', href: '/settings/payout-imports', icon: Coins, label: 'settings.hub.items.payoutImports.title', section: 'manage' },
   { key: 'integrations', href: '/settings/integrations', icon: Webhook, label: 'settings.hub.items.integrations.title', section: 'integrations' },
   { key: 'referrals', href: '/settings/referrals', icon: Gift, label: 'settings.hub.items.referrals.title' },
   // The public site, in this language (the logo leads to the dashboard).

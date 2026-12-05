@@ -2354,6 +2354,18 @@ export class InvoicesService {
     const noCustomer = customerRequiredError("issue", invoice.contactId);
     if (noCustomer) throw new BadRequestException(noCustomer);
 
+    // The platform (Tebex) already invoices this supply on the creator's behalf;
+    // a number of our own would be a second invoice for it (src/payout-imports/).
+    // Payout drafts are created with source "import", so other drafts skip the lookup.
+    if (invoice.source === "import") {
+      const [selfBilled] = await db
+        .select({ id: schema.payoutImportRows.id })
+        .from(schema.payoutImportRows)
+        .where(and(eq(schema.payoutImportRows.invoiceId, invoiceId), eq(schema.payoutImportRows.selfBilled, true)))
+        .limit(1);
+      if (selfBilled) throw new BadRequestException("self_billed_by_platform");
+    }
+
     if (!invoice.dueDate && invoice.documentType !== "quote") {
       throw new BadRequestException("Invoice has no due date – set one before issuing");
     }

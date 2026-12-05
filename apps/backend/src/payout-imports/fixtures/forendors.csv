@@ -1,0 +1,5 @@
+ID transakce,Datum platby,Typ platby,Částka,Poplatek,Výplata
+fd-20260901,03.09.2026,Předplatné,200,30,170
+fd-20260902,15.09.2026,Jednorázová podpora,500,100,400
+fd-20260903,21.09.2026,Předplatné,200,30,170
+fd-20260904,22.09.2026,Neúspěšná platba,200,30,170

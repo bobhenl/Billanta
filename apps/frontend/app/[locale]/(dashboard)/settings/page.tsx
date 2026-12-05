@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Bell, BellRing, Blocks, Braces, Bot, Briefcase, Building2, Calculator, ChevronRight, CreditCard, DatabaseBackup, Download, FileSliders, FolderInput, Gift, Globe, Hash, History, KeyRound, LockKeyhole, Mail, MessageCircle, Receipt, ShieldCheck, UserCog, Users, Wallet, Webhook, type LucideIcon } from 'lucide-react';
+import { Bell, BellRing, Blocks, Braces, Bot, Briefcase, Building2, Calculator, ChevronRight, Coins, CreditCard, DatabaseBackup, Download, FileSliders, FolderInput, Gift, Globe, Hash, History, KeyRound, LockKeyhole, Mail, MessageCircle, Receipt, ShieldCheck, UserCog, Users, Wallet, Webhook, type LucideIcon } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { canManage, fetchMyAccess, forbiddenSettings } from '@/lib/tenant';
@@ -51,6 +51,7 @@ const GROUPS: { key: string; items: { key: string; href: string; icon: LucideIco
       { key: 'exports', href: '/settings/exports', icon: Download },
       { key: 'backup', href: '/settings/backup', icon: DatabaseBackup },
       { key: 'import', href: '/settings/import', icon: FolderInput },
+      { key: 'payoutImports', href: '/settings/payout-imports', icon: Coins },
       { key: 'activity', href: '/activity', icon: History }
     ]
   },

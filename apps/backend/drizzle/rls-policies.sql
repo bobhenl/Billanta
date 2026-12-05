@@ -2459,3 +2459,10 @@ AS $$
 $$;
 REVOKE ALL ON FUNCTION list_eet_pending_tenant_ids() FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION list_eet_pending_tenant_ids() TO faktur_app;
+-- Migration 0127: payout imports from creator platforms (src/payout-imports/).
+ALTER TABLE payout_import_rows ENABLE ROW LEVEL SECURITY;
+ALTER TABLE payout_import_rows FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON payout_import_rows;
+CREATE POLICY tenant_isolation ON payout_import_rows
+  USING (tenant_id = current_setting('app.current_tenant_id', true)::uuid)
+  WITH CHECK (tenant_id = current_setting('app.current_tenant_id', true)::uuid);

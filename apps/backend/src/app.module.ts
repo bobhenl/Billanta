@@ -26,6 +26,8 @@ import { DbModule } from "./db/db.module";
 import { EmailModule } from "./email/email.module";
 import { ExpensesController } from "./expenses/expenses.controller";
 import { ExpensesModule } from "./expenses/expenses.module";
+import { PayoutImportsController } from "./payout-imports/payout-imports.controller";
+import { PayoutImportsModule } from "./payout-imports/payout-imports.module";
 import { EInvoicingSettingsController, IncomingEInvoicesController, InvoiceEInvoiceController } from "./einvoicing/einvoicing.controller";
 import { EInvoicingModule } from "./einvoicing/einvoicing.module";
 import { ExportsController } from "./exports/exports.controller";
@@ -128,6 +130,8 @@ import { ReferralsModule } from "./referrals/referrals.module";
     EmailModule,
     InvoicesModule,
     ExpensesModule,
+    // Tebex, Herohero, … payout exports into invoice and expense drafts.
+    PayoutImportsModule,
     // Slovak e-invoicing over Peppol (2027 mandate); off unless EINVOICING_ENABLED=true.
     EInvoicingModule,
     ChannelLinksModule,
@@ -261,6 +265,7 @@ export class AppModule implements NestModule {
         TenantsController,
         ContactsController,
         ExpensesController,
+        PayoutImportsController,
         RecurringInvoicesController,
         BankReconciliationController,
         BankConnectionsController,

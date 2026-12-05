@@ -1882,6 +1882,10 @@
         "eet": {
           "title": "EET",
           "description": "Evidence tržeb 2.0 pro platby v hotovosti"
+        },
+        "payoutImports": {
+          "title": "Výplaty z platforem",
+          "description": "Tebex, BuiltByBit, Herohero, Forendors…"
         }
       },
       "managedByAdmins": "Údaje firmy, tým, předplatné a další nastavení firmy spravuje vlastník nebo administrátor."
@@ -3876,6 +3880,104 @@
         "eet_record_not_found": "Záznam nebyl nalezen.",
         "invalid_body": "Neplatné údaje."
       }
+    },
+    "payoutImports": {
+      "title": "Výplaty z platforem",
+      "description": "Export z Tebexu, BuiltByBitu, voxel.shopu, Herohera nebo Forendors převedeme na měsíční koncepty příjmů a výdajů.",
+      "readOnly": "Stránku si můžete prohlédnout, ale k importu potřebujete oprávnění vytvářet faktury a výdaje.",
+      "platformLabel": "Platforma",
+      "models": {
+        "mor": "Obchodník (merchant of record): platforma prodává vašim zákazníkům a nakupuje od vás",
+        "direct": "Přímý prodej: prodáváte fanouškům, platforma si bere provizi",
+        "unclear": "Nejasná role: postup si ověřte s účetní"
+      },
+      "platforms": {
+        "tebex": {
+          "treatment": "Tebex prodává hráčům svým jménem a vyplácí vám váš podíl. Z každého měsíce vznikne jeden koncept příjmu vůči Tebexu na čistou výplatu. Fakturu za vás vystavuje Tebex (self-billing), takže jen zapíšete jeho číslo a nevystavujete vlastní.",
+          "howTo": "V panelu Tebexu vyexportujte platby za měsíc do CSV. Importují se jen dokončené platby, vratky a chargebacky měsíc snižují."
+        },
+        "builtbybit": {
+          "treatment": "Placené prodeje na BuiltByBitu jdou přes Tebex jako obchodníka (merchant of record). Z každého měsíce vznikne jeden koncept příjmu vůči Tebexu na čistou částku, kterou dostanete.",
+          "howTo": "V creator dashboardu BuiltByBitu vyexportujte prodeje do CSV. Výběry na váš účet se přeskočí."
+        },
+        "voxel": {
+          "treatment": "Podmínky voxel.shopu jasně neříkají, kdo kupujícímu prodává. Dostanete příjem za prodeje a výdaj za poplatky, obojí označené ke kontrole.",
+          "howTo": "V dashboardu voxel.shopu vyexportujte objednávky nebo transakce do CSV. Pokud export chybí, požádejte o něj podporu."
+        },
+        "herohero": {
+          "treatment": "Na Herohero prodáváte fanouškům přímo. Příjem jsou platby bez už vybrané DPH a provize Herohera je výdaj od českého dodavatele včetně DPH.",
+          "howTo": "Na Herohero si stáhněte přehled plateb za měsíc v CSV nebo XLSX."
+        },
+        "forendors": {
+          "treatment": "Na Forendors prodáváte fanouškům přímo. Příjem jsou platby fanoušků a provize Forendors je výdaj od českého dodavatele včetně DPH.",
+          "howTo": "Na Forendors si stáhněte přehled plateb za měsíc v CSV nebo XLSX."
+        }
+      },
+      "howToTitle": "Jak získat export",
+      "chooseFile": "Vybrat CSV nebo XLSX",
+      "previewButton": "Náhled",
+      "draftsOnly": "Nic se nevystaví. Dostanete koncepty ke kontrole a dříve importované platby se přeskočí.",
+      "previewTitle": "Náhled",
+      "summary": "Plateb v souboru: {rows}. Dříve importováno: {already}. Přeskočeno: {skipped}.",
+      "skip": {
+        "not_completed": "Nedokončené (řádky {lines})",
+        "withdrawal": "Výplaty vám, ne prodeje (řádky {lines})",
+        "duplicate_id": "Opakované ID platby (řádky {lines})",
+        "invalid_date": "Nečitelné datum (řádky {lines})",
+        "invalid_amount": "Nečitelná částka (řádky {lines})",
+        "invalid_currency": "Neznámá měna (řádky {lines})",
+        "missing_id": "Chybí ID platby (řádky {lines})"
+      },
+      "nothingNew": "Není co importovat. Všechny platby ze souboru už v Billantě jsou.",
+      "payments": "{n, plural, one {# platba} few {# platby} other {# plateb}}",
+      "totals": {
+        "gross": "Zaplatili zákazníci",
+        "tax": "Vybraná DPH",
+        "fee": "Poplatky",
+        "net": "Čistě"
+      },
+      "docIncome": "Koncept příjmu",
+      "docIncomeSelfBilled": "Koncept příjmu (fakturu vystavuje platforma)",
+      "docExpense": "Výdaj",
+      "rate": "Kurz {rate} ({date}) = {home}",
+      "rateMissing": "Kurz se nepodařilo najít. Doplňte ho v konceptu.",
+      "reverseCharge": "Přenesená daňová povinnost, DPH {rate} %",
+      "vatRate": "DPH {rate} %",
+      "reviewNote": "Ke kontrole",
+      "noDocuments": "Za tento měsíc není co zaúčtovat.",
+      "confirm": "{n, plural, one {Vytvořit # koncept} few {Vytvořit # koncepty} other {Vytvořit # konceptů}}",
+      "cancel": "Zrušit",
+      "done": "Vytvořeno: {invoices, plural, one {# koncept příjmu} few {# koncepty příjmů} other {# konceptů příjmů}} a {expenses, plural, one {# výdaj} few {# výdaje} other {# výdajů}}.",
+      "openInvoices": "Otevřít faktury",
+      "openExpenses": "Otevřít výdaje",
+      "fields": {
+        "id": "ID platby",
+        "date": "datum",
+        "amount": "částka",
+        "currency": "měna"
+      },
+      "errors": {
+        "payout_import_empty": "Soubor nemá žádné řádky.",
+        "payout_import_unknown_columns": "Některé sloupce jsme nenašli: {missing}. Sloupce v souboru: {headers}.",
+        "payout_import_unknown_platform": "Vyberte platformu.",
+        "payout_import_in_progress": "Tento soubor se právě importuje. Zkuste to za chvíli.",
+        "xls_unsupported": "Starý formát .xls nepodporujeme. Uložte soubor jako .xlsx nebo CSV.",
+        "xlsx_unreadable": "Soubor XLSX se nepodařilo přečíst.",
+        "no_file": "Vyberte soubor.",
+        "invoice_number_taken": "Faktura s tímto číslem už existuje.",
+        "payout_draft_not_found": "Koncept jsme nenašli. Možná byl smazán.",
+        "payout_draft_not_pending": "Tento koncept už je vystavený nebo zapsaný.",
+        "generic": "Něco se nepovedlo. Zkuste to znovu."
+      },
+      "pending": {
+        "title": "Čeká na číslo faktury od platformy",
+        "description": "Tyto faktury za vás vystavuje platforma (self-billing). Jakmile ji vystaví, zapište sem její číslo. Koncept se pak zapíše jako zaplacený pod tímto číslem, mimo vaši číselnou řadu.",
+        "empty": "Nic nečeká.",
+        "numberPlaceholder": "např. TBX-2026-1234",
+        "numberLabel": "Číslo faktury od platformy",
+        "record": "Zapsat",
+        "recorded": "Zapsáno."
+      }
     }
   },
   "billing": {
@@ -5657,7 +5759,8 @@
       "amounts_sealed": "Částky dokladu jsou zašifrované a server s nimi tuto akci neudělá.",
       "currency_mismatch": "Platba je v jiné měně než doklad.",
       "invoice_number_exhausted": "Číselná řada je vyčerpaná. Upravte její formát v nastavení.",
-      "rate_limited": "Příliš mnoho pokusů za krátkou dobu. Zkuste to za chvíli."
+      "rate_limited": "Příliš mnoho pokusů za krátkou dobu. Zkuste to za chvíli.",
+      "self_billed_by_platform": "Tuto fakturu vystavuje sama platforma (self-billing). Její číslo zapište v Nastavení → Výplaty z platforem."
     },
     "searchLabel": "Hledat doklady"
   },

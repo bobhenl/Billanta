@@ -1,0 +1,9 @@
+Transaction ID,Date,Type,Status,Packages,Username,Email,Price,Sales Tax,Platform Fee,Gateway Fee,Net,Currency
+tbx-7f3a01,2026-10-03 14:12:09,Payment,Complete,VIP Rank,Steve_Test,steve@example.test,12.10,2.10,0.50,0.39,9.11,EUR
+tbx-7f3a02,2026-10-17 09:01:44,Payment,Complete,Crate Key x5,Alex_Test,alex@example.test,6.05,1.05,0.25,0.20,4.55,EUR
+tbx-7f3a03,2026-10-20 18:30:00,Payment,Refunded,Crate Key x5,Alex_Test,alex@example.test,6.05,1.05,0.25,0.20,4.55,EUR
+tbx-7f3a04,2026-10-31 23:30:00,Payment,Complete,MVP Rank,Notch_Test,notch@example.test,24.00,4.00,1.00,0.78,18.22,EUR
+tbx-7f3a05,2026-10-12 11:00:00,Payment,Pending,VIP Rank,Herobrine_Test,hb@example.test,12.10,2.10,0.50,0.39,9.11,EUR
+tbx-7f3a06,2026-10-15 08:00:00,Payment,Complete,VIP Rank,Jeb_Test,jeb@example.test,10.00,0.00,0.40,0.33,9.27,USD
+tbx-w-0001,2026-10-28 10:00:00,Withdrawal,Complete,,,,-30.00,0.00,1.00,0.00,-31.00,EUR
+tbx-7f3a01,2026-10-03 14:12:09,Payment,Complete,VIP Rank,Steve_Test,steve@example.test,12.10,2.10,0.50,0.39,9.11,EUR

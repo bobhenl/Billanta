@@ -523,6 +523,21 @@ describe("InvoicesService.issue", () => {
     expect(update).not.toHaveBeenCalled();
   });
 
+  it("refuses a payout draft the platform self-bills, before a number is taken", async () => {
+    const select = vi
+      .fn(() => makeSelectChain([]))
+      .mockReturnValueOnce(makeSelectChain([{ ...issuableInvoice(), source: "import" }]))
+      .mockReturnValueOnce(makeSelectChain([{ id: "row-1" }])); // linked self-billed payout row
+    const insert = vi.fn();
+    const update = vi.fn();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const db = { select, insert, update } as any;
+
+    await expect(service.issue(db, "tenant-1", "inv-1", "user-1")).rejects.toThrow("self_billed_by_platform");
+    expect(insert).not.toHaveBeenCalled();
+    expect(update).not.toHaveBeenCalled();
+  });
+
   it("rejects issuing an already-paid invoice (400)", async () => {
     const invoice = makeInvoice({ status: "paid" });
     const select = vi.fn().mockReturnValueOnce(makeSelectChain([invoice]));

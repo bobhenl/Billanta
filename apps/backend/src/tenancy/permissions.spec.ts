@@ -101,6 +101,8 @@ describe("requirementFor", () => {
     ["POST", "v1/invoices/1/mark-paid", ["invoices.create"]],
     ["DELETE", "v1/invoices/1/attachments/2", ["invoices.create"]],
     ["POST", "v1/invoice-templates/1/bulk", ["invoices.create"]],
+    ["POST", "v1/payout-imports", ["invoices.create", "expenses.create"]],
+    ["POST", "v1/payout-imports/self-billed/1", ["invoices.issue"]],
     ["POST", "v1/invoices/1/issue", ["invoices.issue"]],
     ["POST", "v1/invoices/1/refresh-parties", ["invoices.issue"]],
     ["POST", "v1/invoices/1/send", ["invoices.send"]],

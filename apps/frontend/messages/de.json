@@ -1882,6 +1882,10 @@
         "eet": {
           "title": "EET",
           "description": "Erfassung von Barumsätzen (EET 2.0)"
+        },
+        "payoutImports": {
+          "title": "Auszahlungen von Plattformen",
+          "description": "Tebex, BuiltByBit, Herohero, Forendors…"
         }
       },
       "managedByAdmins": "Unternehmensdaten, Team, Abonnement und weitere Unternehmenseinstellungen verwaltet der Inhaber oder ein Administrator."
@@ -3876,6 +3880,104 @@
         "eet_record_not_found": "Datensatz nicht gefunden.",
         "invalid_body": "Ungültige Angaben."
       }
+    },
+    "payoutImports": {
+      "title": "Auszahlungen von Plattformen",
+      "description": "Aus einem Export von Tebex, BuiltByBit, voxel.shop, Herohero oder Forendors werden monatliche Entwürfe für Einnahmen und Ausgaben.",
+      "readOnly": "Sie können sich umsehen, für den Import brauchen Sie aber das Recht, Rechnungen und Ausgaben anzulegen.",
+      "platformLabel": "Plattform",
+      "models": {
+        "mor": "Merchant of Record: Die Plattform verkauft an Ihre Kunden und kauft bei Ihnen ein",
+        "direct": "Direktverkauf: Sie verkaufen an Fans, die Plattform behält eine Provision",
+        "unclear": "Unklare Rolle: Behandlung mit der Steuerberatung abklären"
+      },
+      "platforms": {
+        "tebex": {
+          "treatment": "Tebex verkauft im eigenen Namen an Spieler und zahlt Ihnen Ihren Anteil aus. Jeder Monat wird ein Einnahmenentwurf an Tebex über die Nettoauszahlung. Die Rechnung stellt Tebex für Sie aus (Gutschrift), Sie erfassen nur deren Nummer.",
+          "howTo": "Exportieren Sie im Tebex-Creator-Panel die Zahlungen des Monats als CSV. Nur abgeschlossene Zahlungen werden importiert, Erstattungen und Chargebacks mindern den Monat."
+        },
+        "builtbybit": {
+          "treatment": "Bezahlte Verkäufe auf BuiltByBit laufen über Tebex als Merchant of Record. Jeder Monat wird ein Einnahmenentwurf an Tebex über den Nettobetrag, den Sie erhalten.",
+          "howTo": "Exportieren Sie im BuiltByBit-Creator-Dashboard Ihre Verkäufe als CSV. Auszahlungen auf Ihr Konto werden übersprungen."
+        },
+        "voxel": {
+          "treatment": "Die Bedingungen von voxel.shop sagen nicht klar, wer an den Käufer verkauft. Sie erhalten Einnahmen für die Verkäufe und eine Ausgabe für die Gebühren, beides zur Prüfung markiert.",
+          "howTo": "Exportieren Sie im voxel.shop-Dashboard Bestellungen oder Transaktionen als CSV. Gibt es keinen Export, fragen Sie den Support."
+        },
+        "herohero": {
+          "treatment": "Auf Herohero verkaufen Sie direkt an Fans. Einnahme sind die Zahlungen ohne die bereits erhobene MwSt., die Provision von Herohero wird eine Ausgabe von einem tschechischen Lieferanten inkl. MwSt.",
+          "howTo": "Laden Sie auf Herohero die Zahlungsübersicht des Monats als CSV oder XLSX herunter."
+        },
+        "forendors": {
+          "treatment": "Auf Forendors verkaufen Sie direkt an Fans. Einnahme sind die Zahlungen der Fans, die Provision von Forendors wird eine Ausgabe von einem tschechischen Lieferanten inkl. MwSt.",
+          "howTo": "Laden Sie auf Forendors die Zahlungsübersicht des Monats als CSV oder XLSX herunter."
+        }
+      },
+      "howToTitle": "So erhalten Sie den Export",
+      "chooseFile": "CSV oder XLSX wählen",
+      "previewButton": "Vorschau",
+      "draftsOnly": "Nichts wird ausgestellt. Sie erhalten Entwürfe zur Prüfung, bereits importierte Zahlungen werden übersprungen.",
+      "previewTitle": "Vorschau",
+      "summary": "Zahlungen in der Datei: {rows}. Bereits importiert: {already}. Übersprungen: {skipped}.",
+      "skip": {
+        "not_completed": "Nicht abgeschlossen (Zeilen {lines})",
+        "withdrawal": "Auszahlungen an Sie, keine Verkäufe (Zeilen {lines})",
+        "duplicate_id": "Doppelte Zahlungs-ID (Zeilen {lines})",
+        "invalid_date": "Unlesbares Datum (Zeilen {lines})",
+        "invalid_amount": "Unlesbarer Betrag (Zeilen {lines})",
+        "invalid_currency": "Unbekannte Währung (Zeilen {lines})",
+        "missing_id": "Keine Zahlungs-ID (Zeilen {lines})"
+      },
+      "nothingNew": "Nichts Neues zu importieren. Alle Zahlungen der Datei sind schon in Billanta.",
+      "payments": "Zahlungen: {n}",
+      "totals": {
+        "gross": "Von Kunden bezahlt",
+        "tax": "Erhobene MwSt.",
+        "fee": "Gebühren",
+        "net": "Netto"
+      },
+      "docIncome": "Einnahmenentwurf",
+      "docIncomeSelfBilled": "Einnahmenentwurf (Rechnung stellt die Plattform aus)",
+      "docExpense": "Ausgabe",
+      "rate": "Kurs {rate} ({date}) = {home}",
+      "rateMissing": "Kein Wechselkurs gefunden. Tragen Sie ihn im Entwurf ein.",
+      "reverseCharge": "Reverse Charge, MwSt. {rate} %",
+      "vatRate": "MwSt. {rate} %",
+      "reviewNote": "Zu prüfen",
+      "noDocuments": "Für diesen Monat gibt es nichts zu buchen.",
+      "confirm": "Entwürfe anlegen ({n})",
+      "cancel": "Abbrechen",
+      "done": "Angelegt: Einnahmenentwürfe {invoices}, Ausgaben {expenses}.",
+      "openInvoices": "Rechnungen öffnen",
+      "openExpenses": "Ausgaben öffnen",
+      "fields": {
+        "id": "Zahlungs-ID",
+        "date": "Datum",
+        "amount": "Betrag",
+        "currency": "Währung"
+      },
+      "errors": {
+        "payout_import_empty": "Die Datei enthält keine Zeilen.",
+        "payout_import_unknown_columns": "Einige Spalten wurden nicht gefunden: {missing}. Spalten in der Datei: {headers}.",
+        "payout_import_unknown_platform": "Wählen Sie eine Plattform.",
+        "payout_import_in_progress": "Diese Datei wird gerade importiert. Versuchen Sie es gleich noch einmal.",
+        "xls_unsupported": "Alte .xls-Dateien werden nicht unterstützt. Speichern Sie die Datei als .xlsx oder CSV.",
+        "xlsx_unreadable": "Die XLSX-Datei konnte nicht gelesen werden.",
+        "no_file": "Wählen Sie eine Datei.",
+        "invoice_number_taken": "Eine Rechnung mit dieser Nummer gibt es schon.",
+        "payout_draft_not_found": "Entwurf nicht gefunden. Vielleicht wurde er gelöscht.",
+        "payout_draft_not_pending": "Dieser Entwurf ist schon ausgestellt oder erfasst.",
+        "generic": "Etwas ist schiefgelaufen. Versuchen Sie es erneut."
+      },
+      "pending": {
+        "title": "Wartet auf die Rechnungsnummer der Plattform",
+        "description": "Diese Rechnungen stellt die Plattform für Sie aus (Gutschrift). Sobald sie da ist, tragen Sie hier ihre Nummer ein. Der Entwurf wird dann unter dieser Nummer als bezahlt erfasst, außerhalb Ihres Nummernkreises.",
+        "empty": "Nichts wartet.",
+        "numberPlaceholder": "z. B. TBX-2026-1234",
+        "numberLabel": "Rechnungsnummer der Plattform",
+        "record": "Erfassen",
+        "recorded": "Erfasst."
+      }
     }
   },
   "billing": {
@@ -5657,7 +5759,8 @@
       "amounts_sealed": "Die Beträge des Belegs sind verschlüsselt, daher kann der Server diese Aktion nicht ausführen.",
       "currency_mismatch": "Die Zahlung ist in einer anderen Währung als der Beleg.",
       "invoice_number_exhausted": "Der Nummernkreis ist ausgeschöpft. Ändern Sie sein Format in den Einstellungen.",
-      "rate_limited": "Zu viele Versuche in kurzer Zeit. Versuchen Sie es gleich noch einmal."
+      "rate_limited": "Zu viele Versuche in kurzer Zeit. Versuchen Sie es gleich noch einmal.",
+      "self_billed_by_platform": "Diese Rechnung stellt die Plattform selbst aus (Gutschriftverfahren). Erfassen Sie ihre Nummer unter Einstellungen → Auszahlungen von Plattformen."
     },
     "searchLabel": "Belege durchsuchen"
   },

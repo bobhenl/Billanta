@@ -1882,6 +1882,10 @@
         "eet": {
           "title": "EET",
           "description": "Enregistrement des ventes en espèces (EET 2.0)"
+        },
+        "payoutImports": {
+          "title": "Versements des plateformes",
+          "description": "Tebex, BuiltByBit, Herohero, Forendors…"
         }
       },
       "managedByAdmins": "Les informations de l’entreprise, l’équipe, l’abonnement et les autres paramètres de l’entreprise sont gérés par le propriétaire ou un administrateur."
@@ -3876,6 +3880,104 @@
         "eet_record_not_found": "Enregistrement introuvable.",
         "invalid_body": "Données non valides."
       }
+    },
+    "payoutImports": {
+      "title": "Versements des plateformes",
+      "description": "Un export Tebex, BuiltByBit, voxel.shop, Herohero ou Forendors devient des brouillons mensuels de recettes et de dépenses.",
+      "readOnly": "Vous pouvez consulter la page, mais l'import demande le droit de créer des factures et des dépenses.",
+      "platformLabel": "Plateforme",
+      "models": {
+        "mor": "Merchant of record : la plateforme vend à vos clients et achète chez vous",
+        "direct": "Vente directe : vous vendez aux fans, la plateforme prend une commission",
+        "unclear": "Rôle incertain : vérifiez le traitement avec votre comptable"
+      },
+      "platforms": {
+        "tebex": {
+          "treatment": "Tebex vend aux joueurs en son nom et vous verse votre part. Chaque mois devient un brouillon de recette envers Tebex pour le versement net. Tebex émet la facture à votre place (autofacturation), vous saisissez seulement son numéro.",
+          "howTo": "Dans le panneau créateur Tebex, exportez les paiements du mois en CSV. Seuls les paiements terminés sont importés ; les remboursements et rétrofacturations réduisent le mois."
+        },
+        "builtbybit": {
+          "treatment": "Les ventes payantes sur BuiltByBit passent par Tebex comme merchant of record. Chaque mois devient un brouillon de recette envers Tebex pour le montant net reçu.",
+          "howTo": "Dans le tableau de bord créateur BuiltByBit, exportez vos ventes en CSV. Les retraits vers votre compte sont ignorés."
+        },
+        "voxel": {
+          "treatment": "Les conditions de voxel.shop ne disent pas clairement qui vend à l'acheteur. Vous obtenez une recette pour les ventes et une dépense pour les frais, toutes deux à vérifier.",
+          "howTo": "Dans le tableau de bord voxel.shop, exportez les commandes ou transactions en CSV. S'il n'y a pas d'export, demandez-le au support."
+        },
+        "herohero": {
+          "treatment": "Sur Herohero, vous vendez directement aux fans. La recette correspond aux paiements sans la TVA déjà perçue, et la commission de Herohero devient une dépense auprès d'un fournisseur tchèque, TVA incluse.",
+          "howTo": "Sur Herohero, téléchargez le récapitulatif des paiements du mois en CSV ou XLSX."
+        },
+        "forendors": {
+          "treatment": "Sur Forendors, vous vendez directement aux fans. La recette correspond aux paiements des fans, et la commission de Forendors devient une dépense auprès d'un fournisseur tchèque, TVA incluse.",
+          "howTo": "Sur Forendors, téléchargez le récapitulatif des paiements du mois en CSV ou XLSX."
+        }
+      },
+      "howToTitle": "Comment obtenir l'export",
+      "chooseFile": "Choisir un CSV ou XLSX",
+      "previewButton": "Aperçu",
+      "draftsOnly": "Rien n’est émis. Vous obtenez des brouillons à vérifier, et les paiements déjà importés sont ignorés.",
+      "previewTitle": "Aperçu",
+      "summary": "Paiements dans le fichier : {rows}. Déjà importés : {already}. Ignorés : {skipped}.",
+      "skip": {
+        "not_completed": "Non terminés (lignes {lines})",
+        "withdrawal": "Versements à vous, pas des ventes (lignes {lines})",
+        "duplicate_id": "ID de paiement répété (lignes {lines})",
+        "invalid_date": "Date illisible (lignes {lines})",
+        "invalid_amount": "Montant illisible (lignes {lines})",
+        "invalid_currency": "Devise inconnue (lignes {lines})",
+        "missing_id": "ID de paiement manquant (lignes {lines})"
+      },
+      "nothingNew": "Rien de nouveau à importer. Tous les paiements du fichier sont déjà dans Billanta.",
+      "payments": "Paiements : {n}",
+      "totals": {
+        "gross": "Payé par les clients",
+        "tax": "TVA perçue",
+        "fee": "Frais",
+        "net": "Net"
+      },
+      "docIncome": "Brouillon de recette",
+      "docIncomeSelfBilled": "Brouillon de recette (facture émise par la plateforme)",
+      "docExpense": "Dépense",
+      "rate": "Taux {rate} ({date}) = {home}",
+      "rateMissing": "Taux de change introuvable. Complétez-le dans le brouillon.",
+      "reverseCharge": "Autoliquidation, TVA {rate} %",
+      "vatRate": "TVA {rate} %",
+      "reviewNote": "À vérifier",
+      "noDocuments": "Rien à comptabiliser pour ce mois.",
+      "confirm": "Créer les brouillons ({n})",
+      "cancel": "Annuler",
+      "done": "Créés : brouillons de recette {invoices}, dépenses {expenses}.",
+      "openInvoices": "Ouvrir les factures",
+      "openExpenses": "Ouvrir les dépenses",
+      "fields": {
+        "id": "ID de paiement",
+        "date": "date",
+        "amount": "montant",
+        "currency": "devise"
+      },
+      "errors": {
+        "payout_import_empty": "Le fichier n'a aucune ligne.",
+        "payout_import_unknown_columns": "Certaines colonnes sont introuvables : {missing}. Colonnes du fichier : {headers}.",
+        "payout_import_unknown_platform": "Choisissez une plateforme.",
+        "payout_import_in_progress": "Ce fichier est en cours d’import. Réessayez dans un instant.",
+        "xls_unsupported": "Les anciens fichiers .xls ne sont pas pris en charge. Enregistrez le fichier en .xlsx ou CSV.",
+        "xlsx_unreadable": "Le fichier XLSX n’a pas pu être lu.",
+        "no_file": "Choisissez un fichier.",
+        "invoice_number_taken": "Une facture avec ce numéro existe déjà.",
+        "payout_draft_not_found": "Brouillon introuvable. Il a peut-être été supprimé.",
+        "payout_draft_not_pending": "Ce brouillon est déjà émis ou enregistré.",
+        "generic": "Un problème est survenu. Réessayez."
+      },
+      "pending": {
+        "title": "En attente du numéro de facture de la plateforme",
+        "description": "La plateforme émet ces factures à votre place (autofacturation). Une fois émise, saisissez ici son numéro. Le brouillon est alors enregistré comme payé sous ce numéro, hors de votre numérotation.",
+        "empty": "Rien en attente.",
+        "numberPlaceholder": "ex. TBX-2026-1234",
+        "numberLabel": "Numéro de facture de la plateforme",
+        "record": "Enregistrer",
+        "recorded": "Enregistré."
+      }
     }
   },
   "billing": {
@@ -5657,7 +5759,8 @@
       "amounts_sealed": "Les montants du document sont chiffrés, le serveur ne peut donc pas effectuer cette action.",
       "currency_mismatch": "Le paiement est dans une autre devise que le document.",
       "invoice_number_exhausted": "La série de numéros est épuisée. Modifiez son format dans les paramètres.",
-      "rate_limited": "Trop de tentatives en peu de temps. Réessayez dans un instant."
+      "rate_limited": "Trop de tentatives en peu de temps. Réessayez dans un instant.",
+      "self_billed_by_platform": "Cette facture est émise par la plateforme elle-même (autofacturation). Saisissez son numéro dans Paramètres → Versements des plateformes."
     },
     "searchLabel": "Rechercher des documents"
   },

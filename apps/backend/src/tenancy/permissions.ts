@@ -170,6 +170,8 @@ const AREA_PREFIXES: [string, PermissionArea][] = [
   ["v1/exports", "reports"],
   // Encrypting existing documents in place ("Zašifrovat").
   ["v1/vault/invoices", "invoices"],
+  // Platform payout exports become invoice and expense drafts (src/payout-imports/).
+  ["v1/payout-imports", "invoices"],
 ];
 
 const under = (path: string, prefix: string) => path === prefix || path.startsWith(`${prefix}/`);
@@ -292,7 +294,11 @@ export function requirementFor(method: string, path: string, body?: unknown): Re
     return route ? { area: "settings", level: "write", actions: [route[1]] } : null;
   }
   const req: Requirement = { area, level: write ? "write" : "read", actions: [] };
-  if (area === "invoices" && write) {
+  if (area === "invoices" && write && under(path, "v1/payout-imports")) {
+    // Recording the platform's self-billed invoice gives a draft its final number, like issuing.
+    if (/^v1\/payout-imports\/self-billed\/[^/]+$/.test(path)) req.actions.push("invoices.issue");
+    else req.actions.push("invoices.create", "expenses.create");
+  } else if (area === "invoices" && write) {
     const route = INVOICE_ACTION_ROUTES.find(([re]) => re.test(path));
     if (route) req.actions.push(route[1]);
     else if (method.toUpperCase() === "DELETE" && /^v1\/invoices\/[^/]+$/.test(path)) req.actions.push("invoices.cancel");
