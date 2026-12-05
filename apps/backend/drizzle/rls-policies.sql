@@ -2459,6 +2459,89 @@ AS $$
 $$;
 REVOKE ALL ON FUNCTION list_eet_pending_tenant_ids() FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION list_eet_pending_tenant_ids() TO faktur_app;
+
+-- ---------------------------------------------------------------------------
+-- Billanta for platforms (migration 0128, src/oauth/, src/order-invoices/)
+-- ---------------------------------------------------------------------------
+-- oauth_clients is global (no tenant_id, no policy). The grant, its codes and
+-- tokens and the order log are the company's.
+ALTER TABLE oauth_grants ENABLE ROW LEVEL SECURITY;
+ALTER TABLE oauth_grants FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON oauth_grants;
+CREATE POLICY tenant_isolation ON oauth_grants
+  USING (tenant_id = current_setting('app.current_tenant_id', true)::uuid)
+  WITH CHECK (tenant_id = current_setting('app.current_tenant_id', true)::uuid);
+ALTER TABLE oauth_authorization_codes ENABLE ROW LEVEL SECURITY;
+ALTER TABLE oauth_authorization_codes FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON oauth_authorization_codes;
+CREATE POLICY tenant_isolation ON oauth_authorization_codes
+  USING (tenant_id = current_setting('app.current_tenant_id', true)::uuid)
+  WITH CHECK (tenant_id = current_setting('app.current_tenant_id', true)::uuid);
+ALTER TABLE oauth_tokens ENABLE ROW LEVEL SECURITY;
+ALTER TABLE oauth_tokens FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON oauth_tokens;
+CREATE POLICY tenant_isolation ON oauth_tokens
+  USING (tenant_id = current_setting('app.current_tenant_id', true)::uuid)
+  WITH CHECK (tenant_id = current_setting('app.current_tenant_id', true)::uuid);
+ALTER TABLE order_invoices ENABLE ROW LEVEL SECURITY;
+ALTER TABLE order_invoices FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON order_invoices;
+CREATE POLICY tenant_isolation ON order_invoices
+  USING (tenant_id = current_setting('app.current_tenant_id', true)::uuid)
+  WITH CHECK (tenant_id = current_setting('app.current_tenant_id', true)::uuid);
+
+-- A live access token -> its company, before the company is known. Same
+-- hardening as find_active_api_key_by_hash: an exact hash match, ids and
+-- scopes only; expired, revoked, disconnected and disabled-app tokens all
+-- look like unknown ones.
+CREATE OR REPLACE FUNCTION find_active_oauth_access_token_by_hash(p_token_hash text)
+RETURNS TABLE (id uuid, tenant_id uuid, grant_id uuid, client_id uuid, scopes text[])
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+  SELECT t.id, t.tenant_id, t.grant_id, g.client_id, t.scopes
+  FROM oauth_tokens t
+  JOIN oauth_grants g ON g.id = t.grant_id
+  JOIN oauth_clients c ON c.id = g.client_id
+  WHERE t.token_hash = p_token_hash
+    AND t.kind = 'access'
+    AND t.revoked_at IS NULL
+    AND t.expires_at > now()
+    AND g.revoked_at IS NULL
+    AND c.disabled_at IS NULL
+  LIMIT 1;
+$$;
+REVOKE ALL ON FUNCTION find_active_oauth_access_token_by_hash(text) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION find_active_oauth_access_token_by_hash(text) TO faktur_app;
+
+-- The company of an authorization code or of a token, used or not: the token
+-- endpoint opens that company's transaction and decides there (a replayed
+-- code or a rotated refresh token revokes the connection's tokens).
+CREATE OR REPLACE FUNCTION find_oauth_code_tenant(p_code_hash text)
+RETURNS uuid
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+  SELECT tenant_id FROM oauth_authorization_codes WHERE code_hash = p_code_hash LIMIT 1;
+$$;
+REVOKE ALL ON FUNCTION find_oauth_code_tenant(text) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION find_oauth_code_tenant(text) TO faktur_app;
+
+CREATE OR REPLACE FUNCTION find_oauth_token_tenant(p_token_hash text)
+RETURNS uuid
+LANGUAGE sql
+STABLE
+SECURITY DEFINER
+SET search_path = public
+AS $$
+  SELECT tenant_id FROM oauth_tokens WHERE token_hash = p_token_hash LIMIT 1;
+$$;
+REVOKE ALL ON FUNCTION find_oauth_token_tenant(text) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION find_oauth_token_tenant(text) TO faktur_app;
 -- Migration 0127: payout imports from creator platforms (src/payout-imports/).
 ALTER TABLE payout_import_rows ENABLE ROW LEVEL SECURITY;
 ALTER TABLE payout_import_rows FORCE ROW LEVEL SECURITY;

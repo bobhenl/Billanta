@@ -15,7 +15,20 @@ const PERSONAL_PREFIXES = ["v1/me", "v1/dashboard/config", "v1/invitations", "v1
  * Company administration. Accountants work with documents, the bank and exports
  * (Settings → Team promises exactly that) but never manage these.
  */
-export const ADMIN_PREFIXES = ["v1/tenants", "v1/team", "v1/api-keys", "v1/billing", "v1/backup-destinations", "v1/ai/settings", "v1/channel-links", "v1/referrals", "v1/vault"];
+export const ADMIN_PREFIXES = [
+  "v1/tenants",
+  "v1/team",
+  "v1/api-keys",
+  "v1/billing",
+  "v1/backup-destinations",
+  "v1/ai/settings",
+  "v1/channel-links",
+  "v1/referrals",
+  "v1/vault",
+  // Connecting a platform app hands it the company like an API key does.
+  "v1/oauth/authorize",
+  "v1/platform-connections",
+];
 
 export const under = (path: string, prefix: string) => path === prefix || path.startsWith(`${prefix}/`);
 

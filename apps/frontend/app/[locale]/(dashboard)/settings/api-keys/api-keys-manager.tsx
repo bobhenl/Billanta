@@ -8,7 +8,7 @@ import { InfoHint } from '@/components/info-hint';
 import { buttonClass, inputClass } from '@/lib/ui-classes';
 import { toast } from '@/components/toaster';
 import { cn } from '@/lib/utils';
-import { createApiKey, revokeApiKey } from './actions';
+import { type ApiKeyAccess, createApiKey, revokeApiKey } from './actions';
 import { copyText, downloadText } from '@/lib/clipboard';
 
 export interface ApiKeyListItem {
@@ -39,7 +39,7 @@ export function ApiKeysManager({ initialKeys, apiBase, readOnly }: { initialKeys
 
   const [keys, setKeys] = useState<ApiKeyListItem[]>(initialKeys);
   const [name, setName] = useState('');
-  const [readOnlyKey, setReadOnlyKey] = useState(false);
+  const [access, setAccess] = useState<ApiKeyAccess>('full');
   const [formOpen, setFormOpen] = useState(false);
   const [generating, setGenerating] = useState(false);
   const [revokingId, setRevokingId] = useState<string | null>(null);
@@ -50,7 +50,7 @@ export function ApiKeysManager({ initialKeys, apiBase, readOnly }: { initialKeys
   async function handleGenerate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setGenerating(true);
-    const result = await createApiKey(name, readOnlyKey);
+    const result = await createApiKey(name, access);
     setGenerating(false);
     if (!result.ok) {
       toast({ text: result.error === 'two_factor_required' ? t('twoFactorRequired') : result.error === 'plan_required' ? t('planRequired') : t('generateFailed'), tone: 'err' });
@@ -60,7 +60,7 @@ export function ApiKeysManager({ initialKeys, apiBase, readOnly }: { initialKeys
     setKeys((current) => [row, ...current]);
     setRevealedKey(key);
     setName('');
-    setReadOnlyKey(false);
+    setAccess('full');
     setFormOpen(false);
   }
 
@@ -168,6 +168,9 @@ export function ApiKeysManager({ initialKeys, apiBase, readOnly }: { initialKeys
                       {isReadOnlyKey(key) && (
                         <span className="text-xs text-muted-foreground"> · {t('readOnlyBadge')}</span>
                       )}
+                      {key.scopes?.includes('invoices:issue_orders') && (
+                        <span className="text-xs text-muted-foreground"> · {t('ordersBadge')}</span>
+                      )}
                     </td>
                     <td className="px-4 py-3 text-right">
                       {!revoked && !readOnly && (
@@ -209,12 +212,17 @@ export function ApiKeysManager({ initialKeys, apiBase, readOnly }: { initialKeys
                     onChange={(event) => setName(event.target.value)}
                     className={cn(inputClass, 'mt-1.5')}
                   />
-                  <InfoHint hint={t('generate.readOnlyHint')} label={t('generate.readOnly')} rowClassName="mt-2">
-                    <label className="flex items-center gap-2 text-sm">
-                      <input type="checkbox" checked={readOnlyKey} onChange={(e) => setReadOnlyKey(e.target.checked)} className="accent-primary" />
-                      {t('generate.readOnly')}
-                    </label>
-                  </InfoHint>
+                  <fieldset className="mt-2 space-y-1">
+                    <legend className="sr-only">{t('generate.accessLabel')}</legend>
+                    {(['full', 'read', 'orders'] as const).map((kind) => (
+                      <InfoHint key={kind} hint={t(`generate.access.${kind}Hint`)} label={t(`generate.access.${kind}`)}>
+                        <label className="flex items-center gap-2 text-sm">
+                          <input type="radio" name="apiKeyAccess" checked={access === kind} onChange={() => setAccess(kind)} className="accent-primary" />
+                          {t(`generate.access.${kind}`)}
+                        </label>
+                      </InfoHint>
+                    ))}
+                  </fieldset>
                 </div>
                 <div className="flex gap-2">
                   <button type="button" onClick={() => setFormOpen(false)} disabled={generating} className={buttonClass.secondary}>

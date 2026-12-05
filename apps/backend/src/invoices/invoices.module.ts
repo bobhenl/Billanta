@@ -16,6 +16,7 @@ import { InvoicesController } from "./invoices.controller";
 import { InvoicesService } from "./invoices.service";
 import { VaultEmailQueueController } from "./vault-email-queue.controller";
 import { BuyerDetailsService } from "./buyer-details.service";
+import { OrderInvoicesService } from "../order-invoices/order-invoices.service";
 
 @Module({
   // EmailModule: InvoicesService.sendInvoice and InvoiceRemindersCron both
@@ -54,6 +55,8 @@ import { BuyerDetailsService } from "./buyer-details.service";
     InvoiceRemindersCron,
     CombinedAuthGuard,
     BuyerDetailsService,
+    // POST /v1/invoices/from-order (Billanta for platforms).
+    OrderInvoicesService,
   ],
   // InvoicesService is consumed outside this module by
   // BankReconciliationModule (BankReconciliationService.markPaidFromReconciliation

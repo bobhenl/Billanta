@@ -225,7 +225,8 @@
         "firstInvoice": "Vaše první faktura",
         "beginners": "Pro začátečníky",
         "advanced": "Pro pokročilé",
-        "teamRoles": "Role v týmu"
+        "teamRoles": "Role v týmu",
+        "developers": "Pro vývojáře"
       },
       "company": {
         "title": "Společnost",
@@ -1541,7 +1542,16 @@
         "submit": "Vygenerovat klíč",
         "generating": "Generuji…",
         "readOnly": "Jen pro čtení",
-        "readOnlyHint": "Klíč může data jen číst (GET). Pokus o vytvoření, úpravu nebo smazání skončí chybou 403. Hodí se pro reporty a napojení, která nic nemění."
+        "readOnlyHint": "Klíč může data jen číst (GET). Pokus o vytvoření, úpravu nebo smazání skončí chybou 403. Hodí se pro reporty a napojení, která nic nemění.",
+        "accessLabel": "Přístup",
+        "access": {
+          "full": "Čtení i zápis",
+          "fullHint": "Klíč může číst data a vytvářet či upravovat koncepty. Nic nevystaví, neodešle ani nesmaže.",
+          "read": "Jen pro čtení",
+          "readHint": "Klíč může data jen číst (GET). Vytvoření, úprava nebo smazání vrátí 403. Hodí se pro reporty a napojení, která nic nemění.",
+          "orders": "Čtení, zápis a vystavování faktur k objednávkám",
+          "ordersHint": "Jako čtení i zápis a navíc smí vystavit fakturu k zaplacené objednávce (POST /api/v1/invoices/from-order), ale až když v Nastavení → Propojené aplikace zapnete vystavování."
+        }
       },
       "reveal": {
         "title": "Váš nový API klíč",
@@ -1613,7 +1623,8 @@
           "title": "Klíč chraňte jako heslo",
           "body": "Kdo má váš klíč, vidí data vaší firmy. Nevkládejte ho do sdílených souborů ani do repozitáře. Když unikne, hned ho v API klíčích zneplatněte a vytvořte nový."
         }
-      }
+      },
+      "ordersBadge": "vystavuje faktury k objednávkám"
     },
     "backup": {
       "title": "Zálohování dat",
@@ -1886,6 +1897,10 @@
         "payoutImports": {
           "title": "Výplaty z platforem",
           "description": "Tebex, BuiltByBit, Herohero, Forendors…"
+        },
+        "connectedApps": {
+          "title": "Propojené aplikace",
+          "description": "E-shopy a platformy napojené na vaši firmu"
         }
       },
       "managedByAdmins": "Údaje firmy, tým, předplatné a další nastavení firmy spravuje vlastník nebo administrátor."
@@ -3977,6 +3992,50 @@
         "numberLabel": "Číslo faktury od platformy",
         "record": "Zapsat",
         "recorded": "Zapsáno."
+      }
+    },
+    "connectedApps": {
+      "title": "Propojené aplikace",
+      "description": "E-shopy, tržiště a další platformy, které jste s touto firmou propojili přes „Propojit s Billantou“.",
+      "loadError": "Propojené aplikace se nepodařilo načíst.",
+      "appsTitle": "Aplikace",
+      "empty": "Zatím není propojená žádná aplikace.",
+      "appDisabled": "(vypnuto Billantou)",
+      "scopes": {
+        "read": "Vidí faktury, kontakty a nastavení firmy",
+        "write": "Vytváří a upravuje koncepty faktur a kontakty",
+        "issueOrders": "Smí vystavovat faktury ke svým objednávkám, pokud je vystavování zapnuté"
+      },
+      "connectedAt": "Propojeno {date}",
+      "lastUsed": "naposledy použito {date}",
+      "neverUsed": "zatím nepoužito",
+      "confirmDisconnect": "Odpojit {app}? Okamžitě přestane fungovat a bude potřeba ji propojit znovu.",
+      "disconnect": "Odpojit",
+      "disconnecting": "Odpojuji…",
+      "disconnected": "{app} je odpojená.",
+      "disconnectFailed": "Aplikaci se nepodařilo odpojit.",
+      "developersHint": "Stavíte napojení?",
+      "developersLink": "Přečtěte si dokumentaci pro vývojáře",
+      "issuing": {
+        "title": "Vystavování faktur k objednávkám",
+        "description": "Aplikace a API klíče běžně vytvářejí jen koncepty, které zkontrolujete a vystavíte sami. Tady jim můžete dovolit, aby faktury k zaplaceným objednávkám vystavovaly samy.",
+        "statusOn": "Zapnuto. Faktury se vystavují jménem {name}, který to zapnul {date}.",
+        "statusOff": "Vypnuto. Každá objednávka přijde jako koncept ke kontrole.",
+        "today": "Dnes vystaveno: {used} z {limit}",
+        "enable": "Dovolit propojeným aplikacím a klíčům vystavovat faktury k zaplaceným objednávkám",
+        "enableHint": "Jen aplikacím a klíčům s oprávněním „vystavovat faktury k objednávkám“. AI asistenti nikdy nic nevystavují.",
+        "dailyLimit": "Nejvýš faktur za den",
+        "maxAmount": "Nejvyšší částka faktury ({currency})",
+        "maxAmountHint": "Prázdné pole znamená výchozích {amount}.",
+        "overLimit": "Objednávka nad limit se neodmítne: zůstane konceptem s důvodem a vystavíte ji sami.",
+        "save": "Uložit",
+        "saved": "Uloženo.",
+        "saveFailed": "Nastavení se nepodařilo uložit.",
+        "invalid": "Zkontrolujte limity: denní limit musí být aspoň 1 a částka kladná.",
+        "errors": {
+          "max_amount_too_high": "Částka je nad povoleným maximem.",
+          "owner_or_admin_required": "Tohle může změnit jen vlastník nebo správce."
+        }
       }
     }
   },
@@ -7771,7 +7830,8 @@
       "member": "Tým",
       "api_key": "API klíče",
       "import": "Importy",
-      "expense": "Výdaje"
+      "expense": "Výdaje",
+      "oauth_app": "Propojené aplikace"
     },
     "docTypes": {
       "invoice": "fakturu",
@@ -7810,7 +7870,8 @@
         "locked": "zamkl(a)",
         "unlocked": "odemkl(a)",
         "made_private": "zamkl(a) přístup k dokladu",
-        "made_shared": "odemkl(a) přístup k dokladu"
+        "made_shared": "odemkl(a) přístup k dokladu",
+        "order_invoice": "vytvořeno z objednávky na platformě:"
       },
       "tenant": {
         "updated": "upravil(a) údaje firmy",
@@ -7823,7 +7884,8 @@
         "vault_recovery_replaced": "vyměnil(a) záchranný kód trezoru",
         "vault_enabled": "zapnul(a) důvěrný režim",
         "vault_categories_changed": "změnil(a) kategorie důvěrného režimu",
-        "vault_passkey_added": "přidal(a) passkey, který potvrzuje citlivé změny"
+        "vault_passkey_added": "přidal(a) passkey, který potvrzuje citlivé změny",
+        "order_issuing_changed": "změnil(a) vystavování faktur k objednávkám"
       },
       "bank_account": {
         "created": "přidal(a) bankovní účet",
@@ -7857,6 +7919,10 @@
       "expense": {
         "made_private": "zamkl(a) přístup k výdaji",
         "made_shared": "odemkl(a) přístup k výdaji"
+      },
+      "oauth_app": {
+        "oauth_granted": "propojil(a) aplikaci",
+        "oauth_revoked": "odpojil(a) aplikaci"
       }
     },
     "fields": {
@@ -7947,7 +8013,13 @@
       "accessLock": "Zámek přístupu",
       "accessLockUserId": "Zamkl(a)",
       "invoiceScope": "Vidí faktury",
-      "expenseScope": "Vidí výdaje"
+      "expenseScope": "Vidí výdaje",
+      "orderId": "Objednávka",
+      "oauthClientId": "Aplikace",
+      "draftReason": "Zůstalo konceptem, protože",
+      "orderIssuing": "Vystavování faktur k objednávkám",
+      "orderIssuingDailyLimit": "Faktur za den",
+      "orderIssuingMaxAmount": "Nejvyšší částka faktury"
     },
     "values": {
       "invoice": "Faktura",
@@ -7971,7 +8043,15 @@
       "private": "Soukromé",
       "own": "Jen své",
       "edit_own": "Upravuje jen své",
-      "all": "Celá firma"
+      "all": "Celá firma",
+      "issue_not_requested": "vystavení nebylo požadováno",
+      "scope_missing": "aplikace nebo klíč nesmí vystavovat",
+      "order_issuing_off": "vystavování k objednávkám je vypnuté",
+      "issuer_missing": "kdo ho zapnul, už není vlastník ani správce",
+      "daily_limit_reached": "byl dosažen denní limit",
+      "amount_over_limit": "částka je nad limitem",
+      "rate_unavailable": "kurz nebyl k dispozici",
+      "issue_failed": "vystavení se nepovedlo"
     },
     "cleared": "smazáno",
     "filters": {
@@ -15560,5 +15640,132 @@
       "record_read_only": "Tento záznam můžete jen prohlížet: upravovat smíte jen své vlastní."
     },
     "filingNeedsFullView": "Podání se počítá z dokladů celé firmy a některé z nich nevidíte (máte přístup jen ke svým, nebo jsou zamčené). Připraví ho vlastník firmy nebo člen s plným přístupem."
+  },
+  "oauthConsent": {
+    "title": "Propojení aplikace",
+    "heading": "Propojit {app} s Billantou",
+    "company": "Firma",
+    "forCompany": "Pro firmu {company}",
+    "willBeAble": "{app} bude moct:",
+    "scopes": {
+      "read": "Vidět vaše faktury, kontakty a nastavení firmy",
+      "write": "Vytvářet a upravovat koncepty faktur a kontakty",
+      "issueOrders": "Vystavovat faktury ke svým objednávkám, ale jen když to zapnete v Nastavení, a v rámci vašich limitů"
+    },
+    "never": "Nikdy nemůže faktury odesílat, stornovat ani mazat ani měnit vaše bankovní údaje.",
+    "revokeHint": "Aplikaci můžete kdykoli odpojit v Nastavení → Propojené aplikace.",
+    "allow": "Povolit",
+    "deny": "Zamítnout",
+    "notManager": "Aplikaci může propojit jen vlastník nebo správce firmy. Požádejte některého z nich.",
+    "errors": {
+      "oauth_client_not_found": "Tahle aplikace není v Billantě registrovaná, nebo byla vypnutá.",
+      "invalid_redirect_uri": "Aplikace poslala adresu pro návrat, kterou nemá registrovanou. Nic jsme nesdíleli.",
+      "invalid_scope": "Aplikace žádá o oprávnění, o která žádat nesmí.",
+      "unsupported_response_type": "Aplikace poslala neúplný požadavek. Dejte vědět jejímu vývojáři.",
+      "invalid_request": "Aplikace poslala neúplný požadavek. Dejte vědět jejímu vývojáři.",
+      "no_company": "V Billantě zatím nemáte žádnou firmu. Nejdřív ji založte a pak aplikaci propojte znovu.",
+      "unknown": "Něco se pokazilo. Zkuste to za chvíli znovu."
+    }
+  },
+  "developers": {
+    "seoTitle": "Billanta pro platformy: propojení firem a faktury k objednávkám",
+    "title": "Billanta pro platformy",
+    "lead": "Firmy na vaší platformě si propojí účet v Billantě na pár kliknutí. Vy pak pošlete každou zaplacenou objednávku a dostanete zpět českou nebo slovenskou fakturu. OAuth 2.0 s PKCE, jeden endpoint pro objednávky a bezpečné opakování.",
+    "cta": "Požádat o aplikaci",
+    "apiReference": "Kompletní API reference",
+    "register": {
+      "title": "1. Registrace aplikace",
+      "body": "Napište nám název aplikace, web a přesné redirect URI (https, pro vývoj http na localhostu). Aplikaci zaregistrujeme a pošleme vám client_id a u serverových aplikací i client_secret. Secret uvidíte jen jednou, my si držíme jen jeho hash.",
+      "keys": "Děláte napojení jen pro jednu firmu? API klíč z Nastavení → API klíče funguje se stejnými endpointy a OAuth nepotřebuje."
+    },
+    "oauth": {
+      "title": "2. Propojení firmy (OAuth 2.0 + PKCE)",
+      "intro": "Jde o standardní authorization code flow. PKCE s S256 je povinné pro všechny aplikace.",
+      "step1": "Pošlete uživatele na authorize URL níže s client_id, redirect_uri, scope, state a code_challenge.",
+      "step2": "Uživatel se přihlásí, vybere firmu a uvidí, co vaše aplikace bude smět. Povolit to může jen vlastník nebo správce.",
+      "step3": "Vrátíme ho na vaše redirect_uri s parametry code a state (nebo error=access_denied). Kód platí 5 minut a funguje jednou.",
+      "step4": "Váš server vymění kód za tokeny na token endpointu.",
+      "token": "Výměna kódu (ověření klienta přes HTTP Basic nebo client_id a client_secret v těle; veřejné aplikace posílají jen client_id):",
+      "refresh": "Access token platí hodinu. Refresh token platí 90 dní a rotuje: každé obnovení vrátí nový a starý přestane fungovat. Když někdo starý refresh token použije znovu, aplikaci odpojíme, protože to znamená, že token unikl.",
+      "revoke": "Pro odpojení z vaší strany pošlete token metodou POST na /api/v1/oauth/revoke. Firma může vaši aplikaci kdykoli odpojit i sama v Nastavení → Propojené aplikace."
+    },
+    "scopes": {
+      "title": "Oprávnění (scopes)",
+      "read": "čtení faktur, kontaktů a nastavení firmy.",
+      "write": "vytváření a úpravy konceptů a kontaktů. Zahrnuje read.",
+      "issueOrders": "vystavování faktur k objednávkám přes from-order. Zahrnuje write. Funguje, až když firma vystavování k objednávkám zapne v nastavení."
+    },
+    "fromOrder": {
+      "title": "3. Odeslání objednávky: POST /api/v1/invoices/from-order",
+      "body": "Jedno volání na objednávku, s access tokenem jako Bearer. Billanta najde nebo založí zákazníka a vytvoří fakturu.",
+      "fieldOrder": "order.id je vaše vlastní číslo objednávky (až 100 znaků). order.paid (výchozí true) označí fakturu jako zaplacenou se splatností ve stejný den.",
+      "fieldCustomer": "customer je kupující, jak ho znáte vy. Existující kontakt hledáme podle IČO, pak DIČ, pak e-mailu. Místo toho můžete poslat contact_id.",
+      "fieldIssue": "issue: true žádá o vystavenou fakturu. Bez něj, nebo když to něco nedovolí, vznikne koncept, který firma zkontroluje.",
+      "fieldRest": "Zbytek je běžné tělo faktury: currency, line_items, data, variabilní symbol, poznámky atd. Viz API reference.",
+      "response": "Odpověď řekne, jestli byla faktura vystavená, a pokud ne, tak proč:"
+    },
+    "idempotency": {
+      "title": "Opakování je bezpečné",
+      "body": "Každá aplikace (nebo API klíč) a číslo objednávky dají právě jednu fakturu. Když stejnou objednávku pošlete znovu, vrátíme první fakturu s replayed: true, i když první volání ještě běží. Pokud firma tu fakturu mezitím smazala, dostanete 409 order_invoice_deleted a nová faktura nevznikne."
+    },
+    "issuing": {
+      "title": "Kdy se faktura vystaví",
+      "body": "Vystavování musí zapnout obě strany: váš token potřebuje oprávnění invoices:issue_orders a firma musí vystavování k objednávkám zapnout v Nastavení → Propojené aplikace. Firma si také nastaví denní počet a nejvyšší částku. Objednávka nad limit se nikdy neodmítne. Vznikne koncept s důvodem a firma ho vystaví jedním kliknutím.",
+      "reasonsIntro": "Hodnoty draft_reason:"
+    },
+    "reasons": {
+      "issue_not_requested": "poslali jste issue: false.",
+      "scope_missing": "token nemá oprávnění invoices:issue_orders.",
+      "order_issuing_off": "firma nemá vystavování k objednávkám zapnuté.",
+      "issuer_missing": "kdo ho zapnul, už není vlastník ani správce.",
+      "daily_limit_reached": "byl dosažen denní limit vystavených faktur k objednávkám.",
+      "amount_over_limit": "faktura je vyšší, než firma dovoluje.",
+      "rate_unavailable": "kurz měny nebyl k dispozici.",
+      "issue_failed": "samotné vystavení selhalo, třeba kvůli měsíčnímu limitu tarifu."
+    },
+    "webhooks": {
+      "title": "Webhooky",
+      "body": "Firma si může v Nastavení → Integrace přidat webhooky, třeba na invoice_paid, a zvolit formát JSON. Každý požadavek je POST s tímto tělem. Pokud má webhook secret, hlavička X-Billanta-Signature nese sha256= a HMAC-SHA256 surového těla, takže si ověříte, že přišel od nás."
+    },
+    "examples": {
+      "title": "Příklady",
+      "node": "Node.js (18 nebo novější) s vestavěným fetch:",
+      "curl": "Totéž přes curl:"
+    }
+  },
+  "adminOAuthClients": {
+    "title": "Aplikace platforem",
+    "description": "Aplikace, které smí nabízet „Propojit s Billantou“. Aplikace se vypínají, nikdy nemažou.",
+    "loadError": "Aplikace se nepodařilo načíst.",
+    "new": "Registrovat aplikaci",
+    "newTitle": "Nová aplikace",
+    "editTitle": "Upravit aplikaci",
+    "edit": "Upravit",
+    "rotate": "Nový secret",
+    "disable": "Vypnout",
+    "enable": "Zapnout",
+    "disabled": "(vypnuto)",
+    "public": "veřejná aplikace, bez secretu",
+    "empty": "Zatím není registrovaná žádná aplikace.",
+    "cancel": "Zrušit",
+    "save": "Uložit",
+    "saved": "Uloženo.",
+    "created": "Aplikace je registrovaná: {clientId}",
+    "saveFailed": "Neuloženo: {error}",
+    "confirmDisable": "Vypnout {name}? Všechny její tokeny okamžitě přestanou fungovat.",
+    "confirmRotate": "Vytvořit pro {name} nový secret? Ten současný okamžitě přestane fungovat.",
+    "secretTitle": "Client secret pro {clientId}",
+    "secretWarning": "Zkopírujte ho teď a předejte vývojáři bezpečnou cestou. Znovu se už nezobrazí.",
+    "copy": "Kopírovat",
+    "done": "Hotovo",
+    "fields": {
+      "name": "Název, který uvidí uživatelé",
+      "homepage": "Web",
+      "redirectUris": "Redirect URI",
+      "redirectUrisHint": "Jedno na řádek. Musí přesně sedět. Jen https, nebo http na localhostu.",
+      "confidential": "Serverová aplikace s client secretem",
+      "confidentialHint": "Nechte nezaškrtnuté u mobilní nebo prohlížečové aplikace, která secret neudrží.",
+      "scopes": "Oprávnění, o která smí aplikace žádat"
+    }
   }
 }

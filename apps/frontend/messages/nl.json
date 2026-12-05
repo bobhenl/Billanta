@@ -225,7 +225,8 @@
         "firstInvoice": "Je eerste factuur",
         "beginners": "Voor beginners",
         "advanced": "Voor gevorderden",
-        "teamRoles": "Teamrollen"
+        "teamRoles": "Teamrollen",
+        "developers": "Voor ontwikkelaars"
       },
       "company": {
         "title": "Bedrijf",
@@ -1541,7 +1542,16 @@
         "submit": "Sleutel aanmaken",
         "generating": "Aanmaken…",
         "readOnly": "Alleen lezen",
-        "readOnlyHint": "De sleutel kan alleen gegevens lezen (GET). Aanmaken, wijzigen of verwijderen geeft 403. Handig voor rapporten en koppelingen die niets veranderen."
+        "readOnlyHint": "De sleutel kan alleen gegevens lezen (GET). Aanmaken, wijzigen of verwijderen geeft 403. Handig voor rapporten en koppelingen die niets veranderen.",
+        "accessLabel": "Toegang",
+        "access": {
+          "full": "Lezen en schrijven",
+          "fullHint": "De sleutel kan gegevens lezen en concepten aanmaken of bewerken. Ze kan niets uitreiken, versturen of verwijderen.",
+          "read": "Alleen lezen",
+          "readHint": "De sleutel kan alleen lezen (GET). Aanmaken, wijzigen of verwijderen geeft 403. Handig voor rapporten en koppelingen die niets veranderen.",
+          "orders": "Lezen, schrijven en orderfacturen uitreiken",
+          "ordersHint": "Zoals lezen en schrijven, en ze mag ook facturen voor betaalde bestellingen uitreiken (POST /api/v1/invoices/from-order), maar pas nadat je het uitreiken aanzet in Instellingen → Gekoppelde apps."
+        }
       },
       "reveal": {
         "title": "Je nieuwe API-sleutel",
@@ -1613,7 +1623,8 @@
           "title": "Behandel de sleutel als een wachtwoord",
           "body": "Wie je sleutel heeft, ziet de gegevens van je bedrijf. Zet hem niet in gedeelde bestanden of repositories. Lekt hij uit, trek hem dan meteen in bij API-sleutels en maak een nieuwe."
         }
-      }
+      },
+      "ordersBadge": "reikt orderfacturen uit"
     },
     "backup": {
       "title": "Back-upbestemmingen",
@@ -1886,6 +1897,10 @@
         "payoutImports": {
           "title": "Uitbetalingen van platforms",
           "description": "Tebex, BuiltByBit, Herohero, Forendors…"
+        },
+        "connectedApps": {
+          "title": "Gekoppelde apps",
+          "description": "Webshops en platforms die aan je bedrijf gekoppeld zijn"
         }
       },
       "managedByAdmins": "Bedrijfsgegevens, het team, het abonnement en andere bedrijfsinstellingen worden beheerd door de eigenaar of een beheerder."
@@ -3977,6 +3992,50 @@
         "numberLabel": "Factuurnummer van het platform",
         "record": "Vastleggen",
         "recorded": "Vastgelegd."
+      }
+    },
+    "connectedApps": {
+      "title": "Gekoppelde apps",
+      "description": "Webshops, marktplaatsen en andere platforms die je via „Koppel Billanta” aan dit bedrijf hebt gekoppeld.",
+      "loadError": "De gekoppelde apps konden niet worden geladen.",
+      "appsTitle": "Apps",
+      "empty": "Nog geen app gekoppeld.",
+      "appDisabled": "(uitgezet door Billanta)",
+      "scopes": {
+        "read": "Ziet facturen, contacten en bedrijfsinstellingen",
+        "write": "Maakt en bewerkt conceptfacturen en contacten",
+        "issueOrders": "Mag facturen voor de eigen bestellingen uitreiken, als uitreiken aan staat"
+      },
+      "connectedAt": "Gekoppeld op {date}",
+      "lastUsed": "laatst gebruikt {date}",
+      "neverUsed": "nog niet gebruikt",
+      "confirmDisconnect": "{app} ontkoppelen? Ze stopt meteen en moet opnieuw worden gekoppeld.",
+      "disconnect": "Ontkoppelen",
+      "disconnecting": "Ontkoppelen…",
+      "disconnected": "{app} is ontkoppeld.",
+      "disconnectFailed": "De app kon niet worden ontkoppeld.",
+      "developersHint": "Bouw je een koppeling?",
+      "developersLink": "Lees de documentatie voor ontwikkelaars",
+      "issuing": {
+        "title": "Orderfacturen uitreiken",
+        "description": "Standaard maken apps en API-sleutels alleen concepten die je zelf controleert en uitreikt. Hier kun je ze facturen voor betaalde bestellingen zelf laten uitreiken.",
+        "statusOn": "Aan. Facturen worden uitgereikt namens {name}, die dit op {date} aanzette.",
+        "statusOff": "Uit. Elke bestelling komt binnen als concept om te controleren.",
+        "today": "Vandaag uitgereikt: {used} van {limit}",
+        "enable": "Gekoppelde apps en sleutels facturen voor betaalde bestellingen laten uitreiken",
+        "enableHint": "Alleen apps en sleutels met het recht „orderfacturen uitreiken”. AI-assistenten reiken nooit iets uit.",
+        "dailyLimit": "Hoogstens facturen per dag",
+        "maxAmount": "Grootste factuur ({currency})",
+        "maxAmountHint": "Leeg laten voor de standaard van {amount}.",
+        "overLimit": "Een bestelling boven een limiet wordt niet geweigerd: ze blijft een concept met de reden en jij reikt haar zelf uit.",
+        "save": "Opslaan",
+        "saved": "Opgeslagen.",
+        "saveFailed": "De instellingen konden niet worden opgeslagen.",
+        "invalid": "Controleer de limieten: de daglimiet moet minstens 1 zijn en het bedrag positief.",
+        "errors": {
+          "max_amount_too_high": "Dit bedrag ligt boven het toegestane maximum.",
+          "owner_or_admin_required": "Alleen een eigenaar of beheerder kan dit wijzigen."
+        }
       }
     }
   },
@@ -7771,7 +7830,8 @@
       "member": "Team",
       "api_key": "API-sleutels",
       "import": "Imports",
-      "expense": "Uitgaven"
+      "expense": "Uitgaven",
+      "oauth_app": "Gekoppelde apps"
     },
     "docTypes": {
       "invoice": "een factuur",
@@ -7810,7 +7870,8 @@
         "locked": "vergrendelde",
         "unlocked": "ontgrendelde",
         "made_private": "beperkte de toegang tot",
-        "made_shared": "hief de toegangsbeperking op van"
+        "made_shared": "hief de toegangsbeperking op van",
+        "order_invoice": "aangemaakt uit een platformbestelling:"
       },
       "tenant": {
         "updated": "bewerkte de bedrijfsgegevens",
@@ -7823,7 +7884,8 @@
         "vault_recovery_replaced": "verving de herstelcode van de kluis",
         "vault_enabled": "zette de vertrouwelijke modus aan",
         "vault_categories_changed": "wijzigde de categorieën van de vertrouwelijke modus",
-        "vault_passkey_added": "voegde een passkey toe die gevoelige wijzigingen bevestigt"
+        "vault_passkey_added": "voegde een passkey toe die gevoelige wijzigingen bevestigt",
+        "order_issuing_changed": "heeft het uitreiken van orderfacturen gewijzigd"
       },
       "bank_account": {
         "created": "voegde de bankrekening toe",
@@ -7857,6 +7919,10 @@
       "expense": {
         "made_private": "beperkte de toegang tot uitgave",
         "made_shared": "hief de toegangsbeperking op van uitgave"
+      },
+      "oauth_app": {
+        "oauth_granted": "heeft de app gekoppeld",
+        "oauth_revoked": "heeft de app ontkoppeld"
       }
     },
     "fields": {
@@ -7947,7 +8013,13 @@
       "accessLock": "Toegangsbeperking",
       "accessLockUserId": "Vergrendeld door",
       "invoiceScope": "Ziet facturen",
-      "expenseScope": "Ziet uitgaven"
+      "expenseScope": "Ziet uitgaven",
+      "orderId": "Bestelling",
+      "oauthClientId": "App",
+      "draftReason": "Als concept gelaten omdat",
+      "orderIssuing": "Orderfacturen uitreiken",
+      "orderIssuingDailyLimit": "Facturen per dag",
+      "orderIssuingMaxAmount": "Grootste factuur"
     },
     "values": {
       "invoice": "Factuur",
@@ -7971,7 +8043,15 @@
       "private": "Privé",
       "own": "Alleen eigen",
       "edit_own": "Bewerkt alleen eigen",
-      "all": "Hele bedrijf"
+      "all": "Hele bedrijf",
+      "issue_not_requested": "er niet om uitreiken werd gevraagd",
+      "scope_missing": "de app of sleutel niet mag uitreiken",
+      "order_issuing_off": "uitreiken voor bestellingen uit staat",
+      "issuer_missing": "wie het aanzette geen eigenaar of beheerder meer is",
+      "daily_limit_reached": "de daglimiet bereikt was",
+      "amount_over_limit": "het bedrag boven de limiet ligt",
+      "rate_unavailable": "de wisselkoers niet beschikbaar was",
+      "issue_failed": "het uitreiken mislukte"
     },
     "cleared": "gewist",
     "filters": {
@@ -15560,5 +15640,97 @@
   "amounts": {
     "hide": "Bedragen verbergen",
     "show": "Bedragen tonen"
+  },
+  "oauthConsent": {
+    "title": "App koppelen",
+    "heading": "{app} koppelen aan Billanta",
+    "company": "Bedrijf",
+    "forCompany": "Voor het bedrijf {company}",
+    "willBeAble": "{app} mag dan:",
+    "scopes": {
+      "read": "Je facturen, contacten en bedrijfsinstellingen zien",
+      "write": "Conceptfacturen en contacten aanmaken en bewerken",
+      "issueOrders": "Facturen voor de eigen bestellingen uitreiken, maar pas als je dat in Instellingen aanzet, en binnen je limieten"
+    },
+    "never": "Ze kan nooit facturen versturen, annuleren of verwijderen, en je bankgegevens niet wijzigen.",
+    "revokeHint": "Je kunt de app altijd ontkoppelen via Instellingen → Gekoppelde apps.",
+    "allow": "Toestaan",
+    "deny": "Weigeren",
+    "notManager": "Alleen een eigenaar of beheerder van het bedrijf kan een app koppelen. Vraag het een van hen.",
+    "errors": {
+      "oauth_client_not_found": "Deze app is niet bij Billanta geregistreerd of is uitgezet.",
+      "invalid_redirect_uri": "De app stuurde een terugkeeradres dat ze niet heeft geregistreerd. Er is niets gedeeld.",
+      "invalid_scope": "De app vraagt rechten die ze niet mag aanvragen.",
+      "unsupported_response_type": "De app stuurde een onvolledig verzoek. Laat het de ontwikkelaar weten.",
+      "invalid_request": "De app stuurde een onvolledig verzoek. Laat het de ontwikkelaar weten.",
+      "no_company": "Je hebt nog geen bedrijf in Billanta. Maak er eerst een aan en koppel de app daarna opnieuw.",
+      "unknown": "Er ging iets mis. Probeer het zo opnieuw."
+    }
+  },
+  "developers": {
+    "seoTitle": "Billanta voor platforms: bedrijven koppelen en bestellingen factureren",
+    "title": "Billanta voor platforms",
+    "lead": "Bedrijven op je platform koppelen hun Billanta-account in een paar klikken. Daarna stuur je elke betaalde bestelling en krijg je een Tsjechische of Slowaakse factuur terug. OAuth 2.0 met PKCE, één endpoint voor bestellingen, veilig opnieuw te proberen.",
+    "cta": "Vraag een app aan",
+    "apiReference": "Volledige API-referentie",
+    "register": {
+      "title": "1. Registreer je app",
+      "body": "Stuur ons de naam van je app, de website en de exacte redirect-URI’s (https, of http op localhost voor ontwikkeling). Wij registreren de app en sturen je een client_id en, voor serverapps, een client_secret. Het secret wordt één keer getoond; wij bewaren alleen de hash.",
+      "keys": "Bouw je voor één bedrijf? Een API-sleutel uit Instellingen → API-sleutels werkt met dezelfde endpoints en heeft geen OAuth nodig."
+    },
+    "oauth": {
+      "title": "2. Een bedrijf koppelen (OAuth 2.0 + PKCE)",
+      "intro": "Het is de standaard authorization code flow. PKCE met S256 is verplicht voor elke app.",
+      "step1": "Stuur de gebruiker naar de authorize-URL hieronder met client_id, redirect_uri, scope, state en code_challenge.",
+      "step2": "De gebruiker logt in, kiest het bedrijf en ziet wat je app mag. Alleen een eigenaar of beheerder kan toestemming geven.",
+      "step3": "We sturen terug naar je redirect_uri met code en state (of error=access_denied). De code is 5 minuten geldig en werkt één keer.",
+      "step4": "Je server ruilt de code bij het token-endpoint in voor tokens.",
+      "token": "De code inruilen (clientauthenticatie via HTTP Basic of client_id en client_secret in de body; publieke apps sturen alleen client_id):",
+      "refresh": "Access tokens zijn een uur geldig. Refresh tokens zijn 90 dagen geldig en roteren: elke verversing geeft een nieuwe en de oude werkt niet meer. Wie een oude refresh token opnieuw gebruikt, ontkoppelt de app, want dan is de token gelekt.",
+      "revoke": "Om vanaf jouw kant te ontkoppelen, stuur je de token met POST naar /api/v1/oauth/revoke. Het bedrijf kan je app ook altijd ontkoppelen via Instellingen → Gekoppelde apps."
+    },
+    "scopes": {
+      "title": "Rechten (scopes)",
+      "read": "facturen, contacten en bedrijfsinstellingen lezen.",
+      "write": "concepten en contacten aanmaken en bewerken. Omvat read.",
+      "issueOrders": "facturen voor bestellingen uitreiken via from-order. Omvat write. Werkt pas als het bedrijf uitreiken voor bestellingen in zijn instellingen aanzet."
+    },
+    "fromOrder": {
+      "title": "3. Een bestelling sturen: POST /api/v1/invoices/from-order",
+      "body": "Eén aanroep per bestelling, met de access token als Bearer-token. Billanta zoekt of maakt de klant aan en maakt de factuur.",
+      "fieldOrder": "order.id is je eigen bestelnummer (tot 100 tekens). order.paid (standaard true) markeert de factuur als betaald en dezelfde dag vervallen.",
+      "fieldCustomer": "customer is de koper zoals jij die kent. Een bestaand contact zoeken we op bedrijfsnummer, dan btw-nummer, dan e-mail. Je kunt ook contact_id sturen.",
+      "fieldIssue": "issue: true vraagt om een uitgereikte factuur. Zonder, of als iets het niet toestaat, krijg je een concept dat het bedrijf controleert.",
+      "fieldRest": "De rest is de gewone factuurbody: currency, line_items, datums, variabel symbool, notities enzovoort. Zie de API-referentie.",
+      "response": "Het antwoord zegt of de factuur is uitgereikt, en zo niet, waarom:"
+    },
+    "idempotency": {
+      "title": "Opnieuw proberen is veilig",
+      "body": "Elke app (of API-sleutel) en bestelnummer levert precies één factuur op. Stuur je dezelfde bestelling opnieuw, dan krijg je de eerste factuur terug met replayed: true, ook als de eerste aanroep nog loopt. Heeft het bedrijf die factuur intussen verwijderd, dan krijg je 409 order_invoice_deleted en wordt er geen nieuwe factuur gemaakt."
+    },
+    "issuing": {
+      "title": "Wanneer een factuur wordt uitgereikt",
+      "body": "Beide kanten moeten het aanzetten: je token heeft de scope invoices:issue_orders nodig, en het bedrijf moet uitreiken voor bestellingen aanzetten in Instellingen → Gekoppelde apps. Het bedrijf stelt ook een aantal per dag en een hoogste bedrag in. Een bestelling boven een limiet wordt nooit geweigerd; ze wordt een concept met een reden, en het bedrijf reikt het met één klik uit.",
+      "reasonsIntro": "Waarden van draft_reason:"
+    },
+    "reasons": {
+      "issue_not_requested": "je stuurde issue: false.",
+      "scope_missing": "de token heeft geen invoices:issue_orders.",
+      "order_issuing_off": "het bedrijf heeft uitreiken voor bestellingen niet aangezet.",
+      "issuer_missing": "wie het aanzette is geen eigenaar of beheerder meer.",
+      "daily_limit_reached": "de daglimiet voor orderfacturen is bereikt.",
+      "amount_over_limit": "de factuur is hoger dan het bedrijf toestaat.",
+      "rate_unavailable": "de wisselkoers voor de valuta was niet beschikbaar.",
+      "issue_failed": "het uitreiken zelf mislukte, bijvoorbeeld door de maandlimiet van het abonnement."
+    },
+    "webhooks": {
+      "title": "Webhooks",
+      "body": "Een bedrijf kan webhooks toevoegen in Instellingen → Integraties, bijvoorbeeld voor invoice_paid, en JSON als formaat kiezen. Elk verzoek is een POST met deze body. Heeft de webhook een secret, dan bevat de header X-Billanta-Signature sha256= plus de HMAC-SHA256 van de ruwe body, zodat je kunt controleren dat het van ons komt."
+    },
+    "examples": {
+      "title": "Voorbeelden",
+      "node": "Node.js (18 of nieuwer), met de ingebouwde fetch:",
+      "curl": "Hetzelfde met curl:"
+    }
   }
 }

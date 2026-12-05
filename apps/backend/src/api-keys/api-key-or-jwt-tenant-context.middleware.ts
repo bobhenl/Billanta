@@ -150,11 +150,12 @@ export class ApiKeyOrJwtTenantContextMiddleware implements NestMiddleware {
         role: "service",
         apiKey: true,
         apiKeyScopes: result.scopes,
+        ...(result.oauthClientId ? { oauthClientId: result.oauthClientId } : {}),
       };
       req.tenantDb = drizzleTx(tx, schema);
 
       // Fire-and-forget — see ApiKeysService.touchLastUsed's doc comment.
-      this.apiKeysService.touchLastUsed(result.tenantId, result.apiKeyId);
+      this.apiKeysService.touchLastUsed(result.tenantId, result.apiKeyId, !!result.oauthClientId);
 
       await new Promise<void>((resolve, reject) => {
         res.once("finish", resolve);

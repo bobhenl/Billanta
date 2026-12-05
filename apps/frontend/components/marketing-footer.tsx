@@ -63,6 +63,7 @@ export async function MarketingFooter() {
         { href: '/invoicing-for-beginners', label: t('product.beginners') },
         { href: '/invoicing-for-advanced', label: t('product.advanced') },
         { href: '/team-roles', label: t('product.teamRoles') },
+        { href: '/developers', label: t('product.developers') },
         { href: '/#faq', label: t('product.faq') }
       ],
       extra: (

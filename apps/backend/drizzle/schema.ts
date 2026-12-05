@@ -364,6 +364,15 @@ export const tenants = pgTable("tenants", {
   // Classroom mode (0080, `src/classroom/`): a practice company of a class.
   // Always a demo tenant too; set only by classroom_join.
   classroomClassId: uuid("classroom_class_id"),
+  // Billanta for platforms (0127, src/order-invoices/): a connected shop may
+  // issue order invoices directly only while this is set. The person who
+  // switched it on is the issuer on those invoices; null = drafts only.
+  orderIssuingEnabledAt: timestamp("order_issuing_enabled_at", { withTimezone: true }),
+  orderIssuingEnabledBy: uuid("order_issuing_enabled_by").references(() => users.id, { onDelete: "set null" }),
+  // Over either limit an order still becomes an invoice, as a draft for review.
+  orderIssuingDailyLimit: integer("order_issuing_daily_limit").notNull().default(50),
+  // In the home currency; null = the default for it (order-issuing.ts).
+  orderIssuingMaxAmount: numeric("order_issuing_max_amount", { precision: 14, scale: 2 }),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
@@ -2687,6 +2696,132 @@ export const vatFilingReminders = pgTable(
   },
   (table) => ({
     pk: primaryKey({ columns: [table.tenantId, table.kind, table.period, table.stage] }),
+  }),
+);
+
+// ---------------------------------------------------------------------------
+// Billanta for platforms (migration 0128, src/oauth/, src/order-invoices/).
+// oauth_clients is GLOBAL: apps (a marketplace, a shop builder) registered by
+// Billanta staff. Only the secret's SHA-256 is kept, shown once at creation.
+// ---------------------------------------------------------------------------
+export const oauthClients = pgTable(
+  "oauth_clients",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    // The public identifier the platform sends (`bcl_...`).
+    clientId: varchar("client_id", { length: 64 }).notNull(),
+    name: text("name").notNull(),
+    homepageUrl: text("homepage_url"),
+    // Exact-match allowlist; no prefixes or wildcards.
+    redirectUris: text("redirect_uris").array().notNull().default(sql`'{}'::text[]`),
+    // false = a public client (a mobile or browser app) that can't keep a secret; PKCE alone.
+    confidential: boolean("confidential").notNull().default(true),
+    secretHash: text("secret_hash"),
+    secretPrefix: varchar("secret_prefix", { length: 16 }),
+    allowedScopes: text("allowed_scopes").array().notNull().default(sql`'{read,write}'::text[]`),
+    createdByUserId: uuid("created_by_user_id").references(() => users.id, { onDelete: "set null" }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    // A disabled app's tokens stop working at once (find_active_oauth_access_token_by_hash).
+    disabledAt: timestamp("disabled_at", { withTimezone: true }),
+  },
+  (table) => ({
+    clientIdUnique: uniqueIndex("oauth_clients_client_id_unique").on(table.clientId),
+  }),
+);
+
+/** A company's "yes" to an app: which scopes, who said it, and whether it still stands. Tenant-scoped. */
+export const oauthGrants = pgTable("oauth_grants", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  tenantId: uuid("tenant_id")
+    .notNull()
+    .references(() => tenants.id, { onDelete: "cascade" }),
+  clientId: uuid("client_id")
+    .notNull()
+    .references(() => oauthClients.id, { onDelete: "cascade" }),
+  grantedByUserId: uuid("granted_by_user_id").references(() => users.id, { onDelete: "set null" }),
+  scopes: text("scopes").array().notNull().default(sql`'{}'::text[]`),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  lastUsedAt: timestamp("last_used_at", { withTimezone: true }),
+  revokedAt: timestamp("revoked_at", { withTimezone: true }),
+  revokedByUserId: uuid("revoked_by_user_id").references(() => users.id, { onDelete: "set null" }),
+  // Partial unique index (one live grant per company and app) lives in the migration.
+});
+
+/** One-time codes from the consent screen; single use, minutes long. Tenant-scoped. */
+export const oauthAuthorizationCodes = pgTable(
+  "oauth_authorization_codes",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    tenantId: uuid("tenant_id")
+      .notNull()
+      .references(() => tenants.id, { onDelete: "cascade" }),
+    grantId: uuid("grant_id")
+      .notNull()
+      .references(() => oauthGrants.id, { onDelete: "cascade" }),
+    codeHash: text("code_hash").notNull(),
+    redirectUri: text("redirect_uri").notNull(),
+    scopes: text("scopes").array().notNull(),
+    // PKCE S256 challenge (base64url SHA-256 of the verifier).
+    codeChallenge: varchar("code_challenge", { length: 128 }).notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    usedAt: timestamp("used_at", { withTimezone: true }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => ({
+    codeHashUnique: uniqueIndex("oauth_authorization_codes_hash_unique").on(table.codeHash),
+  }),
+);
+
+/** Access and refresh tokens of a grant, hashed like API keys. Tenant-scoped. */
+export const oauthTokens = pgTable(
+  "oauth_tokens",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    tenantId: uuid("tenant_id")
+      .notNull()
+      .references(() => tenants.id, { onDelete: "cascade" }),
+    grantId: uuid("grant_id")
+      .notNull()
+      .references(() => oauthGrants.id, { onDelete: "cascade" }),
+    kind: varchar("kind", { length: 8 }).$type<"access" | "refresh">().notNull(),
+    tokenHash: text("token_hash").notNull(),
+    scopes: text("scopes").array().notNull(),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    revokedAt: timestamp("revoked_at", { withTimezone: true }),
+    // A refresh token that was exchanged; presenting it again revokes the grant's tokens.
+    rotatedAt: timestamp("rotated_at", { withTimezone: true }),
+  },
+  (table) => ({
+    tokenHashUnique: uniqueIndex("oauth_tokens_hash_unique").on(table.tokenHash),
+    grantIdx: index("oauth_tokens_grant_idx").on(table.grantId),
+  }),
+);
+
+/**
+ * Orders a platform turned into invoices (POST /v1/invoices/from-order). The
+ * row goes in first, inside the request's transaction, so a retried webhook
+ * waits on the primary key and then gets the first invoice back. Tenant-scoped.
+ */
+export const orderInvoices = pgTable(
+  "order_invoices",
+  {
+    tenantId: uuid("tenant_id")
+      .notNull()
+      .references(() => tenants.id, { onDelete: "cascade" }),
+    // "oauth:<oauth_clients.id>" or "key:<api_keys.id>".
+    credential: varchar("credential", { length: 64 }).notNull(),
+    orderId: varchar("order_id", { length: 100 }).notNull(),
+    invoiceId: uuid("invoice_id").references(() => invoices.id, { onDelete: "set null" }),
+    issued: boolean("issued").notNull().default(false),
+    // Why it stayed a draft (order-issuing.ts), null when issued.
+    draftReason: varchar("draft_reason", { length: 40 }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => ({
+    pk: primaryKey({ columns: [table.tenantId, table.credential, table.orderId] }),
   }),
 );
 

@@ -78,6 +78,9 @@ import { TenantsModule } from "./tenants/tenants.module";
 import { PartnersModule } from "./partners/partners.module";
 import { PromoCodesController } from "./promo-codes/promo-codes.controller";
 import { PromoCodesModule } from "./promo-codes/promo-codes.module";
+import { OAuthModule } from "./oauth/oauth.module";
+import { OAuthAuthorizeController } from "./oauth/oauth.controller";
+import { PlatformConnectionsController } from "./oauth/platform-connections.controller";
 import { BlogModule } from "./blog/blog.module";
 import { NewsletterModule } from "./newsletter/newsletter.module";
 import { MeNewsletterController } from "./newsletter/newsletter.controller";
@@ -167,6 +170,8 @@ import { ReferralsModule } from "./referrals/referrals.module";
     // Public partners directory + Billanta-staff catalogue admin (no tenant context).
     PartnersModule,
     PromoCodesModule,
+    // Billanta for platforms: OAuth apps, consent, tokens, Settings → Connected apps.
+    OAuthModule,
     // Public /blog + staff review queue for AI drafts (no tenant context).
     BlogModule,
     // Double opt-in newsletter (global subscribers table) + staff compose-and-send.
@@ -299,6 +304,9 @@ export class AppModule implements NestModule {
         PaymentAuditController,
         // JWT only: the split between partners is internal, not in the public API.
         InvoicePartnerSharesController,
+        // The consent screen's answer and Settings → Connected apps; the token endpoint has no session.
+        OAuthAuthorizeController,
+        PlatformConnectionsController,
       );
 
     // InvoicesController: same tenant-context requirement as every

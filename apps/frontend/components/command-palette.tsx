@@ -41,6 +41,7 @@ import {
   Loader2,
   Mail,
   MessageCircle,
+  Plug,
   Receipt,
   ReceiptText,
   Search,
@@ -145,6 +146,7 @@ const PAGES: Entry[] = [
   // Personal, like the settings hub has it: every member manages their own ways to unlock.
   { key: 'confidential', href: '/settings/confidential', icon: LockKeyhole, label: 'settings.hub.items.confidential.title' },
   { key: 'apiKeys', href: '/settings/api-keys', icon: KeyRound, label: 'settings.hub.items.apiKeys.title', section: 'manage' },
+  { key: 'connectedApps', href: '/settings/connected-apps', icon: Plug, label: 'settings.hub.items.connectedApps.title', section: 'manage' },
   { key: 'notifications', href: '/settings/notifications', icon: Bell, label: 'settings.hub.items.notifications.title' },
   { key: 'emailNotifications', href: '/settings/email-notifications', icon: BellRing, label: 'settings.hub.items.emailNotifications.title' },
   { key: 'numbering', href: '/settings/numbering', icon: Hash, label: 'settings.hub.items.numbering.title', section: 'manage' },

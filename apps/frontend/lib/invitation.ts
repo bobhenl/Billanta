@@ -39,5 +39,6 @@ export async function invitationPreview(token: string): Promise<InvitationPrevie
 export function safeNext(raw: string | string[] | undefined): string | null {
   const next = Array.isArray(raw) ? raw[0] : raw;
   if (!next || !next.startsWith('/') || next.startsWith('//') || next.includes('\\')) return null;
-  return next.slice(0, 500);
+  // Long enough for an OAuth authorize URL (redirect URI, state, PKCE challenge).
+  return next.slice(0, 2000);
 }

@@ -5,7 +5,8 @@ import * as schema from "../../drizzle/schema";
 
 type TenantDb = PostgresJsDatabase<typeof schema>;
 
-export type AuditEntityType = "invoice" | "tenant" | "bank_account" | "contact" | "member" | "api_key" | "import" | "expense";
+/** "oauth_app": a company's connection to a platform app (src/oauth/), keyed by the grant. */
+export type AuditEntityType = "invoice" | "tenant" | "bank_account" | "contact" | "member" | "api_key" | "oauth_app" | "import" | "expense";
 
 export interface AuditEntry {
   entityType: AuditEntityType;

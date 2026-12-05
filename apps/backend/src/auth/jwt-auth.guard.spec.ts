@@ -25,6 +25,7 @@ describe("aiServiceMayCall", () => {
     expect(aiServiceMayCall("post", "/api/v1/contacts/ares-lookup?x=1")).toBe(true);
     expect(aiServiceMayCall("GET", "/api/v1/exports/invoices.csv")).toBe(false);
     expect(aiServiceMayCall("POST", "/api/v1/invoices/123/issue")).toBe(false);
+    expect(aiServiceMayCall("POST", "/api/v1/invoices/from-order")).toBe(false);
     expect(aiServiceMayCall("GET", "/api/v1/invoices/drafts")).toBe(false);
   });
 });

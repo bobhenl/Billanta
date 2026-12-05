@@ -181,7 +181,16 @@ export async function fetchMyCompanies(): Promise<{ tenants: CurrentTenant[]; ac
  * response — callers decide how to render each.
  */
 export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
-  const { token, tenantId } = await resolveIdentity();
+  const { tenantId } = await resolveIdentity();
+  return apiFetchAs<T>(tenantId, path, init);
+}
+
+/**
+ * `apiFetch` as a company the user picked on the page rather than the active
+ * one (the OAuth consent screen). The backend still checks the membership.
+ */
+export async function apiFetchAs<T>(tenantId: string, path: string, init?: RequestInit): Promise<T> {
+  const { token } = await resolveIdentity();
 
   const res = await fetch(`${BACKEND_URL}${path}`, {
     ...init,

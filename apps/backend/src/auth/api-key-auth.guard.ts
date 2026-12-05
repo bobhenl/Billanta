@@ -75,7 +75,7 @@ export class ApiKeyAuthGuard implements CanActivate {
     // Already resolved by ApiKeyOrJwtTenantContextMiddleware — trust it
     // rather than hitting the database a second time for the same request.
     if (req.user?.tenantId) {
-      this.apiKeysService.touchLastUsed(req.user.tenantId, req.user.id);
+      this.apiKeysService.touchLastUsed(req.user.tenantId, req.user.id, !!req.user.oauthClientId);
       return true;
     }
 
@@ -114,8 +114,16 @@ export class ApiKeyAuthGuard implements CanActivate {
 
     // The middleware counts the requests it resolves; this path has no middleware.
     await this.apiKeysService.countRequest(result.tenantId);
-    req.user = { id: result.apiKeyId, email: "", tenantId: result.tenantId, role: "service", apiKey: true };
-    this.apiKeysService.touchLastUsed(result.tenantId, result.apiKeyId);
+    req.user = {
+      id: result.apiKeyId,
+      email: "",
+      tenantId: result.tenantId,
+      role: "service",
+      apiKey: true,
+      apiKeyScopes: result.scopes,
+      ...(result.oauthClientId ? { oauthClientId: result.oauthClientId } : {}),
+    };
+    this.apiKeysService.touchLastUsed(result.tenantId, result.apiKeyId, !!result.oauthClientId);
     return true;
   }
 }

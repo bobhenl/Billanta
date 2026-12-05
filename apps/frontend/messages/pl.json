@@ -225,7 +225,8 @@
         "firstInvoice": "Twoja pierwsza faktura",
         "beginners": "Dla początkujących",
         "advanced": "Dla zaawansowanych",
-        "teamRoles": "Role w zespole"
+        "teamRoles": "Role w zespole",
+        "developers": "Dla deweloperów"
       },
       "company": {
         "title": "Firma",
@@ -1541,7 +1542,16 @@
         "submit": "Wygeneruj klucz",
         "generating": "Generowanie…",
         "readOnly": "Tylko do odczytu",
-        "readOnlyHint": "Klucz może tylko odczytywać dane (GET). Tworzenie, zmiana lub usuwanie zwraca 403. Dobre do raportów i integracji, które niczego nie zmieniają."
+        "readOnlyHint": "Klucz może tylko odczytywać dane (GET). Tworzenie, zmiana lub usuwanie zwraca 403. Dobre do raportów i integracji, które niczego nie zmieniają.",
+        "accessLabel": "Dostęp",
+        "access": {
+          "full": "Odczyt i zapis",
+          "fullHint": "Klucz może czytać dane oraz tworzyć i edytować szkice. Niczego nie wystawi, nie wyśle ani nie usunie.",
+          "read": "Tylko odczyt",
+          "readHint": "Klucz może tylko czytać dane (GET). Tworzenie, zmiana lub usunięcie zwraca 403. Dobre do raportów i integracji, które niczego nie zmieniają.",
+          "orders": "Odczyt, zapis i wystawianie faktur do zamówień",
+          "ordersHint": "Jak odczyt i zapis, a do tego może wystawić fakturę do opłaconego zamówienia (POST /api/v1/invoices/from-order), ale dopiero gdy włączysz wystawianie w Ustawienia → Połączone aplikacje."
+        }
       },
       "reveal": {
         "title": "Twój nowy klucz API",
@@ -1613,7 +1623,8 @@
           "title": "Chroń klucz jak hasło",
           "body": "Kto ma Twój klucz, widzi dane Twojej firmy. Nie wklejaj go do udostępnianych plików ani repozytoriów. Jeśli wycieknie, od razu unieważnij go w kluczach API i utwórz nowy."
         }
-      }
+      },
+      "ordersBadge": "wystawia faktury do zamówień"
     },
     "backup": {
       "title": "Miejsca kopii zapasowych",
@@ -1886,6 +1897,10 @@
         "payoutImports": {
           "title": "Wypłaty z platform",
           "description": "Tebex, BuiltByBit, Herohero, Forendors…"
+        },
+        "connectedApps": {
+          "title": "Połączone aplikacje",
+          "description": "Sklepy i platformy połączone z Twoją firmą"
         }
       },
       "managedByAdmins": "Danymi firmy, zespołem, subskrypcją i innymi ustawieniami firmy zarządza właściciel lub administrator."
@@ -3977,6 +3992,50 @@
         "numberLabel": "Numer faktury od platformy",
         "record": "Zapisz",
         "recorded": "Zapisano."
+      }
+    },
+    "connectedApps": {
+      "title": "Połączone aplikacje",
+      "description": "Sklepy, marketplace’y i inne platformy połączone z tą firmą przez „Połącz z Billantą”.",
+      "loadError": "Nie udało się wczytać połączonych aplikacji.",
+      "appsTitle": "Aplikacje",
+      "empty": "Nie połączono jeszcze żadnej aplikacji.",
+      "appDisabled": "(wyłączona przez Billantę)",
+      "scopes": {
+        "read": "Widzi faktury, kontakty i ustawienia firmy",
+        "write": "Tworzy i edytuje szkice faktur oraz kontakty",
+        "issueOrders": "Może wystawiać faktury do swoich zamówień, jeśli wystawianie jest włączone"
+      },
+      "connectedAt": "Połączono {date}",
+      "lastUsed": "ostatnio użyta {date}",
+      "neverUsed": "jeszcze nieużywana",
+      "confirmDisconnect": "Odłączyć {app}? Od razu przestanie działać i trzeba będzie połączyć ją ponownie.",
+      "disconnect": "Odłącz",
+      "disconnecting": "Odłączanie…",
+      "disconnected": "{app} została odłączona.",
+      "disconnectFailed": "Nie udało się odłączyć aplikacji.",
+      "developersHint": "Budujesz integrację?",
+      "developersLink": "Przeczytaj dokumentację dla deweloperów",
+      "issuing": {
+        "title": "Wystawianie faktur do zamówień",
+        "description": "Domyślnie aplikacje i klucze API tworzą tylko szkice, które sam sprawdzasz i wystawiasz. Tutaj możesz pozwolić im samodzielnie wystawiać faktury do opłaconych zamówień.",
+        "statusOn": "Włączone. Faktury są wystawiane w imieniu {name}, który włączył to {date}.",
+        "statusOff": "Wyłączone. Każde zamówienie trafia jako szkic do sprawdzenia.",
+        "today": "Wystawione dziś: {used} z {limit}",
+        "enable": "Pozwól połączonym aplikacjom i kluczom wystawiać faktury do opłaconych zamówień",
+        "enableHint": "Tylko aplikacjom i kluczom z uprawnieniem „wystawianie faktur do zamówień”. Asystenci AI nigdy niczego nie wystawiają.",
+        "dailyLimit": "Najwyżej faktur dziennie",
+        "maxAmount": "Najwyższa faktura ({currency})",
+        "maxAmountHint": "Puste pole oznacza domyślne {amount}.",
+        "overLimit": "Zamówienie ponad limit nie jest odrzucane: zostaje szkicem z powodem, a Ty wystawiasz je sam.",
+        "save": "Zapisz",
+        "saved": "Zapisano.",
+        "saveFailed": "Nie udało się zapisać ustawień.",
+        "invalid": "Sprawdź limity: limit dzienny musi wynosić co najmniej 1, a kwota musi być dodatnia.",
+        "errors": {
+          "max_amount_too_high": "Ta kwota przekracza dozwolone maksimum.",
+          "owner_or_admin_required": "Zmienić to może tylko właściciel lub administrator."
+        }
       }
     }
   },
@@ -7771,7 +7830,8 @@
       "member": "Zespół",
       "api_key": "Klucze API",
       "import": "Importy",
-      "expense": "Wydatki"
+      "expense": "Wydatki",
+      "oauth_app": "Połączone aplikacje"
     },
     "docTypes": {
       "invoice": "fakturę",
@@ -7810,7 +7870,8 @@
         "locked": "zablokował(a)",
         "unlocked": "odblokował(a)",
         "made_private": "zablokował(a) dostęp do dokumentu",
-        "made_shared": "odblokował(a) dostęp do dokumentu"
+        "made_shared": "odblokował(a) dostęp do dokumentu",
+        "order_invoice": "utworzono z zamówienia na platformie:"
       },
       "tenant": {
         "updated": "edytował(a) dane firmy",
@@ -7823,7 +7884,8 @@
         "vault_recovery_replaced": "wymienił(a) kod odzyskiwania sejfu",
         "vault_enabled": "włączył(a) tryb poufny",
         "vault_categories_changed": "zmienił(a) kategorie trybu poufnego",
-        "vault_passkey_added": "dodał(a) klucz dostępu, który potwierdza wrażliwe zmiany"
+        "vault_passkey_added": "dodał(a) klucz dostępu, który potwierdza wrażliwe zmiany",
+        "order_issuing_changed": "zmienił(a) wystawianie faktur do zamówień"
       },
       "bank_account": {
         "created": "dodał(a) konto bankowe",
@@ -7857,6 +7919,10 @@
       "expense": {
         "made_private": "zablokował(a) dostęp do wydatku",
         "made_shared": "odblokował(a) dostęp do wydatku"
+      },
+      "oauth_app": {
+        "oauth_granted": "połączył(a) aplikację",
+        "oauth_revoked": "odłączył(a) aplikację"
       }
     },
     "fields": {
@@ -7947,7 +8013,13 @@
       "accessLock": "Blokada dostępu",
       "accessLockUserId": "Zablokował(a)",
       "invoiceScope": "Widzi faktury",
-      "expenseScope": "Widzi wydatki"
+      "expenseScope": "Widzi wydatki",
+      "orderId": "Zamówienie",
+      "oauthClientId": "Aplikacja",
+      "draftReason": "Zostało szkicem, ponieważ",
+      "orderIssuing": "Wystawianie faktur do zamówień",
+      "orderIssuingDailyLimit": "Faktur dziennie",
+      "orderIssuingMaxAmount": "Najwyższa faktura"
     },
     "values": {
       "invoice": "Faktura",
@@ -7971,7 +8043,15 @@
       "private": "Prywatne",
       "own": "Tylko własne",
       "edit_own": "Edytuje tylko własne",
-      "all": "Cała firma"
+      "all": "Cała firma",
+      "issue_not_requested": "nie poproszono o wystawienie",
+      "scope_missing": "aplikacja lub klucz nie może wystawiać",
+      "order_issuing_off": "wystawianie do zamówień jest wyłączone",
+      "issuer_missing": "osoba, która je włączyła, nie jest już właścicielem ani administratorem",
+      "daily_limit_reached": "osiągnięto limit dzienny",
+      "amount_over_limit": "kwota przekracza limit",
+      "rate_unavailable": "kurs walut był niedostępny",
+      "issue_failed": "wystawienie się nie udało"
     },
     "cleared": "wyczyszczono",
     "filters": {
@@ -15560,5 +15640,97 @@
       "record_read_only": "Ten rekord możesz tylko przeglądać: edytować możesz tylko własne."
     },
     "filingNeedsFullView": "Deklarację liczy się z dokumentów całej firmy, a części z nich nie widzisz (masz dostęp tylko do własnych albo są zablokowane). Przygotuje ją właściciel firmy lub członek z pełnym dostępem."
+  },
+  "oauthConsent": {
+    "title": "Połącz aplikację",
+    "heading": "Połącz {app} z Billantą",
+    "company": "Firma",
+    "forCompany": "Dla firmy {company}",
+    "willBeAble": "{app} będzie mogła:",
+    "scopes": {
+      "read": "Widzieć Twoje faktury, kontakty i ustawienia firmy",
+      "write": "Tworzyć i edytować szkice faktur oraz kontakty",
+      "issueOrders": "Wystawiać faktury do swoich zamówień, ale dopiero gdy włączysz to w Ustawieniach, i w ramach Twoich limitów"
+    },
+    "never": "Nigdy nie może wysyłać, anulować ani usuwać faktur ani zmieniać Twoich danych bankowych.",
+    "revokeHint": "Aplikację możesz w każdej chwili odłączyć w Ustawienia → Połączone aplikacje.",
+    "allow": "Zezwól",
+    "deny": "Odrzuć",
+    "notManager": "Aplikację może połączyć tylko właściciel lub administrator firmy. Poproś jedną z tych osób.",
+    "errors": {
+      "oauth_client_not_found": "Ta aplikacja nie jest zarejestrowana w Billancie albo została wyłączona.",
+      "invalid_redirect_uri": "Aplikacja podała adres powrotu, którego nie zarejestrowała. Nic nie zostało udostępnione.",
+      "invalid_scope": "Aplikacja prosi o uprawnienia, o które nie może prosić.",
+      "unsupported_response_type": "Aplikacja wysłała niepełne żądanie. Daj znać jej twórcy.",
+      "invalid_request": "Aplikacja wysłała niepełne żądanie. Daj znać jej twórcy.",
+      "no_company": "Nie masz jeszcze firmy w Billancie. Najpierw ją utwórz, a potem połącz aplikację ponownie.",
+      "unknown": "Coś poszło nie tak. Spróbuj ponownie za chwilę."
+    }
+  },
+  "developers": {
+    "seoTitle": "Billanta dla platform: łączenie firm i faktury do zamówień",
+    "title": "Billanta dla platform",
+    "lead": "Firmy na Twojej platformie łączą konto Billanta w kilku kliknięciach. Potem wysyłasz każde opłacone zamówienie i dostajesz z powrotem czeską lub słowacką fakturę. OAuth 2.0 z PKCE, jeden endpoint dla zamówień, bezpieczne ponawianie.",
+    "cta": "Poproś o aplikację",
+    "apiReference": "Pełna dokumentacja API",
+    "register": {
+      "title": "1. Zarejestruj aplikację",
+      "body": "Napisz do nas nazwę aplikacji, stronę i dokładne redirect URI (https albo http na localhost do testów). Zarejestrujemy aplikację i wyślemy Ci client_id, a dla aplikacji serwerowych także client_secret. Secret pokazujemy tylko raz; przechowujemy tylko jego hash.",
+      "keys": "Budujesz dla jednej firmy? Klucz API z Ustawienia → Klucze API działa z tymi samymi endpointami i nie wymaga OAuth."
+    },
+    "oauth": {
+      "title": "2. Połącz firmę (OAuth 2.0 + PKCE)",
+      "intro": "To standardowy authorization code flow. PKCE z S256 jest obowiązkowe dla każdej aplikacji.",
+      "step1": "Przekieruj użytkownika na poniższy authorize URL z client_id, redirect_uri, scope, state i code_challenge.",
+      "step2": "Użytkownik loguje się, wybiera firmę i widzi, co będzie mogła Twoja aplikacja. Zezwolić może tylko właściciel lub administrator.",
+      "step3": "Wracamy na Twój redirect_uri z code i state (albo error=access_denied). Kod jest ważny 5 minut i działa raz.",
+      "step4": "Twój serwer wymienia kod na tokeny w token endpoincie.",
+      "token": "Wymiana kodu (uwierzytelnienie klienta przez HTTP Basic albo client_id i client_secret w treści; aplikacje publiczne wysyłają tylko client_id):",
+      "refresh": "Access token jest ważny godzinę. Refresh token jest ważny 90 dni i rotuje: każde odświeżenie zwraca nowy, a stary przestaje działać. Ponowne użycie starego refresh tokena odłącza aplikację, bo oznacza to wyciek tokena.",
+      "revoke": "Aby odłączyć się po swojej stronie, wyślij token metodą POST na /api/v1/oauth/revoke. Firma może też w każdej chwili odłączyć Twoją aplikację w Ustawienia → Połączone aplikacje."
+    },
+    "scopes": {
+      "title": "Uprawnienia (scopes)",
+      "read": "odczyt faktur, kontaktów i ustawień firmy.",
+      "write": "tworzenie i edycja szkiców oraz kontaktów. Zawiera read.",
+      "issueOrders": "wystawianie faktur do zamówień przez from-order. Zawiera write. Działa dopiero, gdy firma włączy wystawianie do zamówień w ustawieniach."
+    },
+    "fromOrder": {
+      "title": "3. Wyślij zamówienie: POST /api/v1/invoices/from-order",
+      "body": "Jedno wywołanie na zamówienie, z access tokenem jako Bearer. Billanta znajduje lub tworzy klienta i tworzy fakturę.",
+      "fieldOrder": "order.id to Twój własny numer zamówienia (do 100 znaków). order.paid (domyślnie true) oznacza fakturę jako opłaconą z terminem płatności tego samego dnia.",
+      "fieldCustomer": "customer to kupujący, tak jak go znasz. Istniejący kontakt szukamy po numerze firmy, potem po numerze VAT, potem po e-mailu. Zamiast tego możesz wysłać contact_id.",
+      "fieldIssue": "issue: true prosi o wystawioną fakturę. Bez tego, albo gdy coś na to nie pozwala, powstaje szkic do sprawdzenia przez firmę.",
+      "fieldRest": "Reszta to zwykła treść faktury: currency, line_items, daty, symbol zmienny, notatki itd. Zobacz dokumentację API.",
+      "response": "Odpowiedź mówi, czy faktura została wystawiona, a jeśli nie, to dlaczego:"
+    },
+    "idempotency": {
+      "title": "Ponawianie jest bezpieczne",
+      "body": "Każda aplikacja (lub klucz API) i numer zamówienia dają dokładnie jedną fakturę. Ponowne wysłanie tego samego zamówienia zwraca pierwszą fakturę z replayed: true, nawet jeśli pierwsze wywołanie wciąż trwa. Jeśli firma w międzyczasie usunęła tę fakturę, dostaniesz 409 order_invoice_deleted i nowa faktura nie powstanie."
+    },
+    "issuing": {
+      "title": "Kiedy faktura zostaje wystawiona",
+      "body": "Obie strony muszą to włączyć: Twój token potrzebuje scope invoices:issue_orders, a firma musi włączyć wystawianie do zamówień w Ustawienia → Połączone aplikacje. Firma ustala też dzienną liczbę i najwyższą kwotę. Zamówienie ponad limit nigdy nie jest odrzucane; staje się szkicem z powodem, a firma wystawia go jednym kliknięciem.",
+      "reasonsIntro": "Wartości draft_reason:"
+    },
+    "reasons": {
+      "issue_not_requested": "wysłano issue: false.",
+      "scope_missing": "token nie ma invoices:issue_orders.",
+      "order_issuing_off": "firma nie włączyła wystawiania do zamówień.",
+      "issuer_missing": "osoba, która je włączyła, nie jest już właścicielem ani administratorem.",
+      "daily_limit_reached": "osiągnięto dzienny limit faktur do zamówień.",
+      "amount_over_limit": "faktura jest wyższa, niż firma pozwala.",
+      "rate_unavailable": "kurs waluty był niedostępny.",
+      "issue_failed": "samo wystawienie się nie udało, na przykład z powodu miesięcznego limitu planu."
+    },
+    "webhooks": {
+      "title": "Webhooki",
+      "body": "Firma może dodać webhooki w Ustawienia → Integracje, na przykład dla invoice_paid, i wybrać format JSON. Każde żądanie to POST z taką treścią. Gdy webhook ma secret, nagłówek X-Billanta-Signature zawiera sha256= i HMAC-SHA256 surowej treści, więc możesz sprawdzić, że pochodzi od nas."
+    },
+    "examples": {
+      "title": "Przykłady",
+      "node": "Node.js (18 lub nowszy) z wbudowanym fetch:",
+      "curl": "To samo przez curl:"
+    }
   }
 }

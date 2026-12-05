@@ -57,6 +57,8 @@ import { BUYER_DETAILS_FIELDS } from "./buyer-details.util";
 import { BuyerDetailsService } from "./buyer-details.service";
 import { customSlugSchema } from "../public-links/public-link";
 import { SetAccessLockDto } from "../tenancy/access-lock.dto";
+import { FromOrderDto } from "../order-invoices/dto/from-order.dto";
+import { OrderInvoicesService } from "../order-invoices/order-invoices.service";
 
 const MAX_IMPORT_CSV_BYTES = 5 * 1024 * 1024;
 
@@ -164,6 +166,7 @@ export class InvoicesController {
     private readonly attachmentsService: InvoiceAttachmentsService,
     private readonly importService: InvoiceImportService,
     private readonly buyerDetails: BuyerDetailsService,
+    private readonly orderInvoices: OrderInvoicesService,
   ) {}
 
   @Get()
@@ -242,6 +245,21 @@ export class InvoicesController {
       req.user!.email ? "manual" : "api",
       parseIdempotencyKey(idempotencyKey),
     );
+  }
+
+  @Post("from-order")
+  @UseGuards(CombinedAuthGuard)
+  @RequireActiveSubscription()
+  @ApiOperation({
+    summary: "Create the invoice for a platform's order (API keys and connected apps only)",
+    description:
+      "One invoice per order id and key or app: a repeated call returns the first invoice (replayed: true). " +
+      "With issue: true the invoice is issued right away when the token has the invoices:issue_orders scope, " +
+      "the company switched order issuing on in Settings and the order fits its daily and amount limits. " +
+      "Otherwise it waits as a draft for review and draft_reason says why; that is a 201, not an error.",
+  })
+  fromOrder(@Req() req: TenantScopedRequest, @Body() dto: FromOrderDto) {
+    return this.orderInvoices.createFromOrder(req.tenantDb!, req.user!, dto);
   }
 
   // Declared before ":id/duplicate" so "latest" never reaches the UUID pipe.

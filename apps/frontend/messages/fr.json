@@ -225,7 +225,8 @@
         "firstInvoice": "Votre première facture",
         "beginners": "Pour les débutants",
         "advanced": "Pour les utilisateurs avancés",
-        "teamRoles": "Rôles d’équipe"
+        "teamRoles": "Rôles d’équipe",
+        "developers": "Pour les développeurs"
       },
       "company": {
         "title": "Entreprise",
@@ -1541,7 +1542,16 @@
         "submit": "Générer la clé",
         "generating": "Génération…",
         "readOnly": "Lecture seule",
-        "readOnlyHint": "La clé peut uniquement lire les données (GET). Toute création, modification ou suppression renvoie 403. Idéal pour les rapports et les intégrations qui ne modifient rien."
+        "readOnlyHint": "La clé peut uniquement lire les données (GET). Toute création, modification ou suppression renvoie 403. Idéal pour les rapports et les intégrations qui ne modifient rien.",
+        "accessLabel": "Accès",
+        "access": {
+          "full": "Lecture et écriture",
+          "fullHint": "La clé peut lire les données et créer ou modifier des brouillons. Elle ne peut rien émettre, envoyer ni supprimer.",
+          "read": "Lecture seule",
+          "readHint": "La clé peut seulement lire (GET). Créer, modifier ou supprimer renvoie 403. Idéal pour les rapports et les intégrations qui ne changent rien.",
+          "orders": "Lecture, écriture et émission de factures de commandes",
+          "ordersHint": "Comme lecture et écriture, et elle peut en plus émettre des factures pour des commandes payées (POST /api/v1/invoices/from-order), mais seulement après que vous avez activé l’émission dans Paramètres → Applications connectées."
+        }
       },
       "reveal": {
         "title": "Votre nouvelle clé API",
@@ -1613,7 +1623,8 @@
           "title": "Protégez la clé comme un mot de passe",
           "body": "Toute personne qui a votre clé voit les données de votre entreprise. Ne la mettez pas dans des fichiers partagés ni dans un dépôt. En cas de fuite, révoquez-la tout de suite dans Clés API et créez-en une nouvelle."
         }
-      }
+      },
+      "ordersBadge": "émet les factures de commandes"
     },
     "backup": {
       "title": "Destinations de sauvegarde",
@@ -1886,6 +1897,10 @@
         "payoutImports": {
           "title": "Versements des plateformes",
           "description": "Tebex, BuiltByBit, Herohero, Forendors…"
+        },
+        "connectedApps": {
+          "title": "Applications connectées",
+          "description": "Boutiques et plateformes connectées à votre entreprise"
         }
       },
       "managedByAdmins": "Les informations de l’entreprise, l’équipe, l’abonnement et les autres paramètres de l’entreprise sont gérés par le propriétaire ou un administrateur."
@@ -3977,6 +3992,50 @@
         "numberLabel": "Numéro de facture de la plateforme",
         "record": "Enregistrer",
         "recorded": "Enregistré."
+      }
+    },
+    "connectedApps": {
+      "title": "Applications connectées",
+      "description": "Boutiques, places de marché et autres plateformes que vous avez connectées à cette entreprise avec « Connecter Billanta ».",
+      "loadError": "Impossible de charger les applications connectées.",
+      "appsTitle": "Applications",
+      "empty": "Aucune application connectée pour l’instant.",
+      "appDisabled": "(désactivée par Billanta)",
+      "scopes": {
+        "read": "Voit les factures, contacts et paramètres d’entreprise",
+        "write": "Crée et modifie des brouillons de factures et des contacts",
+        "issueOrders": "Peut émettre des factures pour ses commandes si l’émission est activée"
+      },
+      "connectedAt": "Connectée le {date}",
+      "lastUsed": "dernière utilisation {date}",
+      "neverUsed": "pas encore utilisée",
+      "confirmDisconnect": "Déconnecter {app} ? Elle cesse de fonctionner tout de suite et devra être reconnectée.",
+      "disconnect": "Déconnecter",
+      "disconnecting": "Déconnexion…",
+      "disconnected": "{app} est déconnectée.",
+      "disconnectFailed": "Impossible de déconnecter l’application.",
+      "developersHint": "Vous créez une intégration ?",
+      "developersLink": "Lire la documentation développeurs",
+      "issuing": {
+        "title": "Émission des factures de commandes",
+        "description": "Par défaut, les applications et clés API ne créent que des brouillons que vous vérifiez et émettez vous-même. Ici, vous pouvez les laisser émettre seules les factures des commandes payées.",
+        "statusOn": "Activée. Les factures sont émises au nom de {name}, qui l’a activée le {date}.",
+        "statusOff": "Désactivée. Chaque commande arrive en brouillon à vérifier.",
+        "today": "Émises aujourd’hui : {used} sur {limit}",
+        "enable": "Laisser les applications et clés connectées émettre les factures des commandes payées",
+        "enableHint": "Seulement les applications et clés qui ont l’autorisation « émettre les factures de commandes ». Les assistants IA n’émettent jamais rien.",
+        "dailyLimit": "Factures par jour au maximum",
+        "maxAmount": "Facture la plus élevée ({currency})",
+        "maxAmountHint": "Laissez vide pour la valeur par défaut de {amount}.",
+        "overLimit": "Une commande au-delà d’une limite n’est pas refusée : elle reste un brouillon avec le motif, et vous l’émettez vous-même.",
+        "save": "Enregistrer",
+        "saved": "Enregistré.",
+        "saveFailed": "Impossible d’enregistrer les paramètres.",
+        "invalid": "Vérifiez les limites : la limite journalière doit être d’au moins 1 et le montant positif.",
+        "errors": {
+          "max_amount_too_high": "Ce montant dépasse le maximum autorisé.",
+          "owner_or_admin_required": "Seul un propriétaire ou un administrateur peut modifier ceci."
+        }
       }
     }
   },
@@ -7771,7 +7830,8 @@
       "member": "Équipe",
       "api_key": "Clés API",
       "import": "Imports",
-      "expense": "Dépenses"
+      "expense": "Dépenses",
+      "oauth_app": "Applications connectées"
     },
     "docTypes": {
       "invoice": "une facture",
@@ -7810,7 +7870,8 @@
         "locked": "a verrouillé",
         "unlocked": "a déverrouillé",
         "made_private": "a restreint l’accès à",
-        "made_shared": "a levé la restriction d’accès à"
+        "made_shared": "a levé la restriction d’accès à",
+        "order_invoice": "créée à partir d’une commande de plateforme :"
       },
       "tenant": {
         "updated": "a modifié les informations de l’entreprise",
@@ -7823,7 +7884,8 @@
         "vault_recovery_replaced": "a remplacé le code de récupération du coffre",
         "vault_enabled": "a activé le mode confidentiel",
         "vault_categories_changed": "a modifié les catégories du mode confidentiel",
-        "vault_passkey_added": "a ajouté une clé d’accès qui confirme les modifications sensibles"
+        "vault_passkey_added": "a ajouté une clé d’accès qui confirme les modifications sensibles",
+        "order_issuing_changed": "a modifié l’émission des factures de commandes"
       },
       "bank_account": {
         "created": "a ajouté le compte bancaire",
@@ -7857,6 +7919,10 @@
       "expense": {
         "made_private": "a restreint l’accès à la dépense",
         "made_shared": "a levé la restriction d’accès à la dépense"
+      },
+      "oauth_app": {
+        "oauth_granted": "a connecté l’application",
+        "oauth_revoked": "a déconnecté l’application"
       }
     },
     "fields": {
@@ -7947,7 +8013,13 @@
       "accessLock": "Restriction d’accès",
       "accessLockUserId": "Verrouillé par",
       "invoiceScope": "Voit les factures",
-      "expenseScope": "Voit les dépenses"
+      "expenseScope": "Voit les dépenses",
+      "orderId": "Commande",
+      "oauthClientId": "Application",
+      "draftReason": "Laissée en brouillon parce que",
+      "orderIssuing": "Émission des factures de commandes",
+      "orderIssuingDailyLimit": "Factures par jour",
+      "orderIssuingMaxAmount": "Facture la plus élevée"
     },
     "values": {
       "invoice": "Facture",
@@ -7971,7 +8043,15 @@
       "private": "Privé",
       "own": "Seulement les siens",
       "edit_own": "Ne modifie que les siens",
-      "all": "Toute l’entreprise"
+      "all": "Toute l’entreprise",
+      "issue_not_requested": "l’émission n’a pas été demandée",
+      "scope_missing": "l’application ou la clé ne peut pas émettre",
+      "order_issuing_off": "l’émission des commandes est désactivée",
+      "issuer_missing": "la personne qui l’a activée n’est plus propriétaire ni administrateur",
+      "daily_limit_reached": "la limite journalière était atteinte",
+      "amount_over_limit": "le montant dépasse la limite",
+      "rate_unavailable": "le taux de change n’était pas disponible",
+      "issue_failed": "l’émission a échoué"
     },
     "cleared": "effacé",
     "filters": {
@@ -15560,5 +15640,97 @@
   "amounts": {
     "hide": "Masquer les montants",
     "show": "Afficher les montants"
+  },
+  "oauthConsent": {
+    "title": "Connecter une application",
+    "heading": "Connecter {app} à Billanta",
+    "company": "Entreprise",
+    "forCompany": "Pour l’entreprise {company}",
+    "willBeAble": "{app} pourra :",
+    "scopes": {
+      "read": "Voir vos factures, contacts et paramètres d’entreprise",
+      "write": "Créer et modifier des brouillons de factures et des contacts",
+      "issueOrders": "Émettre des factures pour ses commandes, mais seulement après que vous l’avez activé dans les Paramètres, et dans vos limites"
+    },
+    "never": "Elle ne peut jamais envoyer, annuler ou supprimer des factures, ni modifier vos coordonnées bancaires.",
+    "revokeHint": "Vous pouvez déconnecter l’application à tout moment dans Paramètres → Applications connectées.",
+    "allow": "Autoriser",
+    "deny": "Refuser",
+    "notManager": "Seul un propriétaire ou un administrateur de l’entreprise peut connecter une application. Demandez à l’un d’eux.",
+    "errors": {
+      "oauth_client_not_found": "Cette application n’est pas enregistrée chez Billanta, ou elle a été désactivée.",
+      "invalid_redirect_uri": "L’application a envoyé une adresse de retour qu’elle n’a pas enregistrée. Rien n’a été partagé.",
+      "invalid_scope": "L’application demande des autorisations qu’elle n’a pas le droit de demander.",
+      "unsupported_response_type": "L’application a envoyé une demande incomplète. Prévenez son développeur.",
+      "invalid_request": "L’application a envoyé une demande incomplète. Prévenez son développeur.",
+      "no_company": "Vous n’avez pas encore d’entreprise dans Billanta. Créez-en une, puis connectez à nouveau l’application.",
+      "unknown": "Une erreur s’est produite. Réessayez dans un instant."
+    }
+  },
+  "developers": {
+    "seoTitle": "Billanta pour les plateformes : connecter les entreprises et facturer les commandes",
+    "title": "Billanta pour les plateformes",
+    "lead": "Les entreprises de votre plateforme connectent leur compte Billanta en quelques clics. Ensuite, vous envoyez chaque commande payée et recevez une facture tchèque ou slovaque. OAuth 2.0 avec PKCE, un seul endpoint pour les commandes, des nouvelles tentatives sans risque.",
+    "cta": "Demander une application",
+    "apiReference": "Référence API complète",
+    "register": {
+      "title": "1. Enregistrer votre application",
+      "body": "Écrivez-nous le nom de l’application, son site et les redirect URI exactes (https, ou http sur localhost pour le développement). Nous enregistrons l’application et vous envoyons un client_id et, pour les applications serveur, un client_secret. Le secret n’est affiché qu’une fois ; nous ne gardons que son hash.",
+      "keys": "Vous développez pour une seule entreprise ? Une clé API de Paramètres → Clés API fonctionne avec les mêmes endpoints, sans OAuth."
+    },
+    "oauth": {
+      "title": "2. Connecter une entreprise (OAuth 2.0 + PKCE)",
+      "intro": "C’est le flux authorization code standard. PKCE avec S256 est obligatoire pour toutes les applications.",
+      "step1": "Envoyez l’utilisateur vers l’URL authorize ci-dessous avec client_id, redirect_uri, scope, state et code_challenge.",
+      "step2": "L’utilisateur se connecte, choisit l’entreprise et voit ce que votre application pourra faire. Seul un propriétaire ou un administrateur peut autoriser.",
+      "step3": "Nous le renvoyons vers votre redirect_uri avec code et state (ou error=access_denied). Le code est valable 5 minutes et ne sert qu’une fois.",
+      "step4": "Votre serveur échange le code contre des jetons sur le token endpoint.",
+      "token": "Échanger le code (authentification du client par HTTP Basic, ou client_id et client_secret dans le corps ; les applications publiques n’envoient que client_id) :",
+      "refresh": "Les access tokens durent une heure. Les refresh tokens durent 90 jours et tournent : chaque rafraîchissement en renvoie un nouveau et l’ancien cesse de fonctionner. Réutiliser un ancien refresh token déconnecte l’application, car cela signifie que le jeton a fuité.",
+      "revoke": "Pour déconnecter de votre côté, envoyez le jeton en POST à /api/v1/oauth/revoke. L’entreprise peut aussi déconnecter votre application à tout moment dans Paramètres → Applications connectées."
+    },
+    "scopes": {
+      "title": "Autorisations (scopes)",
+      "read": "lire les factures, contacts et paramètres d’entreprise.",
+      "write": "créer et modifier des brouillons et des contacts. Inclut read.",
+      "issueOrders": "émettre des factures de commandes via from-order. Inclut write. Ne fonctionne qu’après que l’entreprise a activé l’émission des commandes dans ses paramètres."
+    },
+    "fromOrder": {
+      "title": "3. Envoyer une commande : POST /api/v1/invoices/from-order",
+      "body": "Un appel par commande, avec l’access token en Bearer. Billanta trouve ou crée le client et crée la facture.",
+      "fieldOrder": "order.id est votre propre identifiant de commande (jusqu’à 100 caractères). order.paid (true par défaut) marque la facture comme payée, échue le jour même.",
+      "fieldCustomer": "customer est l’acheteur tel que vous le connaissez. Nous cherchons un contact existant par numéro d’entreprise, puis numéro de TVA, puis e-mail. Vous pouvez envoyer contact_id à la place.",
+      "fieldIssue": "issue: true demande une facture émise. Sans cela, ou si quelque chose ne le permet pas, vous obtenez un brouillon que l’entreprise vérifie.",
+      "fieldRest": "Le reste est le corps de facture habituel : currency, line_items, dates, symbole variable, notes, etc. Voir la référence API.",
+      "response": "La réponse indique si la facture a été émise et, sinon, pourquoi :"
+    },
+    "idempotency": {
+      "title": "Les nouvelles tentatives sont sûres",
+      "body": "Chaque application (ou clé API) et identifiant de commande donne exactement une facture. Renvoyer la même commande renvoie la première facture avec replayed: true, même si le premier appel est encore en cours. Si l’entreprise a supprimé cette facture entre-temps, vous recevez 409 order_invoice_deleted et aucune nouvelle facture n’est créée."
+    },
+    "issuing": {
+      "title": "Quand une facture est émise",
+      "body": "Les deux côtés doivent l’activer : votre jeton a besoin du scope invoices:issue_orders, et l’entreprise doit activer l’émission des commandes dans Paramètres → Applications connectées. L’entreprise fixe aussi un nombre par jour et un montant maximal. Une commande au-delà d’une limite n’est jamais refusée ; elle devient un brouillon avec un motif, et l’entreprise l’émet en un clic.",
+      "reasonsIntro": "Valeurs de draft_reason :"
+    },
+    "reasons": {
+      "issue_not_requested": "vous avez envoyé issue: false.",
+      "scope_missing": "le jeton n’a pas invoices:issue_orders.",
+      "order_issuing_off": "l’entreprise n’a pas activé l’émission des commandes.",
+      "issuer_missing": "la personne qui l’a activée n’est plus propriétaire ni administrateur.",
+      "daily_limit_reached": "la limite journalière de factures de commandes est atteinte.",
+      "amount_over_limit": "la facture dépasse ce que l’entreprise autorise.",
+      "rate_unavailable": "le taux de change de la devise n’était pas disponible.",
+      "issue_failed": "l’émission elle-même a échoué, par exemple à cause de la limite mensuelle de l’offre."
+    },
+    "webhooks": {
+      "title": "Webhooks",
+      "body": "Une entreprise peut ajouter des webhooks dans Paramètres → Intégrations, par exemple pour invoice_paid, et choisir le format JSON. Chaque requête est un POST avec ce corps. Quand le webhook a un secret, l’en-tête X-Billanta-Signature contient sha256= suivi du HMAC-SHA256 du corps brut, pour vérifier qu’il vient de nous."
+    },
+    "examples": {
+      "title": "Exemples",
+      "node": "Node.js (18 ou plus récent), avec le fetch intégré :",
+      "curl": "La même chose avec curl :"
+    }
   }
 }

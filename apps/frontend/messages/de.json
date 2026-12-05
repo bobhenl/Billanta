@@ -225,7 +225,8 @@
         "firstInvoice": "Ihre erste Rechnung",
         "beginners": "Für Einsteiger",
         "advanced": "Für Fortgeschrittene",
-        "teamRoles": "Teamrollen"
+        "teamRoles": "Teamrollen",
+        "developers": "Für Entwickler"
       },
       "company": {
         "title": "Unternehmen",
@@ -1541,7 +1542,16 @@
         "submit": "Schlüssel erstellen",
         "generating": "Wird erstellt…",
         "readOnly": "Nur lesen",
-        "readOnlyHint": "Der Schlüssel kann nur Daten lesen (GET). Erstellen, Ändern oder Löschen liefert 403. Geeignet für Berichte und Integrationen, die nichts verändern."
+        "readOnlyHint": "Der Schlüssel kann nur Daten lesen (GET). Erstellen, Ändern oder Löschen liefert 403. Geeignet für Berichte und Integrationen, die nichts verändern.",
+        "accessLabel": "Zugriff",
+        "access": {
+          "full": "Lesen und schreiben",
+          "fullHint": "Der Schlüssel kann Daten lesen und Entwürfe anlegen oder bearbeiten. Er kann nichts ausstellen, versenden oder löschen.",
+          "read": "Nur lesen",
+          "readHint": "Der Schlüssel kann Daten nur lesen (GET). Anlegen, Ändern oder Löschen gibt 403 zurück. Gut für Berichte und Anbindungen, die nichts ändern.",
+          "orders": "Lesen, schreiben und Bestellrechnungen ausstellen",
+          "ordersHint": "Wie Lesen und schreiben, und er darf zusätzlich Rechnungen zu bezahlten Bestellungen ausstellen (POST /api/v1/invoices/from-order), aber erst wenn Sie das unter Einstellungen → Verbundene Apps einschalten."
+        }
       },
       "reveal": {
         "title": "Ihr neuer API-Schlüssel",
@@ -1613,7 +1623,8 @@
           "title": "Schützen Sie den Schlüssel wie ein Passwort",
           "body": "Wer Ihren Schlüssel hat, sieht die Daten Ihrer Firma. Legen Sie ihn nicht in geteilte Dateien oder Repositorys. Wenn er bekannt wird, widerrufen Sie ihn sofort unter API-Schlüssel und erstellen Sie einen neuen."
         }
-      }
+      },
+      "ordersBadge": "stellt Bestellrechnungen aus"
     },
     "backup": {
       "title": "Sicherungsziele",
@@ -1886,6 +1897,10 @@
         "payoutImports": {
           "title": "Auszahlungen von Plattformen",
           "description": "Tebex, BuiltByBit, Herohero, Forendors…"
+        },
+        "connectedApps": {
+          "title": "Verbundene Apps",
+          "description": "Shops und Plattformen, die mit Ihrer Firma verbunden sind"
         }
       },
       "managedByAdmins": "Unternehmensdaten, Team, Abonnement und weitere Unternehmenseinstellungen verwaltet der Inhaber oder ein Administrator."
@@ -3977,6 +3992,50 @@
         "numberLabel": "Rechnungsnummer der Plattform",
         "record": "Erfassen",
         "recorded": "Erfasst."
+      }
+    },
+    "connectedApps": {
+      "title": "Verbundene Apps",
+      "description": "Shops, Marktplätze und andere Plattformen, die Sie über „Mit Billanta verbinden“ mit dieser Firma verbunden haben.",
+      "loadError": "Die verbundenen Apps konnten nicht geladen werden.",
+      "appsTitle": "Apps",
+      "empty": "Noch keine App verbunden.",
+      "appDisabled": "(von Billanta abgeschaltet)",
+      "scopes": {
+        "read": "Sieht Rechnungen, Kontakte und Firmeneinstellungen",
+        "write": "Legt Rechnungsentwürfe und Kontakte an und bearbeitet sie",
+        "issueOrders": "Darf Rechnungen zu eigenen Bestellungen ausstellen, wenn das eingeschaltet ist"
+      },
+      "connectedAt": "Verbunden am {date}",
+      "lastUsed": "zuletzt genutzt {date}",
+      "neverUsed": "noch nicht genutzt",
+      "confirmDisconnect": "{app} trennen? Sie funktioniert sofort nicht mehr und muss neu verbunden werden.",
+      "disconnect": "Trennen",
+      "disconnecting": "Wird getrennt…",
+      "disconnected": "{app} ist getrennt.",
+      "disconnectFailed": "Die App konnte nicht getrennt werden.",
+      "developersHint": "Sie bauen eine Anbindung?",
+      "developersLink": "Zur Entwicklerdokumentation",
+      "issuing": {
+        "title": "Rechnungen zu Bestellungen ausstellen",
+        "description": "Standardmäßig legen Apps und API-Schlüssel nur Entwürfe an, die Sie selbst prüfen und ausstellen. Hier können Sie ihnen erlauben, Rechnungen zu bezahlten Bestellungen selbst auszustellen.",
+        "statusOn": "Ein. Rechnungen werden im Namen von {name} ausgestellt, der das am {date} eingeschaltet hat.",
+        "statusOff": "Aus. Jede Bestellung kommt als Entwurf zur Prüfung an.",
+        "today": "Heute ausgestellt: {used} von {limit}",
+        "enable": "Verbundenen Apps und Schlüsseln erlauben, Rechnungen zu bezahlten Bestellungen auszustellen",
+        "enableHint": "Nur Apps und Schlüssel mit der Berechtigung „Bestellrechnungen ausstellen“. KI-Assistenten stellen nie etwas aus.",
+        "dailyLimit": "Höchstens Rechnungen pro Tag",
+        "maxAmount": "Größte Rechnung ({currency})",
+        "maxAmountHint": "Leer lassen für den Standardwert von {amount}.",
+        "overLimit": "Eine Bestellung über einem Limit wird nicht abgelehnt: Sie bleibt ein Entwurf mit Grund, und Sie stellen sie selbst aus.",
+        "save": "Speichern",
+        "saved": "Gespeichert.",
+        "saveFailed": "Die Einstellungen konnten nicht gespeichert werden.",
+        "invalid": "Prüfen Sie die Limits: Das Tageslimit muss mindestens 1 und der Betrag positiv sein.",
+        "errors": {
+          "max_amount_too_high": "Dieser Betrag liegt über dem erlaubten Maximum.",
+          "owner_or_admin_required": "Das können nur Inhaber oder Admins ändern."
+        }
       }
     }
   },
@@ -7771,7 +7830,8 @@
       "member": "Team",
       "api_key": "API-Schlüssel",
       "import": "Importe",
-      "expense": "Ausgaben"
+      "expense": "Ausgaben",
+      "oauth_app": "Verbundene Apps"
     },
     "docTypes": {
       "invoice": "eine Rechnung",
@@ -7810,7 +7870,8 @@
         "locked": "hat gesperrt",
         "unlocked": "hat entsperrt",
         "made_private": "hat den Zugriff gesperrt auf",
-        "made_shared": "hat den Zugriff freigegeben auf"
+        "made_shared": "hat den Zugriff freigegeben auf",
+        "order_invoice": "aus einer Plattformbestellung erstellt:"
       },
       "tenant": {
         "updated": "hat die Unternehmensdaten bearbeitet",
@@ -7823,7 +7884,8 @@
         "vault_recovery_replaced": "hat den Wiederherstellungscode des Tresors ersetzt",
         "vault_enabled": "hat den vertraulichen Modus eingeschaltet",
         "vault_categories_changed": "hat die Kategorien des vertraulichen Modus geändert",
-        "vault_passkey_added": "hat einen Passkey hinzugefügt, der sensible Änderungen bestätigt"
+        "vault_passkey_added": "hat einen Passkey hinzugefügt, der sensible Änderungen bestätigt",
+        "order_issuing_changed": "hat das Ausstellen von Bestellrechnungen geändert"
       },
       "bank_account": {
         "created": "hat das Bankkonto hinzugefügt",
@@ -7857,6 +7919,10 @@
       "expense": {
         "made_private": "hat den Zugriff gesperrt auf die Ausgabe",
         "made_shared": "hat den Zugriff freigegeben auf die Ausgabe"
+      },
+      "oauth_app": {
+        "oauth_granted": "hat die App verbunden",
+        "oauth_revoked": "hat die App getrennt"
       }
     },
     "fields": {
@@ -7947,7 +8013,13 @@
       "accessLock": "Zugriffssperre",
       "accessLockUserId": "Gesperrt von",
       "invoiceScope": "Sieht Rechnungen",
-      "expenseScope": "Sieht Ausgaben"
+      "expenseScope": "Sieht Ausgaben",
+      "orderId": "Bestellung",
+      "oauthClientId": "App",
+      "draftReason": "Als Entwurf belassen, weil",
+      "orderIssuing": "Bestellrechnungen ausstellen",
+      "orderIssuingDailyLimit": "Rechnungen pro Tag",
+      "orderIssuingMaxAmount": "Größte Rechnung"
     },
     "values": {
       "invoice": "Rechnung",
@@ -7971,7 +8043,15 @@
       "private": "Privat",
       "own": "Nur eigene",
       "edit_own": "Bearbeitet nur eigene",
-      "all": "Ganze Firma"
+      "all": "Ganze Firma",
+      "issue_not_requested": "kein Ausstellen angefordert wurde",
+      "scope_missing": "die App oder der Schlüssel nicht ausstellen darf",
+      "order_issuing_off": "das Ausstellen zu Bestellungen aus ist",
+      "issuer_missing": "wer es eingeschaltet hat, nicht mehr Inhaber oder Admin ist",
+      "daily_limit_reached": "das Tageslimit erreicht war",
+      "amount_over_limit": "der Betrag über dem Limit liegt",
+      "rate_unavailable": "der Wechselkurs nicht verfügbar war",
+      "issue_failed": "das Ausstellen fehlgeschlagen ist"
     },
     "cleared": "geleert",
     "filters": {
@@ -15560,5 +15640,97 @@
       "record_read_only": "Diesen Eintrag können Sie nur ansehen: bearbeiten dürfen Sie nur Ihre eigenen."
     },
     "filingNeedsFullView": "Eine Meldung wird aus den Belegen der ganzen Firma berechnet, und einige davon sehen Sie nicht (Sie sehen nur Ihre eigenen, oder sie sind gesperrt). Der Firmeninhaber oder ein Mitglied mit vollem Zugriff kann sie erstellen."
+  },
+  "oauthConsent": {
+    "title": "App verbinden",
+    "heading": "{app} mit Billanta verbinden",
+    "company": "Firma",
+    "forCompany": "Für die Firma {company}",
+    "willBeAble": "{app} darf dann:",
+    "scopes": {
+      "read": "Ihre Rechnungen, Kontakte und Firmeneinstellungen sehen",
+      "write": "Rechnungsentwürfe und Kontakte anlegen und bearbeiten",
+      "issueOrders": "Rechnungen zu eigenen Bestellungen ausstellen, aber erst wenn Sie das in den Einstellungen einschalten, und nur innerhalb Ihrer Limits"
+    },
+    "never": "Sie kann niemals Rechnungen versenden, stornieren oder löschen und keine Bankdaten ändern.",
+    "revokeHint": "Sie können die App jederzeit unter Einstellungen → Verbundene Apps trennen.",
+    "allow": "Erlauben",
+    "deny": "Ablehnen",
+    "notManager": "Nur Inhaber oder Admins einer Firma können eine App verbinden. Bitten Sie eine dieser Personen darum.",
+    "errors": {
+      "oauth_client_not_found": "Diese App ist bei Billanta nicht registriert oder wurde abgeschaltet.",
+      "invalid_redirect_uri": "Die App hat eine Rücksprungadresse geschickt, die sie nicht registriert hat. Es wurde nichts geteilt.",
+      "invalid_scope": "Die App fragt nach Berechtigungen, die sie nicht anfordern darf.",
+      "unsupported_response_type": "Die App hat eine unvollständige Anfrage geschickt. Geben Sie dem Entwickler Bescheid.",
+      "invalid_request": "Die App hat eine unvollständige Anfrage geschickt. Geben Sie dem Entwickler Bescheid.",
+      "no_company": "Sie haben in Billanta noch keine Firma. Legen Sie zuerst eine an und verbinden Sie die App dann erneut.",
+      "unknown": "Etwas ist schiefgelaufen. Versuchen Sie es gleich noch einmal."
+    }
+  },
+  "developers": {
+    "seoTitle": "Billanta für Plattformen: Firmen verbinden und Bestellungen abrechnen",
+    "title": "Billanta für Plattformen",
+    "lead": "Firmen auf Ihrer Plattform verbinden ihr Billanta-Konto mit wenigen Klicks. Danach schicken Sie jede bezahlte Bestellung und bekommen eine tschechische oder slowakische Rechnung zurück. OAuth 2.0 mit PKCE, ein Endpoint für Bestellungen, sicher wiederholbar.",
+    "cta": "App anfragen",
+    "apiReference": "Vollständige API-Referenz",
+    "register": {
+      "title": "1. App registrieren",
+      "body": "Schreiben Sie uns den Namen Ihrer App, die Website und die genauen Redirect-URIs (https, oder http auf localhost zum Entwickeln). Wir registrieren die App und schicken Ihnen eine client_id und, bei Server-Apps, ein client_secret. Das Secret wird nur einmal angezeigt; wir speichern nur seinen Hash.",
+      "keys": "Sie bauen nur für eine Firma? Ein API-Schlüssel aus Einstellungen → API-Schlüssel funktioniert mit denselben Endpoints und braucht kein OAuth."
+    },
+    "oauth": {
+      "title": "2. Eine Firma verbinden (OAuth 2.0 + PKCE)",
+      "intro": "Es ist der übliche Authorization-Code-Flow. PKCE mit S256 ist für jede App Pflicht.",
+      "step1": "Leiten Sie den Nutzer zur Authorize-URL unten, mit client_id, redirect_uri, scope, state und code_challenge.",
+      "step2": "Der Nutzer meldet sich an, wählt die Firma und sieht, was Ihre App tun darf. Nur Inhaber oder Admins können zustimmen.",
+      "step3": "Wir leiten zurück auf Ihre redirect_uri mit code und state (oder error=access_denied). Der Code gilt 5 Minuten und nur einmal.",
+      "step4": "Ihr Server tauscht den Code am Token-Endpoint gegen Tokens.",
+      "token": "Code eintauschen (Client-Authentifizierung per HTTP Basic oder client_id und client_secret im Body; öffentliche Apps schicken nur client_id):",
+      "refresh": "Access-Tokens gelten eine Stunde. Refresh-Tokens gelten 90 Tage und rotieren: Jedes Erneuern liefert ein neues, das alte funktioniert dann nicht mehr. Wird ein altes Refresh-Token erneut benutzt, trennen wir die App, weil das Token offenbar abgeflossen ist.",
+      "revoke": "Um von Ihrer Seite zu trennen, schicken Sie das Token per POST an /api/v1/oauth/revoke. Die Firma kann Ihre App auch jederzeit unter Einstellungen → Verbundene Apps trennen."
+    },
+    "scopes": {
+      "title": "Berechtigungen (Scopes)",
+      "read": "Rechnungen, Kontakte und Firmeneinstellungen lesen.",
+      "write": "Entwürfe und Kontakte anlegen und bearbeiten. Enthält read.",
+      "issueOrders": "Rechnungen zu Bestellungen über from-order ausstellen. Enthält write. Funktioniert erst, wenn die Firma das Ausstellen zu Bestellungen in ihren Einstellungen einschaltet."
+    },
+    "fromOrder": {
+      "title": "3. Eine Bestellung senden: POST /api/v1/invoices/from-order",
+      "body": "Ein Aufruf pro Bestellung, mit dem Access-Token als Bearer-Token. Billanta findet oder legt den Kunden an und erstellt die Rechnung.",
+      "fieldOrder": "order.id ist Ihre eigene Bestellnummer (bis 100 Zeichen). order.paid (Standard true) markiert die Rechnung als bezahlt und am selben Tag fällig.",
+      "fieldCustomer": "customer ist der Käufer, wie Sie ihn kennen. Einen bestehenden Kontakt suchen wir über die Firmennummer, dann die USt-IdNr., dann die E-Mail. Sie können stattdessen contact_id senden.",
+      "fieldIssue": "issue: true fordert eine ausgestellte Rechnung an. Ohne das, oder wenn etwas es nicht erlaubt, entsteht ein Entwurf, den die Firma prüft.",
+      "fieldRest": "Der Rest ist der übliche Rechnungs-Body: currency, line_items, Daten, Verwendungszweck, Notizen usw. Siehe API-Referenz.",
+      "response": "Die Antwort sagt, ob die Rechnung ausgestellt wurde, und wenn nicht, warum:"
+    },
+    "idempotency": {
+      "title": "Wiederholen ist sicher",
+      "body": "Jede App (oder jeder API-Schlüssel) und Bestellnummer ergibt genau eine Rechnung. Senden Sie dieselbe Bestellung noch einmal, bekommen Sie die erste Rechnung mit replayed: true zurück, auch wenn der erste Aufruf noch läuft. Hat die Firma diese Rechnung inzwischen gelöscht, bekommen Sie 409 order_invoice_deleted und es entsteht keine neue Rechnung."
+    },
+    "issuing": {
+      "title": "Wann eine Rechnung ausgestellt wird",
+      "body": "Beide Seiten müssen zustimmen: Ihr Token braucht den Scope invoices:issue_orders, und die Firma muss das Ausstellen zu Bestellungen unter Einstellungen → Verbundene Apps einschalten. Die Firma legt auch eine Tagesanzahl und einen Höchstbetrag fest. Eine Bestellung über einem Limit wird nie abgelehnt; sie wird ein Entwurf mit Grund, und die Firma stellt ihn mit einem Klick aus.",
+      "reasonsIntro": "Werte von draft_reason:"
+    },
+    "reasons": {
+      "issue_not_requested": "Sie haben issue: false gesendet.",
+      "scope_missing": "das Token hat kein invoices:issue_orders.",
+      "order_issuing_off": "die Firma hat das Ausstellen zu Bestellungen nicht eingeschaltet.",
+      "issuer_missing": "wer es eingeschaltet hat, ist nicht mehr Inhaber oder Admin.",
+      "daily_limit_reached": "das Tageslimit für Bestellrechnungen ist erreicht.",
+      "amount_over_limit": "die Rechnung ist höher, als die Firma erlaubt.",
+      "rate_unavailable": "der Wechselkurs für die Währung war nicht verfügbar.",
+      "issue_failed": "das Ausstellen selbst ist fehlgeschlagen, zum Beispiel wegen des Monatslimits des Tarifs."
+    },
+    "webhooks": {
+      "title": "Webhooks",
+      "body": "Eine Firma kann unter Einstellungen → Integrationen Webhooks anlegen, etwa für invoice_paid, und JSON als Format wählen. Jede Anfrage ist ein POST mit diesem Body. Hat der Webhook ein Secret, trägt der Header X-Billanta-Signature sha256= plus den HMAC-SHA256 des rohen Bodys, so können Sie prüfen, dass er von uns kommt."
+    },
+    "examples": {
+      "title": "Beispiele",
+      "node": "Node.js (18 oder neuer) mit dem eingebauten fetch:",
+      "curl": "Dasselbe mit curl:"
+    }
   }
 }

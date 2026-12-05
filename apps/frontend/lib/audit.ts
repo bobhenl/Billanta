@@ -2,7 +2,7 @@
 
 import { apiFetch } from '@/lib/api-client';
 
-export type AuditEntityType = 'invoice' | 'tenant' | 'bank_account' | 'contact' | 'expense' | 'member' | 'api_key' | 'import';
+export type AuditEntityType = 'invoice' | 'tenant' | 'bank_account' | 'contact' | 'expense' | 'member' | 'api_key' | 'oauth_app' | 'import';
 
 export interface AuditChange {
   field: string;

@@ -66,8 +66,8 @@ describe("ApiKeyAuthGuard", () => {
     const result = await guard.canActivate(makeContext(req));
 
     expect(result).toBe(true);
-    expect(req.user).toEqual({ id: "key-1", email: "", tenantId: "tenant-1", role: "service", apiKey: true });
-    expect(apiKeysService.touchLastUsed).toHaveBeenCalledWith("tenant-1", "key-1");
+    expect(req.user).toEqual({ id: "key-1", email: "", tenantId: "tenant-1", role: "service", apiKey: true, apiKeyScopes: [] });
+    expect(apiKeysService.touchLastUsed).toHaveBeenCalledWith("tenant-1", "key-1", false);
     expect(apiKeysService.countRequest).toHaveBeenCalledWith("tenant-1");
   });
 
@@ -126,7 +126,7 @@ describe("ApiKeyAuthGuard", () => {
 
     expect(result).toBe(true);
     expect(apiKeysService.validateKey).not.toHaveBeenCalled();
-    expect(apiKeysService.touchLastUsed).toHaveBeenCalledWith("tenant-1", "key-1");
+    expect(apiKeysService.touchLastUsed).toHaveBeenCalledWith("tenant-1", "key-1", false);
     expect(apiKeysService.countRequest).not.toHaveBeenCalled(); // the middleware counted it
   });
 });
