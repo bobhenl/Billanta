@@ -5658,7 +5658,8 @@
       "currency_mismatch": "Platba je v jiné měně než doklad.",
       "invoice_number_exhausted": "Číselná řada je vyčerpaná. Upravte její formát v nastavení.",
       "rate_limited": "Příliš mnoho pokusů za krátkou dobu. Zkuste to za chvíli."
-    }
+    },
+    "searchLabel": "Hledat doklady"
   },
   "invite": {
     "title": "Pozvánka do týmu",

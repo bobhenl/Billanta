@@ -5658,7 +5658,8 @@
       "currency_mismatch": "Die Zahlung ist in einer anderen Währung als der Beleg.",
       "invoice_number_exhausted": "Der Nummernkreis ist ausgeschöpft. Ändern Sie sein Format in den Einstellungen.",
       "rate_limited": "Zu viele Versuche in kurzer Zeit. Versuchen Sie es gleich noch einmal."
-    }
+    },
+    "searchLabel": "Belege durchsuchen"
   },
   "invite": {
     "title": "Einladung ins Team",

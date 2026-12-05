@@ -5658,7 +5658,8 @@
       "currency_mismatch": "De betaling is in een andere valuta dan het document.",
       "invoice_number_exhausted": "De nummerreeks is op. Pas het formaat aan in de instellingen.",
       "rate_limited": "Te veel pogingen in korte tijd. Probeer het zo opnieuw."
-    }
+    },
+    "searchLabel": "Documenten zoeken"
   },
   "invite": {
     "title": "Uitnodiging voor het team",

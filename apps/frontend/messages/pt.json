@@ -5658,7 +5658,8 @@
       "currency_mismatch": "O pagamento está numa moeda diferente da do documento.",
       "invoice_number_exhausted": "A série de numeração esgotou-se. Altere o formato nas definições.",
       "rate_limited": "Demasiadas tentativas em pouco tempo. Tente novamente daqui a pouco."
-    }
+    },
+    "searchLabel": "Pesquisar documentos"
   },
   "invite": {
     "title": "Convite para a equipa",

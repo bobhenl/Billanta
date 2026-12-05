@@ -5658,7 +5658,8 @@
       "currency_mismatch": "Platba je v inej mene než doklad.",
       "invoice_number_exhausted": "Číselný rad je vyčerpaný. Upravte jeho formát v nastaveniach.",
       "rate_limited": "Príliš veľa pokusov za krátky čas. Skúste to o chvíľu."
-    }
+    },
+    "searchLabel": "Hľadať doklady"
   },
   "invite": {
     "title": "Pozvánka do tímu",

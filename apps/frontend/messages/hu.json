@@ -5658,7 +5658,8 @@
       "currency_mismatch": "A fizetés más pénznemben van, mint a bizonylat.",
       "invoice_number_exhausted": "A sorszámtartomány elfogyott. Módosítsa a formátumát a beállításokban.",
       "rate_limited": "Túl sok próbálkozás rövid idő alatt. Próbálja újra egy kicsit később."
-    }
+    },
+    "searchLabel": "Bizonylatok keresése"
   },
   "invite": {
     "title": "Meghívás a csapatba",

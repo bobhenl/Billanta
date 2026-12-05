@@ -5658,7 +5658,8 @@
       "currency_mismatch": "Plata este într-o altă monedă decât documentul.",
       "invoice_number_exhausted": "Seria de numerotare s-a epuizat. Modificați-i formatul în setări.",
       "rate_limited": "Prea multe încercări într-un timp scurt. Încercați din nou peste puțin timp."
-    }
+    },
+    "searchLabel": "Căutați documente"
   },
   "invite": {
     "title": "Invitație în echipă",

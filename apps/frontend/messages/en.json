@@ -5658,7 +5658,8 @@
       "currency_mismatch": "The payment is in a different currency than the document.",
       "invoice_number_exhausted": "The number series has run out. Change its format in settings.",
       "rate_limited": "Too many attempts in a short time. Try again in a moment."
-    }
+    },
+    "searchLabel": "Search documents"
   },
   "invite": {
     "title": "Team invitation",
