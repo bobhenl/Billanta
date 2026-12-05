@@ -869,7 +869,14 @@
       "receiptKeptLocal": "Bloček zostal v prehliadači. Po uložení sa k nákladu priloží zašifrovaný.",
       "receiptWillEncrypt": "Po uložení sa priloží zašifrovaný: {name}",
       "receiptNotStored": "Náklad je uložený, ale bloček sa nepodarilo priložiť. Pridajte ho v detaile nákladu.",
-      "reverseChargeHintForeign": "Zadajte sumu bez DPH. Daň priznáte aj odpočítate vy a doklad pôjde do kontrolného výkazu."
+      "reverseChargeHintForeign": "Zadajte sumu bez DPH. Daň priznáte aj odpočítate vy a doklad pôjde do kontrolného výkazu.",
+      "errors": {
+        "forbidden": "Na túto akciu nemáte oprávnenie.",
+        "visibility_owner_only": "Toto môže zmeniť iba vlastník firmy.",
+        "plan_required": "Táto akcia je dostupná od vyššieho tarifu."
+      },
+      "icoLabel": "IČO",
+      "dicLabel": "IČ DPH"
     },
     "noTenant": "Najprv je potrebné založiť firmu.",
     "loadError": "Výdavky sa nepodarilo načítať",
@@ -5639,7 +5646,19 @@
       },
       "privacyLink": "Zamknúť prístup"
     },
-    "partnerDefaultShares": "predvolené podiely"
+    "partnerDefaultShares": "predvolené podiely",
+    "errors": {
+      "forbidden": "Na túto akciu nemáte oprávnenie.",
+      "visibility_owner_only": "Toto môže zmeniť iba vlastník firmy.",
+      "plan_required": "Táto akcia je dostupná od vyššieho tarifu.",
+      "draft_missing_customer": "Doklad zatiaľ nemá odberateľa. Doplňte ho a skúste to znova.",
+      "invoice_not_issued": "Najprv doklad vystavte.",
+      "not_remindable": "K tomuto typu dokladu sa upomienka neposiela.",
+      "amounts_sealed": "Sumy dokladu sú zašifrované a server s nimi túto akciu neurobí.",
+      "currency_mismatch": "Platba je v inej mene než doklad.",
+      "invoice_number_exhausted": "Číselný rad je vyčerpaný. Upravte jeho formát v nastaveniach.",
+      "rate_limited": "Príliš veľa pokusov za krátky čas. Skúste to o chvíľu."
+    }
   },
   "invite": {
     "title": "Pozvánka do tímu",

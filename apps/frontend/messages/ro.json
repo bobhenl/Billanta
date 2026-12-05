@@ -869,7 +869,14 @@
       "receiptKeptLocal": "Bonul a rămas în browser. La salvare va fi atașat criptat.",
       "receiptWillEncrypt": "Va fi atașat criptat la salvare: {name}",
       "receiptNotStored": "Cheltuiala este salvată, dar bonul nu a putut fi atașat. Adăugați-l pe pagina cheltuielii.",
-      "reverseChargeHintForeign": "Introduceți suma fără TVA. Declarați și deduceți taxa dvs., iar documentul intră în secțiunea A.2 a declarației de control."
+      "reverseChargeHintForeign": "Introduceți suma fără TVA. Declarați și deduceți taxa dvs., iar documentul intră în secțiunea A.2 a declarației de control.",
+      "errors": {
+        "forbidden": "Nu aveți permisiunea pentru această acțiune.",
+        "visibility_owner_only": "Doar proprietarul firmei poate modifica acest lucru.",
+        "plan_required": "Această acțiune necesită un plan superior."
+      },
+      "icoLabel": "Cod de identificare (IČO)",
+      "dicLabel": "Cod de TVA"
     },
     "noTenant": "Configurați mai întâi firma.",
     "loadError": "Cheltuielile nu au putut fi încărcate",
@@ -5639,7 +5646,19 @@
       },
       "privacyLink": "Restricționează accesul"
     },
-    "partnerDefaultShares": "cote implicite"
+    "partnerDefaultShares": "cote implicite",
+    "errors": {
+      "forbidden": "Nu aveți permisiunea pentru această acțiune.",
+      "visibility_owner_only": "Doar proprietarul firmei poate modifica acest lucru.",
+      "plan_required": "Această acțiune necesită un plan superior.",
+      "draft_missing_customer": "Documentul nu are încă un client. Adăugați-l și încercați din nou.",
+      "invoice_not_issued": "Emiteți mai întâi documentul.",
+      "not_remindable": "Pentru acest tip de document nu se trimit mementouri de plată.",
+      "amounts_sealed": "Sumele documentului sunt criptate, așa că serverul nu poate face această acțiune.",
+      "currency_mismatch": "Plata este într-o altă monedă decât documentul.",
+      "invoice_number_exhausted": "Seria de numerotare s-a epuizat. Modificați-i formatul în setări.",
+      "rate_limited": "Prea multe încercări într-un timp scurt. Încercați din nou peste puțin timp."
+    }
   },
   "invite": {
     "title": "Invitație în echipă",

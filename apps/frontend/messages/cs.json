@@ -869,7 +869,14 @@
       "receiptKeptLocal": "Účtenka zůstala v prohlížeči. Po uložení se k nákladu přiloží zašifrovaná.",
       "receiptWillEncrypt": "Po uložení se přiloží zašifrovaná: {name}",
       "receiptNotStored": "Náklad je uložený, ale účtenku se nepodařilo přiložit. Přidejte ji v detailu nákladu.",
-      "reverseChargeHintForeign": "Zadejte částku bez DPH. Daň přiznáte i odečtete vy a doklad půjde do oddílu A.2 kontrolního hlášení."
+      "reverseChargeHintForeign": "Zadejte částku bez DPH. Daň přiznáte i odečtete vy a doklad půjde do oddílu A.2 kontrolního hlášení.",
+      "errors": {
+        "forbidden": "Na tuto akci nemáte oprávnění.",
+        "visibility_owner_only": "Tohle může změnit jen vlastník firmy.",
+        "plan_required": "Tahle akce je dostupná od vyššího tarifu."
+      },
+      "icoLabel": "IČO",
+      "dicLabel": "DIČ"
     },
     "noTenant": "Nejdřív je potřeba založit firmu.",
     "loadError": "Výdaje se nepodařilo načíst",
@@ -5639,7 +5646,19 @@
       },
       "privacyLink": "Zamknout přístup"
     },
-    "partnerDefaultShares": "výchozí podíly"
+    "partnerDefaultShares": "výchozí podíly",
+    "errors": {
+      "forbidden": "Na tuto akci nemáte oprávnění.",
+      "visibility_owner_only": "Tohle může změnit jen vlastník firmy.",
+      "plan_required": "Tahle akce je dostupná od vyššího tarifu.",
+      "draft_missing_customer": "Doklad zatím nemá odběratele. Doplňte ho a zkuste to znovu.",
+      "invoice_not_issued": "Nejdřív doklad vystavte.",
+      "not_remindable": "K tomuto typu dokladu se upomínka neposílá.",
+      "amounts_sealed": "Částky dokladu jsou zašifrované a server s nimi tuto akci neudělá.",
+      "currency_mismatch": "Platba je v jiné měně než doklad.",
+      "invoice_number_exhausted": "Číselná řada je vyčerpaná. Upravte její formát v nastavení.",
+      "rate_limited": "Příliš mnoho pokusů za krátkou dobu. Zkuste to za chvíli."
+    }
   },
   "invite": {
     "title": "Pozvánka do týmu",

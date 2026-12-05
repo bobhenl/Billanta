@@ -869,7 +869,14 @@
       "receiptKeptLocal": "Paragon został w przeglądarce. Po zapisaniu zostanie dołączony w postaci zaszyfrowanej.",
       "receiptWillEncrypt": "Po zapisaniu zostanie dołączony zaszyfrowany: {name}",
       "receiptNotStored": "Koszt jest zapisany, ale nie udało się dołączyć paragonu. Dodaj go w szczegółach kosztu.",
-      "reverseChargeHintForeign": "Wpisz kwotę bez VAT. Podatek deklarujesz i odliczasz sam, a dokument trafi do sekcji A.2 raportu kontrolnego."
+      "reverseChargeHintForeign": "Wpisz kwotę bez VAT. Podatek deklarujesz i odliczasz sam, a dokument trafi do sekcji A.2 raportu kontrolnego.",
+      "errors": {
+        "forbidden": "Nie masz uprawnień do tej czynności.",
+        "visibility_owner_only": "Może to zmienić tylko właściciel firmy.",
+        "plan_required": "Ta czynność wymaga wyższego planu."
+      },
+      "icoLabel": "Numer firmy (IČO)",
+      "dicLabel": "NIP"
     },
     "noTenant": "Najpierw skonfiguruj swoją firmę.",
     "loadError": "Nie udało się wczytać wydatków",
@@ -5639,6 +5646,18 @@
         "generic": "Nie udało się. Spróbuj ponownie."
       },
       "privacyLink": "Zablokuj dostęp"
+    },
+    "errors": {
+      "forbidden": "Nie masz uprawnień do tej czynności.",
+      "visibility_owner_only": "Może to zmienić tylko właściciel firmy.",
+      "plan_required": "Ta czynność wymaga wyższego planu.",
+      "draft_missing_customer": "Dokument nie ma jeszcze nabywcy. Uzupełnij go i spróbuj ponownie.",
+      "invoice_not_issued": "Najpierw wystaw dokument.",
+      "not_remindable": "Do tego typu dokumentu nie wysyła się przypomnień o płatności.",
+      "amounts_sealed": "Kwoty dokumentu są zaszyfrowane, więc serwer nie wykona tej czynności.",
+      "currency_mismatch": "Płatność jest w innej walucie niż dokument.",
+      "invoice_number_exhausted": "Seria numeracji się wyczerpała. Zmień jej format w ustawieniach.",
+      "rate_limited": "Zbyt wiele prób w krótkim czasie. Spróbuj za chwilę."
     }
   },
   "invite": {

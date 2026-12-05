@@ -869,7 +869,14 @@
       "receiptKeptLocal": "A blokk a böngészőben maradt. Mentéskor titkosítva csatoljuk a költséghez.",
       "receiptWillEncrypt": "Mentéskor titkosítva csatoljuk: {name}",
       "receiptNotStored": "A költség mentve, de a blokkot nem sikerült csatolni. Adja hozzá a költség részleteinél.",
-      "reverseChargeHintForeign": "Adja meg az összeget áfa nélkül. Az adót Ön vallja be és vonja le, a bizonylat az ellenőrző jelentés A.2 szakaszába kerül."
+      "reverseChargeHintForeign": "Adja meg az összeget áfa nélkül. Az adót Ön vallja be és vonja le, a bizonylat az ellenőrző jelentés A.2 szakaszába kerül.",
+      "errors": {
+        "forbidden": "Ehhez a művelethez nincs jogosultsága.",
+        "visibility_owner_only": "Ezt csak a cég tulajdonosa módosíthatja.",
+        "plan_required": "Ehhez a művelethez magasabb csomag kell."
+      },
+      "icoLabel": "Cégazonosító (IČO)",
+      "dicLabel": "Közösségi adószám"
     },
     "noTenant": "Először állítsa be a cégét.",
     "loadError": "A költségeket nem sikerült betölteni",
@@ -5639,7 +5646,19 @@
       },
       "privacyLink": "Hozzáférés zárolása"
     },
-    "partnerDefaultShares": "alapértelmezett arányok"
+    "partnerDefaultShares": "alapértelmezett arányok",
+    "errors": {
+      "forbidden": "Ehhez a művelethez nincs jogosultsága.",
+      "visibility_owner_only": "Ezt csak a cég tulajdonosa módosíthatja.",
+      "plan_required": "Ehhez a művelethez magasabb csomag kell.",
+      "draft_missing_customer": "A bizonylatnak még nincs vevője. Adja meg, és próbálja újra.",
+      "invoice_not_issued": "Először állítsa ki a bizonylatot.",
+      "not_remindable": "Ehhez a bizonylattípushoz nem küldünk fizetési emlékeztetőt.",
+      "amounts_sealed": "A bizonylat összegei titkosítottak, ezért a szerver ezt nem tudja elvégezni.",
+      "currency_mismatch": "A fizetés más pénznemben van, mint a bizonylat.",
+      "invoice_number_exhausted": "A sorszámtartomány elfogyott. Módosítsa a formátumát a beállításokban.",
+      "rate_limited": "Túl sok próbálkozás rövid idő alatt. Próbálja újra egy kicsit később."
+    }
   },
   "invite": {
     "title": "Meghívás a csapatba",

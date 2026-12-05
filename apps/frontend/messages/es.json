@@ -869,7 +869,14 @@
       "receiptKeptLocal": "El tique se quedó en tu navegador. Se adjuntará cifrado al guardar.",
       "receiptWillEncrypt": "Se adjuntará cifrado al guardar: {name}",
       "receiptNotStored": "El gasto está guardado, pero no se pudo adjuntar el tique. Añádelo en la página del gasto.",
-      "reverseChargeHintForeign": "Introduzca el importe sin IVA. Usted declara y deduce el impuesto, y el documento va a la sección A.2 del informe de control."
+      "reverseChargeHintForeign": "Introduzca el importe sin IVA. Usted declara y deduce el impuesto, y el documento va a la sección A.2 del informe de control.",
+      "errors": {
+        "forbidden": "No tiene permiso para esta acción.",
+        "visibility_owner_only": "Solo el propietario de la empresa puede cambiar esto.",
+        "plan_required": "Esta acción requiere un plan superior."
+      },
+      "icoLabel": "Número de identificación (IČO)",
+      "dicLabel": "NIF-IVA"
     },
     "noTenant": "Primero configure su empresa.",
     "loadError": "No se han podido cargar los gastos",
@@ -5639,6 +5646,18 @@
         "generic": "No ha funcionado. Inténtalo de nuevo."
       },
       "privacyLink": "Restringir acceso"
+    },
+    "errors": {
+      "forbidden": "No tiene permiso para esta acción.",
+      "visibility_owner_only": "Solo el propietario de la empresa puede cambiar esto.",
+      "plan_required": "Esta acción requiere un plan superior.",
+      "draft_missing_customer": "El documento aún no tiene cliente. Añádalo e inténtelo de nuevo.",
+      "invoice_not_issued": "Emita primero el documento.",
+      "not_remindable": "Este tipo de documento no admite recordatorios de pago.",
+      "amounts_sealed": "Los importes del documento están cifrados, así que el servidor no puede hacer esta acción.",
+      "currency_mismatch": "El pago está en una moneda distinta a la del documento.",
+      "invoice_number_exhausted": "La serie de numeración se ha agotado. Cambie su formato en la configuración.",
+      "rate_limited": "Demasiados intentos en poco tiempo. Inténtelo de nuevo en un momento."
     }
   },
   "invite": {

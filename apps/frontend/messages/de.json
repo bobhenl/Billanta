@@ -869,7 +869,14 @@
       "receiptKeptLocal": "Der Beleg ist in Ihrem Browser geblieben. Beim Speichern wird er verschlüsselt angehängt.",
       "receiptWillEncrypt": "Wird beim Speichern verschlüsselt angehängt: {name}",
       "receiptNotStored": "Die Ausgabe ist gespeichert, der Beleg konnte aber nicht angehängt werden. Fügen Sie ihn in der Detailansicht hinzu.",
-      "reverseChargeHintForeign": "Geben Sie den Betrag ohne USt. ein. Sie melden und ziehen die Steuer selbst ab, der Beleg kommt in Abschnitt A.2 der Kontrollmeldung."
+      "reverseChargeHintForeign": "Geben Sie den Betrag ohne USt. ein. Sie melden und ziehen die Steuer selbst ab, der Beleg kommt in Abschnitt A.2 der Kontrollmeldung.",
+      "errors": {
+        "forbidden": "Sie haben für diese Aktion keine Berechtigung.",
+        "visibility_owner_only": "Das kann nur der Inhaber des Unternehmens ändern.",
+        "plan_required": "Diese Aktion erfordert einen höheren Tarif."
+      },
+      "icoLabel": "IČO (Firmennummer)",
+      "dicLabel": "USt-IdNr."
     },
     "noTenant": "Richten Sie zuerst Ihr Unternehmen ein.",
     "loadError": "Die Ausgaben konnten nicht geladen werden",
@@ -5639,6 +5646,18 @@
         "generic": "Das hat nicht geklappt. Bitte versuchen Sie es erneut."
       },
       "privacyLink": "Zugriff sperren"
+    },
+    "errors": {
+      "forbidden": "Sie haben für diese Aktion keine Berechtigung.",
+      "visibility_owner_only": "Das kann nur der Inhaber des Unternehmens ändern.",
+      "plan_required": "Diese Aktion erfordert einen höheren Tarif.",
+      "draft_missing_customer": "Der Beleg hat noch keinen Kunden. Ergänzen Sie ihn und versuchen Sie es erneut.",
+      "invoice_not_issued": "Stellen Sie den Beleg zuerst aus.",
+      "not_remindable": "Für diese Belegart gibt es keine Zahlungserinnerung.",
+      "amounts_sealed": "Die Beträge des Belegs sind verschlüsselt, daher kann der Server diese Aktion nicht ausführen.",
+      "currency_mismatch": "Die Zahlung ist in einer anderen Währung als der Beleg.",
+      "invoice_number_exhausted": "Der Nummernkreis ist ausgeschöpft. Ändern Sie sein Format in den Einstellungen.",
+      "rate_limited": "Zu viele Versuche in kurzer Zeit. Versuchen Sie es gleich noch einmal."
     }
   },
   "invite": {

@@ -869,7 +869,14 @@
       "receiptKeptLocal": "O recibo ficou no seu navegador. Ao guardar, será anexado cifrado.",
       "receiptWillEncrypt": "Será anexado cifrado ao guardar: {name}",
       "receiptNotStored": "A despesa foi guardada, mas não foi possível anexar o recibo. Adicione-o na página da despesa.",
-      "reverseChargeHintForeign": "Introduza o valor sem IVA. Declara e deduz o imposto você mesmo, e o documento vai para a secção A.2 da declaração de controlo."
+      "reverseChargeHintForeign": "Introduza o valor sem IVA. Declara e deduz o imposto você mesmo, e o documento vai para a secção A.2 da declaração de controlo.",
+      "errors": {
+        "forbidden": "Não tem permissão para esta ação.",
+        "visibility_owner_only": "Só o proprietário da empresa pode alterar isto.",
+        "plan_required": "Esta ação requer um plano superior."
+      },
+      "icoLabel": "N.º de empresa (IČO)",
+      "dicLabel": "N.º de IVA"
     },
     "noTenant": "Configure primeiro a sua empresa.",
     "loadError": "Não foi possível carregar as despesas",
@@ -5639,6 +5646,18 @@
         "generic": "Não funcionou. Tente novamente."
       },
       "privacyLink": "Restringir acesso"
+    },
+    "errors": {
+      "forbidden": "Não tem permissão para esta ação.",
+      "visibility_owner_only": "Só o proprietário da empresa pode alterar isto.",
+      "plan_required": "Esta ação requer um plano superior.",
+      "draft_missing_customer": "O documento ainda não tem cliente. Adicione-o e tente novamente.",
+      "invoice_not_issued": "Emita primeiro o documento.",
+      "not_remindable": "Este tipo de documento não recebe lembretes de pagamento.",
+      "amounts_sealed": "Os valores do documento estão encriptados, por isso o servidor não pode fazer esta ação.",
+      "currency_mismatch": "O pagamento está numa moeda diferente da do documento.",
+      "invoice_number_exhausted": "A série de numeração esgotou-se. Altere o formato nas definições.",
+      "rate_limited": "Demasiadas tentativas em pouco tempo. Tente novamente daqui a pouco."
     }
   },
   "invite": {

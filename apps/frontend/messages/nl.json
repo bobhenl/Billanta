@@ -869,7 +869,14 @@
       "receiptKeptLocal": "De bon is in je browser gebleven. Bij opslaan wordt hij versleuteld bijgevoegd.",
       "receiptWillEncrypt": "Wordt bij opslaan versleuteld bijgevoegd: {name}",
       "receiptNotStored": "De uitgave is opgeslagen, maar de bon kon niet worden bijgevoegd. Voeg hem toe op de pagina van de uitgave.",
-      "reverseChargeHintForeign": "Vul het bedrag zonder btw in. U geeft de btw zelf aan en trekt haar af, het document gaat naar sectie A.2 van de controleopgave."
+      "reverseChargeHintForeign": "Vul het bedrag zonder btw in. U geeft de btw zelf aan en trekt haar af, het document gaat naar sectie A.2 van de controleopgave.",
+      "errors": {
+        "forbidden": "U hebt geen toestemming voor deze actie.",
+        "visibility_owner_only": "Alleen de eigenaar van het bedrijf kan dit wijzigen.",
+        "plan_required": "Voor deze actie is een hoger abonnement nodig."
+      },
+      "icoLabel": "Ondernemingsnummer (IČO)",
+      "dicLabel": "Btw-nummer"
     },
     "noTenant": "Stel eerst je bedrijf in.",
     "loadError": "Kosten konden niet worden geladen",
@@ -5639,6 +5646,18 @@
         "generic": "Dat lukte niet. Probeer het opnieuw."
       },
       "privacyLink": "Toegang beperken"
+    },
+    "errors": {
+      "forbidden": "U hebt geen toestemming voor deze actie.",
+      "visibility_owner_only": "Alleen de eigenaar van het bedrijf kan dit wijzigen.",
+      "plan_required": "Voor deze actie is een hoger abonnement nodig.",
+      "draft_missing_customer": "Het document heeft nog geen klant. Voeg er een toe en probeer het opnieuw.",
+      "invoice_not_issued": "Geef het document eerst uit.",
+      "not_remindable": "Voor dit type document worden geen betalingsherinneringen verstuurd.",
+      "amounts_sealed": "De bedragen van het document zijn versleuteld, dus de server kan deze actie niet uitvoeren.",
+      "currency_mismatch": "De betaling is in een andere valuta dan het document.",
+      "invoice_number_exhausted": "De nummerreeks is op. Pas het formaat aan in de instellingen.",
+      "rate_limited": "Te veel pogingen in korte tijd. Probeer het zo opnieuw."
     }
   },
   "invite": {

@@ -869,7 +869,14 @@
       "receiptKeptLocal": "Lo scontrino è rimasto nel browser. Al salvataggio verrà allegato cifrato.",
       "receiptWillEncrypt": "Verrà allegato cifrato al salvataggio: {name}",
       "receiptNotStored": "La spesa è salvata, ma non è stato possibile allegare lo scontrino. Aggiungilo nella pagina della spesa.",
-      "reverseChargeHintForeign": "Inserisci l’importo senza IVA. L’imposta la dichiari e la detrai tu, e il documento va nella sezione A.2 della comunicazione di controllo."
+      "reverseChargeHintForeign": "Inserisci l’importo senza IVA. L’imposta la dichiari e la detrai tu, e il documento va nella sezione A.2 della comunicazione di controllo.",
+      "errors": {
+        "forbidden": "Non hai l'autorizzazione per questa azione.",
+        "visibility_owner_only": "Solo il titolare dell'azienda può modificarlo.",
+        "plan_required": "Questa azione richiede un piano superiore."
+      },
+      "icoLabel": "Numero di identificazione (IČO)",
+      "dicLabel": "Partita IVA"
     },
     "noTenant": "Configuri prima la Sua azienda.",
     "loadError": "Impossibile caricare le spese",
@@ -5639,6 +5646,18 @@
         "generic": "Non ha funzionato. Riprova."
       },
       "privacyLink": "Limita accesso"
+    },
+    "errors": {
+      "forbidden": "Non hai l'autorizzazione per questa azione.",
+      "visibility_owner_only": "Solo il titolare dell'azienda può modificarlo.",
+      "plan_required": "Questa azione richiede un piano superiore.",
+      "draft_missing_customer": "Il documento non ha ancora un cliente. Aggiungilo e riprova.",
+      "invoice_not_issued": "Emetti prima il documento.",
+      "not_remindable": "Per questo tipo di documento non si inviano solleciti.",
+      "amounts_sealed": "Gli importi del documento sono cifrati, quindi il server non può eseguire questa azione.",
+      "currency_mismatch": "Il pagamento è in una valuta diversa da quella del documento.",
+      "invoice_number_exhausted": "La serie di numerazione è esaurita. Modificane il formato nelle impostazioni.",
+      "rate_limited": "Troppi tentativi in poco tempo. Riprova tra un momento."
     }
   },
   "invite": {
