@@ -80,6 +80,7 @@ const STATIC_ENTRIES: UrlEntry[] = [
   { path: '/security/confidential', changeFrequency: 'monthly', priority: 0.5 },
   { path: '/for-owners', changeFrequency: 'monthly', priority: 0.5 },
   { path: '/for-assistants', changeFrequency: 'monthly', priority: 0.5 },
+  { path: '/developers', changeFrequency: 'monthly', priority: 0.4 },
 
   // Seasonal (January to June), the year in the title changes on its own.
   { path: '/tax-return-basis', changeFrequency: 'monthly', priority: 0.7 },
