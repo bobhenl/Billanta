@@ -90,7 +90,7 @@ const TEMPLATE_PROFILE: Record<TemplateSlug, Profile> = {
 /** The four that change how people work; the rest live on the features page. */
 const SHOWCASE = ['recurring', 'reminders', 'bank', 'ai'] as const;
 
-const inputClass = 'w-full min-h-10 rounded-md border border-input bg-background px-3 py-2 text-sm outline-none ring-ring focus:ring-2';
+const inputClass = 'w-full min-h-10 rounded-md border border-input bg-background px-3 py-2 text-sm max-sm:text-base outline-none ring-ring focus:ring-2';
 const isoDate = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const num = (v: string) => Number(v.replace(',', '.').replace(/\s/g, ''));
 

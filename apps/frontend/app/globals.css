@@ -105,6 +105,13 @@
     @apply border-border;
   }
 
+  /* Preflight's gray-400 sits close to the input text in dark mode, so a
+     placeholder read as a filled-in value. */
+  input::placeholder,
+  textarea::placeholder {
+    color: hsl(var(--muted-foreground) / 0.7);
+  }
+
   body {
     @apply bg-background text-foreground antialiased;
     -webkit-tap-highlight-color: transparent;

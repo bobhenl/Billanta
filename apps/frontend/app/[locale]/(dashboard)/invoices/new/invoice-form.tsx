@@ -888,8 +888,8 @@ export function InvoiceForm({
     });
   };
 
-  const field = 'h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-ring/30';
-  const area = 'w-full resize-y rounded-lg border border-input bg-background px-3 py-2 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-ring/30';
+  const field = 'h-10 w-full rounded-lg border border-input bg-background px-3 text-sm max-sm:text-base outline-none focus:border-primary focus:ring-2 focus:ring-ring/30';
+  const area = 'w-full resize-y rounded-lg border border-input bg-background px-3 py-2 text-sm max-sm:text-base outline-none focus:border-primary focus:ring-2 focus:ring-ring/30';
   const label = 'text-xs font-bold uppercase tracking-wider text-muted-foreground';
   const card = 'rounded-xl border border-border bg-card p-4';
   // An issued document keeps its type (the number series belongs to it).
