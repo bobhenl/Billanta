@@ -658,7 +658,8 @@
     "profileOrder": {
       "badge": "Encomenda pelo perfil",
       "banner": "Um cliente criou este rascunho ao encomendar a partir do seu perfil público. Verifique os artigos e os preços e depois emita-a. Nada foi enviado ao cliente."
-    }
+    },
+    "marketplaceBadge": "Marketplace"
   },
   "publicInvoice": {
     "title": "Fatura {number}",
@@ -1871,6 +1872,10 @@
         "eet": {
           "title": "EET",
           "description": "Registo de vendas em numerário (EET 2.0)"
+        },
+        "marketplaces": {
+          "title": "Marketplaces",
+          "description": "Encomendas do Allegro, Kaufland e eMAG como faturas"
         }
       },
       "managedByAdmins": "Os dados da empresa, a equipa, a subscrição e outras definições da empresa são geridos pelo proprietário ou por um administrador."
@@ -3865,6 +3870,136 @@
         "eet_record_not_found": "Registo não encontrado.",
         "invalid_body": "Dados inválidos."
       }
+    },
+    "marketplaces": {
+      "title": "Marketplaces",
+      "description": "As encomendas pagas no Allegro, Kaufland e eMAG passam a faturas automaticamente, e a fatura emitida é carregada de volta na encomenda.",
+      "loadError": "Não foi possível carregar as definições dos marketplaces.",
+      "connectedBanner": "{marketplace} está ligado. As novas encomendas pagas são obtidas a cada 30 minutos.",
+      "draftsNote": "As encomendas dão origem a rascunhos que verifica. Pode ativar a emissão automática em cada ligação; as encomendas com IVA ou valor incertos ficam sempre como rascunho.",
+      "connectionsTitle": "Contas ligadas",
+      "noConnections": "Ainda não há nenhum marketplace ligado.",
+      "connectTitle": "Ligar um marketplace",
+      "noneOffered": "Ainda não há marketplaces disponíveis neste servidor.",
+      "managersOnly": "Só o proprietário ou um administrador da empresa pode ligar um marketplace.",
+      "saved": "Guardado",
+      "syncDone": "Concluído. Rascunhos: {drafted}, emitidas: {issued}, falhadas: {failed}, carregadas: {uploaded}.",
+      "confirmDisconnect": "Desligar esta conta? As credenciais são apagadas e o registo das encomendas mantém-se, para que nenhuma encomenda seja faturada duas vezes.",
+      "disconnected": "Desligado",
+      "sandbox": "ambiente de testes",
+      "capInvalid": "O limite diário tem de estar entre 1 e 500.",
+      "status": {
+        "active": "Ativa",
+        "pending": "A aguardar ligação",
+        "error": "Erro"
+      },
+      "paused": "Em pausa",
+      "lastSync": "Última obtenção {date}",
+      "neverSynced": "Ainda não obtido",
+      "syncNow": "Obter agora",
+      "disconnect": "Desligar",
+      "reconnectHint": "Desligue a conta e volte a ligá-la.",
+      "enabled": "Obter encomendas",
+      "enabledHint": "Desativar põe a obtenção em pausa; a ligação mantém-se.",
+      "oss": "Estou registado no balcão único (OSS)",
+      "ossHint": "As vendas a consumidores de outros países da UE usam a taxa de IVA do país do cliente. Essas faturas são sempre verificadas por si.",
+      "autoIssue": "Emitir faturas automaticamente",
+      "autoIssueHint": "Só para encomendas sem dúvidas e até ao limite diário. As faturas são emitidas em seu nome.",
+      "autoIssueConfirm": "Ativar a emissão automática? As faturas recebem um número da sua série e são carregadas na encomenda sem a sua verificação.",
+      "dailyCap": "Limite diário",
+      "dailyCapHint": "Acima do limite são criados rascunhos.",
+      "showOrders": "Mostrar encomendas recentes",
+      "hideOrders": "Ocultar encomendas",
+      "noOrders": "Ainda não há encomendas.",
+      "orders": {
+        "order": "Encomenda",
+        "outcome": "Resultado",
+        "invoice": "Fatura",
+        "upload": "Carregamento",
+        "draft": "Rascunho"
+      },
+      "outcome": {
+        "drafted": "Rascunho",
+        "issued": "Emitida",
+        "skipped": "Ignorada",
+        "failed": "Erro"
+      },
+      "notes": {
+        "review_needed": "Precisa de verificação, por isso ficou como rascunho.",
+        "daily_cap": "Limite diário atingido, por isso ficou como rascunho.",
+        "no_issuer": "Quem ativou a emissão automática já não é proprietário nem administrador.",
+        "issue_failed": "A emissão falhou; o rascunho mantém-se.",
+        "cancelled": "Encomenda cancelada.",
+        "marketplace_invoices": "A fatura é emitida pelo próprio marketplace.",
+        "not_billable": "A encomenda não está paga nem pronta para envio.",
+        "draft_failed": "Não foi possível criar o rascunho."
+      },
+      "reasons": {
+        "not_paid": "A encomenda ainda não está paga (à cobrança ou pagamento desconhecido).",
+        "buyer_country_missing": "O marketplace não enviou o país do cliente.",
+        "buyer_name_missing": "Falta o nome do cliente.",
+        "company_without_vat_id": "O cliente indicou uma empresa sem número de registo nem NIF.",
+        "eu_b2b_cross_border": "Empresa de outro país da UE: confirme o NIF no VIES e aplique a autoliquidação.",
+        "eu_b2c_cross_border": "Venda a um consumidor de outro país da UE: confirme o limiar das vendas à distância e o OSS.",
+        "oss_rate": "Foi usada a taxa normal do país do cliente (OSS); confirme-a para estes produtos.",
+        "oss_rate_unknown": "Não conhecemos as taxas de IVA do país do cliente; indique a taxa OSS.",
+        "export_outside_eu": "Exportação para fora da UE: isenta só com prova de exportação.",
+        "vat_rate_missing": "O marketplace não indicou a taxa de IVA; foi usada a taxa normal.",
+        "vat_rate_unexpected": "O marketplace indicou uma taxa de IVA que não se aplica a si; foi usada a taxa normal.",
+        "shipping_mixed_rates": "Os produtos têm taxas de IVA diferentes; reparta os portes entre eles.",
+        "total_mismatch": "O total da fatura não coincide com o valor pago pelo cliente.",
+        "rounding_difference": "Os preços sem IVA não arredondam exatamente para o valor pago.",
+        "no_lines": "A encomenda não tem linhas.",
+        "discount_applied": "A encomenda tem um desconto ou vale; verifique os preços."
+      },
+      "upload": {
+        "pending": "Pendente",
+        "uploaded": "Carregada",
+        "failed": "Falhou",
+        "unsupported": "Não suportado"
+      },
+      "intro": {
+        "allegro": "Inicie sessão no Allegro e autorize a Billanta a ler as encomendas e a anexar-lhes faturas. Funciona para allegro.pl, .cz, .sk e .hu.",
+        "kaufland": "A chave de cliente e a chave secreta estão no Kaufland Seller Portal, em Definições da conta → Acesso à API.",
+        "emag": "Use um utilizador de API do eMAG Marketplace e adicione o endereço abaixo à lista branca de IP no eMAG."
+      },
+      "emagIp": "Endereço IP para a lista branca do eMAG: {ip}",
+      "label": "Nome (opcional)",
+      "labelPlaceholder": "Por ex. loja principal",
+      "storefront": "Loja",
+      "allStorefronts": "Todas",
+      "emagRegion": "País",
+      "clientKey": "Chave de cliente",
+      "secretKey": "Chave secreta",
+      "username": "Utilizador de API",
+      "password": "Palavra-passe",
+      "useSandbox": "Sandbox do Allegro (ambiente de testes)",
+      "connectAllegro": "Ligar com o Allegro",
+      "connect": "Ligar",
+      "invoiceSource": "Encomenda {marketplace} n.º {order}",
+      "invoiceBanner": "Este rascunho vem de uma encomenda de marketplace. Verifique-o e emita-o.",
+      "uploadFailedBanner": "Não foi possível carregar a fatura na encomenda em {marketplace}. Carregue-a lá manualmente.",
+      "errors": {
+        "generic": "Algo correu mal. Tente novamente.",
+        "marketplace_not_configured": "Este marketplace não está configurado no servidor.",
+        "marketplace_not_connected": "A conta não está ligada.",
+        "marketplace_state_invalid": "A ligação expirou ou pertence a outra empresa. Comece de novo.",
+        "marketplace_access_denied": "Não autorizou o acesso no marketplace.",
+        "marketplace_auth_failed": "O marketplace recusou o início de sessão. Verifique os dados.",
+        "marketplace_unreachable": "O marketplace não responde. Tente mais tarde.",
+        "marketplace_region_invalid": "País ou loja desconhecidos.",
+        "marketplace_credentials_missing": "Preencha as duas chaves.",
+        "marketplace_auto_issue_forbidden": "Só o proprietário ou um administrador pode ativar a emissão automática.",
+        "marketplace_encryption_not_configured": "O servidor não tem uma chave para cifrar as credenciais.",
+        "two_factor_required": "Ative primeiro a autenticação de dois fatores.",
+        "plan_required": "Os marketplaces fazem parte dos planos pagos.",
+        "auth_expired": "O acesso expirou.",
+        "auth_failed": "O marketplace recusou as credenciais.",
+        "forbidden": "O marketplace recusou o acesso.",
+        "rate_limited": "O marketplace está a limitar-nos; tentaremos novamente da próxima vez.",
+        "sync_failed": "A obtenção falhou.",
+        "api_error": "O marketplace devolveu um erro."
+      }
     }
   },
   "billing": {
@@ -5431,7 +5566,8 @@
         "api": "API",
         "recurring": "Fatura recorrente",
         "import": "Importação",
-        "profile_order": "Encomenda pelo perfil"
+        "profile_order": "Encomenda pelo perfil",
+        "marketplace": "Marketplace"
       },
       "bankAccount": "Conta bancária",
       "attachments": "Tem anexos",

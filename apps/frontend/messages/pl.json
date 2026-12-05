@@ -658,7 +658,8 @@
     "profileOrder": {
       "badge": "Zamówienie z profilu",
       "banner": "Klient utworzył ten szkic, składając zamówienie przez Twój publiczny profil. Sprawdź pozycje i ceny, a potem go wystaw. Klientowi nic nie zostało wysłane."
-    }
+    },
+    "marketplaceBadge": "Marketplace"
   },
   "publicInvoice": {
     "title": "Faktura {number}",
@@ -1871,6 +1872,10 @@
         "eet": {
           "title": "EET",
           "description": "Ewidencja sprzedaży gotówkowej (EET 2.0)"
+        },
+        "marketplaces": {
+          "title": "Marketplace",
+          "description": "Zamówienia z Allegro, Kauflandu i eMAG jako faktury"
         }
       },
       "managedByAdmins": "Danymi firmy, zespołem, subskrypcją i innymi ustawieniami firmy zarządza właściciel lub administrator."
@@ -3865,6 +3870,136 @@
         "eet_record_not_found": "Nie znaleziono rekordu.",
         "invalid_body": "Nieprawidłowe dane."
       }
+    },
+    "marketplaces": {
+      "title": "Marketplace",
+      "description": "Opłacone zamówienia z Allegro, Kauflandu i eMAG same zamieniają się w faktury, a wystawiona faktura trafia z powrotem do zamówienia.",
+      "loadError": "Nie udało się wczytać ustawień marketplace.",
+      "connectedBanner": "{marketplace} jest połączony. Nowe opłacone zamówienia pobieramy co 30 minut.",
+      "draftsNote": "Z zamówień powstają szkice do sprawdzenia. Automatyczne wystawianie można włączyć dla każdego połączenia osobno; zamówienia z niepewnym VAT lub kwotą zawsze zostają szkicami.",
+      "connectionsTitle": "Połączone konta",
+      "noConnections": "Nie połączono jeszcze żadnego marketplace.",
+      "connectTitle": "Połącz marketplace",
+      "noneOffered": "Na tym serwerze nie ma jeszcze dostępnego marketplace.",
+      "managersOnly": "Marketplace może połączyć właściciel lub administrator firmy.",
+      "saved": "Zapisano",
+      "syncDone": "Gotowe. Szkice: {drafted}, wystawione: {issued}, błędy: {failed}, przesłane: {uploaded}.",
+      "confirmDisconnect": "Odłączyć to konto? Usuniemy dane dostępowe, a zapisy zamówień zostaną, więc żadne zamówienie nie zostanie zafakturowane dwa razy.",
+      "disconnected": "Odłączono",
+      "sandbox": "środowisko testowe",
+      "capInvalid": "Dzienny limit musi wynosić od 1 do 500.",
+      "status": {
+        "active": "Aktywne",
+        "pending": "Czeka na połączenie",
+        "error": "Błąd"
+      },
+      "paused": "Wstrzymane",
+      "lastSync": "Ostatnio pobrano {date}",
+      "neverSynced": "Jeszcze nie pobrano",
+      "syncNow": "Pobierz teraz",
+      "disconnect": "Odłącz",
+      "reconnectHint": "Odłącz konto i połącz je ponownie.",
+      "enabled": "Pobieraj zamówienia",
+      "enabledHint": "Wyłączenie wstrzymuje pobieranie; połączenie zostaje.",
+      "oss": "Jestem zarejestrowany w OSS",
+      "ossHint": "Sprzedaż konsumentom w innych krajach UE dostaje stawkę VAT kraju klienta. Takie faktury zawsze sprawdzasz sam.",
+      "autoIssue": "Wystawiaj faktury automatycznie",
+      "autoIssueHint": "Tylko dla zamówień bez wątpliwości i tylko do dziennego limitu. Faktury są wystawiane w Twoim imieniu.",
+      "autoIssueConfirm": "Włączyć automatyczne wystawianie? Faktury dostaną numer z Twojej serii i trafią do zamówienia bez Twojej kontroli.",
+      "dailyCap": "Dzienny limit",
+      "dailyCapHint": "Powyżej limitu powstają szkice.",
+      "showOrders": "Pokaż ostatnie zamówienia",
+      "hideOrders": "Ukryj zamówienia",
+      "noOrders": "Brak zamówień.",
+      "orders": {
+        "order": "Zamówienie",
+        "outcome": "Wynik",
+        "invoice": "Faktura",
+        "upload": "Przesłanie",
+        "draft": "Szkic"
+      },
+      "outcome": {
+        "drafted": "Szkic",
+        "issued": "Wystawiona",
+        "skipped": "Pominięte",
+        "failed": "Błąd"
+      },
+      "notes": {
+        "review_needed": "Wymaga sprawdzenia, dlatego szkic.",
+        "daily_cap": "Wyczerpany dzienny limit, dlatego szkic.",
+        "no_issuer": "Osoba, która włączyła automatyczne wystawianie, nie jest już właścicielem ani administratorem.",
+        "issue_failed": "Wystawienie się nie udało; szkic został.",
+        "cancelled": "Anulowane zamówienie.",
+        "marketplace_invoices": "Fakturę wystawia sam marketplace.",
+        "not_billable": "Zamówienie nie jest opłacone ani gotowe do wysyłki.",
+        "draft_failed": "Nie udało się utworzyć szkicu."
+      },
+      "reasons": {
+        "not_paid": "Zamówienie nie jest jeszcze opłacone (za pobraniem lub nieznana płatność).",
+        "buyer_country_missing": "Marketplace nie przesłał kraju klienta.",
+        "buyer_name_missing": "Brak nazwy klienta.",
+        "company_without_vat_id": "Klient podał firmę bez numeru rejestrowego i NIP.",
+        "eu_b2b_cross_border": "Firma z innego kraju UE: sprawdź NIP w VIES i zastosuj odwrotne obciążenie.",
+        "eu_b2c_cross_border": "Sprzedaż konsumentowi w innym kraju UE: sprawdź próg sprzedaży na odległość i OSS.",
+        "oss_rate": "Użyto podstawowej stawki VAT kraju klienta (OSS); sprawdź ją dla tego towaru.",
+        "oss_rate_unknown": "Nie znamy stawek VAT kraju klienta; uzupełnij stawkę OSS.",
+        "export_outside_eu": "Eksport poza UE: zerowy VAT tylko z dowodem wywozu.",
+        "vat_rate_missing": "Marketplace nie podał stawki VAT; użyliśmy podstawowej.",
+        "vat_rate_unexpected": "Marketplace podał stawkę VAT, która u Ciebie nie obowiązuje; użyliśmy podstawowej.",
+        "shipping_mixed_rates": "Towary mają różne stawki VAT; podziel koszt wysyłki.",
+        "total_mismatch": "Suma faktury nie zgadza się z kwotą zapłaconą przez klienta.",
+        "rounding_difference": "Cen netto nie da się zaokrąglić dokładnie do zapłaconej kwoty.",
+        "no_lines": "Zamówienie nie ma pozycji.",
+        "discount_applied": "Zamówienie ma rabat lub kupon; sprawdź ceny."
+      },
+      "upload": {
+        "pending": "Czeka",
+        "uploaded": "Przesłano",
+        "failed": "Nie udało się",
+        "unsupported": "Nieobsługiwane"
+      },
+      "intro": {
+        "allegro": "Zaloguj się do Allegro i pozwól Billancie czytać zamówienia i dodawać do nich faktury. Działa dla allegro.pl, .cz, .sk i .hu.",
+        "kaufland": "Klucz klienta i klucz tajny znajdziesz w Kaufland Seller Portal w Ustawieniach konta → Dostęp do API.",
+        "emag": "Użyj użytkownika API z eMAG Marketplace i dodaj poniższy adres do białej listy IP w eMAG."
+      },
+      "emagIp": "Adres IP do białej listy w eMAG: {ip}",
+      "label": "Nazwa (opcjonalnie)",
+      "labelPlaceholder": "Np. główny sklep",
+      "storefront": "Sklep",
+      "allStorefronts": "Wszystkie",
+      "emagRegion": "Kraj",
+      "clientKey": "Klucz klienta",
+      "secretKey": "Klucz tajny",
+      "username": "Użytkownik API",
+      "password": "Hasło",
+      "useSandbox": "Sandbox Allegro (środowisko testowe)",
+      "connectAllegro": "Połącz z Allegro",
+      "connect": "Połącz",
+      "invoiceSource": "Zamówienie {marketplace} nr {order}",
+      "invoiceBanner": "Ten szkic powstał z zamówienia na marketplace. Sprawdź go i wystaw.",
+      "uploadFailedBanner": "Nie udało się dodać faktury do zamówienia w {marketplace}. Dodaj ją tam ręcznie.",
+      "errors": {
+        "generic": "Coś poszło nie tak. Spróbuj ponownie.",
+        "marketplace_not_configured": "Ten marketplace nie jest skonfigurowany na serwerze.",
+        "marketplace_not_connected": "Konto nie jest połączone.",
+        "marketplace_state_invalid": "Połączenie wygasło lub należy do innej firmy. Zacznij od nowa.",
+        "marketplace_access_denied": "Nie zezwolono na dostęp w marketplace.",
+        "marketplace_auth_failed": "Marketplace odrzucił logowanie. Sprawdź dane.",
+        "marketplace_unreachable": "Marketplace nie odpowiada. Spróbuj później.",
+        "marketplace_region_invalid": "Nieznany kraj lub sklep.",
+        "marketplace_credentials_missing": "Wypełnij oba klucze.",
+        "marketplace_auto_issue_forbidden": "Automatyczne wystawianie może włączyć tylko właściciel lub administrator.",
+        "marketplace_encryption_not_configured": "Serwer nie ma klucza do szyfrowania danych dostępowych.",
+        "two_factor_required": "Najpierw włącz weryfikację dwuetapową.",
+        "plan_required": "Marketplace są częścią płatnych planów.",
+        "auth_expired": "Dostęp wygasł.",
+        "auth_failed": "Marketplace odrzucił dane dostępowe.",
+        "forbidden": "Marketplace odmówił dostępu.",
+        "rate_limited": "Marketplace chwilowo nas ogranicza; spróbujemy ponownie następnym razem.",
+        "sync_failed": "Pobieranie się nie udało.",
+        "api_error": "Marketplace zwrócił błąd."
+      }
     }
   },
   "billing": {
@@ -5431,7 +5566,8 @@
         "api": "API",
         "recurring": "Faktura cykliczna",
         "import": "Import",
-        "profile_order": "Zamówienie z profilu"
+        "profile_order": "Zamówienie z profilu",
+        "marketplace": "Marketplace"
       },
       "bankAccount": "Konto bankowe",
       "attachments": "Ma załączniki",

@@ -77,6 +77,7 @@ export const FEATURE_MIN_PLAN = {
   bank_sync: 'start',
   paypal_sync: 'start',
   stripe_sync: 'start',
+  marketplace_sync: 'start',
   api_keys: 'start',
   card_payments: 'plus',
   accounting_export: 'start',

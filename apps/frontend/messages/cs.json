@@ -658,7 +658,8 @@
     "profileOrder": {
       "badge": "Objednávka z profilu",
       "banner": "Tento koncept vytvořil zákazník objednávkou z vašeho veřejného profilu. Zkontrolujte položky a ceny, pak ho vystavte. Zákazníkovi jsme nic neposlali."
-    }
+    },
+    "marketplaceBadge": "Marketplace"
   },
   "publicInvoice": {
     "title": "Faktura {number}",
@@ -1871,6 +1872,10 @@
         "eet": {
           "title": "EET",
           "description": "Evidence tržeb 2.0 pro platby v hotovosti"
+        },
+        "marketplaces": {
+          "title": "Marketplace",
+          "description": "Allegro, Kaufland a eMAG: objednávky jako faktury"
         }
       },
       "managedByAdmins": "Údaje firmy, tým, předplatné a další nastavení firmy spravuje vlastník nebo administrátor."
@@ -3865,6 +3870,136 @@
         "eet_record_not_found": "Záznam nebyl nalezen.",
         "invalid_body": "Neplatné údaje."
       }
+    },
+    "marketplaces": {
+      "title": "Marketplace",
+      "description": "Zaplacené objednávky z Allegra, Kauflandu a eMAGu se samy převedou na faktury a vystavená faktura se nahraje zpět k objednávce.",
+      "loadError": "Nastavení marketplace se nepodařilo načíst.",
+      "connectedBanner": "{marketplace} je připojený. Nové zaplacené objednávky se budou načítat každých 30 minut.",
+      "draftsNote": "Z objednávek vznikají koncepty ke kontrole. Automatické vystavení si můžete zapnout u každého připojení zvlášť; objednávky, u kterých si nejsme jistí DPH nebo částkou, zůstanou vždy jako koncept.",
+      "connectionsTitle": "Připojené účty",
+      "noConnections": "Zatím nemáte připojený žádný marketplace.",
+      "connectTitle": "Připojit marketplace",
+      "noneOffered": "Na tomto serveru zatím není žádný marketplace k dispozici.",
+      "managersOnly": "Marketplace může připojit vlastník nebo administrátor firmy.",
+      "saved": "Uloženo",
+      "syncDone": "Hotovo. Koncepty: {drafted}, vystaveno: {issued}, chyby: {failed}, nahráno: {uploaded}.",
+      "confirmDisconnect": "Odpojit tento účet? Přístupové údaje smažeme, záznamy o objednávkách zůstanou, takže se žádná objednávka nevyfakturuje dvakrát.",
+      "disconnected": "Odpojeno",
+      "sandbox": "testovací prostředí",
+      "capInvalid": "Denní limit musí být mezi 1 a 500.",
+      "status": {
+        "active": "Aktivní",
+        "pending": "Čeká na připojení",
+        "error": "Chyba"
+      },
+      "paused": "Pozastaveno",
+      "lastSync": "Naposledy načteno {date}",
+      "neverSynced": "Zatím nenačteno",
+      "syncNow": "Načíst teď",
+      "disconnect": "Odpojit",
+      "reconnectHint": "Odpojte účet a připojte ho znovu.",
+      "enabled": "Načítat objednávky",
+      "enabledHint": "Vypnutím načítání pozastavíte, připojení zůstane.",
+      "oss": "Mám registraci OSS",
+      "ossHint": "Prodeje spotřebitelům do jiných států EU dostanou sazbu DPH země zákazníka. Takové faktury vždy zkontrolujete ručně.",
+      "autoIssue": "Vystavovat faktury automaticky",
+      "autoIssueHint": "Jen u objednávek bez nejasností a jen do denního limitu. Faktury se vystaví pod vaším jménem.",
+      "autoIssueConfirm": "Zapnout automatické vystavování? Faktury dostanou číslo z vaší řady a nahrají se k objednávce bez vaší kontroly.",
+      "dailyCap": "Denní limit",
+      "dailyCapHint": "Nad limit vzniknou koncepty.",
+      "showOrders": "Zobrazit poslední objednávky",
+      "hideOrders": "Skrýt objednávky",
+      "noOrders": "Zatím žádné objednávky.",
+      "orders": {
+        "order": "Objednávka",
+        "outcome": "Výsledek",
+        "invoice": "Faktura",
+        "upload": "Nahrání",
+        "draft": "Koncept"
+      },
+      "outcome": {
+        "drafted": "Koncept",
+        "issued": "Vystaveno",
+        "skipped": "Přeskočeno",
+        "failed": "Chyba"
+      },
+      "notes": {
+        "review_needed": "Potřebuje kontrolu, proto koncept.",
+        "daily_cap": "Denní limit vyčerpán, proto koncept.",
+        "no_issuer": "Kdo zapnul automatické vystavování, už není vlastník ani administrátor.",
+        "issue_failed": "Vystavení se nepovedlo, koncept zůstal.",
+        "cancelled": "Zrušená objednávka.",
+        "marketplace_invoices": "Fakturu vystavuje marketplace sám.",
+        "not_billable": "Objednávka není zaplacená ani připravená k odeslání.",
+        "draft_failed": "Koncept se nepodařilo vytvořit."
+      },
+      "reasons": {
+        "not_paid": "Objednávka zatím není zaplacená (dobírka nebo neznámá platba).",
+        "buyer_country_missing": "Marketplace neposlal zemi zákazníka.",
+        "buyer_name_missing": "Chybí jméno zákazníka.",
+        "company_without_vat_id": "Zákazník uvedl firmu bez IČO a DIČ.",
+        "eu_b2b_cross_border": "Firma z jiného státu EU: ověřte DIČ ve VIES a použijte přenesení daňové povinnosti.",
+        "eu_b2c_cross_border": "Prodej spotřebiteli do jiného státu EU: ověřte limit pro zásilkový prodej a OSS.",
+        "oss_rate": "Použita základní sazba DPH země zákazníka (OSS), ověřte ji pro dané zboží.",
+        "oss_rate_unknown": "Sazby DPH země zákazníka neznáme, doplňte sazbu podle OSS.",
+        "export_outside_eu": "Vývoz mimo EU: DPH se uplatní jen s dokladem o vývozu.",
+        "vat_rate_missing": "Marketplace neuvedl sazbu DPH, použili jsme základní.",
+        "vat_rate_unexpected": "Marketplace uvedl sazbu DPH, která u vás neplatí, použili jsme základní.",
+        "shipping_mixed_rates": "Zboží má různé sazby DPH, rozdělte dopravu podle nich.",
+        "total_mismatch": "Součet faktury nesedí s částkou, kterou zákazník zaplatil.",
+        "rounding_difference": "Ceny bez DPH nejdou zaokrouhlit přesně na zaplacenou částku.",
+        "no_lines": "Objednávka nemá žádné položky.",
+        "discount_applied": "Objednávka má slevu nebo voucher, ověřte ceny."
+      },
+      "upload": {
+        "pending": "Čeká",
+        "uploaded": "Nahráno",
+        "failed": "Nepovedlo se",
+        "unsupported": "Nepodporováno"
+      },
+      "intro": {
+        "allegro": "Přihlásíte se na Allegru a povolíte Billantě číst objednávky a nahrávat k nim faktury. Funguje pro allegro.pl, .cz, .sk i .hu.",
+        "kaufland": "Klientský a tajný klíč najdete v Kaufland Seller Portalu v části Nastavení účtu → Přístup k API.",
+        "emag": "Použijte API uživatele z eMAG Marketplace a do whitelistu IP adres v eMAGu přidejte adresu níže."
+      },
+      "emagIp": "IP adresa pro whitelist v eMAGu: {ip}",
+      "label": "Název (nepovinný)",
+      "labelPlaceholder": "Např. hlavní obchod",
+      "storefront": "Obchod",
+      "allStorefronts": "Všechny",
+      "emagRegion": "Země",
+      "clientKey": "Klientský klíč",
+      "secretKey": "Tajný klíč",
+      "username": "API uživatel",
+      "password": "Heslo",
+      "useSandbox": "Testovací prostředí Allegro (sandbox)",
+      "connectAllegro": "Připojit přes Allegro",
+      "connect": "Připojit",
+      "invoiceSource": "Objednávka {marketplace} č. {order}",
+      "invoiceBanner": "Koncept vznikl z objednávky na marketplace. Zkontrolujte ho a vystavte.",
+      "uploadFailedBanner": "Fakturu se nepodařilo nahrát k objednávce na {marketplace}. Nahrajte ji tam ručně.",
+      "errors": {
+        "generic": "Něco se nepovedlo. Zkuste to prosím znovu.",
+        "marketplace_not_configured": "Tento marketplace na serveru není nastavený.",
+        "marketplace_not_connected": "Účet není připojený.",
+        "marketplace_state_invalid": "Připojení vypršelo nebo patří jiné firmě. Začněte znovu.",
+        "marketplace_access_denied": "Přístup na marketplace jste nepovolili.",
+        "marketplace_auth_failed": "Marketplace přihlášení odmítl. Zkontrolujte údaje.",
+        "marketplace_unreachable": "Marketplace teď neodpovídá. Zkuste to později.",
+        "marketplace_region_invalid": "Neznámá země nebo obchod.",
+        "marketplace_credentials_missing": "Vyplňte oba klíče.",
+        "marketplace_auto_issue_forbidden": "Automatické vystavování může zapnout jen vlastník nebo administrátor.",
+        "marketplace_encryption_not_configured": "Server nemá nastavený šifrovací klíč pro přístupové údaje.",
+        "two_factor_required": "Nejdřív si zapněte dvoufázové ověření.",
+        "plan_required": "Marketplace jsou součástí placeného tarifu.",
+        "auth_expired": "Přístup vypršel.",
+        "auth_failed": "Marketplace odmítl přístupové údaje.",
+        "forbidden": "Marketplace přístup odmítl.",
+        "rate_limited": "Marketplace nás dočasně omezil, příště to zkusíme znovu.",
+        "sync_failed": "Načítání se nepovedlo.",
+        "api_error": "Marketplace vrátil chybu."
+      }
     }
   },
   "billing": {
@@ -5431,7 +5566,8 @@
         "api": "API",
         "recurring": "Pravidelná faktura",
         "import": "Import",
-        "profile_order": "Objednávka z profilu"
+        "profile_order": "Objednávka z profilu",
+        "marketplace": "Marketplace"
       },
       "bankAccount": "Bankovní účet",
       "attachments": "Má přílohy",

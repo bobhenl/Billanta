@@ -658,7 +658,8 @@
     "profileOrder": {
       "badge": "Profilbestellung",
       "banner": "Ein Kunde hat diesen Entwurf durch eine Bestellung über Ihr öffentliches Profil erstellt. Prüfen Sie Positionen und Preise und stellen Sie die Rechnung dann aus. An den Kunden wurde nichts gesendet."
-    }
+    },
+    "marketplaceBadge": "Marktplatz"
   },
   "publicInvoice": {
     "title": "Rechnung {number}",
@@ -1871,6 +1872,10 @@
         "eet": {
           "title": "EET",
           "description": "Erfassung von Barumsätzen (EET 2.0)"
+        },
+        "marketplaces": {
+          "title": "Marktplätze",
+          "description": "Bestellungen von Allegro, Kaufland und eMAG als Rechnungen"
         }
       },
       "managedByAdmins": "Unternehmensdaten, Team, Abonnement und weitere Unternehmenseinstellungen verwaltet der Inhaber oder ein Administrator."
@@ -3865,6 +3870,136 @@
         "eet_record_not_found": "Datensatz nicht gefunden.",
         "invalid_body": "Ungültige Angaben."
       }
+    },
+    "marketplaces": {
+      "title": "Marktplätze",
+      "description": "Bezahlte Bestellungen von Allegro, Kaufland und eMAG werden automatisch zu Rechnungen, und die ausgestellte Rechnung wird zur Bestellung hochgeladen.",
+      "loadError": "Die Marktplatz-Einstellungen konnten nicht geladen werden.",
+      "connectedBanner": "{marketplace} ist verbunden. Neue bezahlte Bestellungen werden alle 30 Minuten abgerufen.",
+      "draftsNote": "Aus Bestellungen werden Entwürfe, die Sie prüfen. Die automatische Ausstellung können Sie je Verbindung einschalten; Bestellungen, bei denen Steuer oder Betrag unklar sind, bleiben immer Entwürfe.",
+      "connectionsTitle": "Verbundene Konten",
+      "noConnections": "Noch kein Marktplatz verbunden.",
+      "connectTitle": "Marktplatz verbinden",
+      "noneOffered": "Auf diesem Server ist noch kein Marktplatz verfügbar.",
+      "managersOnly": "Einen Marktplatz kann der Inhaber oder ein Administrator verbinden.",
+      "saved": "Gespeichert",
+      "syncDone": "Fertig. Entwürfe: {drafted}, ausgestellt: {issued}, fehlgeschlagen: {failed}, hochgeladen: {uploaded}.",
+      "confirmDisconnect": "Dieses Konto trennen? Die Zugangsdaten werden gelöscht, die Bestelldaten bleiben, damit keine Bestellung doppelt abgerechnet wird.",
+      "disconnected": "Getrennt",
+      "sandbox": "Testumgebung",
+      "capInvalid": "Das Tageslimit muss zwischen 1 und 500 liegen.",
+      "status": {
+        "active": "Aktiv",
+        "pending": "Wartet auf Verbindung",
+        "error": "Fehler"
+      },
+      "paused": "Pausiert",
+      "lastSync": "Zuletzt abgerufen {date}",
+      "neverSynced": "Noch nicht abgerufen",
+      "syncNow": "Jetzt abrufen",
+      "disconnect": "Trennen",
+      "reconnectHint": "Trennen Sie das Konto und verbinden Sie es erneut.",
+      "enabled": "Bestellungen abrufen",
+      "enabledHint": "Ausschalten pausiert den Abruf; die Verbindung bleibt.",
+      "oss": "Ich bin für OSS registriert",
+      "ossHint": "Verkäufe an Verbraucher in anderen EU-Ländern erhalten den Steuersatz des Kundenlandes. Diese Rechnungen prüfen Sie immer selbst.",
+      "autoIssue": "Rechnungen automatisch ausstellen",
+      "autoIssueHint": "Nur bei Bestellungen ohne Prüfbedarf und nur bis zum Tageslimit. Die Rechnungen werden unter Ihrem Namen ausgestellt.",
+      "autoIssueConfirm": "Automatische Ausstellung einschalten? Rechnungen erhalten eine Nummer aus Ihrem Nummernkreis und werden ohne Ihre Prüfung zur Bestellung hochgeladen.",
+      "dailyCap": "Tageslimit",
+      "dailyCapHint": "Über dem Limit entstehen Entwürfe.",
+      "showOrders": "Letzte Bestellungen anzeigen",
+      "hideOrders": "Bestellungen ausblenden",
+      "noOrders": "Noch keine Bestellungen.",
+      "orders": {
+        "order": "Bestellung",
+        "outcome": "Ergebnis",
+        "invoice": "Rechnung",
+        "upload": "Upload",
+        "draft": "Entwurf"
+      },
+      "outcome": {
+        "drafted": "Entwurf",
+        "issued": "Ausgestellt",
+        "skipped": "Übersprungen",
+        "failed": "Fehler"
+      },
+      "notes": {
+        "review_needed": "Muss geprüft werden, daher Entwurf.",
+        "daily_cap": "Tageslimit erreicht, daher Entwurf.",
+        "no_issuer": "Wer die automatische Ausstellung eingeschaltet hat, ist nicht mehr Inhaber oder Administrator.",
+        "issue_failed": "Ausstellen fehlgeschlagen; der Entwurf bleibt.",
+        "cancelled": "Stornierte Bestellung.",
+        "marketplace_invoices": "Der Marktplatz stellt die Rechnung selbst aus.",
+        "not_billable": "Die Bestellung ist weder bezahlt noch versandbereit.",
+        "draft_failed": "Der Entwurf konnte nicht erstellt werden."
+      },
+      "reasons": {
+        "not_paid": "Die Bestellung ist noch nicht bezahlt (Nachnahme oder unbekannte Zahlung).",
+        "buyer_country_missing": "Der Marktplatz hat kein Kundenland gesendet.",
+        "buyer_name_missing": "Der Name des Kunden fehlt.",
+        "company_without_vat_id": "Der Kunde hat eine Firma ohne Registrierungs- oder USt-IdNr. angegeben.",
+        "eu_b2b_cross_border": "Unternehmen in einem anderen EU-Land: USt-IdNr. in VIES prüfen und Reverse Charge anwenden.",
+        "eu_b2c_cross_border": "Verkauf an Verbraucher in einem anderen EU-Land: Lieferschwelle und OSS prüfen.",
+        "oss_rate": "Verwendet wurde der Normalsatz des Kundenlandes (OSS); prüfen Sie ihn für diese Ware.",
+        "oss_rate_unknown": "Die Steuersätze des Kundenlandes sind uns nicht bekannt; tragen Sie den OSS-Satz ein.",
+        "export_outside_eu": "Ausfuhr außerhalb der EU: steuerfrei nur mit Ausfuhrnachweis.",
+        "vat_rate_missing": "Der Marktplatz hat keinen Steuersatz angegeben; wir haben den Normalsatz verwendet.",
+        "vat_rate_unexpected": "Der Marktplatz hat einen Steuersatz angegeben, der für Sie nicht gilt; wir haben den Normalsatz verwendet.",
+        "shipping_mixed_rates": "Die Waren haben verschiedene Steuersätze; teilen Sie die Versandkosten auf.",
+        "total_mismatch": "Die Rechnungssumme stimmt nicht mit dem bezahlten Betrag überein.",
+        "rounding_difference": "Die Nettopreise lassen sich nicht genau auf den bezahlten Betrag runden.",
+        "no_lines": "Die Bestellung hat keine Positionen.",
+        "discount_applied": "Die Bestellung hat einen Rabatt oder Gutschein; prüfen Sie die Preise."
+      },
+      "upload": {
+        "pending": "Wartet",
+        "uploaded": "Hochgeladen",
+        "failed": "Fehlgeschlagen",
+        "unsupported": "Nicht unterstützt"
+      },
+      "intro": {
+        "allegro": "Melden Sie sich bei Allegro an und erlauben Sie Billanta, Bestellungen zu lesen und Rechnungen hochzuladen. Funktioniert für allegro.pl, .cz, .sk und .hu.",
+        "kaufland": "Client Key und Secret Key finden Sie im Kaufland Seller Portal unter Kontoeinstellungen → API-Zugang.",
+        "emag": "Verwenden Sie einen API-Benutzer aus dem eMAG Marketplace und tragen Sie die Adresse unten in die IP-Whitelist bei eMAG ein."
+      },
+      "emagIp": "IP-Adresse für die eMAG-Whitelist: {ip}",
+      "label": "Name (optional)",
+      "labelPlaceholder": "z. B. Hauptshop",
+      "storefront": "Storefront",
+      "allStorefronts": "Alle",
+      "emagRegion": "Land",
+      "clientKey": "Client Key",
+      "secretKey": "Secret Key",
+      "username": "API-Benutzer",
+      "password": "Passwort",
+      "useSandbox": "Allegro-Sandbox (Testumgebung)",
+      "connectAllegro": "Mit Allegro verbinden",
+      "connect": "Verbinden",
+      "invoiceSource": "{marketplace}-Bestellung {order}",
+      "invoiceBanner": "Dieser Entwurf stammt aus einer Marktplatz-Bestellung. Prüfen Sie ihn und stellen Sie ihn aus.",
+      "uploadFailedBanner": "Die Rechnung konnte nicht zur Bestellung bei {marketplace} hochgeladen werden. Laden Sie sie dort manuell hoch.",
+      "errors": {
+        "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+        "marketplace_not_configured": "Dieser Marktplatz ist auf dem Server nicht eingerichtet.",
+        "marketplace_not_connected": "Das Konto ist nicht verbunden.",
+        "marketplace_state_invalid": "Die Verbindung ist abgelaufen oder gehört zu einer anderen Firma. Beginnen Sie erneut.",
+        "marketplace_access_denied": "Sie haben den Zugriff auf dem Marktplatz nicht erlaubt.",
+        "marketplace_auth_failed": "Der Marktplatz hat die Anmeldung abgelehnt. Prüfen Sie die Angaben.",
+        "marketplace_unreachable": "Der Marktplatz antwortet nicht. Versuchen Sie es später.",
+        "marketplace_region_invalid": "Unbekanntes Land oder Storefront.",
+        "marketplace_credentials_missing": "Füllen Sie beide Schlüssel aus.",
+        "marketplace_auto_issue_forbidden": "Nur Inhaber oder Administratoren können die automatische Ausstellung einschalten.",
+        "marketplace_encryption_not_configured": "Der Server hat keinen Schlüssel zum Verschlüsseln der Zugangsdaten.",
+        "two_factor_required": "Schalten Sie zuerst die Zwei-Faktor-Authentifizierung ein.",
+        "plan_required": "Marktplätze sind Teil der kostenpflichtigen Tarife.",
+        "auth_expired": "Der Zugriff ist abgelaufen.",
+        "auth_failed": "Der Marktplatz hat die Zugangsdaten abgelehnt.",
+        "forbidden": "Der Marktplatz hat den Zugriff verweigert.",
+        "rate_limited": "Der Marktplatz bremst uns gerade; wir versuchen es beim nächsten Mal erneut.",
+        "sync_failed": "Abruf fehlgeschlagen.",
+        "api_error": "Der Marktplatz hat einen Fehler gemeldet."
+      }
     }
   },
   "billing": {
@@ -5431,7 +5566,8 @@
         "api": "API",
         "recurring": "Wiederkehrende Rechnung",
         "import": "Import",
-        "profile_order": "Bestellung über das Profil"
+        "profile_order": "Bestellung über das Profil",
+        "marketplace": "Marktplatz"
       },
       "bankAccount": "Bankkonto",
       "attachments": "Mit Anhängen",

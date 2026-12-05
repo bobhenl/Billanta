@@ -658,7 +658,8 @@
     "profileOrder": {
       "badge": "Commande via le profil",
       "banner": "Un client a créé ce brouillon en passant commande depuis votre profil public. Vérifiez les lignes et les prix, puis émettez-le. Rien n’a été envoyé au client."
-    }
+    },
+    "marketplaceBadge": "Marketplace"
   },
   "publicInvoice": {
     "title": "Facture {number}",
@@ -1871,6 +1872,10 @@
         "eet": {
           "title": "EET",
           "description": "Enregistrement des ventes en espèces (EET 2.0)"
+        },
+        "marketplaces": {
+          "title": "Marketplaces",
+          "description": "Commandes Allegro, Kaufland et eMAG en factures"
         }
       },
       "managedByAdmins": "Les informations de l’entreprise, l’équipe, l’abonnement et les autres paramètres de l’entreprise sont gérés par le propriétaire ou un administrateur."
@@ -3865,6 +3870,136 @@
         "eet_record_not_found": "Enregistrement introuvable.",
         "invalid_body": "Données non valides."
       }
+    },
+    "marketplaces": {
+      "title": "Marketplaces",
+      "description": "Les commandes payées sur Allegro, Kaufland et eMAG deviennent des factures, et la facture émise est renvoyée sur la commande.",
+      "loadError": "Impossible de charger les réglages des marketplaces.",
+      "connectedBanner": "{marketplace} est connecté. Les nouvelles commandes payées sont récupérées toutes les 30 minutes.",
+      "draftsNote": "Les commandes deviennent des brouillons que vous vérifiez. Vous pouvez activer l’émission automatique pour chaque connexion ; les commandes dont la TVA ou le montant est incertain restent toujours des brouillons.",
+      "connectionsTitle": "Comptes connectés",
+      "noConnections": "Aucune marketplace connectée pour l’instant.",
+      "connectTitle": "Connecter une marketplace",
+      "noneOffered": "Aucune marketplace n’est encore disponible sur ce serveur.",
+      "managersOnly": "Seul le propriétaire ou un administrateur de l’entreprise peut connecter une marketplace.",
+      "saved": "Enregistré",
+      "syncDone": "Terminé. Brouillons : {drafted}, émises : {issued}, échecs : {failed}, envoyées : {uploaded}.",
+      "confirmDisconnect": "Déconnecter ce compte ? Les identifiants sont supprimés, l’historique des commandes est conservé pour qu’aucune commande ne soit facturée deux fois.",
+      "disconnected": "Déconnecté",
+      "sandbox": "environnement de test",
+      "capInvalid": "La limite quotidienne doit être comprise entre 1 et 500.",
+      "status": {
+        "active": "Active",
+        "pending": "En attente de connexion",
+        "error": "Erreur"
+      },
+      "paused": "En pause",
+      "lastSync": "Dernière récupération {date}",
+      "neverSynced": "Jamais récupéré",
+      "syncNow": "Récupérer maintenant",
+      "disconnect": "Déconnecter",
+      "reconnectHint": "Déconnectez le compte puis reconnectez-le.",
+      "enabled": "Récupérer les commandes",
+      "enabledHint": "Désactiver met la récupération en pause ; la connexion reste.",
+      "oss": "Je suis inscrit au guichet unique (OSS)",
+      "ossHint": "Les ventes aux consommateurs d’autres pays de l’UE prennent le taux de TVA du pays du client. Vous vérifiez toujours ces factures vous-même.",
+      "autoIssue": "Émettre les factures automatiquement",
+      "autoIssueHint": "Uniquement pour les commandes sans doute et dans la limite quotidienne. Les factures sont émises en votre nom.",
+      "autoIssueConfirm": "Activer l’émission automatique ? Les factures reçoivent un numéro de votre série et sont envoyées sur la commande sans votre vérification.",
+      "dailyCap": "Limite quotidienne",
+      "dailyCapHint": "Au-delà de la limite, des brouillons sont créés.",
+      "showOrders": "Afficher les dernières commandes",
+      "hideOrders": "Masquer les commandes",
+      "noOrders": "Aucune commande pour l’instant.",
+      "orders": {
+        "order": "Commande",
+        "outcome": "Résultat",
+        "invoice": "Facture",
+        "upload": "Envoi",
+        "draft": "Brouillon"
+      },
+      "outcome": {
+        "drafted": "Brouillon",
+        "issued": "Émise",
+        "skipped": "Ignorée",
+        "failed": "Erreur"
+      },
+      "notes": {
+        "review_needed": "À vérifier, d’où le brouillon.",
+        "daily_cap": "Limite quotidienne atteinte, d’où le brouillon.",
+        "no_issuer": "La personne qui a activé l’émission automatique n’est plus propriétaire ni administrateur.",
+        "issue_failed": "L’émission a échoué ; le brouillon reste.",
+        "cancelled": "Commande annulée.",
+        "marketplace_invoices": "La facture est émise par la marketplace elle-même.",
+        "not_billable": "La commande n’est ni payée ni prête à être expédiée.",
+        "draft_failed": "Impossible de créer le brouillon."
+      },
+      "reasons": {
+        "not_paid": "La commande n’est pas encore payée (contre-remboursement ou paiement inconnu).",
+        "buyer_country_missing": "La marketplace n’a pas envoyé le pays du client.",
+        "buyer_name_missing": "Le nom du client manque.",
+        "company_without_vat_id": "Le client a indiqué une entreprise sans numéro d’immatriculation ni de TVA.",
+        "eu_b2b_cross_border": "Entreprise d’un autre pays de l’UE : vérifiez le numéro de TVA dans VIES et appliquez l’autoliquidation.",
+        "eu_b2c_cross_border": "Vente à un consommateur d’un autre pays de l’UE : vérifiez le seuil des ventes à distance et l’OSS.",
+        "oss_rate": "Nous avons appliqué le taux normal du pays du client (OSS) ; vérifiez-le pour ces produits.",
+        "oss_rate_unknown": "Nous ne connaissons pas les taux de TVA du pays du client ; indiquez le taux OSS.",
+        "export_outside_eu": "Exportation hors UE : exonération seulement avec une preuve d’exportation.",
+        "vat_rate_missing": "La marketplace n’a pas indiqué de taux de TVA ; nous avons appliqué le taux normal.",
+        "vat_rate_unexpected": "La marketplace a indiqué un taux de TVA qui ne s’applique pas chez vous ; nous avons appliqué le taux normal.",
+        "shipping_mixed_rates": "Les produits ont des taux de TVA différents ; répartissez les frais de port.",
+        "total_mismatch": "Le total de la facture ne correspond pas au montant payé par le client.",
+        "rounding_difference": "Les prix HT ne s’arrondissent pas exactement au montant payé.",
+        "no_lines": "La commande n’a aucune ligne.",
+        "discount_applied": "La commande comporte une remise ou un bon ; vérifiez les prix."
+      },
+      "upload": {
+        "pending": "En attente",
+        "uploaded": "Envoyée",
+        "failed": "Échec",
+        "unsupported": "Non pris en charge"
+      },
+      "intro": {
+        "allegro": "Connectez-vous à Allegro et autorisez Billanta à lire les commandes et à y joindre les factures. Fonctionne pour allegro.pl, .cz, .sk et .hu.",
+        "kaufland": "La clé client et la clé secrète se trouvent dans le Kaufland Seller Portal, sous Paramètres du compte → Accès API.",
+        "emag": "Utilisez un utilisateur API d’eMAG Marketplace et ajoutez l’adresse ci-dessous à la liste blanche d’IP chez eMAG."
+      },
+      "emagIp": "Adresse IP pour la liste blanche eMAG : {ip}",
+      "label": "Nom (facultatif)",
+      "labelPlaceholder": "Par ex. boutique principale",
+      "storefront": "Boutique",
+      "allStorefronts": "Toutes",
+      "emagRegion": "Pays",
+      "clientKey": "Clé client",
+      "secretKey": "Clé secrète",
+      "username": "Utilisateur API",
+      "password": "Mot de passe",
+      "useSandbox": "Sandbox Allegro (environnement de test)",
+      "connectAllegro": "Se connecter avec Allegro",
+      "connect": "Connecter",
+      "invoiceSource": "Commande {marketplace} n° {order}",
+      "invoiceBanner": "Ce brouillon provient d’une commande marketplace. Vérifiez-le puis émettez-le.",
+      "uploadFailedBanner": "La facture n’a pas pu être jointe à la commande sur {marketplace}. Ajoutez-la là-bas manuellement.",
+      "errors": {
+        "generic": "Une erreur est survenue. Réessayez.",
+        "marketplace_not_configured": "Cette marketplace n’est pas configurée sur le serveur.",
+        "marketplace_not_connected": "Le compte n’est pas connecté.",
+        "marketplace_state_invalid": "La connexion a expiré ou appartient à une autre entreprise. Recommencez.",
+        "marketplace_access_denied": "Vous n’avez pas autorisé l’accès sur la marketplace.",
+        "marketplace_auth_failed": "La marketplace a refusé la connexion. Vérifiez les informations.",
+        "marketplace_unreachable": "La marketplace ne répond pas. Réessayez plus tard.",
+        "marketplace_region_invalid": "Pays ou boutique inconnu.",
+        "marketplace_credentials_missing": "Remplissez les deux clés.",
+        "marketplace_auto_issue_forbidden": "Seul le propriétaire ou un administrateur peut activer l’émission automatique.",
+        "marketplace_encryption_not_configured": "Le serveur n’a pas de clé pour chiffrer les identifiants.",
+        "two_factor_required": "Activez d’abord la double authentification.",
+        "plan_required": "Les marketplaces font partie des offres payantes.",
+        "auth_expired": "L’accès a expiré.",
+        "auth_failed": "La marketplace a refusé les identifiants.",
+        "forbidden": "La marketplace a refusé l’accès.",
+        "rate_limited": "La marketplace nous limite pour le moment ; nous réessaierons la prochaine fois.",
+        "sync_failed": "La récupération a échoué.",
+        "api_error": "La marketplace a renvoyé une erreur."
+      }
     }
   },
   "billing": {
@@ -5431,7 +5566,8 @@
         "api": "API",
         "recurring": "Facture récurrente",
         "import": "Import",
-        "profile_order": "Commande via le profil"
+        "profile_order": "Commande via le profil",
+        "marketplace": "Marketplace"
       },
       "bankAccount": "Compte bancaire",
       "attachments": "Avec pièces jointes",

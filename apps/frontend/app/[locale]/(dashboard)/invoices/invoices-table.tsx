@@ -412,6 +412,9 @@ export function InvoicesTable({
             {row.source === 'profile_order' && (
               <span className="inline-flex whitespace-nowrap rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">{tList('profileOrder.badge')}</span>
             )}
+            {row.source === 'marketplace' && (
+              <span className="inline-flex whitespace-nowrap rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">{tList('marketplaceBadge')}</span>
+            )}
             {buyer && (
               <span className={cn('inline-flex whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold', buyer === 'waiting' ? 'bg-warning/15 text-warning' : 'bg-success/15 text-success')}>
                 {tList(`buyerDetails.badge.${buyer}`)}

@@ -658,7 +658,8 @@
     "profileOrder": {
       "badge": "Profile order",
       "banner": "A customer created this draft by ordering from your public profile. Check the items and prices, then issue it. Nothing was sent to the customer."
-    }
+    },
+    "marketplaceBadge": "Marketplace"
   },
   "publicInvoice": {
     "title": "Invoice {number}",
@@ -1871,6 +1872,10 @@
         "eet": {
           "title": "EET",
           "description": "Recording cash sales (EET 2.0)"
+        },
+        "marketplaces": {
+          "title": "Marketplaces",
+          "description": "Allegro, Kaufland and eMAG orders as invoices"
         }
       },
       "managedByAdmins": "Company details, the team, the subscription and other company settings are managed by the owner or an admin."
@@ -3865,6 +3870,136 @@
         "eet_record_not_found": "Record not found.",
         "invalid_body": "Invalid data."
       }
+    },
+    "marketplaces": {
+      "title": "Marketplaces",
+      "description": "Paid orders from Allegro, Kaufland and eMAG turn into invoices on their own, and the issued invoice is uploaded back to the order.",
+      "loadError": "Could not load the marketplace settings.",
+      "connectedBanner": "{marketplace} is connected. New paid orders are fetched every 30 minutes.",
+      "draftsNote": "Orders become drafts for you to check. You can turn on automatic issuing for each connection; orders where we are unsure about VAT or the amount always stay drafts.",
+      "connectionsTitle": "Connected accounts",
+      "noConnections": "No marketplace connected yet.",
+      "connectTitle": "Connect a marketplace",
+      "noneOffered": "No marketplace is available on this server yet.",
+      "managersOnly": "The company owner or an admin can connect a marketplace.",
+      "saved": "Saved",
+      "syncDone": "Done. Drafts: {drafted}, issued: {issued}, failed: {failed}, uploaded: {uploaded}.",
+      "confirmDisconnect": "Disconnect this account? We delete the credentials and keep the order records, so no order is ever invoiced twice.",
+      "disconnected": "Disconnected",
+      "sandbox": "sandbox",
+      "capInvalid": "The daily limit must be between 1 and 500.",
+      "status": {
+        "active": "Active",
+        "pending": "Waiting to connect",
+        "error": "Error"
+      },
+      "paused": "Paused",
+      "lastSync": "Last fetched {date}",
+      "neverSynced": "Not fetched yet",
+      "syncNow": "Fetch now",
+      "disconnect": "Disconnect",
+      "reconnectHint": "Disconnect the account and connect it again.",
+      "enabled": "Fetch orders",
+      "enabledHint": "Turn off to pause fetching; the connection stays.",
+      "oss": "I am registered for OSS",
+      "ossHint": "Sales to consumers in other EU countries get the VAT rate of the customer’s country. You always check those invoices yourself.",
+      "autoIssue": "Issue invoices automatically",
+      "autoIssueHint": "Only for orders with nothing to check, and only up to the daily limit. Invoices are issued under your name.",
+      "autoIssueConfirm": "Turn on automatic issuing? Invoices get a number from your series and are uploaded to the order without your review.",
+      "dailyCap": "Daily limit",
+      "dailyCapHint": "Above the limit, orders become drafts.",
+      "showOrders": "Show recent orders",
+      "hideOrders": "Hide orders",
+      "noOrders": "No orders yet.",
+      "orders": {
+        "order": "Order",
+        "outcome": "Result",
+        "invoice": "Invoice",
+        "upload": "Upload",
+        "draft": "Draft"
+      },
+      "outcome": {
+        "drafted": "Draft",
+        "issued": "Issued",
+        "skipped": "Skipped",
+        "failed": "Failed"
+      },
+      "notes": {
+        "review_needed": "Needs a check, so it is a draft.",
+        "daily_cap": "Daily limit reached, so it is a draft.",
+        "no_issuer": "Whoever turned on automatic issuing is no longer an owner or admin.",
+        "issue_failed": "Issuing failed; the draft is kept.",
+        "cancelled": "Cancelled order.",
+        "marketplace_invoices": "The marketplace issues the invoice itself.",
+        "not_billable": "The order is not paid or ready to ship.",
+        "draft_failed": "Could not create the draft."
+      },
+      "reasons": {
+        "not_paid": "The order is not paid yet (cash on delivery or unknown payment).",
+        "buyer_country_missing": "The marketplace sent no customer country.",
+        "buyer_name_missing": "The customer’s name is missing.",
+        "company_without_vat_id": "The customer gave a company without a company ID or VAT ID.",
+        "eu_b2b_cross_border": "Business in another EU country: check the VAT ID in VIES and apply the reverse charge.",
+        "eu_b2c_cross_border": "Sale to a consumer in another EU country: check the distance-selling threshold and OSS.",
+        "oss_rate": "We used the standard VAT rate of the customer’s country (OSS); check it for these goods.",
+        "oss_rate_unknown": "We do not know the VAT rates of the customer’s country; fill in the OSS rate.",
+        "export_outside_eu": "Export outside the EU: zero VAT only with proof of export.",
+        "vat_rate_missing": "The marketplace gave no VAT rate; we used the standard rate.",
+        "vat_rate_unexpected": "The marketplace gave a VAT rate that does not apply to you; we used the standard rate.",
+        "shipping_mixed_rates": "The goods have different VAT rates; split the shipping between them.",
+        "total_mismatch": "The invoice total does not match what the customer paid.",
+        "rounding_difference": "The net prices cannot be rounded to exactly the amount paid.",
+        "no_lines": "The order has no items.",
+        "discount_applied": "The order has a discount or voucher; check the prices."
+      },
+      "upload": {
+        "pending": "Waiting",
+        "uploaded": "Uploaded",
+        "failed": "Failed",
+        "unsupported": "Not supported"
+      },
+      "intro": {
+        "allegro": "Sign in to Allegro and let Billanta read your orders and upload invoices to them. Works for allegro.pl, .cz, .sk and .hu.",
+        "kaufland": "You find the client key and secret key in the Kaufland Seller Portal under Account settings → API access.",
+        "emag": "Use an API user from eMAG Marketplace and add the address below to the IP whitelist in eMAG."
+      },
+      "emagIp": "IP address for the eMAG whitelist: {ip}",
+      "label": "Name (optional)",
+      "labelPlaceholder": "E.g. main shop",
+      "storefront": "Storefront",
+      "allStorefronts": "All",
+      "emagRegion": "Country",
+      "clientKey": "Client key",
+      "secretKey": "Secret key",
+      "username": "API user",
+      "password": "Password",
+      "useSandbox": "Allegro sandbox (test environment)",
+      "connectAllegro": "Connect with Allegro",
+      "connect": "Connect",
+      "invoiceSource": "{marketplace} order {order}",
+      "invoiceBanner": "This draft was made from a marketplace order. Check it, then issue it.",
+      "uploadFailedBanner": "The invoice could not be uploaded to the order on {marketplace}. Upload it there by hand.",
+      "errors": {
+        "generic": "Something went wrong. Please try again.",
+        "marketplace_not_configured": "This marketplace is not set up on the server.",
+        "marketplace_not_connected": "The account is not connected.",
+        "marketplace_state_invalid": "The connection expired or belongs to another company. Start again.",
+        "marketplace_access_denied": "You did not allow access on the marketplace.",
+        "marketplace_auth_failed": "The marketplace refused the sign-in. Check the details.",
+        "marketplace_unreachable": "The marketplace is not responding. Try again later.",
+        "marketplace_region_invalid": "Unknown country or storefront.",
+        "marketplace_credentials_missing": "Fill in both keys.",
+        "marketplace_auto_issue_forbidden": "Only an owner or admin can turn on automatic issuing.",
+        "marketplace_encryption_not_configured": "The server has no encryption key for credentials.",
+        "two_factor_required": "Turn on two-factor authentication first.",
+        "plan_required": "Marketplaces are part of the paid plans.",
+        "auth_expired": "Access has expired.",
+        "auth_failed": "The marketplace refused the credentials.",
+        "forbidden": "The marketplace refused access.",
+        "rate_limited": "The marketplace is limiting us for now; we will try again next time.",
+        "sync_failed": "Fetching failed.",
+        "api_error": "The marketplace returned an error."
+      }
     }
   },
   "billing": {
@@ -5431,7 +5566,8 @@
         "api": "API",
         "recurring": "Recurring invoice",
         "import": "Import",
-        "profile_order": "Profile order"
+        "profile_order": "Profile order",
+        "marketplace": "Marketplace"
       },
       "bankAccount": "Bank account",
       "attachments": "Has attachments",
