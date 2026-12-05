@@ -100,3 +100,6 @@ FROM faktur_app;
 -- EET records (0123) are evidence of a reported sale: a mistake is corrected
 -- with a negative record (§ 8 of the EET act), never by deleting the row.
 REVOKE DELETE ON eet_records FROM faktur_app;
+-- Marketplace orders (0129) are the record that an order was already invoiced.
+-- Deleting one would let the next sync invoice the order again.
+REVOKE DELETE ON marketplace_orders FROM faktur_app;

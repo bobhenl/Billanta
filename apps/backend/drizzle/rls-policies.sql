@@ -2459,3 +2459,28 @@ AS $$
 $$;
 REVOKE ALL ON FUNCTION list_eet_pending_tenant_ids() FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION list_eet_pending_tenant_ids() TO faktur_app;
+-- Migration 0129: marketplace connectors (src/marketplaces/).
+ALTER TABLE marketplace_connections ENABLE ROW LEVEL SECURITY;
+ALTER TABLE marketplace_connections FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON marketplace_connections;
+CREATE POLICY tenant_isolation ON marketplace_connections
+  USING (tenant_id = current_setting('app.current_tenant_id', true)::uuid)
+  WITH CHECK (tenant_id = current_setting('app.current_tenant_id', true)::uuid);
+ALTER TABLE marketplace_orders ENABLE ROW LEVEL SECURITY;
+ALTER TABLE marketplace_orders FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON marketplace_orders;
+CREATE POLICY tenant_isolation ON marketplace_orders
+  USING (tenant_id = current_setting('app.current_tenant_id', true)::uuid)
+  WITH CHECK (tenant_id = current_setting('app.current_tenant_id', true)::uuid);
+-- Companies with a connected marketplace, for MarketplaceSyncCron (same shape as list_tenant_ids).
+CREATE OR REPLACE FUNCTION list_marketplace_tenant_ids()
+RETURNS SETOF uuid
+LANGUAGE sql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+  SELECT DISTINCT c.tenant_id FROM marketplace_connections c JOIN tenants t ON t.id = c.tenant_id
+  WHERE c.enabled AND c.status = 'active' AND NOT t.is_demo;
+$$;
+REVOKE ALL ON FUNCTION list_marketplace_tenant_ids() FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION list_marketplace_tenant_ids() TO faktur_app;
