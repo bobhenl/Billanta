@@ -61,7 +61,7 @@ export function FilterFind({ placeholder, none }: { placeholder: string; none: s
               apply('');
             }
           }}
-          className="h-9 w-full rounded-lg border border-input bg-background pl-9 pr-3 text-sm outline-none focus:border-primary"
+          className="h-9 w-full rounded-lg border border-input bg-background pl-9 pr-3 text-sm max-sm:text-base outline-none focus:border-primary"
         />
       </label>
       {nothing && <p className="mt-2 text-sm text-muted-foreground">{none}</p>}

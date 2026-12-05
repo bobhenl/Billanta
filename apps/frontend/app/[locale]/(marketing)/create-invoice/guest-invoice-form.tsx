@@ -90,7 +90,7 @@ const TEMPLATE_PROFILE: Record<TemplateSlug, Profile> = {
 /** The four that change how people work; the rest live on the features page. */
 const SHOWCASE = ['recurring', 'reminders', 'bank', 'ai'] as const;
 
-const inputClass = 'w-full min-h-10 rounded-md border border-input bg-background px-3 py-2 text-sm outline-none ring-ring focus:ring-2';
+const inputClass = 'w-full min-h-10 rounded-md border border-input bg-background px-3 py-2 text-sm max-sm:text-base outline-none ring-ring focus:ring-2';
 const isoDate = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const num = (v: string) => Number(v.replace(',', '.').replace(/\s/g, ''));
 
@@ -133,6 +133,15 @@ export function GuestInvoiceForm({ dictate = false }: { dictate?: boolean }) {
   const bankCodeRef = useRef<HTMLInputElement>(null);
   /** IBAN and SWIFT opened by hand where the profile hides them. */
   const [showIntl, setShowIntl] = useState(false);
+  /** Phone width: the long lookup placeholder gets cut off there. */
+  const [narrow, setNarrow] = useState(false);
+  useEffect(() => {
+    const phone = window.matchMedia('(max-width: 639px)');
+    const apply = () => setNarrow(phone.matches);
+    apply();
+    phone.addEventListener('change', apply);
+    return () => phone.removeEventListener('change', apply);
+  }, []);
   /** Document type, payment method and language, folded away until the visitor needs them. */
   const [moreDoc, setMoreDoc] = useState(false);
   const [moreNote, setMoreNote] = useState(false);
@@ -385,7 +394,7 @@ export function GuestInvoiceForm({ dictate = false }: { dictate?: boolean }) {
           onChange={(name) => onChange({ ...value, name })}
           onPick={(hit) => onChange({ ...value, ...fromHit(hit) })}
           fetchHits={(q, part) => fetchPublicCompanyHits(q, null, part)}
-          placeholder={t('lookup.placeholder')}
+          placeholder={t(narrow ? 'lookup.placeholderShort' : 'lookup.placeholder')}
           ariaLabel={t('fields.name')}
           inputClassName={inputClass}
           required
@@ -490,7 +499,7 @@ export function GuestInvoiceForm({ dictate = false }: { dictate?: boolean }) {
             <Field
               label={t('fields.dueDate')}
               aside={
-                <span className="flex gap-2">
+                <span className="flex flex-wrap gap-x-3 gap-y-1">
                   {[7, 14, 30].map((d) => (
                     <button
                       key={d}
@@ -1150,12 +1159,14 @@ function Field({ label, hint, required, className, aside, children }: { label: s
       {aside ? (
         <span className="flex items-baseline justify-between gap-2">
           {head}
-          {aside}
+          <span className="hidden sm:contents">{aside}</span>
         </span>
       ) : (
         head
       )}
       {children}
+      {/* A half column on a phone has no room beside the label, so the shortcuts go under the input. */}
+      {aside && <span className="sm:hidden">{aside}</span>}
     </label>
   );
 }

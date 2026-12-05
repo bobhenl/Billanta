@@ -346,9 +346,20 @@ export function InvoicesTable({
   const cell = (row: InvoiceRow, column: Column) => {
     switch (column) {
       case 'number':
+        // The row and the phone card are click targets only; this link is what the keyboard,
+        // screen readers and Ctrl/middle-click reach. It stops the click so the row does not navigate twice.
         return (
           <span className="inline-flex items-center gap-1 whitespace-nowrap font-mono text-xs font-semibold">
-            {row.invoiceNumber ?? <span className="font-sans font-normal italic text-muted-foreground">{t('unnumbered')}</span>}
+            <Link
+              href={`/invoices/${row.id}`}
+              onClick={(e) => {
+                e.stopPropagation();
+                if (!e.ctrlKey && !e.metaKey && !e.shiftKey) startNavProgress();
+              }}
+              className="rounded-sm underline-offset-2 hover:underline"
+            >
+              {row.invoiceNumber ?? <span className="font-sans font-normal italic text-muted-foreground">{t('unnumbered')}</span>}
+            </Link>
             {/* Not the padlock: that one means "Skrýt detaily", this one who on the team sees it. */}
             <LockBadge level={row.accessLock} icon="person" />
           </span>
@@ -537,7 +548,7 @@ export function InvoicesTable({
       <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card md:hidden">
         {rows.length === 0 && <li>{empty}</li>}
         {sortedRows.map((row) => (
-          <li key={row.id} className={cn('flex items-center gap-2 px-3 py-3', selected.has(row.id) && 'bg-accent/40', row.status === 'cancelled' && 'opacity-60')}>
+          <li key={row.id} className={cn('flex flex-wrap items-center gap-2 px-3 py-3', selected.has(row.id) && 'bg-accent/40', row.status === 'cancelled' && 'opacity-60')}>
             {canEdit && (
               <input
                 type="checkbox"
@@ -575,6 +586,12 @@ export function InvoicesTable({
               </div>
             </div>
             <RowMenu row={row} inline={false} />
+            {row.source.startsWith('ai_') && row.status === 'pending_review' && (
+              <div className="flex w-full items-center gap-2 rounded-md bg-warning/10 px-2 py-1.5 text-xs font-medium text-warning">
+                <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{tList('aiDisclaimer')}</span>
+              </div>
+            )}
           </li>
         ))}
       </ul>
@@ -808,7 +825,8 @@ function RowMenu({ row, inline }: { row: InvoiceRow; inline: boolean }) {
     startTransition(async () => {
       const result = await fn();
       if (!result.ok) {
-        toast({ text: result.error === 'contact_email_sealed' ? tVaultRoot('emailSealed') : `${t('actionFailed')}: ${result.error}`, tone: 'err' });
+        const code = result.error;
+        toast({ text: code === 'contact_email_sealed' ? tVaultRoot('emailSealed') : t.has(`errors.${code}`) ? t(`errors.${code}`) : t('actionFailed'), tone: 'err' });
         return;
       }
       toast({ text: okText, tone: 'ok' });

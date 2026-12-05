@@ -296,6 +296,10 @@
       "title": "Compared with the alternatives",
       "lead": "More for free, a lower price and AI on every plan.",
       "more": "Full comparison with Fakturoid, iDoklad and others"
+    },
+    "notFound": {
+      "title": "This page isn't here",
+      "body": "The link may be old, or the address has a typo. Try one of these instead:"
     }
   },
   "dashboard": {
@@ -865,7 +869,14 @@
       "receiptKeptLocal": "The receipt stayed in your browser. It will be attached, encrypted, when you save.",
       "receiptWillEncrypt": "Will be attached encrypted when you save: {name}",
       "receiptNotStored": "The expense is saved, but the receipt could not be attached. Add it on the expense page.",
-      "reverseChargeHintForeign": "Enter the amount without VAT. You declare and deduct the tax yourself, and the document goes into section A.2 of the control statement."
+      "reverseChargeHintForeign": "Enter the amount without VAT. You declare and deduct the tax yourself, and the document goes into section A.2 of the control statement.",
+      "errors": {
+        "forbidden": "You don't have permission for this action.",
+        "visibility_owner_only": "Only the company owner can change this.",
+        "plan_required": "This action needs a higher plan."
+      },
+      "icoLabel": "Company ID (IČO)",
+      "dicLabel": "VAT ID"
     },
     "noTenant": "Set up your company first.",
     "loadError": "Could not load expenses",
@@ -4734,7 +4745,8 @@
         "oneAccountant": "1 + accountant",
         "tenAccountant": "10 + accountant",
         "ownPlan": "Up to 10, each on its own plan"
-      }
+      },
+      "swipe": "Swipe the table sideways to see every plan."
     },
     "compareCompetitors": "How Billanta compares with Fakturoid, iDoklad and others",
     "trialNote": "{days, plural, one {# day} other {# days}} of {plan} free, once per company ID (IČO). Then the company moves to Free by itself and the data stays.",
@@ -5634,7 +5646,20 @@
       },
       "privacyLink": "Lock access"
     },
-    "partnerDefaultShares": "default shares"
+    "partnerDefaultShares": "default shares",
+    "errors": {
+      "forbidden": "You don't have permission for this action.",
+      "visibility_owner_only": "Only the company owner can change this.",
+      "plan_required": "This action needs a higher plan.",
+      "draft_missing_customer": "The document has no customer yet. Add one and try again.",
+      "invoice_not_issued": "Issue the document first.",
+      "not_remindable": "This type of document doesn't get payment reminders.",
+      "amounts_sealed": "The document's amounts are encrypted, so the server can't do this with them.",
+      "currency_mismatch": "The payment is in a different currency than the document.",
+      "invoice_number_exhausted": "The number series has run out. Change its format in settings.",
+      "rate_limited": "Too many attempts in a short time. Try again in a moment."
+    },
+    "searchLabel": "Search documents"
   },
   "invite": {
     "title": "Team invitation",
@@ -7216,7 +7241,8 @@
       "where": "Only this browser keeps them, and it deletes them after 90 days – on a shared computer, use Forget them."
     },
     "lookup": {
-      "placeholder": "Company name or IČO – we fill in the rest"
+      "placeholder": "Company name or IČO – we fill in the rest",
+      "placeholderShort": "Company name or IČO"
     },
     "requiredLegend": "An asterisk * marks what this document must contain.",
     "addIbanSwift": "Add IBAN and SWIFT",

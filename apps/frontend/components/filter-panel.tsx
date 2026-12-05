@@ -6,7 +6,7 @@ import { DismissableDetails } from './dismissable-details';
 import { FilterFind } from './filter-find';
 
 /** Classes for the selects / inputs inside a filter panel. */
-export const filterFieldClass = 'mt-1 block h-9 rounded-lg border border-input bg-background px-2 text-sm text-foreground outline-none focus:border-primary';
+export const filterFieldClass = 'mt-1 block h-9 rounded-lg border border-input bg-background px-2 text-sm max-sm:text-base text-foreground outline-none focus:border-primary';
 
 /** A labelled field of the filter panel (`data-filter-field`: what the dialog's search shows or hides). */
 export function FilterField({ label, children }: { label: ReactNode; children: ReactNode }) {

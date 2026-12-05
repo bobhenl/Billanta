@@ -47,6 +47,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
     feature: t('compare.feature'),
     yes: t('compare.yes'),
     no: t('compare.no'),
+    swipe: t('compare.swipe'),
     groups: COMPARISON.map(({ group, rows }) => ({
       label: t(`compare.groups.${group}`),
       rows: rows.map(([row, cells]) => ({

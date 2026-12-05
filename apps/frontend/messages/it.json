@@ -296,6 +296,10 @@
       "title": "A confronto con le alternative",
       "lead": "Più funzioni gratis, un prezzo più basso e l'AI in ogni piano. Accanto a Fakturoid, iDoklad, SuperFaktura, Vyfakturuj e BitFaktura.",
       "more": "Confronto completo con Fakturoid, iDoklad e altri"
+    },
+    "notFound": {
+      "title": "Questa pagina non esiste",
+      "body": "Il link potrebbe essere vecchio o l'indirizzo contenere un refuso. Prova da qui:"
     }
   },
   "dashboard": {
@@ -865,7 +869,14 @@
       "receiptKeptLocal": "Lo scontrino è rimasto nel browser. Al salvataggio verrà allegato cifrato.",
       "receiptWillEncrypt": "Verrà allegato cifrato al salvataggio: {name}",
       "receiptNotStored": "La spesa è salvata, ma non è stato possibile allegare lo scontrino. Aggiungilo nella pagina della spesa.",
-      "reverseChargeHintForeign": "Inserisci l’importo senza IVA. L’imposta la dichiari e la detrai tu, e il documento va nella sezione A.2 della comunicazione di controllo."
+      "reverseChargeHintForeign": "Inserisci l’importo senza IVA. L’imposta la dichiari e la detrai tu, e il documento va nella sezione A.2 della comunicazione di controllo.",
+      "errors": {
+        "forbidden": "Non hai l'autorizzazione per questa azione.",
+        "visibility_owner_only": "Solo il titolare dell'azienda può modificarlo.",
+        "plan_required": "Questa azione richiede un piano superiore."
+      },
+      "icoLabel": "Numero di identificazione (IČO)",
+      "dicLabel": "Partita IVA"
     },
     "noTenant": "Configuri prima la Sua azienda.",
     "loadError": "Impossibile caricare le spese",
@@ -4734,7 +4745,8 @@
         "oneAccountant": "1 + commercialista",
         "tenAccountant": "10 + commercialista",
         "ownPlan": "Fino a 10, ognuna con il suo piano"
-      }
+      },
+      "swipe": "Scorri la tabella di lato per vedere tutti i piani."
     },
     "compareCompetitors": "Billanta a confronto con Fakturoid, iDoklad e altri",
     "trialNote": "{days, plural, one {# giorno} many {# giorni} other {# giorni}} di {plan} gratis, senza carta, una volta per numero di identificazione (IČO). La prova inizia quando l'azienda inserisce il proprio IČO e al termine passa automaticamente al piano Free. I dati restano.",
@@ -5634,7 +5646,20 @@
         "generic": "Non ha funzionato. Riprova."
       },
       "privacyLink": "Limita accesso"
-    }
+    },
+    "errors": {
+      "forbidden": "Non hai l'autorizzazione per questa azione.",
+      "visibility_owner_only": "Solo il titolare dell'azienda può modificarlo.",
+      "plan_required": "Questa azione richiede un piano superiore.",
+      "draft_missing_customer": "Il documento non ha ancora un cliente. Aggiungilo e riprova.",
+      "invoice_not_issued": "Emetti prima il documento.",
+      "not_remindable": "Per questo tipo di documento non si inviano solleciti.",
+      "amounts_sealed": "Gli importi del documento sono cifrati, quindi il server non può eseguire questa azione.",
+      "currency_mismatch": "Il pagamento è in una valuta diversa da quella del documento.",
+      "invoice_number_exhausted": "La serie di numerazione è esaurita. Modificane il formato nelle impostazioni.",
+      "rate_limited": "Troppi tentativi in poco tempo. Riprova tra un momento."
+    },
+    "searchLabel": "Cerca documenti"
   },
   "invite": {
     "title": "Invito al team",
@@ -7216,7 +7241,8 @@
       "where": "Le conserva solo questo browser, che le elimina dopo 90 giorni – su un computer condiviso usi Dimenticale."
     },
     "lookup": {
-      "placeholder": "Nome dell’azienda o IČO: il resto lo compiliamo noi"
+      "placeholder": "Nome dell’azienda o IČO: il resto lo compiliamo noi",
+      "placeholderShort": "Nome dell’azienda o IČO"
     },
     "requiredLegend": "L’asterisco * indica ciò che questo documento deve contenere.",
     "addIbanSwift": "Aggiungi IBAN e SWIFT",

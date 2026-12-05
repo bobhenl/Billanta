@@ -489,12 +489,16 @@ function DocList({ docs, showDue = false }: { docs: DashboardDoc[]; showDue?: bo
               <span title={tGloss(`status.${status}`)} className={cn('hidden shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold sm:inline-flex', STATUS_BADGE_CLASSES[status])}>
                 {status === 'overdue' ? tDoc('overdue') : tStatus(status)}
               </span>
-              <span className="w-28 shrink-0 text-right font-semibold tabular-nums">
+              <span className="flex w-28 shrink-0 flex-col items-end text-right font-semibold tabular-nums">
                 {doc.total == null ? (
                   <SealedTotal cipher={doc.encAmounts} currency={doc.currency} compact />
                 ) : (
                   <span className="amount">{formatMoney(doc.total, doc.currency, locale)}</span>
                 )}
+                {/* The full badge does not fit next to the amount on phones, so it sits under it, smaller. */}
+                <span title={tGloss(`status.${status}`)} className={cn('mt-0.5 inline-flex rounded-full px-1.5 py-px text-[10px] font-semibold leading-4 sm:hidden', STATUS_BADGE_CLASSES[status])}>
+                  {status === 'overdue' ? tDoc('overdue') : tStatus(status)}
+                </span>
               </span>
             </Link>
           </li>

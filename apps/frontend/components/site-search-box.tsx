@@ -90,7 +90,7 @@ export function SiteSearchBox({ defaultValue }: { defaultValue: string }) {
           aria-controls={listId}
           aria-autocomplete="list"
           aria-activedescendant={showList && active >= 0 ? `${listId}-${active}` : undefined}
-          className="h-11 w-full rounded-md border border-input bg-background pl-9 pr-3 text-sm outline-none focus:border-primary"
+          className="h-11 w-full rounded-md border border-input bg-background pl-9 pr-3 text-sm max-sm:text-base outline-none focus:border-primary"
         />
       </label>
       {showList && (

@@ -296,6 +296,10 @@
       "title": "Összevetve az alternatívákkal",
       "lead": "Több funkció ingyen, alacsonyabb ár és MI minden csomagban. A Fakturoid, az iDoklad, a SuperFaktura, a Vyfakturuj és a BitFaktura mellett.",
       "more": "Teljes összehasonlítás a Fakturoiddal, az iDokladdal és a többiekkel"
+    },
+    "notFound": {
+      "title": "Ez az oldal nem található",
+      "body": "Lehet, hogy a link régi, vagy elírás van a címben. Próbálja innen:"
     }
   },
   "dashboard": {
@@ -865,7 +869,14 @@
       "receiptKeptLocal": "A blokk a böngészőben maradt. Mentéskor titkosítva csatoljuk a költséghez.",
       "receiptWillEncrypt": "Mentéskor titkosítva csatoljuk: {name}",
       "receiptNotStored": "A költség mentve, de a blokkot nem sikerült csatolni. Adja hozzá a költség részleteinél.",
-      "reverseChargeHintForeign": "Adja meg az összeget áfa nélkül. Az adót Ön vallja be és vonja le, a bizonylat az ellenőrző jelentés A.2 szakaszába kerül."
+      "reverseChargeHintForeign": "Adja meg az összeget áfa nélkül. Az adót Ön vallja be és vonja le, a bizonylat az ellenőrző jelentés A.2 szakaszába kerül.",
+      "errors": {
+        "forbidden": "Ehhez a művelethez nincs jogosultsága.",
+        "visibility_owner_only": "Ezt csak a cég tulajdonosa módosíthatja.",
+        "plan_required": "Ehhez a művelethez magasabb csomag kell."
+      },
+      "icoLabel": "Cégazonosító (IČO)",
+      "dicLabel": "Közösségi adószám"
     },
     "noTenant": "Először állítsa be a cégét.",
     "loadError": "A költségeket nem sikerült betölteni",
@@ -4734,7 +4745,8 @@
         "oneAccountant": "1 + könyvelő",
         "tenAccountant": "10 + könyvelő",
         "ownPlan": "Legfeljebb 10, mindegyik saját csomaggal"
-      }
+      },
+      "swipe": "Húzza oldalra a táblázatot, hogy minden csomagot lásson."
     },
     "compareCompetitors": "Így teljesít a Billanta a Fakturoiddal, az iDokladdal és a többiekkel szemben",
     "trialNote": "A {plan} csomag {days, plural, one {# napig} other {# napig}} ingyenes, bankkártya nélkül, cégazonosítónként (IČO) egyszer. A próbaidőszak akkor indul, amikor a cég megadja az IČO-ját, utána magától átvált a Free csomagra. Az adatai megmaradnak.",
@@ -5634,7 +5646,20 @@
       },
       "privacyLink": "Hozzáférés zárolása"
     },
-    "partnerDefaultShares": "alapértelmezett arányok"
+    "partnerDefaultShares": "alapértelmezett arányok",
+    "errors": {
+      "forbidden": "Ehhez a művelethez nincs jogosultsága.",
+      "visibility_owner_only": "Ezt csak a cég tulajdonosa módosíthatja.",
+      "plan_required": "Ehhez a művelethez magasabb csomag kell.",
+      "draft_missing_customer": "A bizonylatnak még nincs vevője. Adja meg, és próbálja újra.",
+      "invoice_not_issued": "Először állítsa ki a bizonylatot.",
+      "not_remindable": "Ehhez a bizonylattípushoz nem küldünk fizetési emlékeztetőt.",
+      "amounts_sealed": "A bizonylat összegei titkosítottak, ezért a szerver ezt nem tudja elvégezni.",
+      "currency_mismatch": "A fizetés más pénznemben van, mint a bizonylat.",
+      "invoice_number_exhausted": "A sorszámtartomány elfogyott. Módosítsa a formátumát a beállításokban.",
+      "rate_limited": "Túl sok próbálkozás rövid idő alatt. Próbálja újra egy kicsit később."
+    },
+    "searchLabel": "Bizonylatok keresése"
   },
   "invite": {
     "title": "Meghívás a csapatba",
@@ -7216,7 +7241,8 @@
       "where": "Csak ez a böngésző őrzi őket, és 90 nap után törli – közös számítógépen használja az Elfelejtés gombot."
     },
     "lookup": {
-      "placeholder": "Cégnév vagy IČO – a többit mi kitöltjük"
+      "placeholder": "Cégnév vagy IČO – a többit mi kitöltjük",
+      "placeholderShort": "Cégnév vagy IČO"
     },
     "requiredLegend": "A csillag * jelöli, mit kell tartalmaznia ennek a bizonylatnak.",
     "addIbanSwift": "IBAN és SWIFT hozzáadása",

@@ -176,9 +176,11 @@ export function InvoiceActions({
   const { requestUnlock } = useVault();
   // Důvěrný režim: tick to attach the PDF/ISDOC drawn here; they pass through the server once.
   const [attachSealed, setAttachSealed] = useState(false);
+  /** A backend code we have words for, or the generic line; raw codes and English server messages stay out of toasts. */
+  const errorText = (code: string) => (t.has(`errors.${code}`) ? t(`errors.${code}`) : t('actionFailed'));
   const sealedError = (error: unknown) =>
     toast({
-      text: error instanceof DocumentError && error.message === 'confidential_content' ? tVault('blocked') : `${t('actionFailed')}: ${error instanceof Error ? error.message : String(error)}`,
+      text: error instanceof DocumentError && error.message === 'confidential_content' ? tVault('blocked') : errorText(error instanceof Error ? error.message : String(error)),
       tone: 'err'
     });
 
@@ -242,7 +244,7 @@ export function InvoiceActions({
               ? tVaultRoot('emailSealed')
               : result.error === 'record_read_only'
                 ? tLock('errors.record_read_only')
-                : `${t('actionFailed')}: ${result.error}`;
+                : errorText(result.error);
         toast({ text, tone: 'err' });
         return;
       }

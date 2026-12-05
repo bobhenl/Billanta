@@ -414,17 +414,19 @@ export default async function InvoicesPage(props: { searchParams: Promise<Filter
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-2">
-        <form action="" className="relative w-full sm:max-w-xs">
+        <form action="" role="search" className="relative w-full sm:max-w-xs">
           {filters.type && <input type="hidden" name="type" value={filters.type} />}
           {filters.status && <input type="hidden" name="status" value={filters.status} />}
           {PANEL_KEYS.map((k) => filters[k] && <input key={k} type="hidden" name={k} value={filters[k]} />)}
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <input
+            type="search"
             name="q"
             data-page-search
             defaultValue={filters.q}
+            aria-label={tDoc('searchLabel')}
             placeholder={tDoc('searchPlaceholder')}
-            className="w-full rounded-full border border-input bg-background py-2 pl-9 pr-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
+            className="w-full rounded-full border border-input bg-background py-2 pl-9 pr-3 text-sm max-sm:text-base outline-none focus:border-primary focus:ring-2 focus:ring-primary/20"
           />
         </form>
         {/* One swipeable row on a phone instead of three wrapped ones. */}

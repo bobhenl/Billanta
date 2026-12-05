@@ -163,7 +163,11 @@ export function SignupForm({ audience = null }: { audience?: 'accountant' | 'tea
             checked; `t.rich` renders the `<tos>` and `<dpa>` tags from the
             message catalog as links to /legal/terms and /legal/dpa. The
             label also confirms the user signs up as a business (B2B only). */}
-        <label htmlFor="tosAccepted" className="flex items-start gap-2 text-sm text-muted-foreground">
+        {/* The whole bordered box is the tap target, not just the 16px box. */}
+        <label
+          htmlFor="tosAccepted"
+          className="flex cursor-pointer items-start gap-3 rounded-lg border border-border p-3 text-sm text-muted-foreground transition-colors hover:bg-accent/40 has-[:checked]:border-primary/50 has-[:checked]:bg-accent/40"
+        >
           <input
             id="tosAccepted"
             name="tosAccepted"
@@ -171,7 +175,7 @@ export function SignupForm({ audience = null }: { audience?: 'accountant' | 'tea
             required
             checked={tosAccepted}
             onChange={(event) => setTosAccepted(event.target.checked)}
-            className="mt-0.5 h-4 w-4 rounded border-input"
+            className="mt-px h-5 w-5 shrink-0 cursor-pointer accent-primary"
           />
           <span>
             {t.rich('tosLabel', {
@@ -203,25 +207,25 @@ export function SignupForm({ audience = null }: { audience?: 'accountant' | 'tea
         <details className="border-t border-border pt-3" open={managesClients || isTeacher}>
           <summary className="cursor-pointer text-sm text-muted-foreground hover:text-foreground">{t('aboutYouLegend')}</summary>
           <div className="mt-3 flex flex-col gap-2">
-          <label htmlFor="managesClients" className="flex items-start gap-2 text-sm text-muted-foreground">
+          <label htmlFor="managesClients" className="flex cursor-pointer items-start gap-3 py-1 text-sm text-muted-foreground">
             <input
               id="managesClients"
               name="managesClients"
               type="checkbox"
               checked={managesClients}
               onChange={(event) => setManagesClients(event.target.checked)}
-              className="mt-0.5 h-4 w-4 rounded border-input"
+              className="mt-px h-5 w-5 shrink-0 cursor-pointer accent-primary"
             />
             <span>{t('managesClientsLabel')}</span>
           </label>
-          <label htmlFor="isTeacher" className="flex items-start gap-2 text-sm text-muted-foreground">
+          <label htmlFor="isTeacher" className="flex cursor-pointer items-start gap-3 py-1 text-sm text-muted-foreground">
             <input
               id="isTeacher"
               name="isTeacher"
               type="checkbox"
               checked={isTeacher}
               onChange={(event) => setIsTeacher(event.target.checked)}
-              className="mt-0.5 h-4 w-4 rounded border-input"
+              className="mt-px h-5 w-5 shrink-0 cursor-pointer accent-primary"
             />
             <span>{t('isTeacherLabel')}</span>
           </label>

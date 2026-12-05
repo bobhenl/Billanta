@@ -9,7 +9,7 @@ import { toast } from '@/components/toaster';
 import { formatMinutes, parseDuration, type Project, type TimeEntry } from '@/lib/time-ui';
 import { createEntry, updateEntry } from './actions';
 
-const field = 'h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20';
+const field = 'h-10 w-full rounded-lg border border-input bg-background px-3 text-sm max-sm:text-base outline-none focus:border-primary focus:ring-2 focus:ring-primary/20';
 const label = 'mb-1 block text-xs font-semibold text-muted-foreground';
 
 const pad = (n: number) => String(n).padStart(2, '0');

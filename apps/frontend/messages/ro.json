@@ -296,6 +296,10 @@
       "title": "Comparație cu alternativele",
       "lead": "Mai mult gratuit, un preț mai mic și AI pe fiecare plan. Alături de Fakturoid, iDoklad, SuperFaktura, Vyfakturuj și BitFaktura.",
       "more": "Comparație completă cu Fakturoid, iDoklad și alții"
+    },
+    "notFound": {
+      "title": "Această pagină nu există",
+      "body": "Linkul poate fi vechi sau adresa are o greșeală. Încercați de aici:"
     }
   },
   "dashboard": {
@@ -865,7 +869,14 @@
       "receiptKeptLocal": "Bonul a rămas în browser. La salvare va fi atașat criptat.",
       "receiptWillEncrypt": "Va fi atașat criptat la salvare: {name}",
       "receiptNotStored": "Cheltuiala este salvată, dar bonul nu a putut fi atașat. Adăugați-l pe pagina cheltuielii.",
-      "reverseChargeHintForeign": "Introduceți suma fără TVA. Declarați și deduceți taxa dvs., iar documentul intră în secțiunea A.2 a declarației de control."
+      "reverseChargeHintForeign": "Introduceți suma fără TVA. Declarați și deduceți taxa dvs., iar documentul intră în secțiunea A.2 a declarației de control.",
+      "errors": {
+        "forbidden": "Nu aveți permisiunea pentru această acțiune.",
+        "visibility_owner_only": "Doar proprietarul firmei poate modifica acest lucru.",
+        "plan_required": "Această acțiune necesită un plan superior."
+      },
+      "icoLabel": "Cod de identificare (IČO)",
+      "dicLabel": "Cod de TVA"
     },
     "noTenant": "Configurați mai întâi firma.",
     "loadError": "Cheltuielile nu au putut fi încărcate",
@@ -4734,7 +4745,8 @@
         "oneAccountant": "1 + contabil",
         "tenAccountant": "10 + contabil",
         "ownPlan": "Până la 10, fiecare cu planul ei"
-      }
+      },
+      "swipe": "Glisați tabelul lateral pentru a vedea toate planurile."
     },
     "compareCompetitors": "Cum se compară Billanta cu Fakturoid, iDoklad și alții",
     "trialNote": "{days, plural, one {# zi} few {# zile} other {# de zile}} de {plan} gratuit, fără card, o singură dată per cod de identificare (IČO). Perioada de probă începe când firma își completează IČO, iar apoi trece singură la Free. Datele rămân.",
@@ -5634,7 +5646,20 @@
       },
       "privacyLink": "Restricționează accesul"
     },
-    "partnerDefaultShares": "cote implicite"
+    "partnerDefaultShares": "cote implicite",
+    "errors": {
+      "forbidden": "Nu aveți permisiunea pentru această acțiune.",
+      "visibility_owner_only": "Doar proprietarul firmei poate modifica acest lucru.",
+      "plan_required": "Această acțiune necesită un plan superior.",
+      "draft_missing_customer": "Documentul nu are încă un client. Adăugați-l și încercați din nou.",
+      "invoice_not_issued": "Emiteți mai întâi documentul.",
+      "not_remindable": "Pentru acest tip de document nu se trimit mementouri de plată.",
+      "amounts_sealed": "Sumele documentului sunt criptate, așa că serverul nu poate face această acțiune.",
+      "currency_mismatch": "Plata este într-o altă monedă decât documentul.",
+      "invoice_number_exhausted": "Seria de numerotare s-a epuizat. Modificați-i formatul în setări.",
+      "rate_limited": "Prea multe încercări într-un timp scurt. Încercați din nou peste puțin timp."
+    },
+    "searchLabel": "Căutați documente"
   },
   "invite": {
     "title": "Invitație în echipă",
@@ -7216,7 +7241,8 @@
       "where": "Le păstrează doar acest browser și le șterge după 90 de zile – pe un calculator partajat folosiți Uitați-le."
     },
     "lookup": {
-      "placeholder": "Numele firmei sau IČO – restul îl completăm noi"
+      "placeholder": "Numele firmei sau IČO – restul îl completăm noi",
+      "placeholderShort": "Numele firmei sau IČO"
     },
     "requiredLegend": "Un asterisc * marchează ce trebuie să conțină acest document.",
     "addIbanSwift": "Adăugați IBAN și SWIFT",

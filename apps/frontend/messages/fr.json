@@ -296,6 +296,10 @@
       "title": "Face aux alternatives",
       "lead": "Plus de fonctions gratuites, un prix plus bas et l’IA dans toutes les formules. Comparé à Fakturoid, iDoklad, SuperFaktura, Vyfakturuj et BitFaktura.",
       "more": "Comparatif complet avec Fakturoid, iDoklad et les autres"
+    },
+    "notFound": {
+      "title": "Cette page n'existe pas",
+      "body": "Le lien est peut-être ancien ou l'adresse contient une faute. Essayez plutôt :"
     }
   },
   "dashboard": {
@@ -865,7 +869,14 @@
       "receiptKeptLocal": "Le ticket est resté dans votre navigateur. Il sera joint, chiffré, à l’enregistrement.",
       "receiptWillEncrypt": "Sera joint chiffré à l’enregistrement : {name}",
       "receiptNotStored": "La dépense est enregistrée, mais le ticket n’a pas pu être joint. Ajoutez-le sur la page de la dépense.",
-      "reverseChargeHintForeign": "Saisissez le montant hors TVA. Vous déclarez et déduisez la taxe vous-même, et la pièce va dans la section A.2 du relevé de contrôle."
+      "reverseChargeHintForeign": "Saisissez le montant hors TVA. Vous déclarez et déduisez la taxe vous-même, et la pièce va dans la section A.2 du relevé de contrôle.",
+      "errors": {
+        "forbidden": "Vous n'avez pas l'autorisation pour cette action.",
+        "visibility_owner_only": "Seul le propriétaire de l'entreprise peut modifier ceci.",
+        "plan_required": "Cette action nécessite une offre supérieure."
+      },
+      "icoLabel": "Numéro d’entreprise (IČO)",
+      "dicLabel": "Numéro de TVA"
     },
     "noTenant": "Configurez d’abord votre entreprise.",
     "loadError": "Impossible de charger les dépenses",
@@ -4734,7 +4745,8 @@
         "oneAccountant": "1 + comptable",
         "tenAccountant": "10 + comptable",
         "ownPlan": "Jusqu’à 10, chacune avec sa formule"
-      }
+      },
+      "swipe": "Faites défiler le tableau sur le côté pour voir toutes les offres."
     },
     "compareCompetitors": "Billanta face à Fakturoid, iDoklad et les autres",
     "trialNote": "{days, plural, one {# jour} other {# jours}} de {plan} offerts, sans carte bancaire, une seule fois par numéro d’entreprise (IČO). L’essai démarre lorsque l’entreprise renseigne son IČO, puis bascule automatiquement sur Free. Vos données sont conservées.",
@@ -5634,7 +5646,20 @@
         "generic": "Cela n'a pas fonctionné. Veuillez réessayer."
       },
       "privacyLink": "Restreindre l’accès"
-    }
+    },
+    "errors": {
+      "forbidden": "Vous n'avez pas l'autorisation pour cette action.",
+      "visibility_owner_only": "Seul le propriétaire de l'entreprise peut modifier ceci.",
+      "plan_required": "Cette action nécessite une offre supérieure.",
+      "draft_missing_customer": "Le document n'a pas encore de client. Ajoutez-en un et réessayez.",
+      "invoice_not_issued": "Émettez d'abord le document.",
+      "not_remindable": "Ce type de document ne reçoit pas de relance.",
+      "amounts_sealed": "Les montants du document sont chiffrés, le serveur ne peut donc pas effectuer cette action.",
+      "currency_mismatch": "Le paiement est dans une autre devise que le document.",
+      "invoice_number_exhausted": "La série de numéros est épuisée. Modifiez son format dans les paramètres.",
+      "rate_limited": "Trop de tentatives en peu de temps. Réessayez dans un instant."
+    },
+    "searchLabel": "Rechercher des documents"
   },
   "invite": {
     "title": "Invitation dans l’équipe",
@@ -7216,7 +7241,8 @@
       "where": "Seul ce navigateur les conserve, et il les supprime après 90 jours – sur un ordinateur partagé, utilisez Les oublier."
     },
     "lookup": {
-      "placeholder": "Nom de l’entreprise ou IČO – nous complétons le reste"
+      "placeholder": "Nom de l’entreprise ou IČO – nous complétons le reste",
+      "placeholderShort": "Nom de l’entreprise ou IČO"
     },
     "requiredLegend": "Un astérisque * signale ce que ce document doit contenir.",
     "addIbanSwift": "Ajouter l’IBAN et le SWIFT",

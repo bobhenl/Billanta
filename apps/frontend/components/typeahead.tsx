@@ -181,7 +181,7 @@ export function Typeahead<T>({
           }
         }}
         className={cn(
-          'h-10 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-ring/30',
+          'h-10 w-full rounded-lg border border-input bg-background px-3 text-sm max-sm:text-base outline-none transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-ring/30',
           inputClassName
         )}
       />

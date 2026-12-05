@@ -262,7 +262,7 @@ export function BankConnections({
   };
 
   const inputClass =
-    'h-10 w-full rounded-lg border border-input bg-background px-3 text-sm font-normal outline-none focus:border-primary focus:ring-2 focus:ring-primary/20';
+    'h-10 w-full rounded-lg border border-input bg-background px-3 text-sm max-sm:text-base font-normal outline-none focus:border-primary focus:ring-2 focus:ring-primary/20';
   const softButton = 'rounded-full bg-muted px-3 py-1.5 text-xs font-semibold hover:bg-accent hover:text-primary disabled:opacity-60';
   // Sync is one split button: the main part syncs now, the chevron (PayPal, owner/admin)
   // opens the date picker for older history.

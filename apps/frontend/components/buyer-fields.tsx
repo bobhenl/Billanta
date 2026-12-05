@@ -19,7 +19,7 @@ const EU = new Set(['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 
 const KNOWN_ERRORS = ['ico_required', 'ico_format', 'ico_foreign', 'dic_format', 'email_required'];
 
 export const buyerInputClass =
-  'h-10 w-full rounded-md border border-input bg-background px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring aria-[invalid=true]:border-destructive';
+  'h-10 w-full rounded-md border border-input bg-background px-3 text-sm max-sm:text-base outline-none focus-visible:ring-2 focus-visible:ring-ring aria-[invalid=true]:border-destructive';
 
 export interface BuyerFieldsValue {
   isPerson: boolean;

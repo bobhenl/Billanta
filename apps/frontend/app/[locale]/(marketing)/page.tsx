@@ -16,6 +16,7 @@ import { notFound } from 'next/navigation';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { MarketingHeroSlides } from '@/components/marketing-hero-slides';
+import { FaqAccordion } from '@/components/segment-page';
 import { TEASER_ROW_KEYS, brandsFor, comparedAtLabel, rowsFor } from '@/lib/competitors';
 import { defaultCurrency, formatPlanPrice, startingPrice } from '@/lib/plans';
 import { jsonLd, publicPageMetadata } from '@/lib/seo';
@@ -282,22 +283,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <section id="faq" className="scroll-mt-16 border-b border-border py-12 sm:py-16">
         <div className="container max-w-3xl">
           <SectionHeading title={t('faq.title')} />
-          <div className="mt-8 divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
-            {FAQ_KEYS.map((key) => (
-              <details key={key} className="group">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-3.5 text-sm font-semibold [&::-webkit-details-marker]:hidden">
-                  <h3>{t(`faq.items.${key}.q`)}</h3>
-                  <span
-                    aria-hidden="true"
-                    className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-secondary text-muted-foreground transition-transform group-open:rotate-45"
-                  >
-                    +
-                  </span>
-                </summary>
-                <p className="px-4 pb-4 text-sm leading-relaxed text-muted-foreground">{t(`faq.items.${key}.a`, faqParams)}</p>
-              </details>
-            ))}
-          </div>
+          <FaqAccordion faq={FAQ_KEYS.map((key) => ({ q: t(`faq.items.${key}.q`), a: t(`faq.items.${key}.a`, faqParams) }))} className="mt-8" />
         </div>
       </section>
 

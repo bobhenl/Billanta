@@ -284,7 +284,8 @@ export function ExpenseForm({
       // Saving the form is the review a bank-rule draft waits for.
       const result = expense ? await updateExpense(expense.id, { ...input, needsReview: false }) : await createExpense(input);
       if (!result.ok) {
-        toast({ text: result.error === 'record_read_only' ? tLock('errors.record_read_only') : `${t('saveFailed')}: ${result.error}`, tone: 'err' });
+        const code = result.error;
+        toast({ text: code === 'record_read_only' ? tLock('errors.record_read_only') : t.has(`errors.${code}`) ? t(`errors.${code}`) : t('saveFailed'), tone: 'err' });
         return;
       }
       toast({ text: t('saved'), tone: 'ok' });
@@ -373,7 +374,6 @@ export function ExpenseForm({
         ref={fileRef}
         type="file"
         accept="image/jpeg,image/png,image/webp,image/gif,application/pdf"
-        capture="environment"
         className="hidden"
         onChange={(e) => {
           const file = e.target.files?.[0];
@@ -428,7 +428,7 @@ export function ExpenseForm({
               </datalist>
             </label>
             <label className="block">
-              <span className={label}>IČO</span>
+              <span className={label}>{t('icoLabel')}</span>
               <input
                 className={field}
                 inputMode="numeric"
@@ -576,7 +576,7 @@ export function ExpenseForm({
           {isReverseCharge && !identified && <p className="mt-2 text-xs text-muted-foreground">{t('reverseChargeRequiredHint')}</p>}
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
             <label className="block">
-              <span className={label}>DIČ</span>
+              <span className={label}>{t('dicLabel')}</span>
               <input
                 className={field}
                 placeholder="CZ12345678"

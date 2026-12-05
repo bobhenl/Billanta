@@ -296,6 +296,10 @@
       "title": "Srovnání s konkurencí",
       "lead": "Víc zdarma, nižší cena a AI v každém tarifu.",
       "more": "Celé srovnání s Fakturoidem, iDokladem a dalšími"
+    },
+    "notFound": {
+      "title": "Tahle stránka tu není",
+      "body": "Odkaz je možná starý nebo v adrese chybí písmenko. Zkuste začít odsud:"
     }
   },
   "dashboard": {
@@ -865,7 +869,14 @@
       "receiptKeptLocal": "Účtenka zůstala v prohlížeči. Po uložení se k nákladu přiloží zašifrovaná.",
       "receiptWillEncrypt": "Po uložení se přiloží zašifrovaná: {name}",
       "receiptNotStored": "Náklad je uložený, ale účtenku se nepodařilo přiložit. Přidejte ji v detailu nákladu.",
-      "reverseChargeHintForeign": "Zadejte částku bez DPH. Daň přiznáte i odečtete vy a doklad půjde do oddílu A.2 kontrolního hlášení."
+      "reverseChargeHintForeign": "Zadejte částku bez DPH. Daň přiznáte i odečtete vy a doklad půjde do oddílu A.2 kontrolního hlášení.",
+      "errors": {
+        "forbidden": "Na tuto akci nemáte oprávnění.",
+        "visibility_owner_only": "Tohle může změnit jen vlastník firmy.",
+        "plan_required": "Tahle akce je dostupná od vyššího tarifu."
+      },
+      "icoLabel": "IČO",
+      "dicLabel": "DIČ"
     },
     "noTenant": "Nejdřív je potřeba založit firmu.",
     "loadError": "Výdaje se nepodařilo načíst",
@@ -4734,7 +4745,8 @@
         "oneAccountant": "1 + účetní",
         "tenAccountant": "10 + účetní",
         "ownPlan": "Až 10, každá má svůj tarif"
-      }
+      },
+      "swipe": "Tabulku posuňte do strany, uvidíte všechny tarify."
     },
     "compareCompetitors": "Jak si Billanta stojí proti Fakturoidu, iDokladu a dalším",
     "trialNote": "{days, plural, one {# den} few {# dny} other {# dní}} tarifu {plan} zdarma, jednou pro každé IČO. Pak firma sama přejde na Zdarma a data zůstanou.",
@@ -5634,7 +5646,20 @@
       },
       "privacyLink": "Zamknout přístup"
     },
-    "partnerDefaultShares": "výchozí podíly"
+    "partnerDefaultShares": "výchozí podíly",
+    "errors": {
+      "forbidden": "Na tuto akci nemáte oprávnění.",
+      "visibility_owner_only": "Tohle může změnit jen vlastník firmy.",
+      "plan_required": "Tahle akce je dostupná od vyššího tarifu.",
+      "draft_missing_customer": "Doklad zatím nemá odběratele. Doplňte ho a zkuste to znovu.",
+      "invoice_not_issued": "Nejdřív doklad vystavte.",
+      "not_remindable": "K tomuto typu dokladu se upomínka neposílá.",
+      "amounts_sealed": "Částky dokladu jsou zašifrované a server s nimi tuto akci neudělá.",
+      "currency_mismatch": "Platba je v jiné měně než doklad.",
+      "invoice_number_exhausted": "Číselná řada je vyčerpaná. Upravte její formát v nastavení.",
+      "rate_limited": "Příliš mnoho pokusů za krátkou dobu. Zkuste to za chvíli."
+    },
+    "searchLabel": "Hledat doklady"
   },
   "invite": {
     "title": "Pozvánka do týmu",
@@ -7216,7 +7241,8 @@
       "where": "Pamatuje si je jen tento prohlížeč a po 90 dnech je sám smaže – na sdíleném počítači je smažte tlačítkem Zapomenout."
     },
     "lookup": {
-      "placeholder": "Název firmy nebo IČO – doplníme z registru"
+      "placeholder": "Název firmy nebo IČO – doplníme z registru",
+      "placeholderShort": "Název firmy nebo IČO"
     },
     "requiredLegend": "Hvězdička * označuje údaje, které tento doklad musí obsahovat.",
     "addIbanSwift": "Přidat IBAN a SWIFT",
