@@ -7,10 +7,19 @@ import { Injectable, Logger } from "@nestjs/common";
 import {
   BILINGUAL_SEPARATOR,
   czechAccountToIban,
+  epcQrPayload,
   generateQrInvoiceString,
   generateSpaydString,
+  isEuCrossBorderReverseCharge,
   isEuReverseChargeService,
+  isLegacyCountry,
+  localized,
   paymentQrScheme,
+  paymentQrSchemeFor,
+  reverseChargeWording,
+  smallBusinessNote,
+  taxIdFields,
+  taxIdLabel,
   qrInvoiceForSpayd,
   renderInvoicePdf,
   renderLetterPdf,
@@ -31,7 +40,7 @@ import { pdfAccentOf, pdfQrDueDateOf, pdfQrModeOf, pdfSecondLanguageOf, tintOf, 
 import { invoiceLinkOf } from "../public-links/public-link";
 import { rateLineLabel } from "./exchange-rate-mode";
 import { BRAND_NAME, brandCreditFor, brandCreditUrl, CREDIT_LABELS, siteUrl } from "./brand-credit";
-import { tenantCountry, tenantHomeCurrencyOf } from "../tenants/home-currency";
+import { tenantCountry, tenantHomeCurrencyOf, tenantTaxCountry } from "../tenants/home-currency";
 import { assertServerReadable, printedTexts } from "../vault/sealed";
 import { amountsSealed, assertAmountsReadable } from "../vault/sealed-amounts";
 import { documentBuyerTexts } from "../vault/vault-email";
@@ -62,6 +71,22 @@ export function reverseChargeNoteKind(
   contact?: Pick<ContactRow, "ico" | "dic" | "isPerson" | "addressCountry">,
 ): "eu" | "domestic" | null {
   const taxDocument = invoice.documentType === "invoice" || invoice.documentType === "credit_note";
+  const country = tenantTaxCountry(tenant);
+  if (!isLegacyCountry(country)) {
+    // A pack country: the buyer must quote a VAT ID for the supply to shift
+    // the VAT (art. 196 of Directive 2006/112/EC), and there is no § 92a.
+    const eu =
+      taxDocument &&
+      isEuCrossBorderReverseCharge({
+        sellerCountry: country,
+        sellerVatRegistered: tenant.vatStatus !== "non_payer",
+        buyerCountry: contact?.addressCountry,
+        buyerVatId: contact?.dic,
+        buyerIsPerson: contact?.isPerson,
+      });
+    if (eu && (invoice.reverseCharge || tenant.vatStatus === "identified")) return "eu";
+    return invoice.reverseCharge ? "domestic" : null;
+  }
   const customer = contact
     ? { ico: contact.ico ?? undefined, dic: contact.dic ?? undefined, isPerson: contact.isPerson, address: { countryCode: contact.addressCountry } }
     : undefined;
@@ -137,6 +162,7 @@ const L = {
     totalQuote: "Celkem",
     qr: "QR platba",
     qrPayBySquare: "PAY by square",
+    qrEpc: "QR platba SEPA",
     qrInvoice: "QR Faktura",
     qrLink: "Faktura online",
     qrAfterIssue: "QR platba se doplní po vystavení",
@@ -203,6 +229,7 @@ const L = {
     totalQuote: "Spolu",
     qr: "QR platba",
     qrPayBySquare: "PAY by square",
+    qrEpc: "QR platba SEPA",
     qrInvoice: "QR faktúra",
     qrLink: "Faktúra online",
     qrAfterIssue: "QR platba sa doplní po vystavení",
@@ -268,6 +295,7 @@ const L = {
     totalQuote: "Total",
     qr: "QR payment",
     qrPayBySquare: "PAY by square",
+    qrEpc: "SEPA QR payment",
     qrInvoice: "QR invoice",
     qrLink: "Invoice online",
     qrAfterIssue: "QR payment is added once issued",
@@ -398,7 +426,14 @@ export class InvoicePdfService {
       qrMode === "auto_link" && invoice.documentType !== "quote" && !tenant.isDemo && !draft ? await this.buildLinkQr(invoice, tenant, lang) : null;
     // A draft gets no code anyone could pay, but its preview keeps the code's place.
     const qrPending =
-      draft && payable && invoice.documentType !== "quote" && !tenant.isDemo && qrMode !== "off" && invoice.paymentMethod === "bank_transfer";
+      draft &&
+      payable &&
+      invoice.documentType !== "quote" &&
+      !tenant.isDemo &&
+      qrMode !== "off" &&
+      invoice.paymentMethod === "bank_transfer" &&
+      // A pack country gets a code only for a euro invoice (EPC), so its draft keeps no place for one otherwise.
+      (isLegacyCountry(tenantTaxCountry(tenant)) || invoice.currency === "EUR");
 
     // With the credit switched off the document carries no trace of Billanta, metadata included.
     const credit = brandCreditFor(tenant, lang, "pdf");
@@ -424,7 +459,9 @@ export class InvoicePdfService {
     const qrLabel = qr
       ? qr.kind === "pay_by_square"
         ? t.qrPayBySquare
-        : (qr.kind === "spayd" ? t.qr : qr.kind === "link" ? t.qrLink : t.qrInvoice).toUpperCase()
+        : qr.kind === "epc"
+          ? t.qrEpc.toUpperCase()
+          : (qr.kind === "spayd" ? t.qr : qr.kind === "link" ? t.qrLink : t.qrInvoice).toUpperCase()
       : "";
     // A draft made from a payment is paid already: once issued it gets the QR invoice, not a payment code.
     const paidDraft = Number(invoice.amountPaid ?? 0) >= totals.totalWithVat;
@@ -475,7 +512,7 @@ export class InvoicePdfService {
         linkQr: linkQr ? { label: t.qrLink.toUpperCase(), png: pngDataUrl(linkQr) } : null,
       },
       notes: {
-        reverseCharge: this.reverseChargeNote(t, invoice, tenant, contact),
+        reverseCharge: this.reverseChargeNote(t, invoice, tenant, contact, lang),
         proforma: invoice.documentType === "proforma" ? t.proformaNote : null,
         paymentInstructions:
           invoice.documentType !== "quote" && invoice.paymentInstructions ? `${method}: ${fillTemplate(invoice.paymentInstructions, vars)}` : null,
@@ -500,7 +537,7 @@ export class InvoicePdfService {
               qr: wantsQr && qrMode !== "link" && invoice.status !== "paid" ? this.sealedQrPlan(t, invoice, contact, tenant) : null,
               // Drawn only when no payment code is (a paid document, or no bank transfer), as for plain amounts.
               invoiceQr:
-                wantsQr && qrMode !== "link" && qrMode !== "payment_only" && invoice.invoiceNumber
+                wantsQr && qrMode !== "link" && qrMode !== "payment_only" && invoice.invoiceNumber && isLegacyCountry(tenantTaxCountry(tenant))
                   ? { kind: "invoice", label: t.qrInvoice.toUpperCase(), params: this.sealedQrInvoicePlan(invoice, contact, tenant, invoice.dueDate) }
                   : null,
               // Filled in by the caller that reads invoice_sealed_payments (InvoicesService.pdfModel).
@@ -546,6 +583,8 @@ export class InvoicePdfService {
    * the QR Faktura plan, filled with the totals in the browser too.
    */
   private sealedQrPlan(t: (typeof L)[Lang], invoice: InvoiceRow, contact: ContactRow, tenant: TenantRow): SealedPdfQrPlan | null {
+    // The browser draws only SPAYD and PAY by square; a pack country's sealed document goes without a code.
+    if (!isLegacyCountry(tenantTaxCountry(tenant))) return null;
     const iban = this.iban(tenant);
     if (!iban || invoice.paymentMethod !== "bank_transfer" || invoice.status === "cancelled") return null;
     const dueDate = pdfQrDueDateOf(tenant.invoiceFormPrefs) && invoice.dueDate ? invoice.dueDate.toISOString().slice(0, 10) : undefined;
@@ -626,11 +665,12 @@ export class InvoicePdfService {
     payable: boolean,
     mode: PdfQrMode,
     lang: Lang,
-  ): Promise<{ png: Buffer; kind: "spayd" | "pay_by_square" | "invoice" | "link" } | null> {
+  ): Promise<{ png: Buffer; kind: "spayd" | "pay_by_square" | "epc" | "invoice" | "link" } | null> {
     if (mode === "link") {
       const png = await this.buildLinkQr(invoice, tenant, lang);
       return png ? { png, kind: "link" } : null;
     }
+    if (!isLegacyCountry(tenantTaxCountry(tenant))) return this.buildEpcQr(invoice, contact, tenant, totals, payable);
     // Same gate as the client-portal page (apps/frontend/app/[locale]/i/[token]/page.tsx):
     // prefer the stored IBAN, otherwise derive it from the domestic
     // account number + bank code, and omit the payment part when neither is on file.
@@ -704,7 +744,36 @@ export class InvoicePdfService {
     if (!invoice.invoiceNumber || tenant.isDemo || pdfQrModeOf(tenant.invoiceFormPrefs) === "off") return null;
     const lang: Lang = invoice.language === "sk" || invoice.language === "en" ? invoice.language : "cs";
     const qr = await this.buildQrCode(invoice, contact, tenant, totals, asksForPayment(invoice, totals), "payment_only", lang);
-    return qr && (qr.kind === "spayd" || qr.kind === "pay_by_square") ? qr.png : null;
+    return qr && (qr.kind === "spayd" || qr.kind === "pay_by_square" || qr.kind === "epc") ? qr.png : null;
+  }
+
+  /**
+   * A pack country's payment code: the EPC (SEPA) QR when the pack lists it,
+   * the invoice is in euro and the account is an IBAN. Otherwise none: SPAYD
+   * and QR Faktura are Czech formats its banks do not read.
+   */
+  private async buildEpcQr(
+    invoice: InvoiceRow,
+    contact: ContactRow,
+    tenant: TenantRow,
+    totals: InvoiceVatBreakdown,
+    payable: boolean,
+  ): Promise<{ png: Buffer; kind: "epc" } | null> {
+    const iban = tenant.bankAccountIban?.replace(/\s+/g, "") || null;
+    const amount =
+      invoice.status === "paid" ? 0 : Math.max(0, Math.round((totals.totalWithVat - Number(invoice.amountPaid ?? 0)) * 100) / 100);
+    if (!payable || !(amount > 0) || !iban || invoice.paymentMethod !== "bank_transfer") return null;
+    const scheme = paymentQrSchemeFor(tenantTaxCountry(tenant), { payeeIban: iban, currency: invoice.currency, buyerCountry: contact.addressCountry });
+    if (scheme !== "epc") return null;
+    const payload = epcQrPayload({
+      name: tenant.legalName,
+      iban,
+      bic: tenant.bankAccountSwift ?? undefined,
+      amount,
+      text: invoice.invoiceNumber ?? undefined,
+    });
+    // EPC069-12 asks for error correction level M.
+    return payload ? { png: await QRCode.toBuffer(payload, { type: "png", margin: 1, width: 280, errorCorrectionLevel: "M" }), kind: "epc" } : null;
   }
 
   /** A code that opens the invoice's web page; a draft has no working page yet. */
@@ -765,18 +834,30 @@ export class InvoicePdfService {
     ];
     // Once the buyer's country is printed, the seller's is too, so a foreign reader sees both sides.
     const buyerCountry = contact.addressCountry?.toUpperCase();
-    const sellerCountry = tenantCountry(tenant);
+    const sellerCountry = tenantTaxCountry(tenant);
     const foreignBuyer = !!buyerCountry && buyerCountry !== sellerCountry;
     // A Czech DIČ reads as "VAT payer" to most accountants, so a non-payer prints it only for a buyer
     // abroad, where an EU reverse charge needs it. A Slovak DIČ is the
     // income tax number, distinct from the IČ DPH, so it stays.
     const ownDic = tenant.dicVatPayer || sellerCountry !== "CZ" || foreignBuyer;
+    // A pack country names its IDs its own way (Handelsregister, USt-IdNr., NIP…); CZ/SK keep IČO / DIČ.
+    const pack = !isLegacyCountry(sellerCountry);
+    const ownLabel = (column: "ico" | "dic") => (pack ? taxIdLabel(sellerCountry, column, lang) : null) ?? t[column];
+    const buyerLabel = (column: "ico" | "dic") => (pack && buyerCountry ? taxIdLabel(buyerCountry, column, lang) : null) ?? t[column];
+    // The other IDs the pack asks for on the invoice (DE Steuernummer when there is no USt-IdNr.…).
+    const extraIds = pack
+      ? taxIdFields(sellerCountry)
+          .filter((f) => f.column === "tax_ids" && tenant.taxIds?.[f.key])
+          .map((f) => ({ text: `${localized(f.label, lang)}: ${tenant.taxIds[f.key]}` }))
+      : [];
+    const nonPayerNote = (pack ? smallBusinessNote(sellerCountry, lang) : null) ?? t.nonVatPayer;
     const supplier = [
       ...address(tenant.addressStreet, tenant.addressCity, displayPostalCode(tenant.addressPostalCode, sellerCountry)),
       ...(foreignBuyer ? [{ text: countryName(sellerCountry, lang) }] : []),
-      ...(tenant.ico ? [{ text: `${t.ico}: ${tenant.ico}` }] : []),
-      ...(tenant.dic && ownDic ? [{ text: `${t.dic}: ${tenant.dic}` }] : []),
-      ...(!tenant.dicVatPayer ? [{ text: t.nonVatPayer }] : []),
+      ...(tenant.ico ? [{ text: `${ownLabel("ico")}: ${tenant.ico}` }] : []),
+      ...(tenant.dic && ownDic ? [{ text: `${ownLabel("dic")}: ${tenant.dic}` }] : []),
+      ...extraIds,
+      ...(!tenant.dicVatPayer ? [{ text: nonPayerNote, ...(pack ? { width: 240 } : {}) }] : []),
       // The trade or commercial register entry describes the seller, so it sits with the seller.
       ...(tenant.registryNote ? [{ text: fillTemplate(tenant.registryNote, vars), width: 240 }] : []),
       ...(tenant.email ? [{ text: tenant.email }] : []),
@@ -786,8 +867,8 @@ export class InvoicePdfService {
       ...address(contact.addressStreet, contact.addressCity, displayPostalCode(contact.addressPostalCode, contact.addressCountry)),
       // A buyer abroad gets the country, in the document language.
       ...(foreignBuyer && buyerCountry ? [{ text: countryName(buyerCountry, lang) }] : []),
-      ...(contact.ico ? [{ text: `${t.ico}: ${contact.ico}` }] : []),
-      ...(contact.dic ? [{ text: `${t.dic}: ${contact.dic}` }] : []),
+      ...(contact.ico ? [{ text: `${buyerLabel("ico")}: ${contact.ico}` }] : []),
+      ...(contact.dic ? [{ text: `${buyerLabel("dic")}: ${contact.dic}` }] : []),
       ...(invoice.buyerContactPerson ? [{ text: `${t.contactPerson}: ${invoice.buyerContactPerson}`, width: 240 }] : []),
     ];
     return { supplier: { name: tenant.legalName, lines: supplier }, customer: { name: contact.legalName, lines: customer } };
@@ -903,7 +984,7 @@ export class InvoicePdfService {
     // A domestic payment in the home currency only needs the local account
     // number; IBAN and SWIFT are for payers abroad or in another currency.
     const buyerCountry = contact.addressCountry?.toUpperCase();
-    const domestic = invoice.currency === tenantHomeCurrencyOf(tenant) && (!buyerCountry || buyerCountry === tenantCountry(tenant));
+    const domestic = invoice.currency === tenantHomeCurrencyOf(tenant) && (!buyerCountry || buyerCountry === tenantTaxCountry(tenant));
     if (domestic && rows.length) return rows;
     const iban = this.iban(tenant);
     if (iban) rows.push(["IBAN", iban]);
@@ -916,8 +997,11 @@ export class InvoicePdfService {
    * ZDPH) – also from an identified person, who never ticks reverse charge
    * because it charges no VAT; otherwise the domestic reverse-charge note.
    */
-  private reverseChargeNote(t: (typeof L)[Lang], invoice: InvoiceRow, tenant: TenantRow, contact?: ContactRow): string | null {
+  private reverseChargeNote(t: (typeof L)[Lang], invoice: InvoiceRow, tenant: TenantRow, contact: ContactRow | undefined, lang: Lang): string | null {
     const kind = reverseChargeNoteKind(invoice, tenant, contact);
+    // A pack country prints its own prescribed wording (plus the English line for the buyer abroad).
+    const packWording = kind ? reverseChargeWording(tenantTaxCountry(tenant), lang, kind === "eu" ? "cross_border" : "domestic") : null;
+    if (packWording) return packWording.join(BILINGUAL_SEPARATOR);
     return kind === "eu" ? t.reverseChargeEu : kind === "domestic" ? t.reverseCharge : null;
   }
 

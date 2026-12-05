@@ -597,3 +597,82 @@ describe("InvoicePdfService EET", () => {
     expect(model.rows.right.some(([label]) => label.includes("POK"))).toBe(false);
   });
 });
+
+describe("a company of a pack country (DE)", () => {
+  const german = (overrides: Partial<TenantRow> = {}) =>
+    makeTenant({
+      country: "DE",
+      legalName: "Muster GmbH",
+      ico: "HRB 12345",
+      dic: "DE123456789",
+      vatStatus: "payer",
+      dicVatPayer: true,
+      bankAccountNumber: null,
+      bankAccountBankCode: null,
+      bankAccountIban: "DE89370400440532013000",
+      bankAccountSwift: "COBADEFFXXX",
+      taxIds: { tax: "2181508150" },
+      addressCountry: "DE",
+      ...overrides,
+    } as Partial<TenantRow>);
+  const model = (invoice: Partial<InvoiceRow>, tenant: TenantRow, contact: ContactRow) => {
+    const items = makeLineItems().map((i) => ({ ...i, vatRate: invoice.reverseCharge ? "0" : "19" }));
+    return new InvoicePdfService().buildModel(
+      makeInvoice({ currency: "EUR", language: "en", ...invoice }),
+      contact,
+      tenant,
+      items,
+      computeVatBreakdown(items, { reverseCharge: !!invoice.reverseCharge }),
+    );
+  };
+  const czBuyer = (overrides: Partial<ContactRow> = {}) => makeContact({ addressCountry: "CZ", dic: "CZ87654321", ...overrides } as Partial<ContactRow>);
+  const deBuyer = () => makeContact({ addressCountry: "DE", ico: null, dic: "DE811907980" } as Partial<ContactRow>);
+  const supplierTexts = async (m: ReturnType<typeof model>) => (await m).supplier.lines.map((l) => l.text);
+
+  it("prints its pack's ID names and the extra IDs, where a Czech company prints IČO / DIČ", async () => {
+    const lines = await supplierTexts(model({}, german(), deBuyer()));
+    expect(lines).toContain("VAT ID (USt-IdNr.): DE123456789");
+    expect(lines).toContain("Commercial register number: HRB 12345");
+    expect(lines).toContain("Tax number (Steuernummer): 2181508150");
+    // The Czech company keeps the document's own labels.
+    expect(await supplierTexts(model({}, makeTenant(), deBuyer()))).toContain("VAT ID: CZ12345678");
+  });
+
+  it("shifts the VAT to an EU buyer with a VAT ID in the pack's wording", async () => {
+    expect((await model({ reverseCharge: true }, german(), czBuyer())).notes.reverseCharge).toBe("Reverse charge – the recipient is liable for the VAT");
+    // A Czech seller keeps its own EU note.
+    expect((await model({ reverseCharge: true }, makeTenant(), makeContact({ addressCountry: "DE", dic: "DE811907980" } as Partial<ContactRow>))).notes.reverseCharge).toBe(
+      "Reverse charge – VAT to be accounted for by the customer.",
+    );
+  });
+
+  it("an identified seller's EU note needs the buyer's VAT ID and a buyer in another state", async () => {
+    const tenant = german({ vatStatus: "identified", dicVatPayer: false } as Partial<TenantRow>);
+    expect((await model({}, tenant, czBuyer())).notes.reverseCharge).not.toBeNull();
+    expect((await model({}, tenant, czBuyer({ dic: null } as Partial<ContactRow>))).notes.reverseCharge).toBeNull();
+    expect((await model({}, tenant, deBuyer())).notes.reverseCharge).toBeNull();
+  });
+
+  it("pays a euro invoice with the EPC (SEPA) code and gets no Czech code in another currency", async () => {
+    const toBuffer = vi.spyOn(QRCode, "toBuffer");
+    try {
+      const m = await model({}, german(), czBuyer());
+      expect(m.payment.qr?.label).toBe("SEPA QR PAYMENT");
+      const payload = String(toBuffer.mock.calls.at(-1)?.[0]);
+      expect(payload.split("\n").slice(0, 8)).toEqual(["BCD", "002", "1", "SCT", "COBADEFFXXX", "Muster GmbH", "DE89370400440532013000", "EUR1785.00"]);
+      toBuffer.mockClear();
+      const czk = await model({ currency: "CZK", exchangeRate: "0.04" }, german(), czBuyer());
+      expect(czk.payment.qr).toBeNull();
+      expect(toBuffer.mock.calls.some((c) => String(c[0]).startsWith("SPD*") || String(c[0]).startsWith("SID*"))).toBe(false);
+    } finally {
+      toBuffer.mockRestore();
+    }
+  });
+
+  it("a non-payer prints its pack's small-business note instead of the Czech one", async () => {
+    const tenant = german({ vatStatus: "non_payer", dicVatPayer: false, dic: null } as Partial<TenantRow>);
+    const lines = await supplierTexts(model({}, tenant, deBuyer()));
+    expect(lines).toContain("No VAT charged – small business exemption under § 19 UStG.");
+    expect(lines).not.toContain("Not a VAT payer");
+  });
+});
