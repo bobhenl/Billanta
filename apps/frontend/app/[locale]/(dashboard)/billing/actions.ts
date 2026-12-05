@@ -7,6 +7,7 @@ import { ApiError, apiFetch } from '@/lib/api-client';
 import { backendMessage } from '@/lib/action-error';
 import { clientIp } from '@/lib/client-ip';
 import type { PaidPlanKey } from '@/lib/plan';
+import type { PackKey, RecurringAddonKey } from '@/lib/plans';
 import { PROMO_CODE, PROMO_COOKIE, type PromoBenefit } from '@/lib/promo';
 import type { SettingsResult } from '../settings/actions';
 
@@ -66,6 +67,32 @@ export async function requestBankTransfer(plan: PaidPlanKey, months: 1 | 12) {
   const result = await post<{ id: string; url?: undefined }>('/api/v1/billing/subscription/bank-transfer', { plan, months });
   if (result.ok) revalidatePath('/[locale]/(dashboard)/billing', 'page');
   return result;
+}
+
+/** Stripe Checkout for packs; the webhook credits them once paid. */
+export async function startPackCheckout(pack: PackKey, quantity: number, currency: 'CZK' | 'EUR') {
+  const locale = await getLocale();
+  return post<{ url: string }>('/api/v1/billing/addons/packs/checkout', { pack, quantity, currency, locale });
+}
+
+async function addonPost(path: string, body: unknown) {
+  const result = await post<{ url?: undefined }>(`/api/v1/billing/addons/${path}`, body);
+  if (result.ok) revalidatePath('/[locale]/(dashboard)/billing', 'page');
+  return result;
+}
+
+/** A proforma for packs; they are credited when the transfer is matched. */
+export async function requestPackTransfer(pack: PackKey, quantity: number) {
+  return addonPost('packs/bank-transfer', { pack, quantity });
+}
+
+/** Units of a recurring add-on on the card subscription; 0 removes it. */
+export async function setCardAddon(addon: RecurringAddonKey, quantity: number) {
+  return addonPost('recurring/card', { addon, quantity });
+}
+
+export async function requestAddonTransfer(addon: RecurringAddonKey, quantity: number, months: 1 | 12) {
+  return addonPost('recurring/bank-transfer', { addon, quantity, months });
 }
 
 /** Redeems a promo code; the backend limits attempts per visitor, so it gets the visitor's IP. */

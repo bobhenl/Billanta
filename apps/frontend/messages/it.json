@@ -2221,7 +2221,7 @@
         "picked": "{email} è stata inserita. Verifichi il ruolo e invii l'invito."
       },
       "copyLink": "Copia link",
-      "seatLimit": "Il tuo piano non ha più posti liberi. Plus ha 3 utenti, Business 10. I commercialisti non contano (fino a 2).",
+      "seatLimit": "Il tuo piano non ha più posti liberi. Plus ha 3 utenti, Business 10. I commercialisti non contano (fino a 2). Puoi aggiungere utenti extra in Piano e fatturazione.",
       "actions": {
         "invoices": {
           "create": "Creare e modificare bozze",
@@ -3605,7 +3605,8 @@
         "tos": "Ho almeno 18 anni e, per questa azienda, accetto i <tos>termini di servizio</tos> e l’<dpa>accordo sul trattamento dei dati</dpa>.",
         "submit": "Crea azienda",
         "creating": "Creazione in corso…",
-        "nameHint": "Per un lavoratore autonomo basta il proprio nome."
+        "nameHint": "Per un lavoratore autonomo basta il proprio nome.",
+        "buySlots": "Aggiungi altre 10 aziende"
       },
       "errors": {
         "generic": "Qualcosa è andato storto. Riprovi.",
@@ -3958,7 +3959,15 @@
       "subscription_not_changeable": "Questo abbonamento non si può modificare qui. Ci scriva e risolveremo noi.",
       "trial_card_disabled": "Al momento non è possibile estendere la prova con una carta.",
       "trial_card_not_available": "Questa azienda non può estendere la prova con una carta.",
-      "no_ico": "Prima inserisca l'IČO dell'azienda nelle impostazioni aziendali."
+      "no_ico": "Prima inserisca l'IČO dell'azienda nelle impostazioni aziendali.",
+      "business_ico_required": "Piani a pagamento e componenti aggiuntivi sono solo per aziende. Inserisci prima un IČO valido nelle impostazioni dell'azienda.",
+      "business_vat_id_required": "Inserisci prima la partita IVA UE nelle impostazioni dell'azienda.",
+      "business_country_unsupported": "Per ora vendiamo piani a pagamento e componenti aggiuntivi solo ad aziende dell'UE.",
+      "business_vat_id_invalid": "Il registro VIES non conosce questa partita IVA. Controllala nelle impostazioni dell'azienda.",
+      "business_vat_check_unavailable": "Ora non riusciamo a verificare la partita IVA su VIES. Riprova tra poco.",
+      "pack_not_on_plan": "Il tuo piano non offre questo pacchetto.",
+      "addon_not_on_plan": "Il tuo piano non offre questo componente aggiuntivo.",
+      "addon_unchanged": "L'abbonamento ha già questa quantità."
     },
     "portalHint": "Nel portale Stripe può cambiare la carta o i dati di fatturazione e scaricare le fatture.",
     "sub": {
@@ -3998,6 +4007,86 @@
         "trial_card_incomplete": "Il salvataggio della carta non è stato completato. Riprovi.",
         "trial_card_disabled": "Al momento non è possibile estendere la prova con una carta."
       }
+    },
+    "buyer": {
+      "business_ico_required": "Piani a pagamento e componenti aggiuntivi sono venduti alle aziende. Inserisci prima un IČO valido nelle impostazioni dell'azienda.",
+      "business_vat_id_required": "Piani a pagamento e componenti aggiuntivi sono venduti alle aziende. Inserisci prima la partita IVA UE nelle impostazioni dell'azienda.",
+      "business_country_unsupported": "Per ora vendiamo piani a pagamento e componenti aggiuntivi solo ad aziende dell'UE.",
+      "link": "Apri le impostazioni dell'azienda"
+    },
+    "addons": {
+      "title": "Pacchetti e componenti aggiuntivi",
+      "description": "Ti serve un po' più di quanto dà il piano? Compra un pacchetto o un componente aggiuntivo e tieni il tuo piano.",
+      "packsTitle": "Pacchetti una tantum",
+      "packs": {
+        "documents": {
+          "name": "10 documenti",
+          "body": "Dieci documenti in più quando il limite mensile è esaurito."
+        },
+        "ai_credits": {
+          "name": "50 crediti IA",
+          "body": "Per le funzioni IA quando finiscono i crediti mensili."
+        },
+        "api_requests": {
+          "name": "10.000 richieste API",
+          "body": "Per le integrazioni API quando finisce il limite mensile."
+        },
+        "vat_filings": {
+          "name": "Un download delle dichiarazioni IVA",
+          "body": "Le dichiarazioni IVA di un periodo senza cambiare piano."
+        },
+        "accounting_export": {
+          "name": "Un export per il commercialista",
+          "body": "Un export per il commercialista oltre a quello mensile."
+        }
+      },
+      "left": "Restano {left}",
+      "quantity": "Quantità",
+      "less": "Meno",
+      "more": "Più",
+      "payCard": "Paga {total} con carta",
+      "payTransfer": "Paga {total} con bonifico",
+      "transferCreated": "La fattura proforma è pronta. La trovi sopra tra i bonifici; la accreditiamo appena arriva il pagamento.",
+      "recurringTitle": "Componenti aggiuntivi mensili",
+      "transferMonths": "{n, plural, one {# mese} other {# mesi}}",
+      "recurring": {
+        "extra_user": {
+          "name": "Utente extra",
+          "body": "Un membro del team in più oltre ai posti del piano."
+        },
+        "extra_partner": {
+          "name": "Socio extra",
+          "body": "Un socio in più nella ripartizione del reddito netto."
+        },
+        "company_slots": {
+          "name": "10 aziende in più",
+          "body": "Crea 10 aziende in più come titolare."
+        }
+      },
+      "perMonth": "/ mese",
+      "activeCard": "{n}× nell'abbonamento con carta",
+      "activeTransfer": "{n}× pagato fino al {date}",
+      "paused": "Il piano attuale non usa questo componente. Torna a valere quando passi a un piano che lo prevede.",
+      "removed": "Componente rimosso.",
+      "updated": "Componente aggiornato.",
+      "removeCard": "Rimuovi dall'abbonamento",
+      "setCardMonthly": "Imposta {n}× per {total} / mese",
+      "setCardYearly": "Imposta {n}× per {total} / anno",
+      "payTransferAddon": "{n}× per {months, plural, one {# mese} other {# mesi}} con bonifico, {total}",
+      "terms": {
+        "packs": "I pacchetti non scadono. Si usano solo dopo il limite mensile del piano, prima il più vecchio.",
+        "cardAddons": "I componenti con carta si pagano con l'abbonamento. L'aggiunta si addebita subito per il resto del periodo, la rimozione si accredita al pagamento successivo.",
+        "cardNeedsSubscription": "I componenti mensili con carta si aggiungono a un abbonamento con carta attivo.",
+        "cardUnavailable": "Il pagamento con carta non è ancora attivo.",
+        "transfer": "Con bonifico emettiamo una fattura proforma, il {percent} % in più rispetto alla carta. I pacchetti si accreditano appena arriva il pagamento.",
+        "transferCzkOnly": "Il bonifico è solo in CZK.",
+        "business": "Pacchetti e componenti aggiuntivi sono venduti ad aziende con IČO o partita IVA UE.",
+        "vat": "Prezzi IVA esclusa."
+      },
+      "heldTitle": "I tuoi pacchetti",
+      "heldLeft": "restano {left} di {units}, acquistato il {date}",
+      "packSuccess": "Pagamento ricevuto. Il pacchetto sarà accreditato a breve.",
+      "packCanceled": "Il pagamento del pacchetto è stato annullato. Non è stato addebitato nulla."
     }
   },
   "auth": {
@@ -14421,7 +14510,7 @@
       "expense_range_invalid": "Una spesa finisce prima di iniziare.",
       "duplicate_partner_user": "Un membro del team può essere collegato a un solo socio.",
       "partner_user_not_member": "Questa persona non fa più parte del team.",
-      "partner_limit": "Più soci richiedono un piano superiore. Free 1, Start 2, Plus 3, Business 10."
+      "partner_limit": "Più soci richiedono un piano superiore. Free 1, Start 2, Plus 3, Business 10. Nei piani a pagamento puoi aggiungere altri soci in Piano e fatturazione."
     },
     "noAccess": {
       "title": "Solo per proprietari, amministratori e soci",
@@ -14617,7 +14706,10 @@
     "apiRequests": "{used} di {limit} richieste API questo mese",
     "tasteLeft": "Da provare gratis: {left}×",
     "planRequired": "È disponibile dal piano {plan}.",
-    "documentsOut": "Questo mese ha già emesso tutti i {limit} documenti inclusi nel piano. Può emetterne altri con il piano {plan} o dal 1° del mese prossimo."
+    "documentsOut": "Questo mese ha già emesso tutti i {limit} documenti inclusi nel piano. Può emetterne altri con il piano {plan} o dal 1° del mese prossimo.",
+    "buyPack": "Compra un pacchetto",
+    "packLeft": "Restano {left} nei pacchetti",
+    "documentsOutPack": "Oppure compra un pacchetto da 10 documenti, che resta finché non lo usi."
   },
   "vault": {
     "settingsLink": "Impostazioni della Modalità riservata",

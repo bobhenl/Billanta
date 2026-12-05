@@ -6,7 +6,9 @@ import {
   BANK_TRANSFER_SURCHARGE_PERCENT,
   FEATURE_MIN_PLAN,
   FEATURE_TASTE,
+  PACKS,
   PLAN_LIMITS,
+  RECURRING_ADDONS,
   PLAN_PARTNERS,
   CARD_TRIAL_DAYS,
   DEFAULT_TRIAL_DAYS,
@@ -80,6 +82,17 @@ describe("frontend price list", () => {
     expect(literal(src, "FEATURE_TASTE")).toEqual(FEATURE_TASTE);
     expect(literal(src, "PLAN_PARTNERS")).toEqual(PLAN_PARTNERS);
     expect(Number(/ACCOUNTANT_SEATS\s*=\s*(\d+)/.exec(src)?.[1])).toBe(ACCOUNTANT_SEATS);
+  });
+
+  it("sells the same packs and add-ons at the same prices", () => {
+    const src = readFileSync(join(__dirname, "../../../frontend/lib/plans.ts"), "utf8");
+    // The frontend writes whole units (49, 2), the backend minor units.
+    const inMinor = (list: Record<string, { units: number; price: Record<string, number>; plans: readonly string[] }>) =>
+      Object.fromEntries(
+        Object.entries(list).map(([k, v]) => [k, { ...v, price: { CZK: Math.round(v.price.CZK * 100), EUR: Math.round(v.price.EUR * 100) } }]),
+      );
+    expect(inMinor(literal(src, "PACKS") as never)).toEqual(PACKS);
+    expect(inMinor(literal(src, "RECURRING_ADDONS") as never)).toEqual(RECURRING_ADDONS);
   });
 });
 

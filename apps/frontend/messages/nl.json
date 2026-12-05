@@ -2221,7 +2221,7 @@
         "picked": "{email} is ingevuld. Controleer de rol en verstuur de uitnodiging."
       },
       "copyLink": "Link kopiëren",
-      "seatLimit": "Je abonnement heeft geen vrije plek meer. Plus heeft 3 gebruikers, Business 10. Boekhouders tellen niet mee (tot 2).",
+      "seatLimit": "Je abonnement heeft geen vrije plek meer. Plus heeft 3 gebruikers, Business 10. Boekhouders tellen niet mee (tot 2). Extra gebruikers koopt u bij onder Abonnement en betaling.",
       "actions": {
         "invoices": {
           "create": "Concepten maken en bewerken",
@@ -3605,7 +3605,8 @@
         "tos": "Ik ben minstens 18 jaar en ga voor dit bedrijf akkoord met de <tos>gebruiksvoorwaarden</tos> en de <dpa>verwerkersovereenkomst</dpa>.",
         "submit": "Bedrijf aanmaken",
         "creating": "Bezig met aanmaken…",
-        "nameHint": "Voor een eenmanszaak volstaat je eigen naam."
+        "nameHint": "Voor een eenmanszaak volstaat je eigen naam.",
+        "buySlots": "10 extra bedrijven toevoegen"
       },
       "errors": {
         "generic": "Er ging iets mis. Probeer het opnieuw.",
@@ -3958,7 +3959,15 @@
       "subscription_not_changeable": "Dit abonnement kan hier niet worden gewijzigd. Stuur ons een bericht, dan regelen we het.",
       "trial_card_disabled": "De proefperiode verlengen met een kaart is momenteel niet ingeschakeld.",
       "trial_card_not_available": "Dit bedrijf kan zijn proefperiode niet verlengen met een kaart.",
-      "no_ico": "Vul eerst het IČO (ondernemingsnummer) van het bedrijf in bij de bedrijfsinstellingen."
+      "no_ico": "Vul eerst het IČO (ondernemingsnummer) van het bedrijf in bij de bedrijfsinstellingen.",
+      "business_ico_required": "Betaalde abonnementen en extra's zijn alleen voor bedrijven. Vul eerst een geldig IČO in bij de bedrijfsinstellingen.",
+      "business_vat_id_required": "Vul eerst het EU-btw-nummer in bij de bedrijfsinstellingen.",
+      "business_country_unsupported": "Betaalde abonnementen en extra's verkopen we voorlopig alleen aan bedrijven in de EU.",
+      "business_vat_id_invalid": "Het VIES-register kent dit btw-nummer niet. Controleer het bij de bedrijfsinstellingen.",
+      "business_vat_check_unavailable": "We kunnen het btw-nummer nu niet in VIES controleren. Probeer het zo opnieuw.",
+      "pack_not_on_plan": "Uw abonnement biedt deze bundel niet.",
+      "addon_not_on_plan": "Uw abonnement biedt deze extra niet.",
+      "addon_unchanged": "Het abonnement heeft dit aantal al."
     },
     "portalHint": "In het Stripe-portaal kun je je kaart of factuurgegevens wijzigen en facturen downloaden.",
     "sub": {
@@ -3998,6 +4007,86 @@
         "trial_card_incomplete": "Het opslaan van de kaart is niet voltooid. Probeer het opnieuw.",
         "trial_card_disabled": "De proefperiode verlengen met een kaart is momenteel niet ingeschakeld."
       }
+    },
+    "buyer": {
+      "business_ico_required": "Betaalde abonnementen en extra's verkopen we aan bedrijven. Vul eerst een geldig IČO in bij de bedrijfsinstellingen.",
+      "business_vat_id_required": "Betaalde abonnementen en extra's verkopen we aan bedrijven. Vul eerst het EU-btw-nummer in bij de bedrijfsinstellingen.",
+      "business_country_unsupported": "Betaalde abonnementen en extra's verkopen we voorlopig alleen aan bedrijven in de EU.",
+      "link": "Bedrijfsinstellingen openen"
+    },
+    "addons": {
+      "title": "Bundels en extra's",
+      "description": "Net iets meer nodig dan uw abonnement geeft? Koop een bundel of extra en houd uw abonnement.",
+      "packsTitle": "Losse bundels",
+      "packs": {
+        "documents": {
+          "name": "10 documenten",
+          "body": "Tien extra documenten als de maandlimiet op is."
+        },
+        "ai_credits": {
+          "name": "50 AI-credits",
+          "body": "Voor AI-functies als de maandelijkse credits op zijn."
+        },
+        "api_requests": {
+          "name": "10.000 API-verzoeken",
+          "body": "Voor API-koppelingen als de maandlimiet op is."
+        },
+        "vat_filings": {
+          "name": "Eén download van btw-aangiften",
+          "body": "De btw-aangiften voor één periode, zonder ander abonnement."
+        },
+        "accounting_export": {
+          "name": "Eén export voor de boekhouder",
+          "body": "Eén export voor uw boekhouder bovenop de maandelijkse."
+        }
+      },
+      "left": "Nog {left}",
+      "quantity": "Aantal",
+      "less": "Minder",
+      "more": "Meer",
+      "payCard": "{total} met kaart betalen",
+      "payTransfer": "{total} per overschrijving betalen",
+      "transferCreated": "De pro-formafactuur is klaar. U vindt hem hierboven bij de overschrijvingen; we schrijven hem bij zodra de betaling binnen is.",
+      "recurringTitle": "Maandelijkse extra's",
+      "transferMonths": "{n, plural, one {# maand} other {# maanden}}",
+      "recurring": {
+        "extra_user": {
+          "name": "Extra gebruiker",
+          "body": "Nog een teamlid boven de plaatsen van uw abonnement."
+        },
+        "extra_partner": {
+          "name": "Extra partner",
+          "body": "Nog een partner in de verdeling van het netto-inkomen."
+        },
+        "company_slots": {
+          "name": "10 extra bedrijven",
+          "body": "Maak als eigenaar 10 bedrijven meer aan."
+        }
+      },
+      "perMonth": "/ maand",
+      "activeCard": "{n}× in het kaartabonnement",
+      "activeTransfer": "{n}× betaald tot {date}",
+      "paused": "Uw huidige abonnement gebruikt deze extra niet. Hij geldt weer zodra u naar een passend abonnement gaat.",
+      "removed": "Extra verwijderd.",
+      "updated": "Extra bijgewerkt.",
+      "removeCard": "Uit abonnement verwijderen",
+      "setCardMonthly": "Op {n}× zetten voor {total} / maand",
+      "setCardYearly": "Op {n}× zetten voor {total} / jaar",
+      "payTransferAddon": "{n}× voor {months, plural, one {# maand} other {# maanden}} per overschrijving, {total}",
+      "terms": {
+        "packs": "Bundels verlopen niet. Ze worden pas gebruikt na de maandlimiet van het abonnement, de oudste eerst.",
+        "cardAddons": "Extra's met kaart betaalt u met het abonnement. Toevoegen wordt meteen berekend voor de rest van de periode, verwijderen wordt verrekend bij de volgende betaling.",
+        "cardNeedsSubscription": "Maandelijkse extra's met kaart komen bij een lopend kaartabonnement.",
+        "cardUnavailable": "Kaartbetaling staat nog niet aan.",
+        "transfer": "Bij overschrijving maken we een pro-formafactuur, {percent} % duurder dan met kaart. Bundels schrijven we bij zodra de betaling binnen is.",
+        "transferCzkOnly": "Overschrijving alleen in CZK.",
+        "business": "Bundels en extra's verkopen we aan bedrijven met een IČO of EU-btw-nummer.",
+        "vat": "Prijzen zijn exclusief btw."
+      },
+      "heldTitle": "Uw bundels",
+      "heldLeft": "nog {left} van {units}, gekocht op {date}",
+      "packSuccess": "Betaling ontvangen. De bundel wordt zo bijgeschreven.",
+      "packCanceled": "De betaling voor de bundel is geannuleerd. Er is niets afgeschreven."
     }
   },
   "auth": {
@@ -14421,7 +14510,7 @@
       "expense_range_invalid": "Een uitgave eindigt voordat ze begint.",
       "duplicate_partner_user": "Een teamlid kan maar aan één vennoot gekoppeld zijn.",
       "partner_user_not_member": "Die persoon zit niet meer in het team.",
-      "partner_limit": "Meer vennoten vragen een hoger abonnement. Free 1, Start 2, Plus 3, Business 10."
+      "partner_limit": "Meer vennoten vragen een hoger abonnement. Free 1, Start 2, Plus 3, Business 10. Op betaalde abonnementen koopt u extra partners bij onder Abonnement en betaling."
     },
     "noAccess": {
       "title": "Alleen voor eigenaren, beheerders en partners",
@@ -14617,7 +14706,10 @@
     "apiRequests": "{used} van {limit} API-verzoeken deze maand",
     "tasteLeft": "Gratis te proberen: {left}×",
     "planRequired": "Dit zit in het {plan}-abonnement.",
-    "documentsOut": "Je hebt deze maand alle {limit} documenten van je abonnement uitgegeven. Meer kan vanaf {plan}, of vanaf de 1e van volgende maand."
+    "documentsOut": "Je hebt deze maand alle {limit} documenten van je abonnement uitgegeven. Meer kan vanaf {plan}, of vanaf de 1e van volgende maand.",
+    "buyPack": "Bundel kopen",
+    "packLeft": "Nog {left} in bundels",
+    "documentsOutPack": "Of koop een bundel van 10 documenten, die blijft tot u hem opmaakt."
   },
   "vault": {
     "settingsLink": "Instellingen van de Vertrouwelijke modus",

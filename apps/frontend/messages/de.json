@@ -2221,7 +2221,7 @@
         "picked": "{email} ist eingetragen. Prüfen Sie die Rolle und senden Sie die Einladung."
       },
       "copyLink": "Link kopieren",
-      "seatLimit": "Ihr Tarif hat keinen freien Platz mehr. Plus hat 3 Nutzer, Business 10. Steuerberater zählen nicht mit (bis zu 2).",
+      "seatLimit": "Ihr Tarif hat keinen freien Platz mehr. Plus hat 3 Nutzer, Business 10. Steuerberater zählen nicht mit (bis zu 2). Weitere Nutzer können Sie unter Tarif und Abrechnung hinzukaufen.",
       "actions": {
         "invoices": {
           "create": "Entwürfe erstellen und bearbeiten",
@@ -3605,7 +3605,8 @@
         "tos": "Ich bin mindestens 18 Jahre alt und akzeptiere für dieses Unternehmen die <tos>Nutzungsbedingungen</tos> und den <dpa>Auftragsverarbeitungsvertrag</dpa>.",
         "submit": "Unternehmen anlegen",
         "creating": "Wird angelegt…",
-        "nameHint": "Für Einzelunternehmer genügt Ihr eigener Name."
+        "nameHint": "Für Einzelunternehmer genügt Ihr eigener Name.",
+        "buySlots": "10 weitere Firmen hinzukaufen"
       },
       "errors": {
         "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
@@ -3958,7 +3959,15 @@
       "subscription_not_changeable": "Dieses Abo kann hier nicht geändert werden. Schreiben Sie uns, wir kümmern uns darum.",
       "trial_card_disabled": "Die Verlängerung der Testphase per Karte ist derzeit nicht aktiviert.",
       "trial_card_not_available": "Dieses Unternehmen kann die Testphase nicht per Karte verlängern.",
-      "no_ico": "Tragen Sie zuerst die IČO des Unternehmens in den Unternehmenseinstellungen ein."
+      "no_ico": "Tragen Sie zuerst die IČO des Unternehmens in den Unternehmenseinstellungen ein.",
+      "business_ico_required": "Bezahlte Tarife und Zusatzoptionen gibt es nur für Unternehmen. Tragen Sie zuerst eine gültige IČO in den Firmeneinstellungen ein.",
+      "business_vat_id_required": "Tragen Sie zuerst die USt-IdNr. in den Firmeneinstellungen ein.",
+      "business_country_unsupported": "Bezahlte Tarife und Zusatzoptionen verkaufen wir vorerst nur an Unternehmen in der EU.",
+      "business_vat_id_invalid": "Das EU-Register VIES kennt diese USt-IdNr. nicht. Prüfen Sie sie in den Firmeneinstellungen.",
+      "business_vat_check_unavailable": "Die USt-IdNr. lässt sich gerade nicht in VIES prüfen. Bitte versuchen Sie es gleich noch einmal.",
+      "pack_not_on_plan": "Ihr Tarif bietet dieses Paket nicht an.",
+      "addon_not_on_plan": "Ihr Tarif bietet diese Zusatzoption nicht an.",
+      "addon_unchanged": "Das Abo hat bereits diese Anzahl."
     },
     "portalHint": "Im Stripe-Portal können Sie Karte oder Rechnungsdaten ändern und Rechnungen herunterladen.",
     "sub": {
@@ -3998,6 +4007,86 @@
         "trial_card_incomplete": "Das Speichern der Karte wurde nicht abgeschlossen. Bitte versuchen Sie es erneut.",
         "trial_card_disabled": "Die Verlängerung der Testphase per Karte ist derzeit nicht aktiviert."
       }
+    },
+    "buyer": {
+      "business_ico_required": "Bezahlte Tarife und Zusatzoptionen verkaufen wir an Unternehmen. Tragen Sie zuerst eine gültige IČO in den Firmeneinstellungen ein.",
+      "business_vat_id_required": "Bezahlte Tarife und Zusatzoptionen verkaufen wir an Unternehmen. Tragen Sie zuerst die USt-IdNr. in den Firmeneinstellungen ein.",
+      "business_country_unsupported": "Bezahlte Tarife und Zusatzoptionen verkaufen wir vorerst nur an Unternehmen in der EU.",
+      "link": "Firmeneinstellungen öffnen"
+    },
+    "addons": {
+      "title": "Pakete und Zusatzoptionen",
+      "description": "Brauchen Sie etwas mehr, als Ihr Tarif bietet? Kaufen Sie ein Paket oder eine Zusatzoption und behalten Sie Ihren Tarif.",
+      "packsTitle": "Einmalige Pakete",
+      "packs": {
+        "documents": {
+          "name": "10 Belege",
+          "body": "Zehn Belege extra, wenn das Monatslimit aufgebraucht ist."
+        },
+        "ai_credits": {
+          "name": "50 KI-Credits",
+          "body": "Für KI-Funktionen, wenn die monatlichen Credits aufgebraucht sind."
+        },
+        "api_requests": {
+          "name": "10.000 API-Anfragen",
+          "body": "Für API-Anbindungen, wenn das Monatslimit aufgebraucht ist."
+        },
+        "vat_filings": {
+          "name": "Ein Download der USt-Meldungen",
+          "body": "Die USt-Meldungen für einen Zeitraum, ohne den Tarif zu wechseln."
+        },
+        "accounting_export": {
+          "name": "Ein Export für die Buchhaltung",
+          "body": "Ein Export für Ihre Buchhaltung zusätzlich zum monatlichen."
+        }
+      },
+      "left": "Noch {left}",
+      "quantity": "Anzahl",
+      "less": "Weniger",
+      "more": "Mehr",
+      "payCard": "{total} mit Karte zahlen",
+      "payTransfer": "{total} per Überweisung zahlen",
+      "transferCreated": "Die Vorausrechnung ist fertig. Sie finden sie oben bei den Überweisungen; wir schreiben sie gut, sobald die Zahlung eingeht.",
+      "recurringTitle": "Monatliche Zusatzoptionen",
+      "transferMonths": "{n, plural, one {# Monat} other {# Monate}}",
+      "recurring": {
+        "extra_user": {
+          "name": "Zusätzlicher Nutzer",
+          "body": "Ein weiteres Teammitglied über die Plätze Ihres Tarifs hinaus."
+        },
+        "extra_partner": {
+          "name": "Zusätzlicher Partner",
+          "body": "Ein weiterer Partner bei der Aufteilung des Nettoeinkommens."
+        },
+        "company_slots": {
+          "name": "10 weitere Firmen",
+          "body": "Legen Sie als Inhaber 10 Firmen mehr an."
+        }
+      },
+      "perMonth": "/ Monat",
+      "activeCard": "{n}× im Kartenabo",
+      "activeTransfer": "{n}× bezahlt bis {date}",
+      "paused": "Ihr aktueller Tarif nutzt diese Zusatzoption nicht. Sie gilt wieder, sobald Sie zu einem passenden Tarif wechseln.",
+      "removed": "Zusatzoption entfernt.",
+      "updated": "Zusatzoption geändert.",
+      "removeCard": "Aus dem Abo entfernen",
+      "setCardMonthly": "Auf {n}× für {total} / Monat setzen",
+      "setCardYearly": "Auf {n}× für {total} / Jahr setzen",
+      "payTransferAddon": "{n}× für {months, plural, one {# Monat} other {# Monate}} per Überweisung, {total}",
+      "terms": {
+        "packs": "Pakete verfallen nicht. Sie werden erst nach dem Monatslimit des Tarifs genutzt, das älteste zuerst.",
+        "cardAddons": "Zusatzoptionen per Karte zahlen Sie mit dem Abo. Hinzufügen wird sofort für den Rest des Zeitraums berechnet, Entfernen bei der nächsten Zahlung gutgeschrieben.",
+        "cardNeedsSubscription": "Monatliche Zusatzoptionen per Karte kommen zu einem laufenden Kartenabo hinzu.",
+        "cardUnavailable": "Kartenzahlung ist noch nicht eingeschaltet.",
+        "transfer": "Per Überweisung stellen wir eine Vorausrechnung aus, {percent} % teurer als mit Karte. Pakete schreiben wir gut, sobald die Zahlung eingeht.",
+        "transferCzkOnly": "Überweisung nur in CZK.",
+        "business": "Pakete und Zusatzoptionen verkaufen wir an Unternehmen mit IČO oder EU-USt-IdNr.",
+        "vat": "Preise ohne MwSt."
+      },
+      "heldTitle": "Ihre Pakete",
+      "heldLeft": "noch {left} von {units}, gekauft am {date}",
+      "packSuccess": "Zahlung erhalten. Das Paket wird gleich gutgeschrieben.",
+      "packCanceled": "Die Zahlung für das Paket wurde abgebrochen. Es wurde nichts abgebucht."
     }
   },
   "auth": {
@@ -14421,7 +14510,7 @@
       "expense_range_invalid": "Eine Ausgabe endet, bevor sie beginnt.",
       "duplicate_partner_user": "Ein Teammitglied kann nur mit einem Partner verknüpft sein.",
       "partner_user_not_member": "Diese Person ist nicht mehr im Team.",
-      "partner_limit": "Weitere Partner brauchen einen höheren Tarif. Free 1, Start 2, Plus 3, Business 10."
+      "partner_limit": "Weitere Partner brauchen einen höheren Tarif. Free 1, Start 2, Plus 3, Business 10. In bezahlten Tarifen können Sie weitere Partner unter Tarif und Abrechnung hinzukaufen."
     },
     "noAccess": {
       "title": "Nur für Inhaber, Administratoren und Partner",
@@ -14621,7 +14710,10 @@
     "apiRequests": "{used} von {limit} API-Anfragen in diesem Monat",
     "tasteLeft": "Kostenlos testen: {left}×",
     "planRequired": "Das gibt es ab dem Tarif {plan}.",
-    "documentsOut": "Sie haben in diesem Monat alle {limit} Belege Ihres Tarifs ausgestellt. Weitere gibt es ab dem Tarif {plan} oder ab dem 1. des nächsten Monats."
+    "documentsOut": "Sie haben in diesem Monat alle {limit} Belege Ihres Tarifs ausgestellt. Weitere gibt es ab dem Tarif {plan} oder ab dem 1. des nächsten Monats.",
+    "buyPack": "Paket kaufen",
+    "packLeft": "Noch {left} aus Paketen",
+    "documentsOutPack": "Oder kaufen Sie ein Paket mit 10 Belegen, das bleibt, bis Sie es aufgebraucht haben."
   },
   "vault": {
     "settingsLink": "Einstellungen des Vertraulichen Modus",

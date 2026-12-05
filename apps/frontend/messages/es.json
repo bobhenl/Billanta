@@ -2221,7 +2221,7 @@
         "picked": "Se ha rellenado {email}. Compruebe el rol y envíe la invitación."
       },
       "copyLink": "Copiar enlace",
-      "seatLimit": "Tu plan no tiene plazas libres. Plus tiene 3 usuarios, Business 10. Los contables no cuentan (hasta 2).",
+      "seatLimit": "Tu plan no tiene plazas libres. Plus tiene 3 usuarios, Business 10. Los contables no cuentan (hasta 2). Puedes añadir usuarios extra en Plan y facturación.",
       "actions": {
         "invoices": {
           "create": "Crear y editar borradores",
@@ -3605,7 +3605,8 @@
         "tos": "Tengo al menos 18 años y, para esta empresa, acepto las <tos>condiciones del servicio</tos> y el <dpa>acuerdo de tratamiento de datos</dpa>.",
         "submit": "Crear empresa",
         "creating": "Creando…",
-        "nameHint": "Si es autónomo, basta con su propio nombre."
+        "nameHint": "Si es autónomo, basta con su propio nombre.",
+        "buySlots": "Añadir 10 empresas más"
       },
       "errors": {
         "generic": "Algo ha salido mal. Inténtelo de nuevo.",
@@ -3958,7 +3959,15 @@
       "subscription_not_changeable": "Esta suscripción no se puede cambiar aquí. Escríbanos y lo resolveremos.",
       "trial_card_disabled": "La ampliación de la prueba con tarjeta no está activada en este momento.",
       "trial_card_not_available": "Esta empresa no puede ampliar su prueba con tarjeta.",
-      "no_ico": "Primero introduzca el IČO de la empresa en los ajustes de la empresa."
+      "no_ico": "Primero introduzca el IČO de la empresa en los ajustes de la empresa.",
+      "business_ico_required": "Los planes de pago y los complementos son solo para empresas. Primero indica un IČO válido en los ajustes de la empresa.",
+      "business_vat_id_required": "Primero indica el NIF-IVA europeo en los ajustes de la empresa.",
+      "business_country_unsupported": "Por ahora solo vendemos planes de pago y complementos a empresas de la UE.",
+      "business_vat_id_invalid": "El registro VIES no conoce este NIF-IVA. Revísalo en los ajustes de la empresa.",
+      "business_vat_check_unavailable": "Ahora no podemos comprobar el NIF-IVA en VIES. Inténtalo de nuevo en un momento.",
+      "pack_not_on_plan": "Tu plan no ofrece este paquete.",
+      "addon_not_on_plan": "Tu plan no ofrece este complemento.",
+      "addon_unchanged": "La suscripción ya tiene esa cantidad."
     },
     "portalHint": "En el portal de Stripe puede cambiar su tarjeta o sus datos de facturación y descargar facturas.",
     "sub": {
@@ -3998,6 +4007,86 @@
         "trial_card_incomplete": "No se ha completado el guardado de la tarjeta. Vuelva a intentarlo.",
         "trial_card_disabled": "La ampliación de la prueba con tarjeta no está activada en este momento."
       }
+    },
+    "buyer": {
+      "business_ico_required": "Los planes de pago y los complementos se venden a empresas. Primero indica un IČO válido en los ajustes de la empresa.",
+      "business_vat_id_required": "Los planes de pago y los complementos se venden a empresas. Primero indica el NIF-IVA europeo en los ajustes de la empresa.",
+      "business_country_unsupported": "Por ahora solo vendemos planes de pago y complementos a empresas de la UE.",
+      "link": "Abrir los ajustes de la empresa"
+    },
+    "addons": {
+      "title": "Paquetes y complementos",
+      "description": "¿Necesitas un poco más de lo que da tu plan? Compra un paquete o un complemento y quédate con tu plan.",
+      "packsTitle": "Paquetes sueltos",
+      "packs": {
+        "documents": {
+          "name": "10 documentos",
+          "body": "Diez documentos más cuando se agota el límite mensual."
+        },
+        "ai_credits": {
+          "name": "50 créditos de IA",
+          "body": "Para las funciones de IA cuando se acaban los créditos mensuales."
+        },
+        "api_requests": {
+          "name": "10.000 peticiones API",
+          "body": "Para integraciones por API cuando se acaba el límite mensual."
+        },
+        "vat_filings": {
+          "name": "Una descarga de declaraciones de IVA",
+          "body": "Las declaraciones de IVA de un periodo sin cambiar de plan."
+        },
+        "accounting_export": {
+          "name": "Una exportación para el gestor",
+          "body": "Una exportación para tu gestor además de la mensual."
+        }
+      },
+      "left": "Quedan {left}",
+      "quantity": "Cantidad",
+      "less": "Menos",
+      "more": "Más",
+      "payCard": "Pagar {total} con tarjeta",
+      "payTransfer": "Pagar {total} por transferencia",
+      "transferCreated": "La factura proforma está lista. La encontrarás arriba en las transferencias; la abonamos en cuanto llegue el pago.",
+      "recurringTitle": "Complementos mensuales",
+      "transferMonths": "{n, plural, one {# mes} other {# meses}}",
+      "recurring": {
+        "extra_user": {
+          "name": "Usuario extra",
+          "body": "Un miembro más del equipo además de las plazas del plan."
+        },
+        "extra_partner": {
+          "name": "Socio extra",
+          "body": "Un socio más en el reparto del ingreso neto."
+        },
+        "company_slots": {
+          "name": "10 empresas más",
+          "body": "Crea 10 empresas más como propietario."
+        }
+      },
+      "perMonth": "/ mes",
+      "activeCard": "{n}× en la suscripción con tarjeta",
+      "activeTransfer": "{n}× pagado hasta el {date}",
+      "paused": "Tu plan actual no usa este complemento. Volverá a aplicarse cuando pases a un plan que lo incluya.",
+      "removed": "Complemento quitado.",
+      "updated": "Complemento actualizado.",
+      "removeCard": "Quitar de la suscripción",
+      "setCardMonthly": "Poner {n}× por {total} / mes",
+      "setCardYearly": "Poner {n}× por {total} / año",
+      "payTransferAddon": "{n}× por {months, plural, one {# mes} other {# meses}} por transferencia, {total}",
+      "terms": {
+        "packs": "Los paquetes no caducan. Se usan solo después del límite mensual del plan, el más antiguo primero.",
+        "cardAddons": "Los complementos con tarjeta se pagan con la suscripción. Añadir se cobra en el acto por lo que queda del periodo; quitar se descuenta del siguiente pago.",
+        "cardNeedsSubscription": "Los complementos mensuales con tarjeta se añaden a una suscripción con tarjeta activa.",
+        "cardUnavailable": "El pago con tarjeta aún no está activado.",
+        "transfer": "Por transferencia emitimos una factura proforma, un {percent} % más cara que con tarjeta. Los paquetes se abonan en cuanto llega el pago.",
+        "transferCzkOnly": "La transferencia solo es en CZK.",
+        "business": "Los paquetes y complementos se venden a empresas con IČO o NIF-IVA europeo.",
+        "vat": "Precios sin IVA."
+      },
+      "heldTitle": "Tus paquetes",
+      "heldLeft": "quedan {left} de {units}, comprado el {date}",
+      "packSuccess": "Pago recibido. El paquete se abonará en un momento.",
+      "packCanceled": "El pago del paquete se canceló. No se ha cobrado nada."
     }
   },
   "auth": {
@@ -14421,7 +14510,7 @@
       "expense_range_invalid": "Un gasto termina antes de empezar.",
       "duplicate_partner_user": "Un miembro del equipo solo puede vincularse a un socio.",
       "partner_user_not_member": "Esa persona ya no está en el equipo.",
-      "partner_limit": "Más socios requieren un plan superior. Free 1, Start 2, Plus 3, Business 10."
+      "partner_limit": "Más socios requieren un plan superior. Free 1, Start 2, Plus 3, Business 10. En los planes de pago puedes añadir más socios en Plan y facturación."
     },
     "noAccess": {
       "title": "Solo para propietarios, administradores y socios",
@@ -14617,7 +14706,10 @@
     "apiRequests": "{used} de {limit} solicitudes de API este mes",
     "tasteLeft": "Para probar gratis: {left}×",
     "planRequired": "Esto está disponible desde el plan {plan}.",
-    "documentsOut": "Este mes ya ha emitido los {limit} documentos que incluye su plan. Podrá emitir más con el plan {plan} o a partir del día 1 del mes que viene."
+    "documentsOut": "Este mes ya ha emitido los {limit} documentos que incluye su plan. Podrá emitir más con el plan {plan} o a partir del día 1 del mes que viene.",
+    "buyPack": "Comprar un paquete",
+    "packLeft": "Quedan {left} en paquetes",
+    "documentsOutPack": "O compra un paquete de 10 documentos, que se queda hasta que lo gastes."
   },
   "vault": {
     "settingsLink": "Ajustes del Modo confidencial",

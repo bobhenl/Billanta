@@ -98,6 +98,36 @@ export const FEATURE_TASTE: Partial<Record<PlanFeature, { uses: number; per: 'mo
 /** Accountants a company may invite on top of its users, on every plan. */
 export const ACCOUNTANT_SEATS = 2;
 
+/**
+ * One-off packs, kept until used up and drawn on only after the plan's own
+ * allowance runs out. Card prices in whole units without VAT; `plans` are
+ * the plans that may buy them. Mirrors PACKS in apps/backend/src/billing/plans.ts
+ * (prices there in minor units); a backend spec fails when they differ.
+ */
+export const PACKS = {
+  documents: { units: 10, price: { CZK: 49, EUR: 2 }, plans: ['free'] },
+  ai_credits: { units: 50, price: { CZK: 99, EUR: 4 }, plans: ['free', 'start', 'plus', 'business'] },
+  api_requests: { units: 10000, price: { CZK: 49, EUR: 2 }, plans: ['start', 'plus', 'business'] },
+  vat_filings: { units: 1, price: { CZK: 49, EUR: 2 }, plans: ['free', 'start'] },
+  accounting_export: { units: 1, price: { CZK: 19, EUR: 1 }, plans: ['free'] }
+} as const satisfies Record<string, { units: number; price: Record<PlanCurrency, number>; plans: readonly PlanKey[] }>;
+export type PackKey = keyof typeof PACKS;
+export const PACK_KEYS = Object.keys(PACKS) as PackKey[];
+
+/** Add-ons billed per unit and month while they run, cancellable. Mirrors RECURRING_ADDONS in the backend. */
+export const RECURRING_ADDONS = {
+  extra_user: { units: 1, price: { CZK: 79, EUR: 3 }, plans: ['plus', 'business'] },
+  extra_partner: { units: 1, price: { CZK: 29, EUR: 1 }, plans: ['start', 'plus', 'business'] },
+  company_slots: { units: 10, price: { CZK: 99, EUR: 4 }, plans: ['free', 'start', 'plus', 'business'] }
+} as const satisfies Record<string, { units: number; price: Record<PlanCurrency, number>; plans: readonly PlanKey[] }>;
+export type RecurringAddonKey = keyof typeof RECURRING_ADDONS;
+export const RECURRING_ADDON_KEYS = Object.keys(RECURRING_ADDONS) as RecurringAddonKey[];
+
+export const isPackKey = (value: unknown): value is PackKey =>
+  typeof value === 'string' && Object.prototype.hasOwnProperty.call(PACKS, value);
+export const isRecurringAddonKey = (value: unknown): value is RecurringAddonKey =>
+  typeof value === 'string' && Object.prototype.hasOwnProperty.call(RECURRING_ADDONS, value);
+
 const perPlan = <T,>(pick: (plan: PlanKey) => T): [T, T, T, T] => [pick('free'), pick('start'), pick('plus'), pick('business')];
 
 /** "119 Kč", "4,99 €", "€0.20": whole amounts without decimals, the rest with two. */

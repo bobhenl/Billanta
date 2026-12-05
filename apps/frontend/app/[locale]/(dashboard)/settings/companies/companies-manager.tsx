@@ -97,61 +97,64 @@ export function CompaniesManager({ companies, activeId }: { companies: CurrentTe
           <h2 className="font-bold">{t('add.title')}</h2>
         </InfoHint>
         <p className="mt-1 text-sm text-muted-foreground">{t('add.description')}</p>
-        {atLimit ? (
+        {/* Company-slot add-ons raise the cap; the backend knows how many there are, so the form stays. */}
+        {atLimit && (
           <Banner tone="info" className="mt-3">
-            {t('errors.tenant_limit', { max: MAX_OWNED })}
+            {t('errors.tenant_limit', { max: MAX_OWNED })}{' '}
+            <Link href="/billing?addon=company_slots#addons" className={linkClass}>
+              {t('add.buySlots')}
+            </Link>
           </Banner>
-        ) : (
-          <form onSubmit={handleCreate} className="mt-4 space-y-3">
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="companyName" className="text-sm font-medium">
-                {t('add.nameLabel')}
-              </label>
-              <input
-                id="companyName"
-                required
-                maxLength={200}
-                aria-describedby="companyNameHint"
-                value={name}
-                onChange={(event) => setName(event.target.value)}
-                placeholder={t('add.namePlaceholder')}
-                className={inputClass}
-              />
-              <p id="companyNameHint" className="text-xs text-muted-foreground">{t('add.nameHint')}</p>
-            </div>
-            <label className="flex items-start gap-2 text-sm text-muted-foreground">
-              <input
-                type="checkbox"
-                required
-                checked={tos}
-                onChange={(event) => setTos(event.target.checked)}
-                className="mt-0.5 h-4 w-4 rounded border-input"
-              />
-              <span>
-                {t.rich('add.tos', {
-                  tos: (chunks) => (
-                    <Link href="/legal/terms" target="_blank" className={linkClass}>
-                      {chunks}
-                    </Link>
-                  ),
-                  dpa: (chunks) => (
-                    <Link href="/legal/dpa" target="_blank" className={linkClass}>
-                      {chunks}
-                    </Link>
-                  )
-                })}
-              </span>
-            </label>
-            <button
-              type="submit"
-              disabled={pending || !tos || !name.trim()}
-              className={buttonClass.primary}
-            >
-              <Plus className="h-4 w-4" />
-              {pending ? t('add.creating') : t('add.submit')}
-            </button>
-          </form>
         )}
+        <form onSubmit={handleCreate} className="mt-4 space-y-3">
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="companyName" className="text-sm font-medium">
+              {t('add.nameLabel')}
+            </label>
+            <input
+              id="companyName"
+              required
+              maxLength={200}
+              aria-describedby="companyNameHint"
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+              placeholder={t('add.namePlaceholder')}
+              className={inputClass}
+            />
+            <p id="companyNameHint" className="text-xs text-muted-foreground">{t('add.nameHint')}</p>
+          </div>
+          <label className="flex items-start gap-2 text-sm text-muted-foreground">
+            <input
+              type="checkbox"
+              required
+              checked={tos}
+              onChange={(event) => setTos(event.target.checked)}
+              className="mt-0.5 h-4 w-4 rounded border-input"
+            />
+            <span>
+              {t.rich('add.tos', {
+                tos: (chunks) => (
+                  <Link href="/legal/terms" target="_blank" className={linkClass}>
+                    {chunks}
+                  </Link>
+                ),
+                dpa: (chunks) => (
+                  <Link href="/legal/dpa" target="_blank" className={linkClass}>
+                    {chunks}
+                  </Link>
+                )
+              })}
+            </span>
+          </label>
+          <button
+            type="submit"
+            disabled={pending || !tos || !name.trim()}
+            className={buttonClass.primary}
+          >
+            <Plus className="h-4 w-4" />
+            {pending ? t('add.creating') : t('add.submit')}
+          </button>
+        </form>
       </section>
     </div>
   );
