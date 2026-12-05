@@ -7,7 +7,7 @@ import { assertStepUp, stepUpChange } from "../auth/step-up";
 import { pragueDayStart } from "../public-profiles/profile-orders.util";
 import type { AuthenticatedUser } from "../tenancy/tenant-context.middleware";
 import { tenantHomeCurrencyOf } from "../tenants/home-currency";
-import { DEFAULT_DAILY_LIMIT, DEFAULT_MAX_AMOUNT, MAX_AMOUNT_CEILING, effectiveMaxAmount } from "./order-issuing";
+import { DEFAULT_DAILY_LIMIT, defaultMaxAmount, effectiveMaxAmount, maxAmountCeiling } from "./order-issuing";
 
 type TenantDb = PostgresJsDatabase<typeof schema>;
 
@@ -61,7 +61,7 @@ export class OrderIssuingSettingsService {
       dailyLimit: tenant?.dailyLimit ?? DEFAULT_DAILY_LIMIT,
       maxAmount: effectiveMaxAmount(tenant?.maxAmount, home),
       maxAmountIsDefault: tenant?.maxAmount == null,
-      defaultMaxAmount: DEFAULT_MAX_AMOUNT[home],
+      defaultMaxAmount: defaultMaxAmount(home),
       homeCurrency: home,
       issuedToday: await issuedOrderInvoicesToday(db),
     };
@@ -71,9 +71,9 @@ export class OrderIssuingSettingsService {
     if (user.apiKey || (user.role !== "owner" && user.role !== "admin")) throw new ForbiddenException("owner_or_admin_required");
     const before = await this.get(db, user.tenantId);
     const home = before.homeCurrency;
-    if (input.max_amount !== null && input.max_amount > MAX_AMOUNT_CEILING[home]) throw new BadRequestException("max_amount_too_high");
+    if (input.max_amount !== null && input.max_amount > maxAmountCeiling(home)) throw new BadRequestException("max_amount_too_high");
 
-    const newMax = input.max_amount ?? DEFAULT_MAX_AMOUNT[home];
+    const newMax = input.max_amount ?? defaultMaxAmount(home);
     const widens =
       (input.enabled && !before.enabled) || (input.enabled && (input.daily_limit > before.dailyLimit || newMax > before.maxAmount));
     const stepUp = widens ? assertStepUp(user) : null;

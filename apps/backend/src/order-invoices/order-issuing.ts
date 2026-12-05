@@ -23,8 +23,17 @@ export const MAX_DAILY_LIMIT = 1000;
  * its own: small-ticket sales (game ranks, digital goods) fit, a mistyped
  * price with an extra zero doesn't.
  */
-export const DEFAULT_MAX_AMOUNT: Record<"CZK" | "EUR", number> = { CZK: 10_000, EUR: 400 };
-export const MAX_AMOUNT_CEILING: Record<"CZK" | "EUR", number> = { CZK: 1_000_000, EUR: 40_000 };
+const DEFAULT_MAX: Record<"CZK" | "EUR", number> = { CZK: 10_000, EUR: 400 };
+const CEILING: Record<"CZK" | "EUR", number> = { CZK: 1_000_000, EUR: 40_000 };
+
+/**
+ * Country-pack companies (PLN, HUF, GBP, …) get the EUR figures as a plain number. In
+ * currencies worth less than the euro that is a stricter cap, which only turns more orders
+ * into drafts; in GBP/CHF/USD it is a little looser. Give each pack its own figures when it opens.
+ */
+const limitKey = (home: string): "CZK" | "EUR" => (home === "CZK" ? "CZK" : "EUR");
+export const defaultMaxAmount = (home: string): number => DEFAULT_MAX[limitKey(home)];
+export const maxAmountCeiling = (home: string): number => CEILING[limitKey(home)];
 
 export const DRAFT_REASONS = [
   "issue_not_requested",
@@ -65,8 +74,8 @@ export function orderIssueDecision(input: OrderIssueInput): { issue: true } | { 
   return { issue: true };
 }
 
-export function effectiveMaxAmount(stored: string | number | null | undefined, home: "CZK" | "EUR"): number {
-  return stored == null ? DEFAULT_MAX_AMOUNT[home] : Number(stored);
+export function effectiveMaxAmount(stored: string | number | null | undefined, home: string): number {
+  return stored == null ? defaultMaxAmount(home) : Number(stored);
 }
 
 /**

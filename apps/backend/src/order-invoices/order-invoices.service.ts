@@ -216,7 +216,7 @@ export class OrderInvoicesService {
     return !!row;
   }
 
-  private async homeAmount(total: number, currency: string, home: "CZK" | "EUR", day: Date): Promise<number | null> {
+  private async homeAmount(total: number, currency: string, home: string, day: Date): Promise<number | null> {
     const rate = await getHomeRate(home, currency, day);
     return rate === null ? null : round2(total * rate);
   }
