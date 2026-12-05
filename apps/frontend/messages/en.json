@@ -237,7 +237,10 @@
         "schools": "For schools",
         "creators": "For creators",
         "events": "For events and communities",
-        "forPartners": "For partners"
+        "forPartners": "For partners",
+        "changelog": "Changelog",
+        "feedback": "Ideas and roadmap",
+        "community": "Discord community"
       },
       "legal": {
         "title": "Legal",
@@ -10498,7 +10501,8 @@
       "all": "all optional email notifications",
       "newsletter": "Billanta updates on tax and invoicing changes",
       "bank_consent": "emails about bank account access expiring",
-      "vat_filing_due": "e-mails about VAT filing deadlines"
+      "vat_filing_due": "e-mails about VAT filing deadlines",
+      "feedback_status": "emails about the status of your ideas and reports"
     },
     "errors": {
       "invalid": "This link is invalid or incomplete. Try copying the whole link from the email.",
@@ -15902,6 +15906,221 @@
       "confidential": "Server app with a client secret",
       "confidentialHint": "Leave unchecked for a mobile or browser app that cannot keep a secret.",
       "scopes": "Scopes the app may ask for"
+    }
+  },
+  "changelog": {
+    "seoTitle": "Billanta changelog – what we added and fixed",
+    "title": "Changelog",
+    "lead": "What is new in Billanta, what we improved and what we fixed. The latest changes are at the top.",
+    "rss": "RSS",
+    "empty": "Nothing here yet. The first updates are coming soon.",
+    "kind": {
+      "new": "New",
+      "improved": "Improved",
+      "fixed": "Fixed"
+    },
+    "breadcrumb": "Breadcrumb",
+    "fallbackNote": "This update is not translated into your language yet, so it is shown in the original.",
+    "allEntries": "← All updates",
+    "feedbackCta": "Missing something? <link>Suggest it or vote for other ideas.</link>"
+  },
+  "whatsNew": {
+    "button": "What's new",
+    "buttonUnseen": "What's new – {count, plural, one {# new update} other {# new updates}}",
+    "title": "What's new",
+    "empty": "No updates yet.",
+    "all": "All updates",
+    "kind": {
+      "new": "New",
+      "improved": "Improved",
+      "fixed": "Fixed"
+    }
+  },
+  "siteBanner": {
+    "maintenance": "Planned maintenance on {time}. Billanta may be unavailable for a short while.",
+    "maintenanceNoTime": "Planned maintenance is in progress. Billanta may be unavailable for a short while.",
+    "incident": "We are dealing with technical problems and working on a fix.",
+    "newFeature": "There is something new in Billanta. <link>See what changed.</link>",
+    "dismiss": "Close notice"
+  },
+  "feedback": {
+    "seoTitle": "Billanta ideas and roadmap",
+    "title": "Ideas and roadmap",
+    "lead": "Suggest what Billanta should do and vote for other ideas. See what we are working on and what is done.",
+    "views": {
+      "board": "Ideas",
+      "roadmap": "Roadmap"
+    },
+    "filterAll": "All",
+    "status": {
+      "open": "Open",
+      "planned": "Planned",
+      "done": "Done",
+      "declined": "Declined"
+    },
+    "sortLabel": "Sort",
+    "sort": {
+      "votes": "Most votes",
+      "new": "Newest"
+    },
+    "empty": "Nothing here yet. Be the first to suggest something.",
+    "roadmap": {
+      "planned": "Planned",
+      "done": "Done",
+      "empty": "Nothing yet."
+    },
+    "kind": {
+      "idea": "Idea",
+      "bug": "Bug",
+      "other": "Other"
+    },
+    "vote": "Vote ({count})",
+    "voteHint": "Vote for this idea",
+    "votes": "{count, plural, one {# vote} other {# votes}}",
+    "teamNote": "Billanta team:",
+    "signIn": "Sign in",
+    "signInToVote": "Sign in to vote.",
+    "signInToPost": "Signed-in users can add ideas. Anyone can read them and follow the roadmap.",
+    "mine": {
+      "title": "My posts",
+      "private": "private",
+      "review": {
+        "pending": "waiting for review",
+        "approved": "published",
+        "rejected": "not published"
+      }
+    },
+    "emails": "Email me when the status of my idea changes.",
+    "form": {
+      "title": "Suggest an idea",
+      "kind": "Type",
+      "bugPrivate": "Only our team sees bug reports. They never appear on the public board.",
+      "subject": "In short, what is it about",
+      "body": "Description",
+      "review": "Our team reviews ideas before they are published.",
+      "send": "Send",
+      "sent": "Thanks! We will publish your idea once we have reviewed it.",
+      "sentBug": "Thanks for the report! We will look into it."
+    },
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "rate_limited": "Too many requests at once. Try again in a moment.",
+      "voting_closed": "Voting on this item is closed.",
+      "not_signed_in": "Please sign in first."
+    }
+  },
+  "adminChangelog": {
+    "title": "Changelog",
+    "description": "Each change has one row per language, sharing a series key. Publishing the first row posts it to Discord when the webhook is set.",
+    "new": "New entry",
+    "empty": "No entries yet.",
+    "announced": "announced on Discord",
+    "addTranslation": "Add translation",
+    "published": "Published",
+    "draft": "Draft",
+    "editTitle": "Edit entry",
+    "fields": {
+      "locale": "Language",
+      "kind": "Type",
+      "publishedAt": "Publish date",
+      "slug": "Slug (URL)",
+      "seriesKey": "Series key",
+      "title": "Title",
+      "body": "Text (Markdown)"
+    },
+    "seriesHint": "Translations of the same change share a series key. An empty key defaults to the slug.",
+    "edit": "Edit",
+    "preview": "Preview",
+    "bodyHint": "Markdown, as in the blog. The first paragraph is the excerpt shown in the app.",
+    "save": "Save",
+    "saved": "Saved.",
+    "publish": "Publish",
+    "publishedToast": "Published.",
+    "unpublish": "Unpublish",
+    "unpublished": "Unpublished.",
+    "delete": "Delete",
+    "deleteConfirm": "Delete this row? This cannot be undone.",
+    "deleted": "Deleted.",
+    "announcedHint": "This change has already been announced on Discord.",
+    "notAnnouncedHint": "Not posted to Discord yet (the webhook is not set or the post failed).",
+    "errors": {
+      "generic": "Saving failed.",
+      "slug_taken": "This slug already exists in this language.",
+      "series_locale_taken": "This series already has a row in this language."
+    }
+  },
+  "adminFeedback": {
+    "title": "Feedback",
+    "description": "Approve ideas for the public board, read bug reports and set statuses. Moving an item to Planned, Done or Declined emails the author once, unless they turned it off.",
+    "filter": "Filter by review",
+    "filters": {
+      "pending": "To review",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "all": "All"
+    },
+    "empty": "Nothing here.",
+    "reviewed": {
+      "pending": "Back in review.",
+      "approved": "Approved.",
+      "rejected": "Rejected."
+    },
+    "votes": "{n, plural, one {# vote} other {# votes}}",
+    "author": "Author",
+    "page": "Page",
+    "mailed": "Email sent for status",
+    "approve": "Publish",
+    "accept": "Accept",
+    "reject": "Reject",
+    "delete": "Delete",
+    "deleteConfirm": "Delete this item and its votes?",
+    "deleted": "Deleted.",
+    "bugPrivate": "Bug reports are never shown publicly, not even once accepted.",
+    "status": "Status",
+    "note": "Team note (public)",
+    "saveStatus": "Save status",
+    "statusSaved": "Status saved.",
+    "statusSavedMailed": "Status saved and the author was emailed.",
+    "mailHint": "The author gets at most one email per status.",
+    "errors": {
+      "generic": "The action failed."
+    }
+  },
+  "adminSiteBanner": {
+    "title": "Site banner",
+    "description": "One notice at the top of the website and the app. Visitors can close it; it shows again when the text or the expiry changes.",
+    "live": "The banner is showing now.",
+    "hidden": "The banner is not showing now.",
+    "fields": {
+      "enabled": "Show the banner",
+      "preset": "Preset text",
+      "severity": "Colour",
+      "at": "Maintenance time",
+      "customText": "Custom text",
+      "expiresAt": "Hide after"
+    },
+    "presets": {
+      "none": "None (custom text only)",
+      "maintenance": "Planned maintenance",
+      "incident": "Technical problems",
+      "new_feature": "New feature"
+    },
+    "severities": {
+      "info": "Info",
+      "warn": "Warning",
+      "err": "Outage"
+    },
+    "customTextHint": "Shown as is in every language, so write it in Czech and English, or use a preset only.",
+    "expiresHint": "Empty means it shows until you turn it off.",
+    "preview": "Preview",
+    "previewEmpty": "Pick a preset or write your own text.",
+    "save": "Save",
+    "savedLive": "Saved. The banner is showing.",
+    "savedHidden": "Saved. The banner is not showing.",
+    "errors": {
+      "generic": "Saving failed.",
+      "empty_banner": "An enabled banner needs a preset or custom text.",
+      "maintenance_needs_time": "Fill in the maintenance time."
     }
   }
 }

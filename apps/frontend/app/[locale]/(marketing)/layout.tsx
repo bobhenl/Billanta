@@ -4,6 +4,7 @@ import { CookieConsent } from '@/components/cookie-consent';
 import { MarketingFooter } from '@/components/marketing-footer';
 import { MarketingNavbar } from '@/components/marketing-navbar';
 import { MarketingTabBar } from '@/components/marketing-tab-bar';
+import { SiteBanner } from '@/components/site-banner';
 import { AttributionCookie } from '@/components/signup-attribution';
 
 /**
@@ -20,6 +21,10 @@ export default async function MarketingLayout({ children, params }: { children: 
   return (
     <div className="flex min-h-screen flex-col">
       <MarketingNavbar />
+      {/* Empty until the browser has fetched an active banner, so the static HTML never carries one. */}
+      <div className="container empty:hidden">
+        <SiteBanner className="mt-3" />
+      </div>
       <main className="flex-1">{children}</main>
       <div className="pb-tabbar">
         <MarketingFooter />

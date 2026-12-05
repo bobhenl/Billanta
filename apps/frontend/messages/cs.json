@@ -237,7 +237,10 @@
         "schools": "Pro školy",
         "creators": "Pro tvůrce",
         "events": "Pro akce a komunity",
-        "forPartners": "Pro partnery"
+        "forPartners": "Pro partnery",
+        "changelog": "Novinky",
+        "feedback": "Nápady a roadmapa",
+        "community": "Komunita na Discordu"
       },
       "legal": {
         "title": "Právní informace",
@@ -10498,7 +10501,8 @@
       "all": "všechna nepovinná upozornění e-mailem",
       "newsletter": "novinky Billanty o změnách v daních a fakturaci",
       "bank_consent": "e-maily o vypršení přístupu k bankovnímu účtu",
-      "vat_filing_due": "e-maily o termínech pro DPH"
+      "vat_filing_due": "e-maily o termínech pro DPH",
+      "feedback_status": "e-maily o stavu vašich nápadů a hlášení"
     },
     "errors": {
       "invalid": "Odkaz je neplatný nebo neúplný. Zkuste ho z e-mailu zkopírovat celý.",
@@ -15902,6 +15906,221 @@
       "confidential": "Serverová aplikace s client secretem",
       "confidentialHint": "Nechte nezaškrtnuté u mobilní nebo prohlížečové aplikace, která secret neudrží.",
       "scopes": "Oprávnění, o která smí aplikace žádat"
+    }
+  },
+  "changelog": {
+    "seoTitle": "Novinky v Billantě – co jsme přidali a opravili",
+    "title": "Novinky",
+    "lead": "Co je v Billantě nového, co jsme vylepšili a co opravili. Nejnovější změny jsou nahoře.",
+    "rss": "RSS",
+    "empty": "Zatím tu nic není. První novinky přidáme brzy.",
+    "kind": {
+      "new": "Novinka",
+      "improved": "Vylepšení",
+      "fixed": "Oprava"
+    },
+    "breadcrumb": "Drobečková navigace",
+    "fallbackNote": "Tato novinka zatím není přeložená do vašeho jazyka, proto ji zobrazujeme v originále.",
+    "allEntries": "← Všechny novinky",
+    "feedbackCta": "Chybí vám něco? <link>Navrhněte to nebo hlasujte pro nápady ostatních.</link>"
+  },
+  "whatsNew": {
+    "button": "Novinky",
+    "buttonUnseen": "Novinky – {count, plural, one {# nová} few {# nové} other {# nových}}",
+    "title": "Co je nového",
+    "empty": "Zatím žádné novinky.",
+    "all": "Všechny novinky",
+    "kind": {
+      "new": "Novinka",
+      "improved": "Vylepšení",
+      "fixed": "Oprava"
+    }
+  },
+  "siteBanner": {
+    "maintenance": "Plánovaná údržba {time}. Billanta může být chvíli nedostupná.",
+    "maintenanceNoTime": "Probíhá plánovaná údržba. Billanta může být chvíli nedostupná.",
+    "incident": "Řešíme technické potíže. Na opravě pracujeme.",
+    "newFeature": "V Billantě je něco nového. <link>Podívejte se na novinky.</link>",
+    "dismiss": "Zavřít oznámení"
+  },
+  "feedback": {
+    "seoTitle": "Nápady a roadmapa Billanty",
+    "title": "Nápady a roadmapa",
+    "lead": "Navrhněte, co má Billanta umět, a hlasujte pro nápady ostatních. Uvidíte, na čem pracujeme a co je hotové.",
+    "views": {
+      "board": "Nápady",
+      "roadmap": "Roadmapa"
+    },
+    "filterAll": "Vše",
+    "status": {
+      "open": "Otevřené",
+      "planned": "V plánu",
+      "done": "Hotovo",
+      "declined": "Zamítnuto"
+    },
+    "sortLabel": "Řadit",
+    "sort": {
+      "votes": "Podle hlasů",
+      "new": "Nejnovější"
+    },
+    "empty": "Tady zatím nic není. Buďte první, kdo něco navrhne.",
+    "roadmap": {
+      "planned": "V plánu",
+      "done": "Hotovo",
+      "empty": "Zatím nic."
+    },
+    "kind": {
+      "idea": "Nápad",
+      "bug": "Chyba",
+      "other": "Jiné"
+    },
+    "vote": "Hlasovat ({count})",
+    "voteHint": "Hlasovat pro tento nápad",
+    "votes": "{count, plural, one {# hlas} few {# hlasy} other {# hlasů}}",
+    "teamNote": "Tým Billanty:",
+    "signIn": "Přihlásit se",
+    "signInToVote": "Pro hlasování se přihlaste.",
+    "signInToPost": "Nápady mohou přidávat přihlášení uživatelé. Číst a sledovat roadmapu může kdokoli.",
+    "mine": {
+      "title": "Moje příspěvky",
+      "private": "neveřejné",
+      "review": {
+        "pending": "čeká na schválení",
+        "approved": "zveřejněno",
+        "rejected": "nezveřejněno"
+      }
+    },
+    "emails": "Pošlete mi e-mail, když se změní stav mého nápadu.",
+    "form": {
+      "title": "Navrhnout nápad",
+      "kind": "Typ",
+      "bugPrivate": "Hlášení chyb vidí jen náš tým, na veřejné nástěnce se neobjeví.",
+      "subject": "Stručně, o co jde",
+      "body": "Popis",
+      "review": "Nápady před zveřejněním projde náš tým.",
+      "send": "Odeslat",
+      "sent": "Díky! Nápad zveřejníme, jakmile ho projdeme.",
+      "sentBug": "Díky za nahlášení! Podíváme se na to."
+    },
+    "errors": {
+      "generic": "Něco se nepovedlo. Zkuste to prosím znovu.",
+      "rate_limited": "Posíláte toho moc najednou. Zkuste to za chvíli.",
+      "voting_closed": "Pro tuto položku už hlasovat nejde.",
+      "not_signed_in": "Nejdřív se přihlaste."
+    }
+  },
+  "adminChangelog": {
+    "title": "Novinky (changelog)",
+    "description": "Každá změna má jeden řádek na jazyk se stejným klíčem série. Zveřejněním prvního řádku se novinka pošle na Discord, pokud je nastavený webhook.",
+    "new": "Nová novinka",
+    "empty": "Zatím žádné novinky.",
+    "announced": "oznámeno na Discordu",
+    "addTranslation": "Přidat překlad",
+    "published": "Zveřejněno",
+    "draft": "Koncept",
+    "editTitle": "Upravit novinku",
+    "fields": {
+      "locale": "Jazyk",
+      "kind": "Typ",
+      "publishedAt": "Datum zveřejnění",
+      "slug": "Slug (URL)",
+      "seriesKey": "Klíč série",
+      "title": "Nadpis",
+      "body": "Text (Markdown)"
+    },
+    "seriesHint": "Překlady téže změny mají stejný klíč série. Prázdný klíč se nastaví podle slugu.",
+    "edit": "Upravit",
+    "preview": "Náhled",
+    "bodyHint": "Markdown jako u blogu. První odstavec se zobrazí jako úryvek v aplikaci.",
+    "save": "Uložit",
+    "saved": "Uloženo.",
+    "publish": "Zveřejnit",
+    "publishedToast": "Zveřejněno.",
+    "unpublish": "Stáhnout",
+    "unpublished": "Staženo ze zveřejnění.",
+    "delete": "Smazat",
+    "deleteConfirm": "Opravdu smazat tento řádek? Nejde to vrátit.",
+    "deleted": "Smazáno.",
+    "announcedHint": "Tahle změna už byla oznámena na Discordu.",
+    "notAnnouncedHint": "Na Discord zatím nešla (webhook není nastavený nebo odeslání selhalo).",
+    "errors": {
+      "generic": "Uložení se nepovedlo.",
+      "slug_taken": "Tento slug už v tomto jazyce existuje.",
+      "series_locale_taken": "Tahle série už má řádek v tomto jazyce."
+    }
+  },
+  "adminFeedback": {
+    "title": "Zpětná vazba",
+    "description": "Schvalujte nápady na veřejnou nástěnku, čtěte hlášení chyb a měňte stavy. Při změně na „V plánu“, „Hotovo“ nebo „Zamítnuto“ dostane autor jednou e-mail, pokud ho nevypnul.",
+    "filter": "Filtr podle kontroly",
+    "filters": {
+      "pending": "Ke kontrole",
+      "approved": "Schválené",
+      "rejected": "Zamítnuté",
+      "all": "Vše"
+    },
+    "empty": "Nic tu není.",
+    "reviewed": {
+      "pending": "Vráceno ke kontrole.",
+      "approved": "Schváleno.",
+      "rejected": "Zamítnuto."
+    },
+    "votes": "{n, plural, one {# hlas} few {# hlasy} other {# hlasů}}",
+    "author": "Autor",
+    "page": "Stránka",
+    "mailed": "E-mail odeslán ke stavu",
+    "approve": "Zveřejnit",
+    "accept": "Přijmout",
+    "reject": "Zamítnout",
+    "delete": "Smazat",
+    "deleteConfirm": "Opravdu smazat tuto položku i s hlasy?",
+    "deleted": "Smazáno.",
+    "bugPrivate": "Hlášení chyb se nikdy nezobrazí veřejně, ani po přijetí.",
+    "status": "Stav",
+    "note": "Poznámka týmu (veřejná)",
+    "saveStatus": "Uložit stav",
+    "statusSaved": "Stav uložen.",
+    "statusSavedMailed": "Stav uložen a autorovi odešel e-mail.",
+    "mailHint": "Autor dostane ke každému stavu nejvýš jeden e-mail.",
+    "errors": {
+      "generic": "Akce se nepovedla."
+    }
+  },
+  "adminSiteBanner": {
+    "title": "Oznámení na webu",
+    "description": "Jedno oznámení nahoře na webu i v aplikaci. Návštěvník ho může zavřít; po změně textu nebo konce platnosti se ukáže znovu.",
+    "live": "Oznámení se právě zobrazuje.",
+    "hidden": "Oznámení se teď nezobrazuje.",
+    "fields": {
+      "enabled": "Zobrazit oznámení",
+      "preset": "Předpřipravený text",
+      "severity": "Barva",
+      "at": "Čas údržby",
+      "customText": "Vlastní text",
+      "expiresAt": "Skrýt po"
+    },
+    "presets": {
+      "none": "Žádný (jen vlastní text)",
+      "maintenance": "Plánovaná údržba",
+      "incident": "Technické potíže",
+      "new_feature": "Nová funkce"
+    },
+    "severities": {
+      "info": "Informace",
+      "warn": "Upozornění",
+      "err": "Výpadek"
+    },
+    "customTextHint": "Zobrazí se ve všech jazycích stejně, napište ho proto česky i anglicky, nebo použijte jen předpřipravený text.",
+    "expiresHint": "Prázdné = zobrazovat, dokud ho nevypnete.",
+    "preview": "Náhled",
+    "previewEmpty": "Vyberte předpřipravený text nebo napište vlastní.",
+    "save": "Uložit",
+    "savedLive": "Uloženo. Oznámení se zobrazuje.",
+    "savedHidden": "Uloženo. Oznámení se nezobrazuje.",
+    "errors": {
+      "generic": "Uložení se nepovedlo.",
+      "empty_banner": "Zapnuté oznámení potřebuje předpřipravený nebo vlastní text.",
+      "maintenance_needs_time": "U údržby vyplňte čas."
     }
   }
 }

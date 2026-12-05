@@ -237,7 +237,10 @@
         "schools": "Voor scholen",
         "creators": "Voor creators",
         "events": "Voor evenementen en community's",
-        "forPartners": "Voor partners"
+        "forPartners": "Voor partners",
+        "changelog": "Wat is er nieuw",
+        "feedback": "Ideeën en roadmap",
+        "community": "Discord-community"
       },
       "legal": {
         "title": "Juridisch",
@@ -10498,7 +10501,8 @@
       "all": "alle optionele e-mailmeldingen",
       "newsletter": "updates van Billanta over wijzigingen in belastingen en facturatie",
       "bank_consent": "e-mails over verlopende toegang tot je bankrekening",
-      "vat_filing_due": "e-mails over btw-deadlines"
+      "vat_filing_due": "e-mails over btw-deadlines",
+      "feedback_status": "e-mails over de status van je ideeën en meldingen"
     },
     "errors": {
       "invalid": "Deze link is ongeldig of onvolledig. Kopieer de volledige link uit de e-mail.",
@@ -15867,6 +15871,107 @@
       "title": "Voorbeelden",
       "node": "Node.js (18 of nieuwer), met de ingebouwde fetch:",
       "curl": "Hetzelfde met curl:"
+    }
+  },
+  "changelog": {
+    "seoTitle": "Billanta changelog – wat we toevoegden en oplosten",
+    "title": "Wat is er nieuw",
+    "lead": "Wat er nieuw is in Billanta, wat we verbeterden en wat we oplosten. De nieuwste wijzigingen staan bovenaan.",
+    "rss": "RSS",
+    "empty": "Nog niets te zien. De eerste updates komen snel.",
+    "kind": {
+      "new": "Nieuw",
+      "improved": "Verbeterd",
+      "fixed": "Opgelost"
+    },
+    "breadcrumb": "Kruimelpad",
+    "fallbackNote": "Deze update is nog niet vertaald in jouw taal, daarom tonen we het origineel.",
+    "allEntries": "← Alle updates",
+    "feedbackCta": "Mis je iets? <link>Stel het voor of stem op ideeën van anderen.</link>"
+  },
+  "whatsNew": {
+    "button": "Wat is er nieuw",
+    "buttonUnseen": "Wat is er nieuw – {count, plural, one {# nieuwe update} other {# nieuwe updates}}",
+    "title": "Wat is er nieuw",
+    "empty": "Nog geen updates.",
+    "all": "Alle updates",
+    "kind": {
+      "new": "Nieuw",
+      "improved": "Verbeterd",
+      "fixed": "Opgelost"
+    }
+  },
+  "siteBanner": {
+    "maintenance": "Gepland onderhoud op {time}. Billanta kan even onbereikbaar zijn.",
+    "maintenanceNoTime": "Er loopt gepland onderhoud. Billanta kan even onbereikbaar zijn.",
+    "incident": "We hebben technische problemen en werken aan een oplossing.",
+    "newFeature": "Er is iets nieuws in Billanta. <link>Bekijk wat er nieuw is.</link>",
+    "dismiss": "Melding sluiten"
+  },
+  "feedback": {
+    "seoTitle": "Billanta ideeën en roadmap",
+    "title": "Ideeën en roadmap",
+    "lead": "Stel voor wat Billanta moet kunnen en stem op ideeën van anderen. Zie waar we aan werken en wat klaar is.",
+    "views": {
+      "board": "Ideeën",
+      "roadmap": "Roadmap"
+    },
+    "filterAll": "Alle",
+    "status": {
+      "open": "Open",
+      "planned": "Gepland",
+      "done": "Klaar",
+      "declined": "Afgewezen"
+    },
+    "sortLabel": "Sorteren",
+    "sort": {
+      "votes": "Meeste stemmen",
+      "new": "Nieuwste"
+    },
+    "empty": "Nog niets te zien. Doe als eerste een voorstel.",
+    "roadmap": {
+      "planned": "Gepland",
+      "done": "Klaar",
+      "empty": "Nog niets."
+    },
+    "kind": {
+      "idea": "Idee",
+      "bug": "Fout",
+      "other": "Overig"
+    },
+    "vote": "Stemmen ({count})",
+    "voteHint": "Stem op dit idee",
+    "votes": "{count, plural, one {# stem} other {# stemmen}}",
+    "teamNote": "Billanta-team:",
+    "signIn": "Inloggen",
+    "signInToVote": "Log in om te stemmen.",
+    "signInToPost": "Ingelogde gebruikers kunnen ideeën indienen. Iedereen kan ze lezen en de roadmap volgen.",
+    "mine": {
+      "title": "Mijn bijdragen",
+      "private": "privé",
+      "review": {
+        "pending": "wacht op controle",
+        "approved": "gepubliceerd",
+        "rejected": "niet gepubliceerd"
+      }
+    },
+    "emails": "Mail me als de status van mijn idee verandert.",
+    "form": {
+      "title": "Idee voorstellen",
+      "kind": "Soort",
+      "bugPrivate": "Alleen ons team ziet foutmeldingen. Ze worden nooit openbaar.",
+      "subject": "Kort, waar gaat het over",
+      "body": "Beschrijving",
+      "review": "Ons team bekijkt ideeën voordat ze worden gepubliceerd.",
+      "send": "Versturen",
+      "sent": "Bedankt! We publiceren je idee zodra we het hebben bekeken.",
+      "sentBug": "Bedankt voor de melding! We kijken ernaar."
+    },
+    "errors": {
+      "generic": "Er ging iets mis. Probeer het opnieuw.",
+      "rate_limited": "Te veel verzoeken tegelijk. Probeer het zo opnieuw.",
+      "voting_closed": "Stemmen op dit item is gesloten.",
+      "not_signed_in": "Log eerst in."
     }
   }
 }

@@ -7,6 +7,7 @@ import { GLOSSARY, glossaryLocales } from '@/lib/glossary';
 import { GLOSSARY_LOCALES } from '@/lib/glossary-content';
 import { CALCULATORS, GUIDES, GUIDES_HUB_LOCALES, REMINDERS, TEMPLATES } from '@/lib/public-tools';
 import { fetchBlogSitemap } from '@/lib/blog';
+import { fetchChangelogSitemap } from '@/lib/changelog';
 import { getAllMunicipalities, isIndexedMunicipality, municipalityLocale } from '@/lib/municipalities';
 import { SITE_URL } from '@/lib/site';
 import { SWITCH_BRANDS } from '@/lib/switch';
@@ -82,6 +83,8 @@ const STATIC_ENTRIES: UrlEntry[] = [
   { path: '/for-owners', changeFrequency: 'monthly', priority: 0.5 },
   { path: '/for-assistants', changeFrequency: 'monthly', priority: 0.5 },
   { path: '/developers', changeFrequency: 'monthly', priority: 0.4 },
+  // The items are users' own text, so only the full UI languages (feedback/page.tsx).
+  { path: '/feedback', changeFrequency: 'daily', priority: 0.4, locales: FULL_LOCALES },
 
   // Seasonal (January to June), the year in the title changes on its own.
   { path: '/tax-return-basis', changeFrequency: 'monthly', priority: 0.7 },
@@ -188,7 +191,38 @@ export default async function sitemap({ id }: { id: number }): Promise<MetadataR
       priority,
       alternates: { languages }
     };
-  }), ...(Number(id) === 0 ? [...(await blogEntries()), ...(await directoryEntries())] : [])];
+  }), ...(Number(id) === 0 ? [...(await blogEntries()), ...(await changelogEntries()), ...(await directoryEntries())] : [])];
+}
+
+/**
+ * Changelog entries, from the backend like the blog. Each row is a page in
+ * its own language only: a language that falls back to another one's text
+ * is noindex, so it is neither listed nor an hreflang alternate. Rows of
+ * one change share the series key.
+ */
+async function changelogEntries(): Promise<MetadataRoute.Sitemap> {
+  const rows = (await fetchChangelogSitemap()).filter((r) => isIndexedLocale(r.locale));
+  if (!rows.length) return [];
+  const groups = new Map<string, Record<string, string>>();
+  for (const r of rows) {
+    const languages = groups.get(r.seriesKey) ?? {};
+    languages[r.locale] = `${SITE_URL}/${r.locale}/changelog/${r.slug}`;
+    groups.set(r.seriesKey, languages);
+  }
+  // The index is indexable only in a language with an entry of its own (see changelog/page.tsx).
+  const indexLocales = INDEXED_LOCALES.filter((l) => rows.some((r) => r.locale === l));
+  const index = Object.fromEntries(indexLocales.map((l) => [l, `${SITE_URL}/${l}/changelog`]));
+  const newest = (l: string) => rows.filter((r) => r.locale === l).reduce((max, r) => (r.updatedAt > max ? r.updatedAt : max), '');
+  return [
+    ...indexLocales.map((l) => ({ url: index[l]!, lastModified: newest(l), changeFrequency: 'weekly' as const, priority: 0.5, alternates: { languages: index } })),
+    ...rows.map((r) => ({
+      url: `${SITE_URL}/${r.locale}/changelog/${r.slug}`,
+      lastModified: r.updatedAt,
+      changeFrequency: 'yearly' as const,
+      priority: 0.4,
+      alternates: { languages: groups.get(r.seriesKey)! }
+    }))
+  ];
 }
 
 /**

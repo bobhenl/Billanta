@@ -7,6 +7,7 @@ import { FooterAccordion } from '@/components/footer-accordion';
 import { InstallAppButton } from '@/components/install-app-button';
 import { FooterAccountLinks } from '@/components/marketing-account-links';
 import { fetchPartners, partnerHref } from '@/lib/partners';
+import { DISCORD_INVITE_URL } from '@/lib/site';
 import { CALCULATORS, GUIDES_HUB_LOCALES, isPublishedIn, type Calculator } from '@/lib/public-tools';
 
 /**
@@ -93,6 +94,8 @@ export async function MarketingFooter() {
       links: [
         { href: '/about', label: t('company.about') },
         { href: '/blog', label: t('company.blog') },
+        { href: '/changelog', label: t('company.changelog') },
+        { href: '/feedback', label: t('company.feedback') },
         { href: '/for-accountants', label: t('company.accountants') },
         { href: '/for-schools', label: t('company.schools') },
         { href: '/for-creators', label: t('company.creators') },
@@ -100,7 +103,15 @@ export async function MarketingFooter() {
         { href: '/for-partners', label: t('company.forPartners') },
         { href: '/partners', label: t('company.partners') },
         { href: '/invoicing', label: tMunicipalities('breadcrumbBrowse') }
-      ]
+      ],
+      // Only with NEXT_PUBLIC_DISCORD_INVITE_URL set (lib/site.ts); an external link, so a plain <a>.
+      extra: DISCORD_INVITE_URL ? (
+        <li>
+          <a href={DISCORD_INVITE_URL} target="_blank" rel="noopener" className={linkClass}>
+            {t('company.community')}
+          </a>
+        </li>
+      ) : undefined
     },
     {
       title: t('legal.title'),
