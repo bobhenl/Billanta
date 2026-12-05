@@ -296,6 +296,10 @@
       "title": "Comparație cu alternativele",
       "lead": "Mai mult gratuit, un preț mai mic și AI pe fiecare plan. Alături de Fakturoid, iDoklad, SuperFaktura, Vyfakturuj și BitFaktura.",
       "more": "Comparație completă cu Fakturoid, iDoklad și alții"
+    },
+    "notFound": {
+      "title": "Această pagină nu există",
+      "body": "Linkul poate fi vechi sau adresa are o greșeală. Încercați de aici:"
     }
   },
   "dashboard": {

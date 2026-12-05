@@ -296,6 +296,10 @@
       "title": "Vergeleken met de alternatieven",
       "lead": "Meer gratis, een lagere prijs en AI in elk abonnement. Naast Fakturoid, iDoklad, SuperFaktura, Vyfakturuj en BitFaktura.",
       "more": "Volledige vergelijking met Fakturoid, iDoklad en andere"
+    },
+    "notFound": {
+      "title": "Deze pagina bestaat niet",
+      "body": "De link is misschien verouderd of het adres bevat een typfout. Probeer het hier:"
     }
   },
   "dashboard": {

@@ -296,6 +296,10 @@
       "title": "Porovnanie s konkurenciou",
       "lead": "Viac zadarmo, nižšia cena a AI v každom tarife.",
       "more": "Celé porovnanie s Fakturoidom, iDokladom a ďalšími"
+    },
+    "notFound": {
+      "title": "Táto stránka tu nie je",
+      "body": "Odkaz je možno starý alebo v adrese chýba písmeno. Skúste začať odtiaľto:"
     }
   },
   "dashboard": {

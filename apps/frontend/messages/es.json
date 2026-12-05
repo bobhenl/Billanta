@@ -296,6 +296,10 @@
       "title": "Comparado con las alternativas",
       "lead": "Más gratis, un precio más bajo e IA en todos los planes. Frente a Fakturoid, iDoklad, SuperFaktura, Vyfakturuj y BitFaktura.",
       "more": "Comparativa completa con Fakturoid, iDoklad y otros"
+    },
+    "notFound": {
+      "title": "Esta página no existe",
+      "body": "Puede que el enlace sea antiguo o que la dirección tenga una errata. Pruebe desde aquí:"
     }
   },
   "dashboard": {

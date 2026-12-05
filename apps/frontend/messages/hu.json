@@ -296,6 +296,10 @@
       "title": "Összevetve az alternatívákkal",
       "lead": "Több funkció ingyen, alacsonyabb ár és MI minden csomagban. A Fakturoid, az iDoklad, a SuperFaktura, a Vyfakturuj és a BitFaktura mellett.",
       "more": "Teljes összehasonlítás a Fakturoiddal, az iDokladdal és a többiekkel"
+    },
+    "notFound": {
+      "title": "Ez az oldal nem található",
+      "body": "Lehet, hogy a link régi, vagy elírás van a címben. Próbálja innen:"
     }
   },
   "dashboard": {
