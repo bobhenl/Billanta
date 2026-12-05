@@ -150,6 +150,11 @@ describe("MCP tools/list", () => {
       ].sort(),
     );
   });
+
+  it("never stands in for the issuing routes, including order invoices", () => {
+    // Platforms may issue order invoices over REST; an assistant on the same key may not.
+    for (const tool of MCP_TOOLS) expect(tool.rest.path).not.toMatch(/issue|from-order/);
+  });
 });
 
 describe("MCP tools/call", () => {

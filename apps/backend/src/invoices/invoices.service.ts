@@ -90,13 +90,14 @@ import {
 type TenantDb = PostgresJsDatabase<typeof schema>;
 
 /**
- * `review`: the draft was written by an AI assistant over MCP (src/mcp/).
- * It lands in `pending_review` with the same marker and "draft ready" ping
- * as the AI-service drafts, because AI never issues: a person checks it in
- * the dashboard first.
+ * `review`: the draft lands in `pending_review` with a "draft ready" ping.
+ * "mcp": written by an AI assistant over MCP (src/mcp/), with the same AI
+ * marker as the AI-service drafts, because AI never issues: a person checks
+ * it in the dashboard first. "order": a platform's paid order that could
+ * not be issued on its own (src/order-invoices/order-issuing.ts).
  */
 export interface DraftOptions {
-  review?: "mcp";
+  review?: "mcp" | "order";
 }
 
 /** The fields the browser may send as ciphertext (Důvěrný režim). */
@@ -701,7 +702,7 @@ export class InvoicesService {
         encAmounts: dto.enc_amounts ?? null,
         status: opts.review ? "pending_review" : "draft",
         source,
-        rawAiPayload: opts.review ? { prefilledByAi: true, channel: opts.review } : dto.source_ai ? { prefilledByAi: true } : null,
+        rawAiPayload: opts.review === "mcp" ? { prefilledByAi: true, channel: opts.review } : dto.source_ai ? { prefilledByAi: true } : null,
         // A credit note or advance settlement of a locked invoice names the same client: it keeps the lock.
         ...(related?.accessLock && { accessLock: related.accessLock, accessLockUserId: related.accessLockUserId }),
       })

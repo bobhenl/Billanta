@@ -20,7 +20,7 @@ function controller() {
   };
   // assertInvoiceOpen reads lockedAt; nothing is locked here.
   const db = { select: () => ({ from: () => ({ where: () => ({ limit: async () => [] }) }) }) };
-  const c = new InvoicesController(svc as never, {} as never, {} as never, {} as never);
+  const c = new InvoicesController(svc as never, {} as never, {} as never, {} as never, {} as never);
   const req = (user: object) => ({ user, tenantDb: db }) as never;
   return { c, svc, req };
 }

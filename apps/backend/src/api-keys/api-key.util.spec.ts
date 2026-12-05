@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { API_KEY_PREFIX, apiKeyAllowsMethod, generateApiKey, hashApiKey, isApiKeyFormat } from "./api-key.util";
+import { API_KEY_PREFIX, apiKeyAllowsMethod, generateApiKey, hashApiKey, isApiKeyFormat, mayIssueOrders } from "./api-key.util";
 
 describe("hashApiKey", () => {
   it("produces a SHA-256 hex digest, not the plaintext key", () => {
@@ -69,6 +69,19 @@ describe("isApiKeyFormat", () => {
 
   it("rejects an empty string", () => {
     expect(isApiKeyFormat("")).toBe(false);
+  });
+
+  it("takes connected apps' access tokens down the same path, but not their refresh tokens", () => {
+    expect(isApiKeyFormat("bat_0123456789abcdef0123456789abcdef")).toBe(true);
+    expect(isApiKeyFormat("brt_0123456789abcdef0123456789abcdef")).toBe(false);
+  });
+});
+
+describe("mayIssueOrders", () => {
+  it("needs the explicit scope, even where an empty list means full access", () => {
+    expect(mayIssueOrders([])).toBe(false);
+    expect(mayIssueOrders(["read", "write"])).toBe(false);
+    expect(mayIssueOrders(["read", "write", "invoices:issue_orders"])).toBe(true);
   });
 });
 

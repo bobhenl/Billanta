@@ -71,6 +71,12 @@ export interface AuthenticatedUser {
   apiKey?: boolean;
   /** The key's `api_keys.scopes` (API-key path only); the MCP endpoint checks them per tool (src/mcp/). */
   apiKeyScopes?: string[];
+  /**
+   * Set when the "key" is an OAuth access token of a connected app
+   * (src/oauth/): `id` is then the company's grant, and every API-key
+   * rule (`refuseApiKey`, scopes, drafts only) applies the same way.
+   */
+  oauthClientId?: string;
   /** Per-area overrides of the role's defaults (`tenant_memberships.permissions`), see permissions.ts. */
   permissions?: unknown;
   /** The dashboard session passed the two-factor check (JWT `mfa` claim). Unset for API keys and the AI service. */

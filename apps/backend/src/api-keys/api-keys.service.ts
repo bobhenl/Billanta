@@ -9,15 +9,18 @@ import { loadPlanSummary } from "../billing/plan.guard";
 import { upgradeFor } from "../billing/plans";
 import { usageLimit, usagePeriod } from "../billing/usage";
 import { consumeUsage } from "../billing/usage.repository";
-import { generateApiKey, hashApiKey } from "./api-key.util";
+import { OAUTH_ACCESS_TOKEN_PREFIX, generateApiKey, hashApiKey } from "./api-key.util";
 import type { CreateApiKeyDto } from "./dto/create-api-key.dto";
 
 type TenantDb = PostgresJsDatabase<typeof schema>;
 
 export interface ValidatedApiKey {
+  /** The key's id, or for an OAuth access token the id of the company's grant (connection). */
   apiKeyId: string;
   tenantId: string;
   scopes: string[];
+  /** Set for an OAuth access token: the app (`oauth_clients.id`) it was issued to. */
+  oauthClientId?: string;
 }
 
 /**
@@ -129,6 +132,15 @@ export class ApiKeysService {
    */
   async validateKey(rawKey: string): Promise<ValidatedApiKey | null> {
     const keyHash = hashApiKey(rawKey);
+    if (rawKey.startsWith(OAUTH_ACCESS_TOKEN_PREFIX)) {
+      // Same hardening, its own function (rls-policies.sql): the token, its
+      // grant and its app must all still be live.
+      const tokens = await this.dbService.db.execute<{ tenant_id: string; grant_id: string; client_id: string; scopes: string[] | null }>(
+        sql`SELECT * FROM find_active_oauth_access_token_by_hash(${keyHash})`,
+      );
+      const token = tokens[0];
+      return token ? { apiKeyId: token.grant_id, tenantId: token.tenant_id, scopes: token.scopes ?? [], oauthClientId: token.client_id } : null;
+    }
     const rows = await this.dbService.db.execute<{ id: string; tenant_id: string; scopes: string[] | null }>(
       sql`SELECT * FROM find_active_api_key_by_hash(${keyHash})`,
     );
@@ -149,11 +161,16 @@ export class ApiKeysService {
    * ordinary RLS-scoped write — same `sql.begin()` + `set_config(...)`
    * pattern as `TenantBillingRepository.updateSubscriptionStatus`.
    */
-  touchLastUsed(tenantId: string, apiKeyId: string): void {
+  touchLastUsed(tenantId: string, apiKeyId: string, oauth = false): void {
     this.dbService.sql
       .begin(async (tx) => {
         await tx`SELECT set_config('app.current_tenant_id', ${tenantId}, true)`;
         const db = drizzleTx(tx, schema);
+        if (oauth) {
+          // An OAuth token's id on req.user is its grant, shown under Connected apps.
+          await db.update(schema.oauthGrants).set({ lastUsedAt: new Date() }).where(eq(schema.oauthGrants.id, apiKeyId));
+          return;
+        }
         await db
           .update(schema.apiKeys)
           .set({ lastUsedAt: new Date() })

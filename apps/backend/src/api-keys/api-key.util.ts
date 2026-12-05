@@ -67,8 +67,19 @@ export function hashApiKey(rawKey: string): string {
   return createHash("sha256").update(rawKey, "utf8").digest("hex");
 }
 
+/**
+ * Lets a key or an OAuth token issue the invoice it creates from a paid
+ * order (POST /v1/invoices/from-order), and only that one. It never comes
+ * from an empty or legacy scope list, and the company must also switch
+ * order issuing on in Settings (src/order-invoices/order-issuing.ts).
+ */
+export const ISSUE_ORDERS_SCOPE = "invoices:issue_orders";
+
 /** Scope values a key can be created with. */
-export const API_KEY_SCOPES = ["read", "write"] as const;
+export const API_KEY_SCOPES = ["read", "write", ISSUE_ORDERS_SCOPE] as const;
+
+/** The access token prefix of "Billanta for platforms" (src/oauth/oauth.util.ts). */
+export const OAUTH_ACCESS_TOKEN_PREFIX = "bat_";
 
 const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
 
@@ -83,7 +94,16 @@ export function apiKeyAllowsMethod(scopes: readonly string[], method: string): b
   return SAFE_METHODS.has(method.toUpperCase());
 }
 
-/** True if `token` has the shape of an API key rather than a JWT. */
+/**
+ * True if `token` has the shape of an API key, or of an OAuth access token
+ * (which takes the same path with the scopes the company granted), rather
+ * than a JWT.
+ */
 export function isApiKeyFormat(token: string): boolean {
-  return token.startsWith(API_KEY_PREFIX);
+  return token.startsWith(API_KEY_PREFIX) || token.startsWith(OAUTH_ACCESS_TOKEN_PREFIX);
+}
+
+/** Needs the explicit scope: unlike `apiKeyAllowsMethod`, an empty list grants nothing here. */
+export function mayIssueOrders(scopes: readonly string[]): boolean {
+  return scopes.includes(ISSUE_ORDERS_SCOPE);
 }
