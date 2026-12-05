@@ -32,7 +32,7 @@ import {
 } from '@/lib/invoice-ui';
 import { providerPayment, type BankTransaction } from '@/lib/bank-ui';
 import { cn } from '@/lib/utils';
-import { homeCurrencyOf, lawUrl } from '@faktur/cz-compliance';
+import { countryFeatures, homeCurrencyForCountry, lawUrl } from '@faktur/cz-compliance';
 import { AttachmentsPanel, type Attachment } from './attachments-panel';
 import { InvoiceActions } from './invoice-actions';
 import { InvoiceLockBar, UnlockInvoice } from './invoice-lock';
@@ -204,7 +204,7 @@ export default async function InvoiceDetailPage(props: { params: Promise<{ id: s
     displayCustomField(f, docVars.numbers, money, (v) => v.replace(/\{([a-z0-9_]+)\}/g, (m, k: string) => amountVars[k] ?? m));
 
   // Net proceeds after provider fees and conversion, in the home currency at the invoice's rate.
-  const home = homeCurrencyOf(homeCountry);
+  const home = homeCurrencyForCountry(homeCountry);
   const rate = invoice.currency === home ? 1 : Number(invoice.exchangeRate) || 0;
   const quote = rate > 0 && invoice.currency !== home ? rateQuote(rate, invoice.currency, home) : null;
   const fx = fxLabelOf(invoice);
@@ -341,6 +341,7 @@ export default async function InvoiceDetailPage(props: { params: Promise<{ id: s
           encryptedAttachments={(attachments ?? []).filter((a) => a.encMeta && a.sendWithEmail).map((a) => ({ id: a.id, encMeta: a.encMeta! }))}
           sealedDoc={sealedDoc}
           amountsSealed={amountsSealed}
+          isdoc={countryFeatures(homeCountry ?? 'CZ').isdoc}
         />
         {amountsSealed && encAmounts && invoice.documentType !== 'credit_note' && (
           <SealedPaymentsPanel

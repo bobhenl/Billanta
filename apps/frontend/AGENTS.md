@@ -41,8 +41,10 @@ adding it there.
   (`de,pl` or `all`, read at build time) turns them on; a switched-off
   locale is not routed and not in the switcher. Use `routing.locales` /
   `LOCALES`, never `Object.keys(LOCALE_INFO)`, for anything a visitor sees.
-- Likewise `EXTRA_COUNTRIES` (`PL,DE` or `all`, runtime) decides which
-  country packs the welcome screen lists as "coming soon". Default: none.
+- Likewise `EXTRA_COUNTRIES` (`PL,DE` or `all`, runtime, same value as
+  the backend) opens country packs for real in the welcome setup, and
+  `COMING_SOON_COUNTRIES` only lists packs as "coming soon". Default: none.
+  See docs/country-packs.md.
 - cs, sk and en are complete. The other locales load through
   `loadMessages` (`i18n/messages.ts`): their file is merged over `en.json`,
   so a missing key or a missing file shows English. Hand-written content

@@ -786,7 +786,8 @@
       "forget": "Zapomenout klíč v tomto prohlížeči",
       "forgotten": "Klíč je z tohoto prohlížeče smazaný. Plné znění je v odkazu z původního e-mailu."
     },
-    "confidentialAmount": "Důvěrná částka"
+    "confidentialAmount": "Důvěrná částka",
+    "paymentDisclaimerEpc": "Toto je standardní QR kód pro bankovní převod SEPA (EPC QR), nejde o platbu kartou."
   },
   "expenses": {
     "title": "Výdaje",
@@ -2124,7 +2125,8 @@
         "residenceHint": "Trvalý pobyt, pokud se liší od adresy sídla. Úřady vedou fyzickou osobu pod adresou bydliště, proto ji v podáních použijeme místo adresy podnikání. Když je stejná, nechte prázdné.",
         "contact": "Kontakt pro úřady",
         "contactHint": "E-mail a telefon, které se zapíšou do podání (přiznání k DPH a dalších). Na fakturách se netisknou. Když je necháte prázdné, použije se kontakt firmy."
-      }
+      },
+      "taxIdInvalid": "{label} nemá platný formát."
     },
     "team": {
       "title": "Tým",

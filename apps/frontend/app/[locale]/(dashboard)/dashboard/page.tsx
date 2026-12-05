@@ -7,7 +7,7 @@ import { apiFetch, NoTenantError, NotSignedInError } from '@/lib/api-client';
 import { auth } from '@/auth';
 import { canDo, canManage, fetchMyAccess, fetchTenant, fetchUsage, forbiddenSettings, hiddenSections, taxCountryOf, vatStatusOf, type MyAccess, type TaxAdvances } from '@/lib/tenant';
 import { isLegalEntityName, type TaxProfile } from '@/lib/tax-deadlines';
-import { normalizeTaxAdvances, taxReturnSeason } from '@faktur/cz-compliance';
+import { countryFeatures, normalizeTaxAdvances, taxReturnSeason } from '@faktur/cz-compliance';
 import type { TimeSummary } from '@/lib/time-ui';
 import type { Usage } from '@/lib/usage-defaults';
 import { REFERRAL_REWARDS } from '@/lib/referral';
@@ -88,7 +88,8 @@ export default async function DashboardHomePage() {
     // January to March: the "Podklady pro daňové přiznání" card, only when
     // the company invoiced in the year that just ended (same rule as the digest).
     const season = taxReturnSeason(new Date());
-    if (season && abilities.exports) {
+    // The card links to the CZ/SK tax return files, which a pack country does not have.
+    if (season && abilities.exports && countryFeatures(country).selfEmployedTaxTools) {
       const y = season.taxYear;
       const last = await apiFetch<PeriodStats>(`/api/v1/dashboard/stats?from=${y}-01-01&to=${y}-12-31`).catch(() => null);
       if ((last?.current.invoiceCount ?? 0) > 0) taxReturnYear = y;

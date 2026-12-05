@@ -76,7 +76,8 @@ export function InvoiceActions({
   confidential = false,
   encryptedAttachments = [],
   sealedDoc = null,
-  amountsSealed = false
+  amountsSealed = false,
+  isdoc: isdocOffered = true
 }: {
   id: string;
   documentType: DocumentType;
@@ -106,6 +107,8 @@ export function InvoiceActions({
   sealedDoc?: SealedDocument | null;
   /** Category "amounts": `total` is a placeholder; only a full payment without sums can be recorded. */
   amountsSealed?: boolean;
+  /** ISDOC is a Czech format; a pack-country company gets UBL only. */
+  isdoc?: boolean;
 }) {
   const t = useTranslations('doc');
   const tVault = useTranslations('vault.actions');
@@ -217,7 +220,7 @@ export function InvoiceActions({
         return;
       }
       try {
-        const [pdf, isdoc] = withDocuments ? await Promise.all([renderSealedPdf(key, id), renderSealedIsdoc(key, id)]) : [];
+        const [pdf, isdoc] = withDocuments ? await Promise.all([renderSealedPdf(key, id), isdocOffered ? renderSealedIsdoc(key, id) : undefined]) : [];
         const data = await sendWithSealedFiles(id, { pdf, isdoc, attachments });
         setDialog(null);
         toast({ text: sentText(data), tone: 'ok' });
@@ -351,10 +354,12 @@ export function InvoiceActions({
             )}
             {numbered && confidential && (
               <>
+                {isdocOffered && (
                 <button type="button" className={menuItem} disabled={pending} title={tVault('isdocLocal')} onClick={() => downloadSealed('isdoc')}>
                   <FileCode2 className="h-4 w-4" />
                   ISDOC
                 </button>
+                )}
                 {(documentType === 'invoice' || documentType === 'credit_note') && (
                   <button type="button" className={menuItem} disabled={pending} title={tVault('ublLocal')} onClick={() => downloadSealed('ubl')}>
                     <FileCode2 className="h-4 w-4" />
@@ -365,10 +370,12 @@ export function InvoiceActions({
             )}
             {numbered && !confidential && (
               <>
+                {isdocOffered && (
                 <a href={`/api/files/invoices/${id}/isdoc`} className={menuItem}>
                   <FileCode2 className="h-4 w-4" />
                   ISDOC
                 </a>
+                )}
                 {(documentType === 'invoice' || documentType === 'credit_note') && (
                   <a href={`/api/files/invoices/${id}/ubl`} title={t('actions.ublHint')} className={menuItem}>
                     <FileCode2 className="h-4 w-4" />

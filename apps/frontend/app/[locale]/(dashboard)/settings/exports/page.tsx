@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { UserSearch } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
-import { homeCurrencyOf, lookupCzOffices, type CzOfficeTable } from '@faktur/cz-compliance';
+import { countryFeatures, homeCurrencyForCountry, lookupCzOffices, type CzOfficeTable } from '@faktur/cz-compliance';
 import czOffices from '@/data/cz-offices.json';
 import { Link } from '@/i18n/navigation';
 import { buttonClass } from '@/lib/ui-classes';
@@ -31,6 +31,8 @@ export default async function ExportsPage() {
   const country = tenant ? taxCountryOf(tenant) : undefined;
   // Slovak companies file in eDane, so they get the SK forms and no EPO guide.
   const sk = country === 'SK';
+  // A pack country has no VAT forms, EPO or DPFO here yet: just the CSV files (docs/country-packs.md).
+  const cz = countryFeatures(country ?? 'CZ');
   // Office codes from the address, looked up here so the 60 kB table never reaches the browser.
   const offices = tenant && !sk ? lookupCzOffices(czOffices as unknown as CzOfficeTable, tenant.addressPostalCode, tenant.addressCity) : null;
   // Offices picked in Settings → Company win: the business address is not always the trvalý pobyt that decides them.
@@ -46,20 +48,24 @@ export default async function ExportsPage() {
   return (
     <div className="mx-auto max-w-3xl">
       <SettingsHeader title={t('title')} description={t('description')} />
-      <ExportPicker home={homeCurrencyOf(country)} accounting={features?.accounting_export} />
+      <ExportPicker home={homeCurrencyForCountry(country)} accounting={features?.accounting_export} czAccounting={cz.accountingExports} />
+      {cz.vatFilings && (
       <div className="mt-5">
         <VatFilings country={sk ? 'SK' : 'CZ'} identified={!sk && vatStatusOf(tenant) === 'identified'} checked={await checkedDate('vat_forms')} usage={features?.vat_filings} />
       </div>
-      {!sk && (
+      )}
+      {cz.vatFilings && !sk && (
         <div className="mt-5">
           <EpoGuide />
         </div>
       )}
+      {cz.selfEmployedTaxTools && (
       <div className="mt-5">
         <AnnualSummary country={sk ? 'SK' : 'CZ'} />
       </div>
+      )}
       {/* The DPFO and ČSSZ files are Czech forms; Slovak filing XML is not built. */}
-      {!sk && (
+      {cz.selfEmployedTaxTools && !sk && (
         <div className="mt-5">
           <AnnualFilings prefill={prefill} usage={features?.income_tax_export} />
         </div>

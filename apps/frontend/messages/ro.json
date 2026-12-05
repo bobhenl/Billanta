@@ -786,7 +786,8 @@
       "forget": "Uitați cheia în acest browser",
       "forgotten": "Cheia a fost ștearsă din acest browser. Textul complet este în linkul din e-mailul inițial."
     },
-    "confidentialAmount": "Sumă confidențială"
+    "confidentialAmount": "Sumă confidențială",
+    "paymentDisclaimerEpc": "Acesta este un cod QR standard pentru transfer bancar SEPA (EPC QR), nu o plată cu cardul."
   },
   "expenses": {
     "title": "Cheltuieli",
@@ -2124,7 +2125,8 @@
         "residenceHint": "Adresa de domiciliu, dacă diferă de adresa firmei. Autoritățile evidențiază persoana fizică după domiciliu, de aceea depunerile o folosesc în locul adresei firmei. Lăsați gol dacă este aceeași.",
         "contact": "Contact pentru autorități",
         "contactHint": "E-mailul și telefonul trecute în declarații (decont TVA și altele). Nu apar pe facturi. Dacă le lăsați goale, se folosește contactul firmei."
-      }
+      },
+      "taxIdInvalid": "{label} nu este valid."
     },
     "team": {
       "title": "Echipă",

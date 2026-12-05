@@ -1,5 +1,5 @@
 import { cache } from 'react';
-import { homeCurrencyOf, type HomeCurrency, type VatStatus } from '@faktur/cz-compliance';
+import { homeCurrencyForCountry, type HomeCurrency, type VatStatus } from '@faktur/cz-compliance';
 import type { TemplateVar } from './template-vars';
 import type { BankAccount } from './bank-account';
 import type { TaxModel } from './net-income';
@@ -44,6 +44,8 @@ export interface TenantSettings {
   homeCurrency?: string;
   /** True once an invoice was issued: the country can no longer change. */
   countryLocked?: boolean;
+  /** A pack country's further IDs (DE Steuernummer…), keyed as in taxIdFields; ico / dic hold the company and VAT ID. */
+  taxIds?: Record<string, string>;
   email: string | null;
   phone: string | null;
   website: string | null;
@@ -161,7 +163,7 @@ export async function fetchTenant(): Promise<TenantSettings | null> {
 
 
 /** The currency the company keeps its books in, from its tax country (CZK when unknown). */
-export const fetchHomeCurrency = cache(async (): Promise<HomeCurrency> => homeCurrencyOf(taxCountryOf(await fetchTenant().catch(() => null))));
+export const fetchHomeCurrency = cache(async (): Promise<HomeCurrency> => homeCurrencyForCountry(taxCountryOf(await fetchTenant().catch(() => null))));
 
 /** The signed-in user's role in the active company (same choice as `apiFetch`). */
 export async function fetchMyRole(): Promise<string | null> {

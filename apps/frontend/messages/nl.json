@@ -786,7 +786,8 @@
       "forget": "Sleutel in deze browser vergeten",
       "forgotten": "De sleutel is uit deze browser verwijderd. De volledige tekst staat in de link uit de oorspronkelijke e-mail."
     },
-    "confidentialAmount": "Vertrouwelijk bedrag"
+    "confidentialAmount": "Vertrouwelijk bedrag",
+    "paymentDisclaimerEpc": "Dit is een standaard QR-code voor een SEPA-overschrijving (EPC QR), geen kaartbetaling."
   },
   "expenses": {
     "title": "Kosten",
@@ -2124,7 +2125,8 @@
         "residenceHint": "Uw vaste woonadres, als dat afwijkt van het bedrijfsadres. Instanties registreren een natuurlijke persoon op het woonadres, dus de aangiften gebruiken dat in plaats van het bedrijfsadres. Laat leeg als het hetzelfde is.",
         "contact": "Contact voor de overheid",
         "contactHint": "E-mail en telefoon die in de aangiften (btw-aangifte en andere) worden gezet. Ze staan niet op facturen. Laat leeg om het bedrijfscontact te gebruiken."
-      }
+      },
+      "taxIdInvalid": "{label} is niet geldig."
     },
     "team": {
       "title": "Team",

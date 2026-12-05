@@ -7,7 +7,7 @@ import { apiFetch, NotSignedInError } from '@/lib/api-client';
 import { clientIp } from '@/lib/client-ip';
 import { PROMO_CODE, PROMO_COOKIE } from '@/lib/promo';
 import { lookupJoinCode } from '@/lib/promo-join';
-import { onboardingCountries } from '@faktur/cz-compliance';
+import { onboardingCountries, parseCountryList } from '@faktur/cz-compliance';
 import { canManage, fetchMyAccess, fetchTenant, taxCountryOf } from '@/lib/tenant';
 import { BUSINESS_PRESETS, TOGGLEABLE_MODULES, type ModuleSet } from '@/lib/business-presets';
 import { isSwitchBrand, SWITCH_COOKIE, switchBrandsFor } from '@/lib/switch';
@@ -31,10 +31,13 @@ async function promoPreset(): Promise<string | null> {
   return r && Date.now() - new Date(r.createdAt).getTime() < 24 * 60 * 60 * 1000 ? r.businessPreset : null;
 }
 
-/** The country switch: packs listed as "coming soon" only when EXTRA_COUNTRIES names them (or says `all`). */
-function previewCountries(): string[] | 'all' {
-  const raw = (process.env.EXTRA_COUNTRIES ?? '').trim();
-  return raw.toLowerCase() === 'all' ? 'all' : raw.split(',').map((c) => c.trim()).filter(Boolean);
+/**
+ * The country switch. EXTRA_COUNTRIES (`DE,PL` or `all`, the same value the
+ * backend reads) opens pack countries for real; COMING_SOON_COUNTRIES only
+ * shows more of them as "coming soon". CZ and SK are always open.
+ */
+function switchCountries() {
+  return onboardingCountries(parseCountryList(process.env.EXTRA_COUNTRIES), parseCountryList(process.env.COMING_SOON_COUNTRIES));
 }
 
 /** First screen after signup: a few questions that decide which parts of the app show up. */
@@ -53,7 +56,7 @@ export default async function WelcomePage() {
       <WelcomeSetup
         initialModules={modules}
         company={{ ico: tenant?.ico ?? '', vatPayer: tenant?.dicVatPayer ?? false, country: taxCountryOf(tenant), countryLocked: tenant?.countryLocked ?? false }}
-        countries={onboardingCountries(previewCountries())}
+        countries={switchCountries()}
         importApps={switchBrandsFor(locale)}
         initialImportFrom={isSwitchBrand(from) ? from : null}
         managesClients={session?.managesClients ?? false}

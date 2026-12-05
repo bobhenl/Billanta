@@ -786,7 +786,8 @@
       "forget": "Kulcs elfelejtése ebben a böngészőben",
       "forgotten": "A kulcs törölve ebből a böngészőből. A teljes szöveg az eredeti e-mailben kapott linkben van."
     },
-    "confidentialAmount": "Bizalmas összeg"
+    "confidentialAmount": "Bizalmas összeg",
+    "paymentDisclaimerEpc": "Ez egy szabványos SEPA-átutalási QR-kód (EPC QR), nem kártyás fizetés."
   },
   "expenses": {
     "title": "Költségek",
@@ -2124,7 +2125,8 @@
         "residenceHint": "Állandó lakcíme, ha eltér a vállalkozás címétől. A hivatalok a magánszemélyt a lakóhelye szerint tartják nyilván, ezért a bevallások ezt használják a vállalkozás címe helyett. Ha ugyanaz, hagyja üresen.",
         "contact": "Kapcsolat a hatóságoknak",
         "contactHint": "A bevallásokba (áfabevallás és mások) kerülő e-mail és telefon. A számlákon nem jelennek meg. Ha üresen hagyja, a cég elérhetősége kerül bele."
-      }
+      },
+      "taxIdInvalid": "A(z) {label} formátuma nem érvényes."
     },
     "team": {
       "title": "Csapat",
