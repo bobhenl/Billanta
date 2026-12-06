@@ -121,6 +121,6 @@ describe('Maltese holidays and deadlines', () => {
   });
   it('allows simplified invoices up to EUR 100 and cites the Twelfth Schedule', () => {
     expect(MT.invoice.simplifiedThreshold).toEqual({ amount: 100, currency: 'EUR' });
-    expect(MT.invoice.requirements.every((r) => !r.rule.includes('Sch. 13'))).toBe(true);
+    expect(MT.invoice.requirements.every((r) => !(r.rule ?? '').includes('Sch. 13'))).toBe(true);
   });
 });

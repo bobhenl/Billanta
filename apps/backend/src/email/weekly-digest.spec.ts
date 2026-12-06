@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { digestIsEmpty, renderWeeklyDigest, type DigestData } from "./weekly-digest";
-import { chosenTaxKinds, digestOffersTaxReturn } from "./weekly-digest.cron";
+import { chosenTaxKinds, digestOffersTaxReturn, packDigestDeadlines } from "./weekly-digest.cron";
 
 const base: DigestData = {
   companyName: "Novák Design",
@@ -69,6 +69,24 @@ describe("chosenTaxKinds", () => {
     expect(chosenTaxKinds(null, { ...profile, country: "DE" })).toEqual([]);
     expect(chosenTaxKinds({ taxDeadlines: ["health"] }, { ...profile, country: "PL" })).toEqual([]);
     expect(chosenTaxKinds({ taxDeadlines: ["health"] }, { ...profile, country: "SK" })).toEqual(["health"]);
+  });
+});
+
+describe("packDigestDeadlines", () => {
+  const gmbh = { country: "DE", vatStatus: "payer", legalEntity: true } as const;
+  it("lists the pack's reviewed deadlines for the next 14 days in the email language", () => {
+    const list = packDigestDeadlines(gmbh, "en", new Date("2026-01-05T08:00:00Z"));
+    expect(list.map((d) => d.date.toISOString().slice(0, 10))).toContain("2026-01-12");
+    expect(list.every((d) => d.date.getTime() <= new Date("2026-01-19T23:59:59Z").getTime())).toBe(true);
+    expect(list[0]!.label).toMatch(/VAT/);
+  });
+  it("leaves out sole-trader prepayments for a company", () => {
+    const soleTrader = packDigestDeadlines({ ...gmbh, legalEntity: false, vatStatus: "non_payer" }, "en", new Date("2026-03-01T08:00:00Z"));
+    expect(soleTrader).toHaveLength(1);
+    expect(packDigestDeadlines({ ...gmbh, vatStatus: "non_payer" }, "en", new Date("2026-03-01T08:00:00Z"))).toEqual([]);
+  });
+  it("is empty for CZ, which keeps the Czech calendar", () => {
+    expect(packDigestDeadlines({ ...gmbh, country: "CZ" }, "cs", new Date("2026-01-05T08:00:00Z"))).toEqual([]);
   });
 });
 

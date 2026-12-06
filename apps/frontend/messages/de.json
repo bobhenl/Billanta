@@ -447,7 +447,9 @@
       "editAdvances": "Vorauszahlungen bearbeiten",
       "manualKindsHint": "Billanta kann nicht erkennen, ob Sie Mitarbeitende, ein kfz-steuerpflichtiges Fahrzeug oder grundsteuerpflichtigen Besitz haben – markieren Sie diese daher selbst.",
       "regimeUnknown": "Wir wissen nicht, ob Sie die Pauschalbesteuerung nutzen, daher beobachten wir die regulären Versicherungsvorauszahlungen.",
-      "regimeAnswer": "In den Einstellungen angeben"
+      "regimeAnswer": "In den Einstellungen angeben",
+      "packHint": "Fristen der nächsten 45 Tage aus den amtlichen Quellen Ihres Landes. Billanta kennt Ihren Voranmeldungszeitraum nicht und zeigt deshalb alle Varianten. Bereits Abgegebenes wird nicht verfolgt.",
+      "packSource": "Quelle: {source} (geprüft am {checked})"
     },
     "fxRates": {
       "title": "ČNB-Wechselkurse",
@@ -6070,7 +6072,10 @@
         "customerMissing": "kein Kunde ausgewählt",
         "noLines": "der Beleg hat keine Positionen",
         "lineNameMissing": "eine Position hat keine Beschreibung",
-        "zeroQuantity": "eine Position hat die Menge null"
+        "zeroQuantity": "eine Position hat die Menge null",
+        "companyIdMissing": "Firmennummer fehlt",
+        "vatIdOrTaxNumberMissing": "USt-IdNr. oder Steuernummer fehlt, ergänzen Sie sie unter Einstellungen › Unternehmen",
+        "taxNumberMissing": "Steuernummer fehlt, ergänzen Sie sie unter Einstellungen › Unternehmen"
       }
     },
     "net": {

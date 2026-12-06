@@ -7,7 +7,7 @@ import { apiFetch, NoTenantError, NotSignedInError } from '@/lib/api-client';
 import { auth } from '@/auth';
 import { canDo, canManage, fetchMyAccess, fetchTenant, fetchUsage, forbiddenSettings, hiddenSections, taxCountryOf, vatStatusOf, type MyAccess, type TaxAdvances } from '@/lib/tenant';
 import { isLegalEntityName, type TaxProfile } from '@/lib/tax-deadlines';
-import { countryFeatures, normalizeTaxAdvances, taxReturnSeason } from '@faktur/cz-compliance';
+import { countryFeatures, isPackLegalEntityName, normalizeTaxAdvances, taxReturnSeason } from '@faktur/cz-compliance';
 import type { TimeSummary } from '@/lib/time-ui';
 import type { Usage } from '@/lib/usage-defaults';
 import { REFERRAL_REWARDS } from '@/lib/referral';
@@ -74,7 +74,7 @@ export default async function DashboardHomePage() {
     ]);
     abilities = abilitiesOf(await access);
     country = taxCountryOf(tenant);
-    profile = { country, vatStatus: vatStatusOf(tenant), legalEntity: isLegalEntityName(tenant?.legalName), flatTax: tenant?.flatTaxRegime ?? null };
+    profile = { country, vatStatus: vatStatusOf(tenant), legalEntity: isLegalEntityName(tenant?.legalName) || isPackLegalEntityName(tenant?.legalName), flatTax: tenant?.flatTaxRegime ?? null };
     advances = normalizeTaxAdvances(tenant?.taxAdvances);
     // Only after money has actually come in (last 12 months is close enough to "ever").
     // Inviting others is the company's call (Settings → Doporučení is for owners and admins).

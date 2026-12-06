@@ -447,7 +447,9 @@
       "editAdvances": "Edit advances",
       "manualKindsHint": "Tick employees, road tax and property tax yourself.",
       "regimeUnknown": "We do not know whether you are in the flat-tax regime, so we watch the regular insurance advances.",
-      "regimeAnswer": "Answer in settings"
+      "regimeAnswer": "Answer in settings",
+      "packHint": "Deadlines for the next 45 days from your country's official sources. Billanta does not know how often you file, so it lists every option. It does not track what you have already filed.",
+      "packSource": "Source: {source} (checked {checked})"
     },
     "fxRates": {
       "title": "ČNB exchange rates",
@@ -6070,7 +6072,10 @@
         "customerMissing": "no customer selected",
         "noLines": "the document has no items",
         "lineNameMissing": "an item has no description",
-        "zeroQuantity": "an item has zero quantity"
+        "zeroQuantity": "an item has zero quantity",
+        "companyIdMissing": "company registration number is missing",
+        "vatIdOrTaxNumberMissing": "VAT number or tax number is missing, add it in Settings › Company",
+        "taxNumberMissing": "tax number is missing, add it in Settings › Company"
       }
     },
     "net": {

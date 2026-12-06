@@ -33,6 +33,17 @@ export interface PackTaxProfile {
   legalEntity: boolean;
 }
 
+/**
+ * Company and partnership forms of the pack countries, told from the end of
+ * the registered name, so a GmbH or BV does not get sole-trader deadlines.
+ * The German "e.K." is a sole trader and is deliberately left out.
+ */
+const PACK_LEGAL_FORM =
+  /(\bg?GmbH|\bUG \(haftungsbeschränkt\)|\bAG|\bKG|\bOHG|\bB\.?\s?V\.?|\bN\.?\s?V\.?|\bAB|\bApS|\bA\/S|\bOyj?|\bOÜ|\bAS|\bSIA|\bUAB|\bS\.?à\s?r\.?\s?l\.?|\bSARL|\bS\.?A\.?|\bLtd\.?|\bLimited|\bp\.?l\.?c\.?)\s*$/i;
+
+/** A company in one of the pack countries (GmbH, BV, AB, Oy, SIA, Ltd…), told from its registered name. */
+export const isPackLegalEntityName = (legalName: string | null | undefined) => PACK_LEGAL_FORM.test((legalName ?? '').trim());
+
 const reviewed = (d: CountryTaxDeadline): d is CountryTaxDeadline & { source: Source; checked: string } => !!d.source && !!d.checked;
 
 /** True when the country has a reviewed tax calendar (CZ and SK use `tax-deadlines.ts` instead). */

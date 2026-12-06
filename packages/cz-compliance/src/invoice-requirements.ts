@@ -1,3 +1,6 @@
+import { taxIdFields } from './country-profile.js';
+import { countryPack } from './countries/index.js';
+import type { CountryPack, InvoiceField, InvoiceRequirement } from './countries/types.js';
 import type { IsdocParty } from './isdoc-generator.js';
 import { buyerKind, type VatStatus } from './vat-status.js';
 
@@ -15,6 +18,9 @@ import { buyerKind, type VatStatus } from './vat-status.js';
  *
  * Only the data a user can forget is checked; the document layout (number,
  * dates, VAT recap, the "daň odvede zákazník" note) comes from the generator.
+ *
+ * Any other country with a pack (DE, AT, CH…) is checked against the pack's
+ * `invoice.requirements` instead, see `checkPackRequirements`.
  */
 export interface InvoiceRequirementsInput {
   supplier: IsdocParty & { registryNote?: string };
@@ -28,6 +34,12 @@ export interface InvoiceRequirementsInput {
   /** Pro forma and quotes are not tax documents; only the civil-law rules apply. */
   taxDocument: boolean;
   lines: { description: string; quantity: number }[];
+  /** The supplier's tax country (tenants.country). Default: the supplier address country, else CZ. */
+  country?: string;
+  /** Pack tax IDs kept outside ico/dic, keyed like `taxIdFields` (DE Steuernummer under `tax`). */
+  supplierTaxIds?: Record<string, string | null | undefined>;
+  /** Total incl. tax, for thresholds (AT recipient UID above EUR 10,000, simplified invoices). */
+  total?: { amount: number; currency: string };
 }
 
 export interface RequirementIssue {
@@ -45,7 +57,9 @@ const noAddress = (a: IsdocParty['address'] | undefined) => blank(a?.street) || 
 export function checkInvoiceRequirements(input: InvoiceRequirementsInput): RequirementIssue[] {
   const issues: RequirementIssue[] = [];
   const status: VatStatus = input.vatStatus ?? (input.vatPayer ? 'payer' : 'non_payer');
-  const supplierCountry = input.supplier.address?.countryCode?.toUpperCase() || 'CZ';
+  const supplierCountry = (input.country || input.supplier.address?.countryCode)?.toUpperCase() || 'CZ';
+  const pack = supplierCountry === 'CZ' || supplierCountry === 'SK' ? undefined : countryPack(supplierCountry);
+  if (pack) return checkPackRequirements(pack, input, status);
   const sk = supplierCountry === 'SK';
   const civil = sk ? '§3a ObZ' : '§435 OZ';
   const add = (rule: string | undefined, field: RequirementIssue['field'], code: string, severity: RequirementIssue['severity'] = 'error') =>
@@ -99,5 +113,129 @@ export function checkInvoiceRequirements(input: InvoiceRequirementsInput): Requi
   if (input.lines.length === 0) add(linesRule, 'lines', 'noLines');
   if (input.lines.some((l) => blank(l.description))) add(linesRule, 'lines', 'lineNameMissing', euService ? 'error' : 'warning');
   if (input.lines.some((l) => !l.quantity)) add(linesRule, 'lines', 'zeroQuantity', 'warning');
+  return issues;
+}
+
+/** Fields the invoice generator always prints (number, dates, rates, totals); a user cannot leave them out. */
+const CHECKED_FIELDS = new Set<InvoiceField>([
+  'supplier_name',
+  'supplier_address',
+  'supplier_company_id',
+  'supplier_vat_id',
+  'supplier_tax_id',
+  'customer_name',
+  'customer_address',
+  'customer_vat_id',
+  'line_description',
+  'line_quantity',
+]);
+
+/**
+ * The pack's mandatory invoice content (§ 14 Abs. 4 UStG, § 11 UStG AT,
+ * Art. 26 MWSTG…). A VAT-registered supplier's tax invoice gets every rule
+ * whose `when` and `minTotal` apply. An identified person issuing to a
+ * business in another EU state gets the cross-border rules and its own VAT
+ * number. Everyone else gets the practical checks only, without a rule.
+ */
+export function checkPackRequirements(pack: CountryPack, input: InvoiceRequirementsInput, status: VatStatus): RequirementIssue[] {
+  const issues: RequirementIssue[] = [];
+  const seen = new Set<string>();
+  const add = (rule: string | undefined, field: RequirementIssue['field'], code: string, severity: RequirementIssue['severity'] = 'error') => {
+    const key = `${field}:${code}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+    issues.push(rule ? { rule, field, code, severity } : { field, code, severity });
+  };
+  const c = input.customer;
+  const s = input.supplier;
+  const kind = c ? buyerKind(pack.code, c) : undefined;
+  const business = kind === 'domestic_business' || kind === 'eu_business' || kind === 'foreign_business';
+  const crossBorder = kind === 'eu_business';
+  const taxNumberKey = taxIdFields(pack.code).find((f) => f.kind === 'tax' && f.column === 'tax_ids')?.key;
+  const taxNumber = taxNumberKey ? input.supplierTaxIds?.[taxNumberKey] ?? undefined : undefined;
+  const filled = (field: InvoiceField): boolean => {
+    if (field === 'supplier_vat_id') return !blank(s.dic);
+    if (field === 'supplier_tax_id') return !blank(taxNumber);
+    if (field === 'supplier_company_id') return !blank(s.ico);
+    return false;
+  };
+
+  const total = input.total;
+  const threshold = pack.invoice.simplifiedThreshold;
+  // An unknown total or another currency cannot prove the invoice is below a threshold, so the rule applies.
+  const above = (limit: number, currency: string) => !total || total.currency.toUpperCase() !== currency || total.amount > limit;
+  const applies = (r: InvoiceRequirement): boolean => {
+    if (r.minTotal !== undefined && !above(r.minTotal, pack.currency)) return false;
+    switch (r.when) {
+      case 'tax_registered':
+        return status === 'payer';
+      case 'b2b':
+        return business;
+      case 'cross_border':
+        return crossBorder;
+      case 'above_simplified_threshold':
+        return !threshold || above(threshold.amount, threshold.currency);
+      default:
+        return true;
+    }
+  };
+
+  const vatInvoice = input.taxDocument && status === 'payer';
+  const euService = input.taxDocument && status === 'identified' && crossBorder;
+  const rules = vatInvoice
+    ? pack.invoice.requirements.filter(applies)
+    : euService
+      ? pack.invoice.requirements.filter((r) => applies(r) && (r.when === 'cross_border' || r.field === 'supplier_vat_id'))
+      : [];
+
+  for (const r of rules) {
+    if (!CHECKED_FIELDS.has(r.field)) continue;
+    switch (r.field) {
+      case 'supplier_name':
+        if (blank(s.legalName)) add(r.rule, 'supplier', 'nameMissing');
+        break;
+      case 'supplier_address':
+        if (blank(s.address?.street) || blank(s.address?.city)) add(r.rule, 'supplier', 'addressIncomplete');
+        break;
+      case 'supplier_company_id':
+        if (blank(s.ico)) add(r.rule, 'supplier', 'companyIdMissing');
+        break;
+      case 'supplier_vat_id':
+      case 'supplier_tax_id':
+        if (filled(r.field) || (r.or && filled(r.or))) break;
+        if (r.or) add(r.rule, 'supplier', 'vatIdOrTaxNumberMissing');
+        else add(r.rule, 'supplier', r.field === 'supplier_vat_id' ? 'dicMissing' : 'taxNumberMissing');
+        break;
+      case 'customer_name':
+        if (!c) add(r.rule, 'customer', 'customerMissing');
+        else if (blank(c.legalName)) add(r.rule, 'customer', 'nameMissing');
+        break;
+      case 'customer_address':
+        if (!c) add(r.rule, 'customer', 'customerMissing');
+        else if (noAddress(c.address)) add(r.rule, 'customer', 'addressIncomplete');
+        break;
+      case 'customer_vat_id':
+        if (!c || !blank(c.dic)) break;
+        // Reverse charge and intra-EU supplies cannot go out without it; elsewhere the buyer may simply have none.
+        if (input.reverseCharge || r.when === 'cross_border') add(r.rule, 'customer', 'dicMissingReverse');
+        else add(r.rule, 'customer', 'dicMissing', 'warning');
+        break;
+      case 'line_description':
+        if (input.lines.length === 0) add(r.rule, 'lines', 'noLines');
+        else if (input.lines.some((l) => blank(l.description))) add(r.rule, 'lines', 'lineNameMissing');
+        break;
+      case 'line_quantity':
+        if (input.lines.some((l) => !l.quantity)) add(r.rule, 'lines', 'zeroQuantity', 'warning');
+        break;
+    }
+  }
+
+  // The practical checks every document gets, with or without a law behind them.
+  if (blank(s.legalName)) add(undefined, 'supplier', 'nameMissing');
+  if (blank(s.address?.street) || blank(s.address?.city)) add(undefined, 'supplier', 'addressIncomplete', 'warning');
+  if (!c) add(undefined, 'customer', 'customerMissing', 'warning');
+  if (input.lines.length === 0) add(undefined, 'lines', 'noLines');
+  if (input.lines.some((l) => blank(l.description))) add(undefined, 'lines', 'lineNameMissing', 'warning');
+  if (input.lines.some((l) => !l.quantity)) add(undefined, 'lines', 'zeroQuantity', 'warning');
   return issues;
 }

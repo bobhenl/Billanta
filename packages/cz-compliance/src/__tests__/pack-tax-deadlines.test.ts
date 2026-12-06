@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { countryPackProblems } from '../countries/contract.js';
 import { countryPack } from '../countries/index.js';
 import type { CountryPack } from '../countries/types.js';
-import { hasPackTaxCalendar, localizedTitle, packDeadlineApplies, upcomingPackDeadlines } from '../pack-tax-deadlines.js';
+import { hasPackTaxCalendar, isPackLegalEntityName, localizedTitle, packDeadlineApplies, upcomingPackDeadlines } from '../pack-tax-deadlines.js';
 
 const PACKS = ['DE', 'AT', 'NL', 'SE', 'DK', 'FI', 'EE', 'LV', 'LT', 'LU', 'MT', 'CY', 'CH', 'LI'] as const;
 const pack = (code: string) => countryPack(code)!;
@@ -159,5 +159,15 @@ describe('localizedTitle', () => {
     expect(localizedTitle(t, 'de')).toBe('USt-Voranmeldung');
     expect(localizedTitle(t, 'de-CH')).toBe('USt-Voranmeldung');
     expect(localizedTitle(t, 'cs')).toBe('VAT return');
+  });
+});
+
+describe('isPackLegalEntityName', () => {
+  it('recognises company forms of the pack countries', () => {
+    for (const n of ['Muster GmbH', 'Muster UG (haftungsbeschränkt)', 'Voorbeeld B.V.', 'Exempel AB', 'Eksempel ApS', 'Esimerkki Oy', 'Näidis OÜ', 'Piemērs SIA', 'Pavyzdys UAB', 'Exemple S.à r.l.', 'Example Ltd', 'Beispiel AG'])
+      expect(isPackLegalEntityName(n)).toBe(true);
+  });
+  it('leaves sole traders out, including the German e.K.', () => {
+    for (const n of ['Max Mustermann', 'Mustermann e.K.', 'Lisa Svensson', 'Toy Workshop', null]) expect(isPackLegalEntityName(n)).toBe(false);
   });
 });

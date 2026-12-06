@@ -83,6 +83,30 @@ CZ/SK and is only used by CZ/SK code paths.
 - Issuing, numbering, payments, reminders, client portal and CSV exports are
   unchanged and country-neutral.
 
+## Tax calendar and invoice content of a pack
+
+- **Calendar** (`pack.deadlines(year)`, `pack-tax-deadlines.ts`): DE, AT, NL,
+  SE, DK, FI, EE, LV, LT, LU, MT, CY, CH and LI. A deadline is shown only when
+  it has a `source` and a `checked` date (the contract test fails on one
+  without the other). `hasPackTaxCalendar(country)` is the capability check;
+  CZ/SK keep `tax-deadlines.ts`. Keys are `<cc>.<kind>`
+  (e.g. `de.vat_return_monthly`) and stay stable for mark-done / mute.
+  `audience` decides who sees an item (VAT payers by default, `ec_sales_list`
+  also for identified persons, `sole_trader`, `everyone`). Billanta does not
+  know the filing frequency, so every frequency is listed.
+- Shown on the dashboard deadline card (`components/pack-tax-deadlines.tsx`,
+  with the source link) and in the weekly digest (`packDigestDeadlines`).
+  Legal entities are recognised by the name suffix (`isPackLegalEntityName`).
+- **Invoice content** (`checkPackRequirements` in `invoice-requirements.ts`):
+  a document of a pack company is checked against the pack's
+  `invoice.requirements` (§ 14 UStG, § 11 UStG AT, Art. 26 MWSTG…), with
+  `minTotal` / simplified thresholds compared in the pack currency (an unknown
+  total or another currency counts as above), Steuernummer-or-USt-IdNr. via
+  `tenant.taxIds`, and the cross-border buyer VAT number as an error. Shown in
+  the invoice detail banner. The PDF prints the pack IDs.
+- **Not done**: the read-only VAT return summary (box mapping per country)
+  and the Swiss QR-bill (needs a QR-IBAN and a QRR reference).
+
 ## What stays CZ/SK-only (hidden or refused for packs)
 
 | Feature | Where | How it is kept away |
@@ -97,7 +121,7 @@ CZ/SK and is only used by CZ/SK code paths.
 | Datová schránka | company form | `countryFeatures().dataBox` (CZ only) |
 | EET | settings hub, EET page, `eet.service.ts` | CZ only; the service sends nothing once the company moved out of CZ |
 | VAT filing reminders | `vat-filing-reminders.ts`, notification settings | CZ/SK only |
-| Tax deadlines, tax return nudge, ČNB FX card, flat tax link | dashboard, reports, weekly digest | hidden; `relevantTaxDeadlineKinds` returns [], the digest skips them |
+| CZ/SK tax deadlines, tax return nudge, ČNB FX card, flat tax link | dashboard, reports, weekly digest | hidden; `relevantTaxDeadlineKinds` returns []. A pack with a reviewed calendar shows its own (below) |
 | ISDOC | e-mail settings toggle and preview | hidden for packs |
 | Tax advances, OSVČ annual, flat tax calculator, net income | company form, palette, reports | hidden (net income only for a CZK home) |
 
@@ -147,7 +171,7 @@ Computed from the pack data (`einvoicing` mandates in force for B2B/B2C,
 
 | Pack | Notes |
 |---|---|
-| AT | No B2B mandate before ViDA. Recipient UID above 10 000 EUR gross is not enforced. |
+| AT | No B2B mandate before ViDA. The recipient UID above 10 000 EUR gross is checked (warning). |
 | CY, MT | No mandate. Wording of the small-business note is ours. |
 | DE | Paper/PDF still allowed: issuing e-invoices is mandatory from 2027-01-01 for turnover > 800 000 EUR and 2028 for all, so open now for small companies and build XRechnung/ZUGFeRD (below) during 2027. Regional holidays missing. |
 | DK | No sending mandate; the bookkeeping act wants a registered digital bookkeeping system (turnover > 300 000 DKK) – Billanta is not registered, so it is invoicing only. |

@@ -447,7 +447,9 @@
       "editAdvances": "Editar anticipos",
       "manualKindsHint": "Billanta no puede saber si tiene empleados, un vehículo sujeto al impuesto de circulación o inmuebles sujetos al impuesto sobre bienes inmuebles, así que márquelos usted.",
       "regimeUnknown": "No sabemos si está en el régimen de impuesto a tanto alzado, así que vigilamos los anticipos ordinarios de cotizaciones.",
-      "regimeAnswer": "Responder en los ajustes"
+      "regimeAnswer": "Responder en los ajustes",
+      "packHint": "Plazos de los próximos 45 días según las fuentes oficiales de su país. Billanta no sabe con qué frecuencia presenta sus declaraciones, así que muestra todas las variantes. No sigue lo que ya ha presentado.",
+      "packSource": "Fuente: {source} (comprobado el {checked})"
     },
     "fxRates": {
       "title": "Tipos de cambio del ČNB",
@@ -6070,7 +6072,10 @@
         "customerMissing": "no se ha seleccionado ningún cliente",
         "noLines": "el documento no tiene conceptos",
         "lineNameMissing": "un concepto no tiene descripción",
-        "zeroQuantity": "un concepto tiene cantidad cero"
+        "zeroQuantity": "un concepto tiene cantidad cero",
+        "companyIdMissing": "falta el número de registro de la empresa",
+        "vatIdOrTaxNumberMissing": "falta el número de IVA o el número fiscal, añádalo en Ajustes › Empresa",
+        "taxNumberMissing": "falta el número fiscal, añádalo en Ajustes › Empresa"
       }
     },
     "net": {

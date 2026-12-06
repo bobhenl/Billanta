@@ -4,8 +4,12 @@ import {
   TAX_DEADLINE_KINDS,
   countryFeatures,
   defaultTaxDeadlineKinds,
+  hasPackTaxCalendar,
   isLegalEntityName,
+  isPackLegalEntityName,
+  localizedTitle,
   taxDeadlinesFor,
+  upcomingPackDeadlines,
   taxReturnSeason,
   type TaxDeadlineKind,
   type TaxProfile,
@@ -95,7 +99,7 @@ export class WeeklyDigestCron {
         .from(schema.tenants)
         .where(eq(schema.tenants.id, tenantId));
       const locale = emailLocaleOf(t?.locale);
-      const profile: TaxProfile = { country: t?.country ?? "CZ", vatStatus: t?.vatStatus ?? "non_payer", legalEntity: isLegalEntityName(t?.legalName) };
+      const profile: TaxProfile = { country: t?.country ?? "CZ", vatStatus: t?.vatStatus ?? "non_payer", legalEntity: isLegalEntityName(t?.legalName) || isPackLegalEntityName(t?.legalName) };
       const invoices = await this.invoiceSummary(db, locale, now);
       const taxReturn = digestOffersTaxReturn(profile.country) ? await this.taxReturnNudge(db, locale, now) : null;
 
@@ -108,11 +112,13 @@ export class WeeklyDigestCron {
         const data: DigestData = {
           companyName: t?.company ?? "Billanta",
           ...(seesInvoices ? invoices : { unpaidTotals: [], unpaidCount: 0, overdue: [], overdueCount: 0, paid: [], paidTotals: [] }),
-          deadlines: taxDeadlinesFor(chosenTaxKinds(m.tiles, profile), profile, official, now, 14).map((d) => ({
-            label: TAX_LABELS[locale][d.kind],
-            date: d.date,
-            conditional: d.conditional,
-          })),
+          deadlines: hasPackTaxCalendar(profile.country)
+            ? packDigestDeadlines(profile, locale, now)
+            : taxDeadlinesFor(chosenTaxKinds(m.tiles, profile), profile, official, now, 14).map((d) => ({
+                label: TAX_LABELS[locale][d.kind],
+                date: d.date,
+                conditional: d.conditional,
+              })),
           dashboardUrl: `${siteUrl()}/${locale}/dashboard`,
           unsubscribeUrl: unsub.pageUrl,
           // The basis page sits under reports; a member without them gets no link.
@@ -230,10 +236,23 @@ export class WeeklyDigestCron {
   }
 }
 
-/** The deadlines this member picked for the dashboard tile, or the defaults for the company's VAT status. */
+/**
+ * A pack country (DE, AT, NL…) gets its own reviewed calendar instead of the
+ * Czech one: the same 14 days, titled in the email language where the pack
+ * has it, otherwise in English.
+ */
+export function packDigestDeadlines(profile: TaxProfile, locale: EmailLocale, now: Date): DigestData["deadlines"] {
+  return upcomingPackDeadlines(profile, now, 14).map((d) => ({
+    label: localizedTitle(d.title, locale),
+    // Noon UTC stays on the same calendar day in the digest's Europe/Prague rendering.
+    date: new Date(`${d.date}T12:00:00Z`),
+  }));
+}
+
 /** The tax-return basis covers the Czech and Slovak income tax only. */
 export const digestOffersTaxReturn = (country: string) => countryFeatures(country).selfEmployedTaxTools;
 
+/** The deadlines this member picked for the dashboard tile, or the defaults for the company's VAT status. */
 export function chosenTaxKinds(tiles: unknown, profile: TaxProfile): TaxDeadlineKind[] {
   // The deadline calendar is Czech and Slovak; a German company has none of these dates.
   if (!countryFeatures(profile.country).taxDeadlines) return [];

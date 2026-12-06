@@ -129,7 +129,7 @@ export interface InvoiceRequirement {
   rule?: string;
   /** Either field satisfies the rule (DE: Steuernummer or USt-IdNr.). */
   or?: InvoiceField;
-  /** Applies only from this invoice total incl. tax, in the pack currency (AT: recipient UID above EUR 10,000). */
+  /** Applies only above this invoice total incl. tax, in the pack currency (AT: recipient UID above EUR 10,000). */
   minTotal?: number;
 }
 

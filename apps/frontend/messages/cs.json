@@ -447,7 +447,9 @@
       "editAdvances": "Upravit zálohy",
       "manualKindsHint": "Zaměstnance, silniční daň a daň z nemovitých věcí si zaškrtněte sami.",
       "regimeUnknown": "Nevíme, jestli jste v paušálním režimu, proto hlídáme běžné zálohy na pojištění.",
-      "regimeAnswer": "Doplnit v nastavení"
+      "regimeAnswer": "Doplnit v nastavení",
+      "packHint": "Termíny na 45 dní dopředu podle úředních zdrojů vaší země. Billanta neví, jak často podáváte, proto ukazuje všechny varianty. Co už máte podané, nesleduje.",
+      "packSource": "Zdroj: {source} (ověřeno {checked})"
     },
     "fxRates": {
       "title": "Kurzy ČNB",
@@ -6070,7 +6072,10 @@
         "customerMissing": "není vybrán odběratel",
         "noLines": "doklad nemá žádnou položku",
         "lineNameMissing": "některá položka nemá popis (předmět plnění)",
-        "zeroQuantity": "některá položka má nulové množství"
+        "zeroQuantity": "některá položka má nulové množství",
+        "companyIdMissing": "chybí identifikační číslo firmy",
+        "vatIdOrTaxNumberMissing": "chybí DIČ k DPH nebo daňové číslo, doplňte v Nastavení › Firma",
+        "taxNumberMissing": "chybí daňové číslo, doplňte v Nastavení › Firma"
       }
     },
     "net": {

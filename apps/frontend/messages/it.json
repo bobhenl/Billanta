@@ -447,7 +447,9 @@
       "editAdvances": "Modifica anticipi",
       "manualKindsHint": "Billanta non può sapere se ha dipendenti, un veicolo soggetto a tassa stradale o immobili soggetti a imposta, quindi li selezioni Lei.",
       "regimeUnknown": "Non sappiamo se applica il regime forfettario, quindi monitoriamo gli anticipi previdenziali ordinari.",
-      "regimeAnswer": "Rispondi nelle impostazioni"
+      "regimeAnswer": "Rispondi nelle impostazioni",
+      "packHint": "Scadenze dei prossimi 45 giorni secondo le fonti ufficiali del tuo paese. Billanta non sa con quale frequenza presenti le dichiarazioni, quindi mostra tutte le varianti. Non tiene traccia di ciò che hai già presentato.",
+      "packSource": "Fonte: {source} (verificato il {checked})"
     },
     "fxRates": {
       "title": "Tassi di cambio ČNB",
@@ -6070,7 +6072,10 @@
         "customerMissing": "nessun cliente selezionato",
         "noLines": "il documento non ha voci",
         "lineNameMissing": "una voce non ha descrizione",
-        "zeroQuantity": "una voce ha quantità zero"
+        "zeroQuantity": "una voce ha quantità zero",
+        "companyIdMissing": "manca il numero di registrazione dell’impresa",
+        "vatIdOrTaxNumberMissing": "manca la partita IVA o il codice fiscale, lo aggiunga in Impostazioni › Azienda",
+        "taxNumberMissing": "manca il codice fiscale, lo aggiunga in Impostazioni › Azienda"
       }
     },
     "net": {

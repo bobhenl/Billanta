@@ -447,7 +447,9 @@
       "editAdvances": "Edytuj zaliczki",
       "manualKindsHint": "Billanta nie wie, czy masz pracowników, pojazd objęty podatkiem drogowym lub nieruchomość, więc te pozycje zaznacz sam.",
       "regimeUnknown": "Nie wiemy, czy rozliczasz się ryczałtem, więc obserwujemy zwykłe zaliczki na ubezpieczenia.",
-      "regimeAnswer": "Odpowiedz w ustawieniach"
+      "regimeAnswer": "Odpowiedz w ustawieniach",
+      "packHint": "Terminy na najbliższe 45 dni według oficjalnych źródeł Twojego kraju. Billanta nie wie, jak często składasz deklaracje, więc pokazuje wszystkie warianty. Nie śledzi tego, co już złożono.",
+      "packSource": "Źródło: {source} (sprawdzono {checked})"
     },
     "fxRates": {
       "title": "Kursy walut ČNB",
@@ -6070,7 +6072,10 @@
         "customerMissing": "nie wybrano klienta",
         "noLines": "dokument nie ma pozycji",
         "lineNameMissing": "pozycja nie ma opisu",
-        "zeroQuantity": "pozycja ma zerową ilość"
+        "zeroQuantity": "pozycja ma zerową ilość",
+        "companyIdMissing": "brak numeru rejestrowego firmy",
+        "vatIdOrTaxNumberMissing": "brak numeru VAT lub numeru podatkowego, uzupełnij w Ustawienia › Firma",
+        "taxNumberMissing": "brak numeru podatkowego, uzupełnij w Ustawienia › Firma"
       }
     },
     "net": {

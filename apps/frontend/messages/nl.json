@@ -447,7 +447,9 @@
       "editAdvances": "Voorschotten bewerken",
       "manualKindsHint": "Billanta kan niet weten of je werknemers hebt, een voertuig voor wegenbelasting of onroerend goed voor onroerendezaakbelasting, dus vink die zelf aan.",
       "regimeUnknown": "We weten niet of je onder het forfaitaire belastingregime valt, dus volgen we de gewone verzekeringsvoorschotten.",
-      "regimeAnswer": "Beantwoorden in instellingen"
+      "regimeAnswer": "Beantwoorden in instellingen",
+      "packHint": "Termijnen voor de komende 45 dagen volgens de officiële bronnen van uw land. Billanta weet niet hoe vaak u aangifte doet en toont daarom alle varianten. Wat u al hebt ingediend, wordt niet bijgehouden.",
+      "packSource": "Bron: {source} (gecontroleerd op {checked})"
     },
     "fxRates": {
       "title": "Wisselkoersen ČNB",
@@ -6070,7 +6072,10 @@
         "customerMissing": "geen klant gekozen",
         "noLines": "het document heeft geen regels",
         "lineNameMissing": "een regel heeft geen omschrijving",
-        "zeroQuantity": "een regel heeft aantal nul"
+        "zeroQuantity": "een regel heeft aantal nul",
+        "companyIdMissing": "het registratienummer van het bedrijf ontbreekt",
+        "vatIdOrTaxNumberMissing": "btw-nummer of fiscaal nummer ontbreekt, vul het aan bij Instellingen › Bedrijf",
+        "taxNumberMissing": "fiscaal nummer ontbreekt, vul het aan bij Instellingen › Bedrijf"
       }
     },
     "net": {

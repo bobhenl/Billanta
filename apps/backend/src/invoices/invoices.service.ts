@@ -2755,7 +2755,14 @@ export class InvoicesService {
     const { tenant, contact } = documentParties(invoice, liveTenant, liveContact);
     const lineItems = await db.select().from(schema.invoiceLineItems).where(eq(schema.invoiceLineItems.invoiceId, invoiceId));
 
+    // Sealed amounts give no total, so a pack's threshold rules apply in full.
+    const total = amountsSealed(invoice)
+      ? undefined
+      : { amount: round2(computeInvoiceTotal(lineItems, { reverseCharge: invoice.reverseCharge })), currency: invoice.currency };
     const law = checkInvoiceRequirements({
+      country: tenantTaxCountry(tenant),
+      supplierTaxIds: tenant.taxIds ?? undefined,
+      total,
       supplier: { ...tenantToIsdocParty(tenant), registryNote: tenant.registryNote ?? undefined },
       customer: contact ? { ...contactToIsdocParty(contact), isPerson: contact.isPerson } : undefined,
       vatStatus: tenant.vatStatus,

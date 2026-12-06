@@ -447,7 +447,9 @@
       "editAdvances": "Modifier les acomptes",
       "manualKindsHint": "Billanta ne peut pas savoir si vous avez des salariés, un véhicule soumis à la taxe routière ou un bien soumis à la taxe foncière : cochez-les vous-même.",
       "regimeUnknown": "Nous ne savons pas si vous relevez du régime d’impôt forfaitaire, nous suivons donc les acomptes de cotisations habituels.",
-      "regimeAnswer": "Répondre dans les paramètres"
+      "regimeAnswer": "Répondre dans les paramètres",
+      "packHint": "Échéances des 45 prochains jours, d'après les sources officielles de votre pays. Billanta ne connaît pas votre périodicité de déclaration et affiche donc toutes les variantes. Il ne suit pas ce que vous avez déjà déposé.",
+      "packSource": "Source : {source} (vérifié le {checked})"
     },
     "fxRates": {
       "title": "Taux de change ČNB",
@@ -6070,7 +6072,10 @@
         "customerMissing": "aucun client sélectionné",
         "noLines": "le document ne comporte aucune ligne",
         "lineNameMissing": "une ligne n’a pas de description",
-        "zeroQuantity": "une ligne a une quantité nulle"
+        "zeroQuantity": "une ligne a une quantité nulle",
+        "companyIdMissing": "le numéro d’immatriculation de l’entreprise manque",
+        "vatIdOrTaxNumberMissing": "le numéro de TVA ou le numéro fiscal manque, ajoutez-le dans Paramètres › Entreprise",
+        "taxNumberMissing": "le numéro fiscal manque, ajoutez-le dans Paramètres › Entreprise"
       }
     },
     "net": {

@@ -447,7 +447,9 @@
       "editAdvances": "Előlegek szerkesztése",
       "manualKindsHint": "A Billanta nem tudja, vannak-e alkalmazottai, útadó alá eső járműve vagy ingatlanadó alá eső ingatlana, ezért ezeket jelölje be saját maga.",
       "regimeUnknown": "Nem tudjuk, hogy Ön átalányadózó-e, ezért a szokásos járulékelőlegeket figyeljük.",
-      "regimeAnswer": "Válasz a beállításokban"
+      "regimeAnswer": "Válasz a beállításokban",
+      "packHint": "A következő 45 nap határidői az országa hivatalos forrásai alapján. A Billanta nem tudja, milyen gyakran ad be bevallást, ezért minden változatot mutat. A már beadottakat nem követi.",
+      "packSource": "Forrás: {source} (ellenőrizve: {checked})"
     },
     "fxRates": {
       "title": "ČNB árfolyamok",
@@ -6070,7 +6072,10 @@
         "customerMissing": "nincs kiválasztva vevő",
         "noLines": "a bizonylaton nincsenek tételek",
         "lineNameMissing": "egy tételnek nincs leírása",
-        "zeroQuantity": "egy tétel mennyisége nulla"
+        "zeroQuantity": "egy tétel mennyisége nulla",
+        "companyIdMissing": "hiányzik a cégjegyzékszám",
+        "vatIdOrTaxNumberMissing": "hiányzik a közösségi adószám vagy az adószám, adja meg a Beállítások › Cég menüpontban",
+        "taxNumberMissing": "hiányzik az adószám, adja meg a Beállítások › Cég menüpontban"
       }
     },
     "net": {
