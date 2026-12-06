@@ -165,6 +165,9 @@ export async function fetchTenant(): Promise<TenantSettings | null> {
 /** The currency the company keeps its books in, from its tax country (CZK when unknown). */
 export const fetchHomeCurrency = cache(async (): Promise<HomeCurrency> => homeCurrencyForCountry(taxCountryOf(await fetchTenant().catch(() => null))));
 
+/** The company's tax country (CZ when unknown). */
+export const fetchTaxCountry = cache(async (): Promise<string> => taxCountryOf(await fetchTenant().catch(() => null)));
+
 /** The signed-in user's role in the active company (same choice as `apiFetch`). */
 export async function fetchMyRole(): Promise<string | null> {
   const { active } = await fetchMyCompanies();

@@ -24,6 +24,10 @@ vi.mock("@faktur/cz-compliance", async (importOriginal) => ({
 
 const planLimits = vi.hoisted(() => ({ assertPlanFeature: vi.fn(async () => undefined) }));
 vi.mock("../billing/plan-limits", () => planLimits);
+vi.mock("../vault/sealed-contacts", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("../vault/sealed-contacts")>()),
+  assertContactWrite: vi.fn(async () => undefined),
+}));
 
 const SUBJECT = {
   ico: "27604977",
@@ -358,6 +362,31 @@ describe("hasSlowPart", () => {
     expect(hasSlowPart("27604977", "auto")).toBe(false);
     expect(hasSlowPart("DE811569869", "auto")).toBe(false);
     expect(hasSlowPart("CZ27604977", "EU")).toBe(false);
+  });
+});
+
+describe("ContactsService.create – the customer's country", () => {
+  /** A tenant in `country`, no saved contact with the IČO, and the insert echoing its values. */
+  function db(country: string) {
+    const tenantWhere = vi.fn(async () => [{ country }]);
+    const select = vi.fn((cols?: object) => (cols ? { from: () => ({ where: tenantWhere }) } : makeSelectChain([])));
+    const values = vi.fn((v: object) => ({ returning: async () => [v] }));
+    return { select, insert: vi.fn(() => ({ values })), values };
+  }
+  const create = (fake: ReturnType<typeof db>, dto: object) => new ContactsService({} as DbService).create(fake as never, "t1", { legalName: "Acme", ...dto } as never);
+
+  it("puts a customer without a country into the company's own one", async () => {
+    const fake = db("DE");
+    await create(fake, { ico: "hrb  12345", dic: "136695976" });
+    expect(fake.values).toHaveBeenCalledWith(expect.objectContaining({ addressCountry: "DE", ico: "HRB 12345", dic: "DE136695976" }));
+  });
+
+  it("checks the IDs against the customer's country, not the company's", async () => {
+    const fake = db("DE");
+    await create(fake, { addressCountry: "cz", ico: "27604977" });
+    expect(fake.values).toHaveBeenCalledWith(expect.objectContaining({ addressCountry: "CZ", ico: "27604977" }));
+    await expect(create(db("DE"), { addressCountry: "CZ", ico: "HRB 12345" })).rejects.toMatchObject({ response: { error: "invalid_tax_id", field: "ico" } });
+    await expect(create(db("CZ"), { addressCountry: "DE", dic: "DE136695977" })).rejects.toMatchObject({ response: { error: "invalid_tax_id", field: "dic" } });
   });
 });
 

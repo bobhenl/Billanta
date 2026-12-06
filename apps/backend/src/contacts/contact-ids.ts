@@ -1,0 +1,22 @@
+import { isLegacyCountry, normalizeTaxIds } from "@faktur/cz-compliance";
+
+type Ids = { ico?: string | null; dic?: string | null };
+
+/**
+ * Checks a customer's IDs against the customer's own country: the Czech and
+ * Slovak IČO is 8 digits, a pack country's register number and VAT ID
+ * follow that pack (a German HRB number, a Polish NIP…), and a country
+ * without a pack is taken as typed. Returns the normalised IDs, or the
+ * column that is not valid.
+ */
+export function checkContactIds(country: string | null | undefined, ids: Ids): ({ ok: true } & Ids) | { ok: false; invalid: string } {
+  const upper = (country ?? "").trim().toUpperCase() || "CZ";
+  if (isLegacyCountry(upper)) {
+    const ico = ids.ico === undefined ? undefined : ids.ico?.trim() || null;
+    if (ico && !/^\d{8}$/.test(ico)) return { ok: false, invalid: "ico" };
+    return { ok: true, ico, dic: ids.dic };
+  }
+  const result = normalizeTaxIds(upper, ids);
+  if (!result.ok) return result;
+  return { ok: true, ico: result.ico, dic: result.dic };
+}

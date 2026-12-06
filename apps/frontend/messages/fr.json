@@ -1349,7 +1349,10 @@
       "vatSuggestYes": "Le registre l’indique comme assujetti à la TVA. Choisir « Oui » ?",
       "vatSuggestNo": "Le registre ne l’indique pas comme assujetti à la TVA. Choisir « Non » ?",
       "contactPerson": "Personne de contact",
-      "moreDetails": "Plus de détails"
+      "moreDetails": "Plus de détails",
+      "companyId": "Numéro d'immatriculation",
+      "vatId": "Numéro de TVA",
+      "taxIdInvalid": "Ce numéro ne correspond pas au format du pays du client."
     },
     "detail": {
       "title": "Fiche du contact",

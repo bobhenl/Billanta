@@ -1349,7 +1349,10 @@
       "vatSuggestYes": "Register ho vedie ako platiteľa DPH. Nastaviť „Áno“?",
       "vatSuggestNo": "Register ho ako platiteľa DPH nevedie. Nastaviť „Nie“?",
       "contactPerson": "Kontaktná osoba",
-      "moreDetails": "Ďalšie údaje"
+      "moreDetails": "Ďalšie údaje",
+      "companyId": "Identifikačné číslo firmy",
+      "vatId": "IČ DPH (VAT ID)",
+      "taxIdInvalid": "Toto číslo nezodpovedá formátu krajiny odberateľa."
     },
     "detail": {
       "title": "Detail kontaktu",

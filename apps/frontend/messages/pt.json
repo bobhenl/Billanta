@@ -1349,7 +1349,10 @@
       "vatSuggestYes": "O registo indica-o como sujeito passivo de IVA. Definir como \"Sim\"?",
       "vatSuggestNo": "O registo não o indica como sujeito passivo de IVA. Definir como \"Não\"?",
       "contactPerson": "Pessoa de contacto",
-      "moreDetails": "Mais detalhes"
+      "moreDetails": "Mais detalhes",
+      "companyId": "Número de registo",
+      "vatId": "Número de IVA",
+      "taxIdInvalid": "Este número não corresponde ao formato do país do cliente."
     },
     "detail": {
       "title": "Detalhe do contacto",

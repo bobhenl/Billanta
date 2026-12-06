@@ -1349,7 +1349,10 @@
       "vatSuggestYes": "Registrul îl indică drept plătitor de TVA. Setați „Da”?",
       "vatSuggestNo": "Registrul nu îl indică drept plătitor de TVA. Setați „Nu”?",
       "contactPerson": "Persoană de contact",
-      "moreDetails": "Mai multe detalii"
+      "moreDetails": "Mai multe detalii",
+      "companyId": "Număr de înregistrare",
+      "vatId": "Cod de TVA",
+      "taxIdInvalid": "Acest număr nu corespunde formatului țării clientului."
     },
     "detail": {
       "title": "Detalii contact",

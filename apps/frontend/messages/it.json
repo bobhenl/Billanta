@@ -1349,7 +1349,10 @@
       "vatSuggestYes": "Il registro lo indica come soggetto IVA. Impostare su \"Sì\"?",
       "vatSuggestNo": "Il registro non lo indica come soggetto IVA. Impostare su \"No\"?",
       "contactPerson": "Referente",
-      "moreDetails": "Altri dettagli"
+      "moreDetails": "Altri dettagli",
+      "companyId": "Numero di registrazione",
+      "vatId": "Partita IVA",
+      "taxIdInvalid": "Questo numero non corrisponde al formato del paese del cliente."
     },
     "detail": {
       "title": "Dettaglio contatto",

@@ -1349,7 +1349,10 @@
       "vatSuggestYes": "Rejestr podaje, że jest podatnikiem VAT. Ustawić na „Tak”?",
       "vatSuggestNo": "Rejestr nie podaje, że jest podatnikiem VAT. Ustawić na „Nie”?",
       "contactPerson": "Osoba kontaktowa",
-      "moreDetails": "Więcej szczegółów"
+      "moreDetails": "Więcej szczegółów",
+      "companyId": "Numer rejestrowy firmy",
+      "vatId": "NIP UE (VAT ID)",
+      "taxIdInvalid": "Ten numer nie pasuje do formatu kraju klienta."
     },
     "detail": {
       "title": "Szczegóły kontaktu",

@@ -5,10 +5,10 @@ import { RegistryPicker, useCompanyRegistry } from '@/components/registry-picker
 import { Typeahead, type TypeaheadGroup } from '@/components/typeahead';
 import { type FormEvent, useEffect, useState, useTransition } from 'react';
 import { BadgeCheck, Building2, ChevronDown, Loader2, LockKeyhole, RefreshCw, User } from 'lucide-react';
-import { isSealed } from '@faktur/cz-compliance';
+import { isLegacyCountry, isSealed, taxIdLabel } from '@faktur/cz-compliance';
 import { useVault } from '@/components/vault/vault-provider';
 import { contactIsSealed, contactsConfidential, openContact, sealContact, sealsContacts } from '@/lib/vault/contacts';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useActionError } from '@/lib/use-action-error';
 import { InfoHint } from '@/components/info-hint';
 import { VatStatusBadge } from '@/components/vat-status-badge';
@@ -57,11 +57,14 @@ export function ContactEditor({
   open,
   onClose,
   contact,
-  onSaved
+  onSaved,
+  defaultCountry = 'CZ'
 }: {
   open: boolean;
   onClose: () => void;
   contact?: Contact;
+  /** Country of a new customer: the company's own. */
+  defaultCountry?: string;
   onSaved: (contact: Contact) => void;
 }) {
   const t = useTranslations('contacts.editor');
@@ -78,7 +81,13 @@ export function ContactEditor({
   const sealing = sealsContacts(vault) || storedSealed;
   const confidential = contactsConfidential(vault) || storedSealed;
   const [sealEmail, setSealEmail] = useState(() => isSealed(contact?.email));
-  const [form, setForm] = useState<ContactInput>(() => (contact && !storedSealed ? { ...EMPTY, ...stripNulls(contact) } : EMPTY));
+  const [form, setForm] = useState<ContactInput>(() => (contact && !storedSealed ? { ...EMPTY, ...stripNulls(contact) } : { ...EMPTY, addressCountry: defaultCountry }));
+  const locale = useLocale();
+  // A Czech or Slovak customer has an 8-digit IČO; anyone else the ID of their own country (HRB, NIP, KVK…).
+  const buyerCountry = (form.addressCountry || 'CZ').toUpperCase();
+  const legacyBuyer = isLegacyCountry(buyerCountry);
+  const icoLabel = legacyBuyer ? 'IČO' : (taxIdLabel(buyerCountry, 'ico', locale) ?? t('companyId'));
+  const dicLabel = legacyBuyer ? 'DIČ' : (taxIdLabel(buyerCountry, 'dic', locale) ?? t('vatId'));
   const [opened, setOpened] = useState<'locked' | 'open' | 'failed'>(storedSealed ? 'locked' : 'open');
 
   useEffect(() => {
@@ -219,7 +228,7 @@ export function ContactEditor({
       }
       if (!result.ok) {
         toast({
-          text: result.error === 'ico_taken' ? t('icoTaken') : result.error === 'record_read_only' ? tLock('errors.record_read_only') : VAULT_CODES.includes(result.error) ? tVault(`errors.${result.error}`) : errorText(result.error, t('saveFailed')),
+          text: result.error === 'ico_taken' ? t('icoTaken') : result.error === 'invalid_tax_id' ? t('taxIdInvalid') : result.error === 'record_read_only' ? tLock('errors.record_read_only') : VAULT_CODES.includes(result.error) ? tVault(`errors.${result.error}`) : errorText(result.error, t('saveFailed')),
           tone: 'err'
         });
         return;
@@ -346,16 +355,17 @@ export function ContactEditor({
         </div>
         )}
         <label className="block">
-          <span className={label}>IČO</span>
+          <span className={label}>{icoLabel}</span>
           <div className="flex gap-2">
             <input
               className={cn(field, 'min-w-0 flex-1')}
-              inputMode="numeric"
-              maxLength={8}
+              inputMode={legacyBuyer ? 'numeric' : 'text'}
+              maxLength={legacyBuyer ? 8 : 20}
               value={form.ico ?? ''}
-              onChange={(e) => setForm((f) => ({ ...f, ico: e.target.value.replace(/\D/g, '') }))}
+              onChange={(e) => setForm((f) => ({ ...f, ico: legacyBuyer ? e.target.value.replace(/\D/g, '') : e.target.value }))}
             />
-            {/* Icon only: in a half-width column the label left the IČO field three digits wide. */}
+            {/* Icon only: in a half-width column the label left the IČO field three digits wide. ARES / RPO know CZ and SK only. */}
+            {legacyBuyer && (
             <button
               type="button"
               className={cn(buttonClass.secondary, 'h-10 w-10 shrink-0 px-0')}
@@ -366,11 +376,12 @@ export function ContactEditor({
             >
               {loadingAres ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
             </button>
+            )}
           </div>
         </label>
         <label className="block">
           <span className={label}>
-            DIČ
+            {dicLabel}
             <VatStatusBadge dic={form.dic ?? ''} onResult={setVatCheck} className="py-0" />
           </span>
           <input className={field} value={form.dic ?? ''} onChange={set('dic')} />

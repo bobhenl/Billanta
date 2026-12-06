@@ -5,7 +5,7 @@ import { FilterField, filterFieldClass as field, FilterPanel } from '@/component
 import { InfoHint } from '@/components/info-hint';
 import { apiFetch } from '@/lib/api-client';
 import type { InvoiceRow } from '@/lib/invoice-ui';
-import { fetchHomeCurrency } from '@/lib/tenant';
+import { fetchHomeCurrency, fetchTaxCountry } from '@/lib/tenant';
 import { ContactsList, type ContactRow } from './contacts-list';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -38,10 +38,11 @@ export default async function ContactsPage(props: { searchParams: Promise<Filter
   const t = await getTranslations('contacts');
   const tDoc = await getTranslations('doc');
   const locale = await getLocale();
-  const [contacts, invoices, home] = await Promise.all([
+  const [contacts, invoices, home, country] = await Promise.all([
     apiFetch<Omit<ContactRow, 'stats'>[]>('/api/v1/contacts').catch(() => null),
     apiFetch<InvoiceRow[]>('/api/v1/invoices?type=invoice').catch(() => [] as InvoiceRow[]),
-    fetchHomeCurrency()
+    fetchHomeCurrency(),
+    fetchTaxCountry()
   ]);
 
   const filters: Filters = {
@@ -112,6 +113,7 @@ export default async function ContactsPage(props: { searchParams: Promise<Filter
         <ContactsList
           initial={rows}
           home={home}
+          country={country}
           filtered={active > 0}
           startCreating={searchParams.new === '1'}
           filters={

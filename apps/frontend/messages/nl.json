@@ -1349,7 +1349,10 @@
       "vatSuggestYes": "Het register vermeldt dit bedrijf als btw-plichtig. Op \"Ja\" zetten?",
       "vatSuggestNo": "Het register vermeldt dit bedrijf niet als btw-plichtig. Op \"Nee\" zetten?",
       "contactPerson": "Contactpersoon",
-      "moreDetails": "Meer gegevens"
+      "moreDetails": "Meer gegevens",
+      "companyId": "Registratienummer",
+      "vatId": "Btw-nummer",
+      "taxIdInvalid": "Dit nummer past niet bij het formaat van het land van de klant."
     },
     "detail": {
       "title": "Contactgegevens",

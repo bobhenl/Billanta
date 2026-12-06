@@ -1349,7 +1349,10 @@
       "vatSuggestYes": "A nyilvántartás szerint ÁFA-alany. Beállítja „Igen” értékre?",
       "vatSuggestNo": "A nyilvántartás szerint nem ÁFA-alany. Beállítja „Nem” értékre?",
       "contactPerson": "Kapcsolattartó",
-      "moreDetails": "További adatok"
+      "moreDetails": "További adatok",
+      "companyId": "Cégjegyzékszám",
+      "vatId": "Közösségi adószám",
+      "taxIdInvalid": "Ez a szám nem felel meg az ügyfél országának formátumának."
     },
     "detail": {
       "title": "Partner adatai",

@@ -287,7 +287,7 @@ describe("InvoicesService.create for MCP drafts", () => {
     const values = vi.fn(() => ({ returning: vi.fn(async () => [{ id: INVOICE_ID, tenantId: "tenant-1", invoiceNumber: null, documentType: "invoice" }]) }));
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const db = { insert: vi.fn(() => ({ values })), select: vi.fn(), update: vi.fn() } as any;
-    const dto = { document_type: "invoice", contact_id: null, currency: "CZK", line_items: [{ description: "Kurz", quantity: 1, unit_price: 100, vat_rate: null }] };
+    const dto = { document_type: "invoice", contact_id: null, currency: "CZK", language: "cs", line_items: [{ description: "Kurz", quantity: 1, unit_price: 100, vat_rate: null }] };
     await service.create(db, "tenant-1", dto as never, "api", null, opts);
     return (values.mock.calls[0] as unknown[])[0] as Record<string, unknown>;
   };

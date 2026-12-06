@@ -1349,7 +1349,10 @@
       "vatSuggestYes": "The register lists them as a VAT payer. Set to \"Yes\"?",
       "vatSuggestNo": "The register does not list them as a VAT payer. Set to \"No\"?",
       "contactPerson": "Contact person",
-      "moreDetails": "More details"
+      "moreDetails": "More details",
+      "companyId": "Company ID",
+      "vatId": "VAT ID",
+      "taxIdInvalid": "This ID does not match the format of the customer's country."
     },
     "detail": {
       "title": "Contact detail",

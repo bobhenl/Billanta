@@ -1349,7 +1349,10 @@
       "vatSuggestYes": "El registro lo incluye como sujeto pasivo de IVA. ¿Cambiar a “Sí”?",
       "vatSuggestNo": "El registro no lo incluye como sujeto pasivo de IVA. ¿Cambiar a “No”?",
       "contactPerson": "Persona de contacto",
-      "moreDetails": "Más datos"
+      "moreDetails": "Más datos",
+      "companyId": "Número de registro",
+      "vatId": "NIF-IVA",
+      "taxIdInvalid": "Este número no coincide con el formato del país del cliente."
     },
     "detail": {
       "title": "Detalle del contacto",

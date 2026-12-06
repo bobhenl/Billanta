@@ -2,6 +2,7 @@ import { Injectable, Logger } from "@nestjs/common";
 import { Cron } from "@nestjs/schedule";
 import {
   TAX_DEADLINE_KINDS,
+  countryFeatures,
   defaultTaxDeadlineKinds,
   isLegalEntityName,
   taxDeadlinesFor,
@@ -96,7 +97,7 @@ export class WeeklyDigestCron {
       const locale = emailLocaleOf(t?.locale);
       const profile: TaxProfile = { country: t?.country ?? "CZ", vatStatus: t?.vatStatus ?? "non_payer", legalEntity: isLegalEntityName(t?.legalName) };
       const invoices = await this.invoiceSummary(db, locale, now);
-      const taxReturn = await this.taxReturnNudge(db, locale, now);
+      const taxReturn = digestOffersTaxReturn(profile.country) ? await this.taxReturnNudge(db, locale, now) : null;
 
       let queued = 0;
       for (const m of subscribers) {
@@ -230,7 +231,12 @@ export class WeeklyDigestCron {
 }
 
 /** The deadlines this member picked for the dashboard tile, or the defaults for the company's VAT status. */
+/** The tax-return basis covers the Czech and Slovak income tax only. */
+export const digestOffersTaxReturn = (country: string) => countryFeatures(country).selfEmployedTaxTools;
+
 export function chosenTaxKinds(tiles: unknown, profile: TaxProfile): TaxDeadlineKind[] {
+  // The deadline calendar is Czech and Slovak; a German company has none of these dates.
+  if (!countryFeatures(profile.country).taxDeadlines) return [];
   const chosen = tiles && typeof tiles === "object" && !Array.isArray(tiles) ? (tiles as { taxDeadlines?: unknown }).taxDeadlines : null;
   return Array.isArray(chosen)
     ? chosen.filter((k): k is TaxDeadlineKind => (TAX_DEADLINE_KINDS as readonly string[]).includes(k as string))

@@ -1349,7 +1349,10 @@
       "vatSuggestYes": "Laut Register ist der Kontakt umsatzsteuerpflichtig. Auf „Ja“ setzen?",
       "vatSuggestNo": "Laut Register ist der Kontakt nicht umsatzsteuerpflichtig. Auf „Nein“ setzen?",
       "contactPerson": "Ansprechpartner",
-      "moreDetails": "Weitere Angaben"
+      "moreDetails": "Weitere Angaben",
+      "companyId": "Registernummer",
+      "vatId": "USt-IdNr.",
+      "taxIdInvalid": "Diese Nummer passt nicht zum Format des Landes des Kunden."
     },
     "detail": {
       "title": "Kontaktdetails",
