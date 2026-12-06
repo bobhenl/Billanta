@@ -56,7 +56,7 @@ CZ/SK and is only used by CZ/SK code paths.
 - Invoice form: the pack's VAT rates in force today and its standard rate as
   the default; due-date holiday warning from the pack's holidays; Czech
   reverse charge codes (§ 92a) are offered to CZ companies only (not SK, not
-  packs); new documents default to English.
+  packs); new documents default to the country's language (`countryDocumentLanguage`), English where Billanta has none.
 - Drafts, API and AI drafts, templates, recurring invoices, time-tracking
   invoices, expenses and the guest invoice default to the home currency, the
   document language and the standard rate of the tax country, not CZK, Czech
@@ -67,8 +67,17 @@ CZ/SK and is only used by CZ/SK code paths.
   through its checksum, a country without a pack is taken as typed. A
   customer without a country gets the company's tax country. ARES/RPO lookup
   is offered only for CZ/SK customers.
+- Document languages (`DOCUMENT_LANGUAGES` in cz-compliance): cs, sk, en,
+  de, pl, fr, es, it, nl, pt, hu, ro, uk, bg, sl, hr. The PDF labels
+  (`invoices/invoice-pdf-labels.ts`), the invoice / reminder / credit-note
+  e-mails (`email/invoice-email-labels.ts`) and the file names follow it.
+  DejaVu Sans covers every glyph, Cyrillic included (`invoice-pdf-languages.spec.ts`).
+  The links in them (invoice page, client portal, brand credit) open the
+  site in cs / sk / en only: English for the other languages.
 - PDF and e-mail placeholders: numbers and dates follow the document language
-  (`common/doc-format.ts`: cs-CZ, sk-SK, en-GB with "5 Oct 2026"), not cs-CZ.
+  (`common/doc-format.ts`, `DOCUMENT_INTL_LOCALE`: cs-CZ, sk-SK, en-GB with
+  "5 Oct 2026", de-DE "05.10.2026", fr-FR "05/10/2026", hu-HU "2026. 10. 05."…).
+- XRechnung 3.0 (UBL) download for a company taxed in Germany (below).
 - Public profile orders are priced in the home currency of the tax country
   (`get_public_profile` returns `tax_country`; it falls back to the address
   until `rls-policies.sql` is re-applied on deploy).
@@ -106,9 +115,14 @@ country, not the company's.
 
 ## Known gaps (not done here)
 
-- **PDF labels**: invoices print in cs / sk / en only. A DE or PL company
-  issues in English until de / pl document labels exist
-  (`invoice-pdf.service.ts` label tables, `DocLanguage`).
+- **Arabic and Thai** documents (OM, SA, TH) need a right-to-left / shaping
+  font stack the PDF renderer does not have.
+- **BE** has no single language: the document language follows the buyer's
+  region (nl / fr / de), so a Belgian company picks it per invoice; the
+  default is English.
+- **Staff notices** (billing, integrations) of a company whose default
+  document language is not cs / sk / en are in English.
+- **Demo watermark and brand credit** of the new languages are English.
 - **Contacts** keep one company ID (`ico`) and one VAT ID (`dic`); a third
   foreign ID (e.g. DE Handelsregister) has no column on contacts.
 - **VAT rates by subdivision** (US states, CA provinces, ES Canarias, PT
@@ -121,7 +135,7 @@ country, not the company's.
 - **Holiday names**: pack holidays have dates only, so the due-date warning
   names the country instead of the holiday.
 - **Dashboard money formatting** follows the UI locale, not the country.
-  PDFs follow the document language (cs / sk / en).
+  PDFs follow the document language.
 - **PL NIP** is stored without the `PL` prefix (the pack normalises it); the
   PDF prints the VAT ID with the prefix only if the pack's VAT field keeps it.
 - **English documents of CZ/SK companies** now print English numbers and
@@ -136,7 +150,7 @@ country, not the company's.
 "Safe" = a company can sign up (once its code is in `EXTRA_COUNTRIES`) and
 issue an invoice that is correct today: tax IDs, rates, reverse charge and
 small-business notes from the pack, VAT in the home currency when an exchange
-rate is set, an English PDF. No pack has been reviewed by a native accountant
+rate is set, a PDF in the country's language (or English). No pack has been reviewed by a native accountant
 (`supportLevel: 'pack'`, see each pack's `caveats`); do that before marketing
 a country.
 
@@ -149,7 +163,7 @@ Computed from the pack data (`einvoicing` mandates in force for B2B/B2C,
 |---|---|
 | AT | No B2B mandate before ViDA. Recipient UID above 10 000 EUR gross is not enforced. |
 | CY, MT | No mandate. Wording of the small-business note is ours. |
-| DE | Paper/PDF still allowed: issuing e-invoices is mandatory from 2027-01-01 for turnover > 800 000 EUR and 2028 for all, so open now for small companies and build XRechnung/ZUGFeRD (below) during 2027. Regional holidays missing. |
+| DE | German PDF and e-mails. XRechnung 3.0 download covers the e-invoice duty from 2027-01-01 (turnover > 800 000 EUR) and 2028 (all); ZUGFeRD and sending through a portal are not built (below). Regional holidays missing. |
 | DK | No sending mandate; the bookkeeping act wants a registered digital bookkeeping system (turnover > 300 000 DKK) – Billanta is not registered, so it is invoicing only. |
 | EE, FI, IE, LV, LU, NL, SE | No mandate in force (LV, LU from 2028, NL 2030). LT also fine for invoicing; i.SAF reporting stays with the accountant. |
 | GB | Invoicing fine; MTD VAT returns need HMRC recognition (not offered). |
@@ -167,6 +181,8 @@ Computed from the pack data (`einvoicing` mandates in force for B2B/B2C,
 | SG | InvoiceNow reporting is required for new voluntary GST registrants (since 2025-11 / 2026-04); fine for others. |
 | AE | Peppol e-invoicing from 2027-01-01 (large) / 2027-07-01 (others). Opening now gives a few months only. |
 | NO | Peppol (ELMA) sending from 2027-01-01. Do not open without Peppol. |
+| BG, SI | Language blocker gone (Bulgarian and Slovenian PDFs, 2026-12-06). No mandate in force in the pack data (SI B2B e-invoices from 2028). Have a native accountant read the labels first. |
+| FR | French PDF and e-mails, with the pack's "TVA non applicable, art. 293 B du CGI" note for a franchise company. Every company must be able to receive e-invoices through a PA from 2026-09-01; SMEs must issue through one from 2027-09-01, so PDF invoicing has until then. |
 
 **Not ready** (a company cannot issue a compliant invoice with Billanta today)
 
@@ -177,17 +193,21 @@ Computed from the pack data (`einvoicing` mandates in force for B2B/B2C,
 | IT | SdI clearance (FatturaPA) for all B2B and B2C. |
 | RO | RO e-Factura clearance (SPV), B2B and B2C. |
 | GR | myDATA real-time reporting (MARK number on the invoice); B2B clearance since 2026. |
-| HR | Fiskalizacija 2.0 since 2026-01-01; Croatian language required. |
-| BE | Peppol B2B mandatory since 2026-01-01; nl / fr / de language required. |
-| FR | French language required; e-invoicing through a PA from 2026-09-01 (large) and 2027-09-01 (SMEs). |
+| HR | Fiskalizacija 2.0 since 2026-01-01 (Croatian PDF done). |
+| BE | Peppol B2B mandatory since 2026-01-01 (nl / fr / de PDFs done). |
 | ES | SII / TicketBAI for some taxpayers now, VERI*FACTU software rules from 2027-01-01 (companies) and 2027-07-01 (autónomos). |
-| PT | Certified invoicing software, series registration (ATCUD) and e-fatura reporting; Portuguese required. |
+| PT | Certified invoicing software, series registration (ATCUD) and e-fatura reporting (Portuguese PDF done). |
 | SA | ZATCA FATOORA clearance; Arabic required. |
-| OM, TH, BG, SI | Invoice language required (ar, th, bg, sl) which the PDF cannot print yet. OM adds Peppol from 2027-04. |
+| OM, TH | Invoice language required (ar, th) which the PDF cannot print yet. OM adds Peppol from 2027-04. |
 | JP | Qualified invoice system: tax rounding and the registration number need a native check; no Japanese PDF. |
 
 Countries safe to open today: **AT, CY, DE (small companies), DK, EE, FI,
-IE, LT, LU, LV, MT, NL, SE, GB, CH, LI, AU, NZ, HK.**
+IE, LT, LU, LV, MT, NL, SE, GB, CH, LI, AU, NZ, HK**, plus BG, SI and FR
+(small companies, until 2027-09) with care.
+
+Unblocked by the new document languages (2026-12-06): **BG, SI, FR** (no
+other blocker for small companies). HR, BE, PT and RO now have their
+language but stay blocked by their e-invoicing or reporting systems.
 
 ## What each bigger market still needs
 
@@ -198,11 +218,29 @@ get, so they are documented, not built.
 
 - B2G e-invoices (XRechnung) since 2020; B2B receiving since 2025-01-01,
   issuing e-invoices mandatory from 2027 (turnover > 800 000 €) and 2028 (all).
-- Needs: an XRechnung (UBL or CII, CIUS XRechnung) export and a ZUGFeRD /
-  Factur-X PDF/A-3 with embedded XML. No registration for B2B; B2G portals
-  (ZRE, OZG-RE) need an account per sending company and a Leitweg-ID from
-  the buyer.
-- Also: German PDF labels, Kleinunternehmer note (done), § 14 UStG fields.
+- **Done**: XRechnung 3.0 in UBL syntax (`cz-compliance/src/xrechnung.ts`,
+  `GET /invoices/:id/xrechnung`, menu item "XRechnung" on an issued invoice
+  or credit note of a company taxed in DE). CustomizationID
+  `urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0`,
+  Peppol billing profile. Covers BR-DE-2…9 (seller contact, addresses),
+  BR-DE-14 (rate on every category), BR-DE-15 (buyer reference: Leitweg-ID,
+  else order number, else invoice number), BR-DE-16 (USt-IdNr. or
+  Steuernummer from `tax_ids.tax` as BT-32), BR-DE-23/24 (account; card as
+  ZZZ), BT-34/BT-49 electronic addresses (VAT scheme, Leitweg-ID under 0204,
+  else e-mail under EM), BT-72 Leistungsdatum, Kleinunternehmer as category E
+  with the § 19 UStG reason. `GET /invoices/:id/xrechnung/check` lists what is
+  missing. Leitweg-ID: `?leitweg_id=` (checked with MOD 97-10); the
+  dashboard has no field for it yet, B2B does not need it.
+- Sources: KoSIT "Spezifikation XRechnung 3.0" and the Leitweg-ID
+  Formatspezifikation 2.0 (https://xeinkauf.de/xrechnung/), § 27 Abs. 38
+  UStG, BMF-Schreiben zur E-Rechnung of 15 October 2024.
+- **Not done**: the KoSIT validator (schematron) is not run in CI as the
+  Peppol one is; add it to `validation/` next. ZUGFeRD / Factur-X needs a
+  PDF/A-3 file with the CII XML embedded and Factur-X XMP metadata; pdfkit
+  can attach files but does not produce PDF/A-3 conformance (output intent,
+  embedded ICC profile, XMP), and there is no CII generator yet – a
+  follow-up, possibly with a new dependency. B2G portals (ZRE, OZG-RE) need
+  an account per sending company.
 
 ### Poland – KSeF
 
