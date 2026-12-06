@@ -44,6 +44,7 @@ import { tenantCountry, tenantHomeCurrencyOf, tenantTaxCountry } from "../tenant
 import { assertServerReadable, printedTexts } from "../vault/sealed";
 import { amountsSealed, assertAmountsReadable } from "../vault/sealed-amounts";
 import { documentBuyerTexts } from "../vault/vault-email";
+import { docDate, docNumber } from "../common/doc-format";
 
 type InvoiceRow = typeof schema.invoices.$inferSelect;
 type ContactRow = typeof schema.contacts.$inferSelect;
@@ -441,7 +442,7 @@ export class InvoicePdfService {
     // Settings → Proměnné: `{vs}`, `{due_date}`, the company's own `{…}` in the notes.
     // Sealed amounts: the sums here are placeholders, so {amount}, {vat}… print as "–".
     const docVars = documentVars(invoice.customFields, totals, invoice.amountPaid, templateVarsOf(tenant.templateVars), (n) =>
-      sealedAmounts ? "–" : `${this.formatNumber(n)} ${invoice.currency}`,
+      sealedAmounts ? "–" : `${this.formatNumber(invoice, n)} ${invoice.currency}`,
     );
     const vars = { ...templateValues(tenant, invoice, contact), ...docVars.formatted };
     // A non-VAT payer charges no VAT, so a "0%" column and a VAT summary of zeros only confuse the reader.
@@ -620,7 +621,7 @@ export class InvoicePdfService {
     const rateLabel = rateLineLabel(t, invoice, invoice.taxableSupplyDate ?? invoice.issueDate ?? null);
     if (invoice.currency === home || !rate || !rateLabel) return null;
     const perEuro = home === "EUR";
-    const rateText = (perEuro ? 1 / rate : rate).toLocaleString("cs-CZ", { maximumFractionDigits: 4 });
+    const rateText = docNumber(invoice, perEuro ? 1 / rate : rate, { maximumFractionDigits: 4 });
     return {
       rateLine: `${rateLabel} ${rateText} ${perEuro ? `${invoice.currency}/${home}` : `${home}/${invoice.currency}`}`,
       rate,
@@ -884,7 +885,7 @@ export class InvoicePdfService {
     numbers: Record<string, number>,
     vars: Record<string, string>,
   ): InvoicePdfModel["rows"] {
-    const fmt = (d: Date | null) => (d ? new Date(d).toLocaleDateString("cs-CZ") : "–");
+    const fmt = (d: Date | null) => (d ? docDate(invoice, d) : "–");
     const left: Array<[string, string]> = [[t.issueDate, fmt(invoice.issueDate)]];
     // DUZP belongs on tax documents only (§29 ZDPH); a non-payer's invoice is
     // not one, and printing the date there only raises questions.
@@ -899,7 +900,7 @@ export class InvoicePdfService {
     if (invoice.issuePlace) left.push([t.issuePlace, invoice.issuePlace]);
     for (const field of invoice.customFields ?? []) {
       if (field.internal) continue; // team-only note
-      left.push([field.label, displayCustomField(field, numbers, (n) => this.formatAmount(n, invoice.currency), (s) => fillTemplate(s, vars))]);
+      left.push([field.label, displayCustomField(field, numbers, (n) => this.formatAmount(invoice, n, invoice.currency), (s) => fillTemplate(s, vars))]);
     }
     if (related?.invoiceNumber) left.push([t.related, related.invoiceNumber]);
 
@@ -924,11 +925,11 @@ export class InvoicePdfService {
       items: lineItems.map((item) => ({
         description: item.description,
         code: item.code ?? null,
-        quantity: `${this.formatNumber(Number(item.quantity))}${item.unit ? ` ${item.unit}` : ""}`,
-        unitPrice: this.formatAmount(Number(item.unitPrice), currency),
-        discount: Number(item.discountPercent) ? `${this.formatNumber(Number(item.discountPercent))}%` : "",
+        quantity: `${this.formatNumber(invoice, Number(item.quantity))}${item.unit ? ` ${item.unit}` : ""}`,
+        unitPrice: this.formatAmount(invoice, Number(item.unitPrice), currency),
+        discount: Number(item.discountPercent) ? `${this.formatNumber(invoice, Number(item.discountPercent))}%` : "",
         vatRate: `${invoice.reverseCharge ? 0 : item.vatRate != null ? Number(item.vatRate) : 0}%`,
-        total: this.formatAmount(lineBase(item), currency),
+        total: this.formatAmount(invoice, lineBase(item), currency),
       })),
     };
   }
@@ -950,11 +951,11 @@ export class InvoicePdfService {
       // ECB rates are quoted as units per euro, so a Slovak document shows
       // them that way round (25,2 CZK/EUR) rather than 0,0397 EUR/CZK.
       const perEuro = home === "EUR";
-      const rateText = (perEuro ? 1 / rate : rate).toLocaleString("cs-CZ", { maximumFractionDigits: 4 });
+      const rateText = docNumber(invoice, perEuro ? 1 / rate : rate, { maximumFractionDigits: 4 });
       fx = [
         `${rateLabel} ${rateText} ${perEuro ? `${currency}/${home}` : `${home}/${currency}`}`,
-        `${t.vatInHome.replaceAll("{currency}", home)} ${this.formatAmount(totals.totalVat * rate, home)}`,
-        `${t.totalInHome.replaceAll("{currency}", home)} ${this.formatAmount(totals.totalWithVat * rate, home)}`,
+        `${t.vatInHome.replaceAll("{currency}", home)} ${this.formatAmount(invoice, totals.totalVat * rate, home)}`,
+        `${t.totalInHome.replaceAll("{currency}", home)} ${this.formatAmount(invoice, totals.totalWithVat * rate, home)}`,
       ];
     }
     return {
@@ -962,15 +963,15 @@ export class InvoicePdfService {
       byRate: showVat
         ? totals.byRate.map((entry) => ({
             base: `${t.base} ${entry.vatRatePercent}%`,
-            amount: this.formatAmount(entry.totalWithoutVat, currency),
-            vat: `${t.vat} ${this.formatAmount(entry.vatAmount, currency)}`,
+            amount: this.formatAmount(invoice, entry.totalWithoutVat, currency),
+            vat: `${t.vat} ${this.formatAmount(invoice, entry.vatAmount, currency)}`,
           }))
         : [],
       label,
-      amount: this.formatAmount(totals.totalWithVat, currency),
+      amount: this.formatAmount(invoice, totals.totalWithVat, currency),
       paid:
         paid > 0
-          ? { amount: `−${this.formatAmount(paid, currency)}`, remaining: this.formatAmount(Math.round((totals.totalWithVat - paid) * 100) / 100, currency) }
+          ? { amount: `−${this.formatAmount(invoice, paid, currency)}`, remaining: this.formatAmount(invoice, Math.round((totals.totalWithVat - paid) * 100) / 100, currency) }
           : null,
       fx,
     };
@@ -1005,11 +1006,11 @@ export class InvoicePdfService {
     return kind === "eu" ? t.reverseChargeEu : kind === "domestic" ? t.reverseCharge : null;
   }
 
-  private formatNumber(n: number): string {
-    return n.toLocaleString("cs-CZ", { maximumFractionDigits: 3 });
+  private formatNumber(invoice: InvoiceRow, n: number): string {
+    return docNumber(invoice, n);
   }
 
-  private formatAmount(amount: number, currency: string): string {
-    return `${amount.toLocaleString("cs-CZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${currency}`;
+  private formatAmount(invoice: InvoiceRow, amount: number, currency: string): string {
+    return `${docNumber(invoice, amount, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${currency}`;
   }
 }

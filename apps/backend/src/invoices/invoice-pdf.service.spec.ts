@@ -266,6 +266,14 @@ describe("InvoicePdfService exchange rate line", () => {
     const out = await printed({ exchangeRateMode: "none" });
     expect(out.some((s) => s.includes("CZK/EUR") || s.startsWith("Celkem v CZK"))).toBe(false);
   });
+  it("writes the rate and amounts in the document's language", async () => {
+    const out = await printed({ language: "en", exchangeRateMode: "cnb_daily", exchangeRateDate: "2026-03-13" });
+    expect(out.some((s) => s.endsWith(" 25.12 CZK/EUR"))).toBe(true);
+    expect(out.some((s) => s.includes("25,12"))).toBe(false);
+    expect(out.some((s) => /\d\.\d{2} (EUR|CZK)$/.test(s))).toBe(true);
+    expect(out.some((s) => /\d,\d{2} (EUR|CZK)$/.test(s))).toBe(false);
+    expect(out.some((s) => /^23 Sept? 2026$/.test(s))).toBe(true);
+  });
   it("keeps the old line for documents issued before the setting", async () => {
     expect(await printed({ exchangeRateMode: null, exchangeRateDate: null })).toContain("Kurz ČNB 25,12 CZK/EUR");
   });
