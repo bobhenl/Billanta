@@ -4234,7 +4234,8 @@
       "cardBody": "Carte, Apple Pay ou Google Pay. Renouvellement automatique, résiliable ici en un clic.",
       "transferTitle": "Virement bancaire – sans renouvellement automatique",
       "transferBody": "Une facture proforma avec QR code pour un mois ou un an d’avance, {percent} % plus cher. Nous vous envoyons un rappel avant la fin de la période.",
-      "transferPrice": "Par virement {price} / mois ({total})"
+      "transferPrice": "Par virement {price} / mois ({total})",
+      "currency": "Devise"
     },
     "terms": {
       "renewYearly": "L’abonnement se renouvelle automatiquement chaque année au même prix jusqu’à sa résiliation.",

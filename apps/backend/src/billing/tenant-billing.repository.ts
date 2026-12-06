@@ -5,6 +5,7 @@ import { DbService } from "../db/db.service";
 import { drizzleTx } from "../db/drizzle-tx";
 import { referralPaymentArgs, type ReferralPayment } from "../referrals/rewards";
 import { creditPack, syncCardAddons } from "./addons.repository";
+import type { CardCurrency } from "./plan-currencies";
 import type { PackKey } from "./plans";
 
 export type SubscriptionStatus = (typeof schema.subscriptionStatusEnum.enumValues)[number];
@@ -12,7 +13,7 @@ export type SubscriptionStatus = (typeof schema.subscriptionStatusEnum.enumValue
 /** The live Stripe subscription as `tenants` keeps it for the billing panel (0063). */
 export interface SubscriptionDetails {
   stripeSubscriptionId: string | null;
-  subscriptionCurrency: "CZK" | "EUR" | null;
+  subscriptionCurrency: CardCurrency | null;
   subscriptionPeriodEnd: Date | null;
   subscriptionCancelAt: Date | null;
 }

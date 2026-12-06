@@ -12,6 +12,7 @@ import type Stripe from "stripe";
 // explicitly tagged with `@Inject(STRIPE_CLIENT)` below, so no type
 // reflection is needed for it — see `stripe-client.provider.ts`).
 import { GopayClient, type GopayPaymentStatus } from "./gopay.client";
+import { offeredCardCurrency } from "./plan-currencies";
 import { isPaidPlan } from "./plans";
 import { STRIPE_CLIENT } from "./stripe-client.provider";
 import { cardAddonItems, paidPackSession, stripeInvoiceReferralPayment, stripeSubscriptionDetails } from "./stripe-subscription";
@@ -196,14 +197,14 @@ export class BillingService {
         const plan = session.metadata?.plan;
         const interval = session.metadata?.interval;
         const subscriptionId = typeof session.subscription === "string" ? session.subscription : session.subscription?.id;
-        const currency = session.currency?.toUpperCase();
+        const currency = offeredCardCurrency(session.currency);
         const extra = {
           ...(customerId ? { stripeCustomerId: customerId } : {}),
           ...(isPaidPlan(plan) ? { subscriptionPlan: plan } : {}),
           ...(interval === "month" || interval === "year" ? { subscriptionInterval: interval as "month" | "year" } : {}),
           // A new subscription starts renewing, whatever an earlier one was set to.
           ...(subscriptionId ? { stripeSubscriptionId: subscriptionId, subscriptionCancelAt: null } : {}),
-          ...(currency === "CZK" || currency === "EUR" ? { subscriptionCurrency: currency as "CZK" | "EUR" } : {}),
+          ...(currency ? { subscriptionCurrency: currency } : {}),
         };
         await this.tenantBilling.updateSubscriptionStatus(tenantId, "active", Object.keys(extra).length ? extra : undefined);
         return;

@@ -4234,7 +4234,8 @@
       "cardBody": "Kártya, Apple Pay vagy Google Pay. Magától megújul, és itt egy kattintással lemondhatja.",
       "transferTitle": "Banki átutalás – automatikus megújítás nélkül",
       "transferBody": "Díjbekérő QR-kóddal egy hónapra vagy egy évre előre, {percent} %-kal drágábban. Az időszak vége előtt emlékeztetőt küldünk.",
-      "transferPrice": "Átutalással {price} / hó ({total})"
+      "transferPrice": "Átutalással {price} / hó ({total})",
+      "currency": "Pénznem"
     },
     "terms": {
       "renewYearly": "Az előfizetés évente automatikusan, azonos áron megújul, amíg le nem mondja.",

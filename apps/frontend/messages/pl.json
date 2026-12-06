@@ -4234,7 +4234,8 @@
       "cardBody": "Karta, Apple Pay lub Google Pay. Odnawia się sama, a anulujesz ją tutaj jednym kliknięciem.",
       "transferTitle": "Przelew bankowy – bez automatycznego odnawiania",
       "transferBody": "Proforma z kodem QR na miesiąc lub rok z góry, o {percent} % drożej. Przed końcem okresu wyślemy przypomnienie.",
-      "transferPrice": "Przelewem {price} / miesiąc ({total})"
+      "transferPrice": "Przelewem {price} / miesiąc ({total})",
+      "currency": "Waluta"
     },
     "terms": {
       "renewYearly": "Subskrypcja odnawia się automatycznie co rok w tej samej cenie, dopóki jej nie anulujesz.",

@@ -21,7 +21,7 @@ async function post<T>(path: string, body: unknown): Promise<SettingsResult<T>> 
 }
 
 /** Stripe Checkout URL; the client navigates there. */
-export async function startCheckout(plan: PaidPlanKey, interval: 'month' | 'year', currency: 'CZK' | 'EUR') {
+export async function startCheckout(plan: PaidPlanKey, interval: 'month' | 'year', currency: string) {
   const locale = await getLocale();
   return post<{ url: string }>('/api/v1/billing/subscription/checkout', { plan, interval, currency, locale });
 }
@@ -39,7 +39,8 @@ export async function openPortal() {
 
 export interface SubscriptionInfo {
   interval: 'month' | 'year' | null;
-  currency: 'CZK' | 'EUR' | null;
+  /** CZK or EUR, or an extra currency once PLAN_EXTRA_CURRENCIES is on. */
+  currency: string | null;
   periodEnd: string | null;
   cancelAt: string | null;
 }

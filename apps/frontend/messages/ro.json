@@ -4234,7 +4234,8 @@
       "cardBody": "Card, Apple Pay sau Google Pay. Se reînnoiește singur și îl puteți anula aici dintr-un clic.",
       "transferTitle": "Transfer bancar – fără reînnoire automată",
       "transferBody": "O proformă cu cod QR pentru o lună sau un an în avans, cu {percent} % mai scump. Vă trimitem un reminder înainte de sfârșitul perioadei.",
-      "transferPrice": "Prin transfer {price} / lună ({total})"
+      "transferPrice": "Prin transfer {price} / lună ({total})",
+      "currency": "Monedă"
     },
     "terms": {
       "renewYearly": "Abonamentul se reînnoiește automat în fiecare an la același preț, până când îl anulați.",

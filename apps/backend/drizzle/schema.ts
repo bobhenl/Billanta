@@ -12,6 +12,7 @@
  * (Drizzle Kit has no first-class RLS DSL in the version pinned here).
  */
 import type { TaxAdvancePeriod } from "@faktur/cz-compliance";
+import type { CardCurrency } from "../src/billing/plan-currencies";
 import { sql } from "drizzle-orm";
 import {
   bigint,
@@ -349,7 +350,7 @@ export const tenants = pgTable("tenants", {
   // the webhook and after a change from the panel. cancel_at is set while the
   // subscription is due to end instead of renewing.
   stripeSubscriptionId: text("stripe_subscription_id"),
-  subscriptionCurrency: varchar("subscription_currency", { length: 3 }).$type<"CZK" | "EUR">(),
+  subscriptionCurrency: varchar("subscription_currency", { length: 3 }).$type<CardCurrency>(),
   subscriptionPeriodEnd: timestamp("subscription_period_end", { withTimezone: true }),
   subscriptionCancelAt: timestamp("subscription_cancel_at", { withTimezone: true }),
   // "Prepaid period ends in 14 / 3 days" (0063, PrepaidRemindersCron): the

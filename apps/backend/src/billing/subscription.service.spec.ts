@@ -161,6 +161,27 @@ describe("SubscriptionService card subscription", () => {
     ]);
   });
 
+  it("switches a subscription in an extra currency at its proposed price, only with the flag", async () => {
+    const pln = live({ items: { data: [{ id: "si_1", current_period_end: 1_800_000_000, price: { currency: "pln", product: "prod_1", recurring: { interval: "month" } } }] } });
+    await expect(setup(pln).service.changeInterval({} as never, "tenant-1", "year")).rejects.toMatchObject({ message: "subscription_not_changeable" });
+    vi.stubEnv("PLAN_EXTRA_CURRENCIES", "1");
+    try {
+      const { service, stripe, db } = setup(pln);
+      await service.changeInterval(db as never, "tenant-1", "year");
+      const params = stripe.subscriptions.update.mock.calls[0][1] as { items: { price_data: { currency: string; unit_amount: number } }[] };
+      expect(params.items[0]!.price_data).toMatchObject({ currency: "pln", unit_amount: 4199 * 12 });
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
+  it("refuses a checkout in an extra currency while the flag is off", async () => {
+    const { service, db } = setup(live());
+    await expect(service.checkout(db as never, "tenant-1", "a@b.cz", { plan: "plus", interval: "month", currency: "PLN" })).rejects.toMatchObject({
+      message: "currency_not_offered",
+    });
+  });
+
   it("refuses to switch to the interval it already has, or while a payment is overdue", async () => {
     await expect(setup(live()).service.changeInterval({} as never, "tenant-1", "month")).rejects.toMatchObject({ message: "same_interval" });
     await expect(setup(live({ status: "past_due" })).service.changeInterval({} as never, "tenant-1", "year")).rejects.toMatchObject({

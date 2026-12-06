@@ -4234,7 +4234,8 @@
       "cardBody": "Kaart, Apple Pay of Google Pay. Verlengt vanzelf en je kunt het hier met één klik opzeggen.",
       "transferTitle": "Overschrijving – geen automatische verlenging",
       "transferBody": "Een proforma met QR-code voor een maand of een jaar vooruit, {percent} % duurder. Voor het einde van de periode sturen we je een herinnering.",
-      "transferPrice": "Per overschrijving {price} / maand ({total})"
+      "transferPrice": "Per overschrijving {price} / maand ({total})",
+      "currency": "Valuta"
     },
     "terms": {
       "renewYearly": "Het abonnement wordt elk jaar automatisch tegen dezelfde prijs verlengd tot je het opzegt.",

@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type Stripe from "stripe";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { stripeInvoiceReferralPayment } from "../billing/stripe-subscription";
 import { platformAdminEmails } from "../partners/platform-admin.guard";
 import { partnerSchema } from "../partners/partners.service";
@@ -59,6 +59,8 @@ describe("referral reward", () => {
     // Plus monthly costs the same reward in either currency.
     expect(paymentCzk(1199, "EUR")).toBe(289);
     expect(paymentCzk(599, "EUR")).toBe(144);
+    // An extra currency through EUR at its reference rate: 49.99 zł / 4.25 = 11.76 EUR.
+    expect(paymentCzk(4999, "PLN")).toBe(283);
   });
 
   it("waits for a second payment on a monthly plan and 30 days on a longer one", () => {
@@ -133,6 +135,15 @@ describe("stripeInvoiceReferralPayment", () => {
     expect(stripeInvoiceReferralPayment(invoice({ billing_reason: "subscription_update" }))).toBeNull();
     expect(stripeInvoiceReferralPayment(invoice({ amount_paid: 0 }))).toBeNull();
     expect(stripeInvoiceReferralPayment(invoice({ currency: "usd" }))).toBeNull();
+  });
+
+  it("counts an extra currency once the flag is on", () => {
+    vi.stubEnv("PLAN_EXTRA_CURRENCIES", "1");
+    try {
+      expect(stripeInvoiceReferralPayment(invoice({ currency: "pln", amount_paid: 4999, total_excluding_tax: 4999 }))).toMatchObject({ currency: "PLN", amountMinor: 4999 });
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 });
 

@@ -9,6 +9,7 @@ import {
   type PackKey,
   type RecurringAddonKey,
 } from "./plans";
+import { offeredCardCurrency } from "./plan-currencies";
 import type { SubscriptionDetails } from "./tenant-billing.repository";
 
 /**
@@ -58,7 +59,7 @@ export function stripeSubscriptionDetails(sub: Stripe.Subscription): Subscriptio
   const ended = sub.status === "canceled" || sub.status === "incomplete_expired";
   return {
     stripeSubscriptionId: sub.id,
-    subscriptionCurrency: currency === "CZK" || currency === "EUR" ? currency : null,
+    subscriptionCurrency: offeredCardCurrency(currency),
     subscriptionPeriodEnd: periodEnd ? new Date(periodEnd * 1000) : null,
     subscriptionCancelAt: !ended && cancelAt ? new Date(cancelAt * 1000) : null,
     subscriptionInterval: interval === "month" ? "month" : interval === "year" ? "year" : null,
@@ -81,8 +82,8 @@ const LONG_PERIOD_SECONDS = 32 * 24 * 60 * 60;
  */
 export function stripeInvoiceReferralPayment(invoice: Stripe.Invoice): ReferralPayment | null {
   if (!invoice.billing_reason || !PLAN_PERIOD_REASONS.has(invoice.billing_reason)) return null;
-  const currency = (invoice.currency ?? "").toUpperCase();
-  if (currency !== "CZK" && currency !== "EUR") return null;
+  const currency = offeredCardCurrency(invoice.currency);
+  if (!currency) return null;
   const paid = invoice.amount_paid ?? 0;
   const net = invoice.total_excluding_tax ?? paid;
   const amountMinor = Math.min(paid, net);

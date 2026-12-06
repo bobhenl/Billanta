@@ -4234,7 +4234,8 @@
       "cardBody": "Carta, Apple Pay o Google Pay. Si rinnova da solo e può disdirlo qui con un clic.",
       "transferTitle": "Bonifico bancario – senza rinnovo automatico",
       "transferBody": "Una fattura proforma con codice QR per un mese o un anno in anticipo, con un sovrapprezzo del {percent} %. Prima della fine del periodo Le inviamo un promemoria.",
-      "transferPrice": "Con bonifico {price} / mese ({total})"
+      "transferPrice": "Con bonifico {price} / mese ({total})",
+      "currency": "Valuta"
     },
     "terms": {
       "renewYearly": "L'abbonamento si rinnova automaticamente ogni anno allo stesso prezzo finché non lo disdice.",

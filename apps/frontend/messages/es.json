@@ -4234,7 +4234,8 @@
       "cardBody": "Tarjeta, Apple Pay o Google Pay. Se renueva sola y puede cancelarla aquí con un clic.",
       "transferTitle": "Transferencia bancaria – sin renovación automática",
       "transferBody": "Una factura proforma con código QR para un mes o un año por adelantado, un {percent} % más cara. Le enviamos un recordatorio antes de que termine el periodo.",
-      "transferPrice": "Por transferencia {price} / mes ({total})"
+      "transferPrice": "Por transferencia {price} / mes ({total})",
+      "currency": "Moneda"
     },
     "terms": {
       "renewYearly": "La suscripción se renueva automáticamente cada año al mismo precio hasta que la cancele.",

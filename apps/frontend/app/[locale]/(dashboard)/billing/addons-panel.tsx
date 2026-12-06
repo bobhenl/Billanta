@@ -184,7 +184,9 @@ export function AddonsPanel({ status, locale, readOnly, focus }: { status: Addon
               const qty = addonQty[k] ?? (onCard || 1);
               const counts = price.plans.includes(status.plan);
               const rows = status.addons.filter((r) => r.addon === k);
-              const subCurrency = subscription?.currency ?? currency;
+              // Add-ons are priced in CZK and EUR only; a subscription in another currency cannot take them (the backend refuses too).
+              const subCurrency = (subscription?.currency ?? currency) as Currency;
+              const cardPriced = price.card[subCurrency] !== undefined;
               const yearly = subscription?.interval === 'year';
               return (
                 <li
@@ -211,7 +213,7 @@ export function AddonsPanel({ status, locale, readOnly, focus }: { status: Addon
                       {(counts || onCard > 0) && (
                         <Stepper value={qty} min={0} max={50} onChange={(n) => setAddonQty({ ...addonQty, [k]: n })} label={t('quantity')} less={t('less')} more={t('more')} />
                       )}
-                      {status.card.enabled && subscription && (counts || onCard > 0) && qty !== onCard && (
+                      {status.card.enabled && subscription && cardPriced && (counts || onCard > 0) && qty !== onCard && (
                         <button
                           type="button"
                           disabled={pending}

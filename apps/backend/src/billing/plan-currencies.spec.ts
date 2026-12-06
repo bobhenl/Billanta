@@ -4,11 +4,14 @@ import { describe, expect, it } from "vitest";
 import {
   EXTRA_PLAN_CURRENCIES,
   PROPOSED_PLAN_PRICES_MINOR,
+  cardPeriodPriceMinor,
+  cardPricesMinor,
   eurEquivalentMinor,
   isNaturalPricePoint,
+  offeredCardCurrency,
   offeredPlanCurrencies,
 } from "./plan-currencies";
-import { PAID_PLANS } from "./plans";
+import { PAID_PLANS, periodPriceMinor } from "./plans";
 
 describe("proposed prices in more currencies", () => {
   it("stay within 10 % of the EUR price at the reference rate", () => {
@@ -61,6 +64,26 @@ describe("proposed prices in more currencies", () => {
     expect(offeredPlanCurrencies({})).toEqual(["CZK", "EUR"]);
     expect(offeredPlanCurrencies({ PLAN_EXTRA_CURRENCIES: "true" })).toEqual(["CZK", "EUR"]);
     expect(offeredPlanCurrencies({ PLAN_EXTRA_CURRENCIES: "1" })).toEqual(["CZK", "EUR", ...EXTRA_PLAN_CURRENCIES]);
+  });
+
+  it("let a card subscription run in an extra currency only with the flag", () => {
+    expect(offeredCardCurrency("czk", {})).toBe("CZK");
+    expect(offeredCardCurrency("pln", {})).toBeNull();
+    expect(offeredCardCurrency("pln", { PLAN_EXTRA_CURRENCIES: "1" })).toBe("PLN");
+    expect(offeredCardCurrency("xyz", { PLAN_EXTRA_CURRENCIES: "1" })).toBeNull();
+  });
+
+  it("price a card period in an extra currency from the proposal", () => {
+    expect(cardPeriodPriceMinor("plus", "PLN", "month")).toBe(4999);
+    expect(cardPeriodPriceMinor("plus", "PLN", "year")).toBe(4199 * 12);
+    expect(cardPeriodPriceMinor("start", "CZK", "year")).toBe(periodPriceMinor("start", "CZK", "year"));
+  });
+
+  it("list card prices for the offered currencies only", () => {
+    expect(Object.keys(cardPricesMinor({}).plus)).toEqual(["CZK", "EUR"]);
+    const on = cardPricesMinor({ PLAN_EXTRA_CURRENCIES: "1" });
+    expect(Object.keys(on.plus)).toEqual(["CZK", "EUR", ...EXTRA_PLAN_CURRENCIES]);
+    expect(on.business.HUF).toEqual(PROPOSED_PLAN_PRICES_MINOR.business.HUF);
   });
 
   // apps/frontend/lib/plan-currencies.ts is the copy /pricing would show.

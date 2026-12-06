@@ -4234,7 +4234,8 @@
       "cardBody": "Kartou, Apple Pay alebo Google Pay. Obnovuje sa samo a zrušíte ho tu jedným kliknutím.",
       "transferTitle": "Prevodom – bez automatického obnovenia",
       "transferBody": "Zálohová faktúra s QR kódom na mesiac alebo rok dopredu, o {percent} % drahšie. Pred koncom obdobia pošleme pripomienku.",
-      "transferPrice": "Prevodom {price} / mesiac ({total})"
+      "transferPrice": "Prevodom {price} / mesiac ({total})",
+      "currency": "Mena"
     },
     "terms": {
       "renewYearly": "Predplatné sa obnovuje automaticky každý rok za rovnakú cenu, kým ho nezrušíte.",

@@ -4,6 +4,7 @@ import { createZodDto } from "nestjs-zod";
 import { z } from "zod";
 import { JwtAuthGuard } from "../auth/jwt-auth.guard";
 import type { TenantScopedRequest } from "../tenancy/tenant-context.middleware";
+import { EXTRA_PLAN_CURRENCIES } from "./plan-currencies";
 import { SubscriptionService } from "./subscription.service";
 
 const plan = z.enum(["start", "plus", "business"]);
@@ -13,7 +14,8 @@ export class CheckoutDto extends createZodDto(
   z.object({
     plan,
     interval: z.enum(["month", "year"]),
-    currency: z.enum(["CZK", "EUR"]).default("CZK"),
+    // The extra currencies pass validation; the service refuses them while PLAN_EXTRA_CURRENCIES is off.
+    currency: z.enum(["CZK", "EUR", ...EXTRA_PLAN_CURRENCIES]).default("CZK"),
     locale,
   }),
 ) {}

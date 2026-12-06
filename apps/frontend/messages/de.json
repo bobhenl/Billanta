@@ -4234,7 +4234,8 @@
       "cardBody": "Karte, Apple Pay oder Google Pay. Verlängert sich automatisch, und Sie können hier mit einem Klick kündigen.",
       "transferTitle": "Überweisung – keine automatische Verlängerung",
       "transferBody": "Eine Proformarechnung mit QR-Code für einen Monat oder ein Jahr im Voraus, {percent} % teurer. Vor Ablauf des Zeitraums senden wir eine Erinnerung.",
-      "transferPrice": "Per Überweisung {price} / Monat ({total})"
+      "transferPrice": "Per Überweisung {price} / Monat ({total})",
+      "currency": "Währung"
     },
     "terms": {
       "renewYearly": "Das Abo verlängert sich jährlich automatisch zum gleichen Preis, bis Sie es kündigen.",

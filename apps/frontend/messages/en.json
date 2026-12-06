@@ -4234,7 +4234,8 @@
       "cardBody": "Card, Apple Pay or Google Pay. Renews by itself, and you can cancel it here in one click.",
       "transferTitle": "Bank transfer – no automatic renewal",
       "transferBody": "A proforma with a QR code for a month or a year ahead, {percent} % more. We send a reminder before the period ends.",
-      "transferPrice": "By transfer {price} / month ({total})"
+      "transferPrice": "By transfer {price} / month ({total})",
+      "currency": "Currency"
     },
     "terms": {
       "renewYearly": "The subscription renews automatically every year at the same price until you cancel it.",
