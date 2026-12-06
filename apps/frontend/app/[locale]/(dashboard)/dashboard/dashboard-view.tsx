@@ -57,6 +57,7 @@ import {
   NO_TAX_DEADLINE_MARKS,
   advanceForDeadline,
   countryFeatures,
+  hasPackTaxCalendar,
   homeCurrencyForCountry,
   isTaxAdvanceKind,
   splitTaxDeadlines,
@@ -65,6 +66,7 @@ import {
   type TaxDeadlineMarks
 } from '@faktur/cz-compliance';
 import { setTaxDeadlineDone, setTaxDeadlineMuted } from '@/lib/tax-deadline-actions';
+import { PackTaxDeadlines } from '@/components/pack-tax-deadlines';
 import type { TaxAdvances } from '@/lib/vat-status';
 import { formatElapsed, formatMinutes, type TimeSummary } from '@/lib/time-ui';
 
@@ -404,6 +406,7 @@ export function DashboardView({
       {referral && <ReferralNudge {...referral} />}
       {time && <TimeCard time={time} />}
       {config.showTaxDeadlines && countryFeatures(country).taxDeadlines && <TaxDeadlines kinds={taxKindsOf(config, profile)} profile={profile} advances={advances} amounts={config.taxAmounts ?? {}} country={country} abilities={abilities} initialMarks={taxMarks} />}
+      {config.showTaxDeadlines && hasPackTaxCalendar(country) && <PackTaxDeadlines profile={profile} />}
       {country === 'CZ' && (config.showFxRates ?? true) && <FxRates currencies={config.fxCurrencies ?? DEFAULT_FX} />}
 
       <div className={cn('mt-6 grid gap-4', config.showChart && config.showTopCustomers && 'lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]')}>
@@ -783,7 +786,7 @@ function CustomizeModal({
       <h3 className="mt-5 text-xs font-bold uppercase tracking-wider text-muted-foreground">{t('customizeSections')}</h3>
       <div className="mt-2 space-y-2 text-sm">
         {(['showDueSoon', 'showTaxDeadlines', 'showFxRates', 'showChart', 'showTopCustomers', 'showRecent'] as const)
-          .filter((key) => (key !== 'showFxRates' || country === 'CZ') && (key !== 'showTaxDeadlines' || countryFeatures(country).taxDeadlines))
+          .filter((key) => (key !== 'showFxRates' || country === 'CZ') && (key !== 'showTaxDeadlines' || countryFeatures(country).taxDeadlines || hasPackTaxCalendar(country)))
           .map((key) => (
           <label key={key} className="flex cursor-pointer items-center gap-2">
             <input

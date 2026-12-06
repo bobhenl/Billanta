@@ -467,7 +467,9 @@
       "unmute": "Pripomínať",
       "manageInSettings": "Upraviť v Nastavenia → Notifikácie",
       "hiddenLink": "{count, plural, =0 {Nepripomínané termíny} one {# skrytý} few {# skryté} other {# skrytých}}",
-      "hideHidden": "Skryť"
+      "hideHidden": "Skryť",
+      "packHint": "Termíny na 45 dní dopredu podľa úradných zdrojov vašej krajiny. Billanta nevie, ako často podávate, preto ukazuje všetky varianty. Čo už máte podané, nesleduje.",
+      "packSource": "Zdroj: {source} (overené {checked})"
     },
     "fxRates": {
       "title": "Kurzy ČNB",
@@ -6111,7 +6113,10 @@
         "customerMissing": "nie je vybraný odberateľ",
         "noLines": "doklad nemá žiadnu položku",
         "lineNameMissing": "niektorá položka nemá popis (predmet plnenia)",
-        "zeroQuantity": "niektorá položka má nulové množstvo"
+        "zeroQuantity": "niektorá položka má nulové množstvo",
+        "companyIdMissing": "chýba identifikačné číslo firmy",
+        "vatIdOrTaxNumberMissing": "chýba IČ DPH alebo daňové číslo, doplňte v Nastavenia › Firma",
+        "taxNumberMissing": "chýba daňové číslo, doplňte v Nastavenia › Firma"
       }
     },
     "net": {

@@ -467,7 +467,9 @@
       "unmute": "Emlékeztessen",
       "manageInSettings": "Módosítás: Beállítások → Értesítések",
       "hiddenLink": "{count, plural, =0 {Némított határidők} one {# rejtett} other {# rejtett}}",
-      "hideHidden": "Elrejtés"
+      "hideHidden": "Elrejtés",
+      "packHint": "A következő 45 nap határidői az országa hivatalos forrásai alapján. A Billanta nem tudja, milyen gyakran ad be bevallást, ezért minden változatot mutat. A már beadottakat nem követi.",
+      "packSource": "Forrás: {source} (ellenőrizve: {checked})"
     },
     "fxRates": {
       "title": "ČNB árfolyamok",
@@ -6111,7 +6113,10 @@
         "customerMissing": "nincs kiválasztva vevő",
         "noLines": "a bizonylaton nincsenek tételek",
         "lineNameMissing": "egy tételnek nincs leírása",
-        "zeroQuantity": "egy tétel mennyisége nulla"
+        "zeroQuantity": "egy tétel mennyisége nulla",
+        "companyIdMissing": "hiányzik a cégjegyzékszám",
+        "vatIdOrTaxNumberMissing": "hiányzik a közösségi adószám vagy az adószám, adja meg a Beállítások › Cég menüpontban",
+        "taxNumberMissing": "hiányzik az adószám, adja meg a Beállítások › Cég menüpontban"
       }
     },
     "net": {

@@ -68,12 +68,23 @@ function holidays(year: number): string[] {
   ]);
 }
 
+const SFL: Source = {
+  title: 'Skatteförfarandelag (2011:1244)',
+  url: 'https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/skatteforfarandelag-20111244_sfs-2011-1244/',
+};
+const CHECKED = '2026-12-06';
+const cite = (source: Source) => ({ source, checked: CHECKED });
+
 /**
- * Momsdeklaration due dates for businesses with taxable turnover up to
- * SEK 40 million (Skatteförfarandelagen 26 kap. 33 §): the 12th of the second
- * month after the period, except that the June / Q2 return is due 17 August
- * (summer extension). Moved to the next working day when it falls on a
- * weekend or holiday.
+ * Due dates for businesses with taxable turnover up to SEK 40 million
+ * (Skatteverket, SFL 26 kap.), moved to the next working day:
+ * - Monthly momsdeklaration: the 12th of the second month after the period,
+ *   the 17th in January and August.
+ * - Quarterly: 12 Feb, 12 May, 17 Aug, 12 Nov.
+ * - Annual (turnover ≤ SEK 1 million): 12 May, or 26 February with EU trade.
+ * - Periodisk sammanställning: the 25th of the following month (electronic).
+ * - F-skatt (preliminary tax): the 12th of each month, the 17th in January
+ *   and August.
  */
 function deadlines(year: number): CountryTaxDeadline[] {
   const off = holidays(year);
@@ -81,12 +92,32 @@ function deadlines(year: number): CountryTaxDeadline[] {
   const out: CountryTaxDeadline[] = [];
   for (let m = 1; m <= 12; m++) {
     // The return due in month m covers month m − 2 (m = 1 covers November, m = 2 December).
-    const day = m === 8 ? 17 : 12;
+    const day = m === 1 || m === 8 ? 17 : 12;
     out.push({
       date: nextWorkingDay(ymd(year, m, day), off),
       kind: 'vat_return_monthly',
       title: title('Momsdeklaration (månadsvis)', 'VAT return (monthly)'),
       appliesTo: 'monthly VAT filers with turnover ≤ SEK 40 million',
+      frequency: 'monthly',
+      ...cite(SKV_DEADLINES),
+    });
+    out.push({
+      date: nextWorkingDay(ymd(year, m, day), off),
+      kind: 'preliminary_tax',
+      title: title('F-skatt', 'Preliminary tax (F-skatt)'),
+      appliesTo: 'businesses with F-skatt',
+      audience: 'everyone',
+      frequency: 'monthly',
+      ...cite(SFL),
+    });
+    out.push({
+      date: nextWorkingDay(ymd(year, m, 25), off),
+      kind: 'ec_sales_list',
+      title: title('Periodisk sammanställning', 'EC sales list'),
+      appliesTo: 'businesses with intra-EU B2B supplies, filed electronically (the 20th on paper)',
+      audience: 'ec_sales_list',
+      frequency: 'monthly',
+      ...cite(SFL),
     });
   }
   for (const [m, d] of [[2, 12], [5, 12], [8, 17], [11, 12]] as const) {
@@ -94,10 +125,28 @@ function deadlines(year: number): CountryTaxDeadline[] {
       date: nextWorkingDay(ymd(year, m, d), off),
       kind: 'vat_return_quarterly',
       title: title('Momsdeklaration (kvartal)', 'VAT return (quarterly)'),
-      appliesTo: 'quarterly VAT filers with turnover ≤ SEK 1 million',
+      appliesTo: 'quarterly VAT filers with turnover ≤ SEK 40 million',
+      frequency: 'quarterly',
+      ...cite(SKV_DEADLINES),
     });
   }
-  return out;
+  out.push({
+    date: nextWorkingDay(ymd(year, 5, 12), off),
+    kind: 'vat_return_annual',
+    title: title(`Momsdeklaration ${year - 1} (helår)`, `${year - 1} annual VAT return`),
+    appliesTo: 'annual VAT filers (turnover ≤ SEK 1 million) without EU trade',
+    frequency: 'annual',
+    ...cite(SKV_DEADLINES),
+  });
+  out.push({
+    date: nextWorkingDay(ymd(year, 2, 26), off),
+    kind: 'vat_return_annual_eu',
+    title: title(`Momsdeklaration ${year - 1} (helår, EU-handel)`, `${year - 1} annual VAT return (EU trade)`),
+    appliesTo: 'annual VAT filers (turnover ≤ SEK 1 million) with EU trade',
+    frequency: 'annual',
+    ...cite(SKV_DEADLINES),
+  });
+  return out.sort((a, b) => a.date.localeCompare(b.date));
 }
 
 export const SE: CountryPack = {
@@ -177,14 +226,14 @@ export const SE: CountryPack = {
       source: SKV_EXEMPT,
     },
     reverseChargeNote: {
-      // ML 17 kap. 24 § p. 11: the invoice must say "omvänd betalningsskyldighet".
+      // ML 17 kap. 24 § p. 14: the invoice must say "omvänd betalningsskyldighet".
       domestic: { sv: 'Omvänd betalningsskyldighet', en: 'Reverse charge' },
       crossBorder: { sv: 'Omvänd betalningsskyldighet', en: 'Reverse charge' },
     },
     source: SKV_RATES,
   },
   invoice: {
-    // ML 17 kap. 24 § (full invoice), 17 kap. 29–30 §§ (simplified).
+    // ML 17 kap. 24 § (full invoice), 17 kap. 26 § and 28 § (simplified, up to SEK 4,000).
     requirements: [
       { field: 'issue_date', rule: 'ML 17 kap. 24 § p. 1' },
       { field: 'invoice_number', rule: 'ML 17 kap. 24 § p. 2' },
@@ -192,15 +241,15 @@ export const SE: CountryPack = {
       { field: 'customer_vat_id', when: 'cross_border', rule: 'ML 17 kap. 24 § p. 4' },
       { field: 'supplier_name', rule: 'ML 17 kap. 24 § p. 5' },
       { field: 'supplier_address', rule: 'ML 17 kap. 24 § p. 5' },
-      { field: 'customer_name', rule: 'ML 17 kap. 24 § p. 5' },
-      { field: 'customer_address', rule: 'ML 17 kap. 24 § p. 5' },
-      { field: 'line_description', rule: 'ML 17 kap. 24 § p. 6' },
-      { field: 'line_quantity', rule: 'ML 17 kap. 24 § p. 6' },
-      { field: 'supply_date', rule: 'ML 17 kap. 24 § p. 7' },
-      { field: 'line_unit_price', rule: 'ML 17 kap. 24 § p. 8' },
-      { field: 'tax_rate_per_line', rule: 'ML 17 kap. 24 § p. 9' },
-      { field: 'tax_amount_per_rate', rule: 'ML 17 kap. 24 § p. 10' },
-      { field: 'tax_in_local_currency', rule: 'ML 17 kap. 27 § (art. 230 VAT Directive)' },
+      { field: 'customer_name', rule: 'ML 17 kap. 24 § p. 6', when: 'above_simplified_threshold' },
+      { field: 'customer_address', rule: 'ML 17 kap. 24 § p. 6', when: 'above_simplified_threshold' },
+      { field: 'line_description', rule: 'ML 17 kap. 24 § p. 7' },
+      { field: 'line_quantity', rule: 'ML 17 kap. 24 § p. 7' },
+      { field: 'supply_date', rule: 'ML 17 kap. 24 § p. 8' },
+      { field: 'line_unit_price', rule: 'ML 17 kap. 24 § p. 9' },
+      { field: 'tax_rate_per_line', rule: 'ML 17 kap. 24 § p. 10' },
+      { field: 'tax_amount_per_rate', rule: 'ML 17 kap. 24 § p. 11' },
+      { field: 'tax_in_local_currency', rule: 'ML 17 kap. 29 § (art. 230 VAT Directive)' },
     ],
     simplifiedThreshold: { amount: 4_000, currency: 'SEK' },
     numbering: { gapless: false, multipleSeries: true },
@@ -232,10 +281,8 @@ export const SE: CountryPack = {
   supportLevel: 'pack',
   verifiedAt: '2026-10-21',
   caveats: [
-    'Mandatory invoice fields follow ML 17 kap. 24 § from memory of the act; paragraph numbers were not re-read for this pass.',
-    'Simplified invoice limit SEK 4,000 (Skatteverket guidance) not re-confirmed.',
     'Food VAT returns from 6 % to 12 % on 1 Jan 2028 unless extended – recheck in late 2027.',
-    'Deadlines cover only monthly/quarterly filers ≤ SEK 40 million; large businesses (26th of the following month) and annual filers are missing. Check against Skatteverket’s calendar.',
+    'Deadlines cover filers with turnover ≤ SEK 40 million; large businesses (26th of the following month) are missing.',
     'Small-business exemption note text is our wording; Skatteverket prescribes no exact sentence, only that no VAT may be shown.',
     'Gapless numbering is not strictly required in Sweden (an unbroken series is "good practice"); treat as non-gapless but warn on gaps.',
     'Retention: Bokföringslagen 7 years from the end of the calendar year.',

@@ -467,7 +467,9 @@
       "unmute": "Przypominaj",
       "manageInSettings": "Zmień w Ustawienia → Powiadomienia",
       "hiddenLink": "{count, plural, =0 {Wyciszone terminy} one {# ukryty} few {# ukryte} many {# ukrytych} other {# ukrytych}}",
-      "hideHidden": "Ukryj"
+      "hideHidden": "Ukryj",
+      "packHint": "Terminy na najbliższe 45 dni według oficjalnych źródeł Twojego kraju. Billanta nie wie, jak często składasz deklaracje, więc pokazuje wszystkie warianty. Nie śledzi tego, co już złożono.",
+      "packSource": "Źródło: {source} (sprawdzono {checked})"
     },
     "fxRates": {
       "title": "Kursy walut ČNB",
@@ -6111,7 +6113,10 @@
         "customerMissing": "nie wybrano klienta",
         "noLines": "dokument nie ma pozycji",
         "lineNameMissing": "pozycja nie ma opisu",
-        "zeroQuantity": "pozycja ma zerową ilość"
+        "zeroQuantity": "pozycja ma zerową ilość",
+        "companyIdMissing": "brak numeru rejestrowego firmy",
+        "vatIdOrTaxNumberMissing": "brak numeru VAT lub numeru podatkowego, uzupełnij w Ustawienia › Firma",
+        "taxNumberMissing": "brak numeru podatkowego, uzupełnij w Ustawienia › Firma"
       }
     },
     "net": {

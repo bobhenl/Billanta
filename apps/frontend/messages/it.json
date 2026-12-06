@@ -467,7 +467,9 @@
       "unmute": "Ricorda",
       "manageInSettings": "Modifica in Impostazioni → Notifiche",
       "hiddenLink": "{count, plural, =0 {Scadenze senza promemoria} one {# nascosta} other {# nascoste}}",
-      "hideHidden": "Nascondi"
+      "hideHidden": "Nascondi",
+      "packHint": "Scadenze dei prossimi 45 giorni secondo le fonti ufficiali del tuo paese. Billanta non sa con quale frequenza presenti le dichiarazioni, quindi mostra tutte le varianti. Non tiene traccia di ciò che hai già presentato.",
+      "packSource": "Fonte: {source} (verificato il {checked})"
     },
     "fxRates": {
       "title": "Tassi di cambio ČNB",
@@ -6111,7 +6113,10 @@
         "customerMissing": "nessun cliente selezionato",
         "noLines": "il documento non ha voci",
         "lineNameMissing": "una voce non ha descrizione",
-        "zeroQuantity": "una voce ha quantità zero"
+        "zeroQuantity": "una voce ha quantità zero",
+        "companyIdMissing": "manca il numero di registrazione dell’impresa",
+        "vatIdOrTaxNumberMissing": "manca la partita IVA o il codice fiscale, lo aggiunga in Impostazioni › Azienda",
+        "taxNumberMissing": "manca il codice fiscale, lo aggiunga in Impostazioni › Azienda"
       }
     },
     "net": {

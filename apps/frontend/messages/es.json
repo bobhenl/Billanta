@@ -467,7 +467,9 @@
       "unmute": "Recordar",
       "manageInSettings": "Cambiar en Ajustes → Notificaciones",
       "hiddenLink": "{count, plural, =0 {Plazos sin recordatorio} one {# oculto} other {# ocultos}}",
-      "hideHidden": "Ocultar"
+      "hideHidden": "Ocultar",
+      "packHint": "Plazos de los próximos 45 días según las fuentes oficiales de su país. Billanta no sabe con qué frecuencia presenta sus declaraciones, así que muestra todas las variantes. No sigue lo que ya ha presentado.",
+      "packSource": "Fuente: {source} (comprobado el {checked})"
     },
     "fxRates": {
       "title": "Tipos de cambio del ČNB",
@@ -6111,7 +6113,10 @@
         "customerMissing": "no se ha seleccionado ningún cliente",
         "noLines": "el documento no tiene conceptos",
         "lineNameMissing": "un concepto no tiene descripción",
-        "zeroQuantity": "un concepto tiene cantidad cero"
+        "zeroQuantity": "un concepto tiene cantidad cero",
+        "companyIdMissing": "falta el número de registro de la empresa",
+        "vatIdOrTaxNumberMissing": "falta el número de IVA o el número fiscal, añádalo en Ajustes › Empresa",
+        "taxNumberMissing": "falta el número fiscal, añádalo en Ajustes › Empresa"
       }
     },
     "net": {

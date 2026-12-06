@@ -32,12 +32,23 @@ export function austrianHolidays(year: number): string[] {
 const bao108 = (year: number) => [...austrianHolidays(year), easterOffset(year, -2), ymd(year, 12, 24)];
 const due = (iso: string) => nextWorkingDay(iso, bao108);
 
+const CHECKED = '2026-12-06';
+const UST21 = { title: '§ 21 Abs. 1 UStG 1994', url: RIS_USTG };
+const ZM = { title: 'Art. 21 Abs. 3 UStG 1994 (Binnenmarktregelung)', url: RIS_USTG };
+const ESTG45 = { title: '§ 45 Abs. 2 EStG 1988', url: 'https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570' };
+const BAO134 = { title: '§ 134 Abs. 1 BAO', url: 'https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10003940' };
+const cite = (source: { title: string; url: string }) => ({ source, checked: CHECKED });
+
 /**
- * UVA: 15th of the second month after the period (§ 21 Abs. 1 UStG), monthly
- * above EUR 100,000 prior-year turnover, quarterly otherwise. ZM: end of the
- * month after the period (Art. 21 Abs. 3 UStG, Binnenmarktregelung).
- * Income-tax prepayments: 15 Feb/May/Aug/Nov (§ 45 Abs. 2 EStG). Annual
- * returns via FinanzOnline: 30 June (§ 134 Abs. 1 BAO).
+ * Each deadline is moved by § 108 Abs. 3 BAO.
+ * - UVA and payment: 15th of the second month after the period (§ 21 Abs. 1
+ *   UStG). Monthly above EUR 100,000 prior-year turnover, quarterly
+ *   otherwise; up to EUR 55,000 no UVA is needed when the tax is paid on time,
+ *   so the date still matters.
+ * - ZM: end of the month after the month, or after the quarter for quarterly
+ *   UVA filers (Art. 21 Abs. 3 UStG, Binnenmarktregelung).
+ * - Income-tax prepayments: 15 Feb/May/Aug/Nov (§ 45 Abs. 2 EStG).
+ * - Annual returns via FinanzOnline: 30 June (§ 134 Abs. 1 BAO).
  */
 export function austrianDeadlines(year: number): CountryTaxDeadline[] {
   const out: CountryTaxDeadline[] = [];
@@ -47,12 +58,17 @@ export function austrianDeadlines(year: number): CountryTaxDeadline[] {
       kind: 'vat_return_monthly',
       title: { de: 'Umsatzsteuervoranmeldung (monatlich)', en: 'VAT advance return (monthly)' },
       appliesTo: 'monthly filers (prior-year turnover > EUR 100,000)',
+      frequency: 'monthly',
+      ...cite(UST21),
     });
     out.push({
       date: due(endOfMonth(year, m)),
       kind: 'ec_sales_list',
-      title: { de: 'Zusammenfassende Meldung', en: 'EC sales list' },
-      appliesTo: 'businesses with intra-EU supplies',
+      title: { de: 'Zusammenfassende Meldung (monatlich)', en: 'EC sales list (monthly)' },
+      appliesTo: 'monthly UVA filers with intra-EU B2B supplies',
+      audience: 'ec_sales_list',
+      frequency: 'monthly',
+      ...cite(ZM),
     });
   }
   for (const m of [2, 5, 8, 11]) {
@@ -61,17 +77,37 @@ export function austrianDeadlines(year: number): CountryTaxDeadline[] {
       kind: 'vat_return_quarterly',
       title: { de: 'Umsatzsteuervoranmeldung (vierteljährlich)', en: 'VAT advance return (quarterly)' },
       appliesTo: 'quarterly filers (prior-year turnover ≤ EUR 100,000)',
+      frequency: 'quarterly',
+      ...cite(UST21),
     });
     out.push({
       date: due(ymd(year, m, 15)),
       kind: 'income_tax_prepayment',
       title: { de: 'Einkommensteuer-Vorauszahlung', en: 'Income tax prepayment' },
+      appliesTo: 'when the Finanzamt has set prepayments',
+      audience: 'sole_trader',
+      frequency: 'quarterly',
+      ...cite(ESTG45),
+    });
+  }
+  for (const m of [1, 4, 7, 10]) {
+    out.push({
+      date: due(endOfMonth(year, m)),
+      kind: 'ec_sales_list_quarterly',
+      title: { de: 'Zusammenfassende Meldung (vierteljährlich)', en: 'EC sales list (quarterly)' },
+      appliesTo: 'quarterly UVA filers with intra-EU B2B supplies',
+      audience: 'ec_sales_list',
+      frequency: 'quarterly',
+      ...cite(ZM),
     });
   }
   out.push({
     date: due(ymd(year, 6, 30)),
     kind: 'annual_returns',
     title: { de: `Steuererklärungen ${year - 1} (FinanzOnline)`, en: `${year - 1} annual tax returns (FinanzOnline)` },
+    audience: 'everyone',
+    frequency: 'annual',
+    ...cite(BAO134),
   });
   return out.sort((a, b) => a.date.localeCompare(b.date));
 }
@@ -94,7 +130,7 @@ const RATE_SETS: readonly TaxRateSet[] = [
   // The PV zero rate ended for contracts concluded from 1 Apr 2025 (Budgetsanierungsmaßnahmengesetz 2025, Teil I).
   { validFrom: '2025-04-01', rates: [STANDARD_20, REDUCED_13, REDUCED_10] },
   {
-    // UStG 1994 as amended in 2026 (paragraph unconfirmed, see caveats): 4.9 % on listed staple foods by CN code from 1 Jul 2026.
+    // § 10 Abs. 1a UStG with Anlage 3 (BGBl. I Nr. 37/2026): 4.9 % on listed staple foods by CN code from 1 Jul 2026.
     validFrom: '2026-07-01',
     rates: [
       STANDARD_20,
@@ -131,7 +167,7 @@ export const AT: CountryPack = {
     },
     reverseChargeNote: {
       // § 11 Abs. 1a UStG: the invoice must point to the transfer of tax liability and show the recipient's UID.
-      domestic: { de: 'Übergang der Steuerschuld auf den Leistungsempfänger (§ 19 Abs. 1a UStG)', en: 'Reverse charge – the recipient is liable for the VAT' },
+      domestic: { de: 'Übergang der Steuerschuld auf den Leistungsempfänger (§ 19 Abs. 1 zweiter Satz UStG)', en: 'Reverse charge – the recipient is liable for the VAT' },
       crossBorder: { de: 'Übergang der Steuerschuld auf den Leistungsempfänger', en: 'Reverse charge – the recipient is liable for the VAT' },
     },
     source: { title: '§ 10 UStG 1994', url: RIS_USTG },
@@ -146,14 +182,15 @@ export const AT: CountryPack = {
       { field: 'line_description', rule: '§ 11 Abs. 1 Z 3 lit. c UStG' },
       { field: 'line_quantity', rule: '§ 11 Abs. 1 Z 3 lit. c UStG' },
       { field: 'supply_date', rule: '§ 11 Abs. 1 Z 3 lit. d UStG' },
-      { field: 'tax_rate_per_line', rule: '§ 11 Abs. 1 Z 3 lit. f UStG' },
-      { field: 'tax_amount_per_rate', rule: '§ 11 Abs. 1 Z 3 lit. e–f UStG', when: 'above_simplified_threshold' },
+      { field: 'tax_rate_per_line', rule: '§ 11 Abs. 1 Z 3 lit. e UStG' },
+      { field: 'tax_amount_per_rate', rule: '§ 11 Abs. 1 Z 3 lit. f UStG', when: 'above_simplified_threshold' },
       { field: 'total_with_tax', rule: '§ 11 Abs. 6 UStG' },
       { field: 'issue_date', rule: '§ 11 Abs. 1 Z 3 lit. g UStG' },
       { field: 'invoice_number', rule: '§ 11 Abs. 1 Z 3 lit. h UStG', when: 'above_simplified_threshold' },
       { field: 'supplier_vat_id', rule: '§ 11 Abs. 1 Z 3 lit. i UStG', when: 'above_simplified_threshold' },
-      // Domestic: only above EUR 10,000 gross (§ 11 Abs. 1 Z 3 lit. j); intra-EU and reverse charge: always.
-      { field: 'customer_vat_id', rule: '§ 11 Abs. 1 Z 3 lit. j, Abs. 1a UStG', when: 'cross_border' },
+      // Domestic B2B: the recipient UID from EUR 10,000 gross (§ 11 Abs. 1 Z 3 lit. b); reverse charge and intra-EU: always (§ 11 Abs. 1a).
+      { field: 'customer_vat_id', rule: '§ 11 Abs. 1 Z 3 lit. b UStG', when: 'b2b', minTotal: 10_000 },
+      { field: 'customer_vat_id', rule: '§ 11 Abs. 1a UStG', when: 'cross_border' },
     ],
     simplifiedThreshold: { amount: 400, currency: 'EUR' },
     // "Fortlaufende Nummer", one or more series; gaps must be explainable (UStR Rz 1561).
@@ -187,11 +224,10 @@ export const AT: CountryPack = {
   supportLevel: 'pack',
   verifiedAt: '2026-10-21',
   caveats: [
-    'Recipient UID on domestic invoices is required only above EUR 10,000 gross (§ 11 Abs. 1 Z 3 lit. j UStG); the contract has no amount-based "when", so only the cross-border case is encoded.',
     'Kleinunternehmer: the EUR 55,000 limit is gross; exceeding it by up to 10 % (EUR 60,500) keeps the exemption for the current year only. The invoice-note wording is customary, not prescribed.',
     'The 4.9 % staple-food rate (from 1 Jul 2026) applies by CN code, not by product name; the exact list must come from the law text before goods are mapped.',
     'PV zero rate: contracts concluded before 7 Mar 2025 and delivered by 31 Dec 2025 kept 0 %; the rate set from 2025-04-01 ignores that transition.',
-    'UVA filing can be waived for small quarterly filers who pay on time (§ 21 Abs. 1a UStG); check the current threshold.',
+    'UVA filing is waived up to EUR 55,000 prior-year turnover when the tax is paid on time (Verordnung zu § 21 UStG); the payment date in the calendar still applies.',
     'Steuernummer and Firmenbuchnummer are checked for format only.',
     'No B2B e-invoice mandate yet; Austria follows ViDA (2030+). Check for an earlier national date each year.',
     'Registrierkassenpflicht (RKSV) is out of scope for transfer-paid invoices but applies to a future POS/cash mode.',

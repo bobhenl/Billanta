@@ -194,10 +194,13 @@ describe('deadlines', () => {
     ]);
   });
 
-  it('NL monthly returns at the end of the month, incl. leap February', () => {
-    const feb = (y: number) =>
-      nlDeadlines(y).find((d) => d.kind === 'vat_return_monthly' && d.date.startsWith(`${y}-02`))?.date;
-    expect(feb(2026)).toBe('2026-02-28');
-    expect(feb(2028)).toBe('2028-02-29');
+  it('NL monthly returns at the end of the month, incl. leap February, moved off weekends', () => {
+    const endFeb = (y: number) =>
+      nlDeadlines(y).find((d) => d.kind === 'vat_return_monthly' && d.date > `${y}-02-15` && d.date < `${y}-03-15`)?.date;
+    // 2026-02-28 is a Saturday: the Algemene termijnenwet moves it to Monday.
+    expect(endFeb(2026)).toBe('2026-03-02');
+    expect(endFeb(2028)).toBe('2028-02-29');
+    // 2026-01-31 is a Saturday too.
+    expect(nlDeadlines(2026).find((d) => d.kind === 'vat_return_monthly')?.date).toBe('2026-02-02');
   });
 });

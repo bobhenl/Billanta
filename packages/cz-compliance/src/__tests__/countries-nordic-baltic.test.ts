@@ -269,7 +269,11 @@ describe('LT', () => {
     expect(dec.map((d) => [d.kind, d.date])).toEqual([
       ['isaf', '2026-12-21'],
       ['vat_return_monthly', '2026-12-28'],
+      ['ec_sales_list', '2026-12-28'],
     ]);
+    // FR0564 was found only in search snippets, so it carries no source and stays hidden.
+    expect(dec.find((d) => d.kind === 'ec_sales_list')?.source).toBeUndefined();
+    expect(dec.find((d) => d.kind === 'vat_return_monthly')?.checked).toBe('2026-12-06');
     expect(LT_ISAF.dueDay).toBe(20);
   });
 });

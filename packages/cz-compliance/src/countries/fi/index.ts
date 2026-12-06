@@ -50,33 +50,67 @@ function holidays(year: number): string[] {
   ]);
 }
 
+const VERO_PERIOD: Source = {
+  title: 'Vero – VAT: when to file and pay, tax period',
+  url: 'https://www.vero.fi/en/businesses-and-corporations/taxes-and-charges/vat/when-to-file-and-pay/tax-period/',
+};
+const VERO_RECAP: Source = {
+  title: 'Vero – EU VAT recapitulative statement',
+  url: 'https://www.vero.fi/en/businesses-and-corporations/taxes-and-charges/vat/international-commerce/intra-community-trade/eu-vat-recapitulative-statement/',
+};
+const CHECKED = '2026-12-06';
+const cite = (source: Source) => ({ source, checked: CHECKED });
+
 /**
  * Oma-aloitteisten verojen ilmoitus ja maksu (laki oma-aloitteisten verojen
- * verotusmenettelystä 768/2016, § 15–16): the 12th of the second month after a
- * monthly or quarterly period; annual filers (turnover up to EUR 100,000) by
- * the end of February. Moved to the next banking day.
+ * verotusmenettelystä 768/2016): the 12th of the second month after a
+ * monthly or quarterly period (quarterly up to EUR 100,000 turnover); annual
+ * filers (up to EUR 30,000) by the end of February. EU recapitulative
+ * statement: the 20th of the following month. Moved to the next banking day.
+ * Ennakkovero instalments (the 23rd) follow the months set in each tax
+ * decision, so they are not listed.
  */
 function deadlines(year: number): CountryTaxDeadline[] {
   const off = holidays(year);
-  const monthly = Array.from({ length: 12 }, (_, i) => ({
-    date: nextWorkingDay(ymd(year, i + 1, 12), off),
-    kind: 'vat_return_monthly',
-    title: { fi: 'Arvonlisäveroilmoitus (kuukausi)', sv: 'Momsdeklaration (månad)', en: 'VAT return (monthly)' },
-    appliesTo: 'monthly VAT filers (period two months earlier)',
-  }));
-  const quarterly = [2, 5, 8, 11].map((m) => ({
-    date: nextWorkingDay(ymd(year, m, 12), off),
-    kind: 'vat_return_quarterly',
-    title: { fi: 'Arvonlisäveroilmoitus (neljännesvuosi)', sv: 'Momsdeklaration (kvartal)', en: 'VAT return (quarterly)' },
-    appliesTo: 'quarterly filers, turnover up to EUR 500,000',
-  }));
-  const annual = {
+  const out: CountryTaxDeadline[] = [];
+  for (let m = 1; m <= 12; m++) {
+    out.push({
+      date: nextWorkingDay(ymd(year, m, 12), off),
+      kind: 'vat_return_monthly',
+      title: { fi: 'Arvonlisäveroilmoitus (kuukausi)', sv: 'Momsdeklaration (månad)', en: 'VAT return (monthly)' },
+      appliesTo: 'monthly VAT filers (period two months earlier)',
+      frequency: 'monthly',
+      ...cite(VERO_PERIOD),
+    });
+    out.push({
+      date: nextWorkingDay(ymd(year, m, 20), off),
+      kind: 'ec_sales_list',
+      title: { fi: 'Yhteenvetoilmoitus', sv: 'Sammandragsdeklaration', en: 'EC sales list' },
+      appliesTo: 'businesses with intra-EU B2B supplies',
+      audience: 'ec_sales_list',
+      frequency: 'monthly',
+      ...cite(VERO_RECAP),
+    });
+  }
+  for (const m of [2, 5, 8, 11]) {
+    out.push({
+      date: nextWorkingDay(ymd(year, m, 12), off),
+      kind: 'vat_return_quarterly',
+      title: { fi: 'Arvonlisäveroilmoitus (neljännesvuosi)', sv: 'Momsdeklaration (kvartal)', en: 'VAT return (quarterly)' },
+      appliesTo: 'quarterly filers, turnover up to EUR 100,000',
+      frequency: 'quarterly',
+      ...cite(VERO_PERIOD),
+    });
+  }
+  out.push({
     date: nextWorkingDay(new Date(year, 2, 0), off), // last day of February
     kind: 'vat_return_annual',
     title: { fi: 'Arvonlisäveroilmoitus (vuosi)', sv: 'Momsdeklaration (år)', en: 'VAT return (annual)' },
-    appliesTo: 'annual filers, turnover up to EUR 100,000 (previous year)',
-  };
-  return [...monthly, ...quarterly, annual].sort((a, b) => a.date.localeCompare(b.date));
+    appliesTo: 'annual filers, turnover up to EUR 30,000',
+    frequency: 'annual',
+    ...cite(VERO_PERIOD),
+  });
+  return out.sort((a, b) => a.date.localeCompare(b.date));
 }
 
 export const FI: CountryPack = {
@@ -199,8 +233,8 @@ export const FI: CountryPack = {
       { field: 'customer_vat_id', when: 'cross_border', rule: 'AVL 209 e § 4 kohta' },
       { field: 'supplier_name', rule: 'AVL 209 e § 5 kohta' },
       { field: 'supplier_address', rule: 'AVL 209 e § 5 kohta' },
-      { field: 'customer_name', rule: 'AVL 209 e § 5 kohta' },
-      { field: 'customer_address', rule: 'AVL 209 e § 5 kohta' },
+      { field: 'customer_name', rule: 'AVL 209 e § 5 kohta', when: 'above_simplified_threshold' },
+      { field: 'customer_address', rule: 'AVL 209 e § 5 kohta', when: 'above_simplified_threshold' },
       { field: 'line_description', rule: 'AVL 209 e § 6 kohta' },
       { field: 'line_quantity', rule: 'AVL 209 e § 6 kohta' },
       { field: 'supply_date', rule: 'AVL 209 e § 7 kohta' },
@@ -254,7 +288,7 @@ export const FI: CountryPack = {
   verifiedAt: '2026-10-28',
   caveats: [
     'The 2025-01-01 split (which 10 % items moved to 14 %) and the 2026-01-01 move to 13.5 % (laki 1358/2025) come from press coverage; check the exact item lists against Vero.fi.',
-    'Simplified invoice limit EUR 400 (AVL 209 f §) and the 6-year voucher retention are from memory, not re-read.',
+    'The 6-year voucher retention is from memory, not re-read. The EUR 400 simplified-invoice limit (AVL 209 f §) was confirmed on 2026-12-06 (Vero guidance).',
     'AVL 209 e § item numbering is from memory.',
     'PRH open data API version and path not checked.',
     'The B2B e-invoice right applies on the buyer’s request only; there is no general B2B mandate before ViDA.',

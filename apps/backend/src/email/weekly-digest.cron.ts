@@ -4,9 +4,13 @@ import {
   TAX_DEADLINE_KINDS,
   countryFeatures,
   defaultTaxDeadlineKinds,
+  hasPackTaxCalendar,
   isLegalEntityName,
   openTaxDeadlines,
+  isPackLegalEntityName,
+  localizedTitle,
   taxDeadlinesFor,
+  upcomingPackDeadlines,
   taxReturnSeason,
   type OfficialTaxEvent,
   type TaxDeadlineKind,
@@ -99,7 +103,7 @@ export class WeeklyDigestCron {
         .from(schema.tenants)
         .where(eq(schema.tenants.id, tenantId));
       const locale = emailLocaleOf(t?.locale);
-      const profile: TaxProfile = { country: t?.country ?? "CZ", vatStatus: t?.vatStatus ?? "non_payer", legalEntity: isLegalEntityName(t?.legalName) };
+      const profile: TaxProfile = { country: t?.country ?? "CZ", vatStatus: t?.vatStatus ?? "non_payer", legalEntity: isLegalEntityName(t?.legalName) || isPackLegalEntityName(t?.legalName) };
       const invoices = await this.invoiceSummary(db, locale, now);
       const taxReturn = digestOffersTaxReturn(profile.country) ? await this.taxReturnNudge(db, locale, now) : null;
       // The company's done marks and muted kinds: what the card no longer shows is not mailed either.
@@ -114,11 +118,13 @@ export class WeeklyDigestCron {
         const data: DigestData = {
           companyName: t?.company ?? "Billanta",
           ...(seesInvoices ? invoices : { unpaidTotals: [], unpaidCount: 0, overdue: [], overdueCount: 0, paid: [], paidTotals: [] }),
-          deadlines: digestTaxDeadlines(chosenTaxKinds(m.tiles, profile), profile, official, now, marks).map((d) => ({
-            label: TAX_LABELS[locale][d.kind],
-            date: d.date,
-            conditional: d.conditional,
-          })),
+          deadlines: hasPackTaxCalendar(profile.country)
+            ? packDigestDeadlines(profile, locale, now)
+            : digestTaxDeadlines(chosenTaxKinds(m.tiles, profile), profile, official, now, marks).map((d) => ({
+                label: TAX_LABELS[locale][d.kind],
+                date: d.date,
+                conditional: d.conditional,
+              })),
           dashboardUrl: `${siteUrl()}/${locale}/dashboard`,
           unsubscribeUrl: unsub.pageUrl,
           // The basis page sits under reports; a member without them gets no link.
@@ -239,6 +245,19 @@ export class WeeklyDigestCron {
 /** The next two weeks of the member's deadlines, without the ones the company marked done or muted (same split as the dashboard card). */
 export function digestTaxDeadlines(kinds: TaxDeadlineKind[], profile: TaxProfile, official: OfficialTaxEvent[] | null, now: Date, marks: TaxDeadlineMarks) {
   return openTaxDeadlines(taxDeadlinesFor(kinds, profile, official, now, 14), marks);
+}
+
+/**
+ * A pack country (DE, AT, NL…) gets its own reviewed calendar instead of the
+ * Czech one: the same 14 days, titled in the email language where the pack
+ * has it, otherwise in English.
+ */
+export function packDigestDeadlines(profile: TaxProfile, locale: EmailLocale, now: Date): DigestData["deadlines"] {
+  return upcomingPackDeadlines(profile, now, 14).map((d) => ({
+    label: localizedTitle(d.title, locale),
+    // Noon UTC stays on the same calendar day in the digest's Europe/Prague rendering.
+    date: new Date(`${d.date}T12:00:00Z`),
+  }));
 }
 
 /** The tax-return basis covers the Czech and Slovak income tax only. */

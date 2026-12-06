@@ -467,7 +467,9 @@
       "unmute": "Herinneren",
       "manageInSettings": "Wijzigen in Instellingen → Meldingen",
       "hiddenLink": "{count, plural, =0 {Termijnen zonder herinnering} one {# verborgen} other {# verborgen}}",
-      "hideHidden": "Verbergen"
+      "hideHidden": "Verbergen",
+      "packHint": "Termijnen voor de komende 45 dagen volgens de officiële bronnen van uw land. Billanta weet niet hoe vaak u aangifte doet en toont daarom alle varianten. Wat u al hebt ingediend, wordt niet bijgehouden.",
+      "packSource": "Bron: {source} (gecontroleerd op {checked})"
     },
     "fxRates": {
       "title": "Wisselkoersen ČNB",
@@ -6111,7 +6113,10 @@
         "customerMissing": "geen klant gekozen",
         "noLines": "het document heeft geen regels",
         "lineNameMissing": "een regel heeft geen omschrijving",
-        "zeroQuantity": "een regel heeft aantal nul"
+        "zeroQuantity": "een regel heeft aantal nul",
+        "companyIdMissing": "het registratienummer van het bedrijf ontbreekt",
+        "vatIdOrTaxNumberMissing": "btw-nummer of fiscaal nummer ontbreekt, vul het aan bij Instellingen › Bedrijf",
+        "taxNumberMissing": "fiscaal nummer ontbreekt, vul het aan bij Instellingen › Bedrijf"
       }
     },
     "net": {

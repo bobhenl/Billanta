@@ -92,8 +92,9 @@ export const LI: CountryPack = {
   },
   registry: { name: 'Handelsregister Liechtenstein', url: 'https://www.oera.li/' },
   holidays: liechtensteinHolidays,
-  // Same 60-day rule as CH (Art. 71 LI-MWSTG), with Liechtenstein holidays.
-  deadlines: (year) => vatReturnDeadlines(year, liechtensteinHolidays),
+  // Same 60-day rule as CH (Art. 58 and 76 LI-MWSTG), with Liechtenstein holidays.
+  deadlines: (year) =>
+    vatReturnDeadlines(year, liechtensteinHolidays, { title: 'Mehrwertsteuergesetz (LI), Art. 58 und 76', url: LI_MWSTG }),
   supportLevel: 'pack',
   verifiedAt: '2026-10-21',
   caveats: [

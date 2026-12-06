@@ -467,7 +467,9 @@
       "unmute": "Amintește-mi",
       "manageInSettings": "Modificați în Setări → Notificări",
       "hiddenLink": "{count, plural, =0 {Termene fără memento} one {# ascuns} few {# ascunse} other {# ascunse}}",
-      "hideHidden": "Ascunde"
+      "hideHidden": "Ascunde",
+      "packHint": "Termenele din următoarele 45 de zile, din sursele oficiale ale țării dvs. Billanta nu știe cât de des depuneți declarațiile, așa că arată toate variantele. Nu urmărește ce ați depus deja.",
+      "packSource": "Sursa: {source} (verificat {checked})"
     },
     "fxRates": {
       "title": "Cursuri de schimb ČNB",
@@ -6111,7 +6113,10 @@
         "customerMissing": "niciun client selectat",
         "noLines": "documentul nu are articole",
         "lineNameMissing": "un articol nu are descriere",
-        "zeroQuantity": "un articol are cantitatea zero"
+        "zeroQuantity": "un articol are cantitatea zero",
+        "companyIdMissing": "lipsește numărul de înregistrare al firmei",
+        "vatIdOrTaxNumberMissing": "lipsește codul de TVA sau numărul fiscal, completați în Setări › Firmă",
+        "taxNumberMissing": "lipsește numărul fiscal, completați în Setări › Firmă"
       }
     },
     "net": {

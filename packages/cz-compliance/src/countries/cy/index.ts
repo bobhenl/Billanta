@@ -12,20 +12,69 @@ const TAX_FOR_ALL = { title: 'Tax For All (TFA) portal', url: 'https://taxforall
 const B2G = { title: 'Treasury of the Republic – e-invoicing in public procurement (Directive 2014/55/EU)', url: 'https://www.treasury.gov.cy/' };
 const REGISTRY = { title: 'Department of Registrar of Companies and Intellectual Property', url: 'https://efiling.drcor.mcit.gov.cy/' };
 
-/** Quarterly VAT return and payment: by the 10th of the second month after the quarter (VAT Law art. 23). */
+const DEADLINES = { title: 'Tax Department – Προθεσμίες (deadlines)', url: 'https://www.gov.cy/mof-tax/prothesmies/' };
+const CHECKED = '2026-12-06';
+const cite = { source: DEADLINES, checked: CHECKED };
+
+const pad = (n: number) => String(n).padStart(2, '0');
+
+/** Moves a date off weekends and public holidays, as the Tax Department's deadline table does for VAT returns. */
+function nextWorkingDay(year: number, month: number, day: number): string {
+  const d = new Date(Date.UTC(year, month - 1, day));
+  const off = new Set([...cyHolidays(year), ...cyHolidays(year + 1)]);
+  for (;;) {
+    const iso = `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
+    const wd = d.getUTCDay();
+    if (wd !== 0 && wd !== 6 && !off.has(iso)) return iso;
+    d.setUTCDate(d.getUTCDate() + 1);
+  }
+}
+
+/**
+ * From the Tax Department deadline table:
+ * - VAT return and payment: the 10th of the second month after the quarter
+ *   (VAT Law art. 23), moved to the next working day. Quarters assigned at
+ *   registration can be staggered; these dates fit calendar quarters.
+ * - VIES recapitulative statement: the 15th of the following month, not moved.
+ * - Provisional income tax: 31 July and 31 December.
+ */
 function cyDeadlines(year: number): CountryTaxDeadline[] {
-  const quarters: Array<[string, string]> = [
-    ['02-10', 'Q4 of the previous year'],
-    ['05-10', 'Q1'],
-    ['08-10', 'Q2'],
-    ['11-10', 'Q3'],
+  const quarters: Array<[number, string]> = [
+    [2, 'Q4 of the previous year'],
+    [5, 'Q1'],
+    [8, 'Q2'],
+    [11, 'Q3'],
   ];
-  return quarters.map(([md, period]) => ({
-    date: `${year}-${md}`,
+  const out: CountryTaxDeadline[] = quarters.map(([m, period]) => ({
+    date: nextWorkingDay(year, m, 10),
     kind: 'vat_return',
     title: { el: `Δήλωση ΦΠΑ και πληρωμή (${period})`, en: `VAT return and payment (${period})` },
-    appliesTo: 'VAT-registered businesses on the standard quarterly period',
+    appliesTo: 'VAT-registered businesses on calendar quarters',
+    frequency: 'quarterly',
+    ...cite,
   }));
+  for (let m = 1; m <= 12; m++) {
+    out.push({
+      date: `${year}-${pad(m)}-15`,
+      kind: 'ec_sales_list',
+      title: { el: 'Ανακεφαλαιωτικός πίνακας (VIES)', en: 'EC sales list (VIES)' },
+      appliesTo: 'businesses with intra-EU B2B supplies (previous month)',
+      audience: 'ec_sales_list',
+      frequency: 'monthly',
+      ...cite,
+    });
+  }
+  for (const md of ['07-31', '12-31']) {
+    out.push({
+      date: `${year}-${md}`,
+      kind: 'provisional_tax',
+      title: { el: 'Προσωρινή φορολογία', en: 'Provisional tax instalment' },
+      appliesTo: 'self-employed persons and companies with taxable income',
+      audience: 'everyone',
+      ...cite,
+    });
+  }
+  return out.sort((a, b) => a.date.localeCompare(b.date));
 }
 
 export const CY: CountryPack = {
@@ -44,7 +93,7 @@ export const CY: CountryPack = {
       example: 'CY10259033P',
       normalize: (v) => `CY${normalizeTic(v)}`,
       validate: (v) => /^CY\d{8}[A-Z]$/.test(v.replace(/\s/g, '').toUpperCase()) && isValidTic(v),
-      // VAT Law, Twelfth Schedule: the supplier's VAT number is on every tax invoice.
+      // VAT Law, Tenth Schedule and VAT Regulations: the supplier's VAT number is on every tax invoice.
       requiredOnInvoice: true,
       source: VAT_LAW,
     },
@@ -92,23 +141,23 @@ export const CY: CountryPack = {
     source: VAT_RATES,
   },
   invoice: {
-    // VAT Law, Twelfth Schedule, Regulation 13 (contents of a tax invoice).
+    // VAT Law art. 43 and Tenth Schedule para 1, which leave the contents of a tax invoice to the VAT Regulations (Κ.Δ.Π. 314/2002).
     requirements: [
-      { field: 'invoice_number', rule: 'VAT Law, Twelfth Schedule (identifying number)' },
-      { field: 'issue_date', rule: 'VAT Law, Twelfth Schedule (date of issue)' },
-      { field: 'supply_date', rule: 'VAT Law, Twelfth Schedule (time of supply)' },
-      { field: 'supplier_name', rule: 'VAT Law, Twelfth Schedule' },
-      { field: 'supplier_address', rule: 'VAT Law, Twelfth Schedule' },
-      { field: 'supplier_vat_id', rule: 'VAT Law, Twelfth Schedule (VAT registration number)' },
-      { field: 'customer_name', rule: 'VAT Law, Twelfth Schedule' },
-      { field: 'customer_address', rule: 'VAT Law, Twelfth Schedule' },
-      { field: 'customer_vat_id', when: 'cross_border', rule: 'VAT Law, Twelfth Schedule (intra-EU supplies)' },
-      { field: 'line_description', rule: 'VAT Law, Twelfth Schedule' },
-      { field: 'line_quantity', rule: 'VAT Law, Twelfth Schedule' },
-      { field: 'line_unit_price', rule: 'VAT Law, Twelfth Schedule' },
-      { field: 'tax_rate_per_line', rule: 'VAT Law, Twelfth Schedule' },
-      { field: 'tax_amount_per_rate', rule: 'VAT Law, Twelfth Schedule (total VAT in euro)' },
-      { field: 'tax_in_local_currency', rule: 'VAT Law, Twelfth Schedule' },
+      { field: 'invoice_number', rule: 'VAT Law, Tenth Schedule / VAT Regulations (identifying number)' },
+      { field: 'issue_date', rule: 'VAT Law, Tenth Schedule / VAT Regulations (date of issue)' },
+      { field: 'supply_date', rule: 'VAT Law, Tenth Schedule / VAT Regulations (time of supply)' },
+      { field: 'supplier_name', rule: 'VAT Law, Tenth Schedule / VAT Regulations' },
+      { field: 'supplier_address', rule: 'VAT Law, Tenth Schedule / VAT Regulations' },
+      { field: 'supplier_vat_id', rule: 'VAT Law, Tenth Schedule / VAT Regulations (VAT registration number)' },
+      { field: 'customer_name', rule: 'VAT Law, Tenth Schedule / VAT Regulations' },
+      { field: 'customer_address', rule: 'VAT Law, Tenth Schedule / VAT Regulations' },
+      { field: 'customer_vat_id', when: 'cross_border', rule: 'VAT Law, Tenth Schedule / VAT Regulations (intra-EU supplies)' },
+      { field: 'line_description', rule: 'VAT Law, Tenth Schedule / VAT Regulations' },
+      { field: 'line_quantity', rule: 'VAT Law, Tenth Schedule / VAT Regulations' },
+      { field: 'line_unit_price', rule: 'VAT Law, Tenth Schedule / VAT Regulations' },
+      { field: 'tax_rate_per_line', rule: 'VAT Law, Tenth Schedule / VAT Regulations' },
+      { field: 'tax_amount_per_rate', rule: 'VAT Law, Tenth Schedule / VAT Regulations (total VAT in euro)' },
+      { field: 'tax_in_local_currency', rule: 'VAT Law, Tenth Schedule / VAT Regulations' },
     ],
     title: { standard: { el: 'Τιμολόγιο', en: 'Tax invoice' } },
     numbering: { gapless: true, multipleSeries: true },
@@ -144,10 +193,10 @@ export const CY: CountryPack = {
   verifiedAt: '2026-10-28',
   caveats: [
     'No B2B e-invoicing or real-time reporting mandate announced; Cyprus is expected to follow ViDA (domestic e-invoicing optional from 2030). Re-check yearly.',
-    'A 3 % rate was introduced for some supplies (e.g. certain social goods) in 2025 reforms per secondary sources; not confirmed on mof.gov.cy, so not modelled.',
+    'A 3 % rate exists (VAT Law art. 18Β and Fifteenth Schedule, added by N.75(Ι)/2023) but its item list is not modelled.',
     'The EUR 15,600 threshold is a registration threshold, not an EU SME exemption scheme; the invoice note for unregistered suppliers is not prescribed by law.',
-    'Paragraph references in invoice.requirements point at the Twelfth Schedule as a whole; not re-read against the consolidated 2026 text.',
-    'Quarterly deadlines are kept on the 10th even when it falls on a weekend; the Tax Department usually does not shift them. Some businesses have non-calendar quarters assigned at registration.',
+    'Invoice rules cite the Tenth Schedule and the VAT Regulations as a whole; the regulation number (Κ.Δ.Π. 314/2002) and paragraph numbers were not read from the official text.',
+    'VAT return dates move to the next working day as in the Tax Department table; VIES and provisional tax dates are not moved. Some businesses have non-calendar quarters assigned at registration.',
     'Easter Tuesday is a public-sector and bank holiday, not a statutory day off for every employer; it is in the list because banks close.',
     'DRCOR has no public API; company lookup is manual through the e-filing portal.',
   ],

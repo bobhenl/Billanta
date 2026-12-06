@@ -467,7 +467,9 @@
       "unmute": "Remind me",
       "manageInSettings": "Change in Settings → Notifications",
       "hiddenLink": "{count, plural, =0 {Muted deadlines} one {# hidden} other {# hidden}}",
-      "hideHidden": "Hide"
+      "hideHidden": "Hide",
+      "packHint": "Deadlines for the next 45 days from your country's official sources. Billanta does not know how often you file, so it lists every option. It does not track what you have already filed.",
+      "packSource": "Source: {source} (checked {checked})"
     },
     "fxRates": {
       "title": "ČNB exchange rates",
@@ -6111,7 +6113,10 @@
         "customerMissing": "no customer selected",
         "noLines": "the document has no items",
         "lineNameMissing": "an item has no description",
-        "zeroQuantity": "an item has zero quantity"
+        "zeroQuantity": "an item has zero quantity",
+        "companyIdMissing": "company registration number is missing",
+        "vatIdOrTaxNumberMissing": "VAT number or tax number is missing, add it in Settings › Company",
+        "taxNumberMissing": "tax number is missing, add it in Settings › Company"
       }
     },
     "net": {

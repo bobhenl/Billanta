@@ -18,6 +18,7 @@ export * from './rpo-client.js';
 export * from './qr-faktura.js';
 export * from './tax-deadlines.js';
 export * from './tax-deadline-marks.js';
+export * from './pack-tax-deadlines.js';
 export * from './foreign-registries.js';
 export * from './number-format.js';
 export * from './tax-advances.js';

@@ -467,7 +467,9 @@
       "unmute": "Lembrar",
       "manageInSettings": "Alterar em Definições → Notificações",
       "hiddenLink": "{count, plural, =0 {Prazos sem lembrete} one {# oculto} other {# ocultos}}",
-      "hideHidden": "Ocultar"
+      "hideHidden": "Ocultar",
+      "packHint": "Prazos dos próximos 45 dias segundo as fontes oficiais do seu país. A Billanta não sabe com que frequência entrega as declarações, por isso mostra todas as variantes. Não acompanha o que já entregou.",
+      "packSource": "Fonte: {source} (verificado em {checked})"
     },
     "fxRates": {
       "title": "Câmbios do ČNB",
@@ -6111,7 +6113,10 @@
         "customerMissing": "nenhum cliente selecionado",
         "noLines": "o documento não tem linhas",
         "lineNameMissing": "uma linha não tem descrição",
-        "zeroQuantity": "uma linha tem quantidade zero"
+        "zeroQuantity": "uma linha tem quantidade zero",
+        "companyIdMissing": "falta o número de registo da empresa",
+        "vatIdOrTaxNumberMissing": "falta o número de IVA ou o número fiscal, adicione-o em Definições › Empresa",
+        "taxNumberMissing": "falta o número fiscal, adicione-o em Definições › Empresa"
       }
     },
     "net": {

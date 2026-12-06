@@ -79,7 +79,7 @@ export const NL: CountryPack = {
       },
     ],
     smallBusiness: {
-      // Wet OB art. 25 (KOR), EUR 20,000 turnover since 2020.
+      // Wet OB art. 25a (KOR), EUR 20,000 turnover since 2020.
       threshold: 20_000,
       currency: 'EUR',
       invoiceNote: {
@@ -89,7 +89,7 @@ export const NL: CountryPack = {
       source: BD_KOR,
     },
     reverseChargeNote: {
-      // Wet OB art. 35a lid 1 onder i: "btw verlegd".
+      // Wet OB art. 35a lid 1 onder m: "btw verlegd".
       domestic: { nl: 'Btw verlegd', en: 'VAT reverse-charged' },
       crossBorder: { nl: 'Btw verlegd', en: 'VAT reverse-charged' },
     },
@@ -104,8 +104,8 @@ export const NL: CountryPack = {
       { field: 'customer_vat_id', when: 'cross_border', rule: 'Wet OB art. 35a lid 1 onder d' },
       { field: 'supplier_name', rule: 'Wet OB art. 35a lid 1 onder e' },
       { field: 'supplier_address', rule: 'Wet OB art. 35a lid 1 onder e' },
-      { field: 'customer_name', rule: 'Wet OB art. 35a lid 1 onder e' },
-      { field: 'customer_address', rule: 'Wet OB art. 35a lid 1 onder e' },
+      { field: 'customer_name', rule: 'Wet OB art. 35a lid 1 onder e', when: 'above_simplified_threshold' },
+      { field: 'customer_address', rule: 'Wet OB art. 35a lid 1 onder e', when: 'above_simplified_threshold' },
       { field: 'line_quantity', rule: 'Wet OB art. 35a lid 1 onder f' },
       { field: 'line_description', rule: 'Wet OB art. 35a lid 1 onder f' },
       { field: 'supply_date', rule: 'Wet OB art. 35a lid 1 onder g' },
@@ -114,9 +114,9 @@ export const NL: CountryPack = {
       { field: 'tax_amount_per_rate', rule: 'Wet OB art. 35a lid 1 onder j' },
       { field: 'total_with_tax', rule: 'Wet OB art. 35a lid 1 onder h–j' },
       { field: 'supplier_company_id', rule: 'Handelsregisterbesluit 2008 art. 20' },
-      { field: 'tax_in_local_currency', rule: 'Wet OB art. 35a lid 2; Directive 2006/112/EC art. 230' },
+      { field: 'tax_in_local_currency', rule: 'Wet OB art. 35a lid 4; Directive 2006/112/EC art. 230' },
     ],
-    // Uitvoeringsbesluit OB 1968 art. 5a: simplified invoice up to EUR 100 incl. VAT.
+    // Wet OB art. 34d with Uitvoeringsbesluit OB 1968 art. 5a: simplified invoice up to EUR 100 incl. VAT.
     simplifiedThreshold: { amount: 100, currency: 'EUR' },
     numbering: { gapless: true, multipleSeries: true },
     homeCurrencyTaxRequired: true,
@@ -159,6 +159,8 @@ export const NL: CountryPack = {
     'Domestic B2B e-invoicing on EN 16931 / Peppol announced on 2026-09-11, expected from 2030-07-01 with digital reporting later; not yet law, so not listed as a mandate.',
     'Never print the old omzetbelastingnummer that contained the BSN; sole traders use the btw-id issued since 2020.',
     'iDEAL is migrating to iDEAL | Wero (EPI) during 2025–2027; a pay link needs a PSP. EPC QR is rarely scanned in NL, so no QR scheme is listed.',
+    'The Belastingdienst sometimes grants extra days by decree (2 Jan 2026, 15 May 2026, 7 May 2027…); the calendar keeps the statutory date.',
+    'Annual VAT return (vóór 1 april, small natural persons on request) and the income tax return (around 1 May, extension possible) are not in the reviewed calendar.',
     'nlHolidays follows the Algemene termijnenwet (days that extend legal terms), not the days off in a given collective agreement.',
     'The KvK example is a format placeholder; the KvK number has no check digit.',
   ],

@@ -60,28 +60,52 @@ function holidays(year: number): string[] {
   ]);
 }
 
+const VMI_FR0600: Source = {
+  title: 'VMI – Kada turi būti pateikta PVM deklaracija FR0600',
+  url: 'https://www.vmi.lt/cms/leidiniai24/-/asset_publisher/QBkkkz8Ptpwx/content/kokiais-budais-ir-kada-turi-buti-pateikta-mokestinio-laikotarpio-pvm-deklaracija-fr0600-/10174',
+};
+const VMI_ISAF: Source = { title: 'VMI – i.SAF registrų teikimo terminai', url: 'https://www.vmi.lt/evmi/i.saf-registru-teikimo-terminai' };
+const CHECKED = '2026-12-06';
+
 /**
  * PVM deklaracija (FR0600) and payment: the 25th of the month after the
- * period (PVM įstatymo 85 str.); i.SAF on the 20th. Moved to the next working
- * day (Mokesčių administravimo įstatymas).
+ * period; i.SAF invoice registers on the 20th. Moved to the next working
+ * day. The EC sales list (FR0564, also the 25th) and the half-yearly FR0600
+ * were found only in search snippets, so they carry no source and stay
+ * hidden from users.
  */
 function deadlines(year: number): CountryTaxDeadline[] {
   const off = holidays(year);
-  const months = Array.from({ length: 12 }, (_, i) => i + 1);
-  return [
-    ...months.map((m) => ({
+  const out: CountryTaxDeadline[] = [];
+  for (let m = 1; m <= 12; m++) {
+    out.push({
       date: nextWorkingDay(ymd(year, m, 20), off),
       kind: 'isaf',
       title: { lt: 'i.SAF duomenų pateikimas', en: 'i.SAF invoice register' },
       appliesTo: 'all VAT payers (previous month)',
-    })),
-    ...months.map((m) => ({
+      frequency: 'monthly',
+      source: VMI_ISAF,
+      checked: CHECKED,
+    });
+    out.push({
       date: nextWorkingDay(ymd(year, m, 25), off),
       kind: 'vat_return_monthly',
       title: { lt: 'PVM deklaracija (FR0600)', en: 'VAT return (FR0600)' },
       appliesTo: 'VAT payers (previous month)',
-    })),
-  ].sort((a, b) => a.date.localeCompare(b.date));
+      frequency: 'monthly',
+      source: VMI_FR0600,
+      checked: CHECKED,
+    });
+    out.push({
+      date: nextWorkingDay(ymd(year, m, 25), off),
+      kind: 'ec_sales_list',
+      title: { lt: 'Ataskaita FR0564', en: 'EC sales list (FR0564)' },
+      appliesTo: 'businesses with intra-EU B2B supplies',
+      audience: 'ec_sales_list',
+      frequency: 'monthly',
+    });
+  }
+  return out.sort((a, b) => a.date.localeCompare(b.date));
 }
 
 const ZERO: TaxRate = { rate: 0, kind: 'zero', appliesTo: 'intra-EU supplies, exports' };
@@ -212,7 +236,9 @@ export const LT: CountryPack = {
   supportLevel: 'pack',
   verifiedAt: '2026-10-28',
   caveats: [
-    'i.SAF (monthly invoice register, due the 20th) and i.MAS are periodic reporting, which the contract cannot express; see the exported LT_ISAF constant.',
+    'i.SAF (the 20th) is now in the tax calendar; i.MAS is not.',
+    'The EC sales list (FR0564, the 25th) and half-yearly FR0600 filing were found only in search snippets, so they are hidden from the calendar.',
+    'Since 2025-05-01 the EUR 45,000 threshold is reportedly measured per calendar year rather than the last 12 months; not confirmed from the law text.',
     'Changes for catering and medicines from 2026 were discussed but are not confirmed; only Law XV-287 changes are modelled.',
     'A rise of the registration threshold to EUR 60,000 was proposed; not confirmed as enacted, so EUR 45,000 is kept.',
     'The pre-2026 rate set is modelled from 2009-09-01 with simplified item lists.',
