@@ -27,6 +27,7 @@ export * from './tax-minimums.js';
 export * from './vat-rates.js';
 export * from './cnb-rates.js';
 export * from './rate-sources.js';
+export * from './simplified-regimes.js';
 export * from './vat-filing.js';
 export * from './home-currency.js';
 export * from './cz-tax-years.js';
