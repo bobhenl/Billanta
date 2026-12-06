@@ -10291,6 +10291,162 @@
         "conditional": "Warunkowe",
         "recommended": "Zalecane"
       }
+    },
+    "countryTools": {
+      "picker": "Gdzie działa Twoja firma?",
+      "otherCountries": "{tool} dla innych krajów",
+      "suggestion": "Firma w kraju {country}? Otwórz stronę z zasadami tego kraju.",
+      "checked": "Dane sprawdzone {date}.",
+      "disclaimer": "Przegląd ułatwiający orientację, nie porada podatkowa. Przepisy się zmieniają, więc zanim oprzesz się na danej liczbie, sprawdź ją w oficjalnych źródłach poniżej.",
+      "publicHoliday": "Święto państwowe",
+      "scope": {
+        "appliesTo": "Dotyczy: {countries}.",
+        "forCountry": "{country}: {tool}",
+        "otherCountries": "Inne kraje: {tool}"
+      },
+      "lookup": {
+        "title": "W jakim rejestrze szukamy",
+        "lead": "Tam, gdzie mamy połączenie z krajowym rejestrem firm, szukamy bezpośrednio w nim. W pozostałych krajach UE sprawdzamy numer VAT w VIES, a poza UE szukamy w światowym rejestrze LEI.",
+        "country": "Kraj",
+        "source": "Rejestr",
+        "vies": "Unijny rejestr VAT (VIES), po numerze VAT",
+        "lei": "Światowy rejestr LEI, tylko większe firmy"
+      },
+      "hub": {
+        "title": "Kalkulatory dla innych krajów",
+        "lead": "VAT, elementy faktury i terminy podatkowe według przepisów poszczególnych krajów, każdy na osobnej stronie.",
+        "vat": "VAT",
+        "invoice-requirements": "Elementy faktury",
+        "tax-calendar": "Kalendarz podatkowy"
+      },
+      "vat": {
+        "title": "Kalkulator {tax}: {country}",
+        "titleNone": "VAT: {country}",
+        "description": "Oblicz {tax} w kraju {country} od ceny netto lub brutto. Aktualne stawki: {rates}.",
+        "descriptionRegions": "{tax} w kraju {country} różni się w zależności od regionu, od {min} % do {max} %. Wybierz region i oblicz podatek od ceny netto lub brutto.",
+        "descriptionNone": "{country} nie ma ogólnokrajowego VAT. Co to oznacza dla Twoich faktur.",
+        "lead": "Wybierz stawkę i wpisz kwotę. Kalkulator doliczy podatek do ceny netto albo wyliczy go z ceny brutto.",
+        "leadRegions": "Stawka zależy od tego, gdzie sprzedajesz. Wybierz region, potem stawkę i wpisz kwotę.",
+        "none": "{country} nie ma ogólnokrajowego VAT ani podobnego podatku od sprzedaży.",
+        "noneDetail": "Faktura firmy z kraju {country} nie zawiera więc pozycji VAT. Na niektóre towary mogą jednak obowiązywać lokalne podatki lub opłaty, sprawdź je w oficjalnym źródle poniżej.",
+        "ratesTitle": "Stawki {tax}: {country}",
+        "rateCol": "Stawka",
+        "kindCol": "Rodzaj",
+        "appliesCol": "Dotyczy",
+        "kinds": {
+          "standard": "podstawowa",
+          "reduced": "obniżona",
+          "super_reduced": "superobniżona",
+          "parking": "przejściowa",
+          "zero": "zerowa"
+        },
+        "since": "Obowiązuje od {date}.",
+        "upcoming": "Od {date} stawki zmieniają się na {rates}.",
+        "regionsTitle": "Stawki według regionu",
+        "regionsNote": "Do tych stawek mogą dochodzić lokalne dopłaty miast lub powiatów.",
+        "regionCol": "Region",
+        "registrationTitle": "Kiedy trzeba się zarejestrować",
+        "threshold": "Do {tax} trzeba się zarejestrować, gdy obrót przekroczy {amount}.",
+        "smallBusiness": "Poniżej {amount} mała firma może pozostać poza {tax}, a na fakturach umieszcza wtedy tę adnotację:",
+        "reverseTitle": "Odwrotne obciążenie",
+        "reverseCrossBorder": "Przy dostawie dla firmy w innym kraju podatek rozlicza nabywca, a na fakturze widnieje:",
+        "reverseDomestic": "Przy niektórych dostawach krajowych podatek rozlicza nabywca, a na fakturze widnieje:",
+        "fields": {
+          "region": "Region",
+          "nationwide": "Stawka ogólnokrajowa",
+          "rate": "Stawka",
+          "mode": "Kwota jest",
+          "fromNet": "bez {tax}",
+          "fromGross": "z {tax}",
+          "amount": "Kwota"
+        },
+        "result": {
+          "net": "Bez {tax}",
+          "gross": "Z {tax}"
+        }
+      },
+      "invoice": {
+        "title": "Elementy faktury: {country}",
+        "titlePractice": "Faktura w kraju {country}: co zwykle zawiera",
+        "description": "Obowiązkowe elementy faktury w kraju {country} (razem {count}), zasady numeracji, jak długo przechowywać faktury i obowiązki e-fakturowania.",
+        "descriptionPractice": "Co zwykle zawiera faktura w kraju {country}, jak ją numerować i jak długo przechowywać.",
+        "lead": "Odpowiedz na kilka pytań i zobacz, jakie elementy musi zawierać Twoja faktura.",
+        "practice": "Prawo w kraju {country} nie określa pełnej listy elementów faktury. Poniżej jest przyjęta praktyka, której oczekują klienci i urząd skarbowy.",
+        "documentTitle": "Nazwa dokumentu",
+        "docTitle": "Faktura nosi nazwę „{title}”.",
+        "docTitleSimplified": "Faktura uproszczona nosi nazwę „{title}”.",
+        "simplified": "Do kwoty {amount} wystarczy faktura uproszczona z mniejszą liczbą danych.",
+        "numberingTitle": "Numeracja i przechowywanie",
+        "gapless": "Numery faktur muszą tworzyć jedną ciągłą serię.",
+        "notGapless": "Numery muszą być niepowtarzalne, ale luki w serii są dozwolone.",
+        "multipleSeries": "Możesz prowadzić kilka serii numeracji, na przykład jedną dla każdego oddziału.",
+        "seriesRegistration": "Serię numeracji trzeba przed użyciem zarejestrować w urzędzie skarbowym.",
+        "homeCurrency": "Przy fakturze w innej walucie podatek trzeba podać także w {currency}.",
+        "retention": "{years, plural, one {Faktury przechowuj # rok.} few {Faktury przechowuj # lata.} many {Faktury przechowuj # lat.} other {Faktury przechowuj # roku.}}",
+        "einvoicingTitle": "E-fakturowanie",
+        "einvoicingNone": "{country} nie ogłosił jeszcze obowiązku e-fakturowania. Wystarczy faktura w PDF.",
+        "scope": {
+          "b2g": "Faktury dla instytucji publicznych",
+          "b2b": "Faktury między firmami",
+          "b2c": "Faktury dla konsumentów"
+        },
+        "inForce": "obowiązuje",
+        "from": "od {date}",
+        "model": {
+          "post_audit": "faktury wysyła się swobodnie i kontroluje później",
+          "clearance": "każdą fakturę zatwierdza administracja skarbowa, zanim trafi do nabywcy",
+          "real_time_reporting": "dane z faktur zgłasza się administracji skarbowej w czasie rzeczywistym",
+          "peppol_exchange": "faktury wysyła się przez sieć Peppol"
+        },
+        "formats": "Formaty: {formats}",
+        "yes": "Tak",
+        "no": "Nie",
+        "count": "{count, plural, one {# obowiązkowy element} few {# obowiązkowe elementy} many {# obowiązkowych elementów} other {# obowiązkowego elementu}}",
+        "ask": {
+          "taxRegistered": "Czy jesteś zarejestrowany do {tax}?",
+          "b2b": "Czy nabywca jest firmą?",
+          "crossBorder": "Czy nabywca jest w innym kraju?",
+          "aboveSimplified": "Czy faktura jest na więcej niż {amount}?"
+        },
+        "fields": {
+          "invoice_number": "Numer faktury",
+          "issue_date": "Data wystawienia",
+          "supply_date": "Data dostawy lub wykonania usługi",
+          "due_date": "Termin płatności",
+          "supplier_name": "Nazwa sprzedawcy",
+          "supplier_address": "Adres sprzedawcy",
+          "supplier_company_id": "Numer rejestrowy sprzedawcy",
+          "supplier_vat_id": "Numer VAT sprzedawcy",
+          "supplier_tax_id": "Numer podatkowy sprzedawcy",
+          "customer_name": "Nazwa nabywcy",
+          "customer_address": "Adres nabywcy",
+          "customer_vat_id": "Numer VAT nabywcy",
+          "line_description": "Opis towaru lub usługi",
+          "line_quantity": "Ilość",
+          "line_unit_price": "Cena jednostkowa",
+          "tax_rate_per_line": "Stawka podatku dla każdej pozycji",
+          "tax_amount_per_rate": "Kwota podatku dla każdej stawki",
+          "total_with_tax": "Kwota należności ogółem z podatkiem",
+          "tax_in_local_currency": "Podatek w walucie krajowej",
+          "document_title": "Nazwa dokumentu"
+        },
+        "when": {
+          "tax_registered": "jeśli jesteś zarejestrowany do podatku",
+          "b2b": "dla nabywcy będącego firmą",
+          "cross_border": "dla nabywcy za granicą",
+          "above_simplified_threshold": "powyżej limitu faktury uproszczonej"
+        }
+      },
+      "calendar": {
+        "title": "Kalendarz podatkowy {year}: {country}",
+        "description": "{count, plural, one {# termin podatkowy} few {# terminy podatkowe} many {# terminów podatkowych} other {# terminu podatkowego}} dla firm w kraju {country} w roku {year}, miesiąc po miesiącu.",
+        "lead": "Terminy deklaracji i płatności, które zwykle mają firmy w kraju {country}. Twoje terminy mogą się różnić, na przykład przy innym roku podatkowym lub innej częstotliwości rozliczeń.",
+        "few": "Dla kraju {country} mamy na razie tylko kilka terminów. Pełną listę znajdziesz w oficjalnym źródle poniżej.",
+        "englishTitles": "Nazwy terminów są po angielsku.",
+        "year": "Rok",
+        "empty": "Brak terminów w tym roku.",
+        "next": "najbliższy"
+      }
     }
   },
   "holidays": {
@@ -14946,7 +15102,53 @@
     },
     "answersLocked": "Nauczyciele zobaczą odpowiedzi po zalogowaniu.",
     "answersLogin": "Zaloguj się",
-    "answersSignup": "Załóż konto nauczyciela"
+    "answersSignup": "Załóż konto nauczyciela",
+    "country": {
+      "title": "To samo ćwiczenie dla innego kraju",
+      "lead": "Lekcja opiera się na prawie czeskim i słowackim. Wybierz inny kraj, a klasa dostanie te same rodzaje pytań z zasadami i liczbami tego kraju.",
+      "pick": "Kraj",
+      "source": "Zbudowane z tych samych danych o krajach co nasze kalkulatory. Zanim ocenisz według liczby, sprawdź ją w oficjalnym źródle.",
+      "q": {
+        "no_tax": "Czy w kraju {country} jest ogólnokrajowy VAT lub podobny podatek?",
+        "standard_rate": "Jaka jest podstawowa stawka {tax} w kraju {country}?",
+        "reduced_rates": "Jakie obniżone stawki {tax} ma {country}?",
+        "tax_from_net": "Cena bez {tax} wynosi {net}. Ile wynosi {tax} przy stawce {rate} % i jaka jest cena łącznie?",
+        "tax_from_gross": "Cena z {tax} w wysokości {rate} % wynosi {gross}. Ile z tego to {tax} i jaka jest cena bez podatku?",
+        "registration": "Kiedy firma w kraju {country} musi zarejestrować się do {tax}?",
+        "small_business": "Czy mała firma w kraju {country} może pozostać poza {tax} i co musi wtedy pisać na fakturach?",
+        "required_fields": "Wymień elementy, które musi zawierać każda faktura w kraju {country}.",
+        "document_title": "Jak musi się nazywać faktura w kraju {country}?",
+        "gapless": "Czy numery faktur w kraju {country} muszą tworzyć jedną ciągłą serię?",
+        "retention": "Jak długo firma w kraju {country} musi przechowywać faktury?",
+        "supply_date": "Czy faktura w kraju {country} musi poza datą wystawienia podawać też datę dostawy?",
+        "home_currency": "Wystawiasz fakturę w obcej walucie. Czy faktura w kraju {country} musi podawać {tax} także w {currency}?",
+        "reverse_charge": "Co musi być na fakturze w kraju {country}, gdy podatek rozlicza nabywca (odwrotne obciążenie)?",
+        "customer_vat_id": "Czy faktura w kraju {country} musi zawierać numer VAT nabywcy?",
+        "einvoicing": "Od kiedy firmy w kraju {country} muszą wysyłać sobie e-faktury?"
+      },
+      "a": {
+        "no_tax": "Nie. {country} nie ma jednej ogólnokrajowej stawki: takiego podatku albo nie ma, albo stawki ustalają stany i regiony.",
+        "standard_rate": "{rate} %",
+        "reduced_rates": "{rates}",
+        "reduced_rates_none": "Żadnych, tylko stawkę podstawową.",
+        "tax_from_net": "{tax} wynosi {amount}, łącznie {gross}.",
+        "tax_from_gross": "{tax} wynosi {amount}, cena bez podatku to {net}.",
+        "registration": "Gdy jej obrót przekroczy {amount}.",
+        "small_business": "Tak, poniżej {amount}. Na fakturze widnieje wtedy: {note}",
+        "document_title": "„{title}”",
+        "gapless_yes": "Tak, luki w serii są niedozwolone.",
+        "gapless_no": "Nie, numery muszą być niepowtarzalne, ale luki są dozwolone.",
+        "retention": "{years, plural, one {# rok} few {# lata} many {# lat} other {# roku}}",
+        "supply_date_yes": "Tak, data dostawy jest obowiązkowym elementem.",
+        "supply_date_no": "Nie, wystarczy data wystawienia.",
+        "home_currency_yes": "Tak, {tax} trzeba podać także w {currency}.",
+        "home_currency_no": "Nie, wystarczy waluta faktury.",
+        "customer_vat_id_yes": "Tak, przynajmniej u niektórych nabywców (na przykład firmy za granicą).",
+        "customer_vat_id_no": "Nie ma go wśród obowiązkowych elementów, ale w praktyce zwykle się go podaje.",
+        "einvoicing_from": "Od {date}.",
+        "einvoicing_none": "Taki obowiązek jeszcze nie obowiązuje."
+      }
+    }
   },
   "coworkingPoster": {
     "title": "Plakat do coworkingu",

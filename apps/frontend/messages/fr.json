@@ -10291,6 +10291,162 @@
         "conditional": "Sous condition",
         "recommended": "Recommandé"
       }
+    },
+    "countryTools": {
+      "picker": "Où votre entreprise est-elle établie ?",
+      "otherCountries": "{tool} pour d’autres pays",
+      "suggestion": "Entreprise en {country} ? Ouvrez la page avec les règles de ce pays.",
+      "checked": "Données vérifiées le {date}.",
+      "disclaimer": "Un aperçu pour s’orienter, pas un conseil fiscal. Les règles changent : vérifiez un chiffre dans les sources officielles ci-dessous avant de vous y fier.",
+      "publicHoliday": "Jour férié",
+      "scope": {
+        "appliesTo": "S’applique à : {countries}.",
+        "forCountry": "{country} : {tool}",
+        "otherCountries": "Autres pays : {tool}"
+      },
+      "lookup": {
+        "title": "Quel registre est consulté",
+        "lead": "Là où nous sommes connectés au registre national des entreprises, nous y cherchons directement. Dans le reste de l’UE, nous vérifions le numéro de TVA dans VIES, et hors UE nous cherchons dans le registre mondial LEI.",
+        "country": "Pays",
+        "source": "Registre",
+        "vies": "Registre TVA de l’UE (VIES), par numéro de TVA",
+        "lei": "Registre mondial LEI, grandes entreprises seulement"
+      },
+      "hub": {
+        "title": "Calculateurs pour d’autres pays",
+        "lead": "TVA, mentions obligatoires des factures et échéances fiscales selon les règles de chaque pays, chacun sur sa propre page.",
+        "vat": "TVA",
+        "invoice-requirements": "Mentions de facture",
+        "tax-calendar": "Calendrier fiscal"
+      },
+      "vat": {
+        "title": "Calculateur de {tax} : {country}",
+        "titleNone": "TVA : {country}",
+        "description": "Calculez la {tax} en {country} à partir du prix HT ou TTC. Taux actuels : {rates}.",
+        "descriptionRegions": "La {tax} en {country} varie selon la région, de {min} % à {max} %. Choisissez la région et calculez la taxe à partir du prix HT ou TTC.",
+        "descriptionNone": "{country} n’a pas de TVA nationale. Ce que cela change pour vos factures.",
+        "lead": "Choisissez le taux et saisissez un montant. Le calculateur ajoute la taxe au prix HT ou la retire du prix TTC.",
+        "leadRegions": "Le taux dépend de l’endroit où vous vendez. Choisissez la région, puis le taux, et saisissez un montant.",
+        "none": "{country} n’a ni TVA nationale ni taxe sur les ventes comparable.",
+        "noneDetail": "Une facture d’une entreprise de ce pays ({country}) ne comporte donc pas de ligne de TVA. Des taxes ou droits locaux peuvent toutefois s’appliquer à certains biens : vérifiez dans la source officielle ci-dessous.",
+        "ratesTitle": "Taux de {tax} : {country}",
+        "rateCol": "Taux",
+        "kindCol": "Type",
+        "appliesCol": "S’applique à",
+        "kinds": {
+          "standard": "normal",
+          "reduced": "réduit",
+          "super_reduced": "super réduit",
+          "parking": "parking",
+          "zero": "zéro"
+        },
+        "since": "En vigueur depuis le {date}.",
+        "upcoming": "À partir du {date}, les taux passent à {rates}.",
+        "regionsTitle": "Taux par région",
+        "regionsNote": "Des majorations locales de villes ou de comtés peuvent s’ajouter à ces taux.",
+        "regionCol": "Région",
+        "registrationTitle": "Quand s’immatriculer",
+        "threshold": "Vous devez vous immatriculer à la {tax} dès que votre chiffre d’affaires dépasse {amount}.",
+        "smallBusiness": "En dessous de {amount}, une petite entreprise peut rester hors {tax}, et ses factures portent alors cette mention :",
+        "reverseTitle": "Autoliquidation",
+        "reverseCrossBorder": "Pour une livraison à une entreprise d’un autre pays, le client paie la taxe et la facture indique :",
+        "reverseDomestic": "Pour certaines opérations nationales, le client paie la taxe et la facture indique :",
+        "fields": {
+          "region": "Région",
+          "nationwide": "Taux national",
+          "rate": "Taux",
+          "mode": "Le montant est",
+          "fromNet": "hors {tax}",
+          "fromGross": "{tax} comprise",
+          "amount": "Montant"
+        },
+        "result": {
+          "net": "Hors {tax}",
+          "gross": "{tax} comprise"
+        }
+      },
+      "invoice": {
+        "title": "Mentions obligatoires d’une facture : {country}",
+        "titlePractice": "Factures en {country} : ce qu’elles contiennent d’habitude",
+        "description": "Les {count} mentions obligatoires d’une facture en {country}, les règles de numérotation, la durée de conservation et les obligations de facturation électronique.",
+        "descriptionPractice": "Ce que contient d’habitude une facture en {country}, comment la numéroter et combien de temps la conserver.",
+        "lead": "Répondez à quelques questions et voyez quelles mentions votre facture doit comporter.",
+        "practice": "Le droit de ce pays ({country}) ne fixe pas de liste complète des mentions d’une facture. La liste ci-dessous reflète la pratique courante attendue par les clients et l’administration fiscale.",
+        "documentTitle": "Intitulé du document",
+        "docTitle": "Une facture porte l’intitulé « {title} ».",
+        "docTitleSimplified": "Une facture simplifiée porte l’intitulé « {title} ».",
+        "simplified": "Jusqu’à {amount}, une facture simplifiée avec moins de mentions suffit.",
+        "numberingTitle": "Numérotation et conservation",
+        "gapless": "Les numéros de facture doivent former une seule série continue.",
+        "notGapless": "Les numéros doivent être uniques, mais les trous dans la série sont admis.",
+        "multipleSeries": "Vous pouvez tenir plusieurs séries de numéros, par exemple une par établissement.",
+        "seriesRegistration": "Une série de numéros doit être déclarée à l’administration fiscale avant usage.",
+        "homeCurrency": "Si vous facturez dans une autre devise, la taxe doit aussi être indiquée en {currency}.",
+        "retention": "{years, plural, one {Conservez les factures # an.} other {Conservez les factures # ans.}}",
+        "einvoicingTitle": "Facturation électronique",
+        "einvoicingNone": "Aucune obligation de facturation électronique n’est encore annoncée en {country}. Une facture PDF suffit.",
+        "scope": {
+          "b2g": "Factures aux organismes publics",
+          "b2b": "Factures entre entreprises",
+          "b2c": "Factures aux consommateurs"
+        },
+        "inForce": "en vigueur",
+        "from": "à partir du {date}",
+        "model": {
+          "post_audit": "les factures circulent librement et sont contrôlées après coup",
+          "clearance": "chaque facture est validée par l’administration fiscale avant d’arriver au client",
+          "real_time_reporting": "les données des factures sont transmises à l’administration en temps réel",
+          "peppol_exchange": "les factures transitent par le réseau Peppol"
+        },
+        "formats": "Formats : {formats}",
+        "yes": "Oui",
+        "no": "Non",
+        "count": "{count, plural, one {# mention obligatoire} other {# mentions obligatoires}}",
+        "ask": {
+          "taxRegistered": "Êtes-vous immatriculé à la {tax} ?",
+          "b2b": "Le client est-il une entreprise ?",
+          "crossBorder": "Le client est-il dans un autre pays ?",
+          "aboveSimplified": "La facture dépasse-t-elle {amount} ?"
+        },
+        "fields": {
+          "invoice_number": "Numéro de facture",
+          "issue_date": "Date d’émission",
+          "supply_date": "Date de la livraison ou de la prestation",
+          "due_date": "Date d’échéance",
+          "supplier_name": "Nom du vendeur",
+          "supplier_address": "Adresse du vendeur",
+          "supplier_company_id": "Numéro d’immatriculation du vendeur",
+          "supplier_vat_id": "Numéro de TVA du vendeur",
+          "supplier_tax_id": "Numéro fiscal du vendeur",
+          "customer_name": "Nom du client",
+          "customer_address": "Adresse du client",
+          "customer_vat_id": "Numéro de TVA du client",
+          "line_description": "Désignation des biens ou services",
+          "line_quantity": "Quantité",
+          "line_unit_price": "Prix unitaire",
+          "tax_rate_per_line": "Taux de taxe par ligne",
+          "tax_amount_per_rate": "Montant de taxe par taux",
+          "total_with_tax": "Total TTC",
+          "tax_in_local_currency": "Taxe en monnaie locale",
+          "document_title": "Intitulé du document"
+        },
+        "when": {
+          "tax_registered": "si vous êtes immatriculé à la taxe",
+          "b2b": "pour un client professionnel",
+          "cross_border": "pour un client à l’étranger",
+          "above_simplified_threshold": "au-delà du seuil de la facture simplifiée"
+        }
+      },
+      "calendar": {
+        "title": "Calendrier fiscal {year} : {country}",
+        "description": "{count, plural, one {# échéance fiscale} other {# échéances fiscales}} pour les entreprises en {country} en {year}, mois par mois.",
+        "lead": "Les échéances de déclaration et de paiement que les entreprises en {country} ont d’habitude. Vos dates peuvent différer, par exemple avec un autre exercice fiscal ou une autre fréquence de déclaration.",
+        "few": "Nous n’avons pour l’instant que quelques échéances pour ce pays ({country}). La liste complète se trouve dans la source officielle ci-dessous.",
+        "englishTitles": "Les intitulés des échéances sont en anglais.",
+        "year": "Année",
+        "empty": "Aucune échéance cette année.",
+        "next": "prochaine"
+      }
     }
   },
   "holidays": {
@@ -14946,7 +15102,53 @@
     },
     "answersLocked": "Les enseignants voient le corrigé une fois connectés.",
     "answersLogin": "Se connecter",
-    "answersSignup": "Créer un compte enseignant"
+    "answersSignup": "Créer un compte enseignant",
+    "country": {
+      "title": "Le même exercice pour un autre pays",
+      "lead": "La leçon suit le droit tchèque et slovaque. Choisissez un autre pays et la classe reçoit le même type de questions avec les règles et les chiffres de ce pays.",
+      "pick": "Pays",
+      "source": "Construit à partir des mêmes données pays que nos calculateurs. Vérifiez un chiffre dans la source officielle avant de noter sur cette base.",
+      "q": {
+        "no_tax": "Existe-t-il une TVA nationale ou une taxe comparable dans ce pays : {country} ?",
+        "standard_rate": "Quel est le taux normal de {tax} dans ce pays : {country} ?",
+        "reduced_rates": "Quels taux réduits de {tax} existent dans ce pays : {country} ?",
+        "tax_from_net": "Un prix hors {tax} est de {net}. À combien s’élève la {tax} au taux de {rate} %, et quel est le total ?",
+        "tax_from_gross": "Un prix {tax} de {rate} % comprise est de {gross}. Quelle part est de la {tax}, et quel est le prix hors taxe ?",
+        "registration": "Quand une entreprise doit-elle s’immatriculer à la {tax} dans ce pays : {country} ?",
+        "small_business": "Une petite entreprise peut-elle rester hors {tax} dans ce pays ({country}), et que doivent alors indiquer ses factures ?",
+        "required_fields": "Citez les mentions que toute facture doit comporter dans ce pays : {country}.",
+        "document_title": "Quel intitulé doit porter une facture dans ce pays : {country} ?",
+        "gapless": "Les numéros de facture doivent-ils former une série continue dans ce pays : {country} ?",
+        "retention": "Combien de temps une entreprise doit-elle conserver ses factures dans ce pays : {country} ?",
+        "supply_date": "Une facture doit-elle indiquer la date de livraison en plus de la date d’émission dans ce pays : {country} ?",
+        "home_currency": "Vous facturez en devise étrangère. Une facture doit-elle aussi indiquer la {tax} en {currency} dans ce pays : {country} ?",
+        "reverse_charge": "Que doit indiquer une facture quand le client paie la taxe (autoliquidation) dans ce pays : {country} ?",
+        "customer_vat_id": "Une facture doit-elle indiquer le numéro de TVA du client dans ce pays : {country} ?",
+        "einvoicing": "Depuis quand les entreprises doivent-elles s’envoyer des factures électroniques dans ce pays : {country} ?"
+      },
+      "a": {
+        "no_tax": "Non. {country} n’a pas de taux national unique : soit cette taxe n’existe pas, soit les taux sont fixés par les États et les régions.",
+        "standard_rate": "{rate} %",
+        "reduced_rates": "{rates}",
+        "reduced_rates_none": "Aucun, seulement le taux normal.",
+        "tax_from_net": "La {tax} s’élève à {amount}, le total à {gross}.",
+        "tax_from_gross": "La {tax} s’élève à {amount}, le prix hors taxe à {net}.",
+        "registration": "Dès que son chiffre d’affaires dépasse {amount}.",
+        "small_business": "Oui, en dessous de {amount}. La facture indique alors : {note}",
+        "document_title": "« {title} »",
+        "gapless_yes": "Oui, les trous dans la série ne sont pas admis.",
+        "gapless_no": "Non, les numéros doivent être uniques mais les trous sont admis.",
+        "retention": "{years, plural, one {# an} other {# ans}}",
+        "supply_date_yes": "Oui, la date de livraison est une mention obligatoire.",
+        "supply_date_no": "Non, la date d’émission suffit.",
+        "home_currency_yes": "Oui, la {tax} doit aussi être indiquée en {currency}.",
+        "home_currency_no": "Non, la devise de la facture suffit.",
+        "customer_vat_id_yes": "Oui, au moins pour certains clients (par exemple une entreprise à l’étranger).",
+        "customer_vat_id_no": "Ce n’est pas une mention obligatoire, mais elle figure en général sur la facture.",
+        "einvoicing_from": "À partir du {date}.",
+        "einvoicing_none": "Cette obligation n’existe pas encore."
+      }
+    }
   },
   "coworkingPoster": {
     "title": "Affiche pour coworking",

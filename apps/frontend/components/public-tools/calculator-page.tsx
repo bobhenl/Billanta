@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server';
 import { NewsletterSignup } from '@/components/newsletter-signup';
 import { CzOnlyNotice, HowList, InvoiceCta, RelatedTools, SignupCta, ToolDisclaimer, ToolHeader, ToolNote } from '@/components/public-tools/parts';
 import { ToolTabs } from '@/components/public-tools/tool-tabs';
+import { ToolScope } from '@/components/public-tools/country-tool-parts';
 import { glossaryLinker } from '@/components/glossary-linker';
 import { getCalculator, isPublishedIn } from '@/lib/public-tools';
 import { toolPageMetadata } from '@/lib/public-tool-meta';
@@ -84,6 +85,7 @@ export async function CalculatorPage({
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(webPageLd(locale, path, 'WebPage', t(`${k}.title`), t(`${k}.description`)))} />
       <ToolTabs kind="calculators" current={slug} />
       <ToolHeader hubHref="/calculators" hubLabel={t('menu.calculators')} name={t(`${k}.name`)} title={t(`${k}.title`)} lead={link(t(`${k}.lead`))} icon={c.icon} />
+      <ToolScope slug={slug} locale={locale} />
       <div className="mt-6 sm:mt-8">{children}</div>
       {ctaFirst && <div className="mt-8">{ctaBox}</div>}
       <div className="mt-6">

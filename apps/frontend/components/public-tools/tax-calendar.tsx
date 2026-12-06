@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import { CalendarPlus, Download } from 'lucide-react';
 import { Segmented, toolCard } from '@/components/public-tools/fields';
+import { CountryField, useCountryParam } from '@/components/public-tools/country-select';
+import type { CountryOption } from '@/lib/tool-countries';
 import { buttonClass, inputClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
 import {
@@ -28,7 +30,7 @@ import {
  * same calendar as an .ics feed. "Today" and the page origin are read after
  * mount, so the server render stays the same for every visitor.
  */
-export function TaxCalendar({ years, defaultCountry }: { years: number[]; defaultCountry: CalCountry }) {
+export function TaxCalendar({ years, defaultCountry, countries = [] }: { years: number[]; defaultCountry: CalCountry; countries?: CountryOption[] }) {
   const t = useTranslations('tools.calculators.items.taxCalendar');
   const locale = useLocale();
   const format = useFormatter();
@@ -47,6 +49,7 @@ export function TaxCalendar({ years, defaultCountry }: { years: number[]; defaul
   const months = Array.from({ length: 12 }, (_, m) => entries.filter((e) => e.date.getMonth() === m));
 
   const set = (patch: Partial<CalendarProfile>) => setRaw((p) => ({ ...p, ...patch }));
+  useCountryParam<CalCountry>(CAL_COUNTRIES, (country) => set({ country }));
   const toggleExtra = (e: CalExtra) => set({ extras: raw.extras.includes(e) ? raw.extras.filter((x) => x !== e) : [...raw.extras, e] });
 
   const query = profileToParams(profile);
@@ -58,11 +61,11 @@ export function TaxCalendar({ years, defaultCountry }: { years: number[]; defaul
   return (
     <div className="space-y-6">
       <form className={cn(toolCard, 'grid gap-4 sm:grid-cols-2')} onSubmit={(e) => e.preventDefault()}>
-        <Segmented
-          label={t('fields.country')}
+        <CountryField<CalCountry>
           value={profile.country}
           onChange={(country) => set({ country })}
-          options={CAL_COUNTRIES.map((c) => ({ value: c, label: t(`countries.${c}`) }))}
+          options={countries}
+          fallback={{ label: t('fields.country'), options: CAL_COUNTRIES.map((c) => ({ value: c, label: t(`countries.${c}`) })) }}
         />
         <Segmented label={t('fields.year')} value={String(year)} onChange={(y) => setYear(Number(y))} options={years.map((y) => ({ value: String(y), label: String(y) }))} />
         <Segmented

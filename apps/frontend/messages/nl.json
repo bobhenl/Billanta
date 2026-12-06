@@ -10291,6 +10291,162 @@
         "conditional": "Voorwaardelijk",
         "recommended": "Aanbevolen"
       }
+    },
+    "countryTools": {
+      "picker": "Waar is uw bedrijf gevestigd?",
+      "otherCountries": "{tool} voor andere landen",
+      "suggestion": "Bedrijf in {country}? Open de pagina met de regels van dat land.",
+      "checked": "Gegevens gecontroleerd op {date}.",
+      "disclaimer": "Een overzicht om u te oriënteren, geen belastingadvies. Regels veranderen, dus controleer een bedrag in de officiële bronnen hieronder voordat u erop vertrouwt.",
+      "publicHoliday": "Officiële feestdag",
+      "scope": {
+        "appliesTo": "Geldt voor: {countries}.",
+        "forCountry": "{country}: {tool}",
+        "otherCountries": "Andere landen: {tool}"
+      },
+      "lookup": {
+        "title": "In welk register we zoeken",
+        "lead": "Waar we gekoppeld zijn aan het nationale handelsregister, zoeken we daar rechtstreeks. In de rest van de EU controleren we het btw-nummer in VIES, buiten de EU zoeken we in het wereldwijde LEI-register.",
+        "country": "Land",
+        "source": "Register",
+        "vies": "EU-btw-register (VIES), op btw-nummer",
+        "lei": "Wereldwijd LEI-register, alleen grotere bedrijven"
+      },
+      "hub": {
+        "title": "Rekenhulpen voor andere landen",
+        "lead": "Btw, factuurvereisten en belastingdeadlines volgens de regels van elk land, elk op een eigen pagina.",
+        "vat": "Btw",
+        "invoice-requirements": "Factuurvereisten",
+        "tax-calendar": "Belastingkalender"
+      },
+      "vat": {
+        "title": "{tax}-calculator: {country}",
+        "titleNone": "Btw: {country}",
+        "description": "Bereken de {tax} in {country} vanuit de prijs exclusief of inclusief belasting. Huidige tarieven: {rates}.",
+        "descriptionRegions": "De {tax} in {country} verschilt per regio, van {min} % tot {max} %. Kies de regio en bereken de belasting vanuit de prijs exclusief of inclusief.",
+        "descriptionNone": "{country} heeft geen landelijke btw. Wat dat betekent voor uw facturen.",
+        "lead": "Kies het tarief en vul een bedrag in. De calculator telt de belasting op bij de prijs exclusief of haalt hem uit de prijs inclusief.",
+        "leadRegions": "Het tarief hangt af van waar u verkoopt. Kies de regio, dan het tarief, en vul een bedrag in.",
+        "none": "{country} heeft geen landelijke btw en ook geen vergelijkbare omzetbelasting.",
+        "noneDetail": "Een factuur van een bedrijf uit {country} heeft daarom geen btw-regel. Op sommige goederen kunnen wel lokale belastingen of heffingen gelden; controleer dat in de officiële bron hieronder.",
+        "ratesTitle": "{tax}-tarieven: {country}",
+        "rateCol": "Tarief",
+        "kindCol": "Soort",
+        "appliesCol": "Geldt voor",
+        "kinds": {
+          "standard": "algemeen",
+          "reduced": "verlaagd",
+          "super_reduced": "extra verlaagd",
+          "parking": "tussentarief",
+          "zero": "nul"
+        },
+        "since": "Geldig sinds {date}.",
+        "upcoming": "Vanaf {date} worden de tarieven {rates}.",
+        "regionsTitle": "Tarieven per regio",
+        "regionsNote": "Steden of county’s kunnen hier nog lokale opslagen bovenop heffen.",
+        "regionCol": "Regio",
+        "registrationTitle": "Wanneer u zich moet registreren",
+        "threshold": "U moet zich registreren voor de {tax} zodra uw omzet hoger is dan {amount}.",
+        "smallBusiness": "Onder {amount} kan een kleine onderneming buiten de {tax} blijven, en haar facturen vermelden dan:",
+        "reverseTitle": "Verleggingsregeling",
+        "reverseCrossBorder": "Bij een levering aan een bedrijf in een ander land betaalt de klant de belasting, en op de factuur staat:",
+        "reverseDomestic": "Bij sommige binnenlandse leveringen betaalt de klant de belasting, en op de factuur staat:",
+        "fields": {
+          "region": "Regio",
+          "nationwide": "Landelijk tarief",
+          "rate": "Tarief",
+          "mode": "Het bedrag is",
+          "fromNet": "exclusief {tax}",
+          "fromGross": "inclusief {tax}",
+          "amount": "Bedrag"
+        },
+        "result": {
+          "net": "Exclusief {tax}",
+          "gross": "Inclusief {tax}"
+        }
+      },
+      "invoice": {
+        "title": "Factuurvereisten: {country}",
+        "titlePractice": "Facturen in {country}: wat er meestal op staat",
+        "description": "De {count} verplichte gegevens op een factuur in {country}, de regels voor nummering, hoe lang u facturen bewaart en de verplichtingen voor e-facturen.",
+        "descriptionPractice": "Wat er meestal op een factuur in {country} staat, hoe u nummert en hoe lang u bewaart.",
+        "lead": "Beantwoord een paar vragen en zie welke gegevens uw factuur moet bevatten.",
+        "practice": "De wet in {country} schrijft geen volledige lijst van factuurgegevens voor. De lijst hieronder is de gangbare praktijk die klanten en de belastingdienst verwachten.",
+        "documentTitle": "Titel van het document",
+        "docTitle": "Een factuur heet „{title}”.",
+        "docTitleSimplified": "Een vereenvoudigde factuur heet „{title}”.",
+        "simplified": "Tot {amount} volstaat een vereenvoudigde factuur met minder gegevens.",
+        "numberingTitle": "Nummering en bewaren",
+        "gapless": "Factuurnummers moeten één doorlopende reeks vormen.",
+        "notGapless": "Nummers moeten uniek zijn, maar gaten in de reeks zijn toegestaan.",
+        "multipleSeries": "U kunt meerdere nummerreeksen gebruiken, bijvoorbeeld één per vestiging.",
+        "seriesRegistration": "Een nummerreeks moet vóór gebruik bij de belastingdienst worden geregistreerd.",
+        "homeCurrency": "Factureert u in een andere valuta, dan moet de belasting ook in {currency} vermeld worden.",
+        "retention": "{years, plural, one {Bewaar facturen # jaar.} other {Bewaar facturen # jaar.}}",
+        "einvoicingTitle": "E-facturen",
+        "einvoicingNone": "{country} heeft nog geen verplichting voor e-facturen aangekondigd. Een pdf-factuur volstaat.",
+        "scope": {
+          "b2g": "Facturen aan overheden",
+          "b2b": "Facturen tussen bedrijven",
+          "b2c": "Facturen aan consumenten"
+        },
+        "inForce": "van kracht",
+        "from": "vanaf {date}",
+        "model": {
+          "post_audit": "facturen worden vrij verstuurd en achteraf gecontroleerd",
+          "clearance": "elke factuur wordt door de belastingdienst goedgekeurd voordat de klant hem krijgt",
+          "real_time_reporting": "factuurgegevens worden realtime aan de belastingdienst gemeld",
+          "peppol_exchange": "facturen gaan via het Peppol-netwerk"
+        },
+        "formats": "Formaten: {formats}",
+        "yes": "Ja",
+        "no": "Nee",
+        "count": "{count, plural, one {# verplicht gegeven} other {# verplichte gegevens}}",
+        "ask": {
+          "taxRegistered": "Bent u geregistreerd voor de {tax}?",
+          "b2b": "Is de klant een bedrijf?",
+          "crossBorder": "Zit de klant in een ander land?",
+          "aboveSimplified": "Is de factuur hoger dan {amount}?"
+        },
+        "fields": {
+          "invoice_number": "Factuurnummer",
+          "issue_date": "Factuurdatum",
+          "supply_date": "Leveringsdatum",
+          "due_date": "Vervaldatum",
+          "supplier_name": "Naam van de leverancier",
+          "supplier_address": "Adres van de leverancier",
+          "supplier_company_id": "Registratienummer van de leverancier",
+          "supplier_vat_id": "Btw-nummer van de leverancier",
+          "supplier_tax_id": "Fiscaal nummer van de leverancier",
+          "customer_name": "Naam van de klant",
+          "customer_address": "Adres van de klant",
+          "customer_vat_id": "Btw-nummer van de klant",
+          "line_description": "Omschrijving van de goederen of diensten",
+          "line_quantity": "Aantal",
+          "line_unit_price": "Prijs per eenheid",
+          "tax_rate_per_line": "Tarief per regel",
+          "tax_amount_per_rate": "Belastingbedrag per tarief",
+          "total_with_tax": "Totaal inclusief belasting",
+          "tax_in_local_currency": "Belasting in lokale valuta",
+          "document_title": "Titel van het document"
+        },
+        "when": {
+          "tax_registered": "als u voor de belasting geregistreerd bent",
+          "b2b": "bij een zakelijke klant",
+          "cross_border": "bij een klant in het buitenland",
+          "above_simplified_threshold": "boven de grens voor vereenvoudigde facturen"
+        }
+      },
+      "calendar": {
+        "title": "Belastingkalender {year}: {country}",
+        "description": "{count, plural, one {# belastingdeadline} other {# belastingdeadlines}} voor bedrijven in {country} in {year}, maand voor maand.",
+        "lead": "Deadlines voor aangiften en betalingen die bedrijven in {country} meestal hebben. Uw eigen data kunnen afwijken, bijvoorbeeld met een ander boekjaar of een andere aangiftefrequentie.",
+        "few": "Voor {country} hebben we nog maar een paar deadlines. De volledige lijst staat in de officiële bron hieronder.",
+        "englishTitles": "De namen van de deadlines zijn in het Engels.",
+        "year": "Jaar",
+        "empty": "Geen deadlines in dit jaar.",
+        "next": "eerstvolgende"
+      }
     }
   },
   "holidays": {
@@ -14946,7 +15102,53 @@
     },
     "answersLocked": "Leerkrachten zien de antwoorden zodra ze inloggen.",
     "answersLogin": "Inloggen",
-    "answersSignup": "Leerkrachtaccount aanmaken"
+    "answersSignup": "Leerkrachtaccount aanmaken",
+    "country": {
+      "title": "Dezelfde oefening voor een ander land",
+      "lead": "De les volgt het Tsjechische en Slowaakse recht. Kies een ander land en de klas krijgt dezelfde soort vragen met de regels en getallen van dat land.",
+      "pick": "Land",
+      "source": "Opgebouwd uit dezelfde landgegevens als onze rekenhulpen. Controleer een getal in de officiële bron voordat u erop beoordeelt.",
+      "q": {
+        "no_tax": "Heeft {country} een landelijke btw of een vergelijkbare belasting?",
+        "standard_rate": "Wat is het algemene {tax}-tarief in {country}?",
+        "reduced_rates": "Welke verlaagde {tax}-tarieven heeft {country}?",
+        "tax_from_net": "Een prijs exclusief {tax} is {net}. Hoeveel is de {tax} bij {rate} %, en wat is het totaal?",
+        "tax_from_gross": "Een prijs inclusief {rate} % {tax} is {gross}. Hoeveel daarvan is {tax}, en wat is de prijs exclusief?",
+        "registration": "Wanneer moet een bedrijf in {country} zich registreren voor de {tax}?",
+        "small_business": "Kan een kleine onderneming in {country} buiten de {tax} blijven, en wat moet er dan op haar facturen staan?",
+        "required_fields": "Noem de gegevens die op elke factuur in {country} moeten staan.",
+        "document_title": "Welke titel moet een factuur in {country} dragen?",
+        "gapless": "Moeten factuurnummers in {country} één doorlopende reeks vormen?",
+        "retention": "Hoe lang moet een bedrijf in {country} zijn facturen bewaren?",
+        "supply_date": "Moet een factuur in {country} naast de factuurdatum ook de leveringsdatum vermelden?",
+        "home_currency": "U factureert in een vreemde valuta. Moet een factuur in {country} de {tax} ook in {currency} vermelden?",
+        "reverse_charge": "Wat moet er op een factuur in {country} staan als de klant de belasting betaalt (verlegging)?",
+        "customer_vat_id": "Moet een factuur in {country} het btw-nummer van de klant vermelden?",
+        "einvoicing": "Sinds wanneer moeten bedrijven in {country} elkaar e-facturen sturen?"
+      },
+      "a": {
+        "no_tax": "Nee. {country} heeft geen enkel landelijk tarief: zo’n belasting bestaat niet, of staten en regio’s stellen de tarieven vast.",
+        "standard_rate": "{rate} %",
+        "reduced_rates": "{rates}",
+        "reduced_rates_none": "Geen, alleen het algemene tarief.",
+        "tax_from_net": "De {tax} is {amount}, het totaal {gross}.",
+        "tax_from_gross": "De {tax} is {amount}, de prijs exclusief {net}.",
+        "registration": "Zodra de omzet hoger is dan {amount}.",
+        "small_business": "Ja, onder {amount}. Op de factuur staat dan: {note}",
+        "document_title": "„{title}”",
+        "gapless_yes": "Ja, gaten in de reeks zijn niet toegestaan.",
+        "gapless_no": "Nee, nummers moeten uniek zijn maar gaten zijn toegestaan.",
+        "retention": "{years, plural, one {# jaar} other {# jaar}}",
+        "supply_date_yes": "Ja, de leveringsdatum is een verplicht gegeven.",
+        "supply_date_no": "Nee, de factuurdatum volstaat.",
+        "home_currency_yes": "Ja, de {tax} moet ook in {currency} vermeld worden.",
+        "home_currency_no": "Nee, de valuta van de factuur volstaat.",
+        "customer_vat_id_yes": "Ja, in elk geval bij sommige klanten (bijvoorbeeld een bedrijf in het buitenland).",
+        "customer_vat_id_no": "Het staat niet bij de verplichte gegevens, maar in de praktijk wordt het meestal vermeld.",
+        "einvoicing_from": "Vanaf {date}.",
+        "einvoicing_none": "Zo’n verplichting bestaat nog niet."
+      }
+    }
   },
   "coworkingPoster": {
     "title": "Coworkingposter",

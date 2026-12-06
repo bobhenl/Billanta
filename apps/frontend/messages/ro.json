@@ -10291,6 +10291,162 @@
         "conditional": "Condiționat",
         "recommended": "Recomandat"
       }
+    },
+    "countryTools": {
+      "picker": "Unde are sediul firma dvs.?",
+      "otherCountries": "{tool} pentru alte țări",
+      "suggestion": "Aveți firma în {country}? Deschideți pagina cu regulile din {country}.",
+      "checked": "Date verificate la {date}.",
+      "disclaimer": "O prezentare de orientare, nu consultanță fiscală. Regulile se schimbă, așa că verificați o cifră în sursele oficiale de mai jos înainte să vă bazați pe ea.",
+      "publicHoliday": "Sărbătoare legală",
+      "scope": {
+        "appliesTo": "Se aplică pentru: {countries}.",
+        "forCountry": "{country}: {tool}",
+        "otherCountries": "Alte țări: {tool}"
+      },
+      "lookup": {
+        "title": "În ce registru căutăm",
+        "lead": "Acolo unde suntem conectați la registrul național al firmelor, căutăm direct în el. În restul UE verificăm codul de TVA în VIES, iar în afara UE căutăm în registrul mondial LEI.",
+        "country": "Țară",
+        "source": "Registru",
+        "vies": "Registrul TVA al UE (VIES), după codul de TVA",
+        "lei": "Registrul mondial LEI, doar firme mai mari"
+      },
+      "hub": {
+        "title": "Calculatoare pentru alte țări",
+        "lead": "TVA, elementele obligatorii ale facturii și termenele fiscale după regulile fiecărei țări, fiecare pe pagina sa.",
+        "vat": "TVA",
+        "invoice-requirements": "Elementele facturii",
+        "tax-calendar": "Calendar fiscal"
+      },
+      "vat": {
+        "title": "Calculator {tax}: {country}",
+        "titleNone": "TVA: {country}",
+        "description": "Calculați {tax} în {country} pornind de la prețul fără sau cu taxă. Cote actuale: {rates}.",
+        "descriptionRegions": "{tax} în {country} diferă de la o regiune la alta, de la {min} % la {max} %. Alegeți regiunea și calculați taxa pornind de la prețul fără sau cu taxă.",
+        "descriptionNone": "{country} nu are TVA la nivel național. Ce înseamnă asta pentru facturile dvs.",
+        "lead": "Alegeți cota și introduceți o sumă. Calculatorul adaugă taxa la prețul fără taxă sau o extrage din prețul cu taxă.",
+        "leadRegions": "Cota depinde de locul în care vindeți. Alegeți regiunea, apoi cota, și introduceți o sumă.",
+        "none": "{country} nu are TVA la nivel național și nici o taxă similară pe vânzări.",
+        "noneDetail": "Factura unei firme din {country} nu are deci un rând de TVA. Pentru unele bunuri se pot aplica totuși taxe sau impozite locale, verificați-le în sursa oficială de mai jos.",
+        "ratesTitle": "Cote de {tax}: {country}",
+        "rateCol": "Cotă",
+        "kindCol": "Tip",
+        "appliesCol": "Se aplică la",
+        "kinds": {
+          "standard": "standard",
+          "reduced": "redusă",
+          "super_reduced": "super-redusă",
+          "parking": "intermediară",
+          "zero": "zero"
+        },
+        "since": "În vigoare din {date}.",
+        "upcoming": "De la {date} cotele devin {rates}.",
+        "regionsTitle": "Cote pe regiuni",
+        "regionsNote": "La aceste cote se pot adăuga suprataxe locale ale orașelor sau comitatelor.",
+        "regionCol": "Regiune",
+        "registrationTitle": "Când trebuie să vă înregistrați",
+        "threshold": "Trebuie să vă înregistrați în scopuri de {tax} când cifra de afaceri depășește {amount}.",
+        "smallBusiness": "Sub {amount} o firmă mică poate rămâne în afara {tax}, iar facturile ei poartă atunci această mențiune:",
+        "reverseTitle": "Taxare inversă",
+        "reverseCrossBorder": "La o livrare către o firmă din altă țară taxa o plătește clientul, iar pe factură scrie:",
+        "reverseDomestic": "La unele livrări interne taxa o plătește clientul, iar pe factură scrie:",
+        "fields": {
+          "region": "Regiune",
+          "nationwide": "Cota națională",
+          "rate": "Cotă",
+          "mode": "Suma este",
+          "fromNet": "fără {tax}",
+          "fromGross": "cu {tax}",
+          "amount": "Sumă"
+        },
+        "result": {
+          "net": "Fără {tax}",
+          "gross": "Cu {tax}"
+        }
+      },
+      "invoice": {
+        "title": "Elementele obligatorii ale facturii: {country}",
+        "titlePractice": "Factura în {country}: ce conține de obicei",
+        "description": "Elementele obligatorii ale unei facturi în {country} ({count} în total), regulile de numerotare, cât timp se păstrează facturile și obligațiile de facturare electronică.",
+        "descriptionPractice": "Ce conține de obicei o factură în {country}, cum se numerotează și cât timp se păstrează.",
+        "lead": "Răspundeți la câteva întrebări și vedeți ce elemente trebuie să conțină factura dvs.",
+        "practice": "Legea din {country} nu prevede o listă completă a elementelor facturii. Lista de mai jos este practica uzuală pe care o așteaptă clienții și autoritatea fiscală.",
+        "documentTitle": "Denumirea documentului",
+        "docTitle": "Factura poartă denumirea „{title}”.",
+        "docTitleSimplified": "Factura simplificată poartă denumirea „{title}”.",
+        "simplified": "Până la {amount} este suficientă o factură simplificată, cu mai puține elemente.",
+        "numberingTitle": "Numerotare și arhivare",
+        "gapless": "Numerele facturilor trebuie să formeze o singură serie continuă.",
+        "notGapless": "Numerele trebuie să fie unice, dar golurile în serie sunt permise.",
+        "multipleSeries": "Puteți folosi mai multe serii de numerotare, de exemplu câte una pentru fiecare punct de lucru.",
+        "seriesRegistration": "O serie de numerotare trebuie înregistrată la autoritatea fiscală înainte de folosire.",
+        "homeCurrency": "Dacă facturați în altă monedă, taxa trebuie indicată și în {currency}.",
+        "retention": "{years, plural, one {Păstrați facturile # an.} few {Păstrați facturile # ani.} other {Păstrați facturile # de ani.}}",
+        "einvoicingTitle": "Facturare electronică",
+        "einvoicingNone": "{country} nu a anunțat încă o obligație de facturare electronică. O factură PDF este suficientă.",
+        "scope": {
+          "b2g": "Facturi către instituții publice",
+          "b2b": "Facturi între firme",
+          "b2c": "Facturi către consumatori"
+        },
+        "inForce": "în vigoare",
+        "from": "de la {date}",
+        "model": {
+          "post_audit": "facturile circulă liber și sunt verificate ulterior",
+          "clearance": "fiecare factură este validată de autoritatea fiscală înainte să ajungă la client",
+          "real_time_reporting": "datele facturilor se raportează autorității fiscale în timp real",
+          "peppol_exchange": "facturile circulă prin rețeaua Peppol"
+        },
+        "formats": "Formate: {formats}",
+        "yes": "Da",
+        "no": "Nu",
+        "count": "{count, plural, one {# element obligatoriu} few {# elemente obligatorii} other {# de elemente obligatorii}}",
+        "ask": {
+          "taxRegistered": "Sunteți înregistrat în scopuri de {tax}?",
+          "b2b": "Clientul este o firmă?",
+          "crossBorder": "Clientul este în altă țară?",
+          "aboveSimplified": "Factura depășește {amount}?"
+        },
+        "fields": {
+          "invoice_number": "Numărul facturii",
+          "issue_date": "Data emiterii",
+          "supply_date": "Data livrării",
+          "due_date": "Data scadenței",
+          "supplier_name": "Denumirea furnizorului",
+          "supplier_address": "Adresa furnizorului",
+          "supplier_company_id": "Numărul de înregistrare al furnizorului",
+          "supplier_vat_id": "Codul de TVA al furnizorului",
+          "supplier_tax_id": "Codul fiscal al furnizorului",
+          "customer_name": "Denumirea clientului",
+          "customer_address": "Adresa clientului",
+          "customer_vat_id": "Codul de TVA al clientului",
+          "line_description": "Descrierea bunurilor sau serviciilor",
+          "line_quantity": "Cantitate",
+          "line_unit_price": "Preț unitar",
+          "tax_rate_per_line": "Cota de taxă pe fiecare rând",
+          "tax_amount_per_rate": "Valoarea taxei pentru fiecare cotă",
+          "total_with_tax": "Total cu taxă",
+          "tax_in_local_currency": "Taxa în moneda locală",
+          "document_title": "Denumirea documentului"
+        },
+        "when": {
+          "tax_registered": "dacă sunteți înregistrat în scopuri de taxă",
+          "b2b": "pentru un client firmă",
+          "cross_border": "pentru un client din străinătate",
+          "above_simplified_threshold": "peste limita facturii simplificate"
+        }
+      },
+      "calendar": {
+        "title": "Calendar fiscal {year}: {country}",
+        "description": "{count, plural, one {# termen fiscal} few {# termene fiscale} other {# de termene fiscale}} pentru firmele din {country} în {year}, lună de lună.",
+        "lead": "Termenele de declarare și plată pe care le au de obicei firmele din {country}. Termenele dvs. pot fi altele, de exemplu cu un alt an fiscal sau altă frecvență de raportare.",
+        "few": "Pentru {country} avem deocamdată doar câteva termene. Lista completă o găsiți în sursa oficială de mai jos.",
+        "englishTitles": "Denumirile termenelor sunt în engleză.",
+        "year": "An",
+        "empty": "Niciun termen în acest an.",
+        "next": "următorul"
+      }
     }
   },
   "holidays": {
@@ -14946,7 +15102,53 @@
     },
     "answersLocked": "Profesorii văd răspunsurile după conectare.",
     "answersLogin": "Conectare",
-    "answersSignup": "Creați un cont de profesor"
+    "answersSignup": "Creați un cont de profesor",
+    "country": {
+      "title": "Același exercițiu pentru altă țară",
+      "lead": "Lecția urmează legislația cehă și slovacă. Alegeți altă țară, iar clasa primește același tip de întrebări cu regulile și cifrele acelei țări.",
+      "pick": "Țară",
+      "source": "Construit din aceleași date despre țări ca și calculatoarele noastre. Verificați o cifră în sursa oficială înainte să notați după ea.",
+      "q": {
+        "no_tax": "Există în {country} un TVA la nivel național sau o taxă similară?",
+        "standard_rate": "Care este cota standard de {tax} în {country}?",
+        "reduced_rates": "Ce cote reduse de {tax} are {country}?",
+        "tax_from_net": "Un preț fără {tax} este {net}. Cât este {tax} la o cotă de {rate} % și cât este totalul?",
+        "tax_from_gross": "Un preț cu {tax} de {rate} % este {gross}. Cât din el este {tax} și cât este prețul fără taxă?",
+        "registration": "Când trebuie o firmă din {country} să se înregistreze în scopuri de {tax}?",
+        "small_business": "Poate o firmă mică din {country} să rămână în afara {tax} și ce trebuie atunci să scrie pe facturi?",
+        "required_fields": "Enumerați elementele pe care trebuie să le conțină orice factură în {country}.",
+        "document_title": "Ce denumire trebuie să poarte o factură în {country}?",
+        "gapless": "Trebuie numerele facturilor din {country} să formeze o serie continuă?",
+        "retention": "Cât timp trebuie o firmă din {country} să-și păstreze facturile?",
+        "supply_date": "Trebuie o factură din {country} să indice, pe lângă data emiterii, și data livrării?",
+        "home_currency": "Facturați într-o monedă străină. Trebuie o factură din {country} să indice {tax} și în {currency}?",
+        "reverse_charge": "Ce trebuie să scrie pe o factură din {country} când taxa o plătește clientul (taxare inversă)?",
+        "customer_vat_id": "Trebuie o factură din {country} să conțină codul de TVA al clientului?",
+        "einvoicing": "De când trebuie firmele din {country} să-și trimită facturi electronice?"
+      },
+      "a": {
+        "no_tax": "Nu. {country} nu are o cotă națională unică: fie nu există o astfel de taxă, fie cotele sunt stabilite de state și regiuni.",
+        "standard_rate": "{rate} %",
+        "reduced_rates": "{rates}",
+        "reduced_rates_none": "Niciuna, doar cota standard.",
+        "tax_from_net": "{tax} este {amount}, totalul este {gross}.",
+        "tax_from_gross": "{tax} este {amount}, prețul fără taxă este {net}.",
+        "registration": "Când cifra ei de afaceri depășește {amount}.",
+        "small_business": "Da, sub {amount}. Pe factură scrie atunci: {note}",
+        "document_title": "„{title}”",
+        "gapless_yes": "Da, golurile în serie nu sunt permise.",
+        "gapless_no": "Nu, numerele trebuie să fie unice, dar golurile sunt permise.",
+        "retention": "{years, plural, one {# an} few {# ani} other {# de ani}}",
+        "supply_date_yes": "Da, data livrării este element obligatoriu.",
+        "supply_date_no": "Nu, data emiterii este suficientă.",
+        "home_currency_yes": "Da, {tax} trebuie indicată și în {currency}.",
+        "home_currency_no": "Nu, moneda facturii este suficientă.",
+        "customer_vat_id_yes": "Da, cel puțin pentru unii clienți (de exemplu o firmă din străinătate).",
+        "customer_vat_id_no": "Nu este printre elementele obligatorii, dar în practică se trece de obicei.",
+        "einvoicing_from": "De la {date}.",
+        "einvoicing_none": "O astfel de obligație nu există încă."
+      }
+    }
   },
   "coworkingPoster": {
     "title": "Afiș pentru coworking",

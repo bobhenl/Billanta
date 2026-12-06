@@ -3,10 +3,12 @@
 import { useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { CheckCircle2, RotateCcw } from 'lucide-react';
-import { invoiceChecklist, type ChecklistCountry, type ChecklistItemId, type ChecklistScenario } from '@faktur/cz-compliance';
+import { CHECKLIST_COUNTRIES, invoiceChecklist, type ChecklistCountry, type ChecklistItemId, type ChecklistScenario } from '@faktur/cz-compliance';
 import { toolCard } from '@/components/public-tools/fields';
 import { ChecklistGroups, ChecklistNotices, ScenarioPicker } from '@/components/public-tools/invoice-checklist-view';
 import { buttonClass } from '@/lib/ui-classes';
+import { useCountryParam } from '@/components/public-tools/country-select';
+import type { CountryOption } from '@/lib/tool-countries';
 import { cn } from '@/lib/utils';
 
 /**
@@ -15,7 +17,7 @@ import { cn } from '@/lib/utils';
  * ticks off their own invoice. Ticks are kept when the scenario changes,
  * so switching e.g. to reverse charge only adds what is new.
  */
-export function InvoiceRequirementsChecker({ defaultCountry }: { defaultCountry: ChecklistCountry }) {
+export function InvoiceRequirementsChecker({ defaultCountry, countries = [] }: { defaultCountry: ChecklistCountry; countries?: CountryOption[] }) {
   const t = useTranslations('tools.calculators.items.invoiceRequirements');
   const tc = useTranslations('tools.invoiceChecklist');
   const [scenario, setScenario] = useState<ChecklistScenario>({
@@ -25,6 +27,7 @@ export function InvoiceRequirementsChecker({ defaultCountry }: { defaultCountry:
     customer: 'business',
     reverseCharge: false
   });
+  useCountryParam<ChecklistCountry>(CHECKLIST_COUNTRIES, (country) => setScenario((s) => ({ ...s, country })));
   const [ticked, setTicked] = useState<Set<ChecklistItemId>>(new Set());
   const checklist = useMemo(() => invoiceChecklist(scenario), [scenario]);
 
@@ -44,7 +47,7 @@ export function InvoiceRequirementsChecker({ defaultCountry }: { defaultCountry:
       <form className={cn(toolCard, 'h-fit space-y-4 lg:sticky lg:top-24')} onSubmit={(e) => e.preventDefault()}>
         <h2 className="text-base font-semibold">{t('scenarioTitle')}</h2>
         {/* The normalised scenario, so impossible choices (a non-payer's simplified document) snap back. */}
-        <ScenarioPicker value={{ ...scenario, ...checklist.scenario }} onChange={setScenario} />
+        <ScenarioPicker value={{ ...scenario, ...checklist.scenario }} onChange={setScenario} countries={countries} />
       </form>
 
       <div className="min-w-0 space-y-6">
