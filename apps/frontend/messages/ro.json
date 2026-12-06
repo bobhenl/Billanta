@@ -3911,7 +3911,7 @@
     },
     "payoutImports": {
       "title": "Plăți de la platforme",
-      "description": "Un export din Tebex, BuiltByBit, voxel.shop, Herohero sau Forendors devine ciorne lunare de venituri și cheltuieli.",
+      "description": "Un export din Tebex, BuiltByBit, voxel.shop, Herohero, Forendors, Paddle sau Gumroad devine ciorne lunare de venituri și cheltuieli.",
       "readOnly": "Puteți vedea pagina, dar pentru import aveți nevoie de dreptul de a crea facturi și cheltuieli.",
       "platformLabel": "Platformă",
       "models": {
@@ -3939,6 +3939,14 @@
         "forendors": {
           "treatment": "Pe Forendors vindeți direct fanilor. Venitul înseamnă plățile fanilor, iar comisionul Forendors devine o cheltuială de la un furnizor ceh, cu TVA inclus.",
           "howTo": "Pe Forendors, descărcați prezentarea plăților lunii în CSV sau XLSX."
+        },
+        "paddle": {
+          "treatment": "Paddle vinde clienților dvs. în nume propriu și vă plătește partea dvs. Fiecare lună devine o ciornă de venit către Paddle pentru suma netă. Factura o emite Paddle în locul dvs. (o reverse invoice pentru fiecare plată), deci doar îi introduceți numărul.",
+          "howTo": "În Paddle, deschideți Reports, creați un raport payout reconciliation pentru lună și descărcați-l ca CSV. Rabaturile și comisioanele bancare ale plății sunt omise."
+        },
+        "gumroad": {
+          "treatment": "Din 2025, Gumroad vinde cumpărătorilor dvs. în nume propriu și vă plătește partea dvs. Fiecare lună devine o ciornă de venit către Gumroad, Inc. pentru suma netă în USD. Această factură o emiteți dvs.",
+          "howTo": "Pe Gumroad, deschideți Payouts și descărcați CSV-ul fiecărei plăți. Plățile prin PayPal și taxa de plată sunt omise."
         }
       },
       "howToTitle": "Cum obțineți exportul",
@@ -3954,7 +3962,8 @@
         "invalid_date": "Dată ilizibilă (rândurile {lines})",
         "invalid_amount": "Sumă ilizibilă (rândurile {lines})",
         "invalid_currency": "Monedă necunoscută (rândurile {lines})",
-        "missing_id": "Lipsește ID-ul plății (rândurile {lines})"
+        "missing_id": "Lipsește ID-ul plății (rândurile {lines})",
+        "payout_adjustment": "Taxe și ajustări ale plății, nu vânzări (rândurile {lines})"
       },
       "nothingNew": "Nimic nou de importat. Toate plățile din fișier sunt deja în Billanta.",
       "payments": "Plăți: {n}",

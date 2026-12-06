@@ -3911,7 +3911,7 @@
     },
     "payoutImports": {
       "title": "Wypłaty z platform",
-      "description": "Eksport z Tebex, BuiltByBit, voxel.shop, Herohero lub Forendors zamieniamy na miesięczne szkice przychodów i wydatków.",
+      "description": "Eksport z Tebex, BuiltByBit, voxel.shop, Herohero, Forendors, Paddle lub Gumroad zamieniamy na miesięczne szkice przychodów i wydatków.",
       "readOnly": "Możesz się rozejrzeć, ale do importu potrzebujesz uprawnień do tworzenia faktur i wydatków.",
       "platformLabel": "Platforma",
       "models": {
@@ -3939,6 +3939,14 @@
         "forendors": {
           "treatment": "Na Forendors sprzedajesz fanom bezpośrednio. Przychód to płatności fanów, a prowizja Forendors to wydatek od czeskiego dostawcy z VAT.",
           "howTo": "Na Forendors pobierz zestawienie płatności z miesiąca w CSV lub XLSX."
+        },
+        "paddle": {
+          "treatment": "Paddle sprzedaje Twoim klientom we własnym imieniu i wypłaca Ci Twój udział. Każdy miesiąc to jeden szkic przychodu dla Paddle na kwotę netto. Fakturę wystawia za Ciebie Paddle (reverse invoice do każdej wypłaty), więc tylko wpisujesz jej numer.",
+          "howTo": "W Paddle otwórz Reports, utwórz raport payout reconciliation za miesiąc i pobierz go jako CSV. Rabaty i opłaty bankowe od wypłaty pomijamy."
+        },
+        "gumroad": {
+          "treatment": "Od 2025 roku Gumroad sprzedaje Twoim kupującym we własnym imieniu i wypłaca Ci Twój udział. Każdy miesiąc to jeden szkic przychodu dla Gumroad, Inc. na kwotę netto w USD. Tę fakturę wystawiasz sam.",
+          "howTo": "Na Gumroad otwórz Payouts i pobierz CSV każdej wypłaty. Wypłaty przez PayPal i opłatę za wypłatę pomijamy."
         }
       },
       "howToTitle": "Jak zdobyć eksport",
@@ -3954,7 +3962,8 @@
         "invalid_date": "Nieczytelna data (wiersze {lines})",
         "invalid_amount": "Nieczytelna kwota (wiersze {lines})",
         "invalid_currency": "Nieznana waluta (wiersze {lines})",
-        "missing_id": "Brak ID płatności (wiersze {lines})"
+        "missing_id": "Brak ID płatności (wiersze {lines})",
+        "payout_adjustment": "Opłaty i korekty wypłaty, nie sprzedaż (wiersze {lines})"
       },
       "nothingNew": "Nie ma nic nowego do importu. Wszystkie płatności z pliku są już w Billanta.",
       "payments": "Płatności: {n}",

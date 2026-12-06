@@ -3911,7 +3911,7 @@
     },
     "payoutImports": {
       "title": "Pagamenti dalle piattaforme",
-      "description": "Un export da Tebex, BuiltByBit, voxel.shop, Herohero o Forendors diventa bozze mensili di entrate e spese.",
+      "description": "Un export da Tebex, BuiltByBit, voxel.shop, Herohero, Forendors, Paddle o Gumroad diventa bozze mensili di entrate e spese.",
       "readOnly": "Puoi guardare la pagina, ma per l'importazione serve il permesso di creare fatture e spese.",
       "platformLabel": "Piattaforma",
       "models": {
@@ -3939,6 +3939,14 @@
         "forendors": {
           "treatment": "Su Forendors vendi direttamente ai fan. L’entrata sono i pagamenti dei fan, e la commissione di Forendors diventa una spesa da un fornitore ceco con IVA inclusa.",
           "howTo": "Su Forendors, scarica il riepilogo dei pagamenti del mese in CSV o XLSX."
+        },
+        "paddle": {
+          "treatment": "Paddle vende ai tuoi clienti a proprio nome e ti versa la tua quota. Ogni mese diventa una bozza di entrata verso Paddle per l'importo netto. La fattura la emette Paddle al posto tuo (una reverse invoice per ogni pagamento), quindi registri solo il suo numero.",
+          "howTo": "In Paddle apri Reports, crea un report payout reconciliation del mese e scaricalo in CSV. Rimborsi di commissioni e spese bancarie del pagamento vengono saltati."
+        },
+        "gumroad": {
+          "treatment": "Dal 2025 Gumroad vende ai tuoi acquirenti a proprio nome e ti versa la tua quota. Ogni mese diventa una bozza di entrata verso Gumroad, Inc. per l'importo netto in USD. Questa fattura la emetti tu.",
+          "howTo": "Su Gumroad apri Payouts e scarica il CSV di ogni pagamento. I pagamenti tramite PayPal e la commissione di pagamento vengono saltati."
         }
       },
       "howToTitle": "Come ottenere l'export",
@@ -3954,7 +3962,8 @@
         "invalid_date": "Data illeggibile (righe {lines})",
         "invalid_amount": "Importo illeggibile (righe {lines})",
         "invalid_currency": "Valuta sconosciuta (righe {lines})",
-        "missing_id": "ID pagamento mancante (righe {lines})"
+        "missing_id": "ID pagamento mancante (righe {lines})",
+        "payout_adjustment": "Commissioni e rettifiche del pagamento, non vendite (righe {lines})"
       },
       "nothingNew": "Niente di nuovo da importare. Tutti i pagamenti del file sono già in Billanta.",
       "payments": "Pagamenti: {n}",

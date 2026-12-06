@@ -1,11 +1,13 @@
 import { CURRENCY_PATTERN, normalizeHeader, parseAmount, parseDate } from "../bank-reconciliation/csv-values";
+import { parseGumroadPayout, parsePaddleReport } from "./payout-layouts";
 import { PLATFORMS, type PayoutPlatform } from "./platforms";
 
 /**
  * Reads a platform's payment export (CSV or .xlsx, already split into
  * cells by `readTableFile`) into one row per payment.
  *
- * No platform documents its export columns, so every field is looked up by
+ * Paddle and Gumroad document their columns and are read by exact name
+ * (payout-layouts.ts). The others don't, so every field is looked up by
  * several header names, in English and Czech. A file without the needed
  * columns is refused with the list of what is missing rather than guessed.
  *
@@ -36,7 +38,8 @@ export interface PayoutRow {
 
 export interface PayoutSkip {
   line: number;
-  reason: "not_completed" | "withdrawal" | "duplicate_id" | "invalid_date" | "invalid_amount" | "invalid_currency" | "missing_id";
+  /** payout_adjustment: a fee or correction of the payout itself (SWIFT fee, rebate), not a sale. */
+  reason: "not_completed" | "withdrawal" | "payout_adjustment" | "duplicate_id" | "invalid_date" | "invalid_amount" | "invalid_currency" | "missing_id";
 }
 
 export type PayoutField = "id" | "date" | "amount" | "currency";
@@ -69,6 +72,8 @@ const cents = (amount: string) => Math.round(Number(amount) * 100);
 const money = (c: number) => (c / 100).toFixed(2);
 
 export function parsePayoutTable(platform: PayoutPlatform, table: string[][]): PayoutParseResult {
+  if (platform === "paddle") return parsePaddleReport(table);
+  if (platform === "gumroad") return parseGumroadPayout(table);
   const nonEmpty = table.filter((r) => r.some((c) => c.trim() !== ""));
   if (nonEmpty.length < 2) return { ok: false, error: "payout_import_empty" };
   const headerIndex = table.indexOf(nonEmpty[0]!);

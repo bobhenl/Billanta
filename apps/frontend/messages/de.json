@@ -3911,7 +3911,7 @@
     },
     "payoutImports": {
       "title": "Auszahlungen von Plattformen",
-      "description": "Aus einem Export von Tebex, BuiltByBit, voxel.shop, Herohero oder Forendors werden monatliche Entwürfe für Einnahmen und Ausgaben.",
+      "description": "Aus einem Export von Tebex, BuiltByBit, voxel.shop, Herohero, Forendors, Paddle oder Gumroad werden monatliche Entwürfe für Einnahmen und Ausgaben.",
       "readOnly": "Sie können sich umsehen, für den Import brauchen Sie aber das Recht, Rechnungen und Ausgaben anzulegen.",
       "platformLabel": "Plattform",
       "models": {
@@ -3939,6 +3939,14 @@
         "forendors": {
           "treatment": "Auf Forendors verkaufen Sie direkt an Fans. Einnahme sind die Zahlungen der Fans, die Provision von Forendors wird eine Ausgabe von einem tschechischen Lieferanten inkl. MwSt.",
           "howTo": "Laden Sie auf Forendors die Zahlungsübersicht des Monats als CSV oder XLSX herunter."
+        },
+        "paddle": {
+          "treatment": "Paddle verkauft im eigenen Namen an Ihre Kunden und zahlt Ihnen Ihren Anteil aus. Jeder Monat wird ein Einnahmenentwurf an Paddle über den Nettobetrag. Die Rechnung stellt Paddle für Sie aus (eine Gutschrift, „reverse invoice“, zu jeder Auszahlung), Sie erfassen nur deren Nummer.",
+          "howTo": "Erstellen Sie in Paddle unter Reports einen Payout-Reconciliation-Bericht für den Monat und laden Sie ihn als CSV herunter. Rabatte und Bankgebühren der Auszahlung werden übersprungen."
+        },
+        "gumroad": {
+          "treatment": "Seit 2025 verkauft Gumroad im eigenen Namen an Ihre Käufer und zahlt Ihnen Ihren Anteil aus. Jeder Monat wird ein Einnahmenentwurf an Gumroad, Inc. über den Nettobetrag in USD. Diese Rechnung stellen Sie selbst aus.",
+          "howTo": "Öffnen Sie auf Gumroad die Payouts und laden Sie zu jeder Auszahlung die CSV herunter. PayPal-Auszahlungen und die Auszahlungsgebühr werden übersprungen."
         }
       },
       "howToTitle": "So erhalten Sie den Export",
@@ -3954,7 +3962,8 @@
         "invalid_date": "Unlesbares Datum (Zeilen {lines})",
         "invalid_amount": "Unlesbarer Betrag (Zeilen {lines})",
         "invalid_currency": "Unbekannte Währung (Zeilen {lines})",
-        "missing_id": "Keine Zahlungs-ID (Zeilen {lines})"
+        "missing_id": "Keine Zahlungs-ID (Zeilen {lines})",
+        "payout_adjustment": "Gebühren und Korrekturen der Auszahlung, keine Verkäufe (Zeilen {lines})"
       },
       "nothingNew": "Nichts Neues zu importieren. Alle Zahlungen der Datei sind schon in Billanta.",
       "payments": "Zahlungen: {n}",

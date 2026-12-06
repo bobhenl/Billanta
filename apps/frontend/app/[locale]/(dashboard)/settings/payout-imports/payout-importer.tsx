@@ -16,7 +16,9 @@ const PLATFORMS = [
   { id: 'builtbybit', label: 'BuiltByBit', model: 'mor' },
   { id: 'voxel', label: 'voxel.shop', model: 'unclear' },
   { id: 'herohero', label: 'Herohero', model: 'direct' },
-  { id: 'forendors', label: 'Forendors', model: 'direct' }
+  { id: 'forendors', label: 'Forendors', model: 'direct' },
+  { id: 'paddle', label: 'Paddle', model: 'mor' },
+  { id: 'gumroad', label: 'Gumroad', model: 'mor' }
 ] as const;
 type Platform = (typeof PLATFORMS)[number]['id'];
 
@@ -50,7 +52,7 @@ type Preview = {
 
 export type PendingSelfBilled = { id: string; platform: string; period: string; currency: string; amount: string };
 
-const SKIP_REASONS = ['not_completed', 'withdrawal', 'duplicate_id', 'invalid_date', 'invalid_amount', 'invalid_currency', 'missing_id'] as const;
+const SKIP_REASONS = ['not_completed', 'withdrawal', 'payout_adjustment', 'duplicate_id', 'invalid_date', 'invalid_amount', 'invalid_currency', 'missing_id'] as const;
 const KNOWN_ERRORS = [
   'payout_import_empty',
   'payout_import_unknown_platform',

@@ -1,0 +1,12 @@
+Type,Date,Purchase ID,Item Name,Buyer Name,Buyer Email,Taxes ($),Shipping ($),Sale Price ($),Gumroad Fees ($),Net Total ($)
+Sale,2026-10-02,gfxAAA0001==,Pixel Texture Pack,Test Buyer,buyer1@example.test,0.0,0.0,10.0,1.3,8.7
+Sale,2026-10-05,gfxBBB0002==,Pixel Texture Pack,Test Buyer,buyer2@example.test,0.0,0.0,20.0,2.3,17.7
+Sale,2026-10-06,gfxDDD0004==,Lobby Map,Test Buyer,buyer4@example.test,0.0,0.0,15.0,1.95,13.05
+Full Refund,2026-10-09,gfxAAA0001==,Pixel Texture Pack,Test Buyer,buyer1@example.test,-0.0,-0.0,-10.0,-1.3,-8.7
+Chargeback,2026-10-12,gfxCCC0003==,Lobby Map,Test Buyer,buyer3@example.test,-0.0,-0.0,-5.0,-0.75,-4.25
+Credit,2026-10-15,gfxCCC0003==,,,,,,,,4.25
+PayPal Payouts,2026-10-16,,"PayPal sales (and their Gumroad fees) are settled by PayPal directly; this line removes their net amount so they don't count toward this payout.",,,,,-13.05,,-13.05
+Payout Fee,2026-10-16,,,,,,,,2.0,-2.0
+Subtotal - activity paid out by Gumroad,,,,,,0.0,0.0,29.25,2.3,26.95
+Subtotal - PayPal sales (paid out by PayPal; nets to zero here),,,,,,0.0,0.0,1.95,1.95,0.0
+Totals,,,,,,0.0,0.0,16.2,4.25,9.9

@@ -11,7 +11,7 @@
  * - `unclear`: the terms don't say who the seller is. Drafts follow the
  *   `direct` reading, with a note that explains the other one.
  */
-export const PAYOUT_PLATFORMS = ["tebex", "builtbybit", "voxel", "herohero", "forendors"] as const;
+export const PAYOUT_PLATFORMS = ["tebex", "builtbybit", "voxel", "herohero", "forendors", "paddle", "gumroad"] as const;
 export type PayoutPlatform = (typeof PAYOUT_PLATFORMS)[number];
 
 export const isPayoutPlatform = (v: unknown): v is PayoutPlatform => typeof v === "string" && (PAYOUT_PLATFORMS as readonly string[]).includes(v);
@@ -52,4 +52,9 @@ export const PLATFORMS: Record<PayoutPlatform, PlatformInfo> = {
     commissionVatIncluded: 21,
     defaultCurrency: "CZK",
   },
+  // Paddle resells as Paddle.com Inc. to US buyers and as Paddle.com Market Limited to everyone else;
+  // its reverse invoice for the payout says which one the creator supplied (see the review note).
+  paddle: { label: "Paddle", model: "mor", selfBilled: true, party: { legalName: "Paddle.com Market Limited", country: "GB" } },
+  // Merchant of record (reseller) since 1 January 2025. The payout report is in USD.
+  gumroad: { label: "Gumroad", model: "mor", selfBilled: false, party: { legalName: "Gumroad, Inc.", country: "US" }, defaultCurrency: "USD" },
 };

@@ -3911,7 +3911,7 @@
     },
     "payoutImports": {
       "title": "Platform payouts",
-      "description": "Turn a Tebex, BuiltByBit, voxel.shop, Herohero or Forendors export into monthly income and expense drafts.",
+      "description": "Turn a Tebex, BuiltByBit, voxel.shop, Herohero, Forendors, Paddle or Gumroad export into monthly income and expense drafts.",
       "readOnly": "You can look around, but importing needs permission to create invoices and expenses.",
       "platformLabel": "Platform",
       "models": {
@@ -3939,6 +3939,14 @@
         "forendors": {
           "treatment": "On Forendors you sell to fans directly. Income is the fan payments and the Forendors commission becomes an expense from a Czech supplier with VAT included.",
           "howTo": "On Forendors, download the overview of payments for the month as CSV or XLSX."
+        },
+        "paddle": {
+          "treatment": "Paddle sells to your customers in its own name and pays you your share. Each month becomes one income draft to Paddle for the net amount. Paddle issues that invoice for you (a reverse invoice for each payout), so you record its number instead of issuing your own.",
+          "howTo": "In Paddle, open Reports, create a payout reconciliation report for the month and download it as CSV. Rebates and bank fees on the payout are skipped."
+        },
+        "gumroad": {
+          "treatment": "Since 2025 Gumroad sells to your buyers in its own name and pays you your share. Each month becomes one income draft to Gumroad, Inc. for the net amount in USD. You issue this invoice yourself.",
+          "howTo": "On Gumroad, open Payouts and download the CSV of each payout. PayPal payouts and the payout fee are skipped."
         }
       },
       "howToTitle": "How to get the export",
@@ -3954,7 +3962,8 @@
         "invalid_date": "Unreadable date (lines {lines})",
         "invalid_amount": "Unreadable amount (lines {lines})",
         "invalid_currency": "Unknown currency (lines {lines})",
-        "missing_id": "No payment ID (lines {lines})"
+        "missing_id": "No payment ID (lines {lines})",
+        "payout_adjustment": "Payout fees and adjustments, not sales (lines {lines})"
       },
       "nothingNew": "Nothing new to import. All payments in the file are already in Billanta.",
       "payments": "Payments: {n}",

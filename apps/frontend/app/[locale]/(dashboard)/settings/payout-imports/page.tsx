@@ -13,8 +13,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * Settings → Výplaty z platforem: a Tebex, BuiltByBit, voxel.shop, Herohero
- * or Forendors export becomes invoice and expense drafts per month
+ * Settings → Výplaty z platforem: a Tebex, BuiltByBit, voxel.shop, Herohero,
+ * Forendors, Paddle or Gumroad export becomes invoice and expense drafts per month
  * (backend `src/payout-imports/`, docs/payout-imports.md).
  */
 export default async function PayoutImportsPage() {

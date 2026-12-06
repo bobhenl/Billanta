@@ -101,6 +101,10 @@ const TEXT = {
     morLine: (party: string, p: string) => `Digitální obsah dodaný společnosti ${party} (obchodní cena), ${p}`,
     morNote: (label: string) =>
       `Samofakturace: ${label === "BuiltByBit" ? "u prodejů přes BuiltByBit je obchodníkem Tebex, který" : "Tebex"} vystavuje doklad za toto plnění ve vaší Tebex Wallet. Nevystavujte ho pod vlastním číslem. Zkontrolujte, že doklad uvádí vás jako dodavatele a že částka sedí, a zapište ho s číslem dokladu od Tebexu. Poplatky platformy jsou marže Tebexu, ne váš výdaj.`,
+    paddleNote:
+      "Samofakturace: Paddle ke každé výplatě vystavuje reverse invoice, tedy doklad za vaše plnění. Nevystavujte ho pod vlastním číslem. Zkontrolujte, že uvádí vás jako dodavatele a že částka sedí, a zapište ho s číslem dokladu od Paddle. Kupujícím v USA přeprodává Paddle.com Inc.; pokud doklad vystavila jiná společnost Paddle, opravte odběratele. Poplatky Paddle jsou jeho marže, ne váš výdaj.",
+    gumroadNote:
+      "Gumroad je od 1. 1. 2025 obchodník (merchant of record): obsah od vás kupuje a prodává dál. Příjmem je čistá částka, kterou vám vyplácí, a fakturu na ni vystavujete vy společnosti Gumroad, Inc. Poplatky Gumroadu jsou jeho marže, ne váš výdaj. Prodeje z doby před rokem 2025 probíhaly jinak (prodávali jste vy); ty zkontrolujte s účetní zvlášť.",
     outside: "Místo plnění mimo tuzemsko (§ 9 odst. 1 zákona o DPH).",
     fans: (label: string, platform: PayoutPlatform) => `${label} – ${platform === "forendors" ? "podporovatelé" : platform === "voxel" ? "kupující" : "předplatitelé"} (souhrn)`,
     directLine: (label: string, p: string) => `Platby fanoušků přes ${label}, ${p}`,
@@ -123,6 +127,10 @@ const TEXT = {
     morLine: (party: string, p: string) => `Digitálny obsah dodaný spoločnosti ${party} (obchodná cena), ${p}`,
     morNote: (label: string) =>
       `Samofakturácia: ${label === "BuiltByBit" ? "pri predajoch cez BuiltByBit je obchodníkom Tebex, ktorý" : "Tebex"} vystavuje doklad za toto plnenie vo vašej Tebex Wallet. Nevystavujte ho pod vlastným číslom. Skontrolujte, či doklad uvádza vás ako dodávateľa a či suma sedí, a zapíšte ho s číslom dokladu od Tebexu. Poplatky platformy sú marža Tebexu, nie váš výdavok.`,
+    paddleNote:
+      "Samofakturácia: Paddle ku každej výplate vystavuje reverse invoice, teda doklad za vaše plnenie. Nevystavujte ho pod vlastným číslom. Skontrolujte, či uvádza vás ako dodávateľa a či suma sedí, a zapíšte ho s číslom dokladu od Paddle. Kupujúcim v USA predáva Paddle.com Inc.; ak doklad vystavila iná spoločnosť Paddle, opravte odberateľa. Poplatky Paddle sú jeho marža, nie váš výdavok.",
+    gumroadNote:
+      "Gumroad je od 1. 1. 2025 obchodníkom (merchant of record): obsah od vás kupuje a predáva ďalej. Príjmom je čistá suma, ktorú vám vypláca, a faktúru na ňu vystavujete vy spoločnosti Gumroad, Inc. Poplatky Gumroadu sú jeho marža, nie váš výdavok. Predaje spred roka 2025 prebiehali inak (predávali ste vy); tie skontrolujte s účtovníkom zvlášť.",
     outside: "Miesto dodania mimo tuzemska (§ 9 ods. 1 zákona o DPH).",
     fans: (label: string, platform: PayoutPlatform) => `${label} – ${platform === "forendors" ? "podporovatelia" : platform === "voxel" ? "kupujúci" : "predplatitelia"} (súhrn)`,
     directLine: (label: string, p: string) => `Platby fanúšikov cez ${label}, ${p}`,
@@ -145,6 +153,10 @@ const TEXT = {
     morLine: (party: string, p: string) => `Digital content supplied to ${party} (trade price), ${p}`,
     morNote: (label: string) =>
       `Self-billing: ${label === "BuiltByBit" ? "for BuiltByBit sales the merchant is Tebex, which" : "Tebex"} prepares the invoice for this supply in your Tebex Wallet. Don't issue it under your own number. Check that it names you as the supplier and that the amount matches, then record it with Tebex's invoice number. The platform fees are Tebex's margin, not your expense.`,
+    paddleNote:
+      "Self-billing: Paddle issues a reverse invoice for every payout, which is the invoice for your supply. Don't issue it under your own number. Check that it names you as the supplier and that the amount matches, then record it with Paddle's invoice number. Paddle.com Inc. resells to US buyers; if another Paddle company issued the invoice, change the customer. Paddle's fees are its margin, not your expense.",
+    gumroadNote:
+      "Since 1 January 2025 Gumroad is the merchant of record: it buys the content from you and resells it. Your income is the net amount it pays you, and you invoice it to Gumroad, Inc. Gumroad's fees are its margin, not your expense. Sales from before 2025 worked differently (you were the seller); check those with your accountant separately.",
     outside: "Place of supply outside the Czech Republic (Section 9(1) of the VAT Act).",
     fans: (label: string, platform: PayoutPlatform) => `${label} – ${platform === "forendors" ? "supporters" : platform === "voxel" ? "buyers" : "subscribers"} (summary)`,
     directLine: (label: string, p: string) => `Fan payments through ${label}, ${p}`,
@@ -207,7 +219,7 @@ export function buildPayoutPlan(platform: PayoutPlatform, rows: PayoutRow[], ctx
             selfBilled: info.selfBilled,
             customer: { ...info.party, isPerson: false },
             description: t.morLine(info.party.legalName, p),
-            note: t.morNote(info.label) + skNote,
+            note: (platform === "paddle" ? t.paddleNote : platform === "gumroad" ? t.gumroadNote : t.morNote(info.label)) + skNote,
             noteBelow: cz && ctx.vatStatus !== "non_payer" ? t.outside : null,
             vatRate: cz && ctx.vatStatus === "payer" ? 0 : null,
           };

@@ -3911,7 +3911,7 @@
     },
     "payoutImports": {
       "title": "Platformkifizetések",
-      "description": "A Tebex, BuiltByBit, voxel.shop, Herohero vagy Forendors exportjából havi bevétel- és kiadástervezetek lesznek.",
+      "description": "A Tebex, BuiltByBit, voxel.shop, Herohero, Forendors, Paddle vagy Gumroad exportjából havi bevétel- és kiadástervezetek lesznek.",
       "readOnly": "Körülnézhet, de az importhoz számla- és kiadás-létrehozási jog kell.",
       "platformLabel": "Platform",
       "models": {
@@ -3939,6 +3939,14 @@
         "forendors": {
           "treatment": "A Forendors-on közvetlenül a rajongóknak ad el. A bevétel a rajongók befizetései, a Forendors jutaléka pedig kiadás egy cseh szállítótól, áfával.",
           "howTo": "A Forendors-on töltse le a hónap fizetési áttekintését CSV vagy XLSX formátumban."
+        },
+        "paddle": {
+          "treatment": "A Paddle saját nevében ad el a vevőinek, és kifizeti az ön részét. Minden hónapból egy bevételtervezet lesz a Paddle felé a nettó összegre. A számlát a Paddle állítja ki ön helyett (minden kifizetéshez egy reverse invoice), így csak a számát rögzíti.",
+          "howTo": "A Paddle Reports részében készítsen a hónapra payout reconciliation riportot, és töltse le CSV-ként. A kifizetéshez tartozó visszatérítéseket és banki díjakat kihagyjuk."
+        },
+        "gumroad": {
+          "treatment": "2025 óta a Gumroad saját nevében ad el a vevőinek, és kifizeti az ön részét. Minden hónapból egy bevételtervezet lesz a Gumroad, Inc. felé a nettó USD összegre. Ezt a számlát ön állítja ki.",
+          "howTo": "A Gumroadon nyissa meg a Payouts oldalt, és minden kifizetéshez töltse le a CSV-t. A PayPal-kifizetéseket és a kifizetési díjat kihagyjuk."
         }
       },
       "howToTitle": "Hogyan szerezze be az exportot",
@@ -3954,7 +3962,8 @@
         "invalid_date": "Olvashatatlan dátum (sorok {lines})",
         "invalid_amount": "Olvashatatlan összeg (sorok {lines})",
         "invalid_currency": "Ismeretlen pénznem (sorok {lines})",
-        "missing_id": "Nincs fizetési azonosító (sorok {lines})"
+        "missing_id": "Nincs fizetési azonosító (sorok {lines})",
+        "payout_adjustment": "A kifizetés díjai és korrekciói, nem eladások (sorok {lines})"
       },
       "nothingNew": "Nincs új importálnivaló. A fájl minden fizetése már a Billantában van.",
       "payments": "Fizetések: {n}",

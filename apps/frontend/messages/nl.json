@@ -3911,7 +3911,7 @@
     },
     "payoutImports": {
       "title": "Uitbetalingen van platforms",
-      "description": "Een export van Tebex, BuiltByBit, voxel.shop, Herohero of Forendors wordt maandelijkse concepten voor inkomsten en uitgaven.",
+      "description": "Een export van Tebex, BuiltByBit, voxel.shop, Herohero, Forendors, Paddle of Gumroad wordt maandelijkse concepten voor inkomsten en uitgaven.",
       "readOnly": "Je kunt rondkijken, maar voor importeren heb je het recht nodig om facturen en uitgaven aan te maken.",
       "platformLabel": "Platform",
       "models": {
@@ -3939,6 +3939,14 @@
         "forendors": {
           "treatment": "Op Forendors verkoop je direct aan fans. De inkomsten zijn de betalingen van fans, en de commissie van Forendors wordt een uitgave van een Tsjechische leverancier inclusief btw.",
           "howTo": "Download op Forendors het betalingsoverzicht van de maand als CSV of XLSX."
+        },
+        "paddle": {
+          "treatment": "Paddle verkoopt op eigen naam aan je klanten en betaalt jouw deel uit. Elke maand wordt één inkomstenconcept aan Paddle voor het nettobedrag. Paddle maakt de factuur voor je (een reverse invoice bij elke uitbetaling), je vult alleen het nummer in.",
+          "howTo": "Maak in Paddle onder Reports een payout reconciliation-rapport voor de maand en download het als CSV. Kortingen en bankkosten op de uitbetaling worden overgeslagen."
+        },
+        "gumroad": {
+          "treatment": "Sinds 2025 verkoopt Gumroad op eigen naam aan je kopers en betaalt jouw deel uit. Elke maand wordt één inkomstenconcept aan Gumroad, Inc. voor het nettobedrag in USD. Deze factuur maak je zelf.",
+          "howTo": "Open op Gumroad Payouts en download bij elke uitbetaling de CSV. PayPal-uitbetalingen en de uitbetalingskosten worden overgeslagen."
         }
       },
       "howToTitle": "Zo krijg je de export",
@@ -3954,7 +3962,8 @@
         "invalid_date": "Onleesbare datum (regels {lines})",
         "invalid_amount": "Onleesbaar bedrag (regels {lines})",
         "invalid_currency": "Onbekende valuta (regels {lines})",
-        "missing_id": "Geen betalings-ID (regels {lines})"
+        "missing_id": "Geen betalings-ID (regels {lines})",
+        "payout_adjustment": "Kosten en correcties van de uitbetaling, geen verkopen (regels {lines})"
       },
       "nothingNew": "Niets nieuws om te importeren. Alle betalingen uit het bestand staan al in Billanta.",
       "payments": "Betalingen: {n}",

@@ -3911,7 +3911,7 @@
     },
     "payoutImports": {
       "title": "Výplaty z platforem",
-      "description": "Export z Tebexu, BuiltByBitu, voxel.shopu, Herohera nebo Forendors převedeme na měsíční koncepty příjmů a výdajů.",
+      "description": "Export z Tebexu, BuiltByBitu, voxel.shopu, Herohera, Forendors, Paddlu nebo Gumroadu převedeme na měsíční koncepty příjmů a výdajů.",
       "readOnly": "Stránku si můžete prohlédnout, ale k importu potřebujete oprávnění vytvářet faktury a výdaje.",
       "platformLabel": "Platforma",
       "models": {
@@ -3939,6 +3939,14 @@
         "forendors": {
           "treatment": "Na Forendors prodáváte fanouškům přímo. Příjem jsou platby fanoušků a provize Forendors je výdaj od českého dodavatele včetně DPH.",
           "howTo": "Na Forendors si stáhněte přehled plateb za měsíc v CSV nebo XLSX."
+        },
+        "paddle": {
+          "treatment": "Paddle prodává zákazníkům svým jménem a vyplácí vám váš podíl. Z každého měsíce vznikne jeden koncept příjmu vůči Paddlu na čistou částku. Fakturu za vás vystavuje Paddle (ke každé výplatě tzv. reverse invoice), takže jen zapíšete její číslo a nevystavujete vlastní.",
+          "howTo": "V Paddlu v sekci Reports vytvořte za měsíc report Payout reconciliation a stáhněte ho jako CSV. Rebaty a bankovní poplatky k výplatě přeskočíme."
+        },
+        "gumroad": {
+          "treatment": "Od roku 2025 Gumroad prodává kupujícím svým jménem a vyplácí vám váš podíl. Z každého měsíce vznikne jeden koncept příjmu vůči Gumroad, Inc. na čistou částku v USD. Tuto fakturu vystavujete vy.",
+          "howTo": "Na Gumroadu otevřete Payouts a u každé výplaty stáhněte CSV. Výplaty přes PayPal a poplatek za výplatu přeskočíme."
         }
       },
       "howToTitle": "Jak získat export",
@@ -3954,7 +3962,8 @@
         "invalid_date": "Nečitelné datum (řádky {lines})",
         "invalid_amount": "Nečitelná částka (řádky {lines})",
         "invalid_currency": "Neznámá měna (řádky {lines})",
-        "missing_id": "Chybí ID platby (řádky {lines})"
+        "missing_id": "Chybí ID platby (řádky {lines})",
+        "payout_adjustment": "Poplatky a úpravy výplaty, ne prodeje (řádky {lines})"
       },
       "nothingNew": "Není co importovat. Všechny platby ze souboru už v Billantě jsou.",
       "payments": "{n, plural, one {# platba} few {# platby} other {# plateb}}",

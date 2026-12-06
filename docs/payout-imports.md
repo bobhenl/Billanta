@@ -8,11 +8,13 @@ them out, sees a preview, and confirms. Billanta creates **drafts only**
 id goes into `payout_import_rows`, so a second upload of the same export, or
 an overlapping one, creates nothing for rows already imported.
 
-The research below was done on 2026-12-05 from the platforms' public pages.
-None of them documents the column layout of its export, so the parsers read
-columns by name with several aliases each (see `payout-csv.ts`) and the
-fixtures in `src/payout-imports/fixtures/` are made up. Check the first real
-export of each platform against them.
+The research below was done on 2026-12-05 and 2026-12-06 from the platforms'
+public pages. Paddle and Gumroad document the columns of their export, so
+their parsers read those exact columns (`payout-layouts.ts`) and refuse a
+file without them. The other platforms don't, so their parsers read columns
+by name with several aliases each (`payout-csv.ts`). All fixtures in
+`src/payout-imports/fixtures/` are made up; check the first real export of
+each platform against them.
 
 ## Who sells to whom
 
@@ -23,6 +25,11 @@ export of each platform against them.
 | voxel.shop | **Unclear** | Buyers or Voxel Game Services LLC (US) | Income draft (summary of sales) and an expense draft for the platform and processor fees, both with a review note |
 | Herohero | Not a merchant of record | Subscribers (B2C) | Income draft (monthly summary of subscriber payments) and an expense draft for Herohero's commission |
 | Forendors | Not a merchant of record | Supporters (B2C) | Income draft (monthly summary) and an expense draft for Forendors' commission |
+| Paddle | Merchant of record (reseller), self-billing | Paddle.com Market Limited (UK), Paddle.com Inc. (US) for US buyers | Income draft to Paddle, marked self-billed, like Tebex |
+| Gumroad | Merchant of record (reseller) since 2025 | Gumroad, Inc. (US) | Income draft to Gumroad, Inc. at the net amount in USD, issued by the creator |
+| PayNow | Merchant of record (commercial agent) | PayNow Services, Inc. (US) | None yet: needs a sample export |
+| CraftingStore | Not a merchant of record; money goes straight to the creator's own gateway | Buyers | None: sales come through the creator's PayPal, Stripe or Mollie |
+| Lemon Squeezy | Merchant of record, closing on 2027-03-31 | – | None: the export has no fee or net column |
 | Stripe, PayPal | Payment providers | – | Already covered by Banka (API sync and CSV upload, `src/bank-reconciliation`) |
 
 ### Tebex
@@ -138,6 +145,91 @@ from NEBUDE s.r.o. at 21 % VAT included), with a note that supporters who got
 an invoice from Forendors' system in the creator's name must not get a second
 one.
 
+### Paddle
+
+- Paddle's terms make it a reseller: the supplier appoints Paddle to resell
+  its products, Paddle is the seller to the buyer, and the supplier must not
+  invoice buyers (§ 2.1, § 4.1, § 10.1). The reselling company is Paddle.com
+  Inc. (US) for US buyers, Paddle Payments Limited (Ireland, 572448) for
+  suppliers in the UK and Isle of Man, and Paddle.com Market Limited
+  (England and Wales, 08172165, 30 Old Bailey, London EC4M 7AU) otherwise.
+  § 7.3 agrees to self-billed invoicing of the supplier fees. Payouts in USD,
+  EUR, GBP, CAD or AUD. <https://www.paddle.com/legal/terms>
+- The creator does not invoice Paddle: Paddle issues a "reverse invoice" for
+  every payout, and the creator should not charge Paddle VAT.
+  <https://www.paddle.com/help/manage/get-paid/do-i-need-to-invoice-paddle-for-my-payout>,
+  <https://www.paddle.com/help/manage/get-paid/should-i-charge-paddle-vattax-for-payouts>
+- The payout reconciliation report is documented column by column: one row
+  per balance movement (`sale`, `refund`, `credit`, `chargeback`,
+  `chargeback_reverse`, `chargeback_warning`, `chargeback_warning_reverse`,
+  `rebate`, `swift_fee`), a `direction` of `in` or `out`, amounts in the
+  balance currency, dates in UTC.
+  <https://developer.paddle.com/build/reports/payout-reconciliation>
+
+What Billanta does: like Tebex. The amount is `balance_movement_in_balance_currency`
+with the sign from `direction`; gross is `total_gross_in_balance_currency`,
+tax `tax_in_balance_currency`, and the fee is what is left. `rebate` and
+`swift_fee` rows belong to the payout, not to a sale, and are skipped. A
+refund shares its sale's `transaction_id`, so the row id adds the
+`adjustment_id` (or the movement type). The customer is Paddle.com Market
+Limited; the review note says to change it if the reverse invoice comes from
+Paddle.com Inc.
+
+### Gumroad
+
+- Gumroad, Inc. (548 Market St, PMB 41309, San Francisco, CA 94104). Under
+  its terms the creator appoints Gumroad as a reseller, Gumroad is the
+  merchant of record and the creator must not invoice buyers (§ 1.1, § 6.1);
+  Gumroad keeps its fee and pays the rest in USD (§ 6.4, § 9). Nothing says
+  that Gumroad issues invoices on the creator's behalf, so the creator
+  invoices Gumroad. <https://gumroad.com/terms>
+- Merchant of record since 1 January 2025; creators report the sales as
+  sales to a retailer for resale. Gumroad handles EU and UK VAT.
+  <https://gumroad.com/taxes>, <https://gumroad.com/help/article/10-dealing-with-vat>
+- Each payout on the Payouts page has a CSV, with dates in UTC.
+  <https://gumroad.com/help/article/269-balance-page>. Its columns are
+  `Type, Date, Purchase ID, Item Name, Buyer Name, Buyer Email, Taxes ($),
+  Shipping ($), Sale Price ($), Gumroad Fees ($), Net Total ($)`, followed by
+  subtotal and total rows. Gumroad's own source code is public and defines
+  them: <https://github.com/antiwork/gumroad> (`app/services/exports/payouts/`).
+
+What Billanta does: an income draft per month to Gumroad, Inc. at the net
+amount (`Net Total ($)`), not self-billed. Refunds, chargebacks and credits
+are separate rows with their own id (type + purchase + date). PayPal and
+Stripe Connect payout rows are skipped as withdrawals; "Payout Fee" and
+"Technical Adjustment" belong to the payout and are skipped too. The
+`Taxes ($)` column is the creator's own sales tax from before 2025, so tax is
+taken as zero. Sales from before 2025 (creator as the seller) get a note to
+check them separately.
+
+### Researched, not imported
+
+- **PayNow** (paynow.gg): PayNow Services, Inc., a Pennsylvania corporation
+  (West Chester, PA, US). The creator agreement makes PayNow the merchant of
+  record and the creator's commercial agent, and PayNow collects and remits
+  the taxes. Nothing mentions self-billing. Payouts settle in the store's
+  currency. <https://paynow.gg/legal/creator-agreement>. The dashboard
+  exports transactions as CSV (Billing → Payouts → Transactions → Export),
+  but the columns are not documented; the screen shows ID, Type,
+  Description, Amount, Completed At and a breakdown into gross, taxes,
+  gateway fees, platform fees and net.
+  <https://docs.paynow.gg/guides/payments-and-payouts/transactions/>.
+  Needs a sample export before a parser is written.
+- **CraftingStore** (craftingstore.net): CloudProtected, trading as
+  CraftingStore, Netherlands, KvK 73584088. Payments go straight to the
+  creator's own PayPal, Stripe or Mollie account; CraftingStore is never in
+  the middle and charges a monthly plan, not a commission.
+  <https://craftingstore.net/terms>,
+  <https://craftingstore-docs.pages.dev/payment-gateways/how-do-payments-work>.
+  Nothing to import: the sales are in Banka through the gateway, and the plan
+  is an ordinary expense.
+- **Lemon Squeezy**: merchant of record, but closed to new sign-ups and
+  shutting down on 2027-03-31. The orders export lists price, discount, tax
+  and total, but no fees, net or refund status, so the income can't be
+  worked out from it. <https://docs.lemonsqueezy.com/help/orders/exporting-orders>
+- **Ko-fi, Patreon**: not researched yet. Ko-fi pays into the creator's own
+  PayPal or Stripe, so its sales are probably already in Banka.
+
 ### API connections
 
 None was built. Tebex's plugin API lists gross payments, not the trade price
@@ -156,4 +248,9 @@ connected in Banka.
 3. voxel.shop: ask Voxel who the seller of record is (and whether they
    collect VAT). The import defaults to the agent reading.
 4. Stripe Managed Payments (Stripe as merchant of record, with a self-billed
-   invoice) is not covered by Banka. Needed?
+   invoice) is not covered by Banka. Needed? It is also where Lemon Squeezy
+   sellers are moving.
+5. PayNow: a real transactions export (fake the buyer data if needed) would
+   let us add PayNow the same way as Paddle.
+6. Paddle: check one reverse invoice. Which Paddle company issues it, and
+   does it carry its own number?

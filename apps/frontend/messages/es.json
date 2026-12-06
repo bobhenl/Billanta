@@ -3911,7 +3911,7 @@
     },
     "payoutImports": {
       "title": "Pagos de plataformas",
-      "description": "Un export de Tebex, BuiltByBit, voxel.shop, Herohero o Forendors se convierte en borradores mensuales de ingresos y gastos.",
+      "description": "Un export de Tebex, BuiltByBit, voxel.shop, Herohero, Forendors, Paddle o Gumroad se convierte en borradores mensuales de ingresos y gastos.",
       "readOnly": "Puedes ver la página, pero para importar necesitas permiso para crear facturas y gastos.",
       "platformLabel": "Plataforma",
       "models": {
@@ -3939,6 +3939,14 @@
         "forendors": {
           "treatment": "En Forendors vendes directamente a los fans. El ingreso son los pagos de los fans, y la comisión de Forendors pasa a ser un gasto de un proveedor checo con IVA incluido.",
           "howTo": "En Forendors, descarga el resumen de pagos del mes en CSV o XLSX."
+        },
+        "paddle": {
+          "treatment": "Paddle vende a tus clientes en su propio nombre y te paga tu parte. Cada mes se convierte en un borrador de ingreso a Paddle por el importe neto. Paddle emite la factura por ti (una reverse invoice por cada pago), así que solo anotas su número.",
+          "howTo": "En Paddle, abre Reports, crea un informe de payout reconciliation del mes y descárgalo en CSV. Los reembolsos de comisiones y las comisiones bancarias del pago se omiten."
+        },
+        "gumroad": {
+          "treatment": "Desde 2025 Gumroad vende a tus compradores en su propio nombre y te paga tu parte. Cada mes se convierte en un borrador de ingreso a Gumroad, Inc. por el importe neto en USD. Esta factura la emites tú.",
+          "howTo": "En Gumroad, abre Payouts y descarga el CSV de cada pago. Los pagos por PayPal y la comisión del pago se omiten."
         }
       },
       "howToTitle": "Cómo conseguir el export",
@@ -3954,7 +3962,8 @@
         "invalid_date": "Fecha ilegible (líneas {lines})",
         "invalid_amount": "Importe ilegible (líneas {lines})",
         "invalid_currency": "Moneda desconocida (líneas {lines})",
-        "missing_id": "Sin ID de pago (líneas {lines})"
+        "missing_id": "Sin ID de pago (líneas {lines})",
+        "payout_adjustment": "Comisiones y ajustes del pago, no ventas (líneas {lines})"
       },
       "nothingNew": "No hay nada nuevo que importar. Todos los pagos del archivo ya están en Billanta.",
       "payments": "Pagos: {n}",

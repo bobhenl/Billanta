@@ -3911,7 +3911,7 @@
     },
     "payoutImports": {
       "title": "Versements des plateformes",
-      "description": "Un export Tebex, BuiltByBit, voxel.shop, Herohero ou Forendors devient des brouillons mensuels de recettes et de dépenses.",
+      "description": "Un export Tebex, BuiltByBit, voxel.shop, Herohero, Forendors, Paddle ou Gumroad devient des brouillons mensuels de recettes et de dépenses.",
       "readOnly": "Vous pouvez consulter la page, mais l'import demande le droit de créer des factures et des dépenses.",
       "platformLabel": "Plateforme",
       "models": {
@@ -3939,6 +3939,14 @@
         "forendors": {
           "treatment": "Sur Forendors, vous vendez directement aux fans. La recette correspond aux paiements des fans, et la commission de Forendors devient une dépense auprès d'un fournisseur tchèque, TVA incluse.",
           "howTo": "Sur Forendors, téléchargez le récapitulatif des paiements du mois en CSV ou XLSX."
+        },
+        "paddle": {
+          "treatment": "Paddle vend à vos clients en son nom et vous verse votre part. Chaque mois devient un brouillon de recette envers Paddle pour le montant net. Paddle émet la facture à votre place (une reverse invoice pour chaque versement), vous saisissez seulement son numéro.",
+          "howTo": "Dans Paddle, ouvrez Reports, créez un rapport payout reconciliation pour le mois et téléchargez-le en CSV. Les remises et frais bancaires du versement sont ignorés."
+        },
+        "gumroad": {
+          "treatment": "Depuis 2025, Gumroad vend à vos acheteurs en son nom et vous verse votre part. Chaque mois devient un brouillon de recette envers Gumroad, Inc. pour le montant net en USD. Cette facture, c'est vous qui l'émettez.",
+          "howTo": "Sur Gumroad, ouvrez Payouts et téléchargez le CSV de chaque versement. Les versements PayPal et les frais de versement sont ignorés."
         }
       },
       "howToTitle": "Comment obtenir l'export",
@@ -3954,7 +3962,8 @@
         "invalid_date": "Date illisible (lignes {lines})",
         "invalid_amount": "Montant illisible (lignes {lines})",
         "invalid_currency": "Devise inconnue (lignes {lines})",
-        "missing_id": "ID de paiement manquant (lignes {lines})"
+        "missing_id": "ID de paiement manquant (lignes {lines})",
+        "payout_adjustment": "Frais et ajustements du versement, pas des ventes (lignes {lines})"
       },
       "nothingNew": "Rien de nouveau à importer. Tous les paiements du fichier sont déjà dans Billanta.",
       "payments": "Paiements : {n}",

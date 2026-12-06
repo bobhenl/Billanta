@@ -83,6 +83,21 @@ describe("buildPayoutPlan", () => {
     expect(plan[0]!.expense).toBeNull();
   });
 
+  it("Paddle: self-billed income to Paddle.com Market Limited at the net, pointing to the reverse invoice", () => {
+    const plan = buildPayoutPlan("paddle", [row("2026-10-03", "EUR", "12.10", "2.10", "1.10", "8.90"), row("2026-10-20", "EUR", "-12.10", "-2.10", "0.50", "-10.50"), row("2026-10-14", "EUR", "36.30", "6.30", "2.00", "28.00")], ctx());
+    expect(plan[0]!.income).toMatchObject({ selfBilled: true, amount: "26.40", customer: { legalName: "Paddle.com Market Limited", country: "GB" } });
+    expect(plan[0]!.income!.note).toContain("reverse invoice");
+    expect(plan[0]!.income!.noteBelow).toBe("Místo plnění mimo tuzemsko (§ 9 odst. 1 zákona o DPH).");
+    expect(plan[0]!.expense).toBeNull();
+  });
+
+  it("Gumroad: an income the creator issues to Gumroad, Inc. at the net, no fee expense", () => {
+    const plan = buildPayoutPlan("gumroad", [row("2026-10-02", "USD", "10.00", "0.00", "1.30", "8.70"), row("2026-10-05", "USD", "20.00", "0.00", "2.30", "17.70")], ctx({ locale: "en", vatStatus: "payer" }));
+    expect(plan[0]!.income).toMatchObject({ selfBilled: false, amount: "26.40", vatRate: 0, customer: { legalName: "Gumroad, Inc.", country: "US" } });
+    expect(plan[0]!.income!.note).toContain("you invoice it to Gumroad, Inc.");
+    expect(plan[0]!.expense).toBeNull();
+  });
+
   it("a month that nets to zero or less creates no income", () => {
     const plan = buildPayoutPlan("tebex", [row("2026-10-03", "EUR", "5.00", "0", "0.50", "4.50"), row("2026-10-04", "EUR", "-5.00", "0", "-0.50", "-4.50")], ctx());
     expect(plan[0]!.income).toBeNull();
