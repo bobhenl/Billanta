@@ -1,4 +1,4 @@
-import type { CountryPack, CountryTaxDeadline, IndirectTax, InvoiceRules, TaxRateSet } from '../types.js';
+import type { CountryPack, CountryTaxDeadline, IndirectTax, InvoiceRules, Source, TaxRateSet } from '../types.js';
 import { addDays, easterOffset, nextWorkingDay, ymd } from '../de/dates.js';
 import { CH_TAX_IDS } from './tax-ids.js';
 
@@ -15,13 +15,23 @@ export function swissHolidays(year: number): string[] {
   return [ymd(year, 1, 1), easterOffset(year, 39), ymd(year, 8, 1), ymd(year, 12, 25)].sort();
 }
 
+const MWSTG_DEADLINES: Source = {
+  title: 'Mehrwertsteuergesetz (MWSTG), Art. 35, 71 und 86',
+  url: MWSTG,
+};
+
 /**
  * MWST returns and payment are due 60 days after the period ends (Art. 71
  * Abs. 1 and Art. 86 Abs. 1 MWSTG). Quarterly is the default (Art. 35 Abs. 1
  * lit. a), half-yearly with the Saldosteuersatz method (lit. b). A deadline
  * on a weekend or holiday moves to the next working day (Art. 20 Abs. 3 VwVG).
  */
-export function vatReturnDeadlines(year: number, holidays: (year: number) => readonly string[]): CountryTaxDeadline[] {
+export function vatReturnDeadlines(
+  year: number,
+  holidays: (year: number) => readonly string[],
+  source: Source = MWSTG_DEADLINES,
+): CountryTaxDeadline[] {
+  const cite = { source, checked: '2026-12-06' };
   const after60 = (periodEnd: string) => nextWorkingDay(addDays(periodEnd, 60), holidays);
   const quarterEnds = [ymd(year - 1, 12, 31), ymd(year, 3, 31), ymd(year, 6, 30), ymd(year, 9, 30)];
   const out: CountryTaxDeadline[] = quarterEnds.map((end) => ({
@@ -29,6 +39,8 @@ export function vatReturnDeadlines(year: number, holidays: (year: number) => rea
     kind: 'vat_return_quarterly',
     title: { de: 'MWST-Abrechnung (Quartal)', fr: 'Décompte TVA (trimestre)', en: 'VAT return (quarterly)' },
     appliesTo: 'effective method (default)',
+    frequency: 'quarterly',
+    ...cite,
   }));
   for (const end of [ymd(year - 1, 12, 31), ymd(year, 6, 30)]) {
     out.push({
@@ -36,6 +48,8 @@ export function vatReturnDeadlines(year: number, holidays: (year: number) => rea
       kind: 'vat_return_semiannual',
       title: { de: 'MWST-Abrechnung (Semester)', fr: 'Décompte TVA (semestre)', en: 'VAT return (half-yearly)' },
       appliesTo: 'Saldosteuersatz / flat-rate method',
+      frequency: 'half_yearly',
+      ...cite,
     });
   }
   return out.sort((a, b) => a.date.localeCompare(b.date));

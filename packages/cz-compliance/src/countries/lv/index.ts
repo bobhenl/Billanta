@@ -56,25 +56,66 @@ function holidays(year: number): string[] {
   ]);
 }
 
+const PVN_LIKUMS: Source = { title: 'Pievienotās vērtības nodokļa likums, 118.–119. pants', url: 'https://likumi.lv/ta/id/253451' };
+const CHECKED = '2026-12-06';
+const cite = { source: PVN_LIKUMS, checked: CHECKED };
+
 /**
- * PVN deklarācija and payment: the 20th of the month after a monthly or
- * quarterly period (PVN likums 117. pants), moved to the next working day.
+ * PVN deklarācija within 20 days after a monthly or quarterly period
+ * (PVN likums 118. pants); the tax is paid within 23 days (119. pants).
+ * Monthly when turnover exceeded EUR 50,000 or with any intra-EU supply,
+ * quarterly otherwise. The EC sales list (kopsavilkuma deklarācija) has the
+ * same 20-day term. Moved to the next working day.
  */
 function deadlines(year: number): CountryTaxDeadline[] {
   const off = holidays(year);
-  const monthly = Array.from({ length: 12 }, (_, i) => ({
-    date: nextWorkingDay(ymd(year, i + 1, 20), off),
-    kind: 'vat_return_monthly',
-    title: { lv: 'PVN deklarācija (mēnesis)', en: 'VAT return (monthly)' },
-    appliesTo: 'monthly filers (previous month)',
-  }));
-  const quarterly = [1, 4, 7, 10].map((m) => ({
-    date: nextWorkingDay(ymd(year, m, 20), off),
-    kind: 'vat_return_quarterly',
-    title: { lv: 'PVN deklarācija (ceturksnis)', en: 'VAT return (quarterly)' },
-    appliesTo: 'quarterly filers (previous quarter)',
-  }));
-  return [...monthly, ...quarterly].sort((a, b) => a.date.localeCompare(b.date));
+  const out: CountryTaxDeadline[] = [];
+  for (let m = 1; m <= 12; m++) {
+    out.push({
+      date: nextWorkingDay(ymd(year, m, 20), off),
+      kind: 'vat_return_monthly',
+      title: { lv: 'PVN deklarācija (mēnesis)', en: 'VAT return (monthly)' },
+      appliesTo: 'monthly filers (previous month)',
+      frequency: 'monthly',
+      ...cite,
+    });
+    out.push({
+      date: nextWorkingDay(ymd(year, m, 23), off),
+      kind: 'vat_payment_monthly',
+      title: { lv: 'PVN samaksa (mēnesis)', en: 'VAT payment (monthly)' },
+      appliesTo: 'monthly filers (previous month)',
+      frequency: 'monthly',
+      ...cite,
+    });
+    out.push({
+      date: nextWorkingDay(ymd(year, m, 20), off),
+      kind: 'ec_sales_list',
+      title: { lv: 'Kopsavilkuma deklarācija', en: 'EC sales list' },
+      appliesTo: 'businesses with intra-EU B2B supplies',
+      audience: 'ec_sales_list',
+      frequency: 'monthly',
+      ...cite,
+    });
+  }
+  for (const m of [1, 4, 7, 10]) {
+    out.push({
+      date: nextWorkingDay(ymd(year, m, 20), off),
+      kind: 'vat_return_quarterly',
+      title: { lv: 'PVN deklarācija (ceturksnis)', en: 'VAT return (quarterly)' },
+      appliesTo: 'quarterly filers (previous quarter)',
+      frequency: 'quarterly',
+      ...cite,
+    });
+    out.push({
+      date: nextWorkingDay(ymd(year, m, 23), off),
+      kind: 'vat_payment_quarterly',
+      title: { lv: 'PVN samaksa (ceturksnis)', en: 'VAT payment (quarterly)' },
+      appliesTo: 'quarterly filers (previous quarter)',
+      frequency: 'quarterly',
+      ...cite,
+    });
+  }
+  return out.sort((a, b) => a.date.localeCompare(b.date));
 }
 
 const ZERO: TaxRate = { rate: 0, kind: 'zero', appliesTo: 'intra-EU supplies, exports' };
@@ -154,7 +195,6 @@ export const LV: CountryPack = {
   invoice: {
     // PVN likums 125. pants (nodokļa rēķina rekvizīti).
     requirements: [
-      { field: 'document_title', rule: 'PVN likums 125. p. 1. d. 1. pkt.' },
       { field: 'invoice_number', rule: 'PVN likums 125. p. 1. d. 2. pkt.' },
       { field: 'issue_date', rule: 'PVN likums 125. p. 1. d. 3. pkt.' },
       { field: 'supplier_name', rule: 'PVN likums 125. p. 1. d. 4. pkt.' },
@@ -212,7 +252,9 @@ export const LV: CountryPack = {
   caveats: [
     'The temporary 12 % on bread, milk, poultry and eggs (2026-07-01 to 2027-06-30) is from news coverage; the exact product scope is not confirmed.',
     'The item lists of the 12 % and 5 % rates are summarised from memory.',
-    'PVN likums article numbers (41, 42, 59, 117, 125) and item numbering are from memory.',
+    'PVN likums article numbers (41, 42, 59, 117) are from memory. 125. pants lists 16 items, but the item numbers cited per field are not confirmed.',
+    'Simplified invoices (reportedly below EUR 150) are not modelled: no official source was captured, so customer details are always required.',
+    'Fresh fruit, berries and vegetables may now be taxed at 12 %, not 5 %; the change date was not confirmed, so the 5 % entry is unchanged.',
     'Whether the 2028 B2B mandate adds real-time reporting to VID (beyond Peppol exchange) is not settled.',
     'Source deep links (VID e-rēķini, Saeima news) are landing pages, not the exact articles.',
     'Latvia also has one-off moved working days (Cabinet orders); they are not modelled.',

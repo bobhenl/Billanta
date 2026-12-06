@@ -44,6 +44,9 @@ export function countryPackProblems(pack: CountryPack): string[] {
   }
   for (const d of pack.deadlines?.(year) ?? []) {
     if (!isoDate.test(d.date)) problems.push(`deadline ${d.kind} date ${d.date}`);
+    // A sourced deadline is shown to users, so it must say when it was last checked.
+    if (d.source && !isoDate.test(d.checked ?? '')) problems.push(`deadline ${d.kind} has a source but no checked date`);
+    if (d.checked && !d.source) problems.push(`deadline ${d.kind} is checked but has no source`);
   }
 
   return problems;

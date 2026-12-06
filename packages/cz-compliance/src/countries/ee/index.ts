@@ -44,19 +44,42 @@ function holidays(year: number): string[] {
   ]);
 }
 
+const CHECKED = '2026-12-06';
+const KMS27: Source = { title: 'Käibemaksuseadus § 27', url: KMS.url };
+
 /**
- * Käibedeklaratsioon (KMD) and the VAT payment are due on the 20th of the
- * month after the period (KMS § 27 lg 1). Moved to the next working day
- * (Maksukorralduse seadus § 6).
+ * Käibedeklaratsioon (KMD with KMD INF) and the VAT payment are due on the
+ * 20th of the month after the period (KMS § 27 lg 1); so is the VD
+ * (ühendusesisese käibe aruanne). Moved to the next working day
+ * (Tsiviilseadustiku üldosa seadus § 136 lg 8). FIE advance payments are
+ * set in each EMTA notice and are not listed.
  */
 function deadlines(year: number): CountryTaxDeadline[] {
   const off = holidays(year);
-  return Array.from({ length: 12 }, (_, i) => ({
-    date: nextWorkingDay(ymd(year, i + 1, 20), off),
-    kind: 'vat_return_monthly',
-    title: { et: 'Käibedeklaratsioon (KMD ja KMD INF)', en: 'VAT return (KMD with KMD INF)' },
-    appliesTo: 'all VAT-registered businesses (previous month)',
-  }));
+  const out: CountryTaxDeadline[] = [];
+  for (let m = 1; m <= 12; m++) {
+    const date = nextWorkingDay(ymd(year, m, 20), off);
+    out.push({
+      date,
+      kind: 'vat_return_monthly',
+      title: { et: 'Käibedeklaratsioon (KMD ja KMD INF)', en: 'VAT return (KMD with KMD INF)' },
+      appliesTo: 'all VAT-registered businesses (previous month)',
+      frequency: 'monthly',
+      source: KMS27,
+      checked: CHECKED,
+    });
+    out.push({
+      date,
+      kind: 'ec_sales_list',
+      title: { et: 'Ühendusesisese käibe aruanne (VD)', en: 'EC sales list (VD)' },
+      appliesTo: 'businesses with intra-EU B2B supplies',
+      audience: 'ec_sales_list',
+      frequency: 'monthly',
+      source: KMS27,
+      checked: CHECKED,
+    });
+  }
+  return out;
 }
 
 export const EE: CountryPack = {
@@ -86,7 +109,7 @@ export const EE: CountryPack = {
       example: 'EE100931558',
       normalize: normalizeEeVat,
       validate: isValidEeVat,
-      // KMS § 37 lg 5 p 3: the seller's KMKR number.
+      // KMS § 37 lg 7 p 3: the seller's KMKR number.
       requiredOnInvoice: true,
       source: EMTA_VAT,
     },
@@ -127,7 +150,7 @@ export const EE: CountryPack = {
       },
     ],
     smallBusiness: {
-      // KMS § 19 lg 1: registration required above EUR 40,000 taxable turnover in a calendar year.
+      // KMS § 19¹: registration required above EUR 40,000 taxable turnover in a calendar year.
       threshold: 40_000,
       currency: 'EUR',
       invoiceNote: {
@@ -143,24 +166,26 @@ export const EE: CountryPack = {
     source: KMS,
   },
   invoice: {
-    // KMS § 37 lg 5 (arve rekvisiidid).
+    // KMS § 37 lg 7 (arve rekvisiidid).
     requirements: [
-      { field: 'invoice_number', rule: 'KMS § 37 lg 5 p 1' },
-      { field: 'issue_date', rule: 'KMS § 37 lg 5 p 2' },
-      { field: 'supplier_name', rule: 'KMS § 37 lg 5 p 3' },
-      { field: 'supplier_address', rule: 'KMS § 37 lg 5 p 3' },
-      { field: 'supplier_vat_id', rule: 'KMS § 37 lg 5 p 3' },
-      { field: 'customer_name', rule: 'KMS § 37 lg 5 p 4' },
-      { field: 'customer_address', rule: 'KMS § 37 lg 5 p 4' },
-      { field: 'customer_vat_id', when: 'b2b', rule: 'KMS § 37 lg 5 p 4' },
-      { field: 'line_description', rule: 'KMS § 37 lg 5 p 5' },
-      { field: 'line_quantity', rule: 'KMS § 37 lg 5 p 5' },
-      { field: 'supply_date', rule: 'KMS § 37 lg 5 p 6' },
-      { field: 'line_unit_price', rule: 'KMS § 37 lg 5 p 7' },
-      { field: 'tax_rate_per_line', rule: 'KMS § 37 lg 5 p 8' },
-      { field: 'tax_amount_per_rate', rule: 'KMS § 37 lg 5 p 9' },
+      { field: 'invoice_number', rule: 'KMS § 37 lg 7 p 1' },
+      { field: 'issue_date', rule: 'KMS § 37 lg 7 p 2' },
+      { field: 'supplier_name', rule: 'KMS § 37 lg 7 p 3' },
+      { field: 'supplier_address', rule: 'KMS § 37 lg 7 p 3' },
+      { field: 'supplier_vat_id', rule: 'KMS § 37 lg 7 p 3' },
+      { field: 'customer_name', rule: 'KMS § 37 lg 7 p 4', when: 'above_simplified_threshold' },
+      { field: 'customer_address', rule: 'KMS § 37 lg 7 p 4', when: 'above_simplified_threshold' },
+      { field: 'customer_vat_id', when: 'b2b', rule: 'KMS § 37 lg 7 p 4' },
+      { field: 'line_description', rule: 'KMS § 37 lg 7 p 5' },
+      { field: 'line_quantity', rule: 'KMS § 37 lg 7 p 5' },
+      { field: 'supply_date', rule: 'KMS § 37 lg 7 p 6' },
+      { field: 'line_unit_price', rule: 'KMS § 37 lg 7 p 7' },
+      { field: 'tax_rate_per_line', rule: 'KMS § 37 lg 7 p 8' },
+      { field: 'tax_amount_per_rate', rule: 'KMS § 37 lg 7 p 9' },
       { field: 'tax_in_local_currency', rule: 'KMS § 37 lg 9 (VAT in euros)' },
     ],
+    // Lihtsustatud arve: up to EUR 160 incl. VAT (EMTA invoice guidance, https://www.emta.ee/node/334/main_chapter/10092/pdf, checked 2026-12-06).
+    simplifiedThreshold: { amount: 160, currency: 'EUR' },
     numbering: { gapless: false, multipleSeries: true },
     homeCurrencyTaxRequired: true,
     // Raamatupidamise seadus § 12 lg 1: source documents for 7 years.
@@ -205,8 +230,8 @@ export const EE: CountryPack = {
   verifiedAt: '2026-10-28',
   caveats: [
     'A general B2B e-invoicing mandate from 2027 was discussed but is not confirmed; only the buyer-request rule (from 2025-07-01) is modelled.',
-    'KMS § 37 subsection and item numbers are from memory.',
-    'No fixed simplified-invoice amount was confirmed for Estonia, so none is set.',
+    'KMS § 37 lg 7 is confirmed as the invoice-content subsection (lg 5 is self-billing); the item numbers p 1–10 within it are from memory.',
+    'FIE advance payments (social tax, income tax) follow the EMTA notice and are not in the calendar; the annual income tax return (30 April) is not either.',
     'Cash rounding to 5 cents from 2025 is reported by Eesti Pank news; check before showing it on invoices.',
     'Registry API notes (open data vs. paid SOAP) not checked.',
   ],

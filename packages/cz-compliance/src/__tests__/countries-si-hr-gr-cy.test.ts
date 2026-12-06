@@ -125,7 +125,12 @@ describe('2026 VAT deadlines', () => {
     expect(dates(GR)).toHaveLength(12);
   });
 
-  it('CY: quarterly, on the 10th of the second month', () => {
-    expect(dates(CY)).toEqual(['2026-02-10', '2026-05-10', '2026-08-10', '2026-11-10']);
+  it('CY: quarterly, on the 10th of the second month, moved off weekends', () => {
+    const of = (kind: string) => CY.deadlines!(2026).filter((d) => d.kind === kind).map((d) => d.date);
+    // 2026-05-10 is a Sunday.
+    expect(of('vat_return')).toEqual(['2026-02-10', '2026-05-11', '2026-08-10', '2026-11-10']);
+    // VIES is not moved: 2026-11-15 is a Sunday.
+    expect(of('ec_sales_list')).toContain('2026-11-15');
+    expect(of('provisional_tax')).toEqual(['2026-07-31', '2026-12-31']);
   });
 });

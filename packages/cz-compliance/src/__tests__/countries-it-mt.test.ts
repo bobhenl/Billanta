@@ -111,6 +111,16 @@ describe('Maltese holidays and deadlines', () => {
     ]);
   });
   it('lists the quarterly VAT returns', () => {
-    expect(maltaDeadlines(2026).map((d) => d.date)).toEqual(['2026-02-15', '2026-05-15', '2026-08-15', '2026-11-15']);
+    const of = (kind: string) => maltaDeadlines(2026).filter((d) => d.kind === kind).map((d) => d.date);
+    expect(of('vat_return')).toEqual(['2026-02-15', '2026-05-15', '2026-08-15', '2026-11-15']);
+    expect(of('ec_sales_list')).toHaveLength(12);
+    expect(of('ec_sales_list')[0]).toBe('2026-01-15');
+    expect(of('article_11_declaration')).toEqual(['2026-02-15']);
+    expect(of('provisional_tax')).toEqual(['2026-04-30', '2026-08-31', '2026-12-21']);
+    expect(maltaDeadlines(2026).find((d) => d.kind === 'provisional_tax')?.audience).toBe('sole_trader');
+  });
+  it('allows simplified invoices up to EUR 100 and cites the Twelfth Schedule', () => {
+    expect(MT.invoice.simplifiedThreshold).toEqual({ amount: 100, currency: 'EUR' });
+    expect(MT.invoice.requirements.every((r) => !r.rule.includes('Sch. 13'))).toBe(true);
   });
 });

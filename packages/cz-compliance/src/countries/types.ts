@@ -127,6 +127,10 @@ export interface InvoiceRequirement {
   when?: 'tax_registered' | 'b2b' | 'cross_border' | 'above_simplified_threshold';
   /** Legal basis, e.g. '§14 Abs. 4 UStG'. */
   rule?: string;
+  /** Either field satisfies the rule (DE: Steuernummer or USt-IdNr.). */
+  or?: InvoiceField;
+  /** Applies only from this invoice total incl. tax, in the pack currency (AT: recipient UID above EUR 10,000). */
+  minTotal?: number;
 }
 
 export interface InvoiceRules {
@@ -195,7 +199,26 @@ export interface CountryTaxDeadline {
   title: LocalizedText;
   /** Who it concerns, e.g. 'monthly VAT filers'. */
   appliesTo?: string;
+  /** Who it concerns, for filtering by the company profile; missing = 'vat'. */
+  audience?: TaxDeadlineAudience;
+  /** Filing frequency the deadline belongs to, when the law offers several. */
+  frequency?: 'monthly' | 'quarterly' | 'half_yearly' | 'annual';
+  /**
+   * Official source of the date. Only deadlines with a source and a
+   * `checked` date are shown to users (dashboard, digest), so a pack opts in
+   * to the tax calendar by citing its rules.
+   */
+  source?: Source;
+  /** ISO date the rule was last checked against the source. */
+  checked?: string;
 }
+
+/**
+ * vat = VAT-registered businesses; ec_sales_list = VAT-registered with
+ * intra-EU B2B supplies; sole_trader = natural persons only; everyone = any
+ * business, registered for VAT or not.
+ */
+export type TaxDeadlineAudience = 'vat' | 'ec_sales_list' | 'sole_trader' | 'everyone';
 
 export type SupportLevel =
   /** Data researched and validated, nothing wired into the app yet. */

@@ -27,12 +27,26 @@ export function germanHolidays(year: number): string[] {
 // § 108 Abs. 3 AO: a deadline on a weekend or holiday moves to the next working day.
 const due = (year: number, month: number, day: number) => nextWorkingDay(ymd(year, month, day), germanHolidays);
 
+const CHECKED = '2026-12-06';
+const UST18 = { title: '§ 18 UStG', url: `${USTG}__18.html` };
+const UST18A = { title: '§ 18a UStG', url: `${USTG}__18a.html` };
+const USTDV46 = { title: '§§ 46–48 UStDV', url: 'https://www.gesetze-im-internet.de/ustdv_1980/__46.html' };
+const ESTG37 = { title: '§ 37 Abs. 1 EStG', url: 'https://www.gesetze-im-internet.de/estg/__37.html' };
+const AO149 = { title: '§ 149 Abs. 2 AO', url: 'https://www.gesetze-im-internet.de/ao_1977/__149.html' };
+const cite = (source: { title: string; url: string }) => ({ source, checked: CHECKED });
+
 /**
- * Main federal deadlines. UStVA: 10th of the following month (§ 18 Abs. 1
- * UStG), monthly when the prior-year VAT exceeded EUR 9,000, quarterly above
- * EUR 2,000 (§ 18 Abs. 2 UStG). ZM: 25th after the period (§ 18a UStG).
- * Income-tax prepayments: 10 Mar/Jun/Sep/Dec (§ 37 Abs. 1 EStG). Annual
- * returns without an adviser: 31 July of the following year (§ 149 Abs. 2 AO).
+ * Main federal deadlines, each moved by § 108 Abs. 3 AO.
+ * - UStVA: 10th of the following month (§ 18 Abs. 1 UStG). Monthly when the
+ *   prior-year VAT exceeded EUR 9,000, otherwise quarterly; at EUR 2,000 or
+ *   less the Finanzamt may waive it (§ 18 Abs. 2 UStG).
+ * - Dauerfristverlängerung: one month later (§ 46 UStDV); monthly filers pay
+ *   a Sondervorauszahlung of 1/11 of the prior-year VAT by 10 February
+ *   (§ 47, § 48 Abs. 1 UStDV).
+ * - ZM: 25th after the month, or after the quarter when intra-EU supplies of
+ *   goods stay at EUR 50,000 per quarter or less (§ 18a Abs. 1 UStG).
+ * - Income-tax prepayments: 10 Mar/Jun/Sep/Dec (§ 37 Abs. 1 EStG).
+ * - Annual returns without an adviser: end of July (§ 149 Abs. 2 AO).
  */
 export function germanDeadlines(year: number): CountryTaxDeadline[] {
   const out: CountryTaxDeadline[] = [];
@@ -42,12 +56,25 @@ export function germanDeadlines(year: number): CountryTaxDeadline[] {
       kind: 'vat_return_monthly',
       title: { de: 'Umsatzsteuer-Voranmeldung (monatlich)', en: 'VAT advance return (monthly)' },
       appliesTo: 'monthly filers (prior-year VAT > EUR 9,000)',
+      frequency: 'monthly',
+      ...cite(UST18),
+    });
+    out.push({
+      date: due(year, m, 10),
+      kind: 'vat_return_monthly_extended',
+      title: { de: 'Umsatzsteuer-Voranmeldung (monatlich, Dauerfristverlängerung)', en: 'VAT advance return (monthly, permanent extension)' },
+      appliesTo: 'monthly filers with a Dauerfristverlängerung: the return for the month before last',
+      frequency: 'monthly',
+      ...cite(USTDV46),
     });
     out.push({
       date: due(year, m, 25),
       kind: 'ec_sales_list',
-      title: { de: 'Zusammenfassende Meldung', en: 'EC sales list' },
-      appliesTo: 'businesses with intra-EU supplies (quarterly allowed up to EUR 50,000 of goods per quarter)',
+      title: { de: 'Zusammenfassende Meldung (monatlich)', en: 'EC sales list (monthly)' },
+      appliesTo: 'businesses with intra-EU B2B supplies',
+      audience: 'ec_sales_list',
+      frequency: 'monthly',
+      ...cite(UST18A),
     });
   }
   for (const m of [1, 4, 7, 10]) {
@@ -55,7 +82,28 @@ export function germanDeadlines(year: number): CountryTaxDeadline[] {
       date: due(year, m, 10),
       kind: 'vat_return_quarterly',
       title: { de: 'Umsatzsteuer-Voranmeldung (vierteljährlich)', en: 'VAT advance return (quarterly)' },
-      appliesTo: 'quarterly filers (prior-year VAT EUR 2,000–9,000)',
+      appliesTo: 'quarterly filers (prior-year VAT ≤ EUR 9,000)',
+      frequency: 'quarterly',
+      ...cite(UST18),
+    });
+    out.push({
+      date: due(year, m, 25),
+      kind: 'ec_sales_list_quarterly',
+      title: { de: 'Zusammenfassende Meldung (vierteljährlich)', en: 'EC sales list (quarterly)' },
+      appliesTo: 'intra-EU supplies of goods ≤ EUR 50,000 per quarter',
+      audience: 'ec_sales_list',
+      frequency: 'quarterly',
+      ...cite(UST18A),
+    });
+  }
+  for (const m of [2, 5, 8, 11]) {
+    out.push({
+      date: due(year, m, 10),
+      kind: 'vat_return_quarterly_extended',
+      title: { de: 'Umsatzsteuer-Voranmeldung (vierteljährlich, Dauerfristverlängerung)', en: 'VAT advance return (quarterly, permanent extension)' },
+      appliesTo: 'quarterly filers with a Dauerfristverlängerung (no special prepayment)',
+      frequency: 'quarterly',
+      ...cite(USTDV46),
     });
   }
   out.push({
@@ -63,18 +111,27 @@ export function germanDeadlines(year: number): CountryTaxDeadline[] {
     kind: 'vat_special_prepayment',
     title: { de: 'Sondervorauszahlung (Dauerfristverlängerung)', en: 'Special VAT prepayment (filing extension)' },
     appliesTo: 'monthly filers with a permanent one-month extension (§ 47 UStDV)',
+    frequency: 'annual',
+    ...cite(USTDV46),
   });
   for (const m of [3, 6, 9, 12]) {
     out.push({
       date: due(year, m, 10),
       kind: 'income_tax_prepayment',
       title: { de: 'Einkommensteuer-Vorauszahlung', en: 'Income tax prepayment' },
+      appliesTo: 'when the Finanzamt has set prepayments',
+      audience: 'sole_trader',
+      frequency: 'quarterly',
+      ...cite(ESTG37),
     });
   }
   out.push({
     date: due(year, 7, 31),
     kind: 'annual_returns',
     title: { de: `Steuererklärungen ${year - 1} (ohne Steuerberater)`, en: `${year - 1} annual tax returns (without an adviser)` },
+    audience: 'everyone',
+    frequency: 'annual',
+    ...cite(AO149),
   });
   return out.sort((a, b) => a.date.localeCompare(b.date));
 }
@@ -163,8 +220,8 @@ export const DE: CountryPack = {
       { field: 'supplier_address', rule: '§ 14 Abs. 4 Nr. 1 UStG' },
       { field: 'customer_name', rule: '§ 14 Abs. 4 Nr. 1 UStG', when: 'above_simplified_threshold' },
       { field: 'customer_address', rule: '§ 14 Abs. 4 Nr. 1 UStG', when: 'above_simplified_threshold' },
-      // Steuernummer *or* USt-IdNr. – the UI should accept either.
-      { field: 'supplier_vat_id', rule: '§ 14 Abs. 4 Nr. 2 UStG', when: 'above_simplified_threshold' },
+      // Steuernummer *or* USt-IdNr.
+      { field: 'supplier_vat_id', or: 'supplier_tax_id', rule: '§ 14 Abs. 4 Nr. 2 UStG', when: 'above_simplified_threshold' },
       { field: 'issue_date', rule: '§ 14 Abs. 4 Nr. 3 UStG' },
       { field: 'invoice_number', rule: '§ 14 Abs. 4 Nr. 4 UStG', when: 'above_simplified_threshold' },
       { field: 'line_description', rule: '§ 14 Abs. 4 Nr. 5 UStG' },
@@ -237,7 +294,6 @@ export const DE: CountryPack = {
     'Steuernummer check digits differ per Land (11er/2er procedures); only the format is checked.',
     'Kleinunternehmer: the EUR 100,000 current-year limit is a hard cutoff – the supply that crosses it is taxable. The contract has one threshold field, so only the EUR 25,000 prior-year limit is stored here.',
     'Kleinunternehmer may use simplified invoices under § 34a UStDV; the wording of the note is free as long as it points to § 19 UStG.',
-    'Supplier ID: § 14 Abs. 4 Nr. 2 UStG wants the Steuernummer or the USt-IdNr.; the contract cannot express "one of", so supplier_vat_id is listed.',
     'Invoices to private recipients for work on real property must mention the two-year retention duty (§ 14 Abs. 4 Nr. 9 UStG).',
     'Annual-return deadlines: the COVID extensions for advised filers phase out; check the current § 149 Abs. 3 AO dates each year.',
     'Number formats for Handelsregister are format-only, the court (Registergericht) must be stored separately.',
