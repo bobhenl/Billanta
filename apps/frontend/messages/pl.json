@@ -3915,7 +3915,8 @@
         "eet_record_not_pending": "Rekord jest już załatwiony.",
         "eet_record_not_found": "Nie znaleziono rekordu.",
         "invalid_body": "Nieprawidłowe dane."
-      }
+      },
+      "czOnly": "EET to czeski rejestr sprzedaży. Nie dotyczy firmy opodatkowanej w innym kraju."
     },
     "payoutImports": {
       "title": "Wypłaty z platform",
@@ -13408,7 +13409,8 @@
         }
       ],
       "disclaimer": "Stawki, limity i terminy wynikają z czeskiej i słowackiej ustawy o podatkach dochodowych oraz ordynacji podatkowych na dany rok. Informacje są orientacyjne i nie zastępują doradcy podatkowego."
-    }
+    },
+    "notSupported": "Podstawy do zeznania podatkowego obsługujemy na razie tylko według zasad czeskich i słowackich."
   },
   "newsletter": {
     "signup": {

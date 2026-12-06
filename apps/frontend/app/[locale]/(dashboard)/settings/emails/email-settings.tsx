@@ -36,13 +36,16 @@ export function EmailSettings({
   companyName,
   companyEmail,
   customVars,
-  readOnly
+  readOnly,
+  isdoc = true
 }: {
   prefs: EmailPrefs;
   companyName: string;
   companyEmail: string | null;
   customVars: TemplateVar[];
   readOnly: boolean;
+  /** ISDOC is a Czech and Slovak format; elsewhere the attachment is not offered (nor sent). */
+  isdoc?: boolean;
 }) {
   const t = useTranslations('settings.emails');
   const router = useRouter();
@@ -280,12 +283,14 @@ export function EmailSettings({
                 <span>{t('attachPdf')}</span>
               </InfoHint>
             </label>
+            {isdoc && (
             <label className={check}>
               <input type="checkbox" checked={attachIsdoc} onChange={(e) => setAttachIsdoc(e.target.checked)} className="accent-[hsl(var(--primary))]" />
               <InfoHint hint={t('attachIsdocHint')}>
                 <span>{t('attachIsdoc')}</span>
               </InfoHint>
             </label>
+            )}
           </div>
           <div className="mt-5">
             <span className={label}>{t('accent')}</span>
@@ -351,10 +356,10 @@ export function EmailSettings({
               <span className="mt-4 inline-block rounded-lg px-4 py-2 text-sm font-semibold text-white" style={{ backgroundColor: accent }}>
                 Zobrazit a zaplatit fakturu
               </span>
-              {(attachPdf || attachIsdoc) && (
+              {(attachPdf || (isdoc && attachIsdoc)) && (
                 <p className="mt-4 flex flex-wrap items-center gap-1.5 text-xs text-[#6b7280]">
                   <FileText className="h-3.5 w-3.5" />
-                  {[attachPdf && `faktura-${sample.number}.pdf`, attachIsdoc && `faktura-${sample.number}.isdoc`].filter(Boolean).join(', ')}
+                  {[attachPdf && `faktura-${sample.number}.pdf`, isdoc && attachIsdoc && `faktura-${sample.number}.isdoc`].filter(Boolean).join(', ')}
                 </p>
               )}
               {signature.trim() && <p className="mt-4 whitespace-pre-line border-t border-black/10 pt-3 text-sm text-[#374151]">{fill(signature)}</p>}

@@ -3915,7 +3915,8 @@
         "eet_record_not_pending": "O registo já está resolvido.",
         "eet_record_not_found": "Registo não encontrado.",
         "invalid_body": "Dados inválidos."
-      }
+      },
+      "czOnly": "O EET é o registo checo de vendas. Não se aplica a uma empresa tributada noutro país."
     },
     "payoutImports": {
       "title": "Pagamentos de plataformas",
@@ -13408,7 +13409,8 @@
         }
       ],
       "disclaimer": "As taxas, limites e prazos seguem as leis checa e eslovaca do imposto sobre o rendimento e os respetivos códigos de procedimento tributário para o ano em causa. A informação é indicativa e não substitui um consultor fiscal."
-    }
+    },
+    "notSupported": "A base da declaração de impostos segue por enquanto apenas as regras checas e eslovacas."
   },
   "newsletter": {
     "signup": {

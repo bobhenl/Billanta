@@ -3915,7 +3915,8 @@
         "eet_record_not_pending": "Het record is al afgehandeld.",
         "eet_record_not_found": "Record niet gevonden.",
         "invalid_body": "Ongeldige gegevens."
-      }
+      },
+      "czOnly": "EET is het Tsjechische omzetregister. Het geldt niet voor een bedrijf dat in een ander land belasting betaalt."
     },
     "payoutImports": {
       "title": "Uitbetalingen van platforms",
@@ -13408,7 +13409,8 @@
         }
       ],
       "disclaimer": "Tarieven, plafonds en deadlines volgen de Tsjechische en Slowaakse wetten op de inkomstenbelasting en de belastingprocedure voor het betreffende jaar. De informatie is indicatief en vervangt geen belastingadviseur."
-    }
+    },
+    "notSupported": "De basis voor de belastingaangifte volgt voorlopig alleen de Tsjechische en Slowaakse regels."
   },
   "newsletter": {
     "signup": {

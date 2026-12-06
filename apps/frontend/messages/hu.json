@@ -3915,7 +3915,8 @@
         "eet_record_not_pending": "A rekord már le van zárva.",
         "eet_record_not_found": "A rekord nem található.",
         "invalid_body": "Érvénytelen adatok."
-      }
+      },
+      "czOnly": "Az EET a cseh bevétel-nyilvántartó rendszer. Más adóügyi országú cégre nem vonatkozik."
     },
     "payoutImports": {
       "title": "Platformkifizetések",
@@ -13408,7 +13409,8 @@
         }
       ],
       "disclaimer": "A kulcsok, felső határok és határidők az adott évre vonatkozó cseh és szlovák jövedelemadó-törvényeket és adóigazgatási rendtartásokat követik. Az információk tájékoztató jellegűek, és nem helyettesítik az adótanácsadót."
-    }
+    },
+    "notSupported": "Az adóbevallás alapjai egyelőre csak a cseh és szlovák szabályokat követik."
   },
   "newsletter": {
     "signup": {

@@ -18,7 +18,7 @@ import { Typeahead, type TypeaheadGroup } from '@/components/typeahead';
 import { RegistryPicker, useCompanyRegistry } from '@/components/registry-picker';
 import { fetchContactSearch } from '@/components/company-lookup';
 import { hasSlowRegistryPart, type RegistryPart } from '@/lib/company-lookup';
-import { REVERSE_CHARGE_CODE_VALUES, countryHolidayOn, defaultLineVatRate, homeCurrencyForCountry, isCountryWorkingDay, isLegacyCountry, isReverseChargeCode, nextCountryWorkingDay, vatRatesOn } from '@faktur/cz-compliance';
+import { REVERSE_CHARGE_CODE_VALUES, countryFeatures, countryHolidayOn, defaultLineVatRate, homeCurrencyForCountry, isCountryWorkingDay, isLegacyCountry, isReverseChargeCode, nextCountryWorkingDay, vatRatesOn } from '@faktur/cz-compliance';
 import { Link, useRouter } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
 import { fieldKey, formattedVars, resolveVars } from '@/lib/custom-fields';
@@ -390,7 +390,7 @@ export function InvoiceForm({
   });
   // Kontrolní hlášení A.1 needs the code only when the buyer has a Czech DIČ.
   const customerDic = customer?.kind === 'contact' ? customer.contact.dic : (customer?.ares.dic ?? null);
-  const domesticReverseCharge = vatPayer && reverseCharge && legacySeller && /^CZ/i.test(customerDic?.trim() ?? '');
+  const domesticReverseCharge = vatPayer && reverseCharge && countryFeatures(sellerCountry).domesticReverseChargeCodes && /^CZ/i.test(customerDic?.trim() ?? '');
   // bitfaktura-style "I enter prices incl. VAT"; the default lives in Settings → Invoices.
   const [grossPrices, setGrossPricesState] = useState(defaults.prefs.pricesIncludeVat);
   const [noteAbove, setNoteAbove] = useState(template?.noteAbove ?? blank?.noteAbove ?? '');

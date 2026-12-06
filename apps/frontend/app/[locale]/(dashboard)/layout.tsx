@@ -36,6 +36,7 @@ import type { VaultStatus } from '@/lib/vault/types';
 import { NOINDEX } from '@/lib/seo';
 import { canDo, canManage, canWrite, fetchMyAccess, fetchTenant, forbiddenSettings, hiddenSections, taxCountryOf, type TenantSettings } from '@/lib/tenant';
 import { isLegalEntityName } from '@/lib/tax-deadlines';
+import { countryFeatures, homeCurrencyForCountry } from '@faktur/cz-compliance';
 import { apiFetch, fetchMyCompanies, isStudentCompanyOfOthers } from '@/lib/api-client';
 import { classroomEnabled, type StudentCompany } from '@/lib/classroom';
 import { PROMO_COOKIE } from '@/lib/promo';
@@ -122,6 +123,13 @@ export default async function DashboardLayout({ children }: { children: React.Re
   }
   // Paušální daň is for Czech self-employed only, as on the calculator page itself.
   if (tenant && (taxCountryOf(tenant) !== 'CZ' || isLegalEntityName(tenant.legalName))) paletteHidden.push('czFlatTax');
+  // Czech-only pages (EPO guide, after-tax model in CZK) and the CZ / SK tax-return basis.
+  if (tenant) {
+    const country = taxCountryOf(tenant);
+    if (country !== 'CZ') paletteHidden.push('czFilings');
+    if (homeCurrencyForCountry(country) !== 'CZK') paletteHidden.push('czNetIncome');
+    if (!countryFeatures(country).selfEmployedTaxTools) paletteHidden.push('taxReturn');
+  }
   // The account menu's shortcuts follow the settings hub.
   const menuHidden: string[] = [...forbiddenSettings(access)];
   if (paletteHidden.includes('exports')) menuHidden.push('exports');

@@ -3915,7 +3915,8 @@
         "eet_record_not_pending": "Înregistrarea este deja rezolvată.",
         "eet_record_not_found": "Înregistrarea nu a fost găsită.",
         "invalid_body": "Date nevalide."
-      }
+      },
+      "czOnly": "EET este registrul ceh de vânzări. Nu se aplică unei firme impozitate în altă țară."
     },
     "payoutImports": {
       "title": "Plăți de la platforme",
@@ -13408,7 +13409,8 @@
         }
       ],
       "disclaimer": "Cotele, plafoanele și termenele urmează legile cehe și slovace privind impozitul pe venit și codurile de procedură fiscală pentru anul respectiv. Informațiile sunt orientative și nu înlocuiesc un consultant fiscal."
-    }
+    },
+    "notSupported": "Baza pentru declarația fiscală urmează deocamdată doar regulile cehe și slovace."
   },
   "newsletter": {
     "signup": {

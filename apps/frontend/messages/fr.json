@@ -3915,7 +3915,8 @@
         "eet_record_not_pending": "L'enregistrement est déjà traité.",
         "eet_record_not_found": "Enregistrement introuvable.",
         "invalid_body": "Données non valides."
-      }
+      },
+      "czOnly": "L'EET est le registre tchèque des ventes. Il ne s'applique pas à une entreprise imposée dans un autre pays."
     },
     "payoutImports": {
       "title": "Versements des plateformes",
@@ -13408,7 +13409,8 @@
         }
       ],
       "disclaimer": "Les taux, plafonds et dates limites suivent les lois tchèque et slovaque relatives à l’impôt sur le revenu et les codes de procédure fiscale de l’année concernée. Les informations sont indicatives et ne remplacent pas un conseiller fiscal."
-    }
+    },
+    "notSupported": "La base de la déclaration d'impôt ne suit pour l'instant que les règles tchèques et slovaques."
   },
   "newsletter": {
     "signup": {

@@ -238,6 +238,15 @@ describe("EetService.recordInvoicePayment", () => {
     expect(records()).toHaveLength(0);
   });
 
+  it("sends nothing once the company moved out of the Czech Republic", async () => {
+    const transport = vi.fn<EetTransport>();
+    const { db, service, records, tenant } = await setup(transport);
+    tenant().country = "SK";
+    expect(await service.recordInvoicePayment(db, invoice(), invoice({ amountPaid: "10" }), { now })).toEqual({ recorded: false, reason: "disabled" });
+    expect(transport).not.toHaveBeenCalled();
+    expect(records()).toHaveLength(0);
+  });
+
   it("records a card payment only when cards are taken in person", async () => {
     const transport = vi.fn<EetTransport>().mockResolvedValue(confirmed);
     const { db, service } = await setup(transport);

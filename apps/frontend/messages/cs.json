@@ -3915,7 +3915,8 @@
         "eet_record_not_pending": "Záznam už je vyřízený.",
         "eet_record_not_found": "Záznam nebyl nalezen.",
         "invalid_body": "Neplatné údaje."
-      }
+      },
+      "czOnly": "EET je český registr tržeb. Pro firmu s jinou daňovou zemí se nenastavuje."
     },
     "payoutImports": {
       "title": "Výplaty z platforem",
@@ -13408,7 +13409,8 @@
         }
       ],
       "disclaimer": "Sazby, stropy a termíny odpovídají zákonům o daních z příjmů a daňovým řádům ČR a SR pro daný rok. Informace jsou orientační a nenahrazují daňového poradce."
-    }
+    },
+    "notSupported": "Podklady pro daňové přiznání zatím umíme jen podle českých a slovenských pravidel."
   },
   "newsletter": {
     "signup": {

@@ -3915,7 +3915,8 @@
         "eet_record_not_pending": "The record has already been settled.",
         "eet_record_not_found": "Record not found.",
         "invalid_body": "Invalid data."
-      }
+      },
+      "czOnly": "EET is the Czech sales register. It does not apply to a company taxed in another country."
     },
     "payoutImports": {
       "title": "Platform payouts",
@@ -13408,7 +13409,8 @@
         }
       ],
       "disclaimer": "Rates, caps and deadlines follow the Czech and Slovak income tax acts and tax procedure codes for the given year. The information is indicative and does not replace a tax advisor."
-    }
+    },
+    "notSupported": "The tax-return basis only follows Czech and Slovak rules so far."
   },
   "newsletter": {
     "signup": {

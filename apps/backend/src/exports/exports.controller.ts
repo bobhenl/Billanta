@@ -25,7 +25,7 @@ import {
   type TaxReturnInputs,
 } from "@faktur/cz-compliance";
 import { taxReturnCsv, taxReturnFileName, taxReturnPdf, type TaxReturnReport } from "./tax-return-basis";
-import { assertLegacyCountry, tenantCountry, tenantHomeCurrencyOf } from "../tenants/home-currency";
+import { assertLegacyCountry, tenantCountry, tenantHomeCurrencyOf, tenantTaxCountry } from "../tenants/home-currency";
 import { spendFeature } from "../billing/plan-limits";
 import { FormSchemasService } from "../form-schemas/form-schemas.service";
 import type { PlanFeature } from "../billing/plans";
@@ -608,8 +608,8 @@ export class ExportsController {
   /** The company, if it may file this Czech VAT form for this period. */
   private async czTenant(req: TenantScopedRequest, kind: "dp3" | "kh1" | "shv", vat: VatPeriod) {
     const [tenant] = await req.tenantDb!.select().from(schema.tenants).where(eq(schema.tenants.id, req.user!.tenantId));
-    // Czech / Slovak formats and tax rules; another tax country gets a clear refusal.
-    assertLegacyCountry(tenant);
+    // DPH, KH and SH are Czech forms: a Slovak company files its own (skTenant), anyone else none here.
+    if (tenantTaxCountry(tenant) !== "CZ") throw new BadRequestException("country_not_supported");
     if (!tenant?.dic) throw new BadRequestException("Company has no DIČ – VAT filings need it");
     if (tenant.vatStatus === "identified") {
       // Only payers file kontrolní hlášení (§ 101c ZDPH); an identified

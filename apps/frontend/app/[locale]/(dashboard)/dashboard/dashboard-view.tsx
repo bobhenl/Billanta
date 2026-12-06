@@ -833,7 +833,7 @@ function CustomizeModal({
         </>
       )}
 
-      {sections.showTaxDeadlines && (
+      {sections.showTaxDeadlines && countryFeatures(country).taxDeadlines && (
         <>
           <h3 className="mt-5 text-xs font-bold uppercase tracking-wider text-muted-foreground">
             <InfoHint hint={t('taxDeadlines.customizeHint')}>{t('taxDeadlines.customizeTitle')}</InfoHint>

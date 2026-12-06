@@ -311,11 +311,15 @@ export class EetService {
         idPokl: t.eetIdPokl,
         cardInPerson: t.eetCardInPerson,
         certificate: t.eetCertificateEncrypted,
+        country: t.country,
       })
       .from(t)
       .where(eq(t.id, tenantId));
     if (!row) throw new NotFoundException("tenant_not_found");
-    return { tenantId, ...row };
+    // EET is switched on only for a Czech company, but the country can still
+    // change before the first invoice: a company that moved away sends nothing.
+    const { country, ...rest } = row;
+    return { tenantId, ...rest, enabled: rest.enabled && (country ?? "CZ").toUpperCase() === "CZ" };
   }
 
   private signer(tenant: TenantEet): EetSigner & { eic: string } {

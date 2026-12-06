@@ -3915,7 +3915,8 @@
         "eet_record_not_pending": "Il record è già stato gestito.",
         "eet_record_not_found": "Record non trovato.",
         "invalid_body": "Dati non validi."
-      }
+      },
+      "czOnly": "L'EET è il registro ceco dei corrispettivi. Non vale per un'azienda tassata in un altro paese."
     },
     "payoutImports": {
       "title": "Pagamenti dalle piattaforme",
@@ -13408,7 +13409,8 @@
         }
       ],
       "disclaimer": "Aliquote, tetti e scadenze seguono le leggi ceche e slovacche sulle imposte sui redditi e i codici di procedura tributaria per l'anno indicato. Le informazioni sono indicative e non sostituiscono un consulente fiscale."
-    }
+    },
+    "notSupported": "La base per la dichiarazione dei redditi segue per ora solo le regole ceche e slovacche."
   },
   "newsletter": {
     "signup": {

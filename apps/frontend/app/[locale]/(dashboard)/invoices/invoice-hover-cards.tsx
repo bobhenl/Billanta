@@ -138,7 +138,7 @@ export function AmountHover({ row, home = 'CZK', children }: { row: InvoiceRow; 
     const amount = formatMoney(total * rate, home, locale);
     const quote = rateQuote(rate, row.currency, home);
     const rateText = new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 3 }).format(quote.value);
-    const vars = { amount, rate: rateText, pair: quote.pair, source: home === 'EUR' ? 'ECB' : 'ČNB' };
+    const vars = { amount, rate: rateText, pair: quote.pair, source: home === 'CZK' ? 'ČNB' : 'ECB' };
     const fx = fxLabelOf(row);
     if (fx.kind === 'annual' && fx.year) info = t('fxAnnual', { ...vars, year: fx.year });
     else if (fx.kind === 'manual' || fx.kind === 'hidden') info = t('fxManual', vars);

@@ -3915,7 +3915,8 @@
         "eet_record_not_pending": "Der Datensatz ist bereits erledigt.",
         "eet_record_not_found": "Datensatz nicht gefunden.",
         "invalid_body": "Ungültige Angaben."
-      }
+      },
+      "czOnly": "EET ist das tschechische Umsatzregister. Für ein Unternehmen mit einem anderen Steuerland gilt es nicht."
     },
     "payoutImports": {
       "title": "Auszahlungen von Plattformen",
@@ -13408,7 +13409,8 @@
         }
       ],
       "disclaimer": "Sätze, Obergrenzen und Fristen richten sich nach den tschechischen und slowakischen Einkommensteuergesetzen und Abgabenordnungen für das jeweilige Jahr. Die Angaben sind unverbindlich und ersetzen keinen Steuerberater."
-    }
+    },
+    "notSupported": "Die Grundlagen für die Steuererklärung folgen bisher nur tschechischen und slowakischen Regeln."
   },
   "newsletter": {
     "signup": {
