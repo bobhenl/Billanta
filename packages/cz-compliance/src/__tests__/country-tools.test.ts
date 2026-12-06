@@ -128,9 +128,9 @@ describe('country tool pages', () => {
     expect(qa.length).toBeLessThan(MIN_INDEXED_DEADLINES);
     expect(countryToolAvailable('tax-calendar', 'QA', 2026)).toBe(true);
     expect(countryToolIndexable('tax-calendar', 'QA', DAY)).toBe(false);
-    const cy = countryDeadlineList('CY', 2026)!;
-    expect(cy.length).toBe(MIN_INDEXED_DEADLINES);
-    expect(countryToolIndexable('tax-calendar', 'CY', DAY)).toBe(true);
+    const om = countryDeadlineList('OM', 2026)!;
+    expect(om.length).toBe(MIN_INDEXED_DEADLINES);
+    expect(countryToolIndexable('tax-calendar', 'OM', DAY)).toBe(true);
   });
 
   it('publishes a country page in English and the country’s own languages the site has', () => {
