@@ -23,7 +23,7 @@ const DISABLED: Array<{ method: string | null; pattern: RegExp }> = [
   { method: "PUT", pattern: /^v1\/integrations\/webhooks$/ },
   { method: "POST", pattern: /^v1\/integrations\/webhooks\/[^/]+\/test$/ },
   // Sendable e-invoices would carry no watermark.
-  { method: "GET", pattern: /^v1\/invoices\/[^/]+\/(isdoc|ubl)$/ },
+  { method: "GET", pattern: /^v1\/invoices\/[^/]+\/(isdoc|ubl|ksef)$/ },
 ];
 
 /**

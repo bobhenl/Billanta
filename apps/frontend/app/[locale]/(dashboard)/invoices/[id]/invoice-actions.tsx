@@ -48,7 +48,11 @@ import {
   type ActionResult
 } from '../actions';
 
-type Dialog = null | 'issue' | 'paid' | 'cancel' | 'delete' | 'template' | 'send' | 'remind' | 'edit' | 'rotate';
+type Dialog = null | 'issue' | 'paid' | 'cancel' | 'delete' | 'template' | 'send' | 'remind' | 'edit' | 'rotate' | 'ksef';
+
+/** TNumerKSeF of the FA(3) schema; the backend checks the same pattern. */
+const KSEF_NUMBER =
+  /^([1-9]((\d[1-9])|([1-9]\d))\d{7}|M\d{9}|[A-Z]{3}\d{7})-(20[2-9][0-9]|2[1-9][0-9]{2}|[3-9][0-9]{3})(0[1-9]|1[0-2])(0[1-9]|[1-2][0-9]|3[0-1])-([0-9A-F]{6})-?([0-9A-F]{6})-([0-9A-F]{2})$/;
 
 /**
  * Everything one can do with a document, shown according to its state –
@@ -77,7 +81,8 @@ export function InvoiceActions({
   encryptedAttachments = [],
   sealedDoc = null,
   amountsSealed = false,
-  isdoc: isdocOffered = true
+  isdoc: isdocOffered = true,
+  ksef: ksefOffered = false
 }: {
   id: string;
   documentType: DocumentType;
@@ -109,6 +114,8 @@ export function InvoiceActions({
   amountsSealed?: boolean;
   /** ISDOC is a Czech format; a pack-country company gets UBL only. */
   isdoc?: boolean;
+  /** A Polish company: the KSeF FA(3) file it uploads itself (Billanta does not send it). */
+  ksef?: boolean;
 }) {
   const t = useTranslations('doc');
   const tVault = useTranslations('vault.actions');
@@ -145,6 +152,9 @@ export function InvoiceActions({
   };
   const [paidAt, setPaidAt] = useState(() => new Date().toISOString().slice(0, 10));
   const [templateName, setTemplateName] = useState(defaultTemplateName);
+  const [ksefNumber, setKsefNumber] = useState('');
+  const ksefTyped = ksefNumber.trim().toUpperCase();
+  const ksefInvalid = ksefTyped !== '' && !KSEF_NUMBER.test(ksefTyped);
   const locale = useLocale();
   const fmt = (n: number) => new Intl.NumberFormat(locale, { style: 'currency', currency }).format(n);
   const remaining = Math.max(0, Math.round((total - amountPaid) * 100) / 100);
@@ -383,6 +393,19 @@ export function InvoiceActions({
                     <FileCode2 className="h-4 w-4" />
                     UBL
                   </a>
+                )}
+                {ksefOffered && documentType === 'invoice' && (
+                  <a href={`/api/files/invoices/${id}/ksef`} title={t('actions.ksefHint')} className={menuItem}>
+                    <FileCode2 className="h-4 w-4" />
+                    KSeF FA(3)
+                  </a>
+                )}
+                {/* A correction names the corrected invoice's KSeF number, which only the company knows. */}
+                {ksefOffered && documentType === 'credit_note' && (
+                  <button type="button" className={menuItem} title={t('actions.ksefHint')} onClick={() => setDialog('ksef')}>
+                    <FileCode2 className="h-4 w-4" />
+                    KSeF FA(3)
+                  </button>
                 )}
               </>
             )}
@@ -776,6 +799,49 @@ export function InvoiceActions({
           <span className="mb-1 block text-xs font-semibold text-muted-foreground">{t('confirm.templateName')}</span>
           <input className={inputClass} value={templateName} maxLength={120} onChange={(e) => setTemplateName(e.target.value)} />
         </label>
+      </Modal>
+
+      <Modal
+        open={dialog === 'ksef'}
+        onClose={() => setDialog(null)}
+        title={t('confirm.ksefTitle')}
+        footer={
+          <>
+            <button type="button" className={buttonClass.secondary} onClick={() => setDialog(null)}>
+              {t('confirm.back')}
+            </button>
+            {ksefInvalid ? (
+              <button type="button" className={buttonClass.primary} disabled>
+                <FileCode2 className="h-4 w-4" />
+                {t('confirm.ksefDownload')}
+              </button>
+            ) : (
+              <a
+                href={`/api/files/invoices/${id}/ksef${ksefTyped ? `?ksef_number=${encodeURIComponent(ksefTyped)}` : ''}`}
+                className={buttonClass.primary}
+                onClick={() => setDialog(null)}
+              >
+                <FileCode2 className="h-4 w-4" />
+                {t('confirm.ksefDownload')}
+              </a>
+            )}
+          </>
+        }
+      >
+        <p className="mb-3 text-muted-foreground">{t('confirm.ksefBody')}</p>
+        <label className="block">
+          <span className="mb-1 block text-xs font-semibold text-muted-foreground">{t('confirm.ksefNumber')}</span>
+          <input
+            className={inputClass}
+            value={ksefNumber}
+            maxLength={40}
+            spellCheck={false}
+            autoComplete="off"
+            aria-invalid={ksefInvalid}
+            onChange={(e) => setKsefNumber(e.target.value)}
+          />
+        </label>
+        {ksefInvalid && <p className="mt-2 text-sm text-destructive">{t('confirm.ksefNumberInvalid')}</p>}
       </Modal>
     </>
   );

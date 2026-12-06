@@ -41,7 +41,7 @@ export const PL: CountryPack = {
   supportLevel: 'pack',
   verifiedAt: '2026-10-21',
   caveats: [
-    'KSeF is mandatory and the contract has no lifecycle for it: an invoice is legally issued only when KSeF returns its number. FA(3) generation, the KSeF API client, offline24 and KOD I/II QR codes are not built.',
+    'KSeF is mandatory and the contract has no lifecycle for it: an invoice is legally issued only when KSeF returns its number. The FA(3) file is generated (generateKsefFa3Xml) for the company to upload itself in Aplikacja Podatnika KSeF; the KSeF API client, storing the KSeF number, offline24 and KOD I/II QR codes are not built.',
     'KSeF dates (1 Feb 2026, 1 Apr 2026, relief and penalties from 1 Jan 2027) come from the MF small-business page and trade press; the exact articles of the 2025 amendment act were not re-read.',
     'Invoice numbering: art. 106e asks for a consecutive number identifying the invoice uniquely; whether gaps are tolerated is practice, not statute, so `gapless` is false. A Polish accountant should confirm.',
     'Annex 15 (MPP goods and services) is not encoded; `mppRequired` needs an item flag from the product catalogue.',
@@ -55,6 +55,8 @@ export const PL: CountryPack = {
   sources: [
     { title: 'Ustawa z dnia 11 marca 2004 r. o podatku od towarów i usług (ISAP)', url: PL_VAT_ACT_URL },
     { title: 'Ministerstwo Finansów – KSeF dla JDG i MŚP', url: 'https://ksef.podatki.gov.pl/jdg-i-msp/' },
+    { title: 'Ministerstwo Finansów – struktura logiczna FA(3)', url: 'https://ksef.podatki.gov.pl/informacje-ogolne-ksef-20/struktura-logiczna-fa-3/' },
+    { title: 'Ministerstwo Finansów – Aplikacja Podatnika KSeF 2.0', url: 'https://ksef.podatki.gov.pl/aplikacja-podatnika-ksef-20/' },
     { title: 'Ustawa o dniach wolnych od pracy (ISAP)', url: 'https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19510040028' },
     { title: 'Ordynacja podatkowa (ISAP)', url: 'https://isap.sejm.gov.pl/isap.nsf/DocDetails.xsp?id=WDU19971370926' },
     { title: 'Wykaz podatników VAT – API', url: 'https://wl-api.mf.gov.pl/' },

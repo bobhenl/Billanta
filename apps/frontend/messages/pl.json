@@ -5810,7 +5810,8 @@
       "editAnyway": "Mimo to edytuj",
       "markPaidShort": "Zapłacona",
       "viewPdf": "Otwórz PDF",
-      "previewPdf": "Podgląd PDF (szkic, bez numeru i kodu QR płatności)"
+      "previewPdf": "Podgląd PDF (szkic, bez numeru i kodu QR płatności)",
+      "ksefHint": "Faktura jako plik w strukturze FA(3). Wczytasz go sam w Aplikacji Podatnika KSeF (Wczytaj fakturę). Billanta nie wysyła go do KSeF."
     },
     "confirm": {
       "back": "Wstecz",
@@ -5839,7 +5840,12 @@
       "editAnywayPlaceholder": "Powód, np. literówka w adresie",
       "editAnywayNeedsReason": "Najpierw podaj powód",
       "bulkDeleteTitle": "Usunąć {count, plural, one {# szkic} few {# szkice} many {# szkiców} other {# szkicu}}?",
-      "bulkDeleteBody": "Usuniętych szkiców nie można przywrócić."
+      "bulkDeleteBody": "Usuniętych szkiców nie można przywrócić.",
+      "ksefTitle": "Korekta do KSeF",
+      "ksefBody": "Korekta w KSeF wskazuje numer KSeF faktury korygowanej. Znajdziesz go w Aplikacji Podatnika KSeF przy fakturze pierwotnej. Bez niego plik poda, że faktura została wystawiona poza KSeF.",
+      "ksefNumber": "Numer KSeF faktury korygowanej (opcjonalnie)",
+      "ksefNumberInvalid": "To nie wygląda na numer KSeF.",
+      "ksefDownload": "Pobierz"
     },
     "done": {
       "issued": "Dokument wystawiony",

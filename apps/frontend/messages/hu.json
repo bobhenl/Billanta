@@ -5810,7 +5810,8 @@
       "editAnyway": "Szerkesztés mégis",
       "markPaidShort": "Kifizetve",
       "viewPdf": "PDF megnyitása",
-      "previewPdf": "PDF-előnézet (piszkozat, sorszám és fizetési QR-kód nélkül)"
+      "previewPdf": "PDF-előnézet (piszkozat, sorszám és fizetési QR-kód nélkül)",
+      "ksefHint": "A számla FA(3) fájlként. Ön tölti fel az Aplikacja Podatnika KSeF alkalmazásban (Wczytaj fakturę). A Billanta nem küldi el a KSeF-be."
     },
     "confirm": {
       "back": "Vissza",
@@ -5839,7 +5840,12 @@
       "editAnywayPlaceholder": "Indoklás, pl. elírás a címben",
       "editAnywayNeedsReason": "Előbb adja meg az indoklást",
       "bulkDeleteTitle": "Törli a kijelölt {count, plural, one {# piszkozatot} other {# piszkozatot}}?",
-      "bulkDeleteBody": "A törölt piszkozatok nem állíthatók vissza."
+      "bulkDeleteBody": "A törölt piszkozatok nem állíthatók vissza.",
+      "ksefTitle": "Helyesbítés a KSeF-hez",
+      "ksefBody": "A KSeF-ben a helyesbítés a helyesbített számla KSeF-számára hivatkozik. Az Aplikacja Podatnika KSeF alkalmazásban találja az eredeti számla mellett. Nélküle a fájl azt jelzi, hogy a számlát a KSeF-en kívül állították ki.",
+      "ksefNumber": "A helyesbített számla KSeF-száma (nem kötelező)",
+      "ksefNumberInvalid": "Ez nem tűnik KSeF-számnak.",
+      "ksefDownload": "Letöltés"
     },
     "done": {
       "issued": "Bizonylat kiállítva",

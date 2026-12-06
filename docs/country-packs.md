@@ -172,8 +172,8 @@ Computed from the pack data (`einvoicing` mandates in force for B2B/B2C,
 
 | Pack | Blocker |
 |---|---|
-| PL | KSeF clearance mandatory since 2026-02-01 / 2026-04-01. |
-| HU | NAV Online Számla real-time reporting of every invoice. |
+| PL | KSeF clearance mandatory since 2026-02-01 / 2026-04-01. Billanta builds the FA(3) file for manual upload; no API sending yet. |
+| HU | NAV Online Számla real-time reporting of every invoice; software must report machine to machine. Not built. |
 | IT | SdI clearance (FatturaPA) for all B2B and B2C. |
 | RO | RO e-Factura clearance (SPV), B2B and B2C. |
 | GR | myDATA real-time reporting (MARK number on the invoice); B2B clearance since 2026. |
@@ -208,18 +208,54 @@ get, so they are documented, not built.
 
 - Mandatory structured invoices through the KSeF platform: large taxpayers
   from 2026-02-01, the rest from 2026-04-01.
-- Needs: FA(3) XML generation, the KSeF API (session, signing with a
-  qualified seal or KSeF token), storing the KSeF number on the invoice and
-  printing it, offline mode with QR codes. The owner must register the
-  integration and test on the KSeF test environment with a real NIP.
-- Also: split payment (MPP) wording above 15 000 PLN, Polish PDF labels.
+- **Built: the FA(3) file.** An issued invoice or credit note of a company
+  whose tax country is PL has a "KSeF FA(3)" download
+  (`GET /v1/invoices/:id/ksef`, `generateKsefFa3Xml` in cz-compliance).
+  The company uploads it itself in the free Aplikacja Podatnika KSeF
+  ("Wczytaj fakturę", user manual section 5.2.3,
+  https://ksef.podatki.gov.pl/aplikacja-podatnika-ksef-20/). Billanta sends
+  nothing and holds no KSeF token.
+- Schema: FA (3), wersjaSchemy 1-0E, namespace
+  `http://crd.gov.pl/wzor/2025/06/25/13775/`, vendored with checksums in
+  `packages/cz-compliance/schemas/ksef-fa3/`. Backend tests validate the
+  generated files against it (`apps/backend/src/invoices/ksef-input.spec.ts`).
+- Mapped: seller and buyer (NIP, EU VAT number, foreign tax ID or none),
+  lines, rates 23 / 8 / 5 / 0 (KR, WDT or EX by the buyer's country) / zw
+  (art. 113 small business) / oo (domestic reverse charge) / np I and np II
+  (foreign reverse charge), currency with the VAT converted to PLN, payment
+  (due date, paid date, method, bank account), order number, and
+  corrections (KOR) for credit notes. A correction names the corrected
+  invoice's KSeF number when the person types it in; otherwise the file
+  says the invoice was issued outside KSeF.
+- Refused with a code: no lines, an invalid seller NIP, an unknown VAT rate,
+  a foreign currency without an exchange rate, a credit note without its
+  invoice, a malformed KSeF number, documents other than invoices and
+  credit notes, and companies outside PL. Sealed (confidential) documents
+  get no download.
+- Still needed: the KSeF API (session, signing with a qualified seal or
+  KSeF token), storing the KSeF number on the invoice and printing it,
+  offline mode with KOD I / KOD II QR codes, Polish PDF labels, split
+  payment (MPP) above 15 000 PLN, GTU and procedure markers, JST / GV
+  buyers, advance invoices (ZAL / ROZ), margin schemes, cash accounting and
+  reverse-charge supplies of goods to EU buyers (treated as services). The
+  owner must register the API integration and test on the KSeF test
+  environment with a real NIP.
 
 ### Hungary – NAV Online Számla
 
-- Every invoice to a domestic taxable person (and since 2021 to anyone) is
-  reported in real time to NAV in the Online Számla 3.0 XML.
-- Needs: a NAV technical user per company (created by the company in the NAV
-  portal), signing keys, the reporting API with retries and status polling.
+- Every invoice is reported in real time to NAV in the Online Számla 3.0
+  XML (domestic B2B since 2018, all invoices since 2021).
+- **Not built, by decision.** An invoice made in invoicing software must be
+  reported by that software, machine to machine (23/2014 NGM rendelet
+  § 13/A and § 13/B, https://njt.jog.gov.hu/jogszabaly/2014-23-20-2X).
+  There is no manual upload of a software-made invoice; the manual web form
+  is only for invoices written by hand. So the Polish approach (a file the
+  company uploads itself) does not work here.
+- Needs: a NAV technical user per company (created by the company in the
+  NAV portal,
+  https://nav.gov.hu/Elethelyzetek-adozasa/vallalkozas/Regisztracio-az-Online-Szamla-rendszerben),
+  its signing and exchange keys stored by Billanta, the reporting API with
+  retries and status polling.
 
 ### Romania – RO e-Factura
 

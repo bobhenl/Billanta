@@ -5810,7 +5810,8 @@
       "editAnyway": "Edit anyway",
       "markPaidShort": "Paid",
       "viewPdf": "Open PDF",
-      "previewPdf": "PDF preview (draft, without number and payment QR)"
+      "previewPdf": "PDF preview (draft, without number and payment QR)",
+      "ksefHint": "The invoice as an FA(3) file. Upload it yourself in Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta does not send it to KSeF."
     },
     "confirm": {
       "back": "Back",
@@ -5839,7 +5840,12 @@
       "editAnywayPlaceholder": "Reason, e.g. a typo in the address",
       "editAnywayNeedsReason": "Enter a reason first",
       "bulkDeleteTitle": "Delete {count, plural, one {# draft} other {# drafts}}?",
-      "bulkDeleteBody": "Deleted drafts cannot be restored."
+      "bulkDeleteBody": "Deleted drafts cannot be restored.",
+      "ksefTitle": "Correction for KSeF",
+      "ksefBody": "A correction in KSeF refers to the KSeF number of the invoice it corrects. You find it in Aplikacja Podatnika KSeF next to the original invoice. Without it, the file says the invoice was issued outside KSeF.",
+      "ksefNumber": "KSeF number of the corrected invoice (optional)",
+      "ksefNumberInvalid": "This does not look like a KSeF number.",
+      "ksefDownload": "Download"
     },
     "done": {
       "issued": "Document issued",

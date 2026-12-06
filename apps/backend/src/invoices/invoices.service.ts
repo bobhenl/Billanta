@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { assertStepUp, stepUpChange } from "../auth/step-up";
 import { peppolRelevant } from "./peppol-relevance";
+import { assertKsefDocument, generateKsefXml, ksefOptions } from "./ksef-input";
 import { BadRequestException, ConflictException, ForbiddenException, HttpException, Injectable, NotFoundException, Optional, UnprocessableEntityException } from "@nestjs/common";
 import {
   checkInvoiceRequirements,
@@ -2694,6 +2695,27 @@ export class InvoicesService {
   async generateInvoiceUbl(db: TenantDb, tenantId: string, invoiceId: string): Promise<string> {
     const { input, options } = await this.ublInput(db, tenantId, invoiceId);
     return generateUblInvoiceXml(input, options);
+  }
+
+  /**
+   * KSeF FA(3) XML of an issued invoice or credit note of a Polish company.
+   * The company uploads it itself in the MF's Aplikacja Podatnika KSeF; we
+   * never send it. `ksefNumber` is the corrected invoice's KSeF number for
+   * a credit note, which only the company knows.
+   */
+  async generateInvoiceKsef(
+    db: TenantDb,
+    tenantId: string,
+    invoiceId: string,
+    ksefNumber?: string,
+  ): Promise<{ filename: string; xml: string }> {
+    const { invoice, contact, tenant, lineItems, related } = await this.loadIssuedInvoiceForDocument(db, tenantId, invoiceId);
+    assertKsefDocument(tenant, invoice);
+    assertAmountsReadable(invoice);
+    const totals = computeVatBreakdown(lineItems, { reverseCharge: invoice.reverseCharge });
+    const input = buildIsdocInvoiceInput(invoice, contact, tenant, lineItems, totals);
+    const xml = generateKsefXml(input, ksefOptions(invoice, tenant, related, ksefNumber, new Date()));
+    return { filename: `${invoiceFileBase(invoice)}.ksef.xml`, xml };
   }
 
   /** The UBL input with envelopes as they are, for the browser to finish (see `invoicePdfModel`). */

@@ -5810,7 +5810,8 @@
       "editAnyway": "Modifier quand même",
       "markPaidShort": "Payée",
       "viewPdf": "Ouvrir le PDF",
-      "previewPdf": "Aperçu PDF (brouillon, sans numéro ni QR de paiement)"
+      "previewPdf": "Aperçu PDF (brouillon, sans numéro ni QR de paiement)",
+      "ksefHint": "La facture au format FA(3). Vous la chargez vous-même dans Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta ne l'envoie pas à KSeF."
     },
     "confirm": {
       "back": "Retour",
@@ -5839,7 +5840,12 @@
       "editAnywayPlaceholder": "Motif, par ex. une faute de frappe dans l’adresse",
       "editAnywayNeedsReason": "Indiquez d’abord un motif",
       "bulkDeleteTitle": "Supprimer {count, plural, one {# brouillon} other {# brouillons}} ?",
-      "bulkDeleteBody": "Les brouillons supprimés ne peuvent pas être restaurés."
+      "bulkDeleteBody": "Les brouillons supprimés ne peuvent pas être restaurés.",
+      "ksefTitle": "Correction pour KSeF",
+      "ksefBody": "Une correction dans KSeF renvoie au numéro KSeF de la facture corrigée. Vous le trouvez dans Aplikacja Podatnika KSeF à côté de la facture d'origine. Sans lui, le fichier indique que la facture a été émise hors de KSeF.",
+      "ksefNumber": "Numéro KSeF de la facture corrigée (facultatif)",
+      "ksefNumberInvalid": "Cela ne ressemble pas à un numéro KSeF.",
+      "ksefDownload": "Télécharger"
     },
     "done": {
       "issued": "Document émis",
