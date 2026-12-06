@@ -11919,6 +11919,14 @@
         "banks": {
           "title": "Bănci",
           "body": "O ofertă pentru clienții cu cont de firmă, sincronizare bancară și coduri co-branded."
+        },
+        "hosting": {
+          "title": "Furnizori de hosting",
+          "body": "Hosting pentru servere de jocuri, web și VPS. Un cod pentru clienții care câștigă din server și credit pentru fiecare care începe să plătească."
+        },
+        "sellers": {
+          "title": "Platforme de e-commerce",
+          "body": "Platforme de magazine online, procesatori de plăți și agenții de e-commerce. Un cod pentru comercianți și credit pentru fiecare care începe să plătească."
         }
       }
     },
@@ -12229,6 +12237,130 @@
       "mailSubject": "Billanta și banca noastră",
       "contactTitle": "Să discutăm despre un parteneriat",
       "contactBody": "Scrieți-ne persoana de contact și ce aveți în vedere. Pregătim o propunere adaptată băncii dumneavoastră."
+    },
+    "hosting": {
+      "eyebrow": "Pentru furnizori de hosting",
+      "title": "Facturare pentru clienții care câștigă pe serverele dumneavoastră",
+      "seoTitle": "Program de parteneriat pentru hosting de jocuri și web",
+      "lead": "Pentru furnizorii de hosting Minecraft și alte servere de jocuri, hosting web și VPS. Mulți dintre clienții dumneavoastră vând ranguri prin Tebex, au un magazin online sau facturează clienți. Oferiți-le o facturare potrivită, cu un singur cod de la noi.",
+      "demoButton": "Încercați demo",
+      "offerTitle": "Ce vă oferim dumneavoastră și clienților",
+      "offers": {
+        "code": {
+          "title": "Un cod pentru clienți",
+          "body": "Un cod pentru zona de client, baza de cunoștințe, newsletter sau Discord. Clienții se înregistrează singuri."
+        },
+        "benefit": {
+          "title": "Un avantaj pe care îl folosesc",
+          "body": "O perioadă gratuită sau o reducere la un plan plătit, stabilite cu dumneavoastră. Ceva concret lângă planurile de hosting."
+        },
+        "credit": {
+          "title": "Credit pentru dumneavoastră",
+          "body": "Pentru fiecare firmă client care începe să plătească primiți credit (implicit până la {reward} credite, după prima plată)."
+        },
+        "guide": {
+          "title": "Un ghid pentru clienți",
+          "body": "Un articol scurt despre veniturile din Tebex sau dintr-un magazin online: ce înseamnă venit, valută, pragul de TVA. Îl puteți publica gratuit la dumneavoastră."
+        },
+        "listing": {
+          "title": "Un loc pe pagina noastră de parteneri",
+          "body": "Cu acordul dumneavoastră vă listăm printre partenerii Billanta, cu un link de partener marcat."
+        },
+        "private": {
+          "title": "Datele clienților rămân ale lor",
+          "body": "Vedeți câți clienți au venit și câți plătesc. Facturile lor nu le vedeți niciodată."
+        }
+      },
+      "customers": {
+        "title": "Cu ce se confruntă clienții dumneavoastră",
+        "lead": "Întrebări tipice de la cei care câștigă dintr-un server sau un site:",
+        "points": [
+          "Plățile din Tebex vin în euro, lire sau dolari și trebuie convertite în coroane pentru impozite.",
+          "Un server sau un magazin care crește repede poate depăși pe nesimțite pragul de înregistrare în scopuri de TVA. Billanta arată unde se află.",
+          "Sponsorii, partenerii și clienții vor o factură corectă cu cod QR de plată.",
+          "Veniturile din platforme vin fără factură, dar trebuie totuși evidențiate."
+        ],
+        "note": "Un import al plăților din Tebex și BuiltByBit este în pregătire."
+      },
+      "faq": [
+        {
+          "q": "Lucrați doar cu furnizori de hosting Minecraft?",
+          "a": "Nu. Orice furnizor de hosting de jocuri, web sau VPS din Cehia sau Slovacia ai cărui clienți au o afacere este binevenit."
+        },
+        {
+          "q": "Putem pune codul în zona de client?",
+          "a": "Da. Primiți un link și un cod QR care funcționează în zona de client, într-un e-mail sau într-un mesaj pe Discord."
+        },
+        {
+          "q": "Aveți nevoie de ceva din sistemele noastre?",
+          "a": "Nu. Nu e nimic de integrat. Clienții se înregistrează singuri prin link."
+        }
+      ],
+      "mailSubject": "Billanta pentru clienții noștri de hosting",
+      "contactTitle": "Obțineți un cod pentru clienți",
+      "contactBody": "Scrieți-ne despre hostingul și clienții dumneavoastră. Vă trimitem un cod, un cod QR și un text scurt pe care îl puteți folosi."
+    },
+    "sellers": {
+      "eyebrow": "Pentru platforme de e-commerce",
+      "title": "Facturare pentru comercianții care vând prin dumneavoastră",
+      "seoTitle": "Program de parteneriat pentru platforme de magazine și procesatori de plăți",
+      "lead": "Pentru platforme de magazine online, marketplace-uri, procesatori de plăți și agenții de e-commerce. Pe lângă comenzi, comercianții dumneavoastră se ocupă de facturi pentru firme, încasări din plăți cu cardul și acte pentru contabil. Oferiți-le pentru asta o facturare, cu un singur cod de la noi.",
+      "demoButton": "Încercați demo",
+      "offerTitle": "Ce vă oferim dumneavoastră și comercianților",
+      "offers": {
+        "code": {
+          "title": "Un cod pentru comercianți",
+          "body": "Un cod pentru panoul de administrare, centrul de ajutor, newsletter sau onboardingul magazinelor noi. Comercianții se înregistrează singuri."
+        },
+        "benefit": {
+          "title": "Un avantaj pe care îl folosesc",
+          "body": "O perioadă gratuită sau o reducere la un plan plătit, stabilite cu dumneavoastră. Ceva concret pentru lista de extensii."
+        },
+        "credit": {
+          "title": "Credit pentru dumneavoastră",
+          "body": "Pentru fiecare firmă de comerciant care începe să plătească primiți credit (implicit până la {reward} credite, după prima plată)."
+        },
+        "api": {
+          "title": "API și webhookuri",
+          "body": "Cine vrea mai mult conectează Billanta prin REST API și webhookuri. Nu avem încă o extensie gata făcută pentru platforma dumneavoastră și discutăm cu plăcere despre una."
+        },
+        "guide": {
+          "title": "Un ghid pentru comercianți",
+          "body": "Un articol scurt despre facturarea dintr-un magazin online: factura pentru firme, plăți cu cardul, valută și pragul de TVA. Îl puteți publica gratuit la dumneavoastră."
+        },
+        "private": {
+          "title": "Datele comercianților rămân ale lor",
+          "body": "Vedeți câți comercianți au venit și câți plătesc. Facturile lor nu le vedeți niciodată."
+        }
+      },
+      "customers": {
+        "title": "Cu ce se confruntă comercianții dumneavoastră",
+        "lead": "Întrebări tipice ale magazinelor online mici și ale vânzătorilor:",
+        "points": [
+          "Încasările din Stripe, PayPal sau Revolut trebuie potrivite cu facturile. Billanta le poate importa.",
+          "Vânzarea în străinătate înseamnă facturi în euro cu cursul băncii centrale și conversie în coroane pentru TVA.",
+          "Clienții firme vor o factură corectă cu cod de identificare, cod de TVA și cod QR de plată, nu doar o confirmare de comandă.",
+          "La final de lună contabilul vrea actele într-un singur loc și într-un format pe care îl poate importa."
+        ],
+        "note": "Billanta nu emite singură documente pentru comenzi. O conexiune cu o anumită platformă se poate construi prin API."
+      },
+      "faq": [
+        {
+          "q": "Pentru cine este parteneriatul?",
+          "a": "Pentru platforme de magazine, marketplace-uri, procesatori de plăți, agenții de e-commerce și oricine lucrează cu comercianți din Cehia sau Slovacia."
+        },
+        {
+          "q": "Trebuie să integrăm ceva?",
+          "a": "Nu. E suficient să distribuiți un link sau un cod. Integrarea prin API este o opțiune, nu o condiție."
+        },
+        {
+          "q": "Unde putem publica codul?",
+          "a": "Oriunde: în panoul de administrare, în centrul de ajutor, într-un e-mail sau într-un webinar. Primiți un link, un cod QR și un text scurt."
+        }
+      ],
+      "mailSubject": "Billanta pentru comercianții noștri",
+      "contactTitle": "Obțineți un cod pentru comercianți",
+      "contactBody": "Scrieți-ne despre platforma și comercianții dumneavoastră. Vă trimitem un cod, un cod QR și un text scurt pe care îl puteți folosi."
     }
   },
   "adminPosters": {

@@ -105,7 +105,7 @@ async function buildIndex(locale: string): Promise<Entry[]> {
     entry('page', '/events', m.events.seoTitle, m.events.lead),
     entry('page', '/partners', m.partners.seoTitle, m.partners.lead),
     entry('page', '/for-partners', m.partnerSegments.hub.seoTitle, m.partnerSegments.hub.lead),
-    ...(['courses', 'coworkings', 'communities', 'expats', 'banks'] as const).map((s) =>
+    ...(['courses', 'coworkings', 'communities', 'expats', 'banks', 'hosting', 'sellers'] as const).map((s) =>
       entry('page', `/for-${s}`, m.partnerSegments[s].seoTitle, m.partnerSegments[s].lead)
     ),
     entry('page', '/blog', m.blog.seoTitle, m.blog.lead)

@@ -11919,6 +11919,14 @@
         "banks": {
           "title": "Banky",
           "body": "Nabídka pro klienty s podnikatelským účtem, napojení banky a společné kódy."
+        },
+        "hosting": {
+          "title": "Hostingy",
+          "body": "Herní, webové i VPS hostingy. Kód pro zákazníky, kteří na serveru podnikají, a kredit za každého, kdo začne platit."
+        },
+        "sellers": {
+          "title": "E-shopy a platformy",
+          "body": "E-shopové platformy, platební brány a e-commerce agentury. Kód pro obchodníky a kredit za každého, kdo začne platit."
         }
       }
     },
@@ -12229,6 +12237,130 @@
       "mailSubject": "Billanta a naše banka",
       "contactTitle": "Pojďme se pobavit o partnerství",
       "contactBody": "Napište nám kontaktní osobu a co máte na mysli. Připravíme návrh na míru vaší bance."
+    },
+    "hosting": {
+      "eyebrow": "Pro hostingy",
+      "title": "Fakturace pro zákazníky, kteří na vašich serverech vydělávají",
+      "seoTitle": "Partnerský program pro herní a webové hostingy",
+      "lead": "Pro hostingy Minecraft a dalších herních serverů, webhostingy a poskytovatele VPS. Hodně vašich zákazníků prodává VIP přes Tebex, provozuje e-shop nebo fakturuje klientům. Dejte jim fakturaci, která jim sedí, s jedním kódem od nás.",
+      "demoButton": "Vyzkoušet demo",
+      "offerTitle": "Co nabízíme vám a vašim zákazníkům",
+      "offers": {
+        "code": {
+          "title": "Kód pro vaše zákazníky",
+          "body": "Jeden kód do klientské sekce, znalostní báze, newsletteru nebo na Discord. Zákazníci se registrují sami."
+        },
+        "benefit": {
+          "title": "Výhoda, kterou využijí",
+          "body": "Období zdarma nebo sleva na placený tarif, na které se domluvíme. Konkrétní benefit, který můžete uvést vedle svých tarifů."
+        },
+        "credit": {
+          "title": "Kredit pro vás",
+          "body": "Za každou firmu zákazníka, která začne platit, získáte kredit (standardně až {reward} kreditů podle první platby)."
+        },
+        "guide": {
+          "title": "Návod pro vaše zákazníky",
+          "body": "Krátký článek o příjmech z Tebexu nebo z e-shopu: co je příjem, cizí měna, hranice pro DPH. Můžete ho zdarma zveřejnit u sebe."
+        },
+        "listing": {
+          "title": "Místo na naší stránce partnerů",
+          "body": "S vaším souhlasem vás uvedeme mezi partnery Billanty, s označeným partnerským odkazem."
+        },
+        "private": {
+          "title": "Data zákazníků zůstávají jejich",
+          "body": "Uvidíte, kolik zákazníků přišlo a kolik jich platí. Jejich faktury neuvidíte nikdy."
+        }
+      },
+      "customers": {
+        "title": "S čím se vaši zákazníci potýkají",
+        "lead": "Typické otázky lidí, kteří vydělávají na serveru nebo na webu:",
+        "points": [
+          "Výplaty z Tebexu chodí v eurech, librách nebo dolarech a pro daně je musí přepočítat na koruny.",
+          "Server nebo e-shop, který rychle roste, může nepozorovaně překročit hranici pro registraci k DPH. Billanta ukáže, kde jsou.",
+          "Sponzoři, partneři a klienti chtějí řádnou fakturu s QR platbou.",
+          "Příjmy z platforem chodí bez faktury, ale evidovat se musí stejně."
+        ],
+        "note": "Import výplat z Tebexu a BuiltByBitu připravujeme."
+      },
+      "faq": [
+        {
+          "q": "Spolupracujete jen s hostingy Minecraftu?",
+          "a": "Ne. Vítáme každý herní, webový nebo VPS hosting v Česku i na Slovensku, jehož zákazníci podnikají."
+        },
+        {
+          "q": "Můžeme kód dát do klientské sekce?",
+          "a": "Ano. Dostanete odkaz a QR kód, které fungují v klientské sekci, v e-mailu i ve zprávě na Discordu."
+        },
+        {
+          "q": "Potřebujete něco z našich systémů?",
+          "a": "Ne. Nic se neintegruje. Zákazníci se přes odkaz zaregistrují sami."
+        }
+      ],
+      "mailSubject": "Billanta pro zákazníky našeho hostingu",
+      "contactTitle": "Získejte kód pro své zákazníky",
+      "contactBody": "Napište nám o svém hostingu a zákaznících. Pošleme kód, QR a krátký text, který můžete použít."
+    },
+    "sellers": {
+      "eyebrow": "Pro e-shopové platformy",
+      "title": "Fakturace pro obchodníky, kteří prodávají přes vás",
+      "seoTitle": "Partnerský program pro e-shopové platformy a platební brány",
+      "lead": "Pro e-shopové platformy, marketplacy, platební brány a e-commerce agentury. Vaši obchodníci kromě objednávek řeší i faktury pro firmy, výplaty od plateb kartou a podklady pro účetní. Dejte jim k tomu fakturaci s jedním kódem od nás.",
+      "demoButton": "Vyzkoušet demo",
+      "offerTitle": "Co nabízíme vám a vašim obchodníkům",
+      "offers": {
+        "code": {
+          "title": "Kód pro vaše obchodníky",
+          "body": "Jeden kód do administrace, nápovědy, newsletteru nebo do onboardingu nových obchodů. Obchodníci se registrují sami."
+        },
+        "benefit": {
+          "title": "Výhoda, kterou využijí",
+          "body": "Období zdarma nebo sleva na placený tarif, na které se domluvíme. Něco konkrétního do vašeho seznamu doplňků."
+        },
+        "credit": {
+          "title": "Kredit pro vás",
+          "body": "Za každou firmu obchodníka, která začne platit, získáte kredit (standardně až {reward} kreditů podle první platby)."
+        },
+        "api": {
+          "title": "API a webhooky",
+          "body": "Kdo chce víc, napojí Billantu přes REST API a webhooky. Připravený doplněk pro vaši platformu zatím nemáme, rádi se o něm pobavíme."
+        },
+        "guide": {
+          "title": "Návod pro vaše obchodníky",
+          "body": "Krátký článek o fakturách z e-shopu: faktura pro firmu, platby kartou, cizí měna a hranice pro DPH. Můžete ho zdarma zveřejnit u sebe."
+        },
+        "private": {
+          "title": "Data obchodníků zůstávají jejich",
+          "body": "Uvidíte, kolik obchodníků přišlo a kolik jich platí. Jejich faktury neuvidíte nikdy."
+        }
+      },
+      "customers": {
+        "title": "S čím se vaši obchodníci potýkají",
+        "lead": "Typické otázky malých e-shopů a prodejců:",
+        "points": [
+          "Výplaty ze Stripe, PayPalu nebo Revolutu je potřeba spárovat s fakturami. Billanta je umí načíst.",
+          "Prodej do zahraničí znamená faktury v eurech s kurzem ČNB a přepočet na koruny pro DPH.",
+          "Firemní zákazníci chtějí řádnou fakturu s IČO, DIČ a QR platbou, ne jen potvrzení objednávky.",
+          "Na konci měsíce chce účetní podklady pohromadě a ve formátu, který si načte."
+        ],
+        "note": "Billanta nevystavuje doklady k objednávkám automaticky sama od sebe. Napojení na konkrétní platformu se dá postavit přes API."
+      },
+      "faq": [
+        {
+          "q": "Pro koho je partnerství?",
+          "a": "Pro e-shopové platformy, marketplacy, platební brány, e-commerce agentury a další, kdo pracuje s obchodníky v Česku nebo na Slovensku."
+        },
+        {
+          "q": "Musíme něco integrovat?",
+          "a": "Ne. Stačí sdílet odkaz nebo kód. Integrace přes API je možnost, ne podmínka."
+        },
+        {
+          "q": "Kde můžeme kód zveřejnit?",
+          "a": "Kdekoli: v administraci, v nápovědě, v e-mailu nebo na webinářích. Dostanete odkaz, QR kód a krátký text."
+        }
+      ],
+      "mailSubject": "Billanta pro naše obchodníky",
+      "contactTitle": "Získejte kód pro své obchodníky",
+      "contactBody": "Napište nám o své platformě a obchodnících. Pošleme kód, QR a krátký text, který můžete použít."
     }
   },
   "adminPosters": {

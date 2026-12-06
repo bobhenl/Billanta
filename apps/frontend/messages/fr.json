@@ -11919,6 +11919,14 @@
         "banks": {
           "title": "Banques",
           "body": "Une offre pour les titulaires d’un compte professionnel, la synchronisation bancaire et des codes co-brandés."
+        },
+        "hosting": {
+          "title": "Hébergeurs",
+          "body": "Hébergeurs de serveurs de jeu, web et VPS. Un code pour les clients qui gagnent de l’argent avec leur serveur, et un crédit pour chacun qui commence à payer."
+        },
+        "sellers": {
+          "title": "Plateformes e-commerce",
+          "body": "Plateformes de boutiques en ligne, prestataires de paiement et agences e-commerce. Un code pour les marchands et un crédit pour chacun qui commence à payer."
         }
       }
     },
@@ -12229,6 +12237,130 @@
       "mailSubject": "Billanta et notre banque",
       "contactTitle": "Parlons d’un partenariat",
       "contactBody": "Écrivez-nous en indiquant la personne à contacter et ce que vous envisagez. Nous préparons une proposition adaptée à votre banque."
+    },
+    "hosting": {
+      "eyebrow": "Pour les hébergeurs",
+      "title": "La facturation pour les clients qui gagnent leur vie sur vos serveurs",
+      "seoTitle": "Programme partenaire pour hébergeurs de jeux et de sites web",
+      "lead": "Pour les hébergeurs de serveurs Minecraft et d’autres jeux, les hébergeurs web et les fournisseurs de VPS. Beaucoup de vos clients vendent des grades via Tebex, tiennent une boutique en ligne ou facturent des clients. Offrez-leur une facturation adaptée, avec un seul code de notre part.",
+      "demoButton": "Essayer la démo",
+      "offerTitle": "Ce que nous offrons à vous et à vos clients",
+      "offers": {
+        "code": {
+          "title": "Un code pour vos clients",
+          "body": "Un code pour votre espace client, votre base de connaissances, votre newsletter ou Discord. Les clients s’inscrivent eux-mêmes."
+        },
+        "benefit": {
+          "title": "Un avantage qu’ils utiliseront",
+          "body": "Une période gratuite ou une remise sur un forfait payant, convenue avec vous. Quelque chose de concret à côté de vos offres d’hébergement."
+        },
+        "credit": {
+          "title": "Du crédit pour vous",
+          "body": "Pour chaque entreprise cliente qui commence à payer, vous recevez du crédit (par défaut jusqu’à {reward} crédits, selon le premier paiement)."
+        },
+        "guide": {
+          "title": "Un guide pour vos clients",
+          "body": "Un court article sur les revenus de Tebex ou d’une boutique en ligne : ce qui compte comme revenu, les devises, le seuil de TVA. À publier gratuitement chez vous."
+        },
+        "listing": {
+          "title": "Une place sur notre page partenaires",
+          "body": "Avec votre accord, nous vous listons parmi les partenaires de Billanta, avec un lien partenaire signalé."
+        },
+        "private": {
+          "title": "Les données des clients restent les leurs",
+          "body": "Vous voyez combien de clients sont venus et combien paient. Vous ne voyez jamais leurs factures."
+        }
+      },
+      "customers": {
+        "title": "Ce que vivent vos clients",
+        "lead": "Questions typiques de ceux qui gagnent de l’argent avec un serveur ou un site :",
+        "points": [
+          "Les versements Tebex arrivent en euros, en livres ou en dollars et doivent être convertis en couronnes pour l’impôt.",
+          "Un serveur ou une boutique qui grandit vite peut dépasser sans s’en rendre compte le seuil d’immatriculation à la TVA. Billanta montre où ils en sont.",
+          "Les sponsors, partenaires et clients veulent une vraie facture avec un code QR de paiement.",
+          "Les revenus des plateformes arrivent sans facture, mais doivent quand même être enregistrés."
+        ],
+        "note": "Un import des versements Tebex et BuiltByBit est en préparation."
+      },
+      "faq": [
+        {
+          "q": "Travaillez-vous seulement avec des hébergeurs Minecraft ?",
+          "a": "Non. Tout hébergeur de jeux, web ou VPS en Tchéquie ou en Slovaquie dont les clients ont une activité est le bienvenu."
+        },
+        {
+          "q": "Pouvons-nous mettre le code dans notre espace client ?",
+          "a": "Oui. Vous recevez un lien et un code QR qui fonctionnent dans un espace client, un e-mail ou un message Discord."
+        },
+        {
+          "q": "Avez-vous besoin de quelque chose de nos systèmes ?",
+          "a": "Non. Il n’y a rien à intégrer. Les clients s’inscrivent eux-mêmes via le lien."
+        }
+      ],
+      "mailSubject": "Billanta pour nos clients d’hébergement",
+      "contactTitle": "Obtenez un code pour vos clients",
+      "contactBody": "Parlez-nous de votre hébergement et de vos clients. Nous vous envoyons un code, un code QR et un court texte à utiliser."
+    },
+    "sellers": {
+      "eyebrow": "Pour les plateformes e-commerce",
+      "title": "La facturation pour les marchands qui vendent par vous",
+      "seoTitle": "Programme partenaire pour plateformes de boutiques et prestataires de paiement",
+      "lead": "Pour les plateformes de boutiques en ligne, les places de marché, les prestataires de paiement et les agences e-commerce. En plus des commandes, vos marchands gèrent des factures pour les entreprises, les versements des paiements par carte et les pièces pour leur comptable. Donnez-leur une facturation pour cela, avec un seul code de notre part.",
+      "demoButton": "Essayer la démo",
+      "offerTitle": "Ce que nous offrons à vous et à vos marchands",
+      "offers": {
+        "code": {
+          "title": "Un code pour vos marchands",
+          "body": "Un code pour votre back-office, votre centre d’aide, votre newsletter ou l’accueil des nouvelles boutiques. Les marchands s’inscrivent eux-mêmes."
+        },
+        "benefit": {
+          "title": "Un avantage qu’ils utiliseront",
+          "body": "Une période gratuite ou une remise sur un forfait payant, convenue avec vous. Quelque chose de concret pour votre liste d’extensions."
+        },
+        "credit": {
+          "title": "Du crédit pour vous",
+          "body": "Pour chaque entreprise marchande qui commence à payer, vous recevez du crédit (par défaut jusqu’à {reward} crédits, selon le premier paiement)."
+        },
+        "api": {
+          "title": "API et webhooks",
+          "body": "Ceux qui veulent aller plus loin connectent Billanta via l’API REST et les webhooks. Nous n’avons pas encore d’extension prête pour votre plateforme et en parlerons volontiers."
+        },
+        "guide": {
+          "title": "Un guide pour vos marchands",
+          "body": "Un court article sur la facturation depuis une boutique en ligne : factures aux entreprises, paiements par carte, devises et seuil de TVA. À publier gratuitement chez vous."
+        },
+        "private": {
+          "title": "Les données des marchands restent les leurs",
+          "body": "Vous voyez combien de marchands sont venus et combien paient. Vous ne voyez jamais leurs factures."
+        }
+      },
+      "customers": {
+        "title": "Ce que vivent vos marchands",
+        "lead": "Questions typiques des petites boutiques en ligne et des vendeurs :",
+        "points": [
+          "Les versements de Stripe, PayPal ou Revolut doivent être rapprochés des factures. Billanta sait les importer.",
+          "Vendre à l’étranger, c’est facturer en euros au cours de la banque centrale et convertir en couronnes pour la TVA.",
+          "Les clients professionnels veulent une vraie facture avec numéro d’entreprise, numéro de TVA et code QR de paiement, pas seulement une confirmation de commande.",
+          "En fin de mois, le comptable veut toutes les pièces au même endroit et dans un format qu’il peut importer."
+        ],
+        "note": "Billanta n’émet pas de documents pour les commandes de lui-même. Une connexion à une plateforme précise peut être construite via l’API."
+      },
+      "faq": [
+        {
+          "q": "À qui s’adresse le partenariat ?",
+          "a": "Aux plateformes de boutiques, places de marché, prestataires de paiement, agences e-commerce et à tous ceux qui travaillent avec des marchands en Tchéquie ou en Slovaquie."
+        },
+        {
+          "q": "Devons-nous intégrer quelque chose ?",
+          "a": "Non. Partager un lien ou un code suffit. Une intégration via l’API est une option, pas une condition."
+        },
+        {
+          "q": "Où pouvons-nous publier le code ?",
+          "a": "Partout : dans le back-office, le centre d’aide, un e-mail ou un webinaire. Vous recevez un lien, un code QR et un court texte."
+        }
+      ],
+      "mailSubject": "Billanta pour nos marchands",
+      "contactTitle": "Obtenez un code pour vos marchands",
+      "contactBody": "Parlez-nous de votre plateforme et de vos marchands. Nous vous envoyons un code, un code QR et un court texte à utiliser."
     }
   },
   "adminPosters": {

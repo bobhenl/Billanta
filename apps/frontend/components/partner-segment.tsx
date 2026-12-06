@@ -11,7 +11,7 @@ import { CONTACT_EMAIL, SITE_NAME } from '@/lib/site';
 import { cn } from '@/lib/utils';
 
 /** The partner segment pages, keyed as in `partnerSegments.<key>` and lib/demo-audiences.ts. */
-export type PartnerSegmentKey = 'courses' | 'coworkings' | 'communities' | 'expats' | 'banks';
+export type PartnerSegmentKey = 'courses' | 'coworkings' | 'communities' | 'expats' | 'banks' | 'hosting' | 'sellers';
 
 const HOW_STEPS = ['code', 'share', 'scan', 'track'] as const;
 

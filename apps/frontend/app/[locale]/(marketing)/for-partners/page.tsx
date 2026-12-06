@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { ArrowRight, Building2, Calculator, CalendarDays, Globe2, GraduationCap, Landmark, Megaphone, School, UsersRound } from 'lucide-react';
+import { ArrowRight, Building2, Calculator, CalendarDays, Globe2, GraduationCap, Landmark, Megaphone, School, Server, ShoppingCart, UsersRound } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { EmbedSection } from '@/components/embed-section';
 import { PartnerContactCta, PartnerHowItWorks } from '@/components/partner-segment';
@@ -28,7 +28,9 @@ const SEGMENTS = [
   { key: 'creators', href: '/for-creators', icon: Megaphone },
   { key: 'events', href: '/events', icon: CalendarDays },
   { key: 'accountants', href: '/for-accountants', icon: Calculator },
-  { key: 'banks', href: '/for-banks', icon: Landmark }
+  { key: 'banks', href: '/for-banks', icon: Landmark },
+  { key: 'hosting', href: '/for-hosting', icon: Server },
+  { key: 'sellers', href: '/for-sellers', icon: ShoppingCart }
 ] as const;
 
 export default async function ForPartnersPage({ params }: { params: Promise<{ locale: string }> }) {

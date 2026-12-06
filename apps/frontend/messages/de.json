@@ -11919,6 +11919,14 @@
         "banks": {
           "title": "Banken",
           "body": "Ein Angebot für Geschäftskontokunden, Bankabgleich und Co-Branding-Codes."
+        },
+        "hosting": {
+          "title": "Hoster",
+          "body": "Gameserver-, Web- und VPS-Hoster. Ein Code für Kunden, die mit ihrem Server Geld verdienen, und Guthaben für jeden, der zu zahlen beginnt."
+        },
+        "sellers": {
+          "title": "E-Commerce-Plattformen",
+          "body": "Shop-Plattformen, Zahlungsanbieter und E-Commerce-Agenturen. Ein Code für Händler und Guthaben für jeden, der zu zahlen beginnt."
         }
       }
     },
@@ -12229,6 +12237,130 @@
       "mailSubject": "Billanta und unsere Bank",
       "contactTitle": "Sprechen wir über eine Partnerschaft",
       "contactBody": "Schreiben Sie uns, wer Ansprechpartner ist und was Sie sich vorstellen. Wir erstellen einen auf Ihre Bank zugeschnittenen Vorschlag."
+    },
+    "hosting": {
+      "eyebrow": "Für Hoster",
+      "title": "Rechnungen für Kunden, die auf Ihren Servern verdienen",
+      "seoTitle": "Partnerprogramm für Gameserver- und Webhoster",
+      "lead": "Für Hoster von Minecraft- und anderen Gameservern, Webhoster und VPS-Anbieter. Viele Ihrer Kunden verkaufen Ränge über Tebex, betreiben einen Onlineshop oder stellen Kunden Rechnungen. Geben Sie ihnen eine passende Rechnungssoftware, mit einem Code von uns.",
+      "demoButton": "Demo ausprobieren",
+      "offerTitle": "Was wir Ihnen und Ihren Kunden bieten",
+      "offers": {
+        "code": {
+          "title": "Ein Code für Ihre Kunden",
+          "body": "Ein Code für Kundenbereich, Wissensdatenbank, Newsletter oder Discord. Kunden registrieren sich selbst."
+        },
+        "benefit": {
+          "title": "Ein Vorteil, den sie nutzen",
+          "body": "Ein kostenloser Zeitraum oder ein Rabatt auf einen bezahlten Tarif, mit Ihnen abgestimmt. Etwas Konkretes neben Ihren Hosting-Tarifen."
+        },
+        "credit": {
+          "title": "Guthaben für Sie",
+          "body": "Für jede Kundenfirma, die zu zahlen beginnt, erhalten Sie Guthaben (standardmäßig bis zu {reward} Credits, je nach erster Zahlung)."
+        },
+        "guide": {
+          "title": "Eine Anleitung für Ihre Kunden",
+          "body": "Ein kurzer Artikel über Einnahmen aus Tebex oder einem Onlineshop: was als Einnahme gilt, Fremdwährung, die Umsatzsteuergrenze. Kostenlos auf Ihrer Website veröffentlichbar."
+        },
+        "listing": {
+          "title": "Ein Platz auf unserer Partnerseite",
+          "body": "Mit Ihrer Zustimmung führen wir Sie unter den Billanta-Partnern, mit gekennzeichnetem Partnerlink."
+        },
+        "private": {
+          "title": "Kundendaten bleiben bei den Kunden",
+          "body": "Sie sehen, wie viele Kunden gekommen sind und wie viele zahlen. Ihre Rechnungen sehen Sie nie."
+        }
+      },
+      "customers": {
+        "title": "Womit Ihre Kunden zu tun haben",
+        "lead": "Typische Fragen von Leuten, die mit einem Server oder einer Website verdienen:",
+        "points": [
+          "Auszahlungen von Tebex kommen in Euro, Pfund oder Dollar und müssen für die Steuer in Kronen umgerechnet werden.",
+          "Ein schnell wachsender Server oder Shop kann unbemerkt die Grenze für die Umsatzsteuerregistrierung überschreiten. Billanta zeigt, wo sie stehen.",
+          "Sponsoren, Partner und Kunden wollen eine ordentliche Rechnung mit QR-Zahlungscode.",
+          "Einnahmen von Plattformen kommen ohne Rechnung, müssen aber trotzdem erfasst werden."
+        ],
+        "note": "Ein Import von Tebex- und BuiltByBit-Auszahlungen ist in Vorbereitung."
+      },
+      "faq": [
+        {
+          "q": "Arbeiten Sie nur mit Minecraft-Hostern?",
+          "a": "Nein. Jeder Gameserver-, Web- oder VPS-Hoster in Tschechien oder der Slowakei, dessen Kunden ein Gewerbe betreiben, ist willkommen."
+        },
+        {
+          "q": "Können wir den Code in unseren Kundenbereich stellen?",
+          "a": "Ja. Sie erhalten einen Link und einen QR-Code, die im Kundenbereich, in einer E-Mail oder einer Discord-Nachricht funktionieren."
+        },
+        {
+          "q": "Brauchen Sie etwas aus unseren Systemen?",
+          "a": "Nein. Es gibt nichts zu integrieren. Kunden registrieren sich selbst über den Link."
+        }
+      ],
+      "mailSubject": "Billanta für unsere Hosting-Kunden",
+      "contactTitle": "Holen Sie sich einen Code für Ihre Kunden",
+      "contactBody": "Erzählen Sie uns von Ihrem Hosting und Ihren Kunden. Wir schicken einen Code, einen QR-Code und einen kurzen Text, den Sie verwenden können."
+    },
+    "sellers": {
+      "eyebrow": "Für E-Commerce-Plattformen",
+      "title": "Rechnungen für Händler, die über Sie verkaufen",
+      "seoTitle": "Partnerprogramm für Shop-Plattformen und Zahlungsanbieter",
+      "lead": "Für Shop-Plattformen, Marktplätze, Zahlungsanbieter und E-Commerce-Agenturen. Neben Bestellungen kümmern sich Ihre Händler um Rechnungen an Firmen, Auszahlungen aus Kartenzahlungen und Unterlagen für die Buchhaltung. Geben Sie ihnen die passende Rechnungssoftware, mit einem Code von uns.",
+      "demoButton": "Demo ausprobieren",
+      "offerTitle": "Was wir Ihnen und Ihren Händlern bieten",
+      "offers": {
+        "code": {
+          "title": "Ein Code für Ihre Händler",
+          "body": "Ein Code für Admin, Hilfecenter, Newsletter oder das Onboarding neuer Shops. Händler registrieren sich selbst."
+        },
+        "benefit": {
+          "title": "Ein Vorteil, den sie nutzen",
+          "body": "Ein kostenloser Zeitraum oder ein Rabatt auf einen bezahlten Tarif, mit Ihnen abgestimmt. Etwas Konkretes für Ihre Liste an Erweiterungen."
+        },
+        "credit": {
+          "title": "Guthaben für Sie",
+          "body": "Für jede Händlerfirma, die zu zahlen beginnt, erhalten Sie Guthaben (standardmäßig bis zu {reward} Credits, je nach erster Zahlung)."
+        },
+        "api": {
+          "title": "API und Webhooks",
+          "body": "Wer mehr will, bindet Billanta über die REST-API und Webhooks an. Eine fertige Erweiterung für Ihre Plattform gibt es noch nicht, wir sprechen gern darüber."
+        },
+        "guide": {
+          "title": "Eine Anleitung für Ihre Händler",
+          "body": "Ein kurzer Artikel über Rechnungen aus dem Onlineshop: Rechnungen an Firmen, Kartenzahlungen, Fremdwährung und die Umsatzsteuergrenze. Kostenlos auf Ihrer Website veröffentlichbar."
+        },
+        "private": {
+          "title": "Händlerdaten bleiben bei den Händlern",
+          "body": "Sie sehen, wie viele Händler gekommen sind und wie viele zahlen. Ihre Rechnungen sehen Sie nie."
+        }
+      },
+      "customers": {
+        "title": "Womit Ihre Händler zu tun haben",
+        "lead": "Typische Fragen kleiner Onlineshops und Verkäufer:",
+        "points": [
+          "Auszahlungen von Stripe, PayPal oder Revolut müssen den Rechnungen zugeordnet werden. Billanta kann sie einlesen.",
+          "Verkauf ins Ausland bedeutet Rechnungen in Euro mit dem Kurs der Zentralbank und eine Umrechnung in Kronen für die Umsatzsteuer.",
+          "Geschäftskunden wollen eine ordentliche Rechnung mit Firmennummer, USt-ID und QR-Zahlungscode, nicht nur eine Bestellbestätigung.",
+          "Am Monatsende will die Buchhaltung die Unterlagen gesammelt und in einem Format, das sie importieren kann."
+        ],
+        "note": "Billanta stellt zu Bestellungen nicht von selbst Belege aus. Eine Anbindung an eine bestimmte Plattform lässt sich über die API bauen."
+      },
+      "faq": [
+        {
+          "q": "Für wen ist die Partnerschaft?",
+          "a": "Für Shop-Plattformen, Marktplätze, Zahlungsanbieter, E-Commerce-Agenturen und alle, die mit Händlern in Tschechien oder der Slowakei arbeiten."
+        },
+        {
+          "q": "Müssen wir etwas integrieren?",
+          "a": "Nein. Es reicht, einen Link oder Code zu teilen. Eine API-Integration ist eine Option, keine Bedingung."
+        },
+        {
+          "q": "Wo können wir den Code veröffentlichen?",
+          "a": "Überall: im Admin, im Hilfecenter, in einer E-Mail oder in einem Webinar. Sie erhalten einen Link, einen QR-Code und einen kurzen Text."
+        }
+      ],
+      "mailSubject": "Billanta für unsere Händler",
+      "contactTitle": "Holen Sie sich einen Code für Ihre Händler",
+      "contactBody": "Erzählen Sie uns von Ihrer Plattform und Ihren Händlern. Wir schicken einen Code, einen QR-Code und einen kurzen Text, den Sie verwenden können."
     }
   },
   "adminPosters": {
