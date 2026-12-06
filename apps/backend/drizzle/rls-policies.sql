@@ -1530,7 +1530,8 @@ RETURNS TABLE (
   website text,
   registry_note text,
   has_logo boolean,
-  profile jsonb
+  profile jsonb,
+  tax_country char(2)
 )
 LANGUAGE sql
 SECURITY DEFINER
@@ -1550,7 +1551,9 @@ AS $$
     CASE WHEN coalesce((t.public_profile->'show'->>'website')::boolean, true) THEN t.website END,
     CASE WHEN coalesce((t.public_profile->'show'->>'ico')::boolean, true) THEN t.registry_note END,
     t.logo_data IS NOT NULL AND coalesce((t.public_profile->'show'->>'logo')::boolean, true),
-    t.public_profile - 'show' - 'enabled'
+    t.public_profile - 'show' - 'enabled',
+    -- The order form prices in the home currency of the tax country (a company seated abroad still invoices in it).
+    t.country
   FROM tenants t
   WHERE lower(t.public_profile->>'slug') = lower(p_slug)
     AND (t.public_profile->>'enabled')::boolean IS TRUE
