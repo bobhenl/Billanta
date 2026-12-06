@@ -3130,3 +3130,43 @@ export const payoutImportRows = pgTable(
     invoiceIdx: index("payout_import_rows_invoice_idx").on(table.invoiceId),
   }),
 );
+
+// ---------------------------------------------------------------------------
+// tax_deadline_marks / tax_deadline_mutes – tenant-scoped (0135). What the
+// company did with the deadline reminder: one row per occurrence marked as
+// paid or filed (kind + its due day, the key cz-compliance `taxDeadlineKey`
+// builds), and one row per kind it does not want reminded at all (e.g. an
+// insurance advance paid by a standing order). Undo deletes the row, so the
+// app never updates either table.
+// ---------------------------------------------------------------------------
+export const taxDeadlineMarks = pgTable(
+  "tax_deadline_marks",
+  {
+    tenantId: uuid("tenant_id")
+      .notNull()
+      .references(() => tenants.id, { onDelete: "cascade" }),
+    kind: varchar("kind", { length: 32 }).notNull(),
+    /** The due day as shown (moved past weekends and holidays). */
+    dueDate: date("due_date").notNull(),
+    doneAt: timestamp("done_at", { withTimezone: true }).notNull().defaultNow(),
+    doneBy: uuid("done_by").references(() => users.id, { onDelete: "set null" }),
+  },
+  (table) => ({
+    pk: primaryKey({ columns: [table.tenantId, table.kind, table.dueDate] }),
+  }),
+);
+
+export const taxDeadlineMutes = pgTable(
+  "tax_deadline_mutes",
+  {
+    tenantId: uuid("tenant_id")
+      .notNull()
+      .references(() => tenants.id, { onDelete: "cascade" }),
+    kind: varchar("kind", { length: 32 }).notNull(),
+    mutedAt: timestamp("muted_at", { withTimezone: true }).notNull().defaultNow(),
+    mutedBy: uuid("muted_by").references(() => users.id, { onDelete: "set null" }),
+  },
+  (table) => ({
+    pk: primaryKey({ columns: [table.tenantId, table.kind] }),
+  }),
+);

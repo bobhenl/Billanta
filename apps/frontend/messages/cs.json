@@ -414,7 +414,7 @@
     "dueSoonTitle": "Splatné do 7 dní ({count})",
     "taxDeadlines": {
       "title": "Blížící se daňové termíny",
-      "hint": "Nejbližších 45 dní podle kalendáře Finanční správy, zálohy na pojištění jsou dopočítané. Co už máte podané, Billanta nesleduje.",
+      "hint": "Nejbližších 45 dní podle kalendáře Finanční správy, zálohy na pojištění jsou dopočítané. Co máte zaplacené nebo podané, si odškrtněte.",
       "daysLeft": "{count, plural, =0 {dnes} one {zítra} few {za # dny} other {za # dní}}",
       "customizeTitle": "Které termíny hlídat",
       "customizeHint": "Nabízíme jen termíny podle vztahu k DPH a právní formy. Čtvrtletní plátce DPH zaškrtne čtvrtletní.",
@@ -447,7 +447,27 @@
       "editAdvances": "Upravit zálohy",
       "manualKindsHint": "Zaměstnance, silniční daň a daň z nemovitých věcí si zaškrtněte sami.",
       "regimeUnknown": "Nevíme, jestli jste v paušálním režimu, proto hlídáme běžné zálohy na pojištění.",
-      "regimeAnswer": "Doplnit v nastavení"
+      "regimeAnswer": "Doplnit v nastavení",
+      "nothingOpen": "Na nejbližší dny nic nečeká.",
+      "markDone": "Označit jako hotové: {kind}, {date}",
+      "markDoneTitle": "Zaplaceno / podáno",
+      "markOpen": "Vrátit mezi nehotové: {kind}, {date}",
+      "markOpenTitle": "Vrátit zpět",
+      "markedDone": "Označeno jako hotové",
+      "markedOpen": "Vráceno mezi nehotové",
+      "menu": "Další možnosti",
+      "muteStandingOrder": "Platím trvalým příkazem – nepřipomínat",
+      "muteKind": "Tento termín nepřipomínat",
+      "muteHint": "Zmizí z nástěnky i z týdenního e-mailu. Zapnout ho jde kdykoli znovu.",
+      "mutedToast": "{kind}: už nepřipomínáme",
+      "unmutedToast": "{kind}: zase připomínáme",
+      "saveFailed": "Uložit se nepovedlo, zkuste to znovu.",
+      "doneTitle": "Hotové",
+      "mutedTitle": "Nepřipomínáte",
+      "unmute": "Připomínat",
+      "manageInSettings": "Upravit v Nastavení → Notifikace",
+      "hiddenLink": "{count, plural, =0 {Nepřipomínané termíny} one {# skrytý} few {# skryté} other {# skrytých}}",
+      "hideHidden": "Skrýt"
     },
     "fxRates": {
       "title": "Kurzy ČNB",
@@ -2959,6 +2979,18 @@
         "denied": "Prohlížeč oznámení blokuje – povolte je v nastavení webu (ikona zámku vedle adresy).",
         "unsupported": "Tento prohlížeč oznámení nepodporuje.",
         "ask": "Povolit v prohlížeči"
+      },
+      "taxDeadlines": {
+        "title": "Daňové termíny",
+        "hint": "Platí pro celou firmu: nástěnku i týdenní e-mail. Kalendář v odběru vypnuté termíny také vynechá, hotové v něm zůstanou s označením.",
+        "description": "Termíny, které platíte trvalým příkazem nebo za vás hlídá účetní, nemusíme připomínat.",
+        "readOnly": "Mění je vlastník, administrátor nebo účetní firmy.",
+        "mutedNote": "Nepřipomínáme",
+        "remind": "připomínat",
+        "on": "Připomínáme",
+        "off": "Nepřipomínáme",
+        "saved": "Uloženo",
+        "saveFailed": "Uložit se nepovedlo, zkuste to znovu."
       }
     },
     "emails": {

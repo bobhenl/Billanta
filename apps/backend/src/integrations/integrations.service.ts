@@ -11,15 +11,20 @@ import {
   isLegalEntityName,
   isTaxAdvanceKind,
   normalizeTaxAdvances,
+  splitTaxDeadlines,
+  taxDeadlineKey,
   taxDeadlinesFor,
   type TaxAdvancePeriod,
+  type TaxDeadline,
   type TaxDeadlineKind,
+  type TaxDeadlineMarks,
   type TaxProfile,
 } from "@faktur/cz-compliance";
 import * as schema from "../../drizzle/schema";
 import { DbService } from "../db/db.service";
 import { drizzleTx } from "../db/drizzle-tx";
 import { upcomingTaxEvents } from "../dashboard/tax-calendar";
+import { daysBefore, loadTaxDeadlineMarks } from "../dashboard/tax-deadline-marks";
 import { computeVatBreakdown, formatInvoiceAmount } from "../invoices/invoice-total.util";
 import { amountsSealed } from "../vault/sealed-amounts";
 import { buildIcs, type IcsEvent } from "./ics";
@@ -40,6 +45,19 @@ const siteUrl = () => (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:310
 export function taxEventSummary(label: string, kind: TaxDeadlineKind, dueDate: Date, advances: TaxAdvancePeriod[], country: string): string {
   const amount = isTaxAdvanceKind(kind) ? advanceForDeadline(advances, kind, dueDate) : undefined;
   return amount == null ? label : `${label} · ${formatInvoiceAmount(amount, country.toUpperCase() === "SK" ? "EUR" : "CZK")}`;
+}
+
+/**
+ * The feed's tax rows: a muted kind is left out (the company asked not to be
+ * reminded, e.g. a standing order pays it), but a done occurrence stays,
+ * labelled done. A calendar is also a record of what was due when, and an
+ * event that silently disappears after a click in the app looks like a
+ * mistake in the subscribed calendar; the UID stays, so it updates in place.
+ */
+export function feedTaxDeadlines<T extends Pick<TaxDeadline, "kind" | "date">>(deadlines: T[], marks: TaxDeadlineMarks): (T & { done: boolean })[] {
+  const { muted } = splitTaxDeadlines(deadlines, marks);
+  const done = new Set(marks.done);
+  return deadlines.filter((d) => !muted.includes(d)).map((d) => ({ ...d, done: done.has(taxDeadlineKey(d)) }));
 }
 
 const iso = (d: Date) =>`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -108,6 +126,7 @@ const TEXT: Record<Lang, Record<string, string>> = {
     cancelled: "stornována",
     overdue: "po splatnosti",
     taxes: "Daně a pojištění",
+    done: "Hotovo",
     onlyIf_vat_identified: "Jen pokud jste v předchozím měsíci nakoupili služby ze zahraničí (např. reklamy).",
     onlyIf_ec_sales_list: "Jen pokud jste v předchozím měsíci fakturovali služby firmám v jiném státě EU.",
     invoices: "Faktury",
@@ -124,6 +143,7 @@ const TEXT: Record<Lang, Record<string, string>> = {
     cancelled: "stornovaná",
     overdue: "po splatnosti",
     taxes: "Dane a poistenie",
+    done: "Hotovo",
     onlyIf_vat_identified: "Len ak ste v predchádzajúcom mesiaci nakúpili služby zo zahraničia (napr. reklamu).",
     onlyIf_ec_sales_list: "Len ak ste v predchádzajúcom mesiaci fakturovali služby firmám v inom štáte EÚ.",
     invoices: "Faktúry",
@@ -140,6 +160,7 @@ const TEXT: Record<Lang, Record<string, string>> = {
     cancelled: "cancelled",
     overdue: "overdue",
     taxes: "Taxes & insurance",
+    done: "Done",
     onlyIf_vat_identified: "Only if you bought services from abroad (e.g. ads) in the previous month.",
     onlyIf_ec_sales_list: "Only if you invoiced services to businesses in another EU country in the previous month.",
     invoices: "Invoices",
@@ -263,7 +284,8 @@ export class IntegrationsService {
 
   /**
    * Calendar feed: the member's chosen tax/insurance deadlines (same set and
-   * sources as the dashboard reminder, a year ahead), due dates of issued
+   * sources as the dashboard reminder, a year ahead, without muted kinds and
+   * with done ones labelled, see `feedTaxDeadlines`), due dates of issued
    * unpaid invoices and of unpaid received invoices.
    */
   async calendar(token: string, now = new Date()): Promise<string> {
@@ -284,13 +306,15 @@ export class IntegrationsService {
         : defaultTaxDeadlineKinds(profile.vatStatus, profile.flatTax, profile.country);
 
       const events: IcsEvent[] = [];
+      const marks = await loadTaxDeadlineMarks(db, daysBefore(now, 1));
       // No activity here (unknown months ahead): conditional rows come flagged "only if …".
-      for (const d of taxDeadlinesFor(kinds, profile, official, now, 366)) {
+      for (const d of feedTaxDeadlines(taxDeadlinesFor(kinds, profile, official, now, 366), marks)) {
         const date = iso(d.date);
+        const summary = taxEventSummary(TAX_LABELS[lang][d.kind], d.kind, d.date, advances, profile.country);
         events.push({
           uid: `tax-${d.kind}-${date}@billanta`,
           date,
-          summary: taxEventSummary(TAX_LABELS[lang][d.kind], d.kind, d.date, advances, profile.country),
+          summary: d.done ? `${t.done}: ${summary}` : summary,
           description: [d.conditional ? t[`onlyIf_${d.kind}`] : null, ...(d.details ?? [])].filter(Boolean).join("\n") || undefined,
           categories: [t.taxes!],
         });

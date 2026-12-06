@@ -414,7 +414,7 @@
     "dueSoonTitle": "Vervalt binnen 7 dagen ({count})",
     "taxDeadlines": {
       "title": "Komende belastingdeadlines",
-      "hint": "De belastingdeadlines komen uit de officiële belastingkalender van de Tsjechische Financiële Administratie (dagelijks vernieuwd, al verschoven naar werkdagen). Voorschotten voor de sociale en ziektekostenverzekering en de jaaroverzichten staan er niet in, die worden berekend. Toont de komende 45 dagen; het is alleen een kalender, Billanta houdt niet bij wat je hebt ingediend.",
+      "hint": "De belastingdeadlines komen uit de officiële belastingkalender van de Tsjechische Financiële Administratie (dagelijks vernieuwd, al verschoven naar werkdagen). Voorschotten voor de sociale en ziektekostenverzekering en de jaaroverzichten staan er niet in, die worden berekend. Toont de komende 45 dagen; vink af wat je al hebt betaald of ingediend.",
       "daysLeft": "{count, plural, =0 {vandaag} one {morgen} other {over # dagen}}",
       "customizeTitle": "Te volgen deadlines",
       "customizeHint": "Alleen deadlines die bij je btw-status en rechtsvorm passen worden getoond (Instellingen → Bedrijf). Kwartaalaangevers vinken de kwartaaloptie aan in plaats van de maandelijkse.",
@@ -447,7 +447,27 @@
       "editAdvances": "Voorschotten bewerken",
       "manualKindsHint": "Billanta kan niet weten of je werknemers hebt, een voertuig voor wegenbelasting of onroerend goed voor onroerendezaakbelasting, dus vink die zelf aan.",
       "regimeUnknown": "We weten niet of je onder het forfaitaire belastingregime valt, dus volgen we de gewone verzekeringsvoorschotten.",
-      "regimeAnswer": "Beantwoorden in instellingen"
+      "regimeAnswer": "Beantwoorden in instellingen",
+      "nothingOpen": "De komende dagen staat er niets open.",
+      "markDone": "Markeren als gedaan: {kind}, {date}",
+      "markDoneTitle": "Betaald / ingediend",
+      "markOpen": "Weer als open markeren: {kind}, {date}",
+      "markOpenTitle": "Ongedaan maken",
+      "markedDone": "Gemarkeerd als gedaan",
+      "markedOpen": "Weer open",
+      "menu": "Meer opties",
+      "muteStandingOrder": "Ik betaal met een doorlopende opdracht – niet herinneren",
+      "muteKind": "Niet aan deze termijn herinneren",
+      "muteHint": "Verdwijnt van het dashboard en uit de wekelijkse e-mail. Je kunt het altijd weer aanzetten.",
+      "mutedToast": "{kind}: herinneringen uit",
+      "unmutedToast": "{kind}: herinneringen weer aan",
+      "saveFailed": "Opslaan mislukt, probeer het opnieuw.",
+      "doneTitle": "Gedaan",
+      "mutedTitle": "Geen herinnering",
+      "unmute": "Herinneren",
+      "manageInSettings": "Wijzigen in Instellingen → Meldingen",
+      "hiddenLink": "{count, plural, =0 {Termijnen zonder herinnering} one {# verborgen} other {# verborgen}}",
+      "hideHidden": "Verbergen"
     },
     "fxRates": {
       "title": "Wisselkoersen ČNB",
@@ -2959,6 +2979,18 @@
         "denied": "De browser blokkeert meldingen – sta ze toe in de site-instellingen.",
         "unsupported": "Deze browser ondersteunt geen meldingen.",
         "ask": "Toestaan in browser"
+      },
+      "taxDeadlines": {
+        "title": "Belastingtermijnen",
+        "hint": "Geldt voor het hele bedrijf: dashboard en wekelijkse e-mail. De agenda-feed laat termijnen zonder herinnering ook weg; gedane blijven erin, gemarkeerd.",
+        "description": "Termijnen die je met een doorlopende opdracht betaalt of die je boekhouder regelt, hebben geen herinnering nodig.",
+        "readOnly": "De eigenaar, beheerder of boekhouder van het bedrijf kan dit wijzigen.",
+        "mutedNote": "Geen herinnering",
+        "remind": "herinneren",
+        "on": "Herinnering aan",
+        "off": "Geen herinnering",
+        "saved": "Opgeslagen",
+        "saveFailed": "Opslaan mislukt, probeer het opnieuw."
       }
     },
     "emails": {

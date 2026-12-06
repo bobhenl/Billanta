@@ -22,6 +22,7 @@ import { AiController } from "./ai/ai.controller";
 import { AiModule } from "./ai/ai.module";
 import { ContactsModule } from "./contacts/contacts.module";
 import { DashboardController } from "./dashboard/dashboard.controller";
+import { TaxDeadlineMarksController } from "./dashboard/tax-deadline-marks.controller";
 import { DashboardModule } from "./dashboard/dashboard.module";
 import { DbModule } from "./db/db.module";
 import { EmailModule } from "./email/email.module";
@@ -294,6 +295,7 @@ export class AppModule implements NestModule {
         BackupDestinationsController,
         TeamController,
         DashboardController,
+        TaxDeadlineMarksController,
         ExportsController,
         NotificationsController,
         MeNewsletterController,

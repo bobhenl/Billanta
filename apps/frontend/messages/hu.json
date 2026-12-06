@@ -414,7 +414,7 @@
     "dueSoonTitle": "7 napon belül esedékes ({count})",
     "taxDeadlines": {
       "title": "Közelgő adóhatáridők",
-      "hint": "Az adóhatáridők a cseh Pénzügyi Igazgatóság hivatalos adónaptárából származnak (naponta frissítve, már munkanapra igazítva). A járulékelőlegek és az éves kimutatások nem szerepelnek benne, ezeket számítjuk. A következő 45 napot mutatja; ez csak naptár, a Billanta nem követi, mit nyújtott be.",
+      "hint": "Az adóhatáridők a cseh Pénzügyi Igazgatóság hivatalos adónaptárából származnak (naponta frissítve, már munkanapra igazítva). A járulékelőlegek és az éves kimutatások nem szerepelnek benne, ezeket számítjuk. A következő 45 napot mutatja; pipálja ki, amit már befizetett vagy beadott.",
       "daysLeft": "{count, plural, =0 {ma} one {holnap} other {# nap múlva}}",
       "customizeTitle": "Figyelt határidők",
       "customizeHint": "Csak az ÁFA-státuszára és jogi formájára vonatkozó határidők jelennek meg (Beállítások → Cég). A negyedéves ÁFA-bevallók a havi helyett a negyedéves lehetőséget jelöljék be.",
@@ -447,7 +447,27 @@
       "editAdvances": "Előlegek szerkesztése",
       "manualKindsHint": "A Billanta nem tudja, vannak-e alkalmazottai, útadó alá eső járműve vagy ingatlanadó alá eső ingatlana, ezért ezeket jelölje be saját maga.",
       "regimeUnknown": "Nem tudjuk, hogy Ön átalányadózó-e, ezért a szokásos járulékelőlegeket figyeljük.",
-      "regimeAnswer": "Válasz a beállításokban"
+      "regimeAnswer": "Válasz a beállításokban",
+      "nothingOpen": "A következő napokban nincs teendő.",
+      "markDone": "Megjelölés készként: {kind}, {date}",
+      "markDoneTitle": "Befizetve / beadva",
+      "markOpen": "Visszaállítás nyitottra: {kind}, {date}",
+      "markOpenTitle": "Visszavonás",
+      "markedDone": "Készként megjelölve",
+      "markedOpen": "Visszaállítva nyitottra",
+      "menu": "További lehetőségek",
+      "muteStandingOrder": "Állandó átutalással fizetem – ne emlékeztessen",
+      "muteKind": "Erre a határidőre ne emlékeztessen",
+      "muteHint": "Eltűnik az irányítópultról és a heti e-mailből. Bármikor újra bekapcsolhatja.",
+      "mutedToast": "{kind}: emlékeztető kikapcsolva",
+      "unmutedToast": "{kind}: emlékeztető újra bekapcsolva",
+      "saveFailed": "A mentés nem sikerült, próbálja újra.",
+      "doneTitle": "Kész",
+      "mutedTitle": "Nincs emlékeztető",
+      "unmute": "Emlékeztessen",
+      "manageInSettings": "Módosítás: Beállítások → Értesítések",
+      "hiddenLink": "{count, plural, =0 {Némított határidők} one {# rejtett} other {# rejtett}}",
+      "hideHidden": "Elrejtés"
     },
     "fxRates": {
       "title": "ČNB árfolyamok",
@@ -2959,6 +2979,18 @@
         "denied": "A böngésző blokkolja az értesítéseket – engedélyezze őket a webhely beállításaiban.",
         "unsupported": "Ez a böngésző nem támogatja az értesítéseket.",
         "ask": "Engedélyezés a böngészőben"
+      },
+      "taxDeadlines": {
+        "title": "Adóhatáridők",
+        "hint": "Az egész cégre vonatkozik: irányítópult és heti e-mail. A naptár-előfizetés is kihagyja a némított határidőket, a készek megjelölve maradnak benne.",
+        "description": "Azokra a határidőkre, amelyeket állandó átutalással fizet vagy a könyvelője figyel, nem kell emlékeztetni.",
+        "readOnly": "A cég tulajdonosa, adminisztrátora vagy könyvelője módosíthatja.",
+        "mutedNote": "Nincs emlékeztető",
+        "remind": "emlékeztetés",
+        "on": "Emlékeztetünk",
+        "off": "Nincs emlékeztető",
+        "saved": "Mentve",
+        "saveFailed": "A mentés nem sikerült, próbálja újra."
       }
     },
     "emails": {
