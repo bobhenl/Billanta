@@ -12,6 +12,7 @@ import {
   ArrowRight,
   ArrowUp,
   Banknote,
+  BellOff,
   ChevronRight,
   Clock,
   CalendarClock,
@@ -22,6 +23,7 @@ import {
   LayoutTemplate,
   Plus,
   Mic,
+  MoreHorizontal,
   QrCode,
   Receipt,
   RefreshCw,
@@ -51,7 +53,18 @@ import {
   type TaxDeadline,
   type TaxDeadlineKind
 } from '@/lib/tax-deadlines';
-import { advanceForDeadline, countryFeatures, homeCurrencyForCountry, isTaxAdvanceKind } from '@faktur/cz-compliance';
+import {
+  NO_TAX_DEADLINE_MARKS,
+  advanceForDeadline,
+  countryFeatures,
+  homeCurrencyForCountry,
+  isTaxAdvanceKind,
+  splitTaxDeadlines,
+  taxDeadlineDay,
+  taxDeadlineKey,
+  type TaxDeadlineMarks
+} from '@faktur/cz-compliance';
+import { setTaxDeadlineDone, setTaxDeadlineMuted } from '@/lib/tax-deadline-actions';
 import type { TaxAdvances } from '@/lib/vat-status';
 import { formatElapsed, formatMinutes, type TimeSummary } from '@/lib/time-ui';
 
@@ -202,7 +215,8 @@ export function DashboardView({
   usage = null,
   referral = null,
   taxReturnYear = null,
-  abilities = FULL_ABILITIES
+  abilities = FULL_ABILITIES,
+  taxMarks = null
 }: {
   summary: DashboardSummary;
   initialConfig: DashboardConfig | null;
@@ -224,6 +238,8 @@ export function DashboardView({
   taxReturnYear?: number | null;
   /** What the member's role allows: actions they can't take are not offered. */
   abilities?: DashboardAbilities;
+  /** The company's done marks and muted kinds for the deadline card (null: unknown, the card can't mark anything). */
+  taxMarks?: TaxDeadlineMarks | null;
 }) {
   const t = useTranslations('dashboard');
   const locale = useLocale();
@@ -387,7 +403,7 @@ export function DashboardView({
       {taxReturnYear != null && <TaxReturnNudge year={taxReturnYear} />}
       {referral && <ReferralNudge {...referral} />}
       {time && <TimeCard time={time} />}
-      {config.showTaxDeadlines && countryFeatures(country).taxDeadlines && <TaxDeadlines kinds={taxKindsOf(config, profile)} profile={profile} advances={advances} amounts={config.taxAmounts ?? {}} country={country} abilities={abilities} />}
+      {config.showTaxDeadlines && countryFeatures(country).taxDeadlines && <TaxDeadlines kinds={taxKindsOf(config, profile)} profile={profile} advances={advances} amounts={config.taxAmounts ?? {}} country={country} abilities={abilities} initialMarks={taxMarks} />}
       {country === 'CZ' && (config.showFxRates ?? true) && <FxRates currencies={config.fxCurrencies ?? DEFAULT_FX} />}
 
       <div className={cn('mt-6 grid gap-4', config.showChart && config.showTopCustomers && 'lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]')}>
@@ -930,6 +946,8 @@ function UsageNote({ usage }: { usage: Usage }) {
 const AMOUNT_KINDS: TaxDeadlineKind[] = ['payroll'];
 /** Kinds an SK company books as a tax expense (odvody are deductible there, unlike CZ OSVČ advances). */
 const SK_EXPENSE_KINDS: TaxDeadlineKind[] = ['health', 'social'];
+/** Payments people usually send by standing order: the mute option is worded for that. */
+const STANDING_ORDER_KINDS: TaxDeadlineKind[] = ['health', 'social', 'flat_tax'];
 
 function amountsOf(input: Record<string, string>, kinds: TaxDeadlineKind[]): Record<string, number> | null {
   const out: Record<string, number> = {};
@@ -955,7 +973,8 @@ function TaxDeadlines({
   advances,
   amounts,
   country,
-  abilities
+  abilities,
+  initialMarks
 }: {
   kinds: TaxDeadlineKind[];
   profile: TaxProfile;
@@ -965,9 +984,56 @@ function TaxDeadlines({
   amounts: Record<string, number | undefined>;
   country: string;
   abilities: DashboardAbilities;
+  /** The company's done marks and muted kinds; null = unknown (older backend), nothing can be marked then. */
+  initialMarks: TaxDeadlineMarks | null;
 }) {
   const t = useTranslations('dashboard.taxDeadlines');
   const locale = useLocale();
+  const [marks, setMarks] = useState<TaxDeadlineMarks>(initialMarks ?? NO_TAX_DEADLINE_MARKS);
+  const [showHidden, setShowHidden] = useState(false);
+  const [menuFor, setMenuFor] = useState<string | null>(null);
+  const canMark = abilities.markDeadlines && initialMarks !== null;
+  useEffect(() => {
+    if (!menuFor) return;
+    const close = (e: MouseEvent | KeyboardEvent) => {
+      if (e instanceof KeyboardEvent ? e.key === 'Escape' : !(e.target as Element).closest?.('[data-deadline-menu]')) setMenuFor(null);
+    };
+    document.addEventListener('mousedown', close);
+    document.addEventListener('keydown', close);
+    return () => {
+      document.removeEventListener('mousedown', close);
+      document.removeEventListener('keydown', close);
+    };
+  }, [menuFor]);
+  // Optimistic: the row moves at once and comes back if the save fails.
+  const update = (next: TaxDeadlineMarks, save: () => Promise<{ ok: true } | { ok: false; error: string }>, okText: string) => {
+    const before = marks;
+    setMarks(next);
+    void save().then((r) => {
+      if (r.ok) toast({ text: okText, tone: 'ok' });
+      else {
+        setMarks(before);
+        toast({ text: t('saveFailed'), tone: 'err' });
+      }
+    });
+  };
+  const toggleDone = (item: TaxDeadline) => {
+    const key = taxDeadlineKey(item);
+    const done = !marks.done.includes(key);
+    update(
+      { ...marks, done: done ? [...marks.done, key] : marks.done.filter((k) => k !== key) },
+      () => setTaxDeadlineDone(item.kind, taxDeadlineDay(item.date), done),
+      t(done ? 'markedDone' : 'markedOpen')
+    );
+  };
+  const toggleMuted = (kind: TaxDeadlineKind, muted: boolean) => {
+    setMenuFor(null);
+    update(
+      { ...marks, muted: muted ? [...marks.muted, kind] : marks.muted.filter((k) => k !== kind) },
+      () => setTaxDeadlineMuted(kind, muted),
+      muted ? t('mutedToast', { kind: t(`kinds.${kind}`) }) : t('unmutedToast', { kind: t(`kinds.${kind}`) })
+    );
+  };
   const kindsKey = kinds.join(',');
   // Months with EU services / foreign purchases decide souhrnné hlášení and the identified person's return.
   const needsActivity = kinds.includes('ec_sales_list') || kinds.includes('vat_identified');
@@ -997,7 +1063,7 @@ function TaxDeadlines({
     };
   }, []);
   const { country: pCountry, vatStatus, legalEntity } = profile;
-  const items = useMemo<TaxDeadline[] | null>(
+  const all = useMemo<TaxDeadline[] | null>(
     () =>
       official === undefined || activity === undefined
         ? null
@@ -1005,10 +1071,15 @@ function TaxDeadlines({
             kindsKey ? (kindsKey.split(',') as TaxDeadlineKind[]) : [],
             { country: pCountry, vatStatus, legalEntity, activity: activity ?? undefined },
             official
-          ).slice(0, 6),
+          ),
     [official, activity, kindsKey, pCountry, vatStatus, legalEntity]
   );
-  if (!items || items.length === 0) return null;
+  // Muted kinds the member would otherwise see here, listed even with no row in the next 45 days, so they can be turned back on.
+  const mutedKinds = TAX_DEADLINE_KINDS.filter((k) => marks.muted.includes(k) && (kinds.includes(k) || all?.some((d) => d.kind === k)));
+  if (!all || (all.length === 0 && mutedKinds.length === 0)) return null;
+  const split = splitTaxDeadlines(all, marks);
+  const items = split.open.slice(0, 6);
+  const hiddenCount = split.done.length + split.muted.length;
   const fmt = new Intl.DateTimeFormat(locale, { weekday: 'short', day: 'numeric', month: 'numeric' });
   const currency = country === 'SK' ? 'EUR' : 'CZK';
   // The 20 January social payment covers December, so it shows December's amount (see advanceMonthOf).
@@ -1027,9 +1098,20 @@ function TaxDeadlines({
           {t('title')}
         </h2>
       </InfoHint>
+      {items.length === 0 && <p className="mt-3 text-sm text-muted-foreground">{t('nothingOpen')}</p>}
       <ul className="mt-3 divide-y divide-border">
         {items.map((item) => (
-          <li key={`${item.kind}-${item.date.getTime()}`} className="flex items-center gap-3 py-2 text-sm">
+          <li key={taxDeadlineKey(item)} className="flex items-center gap-3 py-2 text-sm">
+            {canMark && (
+              <input
+                type="checkbox"
+                checked={false}
+                onChange={() => toggleDone(item)}
+                aria-label={t('markDone', { kind: t(`kinds.${item.kind}`), date: fmt.format(item.date) })}
+                title={t('markDoneTitle')}
+                className="h-4 w-4 shrink-0 cursor-pointer accent-primary"
+              />
+            )}
             <span className="w-24 shrink-0 font-semibold tabular-nums">{fmt.format(item.date)}</span>
             <span className="min-w-0 flex-1">
               <span className="block truncate">{t(`kinds.${item.kind}`)}</span>
@@ -1069,21 +1151,105 @@ function TaxDeadlines({
             >
               {t('daysLeft', { count: item.daysLeft })}
             </span>
+            {canMark && (
+              <span className="relative shrink-0" data-deadline-menu>
+                <button
+                  type="button"
+                  onClick={() => setMenuFor(menuFor === taxDeadlineKey(item) ? null : taxDeadlineKey(item))}
+                  aria-label={t('menu')}
+                  aria-expanded={menuFor === taxDeadlineKey(item)}
+                  className="rounded p-1 text-muted-foreground hover:bg-secondary hover:text-foreground"
+                >
+                  <MoreHorizontal className="h-4 w-4" />
+                </button>
+                {menuFor === taxDeadlineKey(item) && (
+                  <span role="menu" className="absolute right-0 top-full z-20 mt-1 block w-64 rounded-lg border border-border bg-card p-1 shadow-lg">
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => toggleMuted(item.kind, true)}
+                      className="flex w-full items-start gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-secondary"
+                    >
+                      <BellOff className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
+                      <span>
+                        <span className="block font-semibold">{t(STANDING_ORDER_KINDS.includes(item.kind) ? 'muteStandingOrder' : 'muteKind')}</span>
+                        <span className="block text-xs text-muted-foreground">{t('muteHint')}</span>
+                      </span>
+                    </button>
+                  </span>
+                )}
+              </span>
+            )}
           </li>
         ))}
       </ul>
-      <p className="mt-2 text-xs text-muted-foreground">
-        {official ? (
-          <>
-            {t('sourceOfficial')}{' '}
-            <a href="https://financnisprava.gov.cz/cs/danovy-kalendar" target="_blank" rel="noreferrer" className="font-semibold text-primary hover:underline">
-              financnisprava.gov.cz
-            </a>
-          </>
-        ) : (
-          t('sourceLocal')
+      {showHidden && (
+        <div className="mt-2 rounded-lg bg-secondary/50 p-3 text-sm">
+          {split.done.length > 0 && (
+            <>
+              <h3 className="text-xs font-semibold text-muted-foreground">{t('doneTitle')}</h3>
+              <ul className="mt-1">
+                {split.done.map((item) => (
+                  <li key={taxDeadlineKey(item)} className="flex items-center gap-3 py-1">
+                    {canMark && (
+                      <input
+                        type="checkbox"
+                        checked
+                        onChange={() => toggleDone(item)}
+                        aria-label={t('markOpen', { kind: t(`kinds.${item.kind}`), date: fmt.format(item.date) })}
+                        title={t('markOpenTitle')}
+                        className="h-4 w-4 shrink-0 cursor-pointer accent-primary"
+                      />
+                    )}
+                    <span className="w-24 shrink-0 tabular-nums text-muted-foreground line-through">{fmt.format(item.date)}</span>
+                    <span className="min-w-0 flex-1 truncate text-muted-foreground line-through">{t(`kinds.${item.kind}`)}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          {mutedKinds.length > 0 && (
+            <>
+              <h3 className={cn('text-xs font-semibold text-muted-foreground', split.done.length > 0 && 'mt-3')}>{t('mutedTitle')}</h3>
+              <ul className="mt-1">
+                {mutedKinds.map((kind) => (
+                  <li key={kind} className="flex items-center gap-3 py-1">
+                    <BellOff className="h-4 w-4 shrink-0 text-muted-foreground" />
+                    <span className="min-w-0 flex-1 truncate">{t(`kinds.${kind}`)}</span>
+                    {canMark && (
+                      <button type="button" onClick={() => toggleMuted(kind, false)} className="shrink-0 text-xs font-semibold text-primary hover:underline">
+                        {t('unmute')}
+                      </button>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          <Link href="/settings/notifications#tax-deadlines" className="mt-2 inline-block text-xs font-semibold text-primary hover:underline">
+            {t('manageInSettings')}
+          </Link>
+        </div>
+      )}
+      <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+        <p className="text-xs text-muted-foreground">
+          {official ? (
+            <>
+              {t('sourceOfficial')}{' '}
+              <a href="https://financnisprava.gov.cz/cs/danovy-kalendar" target="_blank" rel="noreferrer" className="font-semibold text-primary hover:underline">
+                financnisprava.gov.cz
+              </a>
+            </>
+          ) : (
+            t('sourceLocal')
+          )}
+        </p>
+        {(hiddenCount > 0 || mutedKinds.length > 0) && (
+          <button type="button" onClick={() => setShowHidden(!showHidden)} aria-expanded={showHidden} className="text-xs font-semibold text-primary hover:underline">
+            {showHidden ? t('hideHidden') : t('hiddenLink', { count: hiddenCount })}
+          </button>
         )}
-      </p>
+      </div>
     </section>
   );
 }

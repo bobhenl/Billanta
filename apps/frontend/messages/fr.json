@@ -414,7 +414,7 @@
     "dueSoonTitle": "Échéance sous 7 jours ({count})",
     "taxDeadlines": {
       "title": "Prochaines échéances fiscales",
-      "hint": "Les échéances fiscales proviennent du calendrier fiscal officiel de l’administration financière tchèque (actualisé chaque jour, déjà décalé aux jours ouvrés). Les acomptes de cotisations et les déclarations annuelles n’y figurent pas, ils sont donc calculés. Affiche les 45 prochains jours ; il s’agit uniquement d’un calendrier, Billanta ne suit pas ce que vous avez déposé.",
+      "hint": "Les échéances fiscales proviennent du calendrier fiscal officiel de l’administration financière tchèque (actualisé chaque jour, déjà décalé aux jours ouvrés). Les acomptes de cotisations et les déclarations annuelles n’y figurent pas, ils sont donc calculés. Affiche les 45 prochains jours ; cochez ce que vous avez déjà payé ou déposé.",
       "daysLeft": "{count, plural, =0 {aujourd’hui} one {demain} other {dans # jours}}",
       "customizeTitle": "Échéances à suivre",
       "customizeHint": "Seules les échéances correspondant à votre statut TVA et à votre forme juridique sont affichées (Paramètres → Entreprise). Les assujettis à la TVA trimestriels cochent l’option trimestrielle au lieu de la mensuelle.",
@@ -447,7 +447,27 @@
       "editAdvances": "Modifier les acomptes",
       "manualKindsHint": "Billanta ne peut pas savoir si vous avez des salariés, un véhicule soumis à la taxe routière ou un bien soumis à la taxe foncière : cochez-les vous-même.",
       "regimeUnknown": "Nous ne savons pas si vous relevez du régime d’impôt forfaitaire, nous suivons donc les acomptes de cotisations habituels.",
-      "regimeAnswer": "Répondre dans les paramètres"
+      "regimeAnswer": "Répondre dans les paramètres",
+      "nothingOpen": "Rien à faire dans les prochains jours.",
+      "markDone": "Marquer comme fait : {kind}, {date}",
+      "markDoneTitle": "Payé / déposé",
+      "markOpen": "Marquer comme à faire : {kind}, {date}",
+      "markOpenTitle": "Annuler",
+      "markedDone": "Marqué comme fait",
+      "markedOpen": "Remis à faire",
+      "menu": "Plus d’options",
+      "muteStandingOrder": "Je paie par virement permanent – ne plus rappeler",
+      "muteKind": "Ne plus rappeler cette échéance",
+      "muteHint": "Elle disparaît du tableau de bord et de l’e-mail hebdomadaire. Vous pouvez la réactiver à tout moment.",
+      "mutedToast": "{kind} : rappels désactivés",
+      "unmutedToast": "{kind} : rappels réactivés",
+      "saveFailed": "Échec de l’enregistrement, réessayez.",
+      "doneTitle": "Fait",
+      "mutedTitle": "Sans rappel",
+      "unmute": "Rappeler",
+      "manageInSettings": "Modifier dans Paramètres → Notifications",
+      "hiddenLink": "{count, plural, =0 {Échéances sans rappel} one {# masquée} other {# masquées}}",
+      "hideHidden": "Masquer"
     },
     "fxRates": {
       "title": "Taux de change ČNB",
@@ -2959,6 +2979,18 @@
         "denied": "Le navigateur bloque les notifications – autorisez-les dans les paramètres du site.",
         "unsupported": "Ce navigateur ne prend pas en charge les notifications.",
         "ask": "Autoriser dans le navigateur"
+      },
+      "taxDeadlines": {
+        "title": "Échéances fiscales",
+        "hint": "S’applique à toute l’entreprise : tableau de bord et e-mail hebdomadaire. Le flux de calendrier omet aussi les échéances sans rappel ; celles faites y restent, marquées.",
+        "description": "Les échéances que vous payez par virement permanent ou que suit votre comptable n’ont pas besoin de rappel.",
+        "readOnly": "Le propriétaire, l’administrateur ou le comptable de l’entreprise peut les modifier.",
+        "mutedNote": "Sans rappel",
+        "remind": "rappeler",
+        "on": "Rappel actif",
+        "off": "Sans rappel",
+        "saved": "Enregistré",
+        "saveFailed": "Échec de l’enregistrement, réessayez."
       }
     },
     "emails": {

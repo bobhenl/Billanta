@@ -414,7 +414,7 @@
     "dueSoonTitle": "In scadenza entro 7 giorni ({count})",
     "taxDeadlines": {
       "title": "Prossime scadenze fiscali",
-      "hint": "Le scadenze fiscali provengono dal calendario fiscale ufficiale dell'Amministrazione finanziaria ceca (aggiornato ogni giorno, già spostato ai giorni lavorativi). Gli anticipi previdenziali e i riepiloghi annuali non vi sono inclusi, quindi vengono calcolati. Mostra i prossimi 45 giorni; è solo un calendario, Billanta non tiene traccia di ciò che ha presentato.",
+      "hint": "Le scadenze fiscali provengono dal calendario fiscale ufficiale dell'Amministrazione finanziaria ceca (aggiornato ogni giorno, già spostato ai giorni lavorativi). Gli anticipi previdenziali e i riepiloghi annuali non vi sono inclusi, quindi vengono calcolati. Mostra i prossimi 45 giorni; spunti ciò che ha già pagato o presentato.",
       "daysLeft": "{count, plural, =0 {oggi} one {domani} many {tra # giorni} other {tra # giorni}}",
       "customizeTitle": "Scadenze da monitorare",
       "customizeHint": "Vengono mostrate solo le scadenze pertinenti al Suo regime IVA e alla Sua forma giuridica (Impostazioni → Azienda). I soggetti IVA trimestrali selezionano l'opzione trimestrale invece di quella mensile.",
@@ -447,7 +447,27 @@
       "editAdvances": "Modifica anticipi",
       "manualKindsHint": "Billanta non può sapere se ha dipendenti, un veicolo soggetto a tassa stradale o immobili soggetti a imposta, quindi li selezioni Lei.",
       "regimeUnknown": "Non sappiamo se applica il regime forfettario, quindi monitoriamo gli anticipi previdenziali ordinari.",
-      "regimeAnswer": "Rispondi nelle impostazioni"
+      "regimeAnswer": "Rispondi nelle impostazioni",
+      "nothingOpen": "Nessuna scadenza nei prossimi giorni.",
+      "markDone": "Segna come fatto: {kind}, {date}",
+      "markDoneTitle": "Pagato / presentato",
+      "markOpen": "Segna come da fare: {kind}, {date}",
+      "markOpenTitle": "Annulla",
+      "markedDone": "Segnato come fatto",
+      "markedOpen": "Di nuovo da fare",
+      "menu": "Altre opzioni",
+      "muteStandingOrder": "Pago con ordine permanente – non ricordare",
+      "muteKind": "Non ricordare questa scadenza",
+      "muteHint": "Scompare dalla dashboard e dall’e-mail settimanale. Può riattivarla in qualsiasi momento.",
+      "mutedToast": "{kind}: promemoria disattivati",
+      "unmutedToast": "{kind}: promemoria di nuovo attivi",
+      "saveFailed": "Salvataggio non riuscito, riprovi.",
+      "doneTitle": "Fatto",
+      "mutedTitle": "Senza promemoria",
+      "unmute": "Ricorda",
+      "manageInSettings": "Modifica in Impostazioni → Notifiche",
+      "hiddenLink": "{count, plural, =0 {Scadenze senza promemoria} one {# nascosta} other {# nascoste}}",
+      "hideHidden": "Nascondi"
     },
     "fxRates": {
       "title": "Tassi di cambio ČNB",
@@ -2959,6 +2979,18 @@
         "denied": "Il browser blocca le notifiche – le consenta nelle impostazioni del sito.",
         "unsupported": "Questo browser non supporta le notifiche.",
         "ask": "Consenti nel browser"
+      },
+      "taxDeadlines": {
+        "title": "Scadenze fiscali",
+        "hint": "Vale per tutta l’azienda: dashboard ed e-mail settimanale. Anche il calendario in abbonamento omette le scadenze senza promemoria; quelle fatte restano, segnate.",
+        "description": "Le scadenze che paga con ordine permanente o che segue il commercialista non hanno bisogno di promemoria.",
+        "readOnly": "Possono modificarle il titolare, l’amministratore o il contabile dell’azienda.",
+        "mutedNote": "Senza promemoria",
+        "remind": "ricorda",
+        "on": "Con promemoria",
+        "off": "Senza promemoria",
+        "saved": "Salvato",
+        "saveFailed": "Salvataggio non riuscito, riprovi."
       }
     },
     "emails": {

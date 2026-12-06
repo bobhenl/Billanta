@@ -414,7 +414,7 @@
     "dueSoonTitle": "Fällig in 7 Tagen ({count})",
     "taxDeadlines": {
       "title": "Anstehende Steuerfristen",
-      "hint": "Die Steuerfristen stammen aus dem offiziellen Steuerkalender der tschechischen Finanzverwaltung (täglich aktualisiert, bereits auf Werktage verschoben). Sozial- und Krankenversicherungsvorauszahlungen sowie die Jahresübersichten sind dort nicht enthalten und werden daher berechnet. Angezeigt werden die nächsten 45 Tage; es ist nur ein Kalender, Billanta verfolgt nicht, was Sie bereits eingereicht haben.",
+      "hint": "Die Steuerfristen stammen aus dem offiziellen Steuerkalender der tschechischen Finanzverwaltung (täglich aktualisiert, bereits auf Werktage verschoben). Sozial- und Krankenversicherungsvorauszahlungen sowie die Jahresübersichten sind dort nicht enthalten und werden daher berechnet. Angezeigt werden die nächsten 45 Tage; haken Sie ab, was Sie bezahlt oder eingereicht haben.",
       "daysLeft": "{count, plural, =0 {heute} one {morgen} other {in # Tagen}}",
       "customizeTitle": "Zu beobachtende Fristen",
       "customizeHint": "Es werden nur Fristen angezeigt, die zu Ihrem USt.-Status und Ihrer Rechtsform passen (Einstellungen → Unternehmen). Vierteljährliche Umsatzsteuerzahler wählen die vierteljährliche statt der monatlichen Option.",
@@ -447,7 +447,27 @@
       "editAdvances": "Vorauszahlungen bearbeiten",
       "manualKindsHint": "Billanta kann nicht erkennen, ob Sie Mitarbeitende, ein kfz-steuerpflichtiges Fahrzeug oder grundsteuerpflichtigen Besitz haben – markieren Sie diese daher selbst.",
       "regimeUnknown": "Wir wissen nicht, ob Sie die Pauschalbesteuerung nutzen, daher beobachten wir die regulären Versicherungsvorauszahlungen.",
-      "regimeAnswer": "In den Einstellungen angeben"
+      "regimeAnswer": "In den Einstellungen angeben",
+      "nothingOpen": "In den nächsten Tagen ist nichts fällig.",
+      "markDone": "Als erledigt markieren: {kind}, {date}",
+      "markDoneTitle": "Bezahlt / eingereicht",
+      "markOpen": "Wieder als offen markieren: {kind}, {date}",
+      "markOpenTitle": "Rückgängig",
+      "markedDone": "Als erledigt markiert",
+      "markedOpen": "Wieder offen",
+      "menu": "Weitere Optionen",
+      "muteStandingOrder": "Ich zahle per Dauerauftrag – nicht erinnern",
+      "muteKind": "An diesen Termin nicht erinnern",
+      "muteHint": "Verschwindet vom Dashboard und aus der wöchentlichen E-Mail. Sie können es jederzeit wieder einschalten.",
+      "mutedToast": "{kind}: keine Erinnerung mehr",
+      "unmutedToast": "{kind}: Erinnerung wieder an",
+      "saveFailed": "Speichern fehlgeschlagen, bitte erneut versuchen.",
+      "doneTitle": "Erledigt",
+      "mutedTitle": "Keine Erinnerung",
+      "unmute": "Erinnern",
+      "manageInSettings": "In Einstellungen → Benachrichtigungen ändern",
+      "hiddenLink": "{count, plural, =0 {Stummgeschaltete Termine} one {# ausgeblendet} other {# ausgeblendet}}",
+      "hideHidden": "Ausblenden"
     },
     "fxRates": {
       "title": "ČNB-Wechselkurse",
@@ -2959,6 +2979,18 @@
         "denied": "Der Browser blockiert Benachrichtigungen – erlauben Sie sie in den Website-Einstellungen.",
         "unsupported": "Dieser Browser unterstützt keine Benachrichtigungen.",
         "ask": "Im Browser erlauben"
+      },
+      "taxDeadlines": {
+        "title": "Steuertermine",
+        "hint": "Gilt für die ganze Firma: Dashboard und wöchentliche E-Mail. Der Kalender-Feed lässt stummgeschaltete Termine ebenfalls weg, erledigte bleiben markiert drin.",
+        "description": "Termine, die Sie per Dauerauftrag zahlen oder um die sich Ihr Buchhalter kümmert, brauchen keine Erinnerung.",
+        "readOnly": "Ändern können das Inhaber, Administrator oder Buchhalter der Firma.",
+        "mutedNote": "Keine Erinnerung",
+        "remind": "erinnern",
+        "on": "Erinnerung an",
+        "off": "Keine Erinnerung",
+        "saved": "Gespeichert",
+        "saveFailed": "Speichern fehlgeschlagen, bitte erneut versuchen."
       }
     },
     "emails": {

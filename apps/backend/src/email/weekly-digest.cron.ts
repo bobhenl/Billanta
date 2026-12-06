@@ -5,9 +5,12 @@ import {
   countryFeatures,
   defaultTaxDeadlineKinds,
   isLegalEntityName,
+  openTaxDeadlines,
   taxDeadlinesFor,
   taxReturnSeason,
+  type OfficialTaxEvent,
   type TaxDeadlineKind,
+  type TaxDeadlineMarks,
   type TaxProfile,
 } from "@faktur/cz-compliance";
 import { and, eq, inArray, notInArray, sql } from "drizzle-orm";
@@ -16,6 +19,7 @@ import * as schema from "../../drizzle/schema";
 import { DbService } from "../db/db.service";
 import { drizzleTx } from "../db/drizzle-tx";
 import { upcomingTaxEvents, type TaxEvent } from "../dashboard/tax-calendar";
+import { daysBefore, loadTaxDeadlineMarks } from "../dashboard/tax-deadline-marks";
 import { TAX_LABELS } from "../integrations/integrations.service";
 import { computeVatBreakdown, formatInvoiceAmount, round2 } from "../invoices/invoice-total.util";
 import { amountsSealed } from "../vault/sealed-amounts";
@@ -98,6 +102,8 @@ export class WeeklyDigestCron {
       const profile: TaxProfile = { country: t?.country ?? "CZ", vatStatus: t?.vatStatus ?? "non_payer", legalEntity: isLegalEntityName(t?.legalName) };
       const invoices = await this.invoiceSummary(db, locale, now);
       const taxReturn = digestOffersTaxReturn(profile.country) ? await this.taxReturnNudge(db, locale, now) : null;
+      // The company's done marks and muted kinds: what the card no longer shows is not mailed either.
+      const marks = await loadTaxDeadlineMarks(db, daysBefore(now, 1));
 
       let queued = 0;
       for (const m of subscribers) {
@@ -108,7 +114,7 @@ export class WeeklyDigestCron {
         const data: DigestData = {
           companyName: t?.company ?? "Billanta",
           ...(seesInvoices ? invoices : { unpaidTotals: [], unpaidCount: 0, overdue: [], overdueCount: 0, paid: [], paidTotals: [] }),
-          deadlines: taxDeadlinesFor(chosenTaxKinds(m.tiles, profile), profile, official, now, 14).map((d) => ({
+          deadlines: digestTaxDeadlines(chosenTaxKinds(m.tiles, profile), profile, official, now, marks).map((d) => ({
             label: TAX_LABELS[locale][d.kind],
             date: d.date,
             conditional: d.conditional,
@@ -230,10 +236,15 @@ export class WeeklyDigestCron {
   }
 }
 
-/** The deadlines this member picked for the dashboard tile, or the defaults for the company's VAT status. */
+/** The next two weeks of the member's deadlines, without the ones the company marked done or muted (same split as the dashboard card). */
+export function digestTaxDeadlines(kinds: TaxDeadlineKind[], profile: TaxProfile, official: OfficialTaxEvent[] | null, now: Date, marks: TaxDeadlineMarks) {
+  return openTaxDeadlines(taxDeadlinesFor(kinds, profile, official, now, 14), marks);
+}
+
 /** The tax-return basis covers the Czech and Slovak income tax only. */
 export const digestOffersTaxReturn = (country: string) => countryFeatures(country).selfEmployedTaxTools;
 
+/** The deadlines this member picked for the dashboard tile, or the defaults for the company's VAT status. */
 export function chosenTaxKinds(tiles: unknown, profile: TaxProfile): TaxDeadlineKind[] {
   // The deadline calendar is Czech and Slovak; a German company has none of these dates.
   if (!countryFeatures(profile.country).taxDeadlines) return [];

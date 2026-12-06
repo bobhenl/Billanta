@@ -22,6 +22,8 @@ export interface DashboardAbilities {
   manage: boolean;
   exports: boolean;
   integrations: boolean;
+  /** Mark tax deadlines done and turn reminders off (everyone but viewers; the backend checks too). */
+  markDeadlines: boolean;
 }
 
 export const FULL_ABILITIES: DashboardAbilities = {
@@ -32,7 +34,8 @@ export const FULL_ABILITIES: DashboardAbilities = {
   createContacts: true,
   manage: true,
   exports: true,
-  integrations: true
+  integrations: true,
+  markDeadlines: true
 };
 
 export interface DashboardConfig {

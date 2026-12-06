@@ -123,3 +123,7 @@ REVOKE UPDATE ON feedback_votes FROM faktur_app;
 
 -- Site banner (0134): one settings row, edited in place, never added or removed.
 REVOKE INSERT, DELETE ON site_banner FROM faktur_app;
+
+-- Tax-deadline reminder (0135): a done mark or a muted kind is set or taken
+-- back (deleted), never edited.
+REVOKE UPDATE ON tax_deadline_marks, tax_deadline_mutes FROM faktur_app;

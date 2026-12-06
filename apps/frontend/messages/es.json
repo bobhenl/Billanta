@@ -414,7 +414,7 @@
     "dueSoonTitle": "Vencen en 7 días ({count})",
     "taxDeadlines": {
       "title": "Próximos plazos fiscales",
-      "hint": "Los plazos fiscales proceden del calendario tributario oficial de la Administración Financiera checa (se actualiza a diario y ya está ajustado a días hábiles). Los anticipos de cotizaciones y los resúmenes anuales no figuran en él, así que se calculan. Muestra los próximos 45 días; es solo un calendario, Billanta no controla lo que usted ha presentado.",
+      "hint": "Los plazos fiscales proceden del calendario tributario oficial de la Administración Financiera checa (se actualiza a diario y ya está ajustado a días hábiles). Los anticipos de cotizaciones y los resúmenes anuales no figuran en él, así que se calculan. Muestra los próximos 45 días; marque lo que ya ha pagado o presentado.",
       "daysLeft": "{count, plural, =0 {hoy} one {mañana} other {en # días}}",
       "customizeTitle": "Plazos a vigilar",
       "customizeHint": "Solo se muestran los plazos que corresponden a su situación de IVA y forma jurídica (Ajustes → Empresa). Los sujetos pasivos de IVA trimestrales marcan la opción trimestral en lugar de la mensual.",
@@ -447,7 +447,27 @@
       "editAdvances": "Editar anticipos",
       "manualKindsHint": "Billanta no puede saber si tiene empleados, un vehículo sujeto al impuesto de circulación o inmuebles sujetos al impuesto sobre bienes inmuebles, así que márquelos usted.",
       "regimeUnknown": "No sabemos si está en el régimen de impuesto a tanto alzado, así que vigilamos los anticipos ordinarios de cotizaciones.",
-      "regimeAnswer": "Responder en los ajustes"
+      "regimeAnswer": "Responder en los ajustes",
+      "nothingOpen": "No hay nada pendiente en los próximos días.",
+      "markDone": "Marcar como hecho: {kind}, {date}",
+      "markDoneTitle": "Pagado / presentado",
+      "markOpen": "Marcar como pendiente: {kind}, {date}",
+      "markOpenTitle": "Deshacer",
+      "markedDone": "Marcado como hecho",
+      "markedOpen": "Marcado de nuevo como pendiente",
+      "menu": "Más opciones",
+      "muteStandingOrder": "Pago por orden permanente – no recordar",
+      "muteKind": "No recordar este plazo",
+      "muteHint": "Desaparece del panel y del correo semanal. Puede volver a activarlo cuando quiera.",
+      "mutedToast": "{kind}: recordatorios desactivados",
+      "unmutedToast": "{kind}: recordatorios activados de nuevo",
+      "saveFailed": "No se pudo guardar, inténtelo de nuevo.",
+      "doneTitle": "Hecho",
+      "mutedTitle": "Sin recordatorio",
+      "unmute": "Recordar",
+      "manageInSettings": "Cambiar en Ajustes → Notificaciones",
+      "hiddenLink": "{count, plural, =0 {Plazos sin recordatorio} one {# oculto} other {# ocultos}}",
+      "hideHidden": "Ocultar"
     },
     "fxRates": {
       "title": "Tipos de cambio del ČNB",
@@ -2959,6 +2979,18 @@
         "denied": "El navegador bloquea las notificaciones: permítalas en los ajustes del sitio.",
         "unsupported": "Este navegador no admite notificaciones.",
         "ask": "Permitir en el navegador"
+      },
+      "taxDeadlines": {
+        "title": "Plazos fiscales",
+        "hint": "Se aplica a toda la empresa: panel y correo semanal. La suscripción de calendario también omite los plazos sin recordatorio; los hechos siguen en ella, marcados.",
+        "description": "Los plazos que paga por orden permanente o que lleva su contable no necesitan recordatorio.",
+        "readOnly": "Los puede cambiar el propietario, el administrador o el contable de la empresa.",
+        "mutedNote": "Sin recordatorio",
+        "remind": "recordar",
+        "on": "Con recordatorio",
+        "off": "Sin recordatorio",
+        "saved": "Guardado",
+        "saveFailed": "No se pudo guardar, inténtelo de nuevo."
       }
     },
     "emails": {

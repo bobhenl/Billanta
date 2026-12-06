@@ -414,7 +414,7 @@
     "dueSoonTitle": "Vencem nos próximos 7 dias ({count})",
     "taxDeadlines": {
       "title": "Próximos prazos fiscais",
-      "hint": "Os prazos fiscais vêm do calendário fiscal oficial da Administração Financeira checa (atualizado diariamente e já ajustado a dias úteis). Os adiantamentos de contribuições e as declarações anuais não constam dele, por isso são calculados. Mostra os próximos 45 dias; é apenas um calendário, a Billanta não acompanha o que já entregou.",
+      "hint": "Os prazos fiscais vêm do calendário fiscal oficial da Administração Financeira checa (atualizado diariamente e já ajustado a dias úteis). Os adiantamentos de contribuições e as declarações anuais não constam dele, por isso são calculados. Mostra os próximos 45 dias; marque o que já pagou ou entregou.",
       "daysLeft": "{count, plural, =0 {hoje} one {amanhã} other {daqui a # dias}}",
       "customizeTitle": "Prazos a acompanhar",
       "customizeHint": "Só são mostrados os prazos que se aplicam ao seu regime de IVA e forma jurídica (Definições → Empresa). Quem entrega o IVA trimestralmente assinala a opção trimestral em vez da mensal.",
@@ -447,7 +447,27 @@
       "editAdvances": "Editar adiantamentos",
       "manualKindsHint": "A Billanta não sabe se tem trabalhadores, um veículo sujeito a imposto rodoviário ou imóveis sujeitos a imposto, por isso assinale-os manualmente.",
       "regimeUnknown": "Não sabemos se está no regime de imposto fixo, por isso acompanhamos os adiantamentos normais das contribuições.",
-      "regimeAnswer": "Responder nas definições"
+      "regimeAnswer": "Responder nas definições",
+      "nothingOpen": "Nada pendente nos próximos dias.",
+      "markDone": "Marcar como feito: {kind}, {date}",
+      "markDoneTitle": "Pago / entregue",
+      "markOpen": "Marcar como pendente: {kind}, {date}",
+      "markOpenTitle": "Desfazer",
+      "markedDone": "Marcado como feito",
+      "markedOpen": "Marcado de novo como pendente",
+      "menu": "Mais opções",
+      "muteStandingOrder": "Pago por ordem permanente – não lembrar",
+      "muteKind": "Não lembrar este prazo",
+      "muteHint": "Desaparece do painel e do e-mail semanal. Pode voltar a ativá-lo a qualquer momento.",
+      "mutedToast": "{kind}: lembretes desativados",
+      "unmutedToast": "{kind}: lembretes ativados de novo",
+      "saveFailed": "Não foi possível guardar, tente novamente.",
+      "doneTitle": "Feito",
+      "mutedTitle": "Sem lembrete",
+      "unmute": "Lembrar",
+      "manageInSettings": "Alterar em Definições → Notificações",
+      "hiddenLink": "{count, plural, =0 {Prazos sem lembrete} one {# oculto} other {# ocultos}}",
+      "hideHidden": "Ocultar"
     },
     "fxRates": {
       "title": "Câmbios do ČNB",
@@ -2959,6 +2979,18 @@
         "denied": "O navegador bloqueia as notificações – permita-as nas definições do site.",
         "unsupported": "Este navegador não suporta notificações.",
         "ask": "Permitir no navegador"
+      },
+      "taxDeadlines": {
+        "title": "Prazos fiscais",
+        "hint": "Aplica-se a toda a empresa: painel e e-mail semanal. A subscrição de calendário também omite os prazos sem lembrete; os feitos ficam lá, marcados.",
+        "description": "Os prazos que paga por ordem permanente ou que o seu contabilista acompanha não precisam de lembrete.",
+        "readOnly": "Podem ser alterados pelo proprietário, administrador ou contabilista da empresa.",
+        "mutedNote": "Sem lembrete",
+        "remind": "lembrar",
+        "on": "Com lembrete",
+        "off": "Sem lembrete",
+        "saved": "Guardado",
+        "saveFailed": "Não foi possível guardar, tente novamente."
       }
     },
     "emails": {

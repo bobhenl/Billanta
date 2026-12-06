@@ -48,6 +48,14 @@ describe("roleMayWrite", () => {
     expect(roleMayWrite("viewer", "POST", "v1/tenants")).toBe(true);
   });
 
+  it("tax-deadline marks are company-wide: viewers see them but can't change them, accountants can", () => {
+    expect(roleMayAccess("viewer", "GET", "v1/tax-deadlines/marks")).toBe(true);
+    expect(roleMayAccess("viewer", "PUT", "v1/tax-deadlines/done")).toBe(false);
+    expect(roleMayAccess("viewer", "PUT", "v1/tax-deadlines/muted")).toBe(false);
+    expect(roleMayAccess("accountant", "PUT", "v1/tax-deadlines/done")).toBe(true);
+    expect(roleMayAccess("accountant", "PUT", "v1/tax-deadlines/muted")).toBe(true);
+  });
+
   it("lets accountants work with documents but not administer the company", () => {
     expect(roleMayWrite("accountant", "POST", "v1/invoices/1/issue")).toBe(true);
     expect(roleMayWrite("accountant", "POST", "v1/bank-reconciliation/import")).toBe(true);

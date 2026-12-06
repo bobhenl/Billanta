@@ -414,7 +414,7 @@
     "dueSoonTitle": "Due within 7 days ({count})",
     "taxDeadlines": {
       "title": "Upcoming tax deadlines",
-      "hint": "The next 45 days from the Financial Administration calendar; insurance advances are computed. Billanta doesn't track what you've filed.",
+      "hint": "The next 45 days from the Financial Administration calendar; insurance advances are computed. Tick off what you've paid or filed.",
       "daysLeft": "{count, plural, =0 {today} one {tomorrow} other {in # days}}",
       "customizeTitle": "Deadlines to watch",
       "customizeHint": "Only deadlines for your VAT status and legal form are offered. Quarterly VAT payers tick the quarterly one.",
@@ -447,7 +447,27 @@
       "editAdvances": "Edit advances",
       "manualKindsHint": "Tick employees, road tax and property tax yourself.",
       "regimeUnknown": "We do not know whether you are in the flat-tax regime, so we watch the regular insurance advances.",
-      "regimeAnswer": "Answer in settings"
+      "regimeAnswer": "Answer in settings",
+      "nothingOpen": "Nothing due in the coming days.",
+      "markDone": "Mark as done: {kind}, {date}",
+      "markDoneTitle": "Paid / filed",
+      "markOpen": "Mark as not done: {kind}, {date}",
+      "markOpenTitle": "Undo",
+      "markedDone": "Marked as done",
+      "markedOpen": "Marked as not done",
+      "menu": "More options",
+      "muteStandingOrder": "I pay by standing order – stop reminding",
+      "muteKind": "Stop reminding me of this",
+      "muteHint": "It disappears from the dashboard and the weekly e-mail. You can turn it back on any time.",
+      "mutedToast": "{kind}: reminders off",
+      "unmutedToast": "{kind}: reminders on again",
+      "saveFailed": "Could not save, please try again.",
+      "doneTitle": "Done",
+      "mutedTitle": "Not reminded",
+      "unmute": "Remind me",
+      "manageInSettings": "Change in Settings → Notifications",
+      "hiddenLink": "{count, plural, =0 {Muted deadlines} one {# hidden} other {# hidden}}",
+      "hideHidden": "Hide"
     },
     "fxRates": {
       "title": "ČNB exchange rates",
@@ -2959,6 +2979,18 @@
         "denied": "The browser blocks notifications – allow them in the site settings.",
         "unsupported": "This browser doesn't support notifications.",
         "ask": "Allow in browser"
+      },
+      "taxDeadlines": {
+        "title": "Tax deadlines",
+        "hint": "Applies to the whole company: the dashboard and the weekly e-mail. The calendar feed leaves muted deadlines out too and keeps done ones, labelled.",
+        "description": "Deadlines you pay by standing order or that your accountant handles don’t need a reminder.",
+        "readOnly": "The company’s owner, admin or accountant can change these.",
+        "mutedNote": "Not reminded",
+        "remind": "remind",
+        "on": "Reminded",
+        "off": "Not reminded",
+        "saved": "Saved",
+        "saveFailed": "Could not save, please try again."
       }
     },
     "emails": {

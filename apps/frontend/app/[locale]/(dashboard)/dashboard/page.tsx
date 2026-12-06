@@ -7,7 +7,7 @@ import { apiFetch, NoTenantError, NotSignedInError } from '@/lib/api-client';
 import { auth } from '@/auth';
 import { canDo, canManage, fetchMyAccess, fetchTenant, fetchUsage, forbiddenSettings, hiddenSections, taxCountryOf, vatStatusOf, type MyAccess, type TaxAdvances } from '@/lib/tenant';
 import { isLegalEntityName, type TaxProfile } from '@/lib/tax-deadlines';
-import { countryFeatures, normalizeTaxAdvances, taxReturnSeason } from '@faktur/cz-compliance';
+import { countryFeatures, normalizeTaxAdvances, taxReturnSeason, type TaxDeadlineMarks } from '@faktur/cz-compliance';
 import type { TimeSummary } from '@/lib/time-ui';
 import type { Usage } from '@/lib/usage-defaults';
 import { REFERRAL_REWARDS } from '@/lib/referral';
@@ -37,7 +37,8 @@ function abilitiesOf(access: MyAccess | null): DashboardAbilities {
     createContacts: p.contacts === 'write',
     manage: canManage(access.role),
     exports: access.modules.reports && !forbidden.has('exports'),
-    integrations: !forbidden.has('integrations')
+    integrations: !forbidden.has('integrations'),
+    markDeadlines: access.role !== 'viewer'
   };
 }
 
@@ -55,6 +56,7 @@ export default async function DashboardHomePage() {
   let referral: { code: string; link: string; welcome: number; reward: number } | null = null;
   let abilities = FULL_ABILITIES;
   let taxReturnYear: number | null = null;
+  let taxMarks: TaxDeadlineMarks | null = null;
   let usageLoad: ReturnType<typeof fetchUsage> = Promise.resolve(null);
   try {
     let tenant;
@@ -64,13 +66,15 @@ export default async function DashboardHomePage() {
     const access = fetchMyAccess().catch(() => null);
     // Only plan-limited companies get a meter; fetchUsage fails soft.
     usageLoad = fetchUsage();
-    [summary, config, tenant, usage, stats, time] = await Promise.all([
+    [summary, config, tenant, usage, stats, time, taxMarks] = await Promise.all([
       apiFetch<DashboardSummary>('/api/v1/dashboard/summary'),
       apiFetch<DashboardConfig>('/api/v1/dashboard/config').catch(() => null),
       fetchTenant().catch(() => null),
       apiFetch<Usage>('/api/v1/dashboard/usage').catch(() => null),
       apiFetch<PeriodStats>(`/api/v1/dashboard/stats?from=${from}&to=${to}`).catch(() => null),
-      access.then((a) => (hiddenSections(a).includes('time') ? null : apiFetch<TimeSummary>('/api/v1/time-entries/summary').catch(() => null)))
+      access.then((a) => (hiddenSections(a).includes('time') ? null : apiFetch<TimeSummary>('/api/v1/time-entries/summary').catch(() => null))),
+      // Older backend or a failed read: the card shows every deadline, as before.
+      apiFetch<TaxDeadlineMarks>('/api/v1/tax-deadlines/marks').catch(() => null)
     ]);
     abilities = abilitiesOf(await access);
     country = taxCountryOf(tenant);
@@ -121,7 +125,7 @@ export default async function DashboardHomePage() {
     <>
       {switchBanner}
       <DocumentsMeter meter={planUsage?.documents} className="mb-3" />
-      <DashboardView summary={summary} initialConfig={config} firstName={firstName} profile={profile} advances={advances} country={country} time={time} stats={stats} usage={usage} referral={referral} taxReturnYear={taxReturnYear} abilities={abilities} />
+      <DashboardView summary={summary} initialConfig={config} firstName={firstName} profile={profile} advances={advances} country={country} time={time} stats={stats} usage={usage} referral={referral} taxReturnYear={taxReturnYear} abilities={abilities} taxMarks={taxMarks} />
     </>
   );
 }

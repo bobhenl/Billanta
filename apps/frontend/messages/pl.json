@@ -414,7 +414,7 @@
     "dueSoonTitle": "Termin w ciągu 7 dni ({count})",
     "taxDeadlines": {
       "title": "Najbliższe terminy podatkowe",
-      "hint": "Terminy podatkowe pochodzą z oficjalnego kalendarza czeskiej administracji skarbowej (odświeżane codziennie, już przesunięte na dni robocze). Nie ma w nim zaliczek na ubezpieczenia ani rocznych rozliczeń, więc te obliczamy sami. Pokazujemy najbliższe 45 dni; to tylko kalendarz, Billanta nie śledzi, co już złożono.",
+      "hint": "Terminy podatkowe pochodzą z oficjalnego kalendarza czeskiej administracji skarbowej (odświeżane codziennie, już przesunięte na dni robocze). Nie ma w nim zaliczek na ubezpieczenia ani rocznych rozliczeń, więc te obliczamy sami. Pokazujemy najbliższe 45 dni; odhacz to, co już zapłacono lub złożono.",
       "daysLeft": "{count, plural, =0 {dzisiaj} one {jutro} few {za # dni} many {za # dni} other {za # dnia}}",
       "customizeTitle": "Obserwowane terminy",
       "customizeHint": "Pokazujemy tylko terminy, które dotyczą Twojego statusu VAT i formy prawnej (Ustawienia → Firma). Kwartalni podatnicy VAT zaznaczają opcję kwartalną zamiast miesięcznej.",
@@ -447,7 +447,27 @@
       "editAdvances": "Edytuj zaliczki",
       "manualKindsHint": "Billanta nie wie, czy masz pracowników, pojazd objęty podatkiem drogowym lub nieruchomość, więc te pozycje zaznacz sam.",
       "regimeUnknown": "Nie wiemy, czy rozliczasz się ryczałtem, więc obserwujemy zwykłe zaliczki na ubezpieczenia.",
-      "regimeAnswer": "Odpowiedz w ustawieniach"
+      "regimeAnswer": "Odpowiedz w ustawieniach",
+      "nothingOpen": "W najbliższych dniach nic nie czeka.",
+      "markDone": "Oznacz jako zrobione: {kind}, {date}",
+      "markDoneTitle": "Zapłacone / złożone",
+      "markOpen": "Przywróć jako niezrobione: {kind}, {date}",
+      "markOpenTitle": "Cofnij",
+      "markedDone": "Oznaczono jako zrobione",
+      "markedOpen": "Przywrócono jako niezrobione",
+      "menu": "Więcej opcji",
+      "muteStandingOrder": "Płacę zleceniem stałym – nie przypominaj",
+      "muteKind": "Nie przypominaj o tym terminie",
+      "muteHint": "Zniknie z pulpitu i z cotygodniowego e-maila. Możesz go w każdej chwili włączyć ponownie.",
+      "mutedToast": "{kind}: przypomnienia wyłączone",
+      "unmutedToast": "{kind}: przypomnienia znów włączone",
+      "saveFailed": "Nie udało się zapisać, spróbuj ponownie.",
+      "doneTitle": "Zrobione",
+      "mutedTitle": "Bez przypomnień",
+      "unmute": "Przypominaj",
+      "manageInSettings": "Zmień w Ustawienia → Powiadomienia",
+      "hiddenLink": "{count, plural, =0 {Wyciszone terminy} one {# ukryty} few {# ukryte} many {# ukrytych} other {# ukrytych}}",
+      "hideHidden": "Ukryj"
     },
     "fxRates": {
       "title": "Kursy walut ČNB",
@@ -2959,6 +2979,18 @@
         "denied": "Przeglądarka blokuje powiadomienia – zezwól na nie w ustawieniach witryny.",
         "unsupported": "Ta przeglądarka nie obsługuje powiadomień.",
         "ask": "Zezwól w przeglądarce"
+      },
+      "taxDeadlines": {
+        "title": "Terminy podatkowe",
+        "hint": "Dotyczy całej firmy: pulpitu i cotygodniowego e-maila. Subskrypcja kalendarza też pomija wyciszone terminy, zrobione zostają w niej z oznaczeniem.",
+        "description": "O terminach, które płacisz zleceniem stałym albo pilnuje ich księgowy, nie musimy przypominać.",
+        "readOnly": "Zmienia je właściciel, administrator lub księgowy firmy.",
+        "mutedNote": "Bez przypomnień",
+        "remind": "przypominaj",
+        "on": "Przypominamy",
+        "off": "Bez przypomnień",
+        "saved": "Zapisano",
+        "saveFailed": "Nie udało się zapisać, spróbuj ponownie."
       }
     },
     "emails": {

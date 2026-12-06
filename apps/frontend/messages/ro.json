@@ -414,7 +414,7 @@
     "dueSoonTitle": "Scadente în 7 zile ({count})",
     "taxDeadlines": {
       "title": "Termene fiscale apropiate",
-      "hint": "Termenele fiscale provin din calendarul fiscal oficial al Administrației Financiare din Cehia (actualizat zilnic, deja mutat pe zile lucrătoare). Avansurile pentru asigurări și declarațiile anuale nu sunt incluse, de aceea sunt calculate. Sunt afișate următoarele 45 de zile; este doar un calendar, Billanta nu urmărește ce ați depus.",
+      "hint": "Termenele fiscale provin din calendarul fiscal oficial al Administrației Financiare din Cehia (actualizat zilnic, deja mutat pe zile lucrătoare). Avansurile pentru asigurări și declarațiile anuale nu sunt incluse, de aceea sunt calculate. Sunt afișate următoarele 45 de zile; bifați ce ați plătit sau depus deja.",
       "daysLeft": "{count, plural, =0 {astăzi} one {mâine} few {peste # zile} other {peste # de zile}}",
       "customizeTitle": "Termene urmărite",
       "customizeHint": "Sunt afișate doar termenele care se aplică statutului de plătitor de TVA și formei juridice (Setări → Firmă). Plătitorii trimestriali de TVA bifează opțiunea trimestrială în locul celei lunare.",
@@ -447,7 +447,27 @@
       "editAdvances": "Editați avansurile",
       "manualKindsHint": "Billanta nu poate ști dacă aveți angajați, un vehicul pentru taxa rutieră sau o proprietate pentru impozitul pe proprietate, așa că bifați-le dumneavoastră.",
       "regimeUnknown": "Nu știm dacă sunteți în regimul impozitului forfetar, de aceea urmărim avansurile obișnuite pentru asigurări.",
-      "regimeAnswer": "Răspundeți în setări"
+      "regimeAnswer": "Răspundeți în setări",
+      "nothingOpen": "Nimic scadent în zilele următoare.",
+      "markDone": "Marchează ca rezolvat: {kind}, {date}",
+      "markDoneTitle": "Plătit / depus",
+      "markOpen": "Marchează ca nerezolvat: {kind}, {date}",
+      "markOpenTitle": "Anulează",
+      "markedDone": "Marcat ca rezolvat",
+      "markedOpen": "Marcat din nou ca nerezolvat",
+      "menu": "Mai multe opțiuni",
+      "muteStandingOrder": "Plătesc prin ordin de plată permanent – fără memento",
+      "muteKind": "Fără memento pentru acest termen",
+      "muteHint": "Dispare din panou și din e-mailul săptămânal. Îl puteți reactiva oricând.",
+      "mutedToast": "{kind}: memento oprit",
+      "unmutedToast": "{kind}: memento pornit din nou",
+      "saveFailed": "Salvarea nu a reușit, încercați din nou.",
+      "doneTitle": "Rezolvate",
+      "mutedTitle": "Fără memento",
+      "unmute": "Amintește-mi",
+      "manageInSettings": "Modificați în Setări → Notificări",
+      "hiddenLink": "{count, plural, =0 {Termene fără memento} one {# ascuns} few {# ascunse} other {# ascunse}}",
+      "hideHidden": "Ascunde"
     },
     "fxRates": {
       "title": "Cursuri de schimb ČNB",
@@ -2959,6 +2979,18 @@
         "denied": "Browserul blochează notificările – permiteți-le în setările site-ului.",
         "unsupported": "Acest browser nu acceptă notificări.",
         "ask": "Permiteți în browser"
+      },
+      "taxDeadlines": {
+        "title": "Termene fiscale",
+        "hint": "Se aplică întregii firme: panoul și e-mailul săptămânal. Abonamentul de calendar omite și el termenele fără memento, cele rezolvate rămân marcate.",
+        "description": "Termenele pe care le plătiți prin ordin permanent sau de care se ocupă contabilul nu au nevoie de memento.",
+        "readOnly": "Le pot modifica proprietarul, administratorul sau contabilul firmei.",
+        "mutedNote": "Fără memento",
+        "remind": "amintește",
+        "on": "Cu memento",
+        "off": "Fără memento",
+        "saved": "Salvat",
+        "saveFailed": "Salvarea nu a reușit, încercați din nou."
       }
     },
     "emails": {

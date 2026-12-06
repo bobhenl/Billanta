@@ -2580,3 +2580,16 @@ AS $$
 $$;
 REVOKE ALL ON FUNCTION list_marketplace_tenant_ids() FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION list_marketplace_tenant_ids() TO faktur_app;
+-- Migration 0135: done marks and muted kinds of the tax-deadline reminder (src/dashboard/tax-deadline-marks.*).
+ALTER TABLE tax_deadline_marks ENABLE ROW LEVEL SECURITY;
+ALTER TABLE tax_deadline_marks FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON tax_deadline_marks;
+CREATE POLICY tenant_isolation ON tax_deadline_marks
+  USING (tenant_id = current_setting('app.current_tenant_id', true)::uuid)
+  WITH CHECK (tenant_id = current_setting('app.current_tenant_id', true)::uuid);
+ALTER TABLE tax_deadline_mutes ENABLE ROW LEVEL SECURITY;
+ALTER TABLE tax_deadline_mutes FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON tax_deadline_mutes;
+CREATE POLICY tenant_isolation ON tax_deadline_mutes
+  USING (tenant_id = current_setting('app.current_tenant_id', true)::uuid)
+  WITH CHECK (tenant_id = current_setting('app.current_tenant_id', true)::uuid);
