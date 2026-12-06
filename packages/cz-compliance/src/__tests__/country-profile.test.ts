@@ -45,6 +45,9 @@ describe('features', () => {
     expect(countryFeatures('CZ')).toMatchObject({ registryLookup: true, vatFilings: true, isdoc: true, eet: true, dataBox: true });
     expect(countryFeatures('SK')).toMatchObject({ registryLookup: true, vatFilings: true, isdoc: true, eet: false, dataBox: false });
     expect(Object.values(countryFeatures('DE')).every((v) => v === false)).toBe(true);
+    expect(countryFeatures('PL')).toMatchObject({ ksefFile: true, isdoc: false });
+    expect(countryFeatures('CZ').ksefFile).toBe(false);
+    expect(countryFeatures('HU').ksefFile).toBe(false);
   });
 });
 

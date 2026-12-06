@@ -2,3 +2,5 @@
 *.sh text eol=lf
 Dockerfile text eol=lf
 Caddyfile text eol=lf
+# Official schemas are vendored byte for byte; their README lists the SHA-256.
+packages/cz-compliance/schemas/**/*.xsd -text

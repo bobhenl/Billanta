@@ -247,6 +247,7 @@ export const HU: CountryPack = {
   verifiedAt: '2026-10-21',
   caveats: [
     'Every invoice must be reported to NAV Online Számla right after issue, in NAV\'s own XML (not UBL); an unreported invoice is a compliance failure for the customer (penalty up to 500,000 HUF per invoice – unconfirmed).',
+    'Software-made invoices must be reported by the software itself, machine to machine (23/2014. NGM rendelet § 13/A, § 13/B); NAV has no manual upload for them, so a downloadable file like the Polish FA(3) is not an option. Not built.',
     'The invoicing software itself must meet 23/2014. NGM rendelet (no deletion, audit trail, data export) and the developer issues a conformity statement; needs a Hungarian tax adviser before launch.',
     'Holidays list only Mt. 102. § days; government bridge days and the Saturdays worked in exchange (e.g. 24 Dec 2026 rest day, 12 Dec 2026 working Saturday) need a per-year decree list that the contract has no field for.',
     'Retention of 8 years follows Számv. tv. 169. §; confirm for sole traders under átalányadó / KATA.',

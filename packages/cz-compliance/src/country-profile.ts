@@ -180,6 +180,8 @@ export interface CountryFeatures {
   taxDeadlines: boolean;
   /** The domestic reverse-charge codes of the Czech kontrolní hlášení. */
   domesticReverseChargeCodes: boolean;
+  /** Poland only: the KSeF FA(3) file the company uploads itself (generateKsefFa3Xml). */
+  ksefFile: boolean;
 }
 
 export function countryFeatures(code: string | null | undefined): CountryFeatures {
@@ -197,6 +199,7 @@ export function countryFeatures(code: string | null | undefined): CountryFeature
     accountingExports: legacy,
     taxDeadlines: legacy,
     domesticReverseChargeCodes: cz,
+    ksefFile: upper === 'PL',
   };
 }
 
