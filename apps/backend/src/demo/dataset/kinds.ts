@@ -21,12 +21,25 @@ export function isDemoKind(value: unknown): value is DemoKind {
   return typeof value === "string" && (DEMO_KINDS as readonly string[]).includes(value);
 }
 
+/**
+ * Demo companies of a country pack (EXTRA_COUNTRIES): one kind per business
+ * shape, the country is picked separately and the data is built from the
+ * pack (dataset/pack.ts). Not offered to classrooms, which stay CZ/SK.
+ */
+export const PACK_DEMO_KINDS = ["intl_company", "intl_freelancer"] as const;
+export type PackDemoKind = (typeof PACK_DEMO_KINDS)[number];
+export type AnyDemoKind = DemoKind | PackDemoKind;
+
+export function isPackDemoKind(value: unknown): value is PackDemoKind {
+  return typeof value === "string" && (PACK_DEMO_KINDS as readonly string[]).includes(value);
+}
+
 /** The `p_tenant` jsonb of create_demo_tenant (migration 0068). */
 export interface DemoTenantFields {
   owner_name: string;
   company_name: string;
   legal_name: string;
-  ico: string;
+  ico: string | null;
   dic: string | null;
   vat_status: "payer" | "non_payer";
   flat_tax_regime: boolean;
@@ -34,34 +47,42 @@ export interface DemoTenantFields {
   address_street: string;
   address_city: string;
   address_postal_code: string;
-  address_country: "CZ" | "SK";
+  /** CZ or SK, or the pack country of an intl_* demo. */
+  address_country: string;
   default_locale: "cs" | "sk" | "en";
   email: string;
   phone: string | null;
   website: string | null;
   registry_note: string;
-  bank_account_number: string;
-  bank_account_bank_code: string;
-  bank_account_iban: string;
-  bank_account_swift: string;
+  bank_account_number: string | null;
+  bank_account_bank_code: string | null;
+  bank_account_iban: string | null;
+  bank_account_swift: string | null;
 }
 
 /** One `p_bank` item of create_demo_tenant. */
 export interface DemoBankAccount {
   label: string;
-  account_number: string;
-  bank_code: string;
-  iban: string;
-  swift: string;
+  account_number: string | null;
+  bank_code: string | null;
+  iban: string | null;
+  swift: string | null;
   currency: string;
 }
 
 export interface DemoSupplier {
   tenant: DemoTenantFields;
   bank: DemoBankAccount[];
-  home: "CZK" | "EUR";
+  /** CZK / EUR, or the pack currency. */
+  home: string;
   payer: boolean;
-  language: "cs" | "sk";
+  language: DemoLanguage;
+  /** Tax country; CZ / SK kinds follow the address (the tenants_fill_country trigger). */
+  country: string;
+  /** The pack IDs that have no column of their own (tenants.tax_ids). */
+  taxIds?: Record<string, string>;
+  /** Someone who pays without a reference, on the bank statement. */
+  strangerName?: string;
   /** Standard VAT rate for a payer; null = no VAT on documents. */
   vatRate: number | null;
 }
@@ -103,6 +124,7 @@ export const SUPPLIERS: Record<DemoKind, DemoSupplier> = {
     home: "CZK",
     payer: true,
     language: "cs",
+    country: "CZ",
     vatRate: 21,
   },
   cz_freelancer: {
@@ -135,6 +157,7 @@ export const SUPPLIERS: Record<DemoKind, DemoSupplier> = {
     home: "CZK",
     payer: false,
     language: "cs",
+    country: "CZ",
     vatRate: null,
   },
   cz_pausal: {
@@ -167,6 +190,7 @@ export const SUPPLIERS: Record<DemoKind, DemoSupplier> = {
     home: "CZK",
     payer: false,
     language: "cs",
+    country: "CZ",
     vatRate: null,
   },
   sk_vat_sro: {
@@ -200,6 +224,7 @@ export const SUPPLIERS: Record<DemoKind, DemoSupplier> = {
     home: "EUR",
     payer: true,
     language: "sk",
+    country: "SK",
     vatRate: 23,
   },  sk_freelancer: {
     tenant: {
@@ -232,6 +257,7 @@ export const SUPPLIERS: Record<DemoKind, DemoSupplier> = {
     home: "EUR",
     payer: false,
     language: "sk",
+    country: "SK",
     vatRate: null,
   },
   sk_vat_freelancer: {
@@ -264,6 +290,7 @@ export const SUPPLIERS: Record<DemoKind, DemoSupplier> = {
     home: "EUR",
     payer: true,
     language: "sk",
+    country: "SK",
     vatRate: 23,
   },
 };

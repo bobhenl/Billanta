@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { RemindersLink } from '@/components/public-tools/payment-reminder';
 import { TemplateTabs } from '@/components/public-tools/invoice-template';
+import { CountrySampleInvoice } from '@/components/public-tools/country-sample-invoice';
 import { isPublishedIn, TEMPLATES } from '@/lib/public-tools';
 import { toolPageMetadata } from '@/lib/public-tool-meta';
 import { routing } from '@/i18n/routing';
@@ -77,6 +78,8 @@ export default async function InvoiceTemplatesHub({ params }: { params: Promise<
           );
         })}
       </ul>
+      {/* The templates above follow Czech (cs / en) or Slovak (sk) law; this one follows a country this deployment opened, or shows nothing. */}
+      <CountrySampleInvoice />
 
       <div className="mt-12 max-w-3xl">
         <h2 className="text-xl font-bold tracking-tight">{t('howTitle')}</h2>

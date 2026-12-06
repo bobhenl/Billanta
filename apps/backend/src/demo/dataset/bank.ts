@@ -1,6 +1,7 @@
+import { samplePrice } from "@faktur/cz-compliance";
 import { daysAgo } from "./dates";
 import type { DemoInvoice } from "./invoices";
-import { SUPPLIERS, type DemoKind, type DemoLanguage } from "./kinds";
+import { SUPPLIERS, type DemoKind, type DemoLanguage, type DemoSupplier } from "./kinds";
 
 /** What the seeder knows about an invoice after InvoicesService issued it. */
 export interface SeededInvoice {
@@ -30,8 +31,9 @@ export interface DemoBankTransaction {
  * someone chose to ignore. Counterparty accounts are left empty on purpose:
  * any valid-looking number could belong to a real person.
  */
-export function buildBankTransactions(kind: DemoKind, now: Date, seeded: SeededInvoice[], language: DemoLanguage = SUPPLIERS[kind].language): DemoBankTransaction[] {
-  const sup = SUPPLIERS[kind];
+export function buildBankTransactions(kind: DemoKind | DemoSupplier, now: Date, seeded: SeededInvoice[], language?: DemoLanguage): DemoBankTransaction[] {
+  const sup = typeof kind === "string" ? SUPPLIERS[kind] : kind;
+  language ??= sup.language;
   const say = (cs: string, sk: string, en: string) => (language === "en" ? en : language === "sk" ? sk : cs);
   const accountCurrencies = new Set(sup.bank.map((b) => b.currency));
   const out: DemoBankTransaction[] = [];
@@ -72,11 +74,11 @@ export function buildBankTransactions(kind: DemoKind, now: Date, seeded: SeededI
     });
   }
 
-  const unknownPayer = sup.language === "sk" ? "Ján Baláž" : "Petr Novotný";
+  const unknownPayer = sup.strangerName ?? (sup.language === "sk" ? "Ján Baláž" : "Petr Novotný");
   out.push(
     {
       transactionDate: daysAgo(now, 1),
-      amount: sup.home === "EUR" ? 120 : 2_500,
+      amount: sup.home === "CZK" ? 2_500 : samplePrice(120, sup.home),
       currency: sup.home,
       variableSymbol: null,
       counterpartyName: unknownPayer,
@@ -86,7 +88,7 @@ export function buildBankTransactions(kind: DemoKind, now: Date, seeded: SeededI
     },
     {
       transactionDate: daysAgo(now, 30),
-      amount: sup.home === "EUR" ? -9.9 : -199,
+      amount: sup.home === "CZK" ? -199 : -samplePrice(9.9, sup.home),
       currency: sup.home,
       variableSymbol: null,
       counterpartyName: null,

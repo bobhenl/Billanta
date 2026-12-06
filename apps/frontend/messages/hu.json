@@ -7564,7 +7564,7 @@
       "busy": "A szolgáltatás most túlterhelt. Kérjük, próbálja újra hamarosan, vagy hozzon létre ingyenes fiókot."
     },
     "setup": {
-      "title": "Két gyors kérdés",
+      "title": "Néhány gyors kérdés",
       "lead": "Csak azokat a mezőket mutatjuk, amelyekre valóban szüksége van. Ezt bármikor módosíthatja.",
       "q1": "Milyen minőségben számláz?",
       "q2": "Mit számláz?",
@@ -7584,6 +7584,10 @@
         "oneoff": {
           "title": "Egyszeri / magánszemély",
           "text": "Csak a lényeg, a vevő cégazonosítója nélkül"
+        },
+        "regular": {
+          "title": "Normál számla",
+          "text": "Forgalmi adó nélkül, cégeknek és magánszemélyeknek"
         }
       },
       "billing": {
@@ -7594,7 +7598,21 @@
       "skip": "Kihagyás, minden mező megjelenítése",
       "current": "Beállítás:",
       "change": "Módosítás",
-      "showAll": "Minden mező"
+      "showAll": "Minden mező",
+      "q0": "Hol van bejegyezve a vállalkozása?",
+      "packUseCases": {
+        "freelancer": {
+          "title": "Nem vagyok {tax}-regisztrált",
+          "text": "{tax} nélkül – egyéni vállalkozóknak és cégeknek"
+        },
+        "vat": {
+          "title": "{tax}-regisztrált vagyok",
+          "text": "{tax} kulcsonként ({rates}) és az adószáma"
+        },
+        "foreign": {
+          "text": "Angolul, IBAN-nal és SWIFT-tel a külföldi fizetéshez"
+        }
+      }
     },
     "placeholders": {
       "hours": "Pl. Weboldal-fejlesztés – szeptember",
@@ -7741,7 +7759,12 @@
     "moreDoc": "Bizonylattípus és fizetési mód",
     "addNote": "Megjegyzés hozzáadása a számlához",
     "quantityLess": "Eggyel kevesebb",
-    "quantityMore": "Eggyel több"
+    "quantityMore": "Eggyel több",
+    "pack": {
+      "note": "Számla innen: {country}. Pénznem: {currency}, az ottani adókulcsokkal és azonosítókkal.",
+      "localAccount": "Számlaszám",
+      "localAccountHint": "Ahogy a vevői ismerik, pl. sort code és számlaszám vagy routing number és számlaszám."
+    }
   },
   "publicProfile": {
     "services": "Szolgáltatások",
@@ -11066,6 +11089,14 @@
       "sk_vat_freelancer": {
         "title": "Szlovák szabadúszó, ÁFA-alany",
         "description": "Villanyszerelő ÁFA-val, fordított adózás a vállalkozásoknak végzett építőipari munkáknál."
+      },
+      "intl_company": {
+        "title": "Cég itt: {country}",
+        "description": "Kis cég helyi adókulcsokkal, számlák helyi pénznemben, vevők itthon és külföldön."
+      },
+      "intl_freelancer": {
+        "title": "Egyéni vállalkozó itt: {country}",
+        "description": "Egyéni vállalkozó a regisztrációs határ alatt, egyszerű számlák helyi pénznemben."
       }
     },
     "country": {
@@ -11107,7 +11138,8 @@
       "demo_capacity": "Jelenleg túl sok demó fut. Kérjük, próbálja újra egy kis idő múlva.",
       "demo_unavailable": "A demót most nem sikerült beállítani. Kérjük, próbálja újra.",
       "rate_limited": "Túl sok próbálkozás. Próbálja újra néhány perc múlva.",
-      "invalid_role": "Ez a szerepkör a demóban nem próbálható ki."
+      "invalid_role": "Ez a szerepkör a demóban nem próbálható ki.",
+      "invalid_country": "A demó ehhez az országhoz most nem érhető el."
     },
     "roles": {
       "owner": {
@@ -11136,7 +11168,8 @@
       "countryTitle": "Ország",
       "countryHint": "Az ország határozza meg a pénznemet, az ÁFA-kulcsokat, a nyilvántartásokat és a bizonylatok kinézetét.",
       "quickStart": "Óra demójának indítása",
-      "customize": "Demóbeállítások módosítása"
+      "customize": "Demóbeállítások módosítása",
+      "packHint": "A cégek itt ({country}) kitaláltak. A pénznem, az adókulcsok és az azonosítók az ország szabályait követik."
     },
     "transfer": {
       "title": "Átviszi a demóban végzett munkáját?",
@@ -11715,7 +11748,9 @@
         "q": "Mi a helyzet a tanulók személyes adataival?",
         "a": "A gyakorláshoz nincs rájuk szükség. A tanulók csak az osztály kódjával és egy becenévvel csatlakoznak, e-mail-cím és jelszó nélkül. A cégek és az ügyfelek kitaláltak, a gyakorló cégeket pedig az osztály befejezése után 30 nappal töröljük."
       }
-    ]
+    ],
+    "otherCountries": "A demóban vannak cégek innen is: {countries}, a saját pénznemükkel, adókulcsaikkal és azonosítóikkal. A leckék feladatai ott is működnek, kivéve a cseh és szlovák szabályokról szólókat.",
+    "otherCountriesLink": "Ország kiválasztása a demóban"
   },
   "creators": {
     "seoTitle": "Számlázás alkotóknak és influenszereknek – márkák, ügynökségek, euró",
@@ -16300,5 +16335,106 @@
       "voting_closed": "Erre a tételre már nem lehet szavazni.",
       "not_signed_in": "Előbb jelentkezz be."
     }
+  },
+  "countrySample": {
+    "title": "Számlaminta más országokhoz",
+    "lead": "Válasszon országot, és nézze meg, hogyan néz ki ott egy számla: pénznem, adókulcsok, azonosítók és kötelező adatok. Az adatok kitaláltak.",
+    "country": "Ország",
+    "docTitle": "Számla",
+    "number": "Szám",
+    "supplier": "Eladó",
+    "customer": "Vevő",
+    "issueDate": "Kiállítás dátuma",
+    "dueDate": "Fizetési határidő",
+    "description": "Leírás",
+    "quantity": "Menny.",
+    "unitPrice": "Egységár",
+    "amount": "Összeg",
+    "subtotal": "Összesen {tax} nélkül",
+    "taxAmount": "{tax} {rate}%",
+    "total": "Fizetendő",
+    "taxFallback": "adó",
+    "noRate": "{country} nem rendelkezik egységes országos kulccsal, ezért a minta nem mutat adót. A kulcs államonként vagy régiónként eltér.",
+    "payTo": "Fizetés ide",
+    "lines": {
+      "design": "Weboldal tervezése",
+      "development": "Programozás",
+      "hosting": "Tárhely 12 hónapra"
+    },
+    "requiredTitle": "Mit kell tartalmaznia egy számlának itt: {country}",
+    "fields": {
+      "invoice_number": "Egyedi számlaszám",
+      "issue_date": "Kiállítás dátuma",
+      "supply_date": "Teljesítés dátuma",
+      "due_date": "Fizetési határidő",
+      "supplier_name": "Eladó neve",
+      "supplier_address": "Eladó címe",
+      "supplier_company_id": "Eladó cégjegyzékszáma",
+      "supplier_vat_id": "Eladó {tax}-azonosítója",
+      "supplier_tax_id": "Eladó adószáma",
+      "customer_name": "Vevő neve",
+      "customer_address": "Vevő címe",
+      "customer_vat_id": "Vevő {tax}-azonosítója",
+      "line_description": "Az áru vagy szolgáltatás leírása",
+      "line_quantity": "Mennyiség",
+      "line_unit_price": "Egységár",
+      "tax_rate_per_line": "{tax}-kulcs tételenként",
+      "tax_amount_per_rate": "{tax} összege kulcsonként",
+      "total_with_tax": "Végösszeg {tax}-val együtt",
+      "tax_in_local_currency": "{tax} a helyi pénznemben",
+      "document_title": "A bizonylat megnevezése (pl. „Tax invoice\")"
+    },
+    "when": {
+      "tax_registered": "ha regisztrált {tax}-alany",
+      "b2b": "üzleti vevőnél",
+      "cross_border": "határon átnyúló teljesítésnél",
+      "above_simplified_threshold": "az egyszerűsített számla határa felett"
+    },
+    "gapless": "A számlaszámoknak hézagmentesen kell követniük egymást.",
+    "unique": "Minden számlának egyedi száma kell legyen, a sorban lehet hézag.",
+    "retention": "A számlákat {years} évig kell megőrizni.",
+    "simplified": "{amount} alatt elég az egyszerűsített számla.",
+    "smallBusiness": "Évi {amount} alatti forgalomnál nem kell {tax}-ra regisztrálni.",
+    "homeCurrency": "Devizás számlán a {tax} összegét {currency} pénznemben is fel kell tüntetni.",
+    "cta": "Számla kiállítása ide: {country}",
+    "disclaimer": "A szabályok {date} napján ellenőrzött összefoglalók. Nem adótanácsadás.",
+    "more": "Bővebben a számlázásról itt: {country}"
+  },
+  "countryLanding": {
+    "metaTitle": "Számlázás itt: {country} – {tax}, pénznem és kötelező adatok",
+    "metaDescription": "Mit kell tartalmaznia egy számlának itt: {country}, a {tax}-kulcsok, a cégazonosítók és egy mintaszámla {currency} pénznemben.",
+    "eyebrow": "Számlázás országonként",
+    "title": "Számlázás itt: {country}",
+    "lead": "A számlázási szabályok összefoglalója ({country}): pénznem, {tax}-kulcsok, a cégek azonosítói és a számla kötelező adatai. Lent egy mintaszámla kitalált adatokkal.",
+    "glanceTitle": "Röviden",
+    "currency": "Pénznem",
+    "taxRates": "{tax}-kulcsok",
+    "noNationalRate": "Nincs országos kulcs, az állam vagy a régió határozza meg",
+    "noTax": "Nincs ÁFA és forgalmi adó",
+    "ids": "Cég- és adóazonosítók",
+    "registration": "{tax}-regisztrációs határ",
+    "dateFormat": "Dátumformátum",
+    "einvoicingTitle": "E-számla",
+    "einvoicingFrom": "{scope}: {model}, {from}-tól",
+    "einvoicingInForce": "{scope}: {model}, már hatályos",
+    "scope": {
+      "b2g": "Számlák közintézményeknek",
+      "b2b": "Számlák cégek között",
+      "b2c": "Számlák fogyasztóknak"
+    },
+    "model": {
+      "post_audit": "strukturált e-számla, amelyet a hivatal később ellenőrizhet",
+      "clearance": "minden számlát előbb jóvá kell hagynia az adóhatóságnak",
+      "real_time_reporting": "a számlaadatokat folyamatosan jelenteni kell az adóhatóságnak",
+      "peppol_exchange": "az e-számlák a Peppol-hálózaton mennek"
+    },
+    "sampleTitle": "Mintaszámla",
+    "doesTitle": "Mit tud a Billanta itt: {country}",
+    "does": "{currency} pénznemű számlákat állíthat ki az ország ({country}) {tax}-kulcsaival, a cége azonosítóival és fizetési adataival, és PDF-ként letöltheti őket.",
+    "notTitle": "Mit nem csinál a Billanta itt: {country}",
+    "notFiling": "Nem nyújt be {tax}-bevallást, jövedelemadó-bevallást vagy más nyomtatványt az adóhatósághoz ({country}).",
+    "notSubmit": "Nem küld számlákat állami e-számla-platformra, és nem jelenti őket az adóhatóságnak.",
+    "notAdvice": "Nem helyettesíti a könyvelőt. Az oldalon lévő szabályok összefoglalók, nem adótanácsadás.",
+    "ctaDemo": "Demó kipróbálása cégként itt: {country}"
   }
 }

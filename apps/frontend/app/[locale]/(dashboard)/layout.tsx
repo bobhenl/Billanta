@@ -187,6 +187,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
                 aiLeft={demo.demoAiCallsLeft ?? null}
                 locale={locale}
                 kind={demo.demoKind ?? null}
+                country={demo.country ?? null}
                 role={demoRole}
               />
             ) : (

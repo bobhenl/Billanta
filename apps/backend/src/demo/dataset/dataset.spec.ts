@@ -74,13 +74,13 @@ describe.each(DEMO_KINDS)("demo dataset %s", (kind) => {
   });
 
   it("keeps identities fictional and well-formed", () => {
-    expect(icoValid(ds.supplier.tenant.ico)).toBe(true);
+    expect(icoValid(ds.supplier.tenant.ico!)).toBe(true);
     for (const c of ds.contacts) if (c.ico) expect(icoValid(c.ico), c.legalName).toBe(true);
     const emails = [ds.supplier.tenant.email, ...ds.contacts.map((c) => c.email).filter((e): e is string => !!e)];
     for (const e of emails) expect(e).toMatch(/\.example$/);
     for (const b of ds.supplier.bank) {
-      expect(isValidIban(b.iban), b.iban).toBe(true);
-      if (b.iban.startsWith("CZ")) expect(isValidCzechBankAccount(`${b.account_number}/${b.bank_code}`)).toBe(true);
+      expect(isValidIban(b.iban!), b.iban!).toBe(true);
+      if (b.iban!.startsWith("CZ")) expect(isValidCzechBankAccount(`${b.account_number}/${b.bank_code}`)).toBe(true);
     }
   });
 

@@ -7564,7 +7564,7 @@
       "busy": "Serviciul este momentan suprasolicitat. Încercați din nou în curând sau creați un cont gratuit."
     },
     "setup": {
-      "title": "Două întrebări rapide",
+      "title": "Câteva întrebări rapide",
       "lead": "Vă afișăm doar câmpurile de care aveți cu adevărat nevoie. Puteți modifica oricând.",
       "q1": "În ce calitate facturați?",
       "q2": "Ce facturați?",
@@ -7584,6 +7584,10 @@
         "oneoff": {
           "title": "Ocazional / persoană fizică",
           "text": "Doar esențialul, fără IČO-ul clientului"
+        },
+        "regular": {
+          "title": "Factură obișnuită",
+          "text": "Fără taxă pe vânzări, pentru firme și persoane fizice"
         }
       },
       "billing": {
@@ -7594,7 +7598,21 @@
       "skip": "Săriți peste și afișați toate câmpurile",
       "current": "Configurare:",
       "change": "Modificați",
-      "showAll": "Toate câmpurile"
+      "showAll": "Toate câmpurile",
+      "q0": "Unde este înregistrată firma dvs.?",
+      "packUseCases": {
+        "freelancer": {
+          "title": "Nu sunt înregistrat în scopuri de {tax}",
+          "text": "Fără {tax} – pentru PFA-uri și firme"
+        },
+        "vat": {
+          "title": "Sunt înregistrat în scopuri de {tax}",
+          "text": "{tax} pe cote ({rates}) și codul dvs. fiscal"
+        },
+        "foreign": {
+          "text": "În engleză, cu IBAN și SWIFT pentru plata din străinătate"
+        }
+      }
     },
     "placeholders": {
       "hours": "De ex. Dezvoltare web – septembrie",
@@ -7741,7 +7759,12 @@
     "moreDoc": "Tipul documentului și metoda de plată",
     "addNote": "Adăugați o notă pe factură",
     "quantityLess": "Cu unul mai puțin",
-    "quantityMore": "Cu unul mai mult"
+    "quantityMore": "Cu unul mai mult",
+    "pack": {
+      "note": "O factură din {country}: în {currency}, cu cotele de taxă și codurile acelei țări.",
+      "localAccount": "Numărul contului",
+      "localAccountHint": "Așa cum îl cunosc clienții dvs., de ex. sort code și număr de cont sau routing number și număr de cont."
+    }
   },
   "publicProfile": {
     "services": "Servicii",
@@ -11066,6 +11089,14 @@
       "sk_vat_freelancer": {
         "title": "Liber-profesionist slovac, plătitor de TVA",
         "description": "Un electrician cu TVA, taxare inversă la lucrări de construcții pentru firme."
+      },
+      "intl_company": {
+        "title": "Firmă în {country}",
+        "description": "O firmă mică cu cote de taxă locale, facturi în moneda locală, clienți în țară și în străinătate."
+      },
+      "intl_freelancer": {
+        "title": "Freelancer în {country}",
+        "description": "Un întreprinzător sub pragul de înregistrare, facturi simple în moneda locală."
       }
     },
     "country": {
@@ -11107,7 +11138,8 @@
       "demo_capacity": "Rulează prea multe demo-uri în acest moment. Încercați din nou peste puțin timp.",
       "demo_unavailable": "Demo-ul nu a putut fi pregătit acum. Încercați din nou.",
       "rate_limited": "Prea multe încercări. Încercați din nou peste câteva minute.",
-      "invalid_role": "Acest rol nu poate fi încercat în demo."
+      "invalid_role": "Acest rol nu poate fi încercat în demo.",
+      "invalid_country": "Demo-ul pentru această țară nu este disponibil acum."
     },
     "roles": {
       "owner": {
@@ -11136,7 +11168,8 @@
       "countryTitle": "Țara",
       "countryHint": "Țara stabilește moneda, cotele de TVA, registrele și aspectul documentelor.",
       "quickStart": "Porniți demo-ul lecției",
-      "customize": "Modificați setările demo-ului"
+      "customize": "Modificați setările demo-ului",
+      "packHint": "Firmele din {country} sunt inventate. Moneda, cotele de taxă și codurile urmează regulile acelei țări."
     },
     "transfer": {
       "title": "Aduceți munca din demo?",
@@ -11715,7 +11748,9 @@
         "q": "Ce se întâmplă cu datele personale ale elevilor?",
         "a": "Exercițiul nu are nevoie de ele. Elevii intră într-o clasă doar cu codul clasei și un pseudonim, fără e-mail sau parolă. Firmele și clienții sunt inventați, iar firmele de exercițiu se șterg la 30 de zile după încheierea clasei."
       }
-    ]
+    ],
+    "otherCountries": "Demo-ul are și firme din {countries}, cu moneda, cotele de taxă și codurile lor. Sarcinile din lecții funcționează și acolo, în afară de cele despre regulile cehe și slovace.",
+    "otherCountriesLink": "Alegeți o țară în demo"
   },
   "creators": {
     "seoTitle": "Facturare pentru creatori și influenceri – branduri, agenții, euro",
@@ -16300,5 +16335,106 @@
       "voting_closed": "Votul pentru acest element s-a închis.",
       "not_signed_in": "Autentifică-te mai întâi."
     }
+  },
+  "countrySample": {
+    "title": "Model de factură pentru alte țări",
+    "lead": "Alegeți o țară ca să vedeți cum arată acolo o factură: moneda, cotele de taxă, codurile de identificare și elementele obligatorii. Datele sunt inventate.",
+    "country": "Țara",
+    "docTitle": "Factură",
+    "number": "Număr",
+    "supplier": "Furnizor",
+    "customer": "Client",
+    "issueDate": "Data emiterii",
+    "dueDate": "Scadență",
+    "description": "Descriere",
+    "quantity": "Cant.",
+    "unitPrice": "Preț unitar",
+    "amount": "Valoare",
+    "subtotal": "Total fără {tax}",
+    "taxAmount": "{tax} {rate}%",
+    "total": "Total de plată",
+    "taxFallback": "taxă",
+    "noRate": "{country} nu are o cotă națională unică, așa că modelul nu arată taxa. Cota depinde de stat sau regiune.",
+    "payTo": "Plata în contul",
+    "lines": {
+      "design": "Design site web",
+      "development": "Programare",
+      "hosting": "Găzduire pe 12 luni"
+    },
+    "requiredTitle": "Ce trebuie să conțină o factură în {country}",
+    "fields": {
+      "invoice_number": "Număr unic de factură",
+      "issue_date": "Data emiterii",
+      "supply_date": "Data livrării",
+      "due_date": "Data scadenței",
+      "supplier_name": "Numele furnizorului",
+      "supplier_address": "Adresa furnizorului",
+      "supplier_company_id": "Numărul de înregistrare al furnizorului",
+      "supplier_vat_id": "Codul {tax} al furnizorului",
+      "supplier_tax_id": "Codul fiscal al furnizorului",
+      "customer_name": "Numele clientului",
+      "customer_address": "Adresa clientului",
+      "customer_vat_id": "Codul {tax} al clientului",
+      "line_description": "Descrierea bunurilor sau serviciilor",
+      "line_quantity": "Cantitate",
+      "line_unit_price": "Preț unitar",
+      "tax_rate_per_line": "Cota {tax} pe fiecare rând",
+      "tax_amount_per_rate": "Valoarea {tax} pe fiecare cotă",
+      "total_with_tax": "Total cu {tax}",
+      "tax_in_local_currency": "{tax} în moneda locală",
+      "document_title": "Titlul documentului (de ex. „Tax invoice\")"
+    },
+    "when": {
+      "tax_registered": "dacă sunteți înregistrat în scopuri de {tax}",
+      "b2b": "pentru clienți persoane juridice",
+      "cross_border": "pentru livrări transfrontaliere",
+      "above_simplified_threshold": "peste limita facturii simplificate"
+    },
+    "gapless": "Numerele facturilor trebuie să urmeze o serie continuă.",
+    "unique": "Fiecare factură are nevoie de un număr unic, seria poate avea goluri.",
+    "retention": "Facturile se păstrează {years, plural, one {# an} few {# ani} other {# de ani}}.",
+    "simplified": "Sub {amount} este suficientă o factură simplificată.",
+    "smallBusiness": "Cu o cifră de afaceri sub {amount} pe an nu trebuie să vă înregistrați în scopuri de {tax}.",
+    "homeCurrency": "Pe o factură în altă monedă, indicați {tax} și în {currency}.",
+    "cta": "Emiteți o factură pentru {country}",
+    "disclaimer": "Regulile sunt un rezumat verificat la {date}. Nu reprezintă consultanță fiscală.",
+    "more": "Mai multe despre facturare în {country}"
+  },
+  "countryLanding": {
+    "metaTitle": "Facturare în {country}: {tax}, monedă și elemente obligatorii",
+    "metaDescription": "Ce trebuie să conțină o factură în {country}, cotele de {tax}, codurile firmelor și un model de factură în {currency}.",
+    "eyebrow": "Facturare pe țări",
+    "title": "Facturare în {country}",
+    "lead": "Un rezumat al regulilor de facturare în {country}: moneda, cotele de {tax}, codurile pe care le folosește o firmă și ce trebuie să apară pe fiecare factură. Mai jos, un model de factură cu date inventate.",
+    "glanceTitle": "Pe scurt",
+    "currency": "Moneda",
+    "taxRates": "Cote de {tax}",
+    "noNationalRate": "Nu există o cotă națională, o stabilește statul sau regiunea",
+    "noTax": "Fără TVA sau taxă pe vânzări",
+    "ids": "Coduri de firmă și coduri fiscale",
+    "registration": "Pragul de înregistrare în scopuri de {tax}",
+    "dateFormat": "Formatul datei",
+    "einvoicingTitle": "Facturare electronică",
+    "einvoicingFrom": "{scope}: {model}, din {from}",
+    "einvoicingInForce": "{scope}: {model}, deja în vigoare",
+    "scope": {
+      "b2g": "Facturi către instituții publice",
+      "b2b": "Facturi între firme",
+      "b2c": "Facturi către consumatori"
+    },
+    "model": {
+      "post_audit": "o factură electronică structurată pe care fiscul o poate verifica ulterior",
+      "clearance": "fiecare factură trebuie validată întâi de autoritatea fiscală",
+      "real_time_reporting": "datele facturilor se raportează autorității fiscale pe parcurs",
+      "peppol_exchange": "facturile electronice circulă prin rețeaua Peppol"
+    },
+    "sampleTitle": "Model de factură",
+    "doesTitle": "Ce face Billanta în {country}",
+    "does": "Emiteți facturi în {currency} cu cotele de {tax} din {country}, cu codurile firmei și datele de plată, și le descărcați ca PDF.",
+    "notTitle": "Ce nu face Billanta în {country}",
+    "notFiling": "Nu depune declarații de {tax}, declarații de impozit pe venit sau alte formulare la autoritatea fiscală din {country}.",
+    "notSubmit": "Nu trimite facturi pe o platformă de stat pentru facturi electronice și nu le raportează autorității fiscale.",
+    "notAdvice": "Nu înlocuiește contabilul. Regulile de pe această pagină sunt un rezumat, nu consultanță fiscală.",
+    "ctaDemo": "Încercați demo-ul ca firmă din {country}"
   }
 }

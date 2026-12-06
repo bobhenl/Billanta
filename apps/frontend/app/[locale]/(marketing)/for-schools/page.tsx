@@ -17,6 +17,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { AudienceHero, SectionTitle } from '@/components/audience-page';
 import { NumberedSteps } from '@/components/learn-page';
 import { contactMailto, faqLd, FaqList, IconCards } from '@/components/segment-page';
+import { SchoolsCountryNote } from '@/components/schools-country-note';
 import { ShareQr } from '@/components/share-qr';
 import { Link } from '@/i18n/navigation';
 import { GUIDES, GUIDES_HUB_LOCALES, isPublishedIn } from '@/lib/public-tools';
@@ -94,6 +95,7 @@ export default async function SchoolsPage({ params }: { params: Promise<{ locale
 
       <SectionTitle title={t('practiceTitle')} lead={t('practiceLead')} />
       <IconCards items={PRACTICE.map(({ icon, key }) => ({ icon, title: t(`practice.${key}.title`), body: t(`practice.${key}.body`) }))} />
+      <SchoolsCountryNote />
 
       <SectionTitle title={t('access.title')} lead={t('access.lead')} />
       <NumberedSteps

@@ -24,7 +24,8 @@ import { CompanyLookup, fetchPublicCompanyHits } from '@/components/company-look
 import type { CompanyHit } from '@/lib/company-lookup';
 import { forgetGuestInvoices, nextGuestNumber, readGuestInvoices, rememberGuestInvoice, type GuestInvoiceBody } from '@/lib/guest-invoices';
 import { intlLocale } from '@/i18n/locales';
-import { homeCurrencyForCountry, standardVatRate, vatRatesOn } from '@faktur/cz-compliance';
+import { countryPack, defaultCountryFor, homeCurrencyForCountry, isLegacyCountry, localized, sampleTaxId, standardVatRate, taxIdFields, vatRatesOn } from '@faktur/cz-compliance';
+import { useOpenCountries } from '@/lib/use-open-countries';
 
 /**
  * "Make an invoice without an account" – everything stays in the browser
@@ -40,9 +41,11 @@ import { homeCurrencyForCountry, standardVatRate, vatRatesOn } from '@faktur/cz-
  * capped per visitor (and globally) by the backend.
  */
 type Party = { name: string; street: string; city: string; postalCode: string; ico: string; dic: string };
-type Supplier = Party & { email: string; phone: string; bankAccountNumber: string; bankCode: string; iban: string; swift: string };
+/** `localAccount` and `taxIds` only for a pack country: its non-IBAN account and IDs beyond the two columns. */
+type Supplier = Party & { email: string; phone: string; bankAccountNumber: string; bankCode: string; iban: string; swift: string; localAccount: string; taxIds: Record<string, string> };
 type Item = { description: string; quantity: string; unit: string; unitPrice: string; vatRate: string };
-type UseCase = 'freelancer' | 'vat' | 'foreign' | 'oneoff';
+/** `regular` replaces the two VAT cards where the country has no national VAT / GST (US sales tax, Hong Kong). */
+type UseCase = 'freelancer' | 'vat' | 'regular' | 'foreign' | 'oneoff';
 type Billing = 'hours' | 'goods' | 'project';
 type Profile = { useCase: UseCase; billing: Billing };
 type DocumentType = 'invoice' | 'proforma' | 'credit_note';
@@ -54,7 +57,7 @@ type AresPrefill = { ico: string; dic: string | null; legalName: string; address
 const STORAGE_KEY = 'billanta.guestInvoice.supplier';
 const PROFILE_KEY = 'billanta.guestInvoice.profile';
 const emptyParty: Party = { name: '', street: '', city: '', postalCode: '', ico: '', dic: '' };
-const emptySupplier: Supplier = { ...emptyParty, email: '', phone: '', bankAccountNumber: '', bankCode: '', iban: '', swift: '' };
+const emptySupplier: Supplier = { ...emptyParty, email: '', phone: '', bankAccountNumber: '', bankCode: '', iban: '', swift: '', localAccount: '', taxIds: {} };
 const CURRENCIES = ['CZK', 'EUR', 'USD', 'GBP', 'PLN', 'HUF', 'CHF', 'SEK', 'NOK', 'DKK', 'RON', 'BGN', 'UAH', 'CAD', 'AUD', 'JPY', 'CNY'];
 /**
  * The backend knows five methods. PayPal, Revolut and a set-off go out as
@@ -74,6 +77,11 @@ const UNIT_BY_BILLING: Record<Billing, string> = { hours: 'hod', goods: 'ks', pr
 const USE_CASES: { id: UseCase; icon: typeof User }[] = [
   { id: 'freelancer', icon: User },
   { id: 'vat', icon: Receipt },
+  { id: 'foreign', icon: Globe2 },
+  { id: 'oneoff', icon: Sparkles }
+];
+const NO_TAX_USE_CASES: { id: UseCase; icon: typeof User }[] = [
+  { id: 'regular', icon: User },
   { id: 'foreign', icon: Globe2 },
   { id: 'oneoff', icon: Sparkles }
 ];
@@ -128,7 +136,10 @@ export function GuestInvoiceForm({ dictate = false }: { dictate?: boolean }) {
   const [taxableSupplyDate, setTaxableSupplyDate] = useState('');
   const [dueDate, setDueDate] = useState('');
   // The supplier's country picks the VAT rates, the home currency and the payment QR on the PDF.
-  const [sellerCountry, setSellerCountry] = useState<'CZ' | 'SK'>(locale === 'sk' ? 'SK' : 'CZ');
+  // CZ / SK, or a pack country this deployment opened (EXTRA_COUNTRIES, asked from the browser: the page is static).
+  const [sellerCountry, setSellerCountry] = useState<string>(locale === 'sk' ? 'SK' : 'CZ');
+  const countryTouched = useRef(false);
+  const { open: packCountries } = useOpenCountries();
   const [currency, setCurrency] = useState(locale === 'sk' ? 'EUR' : 'CZK');
   const [paymentMethod, setPaymentMethod] = useState('bank_transfer');
   const [paymentLabel, setPaymentLabel] = useState('');
@@ -154,17 +165,56 @@ export function GuestInvoiceForm({ dictate = false }: { dictate?: boolean }) {
   const [relatedInvoiceNumber, setRelatedInvoiceNumber] = useState('');
   const [supplier, setSupplier] = useState<Supplier>(emptySupplier);
   const [customer, setCustomer] = useState<Party>(emptyParty);
-  const standardRate = (country: 'CZ' | 'SK') => String(standardVatRate(country, isoDate(new Date())) ?? 0);
+  const standardRate = (country: string) => String(standardVatRate(country, isoDate(new Date())) ?? 0);
   const [items, setItems] = useState<Item[]>([{ description: '', quantity: '1', unit: '', unitPrice: '', vatRate: standardRate(locale === 'sk' ? 'SK' : 'CZ') }]);
   // The rates in force on the taxable supply date (Slovakia moved to 23/19/5 % in 2025).
   const vatRates = vatRatesOn(sellerCountry, (vatPayer && taxableSupplyDate) || issueDate || isoDate(new Date())).map(String);
-  function changeCountry(next: 'CZ' | 'SK') {
+  function changeCountry(next: string) {
     if (next === sellerCountry) return;
     const rates = vatRatesOn(next, isoDate(new Date())).map(String);
     setItems((list) => list.map((i) => (rates.includes(i.vatRate) ? i : { ...i, vatRate: standardRate(next) })));
     setCurrency((c) => (c === homeCurrencyForCountry(sellerCountry) ? homeCurrencyForCountry(next) : c));
+    // A pack country's PDF is in English (the labels exist in cs / sk / en only, and Czech fits no pack country).
+    if (!isLegacyCountry(next)) setLanguage('en');
+    else if (!isLegacyCountry(sellerCountry)) setLanguage(locale === 'sk' || locale === 'en' ? locale : 'cs');
     setSellerCountry(next);
   }
+  // The pack's rules for the supplier's country; null for CZ / SK, which keep the Czech form as it was.
+  const pack = isLegacyCountry(sellerCountry) ? null : countryPack(sellerCountry);
+  const packIds = pack ? taxIdFields(sellerCountry) : [];
+  const packIdLabel = (column: 'ico' | 'dic') => {
+    const f = packIds.find((x) => x.column === column);
+    return f ? localized(f.label, language) : null;
+  };
+  // US sales tax and Hong Kong have no national rate: no VAT switch, prices go out without tax.
+  const noTax = pack != null && (pack.indirectTax.kind === 'none' || standardVatRate(sellerCountry, isoDate(new Date())) == null);
+  // The language's own country first once the list is in (an English visitor gets the British form), unless the visitor chose.
+  useEffect(() => {
+    if (countryTouched.current || !packCountries.length) return;
+    // `?country=GB` from a country's sample invoice wins over the language, if that country is open.
+    const asked = new URLSearchParams(window.location.search).get('country')?.toUpperCase();
+    changeCountry(asked && packCountries.includes(asked) ? asked : defaultCountryFor(locale, ['CZ', 'SK', ...packCountries]));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [packCountries]);
+  // The setup cards follow what the country has, not its code: without a national VAT / GST the VAT question goes.
+  const useCases = noTax ? NO_TAX_USE_CASES : USE_CASES;
+  const packTax = pack && !noTax ? localized(pack.indirectTax.name, locale === 'cs' || locale === 'sk' ? locale : 'en') : null;
+  const packRates = vatRatesOn(sellerCountry, isoDate(new Date()))
+    .filter((r) => r > 0)
+    .map((r) => `${r} %`)
+    .join(', ');
+  const useCaseText = (id: UseCase, part: 'title' | 'text') =>
+    packTax && (id === 'freelancer' || id === 'vat')
+      ? t(`setup.packUseCases.${id}.${part}`, { tax: packTax, rates: packRates })
+      : pack && id === 'foreign' && part === 'text'
+        ? t('setup.packUseCases.foreign.text')
+        : t(`setup.useCases.${id}.${part}`);
+  useEffect(() => {
+    if (noTax) setVatPayer(false);
+    // A saved or chosen VAT answer has no meaning in a country without VAT, and "regular" none in one with it.
+    setProfile((p) => (!p ? p : noTax && (p.useCase === 'freelancer' || p.useCase === 'vat') ? { ...p, useCase: 'regular' } : !noTax && p.useCase === 'regular' ? { ...p, useCase: 'freelancer' } : p));
+    setDraftUseCase((d) => (noTax && (d === 'freelancer' || d === 'vat') ? 'regular' : !noTax && d === 'regular' ? 'freelancer' : d));
+  }, [noTax]);
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -201,7 +251,8 @@ export function GuestInvoiceForm({ dictate = false }: { dictate?: boolean }) {
     setVatPayer(next.useCase === 'vat');
     if (next.useCase === 'foreign') {
       setLanguage('en');
-      setCurrency('EUR');
+      // From CZ / SK a foreign customer usually pays in euros; a pack country keeps its own currency.
+      if (isLegacyCountry(sellerCountry)) setCurrency('EUR');
     }
     const unit = UNIT_BY_BILLING[next.billing];
     setItems((list) => list.map((it) => (it.unit ? it : { ...it, unit })));
@@ -294,12 +345,27 @@ export function GuestInvoiceForm({ dictate = false }: { dictate?: boolean }) {
         documentType,
         reverseCharge: vatPayer && reverseCharge,
         relatedInvoiceNumber: documentType === 'credit_note' ? relatedInvoiceNumber.trim() : undefined,
-        supplier: {
-          ...supplier,
-          iban: supplier.iban.replace(/\s/g, ''),
-          // Printed only where the visitor sees the field, filled from the bank code if left empty.
-          swift: paymentMethod === 'bank_transfer' && (visible.iban || showIntl) ? supplier.swift.trim() || BIC_BY_BANK_CODE[supplier.bankCode] || '' : ''
-        },
+        supplier: pack
+          ? {
+              // A pack country has no Czech account / bank code; IBAN or the local account form instead.
+              ...supplier,
+              ico: packIdLabel('ico') ? supplier.ico : '',
+              dic: packIdLabel('dic') ? supplier.dic : '',
+              bankAccountNumber: '',
+              bankCode: '',
+              iban: paymentMethod === 'bank_transfer' && pack.payments.iban ? supplier.iban.replace(/\s/g, '') : '',
+              swift: paymentMethod === 'bank_transfer' && pack.payments.iban ? supplier.swift.trim() : '',
+              localAccount: paymentMethod === 'bank_transfer' && !pack.payments.iban ? supplier.localAccount.trim() : '',
+              taxIds: Object.fromEntries(packIds.filter((f) => f.column === 'tax_ids').map((f) => [f.key, (supplier.taxIds?.[f.key] ?? '').trim()]))
+            }
+          : {
+              ...supplier,
+              localAccount: '',
+              taxIds: undefined,
+              iban: supplier.iban.replace(/\s/g, ''),
+              // Printed only where the visitor sees the field, filled from the bank code if left empty.
+              swift: paymentMethod === 'bank_transfer' && (visible.iban || showIntl) ? supplier.swift.trim() || BIC_BY_BANK_CODE[supplier.bankCode] || '' : ''
+            },
         customer,
         note,
         items: items
@@ -344,9 +410,29 @@ export function GuestInvoiceForm({ dictate = false }: { dictate?: boolean }) {
           {t('setup.title')}
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">{t('setup.lead')}</p>
+        {/* First the country: it decides the currency, the tax question below, the ID labels and the payment details. */}
+        <p className="mt-5 text-sm font-semibold">{t('setup.q0')}</p>
+        <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label={t('setup.q0')}>
+          {['CZ', 'SK', ...packCountries].map((c) => (
+            <button
+              key={c}
+              type="button"
+              onClick={() => {
+                countryTouched.current = true;
+                changeCountry(c);
+              }}
+              aria-pressed={sellerCountry === c}
+              className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
+                sellerCountry === c ? 'border-primary bg-accent/60' : 'border-border hover:border-primary hover:bg-accent/60'
+              }`}
+            >
+              {new Intl.DisplayNames([intlLocale(locale)], { type: 'region' }).of(c) ?? c}
+            </button>
+          ))}
+        </div>
         <p className="mt-5 text-sm font-semibold">{t('setup.q1')}</p>
         <div className="mt-2 grid gap-2 sm:grid-cols-2">
-          {USE_CASES.map(({ id, icon: Icon }) => (
+          {useCases.map(({ id, icon: Icon }) => (
             <button
               key={id}
               type="button"
@@ -358,8 +444,8 @@ export function GuestInvoiceForm({ dictate = false }: { dictate?: boolean }) {
             >
               <Icon className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
               <span>
-                <span className="block text-sm font-semibold">{t(`setup.useCases.${id}.title`)}</span>
-                <span className="block text-xs text-muted-foreground">{t(`setup.useCases.${id}.text`)}</span>
+                <span className="block text-sm font-semibold">{useCaseText(id, 'title')}</span>
+                <span className="block text-xs text-muted-foreground">{useCaseText(id, 'text')}</span>
               </span>
             </button>
           ))}
@@ -385,7 +471,7 @@ export function GuestInvoiceForm({ dictate = false }: { dictate?: boolean }) {
           type="button"
           onClick={() => {
             setShowAll(true);
-            applyProfile({ useCase: 'freelancer', billing: 'project' });
+            applyProfile({ useCase: noTax ? 'regular' : 'freelancer', billing: 'project' });
           }}
           className="mt-5 text-sm text-muted-foreground underline-offset-2 hover:underline"
         >
@@ -402,7 +488,11 @@ export function GuestInvoiceForm({ dictate = false }: { dictate?: boolean }) {
   const docOpen = moreDoc || showAll || visible.language || documentType !== 'invoice' || paymentMethod !== 'bank_transfer';
   const partyFields = <P extends Party>(value: P, onChange: (v: P) => void, prefix: string, ids: boolean, req: { address: boolean; ico: boolean; dic: boolean }) => (
     <div className="grid gap-3 sm:grid-cols-2">
-      <Field label={t('fields.name')} hint={t('hints.lookup')} required className="sm:col-span-2">
+      <Field label={t('fields.name')} hint={pack ? undefined : t('hints.lookup')} required className="sm:col-span-2">
+        {/* The register search covers ARES, RPO and VIES; for a pack country it would only find Czech and Slovak firms. */}
+        {pack ? (
+          <input required className={inputClass} value={value.name} onChange={(e) => onChange({ ...value, name: e.target.value })} autoComplete={`section-${prefix} organization`} />
+        ) : (
         <CompanyLookup
           value={value.name}
           onChange={(name) => onChange({ ...value, name })}
@@ -413,6 +503,7 @@ export function GuestInvoiceForm({ dictate = false }: { dictate?: boolean }) {
           inputClassName={inputClass}
           required
         />
+        )}
       </Field>
       <Field label={t('fields.street')} required={req.address} className="sm:col-span-2">
         <input required={req.address} className={inputClass} value={value.street} onChange={(e) => onChange({ ...value, street: e.target.value })} autoComplete={`section-${prefix} street-address`} />
@@ -423,16 +514,31 @@ export function GuestInvoiceForm({ dictate = false }: { dictate?: boolean }) {
       <Field label={t('fields.postalCode')}>
         <input className={inputClass} value={value.postalCode} onChange={(e) => onChange({ ...value, postalCode: e.target.value })} autoComplete={`section-${prefix} postal-code`} />
       </Field>
-      {ids && (
+      {ids && !pack && (
         <Field label={t('fields.ico')} required={req.ico}>
           <IcoInput value={value.ico} required={req.ico} onChange={(ico) => onChange({ ...value, ico })} onFound={(hit) => onChange({ ...value, ...fromHit(hit) })} />
         </Field>
       )}
-      {ids && visible.dic && (
+      {ids && !pack && visible.dic && (
         <Field label={t('fields.dic')} required={req.dic}>
           <input required={req.dic} className={inputClass} value={value.dic} onChange={(e) => onChange({ ...value, dic: e.target.value })} />
         </Field>
       )}
+      {/* A pack country names its own IDs (ABN, VAT registration number, USt-IdNr.); none is enforced here, the PDF prints what is filled in. */}
+      {ids &&
+        pack &&
+        (['ico', 'dic'] as const).map((column) => {
+          const label = packIdLabel(column);
+          if (!label || (column === 'dic' && !visible.dic)) return null;
+          // Not the pack's published example: that can be a real company's number.
+          const spec = packIds.find((f) => f.column === column);
+          const example = spec ? sampleTaxId(spec) : undefined;
+          return (
+            <Field key={column} label={label}>
+              <input className={inputClass} maxLength={20} placeholder={example} value={value[column]} onChange={(e) => onChange({ ...value, [column]: e.target.value })} />
+            </Field>
+          );
+        })}
     </div>
   );
 
@@ -465,7 +571,7 @@ export function GuestInvoiceForm({ dictate = false }: { dictate?: boolean }) {
       <div className="mt-8 flex flex-wrap items-center gap-2 rounded-xl border border-border bg-secondary/50 px-4 py-3 text-sm">
         <span className="text-muted-foreground">{t('setup.current')}</span>
         <span className="font-semibold">
-          {t(`setup.useCases.${profile.useCase}.title`)} · {t(`setup.billing.${profile.billing}`)}
+          {new Intl.DisplayNames([intlLocale(locale)], { type: 'region' }).of(sellerCountry) ?? sellerCountry} · {useCaseText(profile.useCase, 'title')} · {t(`setup.billing.${profile.billing}`)}
         </span>
         <button
           type="button"
@@ -589,7 +695,7 @@ export function GuestInvoiceForm({ dictate = false }: { dictate?: boolean }) {
               {t('moreDoc')}
             </button>
           )}
-          {visible.vatToggle && (
+          {visible.vatToggle && !noTax && (
             <label className="mt-4 flex items-center gap-2 text-sm">
               <input type="checkbox" checked={vatPayer} onChange={(e) => setVatPayer(e.target.checked)} />
               <InfoHint label={t('fields.vatPayer')} hint={t('hints.vatPayer')}>
@@ -613,15 +719,47 @@ export function GuestInvoiceForm({ dictate = false }: { dictate?: boolean }) {
             <h2 className="text-base font-bold">{t('sections.supplier')}</h2>
             <div className="mt-4 space-y-3">
               <Field label={t('fields.country')}>
-                <select className={inputClass} value={sellerCountry} onChange={(e) => changeCountry(e.target.value === 'SK' ? 'SK' : 'CZ')}>
-                  {(['CZ', 'SK'] as const).map((c) => (
+                <select
+                  className={inputClass}
+                  value={sellerCountry}
+                  onChange={(e) => {
+                    countryTouched.current = true;
+                    changeCountry(e.target.value);
+                  }}
+                >
+                  {['CZ', 'SK', ...packCountries].map((c) => (
                     <option key={c} value={c}>
                       {new Intl.DisplayNames([intlLocale(locale)], { type: 'region' }).of(c) ?? c}
                     </option>
                   ))}
                 </select>
               </Field>
+              {pack && (
+                <p className="text-xs text-muted-foreground">
+                  {t('pack.note', {
+                    country: new Intl.DisplayNames([intlLocale(locale)], { type: 'region' }).of(sellerCountry) ?? sellerCountry,
+                    currency: pack.currency
+                  })}
+                </p>
+              )}
               {partyFields(supplier, setSupplier, 'supplier', true, { address: true, ico: profile.useCase !== 'oneoff', dic: taxDocument })}
+              {pack && packIds.some((f) => f.column === 'tax_ids') && (
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {packIds
+                    .filter((f) => f.column === 'tax_ids')
+                    .map((f) => (
+                      <Field key={f.key} label={localized(f.label, language)}>
+                        <input
+                          className={inputClass}
+                          maxLength={40}
+                          placeholder={sampleTaxId(f)}
+                          value={supplier.taxIds?.[f.key] ?? ''}
+                          onChange={(e) => setSupplier({ ...supplier, taxIds: { ...supplier.taxIds, [f.key]: e.target.value } })}
+                        />
+                      </Field>
+                    ))}
+                </div>
+              )}
               <div className="grid gap-3 sm:grid-cols-2">
                 {visible.contact && (
                   <>
@@ -633,7 +771,22 @@ export function GuestInvoiceForm({ dictate = false }: { dictate?: boolean }) {
                     </Field>
                   </>
                 )}
-                {paymentMethod === 'bank_transfer' && (
+                {paymentMethod === 'bank_transfer' && pack && pack.payments.iban && (
+                  <>
+                    <Field label={t('fields.iban')}>
+                      <input className={inputClass} placeholder={sellerCountry} value={supplier.iban} onChange={(e) => setSupplier({ ...supplier, iban: e.target.value })} />
+                    </Field>
+                    <Field label={t('fields.swift')}>
+                      <input className={`${inputClass} uppercase`} maxLength={14} value={supplier.swift} onChange={(e) => setSupplier({ ...supplier, swift: e.target.value })} />
+                    </Field>
+                  </>
+                )}
+                {paymentMethod === 'bank_transfer' && pack && !pack.payments.iban && (
+                  <Field label={t('pack.localAccount')} hint={t('pack.localAccountHint')} className="sm:col-span-2">
+                    <input className={inputClass} maxLength={120} value={supplier.localAccount} onChange={(e) => setSupplier({ ...supplier, localAccount: e.target.value })} />
+                  </Field>
+                )}
+                {paymentMethod === 'bank_transfer' && !pack && (
                   <>
                     <Field label={t('fields.accountWithCode')} hint={t('hints.account')} className="sm:col-span-2">
                       <span className="flex items-center gap-2">
@@ -719,7 +872,7 @@ export function GuestInvoiceForm({ dictate = false }: { dictate?: boolean }) {
             <label className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
               {t('fields.currency')}
               <select className={`${inputClass} w-auto py-1.5`} value={currency} onChange={(e) => setCurrency(e.target.value)}>
-                {CURRENCIES.map((c) => (
+                {(CURRENCIES.includes(homeCurrencyForCountry(sellerCountry)) ? CURRENCIES : [homeCurrencyForCountry(sellerCountry), ...CURRENCIES]).map((c) => (
                   <option key={c}>{c}</option>
                 ))}
               </select>

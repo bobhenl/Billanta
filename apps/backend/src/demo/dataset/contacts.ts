@@ -289,7 +289,8 @@ const NOTES: Partial<Record<ContactKey, { cs: string; sk: string }>> = {
 };
 
 export function buildContacts(kind: DemoKind): DemoContact[] {
-  const lang = SUPPLIERS[kind].language;
+  // The CZ / SK companies are Czech or Slovak; pack demos build their own contacts.
+  const lang = SUPPLIERS[kind].language as "cs" | "sk";
   return PICK[kind].map((key, i) => ({
     key,
     ...ALL[key],

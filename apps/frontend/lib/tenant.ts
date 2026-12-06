@@ -89,7 +89,7 @@ export interface TenantSettings {
   hasLogo: boolean;
   /** Demo playground (backend src/demo/); missing on an older backend. */
   isDemo?: boolean;
-  demoKind?: import('./demo').DemoKind | null;
+  demoKind?: import('./demo').AnyDemoKind | null;
   demoExpiresAt?: string | null;
   demoAiCallsLeft?: number | null;
   createdAt: string;

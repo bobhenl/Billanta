@@ -7564,7 +7564,7 @@
       "busy": "Der Dienst ist gerade ausgelastet. Bitte versuchen Sie es gleich noch einmal oder erstellen Sie ein kostenloses Konto."
     },
     "setup": {
-      "title": "Zwei kurze Fragen",
+      "title": "Ein paar kurze Fragen",
       "lead": "Wir zeigen nur die Felder, die Sie wirklich brauchen. Das können Sie jederzeit ändern.",
       "q1": "Als wer stellen Sie die Rechnung aus?",
       "q2": "Was stellen Sie in Rechnung?",
@@ -7584,6 +7584,10 @@
         "oneoff": {
           "title": "Einmalig / Privatperson",
           "text": "Nur das Nötigste, ohne IČO des Kunden"
+        },
+        "regular": {
+          "title": "Normale Rechnung",
+          "text": "Ohne Umsatzsteuer, für Firmen und Privatpersonen"
         }
       },
       "billing": {
@@ -7594,7 +7598,21 @@
       "skip": "Überspringen und alle Felder anzeigen",
       "current": "Einstellung:",
       "change": "Ändern",
-      "showAll": "Alle Felder"
+      "showAll": "Alle Felder",
+      "q0": "Wo ist Ihr Unternehmen registriert?",
+      "packUseCases": {
+        "freelancer": {
+          "title": "Nicht für {tax} registriert",
+          "text": "Ohne {tax} – für Selbstständige und Firmen"
+        },
+        "vat": {
+          "title": "Für {tax} registriert",
+          "text": "{tax} nach Sätzen ({rates}) und Ihre Steuernummer"
+        },
+        "foreign": {
+          "text": "Auf Englisch, mit IBAN und SWIFT für Zahlungen aus dem Ausland"
+        }
+      }
     },
     "placeholders": {
       "hours": "Z. B. Webentwicklung – September",
@@ -7741,7 +7759,12 @@
     "moreDoc": "Belegart und Zahlungsart",
     "addNote": "Hinweis zur Rechnung hinzufügen",
     "quantityLess": "Eins weniger",
-    "quantityMore": "Eins mehr"
+    "quantityMore": "Eins mehr",
+    "pack": {
+      "note": "Eine Rechnung aus {country}: in {currency}, mit den Steuersätzen und Nummern dieses Landes.",
+      "localAccount": "Kontonummer",
+      "localAccountHint": "So, wie Ihre Kunden sie kennen, z. B. Sort Code und Kontonummer oder Routing Number und Kontonummer."
+    }
   },
   "publicProfile": {
     "services": "Leistungen",
@@ -11066,6 +11089,14 @@
       "sk_vat_freelancer": {
         "title": "Slowakischer Freiberufler, umsatzsteuerpflichtig",
         "description": "Ein Elektriker mit USt., Reverse Charge bei Bauleistungen für Unternehmen."
+      },
+      "intl_company": {
+        "title": "Firma in {country}",
+        "description": "Eine kleine Firma mit lokalen Steuersätzen, Rechnungen in Landeswährung, Kunden im In- und Ausland."
+      },
+      "intl_freelancer": {
+        "title": "Selbstständig in {country}",
+        "description": "Ein Einzelunternehmer unter der Registrierungsgrenze, einfache Rechnungen in Landeswährung."
       }
     },
     "country": {
@@ -11107,7 +11138,8 @@
       "demo_capacity": "Gerade laufen zu viele Demos. Bitte versuchen Sie es gleich noch einmal.",
       "demo_unavailable": "Die Demo konnte gerade nicht eingerichtet werden. Bitte versuchen Sie es erneut.",
       "rate_limited": "Zu viele Versuche. Versuchen Sie es in ein paar Minuten erneut.",
-      "invalid_role": "Diese Rolle lässt sich in der Demo nicht ausprobieren."
+      "invalid_role": "Diese Rolle lässt sich in der Demo nicht ausprobieren.",
+      "invalid_country": "Die Demo ist für dieses Land gerade nicht verfügbar."
     },
     "roles": {
       "owner": {
@@ -11136,7 +11168,8 @@
       "countryTitle": "Land",
       "countryHint": "Das Land bestimmt Währung, USt.-Sätze, Register und das Aussehen der Belege.",
       "quickStart": "Demo für den Unterricht starten",
-      "customize": "Demo-Einstellungen ändern"
+      "customize": "Demo-Einstellungen ändern",
+      "packHint": "Die Firmen in {country} sind erfunden. Währung, Steuersätze und Nummern folgen den Regeln dieses Landes."
     },
     "transfer": {
       "title": "Ihre Arbeit aus der Demo übernehmen?",
@@ -11715,7 +11748,9 @@
         "q": "Wie steht es mit den personenbezogenen Daten der Schüler?",
         "a": "Zum Üben sind keine nötig. Schüler treten einer Klasse nur mit dem Klassencode und einem Spitznamen bei, ohne E-Mail und Passwort. Firmen und Kunden sind erfunden, und Übungsfirmen werden 30 Tage nach Ende der Klasse gelöscht."
       }
-    ]
+    ],
+    "otherCountries": "Die Demo hat auch Firmen aus {countries} mit deren Währung, Steuersätzen und Unternehmensnummern. Die Aufgaben der Lektionen funktionieren dort auch, außer denen zu tschechischen und slowakischen Regeln.",
+    "otherCountriesLink": "Land in der Demo wählen"
   },
   "creators": {
     "seoTitle": "Rechnungen für Creator und Influencer – Marken, Agenturen, Euro",
@@ -16300,5 +16335,106 @@
       "voting_closed": "Für diesen Eintrag kann nicht mehr abgestimmt werden.",
       "not_signed_in": "Bitte melden Sie sich zuerst an."
     }
+  },
+  "countrySample": {
+    "title": "Musterrechnung für weitere Länder",
+    "lead": "Wählen Sie ein Land und sehen Sie, wie eine Rechnung dort aussieht: Währung, Steuersätze, Nummern und Pflichtangaben. Die Daten sind erfunden.",
+    "country": "Land",
+    "docTitle": "Rechnung",
+    "number": "Nummer",
+    "supplier": "Leistender",
+    "customer": "Kunde",
+    "issueDate": "Rechnungsdatum",
+    "dueDate": "Fällig am",
+    "description": "Beschreibung",
+    "quantity": "Menge",
+    "unitPrice": "Einzelpreis",
+    "amount": "Betrag",
+    "subtotal": "Summe ohne {tax}",
+    "taxAmount": "{tax} {rate} %",
+    "total": "Gesamtbetrag",
+    "taxFallback": "Steuer",
+    "noRate": "{country} hat keinen einheitlichen landesweiten Satz, daher zeigt das Muster keine Steuer. Der Satz hängt vom Bundesstaat oder der Region ab.",
+    "payTo": "Zahlung an",
+    "lines": {
+      "design": "Webdesign",
+      "development": "Programmierung",
+      "hosting": "Hosting für 12 Monate"
+    },
+    "requiredTitle": "Pflichtangaben auf einer Rechnung in {country}",
+    "fields": {
+      "invoice_number": "Eindeutige Rechnungsnummer",
+      "issue_date": "Rechnungsdatum",
+      "supply_date": "Leistungsdatum",
+      "due_date": "Fälligkeitsdatum",
+      "supplier_name": "Name des Leistenden",
+      "supplier_address": "Anschrift des Leistenden",
+      "supplier_company_id": "Registernummer des Leistenden",
+      "supplier_vat_id": "{tax}-Nummer des Leistenden",
+      "supplier_tax_id": "Steuernummer des Leistenden",
+      "customer_name": "Name des Kunden",
+      "customer_address": "Anschrift des Kunden",
+      "customer_vat_id": "{tax}-Nummer des Kunden",
+      "line_description": "Beschreibung der Ware oder Leistung",
+      "line_quantity": "Menge",
+      "line_unit_price": "Einzelpreis",
+      "tax_rate_per_line": "{tax}-Satz je Position",
+      "tax_amount_per_rate": "{tax}-Betrag je Satz",
+      "total_with_tax": "Gesamtbetrag inkl. {tax}",
+      "tax_in_local_currency": "{tax} in Landeswährung",
+      "document_title": "Bezeichnung des Dokuments (z. B. „Tax invoice\")"
+    },
+    "when": {
+      "tax_registered": "wenn für {tax} registriert",
+      "b2b": "bei Geschäftskunden",
+      "cross_border": "bei grenzüberschreitenden Leistungen",
+      "above_simplified_threshold": "über der Grenze für vereinfachte Rechnungen"
+    },
+    "gapless": "Rechnungsnummern müssen lückenlos fortlaufen.",
+    "unique": "Jede Rechnung braucht eine eindeutige Nummer, Lücken sind erlaubt.",
+    "retention": "Rechnungen {years, plural, one {# Jahr} other {# Jahre}} aufbewahren.",
+    "simplified": "Unter {amount} reicht eine vereinfachte Rechnung.",
+    "smallBusiness": "Bei einem Umsatz unter {amount} im Jahr ist keine Registrierung für {tax} nötig.",
+    "homeCurrency": "Bei einer Rechnung in Fremdwährung die {tax} auch in {currency} angeben.",
+    "cta": "Rechnung für {country} erstellen",
+    "disclaimer": "Die Regeln sind eine Zusammenfassung, geprüft am {date}. Keine Steuerberatung.",
+    "more": "Mehr zur Rechnungsstellung in {country}"
+  },
+  "countryLanding": {
+    "metaTitle": "Rechnungen in {country}: {tax}, Währung und Pflichtangaben",
+    "metaDescription": "Was eine Rechnung in {country} enthalten muss, die {tax}-Sätze, Unternehmensnummern und eine Musterrechnung in {currency}.",
+    "eyebrow": "Rechnungen nach Land",
+    "title": "Rechnungen in {country}",
+    "lead": "Die Rechnungsregeln in {country} im Überblick: Währung, {tax}-Sätze, die Nummern eines Unternehmens und was auf jeder Rechnung stehen muss. Unten eine Musterrechnung mit erfundenen Daten.",
+    "glanceTitle": "Auf einen Blick",
+    "currency": "Währung",
+    "taxRates": "{tax}-Sätze",
+    "noNationalRate": "Kein landesweiter Satz, ihn legt der Bundesstaat oder die Region fest",
+    "noTax": "Keine Umsatzsteuer",
+    "ids": "Unternehmens- und Steuernummern",
+    "registration": "Registrierungsgrenze für {tax}",
+    "dateFormat": "Datumsformat",
+    "einvoicingTitle": "E-Rechnung",
+    "einvoicingFrom": "{scope}: {model}, ab {from}",
+    "einvoicingInForce": "{scope}: {model}, bereits in Kraft",
+    "scope": {
+      "b2g": "Rechnungen an öffentliche Stellen",
+      "b2b": "Rechnungen zwischen Unternehmen",
+      "b2c": "Rechnungen an Verbraucher"
+    },
+    "model": {
+      "post_audit": "eine strukturierte E-Rechnung, die das Finanzamt später prüfen kann",
+      "clearance": "die Steuerbehörde muss jede Rechnung vorher freigeben",
+      "real_time_reporting": "Rechnungsdaten werden laufend an die Steuerbehörde gemeldet",
+      "peppol_exchange": "E-Rechnungen laufen über das Peppol-Netz"
+    },
+    "sampleTitle": "Musterrechnung",
+    "doesTitle": "Was Billanta in {country} kann",
+    "does": "Sie erstellen Rechnungen in {currency} mit den {tax}-Sätzen von {country}, Ihren Unternehmensnummern und Zahlungsdaten und laden sie als PDF herunter.",
+    "notTitle": "Was Billanta in {country} nicht macht",
+    "notFiling": "Es reicht keine {tax}-Erklärungen, Einkommensteuererklärungen oder andere Formulare bei der Steuerbehörde in {country} ein.",
+    "notSubmit": "Es sendet keine Rechnungen an eine staatliche E-Rechnungs-Plattform und meldet sie nicht an die Steuerbehörde.",
+    "notAdvice": "Es ersetzt keine Steuerberatung. Die Regeln auf dieser Seite sind eine Zusammenfassung.",
+    "ctaDemo": "Demo als Firma in {country} ausprobieren"
   }
 }

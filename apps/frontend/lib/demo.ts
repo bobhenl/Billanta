@@ -8,6 +8,16 @@ export type DemoViewRole = (typeof DEMO_VIEW_ROLES)[number];
 
 export const isDemoKind = (value: unknown): value is DemoKind => DEMO_KINDS.includes(value as DemoKind);
 
+/**
+ * A company of a pack country this deployment opened (EXTRA_COUNTRIES): the
+ * country comes with the request, the backend builds names, IDs, currency and
+ * rates from the pack (apps/backend/src/demo/dataset/pack.ts).
+ */
+export const PACK_DEMO_KINDS = ['intl_company', 'intl_freelancer'] as const;
+export type PackDemoKind = (typeof PACK_DEMO_KINDS)[number];
+export type AnyDemoKind = DemoKind | PackDemoKind;
+export const isPackDemoKind = (value: unknown): value is PackDemoKind => PACK_DEMO_KINDS.includes(value as PackDemoKind);
+
 /** Server-only: the backend needs its own `DEMO_ENABLED` too; this hides the entry points. */
 export const demoEnabled = () => process.env.DEMO_ENABLED === 'true' && Boolean(process.env.DEMO_PROVISION_SECRET);
 

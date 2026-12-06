@@ -7564,7 +7564,7 @@
       "busy": "The service is busy right now. Please try again shortly, or create a free account."
     },
     "setup": {
-      "title": "Two quick questions",
+      "title": "A few quick questions",
       "lead": "We'll show only the fields you actually need.",
       "q1": "What kind of invoice do you need?",
       "q2": "What are you invoicing?",
@@ -7584,6 +7584,10 @@
         "oneoff": {
           "title": "One-off / private person",
           "text": "Just the essentials, no customer company ID"
+        },
+        "regular": {
+          "title": "Regular invoice",
+          "text": "No sales tax, for businesses and individuals alike"
         }
       },
       "billing": {
@@ -7594,7 +7598,21 @@
       "skip": "Skip and show all fields",
       "current": "Setup:",
       "change": "Change",
-      "showAll": "All fields"
+      "showAll": "All fields",
+      "q0": "Where is your business registered?",
+      "packUseCases": {
+        "freelancer": {
+          "title": "Not registered for {tax}",
+          "text": "No {tax} – for sole traders and companies alike"
+        },
+        "vat": {
+          "title": "Registered for {tax}",
+          "text": "{tax} by rate ({rates}) and your tax number"
+        },
+        "foreign": {
+          "text": "In English, with IBAN and SWIFT for a payment from abroad"
+        }
+      }
     },
     "placeholders": {
       "hours": "E.g. Web development – September",
@@ -7741,7 +7759,12 @@
     "moreDoc": "Document type and payment method",
     "addNote": "Add a note to the invoice",
     "quantityLess": "One less",
-    "quantityMore": "One more"
+    "quantityMore": "One more",
+    "pack": {
+      "note": "An invoice from {country}: in {currency}, with that country's tax rates and ID numbers.",
+      "localAccount": "Account number",
+      "localAccountHint": "As your customers know it, e.g. sort code and account number, or routing and account number."
+    }
   },
   "publicProfile": {
     "services": "Services",
@@ -11066,6 +11089,14 @@
       "sk_vat_freelancer": {
         "title": "Slovak freelancer, VAT payer",
         "description": "An electrician with VAT, reverse charge on construction work for businesses."
+      },
+      "intl_company": {
+        "title": "Company in {country}",
+        "description": "A small company with local tax rates, invoices in the local currency, customers at home and abroad."
+      },
+      "intl_freelancer": {
+        "title": "Freelancer in {country}",
+        "description": "A sole trader below the tax registration limit, simple invoices in the local currency."
       }
     },
     "country": {
@@ -11107,7 +11138,8 @@
       "demo_capacity": "Too many demos are running right now. Please try again in a moment.",
       "demo_unavailable": "The demo couldn't be set up right now. Please try again.",
       "rate_limited": "Too many attempts. Try again in a few minutes.",
-      "invalid_role": "This role can't be tried in the demo."
+      "invalid_role": "This role can't be tried in the demo.",
+      "invalid_country": "The demo is not available for this country right now."
     },
     "roles": {
       "owner": {
@@ -11136,7 +11168,8 @@
       "countryTitle": "Country",
       "countryHint": "The country sets the currency, VAT rates, registries and how documents look.",
       "quickStart": "Start the lesson demo",
-      "customize": "Change the demo settings"
+      "customize": "Change the demo settings",
+      "packHint": "The companies in {country} are made up. Currency, tax rates and ID numbers follow that country's rules."
     },
     "transfer": {
       "title": "Bring in your work from the demo?",
@@ -11715,7 +11748,9 @@
         "q": "What about students’ personal data?",
         "a": "Practice does not need any. Pupils join a class with only the class code and a nickname, without an email or password. The companies and customers are made up, and practice companies are deleted 30 days after the class ends."
       }
-    ]
+    ],
+    "otherCountries": "The demo also has companies from {countries}, with their currency, tax rates and business numbers. The lesson tasks work there too, except the ones about Czech and Slovak rules.",
+    "otherCountriesLink": "Pick a country in the demo"
   },
   "creators": {
     "seoTitle": "Invoicing for creators and influencers – brands, agencies, euros",
@@ -16449,5 +16484,106 @@
       "empty_banner": "An enabled banner needs a preset or custom text.",
       "maintenance_needs_time": "Fill in the maintenance time."
     }
+  },
+  "countrySample": {
+    "title": "Sample invoice for other countries",
+    "lead": "Pick a country to see what an invoice looks like there: currency, tax rates, ID numbers and what the invoice must show. The details are made up.",
+    "country": "Country",
+    "docTitle": "Invoice",
+    "number": "Number",
+    "supplier": "Supplier",
+    "customer": "Customer",
+    "issueDate": "Issue date",
+    "dueDate": "Due date",
+    "description": "Description",
+    "quantity": "Qty",
+    "unitPrice": "Unit price",
+    "amount": "Amount",
+    "subtotal": "Total excl. {tax}",
+    "taxAmount": "{tax} {rate}%",
+    "total": "Total due",
+    "taxFallback": "tax",
+    "noRate": "{country} has no single national rate, so the sample shows no tax. The rate depends on the state or region.",
+    "payTo": "Pay to",
+    "lines": {
+      "design": "Website design",
+      "development": "Development work",
+      "hosting": "Hosting, 12 months"
+    },
+    "requiredTitle": "What an invoice in {country} must show",
+    "fields": {
+      "invoice_number": "A unique invoice number",
+      "issue_date": "Issue date",
+      "supply_date": "Date of supply",
+      "due_date": "Due date",
+      "supplier_name": "Supplier's name",
+      "supplier_address": "Supplier's address",
+      "supplier_company_id": "Supplier's company number",
+      "supplier_vat_id": "Supplier's {tax} number",
+      "supplier_tax_id": "Supplier's tax number",
+      "customer_name": "Customer's name",
+      "customer_address": "Customer's address",
+      "customer_vat_id": "Customer's {tax} number",
+      "line_description": "Description of the goods or services",
+      "line_quantity": "Quantity",
+      "line_unit_price": "Unit price",
+      "tax_rate_per_line": "{tax} rate on each line",
+      "tax_amount_per_rate": "{tax} amount for each rate",
+      "total_with_tax": "Total including {tax}",
+      "tax_in_local_currency": "{tax} in the local currency",
+      "document_title": "Document title (e.g. \"Tax invoice\")"
+    },
+    "when": {
+      "tax_registered": "if registered for {tax}",
+      "b2b": "for business customers",
+      "cross_border": "for cross-border supplies",
+      "above_simplified_threshold": "above the simplified invoice limit"
+    },
+    "gapless": "Invoice numbers must run in an unbroken sequence.",
+    "unique": "Each invoice needs a unique number. The sequence may have gaps.",
+    "retention": "Keep invoices for {years, plural, one {# year} other {# years}}.",
+    "simplified": "Below {amount} a simplified invoice is enough.",
+    "smallBusiness": "With a turnover under {amount} a year you do not have to register for {tax}.",
+    "homeCurrency": "On an invoice in another currency, show the {tax} in {currency} too.",
+    "cta": "Create an invoice for {country}",
+    "disclaimer": "The rules are a summary checked on {date}. They are not tax advice.",
+    "more": "More about invoicing in {country}"
+  },
+  "countryLanding": {
+    "metaTitle": "Invoicing in {country}: {tax}, currency and invoice rules",
+    "metaDescription": "What an invoice in {country} must show, the {tax} rates, business numbers and a sample invoice in {currency}.",
+    "eyebrow": "Invoicing by country",
+    "title": "Invoicing in {country}",
+    "lead": "A summary of the invoice rules in {country}: the currency, {tax} rates, the numbers a business uses and what every invoice must show. Below is a sample invoice with made-up details.",
+    "glanceTitle": "At a glance",
+    "currency": "Currency",
+    "taxRates": "{tax} rates",
+    "noNationalRate": "No nationwide rate, the state or region sets it",
+    "noTax": "No VAT or sales tax",
+    "ids": "Business and tax numbers",
+    "registration": "{tax} registration limit",
+    "dateFormat": "Date format",
+    "einvoicingTitle": "E-invoicing",
+    "einvoicingFrom": "{scope}: {model}, from {from}",
+    "einvoicingInForce": "{scope}: {model}, already in force",
+    "scope": {
+      "b2g": "Invoices to public bodies",
+      "b2b": "Invoices between businesses",
+      "b2c": "Invoices to consumers"
+    },
+    "model": {
+      "post_audit": "a structured e-invoice the tax office can check later",
+      "clearance": "the tax authority must clear each invoice first",
+      "real_time_reporting": "invoice data is reported to the tax authority as you go",
+      "peppol_exchange": "e-invoices are sent over the Peppol network"
+    },
+    "sampleTitle": "Sample invoice",
+    "doesTitle": "What Billanta does in {country}",
+    "does": "You create invoices in {currency} with the {tax} rates of {country}, your business numbers and payment details, and download them as PDF.",
+    "notTitle": "What Billanta does not do in {country}",
+    "notFiling": "It does not file {tax} returns, income tax returns or any other forms with the tax authority in {country}.",
+    "notSubmit": "It does not send invoices to a government e-invoicing platform or report them to the tax authority.",
+    "notAdvice": "It does not replace an accountant. The rules on this page are a summary, not tax advice.",
+    "ctaDemo": "Try the demo as a company in {country}"
   }
 }

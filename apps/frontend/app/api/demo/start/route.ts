@@ -2,8 +2,9 @@ import { NextResponse } from 'next/server';
 import { auth } from '@/auth';
 import { routing } from '@/i18n/routing';
 import { clientIp } from '@/lib/client-ip';
-import { demoEnabled, isDemoKind, sameOrigin } from '@/lib/demo';
-import { DEMO_SCENARIOS, demoScenario, scenarioKind } from '@/lib/demo-scenarios';
+import { demoEnabled, isDemoKind, isPackDemoKind, sameOrigin } from '@/lib/demo';
+import { isOpenPackCountry } from '@/lib/open-countries';
+import { DEMO_SCENARIOS, demoScenario, scenarioFits } from '@/lib/demo-scenarios';
 import { openDemoSession } from '@/lib/demo-session';
 import { DEMO_LIMITS, allow } from '@/lib/rate-limit';
 
@@ -31,8 +32,11 @@ export async function POST(request: Request) {
   const session = await auth();
   if (session?.user && !session.isDemo) return fail('demo_signed_in', 409);
 
-  const body = (await request.json().catch(() => null)) as { kind?: unknown; locale?: unknown; empty?: unknown; modules?: unknown; scenario?: unknown } | null;
-  if (!isDemoKind(body?.kind)) return fail('invalid_kind', 400);
+  const body = (await request.json().catch(() => null)) as { kind?: unknown; locale?: unknown; empty?: unknown; modules?: unknown; scenario?: unknown; country?: unknown } | null;
+  if (!isDemoKind(body?.kind) && !isPackDemoKind(body?.kind)) return fail('invalid_kind', 400);
+  // A pack company needs a country this deployment opened; the backend checks the same switch again.
+  const country = isPackDemoKind(body.kind) && typeof body.country === 'string' ? body.country.toUpperCase() : undefined;
+  if (isPackDemoKind(body.kind) && !(country && isOpenPackCountry(country))) return fail('invalid_country', 400);
   const locale = routing.locales.find((l) => l === body?.locale) ?? routing.defaultLocale;
 
   let created: { userId: string; tenantId: string; expiresAt: string };
@@ -46,7 +50,7 @@ export async function POST(request: Request) {
       },
       // `empty`: the company and its settings, no documents ("start from scratch").
       // `modules`: the business type; the backend validates it.
-      body: JSON.stringify({ kind: body.kind, empty: body.empty === true, language: locale, modules: body.modules }),
+      body: JSON.stringify({ kind: body.kind, empty: body.empty === true, language: locale, modules: body.modules, country }),
       cache: 'no-store',
       // Seeding a company with ~20 invoices takes a moment.
       signal: AbortSignal.timeout(20000)
@@ -65,7 +69,7 @@ export async function POST(request: Request) {
   // A school lesson's demo opens where its task starts; the key is checked against
   // the list and must match the company actually started, or it is ignored.
   const scenario = demoScenario(body.scenario);
-  const landing = scenario && scenarioKind(scenario, locale) === body.kind ? DEMO_SCENARIOS[scenario].landing : '/dashboard';
+  const landing = scenario && scenarioFits(scenario, locale, body.kind) ? DEMO_SCENARIOS[scenario].landing : '/dashboard';
   const response = NextResponse.json({ redirect: `/${locale}${landing}` });
   await openDemoSession(response, created.userId, created.tenantId, new Date(created.expiresAt));
   return response;

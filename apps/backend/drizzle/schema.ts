@@ -364,7 +364,7 @@ export const tenants = pgTable("tenants", {
   // demo_expires_at - now. Its identity is locked by a trigger.
   isDemo: boolean("is_demo").notNull().default(false),
   demoExpiresAt: timestamp("demo_expires_at", { withTimezone: true }),
-  demoKind: text("demo_kind").$type<"cz_vat_sro" | "cz_freelancer" | "cz_pausal" | "sk_vat_sro" | "sk_freelancer" | "sk_vat_freelancer">(),
+  demoKind: text("demo_kind").$type<"cz_vat_sro" | "cz_freelancer" | "cz_pausal" | "sk_vat_sro" | "sk_freelancer" | "sk_vat_freelancer" | "intl_company" | "intl_freelancer">(),
   // Classroom mode (0080, `src/classroom/`): a practice company of a class.
   // Always a demo tenant too; set only by classroom_join.
   classroomClassId: uuid("classroom_class_id"),

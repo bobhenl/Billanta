@@ -2,16 +2,27 @@ import { buildContacts, type DemoContact } from "./contacts";
 import { toEnglish } from "./english";
 import { buildExpenses, type DemoExpense } from "./expenses";
 import { buildInvoices, type DemoInvoice } from "./invoices";
-import { SUPPLIERS, type DemoKind, type DemoLanguage, type DemoSupplier } from "./kinds";
+import { isPackDemoKind, SUPPLIERS, type AnyDemoKind, type DemoLanguage, type DemoSupplier } from "./kinds";
+import { buildPackDemo } from "./pack";
 import { buildRecurring, type DemoRecurring } from "./recurring";
 import { buildTime, type DemoTime } from "./time";
 
 export { buildBankTransactions, type DemoBankTransaction, type SeededInvoice } from "./bank";
-export { DEMO_KINDS, isDemoKind, isDemoLanguage, type DemoKind, type DemoLanguage } from "./kinds";
+export {
+  DEMO_KINDS,
+  PACK_DEMO_KINDS,
+  isDemoKind,
+  isDemoLanguage,
+  isPackDemoKind,
+  type AnyDemoKind,
+  type DemoKind,
+  type DemoLanguage,
+  type PackDemoKind,
+} from "./kinds";
 export type { DemoContact, DemoExpense, DemoInvoice, DemoRecurring, DemoSupplier, DemoTime };
 
 export interface DemoDataset {
-  kind: DemoKind;
+  kind: AnyDemoKind;
   /** What the visitor reads: the supplier's own language, or English. */
   language: DemoLanguage;
   supplier: DemoSupplier;
@@ -28,9 +39,14 @@ export interface DemoDataset {
  * the same kind and day give the same data, which keeps the spec simple and
  * a bug report reproducible. Bank lines are built later from the issued rows.
  * A Czech or Slovak visitor gets the company in its own language; on the
- * English site the same company comes translated.
+ * English site the same company comes translated. A pack kind (intl_*)
+ * needs `country` and is always English (dataset/pack.ts).
  */
-export function buildDemoDataset(kind: DemoKind, now: Date, language: DemoLanguage = SUPPLIERS[kind].language): DemoDataset {
+export function buildDemoDataset(kind: AnyDemoKind, now: Date, language?: DemoLanguage, country?: string): DemoDataset {
+  if (isPackDemoKind(kind)) {
+    if (!country) throw new Error(`demo: ${kind} needs a country`);
+    return { kind, language: "en", ...buildPackDemo(kind, country, now) };
+  }
   const ds: DemoDataset = {
     kind,
     language: SUPPLIERS[kind].language,
@@ -41,5 +57,5 @@ export function buildDemoDataset(kind: DemoKind, now: Date, language: DemoLangua
     time: buildTime(kind, now),
     recurring: buildRecurring(kind, now),
   };
-  return language === "en" ? { ...toEnglish(ds), language: "en" } : ds;
+  return (language ?? SUPPLIERS[kind].language) === "en" ? { ...toEnglish(ds), language: "en" } : ds;
 }
