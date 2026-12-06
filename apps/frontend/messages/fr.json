@@ -261,7 +261,8 @@
       "partners": {
         "title": "Partenaires",
         "all": "Tous les partenaires"
-      }
+      },
+      "navLabel": "Liens du pied de page"
     },
     "seo": {
       "title": "Billanta – facturation en ligne pour les entreprises tchèques et slovaques",

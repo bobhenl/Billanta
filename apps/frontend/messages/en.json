@@ -261,7 +261,8 @@
       "partners": {
         "title": "Partners",
         "all": "All partners"
-      }
+      },
+      "navLabel": "Footer links"
     },
     "seo": {
       "title": "Billanta – free online invoicing for Czech and Slovak businesses",

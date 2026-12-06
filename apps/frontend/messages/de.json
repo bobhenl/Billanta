@@ -261,7 +261,8 @@
       "partners": {
         "title": "Partner",
         "all": "Alle Partner"
-      }
+      },
+      "navLabel": "Links in der Fußzeile"
     },
     "seo": {
       "title": "Billanta – Online-Rechnungen für Unternehmen in Tschechien und der Slowakei",
