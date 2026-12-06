@@ -10,7 +10,7 @@ import { contactEmail, createContactSchema } from "./create-contact.dto";
  */
 export const updateContactSchema = createContactSchema
   .extend({
-    ico: z.string().regex(/^\d{8}$/, "IČO must be 8 digits").nullish(),
+    ico: z.string().trim().max(20).nullish(),
     dic: z.string().nullish(),
     email: contactEmail.nullish(),
   })

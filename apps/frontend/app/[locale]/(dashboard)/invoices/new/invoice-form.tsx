@@ -18,7 +18,7 @@ import { Typeahead, type TypeaheadGroup } from '@/components/typeahead';
 import { RegistryPicker, useCompanyRegistry } from '@/components/registry-picker';
 import { fetchContactSearch } from '@/components/company-lookup';
 import { hasSlowRegistryPart, type RegistryPart } from '@/lib/company-lookup';
-import { REVERSE_CHARGE_CODE_VALUES, countryHolidayOn, homeCurrencyForCountry, isCountryWorkingDay, isLegacyCountry, isReverseChargeCode, nextCountryWorkingDay, standardVatRate, vatRateChoices } from '@faktur/cz-compliance';
+import { REVERSE_CHARGE_CODE_VALUES, countryFeatures, countryHolidayOn, defaultLineVatRate, homeCurrencyForCountry, isCountryWorkingDay, isLegacyCountry, isReverseChargeCode, nextCountryWorkingDay, vatRatesOn } from '@faktur/cz-compliance';
 import { Link, useRouter } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
 import { fieldKey, formattedVars, resolveVars } from '@/lib/custom-fields';
@@ -68,7 +68,6 @@ interface Row {
   gross?: string;
 }
 
-const VAT_RATES = ['21', '12', '0'];
 const DUE_PRESETS = [7, 14, 30];
 const CURRENCIES = ['CZK', 'EUR', 'USD', 'GBP', 'PLN'];
 const PAYMENT_METHODS: PaymentMethod[] = ['bank_transfer', 'cash', 'card', 'cash_on_delivery', 'other'];
@@ -271,18 +270,19 @@ export function InvoiceForm({
   // The rate field shows the rate the way its source quotes it (ČNB: CZK per unit, ECB: units per
   // euro); the API stores home currency per unit. For EUR that is 1/x, which is its own inverse.
   const quoted = (rate: number) => (home === 'EUR' ? 1 / rate : rate);
-  const rateSource = home === 'EUR' ? 'ECB' : 'ČNB';
+  // ČNB quotes crowns only; every other home currency comes from the ECB (a cross rate outside the euro).
+  const rateSource = home === 'CZK' ? 'ČNB' : 'ECB';
+  // A pack company (HUF, SEK…) gets its own currency on top of the usual list.
+  const currencies = CURRENCIES.includes(home) ? CURRENCIES : [home, ...CURRENCIES];
   const locale = useLocale();
   const router = useRouter();
   const editing = mode.kind === 'edit';
   const issuedEdit = mode.kind === 'edit' && Boolean(mode.issued);
   const [editReason, setEditReason] = useState(mode.kind === 'edit' ? mode.reason ?? '' : '');
   const { vatPayer } = defaults;
-  // CZ/SK keep the fixed list; a pack country offers its own rates in force today.
   const legacySeller = isLegacyCountry(sellerCountry);
-  const vatRates = legacySeller ? VAT_RATES : vatRateChoices(sellerCountry, today()).map(String);
-  const packStandard = legacySeller ? null : standardVatRate(sellerCountry, today());
-  const defaultVat = !vatPayer ? '' : legacySeller ? '21' : packStandard == null ? '0' : String(packStandard);
+  // A new line starts on the tax country's standard rate today (21 % CZ, 23 % SK, 19 % DE…).
+  const defaultVat = String(defaultLineVatRate(sellerCountry, vatPayer, today()) ?? '');
   // A blank new invoice (no copy, no template; a chosen customer alone still
   // counts) starts from Settings → Faktury → Výchozí hodnoty.
   const blank = mode.kind === 'create' && !template?.items && !template?.templateName && template?.sourceNumber === undefined ? defaults.blank : undefined;
@@ -340,9 +340,11 @@ export function InvoiceForm({
   const holidayName = (h: { key: string; name: string }) =>
     h.name ? (tHoliday.has(h.key) ? tHoliday(h.key) : h.name) : (new Intl.DisplayNames([locale], { type: 'region' }).of(sellerCountry) ?? sellerCountry);
   const [taxableSupplyDate, setTaxableSupplyDate] = useState(() => isoDate(template?.taxableSupplyDate));
+  // The rates in force on the taxable supply day (else the issue day): a Slovak invoice for December 2024 work still offers 20 %.
+  const vatRates = vatRatesOn(sellerCountry, (/^\d{4}-\d{2}-\d{2}$/.test(taxableSupplyDate) && taxableSupplyDate) || issueDate || today()).map(String);
   const [currency, setCurrency] = useState(() => {
     const wanted = template?.currency ?? blank?.currency;
-    return wanted && CURRENCIES.includes(wanted) ? wanted : home;
+    return wanted && currencies.includes(wanted) ? wanted : home;
   });
   const [exchangeRate, setExchangeRate] = useState(() =>
     Number(template?.exchangeRate) > 0 ? String(Number(quoted(Number(template!.exchangeRate)).toFixed(4))) : ''
@@ -388,7 +390,7 @@ export function InvoiceForm({
   });
   // Kontrolní hlášení A.1 needs the code only when the buyer has a Czech DIČ.
   const customerDic = customer?.kind === 'contact' ? customer.contact.dic : (customer?.ares.dic ?? null);
-  const domesticReverseCharge = vatPayer && reverseCharge && legacySeller && /^CZ/i.test(customerDic?.trim() ?? '');
+  const domesticReverseCharge = vatPayer && reverseCharge && countryFeatures(sellerCountry).domesticReverseChargeCodes && /^CZ/i.test(customerDic?.trim() ?? '');
   // bitfaktura-style "I enter prices incl. VAT"; the default lives in Settings → Invoices.
   const [grossPrices, setGrossPricesState] = useState(defaults.prefs.pricesIncludeVat);
   const [noteAbove, setNoteAbove] = useState(template?.noteAbove ?? blank?.noteAbove ?? '');
@@ -679,7 +681,7 @@ export function InvoiceForm({
         )
       );
     }
-    if (CURRENCIES.includes(suggestion.currency)) setCurrency(suggestion.currency);
+    if (currencies.includes(suggestion.currency)) setCurrency(suggestion.currency);
     const issue = suggestion.issue_date && /^\d{4}-\d{2}-\d{2}$/.test(suggestion.issue_date) ? suggestion.issue_date : issueDate;
     setIssueDate(issue);
     if (suggestion.due_in_days != null && suggestion.due_in_days >= 0) setDueDate(addDays(issue, suggestion.due_in_days));
@@ -1421,7 +1423,8 @@ export function InvoiceForm({
                       onChange={(event) => updateRow(row.key, { vatRate: event.target.value })}
                       className={cn(field, 'px-2')}
                     >
-                      {vatRates.map((rate) => (
+                      {/* A copied or older document keeps its own rate in the list. */}
+                      {(!row.vatRate || vatRates.includes(row.vatRate) ? vatRates : [...vatRates, row.vatRate]).map((rate) => (
                         <option key={rate} value={rate}>
                           {rate} %
                         </option>
@@ -1798,7 +1801,7 @@ export function InvoiceForm({
             <label data-field="currency" className="block space-y-1.5">
               <span className="text-sm font-medium">{t('dates.currency')}</span>
               <select value={currency} onChange={(event) => setCurrency(event.target.value)} className={field}>
-                {CURRENCIES.map((c) => (
+                {currencies.map((c) => (
                   <option key={c}>{c}</option>
                 ))}
               </select>

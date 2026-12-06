@@ -148,7 +148,7 @@ export default async function TimePage(props: { searchParams: Promise<Filters> }
         <h1 className="text-2xl font-extrabold tracking-tight">{t('title')}</h1>
       </InfoHint>
 
-      {canEdit && <TimerBar running={summary.running} projects={projects.filter((p) => !p.archived)} />}
+      {canEdit && <TimerBar running={summary.running} projects={projects.filter((p) => !p.archived)} home={home} />}
 
       {/* Phones: the two short figures share a row and the money one spans it (dense fills the gap). */}
       <div className="mt-4 grid grid-flow-row-dense grid-cols-2 gap-3 sm:grid-cols-3">
@@ -236,7 +236,7 @@ export default async function TimePage(props: { searchParams: Promise<Filters> }
         </div>
       </FilterPanel>
 
-      <EntriesTable rows={rows} projects={projects} contacts={contactOptions} filtered={rows.length !== entries.length || !!filters.state || panelActive > 0} />
+      <EntriesTable rows={rows} projects={projects} contacts={contactOptions} filtered={rows.length !== entries.length || !!filters.state || panelActive > 0} home={home} />
 
       <ProjectsManager projects={projects} contacts={contactOptions} home={home} />
     </div>

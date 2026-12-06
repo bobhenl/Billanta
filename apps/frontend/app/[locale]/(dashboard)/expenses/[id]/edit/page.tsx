@@ -32,6 +32,7 @@ export default async function EditExpensePage(props: { params: Promise<{ id: str
     <ExpenseForm
       expense={expense}
       suppliers={suppliers.map(({ id, legalName, ico }) => ({ id, legalName, ico }))}
+      country={taxCountryOf(tenant)}
       home={homeCurrencyForCountry(taxCountryOf(tenant))}
       identified={vatStatusOf(tenant) === 'identified'}
     />

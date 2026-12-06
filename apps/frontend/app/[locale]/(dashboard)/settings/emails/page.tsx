@@ -4,7 +4,8 @@ import { redirect } from '@/i18n/navigation';
 import { Banner } from '@/components/banner';
 import { SettingsHeader } from '@/components/settings-header';
 import { NotSignedInError } from '@/lib/api-client';
-import { canManage, fetchMayEditSettings, emailPrefsOf, fetchMyRole, fetchTenant, type TenantSettings } from '@/lib/tenant';
+import { countryFeatures } from '@faktur/cz-compliance';
+import { canManage, fetchMayEditSettings, emailPrefsOf, fetchMyRole, fetchTenant, taxCountryOf, type TenantSettings } from '@/lib/tenant';
 import { EmailSettings } from './email-settings';
 import { settingsGate } from '@/components/settings-gate';
 
@@ -46,6 +47,7 @@ export default async function EmailSettingsPage() {
         companyEmail={tenant.email}
         customVars={tenant.templateVars ?? []}
         readOnly={!editable}
+        isdoc={countryFeatures(taxCountryOf(tenant)).isdoc}
       />
     </div>
   );

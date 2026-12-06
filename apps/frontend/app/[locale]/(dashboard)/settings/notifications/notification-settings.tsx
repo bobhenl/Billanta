@@ -16,7 +16,8 @@ type Channel = 'app' | 'email';
  * Event × channel grid. Every toggle saves at once (the backend merges the
  * patch), so there is no Save button to forget.
  */
-export function NotificationSettings({ prefs: initial }: { prefs: NotificationPrefs }) {
+/** `vatFilings` false (a company outside CZ / SK): no VAT filing reminder is ever sent, so it is not offered. */
+export function NotificationSettings({ prefs: initial, vatFilings = true }: { prefs: NotificationPrefs; vatFilings?: boolean }) {
   const t = useTranslations('settings.notifications');
   const [prefs, setPrefs] = useState(initial);
   const [pending, start] = useTransition();
@@ -109,7 +110,7 @@ export function NotificationSettings({ prefs: initial }: { prefs: NotificationPr
               </tr>
             </thead>
             <tbody>
-              {NOTIFICATION_EVENTS.map((event) => (
+              {NOTIFICATION_EVENTS.filter((event) => vatFilings || event !== 'vat_filing_due').map((event) => (
                 <tr key={event} className="border-t border-border/60">
                   <td className="py-2 pr-2">
                     <InfoHint hint={t(`events.${event}.hint`)}>

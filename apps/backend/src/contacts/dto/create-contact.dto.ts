@@ -17,10 +17,9 @@ export const createContactSchema = z.object({
   // Name, address, contact person, phone and note may arrive as envelopes
   // (src/vault/sealed-contacts.ts decides whether that is allowed).
   legalName: sealableText(1000).pipe(z.string().min(1)),
-  ico: z
-    .string()
-    .regex(/^\d{8}$/, "IČO must be 8 digits")
-    .optional(),
+  // Checked against the customer's country in the service (contact-ids.ts):
+  // 8 digits for CZ / SK, the pack's own format elsewhere.
+  ico: z.string().trim().max(20).optional(),
   dic: z.string().optional(),
   // Optional: without it, this contact simply can't be emailed yet (see the
   // long comment on `contacts.email` in drizzle/schema.ts) — invoice-sending

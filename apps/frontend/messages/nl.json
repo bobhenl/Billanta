@@ -884,7 +884,10 @@
         "plan_required": "Voor deze actie is een hoger abonnement nodig."
       },
       "icoLabel": "Ondernemingsnummer (IČO)",
-      "dicLabel": "Btw-nummer"
+      "dicLabel": "Btw-nummer",
+      "reverseChargeLabelGeneric": "Btw verlegd",
+      "reverseChargeHintGeneric": "Vul het bedrag zonder btw in. U geeft de btw zelf aan en trekt die af in uw btw-aangifte.",
+      "reverseChargeRequiredHintGeneric": "Bij btw verlegd bewaart u het btw-nummer van de leverancier en het documentnummer."
     },
     "noTenant": "Stel eerst je bedrijf in.",
     "loadError": "Kosten konden niet worden geladen",
@@ -1348,7 +1351,10 @@
       "vatSuggestYes": "Het register vermeldt dit bedrijf als btw-plichtig. Op \"Ja\" zetten?",
       "vatSuggestNo": "Het register vermeldt dit bedrijf niet als btw-plichtig. Op \"Nee\" zetten?",
       "contactPerson": "Contactpersoon",
-      "moreDetails": "Meer gegevens"
+      "moreDetails": "Meer gegevens",
+      "companyId": "Registratienummer",
+      "vatId": "Btw-nummer",
+      "taxIdInvalid": "Dit nummer past niet bij het formaat van het land van de klant."
     },
     "detail": {
       "title": "Contactgegevens",
@@ -2698,7 +2704,11 @@
         "hintEur": "Hoe een bedrag in een vreemde valuta naar EUR wordt omgerekend. De koers wordt bij het uitgeven met het document opgeslagen en verandert daarna niet meer.",
         "ecbDailyHint": "De ECB-referentiekoers van de dag vóór het belastbare feit (§ 26(1) van de Slowaakse btw-wet). De Slowaakse wet kent geen vaste jaarkoers.",
         "noneHintEcb": "Het document toont geen omrekening naar EUR. De ECB-koers wordt wel opgeslagen voor je rapporten.",
-        "nonePayerEcb": "Een btw-plichtige moet de btw op de factuur in euro vermelden (§ 74(1)(i) van de Slowaakse btw-wet), dus deze optie is niet beschikbaar. Facturen worden uitgegeven met de ECB-koers."
+        "nonePayerEcb": "Een btw-plichtige moet de btw op de factuur in euro vermelden (§ 74(1)(i) van de Slowaakse btw-wet), dus deze optie is niet beschikbaar. Facturen worden uitgegeven met de ECB-koers.",
+        "hintPack": "Hoe een bedrag in vreemde valuta wordt omgerekend naar {home}. De koers wordt bij het uitreiken bij het document bewaard en verandert daarna niet meer.",
+        "ecbDailyHintPack": "De ECB-referentiekoers van de dag (een kruiskoers voor valuta buiten de euro). Schrijft uw land een andere koers voor, zoals die van de centrale bank, vul die dan in het document in.",
+        "nonePayerPack": "Een btw-plichtige moet de btw op de factuur in {home} vermelden (artikel 230 btw-richtlijn), dus deze optie is niet beschikbaar. Facturen gebruiken de ECB-koers.",
+        "noneHintPack": "Het document toont geen omrekening naar {home}. De ECB-koers wordt wel bewaard voor uw rapporten."
       },
       "groups": {
         "items": "Regels",
@@ -3907,7 +3917,8 @@
         "eet_record_not_pending": "Het record is al afgehandeld.",
         "eet_record_not_found": "Record niet gevonden.",
         "invalid_body": "Ongeldige gegevens."
-      }
+      },
+      "czOnly": "EET is het Tsjechische omzetregister. Het geldt niet voor een bedrijf dat in een ander land belasting betaalt."
     },
     "payoutImports": {
       "title": "Uitbetalingen van platforms",
@@ -4234,7 +4245,8 @@
       "cardBody": "Kaart, Apple Pay of Google Pay. Verlengt vanzelf en je kunt het hier met één klik opzeggen.",
       "transferTitle": "Overschrijving – geen automatische verlenging",
       "transferBody": "Een proforma met QR-code voor een maand of een jaar vooruit, {percent} % duurder. Voor het einde van de periode sturen we je een herinnering.",
-      "transferPrice": "Per overschrijving {price} / maand ({total})"
+      "transferPrice": "Per overschrijving {price} / maand ({total})",
+      "currency": "Valuta"
     },
     "terms": {
       "renewYearly": "Het abonnement wordt elk jaar automatisch tegen dezelfde prijs verlengd tot je het opzegt.",
@@ -6236,6 +6248,11 @@
           "0": "Huur",
           "1": "Voorschotten servicekosten"
         }
+      },
+      "units": {
+        "hour": "uur",
+        "month": "maand",
+        "piece": "st."
       }
     }
   },
@@ -7507,7 +7524,8 @@
       "accountWithCode": "Rekeningnummer / bankcode",
       "paymentLabel": "Naam van de betaalmethode",
       "paymentInstructions": "Waar betalen",
-      "swift": "SWIFT (BIC)"
+      "swift": "SWIFT (BIC)",
+      "country": "Land van leverancier"
     },
     "hints": {
       "vatPayer": "Vink dit alleen aan als je btw-plichtig bent. De factuur toont dan btw, de datum van het belastbaar feit en een uitsplitsing per tarief.",
@@ -13535,7 +13553,8 @@
         }
       ],
       "disclaimer": "Tarieven, plafonds en deadlines volgen de Tsjechische en Slowaakse wetten op de inkomstenbelasting en de belastingprocedure voor het betreffende jaar. De informatie is indicatief en vervangt geen belastingadviseur."
-    }
+    },
+    "notSupported": "De basis voor de belastingaangifte volgt voorlopig alleen de Tsjechische en Slowaakse regels."
   },
   "newsletter": {
     "signup": {

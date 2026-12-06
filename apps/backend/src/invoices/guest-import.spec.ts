@@ -50,6 +50,12 @@ describe("mapGuestInvoices", () => {
     expect(inv.buyerSnapshot).toMatchObject({ legalName: "Odběratel s.r.o.", ico: "87654321", capturedAt: NOW.toISOString() });
   });
 
+  it("takes a missing currency from the generator's supplier country", () => {
+    expect(mapGuestInvoices([guest({ country: "SK" })], "CZ", NOW).invoices[0]!.currency).toBe("EUR");
+    expect(mapGuestInvoices([guest({ language: "sk" })], "CZ", NOW).invoices[0]!.currency).toBe("EUR");
+    expect(mapGuestInvoices([guest({ country: "SK", currency: "CZK" })], "CZ", NOW).invoices[0]!.currency).toBe("CZK");
+  });
+
   it("counts a non-payer's VAT as 0 and allows reverse charge only to a VAT payer", () => {
     const [nonPayer] = mapGuestInvoices([guest({ reverseCharge: true })], "CZ", NOW).invoices;
     expect(nonPayer!.lines[0]!.vatRate).toBe(0);

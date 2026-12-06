@@ -1,3 +1,4 @@
+import { homeCurrencyForCountry } from "@faktur/cz-compliance";
 import type { GuestInvoiceInput } from "../guest-invoices/guest-invoices.service";
 import { buyerSnapshotFrom, contactFrom } from "./api-import.util";
 import type { ImportedInvoice, ImportSkip } from "./invoice-import.util";
@@ -64,7 +65,8 @@ export function mapGuestInvoices(inputs: GuestInvoiceInput[], home: string, now 
       issueDate: input.issueDate,
       dueDate: input.dueDate ?? null,
       taxableSupplyDate: input.vatPayer ? (input.taxableSupplyDate ?? input.issueDate) : null,
-      currency: input.currency,
+      // Missing = what the generator prints: the supplier country's home currency.
+      currency: input.currency ?? homeCurrencyForCountry(input.country ?? (input.language === "sk" ? "SK" : "CZ")),
       variableSymbol: input.variableSymbol ?? (input.invoiceNumber.replace(/\D/g, "").slice(-10) || null),
       status: "issued",
       paidAt: null,

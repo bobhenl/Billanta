@@ -884,7 +884,10 @@
         "plan_required": "Táto akcia je dostupná od vyššieho tarifu."
       },
       "icoLabel": "IČO",
-      "dicLabel": "IČ DPH"
+      "dicLabel": "IČ DPH",
+      "reverseChargeLabelGeneric": "Prenesenie daňovej povinnosti",
+      "reverseChargeHintGeneric": "Zadajte sumu bez DPH. Daň priznáte aj odpočítate sami v daňovom priznaní k DPH svojej krajiny.",
+      "reverseChargeRequiredHintGeneric": "Pri prenesení daňovej povinnosti si uložte IČ DPH dodávateľa a číslo dokladu."
     },
     "noTenant": "Najprv je potrebné založiť firmu.",
     "loadError": "Výdavky sa nepodarilo načítať",
@@ -1348,7 +1351,10 @@
       "vatSuggestYes": "Register ho vedie ako platiteľa DPH. Nastaviť „Áno“?",
       "vatSuggestNo": "Register ho ako platiteľa DPH nevedie. Nastaviť „Nie“?",
       "contactPerson": "Kontaktná osoba",
-      "moreDetails": "Ďalšie údaje"
+      "moreDetails": "Ďalšie údaje",
+      "companyId": "Identifikačné číslo firmy",
+      "vatId": "IČ DPH (VAT ID)",
+      "taxIdInvalid": "Toto číslo nezodpovedá formátu krajiny odberateľa."
     },
     "detail": {
       "title": "Detail kontaktu",
@@ -2698,7 +2704,11 @@
         "hintEur": "Ako sa suma v cudzej mene prepočíta na eurá. Kurz sa uloží k dokladu pri vystavení a potom sa už nemení.",
         "ecbDailyHint": "Referenčný kurz ECB zo dňa, ktorý predchádza dňu vzniku daňovej povinnosti (§ 26 ods. 1 zákona o DPH). Jednotný ročný kurz slovenský zákon nepozná.",
         "noneHintEcb": "Na doklade nebude prepočet na eurá. Kurz ECB sa aj tak uloží pre vaše prehľady.",
-        "nonePayerEcb": "Platiteľ DPH musí mať na faktúre uvedenú DPH v eurách (§ 74 ods. 1 písm. i zákona o DPH), preto túto voľbu nemožno použiť. Faktúry sa vystavia s kurzom ECB."
+        "nonePayerEcb": "Platiteľ DPH musí mať na faktúre uvedenú DPH v eurách (§ 74 ods. 1 písm. i zákona o DPH), preto túto voľbu nemožno použiť. Faktúry sa vystavia s kurzom ECB.",
+        "hintPack": "Ako sa suma v cudzej mene prepočíta na {home}. Kurz sa uloží k dokladu pri vystavení a potom sa už nemení.",
+        "ecbDailyHintPack": "Referenčný kurz ECB daného dňa (pri menách mimo eura krížový kurz). Ak vaša krajina predpisuje iný kurz, napríklad centrálnej banky, zadajte ho do dokladu ručne.",
+        "nonePayerPack": "Platiteľ DPH musí uviesť daň na faktúre v {home} (čl. 230 smernice o DPH), preto táto voľba nie je k dispozícii. Faktúry sa vystavujú s kurzom ECB.",
+        "noneHintPack": "Doklad nebude ukazovať prepočet na {home}. Kurz ECB sa aj tak uloží pre vaše prehľady."
       },
       "groups": {
         "items": "Položky",
@@ -3907,7 +3917,8 @@
         "eet_record_not_pending": "Záznam je už vybavený.",
         "eet_record_not_found": "Záznam sa nenašiel.",
         "invalid_body": "Neplatné údaje."
-      }
+      },
+      "czOnly": "EET je český systém evidencie tržieb. Pre firmu s inou daňovou krajinou sa nenastavuje."
     },
     "payoutImports": {
       "title": "Výplaty z platforiem",
@@ -4234,7 +4245,8 @@
       "cardBody": "Kartou, Apple Pay alebo Google Pay. Obnovuje sa samo a zrušíte ho tu jedným kliknutím.",
       "transferTitle": "Prevodom – bez automatického obnovenia",
       "transferBody": "Zálohová faktúra s QR kódom na mesiac alebo rok dopredu, o {percent} % drahšie. Pred koncom obdobia pošleme pripomienku.",
-      "transferPrice": "Prevodom {price} / mesiac ({total})"
+      "transferPrice": "Prevodom {price} / mesiac ({total})",
+      "currency": "Mena"
     },
     "terms": {
       "renewYearly": "Predplatné sa obnovuje automaticky každý rok za rovnakú cenu, kým ho nezrušíte.",
@@ -6236,6 +6248,11 @@
           "0": "Nájomné",
           "1": "Zálohy na služby"
         }
+      },
+      "units": {
+        "hour": "hod",
+        "month": "mes.",
+        "piece": "ks"
       }
     }
   },
@@ -7507,7 +7524,8 @@
       "accountWithCode": "Číslo účtu / kód banky",
       "paymentLabel": "Názov spôsobu úhrady",
       "paymentInstructions": "Kam zaplatiť",
-      "swift": "SWIFT (BIC)"
+      "swift": "SWIFT (BIC)",
+      "country": "Krajina dodávateľa"
     },
     "hints": {
       "vatPayer": "Zaškrtnite, len ak ste registrovaní pre DPH. Faktúra potom obsahuje DPH, dátum dodania a rekapituláciu podľa sadzieb.",
@@ -13538,7 +13556,8 @@
         }
       ],
       "disclaimer": "Sadzby, stropy a termíny zodpovedajú zákonom o daniach z príjmov a daňovým poriadkom SR a ČR pre daný rok. Informácie sú orientačné a nenahrádzajú daňového poradcu."
-    }
+    },
+    "notSupported": "Podklady k daňovému priznaniu zatiaľ pripravíme len podľa českých a slovenských pravidiel."
   },
   "newsletter": {
     "signup": {

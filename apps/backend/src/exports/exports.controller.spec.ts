@@ -149,6 +149,12 @@ describe("ExportsController vat-inputs (sealed amounts, built in the browser)", 
     await expect(czech.controller.vatInputs(czech.req as never, { filing: "sk-kvdph", year: "2026", month: "3" })).rejects.toMatchObject({
       response: { message: "sk_vat_id_required" },
     });
+    // A Slovak company never gets the Czech forms, even with a DIČ on file.
+    const slovak = setup({ ...TENANT, country: "SK", dic: "SK2020123456" });
+    await expect(slovak.controller.vatInputs(slovak.req as never, { filing: "dphdp3", year: "2026", month: "3" })).rejects.toMatchObject({
+      response: { message: "country_not_supported" },
+    });
+    expect(slovak.service.vatInputs).not.toHaveBeenCalled();
     expect(identified.service.vatInputs).not.toHaveBeenCalled();
     expect(czech.service.vatInputs).not.toHaveBeenCalled();
     // A refused filing is not counted on the plan.

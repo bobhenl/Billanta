@@ -17,7 +17,8 @@ export const invoiceTemplateSchema = z.object({
   icon: z.string().trim().max(16).nullish(),
   contact_id: z.string().uuid().nullish(),
   document_type: z.enum(["invoice", "proforma", "credit_note", "quote"]).default("invoice"),
-  currency: z.string().length(3).default("CZK"),
+  // Missing = the company's home currency (CZK, EUR in SK, the pack's own), filled in by the service.
+  currency: z.string().length(3).optional(),
   due_in_days: z.coerce.number().int().min(0).max(365).nullish(),
   payment_method: z.enum(["bank_transfer", "cash", "card", "cash_on_delivery", "other"]).default("bank_transfer"),
   note_above: sealableText(2000).nullish(),

@@ -1,4 +1,5 @@
-import { PLAN_PRICES_MINOR, type PlanCurrency } from "../billing/plans";
+import { REFERENCE_EUR_RATES, isExtraPlanCurrency, type CardCurrency } from "../billing/plan-currencies";
+import { PLAN_PRICES_MINOR } from "../billing/plans";
 
 /**
  * Referral payouts and what credits buy. 1 credit = 1 Kč (EUR companies see
@@ -58,11 +59,13 @@ export const REWARD_HOLD_DAYS = 30;
  * price list's own rate (Plus monthly, CZK over EUR), so the same plan earns
  * the same reward in either currency.
  */
-export function paymentCzk(amountMinor: number, currency: PlanCurrency): number {
+export function paymentCzk(amountMinor: number, currency: CardCurrency): number {
   if (!Number.isFinite(amountMinor) || amountMinor <= 0) return 0;
   if (currency === "CZK") return Math.floor(amountMinor / 100);
   const plus = PLAN_PRICES_MINOR.plus;
-  return Math.floor((amountMinor * plus.CZK.monthly) / plus.EUR.monthly / 100);
+  // An extra currency goes through EUR at the rate its proposed prices were set from.
+  const eurMinor = isExtraPlanCurrency(currency) ? amountMinor / REFERENCE_EUR_RATES[currency] : amountMinor;
+  return Math.floor((eurMinor * plus.CZK.monthly) / plus.EUR.monthly / 100);
 }
 
 /** The inviter's reward for a first payment of `firstPaymentCzk`: the payment itself, capped per programme. */
@@ -83,7 +86,7 @@ export function rewardReleaseAfter(longPeriod: boolean, paidAt: Date): Date | nu
 /** One real payment by an invited company, as the billing code sees it. */
 export interface ReferralPayment {
   amountMinor: number;
-  currency: PlanCurrency;
+  currency: CardCurrency;
   /** Paid for more than a month at once (annual subscription, a 12-month proforma). */
   longPeriod: boolean;
 }

@@ -13,7 +13,7 @@ import { AttachmentsPanel, type Attachment } from '../../invoices/[id]/attachmen
 import { ExpenseActions } from './expense-actions';
 import { RecordLock } from '@/components/record-lock';
 import { mayChangeLock } from '@/lib/record-lock';
-import { fetchMyRole } from '@/lib/tenant';
+import { fetchMyRole, fetchTenant, taxCountryOf } from '@/lib/tenant';
 import { auth } from '@/auth';
 import { ConfidentialText } from '@/components/vault/confidential-text';
 
@@ -59,7 +59,7 @@ export default async function ExpenseDetailPage(props: { params: Promise<{ id: s
     );
   }
 
-  const [role, session] = await Promise.all([fetchMyRole().catch(() => null), auth()]);
+  const [role, session, tenant] = await Promise.all([fetchMyRole().catch(() => null), auth(), fetchTenant().catch(() => null)]);
   const canLock = mayChangeLock(role, session?.user?.id, {
     person: expense.createdByUserId ?? null,
     accessLock: expense.accessLock ?? null,
@@ -78,7 +78,7 @@ export default async function ExpenseDetailPage(props: { params: Promise<{ id: s
   // Reverse charge: the amount is the net and the self-assessed VAT comes on top (as in the form).
   const reverseCharge = expense.reverseCharge && rate > 0;
   // The VAT return files it by where the supplier is (its DIČ prefix), so say which kind it is.
-  const origin = reverseCharge ? supplierOrigin({ supplierDic: expense.supplierDic ?? null, supplierCountry: null }) : null;
+  const origin = reverseCharge ? supplierOrigin({ supplierDic: expense.supplierDic ?? null, supplierCountry: null }, taxCountryOf(tenant)) : null;
   const vat = reverseCharge ? Math.round(amount * rate) / 100 : vatOfGross(amount, rate);
   const base = reverseCharge ? amount : amount - vat;
   const money = (n: number) => formatMoney(n, expense.currency, locale);
@@ -165,7 +165,7 @@ export default async function ExpenseDetailPage(props: { params: Promise<{ id: s
               </dl>
               {reverseCharge && (
                 <p className="mt-2 text-xs text-muted-foreground">
-                  {origin === 'eu' ? t('reverseChargeEu') : origin === 'third_country' ? t('reverseChargeThird') : tForm('reverseChargeLabel')}
+                  {origin === 'eu' ? t('reverseChargeEu') : origin === 'third_country' ? t('reverseChargeThird') : taxCountryOf(tenant) === 'CZ' ? tForm('reverseChargeLabel') : tForm('reverseChargeLabelGeneric')}
                 </p>
               )}
             </div>

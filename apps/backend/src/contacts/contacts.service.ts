@@ -38,6 +38,8 @@ import type { AuthenticatedUser } from "../tenancy/tenant-context.middleware";
 import { contactOwnerWidens, lockWidens, mayChangeContactOwner, mayChangeLock, visibilityError } from "../tenancy/visibility";
 import { CONTACT_SEALABLE, assertContactWrite, contactIsSealed, contactLabel, redactSealedContact } from "../vault/sealed-contacts";
 import { summarizeContactInvoices, type ContactSummaryBucket } from "./contact-summary.util";
+import { checkContactIds } from "./contact-ids";
+import { tenantTaxCountry } from "../tenants/home-currency";
 import { contactsToCsv, mapContactRows, type CsvContact, type CsvSkip } from "./contacts-csv.util";
 import { readTableFile, TableFileError } from "../common/table-file";
 import {
@@ -336,7 +338,15 @@ export class ContactsService {
     );
   }
 
-  private async insertContact(db: TenantDb, tenantId: string, dto: CreateContactDto) {
+  private async insertContact(db: TenantDb, tenantId: string, input: CreateContactDto) {
+    // A customer without a country is taken to be from the company's own one
+    // (a German company's customers are German by default, not Czech).
+    const addressCountry =
+      input.addressCountry?.toUpperCase() ??
+      tenantTaxCountry((await db.select({ country: schema.tenants.country }).from(schema.tenants).where(eq(schema.tenants.id, tenantId)))[0]);
+    const ids = checkContactIds(addressCountry, input);
+    if (!ids.ok) throw new BadRequestException({ error: "invalid_tax_id", field: ids.invalid });
+    const dto = { ...input, ico: ids.ico ?? undefined, dic: ids.dic ?? undefined };
     // tenantId is taken from the verified request context (req.user.tenantId
     // via the controller), never from client-supplied input — the DTO
     // deliberately has no tenantId field.
@@ -364,7 +374,7 @@ export class ContactsService {
         addressStreet: dto.addressStreet ?? null,
         addressCity: dto.addressCity ?? null,
         addressPostalCode: dto.addressPostalCode ?? null,
-        addressCountry: dto.addressCountry ?? "CZ",
+        addressCountry,
         isVatPayer: dto.isVatPayer ?? null,
         isPerson: dto.isPerson ?? false,
         color: dto.color ?? null,
@@ -634,6 +644,13 @@ export class ContactsService {
 
   async update(db: TenantDb, id: string, dto: UpdateContactDto) {
     const { aresVerified, ...fields } = dto;
+    if (fields.ico || fields.dic) {
+      const [current] = await db.select({ addressCountry: schema.contacts.addressCountry }).from(schema.contacts).where(eq(schema.contacts.id, id)).limit(1);
+      const ids = checkContactIds(fields.addressCountry ?? current?.addressCountry, { ico: fields.ico, dic: fields.dic });
+      if (!ids.ok) throw new BadRequestException({ error: "invalid_tax_id", field: ids.invalid });
+      if (fields.ico !== undefined) fields.ico = ids.ico;
+      if (fields.dic !== undefined) fields.dic = ids.dic;
+    }
     if (fields.ico) {
       // Keep "one contact per IČO per tenant" when the IČO is edited.
       const [clash] = await db.select({ id: schema.contacts.id }).from(schema.contacts).where(eq(schema.contacts.ico, fields.ico)).limit(1);

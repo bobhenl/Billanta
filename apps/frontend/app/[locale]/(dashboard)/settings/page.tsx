@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { Bell, BellRing, Blocks, Bot, Braces, Briefcase, Building2, Calculator, Coins, CreditCard, DatabaseBackup, Download, FileSliders, FolderInput, Gift, Globe, Hash, History, ChevronRight, KeyRound, LockKeyhole, Mail, MessageCircle, Plug, Receipt, ShieldCheck, Store, UserCog, Users, Wallet, Webhook, type LucideIcon } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import { isLegacyCountry } from '@faktur/cz-compliance';
+import { countryFeatures } from '@faktur/cz-compliance';
 import { canManage, fetchMyAccess, fetchTenant, forbiddenSettings, taxCountryOf } from '@/lib/tenant';
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -78,8 +78,8 @@ export default async function SettingsPage() {
   const hidden = new Set<string>(forbiddenSettings(access));
   if (access && !access.modules.reports) hidden.add('exports');
   if (access && !access.modules.ai) hidden.add('ai');
-  // EET is a Czech register; a pack-country company has nothing to set there.
-  if (tenant && !isLegacyCountry(taxCountryOf(tenant))) hidden.add('eet');
+  // EET is a Czech register; a Slovak or pack-country company has nothing to set there.
+  if (tenant && !countryFeatures(taxCountryOf(tenant)).eet) hidden.add('eet');
   const manager = !access || canManage(access.role);
   const groups = GROUPS.map((group) => ({ ...group, items: group.items.filter((item) => !hidden.has(item.key)) })).filter((group) => group.items.length > 0);
 

@@ -77,7 +77,7 @@ export default async function InAppFlatTaxPage() {
       : null;
   const czk = (n: number) => format.number(Math.round(n), { style: 'currency', currency: 'CZK', maximumFractionDigits: 0 });
   // The paušální režim exists only for Czech sole traders.
-  const notOsvc = tenant != null && (taxCountryOf(tenant) === 'SK' || isLegalEntityName(tenant.legalName));
+  const notOsvc = tenant != null && (taxCountryOf(tenant) !== 'CZ' || isLegalEntityName(tenant.legalName));
   const before = notOsvc ? <Banner tone="info">{t('notOsvc')}</Banner> : null;
   const after = (
     <>

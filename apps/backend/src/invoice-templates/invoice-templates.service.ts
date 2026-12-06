@@ -6,6 +6,7 @@ import { InvoicesService } from "../invoices/invoices.service";
 import { SEALED_ITEM_PLACEHOLDER, documentKeyWrap } from "@faktur/cz-compliance";
 import { assertOneDocumentKey, assertSealingAllowed, isSealed } from "../vault/sealed";
 import { AMOUNTS_SEALED, amountsSealed } from "../vault/sealed-amounts";
+import { tenantHomeCurrency } from "../tenants/home-currency";
 import type {
   BulkInvoiceDto,
   CreateInvoiceTemplateDto,
@@ -131,7 +132,7 @@ export class InvoiceTemplatesService {
     await assertSealingAllowed(db, tenantId, templateTexts(dto));
     const [template] = await db
       .insert(schema.invoiceTemplates)
-      .values({ ...templateValues(dto), name: dto.name, tenantId })
+      .values({ currency: await tenantHomeCurrency(db, tenantId), ...templateValues(dto), name: dto.name, tenantId })
       .returning();
     return template;
   }

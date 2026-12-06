@@ -52,12 +52,14 @@ export function EntriesTable({
   rows: storedRows,
   projects,
   contacts: storedContacts,
-  filtered
+  filtered,
+  home
 }: {
   rows: TimeEntry[];
   projects: Project[];
   contacts: { id: string; name: string }[];
   filtered: boolean;
+  home: string;
 }) {
   const t = useTranslations('time');
   const tList = useTranslations('invoices');
@@ -86,7 +88,7 @@ export function EntriesTable({
   const sums = useMemo(() => {
     const minutes = rows.reduce((acc, e) => acc + e.minutes, 0);
     const by = new Map<string, number>();
-    for (const e of rows) if (e.amount) by.set(e.currency ?? 'CZK', (by.get(e.currency ?? 'CZK') ?? 0) + e.amount);
+    for (const e of rows) if (e.amount) by.set(e.currency ?? home, (by.get(e.currency ?? home) ?? 0) + e.amount);
     return { minutes, amounts: [...by.entries()] };
   }, [rows]);
 
@@ -99,7 +101,7 @@ export function EntriesTable({
   const selectable = rows.filter((e) => entryState(e) === 'unbilled');
   const picked = rows.filter((e) => selected.has(e.id));
   const pickedContacts = new Set(picked.map((e) => e.contactId).filter(Boolean));
-  const pickedCurrencies = new Set(picked.map((e) => e.currency ?? 'CZK'));
+  const pickedCurrencies = new Set(picked.map((e) => e.currency ?? home));
   const needsContact = picked.length > 0 && pickedContacts.size === 0;
   const conflict = pickedContacts.size > 1 ? t('invoice.manyContacts') : pickedCurrencies.size > 1 ? t('invoice.manyCurrencies') : null;
   const pickedMinutes = picked.reduce((acc, e) => acc + e.minutes, 0);
@@ -163,7 +165,7 @@ export function EntriesTable({
       </div>
     );
 
-  const money = (e: TimeEntry) => (e.amount != null ? formatMoney(e.amount, e.currency ?? 'CZK', locale) : '–');
+  const money = (e: TimeEntry) => (e.amount != null ? formatMoney(e.amount, e.currency ?? home, locale) : '–');
 
   return (
     <div className="mt-5">
@@ -171,7 +173,7 @@ export function EntriesTable({
         <div className="sticky top-2 z-10 mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-primary/30 bg-card px-3 py-2 text-sm shadow-sm">
           <span className="font-semibold">
             {t('selected', { count: selected.size })} · {formatMinutes(pickedMinutes)} h
-            {pickedAmount > 0 && <> · {formatMoney(pickedAmount, [...pickedCurrencies][0] ?? 'CZK', locale)}</>}
+            {pickedAmount > 0 && <> · {formatMoney(pickedAmount, [...pickedCurrencies][0] ?? home, locale)}</>}
           </span>
           <InfoHint hint={t('invoice.groupHint')} className="text-xs text-muted-foreground">
             <select
@@ -334,7 +336,7 @@ export function EntriesTable({
                   <td className="whitespace-nowrap px-2 py-2.5 text-right font-mono font-semibold tabular-nums">{formatMinutes(e.minutes)}</td>
                   <td className="whitespace-nowrap px-2 py-2.5 text-right tabular-nums">
                     <span className="amount">{money(e)}</span>
-                    {e.rate != null && <div className="text-xs text-muted-foreground"><span className="amount">{formatMoney(e.rate, e.currency ?? 'CZK', locale)}</span>/h</div>}
+                    {e.rate != null && <div className="text-xs text-muted-foreground"><span className="amount">{formatMoney(e.rate, e.currency ?? home, locale)}</span>/h</div>}
                   </td>
                   <td className="px-2 py-2.5">{stateBadge(e)}</td>
                   <td className="px-2 py-2.5" onClick={(ev) => ev.stopPropagation()}>
@@ -365,7 +367,7 @@ export function EntriesTable({
         {sums.amounts.map(([c, a]) => ` · ${formatMoney(a, c, locale)}`).join('')}
       </p>
 
-      <EntryModal open={!!editing} onClose={() => setEditing(null)} projects={projects.filter((p) => !p.archived || p.id === editing?.projectId)} entry={editing} />
+      <EntryModal open={!!editing} onClose={() => setEditing(null)} projects={projects.filter((p) => !p.archived || p.id === editing?.projectId)} entry={editing} home={home} />
     </div>
   );
 }

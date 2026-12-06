@@ -98,8 +98,8 @@ interface Entry {
   icon: LucideIcon;
   /** Message key for the label (root namespace). */
   label: string;
-  /** Section in `hidden` that removes this entry. */
-  section?: string;
+  /** Section(s) in `hidden` that remove this entry. */
+  section?: string | readonly string[];
   shortcut?: string;
 }
 
@@ -121,9 +121,9 @@ const PAGES: Entry[] = [
   { key: 'templates', href: '/invoices/templates', icon: LayoutTemplate, label: 'palette.pages.templates', section: 'invoices' },
   { key: 'expenses', href: '/expenses', icon: Receipt, label: 'nav.expenses', section: 'expenses', shortcut: 'G E' },
   { key: 'reports', href: '/reports', icon: BarChart3, label: 'nav.reports' },
-  { key: 'netIncome', href: '/reports/net-income', icon: Wallet, label: 'palette.pages.netIncome', section: 'manage' },
+  { key: 'netIncome', href: '/reports/net-income', icon: Wallet, label: 'palette.pages.netIncome', section: ['manage', 'czNetIncome'] },
   { key: 'paymentAudit', href: '/reports/payment-audit', icon: SearchCheck, label: 'palette.pages.paymentAudit', section: 'manage' },
-  { key: 'taxReturn', href: '/reports/tax-return', icon: FileStack, label: 'palette.pages.taxReturn' },
+  { key: 'taxReturn', href: '/reports/tax-return', icon: FileStack, label: 'palette.pages.taxReturn', section: 'taxReturn' },
   { key: 'flatTax', href: '/dashboard/calculators/flat-tax', icon: Scale, label: 'palette.pages.flatTax', section: 'czFlatTax' },
   { key: 'bank', href: '/bank', icon: Landmark, label: 'nav.bank', section: 'bank', shortcut: 'G B' },
   { key: 'bankRules', href: '/bank/rules', icon: ListFilter, label: 'bankRules.title', section: 'bank' },
@@ -178,7 +178,7 @@ const SECTIONS: (Entry & { parent: string })[] = [
   { key: 'cardPayments', href: '/settings/payment-methods', icon: CreditCard, label: 'palette.sections.cardPayments', parent: 'settings.hub.items.paymentMethods.title', section: 'manage' },
   { key: 'webhooks', href: '/settings/integrations', icon: Webhook, label: 'palette.sections.webhooks', parent: 'settings.hub.items.integrations.title', section: 'integrations' },
   { key: 'calendar', href: '/settings/integrations', icon: Webhook, label: 'palette.sections.calendar', parent: 'settings.hub.items.integrations.title', section: 'integrations' },
-  { key: 'epo', href: '/settings/exports#epo', icon: Download, label: 'palette.sections.epo', parent: 'settings.hub.items.exports.title', section: 'exports' },
+  { key: 'epo', href: '/settings/exports#epo', icon: Download, label: 'palette.sections.epo', parent: 'settings.hub.items.exports.title', section: ['exports', 'czFilings'] },
   { key: 'bankConnections', href: '/bank', icon: Landmark, label: 'palette.sections.bankConnections', parent: 'nav.bank', section: 'bank' },
   { key: 'exchangeRate', href: '/settings/invoices#exchange-rate', icon: FileSliders, label: 'palette.sections.exchangeRate', parent: 'settings.hub.items.invoices.title', section: 'manage' },
   { key: 'twoFactor', href: '/settings/security#two-factor', icon: ShieldCheck, label: 'settings.security.twoFactorTitle', parent: 'settings.hub.items.security.title' },
@@ -239,7 +239,7 @@ export function CommandPalette({ hidden = [] }: { hidden?: string[] }) {
   const [loading, setLoading] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
-  const isHidden = useCallback((section?: string) => Boolean(section && hidden.includes(section)), [hidden]);
+  const isHidden = useCallback((section?: string | readonly string[]) => [section ?? []].flat().some((s) => hidden.includes(s)), [hidden]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {

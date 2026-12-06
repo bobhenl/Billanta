@@ -55,8 +55,25 @@ CZ/SK and is only used by CZ/SK code paths.
   currency use the ECB cross rate (`home-rates.ts`).
 - Invoice form: the pack's VAT rates in force today and its standard rate as
   the default; due-date holiday warning from the pack's holidays; Czech
-  reverse charge codes (§ 92a) are not offered; new documents default to
-  English.
+  reverse charge codes (§ 92a) are offered to CZ companies only (not SK, not
+  packs); new documents default to English.
+- Drafts, API and AI drafts, templates, recurring invoices, time-tracking
+  invoices, expenses and the guest invoice default to the home currency, the
+  document language and the standard rate of the tax country, not CZK, Czech
+  and 21 %. Rates are date-aware (SK 23 / 19 / 5 % since 2025, the old set
+  before).
+- Contacts: a customer's IDs are checked against the customer's own country
+  (`contacts/contact-ids.ts`): CZ/SK need an 8-digit IČO, a pack country goes
+  through its checksum, a country without a pack is taken as typed. A
+  customer without a country gets the company's tax country. ARES/RPO lookup
+  is offered only for CZ/SK customers.
+- PDF and e-mail placeholders: numbers and dates follow the document language
+  (`common/doc-format.ts`: cs-CZ, sk-SK, en-GB with "5 Oct 2026"), not cs-CZ.
+- Public profile orders are priced in the home currency of the tax country
+  (`get_public_profile` returns `tax_country`; it falls back to the address
+  until `rls-policies.sql` is re-applied on deploy).
+- Invoice list VAT filter offers the tax country's rates; time tracking
+  defaults projects and rates to the home currency.
 - PDF: the pack's ID labels and extra IDs, the small-business note
   (e.g. § 19 UStG), EU reverse charge wording when the buyer is in another EU
   country and has a VAT ID, EPC QR for EUR, no SPAYD / PAY by square / QR
@@ -76,9 +93,13 @@ CZ/SK and is only used by CZ/SK code paths.
 | Pohoda / Money S3 XML | `exports.controller.ts`, export picker | refused, buttons hidden |
 | ISDOC | invoice detail, e-mail attachment, `invoices.service.ts` | refused; menu entry and attachment skipped |
 | SPAYD, QR Faktura, PAY by square | PDF, public page | `paymentQrSchemeFor` |
-| Datová schránka, EET | company form, settings hub | hidden |
-| Tax deadlines, tax return nudge, ČNB FX card, flat tax link | dashboard, reports | hidden; `relevantTaxDeadlineKinds` returns [] |
-| Tax advances, OSVČ annual, flat tax calculator | company form, palette | hidden |
+| Czech forms (DPHDP3, KH, SH, DPFO…) | `exports.controller.ts` `czTenant` | CZ only, an SK company gets `country_not_supported` too |
+| Datová schránka | company form | `countryFeatures().dataBox` (CZ only) |
+| EET | settings hub, EET page, `eet.service.ts` | CZ only; the service sends nothing once the company moved out of CZ |
+| VAT filing reminders | `vat-filing-reminders.ts`, notification settings | CZ/SK only |
+| Tax deadlines, tax return nudge, ČNB FX card, flat tax link | dashboard, reports, weekly digest | hidden; `relevantTaxDeadlineKinds` returns [], the digest skips them |
+| ISDOC | e-mail settings toggle and preview | hidden for packs |
+| Tax advances, OSVČ annual, flat tax calculator, net income | company form, palette, reports | hidden (net income only for a CZK home) |
 
 Contact lookup (ARES for a Czech customer) stays: it depends on the buyer's
 country, not the company's.
@@ -88,28 +109,85 @@ country, not the company's.
 - **PDF labels**: invoices print in cs / sk / en only. A DE or PL company
   issues in English until de / pl document labels exist
   (`invoice-pdf.service.ts` label tables, `DocLanguage`).
-- **Contacts**: the contact IČO field still accepts 8 digits only; a foreign
-  buyer's VAT ID goes into DIČ. Foreign company IDs need a `tax_ids` column on
-  contacts.
-- **Public profile orders** take the currency from `address_country`,
-  because `get_public_profile` does not return `tenants.country`. A CZ company
-  with a foreign address would show the pack currency there. Needs the SQL
-  function to return the tax country.
-- **Settings → E-mails** still offers "attach ISDOC"; the backend skips it
-  for packs, but the toggle should hide.
-- **VAT rates by subdivision** (US states, CA provinces) are not chosen
-  automatically; the company picks the rate by hand.
+- **Contacts** keep one company ID (`ico`) and one VAT ID (`dic`); a third
+  foreign ID (e.g. DE Handelsregister) has no column on contacts.
+- **VAT rates by subdivision** (US states, CA provinces, ES Canarias, PT
+  Açores/Madeira) are not chosen automatically; the company picks the rate.
+- **Currencies without cents** (HUF, ISK, JPY) and with three decimals (BHD,
+  OMR) print with two decimals; amounts are stored with two.
+- **Tax rounding** follows the CZ/SK code for every country; the packs'
+  own rounding rules (JP: once per rate per invoice) were not checked
+  against it.
 - **Holiday names**: pack holidays have dates only, so the due-date warning
   names the country instead of the holiday.
-- **Number formats and the dashboard money formatting** follow the UI locale,
-  not the country. Fine for now.
+- **Dashboard money formatting** follows the UI locale, not the country.
+  PDFs follow the document language (cs / sk / en).
 - **PL NIP** is stored without the `PL` prefix (the pack normalises it); the
   PDF prints the VAT ID with the prefix only if the pack's VAT field keeps it.
-- Found on the way, CZ/SK behaviour left untouched on purpose:
-  - the invoice form offers 21 / 12 / 0 % to Slovak companies too
-    (`invoice-form.tsx`, `VAT_RATES`), while SK rates are 23 / 19 / 5 % since
-    2025; `vatRateChoices('SK', …)` already knows the right ones;
-  - time tracking bills Slovak companies 21 % VAT.
+- **English documents of CZ/SK companies** now print English numbers and
+  dates ("1,234.50 EUR", "5 Oct 2026") instead of Czech ones. Intended.
+- Email/variable previews (`apps/frontend/lib/template-vars.ts`
+  `sampleValues`) are a Czech sample on purpose (CZK, Czech names).
+- The frontend has no test runner, so the UI gating above was typechecked,
+  not mutation-tested. The backend rules all have tests.
+
+## Readiness per pack (2026-12-06)
+
+"Safe" = a company can sign up (once its code is in `EXTRA_COUNTRIES`) and
+issue an invoice that is correct today: tax IDs, rates, reverse charge and
+small-business notes from the pack, VAT in the home currency when an exchange
+rate is set, an English PDF. No pack has been reviewed by a native accountant
+(`supportLevel: 'pack'`, see each pack's `caveats`); do that before marketing
+a country.
+
+Computed from the pack data (`einvoicing` mandates in force for B2B/B2C,
+`invoice.language.required`), plus the pack caveats.
+
+**Safe to open now**
+
+| Pack | Notes |
+|---|---|
+| AT | No B2B mandate before ViDA. Recipient UID above 10 000 EUR gross is not enforced. |
+| CY, MT | No mandate. Wording of the small-business note is ours. |
+| DE | Paper/PDF still allowed: issuing e-invoices is mandatory from 2027-01-01 for turnover > 800 000 EUR and 2028 for all, so open now for small companies and build XRechnung/ZUGFeRD (below) during 2027. Regional holidays missing. |
+| DK | No sending mandate; the bookkeeping act wants a registered digital bookkeeping system (turnover > 300 000 DKK) – Billanta is not registered, so it is invoicing only. |
+| EE, FI, IE, LV, LU, NL, SE | No mandate in force (LV, LU from 2028, NL 2030). LT also fine for invoicing; i.SAF reporting stays with the accountant. |
+| GB | Invoicing fine; MTD VAT returns need HMRC recognition (not offered). |
+| CH, LI | Fine; Swiss QR-bill reference (QRR) is not supported, so no QR. Cantonal holidays missing. |
+| AU, NZ | Fine; state/regional holidays missing. |
+| HK | No indirect tax; invoice content is common practice. |
+
+**Open with care** (works, but something important is manual)
+
+| Pack | What is missing |
+|---|---|
+| US, CA | Sales tax / GST-HST-PST by state or province is picked by hand. |
+| IS | No ISK minor unit on the PDF; payment by bank claim (krafa) not possible. |
+| BH, QA | No mandate in the pack; QA has no VAT yet. Arabic not required by the pack data – check locally. |
+| SG | InvoiceNow reporting is required for new voluntary GST registrants (since 2025-11 / 2026-04); fine for others. |
+| AE | Peppol e-invoicing from 2027-01-01 (large) / 2027-07-01 (others). Opening now gives a few months only. |
+| NO | Peppol (ELMA) sending from 2027-01-01. Do not open without Peppol. |
+
+**Not ready** (a company cannot issue a compliant invoice with Billanta today)
+
+| Pack | Blocker |
+|---|---|
+| PL | KSeF clearance mandatory since 2026-02-01 / 2026-04-01. |
+| HU | NAV Online Számla real-time reporting of every invoice. |
+| IT | SdI clearance (FatturaPA) for all B2B and B2C. |
+| RO | RO e-Factura clearance (SPV), B2B and B2C. |
+| GR | myDATA real-time reporting (MARK number on the invoice); B2B clearance since 2026. |
+| HR | Fiskalizacija 2.0 since 2026-01-01; Croatian language required. |
+| BE | Peppol B2B mandatory since 2026-01-01; nl / fr / de language required. |
+| FR | French language required; e-invoicing through a PA from 2026-09-01 (large) and 2027-09-01 (SMEs). |
+| ES | SII / TicketBAI for some taxpayers now, VERI*FACTU software rules from 2027-01-01 (companies) and 2027-07-01 (autónomos). |
+| PT | Certified invoicing software, series registration (ATCUD) and e-fatura reporting; Portuguese required. |
+| SA | ZATCA FATOORA clearance; Arabic required. |
+| OM, TH, BG, SI | Invoice language required (ar, th, bg, sl) which the PDF cannot print yet. OM adds Peppol from 2027-04. |
+| JP | Qualified invoice system: tax rounding and the registration number need a native check; no Japanese PDF. |
+
+Countries safe to open today: **AT, CY, DE (small companies), DK, EE, FI,
+IE, LT, LU, LV, MT, NL, SE, GB, CH, LI, AU, NZ, HK.**
 
 ## What each bigger market still needs
 
@@ -165,5 +243,19 @@ get, so they are documented, not built.
 for PLN, HUF, RON, GBP, CHF, SEK, NOK, DKK and USD. They are derived from the
 EUR prices at fixed reference rates and moved to local price points; a spec
 keeps them within 10 % of EUR and the two copies equal. Nothing shows them
-until the flag is on, and checkout still charges CZK / EUR only: Stripe needs
-the prices first.
+until the flag is on.
+
+Card checkout is ready for them: with `PLAN_EXTRA_CURRENCIES=1` (backend)
+and `NEXT_PUBLIC_PLAN_EXTRA_CURRENCIES=1` (frontend build) the billing panel
+offers every currency the backend returns in `prices`, Checkout and the
+monthly/yearly switch send the proposed price as inline `price_data` (no
+Stripe Price objects needed), the webhook stores the currency, and referral
+rewards convert it through EUR at the reference rate. Before flipping it:
+
+- approve the price table;
+- enable the currencies in the Stripe account (and in the payment method
+  configuration, if one is set) – Stripe must support settlement for them;
+- add-ons and credit packs stay CZK / EUR only: a subscription in another
+  currency cannot add card add-ons (the backend refuses, the panel hides the
+  button) until add-on prices exist in that currency;
+- bank transfer (proformas) stays CZK only.

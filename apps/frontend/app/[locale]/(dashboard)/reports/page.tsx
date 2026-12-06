@@ -7,6 +7,7 @@ import { canManage, fetchHomeCurrency, fetchMyAccess, fetchTaxModelAccess } from
 import { PERIOD_PRESETS, presetRange, type PeriodPreset } from '@/lib/period-presets';
 import { inAppCalculatorPath } from '@/lib/public-tools';
 import { isLegalEntityName } from '@/lib/tax-deadlines';
+import { countryFeatures } from '@faktur/cz-compliance';
 import { fetchTenant, taxCountryOf, type TenantSettings } from '@/lib/tenant';
 import { PeriodReport } from '../dashboard/period-report';
 import type { Usage } from '@/lib/usage-defaults';
@@ -51,7 +52,10 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
   }
 
   // Only the backend knows who is linked to a partner; owners and admins skip the request.
-  const seesNetIncome = !!access && (canManage(access.role) || (await fetchTaxModelAccess()) !== null);
+  // The after-tax model is Czech (paušál, ČSSZ, ZP) and counts in CZK.
+  const home = await fetchHomeCurrency();
+  const seesNetIncome = home === 'CZK' && !!access && (canManage(access.role) || (await fetchTaxModelAccess()) !== null);
+  const taxReturn = countryFeatures(tenant ? taxCountryOf(tenant) : 'CZ').selfEmployedTaxTools;
 
   const link =
     'inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-full border border-border bg-card px-3 text-sm font-semibold text-primary transition-colors hover:bg-accent';
@@ -80,15 +84,17 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
               {t('paymentAuditLink')}
             </Link>
           )}
-          <Link href="/reports/tax-return" className={link}>
-            {t('taxReturnLink')}
-          </Link>
+          {taxReturn && (
+            <Link href="/reports/tax-return" className={link}>
+              {t('taxReturnLink')}
+            </Link>
+          )}
           <Link href="/settings/exports" className={link}>
             {t('exportsLink')}
           </Link>
         </nav>
       </div>
-      <PeriodReport key={preset} initial={stats} initialPreset={preset} usage={usage} savedKpis={config?.reportKpis ?? null} home={await fetchHomeCurrency()} />
+      <PeriodReport key={preset} initial={stats} initialPreset={preset} usage={usage} savedKpis={config?.reportKpis ?? null} home={home} />
     </div>
   );
 }

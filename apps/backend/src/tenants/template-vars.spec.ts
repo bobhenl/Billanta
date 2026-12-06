@@ -40,6 +40,14 @@ describe("template vars", () => {
     );
   });
 
+  it("writes the dates in the document's language", () => {
+    const invoice = { invoiceNumber: "1", variableSymbol: null, issueDate: new Date("2026-10-01T10:00:00Z"), dueDate: new Date("2026-10-15T10:00:00Z"), publicToken: "tok" };
+    const plain = (s: string | undefined) => s?.replace(/[\u00a0\u202f]/g, " ");
+    expect(plain(templateValues(tenant, invoice).due_date)).toBe("15. 10. 2026");
+    expect(templateValues(tenant, { ...invoice, language: "en" }).due_date).toBe("15 Oct 2026");
+    expect(templateValues(tenant, { ...invoice, language: "en" }, null, new Date("2026-10-03T10:00:00Z")).today).toBe("3 Oct 2026");
+  });
+
   it("puts the readable short links in {link} and {portal_link}", () => {
     const invoice = { invoiceNumber: "2026-0001", variableSymbol: null, issueDate: null, dueDate: null, publicToken: "0f8fad5b-d9cb-469f-a165-70867728950e", publicKey: "aZ09bY18cX27" };
     const contact = { legalName: "Novák", ico: null, portalToken: "33333333-3333-4333-8333-333333333333", portalKey: "Qw12Er34Ty56" };

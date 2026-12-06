@@ -59,9 +59,11 @@ export default async function TaxReturnPage({ searchParams }: { searchParams: Pr
         </Banner>
       );
     }
+    // Czech and Slovak income tax only; another tax country gets a plain note, not an error.
+    const unsupported = error instanceof ApiError && error.body.includes('country_not_supported');
     return (
-      <Banner tone={error instanceof NoTenantError ? 'info' : 'err'} className="mt-6">
-        {t(error instanceof NoTenantError ? 'noTenant' : error instanceof ApiError && error.status === 503 ? 'ratesUnavailable' : 'loadError')}
+      <Banner tone={error instanceof NoTenantError || unsupported ? 'info' : 'err'} className="mt-6">
+        {t(error instanceof NoTenantError ? 'noTenant' : unsupported ? 'notSupported' : error instanceof ApiError && error.status === 503 ? 'ratesUnavailable' : 'loadError')}
       </Banner>
     );
   }

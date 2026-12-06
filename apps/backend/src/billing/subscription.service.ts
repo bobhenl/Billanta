@@ -15,18 +15,16 @@ import * as schema from "../../drizzle/schema";
 import { assertBusinessBuyer, businessBuyerStatus } from "./business-buyer";
 import { platformBillingEntity, proformaAmounts, proformaIdentifiers, proformaSpayd, type ProformaMonths } from "./bank-transfer";
 import { planSummary } from "./plan-access";
+import { cardPeriodPriceMinor, cardPricesMinor, isExtraPlanCurrency, offeredCardCurrency, type CardCurrency } from "./plan-currencies";
 import {
   BANK_TRANSFER_SURCHARGE_PERCENT,
   CARD_TRIAL_DAYS,
-  PLAN_PRICES_MINOR,
   addonPeriodPriceMinor,
   cardTrialEnabled,
   isPaidPlan,
-  periodPriceMinor,
   transferPricesMinor,
   type BillingInterval,
   type PaidPlan,
-  type PlanCurrency,
 } from "./plans";
 import { STRIPE_CLIENT } from "./stripe-client.provider";
 import { cardAddonItems, stripeSubscriptionDetails, subscriptionItem } from "./stripe-subscription";
@@ -108,7 +106,7 @@ export class SubscriptionService {
           : null,
       hasStripeCustomer: Boolean(t.stripeCustomerId),
       // Card subscription prices (the headline) and the dearer bank-transfer ones.
-      prices: PLAN_PRICES_MINOR,
+      prices: cardPricesMinor(),
       transferPrices: transferPricesMinor(),
       transferSurchargePercent: BANK_TRANSFER_SURCHARGE_PERCENT,
       card: { enabled: this.stripeConfigured },
@@ -146,9 +144,11 @@ export class SubscriptionService {
     db: TenantDb,
     tenantId: string,
     email: string | undefined,
-    input: { plan: PaidPlan; interval: BillingInterval; currency: PlanCurrency; locale?: string },
+    input: { plan: PaidPlan; interval: BillingInterval; currency: CardCurrency; locale?: string },
   ): Promise<{ url: string }> {
     if (!this.stripeConfigured) throw new ServiceUnavailableException("billing_not_configured");
+    // PLN, HUF and the rest stay unpriced until PLAN_EXTRA_CURRENCIES=1.
+    if (!offeredCardCurrency(input.currency)) throw new BadRequestException("currency_not_offered");
     const t = await this.tenant(db, tenantId);
     const current = planSummary(t, new Date());
     // A second subscription would bill twice; changes go through the portal.
@@ -168,7 +168,7 @@ export class SubscriptionService {
           quantity: 1,
           price_data: {
             currency: input.currency.toLowerCase(),
-            unit_amount: periodPriceMinor(input.plan, input.currency, input.interval),
+            unit_amount: cardPeriodPriceMinor(input.plan, input.currency, input.interval),
             recurring: { interval: input.interval },
             product_data: { name: PRODUCT_NAMES[input.plan] },
           },
@@ -348,18 +348,21 @@ export class SubscriptionService {
     if (item.price.recurring?.interval === interval) throw new ConflictException("same_interval");
     const metaPlan = sub.metadata?.plan;
     const plan = isPaidPlan(metaPlan) ? metaPlan : t.subscriptionPlan;
-    const currency = item.price.currency.toUpperCase();
-    if (!isPaidPlan(plan) || (currency !== "CZK" && currency !== "EUR")) throw new BadRequestException("subscription_not_changeable");
+    const currency = offeredCardCurrency(item.price.currency);
+    if (!isPaidPlan(plan) || !currency) throw new BadRequestException("subscription_not_changeable");
     const productOf = (i: Stripe.SubscriptionItem) => (typeof i.price.product === "string" ? i.price.product : i.price.product.id);
     // Stripe wants one interval per subscription, so add-on items move with the plan.
-    const addonItems = cardAddonItems(sub).map((a) => {
+    const addons = cardAddonItems(sub);
+    // Add-ons have no prices in the extra currencies, so they cannot be on such a subscription; refuse rather than misprice.
+    if (addons.length && isExtraPlanCurrency(currency)) throw new BadRequestException("subscription_not_changeable");
+    const addonItems = addons.map((a) => {
       const addonItem = sub.items.data.find((i) => i.id === a.stripeItemId)!;
       return {
         id: a.stripeItemId,
         price_data: {
           currency: item.price.currency,
           product: productOf(addonItem),
-          unit_amount: addonPeriodPriceMinor(a.addon, currency, interval),
+          unit_amount: addonPeriodPriceMinor(a.addon, currency as "CZK" | "EUR", interval),
           recurring: { interval },
         },
       };
@@ -371,7 +374,7 @@ export class SubscriptionService {
           price_data: {
             currency: item.price.currency,
             product: productOf(item),
-            unit_amount: periodPriceMinor(plan, currency, interval),
+            unit_amount: cardPeriodPriceMinor(plan, currency, interval),
             recurring: { interval },
           },
         },

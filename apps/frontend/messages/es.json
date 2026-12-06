@@ -884,7 +884,10 @@
         "plan_required": "Esta acción requiere un plan superior."
       },
       "icoLabel": "Número de identificación (IČO)",
-      "dicLabel": "NIF-IVA"
+      "dicLabel": "NIF-IVA",
+      "reverseChargeLabelGeneric": "Inversión del sujeto pasivo",
+      "reverseChargeHintGeneric": "Introduzca el importe sin IVA. Usted declara y deduce el IVA en su propia declaración.",
+      "reverseChargeRequiredHintGeneric": "Con inversión del sujeto pasivo, guarde el NIF-IVA del proveedor y el número del documento."
     },
     "noTenant": "Primero configure su empresa.",
     "loadError": "No se han podido cargar los gastos",
@@ -1348,7 +1351,10 @@
       "vatSuggestYes": "El registro lo incluye como sujeto pasivo de IVA. ¿Cambiar a “Sí”?",
       "vatSuggestNo": "El registro no lo incluye como sujeto pasivo de IVA. ¿Cambiar a “No”?",
       "contactPerson": "Persona de contacto",
-      "moreDetails": "Más datos"
+      "moreDetails": "Más datos",
+      "companyId": "Número de registro",
+      "vatId": "NIF-IVA",
+      "taxIdInvalid": "Este número no coincide con el formato del país del cliente."
     },
     "detail": {
       "title": "Detalle del contacto",
@@ -2698,7 +2704,11 @@
         "hintEur": "Cómo se convierte a EUR un importe en moneda extranjera. El tipo se guarda con el documento al emitirlo y ya no cambia.",
         "ecbDailyHint": "El tipo de referencia del BCE del día anterior al devengo (§ 26(1) de la Ley eslovaca del IVA). La ley eslovaca no prevé un tipo anual fijo.",
         "noneHintEcb": "El documento no mostrará la conversión a EUR. El tipo del BCE se guarda igualmente para sus informes.",
-        "nonePayerEcb": "Un sujeto pasivo de IVA debe indicar el IVA en euros en la factura (§ 74(1)(i) de la Ley eslovaca del IVA), por lo que esta opción no está disponible. Las facturas se emiten con el tipo del BCE."
+        "nonePayerEcb": "Un sujeto pasivo de IVA debe indicar el IVA en euros en la factura (§ 74(1)(i) de la Ley eslovaca del IVA), por lo que esta opción no está disponible. Las facturas se emiten con el tipo del BCE.",
+        "hintPack": "Cómo se convierte un importe en divisa a {home}. El tipo se guarda con el documento al emitirlo y ya no cambia.",
+        "ecbDailyHintPack": "El tipo de referencia del BCE del día (un tipo cruzado para monedas fuera del euro). Si su país exige otro tipo, como el del banco central, escríbalo en el documento.",
+        "nonePayerPack": "Un sujeto pasivo debe indicar el IVA en {home} en la factura (artículo 230 de la Directiva del IVA), así que esta opción no está disponible. Las facturas usan el tipo del BCE.",
+        "noneHintPack": "El documento no mostrará la conversión a {home}. El tipo del BCE se guarda igualmente para sus informes."
       },
       "groups": {
         "items": "Conceptos",
@@ -3907,7 +3917,8 @@
         "eet_record_not_pending": "El registro ya está resuelto.",
         "eet_record_not_found": "Registro no encontrado.",
         "invalid_body": "Datos no válidos."
-      }
+      },
+      "czOnly": "EET es el registro checo de ventas. No se aplica a una empresa que tributa en otro país."
     },
     "payoutImports": {
       "title": "Pagos de plataformas",
@@ -4234,7 +4245,8 @@
       "cardBody": "Tarjeta, Apple Pay o Google Pay. Se renueva sola y puede cancelarla aquí con un clic.",
       "transferTitle": "Transferencia bancaria – sin renovación automática",
       "transferBody": "Una factura proforma con código QR para un mes o un año por adelantado, un {percent} % más cara. Le enviamos un recordatorio antes de que termine el periodo.",
-      "transferPrice": "Por transferencia {price} / mes ({total})"
+      "transferPrice": "Por transferencia {price} / mes ({total})",
+      "currency": "Moneda"
     },
     "terms": {
       "renewYearly": "La suscripción se renueva automáticamente cada año al mismo precio hasta que la cancele.",
@@ -6236,6 +6248,11 @@
           "0": "Alquiler",
           "1": "Anticipos de gastos"
         }
+      },
+      "units": {
+        "hour": "h",
+        "month": "mes",
+        "piece": "ud."
       }
     }
   },
@@ -7507,7 +7524,8 @@
       "accountWithCode": "Número de cuenta / código de banco",
       "paymentLabel": "Nombre del método de pago",
       "paymentInstructions": "Dónde pagar",
-      "swift": "SWIFT (BIC)"
+      "swift": "SWIFT (BIC)",
+      "country": "País del proveedor"
     },
     "hints": {
       "vatPayer": "Márquelo solo si está registrado a efectos del IVA. La factura mostrará entonces el IVA, la fecha de devengo y el desglose por tipos.",
@@ -13535,7 +13553,8 @@
         }
       ],
       "disclaimer": "Los tipos, límites y plazos se basan en las leyes checa y eslovaca del impuesto sobre la renta y en los códigos de procedimiento tributario del año correspondiente. La información es orientativa y no sustituye a un asesor fiscal."
-    }
+    },
+    "notSupported": "La base de la declaración de la renta solo sigue por ahora las normas checas y eslovacas."
   },
   "newsletter": {
     "signup": {

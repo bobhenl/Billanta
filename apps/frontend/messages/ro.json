@@ -884,7 +884,10 @@
         "plan_required": "Această acțiune necesită un plan superior."
       },
       "icoLabel": "Cod de identificare (IČO)",
-      "dicLabel": "Cod de TVA"
+      "dicLabel": "Cod de TVA",
+      "reverseChargeLabelGeneric": "Taxare inversă",
+      "reverseChargeHintGeneric": "Introduceți suma fără TVA. Declarați și deduceți TVA-ul chiar dumneavoastră în decontul de TVA.",
+      "reverseChargeRequiredHintGeneric": "La taxarea inversă păstrați codul de TVA al furnizorului și numărul documentului."
     },
     "noTenant": "Configurați mai întâi firma.",
     "loadError": "Cheltuielile nu au putut fi încărcate",
@@ -1348,7 +1351,10 @@
       "vatSuggestYes": "Registrul îl indică drept plătitor de TVA. Setați „Da”?",
       "vatSuggestNo": "Registrul nu îl indică drept plătitor de TVA. Setați „Nu”?",
       "contactPerson": "Persoană de contact",
-      "moreDetails": "Mai multe detalii"
+      "moreDetails": "Mai multe detalii",
+      "companyId": "Număr de înregistrare",
+      "vatId": "Cod de TVA",
+      "taxIdInvalid": "Acest număr nu corespunde formatului țării clientului."
     },
     "detail": {
       "title": "Detalii contact",
@@ -2698,7 +2704,11 @@
         "hintEur": "Cum se convertește o sumă în valută în EUR. Cursul se salvează împreună cu documentul la emitere și nu se mai schimbă după aceea.",
         "ecbDailyHint": "Cursul de referință BCE din ziua anterioară faptului generator (§ 26 alin. (1) din legea slovacă a TVA). Legea slovacă nu are un curs anual fix.",
         "noneHintEcb": "Documentul nu va afișa conversia în EUR. Cursul BCE se salvează totuși pentru rapoartele dumneavoastră.",
-        "nonePayerEcb": "Un plătitor de TVA trebuie să menționeze TVA-ul în euro pe factură (§ 74 alin. (1) lit. i) din legea slovacă a TVA), așa că această opțiune nu este disponibilă. Facturile se emit cu cursul BCE."
+        "nonePayerEcb": "Un plătitor de TVA trebuie să menționeze TVA-ul în euro pe factură (§ 74 alin. (1) lit. i) din legea slovacă a TVA), așa că această opțiune nu este disponibilă. Facturile se emit cu cursul BCE.",
+        "hintPack": "Cum se convertește o sumă în valută în {home}. Cursul se salvează cu documentul la emitere și nu se mai schimbă.",
+        "ecbDailyHintPack": "Cursul de referință BCE din ziua respectivă (curs încrucișat pentru monedele din afara euro). Dacă legea cere alt curs, de exemplu al BNR, introduceți-l manual în document.",
+        "nonePayerPack": "Plătitorul de TVA trebuie să indice TVA-ul pe factură în {home} (art. 230 din Directiva TVA), deci opțiunea nu este disponibilă. Facturile se emit cu cursul BCE.",
+        "noneHintPack": "Documentul nu va afișa conversia în {home}. Cursul BCE se salvează oricum pentru rapoarte."
       },
       "groups": {
         "items": "Articole",
@@ -3907,7 +3917,8 @@
         "eet_record_not_pending": "Înregistrarea este deja rezolvată.",
         "eet_record_not_found": "Înregistrarea nu a fost găsită.",
         "invalid_body": "Date nevalide."
-      }
+      },
+      "czOnly": "EET este registrul ceh de vânzări. Nu se aplică unei firme impozitate în altă țară."
     },
     "payoutImports": {
       "title": "Plăți de la platforme",
@@ -4234,7 +4245,8 @@
       "cardBody": "Card, Apple Pay sau Google Pay. Se reînnoiește singur și îl puteți anula aici dintr-un clic.",
       "transferTitle": "Transfer bancar – fără reînnoire automată",
       "transferBody": "O proformă cu cod QR pentru o lună sau un an în avans, cu {percent} % mai scump. Vă trimitem un reminder înainte de sfârșitul perioadei.",
-      "transferPrice": "Prin transfer {price} / lună ({total})"
+      "transferPrice": "Prin transfer {price} / lună ({total})",
+      "currency": "Monedă"
     },
     "terms": {
       "renewYearly": "Abonamentul se reînnoiește automat în fiecare an la același preț, până când îl anulați.",
@@ -6236,6 +6248,11 @@
           "0": "Chirie",
           "1": "Avansuri pentru utilități"
         }
+      },
+      "units": {
+        "hour": "ore",
+        "month": "lună",
+        "piece": "buc."
       }
     }
   },
@@ -7507,7 +7524,8 @@
       "accountWithCode": "Număr de cont / cod bancă",
       "paymentLabel": "Denumirea metodei de plată",
       "paymentInstructions": "Unde se plătește",
-      "swift": "SWIFT (BIC)"
+      "swift": "SWIFT (BIC)",
+      "country": "Țara furnizorului"
     },
     "hints": {
       "vatPayer": "Bifați doar dacă sunteți înregistrat în scopuri de TVA. Factura va afișa atunci TVA-ul, data faptului generator și defalcarea pe cote.",
@@ -13535,7 +13553,8 @@
         }
       ],
       "disclaimer": "Cotele, plafoanele și termenele urmează legile cehe și slovace privind impozitul pe venit și codurile de procedură fiscală pentru anul respectiv. Informațiile sunt orientative și nu înlocuiesc un consultant fiscal."
-    }
+    },
+    "notSupported": "Baza pentru declarația fiscală urmează deocamdată doar regulile cehe și slovace."
   },
   "newsletter": {
     "signup": {

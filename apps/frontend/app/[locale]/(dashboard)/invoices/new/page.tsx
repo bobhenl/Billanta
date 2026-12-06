@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { Banner } from '@/components/banner';
+import { standardVatRate } from '@faktur/cz-compliance';
 import { apiFetch } from '@/lib/api-client';
+import { fetchTenant, taxCountryOf } from '@/lib/tenant';
 import { TEMPLATE_PRESETS } from '../templates/presets';
 import { ConfidentialInvoiceForm } from './confidential-invoice-form';
 import { UUID, loadContact, loadFormContext } from './load';
@@ -58,7 +60,12 @@ async function loadTemplate(params: {
 }): Promise<{ template: InvoiceTemplate | null; templateId: string | null }> {
   const preset = TEMPLATE_PRESETS.find((p) => p.key === params.preset);
   if (preset) {
-    const t = await getTranslations(`templates.presets.${preset.key}`);
+    const [t, tUnit, tenant] = await Promise.all([
+      getTranslations(`templates.presets.${preset.key}`),
+      getTranslations('templates.presets.units'),
+      fetchTenant().catch(() => null)
+    ]);
+    const standard = standardVatRate(taxCountryOf(tenant), new Date().toISOString().slice(0, 10)) ?? 0;
     return {
       templateId: null,
       template: {
@@ -66,7 +73,13 @@ async function loadTemplate(params: {
         contact: await loadContact(params.contact),
         documentType: preset.documentType,
         dueInDays: preset.dueInDays,
-        items: preset.items.map((item, i) => ({ ...item, description: t(`items.${i}`), discountPercent: 0 }))
+        items: preset.items.map((item, i) => ({
+          ...item,
+          unit: item.unit ? tUnit(item.unit) : '',
+          vatRate: item.vatRate === 'standard' ? standard : 0,
+          description: t(`items.${i}`),
+          discountPercent: 0
+        }))
       }
     };
   }

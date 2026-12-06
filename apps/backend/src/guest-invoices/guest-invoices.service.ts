@@ -1,3 +1,4 @@
+import { homeCurrencyForCountry } from "@faktur/cz-compliance";
 import { Injectable } from "@nestjs/common";
 import { z } from "zod";
 import * as schema from "../../drizzle/schema";
@@ -42,7 +43,10 @@ export const guestInvoiceSchema = z.object({
   issueDate: date,
   taxableSupplyDate: date.optional(),
   dueDate: date.optional(),
-  currency: z.string().regex(/^[A-Z]{3}$/).default("CZK"),
+  /** The supplier's tax country; missing = SK for a Slovak document, else CZ. */
+  country: z.enum(["CZ", "SK"]).optional(),
+  /** Missing = the supplier country's home currency. */
+  currency: z.string().regex(/^[A-Z]{3}$/).optional(),
   paymentMethod: z.enum(["bank_transfer", "cash", "card", "cash_on_delivery", "other"]).default("bank_transfer"),
   /** Printed instead of the method's own name, e.g. "PayPal" on top of "other" (same as a tenant's custom method). */
   paymentMethodLabel: optionalText(60),
@@ -105,7 +109,9 @@ export class GuestInvoicesService {
   async generatePdf(input: GuestInvoiceInput): Promise<Buffer> {
     const s = input.supplier;
     const c = input.customer;
+    const country = input.country ?? (input.language === "sk" ? "SK" : "CZ");
     const tenant = {
+      country,
       legalName: s.name,
       addressStreet: s.street,
       addressCity: s.city,
@@ -143,7 +149,7 @@ export class GuestInvoicesService {
       issueDate: input.issueDate,
       taxableSupplyDate: input.vatPayer ? (input.taxableSupplyDate ?? input.issueDate) : null,
       dueDate: input.dueDate ?? null,
-      currency: input.currency,
+      currency: input.currency ?? homeCurrencyForCountry(country),
       paymentMethod: input.paymentMethod,
       paymentMethodLabel: input.paymentMethodLabel,
       paymentInstructions: input.paymentInstructions,

@@ -1,4 +1,4 @@
-import { PLAN_PRICES_MINOR, type PaidPlan, type PlanCurrency } from "./plans";
+import { PLAN_PRICES_MINOR, periodPriceMinor, type PaidPlan, type PlanCurrency } from "./plans";
 
 /**
  * PROPOSED prices for currencies beyond CZK and EUR, for when a pack country
@@ -102,4 +102,33 @@ export function eurEquivalentMinor(plan: PaidPlan, interval: "monthly" | "yearly
  */
 export function offeredPlanCurrencies(env: NodeJS.ProcessEnv = process.env): (PlanCurrency | ExtraPlanCurrency)[] {
   return env.PLAN_EXTRA_CURRENCIES === "1" ? ["CZK", "EUR", ...EXTRA_PLAN_CURRENCIES] : ["CZK", "EUR"];
+}
+
+/** A currency a card subscription can run in: CZK, EUR, or an extra one once the flag is on. */
+export type CardCurrency = PlanCurrency | ExtraPlanCurrency;
+
+/** `raw` (any case) as an offered card currency, or null; null for every extra currency while the flag is off. */
+export function offeredCardCurrency(raw: string | null | undefined, env: NodeJS.ProcessEnv = process.env): CardCurrency | null {
+  const upper = (raw ?? "").trim().toUpperCase();
+  return (offeredPlanCurrencies(env) as string[]).includes(upper) ? (upper as CardCurrency) : null;
+}
+
+export const isExtraPlanCurrency = (currency: string): currency is ExtraPlanCurrency => (EXTRA_PLAN_CURRENCIES as readonly string[]).includes(currency);
+
+/** Per-month card prices of every offered currency, the shape of PLAN_PRICES_MINOR (the billing panel picks from its keys). */
+export function cardPricesMinor(env: NodeJS.ProcessEnv = process.env): Record<PaidPlan, Partial<Record<CardCurrency, { monthly: number; yearly: number }>>> {
+  const extras = offeredPlanCurrencies(env).filter(isExtraPlanCurrency);
+  const row = (plan: PaidPlan) => ({ ...PLAN_PRICES_MINOR[plan], ...Object.fromEntries(extras.map((c) => [c, PROPOSED_PLAN_PRICES_MINOR[plan][c]])) });
+  return { start: row("start"), plus: row("plus"), business: row("business") };
+}
+
+/**
+ * What one card period costs: periodPriceMinor for CZK and EUR, the proposed
+ * table for an extra currency. Checkout and the interval switch send it as
+ * inline price_data, so Stripe needs no Price objects per currency.
+ */
+export function cardPeriodPriceMinor(plan: PaidPlan, currency: CardCurrency, interval: "month" | "year"): number {
+  if (!isExtraPlanCurrency(currency)) return periodPriceMinor(plan, currency, interval);
+  const p = PROPOSED_PLAN_PRICES_MINOR[plan][currency];
+  return interval === "year" ? p.yearly * 12 : p.monthly;
 }

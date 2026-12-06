@@ -347,6 +347,13 @@ describe("supplierOrigin", () => {
     expect(supplierOrigin({ supplierDic: null, supplierCountry: "us" })).toBe("third_country");
     expect(supplierOrigin({ supplierDic: null, supplierCountry: null })).toBe("domestic");
   });
+
+  it("measures against the company's own country", () => {
+    expect(supplierOrigin({ supplierDic: "SK2020123456", supplierCountry: null }, "SK")).toBe("domestic");
+    expect(supplierOrigin({ supplierDic: "CZ12345678", supplierCountry: null }, "SK")).toBe("eu");
+    expect(supplierOrigin({ supplierDic: null, supplierCountry: "GR" }, "GR")).toBe("domestic");
+    expect(supplierOrigin({ supplierDic: null, supplierCountry: null }, "SK")).toBe("domestic");
+  });
 });
 
 // Every amount below rounds differently up and mathematically, so each

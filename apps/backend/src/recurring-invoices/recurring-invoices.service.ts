@@ -5,6 +5,7 @@ import * as schema from "../../drizzle/schema";
 import type { CreateRecurringInvoiceDto } from "./dto/create-recurring-invoice.dto";
 import type { UpdateRecurringInvoiceDto } from "./dto/update-recurring-invoice.dto";
 import type { LineItemSnapshot } from "./snapshot-items";
+import { tenantHomeCurrency } from "../tenants/home-currency";
 import { assertSealingAllowed } from "../vault/sealed";
 import { assertAmountsWrite } from "../vault/sealed-amounts";
 
@@ -52,7 +53,7 @@ export class RecurringInvoicesService {
         // Default to "today" (UTC) when the caller doesn't supply a first
         // run date — see the DTO's doc comment.
         nextRunDate: dto.nextRunDate ?? new Date(),
-        currency: dto.currency,
+        currency: dto.currency ?? (await tenantHomeCurrency(db, tenantId)),
         lineItemsSnapshot,
         encAmounts: dto.encAmounts ?? null,
       })

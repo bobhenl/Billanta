@@ -6,6 +6,7 @@ import { AuditService } from "../audit/audit.service";
 import { assertStepUp, stepUpChange } from "../auth/step-up";
 import type { AuthenticatedUser } from "../tenancy/tenant-context.middleware";
 import { lockWidens, mayChangeLock, visibilityError } from "../tenancy/visibility";
+import { tenantHomeCurrency } from "../tenants/home-currency";
 import type { CreateExpenseDto } from "./dto/create-expense.dto";
 import type { ListExpensesQueryDto } from "./dto/list-expenses-query.dto";
 import type { UpdateExpenseDto } from "./dto/update-expense.dto";
@@ -58,7 +59,8 @@ export class ExpensesService {
   }
 
   /** `needsReview`: made by a bank rule, waits for a person to check it in the form. */
-  create(db: TenantDb, tenantId: string, dto: CreateExpenseDto, options: { needsReview?: boolean } = {}) {
+  async create(db: TenantDb, tenantId: string, dto: CreateExpenseDto, options: { needsReview?: boolean } = {}) {
+    const currency = dto.currency ?? (await tenantHomeCurrency(db, tenantId));
     // tenantId is taken from the verified request context (req.user.tenantId
     // via the controller), never from client-supplied input — the DTO
     // deliberately has no tenantId field (same pattern as
@@ -72,7 +74,7 @@ export class ExpensesService {
         description: dto.description,
         amount: dto.amount.toString(),
         vatRate: dto.vatRate.toString(),
-        currency: dto.currency,
+        currency,
         expenseDate: dto.expenseDate,
         category: dto.category ?? null,
         receiptFileUrl: dto.receiptFileUrl ?? null,

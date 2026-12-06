@@ -10,7 +10,8 @@ import type { PaidPlanKey, PlanSummary } from '@/lib/plan';
 import { cn } from '@/lib/utils';
 import { cancelSubscription, openPortal, requestBankTransfer, resumeSubscription, startCheckout, startTrialCard, switchInterval, type SubscriptionInfo } from './actions';
 
-type Currency = 'CZK' | 'EUR';
+/** CZK and EUR, plus the extra currencies the backend lists in `prices` once PLAN_EXTRA_CURRENCIES is on. */
+type Currency = string;
 type Interval = 'month' | 'year';
 
 interface Proforma {
@@ -49,8 +50,8 @@ export interface BillingStatus {
   hasStripeCustomer: boolean;
   /** Card subscription prices, the headline. */
   prices: Record<PaidPlanKey, Record<Currency, { monthly: number; yearly: number }>>;
-  /** The same per month when paid by bank transfer, with the surcharge. */
-  transferPrices: Record<PaidPlanKey, Record<Currency, { monthly: number; yearly: number }>>;
+  /** The same per month when paid by bank transfer, with the surcharge (CZK and EUR only). */
+  transferPrices: Record<PaidPlanKey, Partial<Record<Currency, { monthly: number; yearly: number }>>>;
   transferSurchargePercent: number;
   card: { enabled: boolean };
   /**
@@ -97,10 +98,9 @@ export function BillingPanel({ status, locale, readOnly }: { status: BillingStat
   const subInterval = sub?.interval ?? status.subscriptionInterval;
   const otherInterval: Interval | null = subInterval === 'month' ? 'year' : subInterval === 'year' ? 'month' : null;
   const subCurrency: Currency = sub?.currency ?? 'CZK';
-  const switchPrice =
-    subPlan && otherInterval
-      ? money(otherInterval === 'year' ? status.prices[subPlan][subCurrency].yearly : status.prices[subPlan][subCurrency].monthly, subCurrency)
-      : '';
+  const subPrice = subPlan ? status.prices[subPlan][subCurrency] : undefined;
+  const switchPrice = subPrice && otherInterval ? money(otherInterval === 'year' ? subPrice.yearly : subPrice.monthly, subCurrency) : '';
+  const currencies = Object.keys(status.prices.plus);
 
   const proformaLabel = (p: Proforma) => {
     const qty = p.quantity && p.quantity > 1 ? `${p.quantity}× ` : '';
@@ -267,14 +267,15 @@ export function BillingPanel({ status, locale, readOnly }: { status: BillingStat
                   ['month', t('choose.monthly')]
                 ]}
               />
-              <Toggle
-                value={currency}
-                onChange={setCurrency}
-                options={[
-                  ['CZK', 'CZK'],
-                  ['EUR', 'EUR']
-                ]}
-              />
+              {currencies.length > 2 ? (
+                <select value={currency} onChange={(e) => setCurrency(e.target.value)} aria-label={t('choose.currency')} className="rounded-full border border-border bg-background px-3 py-1 font-semibold">
+                  {currencies.map((c) => (
+                    <option key={c}>{c}</option>
+                  ))}
+                </select>
+              ) : (
+                <Toggle value={currency} onChange={setCurrency} options={currencies.map((c) => [c, c] as [string, string])} />
+              )}
             </div>
           </div>
 
@@ -298,10 +299,10 @@ export function BillingPanel({ status, locale, readOnly }: { status: BillingStat
 
           <ul className="mt-4 grid gap-3 sm:grid-cols-3">
             {PAID.map((key) => {
-              const price = status.prices[key][currency];
+              const price = status.prices[key][currency] ?? { monthly: 0, yearly: 0 };
               const perMonth = interval === 'year' ? price.yearly : price.monthly;
               const total = interval === 'year' ? price.yearly * 12 : price.monthly;
-              const tPrice = status.transferPrices[key][currency];
+              const tPrice = status.transferPrices[key][currency] ?? { monthly: 0, yearly: 0 };
               const tTotal = interval === 'year' ? tPrice.yearly * 12 : tPrice.monthly;
               const current = plan.paidPlan === key;
               return (

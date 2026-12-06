@@ -109,7 +109,7 @@ export class OrderInvoicesService {
       issuedToday: issue ? await issuedOrderInvoicesToday(db) : 0,
       dailyLimit: tenant?.dailyLimit ?? 0,
       // The rate lookup only matters when issuing is on the table.
-      totalHome: issue ? await this.homeAmount(total, body.currency, home, body.taxable_supply_date ?? issueDate) : 0,
+      totalHome: issue ? await this.homeAmount(total, body.currency ?? home, home, body.taxable_supply_date ?? issueDate) : 0,
       maxAmount: effectiveMaxAmount(tenant?.maxAmount, home),
     });
 

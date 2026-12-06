@@ -44,7 +44,7 @@ export function MobileBottomNav({ hidden = [], actionsHidden = hidden }: { hidde
   // The logo leads to the dashboard; the public site (pricing, calculators, guides) stays one tap away, as in the account menu.
   links.push({ key: 'website', href: '/', icon: Globe, label: tRoot('common.userMenu.website'), group: 'account', groupLabel: tMobile('groupAccount') });
 
-  const actions = ACTIONS.filter((a) => QUICK_ACTIONS.includes(a.key) && !(a.section && actionsHidden.includes(a.section)))
+  const actions = ACTIONS.filter((a) => QUICK_ACTIONS.includes(a.key) && ![a.section ?? []].flat().some((s) => actionsHidden.includes(s)))
     .sort((a, b) => QUICK_ACTIONS.indexOf(a.key) - QUICK_ACTIONS.indexOf(b.key))
     .map(({ key, href, icon, label }) => ({ key, href, icon, label: tRoot(label) }));
 

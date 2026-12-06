@@ -12,7 +12,7 @@ import { startTimer, stopTimer } from './actions';
 import { EntryModal } from './entry-modal';
 
 /** Start/stop timer, plus "add by hand". One running timer per person. */
-export function TimerBar({ running, projects }: { running: RunningTimer | null; projects: Project[] }) {
+export function TimerBar({ running, projects, home }: { running: RunningTimer | null; projects: Project[]; home: string }) {
   const t = useTranslations('time');
   const router = useRouter();
   const [pending, startTransition] = useTransition();
@@ -116,7 +116,7 @@ export function TimerBar({ running, projects }: { running: RunningTimer | null; 
           </div>
         </form>
       )}
-      <EntryModal open={manual} onClose={() => setManual(false)} projects={projects} />
+      <EntryModal open={manual} onClose={() => setManual(false)} projects={projects} home={home} />
     </div>
   );
 }

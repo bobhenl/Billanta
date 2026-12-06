@@ -75,10 +75,13 @@ export function ContactsList({
   filtered = false,
   startCreating = false,
   home = 'CZK',
+  country = 'CZ',
   filters
 }: {
   initial: Row[];
   home?: string;
+  /** The company's tax country: a new customer starts there. */
+  country?: string;
   filtered?: boolean;
   startCreating?: boolean;
   /** The server-rendered filter panel, shown under the toolbar. */
@@ -130,7 +133,7 @@ export function ContactsList({
     }
   };
 
-  const editor = canEdit && creating && <ContactEditor open onClose={() => setCreating(false)} onSaved={(c) => router.push(`/contacts/${c.id}`)} />;
+  const editor = canEdit && creating && <ContactEditor open defaultCountry={country} onClose={() => setCreating(false)} onSaved={(c) => router.push(`/contacts/${c.id}`)} />;
   // `compact`: icon only on a phone, where it sits beside the search.
   const newButton = (compact: boolean) => canEdit && (
     <button

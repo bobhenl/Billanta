@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import {
+  countryFeatures,
   mergeTaxDeadlines,
   relevantTaxDeadlineKinds,
   withImpliedTaxDeadlineKinds,
@@ -144,7 +145,8 @@ export function reminderCandidates(
   now: Date,
   sent: ReadonlySet<string>,
 ): ReminderCandidate[] {
-  if (profile.vatStatus === "non_payer" || !kinds.length) return [];
+  // Only Czech and Slovak forms are built here; a German payer files elsewhere.
+  if (profile.vatStatus === "non_payer" || !kinds.length || !countryFeatures(profile.country).vatFilings) return [];
   const out: ReminderCandidate[] = [];
   for (const d of mergeTaxDeadlines(kinds, official, now, AHEAD_DAYS, profile.country)) {
     const kind = d.kind as VatReminderKind;

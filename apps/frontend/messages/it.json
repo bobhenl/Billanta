@@ -884,7 +884,10 @@
         "plan_required": "Questa azione richiede un piano superiore."
       },
       "icoLabel": "Numero di identificazione (IČO)",
-      "dicLabel": "Partita IVA"
+      "dicLabel": "Partita IVA",
+      "reverseChargeLabelGeneric": "Inversione contabile",
+      "reverseChargeHintGeneric": "Inserisci l'importo senza IVA. L'imposta la dichiari e la detrai tu nella dichiarazione IVA.",
+      "reverseChargeRequiredHintGeneric": "In inversione contabile conserva la partita IVA del fornitore e il numero del documento."
     },
     "noTenant": "Configuri prima la Sua azienda.",
     "loadError": "Impossibile caricare le spese",
@@ -1348,7 +1351,10 @@
       "vatSuggestYes": "Il registro lo indica come soggetto IVA. Impostare su \"Sì\"?",
       "vatSuggestNo": "Il registro non lo indica come soggetto IVA. Impostare su \"No\"?",
       "contactPerson": "Referente",
-      "moreDetails": "Altri dettagli"
+      "moreDetails": "Altri dettagli",
+      "companyId": "Numero di registrazione",
+      "vatId": "Partita IVA",
+      "taxIdInvalid": "Questo numero non corrisponde al formato del paese del cliente."
     },
     "detail": {
       "title": "Dettaglio contatto",
@@ -2698,7 +2704,11 @@
         "hintEur": "Come un importo in valuta estera viene convertito in EUR. Il cambio viene salvato con il documento al momento dell'emissione e non cambia più.",
         "ecbDailyHint": "Il cambio di riferimento BCE del giorno precedente al momento impositivo (§ 26 comma 1 della legge slovacca sull'IVA). La normativa slovacca non prevede un cambio annuale fisso.",
         "noneHintEcb": "Il documento non mostrerà la conversione in EUR. Il cambio BCE viene comunque salvato per i Suoi report.",
-        "nonePayerEcb": "Un soggetto IVA deve indicare l'IVA in euro sulla fattura (§ 74 comma 1 lett. i della legge slovacca sull'IVA), quindi questa opzione non è disponibile. Le fatture vengono emesse con il cambio BCE."
+        "nonePayerEcb": "Un soggetto IVA deve indicare l'IVA in euro sulla fattura (§ 74 comma 1 lett. i della legge slovacca sull'IVA), quindi questa opzione non è disponibile. Le fatture vengono emesse con il cambio BCE.",
+        "hintPack": "Come un importo in valuta estera viene convertito in {home}. Il cambio viene salvato con il documento all'emissione e poi non cambia più.",
+        "ecbDailyHintPack": "Il cambio di riferimento BCE del giorno (un cambio incrociato per le valute fuori dall’euro). Se il tuo paese prescrive un altro cambio, ad esempio della banca centrale, inseriscilo nel documento.",
+        "nonePayerPack": "Chi applica l'IVA deve indicarla in fattura in {home} (art. 230 della direttiva IVA), quindi questa opzione non è disponibile. Le fatture usano il cambio BCE.",
+        "noneHintPack": "Il documento non mostrerà la conversione in {home}. Il cambio BCE viene comunque salvato per i report."
       },
       "groups": {
         "items": "Voci",
@@ -3907,7 +3917,8 @@
         "eet_record_not_pending": "Il record è già stato gestito.",
         "eet_record_not_found": "Record non trovato.",
         "invalid_body": "Dati non validi."
-      }
+      },
+      "czOnly": "L'EET è il registro ceco dei corrispettivi. Non vale per un'azienda tassata in un altro paese."
     },
     "payoutImports": {
       "title": "Pagamenti dalle piattaforme",
@@ -4234,7 +4245,8 @@
       "cardBody": "Carta, Apple Pay o Google Pay. Si rinnova da solo e può disdirlo qui con un clic.",
       "transferTitle": "Bonifico bancario – senza rinnovo automatico",
       "transferBody": "Una fattura proforma con codice QR per un mese o un anno in anticipo, con un sovrapprezzo del {percent} %. Prima della fine del periodo Le inviamo un promemoria.",
-      "transferPrice": "Con bonifico {price} / mese ({total})"
+      "transferPrice": "Con bonifico {price} / mese ({total})",
+      "currency": "Valuta"
     },
     "terms": {
       "renewYearly": "L'abbonamento si rinnova automaticamente ogni anno allo stesso prezzo finché non lo disdice.",
@@ -6236,6 +6248,11 @@
           "0": "Affitto",
           "1": "Acconti spese accessorie"
         }
+      },
+      "units": {
+        "hour": "ore",
+        "month": "mese",
+        "piece": "pz"
       }
     }
   },
@@ -7507,7 +7524,8 @@
       "accountWithCode": "Numero di conto / codice banca",
       "paymentLabel": "Nome del metodo di pagamento",
       "paymentInstructions": "Dove pagare",
-      "swift": "SWIFT (BIC)"
+      "swift": "SWIFT (BIC)",
+      "country": "Paese del fornitore"
     },
     "hints": {
       "vatPayer": "Selezioni solo se è registrato ai fini IVA. La fattura mostrerà allora l’IVA, la data di effettuazione dell’operazione e il riepilogo per aliquota.",
@@ -13535,7 +13553,8 @@
         }
       ],
       "disclaimer": "Aliquote, tetti e scadenze seguono le leggi ceche e slovacche sulle imposte sui redditi e i codici di procedura tributaria per l'anno indicato. Le informazioni sono indicative e non sostituiscono un consulente fiscale."
-    }
+    },
+    "notSupported": "La base per la dichiarazione dei redditi segue per ora solo le regole ceche e slovacche."
   },
   "newsletter": {
     "signup": {

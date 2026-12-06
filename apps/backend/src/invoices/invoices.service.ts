@@ -65,7 +65,7 @@ import { paymentDraftDescriptionAlwaysOf, paymentDraftDescriptionOf } from "../t
 import { BRAND_CREDIT_TENANT_FIELDS, brandCreditFor, creditLangOf } from "./brand-credit";
 import { amountLeftToPay, isRemindableDocument } from "./invoice-reminders.util";
 import { appendNoteLine } from "../bank-reconciliation/payment-note";
-import { assertLegacyCountry, tenantHomeCurrencyOf, tenantTaxCountry } from "../tenants/home-currency";
+import { assertLegacyCountry, tenantDocumentDefaults, tenantHomeCurrency, tenantHomeCurrencyOf, tenantTaxCountry } from "../tenants/home-currency";
 import type { AuthenticatedUser } from "../tenancy/tenant-context.middleware";
 import { lockBlocks } from "./invoice-lock";
 import { lockWidens, mayChangeLock, visibilityError } from "../tenancy/visibility";
@@ -690,11 +690,15 @@ export class InvoicesService {
     await assertSealingAllowed(db, tenantId, sealableValues(dto));
     await assertAmountsWrite(db, tenantId, { encAmounts: dto.enc_amounts ?? null, amountPaid: dto.amount_paid, items: lineItemValues(tenantId, "", dto.line_items) }, null);
 
+    // A Slovak or pack-country company gets its own currency and language, not CZK and Czech.
+    const defaults = dto.currency === undefined || dto.language === undefined ? await tenantDocumentDefaults(db, tenantId) : null;
+
     // No db.transaction here: `db` is the request's own transaction (tenant
     // context is SET LOCAL inside it), so the inserts are already atomic.
     const [invoice] = await db
       .insert(schema.invoices)
       .values({
+        ...(defaults && { currency: defaults.currency, language: defaults.language }),
         ...invoiceFieldValues(dto),
         tenantId,
         contactId: dto.contact_id ?? null,
@@ -1682,7 +1686,7 @@ export class InvoicesService {
       .values({
         tenantId,
         contactId: null,
-        currency: dto.extracted_data.currency,
+        currency: dto.extracted_data.currency ?? (await tenantHomeCurrency(db, tenantId)),
         status: "pending_review",
         source: toInvoiceSource(dto.source),
         aiConfidenceScore: dto.ai_confidence_score.toString(),

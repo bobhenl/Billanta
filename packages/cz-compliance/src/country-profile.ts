@@ -4,7 +4,7 @@ import { isValidIban } from './bank-account-validator.js';
 import { paymentQrScheme, type PaymentQrScheme, type PaymentQrSchemeInput } from './payment-qr-scheme.js';
 import { isWeekend, publicHolidayOn, type PublicHoliday } from './public-holidays.js';
 import { ACTIVE_COUNTRIES, COUNTRY_CODE_PATTERN, isActiveCountry } from './tenant-country.js';
-import { VAT_RATES } from './vat-rates.js';
+import { legacyVatRatesOn, VAT_RATES } from './vat-rates.js';
 import { isEuCountry } from './vat-status.js';
 
 /**
@@ -232,10 +232,31 @@ export function vatRateChoices(code: string | null | undefined, date: string): n
   return [...rates].sort((a, b) => b - a);
 }
 
+/**
+ * The rates in force on `date` (the taxable supply day), for the forms:
+ * like vatRateChoices, but CZ / SK follow VAT_RATE_HISTORY too, so a Slovak
+ * invoice for December 2024 work still offers 20 %.
+ */
+export function vatRatesOn(code: string | null | undefined, date: string): number[] {
+  const upper = (code ?? '').trim().toUpperCase();
+  if (upper === 'CZ' || upper === 'SK') return [...legacyVatRatesOn(upper, date)];
+  return vatRateChoices(upper, date);
+}
+
+/**
+ * The rate a new line starts with: the standard rate on `date` for a VAT
+ * payer, null (no VAT column) otherwise; 0 for a payer in a country whose
+ * pack has no nationwide rate (US sales tax is picked by hand).
+ */
+export function defaultLineVatRate(code: string | null | undefined, vatPayer: boolean, date: string): number | null {
+  if (!vatPayer) return null;
+  return standardVatRate(code, date) ?? 0;
+}
+
 /** The standard rate on `date`, the default for a new line; null when the country has none. */
 export function standardVatRate(code: string | null | undefined, date: string): number | null {
   const upper = (code ?? '').trim().toUpperCase();
-  if (upper === 'CZ' || upper === 'SK') return Math.max(...VAT_RATES[upper].rates);
+  if (upper === 'CZ' || upper === 'SK') return Math.max(...legacyVatRatesOn(upper, date));
   const set = packRateSetOn(upper, date);
   const standard = set?.rates.find((r) => r.kind === 'standard') ?? null;
   return standard ? standard.rate : set?.rates.length ? Math.max(...set.rates.map((r) => r.rate)) : null;

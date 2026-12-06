@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { digestIsEmpty, renderWeeklyDigest, type DigestData } from "./weekly-digest";
-import { chosenTaxKinds } from "./weekly-digest.cron";
+import { chosenTaxKinds, digestOffersTaxReturn } from "./weekly-digest.cron";
 
 const base: DigestData = {
   companyName: "Novák Design",
@@ -64,5 +64,18 @@ describe("chosenTaxKinds", () => {
   it("falls back to the defaults for the VAT status", () => {
     expect(chosenTaxKinds(null, profile).length).toBeGreaterThan(0);
     expect(chosenTaxKinds(null, profile)).not.toContain("vat_monthly");
+  });
+  it("gives a company outside CZ and SK no Czech deadlines", () => {
+    expect(chosenTaxKinds(null, { ...profile, country: "DE" })).toEqual([]);
+    expect(chosenTaxKinds({ taxDeadlines: ["health"] }, { ...profile, country: "PL" })).toEqual([]);
+    expect(chosenTaxKinds({ taxDeadlines: ["health"] }, { ...profile, country: "SK" })).toEqual(["health"]);
+  });
+});
+
+describe("digestOffersTaxReturn", () => {
+  it("points only Czech and Slovak companies to the tax-return basis", () => {
+    expect(digestOffersTaxReturn("CZ")).toBe(true);
+    expect(digestOffersTaxReturn("SK")).toBe(true);
+    expect(digestOffersTaxReturn("DE")).toBe(false);
   });
 });

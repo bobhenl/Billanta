@@ -53,13 +53,13 @@ export class TimeTrackingController {
   @Get("time-entries")
   @ApiOperation({ summary: "Finished entries (from, to, project_id, contact_id, state=all|unbilled|billed|nonbillable)" })
   list(@Req() req: TenantScopedRequest, @Query() query: ListTimeEntriesQuery) {
-    return this.service.list(req.tenantDb!, query);
+    return this.service.list(req.tenantDb!, query, req.user!.tenantId);
   }
 
   @Get("time-entries/summary")
   @ApiOperation({ summary: "This week's minutes, unbilled minutes and amounts, the running timer" })
   summary(@Req() req: TenantScopedRequest) {
-    return this.service.summary(req.tenantDb!, personOf(req));
+    return this.service.summary(req.tenantDb!, personOf(req), req.user!.tenantId);
   }
 
   @Post("time-entries")

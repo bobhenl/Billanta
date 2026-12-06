@@ -2,6 +2,7 @@ import { z } from "zod";
 import type * as schema from "../../drizzle/schema";
 import { clientPortalLinkOf, invoiceLinkOf, type LinkTenant } from "../public-links/public-link";
 import { plainName } from "../vault/sealed-contacts";
+import { docDate } from "../common/doc-format";
 
 /**
  * Settings → Proměnné: `{placeholders}` usable in the customer emails
@@ -83,8 +84,9 @@ type TenantRow = typeof schema.tenants.$inferSelect;
 type InvoiceRow = typeof schema.invoices.$inferSelect;
 type ContactRow = typeof schema.contacts.$inferSelect;
 
-const czDate = (d: Date | null | undefined) =>
-  d ? d.toLocaleDateString("cs-CZ", { year: "numeric", month: "2-digit", day: "2-digit", timeZone: "Europe/Prague" }) : "";
+// In the document's language (05. 12. 2026, or 5 Dec 2026 in English); without a document, Czech.
+const docDay = (doc: { language?: string | null } | null | undefined, d: Date | null | undefined) =>
+  d ? docDate(doc, d, { numeric: true, timeZone: "Europe/Prague" }) : "";
 
 /**
  * The invoice's client page; `link` comes from `invoiceLinkOf` (public-links/public-link.ts).
@@ -109,7 +111,7 @@ export function clientPortalUrlOf(link: string, locale?: string): string {
  */
 export function templateValues(
   tenant: (Pick<TenantRow, "companyName" | "ico" | "dic" | "email" | "phone" | "website" | "addressStreet" | "addressCity" | "addressPostalCode" | "bankAccountNumber" | "bankAccountBankCode" | "bankAccountIban" | "templateVars"> & LinkTenant) | undefined,
-  invoice?: (Pick<InvoiceRow, "invoiceNumber" | "variableSymbol" | "issueDate" | "dueDate" | "publicToken"> & { publicKey?: string | null; publicSlug?: string | null }) | null,
+  invoice?: (Pick<InvoiceRow, "invoiceNumber" | "variableSymbol" | "issueDate" | "dueDate" | "publicToken"> & { publicKey?: string | null; publicSlug?: string | null; language?: string | null }) | null,
   contact?: (Pick<ContactRow, "legalName" | "ico"> & { portalToken?: string | null; portalKey?: string | null; portalSlug?: string | null }) | null,
   now: Date = new Date(),
 ): Record<string, string> {
@@ -125,15 +127,15 @@ export function templateValues(
     address,
     bank_account: tenant?.bankAccountNumber ? `${tenant.bankAccountNumber}${tenant.bankAccountBankCode ? `/${tenant.bankAccountBankCode}` : ""}` : "",
     iban: tenant?.bankAccountIban ?? "",
-    today: czDate(now),
+    today: docDay(invoice, now),
     year: String(now.getFullYear()),
   };
   if (invoice) {
     Object.assign(builtins, {
       number: invoice.invoiceNumber ?? "",
       vs: invoice.variableSymbol ?? "",
-      issue_date: czDate(invoice.issueDate),
-      due_date: czDate(invoice.dueDate),
+      issue_date: docDay(invoice, invoice.issueDate),
+      due_date: docDay(invoice, invoice.dueDate),
       link: portalUrlOf(invoiceLinkOf(tenant, invoice)),
     });
   }

@@ -3,6 +3,7 @@ import { sql } from "drizzle-orm";
 import { DbService } from "../db/db.service";
 import { DIRECTORY_TRADES, SERVICE_ID_PATTERN, SLUG_PATTERN, TOWN_SLUG_PATTERN, type DirectoryTrade } from "../tenants/public-profile";
 import { orderCurrency } from "./profile-orders.util";
+import { tenantTaxCountry } from "../tenants/home-currency";
 
 // `type`, not `interface` — see the note in public-invoices.service.ts.
 type PublicProfileRow = {
@@ -20,6 +21,8 @@ type PublicProfileRow = {
   registry_note: string | null;
   has_logo: boolean;
   profile: Record<string, unknown> | null;
+  /** Missing until rls-policies.sql is re-applied after a deploy. */
+  tax_country?: string | null;
 };
 
 export interface PublicProfileView {
@@ -102,7 +105,7 @@ export class PublicProfilesService {
       about: str(p.about),
       services,
       contactCta: p.contactCta !== false && Boolean(row.email),
-      orders: { enabled: ordersEnabled, customItems: ordersEnabled && orders.customItems === true, prepay: ordersEnabled && orders.prepay === true, currency: orderCurrency(row.address_country) },
+      orders: { enabled: ordersEnabled, customItems: ordersEnabled && orders.customItems === true, prepay: ordersEnabled && orders.prepay === true, currency: orderCurrency(tenantTaxCountry({ country: row.tax_country ?? row.address_country })) },
       contactForm: p.contactForm === true,
       directory: directoryOf(p.directory),
     };

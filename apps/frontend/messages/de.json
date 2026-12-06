@@ -884,7 +884,10 @@
         "plan_required": "Diese Aktion erfordert einen höheren Tarif."
       },
       "icoLabel": "IČO (Firmennummer)",
-      "dicLabel": "USt-IdNr."
+      "dicLabel": "USt-IdNr.",
+      "reverseChargeLabelGeneric": "Steuerschuldnerschaft des Leistungsempfängers",
+      "reverseChargeHintGeneric": "Geben Sie den Betrag ohne Umsatzsteuer ein. Sie melden die Steuer selbst in Ihrer Umsatzsteuererklärung an und ziehen sie dort ab.",
+      "reverseChargeRequiredHintGeneric": "Bei Reverse Charge brauchen Sie die USt-IdNr. des Lieferanten und die Belegnummer."
     },
     "noTenant": "Richten Sie zuerst Ihr Unternehmen ein.",
     "loadError": "Die Ausgaben konnten nicht geladen werden",
@@ -1348,7 +1351,10 @@
       "vatSuggestYes": "Laut Register ist der Kontakt umsatzsteuerpflichtig. Auf „Ja“ setzen?",
       "vatSuggestNo": "Laut Register ist der Kontakt nicht umsatzsteuerpflichtig. Auf „Nein“ setzen?",
       "contactPerson": "Ansprechpartner",
-      "moreDetails": "Weitere Angaben"
+      "moreDetails": "Weitere Angaben",
+      "companyId": "Registernummer",
+      "vatId": "USt-IdNr.",
+      "taxIdInvalid": "Diese Nummer passt nicht zum Format des Landes des Kunden."
     },
     "detail": {
       "title": "Kontaktdetails",
@@ -2698,7 +2704,11 @@
         "hintEur": "Wie ein Betrag in Fremdwährung in EUR umgerechnet wird. Der Kurs wird beim Ausstellen mit dem Beleg gespeichert und ändert sich danach nicht mehr.",
         "ecbDailyHint": "Der EZB-Referenzkurs vom Tag vor dem Steuerzeitpunkt (§ 26 Abs. 1 des slowakischen Umsatzsteuergesetzes). Das slowakische Recht kennt keinen festen Jahreskurs.",
         "noneHintEcb": "Der Beleg zeigt keine Umrechnung in EUR. Der EZB-Kurs wird für Ihre Berichte trotzdem gespeichert.",
-        "nonePayerEcb": "Umsatzsteuerpflichtige müssen die USt. auf der Rechnung in Euro angeben (§ 74 Abs. 1 Buchst. i des slowakischen Umsatzsteuergesetzes), daher ist diese Option nicht verfügbar. Rechnungen werden mit dem EZB-Kurs ausgestellt."
+        "nonePayerEcb": "Umsatzsteuerpflichtige müssen die USt. auf der Rechnung in Euro angeben (§ 74 Abs. 1 Buchst. i des slowakischen Umsatzsteuergesetzes), daher ist diese Option nicht verfügbar. Rechnungen werden mit dem EZB-Kurs ausgestellt.",
+        "hintPack": "Wie ein Betrag in Fremdwährung in {home} umgerechnet wird. Der Kurs wird beim Ausstellen mit dem Beleg gespeichert und ändert sich danach nicht mehr.",
+        "ecbDailyHintPack": "Der EZB-Referenzkurs des Tages (bei Währungen außerhalb des Euro ein Kreuzkurs). Schreibt Ihr Land einen anderen Kurs vor, etwa den der Zentralbank, tragen Sie ihn im Beleg ein.",
+        "nonePayerPack": "Wer Umsatzsteuer ausweist, muss sie auf der Rechnung in {home} angeben (Art. 230 MwSt-Richtlinie), daher gibt es diese Option nicht. Rechnungen nutzen den EZB-Kurs.",
+        "noneHintPack": "Der Beleg zeigt keine Umrechnung in {home}. Der EZB-Kurs wird trotzdem für Ihre Auswertungen gespeichert."
       },
       "groups": {
         "items": "Positionen",
@@ -3907,7 +3917,8 @@
         "eet_record_not_pending": "Der Datensatz ist bereits erledigt.",
         "eet_record_not_found": "Datensatz nicht gefunden.",
         "invalid_body": "Ungültige Angaben."
-      }
+      },
+      "czOnly": "EET ist das tschechische Umsatzregister. Für ein Unternehmen mit einem anderen Steuerland gilt es nicht."
     },
     "payoutImports": {
       "title": "Auszahlungen von Plattformen",
@@ -4234,7 +4245,8 @@
       "cardBody": "Karte, Apple Pay oder Google Pay. Verlängert sich automatisch, und Sie können hier mit einem Klick kündigen.",
       "transferTitle": "Überweisung – keine automatische Verlängerung",
       "transferBody": "Eine Proformarechnung mit QR-Code für einen Monat oder ein Jahr im Voraus, {percent} % teurer. Vor Ablauf des Zeitraums senden wir eine Erinnerung.",
-      "transferPrice": "Per Überweisung {price} / Monat ({total})"
+      "transferPrice": "Per Überweisung {price} / Monat ({total})",
+      "currency": "Währung"
     },
     "terms": {
       "renewYearly": "Das Abo verlängert sich jährlich automatisch zum gleichen Preis, bis Sie es kündigen.",
@@ -6236,6 +6248,11 @@
           "0": "Miete",
           "1": "Nebenkostenvorauszahlungen"
         }
+      },
+      "units": {
+        "hour": "Std.",
+        "month": "Monat",
+        "piece": "Stk."
       }
     }
   },
@@ -7507,7 +7524,8 @@
       "accountWithCode": "Kontonummer / Bankleitzahl",
       "paymentLabel": "Name der Zahlungsart",
       "paymentInstructions": "Wohin zahlen",
-      "swift": "SWIFT (BIC)"
+      "swift": "SWIFT (BIC)",
+      "country": "Land des Lieferanten"
     },
     "hints": {
       "vatPayer": "Nur ankreuzen, wenn Sie umsatzsteuerlich registriert sind. Die Rechnung zeigt dann USt., Leistungsdatum und eine Aufschlüsselung nach Steuersätzen.",
@@ -13535,7 +13553,8 @@
         }
       ],
       "disclaimer": "Sätze, Obergrenzen und Fristen richten sich nach den tschechischen und slowakischen Einkommensteuergesetzen und Abgabenordnungen für das jeweilige Jahr. Die Angaben sind unverbindlich und ersetzen keinen Steuerberater."
-    }
+    },
+    "notSupported": "Die Grundlagen für die Steuererklärung folgen bisher nur tschechischen und slowakischen Regeln."
   },
   "newsletter": {
     "signup": {

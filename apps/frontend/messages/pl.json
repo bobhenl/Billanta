@@ -884,7 +884,10 @@
         "plan_required": "Ta czynność wymaga wyższego planu."
       },
       "icoLabel": "Numer firmy (IČO)",
-      "dicLabel": "NIP"
+      "dicLabel": "NIP",
+      "reverseChargeLabelGeneric": "Odwrotne obciążenie",
+      "reverseChargeHintGeneric": "Wpisz kwotę bez VAT. Podatek rozliczasz sam w swojej deklaracji VAT (naliczasz i odliczasz).",
+      "reverseChargeRequiredHintGeneric": "Przy odwrotnym obciążeniu zapisz NIP UE dostawcy i numer dokumentu."
     },
     "noTenant": "Najpierw skonfiguruj swoją firmę.",
     "loadError": "Nie udało się wczytać wydatków",
@@ -1348,7 +1351,10 @@
       "vatSuggestYes": "Rejestr podaje, że jest podatnikiem VAT. Ustawić na „Tak”?",
       "vatSuggestNo": "Rejestr nie podaje, że jest podatnikiem VAT. Ustawić na „Nie”?",
       "contactPerson": "Osoba kontaktowa",
-      "moreDetails": "Więcej szczegółów"
+      "moreDetails": "Więcej szczegółów",
+      "companyId": "Numer rejestrowy firmy",
+      "vatId": "NIP UE (VAT ID)",
+      "taxIdInvalid": "Ten numer nie pasuje do formatu kraju klienta."
     },
     "detail": {
       "title": "Szczegóły kontaktu",
@@ -2698,7 +2704,11 @@
         "hintEur": "Jak przeliczamy kwotę w walucie obcej na EUR. Kurs zapisujemy z dokumentem w chwili wystawienia i później się nie zmienia.",
         "ecbDailyHint": "Kurs referencyjny EBC z dnia poprzedzającego powstanie obowiązku podatkowego (§ 26 ust. 1 słowackiej ustawy o VAT). Prawo słowackie nie przewiduje stałego kursu rocznego.",
         "noneHintEcb": "Dokument nie pokaże przeliczenia na EUR. Kurs EBC i tak zapisujemy do Twoich raportów.",
-        "nonePayerEcb": "Podatnik VAT musi podać na fakturze VAT w euro (§ 74 ust. 1 lit. i słowackiej ustawy o VAT), dlatego ta opcja nie jest dostępna. Faktury są wystawiane z kursem EBC."
+        "nonePayerEcb": "Podatnik VAT musi podać na fakturze VAT w euro (§ 74 ust. 1 lit. i słowackiej ustawy o VAT), dlatego ta opcja nie jest dostępna. Faktury są wystawiane z kursem EBC.",
+        "hintPack": "Jak kwota w obcej walucie jest przeliczana na {home}. Kurs zapisuje się przy wystawieniu dokumentu i potem się nie zmienia.",
+        "ecbDailyHintPack": "Kurs referencyjny EBC z danego dnia (dla walut spoza euro kurs krzyżowy). Jeśli przepisy wymagają innego kursu, np. NBP, wpisz go w dokumencie ręcznie.",
+        "nonePayerPack": "Podatnik VAT musi podać podatek na fakturze w {home} (art. 230 dyrektywy VAT), dlatego ta opcja jest niedostępna. Faktury są wystawiane po kursie EBC.",
+        "noneHintPack": "Dokument nie pokaże przeliczenia na {home}. Kurs EBC i tak zapisze się do raportów."
       },
       "groups": {
         "items": "Pozycje",
@@ -3907,7 +3917,8 @@
         "eet_record_not_pending": "Rekord jest już załatwiony.",
         "eet_record_not_found": "Nie znaleziono rekordu.",
         "invalid_body": "Nieprawidłowe dane."
-      }
+      },
+      "czOnly": "EET to czeski rejestr sprzedaży. Nie dotyczy firmy opodatkowanej w innym kraju."
     },
     "payoutImports": {
       "title": "Wypłaty z platform",
@@ -4234,7 +4245,8 @@
       "cardBody": "Karta, Apple Pay lub Google Pay. Odnawia się sama, a anulujesz ją tutaj jednym kliknięciem.",
       "transferTitle": "Przelew bankowy – bez automatycznego odnawiania",
       "transferBody": "Proforma z kodem QR na miesiąc lub rok z góry, o {percent} % drożej. Przed końcem okresu wyślemy przypomnienie.",
-      "transferPrice": "Przelewem {price} / miesiąc ({total})"
+      "transferPrice": "Przelewem {price} / miesiąc ({total})",
+      "currency": "Waluta"
     },
     "terms": {
       "renewYearly": "Subskrypcja odnawia się automatycznie co rok w tej samej cenie, dopóki jej nie anulujesz.",
@@ -6236,6 +6248,11 @@
           "0": "Czynsz",
           "1": "Zaliczki na media"
         }
+      },
+      "units": {
+        "hour": "godz.",
+        "month": "mies.",
+        "piece": "szt."
       }
     }
   },
@@ -7507,7 +7524,8 @@
       "accountWithCode": "Numer konta / kod banku",
       "paymentLabel": "Nazwa sposobu płatności",
       "paymentInstructions": "Gdzie zapłacić",
-      "swift": "SWIFT (BIC)"
+      "swift": "SWIFT (BIC)",
+      "country": "Kraj dostawcy"
     },
     "hints": {
       "vatPayer": "Zaznacz tylko, jeśli jesteś zarejestrowany jako podatnik VAT. Faktura pokaże wtedy VAT, datę powstania obowiązku podatkowego i podział według stawek.",
@@ -13535,7 +13553,8 @@
         }
       ],
       "disclaimer": "Stawki, limity i terminy wynikają z czeskiej i słowackiej ustawy o podatkach dochodowych oraz ordynacji podatkowych na dany rok. Informacje są orientacyjne i nie zastępują doradcy podatkowego."
-    }
+    },
+    "notSupported": "Podstawy do zeznania podatkowego obsługujemy na razie tylko według zasad czeskich i słowackich."
   },
   "newsletter": {
     "signup": {

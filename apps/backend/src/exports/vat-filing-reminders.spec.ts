@@ -64,6 +64,10 @@ describe("reminderCandidates", () => {
     expect(remindersToSend([c!], new Map())).toHaveLength(1);
   });
 
+  it("reminds no company outside CZ and SK", () => {
+    expect(reminderCandidates(["vat_monthly"], { ...payer, country: "DE" }, null, threeDaysBefore, none)).toHaveLength(0);
+  });
+
   it("stays quiet four days ahead and the day after", () => {
     expect(reminderCandidates(["vat_monthly"], payer, null, new Date(2026, 10, 21, 7), none)).toHaveLength(0);
     expect(reminderCandidates(["vat_monthly"], payer, null, new Date(2026, 10, 26, 7), none)).toHaveLength(0);

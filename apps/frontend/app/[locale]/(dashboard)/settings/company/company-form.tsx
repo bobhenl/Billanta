@@ -408,7 +408,7 @@ export function CompanyForm({
             <TaxAdvancesEditor
               rows={advanceRows}
               onChange={setAdvanceRows}
-              country={values.addressCountry}
+              country={taxCountry}
               readOnly={readOnly}
               answers={{ flatTax: values.flatTax, activity: values.activity, secondaryFrom: values.secondaryFrom, secondaryTo: values.secondaryTo }}
               onAnswers={(patch) => setValues((v) => ({ ...v, ...patch }))}
@@ -423,7 +423,7 @@ export function CompanyForm({
           {field('phone', t('phone'), { type: 'tel', maxLength: 32 })}
           {field('website', t('website'), { maxLength: 200, placeholder: 'https://' })}
           {field('registryNote', t('registryNote'), { maxLength: 500, placeholder: t('registryNotePlaceholder') }, '', t('registryNoteHint'))}
-          {!pack && field('dataBoxId', t('dataBoxId'), { maxLength: 7, pattern: '[A-Za-z0-9]{7}', autoComplete: 'off' }, '', t('dataBoxIdHint'))}
+          {features.dataBox && field('dataBoxId', t('dataBoxId'), { maxLength: 7, pattern: '[A-Za-z0-9]{7}', autoComplete: 'off' }, '', t('dataBoxIdHint'))}
         </div>
       </Section>
 

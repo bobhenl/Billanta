@@ -3,7 +3,7 @@
 import { type FormEvent, useEffect, useRef, useState, useTransition } from 'react';
 import { ChevronDown, Link2, Loader2, LockKeyhole, QrCode, ScanLine, Upload } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
-import { REVERSE_CHARGE_CODE_VALUES, isReverseChargeCode, isSealed, supplierOrigin } from '@faktur/cz-compliance';
+import { REVERSE_CHARGE_CODE_VALUES, countryFeatures, homeCurrencyForCountry, isReverseChargeCode, isSealed, standardVatRate, supplierOrigin, vatRatesOn } from '@faktur/cz-compliance';
 import { useRouter } from '@/i18n/navigation';
 import { buttonClass, inputClass } from '@/components/modal';
 import { toast } from '@/components/toaster';
@@ -45,7 +45,6 @@ interface ReceiptResult {
 }
 
 const AI_ERRORS = ['ai_disabled', 'ai_key_missing', 'unsupported_file_type', 'ai_refused', 'ai_unparseable', 'ai_credits_exhausted'] as const;
-const VAT_RATE_OPTIONS = ['21', '12', '0'];
 const CURRENCY_OPTIONS = ['CZK', 'EUR', 'USD', 'GBP', 'PLN'];
 const today = () => new Date().toISOString().slice(0, 10);
 const day = (value: string | null | undefined) => (value ? value.slice(0, 10) : '');
@@ -62,7 +61,8 @@ export function ExpenseForm({
   expense,
   initial,
   suppliers: storedSuppliers,
-  home = 'CZK',
+  country = 'CZ',
+  home = homeCurrencyForCountry(country),
   identified = false
 }: {
   /** Open the QR camera right away (dashboard "scan an invoice" tile). */
@@ -74,6 +74,8 @@ export function ExpenseForm({
   suppliers: SupplierOption[];
   /** The company's own currency, the default for a new expense. */
   home?: string;
+  /** The company's tax country: its VAT rates, what counts as a domestic supplier, the CZ reverse-charge codes. */
+  country?: string;
   /** VAT status "identified": it owes the tax on a foreign service, but files no kontrolní hlášení and deducts nothing. */
   identified?: boolean;
 }) {
@@ -119,9 +121,12 @@ export function ExpenseForm({
   const [variableSymbol, setVariableSymbol] = useState(src?.variableSymbol ?? '');
   const [description, setDescription] = useState(src?.description ?? '');
   const [amount, setAmount] = useState(src?.amount ? String(Number(src.amount)) : '');
-  const [vatRate, setVatRate] = useState(src ? String(Number(src.vatRate)) : VAT_RATE_OPTIONS[0]);
+  const [vatRate, setVatRate] = useState(src ? String(Number(src.vatRate)) : String(standardVatRate(country, today()) ?? 0));
   const [currency, setCurrency] = useState(src?.currency ?? home);
   const [expenseDate, setExpenseDate] = useState(day(src?.expenseDate) || today());
+  // The rates of the company's country on the expense day (CZ 21 / 12 %, SK 23 / 19 / 5 %, a pack its own).
+  const vatRateOptions = vatRatesOn(country, /^\d{4}-\d{2}-\d{2}$/.test(expenseDate) ? expenseDate : today()).map(String);
+  const currencyOptions = CURRENCY_OPTIONS.includes(home) ? CURRENCY_OPTIONS : [home, ...CURRENCY_OPTIONS];
   const [dueDate, setDueDate] = useState(day(src?.dueDate));
   const [category, setCategory] = useState(src?.category ?? '');
   const [paid, setPaid] = useState(Boolean(src?.paidAt));
@@ -134,8 +139,13 @@ export function ExpenseForm({
   // Reverse charge needs a rate to self-assess; at 0 % there is nothing to report.
   const isReverseCharge = reverseCharge && Number(vatRate) > 0;
   // A service from abroad is not § 92a: the return files it by the DIČ prefix (ř. 5 EU, ř. 12 elsewhere).
-  const rcOrigin = supplierOrigin({ supplierDic: supplierDic.trim() || null, supplierCountry: null });
-  const rcLabel = rcOrigin === 'eu' ? tDetail('reverseChargeEu') : rcOrigin === 'third_country' ? tDetail('reverseChargeThird') : t('reverseChargeLabel');
+  const rcOrigin = supplierOrigin({ supplierDic: supplierDic.trim() || null, supplierCountry: null }, country);
+  // The § 92a codes belong to the Czech kontrolní hlášení only.
+  const domesticCodes = countryFeatures(country).domesticReverseChargeCodes;
+  // The KH / KV wording (§ 92a, sections B.1 / A.2) fits CZ and SK; a pack company gets the plain words.
+  const legacy = country === 'CZ' || country === 'SK';
+  const rcLabel =
+    rcOrigin === 'eu' ? tDetail('reverseChargeEu') : rcOrigin === 'third_country' ? tDetail('reverseChargeThird') : domesticCodes ? t('reverseChargeLabel') : t('reverseChargeLabelGeneric');
   const [moreOpen, setMoreOpen] = useState(
     Boolean(src?.supplierDic || src?.documentNumber || src?.variableSymbol || src?.note || src?.receiptFileUrl)
   );
@@ -166,9 +176,9 @@ export function ExpenseForm({
     if (scan.invoiceNumber) setDocumentNumber(scan.invoiceNumber);
     if (scan.variableSymbol) setVariableSymbol(scan.variableSymbol.replace(/\D/g, '').slice(0, 10));
     if (scan.amount != null) setAmount(String(scan.amount));
-    if (scan.vatRate != null && VAT_RATE_OPTIONS.includes(String(scan.vatRate))) setVatRate(String(scan.vatRate));
+    if (scan.vatRate != null && vatRateOptions.includes(String(scan.vatRate))) setVatRate(String(scan.vatRate));
     else if (scan.taxDocument === false) setVatRate('0');
-    if (scan.currency && CURRENCY_OPTIONS.includes(scan.currency.toUpperCase())) setCurrency(scan.currency.toUpperCase());
+    if (scan.currency && currencyOptions.includes(scan.currency.toUpperCase())) setCurrency(scan.currency.toUpperCase());
     if (scan.issueDate) setExpenseDate(scan.issueDate);
     if (scan.dueDate) setDueDate(scan.dueDate);
     setDescription((d) => d || (scan.invoiceNumber ? t('qrDescription', { number: scan.invoiceNumber }) : scan.message ?? ''));
@@ -271,7 +281,7 @@ export function ExpenseForm({
       amount: Number(amount),
       vatRate: Number(vatRate),
       reverseCharge: isReverseCharge,
-      reverseChargeCode: isReverseCharge && rcOrigin === 'domestic' && isReverseChargeCode(reverseChargeCode) ? reverseChargeCode : null,
+      reverseChargeCode: isReverseCharge && rcOrigin === 'domestic' && domesticCodes && isReverseChargeCode(reverseChargeCode) ? reverseChargeCode : null,
       currency,
       expenseDate,
       dueDate: dueDate || null,
@@ -482,7 +492,7 @@ export function ExpenseForm({
             <label className="block">
               <span className={label}>{t('vatRateLabel')}</span>
               <select className={field} value={vatRate} onChange={(e) => setVatRate(e.target.value)}>
-                {[...new Set([...VAT_RATE_OPTIONS, vatRate])].map((option) => (
+                {[...new Set([...vatRateOptions, vatRate])].map((option) => (
                   <option key={option} value={option}>
                     {option} %
                   </option>
@@ -492,7 +502,7 @@ export function ExpenseForm({
             <label className="block">
               <span className={label}>{t('currencyLabel')}</span>
               <select className={field} value={currency} onChange={(e) => setCurrency(e.target.value)}>
-                {[...new Set([...CURRENCY_OPTIONS, currency])].map((option) => (
+                {[...new Set([...currencyOptions, currency])].map((option) => (
                   <option key={option} value={option}>
                     {option}
                   </option>
@@ -517,7 +527,15 @@ export function ExpenseForm({
                 className="mt-0.5 h-4 w-4 shrink-0 accent-primary"
               />
               <InfoHint
-                hint={identified ? t('reverseChargeHintIdentified', { rate: Number(vatRate) }) : rcOrigin === 'domestic' ? t('reverseChargeHint') : t('reverseChargeHintForeign')}
+                hint={
+                  !legacy
+                    ? t('reverseChargeHintGeneric')
+                    : identified
+                      ? t('reverseChargeHintIdentified', { rate: Number(vatRate) })
+                      : rcOrigin === 'domestic'
+                        ? t('reverseChargeHint')
+                        : t('reverseChargeHintForeign')
+                }
                 label={rcLabel}
                 className="min-w-0"
               >
@@ -526,7 +544,7 @@ export function ExpenseForm({
             </label>
           )}
           {/* The codes are the domestic § 92a kinds; a service from abroad has none. */}
-          {isReverseCharge && rcOrigin === 'domestic' && (
+          {isReverseCharge && rcOrigin === 'domestic' && domesticCodes && (
             <label className="mt-3 block">
               <span className={label}>{tRc('reverseChargeCode')}</span>
               <select className={field} value={reverseChargeCode} onChange={(e) => setReverseChargeCode(e.target.value)}>
@@ -573,7 +591,7 @@ export function ExpenseForm({
             {t('moreDetails')}
             <ChevronDown className="h-4 w-4 text-muted-foreground transition-transform group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true" />
           </summary>
-          {isReverseCharge && !identified && <p className="mt-2 text-xs text-muted-foreground">{t('reverseChargeRequiredHint')}</p>}
+          {isReverseCharge && !identified && <p className="mt-2 text-xs text-muted-foreground">{t(legacy ? 'reverseChargeRequiredHint' : 'reverseChargeRequiredHintGeneric')}</p>}
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
             <label className="block">
               <span className={label}>{t('dicLabel')}</span>

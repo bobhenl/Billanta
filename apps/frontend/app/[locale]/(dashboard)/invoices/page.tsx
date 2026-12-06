@@ -4,9 +4,9 @@ import type { ReactNode } from 'react';
 import { CalendarRange, Check, ChevronDown, LayoutTemplate, Plus, Search, Users, X } from 'lucide-react';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { Link, redirect } from '@/i18n/navigation';
-import type { HomeCurrency } from '@faktur/cz-compliance';
+import { vatRatesOn, type HomeCurrency } from '@faktur/cz-compliance';
 import { apiFetch, ApiError, NoTenantError, NotSignedInError } from '@/lib/api-client';
-import { fetchCanWrite, fetchHomeCurrency, fetchTaxModelAccess, fetchUsage } from '@/lib/tenant';
+import { fetchCanWrite, fetchHomeCurrency, fetchTaxCountry, fetchTaxModelAccess, fetchUsage } from '@/lib/tenant';
 import { DocumentsMeter } from '@/components/plan-lock';
 import type { TaxPartner } from '@/lib/net-income';
 import { DOCUMENT_TYPES, type InvoiceRow } from '@/lib/invoice-ui';
@@ -34,7 +34,8 @@ const DATE_FIELDS = ['issue', 'due', 'taxable', 'paid', 'sent', 'created'] as co
 const SENT = ['yes', 'no'] as const;
 const SOURCES = ['manual', 'ai', 'api', 'recurring', 'import', 'profile_order', 'marketplace'] as const;
 const LANGUAGES = ['cs', 'sk', 'en'] as const;
-const VAT_RATES = ['0', '5', '10', '12', '15', '19', '20', '21', '23'] as const;
+// Any rate a line can carry: the list offered comes from the company's tax country, older documents may use other rates.
+const VAT_RATE = /^d{1,2}(.d{1,2})?$/;
 const PAID_STATES = ['unpaid', 'partial', 'full'] as const;
 const CLIENT_RESPONSES = ['accepted', 'rejected', 'none'] as const;
 
@@ -172,7 +173,7 @@ export default async function InvoicesPage(props: { searchParams: Promise<Filter
     source: pick(SOURCES, searchParams.source),
     language: pick(LANGUAGES, searchParams.language),
     reverse_charge: pick(SENT, searchParams.reverse_charge),
-    vat_rate: pick(VAT_RATES, searchParams.vat_rate),
+    vat_rate: VAT_RATE.test(searchParams.vat_rate ?? '') ? String(Number(searchParams.vat_rate)) : undefined,
     paid_state: pick(PAID_STATES, searchParams.paid_state),
     overdue_days: /^\d{1,4}$/.test(searchParams.overdue_days ?? '') && Number(searchParams.overdue_days) > 0 ? String(Number(searchParams.overdue_days)) : undefined,
     reminded: pick(SENT, searchParams.reminded),
@@ -265,6 +266,11 @@ export default async function InvoicesPage(props: { searchParams: Promise<Filter
       </Banner>
     );
   }
+
+  // Today's rates of the tax country, plus 0 and a rate picked from an older link.
+  const vatRateOptions = [...new Set([0, ...vatRatesOn(await fetchTaxCountry(), new Date().toISOString().slice(0, 10)), ...(filters.vat_rate ? [Number(filters.vat_rate)] : [])])]
+    .sort((a, b) => a - b)
+    .map(String);
 
   const chip = (active: boolean) =>
     cn(
@@ -676,7 +682,7 @@ export default async function InvoicesPage(props: { searchParams: Promise<Filter
           >
             <select name="vat_rate" defaultValue={filters.vat_rate ?? ''} className={field}>
               <option value="">{tDoc('filters.any')}</option>
-              {VAT_RATES.map((r) => (
+              {vatRateOptions.map((r) => (
                 <option key={r} value={r}>
                   {r} %
                 </option>

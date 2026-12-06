@@ -24,6 +24,7 @@ import { CompanyLookup, fetchPublicCompanyHits } from '@/components/company-look
 import type { CompanyHit } from '@/lib/company-lookup';
 import { forgetGuestInvoices, nextGuestNumber, readGuestInvoices, rememberGuestInvoice, type GuestInvoiceBody } from '@/lib/guest-invoices';
 import { intlLocale } from '@/i18n/locales';
+import { homeCurrencyForCountry, standardVatRate, vatRatesOn } from '@faktur/cz-compliance';
 
 /**
  * "Make an invoice without an account" – everything stays in the browser
@@ -126,6 +127,8 @@ export function GuestInvoiceForm({ dictate = false }: { dictate?: boolean }) {
   const [issueDate, setIssueDate] = useState('');
   const [taxableSupplyDate, setTaxableSupplyDate] = useState('');
   const [dueDate, setDueDate] = useState('');
+  // The supplier's country picks the VAT rates, the home currency and the payment QR on the PDF.
+  const [sellerCountry, setSellerCountry] = useState<'CZ' | 'SK'>(locale === 'sk' ? 'SK' : 'CZ');
   const [currency, setCurrency] = useState(locale === 'sk' ? 'EUR' : 'CZK');
   const [paymentMethod, setPaymentMethod] = useState('bank_transfer');
   const [paymentLabel, setPaymentLabel] = useState('');
@@ -151,7 +154,17 @@ export function GuestInvoiceForm({ dictate = false }: { dictate?: boolean }) {
   const [relatedInvoiceNumber, setRelatedInvoiceNumber] = useState('');
   const [supplier, setSupplier] = useState<Supplier>(emptySupplier);
   const [customer, setCustomer] = useState<Party>(emptyParty);
-  const [items, setItems] = useState<Item[]>([{ description: '', quantity: '1', unit: '', unitPrice: '', vatRate: '21' }]);
+  const standardRate = (country: 'CZ' | 'SK') => String(standardVatRate(country, isoDate(new Date())) ?? 0);
+  const [items, setItems] = useState<Item[]>([{ description: '', quantity: '1', unit: '', unitPrice: '', vatRate: standardRate(locale === 'sk' ? 'SK' : 'CZ') }]);
+  // The rates in force on the taxable supply date (Slovakia moved to 23/19/5 % in 2025).
+  const vatRates = vatRatesOn(sellerCountry, (vatPayer && taxableSupplyDate) || issueDate || isoDate(new Date())).map(String);
+  function changeCountry(next: 'CZ' | 'SK') {
+    if (next === sellerCountry) return;
+    const rates = vatRatesOn(next, isoDate(new Date())).map(String);
+    setItems((list) => list.map((i) => (rates.includes(i.vatRate) ? i : { ...i, vatRate: standardRate(next) })));
+    setCurrency((c) => (c === homeCurrencyForCountry(sellerCountry) ? homeCurrencyForCountry(next) : c));
+    setSellerCountry(next);
+  }
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -234,7 +247,7 @@ export function GuestInvoiceForm({ dictate = false }: { dictate?: boolean }) {
   );
 
   const setItem = (index: number, patch: Partial<Item>) => setItems((list) => list.map((it, i) => (i === index ? { ...it, ...patch } : it)));
-  const newItem = (): Item => ({ description: '', quantity: '1', unit: profile ? UNIT_BY_BILLING[profile.billing] : '', unitPrice: '', vatRate: '21' });
+  const newItem = (): Item => ({ description: '', quantity: '1', unit: profile ? UNIT_BY_BILLING[profile.billing] : '', unitPrice: '', vatRate: standardRate(sellerCountry) });
 
   function applySuggestion(result: AiResult) {
     const s = result.suggestion;
@@ -245,7 +258,7 @@ export function GuestInvoiceForm({ dictate = false }: { dictate?: boolean }) {
           quantity: String(i.quantity),
           unit: profile ? UNIT_BY_BILLING[profile.billing] : '',
           unitPrice: String(i.unit_price),
-          vatRate: String(i.vat_rate ?? 21)
+          vatRate: String(i.vat_rate ?? standardRate(sellerCountry))
         }))
       );
     }
@@ -267,6 +280,7 @@ export function GuestInvoiceForm({ dictate = false }: { dictate?: boolean }) {
     writeStorage(STORAGE_KEY, supplier);
     try {
       const body: GuestInvoiceBody = {
+        country: sellerCountry,
         language,
         invoiceNumber: invoiceNumber.trim(),
         issueDate,
@@ -598,6 +612,15 @@ export function GuestInvoiceForm({ dictate = false }: { dictate?: boolean }) {
           <section className="rounded-xl border border-border bg-card p-4 sm:p-6">
             <h2 className="text-base font-bold">{t('sections.supplier')}</h2>
             <div className="mt-4 space-y-3">
+              <Field label={t('fields.country')}>
+                <select className={inputClass} value={sellerCountry} onChange={(e) => changeCountry(e.target.value === 'SK' ? 'SK' : 'CZ')}>
+                  {(['CZ', 'SK'] as const).map((c) => (
+                    <option key={c} value={c}>
+                      {new Intl.DisplayNames([intlLocale(locale)], { type: 'region' }).of(c) ?? c}
+                    </option>
+                  ))}
+                </select>
+              </Field>
               {partyFields(supplier, setSupplier, 'supplier', true, { address: true, ico: profile.useCase !== 'oneoff', dic: taxDocument })}
               <div className="grid gap-3 sm:grid-cols-2">
                 {visible.contact && (
@@ -737,7 +760,7 @@ export function GuestInvoiceForm({ dictate = false }: { dictate?: boolean }) {
                 {vatPayer && (
                   <Field label={t('fields.vatRate')} className="col-span-2 sm:col-span-2">
                     <select className={inputClass} value={item.vatRate} onChange={(e) => setItem(index, { vatRate: e.target.value })}>
-                      {['21', '12', '0', '23', '19', '5'].map((r) => (
+                      {(vatRates.includes(item.vatRate) ? vatRates : [item.vatRate, ...vatRates]).map((r) => (
                         <option key={r} value={r}>
                           {r} %
                         </option>
