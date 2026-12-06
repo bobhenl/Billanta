@@ -36,7 +36,8 @@ describe("invoice saves and confidential mode", () => {
   const create = (dto: Record<string, unknown>) => {
     const insert = vi.fn(() => ({ values: vi.fn(() => chain([draft])) }));
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const db = { insert, select: vi.fn(), update: vi.fn() } as any;
+    // select: the tenant row the document language falls back to.
+    const db = { insert, select: vi.fn(() => chain([{ country: "CZ", defaultLocale: "cs" }])), update: vi.fn() } as any;
     const line_items = [{ description: "Kurz", quantity: 1, unit_price: 100 }];
     return { insert, run: service.create(db, "t1", { document_type: "invoice", currency: "CZK", line_items, ...dto } as never) };
   };
