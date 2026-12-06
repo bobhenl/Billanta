@@ -882,7 +882,10 @@
         "plan_required": "Esta acción requiere un plan superior."
       },
       "icoLabel": "Número de identificación (IČO)",
-      "dicLabel": "NIF-IVA"
+      "dicLabel": "NIF-IVA",
+      "reverseChargeLabelGeneric": "Inversión del sujeto pasivo",
+      "reverseChargeHintGeneric": "Introduzca el importe sin IVA. Usted declara y deduce el IVA en su propia declaración.",
+      "reverseChargeRequiredHintGeneric": "Con inversión del sujeto pasivo, guarde el NIF-IVA del proveedor y el número del documento."
     },
     "noTenant": "Primero configure su empresa.",
     "loadError": "No se han podido cargar los gastos",
@@ -2696,7 +2699,11 @@
         "hintEur": "Cómo se convierte a EUR un importe en moneda extranjera. El tipo se guarda con el documento al emitirlo y ya no cambia.",
         "ecbDailyHint": "El tipo de referencia del BCE del día anterior al devengo (§ 26(1) de la Ley eslovaca del IVA). La ley eslovaca no prevé un tipo anual fijo.",
         "noneHintEcb": "El documento no mostrará la conversión a EUR. El tipo del BCE se guarda igualmente para sus informes.",
-        "nonePayerEcb": "Un sujeto pasivo de IVA debe indicar el IVA en euros en la factura (§ 74(1)(i) de la Ley eslovaca del IVA), por lo que esta opción no está disponible. Las facturas se emiten con el tipo del BCE."
+        "nonePayerEcb": "Un sujeto pasivo de IVA debe indicar el IVA en euros en la factura (§ 74(1)(i) de la Ley eslovaca del IVA), por lo que esta opción no está disponible. Las facturas se emiten con el tipo del BCE.",
+        "hintPack": "Cómo se convierte un importe en divisa a {home}. El tipo se guarda con el documento al emitirlo y ya no cambia.",
+        "ecbDailyHintPack": "El tipo de referencia del BCE del día (un tipo cruzado para monedas fuera del euro). Si su país exige otro tipo, como el del banco central, escríbalo en el documento.",
+        "nonePayerPack": "Un sujeto pasivo debe indicar el IVA en {home} en la factura (artículo 230 de la Directiva del IVA), así que esta opción no está disponible. Las facturas usan el tipo del BCE.",
+        "noneHintPack": "El documento no mostrará la conversión a {home}. El tipo del BCE se guarda igualmente para sus informes."
       },
       "groups": {
         "items": "Conceptos",
@@ -6225,6 +6232,11 @@
           "0": "Alquiler",
           "1": "Anticipos de gastos"
         }
+      },
+      "units": {
+        "hour": "h",
+        "month": "mes",
+        "piece": "ud."
       }
     }
   },
@@ -7496,7 +7508,8 @@
       "accountWithCode": "Número de cuenta / código de banco",
       "paymentLabel": "Nombre del método de pago",
       "paymentInstructions": "Dónde pagar",
-      "swift": "SWIFT (BIC)"
+      "swift": "SWIFT (BIC)",
+      "country": "País del proveedor"
     },
     "hints": {
       "vatPayer": "Márquelo solo si está registrado a efectos del IVA. La factura mostrará entonces el IVA, la fecha de devengo y el desglose por tipos.",

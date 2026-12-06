@@ -56,7 +56,8 @@ const extractedInvoiceDataSchema = z.object({
     .regex(/^\d{8}$/, "IČO must be 8 digits")
     .nullish(),
   line_items: z.array(lineItemSchema).default([]),
-  currency: z.string().length(3).default("CZK"),
+  // Missing = the company's home currency (CZK, EUR in SK, the pack's own), filled in by the service.
+  currency: z.string().length(3).optional(),
   // Free-text hint (e.g. "do 14 dnů"), NOT a parsed date — the reviewer
   // resolves this to a real due_date in the dashboard (blueprint §6 step 6).
   due_date_hint: z.string().nullish(),

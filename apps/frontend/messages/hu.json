@@ -882,7 +882,10 @@
         "plan_required": "Ehhez a művelethez magasabb csomag kell."
       },
       "icoLabel": "Cégazonosító (IČO)",
-      "dicLabel": "Közösségi adószám"
+      "dicLabel": "Közösségi adószám",
+      "reverseChargeLabelGeneric": "Fordított adózás",
+      "reverseChargeHintGeneric": "Az összeget áfa nélkül adja meg. Az adót Ön vallja be és vonja le az áfabevallásában.",
+      "reverseChargeRequiredHintGeneric": "Fordított adózásnál rögzítse a szállító közösségi adószámát és a bizonylat számát."
     },
     "noTenant": "Először állítsa be a cégét.",
     "loadError": "A költségeket nem sikerült betölteni",
@@ -2696,7 +2699,11 @@
         "hintEur": "Hogyan számoljuk át a devizás összeget EUR-ra. Az árfolyamot a kiállításkor a bizonylattal együtt mentjük, és utána nem változik.",
         "ecbDailyHint": "Az adófizetési kötelezettség keletkezését megelőző nap EKB-referenciaárfolyama (a szlovák ÁFA-törvény 26. § (1) bekezdése). A szlovák jog nem ismer rögzített éves árfolyamot.",
         "noneHintEcb": "A bizonylaton nem jelenik meg az EUR-átszámítás. Az EKB-árfolyamot a kimutatásokhoz így is elmentjük.",
-        "nonePayerEcb": "Az ÁFA-alanynak a számlán euróban kell feltüntetnie az ÁFÁ-t (a szlovák ÁFA-törvény 74. § (1) bekezdés i) pontja), ezért ez a lehetőség nem érhető el. A számlák az EKB-árfolyammal készülnek."
+        "nonePayerEcb": "Az ÁFA-alanynak a számlán euróban kell feltüntetnie az ÁFÁ-t (a szlovák ÁFA-törvény 74. § (1) bekezdés i) pontja), ezért ez a lehetőség nem érhető el. A számlák az EKB-árfolyammal készülnek.",
+        "hintPack": "Hogyan számítjuk át a devizás összeget {home} pénznemre. Az árfolyam kiállításkor a bizonylattal együtt mentődik, és utána nem változik.",
+        "ecbDailyHintPack": "Az EKB napi referencia-árfolyama (euró kívüli pénznemeknél keresztárfolyam). Ha az ország más árfolyamot ír elő, például az MNB-ét, írja be kézzel a bizonylatba.",
+        "nonePayerPack": "Az áfaalanynak a számlán {home} pénznemben is fel kell tüntetnie az adót (áfairányelv 230. cikk), ezért ez a lehetőség nem elérhető. A számlák EKB-árfolyammal készülnek.",
+        "noneHintPack": "A bizonylat nem mutat {home} átszámítást. Az EKB-árfolyam a kimutatásokhoz így is mentődik."
       },
       "groups": {
         "items": "Tételek",
@@ -6225,6 +6232,11 @@
           "0": "Bérleti díj",
           "1": "Rezsielőleg"
         }
+      },
+      "units": {
+        "hour": "óra",
+        "month": "hó",
+        "piece": "db"
       }
     }
   },
@@ -7496,7 +7508,8 @@
       "accountWithCode": "Számlaszám / bankkód",
       "paymentLabel": "Fizetési mód neve",
       "paymentInstructions": "Hová kell fizetni",
-      "swift": "SWIFT (BIC)"
+      "swift": "SWIFT (BIC)",
+      "country": "Szállító országa"
     },
     "hints": {
       "vatPayer": "Csak akkor jelölje be, ha ÁFA-alany. A számlán ekkor megjelenik az ÁFA, a teljesítés dátuma és a kulcsonkénti bontás.",

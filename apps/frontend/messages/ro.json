@@ -882,7 +882,10 @@
         "plan_required": "Această acțiune necesită un plan superior."
       },
       "icoLabel": "Cod de identificare (IČO)",
-      "dicLabel": "Cod de TVA"
+      "dicLabel": "Cod de TVA",
+      "reverseChargeLabelGeneric": "Taxare inversă",
+      "reverseChargeHintGeneric": "Introduceți suma fără TVA. Declarați și deduceți TVA-ul chiar dumneavoastră în decontul de TVA.",
+      "reverseChargeRequiredHintGeneric": "La taxarea inversă păstrați codul de TVA al furnizorului și numărul documentului."
     },
     "noTenant": "Configurați mai întâi firma.",
     "loadError": "Cheltuielile nu au putut fi încărcate",
@@ -2696,7 +2699,11 @@
         "hintEur": "Cum se convertește o sumă în valută în EUR. Cursul se salvează împreună cu documentul la emitere și nu se mai schimbă după aceea.",
         "ecbDailyHint": "Cursul de referință BCE din ziua anterioară faptului generator (§ 26 alin. (1) din legea slovacă a TVA). Legea slovacă nu are un curs anual fix.",
         "noneHintEcb": "Documentul nu va afișa conversia în EUR. Cursul BCE se salvează totuși pentru rapoartele dumneavoastră.",
-        "nonePayerEcb": "Un plătitor de TVA trebuie să menționeze TVA-ul în euro pe factură (§ 74 alin. (1) lit. i) din legea slovacă a TVA), așa că această opțiune nu este disponibilă. Facturile se emit cu cursul BCE."
+        "nonePayerEcb": "Un plătitor de TVA trebuie să menționeze TVA-ul în euro pe factură (§ 74 alin. (1) lit. i) din legea slovacă a TVA), așa că această opțiune nu este disponibilă. Facturile se emit cu cursul BCE.",
+        "hintPack": "Cum se convertește o sumă în valută în {home}. Cursul se salvează cu documentul la emitere și nu se mai schimbă.",
+        "ecbDailyHintPack": "Cursul de referință BCE din ziua respectivă (curs încrucișat pentru monedele din afara euro). Dacă legea cere alt curs, de exemplu al BNR, introduceți-l manual în document.",
+        "nonePayerPack": "Plătitorul de TVA trebuie să indice TVA-ul pe factură în {home} (art. 230 din Directiva TVA), deci opțiunea nu este disponibilă. Facturile se emit cu cursul BCE.",
+        "noneHintPack": "Documentul nu va afișa conversia în {home}. Cursul BCE se salvează oricum pentru rapoarte."
       },
       "groups": {
         "items": "Articole",
@@ -6225,6 +6232,11 @@
           "0": "Chirie",
           "1": "Avansuri pentru utilități"
         }
+      },
+      "units": {
+        "hour": "ore",
+        "month": "lună",
+        "piece": "buc."
       }
     }
   },
@@ -7496,7 +7508,8 @@
       "accountWithCode": "Număr de cont / cod bancă",
       "paymentLabel": "Denumirea metodei de plată",
       "paymentInstructions": "Unde se plătește",
-      "swift": "SWIFT (BIC)"
+      "swift": "SWIFT (BIC)",
+      "country": "Țara furnizorului"
     },
     "hints": {
       "vatPayer": "Bifați doar dacă sunteți înregistrat în scopuri de TVA. Factura va afișa atunci TVA-ul, data faptului generator și defalcarea pe cote.",

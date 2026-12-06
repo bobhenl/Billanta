@@ -16,6 +16,9 @@ import {
   taxIdFields,
   taxIdLabel,
   vatRateChoices,
+  vatRatesOn,
+  defaultLineVatRate,
+  legacyVatRatesOn,
 } from '../index.js';
 
 describe('enabled countries', () => {
@@ -97,6 +100,27 @@ describe('VAT rate choice by date', () => {
   it('has no rate before the first set', () => {
     expect(vatRateChoices('DE', '1990-01-01')).toEqual([0]);
     expect(standardVatRate('DE', '1990-01-01')).toBeNull();
+  });
+
+  it('dates the CZ and SK sets too', () => {
+    expect(vatRatesOn('SK', '2024-12-31')).toEqual([20, 10, 5, 0]);
+    expect(vatRatesOn('SK', '2025-01-01')).toEqual([23, 19, 5, 0]);
+    expect(vatRatesOn('SK', '2022-12-31')).toEqual([20, 10, 0]);
+    expect(vatRatesOn('CZ', '2023-12-31')).toEqual([21, 15, 10, 0]);
+    expect(vatRatesOn('CZ', '2024-01-01')).toEqual([21, 12, 0]);
+    expect(vatRatesOn('DE', '2020-08-01')).toEqual([16, 5, 0]);
+    expect(legacyVatRatesOn('SK', '2000-01-01')).toEqual([20, 10, 0]);
+    expect(standardVatRate('SK', '2024-12-31')).toBe(20);
+    expect(standardVatRate('SK', '2025-01-01')).toBe(23);
+  });
+
+  it('starts a new line on the standard rate of the seller country', () => {
+    expect(defaultLineVatRate('CZ', true, '2026-01-01')).toBe(21);
+    expect(defaultLineVatRate('SK', true, '2026-01-01')).toBe(23);
+    expect(defaultLineVatRate('de', true, '2026-01-01')).toBe(19);
+    expect(defaultLineVatRate('SK', false, '2026-01-01')).toBeNull();
+    // No nationwide rate (US sales tax): 0, never the Czech 21 %.
+    expect(defaultLineVatRate('US', true, '2026-01-01')).toBe(0);
   });
 });
 

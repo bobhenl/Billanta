@@ -1,5 +1,5 @@
 import { randomInt } from "node:crypto";
-import { czechAccountToIban, homeCurrencyForCountry, standardVatRate, VAT_RATES, type VatStatus } from "@faktur/cz-compliance";
+import { czechAccountToIban, defaultLineVatRate, homeCurrencyForCountry, type VatStatus } from "@faktur/cz-compliance";
 import { z } from "zod";
 import { buyerDetailsSchema, type BuyerDetails } from "../invoices/buyer-details.util";
 import { computeInvoiceTotal } from "../invoices/invoice-total.util";
@@ -124,9 +124,8 @@ export function orderLines(
  * country; a pack country gets its standard rate on `today`.
  */
 export function defaultVatRate(vatStatus: VatStatus, country: string, today = new Date().toISOString().slice(0, 10)): number | null {
-  if (vatStatus !== "payer") return null;
-  if (country === "SK" || country === "CZ") return VAT_RATES[country].rates[0] ?? null;
-  return standardVatRate(country, today) ?? VAT_RATES.CZ.rates[0] ?? null;
+  // A pack without a nationwide rate (US sales tax) starts on 0, never on the Czech 21 %.
+  return defaultLineVatRate(country, vatStatus === "payer", today);
 }
 
 /** The company invoices in its home currency by default: crowns in CZ, euros in SK, the pack currency elsewhere (PLN in PL). */

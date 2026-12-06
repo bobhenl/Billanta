@@ -10,11 +10,11 @@ import { cn } from '@/lib/utils';
 import { searchCustomers } from '../../invoices/new/actions';
 import type { Contact, DocLanguage } from '../../invoices/new/types';
 import { ConfidentialText } from '@/components/vault/confidential-text';
+import { defaultLineVatRate, vatRatesOn } from '@faktur/cz-compliance';
 
 /** Same lists as the invoice form offers. */
 const CURRENCIES = ['CZK', 'EUR', 'USD', 'GBP', 'PLN'];
 const PAYMENT_METHODS = ['bank_transfer', 'cash', 'card', 'cash_on_delivery', 'other'] as const;
-const VAT_RATES = ['21', '12', '0'];
 export const MAX_DEFAULT_ITEMS = 10;
 
 /** One default line item as edited (strings, parsed on save). */
@@ -53,6 +53,7 @@ export function InvoiceDefaultsFields({
   bankAccounts,
   vatPayer,
   home = 'CZK',
+  country = 'CZ',
   readOnly
 }: {
   value: DefaultsDraft;
@@ -60,6 +61,8 @@ export function InvoiceDefaultsFields({
   bankAccounts: { id: string; label: string; line: string }[];
   vatPayer: boolean;
   home?: string;
+  /** The tax country: the VAT rates offered (CZ 21 / 12 %, SK 23 / 19 / 5 %…). */
+  country?: string;
   readOnly: boolean;
 }) {
   const t = useTranslations('settings.invoices.blank');
@@ -67,6 +70,10 @@ export function InvoiceDefaultsFields({
   const tPay = useTranslations('doc.payment');
   const [query, setQuery] = useState('');
   const set = <K extends keyof DefaultsDraft>(key: K, v: DefaultsDraft[K]) => onChange({ ...value, [key]: v });
+  const today = new Date().toISOString().slice(0, 10);
+  const vatRates = vatRatesOn(country, today).map(String);
+  const defaultVat = String(defaultLineVatRate(country, vatPayer, today) ?? '');
+  const currencies = CURRENCIES.includes(home) ? CURRENCIES : [home, ...CURRENCIES];
   const setItem = (i: number, patch: Partial<ItemDraft>) => set('items', value.items.map((item, j) => (j === i ? { ...item, ...patch } : item)));
   const fetchContacts = async (q: string): Promise<TypeaheadGroup<Contact>[]> => {
     const { contacts } = await searchCustomers(q, 'none');
@@ -114,7 +121,7 @@ export function InvoiceDefaultsFields({
         <label className="block text-sm">
           <span className={labelText}>{t('currency')}</span>
           <select className={cn(inputClass, 'mt-1')} value={value.currency || home} disabled={readOnly} onChange={(e) => set('currency', e.target.value)}>
-            {CURRENCIES.map((c) => (
+            {currencies.map((c) => (
               <option key={c} value={c}>
                 {c}
               </option>
@@ -234,7 +241,7 @@ export function InvoiceDefaultsFields({
                   disabled={readOnly}
                   onChange={(e) => setItem(i, { vatRate: e.target.value })}
                 >
-                  {VAT_RATES.map((r) => (
+                  {(!item.vatRate || vatRates.includes(item.vatRate) ? vatRates : [...vatRates, item.vatRate]).map((r) => (
                     <option key={r} value={r}>
                       {r} %
                     </option>
@@ -259,7 +266,7 @@ export function InvoiceDefaultsFields({
           {value.items.length < MAX_DEFAULT_ITEMS && !readOnly && (
             <button
               type="button"
-              onClick={() => set('items', [...value.items, { description: '', quantity: '1', unit: '', unitPrice: '', vatRate: vatPayer ? '21' : '' }])}
+              onClick={() => set('items', [...value.items, { description: '', quantity: '1', unit: '', unitPrice: '', vatRate: defaultVat }])}
               className={buttonClass.secondary}
             >
               <Plus className="h-4 w-4" />

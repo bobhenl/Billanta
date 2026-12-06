@@ -882,7 +882,10 @@
         "plan_required": "Diese Aktion erfordert einen höheren Tarif."
       },
       "icoLabel": "IČO (Firmennummer)",
-      "dicLabel": "USt-IdNr."
+      "dicLabel": "USt-IdNr.",
+      "reverseChargeLabelGeneric": "Steuerschuldnerschaft des Leistungsempfängers",
+      "reverseChargeHintGeneric": "Geben Sie den Betrag ohne Umsatzsteuer ein. Sie melden die Steuer selbst in Ihrer Umsatzsteuererklärung an und ziehen sie dort ab.",
+      "reverseChargeRequiredHintGeneric": "Bei Reverse Charge brauchen Sie die USt-IdNr. des Lieferanten und die Belegnummer."
     },
     "noTenant": "Richten Sie zuerst Ihr Unternehmen ein.",
     "loadError": "Die Ausgaben konnten nicht geladen werden",
@@ -2696,7 +2699,11 @@
         "hintEur": "Wie ein Betrag in Fremdwährung in EUR umgerechnet wird. Der Kurs wird beim Ausstellen mit dem Beleg gespeichert und ändert sich danach nicht mehr.",
         "ecbDailyHint": "Der EZB-Referenzkurs vom Tag vor dem Steuerzeitpunkt (§ 26 Abs. 1 des slowakischen Umsatzsteuergesetzes). Das slowakische Recht kennt keinen festen Jahreskurs.",
         "noneHintEcb": "Der Beleg zeigt keine Umrechnung in EUR. Der EZB-Kurs wird für Ihre Berichte trotzdem gespeichert.",
-        "nonePayerEcb": "Umsatzsteuerpflichtige müssen die USt. auf der Rechnung in Euro angeben (§ 74 Abs. 1 Buchst. i des slowakischen Umsatzsteuergesetzes), daher ist diese Option nicht verfügbar. Rechnungen werden mit dem EZB-Kurs ausgestellt."
+        "nonePayerEcb": "Umsatzsteuerpflichtige müssen die USt. auf der Rechnung in Euro angeben (§ 74 Abs. 1 Buchst. i des slowakischen Umsatzsteuergesetzes), daher ist diese Option nicht verfügbar. Rechnungen werden mit dem EZB-Kurs ausgestellt.",
+        "hintPack": "Wie ein Betrag in Fremdwährung in {home} umgerechnet wird. Der Kurs wird beim Ausstellen mit dem Beleg gespeichert und ändert sich danach nicht mehr.",
+        "ecbDailyHintPack": "Der EZB-Referenzkurs des Tages (bei Währungen außerhalb des Euro ein Kreuzkurs). Schreibt Ihr Land einen anderen Kurs vor, etwa den der Zentralbank, tragen Sie ihn im Beleg ein.",
+        "nonePayerPack": "Wer Umsatzsteuer ausweist, muss sie auf der Rechnung in {home} angeben (Art. 230 MwSt-Richtlinie), daher gibt es diese Option nicht. Rechnungen nutzen den EZB-Kurs.",
+        "noneHintPack": "Der Beleg zeigt keine Umrechnung in {home}. Der EZB-Kurs wird trotzdem für Ihre Auswertungen gespeichert."
       },
       "groups": {
         "items": "Positionen",
@@ -6225,6 +6232,11 @@
           "0": "Miete",
           "1": "Nebenkostenvorauszahlungen"
         }
+      },
+      "units": {
+        "hour": "Std.",
+        "month": "Monat",
+        "piece": "Stk."
       }
     }
   },
@@ -7496,7 +7508,8 @@
       "accountWithCode": "Kontonummer / Bankleitzahl",
       "paymentLabel": "Name der Zahlungsart",
       "paymentInstructions": "Wohin zahlen",
-      "swift": "SWIFT (BIC)"
+      "swift": "SWIFT (BIC)",
+      "country": "Land des Lieferanten"
     },
     "hints": {
       "vatPayer": "Nur ankreuzen, wenn Sie umsatzsteuerlich registriert sind. Die Rechnung zeigt dann USt., Leistungsdatum und eine Aufschlüsselung nach Steuersätzen.",

@@ -33,7 +33,8 @@ export const createRecurringInvoiceSchema = z.object({
   // template can be created to start generating immediately without the
   // caller having to compute an initial date.
   nextRunDate: z.coerce.date().optional(),
-  currency: z.string().length(3).default("CZK"),
+  // Missing = the company's home currency (CZK, EUR in SK, the pack's own), filled in by the service.
+  currency: z.string().length(3).optional(),
   lineItems: z.array(lineItemSchema).min(1),
   // The totals envelope that goes with sealed item amounts (copied into every draft).
   encAmounts: sealedEnvelope(4000).nullish(),

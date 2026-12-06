@@ -882,7 +882,10 @@
         "plan_required": "This action needs a higher plan."
       },
       "icoLabel": "Company ID (IČO)",
-      "dicLabel": "VAT ID"
+      "dicLabel": "VAT ID",
+      "reverseChargeLabelGeneric": "Reverse charge",
+      "reverseChargeHintGeneric": "Enter the amount without VAT. You declare and deduct the VAT yourself in your VAT return.",
+      "reverseChargeRequiredHintGeneric": "For reverse charge, keep the supplier's VAT ID and the document number."
     },
     "noTenant": "Set up your company first.",
     "loadError": "Could not load expenses",
@@ -2696,7 +2699,11 @@
         "hintEur": "How an amount in a foreign currency is converted to EUR. The rate is saved with the document when it is issued and does not change after that.",
         "ecbDailyHint": "The ECB reference rate of the day before the tax point (§ 26(1) of the Slovak VAT Act). Slovak law has no fixed annual rate.",
         "noneHintEcb": "The document won't show a conversion to EUR. The ECB rate is still saved for your reports.",
-        "nonePayerEcb": "A VAT payer must state the VAT in euros on the invoice (§ 74(1)(i) of the Slovak VAT Act), so this option isn't available. Invoices are issued with the ECB rate."
+        "nonePayerEcb": "A VAT payer must state the VAT in euros on the invoice (§ 74(1)(i) of the Slovak VAT Act), so this option isn't available. Invoices are issued with the ECB rate.",
+        "hintPack": "How an amount in a foreign currency is converted to {home}. The rate is saved with the document when it is issued and does not change after that.",
+        "ecbDailyHintPack": "The ECB reference rate of the day (a cross rate for currencies outside the euro). If your country prescribes another rate, such as your central bank's, type it into the document.",
+        "nonePayerPack": "A VAT payer must state the VAT in {home} on the invoice (Article 230 of the VAT Directive), so this option is not available. Invoices are issued with the ECB rate.",
+        "noneHintPack": "The document won't show a conversion to {home}. The ECB rate is still saved for your reports."
       },
       "groups": {
         "items": "Items",
@@ -6225,6 +6232,11 @@
           "0": "Rent",
           "1": "Service advances"
         }
+      },
+      "units": {
+        "hour": "h",
+        "month": "month",
+        "piece": "pcs"
       }
     }
   },
@@ -7496,7 +7508,8 @@
       "accountWithCode": "Account number / bank code",
       "paymentLabel": "Payment method name",
       "paymentInstructions": "Where to pay",
-      "swift": "SWIFT (BIC)"
+      "swift": "SWIFT (BIC)",
+      "country": "Supplier country"
     },
     "hints": {
       "vatPayer": "Tick only if you are registered for VAT. The invoice then shows VAT, the tax point date and a breakdown by rate.",

@@ -882,7 +882,10 @@
         "plan_required": "Esta ação requer um plano superior."
       },
       "icoLabel": "N.º de empresa (IČO)",
-      "dicLabel": "N.º de IVA"
+      "dicLabel": "N.º de IVA",
+      "reverseChargeLabelGeneric": "Autoliquidação",
+      "reverseChargeHintGeneric": "Introduza o valor sem IVA. Declara e deduz o IVA na sua própria declaração.",
+      "reverseChargeRequiredHintGeneric": "Na autoliquidação, guarde o NIF-IVA do fornecedor e o número do documento."
     },
     "noTenant": "Configure primeiro a sua empresa.",
     "loadError": "Não foi possível carregar as despesas",
@@ -2696,7 +2699,11 @@
         "hintEur": "Como um montante em moeda estrangeira é convertido para EUR. A taxa é guardada com o documento no momento da emissão e não se altera depois.",
         "ecbDailyHint": "A taxa de referência do BCE do dia anterior à data do facto tributário (§ 26(1) da Lei eslovaca do IVA). A lei eslovaca não prevê uma taxa anual fixa.",
         "noneHintEcb": "O documento não mostrará a conversão para EUR. A taxa do BCE é na mesma guardada para os seus relatórios.",
-        "nonePayerEcb": "Um sujeito passivo de IVA tem de indicar o IVA em euros na fatura (§ 74(1)(i) da Lei eslovaca do IVA), por isso esta opção não está disponível. As faturas são emitidas com a taxa do BCE."
+        "nonePayerEcb": "Um sujeito passivo de IVA tem de indicar o IVA em euros na fatura (§ 74(1)(i) da Lei eslovaca do IVA), por isso esta opção não está disponível. As faturas são emitidas com a taxa do BCE.",
+        "hintPack": "Como um valor em moeda estrangeira é convertido para {home}. A taxa fica guardada com o documento na emissão e não muda depois.",
+        "ecbDailyHintPack": "A taxa de referência do BCE do dia (taxa cruzada para moedas fora do euro). Se o seu país exigir outra taxa, como a do banco central, escreva-a no documento.",
+        "nonePayerPack": "Um sujeito passivo tem de indicar o IVA na fatura em {home} (artigo 230.º da Diretiva IVA), por isso esta opção não está disponível. As faturas usam a taxa do BCE.",
+        "noneHintPack": "O documento não mostrará a conversão para {home}. A taxa do BCE fica guardada para os seus relatórios."
       },
       "groups": {
         "items": "Itens",
@@ -6225,6 +6232,11 @@
           "0": "Renda",
           "1": "Adiantamentos de despesas"
         }
+      },
+      "units": {
+        "hour": "h",
+        "month": "mês",
+        "piece": "un."
       }
     }
   },
@@ -7496,7 +7508,8 @@
       "accountWithCode": "Número de conta / código do banco",
       "paymentLabel": "Nome do método de pagamento",
       "paymentInstructions": "Onde pagar",
-      "swift": "SWIFT (BIC)"
+      "swift": "SWIFT (BIC)",
+      "country": "País do fornecedor"
     },
     "hints": {
       "vatPayer": "Assinale apenas se estiver registado para efeitos de IVA. A fatura passa então a mostrar o IVA, a data da prestação e a discriminação por taxa.",

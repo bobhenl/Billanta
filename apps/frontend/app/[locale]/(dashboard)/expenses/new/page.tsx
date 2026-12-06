@@ -34,7 +34,7 @@ export default async function NewExpensePage(props: { searchParams: Promise<{ fr
     : searchParams.description
       ? prefill(searchParams.description, searchParams.amount)
       : undefined;
-  return <ExpenseForm autoScan={searchParams.scan === '1'} initial={initial} suppliers={suppliers.map(({ id, legalName, ico }) => ({ id, legalName, ico }))} home={homeCurrencyForCountry(taxCountryOf(tenant))} identified={vatStatusOf(tenant) === 'identified'} />;
+  return <ExpenseForm autoScan={searchParams.scan === '1'} initial={initial} suppliers={suppliers.map(({ id, legalName, ico }) => ({ id, legalName, ico }))} country={taxCountryOf(tenant)} home={homeCurrencyForCountry(taxCountryOf(tenant))} identified={vatStatusOf(tenant) === 'identified'} />;
 }
 
 function prefill(description: string, amount?: string): Expense {

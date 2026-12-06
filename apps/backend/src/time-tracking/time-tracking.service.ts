@@ -3,8 +3,8 @@ import { and, asc, desc, eq, gte, inArray, isNotNull, isNull, lt, sql } from "dr
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import * as schema from "../../drizzle/schema";
 import { InvoicesService } from "../invoices/invoices.service";
-import { isLegacyCountry, standardVatRate } from "@faktur/cz-compliance";
-import { tenantTaxCountry } from "../tenants/home-currency";
+import { defaultLineVatRate } from "@faktur/cz-compliance";
+import { tenantDocumentLanguage, tenantHomeCurrency, tenantHomeCurrencyOf, tenantTaxCountry } from "../tenants/home-currency";
 import type {
   CreateProjectDto,
   CreateTimeEntryDto,
@@ -23,6 +23,7 @@ const MINUTE = 60_000;
 const minutesBetween = (a: Date, b: Date) => Math.max(1, Math.round((b.getTime() - a.getTime()) / MINUTE));
 const round2 = (n: number) => Math.round(n * 100) / 100;
 const dayKey = (d: Date) => d.toISOString().slice(0, 10);
+const WORK_LABEL = { cs: "Práce", sk: "Práca", en: "Work" } as const;
 const czDate = (d: Date) => `${d.getUTCDate()}. ${d.getUTCMonth() + 1}. ${d.getUTCFullYear()}`;
 
 /**
@@ -72,7 +73,7 @@ export class TimeTrackingService {
         name: dto.name,
         contactId: dto.contact_id ?? null,
         hourlyRate: dto.hourly_rate == null ? null : dto.hourly_rate.toFixed(2),
-        currency: dto.currency.toUpperCase(),
+        currency: (dto.currency ?? (await tenantHomeCurrency(db, tenantId))).toUpperCase(),
         color: dto.color || null,
       })
       .returning();
@@ -102,7 +103,9 @@ export class TimeTrackingService {
 
   // --- entries --------------------------------------------------------------
 
-  async list(db: TenantDb, q: ListTimeEntriesQuery) {
+  /** `tenantId` gives the home currency of entries without a project (CZK when not passed). */
+  async list(db: TenantDb, q: ListTimeEntriesQuery, tenantId?: string) {
+    const home = tenantId ? await tenantHomeCurrency(db, tenantId) : "CZK";
     const conditions = [isNotNull(schema.timeEntries.endedAt)];
     if (q.from) conditions.push(gte(schema.timeEntries.startedAt, q.from));
     if (q.to) conditions.push(lt(schema.timeEntries.startedAt, new Date(q.to.getTime() + 86_400_000)));
@@ -142,7 +145,7 @@ export class TimeTrackingService {
       return {
         ...entry,
         ...rest,
-        currency: currency ?? "CZK",
+        currency: currency ?? home,
         rate,
         amount: rate == null ? null : round2((entry.minutes / 60) * rate),
       };
@@ -150,7 +153,8 @@ export class TimeTrackingService {
   }
 
   /** Totals for the dashboard card and the page header. */
-  async summary(db: TenantDb, userId?: string | null) {
+  async summary(db: TenantDb, userId?: string | null, tenantId?: string) {
+    const home = tenantId ? await tenantHomeCurrency(db, tenantId) : "CZK";
     const weekStart = new Date();
     weekStart.setUTCHours(0, 0, 0, 0);
     weekStart.setUTCDate(weekStart.getUTCDate() - ((weekStart.getUTCDay() + 6) % 7));
@@ -163,7 +167,7 @@ export class TimeTrackingService {
       .where(isNotNull(schema.timeEntries.endedAt));
     const amounts = await db
       .select({
-        currency: sql<string>`coalesce(${schema.projects.currency}, 'CZK')`,
+        currency: sql<string>`coalesce(${schema.projects.currency}, ${home})`,
         amount: sql<string>`coalesce(sum(${schema.timeEntries.minutes} / 60.0 * coalesce(${schema.timeEntries.hourlyRate}, ${schema.projects.hourlyRate}, 0)), 0)`,
       })
       .from(schema.timeEntries)
@@ -175,7 +179,7 @@ export class TimeTrackingService {
           isNull(schema.timeEntries.invoiceId),
         ),
       )
-      .groupBy(sql`coalesce(${schema.projects.currency}, 'CZK')`);
+      .groupBy(sql`coalesce(${schema.projects.currency}, ${home})`);
     return {
       weekMinutes: row?.weekMinutes ?? 0,
       unbilledMinutes: row?.unbilledMinutes ?? 0,
@@ -312,21 +316,21 @@ export class TimeTrackingService {
     if (!contactId) {
       throw new BadRequestException(contacts.size > 1 ? "The entries belong to different customers" : "Choose the customer to invoice");
     }
-    const currencies = new Set(rows.map((r) => r.project?.currency ?? "CZK"));
+    const [tenant] = await db
+      .select({ defaultDueDays: schema.tenants.defaultDueDays, vatPayer: schema.tenants.dicVatPayer, country: schema.tenants.country, defaultLocale: schema.tenants.defaultLocale })
+      .from(schema.tenants)
+      .where(eq(schema.tenants.id, tenantId));
+    // An entry without a project is billed in the home currency (EUR for a Slovak company), not CZK.
+    const home = tenantHomeCurrencyOf(tenant);
+    const currencies = new Set(rows.map((r) => r.project?.currency ?? home));
     if (currencies.size > 1) throw new BadRequestException("The entries are in different currencies");
     const currency = [...currencies][0]!;
 
-    const [tenant] = await db
-      .select({ defaultDueDays: schema.tenants.defaultDueDays, vatPayer: schema.tenants.dicVatPayer, country: schema.tenants.country })
-      .from(schema.tenants)
-      .where(eq(schema.tenants.id, tenantId));
-    // CZ/SK keep the rate they always had; a pack country starts on its own standard rate.
-    const taxCountry = tenantTaxCountry(tenant);
-    const vatRate = !tenant?.vatPayer
-      ? null
-      : isLegacyCountry(taxCountry)
-        ? 21
-        : (standardVatRate(taxCountry, new Date().toISOString().slice(0, 10)) ?? 21);
+    // The standard rate of the tax country today: 21 % in CZ, 23 % in SK, the pack's own elsewhere.
+    const vatRate = defaultLineVatRate(tenantTaxCountry(tenant), !!tenant?.vatPayer, new Date().toISOString().slice(0, 10));
+    // The lines are printed in the document language, so a line without a project is not "Práce" on an English invoice.
+    const language = tenantDocumentLanguage(tenant);
+    const work = WORK_LABEL[language];
 
     type Group = { label: string; minutes: number; rate: number; first: Date; last: Date };
     const groups = new Map<string, Group>();
@@ -343,8 +347,8 @@ export class TimeTrackingService {
         dto.group_by === "entry"
           ? [project?.name, entry.description].filter(Boolean).join(": ") || czDate(entry.startedAt)
           : dto.group_by === "day"
-            ? `${project?.name || "Práce"} – ${czDate(entry.startedAt)}`
-            : project?.name || "Práce";
+            ? `${project?.name || work} – ${czDate(entry.startedAt)}`
+            : project?.name || work;
       const g = groups.get(key);
       if (g) {
         g.minutes += entry.minutes;
@@ -380,7 +384,7 @@ export class TimeTrackingService {
       due_date: new Date(issueDate.getTime() + (tenant?.defaultDueDays ?? 14) * 86_400_000),
       currency,
       payment_method: "bank_transfer",
-      language: "cs",
+      language,
       reverse_charge: false,
       source_ai: false,
       line_items: lineItems,

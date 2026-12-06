@@ -43,6 +43,28 @@ export function tenantHomeCurrencyOf(tenant: TaxCountryFields | null | undefined
   return homeCurrencyForCountry(tenantTaxCountry(tenant));
 }
 
+/**
+ * The language a new document starts in when the caller does not choose:
+ * the company's own language when a PDF can speak it, else Czech for a
+ * Czech company, Slovak for a Slovak one and English for a pack country
+ * (its customers rarely read Czech). Same rule as the invoice form.
+ */
+export function tenantDocumentLanguage(tenant: (TaxCountryFields & { defaultLocale?: string | null }) | null | undefined): "cs" | "sk" | "en" {
+  const own = tenant?.defaultLocale?.trim().toLowerCase();
+  if (own === "cs" || own === "sk" || own === "en") return own;
+  const country = tenantTaxCountry(tenant);
+  return country === "SK" ? "sk" : isLegacyCountry(country) ? "cs" : "en";
+}
+
+/** Currency and language of a new document the caller left open. */
+export async function tenantDocumentDefaults(db: PostgresJsDatabase<typeof schema>, tenantId: string): Promise<{ currency: HomeCurrency; language: "cs" | "sk" | "en" }> {
+  const [tenant] = await db
+    .select({ country: schema.tenants.country, defaultLocale: schema.tenants.defaultLocale })
+    .from(schema.tenants)
+    .where(eq(schema.tenants.id, tenantId));
+  return { currency: tenantHomeCurrencyOf(tenant), language: tenantDocumentLanguage(tenant) };
+}
+
 export async function tenantHomeCurrency(db: PostgresJsDatabase<typeof schema>, tenantId: string): Promise<HomeCurrency> {
   const [tenant] = await db.select({ country: schema.tenants.country }).from(schema.tenants).where(eq(schema.tenants.id, tenantId));
   return tenantHomeCurrencyOf(tenant);

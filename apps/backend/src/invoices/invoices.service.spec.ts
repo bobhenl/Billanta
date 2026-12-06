@@ -743,6 +743,7 @@ describe("InvoicesService – drafts without a customer", () => {
       document_type: "invoice",
       contact_id: null,
       currency: "CZK",
+      language: "cs",
       line_items: [{ description: "Kurz", quantity: 1, unit_price: 100, vat_rate: null }],
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } as any);
@@ -759,6 +760,24 @@ describe("InvoicesService – drafts without a customer", () => {
     await service.create(db, "tenant-1", { document_type: "invoice", currency: "CZK", line_items: [{ description: "Kurz", quantity: 1, unit_price: 100 }], ...dto } as any);
     return (values.mock.calls[0] as unknown[])[0] as Record<string, unknown>;
   };
+
+  it("create() starts a draft in the company's own currency and language when the caller leaves them out", async () => {
+    const values = vi.fn(() => ({ returning: vi.fn(async () => [{ id: "inv-1", tenantId: "tenant-1", invoiceNumber: null, documentType: "invoice" }]) }));
+    const draft = async (tenant: Record<string, unknown>, dto: Record<string, unknown> = {}) => {
+      values.mockClear();
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const db = { insert: vi.fn(() => ({ values })), select: vi.fn(() => makeSelectChain([tenant])), update: vi.fn() } as any;
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      await service.create(db, "tenant-1", { document_type: "invoice", contact_id: null, line_items: [{ description: "Kurz", quantity: 1, unit_price: 100 }], ...dto } as any);
+      return (values.mock.calls[0] as unknown[])[0] as Record<string, unknown>;
+    };
+    expect(await draft({ country: "SK", defaultLocale: "sk" })).toMatchObject({ currency: "EUR", language: "sk" });
+    expect(await draft({ country: "PL", defaultLocale: "pl" })).toMatchObject({ currency: "PLN", language: "en" });
+    expect(await draft({ country: "CZ", defaultLocale: "cs" })).toMatchObject({ currency: "CZK", language: "cs" });
+    // What the caller sends wins.
+    expect(await draft({ country: "SK", defaultLocale: "sk" }, { currency: "usd", language: "en" })).toMatchObject({ currency: "USD", language: "en" });
+    expect(await draft({ country: "SK", defaultLocale: "sk" }, { currency: "usd" })).toMatchObject({ currency: "USD", language: "sk" });
+  });
 
   it("create() prefills the customer's contact person unless the request says otherwise", async () => {
     const contact = { id: "contact-1", contactPerson: "Jana Nováková" };

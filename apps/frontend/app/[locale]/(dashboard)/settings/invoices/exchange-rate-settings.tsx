@@ -47,6 +47,7 @@ export function ExchangeRateSettings({
   uniform,
   vatStatus,
   home = 'CZK',
+  country = home === 'EUR' ? 'SK' : 'CZ',
   readOnly,
   className
 }: {
@@ -60,6 +61,8 @@ export function ExchangeRateSettings({
   uniform: UniformYear[] | null;
   vatStatus: VatStatus;
   home?: HomeCurrency;
+  /** The tax country: the Slovak § 26 / § 74 wording is for SK only, a pack company gets neutral texts. */
+  country?: string;
   readOnly: boolean;
   className?: string;
 }) {
@@ -67,15 +70,22 @@ export function ExchangeRateSettings({
   const locale = useLocale();
   const payer = vatStatus === 'payer';
   const duplicate = annualRatesOf(rates) === null;
-  const eur = home === 'EUR';
-  const nonePayer = eur ? t('nonePayerEcb') : t('nonePayer');
+  // ČNB and the jednotný kurz are for crowns only; any other home currency uses the ECB rate (a cross rate outside the euro).
+  const eur = home !== 'CZK';
+  const pack = country !== 'CZ' && country !== 'SK';
+  const nonePayer = pack ? t('nonePayerPack', { home }) : eur ? t('nonePayerEcb') : t('nonePayer');
   const options: { value: ExchangeRateSetting; label: string; disabled: boolean; hint: string }[] = [
-    { value: 'cnb_daily', label: eur ? t('modes.ecb_daily') : t('modes.cnb_daily'), disabled: false, hint: eur ? t('ecbDailyHint') : t('cnbDailyHint') },
+    {
+      value: 'cnb_daily',
+      label: eur ? t('modes.ecb_daily') : t('modes.cnb_daily'),
+      disabled: false,
+      hint: pack ? t('ecbDailyHintPack') : eur ? t('ecbDailyHint') : t('cnbDailyHint')
+    },
     {
       value: 'none',
       label: t('modes.none', { home }),
       disabled: payer,
-      hint: payer ? nonePayer : vatStatus === 'identified' ? t('noneIdentified') : eur ? t('noneHintEcb') : t('noneHint')
+      hint: payer ? nonePayer : vatStatus === 'identified' ? t('noneIdentified') : pack ? t('noneHintPack', { home }) : eur ? t('noneHintEcb') : t('noneHint')
     }
   ];
   // The stored "daily" setting means the official rate of the home country.
@@ -101,7 +111,7 @@ export function ExchangeRateSettings({
 
   return (
     <section id="exchange-rate" className={cn(className, 'scroll-mt-20')}>
-      <InfoHint hint={eur ? t('hintEur') : t('hint')}>
+      <InfoHint hint={pack ? t('hintPack', { home }) : eur ? t('hintEur') : t('hint')}>
         <h2 className="font-bold">{t('title')}</h2>
       </InfoHint>
 

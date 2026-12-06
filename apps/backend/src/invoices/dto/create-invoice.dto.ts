@@ -39,7 +39,8 @@ export const invoiceFieldsSchema = z.object({
   due_date: z.coerce.date().nullish(),
   // DUZP; null/omitted = same as the issue date.
   taxable_supply_date: z.coerce.date().nullish(),
-  currency: z.string().length(3).default("CZK"),
+  // Missing = the company's home currency (CZK, EUR in SK, the pack's own), filled in by the service.
+  currency: z.string().length(3).optional(),
   // CZK per 1 unit of `currency`; null = take the ČNB rate at issue time.
   /** One of GET /v1/tenants/me/bank-accounts; null = automatic (currency match, else primary). */
   bank_account_id: z.string().uuid().nullish(),
@@ -86,7 +87,8 @@ export const invoiceFieldsSchema = z.object({
     .optional(),
   // Already received when the document is created (bitfaktura's "uhrazeno").
   amount_paid: z.number().min(0).max(1_000_000_000).nullish(),
-  language: z.enum(["cs", "sk", "en"]).default("cs"),
+  // Missing = the company's document language (see tenantDocumentLanguage).
+  language: z.enum(["cs", "sk", "en"]).optional(),
   reverse_charge: z.boolean().default(false),
   // Kód předmětu plnění (§ 92a–92i ZDPH) for kontrolní hlášení A.1; only the
   // codes EPO accepts today.

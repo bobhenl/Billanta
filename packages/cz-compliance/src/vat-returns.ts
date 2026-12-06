@@ -104,7 +104,7 @@ export interface VatReceivedDoc {
 export type VatPeriod = { year: number; month: number } | { year: number; quarter: number };
 
 const EU = new Set([
-  "AT", "BE", "BG", "CY", "DE", "DK", "EE", "ES", "FI", "FR", "GR", "EL", "HR", "HU", "IE", "IT",
+  "AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GR", "EL", "HR", "HU", "IE", "IT",
   "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK",
 ]);
 /** KH itemizes documents above CZK 10,000 incl. VAT (A.4 / B.2). */
@@ -366,10 +366,16 @@ export function generateDphDp3(input: {
 `;
 }
 
-/** Where a received document's supplier sits, seen from a Czech company. */
-export function supplierOrigin(doc: Pick<VatReceivedDoc, "supplierDic" | "supplierCountry">): "domestic" | "eu" | "third_country" {
-  const country = dicCountry(doc.supplierDic) ?? (doc.supplierCountry || "CZ").toUpperCase();
-  if (country === "CZ") return "domestic";
+/**
+ * Where a received document's supplier sits, seen from a company of
+ * `home` (CZ for the Czech filings): a Slovak supplier is domestic for a
+ * Slovak company, an EU one for a Czech company. Greek VAT IDs start with EL.
+ */
+export function supplierOrigin(doc: Pick<VatReceivedDoc, "supplierDic" | "supplierCountry">, home = "CZ"): "domestic" | "eu" | "third_country" {
+  const own = home.toUpperCase() === "GR" ? "EL" : home.toUpperCase();
+  const raw = dicCountry(doc.supplierDic) ?? (doc.supplierCountry || own).toUpperCase();
+  const country = raw === "GR" ? "EL" : raw;
+  if (country === own) return "domestic";
   return EU.has(country) ? "eu" : "third_country";
 }
 

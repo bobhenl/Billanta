@@ -882,7 +882,10 @@
         "plan_required": "Voor deze actie is een hoger abonnement nodig."
       },
       "icoLabel": "Ondernemingsnummer (IČO)",
-      "dicLabel": "Btw-nummer"
+      "dicLabel": "Btw-nummer",
+      "reverseChargeLabelGeneric": "Btw verlegd",
+      "reverseChargeHintGeneric": "Vul het bedrag zonder btw in. U geeft de btw zelf aan en trekt die af in uw btw-aangifte.",
+      "reverseChargeRequiredHintGeneric": "Bij btw verlegd bewaart u het btw-nummer van de leverancier en het documentnummer."
     },
     "noTenant": "Stel eerst je bedrijf in.",
     "loadError": "Kosten konden niet worden geladen",
@@ -2696,7 +2699,11 @@
         "hintEur": "Hoe een bedrag in een vreemde valuta naar EUR wordt omgerekend. De koers wordt bij het uitgeven met het document opgeslagen en verandert daarna niet meer.",
         "ecbDailyHint": "De ECB-referentiekoers van de dag vóór het belastbare feit (§ 26(1) van de Slowaakse btw-wet). De Slowaakse wet kent geen vaste jaarkoers.",
         "noneHintEcb": "Het document toont geen omrekening naar EUR. De ECB-koers wordt wel opgeslagen voor je rapporten.",
-        "nonePayerEcb": "Een btw-plichtige moet de btw op de factuur in euro vermelden (§ 74(1)(i) van de Slowaakse btw-wet), dus deze optie is niet beschikbaar. Facturen worden uitgegeven met de ECB-koers."
+        "nonePayerEcb": "Een btw-plichtige moet de btw op de factuur in euro vermelden (§ 74(1)(i) van de Slowaakse btw-wet), dus deze optie is niet beschikbaar. Facturen worden uitgegeven met de ECB-koers.",
+        "hintPack": "Hoe een bedrag in vreemde valuta wordt omgerekend naar {home}. De koers wordt bij het uitreiken bij het document bewaard en verandert daarna niet meer.",
+        "ecbDailyHintPack": "De ECB-referentiekoers van de dag (een kruiskoers voor valuta buiten de euro). Schrijft uw land een andere koers voor, zoals die van de centrale bank, vul die dan in het document in.",
+        "nonePayerPack": "Een btw-plichtige moet de btw op de factuur in {home} vermelden (artikel 230 btw-richtlijn), dus deze optie is niet beschikbaar. Facturen gebruiken de ECB-koers.",
+        "noneHintPack": "Het document toont geen omrekening naar {home}. De ECB-koers wordt wel bewaard voor uw rapporten."
       },
       "groups": {
         "items": "Regels",
@@ -6225,6 +6232,11 @@
           "0": "Huur",
           "1": "Voorschotten servicekosten"
         }
+      },
+      "units": {
+        "hour": "uur",
+        "month": "maand",
+        "piece": "st."
       }
     }
   },
@@ -7496,7 +7508,8 @@
       "accountWithCode": "Rekeningnummer / bankcode",
       "paymentLabel": "Naam van de betaalmethode",
       "paymentInstructions": "Waar betalen",
-      "swift": "SWIFT (BIC)"
+      "swift": "SWIFT (BIC)",
+      "country": "Land van leverancier"
     },
     "hints": {
       "vatPayer": "Vink dit alleen aan als je btw-plichtig bent. De factuur toont dan btw, de datum van het belastbaar feit en een uitsplitsing per tarief.",

@@ -7,7 +7,8 @@ export const projectSchema = z.object({
   name: z.string().trim().min(1).max(120),
   contact_id: z.string().uuid().nullish(),
   hourly_rate: money.nullish(),
-  currency: z.string().length(3).default("CZK"),
+  // Missing = the company's home currency (CZK, EUR in SK, the pack's own).
+  currency: z.string().length(3).optional(),
   color: z.string().trim().max(16).nullish(),
   archived: z.boolean().optional(),
 });

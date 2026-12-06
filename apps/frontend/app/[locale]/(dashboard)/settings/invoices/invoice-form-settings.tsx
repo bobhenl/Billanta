@@ -55,6 +55,7 @@ export function InvoiceFormSettings({
   vatPayer,
   vatStatus,
   home = 'CZK',
+  country = 'CZ',
   uniformRates,
   linkCompany,
   canHideCredit,
@@ -70,6 +71,8 @@ export function InvoiceFormSettings({
   vatStatus: VatStatus;
   /** CZK, or EUR for a Slovak company: the form's own default currency and the rate source. */
   home?: HomeCurrency;
+  /** The tax country (VAT rates of the default lines, the CZ-only uniform rate). */
+  country?: string;
   /** Computed jednotný kurz per year; null when ČNB could not be reached. */
   uniformRates: UniformYear[] | null;
   /** Public profile slug or company name, for the example links. */
@@ -190,7 +193,7 @@ export function InvoiceFormSettings({
         <InfoHint hint={t('defaultsHint')}>
           <h2 className="font-bold">{t('defaultsTitle')}</h2>
         </InfoHint>
-        <InvoiceDefaultsFields value={blank} onChange={setBlank} bankAccounts={bankAccounts} vatPayer={vatPayer} home={home} readOnly={readOnly} />
+        <InvoiceDefaultsFields value={blank} onChange={setBlank} bankAccounts={bankAccounts} vatPayer={vatPayer} home={home} country={country} readOnly={readOnly} />
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <label className="block text-sm">
             <span className="font-medium">{tf('issuePlace')}</span>
@@ -515,6 +518,7 @@ export function InvoiceFormSettings({
           onRatesChange={setAnnualRates}
           vatStatus={vatStatus}
           home={home}
+          country={country}
           readOnly={readOnly}
         />
 

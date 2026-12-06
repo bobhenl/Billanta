@@ -78,6 +78,7 @@ export default async function InvoiceSettingsPage() {
         vatPayer={tenant.dicVatPayer}
         vatStatus={vatStatusOf(tenant)}
         home={homeCurrencyForCountry(taxCountryOf(tenant))}
+        country={taxCountryOf(tenant)}
         uniformRates={uniformRates}
         linkCompany={tenant.publicProfile?.slug || tenant.companyName}
         canHideCredit={canHideCredit}

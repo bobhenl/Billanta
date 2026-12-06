@@ -882,7 +882,10 @@
         "plan_required": "Cette action nécessite une offre supérieure."
       },
       "icoLabel": "Numéro d’entreprise (IČO)",
-      "dicLabel": "Numéro de TVA"
+      "dicLabel": "Numéro de TVA",
+      "reverseChargeLabelGeneric": "Autoliquidation",
+      "reverseChargeHintGeneric": "Saisissez le montant hors TVA. Vous déclarez et déduisez vous-même la TVA dans votre déclaration.",
+      "reverseChargeRequiredHintGeneric": "En autoliquidation, conservez le numéro de TVA du fournisseur et le numéro de la pièce."
     },
     "noTenant": "Configurez d’abord votre entreprise.",
     "loadError": "Impossible de charger les dépenses",
@@ -2696,7 +2699,11 @@
         "hintEur": "Comment un montant en devise étrangère est converti en EUR. Le taux est enregistré avec le document lors de son émission et ne change plus ensuite.",
         "ecbDailyHint": "Le taux de référence BCE de la veille du fait générateur (§ 26(1) de la loi slovaque sur la TVA). La loi slovaque ne prévoit pas de taux annuel fixe.",
         "noneHintEcb": "Le document n’affichera pas de conversion en EUR. Le taux BCE reste enregistré pour vos rapports.",
-        "nonePayerEcb": "Un assujetti à la TVA doit indiquer la TVA en euros sur la facture (§ 74(1)(i) de la loi slovaque sur la TVA), cette option n’est donc pas disponible. Les factures sont émises avec le taux BCE."
+        "nonePayerEcb": "Un assujetti à la TVA doit indiquer la TVA en euros sur la facture (§ 74(1)(i) de la loi slovaque sur la TVA), cette option n’est donc pas disponible. Les factures sont émises avec le taux BCE.",
+        "hintPack": "Comment un montant en devise est converti en {home}. Le taux est enregistré avec le document à l'émission et ne change plus ensuite.",
+        "ecbDailyHintPack": "Le taux de référence BCE du jour (un taux croisé pour les devises hors euro). Si votre pays impose un autre taux, par exemple celui de la banque centrale, saisissez-le dans le document.",
+        "nonePayerPack": "Un assujetti doit indiquer la TVA en {home} sur la facture (article 230 de la directive TVA), cette option n'est donc pas disponible. Les factures utilisent le taux BCE.",
+        "noneHintPack": "Le document ne montrera pas de conversion en {home}. Le taux BCE est quand même enregistré pour vos rapports."
       },
       "groups": {
         "items": "Lignes",
@@ -6225,6 +6232,11 @@
           "0": "Loyer",
           "1": "Provisions pour charges"
         }
+      },
+      "units": {
+        "hour": "h",
+        "month": "mois",
+        "piece": "pce"
       }
     }
   },
@@ -7496,7 +7508,8 @@
       "accountWithCode": "Numéro de compte / code banque",
       "paymentLabel": "Nom du moyen de paiement",
       "paymentInstructions": "Où payer",
-      "swift": "SWIFT (BIC)"
+      "swift": "SWIFT (BIC)",
+      "country": "Pays du fournisseur"
     },
     "hints": {
       "vatPayer": "Cochez uniquement si vous êtes assujetti à la TVA. La facture affiche alors la TVA, la date du fait générateur et le détail par taux.",

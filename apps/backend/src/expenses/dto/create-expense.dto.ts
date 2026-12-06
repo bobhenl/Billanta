@@ -21,7 +21,8 @@ export const createExpenseSchema = z.object({
   description: z.string().min(1),
   amount: z.coerce.number().nonnegative(),
   vatRate: z.coerce.number().min(0).max(100),
-  currency: z.string().length(3).default("CZK"),
+  // Missing = the company's home currency (CZK, EUR in SK, the pack's own), filled in by the service.
+  currency: z.string().length(3).optional(),
   // Accepts an ISO date string (or anything `Date` can parse) and coerces to
   // a real `Date`, matching the `expenseDate` column's `mode: "date"`
   // timestamp type.

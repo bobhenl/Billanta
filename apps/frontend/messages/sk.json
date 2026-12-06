@@ -882,7 +882,10 @@
         "plan_required": "Táto akcia je dostupná od vyššieho tarifu."
       },
       "icoLabel": "IČO",
-      "dicLabel": "IČ DPH"
+      "dicLabel": "IČ DPH",
+      "reverseChargeLabelGeneric": "Prenesenie daňovej povinnosti",
+      "reverseChargeHintGeneric": "Zadajte sumu bez DPH. Daň priznáte aj odpočítate sami v daňovom priznaní k DPH svojej krajiny.",
+      "reverseChargeRequiredHintGeneric": "Pri prenesení daňovej povinnosti si uložte IČ DPH dodávateľa a číslo dokladu."
     },
     "noTenant": "Najprv je potrebné založiť firmu.",
     "loadError": "Výdavky sa nepodarilo načítať",
@@ -2696,7 +2699,11 @@
         "hintEur": "Ako sa suma v cudzej mene prepočíta na eurá. Kurz sa uloží k dokladu pri vystavení a potom sa už nemení.",
         "ecbDailyHint": "Referenčný kurz ECB zo dňa, ktorý predchádza dňu vzniku daňovej povinnosti (§ 26 ods. 1 zákona o DPH). Jednotný ročný kurz slovenský zákon nepozná.",
         "noneHintEcb": "Na doklade nebude prepočet na eurá. Kurz ECB sa aj tak uloží pre vaše prehľady.",
-        "nonePayerEcb": "Platiteľ DPH musí mať na faktúre uvedenú DPH v eurách (§ 74 ods. 1 písm. i zákona o DPH), preto túto voľbu nemožno použiť. Faktúry sa vystavia s kurzom ECB."
+        "nonePayerEcb": "Platiteľ DPH musí mať na faktúre uvedenú DPH v eurách (§ 74 ods. 1 písm. i zákona o DPH), preto túto voľbu nemožno použiť. Faktúry sa vystavia s kurzom ECB.",
+        "hintPack": "Ako sa suma v cudzej mene prepočíta na {home}. Kurz sa uloží k dokladu pri vystavení a potom sa už nemení.",
+        "ecbDailyHintPack": "Referenčný kurz ECB daného dňa (pri menách mimo eura krížový kurz). Ak vaša krajina predpisuje iný kurz, napríklad centrálnej banky, zadajte ho do dokladu ručne.",
+        "nonePayerPack": "Platiteľ DPH musí uviesť daň na faktúre v {home} (čl. 230 smernice o DPH), preto táto voľba nie je k dispozícii. Faktúry sa vystavujú s kurzom ECB.",
+        "noneHintPack": "Doklad nebude ukazovať prepočet na {home}. Kurz ECB sa aj tak uloží pre vaše prehľady."
       },
       "groups": {
         "items": "Položky",
@@ -6225,6 +6232,11 @@
           "0": "Nájomné",
           "1": "Zálohy na služby"
         }
+      },
+      "units": {
+        "hour": "hod",
+        "month": "mes.",
+        "piece": "ks"
       }
     }
   },
@@ -7496,7 +7508,8 @@
       "accountWithCode": "Číslo účtu / kód banky",
       "paymentLabel": "Názov spôsobu úhrady",
       "paymentInstructions": "Kam zaplatiť",
-      "swift": "SWIFT (BIC)"
+      "swift": "SWIFT (BIC)",
+      "country": "Krajina dodávateľa"
     },
     "hints": {
       "vatPayer": "Zaškrtnite, len ak ste registrovaní pre DPH. Faktúra potom obsahuje DPH, dátum dodania a rekapituláciu podľa sadzieb.",
