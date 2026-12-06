@@ -10262,6 +10262,162 @@
         "conditional": "Feltételes",
         "recommended": "Ajánlott"
       }
+    },
+    "countryTools": {
+      "picker": "Hol működik a vállalkozása?",
+      "otherCountries": "{tool} más országokra",
+      "suggestion": "Vállalkozása itt van: {country}? Nyissa meg az ország szabályait tartalmazó oldalt.",
+      "checked": "Az adatokat ellenőriztük: {date}.",
+      "disclaimer": "Áttekintés a tájékozódáshoz, nem adótanácsadás. A szabályok változnak, ezért mielőtt egy számra támaszkodik, ellenőrizze az alábbi hivatalos forrásokban.",
+      "publicHoliday": "Munkaszüneti nap",
+      "scope": {
+        "appliesTo": "Érvényes: {countries}.",
+        "forCountry": "{country}: {tool}",
+        "otherCountries": "Más országok: {tool}"
+      },
+      "lookup": {
+        "title": "Melyik nyilvántartásban keresünk",
+        "lead": "Ahol kapcsolódunk az ország cégnyilvántartásához, ott közvetlenül abban keresünk. Az EU többi részén a közösségi adószámot ellenőrizzük a VIES-ben, az EU-n kívül a világszintű LEI-nyilvántartásban keresünk.",
+        "country": "Ország",
+        "source": "Nyilvántartás",
+        "vies": "Uniós áfa-nyilvántartás (VIES), közösségi adószám alapján",
+        "lei": "Világszintű LEI-nyilvántartás, csak nagyobb cégek"
+      },
+      "hub": {
+        "title": "Kalkulátorok más országokra",
+        "lead": "Áfa, a számla kötelező tartalma és adóhatáridők az egyes országok szabályai szerint, mindegyik külön oldalon.",
+        "vat": "Áfa",
+        "invoice-requirements": "Számla kötelező tartalma",
+        "tax-calendar": "Adónaptár"
+      },
+      "vat": {
+        "title": "{tax}-kalkulátor: {country}",
+        "titleNone": "Áfa: {country}",
+        "description": "Számolja ki a(z) {tax} összegét itt: {country}, nettó vagy bruttó árból. Jelenlegi kulcsok: {rates}.",
+        "descriptionRegions": "A(z) {tax} itt: {country} régiónként eltér, {min} % és {max} % között. Válassza ki a régiót, és számolja ki az adót nettó vagy bruttó árból.",
+        "descriptionNone": "{country}: nincs országos áfa. Mit jelent ez a számláira nézve.",
+        "lead": "Válassza ki a kulcsot, és adja meg az összeget. A kalkulátor hozzáadja az adót a nettó árhoz, vagy kiszámolja a bruttó árból.",
+        "leadRegions": "A kulcs attól függ, hol értékesít. Válassza ki a régiót, majd a kulcsot, és adja meg az összeget.",
+        "none": "{country}: nincs országos áfa vagy hasonló forgalmi adó.",
+        "noneDetail": "Egy innen ({country}) származó cég számláján ezért nincs áfasor. Egyes termékekre azonban helyi adók vagy díjak vonatkozhatnak, ezeket ellenőrizze az alábbi hivatalos forrásban.",
+        "ratesTitle": "{tax}-kulcsok: {country}",
+        "rateCol": "Kulcs",
+        "kindCol": "Típus",
+        "appliesCol": "Mire vonatkozik",
+        "kinds": {
+          "standard": "általános",
+          "reduced": "kedvezményes",
+          "super_reduced": "különösen kedvezményes",
+          "parking": "átmeneti",
+          "zero": "nulla"
+        },
+        "since": "Hatályos: {date} óta.",
+        "upcoming": "{date} napjától a kulcsok erre változnak: {rates}.",
+        "regionsTitle": "Kulcsok régiónként",
+        "regionsNote": "Ezekhez a kulcsokhoz városi vagy megyei helyi pótlékok is jöhetnek.",
+        "regionCol": "Régió",
+        "registrationTitle": "Mikor kell regisztrálni",
+        "threshold": "A(z) {tax} alá regisztrálni kell, amint a forgalom meghaladja ezt: {amount}.",
+        "smallBusiness": "{amount} alatt egy kisvállalkozás a(z) {tax} körén kívül maradhat, és számláin ez a megjegyzés szerepel:",
+        "reverseTitle": "Fordított adózás",
+        "reverseCrossBorder": "Más országbeli cégnek történő teljesítésnél az adót a vevő fizeti, és a számlán ez áll:",
+        "reverseDomestic": "Egyes belföldi teljesítéseknél az adót a vevő fizeti, és a számlán ez áll:",
+        "fields": {
+          "region": "Régió",
+          "nationwide": "Országos kulcs",
+          "rate": "Kulcs",
+          "mode": "Az összeg",
+          "fromNet": "{tax} nélkül",
+          "fromGross": "{tax}-val együtt",
+          "amount": "Összeg"
+        },
+        "result": {
+          "net": "{tax} nélkül",
+          "gross": "{tax}-val együtt"
+        }
+      },
+      "invoice": {
+        "title": "A számla kötelező tartalma: {country}",
+        "titlePractice": "Számla itt: {country}, mit szokott tartalmazni",
+        "description": "A számla kötelező adatai itt: {country} (összesen {count}), sorszámozási szabályok, megőrzési idő és az e-számlázási kötelezettségek.",
+        "descriptionPractice": "Mit szokott tartalmazni egy számla itt: {country}, hogyan kell sorszámozni és meddig kell megőrizni.",
+        "lead": "Válaszoljon néhány kérdésre, és megmutatjuk, mely adatoknak kell szerepelniük a számláján.",
+        "practice": "A jog itt ({country}) nem írja elő a számla adatainak teljes listáját. Az alábbi lista a bevett gyakorlat, amelyet a vevők és az adóhatóság elvárnak.",
+        "documentTitle": "A bizonylat megnevezése",
+        "docTitle": "A számla megnevezése: „{title}”.",
+        "docTitleSimplified": "Az egyszerűsített számla megnevezése: „{title}”.",
+        "simplified": "{amount} összegig elég egy kevesebb adatot tartalmazó egyszerűsített számla.",
+        "numberingTitle": "Sorszámozás és megőrzés",
+        "gapless": "A számlák sorszámainak egyetlen folyamatos sort kell alkotniuk.",
+        "notGapless": "A sorszámoknak egyedinek kell lenniük, de a sorban lehetnek hézagok.",
+        "multipleSeries": "Több sorszámtartományt is vezethet, például telephelyenként egyet.",
+        "seriesRegistration": "A sorszámtartományt használat előtt be kell jelenteni az adóhivatalnál.",
+        "homeCurrency": "Ha más pénznemben számláz, az adót {currency} pénznemben is fel kell tüntetni.",
+        "retention": "{years, plural, one {A számlákat # évig őrizze meg.} other {A számlákat # évig őrizze meg.}}",
+        "einvoicingTitle": "E-számlázás",
+        "einvoicingNone": "Itt ({country}) még nem jelentettek be e-számlázási kötelezettséget. PDF-számla is megfelel.",
+        "scope": {
+          "b2g": "Számlák közintézményeknek",
+          "b2b": "Számlák cégek között",
+          "b2c": "Számlák fogyasztóknak"
+        },
+        "inForce": "hatályos",
+        "from": "{date} napjától",
+        "model": {
+          "post_audit": "a számlák szabadon küldhetők, ellenőrzés utólag",
+          "clearance": "minden számlát az adóhatóság hagy jóvá, mielőtt a vevőhöz ér",
+          "real_time_reporting": "a számlaadatokat valós időben kell jelenteni az adóhatóságnak",
+          "peppol_exchange": "a számlák a Peppol hálózaton keresztül mennek"
+        },
+        "formats": "Formátumok: {formats}",
+        "yes": "Igen",
+        "no": "Nem",
+        "count": "{count, plural, one {# kötelező adat} other {# kötelező adat}}",
+        "ask": {
+          "taxRegistered": "Regisztrálva van a(z) {tax} alá?",
+          "b2b": "A vevő cég?",
+          "crossBorder": "A vevő másik országban van?",
+          "aboveSimplified": "A számla összege több mint {amount}?"
+        },
+        "fields": {
+          "invoice_number": "Számla sorszáma",
+          "issue_date": "Kiállítás dátuma",
+          "supply_date": "Teljesítés dátuma",
+          "due_date": "Fizetési határidő",
+          "supplier_name": "Eladó neve",
+          "supplier_address": "Eladó címe",
+          "supplier_company_id": "Eladó cégjegyzékszáma",
+          "supplier_vat_id": "Eladó közösségi adószáma",
+          "supplier_tax_id": "Eladó adószáma",
+          "customer_name": "Vevő neve",
+          "customer_address": "Vevő címe",
+          "customer_vat_id": "Vevő közösségi adószáma",
+          "line_description": "Termék vagy szolgáltatás megnevezése",
+          "line_quantity": "Mennyiség",
+          "line_unit_price": "Egységár",
+          "tax_rate_per_line": "Adókulcs tételenként",
+          "tax_amount_per_rate": "Adó összege kulcsonként",
+          "total_with_tax": "Végösszeg adóval",
+          "tax_in_local_currency": "Adó a helyi pénznemben",
+          "document_title": "A bizonylat megnevezése"
+        },
+        "when": {
+          "tax_registered": "ha regisztrálva van az adó alá",
+          "b2b": "céges vevőnél",
+          "cross_border": "külföldi vevőnél",
+          "above_simplified_threshold": "az egyszerűsített számla határa felett"
+        }
+      },
+      "calendar": {
+        "title": "Adónaptár {year}: {country}",
+        "description": "{count, plural, one {# adóhatáridő} other {# adóhatáridő}} vállalkozásoknak itt: {country}, {year}-ben, hónapról hónapra.",
+        "lead": "Bevallási és fizetési határidők, amelyek a vállalkozásokra itt ({country}) jellemzően vonatkoznak. Az Ön határidői eltérhetnek, például eltérő üzleti év vagy bevallási gyakoriság esetén.",
+        "few": "Ehhez az országhoz ({country}) egyelőre csak néhány határidőnk van. A teljes listát az alábbi hivatalos forrásban találja.",
+        "englishTitles": "A határidők megnevezése angol nyelvű.",
+        "year": "Év",
+        "empty": "Ebben az évben nincs határidő.",
+        "next": "következő"
+      }
     }
   },
   "holidays": {
@@ -14905,7 +15061,53 @@
     },
     "answersLocked": "A megoldásokat a tanárok bejelentkezés után látják.",
     "answersLogin": "Bejelentkezés",
-    "answersSignup": "Tanári fiók létrehozása"
+    "answersSignup": "Tanári fiók létrehozása",
+    "country": {
+      "title": "Ugyanez a feladat egy másik országra",
+      "lead": "Az óra a cseh és a szlovák jogra épül. Válasszon másik országot, és az osztály ugyanilyen kérdéseket kap annak az országnak a szabályaival és számaival.",
+      "pick": "Ország",
+      "source": "Ugyanazokból az országadatokból készült, mint a kalkulátoraink. Mielőtt egy szám alapján osztályoz, ellenőrizze a hivatalos forrásban.",
+      "q": {
+        "no_tax": "Van-e országos áfa vagy hasonló adó itt: {country}?",
+        "standard_rate": "Mennyi a(z) {tax} általános kulcsa itt: {country}?",
+        "reduced_rates": "Milyen kedvezményes {tax}-kulcsok vannak itt: {country}?",
+        "tax_from_net": "Egy ár {tax} nélkül {net}. Mennyi a(z) {tax} {rate} %-os kulccsal, és mennyi a végösszeg?",
+        "tax_from_gross": "Egy {rate} % {tax}-t tartalmazó ár {gross}. Mennyi ebből a(z) {tax}, és mennyi az ár adó nélkül?",
+        "registration": "Mikor kell egy vállalkozásnak regisztrálnia a(z) {tax} alá itt: {country}?",
+        "small_business": "Maradhat-e egy kisvállalkozás a(z) {tax} körén kívül itt: {country}, és mit kell ekkor a számláira írnia?",
+        "required_fields": "Sorolja fel, milyen adatokat kell tartalmaznia minden számlának itt: {country}.",
+        "document_title": "Milyen megnevezést kell viselnie egy számlának itt: {country}?",
+        "gapless": "Folyamatos sort kell-e alkotniuk a számlák sorszámainak itt: {country}?",
+        "retention": "Meddig kell egy vállalkozásnak megőriznie a számláit itt: {country}?",
+        "supply_date": "A kiállítás dátuma mellett a teljesítés dátumát is fel kell-e tüntetni egy számlán itt: {country}?",
+        "home_currency": "Devizában számláz. Fel kell-e tüntetni egy számlán itt ({country}) a(z) {tax} összegét {currency} pénznemben is?",
+        "reverse_charge": "Mi szerepeljen egy számlán itt ({country}), ha az adót a vevő fizeti (fordított adózás)?",
+        "customer_vat_id": "Fel kell-e tüntetni a vevő közösségi adószámát egy számlán itt: {country}?",
+        "einvoicing": "Mikortól kell a vállalkozásoknak e-számlát küldeniük egymásnak itt: {country}?"
+      },
+      "a": {
+        "no_tax": "Nem. {country}: nincs egységes országos kulcs, vagy nincs ilyen adó, vagy a kulcsokat az államok és régiók határozzák meg.",
+        "standard_rate": "{rate} %",
+        "reduced_rates": "{rates}",
+        "reduced_rates_none": "Nincs, csak az általános kulcs.",
+        "tax_from_net": "A(z) {tax} {amount}, a végösszeg {gross}.",
+        "tax_from_gross": "A(z) {tax} {amount}, az ár adó nélkül {net}.",
+        "registration": "Amint a forgalma meghaladja ezt: {amount}.",
+        "small_business": "Igen, {amount} alatt. A számlán ekkor ez áll: {note}",
+        "document_title": "„{title}”",
+        "gapless_yes": "Igen, a sorban nem lehetnek hézagok.",
+        "gapless_no": "Nem, a sorszámoknak egyedinek kell lenniük, de hézagok lehetnek.",
+        "retention": "{years, plural, one {# év} other {# év}}",
+        "supply_date_yes": "Igen, a teljesítés dátuma kötelező adat.",
+        "supply_date_no": "Nem, a kiállítás dátuma elég.",
+        "home_currency_yes": "Igen, a(z) {tax} összegét {currency} pénznemben is fel kell tüntetni.",
+        "home_currency_no": "Nem, a számla pénzneme elég.",
+        "customer_vat_id_yes": "Igen, legalábbis egyes vevőknél (például külföldi cégnél).",
+        "customer_vat_id_no": "Nincs a kötelező adatok között, de a gyakorlatban általában feltüntetik.",
+        "einvoicing_from": "{date} napjától.",
+        "einvoicing_none": "Ilyen kötelezettség még nincs."
+      }
+    }
   },
   "coworkingPoster": {
     "title": "Coworking plakát",

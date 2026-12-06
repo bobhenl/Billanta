@@ -5,6 +5,9 @@ import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/serve
 import { CzOnlyNotice } from '@/components/public-tools/parts';
 import { LessonPrintButtons } from '@/components/school-lessons/print-buttons';
 import { LessonWorksheet } from '@/components/school-lessons/worksheet';
+import { LessonCountryQuiz } from '@/components/school-lessons/country-quiz';
+import { LOCALE_INFO, type AppLocale } from '@/i18n/locales';
+import { lessonCountryQuestions } from '@/lib/lesson-country-quiz';
 import { Link } from '@/i18n/navigation';
 import {
   LESSON_MINUTES,
@@ -35,6 +38,9 @@ const EDUCATIONAL_LEVEL: Record<LessonTrack, string> = {
 export function generateStaticParams() {
   return SCHOOL_LESSONS.map((l) => ({ slug: l.slug }));
 }
+
+// The country exercise lists the countries switched on at run time (EXTRA_COUNTRIES).
+export const revalidate = 3600;
 
 // No `dynamicParams = false`: with the memory cacheHandler a cold cache made Next
 // answer every prerendered slug with a cached 404. Unknown slugs hit notFound() below.
@@ -103,6 +109,10 @@ export default async function SchoolLessonPage({ params }: { params: Promise<Par
   const kind = tDemo(`${lessonDemoKind(lesson, locale)}.title`);
   const checked = format.dateTime(new Date(`${LESSONS_CHECKED}T12:00:00Z`), { dateStyle: 'long', timeZone: 'Europe/Prague' });
   const number = lessonNumberInTrack(lesson, locale);
+  const countryQuiz = await lessonCountryQuestions(slug, locale);
+  // Preselect the country of the UI language (de → DE) when it has the exercise.
+  const region = LOCALE_INFO[locale as AppLocale]?.intl.split('-')[1];
+  const quizInitial = countryQuiz.find((c) => c.code === region)?.code ?? countryQuiz[0]?.code;
 
   const learningResource = {
     '@context': 'https://schema.org',
@@ -236,6 +246,20 @@ export default async function SchoolLessonPage({ params }: { params: Promise<Par
             labels={{ answer: t('answer'), locked: t('answersLocked'), login: t('answersLogin'), signup: t('answersSignup') }}
           />
         </Section>
+
+        {quizInitial && (
+          <Section title={t('country.title')} className="print:break-before-page">
+            <p>{t('country.lead')}</p>
+            <LessonCountryQuiz
+              slug={slug}
+              locale={locale}
+              countries={countryQuiz}
+              initial={quizInitial}
+              labels={{ pick: t('country.pick'), answer: t('answer'), locked: t('answersLocked') }}
+            />
+            <p className="text-xs text-muted-foreground">{t('country.source')}</p>
+          </Section>
+        )}
 
         <Section title={t('law')}>
           <ul className="space-y-1.5">

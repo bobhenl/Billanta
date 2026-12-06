@@ -4,10 +4,12 @@ import { useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { VAT_RATES, vatFromBase, vatFromGross, type VatCountry } from '@faktur/cz-compliance';
 import { AmountField, money, parseAmount, ResultRow, Segmented, SelectField, toolCard } from '@/components/public-tools/fields';
+import { CountryField, useCountryParam } from '@/components/public-tools/country-select';
+import type { CountryOption } from '@/lib/tool-countries';
 import { cn } from '@/lib/utils';
 
 /** VAT both ways, Czech or Slovak rates from @faktur/cz-compliance (VAT_RATES). */
-export function VatCalculator({ defaultCountry }: { defaultCountry: VatCountry }) {
+export function VatCalculator({ defaultCountry, countries = [] }: { defaultCountry: VatCountry; countries?: CountryOption[] }) {
   const t = useTranslations('tools.calculators.items.vat');
   const tc = useTranslations('tools.common');
   const locale = useLocale();
@@ -15,6 +17,12 @@ export function VatCalculator({ defaultCountry }: { defaultCountry: VatCountry }
   const [rate, setRate] = useState(String(VAT_RATES[defaultCountry].rates[0]));
   const [mode, setMode] = useState<'base' | 'gross'>('base');
   const [amount, setAmount] = useState('10 000');
+
+  const pick = (c: VatCountry) => {
+    setCountry(c);
+    setRate(String(VAT_RATES[c].rates[0]));
+  };
+  useCountryParam<VatCountry>(['CZ', 'SK'], pick);
 
   const rates = VAT_RATES[country].rates;
   const currency = country === 'SK' ? 'EUR' : 'CZK';
@@ -25,14 +33,11 @@ export function VatCalculator({ defaultCountry }: { defaultCountry: VatCountry }
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_1fr]">
       <form className={cn(toolCard, 'space-y-4')} onSubmit={(e) => e.preventDefault()}>
-        <Segmented
-          label={t('fields.country')}
+        <CountryField<VatCountry>
           value={country}
-          onChange={(c) => {
-            setCountry(c);
-            setRate(String(VAT_RATES[c].rates[0]));
-          }}
-          options={(['CZ', 'SK'] as const).map((c) => ({ value: c, label: t(`countries.${c}`) }))}
+          onChange={pick}
+          options={countries}
+          fallback={{ label: t('fields.country'), options: (['CZ', 'SK'] as const).map((c) => ({ value: c, label: t(`countries.${c}`) })) }}
         />
         <SelectField label={t('fields.rate')} value={rate} onChange={setRate} options={rates.map((v) => ({ value: String(v), label: `${v} %` }))} />
         <Segmented

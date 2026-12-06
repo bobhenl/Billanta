@@ -2,13 +2,15 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import type { TaxDeadlineKind } from '@faktur/cz-compliance';
 import { CalculatorPage, calculatorMetadata } from '@/components/public-tools/calculator-page';
+import { CountrySuggestion, CountrySwitchLinks } from '@/components/public-tools/country-tool-parts';
 import { TaxCalendar } from '@/components/public-tools/tax-calendar';
+import { countryOptions } from '@/lib/tool-countries';
 
 const SLUG = 'tax-calendar';
 type Params = { locale: string };
 
-// The years offered roll over on 1 January.
-export const revalidate = 86400;
+// The years offered roll over on 1 January; the country picker follows EXTRA_COUNTRIES (run time).
+export const revalidate = 3600;
 
 /** Kinds explained under the calendar, in the order a visitor meets them. */
 const EXPLAINED: Record<'CZ' | 'SK', TaxDeadlineKind[]> = {
@@ -42,10 +44,14 @@ export default async function TaxCalendarPage({ params }: { params: Promise<Para
               </div>
             ))}
           </dl>
+          <div className="mt-12">
+            <CountrySwitchLinks tool={SLUG} locale={locale} current={country} />
+          </div>
         </div>
       }
     >
-      <TaxCalendar years={[year, year + 1]} defaultCountry={country} />
+      <CountrySuggestion tool={SLUG} locale={locale} />
+      <TaxCalendar years={[year, year + 1]} defaultCountry={country} countries={countryOptions(SLUG, locale, true)} />
     </CalculatorPage>
   );
 }

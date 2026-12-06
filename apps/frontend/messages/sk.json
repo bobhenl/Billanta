@@ -10265,6 +10265,162 @@
         "conditional": "Podmienené",
         "recommended": "Odporúčané"
       }
+    },
+    "countryTools": {
+      "picker": "Kde máte firmu?",
+      "otherCountries": "{tool} pre ďalšie krajiny",
+      "suggestion": "Podnikáte v krajine {country}? Otvorte stránku s pravidlami tejto krajiny.",
+      "checked": "Údaje overené {date}.",
+      "disclaimer": "Prehľad na orientáciu, nie daňové poradenstvo. Pravidlá sa menia, preto si údaj pred použitím overte v oficiálnych zdrojoch nižšie.",
+      "publicHoliday": "Štátny sviatok",
+      "scope": {
+        "appliesTo": "Platí pre: {countries}.",
+        "forCountry": "{country}: {tool}",
+        "otherCountries": "Ostatné krajiny: {tool}"
+      },
+      "lookup": {
+        "title": "V akom registri hľadáme",
+        "lead": "Kde sme napojení na národný obchodný register, hľadáme priamo v ňom. Vo zvyšku EÚ overujeme IČ DPH v systéme VIES a mimo EÚ hľadáme vo svetovom registri LEI.",
+        "country": "Krajina",
+        "source": "Register",
+        "vies": "Register platiteľov DPH v EÚ (VIES), podľa IČ DPH",
+        "lei": "Svetový register LEI, len väčšie firmy"
+      },
+      "hub": {
+        "title": "Kalkulačky pre ďalšie krajiny",
+        "lead": "DPH, náležitosti faktúry a daňové termíny podľa pravidiel jednotlivých krajín, každá na vlastnej stránke.",
+        "vat": "DPH",
+        "invoice-requirements": "Náležitosti faktúry",
+        "tax-calendar": "Daňový kalendár"
+      },
+      "vat": {
+        "title": "Kalkulačka {tax}: {country}",
+        "titleNone": "DPH: {country}",
+        "description": "Vypočítajte {tax} v krajine {country} z ceny bez dane aj s daňou. Aktuálne sadzby: {rates}.",
+        "descriptionRegions": "{tax} v krajine {country} sa líši podľa regiónu, od {min} % do {max} %. Vyberte región a vypočítajte daň z ceny bez dane aj s daňou.",
+        "descriptionNone": "Krajina {country} nemá celoštátnu DPH. Čo to znamená pre vaše faktúry.",
+        "lead": "Vyberte sadzbu a zadajte sumu. Kalkulačka daň k cene pripočíta alebo ju z ceny s daňou vypočíta.",
+        "leadRegions": "Sadzba závisí od toho, kde predávate. Vyberte región, potom sadzbu a zadajte sumu.",
+        "none": "Krajina {country} nemá celoštátnu DPH ani podobnú daň z predaja.",
+        "noneDetail": "Faktúra firmy z krajiny {country} preto riadok s DPH nemá. Na niektorý tovar sa však môžu vzťahovať miestne dane alebo poplatky, overte si ich v oficiálnom zdroji nižšie.",
+        "ratesTitle": "Sadzby {tax}: {country}",
+        "rateCol": "Sadzba",
+        "kindCol": "Druh",
+        "appliesCol": "Na čo sa vzťahuje",
+        "kinds": {
+          "standard": "základná",
+          "reduced": "znížená",
+          "super_reduced": "super znížená",
+          "parking": "prechodná",
+          "zero": "nulová"
+        },
+        "since": "Platí od {date}.",
+        "upcoming": "Od {date} sa sadzby menia na {rates}.",
+        "regionsTitle": "Sadzby podľa regiónu",
+        "regionsNote": "K týmto sadzbám sa môžu pripočítať miestne prirážky miest alebo okresov.",
+        "regionCol": "Región",
+        "registrationTitle": "Kedy sa musíte registrovať",
+        "threshold": "Na {tax} sa musíte registrovať, keď obrat prekročí {amount}.",
+        "smallBusiness": "Pod hranicou {amount} môže malá firma zostať mimo {tax} a na faktúrach potom uvádza túto poznámku:",
+        "reverseTitle": "Prenesenie daňovej povinnosti",
+        "reverseCrossBorder": "Pri dodaní firme v inej krajine daň odvádza odberateľ a na faktúre sa uvádza:",
+        "reverseDomestic": "Pri niektorých tuzemských dodaniach daň odvádza odberateľ a na faktúre sa uvádza:",
+        "fields": {
+          "region": "Región",
+          "nationwide": "Celoštátna sadzba",
+          "rate": "Sadzba",
+          "mode": "Suma je",
+          "fromNet": "bez {tax}",
+          "fromGross": "s {tax}",
+          "amount": "Suma"
+        },
+        "result": {
+          "net": "Bez {tax}",
+          "gross": "S {tax}"
+        }
+      },
+      "invoice": {
+        "title": "Náležitosti faktúry: {country}",
+        "titlePractice": "Faktúra v krajine {country}: čo zvyčajne obsahuje",
+        "description": "Povinné údaje faktúry v krajine {country} (spolu {count}), pravidlá číslovania, ako dlho faktúry archivovať a povinnosti e-fakturácie.",
+        "descriptionPractice": "Čo faktúra v krajine {country} zvyčajne obsahuje, ako ju číslovať a ako dlho ju uchovávať.",
+        "lead": "Odpovedzte na pár otázok a uvidíte, ktoré údaje musí vaša faktúra obsahovať.",
+        "practice": "Zákon v krajine {country} úplný zoznam náležitostí faktúry neurčuje. Nižšie je bežná prax, ktorú očakávajú odberatelia aj daňový úrad.",
+        "documentTitle": "Názov dokladu",
+        "docTitle": "Faktúra nesie názov „{title}“.",
+        "docTitleSimplified": "Zjednodušená faktúra nesie názov „{title}“.",
+        "simplified": "Do sumy {amount} stačí zjednodušená faktúra s menším počtom údajov.",
+        "numberingTitle": "Číslovanie a archivácia",
+        "gapless": "Čísla faktúr musia tvoriť jeden neprerušený rad.",
+        "notGapless": "Čísla musia byť jedinečné, medzery v rade sú však povolené.",
+        "multipleSeries": "Môžete viesť viac číselných radov, napríklad jeden pre každú pobočku.",
+        "seriesRegistration": "Číselný rad treba pred použitím zaregistrovať na daňovom úrade.",
+        "homeCurrency": "Pri fakturácii v cudzej mene sa daň musí uviesť aj v {currency}.",
+        "retention": "{years, plural, one {Faktúry uchovávajte # rok.} few {Faktúry uchovávajte # roky.} other {Faktúry uchovávajte # rokov.}}",
+        "einvoicingTitle": "Elektronická fakturácia",
+        "einvoicingNone": "Krajina {country} zatiaľ povinnú e-fakturáciu neohlásila. Stačí faktúra v PDF.",
+        "scope": {
+          "b2g": "Faktúry verejným inštitúciám",
+          "b2b": "Faktúry medzi firmami",
+          "b2c": "Faktúry spotrebiteľom"
+        },
+        "inForce": "platí",
+        "from": "od {date}",
+        "model": {
+          "post_audit": "faktúry sa posielajú voľne a kontrolujú sa spätne",
+          "clearance": "každú faktúru schváli finančná správa skôr, než ju dostane odberateľ",
+          "real_time_reporting": "údaje z faktúr sa hlásia finančnej správe v reálnom čase",
+          "peppol_exchange": "faktúry sa posielajú cez sieť Peppol"
+        },
+        "formats": "Formáty: {formats}",
+        "yes": "Áno",
+        "no": "Nie",
+        "count": "{count, plural, one {# povinný údaj} few {# povinné údaje} other {# povinných údajov}}",
+        "ask": {
+          "taxRegistered": "Ste registrovaní na {tax}?",
+          "b2b": "Je odberateľ firma?",
+          "crossBorder": "Je odberateľ v inej krajine?",
+          "aboveSimplified": "Je faktúra na viac ako {amount}?"
+        },
+        "fields": {
+          "invoice_number": "Číslo faktúry",
+          "issue_date": "Dátum vyhotovenia",
+          "supply_date": "Dátum dodania",
+          "due_date": "Dátum splatnosti",
+          "supplier_name": "Meno alebo názov dodávateľa",
+          "supplier_address": "Adresa dodávateľa",
+          "supplier_company_id": "IČO dodávateľa",
+          "supplier_vat_id": "IČ DPH dodávateľa",
+          "supplier_tax_id": "Daňové identifikačné číslo dodávateľa",
+          "customer_name": "Meno alebo názov odberateľa",
+          "customer_address": "Adresa odberateľa",
+          "customer_vat_id": "IČ DPH odberateľa",
+          "line_description": "Opis tovaru alebo služby",
+          "line_quantity": "Množstvo",
+          "line_unit_price": "Jednotková cena",
+          "tax_rate_per_line": "Sadzba dane pri každej položke",
+          "tax_amount_per_rate": "Výška dane pre každú sadzbu",
+          "total_with_tax": "Celková suma s daňou",
+          "tax_in_local_currency": "Daň v miestnej mene",
+          "document_title": "Názov dokladu"
+        },
+        "when": {
+          "tax_registered": "ak ste registrovaní na daň",
+          "b2b": "pri odberateľovi firme",
+          "cross_border": "pri odberateľovi v zahraničí",
+          "above_simplified_threshold": "nad limitom zjednodušenej faktúry"
+        }
+      },
+      "calendar": {
+        "title": "Daňový kalendár {year}: {country}",
+        "description": "{count, plural, one {# daňový termín} few {# daňové termíny} other {# daňových termínov}} pre firmy v krajine {country} v roku {year}, mesiac po mesiaci.",
+        "lead": "Termíny priznaní a platieb, ktoré firmy v krajine {country} zvyčajne majú. Vaše termíny sa môžu líšiť, napríklad pri inom daňovom roku alebo inej frekvencii podaní.",
+        "few": "Pre krajinu {country} zatiaľ máme len niekoľko termínov. Úplný zoznam nájdete v oficiálnom zdroji nižšie.",
+        "englishTitles": "Názvy termínov sú v angličtine.",
+        "year": "Rok",
+        "empty": "V tomto roku nemáme žiadne termíny.",
+        "next": "najbližší"
+      }
     }
   },
   "holidays": {
@@ -14907,7 +15063,53 @@
     },
     "answersLocked": "Riešenia vidia učitelia po prihlásení.",
     "answersLogin": "Prihlásiť sa",
-    "answersSignup": "Založiť účet učiteľa"
+    "answersSignup": "Založiť účet učiteľa",
+    "country": {
+      "title": "Rovnaké cvičenie pre inú krajinu",
+      "lead": "Lekcia vychádza z českého a slovenského práva. Vyberte inú krajinu a trieda dostane rovnaký typ otázok s pravidlami a číslami tej krajiny.",
+      "pick": "Krajina",
+      "source": "Zostavené z rovnakých údajov o krajinách ako naše kalkulačky. Skôr než podľa čísla budete známkovať, overte si ho v oficiálnom zdroji.",
+      "q": {
+        "no_tax": "Má krajina {country} celoštátnu DPH alebo podobnú daň?",
+        "standard_rate": "Aká je základná sadzba {tax} v krajine {country}?",
+        "reduced_rates": "Aké znížené sadzby {tax} má krajina {country}?",
+        "tax_from_net": "Cena bez {tax} je {net}. Koľko je {tax} pri sadzbe {rate} % a aká je cena spolu?",
+        "tax_from_gross": "Cena vrátane {tax} vo výške {rate} % je {gross}. Koľko z nej tvorí {tax} a aká je cena bez dane?",
+        "registration": "Kedy sa firma v krajine {country} musí registrovať na {tax}?",
+        "small_business": "Môže malá firma v krajine {country} zostať mimo {tax} a čo potom musí uvádzať na faktúrach?",
+        "required_fields": "Vymenujte údaje, ktoré musí obsahovať každá faktúra v krajine {country}.",
+        "document_title": "Aký názov musí niesť faktúra v krajine {country}?",
+        "gapless": "Musia čísla faktúr v krajine {country} tvoriť jeden neprerušený rad?",
+        "retention": "Ako dlho musí firma v krajine {country} uchovávať faktúry?",
+        "supply_date": "Musí faktúra v krajine {country} okrem dátumu vyhotovenia uvádzať aj dátum dodania?",
+        "home_currency": "Fakturujete v cudzej mene. Musí faktúra v krajine {country} uvádzať {tax} aj v {currency}?",
+        "reverse_charge": "Čo musí byť na faktúre v krajine {country}, keď daň odvádza odberateľ (prenesenie daňovej povinnosti)?",
+        "customer_vat_id": "Musí faktúra v krajine {country} uvádzať IČ DPH odberateľa?",
+        "einvoicing": "Odkedy si firmy v krajine {country} musia posielať elektronické faktúry?"
+      },
+      "a": {
+        "no_tax": "Nie. Krajina {country} nemá jednu celoštátnu sadzbu: taká daň buď neexistuje, alebo sadzby určujú jednotlivé štáty a regióny.",
+        "standard_rate": "{rate} %",
+        "reduced_rates": "{rates}",
+        "reduced_rates_none": "Žiadne, len základnú sadzbu.",
+        "tax_from_net": "{tax} je {amount}, spolu {gross}.",
+        "tax_from_gross": "{tax} je {amount}, cena bez dane je {net}.",
+        "registration": "Keď jej obrat prekročí {amount}.",
+        "small_business": "Áno, pod hranicou {amount}. Na faktúre potom stojí: {note}",
+        "document_title": "„{title}“",
+        "gapless_yes": "Áno, medzery v rade nie sú povolené.",
+        "gapless_no": "Nie, čísla musia byť jedinečné, ale medzery sú povolené.",
+        "retention": "{years, plural, one {# rok} few {# roky} other {# rokov}}",
+        "supply_date_yes": "Áno, dátum dodania je povinný údaj.",
+        "supply_date_no": "Nie, stačí dátum vyhotovenia.",
+        "home_currency_yes": "Áno, {tax} sa musí uviesť aj v {currency}.",
+        "home_currency_no": "Nie, stačí mena faktúry.",
+        "customer_vat_id_yes": "Áno, aspoň pri niektorých odberateľoch (napríklad pri firme v zahraničí).",
+        "customer_vat_id_no": "Medzi povinnými údajmi nie je, v praxi sa však bežne uvádza.",
+        "einvoicing_from": "Od {date}.",
+        "einvoicing_none": "Taká povinnosť zatiaľ neplatí."
+      }
+    }
   },
   "coworkingPoster": {
     "title": "Plagát pre coworking",

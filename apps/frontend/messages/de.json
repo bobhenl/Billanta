@@ -10262,6 +10262,162 @@
         "conditional": "Bedingt",
         "recommended": "Empfohlen"
       }
+    },
+    "countryTools": {
+      "picker": "Wo hat Ihr Unternehmen seinen Sitz?",
+      "otherCountries": "{tool} für weitere Länder",
+      "suggestion": "Unternehmen in {country}? Zur Seite mit den Regeln für {country}.",
+      "checked": "Daten geprüft am {date}.",
+      "disclaimer": "Ein Überblick zur Orientierung, keine Steuerberatung. Regeln ändern sich, prüfen Sie eine Zahl daher in den amtlichen Quellen unten, bevor Sie sich darauf verlassen.",
+      "publicHoliday": "Gesetzlicher Feiertag",
+      "scope": {
+        "appliesTo": "Gilt für: {countries}.",
+        "forCountry": "{country}: {tool}",
+        "otherCountries": "Andere Länder: {tool}"
+      },
+      "lookup": {
+        "title": "Welches Register durchsucht wird",
+        "lead": "Wo wir an das nationale Unternehmensregister angebunden sind, suchen wir direkt dort. Im übrigen EU-Raum prüfen wir die USt-IdNr. in VIES, außerhalb der EU suchen wir im weltweiten LEI-Register.",
+        "country": "Land",
+        "source": "Register",
+        "vies": "EU-Mehrwertsteuerregister (VIES), nach USt-IdNr.",
+        "lei": "Weltweites LEI-Register, nur größere Unternehmen"
+      },
+      "hub": {
+        "title": "Rechner für weitere Länder",
+        "lead": "Umsatzsteuer, Pflichtangaben auf Rechnungen und Steuertermine nach den Regeln des jeweiligen Landes, jeweils auf einer eigenen Seite.",
+        "vat": "Umsatzsteuer",
+        "invoice-requirements": "Rechnungsangaben",
+        "tax-calendar": "Steuerkalender"
+      },
+      "vat": {
+        "title": "{tax}-Rechner für {country}",
+        "titleNone": "Umsatzsteuer in {country}",
+        "description": "Berechnen Sie die {tax} in {country} aus dem Netto- oder Bruttopreis. Aktuelle Sätze: {rates}.",
+        "descriptionRegions": "Die {tax} in {country} unterscheidet sich je nach Region, von {min} % bis {max} %. Wählen Sie die Region und berechnen Sie die Steuer aus dem Netto- oder Bruttopreis.",
+        "descriptionNone": "{country} hat keine landesweite Umsatzsteuer. Was das für Ihre Rechnungen bedeutet.",
+        "lead": "Wählen Sie den Steuersatz und geben Sie einen Betrag ein. Der Rechner schlägt die Steuer auf den Nettopreis auf oder rechnet sie aus dem Bruttopreis heraus.",
+        "leadRegions": "Der Steuersatz hängt davon ab, wo Sie verkaufen. Wählen Sie die Region, dann den Satz, und geben Sie einen Betrag ein.",
+        "none": "{country} hat keine landesweite Umsatzsteuer und keine vergleichbare Verkaufssteuer.",
+        "noneDetail": "Eine Rechnung eines Unternehmens aus {country} enthält daher keine Umsatzsteuerzeile. Auf bestimmte Waren können trotzdem lokale Steuern oder Abgaben anfallen, prüfen Sie das in der amtlichen Quelle unten.",
+        "ratesTitle": "{tax}-Sätze in {country}",
+        "rateCol": "Satz",
+        "kindCol": "Art",
+        "appliesCol": "Gilt für",
+        "kinds": {
+          "standard": "Regelsatz",
+          "reduced": "ermäßigt",
+          "super_reduced": "stark ermäßigt",
+          "parking": "Zwischensatz",
+          "zero": "Nullsatz"
+        },
+        "since": "Gültig seit {date}.",
+        "upcoming": "Ab {date} ändern sich die Sätze auf {rates}.",
+        "regionsTitle": "Sätze nach Region",
+        "regionsNote": "Städte oder Bezirke können auf diese Sätze noch lokale Zuschläge erheben.",
+        "regionCol": "Region",
+        "registrationTitle": "Wann Sie sich registrieren müssen",
+        "threshold": "Sobald Ihr Umsatz {amount} übersteigt, müssen Sie sich für die {tax} registrieren.",
+        "smallBusiness": "Unter {amount} kann ein Kleinunternehmen außerhalb der {tax} bleiben, seine Rechnungen tragen dann diesen Hinweis:",
+        "reverseTitle": "Umkehr der Steuerschuld",
+        "reverseCrossBorder": "Bei einer Leistung an ein Unternehmen in einem anderen Land schuldet der Kunde die Steuer, und auf der Rechnung steht:",
+        "reverseDomestic": "Bei manchen Inlandsleistungen schuldet der Kunde die Steuer, und auf der Rechnung steht:",
+        "fields": {
+          "region": "Region",
+          "nationwide": "Landesweiter Satz",
+          "rate": "Steuersatz",
+          "mode": "Der Betrag ist",
+          "fromNet": "ohne {tax}",
+          "fromGross": "mit {tax}",
+          "amount": "Betrag"
+        },
+        "result": {
+          "net": "Ohne {tax}",
+          "gross": "Mit {tax}"
+        }
+      },
+      "invoice": {
+        "title": "Pflichtangaben auf Rechnungen in {country}",
+        "titlePractice": "Rechnungen in {country}: was sie üblicherweise enthalten",
+        "description": "Die {count} Pflichtangaben einer Rechnung in {country}, Regeln zur Nummerierung, Aufbewahrungsfristen und Pflichten zur E-Rechnung.",
+        "descriptionPractice": "Was eine Rechnung in {country} üblicherweise enthält, wie sie nummeriert wird und wie lange sie aufzubewahren ist.",
+        "lead": "Beantworten Sie ein paar Fragen und sehen Sie, welche Angaben Ihre Rechnung enthalten muss.",
+        "practice": "Das Recht in {country} schreibt keine vollständige Liste von Rechnungsangaben vor. Die Liste unten ist übliche Praxis, die Kunden und Finanzbehörden erwarten.",
+        "documentTitle": "Bezeichnung des Dokuments",
+        "docTitle": "Eine Rechnung trägt die Bezeichnung „{title}“.",
+        "docTitleSimplified": "Eine vereinfachte Rechnung trägt die Bezeichnung „{title}“.",
+        "simplified": "Bis {amount} genügt eine vereinfachte Rechnung mit weniger Angaben.",
+        "numberingTitle": "Nummerierung und Aufbewahrung",
+        "gapless": "Rechnungsnummern müssen eine lückenlose Folge bilden.",
+        "notGapless": "Nummern müssen eindeutig sein, Lücken in der Folge sind aber erlaubt.",
+        "multipleSeries": "Sie können mehrere Nummernkreise führen, etwa einen pro Filiale.",
+        "seriesRegistration": "Ein Nummernkreis muss vor der Verwendung beim Finanzamt registriert werden.",
+        "homeCurrency": "Rechnen Sie in einer anderen Währung ab, muss die Steuer auch in {currency} angegeben werden.",
+        "retention": "{years, plural, one {Rechnungen # Jahr aufbewahren.} other {Rechnungen # Jahre aufbewahren.}}",
+        "einvoicingTitle": "E-Rechnung",
+        "einvoicingNone": "In {country} ist noch keine Pflicht zur E-Rechnung angekündigt. Eine PDF-Rechnung genügt.",
+        "scope": {
+          "b2g": "Rechnungen an öffentliche Auftraggeber",
+          "b2b": "Rechnungen zwischen Unternehmen",
+          "b2c": "Rechnungen an Verbraucher"
+        },
+        "inForce": "in Kraft",
+        "from": "ab {date}",
+        "model": {
+          "post_audit": "Rechnungen werden frei ausgetauscht und nachträglich geprüft",
+          "clearance": "jede Rechnung wird von der Steuerbehörde freigegeben, bevor sie den Kunden erreicht",
+          "real_time_reporting": "Rechnungsdaten werden der Steuerbehörde in Echtzeit gemeldet",
+          "peppol_exchange": "Rechnungen werden über das Peppol-Netz ausgetauscht"
+        },
+        "formats": "Formate: {formats}",
+        "yes": "Ja",
+        "no": "Nein",
+        "count": "{count, plural, one {# Pflichtangabe} other {# Pflichtangaben}}",
+        "ask": {
+          "taxRegistered": "Sind Sie für die {tax} registriert?",
+          "b2b": "Ist der Kunde ein Unternehmen?",
+          "crossBorder": "Sitzt der Kunde in einem anderen Land?",
+          "aboveSimplified": "Lautet die Rechnung über mehr als {amount}?"
+        },
+        "fields": {
+          "invoice_number": "Rechnungsnummer",
+          "issue_date": "Ausstellungsdatum",
+          "supply_date": "Leistungsdatum",
+          "due_date": "Fälligkeitsdatum",
+          "supplier_name": "Name des Leistenden",
+          "supplier_address": "Anschrift des Leistenden",
+          "supplier_company_id": "Registernummer des Leistenden",
+          "supplier_vat_id": "USt-IdNr. des Leistenden",
+          "supplier_tax_id": "Steuernummer des Leistenden",
+          "customer_name": "Name des Kunden",
+          "customer_address": "Anschrift des Kunden",
+          "customer_vat_id": "USt-IdNr. des Kunden",
+          "line_description": "Beschreibung der Ware oder Leistung",
+          "line_quantity": "Menge",
+          "line_unit_price": "Einzelpreis",
+          "tax_rate_per_line": "Steuersatz je Position",
+          "tax_amount_per_rate": "Steuerbetrag je Steuersatz",
+          "total_with_tax": "Gesamtbetrag einschließlich Steuer",
+          "tax_in_local_currency": "Steuer in Landeswährung",
+          "document_title": "Bezeichnung des Dokuments"
+        },
+        "when": {
+          "tax_registered": "wenn Sie für die Steuer registriert sind",
+          "b2b": "bei Unternehmenskunden",
+          "cross_border": "bei Kunden im Ausland",
+          "above_simplified_threshold": "über der Grenze für vereinfachte Rechnungen"
+        }
+      },
+      "calendar": {
+        "title": "Steuerkalender {year}: {country}",
+        "description": "{count, plural, one {# Steuertermin} other {# Steuertermine}} für Unternehmen in {country} im Jahr {year}, Monat für Monat.",
+        "lead": "Termine für Erklärungen und Zahlungen, die Unternehmen in {country} üblicherweise haben. Ihre eigenen Termine können abweichen, etwa bei einem abweichenden Wirtschaftsjahr oder anderem Abgaberhythmus.",
+        "few": "Für {country} haben wir bisher nur wenige Termine. Die vollständige Liste finden Sie in der amtlichen Quelle unten.",
+        "englishTitles": "Die Bezeichnungen der Termine sind auf Englisch.",
+        "year": "Jahr",
+        "empty": "In diesem Jahr keine Termine.",
+        "next": "nächster"
+      }
     }
   },
   "holidays": {
@@ -14905,7 +15061,53 @@
     },
     "answersLocked": "Lehrkräfte sehen die Lösungen nach der Anmeldung.",
     "answersLogin": "Anmelden",
-    "answersSignup": "Lehrkraft-Konto erstellen"
+    "answersSignup": "Lehrkraft-Konto erstellen",
+    "country": {
+      "title": "Dieselbe Übung für ein anderes Land",
+      "lead": "Die Lektion folgt tschechischem und slowakischem Recht. Wählen Sie ein anderes Land, und die Klasse bekommt dieselbe Art von Fragen mit den Regeln und Zahlen dieses Landes.",
+      "pick": "Land",
+      "source": "Aus denselben Länderdaten wie unsere Rechner. Prüfen Sie eine Zahl in der amtlichen Quelle, bevor Sie danach bewerten.",
+      "q": {
+        "no_tax": "Gibt es in {country} eine landesweite Umsatzsteuer oder eine vergleichbare Steuer?",
+        "standard_rate": "Wie hoch ist der Regelsatz der {tax} in {country}?",
+        "reduced_rates": "Welche ermäßigten {tax}-Sätze gibt es in {country}?",
+        "tax_from_net": "Ein Preis ohne {tax} beträgt {net}. Wie hoch ist die {tax} bei {rate} %, und wie hoch ist der Gesamtpreis?",
+        "tax_from_gross": "Ein Preis einschließlich {rate} % {tax} beträgt {gross}. Wie viel davon ist {tax}, und wie hoch ist der Preis ohne Steuer?",
+        "registration": "Wann muss sich ein Unternehmen in {country} für die {tax} registrieren?",
+        "small_business": "Kann ein Kleinunternehmen in {country} außerhalb der {tax} bleiben, und was muss dann auf seinen Rechnungen stehen?",
+        "required_fields": "Nennen Sie die Angaben, die jede Rechnung in {country} enthalten muss.",
+        "document_title": "Wie muss eine Rechnung in {country} bezeichnet sein?",
+        "gapless": "Müssen Rechnungsnummern in {country} eine lückenlose Folge bilden?",
+        "retention": "Wie lange muss ein Unternehmen in {country} seine Rechnungen aufbewahren?",
+        "supply_date": "Muss eine Rechnung in {country} neben dem Ausstellungsdatum auch das Leistungsdatum angeben?",
+        "home_currency": "Sie rechnen in einer Fremdwährung ab. Muss eine Rechnung in {country} die {tax} auch in {currency} angeben?",
+        "reverse_charge": "Was muss auf einer Rechnung in {country} stehen, wenn der Kunde die Steuer schuldet (Reverse Charge)?",
+        "customer_vat_id": "Muss eine Rechnung in {country} die USt-IdNr. des Kunden enthalten?",
+        "einvoicing": "Ab wann müssen Unternehmen in {country} einander E-Rechnungen schicken?"
+      },
+      "a": {
+        "no_tax": "Nein. {country} hat keinen einheitlichen landesweiten Satz: Entweder gibt es keine solche Steuer, oder die Sätze legen Bundesstaaten und Regionen fest.",
+        "standard_rate": "{rate} %",
+        "reduced_rates": "{rates}",
+        "reduced_rates_none": "Keine, nur den Regelsatz.",
+        "tax_from_net": "Die {tax} beträgt {amount}, insgesamt {gross}.",
+        "tax_from_gross": "Die {tax} beträgt {amount}, der Preis ohne Steuer {net}.",
+        "registration": "Sobald sein Umsatz {amount} übersteigt.",
+        "small_business": "Ja, unter {amount}. Auf der Rechnung steht dann: {note}",
+        "document_title": "„{title}“",
+        "gapless_yes": "Ja, Lücken in der Folge sind nicht erlaubt.",
+        "gapless_no": "Nein, Nummern müssen eindeutig sein, Lücken sind aber erlaubt.",
+        "retention": "{years, plural, one {# Jahr} other {# Jahre}}",
+        "supply_date_yes": "Ja, das Leistungsdatum ist eine Pflichtangabe.",
+        "supply_date_no": "Nein, das Ausstellungsdatum genügt.",
+        "home_currency_yes": "Ja, die {tax} muss auch in {currency} angegeben werden.",
+        "home_currency_no": "Nein, die Rechnungswährung genügt.",
+        "customer_vat_id_yes": "Ja, zumindest bei manchen Kunden (etwa einem Unternehmen im Ausland).",
+        "customer_vat_id_no": "Sie gehört nicht zu den Pflichtangaben, wird aber in der Praxis üblicherweise angegeben.",
+        "einvoicing_from": "Ab {date}.",
+        "einvoicing_none": "Eine solche Pflicht gibt es noch nicht."
+      }
+    }
   },
   "coworkingPoster": {
     "title": "Coworking-Poster",
