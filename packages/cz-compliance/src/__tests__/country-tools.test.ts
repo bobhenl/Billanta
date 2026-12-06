@@ -105,8 +105,11 @@ describe('countryInvoiceView', () => {
 describe('country tool pages', () => {
   it('has a calendar page only where the pack has deadlines', () => {
     expect(countryToolAvailable('tax-calendar', 'GB', 2026)).toBe(true);
-    expect(countryToolAvailable('tax-calendar', 'HK', 2026)).toBe(false);
-    expect(countryDeadlineList('HK', 2026)).toBeNull();
+    expect(countryToolAvailable('tax-calendar', 'XX', 2026)).toBe(false);
+    expect(countryDeadlineList('XX', 2026)).toBeNull();
+    // Hong Kong has a calendar of one date: served, but too thin to index.
+    expect(countryToolAvailable('tax-calendar', 'HK', 2026)).toBe(true);
+    expect(countryToolIndexable('tax-calendar', 'HK', DAY)).toBe(false);
     const gb = countryDeadlineList('GB', 2026)!;
     expect([...gb].map((d) => d.date)).toEqual([...gb].map((d) => d.date).sort());
     expect(countryToolAvailable('vat', 'CZ', 2026)).toBe(false);

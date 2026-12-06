@@ -175,7 +175,7 @@ export interface ToolDeadline {
   date: string;
   kind: string;
   title: LocalizedText;
-  appliesTo?: string;
+  appliesTo?: string | LocalizedText;
 }
 
 /** The pack's tax deadlines in `year`, by date; null when the pack has no calendar (HK, …). */

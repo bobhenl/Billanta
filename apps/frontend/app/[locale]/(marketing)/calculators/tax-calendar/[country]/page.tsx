@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { countryDeadlineList, countryPack, countryToolIndexable } from '@faktur/cz-compliance';
+import { countryDeadlineList, countryPack, countryToolIndexable, localized } from '@faktur/cz-compliance';
 import { CountryToolShell, countryToolMetadata, resolveToolCountry } from '@/components/public-tools/country-tool-parts';
 import { PackTaxCalendar, type CalendarRow } from '@/components/public-tools/pack-tax-calendar';
 import { countryName, countryOptions, toolToday } from '@/lib/tool-countries';
@@ -44,7 +44,7 @@ export default async function CountryTaxCalendarPage({ params }: { params: Promi
         date: d.date,
         title: d.title[locale] ?? d.title.en,
         titleLang: d.title[locale] ? locale : 'en',
-        ...(d.appliesTo ? { appliesTo: d.appliesTo } : {})
+        ...(d.appliesTo ? { appliesTo: typeof d.appliesTo === 'string' ? d.appliesTo : localized(d.appliesTo, locale) } : {})
       })
     )
   }));
