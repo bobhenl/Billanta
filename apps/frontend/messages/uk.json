@@ -16341,5 +16341,53 @@
       "voting_closed": "Голосування за цей пункт закрите.",
       "not_signed_in": "Спершу увійдіть."
     }
+  },
+  "nationalEInvoice": {
+    "fatturapa": "FatturaPA (Італія)",
+    "fatturapaHint": "XML для італійської системи SdI. Ви завантажуєте його самі на порталі Fatture e Corrispettivi.",
+    "roEfactura": "e-Factura (Румунія)",
+    "roEfacturaHint": "XML для румунської системи RO e-Factura. Ви завантажуєте його самі в SPV (ANAF).",
+    "supplyQuestion": "Ви виставляєте рахунок за послуги чи товари?",
+    "supplyHint": "Рахунок за кордон без італійського ПДВ потребує коду Natura, різного для послуг і товарів.",
+    "services": "Послуги",
+    "goods": "Товари",
+    "contactSection": "Електронні рахунки (Італія)",
+    "contactHint": "Код SDI або PEC вказує, куди SdI доставить рахунок. Без них клієнт знайде його у своєму порталі. Для приватної особи потрібен codice fiscale.",
+    "codiceFiscale": "Codice fiscale",
+    "sdiCode": "Код SDI",
+    "party": {
+      "supplier": "Постачальник",
+      "customer": "Покупець"
+    },
+    "errors": {
+      "generic": "Не вдалося створити файл.",
+      "country_not_supported": "Цей файл лише для компаній із цієї країни.",
+      "no_lines": "Документ не має позицій.",
+      "number_without_digit": "Номер документа має містити хоча б одну цифру.",
+      "number_too_long": "Номер документа задовгий.",
+      "currency_invalid": "Валюта документа не є дійсним кодом ISO.",
+      "exchange_rate_missing": "Документ в іноземній валюті не має курсу.",
+      "preceding_missing": "Кредит-нота не посилається на рахунок, який виправляє.",
+      "public_administration": "Шестизначний код SDI належить державному органу. Рахунки FPA12 ми ще не створюємо.",
+      "sdi_code_invalid": "Код SDI покупця має 7 літер або цифр.",
+      "domestic_reverse_charge": "Внутрішнє зворотне оподаткування (коди N6) ще не підтримується.",
+      "zero_rate_natura": "Позиція з ПДВ 0 % для італійського покупця потребує коду Natura, який ми ще не запитуємо.",
+      "note_too_long": "Примітка на документі довша за 300 символів.",
+      "party_street_missing": "{party}: в адресі бракує вулиці.",
+      "party_city_missing": "{party}: в адресі бракує міста.",
+      "party_country_missing": "{party}: в адресі бракує країни.",
+      "party_cap_invalid": "{party}: італійський поштовий індекс (CAP) має 5 цифр.",
+      "party_codice_fiscale_invalid": "{party}: codice fiscale недійсний.",
+      "party_street_too_long": "{party}: вулиця довша за 150 символів.",
+      "party_city_too_long": "{party}: місто довше за 50 символів.",
+      "party_postal_code_too_long": "{party}: поштовий індекс довший за 20 символів.",
+      "party_county_unknown": "{party}: з румунського індексу не вдається визначити повіт. Введіть шестизначний індекс.",
+      "party_name_missing": "{party}: бракує назви.",
+      "party_name_too_long": "{party}: назва довша за 200 символів.",
+      "party_id_missing": "{party}: немає номера ПДВ чи номера компанії. Позначте приватну особу в контакті; для Італії додайте codice fiscale.",
+      "party_is_supplier": "{party} має той самий номер ПДВ, що й постачальник.",
+      "party_vat_missing": "{party}: бракує номера ПДВ (в Італії 11-значна Partita IVA).",
+      "party_tax_id_missing": "{party}: немає ні номера ПДВ, ні номера компанії (CUI)."
+    }
   }
 }

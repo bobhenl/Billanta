@@ -16341,5 +16341,53 @@
       "voting_closed": "Erre a tételre már nem lehet szavazni.",
       "not_signed_in": "Előbb jelentkezz be."
     }
+  },
+  "nationalEInvoice": {
+    "fatturapa": "FatturaPA (Olaszország)",
+    "fatturapaHint": "XML az olasz SdI rendszerhez. Ön tölti fel a Fatture e Corrispettivi portálon.",
+    "roEfactura": "e-Factura (Románia)",
+    "roEfacturaHint": "XML a román RO e-Factura rendszerhez. Ön tölti fel az SPV-ben (ANAF).",
+    "supplyQuestion": "Szolgáltatást vagy terméket számláz?",
+    "supplyHint": "Olasz áfa nélküli külföldi számlához Natura kód kell, amely szolgáltatásra és termékre eltér.",
+    "services": "Szolgáltatás",
+    "goods": "Termék",
+    "contactSection": "E-számlák (Olaszország)",
+    "contactHint": "Az SDI kód vagy a PEC mondja meg, hová kézbesíti az SdI a számlát. Nélkülük a vevő a saját portálján találja meg. Magánszemélynél kötelező a codice fiscale.",
+    "codiceFiscale": "Codice fiscale",
+    "sdiCode": "SDI kód",
+    "party": {
+      "supplier": "Eladó",
+      "customer": "Vevő"
+    },
+    "errors": {
+      "generic": "A fájlt nem sikerült létrehozni.",
+      "country_not_supported": "Ez a fájl csak az adott ország cégeinek szól.",
+      "no_lines": "A bizonylatnak nincsenek tételei.",
+      "number_without_digit": "A bizonylatszámban legalább egy számjegynek kell lennie.",
+      "number_too_long": "A bizonylatszám túl hosszú.",
+      "currency_invalid": "A pénznem nem érvényes ISO kód.",
+      "exchange_rate_missing": "A devizás bizonylatnak nincs árfolyama.",
+      "preceding_missing": "A jóváíró számla nem hivatkozik a helyesbített számlára.",
+      "public_administration": "A hatjegyű SDI kód közigazgatási szervé. FPA12 számlákat még nem készítünk.",
+      "sdi_code_invalid": "A vevő SDI kódja 7 betű vagy számjegy.",
+      "domestic_reverse_charge": "A belföldi fordított adózást (N6 kódok) még nem támogatjuk.",
+      "zero_rate_natura": "Olasz vevőnek szóló 0 %-os tételhez Natura kód kell, amelyet még nem kérdezünk meg.",
+      "note_too_long": "A megjegyzés hosszabb 300 karakternél.",
+      "party_street_missing": "{party}: a címből hiányzik az utca.",
+      "party_city_missing": "{party}: a címből hiányzik a település.",
+      "party_country_missing": "{party}: a címből hiányzik az ország.",
+      "party_cap_invalid": "{party}: az olasz irányítószám (CAP) 5 számjegyű.",
+      "party_codice_fiscale_invalid": "{party}: a codice fiscale érvénytelen.",
+      "party_street_too_long": "{party}: az utca hosszabb 150 karakternél.",
+      "party_city_too_long": "{party}: a település hosszabb 50 karakternél.",
+      "party_postal_code_too_long": "{party}: az irányítószám hosszabb 20 karakternél.",
+      "party_county_unknown": "{party}: a román irányítószámból nem állapítható meg a megye. Adja meg a hatjegyű irányítószámot.",
+      "party_name_missing": "{party}: hiányzik a név.",
+      "party_name_too_long": "{party}: a név hosszabb 200 karakternél.",
+      "party_id_missing": "{party}: nincs adószám vagy cégazonosító. Magánszemélyt jelöljön meg a kapcsolatnál; Olaszországban adja meg a codice fiscale-t.",
+      "party_is_supplier": "{party} adószáma megegyezik az eladóéval.",
+      "party_vat_missing": "{party}: hiányzik a közösségi adószám (Olaszországban a 11 jegyű Partita IVA).",
+      "party_tax_id_missing": "{party}: nincs sem adószám, sem cégazonosító (CUI)."
+    }
   }
 }

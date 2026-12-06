@@ -1066,4 +1066,53 @@ export class InvoicesController {
     });
     res.send(xml);
   }
+
+  /** Italy: FatturaPA for the company to upload in "Fatture e Corrispettivi" itself. */
+  @Get(":id/fatturapa")
+  @UseGuards(JwtAuthGuard)
+  @ApiOperation({
+    summary: "Download an issued invoice as FatturaPA XML (FPR12) – Italian companies only",
+    description:
+      "The company submits the file to SdI itself (Fatture e Corrispettivi). `supply=services|goods` is required for a " +
+      "supply abroad without Italian VAT (`fatturapa_supply_kind_required`). 400 `country_not_supported` for a company " +
+      "outside Italy, or a `fatturapa_…` code naming what SdI would reject.",
+  })
+  async downloadFatturaPa(
+    @Req() req: TenantScopedRequest,
+    @Param("id", ParseUUIDPipe) id: string,
+    @Query("supply") supply: string | undefined,
+    @Res() res: Response,
+  ): Promise<void> {
+    if (supply !== undefined && supply !== "services" && supply !== "goods") throw new BadRequestException("invalid_supply");
+    await assertInvoiceOpen(req.tenantDb!, id, req.user!);
+    const file = await this.invoicesService.generateNationalEInvoice(req.tenantDb!, req.user!.tenantId, id, "fatturapa", { supply });
+    sendXmlFile(res, file);
+  }
+
+  /** Romania: RO e-Factura (CIUS-RO) for the company to upload in SPV itself. */
+  @Get(":id/ro-efactura")
+  @UseGuards(JwtAuthGuard)
+  @ApiOperation({
+    summary: "Download an issued invoice as RO e-Factura XML (UBL 2.1, CIUS-RO) – Romanian companies only",
+    description:
+      "The company submits the file to ANAF itself (SPV). 400 `country_not_supported` for a company outside Romania, " +
+      "or a `ro_…` code naming the BR-RO rule the data breaks.",
+  })
+  async downloadRoEFactura(
+    @Req() req: TenantScopedRequest,
+    @Param("id", ParseUUIDPipe) id: string,
+    @Res() res: Response,
+  ): Promise<void> {
+    await assertInvoiceOpen(req.tenantDb!, id, req.user!);
+    const file = await this.invoicesService.generateNationalEInvoice(req.tenantDb!, req.user!.tenantId, id, "ro-efactura");
+    sendXmlFile(res, file);
+  }
+}
+
+function sendXmlFile(res: Response, file: { filename: string; xml: string }): void {
+  res.set({
+    "Content-Type": "application/xml",
+    "Content-Disposition": `attachment; filename="${file.filename}"`,
+  });
+  res.send(file.xml);
 }

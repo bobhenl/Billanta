@@ -358,6 +358,7 @@ export default async function InvoiceDetailPage(props: { params: Promise<{ id: s
           isdoc={countryFeatures(homeCountry ?? 'CZ').isdoc}
           ksef={countryFeatures(homeCountry ?? 'CZ').ksefFile}
           xrechnung={homeCountry === 'DE'}
+          taxCountry={homeCountry}
         />
         {amountsSealed && encAmounts && invoice.documentType !== 'credit_note' && (
           <SealedPaymentsPanel

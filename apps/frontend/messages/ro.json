@@ -16341,5 +16341,53 @@
       "voting_closed": "Votul pentru acest element s-a închis.",
       "not_signed_in": "Autentifică-te mai întâi."
     }
+  },
+  "nationalEInvoice": {
+    "fatturapa": "FatturaPA (Italia)",
+    "fatturapaHint": "XML pentru sistemul italian SdI. Îl încărcați singur în portalul Fatture e Corrispettivi.",
+    "roEfactura": "e-Factura (România)",
+    "roEfacturaHint": "XML pentru sistemul RO e-Factura. Îl încărcați singur în SPV (ANAF).",
+    "supplyQuestion": "Facturați servicii sau bunuri?",
+    "supplyHint": "O factură în străinătate fără TVA italian are nevoie de un cod Natura, diferit pentru servicii și bunuri.",
+    "services": "Servicii",
+    "goods": "Bunuri",
+    "contactSection": "Facturi electronice (Italia)",
+    "contactHint": "Codul SDI sau adresa PEC arată unde livrează SdI factura. Fără ele, clientul o găsește în portalul său. O persoană fizică are nevoie de codice fiscale.",
+    "codiceFiscale": "Codice fiscale",
+    "sdiCode": "Cod SDI",
+    "party": {
+      "supplier": "Furnizor",
+      "customer": "Client"
+    },
+    "errors": {
+      "generic": "Fișierul nu a putut fi creat.",
+      "country_not_supported": "Acest fișier este doar pentru firmele din acea țară.",
+      "no_lines": "Documentul nu are linii.",
+      "number_without_digit": "Numărul documentului trebuie să conțină cel puțin o cifră.",
+      "number_too_long": "Numărul documentului este prea lung.",
+      "currency_invalid": "Moneda documentului nu este un cod ISO valid.",
+      "exchange_rate_missing": "Documentul în valută nu are curs de schimb față de lei.",
+      "preceding_missing": "Factura de stornare nu indică factura pe care o corectează.",
+      "public_administration": "Un cod SDI de 6 caractere aparține unei instituții publice. Facturile FPA12 nu sunt încă suportate.",
+      "sdi_code_invalid": "Codul SDI al clientului trebuie să aibă 7 litere sau cifre.",
+      "domestic_reverse_charge": "Taxarea inversă internă (coduri N6) nu este încă suportată.",
+      "zero_rate_natura": "O linie cu TVA 0 % pentru un client italian are nevoie de un cod Natura, pe care încă nu îl cerem.",
+      "note_too_long": "Nota de pe document depășește 300 de caractere.",
+      "party_street_missing": "{party}: lipsește strada din adresă.",
+      "party_city_missing": "{party}: lipsește localitatea din adresă.",
+      "party_country_missing": "{party}: lipsește țara din adresă.",
+      "party_cap_invalid": "{party}: codul poștal italian (CAP) are 5 cifre.",
+      "party_codice_fiscale_invalid": "{party}: codice fiscale nu este valid.",
+      "party_street_too_long": "{party}: strada depășește 150 de caractere.",
+      "party_city_too_long": "{party}: localitatea depășește 50 de caractere.",
+      "party_postal_code_too_long": "{party}: codul poștal depășește 20 de caractere.",
+      "party_county_unknown": "{party}: județul nu reiese din codul poștal. Introduceți codul poștal de 6 cifre.",
+      "party_name_missing": "{party}: lipsește denumirea.",
+      "party_name_too_long": "{party}: denumirea depășește 200 de caractere.",
+      "party_id_missing": "{party}: lipsește CUI sau codul de TVA. Marcați o persoană fizică ca atare în contact.",
+      "party_is_supplier": "{party} are același cod de TVA ca furnizorul.",
+      "party_vat_missing": "{party}: lipsește codul de înregistrare în scopuri de TVA.",
+      "party_tax_id_missing": "{party}: lipsesc atât codul de TVA, cât și CUI."
+    }
   }
 }

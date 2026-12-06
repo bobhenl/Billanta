@@ -23,6 +23,8 @@ export interface Contact {
   color?: string | null;
   /** Private note, never printed. */
   internalNote?: string | null;
+  /** Extra tax and e-invoice IDs (an Italian buyer's codice fiscale, SDI code, PEC). */
+  taxIds?: Record<string, string> | null;
   portalToken?: string | null;
   /** Team member the client belongs to (null = the whole company). */
   ownerUserId?: string | null;

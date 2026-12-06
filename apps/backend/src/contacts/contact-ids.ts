@@ -1,4 +1,5 @@
-import { isEuCountry, isLegacyCountry, normalizeTaxIds } from "@faktur/cz-compliance";
+import { BadRequestException } from "@nestjs/common";
+import { isEuCountry, isLegacyCountry, normalizeFatturaPaRecipient, normalizeTaxIds, type FatturaPaRecipient } from "@faktur/cz-compliance";
 
 type Ids = { ico?: string | null; dic?: string | null };
 
@@ -31,4 +32,18 @@ function withEuPrefix(country: string, dic: string | null | undefined): string |
   if (!dic || !isEuCountry(country)) return dic;
   const prefix = country === "GR" ? "EL" : country;
   return dic.toUpperCase().startsWith(prefix) ? dic : `${prefix}${dic}`;
+}
+
+/**
+ * The contact's `tax_ids` after an edit of its e-invoice details (codice
+ * fiscale, SDI code, PEC): the sent keys replace the stored ones, an empty
+ * value removes its key, other keys stay. 400 `invalid_tax_id` naming the
+ * first invalid key.
+ */
+export function mergeEinvoiceIds(stored: Record<string, string> | null | undefined, sent: FatturaPaRecipient): Record<string, string> {
+  const checked = normalizeFatturaPaRecipient(sent);
+  if (!checked.ok) throw new BadRequestException({ error: "invalid_tax_id", field: checked.invalid });
+  const out: Record<string, string> = { ...(stored ?? {}) };
+  for (const key of Object.keys(sent)) delete out[key];
+  return { ...out, ...(checked.value as Record<string, string>) };
 }

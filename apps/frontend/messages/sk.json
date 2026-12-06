@@ -16492,5 +16492,53 @@
       "empty_banner": "Zapnuté oznámenie potrebuje pripravený alebo vlastný text.",
       "maintenance_needs_time": "Pri údržbe vyplňte čas."
     }
+  },
+  "nationalEInvoice": {
+    "fatturapa": "FatturaPA (Taliansko)",
+    "fatturapaHint": "XML pre taliansky systém SdI. Nahráte ho sami v portáli Fatture e Corrispettivi.",
+    "roEfactura": "e-Factura (Rumunsko)",
+    "roEfacturaHint": "XML pre rumunský systém RO e-Factura. Nahráte ho sami v SPV (ANAF).",
+    "supplyQuestion": "Fakturujete služby, alebo tovar?",
+    "supplyHint": "Faktúra do zahraničia bez talianskej DPH potrebuje kód Natura. Ten sa líši pre služby a pre tovar.",
+    "services": "Služby",
+    "goods": "Tovar",
+    "contactSection": "Elektronické faktúry (Taliansko)",
+    "contactHint": "Kód SDI alebo PEC určuje, kam SdI faktúru doručí. Bez nich ju odberateľ nájde vo svojom portáli. Codice fiscale je povinný pri súkromnej osobe.",
+    "codiceFiscale": "Codice fiscale",
+    "sdiCode": "Kód SDI",
+    "party": {
+      "supplier": "Dodávateľ",
+      "customer": "Odberateľ"
+    },
+    "errors": {
+      "generic": "Súbor sa nepodarilo vytvoriť.",
+      "country_not_supported": "Tento súbor je len pre firmy z danej krajiny.",
+      "no_lines": "Doklad nemá žiadne položky.",
+      "number_without_digit": "Číslo dokladu musí obsahovať aspoň jednu číslicu.",
+      "number_too_long": "Číslo dokladu je príliš dlhé.",
+      "currency_invalid": "Mena dokladu nie je platný kód ISO.",
+      "exchange_rate_missing": "Doklad v cudzej mene nemá kurz k domácej mene.",
+      "preceding_missing": "Dobropis nemá odkaz na opravovanú faktúru.",
+      "public_administration": "Šesťmiestny kód SDI patrí verejnej správe. Faktúry pre ňu (FPA12) zatiaľ nevytvárame.",
+      "sdi_code_invalid": "Kód SDI odberateľa musí mať 7 písmen alebo číslic.",
+      "domestic_reverse_charge": "Tuzemské prenesenie daňovej povinnosti (kódy N6) zatiaľ nepodporujeme.",
+      "zero_rate_natura": "Položka s 0 % DPH pre talianskeho odberateľa potrebuje dôvod oslobodenia (kód Natura), ktorý zatiaľ nevyberáme.",
+      "note_too_long": "Poznámka na doklade je dlhšia ako 300 znakov.",
+      "party_street_missing": "{party}: v adrese chýba ulica.",
+      "party_city_missing": "{party}: v adrese chýba mesto.",
+      "party_country_missing": "{party}: v adrese chýba krajina.",
+      "party_cap_invalid": "{party}: talianske PSČ (CAP) musí mať 5 číslic.",
+      "party_codice_fiscale_invalid": "{party}: codice fiscale nie je platný.",
+      "party_street_too_long": "{party}: ulica je dlhšia ako 150 znakov.",
+      "party_city_too_long": "{party}: mesto je dlhšie ako 50 znakov.",
+      "party_postal_code_too_long": "{party}: PSČ je dlhšie ako 20 znakov.",
+      "party_county_unknown": "{party}: z rumunského PSČ sa nedá určiť župa. Zadajte šesťmiestne PSČ.",
+      "party_name_missing": "{party}: chýba názov.",
+      "party_name_too_long": "{party}: názov je dlhší ako 200 znakov.",
+      "party_id_missing": "{party}: chýba IČ DPH alebo IČO. Súkromnú osobu označte v kontakte ako fyzickú osobu, v Taliansku doplňte codice fiscale.",
+      "party_is_supplier": "{party} má rovnaké IČ DPH ako dodávateľ.",
+      "party_vat_missing": "{party}: chýba IČ DPH (v Taliansku 11-miestna Partita IVA).",
+      "party_tax_id_missing": "{party}: chýba IČ DPH aj IČO (CUI)."
+    }
   }
 }

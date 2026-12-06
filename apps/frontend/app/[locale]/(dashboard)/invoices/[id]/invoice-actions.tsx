@@ -34,6 +34,7 @@ import { useVault } from '@/components/vault/vault-provider';
 import { DocumentError, renderSealedIsdoc, renderSealedPdf, renderSealedUbl, saveDocument, sendWithSealedFiles } from '@/lib/vault/documents';
 import { CONVERSIONS, type DocumentType, type InvoiceStatus } from '@/lib/invoice-ui';
 import { cn } from '@/lib/utils';
+import { NationalEInvoiceItems } from './national-einvoice-items';
 import type { SealedDocument } from '@/lib/vault/content';
 import {
   cancelInvoice,
@@ -83,7 +84,8 @@ export function InvoiceActions({
   amountsSealed = false,
   isdoc: isdocOffered = true,
   ksef: ksefOffered = false,
-  xrechnung = false
+  xrechnung = false,
+  taxCountry = null
 }: {
   id: string;
   documentType: DocumentType;
@@ -119,6 +121,8 @@ export function InvoiceActions({
   ksef?: boolean;
   /** A company taxed in Germany also gets the XRechnung variant of the UBL. */
   xrechnung?: boolean;
+  /** The company's tax country: IT and RO get their national e-invoice file too. */
+  taxCountry?: string | null;
 }) {
   const t = useTranslations('doc');
   const tVault = useTranslations('vault.actions');
@@ -415,6 +419,9 @@ export function InvoiceActions({
                     <FileCode2 className="h-4 w-4" />
                     XRechnung
                   </a>
+                )}
+                {(documentType === 'invoice' || documentType === 'credit_note') && (
+                  <NationalEInvoiceItems id={id} taxCountry={taxCountry} className={menuItem} />
                 )}
               </>
             )}

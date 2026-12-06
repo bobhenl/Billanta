@@ -54,6 +54,8 @@ export interface ContactInput {
   aresVerified?: boolean;
   color?: string | null;
   internalNote?: string | null;
+  /** An Italian buyer's FatturaPA details: codice fiscale, SDI code, PEC. Empty clears. */
+  taxIds?: { tax?: string; sdi?: string; pec?: string };
 }
 
 /** Who the client belongs to; refused (403) for anyone else. Its lock goes through lib/record-lock-actions. */

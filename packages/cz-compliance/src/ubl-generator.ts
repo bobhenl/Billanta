@@ -52,6 +52,34 @@ export interface UblOptions {
    */
   paymentMethod?: string;
   paymentMethodLabel?: string | null;
+  /**
+   * The rest serves national EN 16931 profiles that reuse this generator
+   * (see ubl-cius-ro.ts). Left out, the document is plain Peppol BIS.
+   *
+   * Specification identifier (BT-24); Peppol BIS by default.
+   */
+  customizationId?: string;
+  /** Business process type (BT-23); Peppol's billing process by default, null leaves it out. */
+  profileId?: string | null;
+  /**
+   * VAT accounting currency (BT-6) and how many of its units one unit of
+   * the document currency is worth. Adds the VAT total in that currency
+   * (BT-111) as a second TaxTotal, as BR-53 asks.
+   */
+  taxCurrency?: { code: string; rate: number };
+  /** Country subdivision (BT-39 / BT-54) and a replacement city name per party. */
+  addresses?: { supplier?: UblAddressExtra; customer?: UblAddressExtra };
+  /** Seller tax registration identifier (BT-32): a tax number that is not a VAT number. */
+  supplierTaxRegistrationId?: string;
+  /** Buyer legal registration identifier (BT-47) for a buyer without `ico`. */
+  customerLegalId?: string;
+  /** Longest item name (BT-153). A longer text also goes into the item description (BT-154), up to 200 characters. */
+  itemNameMaxLength?: number;
+}
+
+export interface UblAddressExtra {
+  subentity?: string;
+  city?: string;
 }
 
 const ONLINE_SERVICE = /paypal|stripe|gopay|comgate|revolut|wise|apple pay|google pay/i;
@@ -234,19 +262,26 @@ export function peppolEndpoint(party: IsdocParty): { scheme: string; id: string 
   return vat && eas ? { scheme: eas, id: vat } : undefined;
 }
 
-function addressXml(address: IsdocAddress): string {
+function addressXml(address: IsdocAddress, extra: UblAddressExtra = {}): string {
   const street = [address.street, address.houseNumber].filter(Boolean).join(' ');
   return (
     '<cac:PostalAddress>' +
     opt('cbc:StreetName', street) +
-    opt('cbc:CityName', address.city) +
+    opt('cbc:CityName', extra.city ?? address.city) +
     opt('cbc:PostalZone', address.postalCode) +
+    opt('cbc:CountrySubentity', extra.subentity) +
     `<cac:Country>${el('cbc:IdentificationCode', escapeXml(address.countryCode.toUpperCase()))}</cac:Country>` +
     '</cac:PostalAddress>'
   );
 }
 
-function partyXml(party: IsdocParty, isSupplier: boolean, supplierIsVatPayer: boolean): string {
+interface PartyExtra {
+  address?: UblAddressExtra;
+  taxRegistrationId?: string;
+  legalId?: string;
+}
+
+function partyXml(party: IsdocParty, isSupplier: boolean, supplierIsVatPayer: boolean, extra: PartyExtra = {}): string {
   const vat = vatNumber(party);
   const peppol = peppolEndpoint(party);
   const endpoint = peppol ? `<cbc:EndpointID schemeID="${peppol.scheme}">${escapeXml(peppol.id)}</cbc:EndpointID>` : '';
@@ -259,10 +294,14 @@ function partyXml(party: IsdocParty, isSupplier: boolean, supplierIsVatPayer: bo
     vat && supplierIsVatPayer && (isSupplier ? party.isVatPayer : party.isVatPayer !== false)
       ? `<cac:PartyTaxScheme>${el('cbc:CompanyID', escapeXml(vat))}<cac:TaxScheme>${el('cbc:ID', 'VAT')}</cac:TaxScheme></cac:PartyTaxScheme>`
       : '';
+  // BT-32 is the PartyTaxScheme whose scheme is not VAT.
+  const taxRegistration = extra.taxRegistrationId
+    ? `<cac:PartyTaxScheme>${el('cbc:CompanyID', escapeXml(extra.taxRegistrationId))}<cac:TaxScheme>${el('cbc:ID', 'TAX')}</cac:TaxScheme></cac:PartyTaxScheme>`
+    : '';
   const legal =
     '<cac:PartyLegalEntity>' +
     el('cbc:RegistrationName', escapeXml(party.legalName)) +
-    opt('cbc:CompanyID', party.ico) +
+    opt('cbc:CompanyID', party.ico || extra.legalId) +
     '</cac:PartyLegalEntity>';
   // UBL ContactType order: ID, Name, Telephone, Telefax, ElectronicMail.
   const contact =
@@ -274,12 +313,25 @@ function partyXml(party: IsdocParty, isSupplier: boolean, supplierIsVatPayer: bo
     endpoint +
     registered +
     `<cac:PartyName>${el('cbc:Name', escapeXml(party.legalName))}</cac:PartyName>` +
-    addressXml(party.address) +
+    addressXml(party.address, extra.address) +
     taxScheme +
+    taxRegistration +
     legal +
     contact +
     '</cac:Party>'
   );
+}
+
+/** Item name (BT-153), plus the text as the item description (BT-154) when the name had to be cut. */
+function itemNameXml(description: string, maxLength = 200): string {
+  // UBL's ItemType puts Description before Name.
+  const whole = description.length > maxLength ? el('cbc:Description', escapeXml(description.slice(0, 200))) : '';
+  return whole + el('cbc:Name', escapeXml(description.slice(0, maxLength) || '-'));
+}
+
+/** VAT per rate converted and rounded on its own, then summed. */
+function taxCurrencyAmount(subtotals: { tax: number }[], rate: number): number {
+  return round2(subtotals.reduce((sum, s) => sum + round2(s.tax * rate), 0));
 }
 
 interface Category {
@@ -383,7 +435,7 @@ export function generateUblInvoiceXml(input: IsdocInvoiceInput, options: UblOpti
         `<cbc:${quantityTag} unitCode="${ublUnitCode(item.unit)}">${decimal(quantity)}</cbc:${quantityTag}>` +
         amountEl('cbc:LineExtensionAmount', net, currency) +
         '<cac:Item>' +
-        el('cbc:Name', escapeXml(item.description.slice(0, 200) || '-')) +
+        itemNameXml(item.description, options.itemNameMaxLength) +
         categoryXml('cac:ClassifiedTaxCategory', category) +
         '</cac:Item>' +
         `<cac:Price><cbc:PriceAmount currencyID="${escapeXml(currency)}">${decimal(price)}</cbc:PriceAmount></cac:Price>` +
@@ -391,6 +443,7 @@ export function generateUblInvoiceXml(input: IsdocInvoiceInput, options: UblOpti
     )
     .join('');
 
+  const taxCurrency = options.taxCurrency && options.taxCurrency.code !== currency ? options.taxCurrency : undefined;
   const taxTotalXml =
     '<cac:TaxTotal>' +
     amountEl('cbc:TaxAmount', taxTotal, currency) +
@@ -404,7 +457,9 @@ export function generateUblInvoiceXml(input: IsdocInvoiceInput, options: UblOpti
           '</cac:TaxSubtotal>'
       )
       .join('') +
-    '</cac:TaxTotal>';
+    '</cac:TaxTotal>' +
+    // BT-111: the VAT total in the accounting currency, a TaxTotal without subtotals.
+    (taxCurrency ? `<cac:TaxTotal>${amountEl('cbc:TaxAmount', taxCurrencyAmount(subtotals, taxCurrency.rate), taxCurrency.code)}</cac:TaxTotal>` : '');
 
   const monetary =
     '<cac:LegalMonetaryTotal>' +
@@ -438,18 +493,25 @@ export function generateUblInvoiceXml(input: IsdocInvoiceInput, options: UblOpti
     `<${root} xmlns="urn:oasis:names:specification:ubl:schema:xsd:${root}-2" ` +
     'xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" ' +
     'xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">' +
-    el('cbc:CustomizationID', PEPPOL_CUSTOMIZATION_ID) +
-    el('cbc:ProfileID', PEPPOL_PROFILE_ID) +
+    el('cbc:CustomizationID', escapeXml(options.customizationId ?? PEPPOL_CUSTOMIZATION_ID)) +
+    (options.profileId === null ? '' : el('cbc:ProfileID', escapeXml(options.profileId ?? PEPPOL_PROFILE_ID))) +
     el('cbc:ID', escapeXml(input.invoiceNumber)) +
     el('cbc:IssueDate', date(input.issueDate)) +
     header +
     el('cbc:DocumentCurrencyCode', escapeXml(currency)) +
+    (taxCurrency ? el('cbc:TaxCurrencyCode', escapeXml(taxCurrency.code)) : '') +
     // Peppol requires a buyer reference or an order reference (PEPPOL-EN16931-R003).
     el('cbc:BuyerReference', escapeXml(input.orderNumber || input.invoiceNumber)) +
     (input.orderNumber ? `<cac:OrderReference>${el('cbc:ID', escapeXml(input.orderNumber))}</cac:OrderReference>` : '') +
     billingReference +
-    `<cac:AccountingSupplierParty>${partyXml(input.supplier, true, vatPayer)}</cac:AccountingSupplierParty>` +
-    `<cac:AccountingCustomerParty>${partyXml(input.customer, false, vatPayer)}</cac:AccountingCustomerParty>` +
+    `<cac:AccountingSupplierParty>${partyXml(input.supplier, true, vatPayer, {
+      address: options.addresses?.supplier,
+      taxRegistrationId: options.supplierTaxRegistrationId,
+    })}</cac:AccountingSupplierParty>` +
+    `<cac:AccountingCustomerParty>${partyXml(input.customer, false, vatPayer, {
+      address: options.addresses?.customer,
+      legalId: options.customerLegalId,
+    })}</cac:AccountingCustomerParty>` +
     paymentMeans +
     taxTotalXml +
     monetary +

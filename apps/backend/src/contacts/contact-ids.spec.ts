@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkContactIds } from "./contact-ids";
+import { checkContactIds, mergeEinvoiceIds } from "./contact-ids";
 
 describe("checkContactIds", () => {
   it("keeps the 8-digit IČO rule for Czech and Slovak customers", () => {
@@ -26,5 +26,19 @@ describe("checkContactIds", () => {
 
   it("takes a customer from a country without a pack as typed", () => {
     expect(checkContactIds("ZZ", { ico: "ABC-1", dic: "X1" })).toEqual({ ok: true, ico: "ABC-1", dic: "X1" });
+  });
+});
+
+describe("mergeEinvoiceIds", () => {
+  // The fictitious "Mario Rossi" codice fiscale of the Agenzia's examples.
+  const CF = "RSSMRA85T10A562S";
+
+  it("replaces the sent keys, drops emptied ones and keeps the rest", () => {
+    expect(mergeEinvoiceIds({ tax: CF, sdi: "OLD0000", pec: "old@pec.example", other: "x" }, { sdi: "abc1234", pec: "" })).toEqual({ tax: CF, sdi: "ABC1234", other: "x" });
+    expect(mergeEinvoiceIds(null, { tax: CF.toLowerCase() })).toEqual({ tax: CF });
+  });
+
+  it("refuses an invalid value with the key", () => {
+    expect(() => mergeEinvoiceIds({}, { sdi: "AB" })).toThrow(expect.objectContaining({ response: { error: "invalid_tax_id", field: "sdi" } }));
   });
 });
