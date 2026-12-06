@@ -2,13 +2,15 @@ import { Injectable, Logger } from "@nestjs/common";
 import { Cron } from "@nestjs/schedule";
 import {
   TAX_DEADLINE_KINDS,
+  chosenPackTaxKeys,
   countryFeatures,
   defaultTaxDeadlineKinds,
-  hasPackTaxCalendar,
   isLegalEntityName,
-  openTaxDeadlines,
   isPackLegalEntityName,
-  localizedTitle,
+  localized,
+  NO_TAX_DEADLINE_MARKS,
+  openPackTaxDeadlines,
+  openTaxDeadlines,
   taxDeadlinesFor,
   upcomingPackDeadlines,
   taxReturnSeason,
@@ -118,13 +120,15 @@ export class WeeklyDigestCron {
         const data: DigestData = {
           companyName: t?.company ?? "Billanta",
           ...(seesInvoices ? invoices : { unpaidTotals: [], unpaidCount: 0, overdue: [], overdueCount: 0, paid: [], paidTotals: [] }),
-          deadlines: hasPackTaxCalendar(profile.country)
-            ? packDigestDeadlines(profile, locale, now)
-            : digestTaxDeadlines(chosenTaxKinds(m.tiles, profile), profile, official, now, marks).map((d) => ({
-                label: TAX_LABELS[locale][d.kind],
-                date: d.date,
-                conditional: d.conditional,
-              })),
+          // CZ / SK kinds and pack keys never overlap: one of the two lists is always empty.
+          deadlines: [
+            ...digestTaxDeadlines(chosenTaxKinds(m.tiles, profile), profile, official, now, marks).map((d) => ({
+              label: TAX_LABELS[locale][d.kind],
+              date: d.date,
+              conditional: d.conditional,
+            })),
+            ...packDigestDeadlines(m.tiles, profile, now, locale, marks),
+          ],
           dashboardUrl: `${siteUrl()}/${locale}/dashboard`,
           unsubscribeUrl: unsub.pageUrl,
           // The basis page sits under reports; a member without them gets no link.
@@ -247,19 +251,6 @@ export function digestTaxDeadlines(kinds: TaxDeadlineKind[], profile: TaxProfile
   return openTaxDeadlines(taxDeadlinesFor(kinds, profile, official, now, 14), marks);
 }
 
-/**
- * A pack country (DE, AT, NL…) gets its own reviewed calendar instead of the
- * Czech one: the same 14 days, titled in the email language where the pack
- * has it, otherwise in English.
- */
-export function packDigestDeadlines(profile: TaxProfile, locale: EmailLocale, now: Date): DigestData["deadlines"] {
-  return upcomingPackDeadlines(profile, now, 14).map((d) => ({
-    label: localizedTitle(d.title, locale),
-    // Noon UTC stays on the same calendar day in the digest's Europe/Prague rendering.
-    date: new Date(`${d.date}T12:00:00Z`),
-  }));
-}
-
 /** The tax-return basis covers the Czech and Slovak income tax only. */
 export const digestOffersTaxReturn = (country: string) => countryFeatures(country).selfEmployedTaxTools;
 
@@ -272,3 +263,30 @@ export function chosenTaxKinds(tiles: unknown, profile: TaxProfile): TaxDeadline
     ? chosen.filter((k): k is TaxDeadlineKind => (TAX_DEADLINE_KINDS as readonly string[]).includes(k as string))
     : defaultTaxDeadlineKinds(profile.vatStatus);
 }
+
+/**
+ * Deadlines from the country pack's own reviewed calendar (DE, GB, US, …) for
+ * the same 14 days: the keys the member picked on the dashboard (defaults when
+ * nothing is saved), without the ones the company marked done or muted. Titled
+ * in the email language where the pack has it, otherwise in English. Empty for
+ * CZ / SK and for countries without a reviewed calendar.
+ */
+export function packDigestDeadlines(
+  tiles: unknown,
+  profile: TaxProfile,
+  now: Date,
+  locale: EmailLocale,
+  marks: TaxDeadlineMarks = NO_TAX_DEADLINE_MARKS,
+): DigestData["deadlines"] {
+  const saved = tiles && typeof tiles === "object" && !Array.isArray(tiles) ? (tiles as { taxDeadlines?: unknown }).taxDeadlines : null;
+  const keys = chosenPackTaxKeys(profile, Array.isArray(saved) ? saved.filter((k): k is string => typeof k === "string") : null);
+  // The cron runs at 8:00 Prague; the calendar day there is the digest's "today".
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Prague" }).format(now);
+  return openPackTaxDeadlines(upcomingPackDeadlines(profile, today, 14, keys), marks).map((d) => ({
+    label: d.estimated ? `${localized(d.title, locale)} (${ESTIMATED[locale]})` : localized(d.title, locale),
+    // Noon UTC stays on the same calendar day in the digest's Europe/Prague rendering.
+    date: new Date(`${d.date}T12:00:00Z`),
+  }));
+}
+
+const ESTIMATED: Record<EmailLocale, string> = { cs: "orientační datum", sk: "orientačný dátum", en: "estimated date" };

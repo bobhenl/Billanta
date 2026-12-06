@@ -1,5 +1,8 @@
+import { keyedDeadlines } from '../calendar-utils.js';
 import type { CountryPack, Source } from '../types.js';
-import { hkHolidays } from './dates.js';
+import { HK_TAX_CALENDAR, hkHolidays } from './dates.js';
+
+export { HK_TAX_CALENDAR, hkDeadlines, hkHolidays } from './dates.js';
 import { isValidHkBankAccount, isValidHkBrNumber, normalizeHkBrNumber } from './tax-ids.js';
 
 const BR: Source = {
@@ -75,6 +78,14 @@ export const HK: CountryPack = {
     url: 'https://www.e-services.cr.gov.hk/',
   },
   holidays: hkHolidays,
+  deadlines: (year) => keyedDeadlines(HK_TAX_CALENDAR, year),
+  defaults: {
+    // The year of assessment runs 1 April to 31 March.
+    fiscalYearStart: '04-01',
+    // No statutory default term; a product default the company can change.
+    paymentTermsDays: 30,
+    documentLocale: 'en-HK',
+  },
   supportLevel: 'pack',
   verifiedAt: '2026-10-28',
   caveats: [
@@ -84,7 +95,7 @@ export const HK: CountryPack = {
     'Companies Registry search is paid per document; there is no free public API.',
     'FPS QR follows the HKMA Common QR Code specification (EMVCo-based); the payee can be an FPS ID, phone, e-mail or account number.',
     'Holidays are gazetted for 2026 and 2027 only; other years return the solar and Easter dates without the Chinese-calendar holidays or substitutes.',
-    'No tax deadlines: profits tax and salaries tax returns are issued individually (usually early April and May) with a one-month due date, and the block extension dates for tax representatives change every year.',
+    'Only the individual return of a sole proprietor is listed, as an estimate: the IRD bulk-issues it on the first working day of May and it is due 3 months later. eTAX filing, tax representatives\' block extensions and profits tax returns of companies are not modelled.',
   ],
   sources: [BR, RECORDS, HOLIDAYS, FPS],
 };

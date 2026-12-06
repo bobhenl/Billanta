@@ -1,5 +1,7 @@
 import { easterSunday } from '../../public-holidays.js';
-import type { CountryTaxDeadline } from '../types.js';
+import { byDate, isoDay, periodEnding } from '../calendar-utils.js';
+import type { KeyedCalendar, KeyedDeadline, KeyedKind } from '../calendar-utils.js';
+import type { Source } from '../types.js';
 
 const iso = (d: Date): string =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -47,37 +49,75 @@ export function ieHolidays(year: number): string[] {
   return out.sort();
 }
 
+const CHECKED = '2026-12-06';
+const HOW_TO_ACCOUNT: Source = {
+  title: 'Revenue – How to account for VAT: filing and paying',
+  url: 'https://www.revenue.ie/en/vat/accounting-for-vat/how-to-account-for-value-added-tax/index.aspx',
+};
+const RTD: Source = {
+  title: 'Revenue – VAT Return of Trading Details: guidance to assist filers',
+  url: 'https://www.revenue.ie/en/tax-professionals/tdm/value-added-tax/part09-obligations-accountable-persons/return/VAT-RTD-S76.pdf',
+};
+const CALENDAR: Source = { title: 'Revenue – Calendar of key dates for tax professionals', url: 'https://www.revenue.ie/en/tax-professionals/calendar/index.aspx' };
+
+export const IE_TAX_CALENDAR_KINDS: readonly KeyedKind[] = [
+  {
+    key: 'ie.vat3_bimonthly',
+    title: { en: 'VAT3 return and payment (ROS)' },
+    appliesTo: { en: 'bi-monthly VAT filers who file and pay on ROS (paper filers: the 19th)' },
+    shownByDefault: 'tax_registered',
+    taxRegisteredOnly: true,
+    source: HOW_TO_ACCOUNT,
+    checked: CHECKED,
+  },
+  {
+    key: 'ie.vat3_monthly',
+    title: { en: 'VAT3 return and payment, monthly (ROS)' },
+    appliesTo: { en: 'monthly VAT filers who file and pay on ROS' },
+    shownByDefault: 'opt_in',
+    taxRegisteredOnly: true,
+    source: CALENDAR,
+    checked: CHECKED,
+  },
+  {
+    key: 'ie.vat_rtd',
+    title: { en: 'VAT Return of Trading Details' },
+    appliesTo: { en: 'VAT-registered businesses whose accounting year ends on 31 December' },
+    shownByDefault: 'tax_registered',
+    taxRegisteredOnly: true,
+    source: RTD,
+    checked: CHECKED,
+  },
+  {
+    key: 'ie.income_tax',
+    title: { en: 'Income tax return (Form 11), balance and preliminary tax' },
+    appliesTo: { en: 'self-employed individuals (ROS pay and file usually allows a few more weeks)' },
+    shownByDefault: 'all',
+    source: CALENDAR,
+    checked: CHECKED,
+  },
+];
+
 /**
- * VAT3 returns are bi-monthly, due the 19th of the month after the period,
- * extended to the 23rd for returns filed and paid on ROS
- * (https://www.revenue.ie/en/vat/returns-and-payment/index.aspx).
+ * Deadlines in `year`. VAT3 is due the 19th of the month after the taxable
+ * period, extended to the 23rd when filed and paid on ROS; Billanta shows the
+ * ROS date. The Return of Trading Details is due the 23rd of the month after
+ * the accounting year (23 January for a calendar year). Form 11, the balance
+ * and preliminary tax are due 31 October (Taxes Consolidation Act 1997
+ * s. 959I). Revenue publishes no weekend roll-forward, so no date moves.
  */
-export function ieDeadlines(year: number): CountryTaxDeadline[] {
-  const out: CountryTaxDeadline[] = [];
-  const periods = ['Nov–Dec', 'Jan–Feb', 'Mar–Apr', 'May–Jun', 'Jul–Aug', 'Sep–Oct'];
-  for (let i = 0; i < 6; i++) {
-    out.push({
-      date: `${year}-${String(i * 2 + 1).padStart(2, '0')}-23`,
-      kind: 'vat_return',
-      title: { en: `VAT3 return and payment (${periods[i]}${i === 0 ? ` ${year - 1}` : ''}, ROS)` },
-      appliesTo: 'bi-monthly VAT filers using ROS (19th for paper filers)',
-    });
+export function ieDeadlines(year: number): KeyedDeadline[] {
+  const out: KeyedDeadline[] = [];
+  for (let m = 1; m <= 12; m++) {
+    const end: [number, number] = m === 1 ? [year - 1, 12] : [year, m - 1];
+    out.push({ key: 'ie.vat3_monthly', date: isoDay(year, m, 23), period: periodEnding(end[0], end[1], 1) });
+    if (m % 2 === 1) out.push({ key: 'ie.vat3_bimonthly', date: isoDay(year, m, 23), period: periodEnding(end[0], end[1], 2) });
   }
   out.push(
-    {
-      // The annual Return of Trading Details is due with the last VAT3 of the year.
-      date: `${year}-01-23`,
-      kind: 'vat_rtd',
-      title: { en: `VAT Return of Trading Details (${year - 1}, ROS)` },
-    },
-    {
-      // Pay and file: Form 11 for the previous year plus preliminary tax for the
-      // current one (Taxes Consolidation Act 1997 s. 959I); ROS usually extends it to mid-November.
-      date: `${year}-10-31`,
-      kind: 'income_tax',
-      title: { en: `Income tax return (Form 11, ${year - 1}) and preliminary tax ${year}` },
-      appliesTo: 'self-employed individuals',
-    },
+    { key: 'ie.vat_rtd', date: `${year}-01-23`, period: { from: `${year - 1}-01-01`, to: `${year - 1}-12-31` } },
+    { key: 'ie.income_tax', date: `${year}-10-31`, period: { from: `${year - 1}-01-01`, to: `${year - 1}-12-31` } },
   );
-  return out.sort((a, b) => a.date.localeCompare(b.date));
+  return out.sort(byDate);
 }
+
+export const IE_TAX_CALENDAR: KeyedCalendar = { kinds: IE_TAX_CALENDAR_KINDS, deadlines: ieDeadlines };

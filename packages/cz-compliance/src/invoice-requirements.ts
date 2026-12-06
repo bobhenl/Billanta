@@ -136,6 +136,8 @@ const CHECKED_FIELDS = new Set<InvoiceField>([
  * whose `when` and `minTotal` apply. An identified person issuing to a
  * business in another EU state gets the cross-border rules and its own VAT
  * number. Everyone else gets the practical checks only, without a rule.
+ * A rule cited as 'practice' (HK has no invoice law) gives a warning
+ * without a rule.
  */
 export function checkPackRequirements(pack: CountryPack, input: InvoiceRequirementsInput, status: VatStatus): RequirementIssue[] {
   const issues: RequirementIssue[] = [];
@@ -144,7 +146,8 @@ export function checkPackRequirements(pack: CountryPack, input: InvoiceRequireme
     const key = `${field}:${code}`;
     if (seen.has(key)) return;
     seen.add(key);
-    issues.push(rule ? { rule, field, code, severity } : { field, code, severity });
+    if (rule === 'practice') issues.push({ field, code, severity: 'warning' });
+    else issues.push(rule ? { rule, field, code, severity } : { field, code, severity });
   };
   const c = input.customer;
   const s = input.supplier;
@@ -163,7 +166,8 @@ export function checkPackRequirements(pack: CountryPack, input: InvoiceRequireme
   const total = input.total;
   const threshold = pack.invoice.simplifiedThreshold;
   // An unknown total or another currency cannot prove the invoice is below a threshold, so the rule applies.
-  const above = (limit: number, currency: string) => !total || total.currency.toUpperCase() !== currency || total.amount > limit;
+  const above = (limit: number, currency: string, atLimit = false) =>
+    !total || total.currency.toUpperCase() !== currency || total.amount > limit || (atLimit && total.amount === limit);
   const applies = (r: InvoiceRequirement): boolean => {
     if (r.minTotal !== undefined && !above(r.minTotal, pack.currency)) return false;
     switch (r.when) {
@@ -172,9 +176,10 @@ export function checkPackRequirements(pack: CountryPack, input: InvoiceRequireme
       case 'b2b':
         return business;
       case 'cross_border':
-        return crossBorder;
+        // The buyer's VAT number also matters whenever the buyer accounts for the tax (reverse charge).
+        return crossBorder || (r.field === 'customer_vat_id' && !!input.reverseCharge);
       case 'above_simplified_threshold':
-        return !threshold || above(threshold.amount, threshold.currency);
+        return !threshold || above(threshold.amount, threshold.currency, threshold.fullRulesAtAmount);
       default:
         return true;
     }
@@ -198,7 +203,8 @@ export function checkPackRequirements(pack: CountryPack, input: InvoiceRequireme
         if (blank(s.address?.street) || blank(s.address?.city)) add(r.rule, 'supplier', 'addressIncomplete');
         break;
       case 'supplier_company_id':
-        if (blank(s.ico)) add(r.rule, 'supplier', 'companyIdMissing');
+        // Sole traders often have no register number (GB, DK…), so this stays a warning.
+        if (blank(s.ico)) add(r.rule, 'supplier', 'companyIdMissing', 'warning');
         break;
       case 'supplier_vat_id':
       case 'supplier_tax_id':

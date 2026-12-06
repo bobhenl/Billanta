@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { TaxProfile } from "@faktur/cz-compliance";
 import { digestTaxDeadlines } from "../email/weekly-digest.cron";
-import { feedTaxDeadlines } from "../integrations/integrations.service";
+import { feedPackTaxDeadlines, feedTaxDeadlines } from "../integrations/integrations.service";
 import { daysBefore, markableDay, markDoneSchema, muteSchema } from "./tax-deadline-marks";
 
 const osvc: TaxProfile = { country: "CZ", vatStatus: "non_payer", legalEntity: false };
@@ -67,5 +67,24 @@ describe("feedTaxDeadlines", () => {
       ["health", true],
       ["health", false],
     ]);
+  });
+});
+
+describe("pack deadline keys", () => {
+  it("the schemas take a country-pack key, not any dotted string", () => {
+    expect(markDoneSchema.safeParse({ kind: "gb.vat_quarterly", date: "2027-02-07", done: true }).success).toBe(true);
+    expect(muteSchema.safeParse({ kind: "de.vat_return_monthly", muted: true }).success).toBe(true);
+    expect(muteSchema.safeParse({ kind: "GB.VAT", muted: true }).success).toBe(false);
+    expect(muteSchema.safeParse({ kind: `gb.${"x".repeat(30)}`, muted: true }).success).toBe(false);
+  });
+
+  it("the feed drops a muted pack key and flags a done occurrence", () => {
+    const rows = [
+      { key: "gb.vat_quarterly", date: "2027-02-07" },
+      { key: "gb.self_assessment", date: "2027-01-31" },
+      { key: "gb.vat_quarterly", date: "2027-05-07" },
+    ];
+    expect(feedPackTaxDeadlines(rows, { done: ["gb.vat_quarterly:2027-02-07"], muted: [] }).map((d) => d.done)).toEqual([true, false, false]);
+    expect(feedPackTaxDeadlines(rows, { done: [], muted: ["gb.vat_quarterly"] }).map((d) => d.key)).toEqual(["gb.self_assessment"]);
   });
 });

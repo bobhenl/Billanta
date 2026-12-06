@@ -468,8 +468,13 @@
       "manageInSettings": "Modifica in Impostazioni → Notifiche",
       "hiddenLink": "{count, plural, =0 {Scadenze senza promemoria} one {# nascosta} other {# nascoste}}",
       "hideHidden": "Nascondi",
-      "packHint": "Scadenze dei prossimi 45 giorni secondo le fonti ufficiali del tuo paese. Billanta non sa con quale frequenza presenti le dichiarazioni, quindi mostra tutte le varianti. Non tiene traccia di ciò che hai già presentato.",
-      "packSource": "Fonte: {source} (verificato il {checked})"
+      "packHint": "Scadenze dei prossimi 45 giorni secondo le fonti ufficiali del tuo paese. Billanta non sa con quale frequenza presenti le dichiarazioni, quindi mostra tutte le varianti. Disattiva ciò che non ti riguarda e spunta ciò che hai già presentato.",
+      "packSource": "Fonte: {source} (verificato il {checked})",
+      "pack": {
+        "period": "Periodo {from} – {to}",
+        "estimated": "Data indicativa, confermata ogni anno dall’amministrazione fiscale",
+        "customizeHint": "Sono proposte solo le scadenze del tuo paese che ti riguardano. Le varianti meno comuni non sono spuntate; spuntale se ti riguardano."
+      }
     },
     "fxRates": {
       "title": "Tassi di cambio ČNB",
@@ -8150,7 +8155,8 @@
     "taxReturnLink": "Riepilogo per la dichiarazione dei redditi",
     "netIncomeLink": "Al netto delle imposte",
     "sealedNote": "{count, plural, one {# documento con importi cifrati non è incluso} other {# documenti con importi cifrati non sono inclusi}} nei totali.",
-    "paymentAuditLink": "Audit pagamenti"
+    "paymentAuditLink": "Audit pagamenti",
+    "returnSummaryLink": "Riepilogo per la dichiarazione IVA / GST"
   },
   "siteSearch": {
     "title": "Cerca nel sito",
@@ -16530,5 +16536,27 @@
     "notSubmit": "Non invia fatture a una piattaforma pubblica di fatturazione elettronica e non le comunica al fisco.",
     "notAdvice": "Non sostituisce il commercialista. Le regole in questa pagina sono un riassunto, non consulenza fiscale.",
     "ctaDemo": "Prova la demo come azienda in {country}"
+  },
+  "returnSummary": {
+    "metaTitle": "Riepilogo per la dichiarazione IVA / GST",
+    "title": "Riepilogo {form}",
+    "back": "← Report",
+    "from": "Dal",
+    "to": "Al",
+    "show": "Mostra",
+    "downloadCsv": "Scarica CSV",
+    "box": "Rigo",
+    "label": "Descrizione sul modulo",
+    "amount": "Importo",
+    "byHand": "da compilare a mano",
+    "reverseChargeNote": "{count, plural, one {# spesa è} other {# spese sono}} in inversione contabile. La loro imposta non è in nessun rigo; aggiungila a mano.",
+    "exemptNote": "Billanta non distingue le vendite esenti da quelle con aliquota 0 %: entrambe sono nel rigo dell’aliquota zero.",
+    "portal": "Presenta su {title}",
+    "source": "Informazioni sul modulo",
+    "disclaimer": "Una base per la dichiarazione, non una consulenza fiscale. Gli importi vengono dai documenti emessi per data di effettuazione e dalle spese per data, nella tua valuta principale. Righi del modulo verificati il {checked}. Controllali prima di presentare.",
+    "notSupported": "Questo riepilogo è per le imprese dei paesi con un pacchetto proprio (Regno Unito, Australia, Nuova Zelanda, Canada, Irlanda, Singapore, USA). Per Cechia e Slovacchia usa le esportazioni IVA in Impostazioni › Esportazioni.",
+    "noTenant": "Crea prima un’azienda.",
+    "loadError": "Impossibile caricare il riepilogo. Riprova.",
+    "ratesUnavailable": "Manca un tasso di cambio per un documento in valuta estera. Riprova più tardi."
   }
 }

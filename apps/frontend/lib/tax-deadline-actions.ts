@@ -1,7 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
-import type { TaxDeadlineKind, TaxDeadlineMarks } from '@faktur/cz-compliance';
+import type { TaxDeadlineMarks } from '@faktur/cz-compliance';
 import { apiFetch } from '@/lib/api-client';
 import { backendMessage } from '@/lib/action-error';
 
@@ -26,12 +26,12 @@ async function put(path: string, body: unknown): Promise<Result> {
   }
 }
 
-/** Marks one occurrence (kind + due day, YYYY-MM-DD) as paid or filed, or takes the mark back. */
-export async function setTaxDeadlineDone(kind: TaxDeadlineKind, date: string, done: boolean): Promise<Result> {
+/** Marks one occurrence (CZ / SK kind or pack key + due day, YYYY-MM-DD) as paid or filed, or takes the mark back. */
+export async function setTaxDeadlineDone(kind: string, date: string, done: boolean): Promise<Result> {
   return put('/api/v1/tax-deadlines/done', { kind, date, done });
 }
 
 /** Turns reminders of a kind off for the whole company, or back on. */
-export async function setTaxDeadlineMuted(kind: TaxDeadlineKind, muted: boolean): Promise<Result> {
+export async function setTaxDeadlineMuted(kind: string, muted: boolean): Promise<Result> {
   return put('/api/v1/tax-deadlines/muted', { kind, muted });
 }

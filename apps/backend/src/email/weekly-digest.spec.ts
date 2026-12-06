@@ -75,18 +75,44 @@ describe("chosenTaxKinds", () => {
 describe("packDigestDeadlines", () => {
   const gmbh = { country: "DE", vatStatus: "payer", legalEntity: true } as const;
   it("lists the pack's reviewed deadlines for the next 14 days in the email language", () => {
-    const list = packDigestDeadlines(gmbh, "en", new Date("2026-01-05T08:00:00Z"));
+    const list = packDigestDeadlines(null, gmbh, new Date("2026-01-05T08:00:00Z"), "en");
     expect(list.map((d) => d.date.toISOString().slice(0, 10))).toContain("2026-01-12");
     expect(list.every((d) => d.date.getTime() <= new Date("2026-01-19T23:59:59Z").getTime())).toBe(true);
     expect(list[0]!.label).toMatch(/VAT/);
   });
   it("leaves out sole-trader prepayments for a company", () => {
-    const soleTrader = packDigestDeadlines({ ...gmbh, legalEntity: false, vatStatus: "non_payer" }, "en", new Date("2026-03-01T08:00:00Z"));
+    const soleTrader = packDigestDeadlines(null, { ...gmbh, legalEntity: false, vatStatus: "non_payer" }, new Date("2026-03-01T08:00:00Z"), "en");
     expect(soleTrader).toHaveLength(1);
-    expect(packDigestDeadlines({ ...gmbh, vatStatus: "non_payer" }, "en", new Date("2026-03-01T08:00:00Z"))).toEqual([]);
+    expect(packDigestDeadlines(null, { ...gmbh, vatStatus: "non_payer" }, new Date("2026-03-01T08:00:00Z"), "en")).toEqual([]);
   });
   it("is empty for CZ, which keeps the Czech calendar", () => {
-    expect(packDigestDeadlines({ ...gmbh, country: "CZ" }, "cs", new Date("2026-01-05T08:00:00Z"))).toEqual([]);
+    expect(packDigestDeadlines(null, { ...gmbh, country: "CZ" }, new Date("2026-01-05T08:00:00Z"), "cs")).toEqual([]);
+  });
+  const gb = { country: "GB", vatStatus: "payer", legalEntity: false } as const;
+  // Monday 25 January 2027, 8:00 Prague.
+  const now = new Date("2027-01-25T07:00:00Z");
+  it("lists the pack's own deadlines for the next 14 days, defaults when nothing is saved", () => {
+    const list = packDigestDeadlines(null, gb, now, "en");
+    expect(list.map((d) => d.label)).toEqual(["Self Assessment online return and balancing payment", "VAT return and payment"]);
+    expect(list.map((d) => d.date.getDate())).toEqual([31, 7]);
+    // Not VAT-registered: no VAT by default.
+    expect(packDigestDeadlines(null, { ...gb, vatStatus: "non_payer" }, now, "en")).toHaveLength(1);
+  });
+  it("follows the member's choice and ignores Czech kinds", () => {
+    expect(packDigestDeadlines({ taxDeadlines: ["gb.vat_quarterly", "health"] }, gb, now, "en").map((d) => d.label)).toEqual(["VAT return and payment"]);
+    expect(packDigestDeadlines({ taxDeadlines: ["health"] }, gb, now, "en")).toEqual([]);
+  });
+  it("marks an estimated date and gives CZ nothing", () => {
+    const hk = { country: "HK", vatStatus: "non_payer", legalEntity: false } as const;
+    expect(packDigestDeadlines(null, hk, new Date("2026-07-27T07:00:00Z"), "cs")[0]!.label).toContain("(orientační datum)");
+    expect(packDigestDeadlines(null, { ...gb, country: "CZ" }, now, "cs")).toEqual([]);
+  });
+  it("leaves out what the company marked done or muted, as the card does", () => {
+    const labels = (marks: { done: string[]; muted: string[] }) => packDigestDeadlines(null, gb, now, "en", marks).map((d) => d.label);
+    expect(labels({ done: ["gb.vat_quarterly:2027-02-07"], muted: [] })).toEqual(["Self Assessment online return and balancing payment"]);
+    expect(labels({ done: [], muted: ["gb.vat_quarterly"] })).toEqual(["Self Assessment online return and balancing payment"]);
+    // A done mark of another occurrence keeps this one.
+    expect(labels({ done: ["gb.vat_quarterly:2026-11-07"], muted: [] })).toHaveLength(2);
   });
 });
 

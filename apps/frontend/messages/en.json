@@ -468,8 +468,13 @@
       "manageInSettings": "Change in Settings → Notifications",
       "hiddenLink": "{count, plural, =0 {Muted deadlines} one {# hidden} other {# hidden}}",
       "hideHidden": "Hide",
-      "packHint": "Deadlines for the next 45 days from your country's official sources. Billanta does not know how often you file, so it lists every option. It does not track what you have already filed.",
-      "packSource": "Source: {source} (checked {checked})"
+      "packHint": "Deadlines for the next 45 days from your country's official sources. Billanta does not know how often you file, so it lists every option. Turn off what does not apply to you and tick off what you have filed.",
+      "packSource": "Source: {source} (checked {checked})",
+      "pack": {
+        "period": "Period {from} – {to}",
+        "estimated": "Estimated date, confirmed by the tax office each year",
+        "customizeHint": "Only the deadlines of your country that concern you are offered. Less common options start unticked; tick them if they apply to you."
+      }
     },
     "fxRates": {
       "title": "ČNB exchange rates",
@@ -8150,7 +8155,8 @@
     "taxReturnLink": "Tax return summary →",
     "netIncomeLink": "After taxes",
     "sealedNote": "{count, plural, one {# document with encrypted amounts is} other {# documents with encrypted amounts are}} not included in the totals.",
-    "paymentAuditLink": "Payment audit"
+    "paymentAuditLink": "Payment audit",
+    "returnSummaryLink": "VAT / GST return summary"
   },
   "siteSearch": {
     "title": "Search the site",
@@ -16679,5 +16685,27 @@
     "notSubmit": "It does not send invoices to a government e-invoicing platform or report them to the tax authority.",
     "notAdvice": "It does not replace an accountant. The rules on this page are a summary, not tax advice.",
     "ctaDemo": "Try the demo as a company in {country}"
+  },
+  "returnSummary": {
+    "metaTitle": "VAT / GST return summary",
+    "title": "{form} summary",
+    "back": "← Reports",
+    "from": "From",
+    "to": "To",
+    "show": "Show",
+    "downloadCsv": "Download CSV",
+    "box": "Box",
+    "label": "Label on the form",
+    "amount": "Amount",
+    "byHand": "fill in by hand",
+    "reverseChargeNote": "{count, plural, one {# expense is} other {# expenses are}} reverse charge. Their tax is in no box; add it by hand.",
+    "exemptNote": "Billanta does not tell exempt sales from zero-rated ones: both are in the zero-rate box.",
+    "portal": "File at {title}",
+    "source": "About the form",
+    "disclaimer": "A summary to file from, not tax advice. Amounts come from issued documents by tax point and from expenses by date, in your home currency. Form boxes checked on {checked}. Review them before you file.",
+    "notSupported": "This summary is for companies in a country with its own pack (UK, Australia, New Zealand, Canada, Ireland, Singapore, US). For Czechia and Slovakia use the VAT exports in Settings › Exports.",
+    "noTenant": "Create a company first.",
+    "loadError": "Couldn't load the summary. Please try again.",
+    "ratesUnavailable": "An exchange rate for a foreign-currency document is missing. Please try again later."
   }
 }

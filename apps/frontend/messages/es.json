@@ -468,8 +468,13 @@
       "manageInSettings": "Cambiar en Ajustes → Notificaciones",
       "hiddenLink": "{count, plural, =0 {Plazos sin recordatorio} one {# oculto} other {# ocultos}}",
       "hideHidden": "Ocultar",
-      "packHint": "Plazos de los próximos 45 días según las fuentes oficiales de su país. Billanta no sabe con qué frecuencia presenta sus declaraciones, así que muestra todas las variantes. No sigue lo que ya ha presentado.",
-      "packSource": "Fuente: {source} (comprobado el {checked})"
+      "packHint": "Plazos de los próximos 45 días según las fuentes oficiales de su país. Billanta no sabe con qué frecuencia presenta sus declaraciones, así que muestra todas las variantes. Desactive lo que no le corresponda y marque lo que ya ha presentado.",
+      "packSource": "Fuente: {source} (comprobado el {checked})",
+      "pack": {
+        "period": "Periodo {from} – {to}",
+        "estimated": "Fecha estimada, la confirma cada año la administración tributaria",
+        "customizeHint": "Solo se ofrecen los plazos de tu país que te afectan. Las variantes menos habituales están desmarcadas; márcalas si te corresponden."
+      }
     },
     "fxRates": {
       "title": "Tipos de cambio del ČNB",
@@ -8150,7 +8155,8 @@
     "taxReturnLink": "Resumen para la declaración de impuestos",
     "netIncomeLink": "Después de impuestos",
     "sealedNote": "{count, plural, one {# documento con importes cifrados no está incluido} other {# documentos con importes cifrados no están incluidos}} en los totales.",
-    "paymentAuditLink": "Auditoría de pagos"
+    "paymentAuditLink": "Auditoría de pagos",
+    "returnSummaryLink": "Resumen para la declaración de IVA / GST"
   },
   "siteSearch": {
     "title": "Buscar en el sitio",
@@ -16530,5 +16536,27 @@
     "notSubmit": "No envía facturas a una plataforma pública de factura electrónica ni las comunica a la autoridad fiscal.",
     "notAdvice": "No sustituye a un asesor. Las reglas de esta página son un resumen, no asesoramiento fiscal.",
     "ctaDemo": "Probar la demo como empresa de {country}"
+  },
+  "returnSummary": {
+    "metaTitle": "Resumen para la declaración de IVA / GST",
+    "title": "Resumen de {form}",
+    "back": "← Informes",
+    "from": "Desde",
+    "to": "Hasta",
+    "show": "Mostrar",
+    "downloadCsv": "Descargar CSV",
+    "box": "Casilla",
+    "label": "Texto del formulario",
+    "amount": "Importe",
+    "byHand": "rellénalo a mano",
+    "reverseChargeNote": "{count, plural, one {# gasto tiene} other {# gastos tienen}} inversión del sujeto pasivo. Su impuesto no está en ninguna casilla; añádelo a mano.",
+    "exemptNote": "Billanta no distingue las ventas exentas de las de tipo 0 %: ambas están en la casilla del tipo cero.",
+    "portal": "Presentar en {title}",
+    "source": "Sobre el formulario",
+    "disclaimer": "Una base para declarar, no asesoramiento fiscal. Los importes salen de los documentos emitidos por fecha de entrega y de los gastos por fecha, en tu moneda principal. Casillas del formulario revisadas el {checked}. Revísalas antes de presentar.",
+    "notSupported": "Este resumen es para empresas de países con paquete propio (Reino Unido, Australia, Nueva Zelanda, Canadá, Irlanda, Singapur, EE. UU.). Para Chequia y Eslovaquia usa las exportaciones de IVA en Ajustes › Exportaciones.",
+    "noTenant": "Primero crea una empresa.",
+    "loadError": "No se pudo cargar el resumen. Inténtalo de nuevo.",
+    "ratesUnavailable": "Falta un tipo de cambio para un documento en moneda extranjera. Inténtalo más tarde."
   }
 }

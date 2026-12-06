@@ -1,6 +1,7 @@
 import { COUNTRY_PACKS, countryPack } from './countries/index.js';
 import type { CountryPack, CountryTaxIdKind, LocalizedText, TaxRateSet } from './countries/types.js';
 import { isValidIban } from './bank-account-validator.js';
+import { hasPackTaxCalendar } from './pack-tax-deadlines.js';
 import { paymentQrScheme, type PaymentQrScheme, type PaymentQrSchemeInput } from './payment-qr-scheme.js';
 import { isWeekend, publicHolidayOn, type PublicHoliday } from './public-holidays.js';
 import { ACTIVE_COUNTRIES, COUNTRY_CODE_PATTERN, isActiveCountry } from './tenant-country.js';
@@ -48,9 +49,9 @@ export function enabledCountries(extra: CountryList = []): string[] {
 }
 
 
-/** `text` in `lang`, else English. */
+/** `text` in `lang`: the exact tag, then its language (de-CH → de), then English. */
 export function localized(text: LocalizedText, lang: string | null | undefined): string {
-  return (lang && text[lang]) || text.en;
+  return (lang && (text[lang] || text[lang.split('-')[0]!])) || text.en;
 }
 
 /** Where a tax ID is stored on tenants / contacts: the two legacy columns or `tax_ids[key]`. */
@@ -178,6 +179,10 @@ export interface CountryFeatures {
   accountingExports: boolean;
   /** CZ / SK tax deadlines on the dashboard and in reminders. */
   taxDeadlines: boolean;
+  /** The country pack's reviewed tax calendar (pack-tax-deadlines.ts) instead of the CZ / SK one. */
+  packTaxCalendar: boolean;
+  /** A read-only report mapping the period to the pack's return boxes. */
+  packReturnSummary: boolean;
   /** The domestic reverse-charge codes of the Czech kontrolní hlášení. */
   domesticReverseChargeCodes: boolean;
   /** Poland only: the KSeF FA(3) file the company uploads itself (generateKsefFa3Xml). */
@@ -198,6 +203,8 @@ export function countryFeatures(code: string | null | undefined): CountryFeature
     selfEmployedTaxTools: legacy,
     accountingExports: legacy,
     taxDeadlines: legacy,
+    packTaxCalendar: !legacy && hasPackTaxCalendar(upper),
+    packReturnSummary: !legacy && countryPack(upper)?.returnSummary != null,
     domesticReverseChargeCodes: cz,
     ksefFile: upper === 'PL',
   };
@@ -325,6 +332,23 @@ export function smallBusinessNote(sellerCountry: string | null | undefined, lang
 export function indirectTaxName(code: string | null | undefined, lang: string): string | null {
   const pack = packFor(code);
   return pack && pack.indirectTax.kind !== 'none' ? localized(pack.indirectTax.name, lang) : null;
+}
+
+/**
+ * The heading of an issued invoice for a pack-country seller, null for CZ / SK
+ * (they keep their own labels). The title the law prescribes ('Tax invoice'
+ * in AU, NZ, SG) when the seller is registered; plain 'Invoice' where no tax
+ * invoice exists (US sales tax, no consumption tax) or the seller is not
+ * registered; null otherwise, so the caller keeps its default.
+ */
+export function packInvoiceTitle(code: string | null | undefined, lang: string, taxRegistered: boolean): string | null {
+  const pack = packFor(code);
+  if (!pack) return null;
+  const title = pack.invoice.title?.standard;
+  if (title && taxRegistered) return localized(title, lang);
+  const kind = pack.indirectTax.kind;
+  if (!taxRegistered || kind === 'sales_tax' || kind === 'none') return lang === 'en' ? 'Invoice' : null;
+  return null;
 }
 
 /** ISO days of the public holidays of a pack country in `year`; empty for CZ / SK (they have public-holidays.ts) and unknown codes. */
