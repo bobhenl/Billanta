@@ -5803,6 +5803,7 @@
       },
       "remind": "Enviar lembrete",
       "ublHint": "Também como ficheiro de fatura eletrónica UBL (Peppol BIS 3.0) para clientes eslovacos. O envio pela rede Peppol, exigido pela obrigação eslovaca a partir de 1 de janeiro de 2027, está em preparação.",
+      "xrechnungHint": "Fatura eletrónica XRechnung 3.0 para clientes alemães. As entidades públicas indicam um Leitweg-ID; entre empresas não é necessário.",
       "duplicateToFix": "Nova fatura com a correção",
       "rotateLink": "Nova ligação para o cliente",
       "editAnyway": "Editar mesmo assim",

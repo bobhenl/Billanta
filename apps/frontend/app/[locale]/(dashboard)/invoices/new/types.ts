@@ -1,6 +1,6 @@
 /** Wire shapes of the backend endpoints the new-invoice form uses (apps/backend/src/{contacts,invoices,ai}). */
 
-import type { ReverseChargeCode } from '@faktur/cz-compliance';
+import type { DocumentLanguage, ReverseChargeCode } from '@faktur/cz-compliance';
 import type { AccessLock } from '@/lib/record-lock';
 
 export interface Contact {
@@ -81,7 +81,8 @@ export type SelectedCustomer = { kind: 'contact'; id: string; contact: Contact }
 
 export type DocumentType = 'invoice' | 'proforma' | 'credit_note' | 'quote';
 export type PaymentMethod = 'bank_transfer' | 'cash' | 'card' | 'cash_on_delivery' | 'other';
-export type DocLanguage = 'cs' | 'sk' | 'en';
+/** The language the document is printed and e-mailed in (DOCUMENT_LANGUAGES), not the UI locale. */
+export type DocLanguage = DocumentLanguage;
 
 export interface FormItem {
   description: string;
@@ -194,7 +195,7 @@ export interface InvoiceFormPrefs {
   /** PDF accent colour, one of PDF_ACCENTS. */
   pdfAccent: string;
   /** Bilingual PDF: labels also in this language; null = off. */
-  pdfSecondLanguage: 'cs' | 'sk' | 'en' | null;
+  pdfSecondLanguage: DocLanguage | null;
   /** The small "made with" line under invoices; only a paid plan can switch it off. */
   brandCredit: boolean;
   /** Automatic overdue reminders: on/off, days between them, at most this many. */

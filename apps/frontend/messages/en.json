@@ -5803,6 +5803,7 @@
       },
       "remind": "Send reminder",
       "ublHint": "Also as a UBL e-invoice file (Peppol BIS 3.0) for Slovak customers. Sending over the Peppol network, which the Slovak mandate requires from 1 January 2027, is in the works.",
+      "xrechnungHint": "XRechnung 3.0 e-invoice for German customers. Public buyers give a Leitweg-ID; between businesses it is not needed.",
       "duplicateToFix": "New invoice with the fix",
       "rotateLink": "New client link",
       "editAnyway": "Edit anyway",

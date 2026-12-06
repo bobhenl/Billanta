@@ -77,7 +77,8 @@ export function InvoiceActions({
   encryptedAttachments = [],
   sealedDoc = null,
   amountsSealed = false,
-  isdoc: isdocOffered = true
+  isdoc: isdocOffered = true,
+  xrechnung = false
 }: {
   id: string;
   documentType: DocumentType;
@@ -109,6 +110,8 @@ export function InvoiceActions({
   amountsSealed?: boolean;
   /** ISDOC is a Czech format; a pack-country company gets UBL only. */
   isdoc?: boolean;
+  /** A company taxed in Germany also gets the XRechnung variant of the UBL. */
+  xrechnung?: boolean;
 }) {
   const t = useTranslations('doc');
   const tVault = useTranslations('vault.actions');
@@ -382,6 +385,12 @@ export function InvoiceActions({
                   <a href={`/api/files/invoices/${id}/ubl`} title={t('actions.ublHint')} className={menuItem}>
                     <FileCode2 className="h-4 w-4" />
                     UBL
+                  </a>
+                )}
+                {xrechnung && (documentType === 'invoice' || documentType === 'credit_note') && (
+                  <a href={`/api/files/invoices/${id}/xrechnung`} title={t('actions.xrechnungHint')} className={menuItem}>
+                    <FileCode2 className="h-4 w-4" />
+                    XRechnung
                   </a>
                 )}
               </>

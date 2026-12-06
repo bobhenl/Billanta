@@ -772,7 +772,7 @@ describe("InvoicesService – drafts without a customer", () => {
       return (values.mock.calls[0] as unknown[])[0] as Record<string, unknown>;
     };
     expect(await draft({ country: "SK", defaultLocale: "sk" })).toMatchObject({ currency: "EUR", language: "sk" });
-    expect(await draft({ country: "PL", defaultLocale: "pl" })).toMatchObject({ currency: "PLN", language: "en" });
+    expect(await draft({ country: "PL", defaultLocale: "pl" })).toMatchObject({ currency: "PLN", language: "pl" });
     expect(await draft({ country: "CZ", defaultLocale: "cs" })).toMatchObject({ currency: "CZK", language: "cs" });
     // What the caller sends wins.
     expect(await draft({ country: "SK", defaultLocale: "sk" }, { currency: "usd", language: "en" })).toMatchObject({ currency: "USD", language: "en" });
@@ -1069,7 +1069,10 @@ describe("invoiceFileBase", () => {
     expect(invoiceFileBase({ invoiceNumber: "Z1", documentType: "proforma", language: "cs" })).toBe("zalohova-faktura-Z1");
     expect(invoiceFileBase({ invoiceNumber: "P1", documentType: "quote", language: "sk" })).toBe("cenova-ponuka-P1");
     expect(invoiceFileBase({ invoiceNumber: "D1", documentType: "credit_note", language: "en" })).toBe("credit-note-D1");
-    expect(invoiceFileBase({ invoiceNumber: null, documentType: "invoice", language: "de" })).toBe("faktura-koncept");
+    expect(invoiceFileBase({ invoiceNumber: null, documentType: "invoice", language: "xx" })).toBe("faktura-koncept");
+    expect(invoiceFileBase({ invoiceNumber: null, documentType: "invoice", language: "de" })).toBe("rechnung-entwurf");
+    expect(invoiceFileBase({ invoiceNumber: "F7", documentType: "credit_note", language: "fr" })).toBe("avoir-F7");
+    expect(invoiceFileBase({ invoiceNumber: "R1", documentType: "proforma", language: "bg" })).toBe("proforma-faktura-R1");
   });
 });
 

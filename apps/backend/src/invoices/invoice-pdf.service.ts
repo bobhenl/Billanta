@@ -21,6 +21,9 @@ import {
   taxIdFields,
   taxIdLabel,
   qrInvoiceForSpayd,
+  documentLanguageOf,
+  documentSiteLocale,
+  type DocumentLanguage,
   renderInvoicePdf,
   renderLetterPdf,
   type HomeCurrency,
@@ -33,6 +36,7 @@ import {
 import { generatePayBySquareString } from "@faktur/cz-compliance/pay-by-square";
 import PDFDocument from "pdfkit";
 import { demoFooterText, demoWatermarkText } from "./invoice-pdf-demo";
+import { EXTRA_DRAFT_NUMBER, EXTRA_PDF_LABELS, type PdfLabels } from "./invoice-pdf-labels";
 import QRCode from "qrcode";
 import * as schema from "../../drizzle/schema";
 import { lineBase, type InvoiceVatBreakdown } from "./invoice-total.util";
@@ -100,7 +104,7 @@ export function reverseChargeNoteKind(
 export { BILINGUAL_SEPARATOR, mentionsReverseCharge } from "@faktur/cz-compliance";
 type LineItemRow = typeof schema.invoiceLineItems.$inferSelect;
 type RelatedDocument = { invoiceNumber: string | null; documentType: InvoiceRow["documentType"] } | null;
-type Lang = "cs" | "sk" | "en";
+type Lang = DocumentLanguage;
 
 // pdfkit's built-in Helvetica only covers WinAnsi, which has no č/ř/ě/ů —
 // Czech text came out garbled. DejaVu Sans (npm `dejavu-fonts-ttf`) covers
@@ -121,7 +125,7 @@ const FONTS: PdfFonts | null = PDF_FONT_FILES;
 
 const pngDataUrl = (png: Buffer) => `data:image/png;base64,${png.toString("base64")}`;
 
-const L = {
+const BASE_LABELS = {
   cs: {
     invoice: "Faktura – daňový doklad",
     invoiceNonVat: "Faktura",
@@ -321,9 +325,12 @@ const L = {
       other: "Other",
     },
   },
-} as const;
+} as const satisfies Record<"cs" | "sk" | "en", PdfLabels>;
 
-type Labels = (typeof L)[Lang];
+// The other document languages live in invoice-pdf-labels.ts.
+const L: Record<Lang, PdfLabels> = { ...BASE_LABELS, ...EXTRA_PDF_LABELS };
+
+type Labels = PdfLabels;
 
 /** "Datum vystavení / Issue date" for every label; identical ones ("DPH", "IBAN") stay single. */
 export function bilingualLabels(primary: Labels, second: Labels): Labels {
@@ -365,7 +372,7 @@ function countryName(code: string, lang: Lang): string {
 }
 
 /** Stands in for the number on a draft's preview. */
-const DRAFT_NUMBER: Record<Lang, string> = { cs: "(koncept)", sk: "(koncept)", en: "(draft)" };
+const DRAFT_NUMBER: Record<Lang, string> = { cs: "(koncept)", sk: "(koncept)", en: "(draft)", ...EXTRA_DRAFT_NUMBER };
 
 @Injectable()
 export class InvoicePdfService {
@@ -404,7 +411,7 @@ export class InvoicePdfService {
     totals: InvoiceVatBreakdown,
     related: RelatedDocument = null,
   ): Promise<InvoicePdfModel> {
-    const lang: Lang = invoice.language === "sk" || invoice.language === "en" ? invoice.language : "cs";
+    const lang: Lang = documentLanguageOf(invoice.language);
     // An unissued draft is a preview: a placeholder number, no payment QR (its VS
     // comes with the number) and a stamp on every page.
     const draft = !invoice.invoiceNumber;
@@ -437,7 +444,7 @@ export class InvoicePdfService {
       (isLegacyCountry(tenantTaxCountry(tenant)) || invoice.currency === "EUR");
 
     // With the credit switched off the document carries no trace of Billanta, metadata included.
-    const credit = brandCreditFor(tenant, lang, "pdf");
+    const credit = brandCreditFor(tenant, documentSiteLocale(lang), "pdf");
 
     // Settings → Proměnné: `{vs}`, `{due_date}`, the company's own `{…}` in the notes.
     // Sealed amounts: the sums here are placeholders, so {amount}, {vat}… print as "–".
@@ -583,7 +590,7 @@ export class InvoicePdfService {
    * the browser adds it after unlock and draws the code. The SPAYD carries
    * the QR Faktura plan, filled with the totals in the browser too.
    */
-  private sealedQrPlan(t: (typeof L)[Lang], invoice: InvoiceRow, contact: ContactRow, tenant: TenantRow): SealedPdfQrPlan | null {
+  private sealedQrPlan(t: Labels, invoice: InvoiceRow, contact: ContactRow, tenant: TenantRow): SealedPdfQrPlan | null {
     // The browser draws only SPAYD and PAY by square; a pack country's sealed document goes without a code.
     if (!isLegacyCountry(tenantTaxCountry(tenant))) return null;
     const iban = this.iban(tenant);
@@ -616,7 +623,7 @@ export class InvoicePdfService {
   }
 
   /** The home-currency lines of a sealed foreign-currency document, without their amounts. */
-  private sealedFx(t: (typeof L)[Lang], invoice: InvoiceRow, home: HomeCurrency): SealedPdfAmounts["fx"] {
+  private sealedFx(t: Labels, invoice: InvoiceRow, home: HomeCurrency): SealedPdfAmounts["fx"] {
     const rate = invoice.exchangeRate ? Number(invoice.exchangeRate) : null;
     const rateLabel = rateLineLabel(t, invoice, invoice.taxableSupplyDate ?? invoice.issueDate ?? null);
     if (invoice.currency === home || !rate || !rateLabel) return null;
@@ -636,7 +643,7 @@ export class InvoicePdfService {
    * with the same font and footer credit as the invoices. The public payment
    * reminder generator uses it; the text is the visitor's, nothing is stored.
    */
-  async generateLetter(input: { language: Lang; title: string; body: string }): Promise<Buffer> {
+  async generateLetter(input: { language: "cs" | "sk" | "en"; title: string; body: string }): Promise<Buffer> {
     // No company behind a public letter, so no referral code and no opt-out.
     const credit = {
       text: `${CREDIT_LABELS[input.language]} · ${siteUrl().replace(/^https?:\/\//, "")}`,
@@ -743,7 +750,7 @@ export class InvoicePdfService {
     // Sealed amounts: the server knows no amount to put in the code.
     if (amountsSealed(invoice)) return null;
     if (!invoice.invoiceNumber || tenant.isDemo || pdfQrModeOf(tenant.invoiceFormPrefs) === "off") return null;
-    const lang: Lang = invoice.language === "sk" || invoice.language === "en" ? invoice.language : "cs";
+    const lang: Lang = documentLanguageOf(invoice.language);
     const qr = await this.buildQrCode(invoice, contact, tenant, totals, asksForPayment(invoice, totals), "payment_only", lang);
     return qr && (qr.kind === "spayd" || qr.kind === "pay_by_square" || qr.kind === "epc") ? qr.png : null;
   }
@@ -780,7 +787,8 @@ export class InvoicePdfService {
   /** A code that opens the invoice's web page; a draft has no working page yet. */
   private async buildLinkQr(invoice: InvoiceRow, tenant: TenantRow, lang: Lang): Promise<Buffer | null> {
     if (!invoice.invoiceNumber || !invoice.publicToken) return null;
-    const url = `${siteUrl()}/${lang}/i/${invoiceLinkOf(tenant, invoice)}`;
+    // The web page is routed in cs, sk and en only.
+    const url = `${siteUrl()}/${documentSiteLocale(lang)}/i/${invoiceLinkOf(tenant, invoice)}`;
     return QRCode.toBuffer(url, { type: "png", margin: 1, width: 280, errorCorrectionLevel: "M" });
   }
 
@@ -816,13 +824,13 @@ export class InvoicePdfService {
     );
   }
 
-  private title(t: (typeof L)[Lang], invoice: InvoiceRow, tenant: TenantRow): string {
+  private title(t: Labels, invoice: InvoiceRow, tenant: TenantRow): string {
     if (invoice.documentType === "invoice") return tenant.dicVatPayer ? t.invoice : t.invoiceNonVat;
     return t[invoice.documentType];
   }
 
   private parties(
-    t: (typeof L)[Lang],
+    t: Labels,
     invoice: InvoiceRow,
     tenant: TenantRow,
     contact: ContactRow,
@@ -877,7 +885,7 @@ export class InvoicePdfService {
 
   /** Dates (left) and payment details (right) under the parties. */
   private headerRows(
-    t: (typeof L)[Lang],
+    t: Labels,
     invoice: InvoiceRow,
     tenant: TenantRow,
     contact: ContactRow,
@@ -934,7 +942,7 @@ export class InvoicePdfService {
     };
   }
 
-  private totals(t: (typeof L)[Lang], totals: InvoiceVatBreakdown, invoice: InvoiceRow, home: HomeCurrency, showVat: boolean): InvoicePdfModel["totals"] {
+  private totals(t: Labels, totals: InvoiceVatBreakdown, invoice: InvoiceRow, home: HomeCurrency, showVat: boolean): InvoicePdfModel["totals"] {
     const currency = invoice.currency;
     // Paid or partly paid: "Celkem", then what was paid and what is left (0 once
     // settled), so a paid invoice no longer reads "Celkem k úhradě" with the full sum.
@@ -978,7 +986,7 @@ export class InvoicePdfService {
   }
 
   /** Account, IBAN and SWIFT of a bank transfer: they go next to the QR code that pays into them. */
-  private bankRows(t: (typeof L)[Lang], invoice: InvoiceRow, tenant: TenantRow, contact: ContactRow): Array<[string, string]> {
+  private bankRows(t: Labels, invoice: InvoiceRow, tenant: TenantRow, contact: ContactRow): Array<[string, string]> {
     if (invoice.documentType === "quote" || invoice.paymentMethod !== "bank_transfer") return [];
     const rows: Array<[string, string]> = [];
     if (tenant.bankAccountNumber) rows.push([t.account, `${tenant.bankAccountNumber}/${tenant.bankAccountBankCode ?? ""}`]);
@@ -998,7 +1006,7 @@ export class InvoicePdfService {
    * ZDPH) – also from an identified person, who never ticks reverse charge
    * because it charges no VAT; otherwise the domestic reverse-charge note.
    */
-  private reverseChargeNote(t: (typeof L)[Lang], invoice: InvoiceRow, tenant: TenantRow, contact: ContactRow | undefined, lang: Lang): string | null {
+  private reverseChargeNote(t: Labels, invoice: InvoiceRow, tenant: TenantRow, contact: ContactRow | undefined, lang: Lang): string | null {
     const kind = reverseChargeNoteKind(invoice, tenant, contact);
     // A pack country prints its own prescribed wording (plus the English line for the buyer abroad).
     const packWording = kind ? reverseChargeWording(tenantTaxCountry(tenant), lang, kind === "eu" ? "cross_border" : "domestic") : null;

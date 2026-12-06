@@ -1,4 +1,5 @@
 import * as schema from "../../drizzle/schema";
+import { documentSiteLocale } from "@faktur/cz-compliance";
 import { planSummary, type TenantPlanFields } from "../billing/plan-access";
 
 /**
@@ -10,9 +11,13 @@ import { planSummary, type TenantPlanFields } from "../billing/plan-access";
 export const BRAND_NAME = "Billanta";
 
 export type CreditLang = "cs" | "sk" | "en";
-/** A document's language as a credit language; anything unknown falls back to Czech. */
+/**
+ * A document's language as a credit language; anything unknown falls back to
+ * Czech. The other document languages (de, fr…) get the English line: it
+ * links to the site, which every deployment routes in cs, sk and en only.
+ */
 export function creditLangOf(language: string | null | undefined): CreditLang {
-  return language === "sk" || language === "en" ? language : "cs";
+  return documentSiteLocale(language);
 }
 /** Where the reader saw the line, sent as `utm_content`. */
 export type CreditPlacement = "pdf" | "email" | "page";

@@ -1,6 +1,6 @@
 import { createZodDto } from "nestjs-zod";
 import { z } from "zod";
-import { REVERSE_CHARGE_CODE_VALUES } from "@faktur/cz-compliance";
+import { DOCUMENT_LANGUAGES, REVERSE_CHARGE_CODE_VALUES } from "@faktur/cz-compliance";
 import { sealableText, sealedEnvelope } from "../../vault/sealed";
 
 const lineItemSchema = z.object({
@@ -88,7 +88,7 @@ export const invoiceFieldsSchema = z.object({
   // Already received when the document is created (bitfaktura's "uhrazeno").
   amount_paid: z.number().min(0).max(1_000_000_000).nullish(),
   // Missing = the company's document language (see tenantDocumentLanguage).
-  language: z.enum(["cs", "sk", "en"]).optional(),
+  language: z.enum(DOCUMENT_LANGUAGES).optional(),
   reverse_charge: z.boolean().default(false),
   // Kód předmětu plnění (§ 92a–92i ZDPH) for kontrolní hlášení A.1; only the
   // codes EPO accepts today.
@@ -162,7 +162,7 @@ export const listInvoicesQuerySchema = z.object({
   amount_max: z.coerce.number().min(0).optional(),
   // How it was created: "ai" covers every AI channel (Telegram, WhatsApp).
   source: z.enum(["manual", "ai", "api", "recurring", "import", "profile_order", "marketplace"]).optional(),
-  language: z.enum(["cs", "sk", "en"]).optional(),
+  language: z.enum(DOCUMENT_LANGUAGES).optional(),
   reverse_charge: z.enum(["yes", "no"]).optional(),
   // At least one line item with this VAT rate (percent).
   vat_rate: z.coerce.number().min(0).max(100).optional(),

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { DOCUMENT_LANGUAGES, isDocumentLanguage, type DocumentLanguage } from "@faktur/cz-compliance";
 import { EXCHANGE_RATE_SETTINGS, REPORT_RATE_MODES } from "../invoices/exchange-rate-mode";
 import { PUBLIC_LINK_PREFIXES } from "../public-links/public-link";
 
@@ -104,7 +105,7 @@ export const invoiceFormPrefsSchema = z
     prices_include_vat: z.boolean().default(false),
     pdf_accent: z.enum(PDF_ACCENTS).default(PDF_ACCENTS[0]),
     /** Bilingual PDF: labels also in this language ("Datum vystavení / Issue date"). */
-    pdf_second_language: z.enum(["cs", "sk", "en"]).nullish(),
+    pdf_second_language: z.enum(DOCUMENT_LANGUAGES).nullish(),
     /** Automatic overdue reminders (daily sweep): on/off, days between them, how many at most. */
     reminders_enabled: z.boolean().default(true),
     reminder_interval_days: z.number().int().min(1).max(60).default(REMINDER_DEFAULTS.intervalDays),
@@ -194,9 +195,9 @@ export function pdfAccentOf(prefs: unknown): string {
 }
 
 /** The tenant's second PDF language, or null (old or unknown values too). */
-export function pdfSecondLanguageOf(prefs: unknown): "cs" | "sk" | "en" | null {
+export function pdfSecondLanguageOf(prefs: unknown): DocumentLanguage | null {
   const value = (prefs as { pdfSecondLanguage?: unknown } | null)?.pdfSecondLanguage;
-  return value === "cs" || value === "sk" || value === "en" ? value : null;
+  return isDocumentLanguage(value) ? value : null;
 }
 
 /** A pale tint of `hex` (mixed with white) for the total box background. */

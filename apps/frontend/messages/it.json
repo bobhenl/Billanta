@@ -5803,6 +5803,7 @@
       },
       "remind": "Invia sollecito",
       "ublHint": "Anche come file di fattura elettronica UBL (Peppol BIS 3.0) per clienti slovacchi. È in preparazione l’invio tramite la rete Peppol, obbligatorio in Slovacchia dal 1° gennaio 2027.",
+      "xrechnungHint": "Fattura elettronica XRechnung 3.0 per clienti tedeschi. Gli enti pubblici indicano un Leitweg-ID; tra imprese non serve.",
       "duplicateToFix": "Nuova fattura con la correzione",
       "rotateLink": "Nuovo link per il cliente",
       "editAnyway": "Modifica comunque",

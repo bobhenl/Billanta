@@ -1,6 +1,7 @@
 'use server';
 
 import { revalidatePath } from 'next/cache';
+import type { DocumentLanguage } from '@faktur/cz-compliance';
 import { apiFetch } from '@/lib/api-client';
 import { backendMessage } from '@/lib/action-error';
 import type { MemberScopes } from '@/lib/record-lock';
@@ -46,7 +47,7 @@ export async function updateInvoiceFormPrefs(
   default_issued_by: string | null;
   prices_include_vat: boolean;
   pdf_accent: string;
-  pdf_second_language: 'cs' | 'sk' | 'en' | null;
+  pdf_second_language: DocumentLanguage | null;
   brand_credit: boolean;
   reminders_enabled: boolean;
   reminder_interval_days: number;
@@ -66,7 +67,7 @@ export async function updateInvoiceFormPrefs(
   payment_draft_description_always: boolean;
   },
   company?: {
-    default_locale: 'cs' | 'sk' | 'en';
+    default_locale: DocumentLanguage;
     default_due_days: number;
     default_payment_method: string;
     default_note_below: string | null;

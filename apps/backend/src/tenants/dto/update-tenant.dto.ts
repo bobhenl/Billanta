@@ -3,6 +3,7 @@ import { publicProfileSchema } from "../public-profile";
 import { templateVarsSchema } from "../template-vars";
 import {
   czHealthInsurer,
+  DOCUMENT_LANGUAGES,
   czSocialOffice,
   czTaxOffice,
   czTaxWorkplace,
@@ -139,7 +140,8 @@ export const updateTenantSchema = z
       .string()
       .regex(/^([A-Z0-9]{8}|[A-Z0-9]{11})?$/)
       .nullish(),
-    default_locale: z.enum(["cs", "sk", "en"]),
+    // The default document language; UI-only texts (notices, digests) read English for the extra ones.
+    default_locale: z.enum(DOCUMENT_LANGUAGES),
     default_due_days: z.coerce.number().int().min(0).max(365),
     default_payment_method: z.enum(["bank_transfer", "cash", "card", "cash_on_delivery", "other"]),
     default_note_below: text(2000),

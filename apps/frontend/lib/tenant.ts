@@ -1,5 +1,5 @@
 import { cache } from 'react';
-import { homeCurrencyForCountry, type HomeCurrency, type VatStatus } from '@faktur/cz-compliance';
+import { homeCurrencyForCountry, type DocumentLanguage, type HomeCurrency, type VatStatus } from '@faktur/cz-compliance';
 import type { TemplateVar } from './template-vars';
 import type { BankAccount } from './bank-account';
 import type { TaxModel } from './net-income';
@@ -68,7 +68,8 @@ export interface TenantSettings {
   bankAccountBankCode: string | null;
   bankAccountIban: string | null;
   bankAccountSwift: string | null;
-  defaultLocale: 'cs' | 'sk' | 'en';
+  /** The default document language (DOCUMENT_LANGUAGES), also the language of the company's notices. */
+  defaultLocale: DocumentLanguage;
   defaultDueDays: number;
   defaultPaymentMethod: string;
   defaultNoteBelow: string | null;

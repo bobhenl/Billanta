@@ -3,7 +3,7 @@ import { and, asc, desc, eq, gte, inArray, isNotNull, isNull, lt, sql } from "dr
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import * as schema from "../../drizzle/schema";
 import { InvoicesService } from "../invoices/invoices.service";
-import { defaultLineVatRate } from "@faktur/cz-compliance";
+import { defaultLineVatRate, type DocumentLanguage } from "@faktur/cz-compliance";
 import { tenantDocumentLanguage, tenantHomeCurrency, tenantHomeCurrencyOf, tenantTaxCountry } from "../tenants/home-currency";
 import type {
   CreateProjectDto,
@@ -23,7 +23,24 @@ const MINUTE = 60_000;
 const minutesBetween = (a: Date, b: Date) => Math.max(1, Math.round((b.getTime() - a.getTime()) / MINUTE));
 const round2 = (n: number) => Math.round(n * 100) / 100;
 const dayKey = (d: Date) => d.toISOString().slice(0, 10);
-const WORK_LABEL = { cs: "Práce", sk: "Práca", en: "Work" } as const;
+const WORK_LABEL: Record<DocumentLanguage, string> = {
+  cs: "Práce",
+  sk: "Práca",
+  en: "Work",
+  de: "Arbeitsleistung",
+  pl: "Praca",
+  fr: "Prestation",
+  es: "Trabajo",
+  it: "Prestazione",
+  nl: "Werkzaamheden",
+  pt: "Trabalho",
+  hu: "Munka",
+  ro: "Manoperă",
+  uk: "Робота",
+  bg: "Работа",
+  sl: "Delo",
+  hr: "Rad",
+};
 const czDate = (d: Date) => `${d.getUTCDate()}. ${d.getUTCMonth() + 1}. ${d.getUTCFullYear()}`;
 
 /**

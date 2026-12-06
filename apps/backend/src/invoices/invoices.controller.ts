@@ -1003,4 +1003,39 @@ export class InvoicesController {
     });
     res.send(xml);
   }
+
+  @Get(":id/xrechnung/check")
+  @UseGuards(JwtAuthGuard)
+  @ApiOperation({
+    summary: "Check an issued invoice against the German XRechnung (BR-DE) rules",
+    description: "Returns `{ issues: [{ rule, field, code, severity }] }`. Companies taxed in Germany only (`xrechnung_de_only`).",
+  })
+  async checkXRechnung(@Req() req: TenantScopedRequest, @Param("id") id: string, @Query("leitweg_id") leitwegId?: string) {
+    await assertInvoiceOpen(req.tenantDb!, id, req.user!);
+    return this.invoicesService.checkInvoiceXRechnung(req.tenantDb!, req.user!.tenantId, id, leitwegId?.slice(0, 50));
+  }
+
+  /** XRechnung 3.0 (UBL), the German EN 16931 e-invoice, rendered on demand like the UBL above. */
+  @Get(":id/xrechnung")
+  @UseGuards(JwtAuthGuard)
+  @ApiOperation({
+    summary: "Download an issued invoice as XRechnung 3.0 (UBL) XML",
+    description:
+      "For companies taxed in Germany (400 `xrechnung_de_only` otherwise). `leitweg_id` is the public " +
+      "buyer's Leitweg-ID, optional between businesses. 400 `ubl_invoice_only` for proformas and quotes.",
+  })
+  async downloadXRechnung(
+    @Req() req: TenantScopedRequest,
+    @Param("id") id: string,
+    @Res() res: Response,
+    @Query("leitweg_id") leitwegId?: string,
+  ): Promise<void> {
+    await assertInvoiceOpen(req.tenantDb!, id, req.user!);
+    const xml = await this.invoicesService.generateInvoiceXRechnung(req.tenantDb!, req.user!.tenantId, id, leitwegId?.slice(0, 50));
+    res.set({
+      "Content-Type": "application/xml",
+      "Content-Disposition": `inline; filename="invoice-${id}.xrechnung.xml"`,
+    });
+    res.send(xml);
+  }
 }

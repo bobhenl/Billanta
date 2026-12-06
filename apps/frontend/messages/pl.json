@@ -5803,6 +5803,7 @@
       },
       "remind": "Wyślij przypomnienie",
       "ublHint": "Również jako plik e-faktury UBL (Peppol BIS 3.0) dla słowackich klientów. Wysyłka przez sieć Peppol, której słowacki obowiązek wymaga od 1 stycznia 2027 r., jest w przygotowaniu.",
+      "xrechnungHint": "E-faktura XRechnung 3.0 dla klientów z Niemiec. Odbiorcy publiczni podają Leitweg-ID; między firmami nie jest potrzebny.",
       "duplicateToFix": "Nowa faktura z poprawką",
       "rotateLink": "Nowy link dla klienta",
       "editAnyway": "Mimo to edytuj",

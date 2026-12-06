@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils';
 import { searchCustomers } from '../../invoices/new/actions';
 import type { Contact, DocLanguage } from '../../invoices/new/types';
 import { ConfidentialText } from '@/components/vault/confidential-text';
-import { defaultLineVatRate, vatRatesOn } from '@faktur/cz-compliance';
+import { DOCUMENT_LANGUAGE_NAMES, DOCUMENT_LANGUAGES, defaultLineVatRate, vatRatesOn } from '@faktur/cz-compliance';
 
 /** Same lists as the invoice form offers. */
 const CURRENCIES = ['CZK', 'EUR', 'USD', 'GBP', 'PLN'];
@@ -87,9 +87,11 @@ export function InvoiceDefaultsFields({
         <label className="block text-sm">
           <span className={labelText}>{tc('defaultLocale')}</span>
           <select className={cn(inputClass, 'mt-1')} value={value.language} disabled={readOnly} onChange={(e) => set('language', e.target.value as DocLanguage)}>
-            <option value="cs">Čeština</option>
-            <option value="sk">Slovenčina</option>
-            <option value="en">English</option>
+            {DOCUMENT_LANGUAGES.map((l) => (
+              <option key={l} value={l}>
+                {DOCUMENT_LANGUAGE_NAMES[l]}
+              </option>
+            ))}
           </select>
         </label>
         <div className="block text-sm">

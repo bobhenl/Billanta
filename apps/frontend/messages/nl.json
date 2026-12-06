@@ -5803,6 +5803,7 @@
       },
       "remind": "Herinnering sturen",
       "ublHint": "Ook als UBL-e-factuurbestand (Peppol BIS 3.0) voor Slowaakse klanten. Verzenden via het Peppol-netwerk, dat de Slowaakse verplichting vanaf 1 januari 2027 vereist, is in voorbereiding.",
+      "xrechnungHint": "E-factuur in XRechnung 3.0 voor Duitse klanten. Overheidsinstanties geven een Leitweg-ID op; tussen bedrijven is die niet nodig.",
       "duplicateToFix": "Nieuwe factuur met de correctie",
       "rotateLink": "Nieuwe klantlink",
       "editAnyway": "Toch bewerken",

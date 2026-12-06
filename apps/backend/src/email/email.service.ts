@@ -4,6 +4,8 @@ import { Resend } from "resend";
 import { fillTemplate } from "../tenants/email-prefs";
 import { clientPortalUrlOf, portalUrlOf } from "../tenants/template-vars";
 import { emailLocaleOf, escapeHtml, htmlToText, type EmailLocale } from "./email-render";
+import { documentSiteLocale, isDocumentLanguage, type DocumentLanguage } from "@faktur/cz-compliance";
+import { EXTRA_INVOICE_EMAIL_LABELS, type InvoiceEmailLabels } from "./invoice-email-labels";
 import { renderInvitationEmail, type InvitationEmailParams } from "./invitation-email";
 import { EmailOutboxService, type OutgoingEmail, type QueueContext } from "./email-outbox.service";
 import type { BrandCredit } from "../invoices/brand-credit";
@@ -462,43 +464,15 @@ function simpleMessageHtml(params: { title: string; body?: string | null; url?: 
  * (that's a separate, concurrently-built module) — this is the URL contract
  * that page is expected to implement.
  */
-type EmailLang = EmailLocale;
-const emailLangOf = emailLocaleOf;
+type EmailLang = DocumentLanguage;
+/** The document's language; a code no document speaks falls back the way other e-mails do (emailLocaleOf). */
+function emailLangOf(value: string | null | undefined): EmailLang {
+  const code = value?.trim().toLowerCase();
+  return isDocumentLanguage(code) ? code : emailLocaleOf(value);
+}
 
-/** Wording of the invoice and reminder e-mails per document language. */
-const EMAIL_LABELS: Record<
-  EmailLang,
-  {
-    invoiceSubject: (n: string) => string;
-    invoiceHeading: (n: string) => string;
-    invoiceIntro: string;
-    creditNoteSubject: (n: string) => string;
-    creditNoteIntro: string;
-    correctedSubject: (n: string) => string;
-    correctionPrefix: string;
-    correctedNote: string;
-    reminderSubject: (n: string) => string;
-    reminderHeading: (n: string) => string;
-    reminderFirst: string;
-    reminderAgain: (count: number) => string;
-    invoiceNumber: string;
-    documentNumber: string;
-    amount: string;
-    dueDate: string;
-    variableSymbol: string;
-    scanToPay: string;
-    pdfFollowUpSubject: (n: string) => string;
-    pdfFollowUpIntro: string;
-    notStated: string;
-    viewInvoice: string;
-    viewDocument: string;
-    allDocuments: string;
-    attachments: string;
-    unexpected: string;
-    report: string;
-    dateLocale: string;
-  }
-> = {
+/** Wording of the invoice and reminder e-mails per document language (the rest in invoice-email-labels.ts). */
+const BASE_EMAIL_LABELS: Record<"cs" | "sk" | "en", InvoiceEmailLabels> = {
   cs: {
     invoiceSubject: (n) => `Faktura ${n}`,
     invoiceHeading: (n) => `Nová faktura ${n}`,
@@ -590,6 +564,7 @@ const EMAIL_LABELS: Record<
     dateLocale: "en-GB",
   },
 };
+const EMAIL_LABELS: Record<EmailLang, InvoiceEmailLabels> = { ...BASE_EMAIL_LABELS, ...EXTRA_INVOICE_EMAIL_LABELS };
 
 function renderInvoiceEmailHtml(params: {
   lang: EmailLang;
@@ -610,7 +585,8 @@ function renderInvoiceEmailHtml(params: {
   attachmentNames?: string[];
   credit?: BrandCredit | null;
 }): string {
-  const portalUrl = portalUrlOf(params.publicLink, params.lang);
+  // The pages are routed in cs, sk and en only.
+  const portalUrl = portalUrlOf(params.publicLink, documentSiteLocale(params.lang));
   const accent = params.accent && /^#[0-9a-fA-F]{6}$/.test(params.accent) ? params.accent : "#111827";
   const paragraphs = (text: string) => escapeHtml(text).replace(/\r?\n/g, "<br>");
   const l = EMAIL_LABELS[params.lang];
@@ -665,7 +641,7 @@ function renderInvoiceEmailHtml(params: {
           </p>
           ${
             params.clientPortalLink
-              ? `<p style="text-align:center; font-size:13px; margin:12px 0 0;"><a href="${clientPortalUrlOf(params.clientPortalLink, params.lang)}" style="color:${accent};">${l.allDocuments}</a></p>`
+              ? `<p style="text-align:center; font-size:13px; margin:12px 0 0;"><a href="${clientPortalUrlOf(params.clientPortalLink, documentSiteLocale(params.lang))}" style="color:${accent};">${l.allDocuments}</a></p>`
               : ""
           }
           ${
@@ -703,8 +679,8 @@ function placeholderValues(params: SendInvoiceEmailParams): Record<string, strin
       : "",
     company: params.custom?.companyName ?? "",
     customer: params.custom?.customerName ?? "",
-    link: portalUrlOf(params.publicLink, emailLangOf(params.language)),
-    portal_link: params.clientPortalLink ? clientPortalUrlOf(params.clientPortalLink, emailLangOf(params.language)) : "",
+    link: portalUrlOf(params.publicLink, documentSiteLocale(emailLangOf(params.language))),
+    portal_link: params.clientPortalLink ? clientPortalUrlOf(params.clientPortalLink, documentSiteLocale(emailLangOf(params.language))) : "",
   };
 }
 

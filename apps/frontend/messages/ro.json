@@ -5803,6 +5803,7 @@
       },
       "remind": "Trimiteți reminder",
       "ublHint": "Și ca fișier de factură electronică UBL (Peppol BIS 3.0) pentru clienții din Slovacia. Trimiterea prin rețeaua Peppol, pe care legislația slovacă o impune de la 1 ianuarie 2027, este în pregătire.",
+      "xrechnungHint": "Factură electronică XRechnung 3.0 pentru clienții din Germania. Autoritățile publice indică un Leitweg-ID; între firme nu este necesar.",
       "duplicateToFix": "Factură nouă cu corectura",
       "rotateLink": "Link nou pentru client",
       "editAnyway": "Editați oricum",

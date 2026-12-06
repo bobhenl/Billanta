@@ -14,8 +14,9 @@ const PLAN_NAMES: Record<Lang, Record<PlanKey, string>> = {
   en: { free: "Free", start: "Start", plus: "Plus", business: "Business" },
 };
 
+// The default language may also be a document language (de, fr…): those companies read English.
 function langOf(locale: string | null | undefined): Lang {
-  return locale === "sk" || locale === "en" ? locale : "cs";
+  return locale === "sk" || locale === "en" ? locale : !locale || locale === "cs" ? "cs" : "en";
 }
 
 /** "1 den / 2 dny / 5 dní" and the Slovak and English equivalents. */

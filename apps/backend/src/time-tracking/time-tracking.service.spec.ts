@@ -51,12 +51,12 @@ describe("TimeTrackingService.invoice", () => {
     expect(dto.line_items[0].vat_rate).toBe(21);
   });
 
-  it("gives a German company its own rate and English lines", async () => {
+  it("gives a German company its own rate and German lines", async () => {
     const dto = await invoiceFor({ vatPayer: true, country: "DE", defaultLocale: "de", defaultDueDays: 14 });
     expect(dto.currency).toBe("EUR");
-    expect(dto.language).toBe("en");
+    expect(dto.language).toBe("de");
     expect(dto.line_items[0].vat_rate).toBe(19);
-    expect(dto.line_items[0].description).toMatch(/^Work/);
+    expect(dto.line_items[0].description).toMatch(/^Arbeitsleistung/);
   });
 
   it("leaves VAT off for a non-payer", async () => {

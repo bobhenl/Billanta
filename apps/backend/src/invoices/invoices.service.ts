@@ -5,15 +5,20 @@ import { BadRequestException, ConflictException, ForbiddenException, HttpExcepti
 import {
   checkInvoiceRequirements,
   documentKeyWrap,
+  documentLanguageOf,
   generateIsdocXml,
   generateUblInvoiceXml,
+  generateXRechnungXml,
   isLegacyCountry,
   validatePeppolInvoice,
+  validateXRechnung,
+  type DocumentLanguage,
   type PeppolIssue,
   type RequirementIssue,
   type IsdocInvoiceInput,
   type InvoicePdfModel,
   type UblOptions,
+  type XRechnungIssue,
 } from "@faktur/cz-compliance";
 import { and, asc, desc, eq, gt, gte, ilike, inArray, isNotNull, isNull, lt, ne, notInArray, or, sql } from "drizzle-orm";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
@@ -63,6 +68,8 @@ import { assertCanSendEmail, recordEmailSent } from "../abuse/sending-guard";
 import { buyerDetailsLinkOf, clientPortalLinkOf, invoiceLinkOf, newShortKey } from "../public-links/public-link";
 import { paymentDraftDescriptionAlwaysOf, paymentDraftDescriptionOf } from "../tenants/invoice-form-prefs";
 import { BRAND_CREDIT_TENANT_FIELDS, brandCreditFor, creditLangOf } from "./brand-credit";
+import { EXTRA_FILE_DRAFT, EXTRA_FILE_PREFIX } from "./invoice-pdf-labels";
+import { assertXRechnungCountry, xrechnungInput } from "./xrechnung-input";
 import { amountLeftToPay, isRemindableDocument } from "./invoice-reminders.util";
 import { appendNoteLine } from "../bank-reconciliation/payment-note";
 import { assertLegacyCountry, tenantDocumentDefaults, tenantHomeCurrency, tenantHomeCurrencyOf, tenantTaxCountry } from "../tenants/home-currency";
@@ -2732,7 +2739,33 @@ export class InvoicesService {
       paymentMethod: invoice.paymentMethod,
       paymentMethodLabel: invoice.paymentMethodLabel,
     };
-    return { invoice, input, options, lineItems, related };
+    return { invoice, tenant, input, options, lineItems, related };
+  }
+
+  /**
+   * XRechnung 3.0 (UBL) of an issued invoice or credit note, for a company
+   * taxed in Germany: every German business has had to accept EN 16931
+   * e-invoices since 2025 and must issue them from 2027/2028
+   * (§ 27 Abs. 38 UStG). `leitwegId` routes it to a public buyer.
+   */
+  async generateInvoiceXRechnung(db: TenantDb, tenantId: string, invoiceId: string, leitwegId?: string | null): Promise<string> {
+    const { tenant, input, options } = await this.ublInput(db, tenantId, invoiceId);
+    assertXRechnungCountry(tenant);
+    const x = xrechnungInput(tenant, input, options, leitwegId);
+    return generateXRechnungXml(x.input, x.options);
+  }
+
+  /** The German (BR-DE) pre-flight for the XRechnung export. */
+  async checkInvoiceXRechnung(
+    db: TenantDb,
+    tenantId: string,
+    invoiceId: string,
+    leitwegId?: string | null,
+  ): Promise<{ issues: XRechnungIssue[] }> {
+    const { tenant, input, options } = await this.ublInput(db, tenantId, invoiceId);
+    assertXRechnungCountry(tenant);
+    const x = xrechnungInput(tenant, input, options, leitwegId);
+    return { issues: validateXRechnung(x.input, x.options) };
   }
 
   /**
@@ -2799,7 +2832,8 @@ export class InvoicesService {
   }
 }
 
-const FILE_PREFIX: Record<"cs" | "sk" | "en", Record<"invoice" | "proforma" | "credit_note" | "quote", string>> = {
+const FILE_PREFIX: Record<DocumentLanguage, Record<"invoice" | "proforma" | "credit_note" | "quote", string>> = {
+  ...EXTRA_FILE_PREFIX,
   cs: { invoice: "faktura", proforma: "zalohova-faktura", credit_note: "dobropis", quote: "nabidka" },
   sk: { invoice: "faktura", proforma: "zalohova-faktura", credit_note: "dobropis", quote: "cenova-ponuka" },
   en: { invoice: "invoice", proforma: "proforma-invoice", credit_note: "credit-note", quote: "quote" },
@@ -2817,8 +2851,8 @@ export interface SealedDocumentFiles {
 }
 
 export function invoiceFileBase(invoice: { invoiceNumber: string | null; documentType: string; language: string }): string {
-  const lang = invoice.language === "sk" || invoice.language === "en" ? invoice.language : "cs";
+  const lang = documentLanguageOf(invoice.language);
   const prefix = FILE_PREFIX[lang][invoice.documentType as keyof (typeof FILE_PREFIX)["cs"]] ?? FILE_PREFIX[lang].invoice;
-  const draft = { cs: "koncept", sk: "koncept", en: "draft" }[lang];
+  const draft = { cs: "koncept", sk: "koncept", en: "draft", ...EXTRA_FILE_DRAFT }[lang];
   return `${prefix}-${invoice.invoiceNumber ? invoice.invoiceNumber.replace(/[^\w.-]+/g, "_") : draft}`;
 }
