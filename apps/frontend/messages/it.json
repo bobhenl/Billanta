@@ -447,7 +447,14 @@
       "editAdvances": "Modifica anticipi",
       "manualKindsHint": "Billanta non può sapere se ha dipendenti, un veicolo soggetto a tassa stradale o immobili soggetti a imposta, quindi li selezioni Lei.",
       "regimeUnknown": "Non sappiamo se applica il regime forfettario, quindi monitoriamo gli anticipi previdenziali ordinari.",
-      "regimeAnswer": "Rispondi nelle impostazioni"
+      "regimeAnswer": "Rispondi nelle impostazioni",
+      "pack": {
+        "hint": "Scadenze dal calendario ufficiale del tuo paese per i prossimi 120 giorni. Billanta non tiene traccia di ciò che hai già presentato.",
+        "period": "Periodo {from} – {to}",
+        "estimated": "Data indicativa, confermata ogni anno dall’amministrazione fiscale",
+        "sources": "Fonte:",
+        "customizeHint": "Sono proposte solo le scadenze del tuo paese. Quelle IVA compaiono se sei registrato."
+      }
     },
     "fxRates": {
       "title": "Tassi di cambio ČNB",
@@ -6070,7 +6077,9 @@
         "customerMissing": "nessun cliente selezionato",
         "noLines": "il documento non ha voci",
         "lineNameMissing": "una voce non ha descrizione",
-        "zeroQuantity": "una voce ha quantità zero"
+        "zeroQuantity": "una voce ha quantità zero",
+        "companyIdMissing": "manca il numero di registrazione dell'impresa",
+        "customerTaxIdMissing": "manca il numero fiscale del cliente business (se ne ha uno)"
       }
     },
     "net": {
@@ -8081,7 +8090,8 @@
     "taxReturnLink": "Riepilogo per la dichiarazione dei redditi",
     "netIncomeLink": "Al netto delle imposte",
     "sealedNote": "{count, plural, one {# documento con importi cifrati non è incluso} other {# documenti con importi cifrati non sono inclusi}} nei totali.",
-    "paymentAuditLink": "Audit pagamenti"
+    "paymentAuditLink": "Audit pagamenti",
+    "returnSummaryLink": "Riepilogo per la dichiarazione IVA / GST"
   },
   "siteSearch": {
     "title": "Cerca nel sito",
@@ -16300,5 +16310,27 @@
       "voting_closed": "Le votazioni per questo elemento sono chiuse.",
       "not_signed_in": "Accedi prima."
     }
+  },
+  "returnSummary": {
+    "metaTitle": "Riepilogo per la dichiarazione IVA / GST",
+    "title": "Riepilogo {form}",
+    "back": "← Report",
+    "from": "Dal",
+    "to": "Al",
+    "show": "Mostra",
+    "downloadCsv": "Scarica CSV",
+    "box": "Rigo",
+    "label": "Descrizione sul modulo",
+    "amount": "Importo",
+    "byHand": "da compilare a mano",
+    "reverseChargeNote": "{count, plural, one {# spesa è} other {# spese sono}} in inversione contabile. La loro imposta non è in nessun rigo; aggiungila a mano.",
+    "exemptNote": "Billanta non distingue le vendite esenti da quelle con aliquota 0 %: entrambe sono nel rigo dell’aliquota zero.",
+    "portal": "Presenta su {title}",
+    "source": "Informazioni sul modulo",
+    "disclaimer": "Una base per la dichiarazione, non una consulenza fiscale. Gli importi vengono dai documenti emessi per data di effettuazione e dalle spese per data, nella tua valuta principale. Righi del modulo verificati il {checked}. Controllali prima di presentare.",
+    "notSupported": "Questo riepilogo è per le imprese dei paesi con un pacchetto proprio (Regno Unito, Australia, Nuova Zelanda, Canada, Irlanda, Singapore, USA). Per Cechia e Slovacchia usa le esportazioni IVA in Impostazioni › Esportazioni.",
+    "noTenant": "Crea prima un’azienda.",
+    "loadError": "Impossibile caricare il riepilogo. Riprova.",
+    "ratesUnavailable": "Manca un tasso di cambio per un documento in valuta estera. Riprova più tardi."
   }
 }

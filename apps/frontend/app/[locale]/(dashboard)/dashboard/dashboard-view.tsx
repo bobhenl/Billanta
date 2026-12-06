@@ -51,7 +51,8 @@ import {
   type TaxDeadline,
   type TaxDeadlineKind
 } from '@/lib/tax-deadlines';
-import { advanceForDeadline, countryFeatures, homeCurrencyForCountry, isTaxAdvanceKind } from '@faktur/cz-compliance';
+import { advanceForDeadline, chosenPackTaxKeys, countryFeatures, defaultPackTaxKeys, homeCurrencyForCountry, isTaxAdvanceKind } from '@faktur/cz-compliance';
+import { PackTaxDeadlines, PackTaxKindsPicker } from './pack-tax-deadlines';
 import type { TaxAdvances } from '@/lib/vat-status';
 import { formatElapsed, formatMinutes, type TimeSummary } from '@/lib/time-ui';
 
@@ -388,6 +389,9 @@ export function DashboardView({
       {referral && <ReferralNudge {...referral} />}
       {time && <TimeCard time={time} />}
       {config.showTaxDeadlines && countryFeatures(country).taxDeadlines && <TaxDeadlines kinds={taxKindsOf(config, profile)} profile={profile} advances={advances} amounts={config.taxAmounts ?? {}} country={country} abilities={abilities} />}
+      {config.showTaxDeadlines && countryFeatures(country).packTaxCalendar && (
+        <PackTaxDeadlines country={country} keys={chosenPackTaxKeys(country, config.taxDeadlines, profile.vatStatus === 'payer')} />
+      )}
       {country === 'CZ' && (config.showFxRates ?? true) && <FxRates currencies={config.fxCurrencies ?? DEFAULT_FX} />}
 
       <div className={cn('mt-6 grid gap-4', config.showChart && config.showTopCustomers && 'lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]')}>
@@ -611,6 +615,14 @@ function CustomizeModal({
   const fxNames: Record<string, string> = Object.fromEntries(fxChoices.map((c) => [c.code, c.label]));
   const [taxKinds, setTaxKinds] = useState<TaxDeadlineKind[]>(() => taxKindsOf(config, profile));
   const defaultKinds = defaultTaxDeadlineKinds(profile.vatStatus, profile.flatTax ?? null, profile.country);
+  // Pack countries (GB, US, …) save the pack's own keys in the same `taxDeadlines` slot.
+  const packCalendar = countryFeatures(country).packTaxCalendar;
+  const taxRegistered = profile.vatStatus === 'payer';
+  const defaultPackKeys = defaultPackTaxKeys(country, taxRegistered);
+  const [packKeys, setPackKeys] = useState<string[]>(() => chosenPackTaxKeys(country, config.taxDeadlines, taxRegistered));
+  const savedTaxKinds = packCalendar
+    ? sameKinds(packKeys, defaultPackKeys) ? null : packKeys
+    : sameKinds(taxKinds, defaultKinds) ? null : taxKinds;
   const [taxAmounts, setTaxAmounts] = useState<Record<string, string>>(() =>
     Object.fromEntries(Object.entries(config.taxAmounts ?? {}).map(([k, v]) => [k, String(v)]))
   );
@@ -678,6 +690,7 @@ function CustomizeModal({
               setFx(recommendation.fxCurrencies);
               setTouched(new Set());
               setTaxKinds(defaultKinds);
+              setPackKeys(defaultPackKeys);
             }}
           >
             {t('customizeReset')}
@@ -685,7 +698,7 @@ function CustomizeModal({
           <button type="button" className={buttonClass.secondary} onClick={onClose}>
             {t('cancel')}
           </button>
-          <button type="button" className={buttonClass.primary} disabled={saving} onClick={() => save(choices({ cards, tiles, ...sections, taxDeadlines: sameKinds(taxKinds, defaultKinds) ? null : taxKinds, fxCurrencies: fx, taxAmounts: amountsOf(taxAmounts, taxKinds) }))}>
+          <button type="button" className={buttonClass.primary} disabled={saving} onClick={() => save(choices({ cards, tiles, ...sections, taxDeadlines: savedTaxKinds, fxCurrencies: fx, taxAmounts: amountsOf(taxAmounts, taxKinds) }))}>
             {t('save')}
           </button>
         </>
@@ -767,7 +780,7 @@ function CustomizeModal({
       <h3 className="mt-5 text-xs font-bold uppercase tracking-wider text-muted-foreground">{t('customizeSections')}</h3>
       <div className="mt-2 space-y-2 text-sm">
         {(['showDueSoon', 'showTaxDeadlines', 'showFxRates', 'showChart', 'showTopCustomers', 'showRecent'] as const)
-          .filter((key) => (key !== 'showFxRates' || country === 'CZ') && (key !== 'showTaxDeadlines' || countryFeatures(country).taxDeadlines))
+          .filter((key) => (key !== 'showFxRates' || country === 'CZ') && (key !== 'showTaxDeadlines' || countryFeatures(country).taxDeadlines || packCalendar))
           .map((key) => (
           <label key={key} className="flex cursor-pointer items-center gap-2">
             <input
@@ -831,6 +844,10 @@ function CustomizeModal({
             )}
           </div>
         </>
+      )}
+
+      {sections.showTaxDeadlines && packCalendar && (
+        <PackTaxKindsPicker country={country} taxRegistered={taxRegistered} value={packKeys} onChange={setPackKeys} />
       )}
 
       {sections.showTaxDeadlines && countryFeatures(country).taxDeadlines && (

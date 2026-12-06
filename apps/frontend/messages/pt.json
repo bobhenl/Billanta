@@ -447,7 +447,14 @@
       "editAdvances": "Editar adiantamentos",
       "manualKindsHint": "A Billanta não sabe se tem trabalhadores, um veículo sujeito a imposto rodoviário ou imóveis sujeitos a imposto, por isso assinale-os manualmente.",
       "regimeUnknown": "Não sabemos se está no regime de imposto fixo, por isso acompanhamos os adiantamentos normais das contribuições.",
-      "regimeAnswer": "Responder nas definições"
+      "regimeAnswer": "Responder nas definições",
+      "pack": {
+        "hint": "Prazos do calendário oficial do seu país para os próximos 120 dias. A Billanta não acompanha o que já entregou.",
+        "period": "Período {from} – {to}",
+        "estimated": "Data estimada, confirmada todos os anos pela autoridade fiscal",
+        "sources": "Fonte:",
+        "customizeHint": "Só são propostos os prazos do seu país. Os prazos de IVA aparecem se estiver registado."
+      }
     },
     "fxRates": {
       "title": "Câmbios do ČNB",
@@ -6070,7 +6077,9 @@
         "customerMissing": "nenhum cliente selecionado",
         "noLines": "o documento não tem linhas",
         "lineNameMissing": "uma linha não tem descrição",
-        "zeroQuantity": "uma linha tem quantidade zero"
+        "zeroQuantity": "uma linha tem quantidade zero",
+        "companyIdMissing": "falta o número de registo da empresa",
+        "customerTaxIdMissing": "falta o número fiscal do cliente empresarial (se o tiver)"
       }
     },
     "net": {
@@ -8081,7 +8090,8 @@
     "taxReturnLink": "Resumo para a declaração de impostos",
     "netIncomeLink": "Após impostos",
     "sealedNote": "{count, plural, one {# documento com valores cifrados não está incluído} other {# documentos com valores cifrados não estão incluídos}} nos totais.",
-    "paymentAuditLink": "Auditoria de pagamentos"
+    "paymentAuditLink": "Auditoria de pagamentos",
+    "returnSummaryLink": "Resumo para a declaração de IVA / GST"
   },
   "siteSearch": {
     "title": "Pesquisar no site",
@@ -16300,5 +16310,27 @@
       "voting_closed": "A votação neste item está encerrada.",
       "not_signed_in": "Inicie sessão primeiro."
     }
+  },
+  "returnSummary": {
+    "metaTitle": "Resumo para a declaração de IVA / GST",
+    "title": "Resumo {form}",
+    "back": "← Relatórios",
+    "from": "De",
+    "to": "Até",
+    "show": "Mostrar",
+    "downloadCsv": "Descarregar CSV",
+    "box": "Campo",
+    "label": "Descrição no formulário",
+    "amount": "Montante",
+    "byHand": "preencher à mão",
+    "reverseChargeNote": "{count, plural, one {# despesa está} other {# despesas estão}} em autoliquidação. O imposto delas não está em nenhum campo; acrescente-o à mão.",
+    "exemptNote": "A Billanta não distingue vendas isentas de vendas à taxa 0 %: ambas estão no campo da taxa zero.",
+    "portal": "Entregar em {title}",
+    "source": "Sobre o formulário",
+    "disclaimer": "Uma base para declarar, não aconselhamento fiscal. Os montantes vêm dos documentos emitidos pela data da operação e das despesas pela data, na sua moeda principal. Campos do formulário verificados em {checked}. Reveja-os antes de entregar.",
+    "notSupported": "Este resumo é para empresas de países com pacote próprio (Reino Unido, Austrália, Nova Zelândia, Canadá, Irlanda, Singapura, EUA). Para a Chéquia e a Eslováquia use as exportações de IVA em Definições › Exportações.",
+    "noTenant": "Crie primeiro uma empresa.",
+    "loadError": "Não foi possível carregar o resumo. Tente novamente.",
+    "ratesUnavailable": "Falta uma taxa de câmbio para um documento em moeda estrangeira. Tente mais tarde."
   }
 }

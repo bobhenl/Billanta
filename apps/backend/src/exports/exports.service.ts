@@ -31,6 +31,7 @@ import {
   type SkVatFilingKind,
 } from "@faktur/cz-compliance";
 import { ReportRates } from "./uniform-rate";
+import { packReturnTotals, type PackExpense, type PackReturnTotals } from "./pack-return";
 import { classifyIssued, submitterFromTenant, type VatExportWarning, type VatPeriod, type VatReceivedDoc } from "./vat-returns";
 import { skSubmitterFromTenant } from "./vat-returns-sk";
 import { tenantHomeCurrencyOf } from "../tenants/home-currency";
@@ -428,6 +429,27 @@ export class ExportsService {
       received.push({ ...doc, parts: [{ ratePercent: vatRate, base, vat }], totalCzk: base + vat });
     }
     return { issued, received };
+  }
+
+  /**
+   * Totals for a country pack's return summary (GB VAT100, AU BAS, …): the
+   * issued documents of the period by tax point, as the CZ / SK filings
+   * take them, and every expense of the period, all in the home currency.
+   */
+  async packReturnTotals(db: Db, period: ExportPeriod, tenant: typeof schema.tenants.$inferSelect): Promise<PackReturnTotals> {
+    const home = tenantHomeCurrencyOf(tenant);
+    const toHome = (c: string, s: string | null, d: Date) => this.rateFor(home, c, s, d);
+    const { issued } = await this.loadVatDocs(db, period, toHome);
+    const rows = await db
+      .select()
+      .from(schema.expenses)
+      .where(and(gte(schema.expenses.expenseDate, period.from), lt(schema.expenses.expenseDate, period.to)));
+    const expenses: PackExpense[] = [];
+    for (const e of rows) {
+      const rate = await toHome(e.currency, e.exchangeRate, e.expenseDate);
+      expenses.push({ amount: Number(e.amount) * rate, ratePercent: Number(e.vatRate ?? 0), reverseCharge: e.reverseCharge });
+    }
+    return packReturnTotals(issued, expenses);
   }
 
   /** Home currency per 1 unit of `currency`: the rate stored at issue, else the official one of that day. */

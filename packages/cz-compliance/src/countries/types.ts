@@ -134,7 +134,12 @@ export interface InvoiceRules {
   title?: { standard: LocalizedText; simplified?: LocalizedText };
   requirements: readonly InvoiceRequirement[];
   /** Simplified invoices allowed below this amount (incl. tax). */
-  simplifiedThreshold?: { amount: number; currency: CurrencyCode };
+  simplifiedThreshold?: {
+    amount: number;
+    currency: CurrencyCode;
+    /** Simplified also at exactly the amount ("not exceeding", NZ, SG); the full rules apply only above it. */
+    upToIncluding?: boolean;
+  };
   numbering: {
     /** A continuous, gapless sequence is required (most EU countries). */
     gapless: boolean;
@@ -197,6 +202,102 @@ export interface CountryTaxDeadline {
   appliesTo?: string;
 }
 
+/**
+ * One kind of deadline in a pack's tax calendar. The key is stable
+ * ('gb.vat_quarterly', 'us.estimated_tax'): the dashboard selection, "mark
+ * done" and "mute this kind" store it, so never rename a key – add a new one.
+ */
+export interface TaxCalendarKind {
+  /** '<country code in lower case>.<name>'. */
+  key: string;
+  title: LocalizedText;
+  /** Who it concerns, shown under the title. */
+  appliesTo: LocalizedText;
+  /** Shown before the company picks its own kinds: to everyone, only to companies registered for the indirect tax, or only when chosen. */
+  shownByDefault: 'all' | 'tax_registered' | 'opt_in';
+  /** Never offered to a company that is not registered for the indirect tax. */
+  taxRegisteredOnly?: boolean;
+  /** The authority sets the real date per taxpayer (e.g. HK returns); this is the usual one. */
+  estimated?: boolean;
+  source: Source;
+  /** ISO date this rule was last checked against the source. */
+  checked: string;
+}
+
+export interface TaxCalendarDeadline {
+  key: string;
+  /** ISO date, already moved off weekends and holidays when the rule says so. */
+  date: string;
+  /** The period the return or payment covers, ISO dates, when there is one. */
+  period?: { from: string; to: string };
+}
+
+export interface TaxCalendar {
+  kinds: readonly TaxCalendarKind[];
+  /** Deadlines that fall in `year`, sorted by date. */
+  deadlines(year: number): TaxCalendarDeadline[];
+}
+
+/**
+ * Period totals in the home currency that a return summary is computed from.
+ * Credit notes count negative. Billanta knows only what was entered, so a
+ * box it cannot fill is `null` in the result, never a guess.
+ */
+export interface ReturnPeriodTotals {
+  sales: {
+    /** Taxable supplies with tax charged (rate > 0), excluding tax. */
+    standardNet: number;
+    tax: number;
+    /** Supplies at a 0 % rate (exports, zero-rated). */
+    zeroNet: number;
+    /** Lines with no rate (exempt or outside the scope). */
+    exemptNet: number;
+    /** Supplies with the customer in another EU country and reverse charge, split goods / services when known. */
+    euNet: number;
+  };
+  purchases: {
+    net: number;
+    /** Input tax on the expenses entered. */
+    tax: number;
+  };
+  /** Sales grouped by the tax rate entered per line (US sales tax, informational lists). */
+  byRate: readonly { rate: number | null; net: number; tax: number }[];
+}
+
+export interface ReturnSummaryBox {
+  /** The box, label or line number as printed on the form ('1', '1A', 'G1', 'T1', '103'). */
+  code: string;
+  /** The label as the authority words it. */
+  label: string;
+  /** Amount, or null when Billanta cannot know it and the user fills it in. */
+  amount: number | null;
+}
+
+export interface ReturnSummaryForm {
+  /** Short form name: 'VAT100', 'BAS', 'GST101A', 'GST34', 'VAT3', 'GST F5', 'Sales tax'. */
+  form: string;
+  title: LocalizedText;
+  boxes(totals: ReturnPeriodTotals): ReturnSummaryBox[];
+  /** Where the return is filed. */
+  portal: Source;
+  /** Where the box labels come from. */
+  source: Source;
+  checked: string;
+  /** What the summary leaves to the user, in English. */
+  notes?: readonly string[];
+}
+
+/** Defaults a new company of this country starts with. */
+export interface CountryDefaults {
+  /** First day of the usual fiscal / income-tax year as 'MM-DD' (AU '07-01', NZ '04-01', GB '04-06'). */
+  fiscalYearStart: string;
+  /** Usual payment terms in days. */
+  paymentTermsDays: number;
+  /** BCP 47 locale for dates and numbers on documents ('en-US' prints 12/5/2026). */
+  documentLocale: string;
+  source?: Source;
+}
+
 export type SupportLevel =
   /** Data researched and validated, nothing wired into the app yet. */
   | 'pack'
@@ -229,6 +330,11 @@ export interface CountryPack {
   /** Public holidays as ISO dates. */
   holidays(year: number): string[];
   deadlines?(year: number): CountryTaxDeadline[];
+  /** Keyed tax deadlines shown on the dashboard and in the weekly digest. */
+  taxCalendar?: TaxCalendar;
+  /** Maps the period's invoices and expenses to the boxes of the local return. */
+  returnSummary?: ReturnSummaryForm;
+  defaults?: CountryDefaults;
   supportLevel: SupportLevel;
   /** ISO date the data was last checked against the sources. */
   verifiedAt: string;

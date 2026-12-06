@@ -1,5 +1,6 @@
 import { easterSunday } from '../../public-holidays.js';
-import type { CountryTaxDeadline } from '../types.js';
+import { byDate, periodEnding } from '../calendar-utils.js';
+import type { Source, TaxCalendar, TaxCalendarDeadline, TaxCalendarKind } from '../types.js';
 
 /**
  * Federal holidays and federal tax deadlines. Local calendar dates, like
@@ -72,64 +73,137 @@ export function nextCaBusinessDay(date: string): string {
 
 const endOfMonth = (year: number, month: number) => iso(new Date(year, month, 0));
 
+const CHECKED = '2026-12-06';
+const WHEN_FILE: Source = {
+  title: 'CRA – When to file your GST/HST return',
+  url: 'https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/file-gst-hst-return/when-file-gst-hst-return.html',
+};
+const GST_INSTALMENTS: Source = {
+  title: 'CRA – GST/HST instalments: when to pay',
+  url: 'https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/pay-instalment/when-to-pay.html',
+};
+const INCOME_TAX_INSTALMENTS: Source = {
+  title: 'CRA – Payment due dates: required tax instalments for individuals',
+  url: 'https://www.canada.ca/en/revenue-agency/services/payments/payments-cra/individual-payments/income-tax-instalments/due-dates.html',
+};
+const BUSINESS_DEADLINES: Source = {
+  title: 'Canada.ca – Tax deadlines for Canadian businesses and self-employed individuals',
+  url: 'https://www.canada.ca/en/services/taxes/resources-for-small-and-medium-businesses/2026-tax-deadlines-canadian-businesses-self-employed-individuals.html',
+};
+
+const annual = { en: 'individuals with business income, a 31 December fiscal year-end and annual GST/HST filing', fr: 'particuliers ayant un revenu d’entreprise, un exercice se terminant le 31 décembre et une production annuelle' };
+
+export const CA_TAX_CALENDAR_KINDS: readonly TaxCalendarKind[] = [
+  {
+    key: 'ca.gst_hst_quarterly',
+    title: { en: 'GST/HST return and payment (quarterly)', fr: 'Déclaration et paiement de TPS/TVH (trimestriel)' },
+    appliesTo: { en: 'quarterly GST/HST filers on calendar quarters', fr: 'déclarants trimestriels de TPS/TVH (trimestres civils)' },
+    shownByDefault: 'tax_registered',
+    taxRegisteredOnly: true,
+    source: WHEN_FILE,
+    checked: CHECKED,
+  },
+  {
+    key: 'ca.gst_hst_monthly',
+    title: { en: 'GST/HST return and payment (monthly)', fr: 'Déclaration et paiement de TPS/TVH (mensuel)' },
+    appliesTo: { en: 'monthly GST/HST filers', fr: 'déclarants mensuels de TPS/TVH' },
+    shownByDefault: 'opt_in',
+    taxRegisteredOnly: true,
+    source: WHEN_FILE,
+    checked: CHECKED,
+  },
+  {
+    key: 'ca.gst_hst_annual_payment',
+    title: { en: 'GST/HST payment (annual filers)', fr: 'Paiement de TPS/TVH (déclarants annuels)' },
+    appliesTo: annual,
+    shownByDefault: 'opt_in',
+    taxRegisteredOnly: true,
+    source: WHEN_FILE,
+    checked: CHECKED,
+  },
+  {
+    key: 'ca.gst_hst_annual_return',
+    title: { en: 'GST/HST return (annual filers)', fr: 'Déclaration de TPS/TVH (déclarants annuels)' },
+    appliesTo: annual,
+    shownByDefault: 'opt_in',
+    taxRegisteredOnly: true,
+    source: WHEN_FILE,
+    checked: CHECKED,
+  },
+  {
+    key: 'ca.gst_hst_instalment',
+    title: { en: 'GST/HST instalment (annual filers)', fr: 'Acompte provisionnel de TPS/TVH (déclarants annuels)' },
+    appliesTo: { en: 'annual filers with a 31 December fiscal year-end who must pay instalments', fr: 'déclarants annuels (exercice au 31 décembre) tenus de verser des acomptes' },
+    shownByDefault: 'opt_in',
+    taxRegisteredOnly: true,
+    source: GST_INSTALMENTS,
+    checked: CHECKED,
+  },
+  {
+    key: 'ca.income_tax_balance',
+    title: { en: 'Personal income tax balance owing (and return, if not self-employed)', fr: 'Solde d’impôt des particuliers (et déclaration, sauf travailleurs autonomes)' },
+    appliesTo: { en: 'individuals, including the self-employed, who must pay by this date', fr: 'particuliers, y compris les travailleurs autonomes, qui doivent payer à cette date' },
+    shownByDefault: 'all',
+    source: BUSINESS_DEADLINES,
+    checked: CHECKED,
+  },
+  {
+    key: 'ca.t1_return_self_employed',
+    title: { en: 'Personal income tax return (self-employed)', fr: 'Déclaration de revenus (travailleurs autonomes)' },
+    appliesTo: { en: 'self-employed individuals and their spouse or common-law partner', fr: 'travailleurs autonomes et leur époux ou conjoint de fait' },
+    shownByDefault: 'all',
+    source: BUSINESS_DEADLINES,
+    checked: CHECKED,
+  },
+  {
+    key: 'ca.income_tax_instalment',
+    title: { en: 'Income tax instalment', fr: 'Acompte provisionnel d’impôt' },
+    appliesTo: { en: 'individuals whose net tax owing is over CAD 3,000 (CAD 1,800 in Québec) this year and in one of the two years before', fr: 'particuliers dont l’impôt net à payer dépasse 3 000 $ (1 800 $ au Québec)' },
+    shownByDefault: 'opt_in',
+    source: INCOME_TAX_INSTALMENTS,
+    checked: CHECKED,
+  },
+];
+
 /**
- * Federal deadlines that fall in `year`:
+ * Federal deadlines in `year`, on the next business day when they fall on a
+ * weekend or holiday:
  * - GST/HST return and payment, monthly and quarterly filers: one month
- *   after the end of the reporting period (ETA s. 238(1)(a), s. 238(1)(b)).
+ *   after the end of the reporting period (ETA s. 238(1)(a), (b)).
  * - Annual filers who are individuals with business income and a
- *   31 December year-end: return by 15 June (ETA s. 238(1)(c)), payment by
- *   30 April (ETA s. 238(1)(c) and s. 228).
- * - T1 personal return: 30 April; self-employed (and their spouse) 15 June,
- *   with any balance still owed by 30 April (ITA s. 150(1)(d)).
- * https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/file-gst-hst-return/when-file-gst-hst-return.html
+ *   31 December year-end: return by 15 June, payment by 30 April
+ *   (ETA s. 238(1)(c), s. 228); instalments one month after each fiscal
+ *   quarter (30 April, 31 July, 31 October, 31 January).
+ * - T1: balance owing 30 April; self-employed return 15 June (ITA s. 150(1)(d)).
+ * - Income tax instalments: 15 March, 15 June, 15 September, 15 December.
  *
  * Provincial deadlines (PST in BC, SK, MB; QST in Québec) and corporate T2
- * (six months after year-end) depend on the province or the fiscal year
- * and are not listed.
+ * depend on the province or the fiscal year and are not listed.
  */
-export function caFederalDeadlines(year: number): CountryTaxDeadline[] {
-  const out: CountryTaxDeadline[] = [];
+export function caFederalDeadlines(year: number): TaxCalendarDeadline[] {
+  const out: TaxCalendarDeadline[] = [];
   for (let month = 1; month <= 12; month++) {
-    out.push({
-      date: nextCaBusinessDay(endOfMonth(year, month)),
-      kind: 'gst_hst_return_monthly',
-      title: { en: 'GST/HST return and payment (monthly)', fr: 'Déclaration et paiement de TPS/TVH (mensuel)' },
-      appliesTo: 'monthly GST/HST filers, for the previous month',
-    });
+    const end = month === 1 ? [year - 1, 12] : [year, month - 1];
+    out.push({ key: 'ca.gst_hst_monthly', date: nextCaBusinessDay(endOfMonth(year, month)), period: periodEnding(end[0]!, end[1]!, 1) });
   }
   for (const month of [1, 4, 7, 10]) {
-    out.push({
-      date: nextCaBusinessDay(endOfMonth(year, month)),
-      kind: 'gst_hst_return_quarterly',
-      title: { en: 'GST/HST return and payment (quarterly)', fr: 'Déclaration et paiement de TPS/TVH (trimestriel)' },
-      appliesTo: 'quarterly GST/HST filers on calendar quarters, for the previous quarter',
-    });
+    const end = month === 1 ? [year - 1, 12] : [year, month - 1];
+    const period = periodEnding(end[0]!, end[1]!, 3);
+    const date = nextCaBusinessDay(endOfMonth(year, month));
+    out.push({ key: 'ca.gst_hst_quarterly', date, period }, { key: 'ca.gst_hst_instalment', date, period });
   }
+  const lastYear = { from: `${year - 1}-01-01`, to: `${year - 1}-12-31` };
+  const thisYear = { from: `${year}-01-01`, to: `${year}-12-31` };
   out.push(
-    {
-      date: nextCaBusinessDay(ymd(year, 4, 30)),
-      kind: 'gst_hst_payment_annual',
-      title: { en: 'GST/HST payment (annual filers)', fr: 'Paiement de TPS/TVH (déclarants annuels)' },
-      appliesTo: 'individuals with business income, 31 December year-end, annual filing',
-    },
-    {
-      date: nextCaBusinessDay(ymd(year, 6, 15)),
-      kind: 'gst_hst_return_annual',
-      title: { en: 'GST/HST return (annual filers)', fr: 'Déclaration de TPS/TVH (déclarants annuels)' },
-      appliesTo: 'individuals with business income, 31 December year-end, annual filing',
-    },
-    {
-      date: nextCaBusinessDay(ymd(year, 4, 30)),
-      kind: 'income_tax_t1',
-      title: { en: 'Personal income tax return and balance owing', fr: 'Déclaration de revenus et solde dû des particuliers' },
-      appliesTo: 'individuals; also the payment date for the self-employed',
-    },
-    {
-      date: nextCaBusinessDay(ymd(year, 6, 15)),
-      kind: 'income_tax_t1_self_employed',
-      title: { en: 'Personal income tax return (self-employed)', fr: 'Déclaration de revenus (travailleurs autonomes)' },
-      appliesTo: 'self-employed individuals and their spouse or common-law partner',
-    },
+    { key: 'ca.gst_hst_annual_payment', date: nextCaBusinessDay(ymd(year, 4, 30)), period: lastYear },
+    { key: 'ca.gst_hst_annual_return', date: nextCaBusinessDay(ymd(year, 6, 15)), period: lastYear },
+    { key: 'ca.income_tax_balance', date: nextCaBusinessDay(ymd(year, 4, 30)), period: lastYear },
+    { key: 'ca.t1_return_self_employed', date: nextCaBusinessDay(ymd(year, 6, 15)), period: lastYear },
   );
-  return out.sort((a, b) => a.date.localeCompare(b.date));
+  for (const month of [3, 6, 9, 12]) {
+    out.push({ key: 'ca.income_tax_instalment', date: nextCaBusinessDay(ymd(year, month, 15)), period: thisYear });
+  }
+  return out.sort(byDate);
 }
+
+export const CA_TAX_CALENDAR: TaxCalendar = { kinds: CA_TAX_CALENDAR_KINDS, deadlines: caFederalDeadlines };

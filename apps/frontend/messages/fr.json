@@ -447,7 +447,14 @@
       "editAdvances": "Modifier les acomptes",
       "manualKindsHint": "Billanta ne peut pas savoir si vous avez des salariés, un véhicule soumis à la taxe routière ou un bien soumis à la taxe foncière : cochez-les vous-même.",
       "regimeUnknown": "Nous ne savons pas si vous relevez du régime d’impôt forfaitaire, nous suivons donc les acomptes de cotisations habituels.",
-      "regimeAnswer": "Répondre dans les paramètres"
+      "regimeAnswer": "Répondre dans les paramètres",
+      "pack": {
+        "hint": "Échéances du calendrier officiel de votre pays pour les 120 prochains jours. Billanta ne suit pas ce que vous avez déjà déposé.",
+        "period": "Période {from} – {to}",
+        "estimated": "Date estimée, confirmée chaque année par l’administration fiscale",
+        "sources": "Source :",
+        "customizeHint": "Seules les échéances de votre pays sont proposées. Celles de TVA apparaissent si vous êtes immatriculé."
+      }
     },
     "fxRates": {
       "title": "Taux de change ČNB",
@@ -6070,7 +6077,9 @@
         "customerMissing": "aucun client sélectionné",
         "noLines": "le document ne comporte aucune ligne",
         "lineNameMissing": "une ligne n’a pas de description",
-        "zeroQuantity": "une ligne a une quantité nulle"
+        "zeroQuantity": "une ligne a une quantité nulle",
+        "companyIdMissing": "le numéro d'immatriculation de l'entreprise manque",
+        "customerTaxIdMissing": "le numéro fiscal du client professionnel manque (s’il en a un)"
       }
     },
     "net": {
@@ -8081,7 +8090,8 @@
     "taxReturnLink": "Récapitulatif pour la déclaration d’impôt",
     "netIncomeLink": "Après impôts",
     "sealedNote": "{count, plural, one {# document aux montants chiffrés n’est pas inclus} other {# documents aux montants chiffrés ne sont pas inclus}} dans les totaux.",
-    "paymentAuditLink": "Audit des paiements"
+    "paymentAuditLink": "Audit des paiements",
+    "returnSummaryLink": "Récapitulatif de déclaration TVA / GST"
   },
   "siteSearch": {
     "title": "Rechercher sur le site",
@@ -16300,5 +16310,27 @@
       "voting_closed": "Les votes sont fermés pour cet élément.",
       "not_signed_in": "Connectez-vous d’abord."
     }
+  },
+  "returnSummary": {
+    "metaTitle": "Récapitulatif de déclaration TVA / GST",
+    "title": "Récapitulatif {form}",
+    "back": "← Rapports",
+    "from": "Du",
+    "to": "Au",
+    "show": "Afficher",
+    "downloadCsv": "Télécharger le CSV",
+    "box": "Case",
+    "label": "Libellé du formulaire",
+    "amount": "Montant",
+    "byHand": "à remplir à la main",
+    "reverseChargeNote": "{count, plural, one {# dépense relève} other {# dépenses relèvent}} de l’autoliquidation. Leur taxe ne figure dans aucune case ; ajoutez-la à la main.",
+    "exemptNote": "Billanta ne distingue pas les ventes exonérées des ventes au taux zéro : les deux sont dans la case du taux zéro.",
+    "portal": "Déposer sur {title}",
+    "source": "À propos du formulaire",
+    "disclaimer": "Une base pour déclarer, pas un conseil fiscal. Les montants viennent des documents émis selon la date de livraison et des dépenses selon leur date, dans votre devise de référence. Cases du formulaire vérifiées le {checked}. Contrôlez-les avant de déposer.",
+    "notSupported": "Ce récapitulatif est pour les entreprises des pays dotés de leur propre pack (Royaume-Uni, Australie, Nouvelle-Zélande, Canada, Irlande, Singapour, États-Unis). Pour la Tchéquie et la Slovaquie, utilisez les exports TVA dans Paramètres › Exports.",
+    "noTenant": "Créez d’abord une entreprise.",
+    "loadError": "Impossible de charger le récapitulatif. Réessayez.",
+    "ratesUnavailable": "Il manque un taux de change pour un document en devise. Réessayez plus tard."
   }
 }

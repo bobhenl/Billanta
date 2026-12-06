@@ -1,4 +1,8 @@
-import type { CountryPack, CountryTaxDeadline, Source } from '../types.js';
+import { byDate, periodEnding } from '../calendar-utils.js';
+import type { CountryPack, Source, TaxCalendar, TaxCalendarDeadline, TaxCalendarKind } from '../types.js';
+import { NZ_GST101A } from './return-summary.js';
+
+export { NZ_GST101A } from './return-summary.js';
 import { addDays, easter, mondayised, nextBusinessDay, nthWeekday, sortedUnique, utc, withSubstitutes, ymd } from '../au/calendar.js';
 import { isValidIrd, isValidNzbn, isValidNzBankAccount, normalizeIrd, normalizeNzbn } from './ids.js';
 
@@ -53,32 +57,104 @@ export function nzHolidays(year: number): string[] {
   ]);
 }
 
+const CHECKED = '2026-12-06';
+const IRD_PROVISIONAL: Source = {
+  title: 'Inland Revenue – Payment dates for provisional tax',
+  url: 'https://www.ird.govt.nz/income-tax/provisional-tax/paying-your-provisional-tax/payment-dates-for-provisional-tax',
+};
+const IRD_KEY_DATES: Source = { title: 'Inland Revenue – Key dates', url: 'https://www.ird.govt.nz/index/key-dates' };
+const IRD_IR289: Source = {
+  title: 'Inland Revenue – Provisional tax (IR289): returns are due 7 July',
+  url: 'https://www.ird.govt.nz/-/media/project/ir/home/documents/forms-and-guides/ir200---ir299/ir289/ir289.pdf',
+};
+
+const GST_FREQUENCIES = [
+  { key: 'nz.gst_two_monthly', months: 2, ends: [1, 3, 5, 7, 9, 11], shown: 'tax_registered', label: 'two-monthly GST filers with periods ending in odd months (January, March …)' },
+  { key: 'nz.gst_two_monthly_even', months: 2, ends: [2, 4, 6, 8, 10, 12], shown: 'opt_in', label: 'two-monthly GST filers with periods ending in even months (February, April …)' },
+  { key: 'nz.gst_monthly', months: 1, ends: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], shown: 'opt_in', label: 'monthly GST filers' },
+  { key: 'nz.gst_six_monthly', months: 6, ends: [3, 9], shown: 'opt_in', label: 'six-monthly GST filers with periods ending 31 March and 30 September' },
+] as const;
+
+export const NZ_TAX_CALENDAR_KINDS: readonly TaxCalendarKind[] = [
+  ...GST_FREQUENCIES.map(
+    (f): TaxCalendarKind => ({
+      key: f.key,
+      title: { en: f.months === 1 ? 'GST return and payment (monthly)' : f.months === 6 ? 'GST return and payment (six-monthly)' : 'GST return and payment' },
+      appliesTo: { en: f.label },
+      shownByDefault: f.shown,
+      taxRegisteredOnly: true,
+      source: IRD_GST_DUE_DATES,
+      checked: CHECKED,
+    }),
+  ),
+  {
+    key: 'nz.provisional_tax',
+    title: { en: 'Provisional tax instalment (standard option)' },
+    appliesTo: { en: 'people with residual income tax over NZD 5,000 and a 31 March balance date; six-monthly GST filers pay only on 28 October and 7 May' },
+    shownByDefault: 'all',
+    source: IRD_PROVISIONAL,
+    checked: CHECKED,
+  },
+  {
+    key: 'nz.income_tax_return',
+    title: { en: 'Individual income tax return (IR3)' },
+    appliesTo: { en: 'self-employed people without a tax agent, 31 March balance date' },
+    shownByDefault: 'all',
+    source: IRD_IR289,
+    checked: CHECKED,
+  },
+  {
+    key: 'nz.terminal_tax',
+    title: { en: 'Terminal tax (end-of-year income tax)' },
+    appliesTo: { en: 'taxpayers without a tax agent, 31 March balance date' },
+    shownByDefault: 'all',
+    source: IRD_KEY_DATES,
+    checked: CHECKED,
+  },
+];
+
 /**
- * GST return and payment due dates in a calendar year, for monthly filers
- * (two- and six-monthly filers use the same dates for the months their periods
- * end in). The 28th of the month after the period, except a period ending in
- * November (15 January) and in March (7 May); a weekend or holiday moves it to
- * the next working day (Tax Administration Act 1994, s 3 "working day";
- * Goods and Services Tax Act 1985, s 16).
+ * GST due date for a period ending in `month` of `year`: the 28th of the
+ * next month, except a period ending in November (15 January) and in March
+ * (7 May), moved to the next working day (Goods and Services Tax Act 1985,
+ * s 16; Tax Administration Act 1994, s 3 "working day").
  */
-export function nzDeadlines(year: number): CountryTaxDeadline[] {
-  const holidays = new Set([...nzHolidays(year), ...nzHolidays(year + 1)]);
-  const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-  const out: CountryTaxDeadline[] = [];
-  // Period ends from November of the previous year to October of this one fall due in `year`.
-  for (let i = -2; i < 10; i++) {
-    const periodYear = i < 0 ? year - 1 : year;
-    const periodMonth = ((i + 12) % 12) + 1;
-    const raw = periodMonth === 11 ? utc(periodYear + 1, 1, 15) : periodMonth === 3 ? utc(year, 5, 7) : utc(periodYear, periodMonth + 1, 28);
-    out.push({
-      date: ymd(nextBusinessDay(raw, holidays)),
-      kind: 'gst_return',
-      title: { en: `GST return and payment for the period ending ${months[periodMonth - 1]} ${periodYear}` },
-      appliesTo: 'GST-registered businesses whose taxable period ends that month',
-    });
-  }
-  return out.sort((a, b) => a.date.localeCompare(b.date));
+function gstDue(year: number, month: number, holidays: ReadonlySet<string>): string {
+  const raw = month === 11 ? utc(year + 1, 1, 15) : month === 3 ? utc(year, 5, 7) : utc(year, month + 1, 28);
+  return ymd(nextBusinessDay(raw, holidays));
 }
+
+/** The income year 1 April – 31 March ending in `endYear`. */
+const incomeYear = (endYear: number) => ({ from: `${endYear - 1}-04-01`, to: `${endYear}-03-31` });
+
+/**
+ * Deadlines in `year`: GST per filing frequency, provisional tax (standard
+ * option, 31 March balance date: 28 August, 15 January, 7 May), the IR3 return
+ * by 7 July and terminal tax by 7 February, all moved to the next working day.
+ */
+export function nzDeadlines(year: number): TaxCalendarDeadline[] {
+  const holidays = new Set([...nzHolidays(year - 1), ...nzHolidays(year), ...nzHolidays(year + 1)]);
+  const out: TaxCalendarDeadline[] = [];
+  for (const f of GST_FREQUENCIES) {
+    for (const y of [year - 1, year]) {
+      for (const m of f.ends) {
+        const date = gstDue(y, m, holidays);
+        if (date.startsWith(`${year}-`)) out.push({ key: f.key, date, period: periodEnding(y, m, f.months) });
+      }
+    }
+  }
+  const due = (m: number, d: number) => ymd(nextBusinessDay(utc(year, m, d), holidays));
+  out.push(
+    { key: 'nz.provisional_tax', date: due(1, 15), period: incomeYear(year) },
+    { key: 'nz.provisional_tax', date: due(5, 7), period: incomeYear(year) },
+    { key: 'nz.provisional_tax', date: due(8, 28), period: incomeYear(year + 1) },
+    { key: 'nz.income_tax_return', date: due(7, 7), period: incomeYear(year) },
+    { key: 'nz.terminal_tax', date: due(2, 7), period: incomeYear(year - 1) },
+  );
+  return out.sort(byDate);
+}
+
+export const NZ_TAX_CALENDAR: TaxCalendar = { kinds: NZ_TAX_CALENDAR_KINDS, deadlines: nzDeadlines };
 
 export const NZ: CountryPack = {
   code: 'NZ',
@@ -142,7 +218,8 @@ export const NZ: CountryPack = {
       { field: 'customer_name', when: 'above_simplified_threshold', rule: 'GST Act 1985 s 19F – over NZD 1,000: name plus one identifier (address, phone, email, NZBN…)' },
       { field: 'customer_address', when: 'above_simplified_threshold', rule: 'GST Act 1985 s 19F – one identifier besides the name' },
     ],
-    simplifiedThreshold: { amount: 1_000, currency: 'NZD' },
+    // s 19F: buyer details for supplies over NZD 1,000.
+    simplifiedThreshold: { amount: 1_000, currency: 'NZD', upToIncluding: true },
     numbering: { gapless: false, multipleSeries: true },
     homeCurrencyTaxRequired: false,
     // Tax Administration Act 1994 s 22: seven years.
@@ -185,7 +262,15 @@ export const NZ: CountryPack = {
     },
   },
   holidays: nzHolidays,
-  deadlines: nzDeadlines,
+  taxCalendar: NZ_TAX_CALENDAR,
+  returnSummary: NZ_GST101A,
+  defaults: {
+    // The standard income year runs 1 April – 31 March (31 March balance date).
+    fiscalYearStart: '04-01',
+    // No statutory default term; a product default the company can change.
+    paymentTermsDays: 20,
+    documentLocale: 'en-NZ',
+  },
   supportLevel: 'pack',
   verifiedAt: '2026-10-28',
   caveats: [
@@ -195,7 +280,7 @@ export const NZ: CountryPack = {
     'homeCurrencyTaxRequired is false: no rule found that the GST amount on taxable supply information must be in NZD – needs a NZ accountant to confirm.',
     'Regional anniversary days (Wellington, Auckland, Canterbury…) are not covered.',
     'Matariki dates are fixed by statute only until 2052; later years return no Matariki.',
-    'GST deadlines assume calendar-month periods; balance dates other than 31 March shift the 7 May exception.',
+    'GST deadlines assume periods ending on a month end; balance dates other than 31 March shift the 7 May exception and the provisional tax dates. Estimation and ratio provisional tax options are not listed. Taxpayers with a tax agent get later IR3 and terminal tax dates.',
     'B2B Peppol is voluntary; not modelled as a mandate. GST registration numbers are not publicly searchable.',
     'Bank account check is format only (Payments NZ bank-specific modulus rules not implemented).',
   ],

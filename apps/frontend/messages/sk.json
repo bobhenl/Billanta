@@ -447,7 +447,14 @@
       "editAdvances": "Upraviť preddavky",
       "manualKindsHint": "Zamestnancov, daň z motorových vozidiel a daň z nehnuteľností si zaškrtnite sami.",
       "regimeUnknown": "Nevieme, či ste v paušálnom režime, preto strážime bežné preddavky na poistenie.",
-      "regimeAnswer": "Doplniť v nastaveniach"
+      "regimeAnswer": "Doplniť v nastaveniach",
+      "pack": {
+        "hint": "Termíny podľa úradného kalendára vašej krajiny na najbližších 120 dní. Billanta nesleduje, čo ste už podali.",
+        "period": "Obdobie {from} – {to}",
+        "estimated": "Orientačný dátum, úrad ho každý rok potvrdzuje",
+        "sources": "Zdroj:",
+        "customizeHint": "Ponúkame len termíny vašej krajiny. Termíny DPH sa ponúkajú, len keď ste platiteľ."
+      }
     },
     "fxRates": {
       "title": "Kurzy ČNB",
@@ -6070,7 +6077,9 @@
         "customerMissing": "nie je vybraný odberateľ",
         "noLines": "doklad nemá žiadnu položku",
         "lineNameMissing": "niektorá položka nemá popis (predmet plnenia)",
-        "zeroQuantity": "niektorá položka má nulové množstvo"
+        "zeroQuantity": "niektorá položka má nulové množstvo",
+        "companyIdMissing": "chýba registračné číslo firmy",
+        "customerTaxIdMissing": "pri firemnom odberateľovi chýba daňové číslo (ak ho má)"
       }
     },
     "net": {
@@ -8081,7 +8090,8 @@
     "taxReturnLink": "Podklady k daňovému priznaniu →",
     "netIncomeLink": "Po zdanení",
     "sealedNote": "{count, plural, one {# doklad so zašifrovanými sumami nie je započítaný} few {# doklady so zašifrovanými sumami nie sú započítané} other {# dokladov so zašifrovanými sumami nie je započítaných}} v súčtoch.",
-    "paymentAuditLink": "Audit platieb"
+    "paymentAuditLink": "Audit platieb",
+    "returnSummaryLink": "Podklad pre daňové priznanie k DPH"
   },
   "siteSearch": {
     "title": "Hľadať na webe",
@@ -16451,5 +16461,27 @@
       "empty_banner": "Zapnuté oznámenie potrebuje pripravený alebo vlastný text.",
       "maintenance_needs_time": "Pri údržbe vyplňte čas."
     }
+  },
+  "returnSummary": {
+    "metaTitle": "Podklad pre priznanie k DPH",
+    "title": "Podklad pre {form}",
+    "back": "← Prehľady",
+    "from": "Od",
+    "to": "Do",
+    "show": "Zobraziť",
+    "downloadCsv": "Stiahnuť CSV",
+    "box": "Riadok",
+    "label": "Popis na tlačive",
+    "amount": "Suma",
+    "byHand": "doplňte ručne",
+    "reverseChargeNote": "{count, plural, one {# výdavok je} few {# výdavky sú} other {# výdavkov je}} v režime prenesenia daňovej povinnosti. Ich daň nie je v žiadnom riadku, doplňte ju ručne.",
+    "exemptNote": "Billanta nerozlišuje oslobodené dodania od dodaní so sadzbou 0 %: všetky sú v riadku pre nulovú sadzbu.",
+    "portal": "Podať na {title}",
+    "source": "Popis tlačiva",
+    "disclaimer": "Len podklad, nie daňové poradenstvo. Sumy sú vypočítané z vystavených dokladov podľa dátumu dodania a z výdavkov podľa dátumu, v domácej mene. Riadky tlačiva overené {checked}. Pred podaním ich skontrolujte.",
+    "notSupported": "Tento podklad je pre firmy v krajinách s vlastným balíkom (Spojené kráľovstvo, Austrália, Nový Zéland, Kanada, Írsko, Singapur, USA). Pre Česko a Slovensko použite exporty DPH v Nastaveniach › Exporty.",
+    "noTenant": "Najprv si založte firmu.",
+    "loadError": "Podklad sa nepodarilo načítať. Skúste to prosím znova.",
+    "ratesUnavailable": "Chýba výmenný kurz pre niektorý doklad v cudzej mene. Skúste to neskôr."
   }
 }

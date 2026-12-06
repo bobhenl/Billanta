@@ -447,7 +447,14 @@
       "editAdvances": "Előlegek szerkesztése",
       "manualKindsHint": "A Billanta nem tudja, vannak-e alkalmazottai, útadó alá eső járműve vagy ingatlanadó alá eső ingatlana, ezért ezeket jelölje be saját maga.",
       "regimeUnknown": "Nem tudjuk, hogy Ön átalányadózó-e, ezért a szokásos járulékelőlegeket figyeljük.",
-      "regimeAnswer": "Válasz a beállításokban"
+      "regimeAnswer": "Válasz a beállításokban",
+      "pack": {
+        "hint": "Az országod hivatalos naptárának határidői a következő 120 napra. A Billanta nem követi, mit adtál már be.",
+        "period": "Időszak: {from} – {to}",
+        "estimated": "Becsült dátum, az adóhatóság minden évben megerősíti",
+        "sources": "Forrás:",
+        "customizeHint": "Csak az országod határidőit kínáljuk. Az áfahatáridők akkor jelennek meg, ha regisztrált vagy."
+      }
     },
     "fxRates": {
       "title": "ČNB árfolyamok",
@@ -6070,7 +6077,9 @@
         "customerMissing": "nincs kiválasztva vevő",
         "noLines": "a bizonylaton nincsenek tételek",
         "lineNameMissing": "egy tételnek nincs leírása",
-        "zeroQuantity": "egy tétel mennyisége nulla"
+        "zeroQuantity": "egy tétel mennyisége nulla",
+        "companyIdMissing": "hiányzik a cégjegyzékszám",
+        "customerTaxIdMissing": "hiányzik az üzleti vevő adószáma (ha van neki)"
       }
     },
     "net": {
@@ -8081,7 +8090,8 @@
     "taxReturnLink": "Adóbevallás összesítője",
     "netIncomeLink": "Adózás után",
     "sealedNote": "{count, plural, one {# titkosított összegű bizonylat} other {# titkosított összegű bizonylat}} nem szerepel az összesítésben.",
-    "paymentAuditLink": "Fizetési audit"
+    "paymentAuditLink": "Fizetési audit",
+    "returnSummaryLink": "ÁFA / GST bevallási összesítő"
   },
   "siteSearch": {
     "title": "Keresés a weboldalon",
@@ -16300,5 +16310,27 @@
       "voting_closed": "Erre a tételre már nem lehet szavazni.",
       "not_signed_in": "Előbb jelentkezz be."
     }
+  },
+  "returnSummary": {
+    "metaTitle": "ÁFA / GST bevallási összesítő",
+    "title": "{form} összesítő",
+    "back": "← Jelentések",
+    "from": "Ettől",
+    "to": "Eddig",
+    "show": "Mutasd",
+    "downloadCsv": "CSV letöltése",
+    "box": "Sor",
+    "label": "Megnevezés a nyomtatványon",
+    "amount": "Összeg",
+    "byHand": "töltsd ki kézzel",
+    "reverseChargeNote": "{count, plural, one {# kiadás} other {# kiadás}} fordított adózású. Az adójuk egyik sorban sincs benne, add hozzá kézzel.",
+    "exemptNote": "A Billanta nem különíti el az adómentes értékesítést a 0 %-os kulcsútól: mindkettő a nulla kulcs sorában van.",
+    "portal": "Benyújtás: {title}",
+    "source": "A nyomtatványról",
+    "disclaimer": "Ez a bevallás alapja, nem adótanácsadás. Az összegek a kiállított bizonylatokból teljesítési dátum szerint és a kiadásokból dátum szerint származnak, a saját pénznemedben. A nyomtatvány sorai ellenőrizve: {checked}. Benyújtás előtt nézd át őket.",
+    "notSupported": "Ez az összesítő a saját csomaggal rendelkező országok cégeinek szól (Egyesült Királyság, Ausztrália, Új-Zéland, Kanada, Írország, Szingapúr, USA). Csehországban és Szlovákiában használd az áfaexportokat a Beállítások › Exportok alatt.",
+    "noTenant": "Előbb hozz létre egy céget.",
+    "loadError": "Nem sikerült betölteni az összesítőt. Próbáld újra.",
+    "ratesUnavailable": "Hiányzik egy devizás bizonylat árfolyama. Próbáld később."
   }
 }

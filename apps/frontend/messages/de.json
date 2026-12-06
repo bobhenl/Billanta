@@ -447,7 +447,14 @@
       "editAdvances": "Vorauszahlungen bearbeiten",
       "manualKindsHint": "Billanta kann nicht erkennen, ob Sie Mitarbeitende, ein kfz-steuerpflichtiges Fahrzeug oder grundsteuerpflichtigen Besitz haben – markieren Sie diese daher selbst.",
       "regimeUnknown": "Wir wissen nicht, ob Sie die Pauschalbesteuerung nutzen, daher beobachten wir die regulären Versicherungsvorauszahlungen.",
-      "regimeAnswer": "In den Einstellungen angeben"
+      "regimeAnswer": "In den Einstellungen angeben",
+      "pack": {
+        "hint": "Fristen aus dem offiziellen Kalender Ihres Landes für die nächsten 120 Tage. Billanta verfolgt nicht, was Sie bereits eingereicht haben.",
+        "period": "Zeitraum {from} – {to}",
+        "estimated": "Voraussichtliches Datum, wird jedes Jahr von der Steuerbehörde bestätigt",
+        "sources": "Quelle:",
+        "customizeHint": "Es werden nur Fristen Ihres Landes angeboten. Umsatzsteuerfristen erscheinen, wenn Sie registriert sind."
+      }
     },
     "fxRates": {
       "title": "ČNB-Wechselkurse",
@@ -6070,7 +6077,9 @@
         "customerMissing": "kein Kunde ausgewählt",
         "noLines": "der Beleg hat keine Positionen",
         "lineNameMissing": "eine Position hat keine Beschreibung",
-        "zeroQuantity": "eine Position hat die Menge null"
+        "zeroQuantity": "eine Position hat die Menge null",
+        "companyIdMissing": "Handelsregisternummer fehlt",
+        "customerTaxIdMissing": "Steuernummer des Geschäftskunden fehlt (falls vorhanden)"
       }
     },
     "net": {
@@ -8081,7 +8090,8 @@
     "taxReturnLink": "Übersicht für die Steuererklärung",
     "netIncomeLink": "Nach Steuern",
     "sealedNote": "{count, plural, one {# Beleg mit verschlüsselten Beträgen ist} other {# Belege mit verschlüsselten Beträgen sind}} nicht in den Summen enthalten.",
-    "paymentAuditLink": "Zahlungsprüfung"
+    "paymentAuditLink": "Zahlungsprüfung",
+    "returnSummaryLink": "Übersicht zur USt-/GST-Erklärung"
   },
   "siteSearch": {
     "title": "Website durchsuchen",
@@ -16300,5 +16310,27 @@
       "voting_closed": "Für diesen Eintrag kann nicht mehr abgestimmt werden.",
       "not_signed_in": "Bitte melden Sie sich zuerst an."
     }
+  },
+  "returnSummary": {
+    "metaTitle": "Übersicht zur USt-/GST-Erklärung",
+    "title": "Übersicht für {form}",
+    "back": "← Berichte",
+    "from": "Von",
+    "to": "Bis",
+    "show": "Anzeigen",
+    "downloadCsv": "CSV herunterladen",
+    "box": "Feld",
+    "label": "Bezeichnung im Formular",
+    "amount": "Betrag",
+    "byHand": "von Hand eintragen",
+    "reverseChargeNote": "{count, plural, one {# Ausgabe unterliegt} other {# Ausgaben unterliegen}} dem Reverse-Charge-Verfahren. Ihre Steuer steht in keinem Feld; tragen Sie sie von Hand ein.",
+    "exemptNote": "Billanta unterscheidet steuerfreie Umsätze nicht von Umsätzen zum Nullsatz: beide stehen im Feld für den Nullsatz.",
+    "portal": "Einreichen bei {title}",
+    "source": "Zum Formular",
+    "disclaimer": "Eine Grundlage für die Erklärung, keine Steuerberatung. Die Beträge stammen aus den ausgestellten Belegen nach Leistungsdatum und aus den Ausgaben nach Datum, in Ihrer Hauswährung. Formularfelder geprüft am {checked}. Prüfen Sie sie vor dem Einreichen.",
+    "notSupported": "Diese Übersicht ist für Firmen in Ländern mit eigenem Paket (Vereinigtes Königreich, Australien, Neuseeland, Kanada, Irland, Singapur, USA). Für Tschechien und die Slowakei nutzen Sie die USt-Exporte unter Einstellungen › Exporte.",
+    "noTenant": "Legen Sie zuerst eine Firma an.",
+    "loadError": "Die Übersicht konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
+    "ratesUnavailable": "Für einen Beleg in Fremdwährung fehlt ein Wechselkurs. Bitte versuchen Sie es später erneut."
   }
 }

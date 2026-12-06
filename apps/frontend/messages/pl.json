@@ -447,7 +447,14 @@
       "editAdvances": "Edytuj zaliczki",
       "manualKindsHint": "Billanta nie wie, czy masz pracowników, pojazd objęty podatkiem drogowym lub nieruchomość, więc te pozycje zaznacz sam.",
       "regimeUnknown": "Nie wiemy, czy rozliczasz się ryczałtem, więc obserwujemy zwykłe zaliczki na ubezpieczenia.",
-      "regimeAnswer": "Odpowiedz w ustawieniach"
+      "regimeAnswer": "Odpowiedz w ustawieniach",
+      "pack": {
+        "hint": "Terminy z oficjalnego kalendarza Twojego kraju na najbliższe 120 dni. Billanta nie śledzi, co już złożono.",
+        "period": "Okres {from} – {to}",
+        "estimated": "Data orientacyjna, urząd potwierdza ją co roku",
+        "sources": "Źródło:",
+        "customizeHint": "Proponujemy tylko terminy Twojego kraju. Terminy VAT pojawiają się, gdy jesteś zarejestrowany."
+      }
     },
     "fxRates": {
       "title": "Kursy walut ČNB",
@@ -6070,7 +6077,9 @@
         "customerMissing": "nie wybrano klienta",
         "noLines": "dokument nie ma pozycji",
         "lineNameMissing": "pozycja nie ma opisu",
-        "zeroQuantity": "pozycja ma zerową ilość"
+        "zeroQuantity": "pozycja ma zerową ilość",
+        "companyIdMissing": "brak numeru rejestrowego firmy",
+        "customerTaxIdMissing": "brak numeru podatkowego klienta firmowego (jeśli go ma)"
       }
     },
     "net": {
@@ -8081,7 +8090,8 @@
     "taxReturnLink": "Podsumowanie do zeznania podatkowego",
     "netIncomeLink": "Po opodatkowaniu",
     "sealedNote": "{count, plural, one {# dokument z zaszyfrowanymi kwotami nie jest wliczony} few {# dokumenty z zaszyfrowanymi kwotami nie są wliczone} many {# dokumentów z zaszyfrowanymi kwotami nie jest wliczonych} other {# dokumentu z zaszyfrowanymi kwotami nie jest wliczone}} do sum.",
-    "paymentAuditLink": "Audyt płatności"
+    "paymentAuditLink": "Audyt płatności",
+    "returnSummaryLink": "Zestawienie do deklaracji VAT / GST"
   },
   "siteSearch": {
     "title": "Szukaj w witrynie",
@@ -16300,5 +16310,27 @@
       "voting_closed": "Głosowanie na ten wpis jest zamknięte.",
       "not_signed_in": "Najpierw się zaloguj."
     }
+  },
+  "returnSummary": {
+    "metaTitle": "Zestawienie do deklaracji VAT / GST",
+    "title": "Zestawienie do {form}",
+    "back": "← Raporty",
+    "from": "Od",
+    "to": "Do",
+    "show": "Pokaż",
+    "downloadCsv": "Pobierz CSV",
+    "box": "Pole",
+    "label": "Opis w formularzu",
+    "amount": "Kwota",
+    "byHand": "uzupełnij ręcznie",
+    "reverseChargeNote": "{count, plural, one {# wydatek jest} few {# wydatki są} other {# wydatków jest}} objętych odwrotnym obciążeniem. Ich podatku nie ma w żadnym polu, uzupełnij go ręcznie.",
+    "exemptNote": "Billanta nie odróżnia sprzedaży zwolnionej od sprzedaży ze stawką 0 %: obie są w polu stawki zerowej.",
+    "portal": "Złóż w {title}",
+    "source": "Opis formularza",
+    "disclaimer": "Zestawienie pomocnicze, nie doradztwo podatkowe. Kwoty pochodzą z wystawionych dokumentów według daty dostawy i z wydatków według daty, w walucie krajowej. Pola formularza sprawdzone {checked}. Sprawdź je przed złożeniem.",
+    "notSupported": "To zestawienie jest dla firm z krajów z własnym pakietem (Wielka Brytania, Australia, Nowa Zelandia, Kanada, Irlandia, Singapur, USA). Dla Czech i Słowacji użyj eksportów VAT w Ustawieniach › Eksporty.",
+    "noTenant": "Najpierw załóż firmę.",
+    "loadError": "Nie udało się wczytać zestawienia. Spróbuj ponownie.",
+    "ratesUnavailable": "Brakuje kursu wymiany dla dokumentu w obcej walucie. Spróbuj później."
   }
 }

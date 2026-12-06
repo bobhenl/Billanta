@@ -447,7 +447,14 @@
       "editAdvances": "Editați avansurile",
       "manualKindsHint": "Billanta nu poate ști dacă aveți angajați, un vehicul pentru taxa rutieră sau o proprietate pentru impozitul pe proprietate, așa că bifați-le dumneavoastră.",
       "regimeUnknown": "Nu știm dacă sunteți în regimul impozitului forfetar, de aceea urmărim avansurile obișnuite pentru asigurări.",
-      "regimeAnswer": "Răspundeți în setări"
+      "regimeAnswer": "Răspundeți în setări",
+      "pack": {
+        "hint": "Termene din calendarul oficial al țării tale pentru următoarele 120 de zile. Billanta nu urmărește ce ai depus deja.",
+        "period": "Perioada {from} – {to}",
+        "estimated": "Dată estimată, confirmată anual de autoritatea fiscală",
+        "sources": "Sursă:",
+        "customizeHint": "Oferim doar termenele țării tale. Termenele de TVA apar dacă ești înregistrat."
+      }
     },
     "fxRates": {
       "title": "Cursuri de schimb ČNB",
@@ -6070,7 +6077,9 @@
         "customerMissing": "niciun client selectat",
         "noLines": "documentul nu are articole",
         "lineNameMissing": "un articol nu are descriere",
-        "zeroQuantity": "un articol are cantitatea zero"
+        "zeroQuantity": "un articol are cantitatea zero",
+        "companyIdMissing": "lipsește numărul de înregistrare al firmei",
+        "customerTaxIdMissing": "lipsește codul fiscal al clientului persoană juridică (dacă are)"
       }
     },
     "net": {
@@ -8081,7 +8090,8 @@
     "taxReturnLink": "Rezumatul declarației fiscale",
     "netIncomeLink": "După impozite",
     "sealedNote": "{count, plural, one {# document cu sume criptate nu este inclus} few {# documente cu sume criptate nu sunt incluse} other {# de documente cu sume criptate nu sunt incluse}} în totaluri.",
-    "paymentAuditLink": "Audit plăți"
+    "paymentAuditLink": "Audit plăți",
+    "returnSummaryLink": "Sinteză pentru decontul de TVA / GST"
   },
   "siteSearch": {
     "title": "Căutați pe site",
@@ -16300,5 +16310,27 @@
       "voting_closed": "Votul pentru acest element s-a închis.",
       "not_signed_in": "Autentifică-te mai întâi."
     }
+  },
+  "returnSummary": {
+    "metaTitle": "Sinteză pentru decontul de TVA / GST",
+    "title": "Sinteză pentru {form}",
+    "back": "← Rapoarte",
+    "from": "De la",
+    "to": "Până la",
+    "show": "Afișează",
+    "downloadCsv": "Descarcă CSV",
+    "box": "Rând",
+    "label": "Denumirea din formular",
+    "amount": "Sumă",
+    "byHand": "completează manual",
+    "reverseChargeNote": "{count, plural, one {# cheltuială este} few {# cheltuieli sunt} other {# de cheltuieli sunt}} cu taxare inversă. Taxa lor nu apare în niciun rând; adaug-o manual.",
+    "exemptNote": "Billanta nu deosebește livrările scutite de cele cu cota 0 %: ambele sunt în rândul cotei zero.",
+    "portal": "Depune la {title}",
+    "source": "Despre formular",
+    "disclaimer": "O bază pentru decont, nu consultanță fiscală. Sumele provin din documentele emise după data livrării și din cheltuieli după dată, în moneda ta de bază. Rândurile formularului verificate la {checked}. Verifică-le înainte de depunere.",
+    "notSupported": "Această sinteză este pentru firmele din țări cu pachet propriu (Regatul Unit, Australia, Noua Zeelandă, Canada, Irlanda, Singapore, SUA). Pentru Cehia și Slovacia folosește exporturile de TVA din Setări › Exporturi.",
+    "noTenant": "Creează mai întâi o firmă.",
+    "loadError": "Sinteza nu s-a putut încărca. Încearcă din nou.",
+    "ratesUnavailable": "Lipsește un curs de schimb pentru un document în valută. Încearcă mai târziu."
   }
 }

@@ -1,8 +1,10 @@
 import type { CountryPack, InvoiceField, Source } from '../types.js';
-import { caFederalDeadlines, caFederalHolidays } from './dates.js';
+import { CA_TAX_CALENDAR, caFederalHolidays } from './dates.js';
+import { CA_GST34 } from './return-summary.js';
 import { normalizeCaId, validateBusinessNumber, validateProgramAccount, validateQstNumber } from './tax-ids.js';
 
-export { caFederalDeadlines, caFederalHolidays, nextCaBusinessDay } from './dates.js';
+export { CA_TAX_CALENDAR, caFederalDeadlines, caFederalHolidays, nextCaBusinessDay } from './dates.js';
+export { CA_GST34 } from './return-summary.js';
 export { luhnValid, normalizeCaId, validateBusinessNumber, validateProgramAccount, validateQstNumber } from './tax-ids.js';
 
 const SRC = {
@@ -244,7 +246,15 @@ export const CA: CountryPack = {
     url: SRC.registry.url,
   },
   holidays: caFederalHolidays,
-  deadlines: caFederalDeadlines,
+  taxCalendar: CA_TAX_CALENDAR,
+  returnSummary: CA_GST34,
+  defaults: {
+    // Individuals' tax year is the calendar year (ITA s. 249.1 for sole proprietors' fiscal periods).
+    fiscalYearStart: '01-01',
+    // No statutory default term; a product default the company can change.
+    paymentTermsDays: 30,
+    documentLocale: 'en-CA',
+  },
   supportLevel: 'pack',
   verifiedAt: '2026-10-21',
   caveats: [
@@ -257,7 +267,7 @@ export const CA: CountryPack = {
     'Selling into a province where the supplier is not resident: HST, QST and BC/SK/MB PST registration of out-of-province vendors (place-of-supply rules, ETA Sch. IX) is not modelled.',
     'Holidays: federal (Canada Labour Code s. 166) only. Provincial holidays and employer-specific substitute days (e.g. Boxing Day on a Saturday) are not in the list.',
     'No e-invoicing mandate (B2B or B2G) as of 2026-10. Industry groups (e.g. the Digital Business Networks Alliance) have run Peppol-style pilots and pushed for a framework, but we found no CRA or federal decision; recheck yearly.',
-    'Deadlines: only federal GST/HST (calendar periods) and T1. PST, QST, corporate T2 and instalment dates are not listed.',
+    'Deadlines: only federal GST/HST (calendar periods), T1 and income tax instalments. PST, QST and corporate T2 dates are not listed.',
   ],
   sources: Object.values(SRC),
 };

@@ -4,6 +4,7 @@ import { peppolRelevant } from "./peppol-relevance";
 import { BadRequestException, ConflictException, ForbiddenException, HttpException, Injectable, NotFoundException, Optional, UnprocessableEntityException } from "@nestjs/common";
 import {
   checkInvoiceRequirements,
+  checkPackInvoiceRequirements,
   documentKeyWrap,
   generateIsdocXml,
   generateUblInvoiceXml,
@@ -2755,14 +2756,33 @@ export class InvoicesService {
     const { tenant, contact } = documentParties(invoice, liveTenant, liveContact);
     const lineItems = await db.select().from(schema.invoiceLineItems).where(eq(schema.invoiceLineItems.invoiceId, invoiceId));
 
-    const law = checkInvoiceRequirements({
-      supplier: { ...tenantToIsdocParty(tenant), registryNote: tenant.registryNote ?? undefined },
-      customer: contact ? { ...contactToIsdocParty(contact), isPerson: contact.isPerson } : undefined,
-      vatStatus: tenant.vatStatus,
+    const taxDocument = invoice.documentType === "invoice" || invoice.documentType === "credit_note";
+    const lines = lineItems.map((l) => ({ description: l.description, quantity: Number(l.quantity) }));
+    const customer = contact ? { ...contactToIsdocParty(contact), isPerson: contact.isPerson } : undefined;
+    // A company in a country pack (GB, US, AU, …) is checked against its own
+    // country's invoice rules; CZ and SK keep the ZDPH / ZDPH-SK check.
+    const packIssues = checkPackInvoiceRequirements({
+      country: tenantTaxCountry(tenant),
+      supplier: tenantToIsdocParty(tenant),
+      customer,
+      taxRegistered: tenant.vatStatus === "payer",
+      taxDocument,
       reverseCharge: invoice.reverseCharge,
-      taxDocument: invoice.documentType === "invoice" || invoice.documentType === "credit_note",
-      lines: lineItems.map((l) => ({ description: l.description, quantity: Number(l.quantity) })),
-    }).map((i) => ({ ...i, scheme: "law" as const }));
+      totalWithTax: Math.abs(computeInvoiceTotal(lineItems, { reverseCharge: invoice.reverseCharge })),
+      currency: invoice.currency,
+      lines,
+    });
+    const law = (
+      packIssues ??
+      checkInvoiceRequirements({
+        supplier: { ...tenantToIsdocParty(tenant), registryNote: tenant.registryNote ?? undefined },
+        customer,
+        vatStatus: tenant.vatStatus,
+        reverseCharge: invoice.reverseCharge,
+        taxDocument,
+        lines,
+      })
+    ).map((i) => ({ ...i, scheme: "law" as const }));
 
     let peppol: (PeppolIssue & { scheme: "peppol" })[] = [];
     const eDocument = invoice.documentType === "invoice" || invoice.documentType === "credit_note";

@@ -447,7 +447,14 @@
       "editAdvances": "Edit advances",
       "manualKindsHint": "Tick employees, road tax and property tax yourself.",
       "regimeUnknown": "We do not know whether you are in the flat-tax regime, so we watch the regular insurance advances.",
-      "regimeAnswer": "Answer in settings"
+      "regimeAnswer": "Answer in settings",
+      "pack": {
+        "hint": "Deadlines from your country's official calendar for the next 120 days. Billanta doesn't track what you've filed.",
+        "period": "Period {from} – {to}",
+        "estimated": "Estimated date, confirmed by the tax office each year",
+        "sources": "Source:",
+        "customizeHint": "Only deadlines for your country are offered. VAT / GST deadlines appear when you are registered."
+      }
     },
     "fxRates": {
       "title": "ČNB exchange rates",
@@ -6070,7 +6077,9 @@
         "customerMissing": "no customer selected",
         "noLines": "the document has no items",
         "lineNameMissing": "an item has no description",
-        "zeroQuantity": "an item has zero quantity"
+        "zeroQuantity": "an item has zero quantity",
+        "companyIdMissing": "company registration number is missing",
+        "customerTaxIdMissing": "the business customer's tax number is missing (if it has one)"
       }
     },
     "net": {
@@ -8081,7 +8090,8 @@
     "taxReturnLink": "Tax return summary →",
     "netIncomeLink": "After taxes",
     "sealedNote": "{count, plural, one {# document with encrypted amounts is} other {# documents with encrypted amounts are}} not included in the totals.",
-    "paymentAuditLink": "Payment audit"
+    "paymentAuditLink": "Payment audit",
+    "returnSummaryLink": "VAT / GST return summary"
   },
   "siteSearch": {
     "title": "Search the site",
@@ -16449,5 +16459,27 @@
       "empty_banner": "An enabled banner needs a preset or custom text.",
       "maintenance_needs_time": "Fill in the maintenance time."
     }
+  },
+  "returnSummary": {
+    "metaTitle": "VAT / GST return summary",
+    "title": "{form} summary",
+    "back": "← Reports",
+    "from": "From",
+    "to": "To",
+    "show": "Show",
+    "downloadCsv": "Download CSV",
+    "box": "Box",
+    "label": "Label on the form",
+    "amount": "Amount",
+    "byHand": "fill in by hand",
+    "reverseChargeNote": "{count, plural, one {# expense is} other {# expenses are}} reverse charge. Their tax is in no box; add it by hand.",
+    "exemptNote": "Billanta does not tell exempt sales from zero-rated ones: both are in the zero-rate box.",
+    "portal": "File at {title}",
+    "source": "About the form",
+    "disclaimer": "A summary to file from, not tax advice. Amounts come from issued documents by tax point and from expenses by date, in your home currency. Form boxes checked on {checked}. Review them before you file.",
+    "notSupported": "This summary is for companies in a country with its own pack (UK, Australia, New Zealand, Canada, Ireland, Singapore, US). For Czechia and Slovakia use the VAT exports in Settings › Exports.",
+    "noTenant": "Create a company first.",
+    "loadError": "Couldn't load the summary. Please try again.",
+    "ratesUnavailable": "An exchange rate for a foreign-currency document is missing. Please try again later."
   }
 }

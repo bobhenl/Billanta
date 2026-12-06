@@ -447,7 +447,14 @@
       "editAdvances": "Editar anticipos",
       "manualKindsHint": "Billanta no puede saber si tiene empleados, un vehículo sujeto al impuesto de circulación o inmuebles sujetos al impuesto sobre bienes inmuebles, así que márquelos usted.",
       "regimeUnknown": "No sabemos si está en el régimen de impuesto a tanto alzado, así que vigilamos los anticipos ordinarios de cotizaciones.",
-      "regimeAnswer": "Responder en los ajustes"
+      "regimeAnswer": "Responder en los ajustes",
+      "pack": {
+        "hint": "Plazos del calendario oficial de tu país para los próximos 120 días. Billanta no controla lo que ya has presentado.",
+        "period": "Periodo {from} – {to}",
+        "estimated": "Fecha estimada, la confirma cada año la administración tributaria",
+        "sources": "Fuente:",
+        "customizeHint": "Solo se ofrecen los plazos de tu país. Los del IVA aparecen si estás registrado."
+      }
     },
     "fxRates": {
       "title": "Tipos de cambio del ČNB",
@@ -6070,7 +6077,9 @@
         "customerMissing": "no se ha seleccionado ningún cliente",
         "noLines": "el documento no tiene conceptos",
         "lineNameMissing": "un concepto no tiene descripción",
-        "zeroQuantity": "un concepto tiene cantidad cero"
+        "zeroQuantity": "un concepto tiene cantidad cero",
+        "companyIdMissing": "falta el número de registro de la empresa",
+        "customerTaxIdMissing": "falta el número fiscal del cliente empresa (si lo tiene)"
       }
     },
     "net": {
@@ -8081,7 +8090,8 @@
     "taxReturnLink": "Resumen para la declaración de impuestos",
     "netIncomeLink": "Después de impuestos",
     "sealedNote": "{count, plural, one {# documento con importes cifrados no está incluido} other {# documentos con importes cifrados no están incluidos}} en los totales.",
-    "paymentAuditLink": "Auditoría de pagos"
+    "paymentAuditLink": "Auditoría de pagos",
+    "returnSummaryLink": "Resumen para la declaración de IVA / GST"
   },
   "siteSearch": {
     "title": "Buscar en el sitio",
@@ -16300,5 +16310,27 @@
       "voting_closed": "La votación de este elemento está cerrada.",
       "not_signed_in": "Inicia sesión primero."
     }
+  },
+  "returnSummary": {
+    "metaTitle": "Resumen para la declaración de IVA / GST",
+    "title": "Resumen de {form}",
+    "back": "← Informes",
+    "from": "Desde",
+    "to": "Hasta",
+    "show": "Mostrar",
+    "downloadCsv": "Descargar CSV",
+    "box": "Casilla",
+    "label": "Texto del formulario",
+    "amount": "Importe",
+    "byHand": "rellénalo a mano",
+    "reverseChargeNote": "{count, plural, one {# gasto tiene} other {# gastos tienen}} inversión del sujeto pasivo. Su impuesto no está en ninguna casilla; añádelo a mano.",
+    "exemptNote": "Billanta no distingue las ventas exentas de las de tipo 0 %: ambas están en la casilla del tipo cero.",
+    "portal": "Presentar en {title}",
+    "source": "Sobre el formulario",
+    "disclaimer": "Una base para declarar, no asesoramiento fiscal. Los importes salen de los documentos emitidos por fecha de entrega y de los gastos por fecha, en tu moneda principal. Casillas del formulario revisadas el {checked}. Revísalas antes de presentar.",
+    "notSupported": "Este resumen es para empresas de países con paquete propio (Reino Unido, Australia, Nueva Zelanda, Canadá, Irlanda, Singapur, EE. UU.). Para Chequia y Eslovaquia usa las exportaciones de IVA en Ajustes › Exportaciones.",
+    "noTenant": "Primero crea una empresa.",
+    "loadError": "No se pudo cargar el resumen. Inténtalo de nuevo.",
+    "ratesUnavailable": "Falta un tipo de cambio para un documento en moneda extranjera. Inténtalo más tarde."
   }
 }

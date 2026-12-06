@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { digestIsEmpty, renderWeeklyDigest, type DigestData } from "./weekly-digest";
-import { chosenTaxKinds, digestOffersTaxReturn } from "./weekly-digest.cron";
+import { chosenTaxKinds, digestOffersTaxReturn, packDigestDeadlines } from "./weekly-digest.cron";
 
 const base: DigestData = {
   companyName: "Novák Design",
@@ -69,6 +69,28 @@ describe("chosenTaxKinds", () => {
     expect(chosenTaxKinds(null, { ...profile, country: "DE" })).toEqual([]);
     expect(chosenTaxKinds({ taxDeadlines: ["health"] }, { ...profile, country: "PL" })).toEqual([]);
     expect(chosenTaxKinds({ taxDeadlines: ["health"] }, { ...profile, country: "SK" })).toEqual(["health"]);
+  });
+});
+
+describe("packDigestDeadlines", () => {
+  const gb = { country: "GB", vatStatus: "payer", legalEntity: false } as const;
+  // Monday 25 January 2027, 8:00 Prague.
+  const now = new Date("2027-01-25T07:00:00Z");
+  it("lists the pack's own deadlines for the next 14 days, defaults when nothing is saved", () => {
+    const list = packDigestDeadlines(null, gb, now, "en");
+    expect(list.map((d) => d.label)).toEqual(["Self Assessment online return and balancing payment", "VAT return and payment"]);
+    expect(list.map((d) => d.date.getDate())).toEqual([31, 7]);
+    // Not VAT-registered: no VAT by default.
+    expect(packDigestDeadlines(null, { ...gb, vatStatus: "non_payer" }, now, "en")).toHaveLength(1);
+  });
+  it("follows the member's choice and ignores Czech kinds", () => {
+    expect(packDigestDeadlines({ taxDeadlines: ["gb.vat_quarterly", "health"] }, gb, now, "en").map((d) => d.label)).toEqual(["VAT return and payment"]);
+    expect(packDigestDeadlines({ taxDeadlines: ["health"] }, gb, now, "en")).toEqual([]);
+  });
+  it("marks an estimated date and gives CZ nothing", () => {
+    const hk = { country: "HK", vatStatus: "non_payer", legalEntity: false } as const;
+    expect(packDigestDeadlines(null, hk, new Date("2026-07-27T07:00:00Z"), "cs")[0]!.label).toContain("(orientační datum)");
+    expect(packDigestDeadlines(null, { ...gb, country: "CZ" }, now, "cs")).toEqual([]);
   });
 });
 

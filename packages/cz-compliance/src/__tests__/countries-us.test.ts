@@ -116,17 +116,17 @@ describe('US federal holidays', () => {
 
 describe('US tax deadlines', () => {
   it('lists the 2026 quarterly estimates and shifts 1099-NEC off the weekend', () => {
-    const d = US.deadlines!(2026);
-    expect(d.filter((x) => x.kind === 'estimated_tax').map((x) => x.date)).toEqual([
+    const d = US.taxCalendar!.deadlines(2026);
+    expect(d.filter((x) => x.key === 'us.estimated_tax').map((x) => x.date)).toEqual([
       '2026-01-15',
       '2026-04-15',
       '2026-06-15',
       '2026-09-15',
     ]);
     // 31 January 2026 is a Saturday.
-    expect(d.find((x) => x.kind === 'form_1099_nec')!.date).toBe('2026-02-02');
+    expect(d.find((x) => x.key === 'us.form_1099_nec')!.date).toBe('2026-02-02');
     // 15 March 2026 is a Sunday.
-    expect(d.find((x) => x.kind === 'partnership_s_corp_return')!.date).toBe('2026-03-16');
+    expect(d.find((x) => x.key === 'us.partnership_s_corp_return')!.date).toBe('2026-03-16');
   });
 
   it('skips DC Emancipation Day observed on Friday 15 April 2022, so returns were due on the 18th', () => {

@@ -2,10 +2,13 @@ import { Injectable, Logger } from "@nestjs/common";
 import { Cron } from "@nestjs/schedule";
 import {
   TAX_DEADLINE_KINDS,
+  chosenPackTaxKeys,
   countryFeatures,
   defaultTaxDeadlineKinds,
   isLegalEntityName,
+  localized,
   taxDeadlinesFor,
+  upcomingPackDeadlines,
   taxReturnSeason,
   type TaxDeadlineKind,
   type TaxProfile,
@@ -108,11 +111,14 @@ export class WeeklyDigestCron {
         const data: DigestData = {
           companyName: t?.company ?? "Billanta",
           ...(seesInvoices ? invoices : { unpaidTotals: [], unpaidCount: 0, overdue: [], overdueCount: 0, paid: [], paidTotals: [] }),
-          deadlines: taxDeadlinesFor(chosenTaxKinds(m.tiles, profile), profile, official, now, 14).map((d) => ({
-            label: TAX_LABELS[locale][d.kind],
-            date: d.date,
-            conditional: d.conditional,
-          })),
+          deadlines: [
+            ...taxDeadlinesFor(chosenTaxKinds(m.tiles, profile), profile, official, now, 14).map((d) => ({
+              label: TAX_LABELS[locale][d.kind],
+              date: d.date,
+              conditional: d.conditional,
+            })),
+            ...packDigestDeadlines(m.tiles, profile, now, locale),
+          ],
           dashboardUrl: `${siteUrl()}/${locale}/dashboard`,
           unsubscribeUrl: unsub.pageUrl,
           // The basis page sits under reports; a member without them gets no link.
@@ -242,3 +248,26 @@ export function chosenTaxKinds(tiles: unknown, profile: TaxProfile): TaxDeadline
     ? chosen.filter((k): k is TaxDeadlineKind => (TAX_DEADLINE_KINDS as readonly string[]).includes(k as string))
     : defaultTaxDeadlineKinds(profile.vatStatus);
 }
+
+/**
+ * Deadlines from the country pack's own calendar (GB, US, AU, …) for the
+ * same 14 days, with the keys the member picked on the dashboard. Empty for
+ * CZ / SK and for countries whose pack has no calendar.
+ */
+export function packDigestDeadlines(tiles: unknown, profile: TaxProfile, now: Date, locale: EmailLocale): DigestData["deadlines"] {
+  if (!countryFeatures(profile.country).packTaxCalendar) return [];
+  const saved = tiles && typeof tiles === "object" && !Array.isArray(tiles) ? (tiles as { taxDeadlines?: unknown }).taxDeadlines : null;
+  const keys = chosenPackTaxKeys(
+    profile.country,
+    Array.isArray(saved) ? saved.filter((k): k is string => typeof k === "string") : null,
+    profile.vatStatus === "payer",
+  );
+  // The cron runs at 8:00 Prague; the calendar day there is the digest's "today".
+  const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Prague" }).format(now);
+  return upcomingPackDeadlines(profile.country, keys, today, 14).map((d) => ({
+    label: d.estimated ? `${localized(d.title, locale)} (${ESTIMATED[locale]})` : localized(d.title, locale),
+    date: new Date(`${d.date}T00:00:00`),
+  }));
+}
+
+const ESTIMATED: Record<EmailLocale, string> = { cs: "orientační datum", sk: "orientačný dátum", en: "estimated date" };
