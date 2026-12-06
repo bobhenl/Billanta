@@ -53,7 +53,7 @@ export async function MarketingFooter() {
       { href: '/for-accountants', label: t('company.accountants') },
       { href: '/for-creators', label: t('company.creators') },
       { href: '/for-schools', label: t('company.schools') },
-      { href: '/events', label: t('company.events') },
+      { href: '/for-hosting', label: t('company.hosting') },
       { href: '/for-partners', label: t('company.forPartners') }
     ],
     [

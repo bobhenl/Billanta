@@ -218,7 +218,7 @@ export function MarketingSearch() {
                   aria-controls={listId}
                   aria-autocomplete="list"
                   aria-activedescendant={rows[active] ? `${listId}-${active}` : undefined}
-                  className="h-12 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground sm:text-sm [&::-webkit-search-cancel-button]:hidden"
+                  className="h-12 min-w-0 flex-1 bg-transparent text-base outline-none focus-visible:ring-0 focus-visible:ring-offset-0 placeholder:text-muted-foreground sm:text-sm [&::-webkit-search-cancel-button]:hidden"
                 />
                 {loading && <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" aria-hidden="true" />}
                 <kbd className="hidden rounded border border-border px-1.5 text-[10px] text-muted-foreground sm:inline">Esc</kbd>
