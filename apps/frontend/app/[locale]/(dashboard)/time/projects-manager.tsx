@@ -207,7 +207,7 @@ export function ProjectsManager({ projects, contacts, home = 'CZK' }: { projects
             <label className="block">
               <span className={label}>{t('projects.currency')}</span>
               <select className={field} value={form.currency} onChange={(e) => setForm({ ...form, currency: e.target.value })}>
-                {CURRENCIES.map((c) => (
+                {[...new Set([home, ...CURRENCIES, form.currency])].map((c) => (
                   <option key={c}>{c}</option>
                 ))}
               </select>

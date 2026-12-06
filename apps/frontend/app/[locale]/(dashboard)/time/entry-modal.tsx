@@ -17,7 +17,7 @@ const localDay = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad
 const localTime = (d: Date) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
 
 /** Add a block of work by hand, or edit one that is not invoiced yet. */
-export function EntryModal({ open, onClose, projects, entry }: { open: boolean; onClose: () => void; projects: Project[]; entry?: TimeEntry | null }) {
+export function EntryModal({ open, onClose, projects, entry, home = 'CZK' }: { open: boolean; onClose: () => void; projects: Project[]; entry?: TimeEntry | null; home?: string }) {
   const t = useTranslations('time');
   const router = useRouter();
   const [pending, startTransition] = useTransition();
@@ -130,7 +130,7 @@ export function EntryModal({ open, onClose, projects, entry }: { open: boolean; 
           <label className="block">
             <InfoHint hint={t('rateHint')} className={label}>
               <span>
-                {t('columns.rate')} ({project?.currency ?? 'CZK'}/h)
+                {t('columns.rate')} ({project?.currency ?? entry?.currency ?? home}/h)
               </span>
             </InfoHint>
             <input
