@@ -33,6 +33,7 @@ describe("demoBlockFor", () => {
     ["POST", "v1/integrations/webhooks/abc/test", "demo_disabled"],
     ["GET", "v1/invoices/abc/isdoc", "demo_disabled"],
     ["GET", "v1/invoices/abc/ubl", "demo_disabled"],
+    ["GET", "v1/invoices/abc/ksef", "demo_disabled"],
     // Everyday work stays open.
     ["POST", "v1/invoices", null],
     ["POST", "v1/invoices/abc/mark-paid", null],

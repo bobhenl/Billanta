@@ -5808,7 +5808,8 @@
       "editAnyway": "Toch bewerken",
       "markPaidShort": "Betaald",
       "viewPdf": "PDF openen",
-      "previewPdf": "PDF-voorbeeld (concept, zonder nummer en betaal-QR)"
+      "previewPdf": "PDF-voorbeeld (concept, zonder nummer en betaal-QR)",
+      "ksefHint": "De factuur als FA(3)-bestand. U uploadt het zelf in Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta verstuurt het niet naar KSeF."
     },
     "confirm": {
       "back": "Terug",
@@ -5837,7 +5838,12 @@
       "editAnywayPlaceholder": "Reden, bijv. een typfout in het adres",
       "editAnywayNeedsReason": "Vul eerst een reden in",
       "bulkDeleteTitle": "{count, plural, one {# concept} other {# concepten}} verwijderen?",
-      "bulkDeleteBody": "Verwijderde concepten kunnen niet worden hersteld."
+      "bulkDeleteBody": "Verwijderde concepten kunnen niet worden hersteld.",
+      "ksefTitle": "Correctie voor KSeF",
+      "ksefBody": "Een correctie in KSeF verwijst naar het KSeF-nummer van de gecorrigeerde factuur. U vindt het in Aplikacja Podatnika KSeF bij de oorspronkelijke factuur. Zonder dit nummer vermeldt het bestand dat de factuur buiten KSeF is uitgegeven.",
+      "ksefNumber": "KSeF-nummer van de gecorrigeerde factuur (optioneel)",
+      "ksefNumberInvalid": "Dit lijkt geen KSeF-nummer.",
+      "ksefDownload": "Downloaden"
     },
     "done": {
       "issued": "Document uitgegeven",

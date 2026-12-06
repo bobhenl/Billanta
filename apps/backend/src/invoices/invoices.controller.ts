@@ -1003,4 +1003,32 @@ export class InvoicesController {
     });
     res.send(xml);
   }
+
+  /** KSeF FA(3) XML for a Polish company to upload itself; rendered on demand like the UBL above. */
+  @Get(":id/ksef")
+  @UseGuards(JwtAuthGuard)
+  @ApiOperation({
+    summary: "Download an issued invoice as KSeF FA(3) XML (Poland)",
+    description:
+      "The structured invoice FA(3) the company uploads itself in the Ministry of Finance's " +
+      "Aplikacja Podatnika KSeF. Billanta does not send it. `ksef_number` (optional) is the KSeF " +
+      "number of the invoice a credit note corrects. 400 `ksef_poland_only` for a company whose " +
+      "tax country is not PL, `ksef_invoice_only` for proformas and quotes, and the generator's " +
+      "codes (`ksef_seller_nip_invalid`, `ksef_vat_rate_unsupported`, `ksef_exchange_rate_missing`, " +
+      "`ksef_corrected_invoice_missing`, `ksef_number_invalid`).",
+  })
+  async downloadKsef(
+    @Req() req: TenantScopedRequest,
+    @Param("id") id: string,
+    @Query("ksef_number") ksefNumber: string | undefined,
+    @Res() res: Response,
+  ): Promise<void> {
+    await assertInvoiceOpen(req.tenantDb!, id, req.user!);
+    const file = await this.invoicesService.generateInvoiceKsef(req.tenantDb!, req.user!.tenantId, id, ksefNumber?.trim() || undefined);
+    res.set({
+      "Content-Type": "application/xml",
+      "Content-Disposition": `attachment; filename="${file.filename}"`,
+    });
+    res.send(file.xml);
+  }
 }

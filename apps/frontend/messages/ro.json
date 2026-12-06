@@ -5808,7 +5808,8 @@
       "editAnyway": "Editați oricum",
       "markPaidShort": "Plătită",
       "viewPdf": "Deschide PDF",
-      "previewPdf": "Previzualizare PDF (ciornă, fără număr și cod QR de plată)"
+      "previewPdf": "Previzualizare PDF (ciornă, fără număr și cod QR de plată)",
+      "ksefHint": "Factura ca fișier FA(3). O încărcați singur în Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta nu o trimite în KSeF."
     },
     "confirm": {
       "back": "Înapoi",
@@ -5837,7 +5838,12 @@
       "editAnywayPlaceholder": "Motivul, de ex. o greșeală în adresă",
       "editAnywayNeedsReason": "Introduceți mai întâi un motiv",
       "bulkDeleteTitle": "Ștergeți {count, plural, one {# ciornă} few {# ciorne} other {# de ciorne}}?",
-      "bulkDeleteBody": "Ciornele șterse nu pot fi restaurate."
+      "bulkDeleteBody": "Ciornele șterse nu pot fi restaurate.",
+      "ksefTitle": "Corecție pentru KSeF",
+      "ksefBody": "O corecție în KSeF face trimitere la numărul KSeF al facturii corectate. Îl găsiți în Aplikacja Podatnika KSeF lângă factura inițială. Fără el, fișierul arată că factura a fost emisă în afara KSeF.",
+      "ksefNumber": "Numărul KSeF al facturii corectate (opțional)",
+      "ksefNumberInvalid": "Acesta nu pare un număr KSeF.",
+      "ksefDownload": "Descarcă"
     },
     "done": {
       "issued": "Document emis",

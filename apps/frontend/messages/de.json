@@ -5808,7 +5808,8 @@
       "editAnyway": "Trotzdem bearbeiten",
       "markPaidShort": "Bezahlt",
       "viewPdf": "PDF öffnen",
-      "previewPdf": "PDF-Vorschau (Entwurf, ohne Nummer und Zahlungs-QR)"
+      "previewPdf": "PDF-Vorschau (Entwurf, ohne Nummer und Zahlungs-QR)",
+      "ksefHint": "Die Rechnung als FA(3)-Datei. Sie laden sie selbst in der Aplikacja Podatnika KSeF hoch (Wczytaj fakturę). Billanta sendet sie nicht an KSeF."
     },
     "confirm": {
       "back": "Zurück",
@@ -5837,7 +5838,12 @@
       "editAnywayPlaceholder": "Grund, z. B. Tippfehler in der Adresse",
       "editAnywayNeedsReason": "Geben Sie zuerst einen Grund an",
       "bulkDeleteTitle": "{count, plural, one {# Entwurf} other {# Entwürfe}} löschen?",
-      "bulkDeleteBody": "Gelöschte Entwürfe lassen sich nicht wiederherstellen."
+      "bulkDeleteBody": "Gelöschte Entwürfe lassen sich nicht wiederherstellen.",
+      "ksefTitle": "Korrektur für KSeF",
+      "ksefBody": "Eine Korrektur in KSeF verweist auf die KSeF-Nummer der korrigierten Rechnung. Sie finden sie in der Aplikacja Podatnika KSeF bei der ursprünglichen Rechnung. Ohne sie gibt die Datei an, dass die Rechnung außerhalb von KSeF ausgestellt wurde.",
+      "ksefNumber": "KSeF-Nummer der korrigierten Rechnung (optional)",
+      "ksefNumberInvalid": "Das sieht nicht wie eine KSeF-Nummer aus.",
+      "ksefDownload": "Herunterladen"
     },
     "done": {
       "issued": "Beleg ausgestellt",

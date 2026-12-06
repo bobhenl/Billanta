@@ -5808,7 +5808,8 @@
       "editAnyway": "Все одно редагувати",
       "markPaidShort": "Оплачено",
       "viewPdf": "Відкрити PDF",
-      "previewPdf": "Попередній перегляд PDF (чернетка, без номера і QR-коду для оплати)"
+      "previewPdf": "Попередній перегляд PDF (чернетка, без номера і QR-коду для оплати)",
+      "ksefHint": "Рахунок як файл FA(3). Ви самі завантажуєте його в Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta не надсилає його до KSeF."
     },
     "confirm": {
       "back": "Назад",
@@ -5837,7 +5838,12 @@
       "editAnywayPlaceholder": "Причина зміни, напр. описка в адресі",
       "editAnywayNeedsReason": "Спершу напишіть причину зміни",
       "bulkDeleteTitle": "Видалити {count, plural, one {# чернетку} few {# чернетки} many {# чернеток} other {# чернетки}}?",
-      "bulkDeleteBody": "Видалені чернетки не можна відновити."
+      "bulkDeleteBody": "Видалені чернетки не можна відновити.",
+      "ksefTitle": "Коригування для KSeF",
+      "ksefBody": "Коригування в KSeF посилається на номер KSeF виправленого рахунку. Його можна знайти в Aplikacja Podatnika KSeF біля початкового рахунку. Без нього у файлі буде зазначено, що рахунок виставлено поза KSeF.",
+      "ksefNumber": "Номер KSeF виправленого рахунку (необов’язково)",
+      "ksefNumberInvalid": "Це не схоже на номер KSeF.",
+      "ksefDownload": "Завантажити"
     },
     "done": {
       "issued": "Документ виставлено",

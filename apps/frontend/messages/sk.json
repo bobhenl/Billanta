@@ -5808,7 +5808,8 @@
       "editAnyway": "Napriek tomu upraviť",
       "markPaidShort": "Uhradené",
       "viewPdf": "Otvoriť PDF",
-      "previewPdf": "Náhľad PDF (koncept, bez čísla a QR platby)"
+      "previewPdf": "Náhľad PDF (koncept, bez čísla a QR platby)",
+      "ksefHint": "Súbor faktúry v štruktúre FA(3). Nahráte ho sami v aplikácii Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta ho do KSeF neodosiela."
     },
     "confirm": {
       "back": "Späť",
@@ -5837,7 +5838,12 @@
       "editAnywayPlaceholder": "Dôvod úpravy, napr. preklep v adrese",
       "editAnywayNeedsReason": "Najprv napíšte dôvod úpravy",
       "bulkDeleteTitle": "Zmazať {count, plural, one {# koncept} few {# koncepty} other {# konceptov}}?",
-      "bulkDeleteBody": "Zmazané koncepty sa už nebudú dať obnoviť."
+      "bulkDeleteBody": "Zmazané koncepty sa už nebudú dať obnoviť.",
+      "ksefTitle": "Korekcia pre KSeF",
+      "ksefBody": "Korekcia v KSeF odkazuje na číslo KSeF opravovanej faktúry. Nájdete ho v aplikácii Aplikacja Podatnika KSeF pri pôvodnej faktúre. Bez neho súbor uvedie, že faktúra bola vystavená mimo KSeF.",
+      "ksefNumber": "Číslo KSeF opravovanej faktúry (nepovinné)",
+      "ksefNumberInvalid": "Toto nevyzerá ako číslo KSeF.",
+      "ksefDownload": "Stiahnuť"
     },
     "done": {
       "issued": "Doklad bol vystavený",
