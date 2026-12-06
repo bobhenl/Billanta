@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   EXTRA_PLAN_CURRENCIES,
   PROPOSED_PLAN_PRICES_MINOR,
@@ -9,6 +9,7 @@ import {
   eurEquivalentMinor,
   isNaturalPricePoint,
   offeredCardCurrency,
+  cardCurrencyOf,
   offeredPlanCurrencies,
 } from "./plan-currencies";
 import { PAID_PLANS, periodPriceMinor } from "./plans";
@@ -71,6 +72,15 @@ describe("proposed prices in more currencies", () => {
     expect(offeredCardCurrency("pln", {})).toBeNull();
     expect(offeredCardCurrency("pln", { PLAN_EXTRA_CURRENCIES: "1" })).toBe("PLN");
     expect(offeredCardCurrency("xyz", { PLAN_EXTRA_CURRENCIES: "1" })).toBeNull();
+  });
+
+  it("keep the currency of a subscription that already runs in one after the flag is turned off", () => {
+    vi.stubEnv("PLAN_EXTRA_CURRENCIES", "");
+    expect(offeredCardCurrency("pln")).toBeNull();
+    expect(cardCurrencyOf("pln")).toBe("PLN");
+    expect(cardCurrencyOf("eur")).toBe("EUR");
+    expect(cardCurrencyOf("jpy")).toBeNull();
+    vi.unstubAllEnvs();
   });
 
   it("price a card period in an extra currency from the proposal", () => {

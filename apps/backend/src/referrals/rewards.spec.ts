@@ -131,10 +131,23 @@ describe("stripeInvoiceReferralPayment", () => {
     expect(stripeInvoiceReferralPayment(invoice({ amount_paid: 5000 }))?.amountMinor).toBe(5000);
   });
 
+  it("leaves the add-on lines of a cycle invoice out of the amount", () => {
+    const plan = { amount: 28_900, metadata: {}, period: { start: 0, end: 365 * 86_400 } };
+    const byMeta = { amount: 7_100, metadata: { addon: "extra_user" }, period: { start: 0, end: 30 * 86_400 } };
+    const byProduct = { amount: 7_100, metadata: {}, pricing: { price_details: { product: "billanta_addon_company_slots" } } };
+    // Add-on first: the period still comes from the plan's line.
+    const one = stripeInvoiceReferralPayment(invoice({ amount_paid: 36_000, total_excluding_tax: 36_000, lines: { data: [byMeta, plan] } }));
+    expect(one).toEqual({ amountMinor: 28_900, currency: "CZK", longPeriod: true });
+    const two = stripeInvoiceReferralPayment(invoice({ amount_paid: 36_000, total_excluding_tax: 36_000, lines: { data: [plan, byProduct] } }));
+    expect(two?.amountMinor).toBe(28_900);
+    // Only add-ons on the invoice: nothing for the referrer.
+    expect(stripeInvoiceReferralPayment(invoice({ amount_paid: 7_100, total_excluding_tax: 7_100, lines: { data: [byMeta] } }))).toBeNull();
+  });
+
   it("skips prorations, zero invoices and unknown currencies", () => {
     expect(stripeInvoiceReferralPayment(invoice({ billing_reason: "subscription_update" }))).toBeNull();
     expect(stripeInvoiceReferralPayment(invoice({ amount_paid: 0 }))).toBeNull();
-    expect(stripeInvoiceReferralPayment(invoice({ currency: "usd" }))).toBeNull();
+    expect(stripeInvoiceReferralPayment(invoice({ currency: "jpy" }))).toBeNull();
   });
 
   it("counts an extra currency once the flag is on", () => {

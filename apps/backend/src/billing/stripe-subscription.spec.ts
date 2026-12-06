@@ -44,7 +44,7 @@ describe("stripeSubscriptionDetails", () => {
   });
 
   it("leaves out currencies and intervals we do not sell", () => {
-    const d = stripeSubscriptionDetails(sub({}, { price: { currency: "usd", recurring: { interval: "week" } } }));
+    const d = stripeSubscriptionDetails(sub({}, { price: { currency: "jpy", recurring: { interval: "week" } } }));
     expect(d.subscriptionCurrency).toBeNull();
     expect(d.subscriptionInterval).toBeNull();
   });

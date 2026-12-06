@@ -15,7 +15,7 @@ import { PLAN_PRICES_MINOR, periodPriceMinor, type PaidPlan, type PlanCurrency }
 export const EXTRA_PLAN_CURRENCIES = ["PLN", "HUF", "RON", "GBP", "CHF", "SEK", "NOK", "DKK", "USD"] as const;
 export type ExtraPlanCurrency = (typeof EXTRA_PLAN_CURRENCIES)[number];
 
-/** Units of the currency per 1 EUR used for the proposal (rounded mid-2026 ECB levels). Not used at runtime. */
+/** Units of the currency per 1 EUR the proposal was set from (rounded mid-2026 ECB levels). Referral credits for a payment in an extra currency use them too (referrals/rewards.ts). */
 export const REFERENCE_EUR_RATES: Record<ExtraPlanCurrency, number> = {
   PLN: 4.25,
   HUF: 395,
@@ -111,6 +111,16 @@ export type CardCurrency = PlanCurrency | ExtraPlanCurrency;
 export function offeredCardCurrency(raw: string | null | undefined, env: NodeJS.ProcessEnv = process.env): CardCurrency | null {
   const upper = (raw ?? "").trim().toUpperCase();
   return (offeredPlanCurrencies(env) as string[]).includes(upper) ? (upper as CardCurrency) : null;
+}
+
+/**
+ * `raw` as a currency a card subscription may already run in, whatever the
+ * flag says now. Turning PLAN_EXTRA_CURRENCIES off only stops new checkouts;
+ * a subscription started while it was on keeps its currency, its referral
+ * payments and its interval changes.
+ */
+export function cardCurrencyOf(raw: string | null | undefined): CardCurrency | null {
+  return offeredCardCurrency(raw, { PLAN_EXTRA_CURRENCIES: "1" });
 }
 
 export const isExtraPlanCurrency = (currency: string): currency is ExtraPlanCurrency => (EXTRA_PLAN_CURRENCIES as readonly string[]).includes(currency);

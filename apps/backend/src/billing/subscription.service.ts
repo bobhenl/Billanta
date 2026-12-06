@@ -15,7 +15,7 @@ import * as schema from "../../drizzle/schema";
 import { assertBusinessBuyer, businessBuyerStatus } from "./business-buyer";
 import { platformBillingEntity, proformaAmounts, proformaIdentifiers, proformaSpayd, type ProformaMonths } from "./bank-transfer";
 import { planSummary } from "./plan-access";
-import { cardPeriodPriceMinor, cardPricesMinor, isExtraPlanCurrency, offeredCardCurrency, type CardCurrency } from "./plan-currencies";
+import { cardPeriodPriceMinor, cardCurrencyOf, cardPricesMinor, isExtraPlanCurrency, offeredCardCurrency, type CardCurrency } from "./plan-currencies";
 import {
   BANK_TRANSFER_SURCHARGE_PERCENT,
   CARD_TRIAL_DAYS,
@@ -348,7 +348,7 @@ export class SubscriptionService {
     if (item.price.recurring?.interval === interval) throw new ConflictException("same_interval");
     const metaPlan = sub.metadata?.plan;
     const plan = isPaidPlan(metaPlan) ? metaPlan : t.subscriptionPlan;
-    const currency = offeredCardCurrency(item.price.currency);
+    const currency = cardCurrencyOf(item.price.currency);
     if (!isPaidPlan(plan) || !currency) throw new BadRequestException("subscription_not_changeable");
     const productOf = (i: Stripe.SubscriptionItem) => (typeof i.price.product === "string" ? i.price.product : i.price.product.id);
     // Stripe wants one interval per subscription, so add-on items move with the plan.

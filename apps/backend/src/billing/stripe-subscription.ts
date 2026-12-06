@@ -9,7 +9,7 @@ import {
   type PackKey,
   type RecurringAddonKey,
 } from "./plans";
-import { offeredCardCurrency } from "./plan-currencies";
+import { cardCurrencyOf } from "./plan-currencies";
 import type { SubscriptionDetails } from "./tenant-billing.repository";
 
 /**
@@ -59,7 +59,7 @@ export function stripeSubscriptionDetails(sub: Stripe.Subscription): Subscriptio
   const ended = sub.status === "canceled" || sub.status === "incomplete_expired";
   return {
     stripeSubscriptionId: sub.id,
-    subscriptionCurrency: offeredCardCurrency(currency),
+    subscriptionCurrency: cardCurrencyOf(currency),
     subscriptionPeriodEnd: periodEnd ? new Date(periodEnd * 1000) : null,
     subscriptionCancelAt: !ended && cancelAt ? new Date(cancelAt * 1000) : null,
     subscriptionInterval: interval === "month" ? "month" : interval === "year" ? "year" : null,
@@ -78,17 +78,29 @@ const LONG_PERIOD_SECONDS = 32 * 24 * 60 * 60;
  * invoice, a currency we don't price in. The amount is without VAT and never
  * more than what was actually charged. The period comes from the invoice
  * line, because `invoice.paid` can arrive before the checkout event that
- * stores the interval on the tenant.
+ * stores the interval on the tenant. Add-on lines (extra users…) on a cycle
+ * invoice are not the plan, so their share is left out of the amount.
  */
+function isAddonLine(line: Stripe.InvoiceLineItem): boolean {
+  if (line.metadata?.addon) return true;
+  const product = line.pricing?.price_details?.product;
+  const id = typeof product === "string" ? product : (product as { id?: string } | undefined)?.id;
+  return typeof id === "string" && id.startsWith("billanta_addon_");
+}
+
 export function stripeInvoiceReferralPayment(invoice: Stripe.Invoice): ReferralPayment | null {
   if (!invoice.billing_reason || !PLAN_PERIOD_REASONS.has(invoice.billing_reason)) return null;
-  const currency = offeredCardCurrency(invoice.currency);
+  const currency = cardCurrencyOf(invoice.currency);
   if (!currency) return null;
   const paid = invoice.amount_paid ?? 0;
   const net = invoice.total_excluding_tax ?? paid;
-  const amountMinor = Math.min(paid, net);
+  const lines = invoice.lines?.data ?? [];
+  const addonNet = lines.filter(isAddonLine).reduce((sum, l) => sum + (l.amount ?? 0), 0);
+  const charged = Math.min(paid, net);
+  // A coupon or VAT applies to the whole invoice, so the add-ons take their proportional share.
+  const amountMinor = addonNet > 0 && net > 0 ? Math.floor((charged * Math.max(0, net - addonNet)) / net) : charged;
   if (amountMinor <= 0) return null;
-  const period = invoice.lines?.data?.[0]?.period;
+  const period = (lines.find((l) => !isAddonLine(l)) ?? lines[0])?.period;
   const longPeriod = Boolean(period && period.end - period.start > LONG_PERIOD_SECONDS);
   return { amountMinor, currency, longPeriod };
 }
