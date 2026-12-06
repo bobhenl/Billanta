@@ -161,18 +161,19 @@ describe("SubscriptionService card subscription", () => {
     ]);
   });
 
-  it("switches a subscription in an extra currency at its proposed price, only with the flag", async () => {
+  // The flag only gates new checkouts: a subscription already sold in PLN
+  // keeps working after the flag is turned off.
+  it("switches a subscription in an extra currency at its proposed price, with or without the flag", async () => {
     const pln = live({ items: { data: [{ id: "si_1", current_period_end: 1_800_000_000, price: { currency: "pln", product: "prod_1", recurring: { interval: "month" } } }] } });
-    await expect(setup(pln).service.changeInterval({} as never, "tenant-1", "year")).rejects.toMatchObject({ message: "subscription_not_changeable" });
-    vi.stubEnv("PLAN_EXTRA_CURRENCIES", "1");
-    try {
-      const { service, stripe, db } = setup(pln);
-      await service.changeInterval(db as never, "tenant-1", "year");
-      const params = stripe.subscriptions.update.mock.calls[0][1] as { items: { price_data: { currency: string; unit_amount: number } }[] };
-      expect(params.items[0]!.price_data).toMatchObject({ currency: "pln", unit_amount: 4199 * 12 });
-    } finally {
-      vi.unstubAllEnvs();
-    }
+    const { service, stripe, db } = setup(pln);
+    await service.changeInterval(db as never, "tenant-1", "year");
+    const params = stripe.subscriptions.update.mock.calls[0][1] as { items: { price_data: { currency: string; unit_amount: number } }[] };
+    expect(params.items[0]!.price_data).toMatchObject({ currency: "pln", unit_amount: 4199 * 12 });
+  });
+
+  it("does not switch a subscription in a currency Billanta never offered", async () => {
+    const jpy = live({ items: { data: [{ id: "si_1", current_period_end: 1_800_000_000, price: { currency: "jpy", product: "prod_1", recurring: { interval: "month" } } }] } });
+    await expect(setup(jpy).service.changeInterval({} as never, "tenant-1", "year")).rejects.toMatchObject({ message: "subscription_not_changeable" });
   });
 
   it("refuses a checkout in an extra currency while the flag is off", async () => {
