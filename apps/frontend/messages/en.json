@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "Billanta",
-    "tagline": "Invoicing and accounting SaaS for Czech and Slovak businesses",
+    "tagline": "Online invoicing and accounting for businesses and freelancers",
     "readOnlyRole": "Your role is Read-only – you can view documents but not change them.",
     "readOnly": {
       "title": "You can only view this",
@@ -214,7 +214,7 @@
       "cta": "Create a free account"
     },
     "footer": {
-      "tagline": "Modern invoicing for Czech and Slovak businesses.",
+      "tagline": "Modern invoicing for businesses and freelancers.",
       "product": {
         "title": "Product",
         "features": "Features",
@@ -4302,7 +4302,9 @@
       "business_vat_check_unavailable": "We can't check the VAT ID in VIES right now. Please try again in a moment.",
       "pack_not_on_plan": "Your plan doesn't offer this pack.",
       "addon_not_on_plan": "Your plan doesn't offer this add-on.",
-      "addon_unchanged": "The subscription already has this quantity."
+      "addon_unchanged": "The subscription already has this quantity.",
+      "addon_needs_active_subscription": "More add-on units can be added once the trial is over and the subscription is being paid.",
+      "addon_payment_failed": "The card payment did not go through, so the add-on was not added. Check your card in the subscription portal."
     },
     "portalHint": "In the Stripe portal you can change your card or billing details and download invoices.",
     "sub": {

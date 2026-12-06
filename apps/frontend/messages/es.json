@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "Billanta",
-    "tagline": "SaaS de facturación y contabilidad para empresas checas y eslovacas",
+    "tagline": "Facturación y contabilidad online para empresas y autónomos",
     "readOnlyRole": "Su rol es de solo lectura – puede ver los documentos, pero no modificarlos.",
     "readOnly": {
       "title": "Solo puede ver este contenido",
@@ -214,7 +214,7 @@
       "cta": "Crear su cuenta"
     },
     "footer": {
-      "tagline": "Facturación moderna para empresas checas y eslovacas.",
+      "tagline": "Facturación moderna para empresas y autónomos.",
       "product": {
         "title": "Producto",
         "features": "Funciones",
@@ -4302,7 +4302,9 @@
       "business_vat_check_unavailable": "Ahora no podemos comprobar el NIF-IVA en VIES. Inténtalo de nuevo en un momento.",
       "pack_not_on_plan": "Tu plan no ofrece este paquete.",
       "addon_not_on_plan": "Tu plan no ofrece este complemento.",
-      "addon_unchanged": "La suscripción ya tiene esa cantidad."
+      "addon_unchanged": "La suscripción ya tiene esa cantidad.",
+      "addon_needs_active_subscription": "Podrá añadir más unidades del complemento cuando termine la prueba y la suscripción sea de pago.",
+      "addon_payment_failed": "El pago con tarjeta no se ha completado, así que no se ha añadido el complemento. Revise la tarjeta en el portal de suscripción."
     },
     "portalHint": "En el portal de Stripe puede cambiar su tarjeta o sus datos de facturación y descargar facturas.",
     "sub": {

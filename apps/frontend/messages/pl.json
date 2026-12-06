@@ -214,7 +214,7 @@
       "cta": "Załóż konto"
     },
     "footer": {
-      "tagline": "Nowoczesne fakturowanie dla czeskich i słowackich firm.",
+      "tagline": "Nowoczesne fakturowanie dla firm i przedsiębiorców.",
       "product": {
         "title": "Produkt",
         "features": "Funkcje",
@@ -4302,7 +4302,9 @@
       "business_vat_check_unavailable": "Nie możemy teraz sprawdzić numeru VAT w VIES. Spróbuj ponownie za chwilę.",
       "pack_not_on_plan": "Twój plan nie oferuje tego pakietu.",
       "addon_not_on_plan": "Twój plan nie oferuje tego dodatku.",
-      "addon_unchanged": "Subskrypcja ma już tę liczbę."
+      "addon_unchanged": "Subskrypcja ma już tę liczbę.",
+      "addon_needs_active_subscription": "Kolejne sztuki dodatku można dodać dopiero po okresie próbnym, gdy subskrypcja jest opłacana.",
+      "addon_payment_failed": "Płatność kartą nie przeszła, więc dodatek nie został dodany. Sprawdź kartę w portalu subskrypcji."
     },
     "portalHint": "W portalu Stripe możesz zmienić kartę lub dane rozliczeniowe i pobrać faktury.",
     "sub": {

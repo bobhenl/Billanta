@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "Billanta",
-    "tagline": "Számlázó és könyvelési szoftver cseh és szlovák vállalkozásoknak",
+    "tagline": "Online számlázás és könyvelés cégeknek és vállalkozóknak",
     "readOnlyRole": "Az Ön szerepköre: csak olvasás – a dokumentumokat megtekintheti, de nem módosíthatja.",
     "readOnly": {
       "title": "Ezt csak megtekintheti",
@@ -214,7 +214,7 @@
       "cta": "Fiók létrehozása"
     },
     "footer": {
-      "tagline": "Modern számlázás cseh és szlovák vállalkozásoknak.",
+      "tagline": "Modern számlázás cégeknek és vállalkozóknak.",
       "product": {
         "title": "Termék",
         "features": "Funkciók",
@@ -4302,7 +4302,9 @@
       "business_vat_check_unavailable": "Az adószámot most nem tudjuk ellenőrizni a VIES-ben. Próbálja újra kicsit később.",
       "pack_not_on_plan": "Az Ön csomagja nem kínálja ezt a csomagot.",
       "addon_not_on_plan": "Az Ön csomagja nem kínálja ezt a kiegészítőt.",
-      "addon_unchanged": "Az előfizetésben már ennyi van."
+      "addon_unchanged": "Az előfizetésben már ennyi van.",
+      "addon_needs_active_subscription": "További kiegészítő egységeket csak a próbaidő után lehet hozzáadni, amikor az előfizetés fizetős.",
+      "addon_payment_failed": "A kártyás fizetés nem sikerült, ezért a kiegészítőt nem adtuk hozzá. Ellenőrizze a kártyát az előfizetési portálon."
     },
     "portalHint": "A Stripe portálon módosíthatja a kártyáját vagy a számlázási adatait, és letöltheti a számlákat.",
     "sub": {

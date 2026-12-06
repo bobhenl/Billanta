@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "Billanta",
-    "tagline": "Fakturační a účetní SaaS pro české a slovenské podnikatele",
+    "tagline": "Fakturace a účetnictví online pro firmy a podnikatele",
     "readOnlyRole": "Máte roli Jen čtení – doklady můžete prohlížet, ale ne měnit.",
     "readOnly": {
       "title": "Tady můžete jen prohlížet",
@@ -214,7 +214,7 @@
       "cta": "Založit účet zdarma"
     },
     "footer": {
-      "tagline": "Moderní fakturace pro české a slovenské firmy.",
+      "tagline": "Moderní fakturace pro firmy a podnikatele.",
       "product": {
         "title": "Produkt",
         "features": "Funkce",
@@ -4302,7 +4302,9 @@
       "business_vat_check_unavailable": "DIČ teď nejde ověřit v registru VIES. Zkuste to prosím za chvíli.",
       "pack_not_on_plan": "Tento balíček váš tarif nenabízí.",
       "addon_not_on_plan": "Tento doplněk váš tarif nenabízí.",
-      "addon_unchanged": "Předplatné už tento počet má."
+      "addon_unchanged": "Předplatné už tento počet má.",
+      "addon_needs_active_subscription": "Další kusy doplňku jdou přidat až po skončení zkušební doby, kdy předplatné běží a platí se.",
+      "addon_payment_failed": "Platba kartou neprošla, doplněk jsme nepřidali. Zkontrolujte kartu v portálu předplatného."
     },
     "portalHint": "V portálu Stripe změníte kartu nebo fakturační údaje a stáhnete faktury.",
     "sub": {

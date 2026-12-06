@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "Billanta",
-    "tagline": "Software de facturare și contabilitate pentru firme din Cehia și Slovacia",
+    "tagline": "Facturare și contabilitate online pentru firme și liber-profesioniști",
     "readOnlyRole": "Rolul dumneavoastră este Doar citire – puteți vizualiza documentele, dar nu le puteți modifica.",
     "readOnly": {
       "title": "Puteți doar vizualiza",
@@ -214,7 +214,7 @@
       "cta": "Creați-vă contul"
     },
     "footer": {
-      "tagline": "Facturare modernă pentru firmele din Cehia și Slovacia.",
+      "tagline": "Facturare modernă pentru firme și liber-profesioniști.",
       "product": {
         "title": "Produs",
         "features": "Funcții",
@@ -4302,7 +4302,9 @@
       "business_vat_check_unavailable": "Nu putem verifica acum codul de TVA în VIES. Încearcă din nou peste puțin timp.",
       "pack_not_on_plan": "Planul tău nu oferă acest pachet.",
       "addon_not_on_plan": "Planul tău nu oferă acest supliment.",
-      "addon_unchanged": "Abonamentul are deja această cantitate."
+      "addon_unchanged": "Abonamentul are deja această cantitate.",
+      "addon_needs_active_subscription": "Puteți adăuga mai multe unități ale suplimentului abia după perioada de probă, când abonamentul se plătește.",
+      "addon_payment_failed": "Plata cu cardul nu a reușit, așa că suplimentul nu a fost adăugat. Verificați cardul în portalul abonamentului."
     },
     "portalHint": "În portalul Stripe puteți schimba cardul sau datele de facturare și puteți descărca facturile.",
     "sub": {

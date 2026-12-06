@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "Billanta",
-    "tagline": "SaaS di fatturazione e contabilità per le imprese ceche e slovacche",
+    "tagline": "Fatturazione e contabilità online per imprese e professionisti",
     "readOnlyRole": "Il Suo ruolo è Sola lettura – può visualizzare i documenti ma non modificarli.",
     "readOnly": {
       "title": "Può solo visualizzare",
@@ -214,7 +214,7 @@
       "cta": "Crea il Suo account"
     },
     "footer": {
-      "tagline": "Fatturazione moderna per le imprese ceche e slovacche.",
+      "tagline": "Fatturazione moderna per imprese e professionisti.",
       "product": {
         "title": "Prodotto",
         "features": "Funzionalità",
@@ -4302,7 +4302,9 @@
       "business_vat_check_unavailable": "Ora non riusciamo a verificare la partita IVA su VIES. Riprova tra poco.",
       "pack_not_on_plan": "Il tuo piano non offre questo pacchetto.",
       "addon_not_on_plan": "Il tuo piano non offre questo componente aggiuntivo.",
-      "addon_unchanged": "L'abbonamento ha già questa quantità."
+      "addon_unchanged": "L'abbonamento ha già questa quantità.",
+      "addon_needs_active_subscription": "Altre unità del componente aggiuntivo si possono aggiungere solo dopo la prova, quando l'abbonamento è a pagamento.",
+      "addon_payment_failed": "Il pagamento con carta non è andato a buon fine, quindi il componente aggiuntivo non è stato aggiunto. Controlli la carta nel portale dell'abbonamento."
     },
     "portalHint": "Nel portale Stripe può cambiare la carta o i dati di fatturazione e scaricare le fatture.",
     "sub": {

@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "Billanta",
-    "tagline": "Logiciel de facturation et de comptabilité pour les entreprises tchèques et slovaques",
+    "tagline": "Facturation et comptabilité en ligne pour les entreprises et les indépendants",
     "readOnlyRole": "Votre rôle est Lecture seule – vous pouvez consulter les documents, mais pas les modifier.",
     "readOnly": {
       "title": "Vous pouvez uniquement consulter",
@@ -214,7 +214,7 @@
       "cta": "Créer votre compte"
     },
     "footer": {
-      "tagline": "La facturation moderne pour les entreprises tchèques et slovaques.",
+      "tagline": "La facturation moderne pour les entreprises et les indépendants.",
       "product": {
         "title": "Produit",
         "features": "Fonctionnalités",
@@ -4302,7 +4302,9 @@
       "business_vat_check_unavailable": "Impossible de vérifier le numéro de TVA dans VIES pour le moment. Réessayez dans un instant.",
       "pack_not_on_plan": "Votre formule ne propose pas ce pack.",
       "addon_not_on_plan": "Votre formule ne propose pas cette option.",
-      "addon_unchanged": "L'abonnement a déjà cette quantité."
+      "addon_unchanged": "L'abonnement a déjà cette quantité.",
+      "addon_needs_active_subscription": "Vous pourrez ajouter d'autres unités de l'option une fois l'essai terminé et l'abonnement payant.",
+      "addon_payment_failed": "Le paiement par carte a échoué, l'option n'a donc pas été ajoutée. Vérifiez votre carte dans le portail d'abonnement."
     },
     "portalHint": "Dans le portail Stripe, vous pouvez changer de carte ou de coordonnées de facturation et télécharger vos factures.",
     "sub": {

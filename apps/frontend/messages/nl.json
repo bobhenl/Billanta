@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "Billanta",
-    "tagline": "Facturatie- en boekhoudsoftware voor Tsjechische en Slowaakse ondernemers",
+    "tagline": "Online facturatie en boekhouding voor bedrijven en zzp'ers",
     "readOnlyRole": "Je rol is Alleen lezen – je kunt documenten bekijken, maar niet wijzigen.",
     "readOnly": {
       "title": "Je kunt dit alleen bekijken",
@@ -214,7 +214,7 @@
       "cta": "Maak je account aan"
     },
     "footer": {
-      "tagline": "Moderne facturatie voor Tsjechische en Slowaakse bedrijven.",
+      "tagline": "Moderne facturatie voor bedrijven en zzp'ers.",
       "product": {
         "title": "Product",
         "features": "Functies",
@@ -4302,7 +4302,9 @@
       "business_vat_check_unavailable": "We kunnen het btw-nummer nu niet in VIES controleren. Probeer het zo opnieuw.",
       "pack_not_on_plan": "Uw abonnement biedt deze bundel niet.",
       "addon_not_on_plan": "Uw abonnement biedt deze extra niet.",
-      "addon_unchanged": "Het abonnement heeft dit aantal al."
+      "addon_unchanged": "Het abonnement heeft dit aantal al.",
+      "addon_needs_active_subscription": "Extra eenheden van een add-on kunt u pas toevoegen na de proefperiode, als het abonnement betaald wordt.",
+      "addon_payment_failed": "De kaartbetaling is mislukt, dus de add-on is niet toegevoegd. Controleer uw kaart in het abonnementsportaal."
     },
     "portalHint": "In het Stripe-portaal kun je je kaart of factuurgegevens wijzigen en facturen downloaden.",
     "sub": {

@@ -1,7 +1,7 @@
 {
   "app": {
     "name": "Billanta",
-    "tagline": "Rechnungs- und Buchhaltungssoftware für Unternehmen in Tschechien und der Slowakei",
+    "tagline": "Rechnungen und Buchhaltung online für Unternehmen und Selbstständige",
     "readOnlyRole": "Ihre Rolle ist „Nur lesen“ – Sie können Belege ansehen, aber nicht ändern.",
     "readOnly": {
       "title": "Sie haben nur Leserechte",
@@ -214,7 +214,7 @@
       "cta": "Konto erstellen"
     },
     "footer": {
-      "tagline": "Moderne Rechnungsstellung für Unternehmen in Tschechien und der Slowakei.",
+      "tagline": "Moderne Rechnungsstellung für Unternehmen und Selbstständige.",
       "product": {
         "title": "Produkt",
         "features": "Funktionen",
@@ -4302,7 +4302,9 @@
       "business_vat_check_unavailable": "Die USt-IdNr. lässt sich gerade nicht in VIES prüfen. Bitte versuchen Sie es gleich noch einmal.",
       "pack_not_on_plan": "Ihr Tarif bietet dieses Paket nicht an.",
       "addon_not_on_plan": "Ihr Tarif bietet diese Zusatzoption nicht an.",
-      "addon_unchanged": "Das Abo hat bereits diese Anzahl."
+      "addon_unchanged": "Das Abo hat bereits diese Anzahl.",
+      "addon_needs_active_subscription": "Weitere Einheiten eines Zusatzpakets lassen sich erst nach der Testphase hinzufügen, wenn das Abo bezahlt wird.",
+      "addon_payment_failed": "Die Kartenzahlung ist fehlgeschlagen, das Zusatzpaket wurde nicht hinzugefügt. Prüfen Sie Ihre Karte im Abo-Portal."
     },
     "portalHint": "Im Stripe-Portal können Sie Karte oder Rechnungsdaten ändern und Rechnungen herunterladen.",
     "sub": {
