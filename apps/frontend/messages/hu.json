@@ -12290,7 +12290,7 @@
           "A szponzorok, partnerek és ügyfelek rendes számlát kérnek QR-fizetési kóddal.",
           "A platformokról érkező bevétel számla nélkül jön, de ugyanúgy nyilván kell tartani."
         ],
-        "note": "A Tebex- és BuiltByBit-kifizetések importja előkészületben van."
+        "note": "A Billanta beolvassa a Tebex, BuiltByBit, Paddle vagy Gumroad kifizetéseit az exportjukból, és elkészíti belőlük a bizonylatokat."
       },
       "faq": [
         {

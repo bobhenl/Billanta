@@ -12290,7 +12290,7 @@
           "Sponsorii, partenerii și clienții vor o factură corectă cu cod QR de plată.",
           "Veniturile din platforme vin fără factură, dar trebuie totuși evidențiate."
         ],
-        "note": "Un import al plăților din Tebex și BuiltByBit este în pregătire."
+        "note": "Billanta citește plățile din Tebex, BuiltByBit, Paddle sau Gumroad din exportul lor și pregătește documentele."
       },
       "faq": [
         {

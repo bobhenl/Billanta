@@ -12290,7 +12290,7 @@
           "Sponsoren, Partner und Kunden wollen eine ordentliche Rechnung mit QR-Zahlungscode.",
           "Einnahmen von Plattformen kommen ohne Rechnung, müssen aber trotzdem erfasst werden."
         ],
-        "note": "Ein Import von Tebex- und BuiltByBit-Auszahlungen ist in Vorbereitung."
+        "note": "Billanta liest Auszahlungen von Tebex, BuiltByBit, Paddle oder Gumroad aus deren Export und bereitet die Belege vor."
       },
       "faq": [
         {

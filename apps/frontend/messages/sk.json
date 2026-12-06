@@ -12293,7 +12293,7 @@
           "Sponzori, partneri a klienti chcú riadnu faktúru s QR platbou.",
           "Príjmy z platforiem prichádzajú bez faktúry, ale evidovať sa musia rovnako."
         ],
-        "note": "Import výplat z Tebexu a BuiltByBitu pripravujeme."
+        "note": "Výplaty z Tebexu, BuiltByBitu, Paddlu alebo Gumroadu Billanta načíta z exportu a pripraví z nich doklady."
       },
       "faq": [
         {

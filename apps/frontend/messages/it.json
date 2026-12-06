@@ -12290,7 +12290,7 @@
           "Sponsor, partner e clienti vogliono una fattura regolare con codice QR di pagamento.",
           "I ricavi dalle piattaforme arrivano senza fattura, ma vanno comunque registrati."
         ],
-        "note": "Un’importazione dei pagamenti di Tebex e BuiltByBit è in preparazione."
+        "note": "Billanta legge i pagamenti di Tebex, BuiltByBit, Paddle o Gumroad dal loro export e prepara i documenti."
       },
       "faq": [
         {

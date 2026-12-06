@@ -12290,7 +12290,7 @@
           "Sponsorzy, partnerzy i klienci chcą porządnej faktury z kodem QR do płatności.",
           "Przychody z platform przychodzą bez faktury, ale i tak trzeba je ewidencjonować."
         ],
-        "note": "Import wypłat z Tebexa i BuiltByBit jest w przygotowaniu."
+        "note": "Billanta wczytuje wypłaty z Tebex, BuiltByBit, Paddle lub Gumroad z ich eksportu i przygotowuje z nich dokumenty."
       },
       "faq": [
         {

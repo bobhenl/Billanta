@@ -12290,7 +12290,7 @@
           "Sponzoři, partneři a klienti chtějí řádnou fakturu s QR platbou.",
           "Příjmy z platforem chodí bez faktury, ale evidovat se musí stejně."
         ],
-        "note": "Import výplat z Tebexu a BuiltByBitu připravujeme."
+        "note": "Výplaty z Tebexu, BuiltByBitu, Paddlu nebo Gumroadu Billanta načte z exportu a připraví z nich doklady."
       },
       "faq": [
         {

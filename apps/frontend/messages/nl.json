@@ -12290,7 +12290,7 @@
           "Sponsors, partners en klanten willen een nette factuur met een QR-betaalcode.",
           "Inkomsten van platforms komen zonder factuur, maar moeten toch worden vastgelegd."
         ],
-        "note": "Een import van uitbetalingen van Tebex en BuiltByBit is in voorbereiding."
+        "note": "Billanta leest uitbetalingen van Tebex, BuiltByBit, Paddle of Gumroad uit hun export en maakt de documenten klaar."
       },
       "faq": [
         {

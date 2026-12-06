@@ -12290,7 +12290,7 @@
           "Sponsors, partners and clients want a proper invoice with a QR payment code.",
           "Income from platforms comes without an invoice, but it still has to be recorded."
         ],
-        "note": "An import of Tebex and BuiltByBit payouts is in the works."
+        "note": "Billanta reads payouts from Tebex, BuiltByBit, Paddle or Gumroad from their export and prepares the documents."
       },
       "faq": [
         {
