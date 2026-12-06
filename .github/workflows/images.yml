@@ -26,6 +26,8 @@ env:
   NEXT_PUBLIC_EXTRA_LOCALES: ${{ vars.NEXT_PUBLIC_EXTRA_LOCALES || 'all' }}
   # Community Discord invite; empty hides the footer link (lib/site.ts).
   NEXT_PUBLIC_DISCORD_INVITE_URL: ${{ vars.NEXT_PUBLIC_DISCORD_INVITE_URL || '' }}
+  # '1' shows plan prices in the extra currencies (lib/plan-currencies.ts). Set PLAN_EXTRA_CURRENCIES=1 in the backend .env together with it.
+  NEXT_PUBLIC_PLAN_EXTRA_CURRENCIES: ${{ vars.NEXT_PUBLIC_PLAN_EXTRA_CURRENCIES || '' }}
 
 jobs:
   build:
@@ -64,6 +66,7 @@ jobs:
             NEXT_PUBLIC_CONTACT_EMAIL=${{ env.NEXT_PUBLIC_CONTACT_EMAIL }}
             NEXT_PUBLIC_EXTRA_LOCALES=${{ env.NEXT_PUBLIC_EXTRA_LOCALES }}
             NEXT_PUBLIC_DISCORD_INVITE_URL=${{ env.NEXT_PUBLIC_DISCORD_INVITE_URL }}
+            NEXT_PUBLIC_PLAN_EXTRA_CURRENCIES=${{ env.NEXT_PUBLIC_PLAN_EXTRA_CURRENCIES }}
           labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
           tags: |
             ${{ env.REGISTRY }}/billanta-${{ matrix.name }}:${{ github.sha }}
