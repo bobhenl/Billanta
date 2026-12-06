@@ -8,7 +8,7 @@ import { createInvoiceSchema, updateInvoiceSchema } from "../invoices/dto/create
 import { computeInvoiceTotal, round2 } from "../invoices/invoice-total.util";
 import { InvoicesService } from "../invoices/invoices.service";
 import type { AppModule } from "../tenants/modules";
-import { buildBankTransactions, buildDemoDataset, type DemoInvoice, type DemoKind, type DemoLanguage, type SeededInvoice } from "./dataset";
+import { buildBankTransactions, buildDemoDataset, type AnyDemoKind, type DemoInvoice, type DemoLanguage, type DemoSupplier, type SeededInvoice } from "./dataset";
 
 type TenantDb = PostgresJsDatabase<typeof schema>;
 
@@ -36,8 +36,27 @@ export class DemoSeedService {
     });
   }
 
-  async seed(tenantId: string, userId: string, kind: DemoKind, language: DemoLanguage, now = new Date()): Promise<void> {
-    const ds = buildDemoDataset(kind, now, language);
+  /**
+   * The tax country of a pack demo. create_demo_tenant (0068) predates
+   * tenants.country, so the insert trigger makes every demo Czech; the
+   * owner may change country, home currency and the extra IDs before the
+   * first issued invoice, and so does the seeder, through RLS. CZ / SK
+   * demos are left to the trigger.
+   */
+  async setCountry(tenantId: string, userId: string, supplier: DemoSupplier): Promise<void> {
+    if (supplier.country === "CZ" || supplier.country === "SK") return;
+    await this.dbService.sql.begin(async (tx) => {
+      await tx`SELECT set_config('app.current_tenant_id', ${tenantId}, true)`;
+      await tx`SELECT set_config('app.current_user_id', ${userId}, true)`;
+      await drizzleTx(tx, schema)
+        .update(schema.tenants)
+        .set({ country: supplier.country, homeCurrency: supplier.home, taxIds: supplier.taxIds ?? {} })
+        .where(eq(schema.tenants.id, tenantId));
+    });
+  }
+
+  async seed(tenantId: string, userId: string, kind: AnyDemoKind, language: DemoLanguage, now = new Date(), country?: string): Promise<void> {
+    const ds = buildDemoDataset(kind, now, language, country);
     await this.dbService.sql.begin(async (tx) => {
       await tx`SELECT set_config('app.current_tenant_id', ${tenantId}, true)`;
       await tx`SELECT set_config('app.current_user_id', ${userId}, true)`;
@@ -135,7 +154,7 @@ export class DemoSeedService {
         });
       }
 
-      const statement = buildBankTransactions(kind, now, seeded, ds.language);
+      const statement = buildBankTransactions(ds.supplier, now, seeded, ds.language);
       if (statement.length > 0) {
         const [imp] = await db
           .insert(schema.bankStatementImports)

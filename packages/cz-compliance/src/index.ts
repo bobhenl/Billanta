@@ -53,6 +53,7 @@ export * from './countries/index.js';
 export * from './tenant-country.js';
 export * from './country-profile.js';
 export * from './document-languages.js';
+export * from './country-samples.js';
 export * from './epc-qr.js';
 export * from './vault/confidential.js';
 export * from './client-link-key.js';

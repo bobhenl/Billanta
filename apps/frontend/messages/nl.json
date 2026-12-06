@@ -7610,7 +7610,7 @@
       "busy": "De dienst is nu druk bezet. Probeer het zo meteen opnieuw, of maak een gratis account."
     },
     "setup": {
-      "title": "Twee korte vragen",
+      "title": "Een paar korte vragen",
       "lead": "We tonen alleen de velden die je echt nodig hebt. Je kunt dit altijd aanpassen.",
       "q1": "Als wie factureer je?",
       "q2": "Wat factureer je?",
@@ -7630,6 +7630,10 @@
         "oneoff": {
           "title": "Eenmalig / particulier",
           "text": "Alleen het nodige, zonder ondernemingsnummer van de klant"
+        },
+        "regular": {
+          "title": "Gewone factuur",
+          "text": "Zonder omzetbelasting, voor bedrijven en particulieren"
         }
       },
       "billing": {
@@ -7640,7 +7644,21 @@
       "skip": "Overslaan en alle velden tonen",
       "current": "Instelling:",
       "change": "Wijzigen",
-      "showAll": "Alle velden"
+      "showAll": "Alle velden",
+      "q0": "Waar is uw bedrijf geregistreerd?",
+      "packUseCases": {
+        "freelancer": {
+          "title": "Niet geregistreerd voor {tax}",
+          "text": "Zonder {tax} – voor zzp'ers en bedrijven"
+        },
+        "vat": {
+          "title": "Geregistreerd voor {tax}",
+          "text": "{tax} per tarief ({rates}) en uw belastingnummer"
+        },
+        "foreign": {
+          "text": "In het Engels, met IBAN en SWIFT voor een betaling uit het buitenland"
+        }
+      }
     },
     "placeholders": {
       "hours": "Bijv. Webontwikkeling – september",
@@ -7787,7 +7805,12 @@
     "moreDoc": "Documenttype en betaalmethode",
     "addNote": "Notitie aan de factuur toevoegen",
     "quantityLess": "Eén minder",
-    "quantityMore": "Eén meer"
+    "quantityMore": "Eén meer",
+    "pack": {
+      "note": "Een factuur uit {country}: in {currency}, met de belastingtarieven en nummers van dat land.",
+      "localAccount": "Rekeningnummer",
+      "localAccountHint": "Zoals uw klanten het kennen, bv. sort code en rekeningnummer, of routing number en rekeningnummer."
+    }
   },
   "publicProfile": {
     "services": "Diensten",
@@ -11112,6 +11135,14 @@
       "sk_vat_freelancer": {
         "title": "Slowaakse zelfstandige, btw-plichtig",
         "description": "Een elektricien met btw, verlegging van btw bij bouwwerken voor bedrijven."
+      },
+      "intl_company": {
+        "title": "Bedrijf in {country}",
+        "description": "Een klein bedrijf met lokale belastingtarieven, facturen in lokale valuta, klanten in binnen- en buitenland."
+      },
+      "intl_freelancer": {
+        "title": "Zzp'er in {country}",
+        "description": "Een eenmanszaak onder de registratiegrens, eenvoudige facturen in lokale valuta."
       }
     },
     "country": {
@@ -11153,7 +11184,8 @@
       "demo_capacity": "Er draaien nu te veel demo's. Probeer het zo meteen opnieuw.",
       "demo_unavailable": "De demo kon nu niet worden ingericht. Probeer het opnieuw.",
       "rate_limited": "Te veel pogingen. Probeer het over een paar minuten opnieuw.",
-      "invalid_role": "Deze rol kun je in de demo niet proberen."
+      "invalid_role": "Deze rol kun je in de demo niet proberen.",
+      "invalid_country": "De demo is nu niet beschikbaar voor dit land."
     },
     "roles": {
       "owner": {
@@ -11182,7 +11214,8 @@
       "countryTitle": "Land",
       "countryHint": "Het land bepaalt de munt, de btw-tarieven, de registers en hoe documenten eruitzien.",
       "quickStart": "Start de lesdemo",
-      "customize": "Demo-instellingen wijzigen"
+      "customize": "Demo-instellingen wijzigen",
+      "packHint": "De bedrijven in {country} zijn verzonnen. Valuta, belastingtarieven en nummers volgen de regels van dat land."
     },
     "transfer": {
       "title": "Je werk uit de demo overnemen?",
@@ -11761,7 +11794,9 @@
         "q": "En de persoonsgegevens van de leerlingen?",
         "a": "Om te oefenen zijn er geen nodig. Leerlingen komen in een klas met alleen de klascode en een bijnaam, zonder e-mail of wachtwoord. De bedrijven en klanten zijn verzonnen, en oefenbedrijven worden 30 dagen na het einde van de klas verwijderd."
       }
-    ]
+    ],
+    "otherCountries": "De demo heeft ook bedrijven uit {countries}, met hun valuta, belastingtarieven en bedrijfsnummers. De opdrachten uit de lessen werken daar ook, behalve die over Tsjechische en Slowaakse regels.",
+    "otherCountriesLink": "Kies een land in de demo"
   },
   "creators": {
     "seoTitle": "Factureren voor creators en influencers – merken, bureaus, euro's",
@@ -16394,5 +16429,106 @@
       "party_vat_missing": "{party}: het btw-nummer ontbreekt (in Italië de 11-cijferige Partita IVA).",
       "party_tax_id_missing": "{party}: geen btw-nummer en geen bedrijfsnummer (CUI)."
     }
+  },
+  "countrySample": {
+    "title": "Voorbeeldfactuur voor andere landen",
+    "lead": "Kies een land en zie hoe een factuur daar eruitziet: valuta, belastingtarieven, nummers en verplichte gegevens. De gegevens zijn verzonnen.",
+    "country": "Land",
+    "docTitle": "Factuur",
+    "number": "Nummer",
+    "supplier": "Leverancier",
+    "customer": "Klant",
+    "issueDate": "Factuurdatum",
+    "dueDate": "Vervaldatum",
+    "description": "Omschrijving",
+    "quantity": "Aantal",
+    "unitPrice": "Prijs per stuk",
+    "amount": "Bedrag",
+    "subtotal": "Totaal excl. {tax}",
+    "taxAmount": "{tax} {rate}%",
+    "total": "Te betalen",
+    "taxFallback": "belasting",
+    "noRate": "{country} heeft geen landelijk tarief, dus het voorbeeld toont geen belasting. Het tarief hangt af van de staat of regio.",
+    "payTo": "Betalen aan",
+    "lines": {
+      "design": "Websiteontwerp",
+      "development": "Ontwikkeling",
+      "hosting": "Hosting voor 12 maanden"
+    },
+    "requiredTitle": "Wat een factuur in {country} moet vermelden",
+    "fields": {
+      "invoice_number": "Uniek factuurnummer",
+      "issue_date": "Factuurdatum",
+      "supply_date": "Leverdatum",
+      "due_date": "Vervaldatum",
+      "supplier_name": "Naam leverancier",
+      "supplier_address": "Adres leverancier",
+      "supplier_company_id": "Registratienummer leverancier",
+      "supplier_vat_id": "{tax}-nummer leverancier",
+      "supplier_tax_id": "Belastingnummer leverancier",
+      "customer_name": "Naam klant",
+      "customer_address": "Adres klant",
+      "customer_vat_id": "{tax}-nummer klant",
+      "line_description": "Omschrijving van goederen of diensten",
+      "line_quantity": "Aantal",
+      "line_unit_price": "Prijs per eenheid",
+      "tax_rate_per_line": "{tax}-tarief per regel",
+      "tax_amount_per_rate": "{tax}-bedrag per tarief",
+      "total_with_tax": "Totaal incl. {tax}",
+      "tax_in_local_currency": "{tax} in lokale valuta",
+      "document_title": "Titel van het document (bv. \"Tax invoice\")"
+    },
+    "when": {
+      "tax_registered": "als u voor {tax} geregistreerd bent",
+      "b2b": "bij zakelijke klanten",
+      "cross_border": "bij grensoverschrijdende leveringen",
+      "above_simplified_threshold": "boven de grens voor een vereenvoudigde factuur"
+    },
+    "gapless": "Factuurnummers moeten een doorlopende reeks zonder gaten vormen.",
+    "unique": "Elke factuur heeft een uniek nummer nodig; de reeks mag gaten hebben.",
+    "retention": "Bewaar facturen {years, plural, one {# jaar} other {# jaar}}.",
+    "simplified": "Onder {amount} volstaat een vereenvoudigde factuur.",
+    "smallBusiness": "Met een omzet onder {amount} per jaar hoeft u zich niet voor {tax} te registreren.",
+    "homeCurrency": "Vermeld op een factuur in een andere valuta de {tax} ook in {currency}.",
+    "cta": "Factuur maken voor {country}",
+    "disclaimer": "De regels zijn een samenvatting, gecontroleerd op {date}. Geen belastingadvies.",
+    "more": "Meer over factureren in {country}"
+  },
+  "countryLanding": {
+    "metaTitle": "Factureren in {country}: {tax}, valuta en verplichte gegevens",
+    "metaDescription": "Wat een factuur in {country} moet vermelden, de {tax}-tarieven, bedrijfsnummers en een voorbeeldfactuur in {currency}.",
+    "eyebrow": "Factureren per land",
+    "title": "Factureren in {country}",
+    "lead": "Een samenvatting van de factuurregels in {country}: de valuta, {tax}-tarieven, de nummers van een bedrijf en wat op elke factuur moet staan. Hieronder een voorbeeldfactuur met verzonnen gegevens.",
+    "glanceTitle": "In het kort",
+    "currency": "Valuta",
+    "taxRates": "{tax}-tarieven",
+    "noNationalRate": "Geen landelijk tarief, de staat of regio bepaalt het",
+    "noTax": "Geen btw of omzetbelasting",
+    "ids": "Bedrijfs- en belastingnummers",
+    "registration": "Registratiegrens voor {tax}",
+    "dateFormat": "Datumnotatie",
+    "einvoicingTitle": "E-facturatie",
+    "einvoicingFrom": "{scope}: {model}, vanaf {from}",
+    "einvoicingInForce": "{scope}: {model}, al van kracht",
+    "scope": {
+      "b2g": "Facturen aan overheden",
+      "b2b": "Facturen tussen bedrijven",
+      "b2c": "Facturen aan consumenten"
+    },
+    "model": {
+      "post_audit": "een gestructureerde e-factuur die de fiscus later kan controleren",
+      "clearance": "de belastingdienst moet elke factuur eerst goedkeuren",
+      "real_time_reporting": "factuurgegevens worden doorlopend aan de belastingdienst gemeld",
+      "peppol_exchange": "e-facturen gaan via het Peppol-netwerk"
+    },
+    "sampleTitle": "Voorbeeldfactuur",
+    "doesTitle": "Wat Billanta doet in {country}",
+    "does": "U maakt facturen in {currency} met de {tax}-tarieven van {country}, uw bedrijfsnummers en betaalgegevens, en downloadt ze als pdf.",
+    "notTitle": "Wat Billanta niet doet in {country}",
+    "notFiling": "Het dient geen {tax}-aangiften, inkomstenbelastingaangiften of andere formulieren in bij de belastingdienst in {country}.",
+    "notSubmit": "Het stuurt geen facturen naar een overheidsplatform voor e-facturen en meldt ze niet aan de belastingdienst.",
+    "notAdvice": "Het vervangt geen boekhouder. De regels op deze pagina zijn een samenvatting, geen belastingadvies.",
+    "ctaDemo": "Probeer de demo als bedrijf in {country}"
   }
 }

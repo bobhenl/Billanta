@@ -7610,7 +7610,7 @@
       "busy": "Le service est saturé pour le moment. Réessayez dans un instant ou créez un compte gratuit."
     },
     "setup": {
-      "title": "Deux questions rapides",
+      "title": "Quelques questions rapides",
       "lead": "Nous n’afficherons que les champs dont vous avez vraiment besoin. Vous pouvez modifier ce choix à tout moment.",
       "q1": "À quel titre facturez-vous ?",
       "q2": "Que facturez-vous ?",
@@ -7630,6 +7630,10 @@
         "oneoff": {
           "title": "Ponctuel / particulier",
           "text": "L’essentiel, sans numéro d’entreprise du client"
+        },
+        "regular": {
+          "title": "Facture classique",
+          "text": "Sans taxe sur les ventes, pour entreprises et particuliers"
         }
       },
       "billing": {
@@ -7640,7 +7644,21 @@
       "skip": "Passer et afficher tous les champs",
       "current": "Configuration :",
       "change": "Modifier",
-      "showAll": "Tous les champs"
+      "showAll": "Tous les champs",
+      "q0": "Où votre entreprise est-elle immatriculée ?",
+      "packUseCases": {
+        "freelancer": {
+          "title": "Non assujetti à la {tax}",
+          "text": "Sans {tax} – pour indépendants et sociétés"
+        },
+        "vat": {
+          "title": "Assujetti à la {tax}",
+          "text": "{tax} par taux ({rates}) et votre numéro fiscal"
+        },
+        "foreign": {
+          "text": "En anglais, avec IBAN et SWIFT pour un paiement depuis l'étranger"
+        }
+      }
     },
     "placeholders": {
       "hours": "Ex. Développement web – septembre",
@@ -7787,7 +7805,12 @@
     "moreDoc": "Type de document et moyen de paiement",
     "addNote": "Ajouter une note à la facture",
     "quantityLess": "Un de moins",
-    "quantityMore": "Un de plus"
+    "quantityMore": "Un de plus",
+    "pack": {
+      "note": "Une facture de {country} : en {currency}, avec les taux de taxe et les numéros de ce pays.",
+      "localAccount": "Numéro de compte",
+      "localAccountHint": "Tel que vos clients le connaissent, par ex. sort code et numéro de compte, ou routing number et numéro de compte."
+    }
   },
   "publicProfile": {
     "services": "Services",
@@ -11112,6 +11135,14 @@
       "sk_vat_freelancer": {
         "title": "Indépendant slovaque, assujetti à la TVA",
         "description": "Un électricien assujetti à la TVA, autoliquidation sur les travaux de construction pour les entreprises."
+      },
+      "intl_company": {
+        "title": "Société : {country}",
+        "description": "Une petite société avec les taux de taxe locaux, des factures en monnaie locale, des clients dans le pays et à l'étranger."
+      },
+      "intl_freelancer": {
+        "title": "Indépendant : {country}",
+        "description": "Un entrepreneur individuel sous le seuil d'inscription, des factures simples en monnaie locale."
       }
     },
     "country": {
@@ -11153,7 +11184,8 @@
       "demo_capacity": "Trop de démos sont en cours en ce moment. Veuillez réessayer dans un instant.",
       "demo_unavailable": "La démo n’a pas pu être préparée pour le moment. Veuillez réessayer.",
       "rate_limited": "Trop de tentatives. Réessayez dans quelques minutes.",
-      "invalid_role": "Ce rôle n’est pas disponible dans la démo."
+      "invalid_role": "Ce rôle n’est pas disponible dans la démo.",
+      "invalid_country": "La démo n'est pas disponible pour ce pays en ce moment."
     },
     "roles": {
       "owner": {
@@ -11182,7 +11214,8 @@
       "countryTitle": "Pays",
       "countryHint": "Le pays détermine la devise, les taux de TVA, les registres et l’apparence des documents.",
       "quickStart": "Lancer la démo du cours",
-      "customize": "Modifier les paramètres de la démo"
+      "customize": "Modifier les paramètres de la démo",
+      "packHint": "Les sociétés ({country}) sont fictives. La devise, les taux de taxe et les numéros suivent les règles de ce pays."
     },
     "transfer": {
       "title": "Reprendre votre travail de la démo ?",
@@ -11761,7 +11794,9 @@
         "q": "Qu’en est-il des données personnelles des élèves ?",
         "a": "L’entraînement n’en nécessite aucune. Les élèves rejoignent une classe avec seulement le code de la classe et un pseudonyme, sans e-mail ni mot de passe. Les entreprises et les clients sont fictifs, et les entreprises d’entraînement sont supprimées 30 jours après la fin du cours."
       }
-    ]
+    ],
+    "otherCountries": "La démo propose aussi des sociétés de ces pays : {countries}, avec leur devise, leurs taux de taxe et leurs numéros d'entreprise. Les exercices des leçons y fonctionnent aussi, sauf ceux sur les règles tchèques et slovaques.",
+    "otherCountriesLink": "Choisir un pays dans la démo"
   },
   "creators": {
     "seoTitle": "Facturation pour créateurs et influenceurs – marques, agences, euros",
@@ -16394,5 +16429,106 @@
       "party_vat_missing": "{party} : le numéro de TVA manque (en Italie, la Partita IVA à 11 chiffres).",
       "party_tax_id_missing": "{party} : ni numéro de TVA ni numéro d'entreprise (CUI)."
     }
+  },
+  "countrySample": {
+    "title": "Modèle de facture pour d'autres pays",
+    "lead": "Choisissez un pays pour voir à quoi y ressemble une facture : devise, taux de taxe, numéros d'identification et mentions obligatoires. Les données sont fictives.",
+    "country": "Pays",
+    "docTitle": "Facture",
+    "number": "Numéro",
+    "supplier": "Fournisseur",
+    "customer": "Client",
+    "issueDate": "Date d'émission",
+    "dueDate": "Échéance",
+    "description": "Désignation",
+    "quantity": "Qté",
+    "unitPrice": "Prix unitaire",
+    "amount": "Montant",
+    "subtotal": "Total hors {tax}",
+    "taxAmount": "{tax} {rate} %",
+    "total": "Total à payer",
+    "taxFallback": "taxe",
+    "noRate": "{country} n'a pas de taux national unique, le modèle n'affiche donc pas de taxe. Le taux dépend de l'État ou de la région.",
+    "payTo": "Paiement sur",
+    "lines": {
+      "design": "Conception du site web",
+      "development": "Développement",
+      "hosting": "Hébergement 12 mois"
+    },
+    "requiredTitle": "Mentions obligatoires d'une facture : {country}",
+    "fields": {
+      "invoice_number": "Numéro de facture unique",
+      "issue_date": "Date d'émission",
+      "supply_date": "Date de livraison",
+      "due_date": "Date d'échéance",
+      "supplier_name": "Nom du fournisseur",
+      "supplier_address": "Adresse du fournisseur",
+      "supplier_company_id": "Numéro d'immatriculation du fournisseur",
+      "supplier_vat_id": "Numéro de {tax} du fournisseur",
+      "supplier_tax_id": "Numéro fiscal du fournisseur",
+      "customer_name": "Nom du client",
+      "customer_address": "Adresse du client",
+      "customer_vat_id": "Numéro de {tax} du client",
+      "line_description": "Désignation des biens ou services",
+      "line_quantity": "Quantité",
+      "line_unit_price": "Prix unitaire",
+      "tax_rate_per_line": "Taux de {tax} par ligne",
+      "tax_amount_per_rate": "Montant de {tax} par taux",
+      "total_with_tax": "Total {tax} comprise",
+      "tax_in_local_currency": "{tax} en monnaie locale",
+      "document_title": "Intitulé du document (ex. « Tax invoice »)"
+    },
+    "when": {
+      "tax_registered": "si vous êtes assujetti à la {tax}",
+      "b2b": "pour les clients professionnels",
+      "cross_border": "pour les livraisons transfrontalières",
+      "above_simplified_threshold": "au-dessus du seuil de la facture simplifiée"
+    },
+    "gapless": "Les numéros de facture doivent se suivre sans interruption.",
+    "unique": "Chaque facture doit avoir un numéro unique, la série peut avoir des trous.",
+    "retention": "Conservez les factures {years, plural, one {# an} other {# ans}}.",
+    "simplified": "En dessous de {amount}, une facture simplifiée suffit.",
+    "smallBusiness": "Avec un chiffre d'affaires inférieur à {amount} par an, l'inscription à la {tax} n'est pas obligatoire.",
+    "homeCurrency": "Sur une facture en devise étrangère, indiquez aussi la {tax} en {currency}.",
+    "cta": "Créer une facture pour {country}",
+    "disclaimer": "Les règles sont un résumé vérifié le {date}. Ce n'est pas un conseil fiscal.",
+    "more": "En savoir plus sur la facturation : {country}"
+  },
+  "countryLanding": {
+    "metaTitle": "Facturer : {country} – {tax}, devise et mentions obligatoires",
+    "metaDescription": "Ce que doit contenir une facture ({country}), les taux de {tax}, les numéros d'entreprise et un modèle de facture en {currency}.",
+    "eyebrow": "Facturation par pays",
+    "title": "Facturer : {country}",
+    "lead": "Un résumé des règles de facturation ({country}) : la devise, les taux de {tax}, les numéros d'une entreprise et les mentions de chaque facture. Plus bas, un modèle de facture aux données fictives.",
+    "glanceTitle": "En bref",
+    "currency": "Devise",
+    "taxRates": "Taux de {tax}",
+    "noNationalRate": "Pas de taux national, l'État ou la région le fixe",
+    "noTax": "Ni TVA ni taxe sur les ventes",
+    "ids": "Numéros d'entreprise et numéros fiscaux",
+    "registration": "Seuil d'inscription à la {tax}",
+    "dateFormat": "Format de date",
+    "einvoicingTitle": "Facture électronique",
+    "einvoicingFrom": "{scope} : {model}, à partir du {from}",
+    "einvoicingInForce": "{scope} : {model}, déjà en vigueur",
+    "scope": {
+      "b2g": "Factures aux organismes publics",
+      "b2b": "Factures entre entreprises",
+      "b2c": "Factures aux consommateurs"
+    },
+    "model": {
+      "post_audit": "une facture électronique structurée que l'administration peut contrôler plus tard",
+      "clearance": "l'administration fiscale doit valider chaque facture avant",
+      "real_time_reporting": "les données des factures sont transmises au fisc au fil de l'eau",
+      "peppol_exchange": "les factures électroniques passent par le réseau Peppol"
+    },
+    "sampleTitle": "Modèle de facture",
+    "doesTitle": "Ce que fait Billanta ({country})",
+    "does": "Vous créez des factures en {currency} avec les taux de {tax} applicables ({country}), vos numéros d'entreprise et vos coordonnées bancaires, et vous les téléchargez en PDF.",
+    "notTitle": "Ce que Billanta ne fait pas ({country})",
+    "notFiling": "Il ne dépose ni déclaration de {tax}, ni déclaration d'impôt sur le revenu, ni aucun autre formulaire auprès du fisc ({country}).",
+    "notSubmit": "Il n'envoie pas les factures à une plateforme publique de facturation électronique et ne les déclare pas au fisc.",
+    "notAdvice": "Il ne remplace pas un comptable. Les règles de cette page sont un résumé, pas un conseil fiscal.",
+    "ctaDemo": "Essayer la démo avec une société ({country})"
   }
 }

@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { Sparkles, Users } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { DEMO_VIEW_ROLES, type DemoKind, type DemoViewRole } from '@/lib/demo';
+import { DEMO_VIEW_ROLES, type AnyDemoKind, type DemoViewRole } from '@/lib/demo';
 import { buttonClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
 
@@ -22,12 +22,15 @@ export function DemoBanner({
   aiLeft,
   locale,
   kind,
+  country,
   role
 }: {
   expiresAt: string;
   aiLeft: number | null;
   locale: string;
-  kind: DemoKind | null;
+  kind: AnyDemoKind | null;
+  /** The company's tax country: a pack demo starts again in the same one. */
+  country?: string | null;
   role: DemoViewRole;
 }) {
   const t = useTranslations('demo');
@@ -67,7 +70,7 @@ export function DemoBanner({
   }
 
   const switchRole = (next: DemoViewRole) => next !== role && go('/api/demo/role', { role: next });
-  const startEmpty = () => kind && window.confirm(t('banner.emptyConfirm')) && go('/api/demo/start', { kind, empty: true });
+  const startEmpty = () => kind && window.confirm(t('banner.emptyConfirm')) && go('/api/demo/start', { kind, empty: true, country });
 
   return (
     <div

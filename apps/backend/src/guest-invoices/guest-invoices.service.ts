@@ -1,9 +1,10 @@
-import { homeCurrencyForCountry } from "@faktur/cz-compliance";
+import { homeCurrencyForCountry, isEnabledCountry, isLegacyCountry } from "@faktur/cz-compliance";
 import { Injectable } from "@nestjs/common";
 import { z } from "zod";
 import * as schema from "../../drizzle/schema";
 import { InvoicePdfService } from "../invoices/invoice-pdf.service";
 import { computeVatBreakdown } from "../invoices/invoice-total.util";
+import { extraCountries } from "../tenants/country-change";
 
 type InvoiceRow = typeof schema.invoices.$inferSelect;
 type ContactRow = typeof schema.contacts.$inferSelect;
@@ -43,8 +44,17 @@ export const guestInvoiceSchema = z.object({
   issueDate: date,
   taxableSupplyDate: date.optional(),
   dueDate: date.optional(),
-  /** The supplier's tax country; missing = SK for a Slovak document, else CZ. */
-  country: z.enum(["CZ", "SK"]).optional(),
+  /**
+   * The supplier's tax country; missing = SK for a Slovak document, else CZ.
+   * A pack country only when this deployment opened it (EXTRA_COUNTRIES), so
+   * the public form cannot print the rules of a country the app does not serve.
+   */
+  country: z
+    .string()
+    .trim()
+    .toUpperCase()
+    .refine((c) => isEnabledCountry(c, extraCountries()), "country_not_available")
+    .optional(),
   /** Missing = the supplier country's home currency. */
   currency: z.string().regex(/^[A-Z]{3}$/).optional(),
   paymentMethod: z.enum(["bank_transfer", "cash", "card", "cash_on_delivery", "other"]).default("bank_transfer"),
@@ -72,6 +82,10 @@ export const guestInvoiceSchema = z.object({
     iban: optionalText(40),
     /** BIC of the bank, printed next to the IBAN for payments from abroad. */
     swift: optionalText(14),
+    /** Account details in the local form for a country without IBAN (US routing number, AU BSB…), printed as typed. */
+    localAccount: optionalText(120),
+    /** The pack's other IDs (DE Steuernummer, AU ACN…), keyed as taxIdFields() keys them. */
+    taxIds: z.record(z.string().regex(/^[a-z0-9_]{1,20}$/), text(40)).optional(),
   }),
   customer: partySchema,
   note: optionalText(2000),
@@ -126,6 +140,7 @@ export class GuestInvoicesService {
       bankAccountBankCode: s.bankCode,
       bankAccountIban: s.iban,
       bankAccountSwift: s.swift?.toUpperCase().replace(/\s/g, "") || null,
+      taxIds: Object.fromEntries(Object.entries(s.taxIds ?? {}).filter(([, v]) => v)),
       logoData: null,
       invoiceFormPrefs: {},
       templateVars: [],
@@ -138,6 +153,8 @@ export class GuestInvoicesService {
       addressPostalCode: c.postalCode,
       ico: c.ico,
       dic: c.dic,
+      // The buyer sits in the seller's country, so a pack country's ID labels apply to it too.
+      addressCountry: isLegacyCountry(country) ? null : country,
     } as unknown as ContactRow;
 
     const reverseCharge = input.vatPayer && input.reverseCharge;
@@ -153,7 +170,8 @@ export class GuestInvoicesService {
       paymentMethod: input.paymentMethod,
       paymentMethodLabel: input.paymentMethodLabel,
       paymentInstructions: input.paymentInstructions,
-      variableSymbol: input.variableSymbol ?? (input.invoiceNumber.replace(/\D/g, "").slice(-10) || null),
+      // Variable symbols are a Czech and Slovak payment reference; other countries pay by invoice number.
+      variableSymbol: isLegacyCountry(country) ? (input.variableSymbol ?? (input.invoiceNumber.replace(/\D/g, "").slice(-10) || null)) : null,
       constantSymbol: null,
       specificSymbol: null,
       orderNumber: null,
@@ -163,7 +181,7 @@ export class GuestInvoicesService {
       amountPaid: "0",
       customFields: [],
       noteAbove: null,
-      noteBelow: input.note,
+      noteBelow: [s.localAccount, input.note].filter(Boolean).join("\n\n") || null,
       issuedByName: null,
     } as unknown as InvoiceRow;
 

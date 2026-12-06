@@ -8,7 +8,7 @@ import { ContactsService } from "../contacts/contacts.service";
 import { createInvoiceSchema } from "../invoices/dto/create-invoice.dto";
 import { InvoicesService } from "../invoices/invoices.service";
 import { SUPPLIERS } from "./dataset/kinds";
-import { isDemoKind } from "./dataset";
+import { isDemoKind, isPackDemoKind } from "./dataset";
 
 type TenantDb = PostgresJsDatabase<typeof schema>;
 
@@ -16,9 +16,11 @@ export type DemoRole = "owner" | "accountant" | "viewer";
 export const DEMO_ROLES: readonly DemoRole[] = ["owner", "accountant", "viewer"];
 
 /** The made-up colleagues of a demo company, in its language. */
-const TEAM_NAMES: Record<"cs" | "sk", Record<Exclude<DemoRole, "owner">, string>> = {
+const TEAM_NAMES: Record<"cs" | "sk" | "en", Record<Exclude<DemoRole, "owner">, string>> = {
   cs: { accountant: "Jana Dvořáková", viewer: "Petr Novotný" },
   sk: { accountant: "Zuzana Horváthová", viewer: "Marek Kováč" },
+  // Pack-country demos (intl_*) run in English.
+  en: { accountant: "Jordan Hale", viewer: "Robin Ames" },
 };
 
 /** What claim_demo_transfer (migration 0069) returns. */
@@ -53,7 +55,7 @@ export class DemoTransferService {
   /** The demo user acting as `role` in this demo company (made on first use). */
   async member(db: TenantDb, tenantId: string, role: DemoRole): Promise<string> {
     const [tenant] = await db.select({ kind: schema.tenants.demoKind }).from(schema.tenants).limit(1);
-    const language = isDemoKind(tenant?.kind) ? SUPPLIERS[tenant.kind].language : "cs";
+    const language = isDemoKind(tenant?.kind) ? SUPPLIERS[tenant.kind].language : isPackDemoKind(tenant?.kind) ? "en" : "cs";
     const name = role === "owner" ? "" : TEAM_NAMES[language][role];
     const rows = await db.execute<{ id: string | null }>(sql`SELECT demo_member(${tenantId}, ${role}, ${name}) AS id`);
     const id = rows[0]?.id;

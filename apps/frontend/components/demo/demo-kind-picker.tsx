@@ -6,13 +6,14 @@ import { signOut } from 'next-auth/react';
 import { useTranslations } from 'next-intl';
 import { BUSINESS_PRESETS, type ModuleSet } from '@/lib/business-presets';
 import { audienceKind, DEMO_AUDIENCES, type DemoAudience, type DemoAudienceKey } from '@/lib/demo-audiences';
-import { DEMO_KINDS, DEMO_VIEW_ROLES, type DemoKind, type DemoViewRole } from '@/lib/demo';
-import { DEMO_SCENARIOS, scenarioKind, type DemoScenarioKey } from '@/lib/demo-scenarios';
+import { defaultCountryFor } from '@faktur/cz-compliance';
+import { intlLocale } from '@/i18n/locales';
+import { DEMO_KINDS, DEMO_VIEW_ROLES, PACK_DEMO_KINDS, type AnyDemoKind, type DemoKind, type DemoViewRole } from '@/lib/demo';
+import { DEMO_SCENARIOS, scenarioFits, scenarioKind, type DemoScenarioKey } from '@/lib/demo-scenarios';
 import { clearOfflineData } from '@/lib/offline-outbox';
 import { cn } from '@/lib/utils';
 
 type Country = 'CZ' | 'SK';
-const COUNTRIES: Country[] = ['CZ', 'SK'];
 const COUNTRY: Record<DemoKind, Country> = {
   cz_vat_sro: 'CZ',
   cz_freelancer: 'CZ',
@@ -23,13 +24,15 @@ const COUNTRY: Record<DemoKind, Country> = {
 };
 
 /** "Match the company": the signup preset a business like it would pick. */
-const KIND_PRESET: Record<DemoKind, string> = {
+const KIND_PRESET: Record<AnyDemoKind, string> = {
   cz_vat_sro: 'withAccountant',
   cz_freelancer: 'tradesman',
   cz_pausal: 'flatTax',
   sk_vat_sro: 'withAccountant',
   sk_freelancer: 'tradesman',
-  sk_vat_freelancer: 'withAccountant'
+  sk_vat_freelancer: 'withAccountant',
+  intl_company: 'withAccountant',
+  intl_freelancer: 'tradesman'
 };
 const presetModules = (key: string): ModuleSet | undefined => BUSINESS_PRESETS.find((p) => p.key === key)?.modules;
 
@@ -54,31 +57,42 @@ export function DemoKindPicker({
   presets,
   initialView = 'owner',
   audience,
-  scenario
+  scenario,
+  packCountries = [],
+  initialCountry
 }: {
   locale: string;
   presets: DemoPresetLabels;
   initialView?: DemoViewRole;
   audience?: DemoAudienceKey | null;
   scenario?: DemoScenarioKey | null;
+  /** Pack countries this deployment opened (EXTRA_COUNTRIES), offered after CZ and SK with a company and a sole trader each. */
+  packCountries?: string[];
+  /** `?country=` from an /invoicing-in page; used only when it is one of packCountries. */
+  initialCountry?: string | null;
 }) {
   const preselected: Pick<DemoAudience, 'preset' | 'empty'> | null = scenario ? DEMO_SCENARIOS[scenario] : audience ? DEMO_AUDIENCES[audience] : null;
   const preselectedKind = scenario ? scenarioKind(scenario, locale) : audience ? audienceKind(DEMO_AUDIENCES[audience], locale) : null;
   const t = useTranslations('demo');
-  // Slovak visitors look for the Slovak companies first; everyone else starts in Czechia, unless the audience's company is Slovak.
-  const [country, setCountry] = useState<Country>(preselectedKind ? COUNTRY[preselectedKind] : locale === 'sk' ? 'SK' : 'CZ');
-  const [busy, setBusy] = useState<DemoKind | null>(null);
+  const countries = ['CZ', 'SK', ...packCountries];
+  // Visitors start in the country of their language (Slovak → SK, English → GB when open, else CZ), unless a link chose the company.
+  const [country, setCountry] = useState<string>(
+    preselectedKind ? COUNTRY[preselectedKind] : initialCountry && packCountries.includes(initialCountry) ? initialCountry : defaultCountryFor(locale, countries)
+  );
+  const [busy, setBusy] = useState<AnyDemoKind | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [empty, setEmpty] = useState<boolean>(preselected?.empty ?? false);
   const [view, setView] = useState<DemoViewRole>(initialView);
   const [preset, setPreset] = useState<string | null>(preselected?.preset ?? null);
   // Set when the visitor is signed in to a real account and may sign out to continue.
-  const [signedInKind, setSignedInKind] = useState<DemoKind | null>(null);
+  const [signedInKind, setSignedInKind] = useState<AnyDemoKind | null>(null);
 
-  const inCountry = DEMO_KINDS.filter((kind) => COUNTRY[kind] === country);
+  const pack = country !== 'CZ' && country !== 'SK';
+  const inCountry: AnyDemoKind[] = pack ? [...PACK_DEMO_KINDS] : DEMO_KINDS.filter((kind) => COUNTRY[kind] === country);
   const kinds = preselectedKind && inCountry.includes(preselectedKind) ? [preselectedKind, ...inCountry.filter((k) => k !== preselectedKind)] : inCountry;
+  const regionName = (code: string) => new Intl.DisplayNames([intlLocale(locale)], { type: 'region' }).of(code) ?? code;
 
-  async function start(kind: DemoKind) {
+  async function start(kind: AnyDemoKind) {
     setBusy(kind);
     setError(null);
     setSignedInKind(null);
@@ -89,10 +103,11 @@ export function DemoKindPicker({
         body: JSON.stringify({
           kind,
           locale,
+          country: pack ? country : undefined,
           empty,
           modules: presetModules(preset ?? KIND_PRESET[kind]),
-          // The lesson's landing page fits only the company its task is written for.
-          scenario: scenario && kind === preselectedKind ? scenario : undefined
+          // The lesson's landing page fits only the companies its task is written for (CZ / SK, or a pack country).
+          scenario: scenario && scenarioFits(scenario, locale, kind) ? scenario : undefined
         })
       });
       const data = (await res.json().catch(() => ({}))) as { redirect?: string; error?: string };
@@ -113,7 +128,7 @@ export function DemoKindPicker({
     setBusy(null);
   }
 
-  async function signOutAndStart(kind: DemoKind) {
+  async function signOutAndStart(kind: AnyDemoKind) {
     setBusy(kind);
     await signOut({ redirect: false }).catch(() => null);
     // The demo is another account: no offline drafts or cached pages of the real one may stay behind.
@@ -128,14 +143,14 @@ export function DemoKindPicker({
         <fieldset className="rounded-xl border border-border bg-card p-3 sm:col-span-2">
           <legend className="px-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">{t('picker.countryTitle')}</legend>
           <div className="flex flex-wrap gap-2">
-            {COUNTRIES.map((c) => (
+            {countries.map((c) => (
               <label key={c} className={chip(country === c)}>
                 <input type="radio" name="demo-country" className="sr-only" checked={country === c} onChange={() => setCountry(c)} />
-                {t(`country.${c}`)}
+                {c === 'CZ' || c === 'SK' ? t(`country.${c}`) : regionName(c)}
               </label>
             ))}
           </div>
-          <p className="mt-2 text-xs text-muted-foreground">{t('picker.countryHint')}</p>
+          <p className="mt-2 text-xs text-muted-foreground">{pack ? t('picker.packHint', { country: regionName(country) }) : t('picker.countryHint')}</p>
         </fieldset>
         <fieldset className="rounded-xl border border-border bg-card p-3 sm:col-span-2">
           <legend className="px-1 text-xs font-bold uppercase tracking-wider text-muted-foreground">{t('picker.businessTitle')}</legend>
@@ -189,8 +204,8 @@ export function DemoKindPicker({
               busy === kind && 'border-primary'
             )}
           >
-            <span className="text-base font-semibold">{t(`kinds.${kind}.title`)}</span>
-            <span className="text-sm text-muted-foreground">{t(`kinds.${kind}.description`)}</span>
+            <span className="text-base font-semibold">{t(`kinds.${kind}.title`, { country: regionName(country) })}</span>
+            <span className="text-sm text-muted-foreground">{t(`kinds.${kind}.description`, { country: regionName(country) })}</span>
             <span className="mt-auto inline-flex items-center gap-1.5 pt-1 text-sm font-bold text-primary">
               {busy === kind ? (
                 <>

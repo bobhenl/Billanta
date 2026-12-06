@@ -6,6 +6,7 @@ import { BUSINESS_PRESETS } from '@/lib/business-presets';
 import { Link, redirect } from '@/i18n/navigation';
 import { DEMO_VIEW_ROLES, demoEnabled, type DemoViewRole } from '@/lib/demo';
 import { demoAudience } from '@/lib/demo-audiences';
+import { openPackCountries } from '@/lib/open-countries';
 import { DEMO_SCENARIOS, demoScenario, type DemoScenario } from '@/lib/demo-scenarios';
 import { breadcrumbLd, jsonLd, publicPageMetadata, webPageLd } from '@/lib/seo';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
@@ -15,7 +16,7 @@ type Faq = { q: string; a: string };
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'demo' });
-  // `?view=`, `?for=` and `?scenario=` only preselect the picker; every variant shares this one canonical page.
+  // `?view=`, `?for=`, `?scenario=` and `?country=` only preselect the picker; every variant shares this one canonical page.
   return publicPageMetadata({ locale, path: '/demo', title: t('meta.title'), description: t('meta.description') });
 }
 
@@ -28,13 +29,13 @@ export default async function DemoPage({
   searchParams
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ view?: string | string[]; for?: string | string[]; scenario?: string | string[] }>;
+  searchParams: Promise<{ view?: string | string[]; for?: string | string[]; scenario?: string | string[]; country?: string | string[] }>;
 }) {
   const { locale } = await params;
   // The links to this page are baked into static pages; with the demo off they still lead somewhere useful.
   if (!demoEnabled()) redirect({ href: '/signup', locale });
   setRequestLocale(locale);
-  const { view, for: audienceParam, scenario: scenarioParam } = await searchParams;
+  const { view, for: audienceParam, scenario: scenarioParam, country: countryParam } = await searchParams;
   // A lesson's scenario is more specific than an audience, so it wins when a link carries both.
   const scenario = demoScenario(scenarioParam);
   const scenarioView: DemoViewRole | undefined = scenario ? (DEMO_SCENARIOS[scenario] as DemoScenario).view : undefined;
@@ -93,7 +94,15 @@ export default async function DemoPage({
       <h2 className="mt-10 text-xl font-bold tracking-tight">{t('page.pick')}</h2>
       {audience && <p className="mt-1 text-sm text-muted-foreground">{t(`audiences.${audience}`)}</p>}
       {scenario && <p className="mt-1 text-sm text-muted-foreground">{t(`scenarios.${scenario}`)}</p>}
-      <DemoKindPicker locale={locale} presets={presets} initialView={initialView} audience={audience} scenario={scenario} />
+      <DemoKindPicker
+        locale={locale}
+        presets={presets}
+        initialView={initialView}
+        audience={audience}
+        scenario={scenario}
+        packCountries={openPackCountries()}
+        initialCountry={typeof countryParam === 'string' ? countryParam.toUpperCase() : null}
+      />
 
       <p className="mt-10 text-sm">
         <Link href="/features" className="font-medium text-primary hover:underline">

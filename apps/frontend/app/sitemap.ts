@@ -8,6 +8,7 @@ import { GLOSSARY_LOCALES } from '@/lib/glossary-content';
 import { CALCULATORS, GUIDES, GUIDES_HUB_LOCALES, REMINDERS, TEMPLATES } from '@/lib/public-tools';
 import { fetchBlogSitemap } from '@/lib/blog';
 import { fetchChangelogSitemap } from '@/lib/changelog';
+import { landingCountries } from '@/lib/open-countries';
 import { getAllMunicipalities, isIndexedMunicipality, municipalityLocale } from '@/lib/municipalities';
 import { SITE_URL } from '@/lib/site';
 import { SWITCH_BRANDS } from '@/lib/switch';
@@ -191,7 +192,23 @@ export default async function sitemap({ id }: { id: number }): Promise<MetadataR
       priority,
       alternates: { languages }
     };
-  }), ...(Number(id) === 0 ? [...(await blogEntries()), ...(await changelogEntries()), ...(await directoryEntries())] : [])];
+  }), ...(Number(id) === 0 ? [...countryEntries(), ...(await blogEntries()), ...(await changelogEntries()), ...(await directoryEntries())] : [])];
+}
+
+/**
+ * The /invoicing-in/<code> pages: only the countries this deployment opened
+ * (EXTRA_COUNTRIES, read when the sitemap is rendered), through the same
+ * landingCountries() the route checks, so a closed country is neither served
+ * nor listed. Every indexed locale, like the other marketing pages.
+ */
+function countryEntries(): MetadataRoute.Sitemap {
+  const locales = INDEXED_LOCALES.filter(isIndexedLocale);
+  return landingCountries().flatMap((code) => {
+    const path = `/invoicing-in/${code.toLowerCase()}`;
+    const languages: Record<string, string> = Object.fromEntries(locales.map((l) => [l, `${SITE_URL}/${l}${path}`]));
+    languages['x-default'] = `${SITE_URL}/${locales.includes(routing.defaultLocale) ? routing.defaultLocale : locales[0]}${path}`;
+    return locales.map((l) => ({ url: `${SITE_URL}/${l}${path}`, changeFrequency: 'monthly' as const, priority: 0.6, alternates: { languages } }));
+  });
 }
 
 /**

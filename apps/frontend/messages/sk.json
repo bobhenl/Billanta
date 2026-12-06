@@ -7610,7 +7610,7 @@
       "busy": "Služba je teraz preťažená. Skúste to prosím o chvíľu, alebo si založte účet zdarma."
     },
     "setup": {
-      "title": "Dve rýchle otázky",
+      "title": "Pár rýchlych otázok",
       "lead": "Ukážeme len polia, ktoré naozaj potrebujete.",
       "q1": "Akú faktúru potrebujete?",
       "q2": "Čo fakturujete?",
@@ -7630,6 +7630,10 @@
         "oneoff": {
           "title": "Jednorazovo / súkromnej osobe",
           "text": "Len to najnutnejšie, bez IČO odberateľa"
+        },
+        "regular": {
+          "title": "Bežná faktúra",
+          "text": "Bez dane z predaja, pre firmy aj jednotlivcov"
         }
       },
       "billing": {
@@ -7640,7 +7644,21 @@
       "skip": "Preskočiť a ukázať všetky polia",
       "current": "Nastavenie:",
       "change": "Zmeniť",
-      "showAll": "Všetky polia"
+      "showAll": "Všetky polia",
+      "q0": "Kde máte firmu?",
+      "packUseCases": {
+        "freelancer": {
+          "title": "Nie som registrovaný pre {tax}",
+          "text": "Bez {tax} – pre živnostníkov aj firmy"
+        },
+        "vat": {
+          "title": "Som registrovaný pre {tax}",
+          "text": "{tax} podľa sadzieb ({rates}) a vaše daňové číslo"
+        },
+        "foreign": {
+          "text": "V angličtine, s IBAN a SWIFT pre platbu zo zahraničia"
+        }
+      }
     },
     "placeholders": {
       "hours": "Napr. Programovanie webu – september",
@@ -7787,7 +7805,12 @@
     "moreDoc": "Typ dokladu a spôsob úhrady",
     "addNote": "Pridať poznámku na faktúre",
     "quantityLess": "Ubrať kus",
-    "quantityMore": "Pridať kus"
+    "quantityMore": "Pridať kus",
+    "pack": {
+      "note": "Faktúra z krajiny {country}: v mene {currency}, so sadzbami dane a identifikačnými číslami podľa tamojších pravidiel.",
+      "localAccount": "Číslo účtu",
+      "localAccountHint": "Tak, ako ho poznajú vaši odberatelia, napr. sort code a číslo účtu alebo routing number a číslo účtu."
+    }
   },
   "publicProfile": {
     "services": "Služby",
@@ -11115,6 +11138,14 @@
       "sk_vat_freelancer": {
         "title": "Živnostník, platiteľ DPH",
         "description": "Elektrikár s DPH, prenesenie daňovej povinnosti pri stavebných prácach pre firmy."
+      },
+      "intl_company": {
+        "title": "Firma v krajine {country}",
+        "description": "Menšia firma s miestnymi sadzbami dane, faktúry v miestnej mene, odberatelia doma aj v zahraničí."
+      },
+      "intl_freelancer": {
+        "title": "Živnostník v krajine {country}",
+        "description": "Podnikateľ pod limitom pre registráciu k dani, jednoduché faktúry v miestnej mene."
       }
     },
     "country": {
@@ -11156,7 +11187,8 @@
       "demo_capacity": "Práve beží priveľa dem. Skúste to, prosím, o chvíľu.",
       "demo_unavailable": "Demo sa teraz nepodarilo pripraviť. Skúste to, prosím, znova.",
       "rate_limited": "Priveľa pokusov. Skúste to o pár minút.",
-      "invalid_role": "Túto rolu v deme vyskúšať nejde."
+      "invalid_role": "Túto rolu v deme vyskúšať nejde.",
+      "invalid_country": "Demo pre túto krajinu teraz nie je k dispozícii."
     },
     "roles": {
       "owner": {
@@ -11185,7 +11217,8 @@
       "countryTitle": "Krajina",
       "countryHint": "Krajina určuje menu, sadzby DPH, registre a podobu dokladov.",
       "quickStart": "Spustiť demo pre lekciu",
-      "customize": "Zmeniť nastavenie dema"
+      "customize": "Zmeniť nastavenie dema",
+      "packHint": "Firmy v krajine {country} sú vymyslené. Mena, sadzby dane a identifikačné čísla zodpovedajú pravidlám tej krajiny."
     },
     "transfer": {
       "title": "Prevziať prácu z dema?",
@@ -11764,7 +11797,9 @@
         "q": "Čo s osobnými údajmi študentov?",
         "a": "Na cvičenie nie sú potrebné. Žiaci vstupujú do triedy len s kódom triedy a prezývkou, bez e-mailu a hesla. Firmy aj odberatelia sú vymyslení a cvičné firmy sa vymažú 30 dní po skončení triedy."
       }
-    ]
+    ],
+    "otherCountries": "Demo má aj firmy z krajín {countries} s ich menou, sadzbami dane a číslami firiem. Úlohy z lekcií v nich fungujú tiež, okrem tých o českých a slovenských pravidlách.",
+    "otherCountriesLink": "Vybrať krajinu v deme"
   },
   "creators": {
     "seoTitle": "Fakturácia pre tvorcov a influencerov – značky, agentúry, eurá",
@@ -16545,5 +16580,106 @@
       "party_vat_missing": "{party}: chýba IČ DPH (v Taliansku 11-miestna Partita IVA).",
       "party_tax_id_missing": "{party}: chýba IČ DPH aj IČO (CUI)."
     }
+  },
+  "countrySample": {
+    "title": "Vzor faktúry pre ďalšie krajiny",
+    "lead": "Vyberte krajinu a uvidíte, ako tam vyzerá faktúra: mena, sadzby dane, identifikačné čísla a čo na faktúre nesmie chýbať. Údaje sú vymyslené.",
+    "country": "Krajina",
+    "docTitle": "Faktúra",
+    "number": "Číslo",
+    "supplier": "Dodávateľ",
+    "customer": "Odberateľ",
+    "issueDate": "Dátum vyhotovenia",
+    "dueDate": "Splatnosť",
+    "description": "Popis",
+    "quantity": "Množstvo",
+    "unitPrice": "Cena za kus",
+    "amount": "Suma",
+    "subtotal": "Spolu bez {tax}",
+    "taxAmount": "{tax} {rate} %",
+    "total": "Spolu na úhradu",
+    "taxFallback": "daň",
+    "noRate": "{country} nemá jednu celoštátnu sadzbu, preto vzor daň neukazuje. Sadzba závisí od štátu alebo regiónu.",
+    "payTo": "Platba na účet",
+    "lines": {
+      "design": "Návrh webu",
+      "development": "Programovanie",
+      "hosting": "Hosting na 12 mesiacov"
+    },
+    "requiredTitle": "Čo musí obsahovať faktúra v krajine {country}",
+    "fields": {
+      "invoice_number": "Jedinečné číslo faktúry",
+      "issue_date": "Dátum vyhotovenia",
+      "supply_date": "Dátum dodania",
+      "due_date": "Dátum splatnosti",
+      "supplier_name": "Meno alebo názov dodávateľa",
+      "supplier_address": "Adresa dodávateľa",
+      "supplier_company_id": "Registračné číslo dodávateľa",
+      "supplier_vat_id": "Číslo dodávateľa pre {tax}",
+      "supplier_tax_id": "Daňové číslo dodávateľa",
+      "customer_name": "Meno alebo názov odberateľa",
+      "customer_address": "Adresa odberateľa",
+      "customer_vat_id": "Číslo odberateľa pre {tax}",
+      "line_description": "Popis tovaru alebo služby",
+      "line_quantity": "Množstvo",
+      "line_unit_price": "Jednotková cena",
+      "tax_rate_per_line": "Sadzba {tax} pri každej položke",
+      "tax_amount_per_rate": "Výška {tax} podľa sadzieb",
+      "total_with_tax": "Celková suma vrátane {tax}",
+      "tax_in_local_currency": "{tax} v miestnej mene",
+      "document_title": "Názov dokladu (napr. „Tax invoice\")"
+    },
+    "when": {
+      "tax_registered": "ak ste registrovaní pre {tax}",
+      "b2b": "pri firemných odberateľoch",
+      "cross_border": "pri dodaní do zahraničia",
+      "above_simplified_threshold": "nad limitom zjednodušenej faktúry"
+    },
+    "gapless": "Čísla faktúr musia ísť v neprerušenom rade.",
+    "unique": "Každá faktúra potrebuje jedinečné číslo, rad môže mať medzery.",
+    "retention": "Faktúry sa archivujú {years, plural, one {# rok} few {# roky} other {# rokov}}.",
+    "simplified": "Pod {amount} stačí zjednodušená faktúra.",
+    "smallBusiness": "Pri obrate pod {amount} ročne sa pre {tax} registrovať nemusíte.",
+    "homeCurrency": "Na faktúre v cudzej mene uveďte {tax} aj v {currency}.",
+    "cta": "Vystaviť faktúru pre krajinu {country}",
+    "disclaimer": "Pravidlá sú zhrnutie overené k {date}. Nejde o daňové poradenstvo.",
+    "more": "Viac o fakturácii v krajine {country}"
+  },
+  "countryLanding": {
+    "metaTitle": "Fakturácia v krajine {country}: {tax}, mena a náležitosti faktúry",
+    "metaDescription": "Čo musí obsahovať faktúra v krajine {country}, sadzby {tax}, čísla firiem a vzor faktúry v {currency}.",
+    "eyebrow": "Fakturácia podľa krajiny",
+    "title": "Fakturácia v krajine {country}",
+    "lead": "Zhrnutie pravidiel pre faktúry v krajine {country}: mena, sadzby {tax}, čísla, ktoré firma používa, a čo musí byť na každej faktúre. Nižšie je vzor faktúry s vymyslenými údajmi.",
+    "glanceTitle": "Prehľad",
+    "currency": "Mena",
+    "taxRates": "Sadzby {tax}",
+    "noNationalRate": "Žiadna celoštátna sadzba, určuje ju štát alebo región",
+    "noTax": "Bez DPH aj dane z predaja",
+    "ids": "Čísla firmy a daňové čísla",
+    "registration": "Limit pre registráciu k {tax}",
+    "dateFormat": "Formát dátumu",
+    "einvoicingTitle": "Elektronická fakturácia",
+    "einvoicingFrom": "{scope}: {model}, od {from}",
+    "einvoicingInForce": "{scope}: {model}, už platí",
+    "scope": {
+      "b2g": "Faktúry pre verejné inštitúcie",
+      "b2b": "Faktúry medzi firmami",
+      "b2c": "Faktúry spotrebiteľom"
+    },
+    "model": {
+      "post_audit": "štruktúrovaná e-faktúra, ktorú úrad môže skontrolovať neskôr",
+      "clearance": "každú faktúru musí najprv schváliť finančná správa",
+      "real_time_reporting": "údaje z faktúr sa hlásia finančnej správe priebežne",
+      "peppol_exchange": "e-faktúry sa posielajú cez sieť Peppol"
+    },
+    "sampleTitle": "Vzor faktúry",
+    "doesTitle": "Čo Billanta v krajine {country} vie",
+    "does": "Vystavíte v nej faktúry v {currency} so sadzbami {tax} platnými v krajine {country}, s číslami vašej firmy a platobnými údajmi, a stiahnete ich ako PDF.",
+    "notTitle": "Čo Billanta v krajine {country} nerobí",
+    "notFiling": "Nepodáva priznanie k {tax}, k dani z príjmov ani iné formuláre finančnej správe v krajine {country}.",
+    "notSubmit": "Neposiela faktúry do štátnej platformy pre e-faktúry a nehlási ich finančnej správe.",
+    "notAdvice": "Nenahrádza účtovníka. Pravidlá na tejto stránke sú zhrnutie, nie daňové poradenstvo.",
+    "ctaDemo": "Vyskúšať demo ako firma v krajine {country}"
   }
 }
