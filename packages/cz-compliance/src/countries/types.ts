@@ -220,6 +220,25 @@ export interface CountryTaxDeadline {
  */
 export type TaxDeadlineAudience = 'vat' | 'ec_sales_list' | 'sole_trader' | 'everyone';
 
+/**
+ * Which official list converts a foreign-currency document to the home
+ * currency for VAT, and which day of it. Set only where the law names the
+ * source (PL) or where it lists several and one is the established default
+ * (RO). Countries that leave the choice open (SE, DK, GB, HU's bank rate
+ * default) keep the ECB fallback in the app.
+ */
+export interface VatExchangeRate {
+  /** A `RateSourceId` from rate-sources.ts. */
+  source: string;
+  /** `before`: the last list published before the tax point; `on_or_before`: the list valid on it. */
+  list: 'before' | 'on_or_before';
+  /** Legal basis, e.g. 'art. 31a ust. 1 ustawy o VAT'. */
+  rule: string;
+  legalSource: Source;
+  /** ISO date the rule was last checked. */
+  checked: string;
+}
+
 export type SupportLevel =
   /** Data researched and validated, nothing wired into the app yet. */
   | 'pack'
@@ -252,6 +271,8 @@ export interface CountryPack {
   /** Public holidays as ISO dates. */
   holidays(year: number): string[];
   deadlines?(year: number): CountryTaxDeadline[];
+  /** Official exchange-rate list for the VAT conversion of foreign-currency documents. */
+  vatExchangeRate?: VatExchangeRate;
   supportLevel: SupportLevel;
   /** ISO date the data was last checked against the sources. */
   verifiedAt: string;
