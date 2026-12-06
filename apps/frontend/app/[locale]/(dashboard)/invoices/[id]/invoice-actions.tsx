@@ -82,7 +82,8 @@ export function InvoiceActions({
   sealedDoc = null,
   amountsSealed = false,
   isdoc: isdocOffered = true,
-  ksef: ksefOffered = false
+  ksef: ksefOffered = false,
+  xrechnung = false
 }: {
   id: string;
   documentType: DocumentType;
@@ -116,6 +117,8 @@ export function InvoiceActions({
   isdoc?: boolean;
   /** A Polish company: the KSeF FA(3) file it uploads itself (Billanta does not send it). */
   ksef?: boolean;
+  /** A company taxed in Germany also gets the XRechnung variant of the UBL. */
+  xrechnung?: boolean;
 }) {
   const t = useTranslations('doc');
   const tVault = useTranslations('vault.actions');
@@ -406,6 +409,12 @@ export function InvoiceActions({
                     <FileCode2 className="h-4 w-4" />
                     KSeF FA(3)
                   </button>
+                )}
+                {xrechnung && (documentType === 'invoice' || documentType === 'credit_note') && (
+                  <a href={`/api/files/invoices/${id}/xrechnung`} title={t('actions.xrechnungHint')} className={menuItem}>
+                    <FileCode2 className="h-4 w-4" />
+                    XRechnung
+                  </a>
                 )}
               </>
             )}

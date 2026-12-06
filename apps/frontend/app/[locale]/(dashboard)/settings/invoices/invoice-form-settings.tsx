@@ -25,7 +25,8 @@ import {
 import { updateInvoiceFormPrefs } from '../actions';
 import { InvoiceDefaultsFields, parseNumber, type DefaultsDraft } from './invoice-defaults';
 import { annualRatesOf, ExchangeRateSettings, type AnnualRateDraft, type UniformYear } from './exchange-rate-settings';
-import type { HomeCurrency, VatStatus } from '@faktur/cz-compliance';
+import { DOCUMENT_LANGUAGES, type HomeCurrency, type VatStatus } from '@faktur/cz-compliance';
+import { docLanguageLabel } from '@/lib/doc-languages';
 import { PlanLock } from '@/components/plan-lock';
 import type { PaidPlanKey } from '@/lib/plan';
 
@@ -92,7 +93,7 @@ export function InvoiceFormSettings({
   const [issuedBy, setIssuedBy] = useState(prefs.defaultIssuedBy ?? '');
   const [grossPrices, setGrossPrices] = useState(prefs.pricesIncludeVat);
   const [accent, setAccent] = useState(prefs.pdfAccent);
-  const [secondLanguage, setSecondLanguage] = useState<'' | 'cs' | 'sk' | 'en'>(prefs.pdfSecondLanguage ?? '');
+  const [secondLanguage, setSecondLanguage] = useState<'' | DocLanguage>(prefs.pdfSecondLanguage ?? '');
   const [brandCredit, setBrandCredit] = useState(prefs.brandCredit);
   const [pdfQr, setPdfQr] = useState<PdfQrMode>(prefs.pdfQr);
   const [pdfQrDueDate, setPdfQrDueDate] = useState(prefs.pdfQrDueDate);
@@ -361,9 +362,9 @@ export function InvoiceFormSettings({
               onChange={(e) => setSecondLanguage(e.target.value as typeof secondLanguage)}
             >
               <option value="">{t('secondLanguageNone')}</option>
-              {(['en', 'cs', 'sk'] as const).map((l) => (
+              {DOCUMENT_LANGUAGES.map((l) => (
                 <option key={l} value={l}>
-                  {t(`secondLanguages.${l}`)}
+                  {docLanguageLabel(l, (b) => t(`secondLanguages.${b}`))}
                 </option>
               ))}
             </select>

@@ -1,10 +1,9 @@
-import { isLegacyCountry } from '@faktur/cz-compliance';
+import { countryDocumentLanguage, isDocumentLanguage } from '@faktur/cz-compliance';
 import { apiFetch } from '@/lib/api-client';
 import { type BankAccount, bankAccountLine, fetchBankAccounts, fetchTenant, taxCountryOf } from '@/lib/tenant';
 import { DEFAULT_SHOWN, OPTIONAL_FIELDS, PDF_ACCENTS, PDF_QR_MODES, PUBLIC_LINK_PREFIXES, type AiSettings, type AnnualRate, type Contact, type DefaultItem, type DocLanguage, type FormDefaults, type InvoiceFormPrefs, type PaymentMethod } from './types';
 
 const PAYMENT_METHODS: PaymentMethod[] = ['bank_transfer', 'cash', 'card', 'cash_on_delivery', 'other'];
-const LANGUAGES: DocLanguage[] = ['cs', 'sk', 'en'];
 
 export const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -17,8 +16,9 @@ export async function loadFormContext(): Promise<{ defaults: FormDefaults; ai: A
     fetchBankAccounts().catch(() => [] as BankAccount[])
   ]);
   const paymentMethod = PAYMENT_METHODS.find((m) => m === tenant?.defaultPaymentMethod) ?? 'bank_transfer';
-  // A pack-country company's customers rarely read Czech: English until the PDF speaks their language.
-  const language = LANGUAGES.find((l) => l === tenant?.defaultLocale) ?? (isLegacyCountry(taxCountryOf(tenant)) ? 'cs' : 'en');
+  // Without a saved choice, the country's own language (backend tenantDocumentLanguage), English where none fits.
+  const saved = tenant?.defaultLocale;
+  const language: DocLanguage = isDocumentLanguage(saved) ? saved : countryDocumentLanguage(taxCountryOf(tenant));
   const prefs = formPrefs(tenant?.invoiceFormPrefs);
   const defaultContact = await loadContact(prefs.defaultContactId);
   return {

@@ -1,4 +1,11 @@
-import { homeCurrencyForCountry, isLegacyCountry, type HomeCurrency } from "@faktur/cz-compliance";
+import {
+  countryDocumentLanguage,
+  homeCurrencyForCountry,
+  isDocumentLanguage,
+  isLegacyCountry,
+  type DocumentLanguage,
+  type HomeCurrency,
+} from "@faktur/cz-compliance";
 import { BadRequestException } from "@nestjs/common";
 import { eq } from "drizzle-orm";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
@@ -46,18 +53,19 @@ export function tenantHomeCurrencyOf(tenant: TaxCountryFields | null | undefined
 /**
  * The language a new document starts in when the caller does not choose:
  * the company's own language when a PDF can speak it, else Czech for a
- * Czech company, Slovak for a Slovak one and English for a pack country
- * (its customers rarely read Czech). Same rule as the invoice form.
+ * Czech company, Slovak for a Slovak one and the country's language for a
+ * pack country (English where no document language fits, its customers
+ * rarely read Czech). Same rule as the invoice form.
  */
-export function tenantDocumentLanguage(tenant: (TaxCountryFields & { defaultLocale?: string | null }) | null | undefined): "cs" | "sk" | "en" {
+export function tenantDocumentLanguage(tenant: (TaxCountryFields & { defaultLocale?: string | null }) | null | undefined): DocumentLanguage {
   const own = tenant?.defaultLocale?.trim().toLowerCase();
-  if (own === "cs" || own === "sk" || own === "en") return own;
+  if (isDocumentLanguage(own)) return own;
   const country = tenantTaxCountry(tenant);
-  return country === "SK" ? "sk" : isLegacyCountry(country) ? "cs" : "en";
+  return isLegacyCountry(country) ? (country === "SK" ? "sk" : "cs") : countryDocumentLanguage(country);
 }
 
 /** Currency and language of a new document the caller left open. */
-export async function tenantDocumentDefaults(db: PostgresJsDatabase<typeof schema>, tenantId: string): Promise<{ currency: HomeCurrency; language: "cs" | "sk" | "en" }> {
+export async function tenantDocumentDefaults(db: PostgresJsDatabase<typeof schema>, tenantId: string): Promise<{ currency: HomeCurrency; language: DocumentLanguage }> {
   const [tenant] = await db
     .select({ country: schema.tenants.country, defaultLocale: schema.tenants.defaultLocale })
     .from(schema.tenants)

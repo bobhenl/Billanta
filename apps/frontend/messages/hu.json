@@ -5837,6 +5837,7 @@
       },
       "remind": "Emlékeztető küldése",
       "ublHint": "UBL e-számlafájlként is (Peppol BIS 3.0) a szlovák vevők számára. A Peppol-hálózaton keresztüli küldés, amelyet a szlovák előírás 2027. január 1-jétől megkövetel, fejlesztés alatt áll.",
+      "xrechnungHint": "XRechnung 3.0 e-számla német vevők számára. A közintézmények Leitweg-ID-t adnak meg, cégek között erre nincs szükség.",
       "duplicateToFix": "Új számla a javítással",
       "rotateLink": "Új ügyfélhivatkozás",
       "editAnyway": "Szerkesztés mégis",

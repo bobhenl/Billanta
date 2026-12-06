@@ -18,7 +18,7 @@ import { Typeahead, type TypeaheadGroup } from '@/components/typeahead';
 import { RegistryPicker, useCompanyRegistry } from '@/components/registry-picker';
 import { fetchContactSearch } from '@/components/company-lookup';
 import { hasSlowRegistryPart, type RegistryPart } from '@/lib/company-lookup';
-import { REVERSE_CHARGE_CODE_VALUES, countryFeatures, countryHolidayOn, defaultLineVatRate, homeCurrencyForCountry, isCountryWorkingDay, isLegacyCountry, isReverseChargeCode, nextCountryWorkingDay, vatRatesOn } from '@faktur/cz-compliance';
+import { DOCUMENT_LANGUAGES, REVERSE_CHARGE_CODE_VALUES, countryFeatures, countryHolidayOn, defaultLineVatRate, homeCurrencyForCountry, isCountryWorkingDay, isLegacyCountry, isReverseChargeCode, nextCountryWorkingDay, vatRatesOn } from '@faktur/cz-compliance';
 import { Link, useRouter } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
 import { fieldKey, formattedVars, resolveVars } from '@/lib/custom-fields';
@@ -27,6 +27,7 @@ import { NetEstimate } from '@/components/net-estimate';
 import { CopyFromInvoicePanel } from './copy-from-invoice';
 import { fetchExchangeRate, recentItems, saveInvoice, suggestInvoice, suggestItems } from './actions';
 import { isSealed, open, type VaultKey } from '@faktur/cz-compliance';
+import { docLanguageLabel } from '@/lib/doc-languages';
 import { useVault } from '@/components/vault/vault-provider';
 import { ConfidentialText } from '@/components/vault/confidential-text';
 import { lookupPrefillByIco } from '@/lib/company-lookup-actions';
@@ -71,7 +72,6 @@ interface Row {
 const DUE_PRESETS = [7, 14, 30];
 const CURRENCIES = ['CZK', 'EUR', 'USD', 'GBP', 'PLN'];
 const PAYMENT_METHODS: PaymentMethod[] = ['bank_transfer', 'cash', 'card', 'cash_on_delivery', 'other'];
-const LANGUAGES: DocLanguage[] = ['cs', 'sk', 'en'];
 const UNITS = ['ks', 'hod', 'den', 'měs', 'm', 'm²', 'kg', 'km', 'bal'];
 /** Credit notes are created from an issued invoice ("Vytvořit dobropis"), never from scratch. */
 const NEW_TYPES: DocumentType[] = ['invoice', 'proforma', 'quote'];
@@ -1938,9 +1938,9 @@ export function InvoiceForm({
             <label data-field="language" className="block space-y-1.5">
               <span className="text-sm font-medium">{t('settings.language')}</span>
               <select value={language} onChange={(e) => setLanguage(e.target.value as DocLanguage)} className={field}>
-                {LANGUAGES.map((lang) => (
+                {DOCUMENT_LANGUAGES.map((lang) => (
                   <option key={lang} value={lang}>
-                    {t(`settings.languages.${lang}`)}
+                    {docLanguageLabel(lang, (l) => t(`settings.languages.${l}`))}
                   </option>
                 ))}
               </select>

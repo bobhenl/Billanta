@@ -1,6 +1,7 @@
 import { BadRequestException, HttpException, HttpStatus, Injectable, NotFoundException, Optional } from "@nestjs/common";
 import { and, count, eq, gte, sql } from "drizzle-orm";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
+import { documentLanguageOf } from "@faktur/cz-compliance";
 import * as schema from "../../drizzle/schema";
 import { AuditService } from "../audit/audit.service";
 import { DbService } from "../db/db.service";
@@ -28,8 +29,6 @@ import {
 type TenantDb = PostgresJsDatabase<typeof schema>;
 type TenantRow = typeof schema.tenants.$inferSelect;
 type Order = Extract<ParsedOrder, { kind: "order" }>["order"];
-
-const LANGUAGES = ["cs", "sk", "en"] as const;
 
 /**
  * "Objednat" on the public company profile: a visitor orders a service from
@@ -139,7 +138,7 @@ export class ProfileOrdersService {
       contactId,
       currency,
       variableSymbol: payment?.variableSymbol ?? null,
-      language: (LANGUAGES as readonly string[]).includes(tenant.defaultLocale.slice(0, 2)) ? tenant.defaultLocale.slice(0, 2) : "cs",
+      language: documentLanguageOf(tenant.defaultLocale.slice(0, 2)),
       needsAttention: built.needsAttention || resolution.conflicts.length > 0,
       internalNote: orderInternalNote({
         email: order.buyer.email,

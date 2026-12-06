@@ -46,6 +46,30 @@ describe("EmailService invoice e-mail language", () => {
     expect(sent().subject).toMatch(/^Reminder/);
     expect(sent().html).not.toContain("Upomínka");
   });
+
+  it("writes the other document languages and links them to the English page", async () => {
+    const de = setup();
+    await de.service.sendInvoiceEmail({ ...base, language: "de" }, queue);
+    expect(de.sent().subject).toBe("Rechnung 2026-0001");
+    expect(de.sent().html).toContain('lang="de"');
+    expect(de.sent().html).toContain("15.09.2026");
+    expect(de.sent().html).toMatch(/href="[^"]*\/en\/i\/2026-0001-aZ09bY18cX27"/);
+
+    const bg = setup();
+    await bg.service.sendPaymentReminderEmail({ ...base, language: "bg", reminderCount: 2 }, queue);
+    expect(bg.sent().subject).toBe("Напомняне: фактура 2026-0001 е с изтекъл срок за плащане");
+    expect(bg.sent().html).toContain("напомняне № 2");
+
+    const fr = setup();
+    await fr.service.sendInvoiceEmail({ ...base, documentType: "credit_note", language: "fr" }, queue);
+    expect(fr.sent().subject).toBe("Avoir 2026-0001");
+  });
+
+  it("falls back to English for a language no document speaks", async () => {
+    const { service, sent } = setup();
+    await service.sendInvoiceEmail({ ...base, language: "ar" }, queue);
+    expect(sent().subject).toBe("Invoice 2026-0001");
+  });
 });
 
 describe("EmailService links and other e-mails", () => {

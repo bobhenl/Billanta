@@ -277,7 +277,8 @@ export class IntegrationsService {
       })
       .from(schema.tenants)
       .where(eq(schema.tenants.id, tenantId));
-    const lang: Lang = t?.locale === "sk" || t?.locale === "en" ? t.locale : "cs";
+    // A document language other than cs / sk (de, fr…) reads English, as in the e-mails.
+    const lang: Lang = t?.locale === "sk" || t?.locale === "en" ? t.locale : !t?.locale || t.locale === "cs" ? "cs" : "en";
     const profile: TaxProfile = { country: t?.country ?? "CZ", vatStatus: t?.vatStatus ?? "non_payer", legalEntity: isLegalEntityName(t?.legalName), flatTax: t?.flatTaxRegime ?? null };
     return { company: t?.company ?? "Billanta", lang, vatPayer: Boolean(t?.vatPayer), profile, advances: normalizeTaxAdvances(t?.taxAdvances) };
   }

@@ -5837,6 +5837,7 @@
       },
       "remind": "Poslat upomínku",
       "ublHint": "Také jako soubor e-faktury UBL (Peppol BIS 3.0) pro slovenské odběratele. Odesílání přes síť Peppol, které na Slovensku od 1. 1. 2027 vyžaduje povinná e-fakturace, připravujeme.",
+      "xrechnungHint": "E-faktura XRechnung 3.0 pro německé odběratele. Úřad jako odběratel uvádí Leitweg-ID; mezi firmami není potřeba.",
       "duplicateToFix": "Nová faktura s opravou",
       "rotateLink": "Nový odkaz pro klienta",
       "editAnyway": "Přesto upravit",

@@ -21,14 +21,20 @@ describe("tenant country helpers", () => {
   it("starts a document in the company's language, else by country", () => {
     expect(tenantDocumentLanguage({ country: "CZ", defaultLocale: "en" })).toBe("en");
     expect(tenantDocumentLanguage({ country: "SK", defaultLocale: "sk" })).toBe("sk");
-    // A German company's UI may be German, which no PDF speaks yet: English, not Czech.
-    expect(tenantDocumentLanguage({ country: "DE", defaultLocale: "de" })).toBe("en");
-    expect(tenantDocumentLanguage({ country: "SK", defaultLocale: "de" })).toBe("sk");
+    expect(tenantDocumentLanguage({ country: "DE", defaultLocale: "de" })).toBe("de");
     expect(tenantDocumentLanguage({ country: "CZ", defaultLocale: null })).toBe("cs");
+    expect(tenantDocumentLanguage({ country: "SK", defaultLocale: null })).toBe("sk");
+    // No language set: the country's, English where no document speaks it (Belgium: by region).
+    expect(tenantDocumentLanguage({ country: "FR", defaultLocale: null })).toBe("fr");
+    expect(tenantDocumentLanguage({ country: "BE", defaultLocale: null })).toBe("en");
+    // A language no document speaks yet falls to the country rule.
+    expect(tenantDocumentLanguage({ country: "SK", defaultLocale: "ar" })).toBe("sk");
+    expect(tenantDocumentLanguage({ country: "SA", defaultLocale: "ar" })).toBe("en");
   });
 
   it("reads the defaults of a new document from the tenant row", async () => {
     expect(await tenantDocumentDefaults(fakeDb([{ country: "SK", defaultLocale: "sk" }]), "t")).toEqual({ currency: "EUR", language: "sk" });
-    expect(await tenantDocumentDefaults(fakeDb([{ country: "PL", defaultLocale: "pl" }]), "t")).toEqual({ currency: "PLN", language: "en" });
+    expect(await tenantDocumentDefaults(fakeDb([{ country: "PL", defaultLocale: "pl" }]), "t")).toEqual({ currency: "PLN", language: "pl" });
+    expect(await tenantDocumentDefaults(fakeDb([{ country: "NO", defaultLocale: null }]), "t")).toEqual({ currency: "NOK", language: "en" });
   });
 });

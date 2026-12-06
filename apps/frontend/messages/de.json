@@ -5837,6 +5837,7 @@
       },
       "remind": "Zahlungserinnerung senden",
       "ublHint": "Auch als E-Rechnungsdatei im UBL-Format (Peppol BIS 3.0) für slowakische Kunden. Der Versand über das Peppol-Netzwerk, den die Slowakei ab dem 1. Januar 2027 vorschreibt, ist in Vorbereitung.",
+      "xrechnungHint": "E-Rechnung im Format XRechnung 3.0 für Kunden in Deutschland. Öffentliche Auftraggeber nennen eine Leitweg-ID, zwischen Unternehmen ist sie nicht nötig.",
       "duplicateToFix": "Neue Rechnung mit Korrektur",
       "rotateLink": "Neuer Kundenlink",
       "editAnyway": "Trotzdem bearbeiten",

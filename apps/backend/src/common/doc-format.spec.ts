@@ -18,4 +18,21 @@ describe("doc-format", () => {
     expect(plain(docDate({ language: "sk" }, d, { timeZone: "Europe/Prague", numeric: true }))).toBe("05. 10. 2026");
     expect(docDate({ language: "en" }, d, { timeZone: "Europe/Prague", numeric: true })).toBe("5 Oct 2026");
   });
+
+  it("formats the other document languages the local way", () => {
+    const d = new Date("2026-10-05T10:00:00Z");
+    expect(docDate({ language: "de" }, d, { timeZone: "Europe/Berlin" })).toBe("05.10.2026");
+    expect(docDate({ language: "fr" }, d, { timeZone: "Europe/Paris" })).toBe("05/10/2026");
+    expect(docDate({ language: "hu" }, d, { timeZone: "Europe/Budapest" })).toBe("2026. 10. 05.");
+    expect(docNumber({ language: "de" }, 1234.5, { minimumFractionDigits: 2 })).toBe("1.234,50");
+    expect(plain(docNumber({ language: "fr" }, 1234.5, { minimumFractionDigits: 2 }))).toBe("1 234,50");
+    // Polish leaves four-digit numbers ungrouped (CLDR minimumGroupingDigits 2).
+    expect(plain(docNumber({ language: "pl" }, 1234.5, { minimumFractionDigits: 2 }))).toBe("1234,50");
+    expect(plain(docNumber({ language: "pl" }, 12345.5, { minimumFractionDigits: 2 }))).toBe("12 345,50");
+  });
+
+  it("keeps an unknown language Czech", () => {
+    expect(plain(docNumber({ language: "xx" }, 1234.5, { minimumFractionDigits: 2 }))).toBe("1 234,50");
+    expect(plain(docNumber({ language: "ar" }, 1234.5, { minimumFractionDigits: 2 }))).toBe("1 234,50");
+  });
 });

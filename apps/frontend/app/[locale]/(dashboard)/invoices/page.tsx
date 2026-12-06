@@ -4,7 +4,8 @@ import type { ReactNode } from 'react';
 import { CalendarRange, Check, ChevronDown, LayoutTemplate, Plus, Search, Users, X } from 'lucide-react';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { Link, redirect } from '@/i18n/navigation';
-import { vatRatesOn, type HomeCurrency } from '@faktur/cz-compliance';
+import { DOCUMENT_LANGUAGES, vatRatesOn, type DocumentLanguage, type HomeCurrency } from '@faktur/cz-compliance';
+import { docLanguageLabel } from '@/lib/doc-languages';
 import { apiFetch, ApiError, NoTenantError, NotSignedInError } from '@/lib/api-client';
 import { fetchCanWrite, fetchHomeCurrency, fetchTaxCountry, fetchTaxModelAccess, fetchUsage } from '@/lib/tenant';
 import { DocumentsMeter } from '@/components/plan-lock';
@@ -33,7 +34,6 @@ const CURRENCIES = ['CZK', 'EUR', 'USD', 'GBP', 'PLN'] as const;
 const DATE_FIELDS = ['issue', 'due', 'taxable', 'paid', 'sent', 'created'] as const;
 const SENT = ['yes', 'no'] as const;
 const SOURCES = ['manual', 'ai', 'api', 'recurring', 'import', 'profile_order', 'marketplace'] as const;
-const LANGUAGES = ['cs', 'sk', 'en'] as const;
 // Any rate a line can carry: the list offered comes from the company's tax country, older documents may use other rates.
 const VAT_RATE = /^d{1,2}(.d{1,2})?$/;
 const PAID_STATES = ['unpaid', 'partial', 'full'] as const;
@@ -171,7 +171,7 @@ export default async function InvoicesPage(props: { searchParams: Promise<Filter
     amount_min: amountParam(searchParams.amount_min),
     amount_max: amountParam(searchParams.amount_max),
     source: pick(SOURCES, searchParams.source),
-    language: pick(LANGUAGES, searchParams.language),
+    language: pick(DOCUMENT_LANGUAGES, searchParams.language),
     reverse_charge: pick(SENT, searchParams.reverse_charge),
     vat_rate: VAT_RATE.test(searchParams.vat_rate ?? '') ? String(Number(searchParams.vat_rate)) : undefined,
     paid_state: pick(PAID_STATES, searchParams.paid_state),
@@ -300,7 +300,7 @@ export default async function InvoicesPage(props: { searchParams: Promise<Filter
     reminded: () => `${f('reminded')}: ${yesNo(filters.reminded)}`,
     vat_rate: () => `${f('vatRate')}: ${filters.vat_rate} %`,
     reverse_charge: () => `${f('reverseCharge')}: ${yesNo(filters.reverse_charge)}`,
-    language: () => `${f('language')}: ${f(`languages.${filters.language}`)}`,
+    language: () => `${f('language')}: ${docLanguageLabel(filters.language as DocumentLanguage, (l) => f(`languages.${l}`))}`,
     source: () => `${f('source')}: ${f(`sources.${filters.source}`)}`,
     bank_account_id: () => `${f('bankAccount')}: ${bankAccounts.find((a) => a.id === filters.bank_account_id)?.label ?? '?'}`,
     attachments: () => `${f('attachments')}: ${yesNo(filters.attachments)}`,
@@ -798,9 +798,9 @@ export default async function InvoicesPage(props: { searchParams: Promise<Filter
           <FilterField label={tDoc('filters.language')}>
             <select name="language" defaultValue={filters.language ?? ''} className={field}>
               <option value="">{tDoc('filters.any')}</option>
-              {LANGUAGES.map((l) => (
+              {DOCUMENT_LANGUAGES.map((l) => (
                 <option key={l} value={l}>
-                  {tDoc(`filters.languages.${l}`)}
+                  {docLanguageLabel(l, (b) => tDoc(`filters.languages.${b}`))}
                 </option>
               ))}
             </select>
