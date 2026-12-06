@@ -468,8 +468,13 @@
       "manageInSettings": "Wijzigen in Instellingen → Meldingen",
       "hiddenLink": "{count, plural, =0 {Termijnen zonder herinnering} one {# verborgen} other {# verborgen}}",
       "hideHidden": "Verbergen",
-      "packHint": "Termijnen voor de komende 45 dagen volgens de officiële bronnen van uw land. Billanta weet niet hoe vaak u aangifte doet en toont daarom alle varianten. Wat u al hebt ingediend, wordt niet bijgehouden.",
-      "packSource": "Bron: {source} (gecontroleerd op {checked})"
+      "packHint": "Termijnen voor de komende 45 dagen volgens de officiële bronnen van uw land. Billanta weet niet hoe vaak u aangifte doet en toont daarom alle varianten. Zet uit wat niet voor u geldt en vink af wat u al hebt ingediend.",
+      "packSource": "Bron: {source} (gecontroleerd op {checked})",
+      "pack": {
+        "period": "Periode {from} – {to}",
+        "estimated": "Geschatte datum, de belastingdienst bevestigt die elk jaar",
+        "customizeHint": "Alleen de termijnen van je land die voor jou gelden worden aangeboden. Minder gangbare varianten staan uit; vink ze aan als ze voor jou gelden."
+      }
     },
     "fxRates": {
       "title": "Wisselkoersen ČNB",
@@ -8150,7 +8155,8 @@
     "taxReturnLink": "Samenvatting voor de belastingaangifte",
     "netIncomeLink": "Na belastingen",
     "sealedNote": "{count, plural, one {# document met versleutelde bedragen is} other {# documenten met versleutelde bedragen zijn}} niet meegeteld in de totalen.",
-    "paymentAuditLink": "Betalingsaudit"
+    "paymentAuditLink": "Betalingsaudit",
+    "returnSummaryLink": "Overzicht voor de btw- / GST-aangifte"
   },
   "siteSearch": {
     "title": "Zoeken op de site",
@@ -16732,5 +16738,27 @@
     "notSubmit": "Het stuurt geen facturen naar een overheidsplatform voor e-facturen en meldt ze niet aan de belastingdienst.",
     "notAdvice": "Het vervangt geen boekhouder. De regels op deze pagina zijn een samenvatting, geen belastingadvies.",
     "ctaDemo": "Probeer de demo als bedrijf in {country}"
+  },
+  "returnSummary": {
+    "metaTitle": "Overzicht voor de btw- / GST-aangifte",
+    "title": "Overzicht {form}",
+    "back": "← Rapporten",
+    "from": "Van",
+    "to": "Tot en met",
+    "show": "Tonen",
+    "downloadCsv": "CSV downloaden",
+    "box": "Vak",
+    "label": "Omschrijving op het formulier",
+    "amount": "Bedrag",
+    "byHand": "zelf invullen",
+    "reverseChargeNote": "{count, plural, one {# uitgave valt} other {# uitgaven vallen}} onder de verleggingsregeling. De belasting daarvan staat in geen enkel vak; vul die zelf in.",
+    "exemptNote": "Billanta onderscheidt vrijgestelde verkopen niet van verkopen tegen 0 %: beide staan in het vak voor het nultarief.",
+    "portal": "Indienen bij {title}",
+    "source": "Over het formulier",
+    "disclaimer": "Een basis voor de aangifte, geen belastingadvies. De bedragen komen uit uitgereikte documenten op leveringsdatum en uit uitgaven op datum, in je eigen valuta. Vakken van het formulier gecontroleerd op {checked}. Controleer ze voor je indient.",
+    "notSupported": "Dit overzicht is voor bedrijven in landen met een eigen pakket (Verenigd Koninkrijk, Australië, Nieuw-Zeeland, Canada, Ierland, Singapore, VS). Gebruik voor Tsjechië en Slowakije de btw-exports in Instellingen › Exports.",
+    "noTenant": "Maak eerst een bedrijf aan.",
+    "loadError": "Het overzicht kon niet worden geladen. Probeer het opnieuw.",
+    "ratesUnavailable": "Er ontbreekt een wisselkoers voor een document in vreemde valuta. Probeer het later opnieuw."
   }
 }

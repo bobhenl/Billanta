@@ -468,8 +468,13 @@
       "manageInSettings": "Upravit v Nastavení → Notifikace",
       "hiddenLink": "{count, plural, =0 {Nepřipomínané termíny} one {# skrytý} few {# skryté} other {# skrytých}}",
       "hideHidden": "Skrýt",
-      "packHint": "Termíny na 45 dní dopředu podle úředních zdrojů vaší země. Billanta neví, jak často podáváte, proto ukazuje všechny varianty. Co už máte podané, nesleduje.",
-      "packSource": "Zdroj: {source} (ověřeno {checked})"
+      "packHint": "Termíny na 45 dní dopředu podle úředních zdrojů vaší země. Billanta neví, jak často podáváte, proto ukazuje všechny varianty. Co se vás netýká, vypněte, a co máte hotové, odškrtněte.",
+      "packSource": "Zdroj: {source} (ověřeno {checked})",
+      "pack": {
+        "period": "Období {from} – {to}",
+        "estimated": "Orientační datum, úřad ho každý rok potvrzuje",
+        "customizeHint": "Nabízíme jen termíny vaší země, které se vás týkají. Méně časté varianty jsou vypnuté, zapněte je, pokud je máte."
+      }
     },
     "fxRates": {
       "title": "Kurzy ČNB",
@@ -8150,7 +8155,8 @@
     "taxReturnLink": "Podklady pro daňové přiznání →",
     "netIncomeLink": "Po zdanění",
     "sealedNote": "{count, plural, one {# doklad se zašifrovanými částkami není započten} few {# doklady se zašifrovanými částkami nejsou započteny} other {# dokladů se zašifrovanými částkami není započteno}} v součtech.",
-    "paymentAuditLink": "Audit plateb"
+    "paymentAuditLink": "Audit plateb",
+    "returnSummaryLink": "Podklad pro daňové přiznání k DPH"
   },
   "siteSearch": {
     "title": "Hledat na webu",
@@ -16881,5 +16887,27 @@
     "notSubmit": "Neposílá faktury do státní platformy pro e-faktury a nehlásí je finanční správě.",
     "notAdvice": "Nenahrazuje účetní. Pravidla na této stránce jsou shrnutí, ne daňové poradenství.",
     "ctaDemo": "Vyzkoušet demo jako firma v zemi {country}"
+  },
+  "returnSummary": {
+    "metaTitle": "Podklad pro přiznání k DPH",
+    "title": "Podklad pro {form}",
+    "back": "← Přehledy",
+    "from": "Od",
+    "to": "Do",
+    "show": "Zobrazit",
+    "downloadCsv": "Stáhnout CSV",
+    "box": "Řádek",
+    "label": "Popis na formuláři",
+    "amount": "Částka",
+    "byHand": "doplňte ručně",
+    "reverseChargeNote": "{count, plural, one {# výdaj je} few {# výdaje jsou} other {# výdajů je}} v režimu přenesení daňové povinnosti. Jejich daň není v žádném řádku, doplňte ji ručně.",
+    "exemptNote": "Billanta nerozlišuje osvobozená plnění od plnění se sazbou 0 %: všechna jsou v řádku pro nulovou sazbu.",
+    "portal": "Podat na {title}",
+    "source": "Popis formuláře",
+    "disclaimer": "Jen podklad, ne daňové poradenství. Částky jsou spočítané z vystavených dokladů podle data plnění a z výdajů podle data, v domácí měně. Řádky formuláře ověřeny {checked}. Před podáním je zkontrolujte.",
+    "notSupported": "Tento podklad je pro firmy v zemích s vlastním balíčkem (Spojené království, Austrálie, Nový Zéland, Kanada, Irsko, Singapur, USA). Pro Česko a Slovensko použijte exporty DPH v Nastavení › Exporty.",
+    "noTenant": "Nejdřív si založte firmu.",
+    "loadError": "Podklad se nepodařilo načíst. Zkuste to prosím znovu.",
+    "ratesUnavailable": "Chybí směnný kurz pro některý doklad v cizí měně. Zkuste to později."
   }
 }

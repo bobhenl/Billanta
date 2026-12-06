@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { countryPackProblems } from '../countries/contract.js';
 import { countryPack } from '../countries/index.js';
 import type { CountryPack } from '../countries/types.js';
-import { hasPackTaxCalendar, isPackLegalEntityName, localizedTitle, packDeadlineApplies, upcomingPackDeadlines } from '../pack-tax-deadlines.js';
+import { localized } from '../country-profile.js';
+import { defaultPackTaxKeys, hasPackTaxCalendar, isPackLegalEntityName, packDeadlineApplies, packTaxKinds, upcomingPackDeadlines } from '../pack-tax-deadlines.js';
 
 const PACKS = ['DE', 'AT', 'NL', 'SE', 'DK', 'FI', 'EE', 'LV', 'LT', 'LU', 'MT', 'CY', 'CH', 'LI'] as const;
 const pack = (code: string) => countryPack(code)!;
@@ -130,6 +131,29 @@ describe('upcomingPackDeadlines', () => {
   });
 });
 
+describe('picked kinds (one model for the EU and the keyed packs)', () => {
+  const gb = { country: 'GB', vatStatus: 'payer' as const, legalEntity: true };
+
+  it('lists opt-in kinds for the picker but leaves them out by default', () => {
+    expect(packTaxKinds(gb).find((k) => k.key === 'gb.vat_monthly')).toMatchObject({ optIn: true });
+    expect(defaultPackTaxKeys(gb)).not.toContain('gb.vat_monthly');
+    expect(upcomingPackDeadlines(gb, '2026-12-20', 60).map((d) => d.key)).not.toContain('gb.vat_monthly');
+    expect(upcomingPackDeadlines(gb, '2026-12-20', 60, ['gb.vat_monthly']).map((d) => d.date)).toEqual(['2027-01-07', '2027-02-07']);
+  });
+
+  it('EU packs have no opt-in kinds, so the defaults are every kind that applies', () => {
+    const gmbh = { country: 'DE', vatStatus: 'payer' as const, legalEntity: true };
+    expect(defaultPackTaxKeys(gmbh)).toEqual(packTaxKinds(gmbh).map((k) => k.key));
+    expect(upcomingPackDeadlines(gmbh, day('2026-01-05'), 10)).toEqual(upcomingPackDeadlines(gmbh, day('2026-01-05'), 10, defaultPackTaxKeys(gmbh)));
+  });
+
+  it('keeps the localized appliesTo text of a keyed pack', () => {
+    const ca = { country: 'CA', vatStatus: 'payer' as const, legalEntity: false };
+    const kind = packTaxKinds(ca).find((k) => k.key === 'ca.gst_hst_quarterly');
+    expect(kind?.appliesTo?.fr).toContain('TPS/TVH');
+  });
+});
+
 describe('packDeadlineApplies', () => {
   const p = (vatStatus: 'payer' | 'identified' | 'non_payer', legalEntity = true) => ({ vatStatus, legalEntity });
   it('maps the audience to who has to act', () => {
@@ -153,12 +177,12 @@ describe('hasPackTaxCalendar', () => {
   });
 });
 
-describe('localizedTitle', () => {
+describe('localized', () => {
   it('falls back from the region to the language, then English', () => {
     const t = { de: 'USt-Voranmeldung', en: 'VAT return' };
-    expect(localizedTitle(t, 'de')).toBe('USt-Voranmeldung');
-    expect(localizedTitle(t, 'de-CH')).toBe('USt-Voranmeldung');
-    expect(localizedTitle(t, 'cs')).toBe('VAT return');
+    expect(localized(t, 'de')).toBe('USt-Voranmeldung');
+    expect(localized(t, 'de-CH')).toBe('USt-Voranmeldung');
+    expect(localized(t, 'cs')).toBe('VAT return');
   });
 });
 

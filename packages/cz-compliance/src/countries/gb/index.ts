@@ -1,5 +1,7 @@
+import { keyedDeadlines } from '../calendar-utils.js';
 import type { CountryPack, Source } from '../types.js';
-import { ukBankHolidays, ukDeadlines } from './calendar.js';
+import { GB_TAX_CALENDAR, ukBankHolidays } from './calendar.js';
+import { GB_VAT100 } from './return-summary.js';
 import {
   isValidCompanyNumber,
   isValidUkBankAccount,
@@ -8,7 +10,8 @@ import {
   normalizeUkVatNumber,
 } from './tax-ids.js';
 
-export { ukBankHolidays, ukDeadlines, ukVatReturnDue, type UkNation } from './calendar.js';
+export { GB_TAX_CALENDAR, ukBankHolidays, ukDeadlines, ukVatReturnDue, type UkNation } from './calendar.js';
+export { GB_VAT100 } from './return-summary.js';
 export {
   isNorthernIrelandVatNumber,
   isValidCompanyNumber,
@@ -171,7 +174,16 @@ export const GB: CountryPack = {
     },
   },
   holidays: (year) => ukBankHolidays(year, 'GB-ENG'),
-  deadlines: ukDeadlines,
+  deadlines: (year) => keyedDeadlines(GB_TAX_CALENDAR, year),
+  returnSummary: GB_VAT100,
+  defaults: {
+    // The income tax year runs 6 April – 5 April (Self Assessment, MTD for Income Tax).
+    fiscalYearStart: '04-06',
+    // Late Payment of Commercial Debts (Interest) Act 1998 s. 4: without an agreed date, payment is due 30 days after the invoice.
+    paymentTermsDays: 30,
+    documentLocale: 'en-GB',
+    source: { title: 'Late Payment of Commercial Debts (Interest) Act 1998, s. 4', url: 'https://www.legislation.gov.uk/ukpga/1998/20/section/4' },
+  },
   supportLevel: 'pack',
   verifiedAt: '2026-10-28',
   caveats: [
@@ -180,7 +192,7 @@ export const GB: CountryPack = {
     'E-invoicing: the April 2029 mandate is confirmed policy (consultation response, Peppol named June 2026) but not yet legislated; the exact day, format list and clearance/reporting model await the Budget 2026 roadmap. Model and the 1 April date are assumptions.',
     'The NHS already requires Peppol invoices from many suppliers by procurement policy, not by law – not modelled as a mandate.',
     'Making Tax Digital for VAT applies to all VAT-registered businesses (VAT Notice 700/22): records must be kept digitally and returns filed through MTD-compatible software. Billanta would need HMRC MTD API recognition to file returns.',
-    'VAT deadlines are shown for calendar-quarter staggers only; other staggers, monthly returns and the Annual Accounting Scheme differ. Direct Debit payments are collected 3 working days later.',
+    'VAT deadlines cover the three quarterly staggers and monthly returns; the Annual Accounting Scheme and non-month-end periods are not listed. Direct Debit payments are collected 3 working days later.',
     'MTD for Income Tax quarterly updates assume standard tax-year quarters; calendar-quarter election shifts nothing in deadlines but changes the periods.',
     'Sort code + account check is format-only (6 + 8 digits). Some banks issue 7- or 10-digit accounts that must be padded/truncated per Pay.UK rules; modulus checking is not implemented.',
     'Gapless numbering: HMRC asks for a unique sequential number; gaps are not illegal if explained. Marked gapless to keep Billanta conservative.',

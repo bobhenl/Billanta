@@ -1,4 +1,4 @@
-import { TAX_DEADLINE_KINDS, type TaxDeadlineMarks } from "@faktur/cz-compliance";
+import { isTaxDeadlineMarkKind, type TaxDeadlineMarks } from "@faktur/cz-compliance";
 import { and, eq, gte } from "drizzle-orm";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import { z } from "zod";
@@ -12,15 +12,17 @@ const DAY = 86_400_000;
 export const MARK_WINDOW_DAYS = 400;
 
 const isoDay = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+// A CZ / SK kind or a country-pack key (`gb.vat_quarterly`); both fit the varchar(32) column, so no migration.
+const markKind = z.string().max(32).refine(isTaxDeadlineMarkKind, { message: "unknown_deadline_kind" });
 
 export const markDoneSchema = z.object({
-  kind: z.enum(TAX_DEADLINE_KINDS),
+  kind: markKind,
   date: isoDay,
   done: z.boolean(),
 });
 
 export const muteSchema = z.object({
-  kind: z.enum(TAX_DEADLINE_KINDS),
+  kind: markKind,
   muted: z.boolean(),
 });
 

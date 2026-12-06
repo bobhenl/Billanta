@@ -91,7 +91,7 @@ describe('CA invoice tiers (SOR/91-45 s. 3)', () => {
   });
 
   it('uses CAD 100 as the simplified threshold', () => {
-    expect(CA.invoice.simplifiedThreshold).toEqual({ amount: 100, currency: 'CAD' });
+    expect(CA.invoice.simplifiedThreshold).toEqual({ amount: 100, currency: 'CAD', fullRulesAtAmount: true });
   });
 });
 
@@ -124,10 +124,10 @@ describe('CA holidays and deadlines', () => {
   it('shifts deadlines on a weekend to the next business day', () => {
     const d = caFederalDeadlines(2026);
     // 15 June 2026 is a Monday; 30 April 2026 a Thursday; 31 January 2026 a Saturday.
-    expect(d.find((x) => x.kind === 'income_tax_t1_self_employed')?.date).toBe('2026-06-15');
-    expect(d.find((x) => x.kind === 'income_tax_t1')?.date).toBe('2026-04-30');
-    expect(d.find((x) => x.kind === 'gst_hst_return_quarterly')?.date).toBe('2026-02-02');
-    expect(d.filter((x) => x.kind === 'gst_hst_return_monthly')).toHaveLength(12);
+    expect(d.find((x) => x.key === 'ca.t1_return_self_employed')?.date).toBe('2026-06-15');
+    expect(d.find((x) => x.key === 'ca.income_tax_balance')?.date).toBe('2026-04-30');
+    expect(d.find((x) => x.key === 'ca.gst_hst_quarterly')?.date).toBe('2026-02-02');
+    expect(d.filter((x) => x.key === 'ca.gst_hst_monthly')).toHaveLength(12);
   });
 });
 

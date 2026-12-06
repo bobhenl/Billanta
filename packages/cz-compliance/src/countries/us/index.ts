@@ -1,10 +1,13 @@
+import { keyedDeadlines } from '../calendar-utils.js';
 import type { CountryPack } from '../types.js';
-import { usDeadlines, usFederalHolidays } from './calendar.js';
+import { US_TAX_CALENDAR, usFederalHolidays } from './calendar.js';
+import { US_SALES_TAX_SUMMARY } from './return-summary.js';
 import { validateUsAccount } from './routing.js';
 import { US_RATE_SETS, US_STATES } from './sales-tax.js';
 import { EIN_SPEC, SSN_ITIN_SPEC } from './tax-ids.js';
 
-export { nextIrsBusinessDay, usDeadlines, usFederalHolidays } from './calendar.js';
+export { nextIrsBusinessDay, US_TAX_CALENDAR, usDeadlines, usFederalHolidays } from './calendar.js';
+export { US_SALES_TAX_SUMMARY } from './return-summary.js';
 export { validateAbaRouting, validateUsAccount } from './routing.js';
 export {
   NO_STATE_SALES_TAX,
@@ -79,7 +82,10 @@ export const US: CountryPack = {
     localMethods: ['ach', 'card', 'zelle', 'check', 'wire'],
   },
   holidays: usFederalHolidays,
-  deadlines: usDeadlines,
+  deadlines: (year) => keyedDeadlines(US_TAX_CALENDAR, year),
+  returnSummary: US_SALES_TAX_SUMMARY,
+  // No federal default payment term; net 30 is common practice. The individual tax year is the calendar year.
+  defaults: { fiscalYearStart: '01-01', paymentTermsDays: 30, documentLocale: 'en-US' },
   supportLevel: 'pack',
   verifiedAt: '2026-10-28',
   caveats: [

@@ -1,4 +1,8 @@
-import type { CountryPack, CountryTaxDeadline, Source, Subdivision } from '../types.js';
+import { byDate, keyedDeadlines, periodEnding } from '../calendar-utils.js';
+import type { KeyedCalendar, KeyedDeadline, KeyedKind } from '../calendar-utils.js';
+import type { CountryPack, Source, Subdivision } from '../types.js';
+import { AU_BAS } from './return-summary.js';
+export { AU_BAS } from './return-summary.js';
 import { addDays, easter, mondayised, nextBusinessDay, nthWeekday, sortedUnique, utc, withSubstitutes, ymd } from './calendar.js';
 import { isValidAbn, isValidAcn, isValidBsbAccount, normalizeAbn, normalizeAcn } from './ids.js';
 
@@ -71,34 +75,86 @@ export function auStateHolidays(year: number, state: string): string[] {
   return [...new Set([...auHolidays(year), ...extra.map(ymd)])].sort();
 }
 
+const CHECKED = '2026-12-06';
+const ATO_INCOME_TAX_DUE: Source = {
+  title: 'ATO – Due dates by topic: income tax',
+  url: 'https://www.ato.gov.au/Business/Reports-and-returns/Due-dates-for-lodging-and-paying/Due-dates-by-topic/Income-tax/',
+};
+
+export const AU_TAX_CALENDAR_KINDS: readonly KeyedKind[] = [
+  {
+    key: 'au.bas_quarterly',
+    title: { en: 'Quarterly BAS and GST payment' },
+    appliesTo: { en: 'businesses that report GST quarterly' },
+    shownByDefault: 'tax_registered',
+    taxRegisteredOnly: true,
+    source: ATO_BAS_DUE_DATES,
+    checked: CHECKED,
+  },
+  {
+    key: 'au.bas_monthly',
+    title: { en: 'Monthly BAS and GST payment' },
+    appliesTo: { en: 'businesses that report GST monthly (required from AUD 20 million GST turnover)' },
+    shownByDefault: 'opt_in',
+    taxRegisteredOnly: true,
+    source: ATO_BAS_DUE_DATES,
+    checked: CHECKED,
+  },
+  {
+    key: 'au.income_tax_return',
+    title: { en: 'Individual tax return (lodging it yourself)' },
+    appliesTo: { en: 'sole traders and individuals who lodge without a registered tax agent' },
+    shownByDefault: 'all',
+    source: ATO_INCOME_TAX_DUE,
+    checked: CHECKED,
+  },
+  {
+    key: 'au.income_tax_payment',
+    title: { en: 'Income tax payment (return lodged yourself)' },
+    appliesTo: { en: 'individuals who lodged their own return by 31 October and owe tax' },
+    shownByDefault: 'all',
+    source: ATO_INCOME_TAX_DUE,
+    checked: CHECKED,
+  },
+  {
+    key: 'au.payg_instalment_annual',
+    title: { en: 'Annual PAYG instalment' },
+    appliesTo: { en: 'taxpayers the ATO allows to pay PAYG instalments once a year' },
+    shownByDefault: 'opt_in',
+    source: ATO_INCOME_TAX_DUE,
+    checked: CHECKED,
+  },
+];
+
+/** The Australian income year 1 July – 30 June that ends in `endYear`. */
+const incomeYear = (endYear: number) => ({ from: `${endYear - 1}-07-01`, to: `${endYear}-06-30` });
+
 /**
- * BAS deadlines in a calendar year. Quarterly: 28 October, 28 February
- * (the December quarter gets the extra month), 28 April and 28 July. Monthly:
- * the 21st of the following month. A due date on a weekend or national
- * holiday moves to the next business day (ATO due dates page).
+ * Deadlines in `year`. Quarterly BAS: 28 October, 28 February (the December
+ * quarter gets an extra month), 28 April and 28 July; monthly BAS: the 21st of
+ * the next month. Self-lodged individual return 31 October, payment
+ * 21 November, annual PAYG instalment 21 October. A due date on a weekend or
+ * public holiday moves to the next business day (ATO due dates pages).
  */
-export function auDeadlines(year: number): CountryTaxDeadline[] {
+export function auDeadlines(year: number): KeyedDeadline[] {
   const holidays = new Set([...auHolidays(year), ...auHolidays(year + 1)]);
   const due = (m: number, d: number) => ymd(nextBusinessDay(utc(year, m, d), holidays));
-  const quarterly: CountryTaxDeadline[] = [
-    [2, 'October–December'],
-    [4, 'January–March'],
-    [7, 'April–June'],
-    [10, 'July–September'],
-  ].map(([m, q]) => ({
-    date: due(m as number, 28),
-    kind: 'gst_bas_quarterly',
-    title: { en: `Quarterly BAS and GST payment (${q})` },
-    appliesTo: 'quarterly GST reporters',
-  }));
-  const monthly: CountryTaxDeadline[] = Array.from({ length: 12 }, (_, i) => ({
-    date: due(i + 1, 21),
-    kind: 'gst_bas_monthly',
-    title: { en: 'Monthly BAS and GST payment for the previous month' },
-    appliesTo: 'monthly GST reporters (mandatory from AUD 20 million GST turnover)',
-  }));
-  return [...quarterly, ...monthly].sort((a, b) => a.date.localeCompare(b.date));
+  const out: KeyedDeadline[] = [
+    { key: 'au.bas_quarterly', date: due(2, 28), period: periodEnding(year - 1, 12, 3) },
+    { key: 'au.bas_quarterly', date: due(4, 28), period: periodEnding(year, 3, 3) },
+    { key: 'au.bas_quarterly', date: due(7, 28), period: periodEnding(year, 6, 3) },
+    { key: 'au.bas_quarterly', date: due(10, 28), period: periodEnding(year, 9, 3) },
+    { key: 'au.payg_instalment_annual', date: due(10, 21), period: incomeYear(year) },
+    { key: 'au.income_tax_return', date: due(10, 31), period: incomeYear(year) },
+    { key: 'au.income_tax_payment', date: due(11, 21), period: incomeYear(year) },
+  ];
+  for (let m = 1; m <= 12; m++) {
+    out.push({ key: 'au.bas_monthly', date: due(m, 21), period: periodEnding(m === 1 ? year - 1 : year, m === 1 ? 12 : m - 1, 1) });
+  }
+  return out.sort(byDate);
 }
+
+export const AU_TAX_CALENDAR: KeyedCalendar = { kinds: AU_TAX_CALENDAR_KINDS, deadlines: auDeadlines };
 
 export const AU: CountryPack = {
   code: 'AU',
@@ -172,7 +228,7 @@ export const AU: CountryPack = {
       { field: 'tax_in_local_currency', when: 'cross_border', rule: 'GST amount in Australian currency' },
     ],
     // Below AUD 1,000 the buyer's identity is not needed; the content is otherwise the same.
-    simplifiedThreshold: { amount: 1_000, currency: 'AUD' },
+    simplifiedThreshold: { amount: 1_000, currency: 'AUD', fullRulesAtAmount: true },
     numbering: { gapless: false, multipleSeries: true },
     homeCurrencyTaxRequired: true,
     // Tax Administration Act 1953 Sch 1 s 382-5: five years.
@@ -206,7 +262,15 @@ export const AU: CountryPack = {
     },
   },
   holidays: auHolidays,
-  deadlines: auDeadlines,
+  deadlines: (year) => keyedDeadlines(AU_TAX_CALENDAR, year),
+  returnSummary: AU_BAS,
+  defaults: {
+    // The income year runs 1 July – 30 June; the ATO accepts substituted accounting periods only on application.
+    fiscalYearStart: '07-01',
+    // No statutory default term; a product default the company can change.
+    paymentTermsDays: 14,
+    documentLocale: 'en-AU',
+  },
   supportLevel: 'pack',
   verifiedAt: '2026-10-28',
   caveats: [

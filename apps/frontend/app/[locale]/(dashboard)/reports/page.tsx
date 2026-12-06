@@ -55,7 +55,8 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
   // The after-tax model is Czech (paušál, ČSSZ, ZP) and counts in CZK.
   const home = await fetchHomeCurrency();
   const seesNetIncome = home === 'CZK' && !!access && (canManage(access.role) || (await fetchTaxModelAccess()) !== null);
-  const taxReturn = countryFeatures(tenant ? taxCountryOf(tenant) : 'CZ').selfEmployedTaxTools;
+  const features = countryFeatures(tenant ? taxCountryOf(tenant) : 'CZ');
+  const taxReturn = features.selfEmployedTaxTools;
 
   const link =
     'inline-flex h-9 shrink-0 items-center whitespace-nowrap rounded-full border border-border bg-card px-3 text-sm font-semibold text-primary transition-colors hover:bg-accent';
@@ -87,6 +88,11 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
           {taxReturn && (
             <Link href="/reports/tax-return" className={link}>
               {t('taxReturnLink')}
+            </Link>
+          )}
+          {features.packReturnSummary && (
+            <Link href="/reports/return-summary" className={link}>
+              {t('returnSummaryLink')}
             </Link>
           )}
           <Link href="/settings/exports" className={link}>

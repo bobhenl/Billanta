@@ -55,7 +55,7 @@ describe('AU calendar', () => {
   });
 
   it('moves the quarterly BAS due on Saturday 28 February 2026 to Monday', () => {
-    const quarterly = auDeadlines(2026).filter((d) => d.kind === 'gst_bas_quarterly').map((d) => d.date);
+    const quarterly = auDeadlines(2026).filter((d) => d.key === 'au.bas_quarterly').map((d) => d.date);
     expect(quarterly).toEqual(['2026-03-02', '2026-04-28', '2026-07-28', '2026-10-28']);
   });
 });
@@ -92,8 +92,8 @@ describe('NZ calendar', () => {
   });
 
   it('applies the 15 January and 7 May exceptions and rolls weekends', () => {
-    const dates = nzDeadlines(2026).map((d) => d.date);
-    expect(dates).toHaveLength(12);
+    const dates = nzDeadlines(2026).filter((d) => d.key === 'nz.gst_two_monthly').map((d) => d.date);
+    expect(dates).toHaveLength(6);
     expect(dates).toContain('2026-01-15');
     expect(dates).toContain('2026-05-07');
     // January period: 28 February 2026 is a Saturday.
@@ -137,6 +137,6 @@ describe('SG calendar', () => {
   });
 
   it('puts the GST F5 one month after each calendar quarter', () => {
-    expect(sgDeadlines(2026).map((d) => d.date)).toEqual(['2026-01-31', '2026-04-30', '2026-07-31', '2026-10-31']);
+    expect(sgDeadlines(2026).filter((d) => d.key === 'sg.gst_f5_quarterly').map((d) => d.date)).toEqual(['2026-01-31', '2026-04-30', '2026-07-31', '2026-10-31']);
   });
 });

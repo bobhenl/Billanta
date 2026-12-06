@@ -69,9 +69,9 @@ describe('United Kingdom', () => {
   it('puts VAT returns one month and seven days after the period and Self Assessment on 31 January', () => {
     expect(ukVatReturnDue('2026-03-31')).toBe('2026-05-07');
     expect(ukVatReturnDue('2026-12-31')).toBe('2027-02-07');
-    const dates = ukDeadlines(2026).map((d) => `${d.date} ${d.kind}`);
-    expect(dates).toContain('2026-01-31 self_assessment');
-    expect(dates).toContain('2026-05-07 vat_return');
+    const dates = ukDeadlines(2026).map((d) => `${d.date} ${d.key}`);
+    expect(dates).toContain('2026-01-31 gb.self_assessment');
+    expect(dates).toContain('2026-05-07 gb.vat_quarterly');
   });
 });
 
@@ -100,7 +100,7 @@ describe('Ireland', () => {
   });
 
   it('puts bi-monthly VAT3 ROS returns on the 23rd', () => {
-    const vat = ieDeadlines(2026).filter((d) => d.kind === 'vat_return').map((d) => d.date);
+    const vat = ieDeadlines(2026).filter((d) => d.key === 'ie.vat3_bimonthly').map((d) => d.date);
     expect(vat).toEqual(['2026-01-23', '2026-03-23', '2026-05-23', '2026-07-23', '2026-09-23', '2026-11-23']);
   });
 

@@ -468,8 +468,13 @@
       "manageInSettings": "In Einstellungen → Benachrichtigungen ändern",
       "hiddenLink": "{count, plural, =0 {Stummgeschaltete Termine} one {# ausgeblendet} other {# ausgeblendet}}",
       "hideHidden": "Ausblenden",
-      "packHint": "Fristen der nächsten 45 Tage aus den amtlichen Quellen Ihres Landes. Billanta kennt Ihren Voranmeldungszeitraum nicht und zeigt deshalb alle Varianten. Bereits Abgegebenes wird nicht verfolgt.",
-      "packSource": "Quelle: {source} (geprüft am {checked})"
+      "packHint": "Fristen der nächsten 45 Tage aus den amtlichen Quellen Ihres Landes. Billanta kennt Ihren Voranmeldungszeitraum nicht und zeigt deshalb alle Varianten. Schalten Sie ab, was Sie nicht betrifft, und haken Sie Erledigtes ab.",
+      "packSource": "Quelle: {source} (geprüft am {checked})",
+      "pack": {
+        "period": "Zeitraum {from} – {to}",
+        "estimated": "Voraussichtliches Datum, wird jedes Jahr von der Steuerbehörde bestätigt",
+        "customizeHint": "Es werden nur die Fristen Ihres Landes angeboten, die Sie betreffen. Seltenere Varianten sind nicht angehakt; haken Sie sie an, wenn sie für Sie gelten."
+      }
     },
     "fxRates": {
       "title": "ČNB-Wechselkurse",
@@ -8150,7 +8155,8 @@
     "taxReturnLink": "Übersicht für die Steuererklärung",
     "netIncomeLink": "Nach Steuern",
     "sealedNote": "{count, plural, one {# Beleg mit verschlüsselten Beträgen ist} other {# Belege mit verschlüsselten Beträgen sind}} nicht in den Summen enthalten.",
-    "paymentAuditLink": "Zahlungsprüfung"
+    "paymentAuditLink": "Zahlungsprüfung",
+    "returnSummaryLink": "Übersicht zur USt-/GST-Erklärung"
   },
   "siteSearch": {
     "title": "Website durchsuchen",
@@ -16732,5 +16738,27 @@
     "notSubmit": "Es sendet keine Rechnungen an eine staatliche E-Rechnungs-Plattform und meldet sie nicht an die Steuerbehörde.",
     "notAdvice": "Es ersetzt keine Steuerberatung. Die Regeln auf dieser Seite sind eine Zusammenfassung.",
     "ctaDemo": "Demo als Firma in {country} ausprobieren"
+  },
+  "returnSummary": {
+    "metaTitle": "Übersicht zur USt-/GST-Erklärung",
+    "title": "Übersicht für {form}",
+    "back": "← Berichte",
+    "from": "Von",
+    "to": "Bis",
+    "show": "Anzeigen",
+    "downloadCsv": "CSV herunterladen",
+    "box": "Feld",
+    "label": "Bezeichnung im Formular",
+    "amount": "Betrag",
+    "byHand": "von Hand eintragen",
+    "reverseChargeNote": "{count, plural, one {# Ausgabe unterliegt} other {# Ausgaben unterliegen}} dem Reverse-Charge-Verfahren. Ihre Steuer steht in keinem Feld; tragen Sie sie von Hand ein.",
+    "exemptNote": "Billanta unterscheidet steuerfreie Umsätze nicht von Umsätzen zum Nullsatz: beide stehen im Feld für den Nullsatz.",
+    "portal": "Einreichen bei {title}",
+    "source": "Zum Formular",
+    "disclaimer": "Eine Grundlage für die Erklärung, keine Steuerberatung. Die Beträge stammen aus den ausgestellten Belegen nach Leistungsdatum und aus den Ausgaben nach Datum, in Ihrer Hauswährung. Formularfelder geprüft am {checked}. Prüfen Sie sie vor dem Einreichen.",
+    "notSupported": "Diese Übersicht ist für Firmen in Ländern mit eigenem Paket (Vereinigtes Königreich, Australien, Neuseeland, Kanada, Irland, Singapur, USA). Für Tschechien und die Slowakei nutzen Sie die USt-Exporte unter Einstellungen › Exporte.",
+    "noTenant": "Legen Sie zuerst eine Firma an.",
+    "loadError": "Die Übersicht konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
+    "ratesUnavailable": "Für einen Beleg in Fremdwährung fehlt ein Wechselkurs. Bitte versuchen Sie es später erneut."
   }
 }

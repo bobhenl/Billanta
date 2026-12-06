@@ -1,6 +1,11 @@
-import type { CountryPack, CountryTaxDeadline, Source } from '../types.js';
+import { byDate, keyedDeadlines } from '../calendar-utils.js';
+import type { KeyedCalendar, KeyedDeadline, KeyedKind } from '../calendar-utils.js';
+import type { CountryPack, Source } from '../types.js';
 import { addDays, easter, sortedUnique, utc } from '../au/calendar.js';
 import { isValidGstNo, isValidUen, normalizeGstNo, normalizeUen } from './ids.js';
+import { SG_GST_F5 } from './return-summary.js';
+
+export { SG_GST_F5 } from './return-summary.js';
 
 const IRAS_INVOICING: Source = {
   title: 'IRAS – Invoicing, price display and record keeping',
@@ -26,6 +31,10 @@ const IRAS_F5: Source = {
 const MOM_HOLIDAYS: Source = { title: 'Ministry of Manpower – Public holidays', url: 'https://www.mom.gov.sg/employment-practices/public-holidays' };
 const ACRA: Source = { title: 'ACRA – Bizfile', url: 'https://www.bizfile.gov.sg/' };
 const PAYNOW: Source = { title: 'MAS – PayNow and SGQR', url: 'https://www.mas.gov.sg/development/e-payments' };
+const IRAS_FORM_B: Source = {
+  title: 'IRAS – Filing responsibilities of self-employed persons',
+  url: 'https://www.iras.gov.sg/taxes/individual-income-tax/self-employed-and-partnerships/tax-obligations-of-self-employed-persons/filing-responsibilities-of-self-employed-persons-(including-individual-partners)',
+};
 
 /**
  * Gazetted public holidays (Holidays Act 1998, Schedule, as published by MOM).
@@ -50,25 +59,52 @@ export function sgHolidays(year: number): string[] {
   return sortedUnique([...fixed, ...fixed.filter((d) => d.getUTCDay() === 0).map((d) => addDays(d, 1))]);
 }
 
+const CHECKED = '2026-12-06';
+
+export const SG_TAX_CALENDAR_KINDS: readonly KeyedKind[] = [
+  {
+    key: 'sg.gst_f5_quarterly',
+    title: { en: 'GST F5 return and payment' },
+    appliesTo: { en: 'GST-registered businesses with calendar-quarter accounting periods' },
+    shownByDefault: 'tax_registered',
+    taxRegisteredOnly: true,
+    source: IRAS_F5,
+    checked: CHECKED,
+  },
+  {
+    key: 'sg.form_b',
+    title: { en: 'Income tax return (Form B)' },
+    appliesTo: { en: 'self-employed persons and partners (an extension of up to 14 days can be requested)' },
+    shownByDefault: 'all',
+    source: IRAS_FORM_B,
+    checked: CHECKED,
+  },
+];
+
 /**
  * GST F5 return and payment: one month after the end of the accounting
  * period (GST Act 1993 s 41 and GST (General) Regulations reg 59). For
  * calendar quarters that is 31 January, 30 April, 31 July and 31 October.
+ * Form B is due 18 April for the income of the previous calendar year (paper
+ * and e-filing alike from YA 2025). IRAS publishes no weekend roll-forward.
  */
-export function sgDeadlines(year: number): CountryTaxDeadline[] {
-  const quarters: ReadonlyArray<readonly [string, string]> = [
-    ['01-31', 'October–December'],
-    ['04-30', 'January–March'],
-    ['07-31', 'April–June'],
-    ['10-31', 'July–September'],
+export function sgDeadlines(year: number): KeyedDeadline[] {
+  const quarters: ReadonlyArray<readonly [string, string, string]> = [
+    ['01-31', `${year - 1}-10-01`, `${year - 1}-12-31`],
+    ['04-30', `${year}-01-01`, `${year}-03-31`],
+    ['07-31', `${year}-04-01`, `${year}-06-30`],
+    ['10-31', `${year}-07-01`, `${year}-09-30`],
   ];
-  return quarters.map(([md, q]) => ({
+  const out: KeyedDeadline[] = quarters.map(([md, from, to]) => ({
+    key: 'sg.gst_f5_quarterly',
     date: `${year}-${md}`,
-    kind: 'gst_f5',
-    title: { en: `GST F5 return and payment (${q} quarter)` },
-    appliesTo: 'GST-registered businesses with calendar-quarter accounting periods',
+    period: { from, to },
   }));
+  out.push({ key: 'sg.form_b', date: `${year}-04-18`, period: { from: `${year - 1}-01-01`, to: `${year - 1}-12-31` } });
+  return out.sort(byDate);
 }
+
+export const SG_TAX_CALENDAR: KeyedCalendar = { kinds: SG_TAX_CALENDAR_KINDS, deadlines: sgDeadlines };
 
 export const SG: CountryPack = {
   code: 'SG',
@@ -192,7 +228,15 @@ export const SG: CountryPack = {
     },
   },
   holidays: sgHolidays,
-  deadlines: sgDeadlines,
+  deadlines: (year) => keyedDeadlines(SG_TAX_CALENDAR, year),
+  returnSummary: SG_GST_F5,
+  defaults: {
+    // Individual income tax is assessed on the calendar-year basis period.
+    fiscalYearStart: '01-01',
+    // No statutory default term; a product default the company can change.
+    paymentTermsDays: 30,
+    documentLocale: 'en-SG',
+  },
   supportLevel: 'pack',
   verifiedAt: '2026-10-28',
   caveats: [

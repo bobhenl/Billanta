@@ -233,6 +233,36 @@ Unblocked by the new document languages (2026-12-06): **BG, SI, FR** (no
 other blocker for small companies). HR, BE, PT and RO now have their
 language but stay blocked by their e-invoicing or reporting systems.
 
+## English-speaking packs (US, GB, AU, NZ, CA, IE, HK, SG)
+
+All the wiring is generic: it runs for any pack that sets the field, and
+CZ / SK never reach it.
+
+- **Tax calendar** (`pack.taxCalendar`, keys like `gb.vat_return`): it is
+  shown on the dashboard deadlines card and in the weekly digest instead of
+  the CZ calendar. Every deadline has a source and a `checked` date.
+  `countries-english-tax.test.ts` pins the dates.
+- **Invoice requirements** (`checkPackInvoiceRequirements`): they are
+  checked when an invoice is issued, by the same code path as
+  `checkInvoiceRequirements` (CZ / SK). The rule set is
+  `pack.invoice.required`. A simplified threshold (AU, NZ, SG, CA) relaxes
+  the rules under the amount; NZ and SG count the amount itself as
+  simplified (`upToIncluding`). The PDF prints the title the law asks for
+  (`packInvoiceTitle`: "Tax invoice" in AU and SG) and, in English, the
+  local tax name ("GST summary").
+- **Return summary** (`/reports/return-summary`,
+  `GET v1/exports/pack-return[.csv]`): a read-only page and CSV of the
+  form's boxes (GB VAT100, AU BAS, NZ GST101A, CA GST34, IE VAT3,
+  SG GST F5, US sales tax by rate), with a link to the filing portal.
+  Billanta files nothing.
+- Gaps:
+  - US: there is no per-line state, so sales tax is grouped by rate.
+  - Exempt and zero-rated sales share one box.
+  - Tax on reverse-charge purchases must be added by hand.
+  - HK has no return, as there is no consumption tax.
+  - CA uses one simplified threshold (CAD 100), although the CRA rules
+    have a second tier at CAD 500.
+
 ## What each bigger market still needs
 
 Sending through an authority's API needs a government registration or

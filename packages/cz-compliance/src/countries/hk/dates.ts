@@ -1,3 +1,6 @@
+import type { KeyedCalendar, KeyedDeadline, KeyedKind } from '../calendar-utils.js';
+import type { Source } from '../types.js';
+
 /**
  * General holidays as gazetted (gov.hk), Sundays excluded. Lunar New Year,
  * Ching Ming, the Buddha's Birthday, Tuen Ng, Mid-Autumn and Chung Yeung
@@ -54,3 +57,45 @@ export function hkHolidays(year: number): string[] {
     `${year}-05-01`, `${year}-07-01`, `${year}-10-01`, `${year}-12-25`, `${year}-12-26`,
   ].sort();
 }
+
+const IRD_RETURNS: Source = {
+  title: 'IRD – Tax Return - Individuals: filing',
+  url: 'https://www.ird.gov.hk/eng/tax/ind_ctr.htm',
+};
+
+const HK_TAX_CALENDAR_KINDS: readonly KeyedKind[] = [
+  {
+    key: 'hk.individual_return',
+    title: { en: 'Tax Return - Individuals (BIR60) with sole proprietorship', 'zh-HK': '個別人士報稅表（BIR60，獨資業務）' },
+    appliesTo: { en: 'sole proprietors filing on paper; the exact date is on the return the IRD sends you' },
+    shownByDefault: 'all',
+    estimated: true,
+    source: IRD_RETURNS,
+    checked: '2026-12-06',
+  },
+];
+
+const isWorkingDay = (iso: string, holidays: readonly string[]) => {
+  const day = new Date(`${iso}T00:00:00Z`).getUTCDay();
+  return day !== 0 && day !== 6 && !holidays.includes(iso);
+};
+
+/**
+ * Estimated due date of the individual return for sole proprietors. The IRD
+ * bulk-issues BIR60 on the first working day of May (4 May 2026) and a
+ * return with sole proprietorship income is due 3 months after issue
+ * (4 August 2026); without one it is 1 month. The real date is the one
+ * printed on the return, so the kind is marked estimated.
+ */
+export function hkDeadlines(year: number): KeyedDeadline[] {
+  const holidays = hkHolidays(year);
+  let day = 1;
+  while (!isWorkingDay(`${year}-05-${pad(day)}`, holidays)) day++;
+  return [{
+    key: 'hk.individual_return',
+    date: `${year}-08-${pad(day)}`,
+    period: { from: `${year - 1}-04-01`, to: `${year}-03-31` },
+  }];
+}
+
+export const HK_TAX_CALENDAR: KeyedCalendar = { kinds: HK_TAX_CALENDAR_KINDS, deadlines: hkDeadlines };

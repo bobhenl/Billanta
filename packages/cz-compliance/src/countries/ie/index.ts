@@ -1,8 +1,11 @@
+import { keyedDeadlines } from '../calendar-utils.js';
 import type { CountryPack, Source, TaxRate } from '../types.js';
-import { ieDeadlines, ieHolidays } from './calendar.js';
+import { IE_TAX_CALENDAR, ieHolidays } from './calendar.js';
+import { IE_VAT3 } from './return-summary.js';
 import { isValidCroNumber, isValidIeVatNumber, normalizeCroNumber, normalizeIeVatNumber } from './tax-ids.js';
 
-export { ieDeadlines, ieHolidays } from './calendar.js';
+export { IE_TAX_CALENDAR, ieDeadlines, ieHolidays } from './calendar.js';
+export { IE_VAT3 } from './return-summary.js';
 export { isValidCroNumber, isValidIeVatNumber, normalizeCroNumber, normalizeIeVatNumber } from './tax-ids.js';
 
 const VAT_RATES: Source = {
@@ -180,7 +183,15 @@ export const IE: CountryPack = {
     },
   },
   holidays: ieHolidays,
-  deadlines: ieDeadlines,
+  deadlines: (year) => keyedDeadlines(IE_TAX_CALENDAR, year),
+  returnSummary: IE_VAT3,
+  defaults: {
+    // Income tax runs on the calendar year.
+    fiscalYearStart: '01-01',
+    // European Communities (Late Payment in Commercial Transactions) Regulations 2012: 30 days when no term is agreed.
+    paymentTermsDays: 30,
+    documentLocale: 'en-IE',
+  },
   supportLevel: 'pack',
   verifiedAt: '2026-10-28',
   caveats: [
@@ -188,7 +199,7 @@ export const IE: CountryPack = {
     'Phase Two (November 2029) scope differs between sources: Revenue-adjacent advisers describe extension to intra-EU traders, others a general domestic roll-out. Phase Three (July 2030) follows ViDA. Formats and network (Peppol is likely) are not yet specified by Revenue.',
     'Invoices must be issued within 15 days of the end of the month of supply (s. 67 VATCA 2010) – the contract has no field for an issue deadline.',
     'Holidays are statutory public holidays; a holiday on a weekend is not moved, but banks and many employers close on the next working day. Good Friday is not a public holiday, though banks usually close.',
-    'VAT deadlines assume bi-monthly ROS filers; monthly direct-debit and annual filers differ, and Revenue does not publish a weekend roll-forward rule.',
+    'VAT deadlines are the ROS dates (23rd) for bi-monthly and monthly filers; paper filers have until the 19th. Annual and direct-debit filers differ, and Revenue does not publish a weekend roll-forward rule.',
     'Income tax: the ROS pay-and-file extension (usually mid-November) changes every year and is not modelled.',
     'CRO numbers have no checksum; validation is format-only. The 4.8% livestock rate and the 9% gas/electricity rate (extended to 2030) are included without their exact end dates.',
     'Irish (ga) is an official language but invoices in English are fine; the app has no ga locale.',

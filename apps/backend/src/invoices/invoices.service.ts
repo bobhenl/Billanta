@@ -2812,9 +2812,11 @@ export class InvoicesService {
     const lineItems = await db.select().from(schema.invoiceLineItems).where(eq(schema.invoiceLineItems.invoiceId, invoiceId));
 
     // Sealed amounts give no total, so a pack's threshold rules apply in full.
+    // A credit note's total is negative; the thresholds compare its size.
     const total = amountsSealed(invoice)
       ? undefined
-      : { amount: round2(computeInvoiceTotal(lineItems, { reverseCharge: invoice.reverseCharge })), currency: invoice.currency };
+      : { amount: round2(Math.abs(computeInvoiceTotal(lineItems, { reverseCharge: invoice.reverseCharge }))), currency: invoice.currency };
+    // CZ and SK get the ZDPH / ZDPH-SK rules, a country-pack company (DE, GB, AU, …) its own pack's.
     const law = checkInvoiceRequirements({
       country: tenantTaxCountry(tenant),
       supplierTaxIds: tenant.taxIds ?? undefined,

@@ -10,6 +10,8 @@ import type { TenantScopedRequest } from "../tenancy/tenant-context.middleware";
 import { parseReportFilters, type ReportFilters } from "../dashboard/report-filters";
 import { type ExportDateBy, type ExportPeriod, ExportsService, VatRateUnavailableError } from "./exports.service";
 import { ReportRates } from "./uniform-rate";
+import { packReturnSummary } from "@faktur/cz-compliance";
+import { packReturnCsv } from "./pack-return";
 import type { VatExportWarning, VatPeriod } from "./vat-returns";
 import { FLAT_RATES, paidAdvances, type FlatRate } from "./annual-summary";
 import { CSSZ_OSVC_YEARS, dpfdpFormFor, FormNotPublishedError, generateCsszOsvc, generateDpfdp, HEALTH_INSURERS } from "./annual-filings";
@@ -592,6 +594,50 @@ export class ExportsController {
     // The file is built in the browser, so the plan counts it here.
     await this.spend(req, "vat_filings");
     return inputs;
+  }
+
+  @Get("pack-return")
+  @ApiOperation({
+    summary:
+      "Country-pack return summary (GB VAT100, AU BAS, NZ GST101A, CA GST34, IE VAT3, SG GST F5, US sales tax by rate) for ?from=&to=, read-only; 400 country_not_supported for CZ / SK",
+  })
+  async packReturn(@Req() req: TenantScopedRequest, @Query() query: Record<string, string>) {
+    const { form, totals, label, tenant } = await this.loadPackReturn(req, query);
+    return {
+      form: { form: form.form, title: form.title, portal: form.portal, source: form.source, checked: form.checked, notes: form.notes ?? [] },
+      label,
+      currency: tenantHomeCurrencyOf(tenant),
+      totals,
+      boxes: form.boxes(totals),
+    };
+  }
+
+  @Get("pack-return.csv")
+  @ApiOperation({ summary: "The country-pack return summary as CSV" })
+  async packReturnCsv(@Req() req: TenantScopedRequest, @Query() query: Record<string, string>, @Res() res: Response) {
+    const { form, totals, label } = await this.loadPackReturn(req, query);
+    this.send(res, packReturnCsv(form, form.boxes(totals), label), "text/csv; charset=utf-8", `${form.form.replace(/\W+/g, "-")}-${label}.csv`);
+  }
+
+  private async tenantOf(req: TenantScopedRequest) {
+    const [tenant] = await req.tenantDb!.select().from(schema.tenants).where(eq(schema.tenants.id, req.user!.tenantId));
+    if (!tenant) throw new NotFoundException("tenant_not_found");
+    return tenant;
+  }
+
+  private async loadPackReturn(req: TenantScopedRequest, query: Record<string, string>) {
+    const tenant = await this.tenantOf(req);
+    const form = packReturnSummary(tenantTaxCountry(tenant));
+    if (!form) throw new BadRequestException("country_not_supported");
+    // A summary built from part of the company's records would look complete and be short.
+    await this.assertCompleteView(req);
+    const period = parsePeriod(query);
+    try {
+      return { form, tenant, totals: await this.exportsService.packReturnTotals(req.tenantDb!, period, tenant), label: period.label };
+    } catch (err) {
+      if (err instanceof VatRateUnavailableError) throw new ServiceUnavailableException(err.message);
+      throw err;
+    }
   }
 
   /** The company, if it may file Slovak VAT forms: they identify the payer by the IČ DPH (SK + 10 digits). */
