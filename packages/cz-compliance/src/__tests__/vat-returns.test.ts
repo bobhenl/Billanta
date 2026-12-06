@@ -252,6 +252,11 @@ describe("generateDphShv", () => {
     expect(xml.match(/<VetaR /g)).toHaveLength(1);
     expect(xml).toMatch(DISCLAIMED);
   });
+  it("takes the state from the customer's country when the VAT ID was saved without its prefix", () => {
+    const pl = { customerDic: "5261040828", customerCountry: "PL", parts: [{ ratePercent: 0, base: 1000, vat: 0 }] };
+    const xml = generateDphShv({ issued: [issued(pl)], submitter, period, today })!;
+    expect(xml).toContain('k_stat="PL" c_vat="5261040828"');
+  });
   it("returns null with nothing to report", () => {
     expect(generateDphShv({ issued: [issued({})], submitter, period, today })).toBeNull();
   });

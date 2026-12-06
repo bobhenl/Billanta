@@ -14,6 +14,16 @@ describe("checkContactIds", () => {
     expect(checkContactIds("DE", { dic: "DE136695977" })).toEqual({ ok: false, invalid: "dic" });
   });
 
+  it("stores an EU customer's VAT ID with its state prefix, which the VAT returns read", () => {
+    expect(checkContactIds("PL", { dic: "526-104-08-28" })).toEqual({ ok: true, ico: undefined, dic: "PL5261040828" });
+    expect(checkContactIds("PL", { dic: "PL5261040828" })).toEqual({ ok: true, ico: undefined, dic: "PL5261040828" });
+    expect(checkContactIds("GR", { dic: "094014201" })).toMatchObject({ ok: true, dic: "EL094014201" });
+  });
+
+  it("leaves a non-EU customer's tax ID without a prefix", () => {
+    expect(checkContactIds("NO", { dic: "923609016" })).toMatchObject({ ok: true, dic: expect.not.stringMatching(/^NO/) });
+  });
+
   it("takes a customer from a country without a pack as typed", () => {
     expect(checkContactIds("ZZ", { ico: "ABC-1", dic: "X1" })).toEqual({ ok: true, ico: "ABC-1", dic: "X1" });
   });

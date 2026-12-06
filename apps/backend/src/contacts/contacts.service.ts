@@ -644,12 +644,21 @@ export class ContactsService {
 
   async update(db: TenantDb, id: string, dto: UpdateContactDto) {
     const { aresVerified, ...fields } = dto;
-    if (fields.ico || fields.dic) {
-      const [current] = await db.select({ addressCountry: schema.contacts.addressCountry }).from(schema.contacts).where(eq(schema.contacts.id, id)).limit(1);
-      const ids = checkContactIds(fields.addressCountry ?? current?.addressCountry, { ico: fields.ico, dic: fields.dic });
+    // A new country changes the rules for the IDs already saved (a PL
+    // customer's NIP gets its prefix), so they are checked again then too.
+    if (fields.ico || fields.dic || fields.addressCountry) {
+      const [current] = await db
+        .select({ addressCountry: schema.contacts.addressCountry, ico: schema.contacts.ico, dic: schema.contacts.dic })
+        .from(schema.contacts)
+        .where(eq(schema.contacts.id, id))
+        .limit(1);
+      const countryChanged = Boolean(fields.addressCountry) && fields.addressCountry !== current?.addressCountry;
+      const ico = fields.ico !== undefined ? fields.ico : countryChanged ? current?.ico : undefined;
+      const dic = fields.dic !== undefined ? fields.dic : countryChanged ? current?.dic : undefined;
+      const ids = checkContactIds(fields.addressCountry ?? current?.addressCountry, { ico, dic });
       if (!ids.ok) throw new BadRequestException({ error: "invalid_tax_id", field: ids.invalid });
-      if (fields.ico !== undefined) fields.ico = ids.ico;
-      if (fields.dic !== undefined) fields.dic = ids.dic;
+      if (ico !== undefined) fields.ico = ids.ico;
+      if (dic !== undefined) fields.dic = ids.dic;
     }
     if (fields.ico) {
       // Keep "one contact per IČO per tenant" when the IČO is edited.

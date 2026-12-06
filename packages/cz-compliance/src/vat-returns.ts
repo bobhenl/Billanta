@@ -534,7 +534,7 @@ export function generateDphKh1(input: {
       // EU VAT ID without the prefix; both stay empty when it has none, which
       // is always the case outside the EU (DPHKH1 03.01.15, read 2026-11-27).
       // VetaC celk_zd_a2 sums the bases and ties to DPHDP3 ř. 3–6, 9, 12, 13.
-      const country = dicCountry(doc.supplierDic);
+      const country = dicCountry(doc.supplierDic) ?? doc.supplierCountry?.toUpperCase() ?? null;
       const euId = supplierOrigin(doc) === "eu" && country && country !== "CZ" ? doc.supplierDic! : null;
       const supplier = euId
         ? ` k_stat="${country === "GR" ? "EL" : country}" vatid_dod="${xmlAttr(dicNumber(euId))}"`
@@ -623,7 +623,8 @@ export function generateDphShv(input: {
   const rows = new Map<string, { country: string; vat: string; count: number; value: number }>();
   for (const doc of input.issued) {
     if (classifyIssued(doc) !== "eu" || !doc.customerDic) continue;
-    const country = dicCountry(doc.customerDic)!;
+    // A DIČ saved without its prefix still names the state through the contact.
+    const country = dicCountry(doc.customerDic) ?? doc.customerCountry.toUpperCase();
     const vat = dicNumber(doc.customerDic);
     const key = `${country}${vat}`;
     const row = rows.get(key) ?? { country: country === "GR" ? "EL" : country, vat, count: 0, value: 0 };

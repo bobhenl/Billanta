@@ -1,4 +1,4 @@
-import { isLegacyCountry, normalizeTaxIds } from "@faktur/cz-compliance";
+import { isEuCountry, isLegacyCountry, normalizeTaxIds } from "@faktur/cz-compliance";
 
 type Ids = { ico?: string | null; dic?: string | null };
 
@@ -18,5 +18,17 @@ export function checkContactIds(country: string | null | undefined, ids: Ids): (
   }
   const result = normalizeTaxIds(upper, ids);
   if (!result.ok) return result;
-  return { ok: true, ico: result.ico, dic: result.dic };
+  return { ok: true, ico: result.ico, dic: withEuPrefix(upper, result.dic) };
+}
+
+/**
+ * A pack normalises a VAT ID to its national form (PL NIP without "PL"), but
+ * the VAT returns read the customer's state from the prefix: the souhrnné
+ * hlášení k_stat and the KH rows need it. An EU customer's DIČ is therefore
+ * stored with the prefix, the way VIES knows it (Greece is EL).
+ */
+function withEuPrefix(country: string, dic: string | null | undefined): string | null | undefined {
+  if (!dic || !isEuCountry(country)) return dic;
+  const prefix = country === "GR" ? "EL" : country;
+  return dic.toUpperCase().startsWith(prefix) ? dic : `${prefix}${dic}`;
 }
