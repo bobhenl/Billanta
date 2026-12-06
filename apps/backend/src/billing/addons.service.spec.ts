@@ -29,8 +29,8 @@ function planItem() {
   return { id: "si_plan", quantity: 1, metadata: {}, price: { currency: "eur", recurring: { interval: "year" }, product: "prod_plan" } };
 }
 
-function setup(tenant: Record<string, unknown> = PLUS_ON_CARD, items: unknown[] = [planItem()]) {
-  const sub = { id: "sub_1", status: "active", items: { data: items } };
+function setup(tenant: Record<string, unknown> = PLUS_ON_CARD, items: unknown[] = [planItem()], status = "active") {
+  const sub = { id: "sub_1", status, items: { data: items } };
   const stripe = {
     subscriptionItems: { create: vi.fn(async () => ({})), update: vi.fn(async () => ({})), del: vi.fn(async () => ({})) },
     subscriptions: { retrieve: vi.fn(async () => sub) },
@@ -70,8 +70,31 @@ describe("card add-ons", () => {
       // 3 EUR a month, twelve of them on a yearly subscription.
       price_data: { currency: "eur", product: "billanta_addon_extra_user", unit_amount: 3600, recurring: { interval: "year" } },
       proration_behavior: "always_invoice",
+      // A declined card rolls the change back instead of keeping the item unpaid.
+      payment_behavior: "error_if_incomplete",
     });
     expect(mocks.syncCardAddons).toHaveBeenCalled();
+  });
+
+  it("charges an increase of an existing item at once, or refuses it when the card is declined", async () => {
+    const addonItem = { id: "si_u", quantity: 1, metadata: { addon: "extra_user" }, price: { currency: "eur", product: "billanta_addon_extra_user" } };
+    const { service, stripe } = setup(PLUS_ON_CARD, [planItem(), addonItem]);
+    await service.setCardAddon(db, "tenant-1", "extra_user", 2);
+    expect(stripe.subscriptionItems.update).toHaveBeenCalledWith("si_u", { quantity: 2, proration_behavior: "always_invoice", payment_behavior: "error_if_incomplete" });
+
+    mocks.syncCardAddons.mockClear();
+    stripe.subscriptionItems.update.mockRejectedValueOnce(Object.assign(new Error("Your card was declined."), { type: "StripeCardError", code: "card_declined" }));
+    await expect(service.setCardAddon(db, "tenant-1", "extra_user", 3)).rejects.toThrow("addon_payment_failed");
+    expect(mocks.syncCardAddons).not.toHaveBeenCalled();
+  });
+
+  it("refuses more units during a trial, where the prorated invoice would be 0, but lets them be removed", async () => {
+    const addonItem = { id: "si_u", quantity: 2, metadata: { addon: "extra_user" }, price: { currency: "eur", product: "p" } };
+    const { service, stripe } = setup(PLUS_ON_CARD, [planItem(), addonItem], "trialing");
+    await expect(service.setCardAddon(db, "tenant-1", "extra_user", 3)).rejects.toThrow("addon_needs_active_subscription");
+    expect(stripe.subscriptionItems.update).not.toHaveBeenCalled();
+    await service.setCardAddon(db, "tenant-1", "extra_user", 1);
+    expect(stripe.subscriptionItems.update).toHaveBeenCalledWith("si_u", { quantity: 1, proration_behavior: "create_prorations" });
   });
 
   it("credits a decrease on the next invoice and removes the item at 0", async () => {

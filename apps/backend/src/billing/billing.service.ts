@@ -12,7 +12,7 @@ import type Stripe from "stripe";
 // explicitly tagged with `@Inject(STRIPE_CLIENT)` below, so no type
 // reflection is needed for it — see `stripe-client.provider.ts`).
 import { GopayClient, type GopayPaymentStatus } from "./gopay.client";
-import { offeredCardCurrency } from "./plan-currencies";
+import { cardCurrencyOf } from "./plan-currencies";
 import { isPaidPlan } from "./plans";
 import { STRIPE_CLIENT } from "./stripe-client.provider";
 import { cardAddonItems, paidPackSession, stripeInvoiceReferralPayment, stripeSubscriptionDetails } from "./stripe-subscription";
@@ -197,7 +197,7 @@ export class BillingService {
         const plan = session.metadata?.plan;
         const interval = session.metadata?.interval;
         const subscriptionId = typeof session.subscription === "string" ? session.subscription : session.subscription?.id;
-        const currency = offeredCardCurrency(session.currency);
+        const currency = cardCurrencyOf(session.currency);
         const extra = {
           ...(customerId ? { stripeCustomerId: customerId } : {}),
           ...(isPaidPlan(plan) ? { subscriptionPlan: plan } : {}),
@@ -221,8 +221,11 @@ export class BillingService {
           ...(subscriptionInterval ? { subscriptionInterval } : {}),
           ...details,
         });
-        // Add-ons end with the subscription; a quantity changed in the portal is copied.
-        await this.tenantBilling.syncCardAddons(tenantId, status === "canceled" ? [] : cardAddonItems(subscription), usageDay());
+        // Add-ons end with the subscription; a quantity changed in the portal
+        // is copied. While a payment is owed the stored add-ons stay as they
+        // were, so units added and never paid for are not granted.
+        if (status === "canceled") await this.tenantBilling.syncCardAddons(tenantId, [], usageDay());
+        else if (status !== "past_due") await this.tenantBilling.syncCardAddons(tenantId, cardAddonItems(subscription), usageDay());
         // Ended before the reward was released. A plan merely set to cancel
         // at period end was still paid for in full, so it keeps the reward.
         if (status === "canceled") await this.tenantBilling.voidReferralReward(tenantId, "canceled");

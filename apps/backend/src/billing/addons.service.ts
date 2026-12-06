@@ -44,6 +44,12 @@ const ADDON_NAMES: Record<RecurringAddonKey, string> = {
   company_slots: "Billanta: 10 more companies",
 };
 
+/** An error answered by the Stripe API (a declined card, a failed payment), not one of ours. */
+function isStripeError(err: unknown): boolean {
+  const type = (err as { type?: unknown } | null)?.type;
+  return typeof type === "string" && type.startsWith("Stripe");
+}
+
 function siteUrl(): string {
   return (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3100").replace(/\/$/, "");
 }
@@ -215,31 +221,59 @@ export class AddonsService {
     const current = sub.items.data.find((i) => i.metadata?.addon === addon) ?? null;
     const was = current?.quantity ?? 0;
     if (quantity === was) throw new ConflictException("addon_unchanged");
-    const proration_behavior = quantity > was ? "always_invoice" : "create_prorations";
+    const increase = quantity > was;
+    // More units are charged at once, so only a subscription that is being
+    // paid takes them: a trial would invoice 0 for the rest of the period.
+    if (increase && sub.status !== "active") throw new ConflictException("addon_needs_active_subscription");
+    const proration_behavior = increase ? "always_invoice" : "create_prorations";
+    // The default (allow_incomplete) keeps the new quantity even when the card
+    // is declined; error_if_incomplete makes Stripe roll the change back.
+    const pay = increase ? { payment_behavior: "error_if_incomplete" as const } : {};
 
-    if (!current) {
-      await this.stripe.subscriptionItems.create({
-        subscription: sub.id,
-        quantity,
-        metadata: { addon },
-        price_data: {
-          currency: plan.price.currency,
-          product: await this.addonProduct(addon),
-          unit_amount: addonPeriodPriceMinor(addon, currency, interval),
-          recurring: { interval },
-        },
-        proration_behavior,
-      });
-    } else if (quantity === 0) {
-      await this.stripe.subscriptionItems.del(current.id, { proration_behavior });
-    } else {
-      await this.stripe.subscriptionItems.update(current.id, { quantity, proration_behavior });
+    try {
+      await this.changeAddonItem(sub.id, current, quantity, proration_behavior, pay, async () => ({
+        currency: plan.price.currency,
+        product: await this.addonProduct(addon),
+        unit_amount: addonPeriodPriceMinor(addon, currency, interval),
+        recurring: { interval },
+      }), addon);
+    } catch (err) {
+      if (increase && isStripeError(err)) {
+        this.logger.warn(`tenant ${tenantId}: ${addon} to ${quantity} refused by Stripe (${(err as { code?: string }).code ?? "no code"})`);
+        throw new ConflictException("addon_payment_failed");
+      }
+      throw err;
     }
     const updated = await this.stripe.subscriptions.retrieve(sub.id);
     // The webhook does the same; writing now keeps the page right before it arrives.
     await syncCardAddons(db, tenantId, cardAddonItems(updated), usageDay());
     this.logger.log(`tenant ${tenantId} set ${addon} to ${quantity} on ${sub.id}`);
     return this.status(db, tenantId);
+  }
+
+  private async changeAddonItem(
+    subscription: string,
+    current: Stripe.SubscriptionItem | null,
+    quantity: number,
+    proration_behavior: "always_invoice" | "create_prorations",
+    pay: { payment_behavior?: "error_if_incomplete" },
+    priceData: () => Promise<Stripe.SubscriptionItemCreateParams.PriceData>,
+    addon: RecurringAddonKey,
+  ) {
+    if (!current) {
+      await this.stripe.subscriptionItems.create({
+        subscription,
+        quantity,
+        metadata: { addon },
+        price_data: await priceData(),
+        proration_behavior,
+        ...pay,
+      });
+    } else if (quantity === 0) {
+      await this.stripe.subscriptionItems.del(current.id, { proration_behavior });
+    } else {
+      await this.stripe.subscriptionItems.update(current.id, { quantity, proration_behavior, ...pay });
+    }
   }
 
   /**

@@ -252,6 +252,21 @@ describe("BillingService", () => {
       expect(tenantBilling.syncCardAddons).toHaveBeenLastCalledWith("tenant-1", [], expect.any(String));
     });
 
+    it("does not grant add-on units while the subscription's payment is owed", async () => {
+      const sub = {
+        customer: "cus_1",
+        status: "past_due",
+        metadata: { plan: "plus" },
+        items: { data: [{ id: "si_plan", price: { currency: "czk", recurring: { interval: "month" } } }, { id: "si_u", quantity: 5, metadata: { addon: "extra_user" } }] },
+      };
+      stripe.webhooks.constructEvent.mockReturnValue({ id: "evt_due", type: "customer.subscription.updated", data: { object: sub } });
+      tenantBilling.findTenantIdByStripeCustomerId.mockResolvedValue("tenant-1");
+      subscriptionEvents.insertIfNew.mockResolvedValue(true);
+      await service.handleStripeWebhook(Buffer.from("{}"), "sig");
+      expect(tenantBilling.updateSubscriptionStatus).toHaveBeenCalledWith("tenant-1", "past_due", expect.anything());
+      expect(tenantBilling.syncCardAddons).not.toHaveBeenCalled();
+    });
+
     it("customer.subscription.deleted downgrades the tenant to canceled", async () => {
       const event = {
         id: "evt_del",
