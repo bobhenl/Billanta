@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { assertStepUp, stepUpChange } from "../auth/step-up";
 import { peppolRelevant } from "./peppol-relevance";
+import { buildNationalEInvoice, type NationalEInvoiceFormat } from "./national-einvoice";
 import { BadRequestException, ConflictException, ForbiddenException, HttpException, Injectable, NotFoundException, Optional, UnprocessableEntityException } from "@nestjs/common";
 import {
   checkInvoiceRequirements,
@@ -2732,7 +2733,7 @@ export class InvoicesService {
       paymentMethod: invoice.paymentMethod,
       paymentMethodLabel: invoice.paymentMethodLabel,
     };
-    return { invoice, input, options, lineItems, related };
+    return { invoice, input, options, lineItems, related, tenant, contact };
   }
 
   /**
@@ -2790,6 +2791,17 @@ export class InvoicesService {
     const [contact] = invoice.contactId ? await db.select().from(schema.contacts).where(eq(schema.contacts.id, invoice.contactId)).limit(1) : [];
     const lineItems = await db.select().from(schema.invoiceLineItems).where(eq(schema.invoiceLineItems.invoiceId, invoiceId));
     return documentIsSealed(invoice, lineItems, contact);
+  }
+
+  /** FatturaPA (Italy) or RO e-Factura of an issued invoice or credit note, see national-einvoice.ts. */
+  async generateNationalEInvoice(
+    db: TenantDb,
+    tenantId: string,
+    invoiceId: string,
+    format: NationalEInvoiceFormat,
+    request: { supply?: "services" | "goods" } = {},
+  ): Promise<{ filename: string; xml: string }> {
+    return buildNationalEInvoice(format, await this.ublInput(db, tenantId, invoiceId), request);
   }
 
   /** Peppol pre-flight for the UBL export: what an access point would reject or flag. */

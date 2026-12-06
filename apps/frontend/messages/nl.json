@@ -16300,5 +16300,53 @@
       "voting_closed": "Stemmen op dit item is gesloten.",
       "not_signed_in": "Log eerst in."
     }
+  },
+  "nationalEInvoice": {
+    "fatturapa": "FatturaPA (Italië)",
+    "fatturapaHint": "XML voor het Italiaanse SdI. U uploadt het zelf in het portaal Fatture e Corrispettivi.",
+    "roEfactura": "e-Factura (Roemenië)",
+    "roEfacturaHint": "XML voor het Roemeense systeem RO e-Factura. U uploadt het zelf in SPV (ANAF).",
+    "supplyQuestion": "Factureert u diensten of goederen?",
+    "supplyHint": "Een factuur naar het buitenland zonder Italiaanse btw heeft een Natura-code nodig, die verschilt voor diensten en goederen.",
+    "services": "Diensten",
+    "goods": "Goederen",
+    "contactSection": "E-facturen (Italië)",
+    "contactHint": "De SDI-code of PEC vertelt het SdI waar de factuur heen gaat. Zonder vindt de klant hem in zijn eigen portaal. Een particulier heeft een codice fiscale nodig.",
+    "codiceFiscale": "Codice fiscale",
+    "sdiCode": "SDI-code",
+    "party": {
+      "supplier": "Leverancier",
+      "customer": "Klant"
+    },
+    "errors": {
+      "generic": "Het bestand kon niet worden gemaakt.",
+      "country_not_supported": "Dit bestand is alleen voor bedrijven uit dat land.",
+      "no_lines": "Het document heeft geen regels.",
+      "number_without_digit": "Het documentnummer moet minstens één cijfer bevatten.",
+      "number_too_long": "Het documentnummer is te lang.",
+      "currency_invalid": "De valuta is geen geldige ISO-code.",
+      "exchange_rate_missing": "Het document in vreemde valuta heeft geen wisselkoers.",
+      "preceding_missing": "De creditnota verwijst niet naar de gecorrigeerde factuur.",
+      "public_administration": "Een SDI-code van 6 tekens hoort bij een overheid. FPA12-facturen maken we nog niet.",
+      "sdi_code_invalid": "De SDI-code van de klant heeft 7 letters of cijfers.",
+      "domestic_reverse_charge": "Binnenlandse verleggingsregeling (N6-codes) wordt nog niet ondersteund.",
+      "zero_rate_natura": "Een regel met 0 % btw voor een Italiaanse klant heeft een Natura-code nodig, die we nog niet vragen.",
+      "note_too_long": "De notitie op het document is langer dan 300 tekens.",
+      "party_street_missing": "{party}: de straat ontbreekt in het adres.",
+      "party_city_missing": "{party}: de plaats ontbreekt in het adres.",
+      "party_country_missing": "{party}: het land ontbreekt in het adres.",
+      "party_cap_invalid": "{party}: een Italiaanse postcode (CAP) heeft 5 cijfers.",
+      "party_codice_fiscale_invalid": "{party}: de codice fiscale is ongeldig.",
+      "party_street_too_long": "{party}: de straat is langer dan 150 tekens.",
+      "party_city_too_long": "{party}: de plaats is langer dan 50 tekens.",
+      "party_postal_code_too_long": "{party}: de postcode is langer dan 20 tekens.",
+      "party_county_unknown": "{party}: uit de Roemeense postcode valt het district niet af te leiden. Vul de zescijferige postcode in.",
+      "party_name_missing": "{party}: de naam ontbreekt.",
+      "party_name_too_long": "{party}: de naam is langer dan 200 tekens.",
+      "party_id_missing": "{party}: geen btw- of bedrijfsnummer. Markeer een particulier als zodanig in het contact; voor Italië vult u de codice fiscale in.",
+      "party_is_supplier": "{party} heeft hetzelfde btw-nummer als de leverancier.",
+      "party_vat_missing": "{party}: het btw-nummer ontbreekt (in Italië de 11-cijferige Partita IVA).",
+      "party_tax_id_missing": "{party}: geen btw-nummer en geen bedrijfsnummer (CUI)."
+    }
   }
 }

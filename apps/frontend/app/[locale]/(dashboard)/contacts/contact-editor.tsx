@@ -43,6 +43,16 @@ const EMPTY: ContactInput = {
   isPerson: false
 };
 
+type EInvoiceIds = NonNullable<ContactInput['taxIds']>;
+
+const pickEinvoiceIds = (ids: Record<string, string> | null | undefined): EInvoiceIds => ({ tax: ids?.tax ?? '', sdi: ids?.sdi ?? '', pec: ids?.pec ?? '' });
+
+// The stored tax_ids are edited through their own state (einvoiceIds), not the form.
+function formOf<T extends { taxIds?: unknown }>(contact: T) {
+  const { taxIds: _stored, ...fields } = contact;
+  return { ...EMPTY, ...stripNulls(fields) };
+}
+
 /**
  * Create / edit a contact in a modal. "Načíst z ARES" overwrites the
  * company fields with the registry data and marks the contact verified.
@@ -68,6 +78,7 @@ export function ContactEditor({
   onSaved: (contact: Contact) => void;
 }) {
   const t = useTranslations('contacts.editor');
+  const tEInvoice = useTranslations('nationalEInvoice');
   const tOffline = useTranslations('offline');
   const offline = useOffline();
   const tColors = useTranslations('contacts.colors');
@@ -81,7 +92,7 @@ export function ContactEditor({
   const sealing = sealsContacts(vault) || storedSealed;
   const confidential = contactsConfidential(vault) || storedSealed;
   const [sealEmail, setSealEmail] = useState(() => isSealed(contact?.email));
-  const [form, setForm] = useState<ContactInput>(() => (contact && !storedSealed ? { ...EMPTY, ...stripNulls(contact) } : { ...EMPTY, addressCountry: defaultCountry }));
+  const [form, setForm] = useState<ContactInput>(() => (contact && !storedSealed ? formOf(contact) : { ...EMPTY, addressCountry: defaultCountry }));
   const locale = useLocale();
   // A Czech or Slovak customer has an 8-digit IČO; anyone else the ID of their own country (HRB, NIP, KVK…).
   const buyerCountry = (form.addressCountry || 'CZ').toUpperCase();
@@ -96,7 +107,7 @@ export function ContactEditor({
     openContact(key, contact)
       .then((c) => {
         if (!live) return;
-        setForm({ ...EMPTY, ...stripNulls(c) });
+        setForm(formOf(c));
         setOpened('open');
       })
       .catch(() => live && setOpened('failed'));
@@ -136,6 +147,9 @@ export function ContactEditor({
   };
 
   const set = (key: keyof ContactInput) => (e: { target: { value: string } }) => setForm((f) => ({ ...f, [key]: e.target.value }));
+  // How an Italian buyer receives FatturaPA; kept apart from the form so an encrypted contact's opening leaves it alone.
+  const [einvoiceIds, setEinvoiceIds] = useState<EInvoiceIds>(() => pickEinvoiceIds(contact?.taxIds));
+  const setEinvoiceId = (key: keyof EInvoiceIds) => (e: { target: { value: string } }) => setEinvoiceIds((ids) => ({ ...ids, [key]: e.target.value }));
 
   async function fromAres() {
     const ico = (form.ico ?? '').trim();
@@ -189,6 +203,10 @@ export function ContactEditor({
       isPerson: person,
       color: form.color ?? null,
       internalNote: clean(form.internalNote),
+      // Empty strings clear stored values; only an Italian buyer's are sent.
+      ...(buyerCountry === 'IT' && {
+        taxIds: { tax: (einvoiceIds.tax ?? '').trim(), sdi: (einvoiceIds.sdi ?? '').trim(), pec: (einvoiceIds.pec ?? '').trim() }
+      }),
       ...(aresVerified !== undefined && { aresVerified })
     };
     // POST's schema has no nullable ico/dic/email – omit empty ones there.
@@ -457,6 +475,25 @@ export function ContactEditor({
             </button>
           )}
         </label>
+        )}
+        {buyerCountry === 'IT' && (
+          <fieldset className="grid gap-3 rounded-xl border border-border p-3 sm:col-span-2 sm:grid-cols-3">
+            <legend className="px-1 text-xs font-semibold text-muted-foreground">
+              <InfoHint hint={tEInvoice('contactHint')}>{tEInvoice('contactSection')}</InfoHint>
+            </legend>
+            <label className="block">
+              <span className={label}>{tEInvoice('codiceFiscale')}</span>
+              <input className={cn(field, 'uppercase')} maxLength={16} value={einvoiceIds.tax ?? ''} onChange={setEinvoiceId('tax')} />
+            </label>
+            <label className="block">
+              <span className={label}>{tEInvoice('sdiCode')}</span>
+              <input className={cn(field, 'uppercase')} maxLength={7} value={einvoiceIds.sdi ?? ''} onChange={setEinvoiceId('sdi')} />
+            </label>
+            <label className="block">
+              <span className={label}>PEC</span>
+              <input type="email" className={field} maxLength={256} value={einvoiceIds.pec ?? ''} onChange={setEinvoiceId('pec')} />
+            </label>
+          </fieldset>
         )}
         <details open={hasExtra} className="group sm:col-span-2">
           <summary className="inline-flex cursor-pointer list-none items-center gap-1 text-sm font-semibold text-primary [&::-webkit-details-marker]:hidden">

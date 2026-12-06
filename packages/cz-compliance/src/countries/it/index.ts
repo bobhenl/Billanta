@@ -228,7 +228,7 @@ export const IT: CountryPack = {
   verifiedAt: '2026-10-21',
   caveats: [
     'Stamp duty (EUR 2 above EUR 77.47 outside VAT), split payment, ritenuta d\'acconto (20 %) and cassa previdenziale / rivalsa INPS 4 % have no place in the CountryPack contract; they are exported as IT_STAMP_DUTY / italyStampDutyDue / IT_SPLIT_PAYMENT_NOTE and need a contract field or an IT-specific invoice extension.',
-    'An invoice exists only once SdI accepts it: Billanta needs a FatturaPA 1.2.x (spec v1.9) generator and an SdI provider before IT can reach supportLevel "invoicing".',
+    'An invoice exists only once SdI accepts it: Billanta builds the FatturaPA FPR12 file (generateFatturaPaXml), which the company uploads itself in Fatture e Corrispettivi; without an SdI channel and a commercialista review IT stays below supportLevel "invoicing".',
     'Small bollo amounts may be paid later (Q1 below EUR 5,000 with Q2; Q1+Q2 below EUR 5,000 with Q3) – the calendar shows the standard quarterly dates only.',
     'Quarterly VAT filing is open to turnover up to EUR 800,000 (services and goods alike since 2025); confirm the limit each year.',
     'Forfettario: the EUR 85,000 limit was confirmed unchanged for 2026 by secondary sources (L. 199/2025); confirm in the Agenzia guide.',

@@ -423,3 +423,40 @@ export function generateFatturaPaXml(input: IsdocInvoiceInput, options: FatturaP
     '</p:FatturaElettronica>'
   );
 }
+
+/** How an Italian buyer receives e-invoices, kept on the contact (`contacts.tax_ids`). */
+export interface FatturaPaRecipient {
+  /** Codice fiscale. */
+  tax?: string;
+  /** Codice destinatario, 7 characters (6 for a public body). */
+  sdi?: string;
+  /** PEC address, used when there is no SDI code. */
+  pec?: string;
+}
+
+/**
+ * The buyer's details normalised (upper case, no spaces), with empty values
+ * dropped, or the key of the first invalid one.
+ */
+export function normalizeFatturaPaRecipient(
+  value: FatturaPaRecipient,
+): { ok: true; value: FatturaPaRecipient } | { ok: false; invalid: keyof FatturaPaRecipient } {
+  const out: FatturaPaRecipient = {};
+  const tax = value.tax?.trim() ? normalizeItCodiceFiscale(value.tax) : '';
+  if (tax) {
+    if (!isValidItCodiceFiscale(tax)) return { ok: false, invalid: 'tax' };
+    out.tax = tax;
+  }
+  const sdi = value.sdi?.replace(/\s+/g, '').toUpperCase() ?? '';
+  if (sdi) {
+    if (!/^[A-Z0-9]{6,7}$/.test(sdi)) return { ok: false, invalid: 'sdi' };
+    out.sdi = sdi;
+  }
+  const pec = value.pec?.trim() ?? '';
+  if (pec) {
+    // PECDestinatario is 7–256 characters; the address itself is an ordinary e-mail.
+    if (pec.length > 256 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(pec)) return { ok: false, invalid: 'pec' };
+    out.pec = pec;
+  }
+  return { ok: true, value: out };
+}

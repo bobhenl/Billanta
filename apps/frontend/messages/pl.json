@@ -16300,5 +16300,53 @@
       "voting_closed": "Głosowanie na ten wpis jest zamknięte.",
       "not_signed_in": "Najpierw się zaloguj."
     }
+  },
+  "nationalEInvoice": {
+    "fatturapa": "FatturaPA (Włochy)",
+    "fatturapaHint": "XML dla włoskiego systemu SdI. Przesyłasz go sam w portalu Fatture e Corrispettivi.",
+    "roEfactura": "e-Factura (Rumunia)",
+    "roEfacturaHint": "XML dla rumuńskiego systemu RO e-Factura. Przesyłasz go sam w SPV (ANAF).",
+    "supplyQuestion": "Fakturujesz usługi czy towary?",
+    "supplyHint": "Faktura za granicę bez włoskiego VAT wymaga kodu Natura, innego dla usług i towarów.",
+    "services": "Usługi",
+    "goods": "Towary",
+    "contactSection": "E-faktury (Włochy)",
+    "contactHint": "Kod SDI lub PEC wskazuje, dokąd SdI doręczy fakturę. Bez nich klient znajdzie ją w swoim portalu. Osoba prywatna potrzebuje codice fiscale.",
+    "codiceFiscale": "Codice fiscale",
+    "sdiCode": "Kod SDI",
+    "party": {
+      "supplier": "Sprzedawca",
+      "customer": "Nabywca"
+    },
+    "errors": {
+      "generic": "Nie udało się utworzyć pliku.",
+      "country_not_supported": "Ten plik jest tylko dla firm z tego kraju.",
+      "no_lines": "Dokument nie ma pozycji.",
+      "number_without_digit": "Numer dokumentu musi zawierać co najmniej jedną cyfrę.",
+      "number_too_long": "Numer dokumentu jest za długi.",
+      "currency_invalid": "Waluta dokumentu nie jest poprawnym kodem ISO.",
+      "exchange_rate_missing": "Dokument w obcej walucie nie ma kursu wymiany.",
+      "preceding_missing": "Korekta nie wskazuje faktury, którą koryguje.",
+      "public_administration": "Sześcioznakowy kod SDI należy do administracji publicznej. Faktur FPA12 jeszcze nie tworzymy.",
+      "sdi_code_invalid": "Kod SDI nabywcy ma 7 liter lub cyfr.",
+      "domestic_reverse_charge": "Krajowe odwrotne obciążenie (kody N6) nie jest jeszcze obsługiwane.",
+      "zero_rate_natura": "Pozycja z 0 % VAT dla włoskiego nabywcy wymaga kodu Natura, o który jeszcze nie pytamy.",
+      "note_too_long": "Uwagi na dokumencie mają ponad 300 znaków.",
+      "party_street_missing": "{party}: w adresie brakuje ulicy.",
+      "party_city_missing": "{party}: w adresie brakuje miejscowości.",
+      "party_country_missing": "{party}: w adresie brakuje kraju.",
+      "party_cap_invalid": "{party}: włoski kod pocztowy (CAP) ma 5 cyfr.",
+      "party_codice_fiscale_invalid": "{party}: codice fiscale jest nieprawidłowy.",
+      "party_street_too_long": "{party}: ulica ma ponad 150 znaków.",
+      "party_city_too_long": "{party}: miejscowość ma ponad 50 znaków.",
+      "party_postal_code_too_long": "{party}: kod pocztowy ma ponad 20 znaków.",
+      "party_county_unknown": "{party}: z rumuńskiego kodu pocztowego nie da się ustalić okręgu. Podaj sześciocyfrowy kod.",
+      "party_name_missing": "{party}: brakuje nazwy.",
+      "party_name_too_long": "{party}: nazwa ma ponad 200 znaków.",
+      "party_id_missing": "{party}: brak numeru VAT lub numeru firmy. Osobę prywatną oznacz w kontakcie; we Włoszech dodaj codice fiscale.",
+      "party_is_supplier": "{party} ma ten sam numer VAT co sprzedawca.",
+      "party_vat_missing": "{party}: brak numeru VAT (we Włoszech 11-cyfrowa Partita IVA).",
+      "party_tax_id_missing": "{party}: brak zarówno numeru VAT, jak i numeru firmy (CUI)."
+    }
   }
 }

@@ -16449,5 +16449,53 @@
       "empty_banner": "An enabled banner needs a preset or custom text.",
       "maintenance_needs_time": "Fill in the maintenance time."
     }
+  },
+  "nationalEInvoice": {
+    "fatturapa": "FatturaPA (Italy)",
+    "fatturapaHint": "XML for the Italian SdI. You upload it yourself in the Fatture e Corrispettivi portal.",
+    "roEfactura": "e-Factura (Romania)",
+    "roEfacturaHint": "XML for the Romanian RO e-Factura system. You upload it yourself in SPV (ANAF).",
+    "supplyQuestion": "Are you invoicing services or goods?",
+    "supplyHint": "An invoice abroad without Italian VAT needs a Natura code, which differs for services and goods.",
+    "services": "Services",
+    "goods": "Goods",
+    "contactSection": "E-invoices (Italy)",
+    "contactHint": "The SDI code or PEC tells SdI where to deliver the invoice. Without them the customer finds it in their own portal. A private person needs a codice fiscale.",
+    "codiceFiscale": "Codice fiscale",
+    "sdiCode": "SDI code",
+    "party": {
+      "supplier": "Supplier",
+      "customer": "Customer"
+    },
+    "errors": {
+      "generic": "The file could not be created.",
+      "country_not_supported": "This file is only for companies from that country.",
+      "no_lines": "The document has no items.",
+      "number_without_digit": "The document number must contain at least one digit.",
+      "number_too_long": "The document number is too long.",
+      "currency_invalid": "The document currency is not a valid ISO code.",
+      "exchange_rate_missing": "The document in a foreign currency has no exchange rate to your home currency.",
+      "preceding_missing": "The credit note does not refer to the invoice it corrects.",
+      "public_administration": "A six-character SDI code belongs to a public body. We do not create invoices for them (FPA12) yet.",
+      "sdi_code_invalid": "The customer's SDI code must have 7 letters or digits.",
+      "domestic_reverse_charge": "Domestic reverse charge (N6 codes) is not supported yet.",
+      "zero_rate_natura": "An item at 0 % VAT for an Italian customer needs an exemption reason (Natura code), which we do not ask for yet.",
+      "note_too_long": "The note on the document is longer than 300 characters.",
+      "party_street_missing": "{party}: the street is missing in the address.",
+      "party_city_missing": "{party}: the city is missing in the address.",
+      "party_country_missing": "{party}: the country is missing in the address.",
+      "party_cap_invalid": "{party}: an Italian postcode (CAP) has 5 digits.",
+      "party_codice_fiscale_invalid": "{party}: the codice fiscale is not valid.",
+      "party_street_too_long": "{party}: the street is longer than 150 characters.",
+      "party_city_too_long": "{party}: the city is longer than 50 characters.",
+      "party_postal_code_too_long": "{party}: the postcode is longer than 20 characters.",
+      "party_county_unknown": "{party}: the county cannot be told from the Romanian postcode. Enter the six-digit postcode.",
+      "party_name_missing": "{party}: the name is missing.",
+      "party_name_too_long": "{party}: the name is longer than 200 characters.",
+      "party_id_missing": "{party}: no VAT or company number. Mark a private person as such in the contact; in Italy add the codice fiscale.",
+      "party_is_supplier": "{party} has the same VAT number as the supplier.",
+      "party_vat_missing": "{party}: the VAT number is missing (in Italy the 11-digit Partita IVA).",
+      "party_tax_id_missing": "{party}: neither a VAT number nor a company number (CUI)."
+    }
   }
 }

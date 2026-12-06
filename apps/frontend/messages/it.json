@@ -16300,5 +16300,53 @@
       "voting_closed": "Le votazioni per questo elemento sono chiuse.",
       "not_signed_in": "Accedi prima."
     }
+  },
+  "nationalEInvoice": {
+    "fatturapa": "FatturaPA (Italia)",
+    "fatturapaHint": "XML per lo SdI. Lo carichi tu nel portale Fatture e Corrispettivi.",
+    "roEfactura": "e-Factura (Romania)",
+    "roEfacturaHint": "XML per il sistema rumeno RO e-Factura. Lo carichi tu in SPV (ANAF).",
+    "supplyQuestion": "Fatturi servizi o beni?",
+    "supplyHint": "Una fattura verso l'estero senza IVA italiana richiede un codice Natura, diverso per servizi e beni.",
+    "services": "Servizi",
+    "goods": "Beni",
+    "contactSection": "Fatturazione elettronica (Italia)",
+    "contactHint": "Il codice destinatario o la PEC indicano allo SdI dove recapitare la fattura. Senza, il cliente la trova nella sua area riservata. Per un privato serve il codice fiscale.",
+    "codiceFiscale": "Codice fiscale",
+    "sdiCode": "Codice destinatario",
+    "party": {
+      "supplier": "Cedente",
+      "customer": "Cessionario"
+    },
+    "errors": {
+      "generic": "Non è stato possibile creare il file.",
+      "country_not_supported": "Questo file è solo per le aziende di quel paese.",
+      "no_lines": "Il documento non ha righe.",
+      "number_without_digit": "Il numero del documento deve contenere almeno una cifra.",
+      "number_too_long": "Il numero del documento è troppo lungo.",
+      "currency_invalid": "La valuta del documento non è un codice ISO valido.",
+      "exchange_rate_missing": "Il documento in valuta estera non ha un tasso di cambio.",
+      "preceding_missing": "La nota di credito non indica la fattura che rettifica.",
+      "public_administration": "Un codice di 6 caratteri è di una pubblica amministrazione. Le fatture FPA12 non sono ancora supportate.",
+      "sdi_code_invalid": "Il codice destinatario deve avere 7 lettere o cifre.",
+      "domestic_reverse_charge": "Il reverse charge interno (codici N6) non è ancora supportato.",
+      "zero_rate_natura": "Una riga con IVA 0 % verso un cliente italiano richiede un codice Natura, che non chiediamo ancora.",
+      "note_too_long": "La nota del documento supera i 300 caratteri.",
+      "party_street_missing": "{party}: manca la via nell'indirizzo.",
+      "party_city_missing": "{party}: manca il comune nell'indirizzo.",
+      "party_country_missing": "{party}: manca la nazione nell'indirizzo.",
+      "party_cap_invalid": "{party}: il CAP deve avere 5 cifre.",
+      "party_codice_fiscale_invalid": "{party}: il codice fiscale non è valido.",
+      "party_street_too_long": "{party}: la via supera i 150 caratteri.",
+      "party_city_too_long": "{party}: la città supera i 50 caratteri.",
+      "party_postal_code_too_long": "{party}: il codice postale supera i 20 caratteri.",
+      "party_county_unknown": "{party}: dal codice postale rumeno non si ricava il distretto. Inserisci il codice di 6 cifre.",
+      "party_name_missing": "{party}: manca la denominazione.",
+      "party_name_too_long": "{party}: la denominazione supera i 200 caratteri.",
+      "party_id_missing": "{party}: manca la partita IVA o il codice fiscale. Per un privato segnalalo come persona fisica nel contatto.",
+      "party_is_supplier": "{party} ha la stessa partita IVA del cedente.",
+      "party_vat_missing": "{party}: manca la partita IVA (11 cifre).",
+      "party_tax_id_missing": "{party}: mancano partita IVA e codice identificativo (CUI)."
+    }
   }
 }

@@ -16300,5 +16300,53 @@
       "voting_closed": "Les votes sont fermés pour cet élément.",
       "not_signed_in": "Connectez-vous d’abord."
     }
+  },
+  "nationalEInvoice": {
+    "fatturapa": "FatturaPA (Italie)",
+    "fatturapaHint": "XML pour le SdI italien. Vous le déposez vous-même sur le portail Fatture e Corrispettivi.",
+    "roEfactura": "e-Factura (Roumanie)",
+    "roEfacturaHint": "XML pour le système roumain RO e-Factura. Vous le déposez vous-même dans SPV (ANAF).",
+    "supplyQuestion": "Facturez-vous des services ou des biens ?",
+    "supplyHint": "Une facture vers l'étranger sans TVA italienne demande un code Natura, différent pour les services et les biens.",
+    "services": "Services",
+    "goods": "Biens",
+    "contactSection": "Factures électroniques (Italie)",
+    "contactHint": "Le code SDI ou la PEC indique au SdI où livrer la facture. Sans eux, le client la trouve dans son espace. Un particulier a besoin d'un codice fiscale.",
+    "codiceFiscale": "Codice fiscale",
+    "sdiCode": "Code SDI",
+    "party": {
+      "supplier": "Fournisseur",
+      "customer": "Client"
+    },
+    "errors": {
+      "generic": "Le fichier n'a pas pu être créé.",
+      "country_not_supported": "Ce fichier n'existe que pour les entreprises de ce pays.",
+      "no_lines": "Le document n'a aucune ligne.",
+      "number_without_digit": "Le numéro du document doit contenir au moins un chiffre.",
+      "number_too_long": "Le numéro du document est trop long.",
+      "currency_invalid": "La devise n'est pas un code ISO valide.",
+      "exchange_rate_missing": "Le document en devise n'a pas de taux de change.",
+      "preceding_missing": "L'avoir ne renvoie pas à la facture qu'il corrige.",
+      "public_administration": "Un code SDI à 6 caractères appartient à une administration. Les factures FPA12 ne sont pas encore prises en charge.",
+      "sdi_code_invalid": "Le code SDI du client a 7 lettres ou chiffres.",
+      "domestic_reverse_charge": "L'autoliquidation intérieure (codes N6) n'est pas encore prise en charge.",
+      "zero_rate_natura": "Une ligne à 0 % de TVA pour un client italien demande un code Natura, que nous ne demandons pas encore.",
+      "note_too_long": "La note du document dépasse 300 caractères.",
+      "party_street_missing": "{party} : la rue manque dans l'adresse.",
+      "party_city_missing": "{party} : la ville manque dans l'adresse.",
+      "party_country_missing": "{party} : le pays manque dans l'adresse.",
+      "party_cap_invalid": "{party} : un code postal italien (CAP) a 5 chiffres.",
+      "party_codice_fiscale_invalid": "{party} : le codice fiscale n'est pas valide.",
+      "party_street_too_long": "{party} : la rue dépasse 150 caractères.",
+      "party_city_too_long": "{party} : la ville dépasse 50 caractères.",
+      "party_postal_code_too_long": "{party} : le code postal dépasse 20 caractères.",
+      "party_county_unknown": "{party} : le département roumain ne se déduit pas du code postal. Saisissez le code à 6 chiffres.",
+      "party_name_missing": "{party} : le nom manque.",
+      "party_name_too_long": "{party} : le nom dépasse 200 caractères.",
+      "party_id_missing": "{party} : ni numéro de TVA ni numéro d'entreprise. Indiquez un particulier comme tel dans le contact ; en Italie, ajoutez le codice fiscale.",
+      "party_is_supplier": "{party} a le même numéro de TVA que le fournisseur.",
+      "party_vat_missing": "{party} : le numéro de TVA manque (en Italie, la Partita IVA à 11 chiffres).",
+      "party_tax_id_missing": "{party} : ni numéro de TVA ni numéro d'entreprise (CUI)."
+    }
   }
 }

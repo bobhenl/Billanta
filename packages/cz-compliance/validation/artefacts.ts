@@ -63,6 +63,23 @@ const ARTEFACTS = {
     file: 'schxslt-1.10.1.jar',
     url: `${MAVEN}/name/dmaus/schxslt/schxslt/1.10.1/schxslt-1.10.1.jar`,
     sha256: '4f4f21edab7b37f96ad59ae12a344d3510f1092ac46b6d81a4efa0120b73cb58'
+  },
+  // FatturaPA FPR12: v1.2.3 is in force since 2025-04-01, v1.2.4 from 2027-01-11 (fatturapa.gov.it).
+  fatturaPa123: {
+    file: 'Schema_VFPR12_v1.2.3.xsd',
+    url: 'https://www.fatturapa.gov.it/export/documenti/fatturapa/v1.4/Schema_VFPR12_v1.2.3.xsd',
+    sha256: '152944f6eef9f5d69ef6e955ee173b32142b00a8c1c5222fc97dfab5910e8a8c'
+  },
+  fatturaPa124: {
+    file: 'Schema_VFPR12_v1.2.4.xsd',
+    url: 'https://www.fatturapa.gov.it/export/documenti/fatturapa/v1.5/Schema_VFPR12_v1.2.4.xsd',
+    sha256: '0b238434b0ad24c4cfc543afd6d1adcabc5978cdeab0b4235b0bc72f748e7b31'
+  },
+  // Imported by both FatturaPA schemas for the optional signature.
+  xmldsig: {
+    file: 'xmldsig-core-schema.xsd',
+    url: 'https://www.w3.org/TR/2002/REC-xmldsig-core-20020212/xmldsig-core-schema.xsd',
+    sha256: '35cf8197da812c85e40d57891b35c94187569ed474a2dac813ce5090dafcd35c'
   }
 } satisfies Record<string, Artefact>;
 
@@ -139,6 +156,44 @@ export interface XsdError {
 export function validateXsd(validator: Validator, files: string[]): XsdError[] {
   const program = join(dirname(fileURLToPath(import.meta.url)), 'XsdValidate.java');
   return runJava([], [program, validator.ublZip, ...files])
+    .split(/\r?\n/)
+    .filter(Boolean)
+    .map((line) => {
+      const [file = '', position = '', ...message] = line.split('\t');
+      return { file, position, message: message.join('\t') };
+    });
+}
+
+export type FatturaPaSchemaVersion = '1.2.3' | '1.2.4';
+
+/**
+ * The FatturaPA schemas with their xmldsig import pointed at the pinned local
+ * copy, so validation never reaches w3.org. The xmldsig copy loses its
+ * DOCTYPE: the JDK would fetch the external DTD, and none of its entities
+ * are used in the schema body.
+ */
+export async function prepareFatturaPaSchemas(cacheDir: string): Promise<Record<FatturaPaSchemaVersion, string>> {
+  mkdirSync(cacheDir, { recursive: true });
+  const [v123, v124, dsig] = await Promise.all(
+    [ARTEFACTS.fatturaPa123, ARTEFACTS.fatturaPa124, ARTEFACTS.xmldsig].map((a) => fetchVerified(cacheDir, a))
+  );
+  const localDsig = join(cacheDir, 'xmldsig-core-schema.local.xsd');
+  writeFileSync(localDsig, readFileSync(dsig!, 'utf8').replace(/<!DOCTYPE[\s\S]*?\]>/, ''));
+  const local = (path: string, version: FatturaPaSchemaVersion) => {
+    const out = join(cacheDir, `Schema_VFPR12_v${version}.local.xsd`);
+    const xsd = readFileSync(path, 'utf8');
+    const patched = xsd.replace(/schemaLocation="http:\/\/www\.w3\.org\/TR\/2002\/REC-xmldsig-core-20020212\/xmldsig-core-schema\.xsd"/, `schemaLocation="${pathToFileURL(localDsig).href}"`);
+    if (patched === xsd) throw new Error(`The xmldsig import in ${path} has moved; update prepareFatturaPaSchemas.`);
+    writeFileSync(out, patched);
+    return out;
+  };
+  return { '1.2.3': local(v123!, '1.2.3'), '1.2.4': local(v124!, '1.2.4') };
+}
+
+/** Validates the given files against one XSD file (SchemaValidate.java). */
+export function validateAgainstSchema(schema: string, files: string[]): XsdError[] {
+  const program = join(dirname(fileURLToPath(import.meta.url)), 'SchemaValidate.java');
+  return runJava([], [program, schema, ...files])
     .split(/\r?\n/)
     .filter(Boolean)
     .map((line) => {

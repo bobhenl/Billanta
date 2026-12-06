@@ -6,6 +6,7 @@ import {
   fatturaPaFileName,
   fatturaPaText,
   generateFatturaPaXml,
+  normalizeFatturaPaRecipient,
   SDI_CODE_FOREIGN,
   SDI_CODE_UNKNOWN,
   type FatturaPaOptions,
@@ -290,6 +291,22 @@ describe('generateFatturaPaXml – Natura and bollo', () => {
       ImportoBollo: '2.00',
     });
     expect(refusal(() => generateFatturaPaXml({ ...czk, exchangeRate: undefined }, opts()))).toBe('fatturapa_exchange_rate_missing');
+    // 1000 CZK is 40 EUR: below the threshold although the number is above it.
+    const small = { ...forfettario(1000), currency: 'CZK' as const, localCurrency: 'EUR' as const, exchangeRate: 0.04 };
+    expect(parse(generateFatturaPaXml(small, opts())).FatturaElettronicaBody.DatiGenerali.DatiGeneraliDocumento.DatiBollo).toBeUndefined();
+  });
+
+  it('writes text fields in Latin-1 and maps Greece to GR', () => {
+    const description = 'Analýza č. 3 – “návrh”';
+    const greek = invoice({
+      customer: { legalName: 'Paradeigma AE', dic: 'EL123456789', address: { street: 'Odos 1', city: 'Athina', postalCode: '10431', countryCode: 'EL' } },
+      lineItems: [{ description, quantity: 1, unitPriceWithoutVat: 100, vatRate: 'zero', vatRatePercent: 0 }],
+    });
+    const doc = parse(generateFatturaPaXml(greek, opts({ reverseCharge: true, supplyKind: 'services' })));
+    expect(doc.FatturaElettronicaBody.DatiBeniServizi.DettaglioLinee[0].Descrizione).toBe(fatturaPaText(description, 1000));
+    expect(doc.FatturaElettronicaBody.DatiBeniServizi.DettaglioLinee[0].Descrizione).not.toContain('č');
+    expect(doc.FatturaElettronicaHeader.CessionarioCommittente.Sede.Nazione).toBe('GR');
+    expect(doc.FatturaElettronicaHeader.CessionarioCommittente.DatiAnagrafici.IdFiscaleIVA.IdPaese).toBe('GR');
   });
 
   const eu = () =>
@@ -333,5 +350,22 @@ describe('fatturaPaText', () => {
     expect(fatturaPaText('a\nb\tc', 100)).toBe('a b c');
     expect(fatturaPaText('日本', 100)).toBe('??');
     expect(fatturaPaText('x'.repeat(90), 80)).toHaveLength(80);
+  });
+});
+
+describe('normalizeFatturaPaRecipient', () => {
+  it('normalises the codice fiscale, SDI code and PEC and drops empty ones', () => {
+    expect(normalizeFatturaPaRecipient({ tax: PERSON_CF.toLowerCase(), sdi: ' abc 1234 ', pec: ' fatture@pec.example.it ' })).toEqual({
+      ok: true,
+      value: { tax: PERSON_CF, sdi: 'ABC1234', pec: 'fatture@pec.example.it' },
+    });
+    expect(normalizeFatturaPaRecipient({ tax: '', sdi: ' ', pec: '' })).toEqual({ ok: true, value: {} });
+  });
+
+  it('names the first invalid value', () => {
+    expect(normalizeFatturaPaRecipient({ tax: 'BNCLRA90A41H501X' })).toEqual({ ok: false, invalid: 'tax' });
+    expect(normalizeFatturaPaRecipient({ sdi: 'ABC12' })).toEqual({ ok: false, invalid: 'sdi' });
+    expect(normalizeFatturaPaRecipient({ sdi: 'ABC12345' })).toEqual({ ok: false, invalid: 'sdi' });
+    expect(normalizeFatturaPaRecipient({ pec: 'not-an-address' })).toEqual({ ok: false, invalid: 'pec' });
   });
 });

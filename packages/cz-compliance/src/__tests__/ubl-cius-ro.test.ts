@@ -173,6 +173,18 @@ describe('generateCiusRoXml', () => {
       code: 'ro_customer_vat_missing',
     });
   });
+
+  it('wants some seller identifier (BR-RO-065) and caps the street at 150 (BR-RO-L150)', () => {
+    expect(checkCiusRo(invoice({ supplier: { ...invoice().supplier, ico: undefined, dic: undefined } }))).toEqual([
+      { rule: 'BR-RO-065', code: 'ro_supplier_tax_id_missing' },
+    ]);
+    const long = invoice({ supplier: { ...invoice().supplier, address: { ...invoice().supplier.address, street: 'S'.repeat(151) } } });
+    expect(checkCiusRo(long)).toEqual([{ rule: 'BR-RO-L150', code: 'ro_supplier_street_too_long' }]);
+  });
+
+  it('leaves out the Czech variable symbol', () => {
+    expect(generateCiusRoXml(invoice({ variableSymbol: '987654321' }))).not.toContain('987654321');
+  });
 });
 
 describe('generateUblInvoiceXml defaults stay Peppol', () => {

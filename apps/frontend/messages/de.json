@@ -16300,5 +16300,53 @@
       "voting_closed": "Für diesen Eintrag kann nicht mehr abgestimmt werden.",
       "not_signed_in": "Bitte melden Sie sich zuerst an."
     }
+  },
+  "nationalEInvoice": {
+    "fatturapa": "FatturaPA (Italien)",
+    "fatturapaHint": "XML für das italienische SdI. Sie laden es selbst im Portal Fatture e Corrispettivi hoch.",
+    "roEfactura": "e-Factura (Rumänien)",
+    "roEfacturaHint": "XML für das rumänische System RO e-Factura. Sie laden es selbst in SPV (ANAF) hoch.",
+    "supplyQuestion": "Stellen Sie Dienstleistungen oder Waren in Rechnung?",
+    "supplyHint": "Eine Rechnung ins Ausland ohne italienische MwSt. braucht einen Natura-Code, der für Dienstleistungen und Waren verschieden ist.",
+    "services": "Dienstleistungen",
+    "goods": "Waren",
+    "contactSection": "E-Rechnungen (Italien)",
+    "contactHint": "SDI-Code oder PEC sagen dem SdI, wohin die Rechnung geht. Ohne sie findet der Kunde sie in seinem Portal. Privatpersonen brauchen einen Codice fiscale.",
+    "codiceFiscale": "Codice fiscale",
+    "sdiCode": "SDI-Code",
+    "party": {
+      "supplier": "Lieferant",
+      "customer": "Kunde"
+    },
+    "errors": {
+      "generic": "Die Datei konnte nicht erstellt werden.",
+      "country_not_supported": "Diese Datei gibt es nur für Firmen aus diesem Land.",
+      "no_lines": "Der Beleg hat keine Positionen.",
+      "number_without_digit": "Die Belegnummer muss mindestens eine Ziffer enthalten.",
+      "number_too_long": "Die Belegnummer ist zu lang.",
+      "currency_invalid": "Die Währung ist kein gültiger ISO-Code.",
+      "exchange_rate_missing": "Der Beleg in Fremdwährung hat keinen Wechselkurs.",
+      "preceding_missing": "Die Gutschrift verweist nicht auf die korrigierte Rechnung.",
+      "public_administration": "Ein sechsstelliger SDI-Code gehört einer Behörde. Rechnungen an Behörden (FPA12) erstellen wir noch nicht.",
+      "sdi_code_invalid": "Der SDI-Code des Kunden hat 7 Buchstaben oder Ziffern.",
+      "domestic_reverse_charge": "Inländisches Reverse Charge (N6-Codes) wird noch nicht unterstützt.",
+      "zero_rate_natura": "Eine Position mit 0 % MwSt. für einen italienischen Kunden braucht einen Natura-Code, den wir noch nicht abfragen.",
+      "note_too_long": "Die Notiz auf dem Beleg ist länger als 300 Zeichen.",
+      "party_street_missing": "{party}: In der Adresse fehlt die Straße.",
+      "party_city_missing": "{party}: In der Adresse fehlt der Ort.",
+      "party_country_missing": "{party}: In der Adresse fehlt das Land.",
+      "party_cap_invalid": "{party}: Eine italienische PLZ (CAP) hat 5 Ziffern.",
+      "party_codice_fiscale_invalid": "{party}: Der Codice fiscale ist ungültig.",
+      "party_street_too_long": "{party}: Die Straße ist länger als 150 Zeichen.",
+      "party_city_too_long": "{party}: Der Ort ist länger als 50 Zeichen.",
+      "party_postal_code_too_long": "{party}: Die PLZ ist länger als 20 Zeichen.",
+      "party_county_unknown": "{party}: Aus der rumänischen PLZ lässt sich der Kreis nicht bestimmen. Geben Sie die sechsstellige PLZ ein.",
+      "party_name_missing": "{party}: Der Name fehlt.",
+      "party_name_too_long": "{party}: Der Name ist länger als 200 Zeichen.",
+      "party_id_missing": "{party}: Keine USt-IdNr. oder Firmennummer. Markieren Sie eine Privatperson im Kontakt als solche; in Italien ergänzen Sie den Codice fiscale.",
+      "party_is_supplier": "{party} hat dieselbe USt-IdNr. wie der Lieferant.",
+      "party_vat_missing": "{party}: Die USt-IdNr. fehlt (in Italien die 11-stellige Partita IVA).",
+      "party_tax_id_missing": "{party}: Weder USt-IdNr. noch Firmennummer (CUI)."
+    }
   }
 }

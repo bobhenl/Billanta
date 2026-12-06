@@ -35,6 +35,12 @@ export const createContactSchema = z.object({
   addressCity: sealableText(1000).nullish(),
   addressPostalCode: sealableText(10).nullish(),
   addressCountry: z.string().length(2).optional(),
+  // How an Italian buyer receives FatturaPA (codice fiscale, SDI code, PEC),
+  // normalised and checked in the service. An empty string clears a value.
+  taxIds: z
+    .object({ tax: z.string().max(32).optional(), sdi: z.string().max(16).optional(), pec: z.string().max(256).optional() })
+    .strict()
+    .optional(),
   isVatPayer: z.boolean().nullish(),
   // Private individual — no IČO/DIČ expected.
   isPerson: z.boolean().optional(),

@@ -356,6 +356,7 @@ export default async function InvoiceDetailPage(props: { params: Promise<{ id: s
           sealedDoc={sealedDoc}
           amountsSealed={amountsSealed}
           isdoc={countryFeatures(homeCountry ?? 'CZ').isdoc}
+          taxCountry={homeCountry}
         />
         {amountsSealed && encAmounts && invoice.documentType !== 'credit_note' && (
           <SealedPaymentsPanel

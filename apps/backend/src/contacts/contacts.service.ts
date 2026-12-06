@@ -38,7 +38,7 @@ import type { AuthenticatedUser } from "../tenancy/tenant-context.middleware";
 import { contactOwnerWidens, lockWidens, mayChangeContactOwner, mayChangeLock, visibilityError } from "../tenancy/visibility";
 import { CONTACT_SEALABLE, assertContactWrite, contactIsSealed, contactLabel, redactSealedContact } from "../vault/sealed-contacts";
 import { summarizeContactInvoices, type ContactSummaryBucket } from "./contact-summary.util";
-import { checkContactIds } from "./contact-ids";
+import { checkContactIds, mergeEinvoiceIds } from "./contact-ids";
 import { tenantTaxCountry } from "../tenants/home-currency";
 import { contactsToCsv, mapContactRows, type CsvContact, type CsvSkip } from "./contacts-csv.util";
 import { readTableFile, TableFileError } from "../common/table-file";
@@ -346,7 +346,7 @@ export class ContactsService {
       tenantTaxCountry((await db.select({ country: schema.tenants.country }).from(schema.tenants).where(eq(schema.tenants.id, tenantId)))[0]);
     const ids = checkContactIds(addressCountry, input);
     if (!ids.ok) throw new BadRequestException({ error: "invalid_tax_id", field: ids.invalid });
-    const dto = { ...input, ico: ids.ico ?? undefined, dic: ids.dic ?? undefined };
+    const dto = { ...input, ico: ids.ico ?? undefined, dic: ids.dic ?? undefined, taxIds: input.taxIds && mergeEinvoiceIds({}, input.taxIds) };
     // tenantId is taken from the verified request context (req.user.tenantId
     // via the controller), never from client-supplied input — the DTO
     // deliberately has no tenantId field.
@@ -376,6 +376,7 @@ export class ContactsService {
         addressPostalCode: dto.addressPostalCode ?? null,
         addressCountry,
         isVatPayer: dto.isVatPayer ?? null,
+        ...(dto.taxIds && { taxIds: dto.taxIds }),
         isPerson: dto.isPerson ?? false,
         color: dto.color ?? null,
         internalNote: dto.internalNote || null,
@@ -656,8 +657,9 @@ export class ContactsService {
       const [clash] = await db.select({ id: schema.contacts.id }).from(schema.contacts).where(eq(schema.contacts.ico, fields.ico)).limit(1);
       if (clash && clash.id !== id) throw new ConflictException({ error: "ico_taken", contactId: clash.id });
     }
-    const set = Object.fromEntries(Object.entries(fields).filter(([, v]) => v !== undefined));
     const [before] = await db.select().from(schema.contacts).where(eq(schema.contacts.id, id)).limit(1);
+    const set: Record<string, unknown> = Object.fromEntries(Object.entries(fields).filter(([, v]) => v !== undefined));
+    if (fields.taxIds) set.taxIds = mergeEinvoiceIds(before?.taxIds, fields.taxIds);
     if (before) await assertContactWrite(db, before.tenantId, fields, before);
     const [row] = await db
       .update(schema.contacts)

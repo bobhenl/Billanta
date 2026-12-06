@@ -174,10 +174,10 @@ Computed from the pack data (`einvoicing` mandates in force for B2B/B2C,
 |---|---|
 | PL | KSeF clearance mandatory since 2026-02-01 / 2026-04-01. |
 | HU | NAV Online Számla real-time reporting of every invoice. |
-| IT | SdI clearance (FatturaPA) for all B2B and B2C. |
-| RO | RO e-Factura clearance (SPV), B2B and B2C. |
+| IT | SdI clearance (FatturaPA) for all B2B and B2C. Billanta builds the FatturaPA XML; the company uploads it itself (see below). Not tested by an Italian accountant yet. |
+| RO | RO e-Factura clearance (SPV), B2B and B2C. Billanta builds the CIUS-RO XML; the company uploads it itself (see below). |
 | GR | myDATA real-time reporting (MARK number on the invoice); B2B clearance since 2026. |
-| HR | Fiskalizacija 2.0 since 2026-01-01; Croatian language required. |
+| HR | Fiskalizacija 2.0 since 2026-01-01 (VAT payers only through an information intermediary); Croatian language required. Documented, not built (see below). |
 | BE | Peppol B2B mandatory since 2026-01-01; nl / fr / de language required. |
 | FR | French language required; e-invoicing through a PA from 2026-09-01 (large) and 2027-09-01 (SMEs). |
 | ES | SII / TicketBAI for some taxpayers now, VERI*FACTU software rules from 2027-01-01 (companies) and 2027-07-01 (autónomos). |
@@ -191,8 +191,10 @@ IE, LT, LU, LV, MT, NL, SE, GB, CH, LI, AU, NZ, HK.**
 
 ## What each bigger market still needs
 
-These need a government registration or certificate that only the owner can
-get, so they are documented, not built.
+Sending through an authority's API needs a government registration or
+certificate that only the owner can get, so that part is documented, not
+built. Where the authority has a free portal for uploading a file by hand,
+Billanta builds the file (Italy, Romania).
 
 ### Germany – XRechnung / ZUGFeRD
 
@@ -221,20 +223,113 @@ get, so they are documented, not built.
 - Needs: a NAV technical user per company (created by the company in the NAV
   portal), signing keys, the reporting API with retries and status polling.
 
-### Romania – RO e-Factura
+### Romania – RO e-Factura (file built, upload by hand)
 
 - B2G and B2B e-invoices through the ANAF SPV system (UBL CIUS-RO), B2B
   mandatory since 2024; B2C reporting since 2025.
-- Needs: OAuth with a qualified certificate per company in ANAF SPV, upload
-  and status polling, storing the ANAF index.
+- **Built**: "e-Factura (XML)" in the invoice's More menu for a company whose
+  tax country is RO (`GET /invoices/:id/ro-efactura`,
+  `generateCiusRoXml` in `packages/cz-compliance/src/ubl-cius-ro.ts`, on top
+  of the shared `ubl-generator.ts`). The company uploads it itself with the
+  free MF application in SPV (OMF 1365/2021) and can check it first in
+  ANAF's validator. No API, no stored certificate.
+- Format: UBL 2.1 with CIUS-RO 1.0.1 (OMF 4092/2022), CustomizationID
+  `urn:cen.eu:en16931:2017#compliant#urn:efactura.mfinante.ro:CIUS-RO:1.0.1`,
+  no ProfileID.
+- Mapped: county (ISO 3166-2:RO) from the postal code prefix, Bucharest as
+  `RO-B` with `SECTOR1`–`SECTOR6` as the city (BR-RO-100/110); a non-RON
+  invoice adds TaxCurrencyCode RON and a second TaxTotal in RON
+  (BR-RO-030); a seller outside VAT is identified by its CUI (BT-32,
+  BR-RO-065); a private buyer without a CNP gets 13 zeros (BT-47); item
+  names cut at 100 characters, the full text goes to the description;
+  CIUS-RO length limits checked before building (`checkCiusRo`).
+- Refused with a translated message: missing street/city/name, a Romanian
+  postal code that does not give a county, a buyer with no CUI/VAT number
+  that is not marked as a private person, a foreign-currency invoice
+  without a rate, the length limits above.
+- Validation: UBL 2.1 XSD and the CEN EN 16931 schematron pass
+  (`validation/national-einvoice.validation.ts`, run by `validate:peppol`).
+  The CIUS-RO schematron itself is published only on mfinante.gov.ro, which
+  failed with TLS errors every time; its rules are unit-tested instead.
+- Open: confirm the sector spelling (`SECTOR1` vs `Sector 1`) against the
+  CIUS-RO schematron once it can be downloaded; a CNP for private buyers is
+  not stored; API upload (OAuth with a qualified certificate in SPV, status
+  polling, the ANAF index) is not built.
+- Sources: OMF 4092/2022
+  (https://static.anaf.ro/static/10/Anaf/legislatie/OMF_4092_2022.pdf),
+  ANAF e-Factura page and guide
+  (https://www.anaf.ro/anaf/internet/ANAF/despre_anaf/strategii_anaf/proiecte_digitalizare/e.factura,
+  https://static.anaf.ro/static/10/Anaf/AsistentaContribuabili_r/Ghid_RO_eFactura.pdf),
+  ANAF validator (https://www.anaf.ro/uploadxmi/), technical page
+  (https://mfinante.gov.ro/web/efactura/informatii-tehnice, unreachable).
 
-### Italy – SDI
+### Italy – SDI (file built, upload by hand)
 
 - All domestic invoices go through the Sistema di Interscambio as FatturaPA
   XML, B2G since 2015 and B2B / B2C since 2019.
-- Needs: FatturaPA XML, an SDI channel (accreditation with the Agenzia delle
-  Entrate, or an intermediary), the buyer's Codice Destinatario or PEC, and
-  handling of SDI receipts.
+- **Built**: "FatturaPA (XML)" in the invoice's More menu for a company
+  whose tax country is IT (`GET /invoices/:id/fatturapa`,
+  `generateFatturaPaXml` in `packages/cz-compliance/src/fatturapa-generator.ts`).
+  The company uploads it itself in the Agenzia's free "Fatture e
+  Corrispettivi" portal; SdI receipts arrive there. No SDI channel, no
+  accreditation, no stored credentials. File name
+  `IT<id>_<progressive>.xml`, the progressive is base 36 from the time
+  (unique per second, 00002 duplicate-name check).
+- Format: FPR12 (private buyers), schema v1.2.3 in force since 2025-04-01;
+  the output also validates against v1.2.4 (from 2027-01-11).
+- Mapped: seller Partita IVA from the company VAT ID, its codice fiscale
+  from the company's tax ID (also used as transmitter id); buyer Partita IVA
+  or codice fiscale (private person), CodiceDestinatario (7 characters)
+  or 0000000 with the PEC, XXXXXXX and CAP 00000 for a foreign buyer.
+  The buyer's codice fiscale / SDI code / PEC are entered on the contact
+  (shown for an Italian contact, stored in the existing `contacts.tax_ids`
+  jsonb, no migration). RegimeFiscale RF01, or RF19 with Natura N2.2 for a
+  forfettario seller; for a supply abroad without Italian VAT N2.1
+  (services) or N3.2 / N3.1 (EU goods / export), with RiferimentoNormativo;
+  the dashboard asks "services or goods?" once when it matters. Virtual
+  stamp duty (BolloVirtuale, 2 EUR) above 77.47 EUR outside VAT, N3.x
+  exempt, a foreign currency converted with the invoice rate. Credit notes
+  as TD04 with positive amounts and DatiFattureCollegate. Text cut to
+  Latin-1 / ASCII and the field lengths. SdI checks 00417, 00313,
+  00419/00443/00444, 00421, 00422, 00423, 00425 and 00471 are kept by
+  construction and unit-tested.
+- Refused with a translated message: a 6-character SDI code (public
+  administration, FPA12 is not built), domestic reverse charge (N6.x needs
+  the kind of supply), a domestic 0 % line (N1/N4 etc. need the exemption
+  reason), a seller without an 11-digit Partita IVA, an Italian buyer
+  without Partita IVA or codice fiscale, an Italian CAP that is not 5
+  digits, a credit note without the original invoice, a foreign-currency
+  invoice needing the stamp duty without a rate.
+- Not covered: Provincia (optional for SdI, not stored), split payment
+  (EsigibilitaIVA S) and deferred VAT, withholding tax (ritenuta), the
+  pension fund contribution (cassa previdenziale), TD24 deferred invoices,
+  signing (not needed for a portal upload).
+- Validation: official XSD v1.2.3 and v1.2.4 pass, with negative controls
+  (`validation/national-einvoice.validation.ts`, pinned by SHA-256 in
+  `validation/artefacts.ts`). SdI's own checks have no published
+  machine-readable rule set, so they are unit-tested.
+- Sources: FatturaPA format page and schemas
+  (https://www.fatturapa.gov.it/it/norme-e-regole/documentazione-fattura-elettronica/formato-fatturapa/),
+  Agenzia's technical specification and SdI checks
+  (https://www.agenziaentrate.gov.it/portale/web/guest/schede/comunicazioni/fatture-e-corrispettivi/faq-fe/specifiche-tecniche-fe),
+  Fatture e Corrispettivi guides
+  (https://www1.agenziaentrate.gov.it/web_app_entrate/fatturazione_elettronica.html/guide-gallery.html).
+
+### Croatia – Fiskalizacija 2.0 (documented only)
+
+- Since 2026-01-01 VAT payers exchange B2B e-invoices (EN 16931, HR CIUS)
+  and report them to the Porezna uprava. That only works through an
+  information intermediary (informacijski posrednik) with certificates and
+  the AMS address register; there is no portal where a company uploads its
+  own XML.
+- The free MIKROeRAČUN application of the Porezna uprava is only for
+  issuers outside VAT, and invoices are typed into its form, not uploaded.
+- So a file Billanta could hand out would have no free place to go, and
+  being an intermediary needs certification. Not built.
+- Sources: Porezna uprava, Fiskalizacija 2.0 pages and FAQ
+  (https://porezna-uprava.gov.hr/hr/Kategorija/9013,
+  https://porezna-uprava.gov.hr/hr/pitanja-i-odgovori-9014/9014, and
+  the pages 8149 and 8049 on MIKROeRAČUN and intermediaries).
 
 ## Prices
 
