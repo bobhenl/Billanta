@@ -21,6 +21,7 @@ type MockTenantBilling = {
   voidReferralReward: ReturnType<typeof vi.fn>;
   creditPack: ReturnType<typeof vi.fn>;
   syncCardAddons: ReturnType<typeof vi.fn>;
+  completeBuyerCheck: ReturnType<typeof vi.fn>;
 };
 type MockSubscriptionEvents = {
   insertIfNew: ReturnType<typeof vi.fn>;
@@ -47,6 +48,7 @@ describe("BillingService", () => {
       voidReferralReward: vi.fn().mockResolvedValue(false),
       creditPack: vi.fn().mockResolvedValue(true),
       syncCardAddons: vi.fn().mockResolvedValue(undefined),
+      completeBuyerCheck: vi.fn().mockResolvedValue(undefined),
     };
     subscriptionEvents = {
       insertIfNew: vi.fn(),
@@ -202,6 +204,22 @@ describe("BillingService", () => {
       await service.handleStripeWebhook(Buffer.from("{}"), "sig");
 
       expect(tenantBilling.updateSubscriptionStatus).toHaveBeenCalledWith("tenant-8", "active", { stripeCustomerId: "cus_q" });
+    });
+
+    it("records the Checkout against the buyer check, and still grants the plan when that fails", async () => {
+      const session = { id: "cs_ev", customer: "cus_ev", metadata: { tenantId: "tenant-5", plan: "plus", interval: "month" } };
+      stripe.webhooks.constructEvent.mockReturnValue({ id: "evt_ev", type: "checkout.session.completed", data: { object: session } });
+      subscriptionEvents.insertIfNew.mockResolvedValue(true);
+      tenantBilling.completeBuyerCheck.mockRejectedValue(new Error("db down"));
+
+      await service.handleStripeWebhook(Buffer.from("{}"), "sig");
+
+      expect(tenantBilling.completeBuyerCheck).toHaveBeenCalledWith("tenant-5", session);
+      expect(tenantBilling.updateSubscriptionStatus).toHaveBeenCalledWith("tenant-5", "active", {
+        stripeCustomerId: "cus_ev",
+        subscriptionPlan: "plus",
+        subscriptionInterval: "month",
+      });
     });
 
     it("a paid pack Checkout credits the pack and leaves the plan alone", async () => {

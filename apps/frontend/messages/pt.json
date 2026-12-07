@@ -4349,14 +4349,15 @@
       "no_ico": "Preencha primeiro o IČO da empresa nas definições da empresa.",
       "business_ico_required": "Os planos pagos e extras são só para empresas. Preencha primeiro um IČO válido nas definições da empresa.",
       "business_vat_id_required": "Preencha primeiro o NIF-IVA europeu nas definições da empresa.",
-      "business_country_unsupported": "Por agora só vendemos planos pagos e extras a empresas da UE.",
+      "business_country_unsupported": "Ainda não vendemos planos pagos nem extras a empresas deste país.",
       "business_vat_id_invalid": "O registo VIES não conhece este NIF-IVA. Verifique-o nas definições da empresa.",
       "business_vat_check_unavailable": "Não conseguimos verificar o NIF-IVA no VIES agora. Tente de novo daqui a pouco.",
       "pack_not_on_plan": "O seu plano não oferece este pacote.",
       "addon_not_on_plan": "O seu plano não oferece este extra.",
       "addon_unchanged": "A subscrição já tem esta quantidade.",
       "addon_needs_active_subscription": "Pode adicionar mais unidades do complemento quando o período de teste terminar e a subscrição for paga.",
-      "addon_payment_failed": "O pagamento com cartão falhou, por isso o complemento não foi adicionado. Verifique o cartão no portal da subscrição."
+      "addon_payment_failed": "O pagamento com cartão falhou, por isso o complemento não foi adicionado. Verifique o cartão no portal da subscrição.",
+      "business_tax_id_required": "Primeiro indique nas definições da empresa um número de registo ou número fiscal (VAT, GST) válido do seu país."
     },
     "portalHint": "No portal da Stripe pode alterar o cartão ou os dados de faturação e descarregar faturas.",
     "sub": {
@@ -4400,8 +4401,9 @@
     "buyer": {
       "business_ico_required": "Os planos pagos e extras são vendidos a empresas. Preencha primeiro um IČO válido nas definições da empresa.",
       "business_vat_id_required": "Os planos pagos e extras são vendidos a empresas. Preencha primeiro o NIF-IVA europeu nas definições da empresa.",
-      "business_country_unsupported": "Por agora só vendemos planos pagos e extras a empresas da UE.",
-      "link": "Abrir definições da empresa"
+      "business_country_unsupported": "Ainda não vendemos planos pagos nem extras a empresas deste país.",
+      "link": "Abrir definições da empresa",
+      "business_tax_id_required": "Os planos pagos e extras são vendidos a empresas. Primeiro indique nas definições da empresa um número de registo ou número fiscal (VAT, GST) válido do seu país."
     },
     "addons": {
       "title": "Pacotes e extras",
@@ -5363,7 +5365,7 @@
       "return": "Resumo para a declaração {form}"
     },
     "limitsNotePack": "O Grátis cobre 10 documentos por mês; as notas de crédito não contam.",
-    "notOnSale": "Por agora vendemos planos pagos apenas a empresas na UE. O Grátis funciona em todo o lado, sem limite de tempo.",
+    "notOnSale": "Ainda não vendemos planos pagos a empresas deste país. O Grátis funciona em todo o lado, sem limite de tempo.",
     "countryLabel": "País da sua empresa"
   },
   "cookies": {

@@ -127,3 +127,9 @@ REVOKE INSERT, DELETE ON site_banner FROM faktur_app;
 -- Tax-deadline reminder (0135): a done mark or a muted kind is set or taken
 -- back (deleted), never edited.
 REVOKE UPDATE ON tax_deadline_marks, tax_deadline_mutes FROM faktur_app;
+
+-- Buyer evidence of Billanta's own sales (0140): kept for the tax office. The
+-- app records a check and later completes it from the Checkout webhook; it
+-- never rewrites the check itself or deletes it.
+REVOKE UPDATE, DELETE ON platform_buyer_checks FROM faktur_app;
+GRANT UPDATE (checkout_country, checkout_tax_ids, checkout_mismatch, completed_at) ON platform_buyer_checks TO faktur_app;

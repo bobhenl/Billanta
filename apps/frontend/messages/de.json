@@ -4349,14 +4349,15 @@
       "no_ico": "Tragen Sie zuerst die IČO des Unternehmens in den Unternehmenseinstellungen ein.",
       "business_ico_required": "Bezahlte Tarife und Zusatzoptionen gibt es nur für Unternehmen. Tragen Sie zuerst eine gültige IČO in den Firmeneinstellungen ein.",
       "business_vat_id_required": "Tragen Sie zuerst die USt-IdNr. in den Firmeneinstellungen ein.",
-      "business_country_unsupported": "Bezahlte Tarife und Zusatzoptionen verkaufen wir vorerst nur an Unternehmen in der EU.",
+      "business_country_unsupported": "An Unternehmen aus diesem Land verkaufen wir bezahlte Tarife und Zusatzoptionen noch nicht.",
       "business_vat_id_invalid": "Das EU-Register VIES kennt diese USt-IdNr. nicht. Prüfen Sie sie in den Firmeneinstellungen.",
       "business_vat_check_unavailable": "Die USt-IdNr. lässt sich gerade nicht in VIES prüfen. Bitte versuchen Sie es gleich noch einmal.",
       "pack_not_on_plan": "Ihr Tarif bietet dieses Paket nicht an.",
       "addon_not_on_plan": "Ihr Tarif bietet diese Zusatzoption nicht an.",
       "addon_unchanged": "Das Abo hat bereits diese Anzahl.",
       "addon_needs_active_subscription": "Weitere Einheiten eines Zusatzpakets lassen sich erst nach der Testphase hinzufügen, wenn das Abo bezahlt wird.",
-      "addon_payment_failed": "Die Kartenzahlung ist fehlgeschlagen, das Zusatzpaket wurde nicht hinzugefügt. Prüfen Sie Ihre Karte im Abo-Portal."
+      "addon_payment_failed": "Die Kartenzahlung ist fehlgeschlagen, das Zusatzpaket wurde nicht hinzugefügt. Prüfen Sie Ihre Karte im Abo-Portal.",
+      "business_tax_id_required": "Tragen Sie zuerst eine gültige Handelsregister- oder Steuernummer (VAT, GST) Ihres Landes in den Firmeneinstellungen ein."
     },
     "portalHint": "Im Stripe-Portal können Sie Karte oder Rechnungsdaten ändern und Rechnungen herunterladen.",
     "sub": {
@@ -4400,8 +4401,9 @@
     "buyer": {
       "business_ico_required": "Bezahlte Tarife und Zusatzoptionen verkaufen wir an Unternehmen. Tragen Sie zuerst eine gültige IČO in den Firmeneinstellungen ein.",
       "business_vat_id_required": "Bezahlte Tarife und Zusatzoptionen verkaufen wir an Unternehmen. Tragen Sie zuerst die USt-IdNr. in den Firmeneinstellungen ein.",
-      "business_country_unsupported": "Bezahlte Tarife und Zusatzoptionen verkaufen wir vorerst nur an Unternehmen in der EU.",
-      "link": "Firmeneinstellungen öffnen"
+      "business_country_unsupported": "An Unternehmen aus diesem Land verkaufen wir bezahlte Tarife und Zusatzoptionen noch nicht.",
+      "link": "Firmeneinstellungen öffnen",
+      "business_tax_id_required": "Bezahlte Tarife und Zusatzoptionen verkaufen wir an Unternehmen. Tragen Sie zuerst eine gültige Handelsregister- oder Steuernummer (VAT, GST) Ihres Landes in den Firmeneinstellungen ein."
     },
     "addons": {
       "title": "Pakete und Zusatzoptionen",
@@ -5363,7 +5365,7 @@
       "return": "{form}-Übersicht für die Steuererklärung"
     },
     "limitsNotePack": "Im Free-Tarif stellen Sie 10 Belege pro Monat aus, Gutschriften zählen nicht mit.",
-    "notOnSale": "Bezahlte Tarife verkaufen wir vorerst nur an Unternehmen in der EU. Free funktioniert überall und ohne Zeitlimit.",
+    "notOnSale": "An Unternehmen aus diesem Land verkaufen wir bezahlte Tarife noch nicht. Free funktioniert überall und ohne Zeitlimit.",
     "countryLabel": "Land Ihres Unternehmens"
   },
   "cookies": {

@@ -4349,14 +4349,15 @@
       "no_ico": "Primero introduzca el IČO de la empresa en los ajustes de la empresa.",
       "business_ico_required": "Los planes de pago y los complementos son solo para empresas. Primero indica un IČO válido en los ajustes de la empresa.",
       "business_vat_id_required": "Primero indica el NIF-IVA europeo en los ajustes de la empresa.",
-      "business_country_unsupported": "Por ahora solo vendemos planes de pago y complementos a empresas de la UE.",
+      "business_country_unsupported": "Todavía no vendemos planes de pago ni complementos a empresas de este país.",
       "business_vat_id_invalid": "El registro VIES no conoce este NIF-IVA. Revísalo en los ajustes de la empresa.",
       "business_vat_check_unavailable": "Ahora no podemos comprobar el NIF-IVA en VIES. Inténtalo de nuevo en un momento.",
       "pack_not_on_plan": "Tu plan no ofrece este paquete.",
       "addon_not_on_plan": "Tu plan no ofrece este complemento.",
       "addon_unchanged": "La suscripción ya tiene esa cantidad.",
       "addon_needs_active_subscription": "Podrá añadir más unidades del complemento cuando termine la prueba y la suscripción sea de pago.",
-      "addon_payment_failed": "El pago con tarjeta no se ha completado, así que no se ha añadido el complemento. Revise la tarjeta en el portal de suscripción."
+      "addon_payment_failed": "El pago con tarjeta no se ha completado, así que no se ha añadido el complemento. Revise la tarjeta en el portal de suscripción.",
+      "business_tax_id_required": "Primero indique en los ajustes de la empresa un número de registro mercantil o un número fiscal (VAT, GST) válido de su país."
     },
     "portalHint": "En el portal de Stripe puede cambiar su tarjeta o sus datos de facturación y descargar facturas.",
     "sub": {
@@ -4400,8 +4401,9 @@
     "buyer": {
       "business_ico_required": "Los planes de pago y los complementos se venden a empresas. Primero indica un IČO válido en los ajustes de la empresa.",
       "business_vat_id_required": "Los planes de pago y los complementos se venden a empresas. Primero indica el NIF-IVA europeo en los ajustes de la empresa.",
-      "business_country_unsupported": "Por ahora solo vendemos planes de pago y complementos a empresas de la UE.",
-      "link": "Abrir los ajustes de la empresa"
+      "business_country_unsupported": "Todavía no vendemos planes de pago ni complementos a empresas de este país.",
+      "link": "Abrir los ajustes de la empresa",
+      "business_tax_id_required": "Los planes de pago y los complementos se venden a empresas. Primero indique en los ajustes de la empresa un número de registro mercantil o un número fiscal (VAT, GST) válido de su país."
     },
     "addons": {
       "title": "Paquetes y complementos",
@@ -5363,7 +5365,7 @@
       "return": "Resumen para la declaración {form}"
     },
     "limitsNotePack": "Free incluye 10 documentos al mes; las facturas rectificativas no cuentan.",
-    "notOnSale": "De momento solo vendemos planes de pago a empresas de la UE. Free funciona en todas partes y sin límite de tiempo.",
+    "notOnSale": "Todavía no vendemos planes de pago a empresas de este país. Free funciona en todas partes y sin límite de tiempo.",
     "countryLabel": "País de su empresa"
   },
   "cookies": {

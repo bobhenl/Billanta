@@ -4349,14 +4349,15 @@
       "no_ico": "Renseignez d’abord l’IČO de l’entreprise dans les paramètres de l’entreprise.",
       "business_ico_required": "Les formules payantes et options sont réservées aux entreprises. Renseignez d'abord un IČO valide dans les paramètres de l'entreprise.",
       "business_vat_id_required": "Renseignez d'abord le numéro de TVA intracommunautaire dans les paramètres de l'entreprise.",
-      "business_country_unsupported": "Pour l'instant, les formules payantes et options sont vendues uniquement aux entreprises de l'UE.",
+      "business_country_unsupported": "Nous ne vendons pas encore les formules payantes et options aux entreprises de ce pays.",
       "business_vat_id_invalid": "Le registre VIES ne connaît pas ce numéro de TVA. Vérifiez-le dans les paramètres de l'entreprise.",
       "business_vat_check_unavailable": "Impossible de vérifier le numéro de TVA dans VIES pour le moment. Réessayez dans un instant.",
       "pack_not_on_plan": "Votre formule ne propose pas ce pack.",
       "addon_not_on_plan": "Votre formule ne propose pas cette option.",
       "addon_unchanged": "L'abonnement a déjà cette quantité.",
       "addon_needs_active_subscription": "Vous pourrez ajouter d'autres unités de l'option une fois l'essai terminé et l'abonnement payant.",
-      "addon_payment_failed": "Le paiement par carte a échoué, l'option n'a donc pas été ajoutée. Vérifiez votre carte dans le portail d'abonnement."
+      "addon_payment_failed": "Le paiement par carte a échoué, l'option n'a donc pas été ajoutée. Vérifiez votre carte dans le portail d'abonnement.",
+      "business_tax_id_required": "Renseignez d’abord dans les paramètres de l’entreprise un numéro d’immatriculation ou un numéro de TVA / GST valide de votre pays."
     },
     "portalHint": "Dans le portail Stripe, vous pouvez changer de carte ou de coordonnées de facturation et télécharger vos factures.",
     "sub": {
@@ -4400,8 +4401,9 @@
     "buyer": {
       "business_ico_required": "Les formules payantes et options sont réservées aux entreprises. Renseignez d'abord un IČO valide dans les paramètres de l'entreprise.",
       "business_vat_id_required": "Les formules payantes et options sont réservées aux entreprises. Renseignez d'abord le numéro de TVA intracommunautaire dans les paramètres de l'entreprise.",
-      "business_country_unsupported": "Pour l'instant, les formules payantes et options sont vendues uniquement aux entreprises de l'UE.",
-      "link": "Ouvrir les paramètres de l'entreprise"
+      "business_country_unsupported": "Nous ne vendons pas encore les formules payantes et options aux entreprises de ce pays.",
+      "link": "Ouvrir les paramètres de l'entreprise",
+      "business_tax_id_required": "Les formules payantes et options sont réservées aux entreprises. Renseignez d’abord dans les paramètres de l’entreprise un numéro d’immatriculation ou un numéro de TVA / GST valide de votre pays."
     },
     "addons": {
       "title": "Packs et options",
@@ -5363,7 +5365,7 @@
       "return": "Récapitulatif pour la déclaration {form}"
     },
     "limitsNotePack": "Free couvre 10 documents par mois ; les avoirs ne comptent pas.",
-    "notOnSale": "Pour l’instant, nous vendons les formules payantes aux entreprises de l’UE uniquement. Free fonctionne partout, sans limite de durée.",
+    "notOnSale": "Nous ne vendons pas encore les formules payantes aux entreprises de ce pays. Free fonctionne partout, sans limite de durée.",
     "countryLabel": "Pays de votre entreprise"
   },
   "cookies": {

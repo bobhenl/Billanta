@@ -2084,6 +2084,35 @@ export const platformProformas = pgTable("platform_proformas", {
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+// platform_buyer_checks (0140): why a company was sold a plan or add-on as a business
+// (src/billing/buyer-evidence.ts). Insert-only for the app, except the checkout_* columns
+// the Stripe webhook fills in afterwards.
+export const platformBuyerChecks = pgTable("platform_buyer_checks", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  tenantId: uuid("tenant_id")
+    .notNull()
+    .references(() => tenants.id, { onDelete: "cascade" }),
+  checkedAt: timestamp("checked_at", { withTimezone: true }).notNull().defaultNow(),
+  purpose: varchar("purpose", { length: 16 }).$type<"subscription" | "pack" | "proforma">().notNull(),
+  country: char("country", { length: 2 }).notNull(),
+  treatment: varchar("treatment", { length: 20 }).$type<"domestic" | "eu_reverse_charge" | "outside_eu">().notNull(),
+  idKind: varchar("id_kind", { length: 10 }).notNull(),
+  idKey: varchar("id_key", { length: 32 }).notNull(),
+  idValue: text("id_value").notNull(),
+  idSource: varchar("id_source", { length: 8 }).$type<"format" | "vies">().notNull(),
+  vatId: text("vat_id"),
+  viesState: varchar("vies_state", { length: 16 }),
+  viesConsultationNumber: text("vies_consultation_number"),
+  viesRequestDate: text("vies_request_date"),
+  viesName: text("vies_name"),
+  stripeSessionId: text("stripe_session_id"),
+  proformaId: uuid("proforma_id"),
+  checkoutCountry: char("checkout_country", { length: 2 }),
+  checkoutTaxIds: jsonb("checkout_tax_ids").$type<{ type: string; value: string }[]>(),
+  checkoutMismatch: boolean("checkout_mismatch"),
+  completedAt: timestamp("completed_at", { withTimezone: true }),
+});
+
 // ---------------------------------------------------------------------------
 // partners — GLOBAL catalogue (no tenant, no RLS) behind /partners and the
 // footer strip; managed by platform admins (`src/partners/`).

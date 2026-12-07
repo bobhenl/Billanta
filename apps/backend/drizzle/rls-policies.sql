@@ -2594,3 +2594,10 @@ DROP POLICY IF EXISTS tenant_isolation ON tax_deadline_mutes;
 CREATE POLICY tenant_isolation ON tax_deadline_mutes
   USING (tenant_id = current_setting('app.current_tenant_id', true)::uuid)
   WITH CHECK (tenant_id = current_setting('app.current_tenant_id', true)::uuid);
+-- Migration 0140: buyer evidence of Billanta's own sales (src/billing/buyer-evidence.ts).
+ALTER TABLE platform_buyer_checks ENABLE ROW LEVEL SECURITY;
+ALTER TABLE platform_buyer_checks FORCE ROW LEVEL SECURITY;
+DROP POLICY IF EXISTS tenant_isolation ON platform_buyer_checks;
+CREATE POLICY tenant_isolation ON platform_buyer_checks
+  USING (tenant_id = current_setting('app.current_tenant_id', true)::uuid)
+  WITH CHECK (tenant_id = current_setting('app.current_tenant_id', true)::uuid);

@@ -4,7 +4,9 @@ import * as schema from "../../drizzle/schema";
 import { DbService } from "../db/db.service";
 import { drizzleTx } from "../db/drizzle-tx";
 import { referralPaymentArgs, type ReferralPayment } from "../referrals/rewards";
+import type Stripe from "stripe";
 import { creditPack, syncCardAddons } from "./addons.repository";
+import { completeBuyerCheck } from "./buyer-evidence";
 import type { CardCurrency } from "./plan-currencies";
 import type { PackKey } from "./plans";
 
@@ -119,6 +121,17 @@ export class TenantBillingRepository {
     });
     if (credited) this.logger.log(`tenant ${tenantId}: ${quantity}x ${pack} pack credited (card)`);
     return credited;
+  }
+
+  /** Adds what the buyer confirmed in Checkout to the buyer check of that session; logs a disagreement. */
+  async completeBuyerCheck(tenantId: string, session: Stripe.Checkout.Session): Promise<void> {
+    const result = await this.dbService.sql.begin(async (tx) => {
+      await tx`SELECT set_config('app.current_tenant_id', ${tenantId}, true)`;
+      return completeBuyerCheck(drizzleTx(tx, schema), session);
+    });
+    if (result.mismatch) {
+      this.logger.warn(`tenant ${tenantId}: Checkout ${session.id} billing country or tax ID differs from the verified buyer check`);
+    }
   }
 
   /** Card add-on rows follow the subscription's add-on items (`customer.subscription.*`). */

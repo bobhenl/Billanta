@@ -4349,14 +4349,15 @@
       "no_ico": "Először töltse ki a cég IČO-ját a cég beállításaiban.",
       "business_ico_required": "Fizetős csomagok és kiegészítők csak cégeknek érhetők el. Előbb adjon meg érvényes IČO-t a cégbeállításokban.",
       "business_vat_id_required": "Előbb adja meg a közösségi adószámot a cégbeállításokban.",
-      "business_country_unsupported": "Fizetős csomagokat és kiegészítőket egyelőre csak EU-s cégeknek árusítunk.",
+      "business_country_unsupported": "Ebből az országból egyelőre nem árulunk fizetős csomagot és kiegészítőt cégeknek.",
       "business_vat_id_invalid": "A VIES nyilvántartás nem ismeri ezt az adószámot. Ellenőrizze a cégbeállításokban.",
       "business_vat_check_unavailable": "Az adószámot most nem tudjuk ellenőrizni a VIES-ben. Próbálja újra kicsit később.",
       "pack_not_on_plan": "Az Ön csomagja nem kínálja ezt a csomagot.",
       "addon_not_on_plan": "Az Ön csomagja nem kínálja ezt a kiegészítőt.",
       "addon_unchanged": "Az előfizetésben már ennyi van.",
       "addon_needs_active_subscription": "További kiegészítő egységeket csak a próbaidő után lehet hozzáadni, amikor az előfizetés fizetős.",
-      "addon_payment_failed": "A kártyás fizetés nem sikerült, ezért a kiegészítőt nem adtuk hozzá. Ellenőrizze a kártyát az előfizetési portálon."
+      "addon_payment_failed": "A kártyás fizetés nem sikerült, ezért a kiegészítőt nem adtuk hozzá. Ellenőrizze a kártyát az előfizetési portálon.",
+      "business_tax_id_required": "Először adja meg a cégbeállításokban az országa szerinti érvényes cégjegyzékszámot vagy adószámot (VAT, GST)."
     },
     "portalHint": "A Stripe portálon módosíthatja a kártyáját vagy a számlázási adatait, és letöltheti a számlákat.",
     "sub": {
@@ -4400,8 +4401,9 @@
     "buyer": {
       "business_ico_required": "Fizetős csomagokat és kiegészítőket cégeknek árusítunk. Előbb adjon meg érvényes IČO-t a cégbeállításokban.",
       "business_vat_id_required": "Fizetős csomagokat és kiegészítőket cégeknek árusítunk. Előbb adja meg a közösségi adószámot a cégbeállításokban.",
-      "business_country_unsupported": "Fizetős csomagokat és kiegészítőket egyelőre csak EU-s cégeknek árusítunk.",
-      "link": "Cégbeállítások megnyitása"
+      "business_country_unsupported": "Ebből az országból egyelőre nem árulunk fizetős csomagot és kiegészítőt cégeknek.",
+      "link": "Cégbeállítások megnyitása",
+      "business_tax_id_required": "Fizetős csomagokat és kiegészítőket cégeknek árusítunk. Először adja meg a cégbeállításokban az országa szerinti érvényes cégjegyzékszámot vagy adószámot (VAT, GST)."
     },
     "addons": {
       "title": "Csomagok és kiegészítők",
@@ -5363,7 +5365,7 @@
       "return": "{form}-összesítő a bevalláshoz"
     },
     "limitsNotePack": "A Free csomag havi 10 bizonylatot tartalmaz, a jóváíró számlák nem számítanak bele.",
-    "notOnSale": "Fizetős csomagot egyelőre csak EU-s cégeknek árulunk. A Free mindenhol működik, időkorlát nélkül.",
+    "notOnSale": "Ebből az országból egyelőre nem árulunk fizetős csomagot cégeknek. A Free mindenhol működik, időkorlát nélkül.",
     "countryLabel": "A cége országa"
   },
   "cookies": {

@@ -4349,14 +4349,15 @@
       "no_ico": "Najpierw uzupełnij IČO firmy w ustawieniach firmy.",
       "business_ico_required": "Płatne plany i dodatki sprzedajemy tylko firmom. Najpierw wpisz poprawne IČO w ustawieniach firmy.",
       "business_vat_id_required": "Najpierw wpisz numer VAT UE w ustawieniach firmy.",
-      "business_country_unsupported": "Na razie płatne plany i dodatki sprzedajemy tylko firmom z UE.",
+      "business_country_unsupported": "Firmom z tego kraju nie sprzedajemy jeszcze płatnych planów i dodatków.",
       "business_vat_id_invalid": "Rejestr VIES nie zna tego numeru VAT. Sprawdź go w ustawieniach firmy.",
       "business_vat_check_unavailable": "Nie możemy teraz sprawdzić numeru VAT w VIES. Spróbuj ponownie za chwilę.",
       "pack_not_on_plan": "Twój plan nie oferuje tego pakietu.",
       "addon_not_on_plan": "Twój plan nie oferuje tego dodatku.",
       "addon_unchanged": "Subskrypcja ma już tę liczbę.",
       "addon_needs_active_subscription": "Kolejne sztuki dodatku można dodać dopiero po okresie próbnym, gdy subskrypcja jest opłacana.",
-      "addon_payment_failed": "Płatność kartą nie przeszła, więc dodatek nie został dodany. Sprawdź kartę w portalu subskrypcji."
+      "addon_payment_failed": "Płatność kartą nie przeszła, więc dodatek nie został dodany. Sprawdź kartę w portalu subskrypcji.",
+      "business_tax_id_required": "Najpierw wpisz w ustawieniach firmy prawidłowy numer rejestrowy firmy albo numer podatkowy (VAT, GST) swojego kraju."
     },
     "portalHint": "W portalu Stripe możesz zmienić kartę lub dane rozliczeniowe i pobrać faktury.",
     "sub": {
@@ -4400,8 +4401,9 @@
     "buyer": {
       "business_ico_required": "Płatne plany i dodatki sprzedajemy firmom. Najpierw wpisz poprawne IČO w ustawieniach firmy.",
       "business_vat_id_required": "Płatne plany i dodatki sprzedajemy firmom. Najpierw wpisz numer VAT UE w ustawieniach firmy.",
-      "business_country_unsupported": "Na razie płatne plany i dodatki sprzedajemy tylko firmom z UE.",
-      "link": "Otwórz ustawienia firmy"
+      "business_country_unsupported": "Firmom z tego kraju nie sprzedajemy jeszcze płatnych planów i dodatków.",
+      "link": "Otwórz ustawienia firmy",
+      "business_tax_id_required": "Płatne plany i dodatki sprzedajemy firmom. Najpierw wpisz w ustawieniach firmy prawidłowy numer rejestrowy firmy albo numer podatkowy (VAT, GST) swojego kraju."
     },
     "addons": {
       "title": "Pakiety i dodatki",
@@ -5363,7 +5365,7 @@
       "return": "Podsumowanie do deklaracji {form}"
     },
     "limitsNotePack": "Plan Free obejmuje 10 dokumentów miesięcznie, faktury korygujące się nie liczą.",
-    "notOnSale": "Płatne plany sprzedajemy na razie tylko firmom w UE. Free działa wszędzie i bez limitu czasu.",
+    "notOnSale": "Firmom z tego kraju nie sprzedajemy jeszcze płatnych planów. Free działa wszędzie i bez limitu czasu.",
     "countryLabel": "Kraj Twojej firmy"
   },
   "cookies": {

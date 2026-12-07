@@ -4349,14 +4349,15 @@
       "no_ico": "Nejdřív v nastavení firmy vyplňte IČO.",
       "business_ico_required": "Placené tarify a doplňky prodáváme jen firmám a podnikatelům. Nejdřív v nastavení firmy vyplňte platné IČO.",
       "business_vat_id_required": "Nejdřív v nastavení firmy vyplňte evropské DIČ (VAT ID).",
-      "business_country_unsupported": "Placené tarify a doplňky zatím prodáváme jen firmám z EU.",
+      "business_country_unsupported": "Firmám z této země placené tarify a doplňky zatím neprodáváme.",
       "business_vat_id_invalid": "Evropský registr VIES toto DIČ nezná. Zkontrolujte ho v nastavení firmy.",
       "business_vat_check_unavailable": "DIČ teď nejde ověřit v registru VIES. Zkuste to prosím za chvíli.",
       "pack_not_on_plan": "Tento balíček váš tarif nenabízí.",
       "addon_not_on_plan": "Tento doplněk váš tarif nenabízí.",
       "addon_unchanged": "Předplatné už tento počet má.",
       "addon_needs_active_subscription": "Další kusy doplňku jdou přidat až po skončení zkušební doby, kdy předplatné běží a platí se.",
-      "addon_payment_failed": "Platba kartou neprošla, doplněk jsme nepřidali. Zkontrolujte kartu v portálu předplatného."
+      "addon_payment_failed": "Platba kartou neprošla, doplněk jsme nepřidali. Zkontrolujte kartu v portálu předplatného.",
+      "business_tax_id_required": "Nejdřív v nastavení firmy vyplňte platné registrační číslo firmy nebo DIČ (VAT, GST) vaší země."
     },
     "portalHint": "V portálu Stripe změníte kartu nebo fakturační údaje a stáhnete faktury.",
     "sub": {
@@ -4400,8 +4401,9 @@
     "buyer": {
       "business_ico_required": "Placené tarify a doplňky prodáváme firmám a podnikatelům. Nejdřív v nastavení firmy vyplňte platné IČO.",
       "business_vat_id_required": "Placené tarify a doplňky prodáváme firmám a podnikatelům. Nejdřív v nastavení firmy vyplňte evropské DIČ (VAT ID).",
-      "business_country_unsupported": "Placené tarify a doplňky zatím prodáváme jen firmám z EU.",
-      "link": "Otevřít nastavení firmy"
+      "business_country_unsupported": "Firmám z této země placené tarify a doplňky zatím neprodáváme.",
+      "link": "Otevřít nastavení firmy",
+      "business_tax_id_required": "Placené tarify a doplňky prodáváme firmám a podnikatelům. Nejdřív v nastavení firmy vyplňte platné registrační číslo firmy nebo DIČ (VAT, GST) vaší země."
     },
     "addons": {
       "title": "Balíčky a doplňky",
@@ -5363,7 +5365,7 @@
       "return": "Souhrn pro přiznání {form}"
     },
     "limitsNotePack": "Zdarma pokryje 10 dokladů měsíčně, dobropisy se nepočítají.",
-    "notOnSale": "Placené tarify zatím prodáváme jen firmám v EU. Zdarma funguje všude a bez časového omezení.",
+    "notOnSale": "Firmám z této země placené tarify zatím neprodáváme. Zdarma funguje všude a bez časového omezení.",
     "countryLabel": "Země vaší firmy"
   },
   "cookies": {

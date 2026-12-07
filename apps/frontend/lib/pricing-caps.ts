@@ -1,4 +1,4 @@
-import { countryFeatures, countryPack, homeCurrencyForCountry, isEuCountry, isLegacyCountry, packReturnSummary } from '@faktur/cz-compliance';
+import { countryFeatures, countryPack, homeCurrencyForCountry, isLegacyCountry, packReturnSummary, platformVatTreatment } from '@faktur/cz-compliance';
 import type { PricingCaps } from './pricing-country';
 
 /**
@@ -15,9 +15,9 @@ export function pricingCaps(country: string): PricingCaps {
   return {
     legacy,
     home: homeCurrencyForCountry(code),
-    // Mirrors businessBuyerGap in apps/backend/src/billing/business-buyer.ts:
-    // CZ / SK by IČO, the rest of the EU by a VAT ID that VIES confirms, nobody else yet.
-    paidOnSale: legacy || isEuCountry(code),
+    // The same list businessBuyerGap (apps/backend/src/billing/business-buyer.ts) sells to:
+    // CZ / SK by IČO, the rest of the EU by VIES, GB, AU, NZ, CA, US, SG and HK by a valid business number.
+    paidOnSale: platformVatTreatment(code) !== null,
     ubl: pack != null,
     xrechnung: features.xrechnung,
     ksef: features.ksefFile,

@@ -176,6 +176,32 @@ describe("SubscriptionService card subscription", () => {
     await expect(setup(jpy).service.changeInterval({} as never, "tenant-1", "year")).rejects.toMatchObject({ message: "subscription_not_changeable" });
   });
 
+  it("sells to a British company with its VAT number locked on the customer, and keeps the evidence", async () => {
+    const gb = { id: "tenant-1", country: "GB", ico: null, dic: "GB980780684", taxIds: {}, stripeCustomerId: "cus_1", defaultLocale: "en" };
+    vi.spyOn(SubscriptionService.prototype as never, "tenant").mockResolvedValue(gb as never);
+    const stripe = {
+      customers: {
+        listTaxIds: vi.fn().mockResolvedValue({ data: [] }),
+        deleteTaxId: vi.fn(),
+        createTaxId: vi.fn().mockResolvedValue({}),
+        update: vi.fn().mockResolvedValue({}),
+      },
+      checkout: { sessions: { create: vi.fn().mockResolvedValue({ id: "cs_1", url: "https://checkout.example/s" }) } },
+    };
+    const service = new SubscriptionService({ get: () => undefined } as never, stripe as never, {} as never);
+    Object.defineProperty(service, "stripeConfigured", { value: true });
+    const inserted: Record<string, unknown>[] = [];
+    const db = { insert: () => ({ values: async (v: Record<string, unknown>) => void inserted.push(v) }) };
+
+    await service.checkout(db as never, "tenant-1", "a@b.co.uk", { plan: "plus", interval: "month", currency: "EUR", locale: "en" });
+
+    expect(stripe.customers.createTaxId).toHaveBeenCalledWith("cus_1", { type: "gb_vat", value: "GB980780684" });
+    const args = stripe.checkout.sessions.create.mock.calls[0][0] as Record<string, unknown>;
+    expect(args).toMatchObject({ customer: "cus_1", customer_update: { address: "auto", name: "auto" } });
+    expect(args.tax_id_collection).toBeUndefined();
+    expect(inserted).toEqual([expect.objectContaining({ country: "GB", treatment: "outside_eu", purpose: "subscription", stripeSessionId: "cs_1" })]);
+  });
+
   it("refuses a checkout in an extra currency while the flag is off", async () => {
     const { service, db } = setup(live());
     await expect(service.checkout(db as never, "tenant-1", "a@b.cz", { plan: "plus", interval: "month", currency: "PLN" })).rejects.toMatchObject({
