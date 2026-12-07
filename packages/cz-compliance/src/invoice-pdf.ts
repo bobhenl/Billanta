@@ -12,6 +12,7 @@ import { BRAND_MARK_PNG_BASE64 } from './brand-mark.js';
 import { isSealed } from './vault/confidential.js';
 import { fillTemplate } from './fill-template.js';
 import type { SealedQrInvoicePlan, SealedSpaydParams } from './vault-payments.js';
+import { embedHybridInvoiceXml, hybridPdfOptions, type HybridInvoiceAttachment } from './factur-x.js';
 
 /** Joins two label sets for a bilingual PDF; the renderer splits on it where space is tight. */
 export const BILINGUAL_SEPARATOR = ' / ';
@@ -259,16 +260,25 @@ export function startPdfDoc(PDFDocument: PdfDocumentClass, options: object, font
  * Draws the invoice. Refuses a model that still holds an envelope: the
  * ciphertext must never end up printed as if it were the text.
  */
-export async function renderInvoicePdf(PDFDocument: PdfDocumentClass, model: InvoicePdfModel, fonts: PdfFonts | null): Promise<Uint8Array> {
+export async function renderInvoicePdf(
+  PDFDocument: PdfDocumentClass,
+  model: InvoicePdfModel,
+  fonts: PdfFonts | null,
+  hybrid?: HybridInvoiceAttachment,
+): Promise<Uint8Array> {
   if ([...sealableModelTexts(model), ...customerTexts(model)].some(holdsEnvelope)) throw new Error('confidential_content');
   if (model.sealedAmounts) throw new Error('confidential_content');
+  // PDF/A embeds every font; the built-in Helvetica is not embedded.
+  if (hybrid && !fonts) throw new Error('hybrid_pdf_needs_fonts');
   const { doc, finished, regular, bold } = startPdfDoc(
     PDFDocument,
     {
       size: 'A4',
       margin: 50,
       bufferPages: true,
-      info: { Title: model.info.title, ...(model.info.creator ? { Creator: model.info.creator } : {}) },
+      ...(hybrid
+        ? hybridPdfOptions(model.info)
+        : { info: { Title: model.info.title, ...(model.info.creator ? { Creator: model.info.creator } : {}) } }),
     },
     fonts,
   );
@@ -286,6 +296,7 @@ export async function renderInvoicePdf(PDFDocument: PdfDocumentClass, model: Inv
   renderFooterNotes(doc, f, model, fill);
   if (model.credit) drawBrandCredit(doc, model.credit, regular);
   if (model.watermark) drawWatermark(doc, model.watermark, regular);
+  if (hybrid) embedHybridInvoiceXml(doc, hybrid);
 
   doc.end();
   return finished;

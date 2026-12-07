@@ -85,6 +85,7 @@ export function InvoiceActions({
   isdoc: isdocOffered = true,
   ksef: ksefOffered = false,
   xrechnung = false,
+  hybridPdf = null,
   taxCountry = null
 }: {
   id: string;
@@ -121,6 +122,8 @@ export function InvoiceActions({
   ksef?: boolean;
   /** A company taxed in Germany also gets the XRechnung variant of the UBL. */
   xrechnung?: boolean;
+  /** ZUGFeRD (DE) or Factur-X (FR): the PDF with the e-invoice XML inside, where the company's pack lists it. */
+  hybridPdf?: 'zugferd' | 'facturx' | null;
   /** The company's tax country: IT and RO get their national e-invoice file too. */
   taxCountry?: string | null;
 }) {
@@ -418,6 +421,12 @@ export function InvoiceActions({
                   <a href={`/api/files/invoices/${id}/xrechnung`} title={t('actions.xrechnungHint')} className={menuItem}>
                     <FileCode2 className="h-4 w-4" />
                     XRechnung
+                  </a>
+                )}
+                {hybridPdf && (documentType === 'invoice' || documentType === 'credit_note') && (
+                  <a href={`/api/files/invoices/${id}/zugferd`} title={t('actions.hybridPdfHint')} className={menuItem}>
+                    <FileCode2 className="h-4 w-4" />
+                    {hybridPdf === 'zugferd' ? 'ZUGFeRD PDF' : 'Factur-X PDF'}
                   </a>
                 )}
                 {(documentType === 'invoice' || documentType === 'credit_note') && (

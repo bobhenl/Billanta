@@ -5859,7 +5859,8 @@
       "markPaidShort": "Paid",
       "viewPdf": "Open PDF",
       "previewPdf": "PDF preview (draft, without number and payment QR)",
-      "ksefHint": "The invoice as an FA(3) file. Upload it yourself in Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta does not send it to KSeF."
+      "ksefHint": "The invoice as an FA(3) file. Upload it yourself in Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta does not send it to KSeF.",
+      "hybridPdfHint": "The invoice PDF with the e-invoice XML (EN 16931) inside. A German customer accepts it as an e-invoice and reads the data automatically. XRECHNUNG profile for public buyers with a Leitweg-ID."
     },
     "confirm": {
       "back": "Back",
@@ -16793,7 +16794,10 @@
       "party_is_supplier": "{party} has the same VAT number as the supplier.",
       "party_vat_missing": "{party}: the VAT number is missing (in Italy the 11-digit Partita IVA).",
       "party_tax_id_missing": "{party}: neither a VAT number nor a company number (CUI)."
-    }
+    },
+    "leitweg": "Leitweg-ID",
+    "leitwegHint": "The ID a German public authority receives e-invoices under (XRechnung, ZUGFeRD). It is on their order. Leave it empty for businesses.",
+    "leitwegInvalid": "This Leitweg-ID has the wrong format or check digits (e.g. 04011000-1234512345-06)."
   },
   "countrySample": {
     "title": "Sample invoice for other countries",

@@ -5859,7 +5859,8 @@
       "markPaidShort": "Plătită",
       "viewPdf": "Deschide PDF",
       "previewPdf": "Previzualizare PDF (ciornă, fără număr și cod QR de plată)",
-      "ksefHint": "Factura ca fișier FA(3). O încărcați singur în Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta nu o trimite în KSeF."
+      "ksefHint": "Factura ca fișier FA(3). O încărcați singur în Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta nu o trimite în KSeF.",
+      "hybridPdfHint": "PDF-ul facturii cu XML-ul facturii electronice (EN 16931) încorporat. Un client german îl acceptă ca factură electronică și preia datele automat. Pentru autorități cu Leitweg-ID, în profilul XRECHNUNG."
     },
     "confirm": {
       "back": "Înapoi",
@@ -16644,7 +16645,10 @@
       "party_is_supplier": "{party} are același cod de TVA ca furnizorul.",
       "party_vat_missing": "{party}: lipsește codul de înregistrare în scopuri de TVA.",
       "party_tax_id_missing": "{party}: lipsesc atât codul de TVA, cât și CUI."
-    }
+    },
+    "leitweg": "Leitweg-ID",
+    "leitwegHint": "Codul prin care o autoritate sau un achizitor public german primește facturi electronice (XRechnung, ZUGFeRD). Îl găsiți în comandă. Între firme rămâne gol.",
+    "leitwegInvalid": "Leitweg-ID are un format sau cifre de control greșite (ex. 04011000-1234512345-06)."
   },
   "countrySample": {
     "title": "Model de factură pentru alte țări",

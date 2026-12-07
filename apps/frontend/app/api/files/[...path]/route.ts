@@ -9,7 +9,7 @@ import { apiFetchRaw, ApiError, NotSignedInError } from '@/lib/api-client';
  */
 const ALLOWED = [
   // Route names stay case-sensitive (only the ids may be upper-case).
-  /^invoices\/[0-9a-fA-F-]{36}\/(pdf|isdoc|ubl|ksef|xrechnung)$/,
+  /^invoices\/[0-9a-fA-F-]{36}\/(pdf|isdoc|ubl|ksef|xrechnung|zugferd)$/,
   // National e-invoices the company uploads itself (FatturaPA, RO e-Factura).
   /^invoices\/[0-9a-fA-F-]{36}\/(fatturapa|ro-efactura)$/,
   // Důvěrný režim: the browser draws a sealed invoice's PDF/ISDOC from these itself.

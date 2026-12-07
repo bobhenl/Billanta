@@ -207,7 +207,12 @@ export const DE: CountryPack = {
       source: { title: '§ 19 UStG', url: `${USTG}__19.html` },
     },
     reverseChargeNote: {
-      // § 14a Abs. 5 UStG – the wording is prescribed.
+      // § 14a Abs. 5 UStG – the wording is prescribed, for the domestic cases of
+      // § 13b Abs. 2 UStG (construction, building cleaning, scrap, mobile phones…,
+      // https://www.gesetze-im-internet.de/ustg_1980/__13b.html) and, via § 14a
+      // Abs. 1 UStG, for services to a business in another member state (§ 3a Abs. 2).
+      // An intra-EU supply of goods says "steuerfreie innergemeinschaftliche
+      // Lieferung" instead (§ 14a Abs. 3); see the caveats.
       domestic: { de: 'Steuerschuldnerschaft des Leistungsempfängers', en: 'Reverse charge – the recipient is liable for the VAT' },
       crossBorder: { de: 'Steuerschuldnerschaft des Leistungsempfängers', en: 'Reverse charge – the recipient is liable for the VAT' },
     },
@@ -288,7 +293,7 @@ export const DE: CountryPack = {
   holidays: germanHolidays,
   deadlines: germanDeadlines,
   supportLevel: 'pack',
-  verifiedAt: '2026-10-21',
+  verifiedAt: '2026-12-07',
   caveats: [
     'Holidays are Länder law. Only the nine nationwide ones are listed; regional ones (Heilige Drei Könige BW/BY/ST, Frauentag BE/MV, Fronleichnam, Mariä Himmelfahrt, Reformationstag, Allerheiligen, Buß- und Bettag SN, Weltkindertag TH) need DE-xx subdivisions in the contract.',
     'Steuernummer check digits differ per Land (11er/2er procedures); only the format is checked.',
@@ -297,6 +302,11 @@ export const DE: CountryPack = {
     'Invoices to private recipients for work on real property must mention the two-year retention duty (§ 14 Abs. 4 Nr. 9 UStG).',
     'Annual-return deadlines: the COVID extensions for advised filers phase out; check the current § 149 Abs. 3 AO dates each year.',
     'Number formats for Handelsregister are format-only, the court (Registergericht) must be stored separately.',
+    'An intra-EU supply of goods (§ 4 Nr. 1 Buchst. b, § 6a UStG) needs the note "steuerfreie innergemeinschaftliche Lieferung" and both VAT IDs (§ 14a Abs. 3 UStG); the reverse-charge note above covers services and the § 13b cases only.',
+    'Any agreed reduction of the price, such as a Skonto, must be on the invoice (§ 14 Abs. 4 Nr. 7 UStG); a reference to the payment terms is enough (UStAE 14.5 Abs. 19).',
+    'Self-billing must carry the word "Gutschrift" (§ 14 Abs. 4 Nr. 10 UStG).',
+    'Since 2025 an e-invoice is a structured EN 16931 format (XRechnung, ZUGFeRD from profile EN 16931); ZUGFeRD MINIMUM and BASIC WL are not invoices for this purpose (BMF letter of 15 October 2024, Rz. 35). Billanta writes the EN 16931 and XRECHNUNG profiles.',
+    'Public buyers route e-invoices by Leitweg-ID (BT-10). It is stored on the contact and checked against the KoSIT format and MOD 97-10 check digits.',
   ],
   sources: [
     { title: 'Umsatzsteuergesetz (UStG)', url: USTG },

@@ -1067,6 +1067,36 @@ export class InvoicesController {
     res.send(xml);
   }
 
+  /** ZUGFeRD / Factur-X: the invoice PDF as PDF/A-3 with its CII XML embedded. */
+  @Get(":id/zugferd")
+  @UseGuards(JwtAuthGuard)
+  @ApiOperation({
+    summary: "Download an issued invoice as a ZUGFeRD / Factur-X hybrid PDF",
+    description:
+      "PDF/A-3 with the UN/CEFACT CII XML embedded, for companies whose country uses it (Germany: ZUGFeRD, France: " +
+      "Factur-X; 400 `hybrid_pdf_unsupported` otherwise). `profile` is `en16931` or `xrechnung` (default: `xrechnung` " +
+      "when there is a Leitweg-ID). `leitweg_id` overrides the one stored on the contact. 400 `ubl_invoice_only` for " +
+      "proformas and quotes.",
+  })
+  async downloadZugferd(
+    @Req() req: TenantScopedRequest,
+    @Param("id") id: string,
+    @Res() res: Response,
+    @Query("profile") profile?: string,
+    @Query("leitweg_id") leitwegId?: string,
+  ): Promise<void> {
+    await assertInvoiceOpen(req.tenantDb!, id, req.user!);
+    const pdf = await this.invoicesService.generateInvoiceZugferd(req.tenantDb!, req.user!.tenantId, id, {
+      profile: profile?.slice(0, 20),
+      leitwegId: leitwegId?.slice(0, 50),
+    });
+    res.set({
+      "Content-Type": "application/pdf",
+      "Content-Disposition": `inline; filename="${pdf.filename}"`,
+    });
+    res.send(pdf.content);
+  }
+
   /** Italy: FatturaPA for the company to upload in "Fatture e Corrispettivi" itself. */
   @Get(":id/fatturapa")
   @UseGuards(JwtAuthGuard)

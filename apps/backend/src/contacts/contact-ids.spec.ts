@@ -41,4 +41,13 @@ describe("mergeEinvoiceIds", () => {
   it("refuses an invalid value with the key", () => {
     expect(() => mergeEinvoiceIds({}, { sdi: "AB" })).toThrow(expect.objectContaining({ response: { error: "invalid_tax_id", field: "sdi" } }));
   });
+
+  it("stores a German public buyer's Leitweg-ID normalised and checks its check digits", () => {
+    expect(mergeEinvoiceIds({ other: "x" }, { leitweg: " 991-33333test-33 " })).toEqual({ other: "x", leitweg: "991-33333TEST-33" });
+    expect(mergeEinvoiceIds({ leitweg: "991-33333TEST-33", tax: "x" }, { leitweg: "" })).toEqual({ tax: "x" });
+    // Same ID, last check digit off by one.
+    expect(() => mergeEinvoiceIds({}, { leitweg: "991-33333TEST-34" })).toThrow(expect.objectContaining({ response: { error: "invalid_tax_id", field: "leitweg" } }));
+    // Sending only Italian keys leaves the Leitweg-ID alone.
+    expect(mergeEinvoiceIds({ leitweg: "991-33333TEST-33" }, { sdi: "abc1234" })).toEqual({ leitweg: "991-33333TEST-33", sdi: "ABC1234" });
+  });
 });

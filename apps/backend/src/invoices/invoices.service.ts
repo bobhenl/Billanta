@@ -8,6 +8,7 @@ import {
   checkInvoiceRequirements,
   documentKeyWrap,
   documentLanguageOf,
+  generateCiiXml,
   generateIsdocXml,
   generateUblInvoiceXml,
   generateXRechnungXml,
@@ -71,7 +72,14 @@ import { buyerDetailsLinkOf, clientPortalLinkOf, invoiceLinkOf, newShortKey } fr
 import { paymentDraftDescriptionAlwaysOf, paymentDraftDescriptionOf } from "../tenants/invoice-form-prefs";
 import { BRAND_CREDIT_TENANT_FIELDS, brandCreditFor, creditLangOf } from "./brand-credit";
 import { EXTRA_FILE_DRAFT, EXTRA_FILE_PREFIX } from "./invoice-pdf-labels";
-import { assertXRechnungCountry, xrechnungInput } from "./xrechnung-input";
+import {
+  assertHybridPdfCountry,
+  assertXRechnungCountry,
+  ciiProfileOf,
+  hybridCiiOptions,
+  leitwegIdFor,
+  xrechnungInput,
+} from "./xrechnung-input";
 import { amountLeftToPay, isRemindableDocument } from "./invoice-reminders.util";
 import { appendNoteLine } from "../bank-reconciliation/payment-note";
 import { assertLegacyCountry, tenantDocumentDefaults, tenantHomeCurrency, tenantHomeCurrencyOf, tenantTaxCountry } from "../tenants/home-currency";
@@ -2772,10 +2780,34 @@ export class InvoicesService {
    * (§ 27 Abs. 38 UStG). `leitwegId` routes it to a public buyer.
    */
   async generateInvoiceXRechnung(db: TenantDb, tenantId: string, invoiceId: string, leitwegId?: string | null): Promise<string> {
-    const { tenant, input, options } = await this.ublInput(db, tenantId, invoiceId);
+    const { tenant, contact, input, options } = await this.ublInput(db, tenantId, invoiceId);
     assertXRechnungCountry(tenant);
-    const x = xrechnungInput(tenant, input, options, leitwegId);
+    const x = xrechnungInput(tenant, input, options, leitwegIdFor(contact, leitwegId));
     return generateXRechnungXml(x.input, x.options);
+  }
+
+  /**
+   * ZUGFeRD 2.x / Factur-X 1.0: the invoice PDF as PDF/A-3 with the CII XML
+   * of the same data embedded, for a company whose pack lists the format.
+   * Since 2025 a German buyer must accept it as an e-invoice
+   * (§ 14 Abs. 1 UStG; BMF letter of 15 October 2024, Rz. 35). The profile
+   * is EN 16931, or XRECHNUNG for a public buyer with a Leitweg-ID.
+   */
+  async generateInvoiceZugferd(
+    db: TenantDb,
+    tenantId: string,
+    invoiceId: string,
+    request: { profile?: string | null; leitwegId?: string | null } = {},
+  ): Promise<{ filename: string; content: Buffer }> {
+    const { invoice, tenant, contact, input, options, lineItems, related } = await this.ublInput(db, tenantId, invoiceId);
+    const flavor = assertHybridPdfCountry(tenant);
+    const leitwegId = leitwegIdFor(contact, request.leitwegId);
+    const profile = ciiProfileOf(request.profile, leitwegId);
+    const x = xrechnungInput(tenant, input, options, leitwegId);
+    const xml = generateCiiXml(x.input, hybridCiiOptions(x.input, x.options, flavor, profile, documentLanguageOf(invoice.language)));
+    const totals = computeVatBreakdown(lineItems, { reverseCharge: invoice.reverseCharge });
+    const content = await this.invoicePdfService.generate(invoice, contact, tenant, lineItems, totals, related, { xml, profile, flavor });
+    return { filename: `${invoiceFileBase(invoice)}.${flavor === "zugferd" ? "zugferd" : "factur-x"}.pdf`, content };
   }
 
   /** The German (BR-DE) pre-flight for the XRechnung export. */
@@ -2785,9 +2817,9 @@ export class InvoicesService {
     invoiceId: string,
     leitwegId?: string | null,
   ): Promise<{ issues: XRechnungIssue[] }> {
-    const { tenant, input, options } = await this.ublInput(db, tenantId, invoiceId);
+    const { tenant, contact, input, options } = await this.ublInput(db, tenantId, invoiceId);
     assertXRechnungCountry(tenant);
-    const x = xrechnungInput(tenant, input, options, leitwegId);
+    const x = xrechnungInput(tenant, input, options, leitwegIdFor(contact, leitwegId));
     return { issues: validateXRechnung(x.input, x.options) };
   }
 

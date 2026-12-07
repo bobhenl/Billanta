@@ -5,6 +5,8 @@ export * from './isdoc-generator.js';
 export * from './ubl-generator.js';
 export * from './ksef-fa3-generator.js';
 export * from './xrechnung.js';
+export * from './cii-generator.js';
+export * from './factur-x.js';
 export * from './sk-einvoicing.js';
 export * from './einvoice-refusal.js';
 export * from './fatturapa-generator.js';

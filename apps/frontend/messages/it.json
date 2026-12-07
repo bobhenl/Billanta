@@ -5859,7 +5859,8 @@
       "markPaidShort": "Pagata",
       "viewPdf": "Apri PDF",
       "previewPdf": "Anteprima PDF (bozza, senza numero e QR di pagamento)",
-      "ksefHint": "La fattura come file FA(3). La carica lei stesso in Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta non la invia a KSeF."
+      "ksefHint": "La fattura come file FA(3). La carica lei stesso in Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta non la invia a KSeF.",
+      "hybridPdfHint": "Il PDF della fattura con l’XML della fattura elettronica (EN 16931) incorporato. Un cliente tedesco lo accetta come fattura elettronica e ne legge i dati in automatico. Profilo XRECHNUNG per gli enti pubblici con Leitweg-ID."
     },
     "confirm": {
       "back": "Indietro",
@@ -16644,7 +16645,10 @@
       "party_is_supplier": "{party} ha la stessa partita IVA del cedente.",
       "party_vat_missing": "{party}: manca la partita IVA (11 cifre).",
       "party_tax_id_missing": "{party}: mancano partita IVA e codice identificativo (CUI)."
-    }
+    },
+    "leitweg": "Leitweg-ID",
+    "leitwegHint": "Il codice con cui un ente o un committente pubblico tedesco riceve le fatture elettroniche (XRechnung, ZUGFeRD). Si trova nel suo ordine. Tra aziende resta vuoto.",
+    "leitwegInvalid": "Il formato o le cifre di controllo di questo Leitweg-ID non sono validi (es. 04011000-1234512345-06)."
   },
   "countrySample": {
     "title": "Modello di fattura per altri paesi",

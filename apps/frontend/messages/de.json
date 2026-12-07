@@ -5859,7 +5859,8 @@
       "markPaidShort": "Bezahlt",
       "viewPdf": "PDF öffnen",
       "previewPdf": "PDF-Vorschau (Entwurf, ohne Nummer und Zahlungs-QR)",
-      "ksefHint": "Die Rechnung als FA(3)-Datei. Sie laden sie selbst in der Aplikacja Podatnika KSeF hoch (Wczytaj fakturę). Billanta sendet sie nicht an KSeF."
+      "ksefHint": "Die Rechnung als FA(3)-Datei. Sie laden sie selbst in der Aplikacja Podatnika KSeF hoch (Wczytaj fakturę). Billanta sendet sie nicht an KSeF.",
+      "hybridPdfHint": "Die Rechnung als PDF mit eingebettetem E-Rechnungs-XML (EN 16931). Kunden in Deutschland nehmen sie als E-Rechnung an und lesen die Daten automatisch ein. Für öffentliche Auftraggeber mit Leitweg-ID im Profil XRECHNUNG."
     },
     "confirm": {
       "back": "Zurück",
@@ -16644,7 +16645,10 @@
       "party_is_supplier": "{party} hat dieselbe USt-IdNr. wie der Lieferant.",
       "party_vat_missing": "{party}: Die USt-IdNr. fehlt (in Italien die 11-stellige Partita IVA).",
       "party_tax_id_missing": "{party}: Weder USt-IdNr. noch Firmennummer (CUI)."
-    }
+    },
+    "leitweg": "Leitweg-ID",
+    "leitwegHint": "Die Kennung, unter der eine Behörde oder ein öffentlicher Auftraggeber E-Rechnungen empfängt (XRechnung, ZUGFeRD). Sie steht in der Bestellung. Zwischen Unternehmen bleibt das Feld leer.",
+    "leitwegInvalid": "Format oder Prüfziffer der Leitweg-ID stimmt nicht (z. B. 04011000-1234512345-06)."
   },
   "countrySample": {
     "title": "Musterrechnung für weitere Länder",

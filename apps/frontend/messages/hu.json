@@ -5859,7 +5859,8 @@
       "markPaidShort": "Kifizetve",
       "viewPdf": "PDF megnyitása",
       "previewPdf": "PDF-előnézet (piszkozat, sorszám és fizetési QR-kód nélkül)",
-      "ksefHint": "A számla FA(3) fájlként. Ön tölti fel az Aplikacja Podatnika KSeF alkalmazásban (Wczytaj fakturę). A Billanta nem küldi el a KSeF-be."
+      "ksefHint": "A számla FA(3) fájlként. Ön tölti fel az Aplikacja Podatnika KSeF alkalmazásban (Wczytaj fakturę). A Billanta nem küldi el a KSeF-be.",
+      "hybridPdfHint": "A számla PDF-je beágyazott e-számla XML-lel (EN 16931). A német vevő e-számlaként fogadja el, és gépi úton beolvassa. Leitweg-ID-vel rendelkező közintézménynek XRECHNUNG profilban."
     },
     "confirm": {
       "back": "Vissza",
@@ -16644,7 +16645,10 @@
       "party_is_supplier": "{party} adószáma megegyezik az eladóéval.",
       "party_vat_missing": "{party}: hiányzik a közösségi adószám (Olaszországban a 11 jegyű Partita IVA).",
       "party_tax_id_missing": "{party}: nincs sem adószám, sem cégazonosító (CUI)."
-    }
+    },
+    "leitweg": "Leitweg-ID",
+    "leitwegHint": "Az azonosító, amelyen egy német hatóság vagy közbeszerző az e-számlákat fogadja (XRechnung, ZUGFeRD). A megrendelésen szerepel. Cégek között üresen marad.",
+    "leitwegInvalid": "A Leitweg-ID formátuma vagy ellenőrző számjegye hibás (pl. 04011000-1234512345-06)."
   },
   "countrySample": {
     "title": "Számlaminta más országokhoz",

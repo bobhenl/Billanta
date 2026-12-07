@@ -39,7 +39,7 @@ export const XRECHNUNG_CUSTOMIZATION_ID = 'urn:cen.eu:en16931:2017#compliant#urn
 
 /** § 19 UStG wording as German invoices print it. */
 export const XRECHNUNG_SMALL_BUSINESS_REASON = 'Kein Ausweis von Umsatzsteuer, da Kleinunternehmer gemäß § 19 UStG';
-const REVERSE_CHARGE_REASON = 'Steuerschuldnerschaft des Leistungsempfängers';
+export const XRECHNUNG_REVERSE_CHARGE_REASON = 'Steuerschuldnerschaft des Leistungsempfängers';
 
 export interface XRechnungOptions extends UblOptions {
   /** The public buyer's Leitweg-ID (BT-10 and the buyer's address under scheme 0204). Optional for B2B. */
@@ -62,6 +62,11 @@ export function isValidLeitwegId(value: string | null | undefined): boolean {
   return rest === 1;
 }
 
+/** A Leitweg-ID as stored and sent: upper case, no spaces. Not checked; see `isValidLeitwegId`. */
+export function normalizeLeitwegId(value: string | null | undefined): string {
+  return (value ?? '').replace(/\s+/g, '').toUpperCase();
+}
+
 function round2(amount: number): number {
   return Math.round((amount + Math.sign(amount) * Number.EPSILON) * 100) / 100;
 }
@@ -77,14 +82,14 @@ const decimal = (value: number) => {
 };
 const percent = (value: number) => String(Math.round(value * 100) / 100);
 
-function vatNumber(party: IsdocParty): string | undefined {
+export function xrechnungVatNumber(party: IsdocParty): string | undefined {
   const raw = party.dic?.replace(/\s+/g, '').toUpperCase();
   if (!raw) return undefined;
   return /^[A-Z]{2}/.test(raw) ? raw : `${party.address.countryCode.toUpperCase()}${raw}`;
 }
 
 /** BT-34 / BT-49: the Peppol VAT scheme when there is one, else the e-mail address. */
-function endpointOf(party: IsdocParty, leitwegId?: string | null): { scheme: string; id: string } | undefined {
+export function xrechnungEndpoint(party: IsdocParty, leitwegId?: string | null): { scheme: string; id: string } | undefined {
   if (leitwegId?.trim()) return { scheme: '0204', id: leitwegId.trim().toUpperCase() };
   return peppolEndpoint(party) ?? (party.email?.trim() ? { scheme: 'EM', id: party.email.trim() } : undefined);
 }
@@ -102,8 +107,8 @@ function addressXml(address: IsdocAddress): string {
 }
 
 function partyXml(party: IsdocParty, opts: { seller: boolean; withVat: boolean; taxNumber?: string | null; leitwegId?: string | null }): string {
-  const endpoint = endpointOf(party, opts.seller ? null : opts.leitwegId);
-  const vat = opts.withVat ? vatNumber(party) : undefined;
+  const endpoint = xrechnungEndpoint(party, opts.seller ? null : opts.leitwegId);
+  const vat = opts.withVat ? xrechnungVatNumber(party) : undefined;
   const taxScheme = (id: string, scheme: string) =>
     `<cac:PartyTaxScheme>${el('cbc:CompanyID', escapeXml(id))}<cac:TaxScheme>${el('cbc:ID', scheme)}</cac:TaxScheme></cac:PartyTaxScheme>`;
   // Seller contact (BG-6) is mandatory in XRechnung; the company name stands in for a missing person.
@@ -149,7 +154,7 @@ function categoryXml(tag: 'cac:TaxCategory' | 'cac:ClassifiedTaxCategory', c: Ca
 }
 
 /** The PaymentMeansCode (BT-81) XRechnung accepts for the method and account at hand. */
-function paymentMeansCode(input: IsdocInvoiceInput, options: XRechnungOptions): string {
+export function xrechnungPaymentMeansCode(input: IsdocInvoiceInput, options: XRechnungOptions): string {
   const other = ublPaymentMeansCode(options.paymentMethod, options.paymentMethodLabel);
   // BR-DE-24: 48 / 54 / 55 need the card's number (BG-18), which we never have.
   if (other === '48') return 'ZZZ';
@@ -174,7 +179,7 @@ export function generateXRechnungXml(input: IsdocInvoiceInput, options: XRechnun
 
   const categoryOf = (ratePercent: number): Category => {
     if (!vatPayer) return { id: 'E', percent: 0, exemption: XRECHNUNG_SMALL_BUSINESS_REASON };
-    if (options.reverseCharge) return { id: 'AE', percent: 0, exemption: REVERSE_CHARGE_REASON };
+    if (options.reverseCharge) return { id: 'AE', percent: 0, exemption: XRECHNUNG_REVERSE_CHARGE_REASON };
     if (ratePercent === 0) return { id: 'Z', percent: 0 };
     return { id: 'S', percent: ratePercent };
   };
@@ -206,7 +211,7 @@ export function generateXRechnungXml(input: IsdocInvoiceInput, options: XRechnun
   const prepaid = round2(Math.max(0, options.prepaidAmount ?? 0));
   const payable = round2(inclusive + rounding - prepaid);
 
-  const code = paymentMeansCode(input, options);
+  const code = xrechnungPaymentMeansCode(input, options);
   const account = input.bankAccount;
   const accountId = code === '58' || code === '30' ? account?.iban?.replace(/\s+/g, '') || account?.accountNumber : undefined;
   const paymentMeans =
@@ -342,23 +347,23 @@ export function validateXRechnung(input: IsdocInvoiceInput, options: XRechnungOp
   else if ((supplier.phone.match(/\d/g) ?? []).length < 3) add('BR-DE-27', 'supplier', 'phoneInvalid', 'warning');
   if (!supplier.email?.trim()) add('BR-DE-7', 'supplier', 'emailMissing');
   else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(supplier.email.trim())) add('BR-DE-28', 'supplier', 'emailInvalid', 'warning');
-  if (!endpointOf(supplier)) add('BT-34', 'supplier', 'endpointMissing');
-  if (!endpointOf(customer, options.leitwegId)) add('BT-49', 'customer', 'endpointMissing');
+  if (!xrechnungEndpoint(supplier)) add('BT-34', 'supplier', 'endpointMissing');
+  if (!xrechnungEndpoint(customer, options.leitwegId)) add('BT-49', 'customer', 'endpointMissing');
 
-  const sellerVat = vatPayer && supplier.isVatPayer !== false ? vatNumber(supplier) : undefined;
+  const sellerVat = vatPayer && supplier.isVatPayer !== false ? xrechnungVatNumber(supplier) : undefined;
   if (!sellerVat && !options.sellerTaxNumber?.trim()) add('BR-DE-16', 'supplier', 'taxIdMissing');
   // BR-CO-26: the buyer finds the seller by its register number or VAT ID; a Steuernummer does not count.
   if (!supplier.ico?.trim() && !sellerVat) add('BR-CO-26', 'supplier', 'sellerIdMissing');
   if (vatPayer && !options.reverseCharge && !sellerVat && input.lineItems.some((l) => l.vatRatePercent > 0)) add('BR-S-02', 'supplier', 'vatMissing');
   if (vatPayer && options.reverseCharge && !sellerVat) add('BR-AE-02', 'supplier', 'vatMissing');
-  if (vatPayer && options.reverseCharge && !vatNumber(customer)) add('BR-AE-02', 'customer', 'vatMissing');
+  if (vatPayer && options.reverseCharge && !xrechnungVatNumber(customer)) add('BR-AE-02', 'customer', 'vatMissing');
 
   if (options.leitwegId?.trim() && !isValidLeitwegId(options.leitwegId)) add('BR-DE-15', 'document', 'leitwegIdInvalid');
   if (!input.lineItems?.length) add('BR-16', 'lines', 'noLines');
   else if (input.lineItems.some((l) => !l.description?.trim())) add('BR-25', 'lines', 'lineNameMissing', 'warning');
   if (options.documentType === 'credit_note' && !options.precedingInvoice?.number) add('BT-25', 'document', 'precedingMissing', 'warning');
 
-  const code = paymentMeansCode(input, options);
+  const code = xrechnungPaymentMeansCode(input, options);
   // BR-DE-23: a credit transfer (30 / 58) must name the account it goes to.
   if ((code === '30' || code === '58') && !input.bankAccount?.iban && !input.bankAccount?.accountNumber) add('BR-DE-23', 'payment', 'noAccount');
   return issues;

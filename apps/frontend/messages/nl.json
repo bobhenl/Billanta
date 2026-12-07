@@ -5859,7 +5859,8 @@
       "markPaidShort": "Betaald",
       "viewPdf": "PDF openen",
       "previewPdf": "PDF-voorbeeld (concept, zonder nummer en betaal-QR)",
-      "ksefHint": "De factuur als FA(3)-bestand. U uploadt het zelf in Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta verstuurt het niet naar KSeF."
+      "ksefHint": "De factuur als FA(3)-bestand. U uploadt het zelf in Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta verstuurt het niet naar KSeF.",
+      "hybridPdfHint": "De factuur-pdf met de XML van de e-factuur (EN 16931) erin. Een Duitse klant accepteert hem als e-factuur en leest de gegevens automatisch in. Profiel XRECHNUNG voor overheidsklanten met een Leitweg-ID."
     },
     "confirm": {
       "back": "Terug",
@@ -16644,7 +16645,10 @@
       "party_is_supplier": "{party} heeft hetzelfde btw-nummer als de leverancier.",
       "party_vat_missing": "{party}: het btw-nummer ontbreekt (in Italië de 11-cijferige Partita IVA).",
       "party_tax_id_missing": "{party}: geen btw-nummer en geen bedrijfsnummer (CUI)."
-    }
+    },
+    "leitweg": "Leitweg-ID",
+    "leitwegHint": "De code waaronder een Duitse overheidsinstantie e-facturen ontvangt (XRechnung, ZUGFeRD). Hij staat op de bestelling. Tussen bedrijven blijft dit leeg.",
+    "leitwegInvalid": "Deze Leitweg-ID heeft een ongeldig formaat of ongeldige controlecijfers (bijv. 04011000-1234512345-06)."
   },
   "countrySample": {
     "title": "Voorbeeldfactuur voor andere landen",

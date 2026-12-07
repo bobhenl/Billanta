@@ -5859,7 +5859,8 @@
       "markPaidShort": "Оплачено",
       "viewPdf": "Відкрити PDF",
       "previewPdf": "Попередній перегляд PDF (чернетка, без номера і QR-коду для оплати)",
-      "ksefHint": "Рахунок як файл FA(3). Ви самі завантажуєте його в Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta не надсилає його до KSeF."
+      "ksefHint": "Рахунок як файл FA(3). Ви самі завантажуєте його в Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta не надсилає його до KSeF.",
+      "hybridPdfHint": "PDF рахунку з вбудованим XML електронного рахунку (EN 16931). Німецький покупець приймає його як електронний рахунок і зчитує дані автоматично. Для державного замовника з Leitweg-ID – у профілі XRECHNUNG."
     },
     "confirm": {
       "back": "Назад",
@@ -16644,7 +16645,10 @@
       "party_is_supplier": "{party} має той самий номер ПДВ, що й постачальник.",
       "party_vat_missing": "{party}: бракує номера ПДВ (в Італії 11-значна Partita IVA).",
       "party_tax_id_missing": "{party}: немає ні номера ПДВ, ні номера компанії (CUI)."
-    }
+    },
+    "leitweg": "Leitweg-ID",
+    "leitwegHint": "Ідентифікатор, за яким німецька установа або державний замовник отримує електронні рахунки (XRechnung, ZUGFeRD). Він є в замовленні. Для компаній поле лишається порожнім.",
+    "leitwegInvalid": "Leitweg-ID має неправильний формат або контрольні цифри (напр. 04011000-1234512345-06)."
   },
   "countrySample": {
     "title": "Зразок рахунку для інших країн",

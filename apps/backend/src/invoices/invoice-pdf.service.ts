@@ -29,6 +29,7 @@ import {
   renderInvoicePdf,
   renderLetterPdf,
   type HomeCurrency,
+  type HybridInvoiceAttachment,
   type InvoicePdfModel,
   type PdfFonts,
   type SealedPdfAmounts,
@@ -395,6 +396,7 @@ export class InvoicePdfService {
     lineItems: LineItemRow[],
     totals: InvoiceVatBreakdown,
     related: RelatedDocument = null,
+    hybrid?: HybridInvoiceAttachment,
   ): Promise<Buffer> {
     // Důvěrný režim: the server can't read the text, and must not print ciphertext instead.
     // The browser draws those from buildModel with the vault key. An encrypted buyer
@@ -403,7 +405,7 @@ export class InvoicePdfService {
     // Category "amounts": the plain columns hold placeholders, so a server PDF would print zeros.
     assertAmountsReadable(invoice);
     const model = await this.buildModel(invoice, contact, tenant, lineItems, totals, related);
-    const pdf = await renderInvoicePdf(PDFDocument, model, FONTS);
+    const pdf = await renderInvoicePdf(PDFDocument, model, FONTS, hybrid);
     return Buffer.from(pdf.buffer, pdf.byteOffset, pdf.byteLength);
   }
 

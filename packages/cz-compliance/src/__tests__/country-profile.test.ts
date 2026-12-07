@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  buyerHasLeitwegId,
   countryFeatures,
   countryHolidayOn,
   enabledCountries,
@@ -44,11 +45,22 @@ describe('features', () => {
   it('keeps CZ/SK-only features to CZ and SK', () => {
     expect(countryFeatures('CZ')).toMatchObject({ registryLookup: true, vatFilings: true, isdoc: true, eet: true, dataBox: true });
     expect(countryFeatures('SK')).toMatchObject({ registryLookup: true, vatFilings: true, isdoc: true, eet: false, dataBox: false });
-    // DE has only its own reviewed tax calendar.
-    expect(Object.entries(countryFeatures('DE')).every(([k, v]) => v === (k === 'packTaxCalendar'))).toBe(true);
+    // DE has its own reviewed tax calendar and its e-invoice formats, none of the CZ/SK features.
+    const de = countryFeatures('DE');
+    expect(Object.entries(de).every(([k, v]) => (k === 'hybridPdf' ? v === 'zugferd' : v === (k === 'packTaxCalendar' || k === 'xrechnung')))).toBe(true);
     expect(countryFeatures('PL')).toMatchObject({ ksefFile: true, isdoc: false });
     expect(countryFeatures('CZ').ksefFile).toBe(false);
     expect(countryFeatures('HU').ksefFile).toBe(false);
+  });
+
+  it('derives XRechnung and the hybrid PDF from the pack formats', () => {
+    expect(countryFeatures('DE')).toMatchObject({ xrechnung: true, hybridPdf: 'zugferd' });
+    expect(countryFeatures('FR')).toMatchObject({ xrechnung: false, hybridPdf: 'facturx' });
+    for (const code of ['CZ', 'SK', 'PL', 'AT', 'IT']) expect(countryFeatures(code)).toMatchObject({ xrechnung: false, hybridPdf: null });
+    expect(buyerHasLeitwegId('de')).toBe(true);
+    expect(buyerHasLeitwegId('AT')).toBe(false);
+    expect(buyerHasLeitwegId('CZ')).toBe(false);
+    expect(buyerHasLeitwegId(null)).toBe(false);
   });
 });
 

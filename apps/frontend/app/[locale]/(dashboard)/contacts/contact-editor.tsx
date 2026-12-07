@@ -5,7 +5,7 @@ import { RegistryPicker, useCompanyRegistry } from '@/components/registry-picker
 import { Typeahead, type TypeaheadGroup } from '@/components/typeahead';
 import { type FormEvent, useEffect, useState, useTransition } from 'react';
 import { BadgeCheck, Building2, ChevronDown, Loader2, LockKeyhole, RefreshCw, User } from 'lucide-react';
-import { isLegacyCountry, isSealed, taxIdLabel } from '@faktur/cz-compliance';
+import { buyerHasLeitwegId, isLegacyCountry, isSealed, isValidLeitwegId, normalizeLeitwegId, taxIdLabel } from '@faktur/cz-compliance';
 import { useVault } from '@/components/vault/vault-provider';
 import { contactIsSealed, contactsConfidential, openContact, sealContact, sealsContacts } from '@/lib/vault/contacts';
 import { useLocale, useTranslations } from 'next-intl';
@@ -45,7 +45,12 @@ const EMPTY: ContactInput = {
 
 type EInvoiceIds = NonNullable<ContactInput['taxIds']>;
 
-const pickEinvoiceIds = (ids: Record<string, string> | null | undefined): EInvoiceIds => ({ tax: ids?.tax ?? '', sdi: ids?.sdi ?? '', pec: ids?.pec ?? '' });
+const pickEinvoiceIds = (ids: Record<string, string> | null | undefined): EInvoiceIds => ({
+  tax: ids?.tax ?? '',
+  sdi: ids?.sdi ?? '',
+  pec: ids?.pec ?? '',
+  leitweg: ids?.leitweg ?? ''
+});
 
 // The stored tax_ids are edited through their own state (einvoiceIds), not the form.
 function formOf<T extends { taxIds?: unknown }>(contact: T) {
@@ -187,6 +192,13 @@ export function ContactEditor({
     event.preventDefault();
     const clean = (v: string | null | undefined) => (v && v.trim() ? v.trim() : null);
     const person = form.isPerson === true;
+    const leitwegOffered = buyerHasLeitwegId(buyerCountry);
+    const leitweg = normalizeLeitwegId(einvoiceIds.leitweg);
+    // Checked here too, so the toast can name the field; the backend refuses it anyway.
+    if (leitwegOffered && leitweg && !isValidLeitwegId(leitweg)) {
+      toast({ text: tEInvoice('leitwegInvalid'), tone: 'err' });
+      return;
+    }
     const input: ContactInput = {
       legalName: (form.legalName ?? '').trim(),
       // A private person has no IČO/DIČ – drop whatever was typed before switching.
@@ -207,6 +219,8 @@ export function ContactEditor({
       ...(buyerCountry === 'IT' && {
         taxIds: { tax: (einvoiceIds.tax ?? '').trim(), sdi: (einvoiceIds.sdi ?? '').trim(), pec: (einvoiceIds.pec ?? '').trim() }
       }),
+      // A public buyer's Leitweg-ID (XRechnung / ZUGFeRD BT-10), where the buyer's pack uses it.
+      ...(leitwegOffered && { taxIds: { leitweg } }),
       ...(aresVerified !== undefined && { aresVerified })
     };
     // POST's schema has no nullable ico/dic/email – omit empty ones there.
@@ -494,6 +508,20 @@ export function ContactEditor({
               <input type="email" className={field} maxLength={256} value={einvoiceIds.pec ?? ''} onChange={setEinvoiceId('pec')} />
             </label>
           </fieldset>
+        )}
+        {buyerHasLeitwegId(buyerCountry) && !form.isPerson && (
+          <label className="block sm:col-span-2">
+            <span className={label}>
+              <InfoHint hint={tEInvoice('leitwegHint')}>{tEInvoice('leitweg')}</InfoHint>
+            </span>
+            <input
+              className={cn(field, 'uppercase')}
+              maxLength={60}
+              placeholder="04011000-1234512345-06"
+              value={einvoiceIds.leitweg ?? ''}
+              onChange={setEinvoiceId('leitweg')}
+            />
+          </label>
         )}
         <details open={hasExtra} className="group sm:col-span-2">
           <summary className="inline-flex cursor-pointer list-none items-center gap-1 text-sm font-semibold text-primary [&::-webkit-details-marker]:hidden">

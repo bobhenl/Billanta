@@ -77,7 +77,8 @@ CZ/SK and is only used by CZ/SK code paths.
 - PDF and e-mail placeholders: numbers and dates follow the document language
   (`common/doc-format.ts`, `DOCUMENT_INTL_LOCALE`: cs-CZ, sk-SK, en-GB with
   "5 Oct 2026", de-DE "05.10.2026", fr-FR "05/10/2026", hu-HU "2026. 10. 05."…).
-- XRechnung 3.0 (UBL) download for a company taxed in Germany (below).
+- XRechnung 3.0 (UBL) download for a company taxed in Germany, and the
+  ZUGFeRD / Factur-X hybrid PDF where the pack lists it (DE, FR; below).
 - Public profile orders are priced in the home currency of the tax country
   (`get_public_profile` returns `tax_country`; it falls back to the address
   until `rls-policies.sql` is re-applied on deploy).
@@ -187,7 +188,7 @@ Computed from the pack data (`einvoicing` mandates in force for B2B/B2C,
 |---|---|
 | AT | No B2B mandate before ViDA. The recipient UID above 10 000 EUR gross is checked (warning). |
 | CY, MT | No mandate. Wording of the small-business note is ours. |
-| DE | German PDF and e-mails. XRechnung 3.0 download covers the e-invoice duty from 2027-01-01 (turnover > 800 000 EUR) and 2028 (all); ZUGFeRD and sending through a portal are not built (below). Regional holidays missing. |
+| DE | German PDF and e-mails. XRechnung 3.0 and ZUGFeRD (PDF/A-3) downloads cover the e-invoice duty from 2027-01-01 (turnover > 800 000 EUR) and 2028 (all); Leitweg-ID on contacts for public buyers. Sending through a portal is not built (below). Regional holidays missing. |
 | DK | No sending mandate; the bookkeeping act wants a registered digital bookkeeping system (turnover > 300 000 DKK) – Billanta is not registered, so it is invoicing only. |
 | EE, FI, IE, LV, LU, NL, SE | No mandate in force (LV, LU from 2028, NL 2030). LT also fine for invoicing; i.SAF reporting stays with the accountant. |
 | GB | Invoicing fine; MTD VAT returns need HMRC recognition (not offered). |
@@ -285,17 +286,41 @@ Billanta builds the file (Italy, Romania).
   ZZZ), BT-34/BT-49 electronic addresses (VAT scheme, Leitweg-ID under 0204,
   else e-mail under EM), BT-72 Leistungsdatum, Kleinunternehmer as category E
   with the § 19 UStG reason. `GET /invoices/:id/xrechnung/check` lists what is
-  missing. Leitweg-ID: `?leitweg_id=` (checked with MOD 97-10); the
-  dashboard has no field for it yet, B2B does not need it.
+  missing.
+- **Leitweg-ID** (BT-10, the routing ID of a public buyer): stored on the
+  contact in `contacts.tax_ids.leitweg` (jsonb, no migration), entered in the
+  contact form for a buyer whose pack lists XRechnung (`buyerHasLeitwegId`).
+  Format and MOD 97-10 check digits per the KoSIT Formatspezifikation 2.0
+  (`isValidLeitwegId`), 400 `invalid_tax_id` with `field: "leitweg"`.
+  XRechnung and ZUGFeRD use it unless `?leitweg_id=` overrides it per order.
+- **ZUGFeRD / Factur-X** (done): "ZUGFeRD PDF" (DE) / "Factur-X PDF" (FR) in
+  the More menu, `GET /invoices/:id/zugferd?profile=en16931|xrechnung`,
+  offered where the company's pack lists `zugferd` / `facturx`
+  (`countryFeatures().hybridPdf`). The invoice PDF is written as PDF/A-3b
+  (pdfkit 0.15 `subset: 'PDF/A-3b'`: sRGB output intent, embedded fonts,
+  pdfaid XMP) with the CII XML embedded (`/AF`, AFRelationship
+  `Alternative` for ZUGFeRD, `Data` for Factur-X) and the Factur-X XMP
+  extension schema (`cz-compliance/src/factur-x.ts`). The XML comes from
+  `generateCiiXml` (`cii-generator.ts`, UN/CEFACT CII D16B) in two profiles:
+  EN 16931 (`factur-x.xml`) and XRECHNUNG (`xrechnung.xml`, the default
+  when there is a Leitweg-ID). No new dependency.
+- **Validation**: `validate:peppol` (CI) also runs `validation/cii.validation.ts`:
+  seven German CII fixtures (both profiles, Leitweg-ID, Kleinunternehmer,
+  reverse charge to AT, discount and prepayment, credit note) against the
+  CII D16B XSD, the CEN EN 16931 CII schematron 1.3.17 and the KoSIT
+  XRechnung CII schematron 2.6.0 (XRechnung 3.0.2), with negative controls.
+  The XSD is vendored in `cz-compliance/schemas/cii-d16b` (UN/CEFACT
+  licence, see its README) and checked in the backend tests too.
 - Sources: KoSIT "Spezifikation XRechnung 3.0" and the Leitweg-ID
-  Formatspezifikation 2.0 (https://xeinkauf.de/xrechnung/), § 27 Abs. 38
-  UStG, BMF-Schreiben zur E-Rechnung of 15 October 2024.
-- **Not done**: the KoSIT validator (schematron) is not run in CI as the
-  Peppol one is; add it to `validation/` next. ZUGFeRD / Factur-X needs a
-  PDF/A-3 file with the CII XML embedded and Factur-X XMP metadata; pdfkit
-  can attach files but does not produce PDF/A-3 conformance (output intent,
-  embedded ICC profile, XMP), and there is no CII generator yet – a
-  follow-up, possibly with a new dependency. B2G portals (ZRE, OZG-RE) need
+  Formatspezifikation 2.0 (https://xeinkauf.de/xrechnung/), ZUGFeRD 2.x /
+  Factur-X 1.0 (FeRD, https://www.ferd-net.de/), § 14, § 14a, § 13b,
+  § 19 and § 27 Abs. 38 UStG, § 33 UStDV, BMF-Schreiben zur E-Rechnung of
+  15 October 2024.
+- **Not done**: no veraPDF / Mustang check of the PDF/A-3 file in CI (it
+  would need another download); the PDF/A structure is covered by backend
+  tests only. A CMYK JPEG logo would break PDF/A (sRGB output intent). The
+  French BR-FR rules of Factur-X are not checked. The UBL XRechnung is not
+  yet run through the KoSIT UBL schematron. B2G portals (ZRE, OZG-RE) need
   an account per sending company.
 
 ### Poland – KSeF

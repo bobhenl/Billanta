@@ -67,6 +67,24 @@ describe('DE', () => {
       expect.arrayContaining(['b2b:2025-01-01', 'b2b:2027-01-01', 'b2b:2028-01-01']),
     );
   });
+
+  it('writes the § 14a Abs. 5 / § 19 notes and the § 33 UStDV Kleinbetragsrechnung limits', () => {
+    expect(DE.indirectTax.reverseChargeNote?.domestic?.de).toBe('Steuerschuldnerschaft des Leistungsempfängers');
+    expect(DE.indirectTax.reverseChargeNote?.crossBorder?.de).toBe('Steuerschuldnerschaft des Leistungsempfängers');
+    expect(DE.indirectTax.smallBusiness?.invoiceNote.de).toMatch(/§ 19 UStG/);
+    expect(DE.indirectTax.smallBusiness?.threshold).toBe(25_000);
+    expect(DE.invoice.simplifiedThreshold).toEqual({ amount: 250, currency: 'EUR' });
+    // Below EUR 250 the buyer, the tax number, the number and the supply date may go (§ 33 UStDV)…
+    const simplified = DE.invoice.requirements.filter((r) => r.when === 'above_simplified_threshold').map((r) => r.field);
+    expect(simplified).toEqual(expect.arrayContaining(['customer_name', 'supplier_vat_id', 'invoice_number', 'supply_date']));
+    // …but never the supplier, the date, what was supplied, the rate and the gross total.
+    const always = DE.invoice.requirements.filter((r) => !r.when).map((r) => r.field);
+    expect(always).toEqual(expect.arrayContaining(['supplier_name', 'supplier_address', 'issue_date', 'line_description', 'tax_rate_per_line', 'total_with_tax']));
+  });
+
+  it('offers XRechnung and ZUGFeRD for every scope', () => {
+    for (const mandate of DE.einvoicing) expect(mandate.formats).toEqual(expect.arrayContaining(['xrechnung', 'zugferd']));
+  });
 });
 
 describe('AT', () => {

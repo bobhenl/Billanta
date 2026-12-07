@@ -1,3 +1,4 @@
+import { inflateSync } from "node:zlib";
 import PDFDocument from "pdfkit";
 import QRCode from "qrcode";
 import { generateDataKey, open, openInvoicePdfModel, renderInvoicePdf, seal } from "@faktur/cz-compliance";
@@ -695,5 +696,64 @@ describe("a company of a pack country (DE)", () => {
     const lines = await supplierTexts(model({}, tenant, deBuyer()));
     expect(lines).toContain("No VAT charged – small business exemption under § 19 UStG.");
     expect(lines).not.toContain("Not a VAT payer");
+  });
+});
+
+/** The PDF's object text plus every compressed stream inflated. */
+function pdfText(pdf: Buffer): string {
+  const body = pdf.toString("latin1");
+  const parts = [body];
+  const re = /stream\r?\n/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(body))) {
+    const start = m.index + m[0].length;
+    const end = body.indexOf("endstream", start);
+    if (end < 0) break;
+    try {
+      parts.push(inflateSync(pdf.subarray(start, end)).toString("utf8"));
+    } catch {
+      // An uncompressed stream (the XMP) is already in `body`.
+    }
+  }
+  return parts.join("\n");
+}
+
+describe("InvoicePdfService hybrid PDF (ZUGFeRD / Factur-X)", () => {
+  const service = new InvoicePdfService();
+  const lineItems = makeLineItems();
+  const totals = computeVatBreakdown(lineItems);
+  const xml = '<?xml version="1.0" encoding="UTF-8"?><rsm:CrossIndustryInvoice xmlns:rsm="urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100"/>';
+
+  it("writes PDF/A-3b with the XML embedded and the ZUGFeRD XMP", async () => {
+    const pdf = await service.generate(makeInvoice(), makeContact(), makeTenant(), lineItems, totals, null, { xml, profile: "xrechnung", flavor: "zugferd" });
+    const text = pdfText(pdf);
+    expect(text).toContain("/AF");
+    expect(text).toContain("/EmbeddedFile");
+    expect(text).toContain("/AFRelationship /Alternative");
+    expect(text).toContain("(xrechnung.xml)");
+    expect(text).toContain("rsm:CrossIndustryInvoice");
+    expect(text).toMatch(/<pdfaid:part>3<\/pdfaid:part>/);
+    expect(text).toMatch(/<pdfaid:conformance>B<\/pdfaid:conformance>/);
+    expect(text).toContain("urn:factur-x:pdfa:CrossIndustryDocument:invoice:1p0#");
+    expect(text).toMatch(/<fx:ConformanceLevel>XRECHNUNG<\/fx:ConformanceLevel>/);
+    expect(text).toContain("/OutputIntents");
+    // PDF/A: Info Producer and XMP pdf:Producer must agree.
+    // pdfkit writes the Info strings as indirect objects: "/Producer 9 0 R" … "9 0 obj\n(PDFKit)".
+    const ref = /\/Producer (\d+) 0 R/.exec(text)?.[1];
+    const producer = ref && new RegExp(`\\n${ref} 0 obj\\n\\(([^)]*)\\)`).exec(text)?.[1];
+    expect(producer).toBeTruthy();
+    expect(text).toContain(`<pdf:Producer>${producer}</pdf:Producer>`);
+  });
+
+  it("marks Factur-X data as /Data with the EN 16931 level, and a plain PDF stays plain", async () => {
+    const pdf = await service.generate(makeInvoice(), makeContact(), makeTenant(), lineItems, totals, null, { xml, profile: "en16931", flavor: "facturx" });
+    const text = pdfText(pdf);
+    expect(text).toContain("/AFRelationship /Data");
+    expect(text).toContain("(factur-x.xml)");
+    expect(text).toMatch(/<fx:ConformanceLevel>EN 16931<\/fx:ConformanceLevel>/);
+
+    const plain = pdfText(await service.generate(makeInvoice(), makeContact(), makeTenant(), lineItems, totals));
+    expect(plain).not.toContain("/EmbeddedFile");
+    expect(plain).not.toContain("pdfaid:part");
   });
 });

@@ -5859,7 +5859,8 @@
       "markPaidShort": "Uhradené",
       "viewPdf": "Otvoriť PDF",
       "previewPdf": "Náhľad PDF (koncept, bez čísla a QR platby)",
-      "ksefHint": "Súbor faktúry v štruktúre FA(3). Nahráte ho sami v aplikácii Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta ho do KSeF neodosiela."
+      "ksefHint": "Súbor faktúry v štruktúre FA(3). Nahráte ho sami v aplikácii Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta ho do KSeF neodosiela.",
+      "hybridPdfHint": "PDF faktúry s vloženým XML e-faktúry (EN 16931). Nemecký odberateľ ho prijme ako e-faktúru a strojovo si ho načíta. Pre úrad s Leitweg-ID vo variante XRECHNUNG."
     },
     "confirm": {
       "back": "Späť",
@@ -16795,7 +16796,10 @@
       "party_is_supplier": "{party} má rovnaké IČ DPH ako dodávateľ.",
       "party_vat_missing": "{party}: chýba IČ DPH (v Taliansku 11-miestna Partita IVA).",
       "party_tax_id_missing": "{party}: chýba IČ DPH aj IČO (CUI)."
-    }
+    },
+    "leitweg": "Leitweg-ID",
+    "leitwegHint": "Identifikátor, cez ktorý nemecký úrad alebo verejný obstarávateľ prijíma e-faktúry (XRechnung, ZUGFeRD). Nájdete ho v objednávke. Medzi firmami sa nevypĺňa.",
+    "leitwegInvalid": "Leitweg-ID nemá platný formát alebo kontrolné číslice (napr. 04011000-1234512345-06)."
   },
   "countrySample": {
     "title": "Vzor faktúry pre ďalšie krajiny",

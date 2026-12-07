@@ -5859,7 +5859,8 @@
       "markPaidShort": "Uhrazeno",
       "viewPdf": "Otevřít PDF",
       "previewPdf": "Náhled PDF (koncept, bez čísla a QR platby)",
-      "ksefHint": "Soubor faktury ve struktuře FA(3). Nahrajete ho sami v Aplikaci Podatnika KSeF (Wczytaj fakturę). Billanta ho do KSeF neodesílá."
+      "ksefHint": "Soubor faktury ve struktuře FA(3). Nahrajete ho sami v Aplikaci Podatnika KSeF (Wczytaj fakturę). Billanta ho do KSeF neodesílá.",
+      "hybridPdfHint": "PDF faktury s vloženým XML e-faktury (EN 16931). Německý odběratel ho přijme jako e-fakturu a strojově si ho načte. Pro úřad s Leitweg-ID ve variantě XRECHNUNG."
     },
     "confirm": {
       "back": "Zpět",
@@ -16793,7 +16794,10 @@
       "party_is_supplier": "{party} má stejné DIČ jako dodavatel.",
       "party_vat_missing": "{party}: chybí DIČ (v Itálii 11místná Partita IVA).",
       "party_tax_id_missing": "{party}: chybí DIČ i IČO (CUI)."
-    }
+    },
+    "leitweg": "Leitweg-ID",
+    "leitwegHint": "Identifikátor, přes který německý úřad nebo veřejný zadavatel přijímá e-faktury (XRechnung, ZUGFeRD). Najdete ho v objednávce. Mezi firmami se nevyplňuje.",
+    "leitwegInvalid": "Leitweg-ID nemá platný formát nebo kontrolní číslice (např. 04011000-1234512345-06)."
   },
   "countrySample": {
     "title": "Vzor faktury pro další země",
