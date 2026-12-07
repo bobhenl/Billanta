@@ -95,6 +95,7 @@ import { MeNewsletterController } from "./newsletter/newsletter.controller";
 import { AccountantDirectoryModule } from "./accountant-directory/accountant-directory.module";
 import { AccountantListingController } from "./accountant-directory/accountant-listing.controller";
 import { LegislationModule } from "./legislation/legislation.module";
+import { IndexNowModule } from "./indexnow/indexnow.module";
 import { FormSchemasModule } from "./form-schemas/form-schemas.module";
 import { ReferralsController } from "./referrals/referrals.controller";
 import { ReferralsModule } from "./referrals/referrals.module";
@@ -196,6 +197,8 @@ import { ReferralsModule } from "./referrals/referrals.module";
     AccountantDirectoryModule,
     // Weekly check of the official tax form and minimum pages; alerts for staff (no tenant context).
     LegislationModule,
+    // Reports new and changed sitemap URLs to IndexNow (Bing, Yandex, Seznam); off unless INDEXNOW_ENABLED.
+    IndexNowModule,
     // Daily check of the EPO form XSDs; blocks a form our export no longer passes (no tenant context).
     FormSchemasModule,
     // Public demo playground: start, seed and the 15-minute cleanup (no tenant context).

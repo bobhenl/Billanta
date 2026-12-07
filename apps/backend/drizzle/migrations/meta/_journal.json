@@ -967,6 +967,13 @@
       "when": 1793606000000,
       "tag": "0148_account_email_verify",
       "breakpoints": true
+    },
+    {
+      "idx": 139,
+      "version": "7",
+      "when": 1793606100000,
+      "tag": "0149_indexnow_sent",
+      "breakpoints": true
     }
   ]
 }

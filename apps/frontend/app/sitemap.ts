@@ -14,6 +14,7 @@ import { CHANGELOG_PATH, changelogSitemapPages } from '@/lib/changelog-pages';
 import { landingCountries } from '@/lib/open-countries';
 import { getAllMunicipalities, isIndexedMunicipality, municipalityLocale } from '@/lib/municipalities';
 import { SITE_URL } from '@/lib/site';
+import { demoEnabled } from '@/lib/demo';
 import { SWITCH_BRANDS } from '@/lib/switch';
 
 import { fetchAccountants } from '@/lib/accountant-directory';
@@ -43,6 +44,7 @@ import { cryptoCountrySitemapEntries } from '@/lib/crypto-tax';
 const URLS_PER_SHARD = 2000;
 
 const ACCOUNTANTS_PATH = '/accountants';
+const DEMO_PATH = '/demo';
 
 interface UrlEntry {
   path: string; // locale-less path, e.g. "/" or "/invoicing/valtice"
@@ -80,7 +82,7 @@ const STATIC_ENTRIES: UrlEntry[] = [
   { path: '/features', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/create-invoice', changeFrequency: 'monthly', priority: 0.9 },
   { path: '/dictate-invoice', changeFrequency: 'monthly', priority: 0.7 },
-  { path: '/demo', changeFrequency: 'monthly', priority: 0.9 },
+  { path: DEMO_PATH, changeFrequency: 'monthly', priority: 0.9 },
   { path: '/your-first-invoice', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/invoicing-for-beginners', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/invoicing-for-advanced', changeFrequency: 'monthly', priority: 0.7 },
@@ -190,6 +192,9 @@ export default async function sitemap({ id }: { id: number }): Promise<MetadataR
   if (slice.some((e) => e.path === ACCOUNTANTS_PATH) && (await fetchAccountants()).length === 0) {
     slice = slice.filter((e) => e.path !== ACCOUNTANTS_PATH);
   }
+  // With the demo off, /demo redirects to /signup (demo/page.tsx), and a
+  // sitemap must not nominate a redirect. Same post-slice filter as above.
+  if (!demoEnabled()) slice = slice.filter((e) => e.path !== DEMO_PATH);
 
   return [...slice.map(({ path, locale, locales, changeFrequency, priority }) => {
     const languages: Record<string, string> = {};

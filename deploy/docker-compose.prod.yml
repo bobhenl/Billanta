@@ -72,6 +72,9 @@ services:
       # Dashboard voice notes; only answers when the `ai` profile is up and
       # AI_SERVICE_INTERNAL_TOKEN is set in .env.
       AI_SERVICE_URL: http://ai-service:8000
+      # IndexNow reads the sitemaps straight from the frontend, not through
+      # Cloudflare; only used when INDEXNOW_ENABLED is on (docs/indexnow.md).
+      INDEXNOW_SITEMAP_ORIGIN: http://frontend:3000
     ports:
       - "127.0.0.1:3111:3000"
     depends_on:
