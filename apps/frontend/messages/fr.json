@@ -3872,6 +3872,10 @@
         "buyer_details_request": {
           "label": "Demande d’informations",
           "hint": "Un lien où le client renseigne lui-même ses informations de facturation."
+        },
+        "email_verify": {
+          "label": "Confirmation de l’adresse e-mail",
+          "hint": "Le lien qui confirme votre adresse après l’inscription."
         }
       },
       "quiet": {
@@ -5799,7 +5803,9 @@
     "saved": "Enregistré",
     "emailChanged": "Votre adresse e-mail a été modifiée. La prochaine fois, connectez-vous avec la nouvelle adresse.",
     "emailChangeTaken": "Entre-temps, cette adresse a été prise par un autre compte.",
-    "emailChangeInvalid": "Le lien est invalide ou a expiré. Demandez à nouveau la modification."
+    "emailChangeInvalid": "Le lien est invalide ou a expiré. Demandez à nouveau la modification.",
+    "emailVerified": "Adresse e-mail confirmée. Merci !",
+    "emailVerifyInvalid": "Le lien est invalide ou a expiré. Demandez-en un nouveau depuis le tableau de bord."
   },
   "doc": {
     "detailTitle": "Détail du document",
@@ -17871,5 +17877,17 @@
     "failed": "La vérification que vous n’êtes pas un robot a échoué. Veuillez réessayer.",
     "pending": "La vérification que vous n’êtes pas un robot est encore en cours. Patientez un instant et renvoyez.",
     "required": "Après plusieurs tentatives échouées, confirmez que vous n’êtes pas un robot et reconnectez-vous."
+  },
+  "emailVerify": {
+    "title": "Confirmez votre adresse e-mail",
+    "body": "Nous avons envoyé un lien à {email}. Cliquez dessus pour confirmer que cette adresse vous appartient. En attendant, votre compte fonctionne normalement.",
+    "resend": "Renvoyer le lien",
+    "sending": "Envoi…",
+    "resent": "Lien envoyé",
+    "sent": "Nous avons envoyé un nouveau lien à {email}.",
+    "alreadyVerified": "Votre adresse e-mail est déjà confirmée.",
+    "rateLimited": "Trop de liens envoyés. Réessayez dans une heure.",
+    "failed": "Impossible d’envoyer le lien. Réessayez plus tard.",
+    "dismiss": "Fermer"
   }
 }

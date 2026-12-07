@@ -3872,6 +3872,10 @@
         "buyer_details_request": {
           "label": "Solicitud de datos",
           "hint": "Un enlace donde el cliente rellena sus propios datos de facturación."
+        },
+        "email_verify": {
+          "label": "Confirmación del correo",
+          "hint": "El enlace con el que confirma su dirección tras registrarse."
         }
       },
       "quiet": {
@@ -5799,7 +5803,9 @@
     "saved": "Guardado",
     "emailChanged": "Su correo electrónico se ha cambiado. La próxima vez, inicie sesión con la nueva dirección.",
     "emailChangeTaken": "Mientras tanto, otra cuenta ha empezado a usar esa dirección.",
-    "emailChangeInvalid": "El enlace no es válido o ha caducado. Solicite el cambio de nuevo."
+    "emailChangeInvalid": "El enlace no es válido o ha caducado. Solicite el cambio de nuevo.",
+    "emailVerified": "Correo confirmado. ¡Gracias!",
+    "emailVerifyInvalid": "El enlace no es válido o ha caducado. Solicite uno nuevo desde el panel."
   },
   "doc": {
     "detailTitle": "Detalle del documento",
@@ -17871,5 +17877,17 @@
     "failed": "No se ha superado la comprobación de que no eres un bot. Vuelve a intentarlo.",
     "pending": "La comprobación de que no eres un bot sigue en curso. Espera un momento y vuelve a enviar.",
     "required": "Tras varios intentos fallidos, confirma que no eres un bot y vuelve a iniciar sesión."
+  },
+  "emailVerify": {
+    "title": "Confirme su correo electrónico",
+    "body": "Hemos enviado un enlace a {email}. Haga clic en él para confirmar que la dirección es suya. Mientras tanto, su cuenta funciona con normalidad.",
+    "resend": "Reenviar enlace",
+    "sending": "Enviando…",
+    "resent": "Enlace enviado",
+    "sent": "Hemos enviado un nuevo enlace a {email}.",
+    "alreadyVerified": "Su correo ya está confirmado.",
+    "rateLimited": "Se han enviado demasiados enlaces. Inténtelo de nuevo dentro de una hora.",
+    "failed": "No se pudo enviar el enlace. Inténtelo más tarde.",
+    "dismiss": "Cerrar"
   }
 }

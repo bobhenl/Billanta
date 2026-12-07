@@ -3872,6 +3872,10 @@
         "buyer_details_request": {
           "label": "Datenanfrage",
           "hint": "Ein Link, über den der Kunde seine Rechnungsdaten selbst ausfüllt."
+        },
+        "email_verify": {
+          "label": "E-Mail-Bestätigung",
+          "hint": "Der Link, mit dem Sie nach der Registrierung Ihre Adresse bestätigen."
         }
       },
       "quiet": {
@@ -5799,7 +5803,9 @@
     "saved": "Gespeichert",
     "emailChanged": "Ihre E-Mail-Adresse wurde geändert. Melden Sie sich künftig mit der neuen Adresse an.",
     "emailChangeTaken": "Diese Adresse wird inzwischen von einem anderen Konto verwendet.",
-    "emailChangeInvalid": "Der Link ist ungültig oder abgelaufen. Fordern Sie die Änderung erneut an."
+    "emailChangeInvalid": "Der Link ist ungültig oder abgelaufen. Fordern Sie die Änderung erneut an.",
+    "emailVerified": "E-Mail-Adresse bestätigt. Vielen Dank!",
+    "emailVerifyInvalid": "Der Link ist ungültig oder abgelaufen. Fordern Sie in der Übersicht einen neuen an."
   },
   "doc": {
     "detailTitle": "Belegdetail",
@@ -18140,5 +18146,17 @@
     "failed": "Die Prüfung, dass Sie kein Bot sind, ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
     "pending": "Die Prüfung, dass Sie kein Bot sind, läuft noch. Warten Sie kurz und senden Sie erneut.",
     "required": "Nach mehreren fehlgeschlagenen Versuchen bestätigen Sie bitte, dass Sie kein Bot sind, und melden Sie sich erneut an."
+  },
+  "emailVerify": {
+    "title": "Bestätigen Sie Ihre E-Mail-Adresse",
+    "body": "Wir haben einen Link an {email} gesendet. Klicken Sie darauf, um zu bestätigen, dass die Adresse Ihnen gehört. Ihr Konto funktioniert in der Zwischenzeit ganz normal.",
+    "resend": "Link erneut senden",
+    "sending": "Wird gesendet…",
+    "resent": "Link gesendet",
+    "sent": "Wir haben einen neuen Link an {email} gesendet.",
+    "alreadyVerified": "Ihre E-Mail-Adresse ist bereits bestätigt.",
+    "rateLimited": "Zu viele Links gesendet. Versuchen Sie es in einer Stunde erneut.",
+    "failed": "Der Link konnte nicht gesendet werden. Versuchen Sie es später erneut.",
+    "dismiss": "Schließen"
   }
 }

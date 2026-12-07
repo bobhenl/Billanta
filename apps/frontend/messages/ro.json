@@ -3872,6 +3872,10 @@
         "buyer_details_request": {
           "label": "Solicitare de date",
           "hint": "Un link unde clientul își completează singur datele de facturare."
+        },
+        "email_verify": {
+          "label": "Confirmarea e-mailului",
+          "hint": "Linkul cu care vă confirmați adresa după înregistrare."
         }
       },
       "quiet": {
@@ -5799,7 +5803,9 @@
     "saved": "Salvat",
     "emailChanged": "Adresa de e-mail a fost schimbată. Data viitoare conectați-vă cu noua adresă.",
     "emailChangeTaken": "Între timp, această adresă a fost preluată de alt cont.",
-    "emailChangeInvalid": "Linkul este invalid sau a expirat. Solicitați din nou schimbarea."
+    "emailChangeInvalid": "Linkul este invalid sau a expirat. Solicitați din nou schimbarea.",
+    "emailVerified": "Adresa de e-mail a fost confirmată. Mulțumim!",
+    "emailVerifyInvalid": "Linkul este invalid sau a expirat. Trimiteți unul nou din panou."
   },
   "doc": {
     "detailTitle": "Detaliile documentului",
@@ -17871,5 +17877,17 @@
     "failed": "Verificarea că nu sunteți robot nu a reușit. Încercați din nou.",
     "pending": "Verificarea că nu sunteți robot este încă în curs. Așteptați puțin și trimiteți din nou.",
     "required": "După mai multe încercări eșuate, confirmați că nu sunteți robot și conectați-vă din nou."
+  },
+  "emailVerify": {
+    "title": "Confirmați adresa de e-mail",
+    "body": "Am trimis un link la {email}. Apăsați pe el pentru a confirma că adresa vă aparține. Între timp, contul funcționează normal.",
+    "resend": "Retrimiteți linkul",
+    "sending": "Se trimite…",
+    "resent": "Link trimis",
+    "sent": "Am trimis un link nou la {email}.",
+    "alreadyVerified": "Adresa de e-mail este deja confirmată.",
+    "rateLimited": "Prea multe linkuri trimise. Încercați din nou peste o oră.",
+    "failed": "Linkul nu a putut fi trimis. Încercați mai târziu.",
+    "dismiss": "Închideți"
   }
 }

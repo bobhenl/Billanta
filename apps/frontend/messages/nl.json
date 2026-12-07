@@ -3872,6 +3872,10 @@
         "buyer_details_request": {
           "label": "Verzoek om gegevens",
           "hint": "Een link waar de klant zelf zijn factuurgegevens invult."
+        },
+        "email_verify": {
+          "label": "Bevestiging van e-mailadres",
+          "hint": "De link waarmee je na de registratie je adres bevestigt."
         }
       },
       "quiet": {
@@ -5799,7 +5803,9 @@
     "saved": "Opgeslagen",
     "emailChanged": "Je e-mailadres is gewijzigd. Log de volgende keer in met het nieuwe adres.",
     "emailChangeTaken": "Dat adres is intussen door een ander account in gebruik genomen.",
-    "emailChangeInvalid": "De link is ongeldig of verlopen. Vraag de wijziging opnieuw aan."
+    "emailChangeInvalid": "De link is ongeldig of verlopen. Vraag de wijziging opnieuw aan.",
+    "emailVerified": "E-mailadres bevestigd. Bedankt!",
+    "emailVerifyInvalid": "De link is ongeldig of verlopen. Vraag een nieuwe aan via het overzicht."
   },
   "doc": {
     "detailTitle": "Documentdetails",
@@ -17921,5 +17927,17 @@
     "failed": "De controle dat je geen bot bent, is mislukt. Probeer het opnieuw.",
     "pending": "De controle dat je geen bot bent, loopt nog. Wacht even en verstuur opnieuw.",
     "required": "Na enkele mislukte pogingen: bevestig dat je geen bot bent en log opnieuw in."
+  },
+  "emailVerify": {
+    "title": "Bevestig je e-mailadres",
+    "body": "We hebben een link naar {email} gestuurd. Klik erop om te bevestigen dat het adres van jou is. Je account werkt intussen gewoon.",
+    "resend": "Link opnieuw sturen",
+    "sending": "Versturen…",
+    "resent": "Link verstuurd",
+    "sent": "We hebben een nieuwe link naar {email} gestuurd.",
+    "alreadyVerified": "Je e-mailadres is al bevestigd.",
+    "rateLimited": "Te veel links verstuurd. Probeer het over een uur opnieuw.",
+    "failed": "De link kon niet worden verstuurd. Probeer het later opnieuw.",
+    "dismiss": "Sluiten"
   }
 }

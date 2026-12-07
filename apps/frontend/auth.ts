@@ -54,6 +54,7 @@ import { clientIp } from "./lib/client-ip";
 import { db } from "./lib/db";
 import { AUTH_LIMITS, LOGIN_CAPTCHA, allow, attempts, resetTokens } from "./lib/rate-limit";
 import { checkTurnstile, turnstileEnabled } from "./lib/turnstile";
+import { markProviderVerified } from "./lib/email-verification";
 
 const SESSION_MAX_AGE_SECONDS = 30 * 24 * 60 * 60; // 30 days — Auth.js's own default.
 
@@ -360,6 +361,17 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     }),
     ...oauthProviders(),
   ],
+  events: {
+    // Runs after the user row exists (new or returning). Google already checked
+    // the address, so no confirmation mail is needed. Best effort: a failed
+    // update leaves the dashboard banner up, it never blocks the sign-in.
+    async signIn({ user, account, profile }) {
+      if (account?.provider !== "google") return;
+      await markProviderVerified(user, account.provider, profile).catch((error) => {
+        console.error("Failed to mark Google email verified", error);
+      });
+    },
+  },
   callbacks: {
     // Builds the session from scratch rather than returning what Auth.js
     // passes in: that object is the whole `sessions` row (raw session token
@@ -379,6 +391,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         isDemo: fullUser.isDemo === true,
         isTeacher: fullUser.isTeacher === true,
         managesClients: fullUser.managesClients === true,
+        emailVerified: Boolean(user.emailVerified),
       } as typeof session;
     },
     // With database sessions, an OAuth sign-in while signed in LINKS the

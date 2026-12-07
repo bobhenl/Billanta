@@ -29,6 +29,7 @@ export const LOCKED_EMAIL_TYPES = [
   { type: "team_invitation", group: "account" },
   { type: "password_reset", group: "account" },
   { type: "email_change", group: "account" },
+  { type: "email_verify", group: "account" },
   // The company's own mail to its customers (wording in Settings → E-maily).
   { type: "invoice", group: "customers" },
   { type: "reminder", group: "customers" },

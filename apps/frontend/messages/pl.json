@@ -3872,6 +3872,10 @@
         "buyer_details_request": {
           "label": "Prośba o dane",
           "hint": "Link, pod którym klient sam uzupełnia swoje dane do faktury."
+        },
+        "email_verify": {
+          "label": "Potwierdzenie e-maila",
+          "hint": "Link, którym po rejestracji potwierdzasz swój adres."
         }
       },
       "quiet": {
@@ -5799,7 +5803,9 @@
     "saved": "Zapisano",
     "emailChanged": "Twój e-mail został zmieniony. Następnym razem zaloguj się nowym adresem.",
     "emailChangeTaken": "Ten adres został w międzyczasie zajęty przez inne konto.",
-    "emailChangeInvalid": "Link jest nieprawidłowy lub wygasł. Poproś o zmianę ponownie."
+    "emailChangeInvalid": "Link jest nieprawidłowy lub wygasł. Poproś o zmianę ponownie.",
+    "emailVerified": "E-mail potwierdzony. Dziękujemy!",
+    "emailVerifyInvalid": "Link jest nieprawidłowy lub wygasł. Wyślij nowy z pulpitu."
   },
   "doc": {
     "detailTitle": "Szczegóły dokumentu",
@@ -17871,5 +17877,17 @@
     "failed": "Weryfikacja, że nie jesteś botem, nie powiodła się. Spróbuj ponownie.",
     "pending": "Trwa jeszcze weryfikacja, że nie jesteś botem. Poczekaj chwilę i wyślij ponownie.",
     "required": "Po kilku nieudanych próbach potwierdź, że nie jesteś botem, i zaloguj się ponownie."
+  },
+  "emailVerify": {
+    "title": "Potwierdź swój adres e-mail",
+    "body": "Wysłaliśmy link na adres {email}. Kliknij go, aby potwierdzić, że adres należy do Ciebie. W tym czasie konto działa normalnie.",
+    "resend": "Wyślij link ponownie",
+    "sending": "Wysyłanie…",
+    "resent": "Link wysłany",
+    "sent": "Wysłaliśmy nowy link na adres {email}.",
+    "alreadyVerified": "Twój e-mail jest już potwierdzony.",
+    "rateLimited": "Wysłano zbyt wiele linków. Spróbuj ponownie za godzinę.",
+    "failed": "Nie udało się wysłać linku. Spróbuj później.",
+    "dismiss": "Zamknij"
   }
 }

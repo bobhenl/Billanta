@@ -3872,6 +3872,10 @@
         "buyer_details_request": {
           "label": "Žiadosť o doplnenie údajov",
           "hint": "Odkaz, cez ktorý si odberateľ sám doplní fakturačné údaje."
+        },
+        "email_verify": {
+          "label": "Potvrdenie e-mailu",
+          "hint": "Odkaz, ktorým po registrácii potvrdíte svoju adresu."
         }
       },
       "quiet": {
@@ -5799,7 +5803,9 @@
     "saved": "Uložené",
     "emailChanged": "E-mail bol zmenený. Nabudúce sa prihláste novou adresou.",
     "emailChangeTaken": "Túto adresu medzitým začal používať iný účet.",
-    "emailChangeInvalid": "Odkaz je neplatný alebo vypršal. Požiadajte o zmenu znova."
+    "emailChangeInvalid": "Odkaz je neplatný alebo vypršal. Požiadajte o zmenu znova.",
+    "emailVerified": "E-mail je potvrdený. Ďakujeme!",
+    "emailVerifyInvalid": "Odkaz je neplatný alebo vypršal. Nový si pošlite z prehľadu."
   },
   "doc": {
     "detailTitle": "Detail dokladu",
@@ -18751,5 +18757,17 @@
     "failed": "Overenie, že nie ste robot, sa nepodarilo. Skúste to, prosím, znova.",
     "pending": "Ešte prebieha overenie, že nie ste robot. Chvíľu počkajte a odošlite znova.",
     "required": "Po niekoľkých neúspešných pokusoch potvrďte, že nie ste robot, a prihláste sa znova."
+  },
+  "emailVerify": {
+    "title": "Potvrďte svoj e-mail",
+    "body": "Na adresu {email} sme poslali odkaz. Kliknutím naň potvrdíte, že adresa patrí vám. Účet medzitým funguje normálne.",
+    "resend": "Poslať odkaz znova",
+    "sending": "Odosielam…",
+    "resent": "Odkaz odoslaný",
+    "sent": "Nový odkaz sme poslali na {email}.",
+    "alreadyVerified": "Váš e-mail je už potvrdený.",
+    "rateLimited": "Odoslali sme príliš veľa odkazov. Skúste to o hodinu.",
+    "failed": "Odkaz sa nepodarilo odoslať. Skúste to neskôr.",
+    "dismiss": "Zavrieť"
   }
 }

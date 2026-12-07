@@ -3872,6 +3872,10 @@
         "buyer_details_request": {
           "label": "Pedido de dados",
           "hint": "Um link onde o cliente preenche os seus próprios dados de faturação."
+        },
+        "email_verify": {
+          "label": "Confirmação do e-mail",
+          "hint": "A ligação com que confirma o seu endereço após o registo."
         }
       },
       "quiet": {
@@ -5799,7 +5803,9 @@
     "saved": "Guardado",
     "emailChanged": "O seu email foi alterado. Da próxima vez, inicie sessão com o novo endereço.",
     "emailChangeTaken": "Entretanto, esse endereço foi ocupado por outra conta.",
-    "emailChangeInvalid": "A ligação é inválida ou expirou. Peça novamente a alteração."
+    "emailChangeInvalid": "A ligação é inválida ou expirou. Peça novamente a alteração.",
+    "emailVerified": "E-mail confirmado. Obrigado!",
+    "emailVerifyInvalid": "A ligação é inválida ou expirou. Peça uma nova no painel."
   },
   "doc": {
     "detailTitle": "Detalhe do documento",
@@ -17871,5 +17877,17 @@
     "failed": "A verificação de que não é um bot falhou. Tente novamente.",
     "pending": "A verificação de que não é um bot ainda está em curso. Aguarde um momento e envie novamente.",
     "required": "Após várias tentativas falhadas, confirme que não é um bot e inicie sessão novamente."
+  },
+  "emailVerify": {
+    "title": "Confirme o seu e-mail",
+    "body": "Enviámos uma ligação para {email}. Clique nela para confirmar que o endereço é seu. Entretanto, a sua conta funciona normalmente.",
+    "resend": "Reenviar ligação",
+    "sending": "A enviar…",
+    "resent": "Ligação enviada",
+    "sent": "Enviámos uma nova ligação para {email}.",
+    "alreadyVerified": "O seu e-mail já está confirmado.",
+    "rateLimited": "Foram enviadas demasiadas ligações. Tente novamente dentro de uma hora.",
+    "failed": "Não foi possível enviar a ligação. Tente mais tarde.",
+    "dismiss": "Fechar"
   }
 }

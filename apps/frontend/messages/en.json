@@ -3872,6 +3872,10 @@
         "buyer_details_request": {
           "label": "Details request",
           "hint": "A link where the customer fills in their own billing details."
+        },
+        "email_verify": {
+          "label": "Email confirmation",
+          "hint": "The link that confirms your address after signup."
         }
       },
       "quiet": {
@@ -5799,7 +5803,9 @@
     "saved": "Saved",
     "emailChanged": "Your email was changed. Sign in with the new address next time.",
     "emailChangeTaken": "That address has meanwhile been taken by another account.",
-    "emailChangeInvalid": "The link is invalid or expired. Request the change again."
+    "emailChangeInvalid": "The link is invalid or expired. Request the change again.",
+    "emailVerified": "Email confirmed. Thank you!",
+    "emailVerifyInvalid": "The link is invalid or has expired. Send a new one from the dashboard."
   },
   "doc": {
     "detailTitle": "Document detail",
@@ -18749,5 +18755,17 @@
     "failed": "The check that you are not a bot did not pass. Please try again.",
     "pending": "Still checking that you are not a bot. Wait a moment and send again.",
     "required": "After several failed attempts, please confirm you are not a bot and sign in again."
+  },
+  "emailVerify": {
+    "title": "Confirm your email",
+    "body": "We sent a link to {email}. Click it to confirm the address is yours. Your account works normally in the meantime.",
+    "resend": "Send link again",
+    "sending": "Sending…",
+    "resent": "Link sent",
+    "sent": "We sent a new link to {email}.",
+    "alreadyVerified": "Your email is already confirmed.",
+    "rateLimited": "Too many links sent. Try again in an hour.",
+    "failed": "Could not send the link. Try again later.",
+    "dismiss": "Close"
   }
 }

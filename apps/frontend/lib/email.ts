@@ -1,7 +1,8 @@
 /**
  * The frontend's own account e-mails: the password-reset link
  * (`app/api/auth/forgot-password/route.ts`) and the confirmation of a new
- * sign-in address (`settings/profile/actions.ts`).
+ * sign-in address (`settings/profile/actions.ts`), and the address check
+ * after signup (`lib/email-verification.ts`).
  *
  * They are queued in the backend's `email_outbox` and delivered by its
  * worker, like every other e-mail, so a Resend 429 or 5xx is retried instead
@@ -17,9 +18,10 @@
  * so queuing succeeds even where nothing is sent (local dev).
  */
 import { sql } from 'drizzle-orm';
+import type { AppLocale } from '../i18n/locales';
 import { db } from './db';
 
-type AccountEmailKind = 'password_reset' | 'email_change';
+type AccountEmailKind = 'password_reset' | 'email_change' | 'email_verify';
 
 /** E-mails are written in cs, sk and en; any other UI language reads English (same rule as the backend's `emailLocaleOf`). */
 export type EmailLocale = 'cs' | 'sk' | 'en';
@@ -93,8 +95,93 @@ const EMAIL_CHANGE: Record<EmailLocale, AccountEmailText> = {
   }
 };
 
+/**
+ * The first e-mail a new user gets, so it speaks every UI language, not
+ * only cs/sk/en: a German signup should not have to guess what to click.
+ */
+export const EMAIL_VERIFY: Record<AppLocale, AccountEmailText> = {
+  cs: {
+    subject: 'Potvrďte svůj e-mail',
+    intro: 'Děkujeme za registraci. Kliknutím na tlačítko níže potvrdíte, že tato e-mailová adresa patří vám. Odkaz je platný 24 hodin.',
+    button: 'Potvrdit e-mail',
+    ignore: 'Pokud jste si účet nezakládali, e-mail ignorujte.'
+  },
+  sk: {
+    subject: 'Potvrďte svoj e-mail',
+    intro: 'Ďakujeme za registráciu. Kliknutím na tlačidlo nižšie potvrdíte, že táto e-mailová adresa patrí vám. Odkaz platí 24 hodín.',
+    button: 'Potvrdiť e-mail',
+    ignore: 'Ak ste si účet nezakladali, e-mail ignorujte.'
+  },
+  en: {
+    subject: 'Confirm your email',
+    intro: 'Thanks for signing up. Click the button below to confirm that this email address is yours. The link is valid for 24 hours.',
+    button: 'Confirm email',
+    ignore: 'If you did not create an account, ignore this email.'
+  },
+  de: {
+    subject: 'Bestätigen Sie Ihre E-Mail-Adresse',
+    intro: 'Danke für Ihre Registrierung. Klicken Sie auf die Schaltfläche unten, um zu bestätigen, dass diese E-Mail-Adresse Ihnen gehört. Der Link ist 24 Stunden gültig.',
+    button: 'E-Mail-Adresse bestätigen',
+    ignore: 'Wenn Sie kein Konto erstellt haben, ignorieren Sie diese E-Mail.'
+  },
+  pl: {
+    subject: 'Potwierdź swój adres e-mail',
+    intro: 'Dziękujemy za rejestrację. Kliknij przycisk poniżej, aby potwierdzić, że ten adres e-mail należy do Ciebie. Link jest ważny przez 24 godziny.',
+    button: 'Potwierdź e-mail',
+    ignore: 'Jeśli to nie Ty zakładasz konto, zignoruj tę wiadomość.'
+  },
+  uk: {
+    subject: 'Підтвердьте свою електронну адресу',
+    intro: 'Дякуємо за реєстрацію. Натисніть кнопку нижче, щоб підтвердити, що ця електронна адреса належить вам. Посилання дійсне 24 години.',
+    button: 'Підтвердити адресу',
+    ignore: 'Якщо ви не створювали обліковий запис, проігноруйте цей лист.'
+  },
+  hu: {
+    subject: 'Erősítse meg az e-mail-címét',
+    intro: 'Köszönjük a regisztrációt. Kattintson az alábbi gombra, és erősítse meg, hogy ez az e-mail-cím az Öné. A link 24 óráig érvényes.',
+    button: 'E-mail-cím megerősítése',
+    ignore: 'Ha nem Ön hozta létre a fiókot, hagyja figyelmen kívül ezt az e-mailt.'
+  },
+  ro: {
+    subject: 'Confirmați adresa de e-mail',
+    intro: 'Vă mulțumim pentru înregistrare. Apăsați butonul de mai jos pentru a confirma că această adresă de e-mail vă aparține. Linkul este valabil 24 de ore.',
+    button: 'Confirmați e-mailul',
+    ignore: 'Dacă nu ați creat un cont, ignorați acest e-mail.'
+  },
+  fr: {
+    subject: 'Confirmez votre adresse e-mail',
+    intro: 'Merci pour votre inscription. Cliquez sur le bouton ci-dessous pour confirmer que cette adresse e-mail vous appartient. Le lien est valable 24 heures.',
+    button: 'Confirmer l’adresse e-mail',
+    ignore: 'Si vous n’avez pas créé de compte, ignorez cet e-mail.'
+  },
+  es: {
+    subject: 'Confirme su correo electrónico',
+    intro: 'Gracias por registrarse. Haga clic en el botón de abajo para confirmar que esta dirección de correo es suya. El enlace es válido durante 24 horas.',
+    button: 'Confirmar correo',
+    ignore: 'Si no ha creado una cuenta, ignore este correo.'
+  },
+  it: {
+    subject: 'Confermi il Suo indirizzo email',
+    intro: 'Grazie per la registrazione. Faccia clic sul pulsante qui sotto per confermare che questo indirizzo email è Suo. Il link è valido per 24 ore.',
+    button: 'Conferma email',
+    ignore: 'Se non ha creato un account, ignori questa email.'
+  },
+  nl: {
+    subject: 'Bevestig je e-mailadres',
+    intro: 'Bedankt voor je registratie. Klik op de knop hieronder om te bevestigen dat dit e-mailadres van jou is. De link is 24 uur geldig.',
+    button: 'E-mailadres bevestigen',
+    ignore: 'Heb je geen account aangemaakt? Negeer dan deze e-mail.'
+  },
+  pt: {
+    subject: 'Confirme o seu e-mail',
+    intro: 'Obrigado pelo registo. Clique no botão abaixo para confirmar que este endereço de e-mail é seu. A ligação é válida durante 24 horas.',
+    button: 'Confirmar e-mail',
+    ignore: 'Se não criou uma conta, ignore este e-mail.'
+  }
+};
+
 /** The HTML and plain-text parts of an account e-mail with one button. */
-export function renderAccountEmail(locale: EmailLocale, t: AccountEmailText, url: string): { subject: string; html: string; text: string } {
+export function renderAccountEmail(locale: AppLocale, t: AccountEmailText, url: string): { subject: string; html: string; text: string } {
   const href = escapeHtml(url);
   const html = `<!doctype html>
 <html lang="${locale}">
@@ -148,6 +235,18 @@ export async function sendEmailChangeEmail(params: {
 }): Promise<void> {
   const mail = renderAccountEmail(params.locale, EMAIL_CHANGE[params.locale], params.confirmUrl);
   await enqueueAccountEmail({ kind: 'email_change', to: params.to, ...mail, userId: params.userId, validMinutes: params.validMinutes });
+}
+
+/** Queues the "confirm your email" link sent after signup and from the dashboard banner. Throws only if the database call fails. */
+export async function sendEmailVerificationEmail(params: {
+  to: string;
+  confirmUrl: string;
+  userId: string;
+  validMinutes: number;
+  locale: AppLocale;
+}): Promise<void> {
+  const mail = renderAccountEmail(params.locale, EMAIL_VERIFY[params.locale], params.confirmUrl);
+  await enqueueAccountEmail({ kind: 'email_verify', to: params.to, ...mail, userId: params.userId, validMinutes: params.validMinutes });
 }
 
 function escapeHtml(value: string): string {

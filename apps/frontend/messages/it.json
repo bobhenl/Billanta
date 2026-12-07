@@ -3872,6 +3872,10 @@
         "buyer_details_request": {
           "label": "Richiesta di dati",
           "hint": "Un link dove il cliente compila da sé i propri dati di fatturazione."
+        },
+        "email_verify": {
+          "label": "Conferma dell’email",
+          "hint": "Il link con cui conferma il Suo indirizzo dopo la registrazione."
         }
       },
       "quiet": {
@@ -5799,7 +5803,9 @@
     "saved": "Salvato",
     "emailChanged": "La Sua email è stata modificata. La prossima volta acceda con il nuovo indirizzo.",
     "emailChangeTaken": "Nel frattempo questo indirizzo è stato utilizzato da un altro account.",
-    "emailChangeInvalid": "Il link non è valido o è scaduto. Richieda di nuovo la modifica."
+    "emailChangeInvalid": "Il link non è valido o è scaduto. Richieda di nuovo la modifica.",
+    "emailVerified": "Email confermata. Grazie!",
+    "emailVerifyInvalid": "Il link non è valido o è scaduto. Ne richieda uno nuovo dalla dashboard."
   },
   "doc": {
     "detailTitle": "Dettaglio documento",
@@ -17871,5 +17877,17 @@
     "failed": "Il controllo che non sei un bot non è riuscito. Riprova.",
     "pending": "Il controllo che non sei un bot è ancora in corso. Attendi un attimo e invia di nuovo.",
     "required": "Dopo diversi tentativi falliti, conferma di non essere un bot e accedi di nuovo."
+  },
+  "emailVerify": {
+    "title": "Confermi il Suo indirizzo email",
+    "body": "Abbiamo inviato un link a {email}. Lo apra per confermare che l’indirizzo è Suo. Nel frattempo l’account funziona normalmente.",
+    "resend": "Invia di nuovo il link",
+    "sending": "Invio in corso…",
+    "resent": "Link inviato",
+    "sent": "Abbiamo inviato un nuovo link a {email}.",
+    "alreadyVerified": "Il Suo indirizzo email è già confermato.",
+    "rateLimited": "Troppi link inviati. Riprovi tra un’ora.",
+    "failed": "Impossibile inviare il link. Riprovi più tardi.",
+    "dismiss": "Chiudi"
   }
 }

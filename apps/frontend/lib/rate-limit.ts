@@ -51,6 +51,8 @@ export const AUTH_LIMITS = {
   forgotPerIp: { limit: 10, windowMs: 15 * MINUTE },
   forgotPerEmail: { limit: 3, windowMs: 60 * MINUTE },
   resetPerIp: { limit: 20, windowMs: 15 * MINUTE },
+  // "Send the confirmation again" from the dashboard banner, same pace as password resets.
+  verifyEmailPerUser: { limit: 3, windowMs: 60 * MINUTE },
   // A million six-digit codes: ten tries per quarter hour makes guessing hopeless.
   twoFactorPerUser: { limit: 10, windowMs: 15 * MINUTE }
 } as const;

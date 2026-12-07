@@ -3872,6 +3872,10 @@
         "buyer_details_request": {
           "label": "Adatkérés",
           "hint": "Link, amelyen a vevő maga tölti ki a számlázási adatait."
+        },
+        "email_verify": {
+          "label": "E-mail-cím megerősítése",
+          "hint": "A link, amellyel regisztráció után megerősíti a címét."
         }
       },
       "quiet": {
@@ -5799,7 +5803,9 @@
     "saved": "Mentve",
     "emailChanged": "E-mail-címe megváltozott. Legközelebb az új címmel jelentkezzen be.",
     "emailChangeTaken": "Ezt a címet időközben egy másik fiók már használja.",
-    "emailChangeInvalid": "A link érvénytelen vagy lejárt. Kérje újra a módosítást."
+    "emailChangeInvalid": "A link érvénytelen vagy lejárt. Kérje újra a módosítást.",
+    "emailVerified": "E-mail-cím megerősítve. Köszönjük!",
+    "emailVerifyInvalid": "A link érvénytelen vagy lejárt. Kérjen újat az áttekintésből."
   },
   "doc": {
     "detailTitle": "Bizonylat részletei",
@@ -17871,5 +17877,17 @@
     "failed": "Nem sikerült ellenőrizni, hogy nem robot. Kérjük, próbálja újra.",
     "pending": "Még tart az ellenőrzés, hogy nem robot. Várjon egy kicsit, és küldje el újra.",
     "required": "Több sikertelen próbálkozás után erősítse meg, hogy nem robot, és jelentkezzen be újra."
+  },
+  "emailVerify": {
+    "title": "Erősítse meg az e-mail-címét",
+    "body": "Linket küldtünk a(z) {email} címre. Kattintson rá, és erősítse meg, hogy a cím az Öné. A fiókja addig is a megszokott módon működik.",
+    "resend": "Link újraküldése",
+    "sending": "Küldés…",
+    "resent": "Link elküldve",
+    "sent": "Új linket küldtünk a(z) {email} címre.",
+    "alreadyVerified": "Az e-mail-címe már meg van erősítve.",
+    "rateLimited": "Túl sok linket küldtünk. Próbálja újra egy óra múlva.",
+    "failed": "A linket nem sikerült elküldeni. Próbálja újra később.",
+    "dismiss": "Bezárás"
   }
 }
