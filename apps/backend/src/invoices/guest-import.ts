@@ -1,4 +1,4 @@
-import { homeCurrencyForCountry } from "@faktur/cz-compliance";
+import { homeCurrencyForCountry, parseVatId } from "@faktur/cz-compliance";
 import type { GuestInvoiceInput } from "../guest-invoices/guest-invoices.service";
 import { buyerSnapshotFrom, contactFrom } from "./api-import.util";
 import type { ImportedInvoice, ImportSkip } from "./invoice-import.util";
@@ -11,10 +11,11 @@ import type { SellerSnapshot } from "./party-snapshot";
  * contacts, the supplier block as typed on each PDF.
  */
 
-/** The country of a CZ/SK tax number, else the company's own country. */
-function countryOf(dic: string | null, home: string): string {
-  const prefix = (dic ?? "").replace(/\s/g, "").slice(0, 2).toUpperCase();
-  return prefix === "CZ" || prefix === "SK" ? prefix : home;
+/** The country of an EU VAT number (EL is Greece, XI Northern Ireland), else the document's own country. */
+function countryOf(dic: string | null, fallback: string): string {
+  const vat = parseVatId(dic ?? "");
+  if (!vat) return fallback;
+  return vat.country === "EL" ? "GR" : vat.country === "XI" ? "GB" : vat.country;
 }
 
 function sellerSnapshotOf(input: GuestInvoiceInput, home: string, capturedAt: Date): SellerSnapshot {
@@ -53,8 +54,12 @@ export function mapGuestInvoices(inputs: GuestInvoiceInput[], home: string, now 
     const line = i + 1;
     const earlier = byNumber.get(input.invoiceNumber);
     if (earlier) skipped.push({ line: earlier.line, number: earlier.invoiceNumber, reason: "duplicate_in_file" });
+    // The supplier country the generator printed under (a DE document stays DE
+    // even when the company's address still says CZ); the buyer sits there too
+    // unless its VAT number says otherwise.
+    const country = input.country ?? home;
     const c = input.customer;
-    const customer = contactFrom({ name: c.name, ico: c.ico, dic: c.dic, street: c.street, city: c.city, postCode: c.postalCode, country: countryOf(c.dic, home) });
+    const customer = contactFrom({ name: c.name, ico: c.ico, dic: c.dic, street: c.street, city: c.city, postCode: c.postalCode, country: countryOf(c.dic, country) });
     const reverseCharge = input.vatPayer && input.reverseCharge;
     const related = input.documentType === "credit_note" ? input.relatedInvoiceNumber : null;
     byNumber.delete(input.invoiceNumber);
@@ -84,7 +89,7 @@ export function mapGuestInvoices(inputs: GuestInvoiceInput[], home: string, now 
       paymentMethod: input.paymentMethod,
       language: input.language,
       ...(related ? { internalNote: `K dokladu ${related}` } : {}),
-      sellerSnapshot: sellerSnapshotOf(input, home, now),
+      sellerSnapshot: sellerSnapshotOf(input, country, now),
       buyerSnapshot: buyerSnapshotFrom(customer, now),
     });
   });

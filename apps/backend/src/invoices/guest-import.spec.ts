@@ -86,6 +86,22 @@ describe("mapGuestInvoices", () => {
     expect(plain.customer.addressCountry).toBe("SK");
   });
 
+  it("keeps a pack country's document in that country, and reads any EU VAT prefix for the buyer", () => {
+    const saved = process.env.EXTRA_COUNTRIES;
+    process.env.EXTRA_COUNTRIES = "DE";
+    try {
+      const de = mapGuestInvoices([guest({ country: "DE", customer: { name: "Kunde GmbH" } })], "CZ", NOW).invoices[0]!;
+      expect(de.sellerSnapshot.addressCountry).toBe("DE");
+      expect(de.customer.addressCountry).toBe("DE");
+      const at = mapGuestInvoices([guest({ country: "DE", customer: { name: "Kunde GmbH", dic: "ATU12345678" } })], "CZ", NOW).invoices[0]!;
+      expect(at.customer.addressCountry).toBe("AT");
+      const gr = mapGuestInvoices([guest({ customer: { name: "Etaireia", dic: "EL123456789" } })], "CZ", NOW).invoices[0]!;
+      expect(gr.customer.addressCountry).toBe("GR");
+    } finally {
+      process.env.EXTRA_COUNTRIES = saved;
+    }
+  });
+
   it("notes the corrected invoice of a credit note internally", () => {
     const [note] = mapGuestInvoices([guest({ invoiceNumber: "OD20260001", documentType: "credit_note", relatedInvoiceNumber: "20260001" })], "CZ", NOW).invoices;
     expect(note!.documentType).toBe("credit_note");
