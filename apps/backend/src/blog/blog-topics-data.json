@@ -70,10 +70,10 @@
       "texts": {
         "cs": {
           "name": "Vyplatí se paušální daň?",
-          "title": "Vyplatí se paušální daň? Srovnání s výdajovým paušálem a skutečnými výdaji",
+          "title": "Vyplatí se česká paušální daň? Srovnání s výdajovým paušálem a skutečnými výdaji",
           "description": "Porovnejte paušální daň s výdajovým paušálem a skutečnými výdaji. Daň a pojištění pro každou variantu, slevy na děti a jasné doporučení.",
           "lines": [
-            "Zadejte roční příjmy a případně skutečné výdaje. Porovnáme paušální daň s výdajovým paušálem i se skutečnými výdaji a ukážeme, co vyjde nejlevněji.",
+            "Zadejte roční příjmy a případně skutečné výdaje. Porovnáme českou paušální daň s výdajovým paušálem i se skutečnými výdaji a ukážeme, co vyjde nejlevněji.",
             "Obě možnosti vycházejí stejně.",
             "Do paušálního režimu vstoupit nemůžete, zbývá běžný režim.",
             "Snížení platí zpětně od ledna, co jste zaplatili navíc, vám finanční úřad vrátí jako přeplatek.",
@@ -195,7 +195,7 @@
           "title": "Kurzy ČNB a převodník měn",
           "description": "Aktuální kurzy devizového trhu ČNB a převod mezi korunou a cizími měnami i mezi dvěma cizími měnami. Pro přepočet faktur v cizí měně.",
           "lines": [
-            "ČNB vyhlašuje kurzy každý pracovní den po 14:30. Tyto kurzy se používají i pro přepočet faktur v cizí měně pro účely DPH.",
+            "ČNB vyhlašuje kurzy každý pracovní den po 14:30. V Česku se podle nich přepočítávají i faktury v cizí měně pro účely DPH.",
             "Pro DPH se faktura v cizí měně přepočte kurzem ČNB platným ke dni, kdy vznikla povinnost přiznat daň (obvykle DUZP).",
             "Kurz vyhlášený v pracovní den po 14:30 platí do vyhlášení dalšího. O víkendu a ve svátek tedy platí poslední vyhlášený.",
             "Pro účetnictví můžete místo denního kurzu používat i pevný kurz, pokud to máte ve vnitřní směrnici.",
@@ -205,7 +205,7 @@
         },
         "sk": {
           "name": "Prevodník kurzov ČNB",
-          "title": "Kurzy ČNB a prevodník mien",
+          "title": "Kurzy ČNB (Česko) a prevodník mien",
           "description": "Aktuálne kurzy Českej národnej banky a prevod medzi ľubovoľnými menami z kurzového lístka vrátane eura a českej koruny, napríklad pre faktúry českým odberateľom.",
           "lines": [
             "ČNB vyhlasuje kurzy každý pracovný deň po 14:30. V Česku sa podľa nich prepočítavajú faktúry v cudzej mene pre DPH. Na Slovensku sa pre DPH používa referenčný kurz ECB.",
@@ -554,10 +554,10 @@
       "texts": {
         "cs": {
           "name": "Nespolehlivý plátce DPH",
-          "title": "Nespolehlivý plátce DPH: ověření DIČ a zveřejněného účtu",
+          "title": "Nespolehlivý plátce DPH v Česku: ověření DIČ a zveřejněného účtu",
           "description": "Ověřte zdarma, jestli je dodavatel nespolehlivý plátce DPH a jestli je jeho bankovní účet zveřejněný v registru plátců. Podle DIČ nebo IČO, přímo z registru Finanční správy.",
           "lines": [
-            "Zadejte DIČ nebo IČO dodavatele a případně účet, na který máte platit. Ověříme ho v registru plátců DPH Finanční správy.",
+            "Zadejte DIČ nebo IČO dodavatele a případně účet, na který máte platit. Ověříme ho v registru plátců DPH české Finanční správy.",
             "Ptáme se přímo registru plátců DPH Finanční správy. Výsledek platí k okamžiku ověření.",
             "Jste-li plátce DPH a dodavatel je ke dni uskutečnění plnění nebo ke dni vaší platby veden jako nespolehlivý plátce, ručíte za DPH, kterou neodvede (§ 109 zákona o DPH). Ručení se vyhnete, když DPH zaplatíte rovnou jeho finančnímu úřadu (§ 109a zákona o DPH).",
             "Ručíte i tehdy, když za plnění zaplatíte na účet, který plátce nezveřejnil, a to bez ohledu na částku (§ 109 odst. 2 písm. c) zákona o DPH).",
