@@ -24,3 +24,14 @@ export async function requirePlatformAdmin(): Promise<void> {
     throw error;
   }
 }
+
+/**
+ * Whether to show the /admin shortcut in the account menu. Same list as the
+ * backend's PlatformAdminGuard (both read PLATFORM_ADMIN_EMAILS from the
+ * shared .env); this only decides a menu item, the backend guards the data.
+ */
+export function isPlatformAdminEmail(email: string | null | undefined, raw = process.env.PLATFORM_ADMIN_EMAILS ?? ''): boolean {
+  if (!email) return false;
+  const list = raw.split(',').map((e) => e.trim().toLowerCase()).filter(Boolean);
+  return list.includes(email.trim().toLowerCase());
+}

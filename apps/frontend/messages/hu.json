@@ -5040,7 +5040,8 @@
       "activity": "Változásnapló",
       "referrals": "Ajánljon minket, és szerezzen kreditet",
       "website": "A Billanta weboldala",
-      "classroom": "Tanterem"
+      "classroom": "Tanterem",
+      "admin": "Billanta admin"
     },
     "installApp": {
       "label": "Alkalmazás telepítése",

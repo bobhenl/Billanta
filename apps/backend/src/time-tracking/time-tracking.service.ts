@@ -186,7 +186,7 @@ export class TimeTrackingService {
       .where(isNotNull(schema.timeEntries.endedAt));
     const amounts = await db
       .select({
-        currency: sql<string>`coalesce(${schema.projects.currency}, ${home})`,
+        currency: schema.projects.currency,
         amount: sql<string>`coalesce(sum(${schema.timeEntries.minutes} / 60.0 * coalesce(${schema.timeEntries.hourlyRate}, ${schema.projects.hourlyRate}, 0)), 0)`,
       })
       .from(schema.timeEntries)
@@ -198,11 +198,15 @@ export class TimeTrackingService {
           isNull(schema.timeEntries.invoiceId),
         ),
       )
-      .groupBy(sql`coalesce(${schema.projects.currency}, ${home})`);
+      // The bare column, not coalesce(currency, home): Drizzle binds home as two
+      // separate parameters, so Postgres would see the select as not grouped.
+      .groupBy(schema.projects.currency);
+    const byCurrency = new Map<string, number>();
+    for (const a of amounts) byCurrency.set(a.currency ?? home, (byCurrency.get(a.currency ?? home) ?? 0) + Number(a.amount));
     return {
       weekMinutes: row?.weekMinutes ?? 0,
       unbilledMinutes: row?.unbilledMinutes ?? 0,
-      unbilled: amounts.map((a) => ({ currency: a.currency, amount: round2(Number(a.amount)) })).filter((a) => a.amount > 0),
+      unbilled: [...byCurrency].map(([currency, amount]) => ({ currency, amount: round2(amount) })).filter((a) => a.amount > 0),
       running: await this.running(db, userId),
     };
   }

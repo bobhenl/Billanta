@@ -36,6 +36,7 @@ import { VaultEmailOutbox } from '@/components/vault/vault-email-outbox';
 import { VaultCardPayments } from '@/components/vault/vault-card-payments';
 import type { VaultStatus } from '@/lib/vault/types';
 import { NOINDEX } from '@/lib/seo';
+import { isPlatformAdminEmail } from '@/lib/platform-admin';
 import { canDo, canManage, canWrite, fetchMyAccess, fetchTenant, forbiddenSettings, hiddenSections, taxCountryOf, type TenantSettings } from '@/lib/tenant';
 import { isLegalEntityName } from '@/lib/tax-deadlines';
 import { countryFeatures, homeCurrencyForCountry } from '@faktur/cz-compliance';
@@ -173,6 +174,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
                   activeId={companies?.active.id ?? null}
                   hidden={menuHidden}
                   classroom={classroomEnabled() && !session.isDemo}
+                  admin={isPlatformAdminEmail(session.user?.email)}
                 />
               </div>
             </div>

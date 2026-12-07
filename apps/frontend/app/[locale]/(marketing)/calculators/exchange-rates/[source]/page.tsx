@@ -28,7 +28,7 @@ export function generateStaticParams() {
 async function texts(locale: string, s: RateSourceSpec) {
   const t = await getTranslations({ locale, namespace: 'countryTools' });
   const country = countryName(locale, rateSourceCountry(s), t('euroArea'));
-  const vars = { bank: s.short, publisher: s.publisher, currency: s.base, country };
+  const vars = { bank: s.short, publisher: s.publisher, currency: s.base, base: s.base, country };
   return { t, vars, country };
 }
 

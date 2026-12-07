@@ -5040,7 +5040,8 @@
       "activity": "Änderungsverlauf",
       "referrals": "Einladen und Guthaben erhalten",
       "website": "Billanta-Website",
-      "classroom": "Klassenzimmer"
+      "classroom": "Klassenzimmer",
+      "admin": "Billanta-Admin"
     },
     "installApp": {
       "label": "App installieren",

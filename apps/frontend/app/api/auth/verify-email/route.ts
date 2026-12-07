@@ -6,6 +6,7 @@
  */
 import { NextResponse } from 'next/server';
 import { auth } from '@/auth';
+import { SITE_URL } from '@/lib/site';
 import { confirmEmailVerification, verifyLinkLocale } from '@/lib/email-verification';
 
 export async function GET(request: Request): Promise<NextResponse> {
@@ -15,5 +16,5 @@ export async function GET(request: Request): Promise<NextResponse> {
   const session = await auth().catch(() => null);
   const page = session?.user ? 'dashboard' : 'login';
   const toast = result === 'verified' ? 'emailVerified' : 'emailVerifyInvalid';
-  return NextResponse.redirect(new URL(`/${locale}/${page}?toast=${toast}`, url));
+  return NextResponse.redirect(new URL(`/${locale}/${page}?toast=${toast}`, SITE_URL));
 }

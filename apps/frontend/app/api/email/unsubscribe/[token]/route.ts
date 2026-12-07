@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { routing } from '@/i18n/routing';
+import { SITE_URL } from '@/lib/site';
 import { UNSUBSCRIBE_TOKEN, unsubscribeBackendUrl } from '@/lib/email-unsubscribe';
 
 /**
@@ -21,5 +22,5 @@ export async function POST(_request: Request, { params }: { params: Promise<{ to
 /** Some clients open the header URL in a browser instead; show the confirm page rather than acting on a GET. */
 export async function GET(request: Request, { params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
-  return NextResponse.redirect(new URL(`/${routing.defaultLocale}/unsubscribe/${encodeURIComponent(token)}`, request.url), 303);
+  return NextResponse.redirect(new URL(`/${routing.defaultLocale}/unsubscribe/${encodeURIComponent(token)}`, SITE_URL), 303);
 }

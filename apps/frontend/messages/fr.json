@@ -5040,7 +5040,8 @@
       "activity": "Historique des modifications",
       "referrals": "Parrainez et gagnez des crédits",
       "website": "Site web Billanta",
-      "classroom": "Classe"
+      "classroom": "Classe",
+      "admin": "Admin Billanta"
     },
     "installApp": {
       "label": "Installer l’application",

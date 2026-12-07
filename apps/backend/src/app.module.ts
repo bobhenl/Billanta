@@ -207,6 +207,8 @@ import { ReferralsModule } from "./referrals/referrals.module";
     ClassroomModule,
     // Remote MCP server for AI assistants, on the company's API keys.
     McpModule,
+    // Owner-only totals and customer list behind /admin (pool reads through the 0147 functions).
+    PlatformInsightsModule,
   ],
   providers: [
     // Viewers are read-only and accountants stay out of company administration.

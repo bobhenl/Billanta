@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState, useTransition } from 'react';
-import { Briefcase, Building2, Check, CreditCard, Download, Gift, Globe, GraduationCap, History, LogOut, Plus, Settings, User, UserCog, Users } from 'lucide-react';
+import { Briefcase, Building2, Check, CreditCard, Download, Gift, Globe, GraduationCap, History, ShieldCheck, LogOut, Plus, Settings, User, UserCog, Users } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { clearVaultKeys } from '@/lib/vault/session';
 import { signOut, useSession } from 'next-auth/react';
@@ -40,7 +40,8 @@ export function UserMenu({
   companies = [],
   activeId = null,
   hidden = [],
-  classroom = false
+  classroom = false,
+  admin = false
 }: {
   companies?: MenuCompany[];
   activeId?: string | null;
@@ -48,6 +49,8 @@ export function UserMenu({
   hidden?: string[];
   /** Classroom mode is on: the teachers' entry point (docs/classroom-mode-plan.md). */
   classroom?: boolean;
+  /** Listed in PLATFORM_ADMIN_EMAILS: a shortcut to /admin. The backend still checks every request. */
+  admin?: boolean;
 }) {
   const t = useTranslations('common');
   const tMenu = useTranslations('common.userMenu');
@@ -173,6 +176,17 @@ export function UserMenu({
               >
                 <GraduationCap className="h-4 w-4 text-muted-foreground" />
                 {tMenu('classroom')}
+              </Link>
+            )}
+            {admin && (
+              <Link
+                href="/admin"
+                role="menuitem"
+                onClick={() => setOpen(false)}
+                className="flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-sm transition-colors hover:bg-accent hover:text-accent-foreground"
+              >
+                <ShieldCheck className="h-4 w-4 text-muted-foreground" />
+                {tMenu('admin')}
               </Link>
             )}
             <InstallAppButton
