@@ -3,6 +3,7 @@ export * from './bank-account-validator.js';
 export * from './spayd.js';
 export * from './isdoc-generator.js';
 export * from './ubl-generator.js';
+export * from './peppol-participant.js';
 export * from './ksef-fa3-generator.js';
 export * from './xrechnung.js';
 export * from './sk-einvoicing.js';

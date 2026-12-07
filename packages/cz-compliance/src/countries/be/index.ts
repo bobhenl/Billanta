@@ -173,6 +173,21 @@ export const BE: CountryPack = {
       source: FIN_EINVOICING,
     },
   ],
+  peppol: {
+    document: 'bis_billing_3',
+    // Every Belgian company is registered under its enterprise number (0208);
+    // the VAT number (9925) is optional (BOSA e-invoicing FAQ). The enterprise
+    // number is the VAT number without "BE", so either ID will do.
+    scheme: '0208',
+    participantId: ({ companyId, vatId }) => {
+      for (const raw of [companyId, vatId]) {
+        if (raw && validateBeEnterprise(raw)) return normalizeBeEnterprise(raw);
+      }
+      return null;
+    },
+    sendable: true,
+    source: { title: 'BOSA – einvoice.belgium.be FAQ: Peppol identifiers', url: 'https://einvoice.belgium.be/en/FAQ/general-questions-about-peppol' },
+  },
   payments: {
     iban: true,
     qr: ['epc'],

@@ -135,6 +135,20 @@ export const NO: CountryPack = {
       source: B2B_EINVOICE,
     },
   ],
+  peppol: {
+    // EHF 3.0 is Peppol BIS Billing 3.0 with the Norwegian rules (NO-R-*) that
+    // the Peppol schematron already carries.
+    document: 'bis_billing_3',
+    scheme: '0192',
+    participantId: ({ companyId, vatId }) => {
+      for (const raw of [companyId, vatId]) {
+        if (raw && isValidOrgNumber(raw)) return normalizeOrgNumber(raw);
+      }
+      return null;
+    },
+    sendable: true,
+    source: { title: 'DFØ – EHF Billing 3.0 / Peppol BIS Billing 3.0', url: 'https://anskaffelser.no/verktoy/veiledere/elektronisk-faktura' },
+  },
   payments: {
     iban: false,
     validateDomesticAccount: isValidNoBankAccount,
