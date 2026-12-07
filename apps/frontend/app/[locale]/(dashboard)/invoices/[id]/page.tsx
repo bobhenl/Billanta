@@ -17,7 +17,7 @@ import { InfoHint } from '@/components/info-hint';
 import { fetchAuditLog, type AuditPage } from '@/lib/audit';
 import { NetEstimate } from '@/components/net-estimate';
 import { displayCustomField, documentVars } from '@/lib/custom-fields';
-import { canManage, fetchCanWrite, fetchMyRole, fetchTaxModelAccess, fetchTenant, taxCountryOf, type BuyerDetailsField } from '@/lib/tenant';
+import { canManage, fetchCanWrite, fetchHasTeam, fetchMyRole, fetchTaxModelAccess, fetchTenant, taxCountryOf, type BuyerDetailsField } from '@/lib/tenant';
 import { apiFetch, ApiError, NotSignedInError } from '@/lib/api-client';
 import { MARKETPLACE_NAMES, type MarketplaceId } from '../../settings/marketplaces/types';
 import {
@@ -124,6 +124,8 @@ export default async function InvoiceDetailPage(props: { params: Promise<{ id: s
   const canEdit = await fetchCanWrite('invoices');
   const myRole = await fetchMyRole().catch(() => null);
   const canLock = canManage(myRole);
+  // A one-person company has nobody to lock a document from.
+  const team = await fetchHasTeam();
   const myId = (await auth())?.user?.id;
   const canPrivate = mayChangeLock(myRole, myId, {
     person: invoice.createdByUserId ?? null,
@@ -275,8 +277,8 @@ export default async function InvoiceDetailPage(props: { params: Promise<{ id: s
       </Link>
 
       <div className="mt-3">
-        <InvoiceLockBar id={invoice.id} locked={Boolean(invoice.lockedAt)} canLock={canLock} canPrivate={canPrivate} />
-        <RecordLock kind="invoice" id={invoice.id} level={invoice.accessLock ?? null} canChange={canPrivate} anchorId="invoice-privacy" />
+        <InvoiceLockBar id={invoice.id} locked={Boolean(invoice.lockedAt)} canLock={canLock} canPrivate={canPrivate} team={team} />
+        <RecordLock kind="invoice" id={invoice.id} level={invoice.accessLock ?? null} canChange={canPrivate} team={team} anchorId="invoice-privacy" />
       </div>
 
       <div className="flex flex-wrap items-start justify-between gap-4">

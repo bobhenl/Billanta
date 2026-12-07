@@ -180,6 +180,25 @@ export async function fetchMyRole(): Promise<string | null> {
 export const canManage = (role: string | null) => role === 'owner' || role === 'admin';
 
 /**
+ * Someone besides the signed-in user can open the company's records: a
+ * second member or an invitation still waiting. Per-record access locks and
+ * "who sees what" hints only mean something then, so a one-person company
+ * doesn't get them. Unknown (the call failed) counts as a team, so nothing
+ * disappears by mistake.
+ */
+export const fetchHasTeam = cache(async (): Promise<boolean> =>
+  hasTeam(await apiFetch<TeamShape>('/api/v1/team').catch(() => null))
+);
+
+type TeamShape = { members: unknown[]; invitations?: { expired?: boolean }[] };
+
+/** `GET /api/v1/team` read as "more than one person": for pages that fetch the team anyway. */
+export function hasTeam(team: TeamShape | null | undefined): boolean {
+  if (!team) return true;
+  return team.members.length > 1 || (team.invitations ?? []).some((i) => !i.expired);
+}
+
+/**
  * The tax model of "Po zdanění", or null when this member may not see it.
  * Owners, admins and members linked to a partner may; only the backend knows
  * the link, so a refusal is the answer rather than an error.

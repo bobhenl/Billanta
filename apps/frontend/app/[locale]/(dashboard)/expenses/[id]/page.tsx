@@ -13,7 +13,7 @@ import { AttachmentsPanel, type Attachment } from '../../invoices/[id]/attachmen
 import { ExpenseActions } from './expense-actions';
 import { RecordLock } from '@/components/record-lock';
 import { mayChangeLock } from '@/lib/record-lock';
-import { fetchMyRole, fetchTenant, taxCountryOf } from '@/lib/tenant';
+import { fetchHasTeam, fetchMyRole, fetchTenant, taxCountryOf } from '@/lib/tenant';
 import { auth } from '@/auth';
 import { ConfidentialText } from '@/components/vault/confidential-text';
 
@@ -59,7 +59,7 @@ export default async function ExpenseDetailPage(props: { params: Promise<{ id: s
     );
   }
 
-  const [role, session, tenant] = await Promise.all([fetchMyRole().catch(() => null), auth(), fetchTenant().catch(() => null)]);
+  const [role, session, tenant, team] = await Promise.all([fetchMyRole().catch(() => null), auth(), fetchTenant().catch(() => null), fetchHasTeam()]);
   const canLock = mayChangeLock(role, session?.user?.id, {
     person: expense.createdByUserId ?? null,
     accessLock: expense.accessLock ?? null,
@@ -141,7 +141,7 @@ export default async function ExpenseDetailPage(props: { params: Promise<{ id: s
       </div>
 
       <div className="mt-4">
-        <RecordLock kind="expense" id={expense.id} level={expense.accessLock ?? null} canChange={canLock} />
+        <RecordLock kind="expense" id={expense.id} level={expense.accessLock ?? null} canChange={canLock} team={team} />
       </div>
 
       <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3">

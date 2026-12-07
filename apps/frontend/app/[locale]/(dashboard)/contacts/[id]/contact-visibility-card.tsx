@@ -32,7 +32,8 @@ export function ContactVisibilityCard({
   accessLock,
   members,
   canChangeOwner,
-  canChangeLock
+  canChangeLock,
+  team = true
 }: {
   contactId: string;
   ownerUserId: string | null;
@@ -40,6 +41,8 @@ export function ContactVisibilityCard({
   members: TeamMemberOption[];
   canChangeOwner: boolean;
   canChangeLock: boolean;
+  /** False for a one-person company: no colleague to hand the client to or hide it from. */
+  team?: boolean;
 }) {
   const t = useTranslations('contacts.detail.visibility');
   const router = useRouter();
@@ -49,6 +52,8 @@ export function ContactVisibilityCard({
 
   // Nothing to say to someone who can't change it and the client is the company's.
   if (!canChangeOwner && !canChangeLock && !ownerUserId && !accessLock) return null;
+  // Alone in the company: only a setting left over from a former colleague is worth showing.
+  if (!team && !ownerUserId && !accessLock) return null;
 
   const saveOwner = (next: string | null) =>
     startTransition(async () => {
@@ -93,7 +98,7 @@ export function ContactVisibilityCard({
             </div>
           )
         )}
-        <RecordLock kind="contact" id={contactId} level={accessLock} canChange={canChangeLock} bare />
+        <RecordLock kind="contact" id={contactId} level={accessLock} canChange={canChangeLock} team={team} bare />
         {!canChangeOwner && !canChangeLock && <p className="text-xs text-muted-foreground">{t('ownerOnly')}</p>}
       </div>
     </section>
