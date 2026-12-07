@@ -76,8 +76,8 @@
       "teamRoles": "Teamrollen"
     },
     "hero": {
-      "title": "Facturatie voor Tsjechische en Slowaakse bedrijven, zonder papierwerk",
-      "subtitle": "Maak facturen met je stem via Telegram of WhatsApp, exporteer ze naar ISDOC en wees er zeker van dat alles klopt met ARES en de geldende regels.",
+      "title": "Online factureren dat ook de betalingen in de gaten houdt",
+      "subtitle": "Een factuur in een minuut, ook met je stem. Betalingen van de bank worden er vanzelf aan gekoppeld.",
       "cta": "Maak een gratis account",
       "note": "Geen creditcard nodig. Of sla de registratie over: <write>vul een factuur in</write> · <voice>dicteer er een</voice>"
     },
@@ -115,8 +115,8 @@
         "description": "De hele app en je facturen werken vanaf dag één in drie talen."
       },
       "qr": {
-        "title": "Een QR-betaalcode op elke factuur",
-        "description": "Elke factuur krijgt een QR-code volgens de standaard van de Tsjechische Bankvereniging. Vul je rekeningnummer of IBAN in en je klant scant en betaalt."
+        "title": "Een betaal-QR-code op je facturen",
+        "description": "QR Platba voor Tsjechische rekeningen, PAY by square voor Slowaakse en de EPC-code voor eurorekeningen met IBAN: je klant scant en betaalt."
       },
       "bankSync": {
         "title": "Betalingen via bank en PayPal koppelen zichzelf",
@@ -266,8 +266,8 @@
       "navLabel": "Links in de voettekst"
     },
     "seo": {
-      "title": "Billanta – online facturatie voor Tsjechische en Slowaakse bedrijven",
-      "description": "Maak facturen met ISDOC-export, klantgegevens uit ARES en een QR-betaalcode. Dicteer een concept als spraakbericht via Telegram of WhatsApp. Gratis beginnen."
+      "title": "Billanta – gratis online factureren voor zzp’ers en kleine bedrijven",
+      "description": "Online factureren voor zzp’ers en kleine bedrijven. Een factuur in een minuut, ook met je stem. Bankbetalingen worden vanzelf gekoppeld en herinneringen gaan automatisch uit. Begin gratis."
     },
     "faq": {
       "title": "Veelgestelde vragen",
@@ -5101,58 +5101,59 @@
         "name": "Free",
         "tagline": "Om uit te proberen en voor een factuur af en toe",
         "cta": "Begin gratis",
-        "features": [
-          "10 documenten per maand inbegrepen",
-          "1 gebruiker + boekhouder",
-          "ISDOC, QR-betaling, opzoeken in het handelsregister en VIES",
-          "5 AI-credits per maand",
-          "Bewaking van de btw-drempel en belastingkalender",
-          "Urenregistratie en back-ups van je gegevens"
-        ]
+        "features": {
+          "docs": "10 documenten per maand inbegrepen",
+          "users": "1 gebruiker + boekhouder",
+          "isdoc": "ISDOC, QR-betaling, opzoeken in het handelsregister en VIES",
+          "ai": "5 AI-credits per maand",
+          "czTax": "Bewaking van de btw-drempel en belastingkalender",
+          "timeBackups": "Urenregistratie en back-ups van je gegevens",
+          "csv": "CSV-export van facturen en uitgaven"
+        }
       },
       "start": {
         "name": "Start",
         "tagline": "Voor freelancers die regelmatig factureren",
         "cta": "Kies Start",
-        "features": [
-          "Onbeperkt documenten",
-          "Betalingen via bank en PayPal automatisch gekoppeld",
-          "Automatische herinneringen",
-          "Terugkerende facturen en klantenportaal",
-          "Cijfers voor de inkomstenbelasting",
-          "Export naar Pohoda en Money S3",
-          "API en webhooks (1.000 verzoeken)",
-          "30 AI-credits per maand",
-          "Gratis toegang voor je boekhouder",
-          "Facturen zonder Billanta-voettekst"
-        ]
+        "features": {
+          "unlimited": "Onbeperkt documenten",
+          "bankPaypal": "Betalingen via bank en PayPal automatisch gekoppeld",
+          "reminders": "Automatische herinneringen",
+          "recurringPortal": "Terugkerende facturen en klantenportaal",
+          "incomeTax": "Cijfers voor de inkomstenbelasting",
+          "pohoda": "Export naar Pohoda en Money S3",
+          "api1k": "API en webhooks (1.000 verzoeken)",
+          "ai30": "30 AI-credits per maand",
+          "accountantFree": "Gratis toegang voor je boekhouder",
+          "noFooter": "Facturen zonder Billanta-voettekst"
+        }
       },
       "plus": {
         "name": "Plus",
         "tagline": "AI doet het meeste werk",
         "cta": "Kies Plus",
-        "features": [
-          "Alles uit Start",
-          "150 AI-credits per maand",
-          "Btw-aangifte, controleaangifte en intracommunautaire opgave voor CZ en SK",
-          "Kaartbetalingen op facturen",
-          "3 gebruikers + boekhouder",
-          "API en webhooks (10.000 verzoeken)",
-          "Voorrang bij support"
-        ]
+        "features": {
+          "allStart": "Alles uit Start",
+          "ai150": "150 AI-credits per maand",
+          "vatFilings": "Btw-aangifte, controleaangifte en intracommunautaire opgave voor CZ en SK",
+          "cards": "Kaartbetalingen op facturen",
+          "users3": "3 gebruikers + boekhouder",
+          "api10k": "API en webhooks (10.000 verzoeken)",
+          "priority": "Voorrang bij support"
+        }
       },
       "business": {
         "name": "Business",
         "tagline": "Voor teams en meerdere bedrijven",
         "cta": "Kies Business",
-        "features": [
-          "Alles uit Plus",
-          "Netto-inkomen verdeeld over maximaal 10 vennoten",
-          "10 gebruikers met rollen",
-          "500 AI-credits per maand",
-          "API en webhooks (50.000 verzoeken)",
-          "Voorrang bij support"
-        ]
+        "features": {
+          "allPlus": "Alles uit Plus",
+          "netIncome": "Netto-inkomen verdeeld over maximaal 10 vennoten",
+          "users10": "10 gebruikers met rollen",
+          "ai500": "500 AI-credits per maand",
+          "api50k": "API en webhooks (50.000 verzoeken)",
+          "priority": "Voorrang bij support"
+        }
       }
     },
     "limitsNote": "Met Free maak je 10 documenten per maand, creditnota's tellen niet mee. De export voor Pohoda of Money S3 probeer je één keer per maand, de btw-bestanden één keer.",
@@ -5174,7 +5175,7 @@
         "types": "Facturen, proformafacturen, creditnota's en offertes",
         "isdoc": "ISDOC, QR-betaling, opzoeken in het handelsregister en VIES",
         "currencies": "Vreemde valuta met koersen van de centrale bank",
-        "languages": "Documenten in het Tsjechisch, Slowaaks en Engels",
+        "languages": "Documenten in {count} talen",
         "recurring": "Terugkerende facturen",
         "reminders": "Herinneringen bij achterstallige betaling",
         "bank": "Bankbetalingen automatisch koppelen",
@@ -5200,7 +5201,10 @@
         "stripe": "Stripe-betalingen synchroniseren",
         "vatFilingsSk": "Btw-aangifte, controleaangifte en intracommunautaire opgave (SK)",
         "netIncome": "Netto-inkomen: vennoten in de verdeling",
-        "webhooks": "Webhooks"
+        "webhooks": "Webhooks",
+        "packCalendar": "Belastingkalender – {country}",
+        "returnSummary": "{form}-overzicht voor de aangifte",
+        "csvExport": "CSV-export van facturen en uitgaven"
       },
       "cell": {
         "docsFree": "10",
@@ -5243,7 +5247,8 @@
       "items": [
         {
           "q": "Is Billanta gratis?",
-          "a": "Ja. Het Free-abonnement heeft geen tijdslimiet en vraagt geen creditcard. Je krijgt 10 documenten per maand. Heb je er meer nodig, dan heeft Start geen documentlimiet. ISDOC, QR-betalingen en bedrijven opzoeken in het ARES-register zitten in elk abonnement."
+          "a": "Ja. Het Free-abonnement heeft geen tijdslimiet en vraagt geen creditcard. Je krijgt 10 documenten per maand. Heb je er meer nodig, dan heeft Start geen documentlimiet. ISDOC, QR-betalingen en bedrijven opzoeken in het ARES-register zitten in elk abonnement.",
+          "aOther": "Ja. Het Free-abonnement heeft geen tijdslimiet en vraagt geen creditcard. Je krijgt 10 documenten per maand. Heb je er meer nodig, dan heeft Start geen documentlimiet."
         },
         {
           "q": "Zijn de prijzen inclusief btw?",
@@ -5275,7 +5280,8 @@
         },
         {
           "q": "Kan ik gebruikers of bedrijven toevoegen zonder groter abonnement?",
-          "a": "Ja. Bij Plus en Business kost een extra gebruiker {extraUser} per maand, bij betaalde abonnementen een partner in de verdeling van het netto-inkomen {extraPartner}, en bij elk abonnement 10 extra bedrijven {companySlots} per maand. Een extra zegt u op wanneer u wilt."
+          "a": "Ja. Bij Plus en Business kost een extra gebruiker {extraUser} per maand, bij betaalde abonnementen een partner in de verdeling van het netto-inkomen {extraPartner}, en bij elk abonnement 10 extra bedrijven {companySlots} per maand. Een extra zegt u op wanneer u wilt.",
+          "aOther": "Ja. Bij Plus en Business kost een extra gebruiker {extraUser} per maand, en bij elk abonnement 10 extra bedrijven {companySlots} per maand. Een extra zegt u op wanneer u wilt."
         }
       ]
     },
@@ -5328,8 +5334,24 @@
           "name": "10 extra bedrijven",
           "body": "Maak als eigenaar 10 bedrijven meer aan."
         }
-      }
-    }
+      },
+      "currencyNote": "Pakketten en extra’s hebben alleen prijzen in euro en kronen, dus je kunt ze nog niet toevoegen aan een abonnement dat in {currency} wordt betaald."
+    },
+    "standards": {
+      "ubl": "UBL-e-factuur",
+      "xrechnung": "XRechnung",
+      "ksef": "KSeF-bestand",
+      "epcQr": "EPC-betaal-QR-code",
+      "vies": "btw-nummercontrole in VIES"
+    },
+    "packTax": {
+      "calendar": "Belastingkalender – {country}",
+      "calendarReturn": "Belastingkalender en {form}-overzicht – {country}",
+      "return": "{form}-overzicht voor de aangifte"
+    },
+    "limitsNotePack": "Free dekt 10 documenten per maand; creditnota’s tellen niet mee.",
+    "notOnSale": "Betaalde abonnementen verkopen we voorlopig alleen aan bedrijven in de EU. Free werkt overal, zonder tijdslimiet.",
+    "countryLabel": "Land van je bedrijf"
   },
   "cookies": {
     "banner": {

@@ -76,8 +76,8 @@
       "teamRoles": "Teamrollen"
     },
     "hero": {
-      "title": "Rechnungen für Unternehmen in Tschechien und der Slowakei, ohne Papierkram",
-      "subtitle": "Stellen Sie Rechnungen per Sprachnachricht über Telegram oder WhatsApp aus, exportieren Sie sie nach ISDOC und verlassen Sie sich darauf, dass alles mit ARES und den geltenden Vorschriften übereinstimmt.",
+      "title": "Online-Rechnungen, die auch die Zahlungen im Blick behalten",
+      "subtitle": "Eine Rechnung in einer Minute, auch per Sprachnachricht. Zahlungen von der Bank werden ihr automatisch zugeordnet.",
       "cta": "Kostenloses Konto erstellen",
       "note": "Keine Kreditkarte nötig. Oder ganz ohne Registrierung: <write>Rechnung ausfüllen</write> · <voice>Rechnung diktieren</voice>"
     },
@@ -115,8 +115,8 @@
         "description": "Die gesamte App und Ihre Rechnungen funktionieren vom ersten Tag an in drei Sprachen."
       },
       "qr": {
-        "title": "Ein QR-Zahlungscode auf jeder Rechnung",
-        "description": "Jede Rechnung trägt einen QR-Code nach dem Standard der Tschechischen Bankenvereinigung. Hinterlegen Sie Kontonummer oder IBAN, und Ihr Kunde scannt einfach und zahlt."
+        "title": "Ein Zahlungs-QR-Code auf Ihren Rechnungen",
+        "description": "QR Platba für tschechische Konten, PAY by square für slowakische und der EPC-Code für Euro-Konten mit IBAN: Ihr Kunde scannt und zahlt."
       },
       "bankSync": {
         "title": "Bank- und PayPal-Zahlungen werden automatisch zugeordnet",
@@ -266,8 +266,8 @@
       "navLabel": "Links in der Fußzeile"
     },
     "seo": {
-      "title": "Billanta – Online-Rechnungen für Unternehmen in Tschechien und der Slowakei",
-      "description": "Stellen Sie Rechnungen mit ISDOC-Export, ARES-Kundensuche und QR-Zahlungscode aus. Diktieren Sie einen Entwurf als Sprachnachricht über Telegram oder WhatsApp. Kostenlos starten."
+      "title": "Billanta – kostenlose Online-Rechnungen für Selbstständige und kleine Unternehmen",
+      "description": "Online-Rechnungen für Selbstständige und kleine Unternehmen. Eine Rechnung in einer Minute, auch per Sprache. Bankzahlungen werden automatisch zugeordnet, Mahnungen gehen von selbst raus. Kostenlos starten."
     },
     "faq": {
       "title": "Häufige Fragen",
@@ -5101,58 +5101,59 @@
         "name": "Free",
         "tagline": "Zum Ausprobieren und für gelegentliche Rechnungen",
         "cta": "Kostenlos starten",
-        "features": [
-          "10 Belege pro Monat inklusive",
-          "1 Nutzer + Buchhaltung",
-          "ISDOC, QR-Zahlung, Registerabfrage und VIES",
-          "5 KI-Credits pro Monat",
-          "Überwachung der USt.-Schwelle und Steuerkalender",
-          "Zeiterfassung und Datensicherung"
-        ]
+        "features": {
+          "docs": "10 Belege pro Monat inklusive",
+          "users": "1 Nutzer + Buchhaltung",
+          "isdoc": "ISDOC, QR-Zahlung, Registerabfrage und VIES",
+          "ai": "5 KI-Credits pro Monat",
+          "czTax": "Überwachung der USt.-Schwelle und Steuerkalender",
+          "timeBackups": "Zeiterfassung und Datensicherung",
+          "csv": "CSV-Export von Rechnungen und Ausgaben"
+        }
       },
       "start": {
         "name": "Start",
         "tagline": "Für Freiberufler, die regelmäßig fakturieren",
         "cta": "Start wählen",
-        "features": [
-          "Unbegrenzte Belege",
-          "Abgleich von Bank- und PayPal-Zahlungen",
-          "Automatische Zahlungserinnerungen",
-          "Wiederkehrende Rechnungen und Kundenportal",
-          "Kennzahlen für die Einkommensteuer",
-          "Export für Pohoda und Money S3",
-          "API und Webhooks (1.000 Anfragen)",
-          "30 KI-Credits pro Monat",
-          "Kostenloser Zugang für die Buchhaltung",
-          "Rechnungen ohne Billanta-Fußzeile"
-        ]
+        "features": {
+          "unlimited": "Unbegrenzte Belege",
+          "bankPaypal": "Abgleich von Bank- und PayPal-Zahlungen",
+          "reminders": "Automatische Zahlungserinnerungen",
+          "recurringPortal": "Wiederkehrende Rechnungen und Kundenportal",
+          "incomeTax": "Kennzahlen für die Einkommensteuer",
+          "pohoda": "Export für Pohoda und Money S3",
+          "api1k": "API und Webhooks (1.000 Anfragen)",
+          "ai30": "30 KI-Credits pro Monat",
+          "accountantFree": "Kostenloser Zugang für die Buchhaltung",
+          "noFooter": "Rechnungen ohne Billanta-Fußzeile"
+        }
       },
       "plus": {
         "name": "Plus",
         "tagline": "Die KI erledigt den Großteil der Arbeit",
         "cta": "Plus wählen",
-        "features": [
-          "Alles aus Start",
-          "150 KI-Credits pro Monat",
-          "USt.-Erklärung, Kontrollmeldung und Zusammenfassende Meldung für CZ und SK",
-          "Kartenzahlung auf Rechnungen",
-          "3 Benutzer + Buchhaltung",
-          "API und Webhooks (10.000 Anfragen)",
-          "Bevorzugter Support"
-        ]
+        "features": {
+          "allStart": "Alles aus Start",
+          "ai150": "150 KI-Credits pro Monat",
+          "vatFilings": "USt.-Erklärung, Kontrollmeldung und Zusammenfassende Meldung für CZ und SK",
+          "cards": "Kartenzahlung auf Rechnungen",
+          "users3": "3 Benutzer + Buchhaltung",
+          "api10k": "API und Webhooks (10.000 Anfragen)",
+          "priority": "Bevorzugter Support"
+        }
       },
       "business": {
         "name": "Business",
         "tagline": "Für Teams und mehrere Unternehmen",
         "cta": "Business wählen",
-        "features": [
-          "Alles aus Plus",
-          "Nettoeinkommen auf bis zu 10 Partner aufteilen",
-          "10 Benutzer mit Rollen",
-          "500 KI-Credits pro Monat",
-          "API und Webhooks (50.000 Anfragen)",
-          "Bevorzugter Support"
-        ]
+        "features": {
+          "allPlus": "Alles aus Plus",
+          "netIncome": "Nettoeinkommen auf bis zu 10 Partner aufteilen",
+          "users10": "10 Benutzer mit Rollen",
+          "ai500": "500 KI-Credits pro Monat",
+          "api50k": "API und Webhooks (50.000 Anfragen)",
+          "priority": "Bevorzugter Support"
+        }
       }
     },
     "limitsNote": "Im Free-Tarif stellen Sie 10 Belege pro Monat aus, Gutschriften zählen nicht mit. Den Export für Pohoda oder Money S3 können Sie einmal im Monat testen, die USt.-Dateien einmal.",
@@ -5174,7 +5175,7 @@
         "types": "Rechnungen, Proformarechnungen, Gutschriften und Angebote",
         "isdoc": "ISDOC, QR-Zahlung, Registerabfrage und VIES",
         "currencies": "Fremdwährungen mit Zentralbankkursen",
-        "languages": "Belege auf Tschechisch, Slowakisch und Englisch",
+        "languages": "Belege in {count} Sprachen",
         "recurring": "Wiederkehrende Rechnungen",
         "reminders": "Zahlungserinnerungen bei Verzug",
         "bank": "Abgleich von Bankzahlungen",
@@ -5200,7 +5201,10 @@
         "stripe": "Stripe-Zahlungen synchronisieren",
         "vatFilingsSk": "USt.-Erklärung, Kontrollmeldung und Zusammenfassende Meldung (SK)",
         "netIncome": "Nettoeinkommen: Partner in der Aufteilung",
-        "webhooks": "Webhooks"
+        "webhooks": "Webhooks",
+        "packCalendar": "Steuerkalender – {country}",
+        "returnSummary": "{form}-Übersicht für die Steuererklärung",
+        "csvExport": "CSV-Export von Rechnungen und Ausgaben"
       },
       "cell": {
         "docsFree": "10",
@@ -5243,7 +5247,8 @@
       "items": [
         {
           "q": "Ist Billanta kostenlos?",
-          "a": "Ja. Der Free-Tarif ist zeitlich unbegrenzt und benötigt keine Karte. Er umfasst 10 Belege pro Monat. Wenn Sie mehr brauchen, hat Start keine Belegbegrenzung. ISDOC, QR-Zahlungen und die Firmensuche im ARES-Register sind in jedem Tarif enthalten."
+          "a": "Ja. Der Free-Tarif ist zeitlich unbegrenzt und benötigt keine Karte. Er umfasst 10 Belege pro Monat. Wenn Sie mehr brauchen, hat Start keine Belegbegrenzung. ISDOC, QR-Zahlungen und die Firmensuche im ARES-Register sind in jedem Tarif enthalten.",
+          "aOther": "Ja. Der Free-Tarif ist zeitlich unbegrenzt und benötigt keine Karte. Er umfasst 10 Belege pro Monat. Wenn Sie mehr brauchen, hat Start keine Belegbegrenzung."
         },
         {
           "q": "Sind die Preise inklusive USt.?",
@@ -5275,7 +5280,8 @@
         },
         {
           "q": "Kann ich Nutzer oder Firmen ohne größeren Tarif hinzufügen?",
-          "a": "Ja. In Plus und Business kostet ein weiterer Nutzer {extraUser} im Monat, in bezahlten Tarifen ein Partner bei der Aufteilung des Nettoeinkommens {extraPartner}, und in jedem Tarif 10 weitere Firmen {companySlots} im Monat. Zusatzoptionen sind jederzeit kündbar."
+          "a": "Ja. In Plus und Business kostet ein weiterer Nutzer {extraUser} im Monat, in bezahlten Tarifen ein Partner bei der Aufteilung des Nettoeinkommens {extraPartner}, und in jedem Tarif 10 weitere Firmen {companySlots} im Monat. Zusatzoptionen sind jederzeit kündbar.",
+          "aOther": "Ja. In Plus und Business kostet ein weiterer Nutzer {extraUser} im Monat, und in jedem Tarif 10 weitere Firmen {companySlots} im Monat. Zusatzoptionen sind jederzeit kündbar."
         }
       ]
     },
@@ -5328,8 +5334,24 @@
           "name": "10 weitere Firmen",
           "body": "Legen Sie als Inhaber 10 Firmen mehr an."
         }
-      }
-    }
+      },
+      "currencyNote": "Pakete und Zusatzoptionen gibt es nur in Euro und Kronen, zu einem Tarif in {currency} lassen sie sich noch nicht hinzufügen."
+    },
+    "standards": {
+      "ubl": "UBL-E-Rechnung",
+      "xrechnung": "XRechnung",
+      "ksef": "KSeF-Datei",
+      "epcQr": "EPC-Zahlungs-QR-Code",
+      "vies": "USt-IdNr.-Prüfung über VIES"
+    },
+    "packTax": {
+      "calendar": "Steuerkalender – {country}",
+      "calendarReturn": "Steuerkalender und {form}-Übersicht – {country}",
+      "return": "{form}-Übersicht für die Steuererklärung"
+    },
+    "limitsNotePack": "Im Free-Tarif stellen Sie 10 Belege pro Monat aus, Gutschriften zählen nicht mit.",
+    "notOnSale": "Bezahlte Tarife verkaufen wir vorerst nur an Unternehmen in der EU. Free funktioniert überall und ohne Zeitlimit.",
+    "countryLabel": "Land Ihres Unternehmens"
   },
   "cookies": {
     "banner": {

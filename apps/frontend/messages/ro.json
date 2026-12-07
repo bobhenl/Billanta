@@ -76,8 +76,8 @@
       "teamRoles": "Roluri în echipă"
     },
     "hero": {
-      "title": "Facturare pentru firmele din Cehia și Slovacia, fără hârțogăraie",
-      "subtitle": "Emiteți facturi prin mesaj vocal pe Telegram sau WhatsApp, exportați-le în ISDOC și fiți siguri că totul corespunde registrului ARES și reglementărilor în vigoare.",
+      "title": "Facturare online care urmărește și plățile",
+      "subtitle": "O factură într-un minut, chiar și cu vocea. Plățile din bancă se potrivesc singure cu ea.",
       "cta": "Creați un cont gratuit",
       "note": "Fără card de credit. Sau săriți peste înregistrare: <write>completați o factură</write> · <voice>dictați una</voice>"
     },
@@ -115,8 +115,8 @@
         "description": "Întreaga aplicație și facturile funcționează în trei limbi din prima zi."
       },
       "qr": {
-        "title": "Cod QR de plată pe fiecare factură",
-        "description": "Fiecare factură are un cod QR conform standardului Asociației Băncilor din Cehia. Adăugați numărul de cont sau IBAN-ul, iar clientul doar scanează și plătește."
+        "title": "Un cod QR de plată pe facturi",
+        "description": "QR Platba pentru conturi cehe, PAY by square pentru cele slovace și codul EPC pentru conturi în euro cu IBAN: clientul scanează și plătește."
       },
       "bankSync": {
         "title": "Plățile din bancă și PayPal se asociază singure",
@@ -266,8 +266,8 @@
       "navLabel": "Linkuri din subsol"
     },
     "seo": {
-      "title": "Billanta – facturare online pentru firmele din Cehia și Slovacia",
-      "description": "Emiteți facturi cu export ISDOC, căutarea clienților în ARES și cod QR de plată. Dictați o ciornă ca mesaj vocal pe Telegram sau WhatsApp. Începeți gratuit."
+      "title": "Billanta – facturare online gratuită pentru freelanceri și firme mici",
+      "description": "Facturare online pentru freelanceri și firme mici. O factură într-un minut, chiar și cu vocea. Plățile din bancă se potrivesc singure, iar mementourile pleacă automat. Începeți gratuit."
     },
     "faq": {
       "title": "Întrebări frecvente",
@@ -5101,58 +5101,59 @@
         "name": "Free",
         "tagline": "Pentru a încerca și pentru facturi ocazionale",
         "cta": "Începeți gratuit",
-        "features": [
-          "10 documente pe lună incluse",
-          "1 utilizator + contabil",
-          "ISDOC, plată QR, căutare în registru și VIES",
-          "5 credite AI pe lună",
-          "Urmărirea pragului de TVA și calendar fiscal",
-          "Pontaj și copii de siguranță ale datelor"
-        ]
+        "features": {
+          "docs": "10 documente pe lună incluse",
+          "users": "1 utilizator + contabil",
+          "isdoc": "ISDOC, plată QR, căutare în registru și VIES",
+          "ai": "5 credite AI pe lună",
+          "czTax": "Urmărirea pragului de TVA și calendar fiscal",
+          "timeBackups": "Pontaj și copii de siguranță ale datelor",
+          "csv": "Export CSV al facturilor și cheltuielilor"
+        }
       },
       "start": {
         "name": "Start",
         "tagline": "Pentru liber-profesioniștii care facturează regulat",
         "cta": "Alegeți Start",
-        "features": [
-          "Documente nelimitate",
-          "Asocierea plăților din bancă și PayPal",
-          "Remindere automate",
-          "Facturi recurente și portal pentru clienți",
-          "Cifre pentru impozitul pe venit",
-          "Export pentru Pohoda și Money S3",
-          "API și webhookuri (1.000 de cereri)",
-          "30 de credite AI pe lună",
-          "Acces gratuit pentru contabil",
-          "Facturi fără subsolul Billanta"
-        ]
+        "features": {
+          "unlimited": "Documente nelimitate",
+          "bankPaypal": "Asocierea plăților din bancă și PayPal",
+          "reminders": "Remindere automate",
+          "recurringPortal": "Facturi recurente și portal pentru clienți",
+          "incomeTax": "Cifre pentru impozitul pe venit",
+          "pohoda": "Export pentru Pohoda și Money S3",
+          "api1k": "API și webhookuri (1.000 de cereri)",
+          "ai30": "30 de credite AI pe lună",
+          "accountantFree": "Acces gratuit pentru contabil",
+          "noFooter": "Facturi fără subsolul Billanta"
+        }
       },
       "plus": {
         "name": "Plus",
         "tagline": "AI face cea mai mare parte a muncii",
         "cta": "Alegeți Plus",
-        "features": [
-          "Tot ce include Start",
-          "150 de credite AI pe lună",
-          "Decont TVA, declarație de control și recapitulativă pentru CZ și SK",
-          "Plăți cu cardul pe facturi",
-          "3 utilizatori + contabil",
-          "API și webhookuri (10.000 de cereri)",
-          "Asistență prioritară"
-        ]
+        "features": {
+          "allStart": "Tot ce include Start",
+          "ai150": "150 de credite AI pe lună",
+          "vatFilings": "Decont TVA, declarație de control și recapitulativă pentru CZ și SK",
+          "cards": "Plăți cu cardul pe facturi",
+          "users3": "3 utilizatori + contabil",
+          "api10k": "API și webhookuri (10.000 de cereri)",
+          "priority": "Asistență prioritară"
+        }
       },
       "business": {
         "name": "Business",
         "tagline": "Pentru echipe și mai multe firme",
         "cta": "Alegeți Business",
-        "features": [
-          "Tot ce include Plus",
-          "Venitul net împărțit între până la 10 asociați",
-          "10 utilizatori cu roluri",
-          "500 de credite AI pe lună",
-          "API și webhookuri (50.000 de cereri)",
-          "Asistență prioritară"
-        ]
+        "features": {
+          "allPlus": "Tot ce include Plus",
+          "netIncome": "Venitul net împărțit între până la 10 asociați",
+          "users10": "10 utilizatori cu roluri",
+          "ai500": "500 de credite AI pe lună",
+          "api50k": "API și webhookuri (50.000 de cereri)",
+          "priority": "Asistență prioritară"
+        }
       }
     },
     "limitsNote": "Pe Free emiteți 10 documente pe lună, notele de credit nu se numără. Exportul pentru Pohoda sau Money S3 îl puteți încerca o dată pe lună, iar fișierele de TVA o singură dată.",
@@ -5174,7 +5175,7 @@
         "types": "Facturi, proforme, facturi de stornare și oferte",
         "isdoc": "ISDOC, plată QR, căutare în registru și VIES",
         "currencies": "Valute străine la cursul băncii centrale",
-        "languages": "Documente în cehă, slovacă și engleză",
+        "languages": "Documente în {count} limbi",
         "recurring": "Facturi recurente",
         "reminders": "Remindere pentru restanțe",
         "bank": "Asocierea plăților din bancă",
@@ -5200,7 +5201,10 @@
         "stripe": "Sincronizarea plăților din Stripe",
         "vatFilingsSk": "Decont TVA, declarație de control și recapitulativă (SK)",
         "netIncome": "Venit net: asociați în împărțire",
-        "webhooks": "Webhookuri"
+        "webhooks": "Webhookuri",
+        "packCalendar": "Calendar fiscal – {country}",
+        "returnSummary": "Rezumat pentru declarația {form}",
+        "csvExport": "Export CSV al facturilor și cheltuielilor"
       },
       "cell": {
         "docsFree": "10",
@@ -5243,7 +5247,8 @@
       "items": [
         {
           "q": "Billanta este gratuită?",
-          "a": "Da. Planul Free nu are limită de timp și nu necesită card. Include 10 documente pe lună. Dacă aveți nevoie de mai multe, Start nu are limită de documente. ISDOC, plățile QR și căutarea firmelor în registrul ARES sunt incluse în toate planurile."
+          "a": "Da. Planul Free nu are limită de timp și nu necesită card. Include 10 documente pe lună. Dacă aveți nevoie de mai multe, Start nu are limită de documente. ISDOC, plățile QR și căutarea firmelor în registrul ARES sunt incluse în toate planurile.",
+          "aOther": "Da. Planul Free nu are limită de timp și nu necesită card. Include 10 documente pe lună. Dacă aveți nevoie de mai multe, Start nu are limită de documente."
         },
         {
           "q": "Prețurile includ TVA?",
@@ -5275,7 +5280,8 @@
         },
         {
           "q": "Pot adăuga utilizatori sau firme fără un plan mai mare?",
-          "a": "Da. În Plus și Business un utilizator în plus costă {extraUser} pe lună, în planurile plătite un asociat în împărțirea venitului net {extraPartner}, iar în orice plan 10 firme în plus {companySlots} pe lună. Suplimentul se anulează oricând."
+          "a": "Da. În Plus și Business un utilizator în plus costă {extraUser} pe lună, în planurile plătite un asociat în împărțirea venitului net {extraPartner}, iar în orice plan 10 firme în plus {companySlots} pe lună. Suplimentul se anulează oricând.",
+          "aOther": "Da. În Plus și Business un utilizator în plus costă {extraUser} pe lună, iar în orice plan 10 firme în plus {companySlots} pe lună. Suplimentul se anulează oricând."
         }
       ]
     },
@@ -5328,8 +5334,24 @@
           "name": "10 firme în plus",
           "body": "Ca proprietar, creezi cu 10 firme mai multe."
         }
-      }
-    }
+      },
+      "currencyNote": "Pachetele și suplimentele au prețuri doar în euro și coroane, așa că nu pot fi adăugate încă la un plan plătit în {currency}."
+    },
+    "standards": {
+      "ubl": "factură electronică UBL",
+      "xrechnung": "XRechnung",
+      "ksef": "fișier KSeF",
+      "epcQr": "cod QR de plată EPC",
+      "vies": "verificarea codului de TVA în VIES"
+    },
+    "packTax": {
+      "calendar": "Calendar fiscal – {country}",
+      "calendarReturn": "Calendar fiscal și rezumat {form} – {country}",
+      "return": "Rezumat pentru declarația {form}"
+    },
+    "limitsNotePack": "Free acoperă 10 documente pe lună; facturile de stornare nu se numără.",
+    "notOnSale": "Deocamdată vindem planurile plătite doar firmelor din UE. Free funcționează peste tot, fără limită de timp.",
+    "countryLabel": "Țara firmei dvs."
   },
   "cookies": {
     "banner": {

@@ -76,8 +76,8 @@
       "teamRoles": "Csapatszerepkörök"
     },
     "hero": {
-      "title": "Számlázás cseh és szlovák vállalkozásoknak, papírmunka nélkül",
-      "subtitle": "Állítson ki számlát hangüzenettel Telegramon vagy WhatsAppon, exportálja ISDOC formátumba, és legyen nyugodt: minden egyezik az ARES adataival és a hatályos előírásokkal.",
+      "title": "Online számlázás, amely a befizetésekre is figyel",
+      "subtitle": "Egy számla egy perc alatt, akár hangüzenetből. A banki befizetések maguktól párosulnak hozzá.",
       "cta": "Ingyenes fiók létrehozása",
       "note": "Bankkártya nem kell. Vagy regisztráció nélkül: <write>töltsön ki egy számlát</write> · <voice>diktálja be</voice>"
     },
@@ -115,8 +115,8 @@
         "description": "Az egész alkalmazás és a számlái már az első naptól három nyelven működnek."
       },
       "qr": {
-        "title": "QR-kód a fizetéshez minden számlán",
-        "description": "Minden számlán ott a Cseh Bankszövetség szabványa szerinti QR-kód. Adja meg a számlaszámát vagy IBAN-ját, a vevő pedig csak beolvassa és fizet."
+        "title": "Fizetési QR-kód a számláin",
+        "description": "QR Platba cseh, PAY by square szlovák és EPC-kód IBAN-os eurószámlákhoz: a vevő beolvassa és fizet."
       },
       "bankSync": {
         "title": "A banki és PayPal-befizetések maguktól párosulnak",
@@ -266,8 +266,8 @@
       "navLabel": "Lábléc hivatkozásai"
     },
     "seo": {
-      "title": "Billanta – online számlázás cseh és szlovák vállalkozásoknak",
-      "description": "Állítson ki számlákat ISDOC exporttal, ARES-ből kitöltött vevőadatokkal és QR-kóddal a fizetéshez. Mondja tollba a piszkozatot hangüzenetben Telegramon vagy WhatsAppon. Ingyenes kezdés."
+      "title": "Billanta – ingyenes online számlázás szabadúszóknak és kisvállalkozásoknak",
+      "description": "Online számlázás szabadúszóknak és kisvállalkozásoknak. Egy számla egy perc alatt, akár hanggal. A banki befizetések maguktól párosulnak, a felszólítások automatikusan mennek ki. Kezdje ingyen."
     },
     "faq": {
       "title": "Gyakori kérdések",
@@ -5101,58 +5101,59 @@
         "name": "Free",
         "tagline": "Kipróbáláshoz és alkalmi számlázáshoz",
         "cta": "Kezdés ingyen",
-        "features": [
-          "Havi 10 bizonylat a csomagban",
-          "1 felhasználó + könyvelő",
-          "ISDOC, QR-fizetés, cégadatok lekérése és VIES",
-          "Havi 5 MI-kredit",
-          "ÁFA-értékhatár figyelése és adónaptár",
-          "Időkövetés és adatmentés"
-        ]
+        "features": {
+          "docs": "Havi 10 bizonylat a csomagban",
+          "users": "1 felhasználó + könyvelő",
+          "isdoc": "ISDOC, QR-fizetés, cégadatok lekérése és VIES",
+          "ai": "Havi 5 MI-kredit",
+          "czTax": "ÁFA-értékhatár figyelése és adónaptár",
+          "timeBackups": "Időkövetés és adatmentés",
+          "csv": "Számlák és kiadások exportja CSV-be"
+        }
       },
       "start": {
         "name": "Start",
         "tagline": "Rendszeresen számlázó szabadúszóknak",
         "cta": "Start választása",
-        "features": [
-          "Korlátlan számú bizonylat",
-          "Banki és PayPal-befizetések automatikus párosítása",
-          "Automatikus fizetési emlékeztetők",
-          "Ismétlődő számlák és ügyfélportál",
-          "Jövedelemadó-adatok",
-          "Exportálás Pohoda és Money S3 programba",
-          "API és webhookok (1000 kérés)",
-          "Havi 30 MI-kredit",
-          "Ingyenes könyvelői hozzáférés",
-          "Számlák Billanta lábléc nélkül"
-        ]
+        "features": {
+          "unlimited": "Korlátlan számú bizonylat",
+          "bankPaypal": "Banki és PayPal-befizetések automatikus párosítása",
+          "reminders": "Automatikus fizetési emlékeztetők",
+          "recurringPortal": "Ismétlődő számlák és ügyfélportál",
+          "incomeTax": "Jövedelemadó-adatok",
+          "pohoda": "Exportálás Pohoda és Money S3 programba",
+          "api1k": "API és webhookok (1000 kérés)",
+          "ai30": "Havi 30 MI-kredit",
+          "accountantFree": "Ingyenes könyvelői hozzáférés",
+          "noFooter": "Számlák Billanta lábléc nélkül"
+        }
       },
       "plus": {
         "name": "Plus",
         "tagline": "A munka nagyját az MI végzi",
         "cta": "Plus választása",
-        "features": [
-          "Minden, ami a Start csomagban",
-          "Havi 150 MI-kredit",
-          "ÁFA-bevallás, ellenőrző és összesítő nyilatkozat CZ és SK szerint",
-          "Bankkártyás fizetés a számlákon",
-          "3 felhasználó + könyvelő",
-          "API és webhookok (10 000 kérés)",
-          "Elsőbbségi ügyfélszolgálat"
-        ]
+        "features": {
+          "allStart": "Minden, ami a Start csomagban",
+          "ai150": "Havi 150 MI-kredit",
+          "vatFilings": "ÁFA-bevallás, ellenőrző és összesítő nyilatkozat CZ és SK szerint",
+          "cards": "Bankkártyás fizetés a számlákon",
+          "users3": "3 felhasználó + könyvelő",
+          "api10k": "API és webhookok (10 000 kérés)",
+          "priority": "Elsőbbségi ügyfélszolgálat"
+        }
       },
       "business": {
         "name": "Business",
         "tagline": "Csapatoknak és több cégnek",
         "cta": "Business választása",
-        "features": [
-          "Minden, ami a Plus csomagban",
-          "Nettó jövedelem felosztása akár 10 társ között",
-          "10 felhasználó szerepkörökkel",
-          "Havi 500 MI-kredit",
-          "API és webhookok (50 000 kérés)",
-          "Elsőbbségi ügyfélszolgálat"
-        ]
+        "features": {
+          "allPlus": "Minden, ami a Plus csomagban",
+          "netIncome": "Nettó jövedelem felosztása akár 10 társ között",
+          "users10": "10 felhasználó szerepkörökkel",
+          "ai500": "Havi 500 MI-kredit",
+          "api50k": "API és webhookok (50 000 kérés)",
+          "priority": "Elsőbbségi ügyfélszolgálat"
+        }
       }
     },
     "limitsNote": "A Free csomagban havi 10 bizonylatot állíthat ki, a jóváírások nem számítanak bele. A Pohoda vagy Money S3 exportot havonta egyszer, az ÁFA-fájlokat egyszer próbálhatja ki.",
@@ -5174,7 +5175,7 @@
         "types": "Számlák, díjbekérők, jóváíró számlák és árajánlatok",
         "isdoc": "ISDOC, QR-fizetés, cégadatok lekérése és VIES",
         "currencies": "Devizás számlák jegybanki árfolyammal",
-        "languages": "Bizonylatok cseh, szlovák és angol nyelven",
+        "languages": "Bizonylatok {count} nyelven",
         "recurring": "Ismétlődő számlák",
         "reminders": "Emlékeztetők lejárt számlákhoz",
         "bank": "Banki befizetések párosítása",
@@ -5200,7 +5201,10 @@
         "stripe": "Stripe-fizetések szinkronizálása",
         "vatFilingsSk": "ÁFA-bevallás, ellenőrző és összesítő nyilatkozat (SK)",
         "netIncome": "Nettó jövedelem: társak a felosztásban",
-        "webhooks": "Webhookok"
+        "webhooks": "Webhookok",
+        "packCalendar": "Adónaptár – {country}",
+        "returnSummary": "{form}-összesítő a bevalláshoz",
+        "csvExport": "Számlák és kiadások exportja CSV-be"
       },
       "cell": {
         "docsFree": "10",
@@ -5243,7 +5247,8 @@
       "items": [
         {
           "q": "Ingyenes a Billanta?",
-          "a": "Igen. A Free csomag nem jár le, és nem kell hozzá bankkártya. Havi 10 bizonylatot tartalmaz. Ha ennél több kell, a Start csomagban nincs bizonylatkorlát. Az ISDOC, a QR-fizetés és a cégadatok lekérése az ARES nyilvántartásból minden csomagban benne van."
+          "a": "Igen. A Free csomag nem jár le, és nem kell hozzá bankkártya. Havi 10 bizonylatot tartalmaz. Ha ennél több kell, a Start csomagban nincs bizonylatkorlát. Az ISDOC, a QR-fizetés és a cégadatok lekérése az ARES nyilvántartásból minden csomagban benne van.",
+          "aOther": "Igen. A Free csomag nem jár le, és nem kell hozzá bankkártya. Havi 10 bizonylatot tartalmaz. Ha ennél több kell, a Start csomagban nincs bizonylatkorlát."
         },
         {
           "q": "Az árak tartalmazzák az ÁFÁ-t?",
@@ -5275,7 +5280,8 @@
         },
         {
           "q": "Adhatok hozzá felhasználókat vagy cégeket nagyobb csomag nélkül?",
-          "a": "Igen. A Plus és Business csomagban egy további felhasználó havi {extraUser}, a fizetős csomagokban egy társ a nettó jövedelem felosztásában {extraPartner}, és bármely csomagban 10 további cég havi {companySlots}. A kiegészítő bármikor lemondható."
+          "a": "Igen. A Plus és Business csomagban egy további felhasználó havi {extraUser}, a fizetős csomagokban egy társ a nettó jövedelem felosztásában {extraPartner}, és bármely csomagban 10 további cég havi {companySlots}. A kiegészítő bármikor lemondható.",
+          "aOther": "Igen. A Plus és Business csomagban egy további felhasználó havi {extraUser}, és bármely csomagban 10 további cég havi {companySlots}. A kiegészítő bármikor lemondható."
         }
       ]
     },
@@ -5328,8 +5334,24 @@
           "name": "10 további cég",
           "body": "Tulajdonosként 10-zel több céget hozhat létre."
         }
-      }
-    }
+      },
+      "currencyNote": "A csomagok és kiegészítők ára csak euróban és koronában van meg, ezért {currency} pénznemben fizetett csomaghoz még nem adhatók hozzá."
+    },
+    "standards": {
+      "ubl": "UBL e-számla",
+      "xrechnung": "XRechnung",
+      "ksef": "KSeF-fájl",
+      "epcQr": "EPC fizetési QR-kód",
+      "vies": "közösségi adószám ellenőrzése a VIES-ben"
+    },
+    "packTax": {
+      "calendar": "Adónaptár – {country}",
+      "calendarReturn": "Adónaptár és {form}-összesítő – {country}",
+      "return": "{form}-összesítő a bevalláshoz"
+    },
+    "limitsNotePack": "A Free csomag havi 10 bizonylatot tartalmaz, a jóváíró számlák nem számítanak bele.",
+    "notOnSale": "Fizetős csomagot egyelőre csak EU-s cégeknek árulunk. A Free mindenhol működik, időkorlát nélkül.",
+    "countryLabel": "A cége országa"
   },
   "cookies": {
     "banner": {

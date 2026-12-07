@@ -5101,58 +5101,59 @@
         "name": "Zdarma",
         "tagline": "Na vyzkoušení a občasné faktury",
         "cta": "Začít zdarma",
-        "features": [
-          "10 dokladů měsíčně v ceně",
-          "1 uživatel + účetní",
-          "ISDOC, QR platba, ARES a VIES",
-          "5 AI kreditů měsíčně",
-          "Hlídání limitu DPH a daňový kalendář",
-          "Evidence času a zálohy dat"
-        ]
+        "features": {
+          "docs": "10 dokladů měsíčně v ceně",
+          "users": "1 uživatel + účetní",
+          "isdoc": "ISDOC, QR platba, ARES a VIES",
+          "ai": "5 AI kreditů měsíčně",
+          "czTax": "Hlídání limitu DPH a daňový kalendář",
+          "timeBackups": "Evidence času a zálohy dat",
+          "csv": "Export faktur a výdajů do CSV"
+        }
       },
       "start": {
         "name": "Start",
         "tagline": "Pro OSVČ, které fakturují pravidelně",
         "cta": "Vybrat Start",
-        "features": [
-          "Neomezeně dokladů",
-          "Párování plateb z banky a PayPalu",
-          "Automatické upomínky",
-          "Opakované faktury a klientský portál",
-          "Podklady k dani z příjmů",
-          "Export pro Pohodu a Money S3",
-          "API a webhooky (1 000 požadavků)",
-          "30 AI kreditů měsíčně",
-          "Přístup pro účetní zdarma",
-          "Faktury bez patičky Billanty"
-        ]
+        "features": {
+          "unlimited": "Neomezeně dokladů",
+          "bankPaypal": "Párování plateb z banky a PayPalu",
+          "reminders": "Automatické upomínky",
+          "recurringPortal": "Opakované faktury a klientský portál",
+          "incomeTax": "Podklady k dani z příjmů",
+          "pohoda": "Export pro Pohodu a Money S3",
+          "api1k": "API a webhooky (1 000 požadavků)",
+          "ai30": "30 AI kreditů měsíčně",
+          "accountantFree": "Přístup pro účetní zdarma",
+          "noFooter": "Faktury bez patičky Billanty"
+        }
       },
       "plus": {
         "name": "Plus",
         "tagline": "AI udělá většinu práce za vás",
         "cta": "Vybrat Plus",
-        "features": [
-          "Vše ze Startu",
-          "150 AI kreditů měsíčně",
-          "Přiznání k DPH, kontrolní a souhrnné hlášení za CZ i SK",
-          "Platby kartou na faktuře",
-          "3 uživatelé + účetní",
-          "API a webhooky (10 000 požadavků)",
-          "Přednostní podpora"
-        ]
+        "features": {
+          "allStart": "Vše ze Startu",
+          "ai150": "150 AI kreditů měsíčně",
+          "vatFilings": "Přiznání k DPH, kontrolní a souhrnné hlášení za CZ i SK",
+          "cards": "Platby kartou na faktuře",
+          "users3": "3 uživatelé + účetní",
+          "api10k": "API a webhooky (10 000 požadavků)",
+          "priority": "Přednostní podpora"
+        }
       },
       "business": {
         "name": "Firma",
         "tagline": "Pro týmy a více firem",
         "cta": "Vybrat Firmu",
-        "features": [
-          "Vše z Plus",
-          "Rozdělení čistého příjmu až mezi 10 společníků",
-          "10 uživatelů s rolemi",
-          "500 AI kreditů měsíčně",
-          "API a webhooky (50 000 požadavků)",
-          "Přednostní podpora"
-        ]
+        "features": {
+          "allPlus": "Vše z Plus",
+          "netIncome": "Rozdělení čistého příjmu až mezi 10 společníků",
+          "users10": "10 uživatelů s rolemi",
+          "ai500": "500 AI kreditů měsíčně",
+          "api50k": "API a webhooky (50 000 požadavků)",
+          "priority": "Přednostní podpora"
+        }
       }
     },
     "limitsNote": "Na tarifu Zdarma vystavíte 10 dokladů měsíčně, dobropisy se nepočítají. Export pro Pohodu nebo Money S3 si vyzkoušíte jednou měsíčně a soubory pro DPH jednou za celou dobu.",
@@ -5173,8 +5174,8 @@
         "docs": "Doklady měsíčně",
         "types": "Faktury, zálohovky, dobropisy a nabídky",
         "isdoc": "ISDOC, QR platba, ARES a VIES",
-        "currencies": "Cizí měny s kurzem ČNB",
-        "languages": "Doklady česky, slovensky a anglicky",
+        "currencies": "Cizí měny s kurzem centrální banky",
+        "languages": "Doklady v {count} jazycích",
         "recurring": "Opakované faktury",
         "reminders": "Upomínky po splatnosti",
         "bank": "Párování plateb z banky",
@@ -5200,7 +5201,10 @@
         "stripe": "Synchronizace plateb ze Stripe",
         "vatFilingsSk": "Přiznání k DPH, kontrolní a souhrnný výkaz (SK)",
         "netIncome": "Čistý příjem: společníci ve výpočtu",
-        "webhooks": "Webhooky"
+        "webhooks": "Webhooky",
+        "packCalendar": "Daňový kalendář – {country}",
+        "returnSummary": "Souhrn pro přiznání {form}",
+        "csvExport": "Export faktur a výdajů do CSV"
       },
       "cell": {
         "docsFree": "10",
@@ -5243,7 +5247,8 @@
       "items": [
         {
           "q": "Je Billanta zdarma?",
-          "a": "Ano. Tarif Zdarma nemá časový limit a nepotřebuje platební kartu. Zahrnuje 10 dokladů měsíčně. Když jich potřebujete víc, Start má doklady bez omezení. ISDOC, QR platba a načítání firem z ARES jsou ve všech tarifech."
+          "a": "Ano. Tarif Zdarma nemá časový limit a nepotřebuje platební kartu. Zahrnuje 10 dokladů měsíčně. Když jich potřebujete víc, Start má doklady bez omezení. ISDOC, QR platba a načítání firem z ARES jsou ve všech tarifech.",
+          "aOther": "Ano. Tarif Zdarma nemá časový limit a nepotřebuje platební kartu. Zahrnuje 10 dokladů měsíčně. Když jich potřebujete víc, Start má doklady bez omezení."
         },
         {
           "q": "Jsou ceny včetně DPH?",
@@ -5275,7 +5280,8 @@
         },
         {
           "q": "Můžu přidat uživatele nebo firmy bez vyššího tarifu?",
-          "a": "Ano. Na tarifech Plus a Firma si přikoupíte uživatele za {extraUser} měsíčně, na placených tarifech společníka do rozdělení čistého příjmu za {extraPartner} a na každém tarifu 10 dalších firem za {companySlots} měsíčně. Doplněk kdykoli zrušíte."
+          "a": "Ano. Na tarifech Plus a Firma si přikoupíte uživatele za {extraUser} měsíčně, na placených tarifech společníka do rozdělení čistého příjmu za {extraPartner} a na každém tarifu 10 dalších firem za {companySlots} měsíčně. Doplněk kdykoli zrušíte.",
+          "aOther": "Ano. Na tarifech Plus a Firma si přikoupíte uživatele za {extraUser} měsíčně a na každém tarifu 10 dalších firem za {companySlots} měsíčně. Doplněk kdykoli zrušíte."
         }
       ]
     },
@@ -5328,8 +5334,24 @@
           "name": "10 firem navíc",
           "body": "Jako vlastník založíte o 10 firem víc."
         }
-      }
-    }
+      },
+      "currencyNote": "Balíčky a doplňky mají ceny jen v eurech a korunách, k tarifu placenému v {currency} je zatím přidat nejde."
+    },
+    "standards": {
+      "ubl": "e-faktura UBL",
+      "xrechnung": "XRechnung",
+      "ksef": "soubor pro KSeF",
+      "epcQr": "QR platba EPC",
+      "vies": "ověření DIČ ve VIES"
+    },
+    "packTax": {
+      "calendar": "Daňový kalendář – {country}",
+      "calendarReturn": "Daňový kalendář a souhrn pro {form} – {country}",
+      "return": "Souhrn pro přiznání {form}"
+    },
+    "limitsNotePack": "Zdarma pokryje 10 dokladů měsíčně, dobropisy se nepočítají.",
+    "notOnSale": "Placené tarify zatím prodáváme jen firmám v EU. Zdarma funguje všude a bez časového omezení.",
+    "countryLabel": "Země vaší firmy"
   },
   "cookies": {
     "banner": {

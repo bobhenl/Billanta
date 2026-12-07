@@ -76,8 +76,8 @@
       "teamRoles": "Rôles d’équipe"
     },
     "hero": {
-      "title": "La facturation des entreprises tchèques et slovaques, sans la paperasse",
-      "subtitle": "Émettez vos factures à la voix via Telegram ou WhatsApp, exportez-les en ISDOC et soyez sûr que tout correspond à ARES et à la réglementation en vigueur.",
+      "title": "La facturation en ligne qui surveille aussi les paiements",
+      "subtitle": "Une facture en une minute, même à la voix. Les paiements reçus en banque s’y rapprochent tout seuls.",
       "cta": "Créer un compte gratuit",
       "note": "Sans carte bancaire. Ou sans inscription : <write>remplissez une facture</write> · <voice>dictez-la</voice>"
     },
@@ -115,8 +115,8 @@
         "description": "Toute l’application et vos factures fonctionnent en trois langues dès le premier jour."
       },
       "qr": {
-        "title": "Un QR code de paiement sur chaque facture",
-        "description": "Chaque facture porte un QR code au standard de l’Association bancaire tchèque. Ajoutez votre numéro de compte ou votre IBAN : votre client n’a qu’à scanner pour payer."
+        "title": "Un QR code de paiement sur vos factures",
+        "description": "QR Platba pour les comptes tchèques, PAY by square pour les slovaques et le code EPC pour les comptes en euros avec IBAN : votre client scanne et paie."
       },
       "bankSync": {
         "title": "Paiements bancaires et PayPal rapprochés automatiquement",
@@ -266,8 +266,8 @@
       "navLabel": "Liens du pied de page"
     },
     "seo": {
-      "title": "Billanta – facturation en ligne pour les entreprises tchèques et slovaques",
-      "description": "Émettez des factures avec export ISDOC, recherche des clients dans ARES et QR code de paiement. Dictez un brouillon par message vocal via Telegram ou WhatsApp. Gratuit pour commencer."
+      "title": "Billanta – facturation en ligne gratuite pour indépendants et petites entreprises",
+      "description": "Facturation en ligne pour indépendants et petites entreprises. Une facture en une minute, même à la voix. Les paiements bancaires se rapprochent seuls et les relances partent automatiquement. Commencez gratuitement."
     },
     "faq": {
       "title": "Questions fréquentes",
@@ -5101,58 +5101,59 @@
         "name": "Free",
         "tagline": "Pour essayer et pour une facture de temps en temps",
         "cta": "Commencer gratuitement",
-        "features": [
-          "10 documents par mois inclus",
-          "1 utilisateur + comptable",
-          "ISDOC, paiement par QR code, recherche au registre et VIES",
-          "5 crédits IA par mois",
-          "Suivi du seuil de TVA et calendrier fiscal",
-          "Suivi du temps et sauvegardes des données"
-        ]
+        "features": {
+          "docs": "10 documents par mois inclus",
+          "users": "1 utilisateur + comptable",
+          "isdoc": "ISDOC, paiement par QR code, recherche au registre et VIES",
+          "ai": "5 crédits IA par mois",
+          "czTax": "Suivi du seuil de TVA et calendrier fiscal",
+          "timeBackups": "Suivi du temps et sauvegardes des données",
+          "csv": "Export CSV des factures et des dépenses"
+        }
       },
       "start": {
         "name": "Start",
         "tagline": "Pour les indépendants qui facturent régulièrement",
         "cta": "Choisir Start",
-        "features": [
-          "Documents illimités",
-          "Rapprochement des paiements bancaires et PayPal",
-          "Relances automatiques",
-          "Factures récurrentes et portail client",
-          "Données pour l’impôt sur le revenu",
-          "Export vers Pohoda et Money S3",
-          "API et webhooks (1 000 requêtes)",
-          "30 crédits IA par mois",
-          "Accès gratuit pour votre comptable",
-          "Factures sans le pied de page Billanta"
-        ]
+        "features": {
+          "unlimited": "Documents illimités",
+          "bankPaypal": "Rapprochement des paiements bancaires et PayPal",
+          "reminders": "Relances automatiques",
+          "recurringPortal": "Factures récurrentes et portail client",
+          "incomeTax": "Données pour l’impôt sur le revenu",
+          "pohoda": "Export vers Pohoda et Money S3",
+          "api1k": "API et webhooks (1 000 requêtes)",
+          "ai30": "30 crédits IA par mois",
+          "accountantFree": "Accès gratuit pour votre comptable",
+          "noFooter": "Factures sans le pied de page Billanta"
+        }
       },
       "plus": {
         "name": "Plus",
         "tagline": "L’IA fait l’essentiel du travail",
         "cta": "Choisir Plus",
-        "features": [
-          "Tout ce qu’inclut Start",
-          "150 crédits IA par mois",
-          "Déclaration de TVA, relevé de contrôle et état récapitulatif pour CZ et SK",
-          "Paiement par carte sur les factures",
-          "3 utilisateurs + comptable",
-          "API et webhooks (10 000 requêtes)",
-          "Support prioritaire"
-        ]
+        "features": {
+          "allStart": "Tout ce qu’inclut Start",
+          "ai150": "150 crédits IA par mois",
+          "vatFilings": "Déclaration de TVA, relevé de contrôle et état récapitulatif pour CZ et SK",
+          "cards": "Paiement par carte sur les factures",
+          "users3": "3 utilisateurs + comptable",
+          "api10k": "API et webhooks (10 000 requêtes)",
+          "priority": "Support prioritaire"
+        }
       },
       "business": {
         "name": "Business",
         "tagline": "Pour les équipes et les groupes d’entreprises",
         "cta": "Choisir Business",
-        "features": [
-          "Tout ce qu’inclut Plus",
-          "Revenu net réparti entre 10 associés au plus",
-          "10 utilisateurs avec rôles",
-          "500 crédits IA par mois",
-          "API et webhooks (50 000 requêtes)",
-          "Support prioritaire"
-        ]
+        "features": {
+          "allPlus": "Tout ce qu’inclut Plus",
+          "netIncome": "Revenu net réparti entre 10 associés au plus",
+          "users10": "10 utilisateurs avec rôles",
+          "ai500": "500 crédits IA par mois",
+          "api50k": "API et webhooks (50 000 requêtes)",
+          "priority": "Support prioritaire"
+        }
       }
     },
     "limitsNote": "La formule Free couvre 10 documents par mois, les avoirs ne comptent pas. Vous pouvez essayer l’export Pohoda ou Money S3 une fois par mois, et les fichiers de TVA une fois.",
@@ -5174,7 +5175,7 @@
         "types": "Factures, factures proforma, avoirs et devis",
         "isdoc": "ISDOC, paiement par QR code, recherche au registre et VIES",
         "currencies": "Devises étrangères au taux de la banque centrale",
-        "languages": "Documents en tchèque, slovaque et anglais",
+        "languages": "Documents en {count} langues",
         "recurring": "Factures récurrentes",
         "reminders": "Relances des factures en retard",
         "bank": "Rapprochement des paiements bancaires",
@@ -5200,7 +5201,10 @@
         "stripe": "Synchronisation des paiements Stripe",
         "vatFilingsSk": "Déclaration de TVA, relevé de contrôle et état récapitulatif (SK)",
         "netIncome": "Revenu net : associés dans la répartition",
-        "webhooks": "Webhooks"
+        "webhooks": "Webhooks",
+        "packCalendar": "Calendrier fiscal – {country}",
+        "returnSummary": "Récapitulatif pour la déclaration {form}",
+        "csvExport": "Export CSV des factures et des dépenses"
       },
       "cell": {
         "docsFree": "10",
@@ -5243,7 +5247,8 @@
       "items": [
         {
           "q": "Billanta est-il gratuit ?",
-          "a": "Oui. La formule Free n’a pas de limite de durée et ne demande aucune carte bancaire. Elle inclut 10 documents par mois. S’il vous en faut plus, Start n’a pas de limite de documents. ISDOC, paiements par QR code et recherche d’entreprises dans le registre ARES sont inclus dans toutes les formules."
+          "a": "Oui. La formule Free n’a pas de limite de durée et ne demande aucune carte bancaire. Elle inclut 10 documents par mois. S’il vous en faut plus, Start n’a pas de limite de documents. ISDOC, paiements par QR code et recherche d’entreprises dans le registre ARES sont inclus dans toutes les formules.",
+          "aOther": "Oui. La formule Free n’a pas de limite de durée et ne demande aucune carte bancaire. Elle inclut 10 documents par mois. S’il vous en faut plus, Start n’a pas de limite de documents."
         },
         {
           "q": "Les prix incluent-ils la TVA ?",
@@ -5275,7 +5280,8 @@
         },
         {
           "q": "Puis-je ajouter des utilisateurs ou des entreprises sans changer de formule ?",
-          "a": "Oui. Avec Plus et Business, un utilisateur de plus coûte {extraUser} par mois ; avec une formule payante, un associé dans la répartition du revenu net coûte {extraPartner} ; et avec toute formule, 10 entreprises de plus coûtent {companySlots} par mois. Une option se résilie à tout moment."
+          "a": "Oui. Avec Plus et Business, un utilisateur de plus coûte {extraUser} par mois ; avec une formule payante, un associé dans la répartition du revenu net coûte {extraPartner} ; et avec toute formule, 10 entreprises de plus coûtent {companySlots} par mois. Une option se résilie à tout moment.",
+          "aOther": "Oui. Avec Plus et Business, un utilisateur de plus coûte {extraUser} par mois ; avec toute formule, 10 entreprises de plus coûtent {companySlots} par mois. Une option se résilie à tout moment."
         }
       ]
     },
@@ -5328,8 +5334,24 @@
           "name": "10 entreprises de plus",
           "body": "Créez 10 entreprises de plus en tant que propriétaire."
         }
-      }
-    }
+      },
+      "currencyNote": "Les packs et options n’ont de prix qu’en euros et en couronnes ; on ne peut pas encore les ajouter à une formule payée en {currency}."
+    },
+    "standards": {
+      "ubl": "facture électronique UBL",
+      "xrechnung": "XRechnung",
+      "ksef": "fichier KSeF",
+      "epcQr": "QR code de paiement EPC",
+      "vies": "vérification du numéro de TVA dans VIES"
+    },
+    "packTax": {
+      "calendar": "Calendrier fiscal – {country}",
+      "calendarReturn": "Calendrier fiscal et récapitulatif {form} – {country}",
+      "return": "Récapitulatif pour la déclaration {form}"
+    },
+    "limitsNotePack": "Free couvre 10 documents par mois ; les avoirs ne comptent pas.",
+    "notOnSale": "Pour l’instant, nous vendons les formules payantes aux entreprises de l’UE uniquement. Free fonctionne partout, sans limite de durée.",
+    "countryLabel": "Pays de votre entreprise"
   },
   "cookies": {
     "banner": {

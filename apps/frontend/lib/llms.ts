@@ -4,7 +4,10 @@ import { brandsFor, comparedPages } from '@/lib/competitors';
 import { FEATURE_PAGES } from '@/lib/feature-pages';
 import { GLOSSARY } from '@/lib/glossary';
 import { glossaryText } from '@/lib/glossary-content';
+import { DOCUMENT_LANGUAGES } from '@faktur/cz-compliance';
 import { addonFaqParams, BANK_TRANSFER_SURCHARGE_PERCENT, COMPARISON, formatPlanPrice, PLANS, type PlanCurrency } from '@/lib/plans';
+import { pricingCaps } from '@/lib/pricing-caps';
+import { compareRowApplies, planLines } from '@/lib/pricing-country';
 import { CALCULATORS, GUIDES, GUIDES_HUB_LOCALES } from '@/lib/public-tools';
 import { REFERRAL_REWARDS } from '@/lib/referral';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
@@ -43,8 +46,12 @@ function price(currency: PlanCurrency, value: number) {
   return formatPlanPrice(value, currency, 'en');
 }
 
+// The plan lines and table rows as a Czech company sees them, the default of the main locale;
+// /pricing itself switches them per country.
+const CZ_CAPS = pricingCaps('CZ');
+
 function pricingLines(): string[] {
-  const plans = en.pricing.plans as Record<string, { name: string; tagline: string; features: string[] }>;
+  const plans = en.pricing.plans as Record<string, { name: string; tagline: string; features: Record<string, string> }>;
   return [
     ...PLANS.map((p) => {
       const copy = plans[p.key]!;
@@ -52,10 +59,10 @@ function pricingLines(): string[] {
         p.price.CZK.monthly === 0
           ? 'free, no time limit'
           : `${price('CZK', p.price.CZK.yearly)} / ${price('EUR', p.price.EUR.yearly)} a month billed yearly, ${price('CZK', p.price.CZK.monthly)} / ${price('EUR', p.price.EUR.monthly)} billed monthly`;
-      return `- ${copy.name} (${copy.tagline}): ${cost}. ${copy.features.join('; ')}.`;
+      return `- ${copy.name} (${copy.tagline}): ${cost}. ${planLines(p.key, CZ_CAPS).map((id) => copy.features[id]).filter(Boolean).join('; ')}.`;
     }),
     '',
-    `Prices exclude VAT. Card subscriptions can be cancelled any time. Paying by bank transfer against a proforma costs ${BANK_TRANSFER_SURCHARGE_PERCENT} % more and is in CZK only. ${en.pricing.limitsNote} ${en.pricing.aiCreditNote}`
+    `Prices exclude VAT. Card subscriptions can be cancelled any time. Paying by bank transfer against a proforma costs ${BANK_TRANSFER_SURCHARGE_PERCENT} % more and is in CZK only. The plan lines above are for a Czech company; elsewhere the Czech and Slovak tax tools are left out and the country's own tax calendar and e-invoice formats are listed instead. ${en.pricing.limitsNote} ${en.pricing.aiCreditNote}`
   ];
 }
 
@@ -209,7 +216,9 @@ function comparisonTable(): string[] {
     `|---|${names.map(() => '---').join('|')}|`,
     ...COMPARISON.flatMap((g) => [
       `| **${groups[g.group] ?? g.group}** |${names.map(() => ' ').join('|')}|`,
-      ...g.rows.map(([row, values]) => `| ${rows[row] ?? row} | ${values.map(cell).join(' | ')} |`)
+      ...g.rows
+        .filter(([row]) => compareRowApplies(row, CZ_CAPS))
+        .map(([row, values]) => `| ${fill(rows[row] ?? row, { count: DOCUMENT_LANGUAGES.length })} | ${values.map(cell).join(' | ')} |`)
     ])
   ];
 }

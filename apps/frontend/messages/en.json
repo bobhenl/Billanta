@@ -115,8 +115,8 @@
         "description": "The whole app and your invoices work in three languages from day one."
       },
       "qr": {
-        "title": "A QR payment code on every invoice",
-        "description": "A Czech Banking Association QR code: your customer just scans and pays."
+        "title": "A payment QR code on your invoices",
+        "description": "QR Platba for Czech accounts, PAY by square for Slovak ones and the EPC code for euro IBAN accounts: your customer just scans and pays."
       },
       "bankSync": {
         "title": "Bank and PayPal payments match themselves",
@@ -5101,58 +5101,59 @@
         "name": "Free",
         "tagline": "To try it out and for the odd invoice",
         "cta": "Start free",
-        "features": [
-          "10 documents a month included",
-          "1 user + accountant",
-          "ISDOC, QR payment, registry lookup and VIES",
-          "5 AI credits a month",
-          "VAT threshold tracking and tax calendar",
-          "Time tracking and data backups"
-        ]
+        "features": {
+          "docs": "10 documents a month included",
+          "users": "1 user + accountant",
+          "isdoc": "ISDOC, QR payment, registry lookup and VIES",
+          "ai": "5 AI credits a month",
+          "czTax": "VAT threshold tracking and tax calendar",
+          "timeBackups": "Time tracking and data backups",
+          "csv": "CSV export of invoices and expenses"
+        }
       },
       "start": {
         "name": "Start",
         "tagline": "For freelancers who invoice regularly",
         "cta": "Choose Start",
-        "features": [
-          "Unlimited documents",
-          "Bank and PayPal payment matching",
-          "Automatic reminders",
-          "Recurring invoices and client portal",
-          "Income tax figures",
-          "Export for Pohoda and Money S3",
-          "API and webhooks (1,000 requests)",
-          "30 AI credits a month",
-          "Free accountant access",
-          "Invoices without the Billanta footer"
-        ]
+        "features": {
+          "unlimited": "Unlimited documents",
+          "bankPaypal": "Bank and PayPal payment matching",
+          "reminders": "Automatic reminders",
+          "recurringPortal": "Recurring invoices and client portal",
+          "incomeTax": "Income tax figures",
+          "pohoda": "Export for Pohoda and Money S3",
+          "api1k": "API and webhooks (1,000 requests)",
+          "ai30": "30 AI credits a month",
+          "accountantFree": "Free accountant access",
+          "noFooter": "Invoices without the Billanta footer"
+        }
       },
       "plus": {
         "name": "Plus",
         "tagline": "AI does most of the work",
         "cta": "Choose Plus",
-        "features": [
-          "Everything in Start",
-          "150 AI credits a month",
-          "VAT return, control and summary statements for CZ and SK",
-          "Card payments on invoices",
-          "3 users + accountant",
-          "API and webhooks (10,000 requests)",
-          "Priority support"
-        ]
+        "features": {
+          "allStart": "Everything in Start",
+          "ai150": "150 AI credits a month",
+          "vatFilings": "VAT return, control and summary statements for CZ and SK",
+          "cards": "Card payments on invoices",
+          "users3": "3 users + accountant",
+          "api10k": "API and webhooks (10,000 requests)",
+          "priority": "Priority support"
+        }
       },
       "business": {
         "name": "Business",
         "tagline": "For teams and several companies",
         "cta": "Choose Business",
-        "features": [
-          "Everything in Plus",
-          "Net income split between up to 10 partners",
-          "10 users with roles",
-          "500 AI credits a month",
-          "API and webhooks (50,000 requests)",
-          "Priority support"
-        ]
+        "features": {
+          "allPlus": "Everything in Plus",
+          "netIncome": "Net income split between up to 10 partners",
+          "users10": "10 users with roles",
+          "ai500": "500 AI credits a month",
+          "api50k": "API and webhooks (50,000 requests)",
+          "priority": "Priority support"
+        }
       }
     },
     "limitsNote": "Free covers 10 documents a month; credit notes don't count. You can try the Pohoda or Money S3 export once a month, and the VAT files once.",
@@ -5174,7 +5175,7 @@
         "types": "Invoices, proformas, credit notes and quotes",
         "isdoc": "ISDOC, QR payment, registry lookup and VIES",
         "currencies": "Foreign currencies with central-bank rates",
-        "languages": "Documents in Czech, Slovak and English",
+        "languages": "Documents in {count} languages",
         "recurring": "Recurring invoices",
         "reminders": "Overdue reminders",
         "bank": "Bank payment matching",
@@ -5200,7 +5201,10 @@
         "stripe": "Stripe payment sync",
         "vatFilingsSk": "VAT return, control and summary statements (SK)",
         "netIncome": "Net income: partners in the split",
-        "webhooks": "Webhooks"
+        "webhooks": "Webhooks",
+        "packCalendar": "Tax calendar – {country}",
+        "returnSummary": "{form} return summary",
+        "csvExport": "CSV export of invoices and expenses"
       },
       "cell": {
         "docsFree": "10",
@@ -5243,7 +5247,8 @@
       "items": [
         {
           "q": "Is Billanta free?",
-          "a": "Yes. The Free plan has no time limit and needs no card. It includes 10 documents a month. If you need more, Start has no document limit. ISDOC, QR payments and company lookup in the ARES registry are in every plan."
+          "a": "Yes. The Free plan has no time limit and needs no card. It includes 10 documents a month. If you need more, Start has no document limit. ISDOC, QR payments and company lookup in the ARES registry are in every plan.",
+          "aOther": "Yes. The Free plan has no time limit and needs no card. It includes 10 documents a month. If you need more, Start has no document limit."
         },
         {
           "q": "Do the prices include VAT?",
@@ -5275,7 +5280,8 @@
         },
         {
           "q": "Can I add users or companies without a bigger plan?",
-          "a": "Yes. On Plus and Business you can add a user for {extraUser} a month, on paid plans a partner in the net income split for {extraPartner}, and on any plan 10 more companies for {companySlots} a month. Cancel an add-on any time."
+          "a": "Yes. On Plus and Business you can add a user for {extraUser} a month, on paid plans a partner in the net income split for {extraPartner}, and on any plan 10 more companies for {companySlots} a month. Cancel an add-on any time.",
+          "aOther": "Yes. On Plus and Business you can add a user for {extraUser} a month, and on any plan 10 more companies for {companySlots} a month. Cancel an add-on any time."
         }
       ]
     },
@@ -5328,8 +5334,24 @@
           "name": "10 company slots",
           "body": "Create 10 more companies as their owner."
         }
-      }
-    }
+      },
+      "currencyNote": "Packs and add-ons are priced in euro and koruna only, so they can't be added to a plan paid in {currency} yet."
+    },
+    "standards": {
+      "ubl": "UBL e-invoice",
+      "xrechnung": "XRechnung",
+      "ksef": "KSeF file",
+      "epcQr": "EPC payment QR code",
+      "vies": "VIES VAT ID check"
+    },
+    "packTax": {
+      "calendar": "Tax calendar – {country}",
+      "calendarReturn": "Tax calendar and {form} return summary – {country}",
+      "return": "{form} return summary"
+    },
+    "limitsNotePack": "Free covers 10 documents a month; credit notes don't count.",
+    "notOnSale": "For now we sell paid plans to companies in the EU only. Free works everywhere, with no time limit.",
+    "countryLabel": "Your company's country"
   },
   "cookies": {
     "banner": {
