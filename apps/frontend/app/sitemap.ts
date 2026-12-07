@@ -158,7 +158,8 @@ export function sitemapShardCount(): number {
 /**
  * Next 15 serves each shard at `/sitemap/<id>.xml` and emits no index file
  * at `/sitemap.xml` itself, so `robots.ts` lists every shard URL directly
- * (multiple `Sitemap:` lines are valid robots.txt).
+ * (multiple `Sitemap:` lines are valid robots.txt) and `sitemap.xml/route.ts`
+ * serves an index of the same list.
  */
 export function sitemapShardUrls(): string[] {
   return Array.from({ length: sitemapShardCount() }, (_, id) => `${SITE_URL}/sitemap/${id}.xml`);
