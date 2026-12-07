@@ -2828,7 +2828,7 @@ export const einvoiceParticipants = pgTable("einvoice_participants", {
   id: uuid("id").primaryKey().defaultRandom(),
   tenantId: uuid("tenant_id").notNull().references(() => tenants.id, { onDelete: "restrict" }),
   provider: varchar("provider", { length: 32 }).notNull(),
-  /** `scheme:id` from the company's country (0245:DIČ in SK, 0208 in BE, 0192 in NO). Unique among active registrations across all tenants. */
+  /** `scheme:id` from the company's country (0245:DIČ in SK, 0208 in BE, 0192 in NO). Unique among registered (verified) rows across all tenants; pending claims hold nothing (0144). */
   participantId: varchar("participant_id", { length: 64 }).notNull(),
   status: varchar("status", { length: 16 }).$type<EInvoiceParticipantStatus>().notNull().default("pending"),
   /** The provider's own ID of the registration, for later calls. */

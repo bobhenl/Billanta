@@ -1,0 +1,28 @@
+-- Peppol participant IDs are held by verified registrations only.
+--
+-- Until now any registration that was not deregistered held its participant
+-- ID globally, pending ones included. A pending registration is a claim
+-- nobody has proved yet (Recommand verifies the company only when its owner
+-- opens the link), so a company could type in someone else's KBO, org
+-- number or DIČ and leave the real company with einvoice_participant_taken
+-- for good. Now only a registered row holds the slot: any number of pending
+-- claims may exist, the first one the provider verifies wins, and a later
+-- verification of the same ID ends as failed (EInvoicingService). Incoming
+-- documents were already routed to registered rows only
+-- (einvoice_tenant_for_participant), so routing does not change. The same
+-- rule covers SK (0245:<DIČ>), BE and NO alike.
+--
+-- Also reviewed here, and left as it is on purpose: platform_ec_sales_list
+-- (0140) is SECURITY DEFINER, returns every company's platform sales and is
+-- executable by faktur_app. Only the admin export behind PlatformAdminGuard
+-- calls it. Narrowing it inside the database would need a caller the
+-- database can tell apart, and with one login it cannot: a GUC flag or a
+-- NOLOGIN role that faktur_app may SET ROLE to can be set by any SQL that
+-- runs as faktur_app. And SQL running as faktur_app can already set
+-- app.current_tenant_id to any company and read its rows through RLS, so a
+-- check in this function would not protect anything that is not already
+-- exposed. The real narrowing is a separate admin database login, which is
+-- a production credential change for the owner to decide.
+DROP INDEX IF EXISTS "einvoice_participants_participant_unique";
+--> statement-breakpoint
+CREATE UNIQUE INDEX IF NOT EXISTS "einvoice_participants_participant_unique" ON "einvoice_participants" ("provider", "participant_id") WHERE "status" = 'registered';

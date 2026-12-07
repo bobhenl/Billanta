@@ -99,6 +99,7 @@ export class AdminBillingService {
   async ecSalesList(month: string | undefined) {
     const range = monthRange(month);
     if (!range) throw new BadRequestException("invalid_month");
+    // Cross-company on purpose; why the function itself is not narrowed further: migration 0144.
     const sales = await this.dbService.db.execute<PlatformSale>(
       sql`SELECT * FROM platform_ec_sales_list(${range.from.toISOString()}::timestamptz, ${range.to.toISOString()}::timestamptz)`,
     );

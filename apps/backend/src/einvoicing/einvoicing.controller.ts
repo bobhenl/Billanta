@@ -4,7 +4,7 @@ import type { Request } from "express";
 import { createZodDto } from "nestjs-zod";
 import { z } from "zod";
 import { JwtAuthGuard } from "../auth/jwt-auth.guard";
-import { assertMayDo } from "../tenancy/permissions";
+import { assertMayDo, mayDo } from "../tenancy/permissions";
 import type { TenantScopedRequest } from "../tenancy/tenant-context.middleware";
 import { createExpenseSchema } from "../expenses/dto/create-expense.dto";
 import { EInvoicingService } from "./einvoicing.service";
@@ -81,8 +81,12 @@ export class EInvoicingSettingsController {
 
   @Get()
   @ApiOperation({ summary: "Whether Peppol is available, the company's Peppol address and its registration, if any" })
-  get(@Req() req: TenantScopedRequest) {
-    return this.einvoicing.capability(req.tenantDb!, req.user!.tenantId);
+  async get(@Req() req: TenantScopedRequest) {
+    const capability = await this.einvoicing.capability(req.tenantDb!, req.user!.tenantId);
+    // The verification link lets whoever opens it act for the company at the
+    // provider, so only members who may manage integrations get it.
+    if (capability.participant && !mayDo(req.user, "settings.integrations")) return { ...capability, participant: { ...capability.participant, actionUrl: null } };
+    return capability;
   }
 
   @Post("register")

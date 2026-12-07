@@ -175,6 +175,12 @@ export class RecommandEInvoiceProvider implements EInvoiceProvider {
     const given = Buffer.from(String(Array.isArray(header) ? header[0] : (header ?? "")), "utf8");
     const expected = Buffer.from(signRecommandWebhook(request.rawBody, this.config.webhookSecret), "utf8");
     if (given.length !== expected.length || !timingSafeEqual(given, expected)) throw new WebhookSignatureError("invalid_signature");
+    // The signature covers the body only: Recommand sends no timestamp and no
+    // event ID, so there is no freshness window to check and a captured call
+    // can be replayed. Every event is therefore safe to apply twice: delivery
+    // statuses only move forward (applyStatusUpdate), received documents are
+    // unique by document ID, and a verification result never downgrades a
+    // registration (EInvoicingService.webhookParticipant).
 
     let event: RecommandEvent;
     try {

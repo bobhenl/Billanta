@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { BadRequestException, ConflictException, Inject, Injectable, Logger, NotFoundException } from "@nestjs/common";
-import { and, desc, eq, notInArray } from "drizzle-orm";
+import { and, desc, eq, inArray, notInArray, sql } from "drizzle-orm";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import * as schema from "../../drizzle/schema";
 import { DbService } from "../db/db.service";
@@ -77,6 +77,15 @@ export class EInvoicingService {
     // The company changed its number since: the old registration is not ours to resume.
     const resume = existing?.status === "pending" && existing.participantId === participantId ? existing.providerRef : null;
 
+    // Only a verified registration holds the participant ID (0144), so a
+    // pending claim on someone else's number blocks nobody. Refuse early when
+    // another company already holds it, instead of sending them to verify.
+    const holder = await db.execute<{ tenant_id: string | null }>(
+      sql`SELECT einvoice_tenant_for_participant(${this.provider.key}, ${participantId}) AS tenant_id`,
+    );
+    const holderId = [...holder][0]?.tenant_id;
+    if (holderId && holderId !== tenantId) throw new ConflictException("einvoice_participant_taken");
+
     const result = await this.provider.registerParticipant({
       participantId,
       legalName: tenant.legalName,
@@ -103,7 +112,7 @@ export class EInvoicingService {
       const [row] = await db.insert(schema.einvoiceParticipants).values({ tenantId, provider: this.provider.key, ...values }).returning();
       return row;
     } catch (err) {
-      // The global unique index: another company already holds this DIČ.
+      // The global unique index on registered rows: another company got there first.
       if (isUniqueViolation(err)) throw new ConflictException("einvoice_participant_taken");
       throw err;
     }
@@ -210,6 +219,9 @@ export class EInvoicingService {
   }
 
   private async applyStatus(db: TenantDb, tenantId: string, row: typeof schema.outgoingEInvoices.$inferSelect, update: DeliveryStatusUpdate) {
+    const patch = applyStatusUpdate(row, update);
+    // A redelivered (or replayed) webhook that changes nothing adds no log row either.
+    if (!Object.keys(patch).length && row.status === update.status) return;
     await db.insert(schema.einvoiceStatusEvents).values({
       tenantId,
       outgoingEInvoiceId: row.id,
@@ -217,7 +229,6 @@ export class EInvoicingService {
       reason: update.reason ?? null,
       occurredAt: update.occurredAt,
     });
-    const patch = applyStatusUpdate(row, update);
     if (Object.keys(patch).length) {
       await db
         .update(schema.outgoingEInvoices)
@@ -334,24 +345,31 @@ export class EInvoicingService {
       this.logger.warn("E-invoicing participant event for an unknown registration");
       return false;
     }
-    await this.inTenant(found.tenant_id, (db) =>
-      db
-        .update(schema.einvoiceParticipants)
-        .set({
-          status: event.status,
-          lastError: event.error ?? null,
-          actionUrl: null,
-          registeredAt: event.status === "registered" ? new Date() : null,
-          updatedAt: new Date(),
-        })
-        .where(
-          and(
-            eq(schema.einvoiceParticipants.provider, this.provider.key),
-            eq(schema.einvoiceParticipants.providerRef, event.providerRef!),
-            notInArray(schema.einvoiceParticipants.status, ["deregistered"]),
+    const set = (status: "registered" | "failed", error: string | null) =>
+      this.inTenant(found.tenant_id!, (db) =>
+        db
+          .update(schema.einvoiceParticipants)
+          .set({ status, lastError: error, actionUrl: null, registeredAt: status === "registered" ? new Date() : null, updatedAt: new Date() })
+          .where(
+            and(
+              eq(schema.einvoiceParticipants.provider, this.provider.key),
+              eq(schema.einvoiceParticipants.providerRef, event.providerRef!),
+              // Recommand signs the body only, with no timestamp or event ID,
+              // so a captured call can be replayed. Only move forward: a
+              // verification may complete a pending or refused registration,
+              // a refusal only a pending one, so a replayed old refusal can
+              // never take a working registration down.
+              inArray(schema.einvoiceParticipants.status, status === "registered" ? ["pending", "failed"] : ["pending"]),
+            ),
           ),
-        ),
-    );
+      );
+    try {
+      await set(event.status, event.error ?? null);
+    } catch (err) {
+      // Another company's registration of the same ID was verified first; it keeps it.
+      if (!isUniqueViolation(err)) throw err;
+      await set("failed", "einvoice_participant_taken");
+    }
     return true;
   }
 
