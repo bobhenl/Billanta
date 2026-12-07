@@ -2522,6 +2522,17 @@ export const legislationSources = pgTable("legislation_sources", {
   confirmedAt: timestamp("confirmed_at", { withTimezone: true }),
 });
 
+/**
+ * NOT tenant-scoped. Every sitemap URL the IndexNow job has reported, with
+ * the lastmod it had then (src/indexnow/). The table mirrors the live
+ * sitemap after each successful run.
+ */
+export const indexnowSent = pgTable("indexnow_sent", {
+  url: text("url").primaryKey(),
+  lastmod: text("lastmod"),
+  sentAt: timestamp("sent_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
 /** NOT tenant-scoped. Alerts for Billanta staff, e.g. a watched legislation page changed. */
 export const platformAlerts = pgTable(
   "platform_alerts",

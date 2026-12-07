@@ -12,6 +12,17 @@ import { DISCORD_INVITE_URL, PRIVATE_CARD, SITE_NAME, SITE_URL } from '@/lib/sit
  */
 export const OG_IMAGE = { url: '/og.png', width: 1200, height: 630, alt: SITE_NAME };
 
+/**
+ * Ownership tokens for Bing Webmaster Tools and Yandex Webmaster. Public by
+ * design (anyone can read them in the page source), so plain constants, not
+ * env. They only prove anything on the domain they were issued for, so
+ * they do no harm on a staging host. See docs/indexnow.md.
+ */
+export const SITE_VERIFICATION: Metadata['verification'] = {
+  yandex: '3c274a9da0f01777',
+  other: { 'msvalidate.01': 'F5A7C32055C3304F9AA6A1A9404C38C4' }
+};
+
 /** The page's own card, drawn by app/og/[locale]/[[...path]] (see lib/og-card.ts). */
 export function ogImage(locale: string, path: string, alt: string) {
   return { url: `/og/${locale}${path === '/' ? '' : path}`, width: 1200, height: 630, alt };

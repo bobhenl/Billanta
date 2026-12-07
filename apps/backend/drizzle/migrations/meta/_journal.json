@@ -960,6 +960,13 @@
       "when": 1793605800000,
       "tag": "0147_platform_admin_insights",
       "breakpoints": true
+    },
+    {
+      "idx": 140,
+      "version": "7",
+      "when": 1793606100000,
+      "tag": "0150_indexnow_sent",
+      "breakpoints": true
     }
   ]
 }
