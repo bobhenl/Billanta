@@ -8706,7 +8706,9 @@
         "unlocked": "odemkl(a)",
         "made_private": "zamkl(a) přístup k dokladu",
         "made_shared": "odemkl(a) přístup k dokladu",
-        "order_invoice": "vytvořeno z objednávky na platformě:"
+        "order_invoice": "vytvořeno z objednávky na platformě:",
+        "downloaded": "stáhl(a)",
+        "downloaded_public": "stáhl(a) přes veřejný odkaz"
       },
       "tenant": {
         "updated": "upravil(a) údaje firmy",
@@ -8854,7 +8856,8 @@
       "draftReason": "Zůstalo konceptem, protože",
       "orderIssuing": "Vystavování faktur k objednávkám",
       "orderIssuingDailyLimit": "Faktur za den",
-      "orderIssuingMaxAmount": "Nejvyšší částka faktury"
+      "orderIssuingMaxAmount": "Nejvyšší částka faktury",
+      "format": "Formát"
     },
     "values": {
       "invoice": "Faktura",

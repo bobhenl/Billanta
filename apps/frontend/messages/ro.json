@@ -8706,7 +8706,9 @@
         "unlocked": "a deblocat",
         "made_private": "a restricționat accesul la",
         "made_shared": "a eliminat restricția de acces la",
-        "order_invoice": "creată dintr-o comandă de pe platformă:"
+        "order_invoice": "creată dintr-o comandă de pe platformă:",
+        "downloaded": "a descărcat",
+        "downloaded_public": "a descărcat prin linkul public"
       },
       "tenant": {
         "updated": "a editat datele firmei",
@@ -8854,7 +8856,8 @@
       "draftReason": "A rămas ciornă pentru că",
       "orderIssuing": "Emiterea facturilor pentru comenzi",
       "orderIssuingDailyLimit": "Facturi pe zi",
-      "orderIssuingMaxAmount": "Cea mai mare factură"
+      "orderIssuingMaxAmount": "Cea mai mare factură",
+      "format": "Format"
     },
     "values": {
       "invoice": "Factură",

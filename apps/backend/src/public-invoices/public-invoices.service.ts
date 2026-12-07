@@ -14,6 +14,7 @@ import { showsBrandCredit } from "../invoices/brand-credit";
 import { computeVatBreakdown, documentTaxRounding, type InvoiceVatBreakdown } from "../invoices/invoice-total.util";
 import { isSealed } from "../vault/sealed";
 import { documentBuyerTexts } from "../vault/vault-email";
+import { recordInvoiceDownload } from "../invoices/invoice-downloads";
 
 export type AbuseReason = "fraud" | "not_ordered" | "spam" | "other";
 
@@ -506,8 +507,12 @@ export class PublicInvoicesService {
     if (!hit || !hit.invoice_number || ["draft", "pending_review"].includes(hit.status)) throw new NotFoundException("Invoice not found");
     const invoices = this.invoices;
     const content = await this.dbService.sql.begin(async (tx) => {
-      await tx`SELECT set_config('app.current_tenant_id', ${hit.tenant_id}, true)`;
-      return invoices.generateInvoicePdf(drizzleTx(tx, schema) as PostgresJsDatabase<typeof schema>, hit.tenant_id, hit.id);
+      // Actor "customer" and no user: the history says the buyer took it, and nothing about who they are.
+      await tx`SELECT set_config('app.current_tenant_id', ${hit.tenant_id}, true), set_config('app.current_actor', 'customer', true)`;
+      const db = drizzleTx(tx, schema) as PostgresJsDatabase<typeof schema>;
+      const pdf = await invoices.generateInvoicePdf(db, hit.tenant_id, hit.id);
+      await recordInvoiceDownload(db, hit.tenant_id, hit.id, "PDF", { action: "downloaded_public", userId: null, label: hit.invoice_number });
+      return pdf;
     });
     return { filename: pdfFilename(hit.invoice_number), content: content as Buffer };
   }
@@ -528,9 +533,13 @@ export class PublicInvoicesService {
     const hit = rows[0];
     if (!hit || !hit.invoice_number || ["draft", "pending_review"].includes(hit.status)) throw new NotFoundException("Invoice not found");
     const invoices = this.invoices;
+    // The client's page fetches this only when the buyer clicks download, so it counts as one.
     const { model } = await this.dbService.sql.begin(async (tx) => {
-      await tx`SELECT set_config('app.current_tenant_id', ${hit.tenant_id}, true)`;
-      return invoices.invoicePdfModel(drizzleTx(tx, schema) as PostgresJsDatabase<typeof schema>, hit.tenant_id, hit.id);
+      await tx`SELECT set_config('app.current_tenant_id', ${hit.tenant_id}, true), set_config('app.current_actor', 'customer', true)`;
+      const db = drizzleTx(tx, schema) as PostgresJsDatabase<typeof schema>;
+      const result = await invoices.invoicePdfModel(db, hit.tenant_id, hit.id);
+      await recordInvoiceDownload(db, hit.tenant_id, hit.id, "PDF", { action: "downloaded_public", userId: null, label: hit.invoice_number });
+      return result;
     });
     return { filename: pdfFilename(hit.invoice_number), model: clientPdfModel(model) };
   }

@@ -3,20 +3,27 @@ import { describe, expect, it, vi } from "vitest";
 import { generateDataKey, generateDocumentKey, seal, sealWithDocumentKey } from "@faktur/cz-compliance";
 import { clientPdfModel, pdfFilename, PublicInvoicesService, sealedBuyerCiphers } from "./public-invoices.service";
 
+const recordDownload = vi.hoisted(() => vi.fn(async () => true));
+vi.mock("../invoices/invoice-downloads", () => ({ recordInvoiceDownload: recordDownload }));
+
 const TOKEN = "3f2504e0-4f89-41d3-9a0c-0305e82c3301";
 
 /** A pool whose execute() answers public_invoice_blocked, then get_public_invoice_view. */
 function make(view: Record<string, unknown> | undefined, blocked = false) {
   const execute = vi.fn().mockResolvedValueOnce([{ blocked }]).mockResolvedValueOnce(view ? [view] : []);
   const tenantSet: unknown[] = [];
-  const tx = vi.fn((_strings: TemplateStringsArray, ...values: unknown[]) => {
+  const statements: string[] = [];
+  const tx = vi.fn((strings: TemplateStringsArray, ...values: unknown[]) => {
     tenantSet.push(values[0]);
+    statements.push(strings.join("?"));
     return Promise.resolve([]);
   });
   const sql = { begin: vi.fn(async (fn: (t: unknown) => Promise<unknown>) => fn(tx)) };
   const generateInvoicePdf = vi.fn().mockResolvedValue(Buffer.from("%PDF-1.7"));
-  const service = new PublicInvoicesService({ db: { execute }, sql } as never, undefined, undefined, { generateInvoicePdf } as never);
-  return { service, sql, generateInvoicePdf, tenantSet };
+  const invoicePdfModel = vi.fn().mockResolvedValue({ model: { noteAbove: null, notes: { noteBelow: null }, table: { items: [] } } });
+  recordDownload.mockClear();
+  const service = new PublicInvoicesService({ db: { execute }, sql } as never, undefined, undefined, { generateInvoicePdf, invoicePdfModel } as never);
+  return { service, sql, generateInvoicePdf, tenantSet, statements };
 }
 
 describe("PublicInvoicesService.generatePdf", () => {
@@ -35,6 +42,36 @@ describe("PublicInvoicesService.generatePdf", () => {
     const { service, sql } = make(issued);
     await expect(service.generatePdf("not-a-token")).rejects.toBeInstanceOf(NotFoundException);
     expect(sql.begin).not.toHaveBeenCalled();
+    expect(recordDownload).not.toHaveBeenCalled();
+  });
+
+  it("notes the buyer's download in the history, as the customer and without a user", async () => {
+    const { service, statements } = make(issued);
+    await service.generatePdf(TOKEN);
+    expect(statements[0]).toContain("set_config('app.current_actor', 'customer', true)");
+    expect(recordDownload).toHaveBeenCalledWith(expect.anything(), "tenant-1", "inv-1", "PDF", {
+      action: "downloaded_public",
+      userId: null,
+      label: "FV 2026/001",
+    });
+  });
+
+  it("notes nothing when the PDF could not be made", async () => {
+    const { service, generateInvoicePdf } = make(issued);
+    generateInvoicePdf.mockRejectedValueOnce(new Error("render_failed"));
+    await expect(service.generatePdf(TOKEN)).rejects.toThrow("render_failed");
+    expect(recordDownload).not.toHaveBeenCalled();
+  });
+
+  it("notes the download of an encrypted document's PDF, drawn in the buyer's browser", async () => {
+    const { service, statements } = make(issued);
+    await service.pdfModel(TOKEN);
+    expect(statements[0]).toContain("'customer'");
+    expect(recordDownload).toHaveBeenCalledWith(expect.anything(), "tenant-1", "inv-1", "PDF", {
+      action: "downloaded_public",
+      userId: null,
+      label: "FV 2026/001",
+    });
   });
 
   it.each([

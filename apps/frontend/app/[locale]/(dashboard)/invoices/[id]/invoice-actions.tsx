@@ -228,7 +228,7 @@ export function InvoiceActions({
       if (!key) return;
       try {
         const render = kind === 'pdf' ? renderSealedPdf : kind === 'isdoc' ? renderSealedIsdoc : renderSealedUbl;
-        saveDocument(await render(key, id));
+        saveDocument(await render(key, id, { download: true }));
       } catch (error) {
         sealedError(error);
       }

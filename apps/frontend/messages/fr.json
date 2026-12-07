@@ -8706,7 +8706,9 @@
         "unlocked": "a déverrouillé",
         "made_private": "a restreint l’accès à",
         "made_shared": "a levé la restriction d’accès à",
-        "order_invoice": "créée à partir d’une commande de plateforme :"
+        "order_invoice": "créée à partir d’une commande de plateforme :",
+        "downloaded": "a téléchargé",
+        "downloaded_public": "a téléchargé via le lien public"
       },
       "tenant": {
         "updated": "a modifié les informations de l’entreprise",
@@ -8854,7 +8856,8 @@
       "draftReason": "Laissée en brouillon parce que",
       "orderIssuing": "Émission des factures de commandes",
       "orderIssuingDailyLimit": "Factures par jour",
-      "orderIssuingMaxAmount": "Facture la plus élevée"
+      "orderIssuingMaxAmount": "Facture la plus élevée",
+      "format": "Format"
     },
     "values": {
       "invoice": "Facture",
