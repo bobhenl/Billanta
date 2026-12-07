@@ -4574,7 +4574,7 @@
     }
   },
   "legal": {
-    "updated": "În vigoare de la: 27.11.2026",
+    "updated": "În vigoare de la: 07.12.2026",
     "operator": "Tom Vejmelka, IČO 17319790, cu sediul în Příkop 843/4, 602 00 Brno, Republica Cehă, întreprinzător individual înregistrat în registrul ceh al meseriilor, e-mail hello@billanta.com",
     "toc": "Cuprins",
     "related": "Documente conexe",
@@ -4617,7 +4617,7 @@
             "Serviciul este furnizat „ca atare” și „în măsura disponibilității”. Operatorul nu garantează disponibilitatea neîntreruptă sau lipsită de erori, nu convine niciun nivel de serviciu (SLA) și nu garantează că serviciul este potrivit pentru vreun scop anume al utilizatorului.",
             "Serviciul poate fi întrerupt pentru mentenanță, actualizări, defecțiuni ale furnizorilor (găzduire, bănci, registre comerciale, furnizori de AI, e-mail) sau din alte motive. O întrerupere, o întârziere sau pierderea unei funcții nu dă dreptul la reducere sau la despăgubiri, cu excepția cazului în care operatorul declară expres altfel.",
             "Indisponibilitatea cauzată de forță majoră, de întreruperi ale internetului, ale curentului sau ale furnizorilor, de atacuri ale terților sau de mentenanța planificată nu constituie o încălcare a contractului. Operatorul efectuează mentenanța pe cât posibil în afara orelor de program și anunță din timp întreruperile planificate mai lungi, în aplicație sau prin e-mail.",
-            "Această secțiune nu exclude răspunderea care nu poate fi exclusă conform secțiunii 10.",
+            "Nimic din această secțiune nu exclude drepturi sau răspunderi care nu pot fi excluse prin lege, a se vedea secțiunea 10.",
             "Utilizatorul ar trebui să își descarce sau să își salveze regulat documentele (PDF, ISDOC, exporturi, backupuri în propriul spațiu de stocare). Billanta nu înlocuiește arhivarea legală a documentelor contabile, care este obligația utilizatorului."
           ]
         },
@@ -4625,14 +4625,17 @@
           "title": "Fără consultanță fiscală, contabilă sau juridică",
           "body": [
             "Billanta este un instrument pentru crearea documentelor. Indicațiile, cotele de TVA implicite, formulările pentru taxare inversă, formularele fiscale precompletate și orice alt conținut din aplicație au caracter pur informativ și nu reprezintă consultanță fiscală, contabilă sau juridică.",
-            "Același lucru este valabil pentru calculatoarele, ghidurile și estimările de impozite și asigurări de pe site și din aplicație, precum și pentru fișierele generate de acestea. Rezultatele sunt estimări orientative, fără garanție, nu țin cont de toate circumstanțele utilizatorului și trebuie verificate înainte de utilizare. În măsura permisă de lege, operatorul nu răspunde pentru prejudiciile rezultate din deciziile luate pe baza lor."
+            "Același lucru este valabil pentru calculatoarele, ghidurile și estimările de impozite și asigurări de pe site și din aplicație, precum și pentru fișierele generate de acestea. Rezultatele sunt estimări orientative, fără garanție, nu țin cont de toate circumstanțele utilizatorului și trebuie verificate înainte de utilizare. În măsura permisă de lege, operatorul nu răspunde pentru prejudiciile rezultate din deciziile luate pe baza lor.",
+            "Billanta oferă setări pentru mai multe țări (cote de TVA sau de taxă pe vânzări, elemente obligatorii ale facturii, texte precum mențiunea de taxare inversă, formate și termene fiscale). Pentru alte țări decât Cehia și Slovacia, operatorul a pregătit aceste reguli, cote și texte pe baza surselor publice, fără verificarea unui consultant fiscal sau contabil local. Înainte de a vă baza pe ele, trebuie să le verificați în raport cu regulile țării dumneavoastră, singur sau cu un specialist. Regulile fiscale se schimbă, iar operatorul nu poate garanta că setările pentru orice țară sunt mereu actuale."
           ]
         },
         {
           "title": "Răspunderea pentru conținutul documentelor",
           "body": [
             "Numai utilizatorul răspunde de corectitudinea și completitudinea fiecărui document pe care îl emite, îl trimite sau îl exportă. Aceasta include sumele, cotele și regimul de TVA, datele clientului, data emiterii, data livrării și data scadenței, seriile de numerotare și toate elementele cerute de legislația privind TVA și contabilitatea.",
-            "Același lucru este valabil pentru exporturile pentru programe de contabilitate (ISDOC, UBL, Pohoda, Money S3, CSV), pentru datele destinate declarațiilor fiscale și declarațiilor de control și pentru e-mailurile și reminderele trimise din serviciu. Utilizatorul trebuie să le verifice înainte de utilizare."
+            "Același lucru este valabil pentru exporturile pentru programe de contabilitate (ISDOC, UBL, Pohoda, Money S3, CSV), pentru datele destinate declarațiilor fiscale și declarațiilor de control și pentru e-mailurile și reminderele trimise din serviciu. Utilizatorul trebuie să le verifice înainte de utilizare.",
+            "Billanta nu depune și nu trimite în numele dumneavoastră nicio declarație, raportare sau situație fiscală către vreo autoritate. Aceasta include, de exemplu, deconturile de TVA, declarațiile de control și declarațiile recapitulative, transmiterile Making Tax Digital (MTD) din Regatul Unit, BAS în Australia, declarațiile GST din Canada, Noua Zeelandă sau Singapore, declarațiile de taxă pe vânzări din SUA și raportările cerute de regulile de facturare electronică (cum ar fi InvoiceNow în Singapore). Când serviciul pregătește un fișier pentru o declarație sau pentru un sistem național de facturare electronică (de exemplu, un XML pentru portalul fiscal ceh sau slovac, KSeF în Polonia, FatturaPA în Italia sau e-Factura în România), îl verificați și îl depuneți dumneavoastră. Mementourile de termene și calendarul fiscal din aplicație au doar rol informativ. Un memento lipsă sau întârziat nu vă modifică termenul.",
+            "Singura excepție este un document pe care îl trimiteți dumneavoastră printr-o funcție a serviciului, de exemplu o factură electronică trimisă prin rețeaua Peppol, inclusiv către o instituție publică în calitate de client. Operatorul o livrează, la instrucțiunea dumneavoastră și prin furnizorul său de servicii Peppol, destinatarului ales de dumneavoastră. Dacă regulile unei țări cer ca, la o astfel de trimitere, datele facturii să fie raportate și administrației fiscale, rămâneți răspunzător pentru conținut și pentru respectarea acestor reguli."
           ]
         },
         {
@@ -4644,7 +4647,7 @@
         {
           "title": "Date din registre, bănci și alte servicii",
           "body": [
-            "Datele firmelor se preiau din registre publice (ARES, RPO, VIES) așa cum sunt înregistrate acolo. Cursurile de schimb provin de la Banca Națională a Cehiei. Tranzacțiile din cont se preiau de la bancă printr-o interfață activată de utilizator (de ex. Fio API). Operatorul nu garantează corectitudinea, completitudinea sau disponibilitatea acestor surse și nici faptul că o plată este asociată facturii corecte.",
+            "Datele firmelor sunt preluate din registrele publice așa cum sunt înscrise acolo: în Cehia și Slovacia din ARES și RPO, în alte țări din registre comerciale străine (de exemplu Companies House în Regatul Unit sau registrul UID elvețian), din baza de date GLEIF și din sistemul VIES al UE. Cursurile de schimb provin din surse oficiale, precum Banca Națională a Cehiei (ČNB), Banca Centrală Europeană și alte bănci centrale și administrații fiscale (de exemplu Administrația Federală a Contribuțiilor din Elveția, ESTV). Mișcările din cont sunt preluate de la bancă printr-o interfață activată de dumneavoastră (de ex. API-ul Fio). Operatorul nu garantează exactitatea, completitudinea sau disponibilitatea acestor surse și nici că o plată va fi asociată facturii corecte.",
             "Billanta nu efectuează niciodată plăți din contul utilizatorului. Conexiunile bancare sunt doar pentru citire.",
             "Când utilizatorul conectează serviciul la platforme terțe (Telegram, WhatsApp, o bancă, Google Drive, un procesator de plăți, propriile webhookuri), se aplică și termenii acestora. Operatorul nu răspunde pentru modificarea, restricționarea sau încetarea acestor servicii și nici pentru faptul că o conexiune nu mai funcționează din cauza lor."
           ]
@@ -4655,6 +4658,10 @@
             "În măsura permisă de lege, operatorul nu răspunde pentru prejudiciile indirecte sau subsecvente. Acestea includ profitul nerealizat, pierderea de date sau de afaceri, amenzile, penalitățile, dobânzile de întârziere și impozitele stabilite suplimentar, precum și prejudiciile cauzate de o întrerupere sau indisponibilitate a serviciului, de erorile furnizorilor sau de conținutul documentelor conform secțiunilor 7–9.",
             "Răspunderea totală a operatorului pentru toate prejudiciile apărute în legătură cu serviciul este limitată la suma pe care utilizatorul a plătit-o efectiv operatorului pentru serviciu în cele 3 luni dinaintea evenimentului care a cauzat prejudiciul. În cazul utilizării gratuite, este limitată la 500 CZK.",
             "Limitarea nu se aplică prejudiciilor cauzate intenționat sau din culpă gravă și nici vătămării drepturilor naturale ale unei persoane (art. 2898 din Codul civil ceh).",
+            "Nimic din acești termeni, inclusiv secțiunile 2 și 5 și prezenta secțiune, nu exclude, nu restrânge și nu modifică drepturi, garanții sau răspunderi care, potrivit legii aplicabile dumneavoastră, nu pot fi excluse, restrânse sau modificate. Limitările din această secțiune se aplică doar în măsura în care legea respectivă o permite.",
+            "Australia: serviciul poate fi acoperit de garanții din Australian Consumer Law care nu pot fi excluse, nici față de firme. Acești termeni nu le exclud. Acolo unde legea permite, răspunderea operatorului pentru nerespectarea unei astfel de garanții se limitează, la alegerea operatorului, la furnizarea din nou a serviciului sau la plata costului furnizării din nou.",
+            "Noua Zeelandă: achiziționați serviciul în cadrul activității dumneavoastră comerciale (in trade). Părțile convin că Consumer Guarantees Act 1993 nu se aplică (secțiunea 43 din acea lege) și că această înțelegere este corectă și rezonabilă.",
+            "Regatul Unit: excluderile și limitările din acești termeni se aplică doar în măsura în care sunt rezonabile potrivit Unfair Contract Terms Act 1977. Nimic din acești termeni nu limitează răspunderea pentru deces sau vătămare corporală cauzate din neglijență ori pentru fraudă.",
             "Utilizatorul va despăgubi operatorul pentru prejudiciile și costurile rezonabile (inclusiv onorariile avocaților) rezultate din pretențiile terților legate de documentele, mesajele sau datele pe care utilizatorul le-a încărcat în serviciu sau le-a trimis din acesta, ori de încălcarea secțiunii 4, cu excepția cazului în care prejudiciul a fost cauzat de operator.",
             "Pretențiile de despăgubire față de operator sunt supuse unui termen de prescripție de un an (art. 630 din Codul civil ceh).",
             "Utilizatorul declară că a citit și a înțeles această secțiune și că o acceptă în mod expres. Consideră că valoarea plafonului este rezonabilă în raport cu prețul serviciului."
@@ -4683,6 +4690,9 @@
             "Datele introduse de utilizator în serviciu îi aparțin acestuia, care le poate exporta oricând. Operatorul prelucrează datele personale ale clienților utilizatorului în calitate de persoană împuternicită, conform Acordului de prelucrare a datelor (DPA), care face parte din acești termeni.",
             "Utilizatorul își poate închide contul oricând. Operatorul poate suspenda sau închide un cont pentru încălcarea acestor termeni, utilizarea abuzivă a serviciului sau întârzierea plății conform secțiunii 12 și va anunța acest lucru în prealabil prin e-mail, cu excepția cazurilor urgente. După închidere, datele rămân disponibile pentru export timp de 30 de zile, apoi sunt șterse (din backupuri cel târziu în 90 de zile), cu excepția cazului în care legea prevede altfel.",
             "Înainte de închiderea contului, utilizatorul trebuie să exporte documentele pe care are obligația să le arhiveze (documentele fiscale, de regulă, timp de 10 ani). După expirarea perioadei de export, operatorul nu le mai poate restaura. Restaurarea datelor pe care utilizatorul le-a șters singur nu este garantată.",
+            "Schimbarea furnizorului (Regulamentul UE privind datele). Puteți trece oricând la alt furnizor sau vă puteți muta datele în propriile sisteme (Regulamentul (UE) 2023/2854, Data Act). Este suficient să anunțați operatorul prin e-mail. Termenul de preaviz este de cel mult 2 luni, iar dacă doriți, schimbarea poate începe mai devreme.",
+            "După preaviz urmează o perioadă de tranziție de 30 de zile. În această perioadă serviciul funcționează în continuare, vă puteți exporta toate datele, iar operatorul vă oferă un ajutor rezonabil la schimbare. Apoi contul se închide, iar datele rămân disponibile pentru export încă 30 de zile, așa cum este descris mai sus. Operatorul nu percepe nicio taxă pentru schimbare sau pentru exportul datelor.",
+            "Puteți exporta: documente în format PDF, ISDOC și UBL (și XRechnung sau ZUGFeRD acolo unde serviciul le oferă), facturi și cheltuieli în CSV, fișiere pentru programele de contabilitate Pohoda și Money S3 (în planurile care le includ) și o copie de siguranță completă a tuturor datelor firmei ca bază de date SQLite sau fișier JSON, disponibilă în toate planurile, pentru descărcare sau trimitere în propriul spațiu de stocare. Aceasta cuprinde toate datele pe care dumneavoastră și echipa dumneavoastră le-ați introdus sau creat în serviciu, dar nu și datele interne ale operatorului, cum ar fi jurnalele de securitate.",
             "Operatorul poate închide un cont gratuit în care nu s-a conectat nimeni de peste 12 luni, după un avertisment trimis prin e-mail cu cel puțin 30 de zile înainte."
           ]
         },
@@ -4706,7 +4716,7 @@
           "body": [
             "Contractul este guvernat de legislația Republicii Cehe, cu excluderea normelor conflictuale și a Convenției ONU privind contractele de vânzare internațională de mărfuri. Litigiile sunt soluționate de instanțele cehe competente pentru sediul operatorului.",
             "Operatorul poate ceda contractul unui succesor care preia operarea serviciului; utilizatorul își dă acordul în prealabil și va fi informat.",
-            "Termenii sunt publicați în mai multe limbi. În caz de neconcordanță, prevalează versiunea cehă.",
+            "Termenii sunt publicați în mai multe limbi. Pentru utilizatorii stabiliți în Cehia sau Slovacia, în caz de neconcordanță prevalează versiunea cehă. Pentru toți ceilalți utilizatori este obligatorie versiunea engleză, iar celelalte versiuni lingvistice sunt traduceri cu caracter informativ.",
             "Dacă o prevedere este nulă, celelalte rămân în vigoare."
           ]
         },
@@ -4749,7 +4759,7 @@
           "body": [
             "Operatorul datelor personale ale utilizatorilor contului și ale vizitatorilor site-ului este {operator}.",
             "Pentru datele clienților pe care utilizatorii le introduc în serviciu (contacte, facturi), operatorul de date este utilizatorul, iar Billanta este doar persoană împuternicită conform Acordului de prelucrare a datelor (DPA).",
-            "Pentru elevii din modul pentru clasă, operatorul de date este școala, vedeți secțiunea 15."
+            "Pentru elevii din modul pentru clasă, operatorul de date este școala, vedeți secțiunea 16."
           ]
         },
         {
@@ -4782,7 +4792,7 @@
             "Google: autentificare cu Google și backup în propriul Google Drive al utilizatorului, doar dacă utilizatorul le activează.",
             "Telegram și Meta (WhatsApp): doar dacă utilizatorul își conectează contul la o aplicație de chat.",
             "Microsoft (Clarity): analize pe paginile publice (doar cu consimțământ, acolo unde este necesar).",
-            "În rest, datele ajung doar acolo unde le trimite utilizatorul: la banca sa sau la PayPal printr-o conexiune pe care a activat-o (Fio, PSD2 prin Enable Banking, PayPal), la propriile webhookuri și spații de stocare pentru backup și în e-mailurile către clienții săi. Interogările în registrele publice (ARES, RPO, VIES) conțin doar IČO sau codul de TVA.",
+            "În rest, datele ajung doar acolo unde le trimite utilizatorul: la banca sa sau la PayPal printr-o conexiune pe care a activat-o (Fio, PSD2 prin Enable Banking, PayPal), la propriile webhookuri și spații de stocare pentru backup și în e-mailurile către clienții săi. Interogările în registrele publice (ARES, RPO, VIES și registre străine precum Companies House sau registrul UID elvețian) conțin doar numărul firmei, codul de TVA sau denumirea firmei căutate.",
             "Lista persoanelor împuternicite din acest articol este actualizată la data intrării în vigoare indicată sus. Anunțăm modificările conform Acordului de prelucrare a datelor."
           ]
         },
@@ -4874,6 +4884,17 @@
             "Elevii se alătură clasei doar cu codul clasei și un pseudonim, fără e-mail sau parolă. Stocăm pseudonimul, conținutul firmei de exercițiu cu date inventate, codul personal de revenire (criptat și sub formă de hash) și datele tehnice necesare funcționării serviciului și prevenirii abuzurilor. Funcțiile AI sunt dezactivate, iar paginile elevilor nu au analize.",
             "Firmele de exercițiu ale unei clase sunt șterse la 30 de zile după încheierea clasei, iar un elev eliminat de profesor este șters imediat. O notă simplificată, Confidențialitatea în clasă, este destinată elevilor și părinților. Cererile privind datele elevilor sunt soluționate de școală.",
             "Datele profesorilor (nume, e-mail, școală, materie) sunt prelucrate de operator în calitate de operator de date conform acestei politici, pentru verificarea profesorilor și administrarea conturilor lor."
+          ]
+        },
+        {
+          "title": "Utilizatori din Regatul Unit, Elveția și alte țări",
+          "body": [
+            "Această politică se aplică utilizatorilor și vizitatorilor din toate țările. Dacă legea țării dumneavoastră vă oferă mai multe drepturi, le respectăm. Trimiteți toate cererile la hello@billanta.com.",
+            "Regatul Unit: vă prelucrăm datele și conform UK GDPR și Data Protection Act 2018. Aveți drepturile descrise în secțiunea 8 și puteți depune o plângere la Information Commissioner’s Office (ICO, ico.org.uk). Și legea britanică recunoaște Canada ca țară cu un nivel adecvat de protecție. Transferurile către SUA se bazează pe extensia britanică a EU–US Data Privacy Framework dacă destinatarul este certificat, iar în caz contrar pe clauze contractuale standard cu anexa britanică (UK Addendum).",
+            "Elveția: se aplică și legea federală elvețiană privind protecția datelor (FADP). Puteți depune o plângere la Comisarul Federal pentru Protecția Datelor și Informații (FDPIC, edoeb.admin.ch). Datele ajung în Canada și în SUA (secțiunile 4 și 5). Elveția recunoaște Canada ca țară cu un nivel adecvat de protecție. Transferurile către SUA se bazează pe Swiss–US Data Privacy Framework dacă destinatarul este certificat, iar în caz contrar pe clauze contractuale standard adaptate dreptului elvețian. În Liechtenstein, GDPR se aplică direct, iar autoritatea de supraveghere este Datenschutzstelle Liechtenstein (datenschutzstelle.li).",
+            "Noua Zeelandă: se aplică și Privacy Act 2020. Dacă are loc o încălcare a confidențialității care a cauzat sau poate cauza un prejudiciu grav, o notificăm cât mai repede Privacy Commissioner și persoanelor afectate. Puteți depune o plângere la Privacy Commissioner (privacy.org.nz).",
+            "Canada: vă prelucrăm informațiile personale conform PIPEDA. Responsabil pentru respectarea acesteia este operatorul indicat în secțiunea 1, la hello@billanta.com. Încălcările care prezintă un risc real de prejudiciu semnificativ le notificăm la Privacy Commissioner of Canada și persoanelor afectate. Puteți depune o plângere la Office of the Privacy Commissioner of Canada (priv.gc.ca).",
+            "Singapore: persoana de contact pentru protecția datelor conform Personal Data Protection Act 2012 (PDPA) este operatorul indicat în secțiunea 1, la hello@billanta.com. Vă puteți adresa și Personal Data Protection Commission (pdpc.gov.sg)."
           ]
         }
       ]

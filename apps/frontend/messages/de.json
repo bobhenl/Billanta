@@ -4574,7 +4574,7 @@
     }
   },
   "legal": {
-    "updated": "Gültig ab: 27. 11. 2026",
+    "updated": "Gültig ab: 7. 12. 2026",
     "operator": "Tom Vejmelka, IČO 17319790, Sitz Příkop 843/4, 602 00 Brno, Tschechische Republik, Einzelunternehmer, eingetragen im tschechischen Gewerberegister, E-Mail hello@billanta.com",
     "toc": "Inhalt",
     "related": "Zugehörige Dokumente",
@@ -4617,7 +4617,7 @@
             "Der Dienst wird so bereitgestellt, wie er ist und wie er verfügbar ist. Der Betreiber garantiert keine unterbrechungs- oder fehlerfreie Verfügbarkeit, vereinbart kein Service-Level (SLA) und gewährleistet nicht, dass der Dienst für einen bestimmten Zweck des Nutzers geeignet ist.",
             "Der Dienst kann wegen Wartung, Updates, Ausfällen von Zulieferern (Hosting, Banken, Handelsregister, KI-Anbieter, E-Mail) oder aus anderen Gründen unterbrochen werden. Ein Ausfall, eine Verzögerung oder der Wegfall einer Funktion begründet keinen Anspruch auf Preisnachlass oder Schadensersatz, sofern der Betreiber nicht ausdrücklich etwas anderes erklärt.",
             "Nichtverfügbarkeit infolge höherer Gewalt, Internet-, Strom- oder Zuliefererausfällen, Angriffen Dritter oder geplanter Wartung stellt keine Vertragsverletzung dar. Der Betreiber führt Wartungen nach Möglichkeit außerhalb der Geschäftszeiten durch und kündigt längere geplante Ausfälle vorab in der App oder per E-Mail an.",
-            "Dieser Abschnitt schließt keine Haftung aus, die nach Abschnitt 10 nicht ausgeschlossen werden kann.",
+            "Nichts in diesem Abschnitt schließt Rechte oder eine Haftung aus, die nach dem Gesetz nicht ausgeschlossen werden können, siehe Abschnitt 10.",
             "Der Nutzer sollte seine Belege regelmäßig herunterladen oder sichern (PDF, ISDOC, Exporte, Backups in eigenen Speicher). Billanta ersetzt nicht die gesetzliche Archivierung von Buchhaltungsunterlagen, die dem Nutzer obliegt."
           ]
         },
@@ -4625,14 +4625,17 @@
           "title": "Keine Steuer-, Buchhaltungs- oder Rechtsberatung",
           "body": [
             "Billanta ist ein Werkzeug zum Erstellen von Belegen. Hinweise, voreingestellte USt.-Sätze, Formulierungen zum Reverse Charge, vorausgefüllte Steuerformulare und alle übrigen Inhalte der App dienen nur der Information und sind keine Steuer-, Buchhaltungs- oder Rechtsberatung.",
-            "Dasselbe gilt für die Rechner, Ratgeber sowie Steuer- und Versicherungsschätzungen auf der Website und in der App und für die damit erzeugten Dateien. Die Ergebnisse sind grobe Schätzungen ohne Gewähr, berücksichtigen nicht alle Umstände des Nutzers und müssen vor der Verwendung geprüft werden. Soweit gesetzlich zulässig, haftet der Betreiber nicht für Schäden aus darauf gestützten Entscheidungen."
+            "Dasselbe gilt für die Rechner, Ratgeber sowie Steuer- und Versicherungsschätzungen auf der Website und in der App und für die damit erzeugten Dateien. Die Ergebnisse sind grobe Schätzungen ohne Gewähr, berücksichtigen nicht alle Umstände des Nutzers und müssen vor der Verwendung geprüft werden. Soweit gesetzlich zulässig, haftet der Betreiber nicht für Schäden aus darauf gestützten Entscheidungen.",
+            "Billanta bietet Einstellungen für mehrere Länder an (Umsatzsteuer- oder Sales-Tax-Sätze, Pflichtangaben auf Rechnungen, Texte wie der Hinweis auf die Steuerschuldnerschaft des Leistungsempfängers, Formate und Steuerfristen). Für andere Länder als Tschechien und die Slowakei hat der Betreiber diese Regeln, Sätze und Texte aus öffentlichen Quellen erstellt, ohne Prüfung durch einen örtlichen Steuerberater oder Buchhalter. Der Nutzer muss sie vor der Verwendung anhand der Vorschriften seines Landes selbst prüfen oder prüfen lassen. Steuerregeln ändern sich, und der Betreiber kann nicht garantieren, dass die Einstellungen für ein Land immer aktuell sind."
           ]
         },
         {
           "title": "Verantwortung für den Inhalt der Belege",
           "body": [
             "Für die Richtigkeit und Vollständigkeit jedes Belegs, den er ausstellt, versendet oder exportiert, ist allein der Nutzer verantwortlich. Dazu gehören Beträge, USt.-Sätze und deren Behandlung, Kundendaten, Ausstellungs-, Leistungs- und Fälligkeitsdatum, Nummernkreise sowie alle nach Umsatzsteuer- und Buchhaltungsrecht erforderlichen Angaben.",
-            "Dasselbe gilt für Exporte für Buchhaltungssoftware (ISDOC, UBL, Pohoda, Money S3, CSV), für Angaben für Steuererklärungen und Kontrollmeldungen zur USt. sowie für E-Mails und Zahlungserinnerungen, die aus dem Dienst versendet werden. Der Nutzer muss sie vor der Verwendung prüfen."
+            "Dasselbe gilt für Exporte für Buchhaltungssoftware (ISDOC, UBL, Pohoda, Money S3, CSV), für Angaben für Steuererklärungen und Kontrollmeldungen zur USt. sowie für E-Mails und Zahlungserinnerungen, die aus dem Dienst versendet werden. Der Nutzer muss sie vor der Verwendung prüfen.",
+            "Billanta reicht für den Nutzer keine Steuererklärung, Meldung oder Aufstellung bei einer Behörde ein und übermittelt auch keine. Das gilt zum Beispiel für Umsatzsteuer-Voranmeldungen und -Erklärungen, Kontrollmeldungen und Zusammenfassende Meldungen, Übermittlungen nach Making Tax Digital (MTD) im Vereinigten Königreich, BAS in Australien, GST-Erklärungen in Kanada, Neuseeland oder Singapur, Sales-Tax-Erklärungen in den USA sowie Meldungen nach E-Rechnungs-Vorschriften (z. B. InvoiceNow in Singapur). Erstellt der Dienst eine Datei für eine Erklärung oder für ein nationales E-Rechnungssystem (z. B. eine XML-Datei für das tschechische oder slowakische Steuerportal, KSeF in Polen, FatturaPA in Italien oder e-Factura in Rumänien), prüft der Nutzer sie und reicht sie selbst ein. Erinnerungen an Steuerfristen und der Steuerkalender in der App dienen nur der Information. Eine fehlende oder verspätete Erinnerung ändert die Frist des Nutzers nicht.",
+            "Ausgenommen ist nur ein Beleg, den der Nutzer selbst über eine Funktion des Dienstes versendet, zum Beispiel eine E-Rechnung über das Peppol-Netzwerk, auch an eine Behörde als Kunden. Der Betreiber stellt ihn auf Weisung des Nutzers über seinen Peppol-Dienstleister dem vom Nutzer gewählten Empfänger zu. Verlangen die Vorschriften eines Landes, dass bei einem solchen Versand Rechnungsdaten auch an die Steuerbehörde gemeldet werden, bleibt der Nutzer für den Inhalt und die Einhaltung dieser Vorschriften verantwortlich."
           ]
         },
         {
@@ -4644,7 +4647,7 @@
         {
           "title": "Daten aus Registern, Banken und anderen Diensten",
           "body": [
-            "Unternehmensdaten werden aus öffentlichen Registern (ARES, RPO, VIES) so übernommen, wie sie dort eingetragen sind. Wechselkurse stammen von der Tschechischen Nationalbank. Kontobewegungen werden über eine vom Nutzer aktivierte Schnittstelle (z. B. die Fio-API) von der Bank abgerufen. Der Betreiber gewährleistet weder die Richtigkeit, Vollständigkeit oder Verfügbarkeit dieser Quellen noch, dass eine Zahlung der richtigen Rechnung zugeordnet wird.",
+            "Unternehmensdaten werden aus öffentlichen Registern so übernommen, wie sie dort eingetragen sind: in Tschechien und der Slowakei aus ARES und RPO, anderswo aus ausländischen Unternehmensregistern (z. B. Companies House im Vereinigten Königreich oder dem Schweizer UID-Register), der GLEIF-Datenbank und dem EU-System VIES. Wechselkurse stammen aus amtlichen Quellen, etwa von der Tschechischen Nationalbank, der Europäischen Zentralbank und anderen Zentralbanken und Steuerbehörden (z. B. der Eidgenössischen Steuerverwaltung ESTV). Kontobewegungen werden über eine vom Nutzer aktivierte Schnittstelle (z. B. die Fio-API) von der Bank abgerufen. Der Betreiber gewährleistet weder die Richtigkeit, Vollständigkeit oder Verfügbarkeit dieser Quellen noch, dass eine Zahlung der richtigen Rechnung zugeordnet wird.",
             "Billanta führt niemals Zahlungen vom Konto des Nutzers aus. Bankanbindungen haben nur Lesezugriff.",
             "Verbindet der Nutzer den Dienst mit Plattformen Dritter (Telegram, WhatsApp, eine Bank, Google Drive, ein Zahlungsdienst, eigene Webhooks), gelten zusätzlich deren Bedingungen. Der Betreiber haftet nicht für Änderungen, Einschränkungen oder die Einstellung dieser Dienste oder dafür, dass eine Verbindung deswegen nicht mehr funktioniert."
           ]
@@ -4655,6 +4658,10 @@
             "Soweit gesetzlich zulässig, haftet der Betreiber nicht für mittelbare Schäden und Folgeschäden. Dazu gehören entgangener Gewinn, Verlust von Daten oder Geschäften, Bußgelder, Vertragsstrafen, Verzugszinsen und Steuernachforderungen sowie Schäden durch einen Ausfall oder die Nichtverfügbarkeit des Dienstes, durch Fehler von Zulieferern oder durch den Inhalt von Belegen nach den Abschnitten 7 bis 9.",
             "Die Gesamthaftung des Betreibers für alle Schäden im Zusammenhang mit dem Dienst ist auf den Betrag begrenzt, den der Nutzer dem Betreiber in den 3 Monaten vor dem schadensauslösenden Ereignis tatsächlich für den Dienst gezahlt hat. Bei kostenloser Nutzung ist sie auf 500 CZK begrenzt.",
             "Die Beschränkung gilt nicht für vorsätzlich oder grob fahrlässig verursachte Schäden und nicht für die Verletzung natürlicher Persönlichkeitsrechte (§ 2898 des tschechischen Bürgerlichen Gesetzbuchs).",
+            "Nichts in diesen Bedingungen, einschließlich der Abschnitte 2 und 5 und dieses Abschnitts, schließt Rechte, Garantien oder eine Haftung aus, beschränkt oder ändert sie, soweit das für den Nutzer geltende Recht dies nicht zulässt. Die Beschränkungen in diesem Abschnitt gelten nur, soweit dieses Recht sie erlaubt.",
+            "Australien: Für den Dienst können Garantien nach dem Australian Consumer Law gelten, die auch gegenüber Unternehmen nicht ausgeschlossen werden können. Diese Bedingungen schließen sie nicht aus. Soweit das Gesetz es erlaubt, ist die Haftung des Betreibers für die Nichteinhaltung einer solchen Garantie nach seiner Wahl darauf beschränkt, den Dienst erneut zu erbringen oder die Kosten für die erneute Erbringung zu zahlen.",
+            "Neuseeland: Der Nutzer erwirbt den Dienst im geschäftlichen Verkehr (in trade) für Zwecke seines Unternehmens. Die Parteien vereinbaren, dass der Consumer Guarantees Act 1993 nicht gilt (Section 43 dieses Gesetzes) und dass diese Vereinbarung fair und angemessen ist.",
+            "Vereinigtes Königreich: Die Ausschlüsse und Beschränkungen in diesen Bedingungen gelten nur, soweit sie nach dem Unfair Contract Terms Act 1977 angemessen sind. Nichts in diesen Bedingungen beschränkt die Haftung für Tod oder Körperverletzung durch Fahrlässigkeit oder für Betrug.",
             "Der Nutzer ersetzt dem Betreiber Schäden und angemessene Kosten (einschließlich Anwaltskosten) aus Ansprüchen Dritter im Zusammenhang mit Belegen, Nachrichten oder Daten, die der Nutzer in den Dienst hochgeladen oder aus ihm versendet hat, oder mit einem Verstoß gegen Abschnitt 4, es sei denn, der Schaden wurde vom Betreiber verursacht.",
             "Schadensersatzansprüche gegen den Betreiber verjähren nach einem Jahr (§ 630 des tschechischen Bürgerlichen Gesetzbuchs).",
             "Der Nutzer erklärt, diesen Abschnitt gelesen und verstanden zu haben, und nimmt ihn ausdrücklich an. Er hält die Höhe der Haftungsgrenze angesichts des Preises des Dienstes für angemessen."
@@ -4683,6 +4690,9 @@
             "Daten, die der Nutzer in den Dienst eingibt, gehören dem Nutzer, der sie jederzeit exportieren kann. Personenbezogene Daten der Kunden des Nutzers verarbeitet der Betreiber als Auftragsverarbeiter gemäß dem Auftragsverarbeitungsvertrag (AVV), der Bestandteil dieser Bedingungen ist.",
             "Der Nutzer kann das Konto jederzeit schließen. Der Betreiber kann ein Konto bei Verstoß gegen diese Bedingungen, Missbrauch des Dienstes oder Zahlungsverzug nach Abschnitt 12 sperren oder schließen und kündigt dies außer in dringenden Fällen vorab per E-Mail an. Nach der Schließung bleiben die Daten 30 Tage für den Export verfügbar und werden dann gelöscht (aus Backups spätestens innerhalb von 90 Tagen), sofern das Gesetz nichts anderes verlangt.",
             "Vor der Schließung des Kontos muss der Nutzer die Belege exportieren, die er aufbewahren muss (Steuerbelege in der Regel 10 Jahre). Nach Ablauf der Exportfrist kann der Betreiber sie nicht wiederherstellen. Die Wiederherstellung von Daten, die der Nutzer selbst gelöscht hat, ist nicht garantiert.",
+            "Wechsel zu einem anderen Anbieter (EU Data Act). Der Nutzer kann jederzeit zu einem anderen Anbieter wechseln oder seine Daten in eigene Systeme übertragen (Verordnung (EU) 2023/2854). Dazu genügt eine E-Mail an den Betreiber. Die Kündigungsfrist beträgt höchstens 2 Monate, und auf Wunsch des Nutzers kann der Wechsel früher beginnen.",
+            "Nach der Kündigungsfrist folgt ein Übergangszeitraum von 30 Tagen. In dieser Zeit funktioniert der Dienst weiter, der Nutzer kann alle seine Daten exportieren, und der Betreiber hilft angemessen beim Wechsel. Danach wird das Konto geschlossen, und die Daten bleiben, wie oben beschrieben, weitere 30 Tage für den Export verfügbar. Für den Wechsel und den Datenexport berechnet der Betreiber keine Gebühren.",
+            "Der Nutzer kann exportieren: Belege als PDF, ISDOC und UBL (sowie XRechnung oder ZUGFeRD, wo der Dienst sie anbietet), Rechnungen und Ausgaben als CSV, Dateien für die Buchhaltungsprogramme Pohoda und Money S3 (in den Tarifen, die sie enthalten) und eine vollständige Sicherung aller Daten des Unternehmens als SQLite-Datenbank oder JSON-Datei, die in allen Tarifen verfügbar ist, als Download oder in einen eigenen Speicher. Das umfasst alle Daten, die der Nutzer und sein Team in den Dienst eingegeben oder darin erstellt haben, nicht aber interne Daten des Betreibers wie Sicherheitsprotokolle.",
             "Der Betreiber kann ein kostenloses Konto, bei dem sich länger als 12 Monate niemand angemeldet hat, nach einer Warnung per E-Mail mindestens 30 Tage im Voraus schließen."
           ]
         },
@@ -4706,7 +4716,7 @@
           "body": [
             "Der Vertrag unterliegt dem Recht der Tschechischen Republik unter Ausschluss der Kollisionsnormen und des UN-Kaufrechts (CISG). Für Streitigkeiten sind die tschechischen Gerichte am Sitz des Betreibers zuständig.",
             "Der Betreiber kann den Vertrag auf einen Rechtsnachfolger übertragen, der den Betrieb des Dienstes übernimmt; der Nutzer stimmt dem im Voraus zu und wird darüber informiert.",
-            "Die Bedingungen werden in mehreren Sprachen veröffentlicht. Bei Widersprüchen gilt die tschechische Fassung.",
+            "Die Bedingungen werden in mehreren Sprachen veröffentlicht. Für Nutzer mit Sitz oder Niederlassung in Tschechien oder der Slowakei gilt bei Widersprüchen die tschechische Fassung. Für alle anderen Nutzer ist die englische Fassung verbindlich, die übrigen Sprachfassungen sind nur Übersetzungen zur Information.",
             "Ist eine Bestimmung unwirksam, bleiben die übrigen in Kraft."
           ]
         },
@@ -4749,7 +4759,7 @@
           "body": [
             "Verantwortlicher für die personenbezogenen Daten von Kontonutzern und Website-Besuchern ist {operator}.",
             "Für Kundendaten, die Nutzer in den Dienst eingeben (Kontakte, Rechnungen), ist der Nutzer Verantwortlicher und Billanta nur Auftragsverarbeiter gemäß dem Auftragsverarbeitungsvertrag (AVV).",
-            "Für Schülerinnen und Schüler im Klassenmodus ist die Schule Verantwortlicher, siehe Abschnitt 15."
+            "Für Schülerinnen und Schüler im Klassenmodus ist die Schule Verantwortlicher, siehe Abschnitt 16."
           ]
         },
         {
@@ -4782,7 +4792,7 @@
             "Google: Anmeldung mit Google und Sicherungen auf das eigene Google Drive des Nutzers, nur wenn der Nutzer sie einschaltet.",
             "Telegram und Meta (WhatsApp): nur wenn der Nutzer sein Konto mit einer Chat-App verknüpft.",
             "Microsoft (Clarity): Analyse auf öffentlichen Seiten (nur mit Einwilligung, wo diese erforderlich ist).",
-            "Darüber hinaus gelangen Daten nur dorthin, wohin der Nutzer sie sendet: an seine Bank oder PayPal über eine von ihm aktivierte Verbindung (Fio, PSD2 über Enable Banking, PayPal), an eigene Webhooks und Backup-Speicher sowie per E-Mail an seine Kunden. Abfragen in öffentlichen Registern (ARES, RPO, VIES) enthalten nur eine Firmennummer oder USt-IdNr.",
+            "Darüber hinaus gelangen Daten nur dorthin, wohin der Nutzer sie sendet: an seine Bank oder PayPal über eine von ihm aktivierte Verbindung (Fio, PSD2 über Enable Banking, PayPal), an eigene Webhooks und Backup-Speicher sowie per E-Mail an seine Kunden. Abfragen in öffentlichen Registern (ARES, RPO, VIES und ausländische Register wie Companies House oder das Schweizer UID-Register) enthalten nur die gesuchte Firmennummer, USt-IdNr. oder den gesuchten Firmennamen.",
             "Die Liste der Auftragsverarbeiter in diesem Abschnitt ist zum oben angegebenen Gültigkeitsdatum aktuell. Über Änderungen informieren wir nach dem Auftragsverarbeitungsvertrag."
           ]
         },
@@ -4874,6 +4884,17 @@
             "Schüler treten einer Klasse nur mit dem Klassencode und einem Spitznamen bei, ohne E-Mail oder Passwort. Wir speichern den Spitznamen, den Inhalt der Übungsfirma mit erfundenen Daten, den persönlichen Code für die Rückkehr (verschlüsselt und als Hash) sowie technische Daten, die für den Betrieb des Dienstes und die Missbrauchsverhinderung nötig sind. KI-Funktionen sind ausgeschaltet, und die Seiten der Schüler haben keine Analyse.",
             "Die Übungsfirmen einer Klasse werden 30 Tage nach dem Ende der Klasse gelöscht, ein von der Lehrkraft entfernter Schüler sofort. Ein vereinfachter Datenschutzhinweis für die Klasse richtet sich an Schüler und Eltern. Anfragen zu Schülerdaten bearbeitet die Schule.",
             "Daten von Lehrkräften (Name, E-Mail, Schule, Fach) verarbeitet der Betreiber als Verantwortlicher nach dieser Erklärung, um Lehrkräfte zu verifizieren und ihre Konten zu betreiben."
+          ]
+        },
+        {
+          "title": "Nutzer im Vereinigten Königreich, in der Schweiz und in anderen Ländern",
+          "body": [
+            "Diese Erklärung gilt für Nutzer und Besucher aus allen Ländern. Gibt Ihnen das Recht Ihres Landes weitergehende Rechte, beachten wir sie. Senden Sie alle Anfragen an hello@billanta.com.",
+            "Vereinigtes Königreich: Wir verarbeiten Ihre Daten auch nach der UK GDPR und dem Data Protection Act 2018. Sie haben die in Abschnitt 8 genannten Rechte und können sich beim Information Commissioner’s Office (ICO, ico.org.uk) beschweren. Auch das britische Recht erkennt Kanada als Land mit angemessenem Schutzniveau an. Übermittlungen in die USA stützen sich auf die britische Erweiterung des EU–US Data Privacy Framework, wenn der Empfänger zertifiziert ist, sonst auf Standardvertragsklauseln mit dem britischen Zusatz (UK Addendum).",
+            "Schweiz: Es gilt auch das Schweizer Datenschutzgesetz (DSG). Sie können sich beim Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB, edoeb.admin.ch) beschweren. Daten gehen nach Kanada und in die USA (Abschnitte 4 und 5). Die Schweiz erkennt Kanada als Land mit angemessenem Schutzniveau an. Übermittlungen in die USA stützen sich auf das Swiss–US Data Privacy Framework, wenn der Empfänger zertifiziert ist, sonst auf Standardvertragsklauseln mit den Anpassungen für das Schweizer Recht. In Liechtenstein gilt die DSGVO unmittelbar; Aufsichtsbehörde ist die Datenschutzstelle Liechtenstein (datenschutzstelle.li).",
+            "Neuseeland: Es gilt auch der Privacy Act 2020. Kommt es zu einer Datenschutzverletzung, die einen ernsthaften Schaden verursacht hat oder wahrscheinlich verursachen wird, melden wir sie so bald wie möglich dem Privacy Commissioner und den Betroffenen. Sie können sich beim Privacy Commissioner (privacy.org.nz) beschweren.",
+            "Kanada: Wir gehen mit Ihren personenbezogenen Daten im Einklang mit dem PIPEDA um. Verantwortlich für die Einhaltung ist der in Abschnitt 1 genannte Betreiber, erreichbar unter hello@billanta.com. Datenschutzverletzungen, die ein reales Risiko eines erheblichen Schadens darstellen, melden wir dem Privacy Commissioner of Canada und den Betroffenen. Sie können sich beim Office of the Privacy Commissioner of Canada (priv.gc.ca) beschweren.",
+            "Singapur: Ansprechpartner für den Datenschutz nach dem Personal Data Protection Act 2012 (PDPA) ist der in Abschnitt 1 genannte Betreiber, erreichbar unter hello@billanta.com. Sie können sich auch an die Personal Data Protection Commission (pdpc.gov.sg) wenden."
           ]
         }
       ]

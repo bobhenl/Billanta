@@ -4574,7 +4574,7 @@
     }
   },
   "legal": {
-    "updated": "Geldig vanaf: 27-11-2026",
+    "updated": "Geldig vanaf: 07-12-2026",
     "operator": "Tom Vejmelka, bedrijfsnummer (IČO) 17319790, gevestigd te Příkop 843/4, 602 00 Brno, Tsjechië, eenmanszaak ingeschreven in het Tsjechische handelsregister voor ambachten, e-mail hello@billanta.com",
     "toc": "Inhoud",
     "related": "Gerelateerde documenten",
@@ -4617,7 +4617,7 @@
             "De dienst wordt geleverd zoals hij is en zoals hij beschikbaar is. De exploitant garandeert geen ononderbroken of foutloze beschikbaarheid, spreekt geen serviceniveau (SLA) af en staat er niet voor in dat de dienst geschikt is voor een bepaald doel van de gebruiker.",
             "De dienst kan worden onderbroken voor onderhoud, updates, storingen bij leveranciers (hosting, banken, handelsregisters, AI-aanbieders, e-mail) of om andere redenen. Een storing, vertraging of het wegvallen van een functie geeft geen recht op korting of schadevergoeding, tenzij de exploitant uitdrukkelijk anders aangeeft.",
             "Onbeschikbaarheid door overmacht, storingen van internet, stroom of leveranciers, aanvallen door derden of gepland onderhoud is geen tekortkoming in de nakoming van de overeenkomst. De exploitant voert onderhoud zo mogelijk buiten kantooruren uit en kondigt langere geplande onderbrekingen vooraf aan in de app of per e-mail.",
-            "Dit artikel sluit geen aansprakelijkheid uit die volgens artikel 10 niet kan worden uitgesloten.",
+            "Niets in dit artikel sluit rechten of aansprakelijkheid uit die volgens de wet niet kunnen worden uitgesloten, zie artikel 10.",
             "De gebruiker moet zijn documenten regelmatig downloaden of back-uppen (pdf, ISDOC, exports, back-ups naar eigen opslag). Billanta vervangt niet de wettelijke archivering van boekhoudkundige stukken; die is de verplichting van de gebruiker."
           ]
         },
@@ -4625,14 +4625,17 @@
           "title": "Geen belasting-, boekhoud- of juridisch advies",
           "body": [
             "Billanta is een hulpmiddel om documenten te maken. Tips, standaard btw-tarieven, teksten voor btw-verlegging, vooraf ingevulde belastingformulieren en alle andere inhoud in de app zijn alleen ter informatie en vormen geen belasting-, boekhoud- of juridisch advies.",
-            "Hetzelfde geldt voor de rekenhulpen, handleidingen en schattingen van belasting en premies op de website en in de app, en voor de bestanden die ze maken. De resultaten zijn ruwe schattingen zonder garantie, houden geen rekening met alle omstandigheden van de gebruiker en moeten voor gebruik worden gecontroleerd. Voor zover de wet dat toestaat, is de exploitant niet aansprakelijk voor schade door beslissingen die erop zijn gebaseerd."
+            "Hetzelfde geldt voor de rekenhulpen, handleidingen en schattingen van belasting en premies op de website en in de app, en voor de bestanden die ze maken. De resultaten zijn ruwe schattingen zonder garantie, houden geen rekening met alle omstandigheden van de gebruiker en moeten voor gebruik worden gecontroleerd. Voor zover de wet dat toestaat, is de exploitant niet aansprakelijk voor schade door beslissingen die erop zijn gebaseerd.",
+            "Billanta biedt instellingen voor meerdere landen (btw- of omzetbelastingtarieven, verplichte factuurgegevens, teksten zoals de vermelding van verlegde btw, formaten en belastingtermijnen). Voor andere landen dan Tsjechië en Slowakije heeft de exploitant deze regels, tarieven en teksten opgesteld op basis van openbare bronnen, zonder controle door een lokale belastingadviseur of boekhouder. Je moet ze aan de regels van je eigen land toetsen, zelf of met een professional, voordat je erop vertrouwt. Belastingregels veranderen en de exploitant kan niet garanderen dat de instellingen voor een land altijd actueel zijn."
           ]
         },
         {
           "title": "Verantwoordelijkheid voor de inhoud van documenten",
           "body": [
             "Alleen de gebruiker is verantwoordelijk voor de juistheid en volledigheid van elk document dat hij uitgeeft, verstuurt of exporteert. Dat omvat bedragen, btw-tarieven en btw-behandeling, klantgegevens, datum van uitgifte, leveringsdatum en vervaldatum, nummerreeksen en alle gegevens die de btw- en boekhoudwetgeving vereist.",
-            "Hetzelfde geldt voor exports voor boekhoudsoftware (ISDOC, UBL, Pohoda, Money S3, CSV), voor cijfers voor belastingaangiften en btw-controleaangiften, en voor e-mails en herinneringen die vanuit de dienst worden verstuurd. De gebruiker moet ze voor gebruik controleren."
+            "Hetzelfde geldt voor exports voor boekhoudsoftware (ISDOC, UBL, Pohoda, Money S3, CSV), voor cijfers voor belastingaangiften en btw-controleaangiften, en voor e-mails en herinneringen die vanuit de dienst worden verstuurd. De gebruiker moet ze voor gebruik controleren.",
+            "Billanta dient namens jou geen enkele belastingaangifte, opgave of melding in bij een overheidsinstantie en verstuurt die ook niet. Dat geldt bijvoorbeeld voor btw-aangiften, controleoverzichten en opgaven intracommunautaire prestaties, Making Tax Digital (MTD) in het Verenigd Koninkrijk, de BAS in Australië, GST-aangiften in Canada, Nieuw-Zeeland of Singapore, sales-tax-aangiften in de VS en meldingen op grond van e-factureringsregels (zoals InvoiceNow in Singapore). Als de dienst een bestand voorbereidt voor een aangifte of voor een nationaal e-factuursysteem (bijvoorbeeld een XML-bestand voor het Tsjechische of Slowaakse belastingportaal, KSeF in Polen, FatturaPA in Italië of e-Factura in Roemenië), controleer je het en dien je het zelf in. Herinneringen aan termijnen en de belastingkalender in de app zijn alleen ter informatie. Een ontbrekende of late herinnering verandert niets aan jouw termijn.",
+            "De enige uitzondering is een document dat je zelf verstuurt via een functie van de dienst, bijvoorbeeld een e-factuur via het Peppol-netwerk, ook aan een overheidsinstantie als klant. De exploitant bezorgt het in jouw opdracht en via zijn Peppol-dienstverlener bij de ontvanger die jij kiest. Als de regels van een land voorschrijven dat de factuurgegevens bij zo’n verzending ook aan de belastingdienst worden gemeld, blijf jij verantwoordelijk voor de inhoud en voor het naleven van die regels."
           ]
         },
         {
@@ -4644,7 +4647,7 @@
         {
           "title": "Gegevens uit registers, banken en andere diensten",
           "body": [
-            "Bedrijfsgegevens worden geladen uit openbare registers (ARES, RPO, VIES) zoals ze daar zijn vastgelegd. Wisselkoersen komen van de Tsjechische Nationale Bank. Rekeningtransacties worden bij de bank opgehaald via een koppeling die de gebruiker heeft ingeschakeld (bijv. de Fio-API). De exploitant staat niet in voor de juistheid, volledigheid of beschikbaarheid van deze bronnen, en evenmin voor het koppelen van een betaling aan de juiste factuur.",
+            "Bedrijfsgegevens worden overgenomen uit openbare registers zoals ze daarin staan: in Tsjechië en Slowakije uit ARES en RPO, elders uit buitenlandse handelsregisters (bijvoorbeeld Companies House in het Verenigd Koninkrijk of het Zwitserse UID-register), de GLEIF-database en het EU-systeem VIES. Wisselkoersen komen uit officiële bronnen, zoals de Tsjechische Nationale Bank (ČNB), de Europese Centrale Bank en andere centrale banken en belastingdiensten (bijvoorbeeld de Zwitserse federale belastingdienst, ESTV). Rekeningmutaties worden bij de bank opgehaald via een koppeling die jij hebt ingeschakeld (bijv. de Fio-API). De exploitant staat niet in voor de juistheid, volledigheid of beschikbaarheid van deze bronnen, en ook niet dat een betaling aan de juiste factuur wordt gekoppeld.",
             "Billanta doet nooit betalingen vanaf de rekening van de gebruiker. Bankkoppelingen kunnen alleen lezen.",
             "Als de gebruiker de dienst koppelt aan platforms van derden (Telegram, WhatsApp, een bank, Google Drive, een betaalprovider, eigen webhooks), gelden ook hun voorwaarden. De exploitant is niet aansprakelijk voor wijziging, beperking of beëindiging van die diensten, of voor een koppeling die daardoor niet meer werkt."
           ]
@@ -4655,6 +4658,10 @@
             "Voor zover de wet dat toestaat, is de exploitant niet aansprakelijk voor indirecte schade of gevolgschade. Dat omvat gederfde winst, verlies van gegevens of omzet, boetes, sancties, vertragingsrente en naheffingen van belasting, en schade door een storing of onbeschikbaarheid van de dienst, door fouten van leveranciers of door de inhoud van documenten volgens de artikelen 7 tot en met 9.",
             "De totale aansprakelijkheid van de exploitant voor alle schade in verband met de dienst is beperkt tot het bedrag dat de gebruiker de exploitant daadwerkelijk voor de dienst heeft betaald in de 3 maanden vóór de gebeurtenis die de schade veroorzaakte. Bij gratis gebruik is ze beperkt tot CZK 500.",
             "De beperking geldt niet voor schade die opzettelijk of door grove nalatigheid is veroorzaakt, en evenmin voor aantasting van de natuurlijke rechten van een persoon (§ 2898 van het Tsjechische Burgerlijk Wetboek).",
+            "Niets in deze voorwaarden, ook niet in de artikelen 2 en 5 en in dit artikel, sluit rechten, garanties of aansprakelijkheid uit, beperkt of wijzigt die, als dat volgens het op jou toepasselijke recht niet mag. De beperkingen in dit artikel gelden alleen voor zover dat recht het toestaat.",
+            "Australië: op de dienst kunnen garanties uit de Australian Consumer Law van toepassing zijn die niet kunnen worden uitgesloten, ook niet tegenover bedrijven. Deze voorwaarden sluiten ze niet uit. Waar de wet het toestaat, is de aansprakelijkheid van de exploitant voor het niet nakomen van zo’n garantie beperkt tot, naar keuze van de exploitant, het opnieuw leveren van de dienst of het betalen van de kosten daarvan.",
+            "Nieuw-Zeeland: je neemt de dienst af in het kader van je bedrijf (in trade). De partijen komen overeen dat de Consumer Guarantees Act 1993 niet van toepassing is (artikel 43 van die wet) en dat deze afspraak eerlijk en redelijk is.",
+            "Verenigd Koninkrijk: de uitsluitingen en beperkingen in deze voorwaarden gelden alleen voor zover ze redelijk zijn volgens de Unfair Contract Terms Act 1977. Niets in deze voorwaarden beperkt de aansprakelijkheid voor overlijden of letsel door nalatigheid, of voor fraude.",
             "De gebruiker vergoedt de exploitant de schade en redelijke kosten (inclusief juridische kosten) die voortvloeien uit aanspraken van derden met betrekking tot documenten, berichten of gegevens die de gebruiker naar de dienst heeft geüpload of vanuit de dienst heeft verstuurd, of uit een overtreding van artikel 4, behalve als de schade door de exploitant is veroorzaakt.",
             "Voor vorderingen tot schadevergoeding tegen de exploitant geldt een verjaringstermijn van één jaar (§ 630 van het Tsjechische Burgerlijk Wetboek).",
             "De gebruiker verklaart dat hij dit artikel heeft gelezen en begrepen en het uitdrukkelijk aanvaardt. Hij vindt de hoogte van de limiet redelijk gezien de prijs van de dienst."
@@ -4683,6 +4690,9 @@
             "Gegevens die de gebruiker in de dienst invoert, zijn van de gebruiker, die ze op elk moment kan exporteren. De exploitant verwerkt de persoonsgegevens van de klanten van de gebruiker als verwerker volgens de verwerkersovereenkomst (DPA), die deel uitmaakt van deze voorwaarden.",
             "De gebruiker kan het account op elk moment sluiten. De exploitant mag een account opschorten of sluiten bij schending van deze voorwaarden, misbruik van de dienst of een te late betaling volgens artikel 12, en meldt dit vooraf per e-mail, behalve in dringende gevallen. Na sluiting blijven de gegevens 30 dagen beschikbaar voor export; daarna worden ze verwijderd (uit back-ups uiterlijk binnen 90 dagen), tenzij de wet anders vereist.",
             "Voordat de gebruiker het account sluit, moet hij de documenten exporteren die hij moet archiveren (belastingdocumenten meestal 10 jaar). Na afloop van de exportperiode kan de exploitant ze niet meer herstellen. Het herstellen van gegevens die de gebruiker zelf heeft verwijderd, is niet gegarandeerd.",
+            "Overstappen naar een andere aanbieder (EU-dataverordening). Je kunt op elk moment overstappen naar een andere aanbieder of je gegevens naar je eigen systemen overbrengen (Verordening (EU) 2023/2854, Data Act). Het is genoeg om de exploitant dat per e-mail te laten weten. De opzegtermijn is maximaal 2 maanden en als je dat wilt, kan de overstap eerder beginnen.",
+            "Na de opzegtermijn volgt een overgangsperiode van 30 dagen. In die periode blijft de dienst werken, kun je al je gegevens exporteren en helpt de exploitant je redelijkerwijs bij de overstap. Daarna wordt het account gesloten en blijven de gegevens nog 30 dagen beschikbaar voor export, zoals hierboven beschreven. De exploitant rekent niets voor de overstap of voor het exporteren van gegevens.",
+            "Je kunt exporteren: documenten als PDF, ISDOC en UBL (en XRechnung of ZUGFeRD waar de dienst die aanbiedt), facturen en uitgaven als CSV, bestanden voor de boekhoudprogramma’s Pohoda en Money S3 (in de abonnementen waarin die zitten) en een volledige back-up van alle bedrijfsgegevens als SQLite-database of JSON-bestand, beschikbaar in elk abonnement, om te downloaden of naar je eigen opslag te sturen. Dit omvat alle gegevens die jij en je team in de dienst hebben ingevoerd of aangemaakt, maar niet de interne gegevens van de exploitant, zoals beveiligingslogs.",
             "De exploitant mag een gratis account waarop al meer dan 12 maanden niemand heeft ingelogd sluiten, na een waarschuwing per e-mail ten minste 30 dagen vooraf."
           ]
         },
@@ -4706,7 +4716,7 @@
           "body": [
             "Op de overeenkomst is het recht van de Tsjechische Republiek van toepassing, met uitsluiting van de regels van internationaal privaatrecht en het Weens Koopverdrag. Geschillen worden beslecht door de Tsjechische rechter die bevoegd is voor de statutaire zetel van de exploitant.",
             "De exploitant mag de overeenkomst overdragen aan een opvolger die de exploitatie van de dienst overneemt; de gebruiker stemt daar vooraf mee in en wordt op de hoogte gebracht.",
-            "De voorwaarden worden in meerdere talen uitgegeven. Bij tegenstrijdigheid gaat de Tsjechische versie voor.",
+            "De voorwaarden worden in meerdere talen gepubliceerd. Voor gebruikers die in Tsjechië of Slowakije gevestigd zijn, gaat bij strijdigheid de Tsjechische versie voor. Voor alle andere gebruikers is de Engelse versie bindend en zijn de andere taalversies vertalingen ter informatie.",
             "Als een bepaling ongeldig is, blijft de rest van kracht."
           ]
         },
@@ -4749,7 +4759,7 @@
           "body": [
             "Verwerkingsverantwoordelijke voor de persoonsgegevens van accountgebruikers en bezoekers van de website is {operator}.",
             "Voor klantgegevens die gebruikers in de dienst invoeren (contacten, facturen) is de gebruiker de verwerkingsverantwoordelijke en is Billanta alleen verwerker volgens de verwerkersovereenkomst (DPA).",
-            "Voor leerlingen in de klasmodus is de school de verwerkingsverantwoordelijke, zie artikel 15."
+            "Voor leerlingen in de klasmodus is de school de verwerkingsverantwoordelijke, zie artikel 16."
           ]
         },
         {
@@ -4782,7 +4792,7 @@
             "Google: inloggen met Google en back-ups naar de eigen Google Drive van de gebruiker, alleen als de gebruiker die aanzet.",
             "Telegram en Meta (WhatsApp): alleen als de gebruiker zijn account aan een chatapp koppelt.",
             "Microsoft (Clarity): analyse op openbare pagina’s (alleen met toestemming waar die vereist is).",
-            "Verder gaan gegevens alleen naar waar de gebruiker ze naartoe stuurt: zijn bank of PayPal via een koppeling die hij heeft ingeschakeld (Fio, PSD2 via Enable Banking, PayPal), zijn eigen webhooks en back-upopslag, en e-mails aan zijn klanten. Opvragingen in openbare registers (ARES, RPO, VIES) bevatten alleen een bedrijfsnummer of btw-nummer.",
+            "Verder gaan gegevens alleen naar waar de gebruiker ze naartoe stuurt: zijn bank of PayPal via een koppeling die hij heeft ingeschakeld (Fio, PSD2 via Enable Banking, PayPal), zijn eigen webhooks en back-upopslag, en e-mails aan zijn klanten. Zoekopdrachten in openbare registers (ARES, RPO, VIES en buitenlandse registers zoals Companies House of het Zwitserse UID-register) bevatten alleen het gezochte bedrijfsnummer, btw-nummer of de bedrijfsnaam.",
             "De lijst van verwerkers in dit artikel is actueel op de ingangsdatum die bovenaan staat. Wijzigingen melden we volgens de verwerkersovereenkomst."
           ]
         },
@@ -4874,6 +4884,17 @@
             "Leerlingen worden lid van een klas met alleen de klascode en een bijnaam, zonder e-mailadres of wachtwoord. We bewaren de bijnaam, de inhoud van het oefenbedrijf met verzonnen gegevens, de persoonlijke code om terug te keren (versleuteld en als hash) en technische gegevens die nodig zijn om de dienst te laten draaien en misbruik te voorkomen. AI-functies staan uit en de pagina’s van leerlingen hebben geen analyse.",
             "De oefenbedrijven van een klas worden 30 dagen na afloop van de klas verwijderd, en een leerling die door de leraar wordt verwijderd, meteen. Een vereenvoudigde privacyverklaring voor de klas is bedoeld voor leerlingen en ouders. Verzoeken over de gegevens van leerlingen worden door de school behandeld.",
             "Gegevens van leraren (naam, e-mailadres, school, vak) verwerkt de exploitant als verwerkingsverantwoordelijke volgens dit beleid, om leraren te verifiëren en hun accounts te beheren."
+          ]
+        },
+        {
+          "title": "Gebruikers in het Verenigd Koninkrijk, Zwitserland en andere landen",
+          "body": [
+            "Dit beleid geldt voor gebruikers en bezoekers uit alle landen. Als het recht van jouw land je meer rechten geeft, respecteren we die. Stuur alle verzoeken naar hello@billanta.com.",
+            "Verenigd Koninkrijk: we verwerken je gegevens ook volgens de UK GDPR en de Data Protection Act 2018. Je hebt de rechten uit artikel 8 en kunt een klacht indienen bij het Information Commissioner’s Office (ICO, ico.org.uk). Ook het Britse recht erkent Canada als land met een passend beschermingsniveau. Doorgiften naar de VS zijn gebaseerd op de Britse uitbreiding van het EU–US Data Privacy Framework als de ontvanger gecertificeerd is, en anders op standaardcontractbepalingen met het Britse addendum (UK Addendum).",
+            "Zwitserland: ook de Zwitserse federale wet inzake gegevensbescherming (FADP) is van toepassing. Je kunt een klacht indienen bij de Federale Commissaris voor gegevensbescherming en informatie (FDPIC, edoeb.admin.ch). Gegevens gaan naar Canada en de VS (artikelen 4 en 5). Zwitserland erkent Canada als land met een passend beschermingsniveau. Doorgiften naar de VS zijn gebaseerd op het Swiss–US Data Privacy Framework als de ontvanger gecertificeerd is, en anders op standaardcontractbepalingen die zijn aangepast aan het Zwitserse recht. In Liechtenstein geldt de AVG rechtstreeks en is de toezichthouder de Datenschutzstelle Liechtenstein (datenschutzstelle.li).",
+            "Nieuw-Zeeland: ook de Privacy Act 2020 is van toepassing. Bij een privacy-inbreuk die ernstige schade heeft veroorzaakt of waarschijnlijk zal veroorzaken, melden we die zo snel mogelijk aan de Privacy Commissioner en aan de betrokkenen. Je kunt een klacht indienen bij de Privacy Commissioner (privacy.org.nz).",
+            "Canada: we verwerken je persoonsgegevens volgens PIPEDA. Verantwoordelijk voor de naleving is de exploitant uit artikel 1, bereikbaar via hello@billanta.com. Inbreuken met een reëel risico op aanzienlijke schade melden we aan de Privacy Commissioner of Canada en aan de betrokkenen. Je kunt een klacht indienen bij het Office of the Privacy Commissioner of Canada (priv.gc.ca).",
+            "Singapore: het contactpunt voor gegevensbescherming volgens de Personal Data Protection Act 2012 (PDPA) is de exploitant uit artikel 1, bereikbaar via hello@billanta.com. Je kunt je ook wenden tot de Personal Data Protection Commission (pdpc.gov.sg)."
           ]
         }
       ]

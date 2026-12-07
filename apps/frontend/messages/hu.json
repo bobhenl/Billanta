@@ -4574,7 +4574,7 @@
     }
   },
   "legal": {
-    "updated": "Hatályos: 2026. 11. 27-től",
+    "updated": "Hatályos: 2026. 12. 07-től",
     "operator": "Tom Vejmelka, cégazonosító (IČO) 17319790, székhely: Příkop 843/4, 602 00 Brno, Csehország, a cseh iparűzési nyilvántartásba bejegyzett egyéni vállalkozó, e-mail hello@billanta.com",
     "toc": "Tartalom",
     "related": "Kapcsolódó dokumentumok",
@@ -4617,7 +4617,7 @@
             "A szolgáltatás „ahogy van” és „ahogy elérhető” alapon érhető el. Az üzemeltető nem garantálja a megszakítás- és hibamentes elérhetőséget, nem vállal szolgáltatási szintet (SLA), és nem szavatolja, hogy a szolgáltatás alkalmas a felhasználó valamely konkrét céljára.",
             "A szolgáltatás karbantartás, frissítés, beszállítói kiesés (tárhely, bankok, cégnyilvántartások, AI-szolgáltatók, e-mail) vagy más okból megszakadhat. A kiesés, a késedelem vagy egy funkció elvesztése nem keletkeztet jogot kedvezményre vagy kártérítésre, hacsak az üzemeltető kifejezetten másként nem nyilatkozik.",
             "Nem minősül a szerződés megszegésének a vis maior, internet-, áram- vagy beszállítói kiesés, harmadik felek támadása vagy tervezett karbantartás miatti elérhetetlenség. Az üzemeltető a karbantartást lehetőség szerint munkaidőn kívül végzi, a hosszabb tervezett leállásokat pedig előre bejelenti az alkalmazásban vagy e-mailben.",
-            "Ez a pont nem zárja ki azt a felelősséget, amely a 10. pont szerint nem zárható ki.",
+            "Ez a pont nem zár ki olyan jogot vagy felelősséget, amely jogszabály szerint nem zárható ki, lásd a 10. pontot.",
             "A felhasználónak ajánlott rendszeresen letölteni vagy menteni a bizonylatait (PDF, ISDOC, exportok, biztonsági mentés saját tárhelyre). A Billanta nem helyettesíti a számviteli bizonylatok jogszabály szerinti megőrzését, amely a felhasználó kötelezettsége."
           ]
         },
@@ -4625,14 +4625,17 @@
           "title": "Nem adó-, számviteli vagy jogi tanácsadás",
           "body": [
             "A Billanta bizonylatok készítésére szolgáló eszköz. Az alkalmazásban található tippek, alapértelmezett ÁFA-kulcsok, fordított adózásra vonatkozó szövegek, előre kitöltött adónyomtatványok és minden más tartalom csak tájékoztató jellegű, és nem minősül adó-, számviteli vagy jogi tanácsadásnak.",
-            "Ugyanez vonatkozik a weboldalon és az alkalmazásban található kalkulátorokra, útmutatókra, adó- és járulékbecslésekre, valamint az általuk előállított fájlokra. Az eredmények szavatosság nélküli, hozzávetőleges becslések, nem veszik figyelembe a felhasználó minden körülményét, és felhasználás előtt ellenőrizni kell őket. Az üzemeltető a jogszabályok által megengedett mértékben nem felel az ezeken alapuló döntésekből eredő károkért."
+            "Ugyanez vonatkozik a weboldalon és az alkalmazásban található kalkulátorokra, útmutatókra, adó- és járulékbecslésekre, valamint az általuk előállított fájlokra. Az eredmények szavatosság nélküli, hozzávetőleges becslések, nem veszik figyelembe a felhasználó minden körülményét, és felhasználás előtt ellenőrizni kell őket. Az üzemeltető a jogszabályok által megengedett mértékben nem felel az ezeken alapuló döntésekből eredő károkért.",
+            "A Billanta több ország beállításait kínálja (ÁFA- vagy forgalmiadó-kulcsok, a számla kötelező adatai, például a fordított adózásra utaló szövegek, formátumok és adózási határidők). A Csehországtól és Szlovákiától eltérő országok esetében ezeket a szabályokat, kulcsokat és szövegeket az üzemeltető nyilvános forrásokból állította össze, helyi adótanácsadó vagy könyvelő ellenőrzése nélkül. A felhasználónak használat előtt saját országa szabályai alapján ellenőriznie kell őket, maga vagy szakember segítségével. Az adószabályok változnak, és az üzemeltető nem garantálja, hogy bármely ország beállításai mindig naprakészek."
           ]
         },
         {
           "title": "Felelősség a bizonylatok tartalmáért",
           "body": [
             "Minden általa kiállított, elküldött vagy exportált bizonylat helyességéért és teljességéért kizárólag a felhasználó felel. Ide tartoznak az összegek, az ÁFA-kulcsok és az ÁFA-kezelés, a vevő adatai, a kiállítás és a teljesítés dátuma, a fizetési határidő, a számozási sorozatok, valamint az ÁFA- és számviteli jogszabályok által előírt minden kötelező adat.",
-            "Ugyanez vonatkozik a könyvelőprogramokba szánt exportokra (ISDOC, UBL, Pohoda, Money S3, CSV), az adóbevallásokhoz és az ÁFA-összesítő jelentésekhez (kontrolní hlášení) készült adatokra, valamint a szolgáltatásból küldött e-mailekre és emlékeztetőkre. A felhasználónak ezeket felhasználás előtt ellenőriznie kell."
+            "Ugyanez vonatkozik a könyvelőprogramokba szánt exportokra (ISDOC, UBL, Pohoda, Money S3, CSV), az adóbevallásokhoz és az ÁFA-összesítő jelentésekhez (kontrolní hlášení) készült adatokra, valamint a szolgáltatásból küldött e-mailekre és emlékeztetőkre. A felhasználónak ezeket felhasználás előtt ellenőriznie kell.",
+            "A Billanta a felhasználó nevében semmilyen adóbevallást, jelentést vagy kimutatást nem nyújt be és nem küld el egyetlen hatóságnak sem. Ez vonatkozik például az ÁFA-bevallásokra, az ellenőrző és összesítő nyilatkozatokra, az egyesült királyságbeli Making Tax Digital (MTD) beküldésekre, az ausztráliai BAS-ra, a kanadai, új-zélandi vagy szingapúri GST-bevallásokra, az egyesült államokbeli forgalmiadó-bevallásokra és az e-számlázási szabályok szerinti jelentésekre (például a szingapúri InvoiceNow). Ha a szolgáltatás fájlt készít egy bevalláshoz vagy egy nemzeti e-számla-rendszerhez (például XML-t a cseh vagy szlovák adóportálhoz, a lengyel KSeF-hez, az olasz FatturaPA-hoz vagy a román e-Facturához), azt a felhasználó ellenőrzi és maga nyújtja be. Az alkalmazás határidő-emlékeztetői és adónaptára csak tájékoztató jellegűek. Egy elmaradt vagy késve érkező emlékeztető nem módosítja a felhasználó határidejét.",
+            "Kivételt csak az a bizonylat jelent, amelyet a felhasználó maga küld el a szolgáltatás egy funkciójával, például a Peppol-hálózaton küldött e-számla, akkor is, ha a vevő hatóság. Az üzemeltető ezt a felhasználó utasítására, Peppol-szolgáltatóján keresztül kézbesíti a felhasználó által választott címzettnek. Ha egy ország szabályai előírják, hogy ilyen küldéskor a számla adatait az adóhatóságnak is jelenteni kell, a tartalomért és e szabályok betartásáért továbbra is a felhasználó felel."
           ]
         },
         {
@@ -4644,7 +4647,7 @@
         {
           "title": "Nyilvántartásokból, bankokból és más szolgáltatásokból származó adatok",
           "body": [
-            "A cégadatok nyilvános nyilvántartásokból (ARES, RPO, VIES) töltődnek be, úgy, ahogyan ott szerepelnek. Az árfolyamok a Cseh Nemzeti Banktól származnak. A számlamozgásokat a rendszer a felhasználó által engedélyezett interfészen (pl. Fio API) keresztül kéri le a banktól. Az üzemeltető nem szavatolja e források pontosságát, teljességét vagy elérhetőségét, sem azt, hogy egy befizetés a megfelelő számlához lesz párosítva.",
+            "A cégadatok nyilvános nyilvántartásokból töltődnek be, úgy, ahogyan ott szerepelnek: Csehországban és Szlovákiában az ARES-ből és az RPO-ból, máshol külföldi cégnyilvántartásokból (például az egyesült királyságbeli Companies House-ból vagy a svájci UID-nyilvántartásból), a GLEIF-adatbázisból és az uniós VIES-rendszerből. Az árfolyamok hivatalos forrásokból származnak, például a Cseh Nemzeti Banktól, az Európai Központi Banktól, valamint más központi bankoktól és adóhatóságoktól (például a svájci szövetségi adóhatóságtól, ESTV). A számlamozgásokat a rendszer a felhasználó által engedélyezett interfészen (pl. Fio API) keresztül kéri le a banktól. Az üzemeltető nem szavatolja e források pontosságát, teljességét vagy elérhetőségét, sem azt, hogy egy befizetés a megfelelő számlához lesz párosítva.",
             "A Billanta soha nem indít fizetést a felhasználó bankszámlájáról. A banki kapcsolatok kizárólag olvasási hozzáférésűek.",
             "Ha a felhasználó a szolgáltatást harmadik felek platformjaihoz kapcsolja (Telegram, WhatsApp, bank, Google Drive, fizetési kapu, saját webhookok), azok feltételei is alkalmazandók. Az üzemeltető nem felel e szolgáltatások módosításáért, korlátozásáért vagy megszűnéséért, sem azért, ha emiatt egy kapcsolat leáll."
           ]
@@ -4655,6 +4658,10 @@
             "Az üzemeltető a jogszabályok által megengedett mértékben nem felel a közvetett vagy következményi károkért. Ide tartozik az elmaradt haszon, az adatok vagy az üzleti lehetőségek elvesztése, a bírságok, kötbérek, késedelmi kamatok és adópótlékok, valamint a szolgáltatás kiesése vagy elérhetetlensége, a beszállítók hibái vagy a bizonylatok 7–9. pont szerinti tartalma által okozott kár.",
             "Az üzemeltető teljes felelőssége a szolgáltatással összefüggésben keletkezett valamennyi kárért arra az összegre korlátozódik, amelyet a felhasználó a kárt okozó eseményt megelőző 3 hónapban ténylegesen megfizetett az üzemeltetőnek a szolgáltatásért. Ingyenes használat esetén a felelősség felső határa 500 CZK.",
             "A korlátozás nem vonatkozik a szándékosan vagy súlyos gondatlansággal okozott kárra, sem az ember természetes jogainak megsértésére (a cseh Polgári Törvénykönyv 2898. §-a).",
+            "Ezekben a feltételekben semmi, ideértve a 2. és 5. pontot és ezt a pontot is, nem zár ki, nem korlátoz és nem módosít olyan jogot, garanciát vagy felelősséget, amelyet a felhasználóra irányadó jog szerint nem lehet kizárni, korlátozni vagy módosítani. Az e pontban foglalt korlátozások csak annyiban alkalmazandók, amennyiben ez a jog megengedi.",
+            "Ausztrália: a szolgáltatásra az Australian Consumer Law olyan garanciái vonatkozhatnak, amelyek vállalkozásokkal szemben sem zárhatók ki. Ezek a feltételek nem zárják ki őket. Ahol a jogszabály megengedi, az üzemeltető felelőssége egy ilyen garancia nem teljesítéséért az üzemeltető választása szerint a szolgáltatás ismételt nyújtására vagy az ismételt nyújtás költségének megfizetésére korlátozódik.",
+            "Új-Zéland: a felhasználó a szolgáltatást üzleti tevékenysége keretében (in trade) szerzi be. A felek megállapodnak, hogy a Consumer Guarantees Act 1993 nem alkalmazandó (a törvény 43. szakasza), és hogy ez a megállapodás méltányos és észszerű.",
+            "Egyesült Királyság: e feltételek kizárásai és korlátozásai csak annyiban alkalmazandók, amennyiben az Unfair Contract Terms Act 1977 szerint észszerűek. Ezekben a feltételekben semmi nem korlátozza a gondatlanságból okozott halálért vagy személyi sérülésért, illetve a csalásért való felelősséget.",
             "A felhasználó megtéríti az üzemeltetőnek azokat a károkat és indokolt költségeket (ideértve az ügyvédi díjakat is), amelyek harmadik felek olyan igényeiből erednek, amelyek a felhasználó által a szolgáltatásba feltöltött vagy onnan elküldött bizonylatokkal, üzenetekkel vagy adatokkal, illetve a 4. pont megsértésével kapcsolatosak, kivéve, ha a kárt az üzemeltető okozta.",
             "Az üzemeltetővel szembeni kártérítési igények egyéves elévülési idő alá esnek (a cseh Polgári Törvénykönyv 630. §-a).",
             "A felhasználó kijelenti, hogy ezt a pontot elolvasta, megértette és kifejezetten elfogadja. A felelősség felső határának összegét a szolgáltatás árára tekintettel észszerűnek tartja."
@@ -4683,6 +4690,9 @@
             "A felhasználó által a szolgáltatásba bevitt adatok a felhasználóéi, aki azokat bármikor exportálhatja. Az üzemeltető a felhasználó vevőinek személyes adatait adatfeldolgozóként kezeli az adatfeldolgozási szerződés (DPA) alapján, amely ezen feltételek részét képezi.",
             "A felhasználó a fiókját bármikor megszüntetheti. Az üzemeltető felfüggesztheti vagy megszüntetheti a fiókot ezen feltételek megsértése, a szolgáltatással való visszaélés vagy a 12. pont szerinti fizetési késedelem esetén, és erről – sürgős esetek kivételével – előzetesen e-mailben értesít. A megszüntetés után az adatok 30 napig exportálhatók maradnak, majd törlésre kerülnek (a biztonsági mentésekből legkésőbb 90 napon belül), hacsak jogszabály másként nem rendelkezik.",
             "A fiók megszüntetése előtt a felhasználónak exportálnia kell azokat a bizonylatokat, amelyeket meg kell őriznie (az adóügyi bizonylatokat általában 10 évig). Az exportálási időszak lejárta után az üzemeltető már nem tudja visszaállítani őket. A felhasználó által saját maga törölt adatok visszaállítása nem garantált.",
+            "Szolgáltatóváltás (uniós adatrendelet). A felhasználó bármikor átválthat másik szolgáltatóra, vagy átviheti adatait saját rendszereibe (az (EU) 2023/2854 rendelet, Data Act). Ehhez elég e-mailben értesítenie az üzemeltetőt. A felmondási idő legfeljebb 2 hónap, és a felhasználó kérésére a váltás korábban is megkezdődhet.",
+            "A felmondási időt 30 napos átmeneti időszak követi. Ez alatt a szolgáltatás tovább működik, a felhasználó minden adatát exportálhatja, és az üzemeltető észszerű segítséget nyújt a váltáshoz. Ezután a fiók megszűnik, és az adatok a fent leírtak szerint további 30 napig exportálhatók maradnak. A váltásért és az adatok exportjáért az üzemeltető nem számít fel díjat.",
+            "A felhasználó exportálhatja: a bizonylatokat PDF, ISDOC és UBL formátumban (és XRechnung vagy ZUGFeRD formátumban, ahol a szolgáltatás kínálja), a számlákat és kiadásokat CSV-ben, a Pohoda és Money S3 könyvelőprogramokhoz készült fájlokat (az ezeket tartalmazó csomagokban), valamint a cég összes adatának teljes mentését SQLite-adatbázisként vagy JSON-fájlként, amely minden csomagban elérhető, letöltésként vagy saját tárhelyre. Ez kiterjed minden adatra, amelyet a felhasználó és csapata a szolgáltatásba bevitt vagy abban létrehozott, de nem terjed ki az üzemeltető belső adataira, például a biztonsági naplókra.",
             "Az üzemeltető megszüntetheti azt az ingyenes fiókot, amelybe több mint 12 hónapja senki nem jelentkezett be, legalább 30 nappal korábbi e-mailes figyelmeztetés után."
           ]
         },
@@ -4706,7 +4716,7 @@
           "body": [
             "A szerződésre a Cseh Köztársaság joga irányadó, a kollíziós szabályok és az áruk nemzetközi adásvételi szerződéseiről szóló ENSZ-egyezmény kizárásával. A jogvitákban az üzemeltető székhelye szerint illetékes cseh bíróságok döntenek.",
             "Az üzemeltető a szerződést átruházhatja a szolgáltatás működtetését átvevő jogutódra; a felhasználó ehhez előre hozzájárul, és erről értesítést kap.",
-            "A feltételek több nyelven jelennek meg. Eltérés esetén a cseh változat az irányadó.",
+            "A feltételek több nyelven jelennek meg. A Csehországban vagy Szlovákiában letelepedett felhasználók esetében eltérés esetén a cseh változat az irányadó. Minden más felhasználó számára az angol változat kötelező, a többi nyelvi változat csak tájékoztató fordítás.",
             "Ha valamely rendelkezés érvénytelen, a többi rendelkezés hatályban marad."
           ]
         },
@@ -4749,7 +4759,7 @@
           "body": [
             "A fiókfelhasználók és a weboldal látogatóinak személyes adatai tekintetében az adatkezelő: {operator}.",
             "A felhasználók által a szolgáltatásba bevitt vevőadatok (partnerek, számlák) tekintetében az adatkezelő a felhasználó, a Billanta pedig csak adatfeldolgozó az adatfeldolgozási szerződés (DPA) alapján.",
-            "Az osztálytermi módban a tanulók tekintetében az adatkezelő az iskola, lásd a 15. pontot."
+            "Az osztálytermi módban a tanulók tekintetében az adatkezelő az iskola, lásd a 16. pontot."
           ]
         },
         {
@@ -4782,7 +4792,7 @@
             "Google: bejelentkezés Google-fiókkal és mentés a felhasználó saját Google Drive-jára, csak ha a felhasználó bekapcsolja.",
             "Telegram és Meta (WhatsApp): csak ha a felhasználó csevegőalkalmazáshoz kapcsolja a fiókját.",
             "Microsoft (Clarity): analitika a nyilvános oldalakon (ahol kötelező, csak hozzájárulással).",
-            "Ezen túl az adatok csak oda kerülnek, ahová a felhasználó küldi őket: a bankjához vagy a PayPalhoz az általa engedélyezett kapcsolaton keresztül (Fio, PSD2 az Enable Bankingen keresztül, PayPal), a saját webhookjaihoz és mentési tárhelyéhez, valamint e-mailben a vevőihez. A nyilvános nyilvántartásokban (ARES, RPO, VIES) végzett lekérdezések csak cégazonosítót vagy adószámot tartalmaznak.",
+            "Ezen túl az adatok csak oda kerülnek, ahová a felhasználó küldi őket: a bankjához vagy a PayPalhoz az általa engedélyezett kapcsolaton keresztül (Fio, PSD2 az Enable Bankingen keresztül, PayPal), a saját webhookjaihoz és mentési tárhelyéhez, valamint e-mailben a vevőihez. A nyilvános nyilvántartásokban (ARES, RPO, VIES és külföldi nyilvántartások, például a Companies House vagy a svájci UID-nyilvántartás) végzett lekérdezések csak a keresett cégazonosítót, adószámot vagy cégnevet tartalmazzák.",
             "Az e cikkben szereplő adatfeldolgozók listája a fent megadott hatálybalépés napján érvényes. A változásokról az Adatfeldolgozási szerződés szerint tájékoztatunk."
           ]
         },
@@ -4874,6 +4884,17 @@
             "A tanulók csak az osztálykóddal és egy becenévvel, e-mail-cím és jelszó nélkül csatlakoznak az osztályhoz. Tároljuk a becenevet, a kitalált adatokkal működő gyakorlócég tartalmát, a visszatéréshez szükséges személyes kódot (titkosítva és hash formájában), valamint a szolgáltatás működtetéséhez és a visszaélések megelőzéséhez szükséges technikai adatokat. Az AI-funkciók ki vannak kapcsolva, és a tanulói oldalakon nincs analitika.",
             "Az osztály gyakorlócégeit az osztály befejezése után 30 nappal töröljük, a tanár által eltávolított tanulót pedig azonnal. A tanulóknak és a szülőknek egy egyszerűsített Osztálytermi adatvédelmi tájékoztató szól. A tanulók adataival kapcsolatos kérelmeket az iskola intézi.",
             "A tanárok adatait (név, e-mail-cím, iskola, tantárgy) az üzemeltető adatkezelőként, e tájékoztató szerint kezeli, a tanárok ellenőrzése és fiókjaik működtetése céljából."
+          ]
+        },
+        {
+          "title": "Felhasználók az Egyesült Királyságban, Svájcban és más országokban",
+          "body": [
+            "Ez a tájékoztató minden ország felhasználóira és látogatóira vonatkozik. Ha az Ön országának joga több jogot biztosít, azokat tiszteletben tartjuk. Minden kérelmet a hello@billanta.com címre küldjön.",
+            "Egyesült Királyság: adatait a UK GDPR és a Data Protection Act 2018 szerint is kezeljük. Önt megilletik a 8. pontban felsorolt jogok, és panaszt tehet az Information Commissioner’s Office-nál (ICO, ico.org.uk). A brit jog is megfelelő védelmet nyújtó országnak ismeri el Kanadát. Az Egyesült Államokba történő továbbítás az EU–US Data Privacy Framework brit kiterjesztésén alapul, ha a címzett tanúsítvánnyal rendelkezik, egyébként a brit kiegészítéssel (UK Addendum) ellátott általános szerződési feltételeken.",
+            "Svájc: a svájci szövetségi adatvédelmi törvény (FADP) is alkalmazandó. Panaszt a Szövetségi Adatvédelmi és Információs Biztosnál (FDPIC, edoeb.admin.ch) tehet. Az adatok Kanadába és az Egyesült Államokba kerülnek (4. és 5. pont). Svájc megfelelő védelmet nyújtó országnak ismeri el Kanadát. Az Egyesült Államokba történő továbbítás a Swiss–US Data Privacy Frameworkön alapul, ha a címzett tanúsítvánnyal rendelkezik, egyébként a svájci joghoz igazított általános szerződési feltételeken. Liechtensteinben a GDPR közvetlenül alkalmazandó, a felügyeleti hatóság a Datenschutzstelle Liechtenstein (datenschutzstelle.li).",
+            "Új-Zéland: a Privacy Act 2020 is alkalmazandó. Ha olyan adatvédelmi incidens történik, amely súlyos kárt okozott vagy valószínűleg okoz, arról a lehető leghamarabb értesítjük a Privacy Commissionert és az érintetteket. Panaszt a Privacy Commissionernél (privacy.org.nz) tehet.",
+            "Kanada: személyes adatait a PIPEDA szerint kezeljük. A megfelelésért az 1. pontban megnevezett üzemeltető felel, elérhetősége hello@billanta.com. A jelentős kár valós kockázatával járó incidensekről értesítjük a kanadai Privacy Commissionert és az érintetteket. Panaszt az Office of the Privacy Commissioner of Canada hivatalnál (priv.gc.ca) tehet.",
+            "Szingapúr: a Personal Data Protection Act 2012 (PDPA) szerinti adatvédelmi kapcsolattartó az 1. pontban megnevezett üzemeltető, elérhetősége hello@billanta.com. A Personal Data Protection Commissionhöz (pdpc.gov.sg) is fordulhat."
           ]
         }
       ]

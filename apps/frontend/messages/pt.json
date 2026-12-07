@@ -4574,7 +4574,7 @@
     }
   },
   "legal": {
-    "updated": "Em vigor desde: 27/11/2026",
+    "updated": "Em vigor desde: 07/12/2026",
     "operator": "Tom Vejmelka, número de empresa (IČO) 17319790, com sede em Příkop 843/4, 602 00 Brno, República Checa, empresário em nome individual inscrito no registo comercial checo de atividades, e-mail hello@billanta.com",
     "toc": "Índice",
     "related": "Documentos relacionados",
@@ -4617,7 +4617,7 @@
             "O serviço é prestado tal como está e consoante a disponibilidade. O operador não garante uma disponibilidade ininterrupta ou isenta de erros, não acorda nenhum nível de serviço (SLA) e não garante que o serviço seja adequado a qualquer finalidade específica do utilizador.",
             "O serviço pode ser interrompido por manutenção, atualizações, falhas de fornecedores (alojamento, bancos, registos comerciais, fornecedores de IA, e-mail) ou outros motivos. Uma falha, um atraso ou a perda de uma funcionalidade não dão direito a desconto nem a indemnização, salvo indicação expressa do operador em contrário.",
             "A indisponibilidade causada por força maior, falhas de internet, de energia ou de fornecedores, ataques de terceiros ou manutenção planeada não constitui violação do contrato. Sempre que possível, o operador faz a manutenção fora do horário laboral e anuncia com antecedência, na aplicação ou por e-mail, as interrupções planeadas mais longas.",
-            "Esta secção não exclui a responsabilidade que não pode ser excluída nos termos da secção 10.",
+            "Nada nesta secção exclui direitos ou responsabilidades que não possam ser excluídos por lei, ver secção 10.",
             "O utilizador deve descarregar ou fazer regularmente cópias de segurança dos seus documentos (PDF, ISDOC, exportações, cópias para o seu próprio armazenamento). A Billanta não substitui o arquivo legal dos registos contabilísticos, que é obrigação do utilizador."
           ]
         },
@@ -4625,14 +4625,17 @@
           "title": "Sem aconselhamento fiscal, contabilístico ou jurídico",
           "body": [
             "A Billanta é uma ferramenta para criar documentos. As sugestões, as taxas de IVA predefinidas, os textos de autoliquidação, os formulários fiscais pré-preenchidos e qualquer outro conteúdo da aplicação são meramente informativos e não constituem aconselhamento fiscal, contabilístico ou jurídico.",
-            "O mesmo se aplica às calculadoras, aos guias e às estimativas de impostos e contribuições no site e na aplicação, bem como aos ficheiros que produzem. Os resultados são estimativas aproximadas sem garantia, não têm em conta todas as circunstâncias do utilizador e devem ser verificados antes de serem usados. Na medida permitida por lei, o operador não é responsável por prejuízos resultantes de decisões tomadas com base neles."
+            "O mesmo se aplica às calculadoras, aos guias e às estimativas de impostos e contribuições no site e na aplicação, bem como aos ficheiros que produzem. Os resultados são estimativas aproximadas sem garantia, não têm em conta todas as circunstâncias do utilizador e devem ser verificados antes de serem usados. Na medida permitida por lei, o operador não é responsável por prejuízos resultantes de decisões tomadas com base neles.",
+            "A Billanta oferece definições para vários países (taxas de IVA ou de imposto sobre vendas, elementos obrigatórios da fatura, textos como a menção de autoliquidação, formatos e prazos fiscais). Para países que não a República Checa e a Eslováquia, o operador preparou estas regras, taxas e textos a partir de fontes públicas, sem revisão por um consultor fiscal ou contabilista local. O utilizador deve verificá-los face às regras do seu país, por si ou com um profissional, antes de confiar neles. As regras fiscais mudam e o operador não pode garantir que as definições de qualquer país estão sempre atualizadas."
           ]
         },
         {
           "title": "Responsabilidade pelo conteúdo dos documentos",
           "body": [
             "Só o utilizador é responsável pela exatidão e integridade de cada documento que emite, envia ou exporta. Isto inclui montantes, taxas e regime de IVA, dados do cliente, datas de emissão, de fornecimento e de vencimento, séries de numeração e todos os elementos exigidos pela legislação do IVA e da contabilidade.",
-            "O mesmo se aplica às exportações para software de contabilidade (ISDOC, UBL, Pohoda, Money S3, CSV), aos valores para declarações fiscais e declarações de controlo do IVA (kontrolní hlášení) e aos e-mails e lembretes enviados a partir do serviço. O utilizador deve verificá-los antes de os usar."
+            "O mesmo se aplica às exportações para software de contabilidade (ISDOC, UBL, Pohoda, Money S3, CSV), aos valores para declarações fiscais e declarações de controlo do IVA (kontrolní hlášení) e aos e-mails e lembretes enviados a partir do serviço. O utilizador deve verificá-los antes de os usar.",
+            "A Billanta não apresenta nem envia, em nome do utilizador, qualquer declaração, comunicação ou mapa fiscal a qualquer autoridade. Isto inclui, por exemplo, declarações de IVA, declarações de controlo e declarações recapitulativas, envios Making Tax Digital (MTD) no Reino Unido, o BAS na Austrália, declarações de GST no Canadá, na Nova Zelândia ou em Singapura, declarações de imposto sobre vendas nos EUA e comunicações exigidas por regras de faturação eletrónica (como o InvoiceNow em Singapura). Quando o serviço prepara um ficheiro para uma declaração ou para um sistema nacional de fatura eletrónica (por exemplo, um XML para o portal fiscal checo ou eslovaco, o KSeF na Polónia, a FatturaPA em Itália ou a e-Factura na Roménia), o utilizador verifica-o e apresenta-o ele próprio. Os lembretes de prazos e o calendário fiscal da aplicação são apenas informativos. Um lembrete em falta ou atrasado não altera o prazo do utilizador.",
+            "A única exceção é um documento que o utilizador envia ele próprio através de uma funcionalidade do serviço, por exemplo uma fatura eletrónica enviada pela rede Peppol, incluindo a uma entidade pública como cliente. O operador entrega-o, por instrução do utilizador e através do seu prestador de serviços Peppol, ao destinatário escolhido pelo utilizador. Se as regras de um país exigirem que, com esse envio, os dados da fatura sejam também comunicados à administração fiscal, o utilizador continua responsável pelo conteúdo e pelo cumprimento dessas regras."
           ]
         },
         {
@@ -4644,7 +4647,7 @@
         {
           "title": "Dados de registos, bancos e outros serviços",
           "body": [
-            "Os dados das empresas são carregados de registos públicos (ARES, RPO, VIES) tal como lá constam. As taxas de câmbio vêm do Banco Nacional Checo (ČNB). As transações da conta são obtidas do banco através de uma interface que o utilizador ativou (p. ex. a API do Fio). O operador não garante a exatidão, a integridade nem a disponibilidade destas fontes, nem que um pagamento seja conciliado com a fatura certa.",
+            "Os dados das empresas são obtidos de registos públicos tal como neles constam: na República Checa e na Eslováquia, do ARES e do RPO; noutros países, de registos comerciais estrangeiros (por exemplo, a Companies House no Reino Unido ou o registo UID suíço), da base de dados GLEIF e do sistema VIES da UE. As taxas de câmbio provêm de fontes oficiais, como o Banco Nacional Checo (ČNB), o Banco Central Europeu e outros bancos centrais e autoridades fiscais (por exemplo, a Administração Federal das Contribuições suíça, ESTV). Os movimentos da conta são obtidos do banco através de uma interface ativada pelo utilizador (p. ex., a API Fio). O operador não garante a exatidão, integridade ou disponibilidade destas fontes, nem que um pagamento seja associado à fatura certa.",
             "A Billanta nunca faz pagamentos a partir da conta do utilizador. As ligações bancárias são só de leitura.",
             "Quando o utilizador liga o serviço a plataformas de terceiros (Telegram, WhatsApp, um banco, Google Drive, um gateway de pagamento, os seus próprios webhooks), aplicam-se também os termos dessas plataformas. O operador não é responsável por alterações, restrições ou descontinuação desses serviços, nem por uma ligação deixar de funcionar por causa deles."
           ]
@@ -4655,6 +4658,10 @@
             "Na medida permitida por lei, o operador não é responsável por danos indiretos ou consequenciais. Isto inclui lucros cessantes, perda de dados ou de negócio, coimas, penalidades, juros de mora e liquidações adicionais de impostos, bem como prejuízos causados por falha ou indisponibilidade do serviço, por erros de fornecedores ou pelo conteúdo dos documentos nos termos das secções 7 a 9.",
             "A responsabilidade total do operador por todos os danos decorrentes do serviço está limitada ao montante que o utilizador efetivamente pagou ao operador pelo serviço nos 3 meses anteriores ao facto que causou o dano. Na utilização gratuita, está limitada a 500 CZK.",
             "A limitação não se aplica a danos causados com dolo ou negligência grave, nem a danos aos direitos naturais de uma pessoa (artigo 2898.º do Código Civil checo).",
+            "Nada nestes termos, incluindo as secções 2 e 5 e a presente secção, exclui, restringe ou modifica direitos, garantias ou responsabilidades que, segundo a lei aplicável ao utilizador, não possam ser excluídos, restringidos ou modificados. As limitações desta secção só se aplicam na medida em que essa lei o permita.",
+            "Austrália: o serviço pode estar abrangido por garantias da Australian Consumer Law que não podem ser excluídas, mesmo perante empresas. Estes termos não as excluem. Quando a lei o permita, a responsabilidade do operador pelo incumprimento de uma dessas garantias limita-se, à escolha do operador, a voltar a prestar o serviço ou a pagar o custo de o voltar a prestar.",
+            "Nova Zelândia: o utilizador adquire o serviço no âmbito da sua atividade empresarial (in trade). As partes acordam que o Consumer Guarantees Act 1993 não se aplica (secção 43 dessa lei) e que este acordo é justo e razoável.",
+            "Reino Unido: as exclusões e limitações destes termos só se aplicam na medida em que sejam razoáveis nos termos do Unfair Contract Terms Act 1977. Nada nestes termos limita a responsabilidade por morte ou danos pessoais causados por negligência, nem por fraude.",
             "O utilizador indemniza o operador pelos danos e custos razoáveis (incluindo honorários de advogados) resultantes de reclamações de terceiros relativas a documentos, mensagens ou dados que o utilizador carregou no serviço ou enviou a partir dele, ou a uma violação da secção 4, exceto quando o dano tenha sido causado pelo operador.",
             "Os pedidos de indemnização contra o operador estão sujeitos a um prazo de prescrição de um ano (artigo 630.º do Código Civil checo).",
             "O utilizador declara que leu e compreendeu esta secção e que a aceita expressamente. Considera o valor do limite razoável tendo em conta o preço do serviço."
@@ -4683,6 +4690,9 @@
             "Os dados que o utilizador introduz no serviço pertencem-lhe e podem ser exportados a qualquer momento. O operador trata os dados pessoais dos clientes do utilizador como subcontratante, nos termos do Acordo de Tratamento de Dados (DPA), que faz parte destes termos.",
             "O utilizador pode encerrar a conta a qualquer momento. O operador pode suspender ou encerrar uma conta por violação destes termos, utilização abusiva do serviço ou pagamento em atraso nos termos da secção 12, e avisa previamente por e-mail, salvo em casos urgentes. Após o encerramento, os dados ficam disponíveis para exportação durante 30 dias e depois são eliminados (das cópias de segurança no prazo máximo de 90 dias), salvo se a lei exigir o contrário.",
             "Antes de encerrar a conta, o utilizador deve exportar os documentos que é obrigado a arquivar (documentos fiscais, normalmente durante 10 anos). Terminado o período de exportação, o operador não os pode recuperar. A recuperação de dados que o próprio utilizador eliminou não é garantida.",
+            "Mudança de fornecedor (Regulamento dos Dados da UE). O utilizador pode, a qualquer momento, mudar para outro fornecedor ou transferir os seus dados para os seus próprios sistemas (Regulamento (UE) 2023/2854, Data Act). Basta informar o operador por e-mail. O pré-aviso é de no máximo 2 meses e, se o utilizador quiser, a mudança pode começar mais cedo.",
+            "Após o pré-aviso segue-se um período de transição de 30 dias. Durante esse período o serviço continua a funcionar, o utilizador pode exportar todos os seus dados e o operador presta uma ajuda razoável na mudança. Depois a conta é encerrada e os dados continuam disponíveis para exportação durante mais 30 dias, como indicado acima. O operador não cobra nada pela mudança nem pela exportação de dados.",
+            "O utilizador pode exportar: documentos em PDF, ISDOC e UBL (e XRechnung ou ZUGFeRD onde o serviço os disponibilize), faturas e despesas em CSV, ficheiros para os programas de contabilidade Pohoda e Money S3 (nos planos que os incluem) e uma cópia de segurança completa de todos os dados da empresa como base de dados SQLite ou ficheiro JSON, disponível em todos os planos, para descarregar ou enviar para o seu próprio armazenamento. Isto abrange todos os dados que o utilizador e a sua equipa introduziram ou criaram no serviço, mas não os dados internos do operador, como os registos de segurança.",
             "O operador pode encerrar uma conta gratuita na qual ninguém tenha iniciado sessão há mais de 12 meses, após um aviso por e-mail com pelo menos 30 dias de antecedência."
           ]
         },
@@ -4706,7 +4716,7 @@
           "body": [
             "O contrato rege-se pela lei da República Checa, com exclusão das normas de conflitos de leis e da Convenção das Nações Unidas sobre os Contratos de Compra e Venda Internacional de Mercadorias. Os litígios são decididos pelos tribunais checos competentes para a área da sede do operador.",
             "O operador pode ceder o contrato a um sucessor que assuma a exploração do serviço; o utilizador dá desde já o seu consentimento e será notificado.",
-            "Os termos são publicados em várias línguas. Em caso de divergência, prevalece a versão checa.",
+            "Os termos são publicados em várias línguas. Para os utilizadores estabelecidos na República Checa ou na Eslováquia, em caso de divergência prevalece a versão checa. Para todos os outros utilizadores, a versão inglesa é vinculativa e as restantes versões linguísticas são traduções meramente informativas.",
             "Se alguma disposição for inválida, as restantes mantêm-se em vigor."
           ]
         },
@@ -4749,7 +4759,7 @@
           "body": [
             "O responsável pelo tratamento dos dados pessoais dos utilizadores das contas e dos visitantes do site é {operator}.",
             "Quanto aos dados de clientes que os utilizadores introduzem no serviço (contactos, faturas), o responsável pelo tratamento é o utilizador e a Billanta é apenas subcontratante, nos termos do Acordo de Tratamento de Dados (DPA).",
-            "Quanto aos alunos no modo sala de aula, o responsável pelo tratamento é a escola, ver secção 15."
+            "Quanto aos alunos no modo sala de aula, o responsável pelo tratamento é a escola, ver secção 16."
           ]
         },
         {
@@ -4782,7 +4792,7 @@
             "Google: início de sessão com Google e cópias de segurança no Google Drive do próprio utilizador, só se o utilizador as ativar.",
             "Telegram e Meta (WhatsApp): apenas se o utilizador associar a sua conta a uma aplicação de mensagens.",
             "Microsoft (Clarity): análise estatística nas páginas públicas (apenas com consentimento onde este é exigido).",
-            "Para além disso, os dados vão apenas para onde o utilizador os envia: para o seu banco ou PayPal através de uma ligação que ativou (Fio, PSD2 através da Enable Banking, PayPal), para os seus próprios webhooks e armazenamento de cópias de segurança e nos e-mails aos seus clientes. As consultas em registos públicos (ARES, RPO, VIES) contêm apenas um número de empresa ou um número de IVA.",
+            "Para além disso, os dados vão apenas para onde o utilizador os envia: para o seu banco ou PayPal através de uma ligação que ativou (Fio, PSD2 através da Enable Banking, PayPal), para os seus próprios webhooks e armazenamento de cópias de segurança e nos e-mails aos seus clientes. As pesquisas em registos públicos (ARES, RPO, VIES e registos estrangeiros como a Companies House ou o registo UID suíço) contêm apenas o número da empresa, o número de IVA ou o nome da empresa pesquisada.",
             "A lista de subcontratantes deste artigo está atualizada à data de entrada em vigor indicada no topo. Informamos as alterações conforme o Acordo de Tratamento de Dados."
           ]
         },
@@ -4874,6 +4884,17 @@
             "Os alunos entram numa turma apenas com o código da turma e uma alcunha, sem e-mail nem palavra-passe. Guardamos a alcunha, o conteúdo da empresa fictícia com dados inventados, o código pessoal para regressar (cifrado e como hash) e os dados técnicos necessários para o funcionamento do serviço e a prevenção de abusos. As funcionalidades de IA estão desligadas e as páginas dos alunos não têm análise estatística.",
             "As empresas fictícias de uma turma são eliminadas 30 dias após o fim da turma, e um aluno removido pelo professor é eliminado de imediato. Um aviso de privacidade simplificado, Privacidade na turma, destina-se aos alunos e aos pais. Os pedidos relativos aos dados dos alunos são tratados pela escola.",
             "Os dados dos professores (nome, e-mail, escola, disciplina) são tratados pelo operador como responsável pelo tratamento, nos termos desta política, para verificar os professores e gerir as suas contas."
+          ]
+        },
+        {
+          "title": "Utilizadores no Reino Unido, na Suíça e noutros países",
+          "body": [
+            "Esta política aplica-se a utilizadores e visitantes de todos os países. Se a lei do seu país lhe conferir mais direitos, respeitamo-los. Envie todos os pedidos para hello@billanta.com.",
+            "Reino Unido: também tratamos os seus dados nos termos do UK GDPR e do Data Protection Act 2018. Tem os direitos indicados na secção 8 e pode apresentar reclamação ao Information Commissioner’s Office (ICO, ico.org.uk). A lei britânica também reconhece o Canadá como país com proteção adequada. As transferências para os EUA baseiam-se na extensão britânica do EU–US Data Privacy Framework quando o destinatário está certificado e, caso contrário, em cláusulas contratuais-tipo com o aditamento britânico (UK Addendum).",
+            "Suíça: aplica-se também a lei federal suíça de proteção de dados (FADP). Pode apresentar reclamação ao Comissário Federal para a Proteção de Dados e a Informação (FDPIC, edoeb.admin.ch). Os dados vão para o Canadá e para os EUA (secções 4 e 5). A Suíça reconhece o Canadá como país com proteção adequada. As transferências para os EUA baseiam-se no Swiss–US Data Privacy Framework quando o destinatário está certificado e, caso contrário, em cláusulas contratuais-tipo adaptadas ao direito suíço. No Liechtenstein, o RGPD aplica-se diretamente e a autoridade de controlo é a Datenschutzstelle Liechtenstein (datenschutzstelle.li).",
+            "Nova Zelândia: aplica-se também o Privacy Act 2020. Se ocorrer uma violação de privacidade que tenha causado ou seja suscetível de causar danos graves, notificamo-la o mais rapidamente possível ao Privacy Commissioner e às pessoas afetadas. Pode apresentar reclamação ao Privacy Commissioner (privacy.org.nz).",
+            "Canadá: tratamos as suas informações pessoais de acordo com a PIPEDA. O responsável pelo seu cumprimento é o operador indicado na secção 1, contactável em hello@billanta.com. Notificamos ao Privacy Commissioner of Canada e às pessoas afetadas as violações que representem um risco real de dano significativo. Pode apresentar reclamação ao Office of the Privacy Commissioner of Canada (priv.gc.ca).",
+            "Singapura: o contacto para a proteção de dados nos termos do Personal Data Protection Act 2012 (PDPA) é o operador indicado na secção 1, contactável em hello@billanta.com. Pode também dirigir-se à Personal Data Protection Commission (pdpc.gov.sg)."
           ]
         }
       ]

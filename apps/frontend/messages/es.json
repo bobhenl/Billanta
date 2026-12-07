@@ -4574,7 +4574,7 @@
     }
   },
   "legal": {
-    "updated": "Vigente desde: 27/11/2026",
+    "updated": "Vigente desde: 07/12/2026",
     "operator": "Tom Vejmelka, número de identificación (IČO) 17319790, con domicilio en Příkop 843/4, 602 00 Brno, República Checa, empresario individual inscrito en el Registro Mercantil de Oficios checo, correo hello@billanta.com",
     "toc": "Índice",
     "related": "Documentos relacionados",
@@ -4617,7 +4617,7 @@
             "El servicio se presta tal cual y según disponibilidad. El operador no garantiza una disponibilidad ininterrumpida ni libre de errores, no pacta ningún nivel de servicio (SLA) y no garantiza que el servicio sea adecuado para ningún fin concreto del usuario.",
             "El servicio puede interrumpirse por mantenimiento, actualizaciones, caídas de proveedores (alojamiento, bancos, registros mercantiles, proveedores de IA, correo electrónico) u otros motivos. Una caída, un retraso o la pérdida de una función no dan derecho a un descuento ni a una indemnización, salvo que el operador indique expresamente lo contrario.",
             "La falta de disponibilidad causada por fuerza mayor, cortes de internet, de electricidad o de proveedores, ataques de terceros o mantenimiento programado no constituye un incumplimiento del contrato. El operador realiza el mantenimiento fuera del horario laboral siempre que es posible y anuncia con antelación, en la aplicación o por correo electrónico, las interrupciones programadas más largas.",
-            "Este apartado no excluye la responsabilidad que no puede excluirse según el apartado 10.",
+            "Nada de lo dispuesto en este apartado excluye derechos ni responsabilidades que no puedan excluirse por ley, véase el apartado 10.",
             "El usuario debe descargar o hacer copias de seguridad de sus documentos con regularidad (PDF, ISDOC, exportaciones, copias en su propio almacenamiento). Billanta no sustituye el archivo legal de los registros contables, que es obligación del usuario."
           ]
         },
@@ -4625,14 +4625,17 @@
           "title": "Sin asesoramiento fiscal, contable ni jurídico",
           "body": [
             "Billanta es una herramienta para crear documentos. Las indicaciones, los tipos de IVA predeterminados, los textos de inversión del sujeto pasivo, los formularios fiscales prerrellenados y cualquier otro contenido de la aplicación son meramente informativos y no constituyen asesoramiento fiscal, contable ni jurídico.",
-            "Lo mismo se aplica a las calculadoras, guías y estimaciones de impuestos y cotizaciones del sitio web y de la aplicación, así como a los archivos que generan. Los resultados son estimaciones aproximadas sin garantía, no tienen en cuenta todas las circunstancias del usuario y deben comprobarse antes de utilizarse. En la medida en que la ley lo permita, el operador no responde de los perjuicios derivados de decisiones basadas en ellos."
+            "Lo mismo se aplica a las calculadoras, guías y estimaciones de impuestos y cotizaciones del sitio web y de la aplicación, así como a los archivos que generan. Los resultados son estimaciones aproximadas sin garantía, no tienen en cuenta todas las circunstancias del usuario y deben comprobarse antes de utilizarse. En la medida en que la ley lo permita, el operador no responde de los perjuicios derivados de decisiones basadas en ellos.",
+            "Billanta ofrece ajustes para varios países (tipos de IVA o de impuesto sobre las ventas, datos obligatorios de la factura, textos como la mención de inversión del sujeto pasivo, formatos y plazos fiscales). Para los países distintos de la República Checa y Eslovaquia, el operador ha preparado estas reglas, tipos y textos a partir de fuentes públicas, sin revisión por un asesor fiscal o contable local. El usuario debe comprobarlos según las normas de su país, por sí mismo o con un profesional, antes de basarse en ellos. Las normas fiscales cambian y el operador no puede garantizar que los ajustes de cualquier país estén siempre actualizados."
           ]
         },
         {
           "title": "Responsabilidad por el contenido de los documentos",
           "body": [
             "Solo el usuario es responsable de la exactitud y la integridad de cada documento que emita, envíe o exporte. Esto incluye los importes, los tipos y el tratamiento del IVA, los datos del cliente, las fechas de emisión, de devengo y de vencimiento, las series de numeración y todos los datos exigidos por la normativa de IVA y contable.",
-            "Lo mismo se aplica a las exportaciones para programas de contabilidad (ISDOC, UBL, Pohoda, Money S3, CSV), a las cifras para declaraciones de impuestos y declaraciones de control del IVA, y a los correos y recordatorios enviados desde el servicio. El usuario debe comprobarlos antes de utilizarlos."
+            "Lo mismo se aplica a las exportaciones para programas de contabilidad (ISDOC, UBL, Pohoda, Money S3, CSV), a las cifras para declaraciones de impuestos y declaraciones de control del IVA, y a los correos y recordatorios enviados desde el servicio. El usuario debe comprobarlos antes de utilizarlos.",
+            "Billanta no presenta ni envía ninguna declaración, informe o relación tributaria a ninguna autoridad en nombre del usuario. Esto incluye, por ejemplo, las declaraciones de IVA, los informes de control y las declaraciones recapitulativas, los envíos de Making Tax Digital (MTD) en el Reino Unido, el BAS en Australia, las declaraciones de GST en Canadá, Nueva Zelanda o Singapur, las declaraciones del impuesto sobre las ventas en EE. UU. y los informes exigidos por las normas de facturación electrónica (como InvoiceNow en Singapur). Cuando el servicio prepara un archivo para una declaración o para un sistema nacional de factura electrónica (por ejemplo, un XML para el portal tributario checo o eslovaco, KSeF en Polonia, FatturaPA en Italia o e-Factura en Rumanía), el usuario lo revisa y lo presenta él mismo. Los recordatorios de plazos y el calendario fiscal de la aplicación son solo informativos. Un recordatorio que falte o llegue tarde no cambia el plazo del usuario.",
+            "La única excepción es un documento que el usuario envía él mismo mediante una función del servicio, por ejemplo una factura electrónica enviada por la red Peppol, también a una administración pública como cliente. El operador lo entrega, por indicación del usuario y a través de su proveedor de servicios Peppol, al destinatario elegido por el usuario. Si las normas de un país exigen que, con ese envío, los datos de la factura se comuniquen también a la administración tributaria, el usuario sigue siendo responsable del contenido y del cumplimiento de esas normas."
           ]
         },
         {
@@ -4644,7 +4647,7 @@
         {
           "title": "Datos de registros, bancos y otros servicios",
           "body": [
-            "Los datos de las empresas se cargan de registros públicos (ARES, RPO, VIES) tal como figuran en ellos. Los tipos de cambio proceden del Banco Nacional Checo (ČNB). Los movimientos de cuenta se obtienen del banco a través de una interfaz que el usuario ha habilitado (p. ej., la API de Fio). El operador no garantiza la exactitud, integridad ni disponibilidad de estas fuentes, ni que un pago se concilie con la factura correcta.",
+            "Los datos de las empresas se cargan de registros públicos tal como figuran en ellos: en la República Checa y Eslovaquia, de ARES y RPO; en otros países, de registros mercantiles extranjeros (por ejemplo, Companies House en el Reino Unido o el registro UID suizo), de la base de datos GLEIF y del sistema VIES de la UE. Los tipos de cambio proceden de fuentes oficiales, como el Banco Nacional Checo (ČNB), el Banco Central Europeo y otros bancos centrales y autoridades fiscales (por ejemplo, la Administración Federal de Contribuciones suiza, ESTV). Los movimientos de cuenta se obtienen del banco a través de una interfaz que el usuario ha habilitado (p. ej., la API de Fio). El operador no garantiza la exactitud, integridad ni disponibilidad de estas fuentes, ni que un pago se concilie con la factura correcta.",
             "Billanta nunca realiza pagos desde la cuenta del usuario. Las conexiones bancarias son de solo lectura.",
             "Cuando el usuario conecta el servicio con plataformas de terceros (Telegram, WhatsApp, un banco, Google Drive, una pasarela de pago, sus propios webhooks), también se aplican las condiciones de estas. El operador no responde de los cambios, las restricciones o la interrupción de esos servicios, ni de que una conexión deje de funcionar por ese motivo."
           ]
@@ -4655,6 +4658,10 @@
             "En la medida en que la ley lo permita, el operador no responde de los daños indirectos o consecuentes. Esto incluye el lucro cesante, la pérdida de datos o de negocio, las multas, las sanciones, los intereses de demora y las liquidaciones tributarias adicionales, así como los daños causados por una caída o falta de disponibilidad del servicio, por errores de proveedores o por el contenido de los documentos según los apartados 7 a 9.",
             "La responsabilidad total del operador por todos los daños surgidos en relación con el servicio se limita al importe que el usuario haya pagado efectivamente al operador por el servicio en los 3 meses anteriores al hecho que causó el daño. En caso de uso gratuito, se limita a 500 CZK.",
             "La limitación no se aplica a los daños causados de forma intencionada o por negligencia grave, ni a los daños a los derechos de la personalidad de una persona física (artículo 2898 del Código Civil checo).",
+            "Nada de lo dispuesto en estas condiciones, incluidos los apartados 2 y 5 y este apartado, excluye, restringe ni modifica derechos, garantías o responsabilidades que no puedan excluirse, restringirse ni modificarse según la ley aplicable al usuario. Las limitaciones de este apartado solo se aplican en la medida en que esa ley lo permita.",
+            "Australia: el servicio puede estar cubierto por garantías de la Australian Consumer Law que no pueden excluirse, tampoco frente a empresas. Estas condiciones no las excluyen. Cuando la ley lo permita, la responsabilidad del operador por incumplir una de esas garantías se limita, a elección del operador, a volver a prestar el servicio o a pagar el coste de que se vuelva a prestar.",
+            "Nueva Zelanda: el usuario adquiere el servicio en el ejercicio de su actividad empresarial (in trade). Las partes acuerdan que no se aplica la Consumer Guarantees Act 1993 (sección 43 de esa ley) y que este acuerdo es justo y razonable.",
+            "Reino Unido: las exclusiones y limitaciones de estas condiciones solo se aplican en la medida en que sean razonables según la Unfair Contract Terms Act 1977. Nada de lo dispuesto en estas condiciones limita la responsabilidad por muerte o lesiones personales causadas por negligencia, ni por fraude.",
             "El usuario indemnizará al operador por los daños y los costes razonables (incluidos los honorarios de abogados) derivados de reclamaciones de terceros relacionadas con documentos, mensajes o datos que el usuario haya subido al servicio o enviado desde él, o con un incumplimiento del apartado 4, salvo que el daño lo haya causado el operador.",
             "Las reclamaciones de daños y perjuicios contra el operador están sujetas a un plazo de prescripción de un año (artículo 630 del Código Civil checo).",
             "El usuario declara que ha leído y comprendido este apartado y que lo acepta expresamente. Considera razonable el importe del límite teniendo en cuenta el precio del servicio."
@@ -4683,6 +4690,9 @@
             "Los datos que el usuario introduce en el servicio le pertenecen y puede exportarlos en cualquier momento. El operador trata los datos personales de los clientes del usuario como encargado del tratamiento según el Contrato de encargo del tratamiento (DPA), que forma parte de estas condiciones.",
             "El usuario puede cerrar la cuenta en cualquier momento. El operador puede suspender o cerrar una cuenta por incumplimiento de estas condiciones, uso abusivo del servicio o impago según el apartado 12, y lo notificará por correo electrónico con antelación, salvo en casos urgentes. Tras el cierre, los datos siguen disponibles para su exportación durante 30 días y después se eliminan (de las copias de seguridad, como máximo en 90 días), salvo que la ley disponga otra cosa.",
             "Antes de cerrar la cuenta, el usuario debe exportar los documentos que esté obligado a conservar (los documentos fiscales, normalmente durante 10 años). Una vez transcurrido el plazo de exportación, el operador no puede recuperarlos. No se garantiza la recuperación de datos que el propio usuario haya eliminado.",
+            "Cambio de proveedor (Reglamento de Datos de la UE). El usuario puede cambiar en cualquier momento a otro proveedor o trasladar sus datos a sus propios sistemas (Reglamento (UE) 2023/2854). Basta con comunicarlo al operador por correo electrónico. El plazo de preaviso es de 2 meses como máximo y, si el usuario lo desea, el cambio puede empezar antes.",
+            "Tras el plazo de preaviso sigue un periodo de transición de 30 días. Durante ese periodo el servicio sigue funcionando, el usuario puede exportar todos sus datos y el operador le presta una ayuda razonable con el cambio. Después se cierra la cuenta y los datos siguen disponibles para su exportación durante otros 30 días, como se indica arriba. El operador no cobra nada por el cambio ni por la exportación de datos.",
+            "El usuario puede exportar: documentos en PDF, ISDOC y UBL (y XRechnung o ZUGFeRD donde el servicio los ofrezca), facturas y gastos en CSV, archivos para los programas contables Pohoda y Money S3 (en los planes que los incluyen) y una copia de seguridad completa de todos los datos de la empresa como base de datos SQLite o archivo JSON, disponible en todos los planes, para descargar o enviar a su propio almacenamiento. Esto abarca todos los datos que el usuario y su equipo han introducido o creado en el servicio, pero no los datos internos del operador, como los registros de seguridad.",
             "El operador puede cerrar una cuenta gratuita en la que nadie haya iniciado sesión durante más de 12 meses, tras un aviso por correo electrónico con al menos 30 días de antelación."
           ]
         },
@@ -4706,7 +4716,7 @@
           "body": [
             "El contrato se rige por el derecho de la República Checa, con exclusión de las normas de conflicto de leyes y de la Convención de las Naciones Unidas sobre los Contratos de Compraventa Internacional de Mercaderías. Los litigios se resolverán ante los tribunales checos competentes según el domicilio social del operador.",
             "El operador puede ceder el contrato a un sucesor que asuma la explotación del servicio; el usuario lo consiente por adelantado y será informado de ello.",
-            "Las condiciones se publican en varios idiomas. En caso de discrepancia prevalece la versión checa.",
+            "Las condiciones se publican en varios idiomas. Para los usuarios establecidos en la República Checa o Eslovaquia, en caso de discrepancia prevalece la versión checa. Para todos los demás usuarios es vinculante la versión inglesa y las demás versiones son traducciones meramente informativas.",
             "Si alguna disposición es inválida, las demás siguen en vigor."
           ]
         },
@@ -4749,7 +4759,7 @@
           "body": [
             "El responsable del tratamiento de los datos personales de los usuarios de cuentas y de los visitantes del sitio web es {operator}.",
             "Respecto a los datos de clientes que los usuarios introducen en el servicio (contactos, facturas), el responsable es el usuario y Billanta es solo encargado del tratamiento según el Contrato de encargo del tratamiento (DPA).",
-            "Respecto a los alumnos en el modo aula, el responsable es el centro educativo, véase el apartado 15."
+            "Respecto a los alumnos en el modo aula, el responsable es el centro educativo, véase el apartado 16."
           ]
         },
         {
@@ -4782,7 +4792,7 @@
             "Google: inicio de sesión con Google y copias de seguridad en el Google Drive propio del usuario, solo si el usuario las activa.",
             "Telegram y Meta (WhatsApp): solo si el usuario vincula su cuenta a una aplicación de chat.",
             "Microsoft (Clarity): analítica en las páginas públicas (solo con consentimiento donde se exige).",
-            "Aparte de esto, los datos solo van donde el usuario los envía: a su banco o a PayPal mediante una conexión que haya habilitado (Fio, PSD2 a través de Enable Banking, PayPal), a sus propios webhooks y almacenamientos de copias de seguridad, y en correos a sus clientes. Las consultas en registros públicos (ARES, RPO, VIES) solo contienen un número de identificación de empresa o un número de IVA.",
+            "Aparte de esto, los datos solo van donde el usuario los envía: a su banco o a PayPal mediante una conexión que haya habilitado (Fio, PSD2 a través de Enable Banking, PayPal), a sus propios webhooks y almacenamientos de copias de seguridad, y en correos a sus clientes. Las consultas en registros públicos (ARES, RPO, VIES y registros extranjeros como Companies House o el registro UID suizo) solo contienen el número de empresa, el número de IVA o el nombre de la empresa que se busca.",
             "La lista de encargados de este apartado está actualizada a la fecha de vigencia indicada arriba. Informamos de los cambios según el Contrato de encargo del tratamiento."
           ]
         },
@@ -4874,6 +4884,17 @@
             "Los alumnos se unen a una clase solo con el código de la clase y un apodo, sin correo electrónico ni contraseña. Guardamos el apodo, el contenido de la empresa de prácticas con datos inventados, el código personal para volver (cifrado y como hash) y los datos técnicos necesarios para el funcionamiento del servicio y la prevención de abusos. Las funciones de IA están desactivadas y las páginas de los alumnos no tienen analítica.",
             "Las empresas de prácticas de una clase se eliminan 30 días después de que finalice la clase, y las de un alumno retirado por el profesor, de inmediato. Un aviso de privacidad simplificado, Privacidad en clase, está dirigido a alumnos y padres. Las solicitudes sobre los datos de los alumnos las gestiona el centro educativo.",
             "Los datos de los profesores (nombre, correo electrónico, centro, asignatura) los trata el operador como responsable según esta política, para verificar a los profesores y gestionar sus cuentas."
+          ]
+        },
+        {
+          "title": "Usuarios en el Reino Unido, Suiza y otros países",
+          "body": [
+            "Esta política se aplica a usuarios y visitantes de todos los países. Si la ley de su país le concede más derechos, los respetamos. Envíe todas las solicitudes a hello@billanta.com.",
+            "Reino Unido: también tratamos sus datos conforme al UK GDPR y a la Data Protection Act 2018. Tiene los derechos indicados en el apartado 8 y puede presentar una reclamación ante la Information Commissioner’s Office (ICO, ico.org.uk). La ley británica también reconoce que Canadá ofrece una protección adecuada. Las transferencias a EE. UU. se basan en la extensión británica del EU–US Data Privacy Framework cuando el destinatario está certificado y, en otro caso, en cláusulas contractuales tipo con el anexo británico (UK Addendum).",
+            "Suiza: también se aplica la Ley federal suiza de protección de datos (FADP). Puede presentar una reclamación ante el Comisionado Federal de Protección de Datos e Información (FDPIC, edoeb.admin.ch). Los datos van a Canadá y EE. UU. (apartados 4 y 5). Suiza reconoce que Canadá ofrece una protección adecuada. Las transferencias a EE. UU. se basan en el Swiss–US Data Privacy Framework cuando el destinatario está certificado y, en otro caso, en cláusulas contractuales tipo adaptadas al derecho suizo. En Liechtenstein se aplica directamente el RGPD y la autoridad de control es la Datenschutzstelle Liechtenstein (datenschutzstelle.li).",
+            "Nueva Zelanda: también se aplica la Privacy Act 2020. Si se produce una violación de la privacidad que haya causado o pueda causar un daño grave, la notificaremos lo antes posible al Privacy Commissioner y a las personas afectadas. Puede presentar una reclamación ante el Privacy Commissioner (privacy.org.nz).",
+            "Canadá: tratamos su información personal de acuerdo con la PIPEDA. El responsable de su cumplimiento es el operador indicado en el apartado 1, en hello@billanta.com. Las violaciones de seguridad que supongan un riesgo real de daño significativo las notificamos al Privacy Commissioner of Canada y a las personas afectadas. Puede presentar una reclamación ante la Office of the Privacy Commissioner of Canada (priv.gc.ca).",
+            "Singapur: el contacto de protección de datos según la Personal Data Protection Act 2012 (PDPA) es el operador indicado en el apartado 1, en hello@billanta.com. También puede dirigirse a la Personal Data Protection Commission (pdpc.gov.sg)."
           ]
         }
       ]

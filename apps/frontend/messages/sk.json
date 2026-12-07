@@ -4574,7 +4574,7 @@
     }
   },
   "legal": {
-    "updated": "Účinné od: 27. 11. 2026",
+    "updated": "Účinné od: 7. 12. 2026",
     "operator": "Tom Vejmelka, IČO 17319790, so sídlom Příkop 843/4, 602 00 Brno, Česká republika, fyzická osoba zapísaná v živnostenskom registri ČR, e-mail hello@billanta.com",
     "toc": "Obsah",
     "related": "Súvisiace dokumenty",
@@ -4617,7 +4617,7 @@
             "Služba sa poskytuje tak, ako je, a v rozsahu, v akom je práve dostupná. Prevádzkovateľ nezaručuje nepretržitú ani bezchybnú dostupnosť, nedojednáva žiadnu úroveň dostupnosti (SLA) a nezaručuje, že služba bude vyhovovať konkrétnemu účelu používateľa.",
             "Služba môže byť prerušená z dôvodu údržby, aktualizácie, výpadku dodávateľov (hosting, banky, registre, AI poskytovatelia, e-mail) alebo z iných dôvodov. Výpadok, oneskorenie ani strata funkcie nezakladá nárok na zľavu ani na náhradu škody, ak prevádzkovateľ výslovne neuvedie inak.",
             "Za porušenie zmluvy sa nepovažuje nedostupnosť spôsobená vyššou mocou, výpadkom internetu, elektriny alebo dodávateľov, útokom tretej osoby ani plánovanou údržbou. Údržbu vykonáva prevádzkovateľ podľa možností mimo pracovného času. Dlhšie plánované odstávky oznámi vopred v aplikácii alebo e-mailom.",
-            "Tento článok nevylučuje zodpovednosť, ktorú podľa článku 10 vylúčiť nemožno.",
+            "Nič v tomto článku nevylučuje práva ani zodpovednosť, ktoré podľa zákona vylúčiť nemožno, pozri článok 10.",
             "Používateľ si má sám pravidelne sťahovať alebo zálohovať svoje doklady (PDF, ISDOC, exporty, zálohy do vlastného úložiska). Billanta nenahrádza archiváciu účtovných dokladov, ktorú používateľovi ukladá zákon."
           ]
         },
@@ -4625,14 +4625,17 @@
           "title": "Nejde o daňové, účtovné ani právne poradenstvo",
           "body": [
             "Billanta je nástroj na tvorbu dokladov. Nápovedy, predvolené sadzby DPH, texty o prenesení daňovej povinnosti, predvyplnené formuláre a ďalší obsah aplikácie majú len informatívnu povahu a nie sú daňovým, účtovným ani právnym poradenstvom.",
-            "To isté platí pre kalkulačky, návody a odhady dane a odvodov na webe aj v aplikácii a pre súbory, ktoré z nich vzniknú. Výsledky sú orientačné a bez záruky, nezohľadňujú všetky okolnosti používateľa a pred použitím ich treba overiť. V rozsahu, ktorý pripúšťa právny poriadok, prevádzkovateľ nezodpovedá za škodu, ktorá vznikne z rozhodnutia na nich založeného."
+            "To isté platí pre kalkulačky, návody a odhady dane a odvodov na webe aj v aplikácii a pre súbory, ktoré z nich vzniknú. Výsledky sú orientačné a bez záruky, nezohľadňujú všetky okolnosti používateľa a pred použitím ich treba overiť. V rozsahu, ktorý pripúšťa právny poriadok, prevádzkovateľ nezodpovedá za škodu, ktorá vznikne z rozhodnutia na nich založeného.",
+            "Billanta ponúka nastavenia pre viacero krajín (sadzby DPH alebo dane z predaja, povinné údaje na faktúre, texty ako poznámka o prenesení daňovej povinnosti, formáty a daňové lehoty). Pre iné krajiny ako Slovensko a Česko pripravil tieto pravidlá, sadzby a texty prevádzkovateľ z verejných zdrojov, bez kontroly miestnym daňovým poradcom alebo účtovníkom. Používateľ ich musí pred použitím overiť podľa predpisov svojej krajiny, sám alebo s odborníkom. Daňové predpisy sa menia a prevádzkovateľ nemôže zaručiť, že nastavenia pre ktorúkoľvek krajinu sú vždy aktuálne."
           ]
         },
         {
           "title": "Zodpovednosť za obsah dokladov",
           "body": [
             "Za správnosť a úplnosť všetkých dokladov, ktoré používateľ vystaví, odošle alebo exportuje, zodpovedá výlučne používateľ. To zahŕňa sumy, sadzby a režim DPH, údaje o odberateľovi, dátumy vystavenia, dodania a splatnosti, číselné rady aj náležitosti podľa zákona o DPH a zákona o účtovníctve.",
-            "To isté platí pre exporty do účtovných programov (ISDOC, UBL, Pohoda, Money S3, CSV), pre podklady k daňovým priznaniam a kontrolným výkazom a pre e-maily a upomienky odoslané zo služby. Používateľ ich musí pred použitím skontrolovať."
+            "To isté platí pre exporty do účtovných programov (ISDOC, UBL, Pohoda, Money S3, CSV), pre podklady k daňovým priznaniam a kontrolným výkazom a pre e-maily a upomienky odoslané zo služby. Používateľ ich musí pred použitím skontrolovať.",
+            "Billanta za používateľa nepodáva ani neodosiela žiadne daňové priznanie, hlásenie ani výkaz žiadnemu úradu. Týka sa to napríklad daňových priznaní k DPH, kontrolných a súhrnných výkazov, podaní Making Tax Digital (MTD) vo Veľkej Británii, BAS v Austrálii, priznaní ku GST v Kanade, na Novom Zélande alebo v Singapure, priznaní k dani z predaja v USA a hlásení podľa pravidiel pre e-faktúry (napr. InvoiceNow v Singapure). Keď služba pripraví súbor na podanie alebo pre národný systém e-faktúr (napr. XML pre eDane alebo český portál EPO, KSeF v Poľsku, FatturaPA v Taliansku alebo e-Factura v Rumunsku), používateľ ho skontroluje a podá sám. Pripomienky daňových lehôt a daňový kalendár v aplikácii sú len na informáciu. Chýbajúca alebo oneskorená pripomienka lehotu používateľa nemení.",
+            "Výnimkou je len doklad, ktorý používateľ sám odošle cez funkciu služby, napríklad e-faktúra odoslaná sieťou Peppol, aj keď je odberateľom úrad. Prevádzkovateľ ho na pokyn používateľa doručí cez svojho poskytovateľa služieb Peppol príjemcovi, ktorého si používateľ zvolil. Ak predpisy niektorej krajiny vyžadujú, aby sa pri takom odoslaní hlásili údaje z faktúry aj správcovi dane, za obsah a za splnenie týchto predpisov naďalej zodpovedá používateľ."
           ]
         },
         {
@@ -4644,7 +4647,7 @@
         {
           "title": "Údaje z registrov, bánk a ďalších služieb",
           "body": [
-            "Údaje o firmách sa načítavajú z verejných registrov (ARES, RPO, VIES) tak, ako sú tam vedené. Kurzy mien pochádzajú z ČNB. Pohyby na účte sa sťahujú z banky cez rozhranie, ktoré používateľ sám zapol (napr. Fio API). Prevádzkovateľ neručí za správnosť, úplnosť ani dostupnosť týchto zdrojov, ani za chybné spárovanie platby s faktúrou.",
+            "Údaje o firmách sa načítavajú z verejných registrov tak, ako sú tam vedené: na Slovensku a v Česku z RPO a ARES, inde zo zahraničných obchodných registrov (napr. Companies House vo Veľkej Británii alebo švajčiarskeho registra UID), z databázy GLEIF a zo systému VIES. Kurzy mien pochádzajú z oficiálnych zdrojov, napríklad od ČNB, Európskej centrálnej banky a ďalších centrálnych bánk a daňových úradov (napr. švajčiarskej federálnej daňovej správy ESTV). Pohyby na účte sa sťahujú z banky cez rozhranie, ktoré používateľ sám zapol (napr. Fio API). Prevádzkovateľ neručí za správnosť, úplnosť ani dostupnosť týchto zdrojov, ani za chybné spárovanie platby s faktúrou.",
             "Billanta nikdy nevykonáva platby z účtu používateľa. Bankové napojenie slúži len na čítanie pohybov.",
             "Ak používateľ prepojí službu s platformami tretích strán (Telegram, WhatsApp, banka, Google Disk, platobná brána, vlastné webhooky), riadi sa aj ich podmienkami. Prevádzkovateľ nezodpovedá za zmeny, obmedzenia ani ukončenie ich služieb a za to, že kvôli nim prestane prepojenie fungovať."
           ]
@@ -4655,6 +4658,10 @@
             "V rozsahu, ktorý pripúšťa právny poriadok, prevádzkovateľ nezodpovedá za nepriame a následné škody. Medzi ne patrí ušlý zisk, strata dát alebo zákaziek, pokuty, penále, úroky z omeškania a dorubenie dane, ani za škody spôsobené výpadkom alebo nedostupnosťou služby, chybou dodávateľov alebo obsahom dokladov podľa článkov 7 až 9.",
             "Celková zodpovednosť prevádzkovateľa za všetky škody vzniknuté v súvislosti so službou je obmedzená sumou, ktorú používateľ prevádzkovateľovi skutočne zaplatil za službu za 3 mesiace pred udalosťou, z ktorej škoda vznikla. Pri bezplatnom používaní je obmedzená sumou 20 EUR.",
             "Obmedzenie sa nepoužije na škodu spôsobenú úmyselne alebo z hrubej nedbanlivosti a na ujmu na prirodzených právach človeka (§ 2898 českého Občianskeho zákonníka).",
+            "Nič v týchto podmienkach, vrátane článkov 2 a 5 a tohto článku, nevylučuje, neobmedzuje ani nemení práva, záruky ani zodpovednosť, ktoré podľa práva, ktoré sa na používateľa vzťahuje, nemožno vylúčiť, obmedziť ani zmeniť. Obmedzenia v tomto článku platia len v rozsahu, ktorý toto právo pripúšťa.",
+            "Austrália: so službou sa môžu spájať záruky podľa austrálskeho zákona Australian Consumer Law, ktoré nemožno vylúčiť, a to ani voči firmám. Tieto podmienky ich nevylučujú. Kde to zákon dovoľuje, je zodpovednosť prevádzkovateľa za nesplnenie takej záruky obmedzená podľa jeho voľby na opätovné poskytnutie služby alebo na úhradu nákladov na jej opätovné poskytnutie.",
+            "Nový Zéland: používateľ službu nadobúda v rámci podnikania (in trade). Strany sa dohodli, že sa nepoužije zákon Consumer Guarantees Act 1993 (podľa jeho § 43) a že táto dohoda je spravodlivá a primeraná.",
+            "Veľká Británia: vylúčenia a obmedzenia v týchto podmienkach platia len v rozsahu, v akom sú primerané podľa zákona Unfair Contract Terms Act 1977. Nič v týchto podmienkach neobmedzuje zodpovednosť za smrť alebo ujmu na zdraví spôsobenú nedbanlivosťou ani za podvod.",
             "Používateľ nahradí prevádzkovateľovi škodu a primerané náklady (vrátane nákladov právneho zastúpenia), ktoré mu vzniknú z nárokov tretích osôb v dôsledku dokladov, oznámení alebo dát, ktoré používateľ do služby vložil alebo z nej odoslal, alebo v dôsledku porušenia článku 4. Neplatí to, ak škodu zavinil prevádzkovateľ.",
             "Práva na náhradu škody voči prevádzkovateľovi sa premlčujú v jednoročnej premlčacej lehote (§ 630 českého Občianskeho zákonníka).",
             "Používateľ vyhlasuje, že sa s týmto článkom oboznámil, rozumie mu a výslovne ho prijíma. Výšku obmedzenia považuje s ohľadom na cenu služby za primeranú."
@@ -4683,6 +4690,9 @@
             "Dáta, ktoré používateľ do služby vloží, patria jemu. Kedykoľvek si ich môže exportovať. Osobné údaje svojich odberateľov spracúva prevádzkovateľ ako sprostredkovateľ podľa Zmluvy o spracúvaní (DPA), ktorá je súčasťou týchto podmienok.",
             "Používateľ môže účet kedykoľvek zrušiť. Prevádzkovateľ môže účet pozastaviť alebo zrušiť pri porušení podmienok, zneužití služby alebo pri omeškaní s platbou podľa článku 12. Mimo naliehavých prípadov to vopred oznámi e-mailom. Po zrušení zostanú dáta na export 30 dní. Potom sa vymažú, zo záloh najneskôr do 90 dní, ak zákon neukladá inak.",
             "Pred zrušením účtu si používateľ musí exportovať doklady, ktoré je povinný archivovať (daňové doklady spravidla 10 rokov). Po uplynutí lehoty na export ich prevádzkovateľ nemôže obnoviť. Obnova dát, ktoré používateľ sám vymazal, nie je zaručená.",
+            "Prechod k inému poskytovateľovi (Data Act EÚ). Používateľ môže kedykoľvek prejsť k inému poskytovateľovi alebo preniesť dáta do vlastných systémov (nariadenie (EÚ) 2023/2854). Stačí to prevádzkovateľovi oznámiť e-mailom. Výpovedná lehota je najviac 2 mesiace a na želanie používateľa môže prechod začať skôr.",
+            "Po výpovednej lehote nasleduje prechodné obdobie 30 dní. Počas neho služba ďalej funguje, používateľ si môže exportovať všetky svoje dáta a prevádzkovateľ mu s prechodom primerane pomôže. Potom sa účet zruší a dáta zostanú na export ešte 30 dní, ako je uvedené vyššie. Za prechod ani za export dát si prevádzkovateľ nič neúčtuje.",
+            "Používateľ si môže exportovať: doklady v PDF, ISDOC a UBL (a XRechnung alebo ZUGFeRD, kde ich služba ponúka), faktúry a výdavky v CSV, súbory pre účtovné programy Pohoda a Money S3 (v tarifoch, ktoré ich obsahujú) a úplnú zálohu všetkých dát firmy ako databázu SQLite alebo súbor JSON, dostupnú vo všetkých tarifoch, na stiahnutie alebo do vlastného úložiska. Zahŕňa to všetky dáta, ktoré používateľ a jeho tím do služby vložili alebo v nej vytvorili, nie však interné dáta prevádzkovateľa, ako sú bezpečnostné záznamy.",
             "Bezplatný účet, do ktorého sa nikto neprihlásil dlhšie ako 12 mesiacov, môže prevádzkovateľ zrušiť. Najmenej 30 dní vopred na to upozorní e-mailom."
           ]
         },
@@ -4706,7 +4716,7 @@
           "body": [
             "Zmluva sa riadi právom Českej republiky, s vylúčením kolíznych noriem a Dohovoru OSN o zmluvách o medzinárodnej kúpe tovaru. Spory rozhodujú všeobecné súdy Českej republiky príslušné podľa sídla prevádzkovateľa.",
             "Prevádzkovateľ môže zmluvu postúpiť nástupcovi, ktorý prevezme prevádzku služby. Používateľ s tým vopred súhlasí. Prevádzkovateľ ho o tom upovedomí.",
-            "Podmienky sú vydané vo viacerých jazykoch. V prípade rozporu rozhoduje česká verzia.",
+            "Podmienky sú vydané vo viacerých jazykoch. Pre používateľov so sídlom alebo miestom podnikania na Slovensku alebo v Česku rozhoduje v prípade rozporu česká verzia. Pre ostatných používateľov je záväzná anglická verzia a ostatné jazykové verzie sú len informatívne preklady.",
             "Ak je niektoré ustanovenie neplatné, ostatné zostávajú v platnosti."
           ]
         },
@@ -4749,7 +4759,7 @@
           "body": [
             "Prevádzkovateľom osobných údajov používateľov účtu a návštevníkov webu je {operator}.",
             "Pri údajoch o odberateľoch, ktoré používateľ do služby vloží (kontakty, faktúry), je prevádzkovateľom používateľ a Billanta je len sprostredkovateľom podľa Zmluvy o spracúvaní (DPA).",
-            "Pri žiakoch v režime pre triedy je prevádzkovateľom škola, pozri článok 15."
+            "Pri žiakoch v režime pre triedy je prevádzkovateľom škola, pozri článok 16."
           ]
         },
         {
@@ -4782,7 +4792,7 @@
             "Google: prihlásenie cez Google a zálohy na vlastný Google Disk používateľa, len ak ich používateľ zapne.",
             "Telegram a Meta (WhatsApp): len ak používateľ prepojí účet s chatovou aplikáciou.",
             "Microsoft (Clarity): analytika verejných stránok (len so súhlasom tam, kde sa vyžaduje).",
-            "Údaje sa ďalej odovzdávajú len tam, kam ich pošle sám používateľ: banka alebo PayPal cez zapnuté napojenie (Fio, PSD2 cez Enable Banking, PayPal), vlastné webhooky a úložiská záloh, e-maily odberateľom. Dopyty do verejných registrov (ARES, RPO, VIES) obsahujú len IČO alebo DIČ.",
+            "Údaje sa ďalej odovzdávajú len tam, kam ich pošle sám používateľ: banka alebo PayPal cez zapnuté napojenie (Fio, PSD2 cez Enable Banking, PayPal), vlastné webhooky a úložiská záloh, e-maily odberateľom. Dopyty do verejných registrov (ARES, RPO, VIES a zahraničné registre ako Companies House alebo švajčiarsky register UID) obsahujú len hľadané IČO, DIČ alebo názov firmy.",
             "Zoznam sprostredkovateľov v tomto článku je aktuálny k dátumu účinnosti uvedenému hore. O zmenách informujeme podľa Zmluvy o spracúvaní."
           ]
         },
@@ -4874,6 +4884,17 @@
             "Žiaci vstupujú do triedy len s kódom triedy a prezývkou, bez e-mailu a hesla. Uchovávame prezývku, obsah cvičnej firmy s vymyslenými údajmi, osobný kód na návrat (šifrovane a ako odtlačok) a technické údaje potrebné na prevádzku a ochranu pred zneužitím. Funkcie AI sú vypnuté a na stránkach pre žiakov nie je analytika.",
             "Cvičné firmy triedy sa vymažú 30 dní po skončení triedy, žiak odobratý učiteľom hneď. Žiakom a rodičom je určená zjednodušená Informácia o súkromí v triede. Žiadosti týkajúce sa údajov žiakov vybavuje škola.",
             "Údaje učiteľov (meno, e-mail, škola, predmet) spracúva Billanta ako prevádzkovateľ podľa týchto zásad, aby mohla učiteľa overiť a viesť jeho účet."
+          ]
+        },
+        {
+          "title": "Používatelia vo Veľkej Británii, vo Švajčiarsku a v ďalších krajinách",
+          "body": [
+            "Tieto zásady platia pre používateľov a návštevníkov zo všetkých krajín. Ak vám právo vašej krajiny dáva viac práv, rešpektujeme ich. Všetky žiadosti posielajte na hello@billanta.com.",
+            "Veľká Británia: vaše údaje spracúvame aj podľa UK GDPR a zákona Data Protection Act 2018. Máte práva uvedené v článku 8 a sťažnosť môžete podať na Information Commissioner’s Office (ICO, ico.org.uk). Aj britské právo uznáva Kanadu ako krajinu s primeranou ochranou. Prenos do USA sa opiera o britské rozšírenie rámca EU–US Data Privacy Framework, ak je príjemca certifikovaný, inak o štandardné zmluvné doložky s britským dodatkom (UK Addendum).",
+            "Švajčiarsko: platí aj švajčiarsky federálny zákon o ochrane údajov (FADP). Sťažnosť môžete podať u Federálneho komisára pre ochranu údajov a informácií (FDPIC, edoeb.admin.ch). Údaje smerujú do Kanady a USA (články 4 a 5). Švajčiarsko uznáva Kanadu ako krajinu s primeranou ochranou. Prenos do USA sa opiera o rámec Swiss–US Data Privacy Framework, ak je príjemca certifikovaný, inak o štandardné zmluvné doložky upravené pre švajčiarske právo. V Lichtenštajnsku platí priamo GDPR a dozorným úradom je Datenschutzstelle Liechtenstein (datenschutzstelle.li).",
+            "Nový Zéland: platí aj zákon Privacy Act 2020. Ak dôjde k porušeniu ochrany údajov, ktoré spôsobilo alebo pravdepodobne spôsobí vážnu ujmu, oznámime to čo najskôr úradu Privacy Commissioner aj dotknutým osobám. Sťažnosť môžete podať u Privacy Commissioner (privacy.org.nz).",
+            "Kanada: s osobnými údajmi zaobchádzame v súlade so zákonom PIPEDA. Za jeho dodržiavanie zodpovedá prevádzkovateľ uvedený v článku 1, kontakt hello@billanta.com. Porušenie ochrany údajov, ktoré predstavuje skutočné riziko závažnej ujmy, oznámime kanadskému Privacy Commissioner aj dotknutým osobám. Sťažnosť môžete podať u Office of the Privacy Commissioner of Canada (priv.gc.ca).",
+            "Singapur: kontaktnou osobou pre ochranu osobných údajov podľa zákona Personal Data Protection Act 2012 (PDPA) je prevádzkovateľ uvedený v článku 1, kontakt hello@billanta.com. Obrátiť sa môžete aj na Personal Data Protection Commission (pdpc.gov.sg)."
           ]
         }
       ]
