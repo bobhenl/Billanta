@@ -566,3 +566,75 @@ export function vatRateSourceForHome(home: string): { spec: RateSourceSpec; rule
   const spec = rateSource(first.source);
   return spec && spec.base === code ? { spec, rule: first } : null;
 }
+
+/**
+ * The US Treasury list has no ISO codes; its "Country-Currency" label per
+ * code, for the currencies a document can be in (list of 2026-09-30,
+ * checked 2026-12-07). A code missing here is not looked up there.
+ */
+export const US_TREASURY_LABELS: Readonly<Record<string, string>> = {
+  AED: 'United Arab Emirates-Dirham',
+  AUD: 'Australia-Dollar',
+  BHD: 'Bahrain-Dinar',
+  BRL: 'Brazil-Real',
+  CAD: 'Canada-Dollar',
+  CHF: 'Switzerland-Franc',
+  CNY: 'China-Renminbi',
+  CZK: 'Czech Republic-Koruna',
+  DKK: 'Denmark-Krone',
+  EUR: 'Euro Zone-Euro',
+  GBP: 'United Kingdom-Pound',
+  HKD: 'Hong Kong-Dollar',
+  HUF: 'Hungary-Forint',
+  ILS: 'Israel-Shekel',
+  INR: 'India-Rupee',
+  ISK: 'Iceland-Krona',
+  JPY: 'Japan-Yen',
+  KRW: 'Korea-Won',
+  MXN: 'Mexico-Peso',
+  NOK: 'Norway-Krone',
+  NZD: 'New Zealand-Dollar',
+  OMR: 'Oman-Rial',
+  PLN: 'Poland-Zloty',
+  QAR: 'Qatar-Riyal',
+  RON: 'Romania-New Leu',
+  SAR: 'Saudi Arabia-Riyal',
+  SEK: 'Sweden-Krona',
+  SGD: 'Singapore-Dollar',
+  THB: 'Thailand-Baht',
+  TRY: 'Turkey-New Lira',
+  UAH: 'Ukraine-Hryvnia',
+  ZAR: 'South Africa-Rand',
+};
+
+/** The row for ISO `code` in a list of `source` (the US Treasury list is keyed by its labels). */
+export function rateRowFor(source: RateSourceSpec, list: RateList, code: string): RateRow | undefined {
+  const upper = code.toUpperCase();
+  const key = source.id === 'us-treasury' ? US_TREASURY_LABELS[upper] : upper;
+  return key ? list.rows.find((r) => r.code === key) : undefined;
+}
+
+export interface HomeRateSource {
+  spec: RateSourceSpec;
+  list: 'before' | 'on_or_before';
+  /** True when a pack's VAT law names this list (`vatRateSourceForHome`). */
+  statutory: boolean;
+}
+
+/**
+ * The official list a company with this home currency converts its
+ * documents at: the statutory one of its pack when there is one, else the
+ * list its own central bank or tax authority publishes in that currency
+ * (HMRC for GBP, Riksbank for SEK), valid on the tax point. Null for CZK
+ * and EUR (ČNB and the ECB stay with the backend's own code) and for a
+ * currency without a source here (NZD, SGD, HKD…): the caller falls back
+ * to an ECB cross rate.
+ */
+export function homeRateSource(home: string): HomeRateSource | null {
+  const code = home.toUpperCase();
+  if (code === 'CZK' || code === 'EUR') return null;
+  const vat = vatRateSourceForHome(code);
+  if (vat) return { spec: vat.spec, list: vat.rule.list, statutory: true };
+  const spec = RATE_SOURCES.find((s) => s.base === code);
+  return spec ? { spec, list: 'on_or_before', statutory: false } : null;
+}

@@ -904,6 +904,13 @@
       "when": 1793604600000,
       "tag": "0141_demo_pack_kinds",
       "breakpoints": true
+    },
+    {
+      "idx": 130,
+      "version": "7",
+      "when": 1793604700000,
+      "tag": "0138_official_rate_modes",
+      "breakpoints": true
     }
   ]
 }

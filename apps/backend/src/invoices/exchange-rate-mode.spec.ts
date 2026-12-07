@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { invoiceFormPrefsSchema } from "../tenants/invoice-form-prefs";
-import { annualRateFor, exchangeRateSettingsOf, isCnbRate, mayHideConversion, rateLineLabel, resolveRateMode } from "./exchange-rate-mode";
+import { annualRateFor, exchangeRateSettingsOf, homeRateMode, isCnbRate, mayHideConversion, officialSourceOfMode, rateLineLabel, rateModeOf, resolveRateMode, STORED_RATE_MODES } from "./exchange-rate-mode";
 
-const labels = { fxRate: "Kurz ČNB", fxRateOn: "Kurz ČNB k {date}", fxRateEcbOn: "Kurz ECB k {date}", fxRateAnnual: "Jednotný kurz pro rok {year}", fxRateManual: "Kurz" };
+const labels = { fxRate: "Kurz ČNB", fxRateOn: "Kurz ČNB k {date}", fxRateEcbOn: "Kurz ECB k {date}", fxRateEcbCrossOn: "Křížový kurz ECB k {date}", fxRateBankOn: "Kurz {bank} k {date}", fxRateBankMonth: "Kurz {bank} na měsíc {month}", fxRateAnnual: "Jednotný kurz pro rok {year}", fxRateManual: "Kurz" };
 
 describe("exchangeRateSettingsOf", () => {
   it("defaults to the daily ČNB rate for prefs saved before the setting", () => {
@@ -80,27 +80,74 @@ describe("mayHideConversion", () => {
 describe("resolveRateMode", () => {
   const base = { vatStatus: "payer" as const, totalVat: 210, manualRate: null };
   it("uses the daily ČNB rate by default", () => {
-    expect(resolveRateMode({ ...base, setting: "cnb_daily" })).toEqual({ mode: "cnb_daily", source: "cnb" });
+    expect(resolveRateMode({ ...base, setting: "cnb_daily" })).toEqual({ mode: "cnb_daily", source: "official" });
   });
   it("a rate typed on the draft wins", () => {
     expect(resolveRateMode({ ...base, setting: "cnb_daily", manualRate: 25 })).toEqual({ mode: "manual", source: "manual" });
   });
   it("a typed rate that is ČNB's for the day is the daily ČNB rate", () => {
-    expect(resolveRateMode({ ...base, setting: "cnb_daily", manualRate: 25.12, manualIsCnb: true })).toEqual({ mode: "cnb_daily", source: "cnb" });
+    expect(resolveRateMode({ ...base, setting: "cnb_daily", manualRate: 25.12, manualIsOfficial: true })).toEqual({ mode: "cnb_daily", source: "official" });
   });
   it("hides the conversion for a non-payer but still keeps a rate for reports", () => {
-    expect(resolveRateMode({ ...base, vatStatus: "non_payer", totalVat: 0, setting: "none" })).toEqual({ mode: "none", source: "cnb" });
+    expect(resolveRateMode({ ...base, vatStatus: "non_payer", totalVat: 0, setting: "none" })).toEqual({ mode: "none", source: "official" });
   });
   it("ignores 'none' for a VAT payer and prints the daily ČNB conversion", () => {
-    expect(resolveRateMode({ ...base, setting: "none" })).toEqual({ mode: "cnb_daily", source: "cnb" });
-    expect(resolveRateMode({ ...base, totalVat: 0, setting: "none" })).toEqual({ mode: "cnb_daily", source: "cnb" });
+    expect(resolveRateMode({ ...base, setting: "none" })).toEqual({ mode: "cnb_daily", source: "official" });
+    expect(resolveRateMode({ ...base, totalVat: 0, setting: "none" })).toEqual({ mode: "cnb_daily", source: "official" });
   });
   it("ignores 'none' for an identified person on a document with VAT", () => {
     expect(resolveRateMode({ ...base, vatStatus: "identified", totalVat: 21, setting: "none" }).mode).toBe("cnb_daily");
   });
   it("a Slovak company converts at the ECB rate", () => {
-    expect(resolveRateMode({ ...base, home: "EUR", setting: "cnb_daily" })).toEqual({ mode: "ecb_daily", source: "ecb" });
-    expect(resolveRateMode({ ...base, home: "EUR", vatStatus: "non_payer", totalVat: 0, setting: "none" })).toEqual({ mode: "none", source: "ecb" });
+    expect(resolveRateMode({ ...base, home: "EUR", setting: "cnb_daily" })).toEqual({ mode: "ecb_daily", source: "official" });
+    expect(resolveRateMode({ ...base, home: "EUR", vatStatus: "non_payer", totalVat: 0, setting: "none" })).toEqual({ mode: "none", source: "official" });
+  });
+  it("stores the list the official rate actually came from", () => {
+    expect(resolveRateMode({ ...base, home: "GBP", official: "hmrc", setting: "cnb_daily" }).mode).toBe("hmrc_monthly");
+    expect(resolveRateMode({ ...base, home: "PLN", official: "nbp", setting: "cnb_daily" }).mode).toBe("nbp_daily");
+    expect(resolveRateMode({ ...base, home: "SEK", official: "ecb_cross", setting: "cnb_daily" }).mode).toBe("ecb_cross");
+  });
+  it("never stores the ČNB mode for a home currency other than CZK", () => {
+    for (const home of ["EUR", "GBP", "PLN", "RON", "SEK", "HUF", "DKK", "NOK", "USD", "CAD", "AUD", "NZD", "SGD", "HKD"] as const) {
+      expect(resolveRateMode({ ...base, home, setting: "cnb_daily" }).mode).not.toBe("cnb_daily");
+      expect(resolveRateMode({ ...base, home, setting: "none" }).mode).not.toBe("cnb_daily");
+    }
+  });
+});
+
+describe("homeRateMode", () => {
+  it("picks the list each home currency converts at", () => {
+    expect(homeRateMode("CZK")).toBe("cnb_daily");
+    expect(homeRateMode("EUR")).toBe("ecb_daily");
+    expect(homeRateMode("GBP")).toBe("hmrc_monthly");
+    expect(homeRateMode("PLN")).toBe("nbp_daily");
+    expect(homeRateMode("RON")).toBe("bnr_daily");
+    expect(homeRateMode("SEK")).toBe("riksbank_daily");
+    expect(homeRateMode("HUF")).toBe("mnb_daily");
+    expect(homeRateMode("DKK")).toBe("dnb_daily");
+    expect(homeRateMode("NOK")).toBe("norgesbank_daily");
+    expect(homeRateMode("USD")).toBe("ustreasury_quarterly");
+    expect(homeRateMode("CAD")).toBe("boc_daily");
+    expect(homeRateMode("AUD")).toBe("rba_daily");
+  });
+  it("falls back to the ECB cross rate where no official list exists", () => {
+    expect(homeRateMode("NZD")).toBe("ecb_cross");
+    expect(homeRateMode("SGD")).toBe("ecb_cross");
+    expect(homeRateMode("HKD")).toBe("ecb_cross");
+  });
+});
+
+describe("rateModeOf / officialSourceOfMode", () => {
+  it("round-trips every official list and only stores allowed modes", () => {
+    for (const id of ["nbp", "mnb", "bnr", "riksbank", "nationalbanken", "norges-bank", "hmrc", "rba", "bank-of-canada", "us-treasury"] as const) {
+      const mode = rateModeOf(id);
+      expect(STORED_RATE_MODES).toContain(mode);
+      expect(officialSourceOfMode(mode)).toBe(id);
+    }
+    expect(rateModeOf("cnb")).toBe("cnb_daily");
+    expect(rateModeOf("ecb")).toBe("ecb_daily");
+    expect(rateModeOf("ecb_cross")).toBe("ecb_cross");
+    expect(officialSourceOfMode("cnb_daily")).toBeNull();
   });
 });
 
@@ -124,6 +171,31 @@ describe("rateLineLabel", () => {
   });
   it("names the ECB fixing day", () => {
     expect(rateLineLabel(labels, { exchangeRateMode: "ecb_daily", exchangeRateDate: "2026-03-13" }, day)).toBe("Kurz ECB k 13.03.2026");
+  });
+  it("names HMRC's month for a GBP home", () => {
+    expect(rateLineLabel(labels, { exchangeRateMode: "hmrc_monthly", exchangeRateDate: "2026-03-01" }, day)).toBe("Kurz HMRC na měsíc 03/2026");
+  });
+  it("names the bank and list day of each daily official list", () => {
+    const cases: [string, string][] = [
+      ["nbp_daily", "Kurz NBP k 13.03.2026"],
+      ["bnr_daily", "Kurz BNR k 13.03.2026"],
+      ["riksbank_daily", "Kurz Riksbank k 13.03.2026"],
+      ["mnb_daily", "Kurz MNB k 13.03.2026"],
+      ["dnb_daily", "Kurz Nationalbanken k 13.03.2026"],
+      ["norgesbank_daily", "Kurz Norges Bank k 13.03.2026"],
+      ["rba_daily", "Kurz RBA k 13.03.2026"],
+      ["boc_daily", "Kurz Bank of Canada k 13.03.2026"],
+      ["ustreasury_quarterly", "Kurz U.S. Treasury k 13.03.2026"],
+    ];
+    for (const [mode, text] of cases) {
+      expect(rateLineLabel(labels, { exchangeRateMode: mode, exchangeRateDate: "2026-03-13" }, day)).toBe(text);
+    }
+  });
+  it("never prints the ČNB label for a SEK document", () => {
+    expect(rateLineLabel(labels, { exchangeRateMode: "riksbank_daily", exchangeRateDate: "2026-03-13" }, day)).not.toContain("ČNB");
+  });
+  it("names an ECB cross rate as such", () => {
+    expect(rateLineLabel(labels, { exchangeRateMode: "ecb_cross", exchangeRateDate: "2026-03-13" }, day)).toBe("Křížový kurz ECB k 13.03.2026");
   });
   it("prints nothing for a hidden conversion", () => {
     expect(rateLineLabel(labels, { exchangeRateMode: "none", exchangeRateDate: null }, day)).toBeNull();

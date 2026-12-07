@@ -2698,7 +2698,8 @@
         "modes": {
           "cnb_daily": "Denní kurz ČNB",
           "none": "Přepočet na {home} netisknout",
-          "ecb_daily": "Denní kurz ECB"
+          "ecb_daily": "Denní kurz ECB",
+          "official": "Oficiální kurz {bank}"
         },
         "cnbDailyHint": "Kurz ČNB platný ke dni uskutečnění zdanitelného plnění (DUZP), jak to pro DPH žádá § 38 zákona o DPH. Když ČNB ten den kurz nevyhlásila, použije se poslední předchozí. Doklad s DPH má vždy tento kurz.",
         "noneHint": "Na dokladu nebude přepočet na koruny. Kurz ČNB se i tak uloží pro vaše přehledy.",
@@ -2735,7 +2736,10 @@
         "hintPack": "Jak se částka v cizí měně převede na {home}. Kurz se uloží k dokladu při vystavení a pak se už nemění.",
         "ecbDailyHintPack": "Referenční kurz ECB daného dne (u měn mimo euro křížový kurz). Pokud vaše země předepisuje jiný kurz, například centrální banky, zadejte ho do dokladu ručně.",
         "nonePayerPack": "Plátce DPH musí uvést daň na faktuře v {home} (čl. 230 směrnice o DPH), proto tato volba není k dispozici. Faktury se vystavují s kurzem ECB.",
-        "noneHintPack": "Doklad nebude ukazovat přepočet na {home}. Kurz ECB se i tak uloží pro vaše přehledy."
+        "noneHintPack": "Doklad nebude ukazovat přepočet na {home}. Kurz ECB se i tak uloží pro vaše přehledy.",
+        "officialHintPack": "Kurz, který vyhlašuje {bank}, k datu plnění podle pravidel vaší země. Když {bank} pro danou měnu nebo den kurz nemá, použije se křížový kurz ECB a doklad to tak i uvede.",
+        "nonePayerOfficial": "Plátce DPH musí uvést daň na faktuře v {home} (čl. 230 směrnice o DPH), proto tato volba není k dispozici. Faktury se vystavují s kurzem {bank}.",
+        "noneHintOfficial": "Doklad nebude ukazovat přepočet na {home}. Kurz {bank} se i tak uloží pro vaše přehledy."
       },
       "groups": {
         "items": "Položky",
@@ -6157,6 +6161,9 @@
       "editNote": "Tuto fakturu jste odběrateli už poslali ({date}). Po úpravě vám na detailu nabídneme poslat mu opravenou verzi."
     },
     "fxLabelEcbOn": "Kurz ECB k {date}",
+    "fxLabelEcbCrossOn": "Křížový kurz ECB k {date}",
+    "fxLabelBankOn": "Kurz {bank} k {date}",
+    "fxLabelBankMonth": "Kurz {bank} na měsíc {month}",
     "received": {
       "title": "Přijatá platba",
       "date": "Přijato",

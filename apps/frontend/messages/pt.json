@@ -2698,7 +2698,8 @@
         "modes": {
           "cnb_daily": "Taxa diária do ČNB",
           "none": "Não imprimir a conversão para {home}",
-          "ecb_daily": "Taxa diária do BCE"
+          "ecb_daily": "Taxa diária do BCE",
+          "official": "Taxa oficial ({bank})"
         },
         "cnbDailyHint": "A taxa do ČNB (banco central checo) em vigor na data da operação tributável, como exige o § 38 da Lei checa do IVA. Se o ČNB não publicou taxa nesse dia, é utilizada a última anterior. Um documento com IVA utiliza sempre esta taxa.",
         "noneHint": "O documento não mostrará a conversão para CZK. A taxa do ČNB é na mesma guardada para os seus relatórios.",
@@ -2735,7 +2736,10 @@
         "hintPack": "Como um valor em moeda estrangeira é convertido para {home}. A taxa fica guardada com o documento na emissão e não muda depois.",
         "ecbDailyHintPack": "A taxa de referência do BCE do dia (taxa cruzada para moedas fora do euro). Se o seu país exigir outra taxa, como a do banco central, escreva-a no documento.",
         "nonePayerPack": "Um sujeito passivo tem de indicar o IVA na fatura em {home} (artigo 230.º da Diretiva IVA), por isso esta opção não está disponível. As faturas usam a taxa do BCE.",
-        "noneHintPack": "O documento não mostrará a conversão para {home}. A taxa do BCE fica guardada para os seus relatórios."
+        "noneHintPack": "O documento não mostrará a conversão para {home}. A taxa do BCE fica guardada para os seus relatórios.",
+        "officialHintPack": "A taxa publicada pelo {bank} para a data da operação, segundo as regras do seu país. Se o {bank} não tiver taxa para essa moeda ou dia, usa-se a taxa cruzada do BCE e o documento indica-o.",
+        "nonePayerOfficial": "Um sujeito passivo tem de indicar o IVA na fatura em {home} (artigo 230.º da Diretiva IVA), por isso esta opção não está disponível. As faturas usam a taxa do {bank}.",
+        "noneHintOfficial": "O documento não mostrará a conversão para {home}. A taxa do {bank} fica guardada para os seus relatórios."
       },
       "groups": {
         "items": "Itens",
@@ -6157,6 +6161,9 @@
       "editNote": "Já enviou esta fatura ao cliente ({date}). Depois de a editar, a página de detalhe vai propor enviar-lhe a versão corrigida."
     },
     "fxLabelEcbOn": "Câmbio do BCE em {date}",
+    "fxLabelEcbCrossOn": "Câmbio cruzado BCE de {date}",
+    "fxLabelBankOn": "Câmbio {bank} de {date}",
+    "fxLabelBankMonth": "Câmbio {bank} do mês {month}",
     "received": {
       "title": "Pagamento recebido",
       "date": "Recebido",

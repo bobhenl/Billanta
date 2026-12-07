@@ -2,7 +2,7 @@
 
 import { Plus, Trash2 } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
-import type { HomeCurrency, VatStatus } from '@faktur/cz-compliance';
+import { homeRateSource, type HomeCurrency, type VatStatus } from '@faktur/cz-compliance';
 import { InfoHint } from '@/components/info-hint';
 import { inputClass } from '@/components/modal';
 import { cn } from '@/lib/utils';
@@ -70,22 +70,24 @@ export function ExchangeRateSettings({
   const locale = useLocale();
   const payer = vatStatus === 'payer';
   const duplicate = annualRatesOf(rates) === null;
-  // ČNB and the jednotný kurz are for crowns only; any other home currency uses the ECB rate (a cross rate outside the euro).
+  // ČNB and the jednotný kurz are for crowns only; a euro home uses the ECB rate, any other home its own
+  // official list (HMRC, NBP, Riksbank…), or the ECB cross rate where it has none.
   const eur = home !== 'CZK';
   const pack = country !== 'CZ' && country !== 'SK';
-  const nonePayer = pack ? t('nonePayerPack', { home }) : eur ? t('nonePayerEcb') : t('nonePayer');
+  const bank = home && home !== 'CZK' && home !== 'EUR' ? (homeRateSource(home)?.spec.short ?? null) : null;
+  const nonePayer = bank ? t('nonePayerOfficial', { home, bank }) : pack ? t('nonePayerPack', { home }) : eur ? t('nonePayerEcb') : t('nonePayer');
   const options: { value: ExchangeRateSetting; label: string; disabled: boolean; hint: string }[] = [
     {
       value: 'cnb_daily',
-      label: eur ? t('modes.ecb_daily') : t('modes.cnb_daily'),
+      label: bank ? t('modes.official', { bank }) : eur ? t('modes.ecb_daily') : t('modes.cnb_daily'),
       disabled: false,
-      hint: pack ? t('ecbDailyHintPack') : eur ? t('ecbDailyHint') : t('cnbDailyHint')
+      hint: bank ? t('officialHintPack', { bank }) : pack ? t('ecbDailyHintPack') : eur ? t('ecbDailyHint') : t('cnbDailyHint')
     },
     {
       value: 'none',
       label: t('modes.none', { home }),
       disabled: payer,
-      hint: payer ? nonePayer : vatStatus === 'identified' ? t('noneIdentified') : pack ? t('noneHintPack', { home }) : eur ? t('noneHintEcb') : t('noneHint')
+      hint: payer ? nonePayer : vatStatus === 'identified' ? t('noneIdentified') : bank ? t('noneHintOfficial', { home, bank }) : pack ? t('noneHintPack', { home }) : eur ? t('noneHintEcb') : t('noneHint')
     }
   ];
   // The stored "daily" setting means the official rate of the home country.
