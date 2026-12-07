@@ -1,6 +1,7 @@
 import type { CountryPack, CountryTaxDeadline, IndirectTax, InvoiceRules, Source, TaxRateSet } from '../types.js';
 import { addDays, easterOffset, nextWorkingDay, ymd } from '../de/dates.js';
 import { CH_TAX_IDS } from './tax-ids.js';
+import { SWISS_CANTONS, cantonalHolidays } from './holidays.js';
 
 const MWSTG = 'https://www.fedlex.admin.ch/eli/cc/2009/615/de';
 const ESTV_RATES = 'https://www.estv.admin.ch/estv/de/home/mehrwertsteuer/mwst-steuersaetze.html';
@@ -9,10 +10,12 @@ const ESTV_RATES = 'https://www.estv.admin.ch/estv/de/home/mehrwertsteuer/mwst-s
  * Holidays observed in every canton: Neujahr, Auffahrt, Bundesfeier
  * (1 August, Art. 110 Abs. 3 BV – the only federal one) and Weihnachten.
  * Everything else (Karfreitag, Ostermontag, Pfingstmontag, Stephanstag,
- * Berchtoldstag…) is cantonal; see caveats.
+ * Berchtoldstag…) is cantonal and added when a canton is given (holidays.ts).
  */
-export function swissHolidays(year: number): string[] {
-  return [ymd(year, 1, 1), easterOffset(year, 39), ymd(year, 8, 1), ymd(year, 12, 25)].sort();
+export function swissHolidays(year: number, canton?: string | null): string[] {
+  const days = new Set([ymd(year, 1, 1), easterOffset(year, 39), ymd(year, 8, 1), ymd(year, 12, 25)]);
+  if (canton) for (const d of cantonalHolidays(year, canton)) days.add(d);
+  return [...days].sort();
 }
 
 const MWSTG_DEADLINES: Source = {
@@ -170,12 +173,14 @@ export const CH: CountryPack = {
     url: 'https://www.zefix.admin.ch/',
     api: { url: 'https://www.uid-wse.admin.ch/', auth: 'none', notes: 'UID-Register public web service (SOAP); Zefix REST needs credentials on request.' },
   },
+  holidayRegions: SWISS_CANTONS,
   holidays: swissHolidays,
-  deadlines: (year) => vatReturnDeadlines(year, swissHolidays),
+  // Art. 20 Abs. 3 VwVG: the holidays of the canton of domicile count.
+  deadlines: (year, canton) => vatReturnDeadlines(year, (y) => swissHolidays(y, canton)),
   supportLevel: 'pack',
   verifiedAt: '2026-10-21',
   caveats: [
-    'Holidays are cantonal. Only the four observed everywhere are listed; Karfreitag, Ostermontag, Pfingstmontag and Stephanstag are holidays in most cantons, Berchtoldstag, Fronleichnam, Mariä Himmelfahrt and others in some. Needs CH-xx subdivisions.',
+    'Holidays are cantonal. Without a canton only the four observed everywhere are used; with one, the BJ list (Stand 2011) is added. Municipal holidays (e.g. SO Josefstag, AI Mauritiustag) are not included.',
     'Payment reference: the QR-bill (swiss-qr-bill.ts) uses a 27-digit QR reference (QRR) with a QR-IBAN and an ISO 11649 RF reference otherwise. "reference" says "sepa_rf" because the contract has no QRR value. The QRR is built from the invoice number alone; a bank-assigned customer prefix (BESR-ID) is not supported yet.',
     'Small business: CHF 100,000 worldwide turnover (Art. 10 Abs. 2 lit. a MWSTG); CHF 250,000 for non-profit sports/cultural clubs. Voluntary registration is possible.',
     'Annual settlement (Art. 35 Abs. 1bis MWSTG, from 2025) for turnover up to CHF 5.005 million with instalments is not in the deadline list.',

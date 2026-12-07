@@ -2210,7 +2210,10 @@
         "contact": "Contact pour l’administration",
         "contactHint": "E-mail et téléphone inscrits dans les déclarations (TVA et autres). Ils n’apparaissent pas sur les factures. Laissez vide pour utiliser le contact de l’entreprise."
       },
-      "taxIdInvalid": "{label} n’est pas valide."
+      "taxIdInvalid": "{label} n’est pas valide.",
+      "holidayRegion": "Jours fériés régionaux",
+      "holidayRegionNational": "Jours fériés nationaux uniquement",
+      "holidayRegionHint": "Le Land ou le canton avec ses propres jours fériés. Les échéances et délais fiscaux passent alors au jour ouvrable suivant."
     },
     "team": {
       "title": "Équipe",

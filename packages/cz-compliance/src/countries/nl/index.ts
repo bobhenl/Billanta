@@ -139,6 +139,7 @@ export const NL: CountryPack = {
   ],
   payments: {
     iban: true,
+    qr: ['epc'],
     reference: 'free_text',
     localMethods: ['sepa', 'ideal', 'wero'],
   },

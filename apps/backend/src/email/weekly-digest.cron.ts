@@ -101,6 +101,7 @@ export class WeeklyDigestCron {
           locale: schema.tenants.defaultLocale,
           vatStatus: schema.tenants.vatStatus,
           country: schema.tenants.country,
+          holidayRegion: schema.tenants.holidayRegion,
         })
         .from(schema.tenants)
         .where(eq(schema.tenants.id, tenantId));
@@ -127,7 +128,7 @@ export class WeeklyDigestCron {
               date: d.date,
               conditional: d.conditional,
             })),
-            ...packDigestDeadlines(m.tiles, profile, now, locale, marks),
+            ...packDigestDeadlines(m.tiles, { ...profile, region: t?.holidayRegion ?? null }, now, locale, marks),
           ],
           dashboardUrl: `${siteUrl()}/${locale}/dashboard`,
           unsubscribeUrl: unsub.pageUrl,
@@ -273,7 +274,8 @@ export function chosenTaxKinds(tiles: unknown, profile: TaxProfile): TaxDeadline
  */
 export function packDigestDeadlines(
   tiles: unknown,
-  profile: TaxProfile,
+  // region: the Land / canton whose holidays move the dates (tenants.holiday_region).
+  profile: TaxProfile & { region?: string | null },
   now: Date,
   locale: EmailLocale,
   marks: TaxDeadlineMarks = NO_TAX_DEADLINE_MARKS,

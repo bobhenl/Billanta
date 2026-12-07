@@ -221,6 +221,7 @@ export const TENANT_FIELD_SECTIONS: Record<string, PermissionAction> = {
   address_city: "settings.company",
   address_postal_code: "settings.company",
   address_country: "settings.company",
+  holiday_region: "settings.company",
   email: "settings.company",
   phone: "settings.company",
   website: "settings.company",

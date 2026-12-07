@@ -402,9 +402,15 @@ export interface CountryPack {
   peppol?: PeppolProfile;
   payments: PaymentRules;
   registry?: CompanyRegistry;
-  /** Public holidays as ISO dates. */
-  holidays(year: number): string[];
-  deadlines?(year: number): CountryTaxDeadline[];
+  /**
+   * Regions with their own public holidays (DE Länder, CH cantons). When set,
+   * `holidays` and `deadlines` take one of these codes and add its holidays;
+   * the settings UI offers the choice only for packs that declare it.
+   */
+  holidayRegions?: readonly Subdivision[];
+  /** Public holidays as ISO dates; with a `holidayRegions` code, that region's too. */
+  holidays(year: number, region?: string | null): string[];
+  deadlines?(year: number, region?: string | null): CountryTaxDeadline[];
   /** Official exchange-rate list for the VAT conversion of foreign-currency documents. */
   vatExchangeRate?: VatExchangeRate;
   /** Maps the period's invoices and expenses to the boxes of the local return. */

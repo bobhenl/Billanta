@@ -2210,7 +2210,10 @@
         "contact": "Kontakt für Behörden",
         "contactHint": "E-Mail und Telefon, die in die Meldungen (Umsatzsteuererklärung u. a.) geschrieben werden. Auf Rechnungen erscheinen sie nicht. Leer lassen, um den Firmenkontakt zu verwenden."
       },
-      "taxIdInvalid": "{label} ist nicht gültig."
+      "taxIdInvalid": "{label} ist nicht gültig.",
+      "holidayRegion": "Feiertage nach Region",
+      "holidayRegionNational": "Nur bundesweite Feiertage",
+      "holidayRegionHint": "Bundesland oder Kanton mit eigenen Feiertagen. Fälligkeiten und Steuerfristen rücken danach auf den nächsten Werktag."
     },
     "team": {
       "title": "Team",

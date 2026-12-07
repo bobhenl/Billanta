@@ -10,7 +10,7 @@ import type { EmailLocale } from "../email/email-render";
 import { NotificationsService } from "../notifications/notifications.service";
 import { assertMayDo, sectionsForTenantPatch, type Actor } from "../tenancy/permissions";
 import { findBankAccount, listBankAccounts } from "./bank-accounts";
-import { addressCountryAfter, countryChange, documentLanguageAfter, isCountryLocked, taxIdValues } from "./country-change";
+import { addressCountryAfter, countryChange, documentLanguageAfter, holidayRegionValue, isCountryLocked, taxIdValues } from "./country-change";
 import type { BankAccountDto } from "./dto/bank-account.dto";
 import type { UpdateTenantDto } from "./dto/update-tenant.dto";
 import { getNumberFormats, saveNumberFormats, type NumberFormatsInput } from "./number-formats";
@@ -222,6 +222,8 @@ export class TenantsService {
       const language = documentLanguageAfter(change, row?.country, row?.defaultLocale, dto.default_locale);
       if (language) values.defaultLocale = language;
     }
+    const holidayRegion = holidayRegionValue(change?.country ?? row?.country ?? "CZ", dto.holiday_region, row?.holidayRegion, Boolean(change));
+    if (holidayRegion !== undefined) values.holidayRegion = holidayRegion;
     // Checked against the country as it will be stored: onboarding sends both in one patch.
     if (dto.ico !== undefined || dto.dic !== undefined || dto.tax_ids != null) {
       const ids = taxIdValues(change?.country ?? row?.country ?? "CZ", {

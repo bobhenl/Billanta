@@ -116,6 +116,17 @@ describe("packDigestDeadlines", () => {
   });
 });
 
+describe("packDigestDeadlines with a holiday region", () => {
+  it("moves the date off the canton's holidays", () => {
+    // Q4 2026 MWST return: Monday 1 March 2027, a holiday in Neuchâtel only.
+    const ch = { country: "CH", vatStatus: "payer", legalEntity: true } as const;
+    const dates = (region: string | null) =>
+      packDigestDeadlines({ taxDeadlines: ["ch.vat_return_quarterly"] }, { ...ch, region }, new Date("2027-02-22T07:00:00Z"), "en").map((d) => d.date.toISOString().slice(0, 10));
+    expect(dates(null)).toEqual(["2027-03-01"]);
+    expect(dates("CH-NE")).toEqual(["2027-03-02"]);
+  });
+});
+
 describe("digestOffersTaxReturn", () => {
   it("points only Czech and Slovak companies to the tax-return basis", () => {
     expect(digestOffersTaxReturn("CZ")).toBe(true);

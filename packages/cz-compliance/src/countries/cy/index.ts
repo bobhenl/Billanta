@@ -180,6 +180,7 @@ export const CY: CountryPack = {
   ],
   payments: {
     iban: true,
+    qr: ['epc'],
     reference: 'free_text',
     localMethods: ['sepa', 'jcc'],
   },

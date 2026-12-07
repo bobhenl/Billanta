@@ -2210,7 +2210,10 @@
         "contact": "Contatto per gli uffici",
         "contactHint": "E-mail e telefono scritti nelle dichiarazioni (IVA e altre). Non vengono stampati sulle fatture. Se li lasci vuoti, si usa il contatto dell’azienda."
       },
-      "taxIdInvalid": "{label} non è valido."
+      "taxIdInvalid": "{label} non è valido.",
+      "holidayRegion": "Festività regionali",
+      "holidayRegionNational": "Solo festività nazionali",
+      "holidayRegionHint": "Il Land o il cantone con festività proprie. Scadenze di pagamento e fiscali slittano al giorno lavorativo successivo."
     },
     "team": {
       "title": "Team",

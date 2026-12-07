@@ -284,6 +284,8 @@ export interface FormDefaults {
   quotesEnabled: boolean;
   /** Seller country (ISO code); due-date warnings use its public holidays. */
   sellerCountry?: string;
+  /** DE Land / CH canton (tenants.holiday_region): adds its holidays to the due-date check. */
+  sellerRegion?: string | null;
 }
 
 /**

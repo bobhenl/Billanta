@@ -1,17 +1,18 @@
 import type { CountryPack, CountryTaxDeadline, TaxRateSet } from '../types.js';
 import { easterOffset, nextWorkingDay, ymd } from './dates.js';
 import { DE_TAX_IDS } from './tax-ids.js';
+import { GERMAN_LAENDER, landHolidays } from './holidays.js';
 
 const USTG = 'https://www.gesetze-im-internet.de/ustg_1980/';
 const BMF_ERECHNUNG = 'https://www.bundesfinanzministerium.de/Content/DE/FAQ/e-rechnung.html';
 
 /**
- * Nationwide holidays only (Neujahr, Karfreitag, Ostermontag, Tag der Arbeit,
+ * Nationwide holidays (Neujahr, Karfreitag, Ostermontag, Tag der Arbeit,
  * Christi Himmelfahrt, Pfingstmontag, Tag der Deutschen Einheit, 1. and 2.
- * Weihnachtstag). Holidays are Länder law; the regional ones are in caveats.
+ * Weihnachtstag), plus the Land's own when `land` is given (holidays.ts).
  */
-export function germanHolidays(year: number): string[] {
-  return [
+export function germanHolidays(year: number, land?: string | null): string[] {
+  const days = [
     ymd(year, 1, 1),
     easterOffset(year, -2),
     easterOffset(year, 1),
@@ -21,11 +22,10 @@ export function germanHolidays(year: number): string[] {
     ymd(year, 10, 3),
     ymd(year, 12, 25),
     ymd(year, 12, 26),
-  ].sort();
+  ];
+  if (land) days.push(...landHolidays(year, land));
+  return [...new Set(days)].sort();
 }
-
-// § 108 Abs. 3 AO: a deadline on a weekend or holiday moves to the next working day.
-const due = (year: number, month: number, day: number) => nextWorkingDay(ymd(year, month, day), germanHolidays);
 
 const CHECKED = '2026-12-06';
 const UST18 = { title: '§ 18 UStG', url: `${USTG}__18.html` };
@@ -48,7 +48,10 @@ const cite = (source: { title: string; url: string }) => ({ source, checked: CHE
  * - Income-tax prepayments: 10 Mar/Jun/Sep/Dec (§ 37 Abs. 1 EStG).
  * - Annual returns without an adviser: end of July (§ 149 Abs. 2 AO).
  */
-export function germanDeadlines(year: number): CountryTaxDeadline[] {
+export function germanDeadlines(year: number, land?: string | null): CountryTaxDeadline[] {
+  // § 108 Abs. 3 AO: a deadline on a weekend or holiday moves to the next
+  // working day; the holidays of the Land of the Finanzamt count.
+  const due = (y: number, month: number, day: number) => nextWorkingDay(ymd(y, month, day), (yy) => germanHolidays(yy, land));
   const out: CountryTaxDeadline[] = [];
   for (let m = 1; m <= 12; m++) {
     out.push({
@@ -173,24 +176,7 @@ export const DE: CountryPack = {
   currencyMinorUnits: 2,
   timeZone: 'Europe/Berlin',
   locales: ['de', 'en'],
-  subdivisions: [
-    { code: 'DE-BW', name: 'Baden-Württemberg' },
-    { code: 'DE-BY', name: 'Bayern' },
-    { code: 'DE-BE', name: 'Berlin' },
-    { code: 'DE-BB', name: 'Brandenburg' },
-    { code: 'DE-HB', name: 'Bremen' },
-    { code: 'DE-HH', name: 'Hamburg' },
-    { code: 'DE-HE', name: 'Hessen' },
-    { code: 'DE-MV', name: 'Mecklenburg-Vorpommern' },
-    { code: 'DE-NI', name: 'Niedersachsen' },
-    { code: 'DE-NW', name: 'Nordrhein-Westfalen' },
-    { code: 'DE-RP', name: 'Rheinland-Pfalz' },
-    { code: 'DE-SL', name: 'Saarland' },
-    { code: 'DE-SN', name: 'Sachsen' },
-    { code: 'DE-ST', name: 'Sachsen-Anhalt' },
-    { code: 'DE-SH', name: 'Schleswig-Holstein' },
-    { code: 'DE-TH', name: 'Thüringen' },
-  ],
+  subdivisions: GERMAN_LAENDER,
   taxIds: DE_TAX_IDS,
   indirectTax: {
     kind: 'vat',
@@ -290,12 +276,13 @@ export const DE: CountryPack = {
     localMethods: ['sepa', 'sepa_direct_debit', 'paypal', 'card', 'wero'],
   },
   registry: { name: 'Handelsregister / Unternehmensregister', url: 'https://www.handelsregister.de/' },
+  holidayRegions: GERMAN_LAENDER,
   holidays: germanHolidays,
   deadlines: germanDeadlines,
   supportLevel: 'pack',
   verifiedAt: '2026-12-07',
   caveats: [
-    'Holidays are Länder law. Only the nine nationwide ones are listed; regional ones (Heilige Drei Könige BW/BY/ST, Frauentag BE/MV, Fronleichnam, Mariä Himmelfahrt, Reformationstag, Allerheiligen, Buß- und Bettag SN, Weltkindertag TH) need DE-xx subdivisions in the contract.',
+    'Holidays are Länder law. Without a Land only the nine nationwide ones are used. Holidays of single municipalities (Mariä Himmelfahrt in Catholic parts of Bayern, Fronleichnam in parts of Sachsen and Thüringen, Augsburger Friedensfest) are not included.',
     'Steuernummer check digits differ per Land (11er/2er procedures); only the format is checked.',
     'Kleinunternehmer: the EUR 100,000 current-year limit is a hard cutoff – the supply that crosses it is taxable. The contract has one threshold field, so only the EUR 25,000 prior-year limit is stored here.',
     'Kleinunternehmer may use simplified invoices under § 34a UStDV; the wording of the note is free as long as it points to § 19 UStG.',

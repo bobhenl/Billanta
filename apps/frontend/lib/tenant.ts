@@ -40,6 +40,8 @@ export interface TenantSettings {
   addressCountry: string;
   /** The tax country (0087): VAT rules, currency, exports. Missing on an older backend, then the address decides. */
   country?: string;
+  /** DE Land / CH canton whose holidays count for due dates and deadlines (0145); null = national. */
+  holidayRegion?: string | null;
   /** The currency of the books, CZK / EUR; follows `country`. */
   homeCurrency?: string;
   /** True once an invoice was issued: the country can no longer change. */

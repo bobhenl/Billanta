@@ -2210,7 +2210,10 @@
         "contact": "Kontakt pre úrady",
         "contactHint": "E-mail a telefón, ktoré sa zapíšu do podaní (priznanie k DPH a ďalšie). Na faktúrach sa netlačia. Ak ich necháte prázdne, použije sa kontakt firmy."
       },
-      "taxIdInvalid": "{label} nemá platný formát."
+      "taxIdInvalid": "{label} nemá platný formát.",
+      "holidayRegion": "Sviatky podľa regiónu",
+      "holidayRegionNational": "Iba celoštátne sviatky",
+      "holidayRegionHint": "Spolková krajina alebo kantón s vlastnými sviatkami. Podľa nich posúvame splatnosť a daňové termíny na ďalší pracovný deň."
     },
     "team": {
       "title": "Tím",
@@ -11198,6 +11201,38 @@
               ],
               "reporting": [
                 "Krypto uveďte v trhovej hodnote ku koncu zdaňovacieho obdobia v kantonálnom daňovom priznaní spolu s príjmami z ťažby, stakingu a airdropov. Sadzby dane aj daň z majetku sa líšia podľa kantónu."
+              ]
+            },
+            "MT": {
+              "summary": "Coiny mimo dane z kapitálových ziskov; zisky z obchodovania ako príjem",
+              "holdingShort": "Nie je stanovená",
+              "description": "Ako sa zdaňujú kryptomeny na Malte: coiny mimo dane z kapitálových ziskov, zisky z obchodovania a ťažby ako príjem, finančné tokeny, trhové hodnoty a daňové priznanie.",
+              "lead": "Na Malte sa kryptomena, ktorá slúži ako peniaze („coin“), posudzuje ako cudzia mena a nepodlieha dani z kapitálových ziskov. Zisky z obchodovania s kryptom, z ťažby a z finančných tokenov sa zdaňujú ako príjem.",
+              "regime": [
+                "Daňová správa (MTCA) delí kryptoaktíva na coiny, finančné tokeny a úžitkové tokeny. Coiny sú krypto určené ako platobný prostriedok alebo uchovávateľ hodnoty, napríklad bitcoin.",
+                "Coiny sa zdaňujú rovnako ako bežná mena a nespadajú pod daň z kapitálových ziskov. Zisky z podnikania vo výmene coinov a coiny držané ako obchodné zásoby sú bežný príjem.",
+                "Zisk z predaja tokenov kúpených s cieľom ďalej ich predať so ziskom je zisk z obchodovania. Či ide o obchodovanie, sa posudzuje obvyklými testami („badges of trade“) a podľa okolností prípadu.",
+                "Predaj finančných tokenov, ktorý nie je obchodovaním, spadá pod daň z kapitálových ziskov, len ak ide o cenné papiere podľa článku 5 zákona o dani z príjmov. Úžitkové a ostatné tokeny tejto dani nepodliehajú.",
+                "Na daňové účely sa vždy použije trhová hodnota v deň transakcie: kurz stanovený maltským úradom, ak existuje, inak priemerná cena na renomovaných burzách."
+              ],
+              "holding": [
+                "Pokyny nestanovujú žiadnu dobu držby. Rozhoduje, či ide o obchodovanie, nie ako dlho ste aktívum držali."
+              ],
+              "small": [
+                "V oficiálnych pokynoch sme nenašli žiadnu sumu oslobodenú od dane pre malé zisky z krypta."
+              ],
+              "swaps": [
+                "Pre výmenu jedného krypta za iné pokyny osobitné pravidlo nemajú. Na daňové účely sa použije trhová hodnota v deň výmeny."
+              ],
+              "mining": [
+                "Zisky z ťažby kryptomien v rámci bežnej činnosti sú príjem.",
+                "Výnosy z finančných tokenov, napríklad platby podobné dividendám alebo úrokom, sú príjem, či sú vyplatené v krypte, v inej mene alebo v naturáliách.",
+                "Mzda vyplatená v krypte sa zdaňuje ako každá iná mzda.",
+                "Oficiálne pokyny k stakingu ani airdropom sa nám overiť nepodarilo."
+              ],
+              "reporting": [
+                "Zdaniteľný príjem z krypta patrí do ročného priznania k dani z príjmov. Priznanie aj daň sú splatné do 30. júna, priznanie podané online cez myTax do 31. júla.",
+                "Platia bežné pravidlá vedenia záznamov. Hodnoty v krypte treba prepočítať na menu, v ktorej vediete účtovníctvo."
               ]
             }
           }

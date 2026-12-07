@@ -36,6 +36,7 @@ export async function loadFormContext(): Promise<{ defaults: FormDefaults; ai: A
       vatPayer: Boolean(tenant?.dicVatPayer),
       quotesEnabled: tenant?.enabledModules?.quotes !== false,
       sellerCountry: taxCountryOf(tenant),
+      sellerRegion: tenant?.holidayRegion ?? null,
       dueDays: tenant?.defaultDueDays ?? 14,
       paymentMethod,
       customPaymentMethods: (tenant?.paymentMethods ?? []).map((m) => ({ id: m.id, label: m.label, base: m.base, instructions: m.instructions })),

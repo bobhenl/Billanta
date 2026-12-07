@@ -1,5 +1,5 @@
 import { COUNTRY_PACKS, countryPack } from './countries/index.js';
-import type { CountryPack, CountryTaxIdKind, LocalizedText, TaxRateSet } from './countries/types.js';
+import type { CountryPack, CountryTaxIdKind, LocalizedText, Subdivision, TaxRateSet } from './countries/types.js';
 import { isValidIban } from './bank-account-validator.js';
 import type { HybridFlavor } from './factur-x.js';
 import { hasPackTaxCalendar } from './pack-tax-deadlines.js';
@@ -427,8 +427,21 @@ export function isPackReducedRate(country: string | null | undefined, rate: numb
 }
 
 /** ISO days of the public holidays of a pack country in `year`; empty for CZ / SK (they have public-holidays.ts) and unknown codes. */
-export function packHolidays(code: string | null | undefined, year: number): string[] {
-  return packFor(code)?.holidays(year) ?? [];
+export function packHolidays(code: string | null | undefined, year: number, region?: string | null): string[] {
+  const pack = packFor(code);
+  if (!pack) return [];
+  return pack.holidays(year, isPackHolidayRegion(pack.code, region) ? region!.trim().toUpperCase() : null);
+}
+
+/** Regions with their own holidays (DE Länder, CH cantons); empty when the pack has none. */
+export function packHolidayRegions(code: string | null | undefined): readonly Subdivision[] {
+  return packFor(code)?.holidayRegions ?? [];
+}
+
+/** Whether `region` is one of the country's holiday regions, e.g. 'DE-BY' for DE. */
+export function isPackHolidayRegion(code: string | null | undefined, region: string | null | undefined): boolean {
+  const wanted = (region ?? '').trim().toUpperCase();
+  return !!wanted && packHolidayRegions(code).some((r) => r.code === wanted);
 }
 
 const packHolidayCache = new Map<string, Set<string>>();
@@ -440,26 +453,28 @@ const isoDay = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padSt
  * the pack has no names). Lives here and not in public-holidays.ts because
  * the packs import that module.
  */
-export function countryHolidayOn(date: Date, country: string | null | undefined): PublicHoliday | null {
+export function countryHolidayOn(date: Date, country: string | null | undefined, region?: string | null): PublicHoliday | null {
   const upper = (country ?? '').trim().toUpperCase();
   if (!packFor(upper)) return publicHolidayOn(date, upper);
-  const id = `${upper}:${date.getFullYear()}`;
+  const area = isPackHolidayRegion(upper, region) ? region!.trim().toUpperCase() : '';
+  const id = `${upper}:${area}:${date.getFullYear()}`;
   let days = packHolidayCache.get(id);
   if (!days) {
-    days = new Set(packHolidays(upper, date.getFullYear()));
+    days = new Set(packHolidays(upper, date.getFullYear(), area || null));
     packHolidayCache.set(id, days);
   }
   return days.has(isoDay(date)) ? { date: new Date(date.getFullYear(), date.getMonth(), date.getDate()), key: 'publicHoliday', name: '' } : null;
 }
 
-export function isCountryWorkingDay(date: Date, country: string | null | undefined): boolean {
-  return !isWeekend(date) && !countryHolidayOn(date, country);
+/** `region` (DE Land, CH canton) adds its holidays; an unknown or empty one means national holidays only. */
+export function isCountryWorkingDay(date: Date, country: string | null | undefined, region?: string | null): boolean {
+  return !isWeekend(date) && !countryHolidayOn(date, country, region);
 }
 
-/** `date` itself when it is a working day in `country`, otherwise the next one. */
-export function nextCountryWorkingDay(date: Date, country: string | null | undefined): Date {
+/** `date` itself when it is a working day in `country` (and `region`), otherwise the next one. */
+export function nextCountryWorkingDay(date: Date, country: string | null | undefined, region?: string | null): Date {
   const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-  while (!isCountryWorkingDay(d, country)) d.setDate(d.getDate() + 1);
+  while (!isCountryWorkingDay(d, country, region)) d.setDate(d.getDate() + 1);
   return d;
 }
 

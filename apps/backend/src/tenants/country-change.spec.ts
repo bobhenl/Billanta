@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addressCountryAfter, countryChange, documentLanguageAfter, taxIdValues } from "./country-change";
+import { addressCountryAfter, countryChange, documentLanguageAfter, holidayRegionValue, taxIdValues } from "./country-change";
 
 describe("addressCountryAfter", () => {
   const de = { country: "DE" };
@@ -74,5 +74,25 @@ describe("taxIdValues", () => {
     expect(() => taxIdValues("PL", { dic: "PL1234567890" })).toThrow("invalid_tax_id_dic");
     // The PL pack stores the bare NIP.
     expect(taxIdValues("PL", { dic: "PL5260250995" }).dic).toBe("5260250995");
+  });
+});
+
+describe("holidayRegionValue", () => {
+  it("stores a Land or canton of the tax country, upper-cased", () => {
+    expect(holidayRegionValue("DE", "de-by", null, false)).toBe("DE-BY");
+    expect(holidayRegionValue("CH", "CH-GE", null, false)).toBe("CH-GE");
+    expect(holidayRegionValue("DE", null, "DE-BY", false)).toBeNull();
+    expect(holidayRegionValue("DE", undefined, "DE-BY", false)).toBeUndefined();
+  });
+
+  it("refuses a region of another country or of a pack without regions", () => {
+    expect(() => holidayRegionValue("DE", "CH-ZH", null, false)).toThrow("invalid_holiday_region");
+    expect(() => holidayRegionValue("LI", "LI-01", null, false)).toThrow("invalid_holiday_region");
+    expect(() => holidayRegionValue("CZ", "DE-BY", null, false)).toThrow("invalid_holiday_region");
+  });
+
+  it("drops a region that no longer fits after a country change", () => {
+    expect(holidayRegionValue("CH", undefined, "DE-BY", true)).toBeNull();
+    expect(holidayRegionValue("DE", undefined, null, true)).toBeUndefined();
   });
 });

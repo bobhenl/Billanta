@@ -96,6 +96,8 @@ export const updateTenantSchema = z
     address_country: z.string().length(2),
     /** The tax country (ISO code). Only an active one, and only until the first issued invoice (country-change.ts). */
     country: z.string().regex(/^[A-Za-z]{2}$/),
+    /** Land / canton for regional holidays (DE-BY, CH-ZH); must belong to the tax country's pack, null clears it. */
+    holiday_region: z.string().regex(/^[A-Za-z]{2}-[A-Za-z0-9]{1,3}$/).nullable(),
     email: z.string().trim().email().max(320).nullish().or(z.literal("")),
     phone: text(32),
     website: text(200),

@@ -14,7 +14,7 @@ import { lookupCompanyById } from '@/lib/company-lookup-actions';
 import { buttonClass, inputClass } from '@/components/modal';
 import { toast } from '@/components/toaster';
 import { cn } from '@/lib/utils';
-import { countryFeatures, hasSwissQrBill, homeCurrencyForCountry, isLegacyCountry, isLegalEntityName, localized, taxIdFields, type VatStatus } from '@faktur/cz-compliance';
+import { countryFeatures, hasSwissQrBill, homeCurrencyForCountry, isLegacyCountry, isLegalEntityName, localized, packHolidayRegions, taxIdFields, type VatStatus } from '@faktur/cz-compliance';
 import { taxCountryOf } from '@/lib/tax-country';
 import type { BankAccount, TenantSettings } from '@/lib/tenant';
 import { vatStatusOf } from '@/lib/vat-status';
@@ -40,6 +40,7 @@ const FIELDS = {
   addressCity: 'address_city',
   addressPostalCode: 'address_postal_code',
   addressCountry: 'address_country',
+  holidayRegion: 'holiday_region',
   email: 'email',
   phone: 'phone',
   website: 'website',
@@ -89,6 +90,8 @@ export function CompanyForm({
   const pack = !isLegacyCountry(taxCountry);
   const features = countryFeatures(taxCountry);
   const idFields = useMemo(() => taxIdFields(taxCountry), [taxCountry]);
+  // Only packs that declare holiday regions (DE Länder, CH cantons) get the picker.
+  const holidayRegions = packHolidayRegions(taxCountry);
   const idField = (column: 'ico' | 'dic') => idFields.find((f) => f.column === column);
   const extraIdFields = idFields.filter((f) => f.column === 'tax_ids');
   const initialTaxIds = useMemo(() => ({ ...(tenant.taxIds ?? {}) }), [tenant]);
@@ -352,6 +355,27 @@ export function CompanyForm({
           {field('addressCity', t('city'), { maxLength: 100 }, 'sm:col-span-3')}
           {field('addressPostalCode', t('postalCode'), { maxLength: 10 }, 'sm:col-span-2')}
           {field('addressCountry', t('country'), { required: true, minLength: 2, maxLength: 2 }, 'sm:col-span-1', t('countryHint'))}
+          {holidayRegions.length > 0 && (
+            <div className="block text-sm sm:col-span-3">
+              <InfoHint hint={t('holidayRegionHint')} className="mb-1">
+                <span className="font-medium">{t('holidayRegion')}</span>
+              </InfoHint>
+              <select
+                className={inputClass}
+                aria-label={t('holidayRegion')}
+                value={values.holidayRegion}
+                disabled={readOnly}
+                onChange={(e) => set('holidayRegion', e.target.value)}
+              >
+                <option value="">{t('holidayRegionNational')}</option>
+                {holidayRegions.map((r) => (
+                  <option key={r.code} value={r.code}>
+                    {r.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
         </div>
       </Section>
 

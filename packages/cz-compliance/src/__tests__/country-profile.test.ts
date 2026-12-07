@@ -185,6 +185,12 @@ describe('payment QR by seller country', () => {
     expect(paymentQrSchemeFor('DE', { payeeIban: 'DE00370400440532013000', currency: 'EUR' })).toBeNull();
   });
 
+  it('uses EPC for Dutch and Cypriot euro invoices', () => {
+    expect(paymentQrSchemeFor('NL', { payeeIban: 'NL91ABNA0417164300', currency: 'EUR' })).toBe('epc');
+    expect(paymentQrSchemeFor('CY', { payeeIban: 'CY17002001280000001200527600', currency: 'EUR' })).toBe('epc');
+    expect(paymentQrSchemeFor('NL', { payeeIban: 'NL91ABNA0417164300', currency: 'USD' })).toBeNull();
+  });
+
   it('keeps SPAYD / PAY by square for CZ and SK', () => {
     expect(paymentQrSchemeFor('CZ', { payeeIban: 'CZ6508000000192000145399', currency: 'EUR' })).toBe('spayd');
     expect(paymentQrSchemeFor('SK', { payeeIban: 'SK3112000000198742637541', currency: 'EUR' })).toBe('pay_by_square');

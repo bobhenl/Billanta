@@ -2210,7 +2210,10 @@
         "contact": "Contact pentru autorități",
         "contactHint": "E-mailul și telefonul trecute în declarații (decont TVA și altele). Nu apar pe facturi. Dacă le lăsați goale, se folosește contactul firmei."
       },
-      "taxIdInvalid": "{label} nu este valid."
+      "taxIdInvalid": "{label} nu este valid.",
+      "holidayRegion": "Sărbători regionale",
+      "holidayRegionNational": "Doar sărbători naționale",
+      "holidayRegionHint": "Landul sau cantonul cu sărbători proprii. Scadențele și termenele fiscale se mută atunci pe următoarea zi lucrătoare."
     },
     "team": {
       "title": "Echipă",

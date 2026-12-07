@@ -42,6 +42,13 @@ export function countryPackProblems(pack: CountryPack): string[] {
   for (const d of pack.holidays(year)) {
     if (!isoDate.test(d) || !d.startsWith(`${year}-`)) problems.push(`holiday ${d} not in ${year}`);
   }
+  // A region code is stored on the company, so it must belong to this pack.
+  for (const region of pack.holidayRegions ?? []) {
+    if (!region.code.startsWith(`${pack.code}-`)) problems.push(`holiday region ${region.code} not in ${pack.code}`);
+    for (const d of pack.holidays(year, region.code)) {
+      if (!isoDate.test(d) || !d.startsWith(`${year}-`)) problems.push(`holiday ${d} of ${region.code} not in ${year}`);
+    }
+  }
   for (const d of pack.deadlines?.(year) ?? []) {
     if (!isoDate.test(d.date)) problems.push(`deadline ${d.kind} date ${d.date}`);
     // A sourced deadline is shown to users, so it must say when it was last checked.

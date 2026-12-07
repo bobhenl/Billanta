@@ -265,6 +265,7 @@ export function InvoiceForm({
     [offline.items]
   );
   const sellerCountry = defaults.sellerCountry ?? 'CZ';
+  const sellerRegion = defaults.sellerRegion ?? null;
   const home = homeCurrencyForCountry(sellerCountry);
   // The rate field shows the rate the way its source quotes it (ČNB: CZK per unit, ECB: units per
   // euro); the API stores home currency per unit. For EUR that is 1/x, which is its own inverse.
@@ -336,7 +337,7 @@ export function InvoiceForm({
   const [dueDate, setDueDate] = useState(
     () => isoDate(template?.dueDate) || addDays(isoDate(template?.issueDate) || today(), template?.dueInDays ?? defaults.dueDays)
   );
-  const dueHoliday = /^\d{4}-\d{2}-\d{2}$/.test(dueDate) ? countryHolidayOn(localDay(dueDate), sellerCountry) : null;
+  const dueHoliday = /^\d{4}-\d{2}-\d{2}$/.test(dueDate) ? countryHolidayOn(localDay(dueDate), sellerCountry, sellerRegion) : null;
   // Pack holidays carry no name yet, so the warning names the country instead.
   const holidayName = (h: { key: string; name: string }) =>
     h.name ? (tHoliday.has(h.key) ? tHoliday(h.key) : h.name) : (new Intl.DisplayNames([locale], { type: 'region' }).of(sellerCountry) ?? sellerCountry);
@@ -1758,7 +1759,7 @@ export function InvoiceForm({
               ))}
             </div>
             {/* Already paid in full (e.g. a draft from a PayPal payment): a weekend due date does not matter. */}
-            {!paidInFull && /^\d{4}-\d{2}-\d{2}$/.test(dueDate) && !isCountryWorkingDay(localDay(dueDate), sellerCountry) && (
+            {!paidInFull && /^\d{4}-\d{2}-\d{2}$/.test(dueDate) && !isCountryWorkingDay(localDay(dueDate), sellerCountry, sellerRegion) && (
               <p className="flex flex-wrap items-center gap-x-2 text-xs text-warning">
                 {dueHoliday
                   ? t('dates.dueOnHoliday', { name: holidayName(dueHoliday) })
@@ -1766,7 +1767,7 @@ export function InvoiceForm({
                 <button
                   type="button"
                   className="font-semibold underline underline-offset-2"
-                  onClick={() => setDueDate(localIso(nextCountryWorkingDay(localDay(dueDate), sellerCountry)))}
+                  onClick={() => setDueDate(localIso(nextCountryWorkingDay(localDay(dueDate), sellerCountry, sellerRegion)))}
                 >
                   {t('dates.shiftToWorkday')}
                 </button>

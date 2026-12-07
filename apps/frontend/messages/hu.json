@@ -2210,7 +2210,10 @@
         "contact": "Kapcsolat a hatóságoknak",
         "contactHint": "A bevallásokba (áfabevallás és mások) kerülő e-mail és telefon. A számlákon nem jelennek meg. Ha üresen hagyja, a cég elérhetősége kerül bele."
       },
-      "taxIdInvalid": "A(z) {label} formátuma nem érvényes."
+      "taxIdInvalid": "A(z) {label} formátuma nem érvényes.",
+      "holidayRegion": "Regionális ünnepnapok",
+      "holidayRegionNational": "Csak országos ünnepnapok",
+      "holidayRegionHint": "Szövetségi tartomány vagy kanton saját ünnepnapokkal. A fizetési és adóhatáridők ilyenkor a következő munkanapra tolódnak."
     },
     "team": {
       "title": "Csapat",

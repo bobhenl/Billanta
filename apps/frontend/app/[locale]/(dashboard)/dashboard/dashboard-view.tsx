@@ -225,8 +225,8 @@ export function DashboardView({
   summary: DashboardSummary;
   initialConfig: DashboardConfig | null;
   firstName: string | null;
-  /** VAT status, country and legal form: decides which deadlines apply. */
-  profile?: TaxProfile;
+  /** VAT status, country and legal form: decides which deadlines apply; region moves them off Land / canton holidays. */
+  profile?: TaxProfile & { region?: string | null };
   /** OSVČ advances by period from Settings → Fakturační údaje (the only source for social / health / flat tax amounts). */
   advances?: TaxAdvances;
   /** Company country: an SK company books its insurance as an expense from the deadline card. */

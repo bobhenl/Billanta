@@ -226,6 +226,9 @@ export const tenants = pgTable("tenants", {
   addressCity: text("address_city"),
   addressPostalCode: varchar("address_postal_code", { length: 10 }),
   addressCountry: varchar("address_country", { length: 2 }).notNull().default("CZ"),
+  // Land / canton whose holidays count for due dates and the tax calendar (0145),
+  // e.g. DE-BY or CH-ZH; null = national holidays. Only for packs with holidayRegions.
+  holidayRegion: varchar("holiday_region", { length: 6 }),
   bankAccountNumber: text("bank_account_number"),
   bankAccountBankCode: varchar("bank_account_bank_code", { length: 4 }),
   bankAccountIban: text("bank_account_iban"),

@@ -49,6 +49,8 @@ export interface PackTaxProfile {
   vatStatus: VatStatus;
   /** A company (GmbH, BV, AB…): no deadlines meant for sole traders. */
   legalEntity: boolean;
+  /** Holiday region (DE Land, CH canton) that moves deadlines off its holidays; national holidays when unset. */
+  region?: string | null;
 }
 
 /** Valid shape of a pack deadline key; also what the API accepts for marks and mutes. */
@@ -167,7 +169,7 @@ export function upcomingPackDeadlines(
   const prefix = `${pack.code.toLowerCase()}.`;
   const out: PackTaxDeadline[] = [];
   for (const y of [year, year + 1]) {
-    for (const d of pack.deadlines(y)) {
+    for (const d of pack.deadlines(y, profile.region)) {
       const key = prefix + d.kind;
       if (!wanted.has(key) || !reviewed(d) || !packDeadlineApplies(d, profile)) continue;
       const daysLeft = Math.round((isoToUtc(d.date) - start) / 86_400_000);

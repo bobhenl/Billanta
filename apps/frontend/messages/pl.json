@@ -2210,7 +2210,10 @@
         "contact": "Kontakt dla urzędów",
         "contactHint": "E-mail i telefon wpisywane do zgłoszeń (deklaracja VAT i inne). Nie są drukowane na fakturach. Jeśli zostawisz puste, użyty zostanie kontakt firmy."
       },
-      "taxIdInvalid": "{label} jest nieprawidłowy."
+      "taxIdInvalid": "{label} jest nieprawidłowy.",
+      "holidayRegion": "Święta regionalne",
+      "holidayRegionNational": "Tylko święta ogólnokrajowe",
+      "holidayRegionHint": "Kraj związkowy lub kanton z własnymi świętami. Terminy płatności i podatkowe przesuwamy wtedy na następny dzień roboczy."
     },
     "team": {
       "title": "Zespół",
