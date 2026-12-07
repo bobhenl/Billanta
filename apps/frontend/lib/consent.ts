@@ -8,17 +8,18 @@ import { REGION_PATH, REGION_STORAGE_KEY, REGION_TTL_MS } from './consent-region
  * no consent of its own.
  *
  * Only one optional category exists: `analytics` (Microsoft Clarity, see
- * components/clarity.tsx, and the signup attribution cookie, see
- * components/signup-attribution.tsx). Whether it waits for a yes depends on
+ * components/clarity.tsx, Google Analytics, see lib/google-analytics.ts,
+ * and the signup attribution cookie, see components/signup-attribution.tsx). Whether it waits for a yes depends on
  * where the visitor is (lib/consent-region.ts): in the EU/EEA, UK, CH, BR,
  * CA and the US all-party-consent states it does; elsewhere it runs by
  * default until the visitor turns it off. Bump `CONSENT_VERSION` whenever a
  * new optional category, vendor or purpose is added – older choices are then
  * treated as unanswered and the banner asks again, as GDPR consent must be
- * specific. Version 2 added the attribution cookie.
+ * specific. Version 2 added the attribution cookie, version 3 Google
+ * Analytics.
  */
 export const CONSENT_COOKIE = 'billanta_consent';
-export const CONSENT_VERSION = 2;
+export const CONSENT_VERSION = 3;
 /** ÚOOÚ guidance: ask again at least yearly; six months is the common choice. */
 const MAX_AGE_SECONDS = 60 * 60 * 24 * 182;
 /** Fired on `window` to (re)open the consent dialog, e.g. from the footer. */

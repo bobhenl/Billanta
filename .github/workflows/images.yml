@@ -30,6 +30,8 @@ env:
   NEXT_PUBLIC_PLAN_EXTRA_CURRENCIES: ${{ vars.NEXT_PUBLIC_PLAN_EXTRA_CURRENCIES || '1' }}
   # Public Clarity project ID (not a secret); the tag still waits for cookie consent.
   NEXT_PUBLIC_CLARITY_ID: ${{ vars.NEXT_PUBLIC_CLARITY_ID || 'zph1m311ix' }}
+  # Public GA4 measurement ID (not a secret); like Clarity, it waits for cookie consent.
+  NEXT_PUBLIC_GA_ID: ${{ vars.NEXT_PUBLIC_GA_ID || 'G-LBRCNX2YFE' }}
   # Cloudflare Turnstile site key (public by design); empty leaves the widget out. The secret goes into the server .env.
   NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '' }}
 
@@ -72,6 +74,7 @@ jobs:
             NEXT_PUBLIC_DISCORD_INVITE_URL=${{ env.NEXT_PUBLIC_DISCORD_INVITE_URL }}
             NEXT_PUBLIC_PLAN_EXTRA_CURRENCIES=${{ env.NEXT_PUBLIC_PLAN_EXTRA_CURRENCIES }}
             NEXT_PUBLIC_CLARITY_ID=${{ env.NEXT_PUBLIC_CLARITY_ID }}
+            NEXT_PUBLIC_GA_ID=${{ env.NEXT_PUBLIC_GA_ID }}
             NEXT_PUBLIC_TURNSTILE_SITE_KEY=${{ env.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
           labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
           tags: |
