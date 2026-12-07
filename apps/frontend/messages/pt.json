@@ -17776,5 +17776,89 @@
         "dueInDays": "Indique entre 0 e 365 dias, ou deixe vazio."
       }
     }
+  },
+  "adminInsights": {
+    "title": "Visão geral da Billanta",
+    "description": "Apenas para o operador. Números globais e lista de empresas, sem conteúdo de faturas nem contactos.",
+    "loadError": "Não foi possível carregar a visão geral.",
+    "rateLimited": "Demasiados carregamentos. Tente novamente dentro de alguns minutos.",
+    "never": "nunca",
+    "generatedAt": "Dados de {at}",
+    "stepUp": {
+      "title": "Confirme que é você",
+      "text": "Esta página mostra dados de todas as empresas, por isso verificamos novamente a sua identidade.",
+      "failed": "A verificação falhou.",
+      "button": "Verificar e mostrar"
+    },
+    "stats": {
+      "users": "Utilizadores",
+      "companies": "Empresas",
+      "demoCompanies": "{n} demo não contadas",
+      "paying": "Pagantes",
+      "trials": "Em teste",
+      "pastDue": "Em atraso",
+      "mrr": "MRR (estimativa)",
+      "mrrNote": "Preços de tabela, por moeda, sem descontos."
+    },
+    "paying": {
+      "title": "Empresas pagantes por plano",
+      "plan": "Plano",
+      "currency": "Moeda",
+      "source": "Pagamento",
+      "companies": "Empresas",
+      "card": "Cartão",
+      "prepaid": "Pré-pago",
+      "empty": "Ainda não há empresas pagantes."
+    },
+    "signups": {
+      "title": "Registos por semana",
+      "note": "Últimas 12 semanas, novas empresas (e utilizadores).",
+      "row": "{companies} / {users}"
+    },
+    "invoices": {
+      "title": "Faturas emitidas por mês",
+      "note": "Apenas contagens, sem valores. Sem empresas demo."
+    },
+    "countries": {
+      "title": "Países das empresas",
+      "empty": "Sem empresas."
+    },
+    "customers": {
+      "title": "Clientes",
+      "note": "Os mais recentes primeiro. Os e-mails estão mascarados.",
+      "company": "Empresa",
+      "plan": "Plano",
+      "created": "Criada",
+      "trialEnds": "Fim do teste",
+      "lastLogin": "Último acesso",
+      "lastActivity": "Última atividade",
+      "users": "Utilizadores",
+      "invoices": "Faturas",
+      "owner": "Titular",
+      "verified": "verificado",
+      "unverified": "não verificado",
+      "source": "Origem",
+      "ownerLastLogin": "acesso",
+      "ownerLastActivity": "atividade",
+      "dormant": "Inativa",
+      "dormantHint": "Em teste e sem atividade há 7 dias ou mais.",
+      "empty": "Sem clientes.",
+      "prev": "← Anterior",
+      "next": "Seguinte →",
+      "page": "Página {page}",
+      "pages": "Páginas de clientes"
+    },
+    "status": {
+      "paying": "Pagante",
+      "past_due": "Em atraso",
+      "trial": "Teste",
+      "free": "Gratuito"
+    },
+    "plans": {
+      "free": "Free",
+      "start": "Start",
+      "plus": "Plus",
+      "business": "Business"
+    }
   }
 }

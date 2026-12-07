@@ -17776,5 +17776,89 @@
         "dueInDays": "Indiquez entre 0 et 365 jours, ou laissez vide."
       }
     }
+  },
+  "adminInsights": {
+    "title": "Vue d’ensemble Billanta",
+    "description": "Réservé à l’exploitant. Chiffres globaux et liste des entreprises, sans contenu de factures ni contacts.",
+    "loadError": "Impossible de charger la vue d’ensemble.",
+    "rateLimited": "Trop de chargements. Réessayez dans quelques minutes.",
+    "never": "jamais",
+    "generatedAt": "État au {at}",
+    "stepUp": {
+      "title": "Confirmez que c’est bien vous",
+      "text": "Cette page montre les données de toutes les entreprises, nous vérifions donc à nouveau votre identité.",
+      "failed": "La vérification a échoué.",
+      "button": "Vérifier et afficher"
+    },
+    "stats": {
+      "users": "Utilisateurs",
+      "companies": "Entreprises",
+      "demoCompanies": "{n} démo non comptées",
+      "paying": "Payantes",
+      "trials": "En essai",
+      "pastDue": "En retard",
+      "mrr": "MRR (estimation)",
+      "mrrNote": "Prix catalogue, par devise, sans remises."
+    },
+    "paying": {
+      "title": "Entreprises payantes par offre",
+      "plan": "Offre",
+      "currency": "Devise",
+      "source": "Paiement",
+      "companies": "Entreprises",
+      "card": "Carte",
+      "prepaid": "Prépayé",
+      "empty": "Aucune entreprise payante pour l’instant."
+    },
+    "signups": {
+      "title": "Inscriptions par semaine",
+      "note": "12 dernières semaines, nouvelles entreprises (et utilisateurs).",
+      "row": "{companies} / {users}"
+    },
+    "invoices": {
+      "title": "Factures émises par mois",
+      "note": "Nombres seulement, sans montants. Entreprises démo exclues."
+    },
+    "countries": {
+      "title": "Pays des entreprises",
+      "empty": "Aucune entreprise."
+    },
+    "customers": {
+      "title": "Clients",
+      "note": "Les plus récents en premier. Les e-mails sont masqués.",
+      "company": "Entreprise",
+      "plan": "Offre",
+      "created": "Créée",
+      "trialEnds": "Fin de l’essai",
+      "lastLogin": "Dernière connexion",
+      "lastActivity": "Dernière activité",
+      "users": "Utilisateurs",
+      "invoices": "Factures",
+      "owner": "Propriétaire",
+      "verified": "vérifié",
+      "unverified": "non vérifié",
+      "source": "Source",
+      "ownerLastLogin": "connexion",
+      "ownerLastActivity": "activité",
+      "dormant": "Inactif",
+      "dormantHint": "En essai et sans activité depuis 7 jours ou plus.",
+      "empty": "Aucun client.",
+      "prev": "← Précédente",
+      "next": "Suivante →",
+      "page": "Page {page}",
+      "pages": "Pages clients"
+    },
+    "status": {
+      "paying": "Payant",
+      "past_due": "En retard",
+      "trial": "Essai",
+      "free": "Gratuit"
+    },
+    "plans": {
+      "free": "Free",
+      "start": "Start",
+      "plus": "Plus",
+      "business": "Business"
+    }
   }
 }

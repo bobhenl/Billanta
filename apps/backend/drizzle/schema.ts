@@ -428,6 +428,8 @@ export const users = pgTable(
     lastSeenChangelogAt: timestamp("last_seen_changelog_at", { withTimezone: true }),
     // Status e-mails about the user's own feedback items (0133); the unsubscribe link turns it off.
     feedbackEmails: boolean("feedback_emails").notNull().default(true),
+    // Last successful sign-in (0147), stamped when the session is created; no IP or user agent kept. Read by the owner insights page.
+    lastLoginAt: timestamp("last_login_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },

@@ -18654,5 +18654,89 @@
         "dueInDays": "Zadejte 0 až 365 dní, nebo nechte prázdné."
       }
     }
+  },
+  "adminInsights": {
+    "title": "Přehled Billanty",
+    "description": "Jen pro provozovatele. Souhrnná čísla a seznam firem, bez obsahu faktur a kontaktů.",
+    "loadError": "Přehled se nepodařilo načíst.",
+    "rateLimited": "Příliš mnoho načtení. Zkuste to za pár minut.",
+    "never": "nikdy",
+    "generatedAt": "Stav k {at}",
+    "stepUp": {
+      "title": "Potvrďte, že jste to vy",
+      "text": "Přehled obsahuje údaje všech firem, proto před zobrazením chceme znovu ověřit vaši identitu.",
+      "failed": "Ověření se nepodařilo.",
+      "button": "Ověřit a zobrazit"
+    },
+    "stats": {
+      "users": "Uživatelé",
+      "companies": "Firmy",
+      "demoCompanies": "z toho {n} demo mimo součty",
+      "paying": "Platící",
+      "trials": "Ve zkušební době",
+      "pastDue": "Po splatnosti",
+      "mrr": "MRR (odhad)",
+      "mrrNote": "Podle ceníku, každá měna zvlášť, bez slev."
+    },
+    "paying": {
+      "title": "Platící firmy podle tarifu",
+      "plan": "Tarif",
+      "currency": "Měna",
+      "source": "Platba",
+      "companies": "Firmy",
+      "card": "Karta",
+      "prepaid": "Předplaceno",
+      "empty": "Zatím žádná platící firma."
+    },
+    "signups": {
+      "title": "Registrace po týdnech",
+      "note": "Posledních 12 týdnů, nové firmy (a uživatelé).",
+      "row": "{companies} / {users}"
+    },
+    "invoices": {
+      "title": "Vystavené faktury po měsících",
+      "note": "Jen počty, bez částek. Demo firmy se nepočítají."
+    },
+    "countries": {
+      "title": "Země firem",
+      "empty": "Žádné firmy."
+    },
+    "customers": {
+      "title": "Zákazníci",
+      "note": "Nejnovější nahoře. E-maily jsou zkrácené.",
+      "company": "Firma",
+      "plan": "Tarif",
+      "created": "Založeno",
+      "trialEnds": "Konec zkoušky",
+      "lastLogin": "Poslední přihlášení",
+      "lastActivity": "Poslední aktivita",
+      "users": "Uživatelé",
+      "invoices": "Faktury",
+      "owner": "Vlastník",
+      "verified": "ověřený",
+      "unverified": "neověřený",
+      "source": "Zdroj",
+      "ownerLastLogin": "přihlášení",
+      "ownerLastActivity": "aktivita",
+      "dormant": "Spí",
+      "dormantHint": "Ve zkušební době a 7 a více dní bez aktivity.",
+      "empty": "Žádní zákazníci.",
+      "prev": "← Předchozí",
+      "next": "Další →",
+      "page": "Strana {page}",
+      "pages": "Stránkování zákazníků"
+    },
+    "status": {
+      "paying": "Platí",
+      "past_due": "Po splatnosti",
+      "trial": "Zkouška",
+      "free": "Zdarma"
+    },
+    "plans": {
+      "free": "Free",
+      "start": "Start",
+      "plus": "Plus",
+      "business": "Business"
+    }
   }
 }

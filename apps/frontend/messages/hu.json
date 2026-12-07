@@ -17776,5 +17776,89 @@
         "dueInDays": "Adj meg 0 és 365 közötti napot, vagy hagyd üresen."
       }
     }
+  },
+  "adminInsights": {
+    "title": "Billanta áttekintés",
+    "description": "Csak az üzemeltetőnek. Összesített számok és cégek listája, számlatartalom és kapcsolatok nélkül.",
+    "loadError": "Az áttekintés nem tölthető be.",
+    "rateLimited": "Túl sok lekérés. Próbálja újra néhány perc múlva.",
+    "never": "soha",
+    "generatedAt": "Állapot: {at}",
+    "stepUp": {
+      "title": "Erősítse meg, hogy Ön az",
+      "text": "Ez az oldal minden cég adatait mutatja, ezért előbb újra ellenőrizzük a személyazonosságát.",
+      "failed": "Az ellenőrzés nem sikerült.",
+      "button": "Ellenőrzés és megjelenítés"
+    },
+    "stats": {
+      "users": "Felhasználók",
+      "companies": "Cégek",
+      "demoCompanies": "{n} demó nincs beszámítva",
+      "paying": "Fizető",
+      "trials": "Próbaidőszakban",
+      "pastDue": "Lejárt",
+      "mrr": "MRR (becslés)",
+      "mrrNote": "Listaár, pénznemenként, kedvezmények nélkül."
+    },
+    "paying": {
+      "title": "Fizető cégek csomag szerint",
+      "plan": "Csomag",
+      "currency": "Pénznem",
+      "source": "Fizetés",
+      "companies": "Cégek",
+      "card": "Kártya",
+      "prepaid": "Előre fizetett",
+      "empty": "Még nincs fizető cég."
+    },
+    "signups": {
+      "title": "Regisztrációk hetente",
+      "note": "Az utolsó 12 hét, új cégek (és felhasználók).",
+      "row": "{companies} / {users}"
+    },
+    "invoices": {
+      "title": "Kiállított számlák havonta",
+      "note": "Csak darabszám, összegek nélkül. Demó cégek nélkül."
+    },
+    "countries": {
+      "title": "Cégek országai",
+      "empty": "Nincsenek cégek."
+    },
+    "customers": {
+      "title": "Ügyfelek",
+      "note": "A legújabbak felül. Az e-mail-címek rövidítve.",
+      "company": "Cég",
+      "plan": "Csomag",
+      "created": "Létrehozva",
+      "trialEnds": "Próbaidő vége",
+      "lastLogin": "Utolsó belépés",
+      "lastActivity": "Utolsó aktivitás",
+      "users": "Felhasználók",
+      "invoices": "Számlák",
+      "owner": "Tulajdonos",
+      "verified": "ellenőrzött",
+      "unverified": "nem ellenőrzött",
+      "source": "Forrás",
+      "ownerLastLogin": "belépés",
+      "ownerLastActivity": "aktivitás",
+      "dormant": "Alvó",
+      "dormantHint": "Próbaidőszakban, és 7 vagy több napja nincs aktivitás.",
+      "empty": "Nincsenek ügyfelek.",
+      "prev": "← Előző",
+      "next": "Következő →",
+      "page": "{page}. oldal",
+      "pages": "Ügyféloldalak"
+    },
+    "status": {
+      "paying": "Fizet",
+      "past_due": "Lejárt",
+      "trial": "Próba",
+      "free": "Ingyenes"
+    },
+    "plans": {
+      "free": "Free",
+      "start": "Start",
+      "plus": "Plus",
+      "business": "Business"
+    }
   }
 }

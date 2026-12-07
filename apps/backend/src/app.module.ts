@@ -87,6 +87,7 @@ import { OAuthAuthorizeController } from "./oauth/oauth.controller";
 import { PlatformConnectionsController } from "./oauth/platform-connections.controller";
 import { BlogModule } from "./blog/blog.module";
 import { ChangelogModule } from "./changelog/changelog.module";
+import { PlatformInsightsModule } from "./platform-insights/platform-insights.module";
 import { FeedbackModule } from "./feedback/feedback.module";
 import { SiteBannerModule } from "./site-banner/site-banner.module";
 import { NewsletterModule } from "./newsletter/newsletter.module";

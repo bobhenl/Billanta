@@ -17776,5 +17776,89 @@
         "dueInDays": "Podaj od 0 do 365 dni albo zostaw puste."
       }
     }
+  },
+  "adminInsights": {
+    "title": "Przegląd Billanty",
+    "description": "Tylko dla operatora. Liczby zbiorcze i lista firm, bez treści faktur i kontaktów.",
+    "loadError": "Nie udało się wczytać przeglądu.",
+    "rateLimited": "Zbyt wiele wczytań. Spróbuj ponownie za kilka minut.",
+    "never": "nigdy",
+    "generatedAt": "Stan na {at}",
+    "stepUp": {
+      "title": "Potwierdź, że to Ty",
+      "text": "Ta strona pokazuje dane wszystkich firm, dlatego najpierw ponownie weryfikujemy tożsamość.",
+      "failed": "Weryfikacja nie powiodła się.",
+      "button": "Zweryfikuj i pokaż"
+    },
+    "stats": {
+      "users": "Użytkownicy",
+      "companies": "Firmy",
+      "demoCompanies": "{n} demo poza sumą",
+      "paying": "Płacący",
+      "trials": "Na okresie próbnym",
+      "pastDue": "Zaległe",
+      "mrr": "MRR (szacunek)",
+      "mrrNote": "Ceny cennikowe, osobno dla każdej waluty, bez rabatów."
+    },
+    "paying": {
+      "title": "Płacące firmy według planu",
+      "plan": "Plan",
+      "currency": "Waluta",
+      "source": "Płatność",
+      "companies": "Firmy",
+      "card": "Karta",
+      "prepaid": "Przedpłata",
+      "empty": "Jeszcze brak płacących firm."
+    },
+    "signups": {
+      "title": "Rejestracje tygodniowo",
+      "note": "Ostatnie 12 tygodni, nowe firmy (i użytkownicy).",
+      "row": "{companies} / {users}"
+    },
+    "invoices": {
+      "title": "Wystawione faktury miesięcznie",
+      "note": "Tylko liczby, bez kwot. Bez firm demo."
+    },
+    "countries": {
+      "title": "Kraje firm",
+      "empty": "Brak firm."
+    },
+    "customers": {
+      "title": "Klienci",
+      "note": "Najnowsi na górze. Adresy e-mail są skrócone.",
+      "company": "Firma",
+      "plan": "Plan",
+      "created": "Utworzono",
+      "trialEnds": "Koniec okresu próbnego",
+      "lastLogin": "Ostatnie logowanie",
+      "lastActivity": "Ostatnia aktywność",
+      "users": "Użytkownicy",
+      "invoices": "Faktury",
+      "owner": "Właściciel",
+      "verified": "zweryfikowany",
+      "unverified": "niezweryfikowany",
+      "source": "Źródło",
+      "ownerLastLogin": "logowanie",
+      "ownerLastActivity": "aktywność",
+      "dormant": "Uśpiony",
+      "dormantHint": "Na okresie próbnym i bez aktywności od 7 lub więcej dni.",
+      "empty": "Brak klientów.",
+      "prev": "← Poprzednia",
+      "next": "Następna →",
+      "page": "Strona {page}",
+      "pages": "Strony klientów"
+    },
+    "status": {
+      "paying": "Płaci",
+      "past_due": "Zaległe",
+      "trial": "Okres próbny",
+      "free": "Darmowy"
+    },
+    "plans": {
+      "free": "Free",
+      "start": "Start",
+      "plus": "Plus",
+      "business": "Business"
+    }
   }
 }

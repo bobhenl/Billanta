@@ -18045,5 +18045,89 @@
         "dueInDays": "Geben Sie 0 bis 365 Tage ein oder lassen Sie das Feld leer."
       }
     }
+  },
+  "adminInsights": {
+    "title": "Billanta-Übersicht",
+    "description": "Nur für den Betreiber. Kennzahlen und Firmenliste, ohne Rechnungsinhalte und Kontakte.",
+    "loadError": "Die Übersicht konnte nicht geladen werden.",
+    "rateLimited": "Zu viele Aufrufe. Versuchen Sie es in ein paar Minuten erneut.",
+    "never": "nie",
+    "generatedAt": "Stand {at}",
+    "stepUp": {
+      "title": "Bestätigen Sie, dass Sie es sind",
+      "text": "Diese Seite zeigt Daten aller Firmen, daher prüfen wir Ihre Identität vorher erneut.",
+      "failed": "Die Prüfung ist fehlgeschlagen.",
+      "button": "Prüfen und anzeigen"
+    },
+    "stats": {
+      "users": "Nutzer",
+      "companies": "Firmen",
+      "demoCompanies": "{n} Demo nicht mitgezählt",
+      "paying": "Zahlend",
+      "trials": "In der Testphase",
+      "pastDue": "Überfällig",
+      "mrr": "MRR (Schätzung)",
+      "mrrNote": "Listenpreise, je Währung, ohne Rabatte."
+    },
+    "paying": {
+      "title": "Zahlende Firmen nach Tarif",
+      "plan": "Tarif",
+      "currency": "Währung",
+      "source": "Zahlung",
+      "companies": "Firmen",
+      "card": "Karte",
+      "prepaid": "Vorausbezahlt",
+      "empty": "Noch keine zahlenden Firmen."
+    },
+    "signups": {
+      "title": "Registrierungen pro Woche",
+      "note": "Letzte 12 Wochen, neue Firmen (und Nutzer).",
+      "row": "{companies} / {users}"
+    },
+    "invoices": {
+      "title": "Ausgestellte Rechnungen pro Monat",
+      "note": "Nur Anzahl, keine Beträge. Demo-Firmen ausgenommen."
+    },
+    "countries": {
+      "title": "Länder der Firmen",
+      "empty": "Keine Firmen."
+    },
+    "customers": {
+      "title": "Kunden",
+      "note": "Neueste zuerst. E-Mails sind gekürzt.",
+      "company": "Firma",
+      "plan": "Tarif",
+      "created": "Erstellt",
+      "trialEnds": "Testende",
+      "lastLogin": "Letzte Anmeldung",
+      "lastActivity": "Letzte Aktivität",
+      "users": "Nutzer",
+      "invoices": "Rechnungen",
+      "owner": "Inhaber",
+      "verified": "bestätigt",
+      "unverified": "unbestätigt",
+      "source": "Quelle",
+      "ownerLastLogin": "Anmeldung",
+      "ownerLastActivity": "Aktivität",
+      "dormant": "Inaktiv",
+      "dormantHint": "In der Testphase und seit 7 oder mehr Tagen ohne Aktivität.",
+      "empty": "Keine Kunden.",
+      "prev": "← Zurück",
+      "next": "Weiter →",
+      "page": "Seite {page}",
+      "pages": "Kundenseiten"
+    },
+    "status": {
+      "paying": "Zahlend",
+      "past_due": "Überfällig",
+      "trial": "Test",
+      "free": "Kostenlos"
+    },
+    "plans": {
+      "free": "Free",
+      "start": "Start",
+      "plus": "Plus",
+      "business": "Business"
+    }
   }
 }

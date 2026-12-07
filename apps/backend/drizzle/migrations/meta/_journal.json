@@ -953,6 +953,13 @@
       "when": 1793605700000,
       "tag": "0146_recurring_auto_issue",
       "breakpoints": true
+    },
+    {
+      "idx": 137,
+      "version": "7",
+      "when": 1793605800000,
+      "tag": "0147_platform_admin_insights",
+      "breakpoints": true
     }
   ]
 }

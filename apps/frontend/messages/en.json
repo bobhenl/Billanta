@@ -18654,5 +18654,89 @@
         "dueInDays": "Enter between 0 and 365 days, or leave it empty."
       }
     }
+  },
+  "adminInsights": {
+    "title": "Billanta insights",
+    "description": "Owner only. Totals and the company list, without invoice contents or contacts.",
+    "loadError": "Could not load the insights.",
+    "rateLimited": "Too many loads. Try again in a few minutes.",
+    "never": "never",
+    "generatedAt": "As of {at}",
+    "stepUp": {
+      "title": "Confirm it is you",
+      "text": "This page shows data across all companies, so we ask you to verify your identity again first.",
+      "failed": "Verification failed.",
+      "button": "Verify and show"
+    },
+    "stats": {
+      "users": "Users",
+      "companies": "Companies",
+      "demoCompanies": "{n} demo not counted",
+      "paying": "Paying",
+      "trials": "On trial",
+      "pastDue": "Past due",
+      "mrr": "MRR (estimate)",
+      "mrrNote": "List prices, per currency, no discounts."
+    },
+    "paying": {
+      "title": "Paying companies by plan",
+      "plan": "Plan",
+      "currency": "Currency",
+      "source": "Payment",
+      "companies": "Companies",
+      "card": "Card",
+      "prepaid": "Prepaid",
+      "empty": "No paying companies yet."
+    },
+    "signups": {
+      "title": "Signups per week",
+      "note": "Last 12 weeks, new companies (and users).",
+      "row": "{companies} / {users}"
+    },
+    "invoices": {
+      "title": "Invoices issued per month",
+      "note": "Counts only, no amounts. Demo companies excluded."
+    },
+    "countries": {
+      "title": "Company countries",
+      "empty": "No companies."
+    },
+    "customers": {
+      "title": "Customers",
+      "note": "Newest first. Emails are masked.",
+      "company": "Company",
+      "plan": "Plan",
+      "created": "Created",
+      "trialEnds": "Trial ends",
+      "lastLogin": "Last login",
+      "lastActivity": "Last activity",
+      "users": "Users",
+      "invoices": "Invoices",
+      "owner": "Owner",
+      "verified": "verified",
+      "unverified": "unverified",
+      "source": "Source",
+      "ownerLastLogin": "login",
+      "ownerLastActivity": "activity",
+      "dormant": "Dormant",
+      "dormantHint": "On trial with no activity for 7 days or more.",
+      "empty": "No customers.",
+      "prev": "← Previous",
+      "next": "Next →",
+      "page": "Page {page}",
+      "pages": "Customer pages"
+    },
+    "status": {
+      "paying": "Paying",
+      "past_due": "Past due",
+      "trial": "Trial",
+      "free": "Free"
+    },
+    "plans": {
+      "free": "Free",
+      "start": "Start",
+      "plus": "Plus",
+      "business": "Business"
+    }
   }
 }
