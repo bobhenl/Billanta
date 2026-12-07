@@ -55,6 +55,7 @@ import { InvoicesService } from "./invoices.service";
 import { assertInvoiceOpen, maskLockedRow } from "./invoice-lock";
 import { BUYER_DETAILS_FIELDS } from "./buyer-details.util";
 import { BuyerDetailsService } from "./buyer-details.service";
+import { rateDay } from "./rate-day";
 import { customSlugSchema } from "../public-links/public-link";
 import { SetAccessLockDto } from "../tenancy/access-lock.dto";
 import { FromOrderDto } from "../order-invoices/dto/from-order.dto";
@@ -224,7 +225,7 @@ export class InvoicesController {
   })
   async exchangeRate(@Req() req: TenantScopedRequest, @Query("currency") currency = "", @Query("date") date?: string) {
     if (!/^[A-Za-z]{3}$/.test(currency)) throw new BadRequestException("currency must be a 3-letter code");
-    const day = date && /^\d{4}-\d{2}-\d{2}$/.test(date) ? new Date(`${date}T12:00:00`) : null;
+    const day = rateDay(date);
     const home = await tenantHomeCurrency(req.tenantDb!, req.user!.tenantId);
     return { currency: currency.toUpperCase(), home, rate: await getHomeRate(home, currency, day) };
   }
