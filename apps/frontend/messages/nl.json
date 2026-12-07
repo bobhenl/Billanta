@@ -16945,9 +16945,15 @@
       "fixed": "Opgelost"
     },
     "breadcrumb": "Kruimelpad",
-    "fallbackNote": "Deze update is nog niet vertaald in jouw taal, daarom tonen we het origineel.",
-    "allEntries": "← Alle updates",
-    "feedbackCta": "Mis je iets? <link>Stel het voor of stem op ideeën van anderen.</link>"
+    "feedbackCta": "Mis je iets? <link>Stel het voor of stem op ideeën van anderen.</link>",
+    "quarter": "Q{quarter} {year}",
+    "quarterTitle": "Wat is er nieuw: {period}",
+    "quarterSeoTitle": "Nieuw in Billanta: {period}",
+    "quarterLead": "Wat we in {period} aan Billanta hebben toegevoegd, verbeterd en opgelost.",
+    "latestLink": "Nieuwste",
+    "archiveTitle": "Oudere updates",
+    "fallbackSome": "Sommige updates zijn nog niet in je taal vertaald, dus je ziet ze in het origineel.",
+    "entryLink": "Link naar deze update"
   },
   "whatsNew": {
     "button": "Wat is er nieuw",
@@ -17152,7 +17158,6 @@
   "countryLanding": {
     "metaTitle": "Factureren in {country}: {tax}, valuta en verplichte gegevens",
     "metaDescription": "Wat een factuur in {country} moet vermelden, de {tax}-tarieven, bedrijfsnummers en een voorbeeldfactuur in {currency}.",
-    "eyebrow": "Factureren per land",
     "title": "Factureren in {country}",
     "lead": "Een samenvatting van de factuurregels in {country}: de valuta, {tax}-tarieven, de nummers van een bedrijf en wat op elke factuur moet staan. Hieronder een voorbeeldfactuur met verzonnen gegevens.",
     "glanceTitle": "In het kort",
@@ -17603,5 +17608,45 @@
         ]
       }
     }
+  },
+  "countryHub": {
+    "title": "Factureren per land",
+    "metaTitle": "Factureren per land: belasting, valuta en verplichte gegevens",
+    "lead": "De factuurregels van elk land dat Billanta ondersteunt: de belasting en de tarieven, de valuta, de nummers die een bedrijf gebruikt en wat er op een factuur moet staan. Kies een land voor de details en een voorbeeldfactuur.",
+    "note": "Tarieven en regels veranderen. Elke landpagina noemt haar bronnen.",
+    "region": {
+      "eu": "Europese Unie",
+      "europe": "Rest van Europa",
+      "americas": "Amerika",
+      "apac": "Azië en Stille Oceaan",
+      "mena": "Midden-Oosten en Noord-Afrika"
+    },
+    "line": "{rates} · {currency}",
+    "breadcrumb": "Kruimelpad"
+  },
+  "usSalesTax": {
+    "title": "Sales tax in de VS: wanneer je je moet registreren",
+    "intro": "De VS hebben geen federale btw. Elke staat stelt zijn eigen omzetbelasting (sales tax) vast, en steden en county’s tellen er vaak een eigen tarief bij op. Je int die alleen in staten waar je nexus hebt, dus een sterk genoeg band met de staat.",
+    "nexus": "Sinds de uitspraak van het Hooggerechtshof in South Dakota v. Wayfair (2018) kan een verkoper zonder kantoor of personeel in een staat daar toch nexus hebben, zodra zijn verkopen naar die staat een drempel passeren. Dat heet economic nexus.",
+    "wayfairLink": "Lees de uitspraak",
+    "period": "Wat als verkoop telt, verschilt per staat (bruto-, detailhandels- of belaste verkopen), en dat geldt ook voor de periode waarover de drempel wordt gemeten (het vorige of lopende kalenderjaar, of de laatste 12 maanden). De tabel toont de periode niet, dus check die bij de staat. Zie een gepasseerde drempel als een teken om het na te gaan, niet als definitief antwoord.",
+    "tableTitle": "Drempels voor economic nexus per staat",
+    "stateCol": "Staat",
+    "salesCol": "Verkopen",
+    "countCol": "Transacties",
+    "notesCol": "Opmerkingen",
+    "count": "{n} transacties",
+    "noCount": "Geen drempel voor aantal",
+    "bothNeeded": "Beide drempels moeten worden gehaald.",
+    "countDropped": "Geen drempel voor aantal transacties vanaf {date}.",
+    "localOnly": "Geen sales tax op staatsniveau, alleen lokaal.",
+    "measures": "Telt mee:",
+    "noTaxTitle": "Staten zonder sales tax op staatsniveau",
+    "noTax": "{states} hebben geen sales tax op staatsniveau. Alaska heeft wel lokale sales tax en staat daarom in de tabel hierboven.",
+    "billantaTitle": "Wat Billanta doet met Amerikaanse sales tax",
+    "billantaRate": "Het sales-taxtarief vul je zelf in op de factuur, en de factuur toont de belasting op een eigen regel.",
+    "billantaSummary": "Onder Rapporten vind je een overzicht van de sales tax per tarief, zoals je het hebt ingevuld, als hulp bij je aangifte. Het splitst de belasting niet per staat, want Billanta slaat geen staat op per factuurregel.",
+    "billantaNot": "Billanta vertelt je niet waar je nexus hebt, registreert je bij geen enkele staat en doet geen aangifte of betaling van sales tax voor je. Dat blijft bij jou of je boekhouder.",
+    "dataNote": "De drempels komen uit overzichten van makers van belastingsoftware, onderling vergeleken, niet van de belastingdienst van elke staat. Laatst gecontroleerd op {date}. Regels veranderen, dus check ze bij de staat voordat je je registreert of stopt met innen."
   }
 }

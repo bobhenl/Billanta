@@ -17627,9 +17627,15 @@
       "fixed": "Fixed"
     },
     "breadcrumb": "Breadcrumb",
-    "fallbackNote": "This update is not translated into your language yet, so it is shown in the original.",
-    "allEntries": "← All updates",
-    "feedbackCta": "Missing something? <link>Suggest it or vote for other ideas.</link>"
+    "feedbackCta": "Missing something? <link>Suggest it or vote for other ideas.</link>",
+    "quarter": "Q{quarter} {year}",
+    "quarterTitle": "Changelog: {period}",
+    "quarterSeoTitle": "Billanta changelog for {period}",
+    "quarterLead": "What we added, improved and fixed in Billanta in {period}.",
+    "latestLink": "Latest",
+    "archiveTitle": "Older updates",
+    "fallbackSome": "Some updates are not translated into your language yet, so they are shown in the original.",
+    "entryLink": "Link to this update"
   },
   "whatsNew": {
     "button": "What's new",
@@ -17948,7 +17954,6 @@
   "countryLanding": {
     "metaTitle": "Invoicing in {country}: {tax}, currency and invoice rules",
     "metaDescription": "What an invoice in {country} must show, the {tax} rates, business numbers and a sample invoice in {currency}.",
-    "eyebrow": "Invoicing by country",
     "title": "Invoicing in {country}",
     "lead": "A summary of the invoice rules in {country}: the currency, {tax} rates, the numbers a business uses and what every invoice must show. Below is a sample invoice with made-up details.",
     "glanceTitle": "At a glance",
@@ -18399,5 +18404,45 @@
         ]
       }
     }
+  },
+  "countryHub": {
+    "title": "Invoicing by country",
+    "metaTitle": "Invoicing by country: tax, currency and invoice rules",
+    "lead": "Invoice rules for each country Billanta supports: the tax and its rates, the currency, the numbers a business uses and what an invoice must show. Pick a country to see the details and a sample invoice.",
+    "note": "Rates and rules change. Each country page lists its sources.",
+    "region": {
+      "eu": "European Union",
+      "europe": "Rest of Europe",
+      "americas": "Americas",
+      "apac": "Asia and Pacific",
+      "mena": "Middle East and North Africa"
+    },
+    "line": "{rates} · {currency}",
+    "breadcrumb": "Breadcrumb"
+  },
+  "usSalesTax": {
+    "title": "Sales tax in the US: when you have to register",
+    "intro": "The US has no federal VAT. Each state sets its own sales tax, and cities and counties often add their own rate on top. You collect it only in states where you have nexus, meaning a strong enough link to the state.",
+    "nexus": "Since the Supreme Court decision in South Dakota v. Wayfair (2018), a seller with no office or staff in a state can still have nexus there once its sales into the state pass a threshold. This is called economic nexus.",
+    "wayfairLink": "Read the decision",
+    "period": "What counts as sales differs by state (gross, retail or taxable sales), and so does the period the threshold is measured over (the previous or current calendar year, or the last 12 months). The table does not show the period, so check it with the state. Treat a threshold as a sign that it is time to check, not as a final answer.",
+    "tableTitle": "Economic nexus thresholds by state",
+    "stateCol": "State",
+    "salesCol": "Sales",
+    "countCol": "Transactions",
+    "notesCol": "Notes",
+    "count": "{n} transactions",
+    "noCount": "No count test",
+    "bothNeeded": "Both tests must be met.",
+    "countDropped": "No transaction test from {date}.",
+    "localOnly": "No state sales tax, only local tax.",
+    "measures": "Counts:",
+    "noTaxTitle": "States with no state sales tax",
+    "noTax": "{states} have no state sales tax. Alaska does have local sales tax, which is why it is in the table above.",
+    "billantaTitle": "What Billanta does with US sales tax",
+    "billantaRate": "You enter the sales tax rate on the invoice yourself, and the invoice shows the tax on its own line.",
+    "billantaSummary": "Reports has a summary of sales tax by rate, as you entered it, to help with your return. It does not split the tax by state, because Billanta does not store a state for each invoice line.",
+    "billantaNot": "Billanta does not tell you where you have nexus, does not register you with any state and does not file or pay sales tax for you. That stays with you or your accountant.",
+    "dataNote": "The thresholds come from summaries by tax software publishers, checked against each other, not from every state’s revenue department. Last checked on {date}. Rules change, so confirm with the state before you register or stop collecting."
   }
 }

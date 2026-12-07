@@ -42,7 +42,9 @@ const SERVER_ONLY = [
   'partners',
   'developers',
   'og',
-  'changelog'
+  'changelog',
+  'countryHub',
+  'usSalesTax'
 ];
 
 /** Used only by client components of the signed-in app; the dashboard layout adds them. */

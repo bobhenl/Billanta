@@ -10,6 +10,7 @@ import { RATE_SOURCES, SIMPLIFIED_REGIMES } from '@faktur/cz-compliance';
 import { ratePagePath, regimePagePath } from '@/lib/country-tools';
 import { fetchBlogSitemap } from '@/lib/blog';
 import { fetchChangelogSitemap } from '@/lib/changelog';
+import { CHANGELOG_PATH, changelogSitemapPages } from '@/lib/changelog-pages';
 import { landingCountries } from '@/lib/open-countries';
 import { getAllMunicipalities, isIndexedMunicipality, municipalityLocale } from '@/lib/municipalities';
 import { SITE_URL } from '@/lib/site';
@@ -88,8 +89,7 @@ const STATIC_ENTRIES: UrlEntry[] = [
   { path: '/for-owners', changeFrequency: 'monthly', priority: 0.5 },
   { path: '/for-assistants', changeFrequency: 'monthly', priority: 0.5 },
   { path: '/developers', changeFrequency: 'monthly', priority: 0.4 },
-  // The items are users' own text, so only the full UI languages (feedback/page.tsx).
-  { path: '/feedback', changeFrequency: 'daily', priority: 0.4, locales: FULL_LOCALES },
+  // No /feedback: the board is noindex (see feedback/page.tsx), and a noindex URL in a sitemap is a contradiction.
 
   // Seasonal (January to June), the year in the title changes on its own.
   { path: '/tax-return-basis', changeFrequency: 'monthly', priority: 0.7 },
@@ -211,12 +211,15 @@ export default async function sitemap({ id }: { id: number }): Promise<MetadataR
  * The /invoicing-in/<code> pages: only the countries this deployment opened
  * (EXTRA_COUNTRIES, read when the sitemap is rendered), through the same
  * landingCountries() the route checks, so a closed country is neither served
- * nor listed. Every indexed locale, like the other marketing pages.
+ * nor listed. Every indexed locale, like the other marketing pages. The
+ * /invoicing-in hub lists the same countries and 404s when there are none,
+ * so it is listed under the same condition.
  */
 function countryEntries(): MetadataRoute.Sitemap {
   const locales = INDEXED_LOCALES.filter(isIndexedLocale);
-  return landingCountries().flatMap((code) => {
-    const path = `/invoicing-in/${code.toLowerCase()}`;
+  const codes = landingCountries();
+  const paths = codes.length > 0 ? ['/invoicing-in', ...codes.map((c) => `/invoicing-in/${c.toLowerCase()}`)] : [];
+  return paths.flatMap((path) => {
     const languages: Record<string, string> = Object.fromEntries(locales.map((l) => [l, `${SITE_URL}/${l}${path}`]));
     languages['x-default'] = `${SITE_URL}/${locales.includes(routing.defaultLocale) ? routing.defaultLocale : locales[0]}${path}`;
     return locales.map((l) => ({ url: `${SITE_URL}/${l}${path}`, changeFrequency: 'monthly' as const, priority: 0.6, alternates: { languages } }));
@@ -224,34 +227,27 @@ function countryEntries(): MetadataRoute.Sitemap {
 }
 
 /**
- * Changelog entries, from the backend like the blog. Each row is a page in
- * its own language only: a language that falls back to another one's text
- * is noindex, so it is neither listed nor an hreflang alternate. Rows of
- * one change share the series key.
+ * Changelog pages, from the backend like the blog: /changelog and the
+ * archive quarters (lib/changelog-pages.ts), never one URL per entry (those
+ * only redirect now). A page is listed in the languages that have an entry
+ * of their own on it, the same pageLocales() the page's metadata reads, so
+ * no listed URL is noindex and no hreflang points at a fallback copy. The
+ * layout is built from every row, as the route builds it.
  */
 async function changelogEntries(): Promise<MetadataRoute.Sitemap> {
-  const rows = (await fetchChangelogSitemap()).filter((r) => isIndexedLocale(r.locale));
-  if (!rows.length) return [];
-  const groups = new Map<string, Record<string, string>>();
-  for (const r of rows) {
-    const languages = groups.get(r.seriesKey) ?? {};
-    languages[r.locale] = `${SITE_URL}/${r.locale}/changelog/${r.slug}`;
-    groups.set(r.seriesKey, languages);
-  }
-  // The index is indexable only in a language with an entry of its own (see changelog/page.tsx).
-  const indexLocales = INDEXED_LOCALES.filter((l) => rows.some((r) => r.locale === l));
-  const index = Object.fromEntries(indexLocales.map((l) => [l, `${SITE_URL}/${l}/changelog`]));
-  const newest = (l: string) => rows.filter((r) => r.locale === l).reduce((max, r) => (r.updatedAt > max ? r.updatedAt : max), '');
-  return [
-    ...indexLocales.map((l) => ({ url: index[l]!, lastModified: newest(l), changeFrequency: 'weekly' as const, priority: 0.5, alternates: { languages: index } })),
-    ...rows.map((r) => ({
-      url: `${SITE_URL}/${r.locale}/changelog/${r.slug}`,
-      lastModified: r.updatedAt,
-      changeFrequency: 'yearly' as const,
-      priority: 0.4,
-      alternates: { languages: groups.get(r.seriesKey)! }
-    }))
-  ];
+  const pages = changelogSitemapPages(await fetchChangelogSitemap(), INDEXED_LOCALES);
+  return pages.flatMap(({ path, locales, lastModified }) => {
+    const languages: Record<string, string> = Object.fromEntries(locales.map((l) => [l, `${SITE_URL}/${l}${path}`]));
+    languages['x-default'] = `${SITE_URL}/${locales.includes(routing.defaultLocale) ? routing.defaultLocale : locales[0]}${path}`;
+    return locales.map((l) => ({
+      url: `${SITE_URL}/${l}${path}`,
+      lastModified: lastModified[l],
+      // The main page changes with every entry; an archive quarter is done.
+      changeFrequency: path === CHANGELOG_PATH ? ('weekly' as const) : ('yearly' as const),
+      priority: path === CHANGELOG_PATH ? 0.5 : 0.3,
+      alternates: { languages }
+    }));
+  });
 }
 
 /**

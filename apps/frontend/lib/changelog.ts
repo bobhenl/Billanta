@@ -1,4 +1,5 @@
 import { intlLocale } from '@/i18n/locales';
+import { changelogLayout, type ChangelogLayout, type ChangelogRowRef } from '@/lib/changelog-pages';
 
 const BACKEND_URL = (process.env.BACKEND_URL ?? 'http://localhost:3000').replace(/\/$/, '');
 
@@ -24,18 +25,7 @@ export interface ChangelogEntry {
   updatedAt: string;
 }
 
-export interface ChangelogDetail extends ChangelogEntry {
-  /** Every locale with a row of its own (hreflang), including this one. */
-  alternates: { locale: string; slug: string; updatedAt: string }[];
-}
-
-export interface ChangelogSitemapItem {
-  seriesKey: string;
-  locale: string;
-  slug: string;
-  publishedAt: string;
-  updatedAt: string;
-}
+export type ChangelogSitemapItem = ChangelogRowRef;
 
 /** `GET /v1/me/changelog`: the dashboard's "What's new" panel. */
 export interface MyChangelog {
@@ -43,8 +33,6 @@ export interface MyChangelog {
   lastSeenAt: string;
   entries: (Omit<ChangelogEntry, 'body'> & { excerpt: string })[];
 }
-
-export const CHANGELOG_SLUG = /^[a-z0-9-]{1,100}$/;
 
 /**
  * Public changelog, cached for five minutes like the blog. An unreachable
@@ -64,10 +52,13 @@ async function getJson<T>(path: string, fallback: T): Promise<T> {
 
 export const fetchChangelog = (locale: string) => getJson<ChangelogEntry[]>(`/${locale}`, []);
 
-export const fetchChangelogEntry = (locale: string, slug: string) =>
-  CHANGELOG_SLUG.test(slug) ? getJson<ChangelogDetail | null>(`/${locale}/${slug}`, null) : Promise.resolve(null);
-
 export const fetchChangelogSitemap = () => getJson<ChangelogSitemapItem[]>('/sitemap', []);
+
+/** Every published row plus the page layout built from them (lib/changelog-pages.ts). */
+export async function fetchChangelogLayout(): Promise<{ rows: ChangelogSitemapItem[]; layout: ChangelogLayout }> {
+  const rows = await fetchChangelogSitemap();
+  return { rows, layout: changelogLayout(rows) };
+}
 
 /** Entries grouped by calendar month (UTC), newest month first, keeping the API's order inside. */
 export function groupByMonth<T extends { publishedAt: string }>(entries: T[]): { month: string; entries: T[] }[] {
@@ -88,6 +79,3 @@ export function formatMonth(locale: string, month: string): string {
 export function formatChangelogDate(locale: string, iso: string): string {
   return new Intl.DateTimeFormat(intlLocale(locale), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(iso));
 }
-
-/** The page is indexable only in a language the entry is written in. */
-export const isOwnLocale = (entry: { locale: string }, locale: string) => entry.locale === locale;

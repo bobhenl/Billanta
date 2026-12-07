@@ -16895,9 +16895,15 @@
       "fixed": "Corretto"
     },
     "breadcrumb": "Percorso di navigazione",
-    "fallbackNote": "Questa novità non è ancora tradotta nella tua lingua, quindi la mostriamo in originale.",
-    "allEntries": "← Tutte le novità",
-    "feedbackCta": "Ti manca qualcosa? <link>Proponilo o vota le idee degli altri.</link>"
+    "feedbackCta": "Ti manca qualcosa? <link>Proponilo o vota le idee degli altri.</link>",
+    "quarter": "{quarter}° trimestre {year}",
+    "quarterTitle": "Novità: {period}",
+    "quarterSeoTitle": "Novità di Billanta: {period}",
+    "quarterLead": "Cosa abbiamo aggiunto, migliorato e corretto in Billanta nel {period}.",
+    "latestLink": "Più recenti",
+    "archiveTitle": "Novità precedenti",
+    "fallbackSome": "Alcune novità non sono ancora tradotte nella tua lingua, quindi le mostriamo in originale.",
+    "entryLink": "Link a questa novità"
   },
   "whatsNew": {
     "button": "Novità",
@@ -17102,7 +17108,6 @@
   "countryLanding": {
     "metaTitle": "Fatturare in {country}: {tax}, valuta e dati obbligatori",
     "metaDescription": "Cosa deve contenere una fattura in {country}, le aliquote {tax}, i numeri d'impresa e un modello di fattura in {currency}.",
-    "eyebrow": "Fatturazione per paese",
     "title": "Fatturare in {country}",
     "lead": "Un riassunto delle regole di fatturazione in {country}: la valuta, le aliquote {tax}, i numeri che usa un'impresa e cosa deve comparire su ogni fattura. Sotto, un modello di fattura con dati inventati.",
     "glanceTitle": "In breve",
@@ -17553,5 +17558,45 @@
         ]
       }
     }
+  },
+  "countryHub": {
+    "title": "Fatturazione per paese",
+    "metaTitle": "Fatturazione per paese: imposta, valuta e dati obbligatori",
+    "lead": "Le regole di fatturazione di ogni paese supportato da Billanta: l’imposta e le sue aliquote, la valuta, i numeri usati da un’azienda e cosa deve riportare una fattura. Scegli un paese per i dettagli e una fattura di esempio.",
+    "note": "Aliquote e regole cambiano. Ogni pagina paese indica le sue fonti.",
+    "region": {
+      "eu": "Unione europea",
+      "europe": "Resto d’Europa",
+      "americas": "Americhe",
+      "apac": "Asia e Pacifico",
+      "mena": "Medio Oriente e Nord Africa"
+    },
+    "line": "{rates} · {currency}",
+    "breadcrumb": "Percorso di navigazione"
+  },
+  "usSalesTax": {
+    "title": "Sales tax negli Stati Uniti: quando devi registrarti",
+    "intro": "Gli Stati Uniti non hanno un’IVA federale. Ogni stato fissa la propria imposta sulle vendite (sales tax), e città e contee spesso aggiungono una loro aliquota. La riscuoti solo negli stati in cui hai un nexus, cioè un legame abbastanza forte con lo stato.",
+    "nexus": "Dalla sentenza della Corte Suprema South Dakota v. Wayfair (2018), anche un venditore senza ufficio né personale in uno stato può avere lì un nexus, quando le sue vendite verso lo stato superano una soglia. Si chiama economic nexus.",
+    "wayfairLink": "Leggi la sentenza",
+    "period": "Cosa conta come vendite cambia da stato a stato (vendite lorde, al dettaglio o imponibili), così come il periodo su cui si misura la soglia (l’anno solare precedente o quello in corso, oppure gli ultimi 12 mesi). La tabella non mostra il periodo, quindi verificalo con lo stato. Una soglia superata è un segnale per controllare, non una risposta definitiva.",
+    "tableTitle": "Soglie di economic nexus per stato",
+    "stateCol": "Stato",
+    "salesCol": "Vendite",
+    "countCol": "Transazioni",
+    "notesCol": "Note",
+    "count": "{n} transazioni",
+    "noCount": "Nessuna soglia sul numero",
+    "bothNeeded": "Vanno raggiunte entrambe le soglie.",
+    "countDropped": "Nessuna soglia sul numero di transazioni dal {date}.",
+    "localOnly": "Nessuna imposta statale sulle vendite, solo locale.",
+    "measures": "Conta:",
+    "noTaxTitle": "Stati senza imposta statale sulle vendite",
+    "noTax": "{states} non hanno un’imposta statale sulle vendite. L’Alaska però ha un’imposta locale sulle vendite, per questo è nella tabella sopra.",
+    "billantaTitle": "Cosa fa Billanta con la sales tax americana",
+    "billantaRate": "L’aliquota dell’imposta sulle vendite la inserisci tu in fattura, e la fattura mostra l’imposta su una riga a parte.",
+    "billantaSummary": "In Report trovi un riepilogo dell’imposta sulle vendite per aliquota, come l’hai inserita, per aiutarti con la dichiarazione. Non la divide per stato, perché Billanta non salva uno stato per ogni riga di fattura.",
+    "billantaNot": "Billanta non ti dice dove hai un nexus, non ti registra in nessuno stato e non dichiara né versa l’imposta sulle vendite al posto tuo. Questo resta a te o al tuo commercialista.",
+    "dataNote": "Le soglie vengono da riepiloghi di produttori di software fiscale, confrontati tra loro, non dall’amministrazione fiscale di ogni stato. Ultimo controllo: {date}. Le regole cambiano, quindi verificale con lo stato prima di registrarti o di smettere di riscuotere l’imposta."
   }
 }

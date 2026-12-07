@@ -10,8 +10,14 @@ export const revalidate = 60;
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'feedback' });
-  // The items are written by users in their own language; only the full UI languages are worth indexing.
-  return publicPageMetadata({ locale, path: '/feedback', title: t('seoTitle'), description: t('lead'), locales: FULL_LOCALES });
+  const meta = publicPageMetadata({ locale, path: '/feedback', title: t('seoTitle'), description: t('lead'), locales: FULL_LOCALES });
+  // noindex,follow in every language, and not in the sitemap. The board is a
+  // tool, not a document: short user ideas and vote counts that change daily,
+  // which reads as a thin page and repeats nothing a searcher looks for. It
+  // stays reachable and linked (footer, changelog), and `follow` lets the
+  // links on it count. No hreflang: alternates of a noindex page point at
+  // copies that are noindex too.
+  return { ...meta, robots: { index: false, follow: true }, alternates: { canonical: meta.alternates?.canonical } };
 }
 
 /**

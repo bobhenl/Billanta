@@ -140,11 +140,12 @@ export function breadcrumbLd(locale: string, crumbs: [string, string][]) {
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
+    // The last rung is the page itself and carries no `item`, like the visible trail, where it is not a link.
     itemListElement: crumbs.map(([name, path], i) => ({
       '@type': 'ListItem',
       position: i + 1,
       name,
-      item: `${SITE_URL}/${locale}${path === '/' ? '' : path}`
+      ...(i < crumbs.length - 1 ? { item: `${SITE_URL}/${locale}${path === '/' ? '' : path}` } : {})
     }))
   };
 }

@@ -16895,9 +16895,15 @@
       "fixed": "Corrigé"
     },
     "breadcrumb": "Fil d’Ariane",
-    "fallbackNote": "Cette nouveauté n’est pas encore traduite dans votre langue, elle est donc affichée dans sa version originale.",
-    "allEntries": "← Toutes les nouveautés",
-    "feedbackCta": "Il vous manque quelque chose ? <link>Proposez-le ou votez pour les idées des autres.</link>"
+    "feedbackCta": "Il vous manque quelque chose ? <link>Proposez-le ou votez pour les idées des autres.</link>",
+    "quarter": "{quarter}e trimestre {year}",
+    "quarterTitle": "Nouveautés : {period}",
+    "quarterSeoTitle": "Nouveautés Billanta : {period}",
+    "quarterLead": "Ce que nous avons ajouté, amélioré et corrigé dans Billanta au cours du {period}.",
+    "latestLink": "Les plus récentes",
+    "archiveTitle": "Nouveautés plus anciennes",
+    "fallbackSome": "Certaines nouveautés ne sont pas encore traduites dans votre langue, elles sont donc affichées dans leur version originale.",
+    "entryLink": "Lien vers cette nouveauté"
   },
   "whatsNew": {
     "button": "Nouveautés",
@@ -17102,7 +17108,6 @@
   "countryLanding": {
     "metaTitle": "Facturer : {country} – {tax}, devise et mentions obligatoires",
     "metaDescription": "Ce que doit contenir une facture ({country}), les taux de {tax}, les numéros d'entreprise et un modèle de facture en {currency}.",
-    "eyebrow": "Facturation par pays",
     "title": "Facturer : {country}",
     "lead": "Un résumé des règles de facturation ({country}) : la devise, les taux de {tax}, les numéros d'une entreprise et les mentions de chaque facture. Plus bas, un modèle de facture aux données fictives.",
     "glanceTitle": "En bref",
@@ -17553,5 +17558,45 @@
         ]
       }
     }
+  },
+  "countryHub": {
+    "title": "Facturation par pays",
+    "metaTitle": "Facturation par pays : taxe, devise et mentions obligatoires",
+    "lead": "Les règles de facturation de chaque pays pris en charge par Billanta : la taxe et ses taux, la devise, les numéros utilisés par une entreprise et ce que doit indiquer une facture. Choisissez un pays pour voir le détail et un exemple de facture.",
+    "note": "Les taux et les règles changent. Chaque page pays indique ses sources.",
+    "region": {
+      "eu": "Union européenne",
+      "europe": "Reste de l’Europe",
+      "americas": "Amériques",
+      "apac": "Asie et Pacifique",
+      "mena": "Moyen-Orient et Afrique du Nord"
+    },
+    "line": "{rates} · {currency}",
+    "breadcrumb": "Fil d’Ariane"
+  },
+  "usSalesTax": {
+    "title": "Sales tax aux États-Unis : quand faut-il s’enregistrer",
+    "intro": "Les États-Unis n’ont pas de TVA fédérale. Chaque État fixe sa propre taxe sur les ventes (sales tax), et les villes et comtés ajoutent souvent leur propre taux. Vous ne la collectez que dans les États où vous avez un nexus, c’est-à-dire un lien suffisamment fort avec l’État.",
+    "nexus": "Depuis la décision de la Cour suprême South Dakota v. Wayfair (2018), un vendeur sans bureau ni salarié dans un État peut quand même y avoir un nexus dès que ses ventes vers cet État dépassent un seuil. C’est ce qu’on appelle l’economic nexus.",
+    "wayfairLink": "Lire la décision",
+    "period": "Ce qui compte comme ventes varie selon l’État (ventes brutes, au détail ou taxables), tout comme la période sur laquelle le seuil est mesuré (année civile précédente ou en cours, ou 12 derniers mois). Le tableau n’indique pas la période, vérifiez-la donc auprès de l’État. Un seuil dépassé est un signal pour vérifier, pas une réponse définitive.",
+    "tableTitle": "Seuils d’economic nexus par État",
+    "stateCol": "État",
+    "salesCol": "Ventes",
+    "countCol": "Transactions",
+    "notesCol": "Remarques",
+    "count": "{n} transactions",
+    "noCount": "Pas de seuil en nombre",
+    "bothNeeded": "Les deux seuils doivent être atteints.",
+    "countDropped": "Plus de seuil en nombre de transactions depuis le {date}.",
+    "localOnly": "Pas de taxe sur les ventes au niveau de l’État, seulement locale.",
+    "measures": "Ce qui compte :",
+    "noTaxTitle": "États sans taxe sur les ventes au niveau de l’État",
+    "noTax": "{states} n’ont pas de taxe sur les ventes au niveau de l’État. L’Alaska a toutefois une taxe locale sur les ventes, c’est pourquoi il figure dans le tableau ci-dessus.",
+    "billantaTitle": "Ce que Billanta fait de la sales tax américaine",
+    "billantaRate": "Vous saisissez vous-même le taux de la taxe sur les ventes sur la facture, et la facture affiche la taxe sur une ligne à part.",
+    "billantaSummary": "Dans Rapports, vous trouvez un récapitulatif de la taxe sur les ventes par taux, tel que vous l’avez saisi, pour vous aider dans votre déclaration. Il ne répartit pas la taxe par État, car Billanta n’enregistre pas d’État pour chaque ligne de facture.",
+    "billantaNot": "Billanta ne vous dit pas où vous avez un nexus, ne vous enregistre auprès d’aucun État et ne déclare ni ne paie la taxe sur les ventes à votre place. Cela reste à votre charge ou à celle de votre comptable.",
+    "dataNote": "Les seuils proviennent de synthèses publiées par des éditeurs de logiciels fiscaux, recoupées entre elles, et non de l’administration fiscale de chaque État. Dernière vérification : {date}. Les règles changent, vérifiez-les donc auprès de l’État avant de vous enregistrer ou d’arrêter la collecte."
   }
 }

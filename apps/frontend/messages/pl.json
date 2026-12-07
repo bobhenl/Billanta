@@ -16895,9 +16895,15 @@
       "fixed": "Poprawka"
     },
     "breadcrumb": "Ścieżka nawigacji",
-    "fallbackNote": "Ta nowość nie jest jeszcze przetłumaczona na Twój język, dlatego pokazujemy oryginał.",
-    "allEntries": "← Wszystkie nowości",
-    "feedbackCta": "Czegoś brakuje? <link>Zaproponuj to lub zagłosuj na pomysły innych.</link>"
+    "feedbackCta": "Czegoś brakuje? <link>Zaproponuj to lub zagłosuj na pomysły innych.</link>",
+    "quarter": "{quarter}. kwartał {year}",
+    "quarterTitle": "Nowości: {period}",
+    "quarterSeoTitle": "Nowości w Billancie: {period}",
+    "quarterLead": "Co dodaliśmy, ulepszyliśmy i naprawiliśmy w Billancie w okresie: {period}.",
+    "latestLink": "Najnowsze",
+    "archiveTitle": "Starsze nowości",
+    "fallbackSome": "Niektóre nowości nie są jeszcze przetłumaczone na Twój język, więc pokazujemy je w oryginale.",
+    "entryLink": "Link do tej nowości"
   },
   "whatsNew": {
     "button": "Nowości",
@@ -17102,7 +17108,6 @@
   "countryLanding": {
     "metaTitle": "Fakturowanie w kraju {country}: {tax}, waluta i zasady faktur",
     "metaDescription": "Co musi zawierać faktura w kraju {country}, stawki {tax}, numery firm i wzór faktury w {currency}.",
-    "eyebrow": "Fakturowanie według kraju",
     "title": "Fakturowanie w kraju {country}",
     "lead": "Podsumowanie zasad fakturowania w kraju {country}: waluta, stawki {tax}, numery, których używa firma, i co musi być na każdej fakturze. Poniżej wzór faktury ze zmyślonymi danymi.",
     "glanceTitle": "W skrócie",
@@ -17553,5 +17558,45 @@
         ]
       }
     }
+  },
+  "countryHub": {
+    "title": "Fakturowanie według kraju",
+    "metaTitle": "Fakturowanie według kraju: podatek, waluta i elementy faktury",
+    "lead": "Zasady fakturowania w każdym kraju, który obsługuje Billanta: podatek i jego stawki, waluta, numery używane przez firmę i to, co musi zawierać faktura. Wybierz kraj, aby zobaczyć szczegóły i przykładową fakturę.",
+    "note": "Stawki i przepisy się zmieniają. Każda strona kraju podaje swoje źródła.",
+    "region": {
+      "eu": "Unia Europejska",
+      "europe": "Reszta Europy",
+      "americas": "Ameryka",
+      "apac": "Azja i Pacyfik",
+      "mena": "Bliski Wschód i Afryka Północna"
+    },
+    "line": "{rates} · {currency}",
+    "breadcrumb": "Ścieżka nawigacji"
+  },
+  "usSalesTax": {
+    "title": "Sales tax w USA: kiedy trzeba się zarejestrować",
+    "intro": "USA nie mają federalnego VAT. Każdy stan ustala własny podatek od sprzedaży (sales tax), a miasta i hrabstwa często dodają swoją stawkę. Pobierasz go tylko w stanach, w których masz nexus, czyli wystarczająco silny związek ze stanem.",
+    "nexus": "Od wyroku Sądu Najwyższego w sprawie South Dakota v. Wayfair (2018) sprzedawca bez biura i pracowników w danym stanie też może mieć tam nexus, gdy jego sprzedaż do stanu przekroczy próg. Nazywa się to economic nexus.",
+    "wayfairLink": "Treść wyroku",
+    "period": "To, co liczy się do sprzedaży, różni się w zależności od stanu (sprzedaż brutto, detaliczna lub opodatkowana), tak samo jak okres, w którym mierzy się próg (poprzedni lub bieżący rok kalendarzowy albo ostatnie 12 miesięcy). Tabela nie pokazuje okresu, więc sprawdź go w danym stanie. Przekroczony próg traktuj jako sygnał, że trzeba to sprawdzić, a nie jako ostateczną odpowiedź.",
+    "tableTitle": "Progi economic nexus według stanu",
+    "stateCol": "Stan",
+    "salesCol": "Sprzedaż",
+    "countCol": "Transakcje",
+    "notesCol": "Uwagi",
+    "count": "{n} transakcji",
+    "noCount": "Brak progu liczby transakcji",
+    "bothNeeded": "Trzeba spełnić oba progi.",
+    "countDropped": "Od {date} bez progu liczby transakcji.",
+    "localOnly": "Brak stanowego podatku od sprzedaży, tylko lokalny.",
+    "measures": "Liczy się:",
+    "noTaxTitle": "Stany bez stanowego podatku od sprzedaży",
+    "noTax": "{states} nie mają stanowego podatku od sprzedaży. Alaska ma jednak lokalny podatek od sprzedaży, dlatego jest w tabeli powyżej.",
+    "billantaTitle": "Co Billanta robi z amerykańskim sales tax",
+    "billantaRate": "Stawkę podatku od sprzedaży wpisujesz na fakturze sam, a faktura pokazuje podatek w osobnym wierszu.",
+    "billantaSummary": "W Raportach znajdziesz zestawienie podatku od sprzedaży według stawek, tak jak je wpisano, jako pomoc przy deklaracji. Nie dzieli podatku według stanów, bo Billanta nie zapisuje stanu przy pozycjach faktury.",
+    "billantaNot": "Billanta nie mówi, gdzie masz nexus, nie rejestruje Cię w żadnym stanie i nie składa ani nie płaci za Ciebie podatku od sprzedaży. To zostaje po Twojej stronie albo po stronie księgowego.",
+    "dataNote": "Progi pochodzą z zestawień wydawców oprogramowania podatkowego, porównanych ze sobą, a nie z urzędu skarbowego każdego stanu. Ostatnio sprawdzono {date}. Przepisy się zmieniają, więc przed rejestracją lub zakończeniem poboru podatku sprawdź je w danym stanie."
   }
 }

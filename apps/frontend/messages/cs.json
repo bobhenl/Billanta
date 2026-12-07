@@ -17627,9 +17627,15 @@
       "fixed": "Oprava"
     },
     "breadcrumb": "Drobečková navigace",
-    "fallbackNote": "Tato novinka zatím není přeložená do vašeho jazyka, proto ji zobrazujeme v originále.",
-    "allEntries": "← Všechny novinky",
-    "feedbackCta": "Chybí vám něco? <link>Navrhněte to nebo hlasujte pro nápady ostatních.</link>"
+    "feedbackCta": "Chybí vám něco? <link>Navrhněte to nebo hlasujte pro nápady ostatních.</link>",
+    "quarter": "{quarter}. čtvrtletí {year}",
+    "quarterTitle": "Novinky: {period}",
+    "quarterSeoTitle": "Novinky v Billantě za {period}",
+    "quarterLead": "Co jsme v Billantě přidali, vylepšili a opravili za {period}.",
+    "latestLink": "Nejnovější",
+    "archiveTitle": "Starší novinky",
+    "fallbackSome": "Některé novinky zatím nejsou přeložené do vašeho jazyka, proto je ukazujeme v původním znění.",
+    "entryLink": "Odkaz na tuto novinku"
   },
   "whatsNew": {
     "button": "Novinky",
@@ -17948,7 +17954,6 @@
   "countryLanding": {
     "metaTitle": "Fakturace v zemi {country}: {tax}, měna a náležitosti faktury",
     "metaDescription": "Co musí obsahovat faktura v zemi {country}, sazby {tax}, čísla firem a vzor faktury v {currency}.",
-    "eyebrow": "Fakturace podle země",
     "title": "Fakturace v zemi {country}",
     "lead": "Shrnutí pravidel pro faktury v zemi {country}: měna, sazby {tax}, čísla, která firma používá, a co musí být na každé faktuře. Níže je vzor faktury se smyšlenými údaji.",
     "glanceTitle": "Přehled",
@@ -18399,5 +18404,45 @@
         ]
       }
     }
+  },
+  "countryHub": {
+    "title": "Fakturace podle země",
+    "metaTitle": "Fakturace podle země: daň, měna a náležitosti faktury",
+    "lead": "Pravidla fakturace pro každou zemi, kterou Billanta podporuje: daň a její sazby, měna, čísla, která firma používá, a co musí faktura obsahovat. Vyberte zemi a uvidíte podrobnosti i vzorovou fakturu.",
+    "note": "Sazby a pravidla se mění. Každá stránka země uvádí své zdroje.",
+    "region": {
+      "eu": "Evropská unie",
+      "europe": "Zbytek Evropy",
+      "americas": "Amerika",
+      "apac": "Asie a Tichomoří",
+      "mena": "Blízký východ a severní Afrika"
+    },
+    "line": "{rates} · {currency}",
+    "breadcrumb": "Drobečková navigace"
+  },
+  "usSalesTax": {
+    "title": "Daň z prodeje v USA: kdy se musíte registrovat",
+    "intro": "USA nemají celostátní DPH. Daň z prodeje (sales tax) určuje každý stát a města a okresy k ní často přidávají vlastní sazbu. Vybíráte ji jen ve státech, kde máte nexus, tedy dost silnou vazbu na daný stát.",
+    "nexus": "Od rozhodnutí Nejvyššího soudu ve věci South Dakota v. Wayfair (2018) může mít nexus i prodejce bez kanceláře a zaměstnanců ve státě, jakmile jeho prodeje do státu překročí limit. Říká se tomu economic nexus.",
+    "wayfairLink": "Rozhodnutí soudu",
+    "period": "Co se počítá do prodejů, se liší podle státu (hrubé, maloobchodní nebo zdanitelné prodeje), a stejně tak období, za které se limit měří (minulý nebo letošní kalendářní rok, případně posledních 12 měsíců). Tabulka období neuvádí, proto si ho ověřte u daného státu. Překročený limit berte jako signál, že je čas to prověřit, ne jako konečnou odpověď.",
+    "tableTitle": "Limity economic nexus podle státu",
+    "stateCol": "Stát",
+    "salesCol": "Prodeje",
+    "countCol": "Počet transakcí",
+    "notesCol": "Poznámky",
+    "count": "{n} transakcí",
+    "noCount": "Bez limitu počtu",
+    "bothNeeded": "Musí být splněny oba limity.",
+    "countDropped": "Od {date} bez limitu počtu transakcí.",
+    "localOnly": "Státní daň z prodeje tu není, jen místní.",
+    "measures": "Počítá se:",
+    "noTaxTitle": "Státy bez státní daně z prodeje",
+    "noTax": "{states} nemají státní daň z prodeje. Aljaška ale má místní daň z prodeje, proto je v tabulce výše.",
+    "billantaTitle": "Co Billanta dělá s americkou daní z prodeje",
+    "billantaRate": "Sazbu daně z prodeje zadáváte na faktuře sami a faktura ukáže daň na samostatném řádku.",
+    "billantaSummary": "V Reportech najdete souhrn daně z prodeje podle sazeb, jak jste je zadali, jako podklad pro přiznání. Daň nerozděluje podle států, protože Billanta u položek faktury stát neukládá.",
+    "billantaNot": "Billanta vám neřekne, kde máte nexus, neregistruje vás u žádného státu a daň z prodeje za vás nepodává ani neplatí. To zůstává na vás nebo na vašem účetním.",
+    "dataNote": "Limity pocházejí ze souhrnů od vydavatelů daňového softwaru, porovnaných mezi sebou, ne přímo od daňového úřadu každého státu. Naposledy ověřeno {date}. Pravidla se mění, proto si je před registrací nebo ukončením výběru daně ověřte u daného státu."
   }
 }

@@ -16895,9 +16895,15 @@
       "fixed": "Javítás"
     },
     "breadcrumb": "Morzsamenü",
-    "fallbackNote": "Ez az újdonság még nincs lefordítva a nyelvedre, ezért eredetiben mutatjuk.",
-    "allEntries": "← Minden újdonság",
-    "feedbackCta": "Hiányzik valami? <link>Javasold, vagy szavazz mások ötleteire.</link>"
+    "feedbackCta": "Hiányzik valami? <link>Javasold, vagy szavazz mások ötleteire.</link>",
+    "quarter": "{year}. {quarter}. negyedév",
+    "quarterTitle": "Újdonságok: {period}",
+    "quarterSeoTitle": "Billanta újdonságok: {period}",
+    "quarterLead": "Amit a Billantában hozzáadtunk, javítottunk és kijavítottunk ebben az időszakban: {period}.",
+    "latestLink": "Legújabbak",
+    "archiveTitle": "Korábbi újdonságok",
+    "fallbackSome": "Néhány újdonság még nincs lefordítva a nyelvedre, ezért eredeti nyelven látod.",
+    "entryLink": "Hivatkozás erre az újdonságra"
   },
   "whatsNew": {
     "button": "Újdonságok",
@@ -17102,7 +17108,6 @@
   "countryLanding": {
     "metaTitle": "Számlázás itt: {country} – {tax}, pénznem és kötelező adatok",
     "metaDescription": "Mit kell tartalmaznia egy számlának itt: {country}, a {tax}-kulcsok, a cégazonosítók és egy mintaszámla {currency} pénznemben.",
-    "eyebrow": "Számlázás országonként",
     "title": "Számlázás itt: {country}",
     "lead": "A számlázási szabályok összefoglalója ({country}): pénznem, {tax}-kulcsok, a cégek azonosítói és a számla kötelező adatai. Lent egy mintaszámla kitalált adatokkal.",
     "glanceTitle": "Röviden",
@@ -17553,5 +17558,45 @@
         ]
       }
     }
+  },
+  "countryHub": {
+    "title": "Számlázás országonként",
+    "metaTitle": "Számlázás országonként: adó, pénznem és kötelező adatok",
+    "lead": "A számlázási szabályok minden országban, amelyet a Billanta támogat: az adó és kulcsai, a pénznem, a vállalkozás azonosítói és az, hogy mi kerüljön a számlára. Válassz egy országot a részletekért és egy mintaszámláért.",
+    "note": "Az adókulcsok és a szabályok változnak. Minden országoldal feltünteti a forrásait.",
+    "region": {
+      "eu": "Európai Unió",
+      "europe": "Európa többi része",
+      "americas": "Amerika",
+      "apac": "Ázsia és a csendes-óceáni térség",
+      "mena": "Közel-Kelet és Észak-Afrika"
+    },
+    "line": "{rates} · {currency}",
+    "breadcrumb": "Morzsamenü"
+  },
+  "usSalesTax": {
+    "title": "Forgalmi adó az USA-ban: mikor kell regisztrálni",
+    "intro": "Az USA-ban nincs szövetségi áfa. A forgalmi adót (sales tax) minden állam maga határozza meg, és a városok, megyék gyakran saját kulcsot tesznek rá. Csak azokban az államokban kell beszedned, ahol nexusod van, vagyis elég erős a kapcsolatod az állammal.",
+    "nexus": "A Legfelsőbb Bíróság South Dakota v. Wayfair (2018) döntése óta iroda és alkalmazottak nélkül is lehet nexusod egy államban, ha az oda irányuló értékesítésed átlép egy küszöböt. Ezt hívják economic nexusnak.",
+    "wayfairLink": "A döntés szövege",
+    "period": "Hogy mi számít értékesítésnek, államonként eltér (bruttó, kiskereskedelmi vagy adóköteles értékesítés), ahogy az időszak is, amelyre a küszöböt mérik (az előző vagy a tárgyévi naptári év, vagy az utolsó 12 hónap). A táblázat nem mutatja az időszakot, ezért ellenőrizd az államnál. A túllépett küszöb jelzés arra, hogy ideje utánanézni, nem végleges válasz.",
+    "tableTitle": "Economic nexus küszöbök államonként",
+    "stateCol": "Állam",
+    "salesCol": "Értékesítés",
+    "countCol": "Tranzakciók",
+    "notesCol": "Megjegyzés",
+    "count": "{n} tranzakció",
+    "noCount": "Nincs darabszám-küszöb",
+    "bothNeeded": "Mindkét küszöböt el kell érni.",
+    "countDropped": "{date} óta nincs tranzakciószám-küszöb.",
+    "localOnly": "Nincs állami forgalmi adó, csak helyi.",
+    "measures": "Beleszámít:",
+    "noTaxTitle": "Állami forgalmi adó nélküli államok",
+    "noTax": "{states} nem szed állami forgalmi adót. Alaszkában viszont van helyi forgalmi adó, ezért szerepel a fenti táblázatban.",
+    "billantaTitle": "Mit csinál a Billanta az amerikai forgalmi adóval",
+    "billantaRate": "A forgalmi adó kulcsát te adod meg a számlán, és a számla külön sorban mutatja az adót.",
+    "billantaSummary": "A Kimutatásokban kulcsonként összesíted a forgalmi adót, úgy, ahogy megadtad, a bevalláshoz. Államonként nem bontja, mert a Billanta nem tárol államot a számla tételeinél.",
+    "billantaNot": "A Billanta nem mondja meg, hol van nexusod, nem regisztrál egyik államban sem, és nem vall be és nem fizet helyetted forgalmi adót. Ez a te vagy a könyvelőd feladata marad.",
+    "dataNote": "A küszöbök adószoftver-kiadók összefoglalóiból származnak, egymással összevetve, nem minden állam adóhatóságától. Utoljára ellenőrizve: {date}. A szabályok változnak, ezért regisztráció vagy az adóbeszedés leállítása előtt ellenőrizd őket az államnál."
   }
 }

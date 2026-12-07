@@ -60,7 +60,8 @@ export function blogHeadings(body: string): { id: string; title: string }[] {
     .map((b, i) => ({ id: `h${i + 1}`, title: b.slice(3).replace(/\*\*([^*]+)\*\*|\[([^\]]+)\]\([^)]*\)/g, '$1$2') }));
 }
 
-export function BlogMarkdown({ body }: { body: string }) {
+/** `idPrefix` keeps the heading ids unique when several bodies share a page (the changelog). */
+export function BlogMarkdown({ body, idPrefix = 'h' }: { body: string; idPrefix?: string }) {
   const blocks = blocksOf(body);
   let h2 = 0;
   return (
@@ -75,7 +76,7 @@ export function BlogMarkdown({ body }: { body: string }) {
         }
         if (block.startsWith('## ')) {
           return (
-            <h2 key={i} id={`h${++h2}`} className="scroll-mt-24 pt-4 text-xl font-extrabold tracking-tight">
+            <h2 key={i} id={`${idPrefix}${++h2}`} className="scroll-mt-24 pt-4 text-xl font-extrabold tracking-tight">
               {inline(block.slice(3))}
             </h2>
           );

@@ -1,40 +1,41 @@
 import type { Metadata } from 'next';
-import { ArrowRight, Rss } from 'lucide-react';
+import { Rss } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
-import { normalizeDashes } from '@/components/blog-markdown';
-import { ChangelogKindBadge } from '@/components/changelog-kind-badge';
-import { fetchChangelog, fetchChangelogSitemap, formatChangelogDate, formatMonth, groupByMonth } from '@/lib/changelog';
+import { routing } from '@/i18n/routing';
+import { ChangelogArchiveNav, ChangelogEntries } from '@/components/changelog-entries';
+import { fetchChangelog, fetchChangelogLayout } from '@/lib/changelog';
+import { CHANGELOG_PATH, pageLocales, seriesOnPage } from '@/lib/changelog-pages';
 import { publicPageMetadata, UNINDEXED_LOCALE } from '@/lib/seo';
-
-/** Locales with at least one entry written in them; elsewhere the list is all fallback text. */
-async function ownLocales(): Promise<string[]> {
-  return [...new Set((await fetchChangelogSitemap()).map((e) => e.locale))];
-}
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'changelog' });
-  const locales = await ownLocales();
-  const meta = publicPageMetadata({ locale, path: '/changelog', title: t('seoTitle'), description: t('lead'), locales: locales.length ? locales : [locale] });
+  const { rows, layout } = await fetchChangelogLayout();
+  const locales = pageLocales(rows, layout, CHANGELOG_PATH, routing.locales);
+  const meta = publicPageMetadata({ locale, path: CHANGELOG_PATH, title: t('seoTitle'), description: t('lead'), locales: locales.length ? locales : [locale] });
   return {
     ...meta,
-    // An empty changelog is a thin page; a language with no entry of its own only repeats another one.
+    // An empty changelog is a thin page; a language with no entry of its own here only repeats another one.
     ...(locales.includes(locale) ? {} : { robots: UNINDEXED_LOCALE }),
     alternates: { ...meta.alternates, types: { 'application/rss+xml': `/${locale}/changelog/rss.xml` } }
   };
 }
 
 /**
- * What shipped in Billanta, newest first and grouped by month. Entries live
- * in the backend (`changelog_entries`); a language without its own text for
- * an entry shows the Czech, Slovak or English one.
+ * What shipped in Billanta: the two newest quarters in full, grouped by
+ * month, older quarters on /changelog/<yyyy-qN> (lib/changelog-pages.ts).
+ * Entries live in the backend (`changelog_entries`); a language without its
+ * own text for an entry shows the Czech, Slovak or English one. Only
+ * published rows dated up to now come back from the API, which is how an
+ * entry about something not live yet stays off the page until it ships.
+ * No breadcrumb: Home > Changelog is two rungs.
  */
 export default async function ChangelogPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('changelog');
-  const groups = groupByMonth(await fetchChangelog(locale));
+  const [entries, { layout }] = await Promise.all([fetchChangelog(locale), fetchChangelogLayout()]);
 
   return (
     <section className="container max-w-3xl py-12 sm:py-16">
@@ -51,36 +52,8 @@ export default async function ChangelogPage({ params }: { params: Promise<{ loca
       </div>
       <p className="mt-3 max-w-2xl text-muted-foreground sm:text-lg">{t('lead')}</p>
 
-      {groups.length === 0 ? (
-        <p className="mt-8 rounded-xl border border-dashed border-border p-6 text-center text-sm text-muted-foreground">{t('empty')}</p>
-      ) : (
-        groups.map((g) => (
-          <section key={g.month} className="mt-10" aria-labelledby={`m-${g.month}`}>
-            <h2 id={`m-${g.month}`} className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-              {formatMonth(locale, g.month)}
-            </h2>
-            <ul className="mt-3 space-y-3">
-              {g.entries.map((e) => (
-                <li key={e.seriesKey}>
-                  <Link
-                    href={`/changelog/${e.slug}`}
-                    className="group block rounded-xl border border-border bg-card p-5 transition-colors hover:border-primary/40"
-                  >
-                    <span className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                      <ChangelogKindBadge kind={e.kind} label={t(`kind.${e.kind}`)} />
-                      <time dateTime={e.publishedAt}>{formatChangelogDate(locale, e.publishedAt)}</time>
-                    </span>
-                    <h3 lang={e.locale === locale ? undefined : e.locale} className="mt-2 flex items-start justify-between gap-2 text-lg font-bold leading-snug group-hover:text-primary">
-                      {normalizeDashes(e.title)}
-                      <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" aria-hidden="true" />
-                    </h3>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))
-      )}
+      <ChangelogEntries locale={locale} entries={entries} layout={layout} keys={seriesOnPage(layout, CHANGELOG_PATH)} />
+      <ChangelogArchiveNav locale={locale} layout={layout} current={CHANGELOG_PATH} />
 
       <p className="mt-12 rounded-xl border border-border bg-card p-5 text-sm text-muted-foreground">
         {t.rich('feedbackCta', {
