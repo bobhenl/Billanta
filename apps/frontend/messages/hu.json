@@ -16889,7 +16889,8 @@
         "hmrc": "A HM Revenue & Customs minden hónapra közzétesz egy árfolyamot, amellyel az egyesült királysági vállalkozások vám- és áfacélra átszámíthatják a devizás összegeket.",
         "rba": "A Reserve Bank of Australia minden munkanapon sydneyi idő szerint 16 órakor közzéteszi az ausztrál dollár tájékoztató árfolyamait.",
         "bank-of-canada": "A Bank of Canada minden munkanapon keleti idő (ET) szerint 16:30-ig közzéteszi minden deviza egyetlen napi átlagárfolyamát a kanadai dollárral szemben.",
-        "us-treasury": "Az amerikai pénzügyminisztérium (U.S. Treasury) negyedévente közzéteszi a beszámolási árfolyamokat. A szövetségi szervek ezeket használják, a vállalkozások pedig gyakran az amerikai beszámolóikhoz is."
+        "us-treasury": "Az amerikai pénzügyminisztérium (U.S. Treasury) negyedévente közzéteszi a beszámolási árfolyamokat. A szövetségi szervek ezeket használják, a vállalkozások pedig gyakran az amerikai beszámolóikhoz is.",
+        "estv": "A svájci adóhatóság (ESTV) napi árfolyamokat ad ki az áfához, ezeket a BAZG vámhivatal teszi közzé 7:00 körül. Egy lista a következő naptól érvényes, a pénteki a hétvégén és hétfőn is. A svájci és liechtensteini cégek ezzel számolják át a devizás számlákat."
       },
       "frequency": {
         "daily": "minden munkanapon közzétéve",

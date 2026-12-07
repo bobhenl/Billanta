@@ -16889,7 +16889,8 @@
         "hmrc": "HM Revenue & Customs publică un curs pentru fiecare lună, pe care firmele din Regatul Unit îl pot folosi pentru conversia sumelor în valută în scopuri vamale și de TVA.",
         "rba": "Reserve Bank of Australia publică cursuri orientative ale dolarului australian la ora 16:00, ora Sydney, în fiecare zi lucrătoare.",
         "bank-of-canada": "Bank of Canada publică în fiecare zi lucrătoare, până la ora 16:30 ET, un singur curs mediu zilnic pentru fiecare valută față de dolarul canadian.",
-        "us-treasury": "Trezoreria SUA publică în fiecare trimestru cursuri de schimb pentru raportare. Le folosesc agențiile federale, iar firmele le folosesc adesea și pentru raportările din SUA."
+        "us-treasury": "Trezoreria SUA publică în fiecare trimestru cursuri de schimb pentru raportare. Le folosesc agențiile federale, iar firmele le folosesc adesea și pentru raportările din SUA.",
+        "estv": "Administrația fiscală elvețiană (ESTV) stabilește cursuri zilnice pentru TVA, publicate de vama BAZG în jurul orei 07:00. O listă se aplică din ziua următoare, cea de vineri și în weekend și luni. Firmele din Elveția și Liechtenstein convertesc cu ea facturile în valută."
       },
       "frequency": {
         "daily": "publicat în fiecare zi lucrătoare",

@@ -16889,7 +16889,8 @@
         "hmrc": "HM Revenue & Customs publikuje kurs na każdy miesiąc. Firmy w Wielkiej Brytanii mogą według niego przeliczać kwoty w walutach obcych na potrzeby ceł i VAT.",
         "rba": "Reserve Bank of Australia publikuje orientacyjne kursy dolara australijskiego w każdy dzień roboczy o 16:00 czasu w Sydney.",
         "bank-of-canada": "Bank of Canada publikuje jeden dzienny kurs średni każdej waluty względem dolara kanadyjskiego, w każdy dzień roboczy do 16:30 ET.",
-        "us-treasury": "Departament Skarbu USA publikuje co kwartał kursy walut do celów sprawozdawczych. Korzystają z nich agencje federalne, a firmy często także w sprawozdawczości w USA."
+        "us-treasury": "Departament Skarbu USA publikuje co kwartał kursy walut do celów sprawozdawczych. Korzystają z nich agencje federalne, a firmy często także w sprawozdawczości w USA.",
+        "estv": "Szwajcarska administracja podatkowa (ESTV) ustala dzienne kursy do VAT, publikowane przez urząd celny BAZG około 7:00. Tabela obowiązuje od następnego dnia, piątkowa także w weekend i poniedziałek. Firmy ze Szwajcarii i Liechtensteinu przeliczają według niej faktury w walutach obcych."
       },
       "frequency": {
         "daily": "publikowane w każdy dzień roboczy",

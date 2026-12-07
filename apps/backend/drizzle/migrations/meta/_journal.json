@@ -925,6 +925,13 @@
       "when": 1793605300000,
       "tag": "0140_platform_buyer_checks",
       "breakpoints": true
+    },
+    {
+      "idx": 133,
+      "version": "7",
+      "when": 1793605400000,
+      "tag": "0143_estv_rate_mode",
+      "breakpoints": true
     }
   ]
 }

@@ -16889,7 +16889,8 @@
         "hmrc": "O HM Revenue & Customs publica uma taxa para cada mês, que as empresas do Reino Unido podem usar para converter montantes em moeda estrangeira para efeitos aduaneiros e de IVA.",
         "rba": "O Reserve Bank of Australia publica taxas indicativas do dólar australiano às 16h00, hora de Sydney, todos os dias úteis.",
         "bank-of-canada": "O Bank of Canada publica uma única taxa média diária para cada moeda face ao dólar canadiano, todos os dias úteis até às 16h30 ET.",
-        "us-treasury": "O Tesouro dos EUA (U.S. Treasury) publica taxas de câmbio para reporte todos os trimestres. As agências federais usam-nas; as empresas também as usam muitas vezes para reporte nos EUA."
+        "us-treasury": "O Tesouro dos EUA (U.S. Treasury) publica taxas de câmbio para reporte todos os trimestres. As agências federais usam-nas; as empresas também as usam muitas vezes para reporte nos EUA.",
+        "estv": "A Administração Federal de Contribuições da Suíça (ESTV) fixa taxas diárias para o IVA, publicadas pela alfândega BAZG por volta das 07:00. Cada lista vale a partir do dia seguinte; a de sexta-feira cobre também o fim de semana e a segunda-feira. Empresas da Suíça e do Liechtenstein usam-na para converter faturas em moeda estrangeira."
       },
       "frequency": {
         "daily": "publicada todos os dias úteis",

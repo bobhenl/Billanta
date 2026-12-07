@@ -16939,7 +16939,8 @@
         "hmrc": "HM Revenue & Customs publiceert voor elke maand een koers, waarmee Britse bedrijven bedragen in vreemde valuta mogen omrekenen voor douane en btw.",
         "rba": "De Reserve Bank of Australia publiceert elke werkdag om 16:00 uur Sydney-tijd indicatieve koersen voor de Australische dollar.",
         "bank-of-canada": "De Bank of Canada publiceert elke werkdag uiterlijk om 16:30 uur ET één gemiddelde dagkoers per valuta ten opzichte van de Canadese dollar.",
-        "us-treasury": "Het Amerikaanse ministerie van Financiën (U.S. Treasury) publiceert elk kwartaal wisselkoersen voor rapportage. Federale instanties gebruiken ze; bedrijven gebruiken ze vaak ook voor Amerikaanse rapportages."
+        "us-treasury": "Het Amerikaanse ministerie van Financiën (U.S. Treasury) publiceert elk kwartaal wisselkoersen voor rapportage. Federale instanties gebruiken ze; bedrijven gebruiken ze vaak ook voor Amerikaanse rapportages.",
+        "estv": "De Zwitserse belastingdienst (ESTV) stelt dagelijkse koersen voor de btw vast, gepubliceerd door de douane (BAZG) rond 07:00. Een lijst geldt vanaf de volgende dag; die van vrijdag ook in het weekend en op maandag. Zwitserse en Liechtensteinse bedrijven rekenen er facturen in vreemde valuta mee om."
       },
       "frequency": {
         "daily": "elke werkdag gepubliceerd",

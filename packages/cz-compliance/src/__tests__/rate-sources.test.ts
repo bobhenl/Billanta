@@ -148,6 +148,18 @@ describe('parsers', () => {
     expect(row(src('us-treasury').parse(json, '2026-08-01'), 'Euro Zone-Euro')?.quoted).toBe(0.851);
     expect(src('us-treasury').parse(json, null)?.date).toBe('2026-09-30');
   });
+
+  it('ESTV: Swiss date, units from <waehrung>, lowercase code attribute ignored', () => {
+    const dev = (code: string, unit: string, v: string) => `<devise code="${code}"><land_en>x</land_en><waehrung>${unit}</waehrung><kurs>${v}</kurs></devise>`;
+    const xml = `<?xml version="1.0"?><wechselkurse xmlns="https://www.backend-rates.bazg.admin.ch/xmldaily"><datum>04.12.2026</datum><zeit>07:00:04</zeit><gueltigkeit>05.12.2026,06.12.2026,07.12.2026</gueltigkeit>${dev('eur', '1 EUR', '0.93055')}${dev('jpy', '100 JPY', '0.55812')}${dev('xxx', 'n/a', '1')}</wechselkurse>`;
+    const l = src('estv').parse(xml, '2026-12-06');
+    expect(l?.date).toBe('2026-12-04');
+    expect(l?.rows.map((r) => r.code)).toEqual(['EUR', 'JPY']);
+    expect(row(l, 'EUR')).toMatchObject({ quoted: 0.93055, units: 1, perUnit: 0.93055 });
+    expect(row(l, 'JPY')!.perUnit).toBeCloseTo(0.0055812, 10);
+    expect(src('estv').parse(xml, '2026-12-03')).toBeNull();
+    expect(src('estv').request('2026-12-06').url).toBe('https://www.backend-rates.bazg.admin.ch/api/xmldaily?d=20261206&locale=en');
+  });
 });
 
 describe('fetchRateList', () => {
@@ -203,6 +215,9 @@ describe('homeRateSource', () => {
       USD: 'us-treasury',
     };
     for (const [home, id] of Object.entries(expected)) expect(homeRateSource(home)).toMatchObject({ spec: { id }, list: 'on_or_before', statutory: false });
+  });
+  it('takes the ESTV list published before the tax point for CHF (a list applies from the next day)', () => {
+    expect(homeRateSource('CHF')).toMatchObject({ spec: { id: 'estv' }, list: 'before', statutory: false });
   });
   it('leaves CZK, EUR and currencies without a source to the caller', () => {
     for (const home of ['CZK', 'EUR', 'NZD', 'SGD', 'HKD', 'XXX']) expect(homeRateSource(home)).toBeNull();

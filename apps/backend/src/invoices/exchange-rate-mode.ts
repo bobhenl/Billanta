@@ -56,12 +56,13 @@ const OFFICIAL_MODES = {
   rba: "rba_daily",
   "bank-of-canada": "boc_daily",
   "us-treasury": "ustreasury_quarterly",
+  estv: "estv_daily",
 } as const satisfies Record<Exclude<RateSourceId, "ecb">, string>;
 
 /**
  * Stored per document. `manual` = a rate typed by the user; `annual` only
  * on documents from the old setting. Keep in step with the
- * `invoices_exchange_rate_mode_check` constraint (migration 0138).
+ * `invoices_exchange_rate_mode_check` constraint (migrations 0138, 0143).
  */
 export const STORED_RATE_MODES = [
   "cnb_daily",
@@ -77,6 +78,7 @@ export const STORED_RATE_MODES = [
   "rba_daily",
   "boc_daily",
   "ustreasury_quarterly",
+  "estv_daily",
   "annual",
   "manual",
   "none",
