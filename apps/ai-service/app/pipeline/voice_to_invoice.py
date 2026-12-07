@@ -56,8 +56,14 @@ from app.pipeline.errors import (
     SubscriptionInactiveError,
     TranscriptionError,
 )
+from app.pipeline.country_pack import (
+    apply_country_rules,
+    build_pack_extraction_prompt,
+    build_pack_extraction_schema,
+)
 from app.pipeline.limits import SlidingWindowLimiter
 from app.pipeline.schemas import (
+    AiCountryContext,
     AresEnrichment,
     AresMatchStatus,
     Channel,
@@ -281,6 +287,14 @@ async def resolve_tenant(
         )
         if value
     }
+    # The country pack facts (languages, rates, buyer IDs). A malformed
+    # block falls back to the plain CZ/SK-style prompt instead of failing.
+    raw_context = body.get("aiContext") or body.get("ai_context")
+    if isinstance(raw_context, dict):
+        try:
+            extra["ai_context"] = AiCountryContext.model_validate(raw_context)
+        except ValidationError as exc:
+            logger.warning("resolve_tenant: ignoring malformed aiContext: %s", _validation_summary(exc))
     return TenantContext(tenant_id=tenant_id, **extra)
 
 
@@ -594,10 +608,20 @@ async def extract_invoice_data(
 
     country = tenant.country if tenant else "CZ"
     home_currency = tenant.home_currency if tenant else "CZK"
+    # CZ/SK (and backends that send no aiContext) keep the original prompt;
+    # every other country gets the pack's languages, rates and buyer IDs.
+    pack = tenant.pack if tenant else None
+    if pack is not None:
+        home_currency = pack.home_currency
+        system_prompt = build_pack_extraction_prompt(pack)
+        json_schema = build_pack_extraction_schema(EXTRACTION_JSON_SCHEMA, pack)
+    else:
+        system_prompt = build_extraction_system_prompt(country, home_currency)
+        json_schema = EXTRACTION_JSON_SCHEMA
 
     client = AsyncOpenAI(api_key=settings.openai_api_key)
     messages: list[dict] = [
-        {"role": "system", "content": build_extraction_system_prompt(country, home_currency)},
+        {"role": "system", "content": system_prompt},
         {"role": "user", "content": transcript},
     ]
 
@@ -612,7 +636,7 @@ async def extract_invoice_data(
                     "json_schema": {
                         "name": "extracted_invoice_draft",
                         "strict": True,
-                        "schema": EXTRACTION_JSON_SCHEMA,
+                        "schema": json_schema,
                     },
                 },
             )
@@ -626,7 +650,8 @@ async def extract_invoice_data(
             # CZK default, which is wrong for a Slovak tenant.
             if isinstance(data, dict) and not data.get("currency"):
                 data["currency"] = home_currency
-            return ExtractedInvoiceDraft.model_validate(data)
+            draft = ExtractedInvoiceDraft.model_validate(data)
+            return apply_country_rules(draft, pack) if pack is not None else draft
         except (json.JSONDecodeError, ValidationError) as exc:
             last_error = exc
             logger.warning(
@@ -662,6 +687,7 @@ async def extract_invoice_data(
 async def enrich_with_ares(
     draft: ExtractedInvoiceDraft,
     *,
+    tenant_id: str | None = None,
     settings: Settings | None = None,
 ) -> AresEnrichment:
     """Attempt to resolve/verify the counterparty against the ARES registry.
@@ -693,18 +719,24 @@ async def enrich_with_ares(
     If no IČO was extracted at all, enrichment is skipped outright
     (SKIPPED_NO_ICO) rather than attempting a name-search - the backend
     endpoint's contract is IČO-only for now.
+
+    `tenant_id` goes into the body: the backend reads a service call's
+    tenant from there, and without it the route has no company to act for.
     """
     if not draft.counterparty_ico:
         return AresEnrichment(status=AresMatchStatus.SKIPPED_NO_ICO)
 
     settings = settings or get_settings()
+    body_out: dict = {"ico": draft.counterparty_ico}
+    if tenant_id:
+        body_out["tenant_id"] = tenant_id
 
     try:
         async with httpx.AsyncClient(base_url=settings.backend_api_url, timeout=10.0) as client:
             response = await client.post(
                 "/api/v1/contacts/ares-lookup",
                 headers={"Authorization": f"Bearer {settings.backend_service_jwt}"},
-                json={"ico": draft.counterparty_ico},
+                json=body_out,
             )
     except httpx.HTTPError as exc:
         logger.warning("enrich_with_ares: request to backend failed: %s", exc)
@@ -748,6 +780,101 @@ async def enrich_with_ares(
     )
 
 
+async def lookup_buyer(
+    draft: ExtractedInvoiceDraft,
+    *,
+    tenant_id: str,
+    settings: Settings | None = None,
+) -> AresEnrichment:
+    """Step 7 for a company outside CZ / SK: find the customer through the
+    backend's `POST /api/v1/contacts/buyer-lookup`, which tries the company's
+    own contacts first and then the register its country pack names (VIES for
+    an EU VAT ID, Companies House, Zefix, GLEIF, or ARES for a CZ/SK buyer).
+
+    Same outcome mapping as enrich_with_ares(): 404 NOT_FOUND, 409 AMBIGUOUS,
+    other failures LOOKUP_FAILED; no ID at all is SKIPPED_NO_ICO. VAT-payer
+    status is never asserted.
+    """
+    if not draft.counterparty_ico and not draft.counterparty_vat_id:
+        return AresEnrichment(status=AresMatchStatus.SKIPPED_NO_ICO)
+
+    settings = settings or get_settings()
+    payload: dict = {"tenant_id": tenant_id}
+    for key, value in (
+        ("company_id", draft.counterparty_ico),
+        ("vat_id", draft.counterparty_vat_id),
+        ("country", draft.counterparty_country),
+        ("name", draft.counterparty_name_raw),
+    ):
+        if value:
+            payload[key] = value
+
+    try:
+        async with httpx.AsyncClient(base_url=settings.backend_api_url, timeout=10.0) as client:
+            response = await client.post(
+                "/api/v1/contacts/buyer-lookup",
+                headers={"Authorization": f"Bearer {settings.backend_service_jwt}"},
+                json=payload,
+            )
+    except httpx.HTTPError as exc:
+        logger.warning("lookup_buyer: request to backend failed: %s", type(exc).__name__)
+        return AresEnrichment(status=AresMatchStatus.LOOKUP_FAILED)
+
+    if response.status_code == 404:
+        return AresEnrichment(status=AresMatchStatus.NOT_FOUND)
+    if response.status_code == 409:
+        return AresEnrichment(status=AresMatchStatus.AMBIGUOUS)
+    if response.status_code >= 400:
+        logger.warning("lookup_buyer: backend returned %s", response.status_code)
+        return AresEnrichment(status=AresMatchStatus.LOOKUP_FAILED)
+    try:
+        body = response.json()
+    except ValueError:
+        logger.warning("lookup_buyer: backend returned a non-JSON body")
+        return AresEnrichment(status=AresMatchStatus.LOOKUP_FAILED)
+
+    return AresEnrichment(
+        status=AresMatchStatus.MATCHED,
+        matched_ico=body.get("company_id") or draft.counterparty_ico,
+        matched_legal_name=body.get("legal_name"),
+        matched_vat_id=body.get("vat_id") or draft.counterparty_vat_id,
+        matched_country=body.get("country") or draft.counterparty_country,
+        is_vat_payer=None,
+        confidence=1.0,
+    )
+
+
+async def enrich_buyer(
+    draft: ExtractedInvoiceDraft,
+    tenant: TenantContext,
+    *,
+    settings: Settings | None = None,
+) -> AresEnrichment:
+    """ARES for CZ/SK companies (unchanged), the pack's lookup for the rest."""
+    if tenant.pack is not None:
+        return await lookup_buyer(draft, tenant_id=tenant.tenant_id, settings=settings)
+    return await enrich_with_ares(draft, tenant_id=tenant.tenant_id, settings=settings)
+
+
+# Keys only the country-pack flow fills; left out of the payload when empty
+# so a CZ/SK draft is posted exactly as before.
+_PACK_ONLY_KEYS = {
+    "extracted_data": ("counterparty_vat_id", "counterparty_country", "reverse_charge_mentioned"),
+    "ares_enrichment": ("matched_vat_id", "matched_country"),
+}
+
+
+def _draft_payload_json(payload: DraftInvoicePayload) -> dict:
+    data = payload.model_dump(mode="json")
+    for section, keys in _PACK_ONLY_KEYS.items():
+        part = data.get(section)
+        if isinstance(part, dict):
+            for key in keys:
+                if part.get(key) is None:
+                    part.pop(key, None)
+    return data
+
+
 # ---------------------------------------------------------------------------
 # Step 8: Draft creation (never auto-finalize)
 # ---------------------------------------------------------------------------
@@ -788,7 +915,7 @@ async def create_draft_invoice(
         response = await client.post(
             "/api/v1/invoices/drafts",
             headers={"Authorization": f"Bearer {settings.backend_service_jwt}"},
-            json=payload.model_dump(mode="json"),
+            json=_draft_payload_json(payload),
         )
     return response
 
@@ -846,7 +973,7 @@ async def orchestrate(
     # silently failing).
     needs_attention = False
     try:
-        ares_enrichment = await enrich_with_ares(extracted, settings=settings)
+        ares_enrichment = await enrich_buyer(extracted, tenant, settings=settings)
         if ares_enrichment.status in (
             AresMatchStatus.NOT_FOUND,
             AresMatchStatus.AMBIGUOUS,

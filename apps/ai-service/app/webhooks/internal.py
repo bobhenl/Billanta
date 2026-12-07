@@ -25,7 +25,12 @@ logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/internal", tags=["internal"])
 
-LANGUAGES = {"cs", "sk", "en"}
+# Whisper language hints for the dashboard locales and the country packs'
+# document languages; anything else is left to auto-detection.
+LANGUAGES = {
+    "cs", "sk", "en", "de", "fr", "it", "es", "pt", "nl", "pl", "hu", "ro", "uk",
+    "sv", "da", "fi", "no", "nn", "et", "lv", "lt", "sl", "hr", "bg", "el", "mt",
+}
 
 
 def _verify_internal_token(received: str | None) -> None:

@@ -5489,7 +5489,9 @@
       "usingOwn": "Met je eigen API-sleutel",
       "usingPlatform": "Met Billanta AI",
       "unavailable": "Vooraf invullen met AI staat niet aan.",
-      "setup": "AI instellen"
+      "setup": "AI instellen",
+      "hintGeneric": "Typ of dicteer de factuur in je eigen woorden, bijv. „factuur voor Müller GmbH, btw-nummer DE123456789, 3 uur advies à 150, betaling binnen 14 dagen”. AI vult de klant in (gecontroleerd in het handelsregister of in VIES waar mogelijk), de regels, het btw-tarief en de vervaldatum. Er wordt niets opgeslagen tot je het formulier controleert en opslaat.",
+      "placeholderGeneric": "bijv. factuur Smith Ltd, 2× training à 450, betaling binnen 30 dagen"
     },
     "customer": {
       "draftWithout": "Je kunt de klant later toevoegen. Een concept kan zonder klant worden opgeslagen, en je kunt de klant een link sturen om zelf de gegevens in te vullen.",

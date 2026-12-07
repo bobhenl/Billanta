@@ -5489,7 +5489,9 @@
       "usingOwn": "Se folosește cheia dumneavoastră API",
       "usingPlatform": "Se folosește Billanta AI",
       "unavailable": "Precompletarea cu AI nu este activată.",
-      "setup": "Configurați AI"
+      "setup": "Configurați AI",
+      "hintGeneric": "Scrieți sau dictați factura cu propriile cuvinte, de ex. „factură pentru Müller GmbH, cod TVA DE123456789, 3 ore de consultanță la 150, scadență 14 zile”. AI completează clientul (verificat în registrul firmelor sau în VIES, unde se poate), articolele, cota de TVA și scadența. Nimic nu se salvează până nu verificați și salvați formularul.",
+      "placeholderGeneric": "de ex. factură Smith Ltd, 2× instruire la 450, scadență 30 de zile"
     },
     "customer": {
       "draftWithout": "Puteți adăuga clientul mai târziu. O ciornă poate fi salvată și fără el, iar clientului îi puteți trimite un link ca să își completeze datele.",

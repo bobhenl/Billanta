@@ -17,7 +17,7 @@ import { guardPath } from "./role-access.guard";
  * input, and it names its tenant in the body, so a leaked token must not
  * reach exports, contacts or issuing for an arbitrary tenant.
  */
-const AI_SERVICE_ROUTES = new Set(["POST v1/invoices/drafts", "POST v1/contacts/ares-lookup"]);
+const AI_SERVICE_ROUTES = new Set(["POST v1/invoices/drafts", "POST v1/contacts/ares-lookup", "POST v1/contacts/buyer-lookup"]);
 
 export function aiServiceMayCall(method: string, rawUrl: string): boolean {
   return AI_SERVICE_ROUTES.has(`${method.toUpperCase()} ${guardPath(rawUrl)}`);

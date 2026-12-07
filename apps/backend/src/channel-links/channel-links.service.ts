@@ -3,6 +3,7 @@ import { and, count, desc, eq, isNull, lt } from "drizzle-orm";
 import { randomBytes } from "node:crypto";
 import { channelLinks } from "../../drizzle/schema";
 import * as schema from "../../drizzle/schema";
+import { aiCountryContext, type AiCountryContext } from "../ai/ai-country-context";
 import { DbService } from "../db/db.service";
 import { drizzleTx } from "../db/drizzle-tx";
 import type { ActivateChannelLinkDto } from "./dto/activate-channel-link.dto";
@@ -54,7 +55,7 @@ export class ChannelLinksService {
    * `TenantContextMiddleware` in `AppModule.configure` for exactly this
    * reason, so `req.tenantDb` would never even be populated here.
    */
-  async verify(dto: VerifyChannelLinkDto): Promise<{ tenantId: string; country: string; homeCurrency: string; subscriptionActive: boolean }> {
+  async verify(dto: VerifyChannelLinkDto): Promise<{ tenantId: string; country: string; homeCurrency: string; subscriptionActive: boolean; aiContext: AiCountryContext }> {
     const [link] = await this.dbService.db
       .select({ tenantId: channelLinks.tenantId, isActive: channelLinks.isActive })
       .from(channelLinks)
@@ -75,13 +76,21 @@ export class ChannelLinksService {
 
     // `tenants` keeps FORCE RLS, so its row is read inside a transaction
     // scoped to the tenant the link just resolved to. The AI service uses
-    // country and currency as prompt defaults, and the subscription status
+    // country and currency as prompt defaults (aiContext: the pack's
+    // languages, rates and buyer IDs), and the subscription status
     // to stop before paying for Whisper and GPT; the drafts route checks the
     // same rule again.
     const tenant = await this.dbService.sql.begin(async (tx) => {
       await tx`SELECT set_config('app.current_tenant_id', ${link.tenantId}, true)`;
       const [row] = await drizzleTx(tx, schema)
-        .select({ country: schema.tenants.country, homeCurrency: schema.tenants.homeCurrency, status: schema.tenants.subscriptionStatus })
+        .select({
+          country: schema.tenants.country,
+          homeCurrency: schema.tenants.homeCurrency,
+          status: schema.tenants.subscriptionStatus,
+          defaultLocale: schema.tenants.defaultLocale,
+          vatStatus: schema.tenants.vatStatus,
+          dicVatPayer: schema.tenants.dicVatPayer,
+        })
         .from(schema.tenants)
         .where(eq(schema.tenants.id, link.tenantId))
         .limit(1);
@@ -92,7 +101,8 @@ export class ChannelLinksService {
       tenantId: link.tenantId,
       country: tenant?.country ?? "CZ",
       homeCurrency: tenant?.homeCurrency ?? "CZK",
-      subscriptionActive: tenant?.status === "active" || tenant?.status === "trialing"
+      subscriptionActive: tenant?.status === "active" || tenant?.status === "trialing",
+      aiContext: aiCountryContext(tenant, new Date().toISOString().slice(0, 10)),
     };
   }
 

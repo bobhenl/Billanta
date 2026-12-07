@@ -27,6 +27,9 @@ import { packFor, upgradeFor } from "../billing/plans";
 import { remaining, usageLimit, usagePeriod } from "../billing/usage";
 import { consumeWithPacks, packBalances, readUsage, refundSpent } from "../billing/usage.repository";
 import { assertPlainFile } from "../vault/sealed-files";
+import { aiCountryContext, type AiCountryContext } from "./ai-country-context";
+import { applyPackRules, packContextLine, packSuggestionSchema, packSystemPrompt } from "./ai-pack-prompt";
+import { lookupBuyer } from "./buyer-lookup";
 
 type TenantDb = PostgresJsDatabase<typeof schema>;
 type AiMode = (typeof schema.aiModeEnum.enumValues)[number];
@@ -67,7 +70,13 @@ const InvoiceSuggestionSchema = z.object({
   due_in_days: z.number().nullable().describe("Payment term in days if stated (e.g. 'splatnost 14 dní' -> 14), else null"),
   issue_date: z.string().nullable().describe("Issue date as YYYY-MM-DD if stated, else null"),
 });
-export type InvoiceSuggestion = z.infer<typeof InvoiceSuggestionSchema>;
+/** CZ / SK fill the original fields; a pack country also the buyer's VAT ID, country and the reverse-charge flag. */
+export type InvoiceSuggestion = Omit<z.infer<typeof InvoiceSuggestionSchema>, "currency"> & {
+  // A pack company's list holds more than the CZ / SK five (its home currency first).
+  currency: string;
+  customer: { vat_id?: string | null; country?: string | null };
+  reverse_charge?: boolean;
+};
 
 export interface InvoiceSuggestionResult {
   suggestion: InvoiceSuggestion;
@@ -84,8 +93,12 @@ Amounts: numbers only, no currency symbols; unit prices exclude VAT unless the t
 Default currency is CZK unless the text indicates another (e.g. "€", "eur").
 The person reviews every field before anything is saved, so leaving a field empty is always better than guessing.`;
 
-/** What the model reads off a received invoice / receipt (photo or PDF). */
-const ReceiptSchema = z.object({
+/**
+ * What the model reads off a received invoice / receipt (photo or PDF). The
+ * currency list is the company's: home currency plus the invoice currencies
+ * (CZK/EUR/USD/GBP/PLN for a Czech company, as before; CHF first for a Swiss one).
+ */
+const receiptSchema = (currencies: [string, ...string[]]) => z.object({
   supplier: z.object({
     name: z.string().nullable().describe("Supplier (seller) company or person name, else null"),
     ico: z.string().nullable().describe("Supplier's 8-digit IČO if printed, else null"),
@@ -100,7 +113,7 @@ const ReceiptSchema = z.object({
     .number()
     .nullable()
     .describe("The main VAT percent (21, 12, 0); when several rates appear, the one covering most of the total; else null"),
-  currency: z.enum(["CZK", "EUR", "USD", "GBP", "PLN"]),
+  currency: z.enum(currencies),
   description: z.string().nullable().describe("A short Czech description of what was bought (max ~80 chars)"),
   category: z
     .enum(["material", "services", "software", "travel", "fuel", "office", "telecom", "rent", "marketing", "other"])
@@ -108,7 +121,7 @@ const ReceiptSchema = z.object({
     .describe("Best-fitting expense category, else null"),
   already_paid: z.boolean().describe("True for a till receipt or a document marked as paid (\"uhrazeno\", card payment)"),
 });
-export type ReceiptSuggestion = z.infer<typeof ReceiptSchema>;
+export type ReceiptSuggestion = z.infer<ReturnType<typeof receiptSchema>>;
 
 const RECEIPT_PROMPT = `You read a received invoice or receipt (Czech, Slovak or other) from a photo or PDF and extract fields for an expense record in a Czech/Slovak invoicing app.
 The SUPPLIER is the business that issued the document (dodavatel / prodávající), not the customer (odběratel).
@@ -196,31 +209,55 @@ export class AiService {
     const refund = await this.spendCredit(db, tenant);
 
     const today = new Date().toISOString().slice(0, 10);
-    const context = `Today is ${today}. The issuing business is ${tenant.dicVatPayer ? "a VAT payer" : "NOT a VAT payer, so vat_rate must be null"}.`;
+    const ctx = aiCountryContext(tenant, today);
 
     let parsed: InvoiceSuggestion | null;
     try {
-      const response = await client.beta.messages.parse({
-        model: MODEL,
-        max_tokens: 16000,
-        betas: ["server-side-fallback-2026-07-01"],
-        fallbacks: "default",
-        output_config: { effort: "low", format: betaZodOutputFormat(InvoiceSuggestionSchema) },
-        system: SYSTEM_PROMPT,
-        messages: [{ role: "user", content: `${context}\n\n<invoice_description>\n${input}\n</invoice_description>` }],
-      });
-      if (response.stop_reason === "refusal") {
-        throw new UnprocessableEntityException({ error: "ai_refused" });
-      }
-      parsed = response.parsed_output;
-      if (!parsed) throw new UnprocessableEntityException({ error: "ai_unparseable" });
+      parsed = ctx.legacy ? await this.parseLegacySuggestion(client, tenant.dicVatPayer, today, input) : await this.parsePackSuggestion(client, ctx, today, input);
     } catch (error) {
       await refund();
       throw mapAnthropicError(error, tenant.aiMode);
     }
 
-    const { contact, ares } = await this.matchCustomer(db, parsed.customer);
+    const { contact, ares } = ctx.legacy ? await this.matchCustomer(db, parsed.customer) : await this.matchPackCustomer(db, parsed.customer, ctx);
     return { suggestion: parsed, contact, ares };
+  }
+
+  /** CZ / SK: the original prompt and schema, unchanged. */
+  private async parseLegacySuggestion(client: Anthropic, vatPayer: boolean, today: string, input: string): Promise<InvoiceSuggestion> {
+    const context = `Today is ${today}. The issuing business is ${vatPayer ? "a VAT payer" : "NOT a VAT payer, so vat_rate must be null"}.`;
+    const response = await client.beta.messages.parse({
+      model: MODEL,
+      max_tokens: 16000,
+      betas: ["server-side-fallback-2026-07-01"],
+      fallbacks: "default",
+      output_config: { effort: "low", format: betaZodOutputFormat(InvoiceSuggestionSchema) },
+      system: SYSTEM_PROMPT,
+      messages: [{ role: "user", content: `${context}\n\n<invoice_description>\n${input}\n</invoice_description>` }],
+    });
+    if (response.stop_reason === "refusal") {
+      throw new UnprocessableEntityException({ error: "ai_refused" });
+    }
+    if (!response.parsed_output) throw new UnprocessableEntityException({ error: "ai_unparseable" });
+    return response.parsed_output;
+  }
+
+  /** Any other country: the pack's languages, rates, IDs and currencies, then held to the pack. */
+  private async parsePackSuggestion(client: Anthropic, ctx: AiCountryContext, today: string, input: string): Promise<InvoiceSuggestion> {
+    const response = await client.beta.messages.parse({
+      model: MODEL,
+      max_tokens: 16000,
+      betas: ["server-side-fallback-2026-07-01"],
+      fallbacks: "default",
+      output_config: { effort: "low", format: betaZodOutputFormat(packSuggestionSchema(ctx)) },
+      system: packSystemPrompt(ctx),
+      messages: [{ role: "user", content: `${packContextLine(ctx, today)}\n\n<invoice_description>\n${input}\n</invoice_description>` }],
+    });
+    if (response.stop_reason === "refusal") {
+      throw new UnprocessableEntityException({ error: "ai_refused" });
+    }
+    if (!response.parsed_output) throw new UnprocessableEntityException({ error: "ai_unparseable" });
+    return applyPackRules(response.parsed_output, ctx);
   }
 
   /**
@@ -286,6 +323,7 @@ export class AiService {
       file.mediaType === "application/pdf"
         ? ({ type: "document", source: { type: "base64", media_type: "application/pdf", data } } as const)
         : ({ type: "image", source: { type: "base64", media_type: file.mediaType, data } } as const);
+    const today = new Date().toISOString().slice(0, 10);
 
     let parsed: ReceiptSuggestion | null;
     try {
@@ -294,12 +332,12 @@ export class AiService {
         max_tokens: 16000,
         betas: ["server-side-fallback-2026-07-01"],
         fallbacks: "default",
-        output_config: { effort: "low", format: betaZodOutputFormat(ReceiptSchema) },
+        output_config: { effort: "low", format: betaZodOutputFormat(receiptSchema(aiCountryContext(tenant, today).currencies)) },
         system: RECEIPT_PROMPT,
         messages: [
           {
             role: "user",
-            content: [source, { type: "text", text: `Today is ${new Date().toISOString().slice(0, 10)}. Extract the expense fields.` }],
+            content: [source, { type: "text", text: `Today is ${today}. Extract the expense fields.` }],
           },
         ],
       });
@@ -336,6 +374,18 @@ export class AiService {
       }
     }
     return { contact: null, ares: null };
+  }
+
+  /** A pack country's buyer: saved contact by ID or name, then VIES or the buyer country's register by ID. */
+  private async matchPackCustomer(db: TenantDb, customer: InvoiceSuggestion["customer"], ctx: AiCountryContext) {
+    const found = await lookupBuyer(
+      db,
+      this.contactsService,
+      { companyId: customer.ico, vatId: customer.vat_id, country: customer.country, name: customer.name },
+      ctx.country,
+    );
+    if (found.status !== "matched") return { contact: null, ares: null };
+    return found.contact ? { contact: found.contact, ares: null } : { contact: null, ares: found.prefill };
   }
 
   private clientFor(mode: AiMode, encrypted: string | null, extra: ProviderOptions = {}): Anthropic {

@@ -5489,7 +5489,9 @@
       "usingOwn": "Using your API key",
       "usingPlatform": "Using Billanta AI",
       "unavailable": "AI pre-fill is not turned on.",
-      "setup": "Set up AI"
+      "setup": "Set up AI",
+      "hintGeneric": "Type or dictate the invoice in your own words, e.g. “invoice for Müller GmbH, VAT ID DE123456789, 3 hours of consulting at 150, due in 14 days”. AI fills in the customer (checked in the company register or VIES where possible), items, VAT rate and due date. Nothing is saved until you review and save the form.",
+      "placeholderGeneric": "e.g. invoice Smith Ltd, 2× training at 450, due in 30 days"
     },
     "customer": {
       "draftWithout": "You can add the customer later. A draft can be saved without one, and you can send them a link to fill in their details.",
