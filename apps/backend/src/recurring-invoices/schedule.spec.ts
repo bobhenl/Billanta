@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { advanceNextRunDate, isTemplateDue } from "./schedule";
+import { advanceNextRunDate, autoIssueSkip, firstRunOnOrAfter, isScheduleEnded, isTemplateDue, scheduleStatus } from "./schedule";
+
+const d = (iso: string) => new Date(`${iso}T00:00:00.000Z`);
+const ymd = (date: Date) => date.toISOString().slice(0, 10);
 
 describe("advanceNextRunDate", () => {
   it("advances weekly by 7 x intervalCount days", () => {
@@ -44,17 +47,28 @@ describe("advanceNextRunDate", () => {
     );
   });
 
-  it("handles a leap-year Feb 29 advanced by one year landing on a non-leap year", () => {
-    // 2028 is a leap year (Feb 29 exists); 2029 is not, so native Date
-    // rolls Feb 29 2028 + 1 year over into Mar 1 2029 — documented, not a bug.
-    const result = advanceNextRunDate(new Date("2028-02-29T00:00:00.000Z"), "yearly", 1);
-    expect(result.toISOString()).toBe("2029-03-01T00:00:00.000Z");
+  it("clamps Feb 29 + 1 year to Feb 28 in a non-leap year", () => {
+    expect(ymd(advanceNextRunDate(d("2028-02-29"), "yearly", 1))).toBe("2029-02-28");
   });
 
-  it("documents native month-overflow when the target month is shorter (Jan 31 + 1 month)", () => {
-    const result = advanceNextRunDate(new Date("2026-01-31T00:00:00.000Z"), "monthly", 1);
-    // Non-leap 2026: Feb has 28 days, so Jan 31 + 1 month rolls into March.
-    expect(result.getUTCMonth()).toBe(2); // March, 0-indexed
+  it("runs a schedule started on the 31st on the last day of shorter months, then on the 31st again", () => {
+    const dates: string[] = [];
+    let next = d("2026-01-31");
+    for (let i = 0; i < 4; i++) {
+      next = advanceNextRunDate(next, "monthly", 1, 31);
+      dates.push(ymd(next));
+    }
+    expect(dates).toEqual(["2026-02-28", "2026-03-31", "2026-04-30", "2026-05-31"]);
+  });
+
+  it("clamps to Feb 29 in a leap year and keeps the anchor for quarters", () => {
+    expect(ymd(advanceNextRunDate(d("2028-01-31"), "monthly", 1, 31))).toBe("2028-02-29");
+    expect(ymd(advanceNextRunDate(d("2026-11-30"), "quarterly", 1, 31))).toBe("2027-02-28");
+    expect(ymd(advanceNextRunDate(d("2027-02-28"), "quarterly", 1, 31))).toBe("2027-05-31");
+  });
+
+  it("uses the day of the given date when there is no anchor", () => {
+    expect(ymd(advanceNextRunDate(d("2026-01-31"), "monthly", 1))).toBe("2026-02-28");
   });
 
   it("does not mutate the input date", () => {
@@ -115,5 +129,65 @@ describe("isTemplateDue", () => {
     const due = templates.filter((t) => isTemplateDue(t, asOf)).map((t) => t.id);
 
     expect(due).toEqual(["a", "d"]);
+  });
+});
+
+describe("schedule end", () => {
+  it("ends when the run count is used up", () => {
+    expect(isScheduleEnded({ isActive: true, nextRunDate: d("2026-05-01"), maxRuns: 3, runsCount: 3 })).toBe(true);
+    expect(isScheduleEnded({ isActive: true, nextRunDate: d("2026-05-01"), maxRuns: 3, runsCount: 2 })).toBe(false);
+  });
+
+  it("ends when the next run falls after the end date, the end day itself still runs", () => {
+    expect(isScheduleEnded({ isActive: true, nextRunDate: d("2026-06-01"), endDate: d("2026-05-31") })).toBe(true);
+    expect(isScheduleEnded({ isActive: true, nextRunDate: d("2026-05-31"), endDate: d("2026-05-31") })).toBe(false);
+  });
+
+  it("is never due once ended or deleted, even when the date has come", () => {
+    const asOf = d("2026-06-01");
+    expect(isTemplateDue({ isActive: true, nextRunDate: d("2026-06-01"), maxRuns: 1, runsCount: 1 }, asOf)).toBe(false);
+    expect(isTemplateDue({ isActive: true, nextRunDate: d("2026-06-01"), endDate: d("2026-05-01") }, asOf)).toBe(false);
+    expect(isTemplateDue({ isActive: true, nextRunDate: d("2026-06-01"), deletedAt: d("2026-05-02") }, asOf)).toBe(false);
+  });
+
+  it("tells active, paused and ended apart", () => {
+    expect(scheduleStatus({ isActive: true, nextRunDate: d("2026-06-01") })).toBe("active");
+    expect(scheduleStatus({ isActive: false, nextRunDate: d("2026-06-01") })).toBe("paused");
+    expect(scheduleStatus({ isActive: false, nextRunDate: d("2026-06-01"), maxRuns: 2, runsCount: 2 })).toBe("ended");
+  });
+});
+
+describe("firstRunOnOrAfter", () => {
+  it("skips the periods missed while paused and keeps the anchor day", () => {
+    const { date, skipped } = firstRunOnOrAfter(d("2026-01-31"), d("2026-04-10"), "monthly", 1, 31);
+    expect(ymd(date)).toBe("2026-04-30");
+    expect(skipped).toBe(3);
+  });
+
+  it("keeps a date that is today or later", () => {
+    expect(ymd(firstRunOnOrAfter(d("2026-04-10"), d("2026-04-10"), "weekly", 1, 10).date)).toBe("2026-04-10");
+    expect(firstRunOnOrAfter(d("2026-05-01"), d("2026-04-10"), "monthly", 1, 1).skipped).toBe(0);
+  });
+});
+
+describe("autoIssueSkip", () => {
+  const ok = { subscriptionStatus: "active", issuerAllowed: true, contactEmail: "a@b.cz", emailSealed: false, documentSealed: false };
+
+  it("issues with an active or trialing subscription, an allowed issuer and an e-mail", () => {
+    expect(autoIssueSkip(ok)).toBeNull();
+    expect(autoIssueSkip({ ...ok, subscriptionStatus: "trialing" })).toBeNull();
+  });
+
+  it("skips when the plan lapsed", () => {
+    expect(autoIssueSkip({ ...ok, subscriptionStatus: "past_due" })).toBe("plan_lapsed");
+    expect(autoIssueSkip({ ...ok, subscriptionStatus: "canceled" })).toBe("plan_lapsed");
+  });
+
+  it("skips without an e-mail, an allowed issuer or a readable document", () => {
+    expect(autoIssueSkip({ ...ok, contactEmail: " " })).toBe("no_email");
+    expect(autoIssueSkip({ ...ok, contactEmail: null })).toBe("no_email");
+    expect(autoIssueSkip({ ...ok, emailSealed: true })).toBe("email_sealed");
+    expect(autoIssueSkip({ ...ok, issuerAllowed: false })).toBe("no_issuer");
+    expect(autoIssueSkip({ ...ok, documentSealed: true })).toBe("sealed");
   });
 });

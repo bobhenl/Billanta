@@ -946,6 +946,13 @@
       "when": 1793605600000,
       "tag": "0145_holiday_region",
       "breakpoints": true
+    },
+    {
+      "idx": 136,
+      "version": "7",
+      "when": 1793605700000,
+      "tag": "0146_recurring_auto_issue",
+      "breakpoints": true
     }
   ]
 }

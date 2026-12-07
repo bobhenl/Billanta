@@ -148,6 +148,7 @@ export class DemoSeedService {
           tenantId,
           contactId: contactId(r.contactKey),
           frequency: r.frequency,
+          startDate: r.nextRunDate,
           nextRunDate: r.nextRunDate,
           currency: r.currency,
           lineItemsSnapshot: r.lines,

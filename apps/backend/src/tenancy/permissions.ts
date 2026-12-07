@@ -318,7 +318,8 @@ export function requirementFor(method: string, path: string, body?: unknown): Re
   } else if (area === "reports" && (EXPORT_FILE.test(path) || write)) {
     req.actions.push("reports.export");
   } else if (area === "recurring" && write) {
-    // Every run makes an invoice draft.
+    // Every run makes an invoice. The "issue and e-mail automatically" mode
+    // also needs invoices.issue and invoices.send (RecurringInvoicesService).
     req.actions.push("invoices.create");
   } else if (area === "projects" && write && path === "v1/time-entries/invoice") {
     req.actions.push("invoices.create");
