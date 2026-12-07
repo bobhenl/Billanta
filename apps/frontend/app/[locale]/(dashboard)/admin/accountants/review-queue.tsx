@@ -5,6 +5,7 @@ import { Check, Loader2, X } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/navigation';
 import { buttonClass, inputClass } from '@/components/modal';
+import { useStepUp } from '@/components/step-up';
 import { toast } from '@/components/toaster';
 import { formatDate } from '@/lib/invoice-ui';
 import { cn } from '@/lib/utils';
@@ -57,10 +58,13 @@ function ListingCard({ listing: l }: { listing: ReviewListing }) {
   // Asked for the partner tier too: by default the listing decision covers both.
   const [withPartner, setWithPartner] = useState(l.partner_status === 'pending');
   const [pending, startTransition] = useTransition();
+  // Approving puts a listing on the public directory, so it asks for a fresh 2FA/password check.
+  const { withStepUp, stepUpDialog } = useStepUp();
 
   const review = (status: 'approved' | 'rejected') =>
     startTransition(async () => {
-      const result = await reviewListing(l.id, status, note.trim() || null, l.updated_at, withPartner && l.partner_status === 'pending');
+      const result = await withStepUp(() => reviewListing(l.id, status, note.trim() || null, l.updated_at, withPartner && l.partner_status === 'pending'));
+      if (!result) return;
       if (result.ok) toast({ text: t(status === 'approved' ? 'approved' : 'rejected'), tone: 'ok' });
       else toast({ text: result.error === 'listing_changed' ? t('changed') : `${t('failed')}: ${result.error}`, tone: 'err' });
       router.refresh();
@@ -68,7 +72,8 @@ function ListingCard({ listing: l }: { listing: ReviewListing }) {
 
   const decidePartner = (status: 'approved' | 'rejected') =>
     startTransition(async () => {
-      const result = await reviewPartner(l.tenant_id, status, note.trim() || null);
+      const result = await withStepUp(() => reviewPartner(l.tenant_id, status, note.trim() || null));
+      if (!result) return;
       if (result.ok) toast({ text: t(status === 'approved' ? 'partner.approvedToast' : 'partner.rejectedToast'), tone: 'ok' });
       else toast({ text: result.error === 'partner_not_reviewable' ? t('partner.notReviewable') : `${t('failed')}: ${result.error}`, tone: 'err' });
       router.refresh();
@@ -165,6 +170,7 @@ function ListingCard({ listing: l }: { listing: ReviewListing }) {
           )}
         </div>
       )}
+      {stepUpDialog}
     </li>
   );
 }

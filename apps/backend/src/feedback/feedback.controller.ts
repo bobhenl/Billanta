@@ -1,10 +1,11 @@
-import { Body, Controller, Delete, Get, HttpCode, Param, ParseUUIDPipe, Post, Put, Query, Req, UseGuards } from "@nestjs/common";
+import { Body, Controller, Delete, Get, HttpCode, Logger, Param, ParseUUIDPipe, Post, Put, Query, Req, UseGuards } from "@nestjs/common";
 import { ApiBearerAuth, ApiOperation, ApiTags } from "@nestjs/swagger";
 import { createZodDto } from "nestjs-zod";
 import { z } from "zod";
 import { FEEDBACK_REVIEWS } from "../../drizzle/schema";
 import { JwtAuthGuard } from "../auth/jwt-auth.guard";
-import { PlatformAdminGuard } from "../partners/platform-admin.guard";
+import { assertStepUp } from "../auth/step-up";
+import { HiddenPlatformAdminGuard } from "../partners/platform-admin.guard";
 import type { TenantScopedRequest } from "../tenancy/tenant-context.middleware";
 import {
   feedbackEmailsSchema,
@@ -84,13 +85,24 @@ export class MeFeedbackController {
   }
 }
 
-/** Moderation for Billanta staff (`PLATFORM_ADMIN_EMAILS`). */
+/**
+ * Moderation for Billanta staff (`PLATFORM_ADMIN_EMAILS`). Anyone else gets
+ * a 404. Each change needs a fresh step-up and is written to the app log
+ * (audit_log is per company; feedback is not).
+ */
 @ApiTags("admin-feedback")
 @ApiBearerAuth()
-@UseGuards(JwtAuthGuard, PlatformAdminGuard)
+@UseGuards(JwtAuthGuard, HiddenPlatformAdminGuard)
 @Controller("v1/admin/feedback")
 export class AdminFeedbackController {
+  private readonly logger = new Logger(AdminFeedbackController.name);
+
   constructor(private readonly feedback: FeedbackService) {}
+
+  private moderate(req: TenantScopedRequest, what: string): void {
+    assertStepUp(req.user);
+    this.logger.log(`feedback moderation: ${what} by user ${req.user!.id}`);
+  }
 
   @Get()
   list(@Query() query: AdminListQuery) {
@@ -100,19 +112,22 @@ export class AdminFeedbackController {
   @Post(":id/review")
   @HttpCode(200)
   @ApiOperation({ summary: "Approve (publish on the board) or reject" })
-  review(@Param("id", ParseUUIDPipe) id: string, @Body() dto: ReviewFeedbackDto) {
+  review(@Req() req: TenantScopedRequest, @Param("id", ParseUUIDPipe) id: string, @Body() dto: ReviewFeedbackDto) {
+    this.moderate(req, `item ${id} review ${dto.review}`);
     return this.feedback.review(id, dto.review);
   }
 
   @Post(":id/status")
   @HttpCode(200)
   @ApiOperation({ summary: "Set the status and public note; planned/done/declined e-mail the author once" })
-  status(@Param("id", ParseUUIDPipe) id: string, @Body() dto: StatusFeedbackDto) {
+  status(@Req() req: TenantScopedRequest, @Param("id", ParseUUIDPipe) id: string, @Body() dto: StatusFeedbackDto) {
+    this.moderate(req, `item ${id} status ${dto.status}`);
     return this.feedback.setStatus(id, dto.status, dto.admin_note);
   }
 
   @Delete(":id")
-  remove(@Param("id", ParseUUIDPipe) id: string) {
+  remove(@Req() req: TenantScopedRequest, @Param("id", ParseUUIDPipe) id: string) {
+    this.moderate(req, `item ${id} deleted`);
     return this.feedback.remove(id);
   }
 }

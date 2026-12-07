@@ -17826,5 +17826,89 @@
         "dueInDays": "Vul 0 tot 365 dagen in, of laat het leeg."
       }
     }
+  },
+  "adminInsights": {
+    "title": "Billanta-overzicht",
+    "description": "Alleen voor de beheerder. Totalen en bedrijvenlijst, zonder factuurinhoud of contacten.",
+    "loadError": "Het overzicht kon niet worden geladen.",
+    "rateLimited": "Te vaak geladen. Probeer het over een paar minuten opnieuw.",
+    "never": "nooit",
+    "generatedAt": "Stand per {at}",
+    "stepUp": {
+      "title": "Bevestig dat u het bent",
+      "text": "Deze pagina toont gegevens van alle bedrijven, daarom controleren we eerst opnieuw uw identiteit.",
+      "failed": "Verificatie mislukt.",
+      "button": "Verifiëren en tonen"
+    },
+    "stats": {
+      "users": "Gebruikers",
+      "companies": "Bedrijven",
+      "demoCompanies": "{n} demo niet meegeteld",
+      "paying": "Betalend",
+      "trials": "In proefperiode",
+      "pastDue": "Achterstallig",
+      "mrr": "MRR (schatting)",
+      "mrrNote": "Lijstprijzen, per valuta, zonder kortingen."
+    },
+    "paying": {
+      "title": "Betalende bedrijven per abonnement",
+      "plan": "Abonnement",
+      "currency": "Valuta",
+      "source": "Betaling",
+      "companies": "Bedrijven",
+      "card": "Kaart",
+      "prepaid": "Vooruitbetaald",
+      "empty": "Nog geen betalende bedrijven."
+    },
+    "signups": {
+      "title": "Aanmeldingen per week",
+      "note": "Laatste 12 weken, nieuwe bedrijven (en gebruikers).",
+      "row": "{companies} / {users}"
+    },
+    "invoices": {
+      "title": "Uitgegeven facturen per maand",
+      "note": "Alleen aantallen, geen bedragen. Demobedrijven niet meegeteld."
+    },
+    "countries": {
+      "title": "Landen van bedrijven",
+      "empty": "Geen bedrijven."
+    },
+    "customers": {
+      "title": "Klanten",
+      "note": "Nieuwste eerst. E-mailadressen zijn gemaskeerd.",
+      "company": "Bedrijf",
+      "plan": "Abonnement",
+      "created": "Aangemaakt",
+      "trialEnds": "Einde proef",
+      "lastLogin": "Laatste login",
+      "lastActivity": "Laatste activiteit",
+      "users": "Gebruikers",
+      "invoices": "Facturen",
+      "owner": "Eigenaar",
+      "verified": "geverifieerd",
+      "unverified": "niet geverifieerd",
+      "source": "Bron",
+      "ownerLastLogin": "login",
+      "ownerLastActivity": "activiteit",
+      "dormant": "Slapend",
+      "dormantHint": "In proefperiode en 7 dagen of langer geen activiteit.",
+      "empty": "Geen klanten.",
+      "prev": "← Vorige",
+      "next": "Volgende →",
+      "page": "Pagina {page}",
+      "pages": "Klantpagina’s"
+    },
+    "status": {
+      "paying": "Betaalt",
+      "past_due": "Achterstallig",
+      "trial": "Proef",
+      "free": "Gratis"
+    },
+    "plans": {
+      "free": "Free",
+      "start": "Start",
+      "plus": "Plus",
+      "business": "Business"
+    }
   }
 }

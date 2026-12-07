@@ -81,6 +81,8 @@ export const users = pgTable(
     // and "I am a teacher". They tailor onboarding, they unlock nothing.
     managesClients: boolean("manages_clients").notNull().default(false),
     isTeacher: boolean("is_teacher").notNull().default(false),
+    // Last successful sign-in (migration 0147), set in auth.ts createSession. Read by the owner insights page.
+    lastLoginAt: timestamp("last_login_at", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },

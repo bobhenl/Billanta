@@ -17776,5 +17776,89 @@
         "dueInDays": "Introdu între 0 și 365 de zile sau lasă gol."
       }
     }
+  },
+  "adminInsights": {
+    "title": "Prezentare Billanta",
+    "description": "Doar pentru operator. Cifre totale și lista firmelor, fără conținutul facturilor sau contacte.",
+    "loadError": "Prezentarea nu a putut fi încărcată.",
+    "rateLimited": "Prea multe încărcări. Încercați din nou peste câteva minute.",
+    "never": "niciodată",
+    "generatedAt": "La data {at}",
+    "stepUp": {
+      "title": "Confirmați că sunteți dvs.",
+      "text": "Pagina arată date din toate firmele, așa că vă verificăm din nou identitatea.",
+      "failed": "Verificarea a eșuat.",
+      "button": "Verificare și afișare"
+    },
+    "stats": {
+      "users": "Utilizatori",
+      "companies": "Firme",
+      "demoCompanies": "{n} demo nenumărate",
+      "paying": "Plătitoare",
+      "trials": "În perioada de probă",
+      "pastDue": "Restante",
+      "mrr": "MRR (estimare)",
+      "mrrNote": "Prețuri de listă, pe monedă, fără reduceri."
+    },
+    "paying": {
+      "title": "Firme plătitoare după plan",
+      "plan": "Plan",
+      "currency": "Monedă",
+      "source": "Plată",
+      "companies": "Firme",
+      "card": "Card",
+      "prepaid": "Plătit în avans",
+      "empty": "Încă nicio firmă plătitoare."
+    },
+    "signups": {
+      "title": "Înregistrări pe săptămână",
+      "note": "Ultimele 12 săptămâni, firme noi (și utilizatori).",
+      "row": "{companies} / {users}"
+    },
+    "invoices": {
+      "title": "Facturi emise pe lună",
+      "note": "Doar numărul, fără sume. Fără firme demo."
+    },
+    "countries": {
+      "title": "Țările firmelor",
+      "empty": "Nicio firmă."
+    },
+    "customers": {
+      "title": "Clienți",
+      "note": "Cei mai noi primii. Adresele de e-mail sunt mascate.",
+      "company": "Firmă",
+      "plan": "Plan",
+      "created": "Creat",
+      "trialEnds": "Sfârșitul probei",
+      "lastLogin": "Ultima autentificare",
+      "lastActivity": "Ultima activitate",
+      "users": "Utilizatori",
+      "invoices": "Facturi",
+      "owner": "Proprietar",
+      "verified": "verificat",
+      "unverified": "neverificat",
+      "source": "Sursă",
+      "ownerLastLogin": "autentificare",
+      "ownerLastActivity": "activitate",
+      "dormant": "Inactiv",
+      "dormantHint": "În perioada de probă și fără activitate de 7 zile sau mai mult.",
+      "empty": "Niciun client.",
+      "prev": "← Anterioara",
+      "next": "Următoarea →",
+      "page": "Pagina {page}",
+      "pages": "Pagini de clienți"
+    },
+    "status": {
+      "paying": "Plătește",
+      "past_due": "Restant",
+      "trial": "Probă",
+      "free": "Gratuit"
+    },
+    "plans": {
+      "free": "Free",
+      "start": "Start",
+      "plus": "Plus",
+      "business": "Business"
+    }
   }
 }

@@ -1,4 +1,4 @@
-import { CanActivate, ExecutionContext, ForbiddenException, Injectable } from "@nestjs/common";
+import { CanActivate, ExecutionContext, ForbiddenException, Injectable, NotFoundException } from "@nestjs/common";
 import { and, eq } from "drizzle-orm";
 import * as schema from "../../drizzle/schema";
 import { DbService } from "../db/db.service";
@@ -42,5 +42,21 @@ export class PlatformAdminGuard implements CanActivate {
       .where(and(eq(schema.accounts.userId, req.user.id), eq(schema.accounts.provider, "google")));
     if (google) return true;
     throw new ForbiddenException("Platform admins only");
+  }
+}
+
+/**
+ * The same check, for staff pages that should not admit they exist: anyone
+ * the guard above refuses gets a plain 404 instead of a 403.
+ */
+@Injectable()
+export class HiddenPlatformAdminGuard extends PlatformAdminGuard {
+  override async canActivate(context: ExecutionContext): Promise<boolean> {
+    try {
+      return await super.canActivate(context);
+    } catch (error) {
+      if (error instanceof ForbiddenException) throw new NotFoundException();
+      throw error;
+    }
   }
 }

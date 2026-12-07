@@ -93,6 +93,13 @@ const adapter: typeof drizzleAdapter = {
       sessionToken: hashSessionToken(session.sessionToken),
       twoFactorPending: Boolean(owner?.totpEnabledAt),
     } as typeof session);
+    // When the person last signed in, for the owner insights page. Only the time: no IP, no user agent.
+    // A failure here (e.g. the column not migrated yet) must never block the sign-in itself.
+    await db
+      .update(authSchema.users)
+      .set({ lastLoginAt: new Date() })
+      .where(eq(authSchema.users.id, session.userId))
+      .catch(() => undefined);
     return { ...created, sessionToken: session.sessionToken };
   },
   async getSessionAndUser(sessionToken) {
