@@ -1,7 +1,7 @@
 /**
- * PROPOSED plan prices in more currencies, for when a pack country opens.
- * Not approved and not billable, and switched off: /pricing keeps showing
- * CZK and EUR (lib/plans.ts) unless NEXT_PUBLIC_PLAN_EXTRA_CURRENCIES=1.
+ * Plan prices in more currencies (richer markets above the EUR column, see
+ * the backend file for why). /pricing shows only CZK and EUR (lib/plans.ts)
+ * unless NEXT_PUBLIC_PLAN_EXTRA_CURRENCIES=1.
  *
  * Per month without VAT in whole units, same shape as PLANS[].price.
  * Mirrors PROPOSED_PLAN_PRICES_MINOR in
@@ -18,46 +18,46 @@ export const PROPOSED_PLAN_PRICES = {
     PLN: { monthly: 24.99, yearly: 19.99 },
     HUF: { monthly: 2390, yearly: 1990 },
     RON: { monthly: 29.99, yearly: 24.99 },
-    GBP: { monthly: 4.99, yearly: 3.99 },
-    CHF: { monthly: 5.9, yearly: 4.9 },
-    SEK: { monthly: 69, yearly: 59 },
-    NOK: { monthly: 69, yearly: 59 },
-    DKK: { monthly: 45, yearly: 39 },
-    USD: { monthly: 6.49, yearly: 5.49 },
-    AUD: { monthly: 9.99, yearly: 8.49 },
-    NZD: { monthly: 10.99, yearly: 8.99 },
-    CAD: { monthly: 8.99, yearly: 7.49 },
-    SGD: { monthly: 8.99, yearly: 7.49 }
+    GBP: { monthly: 7.99, yearly: 6.49 },
+    CHF: { monthly: 9.9, yearly: 7.9 },
+    SEK: { monthly: 99, yearly: 79 },
+    NOK: { monthly: 99, yearly: 85 },
+    DKK: { monthly: 69, yearly: 59 },
+    USD: { monthly: 9.99, yearly: 7.99 },
+    AUD: { monthly: 14.99, yearly: 12.49 },
+    NZD: { monthly: 15.99, yearly: 12.99 },
+    CAD: { monthly: 12.99, yearly: 10.99 },
+    SGD: { monthly: 12.99, yearly: 10.99 }
   },
   plus: {
     PLN: { monthly: 49.99, yearly: 41.99 },
     HUF: { monthly: 4690, yearly: 3990 },
     RON: { monthly: 59.99, yearly: 49.99 },
-    GBP: { monthly: 9.99, yearly: 7.99 },
-    CHF: { monthly: 10.9, yearly: 9.4 },
-    SEK: { monthly: 129, yearly: 109 },
-    NOK: { monthly: 139, yearly: 119 },
-    DKK: { monthly: 89, yearly: 75 },
-    USD: { monthly: 12.99, yearly: 10.99 },
-    AUD: { monthly: 19.99, yearly: 16.99 },
-    NZD: { monthly: 21.99, yearly: 18.49 },
-    CAD: { monthly: 18.49, yearly: 15.49 },
-    SGD: { monthly: 17.99, yearly: 14.99 }
+    GBP: { monthly: 14.99, yearly: 12.49 },
+    CHF: { monthly: 18.9, yearly: 15.9 },
+    SEK: { monthly: 179, yearly: 149 },
+    NOK: { monthly: 179, yearly: 149 },
+    DKK: { monthly: 129, yearly: 109 },
+    USD: { monthly: 17.99, yearly: 14.99 },
+    AUD: { monthly: 27.99, yearly: 22.99 },
+    NZD: { monthly: 29.99, yearly: 24.99 },
+    CAD: { monthly: 23.99, yearly: 19.99 },
+    SGD: { monthly: 23.99, yearly: 19.99 }
   },
   business: {
     PLN: { monthly: 99.99, yearly: 84.99 },
     HUF: { monthly: 9490, yearly: 7890 },
     RON: { monthly: 119.99, yearly: 99.99 },
-    GBP: { monthly: 19.99, yearly: 16.99 },
-    CHF: { monthly: 22.9, yearly: 18.9 },
-    SEK: { monthly: 269, yearly: 229 },
-    NOK: { monthly: 279, yearly: 229 },
-    DKK: { monthly: 179, yearly: 149 },
-    USD: { monthly: 25.99, yearly: 21.99 },
-    AUD: { monthly: 39.99, yearly: 33.99 },
-    NZD: { monthly: 43.99, yearly: 36.99 },
-    CAD: { monthly: 36.99, yearly: 30.99 },
-    SGD: { monthly: 35.99, yearly: 29.99 }
+    GBP: { monthly: 28.99, yearly: 23.99 },
+    CHF: { monthly: 34.9, yearly: 28.9 },
+    SEK: { monthly: 349, yearly: 289 },
+    NOK: { monthly: 339, yearly: 289 },
+    DKK: { monthly: 249, yearly: 209 },
+    USD: { monthly: 34.99, yearly: 28.99 },
+    AUD: { monthly: 54.99, yearly: 44.99 },
+    NZD: { monthly: 58.99, yearly: 48.99 },
+    CAD: { monthly: 46.99, yearly: 38.99 },
+    SGD: { monthly: 46.99, yearly: 38.99 }
   }
 } as const satisfies Record<Exclude<PlanKey, 'free'>, Record<ExtraPlanCurrency, { monthly: number; yearly: number }>>;
 

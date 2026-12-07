@@ -27,7 +27,7 @@ env:
   # Community Discord invite; empty hides the footer link (lib/site.ts).
   NEXT_PUBLIC_DISCORD_INVITE_URL: ${{ vars.NEXT_PUBLIC_DISCORD_INVITE_URL || '' }}
   # '1' shows plan prices in the extra currencies (lib/plan-currencies.ts). Set PLAN_EXTRA_CURRENCIES=1 in the backend .env together with it.
-  NEXT_PUBLIC_PLAN_EXTRA_CURRENCIES: ${{ vars.NEXT_PUBLIC_PLAN_EXTRA_CURRENCIES || '' }}
+  NEXT_PUBLIC_PLAN_EXTRA_CURRENCIES: ${{ vars.NEXT_PUBLIC_PLAN_EXTRA_CURRENCIES || '1' }}
 
 jobs:
   build:

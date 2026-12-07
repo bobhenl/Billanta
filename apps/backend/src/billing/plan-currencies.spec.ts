@@ -15,13 +15,15 @@ import {
 import { PAID_PLANS, periodPriceMinor } from "./plans";
 
 describe("proposed prices in more currencies", () => {
-  it("stay within 10 % of the EUR price at the reference rate", () => {
+  it("follow the EUR price in CEE and sit 1.1–1.8× above it in richer markets", () => {
+    const eurParity = new Set(["PLN", "HUF", "RON"]);
     for (const plan of PAID_PLANS) {
       for (const currency of EXTRA_PLAN_CURRENCIES) {
+        const [min, max] = eurParity.has(currency) ? [0.9, 1.1] : [1.1, 1.8];
         for (const interval of ["monthly", "yearly"] as const) {
           const ratio = PROPOSED_PLAN_PRICES_MINOR[plan][currency][interval] / eurEquivalentMinor(plan, interval, currency);
-          expect(ratio, `${plan} ${currency} ${interval}`).toBeGreaterThan(0.9);
-          expect(ratio, `${plan} ${currency} ${interval}`).toBeLessThan(1.1);
+          expect(ratio, `${plan} ${currency} ${interval}`).toBeGreaterThan(min);
+          expect(ratio, `${plan} ${currency} ${interval}`).toBeLessThan(max);
         }
       }
     }

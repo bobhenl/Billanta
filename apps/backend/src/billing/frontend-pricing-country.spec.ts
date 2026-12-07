@@ -59,7 +59,7 @@ describe("frontend /pricing per country", () => {
     const plus = plans.PLANS.find((p) => p.key === "plus")!;
     const free = plans.PLANS.find((p) => p.key === "free")!;
     expect(c.planPrice(plus, "EUR")).toEqual(plus.price.EUR);
-    expect(c.planPrice(plus, "GBP")).toEqual({ monthly: 9.99, yearly: 7.99 });
+    expect(c.planPrice(plus, "GBP")).toEqual({ monthly: 14.99, yearly: 12.49 });
     expect(c.planPrice(free, "AUD")).toEqual({ monthly: 0, yearly: 0 });
   });
 

@@ -1,13 +1,16 @@
 import { PLAN_PRICES_MINOR, periodPriceMinor, type PaidPlan, type PlanCurrency } from "./plans";
 
 /**
- * PROPOSED prices for currencies beyond CZK and EUR, for when a pack country
- * opens (docs/country-packs.md). Not approved and not billable: Stripe has no
- * prices for them and checkout still takes CZK/EUR only. They are derived
- * from the EUR column (PLAN_PRICES_MINOR) at REFERENCE_EUR_RATES, then moved
- * to a price point people in that country are used to (49,99 zł, 2 390 Ft,
- * 69 kr, CHF 5.90, A$19.99). plan-currencies.spec.ts checks each stays within 10 % of
- * the EUR price and that apps/frontend/lib/plan-currencies.ts says the same.
+ * Plan prices for currencies beyond CZK and EUR, billed as inline price_data
+ * once PLAN_EXTRA_CURRENCIES=1. PLN, HUF and RON follow the EUR column
+ * (PLAN_PRICES_MINOR) at REFERENCE_EUR_RATES. The richer markets (GBP, CHF,
+ * SEK, NOK, DKK, USD, AUD, NZD, CAD, SGD) sit 1.1–1.8× above it: there the EUR
+ * price looked cheap next to local invoicing apps, so these were set below the
+ * invoicing-focused competitors checked on 2026-12-07 (FreshBooks, Zoho,
+ * Invoice Ninja, FreeAgent, Rounded, smallinvoice, Zervant, Billy…) but not far
+ * below. Each is moved to a local price point (49,99 zł, 2 390 Ft, 99 kr,
+ * CHF 9.90, A$14.99). plan-currencies.spec.ts checks both bands and that
+ * apps/frontend/lib/plan-currencies.ts says the same.
  *
  * Kept out of plans.ts on purpose, so a price change there and this proposal
  * do not collide.
@@ -38,46 +41,46 @@ export const PROPOSED_PLAN_PRICES_MINOR: Record<PaidPlan, Record<ExtraPlanCurren
     PLN: { monthly: 2499, yearly: 1999 },
     HUF: { monthly: 239000, yearly: 199000 },
     RON: { monthly: 2999, yearly: 2499 },
-    GBP: { monthly: 499, yearly: 399 },
-    CHF: { monthly: 590, yearly: 490 },
-    SEK: { monthly: 6900, yearly: 5900 },
-    NOK: { monthly: 6900, yearly: 5900 },
-    DKK: { monthly: 4500, yearly: 3900 },
-    USD: { monthly: 649, yearly: 549 },
-    AUD: { monthly: 999, yearly: 849 },
-    NZD: { monthly: 1099, yearly: 899 },
-    CAD: { monthly: 899, yearly: 749 },
-    SGD: { monthly: 899, yearly: 749 },
+    GBP: { monthly: 799, yearly: 649 },
+    CHF: { monthly: 990, yearly: 790 },
+    SEK: { monthly: 9900, yearly: 7900 },
+    NOK: { monthly: 9900, yearly: 8500 },
+    DKK: { monthly: 6900, yearly: 5900 },
+    USD: { monthly: 999, yearly: 799 },
+    AUD: { monthly: 1499, yearly: 1249 },
+    NZD: { monthly: 1599, yearly: 1299 },
+    CAD: { monthly: 1299, yearly: 1099 },
+    SGD: { monthly: 1299, yearly: 1099 },
   },
   plus: {
     PLN: { monthly: 4999, yearly: 4199 },
     HUF: { monthly: 469000, yearly: 399000 },
     RON: { monthly: 5999, yearly: 4999 },
-    GBP: { monthly: 999, yearly: 799 },
-    CHF: { monthly: 1090, yearly: 940 },
-    SEK: { monthly: 12900, yearly: 10900 },
-    NOK: { monthly: 13900, yearly: 11900 },
-    DKK: { monthly: 8900, yearly: 7500 },
-    USD: { monthly: 1299, yearly: 1099 },
-    AUD: { monthly: 1999, yearly: 1699 },
-    NZD: { monthly: 2199, yearly: 1849 },
-    CAD: { monthly: 1849, yearly: 1549 },
-    SGD: { monthly: 1799, yearly: 1499 },
+    GBP: { monthly: 1499, yearly: 1249 },
+    CHF: { monthly: 1890, yearly: 1590 },
+    SEK: { monthly: 17900, yearly: 14900 },
+    NOK: { monthly: 17900, yearly: 14900 },
+    DKK: { monthly: 12900, yearly: 10900 },
+    USD: { monthly: 1799, yearly: 1499 },
+    AUD: { monthly: 2799, yearly: 2299 },
+    NZD: { monthly: 2999, yearly: 2499 },
+    CAD: { monthly: 2399, yearly: 1999 },
+    SGD: { monthly: 2399, yearly: 1999 },
   },
   business: {
     PLN: { monthly: 9999, yearly: 8499 },
     HUF: { monthly: 949000, yearly: 789000 },
     RON: { monthly: 11999, yearly: 9999 },
-    GBP: { monthly: 1999, yearly: 1699 },
-    CHF: { monthly: 2290, yearly: 1890 },
-    SEK: { monthly: 26900, yearly: 22900 },
-    NOK: { monthly: 27900, yearly: 22900 },
-    DKK: { monthly: 17900, yearly: 14900 },
-    USD: { monthly: 2599, yearly: 2199 },
-    AUD: { monthly: 3999, yearly: 3399 },
-    NZD: { monthly: 4399, yearly: 3699 },
-    CAD: { monthly: 3699, yearly: 3099 },
-    SGD: { monthly: 3599, yearly: 2999 },
+    GBP: { monthly: 2899, yearly: 2399 },
+    CHF: { monthly: 3490, yearly: 2890 },
+    SEK: { monthly: 34900, yearly: 28900 },
+    NOK: { monthly: 33900, yearly: 28900 },
+    DKK: { monthly: 24900, yearly: 20900 },
+    USD: { monthly: 3499, yearly: 2899 },
+    AUD: { monthly: 5499, yearly: 4499 },
+    NZD: { monthly: 5899, yearly: 4899 },
+    CAD: { monthly: 4699, yearly: 3899 },
+    SGD: { monthly: 4699, yearly: 3899 },
   },
 };
 
