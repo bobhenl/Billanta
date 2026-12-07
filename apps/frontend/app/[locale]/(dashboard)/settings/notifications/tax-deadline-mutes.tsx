@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { Landmark } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import type { TaxDeadlineKind } from '@faktur/cz-compliance';
 import { InfoHint } from '@/components/info-hint';
 import { toast } from '@/components/toaster';
 import { setTaxDeadlineMuted } from '@/lib/tax-deadline-actions';
@@ -13,14 +12,14 @@ import { Toggle } from './notification-settings';
  * Settings → Notifikace: which tax deadlines the company is reminded of
  * (dashboard card and weekly digest). Unlike the rest of the page this is
  * per company, not per member, so viewers only see it. The same switch sits
- * in the row menu of the dashboard card.
+ * in the row menu of the dashboard card. `kinds` are CZ / SK kinds or pack
+ * keys (`gb.vat_quarterly`), already labelled by the page.
  */
-export function TaxDeadlineMutes({ kinds, muted: initial, canEdit }: { kinds: TaxDeadlineKind[]; muted: string[]; canEdit: boolean }) {
+export function TaxDeadlineMutes({ kinds, muted: initial, canEdit }: { kinds: { key: string; label: string }[]; muted: string[]; canEdit: boolean }) {
   const t = useTranslations('settings.notifications.taxDeadlines');
-  const tKinds = useTranslations('dashboard.taxDeadlines.kinds');
   const [muted, setMuted] = useState(initial);
 
-  const toggle = (kind: TaxDeadlineKind) => {
+  const toggle = (kind: string) => {
     const mute = !muted.includes(kind);
     const before = muted;
     setMuted(mute ? [...muted, kind] : muted.filter((k) => k !== kind));
@@ -43,14 +42,14 @@ export function TaxDeadlineMutes({ kinds, muted: initial, canEdit }: { kinds: Ta
       </InfoHint>
       <p className="mt-1 text-sm text-muted-foreground">{canEdit ? t('description') : t('readOnly')}</p>
       <ul className="mt-3 divide-y divide-border/60">
-        {kinds.map((kind) => (
+        {kinds.map(({ key: kind, label }) => (
           <li key={kind} className="flex items-center justify-between gap-3 py-2 text-sm">
             <span className="min-w-0">
-              <span className="block">{tKinds(kind)}</span>
+              <span className="block">{label}</span>
               {muted.includes(kind) && <span className="block text-xs text-muted-foreground">{t('mutedNote')}</span>}
             </span>
             {canEdit ? (
-              <Toggle on={!muted.includes(kind)} onChange={() => toggle(kind)} label={`${tKinds(kind)} – ${t('remind')}`} />
+              <Toggle on={!muted.includes(kind)} onChange={() => toggle(kind)} label={`${label} – ${t('remind')}`} />
             ) : (
               <span className="shrink-0 text-xs text-muted-foreground">{muted.includes(kind) ? t('off') : t('on')}</span>
             )}

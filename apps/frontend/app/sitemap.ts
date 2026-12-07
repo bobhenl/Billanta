@@ -19,6 +19,7 @@ import { fetchAccountants } from '@/lib/accountant-directory';
 import { fetchDirectory, isThin, MIN_INDEXED_LISTINGS, townsOf } from '@/lib/business-directory';
 import { DIRECTORY_TRADES } from '@/lib/business-presets';
 import { SCHOOL_LESSONS, lessonTextLocales } from '@/lib/school-lessons';
+import { countryToolSitemapEntries } from '@/lib/tool-countries';
 
 /**
  * Sitemap for the whole public site, sharded via Next's `generateSitemaps()`.
@@ -140,7 +141,10 @@ function buildAllEntries(): UrlEntry[] {
       priority: 0.5,
       locales: [municipalityLocale(m)]
     }));
-  return [...STATIC_ENTRIES, ...municipalityEntries];
+  // Calculators per country (/calculators/vat/gb): live countries only (EXTRA_COUNTRIES, read at run
+  // time, hence here and not in STATIC_ENTRIES), each in the languages it is indexed in.
+  const countryToolEntries: UrlEntry[] = countryToolSitemapEntries().map((e) => ({ path: e.path, changeFrequency: 'monthly', priority: 0.6, locales: e.locales }));
+  return [...STATIC_ENTRIES, ...municipalityEntries, ...countryToolEntries];
 }
 
 function totalUrlCount(): number {

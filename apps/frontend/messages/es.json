@@ -468,8 +468,13 @@
       "manageInSettings": "Cambiar en Ajustes → Notificaciones",
       "hiddenLink": "{count, plural, =0 {Plazos sin recordatorio} one {# oculto} other {# ocultos}}",
       "hideHidden": "Ocultar",
-      "packHint": "Plazos de los próximos 45 días según las fuentes oficiales de su país. Billanta no sabe con qué frecuencia presenta sus declaraciones, así que muestra todas las variantes. No sigue lo que ya ha presentado.",
-      "packSource": "Fuente: {source} (comprobado el {checked})"
+      "packHint": "Plazos de los próximos 45 días según las fuentes oficiales de su país. Billanta no sabe con qué frecuencia presenta sus declaraciones, así que muestra todas las variantes. Desactive lo que no le corresponda y marque lo que ya ha presentado.",
+      "packSource": "Fuente: {source} (comprobado el {checked})",
+      "pack": {
+        "period": "Periodo {from} – {to}",
+        "estimated": "Fecha estimada, la confirma cada año la administración tributaria",
+        "customizeHint": "Solo se ofrecen los plazos de tu país que te afectan. Las variantes menos habituales están desmarcadas; márcalas si te corresponden."
+      }
     },
     "fxRates": {
       "title": "Tipos de cambio del ČNB",
@@ -4833,6 +4838,14 @@
           ]
         },
         {
+          "title": "Contacto con socios comerciales",
+          "body": [
+            "Contactamos a posibles socios (proveedores de hosting, plataformas de tiendas, agencias, operadores de servidores y creadores con negocio propio) uno a uno y a mano. Solo usamos un contacto que la persona o empresa ha publicado para fines comerciales o de colaboración, por ejemplo en su web o en un perfil de red social. No compramos listas de contactos ni los recopilamos de forma masiva.",
+            "Guardamos el nombre, el contacto publicado, dónde lo encontramos, la fecha y el curso de la comunicación. La base jurídica es nuestro interés legítimo en iniciar una relación comercial (art. 6.1.f del RGPD).",
+            "Si respondes que no te interesa o te opones al tratamiento, no volveremos a contactarte. Solo guardamos el nombre con la nota «no contactar» para que no se repita. Los contactos que no llevaron a una colaboración se eliminan como máximo a los 6 meses."
+          ]
+        },
+        {
           "title": "Modo aula",
           "body": [
             "En el modo aula, el responsable del tratamiento de los datos personales de los alumnos es el centro educativo, a través del profesor que crea la clase. El operador es solo encargado del tratamiento según el contrato de tratamiento de datos con el centro educativo, que publicaremos en la página Contrato con el centro educativo.",
@@ -8150,7 +8163,8 @@
     "taxReturnLink": "Resumen para la declaración de impuestos",
     "netIncomeLink": "Después de impuestos",
     "sealedNote": "{count, plural, one {# documento con importes cifrados no está incluido} other {# documentos con importes cifrados no están incluidos}} en los totales.",
-    "paymentAuditLink": "Auditoría de pagos"
+    "paymentAuditLink": "Auditoría de pagos",
+    "returnSummaryLink": "Resumen para la declaración de IVA / GST"
   },
   "siteSearch": {
     "title": "Buscar en el sitio",
@@ -10290,6 +10304,162 @@
         "required": "Obligatorio",
         "conditional": "Condicional",
         "recommended": "Recomendado"
+      }
+    },
+    "countryTools": {
+      "picker": "¿Dónde tiene su sede la empresa?",
+      "otherCountries": "{tool} para otros países",
+      "suggestion": "¿Empresa en {country}? Abra la página con las normas de ese país.",
+      "checked": "Datos comprobados el {date}.",
+      "disclaimer": "Un resumen para orientarse, no asesoramiento fiscal. Las normas cambian, así que compruebe una cifra en las fuentes oficiales de abajo antes de fiarse de ella.",
+      "publicHoliday": "Festivo oficial",
+      "scope": {
+        "appliesTo": "Se aplica a: {countries}.",
+        "forCountry": "{country}: {tool}",
+        "otherCountries": "Otros países: {tool}"
+      },
+      "lookup": {
+        "title": "En qué registro buscamos",
+        "lead": "Donde estamos conectados al registro mercantil del país, buscamos directamente en él. En el resto de la UE comprobamos el NIF-IVA en VIES y fuera de la UE buscamos en el registro mundial LEI.",
+        "country": "País",
+        "source": "Registro",
+        "vies": "Registro de IVA de la UE (VIES), por NIF-IVA",
+        "lei": "Registro mundial LEI, solo empresas grandes"
+      },
+      "hub": {
+        "title": "Calculadoras para otros países",
+        "lead": "IVA, requisitos de la factura y plazos fiscales según las normas de cada país, cada uno en su propia página.",
+        "vat": "IVA",
+        "invoice-requirements": "Requisitos de la factura",
+        "tax-calendar": "Calendario fiscal"
+      },
+      "vat": {
+        "title": "Calculadora de {tax}: {country}",
+        "titleNone": "IVA: {country}",
+        "description": "Calcule el {tax} en {country} a partir del precio sin impuesto o con impuesto. Tipos vigentes: {rates}.",
+        "descriptionRegions": "El {tax} en {country} varía según la región, del {min} % al {max} %. Elija la región y calcule el impuesto a partir del precio sin o con impuesto.",
+        "descriptionNone": "{country} no tiene IVA nacional. Qué significa para sus facturas.",
+        "lead": "Elija el tipo e introduzca un importe. La calculadora suma el impuesto al precio sin impuesto o lo desglosa del precio con impuesto.",
+        "leadRegions": "El tipo depende de dónde vende. Elija la región, después el tipo, e introduzca un importe.",
+        "none": "{country} no tiene IVA nacional ni un impuesto sobre las ventas similar.",
+        "noneDetail": "Por eso la factura de una empresa de {country} no lleva línea de IVA. Aun así, algunos bienes pueden tener impuestos o tasas locales; compruébelo en la fuente oficial de abajo.",
+        "ratesTitle": "Tipos de {tax}: {country}",
+        "rateCol": "Tipo",
+        "kindCol": "Clase",
+        "appliesCol": "Se aplica a",
+        "kinds": {
+          "standard": "general",
+          "reduced": "reducido",
+          "super_reduced": "superreducido",
+          "parking": "intermedio",
+          "zero": "cero"
+        },
+        "since": "Vigente desde el {date}.",
+        "upcoming": "Desde el {date} los tipos pasan a ser {rates}.",
+        "regionsTitle": "Tipos por región",
+        "regionsNote": "A estos tipos se pueden sumar recargos locales de ciudades o condados.",
+        "regionCol": "Región",
+        "registrationTitle": "Cuándo hay que darse de alta",
+        "threshold": "Debe darse de alta en el {tax} cuando su facturación supere {amount}.",
+        "smallBusiness": "Por debajo de {amount} una pequeña empresa puede quedar fuera del {tax}, y sus facturas llevan entonces esta mención:",
+        "reverseTitle": "Inversión del sujeto pasivo",
+        "reverseCrossBorder": "En una entrega a una empresa de otro país, el impuesto lo paga el cliente y la factura indica:",
+        "reverseDomestic": "En algunas operaciones nacionales, el impuesto lo paga el cliente y la factura indica:",
+        "fields": {
+          "region": "Región",
+          "nationwide": "Tipo nacional",
+          "rate": "Tipo",
+          "mode": "El importe es",
+          "fromNet": "sin {tax}",
+          "fromGross": "con {tax}",
+          "amount": "Importe"
+        },
+        "result": {
+          "net": "Sin {tax}",
+          "gross": "Con {tax}"
+        }
+      },
+      "invoice": {
+        "title": "Requisitos de la factura: {country}",
+        "titlePractice": "Facturas en {country}: qué suelen incluir",
+        "description": "Los {count} datos obligatorios de una factura en {country}, las reglas de numeración, cuánto tiempo conservarlas y las obligaciones de factura electrónica.",
+        "descriptionPractice": "Qué suele incluir una factura en {country}, cómo numerarla y cuánto tiempo conservarla.",
+        "lead": "Responda unas preguntas y vea qué datos debe incluir su factura.",
+        "practice": "La ley de {country} no fija una lista completa de datos de la factura. La lista de abajo es la práctica habitual que esperan los clientes y la administración tributaria.",
+        "documentTitle": "Título del documento",
+        "docTitle": "La factura lleva el título «{title}».",
+        "docTitleSimplified": "La factura simplificada lleva el título «{title}».",
+        "simplified": "Hasta {amount} basta una factura simplificada con menos datos.",
+        "numberingTitle": "Numeración y conservación",
+        "gapless": "Los números de factura deben formar una única serie correlativa.",
+        "notGapless": "Los números deben ser únicos, pero se admiten saltos en la serie.",
+        "multipleSeries": "Puede llevar varias series, por ejemplo una por establecimiento.",
+        "seriesRegistration": "Una serie de numeración debe registrarse ante la administración tributaria antes de usarla.",
+        "homeCurrency": "Si factura en otra moneda, el impuesto debe indicarse también en {currency}.",
+        "retention": "{years, plural, one {Conserve las facturas # año.} other {Conserve las facturas # años.}}",
+        "einvoicingTitle": "Factura electrónica",
+        "einvoicingNone": "{country} aún no ha anunciado una obligación de factura electrónica. Basta una factura en PDF.",
+        "scope": {
+          "b2g": "Facturas a organismos públicos",
+          "b2b": "Facturas entre empresas",
+          "b2c": "Facturas a consumidores"
+        },
+        "inForce": "vigente",
+        "from": "desde el {date}",
+        "model": {
+          "post_audit": "las facturas circulan libremente y se revisan después",
+          "clearance": "cada factura la valida la administración tributaria antes de llegar al cliente",
+          "real_time_reporting": "los datos de las facturas se comunican a la administración en tiempo real",
+          "peppol_exchange": "las facturas se envían por la red Peppol"
+        },
+        "formats": "Formatos: {formats}",
+        "yes": "Sí",
+        "no": "No",
+        "count": "{count, plural, one {# dato obligatorio} other {# datos obligatorios}}",
+        "ask": {
+          "taxRegistered": "¿Está dado de alta en el {tax}?",
+          "b2b": "¿El cliente es una empresa?",
+          "crossBorder": "¿El cliente está en otro país?",
+          "aboveSimplified": "¿La factura supera {amount}?"
+        },
+        "fields": {
+          "invoice_number": "Número de factura",
+          "issue_date": "Fecha de expedición",
+          "supply_date": "Fecha de la operación",
+          "due_date": "Fecha de vencimiento",
+          "supplier_name": "Nombre del emisor",
+          "supplier_address": "Domicilio del emisor",
+          "supplier_company_id": "Número de registro del emisor",
+          "supplier_vat_id": "NIF-IVA del emisor",
+          "supplier_tax_id": "Número fiscal del emisor",
+          "customer_name": "Nombre del cliente",
+          "customer_address": "Domicilio del cliente",
+          "customer_vat_id": "NIF-IVA del cliente",
+          "line_description": "Descripción de los bienes o servicios",
+          "line_quantity": "Cantidad",
+          "line_unit_price": "Precio unitario",
+          "tax_rate_per_line": "Tipo impositivo de cada línea",
+          "tax_amount_per_rate": "Cuota de impuesto por tipo",
+          "total_with_tax": "Total con impuesto",
+          "tax_in_local_currency": "Impuesto en moneda local",
+          "document_title": "Título del documento"
+        },
+        "when": {
+          "tax_registered": "si está dado de alta en el impuesto",
+          "b2b": "para un cliente empresa",
+          "cross_border": "para un cliente en el extranjero",
+          "above_simplified_threshold": "por encima del límite de la factura simplificada"
+        }
+      },
+      "calendar": {
+        "title": "Calendario fiscal {year}: {country}",
+        "description": "{count, plural, one {# plazo fiscal} other {# plazos fiscales}} para empresas en {country} en {year}, mes a mes.",
+        "lead": "Plazos de declaraciones y pagos que suelen tener las empresas en {country}. Sus fechas pueden ser otras, por ejemplo con otro ejercicio fiscal u otra periodicidad de declaración.",
+        "few": "De momento solo tenemos unos pocos plazos para {country}. La lista completa está en la fuente oficial de abajo.",
+        "englishTitles": "Los nombres de los plazos están en inglés.",
+        "year": "Año",
+        "empty": "No hay plazos en este año.",
+        "next": "próximo"
       }
     }
   },
@@ -14946,7 +15116,53 @@
     },
     "answersLocked": "Los docentes ven las soluciones al iniciar sesión.",
     "answersLogin": "Iniciar sesión",
-    "answersSignup": "Crear una cuenta de docente"
+    "answersSignup": "Crear una cuenta de docente",
+    "country": {
+      "title": "El mismo ejercicio para otro país",
+      "lead": "La lección sigue el derecho checo y eslovaco. Elija otro país y la clase recibe el mismo tipo de preguntas con las normas y cifras de ese país.",
+      "pick": "País",
+      "source": "Elaborado con los mismos datos de países que nuestras calculadoras. Compruebe una cifra en la fuente oficial antes de calificar con ella.",
+      "q": {
+        "no_tax": "¿Hay en {country} un IVA nacional o un impuesto similar?",
+        "standard_rate": "¿Cuál es el tipo general del {tax} en {country}?",
+        "reduced_rates": "¿Qué tipos reducidos de {tax} tiene {country}?",
+        "tax_from_net": "Un precio sin {tax} es de {net}. ¿Cuánto es el {tax} al {rate} % y cuál es el total?",
+        "tax_from_gross": "Un precio con un {tax} del {rate} % incluido es de {gross}. ¿Cuánto es {tax} y cuál es el precio sin impuesto?",
+        "registration": "¿Cuándo debe una empresa de {country} darse de alta en el {tax}?",
+        "small_business": "¿Puede una pequeña empresa de {country} quedar fuera del {tax} y qué debe indicar entonces en sus facturas?",
+        "required_fields": "Nombre los datos que debe incluir toda factura en {country}.",
+        "document_title": "¿Qué título debe llevar una factura en {country}?",
+        "gapless": "¿Deben los números de factura en {country} formar una serie correlativa sin saltos?",
+        "retention": "¿Cuánto tiempo debe conservar sus facturas una empresa de {country}?",
+        "supply_date": "¿Debe una factura en {country} indicar la fecha de la operación además de la de expedición?",
+        "home_currency": "Factura en una moneda extranjera. ¿Debe una factura en {country} indicar el {tax} también en {currency}?",
+        "reverse_charge": "¿Qué debe indicar una factura en {country} cuando el impuesto lo paga el cliente (inversión del sujeto pasivo)?",
+        "customer_vat_id": "¿Debe una factura en {country} indicar el NIF-IVA del cliente?",
+        "einvoicing": "¿Desde cuándo deben las empresas de {country} enviarse facturas electrónicas?"
+      },
+      "a": {
+        "no_tax": "No. {country} no tiene un tipo nacional único: o no existe ese impuesto, o los tipos los fijan los estados y regiones.",
+        "standard_rate": "{rate} %",
+        "reduced_rates": "{rates}",
+        "reduced_rates_none": "Ninguno, solo el tipo general.",
+        "tax_from_net": "El {tax} es {amount}; el total, {gross}.",
+        "tax_from_gross": "El {tax} es {amount}; el precio sin impuesto, {net}.",
+        "registration": "Cuando su facturación supera {amount}.",
+        "small_business": "Sí, por debajo de {amount}. La factura indica entonces: {note}",
+        "document_title": "«{title}»",
+        "gapless_yes": "Sí, no se admiten saltos en la serie.",
+        "gapless_no": "No, los números deben ser únicos, pero se admiten saltos.",
+        "retention": "{years, plural, one {# año} other {# años}}",
+        "supply_date_yes": "Sí, la fecha de la operación es un dato obligatorio.",
+        "supply_date_no": "No, basta la fecha de expedición.",
+        "home_currency_yes": "Sí, el {tax} debe indicarse también en {currency}.",
+        "home_currency_no": "No, basta la moneda de la factura.",
+        "customer_vat_id_yes": "Sí, al menos para algunos clientes (por ejemplo una empresa en el extranjero).",
+        "customer_vat_id_no": "No figura entre los datos obligatorios, pero en la práctica se suele indicar.",
+        "einvoicing_from": "Desde el {date}.",
+        "einvoicing_none": "Esa obligación aún no existe."
+      }
+    }
   },
   "coworkingPoster": {
     "title": "Póster para coworking",
@@ -16530,6 +16746,28 @@
     "notSubmit": "No envía facturas a una plataforma pública de factura electrónica ni las comunica a la autoridad fiscal.",
     "notAdvice": "No sustituye a un asesor. Las reglas de esta página son un resumen, no asesoramiento fiscal.",
     "ctaDemo": "Probar la demo como empresa de {country}"
+  },
+  "returnSummary": {
+    "metaTitle": "Resumen para la declaración de IVA / GST",
+    "title": "Resumen de {form}",
+    "back": "← Informes",
+    "from": "Desde",
+    "to": "Hasta",
+    "show": "Mostrar",
+    "downloadCsv": "Descargar CSV",
+    "box": "Casilla",
+    "label": "Texto del formulario",
+    "amount": "Importe",
+    "byHand": "rellénalo a mano",
+    "reverseChargeNote": "{count, plural, one {# gasto tiene} other {# gastos tienen}} inversión del sujeto pasivo. Su impuesto no está en ninguna casilla; añádelo a mano.",
+    "exemptNote": "Billanta no distingue las ventas exentas de las de tipo 0 %: ambas están en la casilla del tipo cero.",
+    "portal": "Presentar en {title}",
+    "source": "Sobre el formulario",
+    "disclaimer": "Una base para declarar, no asesoramiento fiscal. Los importes salen de los documentos emitidos por fecha de entrega y de los gastos por fecha, en tu moneda principal. Casillas del formulario revisadas el {checked}. Revísalas antes de presentar.",
+    "notSupported": "Este resumen es para empresas de países con paquete propio (Reino Unido, Australia, Nueva Zelanda, Canadá, Irlanda, Singapur, EE. UU.). Para Chequia y Eslovaquia usa las exportaciones de IVA en Ajustes › Exportaciones.",
+    "noTenant": "Primero crea una empresa.",
+    "loadError": "No se pudo cargar el resumen. Inténtalo de nuevo.",
+    "ratesUnavailable": "Falta un tipo de cambio para un documento en moneda extranjera. Inténtalo más tarde."
   },
   "countryTools": {
     "badge": "País: {country}",

@@ -7,10 +7,16 @@ import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import {
   TAX_DEADLINE_KINDS,
   advanceForDeadline,
+  chosenPackTaxKeys,
+  countryFeatures,
   defaultTaxDeadlineKinds,
   isLegalEntityName,
+  isPackLegalEntityName,
   isTaxAdvanceKind,
+  localized,
   normalizeTaxAdvances,
+  packTaxDeadlineKey,
+  splitPackTaxDeadlines,
   splitTaxDeadlines,
   taxDeadlineKey,
   taxDeadlinesFor,
@@ -19,6 +25,7 @@ import {
   type TaxDeadlineKind,
   type TaxDeadlineMarks,
   type TaxProfile,
+  upcomingPackDeadlines,
 } from "@faktur/cz-compliance";
 import * as schema from "../../drizzle/schema";
 import { DbService } from "../db/db.service";
@@ -58,6 +65,13 @@ export function feedTaxDeadlines<T extends Pick<TaxDeadline, "kind" | "date">>(d
   const { muted } = splitTaxDeadlines(deadlines, marks);
   const done = new Set(marks.done);
   return deadlines.filter((d) => !muted.includes(d)).map((d) => ({ ...d, done: done.has(taxDeadlineKey(d)) }));
+}
+
+/** `feedTaxDeadlines` for a country pack's rows (GB, DE…), keyed `<cc>.<kind>` like the dashboard card. */
+export function feedPackTaxDeadlines<T extends { key: string; date: string }>(deadlines: T[], marks: TaxDeadlineMarks): (T & { done: boolean })[] {
+  const { muted } = splitPackTaxDeadlines(deadlines, marks);
+  const done = new Set(marks.done);
+  return deadlines.filter((d) => !muted.includes(d)).map((d) => ({ ...d, done: done.has(packTaxDeadlineKey(d)) }));
 }
 
 const iso = (d: Date) =>`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -127,6 +141,7 @@ const TEXT: Record<Lang, Record<string, string>> = {
     overdue: "po splatnosti",
     taxes: "Daně a pojištění",
     done: "Hotovo",
+    estimated: "orientační datum",
     onlyIf_vat_identified: "Jen pokud jste v předchozím měsíci nakoupili služby ze zahraničí (např. reklamy).",
     onlyIf_ec_sales_list: "Jen pokud jste v předchozím měsíci fakturovali služby firmám v jiném státě EU.",
     invoices: "Faktury",
@@ -144,6 +159,7 @@ const TEXT: Record<Lang, Record<string, string>> = {
     overdue: "po splatnosti",
     taxes: "Dane a poistenie",
     done: "Hotovo",
+    estimated: "orientačný dátum",
     onlyIf_vat_identified: "Len ak ste v predchádzajúcom mesiaci nakúpili služby zo zahraničia (napr. reklamu).",
     onlyIf_ec_sales_list: "Len ak ste v predchádzajúcom mesiaci fakturovali služby firmám v inom štáte EÚ.",
     invoices: "Faktúry",
@@ -161,6 +177,7 @@ const TEXT: Record<Lang, Record<string, string>> = {
     overdue: "overdue",
     taxes: "Taxes & insurance",
     done: "Done",
+    estimated: "estimated date",
     onlyIf_vat_identified: "Only if you bought services from abroad (e.g. ads) in the previous month.",
     onlyIf_ec_sales_list: "Only if you invoiced services to businesses in another EU country in the previous month.",
     invoices: "Invoices",
@@ -279,7 +296,7 @@ export class IntegrationsService {
       .where(eq(schema.tenants.id, tenantId));
     // A document language other than cs / sk (de, fr…) reads English, as in the e-mails.
     const lang: Lang = t?.locale === "sk" || t?.locale === "en" ? t.locale : !t?.locale || t.locale === "cs" ? "cs" : "en";
-    const profile: TaxProfile = { country: t?.country ?? "CZ", vatStatus: t?.vatStatus ?? "non_payer", legalEntity: isLegalEntityName(t?.legalName), flatTax: t?.flatTaxRegime ?? null };
+    const profile: TaxProfile = { country: t?.country ?? "CZ", vatStatus: t?.vatStatus ?? "non_payer", legalEntity: isLegalEntityName(t?.legalName) || isPackLegalEntityName(t?.legalName), flatTax: t?.flatTaxRegime ?? null };
     return { company: t?.company ?? "Billanta", lang, vatPayer: Boolean(t?.vatPayer), profile, advances: normalizeTaxAdvances(t?.taxAdvances) };
   }
 
@@ -302,9 +319,13 @@ export class IntegrationsService {
         | string[]
         | null
         | undefined;
-      const kinds = Array.isArray(chosen)
-        ? chosen.filter((k): k is TaxDeadlineKind => (TAX_DEADLINE_KINDS as readonly string[]).includes(k))
-        : defaultTaxDeadlineKinds(profile.vatStatus, profile.flatTax, profile.country);
+      // The CZ / SK calendar only for CZ / SK; a pack country saves its own keys in the same slot.
+      const kinds = !countryFeatures(profile.country).taxDeadlines
+        ? []
+        : Array.isArray(chosen)
+          ? chosen.filter((k): k is TaxDeadlineKind => (TAX_DEADLINE_KINDS as readonly string[]).includes(k))
+          : defaultTaxDeadlineKinds(profile.vatStatus, profile.flatTax, profile.country);
+      const packKeys = chosenPackTaxKeys(profile, Array.isArray(chosen) ? chosen.filter((k) => typeof k === "string") : null);
 
       const events: IcsEvent[] = [];
       const marks = await loadTaxDeadlineMarks(db, daysBefore(now, 1));
@@ -317,6 +338,19 @@ export class IntegrationsService {
           date,
           summary: d.done ? `${t.done}: ${summary}` : summary,
           description: [d.conditional ? t[`onlyIf_${d.kind}`] : null, ...(d.details ?? [])].filter(Boolean).join("\n") || undefined,
+          categories: [t.taxes!],
+        });
+      }
+      // Empty for CZ / SK. Same reviewed rows as the dashboard card, a year ahead.
+      for (const d of feedPackTaxDeadlines(upcomingPackDeadlines(profile, iso(now), 366, packKeys), marks)) {
+        const title = localized(d.title, lang);
+        const summary = d.estimated ? `${title} (${t.estimated})` : title;
+        events.push({
+          uid: `tax-${d.key}-${d.date}@billanta`,
+          date: d.date,
+          summary: d.done ? `${t.done}: ${summary}` : summary,
+          description: [d.appliesTo ? localized(d.appliesTo, lang) : null, `${d.source.title}: ${d.source.url}`].filter(Boolean).join("\n"),
+          url: d.source.url,
           categories: [t.taxes!],
         });
       }

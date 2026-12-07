@@ -4,7 +4,7 @@ import { generateDataKey, open, openInvoicePdfModel, renderInvoicePdf, seal } fr
 import { describe, expect, it, vi } from "vitest";
 import * as schema from "../../drizzle/schema";
 import { computeVatBreakdown } from "./invoice-total.util";
-import { bilingualLabels, InvoicePdfService, mentionsReverseCharge, displayPostalCode } from "./invoice-pdf.service";
+import { bilingualLabels, InvoicePdfService, packLabels, mentionsReverseCharge, displayPostalCode } from "./invoice-pdf.service";
 
 type InvoiceRow = typeof schema.invoices.$inferSelect;
 type ContactRow = typeof schema.contacts.$inferSelect;
@@ -212,6 +212,19 @@ describe("InvoicePdfService.generate", () => {
     expect(written.some((w) => w.includes("(koncept)"))).toBe(true);
     qr.mockRestore();
     text.mockRestore();
+  });
+});
+
+describe("packLabels", () => {
+  const en = { vat: "VAT", vatRecap: "VAT summary", vatInHome: "VAT in {currency}", total: "Total" };
+  it("names the pack's own tax in English", () => {
+    const out = packLabels(en as never, "AU", "en") as unknown as typeof en;
+    expect(out).toEqual({ vat: "GST", vatRecap: "GST summary", vatInHome: "GST in {currency}", total: "Total" });
+  });
+  it("keeps VAT for GB, CZ and other languages", () => {
+    expect(packLabels(en as never, "GB", "en")).toBe(en);
+    expect(packLabels(en as never, "CZ", "en")).toBe(en);
+    expect(packLabels(en as never, "AU", "cs")).toBe(en);
   });
 });
 

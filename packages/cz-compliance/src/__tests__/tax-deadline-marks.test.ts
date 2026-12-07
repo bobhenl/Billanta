@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { isTaxDeadlineKind, openTaxDeadlines, splitTaxDeadlines, taxDeadlineKey } from '../tax-deadline-marks.js';
+import { upcomingPackDeadlines } from '../pack-tax-deadlines.js';
+import {
+  isTaxDeadlineKind,
+  isTaxDeadlineMarkKind,
+  openPackTaxDeadlines,
+  openTaxDeadlines,
+  packTaxDeadlineKey,
+  splitPackTaxDeadlines,
+  splitTaxDeadlines,
+  taxDeadlineKey,
+} from '../tax-deadline-marks.js';
 import { upcomingTaxDeadlines, type TaxDeadline } from '../tax-deadlines.js';
 
 const row = (kind: TaxDeadline['kind'], y: number, m: number, d: number): TaxDeadline => ({ kind, date: new Date(y, m - 1, d), daysLeft: 0 });
@@ -49,5 +59,37 @@ describe('isTaxDeadlineKind', () => {
     expect(isTaxDeadlineKind('social')).toBe(true);
     expect(isTaxDeadlineKind('Social')).toBe(false);
     expect(isTaxDeadlineKind(3)).toBe(false);
+  });
+});
+
+describe('pack deadline marks', () => {
+  const gb = { country: 'GB', vatStatus: 'payer' as const, legalEntity: true };
+  // 2027-01-31 Self Assessment, 2027-02-07 VAT quarter.
+  const list = upcomingPackDeadlines(gb, '2026-12-20', 60);
+
+  it('keys an occurrence by the pack key and its due day', () => {
+    expect(packTaxDeadlineKey({ key: 'gb.vat_quarterly', date: '2027-02-07' })).toBe('gb.vat_quarterly:2027-02-07');
+  });
+
+  it('done moves one occurrence, a mute hides the whole kind and wins over done', () => {
+    expect(list.map((d) => d.key)).toEqual(['gb.self_assessment', 'gb.vat_quarterly']);
+    const done = splitPackTaxDeadlines(list, { done: ['gb.vat_quarterly:2027-02-07'], muted: [] });
+    expect(done.done.map((d) => d.key)).toEqual(['gb.vat_quarterly']);
+    expect(done.open.map((d) => d.key)).toEqual(['gb.self_assessment']);
+    const muted = splitPackTaxDeadlines(list, { done: ['gb.vat_quarterly:2027-02-07'], muted: ['gb.vat_quarterly'] });
+    expect(muted.muted.map((d) => d.key)).toEqual(['gb.vat_quarterly']);
+    expect(muted.done).toEqual([]);
+    // A CZ kind with the same name never mutes a pack key.
+    expect(openPackTaxDeadlines(list, { done: [], muted: ['vat_quarterly'] })).toEqual(list);
+  });
+
+  it('accepts CZ kinds and pack keys of at most 32 characters for the API', () => {
+    expect(isTaxDeadlineMarkKind('health')).toBe(true);
+    expect(isTaxDeadlineMarkKind('gb.vat_quarterly')).toBe(true);
+    expect(isTaxDeadlineMarkKind('de.' + 'x'.repeat(29))).toBe(true);
+    expect(isTaxDeadlineMarkKind('de.' + 'x'.repeat(30))).toBe(false);
+    expect(isTaxDeadlineMarkKind('GB.vat')).toBe(false);
+    expect(isTaxDeadlineMarkKind('gb.vat_quarterly:2027-02-07')).toBe(false);
+    expect(isTaxDeadlineMarkKind(null)).toBe(false);
   });
 });

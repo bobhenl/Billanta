@@ -468,8 +468,13 @@
       "manageInSettings": "Upravit v Nastavení → Notifikace",
       "hiddenLink": "{count, plural, =0 {Nepřipomínané termíny} one {# skrytý} few {# skryté} other {# skrytých}}",
       "hideHidden": "Skrýt",
-      "packHint": "Termíny na 45 dní dopředu podle úředních zdrojů vaší země. Billanta neví, jak často podáváte, proto ukazuje všechny varianty. Co už máte podané, nesleduje.",
-      "packSource": "Zdroj: {source} (ověřeno {checked})"
+      "packHint": "Termíny na 45 dní dopředu podle úředních zdrojů vaší země. Billanta neví, jak často podáváte, proto ukazuje všechny varianty. Co se vás netýká, vypněte, a co máte hotové, odškrtněte.",
+      "packSource": "Zdroj: {source} (ověřeno {checked})",
+      "pack": {
+        "period": "Období {from} – {to}",
+        "estimated": "Orientační datum, úřad ho každý rok potvrzuje",
+        "customizeHint": "Nabízíme jen termíny vaší země, které se vás týkají. Méně časté varianty jsou vypnuté, zapněte je, pokud je máte."
+      }
     },
     "fxRates": {
       "title": "Kurzy ČNB",
@@ -4833,6 +4838,14 @@
           ]
         },
         {
+          "title": "Oslovování obchodních partnerů",
+          "body": [
+            "Možné partnery (hostingy, e-shopové platformy, agentury, provozovatele serverů a tvůrce, kteří podnikají) oslovujeme jednotlivě a ručně. Používáme jen kontakt, který dotyčný sám zveřejnil pro obchodní účely nebo spolupráci, například na svém webu nebo profilu na sociální síti. Kontakty nekupujeme ani je hromadně nesbíráme.",
+            "Evidujeme jméno nebo název, zveřejněný kontakt, odkud jsme ho získali, datum a průběh komunikace. Právním základem je oprávněný zájem na navázání obchodní spolupráce (čl. 6 odst. 1 písm. f GDPR).",
+            "Když odpovíte, že zájem nemáte, nebo proti zpracování vznesete námitku, už vás neoslovíme. Ponecháme si jen jméno nebo název se záznamem „neoslovovat“, aby se to neopakovalo. Kontakty, se kterými ke spolupráci nedošlo, mažeme nejpozději do 6 měsíců."
+          ]
+        },
+        {
           "title": "Režim pro třídy",
           "body": [
             "V režimu pro třídy je správcem osobních údajů žáků škola, za kterou jedná učitel, jenž třídu zakládá. Provozovatel je jen zpracovatelem podle smlouvy se školou o zpracování osobních údajů, kterou zveřejníme na stránce Smlouva se školou.",
@@ -8150,7 +8163,8 @@
     "taxReturnLink": "Podklady pro daňové přiznání →",
     "netIncomeLink": "Po zdanění",
     "sealedNote": "{count, plural, one {# doklad se zašifrovanými částkami není započten} few {# doklady se zašifrovanými částkami nejsou započteny} other {# dokladů se zašifrovanými částkami není započteno}} v součtech.",
-    "paymentAuditLink": "Audit plateb"
+    "paymentAuditLink": "Audit plateb",
+    "returnSummaryLink": "Podklad pro daňové přiznání k DPH"
   },
   "siteSearch": {
     "title": "Hledat na webu",
@@ -10290,6 +10304,162 @@
         "required": "Povinné",
         "conditional": "Podmíněné",
         "recommended": "Doporučené"
+      }
+    },
+    "countryTools": {
+      "picker": "Kde máte firmu?",
+      "otherCountries": "{tool} pro další země",
+      "suggestion": "Podnikáte v zemi {country}? Otevřete stránku s pravidly této země.",
+      "checked": "Údaje ověřeny {date}.",
+      "disclaimer": "Přehled pro orientaci, ne daňová rada. Pravidla se mění, proto si údaj před použitím ověřte v oficiálních zdrojích níže.",
+      "publicHoliday": "Státní svátek",
+      "scope": {
+        "appliesTo": "Platí pro: {countries}.",
+        "forCountry": "{country}: {tool}",
+        "otherCountries": "Ostatní země: {tool}"
+      },
+      "lookup": {
+        "title": "V jakém rejstříku hledáme",
+        "lead": "Kde jsme napojeni na národní obchodní rejstřík, hledáme přímo v něm. Ve zbytku EU ověřujeme DIČ v systému VIES a mimo EU hledáme ve světovém registru LEI.",
+        "country": "Země",
+        "source": "Rejstřík",
+        "vies": "Registr plátců DPH v EU (VIES), podle DIČ",
+        "lei": "Světový registr LEI, jen větší firmy"
+      },
+      "hub": {
+        "title": "Kalkulačky pro další země",
+        "lead": "DPH, náležitosti faktury a daňové termíny podle pravidel jednotlivých zemí, každá na vlastní stránce.",
+        "vat": "DPH",
+        "invoice-requirements": "Náležitosti faktury",
+        "tax-calendar": "Daňový kalendář"
+      },
+      "vat": {
+        "title": "Kalkulačka {tax}: {country}",
+        "titleNone": "DPH: {country}",
+        "description": "Spočítejte {tax} v zemi {country} z ceny bez daně i s daní. Aktuální sazby: {rates}.",
+        "descriptionRegions": "{tax} v zemi {country} se liší podle regionu, od {min} % do {max} %. Vyberte region a spočítejte daň z ceny bez daně i s daní.",
+        "descriptionNone": "Země {country} nemá celostátní DPH. Co to znamená pro vaše faktury.",
+        "lead": "Vyberte sazbu a zadejte částku. Kalkulačka daň k ceně přičte, nebo ji z ceny s daní vypočte.",
+        "leadRegions": "Sazba závisí na tom, kde prodáváte. Vyberte region, potom sazbu a zadejte částku.",
+        "none": "Země {country} nemá celostátní DPH ani podobnou daň z prodeje.",
+        "noneDetail": "Faktura firmy ze země {country} proto řádek s DPH nemá. Na některé zboží se ale mohou vztahovat místní daně nebo poplatky, ověřte si je v oficiálním zdroji níže.",
+        "ratesTitle": "Sazby {tax}: {country}",
+        "rateCol": "Sazba",
+        "kindCol": "Druh",
+        "appliesCol": "Na co se vztahuje",
+        "kinds": {
+          "standard": "základní",
+          "reduced": "snížená",
+          "super_reduced": "super snížená",
+          "parking": "přechodná",
+          "zero": "nulová"
+        },
+        "since": "Platí od {date}.",
+        "upcoming": "Od {date} se sazby mění na {rates}.",
+        "regionsTitle": "Sazby podle regionu",
+        "regionsNote": "K těmto sazbám se mohou přičítat místní přirážky měst nebo okresů.",
+        "regionCol": "Region",
+        "registrationTitle": "Kdy se musíte registrovat",
+        "threshold": "K {tax} se musíte registrovat, jakmile obrat překročí {amount}.",
+        "smallBusiness": "Pod hranicí {amount} může malá firma zůstat mimo {tax} a na fakturách pak uvádí tuto poznámku:",
+        "reverseTitle": "Přenesená daňová povinnost",
+        "reverseCrossBorder": "Při dodání firmě v jiné zemi daň odvádí odběratel a na faktuře je uvedeno:",
+        "reverseDomestic": "U některých tuzemských plnění daň odvádí odběratel a na faktuře je uvedeno:",
+        "fields": {
+          "region": "Region",
+          "nationwide": "Celostátní sazba",
+          "rate": "Sazba",
+          "mode": "Částka je",
+          "fromNet": "bez {tax}",
+          "fromGross": "s {tax}",
+          "amount": "Částka"
+        },
+        "result": {
+          "net": "Bez {tax}",
+          "gross": "S {tax}"
+        }
+      },
+      "invoice": {
+        "title": "Náležitosti faktury: {country}",
+        "titlePractice": "Faktura v zemi {country}: co obvykle obsahuje",
+        "description": "Povinné údaje faktury v zemi {country} (celkem {count}), pravidla číslování, jak dlouho faktury archivovat a povinnosti e-fakturace.",
+        "descriptionPractice": "Co faktura v zemi {country} obvykle obsahuje, jak ji číslovat a jak dlouho ji uchovávat.",
+        "lead": "Odpovězte na pár otázek a uvidíte, které údaje musí vaše faktura obsahovat.",
+        "practice": "Zákon v zemi {country} úplný seznam náležitostí faktury nestanoví. Níže je běžná praxe, kterou očekávají odběratelé i finanční úřad.",
+        "documentTitle": "Název dokladu",
+        "docTitle": "Faktura nese název „{title}“.",
+        "docTitleSimplified": "Zjednodušená faktura nese název „{title}“.",
+        "simplified": "Do částky {amount} stačí zjednodušená faktura s menším počtem údajů.",
+        "numberingTitle": "Číslování a archivace",
+        "gapless": "Čísla faktur musí tvořit jednu nepřerušenou řadu.",
+        "notGapless": "Čísla musí být jedinečná, mezery v řadě jsou ale povolené.",
+        "multipleSeries": "Můžete vést více číselných řad, třeba jednu pro každou pobočku.",
+        "seriesRegistration": "Číselnou řadu je nutné před použitím zaregistrovat u finančního úřadu.",
+        "homeCurrency": "Při fakturaci v cizí měně se daň musí uvést i v {currency}.",
+        "retention": "{years, plural, one {Faktury uchovávejte # rok.} few {Faktury uchovávejte # roky.} other {Faktury uchovávejte # let.}}",
+        "einvoicingTitle": "Elektronická fakturace",
+        "einvoicingNone": "Země {country} zatím povinnou e-fakturaci neohlásila. Stačí faktura v PDF.",
+        "scope": {
+          "b2g": "Faktury veřejným institucím",
+          "b2b": "Faktury mezi firmami",
+          "b2c": "Faktury spotřebitelům"
+        },
+        "inForce": "platí",
+        "from": "od {date}",
+        "model": {
+          "post_audit": "faktury se posílají volně a kontrolují se zpětně",
+          "clearance": "každou fakturu schválí finanční správa dřív, než ji dostane odběratel",
+          "real_time_reporting": "údaje z faktur se hlásí finanční správě v reálném čase",
+          "peppol_exchange": "faktury se posílají sítí Peppol"
+        },
+        "formats": "Formáty: {formats}",
+        "yes": "Ano",
+        "no": "Ne",
+        "count": "{count, plural, one {# povinný údaj} few {# povinné údaje} other {# povinných údajů}}",
+        "ask": {
+          "taxRegistered": "Jste registrovaní k {tax}?",
+          "b2b": "Je odběratel firma?",
+          "crossBorder": "Je odběratel v jiné zemi?",
+          "aboveSimplified": "Je faktura na víc než {amount}?"
+        },
+        "fields": {
+          "invoice_number": "Číslo faktury",
+          "issue_date": "Datum vystavení",
+          "supply_date": "Datum uskutečnění plnění",
+          "due_date": "Datum splatnosti",
+          "supplier_name": "Jméno nebo název dodavatele",
+          "supplier_address": "Adresa dodavatele",
+          "supplier_company_id": "Identifikační číslo dodavatele",
+          "supplier_vat_id": "DIČ dodavatele pro DPH",
+          "supplier_tax_id": "Daňové číslo dodavatele",
+          "customer_name": "Jméno nebo název odběratele",
+          "customer_address": "Adresa odběratele",
+          "customer_vat_id": "DIČ odběratele pro DPH",
+          "line_description": "Popis zboží nebo služby",
+          "line_quantity": "Množství",
+          "line_unit_price": "Jednotková cena",
+          "tax_rate_per_line": "Sazba daně u každé položky",
+          "tax_amount_per_rate": "Výše daně pro každou sazbu",
+          "total_with_tax": "Celková částka s daní",
+          "tax_in_local_currency": "Daň v místní měně",
+          "document_title": "Název dokladu"
+        },
+        "when": {
+          "tax_registered": "pokud jste registrovaní k dani",
+          "b2b": "u odběratele firmy",
+          "cross_border": "u odběratele v zahraničí",
+          "above_simplified_threshold": "nad limitem zjednodušené faktury"
+        }
+      },
+      "calendar": {
+        "title": "Daňový kalendář {year}: {country}",
+        "description": "{count, plural, one {# daňový termín} few {# daňové termíny} other {# daňových termínů}} pro firmy v zemi {country} v roce {year}, měsíc po měsíci.",
+        "lead": "Termíny přiznání a plateb, které firmy v zemi {country} obvykle mají. Vaše termíny se mohou lišit, třeba při jiném daňovém roce nebo jiné četnosti podání.",
+        "few": "Pro zemi {country} zatím máme jen několik termínů. Úplný seznam najdete v oficiálním zdroji níže.",
+        "englishTitles": "Názvy termínů jsou v angličtině.",
+        "year": "Rok",
+        "empty": "V tomto roce nemáme žádné termíny.",
+        "next": "nejbližší"
       }
     }
   },
@@ -14946,7 +15116,53 @@
     },
     "answersLocked": "Řešení vidí učitelé po přihlášení.",
     "answersLogin": "Přihlásit se",
-    "answersSignup": "Založit účet učitele"
+    "answersSignup": "Založit účet učitele",
+    "country": {
+      "title": "Stejné cvičení pro jinou zemi",
+      "lead": "Lekce vychází z českého a slovenského práva. Vyberte jinou zemi a třída dostane stejný typ otázek s pravidly a čísly té země.",
+      "pick": "Země",
+      "source": "Sestaveno ze stejných údajů o zemích jako naše kalkulačky. Než podle čísla budete známkovat, ověřte si ho v oficiálním zdroji.",
+      "q": {
+        "no_tax": "Má země {country} celostátní DPH nebo podobnou daň?",
+        "standard_rate": "Jaká je základní sazba {tax} v zemi {country}?",
+        "reduced_rates": "Jaké snížené sazby {tax} má země {country}?",
+        "tax_from_net": "Cena bez {tax} je {net}. Kolik činí {tax} při sazbě {rate} % a jaká je cena celkem?",
+        "tax_from_gross": "Cena včetně {tax} ve výši {rate} % je {gross}. Kolik z ní tvoří {tax} a jaká je cena bez daně?",
+        "registration": "Kdy se firma v zemi {country} musí registrovat k {tax}?",
+        "small_business": "Může malá firma v zemi {country} zůstat mimo {tax} a co pak musí uvádět na fakturách?",
+        "required_fields": "Vyjmenujte údaje, které musí obsahovat každá faktura v zemi {country}.",
+        "document_title": "Jaký název musí nést faktura v zemi {country}?",
+        "gapless": "Musí čísla faktur v zemi {country} tvořit jednu nepřerušenou řadu?",
+        "retention": "Jak dlouho musí firma v zemi {country} uchovávat faktury?",
+        "supply_date": "Musí faktura v zemi {country} kromě data vystavení uvádět i datum plnění?",
+        "home_currency": "Fakturujete v cizí měně. Musí faktura v zemi {country} uvádět {tax} i v {currency}?",
+        "reverse_charge": "Co musí stát na faktuře v zemi {country}, když daň odvádí odběratel (přenesená daňová povinnost)?",
+        "customer_vat_id": "Musí faktura v zemi {country} uvádět DIČ odběratele?",
+        "einvoicing": "Odkdy si firmy v zemi {country} musí posílat elektronické faktury?"
+      },
+      "a": {
+        "no_tax": "Ne. Země {country} nemá jednu celostátní sazbu: taková daň buď neexistuje, nebo sazby určují jednotlivé státy a regiony.",
+        "standard_rate": "{rate} %",
+        "reduced_rates": "{rates}",
+        "reduced_rates_none": "Žádné, jen základní sazbu.",
+        "tax_from_net": "{tax} činí {amount}, celkem {gross}.",
+        "tax_from_gross": "{tax} činí {amount}, cena bez daně je {net}.",
+        "registration": "Jakmile její obrat překročí {amount}.",
+        "small_business": "Ano, pod hranicí {amount}. Na faktuře pak stojí: {note}",
+        "document_title": "„{title}“",
+        "gapless_yes": "Ano, mezery v řadě nejsou povolené.",
+        "gapless_no": "Ne, čísla musí být jedinečná, ale mezery jsou povolené.",
+        "retention": "{years, plural, one {# rok} few {# roky} other {# let}}",
+        "supply_date_yes": "Ano, datum plnění je povinný údaj.",
+        "supply_date_no": "Ne, stačí datum vystavení.",
+        "home_currency_yes": "Ano, {tax} se musí uvést i v {currency}.",
+        "home_currency_no": "Ne, stačí měna faktury.",
+        "customer_vat_id_yes": "Ano, alespoň u některých odběratelů (třeba u firmy v zahraničí).",
+        "customer_vat_id_no": "Mezi povinnými údaji není, v praxi se ale běžně uvádí.",
+        "einvoicing_from": "Od {date}.",
+        "einvoicing_none": "Taková povinnost zatím neplatí."
+      }
+    }
   },
   "coworkingPoster": {
     "title": "Plakát pro coworking",
@@ -16679,6 +16895,28 @@
     "notSubmit": "Neposílá faktury do státní platformy pro e-faktury a nehlásí je finanční správě.",
     "notAdvice": "Nenahrazuje účetní. Pravidla na této stránce jsou shrnutí, ne daňové poradenství.",
     "ctaDemo": "Vyzkoušet demo jako firma v zemi {country}"
+  },
+  "returnSummary": {
+    "metaTitle": "Podklad pro přiznání k DPH",
+    "title": "Podklad pro {form}",
+    "back": "← Přehledy",
+    "from": "Od",
+    "to": "Do",
+    "show": "Zobrazit",
+    "downloadCsv": "Stáhnout CSV",
+    "box": "Řádek",
+    "label": "Popis na formuláři",
+    "amount": "Částka",
+    "byHand": "doplňte ručně",
+    "reverseChargeNote": "{count, plural, one {# výdaj je} few {# výdaje jsou} other {# výdajů je}} v režimu přenesení daňové povinnosti. Jejich daň není v žádném řádku, doplňte ji ručně.",
+    "exemptNote": "Billanta nerozlišuje osvobozená plnění od plnění se sazbou 0 %: všechna jsou v řádku pro nulovou sazbu.",
+    "portal": "Podat na {title}",
+    "source": "Popis formuláře",
+    "disclaimer": "Jen podklad, ne daňové poradenství. Částky jsou spočítané z vystavených dokladů podle data plnění a z výdajů podle data, v domácí měně. Řádky formuláře ověřeny {checked}. Před podáním je zkontrolujte.",
+    "notSupported": "Tento podklad je pro firmy v zemích s vlastním balíčkem (Spojené království, Austrálie, Nový Zéland, Kanada, Irsko, Singapur, USA). Pro Česko a Slovensko použijte exporty DPH v Nastavení › Exporty.",
+    "noTenant": "Nejdřív si založte firmu.",
+    "loadError": "Podklad se nepodařilo načíst. Zkuste to prosím znovu.",
+    "ratesUnavailable": "Chybí směnný kurz pro některý doklad v cizí měně. Zkuste to později."
   },
   "countryTools": {
     "badge": "Země: {country}",

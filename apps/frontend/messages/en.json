@@ -468,8 +468,13 @@
       "manageInSettings": "Change in Settings → Notifications",
       "hiddenLink": "{count, plural, =0 {Muted deadlines} one {# hidden} other {# hidden}}",
       "hideHidden": "Hide",
-      "packHint": "Deadlines for the next 45 days from your country's official sources. Billanta does not know how often you file, so it lists every option. It does not track what you have already filed.",
-      "packSource": "Source: {source} (checked {checked})"
+      "packHint": "Deadlines for the next 45 days from your country's official sources. Billanta does not know how often you file, so it lists every option. Turn off what does not apply to you and tick off what you have filed.",
+      "packSource": "Source: {source} (checked {checked})",
+      "pack": {
+        "period": "Period {from} – {to}",
+        "estimated": "Estimated date, confirmed by the tax office each year",
+        "customizeHint": "Only the deadlines of your country that concern you are offered. Less common options start unticked; tick them if they apply to you."
+      }
     },
     "fxRates": {
       "title": "ČNB exchange rates",
@@ -4833,6 +4838,14 @@
           ]
         },
         {
+          "title": "Contacting business partners",
+          "body": [
+            "We contact possible partners (hosting providers, e-shop platforms, agencies, server operators and creators who run a business) one by one, by hand. We only use a contact the person or company has published for business or collaboration, for example on their website or social media profile. We do not buy contact lists or collect contacts in bulk.",
+            "We keep the name, the published contact, where we found it, the date and the course of the conversation. The legal basis is our legitimate interest in starting a business relationship (Art. 6(1)(f) GDPR).",
+            "If you reply that you are not interested, or object to the processing, we will not contact you again. We keep only the name with a \"do not contact\" note so it does not happen again. Contacts that did not lead to a partnership are deleted within 6 months at the latest."
+          ]
+        },
+        {
           "title": "Classroom mode",
           "body": [
             "In the classroom mode the controller of pupils’ personal data is the school, acting through the teacher who sets up the class. The operator is only a processor under the school data processing contract, which we will publish on the School contract page.",
@@ -8150,7 +8163,8 @@
     "taxReturnLink": "Tax return summary →",
     "netIncomeLink": "After taxes",
     "sealedNote": "{count, plural, one {# document with encrypted amounts is} other {# documents with encrypted amounts are}} not included in the totals.",
-    "paymentAuditLink": "Payment audit"
+    "paymentAuditLink": "Payment audit",
+    "returnSummaryLink": "VAT / GST return summary"
   },
   "siteSearch": {
     "title": "Search the site",
@@ -10290,6 +10304,162 @@
         "required": "Required",
         "conditional": "Conditional",
         "recommended": "Recommended"
+      }
+    },
+    "countryTools": {
+      "picker": "Where is your business based?",
+      "otherCountries": "{tool} for other countries",
+      "suggestion": "Business in {country}? Open the page with the rules of {country}.",
+      "checked": "Data checked on {date}.",
+      "disclaimer": "An overview to help you find your way, not tax advice. Rules change, so check the official sources below before you rely on a figure.",
+      "publicHoliday": "Public holiday",
+      "scope": {
+        "appliesTo": "Applies to: {countries}.",
+        "forCountry": "{country}: {tool}",
+        "otherCountries": "Other countries: {tool}"
+      },
+      "lookup": {
+        "title": "Which register is searched",
+        "lead": "The lookup uses each country’s own business register where we connect to it. Elsewhere in the EU it checks the VAT number in VIES, and outside the EU it searches the worldwide LEI register.",
+        "country": "Country",
+        "source": "Register",
+        "vies": "EU VAT register (VIES), by VAT number",
+        "lei": "Worldwide LEI register, larger companies only"
+      },
+      "hub": {
+        "title": "Calculators for other countries",
+        "lead": "VAT, invoice requirements and tax deadlines with the rules of each country, on their own pages.",
+        "vat": "VAT",
+        "invoice-requirements": "Invoice requirements",
+        "tax-calendar": "Tax calendar"
+      },
+      "vat": {
+        "title": "{tax} calculator for {country}",
+        "titleNone": "VAT in {country}",
+        "description": "Work out {tax} in {country} from the net or the gross price. Current rates: {rates}.",
+        "descriptionRegions": "{tax} in {country} differs by region, from {min} % to {max} %. Pick the region and work out the tax from the net or gross price.",
+        "descriptionNone": "{country} has no nationwide VAT. What that means for your invoices.",
+        "lead": "Pick the rate and enter an amount. The calculator adds the tax to a net price or takes it out of a gross one.",
+        "leadRegions": "The rate depends on where you sell. Pick the region, then the rate, and enter an amount.",
+        "none": "{country} has no nationwide VAT or similar sales tax.",
+        "noneDetail": "An invoice from a business in {country} therefore carries no VAT line. Local taxes or duties on specific goods may still apply, so check the official source below.",
+        "ratesTitle": "{tax} rates in {country}",
+        "rateCol": "Rate",
+        "kindCol": "Type",
+        "appliesCol": "Applies to",
+        "kinds": {
+          "standard": "standard",
+          "reduced": "reduced",
+          "super_reduced": "super-reduced",
+          "parking": "parking",
+          "zero": "zero"
+        },
+        "since": "In force since {date}.",
+        "upcoming": "From {date} the rates change to {rates}.",
+        "regionsTitle": "Rates by region",
+        "regionsNote": "Local surcharges of cities or counties can add to these rates.",
+        "regionCol": "Region",
+        "registrationTitle": "When you must register",
+        "threshold": "You must register for {tax} once your turnover passes {amount}.",
+        "smallBusiness": "Below {amount} a small business can stay outside {tax}, and its invoices then carry this note:",
+        "reverseTitle": "Reverse charge",
+        "reverseCrossBorder": "On a supply to a business in another country the customer pays the tax, and the invoice says:",
+        "reverseDomestic": "For some domestic supplies the customer pays the tax, and the invoice says:",
+        "fields": {
+          "region": "Region",
+          "nationwide": "Nationwide rate",
+          "rate": "Rate",
+          "mode": "The amount is",
+          "fromNet": "without {tax}",
+          "fromGross": "with {tax}",
+          "amount": "Amount"
+        },
+        "result": {
+          "net": "Without {tax}",
+          "gross": "With {tax}"
+        }
+      },
+      "invoice": {
+        "title": "What an invoice in {country} must contain",
+        "titlePractice": "Invoices in {country}: what they usually contain",
+        "description": "The {count} items an invoice in {country} must show, numbering rules, how long to keep invoices and the e-invoicing obligations.",
+        "descriptionPractice": "What an invoice in {country} usually shows, how to number it and how long to keep it.",
+        "lead": "Answer a few questions and see which items your invoice must show.",
+        "practice": "The law in {country} does not prescribe a full list of invoice items. The list below is common practice that customers and tax inspectors expect.",
+        "documentTitle": "Title of the document",
+        "docTitle": "An invoice is titled “{title}”.",
+        "docTitleSimplified": "A simplified invoice is titled “{title}”.",
+        "simplified": "Up to {amount} a simplified invoice with fewer items is enough.",
+        "numberingTitle": "Numbering and keeping invoices",
+        "gapless": "Invoice numbers must form one unbroken series.",
+        "notGapless": "Numbers must be unique, but gaps in the series are allowed.",
+        "multipleSeries": "You can run several number series, for example one per branch.",
+        "seriesRegistration": "A number series has to be registered with the tax office before you use it.",
+        "homeCurrency": "The tax must also be shown in {currency} when you invoice in another currency.",
+        "retention": "{years, plural, one {Keep invoices for # year.} other {Keep invoices for # years.}}",
+        "einvoicingTitle": "E-invoicing",
+        "einvoicingNone": "{country} has no e-invoicing obligation announced yet. A PDF invoice is fine.",
+        "scope": {
+          "b2g": "Invoices to public bodies",
+          "b2b": "Invoices between businesses",
+          "b2c": "Invoices to consumers"
+        },
+        "inForce": "in force",
+        "from": "from {date}",
+        "model": {
+          "post_audit": "invoices are exchanged freely and checked afterwards",
+          "clearance": "each invoice is cleared by the tax authority before it reaches the customer",
+          "real_time_reporting": "invoice data is reported to the tax authority in real time",
+          "peppol_exchange": "invoices are exchanged over the Peppol network"
+        },
+        "formats": "Formats: {formats}",
+        "yes": "Yes",
+        "no": "No",
+        "count": "{count, plural, one {# required item} other {# required items}}",
+        "ask": {
+          "taxRegistered": "Are you registered for {tax}?",
+          "b2b": "Is the customer a business?",
+          "crossBorder": "Is the customer in another country?",
+          "aboveSimplified": "Is the invoice for more than {amount}?"
+        },
+        "fields": {
+          "invoice_number": "Invoice number",
+          "issue_date": "Date of issue",
+          "supply_date": "Date of supply",
+          "due_date": "Due date",
+          "supplier_name": "Supplier’s name",
+          "supplier_address": "Supplier’s address",
+          "supplier_company_id": "Supplier’s company registration number",
+          "supplier_vat_id": "Supplier’s VAT number",
+          "supplier_tax_id": "Supplier’s tax number",
+          "customer_name": "Customer’s name",
+          "customer_address": "Customer’s address",
+          "customer_vat_id": "Customer’s VAT number",
+          "line_description": "Description of the goods or services",
+          "line_quantity": "Quantity",
+          "line_unit_price": "Unit price",
+          "tax_rate_per_line": "Tax rate of each line",
+          "tax_amount_per_rate": "Tax amount for each rate",
+          "total_with_tax": "Total including tax",
+          "tax_in_local_currency": "Tax in the local currency",
+          "document_title": "Title of the document"
+        },
+        "when": {
+          "tax_registered": "if you are registered for the tax",
+          "b2b": "for a business customer",
+          "cross_border": "for a customer abroad",
+          "above_simplified_threshold": "above the simplified invoice limit"
+        }
+      },
+      "calendar": {
+        "title": "Tax calendar {year}: {country}",
+        "description": "{count, plural, one {# tax deadline} other {# tax deadlines}} for businesses in {country} in {year}, month by month.",
+        "lead": "Deadlines for returns and payments that businesses in {country} usually have. Your own dates may differ, for example with a different tax year or filing frequency.",
+        "few": "We only have a few deadlines for {country} so far. Check the official source below for the full list.",
+        "englishTitles": "Deadline names are in English.",
+        "year": "Year",
+        "empty": "No deadlines in this year.",
+        "next": "next"
       }
     }
   },
@@ -14946,7 +15116,53 @@
     },
     "answersLocked": "Teachers see the answers once they sign in.",
     "answersLogin": "Log in",
-    "answersSignup": "Create a teacher account"
+    "answersSignup": "Create a teacher account",
+    "country": {
+      "title": "The same exercise for another country",
+      "lead": "The lesson follows Czech and Slovak law. Pick another country and the class gets the same kind of questions with that country’s rules and numbers.",
+      "pick": "Country",
+      "source": "Built from the same country data as our calculators. Check the official source before you grade on a figure.",
+      "q": {
+        "no_tax": "Is there a nationwide VAT or a similar tax in {country}?",
+        "standard_rate": "What is the standard {tax} rate in {country}?",
+        "reduced_rates": "Which reduced {tax} rates does {country} have?",
+        "tax_from_net": "A price without {tax} is {net}. How much is {tax} at {rate} %, and what is the total?",
+        "tax_from_gross": "A price including {rate} % {tax} is {gross}. How much of it is {tax}, and what is the price without it?",
+        "registration": "When must a business in {country} register for {tax}?",
+        "small_business": "Can a small business in {country} stay outside {tax}, and what must its invoices then say?",
+        "required_fields": "Name the items every invoice in {country} must show.",
+        "document_title": "What must an invoice in {country} be titled?",
+        "gapless": "Must invoice numbers in {country} form one unbroken series?",
+        "retention": "How long must a business in {country} keep its invoices?",
+        "supply_date": "Must an invoice in {country} show the date of supply as well as the date of issue?",
+        "home_currency": "You invoice in a foreign currency. Must an invoice in {country} also show the {tax} in {currency}?",
+        "reverse_charge": "What must an invoice in {country} say when the customer pays the tax (reverse charge)?",
+        "customer_vat_id": "Must an invoice in {country} show the customer’s VAT number?",
+        "einvoicing": "Since when must businesses in {country} send each other e-invoices?"
+      },
+      "a": {
+        "no_tax": "No. {country} has no single nationwide rate: either there is no such tax, or rates are set by states and regions.",
+        "standard_rate": "{rate} %",
+        "reduced_rates": "{rates}",
+        "reduced_rates_none": "None, only the standard rate.",
+        "tax_from_net": "{tax} is {amount}, the total is {gross}.",
+        "tax_from_gross": "{tax} is {amount}, the price without it is {net}.",
+        "registration": "Once its turnover passes {amount}.",
+        "small_business": "Yes, below {amount}. The invoice then says: {note}",
+        "document_title": "“{title}”",
+        "gapless_yes": "Yes, gaps in the series are not allowed.",
+        "gapless_no": "No, numbers must be unique but gaps are allowed.",
+        "retention": "{years, plural, one {# year} other {# years}}",
+        "supply_date_yes": "Yes, the date of supply is a required item.",
+        "supply_date_no": "No, the date of issue is enough.",
+        "home_currency_yes": "Yes, the {tax} must also be shown in {currency}.",
+        "home_currency_no": "No, the invoice currency is enough.",
+        "customer_vat_id_yes": "Yes, at least for some customers (for example a business abroad).",
+        "customer_vat_id_no": "It is not on the list of required items, but it is common practice.",
+        "einvoicing_from": "From {date}.",
+        "einvoicing_none": "There is no such obligation yet."
+      }
+    }
   },
   "coworkingPoster": {
     "title": "Coworking poster",
@@ -16679,6 +16895,28 @@
     "notSubmit": "It does not send invoices to a government e-invoicing platform or report them to the tax authority.",
     "notAdvice": "It does not replace an accountant. The rules on this page are a summary, not tax advice.",
     "ctaDemo": "Try the demo as a company in {country}"
+  },
+  "returnSummary": {
+    "metaTitle": "VAT / GST return summary",
+    "title": "{form} summary",
+    "back": "← Reports",
+    "from": "From",
+    "to": "To",
+    "show": "Show",
+    "downloadCsv": "Download CSV",
+    "box": "Box",
+    "label": "Label on the form",
+    "amount": "Amount",
+    "byHand": "fill in by hand",
+    "reverseChargeNote": "{count, plural, one {# expense is} other {# expenses are}} reverse charge. Their tax is in no box; add it by hand.",
+    "exemptNote": "Billanta does not tell exempt sales from zero-rated ones: both are in the zero-rate box.",
+    "portal": "File at {title}",
+    "source": "About the form",
+    "disclaimer": "A summary to file from, not tax advice. Amounts come from issued documents by tax point and from expenses by date, in your home currency. Form boxes checked on {checked}. Review them before you file.",
+    "notSupported": "This summary is for companies in a country with its own pack (UK, Australia, New Zealand, Canada, Ireland, Singapore, US). For Czechia and Slovakia use the VAT exports in Settings › Exports.",
+    "noTenant": "Create a company first.",
+    "loadError": "Couldn't load the summary. Please try again.",
+    "ratesUnavailable": "An exchange rate for a foreign-currency document is missing. Please try again later."
   },
   "countryTools": {
     "badge": "Country: {country}",

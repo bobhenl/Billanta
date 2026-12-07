@@ -3,8 +3,10 @@
 import { useEffect, useState } from 'react';
 import { useFormatter, useTranslations } from 'next-intl';
 import { AlertTriangle } from 'lucide-react';
-import { isWeekend, nextWorkingDay, publicHolidayOn, type HolidayCountry } from '@faktur/cz-compliance';
-import { ResultRow, Segmented, SelectField, TextField, toolCard } from '@/components/public-tools/fields';
+import { countryHolidayOn, isWeekend, nextCountryWorkingDay, type HolidayCountry } from '@faktur/cz-compliance';
+import { ResultRow, SelectField, TextField, toolCard } from '@/components/public-tools/fields';
+import { CountryField, useCountryParam } from '@/components/public-tools/country-select';
+import type { CountryOption } from '@/lib/tool-countries';
 import { cn } from '@/lib/utils';
 
 const TERMS = ['7', '10', '14', '15', '21', '30', '45', '60', '90'];
@@ -22,11 +24,14 @@ function fromInput(v: string): Date | null {
  * so the calculator keeps the computed date and only suggests the next
  * working day; it makes no legal claim either way.
  */
-export function DueDateCalculator({ defaultCountry }: { defaultCountry: HolidayCountry }) {
+export function DueDateCalculator({ defaultCountry, countries = [] }: { defaultCountry: HolidayCountry; countries?: CountryOption[] }) {
   const t = useTranslations('tools.calculators.items.dueDate');
   const th = useTranslations('holidays');
+  const tct = useTranslations('tools.countryTools');
   const format = useFormatter();
-  const [country, setCountry] = useState<HolidayCountry>(defaultCountry);
+  // CZ / SK, or any live pack country (its holidays come from the pack, without names).
+  const [country, setCountry] = useState<string>(defaultCountry);
+  useCountryParam<string>(['CZ', 'SK', ...countries.map((c) => c.code)], setCountry);
   const [issued, setIssued] = useState('');
   // Today is filled in after mount: the server's "today" can differ from the visitor's.
   useEffect(() => setIssued((v) => v || toInput(new Date())), []);
@@ -34,19 +39,19 @@ export function DueDateCalculator({ defaultCountry }: { defaultCountry: HolidayC
 
   const start = fromInput(issued);
   const due = start ? new Date(start.getFullYear(), start.getMonth(), start.getDate() + Number(term)) : null;
-  const holiday = due ? publicHolidayOn(due, country) : null;
+  const holiday = due ? countryHolidayOn(due, country) : null;
   const weekend = due ? isWeekend(due) : false;
-  const next = due && (holiday || weekend) ? nextWorkingDay(due, country) : null;
+  const next = due && (holiday || weekend) ? nextCountryWorkingDay(due, country) : null;
   const long = (d: Date) => format.dateTime(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_1fr]">
       <form className={cn(toolCard, 'space-y-4')} onSubmit={(e) => e.preventDefault()}>
-        <Segmented
-          label={t('fields.country')}
+        <CountryField<string>
           value={country}
           onChange={setCountry}
-          options={(['CZ', 'SK'] as const).map((c) => ({ value: c, label: t(`countries.${c}`) }))}
+          options={countries}
+          fallback={{ label: t('fields.country'), options: (['CZ', 'SK'] as const).map((c) => ({ value: c, label: t(`countries.${c}`) })) }}
         />
         <TextField label={t('fields.issued')} type="date" value={issued} onChange={setIssued} />
         <SelectField label={t('fields.term')} value={term} onChange={setTerm} options={TERMS.map((d) => ({ value: d, label: t('fields.days', { n: Number(d) }) }))} />
@@ -61,7 +66,7 @@ export function DueDateCalculator({ defaultCountry }: { defaultCountry: HolidayC
               <div className="mt-4 flex gap-3 rounded-lg border border-warning/30 bg-warning/10 p-3 text-sm">
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warning" aria-hidden="true" />
                 <div>
-                  <p className="font-semibold">{holiday ? t('result.holiday', { name: th(holiday.key) }) : t('result.weekend')}</p>
+                  <p className="font-semibold">{holiday ? t('result.holiday', { name: holiday.key === 'publicHoliday' ? tct('publicHoliday') : th(holiday.key) }) : t('result.weekend')}</p>
                   <p className="mt-1 text-muted-foreground">{t('result.nextWorking', { date: long(next) })}</p>
                 </div>
               </div>

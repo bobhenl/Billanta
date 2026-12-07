@@ -1,4 +1,5 @@
 import { RATE_SOURCES, SIMPLIFIED_REGIMES, type RateSourceSpec, type SimplifiedRegime } from '@faktur/cz-compliance';
+import { COUNTRY_TOOLS, NATIONAL_TOOLS, countryToolPath, toolCountries, type CountryTool } from '@/lib/tool-countries';
 
 /**
  * Per-country public tools: official exchange rates of other central banks
@@ -29,16 +30,6 @@ export function getRegime(slug: string): SimplifiedRegime | undefined {
 export const rateSourceCountry = (s: RateSourceSpec): string => s.countries[0] ?? 'EU';
 
 /**
- * Existing calculators whose rules are one country's. They carry a country
- * badge and are grouped under that country on the hub.
- */
-export const CALCULATOR_COUNTRY: Readonly<Record<string, string>> = {
-  'cnb-exchange-rates': 'CZ',
-  'flat-tax': 'CZ',
-  'unreliable-vat-payer': 'CZ'
-};
-
-/**
  * Country name in the page language. 'EU' is not a region code
  * Intl knows everywhere, so the caller passes the translated "euro area".
  */
@@ -51,21 +42,25 @@ export function countryName(locale: string, code: string, euroArea: string): str
   }
 }
 
-export interface CountryToolLink {
-  href: string;
-  /** Message key of the link text, under `countryTools`, or a full `tools.` key. */
-  kind: 'rates' | 'regime' | 'calculator';
-  id: string;
-}
+export type CountryToolLink =
+  | { href: string; kind: 'rates' | 'regime' | 'calculator'; id: string }
+  /** A pack country's VAT, invoice-requirements or tax-calendar page (tool-countries.ts). */
+  | { href: string; kind: 'pack'; id: CountryTool };
 
 /**
- * Hub groups: one per country, Czechia first (the home market), then the
- * others by the order of their first tool. Used by the calculators index.
+ * Hub groups, one per country: the national calculators (NATIONAL_TOOLS),
+ * the pack pages of the countries switched on (EXTRA_COUNTRIES), the
+ * central-bank rate lists and the simplified regimes. Sorted by the caller.
  */
 export function countryToolGroups(): { country: string; links: CountryToolLink[] }[] {
   const groups = new Map<string, CountryToolLink[]>();
   const add = (country: string, link: CountryToolLink) => groups.set(country, [...(groups.get(country) ?? []), link]);
-  for (const [slug, country] of Object.entries(CALCULATOR_COUNTRY)) add(country, { href: `/calculators/${slug}`, kind: 'calculator', id: slug });
+  for (const [slug, scope] of Object.entries(NATIONAL_TOOLS)) {
+    for (const country of scope.countries) add(country, { href: `/calculators/${slug}`, kind: 'calculator', id: slug });
+  }
+  for (const tool of COUNTRY_TOOLS) {
+    for (const country of toolCountries(tool)) add(country, { href: countryToolPath(tool, country), kind: 'pack', id: tool });
+  }
   for (const s of RATE_SOURCES) add(rateSourceCountry(s), { href: ratePagePath(s), kind: 'rates', id: s.id });
   for (const r of SIMPLIFIED_REGIMES) add(r.country, { href: regimePagePath(r), kind: 'regime', id: r.id });
   return [...groups].map(([country, links]) => ({ country, links }));

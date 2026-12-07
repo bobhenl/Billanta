@@ -138,7 +138,15 @@ export interface InvoiceRules {
   title?: { standard: LocalizedText; simplified?: LocalizedText };
   requirements: readonly InvoiceRequirement[];
   /** Simplified invoices allowed below this amount (incl. tax). */
-  simplifiedThreshold?: { amount: number; currency: CurrencyCode };
+  simplifiedThreshold?: {
+    amount: number;
+    currency: CurrencyCode;
+    /**
+     * The full rules apply from exactly the amount ("AUD 1,000 or more", "CAD 100 or more").
+     * Unset: simplified up to and including it ("not exceeding", EU, GB, NZ, SG).
+     */
+    fullRulesAtAmount?: boolean;
+  };
   numbering: {
     /** A continuous, gapless sequence is required (most EU countries). */
     gapless: boolean;
@@ -198,7 +206,7 @@ export interface CountryTaxDeadline {
   kind: string;
   title: LocalizedText;
   /** Who it concerns, e.g. 'monthly VAT filers'. */
-  appliesTo?: string;
+  appliesTo?: string | LocalizedText;
   /** Who it concerns, for filtering by the company profile; missing = 'vat'. */
   audience?: TaxDeadlineAudience;
   /** Filing frequency the deadline belongs to, when the law offers several. */
@@ -211,6 +219,12 @@ export interface CountryTaxDeadline {
   source?: Source;
   /** ISO date the rule was last checked against the source. */
   checked?: string;
+  /** The period the return or payment covers, ISO dates, when there is one. */
+  period?: { from: string; to: string };
+  /** The authority sets the real date per taxpayer (e.g. HK returns); this is the usual one. */
+  estimated?: boolean;
+  /** Not shown until the company picks this kind on the dashboard (e.g. a rarely used election). */
+  optIn?: boolean;
 }
 
 /**
@@ -237,6 +251,66 @@ export interface VatExchangeRate {
   legalSource: Source;
   /** ISO date the rule was last checked. */
   checked: string;
+}
+
+/**
+ * Period totals in the home currency that a return summary is computed from.
+ * Credit notes count negative. Billanta knows only what was entered, so a
+ * box it cannot fill is `null` in the result, never a guess.
+ */
+export interface ReturnPeriodTotals {
+  sales: {
+    /** Taxable supplies with tax charged (rate > 0), excluding tax. */
+    standardNet: number;
+    tax: number;
+    /** Supplies at a 0 % rate (exports, zero-rated). */
+    zeroNet: number;
+    /** Lines with no rate (exempt or outside the scope). */
+    exemptNet: number;
+    /** Supplies with the customer in another EU country and reverse charge, split goods / services when known. */
+    euNet: number;
+  };
+  purchases: {
+    net: number;
+    /** Input tax on the expenses entered. */
+    tax: number;
+  };
+  /** Sales grouped by the tax rate entered per line (US sales tax, informational lists). */
+  byRate: readonly { rate: number | null; net: number; tax: number }[];
+}
+
+export interface ReturnSummaryBox {
+  /** The box, label or line number as printed on the form ('1', '1A', 'G1', 'T1', '103'). */
+  code: string;
+  /** The label as the authority words it. */
+  label: string;
+  /** Amount, or null when Billanta cannot know it and the user fills it in. */
+  amount: number | null;
+}
+
+export interface ReturnSummaryForm {
+  /** Short form name: 'VAT100', 'BAS', 'GST101A', 'GST34', 'VAT3', 'GST F5', 'Sales tax'. */
+  form: string;
+  title: LocalizedText;
+  boxes(totals: ReturnPeriodTotals): ReturnSummaryBox[];
+  /** Where the return is filed. */
+  portal: Source;
+  /** Where the box labels come from. */
+  source: Source;
+  checked: string;
+  /** What the summary leaves to the user, in English. */
+  notes?: readonly string[];
+}
+
+/** Defaults a new company of this country starts with. */
+export interface CountryDefaults {
+  /** First day of the usual fiscal / income-tax year as 'MM-DD' (AU '07-01', NZ '04-01', GB '04-06'). */
+  fiscalYearStart: string;
+  /** Usual payment terms in days. */
+  paymentTermsDays: number;
+  /** BCP 47 locale for dates and numbers on documents ('en-US' prints 12/5/2026). */
+  documentLocale: string;
+  source?: Source;
 }
 
 export type SupportLevel =
@@ -273,6 +347,9 @@ export interface CountryPack {
   deadlines?(year: number): CountryTaxDeadline[];
   /** Official exchange-rate list for the VAT conversion of foreign-currency documents. */
   vatExchangeRate?: VatExchangeRate;
+  /** Maps the period's invoices and expenses to the boxes of the local return. */
+  returnSummary?: ReturnSummaryForm;
+  defaults?: CountryDefaults;
   supportLevel: SupportLevel;
   /** ISO date the data was last checked against the sources. */
   verifiedAt: string;

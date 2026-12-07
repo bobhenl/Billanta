@@ -14,6 +14,8 @@ import {
   type ChecklistScenario
 } from '@faktur/cz-compliance';
 import { Segmented } from '@/components/public-tools/fields';
+import { CountryField } from '@/components/public-tools/country-select';
+import type { CountryOption } from '@/lib/tool-countries';
 import { cn } from '@/lib/utils';
 
 /**
@@ -27,13 +29,27 @@ const GROUPS: ChecklistGroup[] = ['supplier', 'customer', 'document', 'amounts',
 /** Whether the reverse-charge question means anything for this scenario. */
 export const asksReverseCharge = (s: ChecklistScenario) => s.vatStatus === 'payer' && (s.customer === 'business' || s.customer === 'eu_business');
 
-export function ScenarioPicker({ value, onChange }: { value: ChecklistScenario; onChange: (s: ChecklistScenario) => void }) {
+/** `countries`: the live countries of the requirements tool (other ones open their own page); empty keeps the CZ / SK toggle. */
+export function ScenarioPicker({
+  value,
+  onChange,
+  countries = []
+}: {
+  value: ChecklistScenario;
+  onChange: (s: ChecklistScenario) => void;
+  countries?: CountryOption[];
+}) {
   const t = useTranslations('tools.invoiceChecklist.scenario');
   const set = <K extends keyof ChecklistScenario>(key: K) => (v: ChecklistScenario[K]) => onChange({ ...value, [key]: v });
   const eu = value.customer === 'eu_business';
   return (
     <div className="space-y-4">
-      <Segmented label={t('country')} value={value.country} onChange={set('country')} options={CHECKLIST_COUNTRIES.map((c) => ({ value: c, label: t(`countries.${c}`) }))} />
+      <CountryField<ChecklistScenario['country']>
+        value={value.country}
+        onChange={set('country')}
+        options={countries}
+        fallback={{ label: t('country'), options: CHECKLIST_COUNTRIES.map((c) => ({ value: c, label: t(`countries.${c}`) })) }}
+      />
       <Segmented label={t('vatStatus')} value={value.vatStatus} onChange={set('vatStatus')} options={VAT_STATUSES.map((v) => ({ value: v, label: t(`vatStatuses.${v}`) }))} />
       <Segmented label={t('document')} value={value.document} onChange={set('document')} options={CHECKLIST_DOCUMENTS.map((d) => ({ value: d, label: t(`documents.${d}`) }))} />
       <Segmented label={t('customer')} value={value.customer} onChange={set('customer')} options={CHECKLIST_CUSTOMERS.map((c) => ({ value: c, label: t(`customers.${c}`) }))} />

@@ -12,8 +12,10 @@ import {
   generateSpaydString,
   isEuCrossBorderReverseCharge,
   isEuReverseChargeService,
+  indirectTaxName,
   isLegacyCountry,
   localized,
+  packInvoiceTitle,
   paymentQrScheme,
   paymentQrSchemeFor,
   reverseChargeWording,
@@ -344,6 +346,14 @@ export function bilingualLabels(primary: Labels, second: Labels): Labels {
   return join(primary, second) as Labels;
 }
 
+/** English labels name the pack's own tax ("GST summary" in AU, NZ, CA, SG); other languages and CZ / SK keep theirs. */
+export function packLabels(labels: Labels, country: string | null | undefined, lang: Lang): Labels {
+  const name = lang === "en" ? indirectTaxName(country, lang) : null;
+  if (!name || name === "VAT") return labels;
+  const swap = (v: string) => v.replace("VAT", name);
+  return { ...labels, vat: swap(labels.vat), vatRecap: swap(labels.vatRecap), vatInHome: swap(labels.vatInHome) } as Labels;
+}
+
 /**
  * Renders the PDF of an issued document — invoice, proforma, credit note or
  * quote — in the document's language: issuer/customer blocks, dates and
@@ -417,7 +427,7 @@ export class InvoicePdfService {
     const draft = !invoice.invoiceNumber;
     if (draft) invoice = { ...invoice, invoiceNumber: DRAFT_NUMBER[lang] };
     const second = pdfSecondLanguageOf(tenant.invoiceFormPrefs);
-    const t = second && second !== lang ? bilingualLabels(L[lang], L[second]) : L[lang];
+    const t = second && second !== lang ? bilingualLabels(L[lang], L[second]) : packLabels(L[lang], tenantTaxCountry(tenant), lang);
 
     const payable = asksForPayment(invoice, totals);
     const sealedAmounts = amountsSealed(invoice);
@@ -488,7 +498,7 @@ export class InvoicePdfService {
     return {
       version: 1,
       info: { title: `${invoice.invoiceNumber}`, creator: credit ? BRAND_NAME : null },
-      title: this.title(t, invoice, tenant),
+      title: this.title(t, invoice, tenant, lang, !!second && second !== lang),
       number: `${t.no} ${invoice.invoiceNumber}`,
       accent,
       tint: tintOf(accent),
@@ -824,8 +834,13 @@ export class InvoicePdfService {
     );
   }
 
-  private title(t: Labels, invoice: InvoiceRow, tenant: TenantRow): string {
-    if (invoice.documentType === "invoice") return tenant.dicVatPayer ? t.invoice : t.invoiceNonVat;
+  private title(t: Labels, invoice: InvoiceRow, tenant: TenantRow, lang: Lang, bilingual: boolean): string {
+    if (invoice.documentType === "invoice") {
+      // A pack country's own heading ('Tax invoice' in AU and SG, plain 'Invoice' under US sales tax).
+      // Not with a second language: the bilingual label already pairs both.
+      const packTitle = !bilingual ? packInvoiceTitle(tenantTaxCountry(tenant), lang, !!tenant.dicVatPayer) : null;
+      return packTitle ?? (tenant.dicVatPayer ? t.invoice : t.invoiceNonVat);
+    }
     return t[invoice.documentType];
   }
 
