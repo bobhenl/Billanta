@@ -5,6 +5,7 @@ import { channelLinks } from "../../drizzle/schema";
 import * as schema from "../../drizzle/schema";
 import { aiCountryContext, type AiCountryContext } from "../ai/ai-country-context";
 import { DbService } from "../db/db.service";
+import { tenantDocumentLanguage, tenantTaxCountry } from "../tenants/home-currency";
 import { drizzleTx } from "../db/drizzle-tx";
 import type { ActivateChannelLinkDto } from "./dto/activate-channel-link.dto";
 import type { CreateLinkingTokenDto } from "./dto/create-linking-token.dto";
@@ -80,8 +81,21 @@ export class ChannelLinksService {
     // languages, rates and buyer IDs), and the subscription status
     // to stop before paying for Whisper and GPT; the drafts route checks the
     // same rule again.
-    const tenant = await this.dbService.sql.begin(async (tx) => {
-      await tx`SELECT set_config('app.current_tenant_id', ${link.tenantId}, true)`;
+    const tenant = await this.tenantRow(link.tenantId);
+
+    return {
+      tenantId: link.tenantId,
+      country: tenant?.country ?? "CZ",
+      homeCurrency: tenant?.homeCurrency ?? "CZK",
+      subscriptionActive: tenant?.status === "active" || tenant?.status === "trialing",
+      aiContext: aiCountryContext(tenant, new Date().toISOString().slice(0, 10)),
+    };
+  }
+
+  /** `tenants` keeps FORCE RLS, so the row is read in a transaction scoped to that tenant. */
+  private async tenantRow(tenantId: string) {
+    return this.dbService.sql.begin(async (tx) => {
+      await tx`SELECT set_config('app.current_tenant_id', ${tenantId}, true)`;
       const [row] = await drizzleTx(tx, schema)
         .select({
           country: schema.tenants.country,
@@ -92,18 +106,16 @@ export class ChannelLinksService {
           dicVatPayer: schema.tenants.dicVatPayer,
         })
         .from(schema.tenants)
-        .where(eq(schema.tenants.id, link.tenantId))
+        .where(eq(schema.tenants.id, tenantId))
         .limit(1);
       return row;
     });
+  }
 
-    return {
-      tenantId: link.tenantId,
-      country: tenant?.country ?? "CZ",
-      homeCurrency: tenant?.homeCurrency ?? "CZK",
-      subscriptionActive: tenant?.status === "active" || tenant?.status === "trialing",
-      aiContext: aiCountryContext(tenant, new Date().toISOString().slice(0, 10)),
-    };
+  /** The bot answers in the company's document language, so it needs it right after linking. */
+  private async replyFacts(tenantId: string): Promise<{ country: string; documentLanguage: string }> {
+    const tenant = await this.tenantRow(tenantId);
+    return { country: tenantTaxCountry(tenant), documentLanguage: tenantDocumentLanguage(tenant) };
   }
 
   /** Active links shown in Settings → Kanály. Never returns tokens. */
@@ -164,7 +176,7 @@ export class ChannelLinksService {
    * company gets a 409 (one sender, one company — the unique index); linking
    * again to the same company just drops the pending row.
    */
-  async activate(dto: ActivateChannelLinkDto): Promise<{ tenantId: string; alreadyLinked: boolean }> {
+  async activate(dto: ActivateChannelLinkDto): Promise<{ tenantId: string; alreadyLinked: boolean; country: string; documentLanguage: string }> {
     const db = this.dbService.db;
     const [pending] = await db
       .select({ id: channelLinks.id, tenantId: channelLinks.tenantId, createdAt: channelLinks.createdAt })
@@ -196,7 +208,7 @@ export class ChannelLinksService {
         .update(channelLinks)
         .set({ isActive: true, externalDisplayName: dto.display_name ?? null, updatedAt: new Date() })
         .where(eq(channelLinks.id, existing.id));
-      return { tenantId: pending.tenantId, alreadyLinked: true };
+      return { tenantId: pending.tenantId, alreadyLinked: true, ...(await this.replyFacts(pending.tenantId)) };
     }
 
     const updated = await db
@@ -212,7 +224,7 @@ export class ChannelLinksService {
       .where(and(eq(channelLinks.id, pending.id), eq(channelLinks.linkingToken, dto.linking_token)))
       .returning({ id: channelLinks.id });
     if (updated.length === 0) throw new NotFoundException("Linking code is invalid or expired");
-    return { tenantId: pending.tenantId, alreadyLinked: false };
+    return { tenantId: pending.tenantId, alreadyLinked: false, ...(await this.replyFacts(pending.tenantId)) };
   }
 
   /** Unlinks a chat; scoped to the caller's company. */

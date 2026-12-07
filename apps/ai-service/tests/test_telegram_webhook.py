@@ -23,6 +23,8 @@ from app.pipeline.voice_to_invoice import (
     orchestrate,  # noqa: F401  (patched via app.webhooks.telegram)
 )
 from app.pipeline.limits import SeenRecently
+from app.pipeline.replies import REPLIES
+from app.pipeline.schemas import ActivationResult
 from app.webhooks import telegram as telegram_webhook_module
 
 WEBHOOK_SECRET = "test-webhook-secret"
@@ -148,7 +150,7 @@ def captured(monkeypatch):
 
     async def fake_activate(channel, token, external_user_id, display_name=None):
         calls["activate"].append((token, external_user_id, display_name))
-        return "linked"
+        return ActivationResult(outcome="linked", country="SK", document_language="sk")
 
     async def fake_send(chat_id, text):
         calls["send"].append((chat_id, text))
@@ -162,13 +164,53 @@ def test_start_with_code_activates_link(client, captured):
     response = _post_update(client, _text_update("/start abcdefghijklmnopQRST_-12"))
     assert response.json() == {"ok": True}
     assert captured["activate"] == [("abcdefghijklmnopQRST_-12", "555", "@jan")]
-    assert captured["send"][0][1] == telegram_webhook_module.REPLIES["linked"]
+    assert captured["send"][0][1] == REPLIES["sk"]["linked"]
 
 
 def test_start_in_group_is_refused(client, captured):
     _post_update(client, _text_update("/start abcdefghijklmnopQRST_-12", chat_type="group"))
     assert captured["activate"] == []
-    assert captured["send"][0][1] == telegram_webhook_module.REPLIES["invalid"]
+    assert captured["send"][0][1] == REPLIES["cs"]["invalid"]
+
+
+def test_start_with_code_answers_in_a_czech_companys_language(client, captured, monkeypatch):
+    async def fake_activate(channel, token, external_user_id, display_name=None):
+        return ActivationResult(outcome="already_linked", country="CZ", document_language="cs")
+
+    monkeypatch.setattr(telegram_webhook_module, "activate_channel_link", fake_activate)
+    update = _text_update("/start abcdefghijklmnopQRST_-12")
+    update["message"]["from"]["language_code"] = "en"
+    _post_update(client, update)
+    assert captured["send"][0][1] == REPLIES["cs"]["already_linked"]
+
+
+def test_start_with_code_falls_back_to_the_sender_language_on_old_backends(client, captured, monkeypatch):
+    async def fake_activate(channel, token, external_user_id, display_name=None):
+        return ActivationResult(outcome="linked")
+
+    monkeypatch.setattr(telegram_webhook_module, "activate_channel_link", fake_activate)
+    update = _text_update("/start abcdefghijklmnopQRST_-12")
+    update["message"]["from"]["language_code"] = "de"
+    _post_update(client, update)
+    assert captured["send"][0][1] == REPLIES["de"]["linked"]
+
+
+def test_failed_activation_replies_in_the_sender_language(client, captured, monkeypatch):
+    async def failing_activate(channel, token, external_user_id, display_name=None):
+        raise RuntimeError("backend down")
+
+    monkeypatch.setattr(telegram_webhook_module, "activate_channel_link", failing_activate)
+    update = _text_update("/start abcdefghijklmnopQRST_-12")
+    update["message"]["from"]["language_code"] = "pl"
+    _post_update(client, update)
+    assert captured["send"][0][1] == REPLIES["pl"]["error"]
+
+
+def test_bare_start_tells_an_english_sender_how_to_link(client, captured):
+    update = _text_update("/start")
+    update["message"]["from"]["language_code"] = "en-GB"
+    _post_update(client, update)
+    assert captured["send"][0][1] == REPLIES["en"]["unlinked"]
 
 
 def test_plain_text_is_ignored(client, captured):

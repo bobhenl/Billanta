@@ -68,6 +68,19 @@ class AiCountryContext(_CamelModel):
     buyer_lookup: str = "registry"
 
 
+class ActivationResult(BaseModel):
+    """Outcome of a `/start <code>` link attempt.
+
+    `outcome` is "linked", "already_linked", "invalid", "conflict" or
+    "error". The company facts come only with a successful link (and only
+    from backends that send them); the bot uses them to pick its language.
+    """
+
+    outcome: str
+    country: str | None = None
+    document_language: str | None = None
+
+
 class TenantContext(BaseModel):
     """The tenant a linked sender belongs to, as the backend reports it.
 

@@ -63,6 +63,7 @@ from app.pipeline.country_pack import (
 )
 from app.pipeline.limits import SlidingWindowLimiter
 from app.pipeline.schemas import (
+    ActivationResult,
     AiCountryContext,
     AresEnrichment,
     AresMatchStatus,
@@ -305,11 +306,12 @@ async def activate_channel_link(
     display_name: str | None = None,
     *,
     settings: Settings | None = None,
-) -> str:
+) -> ActivationResult:
     """Consume a linking code the sender passed to the bot (`/start <code>`).
 
-    Returns "linked", "already_linked", "invalid" (unknown/expired/used code)
-    or "conflict" (this sender already belongs to another company).
+    The outcome is "linked", "already_linked", "invalid" (unknown/expired/used
+    code) or "conflict" (this sender already belongs to another company). A
+    successful link also carries the company's country and document language.
     """
     settings = settings or get_settings()
     payload: dict = {
@@ -326,11 +328,16 @@ async def activate_channel_link(
             json=payload,
         )
     if response.status_code in (400, 404):
-        return "invalid"
+        return ActivationResult(outcome="invalid")
     if response.status_code == 409:
-        return "conflict"
+        return ActivationResult(outcome="conflict")
     response.raise_for_status()
-    return "already_linked" if response.json().get("alreadyLinked") else "linked"
+    body = response.json()
+    return ActivationResult(
+        outcome="already_linked" if body.get("alreadyLinked") else "linked",
+        country=body.get("country") or None,
+        document_language=body.get("documentLanguage") or None,
+    )
 
 
 async def send_telegram_message(chat_id: int, text: str, *, settings: Settings | None = None) -> None:

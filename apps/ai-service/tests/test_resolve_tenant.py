@@ -11,7 +11,7 @@ from __future__ import annotations
 import httpx
 
 from app.pipeline import voice_to_invoice as v2i
-from app.pipeline.schemas import Channel, TenantContext
+from app.pipeline.schemas import ActivationResult, Channel, TenantContext
 
 DUMMY_REQUEST = httpx.Request("POST", "https://example.test")
 
@@ -63,3 +63,19 @@ async def test_resolve_tenant_falls_back_to_cz_for_old_backends(monkeypatch, set
     tenant = await v2i.resolve_tenant(Channel.TELEGRAM, "123", settings=settings)
 
     assert tenant == TenantContext(tenant_id="t-old", country="CZ", home_currency="CZK")
+
+async def test_activate_channel_link_returns_the_company_language(monkeypatch, settings):
+    _patch_client(monkeypatch, 200, json={"tenantId": "t-sk", "alreadyLinked": False, "country": "SK", "documentLanguage": "sk"})
+
+    result = await v2i.activate_channel_link(Channel.TELEGRAM, "code", "123", settings=settings)
+
+    assert result == ActivationResult(outcome="linked", country="SK", document_language="sk")
+
+
+async def test_activate_channel_link_maps_errors_and_old_backends(monkeypatch, settings):
+    _patch_client(monkeypatch, 404, json={})
+    assert (await v2i.activate_channel_link(Channel.TELEGRAM, "code", "123", settings=settings)).outcome == "invalid"
+    _patch_client(monkeypatch, 409, json={})
+    assert (await v2i.activate_channel_link(Channel.TELEGRAM, "code", "123", settings=settings)).outcome == "conflict"
+    _patch_client(monkeypatch, 200, json={"tenantId": "t-old", "alreadyLinked": True})
+    assert await v2i.activate_channel_link(Channel.TELEGRAM, "code", "123", settings=settings) == ActivationResult(outcome="already_linked")

@@ -18,7 +18,8 @@ from pydantic import BaseModel, Field
 from app.config import get_settings
 from app.pipeline.errors import PipelineError
 from app.pipeline.limits import SeenRecently
-from app.pipeline.schemas import Channel
+from app.pipeline.replies import reply, reply_language
+from app.pipeline.schemas import ActivationResult, Channel
 from app.pipeline.voice_to_invoice import MAX_AUDIO_SECONDS, activate_channel_link, orchestrate, send_telegram_message
 
 logger = logging.getLogger(__name__)
@@ -50,6 +51,8 @@ class TelegramUser(BaseModel):
     is_bot: bool = False
     first_name: str | None = None
     username: str | None = None
+    # The user's Telegram app language (IETF tag); the reply language when no company is known.
+    language_code: str | None = None
 
 
 class TelegramChat(BaseModel):
@@ -104,37 +107,33 @@ def _verify_secret_token(received: str | None) -> None:
 # `/start <code>` from the Settings -> Kanály deep link. Codes are base64url.
 START_RE = re.compile(r"^/start(?:@\w+)?\s+([A-Za-z0-9_-]{16,128})\s*$")
 
-REPLIES = {
-    "linked": "Hotovo, tento chat je propojený s vaší firmou v Billantě. Pošlete hlasovou zprávu a připravím z ní koncept faktury.",
-    "already_linked": "Tento chat už je s vaší firmou propojený.",
-    "invalid": "Kód pro propojení je neplatný nebo vypršel. Vygenerujte nový v Nastavení → Kanály.",
-    "conflict": "Tento účet je už propojený s jinou firmou. Nejdřív ho tam odpojte v Nastavení → Kanály.",
-    "unlinked": "Tento chat zatím není propojený. V Billantě otevřete Nastavení → Kanály a klikněte na Propojit Telegram.",
-    "error": "Propojení se teď nepovedlo, zkuste to prosím za chvíli znovu.",
-}
+def _sender_language(message: TelegramMessage) -> str | None:
+    return message.from_.language_code if message.from_ else None
 
 
 async def _handle_text(message: TelegramMessage) -> None:
     """Route text commands. Only private chats may link: in a group every
     member could then create invoices for the company."""
     text = (message.text or "").strip()
+    sender_language = _sender_language(message)
     match = START_RE.match(text)
     if not match:
         if text.startswith("/start"):
-            await send_telegram_message(message.chat.id, REPLIES["unlinked"])
+            await send_telegram_message(message.chat.id, reply("unlinked", reply_language(sender_language=sender_language)))
         return
     if message.chat.type != "private" or message.from_ is None or message.from_.is_bot:
-        await send_telegram_message(message.chat.id, REPLIES["invalid"])
+        await send_telegram_message(message.chat.id, reply("invalid", reply_language(sender_language=sender_language)))
         return
     display = f"@{message.from_.username}" if message.from_.username else message.from_.first_name
     try:
-        outcome = await activate_channel_link(
+        result = await activate_channel_link(
             Channel.TELEGRAM, match.group(1), str(message.from_.id), display
         )
     except Exception:
         logger.exception("telegram_webhook: channel activation failed")
-        outcome = "error"
-    await send_telegram_message(message.chat.id, REPLIES[outcome])
+        result = ActivationResult(outcome="error")
+    language = reply_language(result.document_language, result.country, sender_language)
+    await send_telegram_message(message.chat.id, reply(result.outcome, language))
 
 
 @router.post("")
@@ -216,7 +215,8 @@ async def telegram_webhook(
         return {"ok": True}
 
     if result is None:
-        await send_telegram_message(update.message.chat.id, REPLIES["unlinked"])
+        language = reply_language(sender_language=_sender_language(update.message))
+        await send_telegram_message(update.message.chat.id, reply("unlinked", language))
         logger.info("telegram_webhook: unresolved tenant for external_user_id=%s", external_user_id)
 
     return {"ok": True}
