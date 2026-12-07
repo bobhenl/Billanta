@@ -205,6 +205,20 @@ describe("recurring run, issue and e-mail automatically", () => {
     expect(notices[0].payload.body).toContain("plan_limit");
   });
 
+  it("gives back the number when issuing fails halfway", async () => {
+    const mem = memoryStore();
+    const iss = issuer({
+      issue: vi.fn(async (invoiceId: string) => {
+        // Number taken and status changed, then the exchange-rate lookup (say) throws.
+        Object.assign(mem.state.invoices.find((i) => i.id === invoiceId)!, { status: "issued", invoiceNumber: "2026-0001" });
+        throw new Error("rate lookup failed");
+      }),
+    });
+    await cron(mem, iss, auto(), d("2026-03-01"));
+    expect(mem.state.invoices[0]).toMatchObject({ status: "draft", needsAttention: true });
+    expect(mem.state.invoices[0].invoiceNumber ?? null).toBeNull();
+  });
+
   it("reports an issued invoice whose e-mail failed", async () => {
     const mem = memoryStore();
     const iss = issuer({ send: vi.fn(async () => Promise.reject(new Error("rate limited"))) });
