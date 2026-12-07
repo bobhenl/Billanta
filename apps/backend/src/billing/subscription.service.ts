@@ -14,7 +14,7 @@ import type Stripe from "stripe";
 import * as schema from "../../drizzle/schema";
 import { platformInvoiceNote, platformVatTreatment } from "@faktur/cz-compliance";
 import { assertBusinessBuyer, businessBuyerStatus, type BuyerEvidence } from "./business-buyer";
-import { invoiceLang, recordBuyerCheck, syncStripeCustomer } from "./buyer-evidence";
+import { checkoutNoticeParams, invoiceLang, recordBuyerCheck, syncStripeCustomer } from "./buyer-evidence";
 import { platformBillingEntity, proformaAmounts, proformaIdentifiers, proformaSpayd, type ProformaMonths } from "./bank-transfer";
 import { planSummary } from "./plan-access";
 import { cardPeriodPriceMinor, cardCurrencyOf, cardPricesMinor, isExtraPlanCurrency, offeredCardCurrency, type CardCurrency } from "./plan-currencies";
@@ -185,6 +185,7 @@ export class SubscriptionService {
       billing_address_collection: "required",
       allow_promotion_codes: true,
       locale,
+      ...checkoutNoticeParams(evidence),
       success_url: `${siteUrl()}/${input.locale ?? "cs"}/billing?checkout=success`,
       cancel_url: `${siteUrl()}/${input.locale ?? "cs"}/billing?checkout=canceled`,
     });
@@ -510,7 +511,7 @@ export class SubscriptionService {
       ? await db.select({ country: schema.tenants.country, locale: schema.tenants.defaultLocale }).from(schema.tenants).where(eq(schema.tenants.id, tenantId)).limit(1)
       : [];
     const treatment = platformVatTreatment(t?.country);
-    const vatNote = treatment ? platformInvoiceNote(treatment, invoiceLang(t?.locale)) : null;
+    const vatNote = treatment ? platformInvoiceNote(treatment, invoiceLang(t?.locale), t?.country) : null;
     return Promise.all(
       rows.map(async (p) => {
         const base = {

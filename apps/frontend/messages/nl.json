@@ -4362,7 +4362,8 @@
       "addon_unchanged": "Het abonnement heeft dit aantal al.",
       "addon_needs_active_subscription": "Extra eenheden van een add-on kunt u pas toevoegen na de proefperiode, als het abonnement betaald wordt.",
       "addon_payment_failed": "De kaartbetaling is mislukt, dus de add-on is niet toegevoegd. Controleer uw kaart in het abonnementsportaal.",
-      "business_tax_id_required": "Vul eerst in de bedrijfsinstellingen een geldig registratienummer of btw- / GST-nummer van uw land in."
+      "business_tax_id_required": "Vul eerst in de bedrijfsinstellingen een geldig registratienummer of btw- / GST-nummer van uw land in.",
+      "business_region_unsupported": "We verkopen nog geen betaalde abonnementen en add-ons aan bedrijven in Québec. Eerst moeten onze voorwaarden in het Frans beschikbaar zijn."
     },
     "portalHint": "In het Stripe-portaal kun je je kaart of factuurgegevens wijzigen en facturen downloaden.",
     "sub": {
@@ -4408,7 +4409,8 @@
       "business_vat_id_required": "Betaalde abonnementen en extra's verkopen we aan bedrijven. Vul eerst het EU-btw-nummer in bij de bedrijfsinstellingen.",
       "business_country_unsupported": "Aan bedrijven uit dit land verkopen we nog geen betaalde abonnementen en extra’s.",
       "link": "Bedrijfsinstellingen openen",
-      "business_tax_id_required": "Betaalde abonnementen en extra's verkopen we aan bedrijven. Vul eerst in de bedrijfsinstellingen een geldig registratienummer of btw- / GST-nummer van uw land in."
+      "business_tax_id_required": "Betaalde abonnementen en extra's verkopen we aan bedrijven. Vul eerst in de bedrijfsinstellingen een geldig registratienummer of btw- / GST-nummer van uw land in.",
+      "business_region_unsupported": "We verkopen geen betaalde abonnementen en add-ons aan bedrijven in Québec zolang onze voorwaarden niet in het Frans beschikbaar zijn. Het gratis abonnement kunt u blijven gebruiken."
     },
     "addons": {
       "title": "Bundels en extra's",

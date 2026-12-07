@@ -4362,7 +4362,8 @@
       "addon_unchanged": "Abonamentul are deja această cantitate.",
       "addon_needs_active_subscription": "Puteți adăuga mai multe unități ale suplimentului abia după perioada de probă, când abonamentul se plătește.",
       "addon_payment_failed": "Plata cu cardul nu a reușit, așa că suplimentul nu a fost adăugat. Verificați cardul în portalul abonamentului.",
-      "business_tax_id_required": "Completați mai întâi în setările firmei un număr de înregistrare al firmei sau un cod fiscal (VAT, GST) valid din țara dvs."
+      "business_tax_id_required": "Completați mai întâi în setările firmei un număr de înregistrare al firmei sau un cod fiscal (VAT, GST) valid din țara dvs.",
+      "business_region_unsupported": "Încă nu vindem planuri plătite și suplimente companiilor din Québec. Mai întâi avem nevoie de termenii noștri în franceză."
     },
     "portalHint": "În portalul Stripe puteți schimba cardul sau datele de facturare și puteți descărca facturile.",
     "sub": {
@@ -4408,7 +4409,8 @@
       "business_vat_id_required": "Planurile plătite și suplimentele se vând firmelor. Completează mai întâi codul de TVA UE în setările firmei.",
       "business_country_unsupported": "Deocamdată nu vindem planuri plătite și suplimente firmelor din această țară.",
       "link": "Deschide setările firmei",
-      "business_tax_id_required": "Planurile plătite și suplimentele se vând firmelor. Completați mai întâi în setările firmei un număr de înregistrare al firmei sau un cod fiscal (VAT, GST) valid din țara dvs."
+      "business_tax_id_required": "Planurile plătite și suplimentele se vând firmelor. Completați mai întâi în setările firmei un număr de înregistrare al firmei sau un cod fiscal (VAT, GST) valid din țara dvs.",
+      "business_region_unsupported": "Nu vindem planuri plătite și suplimente companiilor din Québec până când termenii noștri nu sunt disponibili în franceză. Puteți folosi în continuare planul gratuit."
     },
     "addons": {
       "title": "Pachete și suplimente",

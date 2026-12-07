@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { BadRequestException } from "@nestjs/common";
 import { describe, expect, it, vi } from "vitest";
 import { assertBusinessBuyer, businessBuyerGap, businessBuyerStatus } from "./business-buyer";
@@ -56,9 +58,58 @@ describe("businessBuyerGap", () => {
     expect(businessBuyerGap({ country: "US", ico: null, dic: null, taxIds: { tax: "123-45-6789" } })).toEqual({ ok: false, code: "business_tax_id_required" });
   });
 
-  it("does not sell to CH, LI or countries nobody has checked", () => {
-    for (const country of ["CH", "LI", "JP", "NO"]) {
+  it("does not sell to countries nobody has checked", () => {
+    for (const country of ["NO", "KR", "AE"]) {
       expect(businessBuyerStatus({ country, ico: "12345678", dic: "CHE-123.456.788" }), country).toBe("business_country_unsupported");
+    }
+  });
+
+  it("sells to a Swiss or Liechtenstein business with a valid UID or MWST number", () => {
+    expect(businessBuyerGap({ country: "CH", ico: "CHE-123.456.788", dic: null })).toMatchObject({
+      ok: true,
+      treatment: "outside_eu",
+      proof: { kind: "company", value: "CHE-123.456.788" },
+      vatId: null,
+    });
+    expect(businessBuyerGap({ country: "CH", ico: null, dic: "CHE-123.456.788 MWST" })).toMatchObject({ ok: true, vatId: "CHE-123.456.788 MWST" });
+    expect(businessBuyerGap({ country: "LI", ico: null, dic: "12345" })).toMatchObject({ ok: true, proof: { kind: "vat" } });
+    expect(businessBuyerStatus({ country: "CH", ico: "CHE-123.456.789", dic: null })).toBe("business_tax_id_required");
+  });
+
+  it("sells to a Japanese business with a corporate or T registration number", () => {
+    expect(businessBuyerGap({ country: "JP", ico: "7000012050002", dic: "T7000012050002" })).toMatchObject({
+      ok: true,
+      treatment: "outside_eu",
+      proof: { kind: "vat", value: "T7000012050002" },
+      vatId: "T7000012050002",
+    });
+    expect(businessBuyerStatus({ country: "JP", ico: "1234567890123", dic: null })).toBe("business_tax_id_required");
+  });
+
+  it("refuses a Canadian company in Québec, by holiday region or postal code", () => {
+    const ca = { country: "CA", ico: "123456782", dic: null, addressCountry: "CA" };
+    expect(businessBuyerStatus({ ...ca, addressPostalCode: "M5V 2T6" })).toBe("ok");
+    for (const postal of ["H2X 1Y4", "g1r4p5", "J8Y 6T3"]) {
+      expect(businessBuyerStatus({ ...ca, addressPostalCode: postal }), postal).toBe("business_region_unsupported");
+    }
+    expect(businessBuyerStatus({ ...ca, addressPostalCode: "K1A 0B1", holidayRegion: "CA-QC" })).toBe("business_region_unsupported");
+    // A Québec-looking postal code outside Canada says nothing about Québec.
+    expect(businessBuyerStatus({ country: "GB", ico: "00445790", dic: null, addressCountry: "GB", addressPostalCode: "H2X 1Y4" })).toBe("ok");
+  });
+});
+
+describe("billing page messages", () => {
+  const LOCALES = ["cs", "sk", "en", "de", "pl", "uk", "hu", "ro", "fr", "es", "it", "nl", "pt"];
+  const messages = (locale: string) =>
+    JSON.parse(readFileSync(join(__dirname, `../../../frontend/messages/${locale}.json`), "utf8")) as {
+      billing: { errors: Record<string, string>; buyer: Record<string, string> };
+    };
+
+  it("explains the Québec refusal in every locale, as an error and as the banner", () => {
+    for (const locale of LOCALES) {
+      const { errors, buyer } = messages(locale).billing;
+      expect(errors.business_region_unsupported, locale).toMatch(/Qu[ée]be(c|qu)|Квебек/);
+      expect(buyer.business_region_unsupported, locale).toMatch(/Qu[ée]be(c|qu)|Квебек/);
     }
   });
 });

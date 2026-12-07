@@ -1,4 +1,4 @@
-import { platformInvoiceNote, stripeTaxIdFor } from "@faktur/cz-compliance";
+import { platformCheckoutNotice, platformInvoiceNote, stripeTaxIdFor } from "@faktur/cz-compliance";
 import { eq } from "drizzle-orm";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import type Stripe from "stripe";
@@ -40,7 +40,17 @@ export function stripeInvoiceSettings(ev: BuyerEvidence, locale: string | null |
     if (ev.proof.kind === "ico") customFields.push({ name: "IČO", value: ev.proof.value });
   }
   const lang = invoiceLang(locale);
-  return { taxIds, customFields, footer: platformInvoiceNote(ev.treatment, lang), preferredLocales: [lang] };
+  return { taxIds, customFields, footer: platformInvoiceNote(ev.treatment, lang, ev.country), preferredLocales: [lang] };
+}
+
+/**
+ * The Checkout session fields that show a notice above the pay button: the
+ * Japanese reverse-charge notice, which the law wants before the sale, not
+ * only on the invoice (platformCheckoutNotice). Empty for everyone else.
+ */
+export function checkoutNoticeParams(ev: Pick<BuyerEvidence, "country">): { custom_text?: { submit: { message: string } } } {
+  const message = platformCheckoutNotice(ev.country);
+  return message ? { custom_text: { submit: { message } } } : {};
 }
 
 /**

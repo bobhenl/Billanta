@@ -5,7 +5,7 @@ import * as schema from "../../drizzle/schema";
 import { addonHoldings, syncCardAddons } from "./addons.repository";
 import { addonProformaAmounts, platformBillingEntity, type ProformaMonths } from "./bank-transfer";
 import { assertBusinessBuyer, businessBuyerStatus, type BuyerEvidence } from "./business-buyer";
-import { recordBuyerCheck, stripeInvoiceSettings } from "./buyer-evidence";
+import { checkoutNoticeParams, recordBuyerCheck, stripeInvoiceSettings } from "./buyer-evidence";
 import { planSummary } from "./plan-access";
 import {
   PACKS,
@@ -162,6 +162,7 @@ export class AddonsService {
       },
       billing_address_collection: "required",
       locale: STRIPE_LOCALES.has(lang) ? (lang as Stripe.Checkout.SessionCreateParams.Locale) : "auto",
+      ...checkoutNoticeParams(evidence),
       success_url: `${siteUrl()}/${lang}/billing?pack=success#addons`,
       cancel_url: `${siteUrl()}/${lang}/billing?pack=canceled#addons`,
     });

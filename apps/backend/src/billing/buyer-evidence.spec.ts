@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import type Stripe from "stripe";
 import type { BuyerEvidence } from "./business-buyer";
-import { checkoutMismatch, stripeInvoiceSettings, syncStripeCustomer } from "./buyer-evidence";
+import { checkoutMismatch, checkoutNoticeParams, stripeInvoiceSettings, syncStripeCustomer } from "./buyer-evidence";
 
 const de: BuyerEvidence = {
   country: "DE",
@@ -32,6 +32,36 @@ const cz: BuyerEvidence = {
   otherIds: [],
   vies: null,
 };
+
+const jp: BuyerEvidence = {
+  country: "JP",
+  treatment: "outside_eu",
+  proof: { kind: "vat", key: "dic", value: "T7000012050002", label: "Invoice registration number", source: "format" },
+  vatId: "T7000012050002",
+  otherIds: [
+    { kind: "vat", key: "dic", label: "Invoice registration number", value: "T7000012050002" },
+    { kind: "company", key: "ico", label: "Corporate number", value: "7000012050002" },
+  ],
+  vies: null,
+};
+
+describe("Japanese buyers", () => {
+  it("get both numbers in the header and the reverse-charge notice in the footer", () => {
+    const s = stripeInvoiceSettings(jp, "en");
+    expect(s.taxIds).toEqual([
+      { type: "jp_trn", value: "T7000012050002" },
+      { type: "jp_cn", value: "7000012050002" },
+    ]);
+    expect(s.footer).toContain("リバースチャージ方式");
+    expect(s.footer).toContain("customer is liable to pay the consumption tax");
+  });
+
+  it("see the notice on the Checkout page before paying; nobody else does", () => {
+    expect(checkoutNoticeParams(jp).custom_text?.submit.message).toMatch(/^Japanese consumption tax: reverse charge.*\n日本の消費税/s);
+    expect(checkoutNoticeParams(gb)).toEqual({});
+    expect(checkoutNoticeParams(de)).toEqual({});
+  });
+});
 
 describe("stripeInvoiceSettings", () => {
   it("puts an EU buyer's VAT ID in the header and the reverse-charge note in the footer", () => {

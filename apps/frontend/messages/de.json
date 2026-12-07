@@ -4362,7 +4362,8 @@
       "addon_unchanged": "Das Abo hat bereits diese Anzahl.",
       "addon_needs_active_subscription": "Weitere Einheiten eines Zusatzpakets lassen sich erst nach der Testphase hinzufügen, wenn das Abo bezahlt wird.",
       "addon_payment_failed": "Die Kartenzahlung ist fehlgeschlagen, das Zusatzpaket wurde nicht hinzugefügt. Prüfen Sie Ihre Karte im Abo-Portal.",
-      "business_tax_id_required": "Tragen Sie zuerst eine gültige Handelsregister- oder Steuernummer (VAT, GST) Ihres Landes in den Firmeneinstellungen ein."
+      "business_tax_id_required": "Tragen Sie zuerst eine gültige Handelsregister- oder Steuernummer (VAT, GST) Ihres Landes in den Firmeneinstellungen ein.",
+      "business_region_unsupported": "An Unternehmen in Québec verkaufen wir kostenpflichtige Tarife und Add-ons noch nicht. Zuerst brauchen unsere AGB eine französische Fassung."
     },
     "portalHint": "Im Stripe-Portal können Sie Karte oder Rechnungsdaten ändern und Rechnungen herunterladen.",
     "sub": {
@@ -4408,7 +4409,8 @@
       "business_vat_id_required": "Bezahlte Tarife und Zusatzoptionen verkaufen wir an Unternehmen. Tragen Sie zuerst die USt-IdNr. in den Firmeneinstellungen ein.",
       "business_country_unsupported": "An Unternehmen aus diesem Land verkaufen wir bezahlte Tarife und Zusatzoptionen noch nicht.",
       "link": "Firmeneinstellungen öffnen",
-      "business_tax_id_required": "Bezahlte Tarife und Zusatzoptionen verkaufen wir an Unternehmen. Tragen Sie zuerst eine gültige Handelsregister- oder Steuernummer (VAT, GST) Ihres Landes in den Firmeneinstellungen ein."
+      "business_tax_id_required": "Bezahlte Tarife und Zusatzoptionen verkaufen wir an Unternehmen. Tragen Sie zuerst eine gültige Handelsregister- oder Steuernummer (VAT, GST) Ihres Landes in den Firmeneinstellungen ein.",
+      "business_region_unsupported": "An Unternehmen in Québec verkaufen wir kostenpflichtige Tarife und Add-ons erst, wenn unsere AGB auf Französisch vorliegen. Den Free-Tarif können Sie weiter nutzen."
     },
     "addons": {
       "title": "Pakete und Zusatzoptionen",

@@ -4362,7 +4362,8 @@
       "addon_unchanged": "La suscripción ya tiene esa cantidad.",
       "addon_needs_active_subscription": "Podrá añadir más unidades del complemento cuando termine la prueba y la suscripción sea de pago.",
       "addon_payment_failed": "El pago con tarjeta no se ha completado, así que no se ha añadido el complemento. Revise la tarjeta en el portal de suscripción.",
-      "business_tax_id_required": "Primero indique en los ajustes de la empresa un número de registro mercantil o un número fiscal (VAT, GST) válido de su país."
+      "business_tax_id_required": "Primero indique en los ajustes de la empresa un número de registro mercantil o un número fiscal (VAT, GST) válido de su país.",
+      "business_region_unsupported": "Todavía no vendemos planes de pago ni complementos a empresas de Quebec. Primero necesitamos una versión en francés de nuestras condiciones."
     },
     "portalHint": "En el portal de Stripe puede cambiar su tarjeta o sus datos de facturación y descargar facturas.",
     "sub": {
@@ -4408,7 +4409,8 @@
       "business_vat_id_required": "Los planes de pago y los complementos se venden a empresas. Primero indica el NIF-IVA europeo en los ajustes de la empresa.",
       "business_country_unsupported": "Todavía no vendemos planes de pago ni complementos a empresas de este país.",
       "link": "Abrir los ajustes de la empresa",
-      "business_tax_id_required": "Los planes de pago y los complementos se venden a empresas. Primero indique en los ajustes de la empresa un número de registro mercantil o un número fiscal (VAT, GST) válido de su país."
+      "business_tax_id_required": "Los planes de pago y los complementos se venden a empresas. Primero indique en los ajustes de la empresa un número de registro mercantil o un número fiscal (VAT, GST) válido de su país.",
+      "business_region_unsupported": "No vendemos planes de pago ni complementos a empresas de Quebec hasta que nuestras condiciones estén disponibles en francés. Puede seguir usando el plan gratuito."
     },
     "addons": {
       "title": "Paquetes y complementos",

@@ -17,9 +17,12 @@ import {
  * - CZ and SK: a valid IČO.
  * - Other EU: a VAT ID that VIES confirms (art. 18 Implementing Regulation
  *   282/2011: the seller may treat the buyer as a business on that basis).
- * - GB, AU, NZ, CA, US, SG, HK: a company or VAT / GST number that passes its
- *   country's checksum. Supplies to them are outside Czech VAT (§ 9 odst. 1
- *   ZDPH), see docs/legal/selling-abroad.md.
+ * - GB, AU, NZ, CA, US, SG, HK, CH, LI, JP: a company or VAT / GST number
+ *   that passes its country's checksum. Supplies to them are outside Czech
+ *   VAT (§ 9 odst. 1 ZDPH), see docs/legal/selling-abroad.md.
+ * - Not Québec: our terms are a contract of adhesion, which a Québec customer
+ *   must first get in French (Charter of the French Language, s. 55). Until
+ *   French terms exist, see isQuebec.
  * Everyone else is refused until their rules are checked.
  */
 export interface BuyerTenant {
@@ -27,13 +30,17 @@ export interface BuyerTenant {
   ico: string | null;
   dic: string | null;
   taxIds?: Record<string, string> | null;
+  addressCountry?: string | null;
+  addressPostalCode?: string | null;
+  holidayRegion?: string | null;
 }
 
 export type BusinessBuyerCode =
   | "business_ico_required"
   | "business_vat_id_required"
   | "business_tax_id_required"
-  | "business_country_unsupported";
+  | "business_country_unsupported"
+  | "business_region_unsupported";
 
 export type BusinessBuyerGap =
   | { ok: true; treatment: PlatformVatTreatment; proof: BuyerProof; vatId: string | null }
@@ -82,11 +89,24 @@ function skVatId(t: BuyerTenant): string | null {
   return null;
 }
 
+/**
+ * A company in Québec. There is no province field: the holiday region says
+ * CA-QC when the company picked it, and otherwise a Canadian postal code
+ * starting with G, H or J (Canada Post's Québec letters) does.
+ */
+export function isQuebec(t: Pick<BuyerTenant, "country" | "addressCountry" | "addressPostalCode" | "holidayRegion">): boolean {
+  if ((t.holidayRegion ?? "").trim().toUpperCase() === "CA-QC") return true;
+  const addressCountry = (t.addressCountry ?? t.country ?? "").trim().toUpperCase();
+  if (addressCountry !== "CA") return false;
+  return /^[GHJ]\d[A-Z]/.test((t.addressPostalCode ?? "").replace(/\s/g, "").toUpperCase());
+}
+
 /** What the company's own details settle without a network call. */
 export function businessBuyerGap(t: BuyerTenant): BusinessBuyerGap {
   const country = euCountry(t.country);
   const treatment = platformVatTreatment(country);
   if (!treatment) return { ok: false, code: "business_country_unsupported" };
+  if (isQuebec(t)) return { ok: false, code: "business_region_unsupported" };
   if (country === "CZ" || country === "SK") {
     if (!t.ico || !isValidIco(t.ico)) return { ok: false, code: "business_ico_required" };
     const ico = t.ico.replace(/\s/g, "");
