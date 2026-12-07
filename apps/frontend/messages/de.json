@@ -9180,7 +9180,10 @@
       "noLiability": "Das Ergebnis ist ohne Gewähr, und wir haften nicht für Entscheidungen, die darauf beruhen.",
       "noWarranty": "Das Ergebnis dient nur zur Information und ist ohne Gewähr. Prüfen Sie die Angaben, bevor Sie sie verwenden.",
       "invoiceCtaTemplates": "Rechnungsvorlagen zum Online-Ausfüllen",
-      "toc": "Inhalt"
+      "toc": "Inhalt",
+      "langOnlyTitle": "Dieser Ratgeber ist in dieser Sprache noch nicht verfügbar",
+      "langOnlyText": "„{name}“ gibt es in dieser Sprache noch nicht. Sie können ihn auf Englisch lesen.",
+      "langOnlyEn": "Englische Version öffnen"
     },
     "calculators": {
       "indexTitle": "Rechner und Tools für Unternehmen",
@@ -10137,6 +10140,162 @@
             "body": "Slowakische USt.-Zahler senden E-Rechnungen an Unternehmen über Peppol, und jedes slowakische Unternehmen muss sie empfangen können. Sehen Sie, was sich ändert und für wen es gilt.",
             "partnerBody": "Ab 2027 muss jedes slowakische Unternehmen E-Rechnungen empfangen können. Teilen Sie unseren Leitfaden mit Ihren Mandanten oder Mitgliedern – inklusive Schnellcheck, ob die Pflicht für sie gilt.",
             "cta": "Leitfaden lesen"
+          }
+        },
+        "cryptoTax": {
+          "name": "Krypto-Steuern",
+          "title": "Wie Kryptowährungen besteuert werden: allgemeine Regeln und Länderseiten",
+          "description": "Wie Verkauf, Tausch und Erträge aus Krypto meist besteuert werden: Gewinne als Vermögen oder sonstige Einkünfte, Haltefristen, Tausch, Mining und Staking, Umsatzsteuer in der EU und Bezahlung in Krypto. Mit einer Seite pro Land und amtlichen Quellen.",
+          "lead": "Die meisten Länder besteuern Krypto, wenn Sie es verkaufen, tauschen oder damit bezahlen, manche auch schon, wenn Sie es erhalten. Die Details unterscheiden sich stark: Ein Land stellt lange gehaltene Coins steuerfrei, ein anderes besteuert jeden Tausch. Hier finden Sie die gemeinsamen Regeln und eine Seite für jedes Land, das wir anhand seines Gesetzes geprüft haben.",
+          "keywords": "Krypto Steuer, Bitcoin Steuer, Kryptowährung versteuern, Krypto Gewinne, Haltefrist, Staking Steuer, Mining Steuer, Bezahlung in Krypto, Hedqvist, Umsatzsteuer Bitcoin",
+          "principlesTitle": "Krypto wird meist wie Vermögen besteuert",
+          "principles": [
+            "Steuerbehörden behandeln Krypto in der Regel nicht als Geld. In den USA sind digitale Vermögenswerte Eigentum, in Tschechien eine unkörperliche bewegliche Sache, und Großbritannien besteuert sie mit der Capital Gains Tax. Steuer zahlen Sie auf den Gewinn, wenn Sie die Coins abgeben.",
+            "Der Gewinn ist der erzielte Preis minus das, was Sie für die Coins bezahlt haben, und die Gebühren. Manche Länder besteuern ihn als Kapitalgewinn mit eigenem Satz, zum Beispiel Österreich mit 27,5 % oder die USA mit niedrigeren Sätzen für langfristige Gewinne. Andere rechnen ihn zu Ihren übrigen Einkünften und wenden den normalen progressiven Tarif an, so wie Deutschland, Tschechien und die Slowakei.",
+            "Verluste werden sehr unterschiedlich behandelt. In Tschechien und der Slowakei bleibt ein Verlust aus Krypto einfach unberücksichtigt. Deutschland lässt ihn nur mit anderen privaten Veräußerungsgeschäften verrechnen, und die USA begrenzen den Abzug von anderen Einkünften auf 3.000 $ im Jahr.",
+            "Egal in welchem Land: Halten Sie jeden Kauf, Verkauf und Tausch fest, mit Datum, Menge und Wert in Ihrer Währung zu diesem Zeitpunkt. Eine Börse liefert nicht immer einen Bericht, den Sie direkt verwenden können."
+          ],
+          "holdingTitle": "Haltefristen und kleine Beträge",
+          "holding": [
+            "Manche Länder stellen den Gewinn steuerfrei, wenn Sie die Coins lange genug gehalten haben. In Deutschland ist ein privater Verkauf mehr als ein Jahr nach dem Kauf steuerfrei. In Tschechien sind es mehr als drei Jahre. Österreich hatte ebenfalls eine Jahresfrist, besteuert Krypto, das nach dem 28. Februar 2021 gekauft wurde, aber unabhängig von der Haltedauer.",
+            "Andere Länder kennen gar keine Steuerfreiheit. Die USA haben für Coins, die länger als ein Jahr gehalten wurden, niedrigere Sätze, aber keine Befreiung. Die Slowakei und Großbritannien haben für Krypto keine Haltefrist.",
+            "Auch die Regeln für kleine Beträge sind verschieden. Tschechien stellt alle Krypto-Erlöse eines Jahres frei, wenn sie zusammen höchstens 100 000 Kč betragen. Deutschland besteuert private Veräußerungsgeschäfte nicht, wenn der Gesamtgewinn im Jahr unter 1.000 € liegt. Großbritannien hat einen jährlichen Freibetrag von 3.000 £ für alle Kapitalgewinne zusammen."
+          ],
+          "swapsTitle": "Tausch und Bezahlen mit Krypto",
+          "swaps": [
+            "In den meisten Ländern gilt der Tausch eines Coins gegen einen anderen als Verkauf. Deutschland, Tschechien, die Slowakei, Großbritannien und die USA besteuern einen Tausch so, als hätten Sie den ersten Coin gegen Geld verkauft und den zweiten gekauft. Auch das Bezahlen von Waren oder Leistungen mit Krypto ist ein Verkauf.",
+            "Die Ausnahme unter den Ländern, die wir abdecken, ist Österreich: Ein Tausch zwischen Kryptowährungen, die nach Februar 2021 gekauft wurden, wird nicht besteuert. Steuer fällt erst beim Tausch in Geld, Waren oder Leistungen an.",
+            "Ein Tausch kann auch die Frist neu starten. In Deutschland beginnt die Jahresfrist für die erhaltenen Coins am Tag des Tauschs."
+          ],
+          "incomeTitle": "Mining, Staking und andere Belohnungen",
+          "income": [
+            "Coins, die Sie als Belohnung erhalten, werden oft anders besteuert als gekaufte. Die USA und Großbritannien besteuern Staking- und Mining-Belohnungen als Einkommen mit ihrem Marktwert am Tag des Erhalts. Deutschland macht das ebenso bei Staking, Lending und gelegentlichem Mining, mit einer jährlichen Freigrenze von 256 € für diese Art von Einkünften.",
+            "Tschechien und die Slowakei besteuern geschürfte Coins erst, wenn Sie sie verkaufen oder tauschen. Österreich besteuert Einkünfte aus Mining sofort, Staking-Belohnungen aber erst beim Verkauf.",
+            "Mining als nachhaltige Tätigkeit kann ein Gewerbe sein. Dann lassen sich Kosten wie Hardware und Strom nach den Regeln für Betriebe abziehen."
+          ],
+          "vatTitle": "Umsatzsteuer auf Krypto in der EU",
+          "vat": [
+            "Der Umtausch von Bitcoin in normales Geld und zurück ist in der EU von der Umsatzsteuer befreit. Das hat der Gerichtshof der EU 2015 in der Rechtssache Hedqvist (C-264/14) entschieden: Bitcoin dient als Zahlungsmittel, daher fällt der Umtausch unter die Steuerbefreiung für Währungen.",
+            "Die tschechische Finanzverwaltung wendet dieselbe Befreiung auch auf den Tausch zwischen Kryptowährungen an und schreibt, dass Mining allein niemanden umsatzsteuerpflichtig macht.",
+            "Die Befreiung betrifft die Coins selbst. Wenn Sie Waren oder Leistungen verkaufen und sich in Krypto bezahlen lassen, gilt für Ihren Umsatz die Umsatzsteuer wie sonst auch. Ein tschechischer Unternehmer nimmt den üblichen Preis des Gelieferten als Bemessungsgrundlage."
+          ],
+          "freelancerTitle": "Bezahlung in Krypto als Selbstständige",
+          "freelancer": [
+            "Wenn ein Kunde Sie in Krypto bezahlt, ist das trotzdem eine Zahlung für Ihre Arbeit. Sie stellen die Rechnung wie gewohnt aus, und der Betrag ist betriebliche Einnahme. Die US-Steuerbehörde IRS sagt es direkt: Wer als Auftragnehmer in Krypto bezahlt wird, hat Einkommen in Höhe des Marktwerts in Dollar am Tag des Eingangs, und darauf fällt die Self-Employment Tax an.",
+            "Ab diesem Tag halten Sie Coins. Ändert sich dann ihr Preis und verkaufen oder tauschen Sie sie später, ist das ein eigener Vorgang, besteuert nach den Regeln auf der Seite Ihres Landes.",
+            "Es hilft, den Preis auf der Rechnung in einer normalen Währung anzugeben und zu vermerken, dass der Kunde in Krypto bezahlt hat. Ihre Bücher zeigen die Einnahme dann in der vereinbarten Höhe."
+          ],
+          "countriesTitle": "Regeln nach Ländern",
+          "countriesLead": "Jede Länderseite fasst die Regeln aus dem Gesetz und den eigenen Hinweisen der Steuerverwaltung zusammen, mit Links dorthin und dem Datum unserer Prüfung.",
+          "colCountry": "Land",
+          "colRule": "Besteuerung der Gewinne",
+          "colHolding": "Haltefrist",
+          "billantaTitle": "Wobei Billanta hilft",
+          "billanta": [
+            "Rechnungen in Fremdwährungen, umgerechnet zum Kurs der Zentralbank am Leistungsdatum (Tschechische Nationalbank für tschechische Firmen, EZB für slowakische).",
+            "Rechnungen als bezahlt markieren, mit dem tatsächlichen Zahlungsdatum, auch bei Teilzahlungen.",
+            "Ein Hinweis auf der Rechnung, zum Beispiel dass der Kunde in Krypto bezahlt hat, und eine interne Notiz, die nur Sie sehen.",
+            "Ausgaben und Belege an einem Ort und Abgleich von Bankzahlungen mit Rechnungen."
+          ],
+          "billantaNot": "Billanta verfolgt keine Krypto-Wallets und berechnet keine Krypto-Gewinne. Dafür nutzen Sie die Berichte Ihrer Börse oder ein Krypto-Steuertool und eine Steuerberatung.",
+          "sourcesTitle": "Quellen",
+          "sourceHedqvist": "Gerichtshof der EU: Rechtssache C-264/14 Hedqvist (2015)",
+          "sourceGfr": "Tschechische Finanzverwaltung: Informationen zur steuerlichen Beurteilung von Kryptowährungsgeschäften (2022, auf Tschechisch)",
+          "sourcesCountries": "Die Quellen für jedes Land stehen auf seiner eigenen Seite.",
+          "officialSource": "Das Hedqvist-Urteil des Gerichtshofs der EU",
+          "disclaimer": "Dieser Ratgeber fasst allgemeine Regeln zusammen und ist keine Steuerberatung. Die Regeln für Krypto ändern sich oft und hängen von Ihrer Situation ab. Prüfen Sie vor der Steuererklärung die amtlichen Quellen oder fragen Sie eine Steuerberatung.",
+          "country": {
+            "title": "Krypto-Steuern: {country}",
+            "regimeTitle": "Wie Krypto besteuert wird",
+            "holdingTitle": "Haltefrist",
+            "smallTitle": "Befreiungen und Freigrenzen",
+            "swapsTitle": "Tausch und Bezahlen mit Krypto",
+            "miningTitle": "Mining, Staking und Belohnungen",
+            "reportingTitle": "Erklärung und Meldung",
+            "sourcesTitle": "Amtliche Quellen",
+            "hubLink": "Allgemeine Regeln und weitere Länder",
+            "otherCountries": "Krypto-Steuern in anderen Ländern",
+            "disclaimer": "Diese Seite fasst die Regeln aus den amtlichen Quellen oben zusammen und ist keine Steuerberatung. Prüfen Sie sie vor der Steuererklärung oder fragen Sie eine Steuerberatung."
+          },
+          "countries": {
+            "CZ": {
+              "summary": "Sonstige Einkünfte, 15 % oder 23 %; Verluste bleiben unberücksichtigt",
+              "holdingShort": "Steuerfrei nach mehr als 3 Jahren"
+            },
+            "SK": {
+              "summary": "Sonstige Einkünfte, 19 % bis 35 %, dazu Krankenversicherung; Verluste bleiben unberücksichtigt",
+              "holdingShort": "Keine"
+            },
+            "GB": {
+              "summary": "Capital Gains Tax mit 18 % oder 24 %",
+              "holdingShort": "Keine"
+            },
+            "US": {
+              "summary": "Kapitalgewinne: Einkommensteuersätze, nach einem Jahr 0, 15 oder 20 %",
+              "holdingShort": "Niedrigere Sätze nach mehr als 1 Jahr"
+            },
+            "DE": {
+              "summary": "Privates Veräußerungsgeschäft zum persönlichen Steuersatz (bis 45 %)",
+              "holdingShort": "Steuerfrei nach 1 Jahr",
+              "description": "Wie Krypto in Deutschland besteuert wird: private Veräußerungsgeschäfte innerhalb eines Jahres zum persönlichen Steuersatz, die Freigrenze von 1.000 €, Tausch, Staking und Mining nach dem BMF-Schreiben vom 6. März 2025.",
+              "lead": "In Deutschland wird privat gehaltenes Krypto nur besteuert, wenn Sie es innerhalb eines Jahres nach dem Kauf verkaufen. Nach einem Jahr ist der Gewinn steuerfrei. Belohnungen aus Staking und Lending werden bei Erhalt besteuert.",
+              "regime": [
+                "Der Verkauf von Krypto innerhalb eines Jahres nach dem Kauf ist ein privates Veräußerungsgeschäft (§ 23 EStG). Der Gewinn wird zu Ihren übrigen Einkünften gerechnet und mit Ihrem persönlichen Steuersatz besteuert, der bis 45 % reicht (§ 32a EStG).",
+                "Verluste aus privaten Veräußerungsgeschäften lassen sich nur mit Gewinnen aus privaten Veräußerungsgeschäften verrechnen: im selben Jahr, im Vorjahr oder in späteren Jahren.",
+                "Laut Bundesministerium der Finanzen kann häufiger Handel ein Gewerbe sein, für das eigene Regeln gelten."
+              ],
+              "holding": [
+                "Liegt zwischen Kauf und Verkauf mehr als ein Jahr, ist der Gewinn steuerfrei. Bei Währungs- und Zahlungstoken verlängert sich die Frist nicht, auch wenn Sie damit Belohnungen erzielen.",
+                "Welche Coins Sie verkauft haben, können Sie durch Einzelnachverfolgung belegen. Geht das nicht, gelten für die Haltefrist die zuerst gekauften als zuerst verkauft. Für den Gewinn können Sie die Durchschnittsmethode oder vereinfacht die FIFO-Methode verwenden. Die Regeln gelten für jede Wallet einzeln."
+              ],
+              "small": [
+                "Gewinne aus allen privaten Veräußerungsgeschäften eines Jahres bleiben steuerfrei, wenn sie zusammen weniger als 1.000 € betragen. Das ist eine Freigrenze, kein Freibetrag: Ab 1.000 € ist der ganze Gewinn steuerpflichtig.",
+                "Einkünfte aus Staking, Lending und gelegentlichem Mining haben zusammen mit anderen Einkünften dieser Art eine eigene jährliche Freigrenze von 256 € (§ 22 Nr. 3 EStG). Sie funktioniert genauso."
+              ],
+              "swaps": [
+                "Der Tausch eines Coins gegen einen anderen ist ein Verkauf des ersten. Der Erlös ist der Marktwert der erhaltenen Coins, und dieser Wert plus Gebühren sind die Anschaffungskosten der neuen Coins. Ihre Jahresfrist beginnt am Tag des Tauschs.",
+                "Auch das Bezahlen von Waren oder Leistungen mit Krypto ist ein Verkauf. Der Erlös ist der vereinbarte Preis in Euro oder der Marktwert der Coins."
+              ],
+              "mining": [
+                "Belohnungen aus Staking und Lending sind Einkünfte nach § 22 Nr. 3 EStG mit ihrem Marktwert bei Erhalt. Stattdessen dürfen Sie den Zeitpunkt verwenden, ab dem Sie sie beanspruchen können.",
+                "Nachhaltig betriebenes Mining und Forging sind gewerbliche Einkünfte, bei denen Hardware und Strom abziehbar sind. Gelegentliches Mining fällt unter § 22 Nr. 3.",
+                "Coins aus Mining, Staking und Lending gelten am Tag des Erhalts als angeschafft, ihre Jahresfrist beginnt also dann."
+              ],
+              "reporting": [
+                "Private Veräußerungsgeschäfte und sonstige Einkünfte geben Sie in Ihrer jährlichen Einkommensteuererklärung an. Das Ministerium erwartet Aufzeichnungen zu jeder Transaktion, zum Beispiel Exporte von Börsen und Wallet-Daten."
+              ]
+            },
+            "AT": {
+              "summary": "Besonderer Steuersatz von 27,5 %",
+              "holdingShort": "Keine bei Kauf nach dem 28. 2. 2021",
+              "description": "Wie Krypto in Österreich besteuert wird: 27,5 % auf Gewinne und laufende Einkünfte aus Krypto, das nach Februar 2021 gekauft wurde, steuerfreier Tausch zwischen Coins, Mining, Staking und KESt-Abzug durch österreichische Anbieter.",
+              "lead": "Seit März 2022 besteuert Österreich Krypto wie andere Kapitaleinkünfte: 27,5 % auf Gewinne und laufende Einkünfte, unabhängig von der Haltedauer. Der Tausch zwischen Kryptowährungen ist steuerfrei.",
+              "regime": [
+                "Einkünfte aus Kryptowährungen sind Kapitaleinkünfte nach § 27b EStG: laufende Einkünfte, etwa aus Lending oder Mining, und Gewinne aus dem Verkauf. Sie werden mit dem besonderen Steuersatz von 27,5 % besteuert (§ 27a).",
+                "Verluste lassen sich laut Bundesministerium für Finanzen mit anderen Kapitaleinkünften ausgleichen.",
+                "Diese Regeln gelten für Krypto, das nach dem 28. Februar 2021 gekauft wurde. Ältere Coins folgen den alten Regeln für Spekulationsgeschäfte (§ 31): Ein Verkauf innerhalb eines Jahres nach dem Kauf wird zum normalen Tarif besteuert, ein späterer Verkauf ist steuerfrei."
+              ],
+              "holding": [
+                "Krypto, das nach dem 28. Februar 2021 gekauft wurde, hat keine Haltefrist. Ein Gewinn wird besteuert, egal wann Sie verkaufen.",
+                "Bei früher gekauften Coins ist ein Verkauf mehr als ein Jahr nach dem Kauf steuerfrei."
+              ],
+              "small": [
+                "Das Ministerium nennt für die aktuellen Regeln keine Befreiung für kleine Beträge.",
+                "Nach den alten Regeln für Coins, die vor März 2021 gekauft wurden, bleiben Spekulationsgewinne steuerfrei, wenn sie im Jahr insgesamt höchstens 440 € betragen, und ihre Verluste sind nicht ausgleichsfähig."
+              ],
+              "swaps": [
+                "Der Tausch einer Kryptowährung gegen eine andere wird nicht besteuert. Kosten im Zusammenhang mit dem Tausch bleiben außer Ansatz.",
+                "Der Tausch von Krypto gegen Geld, Waren oder Leistungen wird besteuert."
+              ],
+              "mining": [
+                "Mining ist eine laufende Einkunft, die bei Erhalt der Coins mit 27,5 % besteuert wird. Entgelte für das Verleihen von Krypto sind ebenfalls laufende Einkünfte.",
+                "Staking-Belohnungen, Airdrops, Bounties und Coins aus einer Hardfork werden bei Erhalt nicht besteuert, sondern erst beim Verkauf. Ist ein sogenanntes Staking-Produkt in Wahrheit ein Darlehen Ihrer Coins, werden die Belohnungen laut Ministerium bei Erhalt besteuert."
+              ],
+              "reporting": [
+                "Österreichische Krypto-Anbieter ziehen für Gewinne nach dem 31. Dezember 2023 die Kapitalertragsteuer (KESt) ab. Damit ist die Steuer abgegolten, Sie müssen diese Einkünfte nicht erklären.",
+                "Einkünfte über ausländische Anbieter, oder wenn keine Steuer abgezogen wurde, gehören in die Einkommensteuererklärung."
+              ]
+            }
           }
         }
       }

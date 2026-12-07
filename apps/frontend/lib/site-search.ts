@@ -5,6 +5,8 @@ import { FEATURE_PAGES } from '@/lib/feature-pages';
 import { glossaryTermsFor } from '@/lib/glossary';
 import { glossaryText } from '@/lib/glossary-content';
 import { CALCULATORS, GUIDES, GUIDES_HUB_LOCALES, isPublishedIn, REMINDERS, TEMPLATES } from '@/lib/public-tools';
+import { cryptoCountryLocales, cryptoCountryPath, liveCryptoCountries } from '@/lib/crypto-tax';
+import { countryName } from '@/lib/tool-countries';
 import { getAllMunicipalities, isDistrictSeat, municipalityLocale, type Municipality } from '@/lib/municipalities';
 import { comparedBrandsFor } from '@/lib/competitors';
 import { lessonContent, lessonPublishedIn, SCHOOL_LESSONS } from '@/lib/school-lessons';
@@ -169,6 +171,14 @@ async function buildIndex(locale: string): Promise<Entry[]> {
     const text = tools.guides.items[g.key];
     if (!text || !isPublishedIn(g, locale)) continue;
     entries.push(entry('guide', `/guides/${g.slug}`, text.name, text.description, `${text.lead ?? ''} ${text.keywords ?? ''}`));
+  }
+  // Crypto tax country pages, only in the languages each one is indexed in.
+  const crypto = tools.guides.items.cryptoTax as unknown as { country: { title: string }; countries: Record<string, { description: string; lead: string }> } | undefined;
+  for (const c of crypto ? liveCryptoCountries(locale) : []) {
+    const text = crypto!.countries[c.code];
+    if (!text || !cryptoCountryLocales(c.code).includes(locale)) continue;
+    const title = crypto!.country.title.replace('{country}', countryName(c.code, locale));
+    entries.push(entry('guide', cryptoCountryPath(c.code), title, text.description, text.lead));
   }
   // Glossary terms of this language (a Czech-only term has no Slovak text).
   const gloss = m.glossaryPages;

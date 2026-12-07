@@ -9180,7 +9180,10 @@
       "noLiability": "The result comes with no warranty, and we are not liable for decisions made based on it.",
       "noWarranty": "The result is for information only and comes with no warranty. Check the details before you use them.",
       "invoiceCtaTemplates": "Invoice templates to fill in online",
-      "toc": "Contents"
+      "toc": "Contents",
+      "langOnlyTitle": "This guide is not written in this language yet",
+      "langOnlyText": "“{name}” has not been written in this language yet. You can read it in English.",
+      "langOnlyEn": "Open the English version"
     },
     "calculators": {
       "indexTitle": "Calculators and tools for businesses",
@@ -10137,6 +10140,267 @@
             "body": "Slovak VAT payers will send e-invoices to businesses over Peppol, and every Slovak business must be able to receive them. See what changes and who it applies to.",
             "partnerBody": "From 2027 every Slovak business must be able to receive e-invoices. Share our guide with your clients or members, with a quick check of whether the mandate applies to them.",
             "cta": "Read the guide"
+          }
+        },
+        "cryptoTax": {
+          "name": "Crypto tax",
+          "title": "How cryptocurrency is taxed: general rules and country pages",
+          "description": "How selling, swapping and earning crypto is usually taxed: gains as property or other income, holding periods, swaps, mining and staking, VAT in the EU and getting paid in crypto. With a page per country and official sources.",
+          "lead": "Most countries tax crypto when you sell it, swap it or spend it, and some also when you earn it. The details differ a lot: one country exempts coins held long enough, another taxes every swap. Here are the common rules and a page for each country we checked against its law.",
+          "keywords": "crypto tax, bitcoin tax, cryptocurrency taxation, crypto gains, holding period, staking tax, mining tax, paid in crypto, Hedqvist, VAT on bitcoin",
+          "principlesTitle": "Crypto is usually taxed as property",
+          "principles": [
+            "Tax authorities generally do not treat crypto as money. The US calls digital assets property, Czechia an intangible movable thing, and the UK taxes them under Capital Gains Tax. What you pay tax on is the gain when you get rid of the coins.",
+            "The gain is the price you got minus what you paid for the coins and the fees. Some countries tax it as a capital gain with its own rate, for example Austria at 27.5 % or the US with lower rates for long-term gains. Others add it to your other income and use the normal progressive rates, as Czechia, Slovakia and Germany do.",
+            "Losses are handled very differently. In Czechia and Slovakia a loss from crypto is simply ignored. Germany lets you offset it only against other private sales, and the US limits the deduction from other income to $3,000 a year.",
+            "Whatever the country, keep a record of every purchase, sale and swap: the date, the amount and the value in your own currency at that moment. An exchange will not always give you a report you can use as it is."
+          ],
+          "holdingTitle": "Holding periods and small amounts",
+          "holding": [
+            "Some countries exempt the gain if you held the coins long enough. In Germany a private sale more than one year after buying is tax-free. In Czechia the period is more than three years. Austria had a one-year period too, but crypto bought after 28 February 2021 is taxed however long you hold it.",
+            "Other countries have no exemption at all. The US has lower rates for coins held more than one year, but no exemption. Slovakia and the UK have no holding period for crypto.",
+            "Rules for small amounts differ as well. Czechia exempts all crypto proceeds in a year if they total no more than 100 000 Kč. Germany does not tax private sales whose total gain in a year is less than 1 000 €. The UK has a yearly allowance of £3,000 for all capital gains together."
+          ],
+          "swapsTitle": "Swaps and paying with crypto",
+          "swaps": [
+            "In most countries swapping one coin for another counts as a sale. Czechia, Slovakia, Germany, the UK and the US all tax a swap as if you sold the first coin for money and bought the second one. Paying for goods or services with crypto is a sale too.",
+            "Austria is the exception among the countries we cover: a swap between cryptocurrencies bought after February 2021 is not taxed. Tax is due when you exchange them for money, goods or services.",
+            "A swap can also restart the clock. In Germany the one-year period for the coins you receive starts on the day of the swap."
+          ],
+          "incomeTitle": "Mining, staking and other rewards",
+          "income": [
+            "Coins you receive as a reward are often taxed differently from coins you buy. The US and the UK tax staking and mining rewards as income at their market value on the day you receive them. Germany does the same for staking, lending and occasional mining, with a yearly limit of 256 € for this kind of income.",
+            "Czechia and Slovakia tax mined coins only when you sell or exchange them. Austria taxes mining income straight away, but staking rewards only when you sell them.",
+            "Mining done as a lasting activity can be a business. Then costs such as hardware and electricity can be deducted under the business rules."
+          ],
+          "vatTitle": "VAT on crypto in the EU",
+          "vat": [
+            "Exchanging bitcoin for normal money and back is exempt from VAT in the EU. The Court of Justice of the EU decided this in 2015 in the Hedqvist case (C-264/14): bitcoin serves as a means of payment, so exchanging it falls under the VAT exemption for currencies.",
+            "The Czech Financial Administration applies the same exemption to swaps between cryptocurrencies, and says that mining alone does not make anyone a VAT payer.",
+            "The exemption is about the coins themselves. If you sell goods or services and take crypto as payment, VAT on your sale works as usual. A Czech VAT payer uses the usual price of what was supplied as the tax base."
+          ],
+          "freelancerTitle": "Getting paid in crypto as a freelancer",
+          "freelancer": [
+            "If a client pays you in crypto, it is still a payment for your work. You issue the invoice as usual and the income is business income. The IRS says it directly: a contractor paid in crypto has income equal to its fair market value in dollars on the day it arrives, and self-employment tax applies.",
+            "From that day you hold coins. If their price then changes and you later sell or swap them, that is a separate transaction, taxed under the rules on your country page.",
+            "It helps to set the price on the invoice in a normal currency and note that the client paid in crypto. Your books then show the income at the agreed amount."
+          ],
+          "countriesTitle": "Rules by country",
+          "countriesLead": "Each country page sums up the rules from the law and the tax authority’s own guidance, with links to them and the date we checked them.",
+          "colCountry": "Country",
+          "colRule": "How gains are taxed",
+          "colHolding": "Holding period",
+          "billantaTitle": "How Billanta helps",
+          "billanta": [
+            "Invoices in foreign currencies, converted at the central bank rate for the tax point date (Czech National Bank for Czech companies, ECB for Slovak ones).",
+            "Marking an invoice as paid with the real payment date, including partial payments.",
+            "A note on the invoice, for example that the client paid in crypto, and an internal note only you can see.",
+            "Expenses and receipts in one place, and bank payments matched to invoices."
+          ],
+          "billantaNot": "Billanta does not track crypto wallets or calculate crypto gains. For that, use your exchange’s reports or a crypto tax tool, and an accountant.",
+          "sourcesTitle": "Sources",
+          "sourceHedqvist": "Court of Justice of the EU: case C-264/14 Hedqvist (2015)",
+          "sourceGfr": "Czech Financial Administration: information on taxing cryptocurrency transactions (2022, in Czech)",
+          "sourcesCountries": "The sources for each country are listed on its own page.",
+          "officialSource": "The Hedqvist judgment of the Court of Justice of the EU",
+          "disclaimer": "This guide sums up general rules and is not tax advice. Crypto tax rules change often and depend on your situation, so check the official sources or ask a tax adviser before you file.",
+          "country": {
+            "title": "Crypto tax in {country}",
+            "regimeTitle": "How crypto is taxed",
+            "holdingTitle": "Holding period",
+            "smallTitle": "Exemptions and allowances",
+            "swapsTitle": "Swaps and paying with crypto",
+            "miningTitle": "Mining, staking and rewards",
+            "reportingTitle": "Reporting",
+            "sourcesTitle": "Official sources",
+            "hubLink": "General rules and other countries",
+            "otherCountries": "Crypto tax in other countries",
+            "disclaimer": "This page sums up the rules from the official sources above and is not tax advice. Check them, or ask a tax adviser, before you file."
+          },
+          "countries": {
+            "CZ": {
+              "summary": "Other income at 15 % or 23 %; a loss is ignored",
+              "holdingShort": "Exempt after more than 3 years",
+              "description": "How crypto is taxed in Czechia: other income at 15 % or 23 %, exemption after more than three years or for yearly proceeds up to 100 000 Kč, swaps, mining and reporting.",
+              "lead": "In Czechia a private person pays income tax on crypto sales as other income. Since 15 February 2025 the law has two exemptions: one after more than three years of holding, one for small yearly proceeds.",
+              "regime": [
+                "Income from selling crypto is other income under § 10 of the Income Tax Act (586/1992 Sb.). It is added to your other taxable income and taxed at 15 %, or at 23 % on the part of the tax base above 36 times the average wage.",
+                "You can deduct the documented purchase price of the coins you sold and the costs of the sale. If your expenses are higher than the income, the difference is ignored, so a loss from crypto does not lower your other tax.",
+                "If you trade crypto as a business, the income is business income under § 7 instead."
+              ],
+              "holding": [
+                "Income from transferring crypto is exempt if more than three years passed between buying and selling (§ 4 odst. 1 písm. zk). Merging tokens, or the issuer exchanging them for new ones, does not interrupt the period. If you inherit coins from a relative in the direct line or a spouse, their holding time counts too.",
+                "Time you held the coins before 15 February 2025, when the rule took effect, counts toward the three years.",
+                "If income exempt this way is more than 40 000 000 Kč in a year, a proportional part of it is taxed after all."
+              ],
+              "small": [
+                "All income from paid transfers of crypto in a year is exempt if it totals no more than 100 000 Kč (§ 4 odst. 1 písm. zj). The limit counts what you received, not your profit, and it is all or nothing: above 100 000 Kč the whole amount is taxable.",
+                "For 2025 only income from 15 February 2025 counts toward the limit, according to the Financial Administration.",
+                "The exemption does not apply to crypto that was part of your business assets, until three years after the business ended. The general 50 000 Kč exemption for occasional income does not apply to crypto."
+              ],
+              "swaps": [
+                "Exchanging one cryptocurrency for another, or paying for goods and services with crypto, is taxed like a sale, according to the Financial Administration. The value is set in Czech koruna at the time of the transaction; if there is no direct rate, it is converted through another currency such as the US dollar.",
+                "The law does not name a method such as FIFO or average cost. Keep records of every purchase so you can show what you paid for the coins you sold."
+              ],
+              "mining": [
+                "According to the Financial Administration, mining does not create income when the coins are mined. Income arises when you sell or exchange them: business income if mining is your business, other income if not.",
+                "The official guidance does not cover staking, so this page does not describe it."
+              ],
+              "reporting": [
+                "Taxable crypto income goes in your income tax return for the year.",
+                "An exempt income higher than 5 000 000 Kč must be reported to the tax office by the deadline for the return, with the amount, how and when you got it (§ 38v). Not reporting it can cost a fine of up to 15 % of the unreported income.",
+                "A business that is a VAT payer and is paid in crypto uses the usual price of what it supplied as the VAT base."
+              ]
+            },
+            "SK": {
+              "summary": "Other income at 19 % to 35 %, plus health insurance; a loss is ignored",
+              "holdingShort": "None",
+              "description": "How crypto is taxed in Slovakia: other income at the progressive rates of 19 % to 35 %, health insurance on top, no holding period, swaps and mining.",
+              "lead": "In Slovakia a sale of crypto is other income taxed at the normal progressive rates. There is no holding period and no small-amount exemption, and health insurance is due on top.",
+              "regime": [
+                "Income from selling crypto is other income under § 8 ods. 1 písm. t) of the Income Tax Act (595/2003 Z. z.). It is taxed at the progressive rates of § 15, that is 19 %, 25 %, 30 % or 35 % depending on the size of your tax base.",
+                "You can deduct the purchase price. If the expenses are higher than the income, the loss is ignored.",
+                "Health insurance of 15 % is due on the tax base from this income (7.5 % for people with a disability), settled in the yearly health insurance reconciliation. According to the Financial Administration, health and social insurance you paid can be deducted as an expense."
+              ],
+              "holding": [
+                "Slovakia has no holding period for crypto. A sale is taxable however long you held the coins."
+              ],
+              "small": [
+                "There is no exemption for small amounts of crypto income. The 500 € yearly exemption for some other kinds of income does not apply to crypto."
+              ],
+              "swaps": [
+                "The law counts exchanging crypto for other property, another crypto-asset or a service as a sale (§ 2 písm. ai). The Financial Administration gives paying for a car with crypto as an example of a taxable exchange.",
+                "In an exchange the income is valued at fair value (§ 17 ods. 43). For coins you got in an earlier exchange, their fair value at that time is your purchase price.",
+                "For inherited or gifted coins you can deduct only costs such as notary fees."
+              ],
+              "mining": [
+                "Mined crypto is taxed only when you sell it (§ 8 ods. 17). The cost of mining, such as electricity, is an expense, according to the Financial Administration.",
+                "The law and the Financial Administration’s guidance do not describe staking separately, so this page does not either."
+              ],
+              "reporting": [
+                "Declare the income in your income tax return for the year. The health insurance is then settled in the yearly reconciliation with your health insurer."
+              ]
+            },
+            "DE": {
+              "summary": "Private sale at your income tax rate (up to 45 %)",
+              "holdingShort": "Tax-free after 1 year",
+              "description": "How crypto is taxed in Germany: private sales within one year at your income tax rate, the 1 000 € limit, swaps, staking and mining under the Finance Ministry letter of 6 March 2025.",
+              "lead": "In Germany crypto held privately is taxed only when you sell it within a year of buying. After a year the gain is tax-free. Rewards from staking and lending are taxed when you receive them.",
+              "regime": [
+                "Selling crypto within one year of buying is a private sale (privates Veräußerungsgeschäft, § 23 EStG). The gain is added to your other income and taxed at your personal rate, which goes up to 45 % (§ 32a EStG).",
+                "Losses from private sales can be offset only against gains from private sales: in the same year, the year before or later years.",
+                "According to the Federal Ministry of Finance, frequent trading can count as a business, which has its own rules."
+              ],
+              "holding": [
+                "If more than one year passes between buying and selling, the gain is tax-free. For currency and payment tokens the period is not extended, even if you earn rewards with them.",
+                "You can track each unit to show which coins you sold. If you cannot, the coins bought first count as sold first for the holding period. For the gain you can use the average cost or, as a simplification, the first in, first out method. The rules apply to each wallet separately."
+              ],
+              "small": [
+                "Gains from all private sales in a year are tax-free if together they are less than 1 000 €. It is a limit, not an allowance: at 1 000 € or more the whole gain is taxed.",
+                "Income from staking, lending and occasional mining has its own yearly limit of 256 €, together with other income of this kind (§ 22 Nr. 3 EStG). It works the same way."
+              ],
+              "swaps": [
+                "Swapping one coin for another is a sale of the first coin. The proceeds are the market value of the coins you receive, and that value plus fees is the cost of the new coins. Their one-year period starts on the day of the swap.",
+                "Paying for goods or services with crypto is a sale too. The proceeds are the agreed price in euros or the market value of the coins."
+              ],
+              "mining": [
+                "Staking and lending rewards are income under § 22 Nr. 3 EStG at their market value when you receive them. You may use the time from which you can claim them instead.",
+                "Mining and forging done on a lasting basis are business income, where hardware and electricity are deductible. Occasional mining falls under § 22 Nr. 3.",
+                "Coins from mining, staking and lending count as bought on the day you receive them, so their one-year period starts then."
+              ],
+              "reporting": [
+                "Declare private sales and other income in your yearly income tax return. The Ministry expects you to keep records of each transaction, such as exports from exchanges and wallet data."
+              ]
+            },
+            "AT": {
+              "summary": "Special rate of 27.5 %",
+              "holdingShort": "None for coins bought after 28 Feb 2021",
+              "description": "How crypto is taxed in Austria: 27.5 % on gains and ongoing income from crypto bought after February 2021, tax-free swaps between coins, mining, staking and tax withheld by Austrian providers.",
+              "lead": "Since March 2022 Austria taxes crypto like other capital income: 27.5 % on gains and on ongoing income, however long you held the coins. Swaps between cryptocurrencies are not taxed.",
+              "regime": [
+                "Income from crypto is capital income under § 27b EStG: ongoing income, for example from lending or mining, and gains from selling. It is taxed at the special rate of 27.5 % (§ 27a).",
+                "Losses can be offset against other capital income, according to the Federal Ministry of Finance.",
+                "These rules apply to crypto bought after 28 February 2021. Older coins follow the old rules for speculative sales (§ 31): a sale within one year of buying is taxed at the normal rates, a later sale is tax-free."
+              ],
+              "holding": [
+                "Crypto bought after 28 February 2021 has no holding period. A gain is taxed whenever you sell.",
+                "For coins bought earlier, a sale more than one year after buying is tax-free."
+              ],
+              "small": [
+                "The Ministry names no small-amount exemption under the current rules.",
+                "Under the old rules for coins bought before March 2021, speculative gains are tax-free if they total no more than 440 € a year, and their losses cannot be offset."
+              ],
+              "swaps": [
+                "Swapping one cryptocurrency for another is not taxed. Costs connected with the swap are ignored.",
+                "Exchanging crypto for money, goods or services is taxed."
+              ],
+              "mining": [
+                "Mining is ongoing income, taxed at 27.5 % when you receive the coins. Fees for lending out crypto are ongoing income too.",
+                "Staking rewards, airdrops, bounties and coins from a hard fork are not taxed when you get them, only when you sell them. If a so-called staking product is really a loan of your coins, the rewards are taxed when you receive them, according to the Ministry."
+              ],
+              "reporting": [
+                "Austrian crypto providers withhold the capital gains tax (KESt) on gains after 31 December 2023. The withheld tax settles it, so you do not need to declare that income.",
+                "Income through foreign providers, or where no tax was withheld, goes in your income tax return."
+              ]
+            },
+            "GB": {
+              "summary": "Capital Gains Tax at 18 % or 24 %",
+              "holdingShort": "None",
+              "description": "How crypto is taxed in the UK: Capital Gains Tax at 18 % or 24 %, the £3,000 allowance, pooling, swaps, and Income Tax on mining and staking.",
+              "lead": "In the UK you pay Capital Gains Tax when you dispose of crypto, which includes swapping and spending it. Tokens from mining, staking and lending are taxed as income when you receive them.",
+              "regime": [
+                "A gain from disposing of cryptoassets is subject to Capital Gains Tax. GOV.UK gives a rate of 18 % on the part that falls within your basic rate band and 24 % above it.",
+                "Tokens of the same type are pooled and their cost is the average. Tokens bought on the same day as a sale, or in the 30 days after it, are matched to the sale first.",
+                "You can deduct fees, the costs of advertising, drafting contracts and valuation, and the share of the pool cost. You cannot deduct mining equipment or electricity, or costs already claimed for Income Tax."
+              ],
+              "holding": [
+                "There is no holding period. Every disposal counts, however long you held the tokens."
+              ],
+              "small": [
+                "Each person has a Capital Gains Tax allowance of £3,000 a year for all gains together. Only gains above it are taxed.",
+                "To use a loss, you must report it to HMRC first."
+              ],
+              "swaps": [
+                "A disposal is not only a sale for money. Exchanging one cryptoasset for another, paying for goods or services with it and giving it away are disposals too. Gifts to a spouse, civil partner or charity are an exception."
+              ],
+              "mining": [
+                "Tokens from mining, staking or lending, including DeFi, are income at their value in pounds when you receive them. If it is not trading, it is other taxable income. Keep a record of the value you used.",
+                "When you later dispose of those tokens, Capital Gains Tax applies to the rise in value since you received them.",
+                "Tokens from your employer count as money’s worth, subject to Income Tax and National Insurance."
+              ],
+              "reporting": [
+                "Report gains above the allowance through Self Assessment or the real-time Capital Gains Tax service. The UK tax year runs from 6 April to 5 April."
+              ]
+            },
+            "US": {
+              "summary": "Capital gains: income rates, or 0, 15 or 20 % after a year",
+              "holdingShort": "Lower rates after more than 1 year",
+              "description": "How crypto is taxed in the US: digital assets are property, short- and long-term capital gains, swaps, staking under Revenue Ruling 2023-14, getting paid in crypto and Form 1099-DA.",
+              "lead": "The IRS treats digital assets as property. Selling, swapping or spending them is taxable, and coins you receive for work or as staking rewards are income at their fair market value.",
+              "regime": [
+                "Gains from selling digital assets are capital gains. Short-term gains, on assets held one year or less, are taxed as ordinary income. Long-term gains are taxed at 0 %, 15 % or 20 %, depending on your income.",
+                "If your capital losses are higher than your gains, you can deduct up to $3,000 a year from other income ($1,500 if married filing separately) and carry the rest forward.",
+                "Your basis includes the fees you paid when buying. You can identify which units you sell; if you do not, the units bought first count as sold first.",
+                "This page covers federal tax only. States may tax crypto as well."
+              ],
+              "holding": [
+                "There is no exemption, but assets held more than one year get the lower long-term rates."
+              ],
+              "small": [
+                "The IRS guidance names no exemption for small amounts. The deduction of capital losses from other income is limited to $3,000 a year."
+              ],
+              "swaps": [
+                "Exchanging one digital asset for another is taxable. So is paying for goods or services with crypto: you have a gain or loss on the coins you spent."
+              ],
+              "mining": [
+                "Staking rewards are income at their fair market value when you gain control over them (Revenue Ruling 2023-14). Mined coins are income too.",
+                "If you are paid in crypto as an independent contractor, its fair market value in dollars when you receive it is income, and self-employment tax applies."
+              ],
+              "reporting": [
+                "Disposals go on Form 8949. Income from mining, staking and forks goes on Schedule 1, contractor pay on Schedule C. Form 1040 asks every filer whether they received or disposed of digital assets.",
+                "Brokers report gross proceeds on Form 1099-DA for sales from 1 January 2025, and the basis for certain sales from 1 January 2026."
+              ]
+            }
           }
         }
       }

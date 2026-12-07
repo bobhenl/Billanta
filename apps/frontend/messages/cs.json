@@ -9180,7 +9180,10 @@
       "noLiability": "Výsledek je bez záruky. Za rozhodnutí učiněná podle něj neodpovídáme.",
       "noWarranty": "Výsledek má jen informativní charakter a je bez záruky. Před použitím si údaje ověřte.",
       "invoiceCtaTemplates": "Vzory faktur s vyplněním online",
-      "toc": "Obsah"
+      "toc": "Obsah",
+      "langOnlyTitle": "Tento návod zatím v tomto jazyce není",
+      "langOnlyText": "„{name}“ jsme v tomto jazyce zatím nenapsali. Můžete si ho přečíst v angličtině.",
+      "langOnlyEn": "Otevřít anglickou verzi"
     },
     "calculators": {
       "indexTitle": "Kalkulačky a nástroje pro podnikatele",
@@ -10137,6 +10140,267 @@
             "body": "Slovenští plátci DPH budou firmám posílat e-faktury přes síť Peppol a přijímat je musí každá slovenská firma. Podívejte se, co se mění a koho se to týká.",
             "partnerBody": "Od roku 2027 musí každá slovenská firma umět přijímat e-faktury. Pošlete svým klientům nebo členům náš návod s rychlou kontrolou, zda se jich povinnost týká.",
             "cta": "Přečíst návod"
+          }
+        },
+        "cryptoTax": {
+          "name": "Daně z kryptoměn",
+          "title": "Jak se daní kryptoměny: obecná pravidla a přehled podle zemí",
+          "description": "Jak se obvykle daní prodej, směna a výdělky z kryptoměn: zisk jako majetek nebo ostatní příjem, doba držení, směny, těžba a staking, DPH v EU a platba v kryptu za vaši práci. Se stránkou pro každou zemi a oficiálními zdroji.",
+          "lead": "Většina zemí daní kryptoměny, když je prodáte, směníte nebo za ně zaplatíte, a některé i ve chvíli, kdy je získáte. Podrobnosti se ale hodně liší: jedna země osvobodí mince držené dost dlouho, jiná daní každou směnu. Tady jsou společná pravidla a stránka pro každou zemi, kterou jsme ověřili podle jejího zákona.",
+          "keywords": "daně z kryptoměn, daň z bitcoinu, zdanění kryptoměn, zisk z kryptoměn, časový test, staking daně, těžba daně, platba v kryptu, Hedqvist, DPH bitcoin",
+          "principlesTitle": "Kryptoměny se obvykle daní jako majetek",
+          "principles": [
+            "Finanční úřady kryptoměny většinou neberou jako peníze. V USA jsou digitální aktiva majetek, v Česku nehmotná movitá věc a ve Spojeném království se daní daní z kapitálových zisků. Daň platíte ze zisku ve chvíli, kdy se mincí zbavíte.",
+            "Zisk je cena, kterou jste dostali, minus to, co jste za mince zaplatili, a poplatky. Některé země ho daní jako kapitálový zisk s vlastní sazbou, třeba Rakousko 27,5 % nebo USA s nižšími sazbami pro dlouhodobé zisky. Jiné ho přičtou k ostatním příjmům a použijí běžné progresivní sazby, jako Česko, Slovensko a Německo.",
+            "Se ztrátou se zachází velmi různě. V Česku a na Slovensku se ztráta z kryptoměn prostě nebere v úvahu. Německo ji dovolí započíst jen proti jiným soukromým prodejům a USA omezují odpočet od ostatních příjmů na 3 000 $ ročně.",
+            "Ať jste v jakékoli zemi, zapisujte si každý nákup, prodej a směnu: datum, množství a hodnotu ve své měně v tu chvíli. Burza vám ne vždy dá přehled, který můžete rovnou použít."
+          ],
+          "holdingTitle": "Doba držení a malé částky",
+          "holding": [
+            "Některé země osvobodí zisk, pokud jste mince drželi dost dlouho. V Německu je soukromý prodej po více než roce od nákupu bez daně. V Česku je to více než tři roky. Rakousko mělo také roční lhůtu, ale kryptoměny koupené po 28. únoru 2021 daní bez ohledu na dobu držení.",
+            "Jiné země osvobození nemají vůbec. USA mají pro mince držené déle než rok nižší sazby, ale osvobození ne. Slovensko a Spojené království žádnou dobu držení pro kryptoměny nemají.",
+            "Liší se i pravidla pro malé částky. Česko osvobozuje všechny příjmy z kryptoměn za rok, pokud dohromady nepřesáhnou 100 000 Kč. Německo nedaní soukromé prodeje, jejichž celkový zisk za rok je nižší než 1 000 €. Spojené království má roční nezdanitelnou částku 3 000 £ pro všechny kapitálové zisky dohromady."
+          ],
+          "swapsTitle": "Směny a placení kryptem",
+          "swaps": [
+            "Ve většině zemí se směna jedné mince za jinou počítá jako prodej. Česko, Slovensko, Německo, Spojené království i USA daní směnu, jako byste první minci prodali za peníze a koupili druhou. Placení za zboží nebo služby kryptoměnou je také prodej.",
+            "Výjimkou mezi zeměmi, které pokrýváme, je Rakousko: směna mezi kryptoměnami koupenými po únoru 2021 se nedaní. Daň přijde až při směně za peníze, zboží nebo služby.",
+            "Směna může také znovu spustit lhůtu. V Německu začíná roční lhůta pro získané mince běžet dnem směny."
+          ],
+          "incomeTitle": "Těžba, staking a další odměny",
+          "income": [
+            "Mince, které dostanete jako odměnu, se často daní jinak než ty koupené. USA a Spojené království daní odměny ze stakingu a těžby jako příjem v tržní hodnotě ke dni, kdy je dostanete. Německo totéž dělá u stakingu, půjčování a příležitostné těžby, s ročním limitem 256 € pro tento druh příjmů.",
+            "Česko a Slovensko daní vytěžené mince až při jejich prodeji nebo směně. Rakousko daní příjem z těžby hned, odměny ze stakingu ale až při prodeji.",
+            "Těžba jako soustavná činnost může být podnikání. Pak lze náklady jako hardware a elektřinu uplatnit podle pravidel pro podnikání."
+          ],
+          "vatTitle": "DPH a kryptoměny v EU",
+          "vat": [
+            "Směna bitcoinu za běžné peníze a zpět je v EU osvobozená od DPH. Rozhodl o tom Soudní dvůr EU v roce 2015 ve věci Hedqvist (C-264/14): bitcoin slouží jako platební prostředek, takže jeho směna spadá pod osvobození pro měny.",
+            "Česká finanční správa uplatňuje stejné osvobození i na směny mezi kryptoměnami a uvádí, že samotná těžba nikoho plátcem DPH nedělá.",
+            "Osvobození se týká samotných mincí. Pokud prodáváte zboží nebo služby a necháte si zaplatit v kryptu, DPH z vašeho plnění funguje jako obvykle. Český plátce použije jako základ daně obvyklou cenu toho, co dodal."
+          ],
+          "freelancerTitle": "Když vám klient zaplatí v kryptu",
+          "freelancer": [
+            "Když vám klient zaplatí kryptoměnou, je to pořád platba za vaši práci. Fakturu vystavíte jako obvykle a příjem je příjmem z podnikání. Americký IRS to říká přímo: OSVČ zaplacená v kryptu má příjem ve výši tržní hodnoty v dolarech ke dni, kdy platba dorazí, a platí z něj odvody za samostatnou činnost.",
+            "Od toho dne mince držíte. Když se pak jejich cena změní a vy je později prodáte nebo směníte, je to samostatná transakce, zdaněná podle pravidel na stránce vaší země.",
+            "Pomůže, když cenu na faktuře uvedete v běžné měně a poznamenáte, že klient zaplatil kryptoměnou. V účetnictví pak máte příjem v dohodnuté výši."
+          ],
+          "countriesTitle": "Pravidla podle zemí",
+          "countriesLead": "Každá stránka shrnuje pravidla ze zákona a z vlastních informací daňové správy dané země, s odkazy na ně a datem, kdy jsme je ověřili.",
+          "colCountry": "Země",
+          "colRule": "Jak se daní zisk",
+          "colHolding": "Doba držení",
+          "billantaTitle": "S čím pomůže Billanta",
+          "billanta": [
+            "Faktury v cizích měnách, přepočtené kurzem centrální banky ke dni zdanitelného plnění (ČNB pro české firmy, ECB pro slovenské).",
+            "Označení faktury jako zaplacené se skutečným datem platby, včetně částečných plateb.",
+            "Poznámka na faktuře, třeba že klient zaplatil v kryptu, a interní poznámka, kterou vidíte jen vy.",
+            "Výdaje a účtenky na jednom místě a párování bankovních plateb s fakturami."
+          ],
+          "billantaNot": "Billanta nesleduje kryptoměnové peněženky ani nepočítá zisky z kryptoměn. Na to použijte přehledy z burzy nebo nástroj na daně z krypta a účetní.",
+          "sourcesTitle": "Zdroje",
+          "sourceHedqvist": "Soudní dvůr EU: věc C-264/14 Hedqvist (2015)",
+          "sourceGfr": "Finanční správa: Informace k daňovému posouzení transakcí s kryptoměnami (2022)",
+          "sourcesCountries": "Zdroje pro každou zemi najdete na její stránce.",
+          "officialSource": "Rozsudek Soudního dvora EU ve věci Hedqvist",
+          "disclaimer": "Tento návod shrnuje obecná pravidla a není daňovým poradenstvím. Pravidla pro kryptoměny se často mění a záleží na vaší situaci, proto si je před podáním přiznání ověřte v oficiálních zdrojích nebo u daňového poradce.",
+          "country": {
+            "title": "Zdanění kryptoměn: {country}",
+            "regimeTitle": "Jak se kryptoměny daní",
+            "holdingTitle": "Doba držení",
+            "smallTitle": "Osvobození a nezdanitelné částky",
+            "swapsTitle": "Směny a placení kryptem",
+            "miningTitle": "Těžba, staking a odměny",
+            "reportingTitle": "Přiznání a hlášení",
+            "sourcesTitle": "Oficiální zdroje",
+            "hubLink": "Obecná pravidla a další země",
+            "otherCountries": "Zdanění kryptoměn v dalších zemích",
+            "disclaimer": "Tato stránka shrnuje pravidla z oficiálních zdrojů výše a není daňovým poradenstvím. Před podáním přiznání si je ověřte nebo se zeptejte daňového poradce."
+          },
+          "countries": {
+            "CZ": {
+              "summary": "Ostatní příjem, 15 % nebo 23 %; ztráta se nebere v úvahu",
+              "holdingShort": "Osvobozeno po více než 3 letech",
+              "description": "Jak se daní kryptoměny v Česku: ostatní příjem s daní 15 % nebo 23 %, osvobození po více než třech letech nebo pro roční příjmy do 100 000 Kč, směny, těžba a oznamovací povinnost.",
+              "lead": "V Česku platí fyzická osoba z prodeje kryptoměn daň jako z ostatních příjmů. Od 15. února 2025 zná zákon dvě osvobození: po více než třech letech držení a pro malé roční příjmy.",
+              "regime": [
+                "Příjem z prodeje kryptoměn je ostatní příjem podle § 10 zákona o daních z příjmů (586/1992 Sb.). Přičte se k ostatním zdanitelným příjmům a daní se sazbou 15 %, z části základu daně nad 36násobek průměrné mzdy sazbou 23 %.",
+                "Odečíst můžete prokázanou pořizovací cenu prodaných mincí a výdaje spojené s prodejem. Pokud jsou výdaje vyšší než příjem, k rozdílu se nepřihlíží, takže ztráta z kryptoměn nesníží vaši ostatní daň.",
+                "Pokud kryptoměny obchodujete jako podnikání, jde místo toho o příjem ze samostatné činnosti podle § 7."
+              ],
+              "holding": [
+                "Příjem z převodu kryptoaktiv je osvobozený, pokud mezi nabytím a převodem uplynuly více než tři roky (§ 4 odst. 1 písm. zk). Sloučení tokenů nebo jejich výměna emitentem lhůtu nepřeruší. Když kryptoaktiva zdědíte od příbuzného v řadě přímé nebo od manžela, započítá se i doba, po kterou je držel zůstavitel.",
+                "Doba držení před 15. únorem 2025, kdy pravidlo začalo platit, se do tří let započítává.",
+                "Pokud takto osvobozené příjmy přesáhnou za rok 40 000 000 Kč, poměrná část z nich osvobozená není."
+              ],
+              "small": [
+                "Všechny příjmy z úplatného převodu kryptoaktiv za rok jsou osvobozené, pokud dohromady nepřesáhnou 100 000 Kč (§ 4 odst. 1 písm. zj). Limit se počítá z toho, co jste dostali, ne ze zisku, a platí vše, nebo nic: nad 100 000 Kč se daní celá částka.",
+                "Za rok 2025 se do limitu podle finanční správy počítají jen příjmy od 15. února 2025.",
+                "Osvobození se nevztahuje na kryptoaktiva, která patřila do obchodního majetku, až do tří let od ukončení činnosti. Obecné osvobození 50 000 Kč pro příležitostné příjmy se na kryptoměny nevztahuje."
+              ],
+              "swaps": [
+                "Směna jedné kryptoměny za jinou nebo placení kryptoměnou za zboží a služby se podle finanční správy daní stejně jako prodej. Hodnota se určí v korunách k okamžiku transakce; pokud přímý kurz není, přepočte se přes jinou měnu, třeba americký dolar.",
+                "Zákon nepředepisuje metodu jako FIFO nebo průměrnou cenu. Evidujte si každý nákup, abyste uměli doložit, kolik jste za prodané mince zaplatili."
+              ],
+              "mining": [
+                "Podle finanční správy těžba sama o sobě příjem nezakládá. Příjem vzniká až při prodeji nebo směně vytěžených mincí: jako příjem z podnikání, pokud je těžba vaším podnikáním, jinak jako ostatní příjem.",
+                "Oficiální informace finanční správy se stakingu nevěnují, proto ho tato stránka nepopisuje."
+              ],
+              "reporting": [
+                "Zdanitelné příjmy z kryptoměn uvedete v daňovém přiznání za daný rok.",
+                "Osvobozený příjem vyšší než 5 000 000 Kč musíte do lhůty pro podání přiznání oznámit správci daně, s jeho výší, okolnostmi a datem získání (§ 38v). Za neoznámení hrozí pokuta až 15 % neoznámeného příjmu.",
+                "Plátce DPH, kterému klient zaplatí v kryptu, použije jako základ daně obvyklou cenu toho, co dodal."
+              ]
+            },
+            "SK": {
+              "summary": "Ostatní příjem, 19 % až 35 %, k tomu zdravotní pojištění; ztráta se nebere v úvahu",
+              "holdingShort": "Žádná",
+              "description": "Jak se daní kryptoměny na Slovensku: ostatní příjem s progresivní sazbou 19 % až 35 %, navíc zdravotní pojištění, žádná doba držení, směny a těžba.",
+              "lead": "Na Slovensku je prodej kryptoměn ostatním příjmem zdaněným běžnými progresivními sazbami. Žádná doba držení ani osvobození malých částek neexistuje a navíc se platí zdravotní pojištění.",
+              "regime": [
+                "Příjem z prodeje kryptoměn je ostatní příjem podle § 8 ods. 1 písm. t) zákona o dani z príjmov (595/2003 Z. z.). Daní se progresivními sazbami podle § 15, tedy 19 %, 25 %, 30 % nebo 35 % podle výše základu daně.",
+                "Odečíst můžete pořizovací cenu. Pokud jsou výdaje vyšší než příjem, ztráta se nebere v úvahu.",
+                "Ze základu daně z tohoto příjmu se platí zdravotní pojištění 15 % (7,5 % pro osoby se zdravotním postižením), vypořádá se v ročním zúčtování. Zaplacené zdravotní a sociální pojištění si podle slovenské finanční správy můžete odečíst jako výdaj."
+              ],
+              "holding": [
+                "Slovensko pro kryptoměny žádnou dobu držení nemá. Prodej se daní bez ohledu na to, jak dlouho jste mince drželi."
+              ],
+              "small": [
+                "Pro malé příjmy z kryptoměn osvobození neexistuje. Roční osvobození 500 € pro některé jiné ostatní příjmy se na kryptoměny nevztahuje."
+              ],
+              "swaps": [
+                "Zákon považuje za prodej i výměnu kryptoaktiva za jiný majetek, jiné kryptoaktivum nebo službu (§ 2 písm. ai). Slovenská finanční správa jako příklad zdanitelné výměny uvádí zaplacení auta kryptoměnou.",
+                "Při výměně se příjem oceňuje reálnou hodnotou (§ 17 ods. 43). U mincí získaných dřívější výměnou je pořizovací cenou jejich reálná hodnota v té době.",
+                "U zděděných nebo darovaných mincí můžete odečíst jen výdaje jako poplatky notáři."
+              ],
+              "mining": [
+                "Vytěžené kryptoměny se daní až při prodeji (§ 8 ods. 17). Náklady na těžbu, třeba elektřina, jsou podle finanční správy výdajem.",
+                "Zákon ani informace slovenské finanční správy staking zvlášť nepopisují, proto ho nepopisuje ani tato stránka."
+              ],
+              "reporting": [
+                "Příjem uvedete v daňovém přiznání za daný rok. Zdravotní pojištění se pak vypořádá v ročním zúčtování se zdravotní pojišťovnou."
+              ]
+            },
+            "DE": {
+              "summary": "Soukromý prodej podle vaší sazby daně z příjmů (až 45 %)",
+              "holdingShort": "Bez daně po 1 roce",
+              "description": "Jak se daní kryptoměny v Německu: soukromý prodej do jednoho roku podle vaší sazby, limit 1 000 €, směny, staking a těžba podle dopisu ministerstva financí ze 6. března 2025.",
+              "lead": "V Německu se soukromě držené kryptoměny daní, jen když je prodáte do roka od nákupu. Po roce je zisk bez daně. Odměny ze stakingu a půjčování se daní ve chvíli, kdy je dostanete.",
+              "regime": [
+                "Prodej kryptoměn do jednoho roku od nákupu je soukromý prodej (privates Veräußerungsgeschäft, § 23 EStG). Zisk se přičte k ostatním příjmům a daní se vaší osobní sazbou, která jde až do 45 % (§ 32a EStG).",
+                "Ztráty ze soukromých prodejů lze započíst jen proti ziskům ze soukromých prodejů: ve stejném roce, v předchozím roce nebo v dalších letech.",
+                "Podle spolkového ministerstva financí může být časté obchodování podnikáním, které má vlastní pravidla."
+              ],
+              "holding": [
+                "Pokud mezi nákupem a prodejem uplyne více než rok, je zisk bez daně. U měnových a platebních tokenů se lhůta neprodlužuje, ani když s nimi získáváte odměny.",
+                "Které mince jste prodali, můžete doložit sledováním jednotlivých kusů. Pokud to nejde, pro dobu držení platí, že první nakoupené se prodávají první. Pro výpočet zisku můžete použít průměrnou cenu nebo zjednodušeně metodu FIFO. Pravidla platí pro každou peněženku zvlášť."
+              ],
+              "small": [
+                "Zisky ze všech soukromých prodejů za rok jsou bez daně, pokud dohromady nedosáhnou 1 000 €. Je to limit, ne odpočitatelná částka: od 1 000 € se daní celý zisk.",
+                "Příjmy ze stakingu, půjčování a příležitostné těžby mají vlastní roční limit 256 €, společně s dalšími příjmy tohoto druhu (§ 22 Nr. 3 EStG). Funguje stejně."
+              ],
+              "swaps": [
+                "Směna jedné mince za jinou je prodejem té první. Příjmem je tržní hodnota získaných mincí a tato hodnota plus poplatky je pořizovací cenou nových mincí. Jejich roční lhůta začíná dnem směny.",
+                "Placení za zboží nebo služby kryptoměnou je také prodej. Příjmem je dohodnutá cena v eurech nebo tržní hodnota mincí."
+              ],
+              "mining": [
+                "Odměny ze stakingu a půjčování jsou příjmem podle § 22 Nr. 3 EStG v tržní hodnotě ke dni, kdy je dostanete. Místo toho můžete použít okamžik, od kterého na ně máte nárok.",
+                "Soustavná těžba a forging jsou příjmem z podnikání, kde lze odečíst hardware a elektřinu. Příležitostná těžba spadá pod § 22 Nr. 3.",
+                "Mince z těžby, stakingu a půjčování se považují za nakoupené dnem, kdy je dostanete, takže jejich roční lhůta začíná běžet tehdy."
+              ],
+              "reporting": [
+                "Soukromé prodeje a ostatní příjmy uvedete v ročním přiznání k dani z příjmů. Ministerstvo očekává, že si povedete záznamy o každé transakci, třeba exporty z burz a data z peněženek."
+              ]
+            },
+            "AT": {
+              "summary": "Zvláštní sazba 27,5 %",
+              "holdingShort": "Žádná u mincí koupených po 28. 2. 2021",
+              "description": "Jak se daní kryptoměny v Rakousku: 27,5 % ze zisků a průběžných příjmů z kryptoměn koupených po únoru 2021, směny mezi mincemi bez daně, těžba, staking a srážka daně rakouskými poskytovateli.",
+              "lead": "Od března 2022 daní Rakousko kryptoměny jako jiné kapitálové příjmy: 27,5 % ze zisků i průběžných příjmů bez ohledu na dobu držení. Směny mezi kryptoměnami se nedaní.",
+              "regime": [
+                "Příjmy z kryptoměn jsou kapitálovými příjmy podle § 27b EStG: průběžné příjmy, třeba z půjčování nebo těžby, a zisky z prodeje. Daní se zvláštní sazbou 27,5 % (§ 27a).",
+                "Ztráty lze podle spolkového ministerstva financí započíst proti jiným kapitálovým příjmům.",
+                "Tato pravidla platí pro kryptoměny koupené po 28. únoru 2021. Starší mince se řídí dřívějšími pravidly pro spekulační obchody (§ 31): prodej do jednoho roku od nákupu se daní běžnými sazbami, pozdější prodej je bez daně."
+              ],
+              "holding": [
+                "Kryptoměny koupené po 28. únoru 2021 žádnou dobu držení nemají. Zisk se daní, ať prodáte kdykoli.",
+                "U dříve koupených mincí je prodej po více než roce od nákupu bez daně."
+              ],
+              "small": [
+                "Ministerstvo pro současná pravidla žádné osvobození malých částek neuvádí.",
+                "Podle dřívějších pravidel pro mince koupené před březnem 2021 jsou spekulační zisky bez daně, pokud za rok nepřesáhnou 440 €, a jejich ztráty nelze započíst."
+              ],
+              "swaps": [
+                "Směna jedné kryptoměny za jinou se nedaní. K nákladům spojeným se směnou se nepřihlíží.",
+                "Směna kryptoměny za peníze, zboží nebo služby se daní."
+              ],
+              "mining": [
+                "Těžba je průběžný příjem zdaněný sazbou 27,5 % ve chvíli, kdy mince dostanete. Poplatky za půjčení kryptoměn jsou také průběžný příjem.",
+                "Odměny ze stakingu, airdropy, bounty a mince z hard forku se nedaní při získání, ale až při prodeji. Pokud je takzvaný staking ve skutečnosti půjčka vašich mincí, daní se odměny podle ministerstva při získání."
+              ],
+              "reporting": [
+                "Rakouští poskytovatelé kryptoměnových služeb srážejí daň z kapitálových výnosů (KESt) ze zisků po 31. prosinci 2023. Sražená daň je konečná, takže tento příjem nemusíte uvádět v přiznání.",
+                "Příjmy přes zahraniční poskytovatele, nebo pokud daň sražena nebyla, uvedete v daňovém přiznání."
+              ]
+            },
+            "GB": {
+              "summary": "Daň z kapitálových zisků 18 % nebo 24 %",
+              "holdingShort": "Žádná",
+              "description": "Jak se daní kryptoměny ve Spojeném království: daň z kapitálových zisků 18 % nebo 24 %, nezdanitelná částka 3 000 £, průměrování nákupů, směny a daň z příjmů z těžby a stakingu.",
+              "lead": "Ve Spojeném království platíte daň z kapitálových zisků (Capital Gains Tax), když se kryptoměn zbavíte, a to i směnou nebo placením. Tokeny z těžby, stakingu a půjčování se daní jako příjem ve chvíli, kdy je dostanete.",
+              "regime": [
+                "Zisk ze zcizení kryptoaktiv podléhá dani z kapitálových zisků. GOV.UK uvádí sazbu 18 % pro část, která spadá do vašeho základního daňového pásma, a 24 % nad ním.",
+                "Tokeny stejného druhu se sdružují do jednoho fondu s průměrnou cenou. Tokeny koupené ve stejný den jako prodej nebo do 30 dnů po něm se s prodejem párují přednostně.",
+                "Odečíst můžete poplatky, náklady na inzerci, sepsání smlouvy a ocenění a podíl na ceně fondu. Odečíst nelze vybavení na těžbu ani elektřinu ani náklady už uplatněné u daně z příjmů."
+              ],
+              "holding": [
+                "Doba držení neexistuje. Počítá se každé zcizení bez ohledu na to, jak dlouho jste tokeny drželi."
+              ],
+              "small": [
+                "Každý má roční nezdanitelnou částku 3 000 £ pro všechny kapitálové zisky dohromady. Daní se jen zisky nad ní.",
+                "Abyste mohli ztrátu využít, musíte ji nejdřív nahlásit HMRC."
+              ],
+              "swaps": [
+                "Zcizení není jen prodej za peníze. Směna jednoho kryptoaktiva za jiné, placení jím za zboží nebo služby i darování jsou také zcizení. Výjimkou jsou dary manželovi, registrovanému partnerovi nebo charitě."
+              ],
+              "mining": [
+                "Tokeny z těžby, stakingu nebo půjčování, včetně DeFi, jsou příjmem v hodnotě v librách ke dni, kdy je dostanete. Pokud nejde o obchodování, jsou ostatním zdanitelným příjmem. Hodnotu, kterou jste použili, si zaznamenejte.",
+                "Když se těchto tokenů později zbavíte, daň z kapitálových zisků se platí z nárůstu hodnoty od jejich získání.",
+                "Tokeny od zaměstnavatele jsou nepeněžním příjmem, ze kterého se platí daň z příjmů a National Insurance."
+              ],
+              "reporting": [
+                "Zisky nad nezdanitelnou částku nahlásíte přes Self Assessment nebo službu pro průběžné hlášení daně z kapitálových zisků. Britský daňový rok trvá od 6. dubna do 5. dubna."
+              ]
+            },
+            "US": {
+              "summary": "Kapitálové zisky: sazby daně z příjmů, nebo 0, 15 či 20 % po roce",
+              "holdingShort": "Nižší sazby po více než 1 roce",
+              "description": "Jak se daní kryptoměny v USA: digitální aktiva jako majetek, krátkodobé a dlouhodobé kapitálové zisky, směny, staking podle Revenue Ruling 2023-14, platba v kryptu a formulář 1099-DA.",
+              "lead": "Americký IRS považuje digitální aktiva za majetek. Prodej, směna i placení jimi se daní a mince, které dostanete za práci nebo jako odměnu ze stakingu, jsou příjmem v tržní hodnotě.",
+              "regime": [
+                "Zisky z prodeje digitálních aktiv jsou kapitálové zisky. Krátkodobé zisky, z aktiv držených rok nebo méně, se daní jako běžný příjem. Dlouhodobé zisky se daní sazbou 0 %, 15 % nebo 20 % podle výše vašich příjmů.",
+                "Pokud jsou kapitálové ztráty vyšší než zisky, můžete od ostatních příjmů odečíst až 3 000 $ ročně (1 500 $ u manželů podávajících přiznání odděleně) a zbytek převést do dalších let.",
+                "Do pořizovací ceny patří poplatky zaplacené při nákupu. Můžete určit, které kusy prodáváte; pokud to neuděláte, platí, že první nakoupené se prodávají první.",
+                "Stránka popisuje jen federální daň. Kryptoměny mohou danit i jednotlivé státy."
+              ],
+              "holding": [
+                "Osvobození neexistuje, ale aktiva držená déle než rok mají nižší dlouhodobé sazby."
+              ],
+              "small": [
+                "Informace IRS žádné osvobození malých částek neuvádějí. Odpočet kapitálových ztrát od ostatních příjmů je omezen na 3 000 $ ročně."
+              ],
+              "swaps": [
+                "Směna jednoho digitálního aktiva za jiné se daní. Stejně tak placení za zboží nebo služby kryptoměnou: na utracených mincích máte zisk nebo ztrátu."
+              ],
+              "mining": [
+                "Odměny ze stakingu jsou příjmem v tržní hodnotě ve chvíli, kdy nad nimi získáte kontrolu (Revenue Ruling 2023-14). Vytěžené mince jsou také příjmem.",
+                "Pokud vám jako nezávislému dodavateli zaplatí v kryptu, příjmem je tržní hodnota v dolarech v den přijetí a platí se z ní odvody za samostatnou činnost."
+              ],
+              "reporting": [
+                "Zcizení se uvádí na formuláři 8949. Příjmy z těžby, stakingu a forků patří do Schedule 1, odměny za práci dodavatele do Schedule C. Formulář 1040 se každého ptá, zda digitální aktiva získal nebo se jich zbavil.",
+                "Brokeři hlásí hrubé výnosy na formuláři 1099-DA u prodejů od 1. ledna 2025 a u některých prodejů od 1. ledna 2026 i pořizovací cenu."
+              ]
+            }
           }
         }
       }

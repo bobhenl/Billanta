@@ -3,7 +3,7 @@ import { Children, cloneElement, isValidElement, type ReactElement } from 'react
 import { getFormatter, getTranslations } from 'next-intl/server';
 import { VAT_FORM_VERSIONS, VAT_INFO_CHECKED, VAT_OFFICIAL_URL } from '@faktur/cz-compliance';
 import { NewsletterSignup } from '@/components/newsletter-signup';
-import { CzOnlyNotice, GuideSources, RelatedTools, SignupCta, ToolHeader } from '@/components/public-tools/parts';
+import { CzOnlyNotice, GuideLanguageNotice, GuideSources, RelatedTools, SignupCta, ToolHeader } from '@/components/public-tools/parts';
 import { ToolTabs } from '@/components/public-tools/tool-tabs';
 import { checkedDate } from '@/lib/legislation-checked';
 import { getGuide, isPublishedIn } from '@/lib/public-tools';
@@ -64,7 +64,11 @@ export async function GuidePage({
   const t = await getTranslations('tools');
   const format = await getFormatter();
   const k = `guides.items.${g.key}` as const;
-  if (!isPublishedIn(g, locale)) return <CzOnlyNotice name={t(`${k}.name`)} path={`/guides/${slug}`} />;
+  if (!isPublishedIn(g, locale)) {
+    // A guide published in Slovak is not about Czech rules only; it just is not written in this language.
+    const Notice = (g.locales as readonly string[]).includes('sk') ? GuideLanguageNotice : CzOnlyNotice;
+    return <Notice name={t(`${k}.name`)} path={`/guides/${slug}`} />;
+  }
 
   const path = `/guides/${slug}`;
   const updatedOn = sources?.checked ?? VAT_INFO_CHECKED;
