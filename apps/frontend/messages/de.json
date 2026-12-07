@@ -10361,6 +10361,34 @@
                 "Österreichische Krypto-Anbieter ziehen für Gewinne nach dem 31. Dezember 2023 die Kapitalertragsteuer (KESt) ab. Damit ist die Steuer abgegolten, Sie müssen diese Einkünfte nicht erklären.",
                 "Einkünfte über ausländische Anbieter, oder wenn keine Steuer abgezogen wurde, gehören in die Einkommensteuererklärung."
               ]
+            },
+            "CA": {
+              "summary": "Die Hälfte des Kapitalgewinns wird als Einkommen besteuert",
+              "holdingShort": "Keine"
+            },
+            "AU": {
+              "summary": "Kapitalertragsteuer, 50 % Abschlag nach 12 Monaten",
+              "holdingShort": "12 Monate (50 % Abschlag)"
+            },
+            "NL": {
+              "summary": "Box 3: Steuer auf den Wert am 1. Januar",
+              "holdingShort": "Ohne Bedeutung"
+            },
+            "IE": {
+              "summary": "Kapitalertragsteuer 31 %",
+              "holdingShort": "Keine"
+            },
+            "SE": {
+              "summary": "Kapitalgewinne mit 30 % besteuert",
+              "holdingShort": "Keine"
+            },
+            "DK": {
+              "summary": "Gewinne als persönliches Einkommen besteuert",
+              "holdingShort": "Keine"
+            },
+            "FI": {
+              "summary": "Kapitalertragsteuer 30 % oder 34 %",
+              "holdingShort": "Keine (nach 10 Jahren höhere Kostenpauschale)"
             }
           }
         }

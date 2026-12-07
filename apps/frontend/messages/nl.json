@@ -9246,7 +9246,10 @@
       "noLiability": "Het resultaat wordt gegeven zonder garantie en we zijn niet aansprakelijk voor beslissingen die op basis ervan worden genomen.",
       "noWarranty": "Het resultaat is alleen ter informatie en wordt gegeven zonder garantie. Controleer de gegevens voordat je ze gebruikt.",
       "invoiceCtaTemplates": "Factuursjablonen om online in te vullen",
-      "toc": "Inhoud"
+      "toc": "Inhoud",
+      "langOnlyTitle": "Deze gids is nog niet in deze taal geschreven",
+      "langOnlyText": "“{name}” is nog niet in deze taal geschreven. Je kunt de gids in het Engels lezen.",
+      "langOnlyEn": "Open de Engelse versie"
     },
     "calculators": {
       "indexTitle": "Rekenhulpen en tools voor ondernemers",
@@ -10203,6 +10206,53 @@
             "body": "Slowaakse btw-plichtigen sturen e-facturen aan bedrijven via Peppol, en elk Slowaaks bedrijf moet ze kunnen ontvangen. Bekijk wat er verandert en voor wie het geldt.",
             "partnerBody": "Vanaf 2027 moet elk Slowaaks bedrijf e-facturen kunnen ontvangen. Deel onze gids met je klanten of leden, inclusief een snelle check of de verplichting voor hen geldt.",
             "cta": "Lees de gids"
+          }
+        },
+        "cryptoTax": {
+          "name": "Belasting op crypto",
+          "country": {
+            "title": "Belasting op crypto in {country}",
+            "regimeTitle": "Hoe crypto wordt belast",
+            "holdingTitle": "Bezitsduur",
+            "smallTitle": "Vrijstellingen en heffingsvrij vermogen",
+            "swapsTitle": "Ruilen en betalen met crypto",
+            "miningTitle": "Minen, staking en beloningen",
+            "reportingTitle": "Aangifte",
+            "sourcesTitle": "Officiële bronnen",
+            "hubLink": "Algemene regels en andere landen",
+            "otherCountries": "Belasting op crypto in andere landen",
+            "disclaimer": "Deze pagina vat de regels uit de officiële bronnen hierboven samen en is geen belastingadvies. Controleer ze, of vraag een belastingadviseur, voordat je aangifte doet."
+          },
+          "countries": {
+            "NL": {
+              "summary": "Box 3: belasting over de waarde op 1 januari",
+              "holdingShort": "Speelt geen rol",
+              "description": "Hoe crypto in Nederland wordt belast: box 3 over de waarde op 1 januari, het forfaitaire rendement en het heffingsvrij vermogen voor 2026, je werkelijke rendement opgeven, minen en de aangifte.",
+              "lead": "In Nederland betaal je geen belasting per verkoop of ruil. Crypto valt in box 3: je betaalt belasting over een forfaitair rendement op de waarde die je op 1 januari had, of over je werkelijke rendement als dat lager is.",
+              "regime": [
+                "Voor particulieren is crypto bezit in box 3 (sparen en beleggen). Je waardeert het tegen de marktwaarde op 1 januari, met de koers van het platform waar je het aanhoudt.",
+                "Voor 2026 rekent de Belastingdienst voor beleggingen zoals crypto met een forfaitair rendement van 6,00 %. Het heffingsvrij vermogen is € 59.357 per persoon en het tarief is 36 %. Een deel van de cijfers voor 2026 is nog voorlopig. Voor 2025 was het 5,88 %, € 57.684 en 36 %.",
+                "Koop je crypto in het gewone verloop van je onderneming, dan is het ondernemingsvermogen en hoort het resultaat bij je winst uit onderneming, niet in box 3."
+              ],
+              "holding": [
+                "Hoe lang je crypto hebt, maakt niet uit. Box 3 kijkt naar wat je op 1 januari bezat, niet naar wanneer je kocht of verkocht."
+              ],
+              "small": [
+                "Het heffingsvrij vermogen van € 59.357 per persoon (2026) geldt voor al je bezit in box 3 samen. Schulden tellen pas mee boven een drempel van € 3.800.",
+                "Was je werkelijke rendement lager dan het forfaitaire, dan kun je dat opgeven (tegenbewijsregeling). Dan wordt het werkelijke rendement belast. Een negatief rendement kun je niet naar latere jaren meenemen en kosten zijn niet aftrekbaar. Een nieuw box 3-stelsel op basis van werkelijk rendement wordt verwacht vanaf 1 januari 2028."
+              ],
+              "swaps": [
+                "De Belastingdienst behandelt ruilen of betalen met crypto niet als aparte gebeurtenis. Box 3 kijkt alleen naar wat je op 1 januari bezit, dus de waarde op die dag telt."
+              ],
+              "mining": [
+                "Als je crypto mint, belast de Belastingdienst de opbrengst als resultaat uit overige werkzaamheden of, als je een onderneming hebt, als winst uit onderneming.",
+                "Munten uit een fork vallen net als andere crypto in box 3 (Kennisgroep KG:202:2023:12).",
+                "De officiële informatie die we hebben bekeken, gaat niet over staking of airdrops."
+              ],
+              "reporting": [
+                "In je aangifte inkomstenbelasting vink je aan dat je crypto hebt (Cryptobezittingen) en vul je de waarde op 1 januari in bij box 3."
+              ]
+            }
           }
         }
       }

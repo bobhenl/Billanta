@@ -10466,6 +10466,209 @@
                 "Disposals go on Form 8949. Income from mining, staking and forks goes on Schedule 1, contractor pay on Schedule C. Form 1040 asks every filer whether they received or disposed of digital assets.",
                 "Brokers report gross proceeds on Form 1099-DA for sales from 1 January 2025, and the basis for certain sales from 1 January 2026."
               ]
+            },
+            "CA": {
+              "summary": "Half of a capital gain is taxed as income",
+              "holdingShort": "None",
+              "description": "How crypto is taxed in Canada: capital gain or business income, the 50 % inclusion rate, the superficial loss rule, swaps, mining and staking, and Schedule 3.",
+              "lead": "In Canada, a gain on crypto is either a capital gain, of which half is taxed, or business income, which is taxed in full. Swapping or spending crypto counts as disposing of it, and every value goes into your return in Canadian dollars.",
+              "regime": [
+                "The CRA decides case by case whether your crypto activity is a business or an investment. Signs of a business include frequent buying and selling, holding for short periods, special knowledge of the market and buying with borrowed money. Business profit is fully taxable income.",
+                "If it is an investment, a disposal gives a capital gain or loss. Half of a capital gain is added to your income and taxed at your normal rates.",
+                "Half of a capital loss is an allowable capital loss. It can only reduce taxable capital gains, not your other income. An unused net capital loss can be carried back 3 years or forward with no time limit.",
+                "Under the superficial loss rule you cannot claim a loss if you, or a person affiliated with you, buy the same property in the 30 days before or after the sale and still hold it 30 days after the sale."
+              ],
+              "holding": [
+                "There is no holding period that makes crypto tax-free. How long you hold it matters only as one of the signs of whether you run a business."
+              ],
+              "small": [
+                "The CRA crypto guide does not mention any tax-free amount for crypto gains. The relief is that only half of a capital gain is taxed."
+              ],
+              "swaps": [
+                "Selling crypto for money, exchanging it for another crypto-asset and paying for goods or services with it are all dispositions. Value what you receive in Canadian dollars at the time of the transaction.",
+                "If you are paid in crypto for goods or services, it is a barter transaction and the value goes into your income."
+              ],
+              "mining": [
+                "Mining is usually a business, and the value of the mined crypto is included in income when you earn it. Staking rewards are generally income too.",
+                "We did not find a specific CRA rule for airdrops."
+              ],
+              "reporting": [
+                "Report capital gains on Schedule 3: total proceeds on line 15200 and the gain on line 15301. Keep your records, such as dates, amounts in Canadian dollars, wallet addresses and exchange statements, for 6 years.",
+                "Canada plans to adopt the international reporting rules for crypto platforms (CARF). When we checked, they were still a proposal."
+              ]
+            },
+            "AU": {
+              "summary": "Capital gains tax, 50 % discount after 12 months",
+              "holdingShort": "12 months (50 % discount)",
+              "description": "How crypto is taxed in Australia: capital gains tax, the 50 % discount after 12 months and its planned replacement, the personal use asset exemption, swaps, staking, airdrops and myTax.",
+              "lead": "In Australia crypto is a CGT asset, not money. Selling, swapping or spending it is a disposal for capital gains tax, and staking rewards are ordinary income when you receive them.",
+              "regime": [
+                "The ATO treats crypto as an asset for capital gains tax (CGT). A net capital gain is added to your assessable income and taxed at your normal rates.",
+                "A net capital loss cannot be deducted from your other income. It can only reduce capital gains in the same or a later year.",
+                "If you trade or mine crypto as a business, the coins are trading stock and the profit is ordinary business income."
+              ],
+              "holding": [
+                "If you are an Australian resident and held the crypto for at least 12 months, you can reduce the capital gain by 50 % (the CGT discount).",
+                "This is changing. For gains that build up after 1 July 2027, the discount is being replaced by indexation of the cost base and a minimum tax of 30 %. Check the ATO page on the reform before you plan around it."
+              ],
+              "small": [
+                "Crypto can be a personal use asset if you got it for less than $10,000 and keep it mainly to buy things for personal use. A capital gain on it is then disregarded, and so is a loss.",
+                "It is not a personal use asset if you hold it as an investment, as part of a profit-making scheme or in a business. According to the ATO, going through fiat money, other crypto or a payment gateway usually means the exemption does not apply."
+              ],
+              "swaps": [
+                "Selling crypto for money, exchanging it for another crypto and paying for goods or services with it are disposals. Your capital proceeds are the market value of what you receive."
+              ],
+              "mining": [
+                "Staking rewards are ordinary income at their value in Australian dollars when you receive them. When you later dispose of the tokens, CGT applies to the change in value.",
+                "An airdrop is ordinary income if you get it in return for goods or services. Otherwise it is not income when you receive it, and CGT applies when you dispose of it. The ATO has published a draft ruling on this (TR 2026/D1).",
+                "Crypto you are paid for work is ordinary income. If you mine as a business, the mined coins are trading stock."
+              ],
+              "reporting": [
+                "Report capital gains in myTax under Capital gains or losses, or at item 18 on the paper return. Staking rewards go under other income.",
+                "The ATO gets data from crypto exchanges (designated service providers) and matches it with returns. Keep records of each transaction for 5 years."
+              ]
+            },
+            "NL": {
+              "summary": "Box 3 tax on the value held on 1 January",
+              "holdingShort": "Not relevant",
+              "description": "How crypto is taxed in the Netherlands: box 3 on the value held on 1 January, the 2026 deemed return and tax-free allowance, the option to report your actual return, mining and the tax return.",
+              "lead": "In the Netherlands you do not pay tax on each sale or swap. Crypto belongs in box 3: you are taxed on a deemed return on the value you held on 1 January, or on your actual return if that is lower.",
+              "regime": [
+                "For private holders, crypto is a box 3 asset (savings and investments). You value it at its market value on 1 January, using the rate of the platform where you hold it.",
+                "For 2026 the Belastingdienst uses a deemed return of 6.00 % for investments such as crypto. The tax-free allowance is €59,357 per person and the rate is 36 %. Some of the 2026 figures are still provisional. For 2025 the figures were 5.88 %, €57,684 and 36 %.",
+                "If you buy crypto in the normal course of your business, it is a business asset and the result is part of your business profit, not box 3."
+              ],
+              "holding": [
+                "Holding time does not matter. Box 3 looks at what you held on 1 January, not at when you bought or sold."
+              ],
+              "small": [
+                "The tax-free allowance of €59,357 per person (2026) covers all your box 3 assets together. Debts count only above a threshold of €3,800.",
+                "If your actual return was lower than the deemed return, you can report it (tegenbewijsregeling), and then the actual return is taxed. A negative return cannot be carried over to later years and costs are not deductible. A new box 3 system based on actual returns is expected from 1 January 2028."
+              ],
+              "swaps": [
+                "The Belastingdienst guidance does not treat swaps or payments with crypto as separate events. Box 3 only looks at what you hold on 1 January, so the value on that day is what counts."
+              ],
+              "mining": [
+                "If you mine crypto, the Belastingdienst taxes the result as income from other work or, if you run a business, as business profit.",
+                "Coins from a fork fall into box 3 like other crypto (Kennisgroep KG:202:2023:12).",
+                "The official guidance we checked does not cover staking or airdrops."
+              ],
+              "reporting": [
+                "In the income tax return you tick that you hold crypto (Cryptobezittingen) and enter its value on 1 January in box 3."
+              ]
+            },
+            "IE": {
+              "summary": "Capital Gains Tax at 31 %",
+              "holdingShort": "None",
+              "description": "How crypto is taxed in Ireland: Capital Gains Tax on each disposal, the €1,270 annual exemption, the rate change in October 2026, payment deadlines and Form 11.",
+              "lead": "In Ireland, disposing of crypto, including spending it, is usually a chargeable gain for Capital Gains Tax. If your activity amounts to a trade, the profit is taxed as income instead.",
+              "regime": [
+                "Revenue treats a disposal of crypto as subject to Capital Gains Tax (CGT) unless you are trading. Whether you are trading is a question of fact in each case.",
+                "You work out the gain for each disposal separately. Losses reduce gains and can be carried forward to later years.",
+                "Revenue’s CGT page gives a rate of 31 % for disposals from 7 October 2026 and 33 % before that date (eBrief 142/26). Check the current rate when you file."
+              ],
+              "holding": [
+                "There is no holding period that makes a gain tax-free."
+              ],
+              "small": [
+                "Each person has an annual CGT exemption of €1,270. Only gains above it are taxed."
+              ],
+              "swaps": [
+                "Spending crypto is a disposal. Revenue’s own example is paying for a coffee with crypto. The manual does not give a separate example for exchanging one crypto for another."
+              ],
+              "mining": [
+                "Revenue’s manual covers mining only for VAT. We did not find official guidance on income tax for mining, staking or airdrops, so check with Revenue or a tax adviser."
+              ],
+              "reporting": [
+                "Pay CGT on gains made from 1 January to 30 November by 15 December. Tax on gains made in December is due by 31 January of the next year.",
+                "Report the gains in your return by 31 October of the next year, on Form 11 through ROS or on Form CG1. You cannot report CGT on eForm 12. Keep records for 6 years."
+              ]
+            },
+            "SE": {
+              "summary": "Capital gains taxed at 30 %",
+              "holdingShort": "None",
+              "description": "How crypto is taxed in Sweden: 30 % tax on capital gains, 70 % of losses deductible, the average cost method, swaps, mining, staking and form K4.",
+              "lead": "In Sweden, selling, swapping or spending crypto counts as a sale. The gain is capital income taxed at 30 %, and you report it on form K4.",
+              "regime": [
+                "A gain on selling crypto is capital income taxed at 30 %. 70 % of a loss is deductible.",
+                "You must use the average cost method (genomsnittsmetoden): the cost of each coin is the average price of all your coins of the same kind. The simplified 20 % method (schablonmetoden) is not allowed for crypto."
+              ],
+              "holding": [
+                "Skatteverket does not mention any holding period. Every sale is taxed, however long you held the crypto."
+              ],
+              "small": [
+                "Skatteverket’s page does not mention a tax-free amount for crypto."
+              ],
+              "swaps": [
+                "Exchanging one crypto for another counts as selling the first and buying the second. Paying for goods or services with crypto is also a sale, and so is lending it out."
+              ],
+              "mining": [
+                "Mining is normally a hobby and taxed as income from employment (inkomst av tjänst). Only in exceptional cases is it a business.",
+                "Staking rewards are capital income at their market value when the coins become available to you. You report them at item 7.2.",
+                "We did not find official guidance on airdrops."
+              ],
+              "reporting": [
+                "Report sales on form K4, section D, with your income tax return. Gains and losses go there separately. Skatteverket’s helper form SKV 2198 helps you work out the average cost."
+              ]
+            },
+            "DK": {
+              "summary": "Gains taxed as personal income",
+              "holdingShort": "None",
+              "description": "How crypto is taxed in Denmark: gains as personal income, losses as a deduction, FIFO across all wallets, swaps, staking and mining, and the fields in the tax assessment.",
+              "lead": "In Denmark crypto is usually treated as bought for speculation. A gain is taxed as personal income, like salary, and a loss gives a smaller deduction.",
+              "regime": [
+                "Skattestyrelsen treats crypto as a rule as bought for speculation (statsskatteloven § 5, stk. 1, litra a). A gain is personal income, taxed like salary but without the labour market contribution (AM-bidrag).",
+                "A loss is a deduction from taxable income (ligningsmæssigt fradrag), which is worth less than the tax on a gain. In Skattestyrelsen’s example, a loss of 1,000 DKK saves about 260 DKK.",
+                "You use FIFO (first in, first out) across all your exchanges and wallets together.",
+                "It is a business (næring) only if you trade professionally and systematically."
+              ],
+              "holding": [
+                "There is no holding period. A gain is taxable however long you held the crypto."
+              ],
+              "small": [
+                "Skattestyrelsen’s guidance does not mention a tax-free amount for crypto gains."
+              ],
+              "swaps": [
+                "Exchanging one crypto for another is a disposal of the first and an acquisition of the second, so it can create a gain or a loss."
+              ],
+              "mining": [
+                "Staking rewards are taxed when they are allocated to you (SKM2023.5.SR).",
+                "In a Supreme Court case (SKM2023.188.HR), sales of mined crypto counted as turnover of a hobby business.",
+                "We did not find official guidance on airdrops."
+              ],
+              "reporting": [
+                "In Skattestyrelsen’s example the gain goes in field 20 of the tax assessment (årsopgørelsen) and the loss in field 58.",
+                "Taxing crypto on its yearly change in value (lagerbeskatning) has been discussed by the Tax Law Council (Skattelovrådet). We found no adopted law on it."
+              ]
+            },
+            "FI": {
+              "summary": "Capital income tax at 30 % or 34 %",
+              "holdingShort": "None (10 years: higher deemed cost)",
+              "description": "How crypto is taxed in Finland: capital income tax at 30 % or 34 %, the €1,000 rule, the deemed acquisition cost, swaps, mining, staking, airdrops and MyTax.",
+              "lead": "In Finland, a gain from selling, swapping or spending crypto is capital income taxed at 30 % or 34 %. Mining is earned income, and staking rewards are capital income.",
+              "regime": [
+                "A gain on crypto is capital income. The rate is 30 % on capital income up to €30,000 a year and 34 % above that.",
+                "A loss can be deducted from capital gains in the same year and the next five years. A loss from a scam or a lost wallet key is not deductible.",
+                "Use FIFO (first in, first out) unless you can show which units you sold (KHO 2024:123).",
+                "Instead of the real cost you can use the deemed acquisition cost: 20 % of the sale price, or 40 % if you held the crypto for at least 10 years."
+              ],
+              "holding": [
+                "No holding period makes a gain tax-free. After 10 years, the deemed acquisition cost rises from 20 % to 40 % of the sale price."
+              ],
+              "small": [
+                "A gain is tax-free if the total sale prices of all the assets you disposed of in the year are €1,000 or less. This counts sale prices, not gains, and includes your other assets too."
+              ],
+              "swaps": [
+                "Exchanging one crypto for another is a taxable disposal, and so is paying for goods or services with crypto. Lending crypto out also counts as a disposal."
+              ],
+              "mining": [
+                "Proof-of-work mining is earned income. Staking rewards are capital income when they come under your control.",
+                "Airdrops are taxed at their fair value: as earned income if you got them for a service, as capital income if they are based on coins you already held. Coins from a fork have an acquisition cost of €0."
+              ],
+              "reporting": [
+                "Report crypto in MyTax (OmaVero) or on paper Form 9. Mining goes on Form 50A. Keep records for 6 years.",
+                "From tax year 2026, crypto service providers report their customers’ transactions to the Finnish Tax Administration."
+              ]
             }
           }
         }
