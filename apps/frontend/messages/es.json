@@ -17860,5 +17860,13 @@
       "plus": "Plus",
       "business": "Business"
     }
+  },
+  "turnstile": {
+    "loadFailed": "No se pudo cargar la protección contra bots. Desactiva el bloqueo de contenido en esta página o prueba con otra red.",
+    "missing": "No se ha realizado la comprobación de que no eres un bot. Puede que una extensión del navegador la bloquee: desactívala en esta página y vuelve a intentarlo.",
+    "expired": "La comprobación ha caducado. Vuelve a enviar el formulario.",
+    "failed": "No se ha superado la comprobación de que no eres un bot. Vuelve a intentarlo.",
+    "pending": "La comprobación de que no eres un bot sigue en curso. Espera un momento y vuelve a enviar.",
+    "required": "Tras varios intentos fallidos, confirma que no eres un bot y vuelve a iniciar sesión."
   }
 }

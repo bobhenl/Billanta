@@ -1,6 +1,7 @@
-import { BadRequestException, Body, Controller, Get, HttpCode, HttpException, HttpStatus, Ip, Param, Post, Query, Req } from "@nestjs/common";
+import { BadRequestException, Body, Controller, Get, HttpCode, HttpException, HttpStatus, Ip, Param, Post, Query, Req, UseGuards } from "@nestjs/common";
 import { ApiOperation, ApiTags } from "@nestjs/swagger";
 import type { Request } from "express";
+import { TurnstileGuard } from "../common/turnstile";
 import { ContactsService } from "../contacts/contacts.service";
 import { DailyCap, SlidingWindowLimiter, visitorIp } from "../guest-invoices/guest-limits";
 import { registryLookup, registryQueryOf } from "../public-invoices/registry-lookup";
@@ -28,6 +29,7 @@ export class ProfileOrdersController {
 
   @Post()
   @HttpCode(200)
+  @UseGuards(new TurnstileGuard("profile_order"))
   @ApiOperation({
     summary: "Order a service from a public profile",
     description:

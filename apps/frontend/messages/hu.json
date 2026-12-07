@@ -17860,5 +17860,13 @@
       "plus": "Plus",
       "business": "Business"
     }
+  },
+  "turnstile": {
+    "loadFailed": "A robotok elleni védelem nem töltődött be. Kapcsolja ki a tartalomblokkolást ezen az oldalon, vagy próbáljon másik hálózatot.",
+    "missing": "Nem futott le az ellenőrzés, hogy nem robot. Lehet, hogy egy böngészőbővítmény blokkolja – kapcsolja ki ezen az oldalon, és próbálja újra.",
+    "expired": "Az ellenőrzés lejárt. Küldje el újra az űrlapot.",
+    "failed": "Nem sikerült ellenőrizni, hogy nem robot. Kérjük, próbálja újra.",
+    "pending": "Még tart az ellenőrzés, hogy nem robot. Várjon egy kicsit, és küldje el újra.",
+    "required": "Több sikertelen próbálkozás után erősítse meg, hogy nem robot, és jelentkezzen be újra."
   }
 }

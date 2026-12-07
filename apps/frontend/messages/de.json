@@ -18129,5 +18129,13 @@
       "plus": "Plus",
       "business": "Business"
     }
+  },
+  "turnstile": {
+    "loadFailed": "Die Bot-Prüfung konnte nicht geladen werden. Schalten Sie den Inhaltsblocker für diese Seite aus oder versuchen Sie ein anderes Netzwerk.",
+    "missing": "Die Prüfung, dass Sie kein Bot sind, wurde nicht ausgeführt. Vielleicht blockiert sie eine Browsererweiterung – schalten Sie sie für diese Seite aus und versuchen Sie es erneut.",
+    "expired": "Die Prüfung ist abgelaufen. Bitte senden Sie das Formular erneut.",
+    "failed": "Die Prüfung, dass Sie kein Bot sind, ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
+    "pending": "Die Prüfung, dass Sie kein Bot sind, läuft noch. Warten Sie kurz und senden Sie erneut.",
+    "required": "Nach mehreren fehlgeschlagenen Versuchen bestätigen Sie bitte, dass Sie kein Bot sind, und melden Sie sich erneut an."
   }
 }

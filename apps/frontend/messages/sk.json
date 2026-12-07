@@ -18740,5 +18740,13 @@
       "plus": "Plus",
       "business": "Business"
     }
+  },
+  "turnstile": {
+    "loadFailed": "Ochrana proti robotom sa nenačítala. Vypnite pre túto stránku blokovanie obsahu alebo skúste inú sieť.",
+    "missing": "Overenie, že nie ste robot, neprebehlo. Možno ho blokuje rozšírenie prehliadača – vypnite ho pre túto stránku a skúste to znova.",
+    "expired": "Overenie vypršalo. Odošlite formulár znova.",
+    "failed": "Overenie, že nie ste robot, sa nepodarilo. Skúste to, prosím, znova.",
+    "pending": "Ešte prebieha overenie, že nie ste robot. Chvíľu počkajte a odošlite znova.",
+    "required": "Po niekoľkých neúspešných pokusoch potvrďte, že nie ste robot, a prihláste sa znova."
   }
 }

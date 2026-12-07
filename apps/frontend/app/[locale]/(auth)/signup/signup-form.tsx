@@ -8,6 +8,7 @@ import { buttonClass, inputClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
 import { TOS_VERSION } from '@/lib/tos';
 import { PasswordInput } from '@/components/password-input';
+import { useTurnstile } from '@/components/turnstile';
 
 // Signup gates on this exact ToS version (see lib/tos.ts).
 
@@ -42,12 +43,17 @@ export function SignupForm({ audience = null }: { audience?: 'accountant' | 'tea
   const [tosAccepted, setTosAccepted] = useState(false); // deliberately NOT preselected
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const captcha = useTurnstile('signup');
 
   const canSubmit = tosAccepted && !submitting;
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!tosAccepted) return; // belt-and-braces guard alongside the disabled submit button
+    if (!captcha.ready) {
+      setError(captcha.message('pending'));
+      return;
+    }
 
     setSubmitting(true);
     setError(null);
@@ -64,7 +70,8 @@ export function SignupForm({ audience = null }: { audience?: 'accountant' | 'tea
       adultConfirmed: tosAccepted,
       acceptedAt: new Date().toISOString(),
       managesClients,
-      isTeacher
+      isTeacher,
+      turnstileToken: captcha.token
     };
 
     try {
@@ -75,8 +82,18 @@ export function SignupForm({ audience = null }: { audience?: 'accountant' | 'tea
       });
 
       if (!response.ok) {
-        const body = (await response.json().catch(() => null)) as { error?: string } | null;
-        setError(body?.error === 'email_taken' ? t('emailTakenError') : response.status === 429 ? t('rateLimitedError') : t('genericError'));
+        const body = (await response.json().catch(() => null)) as { error?: string; reason?: string } | null;
+        // A token counts once, whatever the answer was.
+        if (captcha.enabled) captcha.reset();
+        setError(
+          body?.error === 'captcha_failed'
+            ? captcha.message(body.reason)
+            : body?.error === 'email_taken'
+              ? t('emailTakenError')
+              : response.status === 429
+                ? t('rateLimitedError')
+                : t('genericError')
+        );
         setSubmitting(false);
         return;
       }
@@ -231,6 +248,8 @@ export function SignupForm({ audience = null }: { audience?: 'accountant' | 'tea
           </label>
           </div>
         </details>
+
+        {captcha.widget}
 
         {error && (
           <p role="alert" className="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm">

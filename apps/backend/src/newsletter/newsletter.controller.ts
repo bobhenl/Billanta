@@ -4,6 +4,7 @@ import { eq } from "drizzle-orm";
 import type { Request } from "express";
 import * as schema from "../../drizzle/schema";
 import { JwtAuthGuard } from "../auth/jwt-auth.guard";
+import { TurnstileGuard } from "../common/turnstile";
 import { SlidingWindowLimiter, visitorIp } from "../guest-invoices/guest-limits";
 import { PlatformAdminGuard } from "../partners/platform-admin.guard";
 import type { TenantScopedRequest } from "../tenancy/tenant-context.middleware";
@@ -29,6 +30,7 @@ export class PublicNewsletterController {
 
   @Post("subscribe")
   @HttpCode(202)
+  @UseGuards(new TurnstileGuard("newsletter"))
   @ApiOperation({ summary: "Sign up; sends the double opt-in e-mail (same answer whatever the address's state)" })
   subscribe(@Body() dto: SubscribeDto, @Ip() ip: string, @Req() req: Request) {
     this.limit(this.perVisitor, ip, req);

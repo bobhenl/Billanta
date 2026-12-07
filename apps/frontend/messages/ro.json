@@ -17860,5 +17860,13 @@
       "plus": "Plus",
       "business": "Business"
     }
+  },
+  "turnstile": {
+    "loadFailed": "Protecția anti-roboți nu s-a putut încărca. Dezactivați blocarea conținutului pentru această pagină sau încercați altă rețea.",
+    "missing": "Verificarea că nu sunteți robot nu a rulat. Poate o blochează o extensie a browserului – dezactivați-o pentru această pagină și încercați din nou.",
+    "expired": "Verificarea a expirat. Trimiteți din nou formularul.",
+    "failed": "Verificarea că nu sunteți robot nu a reușit. Încercați din nou.",
+    "pending": "Verificarea că nu sunteți robot este încă în curs. Așteptați puțin și trimiteți din nou.",
+    "required": "După mai multe încercări eșuate, confirmați că nu sunteți robot și conectați-vă din nou."
   }
 }

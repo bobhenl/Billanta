@@ -29,6 +29,7 @@ import { hashInviteToken, invitationPreview } from "@/lib/invitation";
 import { passwordProblem } from "@/lib/password";
 import { AUTH_LIMITS, allow } from "@/lib/rate-limit";
 import { TOS_VERSION } from "@/lib/tos";
+import { captchaFailedResponse, checkTurnstile } from "@/lib/turnstile";
 import { users } from "@/lib/auth-schema";
 
 const BCRYPT_COST_FACTOR = 12;
@@ -54,6 +55,13 @@ export async function POST(request: Request): Promise<NextResponse> {
   // instead of founding one, so no company name and no business statement.
   const inviteToken = typeof body?.inviteToken === "string" ? body.inviteToken : undefined;
   const name = typeof body?.name === "string" ? body.name.trim().slice(0, 120) || null : null;
+
+  // An invitation link already proves a real person was asked to join (the
+  // token is checked below), so only an open sign-up needs the bot check.
+  if (!inviteToken) {
+    const captcha = await checkTurnstile(body?.turnstileToken, ip, "signup");
+    if (!captcha.ok) return captchaFailedResponse(captcha);
+  }
 
   if (
     !email ||

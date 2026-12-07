@@ -6,6 +6,7 @@ import { CheckCircle2, Loader2, Plus, ShoppingCart, Trash2 } from 'lucide-react'
 import { PaymentDetails, type PaymentDetailRow } from '@/app/[locale]/i/[token]/payment-details';
 import { BuyerFields, buyerForSubmit, buyerInputClass, emptyBuyer, type BuyerFieldsValue } from '@/components/buyer-fields';
 import { InfoHint } from '@/components/info-hint';
+import { useTurnstile } from '@/components/turnstile';
 import { submitProfileOrder, type OrderPayment } from '@/lib/public-profile-actions';
 import { buttonClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
@@ -55,6 +56,7 @@ export function ProfileOrderForm({
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<{ payment: OrderPayment | null; qrSvg: string | null } | null>(null);
   const [pending, startTransition] = useTransition();
+  const captcha = useTurnstile('profile_order');
 
   const money = (n: number, cur = currency) => new Intl.NumberFormat(locale, { style: 'currency', currency: cur, maximumFractionDigits: 2 }).format(n);
   const service = services.find((s) => s.id === serviceId) ?? null;
@@ -64,6 +66,10 @@ export function ProfileOrderForm({
     e.preventDefault();
     setError(null);
     setFields({});
+    if (!captcha.ready) {
+      setError(captcha.message('pending'));
+      return;
+    }
     startTransition(async () => {
       const r = await submitProfileOrder(slug, {
         serviceId: serviceId || null,
@@ -71,10 +77,17 @@ export function ProfileOrderForm({
         customItems: items.map((i) => ({ description: i.description, quantity: Number(i.quantity.replace(',', '.')) || 1 })),
         buyer: buyerForSubmit(buyer),
         note,
-        website
+        website,
+        turnstileToken: captcha.token
       });
       if (r.ok) {
         setDone({ payment: r.payment, qrSvg: r.qrSvg });
+        return;
+      }
+      // A token counts once, whatever the answer was.
+      if (captcha.enabled) captcha.reset();
+      if (r.error === 'captcha') {
+        setError(captcha.message(r.captchaReason));
         return;
       }
       if (r.fields) setFields(r.fields);
@@ -235,6 +248,7 @@ export function ProfileOrderForm({
         </label>
       </div>
 
+      <div className="mt-3">{captcha.widget}</div>
       {error && <p className="mt-3 text-sm text-destructive">{error}</p>}
       <button
         type="submit"

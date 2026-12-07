@@ -18738,5 +18738,13 @@
       "plus": "Plus",
       "business": "Business"
     }
+  },
+  "turnstile": {
+    "loadFailed": "The bot check could not load. Turn off content blocking for this page or try another network.",
+    "missing": "The check that you are not a bot did not run. A browser extension may be blocking it – turn it off for this page and try again.",
+    "expired": "The check expired. Please send the form again.",
+    "failed": "The check that you are not a bot did not pass. Please try again.",
+    "pending": "Still checking that you are not a bot. Wait a moment and send again.",
+    "required": "After several failed attempts, please confirm you are not a bot and sign in again."
   }
 }

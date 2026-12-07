@@ -38,7 +38,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { DrizzleAdapter } from "@auth/drizzle-adapter";
 import bcrypt from "bcryptjs";
 import { and, eq } from "drizzle-orm";
-import NextAuth from "next-auth";
+import NextAuth, { CredentialsSignin } from "next-auth";
 import { encode as defaultEncode } from "next-auth/jwt";
 import { cookies } from "next/headers";
 import Credentials from "next-auth/providers/credentials";
@@ -52,9 +52,15 @@ import { ATTRIBUTION_COOKIE, signupAttributionColumns } from "./lib/attribution"
 import * as authSchema from "./lib/auth-schema";
 import { clientIp } from "./lib/client-ip";
 import { db } from "./lib/db";
-import { AUTH_LIMITS, allow, resetTokens } from "./lib/rate-limit";
+import { AUTH_LIMITS, LOGIN_CAPTCHA, allow, attempts, resetTokens } from "./lib/rate-limit";
+import { checkTurnstile, turnstileEnabled } from "./lib/turnstile";
 
 const SESSION_MAX_AGE_SECONDS = 30 * 24 * 60 * 60; // 30 days — Auth.js's own default.
+
+/** The login form reads `code` and shows the Turnstile widget (components/turnstile.tsx). */
+class CaptchaRequired extends CredentialsSignin {
+  override code = "captcha_required";
+}
 
 const drizzleAdapter = DrizzleAdapter(db, {
   usersTable: authSchema.users,
@@ -312,6 +318,22 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         const ip = request instanceof Request ? clientIp(request) : "";
         if (ip && !allow(`login:ip:${ip}`, AUTH_LIMITS.loginPerIp)) return null;
         if (!allow(`login:email:${email}`, AUTH_LIMITS.loginPerEmail)) return null;
+
+        // After a few failed tries on this address, or many from this
+        // network, a Turnstile check too. Counted per address whether or not
+        // it has an account, so asking for it reveals nothing.
+        if (
+          turnstileEnabled() &&
+          (attempts(`login:email:${email}`) > LOGIN_CAPTCHA.afterPerEmail || (ip && attempts(`login:ip:${ip}`) > LOGIN_CAPTCHA.afterPerIp))
+        ) {
+          const captcha = await checkTurnstile(
+            // Auth.js hands authorize() the whole POST body, not only the declared fields.
+            (credentials as Record<string, unknown> | undefined)?.turnstileToken,
+            ip,
+            "login",
+          );
+          if (!captcha.ok) throw new CaptchaRequired();
+        }
 
         const [user] = await db
           .select()

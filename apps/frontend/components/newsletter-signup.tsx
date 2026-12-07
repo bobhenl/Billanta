@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Loader2, MailCheck } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Banner } from '@/components/banner';
+import { useTurnstile } from '@/components/turnstile';
 import { Link } from '@/i18n/navigation';
 import { buttonClass, inputClass } from '@/lib/ui-classes';
 import { NEWSLETTER_TOPICS, type NewsletterCountry, type NewsletterSource, type NewsletterTopic } from '@/lib/newsletter';
@@ -37,6 +38,8 @@ export function NewsletterSignup({
   const [website, setWebsite] = useState('');
   const [state, setState] = useState<'idle' | 'busy' | 'sent'>('idle');
   const [error, setError] = useState<string | null>(null);
+  const [captchaError, setCaptchaError] = useState<string | null>(null);
+  const captcha = useTurnstile('newsletter');
 
   const toggle = (topic: NewsletterTopic) =>
     setTopics((cur) => (cur.includes(topic) ? cur.filter((x) => x !== topic) : [...cur, topic]));
@@ -44,17 +47,25 @@ export function NewsletterSignup({
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    setCaptchaError(null);
     if (!topics.length) return setError('no_topics');
     if (!consent) return setError('consent_required');
+    if (!captcha.ready) return setCaptchaError(captcha.message('pending'));
     setState('busy');
     try {
       const res = await fetch('/api/public/newsletter', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ email, locale, country, topics, source, consent, website })
+        body: JSON.stringify({ email, locale, country, topics, source, consent, website, turnstileToken: captcha.token })
       });
       if (res.ok) return setState('sent');
-      const body = (await res.json().catch(() => null)) as { error?: string } | null;
+      const body = (await res.json().catch(() => null)) as { error?: string; reason?: string } | null;
+      // A token counts once, whatever the answer was.
+      if (captcha.enabled) captcha.reset();
+      if (body?.error === 'captcha_failed') {
+        setCaptchaError(captcha.message(body.reason));
+        return setState('idle');
+      }
       setError(res.status === 429 ? 'rate_limited' : body?.error === 'invalid_email' ? 'invalid_email' : 'failed');
     } catch {
       setError('failed');
@@ -138,7 +149,9 @@ export function NewsletterSignup({
         <p className="text-xs text-muted-foreground">
           {t.rich('privacy', { link: (chunks) => <Link href="/legal/privacy" className="text-primary hover:underline">{chunks}</Link> })}
         </p>
+        {captcha.widget}
         {error && <Banner tone="err" title={t(`errors.${error}`)} />}
+        {captchaError && <Banner tone="err" title={captchaError} />}
         <button type="submit" className={buttonClass.primary} disabled={state === 'busy'}>
           {state === 'busy' && <Loader2 className="h-4 w-4 animate-spin" />}
           {t('submit')}

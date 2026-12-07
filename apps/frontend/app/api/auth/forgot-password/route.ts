@@ -40,6 +40,7 @@ import { db } from '@/lib/db';
 import { users, verificationTokens } from '@/lib/auth-schema';
 import { emailLocaleOf, sendPasswordResetEmail } from '@/lib/email';
 import { SITE_URL } from '@/lib/site';
+import { captchaFailedResponse, checkTurnstile } from '@/lib/turnstile';
 
 const RESET_TOKEN_TTL_MS = 60 * 60 * 1000; // 1 hour
 
@@ -70,6 +71,10 @@ export async function POST(request: Request): Promise<NextResponse> {
 
   // Throttled requests get the same generic answer, just without an email.
   const ip = clientIp(request);
+  // A failed bot check says so: it depends on the request, never on whether
+  // the address has an account, so it reveals nothing.
+  const captcha = await checkTurnstile(body?.turnstileToken, ip, 'forgot_password');
+  if (!captcha.ok) return captchaFailedResponse(captcha);
   if ((ip && !allow(`forgot:ip:${ip}`, AUTH_LIMITS.forgotPerIp)) || !allow(`forgot:email:${email}`, AUTH_LIMITS.forgotPerEmail)) {
     return genericResponse();
   }

@@ -30,6 +30,12 @@ export function takeToken(key: string, limit: number, windowMs: number, now = Da
   return current.count <= limit;
 }
 
+/** Attempts counted for `key` in its current window, without counting one more. */
+export function attempts(key: string, now = Date.now()): number {
+  const current = windows.get(key);
+  return current && current.resetAt > now ? current.count : 0;
+}
+
 /** Forgets `key`, e.g. after a successful sign-in. */
 export function resetTokens(key: string) {
   windows.delete(key);
@@ -47,6 +53,16 @@ export const AUTH_LIMITS = {
   resetPerIp: { limit: 20, windowMs: 15 * MINUTE },
   // A million six-digit codes: ten tries per quarter hour makes guessing hopeless.
   twoFactorPerUser: { limit: 10, windowMs: 15 * MINUTE }
+} as const;
+
+/**
+ * Sign-in asks for a Turnstile check once this many attempts were counted in
+ * the windows above (a success resets the per-address count, not the IP one).
+ * Below that, nobody sees a captcha.
+ */
+export const LOGIN_CAPTCHA = {
+  afterPerEmail: 3,
+  afterPerIp: 10
 } as const;
 
 /** /api/demo/start; the backend also caps demos per network per day. */

@@ -4,6 +4,7 @@ import { useEffect, useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { CheckCircle2, Loader2, MessageSquare } from 'lucide-react';
 import { buyerInputClass } from '@/components/buyer-fields';
+import { useTurnstile } from '@/components/turnstile';
 import { sendProfileMessage } from '@/lib/public-profile-actions';
 import { buttonClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
@@ -33,15 +34,26 @@ export function ProfileMessageForm({
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
   const [pending, startTransition] = useTransition();
+  const captcha = useTurnstile('profile_message');
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
     setFields({});
+    if (!captcha.ready) {
+      setError(captcha.message('pending'));
+      return;
+    }
     startTransition(async () => {
-      const r = await sendProfileMessage(slug, { name, email, message, serviceId: serviceId || null, website });
+      const r = await sendProfileMessage(slug, { name, email, message, serviceId: serviceId || null, website, turnstileToken: captcha.token });
       if (r.ok) {
         setSent(true);
+        return;
+      }
+      // A token counts once, whatever the answer was.
+      if (captcha.enabled) captcha.reset();
+      if (r.error === 'captcha') {
+        setError(captcha.message(r.captchaReason));
         return;
       }
       if (r.fields) setFields(r.fields);
@@ -119,6 +131,7 @@ export function ProfileMessageForm({
           <input tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} name="website" />
         </label>
       </div>
+      <div className="mt-3">{captcha.widget}</div>
       {error && <p className="mt-3 text-sm text-destructive">{error}</p>}
       <button
         type="submit"

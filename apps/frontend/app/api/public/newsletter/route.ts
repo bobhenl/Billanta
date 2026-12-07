@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getTranslations } from 'next-intl/server';
+import { TURNSTILE_TOKEN_HEADER } from '@faktur/cz-compliance';
 import { routing } from '@/i18n/routing';
 import { clientIp } from '@/lib/client-ip';
 import { isNewsletterTopic } from '@/lib/newsletter';
@@ -26,7 +27,12 @@ export async function POST(request: Request) {
   try {
     const upstream = await fetch(`${BACKEND_URL}/api/v1/public/newsletter/subscribe`, {
       method: 'POST',
-      headers: { 'content-type': 'application/json', ...(ip ? { 'x-guest-ip': ip } : {}) },
+      headers: {
+        'content-type': 'application/json',
+        ...(ip ? { 'x-guest-ip': ip } : {}),
+        // Checked by the backend (TurnstileGuard), which is also reachable directly.
+        ...(typeof body.turnstileToken === 'string' ? { [TURNSTILE_TOKEN_HEADER]: body.turnstileToken.slice(0, 2048) } : {})
+      },
       body: JSON.stringify({
         email,
         locale,
@@ -39,6 +45,10 @@ export async function POST(request: Request) {
       cache: 'no-store',
       signal: AbortSignal.timeout(10000)
     });
+    if (upstream.status === 403) {
+      const data = (await upstream.json().catch(() => null)) as { error?: string; reason?: string } | null;
+      if (data?.error === 'captcha_failed') return NextResponse.json({ error: 'captcha_failed', reason: data.reason }, { status: 403 });
+    }
     if (upstream.status === 429) return NextResponse.json({ error: 'rate_limited' }, { status: 429 });
     if (upstream.status === 400) return NextResponse.json({ error: 'invalid_email' }, { status: 400 });
     if (!upstream.ok) return NextResponse.json({ error: 'failed' }, { status: 502 });
