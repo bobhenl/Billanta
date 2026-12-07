@@ -9181,7 +9181,7 @@
           "name": "Does the flat-rate tax pay off?",
           "title": "Does the Czech flat-rate tax pay off? Compared with flat-rate and actual expenses",
           "description": "Compare the Czech flat-rate tax (paušální daň) with the regular regime using flat-rate or actual expenses. Tax and insurance for each option, child credits and a clear recommendation.",
-          "lead": "Enter your yearly income and, if you like, actual expenses. We compare the flat-rate tax with flat-rate and actual expenses and show which comes out cheapest.",
+          "lead": "Enter your yearly income and, if you like, actual expenses. We compare the Czech flat-rate tax (paušální daň) with flat-rate and actual expenses and show which comes out cheapest.",
           "keywords": "flat-rate tax pausalni dan band sole trader czech flat-rate expenses actual expenses comparison",
           "fields": {
             "year": "Year",
@@ -9328,7 +9328,7 @@
         },
         "fx": {
           "name": "ČNB exchange rate converter",
-          "title": "ČNB exchange rates and currency converter",
+          "title": "Czech National Bank (ČNB) exchange rates and currency converter",
           "description": "Today's Czech National Bank (ČNB) exchange rates and conversion between any two currencies on the list, CZK included, for invoices in a foreign currency.",
           "lead": "The ČNB publishes rates every working day after 14:30. Czech VAT uses these rates to convert foreign-currency invoices.",
           "keywords": "cnb exchange rate czk eur usd convert currency foreign invoice",
@@ -16679,5 +16679,315 @@
     "notSubmit": "It does not send invoices to a government e-invoicing platform or report them to the tax authority.",
     "notAdvice": "It does not replace an accountant. The rules on this page are a summary, not tax advice.",
     "ctaDemo": "Try the demo as a company in {country}"
+  },
+  "countryTools": {
+    "badge": "Country: {country}",
+    "euroArea": "Euro area",
+    "checked": "Figures and sources last checked on {date}.",
+    "index": {
+      "title": "Tools by country",
+      "lead": "Rules differ from country to country. These tools each follow one country's law or one central bank's rate list, and say which one at the top of the page."
+    },
+    "rates": {
+      "name": "{bank} exchange rates",
+      "title": "{bank} exchange rates and {currency} converter ({country})",
+      "description": {
+        "daily": "Official {publisher} exchange rates in {currency} for every working day, past days included, with a converter between any two currencies on the list.",
+        "monthly": "Official {publisher} monthly exchange rates in {currency}, with a converter between any two currencies on the list.",
+        "quarterly": "Official {publisher} quarterly exchange rates against the {currency}, with a converter between any two currencies on the list."
+      },
+      "sources": {
+        "ecb": "The European Central Bank publishes euro reference rates every working day at about 16:00 CET. Many euro-area businesses use them to convert foreign-currency invoices.",
+        "nbp": "Narodowy Bank Polski publishes table A of average rates every Polish working day around noon. Polish VAT converts foreign-currency invoices at the table from the working day before the tax point.",
+        "mnb": "Magyar Nemzeti Bank publishes its official forint rates every Hungarian working day. Some currencies are quoted per 100 units.",
+        "bnr": "Banca Națională a României publishes its reference rates every banking day around 13:00. Romanian VAT usually converts foreign-currency invoices at the rate published the banking day before the tax point.",
+        "riksbank": "Sveriges Riksbank publishes daily mid rates for the Swedish krona every Swedish banking day.",
+        "nationalbanken": "Danmarks Nationalbank publishes rates for the Danish krone every Danish banking day, quoted per 100 units of the foreign currency.",
+        "norges-bank": "Norges Bank publishes exchange rates for the Norwegian krone every Norwegian banking day. Some currencies are quoted per 100 units.",
+        "hmrc": "HM Revenue & Customs publishes a rate for each month, which UK businesses may use to convert foreign-currency amounts for customs and VAT.",
+        "rba": "The Reserve Bank of Australia publishes indicative rates for the Australian dollar at 4 pm Sydney time every business day.",
+        "bank-of-canada": "The Bank of Canada publishes a single daily average rate for each currency against the Canadian dollar, every business day by 16:30 ET.",
+        "us-treasury": "The U.S. Treasury publishes reporting rates of exchange every quarter. Federal agencies use them; businesses often use them for US reporting too."
+      },
+      "frequency": {
+        "daily": "published every working day",
+        "monthly": "one rate for the month",
+        "quarterly": "one rate for the quarter"
+      },
+      "listDate": "{bank} list of {date}",
+      "code": "Currency",
+      "perUnit": "{base} per 1 unit",
+      "quoted": "As published",
+      "quotedPerBase": "{value} {code} = 1 {base}",
+      "quotedPerUnits": "{units} {code} = {value} {base}",
+      "source": "Source: {publisher}",
+      "crossNote": "Cross rate through {currency}, from the {bank} list.",
+      "unavailable": "We could not load the {bank} rates right now. Try again later or look them up on the {publisher} website.",
+      "fallback": "There is no {bank} list for {day}, so the list of {date} applies.",
+      "latestOnly": "{bank} publishes only the current list as data, so past days cannot be shown here.",
+      "vatRule": "{country}: for VAT, an invoice in a foreign currency is converted at the {bank} rate from the last list published before the tax point ({rule}).",
+      "noVatRule": "The tax law in {country} does not tie VAT conversion to this list alone. Check which rate your tax authority accepts before you use it for an invoice.",
+      "how": {
+        "per_unit": "{bank} quotes how many {currency} one unit (or 100 units) of each currency costs. The table shows that figure as published and recalculated per 1 unit.",
+        "per_base": "{bank} quotes how many units of each currency one {currency} buys. The table shows that figure as published and recalculated as {currency} per 1 unit.",
+        "cross": "A pair without the {currency} is converted through the {currency} (cross rate), which is how a single bank's list is meant to be combined.",
+        "cache": "The rates come straight from the official {bank} data feed. A past list never changes; the current one is refreshed every hour."
+      }
+    },
+    "regimes": {
+      "common": {
+        "validFor": "Figures for tax year {year}.",
+        "disclaimer": "The result is a rough estimate under {country} rules for a typical case. It does not replace a local accountant or tax adviser, and it leaves out other income, allowances and special cases. Check the official sources below before you rely on it.",
+        "sources": "Official sources",
+        "yes": "Yes",
+        "no": "No",
+        "months": "{n, plural, one {# month} other {# months}}"
+      },
+      "it-forfettario": {
+        "name": "Italian forfettario calculator",
+        "title": "Regime forfettario calculator 2026 (Italy): 15 % or 5 % substitute tax",
+        "description": "Work out the Italian regime forfettario tax for 2026: profitability coefficient by activity, INPS contributions, 15 % or 5 % start-up rate and the €85,000 and €100,000 limits.",
+        "lead": "Italy's flat-rate regime for sole traders: you pay one substitute tax on a fixed share of your revenue instead of income tax on actual profit. Enter your revenue and activity to see the tax for 2026.",
+        "fields": {
+          "revenue": "Revenue received in the year",
+          "activity": "Activity",
+          "contributions": "Social contributions paid in the year (INPS)",
+          "startup": "New business (start year and the four after it)"
+        },
+        "options": {
+          "activity": {
+            "trade": "Food and drink industry, trade, accommodation and restaurants (40 %)",
+            "streetOther": "Street and market trade in non-food goods (54 %)",
+            "intermediaries": "Trade intermediaries and agents (62 %)",
+            "construction": "Construction and real estate (86 %)",
+            "professional": "Professional, scientific, technical, financial, education and health services (78 %)",
+            "other": "Other activities (67 %)"
+          }
+        },
+        "lines": {
+          "grossIncome": "Income by coefficient",
+          "taxableIncome": "Taxable income after contributions",
+          "tax": "Substitute tax"
+        },
+        "warnings": {
+          "exitNextYear": "Revenue above €85,000: the regime ends from next year.",
+          "exitNow": "Revenue above €100,000: the regime ends in this year already, and ordinary VAT and income tax apply from the moment the limit is crossed."
+        },
+        "how": [
+          "Revenue is multiplied by the profitability coefficient of your activity (ATECO code). The result is your income; actual costs are not deducted.",
+          "Social contributions paid in the year are deducted from that income. The substitute tax replaces income tax, regional and municipal surcharges and IRAP.",
+          "The rate is 15 %. For the year the business starts and the four after it the rate is 5 %, if you did not run a similar business in the previous three years and the new one is not a continuation of a former job.",
+          "You can join if revenue in the previous year was at most €85,000. Invoices carry no VAT and say so with a note."
+        ]
+      },
+      "fr-micro": {
+        "name": "French micro-entrepreneur calculator",
+        "title": "Micro-entrepreneur calculator 2026 (France): contributions and income tax",
+        "description": "Estimate French micro-entrepreneur social contributions and income tax for 2026: sales, services or liberal professions, versement libératoire or the flat allowance, and the turnover thresholds.",
+        "lead": "France's micro-entrepreneur scheme: social contributions are a fixed share of turnover, and income tax is either a flat share of turnover (versement libératoire) or the normal scale on turnover after a flat allowance.",
+        "fields": {
+          "revenue": "Turnover for the year",
+          "activity": "Activity",
+          "liberatoire": "Versement libératoire (pay income tax with the contributions)"
+        },
+        "options": {
+          "activity": {
+            "sales": "Sales of goods, food on site, accommodation",
+            "services": "Commercial and craft services (BIC)",
+            "liberal": "Liberal professions (BNC, general scheme)",
+            "cipav": "Regulated liberal professions (CIPAV)"
+          }
+        },
+        "lines": {
+          "social": "Social contributions",
+          "liberatoire": "Income tax (versement libératoire)",
+          "total": "Total to pay",
+          "allowance": "Flat allowance for costs",
+          "taxableIncome": "Income added to your tax return"
+        },
+        "warnings": {
+          "overThreshold": "Turnover above the micro threshold for this activity: if it stays above for two years in a row, the micro scheme ends."
+        },
+        "how": [
+          "Social contributions are turnover × the rate of your activity: 12.3 % for sales, 21.2 % for commercial and craft services, 25.6 % for liberal professions in the general scheme and 23.2 % for those insured with CIPAV.",
+          "Without the versement libératoire, a flat allowance for costs is deducted (71 %, 50 % or 34 %, at least €305) and the rest is taxed with your household's other income at the progressive scale.",
+          "With the versement libératoire, income tax is 1 %, 1.7 % or 2.2 % of turnover, paid together with the contributions. It is open only if your household's taxable income two years earlier was under the set limit.",
+          "Thresholds for 2026: €203,100 for sales and accommodation, €83,600 for services. The small training contribution (CFP) and any local taxes are not included."
+        ]
+      },
+      "pt-simplificado": {
+        "name": "Portuguese simplified regime calculator",
+        "title": "Regime simplificado calculator 2026 (Portugal): taxable income by coefficient",
+        "description": "Work out taxable income under the Portuguese regime simplificado for category B: coefficients 0.15, 0.75 and 0.35, the start-up reduction and the €200,000 limit.",
+        "lead": "In Portugal's simplified regime, sole traders are taxed on a fixed share of their revenue. Enter your revenue and activity to see the income that goes into your IRS return.",
+        "fields": {
+          "revenue": "Revenue for the year",
+          "activity": "Activity",
+          "start": "Year of activity"
+        },
+        "options": {
+          "activity": {
+            "sales": "Sales of goods, restaurants and hotels (0.15)",
+            "professions": "Professions in the art. 151 table (0.75)",
+            "services": "Other services (0.35)"
+          },
+          "start": {
+            "none": "Third year or later",
+            "first": "First year (coefficient −50 %)",
+            "second": "Second year (coefficient −25 %)"
+          }
+        },
+        "lines": {
+          "taxableIncome": "Taxable income (category B)"
+        },
+        "warnings": {
+          "overThreshold": "Revenue above €200,000: the simplified regime is meant for revenue up to this amount, and exceeding it can move you to organised accounts. Check art. 28 of the IRS code."
+        },
+        "how": [
+          "Taxable income is revenue × the coefficient of the activity (CIRS art. 31): 0.15 for sales and hospitality, 0.75 for the professions listed in the art. 151 table, 0.35 for other services.",
+          "In the first and second year of activity the 0.75 and 0.35 coefficients are cut by 50 % and 25 %, if you have no employment or pension income in those years and did not stop an activity less than five years earlier.",
+          "With the 0.75 and 0.35 coefficients, 15 % of revenue must be backed by expenses or deductions on the e-fatura portal; any shortfall is added to taxable income. This calculator assumes there is none.",
+          "The income is then taxed at the progressive IRS scale together with the household's other income, which this calculator does not compute."
+        ]
+      },
+      "pl-ryczalt": {
+        "name": "Polish ryczałt calculator",
+        "title": "Ryczałt calculator 2026 (Poland): lump-sum tax and health contribution",
+        "description": "Work out the Polish ryczałt od przychodów ewidencjonowanych for 2026: rate by activity, health contribution band and its 50 % deduction, social contributions and the limit.",
+        "lead": "Poland's lump-sum tax on recorded revenue: a fixed rate on revenue, no costs deducted. Enter yearly revenue and the rate of your activity to see the tax and the health contribution for 2026.",
+        "fields": {
+          "revenue": "Revenue for the year",
+          "rate": "Rate for your activity",
+          "social": "Social contributions paid (ZUS)"
+        },
+        "options": {
+          "rate": {
+            "2": "2 % – sale of own farm produce",
+            "3": "3 % – trade, restaurants (except alcohol)",
+            "10": "10 % – sale of real estate rights",
+            "12": "12 % – IT services",
+            "14": "14 % – health services, architecture, engineering",
+            "15": "15 % – some services, e.g. advertising, market research",
+            "17": "17 % – some free professions",
+            "8_5": "8.5 % (12.5 % above PLN 100,000) – rental and other services",
+            "5_5": "5.5 % – production and construction"
+          }
+        },
+        "lines": {
+          "health": "Health contribution for the year",
+          "taxBase": "Revenue after deductions",
+          "tax": "Lump-sum tax"
+        },
+        "warnings": {
+          "overLimit": "Revenue above the limit (€2,000,000): ryczałt is not available next year."
+        },
+        "how": [
+          "The tax is revenue × the rate of the activity. Costs are not deducted, but social contributions paid to ZUS and 50 % of the health contribution paid are.",
+          "The health contribution in 2026 is a fixed monthly amount by yearly revenue: PLN 498.35 up to PLN 60,000, PLN 830.58 up to PLN 300,000 and PLN 1,495.04 above. The calculator counts 12 months.",
+          "At the 8.5 % rate, revenue above PLN 100,000 a year is taxed at 12.5 %; the calculator spreads that over the deducted base in proportion.",
+          "Ryczałt is open if revenue in the previous year was at most €2,000,000 (PLN 8,517,200 for 2026). The rate is set by the PKWiU code of each activity; check yours before you rely on it."
+        ]
+      },
+      "hu-kata": {
+        "name": "Hungarian KATA calculator",
+        "title": "KATA calculator 2026 (Hungary): flat tax and the 40 % tax above the limit",
+        "description": "Work out the Hungarian KATA flat tax for 2026: HUF 50,000 a month, the HUF 18 million yearly limit pro rata by month and the 40 % tax on revenue above it.",
+        "lead": "Hungary's flat tax for small sole traders: a fixed monthly amount covers income tax and contributions. Enter your revenue and the months under KATA to see what you pay in 2026.",
+        "fields": {
+          "revenue": "Revenue in the year",
+          "months": "Months under KATA"
+        },
+        "lines": {
+          "flat": "Flat tax",
+          "cap": "Revenue limit for these months",
+          "special": "Tax on revenue above the limit",
+          "total": "Total for the year"
+        },
+        "warnings": {
+          "overCap": "Revenue above the limit: 40 % tax is due on the excess, by 25 February of the next year."
+        },
+        "how": [
+          "The flat tax is HUF 50,000 for every started month under KATA. Months spent wholly on sick pay, parental benefits or with the business suspended are free, if there is no revenue in them.",
+          "The yearly revenue limit is HUF 18 million, or HUF 1.5 million for each month under KATA when it was less than the full year. Revenue above it is taxed at 40 %.",
+          "Only full-time sole traders can use KATA, and only for sales to private persons: revenue from a business or another payer ends KATA from the day before it is received.",
+          "No one can join after 30 November 2026. From 2027 a new law replaces it, and those already under KATA can stay; check the new rules before planning for 2027."
+        ]
+      },
+      "ro-micro": {
+        "name": "Romanian micro-company tax calculator",
+        "title": "Micro-company tax calculator 2026 (Romania): 1 % of revenue",
+        "description": "Work out the Romanian micro-company income tax for 2026: one rate of 1 % of revenue, for companies with revenue up to €100,000.",
+        "lead": "Romanian micro-companies pay tax on revenue instead of profit. From 2026 there is one rate of 1 %. Enter the year's revenue to see the tax.",
+        "fields": {
+          "revenue": "Revenue for the year"
+        },
+        "lines": {
+          "tax": "Micro-company tax"
+        },
+        "how": [
+          "The tax is 1 % of the taxable revenue of the year, paid quarterly.",
+          "A company can use the regime if its revenue in the previous year was at most €100,000, converted at the BNR rate at the end of that year, and it meets the other conditions (at least one employee, owners' shares in other micro-companies).",
+          "If revenue goes above €100,000 during the year, the company switches to profit tax from that quarter.",
+          "Dividends paid to the owners are taxed separately and are not part of this calculation."
+        ]
+      },
+      "at-basispauschalierung": {
+        "name": "Austrian flat-rate expenses calculator",
+        "title": "Basispauschalierung calculator 2026 (Austria): 15 % or 6 % flat expenses",
+        "description": "Work out profit under the Austrian Basispauschalierung for 2026: flat expenses of 15 % (max €63,000) or 6 % (max €25,200), costs deducted on top and the €420,000 limit.",
+        "lead": "Austria lets small businesses deduct a flat share of turnover as expenses instead of recording each cost. Enter turnover and activity to see the profit that goes into your income tax return for 2026.",
+        "fields": {
+          "revenue": "Turnover for the year (without VAT)",
+          "activity": "Activity",
+          "goods": "Goods, materials and wages",
+          "social": "Social insurance paid (SVS)"
+        },
+        "options": {
+          "activity": {
+            "general": "Most businesses (15 %, at most €63,000)",
+            "reduced": "Consulting, writing, lecturing, teaching (6 %, at most €25,200)"
+          }
+        },
+        "lines": {
+          "flat": "Flat expenses",
+          "profit": "Profit"
+        },
+        "warnings": {
+          "overLimit": "Turnover above €420,000: the flat rate is not available if this was the previous year's turnover."
+        },
+        "how": [
+          "Flat expenses are 15 % of turnover, at most €63,000. For consulting, writing, lecturing, scientific, teaching and similar work, and for managing directors who are shareholders, it is 6 %, at most €25,200.",
+          "Purchases of goods and materials, wages and social insurance are deducted on top of the flat amount; all other costs are covered by it.",
+          "The flat rate is available if turnover in the previous year was at most €420,000. Once you leave it, you cannot return for five years.",
+          "The profit is then taxed at the progressive income tax scale; the profit allowance and other deductions are not included here."
+        ]
+      },
+      "gb-trading-allowance": {
+        "name": "UK trading allowance calculator",
+        "title": "Trading allowance calculator 2026/27 (UK): £1,000 or actual expenses",
+        "description": "Check whether the UK £1,000 trading allowance or your actual expenses gives the lower taxable profit, and whether you need to report small trading income at all.",
+        "lead": "In the UK the first £1,000 of trading income a year is tax-free. Above it you deduct either £1,000 or your actual expenses. Enter your income and expenses to see which is better.",
+        "fields": {
+          "revenue": "Gross trading income for the tax year",
+          "expenses": "Allowable expenses"
+        },
+        "lines": {
+          "withAllowance": "Profit with the £1,000 allowance",
+          "withExpenses": "Profit with actual expenses",
+          "best": "Lower taxable profit"
+        },
+        "warnings": {
+          "noReport": "Income of £1,000 or less: you do not need to tell HMRC or file a return for it.",
+          "useAllowance": "The trading allowance gives the lower profit.",
+          "useExpenses": "Your actual expenses give the lower profit."
+        },
+        "how": [
+          "Up to £1,000 of gross trading income a tax year (6 April to 5 April) needs no reporting and is not taxed.",
+          "Above £1,000 you register for Self Assessment and choose: deduct the £1,000 allowance or your actual allowable expenses, not both.",
+          "If expenses are higher than income, using actual expenses can give a loss to offset; the allowance cannot.",
+          "The allowance cannot be used for income from your own company or partnership, or from your employer or your spouse's employer. Income Tax and National Insurance on the profit are not computed here."
+        ]
+      }
+    }
   }
 }

@@ -9328,7 +9328,7 @@
         },
         "fx": {
           "name": "Przelicznik kursów ČNB",
-          "title": "Kursy walut ČNB i przelicznik walut",
+          "title": "Kursy walut Czeskiego Banku Narodowego (ČNB) i przelicznik walut",
           "description": "Dzisiejsze kursy Czeskiego Banku Narodowego (ČNB) i przeliczanie między dowolnymi dwiema walutami z listy, łącznie z CZK, do faktur w walucie obcej.",
           "lead": "ČNB publikuje kursy w każdy dzień roboczy po 14:30. Czeski VAT korzysta z tych kursów do przeliczania faktur w walucie obcej.",
           "keywords": "kurs ČNB czk eur usd przeliczyć walutę faktura w walucie obcej",
@@ -16530,5 +16530,315 @@
     "notSubmit": "Nie wysyła faktur do państwowej platformy e-faktur i nie zgłasza ich do administracji skarbowej.",
     "notAdvice": "Nie zastępuje księgowego. Zasady na tej stronie to podsumowanie, nie doradztwo podatkowe.",
     "ctaDemo": "Wypróbuj demo jako firma w kraju {country}"
+  },
+  "countryTools": {
+    "badge": "Kraj: {country}",
+    "euroArea": "Strefa euro",
+    "checked": "Dane i źródła sprawdzone {date}.",
+    "index": {
+      "title": "Narzędzia według kraju",
+      "lead": "Przepisy różnią się w zależności od kraju. Każde z tych narzędzi opiera się na prawie jednego kraju albo na tabeli kursów jednego banku centralnego i podaje to na górze strony."
+    },
+    "rates": {
+      "name": "Kursy walut {bank}",
+      "title": "Kursy walut {bank} i przelicznik {currency} ({country})",
+      "description": {
+        "daily": "Oficjalne kursy walut publikowane przez {publisher} w {currency} z każdego dnia roboczego, także z minionych dni, z przelicznikiem między dowolnymi dwiema walutami z tabeli.",
+        "monthly": "Oficjalne miesięczne kursy walut publikowane przez {publisher} w {currency}, z przelicznikiem między dowolnymi dwiema walutami z tabeli.",
+        "quarterly": "Oficjalne kwartalne kursy walut publikowane przez {publisher} względem {currency}, z przelicznikiem między dowolnymi dwiema walutami z tabeli."
+      },
+      "sources": {
+        "ecb": "Europejski Bank Centralny publikuje referencyjne kursy euro w każdy dzień roboczy około 16:00 CET. Wiele firm ze strefy euro przelicza według nich faktury w walutach obcych.",
+        "nbp": "Narodowy Bank Polski publikuje tabelę A kursów średnich w każdy dzień roboczy około południa. Na potrzeby VAT fakturę w walucie obcej przelicza się według tabeli z ostatniego dnia roboczego poprzedzającego dzień powstania obowiązku podatkowego.",
+        "mnb": "Magyar Nemzeti Bank publikuje oficjalne kursy forinta w każdy węgierski dzień roboczy. Niektóre waluty są notowane za 100 jednostek.",
+        "bnr": "Banca Națională a României publikuje kursy referencyjne w każdy dzień bankowy około 13:00. W rumuńskim VAT faktury w walucie obcej przelicza się zwykle po kursie opublikowanym w dniu bankowym poprzedzającym dzień powstania obowiązku podatkowego.",
+        "riksbank": "Sveriges Riksbank publikuje dzienne kursy średnie korony szwedzkiej w każdy szwedzki dzień bankowy.",
+        "nationalbanken": "Danmarks Nationalbank publikuje kursy korony duńskiej w każdy duński dzień bankowy, notowane za 100 jednostek waluty obcej.",
+        "norges-bank": "Norges Bank publikuje kursy korony norweskiej w każdy norweski dzień bankowy. Niektóre waluty są notowane za 100 jednostek.",
+        "hmrc": "HM Revenue & Customs publikuje kurs na każdy miesiąc. Firmy w Wielkiej Brytanii mogą według niego przeliczać kwoty w walutach obcych na potrzeby ceł i VAT.",
+        "rba": "Reserve Bank of Australia publikuje orientacyjne kursy dolara australijskiego w każdy dzień roboczy o 16:00 czasu w Sydney.",
+        "bank-of-canada": "Bank of Canada publikuje jeden dzienny kurs średni każdej waluty względem dolara kanadyjskiego, w każdy dzień roboczy do 16:30 ET.",
+        "us-treasury": "Departament Skarbu USA publikuje co kwartał kursy walut do celów sprawozdawczych. Korzystają z nich agencje federalne, a firmy często także w sprawozdawczości w USA."
+      },
+      "frequency": {
+        "daily": "publikowane w każdy dzień roboczy",
+        "monthly": "jeden kurs na miesiąc",
+        "quarterly": "jeden kurs na kwartał"
+      },
+      "listDate": "Tabela {bank} z {date}",
+      "code": "Waluta",
+      "perUnit": "{base} za 1 jednostkę",
+      "quoted": "Jak opublikowano",
+      "quotedPerBase": "{value} {code} = 1 {base}",
+      "quotedPerUnits": "{units} {code} = {value} {base}",
+      "source": "Źródło: {publisher}",
+      "crossNote": "Kurs krzyżowy przez {currency}, z tabeli {bank}.",
+      "unavailable": "Nie udało się teraz pobrać kursów {bank}. Spróbuj później albo sprawdź je na stronie {publisher}.",
+      "fallback": "Na dzień {day} nie ma tabeli {bank}, więc obowiązuje tabela z {date}.",
+      "latestOnly": "{bank} udostępnia w danych tylko bieżącą tabelę, więc nie możemy tu pokazać wcześniejszych dni.",
+      "vatRule": "{country}: na potrzeby VAT fakturę w walucie obcej przelicza się po kursie {bank} z ostatniej tabeli opublikowanej przed dniem powstania obowiązku podatkowego ({rule}).",
+      "noVatRule": "Prawo podatkowe kraju {country} nie wiąże przeliczenia na potrzeby VAT wyłącznie z tą tabelą. Sprawdź, jaki kurs akceptuje Twój urząd skarbowy, zanim użyjesz go na fakturze.",
+      "how": {
+        "per_unit": "{bank} podaje, ile {currency} kosztuje jedna jednostka (lub 100 jednostek) każdej waluty. Tabela pokazuje tę wartość tak, jak ją opublikowano, i w przeliczeniu na 1 jednostkę.",
+        "per_base": "{bank} podaje, ile jednostek każdej waluty można kupić za 1 {currency}. Tabela pokazuje tę wartość tak, jak ją opublikowano, i w przeliczeniu na {currency} za 1 jednostkę.",
+        "cross": "Parę bez {currency} przeliczamy przez {currency} (kurs krzyżowy). Właśnie tak łączy się kursy z tabeli jednego banku.",
+        "cache": "Kursy pochodzą bezpośrednio z oficjalnego źródła danych {bank}. Wcześniejsza tabela nigdy się nie zmienia, a bieżąca jest odświeżana co godzinę."
+      }
+    },
+    "regimes": {
+      "common": {
+        "validFor": "Dane za rok podatkowy {year}.",
+        "disclaimer": "Wynik to przybliżone oszacowanie według przepisów kraju {country} dla typowej sytuacji. Nie zastąpi miejscowego księgowego ani doradcy podatkowego i pomija inne dochody, ulgi i szczególne przypadki. Zanim na nim oprzesz decyzję, sprawdź oficjalne źródła poniżej.",
+        "sources": "Oficjalne źródła",
+        "yes": "Tak",
+        "no": "Nie",
+        "months": "{n, plural, one {# miesiąc} few {# miesiące} many {# miesięcy} other {# miesiąca}}"
+      },
+      "it-forfettario": {
+        "name": "Kalkulator włoskiego regime forfettario",
+        "title": "Kalkulator regime forfettario 2026 (Włochy): podatek zastępczy 15% lub 5%",
+        "description": "Oblicz podatek we włoskim regime forfettario na 2026 rok: współczynnik rentowności według działalności, składki INPS, stawka 15% lub 5% na start oraz limity 85 000 € i 100 000 €.",
+        "lead": "Włoski system ryczałtowy dla jednoosobowych firm: płacisz jeden podatek zastępczy od stałej części przychodu zamiast podatku dochodowego od faktycznego zysku. Wpisz przychód i rodzaj działalności, aby zobaczyć podatek na 2026 rok.",
+        "fields": {
+          "revenue": "Przychód otrzymany w roku",
+          "activity": "Rodzaj działalności",
+          "contributions": "Składki społeczne zapłacone w roku (INPS)",
+          "startup": "Nowa firma (rok rozpoczęcia i cztery kolejne lata)"
+        },
+        "options": {
+          "activity": {
+            "trade": "Przemysł spożywczy, handel, zakwaterowanie i gastronomia (40%)",
+            "streetOther": "Handel uliczny i targowy towarami nieżywnościowymi (54%)",
+            "intermediaries": "Pośrednicy handlowi i agenci (62%)",
+            "construction": "Budownictwo i nieruchomości (86%)",
+            "professional": "Usługi zawodowe, naukowe, techniczne, finansowe, edukacyjne i zdrowotne (78%)",
+            "other": "Inna działalność (67%)"
+          }
+        },
+        "lines": {
+          "grossIncome": "Dochód według współczynnika",
+          "taxableIncome": "Dochód do opodatkowania po składkach",
+          "tax": "Podatek zastępczy"
+        },
+        "warnings": {
+          "exitNextYear": "Przychód powyżej 85 000 €: system przestaje obowiązywać od przyszłego roku.",
+          "exitNow": "Przychód powyżej 100 000 €: system przestaje obowiązywać już w tym roku, a od chwili przekroczenia limitu obowiązuje zwykły VAT i podatek dochodowy."
+        },
+        "how": [
+          "Przychód mnoży się przez współczynnik rentowności Twojej działalności (kod ATECO). Wynik to Twój dochód; faktycznych kosztów się nie odlicza.",
+          "Od tego dochodu odlicza się składki społeczne zapłacone w roku. Podatek zastępczy zastępuje podatek dochodowy, regionalne i gminne dopłaty oraz IRAP.",
+          "Stawka wynosi 15%. W roku rozpoczęcia działalności i w czterech kolejnych latach wynosi 5%, jeśli w poprzednich trzech latach nie prowadziłeś podobnej działalności, a nowa nie jest kontynuacją wcześniejszej pracy.",
+          "Możesz przystąpić, jeśli przychód w poprzednim roku wyniósł najwyżej 85 000 €. Faktury wystawia się bez VAT, z odpowiednią adnotacją."
+        ]
+      },
+      "fr-micro": {
+        "name": "Kalkulator francuskiego micro-entrepreneur",
+        "title": "Kalkulator micro-entrepreneur 2026 (Francja): składki i podatek dochodowy",
+        "description": "Oszacuj składki społeczne i podatek dochodowy francuskiego micro-entrepreneur na 2026 rok: sprzedaż, usługi lub wolne zawody, versement libératoire albo ryczałtowe odliczenie kosztów oraz limity obrotu.",
+        "lead": "Francuski system micro-entrepreneur: składki społeczne to stała część obrotu, a podatek dochodowy to albo stała część obrotu (versement libératoire), albo zwykła skala podatkowa od obrotu po ryczałtowym odliczeniu kosztów.",
+        "fields": {
+          "revenue": "Obrót w roku",
+          "activity": "Rodzaj działalności",
+          "liberatoire": "Versement libératoire (podatek dochodowy płacony razem ze składkami)"
+        },
+        "options": {
+          "activity": {
+            "sales": "Sprzedaż towarów, jedzenie na miejscu, zakwaterowanie",
+            "services": "Usługi handlowe i rzemieślnicze (BIC)",
+            "liberal": "Wolne zawody (BNC, system ogólny)",
+            "cipav": "Regulowane wolne zawody (CIPAV)"
+          }
+        },
+        "lines": {
+          "social": "Składki społeczne",
+          "liberatoire": "Podatek dochodowy (versement libératoire)",
+          "total": "Razem do zapłaty",
+          "allowance": "Ryczałtowe odliczenie kosztów",
+          "taxableIncome": "Dochód wpisywany do zeznania podatkowego"
+        },
+        "warnings": {
+          "overThreshold": "Obrót powyżej limitu micro dla tej działalności: jeśli zostanie powyżej przez dwa lata z rzędu, system micro się kończy."
+        },
+        "how": [
+          "Składki społeczne to obrót × stawka Twojej działalności: 12,3% dla sprzedaży, 21,2% dla usług handlowych i rzemieślniczych, 25,6% dla wolnych zawodów w systemie ogólnym i 23,2% dla ubezpieczonych w CIPAV.",
+          "Bez versement libératoire odlicza się ryczałtowe koszty (71%, 50% lub 34%, co najmniej 305 €), a resztę opodatkowuje się razem z innymi dochodami gospodarstwa domowego według skali progresywnej.",
+          "Z versement libératoire podatek dochodowy wynosi 1%, 1,7% lub 2,2% obrotu i płaci się go razem ze składkami. Można z niego skorzystać tylko wtedy, gdy dochód do opodatkowania gospodarstwa domowego sprzed dwóch lat był niższy niż ustalony limit.",
+          "Limity na 2026 rok: 203 100 € dla sprzedaży i zakwaterowania, 83 600 € dla usług. Niewielka składka na szkolenia (CFP) i podatki lokalne nie są uwzględnione."
+        ]
+      },
+      "pt-simplificado": {
+        "name": "Kalkulator portugalskiego regime simplificado",
+        "title": "Kalkulator regime simplificado 2026 (Portugalia): dochód wg współczynnika",
+        "description": "Oblicz dochód do opodatkowania w portugalskim regime simplificado dla kategorii B: współczynniki 0,15, 0,75 i 0,35, obniżka na start i limit 200 000 €.",
+        "lead": "W portugalskim systemie uproszczonym jednoosobowe firmy płacą podatek od stałej części przychodu. Wpisz przychód i rodzaj działalności, aby zobaczyć dochód, który trafia do zeznania IRS.",
+        "fields": {
+          "revenue": "Przychód w roku",
+          "activity": "Rodzaj działalności",
+          "start": "Rok działalności"
+        },
+        "options": {
+          "activity": {
+            "sales": "Sprzedaż towarów, restauracje i hotele (0,15)",
+            "professions": "Zawody z tabeli do art. 151 (0,75)",
+            "services": "Inne usługi (0,35)"
+          },
+          "start": {
+            "none": "Trzeci rok lub później",
+            "first": "Pierwszy rok (współczynnik −50%)",
+            "second": "Drugi rok (współczynnik −25%)"
+          }
+        },
+        "lines": {
+          "taxableIncome": "Dochód do opodatkowania (kategoria B)"
+        },
+        "warnings": {
+          "overThreshold": "Przychód powyżej 200 000 €: system uproszczony jest przeznaczony dla przychodów do tej kwoty, a jej przekroczenie może oznaczać przejście na pełną księgowość. Sprawdź art. 28 kodeksu IRS."
+        },
+        "how": [
+          "Dochód do opodatkowania to przychód × współczynnik działalności (art. 31 CIRS): 0,15 dla sprzedaży, gastronomii i hotelarstwa, 0,75 dla zawodów z tabeli do art. 151, 0,35 dla innych usług.",
+          "W pierwszym i drugim roku działalności współczynniki 0,75 i 0,35 obniża się o 50% i 25%, jeśli w tych latach nie masz dochodów z pracy ani emerytury i nie zakończyłeś działalności mniej niż pięć lat wcześniej.",
+          "Przy współczynnikach 0,75 i 0,35 15% przychodu musi być pokryte wydatkami lub odliczeniami w portalu e-fatura; brakującą kwotę dolicza się do dochodu do opodatkowania. Kalkulator zakłada, że braku nie ma.",
+          "Dochód jest potem opodatkowany według progresywnej skali IRS razem z innymi dochodami gospodarstwa domowego, czego ten kalkulator nie liczy."
+        ]
+      },
+      "pl-ryczalt": {
+        "name": "Kalkulator ryczałtu",
+        "title": "Kalkulator ryczałtu 2026 (Polska): podatek i składka zdrowotna",
+        "description": "Oblicz ryczałt od przychodów ewidencjonowanych na 2026 rok: stawka według rodzaju działalności, próg składki zdrowotnej i odliczenie 50% jej kwoty, składki ZUS i limit przychodów.",
+        "lead": "Ryczałt od przychodów ewidencjonowanych to stała stawka od przychodu, bez odliczania kosztów. Wpisz roczny przychód i stawkę dla swojej działalności, aby zobaczyć podatek i składkę zdrowotną na 2026 rok.",
+        "fields": {
+          "revenue": "Przychód w roku",
+          "rate": "Stawka dla Twojej działalności",
+          "social": "Zapłacone składki społeczne (ZUS)"
+        },
+        "options": {
+          "rate": {
+            "2": "2% – sprzedaż własnych produktów rolnych",
+            "3": "3% – handel, gastronomia (poza alkoholem)",
+            "10": "10% – sprzedaż praw do nieruchomości",
+            "12": "12% – usługi IT",
+            "14": "14% – usługi zdrowotne, architektoniczne i inżynierskie",
+            "15": "15% – niektóre usługi, np. reklama, badanie rynku",
+            "17": "17% – niektóre wolne zawody",
+            "8_5": "8,5% (12,5% powyżej 100 000 zł) – najem i inne usługi",
+            "5_5": "5,5% – produkcja i budownictwo"
+          }
+        },
+        "lines": {
+          "health": "Składka zdrowotna za rok",
+          "taxBase": "Przychód po odliczeniach",
+          "tax": "Ryczałt"
+        },
+        "warnings": {
+          "overLimit": "Przychód powyżej limitu (2 000 000 €): w przyszłym roku nie możesz rozliczać się ryczałtem."
+        },
+        "how": [
+          "Podatek to przychód × stawka dla działalności. Kosztów się nie odlicza, ale odlicza się zapłacone składki społeczne ZUS i 50% zapłaconej składki zdrowotnej.",
+          "Składka zdrowotna w 2026 roku to stała kwota miesięczna zależna od rocznego przychodu: 498,35 zł przy przychodzie do 60 000 zł, 830,58 zł do 300 000 zł i 1495,04 zł powyżej. Kalkulator liczy 12 miesięcy.",
+          "Przy stawce 8,5% przychód powyżej 100 000 zł w roku jest opodatkowany stawką 12,5%; kalkulator rozkłada to proporcjonalnie na podstawę po odliczeniach.",
+          "Z ryczałtu możesz korzystać, jeśli przychód w poprzednim roku nie przekroczył 2 000 000 € (8 517 200 zł na 2026 rok). Stawkę wyznacza kod PKWiU każdej działalności; sprawdź swój, zanim oprzesz się na wyniku."
+        ]
+      },
+      "hu-kata": {
+        "name": "Kalkulator węgierskiego KATA",
+        "title": "Kalkulator KATA 2026 (Węgry): podatek zryczałtowany i 40% ponad limit",
+        "description": "Oblicz węgierski podatek KATA na 2026 rok: 50 000 HUF miesięcznie, roczny limit 18 mln HUF proporcjonalnie do liczby miesięcy i podatek 40% od przychodu ponad limit.",
+        "lead": "Węgierski podatek zryczałtowany dla małych jednoosobowych firm: stała kwota miesięczna pokrywa podatek dochodowy i składki. Wpisz przychód i liczbę miesięcy w KATA, aby zobaczyć, ile zapłacisz w 2026 roku.",
+        "fields": {
+          "revenue": "Przychód w roku",
+          "months": "Miesiące w KATA"
+        },
+        "lines": {
+          "flat": "Podatek zryczałtowany",
+          "cap": "Limit przychodu dla tych miesięcy",
+          "special": "Podatek od przychodu ponad limit",
+          "total": "Razem za rok"
+        },
+        "warnings": {
+          "overCap": "Przychód ponad limit: od nadwyżki należy się 40% podatku, płatne do 25 lutego następnego roku."
+        },
+        "how": [
+          "Podatek zryczałtowany wynosi 50 000 HUF za każdy rozpoczęty miesiąc w KATA. Miesiące spędzone w całości na zasiłku chorobowym, świadczeniach rodzicielskich lub z zawieszoną działalnością są wolne, jeśli nie było w nich przychodu.",
+          "Roczny limit przychodu to 18 mln HUF albo 1,5 mln HUF za każdy miesiąc w KATA, jeśli był to mniej niż cały rok. Przychód ponad limit jest opodatkowany stawką 40%.",
+          "Z KATA mogą korzystać tylko osoby prowadzące działalność w pełnym wymiarze i tylko przy sprzedaży osobom prywatnym: przychód od firmy lub innego płatnika kończy KATA od dnia poprzedzającego jego otrzymanie.",
+          "Po 30 listopada 2026 nikt nie może już przystąpić. Od 2027 roku zastąpi go nowa ustawa, a osoby już rozliczające się w KATA mogą w nim zostać; przed planowaniem 2027 roku sprawdź nowe zasady."
+        ]
+      },
+      "ro-micro": {
+        "name": "Kalkulator rumuńskiego podatku mikroprzedsiębiorstw",
+        "title": "Kalkulator podatku mikroprzedsiębiorstw 2026 (Rumunia): 1% przychodu",
+        "description": "Oblicz rumuński podatek dochodowy mikroprzedsiębiorstw na 2026 rok: jedna stawka 1% przychodu, dla spółek z przychodem do 100 000 €.",
+        "lead": "Rumuńskie mikroprzedsiębiorstwa płacą podatek od przychodu zamiast od zysku. Od 2026 roku obowiązuje jedna stawka 1%. Wpisz przychód za rok, aby zobaczyć podatek.",
+        "fields": {
+          "revenue": "Przychód w roku"
+        },
+        "lines": {
+          "tax": "Podatek mikroprzedsiębiorstw"
+        },
+        "how": [
+          "Podatek wynosi 1% przychodu podlegającego opodatkowaniu w danym roku i jest płacony kwartalnie.",
+          "Spółka może korzystać z tego systemu, jeśli jej przychód w poprzednim roku wyniósł najwyżej 100 000 €, w przeliczeniu po kursie BNR na koniec tego roku, i spełnia pozostałe warunki (co najmniej jeden pracownik, udziały właścicieli w innych mikroprzedsiębiorstwach).",
+          "Jeśli w trakcie roku przychód przekroczy 100 000 €, spółka od tego kwartału przechodzi na podatek od zysku.",
+          "Dywidendy wypłacane właścicielom są opodatkowane osobno i nie wchodzą do tego wyliczenia."
+        ]
+      },
+      "at-basispauschalierung": {
+        "name": "Kalkulator austriackiej Basispauschalierung",
+        "title": "Kalkulator Basispauschalierung 2026 (Austria): koszty ryczałtowe 15% lub 6%",
+        "description": "Oblicz zysk w austriackiej Basispauschalierung na 2026 rok: koszty ryczałtowe 15% (maks. 63 000 €) lub 6% (maks. 25 200 €), koszty odliczane dodatkowo i limit 420 000 €.",
+        "lead": "Austria pozwala małym firmom odliczyć stałą część obrotu jako koszty zamiast ewidencjonować każdy wydatek. Wpisz obrót i rodzaj działalności, aby zobaczyć zysk do zeznania podatkowego za 2026 rok.",
+        "fields": {
+          "revenue": "Obrót w roku (bez VAT)",
+          "activity": "Rodzaj działalności",
+          "goods": "Towary, materiały i wynagrodzenia",
+          "social": "Zapłacone ubezpieczenie społeczne (SVS)"
+        },
+        "options": {
+          "activity": {
+            "general": "Większość działalności (15%, najwyżej 63 000 €)",
+            "reduced": "Doradztwo, pisanie, wykłady, nauczanie (6%, najwyżej 25 200 €)"
+          }
+        },
+        "lines": {
+          "flat": "Koszty ryczałtowe",
+          "profit": "Zysk"
+        },
+        "warnings": {
+          "overLimit": "Obrót powyżej 420 000 €: ryczałt nie jest dostępny, jeśli był to obrót z poprzedniego roku."
+        },
+        "how": [
+          "Koszty ryczałtowe to 15% obrotu, najwyżej 63 000 €. Przy doradztwie, pisaniu, wykładach, pracy naukowej, nauczaniu i podobnej działalności oraz dla wspólników pełniących funkcję członka zarządu jest to 6%, najwyżej 25 200 €.",
+          "Zakup towarów i materiałów, wynagrodzenia i ubezpieczenie społeczne odlicza się dodatkowo do kwoty ryczałtowej; wszystkie inne koszty są nią pokryte.",
+          "Ryczałt jest dostępny, jeśli obrót w poprzednim roku wyniósł najwyżej 420 000 €. Po rezygnacji nie można do niego wrócić przez pięć lat.",
+          "Zysk jest potem opodatkowany według progresywnej skali podatku dochodowego; ulga od zysku i inne odliczenia nie są tu uwzględnione."
+        ]
+      },
+      "gb-trading-allowance": {
+        "name": "Kalkulator brytyjskiego trading allowance",
+        "title": "Kalkulator trading allowance 2026/27 (Wielka Brytania): 1000 £ czy koszty",
+        "description": "Sprawdź, czy brytyjski trading allowance w wysokości 1000 £, czy faktyczne koszty dają niższy zysk do opodatkowania i czy w ogóle musisz zgłaszać niewielkie przychody z działalności.",
+        "lead": "W Wielkiej Brytanii pierwsze 1000 £ przychodu z działalności w roku jest wolne od podatku. Powyżej tej kwoty odliczasz albo 1000 £, albo faktyczne koszty. Wpisz przychód i koszty, aby zobaczyć, co wychodzi korzystniej.",
+        "fields": {
+          "revenue": "Przychód brutto z działalności w roku podatkowym",
+          "expenses": "Koszty do odliczenia"
+        },
+        "lines": {
+          "withAllowance": "Zysk z odliczeniem 1000 £",
+          "withExpenses": "Zysk z faktycznymi kosztami",
+          "best": "Niższy zysk do opodatkowania"
+        },
+        "warnings": {
+          "noReport": "Przychód do 1000 £: nie musisz zgłaszać go do HMRC ani składać za niego zeznania.",
+          "useAllowance": "Trading allowance daje niższy zysk.",
+          "useExpenses": "Faktyczne koszty dają niższy zysk."
+        },
+        "how": [
+          "Przychodu brutto z działalności do 1000 £ w roku podatkowym (od 6 kwietnia do 5 kwietnia) nie trzeba zgłaszać i nie jest on opodatkowany.",
+          "Powyżej 1000 £ rejestrujesz się w Self Assessment i wybierasz: odliczasz 1000 £ albo faktyczne koszty, nie jedno i drugie.",
+          "Jeśli koszty są wyższe niż przychód, faktyczne koszty mogą dać stratę do rozliczenia; trading allowance tego nie umożliwia.",
+          "Trading allowance nie dotyczy przychodów z własnej spółki kapitałowej lub osobowej ani od Twojego pracodawcy lub pracodawcy małżonka. Income Tax i National Insurance od zysku nie są tu liczone."
+        ]
+      }
+    }
   }
 }

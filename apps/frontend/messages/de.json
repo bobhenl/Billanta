@@ -9328,7 +9328,7 @@
         },
         "fx": {
           "name": "ČNB-Wechselkursrechner",
-          "title": "ČNB-Wechselkurse und Währungsrechner",
+          "title": "Wechselkurse der Tschechischen Nationalbank (ČNB) und Währungsrechner",
           "description": "Aktuelle Wechselkurse der Tschechischen Nationalbank (ČNB) und Umrechnung zwischen zwei beliebigen Währungen der Liste, einschließlich CZK, für Rechnungen in Fremdwährung.",
           "lead": "Die ČNB veröffentlicht die Kurse an jedem Arbeitstag nach 14:30 Uhr. Für die tschechische USt. werden Fremdwährungsrechnungen mit diesen Kursen umgerechnet.",
           "keywords": "čnb wechselkurs czk eur usd währung umrechnen fremdwährung rechnung",
@@ -16530,5 +16530,315 @@
     "notSubmit": "Es sendet keine Rechnungen an eine staatliche E-Rechnungs-Plattform und meldet sie nicht an die Steuerbehörde.",
     "notAdvice": "Es ersetzt keine Steuerberatung. Die Regeln auf dieser Seite sind eine Zusammenfassung.",
     "ctaDemo": "Demo als Firma in {country} ausprobieren"
+  },
+  "countryTools": {
+    "badge": "Land: {country}",
+    "euroArea": "Euroraum",
+    "checked": "Zahlen und Quellen zuletzt geprüft am {date}.",
+    "index": {
+      "title": "Tools nach Land",
+      "lead": "Die Regeln sind in jedem Land anders. Jedes dieser Tools folgt dem Recht eines Landes oder der Kursliste einer Zentralbank und nennt sie oben auf der Seite."
+    },
+    "rates": {
+      "name": "{bank}-Wechselkurse",
+      "title": "{bank}-Wechselkurse und {currency}-Rechner ({country})",
+      "description": {
+        "daily": "Offizielle Wechselkurse von {publisher} in {currency} für jeden Arbeitstag, auch für zurückliegende Tage, mit einem Rechner zwischen zwei beliebigen Währungen der Liste.",
+        "monthly": "Offizielle Monatskurse von {publisher} in {currency}, mit einem Rechner zwischen zwei beliebigen Währungen der Liste.",
+        "quarterly": "Offizielle Quartalskurse von {publisher} gegenüber {currency}, mit einem Rechner zwischen zwei beliebigen Währungen der Liste."
+      },
+      "sources": {
+        "ecb": "Die Europäische Zentralbank veröffentlicht an jedem Arbeitstag gegen 16:00 Uhr MEZ Referenzkurse des Euro. Viele Unternehmen im Euroraum rechnen damit Rechnungen in Fremdwährung um.",
+        "nbp": "Die Narodowy Bank Polski veröffentlicht an jedem polnischen Arbeitstag gegen Mittag die Tabelle A der Durchschnittskurse. Für die polnische Umsatzsteuer werden Fremdwährungsrechnungen mit der Tabelle des Arbeitstags vor der Steuerentstehung umgerechnet.",
+        "mnb": "Die Magyar Nemzeti Bank veröffentlicht an jedem ungarischen Arbeitstag ihre offiziellen Forint-Kurse. Einige Währungen werden je 100 Einheiten notiert.",
+        "bnr": "Die Banca Națională a României veröffentlicht an jedem Bankarbeitstag gegen 13:00 Uhr ihre Referenzkurse. Für die rumänische Umsatzsteuer werden Fremdwährungsrechnungen meist mit dem Kurs umgerechnet, der am Bankarbeitstag vor der Steuerentstehung veröffentlicht wurde.",
+        "riksbank": "Die Sveriges Riksbank veröffentlicht an jedem schwedischen Bankarbeitstag tägliche Mittelkurse der schwedischen Krone.",
+        "nationalbanken": "Die Danmarks Nationalbank veröffentlicht an jedem dänischen Bankarbeitstag Kurse der dänischen Krone, notiert je 100 Einheiten der Fremdwährung.",
+        "norges-bank": "Die Norges Bank veröffentlicht an jedem norwegischen Bankarbeitstag Wechselkurse der norwegischen Krone. Einige Währungen werden je 100 Einheiten notiert.",
+        "hmrc": "HM Revenue & Customs veröffentlicht für jeden Monat einen Kurs, mit dem Unternehmen im Vereinigten Königreich Fremdwährungsbeträge für Zoll und Umsatzsteuer umrechnen dürfen.",
+        "rba": "Die Reserve Bank of Australia veröffentlicht an jedem Geschäftstag um 16 Uhr Sydney-Zeit Richtkurse des australischen Dollars.",
+        "bank-of-canada": "Die Bank of Canada veröffentlicht an jedem Geschäftstag bis 16:30 Uhr ET einen einzigen Tagesdurchschnittskurs für jede Währung gegenüber dem kanadischen Dollar.",
+        "us-treasury": "Das U.S. Treasury veröffentlicht jedes Quartal Umrechnungskurse für die Berichterstattung. Bundesbehörden verwenden sie, Unternehmen oft auch für ihre Berichte in den USA."
+      },
+      "frequency": {
+        "daily": "an jedem Arbeitstag veröffentlicht",
+        "monthly": "ein Kurs für den Monat",
+        "quarterly": "ein Kurs für das Quartal"
+      },
+      "listDate": "{bank}-Kursliste vom {date}",
+      "code": "Währung",
+      "perUnit": "{base} pro 1 Einheit",
+      "quoted": "Wie veröffentlicht",
+      "quotedPerBase": "{value} {code} = 1 {base}",
+      "quotedPerUnits": "{units} {code} = {value} {base}",
+      "source": "Quelle: {publisher}",
+      "crossNote": "Kreuzkurs über {currency}, aus der {bank}-Kursliste.",
+      "unavailable": "Die {bank}-Kurse konnten gerade nicht geladen werden. Versuchen Sie es später erneut oder sehen Sie auf der Website von {publisher} nach.",
+      "fallback": "Für den {day} gibt es keine {bank}-Kursliste, daher gilt die Kursliste vom {date}.",
+      "latestOnly": "{bank} stellt nur die aktuelle Kursliste als Daten bereit, daher können frühere Tage hier nicht angezeigt werden.",
+      "vatRule": "{country}: Für die Umsatzsteuer wird eine Rechnung in Fremdwährung mit dem {bank}-Kurs aus der letzten Kursliste vor der Steuerentstehung umgerechnet ({rule}).",
+      "noVatRule": "Das Steuerrecht in {country} bindet die Umrechnung für die Umsatzsteuer nicht allein an diese Kursliste. Prüfen Sie, welchen Kurs Ihr Finanzamt akzeptiert, bevor Sie ihn für eine Rechnung verwenden.",
+      "how": {
+        "per_unit": "{bank} gibt an, wie viele {currency} eine Einheit (oder 100 Einheiten) jeder Währung kostet. Die Tabelle zeigt diesen Wert wie veröffentlicht und umgerechnet auf 1 Einheit.",
+        "per_base": "{bank} gibt an, wie viele Einheiten jeder Währung man für 1 {currency} bekommt. Die Tabelle zeigt diesen Wert wie veröffentlicht und umgerechnet als {currency} pro 1 Einheit.",
+        "cross": "Ein Paar ohne {currency} wird über {currency} umgerechnet (Kreuzkurs). So kombiniert man die Kursliste einer einzelnen Bank richtig.",
+        "cache": "Die Kurse kommen direkt aus dem offiziellen Datenfeed von {bank}. Eine frühere Kursliste ändert sich nie, die aktuelle wird stündlich aktualisiert."
+      }
+    },
+    "regimes": {
+      "common": {
+        "validFor": "Zahlen für das Steuerjahr {year}.",
+        "disclaimer": "Das Ergebnis ist eine grobe Schätzung nach den Regeln in {country} für einen typischen Fall. Es ersetzt keinen Buchhalter oder Steuerberater vor Ort und lässt andere Einkünfte, Freibeträge und Sonderfälle außer Acht. Prüfen Sie die offiziellen Quellen unten, bevor Sie sich darauf verlassen.",
+        "sources": "Offizielle Quellen",
+        "yes": "Ja",
+        "no": "Nein",
+        "months": "{n, plural, one {# Monat} other {# Monate}}"
+      },
+      "it-forfettario": {
+        "name": "Rechner für den italienischen Regime forfettario",
+        "title": "Regime-forfettario-Rechner 2026 (Italien): 15 % oder 5 % Ersatzsteuer",
+        "description": "Berechnen Sie die Steuer im italienischen Regime forfettario für 2026: Rentabilitätskoeffizient je Tätigkeit, INPS-Beiträge, 15 % oder 5 % Gründungssatz und die Grenzen von 85.000 € und 100.000 €.",
+        "lead": "Italiens Pauschalregelung für Einzelunternehmer: Sie zahlen eine Ersatzsteuer auf einen festen Anteil Ihrer Einnahmen statt Einkommensteuer auf den tatsächlichen Gewinn. Geben Sie Einnahmen und Tätigkeit ein, um die Steuer für 2026 zu sehen.",
+        "fields": {
+          "revenue": "Im Jahr erhaltene Einnahmen",
+          "activity": "Tätigkeit",
+          "contributions": "Im Jahr gezahlte Sozialbeiträge (INPS)",
+          "startup": "Neues Unternehmen (Gründungsjahr und die vier folgenden Jahre)"
+        },
+        "options": {
+          "activity": {
+            "trade": "Nahrungs- und Getränkeindustrie, Handel, Beherbergung und Gastronomie (40 %)",
+            "streetOther": "Straßen- und Markthandel mit Non-Food-Waren (54 %)",
+            "intermediaries": "Handelsvermittler und Handelsvertreter (62 %)",
+            "construction": "Bau und Immobilien (86 %)",
+            "professional": "Freiberufliche, wissenschaftliche, technische, Finanz-, Bildungs- und Gesundheitsdienstleistungen (78 %)",
+            "other": "Sonstige Tätigkeiten (67 %)"
+          }
+        },
+        "lines": {
+          "grossIncome": "Einkommen nach Koeffizient",
+          "taxableIncome": "Steuerpflichtiges Einkommen nach Beiträgen",
+          "tax": "Ersatzsteuer"
+        },
+        "warnings": {
+          "exitNextYear": "Einnahmen über 85.000 €: Die Regelung endet ab dem nächsten Jahr.",
+          "exitNow": "Einnahmen über 100.000 €: Die Regelung endet schon in diesem Jahr, und ab Überschreiten der Grenze gelten die normale Mehrwertsteuer und Einkommensteuer."
+        },
+        "how": [
+          "Die Einnahmen werden mit dem Rentabilitätskoeffizienten Ihrer Tätigkeit (ATECO-Code) multipliziert. Das Ergebnis ist Ihr Einkommen; tatsächliche Kosten werden nicht abgezogen.",
+          "Von diesem Einkommen werden die im Jahr gezahlten Sozialbeiträge abgezogen. Die Ersatzsteuer ersetzt die Einkommensteuer, die regionalen und kommunalen Zuschläge und die IRAP.",
+          "Der Satz beträgt 15 %. Im Gründungsjahr und in den vier folgenden Jahren beträgt er 5 %, wenn Sie in den drei Vorjahren keine ähnliche Tätigkeit ausgeübt haben und die neue keine Fortsetzung einer früheren Beschäftigung ist.",
+          "Sie können teilnehmen, wenn Ihre Einnahmen im Vorjahr höchstens 85.000 € betrugen. Rechnungen enthalten keine Mehrwertsteuer und weisen mit einem Vermerk darauf hin."
+        ]
+      },
+      "fr-micro": {
+        "name": "Rechner für französische Micro-entrepreneurs",
+        "title": "Micro-entrepreneur-Rechner 2026 (Frankreich): Beiträge und Einkommensteuer",
+        "description": "Schätzen Sie Sozialbeiträge und Einkommensteuer als französischer Micro-entrepreneur für 2026: Verkauf, Dienstleistungen oder freie Berufe, versement libératoire oder Kostenpauschale und die Umsatzgrenzen.",
+        "lead": "Die französische Micro-entrepreneur-Regelung: Die Sozialbeiträge sind ein fester Anteil des Umsatzes. Die Einkommensteuer ist entweder ebenfalls ein fester Anteil des Umsatzes (versement libératoire) oder wird nach dem normalen Tarif auf den Umsatz nach Abzug einer Kostenpauschale berechnet.",
+        "fields": {
+          "revenue": "Umsatz im Jahr",
+          "activity": "Tätigkeit",
+          "liberatoire": "Versement libératoire (Einkommensteuer zusammen mit den Beiträgen zahlen)"
+        },
+        "options": {
+          "activity": {
+            "sales": "Verkauf von Waren, Speisen zum Verzehr vor Ort, Beherbergung",
+            "services": "Gewerbliche und handwerkliche Dienstleistungen (BIC)",
+            "liberal": "Freie Berufe (BNC, allgemeines System)",
+            "cipav": "Reglementierte freie Berufe (CIPAV)"
+          }
+        },
+        "lines": {
+          "social": "Sozialbeiträge",
+          "liberatoire": "Einkommensteuer (versement libératoire)",
+          "total": "Insgesamt zu zahlen",
+          "allowance": "Kostenpauschale",
+          "taxableIncome": "Einkommen für Ihre Steuererklärung"
+        },
+        "warnings": {
+          "overThreshold": "Umsatz über der Micro-Grenze für diese Tätigkeit: Bleibt er zwei Jahre in Folge darüber, endet die Micro-Regelung."
+        },
+        "how": [
+          "Die Sozialbeiträge sind Umsatz × Satz Ihrer Tätigkeit: 12,3 % für Verkauf, 21,2 % für gewerbliche und handwerkliche Dienstleistungen, 25,6 % für freie Berufe im allgemeinen System und 23,2 % für Versicherte der CIPAV.",
+          "Ohne versement libératoire wird eine Kostenpauschale abgezogen (71 %, 50 % oder 34 %, mindestens 305 €), und der Rest wird mit den übrigen Einkünften Ihres Haushalts nach dem progressiven Tarif besteuert.",
+          "Mit versement libératoire beträgt die Einkommensteuer 1 %, 1,7 % oder 2,2 % des Umsatzes und wird zusammen mit den Beiträgen gezahlt. Das ist nur möglich, wenn das steuerpflichtige Einkommen Ihres Haushalts zwei Jahre zuvor unter der festgelegten Grenze lag.",
+          "Grenzen für 2026: 203.100 € für Verkauf und Beherbergung, 83.600 € für Dienstleistungen. Der kleine Weiterbildungsbeitrag (CFP) und lokale Steuern sind nicht enthalten."
+        ]
+      },
+      "pt-simplificado": {
+        "name": "Rechner für das portugiesische Regime simplificado",
+        "title": "Regime-simplificado-Rechner 2026 (Portugal): Einkommen nach Koeffizient",
+        "description": "Berechnen Sie das steuerpflichtige Einkommen im portugiesischen Regime simplificado für Kategorie B: Koeffizienten 0,15, 0,75 und 0,35, die Ermäßigung für Gründer und die Grenze von 200.000 €.",
+        "lead": "Im vereinfachten Regime Portugals werden Einzelunternehmer auf einen festen Anteil ihrer Einnahmen besteuert. Geben Sie Einnahmen und Tätigkeit ein, um das Einkommen für Ihre IRS-Erklärung zu sehen.",
+        "fields": {
+          "revenue": "Einnahmen im Jahr",
+          "activity": "Tätigkeit",
+          "start": "Tätigkeitsjahr"
+        },
+        "options": {
+          "activity": {
+            "sales": "Verkauf von Waren, Restaurants und Hotels (0,15)",
+            "professions": "Berufe aus der Tabelle zu Art. 151 (0,75)",
+            "services": "Sonstige Dienstleistungen (0,35)"
+          },
+          "start": {
+            "none": "Drittes Jahr oder später",
+            "first": "Erstes Jahr (Koeffizient −50 %)",
+            "second": "Zweites Jahr (Koeffizient −25 %)"
+          }
+        },
+        "lines": {
+          "taxableIncome": "Steuerpflichtiges Einkommen (Kategorie B)"
+        },
+        "warnings": {
+          "overThreshold": "Einnahmen über 200.000 €: Das vereinfachte Regime ist für Einnahmen bis zu diesem Betrag gedacht, und wer darüber liegt, muss eventuell zur organisierten Buchführung wechseln. Prüfen Sie Art. 28 des IRS-Gesetzbuchs."
+        },
+        "how": [
+          "Das steuerpflichtige Einkommen ist Einnahmen × Koeffizient der Tätigkeit (Art. 31 CIRS): 0,15 für Verkauf und Gastgewerbe, 0,75 für die Berufe aus der Tabelle zu Art. 151, 0,35 für sonstige Dienstleistungen.",
+          "Im ersten und zweiten Tätigkeitsjahr werden die Koeffizienten 0,75 und 0,35 um 50 % bzw. 25 % gesenkt, wenn Sie in diesen Jahren keine Einkünfte aus Beschäftigung oder Rente haben und nicht vor weniger als fünf Jahren eine Tätigkeit beendet haben.",
+          "Bei den Koeffizienten 0,75 und 0,35 müssen 15 % der Einnahmen durch Ausgaben oder Abzüge im Portal e-fatura belegt sein; ein Fehlbetrag wird dem steuerpflichtigen Einkommen hinzugerechnet. Dieser Rechner geht davon aus, dass es keinen gibt.",
+          "Das Einkommen wird dann zusammen mit den übrigen Einkünften des Haushalts nach dem progressiven IRS-Tarif besteuert, was dieser Rechner nicht berechnet."
+        ]
+      },
+      "pl-ryczalt": {
+        "name": "Rechner für den polnischen Ryczałt",
+        "title": "Ryczałt-Rechner 2026 (Polen): Pauschalsteuer und Krankenversicherung",
+        "description": "Berechnen Sie den polnischen ryczałt od przychodów ewidencjonowanych für 2026: Satz je Tätigkeit, Stufe des Krankenversicherungsbeitrags und sein Abzug zu 50 %, Sozialbeiträge und die Grenze.",
+        "lead": "Polens Pauschalsteuer auf erfasste Einnahmen: ein fester Satz auf die Einnahmen, ohne Abzug von Kosten. Geben Sie Ihre Jahreseinnahmen und den Satz Ihrer Tätigkeit ein, um Steuer und Krankenversicherungsbeitrag für 2026 zu sehen.",
+        "fields": {
+          "revenue": "Einnahmen im Jahr",
+          "rate": "Satz für Ihre Tätigkeit",
+          "social": "Gezahlte Sozialbeiträge (ZUS)"
+        },
+        "options": {
+          "rate": {
+            "2": "2 % – Verkauf eigener landwirtschaftlicher Erzeugnisse",
+            "3": "3 % – Handel, Gastronomie (außer Alkohol)",
+            "10": "10 % – Verkauf von Immobilienrechten",
+            "12": "12 % – IT-Dienstleistungen",
+            "14": "14 % – Gesundheitsdienstleistungen, Architektur, Ingenieurwesen",
+            "15": "15 % – einige Dienstleistungen, z. B. Werbung, Marktforschung",
+            "17": "17 % – einige freie Berufe",
+            "8_5": "8,5 % (12,5 % über 100.000 PLN) – Vermietung und sonstige Dienstleistungen",
+            "5_5": "5,5 % – Produktion und Bau"
+          }
+        },
+        "lines": {
+          "health": "Krankenversicherungsbeitrag für das Jahr",
+          "taxBase": "Einnahmen nach Abzügen",
+          "tax": "Pauschalsteuer"
+        },
+        "warnings": {
+          "overLimit": "Einnahmen über der Grenze (2.000.000 €): Der Ryczałt steht im nächsten Jahr nicht zur Verfügung."
+        },
+        "how": [
+          "Die Steuer ist Einnahmen × Satz der Tätigkeit. Kosten werden nicht abgezogen, wohl aber die an die ZUS gezahlten Sozialbeiträge und 50 % des gezahlten Krankenversicherungsbeitrags.",
+          "Der Krankenversicherungsbeitrag ist 2026 ein fester Monatsbetrag je nach Jahreseinnahmen: 498,35 PLN bis 60.000 PLN, 830,58 PLN bis 300.000 PLN und 1.495,04 PLN darüber. Der Rechner zählt 12 Monate.",
+          "Beim Satz von 8,5 % werden Einnahmen über 100.000 PLN im Jahr mit 12,5 % besteuert; der Rechner verteilt das anteilig auf die Bemessungsgrundlage nach Abzügen.",
+          "Der Ryczałt ist möglich, wenn die Einnahmen im Vorjahr höchstens 2.000.000 € betrugen (8.517.200 PLN für 2026). Der Satz richtet sich nach dem PKWiU-Code jeder Tätigkeit; prüfen Sie Ihren, bevor Sie sich darauf verlassen."
+        ]
+      },
+      "hu-kata": {
+        "name": "Rechner für die ungarische KATA",
+        "title": "KATA-Rechner 2026 (Ungarn): Pauschalsteuer und 40 % über der Grenze",
+        "description": "Berechnen Sie die ungarische KATA-Pauschalsteuer für 2026: 50.000 HUF im Monat, die Jahresgrenze von 18 Millionen HUF anteilig nach Monaten und die Steuer von 40 % auf Einnahmen darüber.",
+        "lead": "Ungarns Pauschalsteuer für kleine Einzelunternehmer: Ein fester Monatsbetrag deckt Einkommensteuer und Beiträge ab. Geben Sie Ihre Einnahmen und die Monate unter KATA ein, um zu sehen, was Sie 2026 zahlen.",
+        "fields": {
+          "revenue": "Einnahmen im Jahr",
+          "months": "Monate unter KATA"
+        },
+        "lines": {
+          "flat": "Pauschalsteuer",
+          "cap": "Einnahmengrenze für diese Monate",
+          "special": "Steuer auf Einnahmen über der Grenze",
+          "total": "Gesamt für das Jahr"
+        },
+        "warnings": {
+          "overCap": "Einnahmen über der Grenze: Auf den Überschuss sind 40 % Steuer fällig, bis zum 25. Februar des Folgejahres."
+        },
+        "how": [
+          "Die Pauschalsteuer beträgt 50.000 HUF für jeden angefangenen Monat unter KATA. Monate, die Sie ganz mit Krankengeld, Elternleistungen oder ruhendem Gewerbe verbringen, sind frei, wenn darin keine Einnahmen anfallen.",
+          "Die jährliche Einnahmengrenze beträgt 18 Millionen HUF oder 1,5 Millionen HUF je Monat unter KATA, wenn es weniger als das ganze Jahr war. Einnahmen darüber werden mit 40 % besteuert.",
+          "KATA können nur hauptberufliche Einzelunternehmer nutzen, und nur für Verkäufe an Privatpersonen: Einnahmen von einem Unternehmen oder einem anderen Zahler beenden KATA ab dem Tag vor ihrem Eingang.",
+          "Nach dem 30. November 2026 kann niemand mehr einsteigen. Ab 2027 ersetzt ein neues Gesetz die Regelung, und wer bereits unter KATA ist, kann bleiben; prüfen Sie die neuen Regeln, bevor Sie für 2027 planen."
+        ]
+      },
+      "ro-micro": {
+        "name": "Rechner für die rumänische Kleinstunternehmensteuer",
+        "title": "Kleinstunternehmensteuer-Rechner 2026 (Rumänien): 1 % der Einnahmen",
+        "description": "Berechnen Sie die rumänische Einkommensteuer für Kleinstunternehmen für 2026: ein einheitlicher Satz von 1 % der Einnahmen, für Gesellschaften mit Einnahmen bis 100.000 €.",
+        "lead": "Rumänische Kleinstunternehmen zahlen Steuer auf die Einnahmen statt auf den Gewinn. Ab 2026 gibt es einen einheitlichen Satz von 1 %. Geben Sie die Einnahmen des Jahres ein, um die Steuer zu sehen.",
+        "fields": {
+          "revenue": "Einnahmen im Jahr"
+        },
+        "lines": {
+          "tax": "Kleinstunternehmensteuer"
+        },
+        "how": [
+          "Die Steuer beträgt 1 % der steuerpflichtigen Einnahmen des Jahres und wird vierteljährlich gezahlt.",
+          "Eine Gesellschaft kann die Regelung nutzen, wenn ihre Einnahmen im Vorjahr höchstens 100.000 € betrugen, umgerechnet zum BNR-Kurs am Ende dieses Jahres, und sie die übrigen Bedingungen erfüllt (mindestens ein Beschäftigter, Anteile der Inhaber an anderen Kleinstunternehmen).",
+          "Steigen die Einnahmen im Laufe des Jahres über 100.000 €, wechselt die Gesellschaft ab diesem Quartal zur Gewinnsteuer.",
+          "An die Inhaber gezahlte Dividenden werden gesondert besteuert und sind nicht Teil dieser Berechnung."
+        ]
+      },
+      "at-basispauschalierung": {
+        "name": "Rechner für die österreichische Basispauschalierung",
+        "title": "Basispauschalierung-Rechner 2026 (Österreich): 15 % oder 6 % Pauschale",
+        "description": "Berechnen Sie den Gewinn mit der österreichischen Basispauschalierung für 2026: pauschale Betriebsausgaben von 15 % (max. 63.000 €) oder 6 % (max. 25.200 €), zusätzlich abziehbare Ausgaben und die Umsatzgrenze von 420.000 €.",
+        "lead": "In Österreich können kleine Betriebe einen pauschalen Anteil vom Umsatz als Betriebsausgaben abziehen, statt jede Ausgabe einzeln aufzuzeichnen. Geben Sie Umsatz und Tätigkeit ein, um den Gewinn für Ihre Einkommensteuererklärung 2026 zu sehen.",
+        "fields": {
+          "revenue": "Umsatz im Jahr (ohne USt)",
+          "activity": "Tätigkeit",
+          "goods": "Wareneinkauf, Material und Löhne",
+          "social": "Bezahlte Sozialversicherungsbeiträge (SVS)"
+        },
+        "options": {
+          "activity": {
+            "general": "Die meisten Betriebe (15 %, höchstens 63.000 €)",
+            "reduced": "Beratung, schriftstellerische, Vortrags- und Unterrichtstätigkeit (6 %, höchstens 25.200 €)"
+          }
+        },
+        "lines": {
+          "flat": "Pauschale Betriebsausgaben",
+          "profit": "Gewinn"
+        },
+        "warnings": {
+          "overLimit": "Umsatz über 420.000 €: Die Pauschalierung ist nicht möglich, wenn das der Umsatz des Vorjahres war."
+        },
+        "how": [
+          "Die pauschalen Betriebsausgaben betragen 15 % des Umsatzes, höchstens 63.000 €. Für beratende, schriftstellerische, vortragende, wissenschaftliche, unterrichtende und ähnliche Tätigkeiten sowie für Gesellschafter-Geschäftsführer sind es 6 %, höchstens 25.200 €.",
+          "Wareneinkauf und Material, Löhne und Sozialversicherungsbeiträge werden zusätzlich zur Pauschale abgezogen; alle anderen Betriebsausgaben sind damit abgegolten.",
+          "Die Pauschalierung ist möglich, wenn der Umsatz im Vorjahr höchstens 420.000 € betrug. Wer sie verlässt, kann fünf Jahre lang nicht zurückkehren.",
+          "Der Gewinn wird dann nach dem progressiven Einkommensteuertarif besteuert; der Gewinnfreibetrag und andere Abzüge sind hier nicht berücksichtigt."
+        ]
+      },
+      "gb-trading-allowance": {
+        "name": "Rechner für die britische Trading Allowance",
+        "title": "Trading-Allowance-Rechner 2026/27 (UK): 1.000 £ oder tatsächliche Ausgaben",
+        "description": "Prüfen Sie, ob die britische Trading Allowance von 1.000 £ oder Ihre tatsächlichen Ausgaben den niedrigeren steuerpflichtigen Gewinn ergeben und ob Sie kleine gewerbliche Einkünfte überhaupt melden müssen.",
+        "lead": "Im Vereinigten Königreich sind die ersten 1.000 £ gewerblicher Einkünfte im Jahr steuerfrei. Darüber ziehen Sie entweder 1.000 £ oder Ihre tatsächlichen Ausgaben ab. Geben Sie Einkünfte und Ausgaben ein, um zu sehen, was günstiger ist.",
+        "fields": {
+          "revenue": "Gewerbliche Bruttoeinkünfte im Steuerjahr",
+          "expenses": "Abziehbare Ausgaben"
+        },
+        "lines": {
+          "withAllowance": "Gewinn mit der Pauschale von 1.000 £",
+          "withExpenses": "Gewinn mit tatsächlichen Ausgaben",
+          "best": "Niedrigerer steuerpflichtiger Gewinn"
+        },
+        "warnings": {
+          "noReport": "Einkünfte von höchstens 1.000 £: Sie müssen sie HMRC nicht melden und keine Steuererklärung dafür abgeben.",
+          "useAllowance": "Die Trading Allowance ergibt den niedrigeren Gewinn.",
+          "useExpenses": "Ihre tatsächlichen Ausgaben ergeben den niedrigeren Gewinn."
+        },
+        "how": [
+          "Bis zu 1.000 £ gewerbliche Bruttoeinkünfte pro Steuerjahr (6. April bis 5. April) müssen nicht gemeldet werden und sind steuerfrei.",
+          "Über 1.000 £ melden Sie sich für Self Assessment an und wählen: Sie ziehen entweder die Pauschale von 1.000 £ oder Ihre tatsächlichen abziehbaren Ausgaben ab, nicht beides.",
+          "Sind die Ausgaben höher als die Einkünfte, kann der Abzug der tatsächlichen Ausgaben einen verrechenbaren Verlust ergeben; mit der Pauschale geht das nicht.",
+          "Die Pauschale gilt nicht für Einkünfte aus Ihrer eigenen Gesellschaft oder Personengesellschaft oder von Ihrem Arbeitgeber oder dem Arbeitgeber Ihres Ehepartners. Income Tax und National Insurance auf den Gewinn werden hier nicht berechnet."
+        ]
+      }
+    }
   }
 }

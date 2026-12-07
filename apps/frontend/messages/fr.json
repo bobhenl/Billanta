@@ -9328,7 +9328,7 @@
         },
         "fx": {
           "name": "Convertisseur de taux de la ČNB",
-          "title": "Taux de change de la ČNB et convertisseur de devises",
+          "title": "Taux de change de la Banque nationale tchèque (ČNB) et convertisseur de devises",
           "description": "Les taux de change du jour de la Banque nationale tchèque (ČNB) et la conversion entre deux devises de la liste, CZK comprise, pour les factures en devise étrangère.",
           "lead": "La ČNB publie ses taux chaque jour ouvré après 14h30. La TVA tchèque utilise ces taux pour convertir les factures en devise étrangère.",
           "keywords": "cnb taux de change czk eur usd convertir devise facture étrangère",
@@ -16530,5 +16530,315 @@
     "notSubmit": "Il n'envoie pas les factures à une plateforme publique de facturation électronique et ne les déclare pas au fisc.",
     "notAdvice": "Il ne remplace pas un comptable. Les règles de cette page sont un résumé, pas un conseil fiscal.",
     "ctaDemo": "Essayer la démo avec une société ({country})"
+  },
+  "countryTools": {
+    "badge": "Pays : {country}",
+    "euroArea": "Zone euro",
+    "checked": "Chiffres et sources vérifiés le {date}.",
+    "index": {
+      "title": "Outils par pays",
+      "lead": "Les règles changent d’un pays à l’autre. Chacun de ces outils suit le droit d’un seul pays ou la liste de taux d’une seule banque centrale, et l’indique en haut de la page."
+    },
+    "rates": {
+      "name": "Taux de change {bank}",
+      "title": "Taux de change {bank} et convertisseur {currency} ({country})",
+      "description": {
+        "daily": "Les taux de change officiels publiés par {publisher} en {currency} pour chaque jour ouvré, jours passés compris, avec un convertisseur entre deux devises de la liste.",
+        "monthly": "Les taux de change mensuels officiels publiés par {publisher} en {currency}, avec un convertisseur entre deux devises de la liste.",
+        "quarterly": "Les taux de change trimestriels officiels publiés par {publisher} par rapport à {currency}, avec un convertisseur entre deux devises de la liste."
+      },
+      "sources": {
+        "ecb": "La Banque centrale européenne publie les taux de référence de l’euro chaque jour ouvré vers 16h00 CET. De nombreuses entreprises de la zone euro les utilisent pour convertir leurs factures en devises.",
+        "nbp": "Narodowy Bank Polski publie le tableau A des cours moyens chaque jour ouvré polonais vers midi. Pour la TVA polonaise, les factures en devises sont converties au tableau du jour ouvré qui précède le fait générateur.",
+        "mnb": "Magyar Nemzeti Bank publie ses cours officiels du forint chaque jour ouvré hongrois. Certaines devises sont cotées pour 100 unités.",
+        "bnr": "Banca Națională a României publie ses cours de référence chaque jour bancaire vers 13h00. Pour la TVA roumaine, les factures en devises sont en général converties au cours publié le jour bancaire qui précède le fait générateur.",
+        "riksbank": "Sveriges Riksbank publie les cours moyens quotidiens de la couronne suédoise chaque jour bancaire suédois.",
+        "nationalbanken": "Danmarks Nationalbank publie les cours de la couronne danoise chaque jour bancaire danois, cotés pour 100 unités de devise étrangère.",
+        "norges-bank": "Norges Bank publie les taux de change de la couronne norvégienne chaque jour bancaire norvégien. Certaines devises sont cotées pour 100 unités.",
+        "hmrc": "HM Revenue & Customs publie un taux pour chaque mois, que les entreprises britanniques peuvent utiliser pour convertir des montants en devises pour la douane et la TVA.",
+        "rba": "La Reserve Bank of Australia publie des taux indicatifs du dollar australien à 16h00, heure de Sydney, chaque jour ouvré.",
+        "bank-of-canada": "La Banque du Canada publie chaque jour ouvré, au plus tard à 16h30 (heure de l’Est), un taux moyen quotidien unique pour chaque devise par rapport au dollar canadien.",
+        "us-treasury": "Le Trésor américain publie chaque trimestre des taux de change pour les déclarations. Les agences fédérales les utilisent, et les entreprises s’en servent souvent aussi pour leurs déclarations aux États-Unis."
+      },
+      "frequency": {
+        "daily": "publié chaque jour ouvré",
+        "monthly": "un taux pour le mois",
+        "quarterly": "un taux pour le trimestre"
+      },
+      "listDate": "Liste {bank} du {date}",
+      "code": "Devise",
+      "perUnit": "{base} pour 1 unité",
+      "quoted": "Tel que publié",
+      "quotedPerBase": "{value} {code} = 1 {base}",
+      "quotedPerUnits": "{units} {code} = {value} {base}",
+      "source": "Source : {publisher}",
+      "crossNote": "Taux croisé via {currency}, d’après la liste {bank}.",
+      "unavailable": "Impossible de charger les taux {bank} pour le moment. Réessayez plus tard ou consultez-les sur le site de {publisher}.",
+      "fallback": "Il n’y a pas de liste {bank} pour le {day}, c’est donc la liste du {date} qui s’applique.",
+      "latestOnly": "{bank} ne publie sous forme de données que la liste en vigueur, les jours passés ne peuvent donc pas être affichés ici.",
+      "vatRule": "{country} : pour la TVA, une facture en devise étrangère est convertie au taux {bank} de la dernière liste publiée avant le fait générateur ({rule}).",
+      "noVatRule": "Dans ce pays ({country}), la loi fiscale ne lie pas la conversion pour la TVA à cette seule liste. Vérifiez quel taux votre administration fiscale accepte avant de l’utiliser pour une facture.",
+      "how": {
+        "per_unit": "{bank} indique combien coûte en {currency} une unité (ou 100 unités) de chaque devise. Le tableau affiche ce chiffre tel que publié et recalculé pour 1 unité.",
+        "per_base": "{bank} indique combien d’unités de chaque devise on obtient pour 1 {currency}. Le tableau affiche ce chiffre tel que publié et recalculé en {currency} pour 1 unité.",
+        "cross": "Une paire sans {currency} est convertie via {currency} (taux croisé) : c’est ainsi que l’on combine les taux de la liste d’une seule banque.",
+        "cache": "Les taux proviennent directement du flux de données officiel {bank}. Une liste passée ne change jamais ; la liste en vigueur est actualisée toutes les heures."
+      }
+    },
+    "regimes": {
+      "common": {
+        "validFor": "Chiffres pour l’année fiscale {year}.",
+        "disclaimer": "Le résultat est une estimation approximative selon les règles du pays ({country}) pour un cas courant. Il ne remplace pas un expert-comptable ou un conseiller fiscal local et ne tient pas compte des autres revenus, abattements et cas particuliers. Vérifiez les sources officielles ci-dessous avant de vous y fier.",
+        "sources": "Sources officielles",
+        "yes": "Oui",
+        "no": "Non",
+        "months": "{n, plural, one {# mois} many {# mois} other {# mois}}"
+      },
+      "it-forfettario": {
+        "name": "Calculateur du forfettario italien",
+        "title": "Calculateur regime forfettario 2026 (Italie) : impôt de 15 % ou 5 %",
+        "description": "Calculez l’impôt du regime forfettario italien pour 2026 : coefficient de rentabilité selon l’activité, cotisations INPS, taux de 15 % ou taux de démarrage de 5 %, et plafonds de 85 000 € et 100 000 €.",
+        "lead": "Le régime forfaitaire italien pour les entrepreneurs individuels : vous payez un seul impôt de substitution sur une part fixe de vos recettes, au lieu de l’impôt sur le revenu sur le bénéfice réel. Saisissez vos recettes et votre activité pour voir l’impôt de 2026.",
+        "fields": {
+          "revenue": "Recettes encaissées dans l’année",
+          "activity": "Activité",
+          "contributions": "Cotisations sociales payées dans l’année (INPS)",
+          "startup": "Nouvelle activité (année de création et les quatre suivantes)"
+        },
+        "options": {
+          "activity": {
+            "trade": "Industrie alimentaire et des boissons, commerce, hébergement et restauration (40 %)",
+            "streetOther": "Commerce ambulant et sur les marchés de produits non alimentaires (54 %)",
+            "intermediaries": "Intermédiaires et agents commerciaux (62 %)",
+            "construction": "Construction et immobilier (86 %)",
+            "professional": "Services professionnels, scientifiques, techniques, financiers, d’enseignement et de santé (78 %)",
+            "other": "Autres activités (67 %)"
+          }
+        },
+        "lines": {
+          "grossIncome": "Revenu selon le coefficient",
+          "taxableIncome": "Revenu imposable après cotisations",
+          "tax": "Impôt de substitution"
+        },
+        "warnings": {
+          "exitNextYear": "Recettes supérieures à 85 000 € : le régime prend fin à partir de l’année prochaine.",
+          "exitNow": "Recettes supérieures à 100 000 € : le régime prend fin dès cette année, et la TVA et l’impôt sur le revenu ordinaires s’appliquent dès le dépassement du plafond."
+        },
+        "how": [
+          "Les recettes sont multipliées par le coefficient de rentabilité de votre activité (code ATECO). Le résultat est votre revenu ; les frais réels ne sont pas déduits.",
+          "Les cotisations sociales payées dans l’année sont déduites de ce revenu. L’impôt de substitution remplace l’impôt sur le revenu, les surtaxes régionales et communales et l’IRAP.",
+          "Le taux est de 15 %. L’année de création et les quatre suivantes, il est de 5 %, si vous n’avez pas exercé d’activité similaire au cours des trois années précédentes et si la nouvelle activité ne prolonge pas un ancien emploi.",
+          "Vous pouvez entrer dans le régime si vos recettes de l’année précédente ne dépassaient pas 85 000 €. Les factures sont sans TVA et le signalent par une mention."
+        ]
+      },
+      "fr-micro": {
+        "name": "Calculateur micro-entrepreneur",
+        "title": "Calculateur micro-entrepreneur 2026 (France) : cotisations et impôt",
+        "description": "Estimez les cotisations sociales et l’impôt sur le revenu d’un micro-entrepreneur en 2026 : vente, prestations de services ou professions libérales, versement libératoire ou abattement forfaitaire, et seuils de chiffre d’affaires.",
+        "lead": "Le régime du micro-entrepreneur : les cotisations sociales sont un pourcentage fixe du chiffre d’affaires, et l’impôt sur le revenu est soit un pourcentage fixe du chiffre d’affaires (versement libératoire), soit calculé au barème normal sur le chiffre d’affaires après un abattement forfaitaire.",
+        "fields": {
+          "revenue": "Chiffre d’affaires de l’année",
+          "activity": "Activité",
+          "liberatoire": "Versement libératoire (impôt sur le revenu payé avec les cotisations)"
+        },
+        "options": {
+          "activity": {
+            "sales": "Vente de marchandises, restauration sur place, hébergement",
+            "services": "Prestations de services commerciales et artisanales (BIC)",
+            "liberal": "Professions libérales (BNC, régime général)",
+            "cipav": "Professions libérales réglementées (CIPAV)"
+          }
+        },
+        "lines": {
+          "social": "Cotisations sociales",
+          "liberatoire": "Impôt sur le revenu (versement libératoire)",
+          "total": "Total à payer",
+          "allowance": "Abattement forfaitaire pour frais",
+          "taxableIncome": "Revenu à ajouter à votre déclaration de revenus"
+        },
+        "warnings": {
+          "overThreshold": "Chiffre d’affaires au-dessus du seuil micro pour cette activité : s’il reste au-dessus deux années de suite, le régime micro prend fin."
+        },
+        "how": [
+          "Les cotisations sociales correspondent au chiffre d’affaires × le taux de votre activité : 12,3 % pour la vente, 21,2 % pour les prestations commerciales et artisanales, 25,6 % pour les professions libérales du régime général et 23,2 % pour celles affiliées à la CIPAV.",
+          "Sans versement libératoire, un abattement forfaitaire pour frais est appliqué (71 %, 50 % ou 34 %, au minimum 305 €) et le reste est imposé au barème progressif avec les autres revenus de votre foyer.",
+          "Avec le versement libératoire, l’impôt sur le revenu est de 1 %, 1,7 % ou 2,2 % du chiffre d’affaires, payé avec les cotisations. Il n’est possible que si le revenu imposable de votre foyer d’il y a deux ans était inférieur au plafond fixé.",
+          "Seuils 2026 : 203 100 € pour la vente et l’hébergement, 83 600 € pour les services. La contribution à la formation professionnelle (CFP) et les éventuels impôts locaux ne sont pas inclus."
+        ]
+      },
+      "pt-simplificado": {
+        "name": "Calculateur du régime simplifié portugais",
+        "title": "Calculateur regime simplificado 2026 (Portugal) : revenu imposable",
+        "description": "Calculez le revenu imposable du regime simplificado portugais pour la catégorie B : coefficients 0,15, 0,75 et 0,35, réduction de démarrage et plafond de 200 000 €.",
+        "lead": "Dans le régime simplifié portugais, les entrepreneurs individuels sont imposés sur une part fixe de leurs recettes. Saisissez vos recettes et votre activité pour voir le revenu qui entre dans votre déclaration IRS.",
+        "fields": {
+          "revenue": "Recettes de l’année",
+          "activity": "Activité",
+          "start": "Année d’activité"
+        },
+        "options": {
+          "activity": {
+            "sales": "Vente de marchandises, restauration et hôtellerie (0,15)",
+            "professions": "Professions du tableau de l’art. 151 (0,75)",
+            "services": "Autres services (0,35)"
+          },
+          "start": {
+            "none": "Troisième année ou suivantes",
+            "first": "Première année (coefficient −50 %)",
+            "second": "Deuxième année (coefficient −25 %)"
+          }
+        },
+        "lines": {
+          "taxableIncome": "Revenu imposable (catégorie B)"
+        },
+        "warnings": {
+          "overThreshold": "Recettes supérieures à 200 000 € : le régime simplifié est prévu pour des recettes jusqu’à ce montant, et le dépasser peut vous faire passer à la comptabilité organisée. Vérifiez l’art. 28 du code de l’IRS."
+        },
+        "how": [
+          "Le revenu imposable correspond aux recettes × le coefficient de l’activité (CIRS art. 31) : 0,15 pour la vente et l’hôtellerie-restauration, 0,75 pour les professions du tableau de l’art. 151, 0,35 pour les autres services.",
+          "La première et la deuxième année d’activité, les coefficients 0,75 et 0,35 sont réduits de 50 % et 25 %, si vous n’avez ni salaire ni pension ces années-là et si vous n’avez pas cessé une activité moins de cinq ans auparavant.",
+          "Avec les coefficients 0,75 et 0,35, 15 % des recettes doivent être justifiés par des dépenses ou déductions sur le portail e-fatura ; tout écart est ajouté au revenu imposable. Ce calculateur suppose qu’il n’y en a pas.",
+          "Le revenu est ensuite imposé au barème progressif de l’IRS avec les autres revenus du foyer, ce que ce calculateur ne calcule pas."
+        ]
+      },
+      "pl-ryczalt": {
+        "name": "Calculateur ryczałt polonais",
+        "title": "Calculateur ryczałt 2026 (Pologne) : impôt forfaitaire et cotisation santé",
+        "description": "Calculez le ryczałt od przychodów ewidencjonowanych polonais pour 2026 : taux selon l’activité, tranche de la cotisation santé et sa déduction de 50 %, cotisations sociales et plafond.",
+        "lead": "L’impôt forfaitaire polonais sur les recettes enregistrées : un taux fixe sur les recettes, sans déduction des frais. Saisissez vos recettes annuelles et le taux de votre activité pour voir l’impôt et la cotisation santé de 2026.",
+        "fields": {
+          "revenue": "Recettes de l’année",
+          "rate": "Taux de votre activité",
+          "social": "Cotisations sociales payées (ZUS)"
+        },
+        "options": {
+          "rate": {
+            "2": "2 % – vente de produits de sa propre exploitation agricole",
+            "3": "3 % – commerce, restauration (hors alcool)",
+            "10": "10 % – vente de droits immobiliers",
+            "12": "12 % – services informatiques",
+            "14": "14 % – services de santé, architecture, ingénierie",
+            "15": "15 % – certains services, par ex. publicité, études de marché",
+            "17": "17 % – certaines professions libérales",
+            "8_5": "8,5 % (12,5 % au-delà de 100 000 PLN) – location et autres services",
+            "5_5": "5,5 % – production et construction"
+          }
+        },
+        "lines": {
+          "health": "Cotisation santé de l’année",
+          "taxBase": "Recettes après déductions",
+          "tax": "Impôt forfaitaire"
+        },
+        "warnings": {
+          "overLimit": "Recettes au-dessus du plafond (2 000 000 €) : le ryczałt n’est pas possible l’année prochaine."
+        },
+        "how": [
+          "L’impôt correspond aux recettes × le taux de l’activité. Les frais ne sont pas déduits, mais les cotisations sociales versées à la ZUS et 50 % de la cotisation santé versée le sont.",
+          "En 2026, la cotisation santé est un montant mensuel fixe selon les recettes annuelles : 498,35 PLN jusqu’à 60 000 PLN, 830,58 PLN jusqu’à 300 000 PLN et 1 495,04 PLN au-delà. Le calculateur compte 12 mois.",
+          "Au taux de 8,5 %, les recettes au-delà de 100 000 PLN par an sont imposées à 12,5 % ; le calculateur répartit cela proportionnellement sur la base après déductions.",
+          "Le ryczałt est possible si les recettes de l’année précédente ne dépassaient pas 2 000 000 € (8 517 200 PLN pour 2026). Le taux dépend du code PKWiU de chaque activité ; vérifiez le vôtre avant de vous fier au résultat."
+        ]
+      },
+      "hu-kata": {
+        "name": "Calculateur KATA hongrois",
+        "title": "Calculateur KATA 2026 (Hongrie) : impôt forfaitaire et taxe de 40 %",
+        "description": "Calculez l’impôt forfaitaire hongrois KATA pour 2026 : 50 000 HUF par mois, le plafond annuel de 18 millions de HUF au prorata des mois et la taxe de 40 % sur les recettes au-delà.",
+        "lead": "L’impôt forfaitaire hongrois pour les petits entrepreneurs individuels : un montant mensuel fixe couvre l’impôt sur le revenu et les cotisations. Saisissez vos recettes et vos mois sous KATA pour voir ce que vous payez en 2026.",
+        "fields": {
+          "revenue": "Recettes de l’année",
+          "months": "Mois sous KATA"
+        },
+        "lines": {
+          "flat": "Impôt forfaitaire",
+          "cap": "Plafond de recettes pour ces mois",
+          "special": "Taxe sur les recettes au-delà du plafond",
+          "total": "Total de l’année"
+        },
+        "warnings": {
+          "overCap": "Recettes au-dessus du plafond : une taxe de 40 % est due sur l’excédent, au plus tard le 25 février de l’année suivante."
+        },
+        "how": [
+          "L’impôt forfaitaire est de 50 000 HUF pour chaque mois commencé sous KATA. Les mois passés entièrement en arrêt maladie, en congé parental indemnisé ou avec l’activité suspendue sont gratuits, s’il n’y a aucune recette ces mois-là.",
+          "Le plafond annuel de recettes est de 18 millions de HUF, ou de 1,5 million de HUF par mois sous KATA si la période a duré moins d’une année entière. Les recettes au-delà sont imposées à 40 %.",
+          "Seuls les entrepreneurs individuels à temps plein peuvent utiliser la KATA, et seulement pour des ventes à des particuliers : une recette venant d’une entreprise ou d’un autre payeur met fin à la KATA dès la veille de sa réception.",
+          "Plus personne ne peut entrer dans le régime après le 30 novembre 2026. À partir de 2027, une nouvelle loi le remplace, et ceux qui sont déjà sous KATA peuvent y rester ; vérifiez les nouvelles règles avant de faire des plans pour 2027."
+        ]
+      },
+      "ro-micro": {
+        "name": "Calculateur de l’impôt des micro-entreprises roumaines",
+        "title": "Calculateur impôt micro-entreprise 2026 (Roumanie) : 1 % des revenus",
+        "description": "Calculez l’impôt roumain sur le revenu des micro-entreprises pour 2026 : un taux unique de 1 % des revenus, pour les sociétés dont les revenus ne dépassent pas 100 000 €.",
+        "lead": "En Roumanie, les micro-entreprises paient un impôt sur leurs revenus au lieu de leur bénéfice. À partir de 2026, il n’y a qu’un seul taux, de 1 %. Saisissez les revenus de l’année pour voir l’impôt.",
+        "fields": {
+          "revenue": "Revenus de l’année"
+        },
+        "lines": {
+          "tax": "Impôt des micro-entreprises"
+        },
+        "how": [
+          "L’impôt est de 1 % des revenus imposables de l’année, payé chaque trimestre.",
+          "Une société peut utiliser ce régime si ses revenus de l’année précédente ne dépassaient pas 100 000 €, convertis au cours de la BNR de fin d’année, et si elle remplit les autres conditions (au moins un salarié, participations des associés dans d’autres micro-entreprises).",
+          "Si les revenus dépassent 100 000 € en cours d’année, la société passe à l’impôt sur les bénéfices à partir de ce trimestre.",
+          "Les dividendes versés aux associés sont imposés à part et ne font pas partie de ce calcul."
+        ]
+      },
+      "at-basispauschalierung": {
+        "name": "Calculateur des frais forfaitaires autrichiens",
+        "title": "Basispauschalierung 2026 (Autriche) : frais forfaitaires de 15 % ou 6 %",
+        "description": "Calculez le bénéfice selon la Basispauschalierung autrichienne pour 2026 : frais forfaitaires de 15 % (max. 63 000 €) ou 6 % (max. 25 200 €), frais déduits en plus et plafond de 420 000 €.",
+        "lead": "L’Autriche permet aux petites entreprises de déduire une part fixe du chiffre d’affaires comme frais, au lieu d’enregistrer chaque dépense. Saisissez votre chiffre d’affaires et votre activité pour voir le bénéfice qui entre dans votre déclaration d’impôt sur le revenu 2026.",
+        "fields": {
+          "revenue": "Chiffre d’affaires de l’année (hors TVA)",
+          "activity": "Activité",
+          "goods": "Marchandises, matériaux et salaires",
+          "social": "Assurance sociale payée (SVS)"
+        },
+        "options": {
+          "activity": {
+            "general": "La plupart des activités (15 %, au plus 63 000 €)",
+            "reduced": "Conseil, écriture, conférences, enseignement (6 %, au plus 25 200 €)"
+          }
+        },
+        "lines": {
+          "flat": "Frais forfaitaires",
+          "profit": "Bénéfice"
+        },
+        "warnings": {
+          "overLimit": "Chiffre d’affaires supérieur à 420 000 € : le forfait n’est pas possible si c’était le chiffre d’affaires de l’année précédente."
+        },
+        "how": [
+          "Les frais forfaitaires sont de 15 % du chiffre d’affaires, au plus 63 000 €. Pour le conseil, l’écriture, les conférences, les activités scientifiques, l’enseignement et les activités similaires, ainsi que pour les gérants associés, ils sont de 6 %, au plus 25 200 €.",
+          "Les achats de marchandises et de matériaux, les salaires et l’assurance sociale sont déduits en plus du forfait ; tous les autres frais sont couverts par celui-ci.",
+          "Le forfait est possible si le chiffre d’affaires de l’année précédente ne dépassait pas 420 000 €. Une fois sorti du forfait, vous ne pouvez pas y revenir pendant cinq ans.",
+          "Le bénéfice est ensuite imposé au barème progressif de l’impôt sur le revenu ; l’abattement sur le bénéfice et les autres déductions ne sont pas inclus ici."
+        ]
+      },
+      "gb-trading-allowance": {
+        "name": "Calculateur trading allowance (Royaume-Uni)",
+        "title": "Trading allowance 2026/27 (Royaume-Uni) : 1 000 £ ou frais réels",
+        "description": "Vérifiez si la trading allowance britannique de 1 000 £ ou vos frais réels donnent le bénéfice imposable le plus bas, et si vous devez même déclarer de petits revenus d’activité.",
+        "lead": "Au Royaume-Uni, les premières 1 000 £ de revenus d’activité par an sont exonérées d’impôt. Au-delà, vous déduisez soit 1 000 £, soit vos frais réels. Saisissez vos revenus et vos frais pour voir l’option la plus avantageuse.",
+        "fields": {
+          "revenue": "Revenus bruts d’activité de l’année fiscale",
+          "expenses": "Frais déductibles"
+        },
+        "lines": {
+          "withAllowance": "Bénéfice avec l’abattement de 1 000 £",
+          "withExpenses": "Bénéfice avec les frais réels",
+          "best": "Bénéfice imposable le plus bas"
+        },
+        "warnings": {
+          "noReport": "Revenus de 1 000 £ ou moins : vous n’avez pas à les signaler au HMRC ni à remplir de déclaration.",
+          "useAllowance": "La trading allowance donne le bénéfice le plus bas.",
+          "useExpenses": "Vos frais réels donnent le bénéfice le plus bas."
+        },
+        "how": [
+          "Jusqu’à 1 000 £ de revenus bruts d’activité par année fiscale (du 6 avril au 5 avril), il n’y a rien à déclarer et pas d’impôt.",
+          "Au-delà de 1 000 £, vous vous inscrivez au Self Assessment et choisissez : déduire l’abattement de 1 000 £ ou vos frais déductibles réels, pas les deux.",
+          "Si les frais dépassent les revenus, les frais réels peuvent donner une perte à imputer ; l’abattement, non.",
+          "L’abattement ne s’applique pas aux revenus de votre propre société ou de votre partnership, ni à ceux de votre employeur ou de l’employeur de votre conjoint. L’Income Tax et la National Insurance sur le bénéfice ne sont pas calculées ici."
+        ]
+      }
+    }
   }
 }

@@ -3,6 +3,8 @@ import { getTranslations } from 'next-intl/server';
 import { NewsletterSignup } from '@/components/newsletter-signup';
 import { CzOnlyNotice, HowList, InvoiceCta, RelatedTools, SignupCta, ToolDisclaimer, ToolHeader, ToolNote } from '@/components/public-tools/parts';
 import { ToolTabs } from '@/components/public-tools/tool-tabs';
+import { CountryBadge } from '@/components/public-tools/country-badge';
+import { CALCULATOR_COUNTRY } from '@/lib/country-tools';
 import { glossaryLinker } from '@/components/glossary-linker';
 import { getCalculator, isPublishedIn } from '@/lib/public-tools';
 import { toolPageMetadata } from '@/lib/public-tool-meta';
@@ -83,7 +85,15 @@ export async function CalculatorPage({
     <section className="container py-6 sm:py-12">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(webPageLd(locale, path, 'WebPage', t(`${k}.title`), t(`${k}.description`)))} />
       <ToolTabs kind="calculators" current={slug} />
-      <ToolHeader hubHref="/calculators" hubLabel={t('menu.calculators')} name={t(`${k}.name`)} title={t(`${k}.title`)} lead={link(t(`${k}.lead`))} icon={c.icon} />
+      <ToolHeader
+        hubHref="/calculators"
+        hubLabel={t('menu.calculators')}
+        name={t(`${k}.name`)}
+        title={t(`${k}.title`)}
+        lead={link(t(`${k}.lead`))}
+        icon={c.icon}
+        badge={CALCULATOR_COUNTRY[slug] && <CountryBadge country={CALCULATOR_COUNTRY[slug]} />}
+      />
       <div className="mt-6 sm:mt-8">{children}</div>
       {ctaFirst && <div className="mt-8">{ctaBox}</div>}
       <div className="mt-6">

@@ -9181,7 +9181,7 @@
           "name": "Loont de forfaitaire belasting?",
           "title": "Loont de Tsjechische forfaitaire belasting? Vergeleken met forfaitaire en werkelijke kosten",
           "description": "Vergelijk de Tsjechische forfaitaire belasting (paušální daň) met het gewone regime met forfaitaire of werkelijke kosten. Belasting en premies per optie, kinderkortingen en een duidelijk advies.",
-          "lead": "Vul je jaarinkomsten in en, als je wilt, je werkelijke kosten. We vergelijken de forfaitaire belasting met forfaitaire en werkelijke kosten en laten zien wat het goedkoopst uitkomt.",
+          "lead": "Vul je jaarinkomsten in en, als je wilt, je werkelijke kosten. We vergelijken de Tsjechische forfaitaire belasting met forfaitaire en werkelijke kosten en laten zien wat het goedkoopst uitkomt.",
           "keywords": "forfaitaire belasting paušální daň schijf zelfstandige tsjechië forfaitaire kosten werkelijke kosten vergelijking",
           "fields": {
             "year": "Jaar",
@@ -9328,9 +9328,9 @@
         },
         "fx": {
           "name": "ČNB-wisselkoersen omrekenen",
-          "title": "ČNB-wisselkoersen en valuta-omrekenaar",
+          "title": "Wisselkoersen van de Tsjechische Nationale Bank (ČNB) en valuta-omrekenaar",
           "description": "De wisselkoersen van vandaag van de Tsjechische Nationale Bank (ČNB) en omrekenen tussen twee willekeurige valuta’s op de lijst, CZK inbegrepen, voor facturen in vreemde valuta.",
-          "lead": "De ČNB publiceert de koersen elke werkdag na 14:30. Voor de Tsjechische btw worden facturen in vreemde valuta met deze koersen omgerekend.",
+          "lead": "De Tsjechische Nationale Bank (ČNB) publiceert de koersen elke werkdag na 14:30. Voor de Tsjechische btw worden facturen in vreemde valuta met deze koersen omgerekend.",
           "keywords": "čnb wisselkoers czk eur usd valuta omrekenen buitenlandse factuur",
           "listDate": "ČNB-koerslijst van {date}",
           "unavailable": "We konden de ČNB-koersen nu niet laden. Probeer het later opnieuw of zoek ze op de website van de ČNB op.",
@@ -16530,5 +16530,315 @@
     "notSubmit": "Het stuurt geen facturen naar een overheidsplatform voor e-facturen en meldt ze niet aan de belastingdienst.",
     "notAdvice": "Het vervangt geen boekhouder. De regels op deze pagina zijn een samenvatting, geen belastingadvies.",
     "ctaDemo": "Probeer de demo als bedrijf in {country}"
+  },
+  "countryTools": {
+    "badge": "Land: {country}",
+    "euroArea": "Eurozone",
+    "checked": "Cijfers en bronnen voor het laatst gecontroleerd op {date}.",
+    "index": {
+      "title": "Tools per land",
+      "lead": "De regels verschillen per land. Elke tool volgt de wet van één land of de koerslijst van één centrale bank, en vermeldt bovenaan de pagina welke."
+    },
+    "rates": {
+      "name": "Wisselkoersen {bank}",
+      "title": "Wisselkoersen {bank} en {currency}-omrekenaar ({country})",
+      "description": {
+        "daily": "Officiële wisselkoersen van {publisher} in {currency} voor elke werkdag, ook voor eerdere dagen, met een omrekenaar tussen twee willekeurige valuta’s op de lijst.",
+        "monthly": "Officiële maandkoersen van {publisher} in {currency}, met een omrekenaar tussen twee willekeurige valuta’s op de lijst.",
+        "quarterly": "Officiële kwartaalkoersen van {publisher} ten opzichte van de {currency}, met een omrekenaar tussen twee willekeurige valuta’s op de lijst."
+      },
+      "sources": {
+        "ecb": "De Europese Centrale Bank publiceert elke werkdag rond 16:00 uur MET de referentiekoersen van de euro. Veel bedrijven in de eurozone gebruiken ze om facturen in vreemde valuta om te rekenen.",
+        "nbp": "Narodowy Bank Polski publiceert elke Poolse werkdag rond het middaguur tabel A met gemiddelde koersen. Voor de Poolse btw worden facturen in vreemde valuta omgerekend met de tabel van de werkdag vóór het belastbare feit.",
+        "mnb": "Magyar Nemzeti Bank publiceert elke Hongaarse werkdag de officiële koersen van de forint. Sommige valuta’s worden per 100 eenheden genoteerd.",
+        "bnr": "Banca Națională a României publiceert elke bankwerkdag rond 13:00 uur haar referentiekoersen. Voor de Roemeense btw worden facturen in vreemde valuta meestal omgerekend tegen de koers van de bankwerkdag vóór het belastbare feit.",
+        "riksbank": "Sveriges Riksbank publiceert elke Zweedse bankwerkdag de middenkoersen van de Zweedse kroon.",
+        "nationalbanken": "Danmarks Nationalbank publiceert elke Deense bankwerkdag de koersen van de Deense kroon, genoteerd per 100 eenheden van de vreemde valuta.",
+        "norges-bank": "Norges Bank publiceert elke Noorse bankwerkdag de wisselkoersen van de Noorse kroon. Sommige valuta’s worden per 100 eenheden genoteerd.",
+        "hmrc": "HM Revenue & Customs publiceert voor elke maand een koers, waarmee Britse bedrijven bedragen in vreemde valuta mogen omrekenen voor douane en btw.",
+        "rba": "De Reserve Bank of Australia publiceert elke werkdag om 16:00 uur Sydney-tijd indicatieve koersen voor de Australische dollar.",
+        "bank-of-canada": "De Bank of Canada publiceert elke werkdag uiterlijk om 16:30 uur ET één gemiddelde dagkoers per valuta ten opzichte van de Canadese dollar.",
+        "us-treasury": "Het Amerikaanse ministerie van Financiën (U.S. Treasury) publiceert elk kwartaal wisselkoersen voor rapportage. Federale instanties gebruiken ze; bedrijven gebruiken ze vaak ook voor Amerikaanse rapportages."
+      },
+      "frequency": {
+        "daily": "elke werkdag gepubliceerd",
+        "monthly": "één koers per maand",
+        "quarterly": "één koers per kwartaal"
+      },
+      "listDate": "Koerslijst {bank} van {date}",
+      "code": "Valuta",
+      "perUnit": "{base} per 1 eenheid",
+      "quoted": "Zoals gepubliceerd",
+      "quotedPerBase": "{value} {code} = 1 {base}",
+      "quotedPerUnits": "{units} {code} = {value} {base}",
+      "source": "Bron: {publisher}",
+      "crossNote": "Kruiskoers via {currency}, uit de koerslijst van {bank}.",
+      "unavailable": "We konden de koersen van {bank} nu niet laden. Probeer het later opnieuw of zoek ze op de website van {publisher} op.",
+      "fallback": "Er is geen koerslijst van {bank} voor {day}, dus geldt de lijst van {date}.",
+      "latestOnly": "{bank} publiceert als data alleen de actuele lijst, dus eerdere dagen kunnen we hier niet tonen.",
+      "vatRule": "{country}: voor de btw wordt een factuur in vreemde valuta omgerekend tegen de koers van {bank} uit de laatste lijst die vóór het belastbare feit is gepubliceerd ({rule}).",
+      "noVatRule": "De belastingwet in {country} koppelt de omrekening voor de btw niet alleen aan deze lijst. Ga na welke koers je belastingdienst accepteert voordat je hem voor een factuur gebruikt.",
+      "how": {
+        "per_unit": "{bank} noteert hoeveel {currency} één eenheid (of 100 eenheden) van elke valuta kost. De tabel toont dat bedrag zoals gepubliceerd en omgerekend per 1 eenheid.",
+        "per_base": "{bank} noteert hoeveel eenheden van elke valuta je voor één {currency} krijgt. De tabel toont dat bedrag zoals gepubliceerd en omgerekend naar {currency} per 1 eenheid.",
+        "cross": "Een paar zonder {currency} wordt via de {currency} omgerekend (kruiskoers). Zo is de koerslijst van één bank bedoeld om te combineren.",
+        "cache": "De koersen komen rechtstreeks uit de officiële datafeed van {bank}. Een eerdere lijst verandert nooit; de actuele wordt elk uur ververst."
+      }
+    },
+    "regimes": {
+      "common": {
+        "validFor": "Cijfers voor belastingjaar {year}.",
+        "disclaimer": "Het resultaat is een ruwe schatting volgens de regels van {country} voor een gewoon geval. Het vervangt geen lokale boekhouder of belastingadviseur, en laat andere inkomsten, aftrekposten en bijzondere gevallen buiten beschouwing. Controleer de officiële bronnen hieronder voordat je erop vertrouwt.",
+        "sources": "Officiële bronnen",
+        "yes": "Ja",
+        "no": "Nee",
+        "months": "{n, plural, one {# maand} other {# maanden}}"
+      },
+      "it-forfettario": {
+        "name": "Calculator Italiaans forfettario",
+        "title": "Regime forfettario 2026 (Italië): 15 % of 5 % vervangende belasting",
+        "description": "Bereken de belasting in het Italiaanse regime forfettario voor 2026: rendementscoëfficiënt per activiteit, INPS-premies, 15 % of het startertarief van 5 % en de grenzen van €85.000 en €100.000.",
+        "lead": "Het Italiaanse forfaitaire regime voor eenmanszaken: je betaalt één vervangende belasting over een vast deel van je omzet in plaats van inkomstenbelasting over de werkelijke winst. Vul je omzet en activiteit in en zie de belasting voor 2026.",
+        "fields": {
+          "revenue": "Ontvangen omzet in het jaar",
+          "activity": "Activiteit",
+          "contributions": "Betaalde sociale premies in het jaar (INPS)",
+          "startup": "Nieuw bedrijf (startjaar en de vier jaren daarna)"
+        },
+        "options": {
+          "activity": {
+            "trade": "Voedings- en drankenindustrie, handel, logies en horeca (40 %)",
+            "streetOther": "Straat- en markthandel in non-food (54 %)",
+            "intermediaries": "Handelsbemiddelaars en agenten (62 %)",
+            "construction": "Bouw en vastgoed (86 %)",
+            "professional": "Professionele, wetenschappelijke, technische, financiële, onderwijs- en zorgdiensten (78 %)",
+            "other": "Overige activiteiten (67 %)"
+          }
+        },
+        "lines": {
+          "grossIncome": "Inkomen volgens coëfficiënt",
+          "taxableIncome": "Belastbaar inkomen na premies",
+          "tax": "Vervangende belasting"
+        },
+        "warnings": {
+          "exitNextYear": "Omzet boven €85.000: het regime stopt vanaf volgend jaar.",
+          "exitNow": "Omzet boven €100.000: het regime stopt al dit jaar, en de gewone btw en inkomstenbelasting gelden vanaf het moment dat de grens wordt overschreden."
+        },
+        "how": [
+          "De omzet wordt vermenigvuldigd met de rendementscoëfficiënt van je activiteit (ATECO-code). De uitkomst is je inkomen; werkelijke kosten worden niet afgetrokken.",
+          "De sociale premies die je in het jaar hebt betaald, gaan van dat inkomen af. De vervangende belasting komt in de plaats van de inkomstenbelasting, de regionale en gemeentelijke opslagen en de IRAP.",
+          "Het tarief is 15 %. In het startjaar van het bedrijf en de vier jaren daarna is het 5 %, als je de drie jaar ervoor geen vergelijkbaar bedrijf had en het nieuwe bedrijf geen voortzetting is van een eerdere baan.",
+          "Je kunt instappen als je omzet in het vorige jaar hoogstens €85.000 was. Facturen hebben geen btw en vermelden dat met een opmerking."
+        ]
+      },
+      "fr-micro": {
+        "name": "Calculator Franse micro-entrepreneur",
+        "title": "Micro-entrepreneur 2026 (Frankrijk): premies en inkomstenbelasting",
+        "description": "Schat de sociale premies en inkomstenbelasting van een Franse micro-entrepreneur voor 2026: verkoop, diensten of vrije beroepen, versement libératoire of de forfaitaire aftrek, en de omzetgrenzen.",
+        "lead": "Het Franse micro-entrepreneurregime: de sociale premies zijn een vast deel van de omzet, en de inkomstenbelasting is óf een vast deel van de omzet (versement libératoire) óf het gewone tarief over de omzet na een forfaitaire aftrek.",
+        "fields": {
+          "revenue": "Omzet over het jaar",
+          "activity": "Activiteit",
+          "liberatoire": "Versement libératoire (inkomstenbelasting samen met de premies betalen)"
+        },
+        "options": {
+          "activity": {
+            "sales": "Verkoop van goederen, eten ter plaatse, logies",
+            "services": "Commerciële en ambachtelijke diensten (BIC)",
+            "liberal": "Vrije beroepen (BNC, algemeen stelsel)",
+            "cipav": "Gereglementeerde vrije beroepen (CIPAV)"
+          }
+        },
+        "lines": {
+          "social": "Sociale premies",
+          "liberatoire": "Inkomstenbelasting (versement libératoire)",
+          "total": "Totaal te betalen",
+          "allowance": "Forfaitaire kostenaftrek",
+          "taxableIncome": "Inkomen in je belastingaangifte"
+        },
+        "warnings": {
+          "overThreshold": "Omzet boven de microgrens voor deze activiteit: blijft hij twee jaar op rij erboven, dan stopt het microregime."
+        },
+        "how": [
+          "Sociale premies zijn omzet × het tarief van je activiteit: 12,3 % voor verkoop, 21,2 % voor commerciële en ambachtelijke diensten, 25,6 % voor vrije beroepen in het algemene stelsel en 23,2 % voor wie bij CIPAV verzekerd is.",
+          "Zonder versement libératoire gaat er een forfaitaire kostenaftrek af (71 %, 50 % of 34 %, minstens €305) en wordt de rest samen met de andere inkomsten van je huishouden belast volgens het progressieve tarief.",
+          "Met versement libératoire is de inkomstenbelasting 1 %, 1,7 % of 2,2 % van de omzet, betaald samen met de premies. Dat kan alleen als het belastbaar inkomen van je huishouden twee jaar eerder onder de vastgestelde grens lag.",
+          "Grenzen voor 2026: €203.100 voor verkoop en logies, €83.600 voor diensten. De kleine opleidingsbijdrage (CFP) en eventuele lokale belastingen zijn niet meegerekend."
+        ]
+      },
+      "pt-simplificado": {
+        "name": "Calculator Portugees regime simplificado",
+        "title": "Regime simplificado 2026 (Portugal): belastbaar inkomen berekenen",
+        "description": "Bereken het belastbaar inkomen in het Portugese regime simplificado voor categorie B: coëfficiënten 0,15, 0,75 en 0,35, de startersverlaging en de grens van €200.000.",
+        "lead": "In het Portugese vereenvoudigde regime worden eenmanszaken belast over een vast deel van hun omzet. Vul je omzet en activiteit in en zie het inkomen dat in je IRS-aangifte komt.",
+        "fields": {
+          "revenue": "Omzet over het jaar",
+          "activity": "Activiteit",
+          "start": "Jaar van activiteit"
+        },
+        "options": {
+          "activity": {
+            "sales": "Verkoop van goederen, restaurants en hotels (0,15)",
+            "professions": "Beroepen uit de tabel van art. 151 (0,75)",
+            "services": "Overige diensten (0,35)"
+          },
+          "start": {
+            "none": "Derde jaar of later",
+            "first": "Eerste jaar (coëfficiënt −50 %)",
+            "second": "Tweede jaar (coëfficiënt −25 %)"
+          }
+        },
+        "lines": {
+          "taxableIncome": "Belastbaar inkomen (categorie B)"
+        },
+        "warnings": {
+          "overThreshold": "Omzet boven €200.000: het vereenvoudigde regime is bedoeld voor een omzet tot dit bedrag, en als je erboven komt, kun je naar een volledige boekhouding (contabilidade organizada) moeten. Zie art. 28 van de IRS-wet (Código do IRS)."
+        },
+        "how": [
+          "Het belastbaar inkomen is de omzet × de coëfficiënt van de activiteit (CIRS art. 31): 0,15 voor verkoop en horeca, 0,75 voor de beroepen uit de tabel van art. 151, 0,35 voor overige diensten.",
+          "In het eerste en tweede jaar van activiteit worden de coëfficiënten 0,75 en 0,35 met 50 % en 25 % verlaagd, als je in die jaren geen inkomen uit loondienst of pensioen hebt en niet minder dan vijf jaar eerder een activiteit hebt beëindigd.",
+          "Bij de coëfficiënten 0,75 en 0,35 moet 15 % van de omzet gedekt zijn door kosten of aftrekposten op het e-fatura-portaal; een tekort wordt bij het belastbaar inkomen opgeteld. Deze calculator gaat ervan uit dat er geen tekort is.",
+          "Het inkomen wordt daarna samen met de andere inkomsten van het huishouden belast volgens het progressieve IRS-tarief. Dat berekent deze calculator niet."
+        ]
+      },
+      "pl-ryczalt": {
+        "name": "Calculator Poolse ryczałt",
+        "title": "Calculator ryczałt 2026 (Polen): forfaitaire belasting en zorgpremie",
+        "description": "Bereken de Poolse ryczałt od przychodów ewidencjonowanych voor 2026: tarief per activiteit, schijf van de zorgpremie en de aftrek van 50 %, sociale premies en de grens.",
+        "lead": "De Poolse forfaitaire belasting op geregistreerde omzet: een vast tarief over de omzet, zonder aftrek van kosten. Vul je jaaromzet en het tarief van je activiteit in en zie de belasting en de zorgpremie voor 2026.",
+        "fields": {
+          "revenue": "Omzet over het jaar",
+          "rate": "Tarief voor je activiteit",
+          "social": "Betaalde sociale premies (ZUS)"
+        },
+        "options": {
+          "rate": {
+            "2": "2 % – verkoop van eigen landbouwproducten",
+            "3": "3 % – handel, horeca (behalve alcohol)",
+            "10": "10 % – verkoop van rechten op vastgoed",
+            "12": "12 % – IT-diensten",
+            "14": "14 % – zorgdiensten, architectuur, engineering",
+            "15": "15 % – sommige diensten, bijv. reclame, marktonderzoek",
+            "17": "17 % – sommige vrije beroepen",
+            "8_5": "8,5 % (12,5 % boven PLN 100.000) – verhuur en overige diensten",
+            "5_5": "5,5 % – productie en bouw"
+          }
+        },
+        "lines": {
+          "health": "Zorgpremie over het jaar",
+          "taxBase": "Omzet na aftrek",
+          "tax": "Forfaitaire belasting"
+        },
+        "warnings": {
+          "overLimit": "Omzet boven de grens (€2.000.000): ryczałt is volgend jaar niet mogelijk."
+        },
+        "how": [
+          "De belasting is omzet × het tarief van de activiteit. Kosten gaan er niet af, maar de aan ZUS betaalde sociale premies en 50 % van de betaalde zorgpremie wel.",
+          "De zorgpremie is in 2026 een vast maandbedrag dat afhangt van de jaaromzet: PLN 498,35 tot PLN 60.000, PLN 830,58 tot PLN 300.000 en PLN 1.495,04 daarboven. De calculator rekent met 12 maanden.",
+          "Bij het tarief van 8,5 % wordt omzet boven PLN 100.000 per jaar belast tegen 12,5 %; de calculator verdeelt dat naar verhouding over de grondslag na aftrek.",
+          "Ryczałt kan als de omzet in het vorige jaar hoogstens €2.000.000 was (PLN 8.517.200 voor 2026). Het tarief hangt af van de PKWiU-code van elke activiteit; controleer de jouwe voordat je erop vertrouwt."
+        ]
+      },
+      "hu-kata": {
+        "name": "Calculator Hongaarse KATA",
+        "title": "KATA-calculator 2026 (Hongarije): vaste belasting en 40 % boven grens",
+        "description": "Bereken de Hongaarse vaste KATA-belasting voor 2026: HUF 50.000 per maand, de jaargrens van HUF 18 miljoen naar rato per maand en de belasting van 40 % over de omzet daarboven.",
+        "lead": "De Hongaarse vaste belasting voor kleine eenmanszaken: één vast maandbedrag dekt de inkomstenbelasting en de premies. Vul je omzet en het aantal maanden onder KATA in en zie wat je in 2026 betaalt.",
+        "fields": {
+          "revenue": "Omzet in het jaar",
+          "months": "Maanden onder KATA"
+        },
+        "lines": {
+          "flat": "Vaste belasting",
+          "cap": "Omzetgrens voor deze maanden",
+          "special": "Belasting over omzet boven de grens",
+          "total": "Totaal over het jaar"
+        },
+        "warnings": {
+          "overCap": "Omzet boven de grens: over het meerdere is 40 % belasting verschuldigd, uiterlijk op 25 februari van het volgende jaar."
+        },
+        "how": [
+          "De vaste belasting is HUF 50.000 voor elke begonnen maand onder KATA. Maanden die je volledig met ziekte-uitkering of ouderschapsuitkering doorbrengt, of waarin het bedrijf stilligt, zijn vrij als er geen omzet in valt.",
+          "De jaargrens voor de omzet is HUF 18 miljoen, of HUF 1,5 miljoen per maand onder KATA als dat minder dan het hele jaar was. Omzet daarboven wordt belast tegen 40 %.",
+          "Alleen voltijdse eenmanszaken kunnen KATA gebruiken, en alleen voor verkopen aan particulieren: omzet van een bedrijf of een andere betaler beëindigt KATA vanaf de dag vóór de ontvangst.",
+          "Na 30 november 2026 kan niemand meer instappen. Vanaf 2027 komt er een nieuwe wet voor in de plaats, en wie al onder KATA valt, mag blijven; controleer de nieuwe regels voordat je voor 2027 plant."
+        ]
+      },
+      "ro-micro": {
+        "name": "Calculator Roemeense microbedrijfbelasting",
+        "title": "Calculator microbedrijfbelasting 2026 (Roemenië): 1 % van de omzet",
+        "description": "Bereken de Roemeense inkomstenbelasting voor microbedrijven voor 2026: één tarief van 1 % van de omzet, voor bedrijven met een omzet tot €100.000.",
+        "lead": "Roemeense microbedrijven betalen belasting over de omzet in plaats van over de winst. Vanaf 2026 is er één tarief van 1 %. Vul de omzet van het jaar in en zie de belasting.",
+        "fields": {
+          "revenue": "Omzet over het jaar"
+        },
+        "lines": {
+          "tax": "Microbedrijfbelasting"
+        },
+        "how": [
+          "De belasting is 1 % van de belastbare omzet van het jaar en wordt per kwartaal betaald.",
+          "Een bedrijf kan het regime gebruiken als de omzet in het vorige jaar hoogstens €100.000 was, omgerekend tegen de BNR-koers aan het eind van dat jaar, en het aan de andere voorwaarden voldoet (minstens één werknemer, aandelen van de eigenaren in andere microbedrijven).",
+          "Gaat de omzet in de loop van het jaar boven €100.000, dan stapt het bedrijf vanaf dat kwartaal over op winstbelasting.",
+          "Dividenden aan de eigenaren worden apart belast en vallen buiten deze berekening."
+        ]
+      },
+      "at-basispauschalierung": {
+        "name": "Calculator Oostenrijkse forfaitaire kosten",
+        "title": "Basispauschalierung 2026 (Oostenrijk): 15 % of 6 % forfaitaire kosten",
+        "description": "Bereken de winst volgens de Oostenrijkse Basispauschalierung voor 2026: forfaitaire kosten van 15 % (max. €63.000) of 6 % (max. €25.200), kosten die je daarnaast aftrekt en de grens van €420.000.",
+        "lead": "In Oostenrijk mogen kleine bedrijven een vast deel van de omzet als kosten aftrekken in plaats van elke kostenpost bij te houden. Vul omzet en activiteit in en zie de winst die in je aangifte inkomstenbelasting voor 2026 komt.",
+        "fields": {
+          "revenue": "Omzet over het jaar (zonder btw)",
+          "activity": "Activiteit",
+          "goods": "Goederen, materialen en lonen",
+          "social": "Betaalde sociale verzekering (SVS)"
+        },
+        "options": {
+          "activity": {
+            "general": "De meeste bedrijven (15 %, hoogstens €63.000)",
+            "reduced": "Advies, schrijven, lezingen, lesgeven (6 %, hoogstens €25.200)"
+          }
+        },
+        "lines": {
+          "flat": "Forfaitaire kosten",
+          "profit": "Winst"
+        },
+        "warnings": {
+          "overLimit": "Omzet boven €420.000: als dit de omzet van het vorige jaar was, is het forfait niet mogelijk."
+        },
+        "how": [
+          "De forfaitaire kosten zijn 15 % van de omzet, hoogstens €63.000. Voor advies, schrijven, lezingen, wetenschappelijk werk, lesgeven en vergelijkbaar werk, en voor bestuurders die ook aandeelhouder zijn, is het 6 %, hoogstens €25.200.",
+          "Inkoop van goederen en materialen, lonen en sociale verzekering trek je bovenop het forfait af; alle andere kosten zijn erin begrepen.",
+          "Het forfait kan als de omzet in het vorige jaar hoogstens €420.000 was. Stap je eruit, dan kun je er vijf jaar niet meer in.",
+          "De winst wordt daarna belast volgens het progressieve tarief van de inkomstenbelasting; de winstvrijstelling en andere aftrekposten zijn hier niet meegerekend."
+        ]
+      },
+      "gb-trading-allowance": {
+        "name": "Calculator Britse trading allowance",
+        "title": "Calculator trading allowance 2026/27 (VK): £1.000 of werkelijke kosten",
+        "description": "Kijk of de Britse trading allowance van £1.000 of je werkelijke kosten de laagste belastbare winst geeft, en of je kleine ondernemingsinkomsten überhaupt moet melden.",
+        "lead": "In het VK is de eerste £1.000 aan ondernemingsinkomsten per jaar belastingvrij. Daarboven trek je óf £1.000 óf je werkelijke kosten af. Vul je inkomsten en kosten in en zie wat voordeliger is.",
+        "fields": {
+          "revenue": "Bruto ondernemingsinkomsten over het belastingjaar",
+          "expenses": "Aftrekbare kosten"
+        },
+        "lines": {
+          "withAllowance": "Winst met de allowance van £1.000",
+          "withExpenses": "Winst met werkelijke kosten",
+          "best": "Laagste belastbare winst"
+        },
+        "warnings": {
+          "noReport": "Inkomsten van £1.000 of minder: je hoeft ze niet aan HMRC te melden en er geen aangifte voor te doen.",
+          "useAllowance": "De trading allowance geeft de laagste winst.",
+          "useExpenses": "Je werkelijke kosten geven de laagste winst."
+        },
+        "how": [
+          "Tot £1.000 aan bruto ondernemingsinkomsten per belastingjaar (6 april tot 5 april) hoef je niet te melden en wordt niet belast.",
+          "Boven £1.000 schrijf je je in voor Self Assessment en kies je: de allowance van £1.000 aftrekken of je werkelijke aftrekbare kosten, niet allebei.",
+          "Zijn de kosten hoger dan de inkomsten, dan kun je met werkelijke kosten een verlies krijgen om te verrekenen; met de allowance kan dat niet.",
+          "De allowance geldt niet voor inkomsten uit je eigen bedrijf of maatschap, of van je werkgever of de werkgever van je partner. Income Tax en National Insurance over de winst worden hier niet berekend."
+        ]
+      }
+    }
   }
 }

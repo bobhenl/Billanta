@@ -9328,7 +9328,7 @@
         },
         "fx": {
           "name": "Convertor de curs ČNB",
-          "title": "Cursuri de schimb ČNB și convertor valutar",
+          "title": "Cursurile Băncii Naționale a Cehiei (ČNB) și convertor valutar",
           "description": "Cursurile de schimb de azi ale Băncii Naționale Cehe (ČNB) și conversia între oricare două valute din listă, inclusiv CZK, pentru facturi în valută.",
           "lead": "ČNB publică cursurile în fiecare zi lucrătoare după ora 14:30. TVA-ul ceh folosește aceste cursuri pentru conversia facturilor în valută.",
           "keywords": "cnb curs de schimb czk eur usd conversie valută factură în valută",
@@ -16530,5 +16530,315 @@
     "notSubmit": "Nu trimite facturi pe o platformă de stat pentru facturi electronice și nu le raportează autorității fiscale.",
     "notAdvice": "Nu înlocuiește contabilul. Regulile de pe această pagină sunt un rezumat, nu consultanță fiscală.",
     "ctaDemo": "Încercați demo-ul ca firmă din {country}"
+  },
+  "countryTools": {
+    "badge": "Țara: {country}",
+    "euroArea": "Zona euro",
+    "checked": "Cifre și surse verificate ultima dată la {date}.",
+    "index": {
+      "title": "Instrumente pe țări",
+      "lead": "Regulile diferă de la o țară la alta. Fiecare dintre aceste instrumente urmează legislația unei singure țări sau lista de cursuri a unei singure bănci centrale și spune care anume în partea de sus a paginii."
+    },
+    "rates": {
+      "name": "Cursurile de schimb {bank}",
+      "title": "Cursuri de schimb {bank} și convertor {currency} ({country})",
+      "description": {
+        "daily": "Cursurile oficiale publicate de {publisher} în {currency} pentru fiecare zi lucrătoare, inclusiv zilele trecute, cu un convertor între oricare două valute din listă.",
+        "monthly": "Cursurile lunare oficiale publicate de {publisher} în {currency}, cu un convertor între oricare două valute din listă.",
+        "quarterly": "Cursurile trimestriale oficiale publicate de {publisher} față de {currency}, cu un convertor între oricare două valute din listă."
+      },
+      "sources": {
+        "ecb": "Banca Centrală Europeană publică în fiecare zi lucrătoare, în jurul orei 16:00 CET, cursurile de referință ale euro. Multe firme din zona euro le folosesc pentru conversia facturilor în valută.",
+        "nbp": "Narodowy Bank Polski publică tabelul A al cursurilor medii în fiecare zi lucrătoare din Polonia, în jurul prânzului. Pentru TVA-ul polonez, facturile în valută se convertesc după tabelul din ziua lucrătoare dinaintea faptului generator.",
+        "mnb": "Magyar Nemzeti Bank publică cursurile oficiale ale forintului în fiecare zi lucrătoare din Ungaria. Unele valute sunt cotate la 100 de unități.",
+        "bnr": "Banca Națională a României publică cursul de referință în fiecare zi bancară, în jurul orei 13:00. Pentru TVA, facturile în valută se convertesc de obicei la cursul publicat în ziua bancară dinaintea faptului generator.",
+        "riksbank": "Sveriges Riksbank publică cursurile medii zilnice ale coroanei suedeze în fiecare zi bancară din Suedia.",
+        "nationalbanken": "Danmarks Nationalbank publică cursurile coroanei daneze în fiecare zi bancară din Danemarca, cotate la 100 de unități de valută străină.",
+        "norges-bank": "Norges Bank publică cursurile de schimb ale coroanei norvegiene în fiecare zi bancară din Norvegia. Unele valute sunt cotate la 100 de unități.",
+        "hmrc": "HM Revenue & Customs publică un curs pentru fiecare lună, pe care firmele din Regatul Unit îl pot folosi pentru conversia sumelor în valută în scopuri vamale și de TVA.",
+        "rba": "Reserve Bank of Australia publică cursuri orientative ale dolarului australian la ora 16:00, ora Sydney, în fiecare zi lucrătoare.",
+        "bank-of-canada": "Bank of Canada publică în fiecare zi lucrătoare, până la ora 16:30 ET, un singur curs mediu zilnic pentru fiecare valută față de dolarul canadian.",
+        "us-treasury": "Trezoreria SUA publică în fiecare trimestru cursuri de schimb pentru raportare. Le folosesc agențiile federale, iar firmele le folosesc adesea și pentru raportările din SUA."
+      },
+      "frequency": {
+        "daily": "publicat în fiecare zi lucrătoare",
+        "monthly": "un curs pentru toată luna",
+        "quarterly": "un curs pentru tot trimestrul"
+      },
+      "listDate": "Lista {bank} din {date}",
+      "code": "Valuta",
+      "perUnit": "{base} pentru 1 unitate",
+      "quoted": "Cotația publicată",
+      "quotedPerBase": "{value} {code} = 1 {base}",
+      "quotedPerUnits": "{units} {code} = {value} {base}",
+      "source": "Sursa: {publisher}",
+      "crossNote": "Curs încrucișat prin {currency}, din lista {bank}.",
+      "unavailable": "Nu am putut încărca acum cursurile {bank}. Încercați mai târziu sau căutați-le pe site-ul {publisher}.",
+      "fallback": "Pentru {day} nu există o listă {bank}, așa că se aplică lista din {date}.",
+      "latestOnly": "{bank} publică sub formă de date doar lista curentă, așa că zilele trecute nu pot fi afișate aici.",
+      "vatRule": "{country}: pentru TVA, o factură în valută se convertește la cursul {bank} din ultima listă publicată înainte de data faptului generator ({rule}).",
+      "noVatRule": "Legislația fiscală din {country} nu leagă conversia pentru TVA doar de această listă. Verificați ce curs acceptă autoritatea fiscală înainte să îl folosiți pentru o factură.",
+      "how": {
+        "per_unit": "{bank} arată câți {currency} costă o unitate (sau 100 de unități) din fiecare valută. Tabelul afișează cifra așa cum a fost publicată și recalculată pentru 1 unitate.",
+        "per_base": "{bank} arată câte unități din fiecare valută se obțin pentru un {currency}. Tabelul afișează cifra așa cum a fost publicată și recalculată ca {currency} pentru 1 unitate.",
+        "cross": "O pereche fără {currency} se convertește prin {currency} (curs încrucișat). Așa se combină cursurile din lista unei singure bănci.",
+        "cache": "Cursurile vin direct din fluxul oficial de date {bank}. O listă trecută nu se mai schimbă; cea curentă se actualizează în fiecare oră."
+      }
+    },
+    "regimes": {
+      "common": {
+        "validFor": "Cifre pentru anul fiscal {year}.",
+        "disclaimer": "Rezultatul este o estimare aproximativă după regulile din {country}, pentru un caz tipic. Nu înlocuiește un contabil sau un consultant fiscal local și nu ține cont de alte venituri, deduceri și cazuri speciale. Verificați sursele oficiale de mai jos înainte să vă bazați pe el.",
+        "sources": "Surse oficiale",
+        "yes": "Da",
+        "no": "Nu",
+        "months": "{n, plural, one {# lună} few {# luni} other {# de luni}}"
+      },
+      "it-forfettario": {
+        "name": "Calculator pentru regimul forfettario italian",
+        "title": "Calculator regime forfettario 2026 (Italia): impozit de 15 % sau 5 %",
+        "description": "Calculați impozitul în regime forfettario din Italia pentru 2026: coeficientul de profitabilitate pe activitate, contribuțiile INPS, cota de 15 % sau cota de 5 % pentru afaceri noi și limitele de 85.000 € și 100.000 €.",
+        "lead": "Regimul forfetar al Italiei pentru persoanele fizice care lucrează pe cont propriu: plătiți un singur impozit substitutiv pe o parte fixă din venituri, în loc de impozit pe venit pe profitul real. Introduceți veniturile și activitatea ca să vedeți impozitul pentru 2026.",
+        "fields": {
+          "revenue": "Venituri încasate în cursul anului",
+          "activity": "Activitate",
+          "contributions": "Contribuții sociale plătite în cursul anului (INPS)",
+          "startup": "Afacere nouă (anul înființării și următorii patru)"
+        },
+        "options": {
+          "activity": {
+            "trade": "Industria alimentară și a băuturilor, comerț, cazare și restaurante (40 %)",
+            "streetOther": "Comerț ambulant și în piețe cu produse nealimentare (54 %)",
+            "intermediaries": "Intermediari și agenți comerciali (62 %)",
+            "construction": "Construcții și imobiliare (86 %)",
+            "professional": "Servicii profesionale, științifice, tehnice, financiare, de educație și sănătate (78 %)",
+            "other": "Alte activități (67 %)"
+          }
+        },
+        "lines": {
+          "grossIncome": "Venit după coeficient",
+          "taxableIncome": "Venit impozabil după contribuții",
+          "tax": "Impozit substitutiv"
+        },
+        "warnings": {
+          "exitNextYear": "Venituri de peste 85.000 €: regimul încetează de anul viitor.",
+          "exitNow": "Venituri de peste 100.000 €: regimul încetează chiar în acest an, iar TVA-ul și impozitul pe venit obișnuite se aplică din momentul depășirii limitei."
+        },
+        "how": [
+          "Veniturile se înmulțesc cu coeficientul de profitabilitate al activității (codul ATECO). Rezultatul este venitul dumneavoastră; costurile reale nu se deduc.",
+          "Din acest venit se scad contribuțiile sociale plătite în cursul anului. Impozitul substitutiv înlocuiește impozitul pe venit, suprataxele regionale și comunale și IRAP.",
+          "Cota este de 15 %. În anul înființării afacerii și în următorii patru ani cota este de 5 %, dacă nu ați desfășurat o activitate similară în ultimii trei ani și noua activitate nu continuă un loc de muncă anterior.",
+          "Puteți intra în regim dacă veniturile din anul anterior au fost de cel mult 85.000 €. Facturile nu au TVA și menționează acest lucru printr-o notă."
+        ]
+      },
+      "fr-micro": {
+        "name": "Calculator micro-entrepreneur francez",
+        "title": "Calculator micro-entrepreneur 2026 (Franța): contribuții și impozit",
+        "description": "Estimați contribuțiile sociale și impozitul pe venit ale unui micro-entrepreneur francez pentru 2026: vânzări, servicii sau profesii liberale, versement libératoire sau deducerea forfetară și plafoanele de cifră de afaceri.",
+        "lead": "Regimul micro-entrepreneur din Franța: contribuțiile sociale sunt o parte fixă din cifra de afaceri, iar impozitul pe venit este fie o parte fixă din cifra de afaceri (versement libératoire), fie se calculează după baremul obișnuit, pe cifra de afaceri minus o deducere forfetară.",
+        "fields": {
+          "revenue": "Cifra de afaceri a anului",
+          "activity": "Activitate",
+          "liberatoire": "Versement libératoire (plătiți impozitul pe venit odată cu contribuțiile)"
+        },
+        "options": {
+          "activity": {
+            "sales": "Vânzare de bunuri, mâncare servită pe loc, cazare",
+            "services": "Servicii comerciale și meșteșugărești (BIC)",
+            "liberal": "Profesii liberale (BNC, regimul general)",
+            "cipav": "Profesii liberale reglementate (CIPAV)"
+          }
+        },
+        "lines": {
+          "social": "Contribuții sociale",
+          "liberatoire": "Impozit pe venit (versement libératoire)",
+          "total": "Total de plată",
+          "allowance": "Deducere forfetară pentru cheltuieli",
+          "taxableIncome": "Venit trecut în declarația de impozit"
+        },
+        "warnings": {
+          "overThreshold": "Cifra de afaceri depășește plafonul micro pentru această activitate: dacă rămâne peste plafon doi ani la rând, regimul micro încetează."
+        },
+        "how": [
+          "Contribuțiile sociale sunt cifra de afaceri × cota activității: 12,3 % pentru vânzări, 21,2 % pentru servicii comerciale și meșteșugărești, 25,6 % pentru profesiile liberale din regimul general și 23,2 % pentru cele asigurate la CIPAV.",
+          "Fără versement libératoire se scade o deducere forfetară pentru cheltuieli (71 %, 50 % sau 34 %, cel puțin 305 €), iar restul se impozitează împreună cu celelalte venituri ale gospodăriei, după baremul progresiv.",
+          "Cu versement libératoire, impozitul pe venit este de 1 %, 1,7 % sau 2,2 % din cifra de afaceri și se plătește odată cu contribuțiile. Opțiunea există doar dacă venitul impozabil al gospodăriei de acum doi ani a fost sub limita stabilită.",
+          "Plafoane pentru 2026: 203.100 € pentru vânzări și cazare, 83.600 € pentru servicii. Mica contribuție pentru formare profesională (CFP) și eventualele taxe locale nu sunt incluse."
+        ]
+      },
+      "pt-simplificado": {
+        "name": "Calculator pentru regimul simplificat portughez",
+        "title": "Calculator regime simplificado 2026 (Portugalia): venit impozabil",
+        "description": "Calculați venitul impozabil în regime simplificado din Portugalia pentru categoria B: coeficienții 0,15, 0,75 și 0,35, reducerea pentru început de activitate și limita de 200.000 €.",
+        "lead": "În regimul simplificat din Portugalia, persoanele fizice care lucrează pe cont propriu sunt impozitate pe o parte fixă din venituri. Introduceți veniturile și activitatea ca să vedeți venitul care intră în declarația IRS.",
+        "fields": {
+          "revenue": "Veniturile anului",
+          "activity": "Activitate",
+          "start": "Anul de activitate"
+        },
+        "options": {
+          "activity": {
+            "sales": "Vânzare de bunuri, restaurante și hoteluri (0,15)",
+            "professions": "Profesii din tabelul de la art. 151 (0,75)",
+            "services": "Alte servicii (0,35)"
+          },
+          "start": {
+            "none": "Al treilea an sau mai târziu",
+            "first": "Primul an (coeficient −50 %)",
+            "second": "Al doilea an (coeficient −25 %)"
+          }
+        },
+        "lines": {
+          "taxableIncome": "Venit impozabil (categoria B)"
+        },
+        "warnings": {
+          "overThreshold": "Venituri de peste 200.000 €: regimul simplificat este gândit pentru venituri de până la această sumă, iar depășirea ei vă poate muta la contabilitate organizată. Verificați art. 28 din codul IRS."
+        },
+        "how": [
+          "Venitul impozabil este veniturile × coeficientul activității (CIRS art. 31): 0,15 pentru vânzări și ospitalitate, 0,75 pentru profesiile din tabelul de la art. 151, 0,35 pentru alte servicii.",
+          "În primul și al doilea an de activitate, coeficienții 0,75 și 0,35 se reduc cu 50 % și 25 %, dacă în acei ani nu aveți venituri din salarii sau pensii și nu ați încetat o activitate cu mai puțin de cinci ani în urmă.",
+          "La coeficienții 0,75 și 0,35, 15 % din venituri trebuie acoperite de cheltuieli sau deduceri pe portalul e-fatura; orice diferență se adaugă la venitul impozabil. Acest calculator presupune că nu există diferență.",
+          "Venitul se impozitează apoi după baremul progresiv IRS, împreună cu celelalte venituri ale gospodăriei. Acest calculator nu face și acest calcul."
+        ]
+      },
+      "pl-ryczalt": {
+        "name": "Calculator ryczałt polonez",
+        "title": "Calculator ryczałt 2026 (Polonia): impozit forfetar și asigurare de sănătate",
+        "description": "Calculați ryczałt od przychodów ewidencjonowanych din Polonia pentru 2026: cota pe activitate, tranșa contribuției de sănătate și deducerea de 50 % a acesteia, contribuțiile sociale și limita.",
+        "lead": "Impozitul forfetar al Poloniei pe veniturile înregistrate: o cotă fixă aplicată veniturilor, fără deducerea costurilor. Introduceți veniturile anuale și cota activității ca să vedeți impozitul și contribuția de sănătate pentru 2026.",
+        "fields": {
+          "revenue": "Veniturile anului",
+          "rate": "Cota pentru activitatea dumneavoastră",
+          "social": "Contribuții sociale plătite (ZUS)"
+        },
+        "options": {
+          "rate": {
+            "2": "2 % – vânzarea produselor agricole proprii",
+            "3": "3 % – comerț, restaurante (cu excepția alcoolului)",
+            "10": "10 % – vânzarea de drepturi asupra imobilelor",
+            "12": "12 % – servicii IT",
+            "14": "14 % – servicii medicale, arhitectură, inginerie",
+            "15": "15 % – unele servicii, de ex. publicitate, studii de piață",
+            "17": "17 % – unele profesii libere",
+            "8_5": "8,5 % (12,5 % peste 100.000 PLN) – închirieri și alte servicii",
+            "5_5": "5,5 % – producție și construcții"
+          }
+        },
+        "lines": {
+          "health": "Contribuția de sănătate pe an",
+          "taxBase": "Venituri după deduceri",
+          "tax": "Impozit forfetar"
+        },
+        "warnings": {
+          "overLimit": "Venituri peste limită (2.000.000 €): ryczałt nu este disponibil anul viitor."
+        },
+        "how": [
+          "Impozitul este veniturile × cota activității. Costurile nu se deduc, dar se deduc contribuțiile sociale plătite la ZUS și 50 % din contribuția de sănătate plătită.",
+          "Contribuția de sănătate în 2026 este o sumă lunară fixă în funcție de veniturile anuale: 498,35 PLN până la 60.000 PLN, 830,58 PLN până la 300.000 PLN și 1.495,04 PLN peste. Calculatorul socotește 12 luni.",
+          "La cota de 8,5 %, veniturile de peste 100.000 PLN pe an se impozitează cu 12,5 %; calculatorul împarte asta proporțional pe baza rămasă după deduceri.",
+          "Ryczałt este disponibil dacă veniturile din anul anterior au fost de cel mult 2.000.000 € (8.517.200 PLN pentru 2026). Cota se stabilește după codul PKWiU al fiecărei activități; verificați-l pe al dumneavoastră înainte să vă bazați pe rezultat."
+        ]
+      },
+      "hu-kata": {
+        "name": "Calculator KATA maghiar",
+        "title": "Calculator KATA 2026 (Ungaria): impozit fix și taxa de 40 % peste limită",
+        "description": "Calculați impozitul fix KATA din Ungaria pentru 2026: 50.000 HUF pe lună, limita anuală de 18 milioane HUF proporțional cu lunile și taxa de 40 % pe veniturile care o depășesc.",
+        "lead": "Impozitul fix al Ungariei pentru micii întreprinzători individuali: o sumă lunară fixă acoperă impozitul pe venit și contribuțiile. Introduceți veniturile și lunile în KATA ca să vedeți cât plătiți în 2026.",
+        "fields": {
+          "revenue": "Venituri în cursul anului",
+          "months": "Luni în KATA"
+        },
+        "lines": {
+          "flat": "Impozit fix",
+          "cap": "Limita de venituri pentru aceste luni",
+          "special": "Taxă pe veniturile peste limită",
+          "total": "Total pe an"
+        },
+        "warnings": {
+          "overCap": "Venituri peste limită: pentru diferență se datorează o taxă de 40 %, până la 25 februarie anul următor."
+        },
+        "how": [
+          "Impozitul fix este de 50.000 HUF pentru fiecare lună începută în KATA. Lunile petrecute integral în concediu medical, cu indemnizații pentru creșterea copilului sau cu activitatea suspendată sunt scutite, dacă nu au venituri.",
+          "Limita anuală de venituri este de 18 milioane HUF sau de 1,5 milioane HUF pentru fiecare lună în KATA, dacă perioada a fost mai scurtă de un an întreg. Veniturile care o depășesc se impozitează cu 40 %.",
+          "Doar întreprinzătorii individuali cu normă întreagă pot folosi KATA și doar pentru vânzări către persoane fizice: un venit de la o firmă sau de la alt plătitor încheie KATA din ziua dinaintea încasării.",
+          "După 30 noiembrie 2026 nimeni nu mai poate intra în regim. Din 2027 îl înlocuiește o lege nouă, iar cei aflați deja în KATA pot rămâne; verificați noile reguli înainte să faceți planuri pentru 2027."
+        ]
+      },
+      "ro-micro": {
+        "name": "Calculator impozit pe veniturile microîntreprinderilor",
+        "title": "Calculator impozit microîntreprindere 2026 (România): cota de 1 %",
+        "description": "Calculați impozitul pe veniturile microîntreprinderilor pentru 2026: o singură cotă de 1 % din cifra de afaceri, pentru firmele cu o cifră de afaceri de până la 100.000 €.",
+        "lead": "Microîntreprinderile din România plătesc impozit pe venituri în loc de impozit pe profit. Din 2026 există o singură cotă, de 1 %. Introduceți cifra de afaceri a anului ca să vedeți impozitul.",
+        "fields": {
+          "revenue": "Cifra de afaceri a anului"
+        },
+        "lines": {
+          "tax": "Impozit pe veniturile microîntreprinderilor"
+        },
+        "how": [
+          "Impozitul este de 1 % din veniturile impozabile ale anului și se plătește trimestrial.",
+          "O firmă poate aplica regimul dacă veniturile din anul anterior au fost de cel mult 100.000 €, la cursul BNR de la sfârșitul acelui an, și dacă îndeplinește celelalte condiții (cel puțin un salariat, participațiile asociaților în alte microîntreprinderi).",
+          "Dacă veniturile depășesc 100.000 € în cursul anului, firma trece la impozitul pe profit începând cu acel trimestru.",
+          "Dividendele plătite asociaților se impozitează separat și nu fac parte din acest calcul."
+        ]
+      },
+      "at-basispauschalierung": {
+        "name": "Calculator pentru cheltuieli forfetare în Austria",
+        "title": "Calculator Basispauschalierung 2026 (Austria): cheltuieli de 15 % sau 6 %",
+        "description": "Calculați profitul cu Basispauschalierung din Austria pentru 2026: cheltuieli forfetare de 15 % (maximum 63.000 €) sau 6 % (maximum 25.200 €), costurile deduse în plus și limita de 420.000 €.",
+        "lead": "Austria permite firmelor mici să deducă drept cheltuieli o parte fixă din cifra de afaceri, în loc să înregistreze fiecare cost. Introduceți cifra de afaceri și activitatea ca să vedeți profitul care intră în declarația de impozit pe venit pentru 2026.",
+        "fields": {
+          "revenue": "Cifra de afaceri a anului (fără TVA)",
+          "activity": "Activitate",
+          "goods": "Mărfuri, materiale și salarii",
+          "social": "Asigurări sociale plătite (SVS)"
+        },
+        "options": {
+          "activity": {
+            "general": "Majoritatea afacerilor (15 %, cel mult 63.000 €)",
+            "reduced": "Consultanță, scris, prelegeri, predare (6 %, cel mult 25.200 €)"
+          }
+        },
+        "lines": {
+          "flat": "Cheltuieli forfetare",
+          "profit": "Profit"
+        },
+        "warnings": {
+          "overLimit": "Cifră de afaceri de peste 420.000 €: regimul forfetar nu este disponibil dacă aceasta a fost cifra de afaceri din anul anterior."
+        },
+        "how": [
+          "Cheltuielile forfetare sunt de 15 % din cifra de afaceri, cel mult 63.000 €. Pentru consultanță, scris, prelegeri, activitate științifică, predare și activități similare, precum și pentru administratorii care sunt și asociați, sunt de 6 %, cel mult 25.200 €.",
+          "Achizițiile de mărfuri și materiale, salariile și asigurările sociale se deduc pe lângă suma forfetară; toate celelalte costuri sunt acoperite de ea.",
+          "Regimul forfetar este disponibil dacă cifra de afaceri din anul anterior a fost de cel mult 420.000 €. După ce îl părăsiți, nu vă mai puteți întoarce timp de cinci ani.",
+          "Profitul se impozitează apoi după baremul progresiv al impozitului pe venit; deducerea pentru profit și alte deduceri nu sunt incluse aici."
+        ]
+      },
+      "gb-trading-allowance": {
+        "name": "Calculator trading allowance (Regatul Unit)",
+        "title": "Trading allowance 2026/27 (Regatul Unit): 1.000 £ sau cheltuieli reale",
+        "description": "Verificați dacă trading allowance de 1.000 £ din Regatul Unit sau cheltuielile reale vă dau profitul impozabil mai mic și dacă trebuie să declarați deloc veniturile mici din activitate.",
+        "lead": "În Regatul Unit, primele 1.000 £ de venit din activitate pe an sunt scutite de impozit. Peste această sumă scădeți fie 1.000 £, fie cheltuielile reale. Introduceți veniturile și cheltuielile ca să vedeți ce variantă e mai bună.",
+        "fields": {
+          "revenue": "Venit brut din activitate în anul fiscal",
+          "expenses": "Cheltuieli deductibile"
+        },
+        "lines": {
+          "withAllowance": "Profit cu deducerea de 1.000 £",
+          "withExpenses": "Profit cu cheltuielile reale",
+          "best": "Profitul impozabil mai mic"
+        },
+        "warnings": {
+          "noReport": "Venit de cel mult 1.000 £: nu trebuie să anunțați HMRC și nici să depuneți declarație pentru el.",
+          "useAllowance": "Trading allowance dă profitul mai mic.",
+          "useExpenses": "Cheltuielile reale dau profitul mai mic."
+        },
+        "how": [
+          "Venitul brut din activitate de până la 1.000 £ pe an fiscal (6 aprilie – 5 aprilie) nu trebuie declarat și nu se impozitează.",
+          "Peste 1.000 £ vă înregistrați pentru Self Assessment și alegeți: scădeți deducerea de 1.000 £ sau cheltuielile deductibile reale, nu pe amândouă.",
+          "Dacă cheltuielile sunt mai mari decât veniturile, cheltuielile reale pot da o pierdere de compensat; deducerea forfetară nu poate.",
+          "Deducerea nu se poate folosi pentru veniturile de la propria firmă sau societate de persoane, nici de la angajatorul dumneavoastră sau al soțului ori soției. Income Tax și National Insurance pe profit nu se calculează aici."
+        ]
+      }
+    }
   }
 }

@@ -9328,7 +9328,7 @@
         },
         "fx": {
           "name": "ČNB árfolyam-átváltó",
-          "title": "ČNB-árfolyamok és valutaátváltó",
+          "title": "A Cseh Nemzeti Bank (ČNB) árfolyamai és valutaátváltó",
           "description": "A Cseh Nemzeti Bank (ČNB) mai árfolyamai és átváltás a listán szereplő bármely két pénznem között, a CZK-t is beleértve, devizás számlákhoz.",
           "lead": "A ČNB minden munkanapon 14:30 után teszi közzé az árfolyamokat. A cseh ÁFA ezekkel az árfolyamokkal számítja át a devizás számlákat.",
           "keywords": "čnb árfolyam czk eur usd valutaátváltás devizás számla",
@@ -16530,5 +16530,315 @@
     "notSubmit": "Nem küld számlákat állami e-számla-platformra, és nem jelenti őket az adóhatóságnak.",
     "notAdvice": "Nem helyettesíti a könyvelőt. Az oldalon lévő szabályok összefoglalók, nem adótanácsadás.",
     "ctaDemo": "Demó kipróbálása cégként itt: {country}"
+  },
+  "countryTools": {
+    "badge": "Ország: {country}",
+    "euroArea": "Euróövezet",
+    "checked": "Az adatokat és a forrásokat utoljára ekkor ellenőriztük: {date}.",
+    "index": {
+      "title": "Eszközök országonként",
+      "lead": "A szabályok országonként eltérnek. Ezek az eszközök egy-egy ország jogszabályait vagy egy-egy központi bank árfolyamlistáját követik, és az oldal tetején jelzik, melyiket."
+    },
+    "rates": {
+      "name": "{bank}-árfolyamok",
+      "title": "{bank}-árfolyamok és {currency}-átváltó ({country})",
+      "description": {
+        "daily": "{publisher}: hivatalos árfolyamok {currency} pénznemben minden munkanapra, a korábbi napokra is, átváltóval a lista bármely két pénzneme között.",
+        "monthly": "{publisher}: hivatalos havi árfolyamok {currency} pénznemben, átváltóval a lista bármely két pénzneme között.",
+        "quarterly": "{publisher}: hivatalos negyedéves árfolyamok {currency} pénznemhez viszonyítva, átváltóval a lista bármely két pénzneme között."
+      },
+      "sources": {
+        "ecb": "Az Európai Központi Bank minden munkanapon 16:00 körül (CET) közzéteszi az euró referencia-árfolyamait. Sok euróövezeti vállalkozás ezekkel számítja át a devizás számlákat.",
+        "nbp": "A Narodowy Bank Polski minden lengyel munkanapon dél körül közzéteszi az átlagárfolyamok A táblázatát. A lengyel áfa a devizás számlákat az adófizetési kötelezettség keletkezése előtti munkanap táblázata szerint számítja át.",
+        "mnb": "A Magyar Nemzeti Bank minden magyarországi munkanapon közzéteszi hivatalos forintárfolyamait. Egyes devizákat 100 egységre jegyez.",
+        "bnr": "A Banca Națională a României minden banki munkanapon 13:00 körül közzéteszi referencia-árfolyamait. A román áfa a devizás számlákat általában az adófizetési kötelezettség keletkezése előtti banki munkanapon közzétett árfolyamon számítja át.",
+        "riksbank": "A Sveriges Riksbank minden svéd banki munkanapon közzéteszi a svéd korona napi középárfolyamait.",
+        "nationalbanken": "A Danmarks Nationalbank minden dán banki munkanapon közzéteszi a dán korona árfolyamait, 100 egység devizára vetítve.",
+        "norges-bank": "A Norges Bank minden norvég banki munkanapon közzéteszi a norvég korona árfolyamait. Egyes devizákat 100 egységre jegyez.",
+        "hmrc": "A HM Revenue & Customs minden hónapra közzétesz egy árfolyamot, amellyel az egyesült királysági vállalkozások vám- és áfacélra átszámíthatják a devizás összegeket.",
+        "rba": "A Reserve Bank of Australia minden munkanapon sydneyi idő szerint 16 órakor közzéteszi az ausztrál dollár tájékoztató árfolyamait.",
+        "bank-of-canada": "A Bank of Canada minden munkanapon keleti idő (ET) szerint 16:30-ig közzéteszi minden deviza egyetlen napi átlagárfolyamát a kanadai dollárral szemben.",
+        "us-treasury": "Az amerikai pénzügyminisztérium (U.S. Treasury) negyedévente közzéteszi a beszámolási árfolyamokat. A szövetségi szervek ezeket használják, a vállalkozások pedig gyakran az amerikai beszámolóikhoz is."
+      },
+      "frequency": {
+        "daily": "minden munkanapon közzétéve",
+        "monthly": "egy árfolyam a hónapra",
+        "quarterly": "egy árfolyam a negyedévre"
+      },
+      "listDate": "{bank}-árfolyamlista, {date}",
+      "code": "Pénznem",
+      "perUnit": "{base} / 1 egység",
+      "quoted": "Közzétett formában",
+      "quotedPerBase": "{value} {code} = 1 {base}",
+      "quotedPerUnits": "{units} {code} = {value} {base}",
+      "source": "Forrás: {publisher}",
+      "crossNote": "Keresztárfolyam {currency} pénznemen keresztül, {bank}-árfolyamlista alapján.",
+      "unavailable": "Most nem sikerült betölteni az árfolyamokat ({bank}). Próbálja újra később, vagy nézze meg őket a kiadó weboldalán ({publisher}).",
+      "fallback": "Erre a napra ({day}) nincs {bank}-árfolyamlista, ezért a {date} napi lista érvényes.",
+      "latestOnly": "{bank} adatként csak az aktuális listát teszi közzé, ezért a korábbi napok itt nem jeleníthetők meg.",
+      "vatRule": "{country}: áfacélra a devizás számlát az adófizetési kötelezettség keletkezése előtt utoljára közzétett {bank}-árfolyamon kell átszámítani ({rule}).",
+      "noVatRule": "{country} adójoga nem köti az áfacélú átszámítást kizárólag ehhez a listához. Mielőtt számlához használja, ellenőrizze, melyik árfolyamot fogadja el az adóhatóság.",
+      "how": {
+        "per_unit": "{bank} azt adja meg, hány {currency} egy egység (vagy 100 egység) deviza ára. A táblázat ezt közzétett formában és 1 egységre átszámítva is mutatja.",
+        "per_base": "{bank} azt adja meg, hány egységet ér 1 {currency} az egyes pénznemekből. A táblázat ezt közzétett formában és 1 egységre jutó {currency} értékként is mutatja.",
+        "cross": "Ha a párban nincs {currency}, azt {currency} pénznemen keresztül számítjuk át (keresztárfolyam). Egyetlen bank listáját így kell kombinálni.",
+        "cache": "Az árfolyamok közvetlenül a hivatalos {bank}-adatforrásból származnak. Egy korábbi lista sosem változik, az aktuálisat óránként frissítjük."
+      }
+    },
+    "regimes": {
+      "common": {
+        "validFor": "Adatok a {year}. adóévre.",
+        "disclaimer": "Az eredmény durva becslés {country} szabályai szerint, egy tipikus esetre. Nem helyettesíti a helyi könyvelőt vagy adótanácsadót, és nem veszi figyelembe az egyéb jövedelmeket, kedvezményeket és különleges eseteket. Mielőtt erre támaszkodna, nézze meg az alábbi hivatalos forrásokat.",
+        "sources": "Hivatalos források",
+        "yes": "Igen",
+        "no": "Nem",
+        "months": "{n, plural, one {# hónap} other {# hónap}}"
+      },
+      "it-forfettario": {
+        "name": "Olasz regime forfettario kalkulátor",
+        "title": "Regime forfettario kalkulátor 2026 (Olaszország): 15% vagy 5% adó",
+        "description": "Számolja ki az olasz regime forfettario szerinti adót 2026-ra: tevékenységenkénti jövedelmezőségi együttható, INPS-járulékok, 15% vagy 5% kezdő kulcs, valamint a 85 000 € és 100 000 € határ.",
+        "lead": "Az olasz átalányrendszer egyéni vállalkozóknak: a tényleges nyereség utáni jövedelemadó helyett egyetlen helyettesítő adót fizet a bevétel egy rögzített hányada után. Adja meg a bevételét és a tevékenységét, és megmutatjuk a 2026-os adót.",
+        "fields": {
+          "revenue": "Az évben befolyt bevétel",
+          "activity": "Tevékenység",
+          "contributions": "Az évben fizetett társadalombiztosítási járulékok (INPS)",
+          "startup": "Új vállalkozás (az indulás éve és az azt követő négy év)"
+        },
+        "options": {
+          "activity": {
+            "trade": "Élelmiszer- és italipar, kereskedelem, szálláshely és vendéglátás (40%)",
+            "streetOther": "Nem élelmiszer termékek utcai és piaci árusítása (54%)",
+            "intermediaries": "Kereskedelmi közvetítők és ügynökök (62%)",
+            "construction": "Építőipar és ingatlan (86%)",
+            "professional": "Szakmai, tudományos, műszaki, pénzügyi, oktatási és egészségügyi szolgáltatások (78%)",
+            "other": "Egyéb tevékenységek (67%)"
+          }
+        },
+        "lines": {
+          "grossIncome": "Jövedelem az együttható szerint",
+          "taxableIncome": "Adóköteles jövedelem a járulékok után",
+          "tax": "Helyettesítő adó"
+        },
+        "warnings": {
+          "exitNextYear": "85 000 € feletti bevétel: a rendszer a következő évtől megszűnik.",
+          "exitNow": "100 000 € feletti bevétel: a rendszer már ebben az évben megszűnik, és a határ átlépésétől a rendes áfa és jövedelemadó vonatkozik Önre."
+        },
+        "how": [
+          "A bevételt megszorozzuk a tevékenysége (ATECO-kód) jövedelmezőségi együtthatójával. Az eredmény a jövedelme; a tényleges költségeket nem vonjuk le.",
+          "Ebből a jövedelemből levonjuk az évben fizetett társadalombiztosítási járulékokat. A helyettesítő adó kiváltja a jövedelemadót, a regionális és önkormányzati pótadókat és az IRAP-ot.",
+          "A kulcs 15%. Az indulás évében és az azt követő négy évben 5%, ha az előző három évben nem folytatott hasonló tevékenységet, és az új vállalkozás nem egy korábbi munka folytatása.",
+          "Akkor csatlakozhat, ha az előző évi bevétele legfeljebb 85 000 € volt. A számlák áfa nélkül készülnek, és ezt egy megjegyzés jelzi."
+        ]
+      },
+      "fr-micro": {
+        "name": "Francia micro-entrepreneur kalkulátor",
+        "title": "Micro-entrepreneur kalkulátor 2026 (Franciaország): járulékok és adó",
+        "description": "Becsülje meg a francia micro-entrepreneur járulékait és jövedelemadóját 2026-ra: értékesítés, szolgáltatás vagy szabadfoglalkozás, versement libératoire vagy költségátalány, valamint a forgalmi határok.",
+        "lead": "A francia micro-entrepreneur rendszer: a járulékok a forgalom rögzített hányadát teszik ki, a jövedelemadó pedig vagy szintén a forgalom rögzített hányada (versement libératoire), vagy a normál adósáv szerint számolódik a forgalomból a költségátalány levonása után.",
+        "fields": {
+          "revenue": "Éves forgalom",
+          "activity": "Tevékenység",
+          "liberatoire": "Versement libératoire (a jövedelemadót a járulékokkal együtt fizeti)"
+        },
+        "options": {
+          "activity": {
+            "sales": "Áruértékesítés, helyben fogyasztott étel, szálláshely",
+            "services": "Kereskedelmi és kézműipari szolgáltatások (BIC)",
+            "liberal": "Szabadfoglalkozások (BNC, általános rendszer)",
+            "cipav": "Szabályozott szabadfoglalkozások (CIPAV)"
+          }
+        },
+        "lines": {
+          "social": "Társadalombiztosítási járulékok",
+          "liberatoire": "Jövedelemadó (versement libératoire)",
+          "total": "Összesen fizetendő",
+          "allowance": "Költségátalány",
+          "taxableIncome": "Az adóbevallásba kerülő jövedelem"
+        },
+        "warnings": {
+          "overThreshold": "A forgalom meghaladja az erre a tevékenységre vonatkozó micro határt: ha két egymást követő évben felette marad, a micro rendszer megszűnik."
+        },
+        "how": [
+          "A járulék = forgalom × a tevékenység kulcsa: értékesítésnél 12,3%, kereskedelmi és kézműipari szolgáltatásnál 21,2%, az általános rendszerbe tartozó szabadfoglalkozásoknál 25,6%, a CIPAV-nál biztosítottaknál 23,2%.",
+          "Versement libératoire nélkül a forgalomból költségátalányt vonnak le (71%, 50% vagy 34%, legalább 305 €), a maradékot pedig a háztartás többi jövedelmével együtt progresszív adósáv szerint adóztatják.",
+          "Versement libératoire esetén a jövedelemadó a forgalom 1, 1,7 vagy 2,2%-a, amelyet a járulékokkal együtt kell fizetni. Csak akkor választható, ha a háztartás két évvel korábbi adóköteles jövedelme a meghatározott határ alatt volt.",
+          "Határok 2026-ra: értékesítésre és szálláshelyre 203 100 €, szolgáltatásokra 83 600 €. A kis összegű képzési hozzájárulás (CFP) és a helyi adók nincsenek benne."
+        ]
+      },
+      "pt-simplificado": {
+        "name": "Portugál regime simplificado kalkulátor",
+        "title": "Regime simplificado kalkulátor 2026 (Portugália): jövedelem együtthatóval",
+        "description": "Számolja ki az adóköteles jövedelmet a portugál regime simplificado B kategóriájában: 0,15, 0,75 és 0,35 együttható, kedvezmény induló vállalkozásoknak és a 200 000 € határ.",
+        "lead": "A portugál egyszerűsített rendszerben az egyéni vállalkozók bevételük rögzített hányada után adóznak. Adja meg a bevételét és a tevékenységét, és megmutatjuk az IRS-bevallásba kerülő jövedelmet.",
+        "fields": {
+          "revenue": "Éves bevétel",
+          "activity": "Tevékenység",
+          "start": "Tevékenységi év"
+        },
+        "options": {
+          "activity": {
+            "sales": "Áruértékesítés, éttermek és szállodák (0,15)",
+            "professions": "A 151. cikk táblázatában szereplő foglalkozások (0,75)",
+            "services": "Egyéb szolgáltatások (0,35)"
+          },
+          "start": {
+            "none": "Harmadik év vagy később",
+            "first": "Első év (együttható −50%)",
+            "second": "Második év (együttható −25%)"
+          }
+        },
+        "lines": {
+          "taxableIncome": "Adóköteles jövedelem (B kategória)"
+        },
+        "warnings": {
+          "overThreshold": "200 000 € feletti bevétel: az egyszerűsített rendszer eddig az összegig szól, túllépése esetén rendes könyvvezetésre kellhet áttérni. Nézze meg az IRS-törvénykönyv 28. cikkét."
+        },
+        "how": [
+          "Az adóköteles jövedelem = bevétel × a tevékenység együtthatója (CIRS 31. cikk): értékesítésre és vendéglátásra 0,15, a 151. cikk táblázatában szereplő foglalkozásokra 0,75, egyéb szolgáltatásokra 0,35.",
+          "A tevékenység első és második évében a 0,75-ös és 0,35-ös együtthatót 50%-kal, illetve 25%-kal csökkentik, ha ezekben az években nincs munkaviszonyból vagy nyugdíjból származó jövedelme, és öt éven belül nem szüntetett meg tevékenységet.",
+          "A 0,75-ös és 0,35-ös együtthatónál a bevétel 15%-át az e-fatura portálon szereplő kiadásokkal vagy levonásokkal kell alátámasztani; a hiányzó részt hozzáadják az adóköteles jövedelemhez. A kalkulátor feltételezi, hogy nincs ilyen hiány.",
+          "A jövedelmet ezután a háztartás többi jövedelmével együtt a progresszív IRS-adósáv szerint adóztatják, ezt a kalkulátor nem számolja ki."
+        ]
+      },
+      "pl-ryczalt": {
+        "name": "Lengyel ryczałt kalkulátor",
+        "title": "Ryczałt kalkulátor 2026 (Lengyelország): átalányadó és egészségügyi járulék",
+        "description": "Számolja ki a lengyel ryczałt od przychodów ewidencjonowanych adót 2026-ra: tevékenységenkénti kulcs, egészségügyi járuléksáv és annak 50%-os levonása, társadalombiztosítási járulékok és a bevételi határ.",
+        "lead": "A lengyel átalányadó a nyilvántartott bevétel után: rögzített kulcs a bevételre, költségek levonása nélkül. Adja meg az éves bevételt és a tevékenysége kulcsát, és megmutatjuk a 2026-os adót és egészségügyi járulékot.",
+        "fields": {
+          "revenue": "Éves bevétel",
+          "rate": "A tevékenység kulcsa",
+          "social": "Befizetett társadalombiztosítási járulékok (ZUS)"
+        },
+        "options": {
+          "rate": {
+            "2": "2% – saját mezőgazdasági termékek értékesítése",
+            "3": "3% – kereskedelem, vendéglátás (az alkohol kivételével)",
+            "10": "10% – ingatlanjogok értékesítése",
+            "12": "12% – informatikai szolgáltatások",
+            "14": "14% – egészségügyi szolgáltatások, építészet, mérnöki munka",
+            "15": "15% – egyes szolgáltatások, pl. reklám, piackutatás",
+            "17": "17% – egyes szabadfoglalkozások",
+            "8_5": "8,5% (100 000 PLN felett 12,5%) – bérbeadás és egyéb szolgáltatások",
+            "5_5": "5,5% – termelés és építőipar"
+          }
+        },
+        "lines": {
+          "health": "Egészségügyi járulék az évre",
+          "taxBase": "Bevétel a levonások után",
+          "tax": "Átalányadó"
+        },
+        "warnings": {
+          "overLimit": "A bevétel meghaladja a határt (2 000 000 €): a következő évben a ryczałt nem választható."
+        },
+        "how": [
+          "Az adó = bevétel × a tevékenység kulcsa. Költséget nem lehet levonni, a ZUS-nak fizetett társadalombiztosítási járulékokat és a befizetett egészségügyi járulék 50%-át viszont igen.",
+          "Az egészségügyi járulék 2026-ban az éves bevételtől függő fix havi összeg: 60 000 PLN-ig 498,35 PLN, 300 000 PLN-ig 830,58 PLN, felette 1495,04 PLN. A kalkulátor 12 hónappal számol.",
+          "A 8,5%-os kulcsnál az évi 100 000 PLN feletti bevételt 12,5% terheli; a kalkulátor ezt arányosan osztja szét a levonások utáni alapon.",
+          "A ryczałt akkor választható, ha az előző évi bevétel legfeljebb 2 000 000 € volt (2026-ra 8 517 200 PLN). A kulcsot az egyes tevékenységek PKWiU-kódja határozza meg; ellenőrizze a sajátját, mielőtt erre támaszkodna."
+        ]
+      },
+      "hu-kata": {
+        "name": "KATA-kalkulátor",
+        "title": "KATA-kalkulátor 2026 (Magyarország): tételes adó és 40% a határ felett",
+        "description": "Számolja ki a kisadózó vállalkozások tételes adóját (KATA) 2026-ra: havi 50 000 Ft, az évi 18 millió Ft-os bevételi határ havi arányosítással és a határ feletti bevétel 40%-os adója.",
+        "lead": "A KATA a kisadózó egyéni vállalkozók tételes adója: egy fix havi összeg kiváltja a személyi jövedelemadót és a járulékokat. Adja meg a bevételét és a kisadózóként töltött hónapok számát, és megmutatjuk, mennyit fizet 2026-ban.",
+        "fields": {
+          "revenue": "Éves bevétel",
+          "months": "Kisadózóként töltött hónapok"
+        },
+        "lines": {
+          "flat": "Tételes adó",
+          "cap": "Bevételi határ ezekre a hónapokra",
+          "special": "A határ feletti bevétel adója",
+          "total": "Összesen az évre"
+        },
+        "warnings": {
+          "overCap": "A bevétel meghaladja a határt: a többlet után 40% adót kell fizetni a következő év február 25-ig."
+        },
+        "how": [
+          "A tételes adó minden megkezdett hónapra 50 000 Ft, amíg kisadózó. Azok a hónapok, amelyeket teljes egészében táppénzen, gyermekgondozási ellátáson vagy szüneteltetett vállalkozással tölt, mentesek, ha nincs bennük bevétel.",
+          "Az évi bevételi határ 18 millió Ft, illetve ha nem az egész évben volt kisadózó, kisadózóként töltött hónaponként 1,5 millió Ft. Az e feletti bevételt 40% adó terheli.",
+          "KATA-t csak főállású egyéni vállalkozó választhat, és csak magánszemélyeknek történő értékesítésre: ha vállalkozástól vagy más kifizetőtől kap bevételt, a kisadózói jogállás a bevétel megszerzését megelőző nappal megszűnik.",
+          "2026. november 30. után már senki nem jelentkezhet be. 2027-től új törvény váltja fel, a már kisadózóként működők maradhatnak; a 2027-es tervezés előtt nézze meg az új szabályokat."
+        ]
+      },
+      "ro-micro": {
+        "name": "Román mikrovállalkozási adó kalkulátor",
+        "title": "Mikrovállalkozási adó kalkulátor 2026 (Románia): a bevétel 1%-a",
+        "description": "Számolja ki a román mikrovállalkozások jövedelemadóját 2026-ra: egységes 1%-os kulcs a bevételre, legfeljebb 100 000 € bevételű cégeknek.",
+        "lead": "A román mikrovállalkozások a nyereség helyett a bevételük után adóznak. 2026-tól egyetlen kulcs van: 1%. Adja meg az éves bevételt, és megmutatjuk az adót.",
+        "fields": {
+          "revenue": "Éves bevétel"
+        },
+        "lines": {
+          "tax": "Mikrovállalkozási adó"
+        },
+        "how": [
+          "Az adó az éves adóköteles bevétel 1%-a, negyedévente kell fizetni.",
+          "Egy cég akkor választhatja ezt a rendszert, ha előző évi bevétele legfeljebb 100 000 € volt, az év végi BNR-árfolyamon átszámítva, és teljesíti a többi feltételt (legalább egy alkalmazott, a tulajdonosok más mikrovállalkozásokban fennálló részesedése).",
+          "Ha a bevétel év közben 100 000 € fölé emelkedik, a cég attól a negyedévtől nyereségadóra vált.",
+          "A tulajdonosoknak fizetett osztalék külön adózik, és nem része ennek a számításnak."
+        ]
+      },
+      "at-basispauschalierung": {
+        "name": "Osztrák Basispauschalierung kalkulátor",
+        "title": "Basispauschalierung kalkulátor 2026 (Ausztria): 15% vagy 6% átalány",
+        "description": "Számolja ki a nyereséget az osztrák Basispauschalierung szerint 2026-ra: 15% (legfeljebb 63 000 €) vagy 6% (legfeljebb 25 200 €) költségátalány, emellett levonható költségek és a 420 000 € határ.",
+        "lead": "Ausztriában a kisvállalkozások a forgalom rögzített hányadát vonhatják le költségként ahelyett, hogy minden kiadást külön nyilvántartanának. Adja meg a forgalmat és a tevékenységet, és megmutatjuk a 2026-os jövedelemadó-bevallásba kerülő nyereséget.",
+        "fields": {
+          "revenue": "Éves forgalom (áfa nélkül)",
+          "activity": "Tevékenység",
+          "goods": "Áruk, anyagok és bérek",
+          "social": "Befizetett társadalombiztosítás (SVS)"
+        },
+        "options": {
+          "activity": {
+            "general": "A legtöbb vállalkozás (15%, legfeljebb 63 000 €)",
+            "reduced": "Tanácsadás, írás, előadás, oktatás (6%, legfeljebb 25 200 €)"
+          }
+        },
+        "lines": {
+          "flat": "Költségátalány",
+          "profit": "Nyereség"
+        },
+        "warnings": {
+          "overLimit": "420 000 € feletti forgalom: az átalány nem választható, ha ez volt az előző évi forgalom."
+        },
+        "how": [
+          "A költségátalány a forgalom 15%-a, legfeljebb 63 000 €. Tanácsadói, írói, előadói, tudományos, oktatói és hasonló tevékenységnél, valamint a tulajdonos ügyvezetőknél 6%, legfeljebb 25 200 €.",
+          "Az áru- és anyagbeszerzést, a béreket és a társadalombiztosítást az átalányon felül lehet levonni; minden más költséget az átalány fedez.",
+          "Az átalány akkor választható, ha az előző évi forgalom legfeljebb 420 000 € volt. Ha kilép belőle, öt évig nem térhet vissza.",
+          "A nyereséget ezután a progresszív jövedelemadó-sávok szerint adóztatják; a nyereségkedvezmény és más levonások itt nem szerepelnek."
+        ]
+      },
+      "gb-trading-allowance": {
+        "name": "Brit trading allowance kalkulátor",
+        "title": "Trading allowance kalkulátor 2026/27 (Egyesült Királyság): 1000 £",
+        "description": "Nézze meg, hogy a brit 1000 £-os trading allowance vagy a tényleges költségei adnak-e alacsonyabb adóköteles nyereséget, és kell-e egyáltalán bejelentenie a kis vállalkozói bevételt.",
+        "lead": "Az Egyesült Királyságban az évi vállalkozói bevétel első 1000 £-ja adómentes. E fölött vagy 1000 £-ot, vagy a tényleges költségeit vonja le. Adja meg a bevételét és a költségeit, és megmutatjuk, melyik a jobb.",
+        "fields": {
+          "revenue": "Bruttó vállalkozói bevétel az adóévben",
+          "expenses": "Levonható költségek"
+        },
+        "lines": {
+          "withAllowance": "Nyereség az 1000 £-os átalánnyal",
+          "withExpenses": "Nyereség a tényleges költségekkel",
+          "best": "Alacsonyabb adóköteles nyereség"
+        },
+        "warnings": {
+          "noReport": "Legfeljebb 1000 £ bevétel: nem kell bejelentenie a HMRC-nek, és bevallást sem kell beadnia róla.",
+          "useAllowance": "A trading allowance ad alacsonyabb nyereséget.",
+          "useExpenses": "A tényleges költségei adnak alacsonyabb nyereséget."
+        },
+        "how": [
+          "Adóévenként (április 6-tól április 5-ig) legfeljebb 1000 £ bruttó vállalkozói bevételt nem kell bejelenteni, és az nem adózik.",
+          "1000 £ felett regisztrálnia kell a Self Assessmentre, és választania kell: az 1000 £-os átalányt vagy a tényleges levonható költségeit vonja le, a kettőt együtt nem.",
+          "Ha a költségek magasabbak a bevételnél, a tényleges költségekkel elszámolható veszteség keletkezhet; az átalánnyal nem.",
+          "Az átalány nem használható a saját cégéből vagy társas vállalkozásából, illetve a munkáltatójától vagy házastársa munkáltatójától származó bevételre. A nyereség utáni Income Tax és National Insurance itt nincs kiszámolva."
+        ]
+      }
+    }
   }
 }

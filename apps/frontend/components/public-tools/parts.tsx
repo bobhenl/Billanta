@@ -24,7 +24,8 @@ export function ToolHeader({
   name,
   title,
   lead,
-  icon: Icon
+  icon: Icon,
+  badge
 }: {
   hubHref: string;
   hubLabel: string;
@@ -32,6 +33,8 @@ export function ToolHeader({
   title: string;
   lead: React.ReactNode;
   icon: LucideIcon;
+  /** Which country's rules the page is about (CountryBadge), above the heading. */
+  badge?: React.ReactNode;
 }) {
   return (
     <>
@@ -48,6 +51,7 @@ export function ToolHeader({
           <Icon className="h-6 w-6" aria-hidden="true" />
         </span>
         <div className="min-w-0">
+          {badge}
           <h1 className="max-w-3xl text-2xl font-extrabold tracking-tight sm:text-4xl">{title}</h1>
           <p className="mt-2 max-w-2xl text-muted-foreground sm:mt-3 sm:text-lg">{lead}</p>
         </div>

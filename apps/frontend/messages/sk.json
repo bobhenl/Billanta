@@ -9331,7 +9331,7 @@
         },
         "fx": {
           "name": "Prevodník kurzov ČNB",
-          "title": "Kurzy ČNB a prevodník mien",
+          "title": "Kurzy ČNB (Česko) a prevodník mien",
           "description": "Aktuálne kurzy Českej národnej banky a prevod medzi ľubovoľnými menami z kurzového lístka vrátane eura a českej koruny, napríklad pre faktúry českým odberateľom.",
           "lead": "ČNB vyhlasuje kurzy každý pracovný deň po 14:30. V Česku sa podľa nich prepočítavajú faktúry v cudzej mene pre DPH. Na Slovensku sa pre DPH používa referenčný kurz ECB.",
           "keywords": "kurz čnb česká koruna czk eur prepočet meny faktúra",
@@ -16681,5 +16681,315 @@
     "notSubmit": "Neposiela faktúry do štátnej platformy pre e-faktúry a nehlási ich finančnej správe.",
     "notAdvice": "Nenahrádza účtovníka. Pravidlá na tejto stránke sú zhrnutie, nie daňové poradenstvo.",
     "ctaDemo": "Vyskúšať demo ako firma v krajine {country}"
+  },
+  "countryTools": {
+    "badge": "Krajina: {country}",
+    "euroArea": "Eurozóna",
+    "checked": "Sumy a zdroje sme naposledy overili {date}.",
+    "index": {
+      "title": "Nástroje podľa krajín",
+      "lead": "Pravidlá sa v každej krajine líšia. Každý z týchto nástrojov vychádza z práva jednej krajiny alebo z kurzového lístka jednej centrálnej banky a hneď hore na stránke uvádza, o ktorú ide."
+    },
+    "rates": {
+      "name": "Kurzy {bank}",
+      "title": "Kurzy {bank} a prevodník meny {currency} ({country})",
+      "description": {
+        "daily": "Oficiálne kurzy voči mene {currency}, ako ich vyhlasuje {publisher}, pre každý pracovný deň vrátane minulých dní. S prevodníkom medzi ľubovoľnými dvoma menami z lístka.",
+        "monthly": "Oficiálne mesačné kurzy voči mene {currency}, ako ich vyhlasuje {publisher}. S prevodníkom medzi ľubovoľnými dvoma menami z lístka.",
+        "quarterly": "Oficiálne štvrťročné kurzy voči mene {currency}, ako ich vyhlasuje {publisher}. S prevodníkom medzi ľubovoľnými dvoma menami z lístka."
+      },
+      "sources": {
+        "ecb": "Európska centrálna banka vyhlasuje referenčné kurzy eura každý pracovný deň okolo 16:00 SEČ. Mnohé firmy v eurozóne podľa nich prepočítavajú faktúry v cudzej mene.",
+        "nbp": "Narodowy Bank Polski vyhlasuje každý poľský pracovný deň okolo obeda tabuľku A priemerných kurzov. Pre poľskú DPH sa faktúra v cudzej mene prepočíta podľa tabuľky z pracovného dňa pred vznikom daňovej povinnosti.",
+        "mnb": "Magyar Nemzeti Bank vyhlasuje oficiálne kurzy forintu každý maďarský pracovný deň. Niektoré meny uvádza za 100 jednotiek.",
+        "bnr": "Banca Națională a României vyhlasuje referenčné kurzy každý bankový deň okolo 13:00. Pre rumunskú DPH sa faktúra v cudzej mene zvyčajne prepočíta kurzom vyhláseným v bankový deň pred vznikom daňovej povinnosti.",
+        "riksbank": "Sveriges Riksbank vyhlasuje denné stredné kurzy švédskej koruny každý švédsky bankový deň.",
+        "nationalbanken": "Danmarks Nationalbank vyhlasuje kurzy dánskej koruny každý dánsky bankový deň, a to za 100 jednotiek cudzej meny.",
+        "norges-bank": "Norges Bank vyhlasuje kurzy nórskej koruny každý nórsky bankový deň. Niektoré meny uvádza za 100 jednotiek.",
+        "hmrc": "HM Revenue & Customs vyhlasuje kurz na každý mesiac. Britské firmy podľa neho môžu prepočítavať sumy v cudzej mene pre clo a DPH.",
+        "rba": "Reserve Bank of Australia vyhlasuje orientačné kurzy austrálskeho dolára každý pracovný deň o 16:00 sydneyského času.",
+        "bank-of-canada": "Bank of Canada vyhlasuje každý pracovný deň do 16:30 východoamerického času jeden denný priemerný kurz každej meny voči kanadskému doláru.",
+        "us-treasury": "Ministerstvo financií USA (U.S. Treasury) vyhlasuje každý štvrťrok kurzy na vykazovanie. Používajú ich federálne úrady a firmy často aj na výkazy v USA."
+      },
+      "frequency": {
+        "daily": "vyhlasuje sa každý pracovný deň",
+        "monthly": "jeden kurz na celý mesiac",
+        "quarterly": "jeden kurz na celý štvrťrok"
+      },
+      "listDate": "Kurzový lístok {bank} zo dňa {date}",
+      "code": "Mena",
+      "perUnit": "{base} za 1 jednotku",
+      "quoted": "Ako bolo vyhlásené",
+      "quotedPerBase": "{value} {code} = 1 {base}",
+      "quotedPerUnits": "{units} {code} = {value} {base}",
+      "source": "Zdroj: {publisher}",
+      "crossNote": "Krížový kurz cez menu {currency} podľa kurzového lístka {bank}.",
+      "unavailable": "Kurzy {bank} sa teraz nepodarilo načítať. Skúste to neskôr alebo ich nájdete priamo na webe {publisher}.",
+      "fallback": "Na deň {day} neexistuje kurzový lístok {bank}, preto platí lístok zo dňa {date}.",
+      "latestOnly": "{bank} zverejňuje v dátach len aktuálny kurzový lístok, preto tu minulé dni nemôžeme zobraziť.",
+      "vatRule": "{country}: pre DPH sa faktúra v cudzej mene prepočíta kurzom {bank} z posledného lístka vyhláseného pred vznikom daňovej povinnosti ({rule}).",
+      "noVatRule": "Daňové predpisy krajiny {country} neviažu prepočet pre DPH len na tento kurzový lístok. Skôr než ho použijete na faktúru, overte si, aký kurz váš daňový úrad uznáva.",
+      "how": {
+        "per_unit": "{bank} uvádza, koľko {currency} stojí jedna jednotka (alebo 100 jednotiek) každej meny. Tabuľka ukazuje tento údaj tak, ako bol vyhlásený, aj prepočítaný na 1 jednotku.",
+        "per_base": "{bank} uvádza, koľko jednotiek každej meny dostanete za 1 {currency}. Tabuľka ukazuje tento údaj tak, ako bol vyhlásený, aj prepočítaný na {currency} za 1 jednotku.",
+        "cross": "Dvojica mien bez {currency} sa prepočíta cez {currency} (krížový kurz). Práve takto sa majú kurzy z lístka jednej banky kombinovať.",
+        "cache": "Kurzy berieme priamo z oficiálneho dátového zdroja {bank}. Starší lístok sa už nikdy nemení, aktuálny obnovujeme každú hodinu."
+      }
+    },
+    "regimes": {
+      "common": {
+        "validFor": "Sumy pre zdaňovacie obdobie {year}.",
+        "disclaimer": "Výsledok je hrubý odhad podľa pravidiel pre krajinu {country} v bežnom prípade. Nenahrádza miestneho účtovníka ani daňového poradcu a nepočíta s ďalšími príjmami, odpočtami ani osobitnými prípadmi. Skôr než sa naň spoľahnete, overte si to v oficiálnych zdrojoch nižšie.",
+        "sources": "Oficiálne zdroje",
+        "yes": "Áno",
+        "no": "Nie",
+        "months": "{n, plural, one {# mesiac} few {# mesiace} other {# mesiacov}}"
+      },
+      "it-forfettario": {
+        "name": "Kalkulačka talianskeho režimu forfettario",
+        "title": "Kalkulačka regime forfettario 2026 (Taliansko): náhradná daň 15 % alebo 5 %",
+        "description": "Vypočítajte daň v talianskom regime forfettario na rok 2026: koeficient ziskovosti podľa činnosti, odvody INPS, zvýhodnená sadzba 15 % alebo 5 % pre začínajúcich a limity 85 000 € a 100 000 €.",
+        "lead": "Taliansky paušálny režim pre živnostníkov: namiesto dane z príjmov zo skutočného zisku platíte jednu náhradnú daň z pevne určeného podielu tržieb. Zadajte tržby a činnosť a uvidíte daň za rok 2026.",
+        "fields": {
+          "revenue": "Tržby prijaté v roku",
+          "activity": "Činnosť",
+          "contributions": "Sociálne odvody zaplatené v roku (INPS)",
+          "startup": "Nové podnikanie (rok začatia a štyri roky po ňom)"
+        },
+        "options": {
+          "activity": {
+            "trade": "Potravinárstvo, obchod, ubytovanie a reštaurácie (40 %)",
+            "streetOther": "Pouličný a trhový predaj nepotravinového tovaru (54 %)",
+            "intermediaries": "Obchodní sprostredkovatelia a zástupcovia (62 %)",
+            "construction": "Stavebníctvo a nehnuteľnosti (86 %)",
+            "professional": "Odborné, vedecké, technické, finančné, vzdelávacie a zdravotnícke služby (78 %)",
+            "other": "Ostatné činnosti (67 %)"
+          }
+        },
+        "lines": {
+          "grossIncome": "Príjem podľa koeficientu",
+          "taxableIncome": "Základ dane po odpočítaní odvodov",
+          "tax": "Náhradná daň"
+        },
+        "warnings": {
+          "exitNextYear": "Tržby nad 85 000 €: režim od budúceho roka končí.",
+          "exitNow": "Tržby nad 100 000 €: režim končí už v tomto roku a od chvíle prekročenia limitu platí bežná DPH a daň z príjmov."
+        },
+        "how": [
+          "Tržby sa vynásobia koeficientom ziskovosti vašej činnosti (kód ATECO). Výsledok je váš príjem, skutočné náklady sa neodpočítavajú.",
+          "Od tohto príjmu sa odpočítajú sociálne odvody zaplatené v roku. Náhradná daň nahrádza daň z príjmov, regionálne a obecné prirážky aj IRAP.",
+          "Sadzba je 15 %. V roku začatia podnikania a štyri roky po ňom je sadzba 5 %, ak ste v predchádzajúcich troch rokoch podobnú činnosť nevykonávali a nové podnikanie nie je pokračovaním bývalého zamestnania.",
+          "Do režimu môžete vstúpiť, ak tržby v predchádzajúcom roku neprekročili 85 000 €. Faktúry sú bez DPH a uvádzajú to v poznámke."
+        ]
+      },
+      "fr-micro": {
+        "name": "Kalkulačka pre francúzskeho micro-entrepreneur",
+        "title": "Kalkulačka micro-entrepreneur 2026 (Francúzsko): odvody a daň z príjmov",
+        "description": "Odhadnite sociálne odvody a daň z príjmov francúzskeho micro-entrepreneur na rok 2026: predaj, služby alebo slobodné povolania, versement libératoire alebo paušálny odpočet a limity obratu.",
+        "lead": "Francúzsky režim micro-entrepreneur: sociálne odvody sú pevný podiel z obratu a daň z príjmov je buď pevný podiel z obratu (versement libératoire), alebo bežná progresívna daň z obratu po odpočítaní paušálu.",
+        "fields": {
+          "revenue": "Obrat za rok",
+          "activity": "Činnosť",
+          "liberatoire": "Versement libératoire (daň z príjmov platená spolu s odvodmi)"
+        },
+        "options": {
+          "activity": {
+            "sales": "Predaj tovaru, jedlo na mieste, ubytovanie",
+            "services": "Obchodné a remeselné služby (BIC)",
+            "liberal": "Slobodné povolania (BNC, všeobecný režim)",
+            "cipav": "Regulované slobodné povolania (CIPAV)"
+          }
+        },
+        "lines": {
+          "social": "Sociálne odvody",
+          "liberatoire": "Daň z príjmov (versement libératoire)",
+          "total": "Spolu na zaplatenie",
+          "allowance": "Paušálny odpočet nákladov",
+          "taxableIncome": "Príjem, ktorý uvediete v daňovom priznaní"
+        },
+        "warnings": {
+          "overThreshold": "Obrat nad limitom režimu micro pre túto činnosť: ak ho prekročíte dva roky po sebe, režim micro končí."
+        },
+        "how": [
+          "Sociálne odvody sú obrat × sadzba vašej činnosti: 12,3 % pri predaji, 21,2 % pri obchodných a remeselných službách, 25,6 % pri slobodných povolaniach vo všeobecnom režime a 23,2 % pri poistených v CIPAV.",
+          "Bez versement libératoire sa odpočíta paušál na náklady (71 %, 50 % alebo 34 %, najmenej 305 €) a zvyšok sa zdaní spolu s ostatnými príjmami domácnosti podľa progresívnej stupnice.",
+          "S versement libératoire je daň z príjmov 1 %, 1,7 % alebo 2,2 % z obratu a platí sa spolu s odvodmi. Môžete si ho zvoliť, len ak zdaniteľný príjem vašej domácnosti pred dvoma rokmi neprekročil stanovený limit.",
+          "Limity na rok 2026: 203 100 € pri predaji a ubytovaní, 83 600 € pri službách. Malý príspevok na vzdelávanie (CFP) ani miestne dane nie sú započítané."
+        ]
+      },
+      "pt-simplificado": {
+        "name": "Kalkulačka portugalského zjednodušeného režimu",
+        "title": "Kalkulačka regime simplificado 2026 (Portugalsko): základ dane",
+        "description": "Vypočítajte základ dane v portugalskom regime simplificado pre kategóriu B: koeficienty 0,15, 0,75 a 0,35, zníženie pre začínajúcich podnikateľov a limit 200 000 €.",
+        "lead": "V portugalskom zjednodušenom režime sa živnostníci zdaňujú z pevne určeného podielu tržieb. Zadajte tržby a činnosť a uvidíte príjem, ktorý ide do vášho priznania k IRS.",
+        "fields": {
+          "revenue": "Tržby za rok",
+          "activity": "Činnosť",
+          "start": "Rok podnikania"
+        },
+        "options": {
+          "activity": {
+            "sales": "Predaj tovaru, reštaurácie a hotely (0,15)",
+            "professions": "Profesie z tabuľky čl. 151 (0,75)",
+            "services": "Ostatné služby (0,35)"
+          },
+          "start": {
+            "none": "Tretí rok alebo neskôr",
+            "first": "Prvý rok (koeficient −50 %)",
+            "second": "Druhý rok (koeficient −25 %)"
+          }
+        },
+        "lines": {
+          "taxableIncome": "Základ dane (kategória B)"
+        },
+        "warnings": {
+          "overThreshold": "Tržby nad 200 000 €: zjednodušený režim je určený pre tržby do tejto výšky a ich prekročenie vás môže presunúť do riadneho účtovníctva. Overte si čl. 28 zákona o IRS."
+        },
+        "how": [
+          "Základ dane sú tržby × koeficient činnosti (čl. 31 CIRS): 0,15 pri predaji a pohostinstve, 0,75 pri profesiách uvedených v tabuľke čl. 151 a 0,35 pri ostatných službách.",
+          "V prvom a druhom roku podnikania sa koeficienty 0,75 a 0,35 znižujú o 50 % a 25 %, ak v týchto rokoch nemáte príjmy zo zamestnania ani dôchodok a neukončili ste inú činnosť pred menej ako piatimi rokmi.",
+          "Pri koeficientoch 0,75 a 0,35 musí byť 15 % tržieb podložených výdavkami alebo odpočtami na portáli e-fatura. Čo chýba, sa pripočíta k základu dane. Kalkulačka počíta s tým, že nič nechýba.",
+          "Príjem sa potom zdaní progresívnou sadzbou IRS spolu s ostatnými príjmami domácnosti. To už táto kalkulačka nepočíta."
+        ]
+      },
+      "pl-ryczalt": {
+        "name": "Kalkulačka poľského ryczałtu",
+        "title": "Kalkulačka ryczałt 2026 (Poľsko): paušálna daň a zdravotné poistenie",
+        "description": "Vypočítajte poľský ryczałt od przychodów ewidencjonowanych na rok 2026: sadzba podľa činnosti, pásmo zdravotného poistenia a jeho 50 % odpočet, sociálne odvody a limit.",
+        "lead": "Poľská paušálna daň z evidovaných príjmov: pevná sadzba z tržieb, bez odpočtu nákladov. Zadajte ročné tržby a sadzbu svojej činnosti a uvidíte daň a zdravotné poistenie za rok 2026.",
+        "fields": {
+          "revenue": "Tržby za rok",
+          "rate": "Sadzba pre vašu činnosť",
+          "social": "Zaplatené sociálne odvody (ZUS)"
+        },
+        "options": {
+          "rate": {
+            "2": "2 % – predaj vlastných poľnohospodárskych produktov",
+            "3": "3 % – obchod, reštaurácie (okrem alkoholu)",
+            "10": "10 % – predaj práv k nehnuteľnostiam",
+            "12": "12 % – IT služby",
+            "14": "14 % – zdravotnícke služby, architektúra, inžinierstvo",
+            "15": "15 % – niektoré služby, napr. reklama, prieskum trhu",
+            "17": "17 % – niektoré slobodné povolania",
+            "8_5": "8,5 % (nad 100 000 PLN 12,5 %) – prenájom a ďalšie služby",
+            "5_5": "5,5 % – výroba a stavebníctvo"
+          }
+        },
+        "lines": {
+          "health": "Zdravotné poistenie za rok",
+          "taxBase": "Tržby po odpočtoch",
+          "tax": "Paušálna daň"
+        },
+        "warnings": {
+          "overLimit": "Tržby nad limitom (2 000 000 €): ryczałt budúci rok použiť nemôžete."
+        },
+        "how": [
+          "Daň sú tržby × sadzba činnosti. Náklady sa neodpočítavajú, ale odpočítavajú sa sociálne odvody zaplatené do ZUS a 50 % zaplateného zdravotného poistenia.",
+          "Zdravotné poistenie je v roku 2026 pevná mesačná suma podľa ročných tržieb: 498,35 PLN do 60 000 PLN, 830,58 PLN do 300 000 PLN a 1 495,04 PLN nad túto hranicu. Kalkulačka počíta 12 mesiacov.",
+          "Pri sadzbe 8,5 % sa tržby nad 100 000 PLN ročne zdania sadzbou 12,5 %. Kalkulačka to rozpočíta na základ po odpočtoch pomerne.",
+          "Ryczałt môžete použiť, ak tržby v predchádzajúcom roku neprekročili 2 000 000 € (8 517 200 PLN na rok 2026). Sadzba sa riadi kódom PKWiU každej činnosti. Skôr než sa na výsledok spoľahnete, overte si ten svoj."
+        ]
+      },
+      "hu-kata": {
+        "name": "Kalkulačka maďarskej KATA",
+        "title": "Kalkulačka KATA 2026 (Maďarsko): paušálna daň a 40 % daň nad limit",
+        "description": "Vypočítajte maďarskú paušálnu daň KATA na rok 2026: 50 000 HUF mesačne, ročný limit 18 miliónov HUF pomerne podľa mesiacov a 40 % daň z tržieb nad limit.",
+        "lead": "Maďarská paušálna daň pre malých živnostníkov: pevná mesačná suma pokryje daň z príjmov aj odvody. Zadajte tržby a počet mesiacov v KATA a uvidíte, koľko zaplatíte za rok 2026.",
+        "fields": {
+          "revenue": "Tržby v roku",
+          "months": "Mesiace v KATA"
+        },
+        "lines": {
+          "flat": "Paušálna daň",
+          "cap": "Limit tržieb pre tieto mesiace",
+          "special": "Daň z tržieb nad limit",
+          "total": "Spolu za rok"
+        },
+        "warnings": {
+          "overCap": "Tržby nad limitom: z prebytku sa platí daň 40 %, a to do 25. februára nasledujúceho roka."
+        },
+        "how": [
+          "Paušálna daň je 50 000 HUF za každý začatý mesiac v KATA. Mesiace, keď ste celé poberali nemocenské alebo rodičovské dávky, alebo keď bolo podnikanie prerušené, sú bez dane, ak v nich nemáte žiadne tržby.",
+          "Ročný limit tržieb je 18 miliónov HUF, alebo 1,5 milióna HUF za každý mesiac v KATA, ak ste v nej neboli celý rok. Tržby nad limit sa zdaňujú sadzbou 40 %.",
+          "KATA môžu využiť len živnostníci na hlavnú činnosť a len pri predaji súkromným osobám: príjem od firmy alebo iného platiteľa ukončí KATA odo dňa pred jeho prijatím.",
+          "Po 30. novembri 2026 už do KATA nikto vstúpiť nemôže. Od roku 2027 ju nahrádza nový zákon a tí, ktorí už v KATA sú, v nej môžu zostať. Skôr než budete plánovať rok 2027, overte si nové pravidlá."
+        ]
+      },
+      "ro-micro": {
+        "name": "Kalkulačka rumunskej dane mikropodnikov",
+        "title": "Kalkulačka dane mikropodnikov 2026 (Rumunsko): 1 % z tržieb",
+        "description": "Vypočítajte rumunskú daň z príjmov mikropodnikov na rok 2026: jedna sadzba 1 % z tržieb pre firmy s tržbami do 100 000 €.",
+        "lead": "Rumunské mikropodniky platia daň z tržieb namiesto dane zo zisku. Od roku 2026 platí jedna sadzba 1 %. Zadajte ročné tržby a uvidíte daň.",
+        "fields": {
+          "revenue": "Tržby za rok"
+        },
+        "lines": {
+          "tax": "Daň mikropodnikov"
+        },
+        "how": [
+          "Daň je 1 % zo zdaniteľných tržieb za rok a platí sa štvrťročne.",
+          "Firma môže režim použiť, ak jej tržby v predchádzajúcom roku neprekročili 100 000 € prepočítaných kurzom BNR ku koncu toho roka a spĺňa ďalšie podmienky (aspoň jeden zamestnanec, podiely vlastníkov v iných mikropodnikoch).",
+          "Ak tržby počas roka prekročia 100 000 €, firma od tohto štvrťroka prechádza na daň zo zisku.",
+          "Dividendy vyplatené vlastníkom sa zdaňujú osobitne a do tohto výpočtu nepatria."
+        ]
+      },
+      "at-basispauschalierung": {
+        "name": "Kalkulačka rakúskeho paušálu na výdavky",
+        "title": "Kalkulačka Basispauschalierung 2026 (Rakúsko): paušál 15 % alebo 6 %",
+        "description": "Vypočítajte zisk v rakúskej Basispauschalierung na rok 2026: paušálne výdavky 15 % (max. 63 000 €) alebo 6 % (max. 25 200 €), náklady odpočítateľné navyše a limit 420 000 €.",
+        "lead": "Rakúsko umožňuje malým firmám odpočítať namiesto evidencie jednotlivých nákladov pevný podiel obratu ako výdavky. Zadajte obrat a činnosť a uvidíte zisk, ktorý ide do priznania k dani z príjmov za rok 2026.",
+        "fields": {
+          "revenue": "Obrat za rok (bez DPH)",
+          "activity": "Činnosť",
+          "goods": "Tovar, materiál a mzdy",
+          "social": "Zaplatené sociálne poistenie (SVS)"
+        },
+        "options": {
+          "activity": {
+            "general": "Väčšina podnikania (15 %, najviac 63 000 €)",
+            "reduced": "Poradenstvo, písanie, prednášky, výučba (6 %, najviac 25 200 €)"
+          }
+        },
+        "lines": {
+          "flat": "Paušálne výdavky",
+          "profit": "Zisk"
+        },
+        "warnings": {
+          "overLimit": "Obrat nad 420 000 €: ak to bol obrat predchádzajúceho roka, paušál použiť nemôžete."
+        },
+        "how": [
+          "Paušálne výdavky sú 15 % z obratu, najviac 63 000 €. Pri poradenskej, spisovateľskej, prednáškovej, vedeckej, pedagogickej a podobnej činnosti a pri konateľoch, ktorí sú zároveň spoločníkmi, je to 6 %, najviac 25 200 €.",
+          "Nákupy tovaru a materiálu, mzdy a sociálne poistenie sa odpočítavajú navyše k paušálu. Všetky ostatné náklady paušál pokrýva.",
+          "Paušál môžete použiť, ak obrat v predchádzajúcom roku neprekročil 420 000 €. Keď z neho odídete, päť rokov sa k nemu nemôžete vrátiť.",
+          "Zisk sa potom zdaní progresívnou sadzbou dane z príjmov. Nezdaniteľná časť zisku (Gewinnfreibetrag) a ďalšie odpočty tu nie sú započítané."
+        ]
+      },
+      "gb-trading-allowance": {
+        "name": "Kalkulačka britského trading allowance",
+        "title": "Kalkulačka trading allowance 2026/27 (Veľká Británia): 1 000 £ alebo výdavky",
+        "description": "Zistite, či vám nižší zdaniteľný zisk dá britský trading allowance vo výške 1 000 £, alebo skutočné výdavky, a či malé príjmy z podnikania musíte vôbec priznať.",
+        "lead": "Vo Veľkej Británii je prvých 1 000 £ ročných príjmov z podnikania oslobodených od dane. Nad túto sumu odpočítate buď 1 000 £, alebo skutočné výdavky. Zadajte príjmy a výdavky a uvidíte, čo sa oplatí viac.",
+        "fields": {
+          "revenue": "Hrubé príjmy z podnikania za daňový rok",
+          "expenses": "Uznateľné výdavky"
+        },
+        "lines": {
+          "withAllowance": "Zisk s odpočtom 1 000 £",
+          "withExpenses": "Zisk so skutočnými výdavkami",
+          "best": "Nižší zdaniteľný zisk"
+        },
+        "warnings": {
+          "noReport": "Príjmy do 1 000 £ vrátane: HMRC ich hlásiť ani podávať priznanie nemusíte.",
+          "useAllowance": "Nižší zisk vám dá trading allowance.",
+          "useExpenses": "Nižší zisk vám dajú skutočné výdavky."
+        },
+        "how": [
+          "Hrubé príjmy z podnikania do 1 000 £ za daňový rok (6. apríla až 5. apríla) sa nehlásia a nezdaňujú.",
+          "Nad 1 000 £ sa zaregistrujete do Self Assessment a vyberiete si: odpočítate buď paušál 1 000 £, alebo skutočné uznateľné výdavky, nie oboje.",
+          "Ak sú výdavky vyššie ako príjmy, so skutočnými výdavkami môžete vykázať stratu na započítanie. S paušálom to nejde.",
+          "Paušál sa nedá použiť na príjmy od vlastnej firmy alebo spoločnosti (partnership), od vášho zamestnávateľa ani od zamestnávateľa manžela či manželky. Daň z príjmov (Income Tax) a National Insurance zo zisku sa tu nepočítajú."
+        ]
+      }
+    }
   }
 }

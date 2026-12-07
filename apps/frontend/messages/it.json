@@ -9328,7 +9328,7 @@
         },
         "fx": {
           "name": "Convertitore di cambi ČNB",
-          "title": "Cambi ČNB e convertitore di valuta",
+          "title": "Cambi della Banca nazionale ceca (ČNB) e convertitore di valuta",
           "description": "I cambi odierni della Banca nazionale ceca (ČNB) e la conversione tra due valute qualsiasi dell’elenco, CZK inclusa, per le fatture in valuta estera.",
           "lead": "La ČNB pubblica i cambi ogni giorno lavorativo dopo le 14:30. L’IVA ceca utilizza questi cambi per convertire le fatture in valuta estera.",
           "keywords": "cnb cambio czk eur usd conversione valuta fattura estera",
@@ -16530,5 +16530,315 @@
     "notSubmit": "Non invia fatture a una piattaforma pubblica di fatturazione elettronica e non le comunica al fisco.",
     "notAdvice": "Non sostituisce il commercialista. Le regole in questa pagina sono un riassunto, non consulenza fiscale.",
     "ctaDemo": "Prova la demo come azienda in {country}"
+  },
+  "countryTools": {
+    "badge": "Paese: {country}",
+    "euroArea": "Area dell’euro",
+    "checked": "Dati e fonti verificati l’ultima volta il {date}.",
+    "index": {
+      "title": "Strumenti per paese",
+      "lead": "Le regole cambiano da un paese all’altro. Ognuno di questi strumenti segue la legge di un solo paese o il listino dei cambi di una sola banca centrale, e lo indica in cima alla pagina."
+    },
+    "rates": {
+      "name": "Cambi {bank}",
+      "title": "Cambi {bank} e convertitore {currency} ({country})",
+      "description": {
+        "daily": "I cambi ufficiali pubblicati da {publisher} in {currency} per ogni giorno lavorativo, compresi i giorni passati, con un convertitore tra due valute qualsiasi dell’elenco.",
+        "monthly": "I cambi mensili ufficiali pubblicati da {publisher} in {currency}, con un convertitore tra due valute qualsiasi dell’elenco.",
+        "quarterly": "I cambi trimestrali ufficiali pubblicati da {publisher} rispetto a {currency}, con un convertitore tra due valute qualsiasi dell’elenco."
+      },
+      "sources": {
+        "ecb": "La Banca centrale europea pubblica i tassi di riferimento dell’euro ogni giorno lavorativo intorno alle 16:00 CET. Molte imprese dell’area dell’euro li usano per convertire le fatture in valuta estera.",
+        "nbp": "Narodowy Bank Polski pubblica la tabella A dei cambi medi ogni giorno lavorativo polacco verso mezzogiorno. Ai fini dell’IVA polacca, le fatture in valuta estera si convertono con la tabella del giorno lavorativo precedente il momento impositivo.",
+        "mnb": "Magyar Nemzeti Bank pubblica i cambi ufficiali del fiorino ogni giorno lavorativo ungherese. Alcune valute sono quotate per 100 unità.",
+        "bnr": "Banca Națională a României pubblica i cambi di riferimento ogni giorno bancario intorno alle 13:00. Ai fini dell’IVA rumena, le fatture in valuta estera si convertono di solito al cambio pubblicato il giorno bancario precedente il momento impositivo.",
+        "riksbank": "Sveriges Riksbank pubblica i cambi medi giornalieri della corona svedese ogni giorno bancario svedese.",
+        "nationalbanken": "Danmarks Nationalbank pubblica i cambi della corona danese ogni giorno bancario danese, quotati per 100 unità di valuta estera.",
+        "norges-bank": "Norges Bank pubblica i cambi della corona norvegese ogni giorno bancario norvegese. Alcune valute sono quotate per 100 unità.",
+        "hmrc": "HM Revenue & Customs pubblica un cambio per ogni mese, che le imprese del Regno Unito possono usare per convertire importi in valuta estera ai fini doganali e IVA.",
+        "rba": "La Reserve Bank of Australia pubblica cambi indicativi del dollaro australiano alle 16:00 ora di Sydney, ogni giorno lavorativo.",
+        "bank-of-canada": "La Bank of Canada pubblica ogni giorno lavorativo, entro le 16:30 ET, un unico cambio medio giornaliero per ciascuna valuta rispetto al dollaro canadese.",
+        "us-treasury": "Il Tesoro degli Stati Uniti pubblica ogni trimestre i cambi per la rendicontazione. Li usano le agenzie federali, e spesso anche le imprese per la rendicontazione negli Stati Uniti."
+      },
+      "frequency": {
+        "daily": "pubblicato ogni giorno lavorativo",
+        "monthly": "un cambio per tutto il mese",
+        "quarterly": "un cambio per tutto il trimestre"
+      },
+      "listDate": "Listino {bank} del {date}",
+      "code": "Valuta",
+      "perUnit": "{base} per 1 unità",
+      "quoted": "Come pubblicato",
+      "quotedPerBase": "{value} {code} = 1 {base}",
+      "quotedPerUnits": "{units} {code} = {value} {base}",
+      "source": "Fonte: {publisher}",
+      "crossNote": "Cambio incrociato tramite {currency}, dal listino {bank}.",
+      "unavailable": "Al momento non riusciamo a caricare i cambi {bank}. Riprovi più tardi o li consulti sul sito di {publisher}.",
+      "fallback": "Non c’è un listino {bank} per il {day}, quindi vale il listino del {date}.",
+      "latestOnly": "{bank} pubblica come dati solo il listino corrente, quindi qui non è possibile mostrare i giorni passati.",
+      "vatRule": "{country}: ai fini IVA, una fattura in valuta estera si converte al cambio {bank} dell’ultimo listino pubblicato prima del momento impositivo ({rule}).",
+      "noVatRule": "La normativa fiscale del paese ({country}) non lega la conversione ai fini IVA solo a questo listino. Verifichi quale cambio accetta la Sua amministrazione finanziaria prima di usarlo per una fattura.",
+      "how": {
+        "per_unit": "{bank} indica quanti {currency} costa un’unità (o 100 unità) di ciascuna valuta. La tabella mostra il valore come pubblicato e ricalcolato per 1 unità.",
+        "per_base": "{bank} indica quante unità di ciascuna valuta si ottengono con un {currency}. La tabella mostra il valore come pubblicato e ricalcolato in {currency} per 1 unità.",
+        "cross": "Una coppia senza {currency} si converte tramite {currency} (cambio incrociato): è così che si combinano i cambi del listino di una sola banca.",
+        "cache": "I cambi arrivano direttamente dal flusso di dati ufficiale {bank}. Un listino passato non cambia mai; quello corrente si aggiorna ogni ora."
+      }
+    },
+    "regimes": {
+      "common": {
+        "validFor": "Dati per l’anno d’imposta {year}.",
+        "disclaimer": "Il risultato è una stima approssimativa secondo le regole del paese ({country}) per un caso tipico. Non sostituisce un commercialista o un consulente fiscale locale e non tiene conto di altri redditi, deduzioni e casi particolari. Verifichi le fonti ufficiali qui sotto prima di farvi affidamento.",
+        "sources": "Fonti ufficiali",
+        "yes": "Sì",
+        "no": "No",
+        "months": "{n, plural, one {# mese} other {# mesi}}"
+      },
+      "it-forfettario": {
+        "name": "Calcolatore regime forfettario",
+        "title": "Calcolo regime forfettario 2026 (Italia): imposta sostitutiva 15 % o 5 %",
+        "description": "Calcoli l’imposta del regime forfettario per il 2026: coefficiente di redditività per attività, contributi previdenziali INPS, aliquota del 15 % o del 5 % per le nuove attività e i limiti di 85.000 € e 100.000 €.",
+        "lead": "Il regime forfettario per i lavoratori autonomi individuali: si paga un’unica imposta sostitutiva su una quota fissa dei ricavi, invece dell’IRPEF sull’utile effettivo. Inserisca ricavi e attività per vedere l’imposta per il 2026.",
+        "fields": {
+          "revenue": "Ricavi o compensi incassati nell’anno",
+          "activity": "Attività",
+          "contributions": "Contributi previdenziali versati nell’anno (INPS)",
+          "startup": "Nuova attività (anno di inizio e i quattro successivi)"
+        },
+        "options": {
+          "activity": {
+            "trade": "Industrie alimentari e delle bevande, commercio, alloggio e ristorazione (40 %)",
+            "streetOther": "Commercio ambulante di prodotti non alimentari (54 %)",
+            "intermediaries": "Intermediari del commercio (62 %)",
+            "construction": "Costruzioni e attività immobiliari (86 %)",
+            "professional": "Attività professionali, scientifiche, tecniche, finanziarie, di istruzione e sanitarie (78 %)",
+            "other": "Altre attività (67 %)"
+          }
+        },
+        "lines": {
+          "grossIncome": "Reddito con il coefficiente di redditività",
+          "taxableIncome": "Reddito imponibile dopo i contributi",
+          "tax": "Imposta sostitutiva"
+        },
+        "warnings": {
+          "exitNextYear": "Ricavi oltre 85.000 €: il regime cessa dall’anno successivo.",
+          "exitNow": "Ricavi oltre 100.000 €: il regime cessa già quest’anno, e IVA e imposte sui redditi ordinarie si applicano dal momento in cui si supera il limite."
+        },
+        "how": [
+          "I ricavi si moltiplicano per il coefficiente di redditività della Sua attività (codice ATECO). Il risultato è il reddito; i costi effettivi non si deducono.",
+          "Da questo reddito si deducono i contributi previdenziali versati nell’anno. L’imposta sostitutiva sostituisce IRPEF, addizionali regionali e comunali e IRAP.",
+          "L’aliquota è del 15 %. Per l’anno di inizio dell’attività e i quattro successivi è del 5 %, se nei tre anni precedenti non ha svolto un’attività simile e la nuova attività non prosegue un precedente rapporto di lavoro.",
+          "Si può aderire se i ricavi dell’anno precedente non hanno superato 85.000 €. Le fatture sono senza IVA e lo indicano con un’apposita dicitura."
+        ]
+      },
+      "fr-micro": {
+        "name": "Calcolatore micro-entrepreneur francese",
+        "title": "Calcolo micro-entrepreneur 2026 (Francia): contributi e imposte",
+        "description": "Stimi i contributi sociali e l’imposta sul reddito di un micro-entrepreneur francese per il 2026: vendite, servizi o professioni liberali, versement libératoire o abbattimento forfettario, e le soglie di fatturato.",
+        "lead": "Il regime francese del micro-entrepreneur: i contributi sociali sono una quota fissa del fatturato, e l’imposta sul reddito è una quota fissa del fatturato (versement libératoire) oppure si calcola con gli scaglioni ordinari sul fatturato dopo un abbattimento forfettario.",
+        "fields": {
+          "revenue": "Fatturato dell’anno",
+          "activity": "Attività",
+          "liberatoire": "Versement libératoire (imposta sul reddito pagata con i contributi)"
+        },
+        "options": {
+          "activity": {
+            "sales": "Vendita di beni, consumazione sul posto, alloggio",
+            "services": "Servizi commerciali e artigianali (BIC)",
+            "liberal": "Professioni liberali (BNC, regime generale)",
+            "cipav": "Professioni liberali regolamentate (CIPAV)"
+          }
+        },
+        "lines": {
+          "social": "Contributi sociali",
+          "liberatoire": "Imposta sul reddito (versement libératoire)",
+          "total": "Totale da pagare",
+          "allowance": "Abbattimento forfettario per spese",
+          "taxableIncome": "Reddito da aggiungere alla dichiarazione"
+        },
+        "warnings": {
+          "overThreshold": "Fatturato oltre la soglia micro per questa attività: se resta oltre la soglia per due anni di fila, il regime micro cessa."
+        },
+        "how": [
+          "I contributi sociali sono il fatturato × l’aliquota della Sua attività: 12,3 % per le vendite, 21,2 % per i servizi commerciali e artigianali, 25,6 % per le professioni liberali del regime generale e 23,2 % per quelle iscritte alla CIPAV.",
+          "Senza versement libératoire si applica un abbattimento forfettario per spese (71 %, 50 % o 34 %, almeno 305 €) e il resto è tassato con gli altri redditi del nucleo familiare secondo gli scaglioni progressivi.",
+          "Con il versement libératoire, l’imposta sul reddito è l’1 %, l’1,7 % o il 2,2 % del fatturato, pagata insieme ai contributi. È possibile solo se il reddito imponibile del nucleo familiare di due anni prima era sotto il limite previsto.",
+          "Soglie per il 2026: 203.100 € per vendite e alloggio, 83.600 € per i servizi. Il piccolo contributo per la formazione (CFP) ed eventuali imposte locali non sono inclusi."
+        ]
+      },
+      "pt-simplificado": {
+        "name": "Calcolatore del regime semplificato portoghese",
+        "title": "Calcolatore regime simplificado 2026 (Portogallo): reddito imponibile",
+        "description": "Calcoli il reddito imponibile nel regime simplificado portoghese per la categoria B: coefficienti 0,15, 0,75 e 0,35, la riduzione per le nuove attività e il limite di 200.000 €.",
+        "lead": "Nel regime semplificato del Portogallo, i lavoratori autonomi individuali sono tassati su una quota fissa dei ricavi. Inserisca ricavi e attività per vedere il reddito che entra nella dichiarazione IRS.",
+        "fields": {
+          "revenue": "Ricavi dell’anno",
+          "activity": "Attività",
+          "start": "Anno di attività"
+        },
+        "options": {
+          "activity": {
+            "sales": "Vendita di beni, ristoranti e alberghi (0,15)",
+            "professions": "Professioni della tabella dell’art. 151 (0,75)",
+            "services": "Altri servizi (0,35)"
+          },
+          "start": {
+            "none": "Terzo anno o successivo",
+            "first": "Primo anno (coefficiente −50 %)",
+            "second": "Secondo anno (coefficiente −25 %)"
+          }
+        },
+        "lines": {
+          "taxableIncome": "Reddito imponibile (categoria B)"
+        },
+        "warnings": {
+          "overThreshold": "Ricavi oltre 200.000 €: il regime semplificato è pensato per ricavi fino a questo importo, e superarlo può portarLa alla contabilità organizzata. Verifichi l’art. 28 del codice IRS."
+        },
+        "how": [
+          "Il reddito imponibile è ricavi × coefficiente dell’attività (CIRS art. 31): 0,15 per vendite e ospitalità, 0,75 per le professioni della tabella dell’art. 151, 0,35 per gli altri servizi.",
+          "Nel primo e nel secondo anno di attività i coefficienti 0,75 e 0,35 si riducono del 50 % e del 25 %, se in quegli anni non ha redditi da lavoro dipendente o da pensione e non ha cessato un’attività da meno di cinque anni.",
+          "Con i coefficienti 0,75 e 0,35, il 15 % dei ricavi deve essere coperto da spese o deduzioni sul portale e-fatura; la parte mancante si aggiunge al reddito imponibile. Questo calcolatore presume che non manchi nulla.",
+          "Il reddito è poi tassato con gli scaglioni progressivi IRS insieme agli altri redditi del nucleo familiare, cosa che questo calcolatore non calcola."
+        ]
+      },
+      "pl-ryczalt": {
+        "name": "Calcolatore ryczałt polacco",
+        "title": "Calcolo ryczałt 2026 (Polonia): imposta forfettaria e contributo sanitario",
+        "description": "Calcoli il ryczałt od przychodów ewidencjonowanych polacco per il 2026: aliquota per attività, fascia del contributo sanitario e la sua deduzione del 50 %, contributi sociali e limite.",
+        "lead": "L’imposta forfettaria polacca sui ricavi registrati: un’aliquota fissa sui ricavi, senza dedurre i costi. Inserisca i ricavi annui e l’aliquota della Sua attività per vedere l’imposta e il contributo sanitario per il 2026.",
+        "fields": {
+          "revenue": "Ricavi dell’anno",
+          "rate": "Aliquota della Sua attività",
+          "social": "Contributi sociali versati (ZUS)"
+        },
+        "options": {
+          "rate": {
+            "2": "2 % – vendita di prodotti agricoli propri",
+            "3": "3 % – commercio, ristorazione (esclusi alcolici)",
+            "10": "10 % – vendita di diritti immobiliari",
+            "12": "12 % – servizi informatici",
+            "14": "14 % – servizi sanitari, architettura, ingegneria",
+            "15": "15 % – alcuni servizi, ad es. pubblicità, ricerche di mercato",
+            "17": "17 % – alcune libere professioni",
+            "8_5": "8,5 % (12,5 % oltre 100.000 PLN) – affitti e altri servizi",
+            "5_5": "5,5 % – produzione e costruzioni"
+          }
+        },
+        "lines": {
+          "health": "Contributo sanitario annuo",
+          "taxBase": "Ricavi dopo le deduzioni",
+          "tax": "Imposta forfettaria"
+        },
+        "warnings": {
+          "overLimit": "Ricavi oltre il limite (2.000.000 €): il ryczałt non è disponibile l’anno prossimo."
+        },
+        "how": [
+          "L’imposta è ricavi × aliquota dell’attività. I costi non si deducono, ma si deducono i contributi sociali versati allo ZUS e il 50 % del contributo sanitario versato.",
+          "Nel 2026 il contributo sanitario è un importo mensile fisso in base ai ricavi annui: 498,35 PLN fino a 60.000 PLN, 830,58 PLN fino a 300.000 PLN e 1.495,04 PLN oltre. Il calcolatore considera 12 mesi.",
+          "Con l’aliquota dell’8,5 %, i ricavi oltre 100.000 PLN l’anno sono tassati al 12,5 %; il calcolatore lo ripartisce in proporzione sulla base dopo le deduzioni.",
+          "Il ryczałt è possibile se i ricavi dell’anno precedente non hanno superato 2.000.000 € (8.517.200 PLN per il 2026). L’aliquota dipende dal codice PKWiU di ogni attività; verifichi il Suo prima di fare affidamento sul risultato."
+        ]
+      },
+      "hu-kata": {
+        "name": "Calcolatore KATA ungherese",
+        "title": "Calcolatore KATA 2026 (Ungheria): imposta fissa e 40 % oltre il limite",
+        "description": "Calcoli l’imposta fissa ungherese KATA per il 2026: 50.000 HUF al mese, il limite annuo di 18 milioni di HUF in proporzione ai mesi e l’imposta del 40 % sui ricavi oltre il limite.",
+        "lead": "L’imposta fissa ungherese per i piccoli imprenditori individuali: un importo mensile fisso copre imposta sul reddito e contributi. Inserisca i ricavi e i mesi in KATA per vedere quanto paga nel 2026.",
+        "fields": {
+          "revenue": "Ricavi nell’anno",
+          "months": "Mesi in KATA"
+        },
+        "lines": {
+          "flat": "Imposta fissa",
+          "cap": "Limite di ricavi per questi mesi",
+          "special": "Imposta sui ricavi oltre il limite",
+          "total": "Totale dell’anno"
+        },
+        "warnings": {
+          "overCap": "Ricavi oltre il limite: sull’eccedenza è dovuta un’imposta del 40 %, entro il 25 febbraio dell’anno successivo."
+        },
+        "how": [
+          "L’imposta fissa è di 50.000 HUF per ogni mese iniziato in KATA. I mesi trascorsi interamente in malattia, con indennità parentali o con l’attività sospesa sono esenti, se in quei mesi non ci sono ricavi.",
+          "Il limite annuo di ricavi è di 18 milioni di HUF, oppure di 1,5 milioni di HUF per ogni mese in KATA se il periodo è stato inferiore all’anno intero. I ricavi oltre il limite sono tassati al 40 %.",
+          "Solo gli imprenditori individuali a tempo pieno possono usare KATA, e solo per vendite a privati: un ricavo da un’impresa o da un altro pagatore fa cessare KATA dal giorno prima dell’incasso.",
+          "Nessuno può aderire dopo il 30 novembre 2026. Dal 2027 la sostituisce una nuova legge, e chi è già in KATA può restare; verifichi le nuove regole prima di fare piani per il 2027."
+        ]
+      },
+      "ro-micro": {
+        "name": "Calcolatore dell’imposta sulle microimprese rumene",
+        "title": "Calcolatore imposta microimprese 2026 (Romania): 1 % dei ricavi",
+        "description": "Calcoli l’imposta rumena sul reddito delle microimprese per il 2026: un’unica aliquota dell’1 % dei ricavi, per le società con ricavi fino a 100.000 €.",
+        "lead": "In Romania le microimprese pagano l’imposta sui ricavi invece che sull’utile. Dal 2026 c’è un’unica aliquota dell’1 %. Inserisca i ricavi dell’anno per vedere l’imposta.",
+        "fields": {
+          "revenue": "Ricavi dell’anno"
+        },
+        "lines": {
+          "tax": "Imposta sulle microimprese"
+        },
+        "how": [
+          "L’imposta è l’1 % dei ricavi imponibili dell’anno e si paga ogni trimestre.",
+          "Una società può usare il regime se i ricavi dell’anno precedente non hanno superato 100.000 €, convertiti al cambio BNR di fine anno, e se soddisfa le altre condizioni (almeno un dipendente, partecipazioni dei soci in altre microimprese).",
+          "Se i ricavi superano 100.000 € nel corso dell’anno, la società passa all’imposta sugli utili da quel trimestre.",
+          "I dividendi pagati ai soci sono tassati a parte e non rientrano in questo calcolo."
+        ]
+      },
+      "at-basispauschalierung": {
+        "name": "Calcolatore delle spese forfettarie austriache",
+        "title": "Basispauschalierung 2026 (Austria): spese forfettarie del 15 % o 6 %",
+        "description": "Calcoli l’utile con la Basispauschalierung austriaca per il 2026: spese forfettarie del 15 % (max 63.000 €) o del 6 % (max 25.200 €), i costi dedotti in aggiunta e il limite di 420.000 €.",
+        "lead": "L’Austria consente alle piccole imprese di dedurre come spese una quota fissa del fatturato, invece di registrare ogni costo. Inserisca fatturato e attività per vedere l’utile che entra nella dichiarazione dei redditi per il 2026.",
+        "fields": {
+          "revenue": "Fatturato dell’anno (IVA esclusa)",
+          "activity": "Attività",
+          "goods": "Merci, materiali e salari",
+          "social": "Contributi previdenziali versati (SVS)"
+        },
+        "options": {
+          "activity": {
+            "general": "La maggior parte delle attività (15 %, al massimo 63.000 €)",
+            "reduced": "Consulenza, scrittura, conferenze, insegnamento (6 %, al massimo 25.200 €)"
+          }
+        },
+        "lines": {
+          "flat": "Spese forfettarie",
+          "profit": "Utile"
+        },
+        "warnings": {
+          "overLimit": "Fatturato oltre 420.000 €: il forfait non è disponibile se questo è stato il fatturato dell’anno precedente."
+        },
+        "how": [
+          "Le spese forfettarie sono il 15 % del fatturato, al massimo 63.000 €. Per consulenza, scrittura, conferenze, attività scientifica, insegnamento e attività simili, e per gli amministratori che sono anche soci, sono il 6 %, al massimo 25.200 €.",
+          "Gli acquisti di merci e materiali, i salari e i contributi previdenziali si deducono in aggiunta all’importo forfettario; tutti gli altri costi sono coperti da esso.",
+          "Il forfait è disponibile se il fatturato dell’anno precedente non ha superato 420.000 €. Una volta usciti, non si può rientrare per cinque anni.",
+          "L’utile è poi tassato con gli scaglioni progressivi dell’imposta sul reddito; la franchigia sull’utile e le altre deduzioni non sono incluse qui."
+        ]
+      },
+      "gb-trading-allowance": {
+        "name": "Calcolatore trading allowance (Regno Unito)",
+        "title": "Trading allowance 2026/27 (Regno Unito): 1.000 £ o spese effettive",
+        "description": "Verifichi se la trading allowance britannica di 1.000 £ o le Sue spese effettive danno l’utile imponibile più basso, e se deve davvero dichiarare piccoli redditi d’impresa.",
+        "lead": "Nel Regno Unito le prime 1.000 £ l’anno di redditi d’impresa sono esenti da imposte. Oltre questa soglia si deducono 1.000 £ oppure le spese effettive. Inserisca redditi e spese per vedere quale opzione conviene.",
+        "fields": {
+          "revenue": "Redditi d’impresa lordi dell’anno fiscale",
+          "expenses": "Spese deducibili"
+        },
+        "lines": {
+          "withAllowance": "Utile con la franchigia di 1.000 £",
+          "withExpenses": "Utile con le spese effettive",
+          "best": "Utile imponibile più basso"
+        },
+        "warnings": {
+          "noReport": "Redditi fino a 1.000 £: non deve comunicarli all’HMRC né presentare una dichiarazione per essi.",
+          "useAllowance": "La trading allowance dà l’utile più basso.",
+          "useExpenses": "Le Sue spese effettive danno l’utile più basso."
+        },
+        "how": [
+          "Fino a 1.000 £ di redditi d’impresa lordi per anno fiscale (dal 6 aprile al 5 aprile) non vanno dichiarati e non sono tassati.",
+          "Oltre 1.000 £ ci si registra al Self Assessment e si sceglie: dedurre la franchigia di 1.000 £ o le spese deducibili effettive, non entrambe.",
+          "Se le spese superano i redditi, usare le spese effettive può dare una perdita da compensare; la franchigia no.",
+          "La franchigia non si può usare per redditi dalla propria società o partnership, né dal proprio datore di lavoro o da quello del coniuge. Income Tax e National Insurance sull’utile non sono calcolate qui."
+        ]
+      }
+    }
   }
 }

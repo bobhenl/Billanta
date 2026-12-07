@@ -6,6 +6,7 @@ import { SignupCta } from '@/components/public-tools/parts';
 import { CALCULATORS, GUIDES, isPublishedIn } from '@/lib/public-tools';
 import { jsonLd, publicPageMetadata } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
+import { CountryToolsSection } from '@/components/public-tools/country-tools-section';
 
 /**
  * Hub of the public calculators. Indexed in every language: the Slovak copy
@@ -70,6 +71,8 @@ export default async function CalculatorsHub({ params }: { params: Promise<Param
           </li>
         ))}
       </ul>
+
+      <CountryToolsSection locale={locale} />
 
       {guides.length > 0 && (
         <div className="mt-12">

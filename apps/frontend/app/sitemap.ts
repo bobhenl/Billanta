@@ -6,6 +6,8 @@ import { FEATURE_PAGES } from '@/lib/feature-pages';
 import { GLOSSARY, glossaryLocales } from '@/lib/glossary';
 import { GLOSSARY_LOCALES } from '@/lib/glossary-content';
 import { CALCULATORS, GUIDES, GUIDES_HUB_LOCALES, REMINDERS, TEMPLATES } from '@/lib/public-tools';
+import { RATE_SOURCES, SIMPLIFIED_REGIMES } from '@faktur/cz-compliance';
+import { ratePagePath, regimePagePath } from '@/lib/country-tools';
 import { fetchBlogSitemap } from '@/lib/blog';
 import { fetchChangelogSitemap } from '@/lib/changelog';
 import { landingCountries } from '@/lib/open-countries';
@@ -103,6 +105,9 @@ const STATIC_ENTRIES: UrlEntry[] = [
   // (lib/public-tools.ts); the sk copy of a Czech-rules page is noindex.
   { path: '/calculators', changeFrequency: 'monthly', priority: 0.7 },
   ...CALCULATORS.map((c): UrlEntry => ({ path: '/calculators/' + c.slug, changeFrequency: 'monthly', priority: 0.7, locales: c.locales })),
+  // Other countries' rate lists (new list every working day) and simplified regimes (lib/country-tools.ts).
+  ...RATE_SOURCES.map((s): UrlEntry => ({ path: ratePagePath(s), changeFrequency: s.frequency === 'daily' ? 'daily' : 'monthly', priority: 0.6 })),
+  ...SIMPLIFIED_REGIMES.map((r): UrlEntry => ({ path: regimePagePath(r), changeFrequency: 'yearly', priority: 0.6 })),
   { path: '/guides', changeFrequency: 'monthly', priority: 0.6, locales: GUIDES_HUB_LOCALES },
   ...GUIDES.map((g): UrlEntry => ({ path: '/guides/' + g.slug, changeFrequency: 'monthly', priority: 0.7, locales: g.locales })),
   // Glossary: one-country terms only in their own language (lib/glossary.ts).
