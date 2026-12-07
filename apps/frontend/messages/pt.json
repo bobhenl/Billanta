@@ -1385,7 +1385,11 @@
       "moreDetails": "Mais detalhes",
       "companyId": "Número de registo",
       "vatId": "Número de IVA",
-      "taxIdInvalid": "Este número não corresponde ao formato do país do cliente."
+      "taxIdInvalid": "Este número não corresponde ao formato do país do cliente.",
+      "peppolId": "ID Peppol do cliente",
+      "peppolHint": "O endereço do cliente na rede Peppol, p. ex. 0208:0403199702 para uma empresa belga ou 0192:974760673 para uma norueguesa. Preencha só se for diferente do que resulta do número da empresa ou de IVA.",
+      "peppolFormat": "Um ID Peppol tem a forma esquema:número, p. ex. 0208:0403199702.",
+      "peppolChecksum": "O número deste ID Peppol tem um dígito de controlo errado."
     },
     "detail": {
       "title": "Detalhe do contacto",
@@ -6236,9 +6240,56 @@
       "currency_mismatch": "O pagamento está numa moeda diferente da do documento.",
       "invoice_number_exhausted": "A série de numeração esgotou-se. Altere o formato nas definições.",
       "rate_limited": "Demasiadas tentativas em pouco tempo. Tente novamente daqui a pouco.",
-      "self_billed_by_platform": "Esta fatura é emitida pela própria plataforma (autofaturação). Registe o número em Definições → Pagamentos de plataformas."
+      "self_billed_by_platform": "Esta fatura é emitida pela própria plataforma (autofaturação). Registe o número em Definições → Pagamentos de plataformas.",
+      "einvoicing_disabled": "O envio via Peppol ainda não está ativado aqui.",
+      "einvoicing_country_unsupported": "Ainda não suportamos o envio via Peppol para o país da sua empresa.",
+      "einvoicing_company_id_required": "Indique o número de registo nos dados da empresa.",
+      "einvoicing_dic_required": "Indique o número fiscal (DIČ) nos dados da empresa.",
+      "einvoice_participant_taken": "Outra empresa já usa este endereço Peppol.",
+      "einvoice_participant_not_registered": "A empresa ainda não está registada no Peppol.",
+      "einvoice_sealed_document": "Um documento com dados cifrados não pode ser enviado via Peppol.",
+      "einvoice_ubl_invalid": "A fatura eletrónica não passou a validação. Corrija os erros indicados no documento.",
+      "einvoice_receiver_unknown": "O cliente não tem endereço Peppol. Indique o número da empresa, de IVA ou o ID Peppol.",
+      "einvoice_sender_mismatch": "O endereço do fornecedor na fatura não corresponde ao registo Peppol da empresa.",
+      "einvoice_already_sent": "Este documento já foi enviado via Peppol."
     },
-    "searchLabel": "Pesquisar documentos"
+    "searchLabel": "Pesquisar documentos",
+    "peppolSend": {
+      "action": "Enviar via Peppol",
+      "title": "Enviar via Peppol",
+      "send": "Enviar",
+      "body": "O documento segue como fatura eletrónica (UBL, Peppol BIS 3.0) diretamente para o sistema de contabilidade do cliente. Guardamos o ficheiro enviado como cópia de arquivo.",
+      "alreadySent": "Este documento já está na rede Peppol. Só pode ser reenviado depois de uma rejeição ou erro.",
+      "done": "Enviado via Peppol: {status}",
+      "statusLabel": "Estado",
+      "receiver": "Destinatário: {id}",
+      "register": "Registar a empresa no Peppol",
+      "registerAgain": "Obter novo link de verificação",
+      "registered": "A empresa está registada no Peppol.",
+      "registerPending": "O registo aguarda a verificação da empresa.",
+      "notRegistered": "Antes de enviar, a empresa tem de estar registada no Peppol com o endereço {id}.",
+      "verify": "Verificar a empresa no fornecedor",
+      "idMissing": "Nos dados da empresa falta o número da empresa ou de IVA de onde sai o endereço Peppol.",
+      "askOwner": "O proprietário ou um administrador da empresa pode iniciar o registo.",
+      "status": {
+        "queued": "em fila",
+        "sent": "enviado",
+        "delivered": "entregue",
+        "reported": "comunicado",
+        "rejected": "rejeitado",
+        "failed": "erro"
+      },
+      "reason": {
+        "provider_unavailable": "fornecedor indisponível, tente de novo",
+        "recipient_not_found": "o destinatário não está no Peppol",
+        "document_not_supported": "o destinatário não aceita este tipo de documento",
+        "validation": "o documento não passou a validação",
+        "recipient_rejected": "o destinatário rejeitou o documento",
+        "transport": "erro de transmissão",
+        "duplicate": "documento duplicado",
+        "other": "outro erro"
+      }
+    }
   },
   "invite": {
     "title": "Convite para a equipa",

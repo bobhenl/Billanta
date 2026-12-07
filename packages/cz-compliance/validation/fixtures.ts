@@ -48,6 +48,42 @@ const czCustomer: IsdocParty = {
   address: { street: 'Letenská', houseNumber: '525/15', city: 'Praha', postalCode: '11800', countryCode: 'CZ' }
 };
 
+const beSupplier: IsdocParty = {
+  legalName: 'Leverancier BV',
+  ico: '0202.239.951',
+  dic: 'BE0202239951',
+  isVatPayer: true,
+  address: { street: 'Wetstraat', houseNumber: '16', city: 'Brussel', postalCode: '1000', countryCode: 'BE' },
+  email: 'facturen@leverancier.be'
+};
+
+const beCustomer: IsdocParty = {
+  legalName: 'Klant NV',
+  ico: '0403.199.702',
+  dic: 'BE0403199702',
+  isVatPayer: true,
+  address: { street: 'Havenlaan', houseNumber: '2', city: 'Brussel', postalCode: '1080', countryCode: 'BE' }
+};
+
+const noSupplier: IsdocParty = {
+  legalName: 'Leverandør AS',
+  ico: '923609016',
+  dic: '923609016',
+  isVatPayer: true,
+  address: { street: 'Karl Johans gate', houseNumber: '1', city: 'Oslo', postalCode: '0154', countryCode: 'NO' },
+  email: 'faktura@leverandor.no'
+};
+
+const noCustomer: IsdocParty = {
+  legalName: 'Kunde AS',
+  ico: '974760673',
+  dic: 'NO 974 760 673 MVA',
+  isVatPayer: true,
+  address: { street: 'Havnegata', houseNumber: '48', city: 'Brønnøysund', postalCode: '8900', countryCode: 'NO' }
+};
+
+const beBank = { iban: 'BE68 5390 0754 7034', bic: 'GKCCBEBB' };
+const noBank = { iban: 'NO93 8601 1117 947', bic: 'DNBANOKK' };
 const skBank = { iban: 'SK31 1200 0000 1987 4263 7541', bic: 'TATRSKBX' };
 const czBank = { accountNumber: '19-2000145399/0800', iban: 'CZ65 0800 0000 1920 0014 5399', bic: 'GIBACZPX' };
 
@@ -209,5 +245,64 @@ export const FIXTURES: Fixture[] = [
       totals: { totalWithoutVat: 8000, totalVat: 0, totalWithVat: 8000, vatRecapitulation: [] },
       bankAccount: czBank
     }
+  },
+  // Belgian B2B: both parties under 0208 (PEPPOL-COMMON-R043 checks its mod 97).
+  {
+    name: 'be-domestic-invoice',
+    input: {
+      invoiceNumber: '2026-0101',
+      variableSymbol: '20260101',
+      issueDate: '2026-12-01',
+      dueDate: '2026-12-31',
+      taxableSupplyDate: '2026-11-30',
+      currency: 'EUR',
+      supplier: beSupplier,
+      customer: beCustomer,
+      lineItems: [
+        { description: 'Webontwikkeling', quantity: 10, unit: 'hod', unitPriceWithoutVat: 85, vatRate: 'base', vatRatePercent: 21 },
+        { description: 'Vakliteratuur', quantity: 2, unit: 'ks', unitPriceWithoutVat: 30, vatRate: 'reduced', vatRatePercent: 6 }
+      ],
+      totals: { totalWithoutVat: 910, totalVat: 182.1, totalWithVat: 1092.1, vatRecapitulation: [] },
+      bankAccount: beBank
+    }
+  },
+  {
+    name: 'be-credit-note',
+    input: {
+      invoiceNumber: 'CN-2026-0007',
+      variableSymbol: '20260007',
+      issueDate: '2026-12-05',
+      dueDate: '2026-12-05',
+      taxableSupplyDate: '2026-12-05',
+      currency: 'EUR',
+      supplier: beSupplier,
+      customer: beCustomer,
+      lineItems: [{ description: 'Webontwikkeling – creditnota', quantity: -2, unit: 'hod', unitPriceWithoutVat: 85, vatRate: 'base', vatRatePercent: 21 }],
+      totals: { totalWithoutVat: -170, totalVat: -35.7, totalWithVat: -205.7, vatRecapitulation: [] },
+      bankAccount: beBank
+    },
+    options: { documentType: 'credit_note', precedingInvoice: { number: '2026-0101', issueDate: '2026-12-01' } }
+  },
+  // Norwegian supplier: NO-R-001 wants the VAT number as NO + 9 digits + MVA.
+  {
+    name: 'no-domestic-invoice',
+    input: {
+      invoiceNumber: '2027-17',
+      variableSymbol: '202717',
+      issueDate: '2027-01-11',
+      dueDate: '2027-01-25',
+      taxableSupplyDate: '2027-01-11',
+      currency: 'NOK',
+      supplier: noSupplier,
+      customer: noCustomer,
+      lineItems: [
+        { description: 'Rådgivning', quantity: 4, unit: 'hod', unitPriceWithoutVat: 1250, vatRate: 'base', vatRatePercent: 25 },
+        { description: 'Servering', quantity: 1, unitPriceWithoutVat: 800, vatRate: 'reduced', vatRatePercent: 15 }
+      ],
+      totals: { totalWithoutVat: 5800, totalVat: 1370, totalWithVat: 7170, vatRecapitulation: [] },
+      bankAccount: noBank
+    },
+    // The buyer's Peppol ID typed on the contact wins over the derived one.
+    options: { endpoints: { customer: { scheme: '0192', id: '974760673' } } }
   }
 ];

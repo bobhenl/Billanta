@@ -214,8 +214,9 @@ Computed from the pack data (`einvoicing` mandates in force for B2B/B2C,
 | IS | No ISK minor unit on the PDF; payment by bank claim (krafa) not possible. |
 | BH, QA | No mandate in the pack; QA has no VAT yet. Arabic not required by the pack data – check locally. |
 | SG | InvoiceNow reporting is required for new voluntary GST registrants (since 2025-11 / 2026-04); fine for others. Has sample parties, so `/invoicing-in/sg` is served when SG is open. |
-| AE | Peppol e-invoicing from 2027-01-01 (large) / 2027-07-01 (others). Opening now gives a few months only. |
-| NO | Peppol (ELMA) sending from 2027-01-01. Do not open without Peppol. |
+| AE | E-invoicing from 2027-01-01 (large) / 2027-07-01 (others) in PINT AE through an MoF-accredited provider. Not built (see [peppol.md](peppol.md)); opening now gives a few months only. |
+| NO | Peppol (EHF) B2B from 2027-01-01. Sending works through Recommand once the deployment has it configured (see [peppol.md](peppol.md)); open only then. |
+| BE | Peppol B2B mandatory since 2026-01-01 (nl / fr / de PDFs done). Sending works through Recommand once configured (see [peppol.md](peppol.md)); do not open without it. |
 | BG, SI | Language blocker gone (Bulgarian and Slovenian PDFs, 2026-12-06). No mandate in force in the pack data (SI B2B e-invoices from 2028). Have a native accountant read the labels first. |
 | FR | French PDF and e-mails, with the pack's "TVA non applicable, art. 293 B du CGI" note for a franchise company. Every company must be able to receive e-invoices through a PA from 2026-09-01; SMEs must issue through one from 2027-09-01, so PDF invoicing has until then. |
 
@@ -229,7 +230,6 @@ Computed from the pack data (`einvoicing` mandates in force for B2B/B2C,
 | RO | RO e-Factura clearance (SPV), B2B and B2C. Billanta builds the CIUS-RO XML; the company uploads it itself (see below). |
 | GR | myDATA real-time reporting (MARK number on the invoice); B2B clearance since 2026. |
 | HR | Fiskalizacija 2.0 since 2026-01-01 (VAT payers only through an information intermediary); Croatian language required. Documented, not built (see below). Croatian PDF done. |
-| BE | Peppol B2B mandatory since 2026-01-01 (nl / fr / de PDFs done). |
 | ES | SII / TicketBAI for some taxpayers now, VERI*FACTU software rules from 2027-01-01 (companies) and 2027-07-01 (autónomos). |
 | PT | Certified invoicing software, series registration (ATCUD) and e-fatura reporting (Portuguese PDF done). |
 | SA | ZATCA FATOORA clearance; Arabic required. |

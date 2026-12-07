@@ -1385,7 +1385,11 @@
       "moreDetails": "További adatok",
       "companyId": "Cégjegyzékszám",
       "vatId": "Közösségi adószám",
-      "taxIdInvalid": "Ez a szám nem felel meg az ügyfél országának formátumának."
+      "taxIdInvalid": "Ez a szám nem felel meg az ügyfél országának formátumának.",
+      "peppolId": "A vevő Peppol-azonosítója",
+      "peppolHint": "A vevő címe a Peppol-hálózatban, pl. 0208:0403199702 egy belga vagy 0192:974760673 egy norvég cégnél. Csak akkor töltse ki, ha eltér a cégjegyzék- vagy adószámból adódó címtől.",
+      "peppolFormat": "A Peppol-azonosító formája séma:szám, pl. 0208:0403199702.",
+      "peppolChecksum": "Az azonosítóban szereplő szám ellenőrző jegye hibás."
     },
     "detail": {
       "title": "Partner adatai",
@@ -6236,9 +6240,56 @@
       "currency_mismatch": "A fizetés más pénznemben van, mint a bizonylat.",
       "invoice_number_exhausted": "A sorszámtartomány elfogyott. Módosítsa a formátumát a beállításokban.",
       "rate_limited": "Túl sok próbálkozás rövid idő alatt. Próbálja újra egy kicsit később.",
-      "self_billed_by_platform": "Ezt a számlát maga a platform állítja ki (önszámlázás). A számát a Beállítások → Platformkifizetések oldalon rögzítse."
+      "self_billed_by_platform": "Ezt a számlát maga a platform állítja ki (önszámlázás). A számát a Beállítások → Platformkifizetések oldalon rögzítse.",
+      "einvoicing_disabled": "A Peppolon való küldés itt még nincs bekapcsolva.",
+      "einvoicing_country_unsupported": "Cége országában a Peppolon való küldést még nem támogatjuk.",
+      "einvoicing_company_id_required": "Adja meg a cégadatoknál a cégjegyzékszámot.",
+      "einvoicing_dic_required": "Adja meg a cégadatoknál az adószámot (DIČ).",
+      "einvoice_participant_taken": "Ezt a Peppol-címet már egy másik cég használja.",
+      "einvoice_participant_not_registered": "A cég még nincs regisztrálva a Peppolon.",
+      "einvoice_sealed_document": "Titkosított adatokat tartalmazó bizonylat nem küldhető Peppolon.",
+      "einvoice_ubl_invalid": "Az e-számla nem ment át az ellenőrzésen. Javítsa a bizonylatnál jelzett hibákat.",
+      "einvoice_receiver_unknown": "A vevőnek nincs Peppol-címe. Adja meg a cégjegyzék-, adószámát vagy Peppol-azonosítóját.",
+      "einvoice_sender_mismatch": "Az e-számlában lévő szállítói cím nem egyezik a cég Peppol-regisztrációjával.",
+      "einvoice_already_sent": "Ezt a bizonylatot már elküldték Peppolon."
     },
-    "searchLabel": "Bizonylatok keresése"
+    "searchLabel": "Bizonylatok keresése",
+    "peppolSend": {
+      "action": "Küldés Peppolon",
+      "title": "Küldés Peppolon",
+      "send": "Küldés",
+      "body": "A bizonylat e-számlaként (UBL, Peppol BIS 3.0) közvetlenül a vevő könyvelési rendszerébe kerül. Az elküldött fájlt archív példányként megőrizzük.",
+      "alreadySent": "Ez a bizonylat már a Peppol-hálózatban van. Újra csak elutasítás vagy hiba után küldhető.",
+      "done": "Elküldve Peppolon: {status}",
+      "statusLabel": "Állapot",
+      "receiver": "Címzett: {id}",
+      "register": "Cég regisztrálása a Peppolon",
+      "registerAgain": "Új ellenőrző link kérése",
+      "registered": "A cég regisztrálva van a Peppolon.",
+      "registerPending": "A regisztráció a cég ellenőrzésére vár.",
+      "notRegistered": "Küldés előtt a cégnek regisztrálva kell lennie a Peppolon ezzel a címmel: {id}.",
+      "verify": "Cég ellenőrzése a szolgáltatónál",
+      "idMissing": "A cégadatokból hiányzik a cégjegyzék- vagy adószám, amelyből a Peppol-cím készül.",
+      "askOwner": "A regisztrációt a cég tulajdonosa vagy adminisztrátora indíthatja.",
+      "status": {
+        "queued": "sorban áll",
+        "sent": "elküldve",
+        "delivered": "kézbesítve",
+        "reported": "bejelentve",
+        "rejected": "elutasítva",
+        "failed": "hiba"
+      },
+      "reason": {
+        "provider_unavailable": "a szolgáltató nem érhető el, próbálja újra",
+        "recipient_not_found": "a címzett nincs a Peppol-hálózatban",
+        "document_not_supported": "a címzett nem fogad ilyen bizonylattípust",
+        "validation": "a bizonylat nem ment át az ellenőrzésen",
+        "recipient_rejected": "a címzett elutasította a bizonylatot",
+        "transport": "átviteli hiba",
+        "duplicate": "ismétlődő bizonylat",
+        "other": "egyéb hiba"
+      }
+    }
   },
   "invite": {
     "title": "Meghívás a csapatba",

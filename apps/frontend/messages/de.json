@@ -1385,7 +1385,11 @@
       "moreDetails": "Weitere Angaben",
       "companyId": "Registernummer",
       "vatId": "USt-IdNr.",
-      "taxIdInvalid": "Diese Nummer passt nicht zum Format des Landes des Kunden."
+      "taxIdInvalid": "Diese Nummer passt nicht zum Format des Landes des Kunden.",
+      "peppolId": "Peppol-ID des Kunden",
+      "peppolHint": "Die Adresse des Kunden im Peppol-Netz, z. B. 0208:0403199702 für eine belgische oder 0192:974760673 für eine norwegische Firma. Nur ausfüllen, wenn sie von der Adresse aus Firmen- oder USt-Nummer abweicht.",
+      "peppolFormat": "Eine Peppol-ID hat die Form Schema:Nummer, z. B. 0208:0403199702.",
+      "peppolChecksum": "Die Nummer in dieser Peppol-ID hat eine falsche Prüfziffer."
     },
     "detail": {
       "title": "Kontaktdetails",
@@ -6236,9 +6240,56 @@
       "currency_mismatch": "Die Zahlung ist in einer anderen Währung als der Beleg.",
       "invoice_number_exhausted": "Der Nummernkreis ist ausgeschöpft. Ändern Sie sein Format in den Einstellungen.",
       "rate_limited": "Zu viele Versuche in kurzer Zeit. Versuchen Sie es gleich noch einmal.",
-      "self_billed_by_platform": "Diese Rechnung stellt die Plattform selbst aus (Gutschriftverfahren). Erfassen Sie ihre Nummer unter Einstellungen → Auszahlungen von Plattformen."
+      "self_billed_by_platform": "Diese Rechnung stellt die Plattform selbst aus (Gutschriftverfahren). Erfassen Sie ihre Nummer unter Einstellungen → Auszahlungen von Plattformen.",
+      "einvoicing_disabled": "Der Versand über Peppol ist hier noch nicht eingeschaltet.",
+      "einvoicing_country_unsupported": "Für das Land Ihrer Firma unterstützen wir den Versand über Peppol noch nicht.",
+      "einvoicing_company_id_required": "Ergänzen Sie in den Firmendaten die Registernummer der Firma.",
+      "einvoicing_dic_required": "Ergänzen Sie in den Firmendaten die Steuernummer (DIČ).",
+      "einvoice_participant_taken": "Diese Peppol-Adresse nutzt bereits eine andere Firma.",
+      "einvoice_participant_not_registered": "Die Firma ist noch nicht bei Peppol registriert.",
+      "einvoice_sealed_document": "Ein Beleg mit verschlüsselten Daten kann nicht über Peppol gehen.",
+      "einvoice_ubl_invalid": "Die E-Rechnung hat die Prüfung nicht bestanden. Beheben Sie die angezeigten Fehler.",
+      "einvoice_receiver_unknown": "Der Kunde hat keine Peppol-Adresse. Ergänzen Sie Firmen-, USt-Nummer oder Peppol-ID.",
+      "einvoice_sender_mismatch": "Die Lieferantenadresse in der E-Rechnung passt nicht zur Peppol-Registrierung der Firma.",
+      "einvoice_already_sent": "Dieser Beleg wurde bereits über Peppol gesendet."
     },
-    "searchLabel": "Belege durchsuchen"
+    "searchLabel": "Belege durchsuchen",
+    "peppolSend": {
+      "action": "Über Peppol senden",
+      "title": "Über Peppol senden",
+      "send": "Senden",
+      "body": "Der Beleg geht als E-Rechnung (UBL, Peppol BIS 3.0) direkt in das Buchhaltungssystem des Kunden. Die gesendete Datei bewahren wir als Archivkopie auf.",
+      "alreadySent": "Dieser Beleg ist bereits im Peppol-Netz. Erneut senden geht nur nach einer Ablehnung oder einem Fehler.",
+      "done": "Über Peppol gesendet: {status}",
+      "statusLabel": "Status",
+      "receiver": "Empfänger: {id}",
+      "register": "Firma bei Peppol registrieren",
+      "registerAgain": "Neuen Bestätigungslink holen",
+      "registered": "Die Firma ist bei Peppol registriert.",
+      "registerPending": "Die Registrierung wartet auf die Bestätigung der Firma.",
+      "notRegistered": "Vor dem Senden muss die Firma bei Peppol unter {id} registriert sein.",
+      "verify": "Firma beim Anbieter bestätigen",
+      "idMissing": "In den Firmendaten fehlt die Firmen- oder USt-Nummer, aus der die Peppol-Adresse entsteht.",
+      "askOwner": "Die Registrierung kann der Inhaber oder ein Admin der Firma starten.",
+      "status": {
+        "queued": "in Warteschlange",
+        "sent": "gesendet",
+        "delivered": "zugestellt",
+        "reported": "gemeldet",
+        "rejected": "abgelehnt",
+        "failed": "Fehler"
+      },
+      "reason": {
+        "provider_unavailable": "Anbieter nicht erreichbar, bitte erneut versuchen",
+        "recipient_not_found": "Empfänger ist nicht im Peppol-Netz",
+        "document_not_supported": "Empfänger nimmt diesen Belegtyp nicht an",
+        "validation": "Beleg hat die Prüfung nicht bestanden",
+        "recipient_rejected": "Empfänger hat den Beleg abgelehnt",
+        "transport": "Übertragungsfehler",
+        "duplicate": "doppelter Beleg",
+        "other": "anderer Fehler"
+      }
+    }
   },
   "invite": {
     "title": "Einladung ins Team",

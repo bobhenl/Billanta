@@ -69,6 +69,16 @@ export async function sendInvoice(id: string) {
   return run<unknown>(`/api/v1/invoices/${id}/send`);
 }
 
+/** Sends an issued invoice or credit note over Peppol (a human click, never automatic). */
+export async function sendViaPeppol(id: string) {
+  return run<{ current: { status: string; statusReason: string | null } | null }>(`/api/v1/invoices/${id}/einvoice`);
+}
+
+/** Registers the company on Peppol; a provider that verifies the company first answers with a link. */
+export async function registerPeppol() {
+  return run<{ participant: { status: string; actionUrl: string | null; lastError: string | null } }>('/api/v1/tenants/me/einvoicing/register');
+}
+
 export async function sendReminder(id: string) {
   return run<unknown>(`/api/v1/invoices/${id}/remind`);
 }

@@ -2002,7 +2002,8 @@ ALTER TABLE email_suppressions FORCE ROW LEVEL SECURITY;
 -- E-invoicing over Peppol (migration 0074): standard tenant isolation on all
 -- four tables. Provider webhooks resolve the tenant through
 -- einvoice_tenant_for_participant / einvoice_tenant_for_message (defined in
--- that migration) and then write in an RLS-scoped transaction.
+-- that migration) or einvoice_tenant_for_provider_ref (0142, for company
+-- verification events) and then write in an RLS-scoped transaction.
 -- ---------------------------------------------------------------------------
 ALTER TABLE einvoice_participants ENABLE ROW LEVEL SECURITY;
 ALTER TABLE einvoice_participants FORCE ROW LEVEL SECURITY;

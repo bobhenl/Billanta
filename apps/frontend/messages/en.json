@@ -1385,7 +1385,11 @@
       "moreDetails": "More details",
       "companyId": "Company ID",
       "vatId": "VAT ID",
-      "taxIdInvalid": "This ID does not match the format of the customer's country."
+      "taxIdInvalid": "This ID does not match the format of the customer's country.",
+      "peppolId": "Customer's Peppol ID",
+      "peppolHint": "The customer's address on the Peppol network, e.g. 0208:0403199702 for a Belgian company or 0192:974760673 for a Norwegian one. Fill it in only when it differs from the address its company or VAT number gives.",
+      "peppolFormat": "A Peppol ID looks like scheme:number, e.g. 0208:0403199702.",
+      "peppolChecksum": "The number in this Peppol ID fails its check digit."
     },
     "detail": {
       "title": "Contact detail",
@@ -6236,9 +6240,56 @@
       "currency_mismatch": "The payment is in a different currency than the document.",
       "invoice_number_exhausted": "The number series has run out. Change its format in settings.",
       "rate_limited": "Too many attempts in a short time. Try again in a moment.",
-      "self_billed_by_platform": "The platform issues this invoice itself (self-billing). Record its number in Settings → Platform payouts instead."
+      "self_billed_by_platform": "The platform issues this invoice itself (self-billing). Record its number in Settings → Platform payouts instead.",
+      "einvoicing_disabled": "Sending via Peppol is not switched on here yet.",
+      "einvoicing_country_unsupported": "We don't support sending via Peppol for your company's country yet.",
+      "einvoicing_company_id_required": "Add the company's registration number in the company details.",
+      "einvoicing_dic_required": "Add the company's DIČ in the company details.",
+      "einvoice_participant_taken": "Another company already uses this Peppol address.",
+      "einvoice_participant_not_registered": "The company is not registered on Peppol yet.",
+      "einvoice_sealed_document": "A document with encrypted data can't be sent via Peppol.",
+      "einvoice_ubl_invalid": "The e-invoice failed validation. Fix the issues shown on the document.",
+      "einvoice_receiver_unknown": "The customer has no Peppol address. Add its company number, VAT number or Peppol ID.",
+      "einvoice_sender_mismatch": "The supplier address in the e-invoice doesn't match the company's Peppol registration.",
+      "einvoice_already_sent": "This document was already sent via Peppol."
     },
-    "searchLabel": "Search documents"
+    "searchLabel": "Search documents",
+    "peppolSend": {
+      "action": "Send via Peppol",
+      "title": "Send via Peppol",
+      "send": "Send",
+      "body": "The document goes out as an e-invoice (UBL, Peppol BIS 3.0) straight into the customer's accounting system. We keep the sent file as the archive copy.",
+      "alreadySent": "This document is already on the Peppol network. It can be sent again only after it was rejected or failed.",
+      "done": "Sent via Peppol: {status}",
+      "statusLabel": "Status",
+      "receiver": "Recipient: {id}",
+      "register": "Register the company on Peppol",
+      "registerAgain": "Get a new verification link",
+      "registered": "The company is registered on Peppol.",
+      "registerPending": "The registration is waiting for the company to be verified.",
+      "notRegistered": "Before you can send, the company has to be registered on Peppol as {id}.",
+      "verify": "Verify the company with the provider",
+      "idMissing": "The company details lack the company or VAT number its Peppol address is built from.",
+      "askOwner": "The owner or an admin of the company can start the registration.",
+      "status": {
+        "queued": "queued",
+        "sent": "sent",
+        "delivered": "delivered",
+        "reported": "reported",
+        "rejected": "rejected",
+        "failed": "failed"
+      },
+      "reason": {
+        "provider_unavailable": "the provider could not be reached, try again",
+        "recipient_not_found": "the recipient is not on Peppol",
+        "document_not_supported": "the recipient does not accept this document type",
+        "validation": "the document failed validation",
+        "recipient_rejected": "the recipient rejected the document",
+        "transport": "transport error",
+        "duplicate": "duplicate document",
+        "other": "other error"
+      }
+    }
   },
   "invite": {
     "title": "Team invitation",

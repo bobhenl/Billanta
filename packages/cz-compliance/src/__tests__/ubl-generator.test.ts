@@ -288,3 +288,66 @@ describe('validatePeppolInvoice', () => {
     expect(other['cac:PaymentMeans']['cbc:PaymentMeansCode']).toBe('ZZZ');
   });
 });
+
+describe('Peppol endpoints of pack countries', () => {
+  const be = {
+    legalName: 'Leverancier BV',
+    ico: '0202.239.951',
+    dic: 'BE0202239951',
+    isVatPayer: true,
+    address: { street: 'Wetstraat 16', city: 'Brussel', postalCode: '1000', countryCode: 'BE' }
+  };
+  const no = {
+    legalName: 'Kunde AS',
+    ico: '923609016',
+    dic: '923609016',
+    isVatPayer: true,
+    address: { street: 'Karl Johans gate 1', city: 'Oslo', postalCode: '0154', countryCode: 'NO' }
+  };
+  const party = (doc: Record<string, any>, role: 'Supplier' | 'Customer') => doc[`cac:Accounting${role}Party`]['cac:Party'];
+  const anonymous = { ...be, ico: undefined, dic: undefined };
+  /** PartyTaxScheme CompanyIDs by tax scheme (VAT / TAX). */
+  const taxIds = (p: Record<string, any>): Record<string, string> =>
+    Object.fromEntries([p['cac:PartyTaxScheme'] ?? []].flat().map((s: any) => [s['cac:TaxScheme']['cbc:ID'], s['cbc:CompanyID']]));
+
+  it('addresses a Belgian party under 0208 with the enterprise number, not 9925', () => {
+    const doc = parser.parse(generateUblInvoiceXml(invoice({ supplier: be, customer: { ...be, ico: undefined } })))['Invoice'];
+    expect(party(doc, 'Supplier')['cbc:EndpointID']).toEqual({ '#text': '0202239951', '@schemeID': '0208' });
+    // Without the enterprise number the VAT number carries the same digits.
+    expect(party(doc, 'Customer')['cbc:EndpointID']).toEqual({ '#text': '0202239951', '@schemeID': '0208' });
+  });
+
+  it('addresses a Norwegian party under 0192 and writes its VAT number as NO…MVA', () => {
+    const doc = parser.parse(generateUblInvoiceXml(invoice({ supplier: no })))['Invoice'];
+    const supplier = party(doc, 'Supplier');
+    expect(supplier['cbc:EndpointID']).toEqual({ '#text': '923609016', '@schemeID': '0192' });
+    expect(taxIds(supplier)).toEqual({ VAT: 'NO923609016MVA', TAX: 'Foretaksregisteret' });
+    const typed = parser.parse(generateUblInvoiceXml(invoice({ supplier: { ...no, dic: 'NO 923 609 016 MVA' } })))['Invoice'];
+    expect(taxIds(party(typed, 'Supplier')).VAT).toBe('NO923609016MVA');
+  });
+
+  it('marks a Norwegian AS supplier "Foretaksregisteret", but not a sole trader or the buyer', () => {
+    const supplierIds = (supplier: typeof no) =>
+      taxIds(party(parser.parse(generateUblInvoiceXml(invoice({ supplier, customer: no })))['Invoice'], 'Supplier'));
+    expect(supplierIds({ ...no, legalName: 'Leverandør ASA' }).TAX).toBe('Foretaksregisteret');
+    expect(supplierIds({ ...no, legalName: 'Ola Nordmann Rådgivning' }).TAX).toBeUndefined();
+    expect(supplierIds({ ...no, legalName: 'Vaskeriet' }).TAX).toBeUndefined();
+    const buyer = party(parser.parse(generateUblInvoiceXml(invoice({ customer: no })))['Invoice'], 'Customer');
+    expect(taxIds(buyer).TAX).toBeUndefined();
+  });
+
+  it('reports a missing endpoint when the Belgian number fails its check', () => {
+    const broken = { ...be, ico: '0202239952', dic: 'BE0202239952' };
+    const issues = validatePeppolInvoice(invoice({ customer: broken }));
+    expect(issues).toContainEqual({ rule: 'PEPPOL-EN16931-R010', field: 'customer', code: 'endpointMissing', severity: 'error' });
+    expect(party(parser.parse(generateUblInvoiceXml(invoice({ customer: broken })))['Invoice'], 'Customer')['cbc:EndpointID']).toBeUndefined();
+  });
+
+  it('lets explicit endpoints win over the derived ones', () => {
+    const endpoints = { supplier: { scheme: '0208', id: '0202239951' }, customer: { scheme: '0088', id: '5790000435968' } };
+    const doc = parser.parse(generateUblInvoiceXml(invoice({ supplier: be, customer: anonymous }), { endpoints }))['Invoice'];
+    expect(party(doc, 'Customer')['cbc:EndpointID']).toEqual({ '#text': '5790000435968', '@schemeID': '0088' });
+    expect(validatePeppolInvoice(invoice({ customer: anonymous }), { endpoints }).map((i) => i.rule)).not.toContain('PEPPOL-EN16931-R010');
+    expect(validatePeppolInvoice(invoice({ customer: anonymous })).map((i) => i.rule)).toContain('PEPPOL-EN16931-R010');
+  });
+});

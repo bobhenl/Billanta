@@ -1385,7 +1385,11 @@
       "moreDetails": "Więcej szczegółów",
       "companyId": "Numer rejestrowy firmy",
       "vatId": "NIP UE (VAT ID)",
-      "taxIdInvalid": "Ten numer nie pasuje do formatu kraju klienta."
+      "taxIdInvalid": "Ten numer nie pasuje do formatu kraju klienta.",
+      "peppolId": "Peppol ID nabywcy",
+      "peppolHint": "Adres nabywcy w sieci Peppol, np. 0208:0403199702 dla firmy belgijskiej lub 0192:974760673 dla norweskiej. Wypełnij tylko wtedy, gdy różni się od adresu wynikającego z numeru firmy lub NIP.",
+      "peppolFormat": "Peppol ID ma postać schemat:numer, np. 0208:0403199702.",
+      "peppolChecksum": "Numer w tym Peppol ID ma błędną cyfrę kontrolną."
     },
     "detail": {
       "title": "Szczegóły kontaktu",
@@ -6236,9 +6240,56 @@
       "currency_mismatch": "Płatność jest w innej walucie niż dokument.",
       "invoice_number_exhausted": "Seria numeracji się wyczerpała. Zmień jej format w ustawieniach.",
       "rate_limited": "Zbyt wiele prób w krótkim czasie. Spróbuj za chwilę.",
-      "self_billed_by_platform": "Tę fakturę wystawia sama platforma (samofakturowanie). Wpisz jej numer w Ustawieniach → Wypłaty z platform."
+      "self_billed_by_platform": "Tę fakturę wystawia sama platforma (samofakturowanie). Wpisz jej numer w Ustawieniach → Wypłaty z platform.",
+      "einvoicing_disabled": "Wysyłka przez Peppol nie jest tu jeszcze włączona.",
+      "einvoicing_country_unsupported": "Dla kraju Twojej firmy nie obsługujemy jeszcze wysyłki przez Peppol.",
+      "einvoicing_company_id_required": "Uzupełnij w danych firmy jej numer rejestrowy.",
+      "einvoicing_dic_required": "Uzupełnij w danych firmy numer DIČ.",
+      "einvoice_participant_taken": "Tego adresu Peppol używa już inna firma.",
+      "einvoice_participant_not_registered": "Firma nie jest jeszcze zarejestrowana w Peppol.",
+      "einvoice_sealed_document": "Dokumentu z zaszyfrowanymi danymi nie można wysłać przez Peppol.",
+      "einvoice_ubl_invalid": "E-faktura nie przeszła walidacji. Popraw błędy pokazane przy dokumencie.",
+      "einvoice_receiver_unknown": "Nabywca nie ma adresu Peppol. Uzupełnij numer firmy, NIP lub Peppol ID.",
+      "einvoice_sender_mismatch": "Adres sprzedawcy w e-fakturze nie zgadza się z rejestracją firmy w Peppol.",
+      "einvoice_already_sent": "Ten dokument został już wysłany przez Peppol."
     },
-    "searchLabel": "Szukaj dokumentów"
+    "searchLabel": "Szukaj dokumentów",
+    "peppolSend": {
+      "action": "Wyślij przez Peppol",
+      "title": "Wyślij przez Peppol",
+      "send": "Wyślij",
+      "body": "Dokument trafi jako e-faktura (UBL, Peppol BIS 3.0) prosto do systemu księgowego nabywcy. Wysłany plik zachowamy jako kopię archiwalną.",
+      "alreadySent": "Ten dokument jest już w sieci Peppol. Ponownie można go wysłać tylko po odrzuceniu lub błędzie.",
+      "done": "Wysłano przez Peppol: {status}",
+      "statusLabel": "Status",
+      "receiver": "Odbiorca: {id}",
+      "register": "Zarejestruj firmę w Peppol",
+      "registerAgain": "Pobierz nowy link weryfikacyjny",
+      "registered": "Firma jest zarejestrowana w Peppol.",
+      "registerPending": "Rejestracja czeka na weryfikację firmy.",
+      "notRegistered": "Przed wysyłką firma musi być zarejestrowana w Peppol pod adresem {id}.",
+      "verify": "Zweryfikuj firmę u dostawcy",
+      "idMissing": "W danych firmy brakuje numeru firmy lub NIP, z którego powstaje adres Peppol.",
+      "askOwner": "Rejestrację może rozpocząć właściciel lub administrator firmy.",
+      "status": {
+        "queued": "w kolejce",
+        "sent": "wysłano",
+        "delivered": "doręczono",
+        "reported": "zgłoszono",
+        "rejected": "odrzucono",
+        "failed": "błąd"
+      },
+      "reason": {
+        "provider_unavailable": "dostawca niedostępny, spróbuj ponownie",
+        "recipient_not_found": "odbiorcy nie ma w sieci Peppol",
+        "document_not_supported": "odbiorca nie przyjmuje tego typu dokumentu",
+        "validation": "dokument nie przeszedł walidacji",
+        "recipient_rejected": "odbiorca odrzucił dokument",
+        "transport": "błąd transmisji",
+        "duplicate": "zduplikowany dokument",
+        "other": "inny błąd"
+      }
+    }
   },
   "invite": {
     "title": "Zaproszenie do zespołu",

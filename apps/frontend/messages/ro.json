@@ -1385,7 +1385,11 @@
       "moreDetails": "Mai multe detalii",
       "companyId": "Număr de înregistrare",
       "vatId": "Cod de TVA",
-      "taxIdInvalid": "Acest număr nu corespunde formatului țării clientului."
+      "taxIdInvalid": "Acest număr nu corespunde formatului țării clientului.",
+      "peppolId": "Peppol ID-ul clientului",
+      "peppolHint": "Adresa clientului în rețeaua Peppol, de ex. 0208:0403199702 pentru o firmă belgiană sau 0192:974760673 pentru una norvegiană. Completați doar dacă diferă de adresa dată de numărul firmei sau de codul de TVA.",
+      "peppolFormat": "Un Peppol ID are forma schemă:număr, de ex. 0208:0403199702.",
+      "peppolChecksum": "Numărul din acest Peppol ID are o cifră de control greșită."
     },
     "detail": {
       "title": "Detalii contact",
@@ -6236,9 +6240,56 @@
       "currency_mismatch": "Plata este într-o altă monedă decât documentul.",
       "invoice_number_exhausted": "Seria de numerotare s-a epuizat. Modificați-i formatul în setări.",
       "rate_limited": "Prea multe încercări într-un timp scurt. Încercați din nou peste puțin timp.",
-      "self_billed_by_platform": "Această factură o emite chiar platforma (autofacturare). Introduceți numărul ei în Setări → Plăți de la platforme."
+      "self_billed_by_platform": "Această factură o emite chiar platforma (autofacturare). Introduceți numărul ei în Setări → Plăți de la platforme.",
+      "einvoicing_disabled": "Trimiterea prin Peppol nu este încă activată aici.",
+      "einvoicing_country_unsupported": "Pentru țara firmei dvs. nu suportăm încă trimiterea prin Peppol.",
+      "einvoicing_company_id_required": "Completați în datele firmei numărul de înregistrare.",
+      "einvoicing_dic_required": "Completați în datele firmei codul fiscal (DIČ).",
+      "einvoice_participant_taken": "Această adresă Peppol este deja folosită de altă firmă.",
+      "einvoice_participant_not_registered": "Firma nu este încă înregistrată în Peppol.",
+      "einvoice_sealed_document": "Un document cu date criptate nu poate fi trimis prin Peppol.",
+      "einvoice_ubl_invalid": "Factura electronică nu a trecut validarea. Corectați erorile afișate la document.",
+      "einvoice_receiver_unknown": "Clientul nu are adresă Peppol. Completați numărul firmei, codul de TVA sau Peppol ID-ul.",
+      "einvoice_sender_mismatch": "Adresa furnizorului din factură nu se potrivește cu înregistrarea firmei în Peppol.",
+      "einvoice_already_sent": "Acest document a fost deja trimis prin Peppol."
     },
-    "searchLabel": "Căutați documente"
+    "searchLabel": "Căutați documente",
+    "peppolSend": {
+      "action": "Trimite prin Peppol",
+      "title": "Trimite prin Peppol",
+      "send": "Trimite",
+      "body": "Documentul pleacă drept factură electronică (UBL, Peppol BIS 3.0) direct în sistemul contabil al clientului. Păstrăm fișierul trimis ca exemplar de arhivă.",
+      "alreadySent": "Acest document este deja în rețeaua Peppol. Poate fi retrimis doar după o respingere sau o eroare.",
+      "done": "Trimis prin Peppol: {status}",
+      "statusLabel": "Stare",
+      "receiver": "Destinatar: {id}",
+      "register": "Înregistrează firma în Peppol",
+      "registerAgain": "Obține un nou link de verificare",
+      "registered": "Firma este înregistrată în Peppol.",
+      "registerPending": "Înregistrarea așteaptă verificarea firmei.",
+      "notRegistered": "Înainte de trimitere, firma trebuie înregistrată în Peppol cu adresa {id}.",
+      "verify": "Verifică firma la furnizor",
+      "idMissing": "În datele firmei lipsește numărul firmei sau codul de TVA din care se formează adresa Peppol.",
+      "askOwner": "Înregistrarea o poate porni proprietarul sau un administrator al firmei.",
+      "status": {
+        "queued": "în așteptare",
+        "sent": "trimis",
+        "delivered": "livrat",
+        "reported": "raportat",
+        "rejected": "respins",
+        "failed": "eroare"
+      },
+      "reason": {
+        "provider_unavailable": "furnizorul nu a răspuns, încercați din nou",
+        "recipient_not_found": "destinatarul nu este în rețeaua Peppol",
+        "document_not_supported": "destinatarul nu acceptă acest tip de document",
+        "validation": "documentul nu a trecut validarea",
+        "recipient_rejected": "destinatarul a respins documentul",
+        "transport": "eroare de transmisie",
+        "duplicate": "document duplicat",
+        "other": "altă eroare"
+      }
+    }
   },
   "invite": {
     "title": "Invitație în echipă",

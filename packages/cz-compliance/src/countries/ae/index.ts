@@ -1,6 +1,6 @@
 import type { CountryPack, CountryTaxDeadline, Source } from '../types.js';
 import { HIJRI_ESTIMATES, dayRange, holidayList, pad2 } from './hijri.js';
-import { isValidTrn, normalizeTrn } from './trn.js';
+import { isValidTrn, normalizeTrn, tinFromTrn } from './trn.js';
 
 const VAT_LAW: Source = {
   title: 'Federal Decree-Law No. 8 of 2017 on VAT and its Executive Regulation (Cabinet Decision No. 52 of 2017)',
@@ -172,6 +172,26 @@ export const AE: CountryPack = {
       source: EINVOICING,
     },
   ],
+  peppol: {
+    document: 'pint_ae',
+    // The endpoint is the 10-digit TIN, the first 10 digits of the TRN.
+    scheme: '0235',
+    participantId: ({ vatId, companyId }) => {
+      for (const raw of [vatId, companyId]) {
+        const tin = raw ? tinFromTrn(raw) : null;
+        if (tin) return tin;
+      }
+      return null;
+    },
+    // PINT AE needs data Billanta does not keep yet (HS/SAC item codes, the
+    // emirate, the seller's legal registration type, AED amounts per line)
+    // and an MoF-accredited service provider; see docs/peppol.md.
+    sendable: false,
+    source: {
+      title: 'Ministry of Finance – UAE Electronic Invoicing Guidelines',
+      url: 'https://mof.gov.ae/wp-content/uploads/2026/10/UAE-Electronic-Invoicing-Guidelines_En.pdf',
+    },
+  },
   payments: {
     iban: true,
     reference: 'free_text',

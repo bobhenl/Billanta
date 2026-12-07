@@ -5,7 +5,7 @@ import { RegistryPicker, useCompanyRegistry } from '@/components/registry-picker
 import { Typeahead, type TypeaheadGroup } from '@/components/typeahead';
 import { type FormEvent, useEffect, useState, useTransition } from 'react';
 import { BadgeCheck, Building2, ChevronDown, Loader2, LockKeyhole, RefreshCw, User } from 'lucide-react';
-import { isLegacyCountry, isSealed, taxIdLabel } from '@faktur/cz-compliance';
+import { isLegacyCountry, isSealed, taxIdLabel, validatePeppolParticipantId } from '@faktur/cz-compliance';
 import { useVault } from '@/components/vault/vault-provider';
 import { contactIsSealed, contactsConfidential, openContact, sealContact, sealsContacts } from '@/lib/vault/contacts';
 import { useLocale, useTranslations } from 'next-intl';
@@ -45,7 +45,12 @@ const EMPTY: ContactInput = {
 
 type EInvoiceIds = NonNullable<ContactInput['taxIds']>;
 
-const pickEinvoiceIds = (ids: Record<string, string> | null | undefined): EInvoiceIds => ({ tax: ids?.tax ?? '', sdi: ids?.sdi ?? '', pec: ids?.pec ?? '' });
+const pickEinvoiceIds = (ids: Record<string, string> | null | undefined): EInvoiceIds => ({
+  tax: ids?.tax ?? '',
+  sdi: ids?.sdi ?? '',
+  pec: ids?.pec ?? '',
+  peppol: ids?.peppol ?? ''
+});
 
 // The stored tax_ids are edited through their own state (einvoiceIds), not the form.
 function formOf<T extends { taxIds?: unknown }>(contact: T) {
@@ -150,6 +155,10 @@ export function ContactEditor({
   // How an Italian buyer receives FatturaPA; kept apart from the form so an encrypted contact's opening leaves it alone.
   const [einvoiceIds, setEinvoiceIds] = useState<EInvoiceIds>(() => pickEinvoiceIds(contact?.taxIds));
   const setEinvoiceId = (key: keyof EInvoiceIds) => (e: { target: { value: string } }) => setEinvoiceIds((ids) => ({ ...ids, [key]: e.target.value }));
+  // Checked here without any directory lookup: the scheme's format and check digits only.
+  const peppolTyped = (einvoiceIds.peppol ?? '').trim();
+  const peppolCheck = peppolTyped ? validatePeppolParticipantId(peppolTyped) : null;
+  const peppolInvalid = peppolCheck?.ok === false;
 
   async function fromAres() {
     const ico = (form.ico ?? '').trim();
@@ -187,6 +196,13 @@ export function ContactEditor({
     event.preventDefault();
     const clean = (v: string | null | undefined) => (v && v.trim() ? v.trim() : null);
     const person = form.isPerson === true;
+    if (!person && peppolInvalid) {
+      toast({ text: t(peppolCheck?.ok === false && peppolCheck.problem === 'checksum' ? 'peppolChecksum' : 'peppolFormat'), tone: 'err' });
+      return;
+    }
+    const italian = buyerCountry === 'IT' && { tax: (einvoiceIds.tax ?? '').trim(), sdi: (einvoiceIds.sdi ?? '').trim(), pec: (einvoiceIds.pec ?? '').trim() };
+    // Sent only when it was or is set, so a contact without one keeps no empty key.
+    const peppol = !person && (peppolTyped || contact?.taxIds?.peppol) ? { peppol: peppolCheck?.ok ? peppolCheck.value : '' } : null;
     const input: ContactInput = {
       legalName: (form.legalName ?? '').trim(),
       // A private person has no IČO/DIČ – drop whatever was typed before switching.
@@ -203,10 +219,8 @@ export function ContactEditor({
       isPerson: person,
       color: form.color ?? null,
       internalNote: clean(form.internalNote),
-      // Empty strings clear stored values; only an Italian buyer's are sent.
-      ...(buyerCountry === 'IT' && {
-        taxIds: { tax: (einvoiceIds.tax ?? '').trim(), sdi: (einvoiceIds.sdi ?? '').trim(), pec: (einvoiceIds.pec ?? '').trim() }
-      }),
+      // Empty strings clear stored values; FatturaPA details only for an Italian buyer.
+      ...((italian || peppol) && { taxIds: { ...(italian || {}), ...(peppol ?? {}) } }),
       ...(aresVerified !== undefined && { aresVerified })
     };
     // POST's schema has no nullable ico/dic/email – omit empty ones there.
@@ -261,7 +275,7 @@ export function ContactEditor({
   const field = cn(inputClass, 'h-10');
   const person = form.isPerson === true;
   // Rarely filled in, so folded away unless the contact already uses one of them.
-  const hasExtra = Boolean(contact?.phone || contact?.contactPerson || contact?.color || contact?.internalNote);
+  const hasExtra = Boolean(contact?.phone || contact?.contactPerson || contact?.color || contact?.internalNote || contact?.taxIds?.peppol);
   const kinds = [
     { value: false, icon: Building2, text: t('kindCompany') },
     { value: true, icon: User, text: t('kindPerson') }
@@ -509,6 +523,26 @@ export function ContactEditor({
               <span className={label}>{t('contactPerson')}</span>
               <input className={field} maxLength={255} value={form.contactPerson ?? ''} onChange={set('contactPerson')} />
             </label>
+            {form.isPerson !== true && (
+              <label className="block sm:col-span-2">
+                <span className={label}>
+                  <InfoHint hint={t('peppolHint')}>{t('peppolId')}</InfoHint>
+                </span>
+                <input
+                  className={field}
+                  maxLength={80}
+                  spellCheck={false}
+                  autoComplete="off"
+                  placeholder="0208:0403199702"
+                  aria-invalid={peppolInvalid}
+                  value={einvoiceIds.peppol ?? ''}
+                  onChange={setEinvoiceId('peppol')}
+                />
+                {peppolInvalid && (
+                  <span className="mt-1 block text-xs text-destructive">{t(peppolCheck?.problem === 'checksum' ? 'peppolChecksum' : 'peppolFormat')}</span>
+                )}
+              </label>
+            )}
             <div className="sm:col-span-2">
               <span className={label}>{t('color')}</span>
               <div role="radiogroup" aria-label={t('color')} className="flex flex-wrap items-center gap-1.5">

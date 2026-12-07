@@ -22,7 +22,9 @@
  * Sending the file over Peppol needs an access point; this module only
  * produces the document.
  */
+import { countryPack } from './countries/index.js';
 import { escapeXml, type IsdocAddress, type IsdocInvoiceInput, type IsdocParty } from './isdoc-generator.js';
+import type { PeppolParticipant } from './peppol-participant.js';
 
 export const PEPPOL_CUSTOMIZATION_ID = 'urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0';
 export const PEPPOL_PROFILE_ID = 'urn:fdc:peppol.eu:2017:poacc:billing:01:1.0';
@@ -75,6 +77,13 @@ export interface UblOptions {
   customerLegalId?: string;
   /** Longest item name (BT-153). A longer text also goes into the item description (BT-154), up to 200 characters. */
   itemNameMaxLength?: number;
+  /**
+   * Electronic addresses (BT-34 / BT-49) that win over the derived ones: the
+   * seller's registered participant ID and the Peppol ID saved on the buyer's
+   * contact. Access points check that the document's endpoints match the
+   * sender and receiver of the envelope.
+   */
+  endpoints?: { supplier?: PeppolParticipant; customer?: PeppolParticipant };
 }
 
 export interface UblAddressExtra {
@@ -230,7 +239,11 @@ function percent(value: number): string {
 function vatNumber(party: IsdocParty): string | undefined {
   const raw = party.dic?.replace(/\s+/g, '').toUpperCase();
   if (!raw) return undefined;
-  return /^[A-Z]{2}/.test(raw) ? raw : `${party.address.countryCode.toUpperCase()}${raw}`;
+  const prefixed = /^[A-Z]{2}/.test(raw) ? raw : `${party.address.countryCode.toUpperCase()}${raw}`;
+  // A Norwegian VAT number is written "NO" + org number + "MVA" (NO-R-001,
+  // fatal for a Norwegian seller); people often type just the 9 digits.
+  const org = /^NO(\d{9})(MVA)?$/.exec(prefixed.replace(/[.\-]/g, ''));
+  return org ? `NO${org[1]}MVA` : prefixed;
 }
 
 /**
@@ -249,13 +262,20 @@ const isSlovak = (party: IsdocParty) =>
  * Peppol participant identifier of a party as `{ scheme, id }`, or
  * undefined when we can't derive one. A Slovak party gets 0245 plus its
  * DIČ, the scheme every Slovak e-invoicing participant is registered under,
- * non-VAT payers included. Any other party gets its VAT number under the
+ * non-VAT payers included. A country whose pack names a Peppol scheme
+ * (BE 0208, NO 0192, AE 0235) gets that one, because that is where its
+ * companies register. Any other party gets its VAT number under the
  * country's EAS code.
  */
-export function peppolEndpoint(party: IsdocParty): { scheme: string; id: string } | undefined {
+export function peppolEndpoint(party: IsdocParty): PeppolParticipant | undefined {
   if (isSlovak(party)) {
     const dic = skDic(party);
     return dic ? { scheme: '0245', id: dic } : undefined;
+  }
+  const profile = countryPack(party.address?.countryCode?.trim())?.peppol;
+  if (profile) {
+    const id = profile.participantId({ companyId: party.ico, vatId: party.dic });
+    return id ? { scheme: profile.scheme, id } : undefined;
   }
   const vat = vatNumber(party);
   const eas = vat ? VAT_EAS[vat.slice(0, 2)] : undefined;
@@ -279,11 +299,12 @@ interface PartyExtra {
   address?: UblAddressExtra;
   taxRegistrationId?: string;
   legalId?: string;
+  endpoint?: PeppolParticipant;
 }
 
 function partyXml(party: IsdocParty, isSupplier: boolean, supplierIsVatPayer: boolean, extra: PartyExtra = {}): string {
   const vat = vatNumber(party);
-  const peppol = peppolEndpoint(party);
+  const peppol = extra.endpoint ?? peppolEndpoint(party);
   const endpoint = peppol ? `<cbc:EndpointID schemeID="${peppol.scheme}">${escapeXml(peppol.id)}</cbc:EndpointID>` : '';
   const registered = party.ico ? `<cac:PartyIdentification>${el('cbc:ID', escapeXml(party.ico))}</cac:PartyIdentification>` : '';
   // Category O ("not subject to VAT", a supplier that isn't a VAT payer)
@@ -294,9 +315,16 @@ function partyXml(party: IsdocParty, isSupplier: boolean, supplierIsVatPayer: bo
     vat && supplierIsVatPayer && (isSupplier ? party.isVatPayer : party.isVatPayer !== false)
       ? `<cac:PartyTaxScheme>${el('cbc:CompanyID', escapeXml(vat))}<cac:TaxScheme>${el('cbc:ID', 'VAT')}</cac:TaxScheme></cac:PartyTaxScheme>`
       : '';
-  // BT-32 is the PartyTaxScheme whose scheme is not VAT.
-  const taxRegistration = extra.taxRegistrationId
-    ? `<cac:PartyTaxScheme>${el('cbc:CompanyID', escapeXml(extra.taxRegistrationId))}<cac:TaxScheme>${el('cbc:ID', 'TAX')}</cac:TaxScheme></cac:PartyTaxScheme>`
+  // BT-32 is the PartyTaxScheme whose scheme is not VAT. A Norwegian AS, ASA
+  // or NUF must print "Foretaksregisteret" on its sales documents
+  // (foretaksregisterloven § 10-2), and EHF / Peppol BIS carry it here (NO-R-002).
+  const taxRegistrationId =
+    extra.taxRegistrationId ??
+    (isSupplier && party.address?.countryCode?.trim().toUpperCase() === 'NO' && /\b(AS|ASA|NUF)$/i.test(party.legalName.trim())
+      ? 'Foretaksregisteret'
+      : undefined);
+  const taxRegistration = taxRegistrationId
+    ? `<cac:PartyTaxScheme>${el('cbc:CompanyID', escapeXml(taxRegistrationId))}<cac:TaxScheme>${el('cbc:ID', 'TAX')}</cac:TaxScheme></cac:PartyTaxScheme>`
     : '';
   const legal =
     '<cac:PartyLegalEntity>' +
@@ -507,10 +535,12 @@ export function generateUblInvoiceXml(input: IsdocInvoiceInput, options: UblOpti
     `<cac:AccountingSupplierParty>${partyXml(input.supplier, true, vatPayer, {
       address: options.addresses?.supplier,
       taxRegistrationId: options.supplierTaxRegistrationId,
+      endpoint: options.endpoints?.supplier,
     })}</cac:AccountingSupplierParty>` +
     `<cac:AccountingCustomerParty>${partyXml(input.customer, false, vatPayer, {
       address: options.addresses?.customer,
       legalId: options.customerLegalId,
+      endpoint: options.endpoints?.customer,
     })}</cac:AccountingCustomerParty>` +
     paymentMeans +
     taxTotalXml +
@@ -543,9 +573,9 @@ export function validatePeppolInvoice(input: IsdocInvoiceInput, options: UblOpti
     issues.push({ rule, field, code, severity });
   const vatPayer = input.supplier.isVatPayer ?? input.lineItems.some((l) => l.vatRatePercent > 0);
 
-  for (const [party, field, nameRule, countryRule, endpointRule] of [
-    [input.supplier, 'supplier', 'BR-06', 'BR-09', 'PEPPOL-EN16931-R020'],
-    [input.customer, 'customer', 'BR-07', 'BR-11', 'PEPPOL-EN16931-R010']
+  for (const [party, field, nameRule, countryRule, endpointRule, endpoint] of [
+    [input.supplier, 'supplier', 'BR-06', 'BR-09', 'PEPPOL-EN16931-R020', options.endpoints?.supplier],
+    [input.customer, 'customer', 'BR-07', 'BR-11', 'PEPPOL-EN16931-R010', options.endpoints?.customer]
   ] as const) {
     if (!party.legalName?.trim()) add(nameRule, field, 'nameMissing');
     const country = party.address?.countryCode?.trim().toUpperCase() ?? '';
@@ -554,7 +584,7 @@ export function validatePeppolInvoice(input: IsdocInvoiceInput, options: UblOpti
     const vat = vatNumber(party);
     if (vat && !/^[A-Z]{2}[A-Z0-9]{2,13}$/.test(vat)) add('BR-CO-09', field, 'vatInvalid');
     // A Slovak party is reached by its DIČ, so the DIČ is what has to be right.
-    if (!peppolEndpoint(party)) add(endpointRule, field, isSlovak(party) ? 'skDicMissing' : 'endpointMissing');
+    if (!endpoint && !peppolEndpoint(party)) add(endpointRule, field, isSlovak(party) ? 'skDicMissing' : 'endpointMissing');
   }
 
   if (vatPayer && !vatNumber(input.supplier)) add(options.reverseCharge ? 'BR-AE-02' : 'BR-S-02', 'supplier', 'vatMissing');
