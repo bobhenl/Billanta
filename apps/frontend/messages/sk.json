@@ -10471,6 +10471,439 @@
                 "Prevody sa uvádzajú na formulári 8949. Príjmy z ťažby, stakingu a forkov patria do Schedule 1, odmeny za prácu dodávateľa do Schedule C. Formulár 1040 sa každého pýta, či digitálne aktíva získal alebo sa ich zbavil.",
                 "Brokeri hlásia hrubé výnosy na formulári 1099-DA pri predajoch od 1. januára 2025 a pri niektorých predajoch od 1. januára 2026 aj obstarávaciu cenu."
               ]
+            },
+            "CA": {
+              "summary": "Zdaňuje sa polovica kapitálového zisku",
+              "holdingShort": "Žiadna",
+              "description": "Ako sa zdaňujú kryptomeny v Kanade: kapitálový zisk alebo príjem z podnikania, zdanenie polovice zisku, pravidlo o fiktívnej strate, výmeny, ťažba a staking a formulár Schedule 3.",
+              "lead": "V Kanade je zisk z kryptomien buď kapitálový zisk, z ktorého sa zdaňuje polovica, alebo príjem z podnikania, ktorý sa zdaňuje celý. Výmena aj platenie kryptom sa počíta ako scudzenie a všetky hodnoty sa do priznania uvádzajú v kanadských dolároch.",
+              "regime": [
+                "Daňový úrad CRA posudzuje prípad od prípadu, či ide o podnikanie, alebo o investíciu. Na podnikanie ukazuje časté nakupovanie a predávanie, krátka doba držby, odborná znalosť trhu alebo nákup na úver. Zisk z podnikania sa zdaňuje celý ako príjem.",
+                "Ak ide o investíciu, pri scudzení vzniká kapitálový zisk alebo strata. Polovica kapitálového zisku sa pripočíta k vašim príjmom a zdaňuje sa bežnými sadzbami.",
+                "Polovica kapitálovej straty je uznateľná strata. Znížiť ňou môžete len zdaniteľné kapitálové zisky, nie ostatné príjmy. Nevyužitú čistú stratu možno preniesť o 3 roky dozadu alebo bez obmedzenia do budúcnosti.",
+                "Podľa pravidla o fiktívnej strate (superficial loss) si stratu neuplatníte, ak vy alebo spriaznená osoba kúpite rovnaký majetok 30 dní pred predajom alebo po ňom a 30 dní po predaji ho stále držíte."
+              ],
+              "holding": [
+                "Doba držby, po ktorej by bolo krypto oslobodené, neexistuje. Dĺžka držby hrá úlohu len ako jeden zo znakov, či podnikáte."
+              ],
+              "small": [
+                "Sprievodca CRA ku kryptomenám žiadnu nezdaniteľnú sumu pre zisky z krypta neuvádza. Úľavou je len to, že sa zdaňuje polovica kapitálového zisku."
+              ],
+              "swaps": [
+                "Scudzením je predaj za peniaze, výmena za iné kryptoaktívum aj platenie za tovar alebo služby. To, čo dostanete, oceníte v kanadských dolároch ku dňu transakcie.",
+                "Ak vám za tovar alebo služby zaplatia kryptom, ide o barterový obchod a jeho hodnota patrí do vašich príjmov."
+              ],
+              "mining": [
+                "Ťažba je zvyčajne podnikanie a hodnota vyťažených mincí sa zahŕňa do príjmov vo chvíli, keď ich získate. Odmeny zo stakingu sú spravidla tiež príjem.",
+                "Osobitné pravidlo CRA pre airdropy sme nenašli."
+              ],
+              "reporting": [
+                "Kapitálové zisky sa uvádzajú vo formulári Schedule 3: celkový výnos v riadku 15200 a zisk v riadku 15301. Záznamy, teda dátumy, sumy v kanadských dolároch, adresy peňaženiek a výpisy z búrz, uchovávajte 6 rokov.",
+                "Kanada chce prevziať medzinárodné pravidlá pre hlásenie kryptoplatforiem (CARF). Keď sme to overovali, boli len v návrhu."
+              ]
+            },
+            "AU": {
+              "summary": "Daň z kapitálových ziskov, po 12 mesiacoch zľava 50 %",
+              "holdingShort": "12 mesiacov (zľava 50 %)",
+              "description": "Ako sa zdaňujú kryptomeny v Austrálii: daň z kapitálových ziskov, zľava 50 % po 12 mesiacoch a jej plánovaná náhrada, oslobodenie majetku na osobnú potrebu, výmeny, staking, airdropy a myTax.",
+              "lead": "V Austrálii je krypto majetok pre daň z kapitálových ziskov, nie peniaze. Predaj, výmena aj platenie kryptom je scudzenie a odmeny zo stakingu sú bežný príjem vo chvíli, keď ich dostanete.",
+              "regime": [
+                "Úrad ATO zaobchádza s kryptom ako s majetkom pre daň z kapitálových ziskov (CGT). Čistý kapitálový zisk sa pripočíta k zdaniteľným príjmom a zdaňuje sa bežnými sadzbami.",
+                "Čistú kapitálovú stratu nemožno odpočítať od ostatných príjmov. Znižuje len kapitálové zisky v tom istom alebo niektorom ďalšom roku.",
+                "Ak s kryptom obchodujete alebo ho ťažíte ako podnikanie, mince sú zásoby a zisk je bežný príjem z podnikania."
+              ],
+              "holding": [
+                "Ak ste austrálsky rezident a krypto ste držali aspoň 12 mesiacov, môžete si kapitálový zisk znížiť o 50 % (zľava CGT discount).",
+                "To sa mení. Pri ziskoch, ktoré narastú po 1. júli 2027, nahradí zľavu indexácia obstarávacej ceny a minimálna daň 30 %. Skôr než podľa toho začnete plánovať, pozrite si stránku ATO o reforme."
+              ],
+              "small": [
+                "Krypto môže byť majetok na osobnú potrebu, ak ste ho získali za menej ako 10 000 AUD a držíte ho hlavne na nákup vecí na osobnú potrebu. Kapitálový zisk sa potom nezdaňuje, ale ani strata sa nezapočítava.",
+                "Majetkom na osobnú potrebu nie je, ak ho držíte ako investíciu, v rámci plánu na dosiahnutie zisku alebo v podnikaní. Podľa ATO oslobodenie zvyčajne neplatí, keď idete cez bežnú menu, iné krypto alebo platobnú bránu."
+              ],
+              "swaps": [
+                "Scudzením je predaj za peniaze, výmena za iné krypto aj platenie za tovar alebo služby. Výnosom je trhová hodnota toho, čo dostanete."
+              ],
+              "mining": [
+                "Odmeny zo stakingu sú bežný príjem vo výške ich hodnoty v austrálskych dolároch v čase, keď ich dostanete. Keď tokeny neskôr scudzíte, zdaňuje sa zmena hodnoty ako kapitálový zisk.",
+                "Airdrop je bežný príjem, ak ho dostanete za tovar alebo služby. Inak pri prijatí príjmom nie je a daň z kapitálových ziskov sa platí až pri scudzení. ATO k tomu vydal návrh výkladu (TR 2026/D1).",
+                "Krypto, ktoré dostanete ako odmenu za prácu, je bežný príjem. Ak ťažíte ako podnikanie, vyťažené mince sú zásoby."
+              ],
+              "reporting": [
+                "Kapitálové zisky uveďte v myTax v časti Capital gains or losses alebo v papierovom priznaní v riadku 18. Odmeny zo stakingu patria medzi ostatné príjmy.",
+                "ATO dostáva údaje od kryptoburz (designated service providers) a porovnáva ich s priznaniami. Záznamy o každej transakcii uchovávajte 5 rokov."
+              ]
+            },
+            "NL": {
+              "summary": "Box 3: daň z hodnoty k 1. januáru",
+              "holdingShort": "Nehrá úlohu",
+              "description": "Ako sa zdaňujú kryptomeny v Holandsku: box 3 z hodnoty k 1. januáru, fiktívny výnos a nezdaniteľná suma na rok 2026, možnosť priznať skutočný výnos, ťažba a daňové priznanie.",
+              "lead": "V Holandsku sa neplatí daň z každého predaja ani výmeny. Krypto patrí do boxu 3: zdaňuje sa fiktívny výnos z hodnoty, ktorú ste držali k 1. januáru, alebo skutočný výnos, ak je nižší.",
+              "regime": [
+                "U súkromných osôb patrí krypto do boxu 3 (úspory a investície). Oceňuje sa trhovou hodnotou k 1. januáru podľa kurzu platformy, na ktorej ho držíte.",
+                "Na rok 2026 počíta Belastingdienst pri investíciách, ako je krypto, s fiktívnym výnosom 6,00 %. Nezdaniteľná suma je 59 357 € na osobu a sadzba 36 %. Niektoré údaje na rok 2026 sú zatiaľ predbežné. Za rok 2025 to bolo 5,88 %, 57 684 € a 36 %.",
+                "Ak krypto nakupujete v bežnom rámci svojho podnikania, ide o obchodný majetok a výsledok patrí do zisku z podnikania, nie do boxu 3."
+              ],
+              "holding": [
+                "Doba držby nehrá úlohu. Box 3 sa pozerá na to, čo ste držali k 1. januáru, nie na to, kedy ste nakúpili alebo predali."
+              ],
+              "small": [
+                "Nezdaniteľná suma 59 357 € na osobu (2026) platí pre všetok majetok v boxe 3 spolu. Dlhy sa započítavajú až nad hranicou 3 800 €.",
+                "Ak bol váš skutočný výnos nižší ako fiktívny, môžete ho priznať (tegenbewijsregeling) a zdaní sa potom skutočný výnos. Záporný výnos nemožno preniesť do ďalších rokov a náklady si odpočítať nemožno. Nový systém boxu 3 založený na skutočných výnosoch sa očakáva od 1. januára 2028."
+              ],
+              "swaps": [
+                "Pokyny Belastingdienst výmeny ani platby kryptom ako samostatné udalosti neriešia. Box 3 sa pozerá len na to, čo držíte k 1. januáru, takže rozhoduje hodnota k tomuto dňu."
+              ],
+              "mining": [
+                "Výsledok z ťažby zdaňuje Belastingdienst ako príjem z inej činnosti alebo ako zisk z podnikania, ak podnikáte.",
+                "Mince z forku patria do boxu 3 rovnako ako ostatné krypto (Kennisgroep KG:202:2023:12).",
+                "Oficiálne pokyny, ktoré sme prešli, staking ani airdropy neriešia."
+              ],
+              "reporting": [
+                "V priznaní k dani z príjmov zaškrtnete, že držíte krypto (Cryptobezittingen), a jeho hodnotu k 1. januáru uvediete v boxe 3."
+              ]
+            },
+            "IE": {
+              "summary": "Daň z kapitálových ziskov 31 %",
+              "holdingShort": "Žiadna",
+              "description": "Ako sa zdaňujú kryptomeny v Írsku: daň z kapitálových ziskov z každého scudzenia, ročné oslobodenie 1 270 €, zmena sadzby v októbri 2026, lehoty na platenie a formulár Form 11.",
+              "lead": "V Írsku je scudzenie krypta vrátane platenia kryptom zvyčajne predmetom dane z kapitálových ziskov. Ak vaša činnosť dosiahne úroveň obchodovania, zisk sa namiesto toho zdaňuje ako príjem.",
+              "regime": [
+                "Írsky úrad Revenue považuje scudzenie krypta za predmet dane z kapitálových ziskov (CGT), ak neobchodujete. Či obchodujete, sa posudzuje podľa skutočností v každom jednotlivom prípade.",
+                "Zisk počítate osobitne pre každé scudzenie. Straty znižujú zisky a možno ich preniesť do ďalších rokov.",
+                "Stránka Revenue o CGT uvádza sadzbu 31 % pre scudzenia od 7. októbra 2026 a 33 % pred týmto dátumom (eBrief 142/26). Pri podaní si aktuálnu sadzbu overte."
+              ],
+              "holding": [
+                "Doba držby, po ktorej by bol zisk oslobodený, neexistuje."
+              ],
+              "small": [
+                "Každý má ročné oslobodenie od CGT vo výške 1 270 €. Zdaňujú sa len zisky nad touto sumou."
+              ],
+              "swaps": [
+                "Platenie kryptom je scudzenie. Príkladom samotného Revenue je zaplatenie kávy kryptom. Pre výmenu jedného krypta za iné manuál osobitný príklad neuvádza."
+              ],
+              "mining": [
+                "Manuál Revenue rieši ťažbu len z pohľadu DPH. Oficiálne pokyny k dani z príjmov pri ťažbe, stakingu alebo airdropoch sme nenašli, preto sa obráťte na Revenue alebo daňového poradcu."
+              ],
+              "reporting": [
+                "CGT zo ziskov od 1. januára do 30. novembra zaplaťte do 15. decembra. Daň zo ziskov v decembri je splatná do 31. januára nasledujúceho roka.",
+                "Zisky uveďte v priznaní do 31. októbra nasledujúceho roka, na formulári Form 11 cez ROS alebo na formulári CG1. Vo formulári eForm 12 sa CGT priznať nedá. Záznamy uchovávajte 6 rokov."
+              ]
+            },
+            "SE": {
+              "summary": "Kapitálové zisky sa zdaňujú 30 %",
+              "holdingShort": "Žiadna",
+              "description": "Ako sa zdaňujú kryptomeny vo Švédsku: daň 30 % z kapitálových ziskov, odpočet 70 % strát, metóda priemernej ceny, výmeny, ťažba, staking a formulár K4.",
+              "lead": "Vo Švédsku sa predaj, výmena aj platenie kryptom počíta ako predaj. Zisk je kapitálový príjem zdanený 30 % a uvádza sa vo formulári K4.",
+              "regime": [
+                "Zisk z predaja krypta je kapitálový príjem zdanený sadzbou 30 %. Stratu si môžete odpočítať zo 70 %.",
+                "Musíte použiť metódu priemernej ceny (genomsnittsmetoden): obstarávacia cena každej mince je priemerom ceny všetkých vašich mincí rovnakého druhu. Zjednodušená metóda 20 % (schablonmetoden) sa pri krypte použiť nesmie."
+              ],
+              "holding": [
+                "Skatteverket žiadnu dobu držby neuvádza. Zdaňuje sa každý predaj bez ohľadu na to, ako dlho ste krypto držali."
+              ],
+              "small": [
+                "Stránka Skatteverket žiadnu nezdaniteľnú sumu pre krypto neuvádza."
+              ],
+              "swaps": [
+                "Výmena jedného krypta za iné sa počíta ako predaj prvého a nákup druhého. Predajom je aj platenie kryptom za tovar alebo služby a tiež jeho požičanie."
+              ],
+              "mining": [
+                "Ťažba je zvyčajne záľuba a zdaňuje sa ako príjem zo zamestnania (inkomst av tjänst). Podnikaním je len výnimočne.",
+                "Odmeny zo stakingu sú kapitálový príjem vo výške trhovej hodnoty v čase, keď máte mince k dispozícii. Uvádzajú sa v bode 7.2.",
+                "Oficiálne pokyny k airdropom sme nenašli."
+              ],
+              "reporting": [
+                "Predaje uveďte vo formulári K4, oddiel D, spolu s priznaním k dani z príjmov. Zisky a straty sa tam uvádzajú osobitne. S výpočtom priemernej ceny pomôže pomocný formulár Skatteverket SKV 2198."
+              ]
+            },
+            "DK": {
+              "summary": "Zisky sa zdaňujú ako osobný príjem",
+              "holdingShort": "Žiadna",
+              "description": "Ako sa zdaňujú kryptomeny v Dánsku: zisky ako osobný príjem, straty ako odpočet, FIFO cez všetky peňaženky, výmeny, staking a ťažba a políčka v daňovom výmere.",
+              "lead": "V Dánsku sa krypto zvyčajne považuje za kúpené so špekulačným zámerom. Zisk sa zdaňuje ako osobný príjem, podobne ako mzda, a strata dáva menší odpočet.",
+              "regime": [
+                "Skattestyrelsen považuje krypto spravidla za kúpené na špekuláciu (statsskatteloven § 5, stk. 1, litra a). Zisk je osobný príjem a zdaňuje sa ako mzda, len bez príspevku na trh práce (AM-bidrag).",
+                "Strata je odpočet od zdaniteľného príjmu (ligningsmæssigt fradrag) a má menšiu hodnotu ako daň zo zisku. V príklade Skattestyrelsen ušetrí strata 1 000 DKK približne 260 DKK.",
+                "Používa sa metóda FIFO (prvý dnu, prvý von), a to cez všetky burzy a peňaženky spolu.",
+                "Podnikaním (næring) je to len vtedy, keď obchodujete profesionálne a sústavne."
+              ],
+              "holding": [
+                "Doba držby neexistuje. Zisk sa zdaňuje bez ohľadu na to, ako dlho ste krypto držali."
+              ],
+              "small": [
+                "Pokyny Skattestyrelsen žiadnu nezdaniteľnú sumu pre zisky z krypta neuvádzajú."
+              ],
+              "swaps": [
+                "Výmena jedného krypta za iné je scudzením prvého a nadobudnutím druhého, takže z nej môže vzniknúť zisk aj strata."
+              ],
+              "mining": [
+                "Odmeny zo stakingu sa zdaňujú vo chvíli, keď sú vám pridelené (SKM2023.5.SR).",
+                "V rozhodnutí Najvyššieho súdu (SKM2023.188.HR) sa predaje vyťažených mincí počítali ako tržby z podnikania prevádzkovaného ako záľuba.",
+                "Oficiálne pokyny k airdropom sme nenašli."
+              ],
+              "reporting": [
+                "V príklade Skattestyrelsen patrí zisk do poľa 20 daňového výmeru (årsopgørelsen) a strata do poľa 58.",
+                "O zdanení krypta podľa ročných zmien hodnoty (lagerbeskatning) rokovala Rada pre daňové zákony (Skattelovrådet). Prijatý zákon sme nenašli."
+              ]
+            },
+            "FI": {
+              "summary": "Daň z kapitálových príjmov 30 % alebo 34 %",
+              "holdingShort": "Žiadna (po 10 rokoch vyššia paušálna cena)",
+              "description": "Ako sa zdaňujú kryptomeny vo Fínsku: daň z kapitálových príjmov 30 % alebo 34 %, pravidlo 1 000 €, paušálna obstarávacia cena, výmeny, ťažba, staking, airdropy a OmaVero.",
+              "lead": "Vo Fínsku je zisk z predaja, výmeny alebo platenia kryptom kapitálový príjem zdanený 30 % alebo 34 %. Ťažba je príjem zo zárobkovej činnosti a odmeny zo stakingu sú kapitálový príjem.",
+              "regime": [
+                "Zisk z krypta je kapitálový príjem. Sadzba je 30 % z kapitálových príjmov do 30 000 € ročne a 34 % nad túto sumu.",
+                "Stratu si môžete odpočítať od kapitálových ziskov v tom istom roku a v ďalších piatich rokoch. Stratu z podvodu alebo zo strateného kľúča k peňaženke odpočítať nemožno.",
+                "Použite metódu FIFO (prvý dnu, prvý von), ak nepreukážete, ktoré jednotky ste predali (KHO 2024:123).",
+                "Namiesto skutočnej obstarávacej ceny môžete použiť paušálnu obstarávaciu cenu: 20 % z predajnej ceny alebo 40 %, ak ste krypto držali aspoň 10 rokov."
+              ],
+              "holding": [
+                "Žiadna doba držby zisk neoslobodzuje. Po 10 rokoch sa paušálna obstarávacia cena zvyšuje z 20 % na 40 % predajnej ceny."
+              ],
+              "small": [
+                "Zisk je oslobodený, ak súčet predajných cien všetkého majetku, ktorý ste v roku scudzili, nepresiahne 1 000 €. Počítajú sa predajné ceny, nie zisky, a patrí sem aj váš ostatný majetok."
+              ],
+              "swaps": [
+                "Výmena jedného krypta za iné je zdaniteľné scudzenie, rovnako ako platenie kryptom za tovar alebo služby. Scudzením je aj požičanie krypta."
+              ],
+              "mining": [
+                "Ťažba metódou proof of work je príjem zo zárobkovej činnosti. Odmeny zo stakingu sú kapitálový príjem vo chvíli, keď ich máte pod kontrolou.",
+                "Airdropy sa zdaňujú v reálnej hodnote: ako príjem zo zárobkovej činnosti, ak ste ich dostali za službu, a ako kapitálový príjem, ak vychádzajú z mincí, ktoré už držíte. Mince z forku majú obstarávaciu cenu 0 €."
+              ],
+              "reporting": [
+                "Krypto uveďte v OmaVero alebo v papierovom formulári 9. Ťažba patrí do formulára 50A. Záznamy uchovávajte 6 rokov.",
+                "Od zdaňovacieho obdobia 2026 hlásia poskytovatelia kryptoslužieb transakcie svojich zákazníkov fínskej daňovej správe."
+              ]
+            },
+            "CY": {
+              "summary": "8 % z každého scudzenia od roku 2026",
+              "holdingShort": "Žiadna",
+              "description": "Ako sa zdaňujú kryptomeny na Cypre: sadzba 8 % zo scudzenia od 1. januára 2026, straty, FIFO, výmeny a platby, ťažba a staking a preddavková daň.",
+              "lead": "Od 1. januára 2026 zdaňuje Cyprus zisky zo scudzenia krypta jednotnou sadzbou 8 %. Scudzením je aj výmena, platba, dar alebo dedičstvo a sadzba je rovnaká pre fyzické osoby aj firmy.",
+              "regime": [
+                "Zisk zo scudzenia kryptoaktív sa zdaňuje sadzbou 8 % (článok 20E zákona o dani z príjmov). Platí pre scudzenia od 1. januára 2026 bez ohľadu na to, kedy ste krypto kúpili.",
+                "Sadzba je povinná a rovnaká pre fyzické osoby aj firmy. Vzťahuje sa na každé scudzenie, aj keď prebehne v rámci podnikania.",
+                "Stratu možno započítať len proti ziskom z krypta v tom istom zdaňovacom roku. Preniesť do ďalších rokov ju nemožno a iné náklady odpočítať nemožno.",
+                "Nerealizované zisky sa nezdaňujú. Obstarávacia cena sa počíta metódou FIFO (prvý dnu, prvý von). NFT pod tieto pravidlá spravidla nespadajú."
+              ],
+              "holding": [
+                "Doba držby neexistuje. Každé scudzenie od roku 2026 sa zdaňuje 8 %."
+              ],
+              "small": [
+                "Otázky a odpovede daňovej správy žiadnu nezdaniteľnú sumu pre zisky z krypta neuvádzajú."
+              ],
+              "swaps": [
+                "Scudzením je aj výmena jedného krypta za iné, platenie kryptom a tiež darovanie alebo odovzdanie dedičstvom."
+              ],
+              "mining": [
+                "Ťažba je podnikateľská činnosť. Výsledok sa zdaňuje bežnými sadzbami, keď vyťažené krypto scudzíte, nie sadzbou 8 %.",
+                "Staking je tiež podnikateľská činnosť a zdaňuje sa bežnými sadzbami priebežne, ako odmeny vznikajú. Keď odmeny neskôr scudzíte, platí sadzba 8 %.",
+                "Airdropy otázky a odpovede neriešia."
+              ],
+              "reporting": [
+                "Zisky z krypta patria do osobitnej časti priznania k dani z príjmov, prvýkrát za rok 2026. Daň sa platí ako preddavková v dvoch splátkach, do 31. júla a do 31. decembra."
+              ]
+            },
+            "EE": {
+              "summary": "Daň z príjmov 22 % zo ziskov",
+              "holdingShort": "Neuvádza sa",
+              "description": "Ako sa zdaňujú kryptomeny v Estónsku: daň z príjmov 22 % zo ziskov, straty len na platformách s licenciou MiCA, výmeny a platby, ťažba a tabuľky v daňovom priznaní.",
+              "lead": "V Estónsku sa zisk zo scudzenia krypta vrátane výmeny zdaňuje ako príjem sadzbou 22 %. Strata sa započíta, len ak mala platforma licenciu MiCA.",
+              "regime": [
+                "Zisky zo scudzenia kryptoaktív vrátane výmeny sa zdaňujú ako príjem. Sadzba je 22 % v rokoch 2025 aj 2026.",
+                "Stratu možno odpočítať od ziskov za to isté obdobie, len ak obchody prebehli na platforme s licenciou MiCA. Straty na iných platformách sa nezapočítavajú.",
+                "Krypto kúpené cez poskytovateľa s licenciou MiCA môžete držať na investičnom účte (investeerimiskonto), ktorý zdanenie odkladá."
+              ],
+              "holding": [
+                "Stránky estónskej daňovej a colnej správy o krypte dobu držby neuvádzajú."
+              ],
+              "small": [
+                "Osobitná nezdaniteľná suma pre krypto neexistuje. Všeobecná základná úľava je v roku 2026 vo výške 700 € mesačne, teda 8 400 € ročne, bez ohľadu na výšku príjmov."
+              ],
+              "swaps": [
+                "Výmena jedného krypta za iné je zdaniteľné scudzenie. Príjem vzniká aj pri platení kryptom za tovar alebo služby.",
+                "Darovanie krypta ani jeho prijatie darom príjem nezakladá."
+              ],
+              "mining": [
+                "Príjem z ťažby je príjem fyzickej osoby z podnikania. Odmeny zo stakingu a airdropy sú uvedené ako príjem, ale nepodarilo sa nám overiť, do ktorej tabuľky priznania patria."
+              ],
+              "reporting": [
+                "Zisky z platforiem bez licencie MiCA uveďte v tabuľke 6.3 alebo 8.3 priznania k dani z príjmov, zisky z platforiem s licenciou MiCA v tabuľke 6.1 alebo 8.2. Lehota je do 30. apríla nasledujúceho roka."
+              ]
+            },
+            "LV": {
+              "summary": "Daň z kapitálových ziskov 25,5 %",
+              "holdingShort": "Žiadna",
+              "description": "Ako sa zdaňujú kryptomeny v Lotyšsku: 25,5 % z kapitálových ziskov, straty, FIFO alebo priemerná cena, výmeny zdanené až pri výstupe do peňazí, priznanie DK a jednorazová amnestia v roku 2027.",
+              "lead": "V Lotyšsku je zisk z predaja krypta kapitálový príjem zdanený 25,5 %. Výmena za iné krypto sa ešte nezdaňuje: príjem vzniká, až keď krypto premeníte na peniaze, tovar alebo služby.",
+              "regime": [
+                "Zisky z kryptoaktív, na ktoré sa vzťahuje nariadenie EÚ MiCA, sú kapitálové zisky zdanené od roku 2025 sadzbou 25,5 %.",
+                "Stratu z krypta možno započítať len proti ziskom z rovnakého druhu majetku a do ďalších rokov ju preniesť nemožno. Straty z iného majetku môžu zisky z krypta znížiť.",
+                "Z celkových príjmov nad 200 000 € sa platí prirážka 3 %.",
+                "Obstarávaciu cenu počítajte metódou FIFO alebo váženým priemerom a zvolenú metódu používajte aspoň 10 rokov."
+              ],
+              "holding": [
+                "Doba držby, po ktorej by bol zisk oslobodený, neexistuje."
+              ],
+              "small": [
+                "Nezdaniteľná suma pre malé zisky neexistuje. Hranica 1 000 € rozhoduje len o tom, ako často podávate priznanie (pozri Priznanie).",
+                "Jednorazová amnestia umožňuje priznať krypto držané k 31. decembru 2026 a zaplatiť z jeho hodnoty 10 %. Priznanie sa podáva od 1. apríla do 31. mája 2027 a daň je splatná do 23. júla 2027.",
+                "Nerezidenti sú v rokoch 2025 až 2027 pri verejne obchodovanom krypte oslobodení."
+              ],
+              "swaps": [
+                "Výmena jedného krypta za iné sa v okamihu výmeny nezdaňuje. Príjem vzniká v deň, keď krypto získané výmenou scudzíte za peniaze, tovar alebo služby."
+              ],
+              "mining": [
+                "Ak predávate krypto, ktoré ste sami vytvorili, napríklad ťažbou, ide o príjem z podnikania a podnikanie musíte zaregistrovať skôr, než začnete.",
+                "Oficiálne pokyny k stakingu ani airdropom sa nám overiť nepodarilo."
+              ],
+              "reporting": [
+                "Použite priznanie DK s typom príjmu K. Ak kapitálový príjem za štvrťrok presiahne 1 000 €, podajte ho do 15. dňa nasledujúceho mesiaca, inak do 15. januára nasledujúceho roka. Daň je splatná do 23. dňa.",
+                "Ak chcete započítať straty z iných štvrťrokov, podajte formulár GD do 1. februára nasledujúceho roka."
+              ]
+            },
+            "LU": {
+              "summary": "Špekulačný zisk pri predaji do 6 mesiacov, 500 € ročne oslobodených",
+              "holdingShort": "6 mesiacov (špekulačná lehota)",
+              "description": "Ako sa zdaňujú kryptomeny v Luxembursku: špekulačné zisky do 6 mesiacov, ročná hranica 500 €, vážená priemerná cena, výmeny a platby a ťažba podľa daňového obežníka z roku 2018.",
+              "lead": "Luxemburská daňová správa opísala pravidlá pre súkromných držiteľov krypta v obežníku z 26. júla 2018. Zisk z krypta predaného do šiestich mesiacov od nákupu je špekulačný zisk a nezdaňuje sa, ak je váš celkový zisk za rok nižší ako 500 €.",
+              "regime": [
+                "Obežník považuje virtuálne meny, ako je bitcoin, za nehmotný majetok. Pri fyzickej osobe je výsledok buď zisk z obchodnej činnosti (čl. 14 L.I.R.), alebo ostatný čistý príjem.",
+                "Na obchodnú činnosť ukazujú priestory alebo organizácia vyčlenené na túto činnosť, použitie cudzích peňazí, častý obrat a obchodovanie na účet iných.",
+                "Ak jednotlivé mince nemožno rozlíšiť, použite váženú priemernú cenu. FIFO ani LIFO sa použiť nesmie.",
+                "Obežník neuvádza sadzby dane ani pravidlá na započítanie strát."
+              ],
+              "holding": [
+                "Zisk je špekulačný (čl. 99bis L.I.R.), ak medzi nákupom a predajom neuplynie viac ako šesť mesiacov. Dobu držby musíte preukázať sami.",
+                "Obežník nehovorí, ako sa zdaňujú zisky po šiestich mesiacoch, a z iného oficiálneho zdroja sme to neoverili."
+              ],
+              "small": [
+                "Špekulačné zisky sa nezdaňujú, ak je váš celkový zisk za kalendárny rok nižší ako 500 €."
+              ],
+              "swaps": [
+                "Výmena virtuálnej meny za inú virtuálnu menu, za eurá alebo inú menu a platenie ňou za tovar alebo služby sa počíta ako odplatný predaj.",
+                "To, že vám zaplatia virtuálnou menou, nemení daňovú povahu príjmu."
+              ],
+              "mining": [
+                "Ťažba zvyčajne spĺňa podmienky obchodnej činnosti a elektrina je prevádzkový náklad. Ťažba, ktorá obchodnou činnosťou nie je, môže byť ostatným príjmom (čl. 99 č. 3 L.I.R.).",
+                "Staking ani airdropy obežník nerieši."
+              ],
+              "reporting": [
+                "Uchovávajte doklady o každom nákupe a predaji. Dôkazné bremeno o tom, kedy ste nakúpili a predali, nesiete vy."
+              ]
+            },
+            "NZ": {
+              "summary": "Daň z príjmov, ak ste kupovali s cieľom predať",
+              "holdingShort": "Nehrá úlohu",
+              "description": "Ako sa zdaňujú kryptomeny na Novom Zélande: daň z príjmov, ak bolo krypto kúpené s cieľom predaja, straty, výmeny a platby, ťažba, staking, airdropy a priznanie IR3.",
+              "lead": "Na Novom Zélande je krypto majetok. Ak ste ho získali hlavne preto, aby ste ho predali alebo vymenili, alebo s ním obchodujete, je zisk zdaniteľný príjem bez ohľadu na dobu držby.",
+              "regime": [
+                "Úrad Inland Revenue považuje krypto za majetok. Zisk je zdaniteľný príjem, ak ste krypto získali s cieľom scudziť ho, ak s ním obchodujete alebo ak je súčasťou plánu na dosiahnutie zisku.",
+                "Rozhoduje váš hlavný cieľ v čase, keď ste krypto získali. Stratu si môžete uplatniť, len ak by zisk z toho istého krypta bol zdaniteľný."
+              ],
+              "holding": [
+                "Doba držby o ničom nerozhoduje. Rozhoduje cieľ, s ktorým ste krypto získali."
+              ],
+              "small": [
+                "Stránky Inland Revenue o krypte žiadnu nezdaniteľnú sumu neuvádzajú."
+              ],
+              "swaps": [
+                "Scudzením je predaj krypta, jeho výmena za iné krypto aj platenie ním za tovar alebo služby.",
+                "Krypto prijaté v podnikaní za tovar alebo služby je príjem z podnikania ocenený v novozélandských dolároch. Zamestnávatelia, ktorí platia zamestnancom kryptom, odvádzajú PAYE alebo FBT."
+              ],
+              "mining": [
+                "Ťažba je zvyčajne zdaniteľná. Ak je podnikaním, zdaňuje sa vyťažené krypto vo chvíli, keď ho získate. Ťažba ako záľuba sa pri získaní nezdaňuje, ale neskorší predaj je zdaniteľný, ak ste krypto ťažili s cieľom predať ho.",
+                "Odmeny zo stakingu a z požičiavania krypta sú zdaniteľné vo chvíli, keď ich dostanete.",
+                "Airdrop sa pri prijatí zdaňuje, len ak prevádzkujete podnikanie s kryptom, je súčasťou plánu na dosiahnutie zisku alebo ste ho dostali za služby."
+              ],
+              "reporting": [
+                "Príjmy z krypta uveďte v kolónke pre ostatné príjmy (other income) priznania IR3. Záznamy uchovávajte 7 rokov.",
+                "Od 1. apríla 2026 zbierajú novozélandskí poskytovatelia kryptoslužieb údaje o svojich používateľoch podľa medzinárodných pravidiel pre hlásenie (CARF)."
+              ]
+            },
+            "HK": {
+              "summary": "Dlhodobá investícia bez dane, zisky z obchodovania sa zdaňujú",
+              "holdingShort": "Pevne daná nie je",
+              "description": "Ako sa zdaňujú kryptomeny v Hongkongu: dlhodobá investícia bez dane zo zisku, znaky obchodovania, sadzby dane zo zisku pre podnikanie, platby v krypte, ťažba a airdropy.",
+              "lead": "V Hongkongu sa zisk z krypta drženého ako dlhodobá investícia nezdaňuje. Ak obchodujete alebo ťažíte ako podnikanie, podliehajú zisky z hongkonských zdrojov dani zo zisku (profits tax).",
+              "regime": [
+                "Daňový úrad IRD považuje krypto za virtuálnu komoditu. Zisky z predaja dlhodobého majetku dani zo zisku nepodliehajú.",
+                "Či ide o dlhodobú investíciu, závisí od vášho zámeru v čase obstarania a posudzuje sa podľa znakov obchodovania (badges of trade), napríklad podľa početnosti obchodov a miery organizácie.",
+                "Pri podnikaní bez právnickej osoby je daň zo zisku 7,5 % zo základu do 2 000 000 HKD a 15 % zo zvyšku. Straty sa prenášajú do ďalších rokov."
+              ],
+              "holding": [
+                "Pevná doba držby neexistuje. Rozhoduje zámer v čase, keď ste krypto obstarali."
+              ],
+              "small": [
+                "V oficiálnych pokynoch sme žiadnu nezdaniteľnú sumu nenašli."
+              ],
+              "swaps": [
+                "Krypto prijaté v podnikaní ako platba sa oceňuje trhovou hodnotou ku dňu transakcie. Mzda vyplatená v krypte sa oceňuje ku dňu, keď vznikol nárok.",
+                "Pokyny neuvádzajú, ako sa pri súkromných investoroch zdaňuje výmena jedného krypta za iné."
+              ],
+              "mining": [
+                "Obchodovanie, prevádzka zmenárne a ťažba sú podnikanie a ich zisky z hongkonských zdrojov sa zdaňujú. Airdropy a mince z forku prijaté v podnikaní sú príjmy podnikania.",
+                "Staking pokyny neriešia."
+              ],
+              "reporting": [
+                "Podnikanie musí viesť záznamy podľa § 51C zákona Inland Revenue Ordinance."
+              ]
+            },
+            "SG": {
+              "summary": "Zdaňuje sa len pri obchodovaní",
+              "holdingShort": "Pevne daná nie je",
+              "description": "Ako sa zdaňujú kryptomeny v Singapure: nákup ani nerealizované zisky sa nezdaňujú, znaky obchodovania, FIFO alebo priemerná cena, platby a výmeny, ťažba, airdropy a hard forky.",
+              "lead": "V Singapure nie je nákup krypta zdaniteľná udalosť a nerealizované zisky sa nezdaňujú. Zisk z predaja sa zdaňuje, len ak pochádza z obchodovania, čo IRAS posudzuje podľa znakov obchodovania.",
+              "regime": [
+                "Úrad IRAS považuje platobný token za nehmotný majetok. Jeho nákup nie je zdaniteľná udalosť a nerealizované zisky sa nezdaňujú.",
+                "Pri predaji IRAS podľa znakov obchodovania (badges of trade) posúdi, či je zisk zdaniteľný príjem z obchodovania, alebo kapitálový zisk, ktorý sa nezdaňuje.",
+                "Obstarávaciu cenu počítajte metódou FIFO alebo váženým priemerom. LIFO sa neprijíma. Použitý kurz musí byť primeraný a overiteľný."
+              ],
+              "holding": [
+                "Pevná doba držby neexistuje. IRAS namiesto toho posudzuje znaky obchodovania."
+              ],
+              "small": [
+                "Pokyn e-Tax Guide žiadnu nezdaniteľnú sumu neuvádza."
+              ],
+              "swaps": [
+                "Platenie tokenom za tovar alebo služby sa posudzuje ako barter. Či sa zdaňuje výmena jedného tokenu za iný, závisí od toho, či token držíte ako kapitálový majetok, alebo ako tovar na obchodovanie."
+              ],
+              "mining": [
+                "Pri fyzickej osobe je ťažba na prvý pohľad záľuba a zisky z predaja vyťažených tokenov sú kapitálové zisky, ktoré sa nezdaňujú. Zdaniteľná je, ak ide o sústavnú a pravidelnú snahu dosiahnuť zisk. Poplatky za ťažbu pre iných sa zdaňujú.",
+                "Airdrop, ktorý ste nedostali za tovar alebo služby, sa nezdaňuje. Tokeny z hard forku sa pri prijatí nezdaňujú.",
+                "Staking pokyn nerieši."
+              ],
+              "reporting": [
+                "Veďte si záznamy o transakciách. Pokyn e-Tax Guide uvádza, aké záznamy IRAS očakáva."
+              ]
+            },
+            "CH": {
+              "summary": "Súkromné zisky bez dane, daň z majetku z držby",
+              "holdingShort": "Žiadna",
+              "description": "Ako sa zdaňujú kryptomeny vo Švajčiarsku: súkromné kapitálové zisky bez dane, kantonálna daň z majetku, kurzový lístok ESTV, profesionálni obchodníci, ťažba, staking a airdropy.",
+              "lead": "Vo Švajčiarsku je zisk súkromného investora z krypta nezdaniteľný kapitálový zisk a stratu si odpočítať nemožno. Držba sa však započítava do kantonálnej dane z majetku a príjmy z ťažby, stakingu a airdropov sa zdaňujú.",
+              "regime": [
+                "Pri súkromných osobách sú zisky z krypta nezdaniteľné kapitálové zisky a straty nie sú odpočítateľné (čl. 16 ods. 3 DBG). Federálna daňová správa (ESTV) zaobchádza s kryptomenami ako s menami.",
+                "Držba podlieha kantonálnej dani z majetku. Uvádza sa v trhovej hodnote ku koncu zdaňovacieho obdobia. ESTV zverejňuje daňové hodnoty najbežnejších kryptomien vo svojom kurzovom lístku.",
+                "Podľa druhu, rozsahu a financovania činnosti sa obchodovanie môže počítať ako samostatná zárobková činnosť. Potom sú zisky zdaniteľný príjem a straty sú odpočítateľné, ak sú zaúčtované. ESTV pritom obdobne používa svoj obežník KS 36 o profesionálnom obchodovaní s cennými papiermi."
+              ],
+              "holding": [
+                "Pracovný dokument ESTV pre súkromných investorov žiadnu dobu držby nestanovuje. Či ste profesionálny obchodník, sa posudzuje podľa kritérií obežníka KS 36."
+              ],
+              "small": [
+                "Pracovný dokument žiadnu nezdaniteľnú sumu neuvádza. Súkromné zisky sa nezdaňujú tak či tak, ale držba sa stále započítava do dane z majetku."
+              ],
+              "swaps": [
+                "Pracovný dokument nemá osobitné pravidlo pre výmenu jednej kryptomeny za inú ani pre platenie kryptom."
+              ],
+              "mining": [
+                "Ťažba je zdaniteľný príjem. Staking cez pool je výnos z hnuteľného majetku (čl. 20 ods. 1 DBG).",
+                "Airdropy sa zdaňujú vo chvíli, keď vám sú pridelené, v trhovej hodnote.",
+                "Hard forky pracovný dokument nerieši."
+              ],
+              "reporting": [
+                "Krypto uveďte v trhovej hodnote ku koncu zdaňovacieho obdobia v kantonálnom daňovom priznaní spolu s príjmami z ťažby, stakingu a airdropov. Sadzby dane aj daň z majetku sa líšia podľa kantónu."
+              ]
             }
           }
         }
