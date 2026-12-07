@@ -91,7 +91,7 @@ describe("mapGuestInvoices", () => {
     process.env.EXTRA_COUNTRIES = "DE";
     try {
       const de = mapGuestInvoices([guest({ country: "DE", customer: { name: "Kunde GmbH" } })], "CZ", NOW).invoices[0]!;
-      expect(de.sellerSnapshot.addressCountry).toBe("DE");
+      expect(de.sellerSnapshot?.addressCountry).toBe("DE");
       expect(de.customer.addressCountry).toBe("DE");
       const at = mapGuestInvoices([guest({ country: "DE", customer: { name: "Kunde GmbH", dic: "ATU12345678" } })], "CZ", NOW).invoices[0]!;
       expect(at.customer.addressCountry).toBe("AT");
