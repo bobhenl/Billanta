@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { INVOICE_CURRENCIES } from "@faktur/cz-compliance";
 import { aiCountryContext, aiDraftCurrencies, aiDraftDocumentFields, aiDraftReverseCharge, isAllowedAiRate } from "./ai-country-context";
 import { applyPackRules, packContextLine, packSuggestionSchema, packSystemPrompt } from "./ai-pack-prompt";
 
@@ -9,7 +10,7 @@ describe("aiCountryContext", () => {
   it("keeps a Czech company on the old rules: CZK first, the old currency set, 21/12/0, ARES", () => {
     const ctx = aiCountryContext(payer("CZ"), DAY);
     expect(ctx).toMatchObject({ country: "CZ", legacy: true, homeCurrency: "CZK", documentLanguage: "cs", buyerLookup: "ares", vatPayer: true, decimalSeparator: "," });
-    expect(ctx.currencies).toEqual(["CZK", "EUR", "USD", "GBP", "PLN"]);
+    expect(ctx.currencies.slice(0, ["CZK", "EUR", "USD", "GBP", "PLN"].length)).toEqual(["CZK", "EUR", "USD", "GBP", "PLN"]);
     expect(ctx.vatRates.map((r) => r.rate)).toEqual([21, 12, 0]);
     expect(ctx.inputLanguages).toEqual(["cs", "sk", "en"]);
   });
@@ -18,7 +19,7 @@ describe("aiCountryContext", () => {
     const ctx = aiCountryContext(payer("DE"), DAY);
     expect(ctx).toMatchObject({ legacy: false, homeCurrency: "EUR", documentLanguage: "de", numberLocale: "de-DE", decimalSeparator: ",", groupSeparator: ".", dateOrder: "DMY", euVat: true, domesticReverseCharge: true, buyerLookup: "registry" });
     expect(ctx.currencies[0]).toBe("EUR");
-    expect(ctx.currencies).toEqual(["EUR", "USD", "GBP", "CZK", "PLN"]);
+    expect(ctx.currencies.slice(0, ["EUR", "USD", "GBP", "CZK", "PLN"].length)).toEqual(["EUR", "USD", "GBP", "CZK", "PLN"]);
     expect(ctx.inputLanguages[0]).toBe("de");
     expect(ctx.vatRates).toEqual([
       { rate: 19, kind: "standard" },
@@ -31,7 +32,7 @@ describe("aiCountryContext", () => {
   it("gives a British company GBP, 20/5/0, point decimals and no EU VAT", () => {
     const ctx = aiCountryContext(payer("GB"), DAY);
     expect(ctx).toMatchObject({ homeCurrency: "GBP", documentLanguage: "en", decimalSeparator: ".", groupSeparator: ",", dateOrder: "DMY", euVat: false });
-    expect(ctx.currencies).toEqual(["GBP", "EUR", "USD", "CZK", "PLN"]);
+    expect(ctx.currencies.slice(0, ["GBP", "EUR", "USD", "CZK", "PLN"].length)).toEqual(["GBP", "EUR", "USD", "CZK", "PLN"]);
     expect(ctx.vatRates.map((r) => r.rate)).toEqual([20, 5, 0]);
   });
 
@@ -44,7 +45,7 @@ describe("aiCountryContext", () => {
   it("gives a Swiss company CHF on top of the invoice currencies and the Swiss rates", () => {
     const ctx = aiCountryContext(payer("CH"), DAY);
     expect(ctx.homeCurrency).toBe("CHF");
-    expect(ctx.currencies).toEqual(["CHF", "EUR", "USD", "GBP", "CZK", "PLN"]);
+    expect(ctx.currencies.slice(0, ["CHF", "EUR", "USD", "GBP", "CZK", "PLN"].length)).toEqual(["CHF", "EUR", "USD", "GBP", "CZK", "PLN"]);
     expect(ctx.vatRates.map((r) => r.rate)).toEqual([8.1, 3.8, 2.6, 0]);
     expect(ctx.inputLanguages).toEqual(["de", "fr", "it", "en"]);
     expect(ctx.decimalSeparator).toBe(".");
@@ -61,8 +62,16 @@ describe("aiCountryContext", () => {
 
 describe("aiDraftCurrencies", () => {
   it("puts the home currency first without duplicating it", () => {
-    expect(aiDraftCurrencies("EUR")).toEqual(["EUR", "USD", "GBP", "CZK", "PLN"]);
-    expect(aiDraftCurrencies("sek")).toEqual(["SEK", "EUR", "USD", "GBP", "CZK", "PLN"]);
+    expect(aiDraftCurrencies("EUR").slice(0, ["EUR", "USD", "GBP", "CZK", "PLN"].length)).toEqual(["EUR", "USD", "GBP", "CZK", "PLN"]);
+    expect(aiDraftCurrencies("sek").slice(0, ["SEK", "EUR", "USD", "GBP", "CZK", "PLN"].length)).toEqual(["SEK", "EUR", "USD", "GBP", "CZK", "PLN"]);
+  });
+});
+
+describe("aiDraftCurrencies against the shared list", () => {
+  it("offers exactly the invoice currencies the form and API accept, once each", () => {
+    const list = aiDraftCurrencies("CHF");
+    expect(new Set(list).size).toBe(list.length);
+    expect([...list].sort()).toEqual([...INVOICE_CURRENCIES].sort());
   });
 });
 
@@ -97,7 +106,7 @@ describe("applyPackRules", () => {
 
   it("falls back to the home currency and drops reverse charge for a non-payer", () => {
     const ch = aiCountryContext({ country: "CH", vatStatus: "non_payer" }, DAY);
-    const out = applyPackRules({ items: [item(8.1)], currency: "JPY", reverse_charge: true }, ch);
+    const out = applyPackRules({ items: [item(8.1)], currency: "XYZ", reverse_charge: true }, ch);
     expect(out).toMatchObject({ currency: "CHF", reverse_charge: false });
     expect(out.items[0]!.vat_rate).toBeNull();
   });
@@ -129,7 +138,7 @@ describe("pack prompt", () => {
     const schema = packSuggestionSchema(aiCountryContext(payer("CH"), DAY));
     const base = { customer: { ico: null, vat_id: null, country: null, name: null }, items: [], due_in_days: null, issue_date: null, reverse_charge: false };
     expect(schema.safeParse({ ...base, currency: "CHF" }).success).toBe(true);
-    expect(schema.safeParse({ ...base, currency: "JPY" }).success).toBe(false);
+    expect(schema.safeParse({ ...base, currency: "XYZ" }).success).toBe(false);
   });
 });
 

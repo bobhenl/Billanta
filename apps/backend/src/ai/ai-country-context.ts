@@ -1,4 +1,5 @@
 import {
+  INVOICE_CURRENCIES,
   countryPack,
   homeCurrencyForCountry,
   isEuCountry,
@@ -12,18 +13,14 @@ import {
 } from "@faktur/cz-compliance";
 import { tenantDocumentLanguage, tenantTaxCountry } from "../tenants/home-currency";
 
-/**
- * The invoice currencies an AI draft may carry besides the company's own.
- * There is no shared invoice currency list yet (the invoice form and the
- * DTOs each keep their own CZK/EUR/USD/GBP/PLN); replace this with the
- * shared list once it lands, so the AI accepts the same set as the form.
- */
-export const AI_FALLBACK_INVOICE_CURRENCIES = ["EUR", "USD", "GBP", "CZK", "PLN"] as const;
+/** The usual picks first, as in the invoice form; then the rest of the shared list. */
+const AI_COMMON_CURRENCIES = ["EUR", "USD", "GBP", "CZK", "PLN"];
 
-/** Home currency first, then the rest of the invoice currencies. CZK gives the old CZK/EUR/USD/GBP/PLN. */
+/** Home currency first, then the same shared invoice currency list the form and the API accept. */
 export function aiDraftCurrencies(homeCurrency: string): [string, ...string[]] {
   const home = homeCurrency.trim().toUpperCase();
-  return [home, ...AI_FALLBACK_INVOICE_CURRENCIES.filter((c) => c !== home)];
+  const rest = [...AI_COMMON_CURRENCIES, ...[...INVOICE_CURRENCIES].sort()].filter((c) => c !== home);
+  return [home, ...new Set(rest)];
 }
 
 export type AiRateKind = "standard" | "reduced" | "super_reduced" | "parking" | "zero";
