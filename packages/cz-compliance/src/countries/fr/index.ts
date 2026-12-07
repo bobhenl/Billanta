@@ -149,6 +149,7 @@ export const FR: CountryPack = {
     simplifiedThreshold: { amount: 150, currency: 'EUR' },
     numbering: { gapless: true, multipleSeries: true },
     language: {
+      default: 'fr',
       required: ['fr'],
       note: 'An invoice in another language is valid, but the administration may require a certified French translation (CGI art. 289; BOI-TVA-DECLA-30-20-10).',
     },

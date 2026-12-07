@@ -195,6 +195,7 @@ export const AT: CountryPack = {
     simplifiedThreshold: { amount: 400, currency: 'EUR' },
     // "Fortlaufende Nummer", one or more series; gaps must be explainable (UStR Rz 1561).
     numbering: { gapless: false, multipleSeries: true },
+    language: { default: 'de' },
     // Art. 230 MwStSystRL, § 20 Abs. 6 UStG: tax in EUR when invoicing in another currency.
     homeCurrencyTaxRequired: true,
     // § 132 Abs. 1 BAO (longer for real property).

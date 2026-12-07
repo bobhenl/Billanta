@@ -154,6 +154,7 @@ export const TH: CountryPack = {
     ],
     numbering: { gapless: true, multipleSeries: true },
     language: {
+      default: 'th',
       // s. 86/4 last paragraph wants Thai; DG Notification No. 92 cl. 2
       // deems English approved, as long as the amounts are in baht.
       required: ['th', 'en'],

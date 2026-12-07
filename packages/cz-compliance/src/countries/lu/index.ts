@@ -131,6 +131,8 @@ export const LU: CountryPack = {
     // RGD du 1er décembre 2017 art. 1: simplified invoice up to EUR 100 incl. VAT.
     simplifiedThreshold: { amount: 100, currency: 'EUR' },
     numbering: { gapless: true, multipleSeries: true },
+    // French as the starting language: the language of the tax and VAT administration (owner decision 2026-12-07).
+    language: { default: 'fr' },
     homeCurrencyTaxRequired: true,
     // Loi TVA art. 65: 10 years.
     retentionYears: 10,

@@ -179,8 +179,13 @@ export interface InvoiceRules {
     /** Series must be registered or communicated to the authority first (PT, ES VeriFactu…). */
     seriesRegistration?: boolean;
   };
-  /** Language rules, e.g. invoices must be in the local language or carry a translation. */
-  language?: { required?: readonly string[]; note?: string };
+  /**
+   * Language rules, e.g. invoices must be in the local language or carry a translation.
+   * `default` is the document language a company of this country starts with
+   * (`countryDocumentLanguage`); a choice, not a legal rule, and the company
+   * can switch per document. Missing: English.
+   */
+  language?: { required?: readonly string[]; default?: string; note?: string };
   /** Tax amounts must also be shown in the home currency when invoicing in another one. */
   homeCurrencyTaxRequired: boolean;
   taxRounding?: TaxRounding;

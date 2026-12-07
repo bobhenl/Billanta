@@ -241,7 +241,7 @@ export const DE: CountryPack = {
     simplifiedThreshold: { amount: 250, currency: 'EUR' },
     // "Einmalig" (unique), not strictly gapless – § 14 Abs. 4 Nr. 4 UStG, UStAE 14.5 Abs. 10.
     numbering: { gapless: false, multipleSeries: true },
-    language: { note: 'No language is prescribed; the tax office may ask for a German translation (§ 87 Abs. 2 AO).' },
+    language: { default: 'de', note: 'No language is prescribed; the tax office may ask for a German translation (§ 87 Abs. 2 AO).' },
     // § 14 Abs. 4 Nr. 8 UStG with § 16 Abs. 6 UStG: tax in EUR when invoicing in a foreign currency.
     homeCurrencyTaxRequired: true,
     // § 14b Abs. 1 UStG and § 147 Abs. 3 AO, 8 years since Bürokratieentlastungsgesetz IV (2025).

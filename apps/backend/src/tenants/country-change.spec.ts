@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addressCountryAfter, countryChange, taxIdValues } from "./country-change";
+import { addressCountryAfter, countryChange, documentLanguageAfter, taxIdValues } from "./country-change";
 
 describe("addressCountryAfter", () => {
   const de = { country: "DE" };
@@ -14,6 +14,20 @@ describe("addressCountryAfter", () => {
   });
   it("does nothing without a country change", () => {
     expect(addressCountryAfter(null, "CZ", "CZ", undefined)).toBeUndefined();
+  });
+});
+
+describe("documentLanguageAfter", () => {
+  it("moves the Czech column default to the new country's language", () => {
+    expect(documentLanguageAfter({ country: "CH" }, "CZ", "cs", undefined)).toBe("de");
+    expect(documentLanguageAfter({ country: "LU" }, "CZ", "cs", undefined)).toBe("fr");
+    expect(documentLanguageAfter({ country: "DE" }, "SK", "sk", undefined)).toBe("de");
+    expect(documentLanguageAfter({ country: "BE" }, "CZ", null, undefined)).toBe("en");
+  });
+  it("keeps a language the company picked or the patch sets", () => {
+    expect(documentLanguageAfter({ country: "CH" }, "CZ", "en", undefined)).toBeUndefined();
+    expect(documentLanguageAfter({ country: "CH" }, "CZ", "cs", "fr")).toBeUndefined();
+    expect(documentLanguageAfter(null, "CZ", "cs", undefined)).toBeUndefined();
   });
 });
 

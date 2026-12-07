@@ -224,7 +224,7 @@ export const RO: CountryPack = {
     // Art. 319 alin. (20) lit. a): one or more series, sequential numbers; the issuer sets the series itself.
     numbering: { gapless: true, multipleSeries: true, seriesRegistration: false },
     // Legea contabilității 82/1991 art. 6: accounting documents in Romanian (bilingual allowed).
-    language: { required: ['ro'], note: 'Bilingual invoices are fine as long as Romanian is one of the languages.' },
+    language: { default: 'ro', required: ['ro'], note: 'Bilingual invoices are fine as long as Romanian is one of the languages.' },
     homeCurrencyTaxRequired: true,
     retentionYears: 10,
     source: CODUL_FISCAL,

@@ -161,6 +161,7 @@ export const JP: CountryPack = {
       { field: 'total_with_tax' },
     ],
     numbering: { gapless: false, multipleSeries: true },
+    language: { default: 'ja' },
     // A foreign-currency invoice must state the consumption tax in yen (Q&A 問68).
     homeCurrencyTaxRequired: true,
     // Cabinet Order art. 70-10: the tax is the per-rate total times 10/100
