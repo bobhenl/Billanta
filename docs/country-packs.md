@@ -31,7 +31,9 @@ code goes to its pack:
 - `vatRateChoices`, `standardVatRate`, `packRateSetOn`: rates in force on a date.
 - `homeCurrencyForCountry` (`tenant-country.ts`): CZK / EUR for CZ / SK, the
   pack's currency otherwise.
-- `countryHolidayOn`, `isCountryWorkingDay`, `nextCountryWorkingDay`.
+- `countryHolidayOn`, `isCountryWorkingDay`, `nextCountryWorkingDay`, each
+  with an optional holiday region; `packHolidayRegions`,
+  `isPackHolidayRegion`.
 - `reverseChargeWording`, `isEuCrossBorderReverseCharge`, `smallBusinessNote`,
   `indirectTaxName`: legal wording in the document language.
 - `paymentQrSchemeFor` + `epcQrPayload` (`epc-qr.ts`): EPC (SEPA) QR for EUR
@@ -56,8 +58,23 @@ CZ/SK and is only used by CZ/SK code paths.
   rate-sources.ts: NBP, HMRC, Riksbank, ESTV for CHF…), else the ECB cross
   rate (`home-rates.ts`). A new source needs a stored mode in
   `exchange-rate-mode.ts`, the DB check constraint and `invoice-ui.ts`.
+- NZD, SGD and HKD stay on the ECB cross rate (checked 2026-12-07):
+  - RBNZ B1 (`hb1-daily.xlsx`) is behind Cloudflare and answers 403 to plain
+    clients. Its terms of use ask automated clients for an
+    `RBNZ-Automated-Agent/<org>/<app>` User-Agent, at most 120 requests an
+    hour, and allow cutting access without notice. The file is XLSX only
+    (a new parser dependency) and holds WM/Refinitiv fixes, not an RBNZ rate.
+  - MAS retired its keyless API; the APIMG gateway answers 401 without a key
+    (Corppass sign-up), and the statistics page is an ASP.NET form, so only
+    scraping would work.
+  - HKMA's `er-eeri-daily` API is keyless and its terms allow commercial use
+    with attribution, but on 2026-12-07 the newest record was 2026-11-30
+    (published about a week late), and the figures are Hang Seng Bank
+    closing mid-rates, not an official fixing. Too late for same-day
+    conversion.
 - Invoice form: the pack's VAT rates in force today and its standard rate as
-  the default; due-date holiday warning from the pack's holidays; Czech
+  the default; due-date holiday warning from the pack's holidays (plus the
+  company's Land / canton, below); Czech
   reverse charge codes (§ 92a) are offered to CZ companies only (not SK, not
   packs); new documents default to the country's language (`countryDocumentLanguage`), English where Billanta has none.
 - Drafts, API and AI drafts, templates, recurring invoices, time-tracking
@@ -152,6 +169,28 @@ CZ/SK and is only used by CZ/SK code paths.
 Contact lookup (ARES for a Czech customer) stays: it depends on the buyer's
 country, not the company's.
 
+## Regional holidays (DE, CH)
+
+A pack can declare `holidayRegions` (DE: the 16 Länder, CH: the 26
+cantons). Settings → Company then shows a "Regional holidays" picker
+(capability check via `packHolidayRegions`, not a country code); the choice
+is stored in `tenants.holiday_region` (migration 0145, e.g. `DE-BY`,
+`CH-GE`) and checked by the backend against the pack (`invalid_holiday_region`).
+A tax-country change drops a region that no longer fits. Unset = national
+holidays only, as before.
+
+The region feeds the invoice-form due-date warning and "move to next
+working day", the dashboard tax calendar, the weekly digest and the
+calendar feed. Data: `countries/de/holidays.ts` (Länder Feiertagsgesetze)
+and `countries/ch/holidays.ts` (BJ list under SR 0.221.122.3, Stand 2011),
+computed from rules (Easter offsets, "Wednesday before 23 November", Jeûne
+genevois, Näfelser Fahrt…). Holidays of single municipalities (Mariä
+Himmelfahrt in Catholic parts of Bayern, Augsburg, SO Josefstag, AI
+Mauritiustag…) are left out. No DE deadline from 2026 to 2040 falls on a
+regional holiday, so in practice the region changes CH deadlines only (e.g.
+Q4 2026 MWST in Neuchâtel: 2 March 2027 instead of 1 March). The public
+due-date calculator stays national. LI has no regions.
+
 ## Known gaps (not done here)
 
 - **Arabic** documents (OM, SA) need a right-to-left font stack the PDF
@@ -183,6 +222,12 @@ country, not the company's.
   minor unit but no rounding rule either (KR is not ready).
 - **Holiday names**: pack holidays have dates only, so the due-date warning
   names the country instead of the holiday.
+- **EPC QR** is not flagged for ES, GR and PT (not open yet); NL and CY got
+  it on 2026-12-07.
+- **Crypto tax guides** for LT and LI are missing: the official sites (VMI,
+  e-seimas, llv.li / Steuerverwaltung) sit behind a bot check we could not
+  pass, and the LI SteG does not mention crypto at all. Added only when the
+  points can be checked on an official page.
 - **Dashboard money formatting** follows the UI locale, not the country.
   PDFs follow the document language.
 - **PL NIP** is stored without the `PL` prefix (the pack normalises it); the
@@ -212,12 +257,12 @@ Computed from the pack data (`einvoicing` mandates in force for B2B/B2C,
 |---|---|
 | AT | No B2B mandate before ViDA. The recipient UID above 10 000 EUR gross is checked (warning). |
 | CY, MT | No mandate. Wording of the small-business note is ours. |
-| DE | German PDF and e-mails. XRechnung 3.0 and ZUGFeRD (PDF/A-3) downloads cover the e-invoice duty from 2027-01-01 (turnover > 800 000 EUR) and 2028 (all); Leitweg-ID on contacts for public buyers. Sending through a portal is not built (below). Regional holidays missing. |
+| DE | German PDF and e-mails. XRechnung 3.0 and ZUGFeRD (PDF/A-3) downloads cover the e-invoice duty from 2027-01-01 (turnover > 800 000 EUR) and 2028 (all); Leitweg-ID on contacts for public buyers. Sending through a portal is not built (below). Länder holidays via Settings → Company (above). |
 | DK | No sending mandate; the bookkeeping act wants a registered digital bookkeeping system (turnover > 300 000 DKK) – Billanta is not registered, so it is invoicing only. |
 | EE, FI, IE, LV, LU, NL, SE | No mandate in force (LV, LU from 2028, NL 2030). LT also fine for invoicing; i.SAF reporting stays with the accountant. |
 | GB | Invoicing fine; MTD VAT returns need HMRC recognition (not offered). |
-| CH, LI | Ready: the PDF prints the Swiss QR-bill (QR-IBAN with QRR, or IBAN with RF reference). Cantonal holidays are still missing (only the four nationwide ones). |
-| AU, NZ | Fine; state/regional holidays missing. |
+| CH, LI | Ready: the PDF prints the Swiss QR-bill (QR-IBAN with QRR, or IBAN with RF reference). CH cantonal holidays via Settings → Company (above); LI uses its national list. |
+| AU, NZ | Fine; state/regional holidays missing (no `holidayRegions` yet). |
 | HK | No indirect tax; invoice content is common practice. |
 | JP | Japanese PDF and e-mails (Noto Sans JP). Qualified invoice items (消費税法 art. 57-4, NTA Q&A 問54): 登録番号 of the seller, 取引年月日, totals and tax per rate, the reduced 8 % rate marked "※" with its legend. Tax rounded down once per rate per invoice (問57). The registration number is checked for format and check digit, not against the NTA publication site. Rendered and text-extracted 2026-12-07. Not reviewed by a Japanese accountant. |
 | TH | Thai PDF and e-mails (Sarabun, shaped by fontkit, lines broken at words). Tax invoice items of Revenue Code s. 86/4, VAT 7 %, 13-digit tax ID with its check digit, head office / branch of the seller and of a buyer with a branch on file (DG Notification No. 199). Dates in the Buddhist era. e-Tax Invoice is voluntary and not built. A non-VAT-registered company may not issue tax invoices at all. Rendered and text-extracted 2026-12-07. Not reviewed by a Thai accountant. |
