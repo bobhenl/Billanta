@@ -4362,7 +4362,8 @@
       "addon_unchanged": "Subskrypcja ma już tę liczbę.",
       "addon_needs_active_subscription": "Kolejne sztuki dodatku można dodać dopiero po okresie próbnym, gdy subskrypcja jest opłacana.",
       "addon_payment_failed": "Płatność kartą nie przeszła, więc dodatek nie został dodany. Sprawdź kartę w portalu subskrypcji.",
-      "business_tax_id_required": "Najpierw wpisz w ustawieniach firmy prawidłowy numer rejestrowy firmy albo numer podatkowy (VAT, GST) swojego kraju."
+      "business_tax_id_required": "Najpierw wpisz w ustawieniach firmy prawidłowy numer rejestrowy firmy albo numer podatkowy (VAT, GST) swojego kraju.",
+      "business_region_unsupported": "Firmom z Quebecu nie sprzedajemy jeszcze płatnych planów i dodatków. Najpierw nasz regulamin musi mieć wersję francuską."
     },
     "portalHint": "W portalu Stripe możesz zmienić kartę lub dane rozliczeniowe i pobrać faktury.",
     "sub": {
@@ -4408,7 +4409,8 @@
       "business_vat_id_required": "Płatne plany i dodatki sprzedajemy firmom. Najpierw wpisz numer VAT UE w ustawieniach firmy.",
       "business_country_unsupported": "Firmom z tego kraju nie sprzedajemy jeszcze płatnych planów i dodatków.",
       "link": "Otwórz ustawienia firmy",
-      "business_tax_id_required": "Płatne plany i dodatki sprzedajemy firmom. Najpierw wpisz w ustawieniach firmy prawidłowy numer rejestrowy firmy albo numer podatkowy (VAT, GST) swojego kraju."
+      "business_tax_id_required": "Płatne plany i dodatki sprzedajemy firmom. Najpierw wpisz w ustawieniach firmy prawidłowy numer rejestrowy firmy albo numer podatkowy (VAT, GST) swojego kraju.",
+      "business_region_unsupported": "Firmom z Quebecu nie sprzedajemy płatnych planów i dodatków, dopóki regulamin nie będzie dostępny po francusku. Z planu Free możesz korzystać dalej."
     },
     "addons": {
       "title": "Pakiety i dodatki",

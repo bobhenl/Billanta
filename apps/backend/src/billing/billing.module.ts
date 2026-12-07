@@ -3,7 +3,7 @@ import { ConfigService } from "@nestjs/config";
 import { PlatformAdminGuard } from "../partners/platform-admin.guard";
 import { AddonsController } from "./addons.controller";
 import { AddonsService } from "./addons.service";
-import { AdminBillingController, AdminBillingService, AdminEcSalesListController } from "./admin-billing.controller";
+import { AdminBillingController, AdminBillingService, AdminEcSalesListController, AdminWorldwideRevenueController } from "./admin-billing.controller";
 import { BillingController } from "./billing.controller";
 import { BillingService } from "./billing.service";
 import { GopayClient } from "./gopay.client";
@@ -20,7 +20,7 @@ import { WelcomeTrialModule } from "./welcome-trial.module";
 
 @Module({
   imports: [WelcomeTrialModule],
-  controllers: [BillingController, SubscriptionController, AddonsController, AdminBillingController, AdminEcSalesListController],
+  controllers: [BillingController, SubscriptionController, AddonsController, AdminBillingController, AdminEcSalesListController, AdminWorldwideRevenueController],
   providers: [
     AddonsService,
     BillingService,

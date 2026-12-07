@@ -97,8 +97,8 @@ describe("frontend /pricing per country", () => {
   it("marks paid plans on sale only where the business-buyer check can pass", () => {
     expect(caps("CZ").paidOnSale).toBe(true);
     expect(caps("DE").paidOnSale).toBe(true);
-    for (const country of ["GB", "AU", "NZ", "CA", "US", "SG", "HK"]) expect(caps(country).paidOnSale, country).toBe(true);
-    for (const country of ["CH", "LI", "NO", "JP", "AE"]) expect(caps(country).paidOnSale, country).toBe(false);
+    for (const country of ["GB", "AU", "NZ", "CA", "US", "SG", "HK", "CH", "LI", "JP"]) expect(caps(country).paidOnSale, country).toBe(true);
+    for (const country of ["NO", "AE", "KR"]) expect(caps(country).paidOnSale, country).toBe(false);
   });
 
   it("has every line, row and note in all locales", () => {

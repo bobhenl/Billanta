@@ -4362,7 +4362,8 @@
       "addon_unchanged": "Az előfizetésben már ennyi van.",
       "addon_needs_active_subscription": "További kiegészítő egységeket csak a próbaidő után lehet hozzáadni, amikor az előfizetés fizetős.",
       "addon_payment_failed": "A kártyás fizetés nem sikerült, ezért a kiegészítőt nem adtuk hozzá. Ellenőrizze a kártyát az előfizetési portálon.",
-      "business_tax_id_required": "Először adja meg a cégbeállításokban az országa szerinti érvényes cégjegyzékszámot vagy adószámot (VAT, GST)."
+      "business_tax_id_required": "Először adja meg a cégbeállításokban az országa szerinti érvényes cégjegyzékszámot vagy adószámot (VAT, GST).",
+      "business_region_unsupported": "Québeci cégeknek még nem értékesítünk fizetős csomagokat és kiegészítőket. Előbb francia nyelvű ÁSZF-re van szükség."
     },
     "portalHint": "A Stripe portálon módosíthatja a kártyáját vagy a számlázási adatait, és letöltheti a számlákat.",
     "sub": {
@@ -4408,7 +4409,8 @@
       "business_vat_id_required": "Fizetős csomagokat és kiegészítőket cégeknek árusítunk. Előbb adja meg a közösségi adószámot a cégbeállításokban.",
       "business_country_unsupported": "Ebből az országból egyelőre nem árulunk fizetős csomagot és kiegészítőt cégeknek.",
       "link": "Cégbeállítások megnyitása",
-      "business_tax_id_required": "Fizetős csomagokat és kiegészítőket cégeknek árusítunk. Először adja meg a cégbeállításokban az országa szerinti érvényes cégjegyzékszámot vagy adószámot (VAT, GST)."
+      "business_tax_id_required": "Fizetős csomagokat és kiegészítőket cégeknek árusítunk. Először adja meg a cégbeállításokban az országa szerinti érvényes cégjegyzékszámot vagy adószámot (VAT, GST).",
+      "business_region_unsupported": "Québeci cégeknek addig nem értékesítünk fizetős csomagokat és kiegészítőket, amíg az ÁSZF franciául el nem készül. Az ingyenes csomagot továbbra is használhatja."
     },
     "addons": {
       "title": "Csomagok és kiegészítők",

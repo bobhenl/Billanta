@@ -4362,7 +4362,8 @@
       "addon_unchanged": "The subscription already has this quantity.",
       "addon_needs_active_subscription": "More add-on units can be added once the trial is over and the subscription is being paid.",
       "addon_payment_failed": "The card payment did not go through, so the add-on was not added. Check your card in the subscription portal.",
-      "business_tax_id_required": "Fill in a valid company registration number or VAT / GST number from your country in the company settings first."
+      "business_tax_id_required": "Fill in a valid company registration number or VAT / GST number from your country in the company settings first.",
+      "business_region_unsupported": "We don't sell paid plans and add-ons to companies in Québec yet. Our terms need a French version first."
     },
     "portalHint": "In the Stripe portal you can change your card or billing details and download invoices.",
     "sub": {
@@ -4408,7 +4409,8 @@
       "business_vat_id_required": "Paid plans and add-ons are sold to businesses. Fill in the company's EU VAT ID in the company settings first.",
       "business_country_unsupported": "We don't sell paid plans and add-ons to companies in this country yet.",
       "link": "Open company settings",
-      "business_tax_id_required": "Paid plans and add-ons are sold to businesses. Fill in a valid company registration number or VAT / GST number from your country in the company settings first."
+      "business_tax_id_required": "Paid plans and add-ons are sold to businesses. Fill in a valid company registration number or VAT / GST number from your country in the company settings first.",
+      "business_region_unsupported": "We don't sell paid plans and add-ons to companies in Québec until our terms are available in French. You can keep using the Free plan."
     },
     "addons": {
       "title": "Packs and add-ons",

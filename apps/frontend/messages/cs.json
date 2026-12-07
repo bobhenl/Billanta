@@ -4362,7 +4362,8 @@
       "addon_unchanged": "Předplatné už tento počet má.",
       "addon_needs_active_subscription": "Další kusy doplňku jdou přidat až po skončení zkušební doby, kdy předplatné běží a platí se.",
       "addon_payment_failed": "Platba kartou neprošla, doplněk jsme nepřidali. Zkontrolujte kartu v portálu předplatného.",
-      "business_tax_id_required": "Nejdřív v nastavení firmy vyplňte platné registrační číslo firmy nebo DIČ (VAT, GST) vaší země."
+      "business_tax_id_required": "Nejdřív v nastavení firmy vyplňte platné registrační číslo firmy nebo DIČ (VAT, GST) vaší země.",
+      "business_region_unsupported": "Firmám z Québecu zatím placené tarify a doplňky neprodáváme. Nejdřív potřebujeme obchodní podmínky ve francouzštině."
     },
     "portalHint": "V portálu Stripe změníte kartu nebo fakturační údaje a stáhnete faktury.",
     "sub": {
@@ -4408,7 +4409,8 @@
       "business_vat_id_required": "Placené tarify a doplňky prodáváme firmám a podnikatelům. Nejdřív v nastavení firmy vyplňte evropské DIČ (VAT ID).",
       "business_country_unsupported": "Firmám z této země placené tarify a doplňky zatím neprodáváme.",
       "link": "Otevřít nastavení firmy",
-      "business_tax_id_required": "Placené tarify a doplňky prodáváme firmám a podnikatelům. Nejdřív v nastavení firmy vyplňte platné registrační číslo firmy nebo DIČ (VAT, GST) vaší země."
+      "business_tax_id_required": "Placené tarify a doplňky prodáváme firmám a podnikatelům. Nejdřív v nastavení firmy vyplňte platné registrační číslo firmy nebo DIČ (VAT, GST) vaší země.",
+      "business_region_unsupported": "Firmám z Québecu zatím placené tarify a doplňky neprodáváme, dokud nebudou obchodní podmínky ve francouzštině. Zdarma tarif můžete používat dál."
     },
     "addons": {
       "title": "Balíčky a doplňky",

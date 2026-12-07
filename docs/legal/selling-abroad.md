@@ -29,7 +29,24 @@ Aktualizováno 2026-12-07 (body P0 1–5 z části 2 jsou v kódu hotové):
     (např. UK VAT nebo Companies House, ABN, NZBN nebo GST, BN, EIN, UEN,
     BR). Číslo se kontroluje jen formátem a kontrolním součtem, ne v
     registru. Americké SSN/ITIN se jako důkaz firmy nebere.
-  - **CH, LI a ostatní země**: zatím ne (`business_country_unsupported`).
+  - **CH, LI** (otevřeno 2026-12-07): švýcarské UID (CHE-xxx.xxx.xxx, s
+    příponou MWST/TVA/IVA i bez ní), lichtenštejnské MWST číslo nebo číslo
+    z obchodního rejstříku (FL-…). Pod 100 000 CHF celosvětového obratu
+    smí koupit jakákoli firma. Na faktuře je navíc řádek, že Billanta není
+    registrovaná k švýcarské DPH a případnou daň z nákupu (Bezugsteuer,
+    čl. 45 MWSTG) odvede zákazník. Obrat hlídá admin endpoint
+    `GET /api/v1/admin/billing/worldwide-revenue` (P2 #15).
+  - **JP** (otevřeno 2026-12-07): korporátní číslo (13 číslic) nebo
+    registrační číslo pro kvalifikované faktury (T + 13 číslic), obojí s
+    kontrolním součtem. Faktura i Stripe Checkout mají anglický a japonský
+    řádek, že japonskou spotřební daň odvede zákazník (reverse charge).
+    Pozor na **[poradce]** otázku v části 2 (registrace přes web).
+  - **Québec (Kanada)**: zablokováno (`business_region_unsupported`), dokud
+    nebudou podmínky ve francouzštině. Pole „provincie“ nemáme, takže se
+    pozná podle regionu svátků `CA-QC` nebo podle PSČ firmy začínajícího
+    na G, H nebo J. Ceník Kanadu dál nabízí (o provincii neví), odmítne až
+    pokladna a stránka Předplatné vysvětlí proč.
+  - **Ostatní země**: zatím ne (`business_country_unsupported`).
     Zdarma tarif je otevřený všem.
 - Každá kontrola se ukládá do tabulky `platform_buyer_checks`: číslo, země,
   zdroj, výsledek VIES s **číslem dotazu** (consultation number) a datem,
@@ -38,8 +55,8 @@ Aktualizováno 2026-12-07 (body P0 1–5 z části 2 jsou v kódu hotové):
   Checkoutu je vypnuté. Zákazník ho tedy nemůže změnit.
 - Na Stripe fakturu se dává poznámka (footer) v jazyce zákazníka:
   „daň odvede zákazník“ pro firmy z EU, „nepodléhá DPH v ČR – místo plnění
-  mimo EU“ pro firmy mimo EU. Stejná poznámka je u zálohových faktur pro
-  převod.
+  mimo EU“ pro firmy mimo EU (pro CH, LI a JP s řádkem o jejich dani, viz
+  výše). Stejná poznámka je u zálohových faktur pro převod.
 - Pro souhrnné hlášení je admin export
   `GET /api/v1/admin/billing/ec-sales-list?month=YYYY-MM&format=csv`
   (jen pro Billanta staff). Částky jsou v Kč kurzem ČNB ke dni platby –
@@ -139,6 +156,27 @@ Aktualizováno 2026-12-07 (body P0 1–5 z části 2 jsou v kódu hotové):
 - Dnes jsi pod 100 000 CHF, takže povinnost není. Až se celkové tržby
   Billanty k této částce přiblíží, prodávat ve CH jen firmám s MWST číslem,
   nebo se registrovat. **[poradce]**
+- Stav 2026-12-07: CH a LI jsou otevřené pro všechny firmy. Odhad
+  celosvětových tržeb za posledních 12 měsíců v CHF ukazuje
+  `GET /api/v1/admin/billing/worldwide-revenue` (stav `warn` od 80 000 CHF,
+  `over` od 100 000 CHF). Platby přes GoPay a jiné příjmy mimo Billantu v
+  něm zatím nejsou.
+
+#### Japonsko (JP)
+
+- B2B „elektronické služby“ zahraničního dodavatele (事業者向け電気通信利用役務の提供)
+  spadají pod reverse charge (リバースチャージ方式): spotřební daň odvede
+  japonský zákazník (zákon o spotřební dani, čl. 5 odst. 1 a čl. 2 odst. 1
+  bod 8-4). Dodavatel to má zákazníkovi **předem** oznámit (čl. 62), např.
+  v podmínkách nebo u ceny. Daň zákazník dluží i bez oznámení.
+- Billanta proto dává anglický a japonský řádek na fakturu i nad tlačítko
+  platby ve Stripe Checkoutu (japonsky formulace přímo z Q&A daňové správy
+  NTA, 問20).
+- **Past:** podle NTA Q&A 問3-1 se služba, na kterou se dá zaregistrovat
+  přes web, považuje za B2B jen tehdy, když v praxi umí nefiremní
+  zákazníky odmítnout. Jinak jde o B2C a daň dluží Billanta (do ročních
+  tržeb 10 mil. JPY v Japonsku v rozhodném období je osvobozená, 問13).
+  Jestli stačí naše kontrola korporátního čísla, má potvrdit **[poradce]**.
 
 #### Hongkong (HK)
 
@@ -258,7 +296,8 @@ Ranked by urgency. **MUST** = before taking money from that country.
 ### P0 – must before opening paid plans in any new country
 
 **Status 2026-12-07: items 1–5 are implemented** for GB, AU, NZ, CA, US,
-SG and HK (CH and LI are held back, see the CH section). Where it lives:
+SG and HK, and since the same day for CH, LI and JP. Québec is blocked
+(P1 #8). Where it lives:
 
 - Gate: `apps/backend/src/billing/business-buyer.ts`, country list and
   VAT notes in `packages/cz-compliance/src/platform-sales.ts`. Non-EU IDs
@@ -274,6 +313,13 @@ SG and HK (CH and LI are held back, see the CH section). Where it lives:
 - ESL: `GET /api/v1/admin/billing/ec-sales-list?month=YYYY-MM[&format=csv]`
   (PlatformAdminGuard). It covers Stripe card invoices and paid proformas.
   GoPay payments are not included yet.
+- CH/LI and JP add a country line to the invoice note
+  (`platformInvoiceNote(treatment, lang, country)`). JP also gets the
+  advance notice as `custom_text.submit` on both Checkout sessions
+  (`checkoutNoticeParams` in `buyer-evidence.ts`).
+- Québec: `isQuebec` in `business-buyer.ts` (holiday region `CA-QC`, or a
+  Canadian postal code starting with G, H or J) returns
+  `business_region_unsupported`.
 
 The original plan follows.
 
@@ -293,6 +339,7 @@ The original plan follows.
    | CA | GST/HST Business Number (RT) | CRA GST/HST registry (manual/none) | Exclude Québec until French terms exist (see P1) |
    | SG | UEN (+ GST reg no. if any) | none required | No obligation below SGD 1M global |
    | CH, LI | UID (CHE-...) with MWST suffix, or LI MWST no. | UID register (CH) | Below CHF 100k worldwide anyone is fine; above it, only MWST-registered buyers or register |
+   | JP | Corporate number or qualified invoice registration number (T + 13 digits) | check digit only | B2B reverse charge; notice to the buyer in advance (art. 62). See the advisor list |
    | HK | Business Registration number | none | No indirect tax |
    | US | EIN or state registration + business declaration | none | Does not change sales tax (no B2B exemption) |
 
@@ -338,6 +385,9 @@ The original plan follows.
 8. **CA (Québec):** either block tenants with a Québec address (province
    field) or ship a French version of terms and privacy policy first
    (Charter of the French Language, contracts of adhesion). **[lawyer]**
+   **Done 2026-12-07 (blocked):** there is no province field, so the gate
+   uses the holiday region `CA-QC` or the postal code (G, H, J = Québec).
+   A tenant with no Canadian postal code and no region still passes.
 9. **NZ:** terms – a "Consumer Guarantees Act does not apply, the service
    is acquired in trade" clause (CGA s 43 contracting-out) plus fairness
    wording. Privacy: NZ Privacy Act breach-notification line.
@@ -375,6 +425,13 @@ The original plan follows.
     worldwide revenue over the last 12 months in CHF. At ~CHF 80k decide:
     register for Swiss VAT (fiscal representative needed) or require
     MWST-registered buyers in CH/LI.
+    **Done 2026-12-07:** `GET /api/v1/admin/billing/worldwide-revenue`
+    (PlatformAdminGuard, `worldwide-revenue.ts`). It sums
+    `platform_ec_sales_list` (Stripe paid invoices and paid proformas, all
+    countries) over the last 12 months, converted to CHF through the ČNB
+    rates of the payment day, and returns `ok` / `warn` (CHF 80k) / `over`
+    (CHF 100k) with a per-country split. GoPay and income outside Billanta
+    are not included.
 16. **US 200-transaction watch.** Per-state count of paid charges over the
     last 12 months (monthly plans = 12 transactions per customer). Prefer
     yearly billing for US customers. Act when any state passes ~150.
@@ -423,10 +480,27 @@ The original plan follows.
     whether they are registered. Acceptable while far below the thresholds?
   - US: an EIN proves a business but does not stop state sales tax on
     SaaS. Confirm nothing is due until economic nexus in a state.
-  - CA: no province field, so Québec buyers are not blocked; QST and the
-    French-language rule (P1 #8) remain open.
-  - CH and LI stay closed until the CHF 100,000 worldwide question is
-    answered.
+  - CA: Québec is blocked by postal code (G, H, J) or holiday region, as
+    there is no province field. Is the postal-code rule close enough, and
+    what is needed to open it (French terms, QST)?
+  - CH and LI are open to any business since 2026-12-07, on the basis
+    that the operator is below CHF 100,000 worldwide (Art. 10 Abs. 2
+    MWSTG). Confirm: what counts toward that figure (the admin endpoint
+    leaves out GoPay and non-Billanta income, and uses ČNB rates); whether
+    the invoice line "Supplier not registered for Swiss / Liechtenstein
+    VAT. Where acquisition tax (Bezugsteuer, Art. 45 MWSTG) applies, it
+    is accounted for by the customer." is right; whether LI follows the
+    same rule under its own MWSTG.
+  - JP opened 2026-12-07 as B2B reverse charge. NTA Q&A 問3-1 says a
+    service with web sign-up counts as 事業者向け only if it can in
+    practice refuse non-business sign-ups. Is our gate (a valid corporate
+    or T number, checksum only) enough? If not, the supply is 消費者向け
+    and Billanta owes Japanese consumption tax, exempt while its taxable
+    JP sales in the base period stay at or below JPY 10M (問13), and
+    registration as a qualified invoice issuer would matter for buyers.
+    Also: most small JP buyers ignore the reverse charge (95 % rule and
+    simplified taxation, Tax Answer No. 6118), which is fine for us but
+    worth knowing.
   - Non-EU IDs are checked by format and checksum only (no HMRC, ABR or
     NZBN lookup). Enough as evidence, or is a registry lookup expected?
 - [lawyer] AU ACL, NZ CGA, UK UCTA wording; Québec French; UK GDPR
@@ -472,7 +546,16 @@ The original plan follows.
   https://www.iras.gov.sg/taxes/goods-services-tax-(gst)/gst-and-digital-economy/overseas-businesses
 - CH/LI: ESTV, foreign businesses (worldwide CHF 100,000) –
   https://www.estv.admin.ch/en/vat-liability-foreign-companies ;
-  https://www.estv.admin.ch/dam/estv/en/dokumente/mwst/publikationen/mwst-publ-foreign-businesses-en.pdf.download.pdf/mwst-publ-foreign-businesses-en.pdf
+  https://www.estv.admin.ch/dam/estv/en/dokumente/mwst/publikationen/mwst-publ-foreign-businesses-en.pdf.download.pdf/mwst-publ-foreign-businesses-en.pdf ;
+  MWSTG Art. 10 and Art. 45 (Bezugsteuer, checked 2026-12-07) –
+  https://www.fedlex.admin.ch/eli/cc/2009/615/de
+- JP (checked 2026-12-07): NTA, Q&A on cross-border electronic services
+  (国境を越えた役務の提供に係る消費税の課税関係に関するQ&A, rev. 令和8年6月):
+  問3-1 (web sign-up and 事業者向け), 問13 (JPY 10M exemption), 問20 (the
+  advance notice and its wording), 問21 (buyer owes the tax without it) –
+  https://www.nta.go.jp/publication/pamph/pdf/cross-QA.pdf ;
+  Tax Answer No. 6118 (reverse charge, 95 % and simplified-taxation
+  exception) – https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6118.htm
 - US: economic nexus and transaction-threshold changes (secondary sources,
   verify with each state's revenue department) –
   https://www.avalara.com/us/en/blog/states-eliminating-economic-nexus-transaction-thresholds.html ;

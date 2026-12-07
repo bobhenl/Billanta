@@ -4362,7 +4362,8 @@
       "addon_unchanged": "L'abbonamento ha già questa quantità.",
       "addon_needs_active_subscription": "Altre unità del componente aggiuntivo si possono aggiungere solo dopo la prova, quando l'abbonamento è a pagamento.",
       "addon_payment_failed": "Il pagamento con carta non è andato a buon fine, quindi il componente aggiuntivo non è stato aggiunto. Controlli la carta nel portale dell'abbonamento.",
-      "business_tax_id_required": "Prima inserisci nelle impostazioni dell’azienda un numero di registrazione o un numero fiscale (VAT, GST) valido del tuo paese."
+      "business_tax_id_required": "Prima inserisci nelle impostazioni dell’azienda un numero di registrazione o un numero fiscale (VAT, GST) valido del tuo paese.",
+      "business_region_unsupported": "Non vendiamo ancora piani a pagamento e componenti aggiuntivi alle aziende del Québec. Prima serve una versione francese dei nostri termini."
     },
     "portalHint": "Nel portale Stripe può cambiare la carta o i dati di fatturazione e scaricare le fatture.",
     "sub": {
@@ -4408,7 +4409,8 @@
       "business_vat_id_required": "Piani a pagamento e componenti aggiuntivi sono venduti alle aziende. Inserisci prima la partita IVA UE nelle impostazioni dell'azienda.",
       "business_country_unsupported": "Non vendiamo ancora piani a pagamento e componenti aggiuntivi alle aziende di questo paese.",
       "link": "Apri le impostazioni dell'azienda",
-      "business_tax_id_required": "Piani a pagamento e componenti aggiuntivi sono venduti alle aziende. Prima inserisci nelle impostazioni dell’azienda un numero di registrazione o un numero fiscale (VAT, GST) valido del tuo paese."
+      "business_tax_id_required": "Piani a pagamento e componenti aggiuntivi sono venduti alle aziende. Prima inserisci nelle impostazioni dell’azienda un numero di registrazione o un numero fiscale (VAT, GST) valido del tuo paese.",
+      "business_region_unsupported": "Non vendiamo piani a pagamento e componenti aggiuntivi alle aziende del Québec finché i nostri termini non saranno disponibili in francese. Puoi continuare a usare il piano gratuito."
     },
     "addons": {
       "title": "Pacchetti e componenti aggiuntivi",

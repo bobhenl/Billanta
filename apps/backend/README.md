@@ -299,9 +299,11 @@ migration `0051_trial_billing.sql`.
 
 Paid plans and packs are sold to businesses only (`business-buyer.ts`):
 CZ/SK by IČO, other EU countries by a VAT ID confirmed in VIES, and GB,
-AU, NZ, CA, US, SG and HK by a valid company or VAT/GST number
+AU, NZ, CA, US, SG, HK, CH, LI and JP by a valid company or VAT/GST number
 (`NON_EU_BUYER_COUNTRIES` in `@faktur/cz-compliance`). Everything else is
-`business_country_unsupported`. The VIES call sends `PLATFORM_BILLING_DIC`
+`business_country_unsupported`, and a company in Québec (holiday region
+CA-QC, or a Canadian postal code starting with G, H or J) is
+`business_region_unsupported` until the terms exist in French. The VIES call sends `PLATFORM_BILLING_DIC`
 as the requester, so VIES returns a consultation number.
 
 Every passed check is a row in `platform_buyer_checks` (append-only; only
@@ -310,7 +312,9 @@ the `checkout_*` columns and `completed_at` are updated, by the
 written onto the Stripe customer (`buyer-evidence.ts`) and
 `tax_id_collection` stays off, so the buyer cannot type another one.
 Platform staff export the souhrnné hlášení lines from
-`GET /api/v1/admin/billing/ec-sales-list?month=YYYY-MM&format=csv`.
+`GET /api/v1/admin/billing/ec-sales-list?month=YYYY-MM&format=csv`, and
+watch the Swiss VAT threshold (CHF 100,000 worldwide) at
+`GET /api/v1/admin/billing/worldwide-revenue`.
 See `docs/legal/selling-abroad.md` for the tax reasoning and the open
 questions.
 

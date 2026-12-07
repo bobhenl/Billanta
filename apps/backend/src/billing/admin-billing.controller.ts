@@ -26,6 +26,7 @@ import type { TenantScopedRequest } from "../tenancy/tenant-context.middleware";
 import { planPaidMessage } from "./billing-messages";
 import { isPaidPlan } from "./plans";
 import { TenantBillingRepository } from "./tenant-billing.repository";
+import { last12Months, worldwideRevenueChf } from "./worldwide-revenue";
 
 /**
  * Proformas across all companies. Companies are tenants, so both the list
@@ -105,6 +106,16 @@ export class AdminBillingService {
     );
     return { month: month!, ...(await ecSalesList([...sales], (currency, date) => getCnbRate(currency, date))) };
   }
+
+  /** Billanta's own sales of the last 12 months in CHF, for the Swiss VAT threshold (worldwide-revenue.ts). */
+  async worldwideRevenue(now = new Date()) {
+    const range = last12Months(now);
+    // Same cross-company function as the EC Sales List: it returns every paid platform sale, not only EU ones.
+    const sales = await this.dbService.db.execute<PlatformSale>(
+      sql`SELECT * FROM platform_ec_sales_list(${range.from.toISOString()}::timestamptz, ${range.to.toISOString()}::timestamptz)`,
+    );
+    return worldwideRevenueChf([...sales], range, (currency, date) => getCnbRate(currency, date));
+  }
 }
 
 /** Billanta staff confirm bank transfers here (`PLATFORM_ADMIN_EMAILS`). */
@@ -146,5 +157,20 @@ export class AdminEcSalesListController {
       return;
     }
     res.json(result);
+  }
+}
+
+/** The Swiss VAT watch: worldwide platform revenue over the last 12 months in CHF, for Billanta staff only. */
+@ApiTags("admin-billing")
+@ApiBearerAuth()
+@UseGuards(JwtAuthGuard, PlatformAdminGuard)
+@Controller("v1/admin/billing/worldwide-revenue")
+export class AdminWorldwideRevenueController {
+  constructor(private readonly adminBilling: AdminBillingService) {}
+
+  @Get()
+  @ApiOperation({ summary: "Platform revenue of the last 12 months in CHF against the Swiss CHF 100,000 worldwide VAT threshold (estimate)" })
+  get() {
+    return this.adminBilling.worldwideRevenue();
   }
 }

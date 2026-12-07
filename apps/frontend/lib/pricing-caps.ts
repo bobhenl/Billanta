@@ -16,7 +16,9 @@ export function pricingCaps(country: string): PricingCaps {
     legacy,
     home: homeCurrencyForCountry(code),
     // The same list businessBuyerGap (apps/backend/src/billing/business-buyer.ts) sells to:
-    // CZ / SK by IČO, the rest of the EU by VIES, GB, AU, NZ, CA, US, SG and HK by a valid business number.
+    // CZ / SK by IČO, the rest of the EU by VIES, GB, AU, NZ, CA, US, SG, HK, CH, LI and JP by a valid
+    // business number. The page has no province, so Canada stays on sale; a company in Québec is
+    // refused at checkout (business_region_unsupported) and sees why on the billing page.
     paidOnSale: platformVatTreatment(code) !== null,
     ubl: pack != null,
     xrechnung: features.xrechnung,

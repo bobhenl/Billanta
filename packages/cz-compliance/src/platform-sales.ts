@@ -12,7 +12,8 @@
  *   (art. 196), the invoice says "daň odvede zákazník" (§ 29 odst. 2
  *   písm. c) ZDPH) and the sale goes into the souhrnné hlášení.
  * - Buyer outside the EU: place of supply outside the EU (§ 9 odst. 1), so
- *   not subject to Czech VAT at all.
+ *   not subject to Czech VAT at all. CH / LI and JP add a line about their
+ *   own tax (platformInvoiceNote).
  * Consumers are refused everywhere: the UK has no registration threshold for
  * a foreign seller of digital services to consumers, and AU, NZ, SG and CA
  * have thresholds that would have to be watched. See docs/legal/selling-abroad.md.
@@ -25,11 +26,18 @@ export type PlatformVatTreatment = 'domestic' | 'eu_reverse_charge' | 'outside_e
 
 /**
  * Countries outside the EU whose companies may buy, with a business or tax
- * number their country pack validates. CH and LI are held back (the Swiss
- * VAT registration duty counts worldwide turnover), as is everyone else
- * until someone checks their rules.
+ * number their country pack validates. Everyone else is held back until
+ * someone checks their rules.
+ * - CH, LI: a foreign provider of electronic services owes Swiss VAT on
+ *   sales to non-registered buyers only once its worldwide turnover reaches
+ *   CHF 100,000 (ESTV, "VAT liability of foreign companies"); LI is in the
+ *   same VAT area. Below that any business may buy. The admin figure
+ *   GET /api/v1/admin/billing/worldwide-revenue watches the limit.
+ * - JP: B2B "electronic services" from a foreign provider are taxed by
+ *   reverse charge at the Japanese buyer (特定課税仕入れ, Consumption Tax Act
+ *   art. 2(1)(viii-4) and art. 5(1)); see JP_REVERSE_CHARGE below.
  */
-export const NON_EU_BUYER_COUNTRIES = ['GB', 'AU', 'NZ', 'CA', 'US', 'SG', 'HK'] as const;
+export const NON_EU_BUYER_COUNTRIES = ['GB', 'AU', 'NZ', 'CA', 'US', 'SG', 'HK', 'CH', 'LI', 'JP'] as const;
 
 const upper = (c: string | null | undefined) => (c ?? '').trim().toUpperCase();
 
@@ -107,6 +115,17 @@ export function stripeTaxIdFor(country: string, id: Pick<BusinessIdProof, 'kind'
       return { type: 'hk_br', value: v.slice(0, 8) };
     case 'US:company':
       return { type: 'us_ein', value: v };
+    case 'CH:vat':
+      return { type: 'ch_vat', value: v };
+    case 'CH:company':
+      return { type: 'ch_uid', value: v };
+    // The LI company number is the Handelsregister number, not a UID, so it has no type.
+    case 'LI:vat':
+      return { type: 'li_vat', value: v };
+    case 'JP:vat':
+      return { type: 'jp_trn', value: v };
+    case 'JP:company':
+      return { type: 'jp_cn', value: v };
     default:
       return null;
   }
@@ -127,13 +146,59 @@ const NOTES: Record<Exclude<PlatformVatTreatment, 'domestic'>, { cs: string; sk:
 };
 
 /**
+ * Swiss and Liechtenstein buyers. Billanta is not registered for MWST. A
+ * service from an unregistered foreign business with the place of supply in
+ * CH is subject to the acquisition tax (Bezugsteuer, Art. 45 Abs. 1 lit. a
+ * MWSTG; the LI MWSTG has the same article), which the buyer pays if it is
+ * MWST-registered or buys more than CHF 10,000 of such services a year
+ * (Art. 45 Abs. 2). Worded as "where it applies": we don't know which is
+ * true for a given buyer. https://www.fedlex.admin.ch/eli/cc/2009/615/de#art_45
+ */
+const CH_LI_NOTE =
+  'Supplier not registered for Swiss / Liechtenstein VAT. Where acquisition tax (Bezugsteuer, Art. 45 MWSTG) applies, it is accounted for by the customer.';
+
+/**
+ * Japan. A foreign provider of B2B electronic services (事業者向け電気通信利用役務の提供)
+ * must tell the buyer in advance that the buyer pays the consumption tax
+ * (Consumption Tax Act art. 62, Basic Circular 5-8-2). NTA, 国境を越えた役務の提供に係る
+ * 消費税の課税に関するＱ＆Ａ (rev. 2026-06), 問20 gives the Japanese wording as an
+ * example; 問21 says the buyer owes the tax even if the notice is missing.
+ * https://www.nta.go.jp/publication/pamph/pdf/cross-QA.pdf (checked 2026-12-07).
+ * It goes on the invoice and, before payment, on the Checkout page
+ * (platformCheckoutNotice).
+ */
+export const JP_REVERSE_CHARGE = {
+  en: 'Japanese consumption tax: reverse charge – the customer is liable to pay the consumption tax (Consumption Tax Act art. 62).',
+  ja: '日本の消費税のリバースチャージ方式の対象取引です。日本の消費税は役務の提供を受けた貴社が納税することとなります。',
+} as const;
+
+function countryLines(country: string | null | undefined): string[] {
+  const c = upper(country);
+  if (c === 'CH' || c === 'LI') return [CH_LI_NOTE];
+  if (c === 'JP') return [JP_REVERSE_CHARGE.en, JP_REVERSE_CHARGE.ja];
+  return [];
+}
+
+/**
  * The VAT note for the footer of a platform invoice: the Czech wording the
  * law asks for, then the same in Slovak for a Slovak reader or in English for
- * everyone else. Null for a Czech buyer, whose invoice needs no note.
+ * everyone else, then what the buyer's own country wants said (CH / LI, JP).
+ * Null for a Czech buyer, whose invoice needs no note.
  */
-export function platformInvoiceNote(treatment: PlatformVatTreatment, lang: string | null | undefined): string | null {
+export function platformInvoiceNote(
+  treatment: PlatformVatTreatment,
+  lang: string | null | undefined,
+  country?: string | null,
+): string | null {
   if (treatment === 'domestic') return null;
   const note = NOTES[treatment];
-  if (lang === 'cs') return note.cs;
-  return `${note.cs}\n${lang === 'sk' ? note.sk : note.en}`;
+  const lines = [note.cs];
+  if (lang !== 'cs') lines.push(lang === 'sk' ? note.sk : note.en);
+  if (treatment === 'outside_eu') lines.push(...countryLines(country));
+  return lines.join('\n');
+}
+
+/** What Checkout must show before payment, or null: the Japanese reverse-charge notice ("in advance", art. 62). */
+export function platformCheckoutNotice(country: string | null | undefined): string | null {
+  return upper(country) === 'JP' ? `${JP_REVERSE_CHARGE.en}\n${JP_REVERSE_CHARGE.ja}` : null;
 }

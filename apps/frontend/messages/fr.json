@@ -4362,7 +4362,8 @@
       "addon_unchanged": "L'abonnement a déjà cette quantité.",
       "addon_needs_active_subscription": "Vous pourrez ajouter d'autres unités de l'option une fois l'essai terminé et l'abonnement payant.",
       "addon_payment_failed": "Le paiement par carte a échoué, l'option n'a donc pas été ajoutée. Vérifiez votre carte dans le portail d'abonnement.",
-      "business_tax_id_required": "Renseignez d’abord dans les paramètres de l’entreprise un numéro d’immatriculation ou un numéro de TVA / GST valide de votre pays."
+      "business_tax_id_required": "Renseignez d’abord dans les paramètres de l’entreprise un numéro d’immatriculation ou un numéro de TVA / GST valide de votre pays.",
+      "business_region_unsupported": "Nous ne vendons pas encore de forfaits payants ni d'options aux entreprises du Québec. Nos conditions doivent d'abord exister en français."
     },
     "portalHint": "Dans le portail Stripe, vous pouvez changer de carte ou de coordonnées de facturation et télécharger vos factures.",
     "sub": {
@@ -4408,7 +4409,8 @@
       "business_vat_id_required": "Les formules payantes et options sont réservées aux entreprises. Renseignez d'abord le numéro de TVA intracommunautaire dans les paramètres de l'entreprise.",
       "business_country_unsupported": "Nous ne vendons pas encore les formules payantes et options aux entreprises de ce pays.",
       "link": "Ouvrir les paramètres de l'entreprise",
-      "business_tax_id_required": "Les formules payantes et options sont réservées aux entreprises. Renseignez d’abord dans les paramètres de l’entreprise un numéro d’immatriculation ou un numéro de TVA / GST valide de votre pays."
+      "business_tax_id_required": "Les formules payantes et options sont réservées aux entreprises. Renseignez d’abord dans les paramètres de l’entreprise un numéro d’immatriculation ou un numéro de TVA / GST valide de votre pays.",
+      "business_region_unsupported": "Nous ne vendons pas de forfaits payants ni d'options aux entreprises du Québec tant que nos conditions ne sont pas disponibles en français. Vous pouvez continuer à utiliser le forfait gratuit."
     },
     "addons": {
       "title": "Packs et options",
