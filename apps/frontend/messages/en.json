@@ -6709,6 +6709,7 @@
     "stepsTitle": "How it works",
     "faqTitle": "FAQ",
     "relatedTitle": "More features",
+    "linksTitle": "Related features, calculators and guides",
     "cta": "Create a free account",
     "ctaNote": "No credit card.",
     "more": "Learn more",
@@ -6746,11 +6747,11 @@
         "description": "Export invoices as ISDOC, the Czech e-invoicing standard that most accounting software can import.",
         "lead": "ISDOC is the Czech electronic invoice format. Your accountant imports it without retyping anything.",
         "points": [
-          "One-click ISDOC export of any invoice",
+          "ISDOC 6.0.2 download of any issued invoice",
           "Includes supplier, customer, line items, VAT rates and payment details",
-          "Useful for accountants, large customers and public bodies",
-          "PDF and CSV downloads are available too",
-          "UBL 2.1 e-invoice file (Peppol BIS 3.0) for Slovak customers; sending over Peppol for the 2027 SK mandate is in the works"
+          "Optionally attached to the invoice email",
+          "PDF downloads are available too",
+          "UBL 2.1 e-invoice file (Peppol BIS 3.0), e.g. for Slovak customers"
         ],
         "steps": [
           "Issue an invoice as usual.",
@@ -6765,6 +6766,27 @@
           {
             "q": "Does ISDOC replace the PDF?",
             "a": "No, it complements it. Your customer still gets a readable PDF; ISDOC is for machines."
+          }
+        ],
+        "details": [
+          {
+            "title": "How you get the file",
+            "text": [
+              "Issue the invoice, open it and choose ISDOC in the More menu. The file is built from the current data of the issued document in ISDOC version 6.0.2. Drafts have no ISDOC file, because they aren’t final yet.",
+              "If your customer or their accountant wants ISDOC with every invoice, turn on the ISDOC attachment in Settings → Customer emails. Each invoice email then carries the PDF and the .isdoc file together."
+            ]
+          },
+          {
+            "title": "UBL and Peppol",
+            "text": [
+              "Next to ISDOC you can download a UBL 2.1 file in the Peppol BIS 3.0 format for invoices and credit notes. Slovakia plans to require structured e-invoices from 2027, and UBL is the format used there. Before downloading, the app can check whether the invoice has everything Peppol needs. The file is a download; the app doesn’t send it over the Peppol network for you."
+            ]
+          },
+          {
+            "title": "Who can use it",
+            "text": [
+              "ISDOC is a Czech format and is offered to Czech and Slovak companies; companies from other countries get UBL. The downloads are part of every plan. The app doesn’t import ISDOC files you receive. To look inside one, open it in the free ISDOC viewer, which also checks it against the required invoice details."
+            ]
           }
         ]
       },
@@ -6807,18 +6829,34 @@
           "Reminders stop as soon as the invoice is paid"
         ],
         "steps": [
-          "Turn on reminders in invoice settings and pick an interval.",
+          "Reminders are on by default; set the interval and maximum in Settings → Invoices.",
           "An invoice past its due date is marked overdue.",
           "Your customer gets reminders until they pay or the limit is reached."
         ],
         "faq": [
           {
             "q": "How often are reminders sent?",
-            "a": "The default gap is 7 days; you can change it and the maximum count in settings."
+            "a": "By default every 7 days, at most 3 times. You can change both in Settings → Invoices."
           },
           {
             "q": "Can I send a reminder manually?",
-            "a": "Yes, you can send a reminder for an overdue invoice at any time."
+            "a": "Yes, from the invoice detail at any time, also before the due date and on the Free plan."
+          }
+        ],
+        "details": [
+          {
+            "title": "When a reminder goes out",
+            "text": [
+              "Once a day the app looks for issued invoices and proformas that are past their due date and still not fully paid. The first reminder goes out on the first run after the due date, the next ones after the gap you set. By default the gap is 7 days and the maximum is 3 reminders; you can set the gap from 1 to 60 days and the maximum from 1 to 10. Quotes and credit notes never get reminders, and neither do customers without an email address.",
+              "Each reminder is in the invoice’s language and states the remaining amount, the due date, the variable symbol and a payment QR code, with a link to the online invoice. From the second reminder on the wording is firmer. You can rewrite the subject and text in Settings → Customer emails, with variables such as {reminder_no} or {remaining}."
+            ]
+          },
+          {
+            "title": "Plans and manual reminders",
+            "text": [
+              "Automatic reminders are part of the Start plan and higher. On any plan, including Free, you can send a reminder by hand from the invoice detail, even before the due date. The app notifies you about overdue invoices and about each reminder sent.",
+              "Reminders don’t add late-payment interest or fees and are sent by email only. For a formal letter, use the free reminder and payment demand templates."
+            ]
           }
         ]
       },
@@ -6888,14 +6926,14 @@
         "lead": "On the road and need to bill someone? Send a voice message and the draft will be waiting in the app.",
         "points": [
           "Voice messages through a linked Telegram account",
-          "AI picks out the customer, items, quantities and prices",
-          "It creates a draft – nothing is sent without your review",
-          "Works in Czech and Slovak"
+          "AI picks out the customer name, items, quantities and prices",
+          "It creates a draft – nothing is issued or sent without your review",
+          "Made for Czech and Slovak speech"
         ],
         "steps": [
-          "Link your Telegram in settings.",
-          "Say who you are billing and for what.",
-          "Review the draft in the app and issue it."
+          "An owner or admin links Telegram under Settings → Telegram & WhatsApp.",
+          "Send the bot a voice message: who you are billing and for what.",
+          "Open the draft in Invoices, check the customer and items, and issue it."
         ],
         "faq": [
           {
@@ -6905,6 +6943,32 @@
           {
             "q": "Do I need to speak formally?",
             "a": "No, everyday speech is fine."
+          },
+          {
+            "q": "Does a voice message use my AI credits?",
+            "a": "No. Voice messages sent through Telegram don’t count towards the monthly AI credits of your plan."
+          }
+        ],
+        "details": [
+          {
+            "title": "What happens to your voice message",
+            "text": [
+              "The bot downloads the recording, turns it into text and picks out what an invoice needs: the customer’s name, their company ID if you say it, the items with quantity and unit price, the VAT rate if you mention one, the currency and any note. When you say a company ID, the app checks it in the ARES register.",
+              "The result is a draft in your invoice list, marked for review, with no number yet. If the company ID can’t be found in the register, the draft is flagged so you look at it more closely. Choose the customer from your contacts, add the due date, check the amounts and issue the invoice with one click."
+            ]
+          },
+          {
+            "title": "Linking and limits",
+            "text": [
+              "Only the owner or an admin of the company can link Telegram. The app shows a one-time code that is valid for 30 minutes; the button opens the bot with the code filled in. Link it from a private chat. One Telegram account belongs to one company, but several colleagues can each link their own account to the same company.",
+              "A voice message can be up to 10 minutes long, and one person can send up to 20 messages an hour. Longer messages are skipped."
+            ]
+          },
+          {
+            "title": "What it doesn’t do",
+            "text": [
+              "The voice channel never issues, numbers or sends an invoice. Issuing is always a click by a person in the app. WhatsApp is not connected yet; today only Telegram works. The bot replies in Czech. If you would rather type or paste the order text, use AI invoice prefill in the invoice form instead."
+            ]
           }
         ]
       },
@@ -6915,23 +6979,46 @@
         "lead": "Expenses belong next to invoices. Track them in the same app and see the real result of your business.",
         "points": [
           "Received invoices and expenses including VAT",
-          "Categories and search",
-          "CSV export for your accountant",
+          "Read a photo or PDF of a receipt and fill in the form",
+          "Up to 10 attachments per expense",
+          "Categories and filters",
           "Income vs. expenses on the dashboard"
         ],
         "steps": [
-          "Add an expense with supplier, amount and date.",
-          "It counts towards your overviews and tax estimate.",
-          "Export everything for your accountant at period end."
+          "Add an expense, or drop in a photo or PDF of the receipt.",
+          "Check the filled-in supplier, amount, VAT and date, and save.",
+          "It counts towards your overviews, tax estimate and exports."
         ],
         "faq": [
           {
             "q": "Do expenses go into the VAT return?",
-            "a": "Yes, expenses with VAT feed the Czech VAT return and control statement exports."
+            "a": "Yes, expenses with VAT feed the Czech and Slovak VAT return and control statement files."
           },
           {
             "q": "Can I export expenses?",
-            "a": "Yes, as CSV."
+            "a": "Yes, as CSV, and also in the Pohoda and Money S3 files for your accountant."
+          }
+        ],
+        "details": [
+          {
+            "title": "Reading receipts",
+            "text": [
+              "Drop a photo or PDF into the new expense form. The app first looks for a QR code on the document. If the QR code carries the invoice details, the form is filled in from it, without AI. Otherwise AI reads the file (JPEG, PNG, WebP, GIF or PDF up to 10 MB) and fills in the supplier, company ID, VAT number, document number, variable symbol, dates, total, VAT rate, currency and category. Nothing is saved until you check it and click save.",
+              "One AI reading uses one AI credit. Free has 5 credits a month, Start 30, Plus 150 and Business 500; a failed reading gives the credit back. With your own AI key the readings don’t use credits."
+            ]
+          },
+          {
+            "title": "What an expense holds",
+            "text": [
+              "Supplier, description, amount with one VAT rate, currency, date, category, document number, variable symbol, due date and whether it is paid. There are ten categories, such as material, services, software, travel, fuel or rent. You can attach up to 10 files of 5 MB each: PDF, images, CSV, TXT or XML. For Czech companies an expense can carry domestic reverse charge.",
+              "An outgoing bank payment that isn’t matched to anything can become an expense with one click; the app links the payment and marks the expense paid."
+            ]
+          },
+          {
+            "title": "Where expenses go",
+            "text": [
+              "Expenses appear in the dashboard overviews and the tax estimate, in the expense CSV, in the Pohoda and Money S3 files as received invoices, and in the Czech and Slovak VAT files. Recording expenses is part of every plan. One VAT rate per expense; a receipt with two rates needs two expenses. Received ISDOC files aren’t imported."
+            ]
           }
         ]
       },
@@ -6944,7 +7031,7 @@
           "VAT return (DPHDP3) as XML",
           "Control statement (DPHKH1) with every document",
           "EC sales list (DPHSHV) for EU supplies",
-          "Files are accepted by the EPO portal and the data box"
+          "Each file is checked against the tax authority’s current XML schema"
         ],
         "steps": [
           "Issue invoices and record expenses during the period.",
@@ -6960,6 +7047,28 @@
             "q": "Is this for non-VAT payers too?",
             "a": "Non-payers don’t need these files; they can use the annual income and expense summary."
           }
+        ],
+        "details": [
+          {
+            "title": "How you prepare the files",
+            "text": [
+              "Open Settings → Accountant exports, choose monthly or quarterly filing and the period, and download the file you need. The data comes from the invoices you issued and the expenses you recorded. In the control statement, documents over 10,000 CZK are listed one by one and smaller ones are summed. The EC sales list is only created when there is something to report.",
+              "Each file is checked against the schema the tax authority currently publishes. If something doesn’t fit, the app tells you what, and it also warns about missing reverse-charge codes or VAT numbers. Upload the file to the EPO portal, check it there and submit it. The app shows a short guide for EPO."
+            ]
+          },
+          {
+            "title": "Slovakia and identified persons",
+            "text": [
+              "Slovak companies get the Slovak VAT return, control statement and EC sales list as XML for the eDane portal. For an identified person the app prepares the monthly VAT return and leaves out the control statement, which identified persons don’t file."
+            ]
+          },
+          {
+            "title": "Plan and deadlines",
+            "text": [
+              "The VAT files are part of the Plus plan and higher. On Free and Start you can download one filing to try it, and buy further ones for 49 CZK each. Czech and Slovak VAT payers and identified persons get a reminder by email and in the app a few days before the deadline and on the day itself.",
+              "The app doesn’t submit anything to EPO, eDane or a data box. You upload and submit the file yourself, and you stay responsible for the filing."
+            ]
+          }
         ]
       },
       "accounting": {
@@ -6968,24 +7077,46 @@
         "description": "Export invoices as Pohoda or Money S3 XML, CSV for Excel and an annual income and expense summary.",
         "lead": "Your accountant doesn’t retype anything. Send a file their software can import.",
         "points": [
-          "Invoice XML export for Pohoda and Money S3",
+          "Pohoda and Money S3 XML with issued invoices and expenses",
           "Invoice and expense CSV for Excel or other tools",
-          "Annual summary with foreign currencies converted at ČNB rates",
-          "Data backups and a download of all documents at once"
+          "Filter by issue date or tax point date, currency and document type",
+          "Accountant role with its own seats on every plan"
         ],
         "steps": [
-          "Open Exports and choose a period.",
-          "Pick a format – Pohoda XML, Money S3 XML, CSV or annual summary.",
-          "Send the file to your accountant."
+          "Open Settings → Accountant exports and choose a month or a date range.",
+          "Pick a format – Pohoda XML, Money S3 XML or CSV.",
+          "Send the file to your accountant, or invite them to export it themselves."
         ],
         "faq": [
           {
             "q": "Do you support accounting software other than Pohoda?",
-            "a": "Most programs import CSV or ISDOC. For Pohoda and Money S3 we export their own XML formats."
+            "a": "Money S3 gets its own XML too. Most other programs import CSV, and each invoice can also be downloaded as ISDOC."
           },
           {
             "q": "How are foreign currencies converted?",
-            "a": "The annual summary converts foreign-currency invoices at the Czech National Bank rate."
+            "a": "Reports for Czech companies convert foreign-currency invoices at the Czech National Bank rate."
+          }
+        ],
+        "details": [
+          {
+            "title": "What each file contains",
+            "text": [
+              "The invoice CSV lists issued documents for the period; you can date them by issue date or tax point date and filter by currency, language, customer, document type and status. The expense CSV has date, supplier, company ID, document number, variable symbol, description, category, amount, VAT rate, currency, due date and payment.",
+              "The Pohoda and Money S3 files are XML in the format each program imports. They contain issued documents and also your expenses as received invoices, so your accountant loads the whole period in one go."
+            ]
+          },
+          {
+            "title": "Plans and countries",
+            "text": [
+              "The CSV files are free on every plan. Pohoda and Money S3 are part of the Start plan and higher; on Free you get one such export a month and can buy another one for 19 CZK. Pohoda and Money S3 are for Czech and Slovak companies; the CSV works everywhere.",
+              "Instead of sending files you can invite your accountant to the team. Every plan has room for 2 accountants on top of the users it includes, and the accountant can run the exports themselves."
+            ]
+          },
+          {
+            "title": "What it doesn’t do",
+            "text": [
+              "The app doesn’t push data into Pohoda or Money; your accountant imports the file. ISDOC is downloaded per invoice, not for a whole period. A full copy of your data is under Settings → Backups."
+            ]
           }
         ]
       },
@@ -6995,24 +7126,45 @@
         "description": "Record part payments against an invoice and always see how much has been paid and how much is left.",
         "lead": "Not every invoice is paid in one go. Track instalments and keep an eye on the balance.",
         "points": [
-          "Multiple payments per invoice with date and amount",
-          "Remaining balance on the invoice, in lists and on the online link",
+          "Several payments per invoice, as an amount or a percentage",
+          "Remaining balance on the PDF, in lists and on the online link",
           "The QR payment asks only for the balance",
           "The invoice is marked paid once the full amount is in"
         ],
         "steps": [
-          "Add a received payment to the invoice.",
-          "The app recalculates the balance.",
-          "Once fully paid, the invoice is marked paid."
+          "Open the invoice, choose Mark as paid and enter the part that came in.",
+          "The app adds it to what was paid before and shows the balance.",
+          "Once the full amount is in, the invoice is marked paid."
         ],
         "faq": [
           {
             "q": "Are partial payments matched from statements too?",
-            "a": "Yes, a statement payment lower than the invoice total is recorded as a partial payment."
+            "a": "Automatic matching pairs only a payment equal to the remaining amount. A smaller payment waits on the bank page, and when you match it by hand it is recorded as a partial payment."
           },
           {
             "q": "Do reminders continue after a partial payment?",
-            "a": "Yes, the invoice stays unpaid until the full amount is in."
+            "a": "Yes, the invoice stays unpaid until the full amount is in, and the reminder asks for the remaining amount."
+          }
+        ],
+        "details": [
+          {
+            "title": "How a part payment is recorded",
+            "text": [
+              "In the invoice detail choose Mark as paid, then Partial payment, and enter the amount, or a percentage of the total if that is easier. The app adds each payment to the sum paid so far. An invoice that is part paid stays unpaid; in the invoice list you can filter invoices that are unpaid, part paid or fully paid. When the sum reaches the total, the invoice switches to paid on its own.",
+              "From the bank, the automatic matching pairs a payment only when it equals the remaining amount. A smaller payment waits for you on the bank page; when you match it to the invoice by hand, it is recorded as a part payment."
+            ]
+          },
+          {
+            "title": "Where the balance shows",
+            "text": [
+              "The PDF shows how much is left to pay, and the payment QR code asks only for that amount. Reminders state the remaining amount, the client portal shows the balance, and card payment on the online invoice is offered for the rest only. In email texts you can use the {paid} and {remaining} variables."
+            ]
+          },
+          {
+            "title": "Limits",
+            "text": [
+              "The app keeps the total paid, not a list of single payments with their dates; each part payment is written to the audit log. If a customer pays more than the total, the invoice is marked paid and the extra isn’t recorded anywhere, so a refund or credit is up to you. Part payments work on every plan."
+            ]
           }
         ]
       },
@@ -7022,8 +7174,9 @@
         "description": "Connect invoicing to your other tools: a REST API with keys, webhooks for Discord, Slack and your own systems, an invoice RSS feed and due dates in your calendar.",
         "lead": "Send alerts to your team chat and due dates to your calendar.",
         "points": [
-          "REST API with your own API keys and documentation",
-          "Webhooks when an invoice is paid, viewed or overdue – Discord, Slack or signed JSON",
+          "REST API with your own keys: read-only, read and write, or order issuing",
+          "Webhooks for 13 events, e.g. paid, viewed or overdue – Discord, Slack or signed JSON",
+          "MCP server for AI assistants such as Claude or Cursor",
           "iCal due-date calendar for Google, Apple and Outlook",
           "RSS feed of issued invoices"
         ],
@@ -7040,6 +7193,29 @@
           {
             "q": "Is the calendar public?",
             "a": "The link contains a secret token known only to whoever you share it with, and you can rotate it at any time."
+          }
+        ],
+        "details": [
+          {
+            "title": "API keys and what they can do",
+            "text": [
+              "An owner or admin creates a key under Settings → API keys and chooses its access: read-only, read and write, or read, write and issuing invoices for orders. The full key is shown only once; the app stores just its fingerprint, and you can revoke it at any time. Send it in the Authorization header as a Bearer token.",
+              "With a key you can read and create invoices and drafts, mark them paid, use invoice templates and record projects and time. A key can’t issue or send invoices or download PDFs; the one exception is issuing invoices for shop orders, which needs its own permission and stays within daily limits you set. An order that fails a check is saved as a draft for you to review."
+            ]
+          },
+          {
+            "title": "Webhooks, calendar and RSS",
+            "text": [
+              "Under Settings → Integrations you can add up to 10 webhooks. The app recognises Discord and Slack addresses and formats the message for them; other addresses get JSON signed with the X-Billanta-Signature header. Pick the events, such as invoice paid, viewed, overdue, reminder sent, bank import or a VAT deadline, and send a test message. Delivery is attempted once, with no retries.",
+              "The calendar and RSS addresses contain a secret token of your own. The calendar holds due dates of unpaid invoices and bills and, for Czech and Slovak companies, tax deadlines for the year ahead."
+            ]
+          },
+          {
+            "title": "AI assistants and limits",
+            "text": [
+              "The MCP server lets an AI assistant read your invoices, contacts, expenses and bank payments, and create contacts, expenses and invoice drafts. It never issues, sends or deletes anything. The setup steps are under Settings → API keys.",
+              "API keys and webhooks are part of the Start plan and higher. API requests per month: Start 1,000, Plus 10,000, Business 50,000; another 10,000 cost 49 CZK and don’t expire. The calendar and RSS work on every plan."
+            ]
           }
         ]
       },
@@ -7142,9 +7318,9 @@
         "points": [
           "Email invitations for colleagues and external accountants",
           "Owner, admin, accountant and viewer roles",
-          "Separate permissions for invoices, contacts, expenses, bank and reports",
+          "Read or write access per area: invoices, contacts, expenses, bank, reports, projects and recurring invoices",
           "Several companies under one login",
-          "Company settings and API keys for owners and admins only"
+          "Company settings and API keys for owners and admins, unless they grant them to someone"
         ],
         "steps": [
           "Send an invitation under Settings → Team.",
@@ -7154,11 +7330,32 @@
         "faq": [
           {
             "q": "Can the accountant only read?",
-            "a": "Yes. Give them the viewer role, or set individual areas to read-only for the accountant role."
+            "a": "Yes. Give them the viewer role, or set individual areas to read-only. Note that the accountant role can edit by default."
           },
           {
             "q": "Do I pay per user?",
-            "a": "See the pricing page. Inviting colleagues is part of the app."
+            "a": "Each plan includes a number of people: Free and Start 1, Plus 3, Business 10, plus up to 2 accountants on any plan. Extra users can be bought on Plus and Business."
+          }
+        ],
+        "details": [
+          {
+            "title": "The four roles",
+            "text": [
+              "The owner can do everything and can’t be removed. An admin can also do everything, including inviting people and changing company settings. An accountant can by default edit invoices, contacts, expenses, bank payments and exports, and only read the settings. A viewer sees everything and changes nothing.",
+              "For each person you can go further: set every area to none, read or write, allow or block single actions such as issuing, sending, cancelling or approving expenses, and limit which records they see – the whole company, all but editing only their own, or only their own. Ready presets like Invoicer, Expenses assistant or Tax advisor fill this in for you."
+            ]
+          },
+          {
+            "title": "How many people you can add",
+            "text": [
+              "The number of people depends on the plan, owner included: Free 1, Start 1, Plus 3, Business 10. On every plan you can add up to 2 accountants on top. On Plus and Business you can buy extra users. After a downgrade nobody is removed; the app only refuses new invitations."
+            ]
+          },
+          {
+            "title": "Invitations and security",
+            "text": [
+              "An invitation is valid for 7 days. Your colleague sees which company and role it is for, and must sign in with the same email address it was sent to. Loosening someone’s access requires a fresh confirmation by password, authenticator code or passkey. Invitations and role changes are written to the audit log."
+            ]
           }
         ]
       },
@@ -7234,9 +7431,9 @@
         "description": "A simple public page for your business: what you do, what it costs and how to reach you. Put the link in your email signature, on invoices or on social media.",
         "lead": "A business card on the web without building a website. Turn it on, fill it in, share the link.",
         "points": [
-          "Your own profile address, including a subdomain",
-          "Description, services with prices and contacts",
-          "Live check that the address is free",
+          "Your own profile address, with a live check that it is free",
+          "Description, up to 12 services with prices, and contacts",
+          "Optional contact form and orders that arrive as drafts",
           "A disabled profile is hidden and its settings stay saved"
         ],
         "steps": [
@@ -7251,7 +7448,23 @@
           },
           {
             "q": "Are my invoices visible on the profile?",
-            "a": "No. The profile shows only what you write into it."
+            "a": "No. The profile shows what you write into it and the company details you choose to show. Invoices and bank details are never on it."
+          }
+        ],
+        "details": [
+          {
+            "title": "What the profile shows",
+            "text": [
+              "The profile lives at its own address on Billanta, for example /p/your-name. Choose the address in Settings → Public profile: 3 to 40 characters, lowercase letters, digits and hyphens. The app checks right away whether it is free.",
+              "Write a short tagline and a text about your business, and add up to 12 services with a description and a price, either as text (“from 500 CZK”) or as a unit price. Next to that the profile can show your company name, logo, company ID and VAT number, address, email, website and phone. You decide which of these details appear; the phone is hidden unless you turn it on. Bank details are never shown."
+            ]
+          },
+          {
+            "title": "Contact form and orders",
+            "text": [
+              "A Request a quote button opens the visitor’s email with your address filled in. You can also turn on a contact form; messages arrive as notifications in the app. With orders switched on, a visitor picks your services, fills in their details (the company ID lookup works here too) and sends the order. It arrives in your invoices as a draft for review; nothing is issued or emailed automatically. If you want payment up front, the visitor sees your payment details with a QR code after ordering.",
+              "Each visitor can send at most 5 messages or orders an hour. With a trade and a town filled in, you can also appear in the Billanta business directory. Changes show on the profile within about a minute."
+            ]
           }
         ]
       },
@@ -7291,23 +7504,39 @@
       "templates": {
         "name": "Templates and bulk invoicing",
         "title": "Invoice templates and bulk invoicing",
-        "description": "Save a recurring invoice as a template and issue it in one click, one at a time or in bulk for many customers.",
+        "description": "Save an invoice as a template and reuse it in one click, one at a time or in bulk for up to 200 customers.",
         "lead": "Bill retainers, membership fees or rent to everyone at once. Each customer gets their own document.",
         "points": [
           "A template from any document via “Save as template”",
           "A gallery of ready presets, e.g. advance invoice or rent",
-          "Bulk issuing of the same template for selected customers",
-          "Each document gets its own number from the number series"
+          "Bulk invoicing of one template for up to 200 selected customers",
+          "Drafts to review, or issued right away with numbers from your series"
         ],
         "steps": [
           "Open an invoice and choose Save as template, or pick a preset.",
-          "In Bulk invoicing choose the template and customers.",
-          "The documents are issued and ready to send."
+          "In Bulk invoicing choose the template, the customers and the issue date.",
+          "You get a draft for each customer, or issued documents if you tick Issue right away."
         ],
         "faq": [
           {
             "q": "How is this different from recurring invoices?",
-            "a": "A recurring invoice issues itself on a schedule. A template is used whenever you want, for many customers at once."
+            "a": "A recurring invoice creates a draft by itself on a schedule. A template is used whenever you want, for one customer or many at once."
+          }
+        ],
+        "details": [
+          {
+            "title": "What a template remembers",
+            "text": [
+              "A template keeps the document type (invoice, proforma, credit note or quote), the customer if you want one fixed, the currency, the payment terms in days, the payment method, the texts above and below the items and up to 200 items with quantity, unit, price, VAT rate and discount. The most used templates are listed first.",
+              "Ready presets cover hourly work, a monthly retainer, sale of goods, an advance invoice, a quote and rent. Pick one, change what you need and save it as your own."
+            ]
+          },
+          {
+            "title": "Bulk invoicing step by step",
+            "text": [
+              "Open Invoices → Bulk invoicing, choose the template and tick the customers from your contacts. Search and Select all help with long lists; one run takes up to 200 customers. Set one issue date for all; the due date is the issue date plus the template’s payment terms. By default each customer gets a draft you can check and issue. If you tick Issue right away, every document is issued straight away and gets the next number from your number series.",
+              "Each customer gets the same items and amounts. Bulk invoicing doesn’t send emails; send the documents from the invoice list when you are ready, and on the Free plan issued documents count towards its monthly limit of 10."
+            ]
           }
         ]
       },
@@ -7343,16 +7572,16 @@
       "bilingual": {
         "name": "Bilingual invoices",
         "title": "Bilingual invoices for foreign customers",
-        "description": "Labels on the PDF invoice can be in two languages, e.g. “Datum vystavení / Issue date”. You can pick from 16 languages, including Czech, Slovak, English and German.",
+        "description": "Labels on the PDF invoice can be in two languages, e.g. “Datum vystavení / Issue date”. You can pick from 18 languages, including Czech, Slovak, English and German.",
         "lead": "Your foreign customer understands the invoice, and so does your local accountant.",
         "points": [
-          "Second label language: any of the 16 document languages",
-          "The whole app and emails in three languages",
+          "Second label language: any of the 18 document languages",
+          "Every document type: invoice, proforma, credit note and quote",
           "Invoices in foreign currency with exchange-rate conversion",
           "If the invoice is already in that language, it stays single-language"
         ],
         "steps": [
-          "In Settings → Invoices choose the second PDF language.",
+          "In Settings → Invoices choose Bilingual PDF and the second language.",
           "Issue the invoice as usual.",
           "The PDF has labels in both languages."
         ],
@@ -7360,6 +7589,26 @@
           {
             "q": "Are item texts translated too?",
             "a": "No. The document labels are bilingual; you write the items as you need."
+          },
+          {
+            "q": "Is the email with the invoice bilingual too?",
+            "a": "No. The email is in the invoice’s main language. Customer emails can be in any of the 18 document languages."
+          }
+        ],
+        "details": [
+          {
+            "title": "How the two languages are combined",
+            "text": [
+              "Every invoice has a main language, which you pick in the Language field of the invoice form; the company default is in the invoice settings. With a second PDF language switched on, each label on the PDF shows both versions, for example “Odběratel / Customer” or “Datum splatnosti / Due date”. Labels that read the same in both languages are printed once.",
+              "You can combine any two of the 18 document languages: Czech, Slovak, English, German, Polish, French, Spanish, Italian, Dutch, Portuguese, Hungarian, Romanian, Ukrainian, Bulgarian, Slovenian, Croatian, Japanese and Thai. If you issue an invoice directly in the second language, the PDF is in that one language only, with no repeated labels."
+            ]
+          },
+          {
+            "title": "What stays in one language",
+            "text": [
+              "Only the printed labels are bilingual. Item descriptions and notes stay exactly as you write them, so for a foreign customer write them in a language they understand, or in both. The email with the invoice, the online invoice page and the ISDOC file use the document’s main language only.",
+              "The second language is one setting for the whole company. There is no separate second language per customer; for a single invoice you change the main language in the form. The setting is part of every plan, and owners and admins can change it."
+            ]
           }
         ]
       },
@@ -7372,7 +7621,7 @@
           "Custom text for the invoice and reminder emails",
           "An empty field uses the default text",
           "Variables like {number}, {due_date}, {vs} or {customer}",
-          "Your own variables usable in emails and notes",
+          "Up to 30 of your own variables in emails and notes",
           "Numeric variables in formulas of custom invoice fields"
         ],
         "steps": [
@@ -7384,6 +7633,27 @@
           {
             "q": "Where is the list of variables?",
             "a": "In Settings → Variables, where you can also add your own."
+          }
+        ],
+        "details": [
+          {
+            "title": "What you can set",
+            "text": [
+              "Under Settings → Customer emails you set the sender name your customers see, the reply-to address (your company email by default) and whether you want a blind copy of each email. Then you edit the subject and text of the invoice email and the reminder email, a shared signature and the button colour. A preview shows the result.",
+              "Emails go out from Billanta’s sending address with your name and reply-to, not from your own mail server. The PDF is attached by default; for Czech and Slovak companies you can attach the ISDOC file too, plus any files you marked for sending on the invoice. The email also shows the amount, due date, variable symbol, a payment QR code and a link to the online invoice."
+            ]
+          },
+          {
+            "title": "Variables",
+            "text": [
+              "Built-in variables include {number}, {amount}, {remaining}, {due_date}, {issue_date}, {vs}, {customer}, {link}, {company}, {iban}, {year} and {reminder_no}; the full list is in Settings → Variables. You can add up to 30 of your own, for example a contract number, and use them in email texts, the signature and the notes above and below the items. A variable the app doesn’t know stays in the text as you typed it."
+            ]
+          },
+          {
+            "title": "Good to know",
+            "text": [
+              "The email follows the invoice’s language, but your custom text is one version used for every language. Reminder emails carry no attachments, only the link to the invoice. The app records whether an email was delivered or bounced, and tells you when the customer opens the online invoice; it doesn’t track email opens. Email settings are on every plan."
+            ]
           }
         ]
       },
@@ -7495,21 +7765,21 @@
         "description": "Invoice for your company and your sole-trader business from one account. Each company has its own documents, number series, team and settings, one click apart.",
         "lead": "One sign-in, separate books for each company.",
         "points": [
-          "Add a company in Settings → My companies",
+          "Add a company under Settings → My businesses",
           "Switch companies from the menu under your avatar",
           "Data, number series, bank and backups stay separate",
           "A different role in each company, e.g. owner here, accountant there",
           "Accountants serve several clients without extra accounts"
         ],
         "steps": [
-          "Open Settings → My companies.",
+          "Open Settings → My businesses, or Add a business in the avatar menu.",
           "Enter the new company's name and accept the terms.",
-          "Fill in the company details and start invoicing."
+          "Fill in the business details and start invoicing."
         ],
         "faq": [
           {
             "q": "Is each company billed separately?",
-            "a": "Each company has its own plan. You can use the free plan for each of them."
+            "a": "Yes, each company has its own plan, and you can use the free plan for each of them. The free trial of a paid plan is normally offered once per person, so a second company you own usually starts on Free."
           },
           {
             "q": "Can I move documents between companies?",
@@ -7517,7 +7787,29 @@
           },
           {
             "q": "How many companies can I have?",
-            "a": "Up to 10 as owner. Anyone can invite you to further companies through their team."
+            "a": "Up to 10 as owner, and 10 more for each company-slot add-on. Anyone can invite you to further companies through their team."
+          }
+        ],
+        "details": [
+          {
+            "title": "How companies are kept apart",
+            "text": [
+              "Each company has its own invoices, contacts, expenses, number series, bank accounts, settings, team and plan. The separation is enforced in the database itself: while you work in one company, the app can only read and write that company’s records. Switching takes one click in the avatar menu or under Settings → My businesses, and the app remembers which company you had open.",
+              "Your role can differ in each company. You can own your sole-trader business, be an admin in a friend’s firm and an accountant for several clients, all under one email and one password."
+            ]
+          },
+          {
+            "title": "Adding a company step by step",
+            "text": [
+              "Go to Settings → My businesses, fill in the name under Add another business, accept the terms and click Create company. You become its owner and land on Business details. Enter the company ID and the app fills in the name and address from the business register. Then set up the bank account and number series and issue the first invoice.",
+              "The tax country is chosen during setup and can be changed until the first invoice is issued."
+            ]
+          },
+          {
+            "title": "Limits and billing",
+            "text": [
+              "You can own up to 10 companies. If you need more, add 10 more slots for 99 CZK a month, on any plan. Companies you were invited to don’t count. Each company has its own plan and its own bill; there is no shared subscription for all of them, and documents or contacts can’t be moved from one company to another."
+            ]
           }
         ]
       },

@@ -6709,6 +6709,7 @@
     "stepsTitle": "Hogyan működik",
     "faqTitle": "GYIK",
     "relatedTitle": "További funkciók",
+    "linksTitle": "Kapcsolódó funkciók, kalkulátorok és útmutatók",
     "cta": "Ingyenes fiók létrehozása",
     "ctaNote": "Bankkártya nélkül. Regisztráció után azonnal minden funkció elérhető.",
     "more": "Tudjon meg többet",
@@ -6746,11 +6747,11 @@
         "description": "Exportálja számláit ISDOC formátumba – ez a cseh e-számla szabvány, amelyet a legtöbb könyvelőprogram be tud olvasni.",
         "lead": "Az ISDOC a cseh elektronikus számlaformátum. A könyvelője újragépelés nélkül importálja.",
         "points": [
-          "Bármely számla ISDOC exportja egy kattintással",
-          "Tartalmazza a szállítót, a vevőt, a tételeket, az ÁFA-kulcsokat és a fizetési adatokat",
-          "Hasznos könyvelőknek, nagy ügyfeleknek és közintézményeknek",
-          "PDF és CSV letöltés is elérhető",
-          "UBL 2.1 e-számla fájl (Peppol BIS 3.0) szlovák vevőknek; a 2027-es szlovák kötelezettséghez szükséges Peppol-küldés fejlesztés alatt áll"
+          "ISDOC 6.0.2 letöltés bármely kiállított számlához",
+          "Tartalmazza a szállítót, az ügyfelet, a tételeket, az ÁFA-kulcsokat és a fizetési adatokat",
+          "Igény szerint a számlás e-mailhez csatolva",
+          "PDF-letöltés is elérhető",
+          "UBL 2.1 e-számla fájl (Peppol BIS 3.0), pl. szlovák ügyfeleknek"
         ],
         "steps": [
           "Állítsa ki a számlát a szokásos módon.",
@@ -6760,11 +6761,32 @@
         "faq": [
           {
             "q": "Kinek van szüksége ISDOC-ra?",
-            "a": "Főként könyvelőknek és olyan cégeknek, amelyek automatikusan importálják a számlákat. Egyes közintézmények és nagyvállalatok kifejezetten e-számlát kérnek."
+            "a": "Főleg könyvelőknek és olyan cégeknek, amelyek automatikusan importálják a számlákat. Egyes közintézmények és nagyvállalatok e-számlát követelnek meg."
           },
           {
-            "q": "Az ISDOC kiváltja a PDF-et?",
-            "a": "Nem, kiegészíti. A vevő továbbra is olvasható PDF-et kap, az ISDOC a gépeknek szól."
+            "q": "Az ISDOC helyettesíti a PDF-et?",
+            "a": "Nem, kiegészíti. Az ügyfele továbbra is olvasható PDF-et kap; az ISDOC gépeknek szól."
+          }
+        ],
+        "details": [
+          {
+            "title": "Hogyan kapja meg a fájlt",
+            "text": [
+              "Állítsa ki a számlát, nyissa meg, és válassza az ISDOC lehetőséget a Továbbiak menüben. A fájl a kiállított dokumentum aktuális adataiból készül, ISDOC 6.0.2 verzióban. A piszkozatokhoz nincs ISDOC-fájl, mert még nem véglegesek.",
+              "Ha az ügyfele vagy a könyvelője minden számlához ISDOC-ot kér, kapcsolja be az ISDOC-csatolmányt a Beállítások → Ügyfél e-mailek menüben. Ezután minden számlás e-mail együtt tartalmazza a PDF-et és az .isdoc fájlt."
+            ]
+          },
+          {
+            "title": "UBL és Peppol",
+            "text": [
+              "Az ISDOC mellett számlákhoz és jóváíró számlákhoz letölthet UBL 2.1 fájlt is Peppol BIS 3.0 formátumban. Szlovákia 2027-től tervezi előírni a strukturált e-számlákat, és ott az UBL a használt formátum. Letöltés előtt az alkalmazás ellenőrizheti, hogy a számlán megvan-e minden, ami a Peppolhoz kell. A fájl letöltésre szolgál; az alkalmazás nem küldi el Ön helyett a Peppol-hálózaton."
+            ]
+          },
+          {
+            "title": "Ki használhatja",
+            "text": [
+              "Az ISDOC cseh formátum, és cseh és szlovák cégek számára érhető el; más országok cégei UBL-t kapnak. A letöltések minden csomag részei. Az alkalmazás nem importálja a kapott ISDOC-fájlokat. Ha meg szeretné nézni egy fájl tartalmát, nyissa meg az ingyenes ISDOC-megjelenítőben, amely azt is ellenőrzi, hogy megvannak-e benne a kötelező számlaadatok."
+            ]
           }
         ]
       },
@@ -6801,24 +6823,40 @@
         "description": "A fizetési határidő után udvarias emlékeztetőt küldünk e-mailben a vevőnek. Ön választja meg a gyakoriságot és az emlékeztetők maximális számát.",
         "lead": "Ne Önnek kelljen számon tartania, ki nem fizetett még. Amint egy számla lejár, az emlékeztetők automatikusan kimennek.",
         "points": [
-          "Lejárt számlákhoz automatikus e-mailes emlékeztetők",
+          "A lejárt számlákról automatikus e-mailes emlékeztetők",
           "Beállítható időköz az emlékeztetők között és maximális darabszám",
-          "Minden emlékeztetőben link a számlára QR-fizetéssel",
+          "Minden emlékeztető a számlára mutat, QR-fizetéssel",
           "Az emlékeztetők leállnak, amint a számlát kifizetik"
         ],
         "steps": [
-          "Kapcsolja be az emlékeztetőket a számlabeállításokban, és válasszon időközt.",
-          "A fizetési határidőn túli számla lejártként jelölődik.",
-          "A vevő addig kap emlékeztetőt, amíg nem fizet, vagy el nem éri a korlátot."
+          "Az emlékeztetők alapértelmezetten be vannak kapcsolva; az időközt és a maximumot a Beállítások → Számlák menüben állíthatja be.",
+          "A fizetési határidőn túli számla lejártnak lesz jelölve.",
+          "Az ügyfél addig kap emlékeztetőt, amíg nem fizet, vagy amíg el nem éri a korlátot."
         ],
         "faq": [
           {
-            "q": "Milyen gyakran mennek ki az emlékeztetők?",
-            "a": "Az alapértelmezett időköz 7 nap; ezt és a maximális számot a beállításokban módosíthatja."
+            "q": "Milyen gyakran mennek ki emlékeztetők?",
+            "a": "Alapértelmezetten 7 naponta, legfeljebb 3 alkalommal. Mindkettőt módosíthatja a Beállítások → Számlák menüben."
           },
           {
-            "q": "Küldhetek emlékeztetőt kézzel is?",
-            "a": "Igen, lejárt számlához bármikor küldhet emlékeztetőt."
+            "q": "Küldhetek emlékeztetőt kézzel?",
+            "a": "Igen, a számla részleteiből bármikor, a határidő előtt és a Free csomagban is."
+          }
+        ],
+        "details": [
+          {
+            "title": "Mikor megy ki emlékeztető",
+            "text": [
+              "Az alkalmazás naponta egyszer megkeresi azokat a kiállított számlákat és díjbekérőket, amelyek fizetési határideje lejárt, és még nincsenek teljesen kifizetve. Az első emlékeztető a határidő utáni első futáskor megy ki, a további emlékeztetők a beállított időköz után. Alapértelmezetten az időköz 7 nap, a maximum 3 emlékeztető; az időköz 1 és 60 nap, a maximum 1 és 10 között állítható. Árajánlatok és jóváíró számlák soha nem kapnak emlékeztetőt, ahogy az e-mail-cím nélküli ügyfelek sem.",
+              "Minden emlékeztető a számla nyelvén készül, és feltünteti a hátralékot, a fizetési határidőt, a változó szimbólumot és egy fizetési QR-kódot, az online számlára mutató hivatkozással. A második emlékeztetőtől a megfogalmazás határozottabb. A tárgyat és a szöveget átírhatja a Beállítások → Ügyfél e-mailek menüben, olyan változókkal, mint {reminder_no} vagy {remaining}."
+            ]
+          },
+          {
+            "title": "Csomagok és kézi emlékeztetők",
+            "text": [
+              "Az automatikus emlékeztetők a Start és magasabb csomagok részei. Bármely csomagban, a Free-t is beleértve, kézzel is küldhet emlékeztetőt a számla részleteiből, akár a határidő előtt is. Az alkalmazás értesíti a lejárt számlákról és minden elküldött emlékeztetőről.",
+              "Az emlékeztetők nem számolnak fel késedelmi kamatot vagy díjat, és csak e-mailben mennek ki. Hivatalos levélhez használja az ingyenes fizetési emlékeztető és fizetési felszólítás sablonokat."
+            ]
           }
         ]
       },
@@ -6887,24 +6925,50 @@
         "description": "Mondja tollba a számlát a telefonjába. Az MI a hangüzenetből számlapiszkozatot készít, Önnek csak át kell néznie.",
         "lead": "Úton van, és ki kell számláznia valamit? Küldjön hangüzenetet, és a piszkozat már várja az alkalmazásban.",
         "points": [
-          "Hangüzenetek összekapcsolt Telegram-fiókon keresztül",
-          "Az MI felismeri a vevőt, a tételeket, a mennyiségeket és az árakat",
-          "Piszkozatot hoz létre – semmi nem megy ki az Ön ellenőrzése nélkül",
-          "Cseh és szlovák nyelven működik"
+          "Hangüzenetek egy összekapcsolt Telegram-fiókon keresztül",
+          "Az AI kiszedi az ügyfél nevét, a tételeket, a mennyiségeket és az árakat",
+          "Piszkozat készül – semmi nem kerül kiállításra vagy elküldésre az Ön ellenőrzése nélkül",
+          "Cseh és szlovák beszédre készült"
         ],
         "steps": [
-          "Kapcsolja össze a Telegramot a beállításokban.",
-          "Mondja el, kinek és miért számláz.",
-          "Nézze át a piszkozatot az alkalmazásban, és állítsa ki."
+          "A tulajdonos vagy egy adminisztrátor összekapcsolja a Telegramot a Beállítások → Telegram és WhatsApp menüben.",
+          "Küldjön a botnak hangüzenetet: kinek és miért számláz.",
+          "Nyissa meg a piszkozatot a Számlák között, ellenőrizze az ügyfelet és a tételeket, majd állítsa ki."
         ],
         "faq": [
           {
             "q": "Kimehet számla az ellenőrzésem nélkül?",
-            "a": "Nem. A hangüzenetből mindig csak piszkozat lesz, amelyet Ön hagy jóvá."
+            "a": "Nem. A hangüzenet mindig csak piszkozatot hoz létre, amelyet Ön hagy jóvá."
           },
           {
-            "q": "Hivatalosan kell fogalmaznom?",
-            "a": "Nem, a hétköznapi beszéd is tökéletes."
+            "q": "Hivatalosan kell beszélnem?",
+            "a": "Nem, a hétköznapi beszéd is megfelel."
+          },
+          {
+            "q": "A hangüzenet fogyasztja az AI-kreditjeimet?",
+            "a": "Nem. A Telegramon küldött hangüzenetek nem számítanak bele a csomagja havi AI-kreditjeibe."
+          }
+        ],
+        "details": [
+          {
+            "title": "Mi történik a hangüzenetével",
+            "text": [
+              "A bot letölti a felvételt, szöveggé alakítja, és kiszedi belőle, ami egy számlához kell: az ügyfél nevét, a cégazonosítóját, ha kimondja, a tételeket mennyiséggel és egységárral, az ÁFA-kulcsot, ha említ ilyet, a pénznemet és az esetleges megjegyzést. Ha cégazonosítót mond, az alkalmazás ellenőrzi azt az ARES nyilvántartásban.",
+              "Az eredmény egy piszkozat a számlalistában, ellenőrzésre jelölve, még sorszám nélkül. Ha a cégazonosító nem található a nyilvántartásban, a piszkozat megjelölést kap, hogy alaposabban megnézze. Válassza ki az ügyfelet a névjegyei közül, adja meg a fizetési határidőt, ellenőrizze az összegeket, és állítsa ki a számlát egy kattintással."
+            ]
+          },
+          {
+            "title": "Összekapcsolás és korlátok",
+            "text": [
+              "A Telegramot csak a cég tulajdonosa vagy egy adminisztrátora kapcsolhatja össze. Az alkalmazás egy egyszer használatos kódot mutat, amely 30 percig érvényes; a gomb a kóddal együtt nyitja meg a botot. Az összekapcsolást privát csevegésből végezze. Egy Telegram-fiók egy céghez tartozik, de több kolléga is összekapcsolhatja a saját fiókját ugyanazzal a céggel.",
+              "Egy hangüzenet legfeljebb 10 perces lehet, és egy személy óránként legfeljebb 20 üzenetet küldhet. A hosszabb üzeneteket a bot kihagyja."
+            ]
+          },
+          {
+            "title": "Mit nem csinál",
+            "text": [
+              "A hangcsatorna soha nem állít ki, nem sorszámoz és nem küld el számlát. A kiállítás mindig egy ember kattintása az alkalmazásban. A WhatsApp még nincs bekötve; jelenleg csak a Telegram működik. A bot csehül válaszol. Ha inkább begépelné vagy beillesztené a megrendelés szövegét, használja a számlaűrlapon az AI-alapú számlakitöltést."
+            ]
           }
         ]
       },
@@ -6914,24 +6978,47 @@
         "description": "Rögzítse a beérkező számlákat és kiadásokat egy helyen, és lássa bevételeit, költségeit és becsült nettó nyereségét.",
         "lead": "A költségek a számlák mellé tartoznak. Kövesse őket ugyanabban az alkalmazásban, és lássa vállalkozása valódi eredményét.",
         "points": [
-          "Beérkező számlák és kiadások ÁFÁ-val együtt",
-          "Kategóriák és keresés",
-          "CSV export a könyvelőnek",
-          "Bevételek és kiadások az áttekintésben"
+          "Bejövő számlák és költségek ÁFA-val",
+          "Nyugta fotójának vagy PDF-jének beolvasása és az űrlap kitöltése",
+          "Költségenként legfeljebb 10 csatolmány",
+          "Kategóriák és szűrők",
+          "Bevételek és költségek az irányítópulton"
         ],
         "steps": [
-          "Adjon hozzá egy kiadást szállítóval, összeggel és dátummal.",
-          "Beleszámít az áttekintésekbe és az adóbecslésbe.",
-          "Az időszak végén exportáljon mindent a könyvelőjének."
+          "Adjon hozzá költséget, vagy húzza be a nyugta fotóját vagy PDF-jét.",
+          "Ellenőrizze a kitöltött szállítót, összeget, ÁFA-t és dátumot, majd mentse.",
+          "A költség beleszámít az áttekintésekbe, az adóbecslésbe és az exportokba."
         ],
         "faq": [
           {
-            "q": "A kiadások bekerülnek az ÁFA-bevallásba?",
-            "a": "Igen, az ÁFÁ-s kiadások a cseh ÁFA-bevallás és ellenőrző nyilatkozat exportjába is bekerülnek."
+            "q": "A költségek bekerülnek az ÁFA-bevallásba?",
+            "a": "Igen, az ÁFA-s költségek bekerülnek a cseh és szlovák ÁFA-bevallás és ellenőrző kimutatás fájljaiba."
           },
           {
-            "q": "Exportálhatom a kiadásokat?",
-            "a": "Igen, CSV formátumban."
+            "q": "Exportálhatom a költségeket?",
+            "a": "Igen, CSV-ben, valamint a könyvelőjének szánt Pohoda és Money S3 fájlokban is."
+          }
+        ],
+        "details": [
+          {
+            "title": "Nyugták beolvasása",
+            "text": [
+              "Húzzon be egy fotót vagy PDF-et az új költség űrlapjába. Az alkalmazás először QR-kódot keres a dokumentumon. Ha a QR-kód tartalmazza a számla adatait, az űrlap ebből töltődik ki, AI nélkül. Egyébként az AI olvassa be a fájlt (JPEG, PNG, WebP, GIF vagy PDF, legfeljebb 10 MB), és kitölti a szállítót, a cégazonosítót, az adószámot, a bizonylatszámot, a változó szimbólumot, a dátumokat, a végösszeget, az ÁFA-kulcsot, a pénznemet és a kategóriát. Semmi nem mentődik el, amíg nem ellenőrzi és nem kattint a mentésre.",
+              "Egy AI-beolvasás egy AI-kreditet használ. A Free csomagban havi 5 kredit van, a Startban 30, a Plusban 150, a Businessben 500; sikertelen beolvasásnál a kredit visszajár. Saját AI-kulccsal a beolvasások nem használnak kreditet."
+            ]
+          },
+          {
+            "title": "Mit tartalmaz egy költség",
+            "text": [
+              "Szállító, leírás, összeg egy ÁFA-kulccsal, pénznem, dátum, kategória, bizonylatszám, változó szimbólum, fizetési határidő, és hogy ki van-e fizetve. Tíz kategória van, például anyag, szolgáltatások, szoftver, utazás, üzemanyag vagy bérleti díj. Legfeljebb 10, egyenként 5 MB-os fájlt csatolhat: PDF, kép, CSV, TXT vagy XML. Cseh cégeknél a költséghez belföldi fordított adózás is tartozhat.",
+              "Egy kimenő banki tétel, amely semmihez nincs párosítva, egy kattintással költséggé alakítható; az alkalmazás összekapcsolja a tételt, és a költséget fizetettnek jelöli."
+            ]
+          },
+          {
+            "title": "Hová kerülnek a költségek",
+            "text": [
+              "A költségek megjelennek az irányítópult áttekintéseiben és az adóbecslésben, a költség-CSV-ben, a Pohoda és Money S3 fájlokban bejövő számlaként, valamint a cseh és szlovák ÁFA-fájlokban. A költségek rögzítése minden csomag része. Költségenként egy ÁFA-kulcs; egy két kulcsot tartalmazó nyugtához két költség kell. A kapott ISDOC-fájlokat az alkalmazás nem importálja."
+            ]
           }
         ]
       },
@@ -6942,9 +7029,9 @@
         "lead": "A cseh ÁFA-alanyoknak nem kell számokat gépelniük az űrlapokba. Töltse le az XML-t, és töltse fel az adóportálra.",
         "points": [
           "ÁFA-bevallás (DPHDP3) XML-ben",
-          "Ellenőrző nyilatkozat (DPHKH1) minden bizonylattal",
-          "Összesítő nyilatkozat (DPHSHV) uniós értékesítésekhez",
-          "A fájlokat elfogadja az EPO portál és az adatdoboz (datová schránka)"
+          "Ellenőrző kimutatás (DPHKH1) minden bizonylattal",
+          "Összesítő nyilatkozat (DPHSHV) az EU-n belüli értékesítésekről",
+          "Minden fájl ellenőrzése az adóhatóság aktuális XML-sémája szerint"
         ],
         "steps": [
           "Az időszak során állítsa ki a számlákat és rögzítse a kiadásokat.",
@@ -6954,11 +7041,33 @@
         "faq": [
           {
             "q": "Az alkalmazás beadja helyettem a bevallást?",
-            "a": "Nem. Mi elkészítjük a fájlt, a feltöltést és a beküldést Ön végzi, és a bevallásért is Ön felel."
+            "a": "Nem. Mi elkészítjük a fájlt; Ön tölti fel és nyújtja be, és a bevallásért továbbra is Ön felel."
           },
           {
-            "q": "Nem ÁFA-alanyoknak is szól?",
-            "a": "A nem ÁFA-alanyoknak nincs szükségük ezekre a fájlokra; ők az éves bevétel-kiadás összesítőt használhatják."
+            "q": "Ez nem ÁFA-alanyoknak is szól?",
+            "a": "Az ÁFA-alanynak nem minősülőknek nincs szükségük ezekre a fájlokra; ők az éves bevételi és költségösszesítőt használhatják."
+          }
+        ],
+        "details": [
+          {
+            "title": "Hogyan készíti el a fájlokat",
+            "text": [
+              "Nyissa meg a Beállítások → Könyvelői exportok menüt, válassza a havi vagy negyedéves bevallást és az időszakot, majd töltse le a szükséges fájlt. Az adatok a kiállított számláiból és a rögzített költségeiből származnak. Az ellenőrző kimutatásban a 10 000 CZK feletti bizonylatok egyenként szerepelnek, a kisebbek összesítve. Az összesítő nyilatkozat csak akkor készül el, ha van mit bejelenteni.",
+              "Minden fájlt az adóhatóság által jelenleg közzétett séma szerint ellenőriz az alkalmazás. Ha valami nem stimmel, megmondja, mi az, és figyelmeztet a hiányzó fordított adózási kódokra vagy adószámokra is. Töltse fel a fájlt az EPO portálra, ellenőrizze ott, és nyújtsa be. Az alkalmazás rövid útmutatót mutat az EPO-hoz."
+            ]
+          },
+          {
+            "title": "Szlovákia és azonosított személyek",
+            "text": [
+              "A szlovák cégek a szlovák ÁFA-bevallást, ellenőrző kimutatást és összesítő nyilatkozatot kapják XML-ben az eDane portálhoz. Azonosított személy esetén az alkalmazás elkészíti a havi ÁFA-bevallást, az ellenőrző kimutatást pedig kihagyja, mert azonosított személyek nem nyújtanak be ilyet."
+            ]
+          },
+          {
+            "title": "Csomag és határidők",
+            "text": [
+              "Az ÁFA-fájlok a Plus és magasabb csomagok részei. A Free és Start csomagban egy bevallást letölthet kipróbálásra, a továbbiakat pedig 49 CZK-ért vásárolhatja meg darabonként. A cseh és szlovák ÁFA-alanyok és azonosított személyek néhány nappal a határidő előtt és a határidő napján e-mailben és az alkalmazásban emlékeztetőt kapnak.",
+              "Az alkalmazás semmit nem nyújt be az EPO-ba, az eDane-be vagy adatdobozba. A fájlt Ön tölti fel és nyújtja be, és a bevallásért Ön felel."
+            ]
           }
         ]
       },
@@ -6968,24 +7077,46 @@
         "description": "Exportálja számláit Pohoda vagy Money S3 XML-be, CSV-be Excelhez, és készítsen éves bevétel-kiadás összesítőt.",
         "lead": "A könyvelőjének semmit nem kell újragépelnie. Küldjön olyan fájlt, amelyet a programja be tud olvasni.",
         "points": [
-          "Számlák XML exportja Pohoda és Money S3 programba",
-          "Számlák és kiadások CSV-ben Excelhez vagy más eszközökhöz",
-          "Éves összesítő, a devizás tételek ČNB-árfolyamon átszámítva",
-          "Adatmentés és az összes bizonylat egyszerre letölthető"
+          "Pohoda és Money S3 XML a kiállított számlákkal és költségekkel",
+          "Számla- és költség-CSV Excelhez vagy más eszközökhöz",
+          "Szűrés kiállítási dátum vagy teljesítési dátum, pénznem és dokumentumtípus szerint",
+          "Könyvelő szerepkör saját helyekkel minden csomagban"
         ],
         "steps": [
-          "Nyissa meg az Exportok menüt, és válasszon időszakot.",
-          "Válasszon formátumot – Pohoda XML, Money S3 XML, CSV vagy éves összesítő.",
-          "Küldje el a fájlt a könyvelőjének."
+          "Nyissa meg a Beállítások → Könyvelői exportok menüt, és válasszon egy hónapot vagy időszakot.",
+          "Válasszon formátumot – Pohoda XML, Money S3 XML vagy CSV.",
+          "Küldje el a fájlt a könyvelőjének, vagy hívja meg, hogy maga exportálja."
         ],
         "faq": [
           {
-            "q": "Támogatnak a Pohodán kívül más könyvelőprogramot is?",
-            "a": "A legtöbb program be tudja olvasni a CSV-t vagy az ISDOC-ot. A Pohodához és a Money S3-hoz saját XML formátumukban exportálunk."
+            "q": "A Pohodán kívül más könyvelőprogramot is támogatnak?",
+            "a": "A Money S3 is saját XML-t kap. A legtöbb más program CSV-t importál, és minden számla ISDOC-ként is letölthető."
           },
           {
-            "q": "Hogyan számítják át a devizát?",
-            "a": "Az éves összesítő a devizás számlákat a Cseh Nemzeti Bank árfolyamán számítja át."
+            "q": "Hogyan számítja át a devizákat?",
+            "a": "A cseh cégek kimutatásai a devizás számlákat a Cseh Nemzeti Bank árfolyamán számítják át."
+          }
+        ],
+        "details": [
+          {
+            "title": "Mit tartalmaznak a fájlok",
+            "text": [
+              "A számla-CSV az időszakban kiállított dokumentumokat sorolja fel; datálhatja őket kiállítási vagy teljesítési dátum szerint, és szűrhet pénznemre, nyelvre, ügyfélre, dokumentumtípusra és állapotra. A költség-CSV tartalmazza a dátumot, a szállítót, a cégazonosítót, a bizonylatszámot, a változó szimbólumot, a leírást, a kategóriát, az összeget, az ÁFA-kulcsot, a pénznemet, a fizetési határidőt és a fizetést.",
+              "A Pohoda és Money S3 fájlok XML-ek abban a formátumban, amelyet az adott program importál. Tartalmazzák a kiállított dokumentumokat, valamint a költségeit bejövő számlaként, így a könyvelő egyszerre tölti be a teljes időszakot."
+            ]
+          },
+          {
+            "title": "Csomagok és országok",
+            "text": [
+              "A CSV-fájlok minden csomagban ingyenesek. A Pohoda és Money S3 a Start és magasabb csomagok része; a Free csomagban havonta egy ilyen exportot kap, és vásárolhat még egyet 19 CZK-ért. A Pohoda és Money S3 cseh és szlovák cégeknek szól; a CSV mindenhol működik.",
+              "Fájlok küldése helyett meghívhatja a könyvelőjét a csapatba. Minden csomagban van hely 2 könyvelőnek a benne foglalt felhasználókon felül, és a könyvelő maga futtathatja az exportokat."
+            ]
+          },
+          {
+            "title": "Mit nem csinál",
+            "text": [
+              "Az alkalmazás nem tölti át közvetlenül az adatokat a Pohodába vagy a Moneyba; a fájlt a könyvelő importálja. Az ISDOC számlánként tölthető le, nem egy teljes időszakra. Az adatai teljes másolata a Beállítások → Biztonsági mentések menüben található."
+            ]
           }
         ]
       },
@@ -6995,24 +7126,45 @@
         "description": "Rögzítse a számlához tartozó részbefizetéseket, és mindig lássa, mennyit fizettek már ki, és mennyi van még hátra.",
         "lead": "Nem minden számlát fizetnek ki egyben. Kövesse a részleteket, és tartsa szemmel a hátralékot.",
         "points": [
-          "Több befizetés egy számlához dátummal és összeggel",
-          "Hátralévő összeg a számlán, a listákban és az online linken",
+          "Több befizetés egy számlához, összegként vagy százalékban",
+          "A hátralék a PDF-en, a listákban és az online hivatkozáson",
           "A QR-fizetés csak a hátralékot kéri",
-          "A számla fizetettként jelölődik, amint a teljes összeg beérkezett"
+          "A számla fizetett lesz, amint a teljes összeg beérkezik"
         ],
         "steps": [
-          "Adja hozzá a kapott befizetést a számlához.",
-          "Az alkalmazás újraszámolja a hátralékot.",
-          "Teljes kifizetés után a számla fizetettként jelölődik."
+          "Nyissa meg a számlát, válassza a Megjelölés fizetettként lehetőséget, és adja meg a beérkezett részt.",
+          "Az alkalmazás hozzáadja a korábban fizetetthez, és megmutatja a hátralékot.",
+          "Amint a teljes összeg beérkezik, a számla fizetett lesz."
         ],
         "faq": [
           {
-            "q": "A kivonatokból is párosulnak a részbefizetések?",
-            "a": "Igen, a számla végösszegénél kisebb kivonatbeli befizetés részbefizetésként kerül rögzítésre."
+            "q": "A részfizetéseket a bankkivonatokból is párosítja?",
+            "a": "Az automatikus párosítás csak a hátralékkal egyenlő befizetést párosítja. A kisebb befizetés a bank oldalon vár, és ha kézzel párosítja, részfizetésként rögzül."
           },
           {
-            "q": "Részbefizetés után is mennek az emlékeztetők?",
-            "a": "Igen, a számla a teljes összeg beérkezéséig kifizetetlen marad."
+            "q": "Folytatódnak az emlékeztetők részfizetés után?",
+            "a": "Igen, a számla kifizetetlen marad, amíg a teljes összeg be nem érkezik, és az emlékeztető a hátralékot kéri."
+          }
+        ],
+        "details": [
+          {
+            "title": "Hogyan rögzíthető a részfizetés",
+            "text": [
+              "A számla részleteiben válassza a Megjelölés fizetettként, majd a Részleges fizetés lehetőséget, és adja meg az összeget, vagy ha egyszerűbb, a végösszeg egy százalékát. Az alkalmazás minden befizetést hozzáad az eddig fizetett összeghez. A részben fizetett számla kifizetetlen marad; a számlalistában szűrhet a kifizetetlen, részben fizetett vagy teljesen kifizetett számlákra. Amikor az összeg eléri a végösszeget, a számla magától fizetett állapotba kerül.",
+              "A bankból az automatikus párosítás csak akkor párosít egy befizetést, ha az egyenlő a hátralékkal. A kisebb befizetés a bank oldalon várja Önt; ha kézzel párosítja a számlával, részfizetésként rögzül."
+            ]
+          },
+          {
+            "title": "Hol látszik a hátralék",
+            "text": [
+              "A PDF mutatja, mennyi van még hátra, és a fizetési QR-kód csak ezt az összeget kéri. Az emlékeztetők a hátralékot tüntetik fel, az ügyfélportál mutatja a hátralékot, és az online számlán a kártyás fizetés csak a maradékra szól. Az e-mailek szövegében használhatja a {paid} és {remaining} változót."
+            ]
+          },
+          {
+            "title": "Korlátok",
+            "text": [
+              "Az alkalmazás a kifizetett összeget tárolja, nem az egyes befizetések listáját dátumokkal; minden részfizetés bekerül a naplóba. Ha az ügyfél többet fizet a végösszegnél, a számla fizetett lesz, a többlet pedig sehol nem rögzül, így a visszatérítés vagy a jóváírás az Ön dolga. A részfizetés minden csomagban működik."
+            ]
           }
         ]
       },
@@ -7022,9 +7174,10 @@
         "description": "Kapcsolja össze a számlázást a többi eszközével: REST API kulcsokkal, webhookok Discordhoz, Slackhez és saját rendszereihez, számla RSS-hírcsatorna és fizetési határidők a naptárában.",
         "lead": "Küldjön értesítéseket a csapat chatjébe, a fizetési határidőket pedig a naptárába.",
         "points": [
-          "REST API saját API-kulcsokkal és dokumentációval",
-          "Webhookok, ha egy számlát kifizettek, megnyitottak vagy lejárt – Discord, Slack vagy aláírt JSON",
-          "iCal határidő-naptár Google, Apple és Outlook számára",
+          "REST API saját kulcsokkal: csak olvasás, olvasás és írás, vagy számlakiállítás megrendelésekhez",
+          "Webhookok 13 eseményhez, pl. fizetve, megtekintve vagy lejárt – Discord, Slack vagy aláírt JSON",
+          "MCP-szerver AI-asszisztenseknek, például a Claude-nak vagy a Cursornak",
+          "iCal naptár a fizetési határidőkkel Google-hoz, Apple-höz és Outlookhoz",
           "RSS-hírcsatorna a kiállított számlákról"
         ],
         "steps": [
@@ -7040,6 +7193,29 @@
           {
             "q": "Nyilvános a naptár?",
             "a": "A link titkos tokent tartalmaz, amelyet csak az ismer, akivel megosztja, és bármikor lecserélheti."
+          }
+        ],
+        "details": [
+          {
+            "title": "API-kulcsok és mire képesek",
+            "text": [
+              "A tulajdonos vagy egy adminisztrátor a Beállítások → API-kulcsok menüben hoz létre kulcsot, és kiválasztja a hozzáférését: csak olvasás, olvasás és írás, vagy olvasás, írás és számlakiállítás megrendelésekhez. A teljes kulcs csak egyszer jelenik meg; az alkalmazás csak az ujjlenyomatát tárolja, és bármikor visszavonhatja. Az Authorization fejlécben küldje el Bearer tokenként.",
+              "Egy kulccsal olvashat és létrehozhat számlákat és piszkozatokat, fizetettnek jelölheti őket, használhatja a számlasablonokat, és rögzíthet projekteket és időt. Egy kulcs nem állíthat ki és nem küldhet el számlát, és nem tölthet le PDF-et; az egyetlen kivétel a webáruházi megrendelésekhez tartozó számlák kiállítása, amelyhez külön engedély kell, és amely az Ön által megadott napi korlátokon belül marad. Az ellenőrzésen fennakadt megrendelés piszkozatként mentődik, hogy átnézhesse."
+            ]
+          },
+          {
+            "title": "Webhookok, naptár és RSS",
+            "text": [
+              "A Beállítások → Integrációk menüben legfeljebb 10 webhookot adhat hozzá. Az alkalmazás felismeri a Discord- és Slack-címeket, és nekik megfelelően formázza az üzenetet; más címek az X-Billanta-Signature fejléccel aláírt JSON-t kapnak. Válassza ki az eseményeket, például a számla kifizetését, megtekintését, lejártát, emlékeztető küldését, banki importot vagy ÁFA-határidőt, és küldjön tesztüzenetet. A kézbesítést egyszer kísérli meg, újrapróbálkozás nélkül.",
+              "A naptár- és RSS-címek egy saját titkos tokent tartalmaznak. A naptárban a kifizetetlen számlák és költségek fizetési határideje szerepel, cseh és szlovák cégeknél pedig az adóhatáridők is a következő évre."
+            ]
+          },
+          {
+            "title": "AI-asszisztensek és korlátok",
+            "text": [
+              "Az MCP-szerverrel egy AI-asszisztens olvashatja a számláit, névjegyeit, költségeit és banki tételeit, valamint létrehozhat névjegyeket, költségeket és számlapiszkozatokat. Soha nem állít ki, nem küld el és nem töröl semmit. A beállítás lépései a Beállítások → API-kulcsok menüben találhatók.",
+              "Az API-kulcsok és a webhookok a Start és magasabb csomagok részei. Havi API-kérések: Start 1 000, Plus 10 000, Business 50 000; további 10 000 kérés 49 CZK, és nem jár le. A naptár és az RSS minden csomagban működik."
+            ]
           }
         ]
       },
@@ -7140,11 +7316,11 @@
         "description": "Hívja meg kollégáit és könyvelőjét. Tulajdonos, adminisztrátor, könyvelő és megtekintő szerepkör, területenkénti jogosultságok és több cég egyetlen bejelentkezéssel.",
         "lead": "Mindenki csak azt látja és módosítja, amit kell.",
         "points": [
-          "E-mailes meghívók kollégáknak és külsős könyvelőknek",
+          "E-mailes meghívók kollégáknak és külső könyvelőknek",
           "Tulajdonos, adminisztrátor, könyvelő és megtekintő szerepkör",
-          "Külön jogosultságok a számlákhoz, partnerekhez, kiadásokhoz, bankhoz és kimutatásokhoz",
+          "Olvasási vagy írási jog területenként: számlák, névjegyek, költségek, bank, kimutatások, projektek és ismétlődő számlák",
           "Több cég egyetlen bejelentkezéssel",
-          "Cégbeállítások és API-kulcsok csak tulajdonosoknak és adminisztrátoroknak"
+          "Cégbeállítások és API-kulcsok a tulajdonosoknak és adminisztrátoroknak, hacsak másnak is jogot nem adnak hozzájuk"
         ],
         "steps": [
           "Küldjön meghívót a Beállítások → Csapat alatt.",
@@ -7153,12 +7329,33 @@
         ],
         "faq": [
           {
-            "q": "A könyvelő kaphat csak olvasási jogot?",
-            "a": "Igen. Adjon neki megtekintő szerepkört, vagy a könyvelői szerepkörnél állítson egyes területeket csak olvashatóra."
+            "q": "Lehet a könyvelőnek csak olvasási joga?",
+            "a": "Igen. Adja neki a megtekintő szerepkört, vagy állítsa az egyes területeket csak olvasásra. Vegye figyelembe, hogy a könyvelő szerepkör alapértelmezetten szerkeszthet."
           },
           {
-            "q": "Felhasználónként kell fizetnem?",
-            "a": "Lásd az árak oldalt. A kollégák meghívása az alkalmazás része."
+            "q": "Felhasználónként fizetek?",
+            "a": "Minden csomag tartalmaz bizonyos számú személyt: Free és Start 1, Plus 3, Business 10, plusz bármely csomagban legfeljebb 2 könyvelő. További felhasználók a Plus és Business csomagban vásárolhatók."
+          }
+        ],
+        "details": [
+          {
+            "title": "A négy szerepkör",
+            "text": [
+              "A tulajdonos mindent megtehet, és nem távolítható el. Az adminisztrátor szintén mindent megtehet, beleértve a meghívást és a cégbeállítások módosítását. A könyvelő alapértelmezetten szerkesztheti a számlákat, névjegyeket, költségeket, banki tételeket és exportokat, a beállításokat pedig csak olvashatja. A megtekintő mindent lát, és semmit sem módosít.",
+              "Minden személynél tovább is mehet: minden területre beállíthatja a nincs, olvasás vagy írás jogot, engedélyezhet vagy tilthat egyes műveleteket, például a kiállítást, küldést, sztornózást vagy a költségek jóváhagyását, és korlátozhatja, mely rekordokat lát – az egész céget, mindent, de csak a sajátját szerkesztheti, vagy csak a sajátját. Az olyan kész sablonok, mint a Számlázó, Költségasszisztens vagy Adótanácsadó, ezt kitöltik Ön helyett."
+            ]
+          },
+          {
+            "title": "Hány embert adhat hozzá",
+            "text": [
+              "A személyek száma a csomagtól függ, a tulajdonossal együtt: Free 1, Start 1, Plus 3, Business 10. Minden csomagban ezen felül legfeljebb 2 könyvelőt adhat hozzá. A Plus és Business csomagban további felhasználókat vásárolhat. Alacsonyabb csomagra váltás után senkit sem távolítunk el; az alkalmazás csak az új meghívókat utasítja el."
+            ]
+          },
+          {
+            "title": "Meghívók és biztonság",
+            "text": [
+              "A meghívó 7 napig érvényes. A kolléga látja, melyik céghez és milyen szerepkörbe szól, és ugyanazzal az e-mail-címmel kell bejelentkeznie, amelyre a meghívót küldték. Valakinek a jogosultságai bővítéséhez új megerősítés kell jelszóval, hitelesítőalkalmazás-kóddal vagy passkey-jel. A meghívók és a szerepkörváltozások bekerülnek a naplóba."
+            ]
           }
         ]
       },
@@ -7234,9 +7431,9 @@
         "description": "Egyszerű nyilvános oldal a vállalkozásának: mivel foglalkozik, mennyibe kerül, és hogyan érhető el. Tegye a linket az e-mail-aláírásába, a számlákra vagy a közösségi médiába.",
         "lead": "Névjegykártya a weben, weboldal-készítés nélkül. Kapcsolja be, töltse ki, ossza meg a linket.",
         "points": [
-          "Saját profilcím, akár aldomainnel",
-          "Bemutatkozás, szolgáltatások árakkal és elérhetőségek",
-          "Élő ellenőrzés, hogy a cím szabad-e",
+          "Saját profilcím, azonnali ellenőrzéssel, hogy szabad-e",
+          "Leírás, legfeljebb 12 szolgáltatás árakkal és elérhetőségek",
+          "Választható kapcsolatfelvételi űrlap és piszkozatként érkező megrendelések",
           "A kikapcsolt profil rejtve marad, a beállításai megmaradnak"
         ],
         "steps": [
@@ -7246,12 +7443,28 @@
         ],
         "faq": [
           {
-            "q": "Mi lesz a régi címmel a módosítás után?",
+            "q": "Mi történik a régi címmel a módosítás után?",
             "a": "Megszűnik működni. Ossza meg újra az új címet."
           },
           {
-            "q": "Láthatók a számláim a profilon?",
-            "a": "Nem. A profilon csak az jelenik meg, amit Ön beleír."
+            "q": "Látszanak a számláim a profilon?",
+            "a": "Nem. A profil azt mutatja, amit beleír, és azokat a cégadatokat, amelyeket megjelenítésre kiválaszt. Számlák és bankszámla-adatok soha nincsenek rajta."
+          }
+        ],
+        "details": [
+          {
+            "title": "Mit mutat a profil",
+            "text": [
+              "A profil saját címen érhető el a Billantán, például /p/your-name. A címet a Beállítások → Nyilvános profil menüben választhatja ki: 3–40 karakter, kisbetűk, számjegyek és kötőjelek. Az alkalmazás azonnal ellenőrzi, hogy szabad-e.",
+              "Írjon egy rövid szlogent és egy szöveget a vállalkozásáról, és adjon hozzá legfeljebb 12 szolgáltatást leírással és árral, vagy szövegként („500 CZK-tól”), vagy egységárként. Mellette a profil megjelenítheti a cég nevét, logóját, cégazonosítóját és adószámát, címét, e-mail-címét, weboldalát és telefonszámát. Ön dönti el, melyik adat jelenjen meg; a telefonszám rejtve marad, amíg be nem kapcsolja. A bankszámla-adatok soha nem jelennek meg."
+            ]
+          },
+          {
+            "title": "Kapcsolatfelvételi űrlap és megrendelések",
+            "text": [
+              "Az Árajánlatkérés gomb megnyitja a látogató levelezőjét, az Ön címével kitöltve. Bekapcsolhat egy kapcsolatfelvételi űrlapot is; az üzenetek értesítésként érkeznek az alkalmazásba. Ha a megrendelés be van kapcsolva, a látogató kiválasztja a szolgáltatásait, megadja az adatait (a cégazonosító alapján történő keresés itt is működik), és elküldi a megrendelést. Ez piszkozatként, ellenőrzésre érkezik a számlái közé; semmi nem kerül automatikusan kiállításra vagy elküldésre. Ha előre szeretné a fizetést, a látogató a megrendelés után látja a fizetési adatait QR-kóddal.",
+              "Minden látogató óránként legfeljebb 5 üzenetet vagy megrendelést küldhet. Ha kitölti a tevékenységi kört és a települést, a Billanta cégkatalógusában is megjelenhet. A változások körülbelül egy percen belül látszanak a profilon."
+            ]
           }
         ]
       },
@@ -7291,23 +7504,39 @@
       "templates": {
         "name": "Sablonok és tömeges számlázás",
         "title": "Számlasablonok és tömeges számlázás",
-        "description": "Mentse az ismétlődő számlát sablonként, és állítsa ki egy kattintással, egyenként vagy tömegesen, sok vevőnek egyszerre.",
+        "description": "Mentse el a számlát sablonként, és használja újra egy kattintással, egyenként vagy tömegesen, legfeljebb 200 ügyfélnek.",
         "lead": "Számlázza ki az átalánydíjakat, tagdíjakat vagy bérleti díjakat mindenkinek egyszerre. Minden vevő saját bizonylatot kap.",
         "points": [
-          "Sablon bármely bizonylatból a „Mentés sablonként” funkcióval",
-          "Kész előbeállítások galériája, pl. előlegszámla vagy bérleti díj",
-          "Ugyanannak a sablonnak tömeges kiállítása a kiválasztott vevőknek",
-          "Minden bizonylat saját sorszámot kap a sorszámtartományból"
+          "Sablon bármely dokumentumból a „Mentés sablonként” paranccsal",
+          "Kész minták galériája, pl. előlegszámla vagy bérleti díj",
+          "Egy sablon tömeges számlázása legfeljebb 200 kiválasztott ügyfélnek",
+          "Piszkozatok ellenőrzésre, vagy azonnal kiállítva a saját számsorából vett sorszámmal"
         ],
         "steps": [
-          "Nyisson meg egy számlát, és válassza a Mentés sablonként lehetőséget, vagy válasszon előbeállítást.",
-          "A Tömeges számlázásban válassza ki a sablont és a vevőket.",
-          "A bizonylatok kiállításra kerülnek, és készen állnak a küldésre."
+          "Nyisson meg egy számlát, és válassza a Mentés sablonként lehetőséget, vagy válasszon egy kész mintát.",
+          "A Tömeges számlázásban válassza ki a sablont, az ügyfeleket és a kiállítás dátumát.",
+          "Minden ügyfélhez kap egy piszkozatot, vagy kiállított dokumentumokat, ha bejelöli az Azonnali kiállítás lehetőséget."
         ],
         "faq": [
           {
             "q": "Miben különbözik ez az ismétlődő számláktól?",
-            "a": "Az ismétlődő számla ütemezetten állítja ki magát. A sablont akkor használja, amikor akarja, akár sok vevőnek egyszerre."
+            "a": "Az ismétlődő számla ütemezés szerint magától hoz létre piszkozatot. A sablont akkor használja, amikor szeretné, egy ügyfélnek vagy egyszerre többnek."
+          }
+        ],
+        "details": [
+          {
+            "title": "Mit jegyez meg a sablon",
+            "text": [
+              "A sablon megőrzi a dokumentum típusát (számla, díjbekérő, jóváíró számla vagy árajánlat), az ügyfelet, ha rögzíteni szeretné, a pénznemet, a fizetési határidőt napokban, a fizetési módot, a tételek feletti és alatti szövegeket, valamint legfeljebb 200 tételt mennyiséggel, mértékegységgel, árral, ÁFA-kulccsal és kedvezménnyel. A leggyakrabban használt sablonok állnak elöl.",
+              "A kész minták között van óradíjas munka, havi átalánydíj, áruértékesítés, előlegszámla, árajánlat és bérleti díj. Válasszon egyet, módosítsa, amit kell, és mentse el sajátjaként."
+            ]
+          },
+          {
+            "title": "Tömeges számlázás lépésről lépésre",
+            "text": [
+              "Nyissa meg a Számlák → Tömeges számlázás menüt, válassza ki a sablont, és jelölje be az ügyfeleket a névjegyei közül. Hosszú listáknál a Keresés és az Összes kijelölése segít; egy futtatás legfeljebb 200 ügyfelet kezel. Adjon meg egy közös kiállítási dátumot; a fizetési határidő a kiállítás dátuma plusz a sablon fizetési határideje. Alapértelmezetten minden ügyfél kap egy piszkozatot, amelyet ellenőrizhet és kiállíthat. Ha bejelöli az Azonnali kiállítás lehetőséget, minden dokumentum azonnal kiállításra kerül, és megkapja a következő sorszámot a számsorából.",
+              "Minden ügyfél ugyanazokat a tételeket és összegeket kapja. A tömeges számlázás nem küld e-mailt; a dokumentumokat a számlalistából küldje el, amikor készen áll. A Free csomagban a kiállított dokumentumok beleszámítanak a havi 10 dokumentumos korlátba."
+            ]
           }
         ]
       },
@@ -7343,23 +7572,43 @@
       "bilingual": {
         "name": "Kétnyelvű számlák",
         "title": "Kétnyelvű számlák külföldi vevőknek",
-        "description": "A PDF-számla feliratai két nyelven is megjelenhetnek, pl. „Datum vystavení / Issue date”. 16 nyelv közül választhat, köztük a cseh, a szlovák, az angol és a német.",
+        "description": "A PDF-számla feliratai két nyelven is szerepelhetnek, pl. „Datum vystavení / Issue date”. 18 nyelv közül választhat, köztük a cseh, a szlovák, az angol és a német.",
         "lead": "Külföldi vevője is megérti a számlát, és a hazai könyvelője is.",
         "points": [
-          "A feliratok második nyelve: a 16 bizonylatnyelv bármelyike",
-          "Az egész alkalmazás és az e-mailek három nyelven",
+          "Második feliratnyelv: a 18 dokumentumnyelv bármelyike",
+          "Minden dokumentumtípus: számla, díjbekérő, jóváíró számla és árajánlat",
           "Devizás számlák árfolyam-átszámítással",
-          "Ha a számla már eleve azon a nyelven készül, egynyelvű marad"
+          "Ha a számla már ezen a nyelven készül, egynyelvű marad"
         ],
         "steps": [
-          "A Beállítások → Számlák alatt válassza ki a PDF második nyelvét.",
-          "Állítsa ki a számlát a szokásos módon.",
+          "A Beállítások → Számlák menüben válassza a Kétnyelvű PDF lehetőséget és a második nyelvet.",
+          "Állítsa ki a számlát a szokott módon.",
           "A PDF feliratai mindkét nyelven megjelennek."
         ],
         "faq": [
           {
-            "q": "A tételek szövegét is lefordítják?",
-            "a": "Nem. A bizonylat feliratai kétnyelvűek, a tételeket úgy írja meg, ahogy szüksége van rá."
+            "q": "A tételek szövegét is lefordítja?",
+            "a": "Nem. A dokumentum feliratai kétnyelvűek; a tételeket úgy írja meg, ahogy szüksége van rá."
+          },
+          {
+            "q": "A számlát kísérő e-mail is kétnyelvű?",
+            "a": "Nem. Az e-mail a számla fő nyelvén készül. Az ügyfeleknek küldött e-mailek a 18 dokumentumnyelv bármelyikén lehetnek."
+          }
+        ],
+        "details": [
+          {
+            "title": "Hogyan kapcsolódik össze a két nyelv",
+            "text": [
+              "Minden számlának van egy fő nyelve, amelyet a számlaűrlap Nyelv mezőjében választ ki; a cég alapértelmezett nyelve a számlabeállításokban található. Ha be van kapcsolva a második PDF-nyelv, a PDF minden felirata mindkét változatot mutatja, például „Odběratel / Customer” vagy „Datum splatnosti / Due date”. A két nyelven azonosan írt feliratok csak egyszer jelennek meg.",
+              "A 18 dokumentumnyelv közül bármelyik kettőt kombinálhatja: cseh, szlovák, angol, német, lengyel, francia, spanyol, olasz, holland, portugál, magyar, román, ukrán, bolgár, szlovén, horvát, japán és thai. Ha a számlát közvetlenül a második nyelven állítja ki, a PDF csak ezen az egy nyelven készül, ismételt feliratok nélkül."
+            ]
+          },
+          {
+            "title": "Mi marad egy nyelven",
+            "text": [
+              "Csak a nyomtatott feliratok kétnyelvűek. A tételek leírása és a megjegyzések pontosan úgy maradnak, ahogy megírta őket, ezért külföldi ügyfélnek olyan nyelven írja őket, amelyet megért, vagy mindkét nyelven. A számlát kísérő e-mail, az online számlaoldal és az ISDOC-fájl csak a dokumentum fő nyelvét használja.",
+              "A második nyelv egyetlen beállítás az egész cégre. Ügyfelenként külön második nyelv nincs; egy adott számlánál az űrlapon a fő nyelvet változtatja meg. A beállítás minden csomag része, és a tulajdonosok és adminisztrátorok módosíthatják."
+            ]
           }
         ]
       },
@@ -7369,11 +7618,11 @@
         "description": "Szerkessze a számla- és emlékeztető e-maileket, és illesszen beléjük, valamint a bizonylatok megjegyzéseibe olyan változókat, mint a '{number}', a '{due_date}' vagy saját szöveg.",
         "lead": "Írja meg egyszer a szöveget; a valódi adatok küldéskor töltődnek ki.",
         "points": [
-          "Egyéni szöveg a számla- és emlékeztető e-mailekhez",
+          "Saját szöveg a számlás és az emlékeztető e-mailekhez",
           "Üres mező esetén az alapértelmezett szöveg érvényes",
           "Változók, mint {number}, {due_date}, {vs} vagy {customer}",
-          "Saját változók e-mailekben és megjegyzésekben",
-          "Számértékű változók az egyéni számlamezők képleteiben"
+          "Legfeljebb 30 saját változó az e-mailekben és megjegyzésekben",
+          "Számváltozók az egyéni számlamezők képleteiben"
         ],
         "steps": [
           "A Beállítások → E-mailek a vevőknek alatt szerkessze a szövegeket.",
@@ -7384,6 +7633,27 @@
           {
             "q": "Hol találom a változók listáját?",
             "a": "A Beállítások → Változók alatt, ahol saját változókat is felvehet."
+          }
+        ],
+        "details": [
+          {
+            "title": "Mit állíthat be",
+            "text": [
+              "A Beállítások → Ügyfél e-mailek menüben megadhatja az ügyfelei által látott feladónevet, a válaszcímet (alapértelmezetten a cége e-mail-címe), és azt, hogy kér-e titkos másolatot minden e-mailről. Ezután szerkesztheti a számlás és az emlékeztető e-mail tárgyát és szövegét, a közös aláírást és a gomb színét. Az előnézet mutatja az eredményt.",
+              "Az e-mailek a Billanta küldőcíméről mennek ki az Ön nevével és válaszcímével, nem a saját levelezőszerveréről. A PDF alapértelmezetten csatolva van; cseh és szlovák cégek az ISDOC-fájlt is csatolhatják, valamint bármely fájlt, amelyet a számlán küldésre jelöltek. Az e-mailben szerepel az összeg, a fizetési határidő, a változó szimbólum, egy fizetési QR-kód és egy hivatkozás az online számlára."
+            ]
+          },
+          {
+            "title": "Változók",
+            "text": [
+              "A beépített változók között van {number}, {amount}, {remaining}, {due_date}, {issue_date}, {vs}, {customer}, {link}, {company}, {iban}, {year} és {reminder_no}; a teljes lista a Beállítások → Változók menüben található. Legfeljebb 30 sajátot adhat hozzá, például egy szerződésszámot, és használhatja őket az e-mailek szövegében, az aláírásban és a tételek feletti és alatti megjegyzésekben. Az alkalmazás által nem ismert változó úgy marad a szövegben, ahogy beírta."
+            ]
+          },
+          {
+            "title": "Jó tudni",
+            "text": [
+              "Az e-mail a számla nyelvét követi, de a saját szövege egyetlen változat, amely minden nyelvhez ugyanaz. Az emlékeztető e-mailekhez nincs csatolmány, csak a számlára mutató hivatkozás. Az alkalmazás rögzíti, hogy az e-mail kézbesítve lett-e vagy visszapattant, és szól, amikor az ügyfél megnyitja az online számlát; az e-mailek megnyitását nem követi. Az e-mail-beállítások minden csomagban elérhetők."
+            ]
           }
         ]
       },
@@ -7495,29 +7765,51 @@
         "description": "Számlázzon a cége és egyéni vállalkozása nevében is egyetlen fiókból. Minden cégnek saját bizonylatai, sorszámtartományai, csapata és beállításai vannak, egy kattintásnyira egymástól.",
         "lead": "Egy bejelentkezés, cégenként külön nyilvántartás.",
         "points": [
-          "Cég hozzáadása a Beállítások → Cégeim alatt",
-          "Váltás a cégek között az avatárja alatti menüből",
-          "Az adatok, sorszámtartományok, bank és mentések elkülönítve maradnak",
+          "Cég hozzáadása a Beállítások → Vállalkozásaim menüben",
+          "Cégváltás a profilképe alatti menüből",
+          "Az adatok, számsorok, bank és biztonsági mentések külön maradnak",
           "Minden cégben más szerepkör, pl. itt tulajdonos, ott könyvelő",
-          "A könyvelők több ügyfelet is kiszolgálhatnak további fiókok nélkül"
+          "A könyvelők több ügyfelet szolgálhatnak ki külön fiókok nélkül"
         ],
         "steps": [
-          "Nyissa meg a Beállítások → Cégeim menüt.",
+          "Nyissa meg a Beállítások → Vállalkozásaim menüt, vagy a profilkép menüjében a Vállalkozás hozzáadása pontot.",
           "Adja meg az új cég nevét, és fogadja el a feltételeket.",
-          "Töltse ki a cég adatait, és kezdjen számlázni."
+          "Töltse ki a cégadatokat, és kezdjen számlázni."
         ],
         "faq": [
           {
-            "q": "Minden cégért külön kell fizetni?",
-            "a": "Minden cégnek saját csomagja van. Mindegyiknél használhatja az ingyenes csomagot."
+            "q": "Minden cég külön fizet?",
+            "a": "Igen, minden cégnek saját csomagja van, és mindegyiknél használhatja az ingyenes csomagot. A fizetős csomag ingyenes próbaidőszakát általában személyenként egyszer kínáljuk, így a második saját cége rendszerint a Free csomaggal indul."
           },
           {
-            "q": "Áthelyezhetek bizonylatokat a cégek között?",
-            "a": "Nem, egy bizonylat mindig egy céghez tartozik. Minden cégnek saját partnerlistája is van."
+            "q": "Átvihetek dokumentumokat a cégek között?",
+            "a": "Nem, egy dokumentum mindig egy céghez tartozik. Minden cégnek saját névjegylistája is van."
           },
           {
             "q": "Hány cégem lehet?",
-            "a": "Tulajdonosként legfeljebb 10. További cégekbe bárki meghívhatja a csapatán keresztül."
+            "a": "Tulajdonosként legfeljebb 10, és minden céghely-bővítménnyel további 10. Bárki meghívhatja további cégekbe a saját csapatán keresztül."
+          }
+        ],
+        "details": [
+          {
+            "title": "Hogyan maradnak elkülönítve a cégek",
+            "text": [
+              "Minden cégnek saját számlái, névjegyei, költségei, számsorai, bankszámlái, beállításai, csapata és csomagja van. Az elkülönítést maga az adatbázis biztosítja: amíg egy cégben dolgozik, az alkalmazás csak annak a cégnek az adatait olvashatja és írhatja. A váltás egy kattintás a profilkép menüjében vagy a Beállítások → Vállalkozásaim menüben, és az alkalmazás megjegyzi, melyik cég volt nyitva.",
+              "A szerepköre cégenként eltérhet. Lehet tulajdonosa az egyéni vállalkozásának, adminisztrátor egy barátja cégében és könyvelő több ügyfélnél, mindezt egyetlen e-mail-címmel és jelszóval."
+            ]
+          },
+          {
+            "title": "Cég hozzáadása lépésről lépésre",
+            "text": [
+              "Lépjen a Beállítások → Vállalkozásaim menübe, adja meg a nevet az Újabb vállalkozás hozzáadása résznél, fogadja el a feltételeket, és kattintson a Cég létrehozása gombra. Ön lesz a tulajdonosa, és a Cégadatok oldalra kerül. Adja meg a cégazonosítót, és az alkalmazás kitölti a nevet és a címet a cégnyilvántartásból. Ezután állítsa be a bankszámlát és a számsorokat, és állítsa ki az első számlát.",
+              "Az adózási országot a beállításkor kell kiválasztani, és az első számla kiállításáig módosítható."
+            ]
+          },
+          {
+            "title": "Korlátok és számlázás",
+            "text": [
+              "Legfeljebb 10 cég tulajdonosa lehet. Ha többre van szüksége, további 10 helyet adhat hozzá havi 99 CZK-ért, bármely csomagban. Azok a cégek, amelyekbe meghívták, nem számítanak bele. Minden cégnek saját csomagja és saját számlája van; nincs közös előfizetés mindegyikre, és dokumentumokat vagy névjegyeket nem lehet átvinni egyik cégből a másikba."
+            ]
           }
         ]
       },

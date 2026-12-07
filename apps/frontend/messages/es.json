@@ -6709,6 +6709,7 @@
     "stepsTitle": "Cómo funciona",
     "faqTitle": "Preguntas frecuentes",
     "relatedTitle": "Más funciones",
+    "linksTitle": "Funciones, calculadoras y guías relacionadas",
     "cta": "Crear una cuenta gratuita",
     "ctaNote": "Sin tarjeta de crédito. Todas las funciones están disponibles nada más registrarse.",
     "more": "Más información",
@@ -6746,11 +6747,11 @@
         "description": "Exporte facturas en ISDOC, el estándar checo de factura electrónica que la mayoría de los programas de contabilidad pueden importar.",
         "lead": "ISDOC es el formato checo de factura electrónica. Su asesor lo importa sin tener que volver a teclear nada.",
         "points": [
-          "Exportación a ISDOC de cualquier factura con un solo clic",
-          "Incluye proveedor, cliente, líneas, tipos de IVA y datos de pago",
-          "Útil para asesores, grandes clientes y organismos públicos",
-          "También puede descargar en PDF y CSV",
-          "Archivo de factura electrónica UBL 2.1 (Peppol BIS 3.0) para clientes eslovacos; el envío por Peppol para la obligación eslovaca de 2027 está en desarrollo"
+          "Descarga en ISDOC 6.0.2 de cualquier factura emitida",
+          "Incluye proveedor, cliente, conceptos, tipos de IVA y datos de pago",
+          "Se puede adjuntar al correo de la factura",
+          "También se puede descargar el PDF",
+          "Archivo de factura electrónica UBL 2.1 (Peppol BIS 3.0), p. ej. para clientes eslovacos"
         ],
         "steps": [
           "Emita una factura como de costumbre.",
@@ -6760,11 +6761,32 @@
         "faq": [
           {
             "q": "¿Quién necesita ISDOC?",
-            "a": "Sobre todo los asesores y las empresas que importan facturas de forma automática. Algunos organismos públicos y grandes empresas exigen facturas electrónicas."
+            "a": "Sobre todo los contables y las empresas que importan facturas de forma automática. Algunos organismos públicos y grandes empresas exigen facturas electrónicas."
           },
           {
-            "q": "¿ISDOC sustituye al PDF?",
-            "a": "No, lo complementa. Su cliente sigue recibiendo un PDF legible; ISDOC es para las máquinas."
+            "q": "¿El ISDOC sustituye al PDF?",
+            "a": "No, lo complementa. Tu cliente sigue recibiendo un PDF legible; el ISDOC es para las máquinas."
+          }
+        ],
+        "details": [
+          {
+            "title": "Cómo obtienes el archivo",
+            "text": [
+              "Emite la factura, ábrela y elige ISDOC en el menú Más. El archivo se genera a partir de los datos actuales del documento emitido, en la versión 6.0.2 de ISDOC. Los borradores no tienen archivo ISDOC, porque todavía no son definitivos.",
+              "Si tu cliente o su contable quiere el ISDOC con cada factura, activa el adjunto ISDOC en Ajustes → Correos a clientes. Así cada correo de factura lleva juntos el PDF y el archivo .isdoc."
+            ]
+          },
+          {
+            "title": "UBL y Peppol",
+            "text": [
+              "Además del ISDOC puedes descargar un archivo UBL 2.1 en formato Peppol BIS 3.0 para facturas y facturas rectificativas. Eslovaquia prevé exigir facturas electrónicas estructuradas a partir de 2027, y UBL es el formato que se usa allí. Antes de descargarlo, la aplicación puede comprobar si la factura tiene todo lo que necesita Peppol. El archivo es una descarga; la aplicación no lo envía por ti a través de la red Peppol."
+            ]
+          },
+          {
+            "title": "Quién puede usarlo",
+            "text": [
+              "ISDOC es un formato checo y se ofrece a las empresas checas y eslovacas; las empresas de otros países reciben UBL. Las descargas están incluidas en todos los planes. La aplicación no importa los archivos ISDOC que recibes. Para ver el contenido de uno, ábrelo en el visor gratuito de ISDOC, que además lo comprueba frente a los datos obligatorios de una factura."
+            ]
           }
         ]
       },
@@ -6801,24 +6823,40 @@
         "description": "Tras la fecha de vencimiento enviamos a su cliente un recordatorio cortés por correo electrónico. Usted elige el intervalo y el número máximo de recordatorios.",
         "lead": "Olvídese de vigilar quién no ha pagado. Los recordatorios se envían automáticamente en cuanto una factura vence.",
         "points": [
-          "Los recordatorios de facturas vencidas se envían automáticamente por correo electrónico",
+          "Los recordatorios de facturas vencidas se envían por correo automáticamente",
           "Intervalo entre recordatorios y número máximo configurables",
           "Cada recordatorio enlaza a la factura con su pago por QR",
-          "Los recordatorios se detienen en cuanto se paga la factura"
+          "Los recordatorios se detienen en cuanto la factura está pagada"
         ],
         "steps": [
-          "Active los recordatorios en los ajustes de facturas y elija un intervalo.",
-          "Una factura que supera su fecha de vencimiento se marca como vencida.",
-          "Su cliente recibe recordatorios hasta que paga o se alcanza el límite."
+          "Los recordatorios están activados por defecto; ajusta el intervalo y el máximo en Ajustes → Facturas.",
+          "Una factura que pasa su fecha de vencimiento se marca como vencida.",
+          "Tu cliente recibe recordatorios hasta que paga o se alcanza el límite."
         ],
         "faq": [
           {
             "q": "¿Con qué frecuencia se envían los recordatorios?",
-            "a": "El intervalo predeterminado es de 7 días; puede cambiarlo, junto con el número máximo, en los ajustes."
+            "a": "Por defecto cada 7 días, como máximo 3 veces. Puedes cambiar las dos cosas en Ajustes → Facturas."
           },
           {
-            "q": "¿Puedo enviar un recordatorio manualmente?",
-            "a": "Sí, puede enviar un recordatorio de una factura vencida en cualquier momento."
+            "q": "¿Puedo enviar un recordatorio a mano?",
+            "a": "Sí, desde el detalle de la factura en cualquier momento, también antes del vencimiento y en el plan Free."
+          }
+        ],
+        "details": [
+          {
+            "title": "Cuándo sale un recordatorio",
+            "text": [
+              "Una vez al día la aplicación busca facturas y proformas emitidas que han pasado su fecha de vencimiento y aún no están pagadas del todo. El primer recordatorio sale en la primera ejecución después del vencimiento, y los siguientes tras el intervalo que hayas fijado. Por defecto el intervalo es de 7 días y el máximo de 3 recordatorios; puedes fijar el intervalo entre 1 y 60 días y el máximo entre 1 y 10. Los presupuestos y las facturas rectificativas nunca reciben recordatorios, ni tampoco los clientes sin dirección de correo.",
+              "Cada recordatorio está en el idioma de la factura e indica el importe pendiente, la fecha de vencimiento, el símbolo variable y un código QR de pago, con un enlace a la factura en línea. A partir del segundo recordatorio el tono es más firme. Puedes reescribir el asunto y el texto en Ajustes → Correos a clientes, con variables como {reminder_no} o {remaining}."
+            ]
+          },
+          {
+            "title": "Planes y recordatorios manuales",
+            "text": [
+              "Los recordatorios automáticos están incluidos en el plan Start y superiores. En cualquier plan, también en Free, puedes enviar un recordatorio a mano desde el detalle de la factura, incluso antes del vencimiento. La aplicación te avisa de las facturas vencidas y de cada recordatorio enviado.",
+              "Los recordatorios no añaden intereses de demora ni recargos y se envían solo por correo. Para una carta formal, usa las plantillas gratuitas de recordatorio y de requerimiento de pago."
+            ]
           }
         ]
       },
@@ -6888,23 +6926,49 @@
         "lead": "¿Está fuera y necesita facturar a alguien? Envíe un mensaje de voz y el borrador le estará esperando en la aplicación.",
         "points": [
           "Mensajes de voz a través de una cuenta de Telegram vinculada",
-          "La IA identifica el cliente, los conceptos, las cantidades y los precios",
-          "Crea un borrador: no se envía nada sin su revisión",
-          "Funciona en checo y en eslovaco"
+          "La IA extrae el nombre del cliente, los conceptos, las cantidades y los precios",
+          "Crea un borrador – nada se emite ni se envía sin tu revisión",
+          "Pensado para el checo y el eslovaco hablados"
         ],
         "steps": [
-          "Vincule su Telegram en los ajustes.",
-          "Diga a quién factura y por qué concepto.",
-          "Revise el borrador en la aplicación y emítalo."
+          "Un propietario o administrador vincula Telegram en Ajustes → Telegram y WhatsApp.",
+          "Envía al bot un mensaje de voz: a quién facturas y por qué.",
+          "Abre el borrador en Facturas, revisa el cliente y los conceptos, y emítelo."
         ],
         "faq": [
           {
-            "q": "¿Se enviará alguna factura sin mi revisión?",
-            "a": "No. Un mensaje de voz solo crea un borrador que usted confirma."
+            "q": "¿Saldrá una factura sin que yo la revise?",
+            "a": "No. Un mensaje de voz solo crea un borrador que tú confirmas."
           },
           {
             "q": "¿Tengo que hablar de forma formal?",
-            "a": "No, basta con hablar con normalidad."
+            "a": "No, basta con hablar como siempre."
+          },
+          {
+            "q": "¿Un mensaje de voz gasta mis créditos de IA?",
+            "a": "No. Los mensajes de voz enviados por Telegram no cuentan para los créditos de IA mensuales de tu plan."
+          }
+        ],
+        "details": [
+          {
+            "title": "Qué pasa con tu mensaje de voz",
+            "text": [
+              "El bot descarga la grabación, la convierte en texto y extrae lo que necesita una factura: el nombre del cliente, su número de identificación de empresa si lo dices, los conceptos con cantidad y precio unitario, el tipo de IVA si lo mencionas, la moneda y cualquier nota. Cuando dices un número de identificación de empresa, la aplicación lo comprueba en el registro ARES.",
+              "El resultado es un borrador en tu lista de facturas, marcado para revisión y todavía sin número. Si el número de identificación no aparece en el registro, el borrador queda señalado para que lo mires con más atención. Elige el cliente de tus contactos, añade la fecha de vencimiento, revisa los importes y emite la factura con un clic."
+            ]
+          },
+          {
+            "title": "Vinculación y límites",
+            "text": [
+              "Solo el propietario o un administrador de la empresa puede vincular Telegram. La aplicación muestra un código de un solo uso válido durante 30 minutos; el botón abre el bot con el código ya escrito. Vincúlalo desde un chat privado. Una cuenta de Telegram pertenece a una sola empresa, pero varios compañeros pueden vincular cada uno su propia cuenta a la misma empresa.",
+              "Un mensaje de voz puede durar hasta 10 minutos, y cada persona puede enviar hasta 20 mensajes por hora. Los mensajes más largos se ignoran."
+            ]
+          },
+          {
+            "title": "Lo que no hace",
+            "text": [
+              "El canal de voz nunca emite, numera ni envía una factura. La emisión siempre es un clic de una persona en la aplicación. WhatsApp aún no está conectado; hoy solo funciona Telegram. El bot responde en checo. Si prefieres escribir o pegar el texto del pedido, usa el rellenado de facturas con IA en el formulario de la factura."
+            ]
           }
         ]
       },
@@ -6914,24 +6978,47 @@
         "description": "Registre las facturas recibidas y los gastos en un solo lugar y vea sus ingresos, costes y beneficio neto estimado.",
         "lead": "Los gastos van junto a las facturas. Contrólelos en la misma aplicación y conozca el resultado real de su negocio.",
         "points": [
-          "Facturas recibidas y gastos con IVA incluido",
-          "Categorías y búsqueda",
-          "Exportación a CSV para su asesor",
+          "Facturas recibidas y gastos con IVA",
+          "Lee una foto o un PDF del recibo y rellena el formulario",
+          "Hasta 10 adjuntos por gasto",
+          "Categorías y filtros",
           "Ingresos frente a gastos en el panel"
         ],
         "steps": [
-          "Añada un gasto con el proveedor, el importe y la fecha.",
-          "Se tiene en cuenta en sus resúmenes y en la estimación de impuestos.",
-          "Al cierre del periodo, exporte todo para su asesor."
+          "Añade un gasto o suelta una foto o un PDF del recibo.",
+          "Revisa el proveedor, el importe, el IVA y la fecha rellenados, y guarda.",
+          "Cuenta para tus resúmenes, la estimación de impuestos y las exportaciones."
         ],
         "faq": [
           {
-            "q": "¿Los gastos se incluyen en la declaración de IVA?",
-            "a": "Sí, los gastos con IVA se incluyen en las exportaciones de la declaración de IVA checa y del informe de control."
+            "q": "¿Los gastos entran en la declaración de IVA?",
+            "a": "Sí, los gastos con IVA alimentan los archivos checos y eslovacos de la declaración de IVA y de la declaración de control."
           },
           {
             "q": "¿Puedo exportar los gastos?",
-            "a": "Sí, en CSV."
+            "a": "Sí, en CSV, y también en los archivos de Pohoda y Money S3 para tu contable."
+          }
+        ],
+        "details": [
+          {
+            "title": "Lectura de recibos",
+            "text": [
+              "Suelta una foto o un PDF en el formulario de nuevo gasto. La aplicación busca primero un código QR en el documento. Si el código QR contiene los datos de la factura, el formulario se rellena a partir de él, sin IA. Si no, la IA lee el archivo (JPEG, PNG, WebP, GIF o PDF de hasta 10 MB) y rellena el proveedor, el número de identificación de empresa, el NIF-IVA, el número de documento, el símbolo variable, las fechas, el total, el tipo de IVA, la moneda y la categoría. No se guarda nada hasta que lo revisas y haces clic en guardar.",
+              "Cada lectura con IA usa un crédito de IA. Free tiene 5 créditos al mes, Start 30, Plus 150 y Business 500; si una lectura falla, se devuelve el crédito. Con tu propia clave de IA las lecturas no gastan créditos."
+            ]
+          },
+          {
+            "title": "Qué contiene un gasto",
+            "text": [
+              "Proveedor, descripción, importe con un tipo de IVA, moneda, fecha, categoría, número de documento, símbolo variable, fecha de vencimiento y si está pagado. Hay diez categorías, como material, servicios, software, viajes, combustible o alquiler. Puedes adjuntar hasta 10 archivos de 5 MB cada uno: PDF, imágenes, CSV, TXT o XML. En las empresas checas un gasto puede llevar inversión del sujeto pasivo nacional.",
+              "Un pago bancario saliente que no esté asociado a nada puede convertirse en gasto con un clic; la aplicación vincula el pago y marca el gasto como pagado."
+            ]
+          },
+          {
+            "title": "Adónde van los gastos",
+            "text": [
+              "Los gastos aparecen en los resúmenes del panel y en la estimación de impuestos, en el CSV de gastos, en los archivos de Pohoda y Money S3 como facturas recibidas, y en los archivos de IVA checos y eslovacos. El registro de gastos está incluido en todos los planes. Un tipo de IVA por gasto; un recibo con dos tipos necesita dos gastos. Los archivos ISDOC recibidos no se importan."
+            ]
           }
         ]
       },
@@ -6942,9 +7029,9 @@
         "lead": "Los sujetos pasivos de IVA checos no tienen que copiar cifras en formularios. Descargue el XML y súbalo al portal tributario.",
         "points": [
           "Declaración de IVA (DPHDP3) en XML",
-          "Informe de control (DPHKH1) con todos los documentos",
+          "Declaración de control (DPHKH1) con cada documento",
           "Declaración recapitulativa (DPHSHV) para entregas en la UE",
-          "El portal EPO y el buzón de datos aceptan los archivos"
+          "Cada archivo se comprueba con el esquema XML vigente de la administración tributaria"
         ],
         "steps": [
           "Emita facturas y registre gastos durante el periodo.",
@@ -6954,11 +7041,33 @@
         "faq": [
           {
             "q": "¿La aplicación presentará la declaración por mí?",
-            "a": "No. Nosotros preparamos el archivo; usted lo sube y lo presenta, y sigue siendo responsable de la declaración."
+            "a": "No. Nosotros preparamos el archivo; tú lo subes y lo presentas y sigues siendo responsable de la declaración."
           },
           {
-            "q": "¿Sirve también para quienes no están dados de alta en el IVA?",
-            "a": "Quienes no son sujetos pasivos de IVA no necesitan estos archivos; pueden usar el resumen anual de ingresos y gastos."
+            "q": "¿Sirve también para quienes no pagan IVA?",
+            "a": "Quienes no pagan IVA no necesitan estos archivos; pueden usar el resumen anual de ingresos y gastos."
+          }
+        ],
+        "details": [
+          {
+            "title": "Cómo preparas los archivos",
+            "text": [
+              "Abre Ajustes → Exportaciones para el contable, elige declaración mensual o trimestral y el periodo, y descarga el archivo que necesites. Los datos salen de las facturas que has emitido y de los gastos que has registrado. En la declaración de control, los documentos de más de 10.000 CZK aparecen uno por uno y los menores se suman. La declaración recapitulativa solo se crea cuando hay algo que declarar.",
+              "Cada archivo se comprueba con el esquema que publica en ese momento la administración tributaria. Si algo no encaja, la aplicación te dice qué es, y también avisa si faltan códigos de inversión del sujeto pasivo o números de IVA. Sube el archivo al portal EPO, revísalo allí y preséntalo. La aplicación muestra una guía breve para EPO."
+            ]
+          },
+          {
+            "title": "Eslovaquia y personas identificadas",
+            "text": [
+              "Las empresas eslovacas reciben la declaración de IVA, la declaración de control y la declaración recapitulativa eslovacas en XML para el portal eDane. Para una persona identificada, la aplicación prepara la declaración mensual de IVA y deja fuera la declaración de control, que las personas identificadas no presentan."
+            ]
+          },
+          {
+            "title": "Plan y plazos",
+            "text": [
+              "Los archivos de IVA están incluidos en el plan Plus y superiores. En Free y Start puedes descargar una declaración para probarlo y comprar las siguientes por 49 CZK cada una. Los contribuyentes de IVA y las personas identificadas checos y eslovacos reciben un aviso por correo y en la aplicación unos días antes del plazo y el mismo día.",
+              "La aplicación no presenta nada en EPO, eDane ni en un buzón de datos. Tú subes y presentas el archivo, y sigues siendo responsable de la declaración."
+            ]
           }
         ]
       },
@@ -6968,24 +7077,46 @@
         "description": "Exporte facturas en XML de Pohoda o Money S3, en CSV para Excel y como resumen anual de ingresos y gastos.",
         "lead": "Su asesor no tiene que volver a teclear nada. Envíele un archivo que su programa pueda importar.",
         "points": [
-          "Exportación de facturas en XML para Pohoda y Money S3",
-          "CSV de facturas y gastos para Excel u otras herramientas",
-          "Resumen anual con las monedas extranjeras convertidas al tipo de cambio del ČNB",
-          "Copias de seguridad de los datos y descarga de todos los documentos de una vez"
+          "XML de Pohoda y Money S3 con facturas emitidas y gastos",
+          "CSV de facturas y de gastos para Excel u otras herramientas",
+          "Filtro por fecha de emisión o fecha de devengo, moneda y tipo de documento",
+          "Rol de contable con plazas propias en todos los planes"
         ],
         "steps": [
-          "Abra Exportaciones y elija un periodo.",
-          "Elija un formato: XML de Pohoda, XML de Money S3, CSV o resumen anual.",
-          "Envíe el archivo a su asesor."
+          "Abre Ajustes → Exportaciones para el contable y elige un mes o un rango de fechas.",
+          "Elige un formato – Pohoda XML, Money S3 XML o CSV.",
+          "Envía el archivo a tu contable o invítale a exportarlo él mismo."
         ],
         "faq": [
           {
-            "q": "¿Es compatible con otros programas de contabilidad además de Pohoda?",
-            "a": "La mayoría de los programas importan CSV o ISDOC. Para Pohoda y Money S3 exportamos sus propios formatos XML."
+            "q": "¿Admitís otros programas de contabilidad además de Pohoda?",
+            "a": "Money S3 también tiene su propio XML. La mayoría de los demás programas importan CSV, y cada factura se puede descargar también como ISDOC."
           },
           {
             "q": "¿Cómo se convierten las monedas extranjeras?",
-            "a": "El resumen anual convierte las facturas en moneda extranjera al tipo de cambio del Banco Nacional Checo."
+            "a": "Los informes de las empresas checas convierten las facturas en moneda extranjera al tipo de cambio del Banco Nacional Checo."
+          }
+        ],
+        "details": [
+          {
+            "title": "Qué contiene cada archivo",
+            "text": [
+              "El CSV de facturas lista los documentos emitidos del periodo; puedes fecharlos por fecha de emisión o fecha de devengo y filtrar por moneda, idioma, cliente, tipo de documento y estado. El CSV de gastos tiene fecha, proveedor, número de identificación de empresa, número de documento, símbolo variable, descripción, categoría, importe, tipo de IVA, moneda, fecha de vencimiento y pago.",
+              "Los archivos de Pohoda y Money S3 son XML en el formato que importa cada programa. Contienen los documentos emitidos y también tus gastos como facturas recibidas, así que tu contable carga todo el periodo de una vez."
+            ]
+          },
+          {
+            "title": "Planes y países",
+            "text": [
+              "Los archivos CSV son gratuitos en todos los planes. Pohoda y Money S3 están incluidos en el plan Start y superiores; en Free tienes una exportación de este tipo al mes y puedes comprar otra por 19 CZK. Pohoda y Money S3 son para empresas checas y eslovacas; el CSV funciona en todas partes.",
+              "En lugar de enviar archivos puedes invitar a tu contable al equipo. Todos los planes tienen sitio para 2 contables además de los usuarios que incluyen, y el contable puede hacer las exportaciones él mismo."
+            ]
+          },
+          {
+            "title": "Lo que no hace",
+            "text": [
+              "La aplicación no envía datos a Pohoda ni a Money; tu contable importa el archivo. El ISDOC se descarga por factura, no para un periodo completo. Una copia completa de tus datos está en Ajustes → Copias de seguridad."
+            ]
           }
         ]
       },
@@ -6995,24 +7126,45 @@
         "description": "Registre pagos parciales de una factura y vea siempre cuánto se ha pagado y cuánto queda.",
         "lead": "No todas las facturas se pagan de una vez. Controle los plazos y no pierda de vista el saldo pendiente.",
         "points": [
-          "Varios pagos por factura, con fecha e importe",
-          "Saldo pendiente en la factura, en los listados y en el enlace online",
-          "El pago por QR solo solicita el saldo pendiente",
-          "La factura se marca como pagada cuando se recibe el importe completo"
+          "Varios pagos por factura, como importe o como porcentaje",
+          "Saldo pendiente en el PDF, en las listas y en el enlace en línea",
+          "El pago por QR pide solo el saldo pendiente",
+          "La factura se marca como pagada cuando entra el importe completo"
         ],
         "steps": [
-          "Añada a la factura un pago recibido.",
-          "La aplicación recalcula el saldo pendiente.",
-          "Una vez pagada por completo, la factura se marca como pagada."
+          "Abre la factura, elige Marcar como pagada e introduce la parte que ha entrado.",
+          "La aplicación la suma a lo pagado antes y muestra el saldo pendiente.",
+          "Cuando entra el importe completo, la factura se marca como pagada."
         ],
         "faq": [
           {
-            "q": "¿Los pagos parciales también se concilian desde los extractos?",
-            "a": "Sí, un pago del extracto inferior al total de la factura se registra como pago parcial."
+            "q": "¿Los pagos parciales también se emparejan desde los extractos?",
+            "a": "El emparejamiento automático solo asocia un pago igual al importe pendiente. Un pago menor espera en la página del banco, y cuando lo asocias a mano se registra como pago parcial."
           },
           {
-            "q": "¿Siguen enviándose recordatorios tras un pago parcial?",
-            "a": "Sí, la factura sigue pendiente hasta que se recibe el importe completo."
+            "q": "¿Siguen los recordatorios después de un pago parcial?",
+            "a": "Sí, la factura sigue sin pagar hasta que entra el importe completo, y el recordatorio pide el importe pendiente."
+          }
+        ],
+        "details": [
+          {
+            "title": "Cómo se registra un pago parcial",
+            "text": [
+              "En el detalle de la factura elige Marcar como pagada, luego Pago parcial, e introduce el importe, o un porcentaje del total si te resulta más fácil. La aplicación suma cada pago a lo pagado hasta ahora. Una factura pagada en parte sigue sin pagar; en la lista de facturas puedes filtrar las facturas sin pagar, pagadas en parte o pagadas por completo. Cuando la suma llega al total, la factura pasa a pagada por sí sola.",
+              "Desde el banco, el emparejamiento automático asocia un pago solo cuando coincide con el importe pendiente. Un pago menor te espera en la página del banco; cuando lo asocias a mano con la factura, se registra como pago parcial."
+            ]
+          },
+          {
+            "title": "Dónde se ve el saldo",
+            "text": [
+              "El PDF muestra cuánto queda por pagar, y el código QR de pago pide solo ese importe. Los recordatorios indican el importe pendiente, el portal del cliente muestra el saldo y el pago con tarjeta en la factura en línea se ofrece solo por el resto. En los textos de los correos puedes usar las variables {paid} y {remaining}."
+            ]
+          },
+          {
+            "title": "Límites",
+            "text": [
+              "La aplicación guarda el total pagado, no una lista de pagos sueltos con sus fechas; cada pago parcial queda en el registro de auditoría. Si un cliente paga más del total, la factura se marca como pagada y el exceso no queda registrado en ningún sitio, así que una devolución o un abono corren de tu cuenta. Los pagos parciales funcionan en todos los planes."
+            ]
           }
         ]
       },
@@ -7022,10 +7174,11 @@
         "description": "Conecte la facturación con sus otras herramientas: una API REST con claves, webhooks para Discord, Slack y sus propios sistemas, un feed RSS de facturas y las fechas de vencimiento en su calendario.",
         "lead": "Envíe avisos al chat de su equipo y las fechas de vencimiento a su calendario.",
         "points": [
-          "API REST con sus propias claves de API y documentación",
-          "Webhooks cuando una factura se paga, se consulta o vence: Discord, Slack o JSON firmado",
+          "API REST con tus propias claves: solo lectura, lectura y escritura, o emisión de pedidos",
+          "Webhooks para 13 eventos, p. ej. pagada, vista o vencida – Discord, Slack o JSON firmado",
+          "Servidor MCP para asistentes de IA como Claude o Cursor",
           "Calendario iCal de vencimientos para Google, Apple y Outlook",
-          "Feed RSS de facturas emitidas"
+          "Canal RSS de facturas emitidas"
         ],
         "steps": [
           "Los webhooks, el RSS y el calendario están en Ajustes → Integraciones.",
@@ -7040,6 +7193,29 @@
           {
             "q": "¿El calendario es público?",
             "a": "El enlace contiene un token secreto que solo conocen las personas con quienes lo comparta, y puede renovarlo en cualquier momento."
+          }
+        ],
+        "details": [
+          {
+            "title": "Claves API y lo que pueden hacer",
+            "text": [
+              "Un propietario o administrador crea una clave en Ajustes → Claves API y elige su acceso: solo lectura, lectura y escritura, o lectura, escritura y emisión de facturas para pedidos. La clave completa se muestra una sola vez; la aplicación guarda solo su huella, y puedes revocarla en cualquier momento. Envíala en la cabecera Authorization como token Bearer.",
+              "Con una clave puedes leer y crear facturas y borradores, marcarlas como pagadas, usar plantillas de factura y registrar proyectos y tiempo. Una clave no puede emitir ni enviar facturas ni descargar PDF; la única excepción es emitir facturas para pedidos de tienda, que necesita su propio permiso y se mantiene dentro de los límites diarios que fijes. Un pedido que no supera una comprobación se guarda como borrador para que lo revises."
+            ]
+          },
+          {
+            "title": "Webhooks, calendario y RSS",
+            "text": [
+              "En Ajustes → Integraciones puedes añadir hasta 10 webhooks. La aplicación reconoce las direcciones de Discord y Slack y les da formato al mensaje; las demás direcciones reciben JSON firmado con la cabecera X-Billanta-Signature. Elige los eventos, como factura pagada, vista, vencida, recordatorio enviado, importación bancaria o un plazo de IVA, y envía un mensaje de prueba. La entrega se intenta una vez, sin reintentos.",
+              "Las direcciones del calendario y del RSS contienen un token secreto propio. El calendario recoge los vencimientos de facturas emitidas y recibidas sin pagar y, para las empresas checas y eslovacas, los plazos fiscales del año siguiente."
+            ]
+          },
+          {
+            "title": "Asistentes de IA y límites",
+            "text": [
+              "El servidor MCP permite que un asistente de IA lea tus facturas, contactos, gastos y pagos bancarios, y cree contactos, gastos y borradores de factura. Nunca emite, envía ni borra nada. Los pasos de configuración están en Ajustes → Claves API.",
+              "Las claves API y los webhooks están incluidos en el plan Start y superiores. Peticiones a la API al mes: Start 1.000, Plus 10.000, Business 50.000; otras 10.000 cuestan 49 CZK y no caducan. El calendario y el RSS funcionan en todos los planes."
+            ]
           }
         ]
       },
@@ -7140,11 +7316,11 @@
         "description": "Invite a sus compañeros y a su asesor. Roles de propietario, administrador, contable y lector, permisos por área y varias empresas con un solo inicio de sesión.",
         "lead": "Cada persona ve y modifica solo lo que le corresponde.",
         "points": [
-          "Invitaciones por correo electrónico para compañeros y asesores externos",
+          "Invitaciones por correo para compañeros y contables externos",
           "Roles de propietario, administrador, contable y lector",
-          "Permisos separados para facturas, contactos, gastos, banco e informes",
+          "Acceso de lectura o escritura por área: facturas, contactos, gastos, banco, informes, proyectos y facturas recurrentes",
           "Varias empresas con un solo inicio de sesión",
-          "Ajustes de la empresa y claves de API solo para propietarios y administradores"
+          "Ajustes de la empresa y claves API para propietarios y administradores, salvo que se los concedan a alguien"
         ],
         "steps": [
           "Envíe una invitación en Ajustes → Equipo.",
@@ -7153,12 +7329,33 @@
         ],
         "faq": [
           {
-            "q": "¿Puede el asesor tener acceso solo de lectura?",
-            "a": "Sí. Asígnele el rol de lector o configure determinadas áreas como de solo lectura para el rol de contable."
+            "q": "¿Puede el contable solo leer?",
+            "a": "Sí. Dale el rol de lector o pon áreas concretas en solo lectura. Ten en cuenta que el rol de contable puede editar por defecto."
           },
           {
-            "q": "¿Pago por cada usuario?",
-            "a": "Consulte la página de precios. Invitar a compañeros forma parte de la aplicación."
+            "q": "¿Pago por usuario?",
+            "a": "Cada plan incluye un número de personas: Free y Start 1, Plus 3, Business 10, más hasta 2 contables en cualquier plan. En Plus y Business se pueden comprar usuarios adicionales."
+          }
+        ],
+        "details": [
+          {
+            "title": "Los cuatro roles",
+            "text": [
+              "El propietario puede hacerlo todo y no se le puede eliminar. Un administrador también puede hacerlo todo, incluido invitar a personas y cambiar los ajustes de la empresa. Un contable puede por defecto editar facturas, contactos, gastos, pagos bancarios y exportaciones, y solo leer los ajustes. Un lector lo ve todo y no cambia nada.",
+              "Para cada persona puedes ir más allá: poner cada área en sin acceso, lectura o escritura, permitir o bloquear acciones concretas como emitir, enviar, anular o aprobar gastos, y limitar qué registros ve – toda la empresa, todo pero editando solo lo suyo, o solo lo suyo. Perfiles listos como Facturador, Asistente de gastos o Asesor fiscal lo rellenan por ti."
+            ]
+          },
+          {
+            "title": "Cuántas personas puedes añadir",
+            "text": [
+              "El número de personas depende del plan, propietario incluido: Free 1, Start 1, Plus 3, Business 10. En todos los planes puedes añadir además hasta 2 contables. En Plus y Business puedes comprar usuarios adicionales. Tras bajar de plan no se elimina a nadie; la aplicación solo rechaza nuevas invitaciones."
+            ]
+          },
+          {
+            "title": "Invitaciones y seguridad",
+            "text": [
+              "Una invitación es válida durante 7 días. Tu compañero ve para qué empresa y qué rol es, y debe iniciar sesión con la misma dirección de correo a la que se envió. Ampliar el acceso de alguien requiere una nueva confirmación con contraseña, código del autenticador o llave de acceso. Las invitaciones y los cambios de rol quedan en el registro de auditoría."
+            ]
           }
         ]
       },
@@ -7234,10 +7431,10 @@
         "description": "Una página pública sencilla para su negocio: a qué se dedica, cuánto cuesta y cómo contactarle. Ponga el enlace en su firma de correo, en las facturas o en las redes sociales.",
         "lead": "Una tarjeta de visita en la web sin tener que crear un sitio web. Actívelo, complételo y comparta el enlace.",
         "points": [
-          "Su propia dirección de perfil, incluso con subdominio",
-          "Descripción, servicios con precios y datos de contacto",
-          "Comprobación en tiempo real de que la dirección está libre",
-          "Un perfil desactivado queda oculto y su configuración se conserva"
+          "Tu propia dirección de perfil, con comprobación al momento de que está libre",
+          "Descripción, hasta 12 servicios con precios, y contactos",
+          "Formulario de contacto opcional y pedidos que llegan como borradores",
+          "Un perfil desactivado queda oculto y sus ajustes se conservan"
         ],
         "steps": [
           "En Ajustes → Perfil público, elija una dirección.",
@@ -7246,12 +7443,28 @@
         ],
         "faq": [
           {
-            "q": "¿Qué pasa con la dirección anterior tras un cambio?",
-            "a": "Deja de funcionar. Vuelva a compartir la nueva dirección."
+            "q": "¿Qué pasa con la dirección antigua después de un cambio?",
+            "a": "Deja de funcionar. Vuelve a compartir la dirección nueva."
           },
           {
             "q": "¿Se ven mis facturas en el perfil?",
-            "a": "No. El perfil muestra solo lo que usted escriba en él."
+            "a": "No. El perfil muestra lo que escribes en él y los datos de la empresa que eliges mostrar. Las facturas y los datos bancarios nunca aparecen."
+          }
+        ],
+        "details": [
+          {
+            "title": "Qué muestra el perfil",
+            "text": [
+              "El perfil está en su propia dirección dentro de Billanta, por ejemplo /p/tu-nombre. Elige la dirección en Ajustes → Perfil público: de 3 a 40 caracteres, letras minúsculas, cifras y guiones. La aplicación comprueba al momento si está libre.",
+              "Escribe un eslogan corto y un texto sobre tu negocio, y añade hasta 12 servicios con descripción y precio, ya sea como texto (“desde 500 CZK”) o como precio unitario. Además, el perfil puede mostrar el nombre de tu empresa, el logotipo, el número de identificación de empresa y el NIF-IVA, la dirección, el correo, la web y el teléfono. Tú decides cuáles de estos datos aparecen; el teléfono está oculto salvo que lo actives. Los datos bancarios nunca se muestran."
+            ]
+          },
+          {
+            "title": "Formulario de contacto y pedidos",
+            "text": [
+              "Un botón Pedir presupuesto abre el correo del visitante con tu dirección ya escrita. También puedes activar un formulario de contacto; los mensajes llegan como notificaciones en la aplicación. Con los pedidos activados, el visitante elige tus servicios, rellena sus datos (la búsqueda por número de identificación de empresa también funciona aquí) y envía el pedido. Llega a tus facturas como borrador para revisar; nada se emite ni se envía por correo automáticamente. Si quieres el pago por adelantado, el visitante ve tus datos de pago con un código QR después de hacer el pedido.",
+              "Cada visitante puede enviar como máximo 5 mensajes o pedidos por hora. Si rellenas una actividad y una localidad, también puedes aparecer en el directorio de negocios de Billanta. Los cambios se ven en el perfil en un minuto aproximadamente."
+            ]
           }
         ]
       },
@@ -7291,23 +7504,39 @@
       "templates": {
         "name": "Plantillas y facturación masiva",
         "title": "Plantillas de factura y facturación masiva",
-        "description": "Guarde una factura que se repite como plantilla y emítala con un solo clic, de una en una o de forma masiva para muchos clientes.",
+        "description": "Guarda una factura como plantilla y reutilízala con un clic, de una en una o en bloque para hasta 200 clientes.",
         "lead": "Facture igualas, cuotas de socio o alquileres a todos a la vez. Cada cliente recibe su propio documento.",
         "points": [
           "Una plantilla a partir de cualquier documento con “Guardar como plantilla”",
-          "Una galería de plantillas predefinidas, p. ej. factura de anticipo o alquiler",
-          "Emisión masiva de la misma plantilla para los clientes seleccionados",
-          "Cada documento recibe su propio número de la serie de numeración"
+          "Una galería de modelos listos, p. ej. factura de anticipo o alquiler",
+          "Facturación masiva de una plantilla para hasta 200 clientes seleccionados",
+          "Borradores para revisar, o emitidos al momento con números de tu serie"
         ],
         "steps": [
-          "Abra una factura y elija Guardar como plantilla, o elija una predefinida.",
-          "En Facturación masiva, elija la plantilla y los clientes.",
-          "Los documentos se emiten y quedan listos para enviar."
+          "Abre una factura y elige Guardar como plantilla, o escoge un modelo listo.",
+          "En Facturación masiva elige la plantilla, los clientes y la fecha de emisión.",
+          "Obtienes un borrador para cada cliente, o documentos emitidos si marcas Emitir de inmediato."
         ],
         "faq": [
           {
             "q": "¿En qué se diferencia de las facturas recurrentes?",
-            "a": "Una factura recurrente se emite sola según una programación. Una plantilla se usa cuando usted quiera, para muchos clientes a la vez."
+            "a": "Una factura recurrente crea un borrador por sí sola según un calendario. Una plantilla se usa cuando tú quieras, para un cliente o para muchos a la vez."
+          }
+        ],
+        "details": [
+          {
+            "title": "Qué recuerda una plantilla",
+            "text": [
+              "Una plantilla guarda el tipo de documento (factura, proforma, factura rectificativa o presupuesto), el cliente si quieres dejarlo fijo, la moneda, el plazo de pago en días, la forma de pago, los textos encima y debajo de los conceptos y hasta 200 conceptos con cantidad, unidad, precio, tipo de IVA y descuento. Las plantillas más usadas aparecen primero.",
+              "Los modelos listos cubren trabajo por horas, una cuota mensual fija, venta de mercancía, una factura de anticipo, un presupuesto y un alquiler. Elige uno, cambia lo que necesites y guárdalo como tuyo."
+            ]
+          },
+          {
+            "title": "Facturación masiva paso a paso",
+            "text": [
+              "Abre Facturas → Facturación masiva, elige la plantilla y marca los clientes de tus contactos. Buscar y Seleccionar todo ayudan con listas largas; cada tanda admite hasta 200 clientes. Pon una fecha de emisión para todos; la fecha de vencimiento es la fecha de emisión más el plazo de pago de la plantilla. Por defecto cada cliente recibe un borrador que puedes revisar y emitir. Si marcas Emitir de inmediato, cada documento se emite al momento y recibe el siguiente número de tu serie de numeración.",
+              "Cada cliente recibe los mismos conceptos e importes. La facturación masiva no envía correos; envía los documentos desde la lista de facturas cuando estés listo, y en el plan Free los documentos emitidos cuentan para su límite mensual de 10."
+            ]
           }
         ]
       },
@@ -7343,23 +7572,43 @@
       "bilingual": {
         "name": "Facturas bilingües",
         "title": "Facturas bilingües para clientes extranjeros",
-        "description": "Las etiquetas de la factura en PDF pueden aparecer en dos idiomas, p. ej. “Datum vystavení / Issue date”. Puede elegir entre 16 idiomas, entre ellos checo, eslovaco, inglés y alemán.",
+        "description": "Las etiquetas de la factura en PDF pueden estar en dos idiomas, p. ej. “Datum vystavení / Issue date”. Puedes elegir entre 18 idiomas, entre ellos checo, eslovaco, inglés y alemán.",
         "lead": "Su cliente extranjero entiende la factura, y su asesor local también.",
         "points": [
-          "Segundo idioma de las etiquetas: cualquiera de los 16 idiomas de documento",
-          "Toda la aplicación y los correos en tres idiomas",
+          "Segundo idioma de las etiquetas: cualquiera de los 18 idiomas de documento",
+          "Todos los tipos de documento: factura, proforma, factura rectificativa y presupuesto",
           "Facturas en moneda extranjera con conversión al tipo de cambio",
-          "Si la factura ya está en ese idioma, se mantiene en un solo idioma"
+          "Si la factura ya está en ese idioma, se queda en un solo idioma"
         ],
         "steps": [
-          "En Ajustes → Facturas, elija el segundo idioma del PDF.",
-          "Emita la factura como de costumbre.",
-          "El PDF lleva las etiquetas en ambos idiomas."
+          "En Ajustes → Facturas elige PDF bilingüe y el segundo idioma.",
+          "Emite la factura como siempre.",
+          "El PDF lleva las etiquetas en los dos idiomas."
         ],
         "faq": [
           {
-            "q": "¿También se traducen los textos de las líneas?",
-            "a": "No. Las etiquetas del documento son bilingües; las líneas las escribe usted como necesite."
+            "q": "¿También se traducen los textos de los conceptos?",
+            "a": "No. Las etiquetas del documento son bilingües; los conceptos los escribes como necesites."
+          },
+          {
+            "q": "¿El correo con la factura también es bilingüe?",
+            "a": "No. El correo está en el idioma principal de la factura. Los correos a clientes pueden estar en cualquiera de los 18 idiomas de documento."
+          }
+        ],
+        "details": [
+          {
+            "title": "Cómo se combinan los dos idiomas",
+            "text": [
+              "Cada factura tiene un idioma principal, que eliges en el campo Idioma del formulario de la factura; el idioma por defecto de la empresa está en los ajustes de facturas. Con un segundo idioma del PDF activado, cada etiqueta del PDF muestra las dos versiones, por ejemplo “Odběratel / Customer” o “Datum splatnosti / Due date”. Las etiquetas que se escriben igual en los dos idiomas se imprimen una sola vez.",
+              "Puedes combinar dos cualesquiera de los 18 idiomas de documento: checo, eslovaco, inglés, alemán, polaco, francés, español, italiano, neerlandés, portugués, húngaro, rumano, ucraniano, búlgaro, esloveno, croata, japonés y tailandés. Si emites una factura directamente en el segundo idioma, el PDF sale solo en ese idioma, sin etiquetas repetidas."
+            ]
+          },
+          {
+            "title": "Lo que queda en un solo idioma",
+            "text": [
+              "Solo las etiquetas impresas son bilingües. Las descripciones de los conceptos y las notas quedan tal como las escribes, así que para un cliente extranjero escríbelas en un idioma que entienda, o en los dos. El correo con la factura, la página de la factura en línea y el archivo ISDOC usan solo el idioma principal del documento.",
+              "El segundo idioma es un único ajuste para toda la empresa. No hay un segundo idioma distinto para cada cliente; para una factura concreta cambias el idioma principal en el formulario. El ajuste está incluido en todos los planes, y lo pueden cambiar los propietarios y administradores."
+            ]
           }
         ]
       },
@@ -7369,10 +7618,10 @@
         "description": "Edite los correos de factura y de recordatorio e inserte en ellos y en las notas de los documentos variables como '{number}', '{due_date}' o su propio texto.",
         "lead": "Escriba el texto una sola vez; los datos reales se completan al enviarlo.",
         "points": [
-          "Texto personalizado para los correos de factura y de recordatorio",
-          "Si deja el campo vacío, se usa el texto predeterminado",
+          "Texto propio para los correos de factura y de recordatorio",
+          "Un campo vacío usa el texto por defecto",
           "Variables como {number}, {due_date}, {vs} o {customer}",
-          "Sus propias variables, utilizables en correos y notas",
+          "Hasta 30 variables propias en correos y notas",
           "Variables numéricas en fórmulas de campos personalizados de la factura"
         ],
         "steps": [
@@ -7384,6 +7633,27 @@
           {
             "q": "¿Dónde está la lista de variables?",
             "a": "En Ajustes → Variables, donde también puede añadir las suyas."
+          }
+        ],
+        "details": [
+          {
+            "title": "Qué puedes configurar",
+            "text": [
+              "En Ajustes → Correos a clientes configuras el nombre de remitente que ven tus clientes, la dirección de respuesta (por defecto, el correo de tu empresa) y si quieres una copia oculta de cada correo. Después editas el asunto y el texto del correo de factura y del correo de recordatorio, una firma común y el color del botón. Una vista previa muestra el resultado.",
+              "Los correos salen desde la dirección de envío de Billanta con tu nombre y tu dirección de respuesta, no desde tu propio servidor de correo. El PDF se adjunta por defecto; las empresas checas y eslovacas pueden adjuntar también el archivo ISDOC, además de los archivos que hayas marcado para enviar en la factura. El correo muestra también el importe, la fecha de vencimiento, el símbolo variable, un código QR de pago y un enlace a la factura en línea."
+            ]
+          },
+          {
+            "title": "Variables",
+            "text": [
+              "Las variables integradas incluyen {number}, {amount}, {remaining}, {due_date}, {issue_date}, {vs}, {customer}, {link}, {company}, {iban}, {year} y {reminder_no}; la lista completa está en Ajustes → Variables. Puedes añadir hasta 30 propias, por ejemplo un número de contrato, y usarlas en los textos de los correos, en la firma y en las notas encima y debajo de los conceptos. Una variable que la aplicación no conoce se queda en el texto tal como la escribiste."
+            ]
+          },
+          {
+            "title": "Conviene saber",
+            "text": [
+              "El correo sigue el idioma de la factura, pero tu texto propio es una sola versión que se usa para todos los idiomas. Los correos de recordatorio no llevan adjuntos, solo el enlace a la factura. La aplicación registra si un correo se entregó o fue rechazado, y te avisa cuando el cliente abre la factura en línea; no registra las aperturas de correos. Los ajustes de correo están en todos los planes."
+            ]
           }
         ]
       },
@@ -7495,29 +7765,51 @@
         "description": "Facture para su sociedad y para su actividad como autónomo desde una sola cuenta. Cada empresa tiene sus propios documentos, series de numeración, equipo y ajustes, a un clic de distancia.",
         "lead": "Un solo inicio de sesión, contabilidad separada para cada empresa.",
         "points": [
-          "Añada una empresa en Ajustes → Mis empresas",
-          "Cambie de empresa desde el menú bajo su avatar",
-          "Los datos, las series de numeración, el banco y las copias de seguridad se mantienen separados",
-          "Un rol distinto en cada empresa, p. ej. propietario en una y contable en otra",
-          "Los asesores atienden a varios clientes sin cuentas adicionales"
+          "Añade una empresa en Ajustes → Mis negocios",
+          "Cambia de empresa desde el menú bajo tu avatar",
+          "Los datos, las series de numeración, el banco y las copias de seguridad van por separado",
+          "Un rol distinto en cada empresa, p. ej. propietario aquí y contable allí",
+          "Los contables atienden a varios clientes sin cuentas adicionales"
         ],
         "steps": [
-          "Abra Ajustes → Mis empresas.",
-          "Introduzca el nombre de la nueva empresa y acepte las condiciones.",
-          "Complete los datos de la empresa y empiece a facturar."
+          "Abre Ajustes → Mis negocios, o Añadir un negocio en el menú del avatar.",
+          "Escribe el nombre de la nueva empresa y acepta las condiciones.",
+          "Rellena los datos del negocio y empieza a facturar."
         ],
         "faq": [
           {
-            "q": "¿Se factura cada empresa por separado?",
-            "a": "Cada empresa tiene su propio plan. Puede usar el plan gratuito en cada una de ellas."
+            "q": "¿Cada empresa se factura por separado?",
+            "a": "Sí, cada empresa tiene su propio plan, y puedes usar el plan gratuito para cada una. La prueba gratuita de un plan de pago se ofrece normalmente una vez por persona, así que una segunda empresa de tu propiedad suele empezar en Free."
           },
           {
             "q": "¿Puedo mover documentos entre empresas?",
-            "a": "No, un documento siempre pertenece a una sola empresa. Cada empresa tiene además su propia lista de contactos."
+            "a": "No, un documento siempre pertenece a una empresa. Cada empresa tiene también su propia lista de contactos."
           },
           {
             "q": "¿Cuántas empresas puedo tener?",
-            "a": "Hasta 10 como propietario. Cualquiera puede invitarle a otras empresas a través de su equipo."
+            "a": "Hasta 10 como propietario, y 10 más por cada complemento de plazas de empresa. Cualquiera puede invitarte a más empresas a través de su equipo."
+          }
+        ],
+        "details": [
+          {
+            "title": "Cómo se mantienen separadas las empresas",
+            "text": [
+              "Cada empresa tiene sus propias facturas, contactos, gastos, series de numeración, cuentas bancarias, ajustes, equipo y plan. La separación se aplica en la propia base de datos: mientras trabajas en una empresa, la aplicación solo puede leer y escribir los registros de esa empresa. Cambiar de empresa es un clic en el menú del avatar o en Ajustes → Mis negocios, y la aplicación recuerda qué empresa tenías abierta.",
+              "Tu rol puede ser distinto en cada empresa. Puedes ser propietario de tu negocio como autónomo, administrador en la empresa de un amigo y contable de varios clientes, todo con un correo y una contraseña."
+            ]
+          },
+          {
+            "title": "Añadir una empresa paso a paso",
+            "text": [
+              "Ve a Ajustes → Mis negocios, escribe el nombre en Añadir otro negocio, acepta las condiciones y haz clic en Crear empresa. Pasas a ser su propietario y llegas a Datos del negocio. Introduce el número de identificación de empresa y la aplicación rellena el nombre y la dirección desde el registro mercantil. Después configura la cuenta bancaria y la serie de numeración y emite la primera factura.",
+              "El país fiscal se elige durante la configuración y se puede cambiar hasta que se emite la primera factura."
+            ]
+          },
+          {
+            "title": "Límites y facturación",
+            "text": [
+              "Puedes ser propietario de hasta 10 empresas. Si necesitas más, añade 10 plazas más por 99 CZK al mes, en cualquier plan. Las empresas a las que te han invitado no cuentan. Cada empresa tiene su propio plan y su propia factura; no hay una suscripción común para todas, y los documentos o contactos no se pueden mover de una empresa a otra."
+            ]
           }
         ]
       },

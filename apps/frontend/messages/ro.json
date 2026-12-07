@@ -6709,6 +6709,7 @@
     "stepsTitle": "Cum funcționează",
     "faqTitle": "Întrebări frecvente",
     "relatedTitle": "Alte funcții",
+    "linksTitle": "Funcții, calculatoare și ghiduri similare",
     "cta": "Creați un cont gratuit",
     "ctaNote": "Fără card de credit. Toate funcțiile sunt disponibile imediat după înregistrare.",
     "more": "Aflați mai multe",
@@ -6746,11 +6747,11 @@
         "description": "Exportați facturile în ISDOC, standardul ceh de facturare electronică pe care îl pot importa majoritatea programelor de contabilitate.",
         "lead": "ISDOC este formatul ceh de factură electronică. Contabilul îl importă fără să rescrie nimic.",
         "points": [
-          "Export ISDOC al oricărei facturi dintr-un singur clic",
-          "Include furnizorul, clientul, liniile facturii, cotele de TVA și detaliile de plată",
-          "Util pentru contabili, clienți mari și instituții publice",
-          "Sunt disponibile și descărcări PDF și CSV",
-          "Fișier de factură electronică UBL 2.1 (Peppol BIS 3.0) pentru clienții slovaci; trimiterea prin Peppol pentru obligația SK din 2027 este în lucru"
+          "Descărcare ISDOC 6.0.2 pentru orice factură emisă",
+          "Include furnizorul, clientul, rândurile, cotele de TVA și datele de plată",
+          "Opțional, atașat la e-mailul cu factura",
+          "Se pot descărca și PDF-uri",
+          "Fișier de factură electronică UBL 2.1 (Peppol BIS 3.0), de exemplu pentru clienții din Slovacia"
         ],
         "steps": [
           "Emiteți o factură ca de obicei.",
@@ -6760,11 +6761,32 @@
         "faq": [
           {
             "q": "Cine are nevoie de ISDOC?",
-            "a": "În principal contabilii și firmele care importă facturile automat. Unele instituții publice și firme mari cer facturi electronice."
+            "a": "Mai ales contabilii și firmele care importă facturile automat. Unele instituții publice și firme mari cer facturi electronice."
           },
           {
-            "q": "ISDOC înlocuiește PDF-ul?",
-            "a": "Nu, îl completează. Clientul primește în continuare un PDF lizibil; ISDOC este pentru calculatoare."
+            "q": "Înlocuiește ISDOC-ul PDF-ul?",
+            "a": "Nu, îl completează. Clientul tău primește în continuare un PDF ușor de citit; ISDOC este pentru calculatoare."
+          }
+        ],
+        "details": [
+          {
+            "title": "Cum obții fișierul",
+            "text": [
+              "Emite factura, deschide-o și alege ISDOC din meniul Mai mult. Fișierul se creează din datele actuale ale documentului emis, în versiunea ISDOC 6.0.2. Ciornele nu au fișier ISDOC, pentru că nu sunt încă finale.",
+              "Dacă clientul tău sau contabilul lui vrea ISDOC cu fiecare factură, activează atașamentul ISDOC în Setări → E-mailuri către clienți. Fiecare e-mail cu factura va conține atunci PDF-ul și fișierul .isdoc împreună."
+            ]
+          },
+          {
+            "title": "UBL și Peppol",
+            "text": [
+              "Pe lângă ISDOC poți descărca un fișier UBL 2.1 în formatul Peppol BIS 3.0 pentru facturi și note de credit. Slovacia plănuiește să ceară facturi electronice structurate din 2027, iar UBL este formatul folosit acolo. Înainte de descărcare, aplicația poate verifica dacă factura are tot ce îi trebuie pentru Peppol. Fișierul este doar pentru descărcare; aplicația nu îl trimite în locul tău prin rețeaua Peppol."
+            ]
+          },
+          {
+            "title": "Cine îl poate folosi",
+            "text": [
+              "ISDOC este un format ceh și este oferit firmelor din Cehia și Slovacia; firmele din alte țări primesc UBL. Descărcările sunt incluse în toate planurile. Aplicația nu importă fișierele ISDOC pe care le primești. Ca să vezi ce conține unul, deschide-l în vizualizatorul ISDOC gratuit, care îl verifică și față de datele obligatorii ale unei facturi."
+            ]
           }
         ]
       },
@@ -6801,24 +6823,40 @@
         "description": "După scadență trimitem clientului un reminder politicos prin e-mail. Dumneavoastră alegeți intervalul și numărul maxim de remindere.",
         "lead": "Nu mai urmăriți cine nu a plătit. Reminderele pleacă automat de îndată ce o factură este restantă.",
         "points": [
-          "Reminderele pentru restanțe se trimit automat prin e-mail",
-          "Interval configurabil între remindere și un număr maxim",
-          "Fiecare reminder are link către factură cu plata QR",
-          "Reminderele se opresc imediat ce factura este plătită"
+          "Memento-urile pentru facturi restante se trimit automat pe e-mail",
+          "Intervalul dintre memento-uri și numărul maxim se pot seta",
+          "Fiecare memento are link către factură cu plata prin QR",
+          "Memento-urile se opresc imediat ce factura este plătită"
         ],
         "steps": [
-          "Activați reminderele în setările facturilor și alegeți un interval.",
+          "Memento-urile sunt pornite implicit; setează intervalul și maximul în Setări → Facturi.",
           "O factură trecută de scadență este marcată ca restantă.",
-          "Clientul primește remindere până plătește sau până se atinge limita."
+          "Clientul tău primește memento-uri până plătește sau până se atinge limita."
         ],
         "faq": [
           {
-            "q": "Cât de des se trimit reminderele?",
-            "a": "Intervalul implicit este de 7 zile; îl puteți schimba, la fel ca numărul maxim, în setări."
+            "q": "Cât de des se trimit memento-urile?",
+            "a": "Implicit la fiecare 7 zile, de cel mult 3 ori. Le poți schimba pe amândouă în Setări → Facturi."
           },
           {
-            "q": "Pot trimite un reminder manual?",
-            "a": "Da, puteți trimite oricând un reminder pentru o factură restantă."
+            "q": "Pot trimite un memento manual?",
+            "a": "Da, din detaliul facturii oricând, inclusiv înainte de scadență și pe planul Free."
+          }
+        ],
+        "details": [
+          {
+            "title": "Când pleacă un memento",
+            "text": [
+              "O dată pe zi aplicația caută facturile și facturile proforme emise care au trecut de scadență și încă nu sunt plătite integral. Primul memento pleacă la prima rulare după data scadenței, următoarele după intervalul setat de tine. Implicit intervalul este de 7 zile și maximul de 3 memento-uri; poți seta intervalul între 1 și 60 de zile și maximul între 1 și 10. Ofertele și notele de credit nu primesc niciodată memento-uri, la fel nici clienții fără adresă de e-mail.",
+              "Fiecare memento este în limba facturii și indică suma rămasă, data scadenței, simbolul variabil și un cod QR de plată, cu link către factura online. De la al doilea memento formularea este mai fermă. Poți rescrie subiectul și textul în Setări → E-mailuri către clienți, cu variabile precum {reminder_no} sau {remaining}."
+            ]
+          },
+          {
+            "title": "Planuri și memento-uri manuale",
+            "text": [
+              "Memento-urile automate sunt incluse de la planul Start în sus. Pe orice plan, inclusiv Free, poți trimite manual un memento din detaliul facturii, chiar și înainte de scadență. Aplicația te anunță despre facturile restante și despre fiecare memento trimis.",
+              "Memento-urile nu adaugă penalități de întârziere sau taxe și se trimit doar pe e-mail. Pentru o scrisoare formală, folosește șabloanele gratuite de memento și de somație de plată."
+            ]
           }
         ]
       },
@@ -6888,23 +6926,49 @@
         "lead": "Sunteți pe drum și trebuie să facturați cuiva? Trimiteți un mesaj vocal, iar ciorna vă așteaptă în aplicație.",
         "points": [
           "Mesaje vocale printr-un cont Telegram conectat",
-          "AI-ul identifică clientul, articolele, cantitățile și prețurile",
-          "Creează o ciornă – nimic nu se trimite fără verificarea dumneavoastră",
-          "Funcționează în cehă și slovacă"
+          "AI-ul extrage numele clientului, produsele, cantitățile și prețurile",
+          "Se creează o ciornă – nimic nu se emite și nu se trimite fără verificarea ta",
+          "Făcut pentru limba cehă și slovacă vorbită"
         ],
         "steps": [
-          "Conectați Telegram în setări.",
-          "Spuneți cui facturați și pentru ce.",
-          "Verificați ciorna în aplicație și emiteți-o."
+          "Proprietarul sau un administrator conectează Telegram în Setări → Telegram și WhatsApp.",
+          "Trimite botului un mesaj vocal: cui facturezi și pentru ce.",
+          "Deschide ciorna în Facturi, verifică clientul și produsele și emite factura."
         ],
         "faq": [
           {
-            "q": "Poate pleca o factură fără verificarea mea?",
-            "a": "Nu. Un mesaj vocal creează întotdeauna doar o ciornă pe care o confirmați."
+            "q": "Poate pleca o factură fără să o verific?",
+            "a": "Nu. Un mesaj vocal creează mereu doar o ciornă pe care o confirmi tu."
           },
           {
             "q": "Trebuie să vorbesc formal?",
-            "a": "Nu, vorbirea obișnuită este în regulă."
+            "a": "Nu, limbajul de zi cu zi e în regulă."
+          },
+          {
+            "q": "Un mesaj vocal consumă din creditele AI?",
+            "a": "Nu. Mesajele vocale trimise prin Telegram nu se scad din creditele AI lunare ale planului tău."
+          }
+        ],
+        "details": [
+          {
+            "title": "Ce se întâmplă cu mesajul tău vocal",
+            "text": [
+              "Botul descarcă înregistrarea, o transformă în text și extrage ce îi trebuie unei facturi: numele clientului, codul de identificare al firmei dacă îl spui, produsele cu cantitate și preț unitar, cota de TVA dacă o menționezi, moneda și o eventuală notă. Când spui un cod de identificare, aplicația îl verifică în registrul ARES.",
+              "Rezultatul este o ciornă în lista de facturi, marcată pentru verificare, încă fără număr. Dacă codul de identificare nu este găsit în registru, ciorna este semnalată ca să te uiți mai atent la ea. Alege clientul din contacte, adaugă data scadenței, verifică sumele și emite factura cu un clic."
+            ]
+          },
+          {
+            "title": "Conectare și limite",
+            "text": [
+              "Doar proprietarul sau un administrator al firmei poate conecta Telegram. Aplicația afișează un cod de unică folosință valabil 30 de minute; butonul deschide botul cu codul deja completat. Conectează-l dintr-o conversație privată. Un cont Telegram aparține unei singure firme, dar mai mulți colegi își pot conecta fiecare propriul cont la aceeași firmă.",
+              "Un mesaj vocal poate avea cel mult 10 minute, iar o persoană poate trimite cel mult 20 de mesaje pe oră. Mesajele mai lungi sunt ignorate."
+            ]
+          },
+          {
+            "title": "Ce nu face",
+            "text": [
+              "Canalul vocal nu emite, nu numerotează și nu trimite niciodată o factură. Emiterea este mereu un clic al unei persoane în aplicație. WhatsApp nu este încă conectat; deocamdată funcționează doar Telegram. Botul răspunde în cehă. Dacă preferi să scrii sau să lipești textul comenzii, folosește în schimb completarea facturii cu AI din formularul de factură."
+            ]
           }
         ]
       },
@@ -6915,23 +6979,46 @@
         "lead": "Cheltuielile își au locul lângă facturi. Urmăriți-le în aceeași aplicație și vedeți rezultatul real al afacerii.",
         "points": [
           "Facturi primite și cheltuieli, inclusiv TVA",
-          "Categorii și căutare",
-          "Export CSV pentru contabil",
-          "Venituri vs. cheltuieli în panoul de control"
+          "Citește o fotografie sau un PDF al bonului și completează formularul",
+          "Până la 10 atașamente pe cheltuială",
+          "Categorii și filtre",
+          "Venituri și cheltuieli comparate pe panoul principal"
         ],
         "steps": [
-          "Adăugați o cheltuială cu furnizorul, suma și data.",
-          "Aceasta intră în rapoarte și în estimarea impozitului.",
-          "La sfârșitul perioadei exportați totul pentru contabil."
+          "Adaugă o cheltuială sau trage o fotografie sau un PDF al documentului.",
+          "Verifică furnizorul, suma, TVA-ul și data completate și salvează.",
+          "Cheltuiala intră în rapoarte, în estimarea impozitului și în exporturi."
         ],
         "faq": [
           {
-            "q": "Cheltuielile intră în decontul de TVA?",
-            "a": "Da, cheltuielile cu TVA alimentează exporturile pentru decontul de TVA ceh și declarația de control."
+            "q": "Intră cheltuielile în decontul de TVA?",
+            "a": "Da, cheltuielile cu TVA intră în fișierele cehe și slovace pentru decontul de TVA și declarația de control."
           },
           {
             "q": "Pot exporta cheltuielile?",
-            "a": "Da, în format CSV."
+            "a": "Da, în CSV, și de asemenea în fișierele Pohoda și Money S3 pentru contabilul tău."
+          }
+        ],
+        "details": [
+          {
+            "title": "Citirea documentelor",
+            "text": [
+              "Trage o fotografie sau un PDF în formularul de cheltuială nouă. Aplicația caută mai întâi un cod QR pe document. Dacă codul QR conține datele facturii, formularul se completează din el, fără AI. Altfel, AI-ul citește fișierul (JPEG, PNG, WebP, GIF sau PDF de până la 10 MB) și completează furnizorul, codul de identificare al firmei, codul de TVA, numărul documentului, simbolul variabil, datele, totalul, cota de TVA, moneda și categoria. Nimic nu se salvează până nu verifici și apeși pe salvare.",
+              "O citire cu AI consumă un credit AI. Free are 5 credite pe lună, Start 30, Plus 150 și Business 500; o citire eșuată returnează creditul. Cu propria cheie AI, citirile nu consumă credite."
+            ]
+          },
+          {
+            "title": "Ce conține o cheltuială",
+            "text": [
+              "Furnizor, descriere, sumă cu o cotă de TVA, monedă, dată, categorie, număr de document, simbol variabil, dată scadentă și dacă este plătită. Există zece categorii, de exemplu materiale, servicii, software, deplasări, combustibil sau chirie. Poți atașa până la 10 fișiere de câte 5 MB: PDF, imagini, CSV, TXT sau XML. Pentru firmele din Cehia, o cheltuială poate avea taxare inversă internă.",
+              "O plată bancară de ieșire care nu este asociată cu nimic poate deveni cheltuială cu un clic; aplicația leagă plata și marchează cheltuiala ca plătită."
+            ]
+          },
+          {
+            "title": "Unde ajung cheltuielile",
+            "text": [
+              "Cheltuielile apar în rapoartele din panoul principal și în estimarea impozitului, în CSV-ul cheltuielilor, în fișierele Pohoda și Money S3 ca facturi primite și în fișierele de TVA cehe și slovace. Înregistrarea cheltuielilor este inclusă în toate planurile. O singură cotă de TVA pe cheltuială; un document cu două cote are nevoie de două cheltuieli. Fișierele ISDOC primite nu se importă."
+            ]
           }
         ]
       },
@@ -6941,10 +7028,10 @@
         "description": "Din facturi și cheltuieli pregătim fișierele XML ale decontului de TVA ceh, ale declarației de control și ale declarației recapitulative, gata de încărcat pe portalul fiscal EPO.",
         "lead": "Plătitorii de TVA din Cehia nu mai rescriu cifre în formulare. Descărcați XML-ul și încărcați-l pe portalul fiscal.",
         "points": [
-          "Decont de TVA (DPHDP3) în XML",
-          "Declarație de control (DPHKH1) cu toate documentele",
-          "Declarație recapitulativă (DPHSHV) pentru livrările în UE",
-          "Fișierele sunt acceptate de portalul EPO și de cutia de date"
+          "Decontul de TVA (DPHDP3) în XML",
+          "Declarația de control (DPHKH1) cu fiecare document",
+          "Declarația recapitulativă (DPHSHV) pentru livrările în UE",
+          "Fiecare fișier este verificat față de schema XML actuală a autorității fiscale"
         ],
         "steps": [
           "Emiteți facturi și înregistrați cheltuieli pe parcursul perioadei.",
@@ -6953,12 +7040,34 @@
         ],
         "faq": [
           {
-            "q": "Va depune aplicația declarația în locul meu?",
-            "a": "Nu. Noi pregătim fișierul; îl încărcați și îl depuneți dumneavoastră și rămâneți responsabil pentru depunere."
+            "q": "Depune aplicația declarația în locul meu?",
+            "a": "Nu. Noi pregătim fișierul; tu îl încarci și îl depui și rămâi responsabil pentru declarație."
           },
           {
-            "q": "Este util și pentru neplătitorii de TVA?",
+            "q": "Este și pentru neplătitorii de TVA?",
             "a": "Neplătitorii nu au nevoie de aceste fișiere; pot folosi sinteza anuală a veniturilor și cheltuielilor."
+          }
+        ],
+        "details": [
+          {
+            "title": "Cum pregătești fișierele",
+            "text": [
+              "Deschide Setări → Exporturi pentru contabil, alege raportarea lunară sau trimestrială și perioada, apoi descarcă fișierul de care ai nevoie. Datele vin din facturile pe care le-ai emis și din cheltuielile pe care le-ai înregistrat. În declarația de control, documentele de peste 10 000 CZK sunt listate unul câte unul, iar cele mai mici sunt însumate. Declarația recapitulativă se creează doar când există ceva de raportat.",
+              "Fiecare fișier este verificat față de schema publicată în prezent de autoritatea fiscală. Dacă ceva nu se potrivește, aplicația îți spune ce anume și te avertizează și despre coduri de taxare inversă sau coduri de TVA lipsă. Încarcă fișierul pe portalul EPO, verifică-l acolo și depune-l. Aplicația afișează un scurt ghid pentru EPO."
+            ]
+          },
+          {
+            "title": "Slovacia și persoanele identificate",
+            "text": [
+              "Firmele din Slovacia primesc decontul de TVA, declarația de control și declarația recapitulativă slovace în XML pentru portalul eDane. Pentru o persoană identificată, aplicația pregătește decontul lunar de TVA și omite declarația de control, pe care persoanele identificate nu o depun."
+            ]
+          },
+          {
+            "title": "Plan și termene",
+            "text": [
+              "Fișierele de TVA sunt incluse de la planul Plus în sus. Pe Free și Start poți descărca o declarație ca să încerci și le poți cumpăra pe următoarele cu 49 CZK fiecare. Plătitorii de TVA și persoanele identificate din Cehia și Slovacia primesc un memento pe e-mail și în aplicație cu câteva zile înainte de termen și chiar în ziua respectivă.",
+              "Aplicația nu depune nimic pe EPO, eDane sau într-o cutie de date. Încarci și depui fișierul tu însuți și rămâi responsabil pentru declarație."
+            ]
           }
         ]
       },
@@ -6968,24 +7077,46 @@
         "description": "Exportați facturile ca XML pentru Pohoda sau Money S3, CSV pentru Excel și o sinteză anuală a veniturilor și cheltuielilor.",
         "lead": "Contabilul nu rescrie nimic. Trimiteți-i un fișier pe care programul lui îl poate importa.",
         "points": [
-          "Export XML al facturilor pentru Pohoda și Money S3",
-          "CSV cu facturi și cheltuieli pentru Excel sau alte instrumente",
-          "Sinteză anuală cu monedele străine convertite la cursul ČNB",
-          "Copii de siguranță ale datelor și descărcarea tuturor documentelor deodată"
+          "XML Pohoda și Money S3 cu facturile emise și cheltuielile",
+          "CSV cu facturi și cheltuieli pentru Excel sau alte programe",
+          "Filtrare după data emiterii sau data faptului generator, monedă și tip de document",
+          "Rol de contabil cu locuri proprii pe toate planurile"
         ],
         "steps": [
-          "Deschideți Exporturi și alegeți o perioadă.",
-          "Alegeți un format – Pohoda XML, Money S3 XML, CSV sau sinteza anuală.",
-          "Trimiteți fișierul contabilului."
+          "Deschide Setări → Exporturi pentru contabil și alege o lună sau un interval de date.",
+          "Alege un format – XML Pohoda, XML Money S3 sau CSV.",
+          "Trimite fișierul contabilului sau invită-l să-l exporte singur."
         ],
         "faq": [
           {
-            "q": "Acceptați și alte programe de contabilitate decât Pohoda?",
-            "a": "Majoritatea programelor importă CSV sau ISDOC. Pentru Pohoda și Money S3 exportăm formatele XML proprii ale acestora."
+            "q": "Lucrați și cu alte programe de contabilitate în afară de Pohoda?",
+            "a": "Money S3 are și el propriul XML. Majoritatea celorlalte programe importă CSV, iar fiecare factură se poate descărca și ca ISDOC."
           },
           {
-            "q": "Cum se convertesc monedele străine?",
-            "a": "Sinteza anuală convertește facturile în monedă străină la cursul Băncii Naționale a Cehiei."
+            "q": "Cum se convertesc valutele?",
+            "a": "Pentru firmele din Cehia, rapoartele convertesc facturile în valută la cursul Băncii Naționale a Cehiei."
+          }
+        ],
+        "details": [
+          {
+            "title": "Ce conține fiecare fișier",
+            "text": [
+              "CSV-ul facturilor listează documentele emise în perioada aleasă; le poți data după data emiterii sau data faptului generator și filtra după monedă, limbă, client, tip de document și stare. CSV-ul cheltuielilor conține data, furnizorul, codul de identificare al firmei, numărul documentului, simbolul variabil, descrierea, categoria, suma, cota de TVA, moneda, data scadenței și plata.",
+              "Fișierele Pohoda și Money S3 sunt XML în formatul pe care îl importă fiecare program. Conțin documentele emise și, de asemenea, cheltuielile tale ca facturi primite, astfel încât contabilul încarcă toată perioada dintr-o dată."
+            ]
+          },
+          {
+            "title": "Planuri și țări",
+            "text": [
+              "Fișierele CSV sunt gratuite pe toate planurile. Pohoda și Money S3 sunt incluse de la planul Start în sus; pe Free ai un astfel de export pe lună și poți cumpăra încă unul cu 19 CZK. Pohoda și Money S3 sunt pentru firmele din Cehia și Slovacia; CSV-ul funcționează peste tot.",
+              "În loc să trimiți fișiere, îți poți invita contabilul în echipă. Fiecare plan are loc pentru 2 contabili pe lângă utilizatorii incluși, iar contabilul poate face singur exporturile."
+            ]
+          },
+          {
+            "title": "Ce nu face",
+            "text": [
+              "Aplicația nu trimite datele direct în Pohoda sau Money; contabilul importă fișierul. ISDOC se descarcă pentru fiecare factură în parte, nu pentru o perioadă întreagă. O copie completă a datelor tale este în Setări → Copii de siguranță."
+            ]
           }
         ]
       },
@@ -6995,24 +7126,45 @@
         "description": "Înregistrați plățile parțiale pe o factură și vedeți mereu cât s-a plătit și cât a mai rămas.",
         "lead": "Nu orice factură se plătește dintr-odată. Urmăriți ratele și țineți sub control soldul.",
         "points": [
-          "Mai multe plăți pe factură, cu dată și sumă",
-          "Soldul rămas pe factură, în liste și pe linkul online",
-          "Plata QR cere doar soldul",
-          "Factura este marcată ca plătită odată ce a sosit întreaga sumă"
+          "Mai multe plăți pe factură, ca sumă sau ca procent",
+          "Soldul rămas pe PDF, în liste și pe linkul online",
+          "Plata prin QR cere doar soldul",
+          "Factura este marcată plătită când intră toată suma"
         ],
         "steps": [
-          "Adăugați o plată primită la factură.",
-          "Aplicația recalculează soldul.",
-          "După plata integrală, factura este marcată ca plătită."
+          "Deschide factura, alege Marchează ca plătită și introdu partea încasată.",
+          "Aplicația o adaugă la ce s-a plătit înainte și arată soldul.",
+          "Când intră toată suma, factura este marcată plătită."
         ],
         "faq": [
           {
-            "q": "Plățile parțiale se potrivesc și din extrase?",
-            "a": "Da, o plată din extras mai mică decât totalul facturii se înregistrează ca plată parțială."
+            "q": "Se asociază și plățile parțiale din extrase?",
+            "a": "Asocierea automată potrivește doar o plată egală cu suma rămasă. O plată mai mică așteaptă pe pagina Bancă, iar când o asociezi manual este înregistrată ca plată parțială."
           },
           {
-            "q": "Reminderele continuă după o plată parțială?",
-            "a": "Da, factura rămâne neplătită până sosește întreaga sumă."
+            "q": "Continuă memento-urile după o plată parțială?",
+            "a": "Da, factura rămâne neplătită până intră toată suma, iar memento-ul cere suma rămasă."
+          }
+        ],
+        "details": [
+          {
+            "title": "Cum se înregistrează o plată parțială",
+            "text": [
+              "În detaliul facturii alege Marchează ca plătită, apoi Plată parțială, și introdu suma sau un procent din total, dacă e mai simplu. Aplicația adaugă fiecare plată la suma plătită până atunci. O factură plătită parțial rămâne neplătită; în lista de facturi poți filtra facturile neplătite, plătite parțial sau plătite integral. Când suma ajunge la total, factura trece singură la plătită.",
+              "Din bancă, asocierea automată potrivește o plată doar când este egală cu suma rămasă. O plată mai mică te așteaptă pe pagina Bancă; când o asociezi manual cu factura, este înregistrată ca plată parțială."
+            ]
+          },
+          {
+            "title": "Unde apare soldul",
+            "text": [
+              "PDF-ul arată cât mai este de plătit, iar codul QR de plată cere doar această sumă. Memento-urile indică suma rămasă, portalul clientului arată soldul, iar plata cu cardul pe factura online este oferită doar pentru rest. În textele e-mailurilor poți folosi variabilele {paid} și {remaining}."
+            ]
+          },
+          {
+            "title": "Limite",
+            "text": [
+              "Aplicația păstrează totalul plătit, nu o listă a plăților individuale cu datele lor; fiecare plată parțială este scrisă în jurnalul de audit. Dacă un client plătește mai mult decât totalul, factura este marcată plătită, iar diferența nu este înregistrată nicăieri, așa că rambursarea sau creditarea rămân în grija ta. Plățile parțiale funcționează pe toate planurile."
+            ]
           }
         ]
       },
@@ -7022,8 +7174,9 @@
         "description": "Conectați facturarea la celelalte instrumente: un API REST cu chei, webhookuri pentru Discord, Slack și propriile sisteme, un flux RSS de facturi și scadențele în calendar.",
         "lead": "Trimiteți alerte în chatul echipei și scadențele în calendar.",
         "points": [
-          "API REST cu propriile chei API și documentație",
-          "Webhookuri când o factură este plătită, vizualizată sau restantă – Discord, Slack sau JSON semnat",
+          "API REST cu chei proprii: doar citire, citire și scriere sau emitere pentru comenzi",
+          "Webhook-uri pentru 13 evenimente, de exemplu plătită, vizualizată sau restantă – Discord, Slack sau JSON semnat",
+          "Server MCP pentru asistenți AI precum Claude sau Cursor",
           "Calendar iCal cu scadențe pentru Google, Apple și Outlook",
           "Flux RSS cu facturile emise"
         ],
@@ -7040,6 +7193,29 @@
           {
             "q": "Calendarul este public?",
             "a": "Linkul conține un token secret cunoscut doar de cei cu care îl partajați și îl puteți regenera oricând."
+          }
+        ],
+        "details": [
+          {
+            "title": "Cheile API și ce pot face",
+            "text": [
+              "Proprietarul sau un administrator creează o cheie în Setări → Chei API și îi alege accesul: doar citire, citire și scriere sau citire, scriere și emiterea facturilor pentru comenzi. Cheia completă este afișată o singură dată; aplicația păstrează doar amprenta ei și o poți revoca oricând. Trimite-o în antetul Authorization ca token Bearer.",
+              "Cu o cheie poți citi și crea facturi și ciorne, le poți marca plătite, poți folosi șabloane de factură și poți înregistra proiecte și timp lucrat. O cheie nu poate emite sau trimite facturi și nici descărca PDF-uri; singura excepție este emiterea facturilor pentru comenzile din magazin, care are nevoie de o permisiune separată și rămâne în limitele zilnice setate de tine. O comandă care nu trece o verificare este salvată ca ciornă pentru verificare."
+            ]
+          },
+          {
+            "title": "Webhook-uri, calendar și RSS",
+            "text": [
+              "În Setări → Integrări poți adăuga până la 10 webhook-uri. Aplicația recunoaște adresele Discord și Slack și formatează mesajul pentru ele; celelalte adrese primesc JSON semnat cu antetul X-Billanta-Signature. Alege evenimentele, de exemplu factură plătită, vizualizată, restantă, memento trimis, import bancar sau termen de TVA, și trimite un mesaj de test. Livrarea se încearcă o singură dată, fără reîncercări.",
+              "Adresele calendarului și ale RSS-ului conțin un token secret doar al tău. Calendarul conține scadențele facturilor emise și primite neplătite și, pentru firmele din Cehia și Slovacia, termenele fiscale pentru anul următor."
+            ]
+          },
+          {
+            "title": "Asistenți AI și limite",
+            "text": [
+              "Serverul MCP îi permite unui asistent AI să citească facturile, contactele, cheltuielile și plățile bancare și să creeze contacte, cheltuieli și ciorne de facturi. Nu emite, nu trimite și nu șterge niciodată nimic. Pașii de configurare sunt în Setări → Chei API.",
+              "Cheile API și webhook-urile sunt incluse de la planul Start în sus. Cereri API pe lună: Start 1 000, Plus 10 000, Business 50 000; încă 10 000 costă 49 CZK și nu expiră. Calendarul și RSS-ul funcționează pe toate planurile."
+            ]
           }
         ]
       },
@@ -7141,10 +7317,10 @@
         "lead": "Fiecare vede și modifică doar ce trebuie.",
         "points": [
           "Invitații prin e-mail pentru colegi și contabili externi",
-          "Roluri de proprietar, administrator, contabil și vizualizator",
-          "Permisiuni separate pentru facturi, clienți, cheltuieli, bancă și rapoarte",
-          "Mai multe firme sub un singur cont",
-          "Setările firmei și cheile API doar pentru proprietari și administratori"
+          "Rolurile proprietar, administrator, contabil și cititor",
+          "Acces de citire sau scriere pe fiecare zonă: facturi, contacte, cheltuieli, bancă, rapoarte, proiecte și facturi recurente",
+          "Mai multe firme cu un singur cont de autentificare",
+          "Setările firmei și cheile API doar pentru proprietari și administratori, dacă nu le acordă altcuiva"
         ],
         "steps": [
           "Trimiteți o invitație în Setări → Echipă.",
@@ -7153,12 +7329,33 @@
         ],
         "faq": [
           {
-            "q": "Poate contabilul doar să citească?",
-            "a": "Da. Dați-i rolul de vizualizator sau setați domeniile individuale doar pentru citire în cadrul rolului de contabil."
+            "q": "Poate contabilul să aibă doar drept de citire?",
+            "a": "Da. Dă-i rolul de cititor sau setează anumite zone doar pentru citire. Reține că rolul de contabil poate edita implicit."
           },
           {
-            "q": "Plătesc pentru fiecare utilizator?",
-            "a": "Consultați pagina de prețuri. Invitarea colegilor face parte din aplicație."
+            "q": "Plătesc per utilizator?",
+            "a": "Fiecare plan include un număr de persoane: Free și Start 1, Plus 3, Business 10, plus până la 2 contabili pe orice plan. Utilizatori suplimentari se pot cumpăra pe Plus și Business."
+          }
+        ],
+        "details": [
+          {
+            "title": "Cele patru roluri",
+            "text": [
+              "Proprietarul poate face orice și nu poate fi eliminat. Un administrator poate și el face orice, inclusiv să invite persoane și să schimbe setările firmei. Un contabil poate implicit să editeze facturi, contacte, cheltuieli, plăți bancare și exporturi și doar să citească setările. Un cititor vede tot și nu schimbă nimic.",
+              "Pentru fiecare persoană poți merge mai departe: setezi fiecare zonă pe fără acces, citire sau scriere, permiți sau blochezi acțiuni anume precum emiterea, trimiterea, anularea sau aprobarea cheltuielilor și limitezi ce înregistrări vede – toată firma, tot dar cu editare doar pentru ale sale, sau doar ale sale. Profiluri gata făcute precum Facturare, Asistent cheltuieli sau Consultant fiscal completează asta pentru tine."
+            ]
+          },
+          {
+            "title": "Câte persoane poți adăuga",
+            "text": [
+              "Numărul de persoane depinde de plan, inclusiv proprietarul: Free 1, Start 1, Plus 3, Business 10. Pe orice plan poți adăuga în plus până la 2 contabili. Pe Plus și Business poți cumpăra utilizatori suplimentari. După trecerea la un plan inferior nu este eliminat nimeni; aplicația doar refuză invitațiile noi."
+            ]
+          },
+          {
+            "title": "Invitații și securitate",
+            "text": [
+              "O invitație este valabilă 7 zile. Colegul tău vede pentru ce firmă și ce rol este și trebuie să se autentifice cu aceeași adresă de e-mail la care a fost trimisă. Extinderea accesului cuiva cere o nouă confirmare prin parolă, cod de autentificare sau cheie de acces (passkey). Invitațiile și schimbările de rol sunt scrise în jurnalul de audit."
+            ]
           }
         ]
       },
@@ -7234,9 +7431,9 @@
         "description": "O pagină publică simplă pentru afacerea dumneavoastră: ce faceți, cât costă și cum vă pot contacta clienții. Puneți linkul în semnătura e-mailului, pe facturi sau pe rețelele sociale.",
         "lead": "O carte de vizită pe web, fără să construiți un site. Activați-l, completați-l și distribuiți linkul.",
         "points": [
-          "Adresă proprie a profilului, inclusiv subdomeniu",
-          "Descriere, servicii cu prețuri și date de contact",
-          "Verificare în timp real că adresa este liberă",
+          "Adresa proprie a profilului, cu verificare pe loc dacă este liberă",
+          "Descriere, până la 12 servicii cu prețuri și date de contact",
+          "Formular de contact și comenzi opționale, care sosesc ca ciorne",
           "Un profil dezactivat este ascuns, iar setările lui rămân salvate"
         ],
         "steps": [
@@ -7246,12 +7443,28 @@
         ],
         "faq": [
           {
-            "q": "Ce se întâmplă cu vechea adresă după o schimbare?",
-            "a": "Nu mai funcționează. Distribuiți din nou noua adresă."
+            "q": "Ce se întâmplă cu adresa veche după o schimbare?",
+            "a": "Nu mai funcționează. Distribuie din nou adresa nouă."
           },
           {
-            "q": "Sunt facturile mele vizibile în profil?",
-            "a": "Nu. Profilul afișează doar ce scrieți în el."
+            "q": "Se văd facturile mele pe profil?",
+            "a": "Nu. Profilul arată ce scrii în el și datele firmei pe care alegi să le afișezi. Facturile și datele bancare nu apar niciodată acolo."
+          }
+        ],
+        "details": [
+          {
+            "title": "Ce arată profilul",
+            "text": [
+              "Profilul are propria adresă pe Billanta, de exemplu /p/numele-tau. Alege adresa în Setări → Profil public: între 3 și 40 de caractere, litere mici, cifre și cratime. Aplicația verifică imediat dacă este liberă.",
+              "Scrie un slogan scurt și un text despre afacerea ta și adaugă până la 12 servicii cu descriere și preț, fie ca text („de la 500 CZK”), fie ca preț unitar. Pe lângă acestea, profilul poate arăta numele firmei, logo-ul, codul de identificare și codul de TVA, adresa, e-mailul, site-ul și telefonul. Tu decizi care dintre aceste date apar; telefonul este ascuns dacă nu îl activezi. Datele bancare nu sunt afișate niciodată."
+            ]
+          },
+          {
+            "title": "Formular de contact și comenzi",
+            "text": [
+              "Un buton Cere o ofertă deschide e-mailul vizitatorului cu adresa ta deja completată. Poți activa și un formular de contact; mesajele sosesc ca notificări în aplicație. Cu comenzile activate, un vizitator alege serviciile tale, își completează datele (căutarea după codul de identificare funcționează și aici) și trimite comanda. Aceasta ajunge în facturile tale ca ciornă pentru verificare; nimic nu se emite și nu se trimite automat pe e-mail. Dacă vrei plata în avans, vizitatorul vede după comandă datele tale de plată cu un cod QR.",
+              "Fiecare vizitator poate trimite cel mult 5 mesaje sau comenzi pe oră. Dacă ai completat o meserie și un oraș, poți apărea și în catalogul de firme Billanta. Modificările apar pe profil în aproximativ un minut."
+            ]
           }
         ]
       },
@@ -7291,23 +7504,39 @@
       "templates": {
         "name": "Șabloane și facturare în masă",
         "title": "Șabloane de facturi și facturare în masă",
-        "description": "Salvați o factură repetată ca șablon și emiteți-o dintr-un clic, câte una sau în masă, pentru mai mulți clienți.",
+        "description": "Salvează o factură ca șablon și refolosește-o cu un clic, câte una sau în masă pentru până la 200 de clienți.",
         "lead": "Facturați abonamente de servicii, cotizații sau chirii tuturor deodată. Fiecare client primește propriul document.",
         "points": [
-          "Un șablon din orice document, prin „Salvează ca șablon”",
-          "O galerie de șabloane gata pregătite, de ex. factură de avans sau chirie",
-          "Emiterea în masă a aceluiași șablon pentru clienții selectați",
-          "Fiecare document primește propriul număr din seria de numerotare"
+          "Un șablon din orice document prin „Salvează ca șablon”",
+          "O galerie de șabloane gata făcute, de exemplu factură de avans sau chirie",
+          "Facturare în masă dintr-un șablon pentru până la 200 de clienți selectați",
+          "Ciorne pentru verificare sau documente emise imediat cu numere din seria ta"
         ],
         "steps": [
-          "Deschideți o factură și alegeți Salvează ca șablon sau alegeți un șablon gata pregătit.",
-          "În Facturare în masă alegeți șablonul și clienții.",
-          "Documentele sunt emise și gata de trimis."
+          "Deschide o factură și alege Salvează ca șablon sau alege un șablon gata făcut.",
+          "În Facturare în masă alege șablonul, clienții și data emiterii.",
+          "Primești o ciornă pentru fiecare client sau documente emise dacă bifezi Emite imediat."
         ],
         "faq": [
           {
             "q": "Prin ce diferă de facturile recurente?",
-            "a": "O factură recurentă se emite singură, după un program. Un șablon îl folosiți oricând doriți, pentru mai mulți clienți deodată."
+            "a": "O factură recurentă creează singură o ciornă după un program. Un șablon îl folosești oricând vrei, pentru un client sau pentru mai mulți deodată."
+          }
+        ],
+        "details": [
+          {
+            "title": "Ce reține un șablon",
+            "text": [
+              "Un șablon păstrează tipul documentului (factură, factură proformă, notă de credit sau ofertă), clientul dacă vrei unul fix, moneda, termenul de plată în zile, metoda de plată, textele de deasupra și de sub produse și până la 200 de produse cu cantitate, unitate, preț, cotă de TVA și reducere. Șabloanele cele mai folosite apar primele.",
+              "Șabloanele gata făcute acoperă munca plătită la oră, un abonament lunar, vânzarea de bunuri, o factură de avans, o ofertă și chiria. Alege unul, schimbă ce ai nevoie și salvează-l ca al tău."
+            ]
+          },
+          {
+            "title": "Facturarea în masă pas cu pas",
+            "text": [
+              "Deschide Facturi → Facturare în masă, alege șablonul și bifează clienții din contacte. Caută și Selectează tot te ajută la listele lungi; o rulare acceptă până la 200 de clienți. Setezi o singură dată de emitere pentru toți; data scadenței este data emiterii plus termenul de plată din șablon. Implicit fiecare client primește o ciornă pe care o poți verifica și emite. Dacă bifezi Emite imediat, fiecare document este emis pe loc și primește următorul număr din seria ta de numerotare.",
+              "Fiecare client primește aceleași produse și aceleași sume. Facturarea în masă nu trimite e-mailuri; trimite documentele din lista de facturi când ești gata, iar pe planul Free documentele emise intră în limita lunară de 10."
+            ]
           }
         ]
       },
@@ -7343,23 +7572,43 @@
       "bilingual": {
         "name": "Facturi bilingve",
         "title": "Facturi bilingve pentru clienți din străinătate",
-        "description": "Etichetele de pe factura PDF pot fi în două limbi, de ex. „Datum vystavení / Issue date”. Puteți alege dintre 16 limbi, printre care cehă, slovacă, engleză și germană.",
+        "description": "Etichetele de pe factura PDF pot fi în două limbi, de exemplu „Datum vystavení / Issue date”. Poți alege dintre 18 limbi, printre care ceha, slovaca, engleza și germana.",
         "lead": "Clientul din străinătate înțelege factura, la fel și contabilul dumneavoastră local.",
         "points": [
-          "A doua limbă a etichetelor: oricare dintre cele 16 limbi ale documentelor",
-          "Întreaga aplicație și e-mailurile în trei limbi",
-          "Facturi în valută, cu conversie la cursul de schimb",
-          "Dacă factura este deja în limba respectivă, rămâne într-o singură limbă"
+          "A doua limbă a etichetelor: oricare dintre cele 18 limbi ale documentelor",
+          "Orice tip de document: factură, factură proformă, notă de credit și ofertă",
+          "Facturi în valută cu conversie la cursul de schimb",
+          "Dacă factura este deja în acea limbă, rămâne într-o singură limbă"
         ],
         "steps": [
-          "În Setări → Facturi alegeți a doua limbă a PDF-ului.",
-          "Emiteți factura ca de obicei.",
-          "PDF-ul are etichete în ambele limbi."
+          "În Setări → Facturi alege PDF bilingv și a doua limbă.",
+          "Emite factura ca de obicei.",
+          "PDF-ul are etichetele în ambele limbi."
         ],
         "faq": [
           {
-            "q": "Se traduc și textele articolelor?",
-            "a": "Nu. Etichetele documentului sunt bilingve; articolele le scrieți așa cum aveți nevoie."
+            "q": "Se traduc și textele produselor?",
+            "a": "Nu. Etichetele documentului sunt bilingve; produsele le scrii cum ai nevoie."
+          },
+          {
+            "q": "Este bilingv și e-mailul cu factura?",
+            "a": "Nu. E-mailul este în limba principală a facturii. E-mailurile către clienți pot fi în oricare dintre cele 18 limbi ale documentelor."
+          }
+        ],
+        "details": [
+          {
+            "title": "Cum se combină cele două limbi",
+            "text": [
+              "Fiecare factură are o limbă principală, pe care o alegi în câmpul Limbă din formularul de factură; valoarea implicită a firmei este în setările facturilor. Cu a doua limbă PDF activată, fiecare etichetă din PDF arată ambele variante, de exemplu „Odběratel / Customer” sau „Datum splatnosti / Due date”. Etichetele care sună la fel în ambele limbi sunt tipărite o singură dată.",
+              "Poți combina oricare două dintre cele 18 limbi ale documentelor: cehă, slovacă, engleză, germană, poloneză, franceză, spaniolă, italiană, olandeză, portugheză, maghiară, română, ucraineană, bulgară, slovenă, croată, japoneză și thailandeză. Dacă emiți o factură direct în a doua limbă, PDF-ul este doar în acea limbă, fără etichete repetate."
+            ]
+          },
+          {
+            "title": "Ce rămâne într-o singură limbă",
+            "text": [
+              "Doar etichetele tipărite sunt bilingve. Descrierile produselor și notele rămân exact cum le scrii, așa că pentru un client străin scrie-le într-o limbă pe care o înțelege sau în ambele. E-mailul cu factura, pagina online a facturii și fișierul ISDOC folosesc doar limba principală a documentului.",
+              "A doua limbă este o singură setare pentru toată firma. Nu există o a doua limbă separată pentru fiecare client; pentru o anumită factură schimbi limba principală în formular. Setarea este inclusă în toate planurile și o pot modifica proprietarii și administratorii."
+            ]
           }
         ]
       },
@@ -7369,10 +7618,10 @@
         "description": "Modificați e-mailurile pentru facturi și remindere și inserați în ele, precum și în notele documentelor, variabile ca '{number}', '{due_date}' sau propriul text.",
         "lead": "Scrieți textul o singură dată; datele reale se completează la trimitere.",
         "points": [
-          "Text propriu pentru e-mailurile cu facturi și remindere",
+          "Text propriu pentru e-mailurile cu factura și cu memento-ul de plată",
           "Un câmp gol folosește textul implicit",
-          "Variabile ca {number}, {due_date}, {vs} sau {customer}",
-          "Variabile proprii, utilizabile în e-mailuri și note",
+          "Variabile precum {number}, {due_date}, {vs} sau {customer}",
+          "Până la 30 de variabile proprii în e-mailuri și note",
           "Variabile numerice în formulele câmpurilor personalizate ale facturii"
         ],
         "steps": [
@@ -7384,6 +7633,27 @@
           {
             "q": "Unde găsesc lista variabilelor?",
             "a": "În Setări → Variabile, unde puteți adăuga și variabile proprii."
+          }
+        ],
+        "details": [
+          {
+            "title": "Ce poți seta",
+            "text": [
+              "În Setări → E-mailuri către clienți setezi numele expeditorului pe care îl văd clienții, adresa de răspuns (implicit e-mailul firmei) și dacă vrei o copie ascunsă a fiecărui e-mail. Apoi editezi subiectul și textul e-mailului cu factura și al e-mailului cu memento-ul, o semnătură comună și culoarea butonului. O previzualizare arată rezultatul.",
+              "E-mailurile pleacă de pe adresa de trimitere Billanta cu numele tău și adresa ta de răspuns, nu de pe propriul tău server de e-mail. PDF-ul este atașat implicit; pentru firmele din Cehia și Slovacia poți atașa și fișierul ISDOC, plus orice fișiere marcate pentru trimitere pe factură. E-mailul arată și suma, data scadenței, simbolul variabil, un cod QR de plată și un link către factura online."
+            ]
+          },
+          {
+            "title": "Variabile",
+            "text": [
+              "Variabilele predefinite includ {number}, {amount}, {remaining}, {due_date}, {issue_date}, {vs}, {customer}, {link}, {company}, {iban}, {year} și {reminder_no}; lista completă este în Setări → Variabile. Poți adăuga până la 30 de variabile proprii, de exemplu un număr de contract, și le poți folosi în textele e-mailurilor, în semnătură și în notele de deasupra și de sub produse. O variabilă pe care aplicația nu o cunoaște rămâne în text așa cum ai scris-o."
+            ]
+          },
+          {
+            "title": "Bine de știut",
+            "text": [
+              "E-mailul urmează limba facturii, dar textul tău personalizat este o singură variantă folosită pentru toate limbile. E-mailurile cu memento nu au atașamente, doar linkul către factură. Aplicația înregistrează dacă un e-mail a fost livrat sau respins și te anunță când clientul deschide factura online; nu urmărește deschiderea e-mailurilor. Setările e-mailurilor sunt incluse în toate planurile."
+            ]
           }
         ]
       },
@@ -7495,29 +7765,51 @@
         "description": "Facturați pentru firma dumneavoastră și pentru activitatea de liber-profesionist dintr-un singur cont. Fiecare companie are propriile documente, serii de numerotare, echipă și setări, la un clic distanță.",
         "lead": "O singură conectare, evidențe separate pentru fiecare companie.",
         "points": [
-          "Adăugați o companie în Setări → Companiile mele",
-          "Comutați între companii din meniul de sub avatar",
-          "Datele, seriile de numerotare, banca și backupurile rămân separate",
-          "Un rol diferit în fiecare companie, de ex. proprietar aici, contabil dincolo",
-          "Contabilii deservesc mai mulți clienți fără conturi suplimentare"
+          "Adaugă o firmă în Setări → Firmele mele",
+          "Comută între firme din meniul de sub avatar",
+          "Datele, seriile de numerotare, banca și copiile de siguranță rămân separate",
+          "Alt rol în fiecare firmă, de exemplu proprietar aici, contabil acolo",
+          "Contabilii lucrează pentru mai mulți clienți fără conturi suplimentare"
         ],
         "steps": [
-          "Deschideți Setări → Companiile mele.",
-          "Introduceți numele noii companii și acceptați condițiile.",
-          "Completați datele companiei și începeți să facturați."
+          "Deschide Setări → Firmele mele sau Adaugă o firmă din meniul avatarului.",
+          "Introdu numele noii firme și acceptă termenii.",
+          "Completează datele firmei și începe să facturezi."
         ],
         "faq": [
           {
-            "q": "Se plătește separat pentru fiecare companie?",
-            "a": "Fiecare companie are propriul plan. Puteți folosi planul gratuit pentru fiecare dintre ele."
+            "q": "Se facturează fiecare firmă separat?",
+            "a": "Da, fiecare firmă are propriul plan și poți folosi planul gratuit pentru fiecare dintre ele. Perioada de probă gratuită a unui plan plătit este oferită de regulă o singură dată per persoană, așa că a doua firmă pe care o deții începe de obicei pe Free."
           },
           {
-            "q": "Pot muta documente între companii?",
-            "a": "Nu, un document aparține întotdeauna unei singure companii. Fiecare companie are și propria listă de contacte."
+            "q": "Pot muta documente între firme?",
+            "a": "Nu, un document aparține mereu unei singure firme. Fiecare firmă are și propria listă de contacte."
           },
           {
-            "q": "Câte companii pot avea?",
-            "a": "Până la 10 ca proprietar. Oricine vă poate invita în alte companii prin echipa sa."
+            "q": "Câte firme pot avea?",
+            "a": "Până la 10 ca proprietar și încă 10 pentru fiecare supliment de locuri pentru firme. Oricine te poate invita în alte firme prin echipa sa."
+          }
+        ],
+        "details": [
+          {
+            "title": "Cum sunt ținute firmele separat",
+            "text": [
+              "Fiecare firmă are propriile facturi, contacte, cheltuieli, serii de numerotare, conturi bancare, setări, echipă și plan. Separarea este impusă chiar de baza de date: cât lucrezi într-o firmă, aplicația poate citi și scrie doar înregistrările acelei firme. Comutarea se face cu un clic în meniul avatarului sau în Setări → Firmele mele, iar aplicația ține minte ce firmă aveai deschisă.",
+              "Rolul tău poate fi diferit în fiecare firmă. Poți fi proprietarul propriei activități ca persoană fizică autorizată, administrator în firma unui prieten și contabil pentru mai mulți clienți, totul cu un singur e-mail și o singură parolă."
+            ]
+          },
+          {
+            "title": "Adăugarea unei firme pas cu pas",
+            "text": [
+              "Mergi în Setări → Firmele mele, completează numele la Adaugă încă o firmă, acceptă termenii și apasă Creează firma. Devii proprietarul ei și ajungi la Datele firmei. Introdu codul de identificare, iar aplicația completează numele și adresa din registrul comerțului. Apoi configurează contul bancar și seria de numerotare și emite prima factură.",
+              "Țara fiscală se alege la configurare și poate fi schimbată până la emiterea primei facturi."
+            ]
+          },
+          {
+            "title": "Limite și facturare",
+            "text": [
+              "Poți deține cel mult 10 firme. Dacă ai nevoie de mai multe, adaugă încă 10 locuri pentru 99 CZK pe lună, pe orice plan. Firmele în care ai fost invitat nu se pun la socoteală. Fiecare firmă are planul și factura ei; nu există un abonament comun pentru toate, iar documentele sau contactele nu pot fi mutate de la o firmă la alta."
+            ]
           }
         ]
       },

@@ -91,6 +91,38 @@ export function getFeaturePage(slug: string): FeaturePage | undefined {
   return FEATURE_PAGES.find((f) => f.slug === slug);
 }
 
+/**
+ * Hand-picked links for pages with a longer write-up (`items.<key>.details`):
+ * the features, calculators, guides and letter templates the text talks
+ * about. Pages without an entry fall back to `relatedFeaturePages`.
+ */
+export type FeatureLink =
+  | { kind: 'feature'; slug: string }
+  | { kind: 'calculator'; slug: string }
+  | { kind: 'guide'; slug: string }
+  | { kind: 'template'; slug: string }
+  | { kind: 'reminder'; slug: string };
+
+const f = (slug: string): FeatureLink => ({ kind: 'feature', slug });
+const calc = (slug: string): FeatureLink => ({ kind: 'calculator', slug });
+
+export const FEATURE_LINKS: Readonly<Record<string, readonly FeatureLink[]>> = {
+  voice: [f('ai-invoice-prefill'), f('company-lookup-ares'), f('required-fields-check'), calc('company-lookup')],
+  bilingual: [f('foreign-currency-invoices'), f('required-fields-check'), f('emails-and-variables'), calc('cnb-exchange-rates'), calc('invoice-requirements')],
+  emails: [f('payment-reminders'), f('isdoc'), f('client-portal'), f('qr-payments'), { kind: 'reminder', slug: 'payment-reminder' }],
+  team: [f('audit-log'), f('multiple-companies'), f('accountant-export'), calc('tax-calendar')],
+  expenses: [f('payment-matching'), f('accountant-export'), f('vat-returns-epo'), f('tax-estimate'), calc('vat'), calc('self-employed-tax')],
+  publicProfile: [f('client-portal'), f('qr-payments'), f('company-lookup-ares'), calc('company-lookup')],
+  templates: [f('quotes-and-proforma-invoices'), f('emails-and-variables'), f('foreign-currency-invoices'), { kind: 'template', slug: 'proforma-invoice' }, { kind: 'template', slug: 'vat-payer' }],
+  partialPayments: [f('payment-matching'), f('qr-payments'), f('payment-reminders'), f('card-payments'), calc('qr-payment')],
+  reminders: [f('emails-and-variables'), f('partial-payments'), f('payment-matching'), f('client-portal'), { kind: 'reminder', slug: 'payment-reminder' }, { kind: 'reminder', slug: 'payment-demand' }, calc('due-date')],
+  accounting: [f('expense-tracking'), f('isdoc'), f('vat-returns-epo'), f('team-and-roles'), f('data-backups'), calc('cnb-exchange-rates')],
+  isdoc: [f('required-fields-check'), f('accountant-export'), f('emails-and-variables'), calc('isdoc-viewer'), calc('invoice-requirements'), { kind: 'guide', slug: 'e-invoicing-slovakia-2027' }],
+  vat: [f('expense-tracking'), f('accountant-export'), f('foreign-currency-invoices'), calc('vat'), calc('tax-calendar'), calc('unreliable-vat-payer'), { kind: 'guide', slug: 'vat-return-control-statement' }, { kind: 'guide', slug: 'identified-person' }],
+  integrations: [f('team-and-roles'), f('ai-invoice-prefill'), f('time-tracking'), f('templates-and-bulk-invoicing'), calc('tax-calendar')],
+  companies: [f('team-and-roles'), f('company-lookup-ares'), f('data-backups'), f('switch-from-another-app'), calc('company-lookup')]
+};
+
 /** A few neighbours for internal linking, wrapping around the list. */
 export function relatedFeaturePages(slug: string, count = 3): FeaturePage[] {
   const i = FEATURE_PAGES.findIndex((f) => f.slug === slug);

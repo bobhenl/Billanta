@@ -6709,6 +6709,7 @@
     "stepsTitle": "So funktioniert es",
     "faqTitle": "Häufige Fragen",
     "relatedTitle": "Weitere Funktionen",
+    "linksTitle": "Verwandte Funktionen, Rechner und Ratgeber",
     "cta": "Kostenloses Konto erstellen",
     "ctaNote": "Keine Kreditkarte. Alle Funktionen stehen direkt nach der Registrierung zur Verfügung.",
     "more": "Mehr erfahren",
@@ -6746,11 +6747,11 @@
         "description": "Exportieren Sie Rechnungen als ISDOC, den tschechischen E-Rechnungsstandard, den die meisten Buchhaltungsprogramme importieren können.",
         "lead": "ISDOC ist das tschechische Format für elektronische Rechnungen. Ihre Buchhaltung importiert es, ohne etwas abzutippen.",
         "points": [
-          "ISDOC-Export jeder Rechnung mit einem Klick",
-          "Enthält Lieferant, Kunde, Positionen, USt-Sätze und Zahlungsdaten",
-          "Nützlich für Buchhaltungen, Großkunden und öffentliche Auftraggeber",
-          "Auch als PDF und CSV herunterladbar",
-          "E-Rechnungsdatei im Format UBL 2.1 (Peppol BIS 3.0) für slowakische Kunden; der Versand über Peppol für die slowakische Pflicht ab 2027 ist in Vorbereitung"
+          "Download als ISDOC 6.0.2 für jede ausgestellte Rechnung",
+          "Enthält Lieferant, Kunde, Positionen, MwSt.-Sätze und Zahlungsdaten",
+          "Auf Wunsch an die Rechnungs-E-Mail angehängt",
+          "PDF-Downloads gibt es auch",
+          "E-Rechnung als UBL 2.1 (Peppol BIS 3.0), z. B. für slowakische Kunden"
         ],
         "steps": [
           "Stellen Sie wie gewohnt eine Rechnung aus.",
@@ -6760,11 +6761,32 @@
         "faq": [
           {
             "q": "Wer braucht ISDOC?",
-            "a": "Vor allem Buchhaltungen und Unternehmen, die Rechnungen automatisch importieren. Manche öffentlichen Stellen und große Firmen verlangen E-Rechnungen."
+            "a": "Vor allem Buchhalter und Firmen, die Rechnungen automatisch importieren. Manche Behörden und große Unternehmen verlangen E-Rechnungen."
           },
           {
             "q": "Ersetzt ISDOC das PDF?",
-            "a": "Nein, es ergänzt es. Ihr Kunde erhält weiterhin ein lesbares PDF; ISDOC ist für Maschinen."
+            "a": "Nein, es ergänzt es. Ihr Kunde bekommt weiterhin ein lesbares PDF; ISDOC ist für Maschinen."
+          }
+        ],
+        "details": [
+          {
+            "title": "So bekommen Sie die Datei",
+            "text": [
+              "Stellen Sie die Rechnung aus, öffnen Sie sie und wählen Sie ISDOC im Menü Mehr. Die Datei wird aus den aktuellen Daten des ausgestellten Dokuments in ISDOC-Version 6.0.2 erzeugt. Entwürfe haben keine ISDOC-Datei, weil sie noch nicht endgültig sind.",
+              "Wenn Ihr Kunde oder sein Buchhalter zu jeder Rechnung ISDOC möchte, schalten Sie den ISDOC-Anhang unter Einstellungen → Kunden-E-Mails ein. Jede Rechnungs-E-Mail enthält dann das PDF und die .isdoc-Datei zusammen."
+            ]
+          },
+          {
+            "title": "UBL und Peppol",
+            "text": [
+              "Neben ISDOC können Sie für Rechnungen und Gutschriften eine UBL-2.1-Datei im Format Peppol BIS 3.0 herunterladen. Die Slowakei plant, strukturierte E-Rechnungen ab 2027 vorzuschreiben, und UBL ist das dort verwendete Format. Vor dem Download kann die App prüfen, ob die Rechnung alles enthält, was Peppol braucht. Die Datei ist ein Download; die App verschickt sie nicht für Sie über das Peppol-Netz."
+            ]
+          },
+          {
+            "title": "Wer es nutzen kann",
+            "text": [
+              "ISDOC ist ein tschechisches Format und wird tschechischen und slowakischen Firmen angeboten; Firmen aus anderen Ländern bekommen UBL. Die Downloads sind in jedem Tarif enthalten. Die App importiert keine ISDOC-Dateien, die Sie empfangen. Um eine anzusehen, öffnen Sie sie im kostenlosen ISDOC-Viewer, der sie auch auf die vorgeschriebenen Rechnungsangaben prüft."
+            ]
           }
         ]
       },
@@ -6801,24 +6823,40 @@
         "description": "Nach Ablauf der Fälligkeit senden wir Ihrem Kunden eine höfliche Erinnerung per E-Mail. Sie legen Intervall und maximale Anzahl der Erinnerungen fest.",
         "lead": "Schluss mit dem Nachhalten, wer noch nicht bezahlt hat. Erinnerungen gehen automatisch raus, sobald eine Rechnung überfällig ist.",
         "points": [
-          "Erinnerungen an überfällige Rechnungen werden automatisch per E-Mail versendet",
-          "Einstellbarer Abstand zwischen den Erinnerungen und Höchstanzahl",
-          "Jede Erinnerung verlinkt auf die Rechnung mit QR-Zahlung",
-          "Die Erinnerungen enden, sobald die Rechnung bezahlt ist"
+          "Mahnungen bei Überfälligkeit gehen automatisch per E-Mail raus",
+          "Einstellbarer Abstand zwischen Mahnungen und Höchstzahl",
+          "Jede Mahnung verlinkt auf die Rechnung mit QR-Zahlung",
+          "Mahnungen stoppen, sobald die Rechnung bezahlt ist"
         ],
         "steps": [
-          "Aktivieren Sie die Erinnerungen in den Rechnungseinstellungen und wählen Sie ein Intervall.",
-          "Eine Rechnung nach Ablauf der Fälligkeit wird als überfällig markiert.",
-          "Ihr Kunde erhält Erinnerungen, bis er bezahlt oder das Limit erreicht ist."
+          "Mahnungen sind standardmäßig an; Abstand und Höchstzahl stellen Sie unter Einstellungen → Rechnungen ein.",
+          "Eine Rechnung nach dem Fälligkeitsdatum wird als überfällig markiert.",
+          "Ihr Kunde bekommt Mahnungen, bis er zahlt oder die Höchstzahl erreicht ist."
         ],
         "faq": [
           {
-            "q": "Wie oft werden Erinnerungen gesendet?",
-            "a": "Standardmäßig im Abstand von 7 Tagen; Abstand und Höchstanzahl können Sie in den Einstellungen ändern."
+            "q": "Wie oft werden Mahnungen gesendet?",
+            "a": "Standardmäßig alle 7 Tage, höchstens 3-mal. Beides können Sie unter Einstellungen → Rechnungen ändern."
           },
           {
-            "q": "Kann ich eine Erinnerung manuell senden?",
-            "a": "Ja, für eine überfällige Rechnung können Sie jederzeit eine Erinnerung senden."
+            "q": "Kann ich eine Mahnung manuell senden?",
+            "a": "Ja, jederzeit aus der Rechnungsdetailansicht, auch vor dem Fälligkeitsdatum und im Tarif Free."
+          }
+        ],
+        "details": [
+          {
+            "title": "Wann eine Mahnung rausgeht",
+            "text": [
+              "Einmal am Tag sucht die App nach ausgestellten Rechnungen und Proformas, deren Fälligkeitsdatum vorbei ist und die noch nicht vollständig bezahlt sind. Die erste Mahnung geht beim ersten Durchlauf nach dem Fälligkeitsdatum raus, die weiteren nach dem eingestellten Abstand. Standardmäßig beträgt der Abstand 7 Tage und die Höchstzahl 3 Mahnungen; den Abstand können Sie auf 1 bis 60 Tage und die Höchstzahl auf 1 bis 10 setzen. Angebote und Gutschriften bekommen nie Mahnungen, ebenso wenig Kunden ohne E-Mail-Adresse.",
+              "Jede Mahnung ist in der Sprache der Rechnung und nennt den Restbetrag, das Fälligkeitsdatum, das Variabelsymbol und einen QR-Code zum Bezahlen, mit Link zur Online-Rechnung. Ab der zweiten Mahnung ist der Ton bestimmter. Betreff und Text können Sie unter Einstellungen → Kunden-E-Mails umschreiben, mit Variablen wie {reminder_no} oder {remaining}."
+            ]
+          },
+          {
+            "title": "Tarife und manuelle Mahnungen",
+            "text": [
+              "Automatische Mahnungen sind ab dem Tarif Start enthalten. In jedem Tarif, auch in Free, können Sie eine Mahnung von Hand aus der Rechnungsdetailansicht senden, auch vor dem Fälligkeitsdatum. Die App benachrichtigt Sie über überfällige Rechnungen und über jede versendete Mahnung.",
+              "Mahnungen berechnen keine Verzugszinsen oder Gebühren und gehen nur per E-Mail raus. Für einen förmlichen Brief nutzen Sie die kostenlosen Vorlagen für Zahlungserinnerung und Zahlungsaufforderung."
+            ]
           }
         ]
       },
@@ -6888,14 +6926,14 @@
         "lead": "Unterwegs und müssen jemandem etwas in Rechnung stellen? Senden Sie eine Sprachnachricht, und der Entwurf wartet in der App auf Sie.",
         "points": [
           "Sprachnachrichten über ein verknüpftes Telegram-Konto",
-          "Die KI erkennt Kunde, Positionen, Mengen und Preise",
-          "Sie erstellt einen Entwurf – ohne Ihre Prüfung wird nichts versendet",
-          "Funktioniert auf Tschechisch und Slowakisch"
+          "Die KI erkennt Kundennamen, Positionen, Mengen und Preise",
+          "Es entsteht ein Entwurf – nichts wird ohne Ihre Prüfung ausgestellt oder verschickt",
+          "Für Tschechisch und Slowakisch gemacht"
         ],
         "steps": [
-          "Verknüpfen Sie Telegram in den Einstellungen.",
-          "Sagen Sie, wem Sie was in Rechnung stellen.",
-          "Prüfen Sie den Entwurf in der App und stellen Sie ihn aus."
+          "Ein Inhaber oder Admin verknüpft Telegram unter Einstellungen → Telegram & WhatsApp.",
+          "Schicken Sie dem Bot eine Sprachnachricht: wem Sie was in Rechnung stellen.",
+          "Öffnen Sie den Entwurf unter Rechnungen, prüfen Sie Kunde und Positionen und stellen Sie die Rechnung aus."
         ],
         "faq": [
           {
@@ -6904,7 +6942,33 @@
           },
           {
             "q": "Muss ich förmlich sprechen?",
-            "a": "Nein, Alltagssprache genügt."
+            "a": "Nein, Alltagssprache reicht."
+          },
+          {
+            "q": "Verbraucht eine Sprachnachricht meine KI-Credits?",
+            "a": "Nein. Sprachnachrichten über Telegram zählen nicht zu den monatlichen KI-Credits Ihres Tarifs."
+          }
+        ],
+        "details": [
+          {
+            "title": "Was mit Ihrer Sprachnachricht passiert",
+            "text": [
+              "Der Bot lädt die Aufnahme herunter, wandelt sie in Text um und holt heraus, was eine Rechnung braucht: den Namen des Kunden, seine Firmennummer, wenn Sie sie nennen, die Positionen mit Menge und Einzelpreis, den MwSt.-Satz, falls Sie einen erwähnen, die Währung und eine eventuelle Notiz. Nennen Sie eine Firmennummer, prüft die App sie im Register ARES.",
+              "Das Ergebnis ist ein Entwurf in Ihrer Rechnungsliste, zur Prüfung markiert und noch ohne Nummer. Wird die Firmennummer im Register nicht gefunden, ist der Entwurf markiert, damit Sie genauer hinsehen. Wählen Sie den Kunden aus Ihren Kontakten, ergänzen Sie das Fälligkeitsdatum, prüfen Sie die Beträge und stellen Sie die Rechnung mit einem Klick aus."
+            ]
+          },
+          {
+            "title": "Verknüpfung und Grenzen",
+            "text": [
+              "Nur der Inhaber oder ein Admin der Firma kann Telegram verknüpfen. Die App zeigt einen einmaligen Code, der 30 Minuten gilt; der Button öffnet den Bot mit bereits eingetragenem Code. Verknüpfen Sie ihn in einem privaten Chat. Ein Telegram-Konto gehört zu einer Firma, aber mehrere Kollegen können jeweils ihr eigenes Konto mit derselben Firma verknüpfen.",
+              "Eine Sprachnachricht darf bis zu 10 Minuten lang sein, und eine Person kann bis zu 20 Nachrichten pro Stunde senden. Längere Nachrichten werden übersprungen."
+            ]
+          },
+          {
+            "title": "Was es nicht tut",
+            "text": [
+              "Der Sprachkanal stellt nie eine Rechnung aus, vergibt keine Nummer und verschickt nichts. Das Ausstellen ist immer ein Klick einer Person in der App. WhatsApp ist noch nicht angebunden; derzeit funktioniert nur Telegram. Der Bot antwortet auf Tschechisch. Wenn Sie den Auftragstext lieber tippen oder einfügen, nutzen Sie stattdessen das KI-Vorausfüllen im Rechnungsformular."
+            ]
           }
         ]
       },
@@ -6914,24 +6978,47 @@
         "description": "Erfassen Sie Eingangsrechnungen und Ausgaben an einem Ort und sehen Sie Einnahmen, Kosten und den geschätzten Nettogewinn.",
         "lead": "Ausgaben gehören neben die Rechnungen. Erfassen Sie sie in derselben App und sehen Sie das tatsächliche Ergebnis Ihres Unternehmens.",
         "points": [
-          "Eingangsrechnungen und Ausgaben inklusive USt.",
-          "Kategorien und Suche",
-          "CSV-Export für Ihre Buchhaltung",
-          "Einnahmen und Ausgaben im Vergleich in der Übersicht"
+          "Eingangsrechnungen und Ausgaben inklusive MwSt.",
+          "Foto oder PDF eines Belegs auslesen und das Formular ausfüllen",
+          "Bis zu 10 Anhänge pro Ausgabe",
+          "Kategorien und Filter",
+          "Einnahmen und Ausgaben im Vergleich auf dem Dashboard"
         ],
         "steps": [
-          "Fügen Sie eine Ausgabe mit Lieferant, Betrag und Datum hinzu.",
-          "Sie fließt in Ihre Übersichten und die Steuerschätzung ein.",
-          "Exportieren Sie zum Periodenende alles für Ihre Buchhaltung."
+          "Fügen Sie eine Ausgabe hinzu oder ziehen Sie ein Foto oder PDF des Belegs hinein.",
+          "Prüfen Sie den ausgefüllten Lieferanten, Betrag, MwSt. und das Datum und speichern Sie.",
+          "Die Ausgabe fließt in Ihre Übersichten, die Steuerschätzung und die Exporte ein."
         ],
         "faq": [
           {
-            "q": "Fließen Ausgaben in die USt-Erklärung ein?",
-            "a": "Ja, Ausgaben mit USt. fließen in die Exporte der tschechischen USt-Erklärung und der Kontrollmeldung ein."
+            "q": "Fließen Ausgaben in die MwSt.-Erklärung ein?",
+            "a": "Ja, Ausgaben mit MwSt. gehen in die Dateien für die tschechische und slowakische MwSt.-Erklärung und den Kontrollbericht ein."
           },
           {
             "q": "Kann ich Ausgaben exportieren?",
-            "a": "Ja, als CSV."
+            "a": "Ja, als CSV und außerdem in den Dateien für Pohoda und Money S3 für Ihren Buchhalter."
+          }
+        ],
+        "details": [
+          {
+            "title": "Belege auslesen",
+            "text": [
+              "Ziehen Sie ein Foto oder PDF in das Formular für eine neue Ausgabe. Die App sucht zuerst nach einem QR-Code auf dem Dokument. Enthält der QR-Code die Rechnungsdaten, wird das Formular daraus ausgefüllt, ohne KI. Andernfalls liest die KI die Datei (JPEG, PNG, WebP, GIF oder PDF bis 10 MB) und füllt Lieferant, Firmennummer, USt-IdNr., Belegnummer, Variabelsymbol, Datumsangaben, Gesamtbetrag, MwSt.-Satz, Währung und Kategorie aus. Gespeichert wird erst, wenn Sie alles geprüft und auf Speichern geklickt haben.",
+              "Ein KI-Auslesen kostet einen KI-Credit. Free hat 5 Credits im Monat, Start 30, Plus 150 und Business 500; schlägt das Auslesen fehl, bekommen Sie den Credit zurück. Mit Ihrem eigenen KI-Schlüssel verbraucht das Auslesen keine Credits."
+            ]
+          },
+          {
+            "title": "Was eine Ausgabe enthält",
+            "text": [
+              "Lieferant, Beschreibung, Betrag mit einem MwSt.-Satz, Währung, Datum, Kategorie, Belegnummer, Variabelsymbol, Fälligkeitsdatum und ob sie bezahlt ist. Es gibt zehn Kategorien, etwa Material, Dienstleistungen, Software, Reisen, Kraftstoff oder Miete. Sie können bis zu 10 Dateien mit je 5 MB anhängen: PDF, Bilder, CSV, TXT oder XML. Bei tschechischen Firmen kann eine Ausgabe das inländische Reverse-Charge-Verfahren tragen.",
+              "Eine ausgehende Bankzahlung, die keiner Sache zugeordnet ist, wird mit einem Klick zur Ausgabe; die App verknüpft die Zahlung und markiert die Ausgabe als bezahlt."
+            ]
+          },
+          {
+            "title": "Wohin Ausgaben fließen",
+            "text": [
+              "Ausgaben erscheinen in den Übersichten des Dashboards und in der Steuerschätzung, im Ausgaben-CSV, in den Dateien für Pohoda und Money S3 als Eingangsrechnungen sowie in den tschechischen und slowakischen MwSt.-Dateien. Das Erfassen von Ausgaben ist in jedem Tarif enthalten. Ein MwSt.-Satz pro Ausgabe; ein Beleg mit zwei Sätzen braucht zwei Ausgaben. Empfangene ISDOC-Dateien werden nicht importiert."
+            ]
           }
         ]
       },
@@ -6941,10 +7028,10 @@
         "description": "Aus Ihren Rechnungen und Ausgaben erstellen wir die XML-Dateien der tschechischen USt.-Voranmeldung, der Kontrollmeldung und der Zusammenfassenden Meldung – bereit zum Hochladen ins Steuerportal EPO.",
         "lead": "Tschechische USt.-Zahler tippen keine Zahlen mehr in Formulare ab. Laden Sie die XML-Datei herunter und im Steuerportal hoch.",
         "points": [
-          "USt.-Voranmeldung (DPHDP3) als XML",
-          "Kontrollmeldung (DPHKH1) mit allen Belegen",
+          "MwSt.-Erklärung (DPHDP3) als XML",
+          "Kontrollbericht (DPHKH1) mit jedem Beleg",
           "Zusammenfassende Meldung (DPHSHV) für EU-Lieferungen",
-          "Die Dateien werden vom Portal EPO und vom Datenpostfach akzeptiert"
+          "Jede Datei wird gegen das aktuelle XML-Schema der Steuerverwaltung geprüft"
         ],
         "steps": [
           "Stellen Sie im Zeitraum Rechnungen aus und erfassen Sie Ausgaben.",
@@ -6954,11 +7041,33 @@
         "faq": [
           {
             "q": "Reicht die App die Erklärung für mich ein?",
-            "a": "Nein. Wir erstellen die Datei; hochladen und einreichen tun Sie selbst, und Sie bleiben für die Abgabe verantwortlich."
+            "a": "Nein. Wir bereiten die Datei vor; Sie laden sie selbst hoch, reichen sie ein und bleiben für die Abgabe verantwortlich."
           },
           {
-            "q": "Ist das auch für Nicht-USt.-Zahler?",
-            "a": "Nicht-USt.-Zahler brauchen diese Dateien nicht; sie können die jährliche Übersicht über Einnahmen und Ausgaben nutzen."
+            "q": "Ist das auch für Nicht-MwSt.-Zahler?",
+            "a": "Nicht-Zahler brauchen diese Dateien nicht; sie können die jährliche Übersicht über Einnahmen und Ausgaben nutzen."
+          }
+        ],
+        "details": [
+          {
+            "title": "So bereiten Sie die Dateien vor",
+            "text": [
+              "Öffnen Sie Einstellungen → Exporte für den Buchhalter, wählen Sie monatliche oder vierteljährliche Abgabe und den Zeitraum und laden Sie die benötigte Datei herunter. Die Daten stammen aus Ihren ausgestellten Rechnungen und erfassten Ausgaben. Im Kontrollbericht werden Belege über 10.000 CZK einzeln aufgeführt und kleinere summiert. Die Zusammenfassende Meldung wird nur erstellt, wenn es etwas zu melden gibt.",
+              "Jede Datei wird gegen das Schema geprüft, das die Steuerverwaltung aktuell veröffentlicht. Passt etwas nicht, sagt Ihnen die App, was, und sie warnt auch vor fehlenden Reverse-Charge-Codes oder USt-IdNrn. Laden Sie die Datei im Portal EPO hoch, prüfen Sie sie dort und reichen Sie sie ein. Die App zeigt eine kurze Anleitung für EPO."
+            ]
+          },
+          {
+            "title": "Slowakei und identifizierte Personen",
+            "text": [
+              "Slowakische Firmen bekommen die slowakische MwSt.-Erklärung, den Kontrollbericht und die Zusammenfassende Meldung als XML für das Portal eDane. Für eine identifizierte Person bereitet die App die monatliche MwSt.-Erklärung vor und lässt den Kontrollbericht weg, den identifizierte Personen nicht abgeben."
+            ]
+          },
+          {
+            "title": "Tarif und Fristen",
+            "text": [
+              "Die MwSt.-Dateien sind ab dem Tarif Plus enthalten. In Free und Start können Sie eine Abgabe zum Ausprobieren herunterladen und weitere für je 49 CZK kaufen. Tschechische und slowakische MwSt.-Zahler und identifizierte Personen bekommen einige Tage vor der Frist und am Tag selbst eine Erinnerung per E-Mail und in der App.",
+              "Die App reicht nichts bei EPO, eDane oder über eine Datenbox ein. Sie laden die Datei selbst hoch und reichen sie ein, und die Verantwortung für die Abgabe bleibt bei Ihnen."
+            ]
           }
         ]
       },
@@ -6968,24 +7077,46 @@
         "description": "Exportieren Sie Rechnungen als XML für Pohoda oder Money S3, als CSV für Excel und als jährliche Übersicht über Einnahmen und Ausgaben.",
         "lead": "Ihre Buchhaltung tippt nichts ab. Senden Sie eine Datei, die deren Software importieren kann.",
         "points": [
-          "XML-Export der Rechnungen für Pohoda und Money S3",
-          "CSV mit Rechnungen und Ausgaben für Excel oder andere Tools",
-          "Jahresübersicht mit Fremdwährungen, umgerechnet zu ČNB-Kursen",
-          "Datensicherungen und Download aller Belege auf einmal"
+          "XML für Pohoda und Money S3 mit ausgestellten Rechnungen und Ausgaben",
+          "CSV für Rechnungen und Ausgaben, für Excel oder andere Programme",
+          "Filter nach Ausstellungsdatum oder Leistungsdatum, Währung und Belegart",
+          "Rolle Buchhalter mit eigenen Plätzen in jedem Tarif"
         ],
         "steps": [
-          "Öffnen Sie Exporte und wählen Sie einen Zeitraum.",
-          "Wählen Sie ein Format – Pohoda XML, Money S3 XML, CSV oder Jahresübersicht.",
-          "Senden Sie die Datei an Ihre Buchhaltung."
+          "Öffnen Sie Einstellungen → Exporte für den Buchhalter und wählen Sie einen Monat oder Zeitraum.",
+          "Wählen Sie ein Format – Pohoda XML, Money S3 XML oder CSV.",
+          "Schicken Sie die Datei an Ihren Buchhalter oder laden Sie ihn ein, sie selbst zu exportieren."
         ],
         "faq": [
           {
-            "q": "Unterstützen Sie auch andere Buchhaltungsprogramme als Pohoda?",
-            "a": "Die meisten Programme importieren CSV oder ISDOC. Für Pohoda und Money S3 exportieren wir deren eigene XML-Formate."
+            "q": "Unterstützen Sie andere Buchhaltungsprogramme als Pohoda?",
+            "a": "Auch Money S3 bekommt ein eigenes XML. Die meisten anderen Programme importieren CSV, und jede Rechnung lässt sich auch als ISDOC herunterladen."
           },
           {
             "q": "Wie werden Fremdwährungen umgerechnet?",
-            "a": "Die Jahresübersicht rechnet Rechnungen in Fremdwährung zum Kurs der Tschechischen Nationalbank um."
+            "a": "Berichte für tschechische Firmen rechnen Rechnungen in Fremdwährung zum Kurs der Tschechischen Nationalbank um."
+          }
+        ],
+        "details": [
+          {
+            "title": "Was jede Datei enthält",
+            "text": [
+              "Das Rechnungs-CSV listet die ausgestellten Dokumente des Zeitraums auf; Sie können sie nach Ausstellungsdatum oder Leistungsdatum zuordnen und nach Währung, Sprache, Kunde, Belegart und Status filtern. Das Ausgaben-CSV enthält Datum, Lieferant, Firmennummer, Belegnummer, Variabelsymbol, Beschreibung, Kategorie, Betrag, MwSt.-Satz, Währung, Fälligkeitsdatum und Zahlung.",
+              "Die Dateien für Pohoda und Money S3 sind XML im Format, das das jeweilige Programm importiert. Sie enthalten die ausgestellten Dokumente und auch Ihre Ausgaben als Eingangsrechnungen, sodass Ihr Buchhalter den ganzen Zeitraum in einem Schritt einliest."
+            ]
+          },
+          {
+            "title": "Tarife und Länder",
+            "text": [
+              "Die CSV-Dateien sind in jedem Tarif kostenlos. Pohoda und Money S3 sind ab dem Tarif Start enthalten; in Free bekommen Sie einen solchen Export pro Monat und können einen weiteren für 19 CZK kaufen. Pohoda und Money S3 sind für tschechische und slowakische Firmen gedacht; das CSV funktioniert überall.",
+              "Statt Dateien zu schicken, können Sie Ihren Buchhalter ins Team einladen. Jeder Tarif hat zusätzlich zu den enthaltenen Nutzern Platz für 2 Buchhalter, und der Buchhalter kann die Exporte selbst erstellen."
+            ]
+          },
+          {
+            "title": "Was es nicht tut",
+            "text": [
+              "Die App überträgt keine Daten direkt in Pohoda oder Money; Ihr Buchhalter importiert die Datei. ISDOC wird pro Rechnung heruntergeladen, nicht für einen ganzen Zeitraum. Eine vollständige Kopie Ihrer Daten finden Sie unter Einstellungen → Backups."
+            ]
           }
         ]
       },
@@ -6995,24 +7126,45 @@
         "description": "Erfassen Sie Teilzahlungen zu einer Rechnung und sehen Sie jederzeit, wie viel bezahlt ist und wie viel noch offen ist.",
         "lead": "Nicht jede Rechnung wird auf einmal bezahlt. Verfolgen Sie Raten und behalten Sie den Restbetrag im Blick.",
         "points": [
-          "Mehrere Zahlungen pro Rechnung mit Datum und Betrag",
-          "Offener Restbetrag auf der Rechnung, in Listen und im Online-Link",
+          "Mehrere Zahlungen pro Rechnung, als Betrag oder Prozentsatz",
+          "Restbetrag im PDF, in Listen und unter dem Online-Link",
           "Die QR-Zahlung fordert nur den Restbetrag an",
-          "Sobald der volle Betrag eingegangen ist, wird die Rechnung als bezahlt markiert"
+          "Die Rechnung wird als bezahlt markiert, sobald der volle Betrag eingegangen ist"
         ],
         "steps": [
-          "Fügen Sie der Rechnung eine erhaltene Zahlung hinzu.",
-          "Die App berechnet den Restbetrag neu.",
-          "Bei vollständiger Zahlung wird die Rechnung als bezahlt markiert."
+          "Öffnen Sie die Rechnung, wählen Sie „Als bezahlt markieren“ und geben Sie den eingegangenen Teil ein.",
+          "Die App addiert ihn zu den bisherigen Zahlungen und zeigt den Restbetrag.",
+          "Sobald der volle Betrag eingegangen ist, wird die Rechnung als bezahlt markiert."
         ],
         "faq": [
           {
             "q": "Werden Teilzahlungen auch aus Kontoauszügen zugeordnet?",
-            "a": "Ja, eine Zahlung aus dem Kontoauszug, die niedriger als der Rechnungsbetrag ist, wird als Teilzahlung erfasst."
+            "a": "Der automatische Abgleich ordnet nur eine Zahlung zu, die genau dem Restbetrag entspricht. Eine kleinere Zahlung wartet auf der Bankseite, und wenn Sie sie von Hand zuordnen, wird sie als Teilzahlung erfasst."
           },
           {
-            "q": "Laufen Mahnungen nach einer Teilzahlung weiter?",
-            "a": "Ja, die Rechnung bleibt unbezahlt, bis der volle Betrag eingegangen ist."
+            "q": "Gehen die Mahnungen nach einer Teilzahlung weiter?",
+            "a": "Ja, die Rechnung bleibt unbezahlt, bis der volle Betrag eingegangen ist, und die Mahnung fordert den Restbetrag an."
+          }
+        ],
+        "details": [
+          {
+            "title": "Wie eine Teilzahlung erfasst wird",
+            "text": [
+              "Wählen Sie in der Rechnungsdetailansicht „Als bezahlt markieren“, dann „Teilzahlung“, und geben Sie den Betrag ein, oder einen Prozentsatz der Gesamtsumme, wenn das einfacher ist. Die App addiert jede Zahlung zur bisher bezahlten Summe. Eine teilweise bezahlte Rechnung bleibt unbezahlt; in der Rechnungsliste können Sie nach unbezahlten, teilweise bezahlten oder vollständig bezahlten Rechnungen filtern. Erreicht die Summe den Gesamtbetrag, wechselt die Rechnung von selbst auf bezahlt.",
+              "Bei Bankzahlungen ordnet der automatische Abgleich eine Zahlung nur zu, wenn sie genau dem Restbetrag entspricht. Eine kleinere Zahlung wartet auf der Bankseite auf Sie; ordnen Sie sie der Rechnung von Hand zu, wird sie als Teilzahlung erfasst."
+            ]
+          },
+          {
+            "title": "Wo der Restbetrag erscheint",
+            "text": [
+              "Das PDF zeigt, wie viel noch zu zahlen ist, und der QR-Code zum Bezahlen fordert nur diesen Betrag an. Mahnungen nennen den Restbetrag, das Kundenportal zeigt den offenen Saldo, und die Kartenzahlung auf der Online-Rechnung wird nur für den Rest angeboten. In E-Mail-Texten können Sie die Variablen {paid} und {remaining} verwenden."
+            ]
+          },
+          {
+            "title": "Grenzen",
+            "text": [
+              "Die App speichert die bezahlte Gesamtsumme, keine Liste einzelner Zahlungen mit Datum; jede Teilzahlung wird im Audit-Protokoll festgehalten. Zahlt ein Kunde mehr als den Gesamtbetrag, wird die Rechnung als bezahlt markiert und der Überschuss nirgends erfasst; um eine Rückzahlung oder Gutschrift kümmern Sie sich selbst. Teilzahlungen funktionieren in jedem Tarif."
+            ]
           }
         ]
       },
@@ -7022,9 +7174,10 @@
         "description": "Verbinden Sie die Rechnungsstellung mit Ihren anderen Tools: REST-API mit Schlüsseln, Webhooks für Discord, Slack und eigene Systeme, ein RSS-Feed der Rechnungen und Fälligkeiten in Ihrem Kalender.",
         "lead": "Senden Sie Benachrichtigungen in den Team-Chat und Fälligkeiten in Ihren Kalender.",
         "points": [
-          "REST-API mit eigenen API-Schlüsseln und Dokumentation",
-          "Webhooks, wenn eine Rechnung bezahlt, angesehen oder überfällig ist – Discord, Slack oder signiertes JSON",
-          "iCal-Kalender der Fälligkeiten für Google, Apple und Outlook",
+          "REST-API mit eigenen Schlüsseln: nur Lesen, Lesen und Schreiben oder Ausstellen für Bestellungen",
+          "Webhooks für 13 Ereignisse, z. B. bezahlt, angesehen oder überfällig – Discord, Slack oder signiertes JSON",
+          "MCP-Server für KI-Assistenten wie Claude oder Cursor",
+          "iCal-Kalender mit Fälligkeiten für Google, Apple und Outlook",
           "RSS-Feed der ausgestellten Rechnungen"
         ],
         "steps": [
@@ -7040,6 +7193,29 @@
           {
             "q": "Ist der Kalender öffentlich?",
             "a": "Der Link enthält ein geheimes Token, das nur kennt, wem Sie ihn geben, und Sie können es jederzeit erneuern."
+          }
+        ],
+        "details": [
+          {
+            "title": "API-Schlüssel und was sie können",
+            "text": [
+              "Ein Inhaber oder Admin erstellt einen Schlüssel unter Einstellungen → API-Schlüssel und wählt seinen Zugriff: nur Lesen, Lesen und Schreiben oder Lesen, Schreiben und Ausstellen von Rechnungen für Bestellungen. Der vollständige Schlüssel wird nur einmal angezeigt; die App speichert nur seinen Fingerabdruck, und Sie können ihn jederzeit widerrufen. Senden Sie ihn im Authorization-Header als Bearer-Token.",
+              "Mit einem Schlüssel können Sie Rechnungen und Entwürfe lesen und erstellen, sie als bezahlt markieren, Rechnungsvorlagen nutzen und Projekte und Zeiten erfassen. Ein Schlüssel kann keine Rechnungen ausstellen oder versenden und keine PDFs herunterladen; die einzige Ausnahme ist das Ausstellen von Rechnungen für Shop-Bestellungen, das eine eigene Berechtigung braucht und innerhalb der von Ihnen festgelegten Tageslimits bleibt. Eine Bestellung, die eine Prüfung nicht besteht, wird als Entwurf zur Prüfung gespeichert."
+            ]
+          },
+          {
+            "title": "Webhooks, Kalender und RSS",
+            "text": [
+              "Unter Einstellungen → Integrationen können Sie bis zu 10 Webhooks hinzufügen. Die App erkennt Adressen von Discord und Slack und formatiert die Nachricht passend; andere Adressen bekommen JSON, signiert mit dem Header X-Billanta-Signature. Wählen Sie die Ereignisse, etwa Rechnung bezahlt, angesehen, überfällig, Mahnung gesendet, Bankimport oder eine MwSt.-Frist, und senden Sie eine Testnachricht. Die Zustellung wird einmal versucht, ohne Wiederholungen.",
+              "Die Adressen für Kalender und RSS enthalten ein eigenes geheimes Token. Der Kalender enthält die Fälligkeiten unbezahlter Rechnungen und Eingangsrechnungen und, für tschechische und slowakische Firmen, die Steuerfristen für das kommende Jahr."
+            ]
+          },
+          {
+            "title": "KI-Assistenten und Limits",
+            "text": [
+              "Über den MCP-Server kann ein KI-Assistent Ihre Rechnungen, Kontakte, Ausgaben und Bankzahlungen lesen und Kontakte, Ausgaben und Rechnungsentwürfe erstellen. Er stellt nie etwas aus, verschickt nichts und löscht nichts. Die Einrichtungsschritte finden Sie unter Einstellungen → API-Schlüssel.",
+              "API-Schlüssel und Webhooks sind ab dem Tarif Start enthalten. API-Anfragen pro Monat: Start 1.000, Plus 10.000, Business 50.000; weitere 10.000 kosten 49 CZK und verfallen nicht. Kalender und RSS funktionieren in jedem Tarif."
+            ]
           }
         ]
       },
@@ -7140,11 +7316,11 @@
         "description": "Laden Sie Kollegen und Ihre Buchhaltung ein. Rollen Inhaber, Admin, Buchhalter und Betrachter, Berechtigungen pro Bereich und mehrere Firmen unter einem Login.",
         "lead": "Jeder sieht und ändert nur, was er soll.",
         "points": [
-          "E-Mail-Einladungen für Kollegen und externe Buchhaltungen",
+          "E-Mail-Einladungen für Kollegen und externe Buchhalter",
           "Rollen Inhaber, Admin, Buchhalter und Betrachter",
-          "Getrennte Berechtigungen für Rechnungen, Kontakte, Ausgaben, Bank und Berichte",
+          "Lese- oder Schreibzugriff pro Bereich: Rechnungen, Kontakte, Ausgaben, Bank, Berichte, Projekte und wiederkehrende Rechnungen",
           "Mehrere Firmen unter einem Login",
-          "Firmeneinstellungen und API-Schlüssel nur für Inhaber und Admins"
+          "Firmeneinstellungen und API-Schlüssel für Inhaber und Admins, sofern sie sie niemandem sonst freigeben"
         ],
         "steps": [
           "Senden Sie eine Einladung unter Einstellungen → Team.",
@@ -7153,12 +7329,33 @@
         ],
         "faq": [
           {
-            "q": "Kann die Buchhaltung nur lesen?",
-            "a": "Ja. Vergeben Sie die Rolle Betrachter oder stellen Sie für die Rolle Buchhalter einzelne Bereiche auf nur lesen."
+            "q": "Kann der Buchhalter nur lesen?",
+            "a": "Ja. Geben Sie ihm die Rolle Betrachter oder stellen Sie einzelne Bereiche auf nur Lesen. Beachten Sie, dass die Rolle Buchhalter standardmäßig bearbeiten darf."
           },
           {
-            "q": "Zahle ich pro Benutzer?",
-            "a": "Siehe Preisseite. Das Einladen von Kollegen ist Teil der App."
+            "q": "Zahle ich pro Nutzer?",
+            "a": "Jeder Tarif enthält eine bestimmte Zahl von Personen: Free und Start 1, Plus 3, Business 10, dazu bis zu 2 Buchhalter in jedem Tarif. Weitere Nutzer können Sie in Plus und Business kaufen."
+          }
+        ],
+        "details": [
+          {
+            "title": "Die vier Rollen",
+            "text": [
+              "Der Inhaber darf alles und kann nicht entfernt werden. Ein Admin darf ebenfalls alles, einschließlich Leute einladen und Firmeneinstellungen ändern. Ein Buchhalter darf standardmäßig Rechnungen, Kontakte, Ausgaben, Bankzahlungen und Exporte bearbeiten und die Einstellungen nur lesen. Ein Betrachter sieht alles und ändert nichts.",
+              "Für jede Person können Sie weiter gehen: jeden Bereich auf kein Zugriff, Lesen oder Schreiben stellen, einzelne Aktionen wie Ausstellen, Versenden, Stornieren oder Freigeben von Ausgaben erlauben oder sperren und festlegen, welche Datensätze sie sieht – die ganze Firma, alle, aber nur die eigenen bearbeiten, oder nur die eigenen. Fertige Vorlagen wie Rechnungssteller, Ausgaben-Assistent oder Steuerberater füllen das für Sie aus."
+            ]
+          },
+          {
+            "title": "Wie viele Personen Sie hinzufügen können",
+            "text": [
+              "Die Zahl der Personen hängt vom Tarif ab, der Inhaber mitgezählt: Free 1, Start 1, Plus 3, Business 10. In jedem Tarif können Sie zusätzlich bis zu 2 Buchhalter hinzufügen. In Plus und Business können Sie weitere Nutzer dazukaufen. Nach einem Downgrade wird niemand entfernt; die App lehnt nur neue Einladungen ab."
+            ]
+          },
+          {
+            "title": "Einladungen und Sicherheit",
+            "text": [
+              "Eine Einladung gilt 7 Tage. Ihr Kollege sieht, für welche Firma und Rolle sie ist, und muss sich mit derselben E-Mail-Adresse anmelden, an die sie geschickt wurde. Wer den Zugriff einer Person lockert, muss das neu bestätigen, per Passwort, Code aus der Authenticator-App oder Passkey. Einladungen und Rollenänderungen werden im Audit-Protokoll festgehalten."
+            ]
           }
         ]
       },
@@ -7234,9 +7431,9 @@
         "description": "Eine einfache öffentliche Seite für Ihr Unternehmen: was Sie tun, was es kostet und wie man Sie erreicht. Setzen Sie den Link in Ihre E-Mail-Signatur, auf Rechnungen oder in soziale Netzwerke.",
         "lead": "Eine Visitenkarte im Web, ohne eine Website zu bauen. Einschalten, ausfüllen, Link teilen.",
         "points": [
-          "Eigene Profiladresse, auch als Subdomain",
-          "Beschreibung, Leistungen mit Preisen und Kontakte",
-          "Live-Prüfung, ob die Adresse frei ist",
+          "Eigene Profiladresse, mit sofortiger Prüfung, ob sie frei ist",
+          "Beschreibung, bis zu 12 Leistungen mit Preisen und Kontakte",
+          "Optionales Kontaktformular und Bestellungen, die als Entwürfe ankommen",
           "Ein deaktiviertes Profil ist verborgen, seine Einstellungen bleiben gespeichert"
         ],
         "steps": [
@@ -7250,8 +7447,24 @@
             "a": "Sie funktioniert nicht mehr. Teilen Sie die neue Adresse erneut."
           },
           {
-            "q": "Sind meine Rechnungen im Profil sichtbar?",
-            "a": "Nein. Das Profil zeigt nur, was Sie selbst hineinschreiben."
+            "q": "Sind meine Rechnungen auf dem Profil sichtbar?",
+            "a": "Nein. Das Profil zeigt, was Sie hineinschreiben, und die Firmendaten, die Sie freigeben. Rechnungen und Bankdaten stehen nie darauf."
+          }
+        ],
+        "details": [
+          {
+            "title": "Was das Profil zeigt",
+            "text": [
+              "Das Profil hat eine eigene Adresse bei Billanta, zum Beispiel /p/ihr-name. Wählen Sie die Adresse unter Einstellungen → Öffentliches Profil: 3 bis 40 Zeichen, Kleinbuchstaben, Ziffern und Bindestriche. Die App prüft sofort, ob sie frei ist.",
+              "Schreiben Sie einen kurzen Slogan und einen Text über Ihr Geschäft und fügen Sie bis zu 12 Leistungen mit Beschreibung und Preis hinzu, entweder als Text („ab 500 CZK“) oder als Einzelpreis. Daneben kann das Profil Firmenname, Logo, Firmennummer und USt-IdNr., Adresse, E-Mail, Website und Telefon zeigen. Sie entscheiden, welche dieser Angaben erscheinen; das Telefon ist verborgen, bis Sie es einschalten. Bankdaten werden nie angezeigt."
+            ]
+          },
+          {
+            "title": "Kontaktformular und Bestellungen",
+            "text": [
+              "Ein Button „Angebot anfragen“ öffnet das E-Mail-Programm des Besuchers mit Ihrer Adresse. Sie können auch ein Kontaktformular einschalten; Nachrichten kommen als Benachrichtigungen in der App an. Mit eingeschalteten Bestellungen wählt ein Besucher Ihre Leistungen, gibt seine Daten ein (die Suche nach der Firmennummer funktioniert auch hier) und schickt die Bestellung ab. Sie landet als Entwurf zur Prüfung in Ihren Rechnungen; nichts wird automatisch ausgestellt oder per E-Mail verschickt. Wenn Sie Vorauszahlung möchten, sieht der Besucher nach der Bestellung Ihre Zahlungsdaten mit QR-Code.",
+              "Jeder Besucher kann höchstens 5 Nachrichten oder Bestellungen pro Stunde senden. Wenn Gewerbe und Ort ausgefüllt sind, können Sie auch im Firmenverzeichnis von Billanta erscheinen. Änderungen sind auf dem Profil in etwa einer Minute sichtbar."
+            ]
           }
         ]
       },
@@ -7291,23 +7504,39 @@
       "templates": {
         "name": "Vorlagen und Sammelrechnungen",
         "title": "Rechnungsvorlagen und Sammelrechnungsstellung",
-        "description": "Speichern Sie eine wiederkehrende Rechnung als Vorlage und stellen Sie sie mit einem Klick aus – einzeln oder gesammelt für viele Kunden.",
+        "description": "Speichern Sie eine Rechnung als Vorlage und nutzen Sie sie mit einem Klick wieder, einzeln oder als Sammelrechnung für bis zu 200 Kunden.",
         "lead": "Pauschalen, Mitgliedsbeiträge oder Miete allen auf einmal in Rechnung stellen. Jeder Kunde erhält seinen eigenen Beleg.",
         "points": [
-          "Vorlage aus jedem Beleg über „Als Vorlage speichern“",
-          "Galerie fertiger Vorlagen, z. B. Vorschussrechnung oder Miete",
-          "Sammelausstellung derselben Vorlage für ausgewählte Kunden",
-          "Jeder Beleg erhält seine eigene Nummer aus dem Nummernkreis"
+          "Eine Vorlage aus jedem Dokument über „Als Vorlage speichern“",
+          "Eine Galerie fertiger Vorlagen, z. B. Anzahlungsrechnung oder Miete",
+          "Sammelrechnung aus einer Vorlage für bis zu 200 ausgewählte Kunden",
+          "Entwürfe zur Prüfung oder sofort ausgestellt mit Nummern aus Ihrem Nummernkreis"
         ],
         "steps": [
-          "Öffnen Sie eine Rechnung und wählen Sie Als Vorlage speichern, oder wählen Sie eine fertige Vorlage.",
-          "Wählen Sie unter Sammelrechnungen die Vorlage und die Kunden.",
-          "Die Belege werden ausgestellt und sind bereit zum Versand."
+          "Öffnen Sie eine Rechnung und wählen Sie „Als Vorlage speichern“, oder nehmen Sie eine fertige Vorlage.",
+          "Wählen Sie unter Sammelrechnung die Vorlage, die Kunden und das Ausstellungsdatum.",
+          "Sie erhalten für jeden Kunden einen Entwurf, oder ausgestellte Dokumente, wenn Sie „Sofort ausstellen“ ankreuzen."
         ],
         "faq": [
           {
             "q": "Was ist der Unterschied zu wiederkehrenden Rechnungen?",
-            "a": "Eine wiederkehrende Rechnung wird nach Zeitplan von selbst ausgestellt. Eine Vorlage verwenden Sie, wann Sie wollen, für viele Kunden auf einmal."
+            "a": "Eine wiederkehrende Rechnung erstellt nach Zeitplan selbst einen Entwurf. Eine Vorlage nutzen Sie, wann Sie wollen, für einen Kunden oder viele auf einmal."
+          }
+        ],
+        "details": [
+          {
+            "title": "Was sich eine Vorlage merkt",
+            "text": [
+              "Eine Vorlage speichert die Belegart (Rechnung, Proforma, Gutschrift oder Angebot), den Kunden, wenn Sie ihn festlegen wollen, die Währung, das Zahlungsziel in Tagen, die Zahlungsart, die Texte über und unter den Positionen und bis zu 200 Positionen mit Menge, Einheit, Preis, MwSt.-Satz und Rabatt. Die am häufigsten genutzten Vorlagen stehen oben.",
+              "Fertige Vorlagen gibt es für Stundenarbeit, eine monatliche Pauschale, Warenverkauf, eine Anzahlungsrechnung, ein Angebot und Miete. Wählen Sie eine aus, ändern Sie, was nötig ist, und speichern Sie sie als Ihre eigene."
+            ]
+          },
+          {
+            "title": "Sammelrechnung Schritt für Schritt",
+            "text": [
+              "Öffnen Sie Rechnungen → Sammelrechnung, wählen Sie die Vorlage und kreuzen Sie die Kunden aus Ihren Kontakten an. Suche und „Alle auswählen“ helfen bei langen Listen; ein Durchlauf umfasst bis zu 200 Kunden. Legen Sie ein Ausstellungsdatum für alle fest; das Fälligkeitsdatum ist das Ausstellungsdatum plus das Zahlungsziel der Vorlage. Standardmäßig bekommt jeder Kunde einen Entwurf, den Sie prüfen und ausstellen können. Kreuzen Sie „Sofort ausstellen“ an, wird jedes Dokument direkt ausgestellt und bekommt die nächste Nummer aus Ihrem Nummernkreis.",
+              "Jeder Kunde bekommt dieselben Positionen und Beträge. Die Sammelrechnung verschickt keine E-Mails; versenden Sie die Dokumente aus der Rechnungsliste, wenn Sie so weit sind. Im Tarif Free zählen ausgestellte Dokumente zu seinem monatlichen Limit von 10."
+            ]
           }
         ]
       },
@@ -7343,23 +7572,43 @@
       "bilingual": {
         "name": "Zweisprachige Rechnungen",
         "title": "Zweisprachige Rechnungen für ausländische Kunden",
-        "description": "Die Beschriftungen auf der PDF-Rechnung können zweisprachig sein, z. B. „Datum vystavení / Issue date“. Zur Wahl stehen 16 Sprachen, darunter Tschechisch, Slowakisch, Englisch und Deutsch.",
+        "description": "Die Beschriftungen auf der PDF-Rechnung können zweisprachig sein, z. B. „Datum vystavení / Issue date“. Sie können aus 18 Sprachen wählen, darunter Tschechisch, Slowakisch, Englisch und Deutsch.",
         "lead": "Ihr ausländischer Kunde versteht die Rechnung, und Ihre Buchhaltung vor Ort ebenso.",
         "points": [
-          "Zweite Sprache der Beschriftungen: jede der 16 Belegsprachen",
-          "Die ganze App und E-Mails in drei Sprachen",
-          "Rechnungen in Fremdwährung mit Kursumrechnung",
+          "Zweite Beschriftungssprache: jede der 18 Dokumentsprachen",
+          "Alle Belegarten: Rechnung, Proforma, Gutschrift und Angebot",
+          "Rechnungen in Fremdwährung mit Umrechnung zum Wechselkurs",
           "Ist die Rechnung bereits in dieser Sprache, bleibt sie einsprachig"
         ],
         "steps": [
-          "Wählen Sie unter Einstellungen → Rechnungen die zweite PDF-Sprache.",
+          "Wählen Sie unter Einstellungen → Rechnungen „Zweisprachiges PDF“ und die zweite Sprache.",
           "Stellen Sie die Rechnung wie gewohnt aus.",
           "Das PDF hat Beschriftungen in beiden Sprachen."
         ],
         "faq": [
           {
-            "q": "Werden auch die Texte der Positionen übersetzt?",
-            "a": "Nein. Die Beschriftungen des Belegs sind zweisprachig; die Positionen schreiben Sie so, wie Sie sie brauchen."
+            "q": "Werden auch die Positionstexte übersetzt?",
+            "a": "Nein. Die Beschriftungen des Dokuments sind zweisprachig; die Positionen schreiben Sie so, wie Sie sie brauchen."
+          },
+          {
+            "q": "Ist auch die E-Mail mit der Rechnung zweisprachig?",
+            "a": "Nein. Die E-Mail ist in der Hauptsprache der Rechnung. Kunden-E-Mails können in jeder der 18 Dokumentsprachen sein."
+          }
+        ],
+        "details": [
+          {
+            "title": "Wie die zwei Sprachen kombiniert werden",
+            "text": [
+              "Jede Rechnung hat eine Hauptsprache, die Sie im Feld Sprache des Rechnungsformulars wählen; die Voreinstellung der Firma steht in den Rechnungseinstellungen. Ist eine zweite PDF-Sprache eingeschaltet, zeigt jede Beschriftung im PDF beide Versionen, zum Beispiel „Odběratel / Customer“ oder „Datum splatnosti / Due date“. Beschriftungen, die in beiden Sprachen gleich lauten, werden nur einmal gedruckt.",
+              "Sie können zwei beliebige der 18 Dokumentsprachen kombinieren: Tschechisch, Slowakisch, Englisch, Deutsch, Polnisch, Französisch, Spanisch, Italienisch, Niederländisch, Portugiesisch, Ungarisch, Rumänisch, Ukrainisch, Bulgarisch, Slowenisch, Kroatisch, Japanisch und Thailändisch. Stellen Sie eine Rechnung direkt in der zweiten Sprache aus, ist das PDF nur in dieser einen Sprache, ohne doppelte Beschriftungen."
+            ]
+          },
+          {
+            "title": "Was einsprachig bleibt",
+            "text": [
+              "Nur die gedruckten Beschriftungen sind zweisprachig. Positionsbeschreibungen und Notizen bleiben genau so, wie Sie sie schreiben. Für einen ausländischen Kunden schreiben Sie sie also in einer Sprache, die er versteht, oder in beiden. Die E-Mail mit der Rechnung, die Online-Rechnungsseite und die ISDOC-Datei nutzen nur die Hauptsprache des Dokuments.",
+              "Die zweite Sprache ist eine Einstellung für die ganze Firma. Es gibt keine eigene zweite Sprache pro Kunde; für eine einzelne Rechnung ändern Sie die Hauptsprache im Formular. Die Einstellung ist in jedem Tarif enthalten, und Inhaber und Admins können sie ändern."
+            ]
           }
         ]
       },
@@ -7369,10 +7618,10 @@
         "description": "Bearbeiten Sie die E-Mails zu Rechnungen und Mahnungen und fügen Sie Variablen wie '{number}', '{due_date}' oder eigenen Text ein – auch in Notizen auf Belegen.",
         "lead": "Schreiben Sie den Text einmal; die echten Angaben werden beim Versand eingesetzt.",
         "points": [
-          "Eigener Text für die E-Mails zu Rechnungen und Mahnungen",
+          "Eigener Text für Rechnungs- und Mahn-E-Mails",
           "Ein leeres Feld verwendet den Standardtext",
           "Variablen wie {number}, {due_date}, {vs} oder {customer}",
-          "Eigene Variablen, nutzbar in E-Mails und Notizen",
+          "Bis zu 30 eigene Variablen in E-Mails und Notizen",
           "Numerische Variablen in Formeln eigener Rechnungsfelder"
         ],
         "steps": [
@@ -7384,6 +7633,27 @@
           {
             "q": "Wo finde ich die Liste der Variablen?",
             "a": "Unter Einstellungen → Variablen, wo Sie auch eigene hinzufügen können."
+          }
+        ],
+        "details": [
+          {
+            "title": "Was Sie einstellen können",
+            "text": [
+              "Unter Einstellungen → Kunden-E-Mails legen Sie den Absendernamen fest, den Ihre Kunden sehen, die Antwortadresse (standardmäßig die E-Mail Ihrer Firma) und ob Sie von jeder E-Mail eine Blindkopie möchten. Dann bearbeiten Sie Betreff und Text der Rechnungs-E-Mail und der Mahn-E-Mail, eine gemeinsame Signatur und die Farbe des Buttons. Eine Vorschau zeigt das Ergebnis.",
+              "Die E-Mails gehen von der Versandadresse von Billanta mit Ihrem Namen und Ihrer Antwortadresse raus, nicht von Ihrem eigenen Mailserver. Das PDF ist standardmäßig angehängt; tschechische und slowakische Firmen können auch die ISDOC-Datei anhängen, dazu alle Dateien, die Sie an der Rechnung zum Versand markiert haben. Die E-Mail zeigt außerdem Betrag, Fälligkeitsdatum, Variabelsymbol, einen QR-Code zum Bezahlen und einen Link zur Online-Rechnung."
+            ]
+          },
+          {
+            "title": "Variablen",
+            "text": [
+              "Zu den eingebauten Variablen gehören {number}, {amount}, {remaining}, {due_date}, {issue_date}, {vs}, {customer}, {link}, {company}, {iban}, {year} und {reminder_no}; die vollständige Liste finden Sie unter Einstellungen → Variablen. Sie können bis zu 30 eigene hinzufügen, zum Beispiel eine Vertragsnummer, und sie in E-Mail-Texten, der Signatur und den Notizen über und unter den Positionen verwenden. Eine Variable, die die App nicht kennt, bleibt so im Text, wie Sie sie getippt haben."
+            ]
+          },
+          {
+            "title": "Gut zu wissen",
+            "text": [
+              "Die E-Mail richtet sich nach der Sprache der Rechnung, Ihr eigener Text ist aber eine Version für alle Sprachen. Mahn-E-Mails haben keine Anhänge, nur den Link zur Rechnung. Die App hält fest, ob eine E-Mail zugestellt wurde oder zurückkam, und meldet Ihnen, wenn der Kunde die Online-Rechnung öffnet; das Öffnen von E-Mails verfolgt sie nicht. E-Mail-Einstellungen gibt es in jedem Tarif."
+            ]
           }
         ]
       },
@@ -7496,28 +7766,50 @@
         "lead": "Eine Anmeldung, getrennte Bücher für jede Firma.",
         "points": [
           "Firma hinzufügen unter Einstellungen → Meine Firmen",
-          "Firma über das Menü unter Ihrem Avatar wechseln",
-          "Daten, Nummernkreise, Bank und Sicherungen bleiben getrennt",
-          "In jeder Firma eine andere Rolle, z. B. hier Inhaber, dort Buchhalter",
-          "Buchhaltungen betreuen mehrere Mandanten ohne zusätzliche Konten"
+          "Firmen wechseln über das Menü unter Ihrem Avatar",
+          "Daten, Nummernkreise, Bank und Backups bleiben getrennt",
+          "Eine andere Rolle in jeder Firma, z. B. hier Inhaber, dort Buchhalter",
+          "Buchhalter betreuen mehrere Mandanten ohne zusätzliche Konten"
         ],
         "steps": [
-          "Öffnen Sie Einstellungen → Meine Firmen.",
+          "Öffnen Sie Einstellungen → Meine Firmen oder „Firma hinzufügen“ im Avatar-Menü.",
           "Geben Sie den Namen der neuen Firma ein und akzeptieren Sie die Bedingungen.",
-          "Füllen Sie die Firmendaten aus und legen Sie mit der Rechnungsstellung los."
+          "Füllen Sie die Firmendaten aus und legen Sie mit dem Rechnungsstellen los."
         ],
         "faq": [
           {
             "q": "Wird jede Firma separat abgerechnet?",
-            "a": "Jede Firma hat ihren eigenen Tarif. Für jede können Sie den kostenlosen Tarif nutzen."
+            "a": "Ja, jede Firma hat ihren eigenen Tarif, und Sie können für jede den kostenlosen Tarif nutzen. Die kostenlose Testphase eines bezahlten Tarifs gibt es normalerweise einmal pro Person, eine zweite eigene Firma startet also meist mit Free."
           },
           {
-            "q": "Kann ich Belege zwischen Firmen verschieben?",
-            "a": "Nein, ein Beleg gehört immer zu einer Firma. Jede Firma hat auch ihre eigene Kontaktliste."
+            "q": "Kann ich Dokumente zwischen Firmen verschieben?",
+            "a": "Nein, ein Dokument gehört immer zu einer Firma. Jede Firma hat auch ihre eigene Kontaktliste."
           },
           {
             "q": "Wie viele Firmen kann ich haben?",
-            "a": "Bis zu 10 als Inhaber. In weitere Firmen kann Sie jeder über sein Team einladen."
+            "a": "Bis zu 10 als Inhaber und 10 weitere für jedes Zusatzpaket mit Firmenplätzen. Zu weiteren Firmen kann Sie jeder über sein Team einladen."
+          }
+        ],
+        "details": [
+          {
+            "title": "Wie Firmen getrennt bleiben",
+            "text": [
+              "Jede Firma hat ihre eigenen Rechnungen, Kontakte, Ausgaben, Nummernkreise, Bankkonten, Einstellungen, ihr Team und ihren Tarif. Die Trennung wird direkt in der Datenbank durchgesetzt: Während Sie in einer Firma arbeiten, kann die App nur die Datensätze dieser Firma lesen und schreiben. Der Wechsel ist ein Klick im Avatar-Menü oder unter Einstellungen → Meine Firmen, und die App merkt sich, welche Firma Sie zuletzt offen hatten.",
+              "Ihre Rolle kann in jeder Firma anders sein. Sie können Inhaber Ihres Einzelunternehmens sein, Admin in der Firma eines Freundes und Buchhalter für mehrere Mandanten, alles mit einer E-Mail und einem Passwort."
+            ]
+          },
+          {
+            "title": "Eine Firma hinzufügen, Schritt für Schritt",
+            "text": [
+              "Gehen Sie zu Einstellungen → Meine Firmen, tragen Sie unter „Weitere Firma hinzufügen“ den Namen ein, akzeptieren Sie die Bedingungen und klicken Sie auf „Firma erstellen“. Sie werden ihr Inhaber und landen bei den Firmendaten. Geben Sie die Firmennummer ein, und die App füllt Name und Adresse aus dem Handelsregister aus. Richten Sie dann Bankkonto und Nummernkreis ein und stellen Sie die erste Rechnung aus.",
+              "Das Steuerland wird bei der Einrichtung gewählt und kann geändert werden, bis die erste Rechnung ausgestellt ist."
+            ]
+          },
+          {
+            "title": "Limits und Abrechnung",
+            "text": [
+              "Sie können bis zu 10 Firmen besitzen. Brauchen Sie mehr, fügen Sie für 99 CZK im Monat 10 weitere Plätze hinzu, in jedem Tarif. Firmen, zu denen Sie eingeladen wurden, zählen nicht mit. Jede Firma hat ihren eigenen Tarif und ihre eigene Rechnung; es gibt kein gemeinsames Abo für alle, und Dokumente oder Kontakte lassen sich nicht von einer Firma in eine andere verschieben."
+            ]
           }
         ]
       },

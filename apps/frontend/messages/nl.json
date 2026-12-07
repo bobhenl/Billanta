@@ -6709,6 +6709,7 @@
     "stepsTitle": "Hoe het werkt",
     "faqTitle": "Veelgestelde vragen",
     "relatedTitle": "Meer functies",
+    "linksTitle": "Verwante functies, rekenhulpen en handleidingen",
     "cta": "Gratis account aanmaken",
     "ctaNote": "Geen creditcard nodig. Alle functies zijn direct na registratie beschikbaar.",
     "more": "Meer informatie",
@@ -6746,11 +6747,11 @@
         "description": "Exporteer facturen als ISDOC, de Tsjechische standaard voor e-facturen die de meeste boekhoudsoftware kan inlezen.",
         "lead": "ISDOC is het Tsjechische formaat voor elektronische facturen. Je boekhouder leest het in zonder iets over te typen.",
         "points": [
-          "ISDOC-export van elke factuur met één klik",
-          "Met leverancier, klant, regels, btw-tarieven en betaalgegevens",
-          "Handig voor boekhouders, grote klanten en overheden",
-          "Ook als pdf en csv te downloaden",
-          "UBL 2.1-e-factuur (Peppol BIS 3.0) voor Slowaakse klanten; verzending via Peppol voor de Slowaakse verplichting van 2027 is in ontwikkeling"
+          "ISDOC 6.0.2 downloaden van elke uitgegeven factuur",
+          "Met leverancier, klant, factuurregels, btw-tarieven en betaalgegevens",
+          "Optioneel als bijlage bij de factuurmail",
+          "Ook pdf-downloads zijn beschikbaar",
+          "UBL 2.1 e-factuurbestand (Peppol BIS 3.0), bijv. voor Slowaakse klanten"
         ],
         "steps": [
           "Geef zoals gewoonlijk een factuur uit.",
@@ -6760,11 +6761,32 @@
         "faq": [
           {
             "q": "Wie heeft ISDOC nodig?",
-            "a": "Vooral boekhouders en bedrijven die facturen automatisch inlezen. Sommige overheden en grote bedrijven eisen e-facturen."
+            "a": "Vooral boekhouders en bedrijven die facturen automatisch importeren. Sommige overheidsinstanties en grote bedrijven eisen e-facturen."
           },
           {
             "q": "Vervangt ISDOC de pdf?",
-            "a": "Nee, het vult hem aan. Je klant krijgt nog steeds een leesbare pdf; ISDOC is voor machines."
+            "a": "Nee, het is een aanvulling. Je klant krijgt nog steeds een leesbare pdf; ISDOC is voor computers."
+          }
+        ],
+        "details": [
+          {
+            "title": "Hoe je het bestand krijgt",
+            "text": [
+              "Geef de factuur uit, open haar en kies ISDOC in het menu Meer. Het bestand wordt opgebouwd uit de actuele gegevens van het uitgegeven document, in ISDOC-versie 6.0.2. Concepten hebben geen ISDOC-bestand, omdat ze nog niet definitief zijn.",
+              "Wil je klant of diens boekhouder bij elke factuur een ISDOC, zet dan de ISDOC-bijlage aan in Instellingen → E-mails aan klanten. Elke factuurmail bevat dan de pdf en het .isdoc-bestand samen."
+            ]
+          },
+          {
+            "title": "UBL en Peppol",
+            "text": [
+              "Naast ISDOC kun je voor facturen en creditnota’s een UBL 2.1-bestand in het Peppol BIS 3.0-formaat downloaden. Slowakije wil gestructureerde e-facturen verplicht maken vanaf 2027, en UBL is het formaat dat daar wordt gebruikt. Voor het downloaden kan de app controleren of de factuur alles bevat wat Peppol nodig heeft. Het bestand is een download; de app verstuurt het niet voor je via het Peppol-netwerk."
+            ]
+          },
+          {
+            "title": "Wie het kan gebruiken",
+            "text": [
+              "ISDOC is een Tsjechisch formaat en wordt aangeboden aan Tsjechische en Slowaakse bedrijven; bedrijven uit andere landen krijgen UBL. De downloads horen bij elk abonnement. De app importeert geen ISDOC-bestanden die je ontvangt. Wil je erin kijken, open het dan in de gratis ISDOC-viewer, die het ook controleert op de verplichte factuurgegevens."
+            ]
           }
         ]
       },
@@ -6801,24 +6823,40 @@
         "description": "Na de vervaldatum mailen we je klant een vriendelijke herinnering. Jij kiest het interval en het maximale aantal herinneringen.",
         "lead": "Hou niet langer bij wie nog niet heeft betaald. Herinneringen gaan automatisch de deur uit zodra een factuur te laat is.",
         "points": [
-          "Herinneringen voor achterstallige facturen worden automatisch gemaild",
-          "Instelbare tijd tussen herinneringen en een maximumaantal",
+          "Herinneringen bij achterstand worden automatisch gemaild",
+          "Instelbare tijd tussen herinneringen en een maximaal aantal",
           "Elke herinnering linkt naar de factuur met de QR-betaling",
           "Herinneringen stoppen zodra de factuur betaald is"
         ],
         "steps": [
-          "Zet herinneringen aan in de factuurinstellingen en kies een interval.",
-          "Een factuur voorbij de vervaldatum wordt als achterstallig gemarkeerd.",
-          "Je klant krijgt herinneringen tot hij betaalt of de limiet bereikt is."
+          "Herinneringen staan standaard aan; stel de tussentijd en het maximum in via Instellingen → Facturen.",
+          "Een factuur waarvan de vervaldatum voorbij is, wordt als achterstallig gemarkeerd.",
+          "Je klant krijgt herinneringen tot hij betaalt of het maximum is bereikt."
         ],
         "faq": [
           {
             "q": "Hoe vaak worden herinneringen verstuurd?",
-            "a": "Standaard om de 7 dagen; je kunt dat en het maximumaantal aanpassen in de instellingen."
+            "a": "Standaard elke 7 dagen, maximaal 3 keer. Je kunt beide wijzigen in Instellingen → Facturen."
           },
           {
             "q": "Kan ik zelf een herinnering sturen?",
-            "a": "Ja, je kunt op elk moment een herinnering sturen voor een achterstallige factuur."
+            "a": "Ja, vanuit het factuuroverzicht op elk moment, ook vóór de vervaldatum en bij het Free-abonnement."
+          }
+        ],
+        "details": [
+          {
+            "title": "Wanneer een herinnering uitgaat",
+            "text": [
+              "Eén keer per dag zoekt de app naar uitgegeven facturen en proforma’s waarvan de vervaldatum voorbij is en die nog niet volledig betaald zijn. De eerste herinnering gaat uit bij de eerste ronde na de vervaldatum, de volgende na de tussentijd die je instelt. Standaard is de tussentijd 7 dagen en het maximum 3 herinneringen; je kunt de tussentijd instellen van 1 tot 60 dagen en het maximum van 1 tot 10. Offertes en creditnota’s krijgen nooit herinneringen, en klanten zonder e-mailadres ook niet.",
+              "Elke herinnering is in de taal van de factuur en noemt het openstaande bedrag, de vervaldatum, het variabel symbool en een QR-code om te betalen, met een link naar de online factuur. Vanaf de tweede herinnering is de toon strenger. Je kunt het onderwerp en de tekst herschrijven in Instellingen → E-mails aan klanten, met variabelen zoals {reminder_no} of {remaining}."
+            ]
+          },
+          {
+            "title": "Abonnementen en handmatige herinneringen",
+            "text": [
+              "Automatische herinneringen horen bij het abonnement Start en hoger. Bij elk abonnement, ook Free, kun je met de hand een herinnering sturen vanuit het factuuroverzicht, zelfs vóór de vervaldatum. De app laat je weten welke facturen achterstallig zijn en wanneer een herinnering is verstuurd.",
+              "Herinneringen rekenen geen rente of kosten voor te late betaling en gaan alleen per e-mail. Voor een formele brief gebruik je de gratis sjablonen voor een herinnering en een aanmaning."
+            ]
           }
         ]
       },
@@ -6888,23 +6926,49 @@
         "lead": "Onderweg en moet je iemand factureren? Stuur een spraakbericht en het concept staat klaar in de app.",
         "points": [
           "Spraakberichten via een gekoppeld Telegram-account",
-          "AI haalt klant, regels, aantallen en prijzen eruit",
-          "Er wordt een concept gemaakt – niets gaat weg zonder jouw controle",
-          "Werkt in het Tsjechisch en Slowaaks"
+          "AI haalt de klantnaam, artikelen, aantallen en prijzen eruit",
+          "Er ontstaat een concept – niets wordt uitgegeven of verstuurd zonder jouw controle",
+          "Gemaakt voor Tsjechische en Slowaakse spraak"
         ],
         "steps": [
-          "Koppel je Telegram in de instellingen.",
-          "Zeg wie je factureert en waarvoor.",
-          "Controleer het concept in de app en geef het uit."
+          "Een eigenaar of beheerder koppelt Telegram via Instellingen → Telegram & WhatsApp.",
+          "Stuur de bot een spraakbericht: wie je factureert en waarvoor.",
+          "Open het concept in Facturen, controleer de klant en de artikelen en geef de factuur uit."
         ],
         "faq": [
           {
-            "q": "Gaat er een factuur weg zonder dat ik hem controleer?",
-            "a": "Nee. Een spraakbericht maakt altijd alleen een concept dat jij bevestigt."
+            "q": "Gaat er een factuur de deur uit zonder dat ik die heb gecontroleerd?",
+            "a": "Nee. Een spraakbericht maakt altijd alleen een concept aan dat jij bevestigt."
           },
           {
-            "q": "Moet ik formeel spreken?",
+            "q": "Moet ik formeel praten?",
             "a": "Nee, gewone spreektaal is prima."
+          },
+          {
+            "q": "Kost een spraakbericht AI-tegoed?",
+            "a": "Nee. Spraakberichten via Telegram tellen niet mee voor het maandelijkse AI-tegoed van je abonnement."
+          }
+        ],
+        "details": [
+          {
+            "title": "Wat er met je spraakbericht gebeurt",
+            "text": [
+              "De bot downloadt de opname, zet die om in tekst en haalt eruit wat een factuur nodig heeft: de naam van de klant, het bedrijfsnummer als je dat noemt, de artikelen met aantal en stukprijs, het btw-tarief als je dat noemt, de valuta en een eventuele opmerking. Noem je een bedrijfsnummer, dan controleert de app het in het ARES-register.",
+              "Het resultaat is een concept in je factuurlijst, gemarkeerd om te controleren, nog zonder nummer. Als het bedrijfsnummer niet in het register staat, krijgt het concept een markering zodat je het beter bekijkt. Kies de klant uit je contacten, vul de vervaldatum in, controleer de bedragen en geef de factuur met één klik uit."
+            ]
+          },
+          {
+            "title": "Koppelen en limieten",
+            "text": [
+              "Alleen de eigenaar of een beheerder van het bedrijf kan Telegram koppelen. De app toont een eenmalige code die 30 minuten geldig is; de knop opent de bot met de code al ingevuld. Koppel vanuit een privéchat. Eén Telegram-account hoort bij één bedrijf, maar meerdere collega’s kunnen elk hun eigen account aan hetzelfde bedrijf koppelen.",
+              "Een spraakbericht mag maximaal 10 minuten duren, en één persoon kan tot 20 berichten per uur sturen. Langere berichten worden overgeslagen."
+            ]
+          },
+          {
+            "title": "Wat het niet doet",
+            "text": [
+              "Het spraakkanaal geeft nooit een factuur uit, nummert die niet en verstuurt die niet. Uitgeven is altijd een klik van een persoon in de app. WhatsApp is nog niet gekoppeld; op dit moment werkt alleen Telegram. De bot antwoordt in het Tsjechisch. Typ of plak je de bestelling liever als tekst, gebruik dan de AI-invulhulp in het factuurformulier."
+            ]
           }
         ]
       },
@@ -6915,23 +6979,46 @@
         "lead": "Uitgaven horen naast je facturen. Hou ze bij in dezelfde app en zie het echte resultaat van je zaak.",
         "points": [
           "Ontvangen facturen en uitgaven inclusief btw",
-          "Categorieën en zoeken",
-          "Csv-export voor je boekhouder",
+          "Een foto of pdf van een bon uitlezen en het formulier invullen",
+          "Tot 10 bijlagen per uitgave",
+          "Categorieën en filters",
           "Inkomsten tegenover uitgaven op het dashboard"
         ],
         "steps": [
-          "Voeg een uitgave toe met leverancier, bedrag en datum.",
-          "Ze telt mee in je overzichten en belastingschatting.",
-          "Exporteer alles voor je boekhouder aan het eind van de periode."
+          "Voeg een uitgave toe, of sleep er een foto of pdf van de bon in.",
+          "Controleer de ingevulde leverancier, het bedrag, de btw en de datum, en sla op.",
+          "De uitgave telt mee in je overzichten, belastingschatting en exports."
         ],
         "faq": [
           {
-            "q": "Komen uitgaven in de btw-aangifte?",
-            "a": "Ja, uitgaven met btw gaan mee in de exports voor de Tsjechische btw-aangifte en het controleoverzicht."
+            "q": "Gaan uitgaven mee in de btw-aangifte?",
+            "a": "Ja, uitgaven met btw komen in de bestanden voor de Tsjechische en Slowaakse btw-aangifte en het controleoverzicht."
           },
           {
             "q": "Kan ik uitgaven exporteren?",
-            "a": "Ja, als csv."
+            "a": "Ja, als CSV, en ook in de Pohoda- en Money S3-bestanden voor je boekhouder."
+          }
+        ],
+        "details": [
+          {
+            "title": "Bonnen uitlezen",
+            "text": [
+              "Sleep een foto of pdf in het formulier voor een nieuwe uitgave. De app zoekt eerst naar een QR-code op het document. Bevat de QR-code de factuurgegevens, dan wordt het formulier daarmee ingevuld, zonder AI. Anders leest AI het bestand (JPEG, PNG, WebP, GIF of pdf tot 10 MB) en vult de leverancier, het bedrijfsnummer, het btw-nummer, het documentnummer, het variabel symbool, de datums, het totaal, het btw-tarief, de valuta en de categorie in. Er wordt niets opgeslagen tot je het hebt gecontroleerd en op opslaan klikt.",
+              "Eén keer uitlezen met AI kost één AI-tegoed. Free heeft 5 tegoeden per maand, Start 30, Plus 150 en Business 500; mislukt het uitlezen, dan krijg je het tegoed terug. Met je eigen AI-sleutel kost uitlezen geen tegoed."
+            ]
+          },
+          {
+            "title": "Wat een uitgave bevat",
+            "text": [
+              "Leverancier, omschrijving, bedrag met één btw-tarief, valuta, datum, categorie, documentnummer, variabel symbool, vervaldatum en of de uitgave betaald is. Er zijn tien categorieën, zoals materiaal, diensten, software, reizen, brandstof of huur. Je kunt tot 10 bestanden van elk 5 MB toevoegen: pdf, afbeeldingen, CSV, TXT of XML. Voor Tsjechische bedrijven kan een uitgave binnenlandse btw-verlegging hebben.",
+              "Een uitgaande bankbetaling die nergens aan gekoppeld is, kun je met één klik omzetten in een uitgave; de app koppelt de betaling en markeert de uitgave als betaald."
+            ]
+          },
+          {
+            "title": "Waar uitgaven terechtkomen",
+            "text": [
+              "Uitgaven verschijnen in de overzichten op het dashboard en in de belastingschatting, in de CSV met uitgaven, in de Pohoda- en Money S3-bestanden als ontvangen facturen, en in de Tsjechische en Slowaakse btw-bestanden. Uitgaven bijhouden hoort bij elk abonnement. Eén btw-tarief per uitgave; voor een bon met twee tarieven heb je twee uitgaven nodig. Ontvangen ISDOC-bestanden worden niet geïmporteerd."
+            ]
           }
         ]
       },
@@ -6944,7 +7031,7 @@
           "Btw-aangifte (DPHDP3) als XML",
           "Controleoverzicht (DPHKH1) met elk document",
           "ICP-opgave (DPHSHV) voor leveringen binnen de EU",
-          "De bestanden worden aanvaard door het EPO-portaal en de datová schránka"
+          "Elk bestand wordt gecontroleerd tegen het actuele XML-schema van de belastingdienst"
         ],
         "steps": [
           "Geef tijdens de periode facturen uit en registreer uitgaven.",
@@ -6953,12 +7040,34 @@
         ],
         "faq": [
           {
-            "q": "Dient de app de aangifte voor mij in?",
-            "a": "Nee. Wij maken het bestand klaar; je uploadt en dient het zelf in en blijft verantwoordelijk voor de aangifte."
+            "q": "Doet de app de aangifte voor mij?",
+            "a": "Nee. Wij maken het bestand; jij uploadt het, dient het zelf in en blijft verantwoordelijk voor de aangifte."
           },
           {
             "q": "Is dit ook voor wie niet btw-plichtig is?",
             "a": "Wie niet btw-plichtig is, heeft deze bestanden niet nodig; die kan het jaaroverzicht van inkomsten en uitgaven gebruiken."
+          }
+        ],
+        "details": [
+          {
+            "title": "Hoe je de bestanden maakt",
+            "text": [
+              "Open Instellingen → Exports voor de boekhouder, kies maandelijkse of driemaandelijkse aangifte en de periode, en download het bestand dat je nodig hebt. De gegevens komen uit de facturen die je hebt uitgegeven en de uitgaven die je hebt vastgelegd. In het controleoverzicht staan documenten boven 10.000 CZK elk apart en worden kleinere opgeteld. De ICP-opgave wordt alleen gemaakt als er iets te melden is.",
+              "Elk bestand wordt gecontroleerd tegen het schema dat de belastingdienst nu publiceert. Past er iets niet, dan vertelt de app je wat, en waarschuwt ook voor ontbrekende codes voor btw-verlegging of btw-nummers. Upload het bestand naar het EPO-portaal, controleer het daar en dien het in. De app toont een korte handleiding voor EPO."
+            ]
+          },
+          {
+            "title": "Slowakije en geïdentificeerde personen",
+            "text": [
+              "Slowaakse bedrijven krijgen de Slowaakse btw-aangifte, het controleoverzicht en de ICP-opgave als XML voor het eDane-portaal. Voor een geïdentificeerde persoon maakt de app de maandelijkse btw-aangifte en laat het controleoverzicht weg, omdat geïdentificeerde personen dat niet indienen."
+            ]
+          },
+          {
+            "title": "Abonnement en termijnen",
+            "text": [
+              "De btw-bestanden horen bij het abonnement Plus en hoger. Bij Free en Start kun je één aangifte downloaden om het te proberen, en extra aangiften kopen voor 49 CZK per stuk. Tsjechische en Slowaakse btw-plichtigen en geïdentificeerde personen krijgen een paar dagen voor de termijn en op de dag zelf een herinnering per e-mail en in de app.",
+              "De app dient niets in bij EPO, eDane of een datakluis. Je uploadt en dient het bestand zelf in, en je blijft verantwoordelijk voor de aangifte."
+            ]
           }
         ]
       },
@@ -6968,24 +7077,46 @@
         "description": "Exporteer facturen als Pohoda- of Money S3-XML, csv voor Excel en een jaaroverzicht van inkomsten en uitgaven.",
         "lead": "Je boekhouder hoeft niets over te typen. Stuur een bestand dat zijn software kan inlezen.",
         "points": [
-          "XML-export van facturen voor Pohoda en Money S3",
-          "Csv van facturen en uitgaven voor Excel of andere tools",
-          "Jaaroverzicht met vreemde valuta omgerekend tegen ČNB-koersen",
-          "Back-ups van je gegevens en al je documenten in één download"
+          "Pohoda- en Money S3-XML met uitgegeven facturen en uitgaven",
+          "CSV met facturen en uitgaven voor Excel of andere programma’s",
+          "Filteren op factuurdatum of datum belastbaar feit, valuta en documenttype",
+          "Rol boekhouder met eigen plaatsen bij elk abonnement"
         ],
         "steps": [
-          "Open Exports en kies een periode.",
-          "Kies een formaat – Pohoda-XML, Money S3-XML, csv of jaaroverzicht.",
-          "Stuur het bestand naar je boekhouder."
+          "Open Instellingen → Exports voor de boekhouder en kies een maand of een periode.",
+          "Kies een formaat – Pohoda XML, Money S3 XML of CSV.",
+          "Stuur het bestand naar je boekhouder, of nodig die uit om het zelf te exporteren."
         ],
         "faq": [
           {
             "q": "Ondersteunen jullie ook andere boekhoudsoftware dan Pohoda?",
-            "a": "De meeste programma's lezen csv of ISDOC in. Voor Pohoda en Money S3 exporteren we hun eigen XML-formaten."
+            "a": "Money S3 krijgt ook een eigen XML. De meeste andere programma’s importeren CSV, en elke factuur kun je ook als ISDOC downloaden."
           },
           {
             "q": "Hoe worden vreemde valuta omgerekend?",
-            "a": "Het jaaroverzicht rekent facturen in vreemde valuta om tegen de koers van de Tsjechische Nationale Bank."
+            "a": "Rapporten voor Tsjechische bedrijven rekenen facturen in vreemde valuta om tegen de koers van de Tsjechische Nationale Bank."
+          }
+        ],
+        "details": [
+          {
+            "title": "Wat elk bestand bevat",
+            "text": [
+              "De CSV met facturen bevat de uitgegeven documenten van de periode; je kunt ze dateren op factuurdatum of datum belastbaar feit en filteren op valuta, taal, klant, documenttype en status. De CSV met uitgaven bevat datum, leverancier, bedrijfsnummer, documentnummer, variabel symbool, omschrijving, categorie, bedrag, btw-tarief, valuta, vervaldatum en betaling.",
+              "De Pohoda- en Money S3-bestanden zijn XML in het formaat dat elk programma importeert. Ze bevatten de uitgegeven documenten en ook je uitgaven als ontvangen facturen, zodat je boekhouder de hele periode in één keer inleest."
+            ]
+          },
+          {
+            "title": "Abonnementen en landen",
+            "text": [
+              "De CSV-bestanden zijn gratis bij elk abonnement. Pohoda en Money S3 horen bij het abonnement Start en hoger; bij Free krijg je één zo’n export per maand en kun je er nog een kopen voor 19 CZK. Pohoda en Money S3 zijn voor Tsjechische en Slowaakse bedrijven; de CSV werkt overal.",
+              "In plaats van bestanden te sturen kun je je boekhouder in het team uitnodigen. Elk abonnement heeft ruimte voor 2 boekhouders naast de gebruikers die erbij horen, en de boekhouder kan de exports zelf maken."
+            ]
+          },
+          {
+            "title": "Wat het niet doet",
+            "text": [
+              "De app zet geen gegevens rechtstreeks in Pohoda of Money; je boekhouder importeert het bestand. ISDOC download je per factuur, niet voor een hele periode. Een volledige kopie van je gegevens staat onder Instellingen → Back-ups."
+            ]
           }
         ]
       },
@@ -6995,24 +7126,45 @@
         "description": "Boek deelbetalingen op een factuur en zie altijd hoeveel er betaald is en hoeveel er nog openstaat.",
         "lead": "Niet elke factuur wordt in één keer betaald. Volg termijnen en hou het openstaande saldo in het oog.",
         "points": [
-          "Meerdere betalingen per factuur met datum en bedrag",
-          "Openstaand saldo op de factuur, in lijsten en op de online link",
-          "De QR-betaling vraagt alleen het saldo",
+          "Meerdere betalingen per factuur, als bedrag of als percentage",
+          "Openstaand saldo op de pdf, in lijsten en via de online link",
+          "De QR-betaling vraagt alleen om het saldo",
           "De factuur wordt als betaald gemarkeerd zodra het volledige bedrag binnen is"
         ],
         "steps": [
-          "Voeg een ontvangen betaling toe aan de factuur.",
-          "De app berekent het saldo opnieuw.",
-          "Is alles betaald, dan wordt de factuur als betaald gemarkeerd."
+          "Open de factuur, kies Markeren als betaald en vul het deel in dat binnen is.",
+          "De app telt het op bij wat eerder is betaald en toont het saldo.",
+          "Zodra het volledige bedrag binnen is, wordt de factuur als betaald gemarkeerd."
         ],
         "faq": [
           {
             "q": "Worden deelbetalingen ook uit afschriften gekoppeld?",
-            "a": "Ja, een betaling op het afschrift die lager is dan het factuurtotaal wordt als deelbetaling geboekt."
+            "a": "De automatische koppeling koppelt alleen een betaling die gelijk is aan het openstaande bedrag. Een kleinere betaling wacht op de bankpagina, en koppel je die met de hand, dan wordt ze vastgelegd als deelbetaling."
           },
           {
-            "q": "Lopen herinneringen door na een deelbetaling?",
-            "a": "Ja, de factuur blijft onbetaald tot het volledige bedrag binnen is."
+            "q": "Gaan herinneringen door na een deelbetaling?",
+            "a": "Ja, de factuur blijft onbetaald tot het volledige bedrag binnen is, en de herinnering vraagt om het openstaande bedrag."
+          }
+        ],
+        "details": [
+          {
+            "title": "Hoe een deelbetaling wordt vastgelegd",
+            "text": [
+              "Kies in het factuuroverzicht Markeren als betaald, daarna Deelbetaling, en vul het bedrag in, of een percentage van het totaal als dat makkelijker is. De app telt elke betaling op bij het tot nu toe betaalde bedrag. Een deels betaalde factuur blijft onbetaald; in de factuurlijst kun je filteren op facturen die onbetaald, deels betaald of volledig betaald zijn. Bereikt de som het totaal, dan springt de factuur vanzelf op betaald.",
+              "Vanuit de bank koppelt de automatische koppeling een betaling alleen als die gelijk is aan het openstaande bedrag. Een kleinere betaling wacht op je op de bankpagina; koppel je die met de hand aan de factuur, dan wordt ze vastgelegd als deelbetaling."
+            ]
+          },
+          {
+            "title": "Waar het saldo te zien is",
+            "text": [
+              "De pdf toont hoeveel er nog te betalen is, en de QR-code voor betaling vraagt alleen om dat bedrag. Herinneringen noemen het openstaande bedrag, het klantenportaal toont het saldo, en betalen met een kaart op de online factuur kan alleen voor de rest. In e-mailteksten kun je de variabelen {paid} en {remaining} gebruiken."
+            ]
+          },
+          {
+            "title": "Beperkingen",
+            "text": [
+              "De app houdt het totaal betaalde bedrag bij, geen lijst van losse betalingen met hun datums; elke deelbetaling wordt vastgelegd in het auditlog. Betaalt een klant meer dan het totaal, dan wordt de factuur als betaald gemarkeerd en wordt het teveel nergens vastgelegd; een terugbetaling of creditering regel je zelf. Deelbetalingen werken bij elk abonnement."
+            ]
           }
         ]
       },
@@ -7022,8 +7174,9 @@
         "description": "Koppel je facturatie aan je andere tools: een REST-API met sleutels, webhooks voor Discord, Slack en je eigen systemen, een RSS-feed van facturen en vervaldatums in je agenda.",
         "lead": "Stuur meldingen naar de chat van je team en vervaldatums naar je agenda.",
         "points": [
-          "REST-API met je eigen API-sleutels en documentatie",
-          "Webhooks wanneer een factuur betaald, bekeken of achterstallig is – Discord, Slack of ondertekende JSON",
+          "REST API met eigen sleutels: alleen lezen, lezen en schrijven, of facturen uitgeven voor bestellingen",
+          "Webhooks voor 13 gebeurtenissen, bijv. betaald, bekeken of achterstallig – Discord, Slack of ondertekende JSON",
+          "MCP-server voor AI-assistenten zoals Claude of Cursor",
           "iCal-agenda met vervaldatums voor Google, Apple en Outlook",
           "RSS-feed van uitgegeven facturen"
         ],
@@ -7040,6 +7193,29 @@
           {
             "q": "Is de agenda openbaar?",
             "a": "De link bevat een geheim token dat alleen bekend is bij wie je hem geeft, en je kunt het op elk moment vernieuwen."
+          }
+        ],
+        "details": [
+          {
+            "title": "API-sleutels en wat ze kunnen",
+            "text": [
+              "Een eigenaar of beheerder maakt een sleutel aan onder Instellingen → API-sleutels en kiest de toegang: alleen lezen, lezen en schrijven, of lezen, schrijven en facturen uitgeven voor bestellingen. De volledige sleutel wordt maar één keer getoond; de app bewaart alleen een vingerafdruk ervan, en je kunt hem altijd intrekken. Stuur hem in de Authorization-header als Bearer-token.",
+              "Met een sleutel kun je facturen en concepten lezen en aanmaken, als betaald markeren, factuursjablonen gebruiken en projecten en tijd vastleggen. Een sleutel kan geen facturen uitgeven of versturen en geen pdf’s downloaden; de enige uitzondering is facturen uitgeven voor webwinkelbestellingen, waarvoor een eigen recht nodig is en dat binnen de daglimieten blijft die je instelt. Een bestelling die niet door een controle komt, wordt als concept opgeslagen zodat je die kunt nakijken."
+            ]
+          },
+          {
+            "title": "Webhooks, agenda en RSS",
+            "text": [
+              "Onder Instellingen → Integraties kun je tot 10 webhooks toevoegen. De app herkent adressen van Discord en Slack en maakt het bericht voor die diensten op; andere adressen krijgen JSON, ondertekend met de header X-Billanta-Signature. Kies de gebeurtenissen, zoals factuur betaald, bekeken, achterstallig, herinnering verstuurd, bankimport of een btw-termijn, en stuur een testbericht. Er wordt één keer geprobeerd te bezorgen, zonder nieuwe pogingen.",
+              "De adressen van de agenda en RSS bevatten een eigen geheime token. De agenda bevat vervaldatums van onbetaalde facturen en rekeningen en, voor Tsjechische en Slowaakse bedrijven, belastingtermijnen voor het komende jaar."
+            ]
+          },
+          {
+            "title": "AI-assistenten en limieten",
+            "text": [
+              "Met de MCP-server kan een AI-assistent je facturen, contacten, uitgaven en bankbetalingen lezen, en contacten, uitgaven en conceptfacturen aanmaken. Hij geeft nooit iets uit, verstuurt niets en verwijdert niets. De stappen voor het instellen staan onder Instellingen → API-sleutels.",
+              "API-sleutels en webhooks horen bij het abonnement Start en hoger. API-verzoeken per maand: Start 1.000, Plus 10.000, Business 50.000; nog eens 10.000 kosten 49 CZK en verlopen niet. De agenda en RSS werken bij elk abonnement."
+            ]
           }
         ]
       },
@@ -7141,10 +7317,10 @@
         "lead": "Iedereen ziet en wijzigt alleen wat nodig is.",
         "points": [
           "Uitnodigingen per e-mail voor collega’s en externe boekhouders",
-          "Rollen voor eigenaar, beheerder, boekhouder en kijker",
-          "Aparte rechten voor facturen, contacten, kosten, bank en rapporten",
+          "Rollen eigenaar, beheerder, boekhouder en kijker",
+          "Lees- of schrijftoegang per onderdeel: facturen, contacten, uitgaven, bank, rapporten, projecten en terugkerende facturen",
           "Meerdere bedrijven onder één login",
-          "Bedrijfsinstellingen en API-sleutels alleen voor eigenaars en beheerders"
+          "Bedrijfsinstellingen en API-sleutels voor eigenaren en beheerders, tenzij zij die aan iemand toekennen"
         ],
         "steps": [
           "Stuur een uitnodiging via Instellingen → Team.",
@@ -7154,11 +7330,32 @@
         "faq": [
           {
             "q": "Kan de boekhouder alleen meekijken?",
-            "a": "Ja. Geef hem of haar de rol kijker, of zet voor de rol boekhouder afzonderlijke onderdelen op alleen-lezen."
+            "a": "Ja. Geef de rol kijker, of zet afzonderlijke onderdelen op alleen lezen. Let op: de rol boekhouder kan standaard bewerken."
           },
           {
             "q": "Betaal ik per gebruiker?",
-            "a": "Bekijk de prijspagina. Collega’s uitnodigen hoort gewoon bij de app."
+            "a": "Elk abonnement bevat een aantal mensen: Free en Start 1, Plus 3, Business 10, plus tot 2 boekhouders bij elk abonnement. Extra gebruikers kun je kopen bij Plus en Business."
+          }
+        ],
+        "details": [
+          {
+            "title": "De vier rollen",
+            "text": [
+              "De eigenaar mag alles en kan niet worden verwijderd. Een beheerder mag ook alles, inclusief mensen uitnodigen en bedrijfsinstellingen wijzigen. Een boekhouder kan standaard facturen, contacten, uitgaven, bankbetalingen en exports bewerken, en de instellingen alleen bekijken. Een kijker ziet alles en wijzigt niets.",
+              "Per persoon kun je verder gaan: elk onderdeel instellen op geen, lezen of schrijven, losse acties toestaan of blokkeren, zoals uitgeven, versturen, annuleren of uitgaven goedkeuren, en beperken welke records iemand ziet – het hele bedrijf, alles maar alleen eigen records bewerken, of alleen eigen records. Kant-en-klare profielen zoals Facturist, Assistent uitgaven of Belastingadviseur vullen dit voor je in."
+            ]
+          },
+          {
+            "title": "Hoeveel mensen je kunt toevoegen",
+            "text": [
+              "Het aantal mensen hangt af van het abonnement, de eigenaar meegeteld: Free 1, Start 1, Plus 3, Business 10. Bij elk abonnement kun je daarnaast tot 2 boekhouders toevoegen. Bij Plus en Business kun je extra gebruikers kopen. Na een downgrade wordt niemand verwijderd; de app weigert alleen nieuwe uitnodigingen."
+            ]
+          },
+          {
+            "title": "Uitnodigingen en beveiliging",
+            "text": [
+              "Een uitnodiging is 7 dagen geldig. Je collega ziet voor welk bedrijf en welke rol ze is, en moet inloggen met hetzelfde e-mailadres waarnaar ze is verstuurd. Iemand ruimere toegang geven vraagt om een nieuwe bevestiging met wachtwoord, code uit een authenticator-app of passkey. Uitnodigingen en rolwijzigingen worden vastgelegd in het auditlog."
+            ]
           }
         ]
       },
@@ -7234,9 +7431,9 @@
         "description": "Een eenvoudige openbare pagina voor je bedrijf: wat je doet, wat het kost en hoe je bereikbaar bent. Zet de link in je e-mailhandtekening, op facturen of op sociale media.",
         "lead": "Een visitekaartje op het web zonder een website te bouwen. Zet het aan, vul het in, deel de link.",
         "points": [
-          "Een eigen profieladres, ook als subdomein",
-          "Omschrijving, diensten met prijzen en contactgegevens",
-          "Directe controle of het adres nog vrij is",
+          "Een eigen profieladres, met een directe controle of het nog vrij is",
+          "Omschrijving, tot 12 diensten met prijzen, en contactgegevens",
+          "Optioneel contactformulier en bestellingen die als concept binnenkomen",
           "Een uitgeschakeld profiel is verborgen en de instellingen blijven bewaard"
         ],
         "steps": [
@@ -7251,7 +7448,23 @@
           },
           {
             "q": "Zijn mijn facturen zichtbaar op het profiel?",
-            "a": "Nee. Het profiel toont alleen wat je er zelf in zet."
+            "a": "Nee. Het profiel toont wat je erin schrijft en de bedrijfsgegevens die je kiest te tonen. Facturen en bankgegevens staan er nooit op."
+          }
+        ],
+        "details": [
+          {
+            "title": "Wat het profiel laat zien",
+            "text": [
+              "Het profiel staat op een eigen adres bij Billanta, bijvoorbeeld /p/jouw-naam. Kies het adres in Instellingen → Openbaar profiel: 3 tot 40 tekens, kleine letters, cijfers en koppeltekens. De app controleert meteen of het nog vrij is.",
+              "Schrijf een korte slogan en een tekst over je bedrijf, en voeg tot 12 diensten toe met een omschrijving en een prijs, als tekst (“vanaf 500 CZK”) of als stukprijs. Daarnaast kan het profiel je bedrijfsnaam, logo, bedrijfsnummer en btw-nummer, adres, e-mail, website en telefoonnummer tonen. Jij bepaalt welke van deze gegevens zichtbaar zijn; het telefoonnummer blijft verborgen tot je het aanzet. Bankgegevens worden nooit getoond."
+            ]
+          },
+          {
+            "title": "Contactformulier en bestellingen",
+            "text": [
+              "Een knop Offerte aanvragen opent de e-mail van de bezoeker met jouw adres al ingevuld. Je kunt ook een contactformulier aanzetten; berichten komen binnen als meldingen in de app. Met bestellingen aan kiest een bezoeker je diensten, vult zijn gegevens in (het opzoeken op bedrijfsnummer werkt hier ook) en verstuurt de bestelling. Die komt in je facturen binnen als concept om te controleren; er wordt niets automatisch uitgegeven of gemaild. Wil je vooruitbetaling, dan ziet de bezoeker na het bestellen je betaalgegevens met een QR-code.",
+              "Elke bezoeker kan maximaal 5 berichten of bestellingen per uur sturen. Met een vakgebied en een plaats ingevuld kun je ook in de bedrijvengids van Billanta verschijnen. Wijzigingen zijn binnen ongeveer een minuut op het profiel te zien."
+            ]
           }
         ]
       },
@@ -7291,23 +7504,39 @@
       "templates": {
         "name": "Sjablonen en bulkfacturatie",
         "title": "Factuursjablonen en bulkfacturatie",
-        "description": "Bewaar een terugkerende factuur als sjabloon en geef hem uit met één klik, per stuk of in bulk voor veel klanten tegelijk.",
+        "description": "Sla een factuur op als sjabloon en gebruik die opnieuw met één klik, één voor één of in bulk voor tot 200 klanten.",
         "lead": "Factureer abonnementen, lidmaatschapsgelden of huur in één keer aan iedereen. Elke klant krijgt een eigen document.",
         "points": [
           "Een sjabloon van elk document via “Opslaan als sjabloon”",
           "Een galerij met kant-en-klare voorbeelden, bijv. voorschotfactuur of huur",
-          "Hetzelfde sjabloon in bulk uitgeven voor geselecteerde klanten",
-          "Elk document krijgt een eigen nummer uit de nummerreeks"
+          "Bulkfacturatie van één sjabloon voor tot 200 gekozen klanten",
+          "Concepten om te controleren, of direct uitgegeven met nummers uit je nummerreeks"
         ],
         "steps": [
           "Open een factuur en kies Opslaan als sjabloon, of kies een voorbeeld.",
-          "Kies in Bulkfacturatie het sjabloon en de klanten.",
-          "De documenten worden uitgegeven en staan klaar om te versturen."
+          "Kies in Bulkfacturatie het sjabloon, de klanten en de factuurdatum.",
+          "Je krijgt een concept voor elke klant, of uitgegeven documenten als je Direct uitgeven aanvinkt."
         ],
         "faq": [
           {
             "q": "Wat is het verschil met terugkerende facturen?",
-            "a": "Een terugkerende factuur wordt volgens een schema vanzelf uitgegeven. Een sjabloon gebruik je wanneer je wilt, voor veel klanten tegelijk."
+            "a": "Een terugkerende factuur maakt zelf volgens een schema een concept aan. Een sjabloon gebruik je wanneer je wilt, voor één klant of voor veel tegelijk."
+          }
+        ],
+        "details": [
+          {
+            "title": "Wat een sjabloon onthoudt",
+            "text": [
+              "Een sjabloon bewaart het documenttype (factuur, proforma, creditnota of offerte), de klant als je die vast wilt zetten, de valuta, de betalingstermijn in dagen, de betaalmethode, de teksten boven en onder de artikelen en tot 200 artikelen met aantal, eenheid, prijs, btw-tarief en korting. De meest gebruikte sjablonen staan bovenaan.",
+              "Kant-en-klare voorbeelden zijn er voor werk per uur, een maandelijks vast bedrag, verkoop van goederen, een voorschotfactuur, een offerte en huur. Kies er een, pas aan wat nodig is en sla het op als je eigen sjabloon."
+            ]
+          },
+          {
+            "title": "Bulkfacturatie stap voor stap",
+            "text": [
+              "Open Facturen → Bulkfacturatie, kies het sjabloon en vink de klanten uit je contacten aan. Zoeken en Alles selecteren helpen bij lange lijsten; één ronde neemt tot 200 klanten. Stel één factuurdatum in voor iedereen; de vervaldatum is de factuurdatum plus de betalingstermijn van het sjabloon. Standaard krijgt elke klant een concept dat je kunt controleren en uitgeven. Vink je Direct uitgeven aan, dan wordt elk document meteen uitgegeven en krijgt het het volgende nummer uit je nummerreeks.",
+              "Elke klant krijgt dezelfde artikelen en bedragen. Bulkfacturatie verstuurt geen e-mails; verstuur de documenten vanuit de factuurlijst als je zover bent. Bij het Free-abonnement tellen uitgegeven documenten mee voor de maandlimiet van 10."
+            ]
           }
         ]
       },
@@ -7343,23 +7572,43 @@
       "bilingual": {
         "name": "Tweetalige facturen",
         "title": "Tweetalige facturen voor buitenlandse klanten",
-        "description": "De labels op de pdf-factuur kunnen in twee talen staan, bijv. “Datum vystavení / Issue date”. Je kiest uit 16 talen, waaronder Tsjechisch, Slowaaks, Engels en Duits.",
+        "description": "De labels op de pdf-factuur kunnen in twee talen staan, bijv. “Datum vystavení / Issue date”. Je kiest uit 18 talen, waaronder Tsjechisch, Slowaaks, Engels en Duits.",
         "lead": "Je buitenlandse klant begrijpt de factuur, en je lokale boekhouder ook.",
         "points": [
-          "Tweede taal voor labels: elk van de 16 documenttalen",
-          "De hele app en alle e-mails in drie talen",
+          "Tweede taal voor labels: elk van de 18 documenttalen",
+          "Elk documenttype: factuur, proforma, creditnota en offerte",
           "Facturen in vreemde valuta met omrekening tegen de wisselkoers",
           "Staat de factuur al in die taal, dan blijft ze eentalig"
         ],
         "steps": [
-          "Kies in Instellingen → Facturen de tweede pdf-taal.",
+          "Kies in Instellingen → Facturen voor Tweetalige pdf en de tweede taal.",
           "Geef de factuur uit zoals altijd.",
           "De pdf heeft labels in beide talen."
         ],
         "faq": [
           {
-            "q": "Worden de teksten van regels ook vertaald?",
-            "a": "Nee. De labels van het document zijn tweetalig; de regels schrijf je zoals je ze nodig hebt."
+            "q": "Worden de teksten van artikelen ook vertaald?",
+            "a": "Nee. De labels van het document zijn tweetalig; de artikelen schrijf je zoals je wilt."
+          },
+          {
+            "q": "Is de e-mail met de factuur ook tweetalig?",
+            "a": "Nee. De e-mail is in de hoofdtaal van de factuur. E-mails aan klanten kunnen in elk van de 18 documenttalen zijn."
+          }
+        ],
+        "details": [
+          {
+            "title": "Hoe de twee talen worden gecombineerd",
+            "text": [
+              "Elke factuur heeft een hoofdtaal, die je kiest in het veld Taal van het factuurformulier; de standaardtaal van het bedrijf staat in de factuurinstellingen. Met een tweede pdf-taal aan toont elk label op de pdf beide versies, bijvoorbeeld “Odběratel / Customer” of “Datum splatnosti / Due date”. Labels die in beide talen hetzelfde zijn, worden één keer afgedrukt.",
+              "Je kunt elke twee van de 18 documenttalen combineren: Tsjechisch, Slowaaks, Engels, Duits, Pools, Frans, Spaans, Italiaans, Nederlands, Portugees, Hongaars, Roemeens, Oekraïens, Bulgaars, Sloveens, Kroatisch, Japans en Thai. Geef je een factuur direct in de tweede taal uit, dan is de pdf alleen in die ene taal, zonder dubbele labels."
+            ]
+          },
+          {
+            "title": "Wat in één taal blijft",
+            "text": [
+              "Alleen de gedrukte labels zijn tweetalig. Omschrijvingen van artikelen en opmerkingen blijven precies zoals je ze schrijft, dus schrijf ze voor een buitenlandse klant in een taal die die klant begrijpt, of in beide. De e-mail met de factuur, de online factuurpagina en het ISDOC-bestand gebruiken alleen de hoofdtaal van het document.",
+              "De tweede taal is één instelling voor het hele bedrijf. Er is geen aparte tweede taal per klant; voor één factuur wijzig je de hoofdtaal in het formulier. De instelling hoort bij elk abonnement, en eigenaren en beheerders kunnen haar wijzigen."
+            ]
           }
         ]
       },
@@ -7372,7 +7621,7 @@
           "Eigen tekst voor de factuur- en herinneringsmails",
           "Een leeg veld gebruikt de standaardtekst",
           "Variabelen zoals {number}, {due_date}, {vs} of {customer}",
-          "Eigen variabelen, bruikbaar in e-mails en notities",
+          "Tot 30 eigen variabelen in e-mails en opmerkingen",
           "Numerieke variabelen in formules van eigen factuurvelden"
         ],
         "steps": [
@@ -7384,6 +7633,27 @@
           {
             "q": "Waar staat de lijst met variabelen?",
             "a": "In Instellingen → Variabelen, waar je ook je eigen variabelen toevoegt."
+          }
+        ],
+        "details": [
+          {
+            "title": "Wat je kunt instellen",
+            "text": [
+              "Onder Instellingen → E-mails aan klanten stel je de afzendernaam in die je klanten zien, het antwoordadres (standaard het e-mailadres van je bedrijf) en of je van elke e-mail een bcc wilt. Daarna pas je het onderwerp en de tekst van de factuurmail en de herinneringsmail aan, een gedeelde handtekening en de kleur van de knop. Een voorbeeld laat het resultaat zien.",
+              "E-mails gaan uit vanaf het verzendadres van Billanta met jouw naam en antwoordadres, niet vanaf je eigen mailserver. De pdf zit er standaard bij; voor Tsjechische en Slowaakse bedrijven kun je ook het ISDOC-bestand meesturen, plus bestanden die je op de factuur hebt gemarkeerd om mee te sturen. De e-mail toont ook het bedrag, de vervaldatum, het variabel symbool, een QR-code om te betalen en een link naar de online factuur."
+            ]
+          },
+          {
+            "title": "Variabelen",
+            "text": [
+              "Ingebouwde variabelen zijn onder meer {number}, {amount}, {remaining}, {due_date}, {issue_date}, {vs}, {customer}, {link}, {company}, {iban}, {year} en {reminder_no}; de volledige lijst staat in Instellingen → Variabelen. Je kunt er tot 30 eigen toevoegen, bijvoorbeeld een contractnummer, en ze gebruiken in e-mailteksten, de handtekening en de opmerkingen boven en onder de artikelen. Een variabele die de app niet kent, blijft in de tekst staan zoals je hem hebt getypt."
+            ]
+          },
+          {
+            "title": "Goed om te weten",
+            "text": [
+              "De e-mail volgt de taal van de factuur, maar je eigen tekst is één versie voor alle talen. Herinneringsmails hebben geen bijlagen, alleen de link naar de factuur. De app houdt bij of een e-mail is afgeleverd of teruggekomen, en laat je weten wanneer de klant de online factuur opent; het openen van e-mails wordt niet gevolgd. E-mailinstellingen zitten in elk abonnement."
+            ]
           }
         ]
       },
@@ -7495,21 +7765,21 @@
         "description": "Factureer voor je bv en je eenmanszaak vanuit één account. Elk bedrijf heeft eigen documenten, nummerreeksen, team en instellingen, één klik van elkaar.",
         "lead": "Eén login, gescheiden administratie per bedrijf.",
         "points": [
-          "Voeg een bedrijf toe in Instellingen → Mijn bedrijven",
+          "Voeg een bedrijf toe onder Instellingen → Mijn bedrijven",
           "Wissel van bedrijf via het menu onder je avatar",
           "Gegevens, nummerreeksen, bank en back-ups blijven gescheiden",
-          "Een andere rol per bedrijf, bijv. hier eigenaar, daar boekhouder",
+          "Een andere rol in elk bedrijf, bijv. hier eigenaar, daar boekhouder",
           "Boekhouders bedienen meerdere klanten zonder extra accounts"
         ],
         "steps": [
-          "Open Instellingen → Mijn bedrijven.",
+          "Open Instellingen → Mijn bedrijven, of Bedrijf toevoegen in het avatarmenu.",
           "Vul de naam van het nieuwe bedrijf in en accepteer de voorwaarden.",
           "Vul de bedrijfsgegevens in en begin met factureren."
         ],
         "faq": [
           {
             "q": "Wordt elk bedrijf apart gefactureerd?",
-            "a": "Elk bedrijf heeft een eigen abonnement. Voor elk ervan kun je het gratis abonnement gebruiken."
+            "a": "Ja, elk bedrijf heeft een eigen abonnement, en voor elk ervan kun je het gratis abonnement gebruiken. De gratis proefperiode van een betaald abonnement wordt normaal één keer per persoon aangeboden, dus een tweede bedrijf dat je bezit begint meestal op Free."
           },
           {
             "q": "Kan ik documenten tussen bedrijven verplaatsen?",
@@ -7517,7 +7787,29 @@
           },
           {
             "q": "Hoeveel bedrijven kan ik hebben?",
-            "a": "Tot 10 als eigenaar. Iedereen kan je via zijn team uitnodigen voor meer bedrijven."
+            "a": "Tot 10 als eigenaar, en 10 meer per uitbreiding met bedrijfsplaatsen. Iedereen kan je via zijn team uitnodigen voor andere bedrijven."
+          }
+        ],
+        "details": [
+          {
+            "title": "Hoe bedrijven gescheiden blijven",
+            "text": [
+              "Elk bedrijf heeft eigen facturen, contacten, uitgaven, nummerreeksen, bankrekeningen, instellingen, team en abonnement. De scheiding wordt in de database zelf afgedwongen: terwijl je in één bedrijf werkt, kan de app alleen de gegevens van dat bedrijf lezen en schrijven. Wisselen kost één klik in het avatarmenu of onder Instellingen → Mijn bedrijven, en de app onthoudt welk bedrijf je open had.",
+              "Je rol kan per bedrijf verschillen. Je kunt eigenaar zijn van je eenmanszaak, beheerder in het bedrijf van een vriend en boekhouder voor meerdere klanten, allemaal met één e-mailadres en één wachtwoord."
+            ]
+          },
+          {
+            "title": "Stap voor stap een bedrijf toevoegen",
+            "text": [
+              "Ga naar Instellingen → Mijn bedrijven, vul de naam in onder Nog een bedrijf toevoegen, accepteer de voorwaarden en klik op Bedrijf aanmaken. Je wordt de eigenaar en komt uit op Bedrijfsgegevens. Vul het bedrijfsnummer in en de app haalt de naam en het adres op uit het handelsregister. Stel daarna de bankrekening en de nummerreeks in en geef de eerste factuur uit.",
+              "Het belastingland kies je tijdens het instellen en kun je wijzigen tot de eerste factuur is uitgegeven."
+            ]
+          },
+          {
+            "title": "Limieten en facturering",
+            "text": [
+              "Je kunt eigenaar zijn van maximaal 10 bedrijven. Heb je er meer nodig, voeg dan 10 extra plaatsen toe voor 99 CZK per maand, bij elk abonnement. Bedrijven waarvoor je bent uitgenodigd, tellen niet mee. Elk bedrijf heeft een eigen abonnement en een eigen rekening; er is geen gezamenlijk abonnement voor allemaal, en documenten of contacten kunnen niet van het ene bedrijf naar het andere worden verplaatst."
+            ]
           }
         ]
       },

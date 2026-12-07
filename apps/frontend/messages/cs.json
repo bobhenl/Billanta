@@ -6709,6 +6709,7 @@
     "stepsTitle": "Jak to funguje",
     "faqTitle": "Časté otázky",
     "relatedTitle": "Další funkce",
+    "linksTitle": "Související funkce, kalkulačky a návody",
     "cta": "Založit účet zdarma",
     "ctaNote": "Bez platební karty.",
     "more": "Více o funkci",
@@ -6746,11 +6747,11 @@
         "description": "Exportujte faktury ve formátu ISDOC – českém standardu elektronické fakturace, který načte většina účetních programů.",
         "lead": "ISDOC je český formát elektronické faktury. Účetní ho načte do svého programu bez ručního přepisování.",
         "points": [
-          "Export faktury do ISDOC jedním kliknutím",
-          "Obsahuje dodavatele, odběratele, položky, sazby DPH i platební údaje",
-          "Hodí se pro účetní, velké odběratele i veřejnou správu",
-          "Kromě ISDOC můžete stáhnout i PDF a CSV přehledy",
-          "Soubor e-faktury UBL 2.1 (Peppol BIS 3.0) pro slovenské odběratele; odesílání přes Peppol pro SK povinnost od 2027 připravujeme"
+          "Stažení ISDOC 6.0.2 u každé vystavené faktury",
+          "Obsahuje dodavatele, odběratele, položky, sazby DPH a platební údaje",
+          "Volitelně jako příloha e-mailu s fakturou",
+          "K dispozici je i PDF",
+          "E-faktura UBL 2.1 (Peppol BIS 3.0), např. pro slovenské odběratele"
         ],
         "steps": [
           "Vystavíte fakturu jako obvykle.",
@@ -6760,11 +6761,32 @@
         "faq": [
           {
             "q": "Kdo ISDOC potřebuje?",
-            "a": "Hlavně účetní a firmy, které faktury načítají automaticky. Některé úřady a velké firmy elektronickou fakturu přímo vyžadují."
+            "a": "Hlavně účetní a firmy, které faktury načítají automaticky. Některé úřady a velké firmy e-faktury vyžadují."
           },
           {
-            "q": "Je ISDOC náhradou PDF?",
-            "a": "Ne, je to doplněk. Odběratel dál dostane čitelné PDF a ISDOC slouží pro strojové zpracování."
+            "q": "Nahrazuje ISDOC PDF?",
+            "a": "Ne, doplňuje ho. Zákazník dál dostane čitelné PDF; ISDOC je pro stroje."
+          }
+        ],
+        "details": [
+          {
+            "title": "Jak soubor získáte",
+            "text": [
+              "Fakturu vystavte, otevřete ji a v nabídce Další zvolte ISDOC. Soubor vznikne z aktuálních údajů vystaveného dokladu ve verzi ISDOC 6.0.2. Koncepty soubor ISDOC nemají, protože ještě nejsou konečné.",
+              "Pokud zákazník nebo jeho účetní chce ISDOC u každé faktury, zapněte přílohu ISDOC v Nastavení → E-maily zákazníkům. Každý e-mail s fakturou pak ponese PDF i soubor .isdoc."
+            ]
+          },
+          {
+            "title": "UBL a Peppol",
+            "text": [
+              "Vedle ISDOC můžete u faktur a dobropisů stáhnout soubor UBL 2.1 ve formátu Peppol BIS 3.0. Slovensko chce strukturované e-faktury vyžadovat od roku 2027 a UBL je formát, který se tam používá. Před stažením umí aplikace zkontrolovat, jestli faktura obsahuje vše, co Peppol potřebuje. Soubor si stáhnete; přes síť Peppol ho aplikace za vás neodesílá."
+            ]
+          },
+          {
+            "title": "Pro koho je",
+            "text": [
+              "ISDOC je český formát a aplikace ho nabízí českým a slovenským firmám; firmy z jiných zemí dostanou UBL. Stahování je v každém tarifu. Přijaté soubory ISDOC aplikace nenačítá. Když se do nějakého potřebujete podívat, otevřete ho v bezplatném prohlížeči ISDOC, který ho zároveň zkontroluje proti povinným údajům faktury."
+            ]
           }
         ]
       },
@@ -6801,24 +6823,40 @@
         "description": "Po splatnosti pošleme odběrateli zdvořilou upomínku e-mailem. Interval i maximální počet upomínek si nastavíte sami.",
         "lead": "Nemusíte hlídat, kdo nezaplatil. Po splatnosti odejde upomínka automaticky a vy se můžete věnovat práci.",
         "points": [
-          "Upomínky po splatnosti odcházejí samy e-mailem",
+          "Upomínky po splatnosti chodí e-mailem automaticky",
           "Nastavitelný odstup mezi upomínkami a jejich maximální počet",
-          "Upomínka obsahuje odkaz na fakturu s QR platbou",
-          "Po zaplacení se další upomínky zastaví"
+          "Každá upomínka odkazuje na fakturu s QR platbou",
+          "Upomínky skončí, jakmile je faktura zaplacená"
         ],
         "steps": [
-          "V nastavení faktur zapnete upomínky a zvolíte interval.",
-          "Faktura se po splatnosti označí jako po splatnosti.",
-          "Odběrateli odejde upomínka, dokud fakturu neuhradí nebo nedosáhnete limitu."
+          "Upomínky jsou zapnuté od začátku; odstup a maximum nastavíte v Nastavení → Faktury.",
+          "Faktura po splatnosti se označí jako po splatnosti.",
+          "Zákazník dostává upomínky, dokud nezaplatí nebo se nedosáhne limitu."
         ],
         "faq": [
           {
-            "q": "Jak často upomínky chodí?",
-            "a": "Výchozí odstup je 7 dní a v nastavení ho můžete změnit stejně jako maximální počet upomínek."
+            "q": "Jak často se upomínky posílají?",
+            "a": "Ve výchozím stavu každých 7 dní, nejvýš třikrát. Obojí změníte v Nastavení → Faktury."
           },
           {
-            "q": "Můžu upomínku poslat ručně?",
-            "a": "Ano, u faktury po splatnosti můžete upomínku odeslat kdykoli i ručně."
+            "q": "Můžu poslat upomínku ručně?",
+            "a": "Ano, z detailu faktury kdykoli, i před splatností a i v tarifu Free."
+          }
+        ],
+        "details": [
+          {
+            "title": "Kdy upomínka odejde",
+            "text": [
+              "Jednou denně aplikace hledá vystavené faktury a zálohy, které jsou po splatnosti a nejsou celé zaplacené. První upomínka odejde při prvním průchodu po dni splatnosti, další po nastaveném odstupu. Výchozí odstup je 7 dní a maximum 3 upomínky; odstup nastavíte od 1 do 60 dní a maximum od 1 do 10. Nabídky a dobropisy upomínky nikdy nedostávají, stejně jako zákazníci bez e-mailové adresy.",
+              "Každá upomínka je v jazyce faktury a uvádí zbývající částku, splatnost, variabilní symbol a QR platbu s odkazem na online fakturu. Od druhé upomínky je text důraznější. Předmět a text můžete přepsat v Nastavení → E-maily zákazníkům, s proměnnými jako {reminder_no} nebo {remaining}."
+            ]
+          },
+          {
+            "title": "Tarify a ruční upomínky",
+            "text": [
+              "Automatické upomínky jsou v tarifu Start a vyšším. V každém tarifu včetně Free můžete upomínku poslat ručně z detailu faktury, i před splatností. Aplikace vás upozorní na faktury po splatnosti i na každou odeslanou upomínku.",
+              "Upomínky nepřipočítávají úroky z prodlení ani poplatky a chodí jen e-mailem. Na formální dopis použijte bezplatné vzory upomínky a předžalobní výzvy."
+            ]
           }
         ]
       },
@@ -6887,24 +6925,50 @@
         "description": "Namluvte fakturu do telefonu. Umělá inteligence z hlasové zprávy připraví koncept faktury, který jen zkontrolujete.",
         "lead": "Jste na cestě a potřebujete vystavit fakturu? Pošlete hlasovou zprávu a koncept bude čekat v aplikaci.",
         "points": [
-          "Hlasová zpráva přes propojený Telegram",
-          "AI rozpozná odběratele, položky, množství i ceny",
-          "Vznikne koncept – nic se neodešle bez vaší kontroly",
-          "Funguje česky i slovensky"
+          "Hlasové zprávy přes propojený účet v Telegramu",
+          "AI z nich vytáhne jméno odběratele, položky, množství a ceny",
+          "Vznikne koncept – bez vaší kontroly se nic nevystaví ani neodešle",
+          "Počítá s češtinou a slovenštinou"
         ],
         "steps": [
-          "V nastavení propojíte svůj Telegram.",
-          "Namluvíte, komu a co fakturujete.",
-          "Koncept zkontrolujete v aplikaci a vystavíte."
+          "Majitel nebo správce propojí Telegram v Nastavení → Telegram a WhatsApp.",
+          "Pošlete botovi hlasovou zprávu: komu a za co fakturujete.",
+          "Otevřete koncept ve Fakturách, zkontrolujte odběratele a položky a fakturu vystavte."
         ],
         "faq": [
           {
-            "q": "Odešle se faktura bez mé kontroly?",
-            "a": "Ne. Z hlasové zprávy vznikne vždy jen koncept, který musíte potvrdit."
+            "q": "Odejde faktura bez mé kontroly?",
+            "a": "Ne. Z hlasové zprávy vznikne vždy jen koncept, který potvrdíte."
           },
           {
             "q": "Musím mluvit spisovně?",
-            "a": "Ne, stačí běžná řeč. Například: faktura pro Novák Design, tvorba webu, deset hodin po osmi stech."
+            "a": "Ne, stačí běžná řeč."
+          },
+          {
+            "q": "Spotřebuje hlasová zpráva AI kredity?",
+            "a": "Ne. Hlasové zprávy přes Telegram se do měsíčních AI kreditů vašeho tarifu nepočítají."
+          }
+        ],
+        "details": [
+          {
+            "title": "Co se s hlasovou zprávou stane",
+            "text": [
+              "Bot nahrávku stáhne, převede ji na text a vybere z ní, co faktura potřebuje: jméno odběratele, jeho IČO, pokud ho řeknete, položky s množstvím a jednotkovou cenou, sazbu DPH, pokud ji zmíníte, měnu a poznámku. Když řeknete IČO, aplikace ho ověří v registru ARES.",
+              "Výsledkem je koncept v seznamu faktur, označený ke kontrole a zatím bez čísla. Pokud IČO v registru nenajde, koncept označí, abyste se na něj podívali pozorněji. Vyberte odběratele z kontaktů, doplňte splatnost, zkontrolujte částky a fakturu jedním kliknutím vystavte."
+            ]
+          },
+          {
+            "title": "Propojení a limity",
+            "text": [
+              "Telegram může propojit jen majitel nebo správce firmy. Aplikace ukáže jednorázový kód platný 30 minut a tlačítko otevře bota s vyplněným kódem. Propojte ho v soukromém chatu. Jeden účet v Telegramu patří k jedné firmě, ale k téže firmě si může svůj účet propojit víc kolegů.",
+              "Hlasová zpráva může být dlouhá nejvýš 10 minut a jeden člověk pošle až 20 zpráv za hodinu. Delší zprávy bot přeskočí."
+            ]
+          },
+          {
+            "title": "Co neumí",
+            "text": [
+              "Hlasový kanál nikdy fakturu nevystaví, neočísluje ani neodešle. Vystavení je vždy kliknutí člověka v aplikaci. WhatsApp zatím propojený není, dnes funguje jen Telegram. Bot odpovídá česky. Pokud chcete text objednávky radši napsat nebo vložit, použijte ve formuláři faktury AI předvyplnění."
+            ]
           }
         ]
       },
@@ -6914,24 +6978,47 @@
         "description": "Zapisujte přijaté faktury a výdaje na jednom místě a mějte přehled o příjmech, nákladech i odhadu čistého zisku.",
         "lead": "Výdaje patří k fakturám. Když je evidujete ve stejné aplikaci, uvidíte skutečný výsledek svého podnikání.",
         "points": [
-          "Zápis přijatých faktur a výdajů včetně DPH",
-          "Kategorie a vyhledávání ve výdajích",
-          "Export výdajů do CSV pro účetní",
-          "Na nástěnce porovnání příjmů a výdajů"
+          "Přijaté faktury a výdaje včetně DPH",
+          "Načtení fotky nebo PDF účtenky do formuláře",
+          "Až 10 příloh u každého výdaje",
+          "Kategorie a filtry",
+          "Příjmy a výdaje na nástěnce"
         ],
         "steps": [
-          "Přidáte výdaj s dodavatelem, částkou a datem.",
-          "Výdaj se započítá do přehledů a odhadu daní.",
-          "Na konci období vše exportujete pro účetní."
+          "Přidejte výdaj, nebo do formuláře přetáhněte fotku či PDF dokladu.",
+          "Zkontrolujte vyplněného dodavatele, částku, DPH a datum a uložte.",
+          "Výdaj se promítne do přehledů, odhadu daně a exportů."
         ],
         "faq": [
           {
-            "q": "Započítají se výdaje do přiznání k DPH?",
-            "a": "Ano, výdaje s DPH vstupují do podkladů pro přiznání a kontrolní hlášení."
+            "q": "Promítnou se výdaje do přiznání k DPH?",
+            "a": "Ano, výdaje s DPH se propisují do souborů českého i slovenského přiznání k DPH a kontrolního hlášení."
           },
           {
             "q": "Můžu výdaje exportovat?",
-            "a": "Ano, výdaje stáhnete jako CSV."
+            "a": "Ano, do CSV a také v souborech pro Pohodu a Money S3 pro vaši účetní."
+          }
+        ],
+        "details": [
+          {
+            "title": "Načtení dokladu",
+            "text": [
+              "Přetáhněte fotku nebo PDF do formuláře nového výdaje. Aplikace nejdřív hledá na dokladu QR kód. Pokud QR kód nese údaje faktury, formulář se vyplní z něj, bez AI. Jinak soubor přečte AI (JPEG, PNG, WebP, GIF nebo PDF do 10 MB) a vyplní dodavatele, IČO, DIČ, číslo dokladu, variabilní symbol, data, celkovou částku, sazbu DPH, měnu a kategorii. Nic se neuloží, dokud to nezkontrolujete a neuložíte.",
+              "Jedno přečtení pomocí AI stojí jeden AI kredit. Free má 5 kreditů měsíčně, Start 30, Plus 150 a Business 500; nepovedené čtení kredit vrátí. S vlastním AI klíčem čtení kredity nespotřebovává."
+            ]
+          },
+          {
+            "title": "Co výdaj obsahuje",
+            "text": [
+              "Dodavatele, popis, částku s jednou sazbou DPH, měnu, datum, kategorii, číslo dokladu, variabilní symbol, splatnost a jestli je zaplacený. Kategorií je deset, například materiál, služby, software, cestovné, pohonné hmoty nebo nájem. Přiložit můžete až 10 souborů po 5 MB: PDF, obrázky, CSV, TXT nebo XML. U českých firem může výdaj nést přenesenou daňovou povinnost.",
+              "Odchozí platbu z banky, která není k ničemu spárovaná, změníte jedním kliknutím na výdaj; aplikace platbu propojí a výdaj označí jako zaplacený."
+            ]
+          },
+          {
+            "title": "Kam se výdaje promítnou",
+            "text": [
+              "Výdaje uvidíte v přehledech na nástěnce a v odhadu daně, v CSV výdajů, v souborech pro Pohodu a Money S3 jako přijaté faktury a v podkladech k české i slovenské DPH. Evidence výdajů je v každém tarifu. Výdaj má jednu sazbu DPH; doklad se dvěma sazbami zadáte jako dva výdaje. Přijaté soubory ISDOC aplikace nenačítá."
+            ]
           }
         ]
       },
@@ -6941,10 +7028,10 @@
         "description": "Z vystavených faktur a výdajů připravíme XML soubory přiznání k DPH, kontrolního hlášení a souhrnného hlášení pro nahrání do EPO.",
         "lead": "Plátci DPH nemusí čísla přepisovat do formulářů. Stáhnete XML a nahrajete ho do daňového portálu.",
         "points": [
-          "Přiznání k DPH (DPHDP3) ve formátu XML",
+          "Přiznání k DPH (DPHDP3) jako XML",
           "Kontrolní hlášení (DPHKH1) se všemi doklady",
-          "Souhrnné hlášení (DPHSHV) pro plnění do EU",
-          "Soubory načte daňový portál EPO i datová schránka"
+          "Souhrnné hlášení (DPHSHV) pro dodání do EU",
+          "Každý soubor se kontroluje proti aktuálnímu XML schématu finanční správy"
         ],
         "steps": [
           "Vystavujete faktury a zapisujete výdaje během období.",
@@ -6953,12 +7040,34 @@
         ],
         "faq": [
           {
-            "q": "Odešle aplikace přiznání za mě?",
-            "a": "Ne. Připravíme soubor, který nahrajete do EPO a odešlete sami – odpovědnost za podání zůstává u vás."
+            "q": "Podá aplikace přiznání za mě?",
+            "a": "Ne. Připravíme soubor; nahrajete a podáte ho sami a za podání odpovídáte vy."
           },
           {
-            "q": "Je to vhodné i pro neplátce?",
-            "a": "Neplátci DPH tyto soubory nepotřebují. Mohou využít roční přehled příjmů a výdajů."
+            "q": "Je to i pro neplátce DPH?",
+            "a": "Neplátci tyto soubory nepotřebují; mohou využít roční přehled příjmů a výdajů."
+          }
+        ],
+        "details": [
+          {
+            "title": "Jak soubory připravíte",
+            "text": [
+              "Otevřete Nastavení → Exporty pro účetní, zvolte měsíční nebo čtvrtletní období a stáhněte soubor, který potřebujete. Údaje se berou z vystavených faktur a zadaných výdajů. V kontrolním hlášení jsou doklady nad 10 000 Kč uvedené jednotlivě a menší sečtené. Souhrnné hlášení vznikne jen tehdy, když je co hlásit.",
+              "Každý soubor se kontroluje proti schématu, které finanční správa právě zveřejňuje. Když něco nesedí, aplikace napíše co, a upozorní i na chybějící kódy přenesené daňové povinnosti nebo DIČ. Soubor nahrajte na portál EPO, tam ho zkontrolujte a podejte. Aplikace k tomu ukáže krátký návod pro EPO."
+            ]
+          },
+          {
+            "title": "Slovensko a identifikované osoby",
+            "text": [
+              "Slovenské firmy dostanou slovenské přiznání k DPH, kontrolní výkaz a souhrnný výkaz jako XML pro portál eDane. Identifikované osobě aplikace připraví měsíční přiznání k DPH a kontrolní hlášení vynechá, protože ho identifikované osoby nepodávají."
+            ]
+          },
+          {
+            "title": "Tarif a termíny",
+            "text": [
+              "Soubory k DPH jsou v tarifu Plus a vyšším. Ve Free a Start si jedno podání můžete stáhnout na vyzkoušení a další dokoupit za 49 Kč. Čeští a slovenští plátci DPH a identifikované osoby dostanou připomínku e-mailem a v aplikaci pár dní před termínem a v den termínu.",
+              "Aplikace nic nepodává na EPO, eDane ani do datové schránky. Soubor nahrajete a podáte sami a za podání odpovídáte vy."
+            ]
           }
         ]
       },
@@ -6968,24 +7077,46 @@
         "description": "Exportujte faktury do XML pro Pohodu a Money S3, CSV pro Excel a roční přehled příjmů a výdajů. Účetní dostane vše v jednom souboru.",
         "lead": "Účetní nemusí nic přepisovat. Pošlete jí soubor, který načte do svého programu.",
         "points": [
-          "XML export faktur pro Pohodu a Money S3",
-          "CSV faktur a výdajů pro Excel nebo jiný software",
-          "Roční přehled příjmů a výdajů s přepočtem cizích měn kurzem ČNB",
-          "Zálohy dat a stažení všech dokladů najednou"
+          "XML pro Pohodu a Money S3 s vydanými fakturami i výdaji",
+          "CSV faktur a výdajů pro Excel nebo jiné nástroje",
+          "Výběr podle data vystavení nebo DUZP, měny a typu dokladu",
+          "Role účetní s vlastními místy v každém tarifu"
         ],
         "steps": [
-          "Otevřete Exporty a zvolíte období.",
-          "Vyberete formát – Pohoda XML, Money S3 XML, CSV nebo roční přehled.",
-          "Soubor pošlete účetní."
+          "Otevřete Nastavení → Exporty pro účetní a zvolte měsíc nebo rozsah dat.",
+          "Vyberte formát – XML pro Pohodu, XML pro Money S3 nebo CSV.",
+          "Pošlete soubor účetní, nebo ji pozvěte, ať si ho stáhne sama."
         ],
         "faq": [
           {
             "q": "Podporujete i jiné účetní programy než Pohodu?",
-            "a": "Většina programů načte CSV nebo ISDOC. Pro Pohodu a Money S3 máme přímo jejich XML formát."
+            "a": "Money S3 má také vlastní XML. Většina dalších programů načte CSV a každou fakturu si můžete stáhnout i jako ISDOC."
           },
           {
             "q": "Jak se přepočítávají cizí měny?",
-            "a": "V ročním přehledu přepočítáme faktury v cizí měně kurzem ČNB."
+            "a": "Přehledy pro české firmy přepočítávají faktury v cizí měně kurzem ČNB."
+          }
+        ],
+        "details": [
+          {
+            "title": "Co který soubor obsahuje",
+            "text": [
+              "CSV faktur obsahuje vystavené doklady za období; řadit je můžete podle data vystavení nebo DUZP a filtrovat podle měny, jazyka, odběratele, typu dokladu a stavu. CSV výdajů má datum, dodavatele, IČO, číslo dokladu, variabilní symbol, popis, kategorii, částku, sazbu DPH, měnu, splatnost a úhradu.",
+              "Soubory pro Pohodu a Money S3 jsou XML ve formátu, který daný program načte. Obsahují vystavené doklady a k tomu vaše výdaje jako přijaté faktury, takže účetní nahraje celé období najednou."
+            ]
+          },
+          {
+            "title": "Tarify a země",
+            "text": [
+              "Soubory CSV jsou zdarma v každém tarifu. Pohoda a Money S3 jsou v tarifu Start a vyšším; ve Free máte jeden takový export měsíčně a další si můžete dokoupit za 19 Kč. Pohoda a Money S3 jsou pro české a slovenské firmy, CSV funguje všude.",
+              "Místo posílání souborů můžete účetní pozvat do týmu. Každý tarif má místo pro 2 účetní nad rámec uživatelů, které zahrnuje, a účetní si exporty stáhne sama."
+            ]
+          },
+          {
+            "title": "Co neumí",
+            "text": [
+              "Aplikace data do Pohody ani Money sama neposílá; soubor naimportuje účetní. ISDOC se stahuje po jednotlivých fakturách, ne za celé období. Úplnou kopii dat najdete v Nastavení → Zálohy."
+            ]
           }
         ]
       },
@@ -6995,24 +7126,45 @@
         "description": "Zaznamenejte dílčí platby k faktuře. Vždy uvidíte, kolik už odběratel zaplatil a kolik zbývá.",
         "lead": "Ne každá faktura se zaplatí najednou. Evidujte splátky a mějte přehled o zbývající částce.",
         "points": [
-          "Více plateb k jedné faktuře s datem a částkou",
-          "Zbývající částka na faktuře, v přehledu i na online odkazu",
-          "QR platba nabídne jen zbývající částku",
-          "Faktura se označí jako zaplacená po úhradě celé částky"
+          "Víc plateb k jedné faktuře, částkou nebo procentem",
+          "Zbývající částka v PDF, v seznamech i na online odkazu",
+          "QR platba chce jen doplatek",
+          "Po zaplacení celé částky je faktura uhrazená"
         ],
         "steps": [
-          "U faktury přidáte přijatou platbu.",
-          "Aplikace přepočítá zbývající částku.",
-          "Po doplacení se faktura označí jako uhrazená."
+          "Otevřete fakturu, zvolte Označit jako zaplacené a zadejte, kolik přišlo.",
+          "Aplikace platbu přičte k dřívějším a ukáže zbývající částku.",
+          "Jakmile přijde celá částka, faktura je uhrazená."
         ],
         "faq": [
           {
-            "q": "Spárují se částečné platby i z výpisu?",
-            "a": "Ano, platba z bankovního výpisu nižší než částka faktury se připíše jako dílčí úhrada."
+            "q": "Párují se částečné platby i z výpisů?",
+            "a": "Automatické párování spojí jen platbu ve výši zbývající částky. Menší platba počká na stránce Banka, a když ji spárujete ručně, zapíše se jako částečná platba."
           },
           {
-            "q": "Pokračují upomínky po částečné úhradě?",
-            "a": "Ano, dokud není zaplacena celá částka, faktura zůstává neuhrazená."
+            "q": "Pokračují upomínky i po částečné platbě?",
+            "a": "Ano, faktura zůstává nezaplacená, dokud nepřijde celá částka, a upomínka chce zbývající částku."
+          }
+        ],
+        "details": [
+          {
+            "title": "Jak se částečná platba zapíše",
+            "text": [
+              "V detailu faktury zvolte Označit jako zaplacené, pak Částečná úhrada, a zadejte částku, případně procento z celku, pokud je to jednodušší. Aplikace každou platbu přičte k dosud zaplacené částce. Částečně zaplacená faktura zůstává nezaplacená; v seznamu faktur můžete filtrovat nezaplacené, částečně a úplně zaplacené. Jakmile součet dosáhne celkové částky, faktura se sama přepne na uhrazenou.",
+              "Z banky automatické párování spojí platbu jen tehdy, když se rovná zbývající částce. Menší platba na vás počká na stránce Banka; když ji k faktuře spárujete ručně, zapíše se jako částečná platba."
+            ]
+          },
+          {
+            "title": "Kde je vidět zbývající částka",
+            "text": [
+              "PDF ukazuje, kolik zbývá zaplatit, a QR platba chce jen tuto částku. Upomínky uvádějí zbývající částku, klientský portál ukazuje zůstatek a platba kartou na online faktuře se nabízí jen na doplatek. V textech e-mailů můžete použít proměnné {paid} a {remaining}."
+            ]
+          },
+          {
+            "title": "Omezení",
+            "text": [
+              "Aplikace si drží celkovou zaplacenou částku, ne seznam jednotlivých plateb s daty; každá částečná platba se zapíše do historie změn. Když zákazník zaplatí víc, než je celková částka, faktura se označí jako uhrazená a přeplatek se nikam nezapíše, takže vrácení nebo dobropis je na vás. Částečné platby fungují v každém tarifu."
+            ]
           }
         ]
       },
@@ -7022,9 +7174,10 @@
         "description": "Propojte fakturaci s dalšími nástroji: REST API s klíči, webhooky pro Discord, Slack a vlastní systémy, RSS faktur a splatnosti v kalendáři.",
         "lead": "Fakturace nemusí být izolovaná. Upozornění pošlete do týmového chatu a splatnosti do kalendáře.",
         "points": [
-          "REST API s vlastními API klíči a dokumentací",
-          "Webhooky při zaplacení, zobrazení nebo splatnosti faktury – Discord, Slack nebo podepsaný JSON",
-          "Kalendář splatností ve formátu iCal pro Google, Apple i Outlook",
+          "REST API s vlastními klíči: jen čtení, čtení a zápis, nebo vystavování objednávek",
+          "Webhooky pro 13 událostí, např. zaplaceno, zobrazeno nebo po splatnosti – Discord, Slack nebo podepsaný JSON",
+          "MCP server pro AI asistenty jako Claude nebo Cursor",
+          "Kalendář splatností iCal pro Google, Apple i Outlook",
           "RSS kanál vystavených faktur"
         ],
         "steps": [
@@ -7040,6 +7193,29 @@
           {
             "q": "Je kalendář veřejný?",
             "a": "Odkaz obsahuje tajný token. Zná ho jen ten, komu ho dáte, a můžete ho kdykoli vyměnit."
+          }
+        ],
+        "details": [
+          {
+            "title": "API klíče a co umí",
+            "text": [
+              "Majitel nebo správce vytvoří klíč v Nastavení → API klíče a zvolí přístup: jen čtení, čtení a zápis, nebo čtení, zápis a vystavování faktur k objednávkám. Celý klíč se ukáže jen jednou; aplikace si ukládá jen jeho otisk a klíč můžete kdykoli zrušit. Posílá se v hlavičce Authorization jako Bearer token.",
+              "S klíčem můžete číst a zakládat faktury a koncepty, označovat je jako zaplacené, používat šablony faktur a zapisovat projekty a čas. Klíč neumí faktury vystavit ani odeslat a nestáhne PDF; jedinou výjimkou je vystavování faktur k objednávkám z e-shopu, které potřebuje vlastní oprávnění a drží se denních limitů, které nastavíte. Objednávka, která neprojde kontrolou, se uloží jako koncept ke kontrole."
+            ]
+          },
+          {
+            "title": "Webhooky, kalendář a RSS",
+            "text": [
+              "V Nastavení → Integrace přidáte až 10 webhooků. Adresy Discordu a Slacku aplikace pozná a zprávu pro ně naformátuje; ostatní adresy dostanou JSON podepsaný hlavičkou X-Billanta-Signature. Vyberte události, třeba zaplacená, zobrazená nebo neuhrazená faktura, odeslaná upomínka, import z banky nebo termín DPH, a pošlete zkušební zprávu. Doručení se zkouší jednou, bez opakování.",
+              "Adresy kalendáře a RSS obsahují váš vlastní tajný token. V kalendáři jsou splatnosti nezaplacených faktur a výdajů a u českých a slovenských firem i daňové termíny na rok dopředu."
+            ]
+          },
+          {
+            "title": "AI asistenti a limity",
+            "text": [
+              "MCP server dovolí AI asistentovi číst vaše faktury, kontakty, výdaje a bankovní platby a zakládat kontakty, výdaje a koncepty faktur. Nikdy nic nevystaví, neodešle ani nesmaže. Postup nastavení je v Nastavení → API klíče.",
+              "API klíče a webhooky jsou v tarifu Start a vyšším. Požadavků na API měsíčně: Start 1 000, Plus 10 000, Business 50 000; dalších 10 000 stojí 49 Kč a nepropadají. Kalendář a RSS fungují v každém tarifu."
+            ]
           }
         ]
       },
@@ -7141,10 +7317,10 @@
         "lead": "Každý vidí a mění jen to, co má.",
         "points": [
           "Pozvánky e-mailem pro kolegy i externí účetní",
-          "Role vlastník, správce, účetní a čtenář",
-          "Oprávnění zvlášť pro faktury, kontakty, výdaje, banku a reporty",
-          "Víc firem pod jedním přihlášením",
-          "Nastavení firmy a API klíče jen pro vlastníka a správce"
+          "Role majitel, správce, účetní a jen pro čtení",
+          "Čtení nebo úpravy po oblastech: faktury, kontakty, výdaje, banka, přehledy, projekty a opakované faktury",
+          "Více firem pod jedním přihlášením",
+          "Nastavení firmy a API klíče jen pro majitele a správce, pokud je nesvěří někomu dalšímu"
         ],
         "steps": [
           "V Nastavení → Tým pošlete pozvánku.",
@@ -7154,11 +7330,32 @@
         "faq": [
           {
             "q": "Může účetní jen číst?",
-            "a": "Ano. Dejte mu roli čtenář, nebo účetnímu nastavte u jednotlivých oblastí jen čtení."
+            "a": "Ano. Dejte jí roli jen pro čtení, nebo nastavte jednotlivé oblasti jen na čtení. Pozor, role účetní smí ve výchozím stavu upravovat."
           },
           {
-            "q": "Platí se za každého uživatele?",
-            "a": "Podívejte se do ceníku. Pozvání kolegů je součástí aplikace."
+            "q": "Platím za každého uživatele?",
+            "a": "Každý tarif zahrnuje určitý počet lidí: Free a Start 1, Plus 3, Business 10, k tomu v každém tarifu až 2 účetní. Další uživatele lze dokoupit v tarifech Plus a Business."
+          }
+        ],
+        "details": [
+          {
+            "title": "Čtyři role",
+            "text": [
+              "Majitel smí všechno a nejde odebrat. Správce také smí všechno, včetně zvaní lidí a změn nastavení firmy. Účetní může ve výchozím stavu upravovat faktury, kontakty, výdaje, bankovní platby a exporty a nastavení jen vidí. Role jen pro čtení vidí všechno a nic nemění.",
+              "U každého člověka můžete jít dál: každou oblast nastavit na žádný přístup, čtení nebo úpravy, povolit či zakázat jednotlivé akce jako vystavení, odeslání, stornování nebo schvalování výdajů a omezit, které záznamy vidí – celou firmu, všechno s úpravou jen vlastních, nebo jen vlastní. Hotové předvolby jako Fakturant, Asistent výdajů nebo Daňový poradce to vyplní za vás."
+            ]
+          },
+          {
+            "title": "Kolik lidí můžete přidat",
+            "text": [
+              "Počet lidí závisí na tarifu, majitele počítaje: Free 1, Start 1, Plus 3, Business 10. V každém tarifu můžete navíc přidat až 2 účetní. V tarifech Plus a Business si můžete dokoupit další uživatele. Po přechodu na nižší tarif nikoho neodebereme, aplikace jen odmítne nové pozvánky."
+            ]
+          },
+          {
+            "title": "Pozvánky a bezpečnost",
+            "text": [
+              "Pozvánka platí 7 dní. Kolega vidí, do jaké firmy a s jakou rolí ho zvete, a musí se přihlásit stejným e-mailem, na který pozvánka přišla. Uvolnění něčího přístupu vyžaduje čerstvé potvrzení heslem, kódem z autentizační aplikace nebo passkey. Pozvánky a změny rolí se zapisují do historie změn."
+            ]
           }
         ]
       },
@@ -7234,10 +7431,10 @@
         "description": "Jednoduchá veřejná stránka vaší firmy: co děláte, za kolik a jak vás kontaktovat. Odkaz dáte do podpisu e-mailu, na faktury nebo sociální sítě.",
         "lead": "Vizitka na webu bez stavění vlastního webu. Zapnete ji, vyplníte a pošlete odkaz.",
         "points": [
-          "Vlastní adresa profilu, na produkci i na subdoméně",
-          "Popis činnosti, služby s cenami a kontakty",
-          "Kontrola, že je adresa volná, už při psaní",
-          "Vypnutý profil nikdo neuvidí a nastavení zůstane uložené"
+          "Vlastní adresa profilu s průběžnou kontrolou, že je volná",
+          "Popis, až 12 služeb s cenami a kontakty",
+          "Volitelný kontaktní formulář a objednávky, které přijdou jako koncepty",
+          "Vypnutý profil je skrytý a jeho nastavení zůstane uložené"
         ],
         "steps": [
           "V Nastavení → Veřejný profil zvolíte adresu.",
@@ -7247,11 +7444,27 @@
         "faq": [
           {
             "q": "Co se stane se starou adresou po změně?",
-            "a": "Přestane fungovat. Novou adresu je potřeba poslat znovu."
+            "a": "Přestane fungovat. Novou adresu je potřeba znovu sdílet."
           },
           {
             "q": "Jsou na profilu vidět moje faktury?",
-            "a": "Ne. Profil ukazuje jen to, co do něj sami napíšete."
+            "a": "Ne. Profil ukazuje, co do něj napíšete, a údaje o firmě, které se rozhodnete zobrazit. Faktury ani bankovní údaje na něm nikdy nejsou."
+          }
+        ],
+        "details": [
+          {
+            "title": "Co profil ukazuje",
+            "text": [
+              "Profil má vlastní adresu na Billantě, například /p/vase-jmeno. Adresu zvolíte v Nastavení → Veřejný profil: 3 až 40 znaků, malá písmena, číslice a pomlčky. Aplikace hned ověří, jestli je volná.",
+              "Napište krátký slogan a text o své práci a přidejte až 12 služeb s popisem a cenou, buď jako text („od 500 Kč“), nebo jako jednotkovou cenu. Vedle toho může profil ukázat název firmy, logo, IČO a DIČ, adresu, e-mail, web a telefon. Které z těchto údajů se zobrazí, rozhodnete vy; telefon je skrytý, dokud ho nezapnete. Bankovní údaje se nezobrazují nikdy."
+            ]
+          },
+          {
+            "title": "Kontaktní formulář a objednávky",
+            "text": [
+              "Tlačítko Poptat otevře návštěvníkovi e-mail s vaší adresou. Můžete zapnout i kontaktní formulář; zprávy chodí jako upozornění v aplikaci. Se zapnutými objednávkami si návštěvník vybere vaše služby, vyplní své údaje (i tady funguje vyhledání podle IČO) a objednávku odešle. Přijde vám do faktur jako koncept ke kontrole; nic se automaticky nevystaví ani neodešle. Pokud chcete platbu předem, návštěvník po objednání uvidí platební údaje s QR kódem.",
+              "Jeden návštěvník pošle nejvýš 5 zpráv nebo objednávek za hodinu. S vyplněným oborem a městem se můžete objevit i v katalogu firem na Billantě. Změny se na profilu projeví zhruba do minuty."
+            ]
           }
         ]
       },
@@ -7291,23 +7504,39 @@
       "templates": {
         "name": "Šablony a hromadná fakturace",
         "title": "Šablony faktur a hromadná fakturace",
-        "description": "Uložte si opakovanou fakturu jako šablonu a vystavte ji jedním klikem, jednotlivě nebo hromadně pro víc zákazníků.",
+        "description": "Uložte si fakturu jako šablonu a použijte ji jedním kliknutím, jednotlivě nebo hromadně pro až 200 odběratelů.",
         "lead": "Paušály, členské příspěvky nebo nájmy vystavíte všem najednou. Každý zákazník dostane vlastní doklad.",
         "points": [
           "Šablona z libovolného dokladu přes „Uložit jako šablonu“",
-          "Galerie připravených vzorů, např. zálohová faktura nebo nájem",
-          "Hromadné vystavení stejné šablony pro vybrané zákazníky",
-          "Každý doklad dostane své číslo z číselné řady"
+          "Galerie hotových předloh, např. zálohová faktura nebo nájem",
+          "Hromadná fakturace jedné šablony pro až 200 vybraných odběratelů",
+          "Koncepty ke kontrole, nebo rovnou vystavené doklady s čísly z vaší řady"
         ],
         "steps": [
-          "Otevřete fakturu a zvolíte Uložit jako šablonu, nebo vyberete vzor.",
-          "V Hromadné fakturaci vyberete šablonu a zákazníky.",
-          "Doklady se vystaví a můžete je rozeslat."
+          "Otevřete fakturu a zvolte Uložit jako šablonu, nebo vyberte předlohu.",
+          "V Hromadné fakturaci vyberte šablonu, odběratele a datum vystavení.",
+          "Každý odběratel dostane koncept, nebo rovnou vystavený doklad, pokud zaškrtnete Rovnou vystavit."
         ],
         "faq": [
           {
-            "q": "Jaký je rozdíl proti opakovaným fakturám?",
-            "a": "Opakovaná faktura se vystavuje sama v intervalu. Šablonu použijete, kdy chcete, a i pro víc zákazníků naráz."
+            "q": "Jaký je rozdíl oproti opakovaným fakturám?",
+            "a": "Opakovaná faktura sama vytvoří koncept podle plánu. Šablonu použijete, kdykoli chcete, pro jednoho odběratele nebo pro víc najednou."
+          }
+        ],
+        "details": [
+          {
+            "title": "Co si šablona pamatuje",
+            "text": [
+              "Šablona si drží typ dokladu (faktura, záloha, dobropis nebo nabídka), případně pevně daného odběratele, měnu, splatnost ve dnech, způsob platby, texty nad a pod položkami a až 200 položek s množstvím, jednotkou, cenou, sazbou DPH a slevou. Nejpoužívanější šablony jsou v seznamu nahoře.",
+              "Hotové předlohy pokrývají práci na hodinu, měsíční paušál, prodej zboží, zálohovou fakturu, cenovou nabídku a nájem. Vyberte jednu, upravte, co potřebujete, a uložte ji jako vlastní."
+            ]
+          },
+          {
+            "title": "Hromadná fakturace krok za krokem",
+            "text": [
+              "Otevřete Faktury → Hromadná fakturace, vyberte šablonu a zaškrtněte odběratele z kontaktů. U dlouhých seznamů pomůže hledání a Vybrat vše; jedno spuštění zvládne až 200 odběratelů. Nastavíte jedno datum vystavení pro všechny; splatnost je datum vystavení plus splatnost ze šablony. Ve výchozím stavu dostane každý odběratel koncept, který zkontrolujete a vystavíte. Když zaškrtnete Rovnou vystavit, všechny doklady se rovnou vystaví a dostanou další čísla z vaší číselné řady.",
+              "Každý odběratel dostane stejné položky a částky. Hromadná fakturace neposílá e-maily; doklady odešlete ze seznamu faktur, až budete chtít. V tarifu Free se vystavené doklady počítají do jeho měsíčního limitu 10 dokladů."
+            ]
           }
         ]
       },
@@ -7343,23 +7572,43 @@
       "bilingual": {
         "name": "Dvojjazyčné faktury",
         "title": "Dvojjazyčné faktury pro zahraniční odběratele",
-        "description": "Popisky na PDF faktuře mohou být ve dvou jazycích, např. „Datum vystavení / Issue date“. Vybírat můžete z 16 jazyků, mimo jiné češtinu, slovenštinu, angličtinu a němčinu.",
+        "description": "Popisky na PDF faktuře mohou být ve dvou jazycích, např. „Datum vystavení / Issue date“. Vybírat můžete z 18 jazyků včetně češtiny, slovenštiny, angličtiny a němčiny.",
         "lead": "Zahraniční odběratel fakturě rozumí a česká účetní také.",
         "points": [
-          "Druhý jazyk popisků: kterýkoli z 16 jazyků dokladů",
-          "Celá aplikace i e-maily ve třech jazycích",
-          "Faktury v cizí měně s přepočtem kurzem ČNB",
-          "Když má faktura stejný jazyk, zůstane jednojazyčná"
+          "Druhý jazyk popisků: kterýkoli z 18 jazyků dokladů",
+          "Všechny typy dokladů: faktura, záloha, dobropis i nabídka",
+          "Faktury v cizí měně s přepočtem kurzu",
+          "Je-li faktura už v tom jazyce, zůstane jednojazyčná"
         ],
         "steps": [
-          "V Nastavení → Faktury zvolíte druhý jazyk PDF.",
-          "Vystavíte fakturu jako obvykle.",
+          "V Nastavení → Faktury zvolte Dvojjazyčné PDF a druhý jazyk.",
+          "Fakturu vystavte jako obvykle.",
           "PDF má popisky v obou jazycích."
         ],
         "faq": [
           {
-            "q": "Přeloží se i texty položek?",
-            "a": "Ne. Dvojjazyčné jsou popisky dokladu, položky napíšete, jak potřebujete."
+            "q": "Překládají se i texty položek?",
+            "a": "Ne. Dvojjazyčné jsou popisky dokladu; položky si napíšete podle potřeby."
+          },
+          {
+            "q": "Je dvojjazyčný i e-mail s fakturou?",
+            "a": "Ne. E-mail je v hlavním jazyce faktury. E-maily zákazníkům mohou být v kterémkoli z 18 jazyků dokladů."
+          }
+        ],
+        "details": [
+          {
+            "title": "Jak se dva jazyky spojí",
+            "text": [
+              "Každá faktura má hlavní jazyk, který vyberete v poli Jazyk ve formuláři faktury; výchozí jazyk firmy je v nastavení faktur. Se zapnutým druhým jazykem PDF ukazuje každý popisek v obou verzích, třeba „Odběratel / Customer“ nebo „Datum splatnosti / Due date“. Popisky, které zní v obou jazycích stejně, se vytisknou jen jednou.",
+              "Spojit můžete libovolné dva z 18 jazyků dokladů: češtinu, slovenštinu, angličtinu, němčinu, polštinu, francouzštinu, španělštinu, italštinu, nizozemštinu, portugalštinu, maďarštinu, rumunštinu, ukrajinštinu, bulharštinu, slovinštinu, chorvatštinu, japonštinu a thajštinu. Když fakturu vystavíte rovnou v druhém jazyce, PDF je jen v něm, bez zdvojených popisků."
+            ]
+          },
+          {
+            "title": "Co zůstane v jednom jazyce",
+            "text": [
+              "Dvojjazyčné jsou jen tištěné popisky. Texty položek a poznámky zůstanou přesně tak, jak je napíšete, takže pro zahraničního odběratele je pište v jazyce, kterému rozumí, nebo v obou. E-mail s fakturou, online faktura i soubor ISDOC jsou jen v hlavním jazyce dokladu.",
+              "Druhý jazyk je jedno nastavení pro celou firmu. Zvlášť pro každého odběratele ho nastavit nejde; u jednotlivé faktury změníte ve formuláři hlavní jazyk. Nastavení je v každém tarifu a měnit ho může majitel nebo správce."
+            ]
           }
         ]
       },
@@ -7369,10 +7618,10 @@
         "description": "Upravte e-maily s fakturou a upomínkou a vkládejte do nich i do poznámek na dokladech proměnné jako '{number}', '{due_date}' nebo vlastní text.",
         "lead": "Text napíšete jednou a při odeslání se doplní skutečné údaje.",
         "points": [
-          "Vlastní text e-mailu s fakturou i upomínkou",
+          "Vlastní text e-mailu s fakturou i upomínky",
           "Prázdné pole použije výchozí text",
           "Proměnné jako {number}, {due_date}, {vs} nebo {customer}",
-          "Vlastní proměnné použitelné v e-mailech i poznámkách",
+          "Až 30 vlastních proměnných v e-mailech i poznámkách",
           "Číselné proměnné ve vzorcích vlastních polí faktury"
         ],
         "steps": [
@@ -7384,6 +7633,27 @@
           {
             "q": "Kde najdu přehled proměnných?",
             "a": "V Nastavení → Proměnné. Tam si přidáte i vlastní."
+          }
+        ],
+        "details": [
+          {
+            "title": "Co si nastavíte",
+            "text": [
+              "V Nastavení → E-maily zákazníkům nastavíte jméno odesílatele, které zákazníci uvidí, adresu pro odpověď (výchozí je e-mail firmy) a jestli chcete skrytou kopii každého e-mailu. Pak upravíte předmět a text e-mailu s fakturou i upomínky, společný podpis a barvu tlačítka. Náhled ukáže výsledek.",
+              "E-maily odcházejí z odesílací adresy Billanty s vaším jménem a adresou pro odpověď, ne z vašeho poštovního serveru. PDF se přikládá automaticky; české a slovenské firmy mohou přiložit i ISDOC a k tomu soubory, které jste u faktury označili k odeslání. V e-mailu je také částka, splatnost, variabilní symbol, QR platba a odkaz na online fakturu."
+            ]
+          },
+          {
+            "title": "Proměnné",
+            "text": [
+              "Mezi vestavěné proměnné patří {number}, {amount}, {remaining}, {due_date}, {issue_date}, {vs}, {customer}, {link}, {company}, {iban}, {year} a {reminder_no}; celý seznam je v Nastavení → Proměnné. Přidat můžete až 30 vlastních, třeba číslo smlouvy, a použít je v textech e-mailů, v podpisu a v poznámkách nad a pod položkami. Proměnná, kterou aplikace nezná, zůstane v textu tak, jak jste ji napsali."
+            ]
+          },
+          {
+            "title": "Dobré vědět",
+            "text": [
+              "E-mail se řídí jazykem faktury, ale váš vlastní text je jedna verze pro všechny jazyky. Upomínky nemají přílohy, jen odkaz na fakturu. Aplikace zaznamená, jestli byl e-mail doručen nebo se vrátil, a dá vám vědět, když zákazník otevře online fakturu; otevření e-mailu nesleduje. Nastavení e-mailů je v každém tarifu."
+            ]
           }
         ]
       },
@@ -7495,29 +7765,51 @@
         "description": "Fakturujte za s.r.o. i živnost z jednoho účtu. Každá firma má vlastní doklady, číselné řady, tým a nastavení a přepnete se mezi nimi jedním kliknutím.",
         "lead": "Jedno přihlášení, oddělené účetnictví každé firmy.",
         "points": [
-          "Další firmu založíte v Nastavení → Moje firmy",
-          "Přepínání firem v menu pod avatarem",
-          "Data, číselné řady, banka a zálohy zůstávají oddělené",
-          "V každé firmě můžete mít jinou roli, třeba vlastník a účetní",
-          "Účetní obslouží víc klientů bez dalších účtů"
+          "Firmu přidáte v Nastavení → Moje firmy a živnosti",
+          "Mezi firmami přepínáte v nabídce pod avatarem",
+          "Data, číselné řady, banka i zálohy zůstávají oddělené",
+          "V každé firmě jiná role, např. tady majitel, tam účetní",
+          "Účetní obsluhuje víc klientů bez dalších účtů"
         ],
         "steps": [
-          "Otevřete Nastavení → Moje firmy.",
-          "Zadejte název nové firmy a potvrďte podmínky.",
-          "Doplňte údaje firmy a začněte fakturovat."
+          "Otevřete Nastavení → Moje firmy a živnosti, nebo Přidat firmu nebo živnost v nabídce pod avatarem.",
+          "Zadejte název nové firmy a přijměte podmínky.",
+          "Vyplňte fakturační údaje a začněte fakturovat."
         ],
         "faq": [
           {
             "q": "Platí se za každou firmu zvlášť?",
-            "a": "Každá firma má vlastní tarif. Bezplatný tarif můžete použít pro každou z nich."
+            "a": "Ano, každá firma má svůj tarif a u každé můžete využít bezplatný tarif. Zkušební verze placeného tarifu se nabízí zpravidla jednou na člověka, takže druhá firma, kterou vlastníte, obvykle začíná ve Free."
           },
           {
-            "q": "Mohu přesouvat doklady mezi firmami?",
-            "a": "Ne, doklady patří vždy jedné firmě. Každá firma má i vlastní adresář kontaktů."
+            "q": "Můžu přesouvat doklady mezi firmami?",
+            "a": "Ne, doklad vždy patří jedné firmě. Každá firma má i vlastní adresář kontaktů."
           },
           {
-            "q": "Kolik firem mohu mít?",
-            "a": "Jako vlastník až 10. Do dalších firem vás může kdokoli pozvat do týmu."
+            "q": "Kolik firem můžu mít?",
+            "a": "Až 10 jako majitel a dalších 10 za každý doplněk s místy pro firmy. Do dalších firem vás může kdokoli pozvat přes svůj tým."
+          }
+        ],
+        "details": [
+          {
+            "title": "Jak jsou firmy oddělené",
+            "text": [
+              "Každá firma má vlastní faktury, kontakty, výdaje, číselné řady, bankovní účty, nastavení, tým i tarif. Oddělení hlídá přímo databáze: když pracujete v jedné firmě, aplikace smí číst a zapisovat jen její záznamy. Přepnutí je jedno kliknutí v nabídce pod avatarem nebo v Nastavení → Moje firmy a živnosti a aplikace si pamatuje, kterou firmu jste měli otevřenou.",
+              "V každé firmě můžete mít jinou roli. Svou živnost můžete vlastnit, v kamarádově firmě být správce a u několika klientů účetní, a to všechno pod jedním e-mailem a jedním heslem."
+            ]
+          },
+          {
+            "title": "Přidání firmy krok za krokem",
+            "text": [
+              "Jděte do Nastavení → Moje firmy a živnosti, vyplňte název v části Přidat další firmu nebo živnost, přijměte podmínky a klikněte na Založit firmu. Stanete se jejím majitelem a ocitnete se ve Fakturačních údajích. Zadejte IČO a aplikace doplní název a adresu z obchodního rejstříku. Pak nastavte bankovní účet a číselnou řadu a vystavte první fakturu.",
+              "Daňovou zemi zvolíte při nastavení a změnit ji jde, dokud nevystavíte první fakturu."
+            ]
+          },
+          {
+            "title": "Limity a placení",
+            "text": [
+              "Vlastnit můžete až 10 firem. Pokud potřebujete víc, přidáte dalších 10 míst za 99 Kč měsíčně, v kterémkoli tarifu. Firmy, kam vás někdo pozval, se nepočítají. Každá firma má svůj tarif a svůj účet; společné předplatné pro všechny neexistuje a doklady ani kontakty nejde přesouvat z jedné firmy do druhé."
+            ]
           }
         ]
       },
