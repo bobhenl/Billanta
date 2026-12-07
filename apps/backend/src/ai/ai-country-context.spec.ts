@@ -159,6 +159,12 @@ describe("aiDraftReverseCharge / aiDraftDocumentFields", () => {
   it("sets the draft language for a pack country and leaves a Czech draft as it was", () => {
     expect(aiDraftDocumentFields(payer("DE"), DAY, { vatId: "FR40303265045" })).toEqual({ language: "de", reverseCharge: true });
     expect(aiDraftDocumentFields(payer("GB"), DAY, {})).toEqual({ language: "en", reverseCharge: false });
-    expect(aiDraftDocumentFields(payer("CZ"), DAY, { vatId: "DE136695976", mentioned: true })).toEqual({});
+    expect(aiDraftDocumentFields(payer("CZ"), DAY, { vatId: "DE136695976", mentioned: true })).toEqual({ language: "cs" });
+  });
+
+  it("gives a Slovak company a Slovak draft and keeps the company's own document language", () => {
+    expect(aiDraftDocumentFields(payer("SK"), DAY, { vatId: "DE136695976", mentioned: true })).toEqual({ language: "sk" });
+    expect(aiDraftDocumentFields(payer("SK", { defaultLocale: "en" }), DAY, {})).toEqual({ language: "en" });
+    expect(aiDraftDocumentFields(payer("CZ", { defaultLocale: "sk" }), DAY, {})).toEqual({ language: "sk" });
   });
 });

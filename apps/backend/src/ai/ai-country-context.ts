@@ -195,9 +195,10 @@ export function aiDraftReverseCharge(
 }
 
 /**
- * Columns an AI draft of a pack-country company sets beyond the CZ/SK
- * defaults: the document language (the column default is 'cs') and the
- * reverse-charge box. Empty for CZ / SK, whose drafts stay as they were.
+ * Columns an AI draft sets beyond the column defaults: the document
+ * language (the column default is 'cs', wrong for a Slovak company) and,
+ * for a pack country, the reverse-charge box. CZ / SK drafts never pre-tick
+ * reverse charge, as before.
  */
 export function aiDraftDocumentFields(
   tenant: AiTenantFields,
@@ -205,7 +206,7 @@ export function aiDraftDocumentFields(
   buyer: { country?: string | null; vatId?: string | null; mentioned?: boolean | null },
 ): { language?: string; reverseCharge?: boolean } {
   const ctx = aiCountryContext(tenant, day);
-  if (ctx.legacy) return {};
+  if (ctx.legacy) return { language: ctx.documentLanguage };
   return { language: ctx.documentLanguage, reverseCharge: aiDraftReverseCharge(ctx, tenant, buyer) };
 }
 
