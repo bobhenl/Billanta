@@ -1381,7 +1381,11 @@
       "moreDetails": "Meer gegevens",
       "companyId": "Registratienummer",
       "vatId": "Btw-nummer",
-      "taxIdInvalid": "Dit nummer past niet bij het formaat van het land van de klant."
+      "taxIdInvalid": "Dit nummer past niet bij het formaat van het land van de klant.",
+      "peppolId": "Peppol-ID van de klant",
+      "peppolHint": "Het adres van de klant op het Peppol-netwerk, bv. 0208:0403199702 voor een Belgisch of 0192:974760673 voor een Noors bedrijf. Alleen invullen als het afwijkt van het adres uit het ondernemings- of btw-nummer.",
+      "peppolFormat": "Een Peppol-ID heeft de vorm schema:nummer, bv. 0208:0403199702.",
+      "peppolChecksum": "Het nummer in deze Peppol-ID heeft een foutief controlegetal."
     },
     "detail": {
       "title": "Contactgegevens",
@@ -6202,9 +6206,56 @@
       "currency_mismatch": "De betaling is in een andere valuta dan het document.",
       "invoice_number_exhausted": "De nummerreeks is op. Pas het formaat aan in de instellingen.",
       "rate_limited": "Te veel pogingen in korte tijd. Probeer het zo opnieuw.",
-      "self_billed_by_platform": "Deze factuur maakt het platform zelf (self-billing). Vul het nummer in bij Instellingen → Uitbetalingen van platforms."
+      "self_billed_by_platform": "Deze factuur maakt het platform zelf (self-billing). Vul het nummer in bij Instellingen → Uitbetalingen van platforms.",
+      "einvoicing_disabled": "Versturen via Peppol staat hier nog niet aan.",
+      "einvoicing_country_unsupported": "Voor het land van uw bedrijf ondersteunen we versturen via Peppol nog niet.",
+      "einvoicing_company_id_required": "Vul het ondernemingsnummer in bij de bedrijfsgegevens.",
+      "einvoicing_dic_required": "Vul het fiscale nummer (DIČ) in bij de bedrijfsgegevens.",
+      "einvoice_participant_taken": "Een ander bedrijf gebruikt dit Peppol-adres al.",
+      "einvoice_participant_not_registered": "Het bedrijf is nog niet op Peppol geregistreerd.",
+      "einvoice_sealed_document": "Een document met versleutelde gegevens kan niet via Peppol.",
+      "einvoice_ubl_invalid": "De e-factuur is niet door de validatie. Los de fouten bij het document op.",
+      "einvoice_receiver_unknown": "De klant heeft geen Peppol-adres. Vul ondernemings-, btw-nummer of Peppol-ID in.",
+      "einvoice_sender_mismatch": "Het leveranciersadres in de e-factuur past niet bij de Peppol-registratie van het bedrijf.",
+      "einvoice_already_sent": "Dit document is al via Peppol verstuurd."
     },
-    "searchLabel": "Documenten zoeken"
+    "searchLabel": "Documenten zoeken",
+    "peppolSend": {
+      "action": "Via Peppol versturen",
+      "title": "Via Peppol versturen",
+      "send": "Versturen",
+      "body": "Het document gaat als e-factuur (UBL, Peppol BIS 3.0) rechtstreeks naar het boekhoudpakket van de klant. Het verstuurde bestand bewaren we als archiefkopie.",
+      "alreadySent": "Dit document staat al op het Peppol-netwerk. Opnieuw versturen kan alleen na een weigering of fout.",
+      "done": "Via Peppol verstuurd: {status}",
+      "statusLabel": "Status",
+      "receiver": "Ontvanger: {id}",
+      "register": "Bedrijf op Peppol registreren",
+      "registerAgain": "Nieuwe verificatielink ophalen",
+      "registered": "Het bedrijf is op Peppol geregistreerd.",
+      "registerPending": "De registratie wacht op verificatie van het bedrijf.",
+      "notRegistered": "Voor het versturen moet het bedrijf op Peppol geregistreerd zijn als {id}.",
+      "verify": "Bedrijf verifiëren bij de provider",
+      "idMissing": "In de bedrijfsgegevens ontbreekt het ondernemings- of btw-nummer waaruit het Peppol-adres volgt.",
+      "askOwner": "De eigenaar of een beheerder van het bedrijf kan de registratie starten.",
+      "status": {
+        "queued": "in wachtrij",
+        "sent": "verstuurd",
+        "delivered": "afgeleverd",
+        "reported": "gemeld",
+        "rejected": "geweigerd",
+        "failed": "fout"
+      },
+      "reason": {
+        "provider_unavailable": "provider niet bereikbaar, probeer opnieuw",
+        "recipient_not_found": "ontvanger staat niet op Peppol",
+        "document_not_supported": "ontvanger aanvaardt dit documenttype niet",
+        "validation": "document niet door de validatie",
+        "recipient_rejected": "ontvanger heeft het document geweigerd",
+        "transport": "transmissiefout",
+        "duplicate": "dubbel document",
+        "other": "andere fout"
+      }
+    }
   },
   "invite": {
     "title": "Uitnodiging voor het team",

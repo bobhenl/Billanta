@@ -1381,7 +1381,11 @@
       "moreDetails": "Altri dettagli",
       "companyId": "Numero di registrazione",
       "vatId": "Partita IVA",
-      "taxIdInvalid": "Questo numero non corrisponde al formato del paese del cliente."
+      "taxIdInvalid": "Questo numero non corrisponde al formato del paese del cliente.",
+      "peppolId": "ID Peppol del cliente",
+      "peppolHint": "L'indirizzo del cliente nella rete Peppol, ad es. 0208:0403199702 per un'azienda belga o 0192:974760673 per una norvegese. Compilalo solo se è diverso da quello dato dal numero d'impresa o dalla partita IVA.",
+      "peppolFormat": "Un ID Peppol ha la forma schema:numero, ad es. 0208:0403199702.",
+      "peppolChecksum": "Il numero di questo ID Peppol ha una cifra di controllo errata."
     },
     "detail": {
       "title": "Dettaglio contatto",
@@ -6202,9 +6206,56 @@
       "currency_mismatch": "Il pagamento è in una valuta diversa da quella del documento.",
       "invoice_number_exhausted": "La serie di numerazione è esaurita. Modificane il formato nelle impostazioni.",
       "rate_limited": "Troppi tentativi in poco tempo. Riprova tra un momento.",
-      "self_billed_by_platform": "Questa fattura la emette la piattaforma stessa (autofatturazione). Registra il suo numero in Impostazioni → Pagamenti dalle piattaforme."
+      "self_billed_by_platform": "Questa fattura la emette la piattaforma stessa (autofatturazione). Registra il suo numero in Impostazioni → Pagamenti dalle piattaforme.",
+      "einvoicing_disabled": "L'invio tramite Peppol qui non è ancora attivo.",
+      "einvoicing_country_unsupported": "Per il paese della tua azienda l'invio tramite Peppol non è ancora supportato.",
+      "einvoicing_company_id_required": "Aggiungi il numero di registrazione nei dati dell'azienda.",
+      "einvoicing_dic_required": "Aggiungi il codice fiscale (DIČ) nei dati dell'azienda.",
+      "einvoice_participant_taken": "Quest'indirizzo Peppol è già usato da un'altra azienda.",
+      "einvoice_participant_not_registered": "L'azienda non è ancora registrata su Peppol.",
+      "einvoice_sealed_document": "Un documento con dati cifrati non può essere inviato tramite Peppol.",
+      "einvoice_ubl_invalid": "La fattura elettronica non ha superato la validazione. Correggi gli errori indicati nel documento.",
+      "einvoice_receiver_unknown": "Il cliente non ha un indirizzo Peppol. Aggiungi numero d'impresa, partita IVA o ID Peppol.",
+      "einvoice_sender_mismatch": "L'indirizzo del fornitore nella fattura non corrisponde alla registrazione Peppol dell'azienda.",
+      "einvoice_already_sent": "Questo documento è già stato inviato tramite Peppol."
     },
-    "searchLabel": "Cerca documenti"
+    "searchLabel": "Cerca documenti",
+    "peppolSend": {
+      "action": "Invia tramite Peppol",
+      "title": "Invia tramite Peppol",
+      "send": "Invia",
+      "body": "Il documento parte come fattura elettronica (UBL, Peppol BIS 3.0) direttamente nel gestionale contabile del cliente. Conserviamo il file inviato come copia d’archivio.",
+      "alreadySent": "Questo documento è già nella rete Peppol. Si può reinviare solo dopo un rifiuto o un errore.",
+      "done": "Inviato tramite Peppol: {status}",
+      "statusLabel": "Stato",
+      "receiver": "Destinatario: {id}",
+      "register": "Registra l'azienda su Peppol",
+      "registerAgain": "Ottieni un nuovo link di verifica",
+      "registered": "L'azienda è registrata su Peppol.",
+      "registerPending": "La registrazione attende la verifica dell'azienda.",
+      "notRegistered": "Prima di inviare, l'azienda deve essere registrata su Peppol con l'indirizzo {id}.",
+      "verify": "Verifica l'azienda presso il fornitore",
+      "idMissing": "Nei dati aziendali manca il numero d'impresa o la partita IVA da cui nasce l'indirizzo Peppol.",
+      "askOwner": "La registrazione può avviarla il titolare o un amministratore dell'azienda.",
+      "status": {
+        "queued": "in coda",
+        "sent": "inviato",
+        "delivered": "consegnato",
+        "reported": "comunicato",
+        "rejected": "rifiutato",
+        "failed": "errore"
+      },
+      "reason": {
+        "provider_unavailable": "fornitore non raggiungibile, riprova",
+        "recipient_not_found": "il destinatario non è su Peppol",
+        "document_not_supported": "il destinatario non accetta questo tipo di documento",
+        "validation": "il documento non ha superato la validazione",
+        "recipient_rejected": "il destinatario ha rifiutato il documento",
+        "transport": "errore di trasmissione",
+        "duplicate": "documento duplicato",
+        "other": "altro errore"
+      }
+    }
   },
   "invite": {
     "title": "Invito al team",

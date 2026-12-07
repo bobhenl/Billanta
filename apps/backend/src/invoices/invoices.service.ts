@@ -12,6 +12,7 @@ import {
   generateUblInvoiceXml,
   generateXRechnungXml,
   isLegacyCountry,
+  parsePeppolParticipantId,
   validatePeppolInvoice,
   validateXRechnung,
   type DocumentLanguage,
@@ -2761,6 +2762,9 @@ export class InvoicesService {
       prepaidAmount: proformaDeposit(invoice, related) || undefined,
       paymentMethod: invoice.paymentMethod,
       paymentMethodLabel: invoice.paymentMethodLabel,
+      // The buyer's own Peppol address wins over the one its IDs give: a
+      // company may receive under another scheme (e.g. its VAT number).
+      endpoints: { customer: parsePeppolParticipantId(contact?.taxIds?.peppol) },
     };
     return { invoice, input, options, lineItems, related, tenant, contact };
   }

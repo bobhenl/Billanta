@@ -1381,7 +1381,11 @@
       "moreDetails": "Další údaje",
       "companyId": "Identifikační číslo firmy",
       "vatId": "DIČ (VAT ID)",
-      "taxIdInvalid": "Toto číslo neodpovídá formátu země odběratele."
+      "taxIdInvalid": "Toto číslo neodpovídá formátu země odběratele.",
+      "peppolId": "Peppol ID odběratele",
+      "peppolHint": "Elektronická adresa v síti Peppol, např. 0208:0403199702 pro belgickou firmu nebo 0192:974760673 pro norskou. Vyplňte, jen když se liší od adresy odvozené z IČO nebo DIČ.",
+      "peppolFormat": "Peppol ID má tvar schéma:číslo, např. 0208:0403199702.",
+      "peppolChecksum": "Číslo v Peppol ID nesedí na kontrolní číslici."
     },
     "detail": {
       "title": "Detail kontaktu",
@@ -6202,9 +6206,56 @@
       "currency_mismatch": "Platba je v jiné měně než doklad.",
       "invoice_number_exhausted": "Číselná řada je vyčerpaná. Upravte její formát v nastavení.",
       "rate_limited": "Příliš mnoho pokusů za krátkou dobu. Zkuste to za chvíli.",
-      "self_billed_by_platform": "Tuto fakturu vystavuje sama platforma (self-billing). Její číslo zapište v Nastavení → Výplaty z platforem."
+      "self_billed_by_platform": "Tuto fakturu vystavuje sama platforma (self-billing). Její číslo zapište v Nastavení → Výplaty z platforem.",
+      "einvoicing_disabled": "Odesílání přes Peppol tu zatím není zapnuté.",
+      "einvoicing_country_unsupported": "Pro zemi vaší firmy odesílání přes Peppol zatím nepodporujeme.",
+      "einvoicing_company_id_required": "Doplňte ve firemních údajích IČO (registrační číslo firmy).",
+      "einvoicing_dic_required": "Doplňte ve firemních údajích DIČ.",
+      "einvoice_participant_taken": "Tuto Peppol adresu už používá jiná firma.",
+      "einvoice_participant_not_registered": "Firma ještě není v Peppolu zaregistrovaná.",
+      "einvoice_sealed_document": "Doklad se šifrovanými údaji nejde poslat přes Peppol.",
+      "einvoice_ubl_invalid": "E-faktura neprošla kontrolou. Opravte chyby uvedené na dokladu.",
+      "einvoice_receiver_unknown": "Odběratel nemá Peppol adresu. Doplňte mu IČO, DIČ nebo Peppol ID.",
+      "einvoice_sender_mismatch": "Adresa dodavatele v e-faktuře nesedí s registrací firmy v Peppolu.",
+      "einvoice_already_sent": "Tento doklad už byl přes Peppol odeslán."
     },
-    "searchLabel": "Hledat doklady"
+    "searchLabel": "Hledat doklady",
+    "peppolSend": {
+      "action": "Odeslat přes Peppol",
+      "title": "Odeslat přes Peppol",
+      "send": "Odeslat",
+      "body": "Doklad odejde jako e-faktura (UBL, Peppol BIS 3.0) přímo do účetního systému odběratele. Odeslaný soubor uložíme jako archivní kopii.",
+      "alreadySent": "Tento doklad už v síti Peppol je. Znovu ho lze poslat jen po odmítnutí nebo chybě.",
+      "done": "Odesláno přes Peppol: {status}",
+      "statusLabel": "Stav",
+      "receiver": "Příjemce: {id}",
+      "register": "Zaregistrovat firmu v Peppolu",
+      "registerAgain": "Získat nový odkaz k ověření",
+      "registered": "Firma je v Peppolu zaregistrovaná.",
+      "registerPending": "Registrace čeká na ověření firmy.",
+      "notRegistered": "Než půjde odesílat, musí být firma v Peppolu zaregistrovaná pod adresou {id}.",
+      "verify": "Ověřit firmu u poskytovatele",
+      "idMissing": "Ve firemních údajích chybí IČO nebo DIČ, ze kterého se Peppol adresa skládá.",
+      "askOwner": "Registraci může spustit majitel nebo správce firmy.",
+      "status": {
+        "queued": "ve frontě",
+        "sent": "odesláno",
+        "delivered": "doručeno",
+        "reported": "nahlášeno",
+        "rejected": "odmítnuto",
+        "failed": "chyba"
+      },
+      "reason": {
+        "provider_unavailable": "poskytovatel nebyl dostupný, zkuste to znovu",
+        "recipient_not_found": "příjemce v síti Peppol není",
+        "document_not_supported": "příjemce tento typ dokladu nepřijímá",
+        "validation": "doklad neprošel kontrolou",
+        "recipient_rejected": "příjemce doklad odmítl",
+        "transport": "chyba přenosu",
+        "duplicate": "duplicitní doklad",
+        "other": "jiná chyba"
+      }
+    }
   },
   "invite": {
     "title": "Pozvánka do týmu",

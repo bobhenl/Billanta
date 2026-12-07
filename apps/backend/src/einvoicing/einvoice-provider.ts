@@ -1,20 +1,21 @@
 import type { EInvoiceDocumentType, OutgoingEInvoiceStatus } from "../../drizzle/schema";
 
 /**
- * What Billanta needs from a certified Peppol provider ("digitálny poštár").
- * The provider runs the access point, the SMP registration and the report to
- * FR SR; we generate the UBL ourselves and keep the archive. Kept this small
- * on purpose so that switching providers means one new class, not a new flow.
- * No provider is chosen yet (docs/sk-peppol-providers.md).
+ * What Billanta needs from a certified Peppol access point provider. The
+ * provider runs the access point, the SMP registration and (in SK) the report
+ * to FR SR; we generate the UBL ourselves and keep the archive. Kept this
+ * small on purpose so that switching providers means one new class, not a
+ * new flow. See docs/peppol.md for the chosen provider.
  */
 export interface EInvoiceProvider {
-  /** Stable key stored in the `provider` columns, e.g. "fake". */
+  /** Stable key stored in the `provider` columns, e.g. "fake", "recommand". */
   readonly key: string;
 
   /**
    * Registers a company as a receiving and sending participant
-   * (`0245:<DIČ>` for SK) in the provider's SMP. May finish asynchronously:
-   * `pending` now, `registered` later through a webhook or `getStatus`.
+   * (`0245:<DIČ>` for SK, `0208:<KBO>` for BE…) in the provider's SMP. May
+   * finish asynchronously: `pending` now, `registered` later through a
+   * webhook, often after the company verified itself at `actionUrl`.
    */
   registerParticipant(input: RegisterParticipantInput): Promise<RegisterParticipantResult>;
 
@@ -26,31 +27,45 @@ export interface EInvoiceProvider {
 
   /**
    * Verifies and parses a webhook call. Must reject anything whose signature
-   * does not check out: the caller trusts the result to pick a tenant.
+   * does not check out: the caller trusts the result to pick a tenant. Async
+   * for providers whose webhook only names a document that has to be fetched.
    */
-  parseWebhook(request: WebhookRequest): WebhookEvent[];
+  parseWebhook(request: WebhookRequest): WebhookEvent[] | Promise<WebhookEvent[]>;
 }
 
 export interface RegisterParticipantInput {
+  /** `scheme:id`, e.g. `0208:0202239951`. */
   participantId: string;
   legalName: string;
   countryCode: string;
-  /** IČO, which providers use for their own KYC. */
+  /** IČO / enterprise number, which providers use for their own KYC. */
   companyId?: string | null;
+  /** VAT number with its country prefix. */
+  vatNumber?: string | null;
+  address?: { street?: string | null; postalCode?: string | null; city?: string | null };
+  /** An earlier registration at this provider being retried. */
+  providerRef?: string | null;
 }
 
 export interface RegisterParticipantResult {
   status: "pending" | "registered" | "failed";
   providerRef?: string;
+  /** Where the company owner finishes the registration (identity check), when the provider needs that. */
+  actionUrl?: string;
   error?: string;
 }
 
 export interface SendDocumentInput {
   senderParticipantId: string;
+  /** The provider's ID of the sending company, from the registration. */
+  senderProviderRef?: string | null;
   receiverParticipantId: string;
   documentType: EInvoiceDocumentType;
   xml: string;
-  /** Our outgoing_einvoices.id, sent as the idempotency key where the provider supports one. */
+  /**
+   * Same for every retry of the same document, so a send whose outcome got
+   * lost cannot go out twice where the provider supports idempotency keys.
+   */
   idempotencyKey: string;
 }
 
@@ -83,6 +98,7 @@ export interface WebhookRequest {
 export type WebhookEvent =
   | { kind: "status"; update: DeliveryStatusUpdate }
   | { kind: "incoming"; document: IncomingDocument }
-  | { kind: "participant"; participantId: string; status: "registered" | "failed"; error?: string };
+  /** Names the registration by `participantId`, by the provider's own `providerRef`, or both. */
+  | { kind: "participant"; participantId?: string; providerRef?: string; status: "registered" | "failed"; error?: string };
 
 export class WebhookSignatureError extends Error {}
