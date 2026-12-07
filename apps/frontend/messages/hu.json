@@ -8706,7 +8706,9 @@
         "unlocked": "feloldotta",
         "made_private": "zárolta a hozzáférést ehhez:",
         "made_shared": "feloldotta a hozzáférést ehhez:",
-        "order_invoice": "platformrendelésből létrehozva:"
+        "order_invoice": "platformrendelésből létrehozva:",
+        "downloaded": "letöltötte",
+        "downloaded_public": "letöltötte a nyilvános linken"
       },
       "tenant": {
         "updated": "szerkesztette a cégadatokat",
@@ -8854,7 +8856,8 @@
       "draftReason": "Piszkozat maradt, mert",
       "orderIssuing": "Rendelési számlák kiállítása",
       "orderIssuingDailyLimit": "Számla naponta",
-      "orderIssuingMaxAmount": "Legnagyobb számla"
+      "orderIssuingMaxAmount": "Legnagyobb számla",
+      "format": "Formátum"
     },
     "values": {
       "invoice": "Számla",

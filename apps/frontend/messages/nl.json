@@ -8706,7 +8706,9 @@
         "unlocked": "ontgrendelde",
         "made_private": "beperkte de toegang tot",
         "made_shared": "hief de toegangsbeperking op van",
-        "order_invoice": "aangemaakt uit een platformbestelling:"
+        "order_invoice": "aangemaakt uit een platformbestelling:",
+        "downloaded": "heeft gedownload",
+        "downloaded_public": "heeft gedownload via de openbare link"
       },
       "tenant": {
         "updated": "bewerkte de bedrijfsgegevens",
@@ -8854,7 +8856,8 @@
       "draftReason": "Als concept gelaten omdat",
       "orderIssuing": "Orderfacturen uitreiken",
       "orderIssuingDailyLimit": "Facturen per dag",
-      "orderIssuingMaxAmount": "Grootste factuur"
+      "orderIssuingMaxAmount": "Grootste factuur",
+      "format": "Formaat"
     },
     "values": {
       "invoice": "Factuur",

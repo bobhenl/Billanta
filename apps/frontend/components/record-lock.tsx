@@ -41,7 +41,8 @@ export function RecordLock({
   level,
   canChange,
   anchorId,
-  bare = false
+  bare = false,
+  team = true
 }: {
   kind: LockKind;
   id: string;
@@ -50,12 +51,17 @@ export function RecordLock({
   anchorId?: string;
   /** Inside a card that already has its own heading. */
   bare?: boolean;
+  /**
+   * False in a one-person company (`fetchHasTeam`): there is nobody to lock
+   * the record from, so the control stays away until a lock already exists.
+   */
+  team?: boolean;
 }) {
   const t = useTranslations('recordLock');
   const router = useRouter();
   const [pending, start] = useTransition();
   const { withStepUp, stepUpDialog } = useStepUp();
-  if (!canChange && !level) return null;
+  if (!level && (!canChange || !team)) return null;
 
   function save(next: AccessLock | null) {
     start(async () => {

@@ -392,6 +392,11 @@ export function InvoiceForm({
   });
   // Kontrolní hlášení A.1 needs the code only when the buyer has a Czech DIČ.
   const customerDic = customer?.kind === 'contact' ? customer.contact.dic : (customer?.ares.dic ?? null);
+  // Most documents never use reverse charge, so it waits behind a chip unless this
+  // document has it or the buyer's VAT number is from another country (the usual case).
+  const [reverseChargeOpened, setReverseChargeOpened] = useState(Boolean(template?.reverseCharge));
+  const foreignBuyerVat = /^[A-Z]{2}/i.test(customerDic?.trim() ?? '') && !customerDic!.trim().toUpperCase().startsWith(sellerCountry === 'GR' ? 'EL' : sellerCountry.toUpperCase());
+  const showReverseCharge = reverseChargeOpened || reverseCharge || foreignBuyerVat;
   const domesticReverseCharge = vatPayer && reverseCharge && countryFeatures(sellerCountry).domesticReverseChargeCodes && /^CZ/i.test(customerDic?.trim() ?? '');
   // bitfaktura-style "I enter prices incl. VAT"; the default lives in Settings → Invoices.
   const [grossPrices, setGrossPricesState] = useState(defaults.prefs.pricesIncludeVat);
@@ -1008,6 +1013,7 @@ export function InvoiceForm({
   /** Makes a field visible before the finder jumps to it. */
   const showField = (id: string) => {
     if (OPTIONAL_FIELDS.has(id)) reveal(id as OptionalField);
+    if (id === 'reverseCharge') setReverseChargeOpened(true);
     const section = FIELD_SECTION[id];
     if (section && collapsed.has(section)) setCollapsed(section);
   };
@@ -1953,7 +1959,19 @@ export function InvoiceForm({
           ) : (
             <div className="flex flex-wrap gap-1.5">{chip('language', t('settings.language'))}</div>
           )}
-          {vatPayer && (
+          {vatPayer && !showReverseCharge && (
+            <div className="flex flex-wrap gap-1.5">
+              <button
+                type="button"
+                onClick={() => setReverseChargeOpened(true)}
+                className="inline-flex items-center gap-1 rounded-full border border-dashed border-border px-2.5 py-1 text-xs font-semibold text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+              >
+                <Plus className="h-3 w-3" />
+                {t('settings.reverseCharge')}
+              </button>
+            </div>
+          )}
+          {vatPayer && showReverseCharge && (
             <label data-field="reverseCharge" className="flex items-start gap-2.5 text-sm">
               <input type="checkbox" checked={reverseCharge} onChange={(e) => setReverseCharge(e.target.checked)} className="mt-0.5 h-4 w-4 accent-primary" />
               <InfoHint hint={t('settings.reverseChargeHint')}>

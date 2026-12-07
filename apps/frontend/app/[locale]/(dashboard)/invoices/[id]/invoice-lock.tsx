@@ -85,7 +85,20 @@ function TeamHint({ toPrivacy = false }: { toPrivacy?: boolean }) {
 }
 
 /** Lock state on an open invoice; the toggle is for owners and admins. */
-export function InvoiceLockBar({ id, locked, canLock, canPrivate = false }: { id: string; locked: boolean; canLock: boolean; canPrivate?: boolean }) {
+export function InvoiceLockBar({
+  id,
+  locked,
+  canLock,
+  canPrivate = false,
+  team = true
+}: {
+  id: string;
+  locked: boolean;
+  canLock: boolean;
+  canPrivate?: boolean;
+  /** False for a one-person company: the "not against colleagues" note has no colleagues to talk about. */
+  team?: boolean;
+}) {
   const t = useTranslations('doc.lock');
   const router = useRouter();
   const [pending, start] = useTransition();
@@ -135,7 +148,7 @@ export function InvoiceLockBar({ id, locked, canLock, canPrivate = false }: { id
           </button>
         )}
       </div>
-      {locked && <TeamHint toPrivacy={canPrivate} />}
+      {locked && team && <TeamHint toPrivacy={canPrivate} />}
     </div>
   );
 }

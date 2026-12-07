@@ -14,7 +14,7 @@ import { apiFetch, ApiError, NotSignedInError } from '@/lib/api-client';
 import { formatDate, formatMoney, type InvoiceRow } from '@/lib/invoice-ui';
 import { EXPENSE_STATE_CLASSES, expenseState, type ExpensePage } from '@/lib/expense-ui';
 import { cn } from '@/lib/utils';
-import { fetchMyRole, fetchUsage } from '@/lib/tenant';
+import { fetchMyRole, fetchUsage, hasTeam } from '@/lib/tenant';
 import { auth } from '@/auth';
 import { lockOf } from '@/lib/usage';
 import type { Contact } from '../../invoices/new/types';
@@ -63,7 +63,9 @@ export default async function ContactDetailPage(props: { params: Promise<{ id: s
     fetchUsage(),
     fetchMyRole().catch(() => null),
     auth(),
-    apiFetch<{ members: { userId: string; name: string | null; email: string }[] }>('/api/v1/team').catch(() => null)
+    apiFetch<{ members: { userId: string; name: string | null; email: string }[]; invitations?: { expired?: boolean }[] }>('/api/v1/team').catch(
+      () => null
+    )
   ]);
   const members: TeamMemberOption[] = (team?.members ?? []).map((m) => ({ userId: m.userId, name: m.name || m.email }));
   // Same rules as the API (mayChangeContactOwner, mayChangeLock): a locked client is handed over only by the company owner.
@@ -274,6 +276,7 @@ export default async function ContactDetailPage(props: { params: Promise<{ id: s
             members={members}
             canChangeOwner={canChangeOwner}
             canChangeLock={canChangeLock}
+            team={hasTeam(team)}
           />
           <ClientPortalCard contactId={contact.id} link={contact.portalLink ?? null} defaultLink={contact.portalLinkDefault ?? null} slug={contact.portalSlug ?? null} lock={lockOf(usage, 'client_portal')} />
           {/* ARES only knows Czech companies. */}

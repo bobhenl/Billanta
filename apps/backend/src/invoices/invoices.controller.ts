@@ -59,6 +59,7 @@ import { rateDay } from "./rate-day";
 import { customSlugSchema } from "../public-links/public-link";
 import { SetAccessLockDto } from "../tenancy/access-lock.dto";
 import { FromOrderDto } from "../order-invoices/dto/from-order.dto";
+import { recordInvoiceDownload, type DownloadFormat } from "./invoice-downloads";
 import { OrderInvoicesService } from "../order-invoices/order-invoices.service";
 
 const MAX_IMPORT_CSV_BYTES = 5 * 1024 * 1024;
@@ -169,6 +170,19 @@ export class InvoicesController {
     private readonly buyerDetails: BuyerDetailsService,
     private readonly orderInvoices: OrderInvoicesService,
   ) {}
+
+  /**
+   * The history entry for a member taking the file. Called after the file
+   * rendered, so a refused export is not logged. The AI service's token has
+   * no users row behind it, so its entries are matched without a user.
+   */
+  private logDownload(req: TenantScopedRequest, id: string, format: DownloadFormat) {
+    const user = req.user!;
+    return recordInvoiceDownload(req.tenantDb!, user.tenantId, id, format, {
+      action: "downloaded",
+      userId: user.role === "service" ? null : user.id,
+    });
+  }
 
   @Get()
   @UseGuards(CombinedAuthGuard)
@@ -897,6 +911,7 @@ export class InvoicesController {
   ): Promise<void> {
     await assertInvoiceOpen(req.tenantDb!, id, req.user!);
     const pdf = await this.invoicesService.generateInvoicePdfFile(req.tenantDb!, req.user!.tenantId, id);
+    await this.logDownload(req, id, "PDF");
     res.set({
       "Content-Type": "application/pdf",
       "Content-Disposition": `inline; filename="${pdf.filename}"`,
@@ -908,27 +923,34 @@ export class InvoicesController {
   @Get(":id/pdf-model")
   @UseGuards(JwtAuthGuard)
   @ApiOperation({ summary: "The invoice PDF's layout data, sealed texts left encrypted" })
-  async pdfModel(@Req() req: TenantScopedRequest, @Param("id", ParseUUIDPipe) id: string) {
+  async pdfModel(@Req() req: TenantScopedRequest, @Param("id", ParseUUIDPipe) id: string, @Query("download") download?: string) {
     await assertInvoiceOpen(req.tenantDb!, id, req.user!);
-    return this.invoicesService.invoicePdfModel(req.tenantDb!, req.user!.tenantId, id);
+    const model = await this.invoicesService.invoicePdfModel(req.tenantDb!, req.user!.tenantId, id);
+    // The browser also draws the PDF to attach it to an e-mail; only the save is a download.
+    if (download === "1") await this.logDownload(req, id, "PDF");
+    return model;
   }
 
   /** Důvěrný režim: the UBL input with sealed item texts left encrypted. */
   @Get(":id/ubl-input")
   @UseGuards(JwtAuthGuard)
   @ApiOperation({ summary: "The UBL export's input, sealed texts left encrypted" })
-  async ublInput(@Req() req: TenantScopedRequest, @Param("id", ParseUUIDPipe) id: string) {
+  async ublInput(@Req() req: TenantScopedRequest, @Param("id", ParseUUIDPipe) id: string, @Query("download") download?: string) {
     await assertInvoiceOpen(req.tenantDb!, id, req.user!);
-    return this.invoicesService.invoiceUblInput(req.tenantDb!, req.user!.tenantId, id);
+    const input = await this.invoicesService.invoiceUblInput(req.tenantDb!, req.user!.tenantId, id);
+    if (download === "1") await this.logDownload(req, id, "UBL");
+    return input;
   }
 
   /** Důvěrný režim: the ISDOC input with sealed item texts left encrypted. */
   @Get(":id/isdoc-input")
   @UseGuards(JwtAuthGuard)
   @ApiOperation({ summary: "The ISDOC export's input, sealed texts left encrypted" })
-  async isdocInput(@Req() req: TenantScopedRequest, @Param("id", ParseUUIDPipe) id: string) {
+  async isdocInput(@Req() req: TenantScopedRequest, @Param("id", ParseUUIDPipe) id: string, @Query("download") download?: string) {
     await assertInvoiceOpen(req.tenantDb!, id, req.user!);
-    return this.invoicesService.invoiceIsdocInput(req.tenantDb!, req.user!.tenantId, id);
+    const input = await this.invoicesService.invoiceIsdocInput(req.tenantDb!, req.user!.tenantId, id);
+    if (download === "1") await this.logDownload(req, id, "ISDOC");
+    return input;
   }
 
   /**
@@ -951,6 +973,7 @@ export class InvoicesController {
   ): Promise<void> {
     await assertInvoiceOpen(req.tenantDb!, id, req.user!);
     const xml = await this.invoicesService.generateInvoiceIsdoc(req.tenantDb!, req.user!.tenantId, id);
+    await this.logDownload(req, id, "ISDOC");
     res.set({
       "Content-Type": "application/xml",
       "Content-Disposition": `inline; filename="invoice-${id}.isdoc.xml"`,
@@ -999,6 +1022,7 @@ export class InvoicesController {
   ): Promise<void> {
     await assertInvoiceOpen(req.tenantDb!, id, req.user!);
     const xml = await this.invoicesService.generateInvoiceUbl(req.tenantDb!, req.user!.tenantId, id);
+    await this.logDownload(req, id, "UBL");
     res.set({
       "Content-Type": "application/xml",
       "Content-Disposition": `inline; filename="invoice-${id}.ubl.xml"`,
@@ -1027,6 +1051,7 @@ export class InvoicesController {
   ): Promise<void> {
     await assertInvoiceOpen(req.tenantDb!, id, req.user!);
     const file = await this.invoicesService.generateInvoiceKsef(req.tenantDb!, req.user!.tenantId, id, ksefNumber?.trim() || undefined);
+    await this.logDownload(req, id, "KSeF");
     res.set({
       "Content-Type": "application/xml",
       "Content-Disposition": `attachment; filename="${file.filename}"`,
@@ -1062,6 +1087,7 @@ export class InvoicesController {
   ): Promise<void> {
     await assertInvoiceOpen(req.tenantDb!, id, req.user!);
     const xml = await this.invoicesService.generateInvoiceXRechnung(req.tenantDb!, req.user!.tenantId, id, leitwegId?.slice(0, 50));
+    await this.logDownload(req, id, "XRechnung");
     res.set({
       "Content-Type": "application/xml",
       "Content-Disposition": `inline; filename="invoice-${id}.xrechnung.xml"`,
@@ -1092,6 +1118,7 @@ export class InvoicesController {
       profile: profile?.slice(0, 20),
       leitwegId: leitwegId?.slice(0, 50),
     });
+    await this.logDownload(req, id, "ZUGFeRD");
     res.set({
       "Content-Type": "application/pdf",
       "Content-Disposition": `inline; filename="${pdf.filename}"`,
@@ -1118,6 +1145,7 @@ export class InvoicesController {
     if (supply !== undefined && supply !== "services" && supply !== "goods") throw new BadRequestException("invalid_supply");
     await assertInvoiceOpen(req.tenantDb!, id, req.user!);
     const file = await this.invoicesService.generateNationalEInvoice(req.tenantDb!, req.user!.tenantId, id, "fatturapa", { supply });
+    await this.logDownload(req, id, "FatturaPA");
     sendXmlFile(res, file);
   }
 
@@ -1137,6 +1165,7 @@ export class InvoicesController {
   ): Promise<void> {
     await assertInvoiceOpen(req.tenantDb!, id, req.user!);
     const file = await this.invoicesService.generateNationalEInvoice(req.tenantDb!, req.user!.tenantId, id, "ro-efactura");
+    await this.logDownload(req, id, "RO e-Factura");
     sendXmlFile(res, file);
   }
 }

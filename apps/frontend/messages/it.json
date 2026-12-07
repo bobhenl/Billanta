@@ -8706,7 +8706,9 @@
         "unlocked": "ha sbloccato",
         "made_private": "ha limitato l’accesso a",
         "made_shared": "ha tolto la limitazione di accesso a",
-        "order_invoice": "creata da un ordine della piattaforma:"
+        "order_invoice": "creata da un ordine della piattaforma:",
+        "downloaded": "ha scaricato",
+        "downloaded_public": "ha scaricato tramite il link pubblico"
       },
       "tenant": {
         "updated": "ha modificato i dati dell’azienda",
@@ -8854,7 +8856,8 @@
       "draftReason": "Rimasta in bozza perché",
       "orderIssuing": "Emissione delle fatture degli ordini",
       "orderIssuingDailyLimit": "Fatture al giorno",
-      "orderIssuingMaxAmount": "Fattura più alta"
+      "orderIssuingMaxAmount": "Fattura più alta",
+      "format": "Formato"
     },
     "values": {
       "invoice": "Fattura",

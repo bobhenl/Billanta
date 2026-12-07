@@ -8706,7 +8706,9 @@
         "unlocked": "unlocked",
         "made_private": "locked access to",
         "made_shared": "unlocked access to",
-        "order_invoice": "created from a platform order:"
+        "order_invoice": "created from a platform order:",
+        "downloaded": "downloaded",
+        "downloaded_public": "downloaded through the public link"
       },
       "tenant": {
         "updated": "edited the company details",
@@ -8854,7 +8856,8 @@
       "draftReason": "Left as a draft because",
       "orderIssuing": "Issuing order invoices",
       "orderIssuingDailyLimit": "Invoices per day",
-      "orderIssuingMaxAmount": "Largest invoice"
+      "orderIssuingMaxAmount": "Largest invoice",
+      "format": "Format"
     },
     "values": {
       "invoice": "Invoice",

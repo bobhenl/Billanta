@@ -104,8 +104,14 @@ export async function drawTaxReturnPdf(report: TaxReturnReport): Promise<Blob> {
   return new Blob([(await renderTaxReturnPdf(PDFDocument, report, f)) as BlobPart], { type: 'application/pdf' });
 }
 
-export async function renderSealedPdf(key: VaultKey, invoiceId: string): Promise<RenderedDocument> {
-  const { filename, model } = await getJson<{ filename: string; model: InvoicePdfModel }>(`invoices/${invoiceId}/pdf-model`);
+/**
+ * `download`: the member is saving the file, so the server notes it in the
+ * document's history. Drawing it to attach to an e-mail is not a download.
+ */
+const downloadQuery = (download?: boolean) => (download ? '?download=1' : '');
+
+export async function renderSealedPdf(key: VaultKey, invoiceId: string, opts: { download?: boolean } = {}): Promise<RenderedDocument> {
+  const { filename, model } = await getJson<{ filename: string; model: InvoicePdfModel }>(`invoices/${invoiceId}/pdf-model${downloadQuery(opts.download)}`);
   const opener = (value: string) => open(key, value);
   const pdf = await drawPdf(await withAmounts(await openInvoicePdfModel(model, opener), opener));
   return { filename, blob: new Blob([pdf as BlobPart], { type: 'application/pdf' }) };
@@ -150,21 +156,21 @@ async function inputWithAmounts(key: VaultKey, input: IsdocInvoiceInput, sealed:
   return fillSealedIsdocAmounts(opened, items, { reverseCharge: sealed.reverseCharge, depositIsTotal: sealed.depositIsTotal });
 }
 
-export async function renderSealedIsdoc(key: VaultKey, invoiceId: string): Promise<RenderedDocument> {
+export async function renderSealedIsdoc(key: VaultKey, invoiceId: string, opts: { download?: boolean } = {}): Promise<RenderedDocument> {
   const { filename, input, sealedAmounts } = await getJson<{ filename: string; input: IsdocInvoiceInput; sealedAmounts?: SealedInputAmounts }>(
-    `invoices/${invoiceId}/isdoc-input`
+    `invoices/${invoiceId}/isdoc-input${downloadQuery(opts.download)}`
   );
   const xml = generateIsdocXml(await inputWithAmounts(key, input, sealedAmounts));
   return { filename, blob: new Blob([xml], { type: 'application/xml' }) };
 }
 
-export async function renderSealedUbl(key: VaultKey, invoiceId: string): Promise<RenderedDocument> {
+export async function renderSealedUbl(key: VaultKey, invoiceId: string, opts: { download?: boolean } = {}): Promise<RenderedDocument> {
   const { filename, input, options, sealedAmounts } = await getJson<{
     filename: string;
     input: IsdocInvoiceInput;
     options: UblOptions;
     sealedAmounts?: SealedInputAmounts;
-  }>(`invoices/${invoiceId}/ubl-input`);
+  }>(`invoices/${invoiceId}/ubl-input${downloadQuery(opts.download)}`);
   const filled = await inputWithAmounts(key, input, sealedAmounts);
   // The final invoice of a paid proforma: the server could not know the prepaid sum.
   const deposit = filled.totals.paidDepositsAmount;

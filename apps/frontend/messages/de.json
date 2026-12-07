@@ -8706,7 +8706,9 @@
         "unlocked": "hat entsperrt",
         "made_private": "hat den Zugriff gesperrt auf",
         "made_shared": "hat den Zugriff freigegeben auf",
-        "order_invoice": "aus einer Plattformbestellung erstellt:"
+        "order_invoice": "aus einer Plattformbestellung erstellt:",
+        "downloaded": "hat heruntergeladen",
+        "downloaded_public": "hat über den öffentlichen Link heruntergeladen"
       },
       "tenant": {
         "updated": "hat die Unternehmensdaten bearbeitet",
@@ -8854,7 +8856,8 @@
       "draftReason": "Als Entwurf belassen, weil",
       "orderIssuing": "Bestellrechnungen ausstellen",
       "orderIssuingDailyLimit": "Rechnungen pro Tag",
-      "orderIssuingMaxAmount": "Größte Rechnung"
+      "orderIssuingMaxAmount": "Größte Rechnung",
+      "format": "Format"
     },
     "values": {
       "invoice": "Rechnung",
