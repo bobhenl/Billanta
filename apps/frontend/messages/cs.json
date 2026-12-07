@@ -3861,6 +3861,10 @@
           "label": "Změna e-mailu",
           "hint": "Potvrzení nové e-mailové adresy."
         },
+        "email_verify": {
+          "label": "Potvrzení e-mailu",
+          "hint": "Odkaz, kterým po registraci potvrdíte svou adresu."
+        },
         "invoice": {
           "label": "Faktura odběrateli",
           "hint": "Faktura s PDF, kterou odešlete odběrateli."
@@ -5799,7 +5803,9 @@
     "saved": "Uloženo",
     "emailChanged": "E-mail byl změněn. Příště se přihlaste novou adresou.",
     "emailChangeTaken": "Tuto adresu mezitím začal používat jiný účet.",
-    "emailChangeInvalid": "Odkaz je neplatný nebo vypršel. Požádejte o změnu znovu."
+    "emailChangeInvalid": "Odkaz je neplatný nebo vypršel. Požádejte o změnu znovu.",
+    "emailVerified": "E-mail je potvrzený. Děkujeme!",
+    "emailVerifyInvalid": "Odkaz je neplatný nebo vypršel. Nový si pošlete z přehledu."
   },
   "doc": {
     "detailTitle": "Detail dokladu",
@@ -18738,5 +18744,17 @@
       "plus": "Plus",
       "business": "Business"
     }
+  },
+  "emailVerify": {
+    "title": "Potvrďte svůj e-mail",
+    "body": "Na adresu {email} jsme poslali odkaz. Kliknutím na něj potvrdíte, že adresa patří vám. Účet mezitím funguje normálně.",
+    "resend": "Poslat odkaz znovu",
+    "sending": "Odesílám…",
+    "resent": "Odkaz odeslán",
+    "sent": "Nový odkaz jsme poslali na {email}.",
+    "alreadyVerified": "Váš e-mail už je potvrzený.",
+    "rateLimited": "Odkazů bylo odesláno příliš mnoho. Zkuste to za hodinu.",
+    "failed": "Odkaz se nepodařilo odeslat. Zkuste to později.",
+    "dismiss": "Zavřít"
   }
 }

@@ -21,5 +21,7 @@ declare module "next-auth" {
     isTeacher: boolean;
     /** Ticked "Spravuji účetnictví pro klienty" at sign-up (users.manages_clients). */
     managesClients: boolean;
+    /** users.email_verified is set: the confirmation link was opened, or Google vouched for the address. */
+    emailVerified: boolean;
   }
 }

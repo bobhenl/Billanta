@@ -3861,6 +3861,10 @@
           "label": "Alteração de email",
           "hint": "Confirma um novo endereço de email."
         },
+        "email_verify": {
+          "label": "Confirmação do e-mail",
+          "hint": "A ligação com que confirma o seu endereço após o registo."
+        },
         "invoice": {
           "label": "Fatura para um cliente",
           "hint": "Uma fatura com o respetivo PDF que envia a um cliente."
@@ -5799,7 +5803,9 @@
     "saved": "Guardado",
     "emailChanged": "O seu email foi alterado. Da próxima vez, inicie sessão com o novo endereço.",
     "emailChangeTaken": "Entretanto, esse endereço foi ocupado por outra conta.",
-    "emailChangeInvalid": "A ligação é inválida ou expirou. Peça novamente a alteração."
+    "emailChangeInvalid": "A ligação é inválida ou expirou. Peça novamente a alteração.",
+    "emailVerified": "E-mail confirmado. Obrigado!",
+    "emailVerifyInvalid": "A ligação é inválida ou expirou. Peça uma nova no painel."
   },
   "doc": {
     "detailTitle": "Detalhe do documento",
@@ -17860,5 +17866,17 @@
       "plus": "Plus",
       "business": "Business"
     }
+  },
+  "emailVerify": {
+    "title": "Confirme o seu e-mail",
+    "body": "Enviámos uma ligação para {email}. Clique nela para confirmar que o endereço é seu. Entretanto, a sua conta funciona normalmente.",
+    "resend": "Reenviar ligação",
+    "sending": "A enviar…",
+    "resent": "Ligação enviada",
+    "sent": "Enviámos uma nova ligação para {email}.",
+    "alreadyVerified": "O seu e-mail já está confirmado.",
+    "rateLimited": "Foram enviadas demasiadas ligações. Tente novamente dentro de uma hora.",
+    "failed": "Não foi possível enviar a ligação. Tente mais tarde.",
+    "dismiss": "Fechar"
   }
 }

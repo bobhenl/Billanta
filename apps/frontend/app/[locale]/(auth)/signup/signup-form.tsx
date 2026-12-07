@@ -1,7 +1,7 @@
 'use client';
 
 import { type FormEvent, useState } from 'react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { signIn } from 'next-auth/react';
 import { Link, useRouter } from '@/i18n/navigation';
 import { buttonClass, inputClass } from '@/lib/ui-classes';
@@ -32,6 +32,7 @@ import { PasswordInput } from '@/components/password-input';
  */
 export function SignupForm({ audience = null }: { audience?: 'accountant' | 'teacher' | null }) {
   const t = useTranslations('auth.signup');
+  const locale = useLocale();
   const router = useRouter();
 
   const [managesClients, setManagesClients] = useState(audience === 'accountant');
@@ -64,7 +65,9 @@ export function SignupForm({ audience = null }: { audience?: 'accountant' | 'tea
       adultConfirmed: tosAccepted,
       acceptedAt: new Date().toISOString(),
       managesClients,
-      isTeacher
+      isTeacher,
+      // The language of the address-confirmation e-mail.
+      locale
     };
 
     try {

@@ -3861,6 +3861,10 @@
           "label": "E-Mail-Änderung",
           "hint": "Bestätigt eine neue E-Mail-Adresse."
         },
+        "email_verify": {
+          "label": "E-Mail-Bestätigung",
+          "hint": "Der Link, mit dem Sie nach der Registrierung Ihre Adresse bestätigen."
+        },
         "invoice": {
           "label": "Rechnung an einen Kunden",
           "hint": "Eine Rechnung mit PDF, die Sie an einen Kunden senden."
@@ -5799,7 +5803,9 @@
     "saved": "Gespeichert",
     "emailChanged": "Ihre E-Mail-Adresse wurde geändert. Melden Sie sich künftig mit der neuen Adresse an.",
     "emailChangeTaken": "Diese Adresse wird inzwischen von einem anderen Konto verwendet.",
-    "emailChangeInvalid": "Der Link ist ungültig oder abgelaufen. Fordern Sie die Änderung erneut an."
+    "emailChangeInvalid": "Der Link ist ungültig oder abgelaufen. Fordern Sie die Änderung erneut an.",
+    "emailVerified": "E-Mail-Adresse bestätigt. Vielen Dank!",
+    "emailVerifyInvalid": "Der Link ist ungültig oder abgelaufen. Fordern Sie in der Übersicht einen neuen an."
   },
   "doc": {
     "detailTitle": "Belegdetail",
@@ -18129,5 +18135,17 @@
       "plus": "Plus",
       "business": "Business"
     }
+  },
+  "emailVerify": {
+    "title": "Bestätigen Sie Ihre E-Mail-Adresse",
+    "body": "Wir haben einen Link an {email} gesendet. Klicken Sie darauf, um zu bestätigen, dass die Adresse Ihnen gehört. Ihr Konto funktioniert in der Zwischenzeit ganz normal.",
+    "resend": "Link erneut senden",
+    "sending": "Wird gesendet…",
+    "resent": "Link gesendet",
+    "sent": "Wir haben einen neuen Link an {email} gesendet.",
+    "alreadyVerified": "Ihre E-Mail-Adresse ist bereits bestätigt.",
+    "rateLimited": "Zu viele Links gesendet. Versuchen Sie es in einer Stunde erneut.",
+    "failed": "Der Link konnte nicht gesendet werden. Versuchen Sie es später erneut.",
+    "dismiss": "Schließen"
   }
 }

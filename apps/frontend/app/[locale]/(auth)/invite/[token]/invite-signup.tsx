@@ -46,7 +46,7 @@ export function InviteSignup({ token, email, providers }: { token: string; email
       const response = await fetch('/api/auth/register', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ inviteToken: token, email, name, password, tosVersionAccepted: TOS_VERSION, adultConfirmed: tosAccepted })
+        body: JSON.stringify({ inviteToken: token, email, name, password, tosVersionAccepted: TOS_VERSION, adultConfirmed: tosAccepted, locale })
       });
       if (!response.ok) {
         const body = (await response.json().catch(() => null)) as { error?: string } | null;

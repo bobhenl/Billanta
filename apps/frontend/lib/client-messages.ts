@@ -85,7 +85,8 @@ const DASHBOARD_ONLY = [
   'whatsNew',
   'adminChangelog',
   'adminFeedback',
-  'adminSiteBanner'
+  'adminSiteBanner',
+  'emailVerify'
 ];
 
 function omit(messages: AbstractIntlMessages, namespaces: string[]): AbstractIntlMessages {

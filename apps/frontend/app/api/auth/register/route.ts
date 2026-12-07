@@ -25,6 +25,7 @@ import { NextResponse } from "next/server";
 import { ATTRIBUTION_COOKIE, signupAttributionColumns } from "@/lib/attribution";
 import { clientIp } from "@/lib/client-ip";
 import { db } from "@/lib/db";
+import { sendEmailVerification } from "@/lib/email-verification";
 import { hashInviteToken, invitationPreview } from "@/lib/invitation";
 import { passwordProblem } from "@/lib/password";
 import { AUTH_LIMITS, allow } from "@/lib/rate-limit";
@@ -118,6 +119,14 @@ export async function POST(request: Request): Promise<NextResponse> {
 
       return { tenantId: bootstrapped.tenant_id, userId: created.id };
     });
+
+    // The account works right away; the link only confirms the address. A
+    // failed enqueue must not undo the signup: the dashboard banner resends.
+    try {
+      await sendEmailVerification(userId, email, typeof body?.locale === "string" ? body.locale : "cs");
+    } catch (error) {
+      console.error("Failed to queue signup email verification", error);
+    }
 
     return NextResponse.json({ id: userId, email, tenantId }, { status: 201 });
   } catch (error) {

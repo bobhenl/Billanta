@@ -3861,6 +3861,10 @@
           "label": "Zmiana adresu e-mail",
           "hint": "Potwierdza nowy adres e-mail."
         },
+        "email_verify": {
+          "label": "Potwierdzenie e-maila",
+          "hint": "Link, którym po rejestracji potwierdzasz swój adres."
+        },
         "invoice": {
           "label": "Faktura do klienta",
           "hint": "Faktura z plikiem PDF, którą wysyłasz klientowi."
@@ -5799,7 +5803,9 @@
     "saved": "Zapisano",
     "emailChanged": "Twój e-mail został zmieniony. Następnym razem zaloguj się nowym adresem.",
     "emailChangeTaken": "Ten adres został w międzyczasie zajęty przez inne konto.",
-    "emailChangeInvalid": "Link jest nieprawidłowy lub wygasł. Poproś o zmianę ponownie."
+    "emailChangeInvalid": "Link jest nieprawidłowy lub wygasł. Poproś o zmianę ponownie.",
+    "emailVerified": "E-mail potwierdzony. Dziękujemy!",
+    "emailVerifyInvalid": "Link jest nieprawidłowy lub wygasł. Wyślij nowy z pulpitu."
   },
   "doc": {
     "detailTitle": "Szczegóły dokumentu",
@@ -17860,5 +17866,17 @@
       "plus": "Plus",
       "business": "Business"
     }
+  },
+  "emailVerify": {
+    "title": "Potwierdź swój adres e-mail",
+    "body": "Wysłaliśmy link na adres {email}. Kliknij go, aby potwierdzić, że adres należy do Ciebie. W tym czasie konto działa normalnie.",
+    "resend": "Wyślij link ponownie",
+    "sending": "Wysyłanie…",
+    "resent": "Link wysłany",
+    "sent": "Wysłaliśmy nowy link na adres {email}.",
+    "alreadyVerified": "Twój e-mail jest już potwierdzony.",
+    "rateLimited": "Wysłano zbyt wiele linków. Spróbuj ponownie za godzinę.",
+    "failed": "Nie udało się wysłać linku. Spróbuj później.",
+    "dismiss": "Zamknij"
   }
 }

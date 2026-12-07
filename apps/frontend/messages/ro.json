@@ -3861,6 +3861,10 @@
           "label": "Schimbarea e-mailului",
           "hint": "Confirmă o adresă de e-mail nouă."
         },
+        "email_verify": {
+          "label": "Confirmarea e-mailului",
+          "hint": "Linkul cu care vă confirmați adresa după înregistrare."
+        },
         "invoice": {
           "label": "Factură către client",
           "hint": "O factură cu PDF-ul ei, pe care o trimiteți unui client."
@@ -5799,7 +5803,9 @@
     "saved": "Salvat",
     "emailChanged": "Adresa de e-mail a fost schimbată. Data viitoare conectați-vă cu noua adresă.",
     "emailChangeTaken": "Între timp, această adresă a fost preluată de alt cont.",
-    "emailChangeInvalid": "Linkul este invalid sau a expirat. Solicitați din nou schimbarea."
+    "emailChangeInvalid": "Linkul este invalid sau a expirat. Solicitați din nou schimbarea.",
+    "emailVerified": "Adresa de e-mail a fost confirmată. Mulțumim!",
+    "emailVerifyInvalid": "Linkul este invalid sau a expirat. Trimiteți unul nou din panou."
   },
   "doc": {
     "detailTitle": "Detaliile documentului",
@@ -17860,5 +17866,17 @@
       "plus": "Plus",
       "business": "Business"
     }
+  },
+  "emailVerify": {
+    "title": "Confirmați adresa de e-mail",
+    "body": "Am trimis un link la {email}. Apăsați pe el pentru a confirma că adresa vă aparține. Între timp, contul funcționează normal.",
+    "resend": "Retrimiteți linkul",
+    "sending": "Se trimite…",
+    "resent": "Link trimis",
+    "sent": "Am trimis un link nou la {email}.",
+    "alreadyVerified": "Adresa de e-mail este deja confirmată.",
+    "rateLimited": "Prea multe linkuri trimise. Încercați din nou peste o oră.",
+    "failed": "Linkul nu a putut fi trimis. Încercați mai târziu.",
+    "dismiss": "Închideți"
   }
 }

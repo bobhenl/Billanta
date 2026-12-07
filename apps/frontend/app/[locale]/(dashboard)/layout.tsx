@@ -14,6 +14,8 @@ import { AccessProvider } from '@/components/access-provider';
 import { DemoBanner } from '@/components/demo/demo-banner';
 import { DemoTransferClaim } from '@/components/demo/demo-transfer-claim';
 import { DashboardNav } from '@/components/dashboard-nav';
+import { EmailVerifyBanner } from '@/components/email-verify-banner';
+import { VERIFY_BANNER_DISMISSED_COOKIE } from '@/lib/email-verify-banner';
 import { GuestInvoiceClaim } from '@/components/guest/guest-invoice-claim';
 import { KeyboardShortcuts } from '@/components/keyboard-shortcuts';
 import { LanguageSwitcher } from '@/components/language-switcher';
@@ -105,6 +107,8 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const claimDemo = !session.isDemo && (role === 'owner' || role === 'admin') && jar.has(DEMO_TRANSFER_COOKIE);
   // Invoices made on /create-invoice before logging in: only someone who may import can take them in.
   const claimGuest = !session.isDemo && !classroom && (role === 'owner' || role === 'admin');
+  // Never confirmed the signup address: a reminder with "send again", closable for a week. Demo and class accounts have no inbox to confirm.
+  const verifyEmail = !session.isDemo && !classroom && !session.emailVerified && Boolean(session.user.email) && !jar.has(VERIFY_BANNER_DISMISSED_COOKIE);
   const demoRole = DEMO_VIEW_ROLES.find((r) => r === role) ?? 'owner';
   // The Ctrl+K palette also drops create actions the member can't perform and switched-off modules.
   const paletteHidden = [...hidden];
@@ -193,6 +197,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
             ) : (
               <TrialBanner plan={access?.plan} />
             )}
+            {verifyEmail && <EmailVerifyBanner email={session.user.email!} />}
             {claimDemo && <DemoTransferClaim />}
             {claimGuest && <GuestInvoiceClaim />}
             {/* "Důvěrný režim": e-mails of encrypted documents waiting for a browser with the key to add the PDF. */}

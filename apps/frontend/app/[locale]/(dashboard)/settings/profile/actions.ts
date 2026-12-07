@@ -1,8 +1,7 @@
 'use server';
 
-import { createHash, randomBytes } from 'node:crypto';
 import bcrypt from 'bcryptjs';
-import { and, eq, gt, like, lt, ne } from 'drizzle-orm';
+import { and, eq, ne } from 'drizzle-orm';
 import { revalidatePath } from 'next/cache';
 import { cookies } from 'next/headers';
 import { auth, hashSessionToken, signOut } from '@/auth';
@@ -13,6 +12,7 @@ import { db } from '@/lib/db';
 import { sessions, users, verificationTokens } from '@/lib/auth-schema';
 import { emailLocaleOf, sendEmailChangeEmail } from '@/lib/email';
 import { SITE_URL } from '@/lib/site';
+import { EMAIL_CHANGE_PREFIX, EMAIL_VERIFY_PREFIX, issueUserToken, revokeUserTokens } from '@/lib/user-tokens';
 
 export type ProfileResult = { ok: true } | { ok: false; error: string; company?: string };
 
@@ -74,8 +74,6 @@ export async function changePassword(current: string, next: string): Promise<Pro
 
 const BACKEND_URL = (process.env.BACKEND_URL ?? 'http://localhost:3000').replace(/\/$/, '');
 const EMAIL_CHANGE_TTL_MS = 60 * 60 * 1000; // 1 hour, same as password reset
-const EMAIL_CHANGE_PREFIX = 'email-change:';
-
 
 /**
  * Change of sign-in email (idea from faktorio, MIT © Jiri Spac): sends a
@@ -99,15 +97,8 @@ export async function requestEmailChange(password: string, newEmailRaw: string, 
   const [taken] = await db.select({ id: users.id }).from(users).where(eq(users.email, newEmail)).limit(1);
   if (taken) return { ok: false, error: 'email_taken' };
 
-  await db.delete(verificationTokens).where(lt(verificationTokens.expires, new Date()));
   // Only the latest pending change per user is valid.
-  await db.delete(verificationTokens).where(like(verificationTokens.identifier, `${EMAIL_CHANGE_PREFIX}${userId}:%`));
-  const rawToken = randomBytes(32).toString('base64url');
-  await db.insert(verificationTokens).values({
-    identifier: `${EMAIL_CHANGE_PREFIX}${userId}:${newEmail}`,
-    token: createHash('sha256').update(rawToken, 'utf8').digest('hex'),
-    expires: new Date(Date.now() + EMAIL_CHANGE_TTL_MS)
-  });
+  const rawToken = await issueUserToken(EMAIL_CHANGE_PREFIX, userId, newEmail, EMAIL_CHANGE_TTL_MS);
 
   const lang = emailLocaleOf(locale);
   const confirmUrl = `${SITE_URL}/api/auth/confirm-email?token=${rawToken}&locale=${lang}`;
@@ -115,7 +106,7 @@ export async function requestEmailChange(password: string, newEmailRaw: string, 
     await sendEmailChangeEmail({ to: newEmail, confirmUrl, userId, validMinutes: EMAIL_CHANGE_TTL_MS / 60_000, locale: lang });
   } catch (error) {
     console.error('Failed to queue email change confirmation', error);
-    await db.delete(verificationTokens).where(like(verificationTokens.identifier, `${EMAIL_CHANGE_PREFIX}${userId}:%`));
+    await revokeUserTokens(EMAIL_CHANGE_PREFIX, userId);
     return { ok: false, error: 'send_failed' };
   }
   if (process.env.NODE_ENV !== 'production') {
@@ -157,7 +148,8 @@ export async function deleteAccount(password: string, confirmEmail: string): Pro
   }
   if (!res.ok) return { ok: false, error: 'delete_failed' };
 
-  await db.delete(verificationTokens).where(like(verificationTokens.identifier, `${EMAIL_CHANGE_PREFIX}${userId}:%`));
+  await revokeUserTokens(EMAIL_CHANGE_PREFIX, userId);
+  await revokeUserTokens(EMAIL_VERIFY_PREFIX, userId);
   await db.delete(verificationTokens).where(eq(verificationTokens.identifier, me.email));
   try {
     await signOut({ redirect: false });
