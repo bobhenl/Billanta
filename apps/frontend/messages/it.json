@@ -76,8 +76,8 @@
       "teamRoles": "Ruoli nel team"
     },
     "hero": {
-      "title": "Fatturazione per le imprese ceche e slovacche, senza scartoffie",
-      "subtitle": "Emetta fatture a voce tramite Telegram o WhatsApp, le esporti in ISDOC e abbia la certezza che tutto corrisponda al registro ARES e alle norme vigenti.",
+      "title": "Fatturazione online che tiene d’occhio anche i pagamenti",
+      "subtitle": "Una fattura in un minuto, anche a voce. I pagamenti dalla banca si abbinano da soli.",
       "cta": "Crea un account gratuito",
       "note": "Nessuna carta di credito richiesta. Oppure salti la registrazione: <write>compili una fattura</write> · <voice>la detti</voice>"
     },
@@ -115,8 +115,8 @@
         "description": "L'intera app e le Sue fatture funzionano in tre lingue fin dal primo giorno."
       },
       "qr": {
-        "title": "Un codice QR di pagamento su ogni fattura",
-        "description": "Ogni fattura riporta un codice QR secondo lo standard dell'Associazione bancaria ceca. Aggiunga il numero di conto o l'IBAN e il cliente non deve far altro che inquadrarlo e pagare."
+        "title": "Un codice QR di pagamento sulle fatture",
+        "description": "QR Platba per i conti cechi, PAY by square per quelli slovacchi e il codice EPC per i conti in euro con IBAN: il cliente scansiona e paga."
       },
       "bankSync": {
         "title": "I pagamenti da banca e PayPal si abbinano da soli",
@@ -266,8 +266,8 @@
       "navLabel": "Link del piè di pagina"
     },
     "seo": {
-      "title": "Billanta – fatturazione online per le imprese ceche e slovacche",
-      "description": "Emetta fatture con esportazione ISDOC, ricerca dei clienti in ARES e codice QR di pagamento. Detti una bozza con un messaggio vocale su Telegram o WhatsApp. Si inizia gratis."
+      "title": "Billanta – fatturazione online gratuita per freelance e piccole imprese",
+      "description": "Fatturazione online per freelance e piccole imprese. Una fattura in un minuto, anche a voce. I pagamenti bancari si abbinano da soli e i solleciti partono in automatico. Inizia gratis."
     },
     "faq": {
       "title": "Domande frequenti",
@@ -5101,58 +5101,59 @@
         "name": "Free",
         "tagline": "Per provare e per qualche fattura occasionale",
         "cta": "Inizia gratis",
-        "features": [
-          "10 documenti al mese inclusi",
-          "1 utente + commercialista",
-          "ISDOC, pagamento con QR, ricerca nei registri e VIES",
-          "5 crediti AI al mese",
-          "Monitoraggio della soglia IVA e scadenzario fiscale",
-          "Registrazione dei tempi e backup dei dati"
-        ]
+        "features": {
+          "docs": "10 documenti al mese inclusi",
+          "users": "1 utente + commercialista",
+          "isdoc": "ISDOC, pagamento con QR, ricerca nei registri e VIES",
+          "ai": "5 crediti AI al mese",
+          "czTax": "Monitoraggio della soglia IVA e scadenzario fiscale",
+          "timeBackups": "Registrazione dei tempi e backup dei dati",
+          "csv": "Esportazione CSV di fatture e spese"
+        }
       },
       "start": {
         "name": "Start",
         "tagline": "Per i freelance che fatturano con regolarità",
         "cta": "Scegli Start",
-        "features": [
-          "Documenti illimitati",
-          "Abbinamento dei pagamenti da banca e PayPal",
-          "Solleciti automatici",
-          "Fatture ricorrenti e portale clienti",
-          "Dati per l'imposta sul reddito",
-          "Esportazione per Pohoda e Money S3",
-          "API e webhook (1.000 richieste)",
-          "30 crediti AI al mese",
-          "Accesso gratuito per il commercialista",
-          "Fatture senza il piè di pagina Billanta"
-        ]
+        "features": {
+          "unlimited": "Documenti illimitati",
+          "bankPaypal": "Abbinamento dei pagamenti da banca e PayPal",
+          "reminders": "Solleciti automatici",
+          "recurringPortal": "Fatture ricorrenti e portale clienti",
+          "incomeTax": "Dati per l'imposta sul reddito",
+          "pohoda": "Esportazione per Pohoda e Money S3",
+          "api1k": "API e webhook (1.000 richieste)",
+          "ai30": "30 crediti AI al mese",
+          "accountantFree": "Accesso gratuito per il commercialista",
+          "noFooter": "Fatture senza il piè di pagina Billanta"
+        }
       },
       "plus": {
         "name": "Plus",
         "tagline": "L'AI fa gran parte del lavoro",
         "cta": "Scegli Plus",
-        "features": [
-          "Tutto ciò che include Start",
-          "150 crediti AI al mese",
-          "Dichiarazione IVA, comunicazione di controllo ed elenchi riepilogativi per CZ e SK",
-          "Pagamenti con carta sulle fatture",
-          "3 utenti + commercialista",
-          "API e webhook (10.000 richieste)",
-          "Assistenza prioritaria"
-        ]
+        "features": {
+          "allStart": "Tutto ciò che include Start",
+          "ai150": "150 crediti AI al mese",
+          "vatFilings": "Dichiarazione IVA, comunicazione di controllo ed elenchi riepilogativi per CZ e SK",
+          "cards": "Pagamenti con carta sulle fatture",
+          "users3": "3 utenti + commercialista",
+          "api10k": "API e webhook (10.000 richieste)",
+          "priority": "Assistenza prioritaria"
+        }
       },
       "business": {
         "name": "Business",
         "tagline": "Per team e più aziende",
         "cta": "Scegli Business",
-        "features": [
-          "Tutto ciò che include Plus",
-          "Reddito netto diviso fino a 10 soci",
-          "10 utenti con ruoli",
-          "500 crediti AI al mese",
-          "API e webhook (50.000 richieste)",
-          "Assistenza prioritaria"
-        ]
+        "features": {
+          "allPlus": "Tutto ciò che include Plus",
+          "netIncome": "Reddito netto diviso fino a 10 soci",
+          "users10": "10 utenti con ruoli",
+          "ai500": "500 crediti AI al mese",
+          "api50k": "API e webhook (50.000 richieste)",
+          "priority": "Assistenza prioritaria"
+        }
       }
     },
     "limitsNote": "Con Free emette 10 documenti al mese, le note di credito non contano. Può provare l'esportazione per Pohoda o Money S3 una volta al mese e i file IVA una volta sola.",
@@ -5174,7 +5175,7 @@
         "types": "Fatture, proforma, note di credito e preventivi",
         "isdoc": "ISDOC, pagamento con QR, ricerca nei registri e VIES",
         "currencies": "Valute estere con i cambi della banca centrale",
-        "languages": "Documenti in ceco, slovacco e inglese",
+        "languages": "Documenti in {count} lingue",
         "recurring": "Fatture ricorrenti",
         "reminders": "Solleciti per i pagamenti scaduti",
         "bank": "Abbinamento dei pagamenti bancari",
@@ -5200,7 +5201,10 @@
         "stripe": "Sincronizzazione dei pagamenti Stripe",
         "vatFilingsSk": "Dichiarazione IVA, comunicazione di controllo ed elenchi riepilogativi (SK)",
         "netIncome": "Reddito netto: soci nella ripartizione",
-        "webhooks": "Webhook"
+        "webhooks": "Webhook",
+        "packCalendar": "Scadenzario fiscale – {country}",
+        "returnSummary": "Riepilogo per la dichiarazione {form}",
+        "csvExport": "Esportazione CSV di fatture e spese"
       },
       "cell": {
         "docsFree": "10",
@@ -5243,7 +5247,8 @@
       "items": [
         {
           "q": "Billanta è gratuito?",
-          "a": "Sì. Il piano Free non ha limiti di tempo e non richiede una carta. Include 10 documenti al mese. Se Le servono di più, Start non ha limiti di documenti. ISDOC, pagamenti con QR e ricerca delle aziende nel registro ARES sono inclusi in tutti i piani."
+          "a": "Sì. Il piano Free non ha limiti di tempo e non richiede una carta. Include 10 documenti al mese. Se Le servono di più, Start non ha limiti di documenti. ISDOC, pagamenti con QR e ricerca delle aziende nel registro ARES sono inclusi in tutti i piani.",
+          "aOther": "Sì. Il piano Free non ha limiti di tempo e non richiede una carta. Include 10 documenti al mese. Se Le servono di più, Start non ha limiti di documenti."
         },
         {
           "q": "I prezzi includono l'IVA?",
@@ -5275,7 +5280,8 @@
         },
         {
           "q": "Posso aggiungere utenti o aziende senza un piano più grande?",
-          "a": "Sì. In Plus e Business un utente in più costa {extraUser} al mese, nei piani a pagamento un socio nella ripartizione del reddito netto {extraPartner}, e in qualsiasi piano 10 aziende in più {companySlots} al mese. Un componente si disdice quando vuoi."
+          "a": "Sì. In Plus e Business un utente in più costa {extraUser} al mese, nei piani a pagamento un socio nella ripartizione del reddito netto {extraPartner}, e in qualsiasi piano 10 aziende in più {companySlots} al mese. Un componente si disdice quando vuoi.",
+          "aOther": "Sì. In Plus e Business un utente in più costa {extraUser} al mese, e in qualsiasi piano 10 aziende in più {companySlots} al mese. Un componente si disdice quando vuoi."
         }
       ]
     },
@@ -5328,8 +5334,24 @@
           "name": "10 aziende in più",
           "body": "Crea 10 aziende in più come titolare."
         }
-      }
-    }
+      },
+      "currencyNote": "Pacchetti e componenti aggiuntivi hanno prezzi solo in euro e corone, quindi non si possono ancora aggiungere a un piano pagato in {currency}."
+    },
+    "standards": {
+      "ubl": "fattura elettronica UBL",
+      "xrechnung": "XRechnung",
+      "ksef": "file KSeF",
+      "epcQr": "codice QR di pagamento EPC",
+      "vies": "verifica della partita IVA in VIES"
+    },
+    "packTax": {
+      "calendar": "Scadenzario fiscale – {country}",
+      "calendarReturn": "Scadenzario fiscale e riepilogo {form} – {country}",
+      "return": "Riepilogo per la dichiarazione {form}"
+    },
+    "limitsNotePack": "Free copre 10 documenti al mese; le note di credito non contano.",
+    "notOnSale": "Per ora vendiamo i piani a pagamento solo alle aziende nell’UE. Free funziona ovunque, senza limiti di tempo.",
+    "countryLabel": "Paese della Sua azienda"
   },
   "cookies": {
     "banner": {

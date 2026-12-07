@@ -1,5 +1,5 @@
 import { BadRequestException } from "@nestjs/common";
-import type { IsdocInvoiceInput, UblOptions, XRechnungOptions } from "@faktur/cz-compliance";
+import { countryFeatures, type IsdocInvoiceInput, type UblOptions, type XRechnungOptions } from "@faktur/cz-compliance";
 import type * as schema from "../../drizzle/schema";
 import { tenantTaxCountry } from "../tenants/home-currency";
 
@@ -11,7 +11,7 @@ type TenantRow = typeof schema.tenants.$inferSelect;
  * receivers accept as EN 16931 as well.
  */
 export function assertXRechnungCountry(tenant: TenantRow): void {
-  if (tenantTaxCountry(tenant) !== "DE") throw new BadRequestException("xrechnung_de_only");
+  if (!countryFeatures(tenantTaxCountry(tenant)).xrechnung) throw new BadRequestException("xrechnung_de_only");
 }
 
 /**

@@ -76,8 +76,8 @@
       "teamRoles": "Role w zespole"
     },
     "hero": {
-      "title": "Fakturowanie dla czeskich i słowackich firm, bez papierologii",
-      "subtitle": "Wystawiaj faktury głosem przez Telegram lub WhatsApp, eksportuj je do ISDOC i miej pewność, że wszystko zgadza się z ARES i aktualnymi przepisami.",
+      "title": "Fakturowanie online, które pilnuje też płatności",
+      "subtitle": "Fakturę wystawisz w minutę, nawet głosem. Płatności z banku same się do niej dopasują.",
       "cta": "Załóż darmowe konto",
       "note": "Bez karty płatniczej. Albo pomiń rejestrację: <write>wypełnij fakturę</write> · <voice>podyktuj ją</voice>"
     },
@@ -115,8 +115,8 @@
         "description": "Cała aplikacja i Twoje faktury działają w trzech językach od pierwszego dnia."
       },
       "qr": {
-        "title": "Kod QR płatności na każdej fakturze",
-        "description": "Każda faktura zawiera kod QR w standardzie Czeskiego Stowarzyszenia Bankowego. Dodaj numer konta lub IBAN, a klient po prostu zeskanuje i zapłaci."
+        "title": "Kod QR do płatności na fakturach",
+        "description": "QR Platba dla kont czeskich, PAY by square dla słowackich i kod EPC dla kont w euro z IBAN: klient skanuje i płaci."
       },
       "bankSync": {
         "title": "Płatności z banku i PayPala parują się same",
@@ -266,8 +266,8 @@
       "navLabel": "Linki w stopce"
     },
     "seo": {
-      "title": "Billanta – fakturowanie online dla czeskich i słowackich firm",
-      "description": "Wystawiaj faktury z eksportem ISDOC, wyszukiwaniem klientów w ARES i kodem QR płatności. Podyktuj szkic jako wiadomość głosową przez Telegram lub WhatsApp. Start za darmo."
+      "title": "Billanta – darmowe fakturowanie online dla freelancerów i małych firm",
+      "description": "Fakturowanie online dla freelancerów i małych firm. Faktura w minutę, nawet głosem. Płatności z banku dopasowują się same, a przypomnienia wychodzą automatycznie. Zacznij za darmo."
     },
     "faq": {
       "title": "Najczęściej zadawane pytania",
@@ -5101,58 +5101,59 @@
         "name": "Free",
         "tagline": "Na próbę i do okazjonalnych faktur",
         "cta": "Zacznij za darmo",
-        "features": [
-          "10 dokumentów miesięcznie w cenie",
-          "1 użytkownik + księgowa",
-          "ISDOC, płatność QR, wyszukiwanie w rejestrze i VIES",
-          "5 kredytów AI miesięcznie",
-          "Śledzenie limitu VAT i kalendarz podatkowy",
-          "Ewidencja czasu pracy i kopie zapasowe danych"
-        ]
+        "features": {
+          "docs": "10 dokumentów miesięcznie w cenie",
+          "users": "1 użytkownik + księgowa",
+          "isdoc": "ISDOC, płatność QR, wyszukiwanie w rejestrze i VIES",
+          "ai": "5 kredytów AI miesięcznie",
+          "czTax": "Śledzenie limitu VAT i kalendarz podatkowy",
+          "timeBackups": "Ewidencja czasu pracy i kopie zapasowe danych",
+          "csv": "Eksport faktur i wydatków do CSV"
+        }
       },
       "start": {
         "name": "Start",
         "tagline": "Dla freelancerów, którzy fakturują regularnie",
         "cta": "Wybierz Start",
-        "features": [
-          "Nielimitowane dokumenty",
-          "Parowanie płatności z banku i PayPal",
-          "Automatyczne przypomnienia",
-          "Faktury cykliczne i portal klienta",
-          "Dane do podatku dochodowego",
-          "Eksport do Pohoda i Money S3",
-          "API i webhooki (1000 zapytań)",
-          "30 kredytów AI miesięcznie",
-          "Bezpłatny dostęp dla księgowej",
-          "Faktury bez stopki Billanta"
-        ]
+        "features": {
+          "unlimited": "Nielimitowane dokumenty",
+          "bankPaypal": "Parowanie płatności z banku i PayPal",
+          "reminders": "Automatyczne przypomnienia",
+          "recurringPortal": "Faktury cykliczne i portal klienta",
+          "incomeTax": "Dane do podatku dochodowego",
+          "pohoda": "Eksport do Pohoda i Money S3",
+          "api1k": "API i webhooki (1000 zapytań)",
+          "ai30": "30 kredytów AI miesięcznie",
+          "accountantFree": "Bezpłatny dostęp dla księgowej",
+          "noFooter": "Faktury bez stopki Billanta"
+        }
       },
       "plus": {
         "name": "Plus",
         "tagline": "Większość pracy wykona AI",
         "cta": "Wybierz Plus",
-        "features": [
-          "Wszystko z planu Start",
-          "150 kredytów AI miesięcznie",
-          "Deklaracja VAT, informacja kontrolna i podsumowująca dla CZ i SK",
-          "Płatności kartą na fakturach",
-          "3 użytkowników + księgowa",
-          "API i webhooki (10 000 zapytań)",
-          "Wsparcie priorytetowe"
-        ]
+        "features": {
+          "allStart": "Wszystko z planu Start",
+          "ai150": "150 kredytów AI miesięcznie",
+          "vatFilings": "Deklaracja VAT, informacja kontrolna i podsumowująca dla CZ i SK",
+          "cards": "Płatności kartą na fakturach",
+          "users3": "3 użytkowników + księgowa",
+          "api10k": "API i webhooki (10 000 zapytań)",
+          "priority": "Wsparcie priorytetowe"
+        }
       },
       "business": {
         "name": "Business",
         "tagline": "Dla zespołów i kilku firm",
         "cta": "Wybierz Business",
-        "features": [
-          "Wszystko z planu Plus",
-          "Podział dochodu netto nawet między 10 wspólników",
-          "10 użytkowników z rolami",
-          "500 kredytów AI miesięcznie",
-          "API i webhooki (50 000 zapytań)",
-          "Wsparcie priorytetowe"
-        ]
+        "features": {
+          "allPlus": "Wszystko z planu Plus",
+          "netIncome": "Podział dochodu netto nawet między 10 wspólników",
+          "users10": "10 użytkowników z rolami",
+          "ai500": "500 kredytów AI miesięcznie",
+          "api50k": "API i webhooki (50 000 zapytań)",
+          "priority": "Wsparcie priorytetowe"
+        }
       }
     },
     "limitsNote": "W planie Free wystawisz 10 dokumentów miesięcznie, korekty się nie liczą. Eksport do Pohody lub Money S3 wypróbujesz raz w miesiącu, a pliki VAT raz.",
@@ -5174,7 +5175,7 @@
         "types": "Faktury, proformy, korekty i oferty",
         "isdoc": "ISDOC, płatność QR, wyszukiwanie w rejestrze i VIES",
         "currencies": "Obce waluty po kursach banku centralnego",
-        "languages": "Dokumenty po czesku, słowacku i angielsku",
+        "languages": "Dokumenty w {count} językach",
         "recurring": "Faktury cykliczne",
         "reminders": "Przypomnienia o zaległościach",
         "bank": "Parowanie płatności z banku",
@@ -5200,7 +5201,10 @@
         "stripe": "Synchronizacja płatności ze Stripe",
         "vatFilingsSk": "Deklaracja VAT, informacja kontrolna i podsumowująca (SK)",
         "netIncome": "Dochód netto: wspólnicy w podziale",
-        "webhooks": "Webhooki"
+        "webhooks": "Webhooki",
+        "packCalendar": "Kalendarz podatkowy – {country}",
+        "returnSummary": "Podsumowanie do deklaracji {form}",
+        "csvExport": "Eksport faktur i wydatków do CSV"
       },
       "cell": {
         "docsFree": "10",
@@ -5243,7 +5247,8 @@
       "items": [
         {
           "q": "Czy Billanta jest darmowa?",
-          "a": "Tak. Plan Free nie ma limitu czasu i nie wymaga karty. Obejmuje 10 dokumentów miesięcznie. Jeśli potrzebujesz więcej, Start nie ma limitu dokumentów. ISDOC, płatności QR i wyszukiwanie firm w rejestrze ARES są w każdym planie."
+          "a": "Tak. Plan Free nie ma limitu czasu i nie wymaga karty. Obejmuje 10 dokumentów miesięcznie. Jeśli potrzebujesz więcej, Start nie ma limitu dokumentów. ISDOC, płatności QR i wyszukiwanie firm w rejestrze ARES są w każdym planie.",
+          "aOther": "Tak. Plan Free nie ma limitu czasu i nie wymaga karty. Obejmuje 10 dokumentów miesięcznie. Jeśli potrzebujesz więcej, Start nie ma limitu dokumentów."
         },
         {
           "q": "Czy ceny zawierają VAT?",
@@ -5275,7 +5280,8 @@
         },
         {
           "q": "Czy mogę dodać użytkowników lub firmy bez wyższego planu?",
-          "a": "Tak. W planach Plus i Business dodatkowy użytkownik kosztuje {extraUser} miesięcznie, w płatnych planach wspólnik w podziale dochodu netto {extraPartner}, a w każdym planie 10 kolejnych firm {companySlots} miesięcznie. Dodatek anulujesz w każdej chwili."
+          "a": "Tak. W planach Plus i Business dodatkowy użytkownik kosztuje {extraUser} miesięcznie, w płatnych planach wspólnik w podziale dochodu netto {extraPartner}, a w każdym planie 10 kolejnych firm {companySlots} miesięcznie. Dodatek anulujesz w każdej chwili.",
+          "aOther": "Tak. W planach Plus i Business dodatkowy użytkownik kosztuje {extraUser} miesięcznie, a w każdym planie 10 kolejnych firm {companySlots} miesięcznie. Dodatek anulujesz w każdej chwili."
         }
       ]
     },
@@ -5328,8 +5334,24 @@
           "name": "10 dodatkowych firm",
           "body": "Jako właściciel założysz 10 firm więcej."
         }
-      }
-    }
+      },
+      "currencyNote": "Pakiety i dodatki mają ceny tylko w euro i koronach, więc do planu płatnego w {currency} nie da się ich jeszcze dodać."
+    },
+    "standards": {
+      "ubl": "e-faktura UBL",
+      "xrechnung": "XRechnung",
+      "ksef": "plik KSeF",
+      "epcQr": "kod QR płatności EPC",
+      "vies": "weryfikacja NIP UE w VIES"
+    },
+    "packTax": {
+      "calendar": "Kalendarz podatkowy – {country}",
+      "calendarReturn": "Kalendarz podatkowy i podsumowanie {form} – {country}",
+      "return": "Podsumowanie do deklaracji {form}"
+    },
+    "limitsNotePack": "Plan Free obejmuje 10 dokumentów miesięcznie, faktury korygujące się nie liczą.",
+    "notOnSale": "Płatne plany sprzedajemy na razie tylko firmom w UE. Free działa wszędzie i bez limitu czasu.",
+    "countryLabel": "Kraj Twojej firmy"
   },
   "cookies": {
     "banner": {

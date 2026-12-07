@@ -463,10 +463,10 @@ Billanta builds the file (Italy, Romania).
 
 `apps/backend/src/billing/plan-currencies.ts` (and the frontend copy
 `apps/frontend/lib/plan-currencies.ts`) hold **proposed, unapproved** prices
-for PLN, HUF, RON, GBP, CHF, SEK, NOK, DKK and USD. They are derived from the
-EUR prices at fixed reference rates and moved to local price points; a spec
-keeps them within 10 % of EUR and the two copies equal. Nothing shows them
-until the flag is on.
+for PLN, HUF, RON, GBP, CHF, SEK, NOK, DKK, USD, AUD, NZD, CAD and SGD. They
+are derived from the EUR prices at fixed reference rates and moved to local
+price points; a spec keeps them within 10 % of EUR and the two copies equal.
+Nothing shows them until the flag is on.
 
 Card checkout is ready for them: with `PLAN_EXTRA_CURRENCIES=1` (backend)
 and `NEXT_PUBLIC_PLAN_EXTRA_CURRENCIES=1` (frontend build) the billing panel

@@ -187,6 +187,8 @@ export interface CountryFeatures {
   domesticReverseChargeCodes: boolean;
   /** Poland only: the KSeF FA(3) file the company uploads itself (generateKsefFa3Xml). */
   ksefFile: boolean;
+  /** Germany only: the XRechnung 3.0 variant of the UBL (generateXRechnungXml). */
+  xrechnung: boolean;
 }
 
 export function countryFeatures(code: string | null | undefined): CountryFeatures {
@@ -207,6 +209,7 @@ export function countryFeatures(code: string | null | undefined): CountryFeature
     packReturnSummary: !legacy && countryPack(upper)?.returnSummary != null,
     domesticReverseChargeCodes: cz,
     ksefFile: upper === 'PL',
+    xrechnung: upper === 'DE',
   };
 }
 

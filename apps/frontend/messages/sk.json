@@ -116,7 +116,7 @@
       },
       "qr": {
         "title": "QR platba na každej faktúre",
-        "description": "QR kód podľa štandardu Českej bankovej asociácie, odberateľ ho len naskenuje a zaplatí."
+        "description": "QR kód PAY by square (pri českom účte QR Platba), odberateľ ho len naskenuje a zaplatí."
       },
       "bankSync": {
         "title": "Platby z banky a PayPalu sa spárujú samy",
@@ -5101,58 +5101,59 @@
         "name": "Zadarmo",
         "tagline": "Na vyskúšanie a občasné faktúry",
         "cta": "Začať zadarmo",
-        "features": [
-          "10 dokladov mesačne v cene",
-          "1 používateľ + účtovník",
-          "ISDOC, QR platba, registre a VIES",
-          "5 AI kreditov mesačne",
-          "Sledovanie limitu DPH a daňový kalendár",
-          "Evidencia času a zálohy dát"
-        ]
+        "features": {
+          "docs": "10 dokladov mesačne v cene",
+          "users": "1 používateľ + účtovník",
+          "isdoc": "ISDOC, QR platba, registre a VIES",
+          "ai": "5 AI kreditov mesačne",
+          "czTax": "Sledovanie limitu DPH a daňový kalendár",
+          "timeBackups": "Evidencia času a zálohy dát",
+          "csv": "Export faktúr a výdavkov do CSV"
+        }
       },
       "start": {
         "name": "Start",
         "tagline": "Pre živnostníkov, ktorí fakturujú pravidelne",
         "cta": "Vybrať Start",
-        "features": [
-          "Neobmedzene dokladov",
-          "Párovanie platieb z banky a PayPalu",
-          "Automatické upomienky",
-          "Opakované faktúry a klientský portál",
-          "Podklady k dani z príjmov",
-          "Export pre Pohodu a Money S3",
-          "API a webhooky (1 000 požiadaviek)",
-          "30 AI kreditov mesačne",
-          "Prístup pre účtovníka zdarma",
-          "Faktúry bez pätičky Billanty"
-        ]
+        "features": {
+          "unlimited": "Neobmedzene dokladov",
+          "bankPaypal": "Párovanie platieb z banky a PayPalu",
+          "reminders": "Automatické upomienky",
+          "recurringPortal": "Opakované faktúry a klientský portál",
+          "incomeTax": "Podklady k dani z príjmov",
+          "pohoda": "Export pre Pohodu a Money S3",
+          "api1k": "API a webhooky (1 000 požiadaviek)",
+          "ai30": "30 AI kreditov mesačne",
+          "accountantFree": "Prístup pre účtovníka zdarma",
+          "noFooter": "Faktúry bez pätičky Billanty"
+        }
       },
       "plus": {
         "name": "Plus",
         "tagline": "AI urobí väčšinu práce za vás",
         "cta": "Vybrať Plus",
-        "features": [
-          "Všetko zo Startu",
-          "150 AI kreditov mesačne",
-          "Priznanie k DPH, kontrolný a súhrnný výkaz za SK aj CZ",
-          "Platby kartou na faktúre",
-          "3 používatelia + účtovník",
-          "API a webhooky (10 000 požiadaviek)",
-          "Prednostná podpora"
-        ]
+        "features": {
+          "allStart": "Všetko zo Startu",
+          "ai150": "150 AI kreditov mesačne",
+          "vatFilings": "Priznanie k DPH, kontrolný a súhrnný výkaz za SK aj CZ",
+          "cards": "Platby kartou na faktúre",
+          "users3": "3 používatelia + účtovník",
+          "api10k": "API a webhooky (10 000 požiadaviek)",
+          "priority": "Prednostná podpora"
+        }
       },
       "business": {
         "name": "Firma",
         "tagline": "Pre tímy a viac firiem",
         "cta": "Vybrať Firmu",
-        "features": [
-          "Všetko z Plus",
-          "Rozdelenie čistého príjmu až medzi 10 spoločníkov",
-          "10 používateľov s rolami",
-          "500 AI kreditov mesačne",
-          "API a webhooky (50 000 požiadaviek)",
-          "Prednostná podpora"
-        ]
+        "features": {
+          "allPlus": "Všetko z Plus",
+          "netIncome": "Rozdelenie čistého príjmu až medzi 10 spoločníkov",
+          "users10": "10 používateľov s rolami",
+          "ai500": "500 AI kreditov mesačne",
+          "api50k": "API a webhooky (50 000 požiadaviek)",
+          "priority": "Prednostná podpora"
+        }
       }
     },
     "limitsNote": "Na tarife Zadarmo vystavíte 10 dokladov mesačne, dobropisy sa nerátajú. Export pre Pohodu alebo Money S3 si vyskúšate raz mesačne a súbory pre DPH raz za celý čas.",
@@ -5174,7 +5175,7 @@
         "types": "Faktúry, zálohové faktúry, dobropisy a ponuky",
         "isdoc": "ISDOC, QR platba, registre a VIES",
         "currencies": "Cudzie meny s kurzom",
-        "languages": "Doklady slovensky, česky a anglicky",
+        "languages": "Doklady v {count} jazykoch",
         "recurring": "Opakované faktúry",
         "reminders": "Upomienky po splatnosti",
         "bank": "Párovanie platieb z banky",
@@ -5200,7 +5201,10 @@
         "stripe": "Synchronizácia platieb zo Stripe",
         "vatFilingsSk": "Priznanie k DPH, kontrolný a súhrnný výkaz (SK)",
         "netIncome": "Čistý príjem: spoločníci vo výpočte",
-        "webhooks": "Webhooky"
+        "webhooks": "Webhooky",
+        "packCalendar": "Daňový kalendár – {country}",
+        "returnSummary": "Súhrn pre priznanie {form}",
+        "csvExport": "Export faktúr a výdavkov do CSV"
       },
       "cell": {
         "docsFree": "10",
@@ -5243,7 +5247,8 @@
       "items": [
         {
           "q": "Je Billanta zadarmo?",
-          "a": "Áno. Tarif Zadarmo nemá časové obmedzenie a nepotrebuje platobnú kartu. Zahŕňa 10 dokladov mesačne. Keď ich potrebujete viac, Start má doklady bez obmedzenia. ISDOC, QR platba a vyhľadanie firiem v registroch sú vo všetkých tarifoch."
+          "a": "Áno. Tarif Zadarmo nemá časové obmedzenie a nepotrebuje platobnú kartu. Zahŕňa 10 dokladov mesačne. Keď ich potrebujete viac, Start má doklady bez obmedzenia. ISDOC, QR platba a vyhľadanie firiem v registroch sú vo všetkých tarifoch.",
+          "aOther": "Áno. Tarif Zadarmo nemá časové obmedzenie a nepotrebuje platobnú kartu. Zahŕňa 10 dokladov mesačne. Keď ich potrebujete viac, Start má doklady bez obmedzenia."
         },
         {
           "q": "Sú ceny vrátane DPH?",
@@ -5275,7 +5280,8 @@
         },
         {
           "q": "Môžem pridať používateľov alebo firmy bez vyššieho tarifu?",
-          "a": "Áno. Na tarifoch Plus a Firma si prikúpite používateľa za {extraUser} mesačne, na platených tarifoch spoločníka do rozdelenia čistého príjmu za {extraPartner} a na každom tarife 10 ďalších firiem za {companySlots} mesačne. Doplnok kedykoľvek zrušíte."
+          "a": "Áno. Na tarifoch Plus a Firma si prikúpite používateľa za {extraUser} mesačne, na platených tarifoch spoločníka do rozdelenia čistého príjmu za {extraPartner} a na každom tarife 10 ďalších firiem za {companySlots} mesačne. Doplnok kedykoľvek zrušíte.",
+          "aOther": "Áno. Na tarifoch Plus a Firma si prikúpite používateľa za {extraUser} mesačne a na každom tarife 10 ďalších firiem za {companySlots} mesačne. Doplnok kedykoľvek zrušíte."
         }
       ]
     },
@@ -5328,8 +5334,24 @@
           "name": "10 firiem navyše",
           "body": "Ako vlastník založíte o 10 firiem viac."
         }
-      }
-    }
+      },
+      "currencyNote": "Balíčky a doplnky majú ceny len v eurách a korunách, k tarifu platenému v {currency} sa zatiaľ pridať nedajú."
+    },
+    "standards": {
+      "ubl": "e-faktúra UBL",
+      "xrechnung": "XRechnung",
+      "ksef": "súbor pre KSeF",
+      "epcQr": "QR platba EPC",
+      "vies": "overenie IČ DPH vo VIES"
+    },
+    "packTax": {
+      "calendar": "Daňový kalendár – {country}",
+      "calendarReturn": "Daňový kalendár a súhrn pre {form} – {country}",
+      "return": "Súhrn pre priznanie {form}"
+    },
+    "limitsNotePack": "Zadarmo pokryje 10 dokladov mesačne, dobropisy sa nepočítajú.",
+    "notOnSale": "Platené tarify zatiaľ predávame len firmám v EÚ. Zadarmo funguje všade a bez časového obmedzenia.",
+    "countryLabel": "Krajina vašej firmy"
   },
   "cookies": {
     "banner": {

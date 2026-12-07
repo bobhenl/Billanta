@@ -15,13 +15,28 @@ export type AddonsCopy = {
   packs: AddonItemCopy[];
   recurring: AddonItemCopy[];
   notes: string[];
+  /** Contains `{currency}`: why the add-ons are in euro next to plans in another currency. */
+  currencyNote: string;
 };
 
 /**
  * Packs and recurring add-ons under the plan table, in the currency the
- * switch above the cards shows. Bought in the app; this only lists them.
+ * switch above the cards shows, or in euro when the plans are in a currency
+ * the add-ons have no price in yet (`note` says so). `copy` comes already
+ * filtered to the add-ons the picked country gets. Bought in the app; this
+ * only lists them.
  */
-export function PricingAddons({ copy, currency, money }: { copy: AddonsCopy; currency: PlanCurrency; money: (value: number) => string }) {
+export function PricingAddons({
+  copy,
+  currency,
+  money,
+  note
+}: {
+  copy: AddonsCopy;
+  currency: PlanCurrency;
+  money: (value: number) => string;
+  note?: string;
+}) {
   const card = (item: AddonItemCopy, price: number, recurring: boolean) => (
     <li key={item.key} className="flex flex-col rounded-2xl border border-border bg-card p-4">
       <h4 className="font-bold">{item.name}</h4>
@@ -60,8 +75,8 @@ export function PricingAddons({ copy, currency, money }: { copy: AddonsCopy; cur
       </ul>
 
       <ul className="mt-4 max-w-3xl space-y-1 text-sm text-muted-foreground">
-        {copy.notes.map((note) => (
-          <li key={note}>{note}</li>
+        {[...(note ? [note] : []), ...copy.notes].map((line) => (
+          <li key={line}>{line}</li>
         ))}
       </ul>
     </section>

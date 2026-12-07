@@ -76,8 +76,8 @@
       "teamRoles": "Funções da equipa"
     },
     "hero": {
-      "title": "Faturação para empresas checas e eslovacas, sem papelada",
-      "subtitle": "Emita faturas por voz no Telegram ou no WhatsApp, exporte-as para ISDOC e tenha a certeza de que tudo bate certo com o registo ARES e a legislação em vigor.",
+      "title": "Faturação online que também vigia os pagamentos",
+      "subtitle": "Uma fatura num minuto, até por voz. Os pagamentos do banco associam-se a ela sozinhos.",
       "cta": "Criar conta gratuita",
       "note": "Sem cartão de crédito. Ou dispense o registo: <write>preencha uma fatura</write> · <voice>dite uma</voice>"
     },
@@ -115,8 +115,8 @@
         "description": "Toda a aplicação e as suas faturas funcionam em três línguas desde o primeiro dia."
       },
       "qr": {
-        "title": "Um código QR de pagamento em cada fatura",
-        "description": "Cada fatura inclui um código QR segundo a norma da Associação Bancária Checa. Indique o número de conta ou o IBAN e o cliente só tem de ler o código e pagar."
+        "title": "Um código QR de pagamento nas faturas",
+        "description": "QR Platba para contas checas, PAY by square para as eslovacas e o código EPC para contas em euros com IBAN: o cliente lê e paga."
       },
       "bankSync": {
         "title": "Pagamentos bancários e PayPal conciliados automaticamente",
@@ -266,8 +266,8 @@
       "navLabel": "Links do rodapé"
     },
     "seo": {
-      "title": "Billanta – faturação online para empresas checas e eslovacas",
-      "description": "Emita faturas com exportação ISDOC, pesquisa de clientes no ARES e código QR de pagamento. Dite um rascunho por mensagem de voz no Telegram ou no WhatsApp. Comece grátis."
+      "title": "Billanta – faturação online grátis para freelancers e pequenas empresas",
+      "description": "Faturação online para freelancers e pequenas empresas. Uma fatura num minuto, até por voz. Os pagamentos bancários associam-se sozinhos e os lembretes saem automaticamente. Comece grátis."
     },
     "faq": {
       "title": "Perguntas frequentes",
@@ -5101,58 +5101,59 @@
         "name": "Grátis",
         "tagline": "Para experimentar e para uma fatura de vez em quando",
         "cta": "Começar grátis",
-        "features": [
-          "10 documentos por mês incluídos",
-          "1 utilizador + contabilista",
-          "ISDOC, pagamento por QR, consulta de registos e VIES",
-          "5 créditos de IA por mês",
-          "Controlo do limiar de IVA e calendário fiscal",
-          "Registo de horas e cópias de segurança"
-        ]
+        "features": {
+          "docs": "10 documentos por mês incluídos",
+          "users": "1 utilizador + contabilista",
+          "isdoc": "ISDOC, pagamento por QR, consulta de registos e VIES",
+          "ai": "5 créditos de IA por mês",
+          "czTax": "Controlo do limiar de IVA e calendário fiscal",
+          "timeBackups": "Registo de horas e cópias de segurança",
+          "csv": "Exportação CSV de faturas e despesas"
+        }
       },
       "start": {
         "name": "Start",
         "tagline": "Para trabalhadores independentes que faturam com regularidade",
         "cta": "Escolher Start",
-        "features": [
-          "Documentos ilimitados",
-          "Correspondência de pagamentos bancários e PayPal",
-          "Lembretes automáticos",
-          "Faturas recorrentes e portal do cliente",
-          "Valores para o imposto sobre o rendimento",
-          "Exportação para Pohoda e Money S3",
-          "API e webhooks (1000 pedidos)",
-          "30 créditos de IA por mês",
-          "Acesso gratuito para o contabilista",
-          "Faturas sem o rodapé da Billanta"
-        ]
+        "features": {
+          "unlimited": "Documentos ilimitados",
+          "bankPaypal": "Correspondência de pagamentos bancários e PayPal",
+          "reminders": "Lembretes automáticos",
+          "recurringPortal": "Faturas recorrentes e portal do cliente",
+          "incomeTax": "Valores para o imposto sobre o rendimento",
+          "pohoda": "Exportação para Pohoda e Money S3",
+          "api1k": "API e webhooks (1000 pedidos)",
+          "ai30": "30 créditos de IA por mês",
+          "accountantFree": "Acesso gratuito para o contabilista",
+          "noFooter": "Faturas sem o rodapé da Billanta"
+        }
       },
       "plus": {
         "name": "Plus",
         "tagline": "A IA faz a maior parte do trabalho",
         "cta": "Escolher Plus",
-        "features": [
-          "Tudo o que o Start inclui",
-          "150 créditos de IA por mês",
-          "Declaração de IVA, de controlo e recapitulativa para CZ e SK",
-          "Pagamentos com cartão nas faturas",
-          "3 utilizadores + contabilista",
-          "API e webhooks (10 000 pedidos)",
-          "Suporte prioritário"
-        ]
+        "features": {
+          "allStart": "Tudo o que o Start inclui",
+          "ai150": "150 créditos de IA por mês",
+          "vatFilings": "Declaração de IVA, de controlo e recapitulativa para CZ e SK",
+          "cards": "Pagamentos com cartão nas faturas",
+          "users3": "3 utilizadores + contabilista",
+          "api10k": "API e webhooks (10 000 pedidos)",
+          "priority": "Suporte prioritário"
+        }
       },
       "business": {
         "name": "Business",
         "tagline": "Para equipas e várias empresas",
         "cta": "Escolher Business",
-        "features": [
-          "Tudo o que o Plus inclui",
-          "Rendimento líquido dividido por até 10 sócios",
-          "10 utilizadores com funções",
-          "500 créditos de IA por mês",
-          "API e webhooks (50 000 pedidos)",
-          "Suporte prioritário"
-        ]
+        "features": {
+          "allPlus": "Tudo o que o Plus inclui",
+          "netIncome": "Rendimento líquido dividido por até 10 sócios",
+          "users10": "10 utilizadores com funções",
+          "ai500": "500 créditos de IA por mês",
+          "api50k": "API e webhooks (50 000 pedidos)",
+          "priority": "Suporte prioritário"
+        }
       }
     },
     "limitsNote": "No Grátis emite 10 documentos por mês; as notas de crédito não contam. Pode experimentar a exportação para Pohoda ou Money S3 uma vez por mês e os ficheiros de IVA uma vez.",
@@ -5174,7 +5175,7 @@
         "types": "Faturas, faturas pró-forma, notas de crédito e orçamentos",
         "isdoc": "ISDOC, pagamento por QR, consulta de registos e VIES",
         "currencies": "Moedas estrangeiras com câmbios do banco central",
-        "languages": "Documentos em checo, eslovaco e inglês",
+        "languages": "Documentos em {count} línguas",
         "recurring": "Faturas recorrentes",
         "reminders": "Lembretes de pagamentos em atraso",
         "bank": "Correspondência de pagamentos bancários",
@@ -5200,7 +5201,10 @@
         "stripe": "Sincronização de pagamentos Stripe",
         "vatFilingsSk": "Declaração de IVA, de controlo e recapitulativa (SK)",
         "netIncome": "Rendimento líquido: sócios na divisão",
-        "webhooks": "Webhooks"
+        "webhooks": "Webhooks",
+        "packCalendar": "Calendário fiscal – {country}",
+        "returnSummary": "Resumo para a declaração {form}",
+        "csvExport": "Exportação CSV de faturas e despesas"
       },
       "cell": {
         "docsFree": "10",
@@ -5243,7 +5247,8 @@
       "items": [
         {
           "q": "A Billanta é gratuita?",
-          "a": "Sim. O plano Grátis não tem limite de tempo e não precisa de cartão. Inclui 10 documentos por mês. Se precisar de mais, o Start não tem limite de documentos. ISDOC, pagamentos por QR e a consulta de empresas no registo ARES estão incluídos em todos os planos."
+          "a": "Sim. O plano Grátis não tem limite de tempo e não precisa de cartão. Inclui 10 documentos por mês. Se precisar de mais, o Start não tem limite de documentos. ISDOC, pagamentos por QR e a consulta de empresas no registo ARES estão incluídos em todos os planos.",
+          "aOther": "Sim. O plano Grátis não tem limite de tempo e não precisa de cartão. Inclui 10 documentos por mês. Se precisar de mais, o Start não tem limite de documentos."
         },
         {
           "q": "Os preços incluem IVA?",
@@ -5275,7 +5280,8 @@
         },
         {
           "q": "Posso adicionar utilizadores ou empresas sem um plano maior?",
-          "a": "Sim. No Plus e no Business um utilizador extra custa {extraUser} por mês, nos planos pagos um sócio na divisão do rendimento líquido {extraPartner}, e em qualquer plano 10 empresas extra {companySlots} por mês. Um extra cancela-se quando quiser."
+          "a": "Sim. No Plus e no Business um utilizador extra custa {extraUser} por mês, nos planos pagos um sócio na divisão do rendimento líquido {extraPartner}, e em qualquer plano 10 empresas extra {companySlots} por mês. Um extra cancela-se quando quiser.",
+          "aOther": "Sim. No Plus e no Business um utilizador extra custa {extraUser} por mês, e em qualquer plano 10 empresas extra {companySlots} por mês. Um extra cancela-se quando quiser."
         }
       ]
     },
@@ -5328,8 +5334,24 @@
           "name": "10 empresas extra",
           "body": "Crie mais 10 empresas como proprietário."
         }
-      }
-    }
+      },
+      "currencyNote": "Os pacotes e extras só têm preço em euros e coroas, por isso ainda não podem ser juntados a um plano pago em {currency}."
+    },
+    "standards": {
+      "ubl": "fatura eletrónica UBL",
+      "xrechnung": "XRechnung",
+      "ksef": "ficheiro KSeF",
+      "epcQr": "código QR de pagamento EPC",
+      "vies": "verificação do NIF de IVA no VIES"
+    },
+    "packTax": {
+      "calendar": "Calendário fiscal – {country}",
+      "calendarReturn": "Calendário fiscal e resumo {form} – {country}",
+      "return": "Resumo para a declaração {form}"
+    },
+    "limitsNotePack": "O Grátis cobre 10 documentos por mês; as notas de crédito não contam.",
+    "notOnSale": "Por agora vendemos planos pagos apenas a empresas na UE. O Grátis funciona em todo o lado, sem limite de tempo.",
+    "countryLabel": "País da sua empresa"
   },
   "cookies": {
     "banner": {
