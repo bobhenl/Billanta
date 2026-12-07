@@ -255,6 +255,19 @@ export const CRYPTO_COUNTRIES: readonly CryptoCountry[] = [
     ]
   },
   {
+    code: 'MT',
+    checked: '2026-12-07',
+    written: ['cs', 'sk', 'en'],
+    sources: [
+      {
+        title: 'MTCA: Guidelines on the income tax treatment of transactions or arrangements involving DLT assets (1 November 2018)',
+        url: 'https://mtca.gov.mt/docs/default-source/documents/guidelines--dlts-income-tax.pdf?sfvrsn=c74e28fc_1'
+      },
+      { title: 'MTCA: Tax guidelines', url: 'https://mtca.gov.mt/personal-tax/legal-and-technical/tax-guidelines' },
+      { title: 'MTCA: Tax return cycle', url: 'https://mtca.gov.mt/personal-tax/individual/tax-return-cycle' }
+    ]
+  },
+  {
     code: 'NZ',
     checked: '2026-12-07',
     written: ['cs', 'sk', 'en'],

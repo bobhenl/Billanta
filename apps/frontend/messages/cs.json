@@ -10901,6 +10901,38 @@
               "reporting": [
                 "Krypto uveďte v tržní hodnotě ke konci zdaňovacího období v kantonálním daňovém přiznání, spolu s příjmy z těžby, stakingu a airdropů. Sazby daně i daň z majetku se liší podle kantonu."
               ]
+            },
+            "MT": {
+              "summary": "Coiny mimo daň z kapitálových zisků; zisky z obchodování jako příjem",
+              "holdingShort": "Není stanovena",
+              "description": "Jak se daní kryptoměny na Maltě: coiny mimo daň z kapitálových zisků, zisky z obchodování a těžby jako příjem, finanční tokeny, tržní hodnoty a daňové přiznání.",
+              "lead": "Na Maltě se kryptoměna sloužící jako peníze („coin“) posuzuje jako cizí měna a nepodléhá dani z kapitálových zisků. Zisky z obchodování s kryptem, z těžby a z finančních tokenů se daní jako příjem.",
+              "regime": [
+                "Daňová správa (MTCA) dělí kryptoaktiva na coiny, finanční tokeny a užitkové tokeny. Coiny jsou krypto určené jako platební prostředek nebo uchovatel hodnoty, například bitcoin.",
+                "Coiny se daní stejně jako běžná měna a nespadají pod daň z kapitálových zisků. Zisky z podnikání ve směně coinů a coiny držené jako obchodní zásoba jsou běžný příjem.",
+                "Zisk z prodeje tokenů koupených za účelem dalšího prodeje se ziskem je zisk z obchodování. Zda jde o obchodování, se posuzuje obvyklými testy („badges of trade“) a podle okolností případu.",
+                "Prodej finančních tokenů, který není obchodováním, spadá pod daň z kapitálových zisků jen tehdy, když jde o cenné papíry podle článku 5 zákona o daních z příjmů. Užitkové a ostatní tokeny této dani nepodléhají.",
+                "Pro daňové účely se vždy použije tržní hodnota v den transakce: kurz stanovený maltským úřadem, pokud existuje, jinak průměrná cena na renomovaných burzách."
+              ],
+              "holding": [
+                "Pokyny žádnou dobu držby nestanoví. Rozhoduje, zda jde o obchodování, ne jak dlouho jste aktivum drželi."
+              ],
+              "small": [
+                "V oficiálních pokynech jsme nenašli žádnou částku osvobozenou od daně pro malé zisky z krypta."
+              ],
+              "swaps": [
+                "Pro směnu jednoho krypta za jiné pokyny zvláštní pravidlo nemají. Pro daňové účely se použije tržní hodnota v den směny."
+              ],
+              "mining": [
+                "Zisky z těžby kryptoměn v rámci běžné činnosti jsou příjem.",
+                "Výnosy z finančních tokenů, například platby podobné dividendám nebo úrokům, jsou příjem, ať jsou vyplaceny v kryptu, v jiné měně, nebo v naturáliích.",
+                "Mzda vyplacená v kryptu se daní jako každá jiná mzda.",
+                "Oficiální pokyny ke stakingu ani airdropům se nám ověřit nepodařilo."
+              ],
+              "reporting": [
+                "Zdanitelný příjem z krypta patří do ročního přiznání k dani z příjmů. Přiznání i daň jsou splatné do 30. června, přiznání podané online přes myTax do 31. července.",
+                "Platí běžná pravidla pro vedení záznamů. Hodnoty v kryptu je třeba přepočítat na měnu, ve které vedete účetnictví."
+              ]
             }
           }
         }

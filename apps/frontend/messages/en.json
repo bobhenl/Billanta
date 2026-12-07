@@ -10901,6 +10901,38 @@
               "reporting": [
                 "Declare your crypto at its market value at the end of the tax period in your cantonal tax return, together with income from mining, staking and airdrops. Tax rates and the wealth tax depend on your canton."
               ]
+            },
+            "MT": {
+              "summary": "Coins outside capital gains tax; trading profits taxed as income",
+              "holdingShort": "None set",
+              "description": "How crypto is taxed in Malta: coins outside capital gains tax, trading and mining profits taxed as income, financial tokens, market values and the tax return.",
+              "lead": "In Malta a cryptocurrency used as money (a \"coin\") is treated like a foreign currency and is outside capital gains tax. Profits from trading crypto, from mining and from financial tokens are taxed as income.",
+              "regime": [
+                "The tax administration (MTCA) sorts crypto-assets into coins, financial tokens and utility tokens. Coins are crypto designed as a means of payment or a store of value, such as bitcoin.",
+                "Coins are taxed like fiat currency and fall outside the tax on capital gains. Profits from a business of exchanging coins, and coins held as trading stock, are ordinary income.",
+                "Profits from selling tokens bought to resell at a profit are trading profits. Whether a sale is trading is decided by the usual \"badges of trade\" tests and the facts of each case.",
+                "A non-trading sale of financial tokens falls under capital gains tax only if the tokens count as securities under article 5 of the Income Tax Act. Utility tokens and other tokens are outside capital gains tax.",
+                "All values for tax purposes are market values on the day of the transaction: the rate set by the Maltese authority if there is one, otherwise the average price on reputable exchanges."
+              ],
+              "holding": [
+                "The guidelines set no holding period. What matters is whether a transaction is trading, not how long you held the asset."
+              ],
+              "small": [
+                "We could not find a tax-free amount for small crypto gains in the official guidelines."
+              ],
+              "swaps": [
+                "The guidelines have no separate rule for exchanging one crypto for another. Any value that matters for tax is the market value on the day of the exchange."
+              ],
+              "mining": [
+                "Gains from mining cryptocurrency on revenue account are income.",
+                "Returns on financial tokens, such as payments like dividends or interest, are income, whether paid in crypto, in another currency or in kind.",
+                "A salary paid in crypto is taxed like any other salary.",
+                "We could not verify official guidance on staking or airdrops."
+              ],
+              "reporting": [
+                "Taxable crypto income goes in the annual income tax return. The return and the tax are due by 30 June; a return filed online through myTax is due by 31 July.",
+                "The usual record-keeping rules apply. Values in crypto must be converted into the currency of your accounts."
+              ]
             }
           }
         }
