@@ -33,7 +33,7 @@ env:
   # Public GA4 measurement ID (not a secret); like Clarity, it waits for cookie consent.
   NEXT_PUBLIC_GA_ID: ${{ vars.NEXT_PUBLIC_GA_ID || 'G-LBRCNX2YFE' }}
   # Cloudflare Turnstile site key (public by design); empty leaves the widget out. The secret goes into the server .env.
-  NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '' }}
+  NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '0x4AAAAAAGk-ql7iMKZOjK4W' }}
 
 jobs:
   build:
