@@ -4,7 +4,8 @@ import { Check } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { DemoCta } from '@/components/demo/demo-cta';
-import { FEATURE_PAGES, featureDemo, getFeaturePage, relatedFeaturePages } from '@/lib/feature-pages';
+import { FEATURE_LINKS, FEATURE_PAGES, featureDemo, getFeaturePage, relatedFeaturePages, type FeatureLink } from '@/lib/feature-pages';
+import { getCalculator, getGuide, getReminder, getTemplate, isPublishedIn } from '@/lib/public-tools';
 import { jsonLd, publicPageMetadata } from '@/lib/seo';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 import { buttonClass } from '@/lib/ui-classes';
@@ -13,11 +14,53 @@ import { cn } from '@/lib/utils';
 /**
  * One landing page per real feature (see `lib/feature-pages.ts`). Unlike
  * `/invoicing`, every page here has its own copy: what it does, the steps,
- * and an FAQ mirrored 1:1 in FAQPage structured data (both read the same
+ * for some pages a longer write-up (`details`), and an FAQ mirrored 1:1 in FAQPage structured data (both read the same
  * message keys, so the markup always describes visible text).
  */
 type Params = { locale: string; slug: string };
 type Faq = { q: string; a: string };
+type Detail = { title: string; text: string[] };
+type ResolvedLink = { href: string; label: string };
+
+/**
+ * A hand-picked link as href + label, or null when the target is unknown or
+ * not published in this locale (a CZ-only calculator linked from an sk page
+ * would land on its noindex notice).
+ */
+async function resolveLink(link: FeatureLink, locale: string): Promise<ResolvedLink | null> {
+  switch (link.kind) {
+    case 'feature': {
+      const feature = getFeaturePage(link.slug);
+      if (!feature) return null;
+      const t = await getTranslations({ locale, namespace: 'featurePages' });
+      return { href: `/features/${feature.slug}`, label: t(`items.${feature.key}.name`) };
+    }
+    case 'calculator': {
+      const c = getCalculator(link.slug);
+      if (!c || !isPublishedIn(c, locale)) return null;
+      const t = await getTranslations({ locale, namespace: 'tools' });
+      return { href: `/calculators/${c.slug}`, label: t(`calculators.items.${c.key}.name`) };
+    }
+    case 'guide': {
+      const g = getGuide(link.slug);
+      if (!g || !isPublishedIn(g, locale)) return null;
+      const t = await getTranslations({ locale, namespace: 'tools' });
+      return { href: `/guides/${g.slug}`, label: t(`guides.items.${g.key}.name`) };
+    }
+    case 'template': {
+      const x = getTemplate(link.slug);
+      if (!x || !isPublishedIn(x, locale)) return null;
+      const t = await getTranslations({ locale, namespace: 'invoiceTemplates' });
+      return { href: `/invoice-templates/${x.slug}`, label: t(`items.${x.key}.name`) };
+    }
+    case 'reminder': {
+      const x = getReminder(link.slug);
+      if (!x || !isPublishedIn(x, locale)) return null;
+      const t = await getTranslations({ locale, namespace: 'paymentReminders' });
+      return { href: `/payment-reminder-templates/${x.slug}`, label: t(`items.${x.key}.name`) };
+    }
+  }
+}
 
 export function generateStaticParams() {
   return FEATURE_PAGES.map((f) => ({ slug: f.slug }));
@@ -52,6 +95,13 @@ export default async function FeaturePage({ params }: { params: Promise<Params> 
   const faq = t.raw(`${k}.faq`) as Faq[];
   const url = `${SITE_URL}/${locale}/features/${slug}`;
   const demo = featureDemo(feature.key);
+  // Only some pages have a longer write-up and hand-picked links; the rest keep the short layout.
+  const details = t.has(`${k}.details`) ? (t.raw(`${k}.details`) as Detail[]) : [];
+  const curated = FEATURE_LINKS[feature.key];
+  const links: ResolvedLink[] = curated
+    ? (await Promise.all(curated.map((l) => resolveLink(l, locale)))).filter((l): l is ResolvedLink => l !== null)
+    : relatedFeaturePages(slug).map((r) => ({ href: `/features/${r.slug}`, label: t(`items.${r.key}.name`) }));
+  const linksTitle = t(curated ? 'linksTitle' : 'relatedTitle');
 
   const structuredData = [
     {
@@ -113,6 +163,21 @@ export default async function FeaturePage({ params }: { params: Promise<Params> 
         </div>
       </div>
 
+      {details.length > 0 && (
+        <div className="mt-12 max-w-3xl space-y-8">
+          {details.map((d) => (
+            <div key={d.title}>
+              <h2 className="text-xl font-bold tracking-tight">{d.title}</h2>
+              {d.text.map((p) => (
+                <p key={p} className="mt-3 leading-relaxed text-muted-foreground">
+                  {p}
+                </p>
+              ))}
+            </div>
+          ))}
+        </div>
+      )}
+
       <div className="mt-10">
         <Link href="/signup" className={cn(buttonClass.primary, 'w-full px-6 py-3 sm:w-auto')}>
           {t('cta')}
@@ -133,13 +198,13 @@ export default async function FeaturePage({ params }: { params: Promise<Params> 
         </dl>
       </div>
 
-      <nav aria-label={t('relatedTitle')} className="mt-12 border-t border-border pt-8">
-        <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{t('relatedTitle')}</h2>
+      <nav aria-label={linksTitle} className="mt-12 border-t border-border pt-8">
+        <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">{linksTitle}</h2>
         <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
-          {relatedFeaturePages(slug).map((r) => (
-            <li key={r.slug}>
-              <Link href={`/features/${r.slug}`} className="text-sm font-medium underline-offset-4 hover:text-primary hover:underline">
-                {t(`items.${r.key}.name`)}
+          {links.map((l) => (
+            <li key={l.href}>
+              <Link href={l.href} className="text-sm font-medium underline-offset-4 hover:text-primary hover:underline">
+                {l.label}
               </Link>
             </li>
           ))}

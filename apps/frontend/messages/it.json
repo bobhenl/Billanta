@@ -6708,6 +6708,7 @@
     "stepsTitle": "Come funziona",
     "faqTitle": "Domande frequenti",
     "relatedTitle": "Altre funzionalità",
+    "linksTitle": "Funzioni, calcolatori e guide correlate",
     "cta": "Crea un account gratuito",
     "ctaNote": "Nessuna carta di credito. Tutte le funzionalità sono disponibili subito dopo la registrazione.",
     "more": "Scopri di più",
@@ -6745,11 +6746,11 @@
         "description": "Esporti le fatture in ISDOC, lo standard ceco di fatturazione elettronica che la maggior parte dei software contabili sa importare.",
         "lead": "ISDOC è il formato ceco della fattura elettronica. Il commercialista lo importa senza ridigitare nulla.",
         "points": [
-          "Export ISDOC di qualsiasi fattura con un clic",
-          "Include fornitore, cliente, righe, aliquote IVA e dati di pagamento",
-          "Utile per commercialisti, grandi clienti ed enti pubblici",
-          "Sono disponibili anche i download in PDF e CSV",
-          "File di fattura elettronica UBL 2.1 (Peppol BIS 3.0) per i clienti slovacchi; l’invio tramite Peppol per l’obbligo slovacco del 2027 è in preparazione"
+          "Download ISDOC 6.0.2 di qualsiasi fattura emessa",
+          "Include fornitore, cliente, voci, aliquote IVA e dati di pagamento",
+          "Si può allegare all’email della fattura",
+          "È disponibile anche il download del PDF",
+          "File di fattura elettronica UBL 2.1 (Peppol BIS 3.0), ad es. per clienti slovacchi"
         ],
         "steps": [
           "Emetta la fattura come al solito.",
@@ -6758,12 +6759,33 @@
         ],
         "faq": [
           {
-            "q": "Chi ha bisogno di ISDOC?",
-            "a": "Soprattutto commercialisti e aziende che importano le fatture in automatico. Alcuni enti pubblici e grandi imprese richiedono fatture elettroniche."
+            "q": "Chi ha bisogno dell’ISDOC?",
+            "a": "Soprattutto i commercialisti e le aziende che importano le fatture in automatico. Alcuni enti pubblici e grandi aziende richiedono fatture elettroniche."
           },
           {
-            "q": "ISDOC sostituisce il PDF?",
-            "a": "No, lo integra. Il cliente riceve comunque un PDF leggibile; ISDOC è pensato per le macchine."
+            "q": "L’ISDOC sostituisce il PDF?",
+            "a": "No, lo integra. Il tuo cliente riceve comunque un PDF leggibile; l’ISDOC è per le macchine."
+          }
+        ],
+        "details": [
+          {
+            "title": "Come ottieni il file",
+            "text": [
+              "Emetti la fattura, aprila e scegli ISDOC nel menu Altro. Il file viene creato dai dati attuali del documento emesso, nella versione 6.0.2 di ISDOC. Le bozze non hanno un file ISDOC, perché non sono ancora definitive.",
+              "Se il tuo cliente o il suo commercialista vuole l’ISDOC con ogni fattura, attiva l’allegato ISDOC in Impostazioni → Email ai clienti. Così ogni email di fattura contiene insieme il PDF e il file .isdoc."
+            ]
+          },
+          {
+            "title": "UBL e Peppol",
+            "text": [
+              "Oltre all’ISDOC puoi scaricare un file UBL 2.1 nel formato Peppol BIS 3.0 per fatture e note di credito. La Slovacchia prevede di rendere obbligatorie le fatture elettroniche strutturate dal 2027, e UBL è il formato usato lì. Prima del download, l’app può verificare se la fattura ha tutto ciò che serve a Peppol. Il file è un download; l’app non lo invia per te sulla rete Peppol."
+            ]
+          },
+          {
+            "title": "Chi può usarlo",
+            "text": [
+              "ISDOC è un formato ceco ed è offerto alle aziende ceche e slovacche; le aziende di altri paesi ricevono UBL. I download sono inclusi in tutti i piani. L’app non importa i file ISDOC che ricevi. Per vederne il contenuto, aprilo nel visualizzatore ISDOC gratuito, che lo verifica anche rispetto ai dati obbligatori della fattura."
+            ]
           }
         ]
       },
@@ -6800,24 +6822,40 @@
         "description": "Dopo la scadenza inviamo al cliente un cortese sollecito via email. Lei sceglie l’intervallo e il numero massimo di solleciti.",
         "lead": "Basta tenere traccia di chi non ha pagato. I solleciti partono da soli non appena una fattura è scaduta.",
         "points": [
-          "I solleciti per le fatture scadute vengono inviati via email automaticamente",
+          "I solleciti per le fatture scadute partono in automatico via email",
           "Intervallo tra i solleciti e numero massimo configurabili",
           "Ogni sollecito rimanda alla fattura con il suo pagamento QR",
-          "I solleciti si fermano appena la fattura viene pagata"
+          "I solleciti si fermano appena la fattura è pagata"
         ],
         "steps": [
-          "Attivi i solleciti nelle impostazioni delle fatture e scelga un intervallo.",
-          "Una fattura oltre la scadenza viene segnata come scaduta.",
-          "Il cliente riceve solleciti finché non paga o non si raggiunge il limite."
+          "I solleciti sono attivi di default; imposta l’intervallo e il massimo in Impostazioni → Fatture.",
+          "Una fattura che supera la data di scadenza viene segnata come scaduta.",
+          "Il tuo cliente riceve solleciti finché non paga o finché non si raggiunge il limite."
         ],
         "faq": [
           {
-            "q": "Con quale frequenza vengono inviati i solleciti?",
-            "a": "L’intervallo predefinito è di 7 giorni; può modificarlo, insieme al numero massimo, nelle impostazioni."
+            "q": "Ogni quanto vengono inviati i solleciti?",
+            "a": "Di default ogni 7 giorni, al massimo 3 volte. Puoi cambiare entrambe le cose in Impostazioni → Fatture."
           },
           {
-            "q": "Posso inviare un sollecito manualmente?",
-            "a": "Sì, può inviare un sollecito per una fattura scaduta in qualsiasi momento."
+            "q": "Posso inviare un sollecito a mano?",
+            "a": "Sì, dal dettaglio della fattura in qualsiasi momento, anche prima della scadenza e nel piano Free."
+          }
+        ],
+        "details": [
+          {
+            "title": "Quando parte un sollecito",
+            "text": [
+              "Una volta al giorno l’app cerca fatture e proforma emesse che hanno superato la data di scadenza e non sono ancora pagate per intero. Il primo sollecito parte alla prima esecuzione dopo la scadenza, i successivi dopo l’intervallo che hai impostato. Di default l’intervallo è di 7 giorni e il massimo è di 3 solleciti; puoi impostare l’intervallo da 1 a 60 giorni e il massimo da 1 a 10. I preventivi e le note di credito non ricevono mai solleciti, e nemmeno i clienti senza indirizzo email.",
+              "Ogni sollecito è nella lingua della fattura e indica l’importo residuo, la data di scadenza, il simbolo variabile e un codice QR di pagamento, con un link alla fattura online. Dal secondo sollecito in poi il tono è più deciso. Puoi riscrivere l’oggetto e il testo in Impostazioni → Email ai clienti, con variabili come {reminder_no} o {remaining}."
+            ]
+          },
+          {
+            "title": "Piani e solleciti manuali",
+            "text": [
+              "I solleciti automatici sono inclusi dal piano Start in su. In qualsiasi piano, anche Free, puoi inviare un sollecito a mano dal dettaglio della fattura, anche prima della scadenza. L’app ti avvisa delle fatture scadute e di ogni sollecito inviato.",
+              "I solleciti non aggiungono interessi di mora né penali e vengono inviati solo via email. Per una lettera formale, usa i modelli gratuiti di sollecito e di diffida di pagamento."
+            ]
           }
         ]
       },
@@ -6887,23 +6925,49 @@
         "lead": "È in giro e deve fatturare a qualcuno? Invii un messaggio vocale e la bozza La aspetterà nell’app.",
         "points": [
           "Messaggi vocali tramite un account Telegram collegato",
-          "L’IA riconosce cliente, voci, quantità e prezzi",
-          "Crea una bozza – nulla viene inviato senza la Sua revisione",
-          "Funziona in ceco e in slovacco"
+          "L’IA ricava il nome del cliente, le voci, le quantità e i prezzi",
+          "Crea una bozza – nulla viene emesso o inviato senza il tuo controllo",
+          "Pensato per il ceco e lo slovacco parlati"
         ],
         "steps": [
-          "Colleghi Telegram nelle impostazioni.",
-          "Dica a chi sta fatturando e per cosa.",
-          "Controlli la bozza nell’app e la emetta."
+          "Un titolare o un amministratore collega Telegram in Impostazioni → Telegram e WhatsApp.",
+          "Manda al bot un messaggio vocale: a chi fatturi e per cosa.",
+          "Apri la bozza in Fatture, controlla il cliente e le voci ed emettila."
         ],
         "faq": [
           {
-            "q": "Una fattura può partire senza la mia revisione?",
-            "a": "No. Un messaggio vocale crea sempre e solo una bozza che Lei conferma."
+            "q": "Una fattura può partire senza il mio controllo?",
+            "a": "No. Un messaggio vocale crea sempre e solo una bozza che confermi tu."
           },
           {
             "q": "Devo parlare in modo formale?",
-            "a": "No, va benissimo il linguaggio di tutti i giorni."
+            "a": "No, va bene parlare come al solito."
+          },
+          {
+            "q": "Un messaggio vocale consuma i miei crediti IA?",
+            "a": "No. I messaggi vocali inviati tramite Telegram non contano nei crediti IA mensili del tuo piano."
+          }
+        ],
+        "details": [
+          {
+            "title": "Cosa succede al tuo messaggio vocale",
+            "text": [
+              "Il bot scarica la registrazione, la trasforma in testo e ricava ciò che serve a una fattura: il nome del cliente, il suo numero identificativo aziendale se lo dici, le voci con quantità e prezzo unitario, l’aliquota IVA se la nomini, la valuta ed eventuali note. Quando dici un numero identificativo aziendale, l’app lo verifica nel registro ARES.",
+              "Il risultato è una bozza nel tuo elenco fatture, segnata da controllare e ancora senza numero. Se il numero identificativo non si trova nel registro, la bozza viene evidenziata perché tu la guardi con più attenzione. Scegli il cliente dai tuoi contatti, aggiungi la data di scadenza, controlla gli importi ed emetti la fattura con un clic."
+            ]
+          },
+          {
+            "title": "Collegamento e limiti",
+            "text": [
+              "Solo il titolare o un amministratore dell’azienda può collegare Telegram. L’app mostra un codice monouso valido per 30 minuti; il pulsante apre il bot con il codice già inserito. Collegalo da una chat privata. Un account Telegram appartiene a una sola azienda, ma più colleghi possono collegare ciascuno il proprio account alla stessa azienda.",
+              "Un messaggio vocale può durare fino a 10 minuti e ogni persona può inviare fino a 20 messaggi all’ora. I messaggi più lunghi vengono ignorati."
+            ]
+          },
+          {
+            "title": "Cosa non fa",
+            "text": [
+              "Il canale vocale non emette, non numera e non invia mai una fattura. L’emissione è sempre un clic di una persona nell’app. WhatsApp non è ancora collegato; oggi funziona solo Telegram. Il bot risponde in ceco. Se preferisci scrivere o incollare il testo dell’ordine, usa invece la compilazione della fattura con l’IA nel modulo della fattura."
+            ]
           }
         ]
       },
@@ -6914,23 +6978,46 @@
         "lead": "Le spese stanno accanto alle fatture. Le gestisca nella stessa app e veda il risultato reale della Sua attività.",
         "points": [
           "Fatture ricevute e spese con IVA",
-          "Categorie e ricerca",
-          "Export CSV per il commercialista",
-          "Entrate e spese a confronto nella bacheca"
+          "Legge una foto o un PDF della ricevuta e compila il modulo",
+          "Fino a 10 allegati per spesa",
+          "Categorie e filtri",
+          "Entrate e spese a confronto nella dashboard"
         ],
         "steps": [
-          "Aggiunga una spesa con fornitore, importo e data.",
-          "Rientra nei riepiloghi e nella stima delle imposte.",
-          "A fine periodo esporti tutto per il commercialista."
+          "Aggiungi una spesa oppure trascina una foto o un PDF della ricevuta.",
+          "Controlla fornitore, importo, IVA e data compilati, poi salva.",
+          "La spesa entra nei tuoi riepiloghi, nella stima delle imposte e nelle esportazioni."
         ],
         "faq": [
           {
             "q": "Le spese entrano nella dichiarazione IVA?",
-            "a": "Sì, le spese con IVA confluiscono negli export della dichiarazione IVA ceca e della comunicazione di controllo (kontrolní hlášení)."
+            "a": "Sì, le spese con IVA confluiscono nei file cechi e slovacchi della dichiarazione IVA e della dichiarazione di controllo."
           },
           {
             "q": "Posso esportare le spese?",
-            "a": "Sì, in CSV."
+            "a": "Sì, in CSV, e anche nei file Pohoda e Money S3 per il tuo commercialista."
+          }
+        ],
+        "details": [
+          {
+            "title": "Lettura delle ricevute",
+            "text": [
+              "Trascina una foto o un PDF nel modulo della nuova spesa. L’app cerca prima un codice QR sul documento. Se il codice QR contiene i dati della fattura, il modulo viene compilato da lì, senza IA. Altrimenti l’IA legge il file (JPEG, PNG, WebP, GIF o PDF fino a 10 MB) e compila fornitore, numero identificativo aziendale, partita IVA, numero del documento, simbolo variabile, date, totale, aliquota IVA, valuta e categoria. Non viene salvato nulla finché non controlli e fai clic su salva.",
+              "Ogni lettura con l’IA usa un credito IA. Free ha 5 crediti al mese, Start 30, Plus 150 e Business 500; se una lettura non riesce, il credito viene restituito. Con una tua chiave IA le letture non consumano crediti."
+            ]
+          },
+          {
+            "title": "Cosa contiene una spesa",
+            "text": [
+              "Fornitore, descrizione, importo con un’aliquota IVA, valuta, data, categoria, numero del documento, simbolo variabile, data di scadenza e se è pagata. Ci sono dieci categorie, come materiale, servizi, software, viaggi, carburante o affitto. Puoi allegare fino a 10 file da 5 MB ciascuno: PDF, immagini, CSV, TXT o XML. Per le aziende ceche una spesa può avere l’inversione contabile nazionale.",
+              "Un pagamento bancario in uscita non abbinato a nulla può diventare una spesa con un clic; l’app collega il pagamento e segna la spesa come pagata."
+            ]
+          },
+          {
+            "title": "Dove finiscono le spese",
+            "text": [
+              "Le spese compaiono nei riepiloghi della dashboard e nella stima delle imposte, nel CSV delle spese, nei file Pohoda e Money S3 come fatture ricevute e nei file IVA cechi e slovacchi. La registrazione delle spese è inclusa in tutti i piani. Un’aliquota IVA per spesa; una ricevuta con due aliquote richiede due spese. I file ISDOC ricevuti non vengono importati."
+            ]
           }
         ]
       },
@@ -6941,9 +7028,9 @@
         "lead": "I soggetti IVA cechi non ricopiano più i numeri nei moduli. Scarichi l’XML e lo carichi sul portale fiscale.",
         "points": [
           "Dichiarazione IVA (DPHDP3) in XML",
-          "Comunicazione di controllo (DPHKH1) con ogni documento",
+          "Dichiarazione di controllo (DPHKH1) con ogni documento",
           "Elenco riepilogativo (DPHSHV) per le cessioni UE",
-          "File accettati dal portale EPO e dalla casella dati (datová schránka)"
+          "Ogni file viene verificato con lo schema XML attuale dell’amministrazione finanziaria"
         ],
         "steps": [
           "Durante il periodo emetta le fatture e registri le spese.",
@@ -6952,12 +7039,34 @@
         ],
         "faq": [
           {
-            "q": "L’app presenta la dichiarazione al posto mio?",
-            "a": "No. Noi prepariamo il file; il caricamento e l’invio spettano a Lei, che resta responsabile della dichiarazione."
+            "q": "L’app presenterà la dichiarazione al posto mio?",
+            "a": "No. Noi prepariamo il file; tu lo carichi e lo invii e resti responsabile della dichiarazione."
           },
           {
-            "q": "È utile anche per chi non è soggetto IVA?",
+            "q": "Serve anche a chi non è soggetto IVA?",
             "a": "Chi non è soggetto IVA non ha bisogno di questi file; può usare il riepilogo annuale di entrate e spese."
+          }
+        ],
+        "details": [
+          {
+            "title": "Come prepari i file",
+            "text": [
+              "Apri Impostazioni → Esportazioni per il commercialista, scegli la periodicità mensile o trimestrale e il periodo, e scarica il file che ti serve. I dati provengono dalle fatture che hai emesso e dalle spese che hai registrato. Nella dichiarazione di controllo, i documenti sopra i 10.000 CZK sono elencati uno per uno e quelli più piccoli vengono sommati. L’elenco riepilogativo viene creato solo quando c’è qualcosa da dichiarare.",
+              "Ogni file viene verificato con lo schema pubblicato in quel momento dall’amministrazione finanziaria. Se qualcosa non torna, l’app ti dice cosa, e avvisa anche se mancano codici di inversione contabile o partite IVA. Carica il file sul portale EPO, controllalo lì e invialo. L’app mostra una breve guida per EPO."
+            ]
+          },
+          {
+            "title": "Slovacchia e soggetti identificati",
+            "text": [
+              "Le aziende slovacche ricevono la dichiarazione IVA, la dichiarazione di controllo e l’elenco riepilogativo slovacchi in XML per il portale eDane. Per un soggetto identificato l’app prepara la dichiarazione IVA mensile e tralascia la dichiarazione di controllo, che i soggetti identificati non presentano."
+            ]
+          },
+          {
+            "title": "Piano e scadenze",
+            "text": [
+              "I file IVA sono inclusi dal piano Plus in su. Con Free e Start puoi scaricare una dichiarazione per provare e acquistare le successive a 49 CZK l’una. I soggetti passivi IVA e i soggetti identificati cechi e slovacchi ricevono un promemoria via email e nell’app alcuni giorni prima della scadenza e il giorno stesso.",
+              "L’app non invia nulla a EPO, eDane o a una casella dati. Il file lo carichi e lo invii tu, e la responsabilità della dichiarazione resta tua."
+            ]
           }
         ]
       },
@@ -6967,24 +7076,46 @@
         "description": "Esporti le fatture in XML per Pohoda o Money S3, in CSV per Excel e come riepilogo annuale di entrate e spese.",
         "lead": "Il Suo commercialista non deve ricopiare nulla. Gli invii un file che il suo software sa importare.",
         "points": [
-          "Esportazione XML delle fatture per Pohoda e Money S3",
+          "XML Pohoda e Money S3 con fatture emesse e spese",
           "CSV di fatture e spese per Excel o altri strumenti",
-          "Riepilogo annuale con le valute estere convertite ai cambi della ČNB (Banca nazionale ceca)",
-          "Backup dei dati e download di tutti i documenti in una volta"
+          "Filtro per data di emissione o data dell’operazione imponibile, valuta e tipo di documento",
+          "Ruolo di commercialista con posti propri in ogni piano"
         ],
         "steps": [
-          "Apra Esportazioni e scelga un periodo.",
-          "Scelga un formato – XML Pohoda, XML Money S3, CSV o riepilogo annuale.",
-          "Invii il file al commercialista."
+          "Apri Impostazioni → Esportazioni per il commercialista e scegli un mese o un intervallo di date.",
+          "Scegli un formato – Pohoda XML, Money S3 XML o CSV.",
+          "Invia il file al tuo commercialista, oppure invitalo a esportarlo da solo."
         ],
         "faq": [
           {
-            "q": "Supportate software di contabilità diversi da Pohoda?",
-            "a": "La maggior parte dei programmi importa CSV o ISDOC. Per Pohoda e Money S3 esportiamo i loro formati XML specifici."
+            "q": "Supportate altri software di contabilità oltre a Pohoda?",
+            "a": "Anche Money S3 ha il suo XML. La maggior parte degli altri programmi importa il CSV, e ogni fattura si può scaricare anche come ISDOC."
           },
           {
             "q": "Come vengono convertite le valute estere?",
-            "a": "Il riepilogo annuale converte le fatture in valuta estera al cambio della Banca nazionale ceca."
+            "a": "I report delle aziende ceche convertono le fatture in valuta estera al cambio della Banca nazionale ceca."
+          }
+        ],
+        "details": [
+          {
+            "title": "Cosa contiene ogni file",
+            "text": [
+              "Il CSV delle fatture elenca i documenti emessi nel periodo; puoi datarli per data di emissione o data dell’operazione imponibile e filtrarli per valuta, lingua, cliente, tipo di documento e stato. Il CSV delle spese contiene data, fornitore, numero identificativo aziendale, numero del documento, simbolo variabile, descrizione, categoria, importo, aliquota IVA, valuta, data di scadenza e pagamento.",
+              "I file Pohoda e Money S3 sono XML nel formato che ciascun programma importa. Contengono i documenti emessi e anche le tue spese come fatture ricevute, così il tuo commercialista carica tutto il periodo in una volta."
+            ]
+          },
+          {
+            "title": "Piani e paesi",
+            "text": [
+              "I file CSV sono gratuiti in tutti i piani. Pohoda e Money S3 sono inclusi dal piano Start in su; con Free hai un’esportazione di questo tipo al mese e puoi acquistarne un’altra per 19 CZK. Pohoda e Money S3 sono per le aziende ceche e slovacche; il CSV funziona ovunque.",
+              "Invece di inviare file puoi invitare il tuo commercialista nel team. Ogni piano ha posto per 2 commercialisti oltre agli utenti inclusi, e il commercialista può fare le esportazioni da solo."
+            ]
+          },
+          {
+            "title": "Cosa non fa",
+            "text": [
+              "L’app non invia dati a Pohoda o Money; è il tuo commercialista a importare il file. L’ISDOC si scarica per singola fattura, non per un intero periodo. Una copia completa dei tuoi dati è in Impostazioni → Backup."
+            ]
           }
         ]
       },
@@ -6994,24 +7125,45 @@
         "description": "Registri i pagamenti parziali di una fattura e veda sempre quanto è stato pagato e quanto resta.",
         "lead": "Non tutte le fatture vengono pagate in un’unica soluzione. Tenga traccia delle rate e tenga d’occhio il saldo.",
         "points": [
-          "Più pagamenti per fattura, con data e importo",
-          "Saldo residuo sulla fattura, negli elenchi e nel link online",
-          "Il pagamento QR richiede solo il saldo residuo",
-          "La fattura risulta pagata non appena arriva l’intero importo"
+          "Più pagamenti per fattura, come importo o percentuale",
+          "Saldo residuo nel PDF, negli elenchi e nel link online",
+          "Il pagamento con QR chiede solo il saldo residuo",
+          "La fattura viene segnata come pagata quando arriva l’intero importo"
         ],
         "steps": [
-          "Aggiunga alla fattura un pagamento ricevuto.",
-          "L’app ricalcola il saldo.",
-          "Una volta saldata, la fattura risulta pagata."
+          "Apri la fattura, scegli Segna come pagata e inserisci la parte arrivata.",
+          "L’app la somma a quanto già pagato e mostra il saldo residuo.",
+          "Quando arriva l’intero importo, la fattura viene segnata come pagata."
         ],
         "faq": [
           {
             "q": "I pagamenti parziali vengono abbinati anche dagli estratti conto?",
-            "a": "Sì, un pagamento dall’estratto conto inferiore al totale della fattura viene registrato come pagamento parziale."
+            "a": "L’abbinamento automatico associa solo un pagamento uguale all’importo residuo. Un pagamento più piccolo aspetta nella pagina della banca e, quando lo abbini a mano, viene registrato come pagamento parziale."
           },
           {
             "q": "I solleciti continuano dopo un pagamento parziale?",
-            "a": "Sì, la fattura resta non pagata finché non arriva l’intero importo."
+            "a": "Sì, la fattura resta non pagata finché non arriva l’intero importo, e il sollecito chiede l’importo residuo."
+          }
+        ],
+        "details": [
+          {
+            "title": "Come si registra un pagamento parziale",
+            "text": [
+              "Nel dettaglio della fattura scegli Segna come pagata, poi Pagamento parziale, e inserisci l’importo, oppure una percentuale del totale se è più comodo. L’app somma ogni pagamento a quanto pagato finora. Una fattura pagata in parte resta non pagata; nell’elenco fatture puoi filtrare le fatture non pagate, pagate in parte o pagate per intero. Quando la somma raggiunge il totale, la fattura passa da sola a pagata.",
+              "Dalla banca, l’abbinamento automatico associa un pagamento solo quando è uguale all’importo residuo. Un pagamento più piccolo ti aspetta nella pagina della banca; quando lo abbini a mano alla fattura, viene registrato come pagamento parziale."
+            ]
+          },
+          {
+            "title": "Dove si vede il saldo",
+            "text": [
+              "Il PDF mostra quanto resta da pagare e il codice QR di pagamento chiede solo quell’importo. I solleciti indicano l’importo residuo, il portale clienti mostra il saldo e il pagamento con carta nella fattura online viene offerto solo per il resto. Nei testi delle email puoi usare le variabili {paid} e {remaining}."
+            ]
+          },
+          {
+            "title": "Limiti",
+            "text": [
+              "L’app conserva il totale pagato, non un elenco dei singoli pagamenti con le loro date; ogni pagamento parziale viene scritto nel registro di audit. Se un cliente paga più del totale, la fattura viene segnata come pagata e l’eccedenza non viene registrata da nessuna parte, quindi un rimborso o un accredito spettano a te. I pagamenti parziali funzionano in tutti i piani."
+            ]
           }
         ]
       },
@@ -7021,8 +7173,9 @@
         "description": "Colleghi la fatturazione agli altri strumenti che usa: un’API REST con chiavi, webhook per Discord, Slack e i Suoi sistemi, un feed RSS delle fatture e le scadenze nel calendario.",
         "lead": "Invii gli avvisi alla chat del team e le scadenze al calendario.",
         "points": [
-          "API REST con chiavi API proprie e documentazione",
-          "Webhook quando una fattura viene pagata, visualizzata o scade – Discord, Slack o JSON firmato",
+          "API REST con chiavi tue: sola lettura, lettura e scrittura, oppure emissione per ordini",
+          "Webhook per 13 eventi, ad es. pagata, visualizzata o scaduta – Discord, Slack o JSON firmato",
+          "Server MCP per assistenti IA come Claude o Cursor",
           "Calendario iCal delle scadenze per Google, Apple e Outlook",
           "Feed RSS delle fatture emesse"
         ],
@@ -7039,6 +7192,29 @@
           {
             "q": "Il calendario è pubblico?",
             "a": "Il link contiene un token segreto noto solo a chi lo condivide, e può rigenerarlo in qualsiasi momento."
+          }
+        ],
+        "details": [
+          {
+            "title": "Chiavi API e cosa possono fare",
+            "text": [
+              "Un titolare o un amministratore crea una chiave in Impostazioni → Chiavi API e ne sceglie l’accesso: sola lettura, lettura e scrittura, oppure lettura, scrittura ed emissione di fatture per gli ordini. La chiave completa viene mostrata una sola volta; l’app ne conserva solo l’impronta e puoi revocarla in qualsiasi momento. Inviala nell’header Authorization come token Bearer.",
+              "Con una chiave puoi leggere e creare fatture e bozze, segnarle come pagate, usare i modelli di fattura e registrare progetti e tempi. Una chiave non può emettere né inviare fatture né scaricare PDF; l’unica eccezione è l’emissione di fatture per gli ordini del negozio, che richiede un permesso a sé e resta entro i limiti giornalieri che imposti. Un ordine che non supera un controllo viene salvato come bozza da controllare."
+            ]
+          },
+          {
+            "title": "Webhook, calendario e RSS",
+            "text": [
+              "In Impostazioni → Integrazioni puoi aggiungere fino a 10 webhook. L’app riconosce gli indirizzi Discord e Slack e formatta il messaggio per loro; gli altri indirizzi ricevono JSON firmato con l’header X-Billanta-Signature. Scegli gli eventi, come fattura pagata, visualizzata, scaduta, sollecito inviato, importazione bancaria o una scadenza IVA, e invia un messaggio di prova. La consegna viene tentata una volta, senza nuovi tentativi.",
+              "Gli indirizzi del calendario e dell’RSS contengono un tuo token segreto. Il calendario contiene le scadenze delle fatture emesse e ricevute non pagate e, per le aziende ceche e slovacche, le scadenze fiscali dell’anno successivo."
+            ]
+          },
+          {
+            "title": "Assistenti IA e limiti",
+            "text": [
+              "Il server MCP permette a un assistente IA di leggere le tue fatture, i contatti, le spese e i pagamenti bancari, e di creare contatti, spese e bozze di fattura. Non emette, non invia e non elimina mai nulla. I passaggi di configurazione sono in Impostazioni → Chiavi API.",
+              "Le chiavi API e i webhook sono inclusi dal piano Start in su. Richieste API al mese: Start 1.000, Plus 10.000, Business 50.000; altre 10.000 costano 49 CZK e non scadono. Il calendario e l’RSS funzionano in tutti i piani."
+            ]
           }
         ]
       },
@@ -7140,10 +7316,10 @@
         "lead": "Ognuno vede e modifica solo ciò che deve.",
         "points": [
           "Inviti via email per colleghi e commercialisti esterni",
-          "Ruoli di proprietario, amministratore, commercialista e osservatore",
-          "Permessi separati per fatture, contatti, spese, banca e report",
-          "Più aziende con un unico accesso",
-          "Impostazioni dell’azienda e chiavi API solo per proprietari e amministratori"
+          "Ruoli di titolare, amministratore, commercialista e osservatore",
+          "Accesso in lettura o scrittura per area: fatture, contatti, spese, banca, report, progetti e fatture ricorrenti",
+          "Più aziende con un solo accesso",
+          "Impostazioni dell’azienda e chiavi API per titolari e amministratori, a meno che non le concedano a qualcuno"
         ],
         "steps": [
           "Invii un invito in Impostazioni → Team.",
@@ -7152,12 +7328,33 @@
         ],
         "faq": [
           {
-            "q": "Il commercialista può avere solo l’accesso in lettura?",
-            "a": "Sì. Gli assegni il ruolo di osservatore, oppure imposti singole aree in sola lettura per il ruolo di commercialista."
+            "q": "Il commercialista può solo leggere?",
+            "a": "Sì. Dagli il ruolo di osservatore oppure imposta singole aree in sola lettura. Tieni presente che il ruolo di commercialista di default può modificare."
           },
           {
-            "q": "Pago per ogni utente?",
-            "a": "Consulti la pagina dei prezzi. Invitare i colleghi fa parte dell’app."
+            "q": "Pago per utente?",
+            "a": "Ogni piano include un certo numero di persone: Free e Start 1, Plus 3, Business 10, più fino a 2 commercialisti in qualsiasi piano. Con Plus e Business si possono acquistare utenti extra."
+          }
+        ],
+        "details": [
+          {
+            "title": "I quattro ruoli",
+            "text": [
+              "Il titolare può fare tutto e non può essere rimosso. Anche un amministratore può fare tutto, compreso invitare persone e cambiare le impostazioni dell’azienda. Un commercialista può di default modificare fatture, contatti, spese, pagamenti bancari ed esportazioni, e solo leggere le impostazioni. Un osservatore vede tutto e non cambia nulla.",
+              "Per ogni persona puoi andare oltre: impostare ogni area su nessun accesso, lettura o scrittura, consentire o bloccare singole azioni come emettere, inviare, annullare o approvare spese, e limitare quali record vede – tutta l’azienda, tutto ma con modifica solo dei propri, oppure solo i propri. Profili pronti come Fatturatore, Assistente spese o Consulente fiscale compilano tutto per te."
+            ]
+          },
+          {
+            "title": "Quante persone puoi aggiungere",
+            "text": [
+              "Il numero di persone dipende dal piano, titolare compreso: Free 1, Start 1, Plus 3, Business 10. In ogni piano puoi aggiungere in più fino a 2 commercialisti. Con Plus e Business puoi acquistare utenti extra. Dopo un passaggio a un piano inferiore nessuno viene rimosso; l’app rifiuta solo i nuovi inviti."
+            ]
+          },
+          {
+            "title": "Inviti e sicurezza",
+            "text": [
+              "Un invito è valido per 7 giorni. Il tuo collega vede per quale azienda e quale ruolo è, e deve accedere con lo stesso indirizzo email a cui è stato inviato. Ampliare l’accesso di qualcuno richiede una nuova conferma con password, codice dell’app di autenticazione o passkey. Gli inviti e i cambi di ruolo vengono scritti nel registro di audit."
+            ]
           }
         ]
       },
@@ -7233,9 +7430,9 @@
         "description": "Una semplice pagina pubblica per la Sua attività: che cosa fa, quanto costa e come contattarLa. Inserisca il link nella firma email, sulle fatture o sui social.",
         "lead": "Un biglietto da visita sul web senza creare un sito. Lo attivi, lo compili, condivida il link.",
         "points": [
-          "Un indirizzo del profilo tutto Suo, anche come sottodominio",
-          "Descrizione, servizi con prezzi e contatti",
-          "Verifica in tempo reale che l’indirizzo sia libero",
+          "Un indirizzo del profilo tutto tuo, con verifica immediata che sia libero",
+          "Descrizione, fino a 12 servizi con prezzi e contatti",
+          "Modulo di contatto facoltativo e ordini che arrivano come bozze",
           "Un profilo disattivato è nascosto e le sue impostazioni restano salvate"
         ],
         "steps": [
@@ -7245,12 +7442,28 @@
         ],
         "faq": [
           {
-            "q": "Che cosa succede al vecchio indirizzo dopo una modifica?",
-            "a": "Smette di funzionare. Condivida di nuovo il nuovo indirizzo."
+            "q": "Cosa succede al vecchio indirizzo dopo una modifica?",
+            "a": "Smette di funzionare. Condividi di nuovo il nuovo indirizzo."
           },
           {
             "q": "Le mie fatture sono visibili sul profilo?",
-            "a": "No. Il profilo mostra solo ciò che Lei vi scrive."
+            "a": "No. Il profilo mostra ciò che ci scrivi e i dati aziendali che scegli di mostrare. Fatture e dati bancari non ci sono mai."
+          }
+        ],
+        "details": [
+          {
+            "title": "Cosa mostra il profilo",
+            "text": [
+              "Il profilo ha un suo indirizzo su Billanta, ad esempio /p/tuo-nome. Scegli l’indirizzo in Impostazioni → Profilo pubblico: da 3 a 40 caratteri, lettere minuscole, cifre e trattini. L’app verifica subito se è libero.",
+              "Scrivi un breve slogan e un testo sulla tua attività e aggiungi fino a 12 servizi con descrizione e prezzo, come testo (“da 500 CZK”) o come prezzo unitario. Accanto a questo il profilo può mostrare il nome dell’azienda, il logo, il numero identificativo aziendale e la partita IVA, l’indirizzo, l’email, il sito web e il telefono. Decidi tu quali di questi dati compaiono; il telefono è nascosto finché non lo attivi. I dati bancari non vengono mai mostrati."
+            ]
+          },
+          {
+            "title": "Modulo di contatto e ordini",
+            "text": [
+              "Un pulsante Richiedi un preventivo apre l’email del visitatore con il tuo indirizzo già inserito. Puoi anche attivare un modulo di contatto; i messaggi arrivano come notifiche nell’app. Con gli ordini attivi, il visitatore sceglie i tuoi servizi, inserisce i propri dati (anche qui funziona la ricerca per numero identificativo aziendale) e invia l’ordine. L’ordine arriva tra le tue fatture come bozza da controllare; nulla viene emesso o inviato via email in automatico. Se vuoi il pagamento anticipato, dopo l’ordine il visitatore vede i tuoi dati di pagamento con un codice QR.",
+              "Ogni visitatore può inviare al massimo 5 messaggi o ordini all’ora. Se indichi un’attività e una città, puoi comparire anche nell’elenco delle attività di Billanta. Le modifiche compaiono sul profilo entro circa un minuto."
+            ]
           }
         ]
       },
@@ -7290,23 +7503,39 @@
       "templates": {
         "name": "Modelli e fatturazione massiva",
         "title": "Modelli di fattura e fatturazione massiva",
-        "description": "Salvi una fattura ricorrente come modello e la emetta con un clic, una alla volta o in blocco per molti clienti.",
+        "description": "Salva una fattura come modello e riusala con un clic, una alla volta o in blocco per un massimo di 200 clienti.",
         "lead": "Fatturi canoni, quote associative o affitti a tutti in una volta. Ogni cliente riceve il proprio documento.",
         "points": [
           "Un modello da qualsiasi documento con “Salva come modello”",
-          "Una galleria di modelli pronti, ad es. fattura d’acconto o affitto",
-          "Emissione massiva dello stesso modello per i clienti selezionati",
-          "Ogni documento riceve il proprio numero dalla serie numerica"
+          "Una galleria di modelli pronti, ad es. fattura di acconto o affitto",
+          "Fatturazione massiva di un modello per un massimo di 200 clienti selezionati",
+          "Bozze da controllare, oppure emesse subito con i numeri della tua serie"
         ],
         "steps": [
-          "Apra una fattura e scelga Salva come modello, oppure selezioni un modello pronto.",
-          "In Fatturazione massiva scelga il modello e i clienti.",
-          "I documenti vengono emessi e sono pronti per l’invio."
+          "Apri una fattura e scegli Salva come modello, oppure scegli un modello pronto.",
+          "In Fatturazione massiva scegli il modello, i clienti e la data di emissione.",
+          "Ottieni una bozza per ogni cliente, oppure documenti emessi se spunti Emetti subito."
         ],
         "faq": [
           {
-            "q": "In che cosa differisce dalle fatture ricorrenti?",
-            "a": "Una fattura ricorrente si emette da sola secondo una pianificazione. Un modello si usa quando vuole, per molti clienti in una volta."
+            "q": "In cosa è diverso dalle fatture ricorrenti?",
+            "a": "Una fattura ricorrente crea da sola una bozza secondo una pianificazione. Un modello lo usi quando vuoi, per un cliente o per molti insieme."
+          }
+        ],
+        "details": [
+          {
+            "title": "Cosa ricorda un modello",
+            "text": [
+              "Un modello conserva il tipo di documento (fattura, proforma, nota di credito o preventivo), il cliente se vuoi fissarlo, la valuta, i termini di pagamento in giorni, il metodo di pagamento, i testi sopra e sotto le voci e fino a 200 voci con quantità, unità, prezzo, aliquota IVA e sconto. I modelli più usati sono in cima all’elenco.",
+              "I modelli pronti coprono lavoro a ore, un canone mensile, vendita di merce, una fattura di acconto, un preventivo e un affitto. Scegline uno, cambia quello che ti serve e salvalo come tuo."
+            ]
+          },
+          {
+            "title": "Fatturazione massiva passo per passo",
+            "text": [
+              "Apri Fatture → Fatturazione massiva, scegli il modello e spunta i clienti dai tuoi contatti. Cerca e Seleziona tutto aiutano con gli elenchi lunghi; ogni esecuzione gestisce fino a 200 clienti. Imposta una sola data di emissione per tutti; la data di scadenza è la data di emissione più i termini di pagamento del modello. Di default ogni cliente riceve una bozza che puoi controllare ed emettere. Se spunti Emetti subito, ogni documento viene emesso immediatamente e riceve il numero successivo della tua serie di numerazione.",
+              "Ogni cliente riceve le stesse voci e gli stessi importi. La fatturazione massiva non invia email; invia i documenti dall’elenco fatture quando sei pronto, e nel piano Free i documenti emessi contano nel suo limite mensile di 10."
+            ]
           }
         ]
       },
@@ -7342,23 +7571,43 @@
       "bilingual": {
         "name": "Fatture bilingui",
         "title": "Fatture bilingui per i clienti esteri",
-        "description": "Le diciture sulla fattura PDF possono essere in due lingue, ad es. “Datum vystavení / Issue date”. Può scegliere tra 16 lingue, tra cui ceco, slovacco, inglese e tedesco.",
+        "description": "Le etichette della fattura PDF possono essere in due lingue, ad es. “Datum vystavení / Issue date”. Puoi scegliere tra 18 lingue, tra cui ceco, slovacco, inglese e tedesco.",
         "lead": "Il Suo cliente estero capisce la fattura, e la capisce anche il Suo commercialista locale.",
         "points": [
-          "Seconda lingua delle diciture: una qualsiasi delle 16 lingue dei documenti",
-          "L’intera app e le email in tre lingue",
+          "Seconda lingua delle etichette: una qualsiasi delle 18 lingue dei documenti",
+          "Ogni tipo di documento: fattura, proforma, nota di credito e preventivo",
           "Fatture in valuta estera con conversione al cambio",
-          "Se la fattura è già in quella lingua, resta monolingue"
+          "Se la fattura è già in quella lingua, resta in una sola lingua"
         ],
         "steps": [
-          "In Impostazioni → Fatture scelga la seconda lingua del PDF.",
-          "Emetta la fattura come di consueto.",
-          "Il PDF riporta le diciture in entrambe le lingue."
+          "In Impostazioni → Fatture scegli PDF bilingue e la seconda lingua.",
+          "Emetti la fattura come sempre.",
+          "Il PDF ha le etichette in entrambe le lingue."
         ],
         "faq": [
           {
             "q": "Vengono tradotti anche i testi delle voci?",
-            "a": "No. Le diciture del documento sono bilingui; le voci le scrive Lei come preferisce."
+            "a": "No. Le etichette del documento sono bilingui; le voci le scrivi come ti servono."
+          },
+          {
+            "q": "Anche l’email con la fattura è bilingue?",
+            "a": "No. L’email è nella lingua principale della fattura. Le email ai clienti possono essere in una qualsiasi delle 18 lingue dei documenti."
+          }
+        ],
+        "details": [
+          {
+            "title": "Come vengono combinate le due lingue",
+            "text": [
+              "Ogni fattura ha una lingua principale, che scegli nel campo Lingua del modulo fattura; la lingua predefinita dell’azienda è nelle impostazioni delle fatture. Con una seconda lingua del PDF attiva, ogni etichetta del PDF mostra entrambe le versioni, ad esempio “Odběratel / Customer” o “Datum splatnosti / Due date”. Le etichette che si scrivono allo stesso modo nelle due lingue vengono stampate una volta sola.",
+              "Puoi combinare due lingue qualsiasi tra le 18 lingue dei documenti: ceco, slovacco, inglese, tedesco, polacco, francese, spagnolo, italiano, olandese, portoghese, ungherese, rumeno, ucraino, bulgaro, sloveno, croato, giapponese e thailandese. Se emetti una fattura direttamente nella seconda lingua, il PDF è solo in quella lingua, senza etichette ripetute."
+            ]
+          },
+          {
+            "title": "Cosa resta in una sola lingua",
+            "text": [
+              "Solo le etichette stampate sono bilingui. Le descrizioni delle voci e le note restano esattamente come le scrivi, quindi per un cliente straniero scrivile in una lingua che capisce, oppure in entrambe. L’email con la fattura, la pagina della fattura online e il file ISDOC usano solo la lingua principale del documento.",
+              "La seconda lingua è un’unica impostazione per tutta l’azienda. Non esiste una seconda lingua diversa per ogni cliente; per una singola fattura cambi la lingua principale nel modulo. L’impostazione è inclusa in tutti i piani e possono modificarla i titolari e gli amministratori."
+            ]
           }
         ]
       },
@@ -7371,7 +7620,7 @@
           "Testo personalizzato per le email di fattura e di sollecito",
           "Un campo vuoto usa il testo predefinito",
           "Variabili come {number}, {due_date}, {vs} o {customer}",
-          "Variabili proprie utilizzabili in email e note",
+          "Fino a 30 variabili tue in email e note",
           "Variabili numeriche nelle formule dei campi personalizzati della fattura"
         ],
         "steps": [
@@ -7383,6 +7632,27 @@
           {
             "q": "Dove si trova l’elenco delle variabili?",
             "a": "In Impostazioni → Variabili, dove può anche aggiungerne di proprie."
+          }
+        ],
+        "details": [
+          {
+            "title": "Cosa puoi impostare",
+            "text": [
+              "In Impostazioni → Email ai clienti imposti il nome del mittente che vedono i tuoi clienti, l’indirizzo di risposta (per impostazione predefinita l’email della tua azienda) e se vuoi una copia nascosta di ogni email. Poi modifichi l’oggetto e il testo dell’email di fattura e dell’email di sollecito, una firma comune e il colore del pulsante. Un’anteprima mostra il risultato.",
+              "Le email partono dall’indirizzo di invio di Billanta con il tuo nome e il tuo indirizzo di risposta, non dal tuo server di posta. Il PDF è allegato di default; le aziende ceche e slovacche possono allegare anche il file ISDOC, oltre ai file che hai segnato per l’invio nella fattura. L’email mostra anche l’importo, la data di scadenza, il simbolo variabile, un codice QR di pagamento e un link alla fattura online."
+            ]
+          },
+          {
+            "title": "Variabili",
+            "text": [
+              "Le variabili integrate comprendono {number}, {amount}, {remaining}, {due_date}, {issue_date}, {vs}, {customer}, {link}, {company}, {iban}, {year} e {reminder_no}; l’elenco completo è in Impostazioni → Variabili. Puoi aggiungerne fino a 30 tue, ad esempio un numero di contratto, e usarle nei testi delle email, nella firma e nelle note sopra e sotto le voci. Una variabile che l’app non conosce resta nel testo così come l’hai scritta."
+            ]
+          },
+          {
+            "title": "Buono a sapersi",
+            "text": [
+              "L’email segue la lingua della fattura, ma il tuo testo personalizzato è un’unica versione usata per tutte le lingue. Le email di sollecito non hanno allegati, solo il link alla fattura. L’app registra se un’email è stata consegnata o respinta e ti avvisa quando il cliente apre la fattura online; non traccia le aperture delle email. Le impostazioni email sono in tutti i piani."
+            ]
           }
         ]
       },
@@ -7494,29 +7764,51 @@
         "description": "Fatturi per la Sua società e per la Sua attività di lavoratore autonomo dallo stesso account. Ogni azienda ha i propri documenti, serie numeriche, team e impostazioni, a un clic di distanza.",
         "lead": "Un unico accesso, contabilità separata per ogni azienda.",
         "points": [
-          "Aggiunga un’azienda in Impostazioni → Le mie aziende",
-          "Cambi azienda dal menu sotto il Suo avatar",
-          "Dati, serie numeriche, banca e backup restano separati",
-          "Un ruolo diverso in ogni azienda, ad es. proprietario qui, commercialista là",
+          "Aggiungi un’azienda in Impostazioni → Le mie attività",
+          "Cambia azienda dal menu sotto il tuo avatar",
+          "Dati, serie di numerazione, banca e backup restano separati",
+          "Un ruolo diverso in ogni azienda, ad es. titolare qui e commercialista là",
           "I commercialisti seguono più clienti senza account aggiuntivi"
         ],
         "steps": [
-          "Apra Impostazioni → Le mie aziende.",
-          "Inserisca il nome della nuova azienda e accetti le condizioni.",
-          "Compili i dati dell’azienda e inizi a fatturare."
+          "Apri Impostazioni → Le mie attività, oppure Aggiungi un’attività nel menu dell’avatar.",
+          "Inserisci il nome della nuova azienda e accetta le condizioni.",
+          "Compila i dati dell’attività e inizia a fatturare."
         ],
         "faq": [
           {
-            "q": "Ogni azienda viene addebitata separatamente?",
-            "a": "Ogni azienda ha il proprio piano. Per ciascuna può usare il piano gratuito."
+            "q": "Ogni azienda viene fatturata a parte?",
+            "a": "Sì, ogni azienda ha il proprio piano e puoi usare il piano gratuito per ciascuna. La prova gratuita di un piano a pagamento di solito viene offerta una volta per persona, quindi una seconda azienda di cui sei titolare di solito parte con Free."
           },
           {
-            "q": "Posso spostare documenti tra le aziende?",
-            "a": "No, un documento appartiene sempre a una sola azienda. Ogni azienda ha anche la propria rubrica."
+            "q": "Posso spostare documenti tra aziende?",
+            "a": "No, un documento appartiene sempre a una sola azienda. Ogni azienda ha anche il proprio elenco contatti."
           },
           {
             "q": "Quante aziende posso avere?",
-            "a": "Fino a 10 come proprietario. Chiunque può invitarLa in altre aziende tramite il proprio team."
+            "a": "Fino a 10 come titolare, e altre 10 per ogni componente aggiuntivo di posti azienda. Chiunque può invitarti in altre aziende tramite il proprio team."
+          }
+        ],
+        "details": [
+          {
+            "title": "Come vengono tenute separate le aziende",
+            "text": [
+              "Ogni azienda ha le proprie fatture, contatti, spese, serie di numerazione, conti bancari, impostazioni, team e piano. La separazione è applicata nel database stesso: mentre lavori in un’azienda, l’app può leggere e scrivere solo i record di quell’azienda. Il cambio richiede un clic nel menu dell’avatar o in Impostazioni → Le mie attività, e l’app ricorda quale azienda avevi aperto.",
+              "Il tuo ruolo può essere diverso in ogni azienda. Puoi essere titolare della tua ditta individuale, amministratore nell’azienda di un amico e commercialista per diversi clienti, tutto con un’email e una password."
+            ]
+          },
+          {
+            "title": "Aggiungere un’azienda passo per passo",
+            "text": [
+              "Vai in Impostazioni → Le mie attività, inserisci il nome in Aggiungi un’altra attività, accetta le condizioni e fai clic su Crea azienda. Diventi il titolare e arrivi a Dati dell’attività. Inserisci il numero identificativo aziendale e l’app compila nome e indirizzo dal registro delle imprese. Poi imposta il conto bancario e la serie di numerazione ed emetti la prima fattura.",
+              "Il paese fiscale si sceglie durante la configurazione e si può cambiare finché non viene emessa la prima fattura."
+            ]
+          },
+          {
+            "title": "Limiti e fatturazione",
+            "text": [
+              "Puoi essere titolare di fino a 10 aziende. Se te ne servono di più, aggiungi altri 10 posti per 99 CZK al mese, in qualsiasi piano. Le aziende in cui sei stato invitato non contano. Ogni azienda ha il proprio piano e la propria fattura; non esiste un abbonamento comune per tutte, e documenti o contatti non si possono spostare da un’azienda all’altra."
+            ]
           }
         ]
       },

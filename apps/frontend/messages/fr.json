@@ -6708,6 +6708,7 @@
     "stepsTitle": "Comment ça marche",
     "faqTitle": "FAQ",
     "relatedTitle": "Autres fonctionnalités",
+    "linksTitle": "Fonctionnalités, calculateurs et guides associés",
     "cta": "Créer un compte gratuit",
     "ctaNote": "Sans carte bancaire. Toutes les fonctionnalités sont disponibles dès la création du compte.",
     "more": "En savoir plus",
@@ -6745,11 +6746,11 @@
         "description": "Exportez vos factures au format ISDOC, le standard tchèque de facturation électronique que la plupart des logiciels comptables savent importer.",
         "lead": "ISDOC est le format tchèque de facture électronique. Votre expert-comptable l’importe sans rien ressaisir.",
         "points": [
-          "Export ISDOC de n’importe quelle facture en un clic",
-          "Inclut le fournisseur, le client, les lignes, les taux de TVA et les informations de paiement",
-          "Utile pour les experts-comptables, les grands comptes et les organismes publics",
-          "Téléchargements PDF et CSV également disponibles",
-          "Fichier de facture électronique UBL 2.1 (Peppol BIS 3.0) pour les clients slovaques ; l’envoi via Peppol pour l’obligation slovaque de 2027 est en préparation"
+          "Téléchargement ISDOC 6.0.2 de toute facture émise",
+          "Contient le fournisseur, le client, les lignes, les taux de TVA et les informations de paiement",
+          "Peut être joint à l’e-mail de facture",
+          "Les PDF peuvent aussi être téléchargés",
+          "Fichier de facture électronique UBL 2.1 (Peppol BIS 3.0), par exemple pour les clients slovaques"
         ],
         "steps": [
           "Émettez une facture comme d’habitude.",
@@ -6758,12 +6759,33 @@
         ],
         "faq": [
           {
-            "q": "Qui a besoin d’ISDOC ?",
-            "a": "Surtout les experts-comptables et les entreprises qui importent leurs factures automatiquement. Certains organismes publics et grandes entreprises exigent des factures électroniques."
+            "q": "Qui a besoin de l’ISDOC ?",
+            "a": "Surtout les comptables et les entreprises qui importent les factures automatiquement. Certains organismes publics et grandes entreprises exigent des factures électroniques."
           },
           {
-            "q": "ISDOC remplace-t-il le PDF ?",
+            "q": "L’ISDOC remplace-t-il le PDF ?",
             "a": "Non, il le complète. Votre client reçoit toujours un PDF lisible ; l’ISDOC est destiné aux machines."
+          }
+        ],
+        "details": [
+          {
+            "title": "Comment obtenir le fichier",
+            "text": [
+              "Émettez la facture, ouvrez-la et choisissez ISDOC dans le menu Plus. Le fichier est créé à partir des données actuelles du document émis, en ISDOC version 6.0.2. Les brouillons n’ont pas de fichier ISDOC, car ils ne sont pas encore définitifs.",
+              "Si votre client ou son comptable veut l’ISDOC avec chaque facture, activez la pièce jointe ISDOC dans Paramètres → E-mails clients. Chaque e-mail de facture contient alors le PDF et le fichier .isdoc ensemble."
+            ]
+          },
+          {
+            "title": "UBL et Peppol",
+            "text": [
+              "En plus de l’ISDOC, vous pouvez télécharger un fichier UBL 2.1 au format Peppol BIS 3.0 pour les factures et les avoirs. La Slovaquie prévoit d’exiger des factures électroniques structurées à partir de 2027, et l’UBL est le format utilisé là-bas. Avant le téléchargement, l’application peut vérifier si la facture contient tout ce dont Peppol a besoin. Le fichier est à télécharger ; l’application ne l’envoie pas pour vous sur le réseau Peppol."
+            ]
+          },
+          {
+            "title": "Qui peut l’utiliser",
+            "text": [
+              "L’ISDOC est un format tchèque, proposé aux entreprises tchèques et slovaques ; les entreprises d’autres pays ont l’UBL. Les téléchargements sont inclus dans toutes les formules. L’application n’importe pas les fichiers ISDOC que vous recevez. Pour en consulter un, ouvrez-le dans la visionneuse ISDOC gratuite, qui le vérifie aussi par rapport aux mentions obligatoires d’une facture."
+            ]
           }
         ]
       },
@@ -6800,24 +6822,40 @@
         "description": "Après la date d’échéance, nous envoyons à votre client une relance courtoise par e-mail. Vous choisissez l’intervalle et le nombre maximal de relances.",
         "lead": "Arrêtez de surveiller qui n’a pas payé. Les relances partent automatiquement dès qu’une facture est en retard.",
         "points": [
-          "Les relances des factures en retard sont envoyées automatiquement par e-mail",
-          "Intervalle entre les relances et nombre maximal configurables",
-          "Chaque relance renvoie vers la facture avec son QR code de paiement",
+          "Les relances de retard sont envoyées automatiquement par e-mail",
+          "Intervalle entre les relances et nombre maximal réglables",
+          "Chaque relance renvoie vers la facture avec son paiement par QR code",
           "Les relances s’arrêtent dès que la facture est payée"
         ],
         "steps": [
-          "Activez les relances dans les paramètres de facturation et choisissez un intervalle.",
-          "Une facture dont la date d’échéance est dépassée est marquée en retard.",
+          "Les relances sont activées par défaut ; réglez l’intervalle et le maximum dans Paramètres → Factures.",
+          "Une facture dont l’échéance est passée est marquée en retard.",
           "Votre client reçoit des relances jusqu’à ce qu’il paie ou que la limite soit atteinte."
         ],
         "faq": [
           {
             "q": "À quelle fréquence les relances sont-elles envoyées ?",
-            "a": "L’intervalle par défaut est de 7 jours ; vous pouvez le modifier, ainsi que le nombre maximal, dans les paramètres."
+            "a": "Par défaut tous les 7 jours, au maximum 3 fois. Vous pouvez modifier les deux dans Paramètres → Factures."
           },
           {
             "q": "Puis-je envoyer une relance manuellement ?",
-            "a": "Oui, vous pouvez envoyer une relance pour une facture en retard à tout moment."
+            "a": "Oui, depuis le détail de la facture à tout moment, y compris avant la date d’échéance et avec la formule Free."
+          }
+        ],
+        "details": [
+          {
+            "title": "Quand une relance part",
+            "text": [
+              "Une fois par jour, l’application recherche les factures et factures proforma émises dont l’échéance est passée et qui ne sont pas encore entièrement payées. La première relance part au premier passage après la date d’échéance, les suivantes après l’intervalle que vous avez fixé. Par défaut, l’intervalle est de 7 jours et le maximum de 3 relances ; vous pouvez régler l’intervalle de 1 à 60 jours et le maximum de 1 à 10. Les devis et les avoirs ne reçoivent jamais de relance, pas plus que les clients sans adresse e-mail.",
+              "Chaque relance est dans la langue de la facture et indique le montant restant, la date d’échéance, le symbole variable et un QR code de paiement, avec un lien vers la facture en ligne. À partir de la deuxième relance, le ton est plus ferme. Vous pouvez réécrire l’objet et le texte dans Paramètres → E-mails clients, avec des variables comme {reminder_no} ou {remaining}."
+            ]
+          },
+          {
+            "title": "Formules et relances manuelles",
+            "text": [
+              "Les relances automatiques sont incluses à partir de la formule Start. Avec toutes les formules, y compris Free, vous pouvez envoyer une relance à la main depuis le détail de la facture, même avant la date d’échéance. L’application vous prévient des factures en retard et de chaque relance envoyée.",
+              "Les relances n’ajoutent ni intérêts de retard ni frais et sont envoyées uniquement par e-mail. Pour une lettre formelle, utilisez les modèles gratuits de relance et de mise en demeure."
+            ]
           }
         ]
       },
@@ -6887,23 +6925,49 @@
         "lead": "En déplacement et besoin de facturer ? Envoyez un message vocal et le brouillon vous attendra dans l’application.",
         "points": [
           "Messages vocaux via un compte Telegram associé",
-          "L’IA repère le client, les articles, les quantités et les prix",
-          "Elle crée un brouillon – rien n’est envoyé sans votre validation",
-          "Fonctionne en tchèque et en slovaque"
+          "L’IA repère le nom du client, les articles, les quantités et les prix",
+          "Elle crée un brouillon – rien n’est émis ni envoyé sans votre vérification",
+          "Conçu pour le tchèque et le slovaque parlés"
         ],
         "steps": [
-          "Associez votre Telegram dans les paramètres.",
-          "Dites qui vous facturez et pour quoi.",
-          "Vérifiez le brouillon dans l’application et émettez-le."
+          "Le propriétaire ou un administrateur associe Telegram dans Paramètres → Telegram et WhatsApp.",
+          "Envoyez au bot un message vocal : qui vous facturez et pour quoi.",
+          "Ouvrez le brouillon dans Factures, vérifiez le client et les articles, puis émettez la facture."
         ],
         "faq": [
           {
-            "q": "Une facture peut-elle partir sans ma validation ?",
-            "a": "Non. Un message vocal crée uniquement un brouillon que vous confirmez."
+            "q": "Une facture peut-elle partir sans ma vérification ?",
+            "a": "Non. Un message vocal crée toujours un simple brouillon que vous confirmez."
           },
           {
             "q": "Dois-je parler de façon formelle ?",
-            "a": "Non, le langage de tous les jours convient très bien."
+            "a": "Non, le langage de tous les jours suffit."
+          },
+          {
+            "q": "Un message vocal consomme-t-il mes crédits IA ?",
+            "a": "Non. Les messages vocaux envoyés via Telegram ne sont pas déduits des crédits IA mensuels de votre formule."
+          }
+        ],
+        "details": [
+          {
+            "title": "Ce que devient votre message vocal",
+            "text": [
+              "Le bot télécharge l’enregistrement, le transcrit en texte et repère ce dont une facture a besoin : le nom du client, son numéro d’entreprise si vous le dites, les articles avec quantité et prix unitaire, le taux de TVA si vous en mentionnez un, la devise et une éventuelle note. Quand vous dites un numéro d’entreprise, l’application le vérifie dans le registre ARES.",
+              "Le résultat est un brouillon dans votre liste de factures, marqué à vérifier, encore sans numéro. Si le numéro d’entreprise est introuvable dans le registre, le brouillon est signalé pour que vous le regardiez de plus près. Choisissez le client dans vos contacts, ajoutez la date d’échéance, vérifiez les montants et émettez la facture en un clic."
+            ]
+          },
+          {
+            "title": "Association et limites",
+            "text": [
+              "Seul le propriétaire ou un administrateur de l’entreprise peut associer Telegram. L’application affiche un code à usage unique valable 30 minutes ; le bouton ouvre le bot avec le code déjà rempli. Faites l’association depuis une conversation privée. Un compte Telegram appartient à une seule entreprise, mais plusieurs collègues peuvent chacun associer leur propre compte à la même entreprise.",
+              "Un message vocal peut durer jusqu’à 10 minutes, et une personne peut envoyer jusqu’à 20 messages par heure. Les messages plus longs sont ignorés."
+            ]
+          },
+          {
+            "title": "Ce qu’il ne fait pas",
+            "text": [
+              "Le canal vocal n’émet, ne numérote et n’envoie jamais de facture. L’émission est toujours un clic d’une personne dans l’application. WhatsApp n’est pas encore connecté ; pour l’instant, seul Telegram fonctionne. Le bot répond en tchèque. Si vous préférez taper ou coller le texte de la commande, utilisez plutôt le préremplissage de facture par IA dans le formulaire de facture."
+            ]
           }
         ]
       },
@@ -6913,24 +6977,47 @@
         "description": "Enregistrez vos factures reçues et vos dépenses au même endroit et visualisez vos recettes, vos charges et votre bénéfice net estimé.",
         "lead": "Les dépenses ont leur place à côté des factures. Suivez-les dans la même application et voyez le résultat réel de votre activité.",
         "points": [
-          "Factures reçues et dépenses avec TVA",
-          "Catégories et recherche",
-          "Export CSV pour votre expert-comptable",
-          "Recettes et dépenses sur le tableau de bord"
+          "Factures reçues et dépenses, TVA comprise",
+          "Lecture d’une photo ou d’un PDF de justificatif et remplissage du formulaire",
+          "Jusqu’à 10 pièces jointes par dépense",
+          "Catégories et filtres",
+          "Recettes et dépenses comparées sur le tableau de bord"
         ],
         "steps": [
-          "Ajoutez une dépense avec le fournisseur, le montant et la date.",
-          "Elle est prise en compte dans vos synthèses et votre estimation d’impôt.",
-          "En fin de période, exportez le tout pour votre expert-comptable."
+          "Ajoutez une dépense, ou déposez une photo ou un PDF du justificatif.",
+          "Vérifiez le fournisseur, le montant, la TVA et la date remplis, puis enregistrez.",
+          "La dépense est prise en compte dans vos synthèses, votre estimation d’impôt et vos exports."
         ],
         "faq": [
           {
-            "q": "Les dépenses figurent-elles dans la déclaration de TVA ?",
-            "a": "Oui, les dépenses avec TVA alimentent les exports de la déclaration de TVA tchèque et de l’état de contrôle."
+            "q": "Les dépenses vont-elles dans la déclaration de TVA ?",
+            "a": "Oui, les dépenses avec TVA alimentent les fichiers tchèques et slovaques de déclaration de TVA et de relevé de contrôle."
           },
           {
-            "q": "Puis-je exporter mes dépenses ?",
-            "a": "Oui, au format CSV."
+            "q": "Puis-je exporter les dépenses ?",
+            "a": "Oui, en CSV, et aussi dans les fichiers Pohoda et Money S3 pour votre comptable."
+          }
+        ],
+        "details": [
+          {
+            "title": "Lecture des justificatifs",
+            "text": [
+              "Déposez une photo ou un PDF dans le formulaire de nouvelle dépense. L’application cherche d’abord un QR code sur le document. Si le QR code contient les données de la facture, le formulaire est rempli à partir de celui-ci, sans IA. Sinon, l’IA lit le fichier (JPEG, PNG, WebP, GIF ou PDF jusqu’à 10 Mo) et remplit le fournisseur, le numéro d’entreprise, le numéro de TVA, le numéro du document, le symbole variable, les dates, le total, le taux de TVA, la devise et la catégorie. Rien n’est enregistré tant que vous n’avez pas vérifié et cliqué sur enregistrer.",
+              "Une lecture par IA consomme un crédit IA. Free dispose de 5 crédits par mois, Start 30, Plus 150 et Business 500 ; une lecture qui échoue rend le crédit. Avec votre propre clé IA, les lectures ne consomment pas de crédits."
+            ]
+          },
+          {
+            "title": "Ce que contient une dépense",
+            "text": [
+              "Fournisseur, description, montant avec un taux de TVA, devise, date, catégorie, numéro du document, symbole variable, date d’échéance et statut de paiement. Il y a dix catégories, comme matériel, services, logiciels, déplacements, carburant ou loyer. Vous pouvez joindre jusqu’à 10 fichiers de 5 Mo chacun : PDF, images, CSV, TXT ou XML. Pour les entreprises tchèques, une dépense peut relever de l’autoliquidation nationale.",
+              "Un paiement bancaire sortant qui n’est rapproché de rien peut devenir une dépense en un clic ; l’application relie le paiement et marque la dépense comme payée."
+            ]
+          },
+          {
+            "title": "Où vont les dépenses",
+            "text": [
+              "Les dépenses apparaissent dans les synthèses du tableau de bord et l’estimation d’impôt, dans le CSV des dépenses, dans les fichiers Pohoda et Money S3 en tant que factures reçues, et dans les fichiers de TVA tchèques et slovaques. L’enregistrement des dépenses est inclus dans toutes les formules. Un seul taux de TVA par dépense ; un justificatif avec deux taux demande deux dépenses. Les fichiers ISDOC reçus ne sont pas importés."
+            ]
           }
         ]
       },
@@ -6941,9 +7028,9 @@
         "lead": "Les assujettis à la TVA tchèques ne ressaisissent plus les chiffres dans les formulaires. Téléchargez le XML et déposez-le sur le portail fiscal.",
         "points": [
           "Déclaration de TVA (DPHDP3) en XML",
-          "État de contrôle (DPHKH1) avec chaque document",
-          "État récapitulatif (DPHSHV) pour les livraisons intra-UE",
-          "Les fichiers sont acceptés par le portail EPO et la boîte de données (datová schránka)"
+          "Relevé de contrôle (DPHKH1) avec chaque document",
+          "État récapitulatif (DPHSHV) pour les livraisons dans l’UE",
+          "Chaque fichier est vérifié par rapport au schéma XML actuel de l’administration fiscale"
         ],
         "steps": [
           "Émettez vos factures et enregistrez vos dépenses au cours de la période.",
@@ -6952,12 +7039,34 @@
         ],
         "faq": [
           {
-            "q": "L’application dépose-t-elle la déclaration à ma place ?",
-            "a": "Non. Nous préparons le fichier ; vous le déposez et le transmettez vous-même et restez responsable de la déclaration."
+            "q": "L’application dépose-t-elle la déclaration pour moi ?",
+            "a": "Non. Nous préparons le fichier ; vous le téléversez et le déposez vous-même et restez responsable de la déclaration."
           },
           {
-            "q": "Est-ce aussi utile pour les non-assujettis à la TVA ?",
-            "a": "Les non-assujettis n’ont pas besoin de ces fichiers ; ils peuvent utiliser le récapitulatif annuel des recettes et dépenses."
+            "q": "Est-ce aussi pour les non-assujettis à la TVA ?",
+            "a": "Les non-assujettis n’ont pas besoin de ces fichiers ; ils peuvent utiliser la synthèse annuelle des recettes et des dépenses."
+          }
+        ],
+        "details": [
+          {
+            "title": "Comment préparer les fichiers",
+            "text": [
+              "Ouvrez Paramètres → Exports comptables, choisissez une déclaration mensuelle ou trimestrielle et la période, puis téléchargez le fichier dont vous avez besoin. Les données viennent des factures que vous avez émises et des dépenses que vous avez enregistrées. Dans le relevé de contrôle, les documents de plus de 10 000 CZK sont listés un par un et les plus petits sont additionnés. L’état récapitulatif n’est créé que s’il y a quelque chose à déclarer.",
+              "Chaque fichier est vérifié par rapport au schéma que l’administration fiscale publie actuellement. Si quelque chose ne correspond pas, l’application vous dit quoi, et elle signale aussi les codes d’autoliquidation ou numéros de TVA manquants. Téléversez le fichier sur le portail EPO, vérifiez-le là-bas et déposez-le. L’application affiche un court guide pour EPO."
+            ]
+          },
+          {
+            "title": "Slovaquie et personnes identifiées",
+            "text": [
+              "Les entreprises slovaques obtiennent la déclaration de TVA, le relevé de contrôle et l’état récapitulatif slovaques en XML pour le portail eDane. Pour une personne identifiée, l’application prépare la déclaration de TVA mensuelle et laisse de côté le relevé de contrôle, que les personnes identifiées ne déposent pas."
+            ]
+          },
+          {
+            "title": "Formule et échéances",
+            "text": [
+              "Les fichiers de TVA sont inclus à partir de la formule Plus. Avec Free et Start, vous pouvez télécharger une déclaration pour essayer, et acheter les suivantes pour 49 CZK chacune. Les assujettis à la TVA et les personnes identifiées tchèques et slovaques reçoivent un rappel par e-mail et dans l’application quelques jours avant l’échéance et le jour même.",
+              "L’application ne dépose rien sur EPO, eDane ou dans une boîte de données. Vous téléversez et déposez le fichier vous-même, et la déclaration reste sous votre responsabilité."
+            ]
           }
         ]
       },
@@ -6967,24 +7076,46 @@
         "description": "Exportez vos factures en XML Pohoda ou Money S3, en CSV pour Excel, ainsi qu’un récapitulatif annuel des recettes et dépenses.",
         "lead": "Votre expert-comptable ne ressaisit rien. Envoyez-lui un fichier que son logiciel sait importer.",
         "points": [
-          "Export XML des factures pour Pohoda et Money S3",
+          "XML Pohoda et Money S3 avec les factures émises et les dépenses",
           "CSV des factures et des dépenses pour Excel ou d’autres outils",
-          "Récapitulatif annuel avec conversion des devises étrangères aux taux de la ČNB",
-          "Sauvegardes des données et téléchargement de tous les documents en une fois"
+          "Filtre par date d’émission ou date du fait générateur, devise et type de document",
+          "Rôle de comptable avec ses propres places dans toutes les formules"
         ],
         "steps": [
-          "Ouvrez Exports et choisissez une période.",
-          "Choisissez un format – XML Pohoda, XML Money S3, CSV ou récapitulatif annuel.",
-          "Envoyez le fichier à votre expert-comptable."
+          "Ouvrez Paramètres → Exports comptables et choisissez un mois ou une période.",
+          "Choisissez un format – XML Pohoda, XML Money S3 ou CSV.",
+          "Envoyez le fichier à votre comptable, ou invitez-le à l’exporter lui-même."
         ],
         "faq": [
           {
             "q": "Prenez-vous en charge d’autres logiciels comptables que Pohoda ?",
-            "a": "La plupart des logiciels importent le CSV ou l’ISDOC. Pour Pohoda et Money S3, nous exportons dans leurs propres formats XML."
+            "a": "Money S3 a aussi son propre XML. La plupart des autres logiciels importent le CSV, et chaque facture peut aussi être téléchargée en ISDOC."
           },
           {
             "q": "Comment les devises étrangères sont-elles converties ?",
-            "a": "Le récapitulatif annuel convertit les factures en devises au taux de la Banque nationale tchèque."
+            "a": "Pour les entreprises tchèques, les rapports convertissent les factures en devise étrangère au taux de la Banque nationale tchèque."
+          }
+        ],
+        "details": [
+          {
+            "title": "Ce que contient chaque fichier",
+            "text": [
+              "Le CSV des factures liste les documents émis sur la période ; vous pouvez les dater par date d’émission ou date du fait générateur et filtrer par devise, langue, client, type de document et statut. Le CSV des dépenses contient la date, le fournisseur, le numéro d’entreprise, le numéro du document, le symbole variable, la description, la catégorie, le montant, le taux de TVA, la devise, la date d’échéance et le paiement.",
+              "Les fichiers Pohoda et Money S3 sont des XML au format que chaque logiciel importe. Ils contiennent les documents émis et aussi vos dépenses en tant que factures reçues, pour que votre comptable charge toute la période en une fois."
+            ]
+          },
+          {
+            "title": "Formules et pays",
+            "text": [
+              "Les fichiers CSV sont gratuits avec toutes les formules. Pohoda et Money S3 sont inclus à partir de la formule Start ; avec Free, vous avez un tel export par mois et pouvez en acheter un autre pour 19 CZK. Pohoda et Money S3 sont destinés aux entreprises tchèques et slovaques ; le CSV fonctionne partout.",
+              "Au lieu d’envoyer des fichiers, vous pouvez inviter votre comptable dans l’équipe. Chaque formule a de la place pour 2 comptables en plus des utilisateurs inclus, et le comptable peut lancer les exports lui-même."
+            ]
+          },
+          {
+            "title": "Ce qu’il ne fait pas",
+            "text": [
+              "L’application n’envoie pas les données directement dans Pohoda ou Money ; votre comptable importe le fichier. L’ISDOC se télécharge facture par facture, pas pour toute une période. Une copie complète de vos données se trouve dans Paramètres → Sauvegardes."
+            ]
           }
         ]
       },
@@ -6994,24 +7125,45 @@
         "description": "Enregistrez des paiements partiels sur une facture et voyez toujours ce qui a été payé et ce qu’il reste à régler.",
         "lead": "Toutes les factures ne sont pas réglées en une fois. Suivez les échéances et gardez un œil sur le solde.",
         "points": [
-          "Plusieurs paiements par facture avec date et montant",
-          "Solde restant sur la facture, dans les listes et sur le lien en ligne",
-          "Le QR code de paiement ne demande que le solde",
+          "Plusieurs paiements par facture, en montant ou en pourcentage",
+          "Solde restant sur le PDF, dans les listes et sur le lien en ligne",
+          "Le paiement par QR code ne demande que le solde",
           "La facture est marquée payée dès que le montant total est reçu"
         ],
         "steps": [
-          "Ajoutez un paiement reçu à la facture.",
-          "L’application recalcule le solde.",
-          "Une fois entièrement réglée, la facture est marquée payée."
+          "Ouvrez la facture, choisissez Marquer comme payée et saisissez la part reçue.",
+          "L’application l’ajoute à ce qui a déjà été payé et affiche le solde.",
+          "Une fois le montant total reçu, la facture est marquée payée."
         ],
         "faq": [
           {
-            "q": "Les paiements partiels sont-ils aussi rapprochés depuis les relevés ?",
-            "a": "Oui, un paiement du relevé inférieur au total de la facture est enregistré comme paiement partiel."
+            "q": "Les paiements partiels sont-ils aussi rapprochés à partir des relevés ?",
+            "a": "Le rapprochement automatique n’associe qu’un paiement égal au montant restant. Un paiement plus petit attend sur la page Banque, et quand vous le rapprochez à la main, il est enregistré comme paiement partiel."
           },
           {
             "q": "Les relances continuent-elles après un paiement partiel ?",
-            "a": "Oui, la facture reste impayée tant que le montant total n’est pas reçu."
+            "a": "Oui, la facture reste impayée jusqu’à réception du montant total, et la relance demande le montant restant."
+          }
+        ],
+        "details": [
+          {
+            "title": "Comment un paiement partiel est enregistré",
+            "text": [
+              "Dans le détail de la facture, choisissez Marquer comme payée, puis Paiement partiel, et saisissez le montant, ou un pourcentage du total si c’est plus simple. L’application ajoute chaque paiement à la somme déjà payée. Une facture payée en partie reste impayée ; dans la liste des factures, vous pouvez filtrer les factures impayées, payées en partie ou entièrement payées. Quand la somme atteint le total, la facture passe d’elle-même au statut payée.",
+              "Côté banque, le rapprochement automatique n’associe un paiement que s’il est égal au montant restant. Un paiement plus petit vous attend sur la page Banque ; quand vous le rapprochez de la facture à la main, il est enregistré comme paiement partiel."
+            ]
+          },
+          {
+            "title": "Où apparaît le solde",
+            "text": [
+              "Le PDF indique ce qui reste à payer, et le QR code de paiement ne demande que ce montant. Les relances indiquent le montant restant, le portail client affiche le solde, et le paiement par carte sur la facture en ligne n’est proposé que pour le reste. Dans les textes des e-mails, vous pouvez utiliser les variables {paid} et {remaining}."
+            ]
+          },
+          {
+            "title": "Limites",
+            "text": [
+              "L’application conserve le total payé, pas une liste des paiements avec leurs dates ; chaque paiement partiel est inscrit dans le journal d’audit. Si un client paie plus que le total, la facture est marquée payée et le surplus n’est enregistré nulle part ; un remboursement ou un avoir est donc à votre charge. Les paiements partiels fonctionnent avec toutes les formules."
+            ]
           }
         ]
       },
@@ -7021,8 +7173,9 @@
         "description": "Connectez la facturation à vos autres outils : une API REST avec clés, des webhooks pour Discord, Slack et vos propres systèmes, un flux RSS des factures et les dates d’échéance dans votre calendrier.",
         "lead": "Envoyez les alertes dans le chat de votre équipe et les dates d’échéance dans votre calendrier.",
         "points": [
-          "API REST avec vos propres clés d’API et une documentation",
-          "Webhooks lorsqu’une facture est payée, consultée ou en retard – Discord, Slack ou JSON signé",
+          "API REST avec vos propres clés : lecture seule, lecture et écriture, ou émission pour les commandes",
+          "Webhooks pour 13 événements, par exemple payée, consultée ou en retard – Discord, Slack ou JSON signé",
+          "Serveur MCP pour les assistants IA comme Claude ou Cursor",
           "Calendrier iCal des échéances pour Google, Apple et Outlook",
           "Flux RSS des factures émises"
         ],
@@ -7039,6 +7192,29 @@
           {
             "q": "Le calendrier est-il public ?",
             "a": "Le lien contient un jeton secret connu uniquement des personnes avec qui vous le partagez, et vous pouvez le renouveler à tout moment."
+          }
+        ],
+        "details": [
+          {
+            "title": "Les clés API et ce qu’elles permettent",
+            "text": [
+              "Le propriétaire ou un administrateur crée une clé dans Paramètres → Clés API et choisit son accès : lecture seule, lecture et écriture, ou lecture, écriture et émission de factures pour les commandes. La clé complète n’est affichée qu’une fois ; l’application ne conserve que son empreinte, et vous pouvez la révoquer à tout moment. Envoyez-la dans l’en-tête Authorization en tant que jeton Bearer.",
+              "Avec une clé, vous pouvez lire et créer des factures et des brouillons, les marquer comme payées, utiliser des modèles de facture et enregistrer des projets et du temps. Une clé ne peut pas émettre ni envoyer de factures, ni télécharger de PDF ; la seule exception est l’émission de factures pour les commandes d’une boutique, qui demande une autorisation à part et reste dans les limites quotidiennes que vous fixez. Une commande qui échoue à une vérification est enregistrée comme brouillon à vérifier."
+            ]
+          },
+          {
+            "title": "Webhooks, calendrier et RSS",
+            "text": [
+              "Dans Paramètres → Intégrations, vous pouvez ajouter jusqu’à 10 webhooks. L’application reconnaît les adresses Discord et Slack et met le message en forme pour elles ; les autres adresses reçoivent du JSON signé avec l’en-tête X-Billanta-Signature. Choisissez les événements, comme facture payée, consultée, en retard, relance envoyée, import bancaire ou échéance de TVA, et envoyez un message de test. L’envoi est tenté une seule fois, sans nouvelle tentative.",
+              "Les adresses du calendrier et du RSS contiennent un jeton secret qui vous est propre. Le calendrier contient les échéances des factures émises et reçues impayées et, pour les entreprises tchèques et slovaques, les échéances fiscales de l’année à venir."
+            ]
+          },
+          {
+            "title": "Assistants IA et limites",
+            "text": [
+              "Le serveur MCP permet à un assistant IA de lire vos factures, contacts, dépenses et paiements bancaires, et de créer des contacts, des dépenses et des brouillons de factures. Il n’émet, n’envoie et ne supprime jamais rien. Les étapes de configuration se trouvent dans Paramètres → Clés API.",
+              "Les clés API et les webhooks sont inclus à partir de la formule Start. Requêtes API par mois : Start 1 000, Plus 10 000, Business 50 000 ; 10 000 de plus coûtent 49 CZK et n’expirent pas. Le calendrier et le RSS fonctionnent avec toutes les formules."
+            ]
           }
         ]
       },
@@ -7139,11 +7315,11 @@
         "description": "Invitez vos collègues et votre expert-comptable. Rôles propriétaire, administrateur, comptable et lecteur, autorisations par domaine et plusieurs entreprises avec un seul identifiant.",
         "lead": "Chacun voit et modifie uniquement ce qui le concerne.",
         "points": [
-          "Invitations par e-mail pour les collègues et les experts-comptables externes",
+          "Invitations par e-mail pour les collègues et les comptables externes",
           "Rôles propriétaire, administrateur, comptable et lecteur",
-          "Autorisations distinctes pour les factures, les contacts, les dépenses, la banque et les rapports",
+          "Accès en lecture ou en écriture par domaine : factures, contacts, dépenses, banque, rapports, projets et factures récurrentes",
           "Plusieurs entreprises avec un seul identifiant",
-          "Paramètres de l’entreprise et clés d’API réservés aux propriétaires et administrateurs"
+          "Paramètres de l’entreprise et clés API réservés aux propriétaires et administrateurs, sauf s’ils les accordent à quelqu’un"
         ],
         "steps": [
           "Envoyez une invitation dans Paramètres → Équipe.",
@@ -7152,12 +7328,33 @@
         ],
         "faq": [
           {
-            "q": "L’expert-comptable peut-il avoir un accès en lecture seule ?",
-            "a": "Oui. Attribuez-lui le rôle lecteur, ou passez certains domaines en lecture seule pour le rôle comptable."
+            "q": "Le comptable peut-il avoir un accès en lecture seule ?",
+            "a": "Oui. Donnez-lui le rôle de lecteur, ou réglez certains domaines en lecture seule. Notez que le rôle de comptable peut modifier par défaut."
           },
           {
             "q": "Est-ce que je paie par utilisateur ?",
-            "a": "Consultez la page des tarifs. Inviter des collègues fait partie de l’application."
+            "a": "Chaque formule inclut un nombre de personnes : Free et Start 1, Plus 3, Business 10, plus jusqu’à 2 comptables avec toutes les formules. Des utilisateurs supplémentaires peuvent être achetés avec Plus et Business."
+          }
+        ],
+        "details": [
+          {
+            "title": "Les quatre rôles",
+            "text": [
+              "Le propriétaire peut tout faire et ne peut pas être retiré. Un administrateur peut aussi tout faire, y compris inviter des personnes et modifier les paramètres de l’entreprise. Un comptable peut par défaut modifier les factures, les contacts, les dépenses, les paiements bancaires et les exports, et seulement consulter les paramètres. Un lecteur voit tout et ne modifie rien.",
+              "Pour chaque personne, vous pouvez aller plus loin : régler chaque domaine sur aucun accès, lecture ou écriture, autoriser ou bloquer des actions précises comme émettre, envoyer, annuler ou approuver des dépenses, et limiter les enregistrements visibles – toute l’entreprise, tout mais en ne modifiant que les siens, ou seulement les siens. Des profils prêts à l’emploi comme Facturation, Assistant dépenses ou Conseiller fiscal remplissent cela pour vous."
+            ]
+          },
+          {
+            "title": "Combien de personnes vous pouvez ajouter",
+            "text": [
+              "Le nombre de personnes dépend de la formule, propriétaire compris : Free 1, Start 1, Plus 3, Business 10. Avec toutes les formules, vous pouvez ajouter jusqu’à 2 comptables en plus. Avec Plus et Business, vous pouvez acheter des utilisateurs supplémentaires. Après un passage à une formule inférieure, personne n’est retiré ; l’application refuse seulement les nouvelles invitations."
+            ]
+          },
+          {
+            "title": "Invitations et sécurité",
+            "text": [
+              "Une invitation est valable 7 jours. Votre collègue voit pour quelle entreprise et quel rôle elle est prévue, et doit se connecter avec l’adresse e-mail à laquelle elle a été envoyée. Élargir l’accès de quelqu’un demande une nouvelle confirmation par mot de passe, code d’authentification ou clé d’accès. Les invitations et les changements de rôle sont inscrits dans le journal d’audit."
+            ]
           }
         ]
       },
@@ -7233,10 +7430,10 @@
         "description": "Une page publique simple pour votre activité : ce que vous faites, vos tarifs et comment vous joindre. Mettez le lien dans votre signature e-mail, sur vos factures ou sur les réseaux sociaux.",
         "lead": "Une carte de visite sur le web sans créer de site. Activez-le, remplissez-le, partagez le lien.",
         "points": [
-          "Votre propre adresse de profil, y compris un sous-domaine",
-          "Description, services avec tarifs et coordonnées",
-          "Vérification en direct de la disponibilité de l’adresse",
-          "Un profil désactivé est masqué et ses paramètres restent enregistrés"
+          "Votre propre adresse de profil, avec une vérification immédiate de sa disponibilité",
+          "Description, jusqu’à 12 services avec prix, et coordonnées",
+          "Formulaire de contact et commandes en option, reçues sous forme de brouillons",
+          "Un profil désactivé est masqué et ses réglages restent enregistrés"
         ],
         "steps": [
           "Dans Paramètres → Profil public, choisissez une adresse.",
@@ -7246,11 +7443,27 @@
         "faq": [
           {
             "q": "Que devient l’ancienne adresse après un changement ?",
-            "a": "Elle cesse de fonctionner. Partagez à nouveau la nouvelle adresse."
+            "a": "Elle ne fonctionne plus. Partagez à nouveau la nouvelle adresse."
           },
           {
             "q": "Mes factures sont-elles visibles sur le profil ?",
-            "a": "Non. Le profil affiche uniquement ce que vous y écrivez."
+            "a": "Non. Le profil montre ce que vous y écrivez et les informations d’entreprise que vous choisissez d’afficher. Les factures et les coordonnées bancaires n’y figurent jamais."
+          }
+        ],
+        "details": [
+          {
+            "title": "Ce qu’affiche le profil",
+            "text": [
+              "Le profil a sa propre adresse sur Billanta, par exemple /p/votre-nom. Choisissez l’adresse dans Paramètres → Profil public : 3 à 40 caractères, lettres minuscules, chiffres et tirets. L’application vérifie tout de suite si elle est libre.",
+              "Écrivez une courte accroche et un texte sur votre activité, et ajoutez jusqu’à 12 services avec une description et un prix, soit en texte (« à partir de 500 CZK »), soit en prix unitaire. À côté, le profil peut afficher le nom de votre entreprise, son logo, son numéro d’entreprise et son numéro de TVA, son adresse, son e-mail, son site web et son téléphone. Vous décidez lesquelles de ces informations apparaissent ; le téléphone reste masqué sauf si vous l’activez. Les coordonnées bancaires ne sont jamais affichées."
+            ]
+          },
+          {
+            "title": "Formulaire de contact et commandes",
+            "text": [
+              "Un bouton Demander un devis ouvre la messagerie du visiteur avec votre adresse déjà remplie. Vous pouvez aussi activer un formulaire de contact ; les messages arrivent sous forme de notifications dans l’application. Avec les commandes activées, un visiteur choisit vos services, remplit ses coordonnées (la recherche par numéro d’entreprise fonctionne ici aussi) et envoie la commande. Elle arrive dans vos factures sous forme de brouillon à vérifier ; rien n’est émis ni envoyé par e-mail automatiquement. Si vous voulez un paiement d’avance, le visiteur voit vos coordonnées de paiement avec un QR code après la commande.",
+              "Chaque visiteur peut envoyer au maximum 5 messages ou commandes par heure. Si vous avez renseigné un métier et une ville, vous pouvez aussi apparaître dans l’annuaire des entreprises Billanta. Les modifications s’affichent sur le profil en une minute environ."
+            ]
           }
         ]
       },
@@ -7290,23 +7503,39 @@
       "templates": {
         "name": "Modèles et facturation groupée",
         "title": "Modèles de facture et facturation groupée",
-        "description": "Enregistrez une facture récurrente comme modèle et émettez-la en un clic, une par une ou en masse pour de nombreux clients.",
+        "description": "Enregistrez une facture comme modèle et réutilisez-la en un clic, une par une ou en masse pour jusqu’à 200 clients.",
         "lead": "Facturez forfaits, cotisations ou loyers à tout le monde en une fois. Chaque client reçoit son propre document.",
         "points": [
           "Un modèle à partir de n’importe quel document via « Enregistrer comme modèle »",
-          "Une galerie de préréglages prêts à l’emploi, par ex. facture d’acompte ou loyer",
-          "Émission groupée d’un même modèle pour les clients sélectionnés",
-          "Chaque document reçoit son propre numéro de la série de numérotation"
+          "Une galerie de modèles prêts à l’emploi, par exemple facture d’acompte ou loyer",
+          "Facturation groupée d’un modèle pour jusqu’à 200 clients sélectionnés",
+          "Brouillons à vérifier, ou documents émis tout de suite avec les numéros de votre série"
         ],
         "steps": [
-          "Ouvrez une facture et choisissez Enregistrer comme modèle, ou choisissez un préréglage.",
-          "Dans Facturation groupée, choisissez le modèle et les clients.",
-          "Les documents sont émis et prêts à être envoyés."
+          "Ouvrez une facture et choisissez Enregistrer comme modèle, ou prenez un modèle prêt à l’emploi.",
+          "Dans Facturation groupée, choisissez le modèle, les clients et la date d’émission.",
+          "Vous obtenez un brouillon pour chaque client, ou des documents émis si vous cochez Émettre tout de suite."
         ],
         "faq": [
           {
             "q": "Quelle différence avec les factures récurrentes ?",
-            "a": "Une facture récurrente s’émet toute seule selon un calendrier. Un modèle s’utilise quand vous le souhaitez, pour de nombreux clients à la fois."
+            "a": "Une facture récurrente crée elle-même un brouillon selon un calendrier. Un modèle s’utilise quand vous voulez, pour un client ou plusieurs à la fois."
+          }
+        ],
+        "details": [
+          {
+            "title": "Ce que retient un modèle",
+            "text": [
+              "Un modèle conserve le type de document (facture, facture proforma, avoir ou devis), le client si vous voulez le fixer, la devise, le délai de paiement en jours, le mode de paiement, les textes au-dessus et en dessous des articles et jusqu’à 200 articles avec quantité, unité, prix, taux de TVA et remise. Les modèles les plus utilisés apparaissent en premier.",
+              "Les modèles prêts à l’emploi couvrent le travail à l’heure, un forfait mensuel, la vente de marchandises, une facture d’acompte, un devis et un loyer. Choisissez-en un, modifiez ce qu’il faut et enregistrez-le comme le vôtre."
+            ]
+          },
+          {
+            "title": "La facturation groupée pas à pas",
+            "text": [
+              "Ouvrez Factures → Facturation groupée, choisissez le modèle et cochez les clients parmi vos contacts. Rechercher et Tout sélectionner aident pour les longues listes ; une exécution prend jusqu’à 200 clients. Fixez une date d’émission commune ; la date d’échéance est la date d’émission plus le délai de paiement du modèle. Par défaut, chaque client reçoit un brouillon que vous pouvez vérifier et émettre. Si vous cochez Émettre tout de suite, chaque document est émis immédiatement et reçoit le numéro suivant de votre série de numérotation.",
+              "Chaque client reçoit les mêmes articles et les mêmes montants. La facturation groupée n’envoie pas d’e-mails ; envoyez les documents depuis la liste des factures quand vous êtes prêt. Avec la formule Free, les documents émis comptent dans sa limite mensuelle de 10."
+            ]
           }
         ]
       },
@@ -7342,23 +7571,43 @@
       "bilingual": {
         "name": "Factures bilingues",
         "title": "Factures bilingues pour vos clients étrangers",
-        "description": "Les libellés de la facture PDF peuvent être en deux langues, par ex. « Datum vystavení / Issue date ». Vous avez le choix entre 16 langues, dont le tchèque, le slovaque, l’anglais et l’allemand.",
+        "description": "Les libellés de la facture PDF peuvent être en deux langues, par exemple « Datum vystavení / Issue date ». Vous avez le choix entre 18 langues, dont le tchèque, le slovaque, l’anglais et l’allemand.",
         "lead": "Votre client étranger comprend la facture, votre comptable local aussi.",
         "points": [
-          "Deuxième langue des libellés : l’une des 16 langues des documents",
-          "Toute l’application et les e-mails en trois langues",
+          "Deuxième langue des libellés : n’importe laquelle des 18 langues de documents",
+          "Tous les types de documents : facture, facture proforma, avoir et devis",
           "Factures en devise étrangère avec conversion au taux de change",
           "Si la facture est déjà dans cette langue, elle reste monolingue"
         ],
         "steps": [
-          "Dans Paramètres → Factures, choisissez la deuxième langue du PDF.",
+          "Dans Paramètres → Factures, choisissez PDF bilingue et la deuxième langue.",
           "Émettez la facture comme d’habitude.",
           "Le PDF affiche les libellés dans les deux langues."
         ],
         "faq": [
           {
-            "q": "Les textes des lignes sont-ils aussi traduits ?",
-            "a": "Non. Les libellés du document sont bilingues ; vous rédigez les lignes comme vous le souhaitez."
+            "q": "Les textes des articles sont-ils aussi traduits ?",
+            "a": "Non. Les libellés du document sont bilingues ; vous rédigez les articles comme vous le souhaitez."
+          },
+          {
+            "q": "L’e-mail avec la facture est-il aussi bilingue ?",
+            "a": "Non. L’e-mail est dans la langue principale de la facture. Les e-mails aux clients peuvent être dans n’importe laquelle des 18 langues de documents."
+          }
+        ],
+        "details": [
+          {
+            "title": "Comment les deux langues sont combinées",
+            "text": [
+              "Chaque facture a une langue principale, que vous choisissez dans le champ Langue du formulaire de facture ; la valeur par défaut de l’entreprise se trouve dans les paramètres des factures. Avec une deuxième langue PDF activée, chaque libellé du PDF affiche les deux versions, par exemple « Odběratel / Customer » ou « Datum splatnosti / Due date ». Les libellés identiques dans les deux langues ne sont imprimés qu’une fois.",
+              "Vous pouvez combiner deux des 18 langues de documents : tchèque, slovaque, anglais, allemand, polonais, français, espagnol, italien, néerlandais, portugais, hongrois, roumain, ukrainien, bulgare, slovène, croate, japonais et thaï. Si vous émettez une facture directement dans la deuxième langue, le PDF est uniquement dans cette langue, sans libellés en double."
+            ]
+          },
+          {
+            "title": "Ce qui reste dans une seule langue",
+            "text": [
+              "Seuls les libellés imprimés sont bilingues. Les descriptions d’articles et les notes restent exactement comme vous les écrivez ; pour un client étranger, rédigez-les dans une langue qu’il comprend, ou dans les deux. L’e-mail avec la facture, la page de facture en ligne et le fichier ISDOC utilisent uniquement la langue principale du document.",
+              "La deuxième langue est un réglage unique pour toute l’entreprise. Il n’y a pas de deuxième langue distincte par client ; pour une facture donnée, vous changez la langue principale dans le formulaire. Le réglage est inclus dans toutes les formules, et les propriétaires et administrateurs peuvent le modifier."
+            ]
           }
         ]
       },
@@ -7370,9 +7619,9 @@
         "points": [
           "Texte personnalisé pour les e-mails de facture et de relance",
           "Un champ vide utilise le texte par défaut",
-          "Variables comme {number}, {due_date}, {vs} ou {customer}",
-          "Vos propres variables, utilisables dans les e-mails et les notes",
-          "Variables numériques dans les formules des champs personnalisés de facture"
+          "Des variables comme {number}, {due_date}, {vs} ou {customer}",
+          "Jusqu’à 30 variables personnalisées dans les e-mails et les notes",
+          "Variables numériques dans les formules des champs de facture personnalisés"
         ],
         "steps": [
           "Dans Paramètres → E-mails aux clients, modifiez les textes.",
@@ -7383,6 +7632,27 @@
           {
             "q": "Où trouver la liste des variables ?",
             "a": "Dans Paramètres → Variables, où vous pouvez aussi ajouter les vôtres."
+          }
+        ],
+        "details": [
+          {
+            "title": "Ce que vous pouvez régler",
+            "text": [
+              "Dans Paramètres → E-mails clients, vous définissez le nom d’expéditeur que voient vos clients, l’adresse de réponse (par défaut l’e-mail de votre entreprise) et si vous voulez une copie cachée de chaque e-mail. Ensuite, vous modifiez l’objet et le texte de l’e-mail de facture et de l’e-mail de relance, une signature commune et la couleur du bouton. Un aperçu montre le résultat.",
+              "Les e-mails partent de l’adresse d’envoi de Billanta avec votre nom et votre adresse de réponse, pas de votre propre serveur de messagerie. Le PDF est joint par défaut ; pour les entreprises tchèques et slovaques, vous pouvez aussi joindre le fichier ISDOC, ainsi que les fichiers que vous avez marqués pour envoi sur la facture. L’e-mail indique aussi le montant, la date d’échéance, le symbole variable, un QR code de paiement et un lien vers la facture en ligne."
+            ]
+          },
+          {
+            "title": "Variables",
+            "text": [
+              "Les variables intégrées comprennent {number}, {amount}, {remaining}, {due_date}, {issue_date}, {vs}, {customer}, {link}, {company}, {iban}, {year} et {reminder_no} ; la liste complète se trouve dans Paramètres → Variables. Vous pouvez en ajouter jusqu’à 30, par exemple un numéro de contrat, et les utiliser dans les textes des e-mails, la signature et les notes au-dessus et en dessous des articles. Une variable que l’application ne connaît pas reste dans le texte telle que vous l’avez tapée."
+            ]
+          },
+          {
+            "title": "Bon à savoir",
+            "text": [
+              "L’e-mail suit la langue de la facture, mais votre texte personnalisé est une seule version utilisée pour toutes les langues. Les e-mails de relance n’ont pas de pièce jointe, seulement le lien vers la facture. L’application enregistre si un e-mail a été remis ou rejeté, et vous prévient quand le client ouvre la facture en ligne ; elle ne suit pas l’ouverture des e-mails. Les réglages des e-mails sont inclus dans toutes les formules."
+            ]
           }
         ]
       },
@@ -7495,28 +7765,50 @@
         "lead": "Une seule connexion, une comptabilité séparée pour chaque entreprise.",
         "points": [
           "Ajoutez une entreprise dans Paramètres → Mes entreprises",
-          "Changez d’entreprise depuis le menu sous votre avatar",
-          "Les données, séries de numérotation, banques et sauvegardes restent séparées",
-          "Un rôle différent dans chaque entreprise, par ex. propriétaire ici, comptable là-bas",
+          "Passez d’une entreprise à l’autre depuis le menu sous votre avatar",
+          "Données, séries de numérotation, banque et sauvegardes restent séparées",
+          "Un rôle différent dans chaque entreprise, par exemple propriétaire ici, comptable là",
           "Les comptables gèrent plusieurs clients sans comptes supplémentaires"
         ],
         "steps": [
-          "Ouvrez Paramètres → Mes entreprises.",
+          "Ouvrez Paramètres → Mes entreprises, ou Ajouter une entreprise dans le menu de l’avatar.",
           "Saisissez le nom de la nouvelle entreprise et acceptez les conditions.",
-          "Complétez les informations de l’entreprise et commencez à facturer."
+          "Remplissez les informations de l’entreprise et commencez à facturer."
         ],
         "faq": [
           {
             "q": "Chaque entreprise est-elle facturée séparément ?",
-            "a": "Chaque entreprise a sa propre formule. Vous pouvez utiliser la formule gratuite pour chacune d’elles."
+            "a": "Oui, chaque entreprise a sa propre formule, et vous pouvez utiliser la formule gratuite pour chacune. L’essai gratuit d’une formule payante est en principe proposé une fois par personne ; une deuxième entreprise dont vous êtes propriétaire commence donc en général avec Free."
           },
           {
-            "q": "Puis-je déplacer des documents d’une entreprise à l’autre ?",
+            "q": "Puis-je déplacer des documents entre entreprises ?",
             "a": "Non, un document appartient toujours à une seule entreprise. Chaque entreprise a aussi sa propre liste de contacts."
           },
           {
             "q": "Combien d’entreprises puis-je avoir ?",
-            "a": "Jusqu’à 10 en tant que propriétaire. N’importe qui peut vous inviter dans d’autres entreprises via son équipe."
+            "a": "Jusqu’à 10 en tant que propriétaire, et 10 de plus pour chaque option de places d’entreprise. N’importe qui peut vous inviter dans d’autres entreprises via son équipe."
+          }
+        ],
+        "details": [
+          {
+            "title": "Comment les entreprises restent séparées",
+            "text": [
+              "Chaque entreprise a ses propres factures, contacts, dépenses, séries de numérotation, comptes bancaires, paramètres, équipe et formule. La séparation est assurée par la base de données elle-même : quand vous travaillez dans une entreprise, l’application ne peut lire et écrire que les enregistrements de cette entreprise. Changer d’entreprise prend un clic dans le menu de l’avatar ou dans Paramètres → Mes entreprises, et l’application se souvient de l’entreprise que vous aviez ouverte.",
+              "Votre rôle peut être différent dans chaque entreprise. Vous pouvez être propriétaire de votre entreprise individuelle, administrateur dans la société d’un ami et comptable pour plusieurs clients, avec un seul e-mail et un seul mot de passe."
+            ]
+          },
+          {
+            "title": "Ajouter une entreprise pas à pas",
+            "text": [
+              "Allez dans Paramètres → Mes entreprises, saisissez le nom sous Ajouter une autre entreprise, acceptez les conditions et cliquez sur Créer l’entreprise. Vous en devenez propriétaire et arrivez sur Informations de l’entreprise. Saisissez le numéro d’entreprise et l’application remplit le nom et l’adresse à partir du registre des entreprises. Configurez ensuite le compte bancaire et la série de numérotation, et émettez la première facture.",
+              "Le pays fiscal est choisi pendant la configuration et peut être modifié jusqu’à l’émission de la première facture."
+            ]
+          },
+          {
+            "title": "Limites et facturation",
+            "text": [
+              "Vous pouvez être propriétaire de 10 entreprises au maximum. Si vous en avez besoin de plus, ajoutez 10 places supplémentaires pour 99 CZK par mois, avec n’importe quelle formule. Les entreprises auxquelles vous avez été invité ne comptent pas. Chaque entreprise a sa propre formule et sa propre facture ; il n’y a pas d’abonnement commun pour toutes, et les documents ou contacts ne peuvent pas être déplacés d’une entreprise à une autre."
+            ]
           }
         ]
       },

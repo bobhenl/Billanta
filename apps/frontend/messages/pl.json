@@ -6708,6 +6708,7 @@
     "stepsTitle": "Jak to działa",
     "faqTitle": "FAQ",
     "relatedTitle": "Więcej funkcji",
+    "linksTitle": "Powiązane funkcje, kalkulatory i poradniki",
     "cta": "Załóż darmowe konto",
     "ctaNote": "Bez karty kredytowej. Wszystkie funkcje są dostępne od razu po rejestracji.",
     "more": "Dowiedz się więcej",
@@ -6745,11 +6746,11 @@
         "description": "Eksportuj faktury jako ISDOC – czeski standard e-faktur, który zaimportuje większość programów księgowych.",
         "lead": "ISDOC to czeski format faktury elektronicznej. Twoja księgowa importuje go bez przepisywania czegokolwiek.",
         "points": [
-          "Eksport ISDOC dowolnej faktury jednym kliknięciem",
-          "Zawiera sprzedawcę, nabywcę, pozycje, stawki VAT i dane płatności",
-          "Przydatne dla księgowych, dużych klientów i instytucji publicznych",
-          "Dostępne jest też pobieranie w PDF i CSV",
-          "Plik e-faktury UBL 2.1 (Peppol BIS 3.0) dla klientów ze Słowacji; wysyłka przez Peppol pod słowacki obowiązek od 2027 roku jest w przygotowaniu"
+          "Pobieranie ISDOC 6.0.2 dla każdej wystawionej faktury",
+          "Zawiera dostawcę, klienta, pozycje, stawki VAT i dane do płatności",
+          "Opcjonalnie załączany do e-maila z fakturą",
+          "Dostępne jest też pobieranie PDF",
+          "E-faktura w formacie UBL 2.1 (Peppol BIS 3.0), np. dla słowackich klientów"
         ],
         "steps": [
           "Wystaw fakturę jak zwykle.",
@@ -6759,11 +6760,32 @@
         "faq": [
           {
             "q": "Kto potrzebuje ISDOC?",
-            "a": "Głównie księgowe i firmy, które importują faktury automatycznie. Niektóre instytucje publiczne i duże firmy wymagają e-faktur."
+            "a": "Głównie księgowi i firmy, które automatycznie importują faktury. Niektóre instytucje publiczne i duże firmy wymagają e-faktur."
           },
           {
             "q": "Czy ISDOC zastępuje PDF?",
-            "a": "Nie, uzupełnia go. Klient nadal dostaje czytelny PDF; ISDOC jest dla maszyn."
+            "a": "Nie, uzupełnia go. Twój klient nadal dostaje czytelny PDF; ISDOC jest dla maszyn."
+          }
+        ],
+        "details": [
+          {
+            "title": "Jak dostać plik",
+            "text": [
+              "Wystaw fakturę, otwórz ją i wybierz ISDOC w menu Więcej. Plik powstaje z aktualnych danych wystawionego dokumentu w wersji ISDOC 6.0.2. Szkice nie mają pliku ISDOC, bo nie są jeszcze ostateczne.",
+              "Jeśli Twój klient lub jego księgowy chce ISDOC przy każdej fakturze, włącz załącznik ISDOC w Ustawienia → E-maile do klientów. Każdy e-mail z fakturą będzie wtedy zawierał PDF i plik .isdoc razem."
+            ]
+          },
+          {
+            "title": "UBL i Peppol",
+            "text": [
+              "Oprócz ISDOC możesz pobrać plik UBL 2.1 w formacie Peppol BIS 3.0 dla faktur i faktur korygujących. Słowacja planuje wymagać ustrukturyzowanych e-faktur od 2027 roku, a UBL to format tam używany. Przed pobraniem aplikacja może sprawdzić, czy faktura ma wszystko, czego wymaga Peppol. Plik służy do pobrania; aplikacja nie wysyła go za Ciebie przez sieć Peppol."
+            ]
+          },
+          {
+            "title": "Kto może z tego korzystać",
+            "text": [
+              "ISDOC to czeski format i jest oferowany czeskim i słowackim firmom; firmy z innych krajów dostają UBL. Pobieranie jest w każdym planie. Aplikacja nie importuje otrzymanych plików ISDOC. Żeby zajrzeć do takiego pliku, otwórz go w darmowej przeglądarce ISDOC, która sprawdza go też pod kątem wymaganych danych faktury."
+            ]
           }
         ]
       },
@@ -6800,24 +6822,40 @@
         "description": "Po terminie płatności wysyłamy klientowi e-mailem uprzejme przypomnienie. Ty wybierasz odstęp i maksymalną liczbę przypomnień.",
         "lead": "Przestań pilnować, kto nie zapłacił. Przypomnienia wychodzą automatycznie, gdy faktura jest po terminie.",
         "points": [
-          "Przypomnienia o zaległościach wysyłane e-mailem automatycznie",
-          "Konfigurowalny odstęp między przypomnieniami i ich maksymalna liczba",
+          "Przypomnienia o zaległych płatnościach wysyłane automatycznie e-mailem",
+          "Ustawiany odstęp między przypomnieniami i ich maksymalna liczba",
           "Każde przypomnienie zawiera link do faktury z płatnością QR",
           "Przypomnienia ustają, gdy tylko faktura zostanie opłacona"
         ],
         "steps": [
-          "Włącz przypomnienia w ustawieniach faktur i wybierz odstęp.",
-          "Faktura po terminie płatności zostaje oznaczona jako zaległa.",
-          "Klient dostaje przypomnienia, dopóki nie zapłaci lub nie zostanie osiągnięty limit."
+          "Przypomnienia są domyślnie włączone; odstęp i maksymalną liczbę ustawisz w Ustawienia → Faktury.",
+          "Faktura po terminie płatności jest oznaczana jako zaległa.",
+          "Twój klient dostaje przypomnienia, dopóki nie zapłaci lub nie zostanie osiągnięty limit."
         ],
         "faq": [
           {
-            "q": "Jak często są wysyłane przypomnienia?",
-            "a": "Domyślny odstęp to 7 dni; możesz go zmienić razem z maksymalną liczbą w ustawieniach."
+            "q": "Jak często wysyłane są przypomnienia?",
+            "a": "Domyślnie co 7 dni, najwyżej 3 razy. Obie wartości zmienisz w Ustawienia → Faktury."
           },
           {
             "q": "Czy mogę wysłać przypomnienie ręcznie?",
-            "a": "Tak, przypomnienie do zaległej faktury możesz wysłać w dowolnym momencie."
+            "a": "Tak, ze szczegółów faktury w dowolnym momencie, także przed terminem płatności i w planie Free."
+          }
+        ],
+        "details": [
+          {
+            "title": "Kiedy wychodzi przypomnienie",
+            "text": [
+              "Raz dziennie aplikacja szuka wystawionych faktur i faktur proforma, których termin płatności minął i które nie są jeszcze w pełni opłacone. Pierwsze przypomnienie wychodzi przy pierwszym uruchomieniu po terminie płatności, kolejne po ustawionym odstępie. Domyślnie odstęp wynosi 7 dni, a maksimum to 3 przypomnienia; odstęp możesz ustawić od 1 do 60 dni, a maksimum od 1 do 10. Oferty i faktury korygujące nigdy nie dostają przypomnień, podobnie jak klienci bez adresu e-mail.",
+              "Każde przypomnienie jest w języku faktury i podaje pozostałą kwotę, termin płatności, symbol zmienny i kod QR do płatności, z linkiem do faktury online. Od drugiego przypomnienia ton jest bardziej stanowczy. Temat i treść możesz zmienić w Ustawienia → E-maile do klientów, używając zmiennych, np. {reminder_no} lub {remaining}."
+            ]
+          },
+          {
+            "title": "Plany i przypomnienia ręczne",
+            "text": [
+              "Automatyczne przypomnienia są w planie Start i wyższych. W każdym planie, także w Free, możesz wysłać przypomnienie ręcznie ze szczegółów faktury, nawet przed terminem płatności. Aplikacja powiadamia Cię o zaległych fakturach i o każdym wysłanym przypomnieniu.",
+              "Przypomnienia nie doliczają odsetek za zwłokę ani opłat i są wysyłane tylko e-mailem. Do formalnego pisma użyj darmowych wzorów przypomnienia i wezwania do zapłaty."
+            ]
           }
         ]
       },
@@ -6887,23 +6925,49 @@
         "lead": "Jesteś w drodze i musisz komuś wystawić fakturę? Wyślij wiadomość głosową, a szkic będzie czekał w aplikacji.",
         "points": [
           "Wiadomości głosowe przez połączone konto Telegram",
-          "AI rozpoznaje klienta, pozycje, ilości i ceny",
-          "Tworzy szkic – nic nie wychodzi bez Twojej kontroli",
-          "Działa po czesku i po słowacku"
+          "AI rozpoznaje nazwę klienta, pozycje, ilości i ceny",
+          "Powstaje szkic – nic nie zostanie wystawione ani wysłane bez Twojego sprawdzenia",
+          "Stworzone z myślą o języku czeskim i słowackim"
         ],
         "steps": [
-          "Połącz Telegram w ustawieniach.",
-          "Powiedz, komu i za co wystawiasz fakturę.",
-          "Sprawdź szkic w aplikacji i wystaw go."
+          "Właściciel lub administrator łączy Telegram w Ustawienia → Telegram i WhatsApp.",
+          "Wyślij botowi wiadomość głosową: komu i za co wystawiasz fakturę.",
+          "Otwórz szkic w Fakturach, sprawdź klienta i pozycje, a potem wystaw fakturę."
         ],
         "faq": [
           {
-            "q": "Czy faktura wyjdzie bez mojej kontroli?",
-            "a": "Nie. Wiadomość głosowa zawsze tworzy tylko szkic, który potwierdzasz."
+            "q": "Czy faktura wyjdzie bez mojego sprawdzenia?",
+            "a": "Nie. Wiadomość głosowa zawsze tworzy tylko szkic, który zatwierdzasz."
           },
           {
             "q": "Czy muszę mówić oficjalnie?",
             "a": "Nie, wystarczy zwykły, codzienny język."
+          },
+          {
+            "q": "Czy wiadomość głosowa zużywa moje kredyty AI?",
+            "a": "Nie. Wiadomości głosowe wysłane przez Telegram nie wliczają się do miesięcznych kredytów AI Twojego planu."
+          }
+        ],
+        "details": [
+          {
+            "title": "Co dzieje się z Twoją wiadomością głosową",
+            "text": [
+              "Bot pobiera nagranie, zamienia je na tekst i wyciąga to, czego potrzebuje faktura: nazwę klienta, jego numer identyfikacyjny firmy, jeśli go podasz, pozycje z ilością i ceną jednostkową, stawkę VAT, jeśli ją wspomnisz, walutę i ewentualną notatkę. Gdy podasz numer identyfikacyjny firmy, aplikacja sprawdza go w rejestrze ARES.",
+              "Wynikiem jest szkic na Twojej liście faktur, oznaczony do sprawdzenia, jeszcze bez numeru. Jeśli numeru firmy nie ma w rejestrze, szkic jest oznaczony, żebyś przyjrzał się mu dokładniej. Wybierz klienta z kontaktów, dodaj termin płatności, sprawdź kwoty i wystaw fakturę jednym kliknięciem."
+            ]
+          },
+          {
+            "title": "Łączenie i limity",
+            "text": [
+              "Tylko właściciel lub administrator firmy może połączyć Telegram. Aplikacja pokazuje jednorazowy kod ważny przez 30 minut; przycisk otwiera bota z już wpisanym kodem. Połącz go w prywatnym czacie. Jedno konto Telegram należy do jednej firmy, ale kilku współpracowników może połączyć swoje własne konta z tą samą firmą.",
+              "Wiadomość głosowa może trwać do 10 minut, a jedna osoba może wysłać do 20 wiadomości na godzinę. Dłuższe wiadomości są pomijane."
+            ]
+          },
+          {
+            "title": "Czego to nie robi",
+            "text": [
+              "Kanał głosowy nigdy nie wystawia faktury, nie nadaje jej numeru i jej nie wysyła. Wystawienie to zawsze kliknięcie człowieka w aplikacji. WhatsApp nie jest jeszcze podłączony; na razie działa tylko Telegram. Bot odpowiada po czesku. Jeśli wolisz wpisać lub wkleić tekst zamówienia, użyj zamiast tego wypełniania faktury przez AI w formularzu faktury."
+            ]
           }
         ]
       },
@@ -6913,24 +6977,47 @@
         "description": "Zapisuj otrzymane faktury i wydatki w jednym miejscu i zobacz swoje przychody, koszty oraz szacowany zysk netto.",
         "lead": "Wydatki należą obok faktur. Prowadź je w tej samej aplikacji i zobacz rzeczywisty wynik swojej działalności.",
         "points": [
-          "Otrzymane faktury i wydatki z VAT",
-          "Kategorie i wyszukiwanie",
-          "Eksport CSV dla księgowej",
-          "Przychody a wydatki na pulpicie"
+          "Faktury otrzymane i wydatki z VAT",
+          "Odczyt zdjęcia lub PDF paragonu i wypełnienie formularza",
+          "Do 10 załączników na wydatek",
+          "Kategorie i filtry",
+          "Przychody i wydatki na pulpicie"
         ],
         "steps": [
-          "Dodaj wydatek z dostawcą, kwotą i datą.",
-          "Wlicza się do Twoich przeglądów i szacunku podatku.",
-          "Na koniec okresu wyeksportuj wszystko dla księgowej."
+          "Dodaj wydatek albo przeciągnij zdjęcie lub PDF dokumentu.",
+          "Sprawdź wypełnionego dostawcę, kwotę, VAT i datę, a potem zapisz.",
+          "Wydatek wlicza się do Twoich zestawień, szacunku podatku i eksportów."
         ],
         "faq": [
           {
             "q": "Czy wydatki trafiają do deklaracji VAT?",
-            "a": "Tak, wydatki z VAT zasilają eksporty czeskiej deklaracji VAT i raportu kontrolnego."
+            "a": "Tak, wydatki z VAT trafiają do plików czeskiej i słowackiej deklaracji VAT oraz raportu kontrolnego."
           },
           {
-            "q": "Czy mogę wyeksportować wydatki?",
-            "a": "Tak, jako CSV."
+            "q": "Czy mogę eksportować wydatki?",
+            "a": "Tak, jako CSV, a także w plikach dla Pohoda i Money S3 dla Twojego księgowego."
+          }
+        ],
+        "details": [
+          {
+            "title": "Odczyt dokumentów",
+            "text": [
+              "Przeciągnij zdjęcie lub PDF do formularza nowego wydatku. Aplikacja najpierw szuka na dokumencie kodu QR. Jeśli kod QR zawiera dane faktury, formularz wypełnia się z niego, bez AI. W przeciwnym razie AI odczytuje plik (JPEG, PNG, WebP, GIF lub PDF do 10 MB) i wypełnia dostawcę, numer identyfikacyjny firmy, numer VAT, numer dokumentu, symbol zmienny, daty, kwotę łączną, stawkę VAT, walutę i kategorię. Nic nie zostanie zapisane, dopóki tego nie sprawdzisz i nie klikniesz Zapisz.",
+              "Jeden odczyt przez AI zużywa jeden kredyt AI. Free ma 5 kredytów miesięcznie, Start 30, Plus 150, a Business 500; nieudany odczyt zwraca kredyt. Z własnym kluczem AI odczyty nie zużywają kredytów."
+            ]
+          },
+          {
+            "title": "Co zawiera wydatek",
+            "text": [
+              "Dostawcę, opis, kwotę z jedną stawką VAT, walutę, datę, kategorię, numer dokumentu, symbol zmienny, termin płatności i informację, czy jest opłacony. Jest dziesięć kategorii, np. materiał, usługi, oprogramowanie, podróże, paliwo czy czynsz. Możesz załączyć do 10 plików po 5 MB: PDF, obrazy, CSV, TXT lub XML. W czeskich firmach wydatek może być objęty krajowym odwrotnym obciążeniem.",
+              "Wychodzącą płatność bankową, która nie jest do niczego przypisana, możesz jednym kliknięciem zamienić w wydatek; aplikacja połączy płatność i oznaczy wydatek jako opłacony."
+            ]
+          },
+          {
+            "title": "Gdzie trafiają wydatki",
+            "text": [
+              "Wydatki pojawiają się w zestawieniach na pulpicie i w szacunku podatku, w CSV wydatków, w plikach dla Pohoda i Money S3 jako faktury otrzymane oraz w czeskich i słowackich plikach VAT. Ewidencja wydatków jest w każdym planie. Jedna stawka VAT na wydatek; dokument z dwiema stawkami wymaga dwóch wydatków. Otrzymane pliki ISDOC nie są importowane."
+            ]
           }
         ]
       },
@@ -6941,9 +7028,9 @@
         "lead": "Czescy podatnicy VAT nie przepisują liczb do formularzy. Pobierz XML i wgraj go na portal podatkowy.",
         "points": [
           "Deklaracja VAT (DPHDP3) jako XML",
-          "Raport kontrolny (DPHKH1) ze wszystkimi dokumentami",
+          "Raport kontrolny (DPHKH1) z każdym dokumentem",
           "Informacja podsumowująca (DPHSHV) dla dostaw w UE",
-          "Pliki przyjmuje portal EPO i skrzynka danych"
+          "Każdy plik jest sprawdzany według aktualnego schematu XML urzędu skarbowego"
         ],
         "steps": [
           "W trakcie okresu wystawiaj faktury i zapisuj wydatki.",
@@ -6953,11 +7040,33 @@
         "faq": [
           {
             "q": "Czy aplikacja złoży deklarację za mnie?",
-            "a": "Nie. My przygotujemy plik; wgrywasz i składasz go sam i to Ty odpowiadasz za złożenie."
+            "a": "Nie. My przygotowujemy plik; Ty sam go wgrywasz, składasz i pozostajesz odpowiedzialny za rozliczenie."
           },
           {
-            "q": "Czy to także dla niebędących podatnikami VAT?",
-            "a": "Osoby niebędące podatnikami VAT tych plików nie potrzebują; mogą skorzystać z rocznego zestawienia przychodów i wydatków."
+            "q": "Czy to jest też dla osób niebędących płatnikami VAT?",
+            "a": "Osoby niebędące płatnikami VAT nie potrzebują tych plików; mogą skorzystać z rocznego zestawienia przychodów i wydatków."
+          }
+        ],
+        "details": [
+          {
+            "title": "Jak przygotować pliki",
+            "text": [
+              "Otwórz Ustawienia → Eksporty dla księgowego, wybierz rozliczenie miesięczne lub kwartalne i okres, a potem pobierz potrzebny plik. Dane pochodzą z wystawionych przez Ciebie faktur i zapisanych wydatków. W raporcie kontrolnym dokumenty powyżej 10 000 CZK są wymienione pojedynczo, a mniejsze zsumowane. Informacja podsumowująca powstaje tylko wtedy, gdy jest co zgłosić.",
+              "Każdy plik jest sprawdzany według schematu, który urząd skarbowy aktualnie publikuje. Jeśli coś się nie zgadza, aplikacja mówi Ci co, a także ostrzega o brakujących kodach odwrotnego obciążenia lub numerach VAT. Wgraj plik na portal EPO, sprawdź go tam i złóż. Aplikacja pokazuje krótki poradnik do EPO."
+            ]
+          },
+          {
+            "title": "Słowacja i osoby zidentyfikowane",
+            "text": [
+              "Słowackie firmy dostają słowacką deklarację VAT, raport kontrolny i informację podsumowującą jako XML dla portalu eDane. Dla osoby zidentyfikowanej aplikacja przygotowuje miesięczną deklarację VAT i pomija raport kontrolny, którego osoby zidentyfikowane nie składają."
+            ]
+          },
+          {
+            "title": "Plan i terminy",
+            "text": [
+              "Pliki VAT są w planie Plus i wyższych. W planach Free i Start możesz pobrać jedno rozliczenie na próbę i dokupić kolejne po 49 CZK za każde. Czescy i słowaccy płatnicy VAT oraz osoby zidentyfikowane dostają przypomnienie e-mailem i w aplikacji kilka dni przed terminem i w sam dzień terminu.",
+              "Aplikacja niczego nie składa w EPO, eDane ani przez skrzynkę danych. Plik wgrywasz i składasz sam, a odpowiedzialność za rozliczenie pozostaje po Twojej stronie."
+            ]
           }
         ]
       },
@@ -6967,24 +7076,46 @@
         "description": "Eksportuj faktury jako XML dla Pohoda lub Money S3, CSV dla Excela i roczne zestawienie przychodów i wydatków.",
         "lead": "Twoja księgowa niczego nie przepisuje. Wyślij jej plik, który jej program potrafi zaimportować.",
         "points": [
-          "Eksport faktur w XML dla Pohoda i Money S3",
-          "CSV faktur i wydatków dla Excela lub innych narzędzi",
-          "Roczne zestawienie z walutami obcymi przeliczonymi po kursach ČNB",
-          "Kopie zapasowe danych i pobranie wszystkich dokumentów naraz"
+          "XML dla Pohoda i Money S3 z wystawionymi fakturami i wydatkami",
+          "CSV faktur i wydatków do Excela lub innych narzędzi",
+          "Filtr według daty wystawienia lub daty powstania obowiązku podatkowego, waluty i rodzaju dokumentu",
+          "Rola księgowego z własnymi miejscami w każdym planie"
         ],
         "steps": [
-          "Otwórz Eksporty i wybierz okres.",
-          "Wybierz format – XML Pohoda, XML Money S3, CSV lub roczne zestawienie.",
-          "Wyślij plik księgowej."
+          "Otwórz Ustawienia → Eksporty dla księgowego i wybierz miesiąc lub zakres dat.",
+          "Wybierz format – Pohoda XML, Money S3 XML lub CSV.",
+          "Wyślij plik księgowemu albo zaproś go, żeby sam go wyeksportował."
         ],
         "faq": [
           {
             "q": "Czy obsługujecie inne programy księgowe niż Pohoda?",
-            "a": "Większość programów importuje CSV lub ISDOC. Dla Pohoda i Money S3 eksportujemy ich własne formaty XML."
+            "a": "Money S3 też ma własny XML. Większość innych programów importuje CSV, a każdą fakturę można też pobrać jako ISDOC."
           },
           {
             "q": "Jak przeliczane są waluty obce?",
-            "a": "Roczne zestawienie przelicza faktury w walutach obcych po kursie Czeskiego Banku Narodowego."
+            "a": "Raporty dla czeskich firm przeliczają faktury w walutach obcych po kursie Czeskiego Banku Narodowego."
+          }
+        ],
+        "details": [
+          {
+            "title": "Co zawiera każdy plik",
+            "text": [
+              "CSV faktur zawiera wystawione dokumenty z danego okresu; możesz je datować według daty wystawienia lub daty powstania obowiązku podatkowego i filtrować według waluty, języka, klienta, rodzaju dokumentu i statusu. CSV wydatków zawiera datę, dostawcę, numer identyfikacyjny firmy, numer dokumentu, symbol zmienny, opis, kategorię, kwotę, stawkę VAT, walutę, termin płatności i płatność.",
+              "Pliki dla Pohoda i Money S3 to XML w formacie, który importuje dany program. Zawierają wystawione dokumenty, a także Twoje wydatki jako faktury otrzymane, więc księgowy wczytuje cały okres za jednym razem."
+            ]
+          },
+          {
+            "title": "Plany i kraje",
+            "text": [
+              "Pliki CSV są darmowe w każdym planie. Pohoda i Money S3 są w planie Start i wyższych; w Free dostajesz jeden taki eksport miesięcznie i możesz dokupić kolejny za 19 CZK. Pohoda i Money S3 są dla czeskich i słowackich firm; CSV działa wszędzie.",
+              "Zamiast wysyłać pliki, możesz zaprosić księgowego do zespołu. Każdy plan ma miejsce na 2 księgowych ponad wliczonych użytkowników, a księgowy może sam robić eksporty."
+            ]
+          },
+          {
+            "title": "Czego to nie robi",
+            "text": [
+              "Aplikacja nie przesyła danych bezpośrednio do Pohoda ani Money; plik importuje Twój księgowy. ISDOC pobiera się dla każdej faktury osobno, nie dla całego okresu. Pełną kopię swoich danych znajdziesz w Ustawienia → Kopie zapasowe."
+            ]
           }
         ]
       },
@@ -6994,24 +7125,45 @@
         "description": "Zapisuj wpłaty częściowe na fakturze i zawsze wiedz, ile zostało zapłacone, a ile jeszcze brakuje.",
         "lead": "Nie każda faktura jest opłacana za jednym razem. Śledź raty i miej saldo pod kontrolą.",
         "points": [
-          "Wiele płatności do jednej faktury z datą i kwotą",
-          "Pozostała kwota na fakturze, na listach i na linku online",
+          "Kilka płatności na fakturę, jako kwota lub procent",
+          "Pozostała kwota w PDF, na listach i pod linkiem online",
           "Płatność QR żąda tylko pozostałej kwoty",
-          "Faktura zostaje oznaczona jako opłacona, gdy wpłynie pełna kwota"
+          "Faktura jest oznaczana jako opłacona, gdy wpłynie pełna kwota"
         ],
         "steps": [
-          "Dodaj do faktury otrzymaną płatność.",
-          "Aplikacja przeliczy pozostałą kwotę.",
-          "Po pełnej zapłacie faktura zostanie oznaczona jako opłacona."
+          "Otwórz fakturę, wybierz „Oznacz jako opłaconą” i wpisz część, która wpłynęła.",
+          "Aplikacja doda ją do wcześniejszych wpłat i pokaże pozostałą kwotę.",
+          "Gdy wpłynie pełna kwota, faktura zostanie oznaczona jako opłacona."
         ],
         "faq": [
           {
-            "q": "Czy płatności częściowe są parowane także z wyciągów?",
-            "a": "Tak, płatność z wyciągu niższa niż kwota faktury zapisze się jako płatność częściowa."
+            "q": "Czy płatności częściowe są dopasowywane także z wyciągów?",
+            "a": "Automatyczne dopasowanie łączy tylko płatność równą pozostałej kwocie. Mniejsza płatność czeka na stronie banku, a gdy przypiszesz ją ręcznie, zostanie zapisana jako płatność częściowa."
           },
           {
-            "q": "Czy przypomnienia działają dalej po płatności częściowej?",
-            "a": "Tak, faktura pozostaje nieopłacona, dopóki nie wpłynie pełna kwota."
+            "q": "Czy przypomnienia są wysyłane dalej po płatności częściowej?",
+            "a": "Tak, faktura pozostaje nieopłacona, dopóki nie wpłynie pełna kwota, a przypomnienie żąda pozostałej kwoty."
+          }
+        ],
+        "details": [
+          {
+            "title": "Jak zapisuje się płatność częściową",
+            "text": [
+              "W szczegółach faktury wybierz „Oznacz jako opłaconą”, potem „Płatność częściowa”, i wpisz kwotę albo procent całości, jeśli tak jest łatwiej. Aplikacja dodaje każdą płatność do sumy dotychczas zapłaconej. Częściowo opłacona faktura pozostaje nieopłacona; na liście faktur możesz filtrować faktury nieopłacone, częściowo opłacone lub w pełni opłacone. Gdy suma osiągnie kwotę całkowitą, faktura sama zmieni się na opłaconą.",
+              "W przypadku płatności z banku automatyczne dopasowanie łączy płatność tylko wtedy, gdy jest równa pozostałej kwocie. Mniejsza płatność czeka na Ciebie na stronie banku; gdy ręcznie przypiszesz ją do faktury, zostanie zapisana jako płatność częściowa."
+            ]
+          },
+          {
+            "title": "Gdzie widać pozostałą kwotę",
+            "text": [
+              "PDF pokazuje, ile zostało do zapłaty, a kod QR do płatności żąda tylko tej kwoty. Przypomnienia podają pozostałą kwotę, portal klienta pokazuje saldo, a płatność kartą na fakturze online jest oferowana tylko za resztę. W treści e-maili możesz używać zmiennych {paid} i {remaining}."
+            ]
+          },
+          {
+            "title": "Ograniczenia",
+            "text": [
+              "Aplikacja przechowuje łączną zapłaconą kwotę, a nie listę pojedynczych płatności z datami; każda płatność częściowa jest zapisywana w dzienniku audytu. Jeśli klient zapłaci więcej niż kwota całkowita, faktura zostaje oznaczona jako opłacona, a nadwyżka nie jest nigdzie zapisywana, więc zwrot lub korekta należy do Ciebie. Płatności częściowe działają w każdym planie."
+            ]
           }
         ]
       },
@@ -7021,9 +7173,10 @@
         "description": "Połącz fakturowanie z innymi narzędziami: REST API z kluczami, webhooki dla Discorda, Slacka i własnych systemów, kanał RSS faktur i terminy płatności w kalendarzu.",
         "lead": "Wysyłaj powiadomienia na czat zespołu, a terminy płatności do kalendarza.",
         "points": [
-          "REST API z własnymi kluczami API i dokumentacją",
-          "Webhooki, gdy faktura zostanie opłacona, wyświetlona lub będzie po terminie – Discord, Slack lub podpisany JSON",
-          "Kalendarz terminów płatności iCal dla Google, Apple i Outlooka",
+          "REST API z własnymi kluczami: tylko odczyt, odczyt i zapis albo wystawianie dla zamówień",
+          "Webhooki dla 13 zdarzeń, np. opłacona, wyświetlona lub zaległa – Discord, Slack lub podpisany JSON",
+          "Serwer MCP dla asystentów AI, takich jak Claude czy Cursor",
+          "Kalendarz iCal z terminami płatności dla Google, Apple i Outlook",
           "Kanał RSS wystawionych faktur"
         ],
         "steps": [
@@ -7039,6 +7192,29 @@
           {
             "q": "Czy kalendarz jest publiczny?",
             "a": "Link zawiera tajny token, który zna tylko ten, komu go udostępnisz, i możesz go w każdej chwili zmienić."
+          }
+        ],
+        "details": [
+          {
+            "title": "Klucze API i co potrafią",
+            "text": [
+              "Właściciel lub administrator tworzy klucz w Ustawienia → Klucze API i wybiera jego dostęp: tylko odczyt, odczyt i zapis albo odczyt, zapis i wystawianie faktur dla zamówień. Pełny klucz jest pokazywany tylko raz; aplikacja przechowuje tylko jego odcisk, a klucz możesz w każdej chwili unieważnić. Wysyłaj go w nagłówku Authorization jako token Bearer.",
+              "Za pomocą klucza możesz odczytywać i tworzyć faktury i szkice, oznaczać je jako opłacone, używać szablonów faktur oraz ewidencjonować projekty i czas pracy. Klucz nie może wystawiać ani wysyłać faktur ani pobierać PDF; jedynym wyjątkiem jest wystawianie faktur dla zamówień ze sklepu, które wymaga osobnego uprawnienia i mieści się w ustawionych przez Ciebie dziennych limitach. Zamówienie, które nie przejdzie kontroli, zostaje zapisane jako szkic do Twojego sprawdzenia."
+            ]
+          },
+          {
+            "title": "Webhooki, kalendarz i RSS",
+            "text": [
+              "W Ustawienia → Integracje możesz dodać do 10 webhooków. Aplikacja rozpoznaje adresy Discord i Slack i formatuje dla nich wiadomość; inne adresy dostają JSON podpisany nagłówkiem X-Billanta-Signature. Wybierz zdarzenia, np. faktura opłacona, wyświetlona, zaległa, wysłane przypomnienie, import z banku lub termin VAT, i wyślij wiadomość testową. Doręczenie jest próbowane raz, bez ponowień.",
+              "Adresy kalendarza i RSS zawierają Twój własny tajny token. Kalendarz zawiera terminy płatności nieopłaconych faktur wystawionych i otrzymanych, a dla czeskich i słowackich firm także terminy podatkowe na najbliższy rok."
+            ]
+          },
+          {
+            "title": "Asystenci AI i limity",
+            "text": [
+              "Serwer MCP pozwala asystentowi AI odczytywać Twoje faktury, kontakty, wydatki i płatności bankowe oraz tworzyć kontakty, wydatki i szkice faktur. Nigdy niczego nie wystawia, nie wysyła ani nie usuwa. Kroki konfiguracji znajdziesz w Ustawienia → Klucze API.",
+              "Klucze API i webhooki są w planie Start i wyższych. Zapytania API miesięcznie: Start 1000, Plus 10 000, Business 50 000; kolejne 10 000 kosztuje 49 CZK i nie wygasa. Kalendarz i RSS działają w każdym planie."
+            ]
           }
         ]
       },
@@ -7140,10 +7316,10 @@
         "lead": "Każdy widzi i zmienia tylko to, co powinien.",
         "points": [
           "Zaproszenia e-mailem dla współpracowników i zewnętrznych księgowych",
-          "Role właściciela, administratora, księgowej i obserwatora",
-          "Osobne uprawnienia do faktur, kontaktów, wydatków, banku i raportów",
+          "Role: właściciel, administrator, księgowy i obserwator",
+          "Dostęp do odczytu lub zapisu dla każdego obszaru: faktury, kontakty, wydatki, bank, raporty, projekty i faktury cykliczne",
           "Kilka firm pod jednym logowaniem",
-          "Ustawienia firmy i klucze API tylko dla właścicieli i administratorów"
+          "Ustawienia firmy i klucze API dla właścicieli i administratorów, chyba że udostępnią je komuś innemu"
         ],
         "steps": [
           "Wyślij zaproszenie w Ustawienia → Zespół.",
@@ -7152,12 +7328,33 @@
         ],
         "faq": [
           {
-            "q": "Czy księgowa może mieć tylko podgląd?",
-            "a": "Tak. Nadaj jej rolę obserwatora albo ustaw poszczególne obszary roli księgowej tylko do odczytu."
+            "q": "Czy księgowy może mieć dostęp tylko do odczytu?",
+            "a": "Tak. Nadaj mu rolę obserwatora albo ustaw poszczególne obszary tylko do odczytu. Pamiętaj, że rola księgowego domyślnie pozwala na edycję."
           },
           {
             "q": "Czy płacę za każdego użytkownika?",
-            "a": "Zobacz stronę z cennikiem. Zapraszanie współpracowników jest częścią aplikacji."
+            "a": "Każdy plan obejmuje określoną liczbę osób: Free i Start 1, Plus 3, Business 10, a do tego do 2 księgowych w każdym planie. Dodatkowych użytkowników można dokupić w planach Plus i Business."
+          }
+        ],
+        "details": [
+          {
+            "title": "Cztery role",
+            "text": [
+              "Właściciel może wszystko i nie można go usunąć. Administrator też może wszystko, w tym zapraszać ludzi i zmieniać ustawienia firmy. Księgowy domyślnie może edytować faktury, kontakty, wydatki, płatności bankowe i eksporty, a ustawienia tylko przeglądać. Obserwator widzi wszystko i niczego nie zmienia.",
+              "Dla każdej osoby możesz pójść dalej: ustawić każdy obszar na brak dostępu, odczyt lub zapis, zezwolić lub zablokować pojedyncze działania, takie jak wystawianie, wysyłanie, anulowanie czy zatwierdzanie wydatków, i ograniczyć, które rekordy widzi – całą firmę, wszystko, ale edycja tylko własnych, albo tylko własne. Gotowe zestawy, takie jak Fakturzysta, Asystent ds. wydatków czy Doradca podatkowy, wypełnią to za Ciebie."
+            ]
+          },
+          {
+            "title": "Ile osób możesz dodać",
+            "text": [
+              "Liczba osób zależy od planu, łącznie z właścicielem: Free 1, Start 1, Plus 3, Business 10. W każdym planie możesz dodatkowo dodać do 2 księgowych. W planach Plus i Business możesz dokupić kolejnych użytkowników. Po przejściu na niższy plan nikt nie zostaje usunięty; aplikacja tylko odrzuca nowe zaproszenia."
+            ]
+          },
+          {
+            "title": "Zaproszenia i bezpieczeństwo",
+            "text": [
+              "Zaproszenie jest ważne 7 dni. Twój współpracownik widzi, do której firmy i z jaką rolą jest zaproszony, i musi zalogować się tym samym adresem e-mail, na który przyszło zaproszenie. Rozszerzenie czyjegoś dostępu wymaga ponownego potwierdzenia hasłem, kodem z aplikacji uwierzytelniającej lub kluczem dostępu (passkey). Zaproszenia i zmiany ról są zapisywane w dzienniku audytu."
+            ]
           }
         ]
       },
@@ -7233,9 +7430,9 @@
         "description": "Prosta publiczna strona Twojej działalności: czym się zajmujesz, ile to kosztuje i jak się z Tobą skontaktować. Wstaw link do podpisu e-mail, na faktury lub do mediów społecznościowych.",
         "lead": "Wizytówka w internecie bez budowania strony. Włącz, uzupełnij, udostępnij link.",
         "points": [
-          "Własny adres profilu, także jako subdomena",
-          "Opis, usługi z cenami i kontakty",
-          "Sprawdzanie na bieżąco, czy adres jest wolny",
+          "Własny adres profilu ze sprawdzaniem na bieżąco, czy jest wolny",
+          "Opis, do 12 usług z cenami i kontakty",
+          "Opcjonalny formularz kontaktowy i zamówienia, które przychodzą jako szkice",
           "Wyłączony profil jest ukryty, a jego ustawienia pozostają zapisane"
         ],
         "steps": [
@@ -7245,12 +7442,28 @@
         ],
         "faq": [
           {
-            "q": "Co się stanie ze starym adresem po zmianie?",
-            "a": "Przestanie działać. Udostępnij ponownie nowy adres."
+            "q": "Co dzieje się ze starym adresem po zmianie?",
+            "a": "Przestaje działać. Udostępnij nowy adres ponownie."
           },
           {
-            "q": "Czy moje faktury są widoczne w profilu?",
-            "a": "Nie. Profil pokazuje tylko to, co w nim napiszesz."
+            "q": "Czy moje faktury są widoczne na profilu?",
+            "a": "Nie. Profil pokazuje to, co w nim napiszesz, i dane firmy, które zdecydujesz się pokazać. Faktur i danych bankowych nigdy na nim nie ma."
+          }
+        ],
+        "details": [
+          {
+            "title": "Co pokazuje profil",
+            "text": [
+              "Profil ma własny adres w Billanta, na przykład /p/twoja-nazwa. Wybierz adres w Ustawienia → Profil publiczny: od 3 do 40 znaków, małe litery, cyfry i myślniki. Aplikacja od razu sprawdza, czy jest wolny.",
+              "Napisz krótkie hasło i tekst o swojej działalności oraz dodaj do 12 usług z opisem i ceną, jako tekst („od 500 CZK”) albo jako cenę jednostkową. Obok tego profil może pokazywać nazwę firmy, logo, numer identyfikacyjny firmy i numer VAT, adres, e-mail, stronę internetową i telefon. Ty decydujesz, które z tych danych się pojawią; telefon jest ukryty, dopóki go nie włączysz. Dane bankowe nie są nigdy pokazywane."
+            ]
+          },
+          {
+            "title": "Formularz kontaktowy i zamówienia",
+            "text": [
+              "Przycisk „Poproś o wycenę” otwiera program pocztowy odwiedzającego z wpisanym Twoim adresem. Możesz też włączyć formularz kontaktowy; wiadomości przychodzą jako powiadomienia w aplikacji. Przy włączonych zamówieniach odwiedzający wybiera Twoje usługi, wpisuje swoje dane (wyszukiwanie po numerze firmy działa i tutaj) i wysyła zamówienie. Trafia ono do Twoich faktur jako szkic do sprawdzenia; nic nie jest automatycznie wystawiane ani wysyłane e-mailem. Jeśli chcesz płatności z góry, odwiedzający po złożeniu zamówienia widzi Twoje dane do płatności z kodem QR.",
+              "Każdy odwiedzający może wysłać najwyżej 5 wiadomości lub zamówień na godzinę. Gdy uzupełnisz branżę i miejscowość, możesz też pojawić się w katalogu firm Billanta. Zmiany są widoczne na profilu w ciągu około minuty."
+            ]
           }
         ]
       },
@@ -7290,23 +7503,39 @@
       "templates": {
         "name": "Szablony i fakturowanie masowe",
         "title": "Szablony faktur i fakturowanie masowe",
-        "description": "Zapisz powtarzającą się fakturę jako szablon i wystawiaj ją jednym kliknięciem, pojedynczo lub masowo dla wielu klientów.",
+        "description": "Zapisz fakturę jako szablon i używaj jej ponownie jednym kliknięciem, pojedynczo albo zbiorczo dla maksymalnie 200 klientów.",
         "lead": "Wystaw abonamenty, składki członkowskie lub czynsz wszystkim naraz. Każdy klient dostaje własny dokument.",
         "points": [
           "Szablon z dowolnego dokumentu przez „Zapisz jako szablon”",
           "Galeria gotowych wzorów, np. faktura zaliczkowa lub czynsz",
-          "Masowe wystawianie tego samego szablonu dla wybranych klientów",
-          "Każdy dokument dostaje własny numer z serii numeracji"
+          "Fakturowanie zbiorcze z jednego szablonu dla maksymalnie 200 wybranych klientów",
+          "Szkice do sprawdzenia albo od razu wystawione dokumenty z numerami z Twojej serii"
         ],
         "steps": [
-          "Otwórz fakturę i wybierz Zapisz jako szablon albo wybierz wzór.",
-          "W Fakturowaniu masowym wybierz szablon i klientów.",
-          "Dokumenty zostaną wystawione i są gotowe do wysłania."
+          "Otwórz fakturę i wybierz „Zapisz jako szablon” albo wybierz gotowy wzór.",
+          "W Fakturowaniu zbiorczym wybierz szablon, klientów i datę wystawienia.",
+          "Dostajesz szkic dla każdego klienta albo wystawione dokumenty, jeśli zaznaczysz „Wystaw od razu”."
         ],
         "faq": [
           {
             "q": "Czym to się różni od faktur cyklicznych?",
-            "a": "Faktura cykliczna wystawia się sama według harmonogramu. Szablon używasz, kiedy chcesz, dla wielu klientów naraz."
+            "a": "Faktura cykliczna sama tworzy szkic według harmonogramu. Szablonu używasz, kiedy chcesz, dla jednego klienta lub wielu naraz."
+          }
+        ],
+        "details": [
+          {
+            "title": "Co zapamiętuje szablon",
+            "text": [
+              "Szablon zapisuje rodzaj dokumentu (faktura, proforma, faktura korygująca lub oferta), klienta, jeśli chcesz go ustalić na stałe, walutę, termin płatności w dniach, sposób płatności, teksty nad i pod pozycjami oraz do 200 pozycji z ilością, jednostką, ceną, stawką VAT i rabatem. Najczęściej używane szablony są na górze listy.",
+              "Gotowe wzory obejmują pracę godzinową, miesięczny ryczałt, sprzedaż towaru, fakturę zaliczkową, ofertę i czynsz. Wybierz jeden, zmień, co trzeba, i zapisz go jako własny."
+            ]
+          },
+          {
+            "title": "Fakturowanie zbiorcze krok po kroku",
+            "text": [
+              "Otwórz Faktury → Fakturowanie zbiorcze, wybierz szablon i zaznacz klientów ze swoich kontaktów. Wyszukiwanie i „Zaznacz wszystko” pomagają przy długich listach; jedno uruchomienie obejmuje do 200 klientów. Ustaw jedną datę wystawienia dla wszystkich; termin płatności to data wystawienia plus termin płatności z szablonu. Domyślnie każdy klient dostaje szkic, który możesz sprawdzić i wystawić. Jeśli zaznaczysz „Wystaw od razu”, każdy dokument zostanie od razu wystawiony i dostanie kolejny numer z Twojej serii numeracji.",
+              "Każdy klient dostaje te same pozycje i kwoty. Fakturowanie zbiorcze nie wysyła e-maili; wyślij dokumenty z listy faktur, gdy będziesz gotowy. W planie Free wystawione dokumenty wliczają się do jego miesięcznego limitu 10."
+            ]
           }
         ]
       },
@@ -7342,23 +7571,43 @@
       "bilingual": {
         "name": "Faktury dwujęzyczne",
         "title": "Faktury dwujęzyczne dla klientów zagranicznych",
-        "description": "Etykiety na fakturze PDF mogą być w dwóch językach, np. „Datum vystavení / Issue date”. Do wyboru jest 16 języków, m.in. czeski, słowacki, angielski i niemiecki.",
+        "description": "Opisy na fakturze PDF mogą być w dwóch językach, np. „Datum vystavení / Issue date”. Możesz wybrać spośród 18 języków, w tym czeskiego, słowackiego, angielskiego i niemieckiego.",
         "lead": "Faktura jest zrozumiała dla zagranicznego klienta i dla Twojej lokalnej księgowej.",
         "points": [
-          "Drugi język etykiet: dowolny z 16 języków dokumentów",
-          "Cała aplikacja i e-maile w trzech językach",
+          "Drugi język opisów: dowolny z 18 języków dokumentów",
+          "Każdy rodzaj dokumentu: faktura, proforma, faktura korygująca i oferta",
           "Faktury w walucie obcej z przeliczeniem po kursie",
           "Jeśli faktura jest już w tym języku, pozostaje jednojęzyczna"
         ],
         "steps": [
-          "W Ustawienia → Faktury wybierz drugi język PDF-u.",
+          "W Ustawienia → Faktury wybierz „Dwujęzyczny PDF” i drugi język.",
           "Wystaw fakturę jak zwykle.",
-          "PDF ma etykiety w obu językach."
+          "PDF ma opisy w obu językach."
         ],
         "faq": [
           {
             "q": "Czy teksty pozycji też są tłumaczone?",
-            "a": "Nie. Dwujęzyczne są etykiety dokumentu; pozycje piszesz tak, jak potrzebujesz."
+            "a": "Nie. Dwujęzyczne są opisy dokumentu; pozycje piszesz tak, jak potrzebujesz."
+          },
+          {
+            "q": "Czy e-mail z fakturą też jest dwujęzyczny?",
+            "a": "Nie. E-mail jest w głównym języku faktury. E-maile do klientów mogą być w dowolnym z 18 języków dokumentów."
+          }
+        ],
+        "details": [
+          {
+            "title": "Jak łączone są dwa języki",
+            "text": [
+              "Każda faktura ma język główny, który wybierasz w polu Język formularza faktury; domyślny język firmy jest w ustawieniach faktur. Gdy włączysz drugi język PDF, każdy opis na PDF pokazuje obie wersje, na przykład „Odběratel / Customer” albo „Datum splatnosti / Due date”. Opisy, które w obu językach brzmią tak samo, drukowane są raz.",
+              "Możesz połączyć dowolne dwa z 18 języków dokumentów: czeski, słowacki, angielski, niemiecki, polski, francuski, hiszpański, włoski, niderlandzki, portugalski, węgierski, rumuński, ukraiński, bułgarski, słoweński, chorwacki, japoński i tajski. Jeśli wystawisz fakturę bezpośrednio w drugim języku, PDF jest tylko w tym jednym języku, bez powtórzonych opisów."
+            ]
+          },
+          {
+            "title": "Co zostaje w jednym języku",
+            "text": [
+              "Dwujęzyczne są tylko drukowane opisy. Opisy pozycji i notatki pozostają dokładnie takie, jak je napiszesz, więc dla zagranicznego klienta pisz je w języku, który rozumie, albo w obu. E-mail z fakturą, strona faktury online i plik ISDOC używają tylko głównego języka dokumentu.",
+              "Drugi język to jedno ustawienie dla całej firmy. Nie ma osobnego drugiego języka dla każdego klienta; dla pojedynczej faktury zmieniasz język główny w formularzu. Ustawienie jest w każdym planie, a zmienić je mogą właściciele i administratorzy."
+            ]
           }
         ]
       },
@@ -7368,10 +7617,10 @@
         "description": "Edytuj e-maile z fakturą i przypomnieniem i wstawiaj do nich oraz do notatek na dokumentach zmienne, np. '{number}', '{due_date}' lub własny tekst.",
         "lead": "Napisz tekst raz; prawdziwe dane uzupełnią się przy wysyłce.",
         "points": [
-          "Własny tekst e-maila z fakturą i przypomnieniem",
+          "Własny tekst e-maili z fakturą i przypomnieniem",
           "Puste pole używa tekstu domyślnego",
           "Zmienne, np. {number}, {due_date}, {vs} lub {customer}",
-          "Własne zmienne do użycia w e-mailach i notatkach",
+          "Do 30 własnych zmiennych w e-mailach i notatkach",
           "Zmienne liczbowe we wzorach własnych pól faktury"
         ],
         "steps": [
@@ -7383,6 +7632,27 @@
           {
             "q": "Gdzie jest lista zmiennych?",
             "a": "W Ustawienia → Zmienne, gdzie możesz też dodać własne."
+          }
+        ],
+        "details": [
+          {
+            "title": "Co możesz ustawić",
+            "text": [
+              "W Ustawienia → E-maile do klientów ustawiasz nazwę nadawcy, którą widzą Twoi klienci, adres do odpowiedzi (domyślnie e-mail Twojej firmy) i to, czy chcesz otrzymywać ukrytą kopię każdego e-maila. Potem edytujesz temat i treść e-maila z fakturą i e-maila z przypomnieniem, wspólny podpis i kolor przycisku. Podgląd pokazuje wynik.",
+              "E-maile wychodzą z adresu wysyłkowego Billanta z Twoją nazwą i adresem do odpowiedzi, a nie z Twojego własnego serwera pocztowego. PDF jest domyślnie załączony; czeskie i słowackie firmy mogą załączyć też plik ISDOC oraz wszystkie pliki, które przy fakturze oznaczyłeś do wysłania. E-mail pokazuje też kwotę, termin płatności, symbol zmienny, kod QR do płatności i link do faktury online."
+            ]
+          },
+          {
+            "title": "Zmienne",
+            "text": [
+              "Wbudowane zmienne to m.in. {number}, {amount}, {remaining}, {due_date}, {issue_date}, {vs}, {customer}, {link}, {company}, {iban}, {year} i {reminder_no}; pełna lista jest w Ustawienia → Zmienne. Możesz dodać do 30 własnych, na przykład numer umowy, i używać ich w treści e-maili, podpisie oraz notatkach nad i pod pozycjami. Zmienna, której aplikacja nie zna, zostaje w tekście tak, jak ją wpisałeś."
+            ]
+          },
+          {
+            "title": "Warto wiedzieć",
+            "text": [
+              "E-mail jest w języku faktury, ale Twój własny tekst to jedna wersja dla wszystkich języków. E-maile z przypomnieniem nie mają załączników, tylko link do faktury. Aplikacja zapisuje, czy e-mail został doręczony, czy wrócił, i informuje Cię, gdy klient otworzy fakturę online; otwierania e-maili nie śledzi. Ustawienia e-maili są w każdym planie."
+            ]
           }
         ]
       },
@@ -7495,20 +7765,20 @@
         "lead": "Jedno logowanie, osobne księgi dla każdej firmy.",
         "points": [
           "Dodaj firmę w Ustawienia → Moje firmy",
-          "Przełączaj firmy z menu pod swoim awatarem",
+          "Przełączaj firmy w menu pod swoim awatarem",
           "Dane, serie numeracji, bank i kopie zapasowe pozostają oddzielne",
-          "Inna rola w każdej firmie, np. tu właściciel, tam księgowa",
-          "Księgowe obsługują kilku klientów bez dodatkowych kont"
+          "Inna rola w każdej firmie, np. tu właściciel, tam księgowy",
+          "Księgowi obsługują kilku klientów bez dodatkowych kont"
         ],
         "steps": [
-          "Otwórz Ustawienia → Moje firmy.",
+          "Otwórz Ustawienia → Moje firmy albo „Dodaj firmę” w menu awatara.",
           "Wpisz nazwę nowej firmy i zaakceptuj warunki.",
           "Uzupełnij dane firmy i zacznij wystawiać faktury."
         ],
         "faq": [
           {
             "q": "Czy każda firma jest rozliczana osobno?",
-            "a": "Każda firma ma własny plan. Dla każdej z nich możesz korzystać z darmowego planu."
+            "a": "Tak, każda firma ma własny plan i dla każdej możesz korzystać z darmowego planu. Darmowy okres próbny płatnego planu jest zwykle oferowany raz na osobę, więc druga firma, której jesteś właścicielem, zazwyczaj zaczyna na planie Free."
           },
           {
             "q": "Czy mogę przenosić dokumenty między firmami?",
@@ -7516,7 +7786,29 @@
           },
           {
             "q": "Ile firm mogę mieć?",
-            "a": "Do 10 jako właściciel. Do kolejnych firm może Cię zaprosić każdy przez swój zespół."
+            "a": "Do 10 jako właściciel i 10 kolejnych za każdy dodatek z miejscami na firmy. Do kolejnych firm może Cię zaprosić każdy przez swój zespół."
+          }
+        ],
+        "details": [
+          {
+            "title": "Jak firmy są od siebie oddzielone",
+            "text": [
+              "Każda firma ma własne faktury, kontakty, wydatki, serie numeracji, konta bankowe, ustawienia, zespół i plan. Rozdzielenie jest wymuszane w samej bazie danych: gdy pracujesz w jednej firmie, aplikacja może odczytywać i zapisywać tylko rekordy tej firmy. Przełączenie to jedno kliknięcie w menu awatara lub w Ustawienia → Moje firmy, a aplikacja pamięta, którą firmę miałeś otwartą.",
+              "Twoja rola może być w każdej firmie inna. Możesz być właścicielem swojej jednoosobowej działalności, administratorem w firmie znajomego i księgowym kilku klientów, a wszystko pod jednym e-mailem i jednym hasłem."
+            ]
+          },
+          {
+            "title": "Dodawanie firmy krok po kroku",
+            "text": [
+              "Przejdź do Ustawienia → Moje firmy, wpisz nazwę w polu „Dodaj kolejną firmę”, zaakceptuj warunki i kliknij „Utwórz firmę”. Zostajesz jej właścicielem i trafiasz do Danych firmy. Wpisz numer identyfikacyjny firmy, a aplikacja uzupełni nazwę i adres z rejestru przedsiębiorców. Potem ustaw konto bankowe i serię numeracji i wystaw pierwszą fakturę.",
+              "Kraj podatkowy wybiera się podczas konfiguracji i można go zmienić, dopóki nie zostanie wystawiona pierwsza faktura."
+            ]
+          },
+          {
+            "title": "Limity i rozliczenia",
+            "text": [
+              "Możesz być właścicielem do 10 firm. Jeśli potrzebujesz więcej, dodaj 10 kolejnych miejsc za 99 CZK miesięcznie, w każdym planie. Firmy, do których Cię zaproszono, się nie liczą. Każda firma ma własny plan i własny rachunek; nie ma wspólnej subskrypcji dla wszystkich, a dokumentów ani kontaktów nie można przenosić z jednej firmy do drugiej."
+            ]
           }
         ]
       },
