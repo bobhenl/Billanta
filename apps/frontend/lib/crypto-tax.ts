@@ -203,6 +203,99 @@ export const CRYPTO_COUNTRIES: readonly CryptoCountry[] = [
       { title: 'Vero: Virtual currencies', url: 'https://www.vero.fi/en/individuals/property/investments/virtual-currencies/' },
       { title: 'Vero: Pay tax on investments', url: 'https://www.vero.fi/en/individuals/property/investments/pay-tax-on-investments/' }
     ]
+  },
+  {
+    code: 'CY',
+    checked: '2026-12-07',
+    written: ['cs', 'sk', 'en'],
+    sources: [
+      {
+        title: 'Tax Department: FAQ on the taxation of gains from crypto-asset transactions from 01/01/2026',
+        url: 'https://www.gov.cy/mof-tax/documents/forologisi-kerdon-apo-synallages-se-kryptostoicheia/sychnes-erotiseis-anaforika-me-ti-forologisi-kerdon-apo-synallages-se-kryptostoicheia-apo-01-01-2026/'
+      },
+      {
+        title: 'Tax Department: 2026 tax reform, income tax (N. 244(Ι)/2025)',
+        url: 'https://www.gov.cy/media/sites/167/2026/03/2026-%CE%A6%CE%BF%CF%81%CE%9C%CE%B5%CF%84%CE%B1%CF%81%CF%81%CF%8D%CE%B8%CE%BC%CE%B9%CF%83%CE%B7-%CE%A6%CF%8C%CF%81%CE%BF%CF%82-%CE%95%CE%B9%CF%83%CE%BF%CE%B4%CE%AE%CE%BC%CE%B1%CF%84%CE%BF%CF%82.pdf'
+      }
+    ]
+  },
+  {
+    code: 'EE',
+    checked: '2026-12-07',
+    written: ['cs', 'sk', 'en'],
+    sources: [
+      { title: 'Estonian Tax and Customs Board: Crypto-assets', url: 'https://www.emta.ee/en/private-client/taxes-and-payment/taxable-income/crypto-assets' },
+      { title: 'Maksu- ja Tolliamet: Krüptovara', url: 'https://emta.ee/eraklient/maksud-ja-tasumine/maksustatavad-tulud/kruptovara' },
+      {
+        title: 'Maksu- ja Tolliamet: Krüptotehingute deklareerimisel veendu, kas teenusepakkujal oli MiCA tegevusluba',
+        url: 'https://www.emta.ee/uudised/kruptotehingute-deklareerimisel-veendu-kas-teenusepakkujal-oli-mica-tegevusluba'
+      },
+      { title: 'Maksu- ja Tolliamet: Maksumuudatused 2026', url: 'https://www.emta.ee/uudised/maksumuudatused-2026' }
+    ]
+  },
+  {
+    code: 'LV',
+    checked: '2026-12-07',
+    written: ['cs', 'sk', 'en'],
+    sources: [
+      { title: 'VID: Metodiskais materiāls, Ienākums no kriptoaktīvu pārdošanas (13.05.2026)', url: 'https://vid.gov.lv/lv/media/31958/download?attachment=' },
+      { title: 'VID: Fiziskas personas darbības ar kriptoaktīviem', url: 'https://www.vid.gov.lv/lv/fiziskas-personas-darbibas-ar-kriptoaktiviem' },
+      { title: 'Likums “Par iedzīvotāju ienākuma nodokli”', url: 'https://likumi.lv/ta/id/56880-par-iedzivotaju-ienakuma-nodokli' }
+    ]
+  },
+  {
+    code: 'LU',
+    checked: '2026-12-07',
+    written: ['cs', 'sk', 'en', 'de'],
+    sources: [
+      {
+        title: 'ACD: Circulaire L.I.R. n° 14/5 – 99/3 – 99bis/3 du 26 juillet 2018 (monnaies virtuelles)',
+        url: 'https://impotsdirects.public.lu/dam-assets/fr/legislation/legi18/circulaireLIR14-5-99-3-99bis-3du26072018.pdf'
+      }
+    ]
+  },
+  {
+    code: 'NZ',
+    checked: '2026-12-07',
+    written: ['cs', 'sk', 'en'],
+    sources: [
+      { title: 'Inland Revenue: Cryptoassets for individuals', url: 'https://www.ird.govt.nz/cryptoassets/individual' },
+      { title: 'Inland Revenue: Acquiring, selling and exchanging cryptoassets', url: 'https://www.ird.govt.nz/cryptoassets/individual/buying-selling/acquiring-sell-exchange' },
+      { title: 'Inland Revenue: Mining cryptoassets', url: 'https://www.ird.govt.nz/cryptoassets/individual/mining' },
+      { title: 'Inland Revenue: Airdrops', url: 'https://www.ird.govt.nz/cryptoassets/individual/airdrops-and-hard-forks/airdrops' },
+      { title: 'Inland Revenue: Declare cryptoasset income or loss', url: 'https://www.ird.govt.nz/cryptoassets/taxing/declare-cryptoasset-income-or-loss' },
+      { title: 'Inland Revenue: What CARF means for crypto-asset users', url: 'https://www.ird.govt.nz/updates/news-folder/2026/what-carf-means-for-crypto-asset-users' }
+    ]
+  },
+  {
+    code: 'HK',
+    checked: '2026-12-07',
+    written: ['cs', 'sk', 'en'],
+    sources: [
+      { title: 'IRD: DIPN 39 (Revised), Profits tax treatment of digital assets', url: 'https://www.ird.gov.hk/eng/pdf/dipn39.pdf' },
+      { title: 'IRD: Profits tax', url: 'https://www.ird.gov.hk/eng/tax/bus_pft.htm' }
+    ]
+  },
+  {
+    code: 'SG',
+    checked: '2026-12-07',
+    written: ['cs', 'sk', 'en'],
+    sources: [
+      {
+        title: 'IRAS: e-Tax Guide, Income Tax Treatment of Digital Tokens',
+        url: 'https://www.iras.gov.sg/docs/default-source/e-tax/etaxguide_cit_income-tax-treatment-of-digital-tokens_091020.pdf?sfvrsn=91dbe1f7_22'
+      }
+    ]
+  },
+  {
+    code: 'CH',
+    checked: '2026-12-07',
+    written: ['cs', 'sk', 'en', 'de'],
+    sources: [
+      { title: 'ESTV: Arbeitspapier Kryptowährungen und Initial Coin/Token Offerings (14.12.2021)', url: 'https://www.estv.admin.ch/dam/de/sd-web/HgzNhzz7q7YD/dbst-arbeitspapier-kryptowaehrungen-de.pdf' },
+      { title: 'ESTV: Besteuerung von Kryptowährungen', url: 'https://www.estv.admin.ch/de/kryptowaehrungen-besteuerung' },
+      { title: 'ESTV: Kursliste (ICTax)', url: 'https://www.ictax.admin.ch/extern/de.html' }
+    ]
   }
 ];
 

@@ -10669,6 +10669,236 @@
                 "Report crypto in MyTax (OmaVero) or on paper Form 9. Mining goes on Form 50A. Keep records for 6 years.",
                 "From tax year 2026, crypto service providers report their customers’ transactions to the Finnish Tax Administration."
               ]
+            },
+            "CY": {
+              "summary": "8 % on each disposal from 2026",
+              "holdingShort": "None",
+              "description": "How crypto is taxed in Cyprus: the 8 % rate on disposals from 1 January 2026, losses, FIFO, swaps and payments, mining and staking, and provisional tax.",
+              "lead": "Since 1 January 2026 Cyprus taxes gains from disposing of crypto at a flat 8 %. Swaps, payments, gifts and inheritance count as disposals, and the rate is the same for individuals and companies.",
+              "regime": [
+                "A gain from disposing of crypto-assets is taxed at 8 % (Article 20E of the Income Tax Law). It applies to disposals from 1 January 2026, whenever you bought the crypto.",
+                "The rate is mandatory and the same for individuals and companies. It covers every disposal, even one made as part of a business.",
+                "A loss can only be set off against crypto gains in the same tax year. It cannot be carried forward and no other expenses are deductible.",
+                "Unrealised gains are not taxed. The cost is worked out by FIFO (first in, first out). NFTs are generally outside these rules."
+              ],
+              "holding": [
+                "There is no holding period. Every disposal from 2026 is taxed at 8 %."
+              ],
+              "small": [
+                "The Tax Department FAQ does not mention any tax-free amount for crypto gains."
+              ],
+              "swaps": [
+                "Disposal includes exchanging one crypto for another, using crypto to pay, and giving it away or passing it on through inheritance."
+              ],
+              "mining": [
+                "Mining is a business activity. The result is taxed at the normal rates when you dispose of the mined crypto, not at 8 %.",
+                "Staking is also a business activity, taxed at the normal rates as the rewards accrue. When you later dispose of the rewards, the 8 % rate applies.",
+                "The FAQ does not cover airdrops."
+              ],
+              "reporting": [
+                "Crypto gains go in a special section of the income tax return, from tax year 2026. The tax is paid as provisional tax in two instalments, by 31 July and 31 December."
+              ]
+            },
+            "EE": {
+              "summary": "Income tax at 22 % on gains",
+              "holdingShort": "Not mentioned",
+              "description": "How crypto is taxed in Estonia: 22 % income tax on gains, losses only on MiCA-licensed platforms, swaps and payments, mining, and the tables in the income tax return.",
+              "lead": "In Estonia a gain from disposing of crypto, including a swap, is taxed as income at 22 %. A loss counts only if the platform had a MiCA licence.",
+              "regime": [
+                "Gains from disposing of crypto-assets, including exchanging them, are taxed as income. The rate is 22 % in 2025 and 2026.",
+                "A loss can be deducted from gains in the same period only if the transactions were made on a platform with a MiCA licence. Losses on other platforms do not count.",
+                "Crypto bought through a MiCA-licensed provider can be held in an investment account (investeerimiskonto), which defers the tax."
+              ],
+              "holding": [
+                "The Tax and Customs Board pages on crypto do not mention a holding period."
+              ],
+              "small": [
+                "There is no tax-free amount just for crypto. The general basic exemption in 2026 is €700 a month, or €8,400 a year, regardless of your income."
+              ],
+              "swaps": [
+                "Exchanging one crypto for another is a taxable disposal. Paying for goods or services with crypto also creates income.",
+                "Giving crypto as a gift, and receiving it as a gift, does not create income."
+              ],
+              "mining": [
+                "Income from mining is business income of a natural person. Staking rewards and airdrops are listed as income, but we could not confirm which table of the return they go in."
+              ],
+              "reporting": [
+                "Declare gains from platforms without a MiCA licence in table 6.3 or 8.3 of the income tax return, and gains from MiCA-licensed platforms in table 6.1 or 8.2. The deadline is 30 April of the next year."
+              ]
+            },
+            "LV": {
+              "summary": "Capital gains tax at 25.5 %",
+              "holdingShort": "None",
+              "description": "How crypto is taxed in Latvia: 25.5 % on capital gains, losses, FIFO or average cost, swaps taxed only on exit to money, the DK return and the 2027 one-off amnesty.",
+              "lead": "In Latvia a gain from selling crypto is capital income taxed at 25.5 %. A swap into another crypto is not taxed yet: income arises when you turn the crypto into money, goods or services.",
+              "regime": [
+                "Gains on crypto-assets that fall under the EU MiCA regulation are capital gains, taxed at 25.5 % from 2025.",
+                "A crypto loss can only be set off against gains from the same type of asset, and it cannot be carried forward to later years. Losses from other assets can reduce crypto gains.",
+                "A surcharge of 3 % applies to total income above €200,000.",
+                "Work out the cost by FIFO or by the weighted average, and keep the method you choose for at least 10 years."
+              ],
+              "holding": [
+                "There is no holding period that makes a gain tax-free."
+              ],
+              "small": [
+                "There is no tax-free amount for small gains. The €1,000 limit only decides how often you file (see Reporting).",
+                "A one-off amnesty lets you declare crypto held on 31 December 2026 and pay 10 % on its value. The declaration is filed from 1 April to 31 May 2027 and the tax is due by 23 July 2027.",
+                "Non-residents are exempt on publicly traded crypto from 2025 to 2027."
+              ],
+              "swaps": [
+                "Exchanging one crypto for another is not taxed when you make it. The income arises on the day you dispose of the crypto you got in the swap for money, goods or services."
+              ],
+              "mining": [
+                "If you sell crypto you generated yourself, such as by mining, the income is business income, and the business must be registered before it starts.",
+                "We could not verify official guidance on staking or airdrops."
+              ],
+              "reporting": [
+                "Use the DK form with income type K. If your capital income in a quarter is over €1,000, file by the 15th of the next month; otherwise file by 15 January of the next year. The tax is due by the 23rd.",
+                "To set off losses from other quarters, file the GD form by 1 February of the next year."
+              ]
+            },
+            "LU": {
+              "summary": "Speculation gain if sold within 6 months, €500 a year exempt",
+              "holdingShort": "6 months (speculation period)",
+              "description": "How crypto is taxed in Luxembourg: speculation gains within 6 months, the €500 yearly limit, the weighted average cost, swaps and payments, and mining, from the 2018 tax circular.",
+              "lead": "Luxembourg’s tax authority set out its rules for private crypto holders in a circular of 26 July 2018. A gain on crypto sold within six months of buying it is a speculation gain, and it is not taxed if your total gain for the year is under €500.",
+              "regime": [
+                "The circular treats virtual currencies such as bitcoin as intangible assets. For an individual, a result is either commercial profit (art. 14 L.I.R.) or miscellaneous net income.",
+                "Signs of a commercial activity include premises or an organisation set up for it, using borrowed money, frequent turnover and trading for others.",
+                "If individual coins cannot be identified, use the weighted average price. FIFO and LIFO are not allowed.",
+                "The circular does not give tax rates or rules for setting off losses."
+              ],
+              "holding": [
+                "A gain is a speculation gain (art. 99bis L.I.R.) when no more than six months pass between buying and selling. You must prove the holding period yourself.",
+                "The circular does not say how gains after six months are treated, and we did not verify it from another official source."
+              ],
+              "small": [
+                "Speculation gains are not taxed if your total gain in the calendar year is below €500."
+              ],
+              "swaps": [
+                "Exchanging virtual currency for another virtual currency, for euros or another currency, or using it to pay for goods or services counts as a sale for consideration.",
+                "Being paid in virtual currency does not change the tax nature of the income."
+              ],
+              "mining": [
+                "Mining usually meets the conditions of a commercial activity, and electricity is an operating expense. Mining that is not commercial can be miscellaneous income (art. 99, no. 3 L.I.R.).",
+                "The circular does not cover staking or airdrops."
+              ],
+              "reporting": [
+                "Keep documents for each purchase and sale. You bear the burden of proving when you bought and sold."
+              ]
+            },
+            "NZ": {
+              "summary": "Income tax if bought to sell",
+              "holdingShort": "Not relevant",
+              "description": "How crypto is taxed in New Zealand: income tax when crypto was bought to sell, losses, swaps and payments, mining, staking, airdrops and the IR3 return.",
+              "lead": "In New Zealand crypto is property. If you got it mainly to sell or exchange it, or you trade it, the profit is taxable income, however long you held it.",
+              "regime": [
+                "Inland Revenue treats crypto as property. A profit is taxable income if you acquired the crypto for the purpose of disposing of it, if you trade it, or if it is part of a profit-making scheme.",
+                "Your main purpose when you acquired the crypto is what counts. A loss can be claimed only if a profit on the same crypto would have been taxable."
+              ],
+              "holding": [
+                "Holding time does not decide anything. The purpose you had when you got the crypto does."
+              ],
+              "small": [
+                "Inland Revenue’s crypto pages do not mention a tax-free amount."
+              ],
+              "swaps": [
+                "Selling crypto, exchanging it for another crypto and paying for goods or services with it are disposals.",
+                "Crypto received for goods or services in a business is business income, valued in New Zealand dollars. Employers who pay staff in crypto account for PAYE or FBT."
+              ],
+              "mining": [
+                "Mining is usually taxable. If it is a business, the mined crypto is taxed when you receive it. Hobby mining is not taxed on receipt, but a later sale is taxable if you mined the crypto to sell it.",
+                "Staking and lending rewards are taxable when you receive them.",
+                "An airdrop is taxable on receipt only if you run a crypto business, it is part of a profit-making scheme, or you got it for services."
+              ],
+              "reporting": [
+                "Report crypto income in the other income box of the IR3 return. Keep records for 7 years.",
+                "From 1 April 2026 New Zealand crypto providers collect information about their users for the international reporting rules (CARF)."
+              ]
+            },
+            "HK": {
+              "summary": "No tax on long-term investment, trading profits taxed",
+              "holdingShort": "None fixed",
+              "description": "How crypto is taxed in Hong Kong: no profits tax on long-term investment, the badges of trade, profits tax rates for a business, payments in crypto, mining and airdrops.",
+              "lead": "In Hong Kong a gain on crypto held as a long-term investment is not taxed. If you trade or mine as a business, Hong Kong-sourced profits are subject to profits tax.",
+              "regime": [
+                "The Inland Revenue Department regards crypto as a virtual commodity. Profits from selling capital assets are excluded from profits tax.",
+                "Whether crypto is a long-term investment depends on your intention when you acquired it, judged by the badges of trade, such as how often you deal and how organised it is.",
+                "For an unincorporated business, profits tax is 7.5 % on assessable profits up to HK$2,000,000 and 15 % on the rest. Losses are carried forward against future profits."
+              ],
+              "holding": [
+                "There is no fixed holding period. What matters is your intention when you acquired the crypto."
+              ],
+              "small": [
+                "We did not find any tax-free amount in the official guidance."
+              ],
+              "swaps": [
+                "Crypto received as payment in a business is valued at its market value on the date of the transaction. Salary paid in crypto is valued when it accrues.",
+                "The guidance does not say how swaps between cryptocurrencies are treated for private investors."
+              ],
+              "mining": [
+                "Trading, running an exchange and mining are business activities, and their Hong Kong-sourced profits are chargeable. Airdrops and fork coins received in a business are business receipts.",
+                "The guidance does not cover staking."
+              ],
+              "reporting": [
+                "A business must keep records under section 51C of the Inland Revenue Ordinance."
+              ]
+            },
+            "SG": {
+              "summary": "Taxed only if you trade",
+              "holdingShort": "None fixed",
+              "description": "How crypto is taxed in Singapore: no tax on buying or on unrealised gains, the badges of trade, FIFO or average cost, payments and swaps, mining, airdrops and hard forks.",
+              "lead": "In Singapore, buying crypto is not a taxable event and unrealised gains are not taxed. A gain on a sale is taxed only if it comes from trading, which IRAS judges by the badges of trade.",
+              "regime": [
+                "IRAS treats a payment token as intangible property. Buying it is not a taxable event, and unrealised gains are not taxable.",
+                "When you sell, IRAS uses the badges of trade to decide whether the gain is taxable trading income or a capital gain, which is not taxed.",
+                "Work out the cost by FIFO or by the weighted average. LIFO is not accepted. The exchange rate you use must be reasonable and verifiable."
+              ],
+              "holding": [
+                "There is no fixed holding period. IRAS looks at the badges of trade instead."
+              ],
+              "small": [
+                "The e-Tax Guide does not mention a tax-free amount."
+              ],
+              "swaps": [
+                "Paying for goods or services with a token is treated as barter. Whether exchanging one token for another is taxable depends on whether you hold the token as a capital or a revenue asset."
+              ],
+              "mining": [
+                "For an individual, mining is prima facie a hobby, and gains from selling mined tokens are capital gains that are not taxed. It becomes taxable when there is a habitual and systematic effort to make a profit. Fees for mining services are taxable.",
+                "An airdrop you did not get in return for goods or services is not taxable. Tokens from a hard fork are not taxable when you receive them.",
+                "The guide does not cover staking."
+              ],
+              "reporting": [
+                "Keep records of your transactions. The e-Tax Guide lists the records IRAS expects."
+              ]
+            },
+            "CH": {
+              "summary": "Private gains tax-free, wealth tax on holdings",
+              "holdingShort": "None",
+              "description": "How crypto is taxed in Switzerland: tax-free private capital gains, the cantonal wealth tax, the ESTV price list, professional traders, mining, staking and airdrops.",
+              "lead": "In Switzerland, a private investor’s gain on crypto is a tax-free capital gain and a loss is not deductible. Your holdings count for the cantonal wealth tax, and income from mining, staking or airdrops is taxed.",
+              "regime": [
+                "For private individuals, gains on crypto are tax-free capital gains and losses are not deductible (art. 16 para. 3 DBG). The Federal Tax Administration (ESTV) treats cryptocurrencies like currencies.",
+                "Holdings are subject to the cantonal wealth tax. Declare them at their market value at the end of the tax period. ESTV publishes tax values for the most common cryptocurrencies in its price list.",
+                "Depending on the type, scale and financing of your activity, trading can count as self-employment. Then gains are taxable income and losses are deductible if they are booked. ESTV applies its circular KS 36 on professional securities trading by analogy."
+              ],
+              "holding": [
+                "The ESTV working paper sets no holding period for private investors. Whether you count as a professional trader is judged by the criteria of circular KS 36."
+              ],
+              "small": [
+                "The working paper does not mention a tax-free amount. Private gains are tax-free anyway, but your holdings still count for the wealth tax."
+              ],
+              "swaps": [
+                "The working paper has no separate rule for exchanging one cryptocurrency for another or for paying with crypto."
+              ],
+              "mining": [
+                "Mining is taxable income. Staking through a pool is income from movable assets (art. 20 para. 1 DBG).",
+                "Airdrops are taxable when they are allocated to you, at their market value.",
+                "The working paper does not cover hard forks."
+              ],
+              "reporting": [
+                "Declare your crypto at its market value at the end of the tax period in your cantonal tax return, together with income from mining, staking and airdrops. Tax rates and the wealth tax depend on your canton."
+              ]
             }
           }
         }

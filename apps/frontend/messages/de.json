@@ -10389,6 +10389,88 @@
             "FI": {
               "summary": "Kapitalertragsteuer 30 % oder 34 %",
               "holdingShort": "Keine (nach 10 Jahren höhere Kostenpauschale)"
+            },
+            "CY": {
+              "summary": "8 % auf jede Veräußerung ab 2026",
+              "holdingShort": "Keine"
+            },
+            "EE": {
+              "summary": "Einkommensteuer von 22 % auf Gewinne",
+              "holdingShort": "Nicht genannt"
+            },
+            "LV": {
+              "summary": "Kapitalertragsteuer 25,5 %",
+              "holdingShort": "Keine"
+            },
+            "NZ": {
+              "summary": "Einkommensteuer, wenn zum Verkauf gekauft",
+              "holdingShort": "Ohne Bedeutung"
+            },
+            "HK": {
+              "summary": "Langfristige Anlage steuerfrei, Handelsgewinne steuerpflichtig",
+              "holdingShort": "Keine feste"
+            },
+            "SG": {
+              "summary": "Nur steuerpflichtig, wenn Sie handeln",
+              "holdingShort": "Keine feste"
+            },
+            "LU": {
+              "summary": "Spekulationsgewinn bei Verkauf innerhalb von 6 Monaten, 500 € pro Jahr frei",
+              "holdingShort": "6 Monate (Spekulationsfrist)",
+              "description": "Wie Kryptowährungen in Luxemburg besteuert werden: Spekulationsgewinne innerhalb von 6 Monaten, die Grenze von 500 € pro Jahr, gewichteter Durchschnittspreis, Tausch und Zahlung sowie Mining, nach dem Steuerrundschreiben von 2018.",
+              "lead": "Die luxemburgische Steuerverwaltung hat ihre Regeln für private Krypto-Anleger in einem Rundschreiben vom 26. Juli 2018 festgelegt. Ein Gewinn aus Krypto, die Sie innerhalb von sechs Monaten nach dem Kauf verkaufen, ist ein Spekulationsgewinn. Er bleibt steuerfrei, wenn Ihr Gesamtgewinn im Jahr unter 500 € liegt.",
+              "regime": [
+                "Das Rundschreiben behandelt virtuelle Währungen wie Bitcoin als immaterielle Wirtschaftsgüter. Bei einer natürlichen Person ist das Ergebnis entweder ein gewerblicher Gewinn (Art. 14 L.I.R.) oder ein sonstiges Nettoeinkommen.",
+                "Hinweise auf eine gewerbliche Tätigkeit sind eigens dafür eingerichtete Räume oder eine Organisation, der Einsatz von Fremdkapital, häufiger Umschlag und Handel für Dritte.",
+                "Wenn sich einzelne Coins nicht zuordnen lassen, gilt der gewichtete Durchschnittspreis. FIFO und LIFO sind nicht erlaubt.",
+                "Das Rundschreiben nennt weder Steuersätze noch Regeln für die Verrechnung von Verlusten."
+              ],
+              "holding": [
+                "Ein Gewinn ist ein Spekulationsgewinn (Art. 99bis L.I.R.), wenn zwischen Kauf und Verkauf höchstens sechs Monate liegen. Die Haltedauer müssen Sie selbst nachweisen.",
+                "Das Rundschreiben sagt nicht, wie Gewinne nach sechs Monaten behandelt werden, und wir haben es nicht anhand einer anderen amtlichen Quelle geprüft."
+              ],
+              "small": [
+                "Spekulationsgewinne sind steuerfrei, wenn Ihr Gesamtgewinn im Kalenderjahr unter 500 € liegt."
+              ],
+              "swaps": [
+                "Der Tausch einer virtuellen Währung gegen eine andere virtuelle Währung, gegen Euro oder eine andere Währung sowie die Zahlung von Waren oder Dienstleistungen damit gelten als entgeltliche Veräußerung.",
+                "Wenn Sie in virtueller Währung bezahlt werden, ändert das nichts an der steuerlichen Art des Einkommens."
+              ],
+              "mining": [
+                "Mining erfüllt in der Regel die Voraussetzungen einer gewerblichen Tätigkeit, und Strom ist eine Betriebsausgabe. Nicht gewerbliches Mining kann sonstiges Einkommen sein (Art. 99 Nr. 3 L.I.R.).",
+                "Staking und Airdrops behandelt das Rundschreiben nicht."
+              ],
+              "reporting": [
+                "Bewahren Sie Belege zu jedem Kauf und Verkauf auf. Sie tragen die Beweislast dafür, wann Sie gekauft und verkauft haben."
+              ]
+            },
+            "CH": {
+              "summary": "Private Gewinne steuerfrei, Vermögenssteuer auf den Bestand",
+              "holdingShort": "Keine",
+              "description": "Wie Kryptowährungen in der Schweiz besteuert werden: steuerfreie private Kapitalgewinne, kantonale Vermögenssteuer, die Kursliste der ESTV, gewerbsmässiger Handel, Mining, Staking und Airdrops.",
+              "lead": "In der Schweiz ist der Gewinn eines Privatanlegers aus Krypto ein steuerfreier Kapitalgewinn, und Verluste sind nicht abzugsfähig. Der Bestand zählt aber für die kantonale Vermögenssteuer, und Einkünfte aus Mining, Staking oder Airdrops werden besteuert.",
+              "regime": [
+                "Bei Privatpersonen sind Gewinne aus Krypto steuerfreie Kapitalgewinne und Verluste nicht abzugsfähig (Art. 16 Abs. 3 DBG). Die Eidgenössische Steuerverwaltung (ESTV) stellt Kryptowährungen Währungen gleich.",
+                "Der Bestand unterliegt der kantonalen Vermögenssteuer. Er wird zum Verkehrswert am Ende der Steuerperiode deklariert. Die ESTV veröffentlicht die Steuerwerte der verbreitetsten Kryptowährungen in ihrer Kursliste.",
+                "Je nach Art, Umfang und Finanzierung kann der Handel als selbständige Erwerbstätigkeit gelten. Dann sind Gewinne steuerbares Einkommen, und Verluste sind abzugsfähig, wenn sie verbucht wurden. Die ESTV wendet dabei ihr Kreisschreiben Nr. 36 zum gewerbsmässigen Wertschriftenhandel sinngemäss an."
+              ],
+              "holding": [
+                "Das Arbeitspapier der ESTV legt für Privatanleger keine Haltedauer fest. Ob Sie als gewerbsmässiger Händler gelten, wird nach den Kriterien des Kreisschreibens Nr. 36 beurteilt."
+              ],
+              "small": [
+                "Das Arbeitspapier nennt keinen Freibetrag. Private Gewinne sind ohnehin steuerfrei, der Bestand zählt aber weiterhin für die Vermögenssteuer."
+              ],
+              "swaps": [
+                "Das Arbeitspapier enthält keine eigene Regel für den Tausch einer Kryptowährung gegen eine andere oder für das Bezahlen mit Krypto."
+              ],
+              "mining": [
+                "Mining ist steuerbares Einkommen. Staking über einen Pool ist Ertrag aus beweglichem Vermögen (Art. 20 Abs. 1 DBG).",
+                "Airdrops sind im Zeitpunkt ihrer Zuteilung zum Verkehrswert steuerbar.",
+                "Hard Forks behandelt das Arbeitspapier nicht."
+              ],
+              "reporting": [
+                "Deklarieren Sie Ihre Krypto zum Verkehrswert am Ende der Steuerperiode in der kantonalen Steuererklärung, zusammen mit Einkünften aus Mining, Staking und Airdrops. Steuersätze und Vermögenssteuer hängen vom Kanton ab."
+              ]
             }
           }
         }
