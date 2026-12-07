@@ -88,12 +88,13 @@
       },
       "send": {
         "step": "Odešlete",
-        "sent": "Odesláno s QR platbou"
+        "sent": "Odesláno s QR platbou",
+        "sentLink": "Odesláno s odkazem na fakturu"
       },
       "paid": {
         "step": "Máte zaplaceno",
         "title": "Příchozí platba",
-        "matched": "Spárováno s fakturou 2026-0004"
+        "matched": "Spárováno s fakturou {number}"
       }
     },
     "features": {
@@ -116,19 +117,28 @@
       },
       "qr": {
         "title": "QR platba na každé faktuře",
-        "description": "QR kód podle standardu České bankovní asociace, odběratel jen naskenuje a zaplatí."
+        "cz": "Na každé faktuře je QR Platba. Odběratel ji naskenuje v bankovní aplikaci a zaplatí.",
+        "sk": "Na každé faktuře je kód PAY by square. Odběratel ho naskenuje v bankovní aplikaci a zaplatí.",
+        "epc": "Faktury v eurech nesou QR kód EPC pro platbu SEPA. Odběratel ho naskenuje v bankovní aplikaci a zaplatí.",
+        "swiss": "Ke každé faktuře patří platební díl švýcarské QR faktury (QR-bill), který banka odběratele přečte."
       },
       "bankSync": {
         "title": "Platby z banky a PayPalu se spárují samy",
-        "description": "Fio, jiná banka přes PSD2 nebo PayPal – zaplacené faktury se označí samy."
+        "fio": "Fio, jiná banka přes PSD2 nebo PayPal – zaplacené faktury se označí samy.",
+        "psd2": "Připojte svou banku přes PSD2, PayPal nebo Stripe – zaplacené faktury se označí samy.",
+        "other": "Připojte PayPal nebo Stripe, nebo nahrajte výpis ze své banky – zaplacené faktury se označí samy."
       },
       "reminders": {
         "title": "Upomínky po splatnosti",
-        "description": "Po splatnosti odejde odběrateli upomínka s odkazem na fakturu a QR platbou."
+        "description": "Po splatnosti odejde odběrateli upomínka s odkazem na fakturu a QR platbou.",
+        "descriptionLink": "Po splatnosti odejde odběrateli upomínka s odkazem na fakturu."
       },
       "vat": {
         "title": "Přiznání k DPH z vašich faktur",
-        "description": "České a slovenské firmy dostanou XML přiznání k DPH a kontrolní hlášení připravené k podání. Ve Velké Británii, Irsku, Austrálii, na Novém Zélandu, v Kanadě a Singapuru uvidíte částku pro každé pole přiznání."
+        "cz": "Přiznání k DPH, kontrolní hlášení a souhrnné hlášení jako XML, připravené k nahrání na EPO.",
+        "sk": "Slovenské přiznání k DPH, kontrolní výkaz a souhrnný výkaz jako XML, připravené k nahrání do eDane.",
+        "titlePack": "Podklady k daňovému přiznání z vašich faktur",
+        "pack": "Za každé období uvidíte částku pro každé pole přiznání ({form})."
       },
       "expenses": {
         "title": "Účtenky z fotky",
@@ -310,6 +320,10 @@
     "notFound": {
       "title": "Tahle stránka tu není",
       "body": "Odkaz je možná starý nebo v adrese chybí písmenko. Zkuste začít odsud:"
+    },
+    "countryPicker": {
+      "label": "Vaše země",
+      "hint": "Příklady, funkce a ceny na webu se řídí zemí, ze které fakturujete."
     }
   },
   "dashboard": {
@@ -5501,6 +5515,10 @@
         "googleAnalytics": {
           "purpose": "Google Analytics: statistiky návštěvnosti (rozliší vracející se návštěvníky a drží relaci). Bez reklamních funkcí a bez ID uživatele. Jen se souhlasem.",
           "duration": "13 měsíců"
+        },
+        "country": {
+          "purpose": "Země, kterou jste vybrali v záhlaví webu, aby příklady, funkce a ceny odpovídaly. Jen když nějakou vyberete.",
+          "duration": "1 rok"
         }
       },
       "functionalNote": "Funkční cookies vznikají jen tehdy, když sami použijete odkaz, který je potřebuje (pozvánka, promo kód, přechod z jiné aplikace), nebo volbu v aplikaci, a slouží jen k tomu, co jste tím odkazem nebo volbou chtěli. Proto pro ně nežádáme souhlas. Nikomu je nepředáváme.",

@@ -20,7 +20,7 @@ import {
   type PricingCaps,
   type PricingCurrency
 } from '@/lib/pricing-country';
-import { readPublicCountry, writePublicCountry } from '@/lib/public-country';
+import { useMarketingCountry } from '@/components/marketing-country';
 import { PricingAddons, type AddonsCopy } from './pricing-addons';
 
 /** The card names the five things that decide a plan; the table below has the rest. */
@@ -122,12 +122,13 @@ export function PricingPlans({
     setCountry(next);
     setCurrency(initialCurrency(nextCaps));
   }
-  // A country picked here or in the guest invoice form wins over the language's guess.
+  // The header's country (the visitor's pick, else where the request came from) wins over the
+  // language's guess once the browser knows it. Display only: checkout charges by the registered country.
+  const shown = useMarketingCountry(initialCountry);
   useEffect(() => {
-    const saved = readPublicCountry();
-    if (saved && saved !== initialCountry) pickCountry(saved);
+    if (shown.chosen && shown.chosen !== country) pickCountry(shown.chosen);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [shown.chosen]);
 
   const names = new Intl.DisplayNames([intlLocale(locale)], { type: 'region' });
   const countryName = names.of(country) ?? country;
@@ -178,7 +179,7 @@ export function PricingPlans({
             value={country}
             onChange={(e) => {
               pickCountry(e.target.value);
-              writePublicCountry(e.target.value);
+              shown.pick(e.target.value);
             }}
           >
             {countries.map((code) => (

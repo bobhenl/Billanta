@@ -88,12 +88,13 @@
       },
       "send": {
         "step": "Versturen",
-        "sent": "Verstuurd met een QR-betaalcode"
+        "sent": "Verstuurd met een QR-betaalcode",
+        "sentLink": "Verstuurd met de link naar de factuur"
       },
       "paid": {
         "step": "Betaald krijgen",
         "title": "Binnenkomende betaling",
-        "matched": "Gekoppeld aan factuur 2026-0004"
+        "matched": "Gekoppeld aan factuur {number}"
       }
     },
     "features": {
@@ -116,19 +117,28 @@
       },
       "qr": {
         "title": "Een betaal-QR-code op je facturen",
-        "description": "QR Platba voor Tsjechische rekeningen, PAY by square voor Slowaakse en de EPC-code voor eurorekeningen met IBAN: je klant scant en betaalt."
+        "cz": "Elke factuur heeft een QR Platba-code. Je klant scant hem in de bankapp en betaalt.",
+        "sk": "Elke factuur heeft een PAY by square-code. Je klant scant hem in de bankapp en betaalt.",
+        "epc": "Facturen in euro hebben de EPC-QR-code voor een SEPA-overboeking. Je klant scant hem in de bankapp en betaalt.",
+        "swiss": "Bij elke factuur zit het betaaldeel van de Zwitserse QR-factuur, dat de bank van je klant kan lezen."
       },
       "bankSync": {
         "title": "Betalingen via bank en PayPal koppelen zichzelf",
-        "description": "Koppel Fio, een andere bank via PSD2 of PayPal, en Billanta haalt binnenkomende betalingen op en zet facturen op betaald, inclusief de PayPal-kosten."
+        "fio": "Koppel Fio, een andere bank via PSD2 of PayPal – betaalde facturen worden vanzelf afgevinkt.",
+        "psd2": "Koppel je bank via PSD2, PayPal of Stripe – betaalde facturen worden vanzelf afgevinkt.",
+        "other": "Koppel PayPal of Stripe, of upload een afschrift van je bank – betaalde facturen worden vanzelf afgevinkt."
       },
       "reminders": {
         "title": "Betalingsherinneringen",
-        "description": "Billanta houdt onbetaalde facturen in de gaten en stuurt de klant een herinnering met de link naar de factuur en een QR-betaling."
+        "description": "Billanta houdt onbetaalde facturen in de gaten en stuurt de klant een herinnering met de link naar de factuur en een QR-betaling.",
+        "descriptionLink": "Billanta houdt onbetaalde facturen in de gaten en stuurt de klant een herinnering met de link naar de factuur."
       },
       "vat": {
         "title": "Btw-aangifte uit je facturen",
-        "description": "Tsjechische en Slowaakse bedrijven krijgen de btw-aangifte en de controleaangifte als XML, klaar om in te dienen. In het Verenigd Koninkrijk, Ierland, Australië, Nieuw-Zeeland, Canada en Singapore zie je het bedrag voor elk vak van je aangifte."
+        "cz": "De Tsjechische btw-aangifte, de controleaangifte en de opgaaf ICP als XML, klaar om te uploaden naar het EPO-portaal.",
+        "sk": "De Slowaakse btw-aangifte, de controleaangifte en de opgaaf ICP als XML, klaar om te uploaden naar eDane.",
+        "titlePack": "Cijfers voor je aangifte uit je facturen",
+        "pack": "Per periode zie je het bedrag voor elk vak van je aangifte ({form})."
       },
       "expenses": {
         "title": "Bonnetjes van een foto",
@@ -310,6 +320,10 @@
     "notFound": {
       "title": "Deze pagina bestaat niet",
       "body": "De link is misschien verouderd of het adres bevat een typfout. Probeer het hier:"
+    },
+    "countryPicker": {
+      "label": "Jouw land",
+      "hint": "Voorbeelden, functies en prijzen op de site volgen het land van waaruit je factureert."
     }
   },
   "dashboard": {
@@ -5501,6 +5515,10 @@
         "googleAnalytics": {
           "purpose": "Google Analytics: bezoekersstatistieken (herkent terugkerende bezoekers en houdt de sessie bij). Zonder advertentiefuncties en zonder gebruikers-ID. Alleen met toestemming.",
           "duration": "13 maanden"
+        },
+        "country": {
+          "purpose": "Het land dat je in de kop van de site hebt gekozen, zodat voorbeelden, functies en prijzen erbij passen. Alleen als je er een kiest.",
+          "duration": "1 jaar"
         }
       },
       "functionalNote": "Functionele cookies worden alleen aangemaakt als je een link gebruikt die ze nodig heeft (een uitnodiging, een promocode, overstappen van een andere app) of een keuze maakt in de app, en dienen alleen voor wat je met die link of keuze bedoelde. Daarom vragen we er geen toestemming voor. We delen ze met niemand.",

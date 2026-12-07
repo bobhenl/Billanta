@@ -88,12 +88,13 @@
       },
       "send": {
         "step": "Enviar",
-        "sent": "Enviada com código QR de pagamento"
+        "sent": "Enviada com código QR de pagamento",
+        "sentLink": "Enviada com a ligação para a fatura"
       },
       "paid": {
         "step": "Receber",
         "title": "Pagamento recebido",
-        "matched": "Conciliado com a fatura 2026-0004"
+        "matched": "Conciliado com a fatura {number}"
       }
     },
     "features": {
@@ -116,19 +117,28 @@
       },
       "qr": {
         "title": "Um código QR de pagamento nas faturas",
-        "description": "QR Platba para contas checas, PAY by square para as eslovacas e o código EPC para contas em euros com IBAN: o cliente lê e paga."
+        "cz": "Cada fatura traz um código QR Platba. O cliente lê-o na app do banco e paga.",
+        "sk": "Cada fatura traz um código PAY by square. O cliente lê-o na app do banco e paga.",
+        "epc": "As faturas em euros trazem o código QR EPC para uma transferência SEPA. O cliente lê-o na app do banco e paga.",
+        "swiss": "Cada fatura inclui a secção de pagamento da fatura QR suíça (QR-bill), que o banco do cliente sabe ler."
       },
       "bankSync": {
         "title": "Pagamentos bancários e PayPal conciliados automaticamente",
-        "description": "Ligue o Fio, outro banco via PSD2 ou o PayPal, e o Billanta descarrega os pagamentos recebidos e marca as faturas como pagas, já com a comissão do PayPal incluída."
+        "fio": "Ligue o Fio, outro banco via PSD2 ou o PayPal – as faturas pagas ficam marcadas sozinhas.",
+        "psd2": "Ligue o seu banco via PSD2, o PayPal ou o Stripe – as faturas pagas ficam marcadas sozinhas.",
+        "other": "Ligue o PayPal ou o Stripe, ou carregue um extrato do seu banco – as faturas pagas ficam marcadas sozinhas."
       },
       "reminders": {
         "title": "Lembretes de faturas vencidas",
-        "description": "O Billanta acompanha as faturas por pagar e envia ao cliente um lembrete com a ligação para a fatura e o pagamento por QR."
+        "description": "O Billanta acompanha as faturas por pagar e envia ao cliente um lembrete com a ligação para a fatura e o pagamento por QR.",
+        "descriptionLink": "O Billanta acompanha as faturas por pagar e envia ao cliente um lembrete com a ligação para a fatura."
       },
       "vat": {
         "title": "Declaração de IVA a partir das suas faturas",
-        "description": "As empresas checas e eslovacas recebem a declaração de IVA e a declaração de controlo em XML, prontas a entregar. No Reino Unido, Irlanda, Austrália, Nova Zelândia, Canadá e Singapura vê o valor de cada campo da sua declaração."
+        "cz": "A declaração de IVA checa, a declaração de controlo e a declaração recapitulativa em XML, prontas a carregar no portal EPO.",
+        "sk": "A declaração de IVA eslovaca, a declaração de controlo e a declaração recapitulativa em XML, prontas a carregar no eDane.",
+        "titlePack": "Os valores da sua declaração a partir das faturas",
+        "pack": "Para cada período vê o valor de cada campo da sua declaração ({form})."
       },
       "expenses": {
         "title": "Recibos a partir de uma fotografia",
@@ -310,6 +320,10 @@
     "notFound": {
       "title": "Esta página não existe",
       "body": "O link pode estar desatualizado ou o endereço tem um erro. Experimente a partir daqui:"
+    },
+    "countryPicker": {
+      "label": "O seu país",
+      "hint": "Os exemplos, funções e preços do site seguem o país a partir do qual fatura."
     }
   },
   "dashboard": {
@@ -5501,6 +5515,10 @@
         "googleAnalytics": {
           "purpose": "Google Analytics: estatísticas de visitas (distingue visitantes que regressam e mantém a sessão). Sem funções de publicidade nem ID de utilizador. Apenas com consentimento.",
           "duration": "13 meses"
+        },
+        "country": {
+          "purpose": "O país escolhido no cabeçalho do site, para que exemplos, funções e preços lhe correspondam. Só se escolher um.",
+          "duration": "1 ano"
         }
       },
       "functionalNote": "Os cookies funcionais só são criados quando usa uma ligação que precisa deles (um convite, um código promocional, a mudança a partir de outra app) ou uma escolha na app, e servem apenas o que pretendeu com essa ligação ou escolha. Por isso não pedimos consentimento para eles. Não os partilhamos com ninguém.",

@@ -88,12 +88,13 @@
       },
       "send": {
         "step": "Küldés",
-        "sent": "Elküldve QR-kódos fizetéssel"
+        "sent": "Elküldve QR-kódos fizetéssel",
+        "sentLink": "Elküldve a számla linkjével"
       },
       "paid": {
         "step": "Kifizetés",
         "title": "Beérkező fizetés",
-        "matched": "Párosítva a 2026-0004 számlával"
+        "matched": "Párosítva a(z) {number} számlával"
       }
     },
     "features": {
@@ -116,19 +117,28 @@
       },
       "qr": {
         "title": "Fizetési QR-kód a számláin",
-        "description": "QR Platba cseh, PAY by square szlovák és EPC-kód IBAN-os eurószámlákhoz: a vevő beolvassa és fizet."
+        "cz": "Minden számlán QR Platba kód van. A vevő beolvassa a banki alkalmazásában, és fizet.",
+        "sk": "Minden számlán PAY by square kód van. A vevő beolvassa a banki alkalmazásában, és fizet.",
+        "epc": "Az euróban kiállított számlákon EPC QR-kód van SEPA-átutaláshoz. A vevő beolvassa a banki alkalmazásában, és fizet.",
+        "swiss": "Minden számlához svájci QR-számla fizetési rész tartozik, amelyet a vevő bankja beolvas."
       },
       "bankSync": {
         "title": "A banki és PayPal-befizetések maguktól párosulnak",
-        "description": "Kapcsolja össze a Fio-t, más bankot PSD2-n keresztül vagy a PayPalt, és a Billanta letölti a beérkező befizetéseket, majd a számlákat fizetettnek jelöli – a PayPal-díjjal együtt."
+        "fio": "Kapcsolja össze a Fio-t, más bankot PSD2-n keresztül vagy a PayPalt – a kifizetett számlák maguktól megjelölődnek.",
+        "psd2": "Kapcsolja össze a bankját PSD2-n keresztül, a PayPalt vagy a Stripe-ot – a kifizetett számlák maguktól megjelölődnek.",
+        "other": "Kapcsolja össze a PayPalt vagy a Stripe-ot, vagy töltse fel a bankja kivonatát – a kifizetett számlák maguktól megjelölődnek."
       },
       "reminders": {
         "title": "Emlékeztetők lejárt számlákhoz",
-        "description": "A Billanta figyeli a kifizetetlen számlákat, és emlékeztetőt küld a vevőnek a számla linkjével és QR-fizetéssel."
+        "description": "A Billanta figyeli a kifizetetlen számlákat, és emlékeztetőt küld a vevőnek a számla linkjével és QR-fizetéssel.",
+        "descriptionLink": "A Billanta figyeli a kifizetetlen számlákat, és emlékeztetőt küld a vevőnek a számla linkjével."
       },
       "vat": {
         "title": "ÁFA-bevallás a számláiból",
-        "description": "A cseh és szlovák cégek XML-ben kapják meg az ÁFA-bevallást és az ellenőrző nyilatkozatot, beadásra készen. Az Egyesült Királyságban, Írországban, Ausztráliában, Új-Zélandon, Kanadában és Szingapúrban a bevallás minden mezőjéhez látja az összeget."
+        "cz": "A cseh ÁFA-bevallás, az ellenőrző nyilatkozat és az összesítő nyilatkozat XML-ben, feltöltésre készen az EPO portálra.",
+        "sk": "A szlovák ÁFA-bevallás, az ellenőrző kimutatás és az összesítő nyilatkozat XML-ben, feltöltésre készen az eDane-be.",
+        "titlePack": "Adatok az adóbevalláshoz a számláiból",
+        "pack": "Minden időszakra látja az összeget a bevallás ({form}) minden mezőjéhez."
       },
       "expenses": {
         "title": "Nyugták fotóról",
@@ -310,6 +320,10 @@
     "notFound": {
       "title": "Ez az oldal nem található",
       "body": "Lehet, hogy a link régi, vagy elírás van a címben. Próbálja innen:"
+    },
+    "countryPicker": {
+      "label": "Az Ön országa",
+      "hint": "A webhely példái, funkciói és árai ahhoz az országhoz igazodnak, ahonnan számláz."
     }
   },
   "dashboard": {
@@ -5501,6 +5515,10 @@
         "googleAnalytics": {
           "purpose": "Google Analytics: látogatottsági statisztika (megkülönbözteti a visszatérő látogatókat, és fenntartja a munkamenetet). Hirdetési funkciók és felhasználói azonosító nélkül. Csak hozzájárulással.",
           "duration": "13 hónap"
+        },
+        "country": {
+          "purpose": "A webhely fejlécében választott ország, hogy a példák, funkciók és árak illeszkedjenek hozzá. Csak ha választ egyet.",
+          "duration": "1 év"
         }
       },
       "functionalNote": "A funkcionális cookie-k csak akkor jönnek létre, ha olyan linket használ, amelyhez szükségesek (meghívó, promóciós kód, átváltás másik alkalmazásról), vagy ha választ valamit az alkalmazásban, és kizárólag azt szolgálják, amit az adott linkkel vagy választással szeretett volna. Ezért nem kérünk hozzájuk hozzájárulást. Senkivel nem osztjuk meg őket.",

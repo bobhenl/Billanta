@@ -88,12 +88,13 @@
       },
       "send": {
         "step": "Senden",
-        "sent": "Mit QR-Zahlungscode gesendet"
+        "sent": "Mit QR-Zahlungscode gesendet",
+        "sentLink": "Mit Rechnungslink gesendet"
       },
       "paid": {
         "step": "Geld erhalten",
         "title": "Zahlungseingang",
-        "matched": "Der Rechnung 2026-0004 zugeordnet"
+        "matched": "Der Rechnung {number} zugeordnet"
       }
     },
     "features": {
@@ -116,19 +117,28 @@
       },
       "qr": {
         "title": "Ein Zahlungs-QR-Code auf Ihren Rechnungen",
-        "description": "QR Platba für tschechische Konten, PAY by square für slowakische und der EPC-Code für Euro-Konten mit IBAN: Ihr Kunde scannt und zahlt."
+        "cz": "Jede Rechnung trägt einen QR-Platba-Code. Ihr Kunde scannt ihn in seiner Banking-App und zahlt.",
+        "sk": "Jede Rechnung trägt einen PAY-by-square-Code. Ihr Kunde scannt ihn in seiner Banking-App und zahlt.",
+        "epc": "Euro-Rechnungen tragen den EPC-QR-Code für eine SEPA-Überweisung. Ihr Kunde scannt ihn in seiner Banking-App und zahlt.",
+        "swiss": "Jede Rechnung kommt mit dem Zahlteil der Schweizer QR-Rechnung, den die Bank Ihres Kunden liest."
       },
       "bankSync": {
         "title": "Bank- und PayPal-Zahlungen werden automatisch zugeordnet",
-        "description": "Verbinden Sie Fio, eine andere Bank über PSD2 oder PayPal, und Billanta lädt eingehende Zahlungen herunter und markiert Rechnungen als bezahlt, inklusive PayPal-Gebühr."
+        "fio": "Verbinden Sie Fio, eine andere Bank über PSD2 oder PayPal – bezahlte Rechnungen werden automatisch markiert.",
+        "psd2": "Verbinden Sie Ihre Bank über PSD2, PayPal oder Stripe – bezahlte Rechnungen werden automatisch markiert.",
+        "other": "Verbinden Sie PayPal oder Stripe oder laden Sie einen Kontoauszug Ihrer Bank hoch – bezahlte Rechnungen werden automatisch markiert."
       },
       "reminders": {
         "title": "Zahlungserinnerungen",
-        "description": "Billanta behält offene Rechnungen im Blick und sendet dem Kunden eine Erinnerung mit Rechnungslink und QR-Zahlung."
+        "description": "Billanta behält offene Rechnungen im Blick und sendet dem Kunden eine Erinnerung mit Rechnungslink und QR-Zahlung.",
+        "descriptionLink": "Billanta behält offene Rechnungen im Blick und sendet dem Kunden eine Erinnerung mit Rechnungslink."
       },
       "vat": {
         "title": "Umsatzsteuer-Erklärung aus Ihren Rechnungen",
-        "description": "Tschechische und slowakische Firmen erhalten die USt.-Erklärung und die Kontrollmeldung als XML zum Einreichen. Im Vereinigten Königreich, in Irland, Australien, Neuseeland, Kanada und Singapur sehen Sie den Betrag für jedes Feld Ihrer Erklärung."
+        "cz": "Die tschechische USt.-Erklärung, die Kontrollmeldung und die Zusammenfassende Meldung als XML, bereit zum Hochladen ins EPO-Portal.",
+        "sk": "Die slowakische USt.-Erklärung, die Kontrollmeldung und die Zusammenfassende Meldung als XML, bereit zum Hochladen in eDane.",
+        "titlePack": "Zahlen für Ihre Steuererklärung aus Ihren Rechnungen",
+        "pack": "Für jeden Zeitraum sehen Sie den Betrag für jedes Feld Ihrer Erklärung ({form})."
       },
       "expenses": {
         "title": "Belege aus einem Foto",
@@ -310,6 +320,10 @@
     "notFound": {
       "title": "Diese Seite gibt es nicht",
       "body": "Der Link ist vielleicht veraltet oder die Adresse enthält einen Tippfehler. Versuchen Sie es hier:"
+    },
+    "countryPicker": {
+      "label": "Ihr Land",
+      "hint": "Beispiele, Funktionen und Preise auf dieser Website richten sich nach dem Land, aus dem Sie Rechnungen stellen."
     }
   },
   "dashboard": {
@@ -5501,6 +5515,10 @@
         "googleAnalytics": {
           "purpose": "Google Analytics: Besucherstatistiken (unterscheidet wiederkehrende Besucher und hält die Sitzung). Ohne Werbefunktionen und ohne Nutzer-ID. Nur mit Einwilligung.",
           "duration": "13 Monate"
+        },
+        "country": {
+          "purpose": "Das Land, das Sie im Seitenkopf gewählt haben, damit Beispiele, Funktionen und Preise dazu passen. Nur wenn Sie eines wählen.",
+          "duration": "1 Jahr"
         }
       },
       "functionalNote": "Funktionale Cookies entstehen nur, wenn Sie einen Link nutzen, der sie benötigt (Einladung, Aktionscode, Wechsel von einer anderen App), oder eine Auswahl in der App treffen, und dienen nur dem, was Sie mit diesem Link oder dieser Auswahl bezweckt haben. Deshalb fragen wir dafür nicht nach einer Einwilligung. Wir geben sie an niemanden weiter.",

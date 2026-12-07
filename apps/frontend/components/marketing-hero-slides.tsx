@@ -1,6 +1,10 @@
+'use client';
+
 import type { CSSProperties, ReactNode } from 'react';
-import { Check, FileText, Landmark, Mic, QrCode, Send } from 'lucide-react';
-import { getTranslations } from 'next-intl/server';
+import { Check, FileText, Landmark, Link2, Mic, QrCode, Send } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+import { useMarketingCountry } from '@/components/marketing-country';
+import type { MarketingCountryFacts } from '@/lib/marketing-facts';
 
 /**
  * Hero picture for the marketing homepage: the product's story in three
@@ -10,11 +14,16 @@ import { getTranslations } from 'next-intl/server';
  * the invoice slide shows. All slides share one grid cell, so the box takes
  * the tallest slide's height and nothing jumps while they change.
  *
- * Names and amounts are a fixed Czech example in every locale, like a
- * product screenshot; only the short labels are translated.
+ * The sample invoice follows the country the visitor invoices from (header
+ * picker): its customer, currency and number format, and the QR code only
+ * where that country's invoices carry one. The server renders the locale's
+ * default country.
  */
-export async function MarketingHeroSlides() {
-  const t = await getTranslations('marketing.heroSlides');
+export function MarketingHeroSlides({ facts, defaultCountry }: { facts: Record<string, MarketingCountryFacts>; defaultCountry: string }) {
+  const t = useTranslations('marketing.heroSlides');
+  const { country } = useMarketingCountry(defaultCountry);
+  const f = facts[country] ?? facts[defaultCountry]!;
+  const SentIcon = f.qr ? QrCode : Link2;
 
   return (
     <div aria-hidden="true">
@@ -42,16 +51,16 @@ export async function MarketingHeroSlides() {
         <Slide index={1} step={t('send.step')} icon={Send} still>
           <div className="flex items-center gap-4 rounded-2xl border border-border bg-background p-4">
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold">Dvořák &amp; Partners s.r.o.</p>
-              <p className="mt-1 text-2xl font-extrabold tabular-nums tracking-tight">14 520 Kč</p>
+              <p className="truncate text-sm font-semibold">{f.customer}</p>
+              <p className="mt-1 text-2xl font-extrabold tabular-nums tracking-tight">{f.amount}</p>
             </div>
             <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-muted">
-              <QrCode className="h-10 w-10 text-foreground" />
+              <SentIcon className="h-10 w-10 text-foreground" />
             </span>
           </div>
           <p className="inline-flex items-center gap-1.5 self-start rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
             <Check className="h-3.5 w-3.5" />
-            {t('send.sent')}
+            {f.qr ? t('send.sent') : t('send.sentLink')}
           </p>
         </Slide>
 
@@ -62,12 +71,12 @@ export async function MarketingHeroSlides() {
             </span>
             <div className="min-w-0 flex-1">
               <p className="text-xs text-muted-foreground">{t('paid.title')}</p>
-              <p className="text-xl font-extrabold tabular-nums text-success">+14 520 Kč</p>
+              <p className="text-xl font-extrabold tabular-nums text-success">+{f.amount}</p>
             </div>
           </div>
           <p className="inline-flex items-center gap-1.5 self-start rounded-full bg-success/15 px-3 py-1 text-xs font-semibold text-success">
             <Check className="h-3.5 w-3.5" />
-            {t('paid.matched')}
+            {t('paid.matched', { number: f.number })}
           </p>
         </Slide>
 

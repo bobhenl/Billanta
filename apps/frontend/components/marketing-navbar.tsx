@@ -3,6 +3,7 @@ import { Plus } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { BrandMark } from '@/components/brand-mark';
 import { LanguageSwitcher } from '@/components/language-switcher';
+import { CountryPicker } from '@/components/marketing-country';
 import { CreateInvoiceLink, HeaderAccountLink } from '@/components/marketing-account-links';
 import { MarketingNavMenu } from '@/components/marketing-nav-menu';
 import { MarketingSearch } from '@/components/marketing-search';
@@ -15,7 +16,7 @@ import { GUIDES_HUB_LOCALES } from '@/lib/public-tools';
  * in the header; the secondary ones (calculators, guides, FAQ, comparison)
  * share one "Resources" dropdown in the third slot, so the row stays at three
  * items. The rest (about, cities, legal) live in the footer. On phones it
- * shrinks to brand + search + language + theme; navigation moves to
+ * shrinks to brand + search + language + country + theme; navigation moves to
  * `MarketingTabBar` at the bottom.
  *
  * As on VoxelRank ("Log in" + "+ Add server"), the one accent button is the
@@ -70,6 +71,7 @@ export async function MarketingNavbar() {
         <div className="flex items-center gap-1.5">
           <MarketingSearch />
           <LanguageSwitcher />
+          <CountryPicker />
           <ThemeToggle />
           <HeaderAccountLink />
           <CreateInvoiceLink className="hidden items-center gap-1 rounded-full bg-primary px-4 py-1.5 text-sm font-bold text-primary-foreground transition-opacity hover:opacity-90 md:inline-flex">

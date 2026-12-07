@@ -39,6 +39,7 @@ const ROWS = [
   { name: 'billanta_promo', category: 'functional', key: 'promo' },
   { name: 'billanta_switch_from', category: 'functional', key: 'switch' },
   { name: 'billanta_inv_quick', category: 'functional', key: 'invoiceFilters' },
+  { name: 'billanta_country', category: 'functional', key: 'country' },
   { name: 'localStorage, sessionStorage', category: 'functional', key: 'preferences' },
   { name: 'billanta_src', category: 'analytics', key: 'attribution' },
   { name: '_clck, _clsk, CLID, ANONCHK, MR, MUID, SM', category: 'analytics', key: 'clarity' },

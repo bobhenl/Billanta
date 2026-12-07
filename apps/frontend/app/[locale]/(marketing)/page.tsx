@@ -1,24 +1,17 @@
-import type { ComponentType } from 'react';
 import type { Metadata } from 'next';
-import {
-  ArrowRight,
-  BellRing,
-  Check,
-  FileSpreadsheet,
-  Mic,
-  QrCode,
-  RefreshCw,
-  Wallet
-} from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
+import { homeCurrencyForCountry } from '@faktur/cz-compliance';
 import { hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { MarketingHeroSlides } from '@/components/marketing-hero-slides';
-import { FaqAccordion } from '@/components/segment-page';
+import { HomeFaq, HomeFeatures } from '@/components/marketing-home-country';
 import { TEASER_ROW_KEYS, brandsFor, comparedAtLabel, rowsFor } from '@/lib/competitors';
-import { compareEntryPrice, marketingFromPrice } from '@/lib/pricing-caps';
+import { homeFaqKeys } from '@/lib/marketing-copy';
+import { marketingCountryFacts } from '@/lib/marketing-facts';
+import { compareEntryPrice } from '@/lib/pricing-caps';
 import { jsonLd, organizationLd, publicPageMetadata } from '@/lib/seo';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 
@@ -54,45 +47,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 // PLAN_COUNTRY_TIERS), like /pricing.
 export const revalidate = 3600;
 
-type Icon = ComponentType<{ className?: string }>;
-type FeatureKey =
-  | 'aiVoice'
-  | 'isdoc'
-  | 'compliance'
-  | 'qr'
-  | 'multilang'
-  | 'bankSync'
-  | 'reminders'
-  | 'vat'
-  | 'expenses'
-  | 'recurring'
-  | 'templates'
-  | 'time'
-  | 'taxEstimate'
-  | 'currencies'
-  | 'clientPortal'
-  | 'migration'
-  | 'api'
-  | 'team'
-  | 'auditLog'
-  | 'reports'
-  | 'backups';
-
-// Every entry is a feature the app has today (checked against the code,
-// not the roadmap); the wording lives in `marketing.features.<key>`.
-const FEATURES: { key: FeatureKey; icon: Icon }[] = [
-  { key: 'aiVoice', icon: Mic },
-  { key: 'qr', icon: QrCode },
-  { key: 'bankSync', icon: RefreshCw },
-  { key: 'reminders', icon: BellRing },
-  { key: 'vat', icon: FileSpreadsheet },
-  { key: 'taxEstimate', icon: Wallet }
-];
+// The six features, the hero's sample invoice and the FAQ follow the country the visitor invoices
+// from (the header's country picker, components/marketing-home-country.tsx). Every line is checked
+// against what a company registered there gets (lib/marketing-copy.ts), not the roadmap.
 
 // No separate "how it works" steps: the hero slides already tell the
 // dictate → send → paid story, and the steps only repeated the features.
-
-const FAQ_KEYS = ['free', 'slovakia', 'countries', 'isdoc', 'ares', 'voice', 'data'] as const;
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -104,10 +64,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const tCompare = await getTranslations('comparePage');
   const tDemo = await getTranslations('demo');
   const BRANDS = brandsFor(locale).slice(0, 4);
-  // The "how much" answer quotes the price list, so a price change can't leave it stale: the price
-  // /pricing opens with for this locale's country, the base euro price when the locale names none.
-  // FAQPage below takes the same params, so the markup quotes what the accordion shows.
-  const faqParams = { price: marketingFromPrice(locale) };
+  // The page renders the locale's default country, which crawlers and visitors without a pick see;
+  // the browser may switch the view afterwards. The "how much" answer quotes the price /pricing opens
+  // with for it (the base euro price when the locale names no country), so a price change can't leave
+  // it stale. FAQPage below takes the same entries and params, so the markup quotes what the accordion shows.
+  const { defaultCountry, facts } = marketingCountryFacts(locale);
+  const faqParams = { price: facts[defaultCountry]!.fromPrice };
+  const faqKeys = homeFaqKeys(defaultCountry);
   // The comparison teaser's Billanta entry price, as on /compare.
   const entryPrice = compareEntryPrice(locale);
   const TEASER_ROWS = rowsFor(locale).filter((r) => (TEASER_ROW_KEYS as readonly string[]).includes(r.key));
@@ -130,13 +93,13 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       description: t('seo.description'),
       url: `${SITE_URL}/${locale}`,
       inLanguage: routing.locales,
-      offers: { '@type': 'Offer', price: '0', priceCurrency: 'CZK' }
+      offers: { '@type': 'Offer', price: '0', priceCurrency: homeCurrencyForCountry(defaultCountry) }
     },
     {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
       inLanguage: locale,
-      mainEntity: FAQ_KEYS.map((key) => ({
+      mainEntity: faqKeys.map((key) => ({
         '@type': 'Question',
         name: t(`faq.items.${key}.q`),
         acceptedAnswer: { '@type': 'Answer', text: t(`faq.items.${key}.a`, faqParams) }
@@ -187,7 +150,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
 
           <div className="mx-auto w-full max-w-md lg:mx-0">
-            <MarketingHeroSlides />
+            <MarketingHeroSlides facts={facts} defaultCountry={defaultCountry} />
           </div>
         </div>
       </section>
@@ -195,19 +158,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <section id="features" className="scroll-mt-16 border-b border-border py-12 sm:py-16">
         <div className="container">
           <SectionHeading title={t('features.title')} />
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURES.map(({ key, icon: FeatureIcon }) => (
-              <li key={key} className="flex gap-3 rounded-xl border border-border bg-card p-4">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                  <FeatureIcon className="h-4 w-4" aria-hidden="true" />
-                </span>
-                <div>
-                  <h3 className="text-sm font-bold leading-snug">{t(`features.${key}.title`)}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{t(`features.${key}.description`)}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <HomeFeatures facts={facts} defaultCountry={defaultCountry} />
           <Link href="/features" className="mt-6 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline">
             {tFeatures('allFeatures')}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -284,7 +235,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <section id="faq" className="scroll-mt-16 border-b border-border py-12 sm:py-16">
         <div className="container max-w-3xl">
           <SectionHeading title={t('faq.title')} />
-          <FaqAccordion faq={FAQ_KEYS.map((key) => ({ q: t(`faq.items.${key}.q`), a: t(`faq.items.${key}.a`, faqParams) }))} className="mt-8" />
+          <HomeFaq facts={facts} defaultCountry={defaultCountry} className="mt-8" />
         </div>
       </section>
 

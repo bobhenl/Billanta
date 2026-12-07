@@ -667,8 +667,12 @@ These are fixed, rounded prices, not live exchange rates. With the flag on:
   koruna period bought before;
 - /pricing and the homepage and comparison "from" price use the same terms
   for the country the page opens with (from the locale and the open packs).
-  Geo-IP is never used, at checkout or on the page. An unknown country shows
-  the base euro price;
+  Geo-IP is never used at checkout. On the public pages the CDN country header
+  (`cf-ipcountry`) may pick the country the examples and prices are shown
+  for, when no country was picked in the header and the country is open; the
+  server-rendered HTML always uses the locale's country
+  (`app/api/public/country-context`). An unknown country shows the base euro
+  price;
 - referral rewards are a share of what the company actually paid, so they
   follow the tier by themselves; platform insights still estimate MRR from
   the base list;

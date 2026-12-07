@@ -88,12 +88,13 @@
       },
       "send": {
         "step": "Invia",
-        "sent": "Inviata con il codice QR di pagamento"
+        "sent": "Inviata con il codice QR di pagamento",
+        "sentLink": "Inviata con il link alla fattura"
       },
       "paid": {
         "step": "Incassa",
         "title": "Pagamento in entrata",
-        "matched": "Abbinato alla fattura 2026-0004"
+        "matched": "Abbinato alla fattura {number}"
       }
     },
     "features": {
@@ -116,19 +117,28 @@
       },
       "qr": {
         "title": "Un codice QR di pagamento sulle fatture",
-        "description": "QR Platba per i conti cechi, PAY by square per quelli slovacchi e il codice EPC per i conti in euro con IBAN: il cliente scansiona e paga."
+        "cz": "Ogni fattura riporta un codice QR Platba. Il cliente lo scansiona nell’app della banca e paga.",
+        "sk": "Ogni fattura riporta un codice PAY by square. Il cliente lo scansiona nell’app della banca e paga.",
+        "epc": "Le fatture in euro riportano il codice QR EPC per un bonifico SEPA. Il cliente lo scansiona nell’app della banca e paga.",
+        "swiss": "Ogni fattura include la sezione di pagamento della QR-fattura svizzera, che la banca del cliente sa leggere."
       },
       "bankSync": {
         "title": "I pagamenti da banca e PayPal si abbinano da soli",
-        "description": "Colleghi Fio, un'altra banca tramite PSD2 o PayPal: Billanta scarica gli incassi e segna le fatture come pagate, commissione PayPal compresa."
+        "fio": "Colleghi Fio, un’altra banca tramite PSD2 o PayPal: le fatture pagate si segnano da sole.",
+        "psd2": "Colleghi la Sua banca tramite PSD2, PayPal o Stripe: le fatture pagate si segnano da sole.",
+        "other": "Colleghi PayPal o Stripe, oppure carichi un estratto conto della Sua banca: le fatture pagate si segnano da sole."
       },
       "reminders": {
         "title": "Solleciti per i pagamenti scaduti",
-        "description": "Billanta tiene d'occhio le fatture non pagate e invia al cliente un sollecito con il link alla fattura e il pagamento con QR."
+        "description": "Billanta tiene d'occhio le fatture non pagate e invia al cliente un sollecito con il link alla fattura e il pagamento con QR.",
+        "descriptionLink": "Billanta tiene d'occhio le fatture non pagate e invia al cliente un sollecito con il link alla fattura."
       },
       "vat": {
         "title": "Dichiarazione IVA dalle Sue fatture",
-        "description": "Le aziende ceche e slovacche ricevono la dichiarazione IVA e la comunicazione di controllo in XML, pronte da presentare. Nel Regno Unito, in Irlanda, Australia, Nuova Zelanda, Canada e Singapore vede l’importo di ogni casella della dichiarazione."
+        "cz": "La dichiarazione IVA ceca, la comunicazione di controllo e l’elenco riepilogativo in XML, pronti da caricare sul portale EPO.",
+        "sk": "La dichiarazione IVA slovacca, la comunicazione di controllo e l’elenco riepilogativo in XML, pronti da caricare su eDane.",
+        "titlePack": "Le cifre della dichiarazione dalle Sue fatture",
+        "pack": "Per ogni periodo vede l’importo di ogni casella della dichiarazione ({form})."
       },
       "expenses": {
         "title": "Scontrini da una foto",
@@ -310,6 +320,10 @@
     "notFound": {
       "title": "Questa pagina non esiste",
       "body": "Il link potrebbe essere vecchio o l'indirizzo contenere un refuso. Prova da qui:"
+    },
+    "countryPicker": {
+      "label": "Il Suo paese",
+      "hint": "Esempi, funzioni e prezzi del sito seguono il paese da cui fattura."
     }
   },
   "dashboard": {
@@ -5501,6 +5515,10 @@
         "googleAnalytics": {
           "purpose": "Google Analytics: statistiche sulle visite (distingue i visitatori di ritorno e mantiene la sessione). Senza funzioni pubblicitarie né ID utente. Solo con consenso.",
           "duration": "13 mesi"
+        },
+        "country": {
+          "purpose": "Il paese scelto nell’intestazione del sito, così esempi, funzioni e prezzi corrispondono. Solo se ne sceglie uno.",
+          "duration": "1 anno"
         }
       },
       "functionalNote": "I cookie funzionali vengono creati solo quando utilizza un link che li richiede (un invito, un codice promozionale, il trasferimento da un’altra app) o una scelta nell’app, e servono unicamente a ciò che intendeva con quel link o quella scelta. Per questo non chiediamo il consenso. Non li condividiamo con nessuno.",
