@@ -127,8 +127,8 @@
         "description": "Billanta surveille les factures impayées et envoie au client une relance avec le lien vers la facture et le paiement par QR code."
       },
       "vat": {
-        "title": "Déclaration de TVA pour EPO",
-        "description": "À partir de vos factures et dépenses, nous préparons la déclaration de TVA et le relevé de contrôle en XML pour le portail fiscal tchèque."
+        "title": "Déclaration de TVA à partir de vos factures",
+        "description": "Les entreprises tchèques et slovaques reçoivent la déclaration de TVA et le relevé de contrôle en XML, prêts à déposer. Au Royaume-Uni, en Irlande, en Australie, en Nouvelle-Zélande, au Canada et à Singapour, vous voyez le montant de chaque case de votre déclaration."
       },
       "expenses": {
         "title": "Justificatifs depuis une photo",
@@ -279,6 +279,10 @@
         "slovakia": {
           "q": "Billanta fonctionne-t-il pour la Slovaquie ?",
           "a": "Oui. L’application est disponible en slovaque, recherche les clients dans le registre slovaque RPO, ajoute un QR code PAY by square sur les factures et les formules sont proposées en euros. Avec la formule Plus, elle prépare la déclaration de TVA slovaque, le relevé de contrôle et l’état récapitulatif pour eDane. Elle génère déjà des fichiers de facture électronique UBL (Peppol BIS 3.0) ; l’envoi via le réseau Peppol pour l’obligation de facturation électronique à partir de 2027 est en cours de développement."
+        },
+        "countries": {
+          "q": "Puis-je utiliser Billanta en dehors de la Tchéquie et de la Slovaquie ?",
+          "a": "Oui. Les entreprises d’Autriche, de Chypre, du Danemark, d’Estonie, de Finlande, d’Allemagne, d’Irlande, de Lettonie, de Lituanie, du Luxembourg, de Malte, des Pays-Bas, de Suède, du Royaume-Uni, des États-Unis, du Canada, d’Australie, de Nouvelle-Zélande, de Singapour et de Hong Kong peuvent aussi s’inscrire. Les factures portent les identifiants fiscaux, les taux de TVA et la langue de votre pays (ou l’anglais), et vous voyez le calendrier fiscal de votre pays. Factures récurrentes, relances, rapprochement des paiements bancaires, portail client et API fonctionnent partout de la même façon. Les entreprises allemandes peuvent télécharger des fichiers XRechnung ; au Royaume-Uni, en Irlande, en Australie, en Nouvelle-Zélande, au Canada et à Singapour, vous voyez les montants de votre déclaration. ISDOC, les formulaires fiscaux tchèques et slovaques et les exports pour Pohoda et Money S3 sont réservés aux entreprises tchèques et slovaques."
         },
         "isdoc": {
           "q": "Qu’est-ce que l’ISDOC et pourquoi en ai-je besoin ?",
@@ -4964,11 +4968,11 @@
   },
   "about": {
     "title": "À propos de Billanta",
-    "lead": "Billanta est un outil de facturation construit sur les standards ouverts qui font déjà tourner la facturation tchèque et slovaque – et non à côté d’eux.",
+    "lead": "Billanta est un outil de facturation en ligne pour les indépendants et les petites entreprises. Né en Tchéquie et en Slovaquie, sur les standards ouverts qui y font déjà tourner la facturation, il est aujourd’hui ouvert aux entreprises de 20 autres pays.",
     "whatTitle": "Ce que fait Billanta",
-    "whatBody": "Billanta émet des factures au format ISDOC, récupère les coordonnées de vos partenaires directement dans le registre des entreprises ARES et garde votre numérotation et vos taux de TVA cohérents : fini le tableur du mois dernier à recopier. Vous pouvez aussi envoyer un message vocal via Telegram ou WhatsApp, et Billanta le transforme en brouillon de facture prêt à être vérifié – il ne devient définitif qu’une fois que vous l’avez vous-même confirmé.",
+    "whatBody": "Billanta émet des factures avec les taux de TVA et les identifiants fiscaux de votre pays, tient votre numérotation à jour, rapproche les paiements bancaires et relance les clients qui n’ont pas payé. Vous pouvez aussi dicter une facture sur Telegram ou WhatsApp : le message vocal devient un brouillon, émis seulement une fois que vous l’avez confirmé. Les entreprises tchèques et slovaques ont en plus l’export ISDOC et les données des registres ARES et RPO.",
     "whoTitle": "Pour qui",
-    "whoBody": "Nous le construisons pour les indépendants et les petites entreprises de République tchèque et de Slovaquie – des personnes qui font leurs factures elles-mêmes entre deux rendez-vous clients, pas un service financier doté de sa propre équipe informatique.",
+    "whoBody": "Nous le construisons pour les indépendants et les petites entreprises qui font leurs factures eux-mêmes entre deux rendez-vous clients, pas pour un service financier avec sa propre équipe informatique.",
     "whyTitle": "Pourquoi nous l’avons créé",
     "whyBody": "La facturation nous prenait toujours plus de temps que prévu – chercher un IČO dans ARES, suivre à la main le prochain numéro de facture, ouvrir un ordinateur portable juste pour facturer une seule ligne en revenant de chez un client. Nous voulions un outil qui gère cette partie et ne nous laisse décider que de ce qui compte vraiment : la facture est-elle correcte avant de partir ?",
     "seoTitle": "À propos de Billanta – la facturation avec ISDOC, ARES et QR code"
@@ -6610,8 +6614,8 @@
   "featurePages": {
     "indexTitle": "Fonctionnalités de facturation",
     "indexHeading": "Tout ce qu’il faut pour facturer, pour les indépendants et les petites entreprises",
-    "indexLead": "Chaque fonctionnalité a sa propre page avec une description, son fonctionnement et les réponses aux questions fréquentes. Tout est inclus dans une seule application – sans extensions ni modules supplémentaires.",
-    "indexDescription": "Fonctionnalités de facturation : paiement par QR code, ISDOC, recherche ARES, relances, rapprochement bancaire des paiements, factures récurrentes, déclarations de TVA tchèques, export Pohoda et Money S3.",
+    "indexLead": "Chaque fonctionnalité a sa propre page, avec son fonctionnement et les réponses aux questions fréquentes. ISDOC, les déclarations de TVA tchèques et slovaques et les exports pour Pohoda et Money S3 sont réservés aux entreprises tchèques et slovaques.",
+    "indexDescription": "Fonctionnalités de facturation : relances, rapprochement bancaire des paiements, factures récurrentes, paiement par QR code, brouillons par IA et API, plus ISDOC, déclarations de TVA et exports Pohoda et Money S3 pour les entreprises tchèques et slovaques.",
     "breadcrumb": "Fonctionnalités",
     "allFeatures": "Toutes les fonctionnalités",
     "pointsTitle": "Ce que ça fait",
@@ -7016,26 +7020,26 @@
       },
       "currencies": {
         "name": "Factures en devises étrangères",
-        "title": "Factures en euros et autres devises avec les taux de la ČNB",
-        "description": "Facturez en EUR, USD et autres devises. Le taux de la Banque nationale tchèque à la date du fait générateur est renseigné automatiquement et converti en CZK pour la TVA.",
-        "lead": "Vos clients étrangers paient dans leur devise, votre TVA reste exacte en couronnes.",
+        "title": "Factures en euros et autres devises avec des taux officiels",
+        "description": "Facturez en EUR, USD et autres devises. Le taux à la date de la livraison se remplit tout seul et la TVA est convertie dans votre monnaie nationale : au taux de la Banque nationale tchèque pour les entreprises tchèques, au taux de la Banque centrale européenne pour les autres.",
+        "lead": "Vos clients étrangers paient dans leur devise, et votre TVA reste juste dans votre monnaie nationale.",
         "points": [
           "Factures en euros, en dollars et dans d’autres devises",
-          "Taux de la ČNB à la date du fait générateur renseigné à l’émission",
+          "Taux à la date de la livraison rempli à l’émission : ČNB pour les entreprises tchèques, BCE pour les autres",
           "Le taux peut être ajusté à la main",
-          "Conversion en CZK pour les déclarations de TVA et les états de contrôle",
+          "Conversion dans votre monnaie nationale pour les déclarations de TVA et les rapports",
           "La facture affiche le compte bancaire dans la devise de la facture",
           "Autoliquidation pour les clients étrangers assujettis à la TVA"
         ],
         "steps": [
           "Choisissez la devise sur la facture.",
-          "Le taux de la ČNB est renseigné lors de l’émission.",
-          "Les exports de TVA convertissent les montants en CZK."
+          "Le taux est rempli à l’émission.",
+          "Les exports de TVA et les rapports convertissent les montants dans votre monnaie nationale."
         ],
         "faq": [
           {
             "q": "Quel taux est utilisé ?",
-            "a": "Le taux de la ČNB à la date du fait générateur. S’il ne peut pas être chargé à ce moment-là, il est renseigné lors de l’export de TVA."
+            "a": "Pour une entreprise tchèque, le taux de la ČNB à la date du fait générateur ; s’il ne peut pas être chargé à ce moment-là, il est complété lors de l’export de TVA. Pour les entreprises slovaques et celles des autres pays, le taux de référence de la Banque centrale européenne. Vous pouvez toujours modifier le taux à la main."
           },
           {
             "q": "Puis-je avoir un compte en euros ?",
@@ -7252,10 +7256,10 @@
       "bilingual": {
         "name": "Factures bilingues",
         "title": "Factures bilingues pour vos clients étrangers",
-        "description": "Les libellés de la facture PDF peuvent être en deux langues, par ex. « Datum vystavení / Issue date ». Tchèque, slovaque et anglais.",
+        "description": "Les libellés de la facture PDF peuvent être en deux langues, par ex. « Datum vystavení / Issue date ». Vous avez le choix entre 16 langues, dont le tchèque, le slovaque, l’anglais et l’allemand.",
         "lead": "Votre client étranger comprend la facture, votre comptable local aussi.",
         "points": [
-          "Deuxième langue des libellés : tchèque, slovaque ou anglais",
+          "Deuxième langue des libellés : l’une des 16 langues des documents",
           "Toute l’application et les e-mails en trois langues",
           "Factures en devise étrangère avec conversion au taux de change",
           "Si la facture est déjà dans cette langue, elle reste monolingue"
@@ -7299,7 +7303,7 @@
       "requirements": {
         "name": "Contrôle des mentions obligatoires",
         "title": "Contrôle des mentions obligatoires de la facture",
-        "description": "Avant l’émission, Billanta vous avertit s’il manque à une facture une mention exigée par le droit tchèque ou slovaque de la TVA ou par le droit commercial – IČO (numéro d’entreprise), numéro de TVA, adresse.",
+        "description": "Billanta vous avertit avant l’émission lorsqu’il manque sur une facture une mention exigée par la loi – numéro d’entreprise, numéro de TVA, adresse. Les factures tchèques et slovaques sont vérifiées selon le droit tchèque et slovaque de la TVA et du commerce, celles des autres pays selon les règles de facturation du pays.",
         "lead": "Une facture à laquelle il manque une mention obligatoire peut être inutilisable pour votre client. Billanta la vérifie avant l’envoi et vous indique précisément quoi ajouter.",
         "points": [
           "Vérifie les exigences du document fiscal selon le § 29 de la loi tchèque sur la TVA et le § 435 du Code civil tchèque",
@@ -11972,7 +11976,7 @@
     "seoTitle": "Facturation pour créateurs et influenceurs – marques, agences, euros",
     "eyebrow": "Pour les créateurs de contenu",
     "title": "Facturez vos partenariats de marque sans prise de tête",
-    "lead": "Une campagne pour une marque, un cachet versé par une agence, un paiement d’une plateforme étrangère. Billanta émet la facture en couronnes ou en euros, gère l’autoliquidation et relance les clients qui n’ont pas payé.",
+    "lead": "Une campagne pour une marque, un cachet versé par une agence, un paiement d’une plateforme étrangère. Billanta émet la facture dans votre monnaie ou en euros, gère l’autoliquidation et relance les clients qui n’ont pas payé.",
     "cta": "Commencer à facturer gratuitement",
     "demo": "Essayer sans créer de compte",
     "topicsTitle": "Ce que les créateurs gèrent le plus souvent",
@@ -12004,7 +12008,7 @@
     },
     "flatTax": {
       "title": "Impôt forfaitaire et frais forfaitaires",
-      "body": "La plupart des créateurs sont indépendants et relèvent d’un régime forfaitaire. Billanta affiche combien vous avez facturé cette année, pour savoir où vous en êtes par rapport aux plafonds.",
+      "body": "En Tchéquie et en Slovaquie, la plupart des créateurs sont indépendants et relèvent d’un régime forfaitaire. Billanta affiche combien vous avez facturé cette année, pour savoir où vous en êtes par rapport aux plafonds.",
       "points": [
         "En Tchéquie, l’impôt forfaitaire (paušální daň) : un seul paiement mensuel pour l’impôt sur le revenu et les cotisations, si vous n’êtes pas assujetti à la TVA et restez sous le plafond de revenus.",
         "Ou les frais forfaitaires en pourcentage des revenus, avec une estimation de l’impôt et des cotisations dans l’application.",
@@ -12781,9 +12785,9 @@
         ]
       },
       "generic": {
-        "eyebrow": "Facturation pour la CZ et la SK",
+        "eyebrow": "Facturation en ligne",
         "headline": "Une facture avec paiement par QR code en 30 secondes.",
-        "lead": "Pour les indépendants et les petites entreprises en Tchéquie et en Slovaquie. Sans paperasse, rien à installer.",
+        "lead": "Pour les indépendants et les petites entreprises en Tchéquie, en Slovaquie et dans 20 autres pays. Sans paperasse, rien à installer.",
         "benefits": [
           {
             "title": "ISDOC, TVA, CZ et SK",
@@ -12821,7 +12825,7 @@
       "communities": {
         "eyebrow": "Pour les communautés de petites entreprises",
         "headline": "Moins de paperasse, plus de temps pour votre métier.",
-        "lead": "La facturation pour les entrepreneurs individuels et les petites entreprises en Tchéquie et en Slovaquie. Sur téléphone ou sur ordinateur.",
+        "lead": "La facturation pour les entrepreneurs individuels et les petites entreprises. Sur téléphone ou sur ordinateur.",
         "benefits": [
           {
             "title": "Des factures avec paiement par QR code",
@@ -12840,7 +12844,7 @@
       "coworking": {
         "eyebrow": "Pour les membres de coworkings",
         "headline": "Votre facture est prête avant que votre café refroidisse.",
-        "lead": "La facturation tchèque et slovaque pour les indépendants et les petites entreprises. Sur ordinateur ou sur téléphone.",
+        "lead": "La facturation pour les indépendants et les petites entreprises. Sur ordinateur ou sur téléphone.",
         "benefits": [
           {
             "title": "Saisissez le numéro d’entreprise, le reste se remplit",
@@ -16434,7 +16438,7 @@
   "developers": {
     "seoTitle": "Billanta pour les plateformes : connecter les entreprises et facturer les commandes",
     "title": "Billanta pour les plateformes",
-    "lead": "Les entreprises de votre plateforme connectent leur compte Billanta en quelques clics. Ensuite, vous envoyez chaque commande payée et recevez une facture tchèque ou slovaque. OAuth 2.0 avec PKCE, un seul endpoint pour les commandes, des nouvelles tentatives sans risque.",
+    "lead": "Les entreprises de votre plateforme connectent leur compte Billanta en quelques clics. Ensuite, vous envoyez chaque commande payée et recevez la facture en retour. OAuth 2.0 avec PKCE, un seul endpoint pour les commandes, des nouvelles tentatives sans risque.",
     "cta": "Demander une application",
     "apiReference": "Référence API complète",
     "register": {

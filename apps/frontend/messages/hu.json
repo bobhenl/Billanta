@@ -127,8 +127,8 @@
         "description": "A Billanta figyeli a kifizetetlen számlákat, és emlékeztetőt küld a vevőnek a számla linkjével és QR-fizetéssel."
       },
       "vat": {
-        "title": "ÁFA-bevallás az EPO-ba",
-        "description": "A számlákból és költségekből elkészítjük az XML ÁFA-bevallást és ellenőrző nyilatkozatot a cseh adóportál számára."
+        "title": "ÁFA-bevallás a számláiból",
+        "description": "A cseh és szlovák cégek XML-ben kapják meg az ÁFA-bevallást és az ellenőrző nyilatkozatot, beadásra készen. Az Egyesült Királyságban, Írországban, Ausztráliában, Új-Zélandon, Kanadában és Szingapúrban a bevallás minden mezőjéhez látja az összeget."
       },
       "expenses": {
         "title": "Nyugták fotóról",
@@ -279,6 +279,10 @@
         "slovakia": {
           "q": "Használható a Billanta Szlovákiában?",
           "a": "Igen. Az alkalmazás szlovákul is elérhető, a vevőket a szlovák RPO nyilvántartásban keresi ki, a számlákra PAY by square QR-kódot tesz, a csomagok ára pedig euróban van megadva. A Plus csomagban elkészíti a szlovák ÁFA-bevallást, az ellenőrző nyilatkozatot és az összesítő nyilatkozatot az eDane rendszerbe. UBL e-számla fájlokat (Peppol BIS 3.0) már most is készít; a 2027-től kötelező e-számlázáshoz szükséges Peppol-hálózaton keresztüli küldés fejlesztés alatt áll."
+        },
+        "countries": {
+          "q": "Használhatom a Billantát Csehországon és Szlovákián kívül is?",
+          "a": "Igen. Regisztrálhatnak cégek Ausztriából, Ciprusról, Dániából, Észtországból, Finnországból, Németországból, Írországból, Lettországból, Litvániából, Luxemburgból, Máltáról, Hollandiából, Svédországból, az Egyesült Királyságból, az USA-ból, Kanadából, Ausztráliából, Új-Zélandról, Szingapúrból és Hongkongból is. A számlákon az Ön országának adószámai, áfakulcsai és nyelve (vagy az angol) szerepel, és az alkalmazásban látja az országa adónaptárát. Az ismétlődő számlák, az emlékeztetők, a banki befizetések párosítása, az ügyfélportál és az API mindenhol ugyanúgy működik. A német cégek XRechnung-fájlokat tölthetnek le, az Egyesült Királyságban, Írországban, Ausztráliában, Új-Zélandon, Kanadában és Szingapúrban pedig látja a bevallásához szükséges összegeket. Az ISDOC, a cseh és szlovák adónyomtatványok, valamint a Pohoda és Money S3 exportok csak cseh és szlovák cégeknek érhetők el."
         },
         "isdoc": {
           "q": "Mi az ISDOC, és miért van rá szükségem?",
@@ -4964,11 +4968,11 @@
   },
   "about": {
     "title": "A Billantáról",
-    "lead": "A Billanta olyan számlázó eszköz, amely a cseh és szlovák számlázást már most működtető nyílt szabványokra épül – nem megkerüli őket.",
+    "lead": "A Billanta online számlázó eszköz szabadúszóknak és kisvállalkozásoknak. Csehországban és Szlovákiában indult, az ott már működő nyílt szabványokra építve, és ma már további 20 ország cégei is használhatják.",
     "whatTitle": "Mit csinál a Billanta",
-    "whatBody": "A Billanta ISDOC formátumban állítja ki a számlákat, a partnerek adatait közvetlenül az ARES cégnyilvántartásból tölti le, és egységesen tartja a sorszámozást és az ÁFA-kulcsokat – így nem kell a múlt havi táblázatsablont másolgatnia. Hangüzenetet is küldhet Telegramon vagy WhatsAppon, a Billanta pedig gyorsan átnézhető számlapiszkozatot készít belőle – véglegessé csak akkor válik, ha Ön jóváhagyja.",
+    "whatBody": "A Billanta az Ön országának áfakulcsaival és adószámaival állítja ki a számlákat, rendben tartja a sorszámozást, párosítja a banki befizetéseket, és emlékezteti a nem fizető vevőket. Számlát Telegramon vagy WhatsAppon is lediktálhat: a hangüzenetből piszkozat lesz, és csak akkor állítjuk ki, amikor jóváhagyja. A cseh és szlovák cégek ezen felül ISDOC-exportot és az ARES és RPO nyilvántartásból betöltött cégadatokat is kapnak.",
     "whoTitle": "Kinek szól",
-    "whoBody": "Csehországi és szlovákiai szabadúszóknak és kisvállalkozásoknak fejlesztjük – olyanoknak, akik két ügyféltalálkozó között maguk számláznak, nem saját informatikusokkal rendelkező pénzügyi osztályoknak.",
+    "whoBody": "Szabadúszóknak és kisvállalkozásoknak készítjük, akik maguk számláznak két ügyféltalálkozó között, nem saját informatikával rendelkező pénzügyi osztályoknak.",
     "whyTitle": "Miért készítettük",
     "whyBody": "Nekünk is mindig tovább tartott a számlázás, mint kellett volna – cégazonosító keresése az ARES-ben, a következő sorszám kézi követése, laptopnyitás csak azért, hogy egyetlen tételt kiszámlázzunk az ügyféltől hazafelé. Olyan eszközt akartunk, amely ezt a részt elintézi, és csak azt hagyja ránk, ami igazán számít: hogy a számla rendben van-e, mielőtt kimegy.",
     "seoTitle": "A Billantáról – számlázás ISDOC, ARES és QR alapokon"
@@ -6610,8 +6614,8 @@
   "featurePages": {
     "indexTitle": "Számlázási funkciók",
     "indexHeading": "Minden, ami a számlázáshoz kell, szabadúszóknak és kisvállalkozásoknak",
-    "indexLead": "Minden funkciónak saját oldala van leírással, működéssel és válaszokkal a gyakori kérdésekre. Mindez egyetlen alkalmazásban – bővítmények és extra modulok nélkül.",
-    "indexDescription": "Számlázási funkciók: QR-fizetés, ISDOC, ARES-lekérdezés, emlékeztetők, banki befizetések párosítása, ismétlődő számlák, cseh ÁFA-bevallás, Pohoda és Money S3 export.",
+    "indexLead": "Minden funkciónak saját oldala van a működéssel és a gyakori kérdésekre adott válaszokkal. Az ISDOC, a cseh és szlovák áfabevallások, valamint a Pohoda és Money S3 exportok csak cseh és szlovák cégeknek érhetők el.",
+    "indexDescription": "Számlázási funkciók: emlékeztetők, banki befizetések párosítása, ismétlődő számlák, QR-fizetés, AI-piszkozatok és API, cseh és szlovák cégeknek pedig ISDOC, áfabevallások és Pohoda- és Money S3-exportok.",
     "breadcrumb": "Funkciók",
     "allFeatures": "Összes funkció",
     "pointsTitle": "Mire képes",
@@ -7016,26 +7020,26 @@
       },
       "currencies": {
         "name": "Devizás számlák",
-        "title": "Számlák euróban és más pénznemekben ČNB-árfolyammal",
-        "description": "Számlázzon EUR-ban, USD-ben és más pénznemekben. A teljesítés napjára érvényes cseh jegybanki árfolyam automatikusan kitöltődik, és az ÁFA miatt CZK-ra is átszámítjuk.",
-        "lead": "A külföldi ügyfelek a saját pénznemükben fizetnek, az Ön ÁFÁ-ja pedig koronában is pontos marad.",
+        "title": "Számlák euróban és más pénznemekben hivatalos árfolyammal",
+        "description": "Számlázzon EUR-ban, USD-ben és más pénznemekben. A teljesítés napjára érvényes árfolyam magától kitöltődik, az áfát pedig átszámítjuk az Ön hazai pénznemére: cseh cégeknél a Cseh Nemzeti Bank, a többieknél az Európai Központi Bank árfolyamán.",
+        "lead": "A külföldi ügyfél a saját pénznemében fizet, az Ön áfája pedig rendben van a hazai pénznemben.",
         "points": [
           "Számlák euróban, dollárban és más pénznemekben",
-          "A teljesítés napjára érvényes ČNB-árfolyam a kiállításkor kitöltődik",
+          "A teljesítés napjára érvényes árfolyam kiállításkor kitöltődik: cseh cégeknél ČNB, a többieknél EKB",
           "Az árfolyam kézzel is módosítható",
-          "Átszámítás CZK-ra az ÁFA-bevalláshoz és az ellenőrző nyilatkozathoz",
+          "Átszámítás hazai pénznemre az áfabevallásokhoz és kimutatásokhoz",
           "A számlán a számla pénznemének megfelelő bankszámla szerepel",
           "Fordított adózás külföldi ÁFA-alanyoknak"
         ],
         "steps": [
           "Válassza ki a pénznemet a számlán.",
-          "A ČNB-árfolyam kiállításkor kitöltődik.",
-          "Az ÁFA-exportok CZK-ra számítják át az összegeket."
+          "Kiállításkor kitöltődik az árfolyam.",
+          "Az áfaexportok és a kimutatások hazai pénznemre számítják át az összegeket."
         ],
         "faq": [
           {
             "q": "Melyik árfolyamot használják?",
-            "a": "A teljesítés napjára érvényes ČNB-árfolyamot. Ha abban a pillanatban nem tölthető be, az ÁFA-exportkor kerül kitöltésre."
+            "a": "Cseh cégnél a ČNB árfolyama a teljesítés napján; ha éppen nem tölthető be, az áfaexportnál pótoljuk. Szlovák és más országbeli cégeknél az Európai Központi Bank referencia-árfolyama. Az árfolyamot bármikor kézzel is módosíthatja."
           },
           {
             "q": "Lehet eurós bankszámlám?",
@@ -7252,10 +7256,10 @@
       "bilingual": {
         "name": "Kétnyelvű számlák",
         "title": "Kétnyelvű számlák külföldi vevőknek",
-        "description": "A PDF-számla feliratai két nyelven is megjelenhetnek, pl. „Datum vystavení / Issue date”. Cseh, szlovák és angol nyelven.",
+        "description": "A PDF-számla feliratai két nyelven is megjelenhetnek, pl. „Datum vystavení / Issue date”. 16 nyelv közül választhat, köztük a cseh, a szlovák, az angol és a német.",
         "lead": "Külföldi vevője is megérti a számlát, és a hazai könyvelője is.",
         "points": [
-          "A feliratok második nyelve: cseh, szlovák vagy angol",
+          "A feliratok második nyelve: a 16 bizonylatnyelv bármelyike",
           "Az egész alkalmazás és az e-mailek három nyelven",
           "Devizás számlák árfolyam-átszámítással",
           "Ha a számla már eleve azon a nyelven készül, egynyelvű marad"
@@ -7299,7 +7303,7 @@
       "requirements": {
         "name": "Kötelező adatok ellenőrzése",
         "title": "A számla kötelező adatainak ellenőrzése",
-        "description": "A Billanta kiállítás előtt figyelmezteti, ha a számláról hiányzik a cseh vagy szlovák ÁFA- vagy kereskedelmi jog által előírt adat – cégazonosító, adószám, cím.",
+        "description": "A Billanta kiállítás előtt figyelmeztet, ha a számláról hiányzik egy törvény által előírt adat – cégazonosító, adószám, cím. A cseh és szlovák számlákat a cseh és szlovák áfatörvény és kereskedelmi jog szerint ellenőrzi, a más országokból származókat az adott ország számlázási szabályai szerint.",
         "lead": "A kötelező adat nélküli számla a vevő számára használhatatlan lehet. A Billanta küldés előtt ellenőrzi, és pontosan megmondja, mit kell pótolnia.",
         "points": [
           "Az adóügyi bizonylatra vonatkozó követelmények ellenőrzése a cseh ÁFA-törvény 29. §-a és a Polgári Törvénykönyv 435. §-a szerint",
@@ -11972,7 +11976,7 @@
     "seoTitle": "Számlázás alkotóknak és influenszereknek – márkák, ügynökségek, euró",
     "eyebrow": "Tartalomkészítőknek",
     "title": "Számlázza a márkás együttműködéseket fejfájás nélkül",
-    "lead": "Kampány egy márkának, honorárium egy ügynökségtől, kifizetés egy külföldi platformtól. A Billanta koronában vagy euróban állítja ki a számlát, kezeli a fordított adózást, és emlékezteti a nem fizető ügyfeleket.",
+    "lead": "Kampány egy márkának, honorárium egy ügynökségtől, kifizetés egy külföldi platformtól. A Billanta az Ön pénznemében vagy euróban állítja ki a számlát, kezeli a fordított adózást, és emlékezteti a nem fizető ügyfeleket.",
     "cta": "Kezdjen el ingyen számlázni",
     "demo": "Próbálja ki regisztráció nélkül",
     "topicsTitle": "Amivel az alkotók a leggyakrabban foglalkoznak",
@@ -12004,7 +12008,7 @@
     },
     "flatTax": {
       "title": "Átalányadó és átalányköltség",
-      "body": "A legtöbb alkotó egyéni vállalkozó, és valamilyen átalányrendszert használ. A Billanta megmutatja, mennyit számlázott idén, így tudja, hol tart a határokhoz képest.",
+      "body": "Csehországban és Szlovákiában a legtöbb alkotó egyéni vállalkozó, és valamilyen átalányrendszert használ. A Billanta megmutatja, mennyit számlázott idén, így tudja, hol tart a határokhoz képest.",
       "points": [
         "Csehországban az átalányadó (paušální daň): egyetlen havi befizetés a jövedelemadóra és a járulékokra, ha nem ÁFA-alany, és a bevételi határ alatt marad.",
         "Vagy a bevétel százalékában meghatározott átalányköltség, az adó és a járulékok becslésével az alkalmazásban.",
@@ -12781,9 +12785,9 @@
         ]
       },
       "generic": {
-        "eyebrow": "Számlázás CZ-re és SK-ra",
+        "eyebrow": "Online számlázás",
         "headline": "Számla QR-fizetéssel 30 másodperc alatt.",
-        "lead": "Szabadúszóknak és kisvállalkozásoknak Csehországban és Szlovákiában. Papírmunka nélkül, telepítés nélkül.",
+        "lead": "Szabadúszóknak és kisvállalkozásoknak Csehországban, Szlovákiában és további 20 országban. Papírmunka nélkül, telepítés nélkül.",
         "benefits": [
           {
             "title": "ISDOC, ÁFA, CZ és SK",
@@ -12821,7 +12825,7 @@
       "communities": {
         "eyebrow": "Kisvállalkozói közösségeknek",
         "headline": "Kevesebb papírmunka, több idő a munkára.",
-        "lead": "Számlázás egyéni vállalkozóknak és kisvállalkozásoknak Csehországban és Szlovákiában. Telefonon vagy számítógépen.",
+        "lead": "Számlázás egyéni vállalkozóknak és kisvállalkozásoknak. Telefonon vagy számítógépen.",
         "benefits": [
           {
             "title": "Számlák QR-fizetéssel",
@@ -12840,7 +12844,7 @@
       "coworking": {
         "eyebrow": "Coworking tagoknak",
         "headline": "A számlája kész, mielőtt kihűlne a kávéja.",
-        "lead": "Cseh és szlovák számlázás szabadúszóknak és kisvállalkozásoknak. Laptopon vagy telefonon.",
+        "lead": "Számlázás szabadúszóknak és kisvállalkozásoknak. Laptopon vagy telefonon.",
         "benefits": [
           {
             "title": "Írja be a cégazonosítót, a többi kitöltődik",
@@ -16434,7 +16438,7 @@
   "developers": {
     "seoTitle": "Billanta platformoknak: cégek összekapcsolása és rendelések számlázása",
     "title": "Billanta platformoknak",
-    "lead": "A platformján lévő cégek néhány kattintással összekapcsolják Billanta-fiókjukat. Ezután minden fizetett rendelést elküld, és cseh vagy szlovák számlát kap vissza. OAuth 2.0 PKCE-vel, egy végpont a rendelésekhez, biztonságos ismétlés.",
+    "lead": "A platformján lévő cégek néhány kattintással összekapcsolják Billanta-fiókjukat. Ezután minden fizetett rendelést elküld, és visszakapja a kész számlát. OAuth 2.0 PKCE-vel, egy végpont a rendelésekhez, biztonságos ismétlés.",
     "cta": "Alkalmazás igénylése",
     "apiReference": "Teljes API-referencia",
     "register": {

@@ -127,8 +127,8 @@
         "description": "Billanta tiene d'occhio le fatture non pagate e invia al cliente un sollecito con il link alla fattura e il pagamento con QR."
       },
       "vat": {
-        "title": "Dichiarazione IVA per EPO",
-        "description": "Da fatture e spese prepariamo in XML la dichiarazione IVA e la comunicazione di controllo per il portale fiscale ceco (EPO)."
+        "title": "Dichiarazione IVA dalle Sue fatture",
+        "description": "Le aziende ceche e slovacche ricevono la dichiarazione IVA e la comunicazione di controllo in XML, pronte da presentare. Nel Regno Unito, in Irlanda, Australia, Nuova Zelanda, Canada e Singapore vede l’importo di ogni casella della dichiarazione."
       },
       "expenses": {
         "title": "Scontrini da una foto",
@@ -279,6 +279,10 @@
         "slovakia": {
           "q": "Billanta funziona anche per la Slovacchia?",
           "a": "Sì. L'app è disponibile in slovacco, cerca i clienti nel registro slovacco RPO, inserisce nelle fatture il codice QR PAY by square e i piani hanno prezzi in euro. Con il piano Plus prepara la dichiarazione IVA slovacca, la comunicazione di controllo e l'elenco riepilogativo per eDane. Crea già file di fattura elettronica UBL (Peppol BIS 3.0); l'invio tramite la rete Peppol per l'obbligo di fatturazione elettronica dal 2027 è in fase di sviluppo."
+        },
+        "countries": {
+          "q": "Posso usare Billanta anche fuori da Cechia e Slovacchia?",
+          "a": "Sì. Possono registrarsi anche aziende di Austria, Cipro, Danimarca, Estonia, Finlandia, Germania, Irlanda, Lettonia, Lituania, Lussemburgo, Malta, Paesi Bassi, Svezia, Regno Unito, Stati Uniti, Canada, Australia, Nuova Zelanda, Singapore e Hong Kong. Le fatture riportano i codici fiscali, le aliquote IVA e la lingua del Suo paese (o l’inglese), e vede il calendario fiscale del Suo paese. Fatture ricorrenti, solleciti, abbinamento dei pagamenti bancari, portale clienti e API funzionano ovunque allo stesso modo. Le aziende tedesche possono scaricare file XRechnung, e nel Regno Unito, in Irlanda, Australia, Nuova Zelanda, Canada e Singapore vede gli importi per la Sua dichiarazione. ISDOC, i moduli fiscali cechi e slovacchi e gli export per Pohoda e Money S3 sono solo per le aziende ceche e slovacche."
         },
         "isdoc": {
           "q": "Che cos'è ISDOC e perché mi serve?",
@@ -4964,11 +4968,11 @@
   },
   "about": {
     "title": "Chi è Billanta",
-    "lead": "Billanta è uno strumento di fatturazione costruito sugli standard aperti che già regolano la fatturazione in Repubblica Ceca e Slovacchia – non in modo da aggirarli.",
+    "lead": "Billanta è uno strumento di fatturazione online per freelance e piccole imprese. È nato in Cechia e Slovacchia, sugli standard aperti su cui lì la fatturazione già funziona, e oggi è aperto anche alle aziende di altri 20 paesi.",
     "whatTitle": "Che cosa fa Billanta",
-    "whatBody": "Billanta emette fatture in formato ISDOC, recupera i dati della controparte direttamente dal registro delle imprese ARES e mantiene coerenti la numerazione e le aliquote IVA, così non deve più copiare il foglio di calcolo del mese scorso. Può anche inviare un messaggio vocale su Telegram o WhatsApp: Billanta lo trasforma in una bozza di fattura pronta per un rapido controllo – diventa definitiva solo quando la conferma Lei.",
+    "whatBody": "Billanta emette fatture con le aliquote IVA e i codici fiscali del Suo paese, tiene in ordine la numerazione, abbina i pagamenti bancari e sollecita i clienti che non hanno pagato. Può anche dettare una fattura su Telegram o WhatsApp: il messaggio vocale diventa una bozza, emessa solo quando la conferma. Le aziende ceche e slovacche hanno in più l’export ISDOC e i dati dai registri ARES e RPO.",
     "whoTitle": "Per chi è",
-    "whoBody": "Lo stiamo costruendo per freelance e piccole imprese in Repubblica Ceca e Slovacchia – persone che si fanno le fatture da sole tra un appuntamento e l'altro, non un ufficio amministrativo con il proprio reparto IT.",
+    "whoBody": "Lo costruiamo per freelance e piccole imprese che si fanno le fatture da sé tra un incontro e l’altro con i clienti, non per un ufficio amministrativo con un proprio reparto IT.",
     "whyTitle": "Perché l'abbiamo creato",
     "whyBody": "Fatturare ci ha sempre portato via più tempo del dovuto – cercare un numero di identificazione in ARES, tenere a mano il conto del prossimo numero di fattura, aprire il portatile solo per fatturare una riga tornando da un cliente. Volevamo qualcosa che si occupasse di questa parte e ci lasciasse decidere solo ciò che conta davvero: se la fattura è corretta prima di inviarla.",
     "seoTitle": "Chi è Billanta – fatturazione con ISDOC, ARES e QR"
@@ -6610,8 +6614,8 @@
   "featurePages": {
     "indexTitle": "Funzionalità di fatturazione",
     "indexHeading": "Tutto ciò che serve per fatturare, per freelance e piccole imprese",
-    "indexLead": "Ogni funzionalità ha una pagina dedicata con descrizione, funzionamento e risposte alle domande più comuni. Tutto in un’unica app – senza componenti aggiuntivi né moduli extra.",
-    "indexDescription": "Funzionalità di fatturazione: pagamenti QR, ISDOC, ricerca in ARES, solleciti, abbinamento dei pagamenti bancari, fatture ricorrenti, dichiarazioni IVA ceche, export per Pohoda e Money S3.",
+    "indexLead": "Ogni funzionalità ha una pagina propria con come funziona e le risposte alle domande frequenti. ISDOC, le dichiarazioni IVA ceche e slovacche e gli export per Pohoda e Money S3 sono solo per le aziende ceche e slovacche.",
+    "indexDescription": "Funzionalità di fatturazione: solleciti, abbinamento dei pagamenti bancari, fatture ricorrenti, pagamenti QR, bozze con IA e API, più ISDOC, dichiarazioni IVA ed export per Pohoda e Money S3 per le aziende ceche e slovacche.",
     "breadcrumb": "Funzionalità",
     "allFeatures": "Tutte le funzionalità",
     "pointsTitle": "Cosa fa",
@@ -7016,26 +7020,26 @@
       },
       "currencies": {
         "name": "Fatture in valuta estera",
-        "title": "Fatture in euro e in altre valute con i cambi ČNB",
-        "description": "Fatturi in EUR, USD e altre valute. Il cambio della Banca nazionale ceca alla data dell’operazione viene compilato automaticamente e convertito in CZK ai fini IVA.",
-        "lead": "I clienti esteri pagano nella loro valuta, la Sua IVA resta corretta in corone.",
+        "title": "Fatture in euro e in altre valute con cambi ufficiali",
+        "description": "Fatturi in EUR, USD e altre valute. Il cambio alla data della prestazione si compila da solo e l’IVA viene convertita nella Sua valuta nazionale: al cambio della Banca nazionale ceca per le aziende ceche, a quello della Banca centrale europea per le altre.",
+        "lead": "I clienti esteri pagano nella loro valuta e la Sua IVA torna nella valuta nazionale.",
         "points": [
           "Fatture in euro, dollari e altre valute",
-          "Cambio ČNB alla data dell’operazione compilato all’emissione",
+          "Cambio alla data della prestazione compilato all’emissione: ČNB per le aziende ceche, BCE per le altre",
           "Il cambio può essere modificato a mano",
-          "Conversione in CZK per le dichiarazioni IVA e le comunicazioni di controllo",
+          "Conversione nella valuta nazionale per le dichiarazioni IVA e i report",
           "La fattura mostra il conto bancario nella valuta della fattura",
           "Inversione contabile per i soggetti IVA esteri"
         ],
         "steps": [
           "Scelga la valuta sulla fattura.",
-          "Il cambio ČNB viene compilato all’emissione.",
-          "Le esportazioni IVA convertono gli importi in CZK."
+          "All’emissione si compila il cambio.",
+          "Gli export IVA e i report convertono gli importi nella valuta nazionale."
         ],
         "faq": [
           {
             "q": "Quale cambio viene usato?",
-            "a": "Il cambio ČNB alla data dell’operazione. Se in quel momento non è possibile caricarlo, viene compilato durante l’esportazione IVA."
+            "a": "Per un’azienda ceca, il cambio ČNB alla data dell’operazione imponibile; se in quel momento non si riesce a caricarlo, viene completato nell’export IVA. Per le aziende slovacche e di altri paesi, il cambio di riferimento della Banca centrale europea. Può sempre modificare il cambio a mano."
           },
           {
             "q": "Posso avere un conto in euro?",
@@ -7252,10 +7256,10 @@
       "bilingual": {
         "name": "Fatture bilingui",
         "title": "Fatture bilingui per i clienti esteri",
-        "description": "Le diciture sulla fattura PDF possono essere in due lingue, ad es. “Datum vystavení / Issue date”. Ceco, slovacco e inglese.",
+        "description": "Le diciture sulla fattura PDF possono essere in due lingue, ad es. “Datum vystavení / Issue date”. Può scegliere tra 16 lingue, tra cui ceco, slovacco, inglese e tedesco.",
         "lead": "Il Suo cliente estero capisce la fattura, e la capisce anche il Suo commercialista locale.",
         "points": [
-          "Seconda lingua delle diciture: ceco, slovacco o inglese",
+          "Seconda lingua delle diciture: una qualsiasi delle 16 lingue dei documenti",
           "L’intera app e le email in tre lingue",
           "Fatture in valuta estera con conversione al cambio",
           "Se la fattura è già in quella lingua, resta monolingue"
@@ -7299,7 +7303,7 @@
       "requirements": {
         "name": "Controllo dei dati obbligatori",
         "title": "Controllo dei dati obbligatori della fattura",
-        "description": "Billanta La avvisa prima dell’emissione se a una fattura manca un dato richiesto dalla normativa IVA o commerciale ceca o slovacca – numero di identificazione, partita IVA, indirizzo.",
+        "description": "Billanta La avvisa prima dell’emissione se in una fattura manca un dato richiesto dalla legge – numero dell’azienda, partita IVA, indirizzo. Le fatture ceche e slovacche sono controllate secondo la normativa IVA e commerciale ceca e slovacca, quelle di altri paesi secondo le regole di fatturazione del paese.",
         "lead": "Una fattura senza un dato obbligatorio può risultare inutilizzabile per il cliente. Billanta la controlla prima dell’invio e Le dice esattamente che cosa aggiungere.",
         "points": [
           "Verifica i requisiti del documento fiscale secondo il § 29 della legge ceca sull’IVA e il § 435 del Codice civile ceco",
@@ -11972,7 +11976,7 @@
     "seoTitle": "Fatturazione per creator e influencer – brand, agenzie, euro",
     "eyebrow": "Per i content creator",
     "title": "Fatturi le collaborazioni con i brand senza mal di testa",
-    "lead": "Una campagna per un brand, un compenso da un’agenzia, un pagamento da una piattaforma estera. Billanta emette la fattura in corone o in euro, gestisce l’inversione contabile e sollecita i clienti che non hanno pagato.",
+    "lead": "Una campagna per un brand, un compenso da un’agenzia, un pagamento da una piattaforma estera. Billanta emette la fattura nella Sua valuta o in euro, gestisce l’inversione contabile e sollecita i clienti che non hanno pagato.",
     "cta": "Inizi a fatturare gratis",
     "demo": "Provi senza registrazione",
     "topicsTitle": "Di cosa si occupano più spesso i creator",
@@ -12004,7 +12008,7 @@
     },
     "flatTax": {
       "title": "Imposta forfettaria e spese forfettarie",
-      "body": "La maggior parte dei creator lavora in proprio e usa un regime forfettario. Billanta mostra quanto ha fatturato quest’anno, così sa a che punto è rispetto ai limiti.",
+      "body": "In Cechia e Slovacchia la maggior parte dei creator lavora in proprio e usa un regime forfettario. Billanta mostra quanto ha fatturato quest’anno, così sa a che punto è rispetto ai limiti.",
       "points": [
         "In Repubblica Ceca, la paušální daň (imposta forfettaria): un unico pagamento mensile per imposta sul reddito e contributi, se non è soggetto IVA e resta sotto il limite di reddito.",
         "Oppure le spese forfettarie in percentuale dei ricavi, con una stima di imposte e contributi nell’app.",
@@ -12781,9 +12785,9 @@
         ]
       },
       "generic": {
-        "eyebrow": "Fatturazione per CZ e SK",
+        "eyebrow": "Fatturazione online",
         "headline": "Una fattura con pagamento QR in 30 secondi.",
-        "lead": "Per freelance e piccole imprese in Cechia e Slovacchia. Niente scartoffie, niente da installare.",
+        "lead": "Per freelance e piccole imprese in Cechia, Slovacchia e altri 20 paesi. Niente scartoffie, niente da installare.",
         "benefits": [
           {
             "title": "ISDOC, IVA, CZ e SK",
@@ -12821,7 +12825,7 @@
       "communities": {
         "eyebrow": "Per community di piccole imprese",
         "headline": "Meno scartoffie, più tempo per il lavoro.",
-        "lead": "Fatturazione per lavoratori autonomi e piccole imprese in Cechia e Slovacchia. Sul telefono o sul computer.",
+        "lead": "Fatturazione per lavoratori autonomi e piccole imprese. Sul telefono o sul computer.",
         "benefits": [
           {
             "title": "Fatture con pagamento QR",
@@ -12840,7 +12844,7 @@
       "coworking": {
         "eyebrow": "Per i membri del coworking",
         "headline": "La fattura è pronta prima che il caffè si raffreddi.",
-        "lead": "Fatturazione ceca e slovacca per freelance e piccole imprese. Dal portatile o dal telefono.",
+        "lead": "Fatturazione per freelance e piccole imprese. Dal portatile o dal telefono.",
         "benefits": [
           {
             "title": "Digiti l'IČO, il resto si compila da solo",
@@ -16434,7 +16438,7 @@
   "developers": {
     "seoTitle": "Billanta per piattaforme: collega le aziende e fattura gli ordini",
     "title": "Billanta per piattaforme",
-    "lead": "Le aziende della tua piattaforma collegano il loro account Billanta in pochi clic. Poi invii ogni ordine pagato e ricevi una fattura ceca o slovacca. OAuth 2.0 con PKCE, un solo endpoint per gli ordini, nuovi tentativi sicuri.",
+    "lead": "Le aziende della tua piattaforma collegano il loro account Billanta in pochi clic. Poi invii ogni ordine pagato e ricevi la fattura pronta. OAuth 2.0 con PKCE, un solo endpoint per gli ordini, nuovi tentativi sicuri.",
     "cta": "Richiedi un’app",
     "apiReference": "Riferimento API completo",
     "register": {

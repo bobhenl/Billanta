@@ -127,8 +127,8 @@
         "description": "Billanta behält offene Rechnungen im Blick und sendet dem Kunden eine Erinnerung mit Rechnungslink und QR-Zahlung."
       },
       "vat": {
-        "title": "USt.-Erklärung für EPO",
-        "description": "Aus Rechnungen und Ausgaben erstellen wir die USt.-Erklärung und die Kontrollmeldung als XML für das tschechische Steuerportal."
+        "title": "Umsatzsteuer-Erklärung aus Ihren Rechnungen",
+        "description": "Tschechische und slowakische Firmen erhalten die USt.-Erklärung und die Kontrollmeldung als XML zum Einreichen. Im Vereinigten Königreich, in Irland, Australien, Neuseeland, Kanada und Singapur sehen Sie den Betrag für jedes Feld Ihrer Erklärung."
       },
       "expenses": {
         "title": "Belege aus einem Foto",
@@ -279,6 +279,10 @@
         "slovakia": {
           "q": "Funktioniert Billanta für die Slowakei?",
           "a": "Ja. Die App ist auf Slowakisch verfügbar, sucht Kunden im slowakischen RPO-Register, druckt einen PAY-by-square-QR-Code auf Rechnungen, und die Tarife sind in Euro bepreist. Im Plus-Tarif erstellt sie die slowakische USt.-Erklärung, Kontrollmeldung und Zusammenfassende Meldung für eDane. UBL-E-Rechnungsdateien (Peppol BIS 3.0) erzeugt sie bereits; der Versand über das Peppol-Netz für die E-Rechnungspflicht ab 2027 ist in Arbeit."
+        },
+        "countries": {
+          "q": "Kann ich Billanta auch außerhalb Tschechiens und der Slowakei nutzen?",
+          "a": "Ja. Auch Firmen aus Österreich, Zypern, Dänemark, Estland, Finnland, Deutschland, Irland, Lettland, Litauen, Luxemburg, Malta, den Niederlanden, Schweden, dem Vereinigten Königreich, den USA, Kanada, Australien, Neuseeland, Singapur und Hongkong können sich registrieren. Rechnungen tragen die Steuernummern, Steuersätze und die Sprache Ihres Landes (oder Englisch), und Sie sehen den Steuerkalender Ihres Landes. Wiederkehrende Rechnungen, Zahlungserinnerungen, der Abgleich von Bankzahlungen, das Kundenportal und die API funktionieren überall gleich. Deutsche Firmen können XRechnung-Dateien herunterladen, im Vereinigten Königreich, in Irland, Australien, Neuseeland, Kanada und Singapur sehen Sie die Beträge für Ihre Erklärung. ISDOC, die tschechischen und slowakischen Steuerformulare und die Exporte für Pohoda und Money S3 gibt es nur für tschechische und slowakische Firmen."
         },
         "isdoc": {
           "q": "Was ist ISDOC und wozu brauche ich es?",
@@ -4964,11 +4968,11 @@
   },
   "about": {
     "title": "Über Billanta",
-    "lead": "Billanta ist ein Rechnungsprogramm, das auf den offenen Standards aufbaut, auf denen die Rechnungsstellung in Tschechien und der Slowakei ohnehin beruht – statt an ihnen vorbei.",
+    "lead": "Billanta ist ein Online-Rechnungsprogramm für Freelancer und kleine Unternehmen. Es entstand in Tschechien und der Slowakei auf den offenen Standards, auf denen die Rechnungsstellung dort schon läuft, und steht heute auch Firmen aus 20 weiteren Ländern offen.",
     "whatTitle": "Was Billanta macht",
-    "whatBody": "Billanta stellt Rechnungen im ISDOC-Format aus, übernimmt die Daten Ihrer Geschäftspartner direkt aus dem Handelsregister ARES und hält Ihren Nummernkreis und die USt.-Sätze konsistent – Sie müssen also nicht mehr die Tabellenvorlage vom letzten Monat kopieren. Sie können auch eine Sprachnachricht über Telegram oder WhatsApp senden, und Billanta macht daraus einen Rechnungsentwurf zur kurzen Prüfung – endgültig wird er erst, wenn Sie ihn selbst bestätigen.",
+    "whatBody": "Billanta stellt Rechnungen mit den Steuersätzen und Steuernummern Ihres Landes aus, hält Ihre Nummernkreise sauber, gleicht Bankzahlungen ab und erinnert Kunden, die nicht bezahlt haben. Sie können eine Rechnung auch über Telegram oder WhatsApp diktieren: Aus der Sprachnachricht wird ein Entwurf, ausgestellt wird er erst, wenn Sie ihn bestätigen. Tschechische und slowakische Firmen bekommen zusätzlich den ISDOC-Export und Firmendaten aus den Registern ARES und RPO.",
     "whoTitle": "Für wen es gedacht ist",
-    "whoBody": "Wir entwickeln Billanta für Freiberufler und kleine Unternehmen in Tschechien und der Slowakei – für Menschen, die ihre Rechnungen selbst zwischen zwei Kundenterminen schreiben, nicht für eine Finanzabteilung mit eigener IT.",
+    "whoBody": "Wir bauen es für Freelancer und kleine Unternehmen, die ihre Rechnungen zwischen zwei Kundenterminen selbst schreiben, nicht für eine Finanzabteilung mit eigener IT.",
     "whyTitle": "Warum wir es entwickelt haben",
     "whyBody": "Die Rechnungsstellung hat uns immer länger gekostet als nötig – IČO in ARES nachschlagen, die nächste Rechnungsnummer von Hand mitzählen, den Laptop aufklappen, nur um auf dem Rückweg vom Kunden eine einzige Position abzurechnen. Wir wollten etwas, das uns diesen Teil abnimmt und uns nur noch das entscheiden lässt, was wirklich zählt: ob die Rechnung stimmt, bevor sie rausgeht.",
     "seoTitle": "Über Billanta – Rechnungen mit ISDOC, ARES und QR"
@@ -6610,8 +6614,8 @@
   "featurePages": {
     "indexTitle": "Funktionen für die Rechnungsstellung",
     "indexHeading": "Alles, was Freiberufler und kleine Unternehmen zum Rechnungsschreiben brauchen",
-    "indexLead": "Jede Funktion hat eine eigene Seite mit Beschreibung, Ablauf und Antworten auf häufige Fragen. Alles steckt in einer App – ohne Add-ons oder Zusatzmodule.",
-    "indexDescription": "Rechnungsfunktionen: QR-Zahlungen, ISDOC, ARES-Abfrage, Zahlungserinnerungen, Zahlungsabgleich, wiederkehrende Rechnungen, tschechische USt-Erklärung, Export für Pohoda und Money S3.",
+    "indexLead": "Jede Funktion hat eine eigene Seite mit Ablauf und Antworten auf häufige Fragen. ISDOC, die tschechischen und slowakischen USt.-Meldungen und die Exporte für Pohoda und Money S3 gibt es nur für tschechische und slowakische Firmen.",
+    "indexDescription": "Rechnungsfunktionen: Zahlungserinnerungen, Abgleich von Bankzahlungen, wiederkehrende Rechnungen, QR-Zahlungen, KI-Entwürfe und eine API, dazu ISDOC, USt.-Meldungen und Exporte für Pohoda und Money S3 für tschechische und slowakische Firmen.",
     "breadcrumb": "Funktionen",
     "allFeatures": "Alle Funktionen",
     "pointsTitle": "Was es kann",
@@ -7016,26 +7020,26 @@
       },
       "currencies": {
         "name": "Rechnungen in Fremdwährung",
-        "title": "Rechnungen in Euro und anderen Währungen mit ČNB-Kursen",
-        "description": "Stellen Sie Rechnungen in EUR, USD und anderen Währungen. Der Kurs der Tschechischen Nationalbank zum Leistungsdatum wird automatisch eingetragen und für die USt. in CZK umgerechnet.",
-        "lead": "Ausländische Kunden zahlen in ihrer Währung, Ihre USt. stimmt trotzdem in Kronen.",
+        "title": "Rechnungen in Euro und anderen Währungen mit offiziellen Kursen",
+        "description": "Stellen Sie Rechnungen in EUR, USD und anderen Währungen aus. Der Kurs zum Leistungsdatum wird automatisch eingetragen und die Umsatzsteuer in Ihre Landeswährung umgerechnet: für tschechische Firmen zum Kurs der Tschechischen Nationalbank, für alle anderen zum Referenzkurs der Europäischen Zentralbank.",
+        "lead": "Ausländische Kunden zahlen in ihrer Währung, Ihre Umsatzsteuer stimmt in Ihrer Landeswährung.",
         "points": [
           "Rechnungen in Euro, Dollar und anderen Währungen",
-          "ČNB-Kurs zum Leistungsdatum wird beim Ausstellen eingetragen",
+          "Kurs zum Leistungsdatum wird beim Ausstellen eingetragen: ČNB für tschechische Firmen, EZB für alle anderen",
           "Der Kurs lässt sich manuell anpassen",
-          "Umrechnung in CZK für USt.-Voranmeldungen und Kontrollmeldungen",
+          "Umrechnung in Ihre Landeswährung für Steuermeldungen und Berichte",
           "Die Rechnung zeigt das Bankkonto in der Währung der Rechnung",
           "Reverse Charge für ausländische USt.-Zahler"
         ],
         "steps": [
           "Wählen Sie die Währung auf der Rechnung.",
-          "Der ČNB-Kurs wird beim Ausstellen eingetragen.",
-          "USt.-Exporte rechnen die Beträge in CZK um."
+          "Beim Ausstellen wird der Kurs eingetragen.",
+          "Steuerexporte und Berichte rechnen die Beträge in Ihre Landeswährung um."
         ],
         "faq": [
           {
             "q": "Welcher Kurs wird verwendet?",
-            "a": "Der ČNB-Kurs zum Leistungsdatum. Kann er in diesem Moment nicht geladen werden, wird er beim USt.-Export ergänzt."
+            "a": "Für eine tschechische Firma der ČNB-Kurs zum Tag der steuerpflichtigen Leistung; lässt er sich gerade nicht laden, wird er beim Steuerexport ergänzt. Für slowakische Firmen und Firmen aus anderen Ländern der Referenzkurs der Europäischen Zentralbank. Den Kurs können Sie jederzeit von Hand ändern."
           },
           {
             "q": "Kann ich ein Euro-Konto haben?",
@@ -7252,10 +7256,10 @@
       "bilingual": {
         "name": "Zweisprachige Rechnungen",
         "title": "Zweisprachige Rechnungen für ausländische Kunden",
-        "description": "Die Beschriftungen auf der PDF-Rechnung können zweisprachig sein, z. B. „Datum vystavení / Issue date“. Tschechisch, Slowakisch und Englisch.",
+        "description": "Die Beschriftungen auf der PDF-Rechnung können zweisprachig sein, z. B. „Datum vystavení / Issue date“. Zur Wahl stehen 16 Sprachen, darunter Tschechisch, Slowakisch, Englisch und Deutsch.",
         "lead": "Ihr ausländischer Kunde versteht die Rechnung, und Ihre Buchhaltung vor Ort ebenso.",
         "points": [
-          "Zweite Sprache der Beschriftungen: Tschechisch, Slowakisch oder Englisch",
+          "Zweite Sprache der Beschriftungen: jede der 16 Belegsprachen",
           "Die ganze App und E-Mails in drei Sprachen",
           "Rechnungen in Fremdwährung mit Kursumrechnung",
           "Ist die Rechnung bereits in dieser Sprache, bleibt sie einsprachig"
@@ -7299,7 +7303,7 @@
       "requirements": {
         "name": "Prüfung der Pflichtangaben",
         "title": "Prüfung der Pflichtangaben auf Rechnungen",
-        "description": "Billanta warnt Sie vor dem Ausstellen, wenn einer Rechnung eine Angabe fehlt, die das tschechische oder slowakische Umsatzsteuer- oder Handelsrecht verlangt – IČO, USt-IdNr., Adresse.",
+        "description": "Billanta warnt Sie vor dem Ausstellen, wenn auf einer Rechnung eine gesetzliche Pflichtangabe fehlt – Firmennummer, USt-IdNr., Adresse. Tschechische und slowakische Rechnungen werden nach dem dortigen Umsatzsteuer- und Handelsrecht geprüft, Rechnungen aus anderen Ländern nach den Rechnungsregeln des jeweiligen Landes.",
         "lead": "Eine Rechnung ohne Pflichtangabe kann für Ihren Kunden unbrauchbar sein. Billanta prüft sie vor dem Versand und sagt Ihnen genau, was zu ergänzen ist.",
         "points": [
           "Prüft die Anforderungen an Steuerbelege nach § 29 des tschechischen Umsatzsteuergesetzes und § 435 des Bürgerlichen Gesetzbuchs",
@@ -11972,7 +11976,7 @@
     "seoTitle": "Rechnungen für Creator und Influencer – Marken, Agenturen, Euro",
     "eyebrow": "Für Content Creator",
     "title": "Markenkooperationen ohne Kopfzerbrechen abrechnen",
-    "lead": "Eine Kampagne für eine Marke, ein Honorar von einer Agentur, eine Auszahlung von einer Plattform im Ausland. Billanta stellt die Rechnung in Kronen oder Euro aus, kümmert sich um Reverse Charge und erinnert Kunden, die nicht bezahlt haben.",
+    "lead": "Eine Kampagne für eine Marke, ein Honorar von einer Agentur, eine Auszahlung von einer Plattform im Ausland. Billanta stellt die Rechnung in Ihrer Währung oder in Euro aus, kümmert sich um Reverse Charge und erinnert Kunden, die nicht bezahlt haben.",
     "cta": "Kostenlos Rechnungen schreiben",
     "demo": "Ohne Registrierung ausprobieren",
     "topicsTitle": "Womit sich Creator am häufigsten befassen",
@@ -12004,7 +12008,7 @@
     },
     "flatTax": {
       "title": "Pauschalsteuer und Ausgabenpauschale",
-      "body": "Die meisten Creator sind selbstständig und nutzen eine Pauschalregelung. Billanta zeigt, wie viel Sie in diesem Jahr in Rechnung gestellt haben, damit Sie wissen, wo Sie im Verhältnis zu den Grenzen stehen.",
+      "body": "In Tschechien und der Slowakei sind die meisten Creator selbstständig und nutzen eine Pauschalregelung. Billanta zeigt, wie viel Sie in diesem Jahr in Rechnung gestellt haben, damit Sie wissen, wo Sie im Verhältnis zu den Grenzen stehen.",
       "points": [
         "In Tschechien die Pauschalsteuer: eine monatliche Zahlung für Einkommensteuer und Versicherungen, wenn Sie nicht umsatzsteuerpflichtig sind und unter der Einkommensgrenze bleiben.",
         "Oder die Ausgabenpauschale als Prozentsatz der Einnahmen, mit einer Schätzung von Steuer und Versicherungen in der App.",
@@ -12781,9 +12785,9 @@
         ]
       },
       "generic": {
-        "eyebrow": "Rechnungen für CZ und SK",
+        "eyebrow": "Online-Rechnungen",
         "headline": "Eine Rechnung mit QR-Zahlung in 30 Sekunden.",
-        "lead": "Für Freelancer und kleine Unternehmen in Tschechien und der Slowakei. Kein Papierkram, nichts zu installieren.",
+        "lead": "Für Freelancer und kleine Unternehmen in Tschechien, der Slowakei und 20 weiteren Ländern. Kein Papierkram, nichts zu installieren.",
         "benefits": [
           {
             "title": "ISDOC, USt., CZ und SK",
@@ -12821,7 +12825,7 @@
       "communities": {
         "eyebrow": "Für Communitys von Kleinunternehmen",
         "headline": "Weniger Papierkram, mehr Zeit für die Arbeit.",
-        "lead": "Rechnungsstellung für Einzelunternehmer und kleine Unternehmen in Tschechien und der Slowakei. Auf dem Smartphone oder am Computer.",
+        "lead": "Rechnungsstellung für Einzelunternehmer und kleine Unternehmen. Auf dem Smartphone oder am Computer.",
         "benefits": [
           {
             "title": "Rechnungen mit QR-Zahlung",
@@ -12840,7 +12844,7 @@
       "coworking": {
         "eyebrow": "Für Coworking-Mitglieder",
         "headline": "Ihre Rechnung ist fertig, bevor der Kaffee kalt wird.",
-        "lead": "Tschechische und slowakische Rechnungsstellung für Freelancer und kleine Unternehmen. Am Laptop oder auf dem Smartphone.",
+        "lead": "Rechnungsstellung für Freelancer und kleine Unternehmen. Am Laptop oder auf dem Smartphone.",
         "benefits": [
           {
             "title": "IČO eingeben, der Rest füllt sich aus",
@@ -16434,7 +16438,7 @@
   "developers": {
     "seoTitle": "Billanta für Plattformen: Firmen verbinden und Bestellungen abrechnen",
     "title": "Billanta für Plattformen",
-    "lead": "Firmen auf Ihrer Plattform verbinden ihr Billanta-Konto mit wenigen Klicks. Danach schicken Sie jede bezahlte Bestellung und bekommen eine tschechische oder slowakische Rechnung zurück. OAuth 2.0 mit PKCE, ein Endpoint für Bestellungen, sicher wiederholbar.",
+    "lead": "Firmen auf Ihrer Plattform verbinden ihr Billanta-Konto mit wenigen Klicks. Danach schicken Sie jede bezahlte Bestellung und bekommen die fertige Rechnung zurück. OAuth 2.0 mit PKCE, ein Endpoint für Bestellungen, sicher wiederholbar.",
     "cta": "App anfragen",
     "apiReference": "Vollständige API-Referenz",
     "register": {

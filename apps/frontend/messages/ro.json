@@ -127,8 +127,8 @@
         "description": "Billanta urmărește facturile neîncasate și trimite clientului un reminder cu linkul facturii și plata QR."
       },
       "vat": {
-        "title": "Decont TVA pentru EPO",
-        "description": "Din facturi și cheltuieli pregătim în XML decontul de TVA și declarația de control pentru portalul fiscal ceh."
+        "title": "Decontul de TVA din facturile dvs.",
+        "description": "Firmele cehe și slovace primesc decontul de TVA și declarația de control în XML, gata de depus. În Regatul Unit, Irlanda, Australia, Noua Zeelandă, Canada și Singapore vedeți suma pentru fiecare căsuță a declarației."
       },
       "expenses": {
         "title": "Bonuri dintr-o fotografie",
@@ -279,6 +279,10 @@
         "slovakia": {
           "q": "Billanta funcționează pentru Slovacia?",
           "a": "Da. Aplicația este disponibilă în slovacă, caută clienții în registrul slovac RPO, pune pe facturi un cod QR PAY by square, iar planurile au prețuri în euro. Pe planul Plus pregătește decontul de TVA slovac, declarația de control și declarația recapitulativă pentru eDane. Generează deja fișiere de factură electronică UBL (Peppol BIS 3.0); trimiterea prin rețeaua Peppol pentru obligația de facturare electronică din 2027 este în lucru."
+        },
+        "countries": {
+          "q": "Pot folosi Billanta și în afara Cehiei și Slovaciei?",
+          "a": "Da. Se pot înregistra și firme din Austria, Cipru, Danemarca, Estonia, Finlanda, Germania, Irlanda, Letonia, Lituania, Luxemburg, Malta, Țările de Jos, Suedia, Regatul Unit, SUA, Canada, Australia, Noua Zeelandă, Singapore și Hong Kong. Facturile folosesc codurile fiscale, cotele de TVA și limba țării dvs. (sau engleza), iar în aplicație vedeți calendarul fiscal al țării dvs. Facturile recurente, reminderele, potrivirea plăților bancare, portalul clientului și API-ul funcționează la fel peste tot. Firmele germane pot descărca fișiere XRechnung, iar în Regatul Unit, Irlanda, Australia, Noua Zeelandă, Canada și Singapore vedeți sumele pentru declarația dvs. ISDOC, formularele fiscale cehe și slovace și exporturile pentru Pohoda și Money S3 sunt doar pentru firmele cehe și slovace."
         },
         "isdoc": {
           "q": "Ce este ISDOC și de ce am nevoie de el?",
@@ -4964,11 +4968,11 @@
   },
   "about": {
     "title": "Despre Billanta",
-    "lead": "Billanta este un instrument de facturare construit pe standardele deschise care stau deja la baza facturării în Cehia și Slovacia – nu pe lângă ele.",
+    "lead": "Billanta este un instrument de facturare online pentru independenți și firme mici. A pornit în Cehia și Slovacia, pe standardele deschise pe care se bazează deja facturarea de acolo, și acum este deschis și firmelor din alte 20 de țări.",
     "whatTitle": "Ce face Billanta",
-    "whatBody": "Billanta emite facturi în format ISDOC, preia datele partenerilor direct din registrul comerțului ARES și păstrează consecvente numerotarea și cotele de TVA, ca să nu mai copiați șablonul din foaia de calcul de luna trecută. Puteți trimite și o notă vocală pe Telegram sau WhatsApp, iar Billanta o transformă într-o ciornă de factură gata pentru o verificare rapidă – devine definitivă doar după ce o confirmați dumneavoastră.",
+    "whatBody": "Billanta emite facturi cu cotele de TVA și codurile fiscale ale țării dvs., ține numerotarea în ordine, potrivește plățile bancare și le reamintește clienților care nu au plătit. Puteți și dicta o factură pe Telegram sau WhatsApp: din mesajul vocal se face o ciornă, iar factura este emisă doar după ce o confirmați. Firmele cehe și slovace au în plus export ISDOC și date din registrele ARES și RPO.",
     "whoTitle": "Pentru cine este",
-    "whoBody": "Construim Billanta pentru liber-profesioniști și firme mici din Cehia și Slovacia – oameni care își fac singuri facturile între întâlnirile cu clienții, nu un departament financiar cu propriul IT.",
+    "whoBody": "Îl construim pentru independenți și firme mici care își fac singuri facturile între întâlnirile cu clienții, nu pentru un departament financiar cu IT propriu.",
     "whyTitle": "De ce am construit-o",
     "whyBody": "Facturarea ne-a luat mereu mai mult timp decât ar fi trebuit – căutarea codului de identificare în ARES, urmărirea manuală a următorului număr de factură, deschiderea laptopului doar pentru a factura un singur articol în drum spre casă de la un client. Ne-am dorit ceva care să se ocupe de partea asta și să ne lase să decidem doar ce contează cu adevărat: dacă factura este corectă înainte să plece.",
     "seoTitle": "Despre Billanta – facturare pe ISDOC, ARES și QR"
@@ -6610,8 +6614,8 @@
   "featurePages": {
     "indexTitle": "Funcții de facturare",
     "indexHeading": "Tot ce are nevoie facturarea pentru independenți și firme mici",
-    "indexLead": "Fiecare funcție are propria pagină cu descriere, modul de funcționare și răspunsuri la întrebări frecvente. Totul vine într-o singură aplicație – fără suplimente sau module suplimentare.",
-    "indexDescription": "Funcții de facturare: plăți QR, ISDOC, căutare în ARES, remindere, potrivirea plăților bancare, facturi recurente, decontul de TVA ceh, export în Pohoda și Money S3.",
+    "indexLead": "Fiecare funcție are pagina ei, cu pașii și răspunsuri la întrebări frecvente. ISDOC, declarațiile de TVA cehe și slovace și exporturile pentru Pohoda și Money S3 sunt doar pentru firmele cehe și slovace.",
+    "indexDescription": "Funcții de facturare: remindere, potrivirea plăților bancare, facturi recurente, plăți QR, ciorne cu AI și API, iar pentru firmele cehe și slovace și ISDOC, declarații de TVA și exporturi pentru Pohoda și Money S3.",
     "breadcrumb": "Funcții",
     "allFeatures": "Toate funcțiile",
     "pointsTitle": "Ce face",
@@ -7016,26 +7020,26 @@
       },
       "currencies": {
         "name": "Facturi în monedă străină",
-        "title": "Facturi în euro și alte monede, cu cursul ČNB",
-        "description": "Facturați în EUR, USD și alte monede. Cursul Băncii Naționale a Cehiei pentru data faptului generator (DUZP) se completează automat și se convertește în CZK pentru TVA.",
-        "lead": "Clienții străini plătesc în moneda lor, iar TVA-ul dumneavoastră rămâne corect în coroane.",
+        "title": "Facturi în euro și alte monede, cu curs oficial",
+        "description": "Facturați în EUR, USD și alte monede. Cursul de la data livrării se completează singur, iar TVA-ul se convertește în moneda dvs. națională: la cursul Băncii Naționale Cehe pentru firmele cehe, la cursul Băncii Centrale Europene pentru celelalte.",
+        "lead": "Clientul străin plătește în moneda lui, iar TVA-ul dvs. este corect în moneda națională.",
         "points": [
           "Facturi în euro, dolari și alte monede",
-          "Cursul ČNB pentru data faptului generator se completează la emitere",
+          "Cursul de la data livrării se completează la emitere: ČNB pentru firmele cehe, BCE pentru celelalte",
           "Cursul poate fi ajustat manual",
-          "Conversie în CZK pentru deconturile de TVA și declarațiile de control",
+          "Conversie în moneda națională pentru declarațiile de TVA și rapoarte",
           "Factura afișează contul bancar în moneda facturii",
           "Taxare inversă pentru plătitorii de TVA străini"
         ],
         "steps": [
           "Alegeți moneda pe factură.",
-          "Cursul ČNB se completează la emitere.",
-          "Exporturile de TVA convertesc sumele în CZK."
+          "La emitere se completează cursul.",
+          "Exporturile de TVA și rapoartele convertesc sumele în moneda națională."
         ],
         "faq": [
           {
             "q": "Ce curs se folosește?",
-            "a": "Cursul ČNB pentru data faptului generator. Dacă nu poate fi încărcat în acel moment, se completează la exportul de TVA."
+            "a": "Pentru o firmă cehă, cursul ČNB de la data livrării; dacă nu se poate încărca în acel moment, se completează la exportul de TVA. Pentru firmele slovace și cele din alte țări, cursul de referință al Băncii Centrale Europene. Puteți modifica oricând cursul manual."
           },
           {
             "q": "Pot avea un cont în euro?",
@@ -7252,10 +7256,10 @@
       "bilingual": {
         "name": "Facturi bilingve",
         "title": "Facturi bilingve pentru clienți din străinătate",
-        "description": "Etichetele de pe factura PDF pot fi în două limbi, de ex. „Datum vystavení / Issue date”. Cehă, slovacă și engleză.",
+        "description": "Etichetele de pe factura PDF pot fi în două limbi, de ex. „Datum vystavení / Issue date”. Puteți alege dintre 16 limbi, printre care cehă, slovacă, engleză și germană.",
         "lead": "Clientul din străinătate înțelege factura, la fel și contabilul dumneavoastră local.",
         "points": [
-          "A doua limbă a etichetelor: cehă, slovacă sau engleză",
+          "A doua limbă a etichetelor: oricare dintre cele 16 limbi ale documentelor",
           "Întreaga aplicație și e-mailurile în trei limbi",
           "Facturi în valută, cu conversie la cursul de schimb",
           "Dacă factura este deja în limba respectivă, rămâne într-o singură limbă"
@@ -7299,7 +7303,7 @@
       "requirements": {
         "name": "Verificarea datelor obligatorii",
         "title": "Verificarea datelor obligatorii ale facturii",
-        "description": "Billanta vă avertizează înainte de emitere când unei facturi îi lipsește o informație cerută de legislația cehă sau slovacă privind TVA ori de dreptul comercial – IČO, cod de TVA, adresă.",
+        "description": "Billanta vă avertizează înainte de emitere dacă pe factură lipsește un element cerut de lege – codul firmei, codul de TVA, adresa. Facturile cehe și slovace sunt verificate după legislația cehă și slovacă privind TVA și dreptul comercial, iar cele din alte țări după regulile de facturare ale țării respective.",
         "lead": "O factură fără o informație obligatorie poate fi inutilizabilă pentru client. Billanta o verifică înainte să o trimiteți și vă spune exact ce trebuie completat.",
         "points": [
           "Verifică cerințele documentului fiscal conform § 29 din legea cehă a TVA și § 435 din Codul civil",
@@ -11972,7 +11976,7 @@
     "seoTitle": "Facturare pentru creatori și influenceri – branduri, agenții, euro",
     "eyebrow": "Pentru creatori de conținut",
     "title": "Facturați colaborările cu brandurile fără bătăi de cap",
-    "lead": "O campanie pentru un brand, un onorariu de la o agenție, o plată de la o platformă din străinătate. Billanta emite factura în coroane sau în euro, se ocupă de taxarea inversă și le amintește clienților care nu au plătit.",
+    "lead": "O campanie pentru un brand, un onorariu de la o agenție, o plată de la o platformă din străinătate. Billanta emite factura în moneda dvs. sau în euro, se ocupă de taxarea inversă și le amintește clienților care nu au plătit.",
     "cta": "Începeți să facturați gratuit",
     "demo": "Încercați fără înregistrare",
     "topicsTitle": "Cu ce se confruntă cel mai des creatorii",
@@ -12004,7 +12008,7 @@
     },
     "flatTax": {
       "title": "Impozit forfetar și cheltuieli forfetare",
-      "body": "Majoritatea creatorilor lucrează ca independenți și folosesc un regim forfetar. Billanta arată cât ați facturat anul acesta, ca să știți unde vă aflați față de plafoane.",
+      "body": "În Cehia și Slovacia, majoritatea creatorilor lucrează ca independenți și folosesc un regim forfetar. Billanta arată cât ați facturat anul acesta, ca să știți unde vă aflați față de plafoane.",
       "points": [
         "În Cehia, impozitul forfetar: o singură plată lunară pentru impozitul pe venit și asigurări, dacă nu sunteți plătitor de TVA și rămâneți sub plafonul de venit.",
         "Sau cheltuieli forfetare ca procent din venit, cu o estimare a impozitului și a asigurărilor în aplicație.",
@@ -12781,9 +12785,9 @@
         ]
       },
       "generic": {
-        "eyebrow": "Facturare pentru CZ și SK",
+        "eyebrow": "Facturare online",
         "headline": "O factură cu plată QR în 30 de secunde.",
-        "lead": "Pentru independenți și firme mici din Cehia și Slovacia. Fără hârțogărie, nimic de instalat.",
+        "lead": "Pentru independenți și firme mici din Cehia, Slovacia și alte 20 de țări. Fără hârțogărie, nimic de instalat.",
         "benefits": [
           {
             "title": "ISDOC, TVA, CZ și SK",
@@ -12821,7 +12825,7 @@
       "communities": {
         "eyebrow": "Pentru comunitățile de firme mici",
         "headline": "Mai puțină hârțogărie, mai mult timp pentru muncă.",
-        "lead": "Facturare pentru liber-profesioniști și firme mici din Cehia și Slovacia. Pe telefon sau pe calculator.",
+        "lead": "Facturare pentru liber-profesioniști și firme mici. Pe telefon sau pe calculator.",
         "benefits": [
           {
             "title": "Facturi cu plată QR",
@@ -12840,7 +12844,7 @@
       "coworking": {
         "eyebrow": "Pentru membrii spațiilor de coworking",
         "headline": "Factura e gata înainte să se răcească cafeaua.",
-        "lead": "Facturare cehă și slovacă pentru independenți și firme mici. De pe laptop sau de pe telefon.",
+        "lead": "Facturare pentru independenți și firme mici. De pe laptop sau de pe telefon.",
         "benefits": [
           {
             "title": "Introduceți IČO, restul se completează",
@@ -16434,7 +16438,7 @@
   "developers": {
     "seoTitle": "Billanta pentru platforme: conectează firme și facturează comenzi",
     "title": "Billanta pentru platforme",
-    "lead": "Firmele de pe platforma ta își conectează contul Billanta în câteva clicuri. Apoi trimiți fiecare comandă plătită și primești înapoi o factură cehă sau slovacă. OAuth 2.0 cu PKCE, un singur endpoint pentru comenzi, reîncercări sigure.",
+    "lead": "Firmele de pe platforma ta își conectează contul Billanta în câteva clicuri. Apoi trimiți fiecare comandă plătită și primești înapoi factura gata făcută. OAuth 2.0 cu PKCE, un singur endpoint pentru comenzi, reîncercări sigure.",
     "cta": "Cere o aplicație",
     "apiReference": "Referința API completă",
     "register": {
