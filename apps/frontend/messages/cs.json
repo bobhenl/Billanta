@@ -17735,7 +17735,8 @@
         "hmrc": "HM Revenue & Customs vyhlašuje kurz pro každý měsíc. Britské firmy podle něj mohou přepočítávat částky v cizí měně pro clo a DPH.",
         "rba": "Reserve Bank of Australia vyhlašuje orientační kurzy australského dolaru každý pracovní den v 16:00 sydneyského času.",
         "bank-of-canada": "Bank of Canada vyhlašuje každý pracovní den do 16:30 východoamerického času jeden denní průměrný kurz každé měny vůči kanadskému dolaru.",
-        "us-treasury": "Ministerstvo financí USA (U.S. Treasury) vyhlašuje každé čtvrtletí kurzy pro vykazování. Používají je federální úřady a firmy často i pro výkazy v USA."
+        "us-treasury": "Ministerstvo financí USA (U.S. Treasury) vyhlašuje každé čtvrtletí kurzy pro vykazování. Používají je federální úřady a firmy často i pro výkazy v USA.",
+        "estv": "Švýcarská daňová správa (ESTV) vydává denní kurzy pro DPH, publikuje je celní úřad BAZG kolem 7:00. Kurzovní lístek platí od následujícího dne, páteční i o víkendu a v pondělí. Švýcarské a lichtenštejnské firmy podle něj přepočítávají faktury v cizí měně."
       },
       "frequency": {
         "daily": "vyhlašuje se každý pracovní den",

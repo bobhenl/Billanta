@@ -16889,7 +16889,8 @@
         "hmrc": "HM Revenue & Customs publica un tipo para cada mes, que las empresas del Reino Unido pueden usar para convertir importes en moneda extranjera a efectos de aduanas e IVA.",
         "rba": "El Reserve Bank of Australia publica tipos indicativos del dólar australiano a las 16:00, hora de Sídney, cada día hábil.",
         "bank-of-canada": "El Bank of Canada publica cada día hábil, antes de las 16:30 ET, un único tipo medio diario para cada divisa frente al dólar canadiense.",
-        "us-treasury": "El Tesoro de EE. UU. publica cada trimestre tipos de cambio para la presentación de informes. Los usan las agencias federales, y las empresas a menudo también para sus informes en EE. UU."
+        "us-treasury": "El Tesoro de EE. UU. publica cada trimestre tipos de cambio para la presentación de informes. Los usan las agencias federales, y las empresas a menudo también para sus informes en EE. UU.",
+        "estv": "La Administración Federal de Contribuciones de Suiza (ESTV) fija tipos diarios para el IVA, publicados por la aduana BAZG hacia las 07:00. Cada lista se aplica desde el día siguiente; la del viernes cubre también el fin de semana y el lunes. Las empresas suizas y de Liechtenstein la usan para convertir facturas en divisas."
       },
       "frequency": {
         "daily": "publicado cada día hábil",

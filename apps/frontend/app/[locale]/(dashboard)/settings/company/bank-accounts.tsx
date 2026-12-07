@@ -19,8 +19,10 @@ type Draft = { label: string; accountNumber: string; bankCode: string; iban: str
 const EMPTY: Draft = { label: '', accountNumber: '', bankCode: '', iban: '', swift: '', currency: '' };
 
 /** Extra accounts besides the primary one – e.g. an EUR account used automatically on EUR invoices. */
-export function BankAccounts({ accounts, readOnly }: { accounts: BankAccount[]; readOnly: boolean }) {
+export function BankAccounts({ accounts, readOnly, homeCurrency }: { accounts: BankAccount[]; readOnly: boolean; homeCurrency: string }) {
   const t = useTranslations('settings.company.accounts');
+  // A pack company's own currency (SEK, AUD…) and a currency saved earlier must stay pickable.
+  const currencies = [...new Set([homeCurrency, ...CURRENCIES, ...accounts.map((a) => a.currency ?? '').filter(Boolean)])];
   const router = useRouter();
   const [editing, setEditing] = useState<{ id: string | null; draft: Draft } | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<BankAccount | null>(null);
@@ -179,7 +181,7 @@ export function BankAccounts({ accounts, readOnly }: { accounts: BankAccount[]; 
             </InfoHint>
             <select className={inputClass} aria-label={t('currency')} value={editing?.draft.currency ?? ''} onChange={(e) => set('currency', e.target.value)}>
               <option value="">{t('currencyNone')}</option>
-              {CURRENCIES.map((c) => (
+              {currencies.map((c) => (
                 <option key={c} value={c}>
                   {c}
                 </option>

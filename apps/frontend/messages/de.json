@@ -17158,7 +17158,8 @@
         "hmrc": "HM Revenue & Customs veröffentlicht für jeden Monat einen Kurs, mit dem Unternehmen im Vereinigten Königreich Fremdwährungsbeträge für Zoll und Umsatzsteuer umrechnen dürfen.",
         "rba": "Die Reserve Bank of Australia veröffentlicht an jedem Geschäftstag um 16 Uhr Sydney-Zeit Richtkurse des australischen Dollars.",
         "bank-of-canada": "Die Bank of Canada veröffentlicht an jedem Geschäftstag bis 16:30 Uhr ET einen einzigen Tagesdurchschnittskurs für jede Währung gegenüber dem kanadischen Dollar.",
-        "us-treasury": "Das U.S. Treasury veröffentlicht jedes Quartal Umrechnungskurse für die Berichterstattung. Bundesbehörden verwenden sie, Unternehmen oft auch für ihre Berichte in den USA."
+        "us-treasury": "Das U.S. Treasury veröffentlicht jedes Quartal Umrechnungskurse für die Berichterstattung. Bundesbehörden verwenden sie, Unternehmen oft auch für ihre Berichte in den USA.",
+        "estv": "Die Eidgenössische Steuerverwaltung (ESTV) legt tägliche Kurse für die Mehrwertsteuer fest, veröffentlicht vom BAZG gegen 07:00 Uhr. Ein Kursblatt gilt ab dem Folgetag, das vom Freitag auch am Wochenende und am Montag. Schweizer und Liechtensteiner Unternehmen rechnen damit Rechnungen in Fremdwährung um."
       },
       "frequency": {
         "daily": "an jedem Arbeitstag veröffentlicht",

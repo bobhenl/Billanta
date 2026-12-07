@@ -17735,7 +17735,8 @@
         "hmrc": "HM Revenue & Customs publishes a rate for each month, which UK businesses may use to convert foreign-currency amounts for customs and VAT.",
         "rba": "The Reserve Bank of Australia publishes indicative rates for the Australian dollar at 4 pm Sydney time every business day.",
         "bank-of-canada": "The Bank of Canada publishes a single daily average rate for each currency against the Canadian dollar, every business day by 16:30 ET.",
-        "us-treasury": "The U.S. Treasury publishes reporting rates of exchange every quarter. Federal agencies use them; businesses often use them for US reporting too."
+        "us-treasury": "The U.S. Treasury publishes reporting rates of exchange every quarter. Federal agencies use them; businesses often use them for US reporting too.",
+        "estv": "The Swiss Federal Tax Administration (ESTV) sets daily rates for VAT, published by the customs office BAZG around 07:00. A list applies from the next day; Friday's list also covers the weekend and Monday. Swiss and Liechtenstein businesses use it to convert foreign-currency invoices."
       },
       "frequency": {
         "daily": "published every working day",

@@ -56,6 +56,13 @@ describe("getHomeRateDay", () => {
     expect(fx.fetchRateList.mock.calls[0]![0].id).toBe("nbp");
     expect(fx.fetchRateList.mock.calls[0]![1]).toBe("2026-03-13");
   });
+  it("a Swiss company gets the ESTV list published before the tax point, not an ECB cross rate", async () => {
+    lists({ estv: { date: "2026-03-13", rows: [row("EUR", 0.93)] } });
+    expect(await getHomeRateDay("CHF", "EUR", day)).toEqual({ rate: 0.93, date: "2026-03-13", source: "estv" });
+    expect(fx.fetchRateList.mock.calls[0]![0].id).toBe("estv");
+    expect(fx.fetchRateList.mock.calls[0]![1]).toBe("2026-03-13");
+    expect(fx.getEcbFixing).not.toHaveBeenCalled();
+  });
   it("a Romanian company gets the BNR rate from the day before the tax point", async () => {
     lists({ bnr: { date: "2026-03-13", rows: [row("EUR", 4.97)] } });
     expect(await getHomeRateDay("RON", "EUR", day)).toEqual({ rate: 4.97, date: "2026-03-13", source: "bnr" });

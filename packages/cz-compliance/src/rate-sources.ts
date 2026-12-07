@@ -10,7 +10,8 @@
  *  - RBNZ is left out: its only feed is an Excel file behind bot
  *    protection (HTTP 403 to a plain request).
  *  - SNB is left out: the public data portal has monthly averages, not a
- *    daily list, and Swiss VAT uses the ESTV rates anyway (MWSTV Art. 45).
+ *    daily list, and Swiss VAT uses the ESTV rates anyway (MWSTV Art. 45),
+ *    which are here (published by the BAZG).
  *
  * Every list is normalised to "home currency per 1 unit" (`perUnit`), what
  * a converter and the VAT conversion need. `quoted` and `units` keep the
@@ -31,7 +32,8 @@ export type RateSourceId =
   | 'hmrc'
   | 'rba'
   | 'bank-of-canada'
-  | 'us-treasury';
+  | 'us-treasury'
+  | 'estv';
 
 export interface RateRow {
   /** ISO 4217 code; the US Treasury list has none, there it is the published "Country-Currency" label. */
@@ -78,6 +80,12 @@ export interface RateSourceSpec {
   feed: string;
   /** ISO date the feed and its format were last checked. */
   checked: string;
+  /**
+   * The list a document converts at when no pack's VAT law names one
+   * (`homeRateSource`); default `on_or_before`. A list that only applies
+   * from the day after it is published says `before`.
+   */
+  homeList?: 'before' | 'on_or_before';
   /** Request for the list valid on `day` (YYYY-MM-DD), or the latest list when null. */
   request(day: string | null): RateRequest;
   /** The list valid on `day` (the last one published on or before it), or the latest when null. */
@@ -501,7 +509,44 @@ const US_TREASURY: RateSourceSpec = {
   },
 };
 
-export const RATE_SOURCES: readonly RateSourceSpec[] = [ECB, NBP, MNB, BNR, RIKSBANK, NATIONALBANKEN, NORGES_BANK, HMRC, RBA, BANK_OF_CANADA, US_TREASURY];
+/**
+ * ESTV daily rates (Swiss VAT, MWSTV Art. 45), published by the BAZG as
+ * CHF per 1 or 100 units around 07:00. A list applies from the next day
+ * (its `gueltigkeit`: Friday's list covers the weekend and Monday), so a
+ * document takes the last list published before its tax point. Asked for
+ * a weekend or holiday, the feed answers with the last published list.
+ */
+const ESTV: RateSourceSpec = {
+  id: 'estv',
+  publisher: 'Swiss Federal Tax Administration (ESTV), published by the BAZG',
+  short: 'ESTV',
+  base: 'CHF',
+  countries: ['CH', 'LI'],
+  frequency: 'daily',
+  quote: 'per_unit',
+  earliest: '2023-01-03',
+  page: 'https://www.estv.admin.ch/de/mwst-fremdwaehrungskurse',
+  feed: 'https://www.backend-rates.bazg.admin.ch/api/xmldaily',
+  checked: '2026-12-07',
+  homeList: 'before',
+  request(day) {
+    return { url: day ? `${this.feed}?d=${day.replace(/-/g, '')}&locale=en` : `${this.feed}?locale=en` };
+  },
+  parse(body, day) {
+    const d = /<datum>(\d{2})\.(\d{2})\.(\d{4})<\/datum>/.exec(body);
+    if (!d) return null;
+    const date = `${d[3]}-${d[2]}-${d[1]}`;
+    const obs: { day: string; row: RateRow }[] = [];
+    for (const e of body.matchAll(/<devise[^>]*>([\s\S]*?)<\/devise>/g)) {
+      const unit = /<waehrung>\s*(\d+)\s+([A-Z]{3})\s*<\/waehrung>/.exec(e[1]!);
+      const v = num(/<kurs>([^<]+)<\/kurs>/.exec(e[1]!)?.[1]);
+      if (unit && valid(v)) obs.push({ day: date, row: perUnit(unit[2]!, v, Number(unit[1])) });
+    }
+    return lastDay(obs, day);
+  },
+};
+
+export const RATE_SOURCES: readonly RateSourceSpec[] = [ECB, NBP, MNB, BNR, RIKSBANK, NATIONALBANKEN, NORGES_BANK, HMRC, RBA, BANK_OF_CANADA, US_TREASURY, ESTV];
 
 export function rateSource(id: string | null | undefined): RateSourceSpec | undefined {
   return RATE_SOURCES.find((s) => s.id === id);
@@ -625,7 +670,8 @@ export interface HomeRateSource {
  * The official list a company with this home currency converts its
  * documents at: the statutory one of its pack when there is one, else the
  * list its own central bank or tax authority publishes in that currency
- * (HMRC for GBP, Riksbank for SEK), valid on the tax point. Null for CZK
+ * (HMRC for GBP, Riksbank for SEK, ESTV for CHF), valid on the tax point
+ * (or the one before it, see `homeList`). Null for CZK
  * and EUR (ČNB and the ECB stay with the backend's own code) and for a
  * currency without a source here (NZD, SGD, HKD…): the caller falls back
  * to an ECB cross rate.
@@ -636,5 +682,5 @@ export function homeRateSource(home: string): HomeRateSource | null {
   const vat = vatRateSourceForHome(code);
   if (vat) return { spec: vat.spec, list: vat.rule.list, statutory: true };
   const spec = RATE_SOURCES.find((s) => s.base === code);
-  return spec ? { spec, list: 'on_or_before', statutory: false } : null;
+  return spec ? { spec, list: spec.homeList ?? 'on_or_before', statutory: false } : null;
 }

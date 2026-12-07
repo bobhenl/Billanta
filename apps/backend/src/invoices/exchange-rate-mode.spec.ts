@@ -129,6 +129,7 @@ describe("homeRateMode", () => {
     expect(homeRateMode("USD")).toBe("ustreasury_quarterly");
     expect(homeRateMode("CAD")).toBe("boc_daily");
     expect(homeRateMode("AUD")).toBe("rba_daily");
+    expect(homeRateMode("CHF")).toBe("estv_daily");
   });
   it("falls back to the ECB cross rate where no official list exists", () => {
     expect(homeRateMode("NZD")).toBe("ecb_cross");
@@ -139,7 +140,7 @@ describe("homeRateMode", () => {
 
 describe("rateModeOf / officialSourceOfMode", () => {
   it("round-trips every official list and only stores allowed modes", () => {
-    for (const id of ["nbp", "mnb", "bnr", "riksbank", "nationalbanken", "norges-bank", "hmrc", "rba", "bank-of-canada", "us-treasury"] as const) {
+    for (const id of ["nbp", "mnb", "bnr", "riksbank", "nationalbanken", "norges-bank", "hmrc", "rba", "bank-of-canada", "us-treasury", "estv"] as const) {
       const mode = rateModeOf(id);
       expect(STORED_RATE_MODES).toContain(mode);
       expect(officialSourceOfMode(mode)).toBe(id);
@@ -186,6 +187,7 @@ describe("rateLineLabel", () => {
       ["rba_daily", "Kurz RBA k 13.03.2026"],
       ["boc_daily", "Kurz Bank of Canada k 13.03.2026"],
       ["ustreasury_quarterly", "Kurz U.S. Treasury k 13.03.2026"],
+      ["estv_daily", "Kurz ESTV k 13.03.2026"],
     ];
     for (const [mode, text] of cases) {
       expect(rateLineLabel(labels, { exchangeRateMode: mode, exchangeRateDate: "2026-03-13" }, day)).toBe(text);

@@ -16889,7 +16889,8 @@
         "hmrc": "HM Revenue & Customs publie un taux pour chaque mois, que les entreprises britanniques peuvent utiliser pour convertir des montants en devises pour la douane et la TVA.",
         "rba": "La Reserve Bank of Australia publie des taux indicatifs du dollar australien à 16h00, heure de Sydney, chaque jour ouvré.",
         "bank-of-canada": "La Banque du Canada publie chaque jour ouvré, au plus tard à 16h30 (heure de l’Est), un taux moyen quotidien unique pour chaque devise par rapport au dollar canadien.",
-        "us-treasury": "Le Trésor américain publie chaque trimestre des taux de change pour les déclarations. Les agences fédérales les utilisent, et les entreprises s’en servent souvent aussi pour leurs déclarations aux États-Unis."
+        "us-treasury": "Le Trésor américain publie chaque trimestre des taux de change pour les déclarations. Les agences fédérales les utilisent, et les entreprises s’en servent souvent aussi pour leurs déclarations aux États-Unis.",
+        "estv": "L'Administration fédérale des contributions (AFC/ESTV) fixe des cours journaliers pour la TVA, publiés par l'OFDF (BAZG) vers 07h00. Une liste s'applique à partir du lendemain ; celle du vendredi couvre aussi le week-end et le lundi. Les entreprises suisses et liechtensteinoises s'en servent pour convertir les factures en devises."
       },
       "frequency": {
         "daily": "publié chaque jour ouvré",

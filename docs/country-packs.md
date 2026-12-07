@@ -52,7 +52,10 @@ CZ/SK and is only used by CZ/SK code paths.
   number/bank code and the CZ IBAN placeholder are hidden.
 - Home currency is the pack's (PLN, HUF, EUR…) on the dashboard, invoices,
   expenses, exports and settings. Exchange rates to a non-CZK/EUR home
-  currency use the ECB cross rate (`home-rates.ts`).
+  currency come from that currency's official list (`homeRateSource` in
+  rate-sources.ts: NBP, HMRC, Riksbank, ESTV for CHF…), else the ECB cross
+  rate (`home-rates.ts`). A new source needs a stored mode in
+  `exchange-rate-mode.ts`, the DB check constraint and `invoice-ui.ts`.
 - Invoice form: the pack's VAT rates in force today and its standard rate as
   the default; due-date holiday warning from the pack's holidays; Czech
   reverse charge codes (§ 92a) are offered to CZ companies only (not SK, not

@@ -16889,7 +16889,8 @@
         "hmrc": "HM Revenue & Customs pubblica un cambio per ogni mese, che le imprese del Regno Unito possono usare per convertire importi in valuta estera ai fini doganali e IVA.",
         "rba": "La Reserve Bank of Australia pubblica cambi indicativi del dollaro australiano alle 16:00 ora di Sydney, ogni giorno lavorativo.",
         "bank-of-canada": "La Bank of Canada pubblica ogni giorno lavorativo, entro le 16:30 ET, un unico cambio medio giornaliero per ciascuna valuta rispetto al dollaro canadese.",
-        "us-treasury": "Il Tesoro degli Stati Uniti pubblica ogni trimestre i cambi per la rendicontazione. Li usano le agenzie federali, e spesso anche le imprese per la rendicontazione negli Stati Uniti."
+        "us-treasury": "Il Tesoro degli Stati Uniti pubblica ogni trimestre i cambi per la rendicontazione. Li usano le agenzie federali, e spesso anche le imprese per la rendicontazione negli Stati Uniti.",
+        "estv": "L'Amministrazione federale delle contribuzioni (AFC/ESTV) fissa corsi giornalieri per l'IVA, pubblicati dall'UDSC (BAZG) verso le 07:00. Un listino vale dal giorno successivo; quello del venerdì copre anche il fine settimana e il lunedì. Le imprese svizzere e del Liechtenstein lo usano per convertire le fatture in valuta estera."
       },
       "frequency": {
         "daily": "pubblicato ogni giorno lavorativo",

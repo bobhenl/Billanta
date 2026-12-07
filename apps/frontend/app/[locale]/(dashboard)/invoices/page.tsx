@@ -160,7 +160,8 @@ export default async function InvoicesPage(props: { searchParams: Promise<Filter
     status: pick(STATUS_FILTERS, searchParams.status),
     q: searchParams.q?.trim().slice(0, 100) || undefined,
     payment_method: pick(PAYMENT_METHODS, searchParams.payment_method),
-    currency: pick(CURRENCIES, searchParams.currency),
+    // Any ISO code: a pack company bills in its own currency (SEK, CHF…), not only the common ones offered.
+    currency: /^[A-Z]{3}$/.test(searchParams.currency ?? '') ? searchParams.currency : undefined,
     date_field: pick(DATE_FIELDS, searchParams.date_field),
     from: ISO_DAY.test(searchParams.from ?? '') ? searchParams.from : undefined,
     to: ISO_DAY.test(searchParams.to ?? '') ? searchParams.to : undefined,
@@ -266,6 +267,8 @@ export default async function InvoicesPage(props: { searchParams: Promise<Filter
       </Banner>
     );
   }
+
+  const currencyOptions = [...new Set<string>([home, ...CURRENCIES, ...(filters.currency ? [filters.currency] : [])])];
 
   // Today's rates of the tax country, plus 0 and a rate picked from an older link.
   const vatRateOptions = [...new Set([0, ...vatRatesOn(await fetchTaxCountry(), new Date().toISOString().slice(0, 10)), ...(filters.vat_rate ? [Number(filters.vat_rate)] : [])])]
@@ -609,7 +612,7 @@ export default async function InvoicesPage(props: { searchParams: Promise<Filter
           <FilterField label={tDoc('filters.currency')}>
             <select name="currency" defaultValue={filters.currency ?? ''} className={field}>
               <option value="">{tDoc('filters.any')}</option>
-              {CURRENCIES.map((c) => (
+              {currencyOptions.map((c) => (
                 <option key={c} value={c}>
                   {c}
                 </option>

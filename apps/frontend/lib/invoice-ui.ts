@@ -26,7 +26,8 @@ const OFFICIAL_MODE_SOURCES = {
   hmrc_monthly: 'hmrc',
   rba_daily: 'rba',
   boc_daily: 'bank-of-canada',
-  ustreasury_quarterly: 'us-treasury'
+  ustreasury_quarterly: 'us-treasury',
+  estv_daily: 'estv'
 } as const;
 type OfficialMode = keyof typeof OFFICIAL_MODE_SOURCES;
 
