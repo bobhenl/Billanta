@@ -4572,7 +4572,7 @@
     }
   },
   "legal": {
-    "updated": "Effective from: 27 November 2026",
+    "updated": "Effective from: 7 December 2026",
     "operator": "Tom Vejmelka, company ID (IČO) 17319790, registered office Příkop 843/4, 602 00 Brno, Czech Republic, a sole trader registered in the Czech Trade Register, email hello@billanta.com",
     "toc": "Contents",
     "related": "Related documents",
@@ -4615,7 +4615,7 @@
             "The service is provided as is and as available. The operator does not guarantee uninterrupted or error-free availability, agrees no service level (SLA), and does not warrant that the service is fit for any particular purpose of the user.",
             "The service may be interrupted for maintenance, updates, supplier outages (hosting, banks, business registers, AI providers, e-mail) or other reasons. An outage, delay or loss of a feature gives no right to a discount or to damages unless the operator expressly states otherwise.",
             "Unavailability caused by force majeure, internet, power or supplier outages, third-party attacks or planned maintenance is not a breach of the agreement. The operator performs maintenance outside business hours where possible and announces longer planned outages in advance in the app or by e-mail.",
-            "This section does not exclude liability that cannot be excluded under section 10.",
+            "Nothing in this section excludes rights or liability that cannot be excluded by law, see section 10.",
             "The user should regularly download or back up their documents (PDF, ISDOC, exports, backups to their own storage). Billanta does not replace the statutory archiving of accounting records, which is the user's obligation."
           ]
         },
@@ -4623,14 +4623,17 @@
           "title": "No tax, accounting or legal advice",
           "body": [
             "Billanta is a tool for creating documents. Hints, default VAT rates, reverse-charge wording, pre-filled tax forms and any other content in the app are for information only and are not tax, accounting or legal advice.",
-            "The same applies to the calculators, guides and tax and insurance estimates on the website and in the app, and to the files they produce. Results are rough estimates with no warranty, do not take every circumstance of the user into account and must be checked before use. To the extent the law allows, the operator is not liable for loss arising from decisions based on them."
+            "The same applies to the calculators, guides and tax and insurance estimates on the website and in the app, and to the files they produce. Results are rough estimates with no warranty, do not take every circumstance of the user into account and must be checked before use. To the extent the law allows, the operator is not liable for loss arising from decisions based on them.",
+            "Billanta offers settings for several countries (VAT or sales tax rates, required invoice details, wording such as reverse charge notes, formats and tax deadlines). For countries other than the Czech Republic and Slovakia, the operator prepared these rules, rates and wording from public sources, without review by a local tax adviser or accountant. The user must check them against the rules of their country, alone or with a professional, before relying on them. Tax rules change, and the operator cannot guarantee that the settings for any country are always up to date."
           ]
         },
         {
           "title": "Responsibility for document content",
           "body": [
             "The user alone is responsible for the accuracy and completeness of every document they issue, send or export. This includes amounts, VAT rates and treatment, customer details, issue, supply and due dates, numbering series, and all particulars required by VAT and accounting law.",
-            "The same applies to exports for accounting software (ISDOC, UBL, Pohoda, Money S3, CSV), to figures for tax returns and VAT control statements, and to emails and reminders sent from the service. The user must check them before use."
+            "The same applies to exports for accounting software (ISDOC, UBL, Pohoda, Money S3, CSV), to figures for tax returns and VAT control statements, and to emails and reminders sent from the service. The user must check them before use.",
+            "Billanta does not file or submit any tax return, report or statement to any authority on the user’s behalf. This covers, for example, VAT returns, control statements and EC sales lists, Making Tax Digital (MTD) submissions in the UK, BAS in Australia, GST returns in Canada, New Zealand or Singapore, US sales tax returns and reports required by e-invoicing rules (such as InvoiceNow in Singapore). Where the service prepares a file for a return or for a national e-invoicing system (for example an XML file for the Czech or Slovak tax portal, KSeF in Poland, FatturaPA in Italy or e-Factura in Romania), the user checks it and submits it themselves. Tax deadline reminders and the tax calendar in the app are for information only. A missing or late reminder does not change the user’s deadline.",
+            "The only exception is a document the user sends themselves through a feature of the service, for example an e-invoice sent through the Peppol network, including to a public authority as a customer. The operator delivers it on the user’s instruction, through its Peppol service provider, to the recipient the user chose. If the rules of a country require invoice data to be reported to the tax authority as part of such sending, the user remains responsible for the content and for meeting those rules."
           ]
         },
         {
@@ -4642,7 +4645,7 @@
         {
           "title": "Data from registries, banks and other services",
           "body": [
-            "Company details are loaded from public registries (ARES, RPO, VIES) as they are recorded there. Exchange rates come from the Czech National Bank. Account transactions are fetched from the bank through an interface the user enabled (e.g. the Fio API). The operator does not warrant the accuracy, completeness or availability of these sources, nor that a payment is matched to the right invoice.",
+            "Company details are loaded from public registers as they are recorded there: in the Czech Republic and Slovakia from ARES and RPO, elsewhere from foreign business registers (for example Companies House in the UK or the Swiss UID register), the GLEIF database and the EU VIES system. Exchange rates come from official sources, such as the Czech National Bank, the European Central Bank and other central banks and tax authorities (for example the Swiss Federal Tax Administration, ESTV). Account transactions are fetched from the bank through an interface the user enabled (e.g. the Fio API). The operator does not warrant the accuracy, completeness or availability of these sources, nor that a payment is matched to the right invoice.",
             "Billanta never makes payments from the user's account. Bank connections are read-only.",
             "When the user connects the service to third-party platforms (Telegram, WhatsApp, a bank, Google Drive, a payment gateway, their own webhooks), their terms apply as well. The operator is not liable for changes to, restrictions of or discontinuation of those services, or for a connection stopping to work because of them."
           ]
@@ -4653,6 +4656,10 @@
             "To the extent permitted by law, the operator is not liable for indirect or consequential loss. This includes lost profit, loss of data or business, fines, penalties, late-payment interest and additional tax assessments, and loss caused by an outage or unavailability of the service, by suppliers' errors, or by document content under sections 7 to 9.",
             "The operator's total liability for all loss arising in connection with the service is limited to the amount the user actually paid the operator for the service in the 3 months before the event that caused the loss. For free use it is limited to CZK 500.",
             "The limitation does not apply to damage caused intentionally or by gross negligence, nor to harm to a person's natural rights (Section 2898 of the Czech Civil Code).",
+            "Nothing in these terms, including sections 2 and 5 and this section, excludes, restricts or modifies any right, guarantee or liability that cannot be excluded, restricted or modified under the law that applies to the user. The limits in this section apply only as far as that law allows.",
+            "Australia: the service may come with guarantees under the Australian Consumer Law that cannot be excluded, also for businesses. These terms do not exclude them. Where the law allows, the operator’s liability for failing to meet such a guarantee is limited, at the operator’s choice, to supplying the service again or paying the cost of having it supplied again.",
+            "New Zealand: the user acquires the service in trade, for the purposes of a business. The parties agree that the Consumer Guarantees Act 1993 does not apply (section 43 of that Act) and that this agreement is fair and reasonable.",
+            "United Kingdom: the exclusions and limits in these terms apply only as far as they are reasonable under the Unfair Contract Terms Act 1977. Nothing in these terms limits liability for death or personal injury caused by negligence, or for fraud.",
             "The user shall compensate the operator for damage and reasonable costs (including legal fees) arising from third-party claims relating to documents, messages or data the user uploaded to or sent from the service, or to a breach of section 4, except where the damage was caused by the operator.",
             "Claims for damages against the operator are subject to a one-year limitation period (Section 630 of the Czech Civil Code).",
             "The user declares that they have read and understood this section and expressly accept it. They consider the amount of the cap reasonable given the price of the service."
@@ -4681,6 +4688,9 @@
             "Data the user puts into the service belongs to the user, who can export it at any time. The operator processes the personal data of the user's customers as a processor under the Data Processing Agreement (DPA), which forms part of these terms.",
             "The user may close the account at any time. The operator may suspend or close an account for breach of these terms, abuse of the service or overdue payment under section 12, and will give notice by e-mail in advance except in urgent cases. After closure the data remain available for export for 30 days, then they are deleted (from backups within 90 days at the latest) unless the law requires otherwise.",
             "Before closing the account the user must export the documents they are required to archive (tax documents usually for 10 years). Once the export period has passed, the operator cannot restore them. Restoring data the user deleted themselves is not guaranteed.",
+            "Switching provider (EU Data Act). The user may switch to another provider or move their data to their own systems at any time (Regulation (EU) 2023/2854). An e-mail to the operator is enough. The notice period is at most 2 months, and the switch can start sooner if the user wishes.",
+            "After the notice period a transition period of 30 days follows. During it the service keeps working, the user can export all their data and the operator gives reasonable help with the move. The account is then closed and the data stay available for export for another 30 days, as set out above. The operator charges no fee for switching or for exporting data.",
+            "The user can export: documents as PDF, ISDOC and UBL (and XRechnung or ZUGFeRD where the service offers them), invoices and expenses as CSV, files for the Pohoda and Money S3 accounting software (on plans that include them), and a full backup of all the company’s data as an SQLite database or JSON file, available on every plan, as a download or to the user’s own storage. This covers all data the user and their team put into or created in the service, but not the operator’s internal data such as security logs.",
             "The operator may close a free account nobody has signed in to for more than 12 months, after an e-mail warning at least 30 days in advance."
           ]
         },
@@ -4704,7 +4714,7 @@
           "body": [
             "The contract is governed by the law of the Czech Republic, excluding conflict-of-law rules and the UN Convention on Contracts for the International Sale of Goods. Disputes are decided by the Czech courts with jurisdiction over the operator's registered office.",
             "The operator may assign the agreement to a successor taking over the operation of the service; the user consents to this in advance and will be notified.",
-            "The terms are issued in several languages. In case of conflict, the Czech version prevails.",
+            "The terms are issued in several languages. For users established in the Czech Republic or Slovakia, the Czech version prevails in case of conflict. For all other users, the English version is binding and the other language versions are translations for information only.",
             "If any provision is invalid, the rest remain in force."
           ]
         },
@@ -4747,7 +4757,7 @@
           "body": [
             "The controller of personal data of account users and website visitors is {operator}.",
             "For customer data that users put into the service (contacts, invoices), the user is the controller and Billanta is only a processor under the Data Processing Agreement (DPA).",
-            "For pupils in the classroom mode the school is the controller, see section 15."
+            "For pupils in the classroom mode the school is the controller, see section 16."
           ]
         },
         {
@@ -4780,7 +4790,7 @@
             "Google: sign-in with Google and backups to the user’s own Google Drive, only if the user turns them on.",
             "Telegram and Meta (WhatsApp): only if the user links their account to a chat app.",
             "Microsoft (Clarity): analytics on public pages (only with consent where it is required).",
-            "Beyond that, data goes only where the user sends it: their bank or PayPal through a connection they enabled (Fio, PSD2 via Enable Banking, PayPal), their own webhooks and backup storage, and emails to their customers. Lookups in public registries (ARES, RPO, VIES) contain only a company ID or VAT number.",
+            "Beyond that, data goes only where the user sends it: their bank or PayPal through a connection they enabled (Fio, PSD2 via Enable Banking, PayPal), their own webhooks and backup storage, and emails to their customers. Lookups in public registers (ARES, RPO, VIES and foreign registers such as Companies House or the Swiss UID register) contain only the company ID, VAT number or company name being searched for.",
             "The list of processors in this section is current as of the effective date shown above. We announce changes as set out in the Data Processing Agreement."
           ]
         },
@@ -4872,6 +4882,17 @@
             "Pupils join a class with only the class code and a nickname, without an email or password. We store the nickname, the content of the practice company with made-up data, the personal code for coming back (encrypted and as a hash) and technical data needed to run the service and prevent abuse. AI features are off and pupils’ pages have no analytics.",
             "A class’s practice companies are deleted 30 days after the class ends, and a pupil removed by the teacher at once. A simplified Classroom privacy notice is meant for pupils and parents. Requests about pupils’ data are handled by the school.",
             "Teachers’ data (name, email, school, subject) is processed by the operator as controller under this policy, to verify teachers and run their accounts."
+          ]
+        },
+        {
+          "title": "Users in the UK, Switzerland and other countries",
+          "body": [
+            "This policy applies to users and visitors from all countries. Where the law of your country gives you more rights, we respect them. Send all requests to hello@billanta.com.",
+            "United Kingdom: we also process your data under the UK GDPR and the Data Protection Act 2018. You have the rights listed in section 8 and can complain to the Information Commissioner’s Office (ICO, ico.org.uk). UK law also recognises Canada as providing adequate protection. Transfers to the USA rely on the UK Extension to the EU–US Data Privacy Framework where the recipient is certified, and otherwise on standard contractual clauses with the UK Addendum.",
+            "Switzerland: the Swiss Federal Act on Data Protection (FADP) applies as well. You can complain to the Federal Data Protection and Information Commissioner (FDPIC, edoeb.admin.ch). Data goes to Canada and the USA (sections 4 and 5). Switzerland recognises Canada as providing adequate protection. Transfers to the USA rely on the Swiss–US Data Privacy Framework where the recipient is certified, and otherwise on standard contractual clauses adapted for Swiss law. In Liechtenstein the GDPR applies directly and the supervisory authority is the Datenschutzstelle Liechtenstein (datenschutzstelle.li).",
+            "New Zealand: the Privacy Act 2020 applies as well. If a privacy breach happens that has caused or is likely to cause serious harm, we notify the Privacy Commissioner and the people affected as soon as practicable. You can complain to the Privacy Commissioner (privacy.org.nz).",
+            "Canada: we handle your personal information in line with PIPEDA. The person accountable for compliance is the operator named in section 1, reachable at hello@billanta.com. We report breaches that create a real risk of significant harm to the Privacy Commissioner of Canada and notify the people affected. You can complain to the Office of the Privacy Commissioner of Canada (priv.gc.ca).",
+            "Singapore: our data protection contact under the Personal Data Protection Act 2012 (PDPA) is the operator named in section 1, reachable at hello@billanta.com. You can also contact the Personal Data Protection Commission (pdpc.gov.sg)."
           ]
         }
       ]
