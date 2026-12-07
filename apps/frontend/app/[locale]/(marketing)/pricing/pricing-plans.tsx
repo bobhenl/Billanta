@@ -211,7 +211,7 @@ export function PricingPlans({
         {plans.map((plan) => {
           const text = copy[plan.key];
           if (!text) return null;
-          const price = planPrice(plan, currency);
+          const price = planPrice(plan, currency, c.eurTier);
           const shown = yearly ? price.yearly : price.monthly;
           const free = price.monthly === 0;
           return (

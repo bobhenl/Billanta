@@ -148,20 +148,89 @@ export function cardCurrencyOf(raw: string | null | undefined): CardCurrency | n
 
 export const isExtraPlanCurrency = (currency: string): currency is ExtraPlanCurrency => (EXTRA_PLAN_CURRENCIES as readonly string[]).includes(currency);
 
-/** Per-month card prices of every offered currency, the shape of PLAN_PRICES_MINOR (the billing panel picks from its keys). */
-export function cardPricesMinor(env: NodeJS.ProcessEnv = process.env): Record<PaidPlan, Partial<Record<CardCurrency, { monthly: number; yearly: number }>>> {
+/**
+ * The richer euro countries pay a higher euro price than Slovakia and the
+ * rest of the euro area, where the base list stays. Behind
+ * PLAN_EUR_HIGH_TIER=1 rather than PLAN_EXTRA_CURRENCIES, because that one
+ * is already on in production and a price rise for eight markets should go
+ * live on its own decision. The flag is read at run time on both sides (the
+ * frontend in lib/pricing-caps.ts), so no rebuild is needed to flip it.
+ * apps/frontend/lib/plan-currencies.ts mirrors the list and the prices;
+ * plan-currencies.spec.ts keeps them equal.
+ */
+export const EUR_HIGH_TIER_COUNTRIES = ["DE", "AT", "NL", "BE", "LU", "IE", "FI", "FR"] as const;
+
+/** Per-month EUR card prices for EUR_HIGH_TIER_COUNTRIES, minor units, the shape of PLAN_PRICES_MINOR's EUR column. */
+export const EUR_HIGH_TIER_PRICES_MINOR: Record<PaidPlan, { monthly: number; yearly: number }> = {
+  start: { monthly: 749, yearly: 599 },
+  plus: { monthly: 1399, yearly: 1149 },
+  business: { monthly: 2799, yearly: 2299 },
+};
+
+/** Which EUR price list a card subscription uses. The other currencies have one list each. */
+export type EurPriceTier = "base" | "high";
+
+export const eurHighTierEnabled = (env: NodeJS.ProcessEnv = process.env): boolean => env.PLAN_EUR_HIGH_TIER === "1";
+
+/** The EUR list a company in `country` gets at checkout today: "high" in EUR_HIGH_TIER_COUNTRIES while the flag is on. */
+export function eurPriceTierFor(country: string | null | undefined, env: NodeJS.ProcessEnv = process.env): EurPriceTier {
+  const code = (country ?? "").trim().toUpperCase();
+  return eurHighTierEnabled(env) && (EUR_HIGH_TIER_COUNTRIES as readonly string[]).includes(code) ? "high" : "base";
+}
+
+/**
+ * The tier a running subscription was sold at, from the metadata Checkout
+ * put on it. One without it predates the tier and stays on the base list,
+ * across an interval change too, whatever the flag or the country says now.
+ */
+export function subscriptionEurTier(metadata: Record<string, string> | null | undefined): EurPriceTier {
+  return metadata?.priceTier === "high" ? "high" : "base";
+}
+
+/**
+ * `raw` as a currency the company may start a card subscription in. A
+ * company on the higher euro list buys in euro only, so it cannot step
+ * around the list by sending CZK or PLN; everyone else as offeredCardCurrency.
+ */
+export function offeredCheckoutCurrency(
+  raw: string | null | undefined,
+  country: string | null | undefined,
+  env: NodeJS.ProcessEnv = process.env,
+): CardCurrency | null {
+  const currency = offeredCardCurrency(raw, env);
+  if (currency && currency !== "EUR" && eurPriceTierFor(country, env) === "high") return null;
+  return currency;
+}
+
+/**
+ * Per-month card prices of every offered currency, the shape of
+ * PLAN_PRICES_MINOR (the billing panel picks from its keys). On the higher
+ * euro list it is EUR only, at those prices, as offeredCheckoutCurrency allows.
+ */
+export function cardPricesMinor(
+  env: NodeJS.ProcessEnv = process.env,
+  tier: EurPriceTier = "base",
+): Record<PaidPlan, Partial<Record<CardCurrency, { monthly: number; yearly: number }>>> {
+  if (tier === "high") return { start: { EUR: EUR_HIGH_TIER_PRICES_MINOR.start }, plus: { EUR: EUR_HIGH_TIER_PRICES_MINOR.plus }, business: { EUR: EUR_HIGH_TIER_PRICES_MINOR.business } };
   const extras = offeredPlanCurrencies(env).filter(isExtraPlanCurrency);
   const row = (plan: PaidPlan) => ({ ...PLAN_PRICES_MINOR[plan], ...Object.fromEntries(extras.map((c) => [c, PROPOSED_PLAN_PRICES_MINOR[plan][c]])) });
   return { start: row("start"), plus: row("plus"), business: row("business") };
 }
 
+/** Per-month card price of one plan in one currency on the given euro list. */
+export function cardPlanPriceMinor(plan: PaidPlan, currency: CardCurrency, tier: EurPriceTier = "base"): { monthly: number; yearly: number } {
+  if (currency === "EUR" && tier === "high") return EUR_HIGH_TIER_PRICES_MINOR[plan];
+  return isExtraPlanCurrency(currency) ? PROPOSED_PLAN_PRICES_MINOR[plan][currency] : PLAN_PRICES_MINOR[plan][currency];
+}
+
 /**
- * What one card period costs: periodPriceMinor for CZK and EUR, the proposed
- * table for an extra currency. Checkout and the interval switch send it as
- * inline price_data, so Stripe needs no Price objects per currency.
+ * What one card period costs: periodPriceMinor for CZK and EUR, the higher
+ * euro list for `tier` "high", the proposed table for an extra currency.
+ * Checkout and the interval switch send it as inline price_data, so Stripe
+ * needs no Price objects per currency or tier.
  */
-export function cardPeriodPriceMinor(plan: PaidPlan, currency: CardCurrency, interval: "month" | "year"): number {
-  if (!isExtraPlanCurrency(currency)) return periodPriceMinor(plan, currency, interval);
-  const p = PROPOSED_PLAN_PRICES_MINOR[plan][currency];
+export function cardPeriodPriceMinor(plan: PaidPlan, currency: CardCurrency, interval: "month" | "year", tier: EurPriceTier = "base"): number {
+  if (!isExtraPlanCurrency(currency) && !(currency === "EUR" && tier === "high")) return periodPriceMinor(plan, currency, interval);
+  const p = cardPlanPriceMinor(plan, currency, tier);
   return interval === "year" ? p.yearly * 12 : p.monthly;
 }

@@ -6,6 +6,7 @@ import { GLOSSARY } from '@/lib/glossary';
 import { glossaryText } from '@/lib/glossary-content';
 import { DOCUMENT_LANGUAGES } from '@faktur/cz-compliance';
 import { addonFaqParams, BANK_TRANSFER_SURCHARGE_PERCENT, COMPARISON, formatPlanPrice, PLANS, type PlanCurrency } from '@/lib/plans';
+import { EUR_HIGH_TIER_COUNTRIES, EUR_HIGH_TIER_PRICES, eurPriceTier } from '@/lib/plan-currencies';
 import { pricingCaps } from '@/lib/pricing-caps';
 import { compareRowApplies, planLines } from '@/lib/pricing-country';
 import { CALCULATORS, GUIDES, GUIDES_HUB_LOCALES } from '@/lib/public-tools';
@@ -53,6 +54,18 @@ function price(currency: PlanCurrency, value: number) {
 // /pricing itself switches them per country.
 const CZ_CAPS = pricingCaps('CZ');
 
+/** The higher euro list, while it is on (PLAN_EUR_HIGH_TIER, read at request time like checkout), so the euro prices above are not read as everyone's. */
+function highEuroLine(): string[] {
+  const countries = [...EUR_HIGH_TIER_COUNTRIES];
+  if (eurPriceTier(countries[0]!, process.env.PLAN_EUR_HIGH_TIER) !== 'high') return [];
+  const plans = en.pricing.plans as Record<string, { name: string }>;
+  const list = (['start', 'plus', 'business'] as const)
+    .map((k) => `${plans[k]!.name} ${price('EUR', EUR_HIGH_TIER_PRICES[k].yearly)} (${price('EUR', EUR_HIGH_TIER_PRICES[k].monthly)} billed monthly)`)
+    .join(', ');
+  const names = countries.map((c) => countryName(c, 'en'));
+  return [`- Companies in ${names.slice(0, -1).join(', ')} and ${names[names.length - 1]} pay a higher euro price, a month billed yearly: ${list}.`];
+}
+
 function pricingLines(): string[] {
   const plans = en.pricing.plans as Record<string, { name: string; tagline: string; features: Record<string, string> }>;
   return [
@@ -64,6 +77,7 @@ function pricingLines(): string[] {
           : `${price('CZK', p.price.CZK.yearly)} / ${price('EUR', p.price.EUR.yearly)} a month billed yearly, ${price('CZK', p.price.CZK.monthly)} / ${price('EUR', p.price.EUR.monthly)} billed monthly`;
       return `- ${copy.name} (${copy.tagline}): ${cost}. ${planLines(p.key, CZ_CAPS).map((id) => copy.features[id]).filter(Boolean).join('; ')}.`;
     }),
+    ...highEuroLine(),
     '',
     `Prices exclude VAT. Card subscriptions can be cancelled any time. Paying by bank transfer against a proforma costs ${BANK_TRANSFER_SURCHARGE_PERCENT} % more and is in CZK only. The plan lines above are for a Czech company; elsewhere the Czech and Slovak tax tools are left out and the country's own tax calendar and e-invoice formats are listed instead. ${en.pricing.limitsNote} ${en.pricing.aiCreditNote}`
   ];

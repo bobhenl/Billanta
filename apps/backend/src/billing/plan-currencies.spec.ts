@@ -2,7 +2,12 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import {
+  EUR_HIGH_TIER_COUNTRIES,
+  EUR_HIGH_TIER_PRICES_MINOR,
   EXTRA_PLAN_CURRENCIES,
+  eurPriceTierFor,
+  offeredCheckoutCurrency,
+  subscriptionEurTier,
   PROPOSED_PLAN_PRICES_MINOR,
   cardPeriodPriceMinor,
   cardPricesMinor,
@@ -12,7 +17,86 @@ import {
   cardCurrencyOf,
   offeredPlanCurrencies,
 } from "./plan-currencies";
-import { PAID_PLANS, periodPriceMinor } from "./plans";
+import { PAID_PLANS, PLAN_PRICES_MINOR, periodPriceMinor } from "./plans";
+
+const ON = { PLAN_EUR_HIGH_TIER: "1" };
+
+describe("higher euro list", () => {
+  it("covers the eight richer euro countries and nobody else", () => {
+    expect([...EUR_HIGH_TIER_COUNTRIES].sort()).toEqual(["AT", "BE", "DE", "FI", "FR", "IE", "LU", "NL"]);
+    for (const c of EUR_HIGH_TIER_COUNTRIES) expect(eurPriceTierFor(c, ON), c).toBe("high");
+    for (const c of ["SK", "CZ", "IT", "ES", "PT", "GR", "EE", "LV", "LT", "CY", "MT", "SI", "HR", "GB", "", null]) {
+      expect(eurPriceTierFor(c, ON), String(c)).toBe("base");
+    }
+    expect(eurPriceTierFor("de", ON)).toBe("high");
+  });
+
+  it("is off unless PLAN_EUR_HIGH_TIER=1", () => {
+    expect(eurPriceTierFor("DE", {})).toBe("base");
+    expect(eurPriceTierFor("DE", { PLAN_EUR_HIGH_TIER: "true" })).toBe("base");
+    expect(eurPriceTierFor("DE", { PLAN_EXTRA_CURRENCIES: "1" })).toBe("base");
+  });
+
+  it("prices Plus monthly at 13.99 € in Germany and 11.99 € in Slovakia and Italy", () => {
+    expect(cardPeriodPriceMinor("plus", "EUR", "month", eurPriceTierFor("DE", ON))).toBe(1399);
+    expect(cardPeriodPriceMinor("plus", "EUR", "month", eurPriceTierFor("SK", ON))).toBe(1199);
+    expect(cardPeriodPriceMinor("plus", "EUR", "month", eurPriceTierFor("IT", ON))).toBe(1199);
+    expect(cardPeriodPriceMinor("business", "EUR", "year", "high")).toBe(2299 * 12);
+    expect(cardPeriodPriceMinor("start", "EUR", "year", "high")).toBe(599 * 12);
+    // The tier is a euro thing: koruna and the extra currencies ignore it.
+    expect(cardPeriodPriceMinor("plus", "CZK", "month", "high")).toBe(28900);
+    expect(cardPeriodPriceMinor("plus", "PLN", "month", "high")).toBe(4999);
+  });
+
+  it("sits above the base euro list, keeps the yearly discount and the ladder", () => {
+    expect(EUR_HIGH_TIER_PRICES_MINOR).toEqual({
+      start: { monthly: 749, yearly: 599 },
+      plus: { monthly: 1399, yearly: 1149 },
+      business: { monthly: 2799, yearly: 2299 },
+    });
+    for (const plan of PAID_PLANS) {
+      const p = EUR_HIGH_TIER_PRICES_MINOR[plan];
+      expect(p.monthly).toBeGreaterThan(PLAN_PRICES_MINOR[plan].EUR.monthly);
+      expect(p.yearly).toBeGreaterThan(PLAN_PRICES_MINOR[plan].EUR.yearly);
+      expect(p.yearly).toBeLessThan(p.monthly);
+    }
+    expect(EUR_HIGH_TIER_PRICES_MINOR.start.monthly).toBeLessThan(EUR_HIGH_TIER_PRICES_MINOR.plus.monthly);
+    expect(EUR_HIGH_TIER_PRICES_MINOR.plus.monthly).toBeLessThan(EUR_HIGH_TIER_PRICES_MINOR.business.monthly);
+  });
+
+  it("lets a company on the higher list check out in euro only", () => {
+    const both = { ...ON, PLAN_EXTRA_CURRENCIES: "1" };
+    expect(offeredCheckoutCurrency("eur", "DE", both)).toBe("EUR");
+    expect(offeredCheckoutCurrency("czk", "DE", both)).toBeNull();
+    expect(offeredCheckoutCurrency("pln", "FR", both)).toBeNull();
+    expect(offeredCheckoutCurrency("czk", "SK", both)).toBe("CZK");
+    expect(offeredCheckoutCurrency("czk", "DE", { PLAN_EXTRA_CURRENCIES: "1" })).toBe("CZK");
+  });
+
+  it("lists the higher euro prices alone for that list, the full table otherwise", () => {
+    expect(cardPricesMinor({ PLAN_EXTRA_CURRENCIES: "1" }, "high").plus).toEqual({ EUR: { monthly: 1399, yearly: 1149 } });
+    expect(cardPricesMinor({}, "base").plus).toEqual(PLAN_PRICES_MINOR.plus);
+  });
+
+  it("keeps a subscription sold before the list on the base prices", () => {
+    expect(subscriptionEurTier({ plan: "plus", priceTier: "high" })).toBe("high");
+    expect(subscriptionEurTier({ plan: "plus" })).toBe("base");
+    expect(subscriptionEurTier(null)).toBe("base");
+  });
+
+  // apps/frontend/lib/plan-currencies.ts is what /pricing shows a German company.
+  it("matches the frontend copy", () => {
+    const src = readFileSync(join(__dirname, "../../../frontend/lib/plan-currencies.ts"), "utf8");
+    const prices = /export const EUR_HIGH_TIER_PRICES\b[^=]*=\s*(\{[\s\S]*?\n\})/.exec(src);
+    const countries = /export const EUR_HIGH_TIER_COUNTRIES\s*=\s*(\[[^\]]*\])/.exec(src);
+    if (!prices || !countries) throw new Error("EUR_HIGH_TIER_PRICES or EUR_HIGH_TIER_COUNTRIES not found in apps/frontend/lib/plan-currencies.ts");
+    const front = new Function(`return ${prices[1]}`)() as Record<string, { monthly: number; yearly: number }>;
+    const toMinor = Object.fromEntries(Object.entries(front).map(([plan, p]) => [plan, { monthly: Math.round(p.monthly * 100), yearly: Math.round(p.yearly * 100) }]));
+    expect(toMinor).toEqual(EUR_HIGH_TIER_PRICES_MINOR);
+    expect(new Function(`return ${countries[1]}`)()).toEqual([...EUR_HIGH_TIER_COUNTRIES]);
+    expect(/flag === '1' && \(EUR_HIGH_TIER_COUNTRIES as readonly string\[\]\)\.includes/.test(src)).toBe(true);
+  });
+});
 
 describe("proposed prices in more currencies", () => {
   it("follow the EUR price in CEE and sit 1.1–1.8× above it in richer markets", () => {

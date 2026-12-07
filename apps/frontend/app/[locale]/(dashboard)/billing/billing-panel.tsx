@@ -82,7 +82,11 @@ export function BillingPanel({ status, locale, readOnly }: { status: BillingStat
   const t = useTranslations('billing');
   const format = useFormatter();
   const [interval, setInterval] = useState<Interval>('year');
-  const [currency, setCurrency] = useState<Currency>(locale === 'cs' ? 'CZK' : 'EUR');
+  // A company on the higher euro list is offered euro only, so koruna may be missing even in Czech.
+  const [currency, setCurrency] = useState<Currency>(() => {
+    const wanted = locale === 'cs' ? 'CZK' : 'EUR';
+    return wanted in status.prices.plus ? wanted : (Object.keys(status.prices.plus)[0] ?? 'EUR');
+  });
   const [pending, startTransition] = useTransition();
   const [busy, setBusy] = useState<string | null>(null);
 
@@ -100,7 +104,8 @@ export function BillingPanel({ status, locale, readOnly }: { status: BillingStat
   const subInterval = sub?.interval ?? status.subscriptionInterval;
   const otherInterval: Interval | null = subInterval === 'month' ? 'year' : subInterval === 'year' ? 'month' : null;
   const subCurrency: Currency = sub?.currency ?? 'CZK';
-  const subPrice = subPlan ? status.prices[subPlan][subCurrency] : undefined;
+  // The list the subscription was sold at (the backend reads it from Stripe); status.prices is today's list for new checkouts.
+  const subPrice = sub?.planPrices ?? (subPlan ? status.prices[subPlan][subCurrency] : undefined);
   const switchPrice = subPrice && otherInterval ? money(otherInterval === 'year' ? subPrice.yearly : subPrice.monthly, subCurrency) : '';
   const currencies = Object.keys(status.prices.plus);
 

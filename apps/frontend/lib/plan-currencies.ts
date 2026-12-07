@@ -61,6 +61,32 @@ export const PROPOSED_PLAN_PRICES = {
   }
 } as const satisfies Record<Exclude<PlanKey, 'free'>, Record<ExtraPlanCurrency, { monthly: number; yearly: number }>>;
 
+/**
+ * The richer euro countries pay a higher euro price than Slovakia and the
+ * rest of the euro area. Mirrors EUR_HIGH_TIER_COUNTRIES and
+ * EUR_HIGH_TIER_PRICES_MINOR in apps/backend/src/billing/plan-currencies.ts
+ * (a backend spec checks), which bills it. Per month without VAT in whole
+ * units, same shape as PLANS[].price.EUR.
+ */
+export const EUR_HIGH_TIER_COUNTRIES = ['DE', 'AT', 'NL', 'BE', 'LU', 'IE', 'FI', 'FR'];
+
+export const EUR_HIGH_TIER_PRICES = {
+  start: { monthly: 7.49, yearly: 5.99 },
+  plus: { monthly: 13.99, yearly: 11.49 },
+  business: { monthly: 27.99, yearly: 22.99 }
+} as const satisfies Record<Exclude<PlanKey, 'free'>, { monthly: number; yearly: number }>;
+
+export type EurPriceTier = 'base' | 'high';
+
+/**
+ * The euro list of a company in `country`. `flag` is PLAN_EUR_HIGH_TIER,
+ * read at run time on the server (lib/pricing-caps.ts), the same variable
+ * the backend reads, so both switch together without a rebuild.
+ */
+export function eurPriceTier(country: string, flag: string | undefined): EurPriceTier {
+  return flag === '1' && (EUR_HIGH_TIER_COUNTRIES as readonly string[]).includes(country.toUpperCase()) ? 'high' : 'base';
+}
+
 /** CZK and EUR only, unless the build switched the proposal on. */
 export function pricingCurrencies(flag: string | undefined = process.env.NEXT_PUBLIC_PLAN_EXTRA_CURRENCIES): (PlanCurrency | ExtraPlanCurrency)[] {
   return flag === '1' ? ['CZK', 'EUR', ...EXTRA_PLAN_CURRENCIES] : ['CZK', 'EUR'];

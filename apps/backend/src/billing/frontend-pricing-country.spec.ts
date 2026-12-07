@@ -1,16 +1,17 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { beforeAll, describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
+import { cardPeriodPriceMinor, eurPriceTierFor } from "./plan-currencies";
 
 // /pricing per country (apps/frontend/lib/pricing-country.ts and
 // pricing-caps.ts). apps/frontend has no test runner of its own, so the
 // rules are checked here, against the real country packs and messages.
-type Caps = { legacy: boolean; home: string; paidOnSale: boolean; returnForm: string | null; xrechnung: boolean };
+type Caps = { legacy: boolean; home: string; eurTier: string; paidOnSale: boolean; returnForm: string | null; xrechnung: boolean };
 type Country = {
   chargeCurrencyFor: (home: string, flag?: string) => string;
   currencyOptions: (home: string, flag?: string) => string[];
   planLines: (plan: string, caps: Caps) => string[];
-  planPrice: (plan: { key: string; price: Record<string, { monthly: number; yearly: number }> }, currency: string) => { monthly: number; yearly: number };
+  planPrice: (plan: { key: string; price: Record<string, { monthly: number; yearly: number }> }, currency: string, eurTier?: string) => { monthly: number; yearly: number };
   compareRowApplies: (row: string, caps: Caps) => boolean;
   addonApplies: (key: string, caps: Caps) => boolean;
   standardsOf: (caps: Caps) => string[];
@@ -61,6 +62,41 @@ describe("frontend /pricing per country", () => {
     expect(c.planPrice(plus, "EUR")).toEqual(plus.price.EUR);
     expect(c.planPrice(plus, "GBP")).toEqual({ monthly: 14.99, yearly: 12.49 });
     expect(c.planPrice(free, "AUD")).toEqual({ monthly: 0, yearly: 0 });
+  });
+
+  it("prices the richer euro countries from the higher euro list, only with PLAN_EUR_HIGH_TIER=1, as the backend bills them", () => {
+    const plus = plans.PLANS.find((p) => p.key === "plus")!;
+    const free = plans.PLANS.find((p) => p.key === "free")!;
+    const eurPlus = (country: string) => {
+      const k = caps(country);
+      return c.planPrice(plus, c.chargeCurrencyFor(k.home, "1"), k.eurTier);
+    };
+    vi.stubEnv("PLAN_EUR_HIGH_TIER", "1");
+    try {
+      expect(eurPlus("DE")).toEqual({ monthly: 13.99, yearly: 11.49 });
+      for (const country of ["AT", "NL", "BE", "LU", "IE", "FI", "FR"]) expect(caps(country).eurTier, country).toBe("high");
+      expect(eurPlus("SK")).toEqual({ monthly: 11.99, yearly: 9.99 });
+      expect(eurPlus("IT")).toEqual({ monthly: 11.99, yearly: 9.99 });
+      for (const country of ["SK", "IT", "ES", "PT", "GR", "EE", "LV", "LT", "CY", "MT", "SI", "HR", "CZ", "GB"]) expect(caps(country).eurTier, country).toBe("base");
+      // The tier is a euro thing: Free stays free, koruna and pounds ignore it.
+      expect(c.planPrice(free, "EUR", "high")).toEqual({ monthly: 0, yearly: 0 });
+      expect(c.planPrice(plus, "CZK", "high")).toEqual(plus.price.CZK);
+      expect(c.planPrice(plus, "GBP", "high")).toEqual({ monthly: 14.99, yearly: 12.49 });
+      // The same number the backend charges at checkout.
+      for (const plan of ["start", "plus", "business"] as const) {
+        const p = c.planPrice(plans.PLANS.find((x) => x.key === plan)!, "EUR", caps("DE").eurTier);
+        expect(Math.round(p.monthly * 100), plan).toBe(cardPeriodPriceMinor(plan, "EUR", "month", eurPriceTierFor("DE", { PLAN_EUR_HIGH_TIER: "1" })));
+        expect(Math.round(p.yearly * 100 * 12), plan).toBe(cardPeriodPriceMinor(plan, "EUR", "year", eurPriceTierFor("DE", { PLAN_EUR_HIGH_TIER: "1" })));
+      }
+    } finally {
+      vi.unstubAllEnvs();
+    }
+    vi.stubEnv("PLAN_EUR_HIGH_TIER", "");
+    try {
+      expect(eurPlus("DE")).toEqual({ monthly: 11.99, yearly: 9.99 });
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 
   it("keeps the Czech and Slovak lines to CZ and SK and gives a pack its own", () => {
