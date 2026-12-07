@@ -1,0 +1,155 @@
+import { describe, expect, it } from "vitest";
+import { aiCountryContext, aiDraftCurrencies, aiDraftDocumentFields, aiDraftReverseCharge, isAllowedAiRate } from "./ai-country-context";
+import { applyPackRules, packContextLine, packSuggestionSchema, packSystemPrompt } from "./ai-pack-prompt";
+
+const DAY = "2026-12-07";
+const payer = (country: string, extra: Record<string, unknown> = {}) => ({ country, vatStatus: "payer", dicVatPayer: true, ...extra });
+
+describe("aiCountryContext", () => {
+  it("keeps a Czech company on the old rules: CZK first, the old currency set, 21/12/0, ARES", () => {
+    const ctx = aiCountryContext(payer("CZ"), DAY);
+    expect(ctx).toMatchObject({ country: "CZ", legacy: true, homeCurrency: "CZK", documentLanguage: "cs", buyerLookup: "ares", vatPayer: true, decimalSeparator: "," });
+    expect(ctx.currencies).toEqual(["CZK", "EUR", "USD", "GBP", "PLN"]);
+    expect(ctx.vatRates.map((r) => r.rate)).toEqual([21, 12, 0]);
+    expect(ctx.inputLanguages).toEqual(["cs", "sk", "en"]);
+  });
+
+  it("gives a German company EUR, German input, 19/7/0, comma decimals and VIES", () => {
+    const ctx = aiCountryContext(payer("DE"), DAY);
+    expect(ctx).toMatchObject({ legacy: false, homeCurrency: "EUR", documentLanguage: "de", numberLocale: "de-DE", decimalSeparator: ",", groupSeparator: ".", dateOrder: "DMY", euVat: true, domesticReverseCharge: true, buyerLookup: "registry" });
+    expect(ctx.currencies[0]).toBe("EUR");
+    expect(ctx.currencies).toEqual(["EUR", "USD", "GBP", "CZK", "PLN"]);
+    expect(ctx.inputLanguages[0]).toBe("de");
+    expect(ctx.vatRates).toEqual([
+      { rate: 19, kind: "standard" },
+      { rate: 7, kind: "reduced" },
+      { rate: 0, kind: "zero" },
+    ]);
+    expect(ctx.taxIdKinds.map((t) => t.kind)).toEqual(expect.arrayContaining(["vat", "company"]));
+  });
+
+  it("gives a British company GBP, 20/5/0, point decimals and no EU VAT", () => {
+    const ctx = aiCountryContext(payer("GB"), DAY);
+    expect(ctx).toMatchObject({ homeCurrency: "GBP", documentLanguage: "en", decimalSeparator: ".", groupSeparator: ",", dateOrder: "DMY", euVat: false });
+    expect(ctx.currencies).toEqual(["GBP", "EUR", "USD", "CZK", "PLN"]);
+    expect(ctx.vatRates.map((r) => r.rate)).toEqual([20, 5, 0]);
+  });
+
+  it("leaves a US company's sales tax open and reads dates month first", () => {
+    const ctx = aiCountryContext(payer("US"), DAY);
+    expect(ctx).toMatchObject({ homeCurrency: "USD", taxKind: "sales_tax", openRates: true, dateOrder: "MDY", euVat: false });
+    expect(ctx.currencies[0]).toBe("USD");
+  });
+
+  it("gives a Swiss company CHF on top of the invoice currencies and the Swiss rates", () => {
+    const ctx = aiCountryContext(payer("CH"), DAY);
+    expect(ctx.homeCurrency).toBe("CHF");
+    expect(ctx.currencies).toEqual(["CHF", "EUR", "USD", "GBP", "CZK", "PLN"]);
+    expect(ctx.vatRates.map((r) => r.rate)).toEqual([8.1, 3.8, 2.6, 0]);
+    expect(ctx.inputLanguages).toEqual(["de", "fr", "it", "en"]);
+    expect(ctx.decimalSeparator).toBe(".");
+  });
+
+  it("reads a Swedish date year first", () => {
+    expect(aiCountryContext(payer("SE"), DAY).dateOrder).toBe("YMD");
+  });
+
+  it("takes vat_status over the legacy flag", () => {
+    expect(aiCountryContext({ country: "DE", vatStatus: "non_payer", dicVatPayer: true }, DAY).vatPayer).toBe(false);
+  });
+});
+
+describe("aiDraftCurrencies", () => {
+  it("puts the home currency first without duplicating it", () => {
+    expect(aiDraftCurrencies("EUR")).toEqual(["EUR", "USD", "GBP", "CZK", "PLN"]);
+    expect(aiDraftCurrencies("sek")).toEqual(["SEK", "EUR", "USD", "GBP", "CZK", "PLN"]);
+  });
+});
+
+describe("isAllowedAiRate", () => {
+  it("accepts only the pack's rates for a payer", () => {
+    const de = aiCountryContext(payer("DE"), DAY);
+    expect(isAllowedAiRate(de, 19)).toBe(true);
+    expect(isAllowedAiRate(de, 21)).toBe(false);
+    expect(isAllowedAiRate(de, null)).toBe(true);
+  });
+
+  it("drops every rate for a business that charges no VAT", () => {
+    expect(isAllowedAiRate(aiCountryContext({ country: "DE", vatStatus: "non_payer" }, DAY), 19)).toBe(false);
+  });
+
+  it("accepts a stated US sales-tax rate but not an impossible one", () => {
+    const us = aiCountryContext(payer("US"), DAY);
+    expect(isAllowedAiRate(us, 8.875)).toBe(true);
+    expect(isAllowedAiRate(us, 45)).toBe(false);
+    expect(isAllowedAiRate(us, -1)).toBe(false);
+  });
+});
+
+describe("applyPackRules", () => {
+  const item = (vat_rate: number | null) => ({ description: "x", quantity: 1, unit_price: 10, vat_rate });
+
+  it("nulls a rate the pack does not have and keeps the ones it has", () => {
+    const de = aiCountryContext(payer("DE"), DAY);
+    const out = applyPackRules({ items: [item(21), item(7)], currency: "EUR", reverse_charge: false }, de);
+    expect(out.items.map((i) => i.vat_rate)).toEqual([null, 7]);
+  });
+
+  it("falls back to the home currency and drops reverse charge for a non-payer", () => {
+    const ch = aiCountryContext({ country: "CH", vatStatus: "non_payer" }, DAY);
+    const out = applyPackRules({ items: [item(8.1)], currency: "JPY", reverse_charge: true }, ch);
+    expect(out).toMatchObject({ currency: "CHF", reverse_charge: false });
+    expect(out.items[0]!.vat_rate).toBeNull();
+  });
+});
+
+describe("pack prompt", () => {
+  it("no longer assumes Czech or Slovak for a German company", () => {
+    const prompt = packSystemPrompt(aiCountryContext(payer("DE"), DAY));
+    expect(prompt).not.toMatch(/Czech|Slovak|CZK|IČO/);
+    expect(prompt).toContain("Germany");
+    expect(prompt).toContain("German");
+    expect(prompt).toContain("19 % (standard), 7 % (reduced), 0 % (zero / exempt)");
+    expect(prompt).toContain("Default currency is EUR");
+    expect(prompt).toContain('decimal separator ","');
+  });
+
+  it("tells the model US sales tax is never guessed and dates are month first", () => {
+    const prompt = packSystemPrompt(aiCountryContext(payer("US"), DAY));
+    expect(prompt).toContain("depends on the state or province");
+    expect(prompt).toContain("M-D-Y");
+    expect(prompt).toContain("Default currency is USD");
+  });
+
+  it("states the non-payer rule in the context line", () => {
+    expect(packContextLine(aiCountryContext({ country: "GB", vatStatus: "non_payer" }, DAY), DAY)).toContain("NOT registered for VAT, so vat_rate must be null");
+  });
+
+  it("limits the currency to the company's list", () => {
+    const schema = packSuggestionSchema(aiCountryContext(payer("CH"), DAY));
+    const base = { customer: { ico: null, vat_id: null, country: null, name: null }, items: [], due_in_days: null, issue_date: null, reverse_charge: false };
+    expect(schema.safeParse({ ...base, currency: "CHF" }).success).toBe(true);
+    expect(schema.safeParse({ ...base, currency: "JPY" }).success).toBe(false);
+  });
+});
+
+describe("aiDraftReverseCharge / aiDraftDocumentFields", () => {
+  it("ticks reverse charge for a German payer billing an Austrian VAT ID", () => {
+    const de = aiCountryContext(payer("DE"), DAY);
+    expect(aiDraftReverseCharge(de, { vatStatus: "payer" }, { vatId: "ATU13585627" })).toBe(true);
+    expect(aiDraftReverseCharge(de, { vatStatus: "payer" }, { country: "AT", vatId: null })).toBe(false);
+    expect(aiDraftReverseCharge(de, { vatStatus: "non_payer" }, { vatId: "ATU13585627" })).toBe(false);
+  });
+
+  it("ticks a domestic reverse charge only when said and the pack has one", () => {
+    expect(aiDraftReverseCharge(aiCountryContext(payer("DE"), DAY), { vatStatus: "payer" }, { mentioned: true })).toBe(true);
+    expect(aiDraftReverseCharge(aiCountryContext(payer("DE"), DAY), { vatStatus: "payer" }, { mentioned: false })).toBe(false);
+    expect(aiDraftReverseCharge(aiCountryContext(payer("CH"), DAY), { vatStatus: "payer" }, { mentioned: true })).toBe(false);
+  });
+
+  it("sets the draft language for a pack country and leaves a Czech draft as it was", () => {
+    expect(aiDraftDocumentFields(payer("DE"), DAY, { vatId: "FR40303265045" })).toEqual({ language: "de", reverseCharge: true });
+    expect(aiDraftDocumentFields(payer("GB"), DAY, {})).toEqual({ language: "en", reverseCharge: false });
+    expect(aiDraftDocumentFields(payer("CZ"), DAY, { vatId: "DE136695976", mentioned: true })).toEqual({});
+  });
+});

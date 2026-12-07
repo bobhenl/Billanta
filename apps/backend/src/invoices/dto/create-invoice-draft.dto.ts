@@ -51,10 +51,18 @@ const lineItemSchema = z.object({
 
 const extractedInvoiceDataSchema = z.object({
   counterparty_name_raw: z.string().min(1),
+  // An 8-digit IČO for CZ/SK; a company outside them sends its own register
+  // number (HRB 12345, 00445790, CHE-123.456.788), so only the shape is checked.
   counterparty_ico: z
     .string()
-    .regex(/^\d{8}$/, "IČO must be 8 digits")
+    .trim()
+    .max(40)
+    .regex(/^[\p{L}\p{N}][\p{L}\p{N} ./-]*$/u, "invalid company ID")
     .nullish(),
+  counterparty_vat_id: z.string().trim().max(40).nullish(),
+  counterparty_country: z.string().regex(/^[A-Z]{2}$/).nullish(),
+  // The speaker said the customer accounts for the tax; the draft only pre-ticks it for review.
+  reverse_charge_mentioned: z.boolean().nullish(),
   line_items: z.array(lineItemSchema).default([]),
   // Missing = the company's home currency (CZK, EUR in SK, the pack's own), filled in by the service.
   currency: z.string().length(3).optional(),
@@ -68,6 +76,9 @@ const aresEnrichmentSchema = z.object({
   status: z.enum(["matched", "not_found", "ambiguous", "skipped_no_ico", "lookup_failed"]),
   matched_ico: z.string().nullish(),
   matched_legal_name: z.string().nullish(),
+  // From VIES or a foreign register (buyer-lookup); ARES answers leave them empty.
+  matched_vat_id: z.string().nullish(),
+  matched_country: z.string().nullish(),
   // Tri-state on purpose — null means "unknown/unverified", never asserted
   // as a confirmed `false` (blueprint §1 ARES/ADISREG gap, §6 step 7).
   is_vat_payer: z.boolean().nullish(),

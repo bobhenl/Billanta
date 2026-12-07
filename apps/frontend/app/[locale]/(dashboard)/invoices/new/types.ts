@@ -58,7 +58,8 @@ export interface ItemSuggestion {
 
 export interface SuggestionResult {
   suggestion: {
-    customer: { ico: string | null; name: string | null };
+    // vat_id and country come back for a company outside CZ / SK only.
+    customer: { ico: string | null; name: string | null; vat_id?: string | null; country?: string | null };
     items: { description: string; quantity: number; unit_price: number; vat_rate: number | null }[];
     currency: string;
     due_in_days: number | null;

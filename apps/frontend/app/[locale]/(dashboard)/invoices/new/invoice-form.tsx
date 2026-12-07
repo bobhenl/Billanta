@@ -664,11 +664,11 @@ export function InvoiceForm({
       chooseCustomer({ kind: 'contact', id: contact.id, contact });
     } else if (ares) {
       chooseCustomer({ kind: 'ares', ares });
-    } else if (suggestion.customer.ico || suggestion.customer.name) {
+    } else if (suggestion.customer.ico || suggestion.customer.vat_id || suggestion.customer.name) {
       // Not found anywhere: put what was said into the search box so the
       // person can pick or create the right company.
       setCustomer(null);
-      setCustomerQuery(suggestion.customer.ico ?? suggestion.customer.name ?? '');
+      setCustomerQuery(suggestion.customer.ico || suggestion.customer.vat_id || suggestion.customer.name || '');
     }
     if (suggestion.items.length > 0) {
       setRows(
@@ -1136,7 +1136,7 @@ export function InvoiceForm({
                       if (event.key === 'Enter' && (event.ctrlKey || event.metaKey) && aiText.trim()) runAi();
                     }}
                     rows={2}
-                    placeholder={t('ai.placeholder')}
+                    placeholder={legacySeller ? t('ai.placeholder') : t('ai.placeholderGeneric')}
                     className={area}
                   />
                   <div className="mt-2 flex flex-wrap items-center gap-3">
@@ -1165,7 +1165,8 @@ export function InvoiceForm({
                         }}
                       />
                     )}
-                    <InfoHint hint={t('ai.hint')} rowClassName="text-xs text-muted-foreground">
+                    {/* The CZ / SK hint names ARES and CZK; other countries get one without them. */}
+                    <InfoHint hint={legacySeller ? t('ai.hint') : t('ai.hintGeneric')} rowClassName="text-xs text-muted-foreground">
                       <span>{ai?.mode === 'own' ? t('ai.usingOwn') : t('ai.usingPlatform')}</span>
                     </InfoHint>
                   </div>

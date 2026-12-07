@@ -155,6 +155,49 @@ describe("AiService", () => {
     expect(request.messages[0].content).toContain("a VAT payer");
   });
 
+  it("keeps the original Czech prompt for a Czech company", async () => {
+    parseMock.mockResolvedValue({ stop_reason: "end_turn", parsed_output: SUGGESTION });
+    await new AiService(contacts).suggestInvoice(fakeDb([[{ ...TENANT, country: "CZ" }], []]).db as never, "t1", "faktura");
+    const request = parseMock.mock.calls[0]![0];
+    expect(request.system).toContain("Czech/Slovak invoicing app");
+    expect(request.system).toContain("Default currency is CZK");
+    expect(request.messages[0].content).toMatch(/^Today is \d{4}-\d{2}-\d{2}\. The issuing business is a VAT payer\./);
+  });
+
+  it("builds a German company's request from its pack and holds the answer to it", async () => {
+    parseMock.mockResolvedValue({
+      stop_reason: "end_turn",
+      parsed_output: {
+        customer: { ico: null, vat_id: "ATU13585627", country: "AT", name: "Muster GmbH" },
+        items: [
+          { description: "Beratung", quantity: 3, unit_price: 1234.5, vat_rate: 21 },
+          { description: "Bücher", quantity: 1, unit_price: 20, vat_rate: 7 },
+        ],
+        currency: "EUR",
+        due_in_days: 14,
+        issue_date: null,
+        reverse_charge: false,
+      },
+    });
+    const viesHit = { ico: "", dic: "ATU13585627", legalName: "Muster GmbH", isVatPayer: true, addressStreet: null, addressCity: "Wien", addressPostalCode: null, addressCountry: "AT", source: "VIES" };
+    const packContacts = { aresLookup: vi.fn(), lookupById: vi.fn(), registrySearch: vi.fn(async () => [viesHit]) } as unknown as ContactsService;
+    const de = { ...TENANT, country: "DE", vatStatus: "payer", defaultLocale: "de" };
+
+    const result = await new AiService(packContacts).suggestInvoice(fakeDb([[de], []]).db as never, "t1", "Rechnung an Muster GmbH, ATU13585627, 3 Stunden Beratung à 1.234,50");
+
+    const request = parseMock.mock.calls[0]![0];
+    expect(request.system).not.toMatch(/Czech|Slovak|CZK/);
+    expect(request.system).toContain("Germany");
+    expect(request.system).toContain("Default currency is EUR");
+    expect(request.messages[0].content).toContain("registered for Umsatzsteuer (USt.)");
+    // 21 % is not a German rate: left for the person.
+    expect(result.suggestion.items.map((i) => i.vat_rate)).toEqual([null, 7]);
+    expect(result.ares).toEqual(viesHit);
+    expect(packContacts.registrySearch).toHaveBeenCalledWith("ATU13585627", "EU", "fast");
+    expect(packContacts.aresLookup).not.toHaveBeenCalled();
+    expect(packContacts.lookupById).not.toHaveBeenCalled();
+  });
+
   it("uses the tenant's own decrypted key in own mode", async () => {
     const { encryptSecret } = await import("../backup-destinations/encryption.util");
     parseMock.mockResolvedValue({ stop_reason: "end_turn", parsed_output: { ...SUGGESTION, customer: { ico: null, name: null } } });

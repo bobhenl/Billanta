@@ -1,11 +1,13 @@
 import {
   BadRequestException,
   Body,
+  ConflictException,
   Controller,
   Delete,
   Get,
   Headers,
   HttpCode,
+  NotFoundException,
   Param,
   ParseUUIDPipe,
   Patch,
@@ -25,7 +27,12 @@ import { JwtAuthGuard } from "../auth/jwt-auth.guard";
 import { parseIdempotencyKey } from "../common/idempotency";
 import type { TenantScopedRequest } from "../tenancy/tenant-context.middleware";
 import { COMPANY_REGISTRIES, ContactsService, registryPartOf, type CompanyRegistry } from "./contacts.service";
+import { eq } from "drizzle-orm";
+import * as schema from "../../drizzle/schema";
+import { lookupBuyer } from "../ai/buyer-lookup";
+import { tenantTaxCountry } from "../tenants/home-currency";
 import { AresLookupDto } from "./dto/ares-lookup.dto";
+import { BuyerLookupDto } from "./dto/buyer-lookup.dto";
 import { ContactVisibilityDto } from "./dto/contact-visibility.dto";
 import { CreateContactDto } from "./dto/create-contact.dto";
 import { PortalSlugDto } from "./dto/portal-slug.dto";
@@ -192,5 +199,36 @@ export class ContactsController {
   })
   aresLookup(@Body() dto: AresLookupDto) {
     return this.contactsService.lookupById(dto.ico, dto.country, dto.transient === true);
+  }
+
+  /**
+   * The AI service's buyer lookup for a company outside CZ/SK: a saved
+   * contact, VIES or the buyer country's register, by ID only. 404 when
+   * nothing (or no register) knows the buyer, 409 when several companies
+   * match; the draft then waits for the person with needs_attention.
+   */
+  @Post("buyer-lookup")
+  @HttpCode(200)
+  @ApiOperation({ summary: "Find an invoice buyer by company or VAT ID (saved contact, VIES, national register)" })
+  async buyerLookup(@Req() req: TenantScopedRequest, @Body() dto: BuyerLookupDto) {
+    const [tenant] = await req.tenantDb!.select({ country: schema.tenants.country }).from(schema.tenants).where(eq(schema.tenants.id, req.user!.tenantId)).limit(1);
+    const found = await lookupBuyer(
+      req.tenantDb!,
+      this.contactsService,
+      { companyId: dto.company_id, vatId: dto.vat_id, country: dto.country?.toUpperCase(), name: dto.name },
+      tenantTaxCountry(tenant),
+    );
+    if (found.status === "ambiguous") throw new ConflictException("buyer_ambiguous");
+    if (found.status !== "matched") throw new NotFoundException("buyer_not_found");
+    const p = found.prefill;
+    return {
+      contact_id: found.contact?.id ?? null,
+      company_id: p.regNumber || p.ico || null,
+      legal_name: p.legalName,
+      vat_id: p.dic,
+      country: p.addressCountry,
+      is_vat_payer: p.isVatPayer,
+      source: found.contact ? "contact" : (p.source ?? "ARES"),
+    };
   }
 }

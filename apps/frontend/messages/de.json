@@ -5489,7 +5489,9 @@
       "usingOwn": "Mit Ihrem API-Schlüssel",
       "usingPlatform": "Mit Billanta-KI",
       "unavailable": "Das Vorausfüllen per KI ist nicht aktiviert.",
-      "setup": "KI einrichten"
+      "setup": "KI einrichten",
+      "hintGeneric": "Schreiben oder diktieren Sie die Rechnung in eigenen Worten, z. B. „Rechnung an Müller GmbH, USt-IdNr. DE123456789, 3 Stunden Beratung à 150, zahlbar in 14 Tagen“. Die KI füllt den Kunden (geprüft im Handelsregister oder in VIES, wo möglich), die Positionen, den Steuersatz und das Fälligkeitsdatum aus. Gespeichert wird erst, wenn Sie das Formular prüfen und speichern.",
+      "placeholderGeneric": "z. B. Rechnung an Smith Ltd, 2× Schulung à 450, zahlbar in 30 Tagen"
     },
     "customer": {
       "draftWithout": "Den Kunden können Sie später ergänzen. Ein Entwurf lässt sich auch ohne ihn speichern, und Sie können ihm einen Link senden, um seine Daten selbst einzutragen.",

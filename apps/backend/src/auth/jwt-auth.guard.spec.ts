@@ -23,6 +23,8 @@ describe("aiServiceMayCall", () => {
   it("allows only the routes the AI service uses", () => {
     expect(aiServiceMayCall("POST", "/api/v1/invoices/drafts")).toBe(true);
     expect(aiServiceMayCall("post", "/api/v1/contacts/ares-lookup?x=1")).toBe(true);
+    expect(aiServiceMayCall("POST", "/api/v1/contacts/buyer-lookup")).toBe(true);
+    expect(aiServiceMayCall("GET", "/api/v1/contacts/search")).toBe(false);
     expect(aiServiceMayCall("GET", "/api/v1/exports/invoices.csv")).toBe(false);
     expect(aiServiceMayCall("POST", "/api/v1/invoices/123/issue")).toBe(false);
     expect(aiServiceMayCall("POST", "/api/v1/invoices/from-order")).toBe(false);

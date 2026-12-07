@@ -11,7 +11,8 @@ from __future__ import annotations
 from decimal import Decimal
 from enum import Enum
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
+from pydantic.alias_generators import to_camel
 
 
 class Channel(str, Enum):
@@ -21,17 +22,72 @@ class Channel(str, Enum):
     WHATSAPP = "whatsapp"
 
 
+class _CamelModel(BaseModel):
+    # The backend answers in camelCase; tests and code use snake_case.
+    model_config = ConfigDict(alias_generator=to_camel, populate_by_name=True)
+
+
+class AiVatRate(_CamelModel):
+    rate: float
+    kind: str = "standard"
+
+
+class AiTaxIdKind(_CamelModel):
+    kind: str
+    label: str
+    example: str | None = None
+
+
+class AiCountryContext(_CamelModel):
+    """The country pack facts the backend sends with a verified channel link
+    (`aiContext`, built by `apps/backend/src/ai/ai-country-context.ts`).
+
+    `legacy` is true for CZ and SK, which keep their original prompt.
+    """
+
+    country: str
+    country_name: str | None = None
+    legacy: bool = False
+    home_currency: str
+    currencies: list[str] = Field(default_factory=list)
+    document_language: str = "en"
+    input_languages: list[str] = Field(default_factory=lambda: ["en"])
+    number_locale: str = "en"
+    decimal_separator: str = "."
+    group_separator: str = ","
+    date_order: str = "DMY"
+    vat_payer: bool = False
+    tax_kind: str = "vat"
+    tax_name: str = "VAT"
+    vat_rates: list[AiVatRate] = Field(default_factory=list)
+    open_rates: bool = False
+    standard_vat_rate: float | None = None
+    tax_id_kinds: list[AiTaxIdKind] = Field(default_factory=list)
+    eu_vat: bool = False
+    domestic_reverse_charge: bool = False
+    buyer_lookup: str = "registry"
+
+
 class TenantContext(BaseModel):
     """The tenant a linked sender belongs to, as the backend reports it.
 
     `country` and `home_currency` only steer prompt defaults (draft currency,
     whose VAT conventions to assume); the human reviewer still decides. The
     defaults keep older backends that only send `tenantId` on CZ behaviour.
+    `ai_context` is missing on such backends, and for CZ/SK it is legacy.
     """
 
     tenant_id: str
     country: str = "CZ"
     home_currency: str = "CZK"
+    ai_context: AiCountryContext | None = None
+
+    @property
+    def pack(self) -> AiCountryContext | None:
+        """The pack context when the tenant uses the generic prompt, else None."""
+        if self.ai_context is None or self.ai_context.legacy:
+            return None
+        return self.ai_context
 
 
 class LineItem(BaseModel):
@@ -81,6 +137,10 @@ class ExtractedInvoiceDraft(BaseModel):
         "resolves this to an actual due_date in the dashboard.",
     )
     notes: str | None = Field(default=None)
+    # Only the country-pack prompt fills these; CZ/SK drafts leave them out.
+    counterparty_vat_id: str | None = Field(default=None)
+    counterparty_country: str | None = Field(default=None)
+    reverse_charge_mentioned: bool | None = Field(default=None)
 
 
 class AresMatchStatus(str, Enum):
@@ -103,6 +163,9 @@ class AresEnrichment(BaseModel):
     status: AresMatchStatus
     matched_ico: str | None = None
     matched_legal_name: str | None = None
+    # Set by the country-pack buyer lookup (VIES or a foreign register).
+    matched_vat_id: str | None = None
+    matched_country: str | None = None
     is_vat_payer: bool | None = Field(
         default=None,
         description="None means unknown/unverified — must be surfaced as "

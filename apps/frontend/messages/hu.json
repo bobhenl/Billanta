@@ -5489,7 +5489,9 @@
       "usingOwn": "Saját API-kulcsát használja",
       "usingPlatform": "Billanta AI használata",
       "unavailable": "Az AI-előkitöltés nincs bekapcsolva.",
-      "setup": "AI beállítása"
+      "setup": "AI beállítása",
+      "hintGeneric": "Írja be vagy diktálja le a számlát a saját szavaival, pl. „számla a Müller GmbH részére, közösségi adószám DE123456789, 3 óra tanácsadás 150-ért, fizetési határidő 14 nap”. Az MI kitölti a vevőt (cégjegyzékben vagy a VIES-ben ellenőrizve, ahol lehet), a tételeket, az áfakulcsot és a határidőt. Semmi sem mentődik, amíg át nem nézi és el nem menti az űrlapot.",
+      "placeholderGeneric": "pl. számla Smith Ltd, 2× képzés 450-ért, határidő 30 nap"
     },
     "customer": {
       "draftWithout": "A vevőt később is megadhatja. A piszkozat vevő nélkül is menthető, és küldhet neki egy linket, hogy kitöltse az adatait.",

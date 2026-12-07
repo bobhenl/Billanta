@@ -5489,7 +5489,9 @@
       "usingOwn": "Con la Sua chiave API",
       "usingPlatform": "Con Billanta AI",
       "unavailable": "La precompilazione con l’IA non è attiva.",
-      "setup": "Configura l’IA"
+      "setup": "Configura l’IA",
+      "hintGeneric": "Scrivi o detta la fattura con parole tue, ad es. «fattura per Müller GmbH, partita IVA DE123456789, 3 ore di consulenza a 150, scadenza 14 giorni». L’IA compila il cliente (verificato nel registro delle imprese o in VIES quando possibile), le righe, l’aliquota IVA e la scadenza. Nulla viene salvato finché non controlli e salvi il modulo.",
+      "placeholderGeneric": "ad es. fattura Smith Ltd, 2× formazione a 450, scadenza 30 giorni"
     },
     "customer": {
       "draftWithout": "Il cliente può essere aggiunto in seguito. Una bozza si può salvare anche senza, e può inviargli un link per compilare i suoi dati.",

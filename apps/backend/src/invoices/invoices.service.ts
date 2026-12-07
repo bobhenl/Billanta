@@ -40,6 +40,7 @@ import { templateValues, templateVarsOf } from "../tenants/template-vars";
 import { InvoiceAttachmentsService } from "./invoice-attachments.service";
 import { NotificationsService } from "../notifications/notifications.service";
 import { AuditService } from "../audit/audit.service";
+import { aiDraftDocumentFields } from "../ai/ai-country-context";
 import { AiService, type InvoiceSuggestion } from "../ai/ai.service";
 import { EetService, type EetPaymentResult } from "../eet/eet.service";
 import { transcribeVoiceNote } from "../ai/voice-transcription";
@@ -1712,12 +1713,18 @@ export class InvoicesService {
     // dto.extracted_data.counterparty_name_raw /
     // dto.extracted_data.counterparty_ico via @faktur/cz-compliance's ARES
     // client (blueprint §6 step 7) instead of leaving contactId null.
+    const extracted = dto.extracted_data;
     const [invoice] = await db
       .insert(schema.invoices)
       .values({
         tenantId,
         contactId: null,
-        currency: dto.extracted_data.currency ?? (await tenantHomeCurrency(db, tenantId)),
+        currency: extracted.currency ?? (await tenantHomeCurrency(db, tenantId)),
+        ...aiDraftDocumentFields(await this.aiDraftTenant(db, tenantId), new Date().toISOString().slice(0, 10), {
+          country: extracted.counterparty_country ?? dto.ares_enrichment?.matched_country,
+          vatId: extracted.counterparty_vat_id ?? dto.ares_enrichment?.matched_vat_id,
+          mentioned: extracted.reverse_charge_mentioned,
+        }),
         status: "pending_review",
         source: toInvoiceSource(dto.source),
         aiConfidenceScore: dto.ai_confidence_score.toString(),
@@ -1894,6 +1901,15 @@ export class InvoicesService {
     );
   }
 
+  /** The tenant fields an AI draft's language and reverse charge depend on. */
+  private async aiDraftTenant(db: TenantDb, tenantId: string) {
+    const [tenant] = await db
+      .select({ country: schema.tenants.country, defaultLocale: schema.tenants.defaultLocale, vatStatus: schema.tenants.vatStatus })
+      .from(schema.tenants)
+      .where(eq(schema.tenants.id, tenantId));
+    return tenant ?? {};
+  }
+
   private async insertVoiceDraft(
     db: TenantDb,
     tenantId: string,
@@ -1908,6 +1924,11 @@ export class InvoicesService {
         tenantId,
         contactId,
         currency: suggestion.currency,
+        ...aiDraftDocumentFields(await this.aiDraftTenant(db, tenantId), new Date().toISOString().slice(0, 10), {
+          country: suggestion.customer.country,
+          vatId: suggestion.customer.vat_id,
+          mentioned: suggestion.reverse_charge,
+        }),
         status: "pending_review",
         source: "ai_voice",
         issueDate: new Date(),
