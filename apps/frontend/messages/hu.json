@@ -76,8 +76,8 @@
       "teamRoles": "Csapatszerepkörök"
     },
     "hero": {
-      "title": "Számlázás cseh és szlovák vállalkozásoknak, papírmunka nélkül",
-      "subtitle": "Állítson ki számlát hangüzenettel Telegramon vagy WhatsAppon, exportálja ISDOC formátumba, és legyen nyugodt: minden egyezik az ARES adataival és a hatályos előírásokkal.",
+      "title": "Online számlázás, amely a befizetésekre is figyel",
+      "subtitle": "Egy számla egy perc alatt, akár hangüzenetből. A banki befizetések maguktól párosulnak hozzá.",
       "cta": "Ingyenes fiók létrehozása",
       "note": "Bankkártya nem kell. Vagy regisztráció nélkül: <write>töltsön ki egy számlát</write> · <voice>diktálja be</voice>"
     },
@@ -115,8 +115,8 @@
         "description": "Az egész alkalmazás és a számlái már az első naptól három nyelven működnek."
       },
       "qr": {
-        "title": "QR-kód a fizetéshez minden számlán",
-        "description": "Minden számlán ott a Cseh Bankszövetség szabványa szerinti QR-kód. Adja meg a számlaszámát vagy IBAN-ját, a vevő pedig csak beolvassa és fizet."
+        "title": "Fizetési QR-kód a számláin",
+        "description": "QR Platba cseh, PAY by square szlovák és EPC-kód IBAN-os eurószámlákhoz: a vevő beolvassa és fizet."
       },
       "bankSync": {
         "title": "A banki és PayPal-befizetések maguktól párosulnak",
@@ -127,8 +127,8 @@
         "description": "A Billanta figyeli a kifizetetlen számlákat, és emlékeztetőt küld a vevőnek a számla linkjével és QR-fizetéssel."
       },
       "vat": {
-        "title": "ÁFA-bevallás az EPO-ba",
-        "description": "A számlákból és költségekből elkészítjük az XML ÁFA-bevallást és ellenőrző nyilatkozatot a cseh adóportál számára."
+        "title": "ÁFA-bevallás a számláiból",
+        "description": "A cseh és szlovák cégek XML-ben kapják meg az ÁFA-bevallást és az ellenőrző nyilatkozatot, beadásra készen. Az Egyesült Királyságban, Írországban, Ausztráliában, Új-Zélandon, Kanadában és Szingapúrban a bevallás minden mezőjéhez látja az összeget."
       },
       "expenses": {
         "title": "Nyugták fotóról",
@@ -266,8 +266,8 @@
       "navLabel": "Lábléc hivatkozásai"
     },
     "seo": {
-      "title": "Billanta – online számlázás cseh és szlovák vállalkozásoknak",
-      "description": "Állítson ki számlákat ISDOC exporttal, ARES-ből kitöltött vevőadatokkal és QR-kóddal a fizetéshez. Mondja tollba a piszkozatot hangüzenetben Telegramon vagy WhatsAppon. Ingyenes kezdés."
+      "title": "Billanta – ingyenes online számlázás szabadúszóknak és kisvállalkozásoknak",
+      "description": "Online számlázás szabadúszóknak és kisvállalkozásoknak. Egy számla egy perc alatt, akár hanggal. A banki befizetések maguktól párosulnak, a felszólítások automatikusan mennek ki. Kezdje ingyen."
     },
     "faq": {
       "title": "Gyakori kérdések",
@@ -279,6 +279,10 @@
         "slovakia": {
           "q": "Használható a Billanta Szlovákiában?",
           "a": "Igen. Az alkalmazás szlovákul is elérhető, a vevőket a szlovák RPO nyilvántartásban keresi ki, a számlákra PAY by square QR-kódot tesz, a csomagok ára pedig euróban van megadva. A Plus csomagban elkészíti a szlovák ÁFA-bevallást, az ellenőrző nyilatkozatot és az összesítő nyilatkozatot az eDane rendszerbe. UBL e-számla fájlokat (Peppol BIS 3.0) már most is készít; a 2027-től kötelező e-számlázáshoz szükséges Peppol-hálózaton keresztüli küldés fejlesztés alatt áll."
+        },
+        "countries": {
+          "q": "Használhatom a Billantát Csehországon és Szlovákián kívül is?",
+          "a": "Igen. Regisztrálhatnak cégek Ausztriából, Ciprusról, Dániából, Észtországból, Finnországból, Németországból, Írországból, Lettországból, Litvániából, Luxemburgból, Máltáról, Hollandiából, Svédországból, az Egyesült Királyságból, az USA-ból, Kanadából, Ausztráliából, Új-Zélandról, Szingapúrból és Hongkongból is. A számlákon az Ön országának adószámai, áfakulcsai és nyelve (vagy az angol) szerepel, és az alkalmazásban látja az országa adónaptárát. Az ismétlődő számlák, az emlékeztetők, a banki befizetések párosítása, az ügyfélportál és az API mindenhol ugyanúgy működik. A német cégek XRechnung-fájlokat tölthetnek le, az Egyesült Királyságban, Írországban, Ausztráliában, Új-Zélandon, Kanadában és Szingapúrban pedig látja a bevallásához szükséges összegeket. Az ISDOC, a cseh és szlovák adónyomtatványok, valamint a Pohoda és Money S3 exportok csak cseh és szlovák cégeknek érhetők el."
         },
         "isdoc": {
           "q": "Mi az ISDOC, és miért van rá szükségem?",
@@ -1381,7 +1385,11 @@
       "moreDetails": "További adatok",
       "companyId": "Cégjegyzékszám",
       "vatId": "Közösségi adószám",
-      "taxIdInvalid": "Ez a szám nem felel meg az ügyfél országának formátumának."
+      "taxIdInvalid": "Ez a szám nem felel meg az ügyfél országának formátumának.",
+      "peppolId": "A vevő Peppol-azonosítója",
+      "peppolHint": "A vevő címe a Peppol-hálózatban, pl. 0208:0403199702 egy belga vagy 0192:974760673 egy norvég cégnél. Csak akkor töltse ki, ha eltér a cégjegyzék- vagy adószámból adódó címtől.",
+      "peppolFormat": "A Peppol-azonosító formája séma:szám, pl. 0208:0403199702.",
+      "peppolChecksum": "Az azonosítóban szereplő szám ellenőrző jegye hibás."
     },
     "detail": {
       "title": "Partner adatai",
@@ -2171,6 +2179,7 @@
       "countryHint": "Kétbetűs országkód: CZ, SK, DE…",
       "registryNoteHint": "A cégjegyzékbe bejegyzett cégeknek ezt fel kell tüntetniük a számlákon. Egyéni vállalkozók üresen hagyhatják.",
       "ibanHint": "A számlaszám és a bankkód elegendő – IBAN főleg külföldi fizetésekhez kell.",
+      "ibanHintSwissQr": "A CHF és EUR számlák svájci QR-számlát kapnak ezzel az IBAN-nal. QR-IBAN esetén minden számla QR-hivatkozást kap, egyébként a számlaszámból képzett RF-hivatkozást.",
       "defaultDueDaysHint": "Hány nappal a kiállítás után jár le egy új számla. Általában 14.",
       "defaultsMoved": "A számlák alapértelmezései itt találhatók:",
       "defaultsLink": "Beállítások › Számlák",
@@ -2698,7 +2707,8 @@
         "modes": {
           "cnb_daily": "Napi ČNB-árfolyam",
           "none": "Ne nyomtassa a(z) {home} átszámítást",
-          "ecb_daily": "Napi EKB-árfolyam"
+          "ecb_daily": "Napi EKB-árfolyam",
+          "official": "Hivatalos árfolyam ({bank})"
         },
         "cnbDailyHint": "A teljesítés napján érvényes ČNB-árfolyam, ahogy azt a cseh ÁFA-törvény 38. §-a az ÁFA-hoz előírja. Ha a ČNB aznap nem tett közzé árfolyamot, az utolsó korábbit használjuk. Az ÁFÁ-s bizonylat mindig ezt az árfolyamot használja.",
         "noneHint": "A bizonylaton nem jelenik meg a CZK-átszámítás. A ČNB-árfolyamot a kimutatásokhoz így is elmentjük.",
@@ -2735,7 +2745,10 @@
         "hintPack": "Hogyan számítjuk át a devizás összeget {home} pénznemre. Az árfolyam kiállításkor a bizonylattal együtt mentődik, és utána nem változik.",
         "ecbDailyHintPack": "Az EKB napi referencia-árfolyama (euró kívüli pénznemeknél keresztárfolyam). Ha az ország más árfolyamot ír elő, például az MNB-ét, írja be kézzel a bizonylatba.",
         "nonePayerPack": "Az áfaalanynak a számlán {home} pénznemben is fel kell tüntetnie az adót (áfairányelv 230. cikk), ezért ez a lehetőség nem elérhető. A számlák EKB-árfolyammal készülnek.",
-        "noneHintPack": "A bizonylat nem mutat {home} átszámítást. Az EKB-árfolyam a kimutatásokhoz így is mentődik."
+        "noneHintPack": "A bizonylat nem mutat {home} átszámítást. Az EKB-árfolyam a kimutatásokhoz így is mentődik.",
+        "officialHintPack": "A(z) {bank} által közzétett árfolyam a teljesítés napjára, az Ön országának szabályai szerint. Ha a(z) {bank} az adott pénznemre vagy napra nem közöl árfolyamot, az EKB keresztárfolyamát használjuk, és a bizonylat ezt fel is tünteti.",
+        "nonePayerOfficial": "Az áfaalanynak a számlán {home} pénznemben is fel kell tüntetnie az adót (áfairányelv 230. cikk), ezért ez a lehetőség nem elérhető. A számlák {bank}-árfolyammal készülnek.",
+        "noneHintOfficial": "A bizonylat nem mutat {home} átszámítást. A(z) {bank}-árfolyam a kimutatásokhoz így is mentődik."
       },
       "groups": {
         "items": "Tételek",
@@ -4336,14 +4349,15 @@
       "no_ico": "Először töltse ki a cég IČO-ját a cég beállításaiban.",
       "business_ico_required": "Fizetős csomagok és kiegészítők csak cégeknek érhetők el. Előbb adjon meg érvényes IČO-t a cégbeállításokban.",
       "business_vat_id_required": "Előbb adja meg a közösségi adószámot a cégbeállításokban.",
-      "business_country_unsupported": "Fizetős csomagokat és kiegészítőket egyelőre csak EU-s cégeknek árusítunk.",
+      "business_country_unsupported": "Ebből az országból egyelőre nem árulunk fizetős csomagot és kiegészítőt cégeknek.",
       "business_vat_id_invalid": "A VIES nyilvántartás nem ismeri ezt az adószámot. Ellenőrizze a cégbeállításokban.",
       "business_vat_check_unavailable": "Az adószámot most nem tudjuk ellenőrizni a VIES-ben. Próbálja újra kicsit később.",
       "pack_not_on_plan": "Az Ön csomagja nem kínálja ezt a csomagot.",
       "addon_not_on_plan": "Az Ön csomagja nem kínálja ezt a kiegészítőt.",
       "addon_unchanged": "Az előfizetésben már ennyi van.",
       "addon_needs_active_subscription": "További kiegészítő egységeket csak a próbaidő után lehet hozzáadni, amikor az előfizetés fizetős.",
-      "addon_payment_failed": "A kártyás fizetés nem sikerült, ezért a kiegészítőt nem adtuk hozzá. Ellenőrizze a kártyát az előfizetési portálon."
+      "addon_payment_failed": "A kártyás fizetés nem sikerült, ezért a kiegészítőt nem adtuk hozzá. Ellenőrizze a kártyát az előfizetési portálon.",
+      "business_tax_id_required": "Először adja meg a cégbeállításokban az országa szerinti érvényes cégjegyzékszámot vagy adószámot (VAT, GST)."
     },
     "portalHint": "A Stripe portálon módosíthatja a kártyáját vagy a számlázási adatait, és letöltheti a számlákat.",
     "sub": {
@@ -4387,8 +4401,9 @@
     "buyer": {
       "business_ico_required": "Fizetős csomagokat és kiegészítőket cégeknek árusítunk. Előbb adjon meg érvényes IČO-t a cégbeállításokban.",
       "business_vat_id_required": "Fizetős csomagokat és kiegészítőket cégeknek árusítunk. Előbb adja meg a közösségi adószámot a cégbeállításokban.",
-      "business_country_unsupported": "Fizetős csomagokat és kiegészítőket egyelőre csak EU-s cégeknek árusítunk.",
-      "link": "Cégbeállítások megnyitása"
+      "business_country_unsupported": "Ebből az országból egyelőre nem árulunk fizetős csomagot és kiegészítőt cégeknek.",
+      "link": "Cégbeállítások megnyitása",
+      "business_tax_id_required": "Fizetős csomagokat és kiegészítőket cégeknek árusítunk. Először adja meg a cégbeállításokban az országa szerinti érvényes cégjegyzékszámot vagy adószámot (VAT, GST)."
     },
     "addons": {
       "title": "Csomagok és kiegészítők",
@@ -4964,11 +4979,11 @@
   },
   "about": {
     "title": "A Billantáról",
-    "lead": "A Billanta olyan számlázó eszköz, amely a cseh és szlovák számlázást már most működtető nyílt szabványokra épül – nem megkerüli őket.",
+    "lead": "A Billanta online számlázó eszköz szabadúszóknak és kisvállalkozásoknak. Csehországban és Szlovákiában indult, az ott már működő nyílt szabványokra építve, és ma már további 20 ország cégei is használhatják.",
     "whatTitle": "Mit csinál a Billanta",
-    "whatBody": "A Billanta ISDOC formátumban állítja ki a számlákat, a partnerek adatait közvetlenül az ARES cégnyilvántartásból tölti le, és egységesen tartja a sorszámozást és az ÁFA-kulcsokat – így nem kell a múlt havi táblázatsablont másolgatnia. Hangüzenetet is küldhet Telegramon vagy WhatsAppon, a Billanta pedig gyorsan átnézhető számlapiszkozatot készít belőle – véglegessé csak akkor válik, ha Ön jóváhagyja.",
+    "whatBody": "A Billanta az Ön országának áfakulcsaival és adószámaival állítja ki a számlákat, rendben tartja a sorszámozást, párosítja a banki befizetéseket, és emlékezteti a nem fizető vevőket. Számlát Telegramon vagy WhatsAppon is lediktálhat: a hangüzenetből piszkozat lesz, és csak akkor állítjuk ki, amikor jóváhagyja. A cseh és szlovák cégek ezen felül ISDOC-exportot és az ARES és RPO nyilvántartásból betöltött cégadatokat is kapnak.",
     "whoTitle": "Kinek szól",
-    "whoBody": "Csehországi és szlovákiai szabadúszóknak és kisvállalkozásoknak fejlesztjük – olyanoknak, akik két ügyféltalálkozó között maguk számláznak, nem saját informatikusokkal rendelkező pénzügyi osztályoknak.",
+    "whoBody": "Szabadúszóknak és kisvállalkozásoknak készítjük, akik maguk számláznak két ügyféltalálkozó között, nem saját informatikával rendelkező pénzügyi osztályoknak.",
     "whyTitle": "Miért készítettük",
     "whyBody": "Nekünk is mindig tovább tartott a számlázás, mint kellett volna – cégazonosító keresése az ARES-ben, a következő sorszám kézi követése, laptopnyitás csak azért, hogy egyetlen tételt kiszámlázzunk az ügyféltől hazafelé. Olyan eszközt akartunk, amely ezt a részt elintézi, és csak azt hagyja ránk, ami igazán számít: hogy a számla rendben van-e, mielőtt kimegy.",
     "seoTitle": "A Billantáról – számlázás ISDOC, ARES és QR alapokon"
@@ -5101,58 +5116,59 @@
         "name": "Free",
         "tagline": "Kipróbáláshoz és alkalmi számlázáshoz",
         "cta": "Kezdés ingyen",
-        "features": [
-          "Havi 10 bizonylat a csomagban",
-          "1 felhasználó + könyvelő",
-          "ISDOC, QR-fizetés, cégadatok lekérése és VIES",
-          "Havi 5 MI-kredit",
-          "ÁFA-értékhatár figyelése és adónaptár",
-          "Időkövetés és adatmentés"
-        ]
+        "features": {
+          "docs": "Havi 10 bizonylat a csomagban",
+          "users": "1 felhasználó + könyvelő",
+          "isdoc": "ISDOC, QR-fizetés, cégadatok lekérése és VIES",
+          "ai": "Havi 5 MI-kredit",
+          "czTax": "ÁFA-értékhatár figyelése és adónaptár",
+          "timeBackups": "Időkövetés és adatmentés",
+          "csv": "Számlák és kiadások exportja CSV-be"
+        }
       },
       "start": {
         "name": "Start",
         "tagline": "Rendszeresen számlázó szabadúszóknak",
         "cta": "Start választása",
-        "features": [
-          "Korlátlan számú bizonylat",
-          "Banki és PayPal-befizetések automatikus párosítása",
-          "Automatikus fizetési emlékeztetők",
-          "Ismétlődő számlák és ügyfélportál",
-          "Jövedelemadó-adatok",
-          "Exportálás Pohoda és Money S3 programba",
-          "API és webhookok (1000 kérés)",
-          "Havi 30 MI-kredit",
-          "Ingyenes könyvelői hozzáférés",
-          "Számlák Billanta lábléc nélkül"
-        ]
+        "features": {
+          "unlimited": "Korlátlan számú bizonylat",
+          "bankPaypal": "Banki és PayPal-befizetések automatikus párosítása",
+          "reminders": "Automatikus fizetési emlékeztetők",
+          "recurringPortal": "Ismétlődő számlák és ügyfélportál",
+          "incomeTax": "Jövedelemadó-adatok",
+          "pohoda": "Exportálás Pohoda és Money S3 programba",
+          "api1k": "API és webhookok (1000 kérés)",
+          "ai30": "Havi 30 MI-kredit",
+          "accountantFree": "Ingyenes könyvelői hozzáférés",
+          "noFooter": "Számlák Billanta lábléc nélkül"
+        }
       },
       "plus": {
         "name": "Plus",
         "tagline": "A munka nagyját az MI végzi",
         "cta": "Plus választása",
-        "features": [
-          "Minden, ami a Start csomagban",
-          "Havi 150 MI-kredit",
-          "ÁFA-bevallás, ellenőrző és összesítő nyilatkozat CZ és SK szerint",
-          "Bankkártyás fizetés a számlákon",
-          "3 felhasználó + könyvelő",
-          "API és webhookok (10 000 kérés)",
-          "Elsőbbségi ügyfélszolgálat"
-        ]
+        "features": {
+          "allStart": "Minden, ami a Start csomagban",
+          "ai150": "Havi 150 MI-kredit",
+          "vatFilings": "ÁFA-bevallás, ellenőrző és összesítő nyilatkozat CZ és SK szerint",
+          "cards": "Bankkártyás fizetés a számlákon",
+          "users3": "3 felhasználó + könyvelő",
+          "api10k": "API és webhookok (10 000 kérés)",
+          "priority": "Elsőbbségi ügyfélszolgálat"
+        }
       },
       "business": {
         "name": "Business",
         "tagline": "Csapatoknak és több cégnek",
         "cta": "Business választása",
-        "features": [
-          "Minden, ami a Plus csomagban",
-          "Nettó jövedelem felosztása akár 10 társ között",
-          "10 felhasználó szerepkörökkel",
-          "Havi 500 MI-kredit",
-          "API és webhookok (50 000 kérés)",
-          "Elsőbbségi ügyfélszolgálat"
-        ]
+        "features": {
+          "allPlus": "Minden, ami a Plus csomagban",
+          "netIncome": "Nettó jövedelem felosztása akár 10 társ között",
+          "users10": "10 felhasználó szerepkörökkel",
+          "ai500": "Havi 500 MI-kredit",
+          "api50k": "API és webhookok (50 000 kérés)",
+          "priority": "Elsőbbségi ügyfélszolgálat"
+        }
       }
     },
     "limitsNote": "A Free csomagban havi 10 bizonylatot állíthat ki, a jóváírások nem számítanak bele. A Pohoda vagy Money S3 exportot havonta egyszer, az ÁFA-fájlokat egyszer próbálhatja ki.",
@@ -5174,7 +5190,7 @@
         "types": "Számlák, díjbekérők, jóváíró számlák és árajánlatok",
         "isdoc": "ISDOC, QR-fizetés, cégadatok lekérése és VIES",
         "currencies": "Devizás számlák jegybanki árfolyammal",
-        "languages": "Bizonylatok cseh, szlovák és angol nyelven",
+        "languages": "Bizonylatok {count} nyelven",
         "recurring": "Ismétlődő számlák",
         "reminders": "Emlékeztetők lejárt számlákhoz",
         "bank": "Banki befizetések párosítása",
@@ -5200,7 +5216,10 @@
         "stripe": "Stripe-fizetések szinkronizálása",
         "vatFilingsSk": "ÁFA-bevallás, ellenőrző és összesítő nyilatkozat (SK)",
         "netIncome": "Nettó jövedelem: társak a felosztásban",
-        "webhooks": "Webhookok"
+        "webhooks": "Webhookok",
+        "packCalendar": "Adónaptár – {country}",
+        "returnSummary": "{form}-összesítő a bevalláshoz",
+        "csvExport": "Számlák és kiadások exportja CSV-be"
       },
       "cell": {
         "docsFree": "10",
@@ -5243,7 +5262,8 @@
       "items": [
         {
           "q": "Ingyenes a Billanta?",
-          "a": "Igen. A Free csomag nem jár le, és nem kell hozzá bankkártya. Havi 10 bizonylatot tartalmaz. Ha ennél több kell, a Start csomagban nincs bizonylatkorlát. Az ISDOC, a QR-fizetés és a cégadatok lekérése az ARES nyilvántartásból minden csomagban benne van."
+          "a": "Igen. A Free csomag nem jár le, és nem kell hozzá bankkártya. Havi 10 bizonylatot tartalmaz. Ha ennél több kell, a Start csomagban nincs bizonylatkorlát. Az ISDOC, a QR-fizetés és a cégadatok lekérése az ARES nyilvántartásból minden csomagban benne van.",
+          "aOther": "Igen. A Free csomag nem jár le, és nem kell hozzá bankkártya. Havi 10 bizonylatot tartalmaz. Ha ennél több kell, a Start csomagban nincs bizonylatkorlát."
         },
         {
           "q": "Az árak tartalmazzák az ÁFÁ-t?",
@@ -5275,7 +5295,8 @@
         },
         {
           "q": "Adhatok hozzá felhasználókat vagy cégeket nagyobb csomag nélkül?",
-          "a": "Igen. A Plus és Business csomagban egy további felhasználó havi {extraUser}, a fizetős csomagokban egy társ a nettó jövedelem felosztásában {extraPartner}, és bármely csomagban 10 további cég havi {companySlots}. A kiegészítő bármikor lemondható."
+          "a": "Igen. A Plus és Business csomagban egy további felhasználó havi {extraUser}, a fizetős csomagokban egy társ a nettó jövedelem felosztásában {extraPartner}, és bármely csomagban 10 további cég havi {companySlots}. A kiegészítő bármikor lemondható.",
+          "aOther": "Igen. A Plus és Business csomagban egy további felhasználó havi {extraUser}, és bármely csomagban 10 további cég havi {companySlots}. A kiegészítő bármikor lemondható."
         }
       ]
     },
@@ -5328,8 +5349,24 @@
           "name": "10 további cég",
           "body": "Tulajdonosként 10-zel több céget hozhat létre."
         }
-      }
-    }
+      },
+      "currencyNote": "A csomagok és kiegészítők ára csak euróban és koronában van meg, ezért {currency} pénznemben fizetett csomaghoz még nem adhatók hozzá."
+    },
+    "standards": {
+      "ubl": "UBL e-számla",
+      "xrechnung": "XRechnung",
+      "ksef": "KSeF-fájl",
+      "epcQr": "EPC fizetési QR-kód",
+      "vies": "közösségi adószám ellenőrzése a VIES-ben"
+    },
+    "packTax": {
+      "calendar": "Adónaptár – {country}",
+      "calendarReturn": "Adónaptár és {form}-összesítő – {country}",
+      "return": "{form}-összesítő a bevalláshoz"
+    },
+    "limitsNotePack": "A Free csomag havi 10 bizonylatot tartalmaz, a jóváíró számlák nem számítanak bele.",
+    "notOnSale": "Ebből az országból egyelőre nem árulunk fizetős csomagot cégeknek. A Free mindenhol működik, időkorlát nélkül.",
+    "countryLabel": "A cége országa"
   },
   "cookies": {
     "banner": {
@@ -6158,6 +6195,9 @@
       "editNote": "Ezt a számlát már elküldte a vevőnek ({date}). Szerkesztés után a részletek oldalon felajánljuk a javított változat elküldését."
     },
     "fxLabelEcbOn": "EKB-árfolyam ({date})",
+    "fxLabelEcbCrossOn": "EKB keresztárfolyam ({date})",
+    "fxLabelBankOn": "{bank} árfolyam ({date})",
+    "fxLabelBankMonth": "{bank} havi árfolyam ({month})",
     "received": {
       "title": "Beérkezett fizetés",
       "date": "Beérkezett",
@@ -6203,9 +6243,56 @@
       "currency_mismatch": "A fizetés más pénznemben van, mint a bizonylat.",
       "invoice_number_exhausted": "A sorszámtartomány elfogyott. Módosítsa a formátumát a beállításokban.",
       "rate_limited": "Túl sok próbálkozás rövid idő alatt. Próbálja újra egy kicsit később.",
-      "self_billed_by_platform": "Ezt a számlát maga a platform állítja ki (önszámlázás). A számát a Beállítások → Platformkifizetések oldalon rögzítse."
+      "self_billed_by_platform": "Ezt a számlát maga a platform állítja ki (önszámlázás). A számát a Beállítások → Platformkifizetések oldalon rögzítse.",
+      "einvoicing_disabled": "A Peppolon való küldés itt még nincs bekapcsolva.",
+      "einvoicing_country_unsupported": "Cége országában a Peppolon való küldést még nem támogatjuk.",
+      "einvoicing_company_id_required": "Adja meg a cégadatoknál a cégjegyzékszámot.",
+      "einvoicing_dic_required": "Adja meg a cégadatoknál az adószámot (DIČ).",
+      "einvoice_participant_taken": "Ezt a Peppol-címet már egy másik cég használja.",
+      "einvoice_participant_not_registered": "A cég még nincs regisztrálva a Peppolon.",
+      "einvoice_sealed_document": "Titkosított adatokat tartalmazó bizonylat nem küldhető Peppolon.",
+      "einvoice_ubl_invalid": "Az e-számla nem ment át az ellenőrzésen. Javítsa a bizonylatnál jelzett hibákat.",
+      "einvoice_receiver_unknown": "A vevőnek nincs Peppol-címe. Adja meg a cégjegyzék-, adószámát vagy Peppol-azonosítóját.",
+      "einvoice_sender_mismatch": "Az e-számlában lévő szállítói cím nem egyezik a cég Peppol-regisztrációjával.",
+      "einvoice_already_sent": "Ezt a bizonylatot már elküldték Peppolon."
     },
-    "searchLabel": "Bizonylatok keresése"
+    "searchLabel": "Bizonylatok keresése",
+    "peppolSend": {
+      "action": "Küldés Peppolon",
+      "title": "Küldés Peppolon",
+      "send": "Küldés",
+      "body": "A bizonylat e-számlaként (UBL, Peppol BIS 3.0) közvetlenül a vevő könyvelési rendszerébe kerül. Az elküldött fájlt archív példányként megőrizzük.",
+      "alreadySent": "Ez a bizonylat már a Peppol-hálózatban van. Újra csak elutasítás vagy hiba után küldhető.",
+      "done": "Elküldve Peppolon: {status}",
+      "statusLabel": "Állapot",
+      "receiver": "Címzett: {id}",
+      "register": "Cég regisztrálása a Peppolon",
+      "registerAgain": "Új ellenőrző link kérése",
+      "registered": "A cég regisztrálva van a Peppolon.",
+      "registerPending": "A regisztráció a cég ellenőrzésére vár.",
+      "notRegistered": "Küldés előtt a cégnek regisztrálva kell lennie a Peppolon ezzel a címmel: {id}.",
+      "verify": "Cég ellenőrzése a szolgáltatónál",
+      "idMissing": "A cégadatokból hiányzik a cégjegyzék- vagy adószám, amelyből a Peppol-cím készül.",
+      "askOwner": "A regisztrációt a cég tulajdonosa vagy adminisztrátora indíthatja.",
+      "status": {
+        "queued": "sorban áll",
+        "sent": "elküldve",
+        "delivered": "kézbesítve",
+        "reported": "bejelentve",
+        "rejected": "elutasítva",
+        "failed": "hiba"
+      },
+      "reason": {
+        "provider_unavailable": "a szolgáltató nem érhető el, próbálja újra",
+        "recipient_not_found": "a címzett nincs a Peppol-hálózatban",
+        "document_not_supported": "a címzett nem fogad ilyen bizonylattípust",
+        "validation": "a bizonylat nem ment át az ellenőrzésen",
+        "recipient_rejected": "a címzett elutasította a bizonylatot",
+        "transport": "átviteli hiba",
+        "duplicate": "ismétlődő bizonylat",
+        "other": "egyéb hiba"
+      }
+    }
   },
   "invite": {
     "title": "Meghívás a csapatba",
@@ -6611,8 +6698,8 @@
   "featurePages": {
     "indexTitle": "Számlázási funkciók",
     "indexHeading": "Minden, ami a számlázáshoz kell, szabadúszóknak és kisvállalkozásoknak",
-    "indexLead": "Minden funkciónak saját oldala van leírással, működéssel és válaszokkal a gyakori kérdésekre. Mindez egyetlen alkalmazásban – bővítmények és extra modulok nélkül.",
-    "indexDescription": "Számlázási funkciók: QR-fizetés, ISDOC, ARES-lekérdezés, emlékeztetők, banki befizetések párosítása, ismétlődő számlák, cseh ÁFA-bevallás, Pohoda és Money S3 export.",
+    "indexLead": "Minden funkciónak saját oldala van a működéssel és a gyakori kérdésekre adott válaszokkal. Az ISDOC, a cseh és szlovák áfabevallások, valamint a Pohoda és Money S3 exportok csak cseh és szlovák cégeknek érhetők el.",
+    "indexDescription": "Számlázási funkciók: emlékeztetők, banki befizetések párosítása, ismétlődő számlák, QR-fizetés, AI-piszkozatok és API, cseh és szlovák cégeknek pedig ISDOC, áfabevallások és Pohoda- és Money S3-exportok.",
     "breadcrumb": "Funkciók",
     "allFeatures": "Összes funkció",
     "pointsTitle": "Mire képes",
@@ -7017,26 +7104,26 @@
       },
       "currencies": {
         "name": "Devizás számlák",
-        "title": "Számlák euróban és más pénznemekben ČNB-árfolyammal",
-        "description": "Számlázzon EUR-ban, USD-ben és más pénznemekben. A teljesítés napjára érvényes cseh jegybanki árfolyam automatikusan kitöltődik, és az ÁFA miatt CZK-ra is átszámítjuk.",
-        "lead": "A külföldi ügyfelek a saját pénznemükben fizetnek, az Ön ÁFÁ-ja pedig koronában is pontos marad.",
+        "title": "Számlák euróban és más pénznemekben hivatalos árfolyammal",
+        "description": "Számlázzon EUR-ban, USD-ben és más pénznemekben. A teljesítés napjára érvényes árfolyam magától kitöltődik, az áfát pedig átszámítjuk az Ön hazai pénznemére: cseh cégeknél a Cseh Nemzeti Bank, a többieknél az Európai Központi Bank árfolyamán.",
+        "lead": "A külföldi ügyfél a saját pénznemében fizet, az Ön áfája pedig rendben van a hazai pénznemben.",
         "points": [
           "Számlák euróban, dollárban és más pénznemekben",
-          "A teljesítés napjára érvényes ČNB-árfolyam a kiállításkor kitöltődik",
+          "A teljesítés napjára érvényes árfolyam kiállításkor kitöltődik: cseh cégeknél ČNB, a többieknél EKB",
           "Az árfolyam kézzel is módosítható",
-          "Átszámítás CZK-ra az ÁFA-bevalláshoz és az ellenőrző nyilatkozathoz",
+          "Átszámítás hazai pénznemre az áfabevallásokhoz és kimutatásokhoz",
           "A számlán a számla pénznemének megfelelő bankszámla szerepel",
           "Fordított adózás külföldi ÁFA-alanyoknak"
         ],
         "steps": [
           "Válassza ki a pénznemet a számlán.",
-          "A ČNB-árfolyam kiállításkor kitöltődik.",
-          "Az ÁFA-exportok CZK-ra számítják át az összegeket."
+          "Kiállításkor kitöltődik az árfolyam.",
+          "Az áfaexportok és a kimutatások hazai pénznemre számítják át az összegeket."
         ],
         "faq": [
           {
             "q": "Melyik árfolyamot használják?",
-            "a": "A teljesítés napjára érvényes ČNB-árfolyamot. Ha abban a pillanatban nem tölthető be, az ÁFA-exportkor kerül kitöltésre."
+            "a": "Cseh cégnél a ČNB árfolyama a teljesítés napján; ha éppen nem tölthető be, az áfaexportnál pótoljuk. Szlovák és más országbeli cégeknél az Európai Központi Bank referencia-árfolyama. Az árfolyamot bármikor kézzel is módosíthatja."
           },
           {
             "q": "Lehet eurós bankszámlám?",
@@ -7253,10 +7340,10 @@
       "bilingual": {
         "name": "Kétnyelvű számlák",
         "title": "Kétnyelvű számlák külföldi vevőknek",
-        "description": "A PDF-számla feliratai két nyelven is megjelenhetnek, pl. „Datum vystavení / Issue date”. Cseh, szlovák és angol nyelven.",
+        "description": "A PDF-számla feliratai két nyelven is megjelenhetnek, pl. „Datum vystavení / Issue date”. 16 nyelv közül választhat, köztük a cseh, a szlovák, az angol és a német.",
         "lead": "Külföldi vevője is megérti a számlát, és a hazai könyvelője is.",
         "points": [
-          "A feliratok második nyelve: cseh, szlovák vagy angol",
+          "A feliratok második nyelve: a 16 bizonylatnyelv bármelyike",
           "Az egész alkalmazás és az e-mailek három nyelven",
           "Devizás számlák árfolyam-átszámítással",
           "Ha a számla már eleve azon a nyelven készül, egynyelvű marad"
@@ -7300,7 +7387,7 @@
       "requirements": {
         "name": "Kötelező adatok ellenőrzése",
         "title": "A számla kötelező adatainak ellenőrzése",
-        "description": "A Billanta kiállítás előtt figyelmezteti, ha a számláról hiányzik a cseh vagy szlovák ÁFA- vagy kereskedelmi jog által előírt adat – cégazonosító, adószám, cím.",
+        "description": "A Billanta kiállítás előtt figyelmeztet, ha a számláról hiányzik egy törvény által előírt adat – cégazonosító, adószám, cím. A cseh és szlovák számlákat a cseh és szlovák áfatörvény és kereskedelmi jog szerint ellenőrzi, a más országokból származókat az adott ország számlázási szabályai szerint.",
         "lead": "A kötelező adat nélküli számla a vevő számára használhatatlan lehet. A Billanta küldés előtt ellenőrzi, és pontosan megmondja, mit kell pótolnia.",
         "points": [
           "Az adóügyi bizonylatra vonatkozó követelmények ellenőrzése a cseh ÁFA-törvény 29. §-a és a Polgári Törvénykönyv 435. §-a szerint",
@@ -11973,7 +12060,7 @@
     "seoTitle": "Számlázás alkotóknak és influenszereknek – márkák, ügynökségek, euró",
     "eyebrow": "Tartalomkészítőknek",
     "title": "Számlázza a márkás együttműködéseket fejfájás nélkül",
-    "lead": "Kampány egy márkának, honorárium egy ügynökségtől, kifizetés egy külföldi platformtól. A Billanta koronában vagy euróban állítja ki a számlát, kezeli a fordított adózást, és emlékezteti a nem fizető ügyfeleket.",
+    "lead": "Kampány egy márkának, honorárium egy ügynökségtől, kifizetés egy külföldi platformtól. A Billanta az Ön pénznemében vagy euróban állítja ki a számlát, kezeli a fordított adózást, és emlékezteti a nem fizető ügyfeleket.",
     "cta": "Kezdjen el ingyen számlázni",
     "demo": "Próbálja ki regisztráció nélkül",
     "topicsTitle": "Amivel az alkotók a leggyakrabban foglalkoznak",
@@ -12005,7 +12092,7 @@
     },
     "flatTax": {
       "title": "Átalányadó és átalányköltség",
-      "body": "A legtöbb alkotó egyéni vállalkozó, és valamilyen átalányrendszert használ. A Billanta megmutatja, mennyit számlázott idén, így tudja, hol tart a határokhoz képest.",
+      "body": "Csehországban és Szlovákiában a legtöbb alkotó egyéni vállalkozó, és valamilyen átalányrendszert használ. A Billanta megmutatja, mennyit számlázott idén, így tudja, hol tart a határokhoz képest.",
       "points": [
         "Csehországban az átalányadó (paušální daň): egyetlen havi befizetés a jövedelemadóra és a járulékokra, ha nem ÁFA-alany, és a bevételi határ alatt marad.",
         "Vagy a bevétel százalékában meghatározott átalányköltség, az adó és a járulékok becslésével az alkalmazásban.",
@@ -12782,9 +12869,9 @@
         ]
       },
       "generic": {
-        "eyebrow": "Számlázás CZ-re és SK-ra",
+        "eyebrow": "Online számlázás",
         "headline": "Számla QR-fizetéssel 30 másodperc alatt.",
-        "lead": "Szabadúszóknak és kisvállalkozásoknak Csehországban és Szlovákiában. Papírmunka nélkül, telepítés nélkül.",
+        "lead": "Szabadúszóknak és kisvállalkozásoknak Csehországban, Szlovákiában és további 20 országban. Papírmunka nélkül, telepítés nélkül.",
         "benefits": [
           {
             "title": "ISDOC, ÁFA, CZ és SK",
@@ -12822,7 +12909,7 @@
       "communities": {
         "eyebrow": "Kisvállalkozói közösségeknek",
         "headline": "Kevesebb papírmunka, több idő a munkára.",
-        "lead": "Számlázás egyéni vállalkozóknak és kisvállalkozásoknak Csehországban és Szlovákiában. Telefonon vagy számítógépen.",
+        "lead": "Számlázás egyéni vállalkozóknak és kisvállalkozásoknak. Telefonon vagy számítógépen.",
         "benefits": [
           {
             "title": "Számlák QR-fizetéssel",
@@ -12841,7 +12928,7 @@
       "coworking": {
         "eyebrow": "Coworking tagoknak",
         "headline": "A számlája kész, mielőtt kihűlne a kávéja.",
-        "lead": "Cseh és szlovák számlázás szabadúszóknak és kisvállalkozásoknak. Laptopon vagy telefonon.",
+        "lead": "Számlázás szabadúszóknak és kisvállalkozásoknak. Laptopon vagy telefonon.",
         "benefits": [
           {
             "title": "Írja be a cégazonosítót, a többi kitöltődik",
@@ -16435,7 +16522,7 @@
   "developers": {
     "seoTitle": "Billanta platformoknak: cégek összekapcsolása és rendelések számlázása",
     "title": "Billanta platformoknak",
-    "lead": "A platformján lévő cégek néhány kattintással összekapcsolják Billanta-fiókjukat. Ezután minden fizetett rendelést elküld, és cseh vagy szlovák számlát kap vissza. OAuth 2.0 PKCE-vel, egy végpont a rendelésekhez, biztonságos ismétlés.",
+    "lead": "A platformján lévő cégek néhány kattintással összekapcsolják Billanta-fiókjukat. Ezután minden fizetett rendelést elküld, és visszakapja a kész számlát. OAuth 2.0 PKCE-vel, egy végpont a rendelésekhez, biztonságos ismétlés.",
     "cta": "Alkalmazás igénylése",
     "apiReference": "Teljes API-referencia",
     "register": {

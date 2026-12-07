@@ -6,6 +6,7 @@ import {
   normalizeFatturaPaRecipient,
   normalizeLeitwegId,
   normalizeTaxIds,
+  validatePeppolParticipantId,
   type FatturaPaRecipient,
 } from "@faktur/cz-compliance";
 
@@ -42,17 +43,30 @@ function withEuPrefix(country: string, dic: string | null | undefined): string |
   return dic.toUpperCase().startsWith(prefix) ? dic : `${prefix}${dic}`;
 }
 
+export type EinvoiceIds = FatturaPaRecipient & {
+  /** The buyer's Peppol address (`0208:0403199702`), when it differs from what its IDs give. */
+  peppol?: string;
+  /** A German public buyer's Leitweg-ID (XRechnung / ZUGFeRD BT-10). */
+  leitweg?: string;
+};
+
 /**
  * The contact's `tax_ids` after an edit of its e-invoice details (Italian
- * codice fiscale, SDI code, PEC; the Leitweg-ID of a German public buyer):
- * the sent keys replace the stored ones, an empty value removes its key,
- * other keys stay. 400 `invalid_tax_id` naming the first invalid key.
+ * codice fiscale, SDI code, PEC; any buyer's Peppol ID; the Leitweg-ID of a
+ * German public buyer): the sent keys replace the stored ones, an empty
+ * value removes its key, other keys stay. 400 `invalid_tax_id` naming the
+ * first invalid key.
  */
 export function mergeEinvoiceIds(stored: Record<string, string> | null | undefined, sent: EinvoiceIds): Record<string, string> {
-  const { leitweg, ...fatturaPa } = sent;
-  const checked = normalizeFatturaPaRecipient(fatturaPa);
+  const { peppol, leitweg, ...italian } = sent;
+  const checked = normalizeFatturaPaRecipient(italian);
   if (!checked.ok) throw new BadRequestException({ error: "invalid_tax_id", field: checked.invalid });
   const value: Record<string, string> = { ...(checked.value as Record<string, string>) };
+  if (peppol?.trim()) {
+    const id = validatePeppolParticipantId(peppol);
+    if (!id.ok) throw new BadRequestException({ error: "invalid_tax_id", field: "peppol" });
+    value.peppol = id.value;
+  }
   if (leitweg !== undefined) {
     const id = normalizeLeitwegId(leitweg);
     // KoSIT Leitweg-ID format 2.0 with its MOD 97-10 check digits, so a typo never reaches BT-10.
@@ -63,5 +77,3 @@ export function mergeEinvoiceIds(stored: Record<string, string> | null | undefin
   for (const key of Object.keys(sent)) delete out[key];
   return { ...out, ...value };
 }
-
-export type EinvoiceIds = FatturaPaRecipient & { leitweg?: string };

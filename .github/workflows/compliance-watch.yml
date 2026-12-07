@@ -1,0 +1,55 @@
+# Weekly check of the country data against official sources: EU VAT rates
+# (TEDB), the central-bank exchange-rate feeds and the pack review dates.
+# See packages/cz-compliance/src/compliance-watch.ts. Findings go into one
+# issue, which is updated each week and closed when everything matches again.
+# Nothing is changed automatically.
+name: Compliance watch
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
+
+      - name: Install cz-compliance dependencies
+        run: pnpm install --frozen-lockfile --filter @faktur/cz-compliance...
+
+      - name: Build cz-compliance
+        run: pnpm --filter @faktur/cz-compliance build
+
+      - name: Compare with official sources
+        id: watch
+        run: node packages/cz-compliance/scripts/compliance-watch.mjs --out compliance-watch.md
+
+      - name: Open, update or close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FINDINGS: ${{ steps.watch.outputs.findings }}
+        run: |
+          title="Compliance watch: country data differs from official sources"
+          num=$(gh issue list --state open --search "\"$title\" in:title" --json number,title --jq ".[] | select(.title == \"$title\") | .number" | head -1)
+          if [ "$FINDINGS" = "true" ]; then
+            if [ -n "$num" ]; then gh issue edit "$num" --body-file compliance-watch.md
+            else gh issue create --title "$title" --body-file compliance-watch.md; fi
+          elif [ -n "$num" ]; then
+            gh issue close "$num" --comment "Everything matches again ($(date -u +%F))."
+          fi

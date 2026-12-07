@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { ArrowRight, CreditCard, Landmark } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { defaultCountryFor, DOCUMENT_LANGUAGES } from '@faktur/cz-compliance';
 import { FaqList, faqLd } from '@/components/segment-page';
 import { ShareQr } from '@/components/share-qr';
 import { Link } from '@/i18n/navigation';
@@ -11,7 +12,6 @@ import {
   COMPARISON,
   COMPARISON_ADDONS,
   addonFaqParams,
-  defaultCurrency,
   PACK_KEYS,
   PACKS,
   PLANS,
@@ -19,15 +19,25 @@ import {
   RECURRING_ADDONS,
   type PlanKey
 } from '@/lib/plans';
+import { openPackCountries } from '@/lib/open-countries';
+import { pricingCaps } from '@/lib/pricing-caps';
+import { addonApplies, addonCurrencyFor, chargeCurrencyFor, planPrice } from '@/lib/pricing-country';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 import type { AddonItemCopy, AddonsCopy } from './pricing-addons';
 import { PricingPlans, type CompareCopy, type PlanCopy } from './pricing-plans';
 
 /**
  * Pricing: four plans (prices in lib/plans.ts, wording in `pricing.*`),
- * switchable between yearly / monthly billing and CZK / EUR. The currency
- * starts from the locale: koruna for Czech, euro for Slovak and English.
+ * switchable between yearly / monthly billing, the company's country and
+ * the currency. The country starts from the locale (defaultCountryFor, as
+ * in the guest invoice form) and decides the currency and which lines are
+ * true there (lib/pricing-country.ts). Still one URL per locale: the
+ * markup describes the default country, the switch only changes the view.
  */
+
+// The country picker lists the countries switched on at run time (EXTRA_COUNTRIES).
+export const revalidate = 3600;
+
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'pricing' });
@@ -39,8 +49,14 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
   setRequestLocale(locale);
   const t = await getTranslations('pricing');
   const tDemo = await getTranslations('demo');
-  const currency = defaultCurrency(locale);
   const trial = trialDays();
+  const countries = ['CZ', 'SK', ...openPackCountries()];
+  const defaultCountry = defaultCountryFor(locale, countries);
+  const caps = Object.fromEntries(countries.map((c) => [c, pricingCaps(c)]));
+  const defaultCaps = caps[defaultCountry] ?? pricingCaps(defaultCountry);
+  // What the page shows first, so what its Offers say.
+  const currency = chargeCurrencyFor(defaultCaps.home);
+  const addonCurrency = addonCurrencyFor(currency);
 
   const copy: Record<string, PlanCopy> = Object.fromEntries(
     PLANS.map((plan) => [
@@ -49,7 +65,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
         name: t(`plans.${plan.key}.name`),
         tagline: t(`plans.${plan.key}.tagline`),
         cta: t(`plans.${plan.key}.cta`),
-        features: t.raw(`plans.${plan.key}.features`) as string[]
+        features: t.raw(`plans.${plan.key}.features`) as Record<string, string>
       }
     ])
   );
@@ -64,7 +80,10 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
     groups: COMPARISON.map(({ group, rows }) => ({
       label: t(`compare.groups.${group}`),
       rows: rows.map(([row, cells]) => ({
-        label: t(`compare.rows.${row}`),
+        key: row,
+        // {country} and {form} are filled in the browser for the picked country; `standards` is composed there.
+        label:
+          row === 'standards' ? '' : row === 'packCalendar' || row === 'returnSummary' ? (t.raw(`compare.rows.${row}`) as string) : t(`compare.rows.${row}`, { count: DOCUMENT_LANGUAGES.length }),
         cells: cells.map((c) => (typeof c === 'number' ? number.format(c) : typeof c === 'string' ? t(`compare.cell.${c}`) : c)),
         hint: COMPARISON_ADDONS[row] ? t('compare.addonHint') : undefined
       }))
@@ -90,25 +109,37 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
     transferPrice: t.raw('addons.transferPrice') as string,
     packs: PACK_KEYS.map((k) => addonItem('packs', k, PACKS[k].plans)),
     recurring: RECURRING_ADDON_KEYS.map((k) => addonItem('recurring', k, RECURRING_ADDONS[k].plans)),
-    notes: [t('addons.notes.packs'), t('addons.notes.recurring'), t('addons.notes.payment', { percent: BANK_TRANSFER_SURCHARGE_PERCENT }), t('addons.notes.business')]
+    notes: [t('addons.notes.packs'), t('addons.notes.recurring'), t('addons.notes.payment', { percent: BANK_TRANSFER_SURCHARGE_PERCENT }), t('addons.notes.business')],
+    currencyNote: t.raw('addons.currencyNote') as string
   };
 
   // Questions people ask before paying, mirrored 1:1 in FAQPage data.
   // Add-on prices in the answers come from the same catalogue as the cards.
-  const faqParams = { percent: BANK_TRANSFER_SURCHARGE_PERCENT, ...addonFaqParams(currency, locale) };
-  const faq = (t.raw('faq.items') as { q: string }[]).map(({ q }, i) => ({ q, a: t(`faq.items.${i}.a`, faqParams) }));
+  // An item with `aOther` names Czech or Slovak features (ISDOC and ARES, the
+  // partner split) in `a`; the default country picks the answer that is true
+  // for it, so the FAQ and its FAQPage data never promise them elsewhere.
+  const faqParams = { percent: BANK_TRANSFER_SURCHARGE_PERCENT, ...addonFaqParams(addonCurrency, locale) };
+  const otherAnswer: Record<number, boolean> = { 0: !defaultCaps.legacy, 8: !addonApplies('extra_partner', defaultCaps) };
+  const faq = (t.raw('faq.items') as { q: string; aOther?: string }[]).map(({ q, aOther }, i) => ({
+    q,
+    a: t(`faq.items.${i}.${aOther && otherAnswer[i] ? 'aOther' : 'a'}`, faqParams)
+  }));
 
   // One Offer per plan at its yearly-billed monthly price, in the currency
-  // this locale shows first. That is the card-subscription price, the one the
-  // cards show as the headline; the dearer bank-transfer price is a secondary
-  // line on the page and deliberately not a second Offer. Packs and add-ons
-  // are listed on the page in the same currency, so they get an Offer each
-  // too, at the card price shown; nothing the page does not show.
+  // the default country shows first. That is the card-subscription price, the
+  // one the cards show as the headline; the dearer bank-transfer price is a
+  // secondary line on the page and deliberately not a second Offer. Packs and
+  // add-ons the default country gets are listed in the same currency, so they
+  // get an Offer each too, at the card price shown. When the plans are in a
+  // currency the add-ons have no price in (the proposed local prices), the
+  // add-ons show in euro, and are left out here so one list never mixes
+  // currencies. Nothing the page does not show by default.
+  const addonOffers = addonCurrency === currency;
   const addonOffer = (item: AddonItemCopy, price: number) => ({
     '@type': 'Offer',
     name: item.name,
     price: String(price),
-    priceCurrency: currency,
+    priceCurrency: addonCurrency,
     url: `${SITE_URL}/${locale}/pricing#addons`
   });
   const structuredData = [
@@ -123,12 +154,18 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
         ...PLANS.map((plan) => ({
           '@type': 'Offer',
           name: copy[plan.key]?.name ?? plan.key,
-          price: String(plan.price[currency].yearly),
+          price: String(planPrice(plan, currency).yearly),
           priceCurrency: currency,
           url: `${SITE_URL}/${locale}/pricing`
         })),
-        ...addons.packs.map((item) => addonOffer(item, PACKS[item.key as keyof typeof PACKS].price[currency])),
-        ...addons.recurring.map((item) => addonOffer(item, RECURRING_ADDONS[item.key as keyof typeof RECURRING_ADDONS].price[currency]))
+        ...(addonOffers
+          ? [
+              ...addons.packs.filter((item) => addonApplies(item.key, defaultCaps)).map((item) => addonOffer(item, PACKS[item.key as keyof typeof PACKS].price[addonCurrency])),
+              ...addons.recurring
+                .filter((item) => addonApplies(item.key, defaultCaps))
+                .map((item) => addonOffer(item, RECURRING_ADDONS[item.key as keyof typeof RECURRING_ADDONS].price[addonCurrency]))
+            ]
+          : [])
       ]
     },
     breadcrumbLd(locale, [
@@ -153,8 +190,15 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
         plans={PLANS}
         copy={copy}
         locale={locale}
-        initialCurrency={currency}
+        countries={countries}
+        caps={caps}
+        initialCountry={defaultCountry}
         labels={{
+          country: t('countryLabel'),
+          standards: t.raw('standards') as Record<string, string>,
+          packTax: t.raw('packTax') as Record<string, string>,
+          limitsNotePack: t('limitsNotePack'),
+          notOnSale: t('notOnSale'),
           yearly: t('yearly'),
           monthly: t('monthly'),
           yearlySave: t('yearlySave'),

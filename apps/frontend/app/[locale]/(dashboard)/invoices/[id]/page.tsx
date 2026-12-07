@@ -36,6 +36,7 @@ import { cn } from '@/lib/utils';
 import { countryFeatures, homeCurrencyForCountry, lawUrl } from '@faktur/cz-compliance';
 import { AttachmentsPanel, type Attachment } from './attachments-panel';
 import { InvoiceActions } from './invoice-actions';
+import { loadPeppol } from './peppol-data';
 import { InvoiceLockBar, UnlockInvoice } from './invoice-lock';
 import { RecordLock } from '@/components/record-lock';
 import { mayChangeLock } from '@/lib/record-lock';
@@ -177,6 +178,12 @@ export default async function InvoiceDetailPage(props: { params: Promise<{ id: s
       : false;
   const confidential =
     amountsSealed || [invoice.noteAbove, invoice.noteBelow, invoice.buyerContactPerson, ...buyerTexts, ...items.map((item) => item.description)].some(isSealed);
+  // Peppol is offered only where this deployment has a provider and the
+  // company's country is one we can send for; a sealed document never goes.
+  const peppol =
+    invoice.invoiceNumber && !confidential && (invoice.documentType === 'invoice' || invoice.documentType === 'credit_note')
+      ? await loadPeppol(invoice.id)
+      : null;
   // The browser opens these to put the document key into the client link (components/vault/client-link.tsx).
   // Only a snapshot can be re-keyed: a draft without one follows the live contact.
   const sealedBuyer = snapshot
@@ -360,6 +367,7 @@ export default async function InvoiceDetailPage(props: { params: Promise<{ id: s
           xrechnung={countryFeatures(homeCountry ?? 'CZ').xrechnung}
           hybridPdf={countryFeatures(homeCountry ?? 'CZ').hybridPdf}
           taxCountry={homeCountry}
+          peppol={peppol}
         />
         {amountsSealed && encAmounts && invoice.documentType !== 'credit_note' && (
           <SealedPaymentsPanel
@@ -602,6 +610,12 @@ export default async function InvoiceDetailPage(props: { params: Promise<{ id: s
                         ? t('fxLabelOn', { date: formatDate(fx.date, locale) ?? fx.date })
                         : fx.kind === 'ecb'
                           ? t('fxLabelEcbOn', { date: formatDate(fx.date, locale) ?? fx.date })
+                          : fx.kind === 'ecbCross'
+                          ? t('fxLabelEcbCrossOn', { date: formatDate(fx.date, locale) ?? fx.date })
+                          : fx.kind === 'bank'
+                          ? t('fxLabelBankOn', { bank: fx.bank, date: formatDate(fx.date, locale) ?? fx.date })
+                          : fx.kind === 'bankMonth'
+                          ? t('fxLabelBankMonth', { bank: fx.bank, month: fx.month })
                           : fx.kind === 'annual'
                           ? t('fxLabelAnnual', { year: fx.year })
                           : fx.kind === 'manual'

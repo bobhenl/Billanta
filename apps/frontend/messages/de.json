@@ -76,8 +76,8 @@
       "teamRoles": "Teamrollen"
     },
     "hero": {
-      "title": "Rechnungen für Unternehmen in Tschechien und der Slowakei, ohne Papierkram",
-      "subtitle": "Stellen Sie Rechnungen per Sprachnachricht über Telegram oder WhatsApp aus, exportieren Sie sie nach ISDOC und verlassen Sie sich darauf, dass alles mit ARES und den geltenden Vorschriften übereinstimmt.",
+      "title": "Online-Rechnungen, die auch die Zahlungen im Blick behalten",
+      "subtitle": "Eine Rechnung in einer Minute, auch per Sprachnachricht. Zahlungen von der Bank werden ihr automatisch zugeordnet.",
       "cta": "Kostenloses Konto erstellen",
       "note": "Keine Kreditkarte nötig. Oder ganz ohne Registrierung: <write>Rechnung ausfüllen</write> · <voice>Rechnung diktieren</voice>"
     },
@@ -115,8 +115,8 @@
         "description": "Die gesamte App und Ihre Rechnungen funktionieren vom ersten Tag an in drei Sprachen."
       },
       "qr": {
-        "title": "Ein QR-Zahlungscode auf jeder Rechnung",
-        "description": "Jede Rechnung trägt einen QR-Code nach dem Standard der Tschechischen Bankenvereinigung. Hinterlegen Sie Kontonummer oder IBAN, und Ihr Kunde scannt einfach und zahlt."
+        "title": "Ein Zahlungs-QR-Code auf Ihren Rechnungen",
+        "description": "QR Platba für tschechische Konten, PAY by square für slowakische und der EPC-Code für Euro-Konten mit IBAN: Ihr Kunde scannt und zahlt."
       },
       "bankSync": {
         "title": "Bank- und PayPal-Zahlungen werden automatisch zugeordnet",
@@ -127,8 +127,8 @@
         "description": "Billanta behält offene Rechnungen im Blick und sendet dem Kunden eine Erinnerung mit Rechnungslink und QR-Zahlung."
       },
       "vat": {
-        "title": "USt.-Erklärung für EPO",
-        "description": "Aus Rechnungen und Ausgaben erstellen wir die USt.-Erklärung und die Kontrollmeldung als XML für das tschechische Steuerportal."
+        "title": "Umsatzsteuer-Erklärung aus Ihren Rechnungen",
+        "description": "Tschechische und slowakische Firmen erhalten die USt.-Erklärung und die Kontrollmeldung als XML zum Einreichen. Im Vereinigten Königreich, in Irland, Australien, Neuseeland, Kanada und Singapur sehen Sie den Betrag für jedes Feld Ihrer Erklärung."
       },
       "expenses": {
         "title": "Belege aus einem Foto",
@@ -266,8 +266,8 @@
       "navLabel": "Links in der Fußzeile"
     },
     "seo": {
-      "title": "Billanta – Online-Rechnungen für Unternehmen in Tschechien und der Slowakei",
-      "description": "Stellen Sie Rechnungen mit ISDOC-Export, ARES-Kundensuche und QR-Zahlungscode aus. Diktieren Sie einen Entwurf als Sprachnachricht über Telegram oder WhatsApp. Kostenlos starten."
+      "title": "Billanta – kostenlose Online-Rechnungen für Selbstständige und kleine Unternehmen",
+      "description": "Online-Rechnungen für Selbstständige und kleine Unternehmen. Eine Rechnung in einer Minute, auch per Sprache. Bankzahlungen werden automatisch zugeordnet, Mahnungen gehen von selbst raus. Kostenlos starten."
     },
     "faq": {
       "title": "Häufige Fragen",
@@ -279,6 +279,10 @@
         "slovakia": {
           "q": "Funktioniert Billanta für die Slowakei?",
           "a": "Ja. Die App ist auf Slowakisch verfügbar, sucht Kunden im slowakischen RPO-Register, druckt einen PAY-by-square-QR-Code auf Rechnungen, und die Tarife sind in Euro bepreist. Im Plus-Tarif erstellt sie die slowakische USt.-Erklärung, Kontrollmeldung und Zusammenfassende Meldung für eDane. UBL-E-Rechnungsdateien (Peppol BIS 3.0) erzeugt sie bereits; der Versand über das Peppol-Netz für die E-Rechnungspflicht ab 2027 ist in Arbeit."
+        },
+        "countries": {
+          "q": "Kann ich Billanta auch außerhalb Tschechiens und der Slowakei nutzen?",
+          "a": "Ja. Auch Firmen aus Österreich, Zypern, Dänemark, Estland, Finnland, Deutschland, Irland, Lettland, Litauen, Luxemburg, Malta, den Niederlanden, Schweden, dem Vereinigten Königreich, den USA, Kanada, Australien, Neuseeland, Singapur und Hongkong können sich registrieren. Rechnungen tragen die Steuernummern, Steuersätze und die Sprache Ihres Landes (oder Englisch), und Sie sehen den Steuerkalender Ihres Landes. Wiederkehrende Rechnungen, Zahlungserinnerungen, der Abgleich von Bankzahlungen, das Kundenportal und die API funktionieren überall gleich. Deutsche Firmen können XRechnung-Dateien herunterladen, im Vereinigten Königreich, in Irland, Australien, Neuseeland, Kanada und Singapur sehen Sie die Beträge für Ihre Erklärung. ISDOC, die tschechischen und slowakischen Steuerformulare und die Exporte für Pohoda und Money S3 gibt es nur für tschechische und slowakische Firmen."
         },
         "isdoc": {
           "q": "Was ist ISDOC und wozu brauche ich es?",
@@ -1381,7 +1385,11 @@
       "moreDetails": "Weitere Angaben",
       "companyId": "Registernummer",
       "vatId": "USt-IdNr.",
-      "taxIdInvalid": "Diese Nummer passt nicht zum Format des Landes des Kunden."
+      "taxIdInvalid": "Diese Nummer passt nicht zum Format des Landes des Kunden.",
+      "peppolId": "Peppol-ID des Kunden",
+      "peppolHint": "Die Adresse des Kunden im Peppol-Netz, z. B. 0208:0403199702 für eine belgische oder 0192:974760673 für eine norwegische Firma. Nur ausfüllen, wenn sie von der Adresse aus Firmen- oder USt-Nummer abweicht.",
+      "peppolFormat": "Eine Peppol-ID hat die Form Schema:Nummer, z. B. 0208:0403199702.",
+      "peppolChecksum": "Die Nummer in dieser Peppol-ID hat eine falsche Prüfziffer."
     },
     "detail": {
       "title": "Kontaktdetails",
@@ -2171,6 +2179,7 @@
       "countryHint": "Zweistelliger Ländercode: CZ, SK, DE…",
       "registryNoteHint": "Im Handelsregister eingetragene Unternehmen müssen dies auf Rechnungen angeben. Einzelunternehmer können das Feld leer lassen.",
       "ibanHint": "Kontonummer und Bankleitzahl genügen – die IBAN wird vor allem für Zahlungen aus dem Ausland benötigt.",
+      "ibanHintSwissQr": "Rechnungen in CHF und EUR erhalten einen Schweizer QR-Einzahlungsschein mit dieser IBAN. Mit einer QR-IBAN bekommt jede Rechnung eine QR-Referenz, sonst eine RF-Referenz aus der Rechnungsnummer.",
       "defaultDueDaysHint": "Wie viele Tage nach Ausstellung eine neue Rechnung fällig ist. Üblich sind 14.",
       "defaultsMoved": "Die Rechnungsvorgaben finden Sie unter",
       "defaultsLink": "Einstellungen › Rechnungen",
@@ -2698,7 +2707,8 @@
         "modes": {
           "cnb_daily": "Tageskurs der ČNB",
           "none": "Umrechnung in {home} nicht drucken",
-          "ecb_daily": "Tageskurs der EZB"
+          "ecb_daily": "Tageskurs der EZB",
+          "official": "Amtlicher Kurs ({bank})"
         },
         "cnbDailyHint": "Der am Leistungsdatum gültige ČNB-Kurs, wie es § 38 des tschechischen Umsatzsteuergesetzes für die USt. verlangt. Hat die ČNB an diesem Tag keinen Kurs veröffentlicht, wird der letzte vorherige verwendet. Ein Beleg mit USt. verwendet immer diesen Kurs.",
         "noneHint": "Der Beleg zeigt keine Umrechnung in CZK. Der ČNB-Kurs wird für Ihre Berichte trotzdem gespeichert.",
@@ -2735,7 +2745,10 @@
         "hintPack": "Wie ein Betrag in Fremdwährung in {home} umgerechnet wird. Der Kurs wird beim Ausstellen mit dem Beleg gespeichert und ändert sich danach nicht mehr.",
         "ecbDailyHintPack": "Der EZB-Referenzkurs des Tages (bei Währungen außerhalb des Euro ein Kreuzkurs). Schreibt Ihr Land einen anderen Kurs vor, etwa den der Zentralbank, tragen Sie ihn im Beleg ein.",
         "nonePayerPack": "Wer Umsatzsteuer ausweist, muss sie auf der Rechnung in {home} angeben (Art. 230 MwSt-Richtlinie), daher gibt es diese Option nicht. Rechnungen nutzen den EZB-Kurs.",
-        "noneHintPack": "Der Beleg zeigt keine Umrechnung in {home}. Der EZB-Kurs wird trotzdem für Ihre Auswertungen gespeichert."
+        "noneHintPack": "Der Beleg zeigt keine Umrechnung in {home}. Der EZB-Kurs wird trotzdem für Ihre Auswertungen gespeichert.",
+        "officialHintPack": "Der von {bank} veröffentlichte Kurs zum Leistungsdatum nach den Regeln Ihres Landes. Hat {bank} für die Währung oder den Tag keinen Kurs, gilt der EZB-Kreuzkurs, und der Beleg weist das aus.",
+        "nonePayerOfficial": "Wer Umsatzsteuer ausweist, muss sie auf der Rechnung in {home} angeben (Art. 230 MwSt-Richtlinie), daher gibt es diese Option nicht. Rechnungen nutzen den {bank}-Kurs.",
+        "noneHintOfficial": "Der Beleg zeigt keine Umrechnung in {home}. Der {bank}-Kurs wird trotzdem für Ihre Auswertungen gespeichert."
       },
       "groups": {
         "items": "Positionen",
@@ -4336,14 +4349,15 @@
       "no_ico": "Tragen Sie zuerst die IČO des Unternehmens in den Unternehmenseinstellungen ein.",
       "business_ico_required": "Bezahlte Tarife und Zusatzoptionen gibt es nur für Unternehmen. Tragen Sie zuerst eine gültige IČO in den Firmeneinstellungen ein.",
       "business_vat_id_required": "Tragen Sie zuerst die USt-IdNr. in den Firmeneinstellungen ein.",
-      "business_country_unsupported": "Bezahlte Tarife und Zusatzoptionen verkaufen wir vorerst nur an Unternehmen in der EU.",
+      "business_country_unsupported": "An Unternehmen aus diesem Land verkaufen wir bezahlte Tarife und Zusatzoptionen noch nicht.",
       "business_vat_id_invalid": "Das EU-Register VIES kennt diese USt-IdNr. nicht. Prüfen Sie sie in den Firmeneinstellungen.",
       "business_vat_check_unavailable": "Die USt-IdNr. lässt sich gerade nicht in VIES prüfen. Bitte versuchen Sie es gleich noch einmal.",
       "pack_not_on_plan": "Ihr Tarif bietet dieses Paket nicht an.",
       "addon_not_on_plan": "Ihr Tarif bietet diese Zusatzoption nicht an.",
       "addon_unchanged": "Das Abo hat bereits diese Anzahl.",
       "addon_needs_active_subscription": "Weitere Einheiten eines Zusatzpakets lassen sich erst nach der Testphase hinzufügen, wenn das Abo bezahlt wird.",
-      "addon_payment_failed": "Die Kartenzahlung ist fehlgeschlagen, das Zusatzpaket wurde nicht hinzugefügt. Prüfen Sie Ihre Karte im Abo-Portal."
+      "addon_payment_failed": "Die Kartenzahlung ist fehlgeschlagen, das Zusatzpaket wurde nicht hinzugefügt. Prüfen Sie Ihre Karte im Abo-Portal.",
+      "business_tax_id_required": "Tragen Sie zuerst eine gültige Handelsregister- oder Steuernummer (VAT, GST) Ihres Landes in den Firmeneinstellungen ein."
     },
     "portalHint": "Im Stripe-Portal können Sie Karte oder Rechnungsdaten ändern und Rechnungen herunterladen.",
     "sub": {
@@ -4387,8 +4401,9 @@
     "buyer": {
       "business_ico_required": "Bezahlte Tarife und Zusatzoptionen verkaufen wir an Unternehmen. Tragen Sie zuerst eine gültige IČO in den Firmeneinstellungen ein.",
       "business_vat_id_required": "Bezahlte Tarife und Zusatzoptionen verkaufen wir an Unternehmen. Tragen Sie zuerst die USt-IdNr. in den Firmeneinstellungen ein.",
-      "business_country_unsupported": "Bezahlte Tarife und Zusatzoptionen verkaufen wir vorerst nur an Unternehmen in der EU.",
-      "link": "Firmeneinstellungen öffnen"
+      "business_country_unsupported": "An Unternehmen aus diesem Land verkaufen wir bezahlte Tarife und Zusatzoptionen noch nicht.",
+      "link": "Firmeneinstellungen öffnen",
+      "business_tax_id_required": "Bezahlte Tarife und Zusatzoptionen verkaufen wir an Unternehmen. Tragen Sie zuerst eine gültige Handelsregister- oder Steuernummer (VAT, GST) Ihres Landes in den Firmeneinstellungen ein."
     },
     "addons": {
       "title": "Pakete und Zusatzoptionen",
@@ -4964,11 +4979,11 @@
   },
   "about": {
     "title": "Über Billanta",
-    "lead": "Billanta ist ein Rechnungsprogramm, das auf den offenen Standards aufbaut, auf denen die Rechnungsstellung in Tschechien und der Slowakei ohnehin beruht – statt an ihnen vorbei.",
+    "lead": "Billanta ist ein Online-Rechnungsprogramm für Freelancer und kleine Unternehmen. Es entstand in Tschechien und der Slowakei auf den offenen Standards, auf denen die Rechnungsstellung dort schon läuft, und steht heute auch Firmen aus 20 weiteren Ländern offen.",
     "whatTitle": "Was Billanta macht",
-    "whatBody": "Billanta stellt Rechnungen im ISDOC-Format aus, übernimmt die Daten Ihrer Geschäftspartner direkt aus dem Handelsregister ARES und hält Ihren Nummernkreis und die USt.-Sätze konsistent – Sie müssen also nicht mehr die Tabellenvorlage vom letzten Monat kopieren. Sie können auch eine Sprachnachricht über Telegram oder WhatsApp senden, und Billanta macht daraus einen Rechnungsentwurf zur kurzen Prüfung – endgültig wird er erst, wenn Sie ihn selbst bestätigen.",
+    "whatBody": "Billanta stellt Rechnungen mit den Steuersätzen und Steuernummern Ihres Landes aus, hält Ihre Nummernkreise sauber, gleicht Bankzahlungen ab und erinnert Kunden, die nicht bezahlt haben. Sie können eine Rechnung auch über Telegram oder WhatsApp diktieren: Aus der Sprachnachricht wird ein Entwurf, ausgestellt wird er erst, wenn Sie ihn bestätigen. Tschechische und slowakische Firmen bekommen zusätzlich den ISDOC-Export und Firmendaten aus den Registern ARES und RPO.",
     "whoTitle": "Für wen es gedacht ist",
-    "whoBody": "Wir entwickeln Billanta für Freiberufler und kleine Unternehmen in Tschechien und der Slowakei – für Menschen, die ihre Rechnungen selbst zwischen zwei Kundenterminen schreiben, nicht für eine Finanzabteilung mit eigener IT.",
+    "whoBody": "Wir bauen es für Freelancer und kleine Unternehmen, die ihre Rechnungen zwischen zwei Kundenterminen selbst schreiben, nicht für eine Finanzabteilung mit eigener IT.",
     "whyTitle": "Warum wir es entwickelt haben",
     "whyBody": "Die Rechnungsstellung hat uns immer länger gekostet als nötig – IČO in ARES nachschlagen, die nächste Rechnungsnummer von Hand mitzählen, den Laptop aufklappen, nur um auf dem Rückweg vom Kunden eine einzige Position abzurechnen. Wir wollten etwas, das uns diesen Teil abnimmt und uns nur noch das entscheiden lässt, was wirklich zählt: ob die Rechnung stimmt, bevor sie rausgeht.",
     "seoTitle": "Über Billanta – Rechnungen mit ISDOC, ARES und QR"
@@ -5101,58 +5116,59 @@
         "name": "Free",
         "tagline": "Zum Ausprobieren und für gelegentliche Rechnungen",
         "cta": "Kostenlos starten",
-        "features": [
-          "10 Belege pro Monat inklusive",
-          "1 Nutzer + Buchhaltung",
-          "ISDOC, QR-Zahlung, Registerabfrage und VIES",
-          "5 KI-Credits pro Monat",
-          "Überwachung der USt.-Schwelle und Steuerkalender",
-          "Zeiterfassung und Datensicherung"
-        ]
+        "features": {
+          "docs": "10 Belege pro Monat inklusive",
+          "users": "1 Nutzer + Buchhaltung",
+          "isdoc": "ISDOC, QR-Zahlung, Registerabfrage und VIES",
+          "ai": "5 KI-Credits pro Monat",
+          "czTax": "Überwachung der USt.-Schwelle und Steuerkalender",
+          "timeBackups": "Zeiterfassung und Datensicherung",
+          "csv": "CSV-Export von Rechnungen und Ausgaben"
+        }
       },
       "start": {
         "name": "Start",
         "tagline": "Für Freiberufler, die regelmäßig fakturieren",
         "cta": "Start wählen",
-        "features": [
-          "Unbegrenzte Belege",
-          "Abgleich von Bank- und PayPal-Zahlungen",
-          "Automatische Zahlungserinnerungen",
-          "Wiederkehrende Rechnungen und Kundenportal",
-          "Kennzahlen für die Einkommensteuer",
-          "Export für Pohoda und Money S3",
-          "API und Webhooks (1.000 Anfragen)",
-          "30 KI-Credits pro Monat",
-          "Kostenloser Zugang für die Buchhaltung",
-          "Rechnungen ohne Billanta-Fußzeile"
-        ]
+        "features": {
+          "unlimited": "Unbegrenzte Belege",
+          "bankPaypal": "Abgleich von Bank- und PayPal-Zahlungen",
+          "reminders": "Automatische Zahlungserinnerungen",
+          "recurringPortal": "Wiederkehrende Rechnungen und Kundenportal",
+          "incomeTax": "Kennzahlen für die Einkommensteuer",
+          "pohoda": "Export für Pohoda und Money S3",
+          "api1k": "API und Webhooks (1.000 Anfragen)",
+          "ai30": "30 KI-Credits pro Monat",
+          "accountantFree": "Kostenloser Zugang für die Buchhaltung",
+          "noFooter": "Rechnungen ohne Billanta-Fußzeile"
+        }
       },
       "plus": {
         "name": "Plus",
         "tagline": "Die KI erledigt den Großteil der Arbeit",
         "cta": "Plus wählen",
-        "features": [
-          "Alles aus Start",
-          "150 KI-Credits pro Monat",
-          "USt.-Erklärung, Kontrollmeldung und Zusammenfassende Meldung für CZ und SK",
-          "Kartenzahlung auf Rechnungen",
-          "3 Benutzer + Buchhaltung",
-          "API und Webhooks (10.000 Anfragen)",
-          "Bevorzugter Support"
-        ]
+        "features": {
+          "allStart": "Alles aus Start",
+          "ai150": "150 KI-Credits pro Monat",
+          "vatFilings": "USt.-Erklärung, Kontrollmeldung und Zusammenfassende Meldung für CZ und SK",
+          "cards": "Kartenzahlung auf Rechnungen",
+          "users3": "3 Benutzer + Buchhaltung",
+          "api10k": "API und Webhooks (10.000 Anfragen)",
+          "priority": "Bevorzugter Support"
+        }
       },
       "business": {
         "name": "Business",
         "tagline": "Für Teams und mehrere Unternehmen",
         "cta": "Business wählen",
-        "features": [
-          "Alles aus Plus",
-          "Nettoeinkommen auf bis zu 10 Partner aufteilen",
-          "10 Benutzer mit Rollen",
-          "500 KI-Credits pro Monat",
-          "API und Webhooks (50.000 Anfragen)",
-          "Bevorzugter Support"
-        ]
+        "features": {
+          "allPlus": "Alles aus Plus",
+          "netIncome": "Nettoeinkommen auf bis zu 10 Partner aufteilen",
+          "users10": "10 Benutzer mit Rollen",
+          "ai500": "500 KI-Credits pro Monat",
+          "api50k": "API und Webhooks (50.000 Anfragen)",
+          "priority": "Bevorzugter Support"
+        }
       }
     },
     "limitsNote": "Im Free-Tarif stellen Sie 10 Belege pro Monat aus, Gutschriften zählen nicht mit. Den Export für Pohoda oder Money S3 können Sie einmal im Monat testen, die USt.-Dateien einmal.",
@@ -5174,7 +5190,7 @@
         "types": "Rechnungen, Proformarechnungen, Gutschriften und Angebote",
         "isdoc": "ISDOC, QR-Zahlung, Registerabfrage und VIES",
         "currencies": "Fremdwährungen mit Zentralbankkursen",
-        "languages": "Belege auf Tschechisch, Slowakisch und Englisch",
+        "languages": "Belege in {count} Sprachen",
         "recurring": "Wiederkehrende Rechnungen",
         "reminders": "Zahlungserinnerungen bei Verzug",
         "bank": "Abgleich von Bankzahlungen",
@@ -5200,7 +5216,10 @@
         "stripe": "Stripe-Zahlungen synchronisieren",
         "vatFilingsSk": "USt.-Erklärung, Kontrollmeldung und Zusammenfassende Meldung (SK)",
         "netIncome": "Nettoeinkommen: Partner in der Aufteilung",
-        "webhooks": "Webhooks"
+        "webhooks": "Webhooks",
+        "packCalendar": "Steuerkalender – {country}",
+        "returnSummary": "{form}-Übersicht für die Steuererklärung",
+        "csvExport": "CSV-Export von Rechnungen und Ausgaben"
       },
       "cell": {
         "docsFree": "10",
@@ -5243,7 +5262,8 @@
       "items": [
         {
           "q": "Ist Billanta kostenlos?",
-          "a": "Ja. Der Free-Tarif ist zeitlich unbegrenzt und benötigt keine Karte. Er umfasst 10 Belege pro Monat. Wenn Sie mehr brauchen, hat Start keine Belegbegrenzung. ISDOC, QR-Zahlungen und die Firmensuche im ARES-Register sind in jedem Tarif enthalten."
+          "a": "Ja. Der Free-Tarif ist zeitlich unbegrenzt und benötigt keine Karte. Er umfasst 10 Belege pro Monat. Wenn Sie mehr brauchen, hat Start keine Belegbegrenzung. ISDOC, QR-Zahlungen und die Firmensuche im ARES-Register sind in jedem Tarif enthalten.",
+          "aOther": "Ja. Der Free-Tarif ist zeitlich unbegrenzt und benötigt keine Karte. Er umfasst 10 Belege pro Monat. Wenn Sie mehr brauchen, hat Start keine Belegbegrenzung."
         },
         {
           "q": "Sind die Preise inklusive USt.?",
@@ -5275,7 +5295,8 @@
         },
         {
           "q": "Kann ich Nutzer oder Firmen ohne größeren Tarif hinzufügen?",
-          "a": "Ja. In Plus und Business kostet ein weiterer Nutzer {extraUser} im Monat, in bezahlten Tarifen ein Partner bei der Aufteilung des Nettoeinkommens {extraPartner}, und in jedem Tarif 10 weitere Firmen {companySlots} im Monat. Zusatzoptionen sind jederzeit kündbar."
+          "a": "Ja. In Plus und Business kostet ein weiterer Nutzer {extraUser} im Monat, in bezahlten Tarifen ein Partner bei der Aufteilung des Nettoeinkommens {extraPartner}, und in jedem Tarif 10 weitere Firmen {companySlots} im Monat. Zusatzoptionen sind jederzeit kündbar.",
+          "aOther": "Ja. In Plus und Business kostet ein weiterer Nutzer {extraUser} im Monat, und in jedem Tarif 10 weitere Firmen {companySlots} im Monat. Zusatzoptionen sind jederzeit kündbar."
         }
       ]
     },
@@ -5328,8 +5349,24 @@
           "name": "10 weitere Firmen",
           "body": "Legen Sie als Inhaber 10 Firmen mehr an."
         }
-      }
-    }
+      },
+      "currencyNote": "Pakete und Zusatzoptionen gibt es nur in Euro und Kronen, zu einem Tarif in {currency} lassen sie sich noch nicht hinzufügen."
+    },
+    "standards": {
+      "ubl": "UBL-E-Rechnung",
+      "xrechnung": "XRechnung",
+      "ksef": "KSeF-Datei",
+      "epcQr": "EPC-Zahlungs-QR-Code",
+      "vies": "USt-IdNr.-Prüfung über VIES"
+    },
+    "packTax": {
+      "calendar": "Steuerkalender – {country}",
+      "calendarReturn": "Steuerkalender und {form}-Übersicht – {country}",
+      "return": "{form}-Übersicht für die Steuererklärung"
+    },
+    "limitsNotePack": "Im Free-Tarif stellen Sie 10 Belege pro Monat aus, Gutschriften zählen nicht mit.",
+    "notOnSale": "An Unternehmen aus diesem Land verkaufen wir bezahlte Tarife noch nicht. Free funktioniert überall und ohne Zeitlimit.",
+    "countryLabel": "Land Ihres Unternehmens"
   },
   "cookies": {
     "banner": {
@@ -6158,6 +6195,9 @@
       "editNote": "Sie haben diese Rechnung bereits an den Kunden gesendet ({date}). Nach dem Bearbeiten bietet die Detailseite an, ihm die korrigierte Version zu senden."
     },
     "fxLabelEcbOn": "EZB-Kurs zum {date}",
+    "fxLabelEcbCrossOn": "EZB-Kreuzkurs vom {date}",
+    "fxLabelBankOn": "{bank}-Kurs vom {date}",
+    "fxLabelBankMonth": "{bank}-Monatskurs {month}",
     "received": {
       "title": "Erhaltene Zahlung",
       "date": "Eingegangen",
@@ -6203,9 +6243,56 @@
       "currency_mismatch": "Die Zahlung ist in einer anderen Währung als der Beleg.",
       "invoice_number_exhausted": "Der Nummernkreis ist ausgeschöpft. Ändern Sie sein Format in den Einstellungen.",
       "rate_limited": "Zu viele Versuche in kurzer Zeit. Versuchen Sie es gleich noch einmal.",
-      "self_billed_by_platform": "Diese Rechnung stellt die Plattform selbst aus (Gutschriftverfahren). Erfassen Sie ihre Nummer unter Einstellungen → Auszahlungen von Plattformen."
+      "self_billed_by_platform": "Diese Rechnung stellt die Plattform selbst aus (Gutschriftverfahren). Erfassen Sie ihre Nummer unter Einstellungen → Auszahlungen von Plattformen.",
+      "einvoicing_disabled": "Der Versand über Peppol ist hier noch nicht eingeschaltet.",
+      "einvoicing_country_unsupported": "Für das Land Ihrer Firma unterstützen wir den Versand über Peppol noch nicht.",
+      "einvoicing_company_id_required": "Ergänzen Sie in den Firmendaten die Registernummer der Firma.",
+      "einvoicing_dic_required": "Ergänzen Sie in den Firmendaten die Steuernummer (DIČ).",
+      "einvoice_participant_taken": "Diese Peppol-Adresse nutzt bereits eine andere Firma.",
+      "einvoice_participant_not_registered": "Die Firma ist noch nicht bei Peppol registriert.",
+      "einvoice_sealed_document": "Ein Beleg mit verschlüsselten Daten kann nicht über Peppol gehen.",
+      "einvoice_ubl_invalid": "Die E-Rechnung hat die Prüfung nicht bestanden. Beheben Sie die angezeigten Fehler.",
+      "einvoice_receiver_unknown": "Der Kunde hat keine Peppol-Adresse. Ergänzen Sie Firmen-, USt-Nummer oder Peppol-ID.",
+      "einvoice_sender_mismatch": "Die Lieferantenadresse in der E-Rechnung passt nicht zur Peppol-Registrierung der Firma.",
+      "einvoice_already_sent": "Dieser Beleg wurde bereits über Peppol gesendet."
     },
-    "searchLabel": "Belege durchsuchen"
+    "searchLabel": "Belege durchsuchen",
+    "peppolSend": {
+      "action": "Über Peppol senden",
+      "title": "Über Peppol senden",
+      "send": "Senden",
+      "body": "Der Beleg geht als E-Rechnung (UBL, Peppol BIS 3.0) direkt in das Buchhaltungssystem des Kunden. Die gesendete Datei bewahren wir als Archivkopie auf.",
+      "alreadySent": "Dieser Beleg ist bereits im Peppol-Netz. Erneut senden geht nur nach einer Ablehnung oder einem Fehler.",
+      "done": "Über Peppol gesendet: {status}",
+      "statusLabel": "Status",
+      "receiver": "Empfänger: {id}",
+      "register": "Firma bei Peppol registrieren",
+      "registerAgain": "Neuen Bestätigungslink holen",
+      "registered": "Die Firma ist bei Peppol registriert.",
+      "registerPending": "Die Registrierung wartet auf die Bestätigung der Firma.",
+      "notRegistered": "Vor dem Senden muss die Firma bei Peppol unter {id} registriert sein.",
+      "verify": "Firma beim Anbieter bestätigen",
+      "idMissing": "In den Firmendaten fehlt die Firmen- oder USt-Nummer, aus der die Peppol-Adresse entsteht.",
+      "askOwner": "Die Registrierung kann der Inhaber oder ein Admin der Firma starten.",
+      "status": {
+        "queued": "in Warteschlange",
+        "sent": "gesendet",
+        "delivered": "zugestellt",
+        "reported": "gemeldet",
+        "rejected": "abgelehnt",
+        "failed": "Fehler"
+      },
+      "reason": {
+        "provider_unavailable": "Anbieter nicht erreichbar, bitte erneut versuchen",
+        "recipient_not_found": "Empfänger ist nicht im Peppol-Netz",
+        "document_not_supported": "Empfänger nimmt diesen Belegtyp nicht an",
+        "validation": "Beleg hat die Prüfung nicht bestanden",
+        "recipient_rejected": "Empfänger hat den Beleg abgelehnt",
+        "transport": "Übertragungsfehler",
+        "duplicate": "doppelter Beleg",
+        "other": "anderer Fehler"
+      }
+    }
   },
   "invite": {
     "title": "Einladung ins Team",
@@ -6611,8 +6698,8 @@
   "featurePages": {
     "indexTitle": "Funktionen für die Rechnungsstellung",
     "indexHeading": "Alles, was Freiberufler und kleine Unternehmen zum Rechnungsschreiben brauchen",
-    "indexLead": "Jede Funktion hat eine eigene Seite mit Beschreibung, Ablauf und Antworten auf häufige Fragen. Alles steckt in einer App – ohne Add-ons oder Zusatzmodule.",
-    "indexDescription": "Rechnungsfunktionen: QR-Zahlungen, ISDOC, ARES-Abfrage, Zahlungserinnerungen, Zahlungsabgleich, wiederkehrende Rechnungen, tschechische USt-Erklärung, Export für Pohoda und Money S3.",
+    "indexLead": "Jede Funktion hat eine eigene Seite mit Ablauf und Antworten auf häufige Fragen. ISDOC, die tschechischen und slowakischen USt.-Meldungen und die Exporte für Pohoda und Money S3 gibt es nur für tschechische und slowakische Firmen.",
+    "indexDescription": "Rechnungsfunktionen: Zahlungserinnerungen, Abgleich von Bankzahlungen, wiederkehrende Rechnungen, QR-Zahlungen, KI-Entwürfe und eine API, dazu ISDOC, USt.-Meldungen und Exporte für Pohoda und Money S3 für tschechische und slowakische Firmen.",
     "breadcrumb": "Funktionen",
     "allFeatures": "Alle Funktionen",
     "pointsTitle": "Was es kann",
@@ -7017,26 +7104,26 @@
       },
       "currencies": {
         "name": "Rechnungen in Fremdwährung",
-        "title": "Rechnungen in Euro und anderen Währungen mit ČNB-Kursen",
-        "description": "Stellen Sie Rechnungen in EUR, USD und anderen Währungen. Der Kurs der Tschechischen Nationalbank zum Leistungsdatum wird automatisch eingetragen und für die USt. in CZK umgerechnet.",
-        "lead": "Ausländische Kunden zahlen in ihrer Währung, Ihre USt. stimmt trotzdem in Kronen.",
+        "title": "Rechnungen in Euro und anderen Währungen mit offiziellen Kursen",
+        "description": "Stellen Sie Rechnungen in EUR, USD und anderen Währungen aus. Der Kurs zum Leistungsdatum wird automatisch eingetragen und die Umsatzsteuer in Ihre Landeswährung umgerechnet: für tschechische Firmen zum Kurs der Tschechischen Nationalbank, für alle anderen zum Referenzkurs der Europäischen Zentralbank.",
+        "lead": "Ausländische Kunden zahlen in ihrer Währung, Ihre Umsatzsteuer stimmt in Ihrer Landeswährung.",
         "points": [
           "Rechnungen in Euro, Dollar und anderen Währungen",
-          "ČNB-Kurs zum Leistungsdatum wird beim Ausstellen eingetragen",
+          "Kurs zum Leistungsdatum wird beim Ausstellen eingetragen: ČNB für tschechische Firmen, EZB für alle anderen",
           "Der Kurs lässt sich manuell anpassen",
-          "Umrechnung in CZK für USt.-Voranmeldungen und Kontrollmeldungen",
+          "Umrechnung in Ihre Landeswährung für Steuermeldungen und Berichte",
           "Die Rechnung zeigt das Bankkonto in der Währung der Rechnung",
           "Reverse Charge für ausländische USt.-Zahler"
         ],
         "steps": [
           "Wählen Sie die Währung auf der Rechnung.",
-          "Der ČNB-Kurs wird beim Ausstellen eingetragen.",
-          "USt.-Exporte rechnen die Beträge in CZK um."
+          "Beim Ausstellen wird der Kurs eingetragen.",
+          "Steuerexporte und Berichte rechnen die Beträge in Ihre Landeswährung um."
         ],
         "faq": [
           {
             "q": "Welcher Kurs wird verwendet?",
-            "a": "Der ČNB-Kurs zum Leistungsdatum. Kann er in diesem Moment nicht geladen werden, wird er beim USt.-Export ergänzt."
+            "a": "Für eine tschechische Firma der ČNB-Kurs zum Tag der steuerpflichtigen Leistung; lässt er sich gerade nicht laden, wird er beim Steuerexport ergänzt. Für slowakische Firmen und Firmen aus anderen Ländern der Referenzkurs der Europäischen Zentralbank. Den Kurs können Sie jederzeit von Hand ändern."
           },
           {
             "q": "Kann ich ein Euro-Konto haben?",
@@ -7253,10 +7340,10 @@
       "bilingual": {
         "name": "Zweisprachige Rechnungen",
         "title": "Zweisprachige Rechnungen für ausländische Kunden",
-        "description": "Die Beschriftungen auf der PDF-Rechnung können zweisprachig sein, z. B. „Datum vystavení / Issue date“. Tschechisch, Slowakisch und Englisch.",
+        "description": "Die Beschriftungen auf der PDF-Rechnung können zweisprachig sein, z. B. „Datum vystavení / Issue date“. Zur Wahl stehen 16 Sprachen, darunter Tschechisch, Slowakisch, Englisch und Deutsch.",
         "lead": "Ihr ausländischer Kunde versteht die Rechnung, und Ihre Buchhaltung vor Ort ebenso.",
         "points": [
-          "Zweite Sprache der Beschriftungen: Tschechisch, Slowakisch oder Englisch",
+          "Zweite Sprache der Beschriftungen: jede der 16 Belegsprachen",
           "Die ganze App und E-Mails in drei Sprachen",
           "Rechnungen in Fremdwährung mit Kursumrechnung",
           "Ist die Rechnung bereits in dieser Sprache, bleibt sie einsprachig"
@@ -7300,7 +7387,7 @@
       "requirements": {
         "name": "Prüfung der Pflichtangaben",
         "title": "Prüfung der Pflichtangaben auf Rechnungen",
-        "description": "Billanta warnt Sie vor dem Ausstellen, wenn einer Rechnung eine Angabe fehlt, die das tschechische oder slowakische Umsatzsteuer- oder Handelsrecht verlangt – IČO, USt-IdNr., Adresse.",
+        "description": "Billanta warnt Sie vor dem Ausstellen, wenn auf einer Rechnung eine gesetzliche Pflichtangabe fehlt – Firmennummer, USt-IdNr., Adresse. Tschechische und slowakische Rechnungen werden nach dem dortigen Umsatzsteuer- und Handelsrecht geprüft, Rechnungen aus anderen Ländern nach den Rechnungsregeln des jeweiligen Landes.",
         "lead": "Eine Rechnung ohne Pflichtangabe kann für Ihren Kunden unbrauchbar sein. Billanta prüft sie vor dem Versand und sagt Ihnen genau, was zu ergänzen ist.",
         "points": [
           "Prüft die Anforderungen an Steuerbelege nach § 29 des tschechischen Umsatzsteuergesetzes und § 435 des Bürgerlichen Gesetzbuchs",
@@ -11973,7 +12060,7 @@
     "seoTitle": "Rechnungen für Creator und Influencer – Marken, Agenturen, Euro",
     "eyebrow": "Für Content Creator",
     "title": "Markenkooperationen ohne Kopfzerbrechen abrechnen",
-    "lead": "Eine Kampagne für eine Marke, ein Honorar von einer Agentur, eine Auszahlung von einer Plattform im Ausland. Billanta stellt die Rechnung in Kronen oder Euro aus, kümmert sich um Reverse Charge und erinnert Kunden, die nicht bezahlt haben.",
+    "lead": "Eine Kampagne für eine Marke, ein Honorar von einer Agentur, eine Auszahlung von einer Plattform im Ausland. Billanta stellt die Rechnung in Ihrer Währung oder in Euro aus, kümmert sich um Reverse Charge und erinnert Kunden, die nicht bezahlt haben.",
     "cta": "Kostenlos Rechnungen schreiben",
     "demo": "Ohne Registrierung ausprobieren",
     "topicsTitle": "Womit sich Creator am häufigsten befassen",
@@ -12005,7 +12092,7 @@
     },
     "flatTax": {
       "title": "Pauschalsteuer und Ausgabenpauschale",
-      "body": "Die meisten Creator sind selbstständig und nutzen eine Pauschalregelung. Billanta zeigt, wie viel Sie in diesem Jahr in Rechnung gestellt haben, damit Sie wissen, wo Sie im Verhältnis zu den Grenzen stehen.",
+      "body": "In Tschechien und der Slowakei sind die meisten Creator selbstständig und nutzen eine Pauschalregelung. Billanta zeigt, wie viel Sie in diesem Jahr in Rechnung gestellt haben, damit Sie wissen, wo Sie im Verhältnis zu den Grenzen stehen.",
       "points": [
         "In Tschechien die Pauschalsteuer: eine monatliche Zahlung für Einkommensteuer und Versicherungen, wenn Sie nicht umsatzsteuerpflichtig sind und unter der Einkommensgrenze bleiben.",
         "Oder die Ausgabenpauschale als Prozentsatz der Einnahmen, mit einer Schätzung von Steuer und Versicherungen in der App.",
@@ -12782,9 +12869,9 @@
         ]
       },
       "generic": {
-        "eyebrow": "Rechnungen für CZ und SK",
+        "eyebrow": "Online-Rechnungen",
         "headline": "Eine Rechnung mit QR-Zahlung in 30 Sekunden.",
-        "lead": "Für Freelancer und kleine Unternehmen in Tschechien und der Slowakei. Kein Papierkram, nichts zu installieren.",
+        "lead": "Für Freelancer und kleine Unternehmen in Tschechien, der Slowakei und 20 weiteren Ländern. Kein Papierkram, nichts zu installieren.",
         "benefits": [
           {
             "title": "ISDOC, USt., CZ und SK",
@@ -12822,7 +12909,7 @@
       "communities": {
         "eyebrow": "Für Communitys von Kleinunternehmen",
         "headline": "Weniger Papierkram, mehr Zeit für die Arbeit.",
-        "lead": "Rechnungsstellung für Einzelunternehmer und kleine Unternehmen in Tschechien und der Slowakei. Auf dem Smartphone oder am Computer.",
+        "lead": "Rechnungsstellung für Einzelunternehmer und kleine Unternehmen. Auf dem Smartphone oder am Computer.",
         "benefits": [
           {
             "title": "Rechnungen mit QR-Zahlung",
@@ -12841,7 +12928,7 @@
       "coworking": {
         "eyebrow": "Für Coworking-Mitglieder",
         "headline": "Ihre Rechnung ist fertig, bevor der Kaffee kalt wird.",
-        "lead": "Tschechische und slowakische Rechnungsstellung für Freelancer und kleine Unternehmen. Am Laptop oder auf dem Smartphone.",
+        "lead": "Rechnungsstellung für Freelancer und kleine Unternehmen. Am Laptop oder auf dem Smartphone.",
         "benefits": [
           {
             "title": "IČO eingeben, der Rest füllt sich aus",
@@ -16435,7 +16522,7 @@
   "developers": {
     "seoTitle": "Billanta für Plattformen: Firmen verbinden und Bestellungen abrechnen",
     "title": "Billanta für Plattformen",
-    "lead": "Firmen auf Ihrer Plattform verbinden ihr Billanta-Konto mit wenigen Klicks. Danach schicken Sie jede bezahlte Bestellung und bekommen eine tschechische oder slowakische Rechnung zurück. OAuth 2.0 mit PKCE, ein Endpoint für Bestellungen, sicher wiederholbar.",
+    "lead": "Firmen auf Ihrer Plattform verbinden ihr Billanta-Konto mit wenigen Klicks. Danach schicken Sie jede bezahlte Bestellung und bekommen die fertige Rechnung zurück. OAuth 2.0 mit PKCE, ein Endpoint für Bestellungen, sicher wiederholbar.",
     "cta": "App anfragen",
     "apiReference": "Vollständige API-Referenz",
     "register": {

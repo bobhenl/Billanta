@@ -45,7 +45,7 @@ type Preview = {
   alreadyImported: number;
   skipped: { line: number; reason: string }[];
   groups: Group[];
-  rates: { currency: string; day: string; rate: number | null; date: string | null; source: 'cnb' | 'ecb' | null }[];
+  rates: { currency: string; day: string; rate: number | null; date: string | null; source: string | null }[];
   invoiceIds?: string[];
   expenseIds?: string[];
 };

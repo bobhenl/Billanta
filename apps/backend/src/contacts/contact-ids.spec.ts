@@ -50,4 +50,12 @@ describe("mergeEinvoiceIds", () => {
     // Sending only Italian keys leaves the Leitweg-ID alone.
     expect(mergeEinvoiceIds({ leitweg: "991-33333TEST-33" }, { sdi: "abc1234" })).toEqual({ leitweg: "991-33333TEST-33", sdi: "ABC1234" });
   });
+
+  it("keeps a buyer's Peppol ID in its canonical form and checks its checksum", () => {
+    expect(mergeEinvoiceIds({ sdi: "ABC1234" }, { peppol: " iso6523-actorid-upis::0208:0403199702 " })).toEqual({ sdi: "ABC1234", peppol: "0208:0403199702" });
+    expect(mergeEinvoiceIds({ peppol: "0192:974760673" }, { peppol: "" })).toEqual({});
+    // 0403.199.703 fails the Belgian mod 97 check.
+    expect(() => mergeEinvoiceIds({}, { peppol: "0208:0403199703" })).toThrow(expect.objectContaining({ response: { error: "invalid_tax_id", field: "peppol" } }));
+    expect(() => mergeEinvoiceIds({}, { peppol: "BE0403199702" })).toThrow(expect.objectContaining({ response: { error: "invalid_tax_id", field: "peppol" } }));
+  });
 });

@@ -13,6 +13,7 @@
  */
 import type { TaxAdvancePeriod } from "@faktur/cz-compliance";
 import type { CardCurrency } from "../src/billing/plan-currencies";
+import type { StoredRateMode } from "../src/invoices/exchange-rate-mode";
 import { sql } from "drizzle-orm";
 import {
   bigint,
@@ -738,8 +739,8 @@ export const invoices = pgTable(
     /** Home currency (CZK, EUR for SK companies) per 1 unit of `currency`, set at issue; null for the home currency. */
     exchangeRate: numeric("exchange_rate", { precision: 20, scale: 10 }),
     /** How `exchangeRate` was chosen at issue (exchange-rate-mode.ts); null = issued before the setting existed. */
-    exchangeRateMode: text("exchange_rate_mode").$type<"cnb_daily" | "ecb_daily" | "annual" | "manual" | "none">(),
-    /** The ČNB list / ECB fixing day for `cnb_daily` / `ecb_daily`, 1 January of the rate's year for `annual`; null otherwise. */
+    exchangeRateMode: text("exchange_rate_mode").$type<StoredRateMode>(),
+    /** Day of the official list for the daily modes (ČNB, ECB, NBP…), the first day of the month or quarter for `hmrc_monthly` / `ustreasury_quarterly`, 1 January of the rate's year for `annual`; null otherwise. */
     exchangeRateDate: date("exchange_rate_date", { mode: "string" }),
     /** Account printed for payment; null = auto (matching currency, else the company's primary account). */
     bankAccountId: uuid("bank_account_id").references(() => tenantBankAccounts.id, { onDelete: "set null" }),
@@ -2083,6 +2084,35 @@ export const platformProformas = pgTable("platform_proformas", {
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 
+// platform_buyer_checks (0140): why a company was sold a plan or add-on as a business
+// (src/billing/buyer-evidence.ts). Insert-only for the app, except the checkout_* columns
+// the Stripe webhook fills in afterwards.
+export const platformBuyerChecks = pgTable("platform_buyer_checks", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  tenantId: uuid("tenant_id")
+    .notNull()
+    .references(() => tenants.id, { onDelete: "cascade" }),
+  checkedAt: timestamp("checked_at", { withTimezone: true }).notNull().defaultNow(),
+  purpose: varchar("purpose", { length: 16 }).$type<"subscription" | "pack" | "proforma">().notNull(),
+  country: char("country", { length: 2 }).notNull(),
+  treatment: varchar("treatment", { length: 20 }).$type<"domestic" | "eu_reverse_charge" | "outside_eu">().notNull(),
+  idKind: varchar("id_kind", { length: 10 }).notNull(),
+  idKey: varchar("id_key", { length: 32 }).notNull(),
+  idValue: text("id_value").notNull(),
+  idSource: varchar("id_source", { length: 8 }).$type<"format" | "vies">().notNull(),
+  vatId: text("vat_id"),
+  viesState: varchar("vies_state", { length: 16 }),
+  viesConsultationNumber: text("vies_consultation_number"),
+  viesRequestDate: text("vies_request_date"),
+  viesName: text("vies_name"),
+  stripeSessionId: text("stripe_session_id"),
+  proformaId: uuid("proforma_id"),
+  checkoutCountry: char("checkout_country", { length: 2 }),
+  checkoutTaxIds: jsonb("checkout_tax_ids").$type<{ type: string; value: string }[]>(),
+  checkoutMismatch: boolean("checkout_mismatch"),
+  completedAt: timestamp("completed_at", { withTimezone: true }),
+});
+
 // ---------------------------------------------------------------------------
 // partners — GLOBAL catalogue (no tenant, no RLS) behind /partners and the
 // footer strip; managed by platform admins (`src/partners/`).
@@ -2798,12 +2828,14 @@ export const einvoiceParticipants = pgTable("einvoice_participants", {
   id: uuid("id").primaryKey().defaultRandom(),
   tenantId: uuid("tenant_id").notNull().references(() => tenants.id, { onDelete: "restrict" }),
   provider: varchar("provider", { length: 32 }).notNull(),
-  /** `0245:<DIČ>` for a Slovak company. Unique among active registrations across all tenants. */
+  /** `scheme:id` from the company's country (0245:DIČ in SK, 0208 in BE, 0192 in NO). Unique among active registrations across all tenants. */
   participantId: varchar("participant_id", { length: 64 }).notNull(),
   status: varchar("status", { length: 16 }).$type<EInvoiceParticipantStatus>().notNull().default("pending"),
   /** The provider's own ID of the registration, for later calls. */
   providerRef: varchar("provider_ref", { length: 128 }),
   lastError: text("last_error"),
+  /** Where the owner finishes a pending registration (e.g. the provider's company verification page). */
+  actionUrl: text("action_url"),
   registeredAt: timestamp("registered_at", { withTimezone: true }),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),

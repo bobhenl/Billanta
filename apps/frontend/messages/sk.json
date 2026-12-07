@@ -116,7 +116,7 @@
       },
       "qr": {
         "title": "QR platba na každej faktúre",
-        "description": "QR kód podľa štandardu Českej bankovej asociácie, odberateľ ho len naskenuje a zaplatí."
+        "description": "QR kód PAY by square (pri českom účte QR Platba), odberateľ ho len naskenuje a zaplatí."
       },
       "bankSync": {
         "title": "Platby z banky a PayPalu sa spárujú samy",
@@ -127,8 +127,8 @@
         "description": "Po splatnosti odíde odberateľovi upomienka s odkazom na faktúru a QR platbou."
       },
       "vat": {
-        "title": "Priznanie k DPH",
-        "description": "XML podklady k DPH z vašich faktúr a výdavkov pre portál finančnej správy."
+        "title": "Priznanie k DPH z vašich faktúr",
+        "description": "Slovenské a české firmy dostanú XML priznanie k DPH a kontrolný výkaz pripravené na podanie. Vo Veľkej Británii, Írsku, Austrálii, na Novom Zélande, v Kanade a Singapure uvidíte sumu pre každé pole priznania."
       },
       "expenses": {
         "title": "Bločky z fotky",
@@ -279,6 +279,10 @@
         "slovakia": {
           "q": "Funguje Billanta aj na Slovensku?",
           "a": "Áno. Aplikácia je aj v slovenčine, odberateľa načíta zo slovenského registra RPO, na faktúry dáva QR kód PAY by square a tarif platíte v eurách. V tarife Plus pripraví daňové priznanie k DPH, kontrolný a súhrnný výkaz pre eDane. Súbor e-faktúry UBL (Peppol BIS 3.0) vytvorí už teraz, odosielanie cez sieť Peppol pre povinnú e-fakturáciu od roku 2027 pripravujeme."
+        },
+        "countries": {
+          "q": "Môžem Billantu používať aj mimo Slovenska a Česka?",
+          "a": "Áno. Zaregistrovať sa môžu aj firmy z Rakúska, Cypru, Dánska, Estónska, Fínska, Nemecka, Írska, Lotyšska, Litvy, Luxemburska, Malty, Holandska, Švédska, Veľkej Británie, USA, Kanady, Austrálie, Nového Zélandu, Singapuru a Hongkongu. Faktúry majú daňové čísla, sadzby DPH a jazyk danej krajiny (alebo angličtinu) a v aplikácii je daňový kalendár tej krajiny. Opakované faktúry, upomienky, párovanie platieb z banky, klientsky portál aj API fungujú všade rovnako. Nemecké firmy si stiahnu súbor XRechnung, vo Veľkej Británii, Írsku, Austrálii, na Novom Zélande, v Kanade a Singapure uvidíte čísla pre svoje priznanie. ISDOC, slovenské a české daňové formuláre a exporty do Pohody a Money S3 sú len pre slovenské a české firmy."
         },
         "isdoc": {
           "q": "Čo je ISDOC a prečo ho potrebujem?",
@@ -1381,7 +1385,11 @@
       "moreDetails": "Ďalšie údaje",
       "companyId": "Identifikačné číslo firmy",
       "vatId": "IČ DPH (VAT ID)",
-      "taxIdInvalid": "Toto číslo nezodpovedá formátu krajiny odberateľa."
+      "taxIdInvalid": "Toto číslo nezodpovedá formátu krajiny odberateľa.",
+      "peppolId": "Peppol ID odberateľa",
+      "peppolHint": "Elektronická adresa v sieti Peppol, napr. 0208:0403199702 pre belgickú firmu alebo 0192:974760673 pre nórsku. Vyplňte, len keď sa líši od adresy odvodenej z IČO alebo DIČ.",
+      "peppolFormat": "Peppol ID má tvar schéma:číslo, napr. 0208:0403199702.",
+      "peppolChecksum": "Číslo v Peppol ID nesedí na kontrolnú číslicu."
     },
     "detail": {
       "title": "Detail kontaktu",
@@ -2171,6 +2179,7 @@
       "countryHint": "Dvojpísmenový kód krajiny: SK, CZ, DE…",
       "registryNoteHint": "Firmy zapísané v obchodnom registri ho musia uvádzať na faktúrach. SZČO môže nechať prázdne.",
       "ibanHint": "Stačí vyplniť číslo účtu a kód banky – IBAN treba hlavne pre platby zo zahraničia.",
+      "ibanHintSwissQr": "Faktúry v CHF a EUR dostanú švajčiarsku QR faktúru s týmto IBAN. Ak zadáte QR-IBAN, každá faktúra dostane QR referenciu, inak referenciu RF z čísla faktúry.",
       "defaultDueDaysHint": "Koľko dní po vystavení je nová faktúra splatná. Bežne 14.",
       "defaultsMoved": "Predvolené hodnoty faktúr nájdete v",
       "defaultsLink": "Nastavenia › Faktúry",
@@ -2698,7 +2707,8 @@
         "modes": {
           "cnb_daily": "Denný kurz ČNB",
           "none": "Prepočet na {home} netlačiť",
-          "ecb_daily": "Denný kurz ECB"
+          "ecb_daily": "Denný kurz ECB",
+          "official": "Oficiálny kurz {bank}"
         },
         "cnbDailyHint": "Kurz ČNB platný ku dňu uskutočnenia zdaniteľného plnenia (DUZP), ako to pre DPH vyžaduje § 38 českého zákona o DPH. Keď ČNB v ten deň kurz nevyhlásila, použije sa posledný predchádzajúci. Doklad s DPH má vždy tento kurz.",
         "noneHint": "Na doklade nebude prepočet na koruny. Kurz ČNB sa aj tak uloží pre vaše prehľady.",
@@ -2735,7 +2745,10 @@
         "hintPack": "Ako sa suma v cudzej mene prepočíta na {home}. Kurz sa uloží k dokladu pri vystavení a potom sa už nemení.",
         "ecbDailyHintPack": "Referenčný kurz ECB daného dňa (pri menách mimo eura krížový kurz). Ak vaša krajina predpisuje iný kurz, napríklad centrálnej banky, zadajte ho do dokladu ručne.",
         "nonePayerPack": "Platiteľ DPH musí uviesť daň na faktúre v {home} (čl. 230 smernice o DPH), preto táto voľba nie je k dispozícii. Faktúry sa vystavujú s kurzom ECB.",
-        "noneHintPack": "Doklad nebude ukazovať prepočet na {home}. Kurz ECB sa aj tak uloží pre vaše prehľady."
+        "noneHintPack": "Doklad nebude ukazovať prepočet na {home}. Kurz ECB sa aj tak uloží pre vaše prehľady.",
+        "officialHintPack": "Kurz, ktorý vyhlasuje {bank}, k dátumu dodania podľa pravidiel vašej krajiny. Ak {bank} pre danú menu alebo deň kurz nemá, použije sa krížový kurz ECB a doklad to tak aj uvedie.",
+        "nonePayerOfficial": "Platiteľ DPH musí uviesť daň na faktúre v {home} (čl. 230 smernice o DPH), preto táto voľba nie je k dispozícii. Faktúry sa vystavujú s kurzom {bank}.",
+        "noneHintOfficial": "Doklad nebude ukazovať prepočet na {home}. Kurz {bank} sa aj tak uloží pre vaše prehľady."
       },
       "groups": {
         "items": "Položky",
@@ -4336,14 +4349,15 @@
       "no_ico": "Najprv v nastaveniach firmy vyplňte IČO.",
       "business_ico_required": "Platené tarify a doplnky predávame len firmám a podnikateľom. Najprv v nastaveniach firmy vyplňte platné IČO.",
       "business_vat_id_required": "Najprv v nastaveniach firmy vyplňte európske IČ DPH (VAT ID).",
-      "business_country_unsupported": "Platené tarify a doplnky zatiaľ predávame len firmám z EÚ.",
+      "business_country_unsupported": "Firmám z tejto krajiny zatiaľ platené tarify a doplnky nepredávame.",
       "business_vat_id_invalid": "Európsky register VIES toto IČ DPH nepozná. Skontrolujte ho v nastaveniach firmy.",
       "business_vat_check_unavailable": "IČ DPH teraz nevieme overiť v registri VIES. Skúste to, prosím, o chvíľu.",
       "pack_not_on_plan": "Tento balík váš tarif neponúka.",
       "addon_not_on_plan": "Tento doplnok váš tarif neponúka.",
       "addon_unchanged": "Predplatné už tento počet má.",
       "addon_needs_active_subscription": "Ďalšie kusy doplnku sa dajú pridať až po skončení skúšobnej doby, keď predplatné beží a platí sa.",
-      "addon_payment_failed": "Platba kartou neprešla, doplnok sme nepridali. Skontrolujte kartu na portáli predplatného."
+      "addon_payment_failed": "Platba kartou neprešla, doplnok sme nepridali. Skontrolujte kartu na portáli predplatného.",
+      "business_tax_id_required": "Najprv v nastaveniach firmy vyplňte platné registračné číslo firmy alebo daňové číslo (VAT, GST) vašej krajiny."
     },
     "portalHint": "V portáli Stripe zmeníte kartu alebo fakturačné údaje a stiahnete faktúry.",
     "sub": {
@@ -4387,8 +4401,9 @@
     "buyer": {
       "business_ico_required": "Platené tarify a doplnky predávame firmám a podnikateľom. Najprv v nastaveniach firmy vyplňte platné IČO.",
       "business_vat_id_required": "Platené tarify a doplnky predávame firmám a podnikateľom. Najprv v nastaveniach firmy vyplňte európske IČ DPH (VAT ID).",
-      "business_country_unsupported": "Platené tarify a doplnky zatiaľ predávame len firmám z EÚ.",
-      "link": "Otvoriť nastavenia firmy"
+      "business_country_unsupported": "Firmám z tejto krajiny zatiaľ platené tarify a doplnky nepredávame.",
+      "link": "Otvoriť nastavenia firmy",
+      "business_tax_id_required": "Platené tarify a doplnky predávame firmám a podnikateľom. Najprv v nastaveniach firmy vyplňte platné registračné číslo firmy alebo daňové číslo (VAT, GST) vašej krajiny."
     },
     "addons": {
       "title": "Balíky a doplnky",
@@ -4964,11 +4979,11 @@
   },
   "about": {
     "title": "O Billante",
-    "lead": "Billanta je fakturačný nástroj postavený na otvorených štandardoch, ktoré na Slovensku aj v Česku už fungujú – nie vedľa nich.",
+    "lead": "Billanta je online fakturácia pre živnostníkov a malé firmy. Vznikla na Slovensku a v Česku na otvorených štandardoch, na ktorých tu fakturácia už funguje, a dnes ju môžu používať aj firmy z ďalších 20 krajín.",
     "whatTitle": "Čo Billanta robí",
-    "whatBody": "Billanta vystavuje faktúry vo formáte ISDOC, načíta údaje o odberateľovi z registra a stráži číselné rady aj sadzby DPH. Faktúru môžete aj nadiktovať cez Telegram alebo WhatsApp: z hlasovky vznikne návrh a vystavená je až vtedy, keď ju potvrdíte.",
+    "whatBody": "Billanta vystavuje faktúry so sadzbami DPH a daňovými číslami vašej krajiny, stráži číselné rady, páruje platby z banky a pošle upomienku odberateľom, ktorí neplatia. Faktúru môžete aj nadiktovať cez Telegram alebo WhatsApp: z hlasovky vznikne návrh a vystavená je až vtedy, keď ju potvrdíte. Slovenské a české firmy majú navyše export do ISDOC a údaje z registrov RPO a ARES.",
     "whoTitle": "Pre koho je Billanta",
-    "whoBody": "Staviame ju pre SZČO a malé firmy na Slovensku a v Česku, ktoré si fakturujú samy medzi stretnutiami, nie pre účtovné oddelenie s vlastným IT.",
+    "whoBody": "Staviame ju pre živnostníkov a malé firmy, ktoré si fakturujú samy medzi stretnutiami, nie pre účtovné oddelenie s vlastným IT.",
     "whyTitle": "Prečo sme to postavili",
     "whyBody": "Fakturácia nám vždy zabrala viac času, než by mala: hľadanie IČO v ARES, ručné stráženie číselného radu, notebook kvôli jednej položke. Chceli sme nástroj, ktorý to urobí za nás a nám nechá len kontrolu, či je faktúra v poriadku.",
     "seoTitle": "O Billante – fakturácia nad ISDOC, ARES a QR"
@@ -5101,58 +5116,59 @@
         "name": "Zadarmo",
         "tagline": "Na vyskúšanie a občasné faktúry",
         "cta": "Začať zadarmo",
-        "features": [
-          "10 dokladov mesačne v cene",
-          "1 používateľ + účtovník",
-          "ISDOC, QR platba, registre a VIES",
-          "5 AI kreditov mesačne",
-          "Sledovanie limitu DPH a daňový kalendár",
-          "Evidencia času a zálohy dát"
-        ]
+        "features": {
+          "docs": "10 dokladov mesačne v cene",
+          "users": "1 používateľ + účtovník",
+          "isdoc": "ISDOC, QR platba, registre a VIES",
+          "ai": "5 AI kreditov mesačne",
+          "czTax": "Sledovanie limitu DPH a daňový kalendár",
+          "timeBackups": "Evidencia času a zálohy dát",
+          "csv": "Export faktúr a výdavkov do CSV"
+        }
       },
       "start": {
         "name": "Start",
         "tagline": "Pre živnostníkov, ktorí fakturujú pravidelne",
         "cta": "Vybrať Start",
-        "features": [
-          "Neobmedzene dokladov",
-          "Párovanie platieb z banky a PayPalu",
-          "Automatické upomienky",
-          "Opakované faktúry a klientský portál",
-          "Podklady k dani z príjmov",
-          "Export pre Pohodu a Money S3",
-          "API a webhooky (1 000 požiadaviek)",
-          "30 AI kreditov mesačne",
-          "Prístup pre účtovníka zdarma",
-          "Faktúry bez pätičky Billanty"
-        ]
+        "features": {
+          "unlimited": "Neobmedzene dokladov",
+          "bankPaypal": "Párovanie platieb z banky a PayPalu",
+          "reminders": "Automatické upomienky",
+          "recurringPortal": "Opakované faktúry a klientský portál",
+          "incomeTax": "Podklady k dani z príjmov",
+          "pohoda": "Export pre Pohodu a Money S3",
+          "api1k": "API a webhooky (1 000 požiadaviek)",
+          "ai30": "30 AI kreditov mesačne",
+          "accountantFree": "Prístup pre účtovníka zdarma",
+          "noFooter": "Faktúry bez pätičky Billanty"
+        }
       },
       "plus": {
         "name": "Plus",
         "tagline": "AI urobí väčšinu práce za vás",
         "cta": "Vybrať Plus",
-        "features": [
-          "Všetko zo Startu",
-          "150 AI kreditov mesačne",
-          "Priznanie k DPH, kontrolný a súhrnný výkaz za SK aj CZ",
-          "Platby kartou na faktúre",
-          "3 používatelia + účtovník",
-          "API a webhooky (10 000 požiadaviek)",
-          "Prednostná podpora"
-        ]
+        "features": {
+          "allStart": "Všetko zo Startu",
+          "ai150": "150 AI kreditov mesačne",
+          "vatFilings": "Priznanie k DPH, kontrolný a súhrnný výkaz za SK aj CZ",
+          "cards": "Platby kartou na faktúre",
+          "users3": "3 používatelia + účtovník",
+          "api10k": "API a webhooky (10 000 požiadaviek)",
+          "priority": "Prednostná podpora"
+        }
       },
       "business": {
         "name": "Firma",
         "tagline": "Pre tímy a viac firiem",
         "cta": "Vybrať Firmu",
-        "features": [
-          "Všetko z Plus",
-          "Rozdelenie čistého príjmu až medzi 10 spoločníkov",
-          "10 používateľov s rolami",
-          "500 AI kreditov mesačne",
-          "API a webhooky (50 000 požiadaviek)",
-          "Prednostná podpora"
-        ]
+        "features": {
+          "allPlus": "Všetko z Plus",
+          "netIncome": "Rozdelenie čistého príjmu až medzi 10 spoločníkov",
+          "users10": "10 používateľov s rolami",
+          "ai500": "500 AI kreditov mesačne",
+          "api50k": "API a webhooky (50 000 požiadaviek)",
+          "priority": "Prednostná podpora"
+        }
       }
     },
     "limitsNote": "Na tarife Zadarmo vystavíte 10 dokladov mesačne, dobropisy sa nerátajú. Export pre Pohodu alebo Money S3 si vyskúšate raz mesačne a súbory pre DPH raz za celý čas.",
@@ -5174,7 +5190,7 @@
         "types": "Faktúry, zálohové faktúry, dobropisy a ponuky",
         "isdoc": "ISDOC, QR platba, registre a VIES",
         "currencies": "Cudzie meny s kurzom",
-        "languages": "Doklady slovensky, česky a anglicky",
+        "languages": "Doklady v {count} jazykoch",
         "recurring": "Opakované faktúry",
         "reminders": "Upomienky po splatnosti",
         "bank": "Párovanie platieb z banky",
@@ -5200,7 +5216,10 @@
         "stripe": "Synchronizácia platieb zo Stripe",
         "vatFilingsSk": "Priznanie k DPH, kontrolný a súhrnný výkaz (SK)",
         "netIncome": "Čistý príjem: spoločníci vo výpočte",
-        "webhooks": "Webhooky"
+        "webhooks": "Webhooky",
+        "packCalendar": "Daňový kalendár – {country}",
+        "returnSummary": "Súhrn pre priznanie {form}",
+        "csvExport": "Export faktúr a výdavkov do CSV"
       },
       "cell": {
         "docsFree": "10",
@@ -5243,7 +5262,8 @@
       "items": [
         {
           "q": "Je Billanta zadarmo?",
-          "a": "Áno. Tarif Zadarmo nemá časové obmedzenie a nepotrebuje platobnú kartu. Zahŕňa 10 dokladov mesačne. Keď ich potrebujete viac, Start má doklady bez obmedzenia. ISDOC, QR platba a vyhľadanie firiem v registroch sú vo všetkých tarifoch."
+          "a": "Áno. Tarif Zadarmo nemá časové obmedzenie a nepotrebuje platobnú kartu. Zahŕňa 10 dokladov mesačne. Keď ich potrebujete viac, Start má doklady bez obmedzenia. ISDOC, QR platba a vyhľadanie firiem v registroch sú vo všetkých tarifoch.",
+          "aOther": "Áno. Tarif Zadarmo nemá časové obmedzenie a nepotrebuje platobnú kartu. Zahŕňa 10 dokladov mesačne. Keď ich potrebujete viac, Start má doklady bez obmedzenia."
         },
         {
           "q": "Sú ceny vrátane DPH?",
@@ -5275,7 +5295,8 @@
         },
         {
           "q": "Môžem pridať používateľov alebo firmy bez vyššieho tarifu?",
-          "a": "Áno. Na tarifoch Plus a Firma si prikúpite používateľa za {extraUser} mesačne, na platených tarifoch spoločníka do rozdelenia čistého príjmu za {extraPartner} a na každom tarife 10 ďalších firiem za {companySlots} mesačne. Doplnok kedykoľvek zrušíte."
+          "a": "Áno. Na tarifoch Plus a Firma si prikúpite používateľa za {extraUser} mesačne, na platených tarifoch spoločníka do rozdelenia čistého príjmu za {extraPartner} a na každom tarife 10 ďalších firiem za {companySlots} mesačne. Doplnok kedykoľvek zrušíte.",
+          "aOther": "Áno. Na tarifoch Plus a Firma si prikúpite používateľa za {extraUser} mesačne a na každom tarife 10 ďalších firiem za {companySlots} mesačne. Doplnok kedykoľvek zrušíte."
         }
       ]
     },
@@ -5328,8 +5349,24 @@
           "name": "10 firiem navyše",
           "body": "Ako vlastník založíte o 10 firiem viac."
         }
-      }
-    }
+      },
+      "currencyNote": "Balíčky a doplnky majú ceny len v eurách a korunách, k tarifu platenému v {currency} sa zatiaľ pridať nedajú."
+    },
+    "standards": {
+      "ubl": "e-faktúra UBL",
+      "xrechnung": "XRechnung",
+      "ksef": "súbor pre KSeF",
+      "epcQr": "QR platba EPC",
+      "vies": "overenie IČ DPH vo VIES"
+    },
+    "packTax": {
+      "calendar": "Daňový kalendár – {country}",
+      "calendarReturn": "Daňový kalendár a súhrn pre {form} – {country}",
+      "return": "Súhrn pre priznanie {form}"
+    },
+    "limitsNotePack": "Zadarmo pokryje 10 dokladov mesačne, dobropisy sa nepočítajú.",
+    "notOnSale": "Firmám z tejto krajiny zatiaľ platené tarify nepredávame. Zadarmo funguje všade a bez časového obmedzenia.",
+    "countryLabel": "Krajina vašej firmy"
   },
   "cookies": {
     "banner": {
@@ -6158,6 +6195,9 @@
       "editNote": "Túto faktúru ste odberateľovi už poslali ({date}). Po úprave vám na detaile ponúkneme poslať mu opravenú verziu."
     },
     "fxLabelEcbOn": "Kurz ECB k {date}",
+    "fxLabelEcbCrossOn": "Krížový kurz ECB zo dňa {date}",
+    "fxLabelBankOn": "Kurz {bank} zo dňa {date}",
+    "fxLabelBankMonth": "Kurz {bank} na mesiac {month}",
     "received": {
       "title": "Prijatá platba",
       "date": "Prijaté",
@@ -6203,9 +6243,56 @@
       "currency_mismatch": "Platba je v inej mene než doklad.",
       "invoice_number_exhausted": "Číselný rad je vyčerpaný. Upravte jeho formát v nastaveniach.",
       "rate_limited": "Príliš veľa pokusov za krátky čas. Skúste to o chvíľu.",
-      "self_billed_by_platform": "Túto faktúru vystavuje sama platforma (self-billing). Jej číslo zapíšte v Nastaveniach → Výplaty z platforiem."
+      "self_billed_by_platform": "Túto faktúru vystavuje sama platforma (self-billing). Jej číslo zapíšte v Nastaveniach → Výplaty z platforiem.",
+      "einvoicing_disabled": "Odosielanie cez Peppol tu zatiaľ nie je zapnuté.",
+      "einvoicing_country_unsupported": "Pre krajinu vašej firmy odosielanie cez Peppol zatiaľ nepodporujeme.",
+      "einvoicing_company_id_required": "Doplňte vo firemných údajoch IČO (registračné číslo firmy).",
+      "einvoicing_dic_required": "Doplňte vo firemných údajoch DIČ.",
+      "einvoice_participant_taken": "Túto Peppol adresu už používa iná firma.",
+      "einvoice_participant_not_registered": "Firma ešte nie je v Peppole zaregistrovaná.",
+      "einvoice_sealed_document": "Doklad so šifrovanými údajmi sa nedá poslať cez Peppol.",
+      "einvoice_ubl_invalid": "E-faktúra neprešla kontrolou. Opravte chyby uvedené pri doklade.",
+      "einvoice_receiver_unknown": "Odberateľ nemá Peppol adresu. Doplňte mu IČO, DIČ alebo Peppol ID.",
+      "einvoice_sender_mismatch": "Adresa dodávateľa v e-faktúre nesedí s registráciou firmy v Peppole.",
+      "einvoice_already_sent": "Tento doklad už bol cez Peppol odoslaný."
     },
-    "searchLabel": "Hľadať doklady"
+    "searchLabel": "Hľadať doklady",
+    "peppolSend": {
+      "action": "Odoslať cez Peppol",
+      "title": "Odoslať cez Peppol",
+      "send": "Odoslať",
+      "body": "Doklad odíde ako e-faktúra (UBL, Peppol BIS 3.0) priamo do účtovného systému odberateľa. Odoslaný súbor uložíme ako archívnu kópiu.",
+      "alreadySent": "Tento doklad už v sieti Peppol je. Znova ho možno poslať len po odmietnutí alebo chybe.",
+      "done": "Odoslané cez Peppol: {status}",
+      "statusLabel": "Stav",
+      "receiver": "Príjemca: {id}",
+      "register": "Zaregistrovať firmu v Peppole",
+      "registerAgain": "Získať nový odkaz na overenie",
+      "registered": "Firma je v Peppole zaregistrovaná.",
+      "registerPending": "Registrácia čaká na overenie firmy.",
+      "notRegistered": "Kým sa dá odosielať, firma musí byť v Peppole zaregistrovaná pod adresou {id}.",
+      "verify": "Overiť firmu u poskytovateľa",
+      "idMissing": "Vo firemných údajoch chýba IČO alebo DIČ, z ktorého sa Peppol adresa skladá.",
+      "askOwner": "Registráciu môže spustiť majiteľ alebo správca firmy.",
+      "status": {
+        "queued": "v poradí",
+        "sent": "odoslané",
+        "delivered": "doručené",
+        "reported": "nahlásené",
+        "rejected": "odmietnuté",
+        "failed": "chyba"
+      },
+      "reason": {
+        "provider_unavailable": "poskytovateľ nebol dostupný, skúste to znova",
+        "recipient_not_found": "príjemca v sieti Peppol nie je",
+        "document_not_supported": "príjemca tento typ dokladu neprijíma",
+        "validation": "doklad neprešiel kontrolou",
+        "recipient_rejected": "príjemca doklad odmietol",
+        "transport": "chyba prenosu",
+        "duplicate": "duplicitný doklad",
+        "other": "iná chyba"
+      }
+    }
   },
   "invite": {
     "title": "Pozvánka do tímu",
@@ -6611,8 +6698,8 @@
   "featurePages": {
     "indexTitle": "Funkcie fakturácie",
     "indexHeading": "Všetko, čo fakturácia pre živnostníkov a malé firmy potrebuje",
-    "indexLead": "Každá funkcia má vlastnú stránku s postupom a odpoveďami na časté otázky.",
-    "indexDescription": "Funkcie fakturačnej aplikácie: QR platby, ISDOC, ARES a RPO, upomienky, párovanie platieb, opakované faktúry, DPH, export do Pohody a Money S3 a API.",
+    "indexLead": "Každá funkcia má vlastnú stránku s postupom a odpoveďami na časté otázky. ISDOC, podania DPH a exporty do Pohody a Money S3 sú len pre slovenské a české firmy.",
+    "indexDescription": "Funkcie fakturačnej aplikácie: upomienky, párovanie platieb z banky, opakované faktúry, QR platby, návrhy faktúr s AI a API. Pre slovenské a české firmy navyše ISDOC, RPO a ARES, DPH a export do Pohody a Money S3.",
     "breadcrumb": "Funkcie",
     "allFeatures": "Všetky funkcie",
     "pointsTitle": "Čo dokáže",
@@ -7017,26 +7104,26 @@
       },
       "currencies": {
         "name": "Faktúry v cudzej mene",
-        "title": "Faktúry v eurách a ďalších menách s kurzom ČNB",
-        "description": "Fakturujte v EUR, USD a ďalších menách. Kurz ČNB ku dňu zdaniteľného plnenia sa doplní sám a pre DPH sa prepočíta do korún.",
-        "lead": "Zahraničný klient platí vo svojej mene, vy máte DPH v poriadku.",
+        "title": "Faktúry v eurách a ďalších menách s oficiálnym kurzom",
+        "description": "Fakturujte v EUR, USD a ďalších menách. Kurz ku dňu dodania sa doplní sám a DPH sa prepočíta do vašej domácej meny: pri slovenských a ostatných firmách kurzom Európskej centrálnej banky, pri českých kurzom ČNB.",
+        "lead": "Zahraničný klient platí vo svojej mene, vy máte DPH v poriadku vo svojej domácej mene.",
         "points": [
           "Faktúry v eurách, dolároch a ďalších menách",
-          "Kurz ČNB ku dňu zdaniteľného plnenia sa doplní pri vystavení",
+          "Kurz ku dňu dodania sa doplní pri vystavení: ECB pre slovenské a ostatné firmy, ČNB pre české",
           "Kurz môžete ručne upraviť",
-          "Prepočet do korún pre české DPH priznanie a kontrolné hlásenie",
+          "Prepočet do domácej meny pre podania DPH a prehľady",
           "Na faktúre sa ukáže bankový účet v mene faktúry",
           "Prenesená daňová povinnosť pre zahraničných platiteľov DPH"
         ],
         "steps": [
           "Na faktúre zvolíte menu.",
-          "Pri vystavení sa doplní kurz ČNB.",
-          "V exportoch pre DPH sa sumy prepočítajú do korún."
+          "Pri vystavení sa doplní kurz.",
+          "V exportoch pre DPH a v prehľadoch sa sumy prepočítajú do domácej meny."
         ],
         "faq": [
           {
             "q": "Aký kurz sa použije?",
-            "a": "Kurz ČNB ku dňu dodania. Ak ho práve nejde načítať, doplní sa pri exporte pre DPH."
+            "a": "Pri slovenskej firme a firmách z iných krajín referenčný kurz Európskej centrálnej banky. Pri českej firme kurz ČNB ku dňu dodania; ak ho práve nejde načítať, doplní sa pri exporte pre DPH. Kurz môžete vždy ručne upraviť."
           },
           {
             "q": "Môžem mať eurový účet?",
@@ -7253,10 +7340,10 @@
       "bilingual": {
         "name": "Dvojjazyčné faktúry",
         "title": "Dvojjazyčné faktúry pre zahraničných odberateľov",
-        "description": "Popisky na PDF faktúre môžu byť v dvoch jazykoch, napr. „Dátum vystavenia / Issue date“. Čeština, slovenčina a angličtina.",
+        "description": "Popisky na PDF faktúre môžu byť v dvoch jazykoch, napr. „Dátum vystavenia / Issue date“. Vyberať môžete zo 16 jazykov, okrem iného slovenčinu, češtinu, angličtinu a nemčinu.",
         "lead": "Zahraničný odberateľ faktúre rozumie a vaša účtovníčka tiež.",
         "points": [
-          "Druhý jazyk popiskov: čeština, slovenčina alebo angličtina",
+          "Druhý jazyk popiskov: ktorýkoľvek zo 16 jazykov dokladov",
           "Celá aplikácia aj e-maily v troch jazykoch",
           "Faktúry v cudzej mene s prepočtom kurzom",
           "Keď má faktúra rovnaký jazyk, zostane jednojazyčná"
@@ -7300,7 +7387,7 @@
       "requirements": {
         "name": "Kontrola povinných údajov",
         "title": "Kontrola povinných údajov na faktúre",
-        "description": "Billanta pred vystavením upozorní, keď na faktúre chýba údaj, ktorý vyžaduje zákon o DPH alebo Obchodný zákonník – IČO, IČ DPH, adresa či položky.",
+        "description": "Billanta pred vystavením upozorní, keď na faktúre chýba údaj, ktorý vyžaduje zákon – IČO, IČ DPH, adresa či položky. Slovenské a české faktúry kontroluje podľa zákona o DPH a Obchodného či Občianskeho zákonníka, faktúry firiem z iných krajín podľa pravidiel ich krajiny.",
         "lead": "Faktúra bez povinného údaja môže byť pre odberateľa nepoužiteľná. Billanta ju prejde skôr, než ju pošlete, a povie presne, čo doplniť.",
         "points": [
           "Kontrola náležitostí faktúry podľa § 74 zákona o DPH a § 3a Obchodného zákonníka",
@@ -11976,7 +12063,7 @@
     "seoTitle": "Fakturácia pre tvorcov a influencerov – značky, agentúry, eurá",
     "eyebrow": "Pre tvorcov obsahu",
     "title": "Fakturujte spolupráce so značkami bez stresu",
-    "lead": "Kampaň pre značku, odmena od agentúry, výplata od zahraničnej platformy. Billanta vystaví faktúru v eurách aj v korunách, postráži prenesenie daňovej povinnosti a pripomenie, keď niekto neplatí.",
+    "lead": "Kampaň pre značku, odmena od agentúry, výplata od zahraničnej platformy. Billanta vystaví faktúru v eurách aj v iných menách, postráži prenesenie daňovej povinnosti a pripomenie, keď niekto neplatí.",
     "cta": "Založiť účet zadarmo",
     "demo": "Vyskúšať bez registrácie",
     "topicsTitle": "Čo tvorcovia riešia najčastejšie",
@@ -12008,7 +12095,7 @@
     },
     "flatTax": {
       "title": "Paušálne výdavky a paušálna daň",
-      "body": "Väčšina tvorcov podniká ako SZČO a uplatňuje paušálne výdavky. Billanta vám ukáže, koľko ste tento rok vyfakturovali, takže viete, kde ste voči limitom.",
+      "body": "Na Slovensku a v Česku väčšina tvorcov podniká ako SZČO a uplatňuje paušálne výdavky alebo paušálnu daň. Billanta vám ukáže, koľko ste tento rok vyfakturovali, takže viete, kde ste voči limitom.",
       "points": [
         "Na Slovensku paušálne výdavky a odhad dane a odvodov pre SZČO priamo v aplikácii.",
         "V Česku paušálna daň: jedna mesačná platba za daň aj poistenie, ak nie ste platiteľ DPH a zmestíte sa do limitu príjmov.",
@@ -12785,9 +12872,9 @@
         ]
       },
       "generic": {
-        "eyebrow": "Fakturácia pre SK a CZ",
+        "eyebrow": "Online fakturácia",
         "headline": "Faktúra s QR platbou za 30 sekúnd.",
-        "lead": "Pre živnostníkov a malé firmy na Slovensku aj v Česku. Bez papierovania a bez inštalácie.",
+        "lead": "Pre živnostníkov a malé firmy na Slovensku, v Česku a v ďalších 20 krajinách. Bez papierovania a bez inštalácie.",
         "benefits": [
           {
             "title": "ISDOC, DPH, SK aj CZ",
@@ -12825,7 +12912,7 @@
       "communities": {
         "eyebrow": "Pre komunity živnostníkov",
         "headline": "Menej papierovania, viac času na zákazky.",
-        "lead": "Fakturácia pre živnostníkov a malé firmy na Slovensku aj v Česku. Z mobilu aj z počítača.",
+        "lead": "Fakturácia pre živnostníkov a malé firmy. Z mobilu aj z počítača.",
         "benefits": [
           {
             "title": "Faktúra s QR platbou",
@@ -12844,7 +12931,7 @@
       "coworking": {
         "eyebrow": "Pre členov coworkingu",
         "headline": "Faktúra hotová skôr, než vychladne káva.",
-        "lead": "Slovenská a česká fakturácia pre živnostníkov a malé firmy. Z notebooku aj z mobilu.",
+        "lead": "Fakturácia pre živnostníkov a malé firmy. Z notebooku aj z mobilu.",
         "benefits": [
           {
             "title": "Zadáte IČO, zvyšok sa doplní",
@@ -16437,7 +16524,7 @@
   "developers": {
     "seoTitle": "Billanta pre platformy: prepojenie firiem a faktúry k objednávkam",
     "title": "Billanta pre platformy",
-    "lead": "Firmy na vašej platforme si prepoja účet v Billante na pár kliknutí. Vy potom pošlete každú zaplatenú objednávku a dostanete späť českú alebo slovenskú faktúru. OAuth 2.0 s PKCE, jeden endpoint pre objednávky a bezpečné opakovanie.",
+    "lead": "Firmy na vašej platforme si prepoja účet v Billante na pár kliknutí. Vy potom pošlete každú zaplatenú objednávku a dostanete späť hotovú faktúru. OAuth 2.0 s PKCE, jeden endpoint pre objednávky a bezpečné opakovanie.",
     "cta": "Požiadať o aplikáciu",
     "apiReference": "Kompletná API referencia",
     "register": {

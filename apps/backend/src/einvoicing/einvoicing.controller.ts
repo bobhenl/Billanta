@@ -80,13 +80,13 @@ export class EInvoicingSettingsController {
   constructor(private readonly einvoicing: EInvoicingService) {}
 
   @Get()
-  @ApiOperation({ summary: "The company's Peppol participant registration, if any" })
-  async get(@Req() req: TenantScopedRequest) {
-    return { participant: await this.einvoicing.getParticipant(req.tenantDb!) };
+  @ApiOperation({ summary: "Whether Peppol is available, the company's Peppol address and its registration, if any" })
+  get(@Req() req: TenantScopedRequest) {
+    return this.einvoicing.capability(req.tenantDb!, req.user!.tenantId);
   }
 
   @Post("register")
-  @ApiOperation({ summary: "Register the company as a Peppol participant (0245:DIČ)" })
+  @ApiOperation({ summary: "Register the company as a Peppol participant under its country's scheme (0245 SK, 0208 BE, 0192 NO)" })
   async register(@Req() req: TenantScopedRequest) {
     assertMayDo(req.user, "settings.integrations");
     return { participant: await this.einvoicing.registerParticipant(req.tenantDb!, req.user!.tenantId) };

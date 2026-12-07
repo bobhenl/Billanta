@@ -32,6 +32,14 @@ export interface VatPayerCheck {
   name: string | null;
   /** Bank accounts the payer published in the CZ register ("123-456789/0100" or an IBAN). */
   bankAccounts: string[];
+  /**
+   * VIES consultation number (`requestIdentifier`). VIES issues one only when
+   * the request names the requester's own VAT ID (`opts.requester`); it is
+   * the proof that this check was made, kept as evidence of the buyer's status.
+   */
+  consultationNumber?: string | null;
+  /** When VIES says it answered (`requestDate`), ISO 8601. */
+  checkedAt?: string | null;
 }
 
 const ADIS_URL = 'https://adisrws.mfcr.cz/dpr/axis2/services/rozhraniCRPDPH.rozhraniCRPDPHSOAP';
@@ -80,39 +88,62 @@ async function checkAdis(dicDigits: string, timeoutMs: number): Promise<Omit<Vat
   return parseAdisResponse(await res.text(), dicDigits);
 }
 
-async function checkVies(country: string, number: string, timeoutMs: number): Promise<Omit<VatPayerCheck, 'vatId'>> {
+async function checkVies(
+  country: string,
+  number: string,
+  timeoutMs: number,
+  requester: { country: string; number: string } | null,
+): Promise<Omit<VatPayerCheck, 'vatId'>> {
+  // VIES REST API (swagger_publicVAT.yaml): requestIdentifier comes back only when both requester fields are sent.
   const res = await fetch(VIES_URL, {
     method: 'POST',
     headers: { 'content-type': 'application/json', accept: 'application/json' },
-    body: JSON.stringify({ countryCode: country, vatNumber: number }),
+    body: JSON.stringify({
+      countryCode: country,
+      vatNumber: number,
+      ...(requester ? { requesterMemberStateCode: requester.country, requesterNumber: requester.number } : {}),
+    }),
     signal: AbortSignal.timeout(timeoutMs),
   });
   if (!res.ok) throw new Error(`VIES responded ${res.status}`);
   // A member state that is offline answers with `userError` (MS_UNAVAILABLE, TIMEOUT …) rather than valid=false.
-  const data = (await res.json()) as { valid?: boolean; name?: string; userError?: string };
+  const data = (await res.json()) as { valid?: boolean; name?: string; userError?: string; requestIdentifier?: string; requestDate?: string };
   if (typeof data.valid !== 'boolean' || (data.userError && data.userError !== 'VALID' && data.userError !== 'INVALID')) {
     return { state: 'unknown', source: null, name: null, bankAccounts: [] };
   }
   const name = data.name && data.name !== '---' ? data.name.trim() : null;
-  return { state: data.valid ? 'valid' : 'invalid', source: 'VIES', name, bankAccounts: [] };
+  return {
+    state: data.valid ? 'valid' : 'invalid',
+    source: 'VIES',
+    name,
+    bankAccounts: [],
+    ...(requester ? { consultationNumber: data.requestIdentifier?.trim() || null, checkedAt: data.requestDate ?? null } : {}),
+  };
 }
 
 /**
  * Checks a DIČ / EU VAT number. A bare Czech number ("27604977") counts as CZ.
- * Returns `null` for input that is not a VAT id at all.
+ * Returns `null` for input that is not a VAT id at all. With `requester`
+ * (our own EU VAT ID) the VIES answer carries a consultation number; ADIS
+ * is skipped then, because only VIES gives one.
  */
-export async function checkVatPayer(input: string, opts: { timeoutMs?: number } = {}): Promise<VatPayerCheck | null> {
+export async function checkVatPayer(
+  input: string,
+  opts: { timeoutMs?: number; requester?: string | null } = {},
+): Promise<VatPayerCheck | null> {
   const raw = input.replace(/[\s.-]/g, '').toUpperCase();
   const parsed = parseVatId(/^\d{8,10}$/.test(raw) ? `CZ${raw}` : raw);
   if (!parsed) return null;
   const vatId = `${parsed.country}${parsed.number}`;
   const timeoutMs = opts.timeoutMs ?? 6000;
+  const own = opts.requester ? parseVatId(opts.requester.replace(/[\s.-]/g, '').toUpperCase()) : null;
+  const requester = own ? { country: own.country, number: own.number } : null;
   try {
-    if (parsed.country === 'CZ' && /^\d{8,10}$/.test(parsed.number)) {
+    if (!requester && parsed.country === 'CZ' && /^\d{8,10}$/.test(parsed.number)) {
       const adis = await checkAdis(parsed.number, timeoutMs).catch(() => null);
       if (adis && adis.state !== 'unknown') return { vatId, ...adis };
     }
-    return { vatId, ...(await checkVies(parsed.country, parsed.number, timeoutMs)) };
+    return { vatId, ...(await checkVies(parsed.country, parsed.number, timeoutMs, requester)) };
   } catch {
     return { vatId, state: 'unknown', source: null, name: null, bankAccounts: [] };
   }

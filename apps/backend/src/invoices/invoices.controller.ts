@@ -219,7 +219,7 @@ export class InvoicesController {
   @UseGuards(CombinedAuthGuard)
   @ApiOperation({
     summary:
-      "Official rate in the company's home currency (ČNB in CZK, or ECB in EUR for a Slovak company) per 1 unit of ?currency=USD&date=YYYY-MM-DD; rate is null when unavailable",
+      "Official rate in the company's home currency (ČNB in CZK, ECB in EUR, the home country's official list otherwise, else an ECB cross rate) per 1 unit of ?currency=USD&date=YYYY-MM-DD; rate is null when unavailable",
   })
   async exchangeRate(@Req() req: TenantScopedRequest, @Query("currency") currency = "", @Query("date") date?: string) {
     if (!/^[A-Za-z]{3}$/.test(currency)) throw new BadRequestException("currency must be a 3-letter code");

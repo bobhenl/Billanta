@@ -523,6 +523,12 @@ describe("importedRate", () => {
     expect(await importedRate({ ...doc, exchangeRate: 24.5 }, cnb)).toEqual({ exchangeRate: "24.5" });
   });
 
+  it("never keeps a file's ČNB mode outside a CZK home", async () => {
+    const fileCnb = { ...doc, exchangeRate: 0.85, exchangeRateMode: "cnb_daily" as const, exchangeRateDate: "2025-03-07" };
+    expect(await importedRate(fileCnb, cnb, "GBP")).toEqual({ exchangeRate: "0.85", exchangeRateMode: "manual", exchangeRateDate: null });
+    expect(await importedRate(fileCnb, cnb)).toEqual({ exchangeRate: "0.85", exchangeRateMode: "cnb_daily", exchangeRateDate: "2025-03-07" });
+  });
+
   it("leaves the rate empty when ČNB has none and for koruna documents", async () => {
     expect(await importedRate({ ...doc, currency: "XYZ" }, cnb)).toEqual({ exchangeRate: null });
     expect(await importedRate({ ...doc, currency: "CZK" }, cnb)).toEqual({ exchangeRate: null });

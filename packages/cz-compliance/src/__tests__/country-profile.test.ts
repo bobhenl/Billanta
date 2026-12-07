@@ -48,6 +48,8 @@ describe('features', () => {
     // DE has its own reviewed tax calendar and its e-invoice formats, none of the CZ/SK features.
     const de = countryFeatures('DE');
     expect(Object.entries(de).every(([k, v]) => (k === 'hybridPdf' ? v === 'zugferd' : v === (k === 'packTaxCalendar' || k === 'xrechnung')))).toBe(true);
+    expect(countryFeatures('AT').xrechnung).toBe(false);
+    expect(countryFeatures('CZ').xrechnung).toBe(false);
     expect(countryFeatures('PL')).toMatchObject({ ksefFile: true, isdoc: false });
     expect(countryFeatures('CZ').ksefFile).toBe(false);
     expect(countryFeatures('HU').ksefFile).toBe(false);

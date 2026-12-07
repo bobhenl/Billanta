@@ -78,6 +78,10 @@ jobs:
       - name: Test cz-compliance (vitest)
         run: pnpm --filter @faktur/cz-compliance test
 
+      # Warns, never fails: an overdue review is a reminder, not a broken build.
+      - name: Country pack review dates
+        run: node packages/cz-compliance/scripts/compliance-watch.mjs --reviews-only
+
       # Saxon and the UBL schema check run on the JVM. Pinning the JDK keeps
       # the run independent of what the runner image happens to ship.
       - name: Setup Java

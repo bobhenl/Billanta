@@ -114,8 +114,19 @@ CZ/SK and is only used by CZ/SK code paths.
   total or another currency counts as above), Steuernummer-or-USt-IdNr. via
   `tenant.taxIds`, and the cross-border buyer VAT number as an error. Shown in
   the invoice detail banner. The PDF prints the pack IDs.
-- **Not done**: the read-only VAT return summary (box mapping per country)
-  and the Swiss QR-bill (needs a QR-IBAN and a QRR reference).
+- **Swiss QR-bill** (`swiss-qr-bill.ts`, SIX Implementation Guidelines
+  QR-bill v2.4): packs with `payments.qr: ['swiss_qr']` (CH, LI) print the
+  receipt and payment part (210 × 105 mm) at the bottom of the last PDF page
+  for an issued, unpaid CHF or EUR invoice paid by bank transfer. With a
+  QR-IBAN the reference is a QRR built from the variable symbol or the
+  invoice number; with a normal IBAN it is an RF reference from the invoice
+  number. A QR-IBAN only works in CHF, so an EUR invoice on a QR-IBAN gets no
+  slip. The company IBAN and the extra bank accounts refuse a CH/LI IBAN
+  that is not 21 characters with valid check digits.
+- **Not done**: the read-only VAT return summary (box mapping per country);
+  for the QR-bill a bank-assigned QRR prefix (BESR-ID), the slip on the
+  public invoice page and in e-mails, a slip for sealed amounts and a blank
+  amount box.
 
 ## What stays CZ/SK-only (hidden or refused for packs)
 
@@ -192,7 +203,7 @@ Computed from the pack data (`einvoicing` mandates in force for B2B/B2C,
 | DK | No sending mandate; the bookkeeping act wants a registered digital bookkeeping system (turnover > 300 000 DKK) – Billanta is not registered, so it is invoicing only. |
 | EE, FI, IE, LV, LU, NL, SE | No mandate in force (LV, LU from 2028, NL 2030). LT also fine for invoicing; i.SAF reporting stays with the accountant. |
 | GB | Invoicing fine; MTD VAT returns need HMRC recognition (not offered). |
-| CH, LI | Fine; Swiss QR-bill reference (QRR) is not supported, so no QR. Cantonal holidays missing. |
+| CH, LI | Ready: the PDF prints the Swiss QR-bill (QR-IBAN with QRR, or IBAN with RF reference). Cantonal holidays are still missing (only the four nationwide ones). |
 | AU, NZ | Fine; state/regional holidays missing. |
 | HK | No indirect tax; invoice content is common practice. |
 
@@ -203,9 +214,10 @@ Computed from the pack data (`einvoicing` mandates in force for B2B/B2C,
 | US, CA | Sales tax / GST-HST-PST by state or province is picked by hand. |
 | IS | No ISK minor unit on the PDF; payment by bank claim (krafa) not possible. |
 | BH, QA | No mandate in the pack; QA has no VAT yet. Arabic not required by the pack data – check locally. |
-| SG | InvoiceNow reporting is required for new voluntary GST registrants (since 2025-11 / 2026-04); fine for others. |
-| AE | Peppol e-invoicing from 2027-01-01 (large) / 2027-07-01 (others). Opening now gives a few months only. |
-| NO | Peppol (ELMA) sending from 2027-01-01. Do not open without Peppol. |
+| SG | InvoiceNow reporting is required for new voluntary GST registrants (since 2025-11 / 2026-04); fine for others. Has sample parties, so `/invoicing-in/sg` is served when SG is open. |
+| AE | E-invoicing from 2027-01-01 (large) / 2027-07-01 (others) in PINT AE through an MoF-accredited provider. Not built (see [peppol.md](peppol.md)); opening now gives a few months only. |
+| NO | Peppol (EHF) B2B from 2027-01-01. Sending works through Recommand once the deployment has it configured (see [peppol.md](peppol.md)); open only then. |
+| BE | Peppol B2B mandatory since 2026-01-01 (nl / fr / de PDFs done). Sending works through Recommand once configured (see [peppol.md](peppol.md)); do not open without it. |
 | BG, SI | Language blocker gone (Bulgarian and Slovenian PDFs, 2026-12-06). No mandate in force in the pack data (SI B2B e-invoices from 2028). Have a native accountant read the labels first. |
 | FR | French PDF and e-mails, with the pack's "TVA non applicable, art. 293 B du CGI" note for a franchise company. Every company must be able to receive e-invoices through a PA from 2026-09-01; SMEs must issue through one from 2027-09-01, so PDF invoicing has until then. |
 
@@ -219,7 +231,6 @@ Computed from the pack data (`einvoicing` mandates in force for B2B/B2C,
 | RO | RO e-Factura clearance (SPV), B2B and B2C. Billanta builds the CIUS-RO XML; the company uploads it itself (see below). |
 | GR | myDATA real-time reporting (MARK number on the invoice); B2B clearance since 2026. |
 | HR | Fiskalizacija 2.0 since 2026-01-01 (VAT payers only through an information intermediary); Croatian language required. Documented, not built (see below). Croatian PDF done. |
-| BE | Peppol B2B mandatory since 2026-01-01 (nl / fr / de PDFs done). |
 | ES | SII / TicketBAI for some taxpayers now, VERI*FACTU software rules from 2027-01-01 (companies) and 2027-07-01 (autónomos). |
 | PT | Certified invoicing software, series registration (ATCUD) and e-fatura reporting (Portuguese PDF done). |
 | SA | ZATCA FATOORA clearance; Arabic required. |
@@ -488,10 +499,10 @@ Billanta builds the file (Italy, Romania).
 
 `apps/backend/src/billing/plan-currencies.ts` (and the frontend copy
 `apps/frontend/lib/plan-currencies.ts`) hold **proposed, unapproved** prices
-for PLN, HUF, RON, GBP, CHF, SEK, NOK, DKK and USD. They are derived from the
-EUR prices at fixed reference rates and moved to local price points; a spec
-keeps them within 10 % of EUR and the two copies equal. Nothing shows them
-until the flag is on.
+for PLN, HUF, RON, GBP, CHF, SEK, NOK, DKK, USD, AUD, NZD, CAD and SGD. They
+are derived from the EUR prices at fixed reference rates and moved to local
+price points; a spec keeps them within 10 % of EUR and the two copies equal.
+Nothing shows them until the flag is on.
 
 Card checkout is ready for them: with `PLAN_EXTRA_CURRENCIES=1` (backend)
 and `NEXT_PUBLIC_PLAN_EXTRA_CURRENCIES=1` (frontend build) the billing panel

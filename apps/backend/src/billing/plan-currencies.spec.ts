@@ -59,6 +59,10 @@ describe("proposed prices in more currencies", () => {
     expect(isNaturalPricePoint(4500, "DKK")).toBe(true);
     expect(isNaturalPricePoint(7000, "NOK")).toBe(false);
     expect(isNaturalPricePoint(6950, "SEK")).toBe(false);
+    expect(isNaturalPricePoint(1999, "AUD")).toBe(true);
+    expect(isNaturalPricePoint(1849, "NZD")).toBe(true);
+    expect(isNaturalPricePoint(1850, "CAD")).toBe(false);
+    expect(isNaturalPricePoint(749, "SGD")).toBe(true);
   });
 
   it("are off unless PLAN_EXTRA_CURRENCIES=1", () => {
@@ -109,7 +113,7 @@ describe("proposed prices in more currencies", () => {
       ]),
     );
     expect(toMinor).toEqual(PROPOSED_PLAN_PRICES_MINOR);
-    expect(/'PLN', 'HUF', 'RON', 'GBP', 'CHF', 'SEK', 'NOK', 'DKK', 'USD'/.test(src)).toBe(true);
+    expect(/'PLN', 'HUF', 'RON', 'GBP', 'CHF', 'SEK', 'NOK', 'DKK', 'USD', 'AUD', 'NZD', 'CAD', 'SGD'/.test(src)).toBe(true);
     expect(/flag === '1' \? \['CZK', 'EUR', \.\.\.EXTRA_PLAN_CURRENCIES\] : \['CZK', 'EUR'\]/.test(src)).toBe(true);
   });
 });

@@ -278,15 +278,41 @@ migration `0051_trial_billing.sql`.
    method and viewing invoices. Cancelling there (at the end of the
    period) can stay on; the billing panel offers it too.
    Leave plan switching off, the plan comes from Checkout metadata.
-3. **Developers > Webhooks**: endpoint
+   Leave **tax ID and billing address editing off** in the portal
+   (Customer information): the tax ID on the invoice must stay the one
+   the buyer gate verified.
+3. **Settings > Business > Tax details**: add Billanta's DIČ and turn on
+   showing it on invoices. The per-customer VAT note (reverse charge or
+   outside the scope of Czech VAT) is written by the code as the customer's
+   invoice footer, see below.
+4. **Developers > Webhooks**: endpoint
    `https://<domain>/api/v1/billing/stripe/webhook` with
    `checkout.session.completed`, `customer.subscription.updated`,
    `customer.subscription.deleted`, `invoice.paid`,
    `invoice.payment_failed` and `charge.refunded` (a refund voids a
    referral reward that is still held back). Put its signing secret in
    `STRIPE_WEBHOOK_SECRET`.
-4. Optional: a payment method configuration for Billanta only, its id in
+5. Optional: a payment method configuration for Billanta only, its id in
    `STRIPE_PAYMENT_METHOD_CONFIGURATION`; Stripe Tax if you charge VAT.
+
+### Who may buy, and the evidence kept
+
+Paid plans and packs are sold to businesses only (`business-buyer.ts`):
+CZ/SK by IČO, other EU countries by a VAT ID confirmed in VIES, and GB,
+AU, NZ, CA, US, SG and HK by a valid company or VAT/GST number
+(`NON_EU_BUYER_COUNTRIES` in `@faktur/cz-compliance`). Everything else is
+`business_country_unsupported`. The VIES call sends `PLATFORM_BILLING_DIC`
+as the requester, so VIES returns a consultation number.
+
+Every passed check is a row in `platform_buyer_checks` (append-only; only
+the `checkout_*` columns and `completed_at` are updated, by the
+`checkout.session.completed` webhook). Before Checkout the verified ID is
+written onto the Stripe customer (`buyer-evidence.ts`) and
+`tax_id_collection` stays off, so the buyer cannot type another one.
+Platform staff export the souhrnné hlášení lines from
+`GET /api/v1/admin/billing/ec-sales-list?month=YYYY-MM&format=csv`.
+See `docs/legal/selling-abroad.md` for the tax reasoning and the open
+questions.
 
 ### GoPay
 

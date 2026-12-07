@@ -188,7 +188,7 @@ export interface CountryFeatures {
   domesticReverseChargeCodes: boolean;
   /** Poland only: the KSeF FA(3) file the company uploads itself (generateKsefFa3Xml). */
   ksefFile: boolean;
-  /** The pack's e-invoicing lists XRechnung: the XRechnung UBL file and the Leitweg-ID of public buyers. */
+  /** The pack's e-invoicing lists XRechnung (Germany): the XRechnung UBL file and the Leitweg-ID of public buyers. */
   xrechnung: boolean;
   /** The hybrid PDF/A-3 with CII inside (factur-x.ts): ZUGFeRD in Germany, Factur-X in France. Null elsewhere. */
   hybridPdf: HybridFlavor | null;
@@ -426,4 +426,13 @@ export function paymentQrSchemeFor(
   if (!pack?.payments.qr?.includes('epc')) return null;
   if (input.currency.trim().toUpperCase() !== 'EUR') return null;
   return isValidIban(input.payeeIban) ? 'epc' : null;
+}
+
+/**
+ * Whether invoices of `sellerCountry` carry the Swiss QR-bill (payment part
+ * and receipt). Only packs that list `swiss_qr` do: CH and LI, whose banks
+ * expect it instead of an EPC code.
+ */
+export function hasSwissQrBill(sellerCountry: string | null | undefined): boolean {
+  return packFor(sellerCountry)?.payments.qr?.includes('swiss_qr') ?? false;
 }

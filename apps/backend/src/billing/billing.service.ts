@@ -184,6 +184,10 @@ export class BillingService {
         // A card saved for the longer trial (SubscriptionService.trialCard)
         // pays for nothing; the confirm call extends the trial instead.
         if (session.mode === "setup") return;
+        // Evidence only: a failure here must not stop the plan or pack from being granted.
+        await this.tenantBilling.completeBuyerCheck(tenantId, session).catch((err: Error) => {
+          this.logger.error(`tenant ${tenantId}: could not complete the buyer check of ${session.id}: ${err.message}`);
+        });
         // A pack bought by card is a one-off payment: it credits units and
         // must not touch the plan's subscription status.
         if (session.mode === "payment") {

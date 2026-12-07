@@ -76,8 +76,8 @@
       "teamRoles": "Ruoli nel team"
     },
     "hero": {
-      "title": "Fatturazione per le imprese ceche e slovacche, senza scartoffie",
-      "subtitle": "Emetta fatture a voce tramite Telegram o WhatsApp, le esporti in ISDOC e abbia la certezza che tutto corrisponda al registro ARES e alle norme vigenti.",
+      "title": "Fatturazione online che tiene d’occhio anche i pagamenti",
+      "subtitle": "Una fattura in un minuto, anche a voce. I pagamenti dalla banca si abbinano da soli.",
       "cta": "Crea un account gratuito",
       "note": "Nessuna carta di credito richiesta. Oppure salti la registrazione: <write>compili una fattura</write> · <voice>la detti</voice>"
     },
@@ -115,8 +115,8 @@
         "description": "L'intera app e le Sue fatture funzionano in tre lingue fin dal primo giorno."
       },
       "qr": {
-        "title": "Un codice QR di pagamento su ogni fattura",
-        "description": "Ogni fattura riporta un codice QR secondo lo standard dell'Associazione bancaria ceca. Aggiunga il numero di conto o l'IBAN e il cliente non deve far altro che inquadrarlo e pagare."
+        "title": "Un codice QR di pagamento sulle fatture",
+        "description": "QR Platba per i conti cechi, PAY by square per quelli slovacchi e il codice EPC per i conti in euro con IBAN: il cliente scansiona e paga."
       },
       "bankSync": {
         "title": "I pagamenti da banca e PayPal si abbinano da soli",
@@ -127,8 +127,8 @@
         "description": "Billanta tiene d'occhio le fatture non pagate e invia al cliente un sollecito con il link alla fattura e il pagamento con QR."
       },
       "vat": {
-        "title": "Dichiarazione IVA per EPO",
-        "description": "Da fatture e spese prepariamo in XML la dichiarazione IVA e la comunicazione di controllo per il portale fiscale ceco (EPO)."
+        "title": "Dichiarazione IVA dalle Sue fatture",
+        "description": "Le aziende ceche e slovacche ricevono la dichiarazione IVA e la comunicazione di controllo in XML, pronte da presentare. Nel Regno Unito, in Irlanda, Australia, Nuova Zelanda, Canada e Singapore vede l’importo di ogni casella della dichiarazione."
       },
       "expenses": {
         "title": "Scontrini da una foto",
@@ -266,8 +266,8 @@
       "navLabel": "Link del piè di pagina"
     },
     "seo": {
-      "title": "Billanta – fatturazione online per le imprese ceche e slovacche",
-      "description": "Emetta fatture con esportazione ISDOC, ricerca dei clienti in ARES e codice QR di pagamento. Detti una bozza con un messaggio vocale su Telegram o WhatsApp. Si inizia gratis."
+      "title": "Billanta – fatturazione online gratuita per freelance e piccole imprese",
+      "description": "Fatturazione online per freelance e piccole imprese. Una fattura in un minuto, anche a voce. I pagamenti bancari si abbinano da soli e i solleciti partono in automatico. Inizia gratis."
     },
     "faq": {
       "title": "Domande frequenti",
@@ -279,6 +279,10 @@
         "slovakia": {
           "q": "Billanta funziona anche per la Slovacchia?",
           "a": "Sì. L'app è disponibile in slovacco, cerca i clienti nel registro slovacco RPO, inserisce nelle fatture il codice QR PAY by square e i piani hanno prezzi in euro. Con il piano Plus prepara la dichiarazione IVA slovacca, la comunicazione di controllo e l'elenco riepilogativo per eDane. Crea già file di fattura elettronica UBL (Peppol BIS 3.0); l'invio tramite la rete Peppol per l'obbligo di fatturazione elettronica dal 2027 è in fase di sviluppo."
+        },
+        "countries": {
+          "q": "Posso usare Billanta anche fuori da Cechia e Slovacchia?",
+          "a": "Sì. Possono registrarsi anche aziende di Austria, Cipro, Danimarca, Estonia, Finlandia, Germania, Irlanda, Lettonia, Lituania, Lussemburgo, Malta, Paesi Bassi, Svezia, Regno Unito, Stati Uniti, Canada, Australia, Nuova Zelanda, Singapore e Hong Kong. Le fatture riportano i codici fiscali, le aliquote IVA e la lingua del Suo paese (o l’inglese), e vede il calendario fiscale del Suo paese. Fatture ricorrenti, solleciti, abbinamento dei pagamenti bancari, portale clienti e API funzionano ovunque allo stesso modo. Le aziende tedesche possono scaricare file XRechnung, e nel Regno Unito, in Irlanda, Australia, Nuova Zelanda, Canada e Singapore vede gli importi per la Sua dichiarazione. ISDOC, i moduli fiscali cechi e slovacchi e gli export per Pohoda e Money S3 sono solo per le aziende ceche e slovacche."
         },
         "isdoc": {
           "q": "Che cos'è ISDOC e perché mi serve?",
@@ -1381,7 +1385,11 @@
       "moreDetails": "Altri dettagli",
       "companyId": "Numero di registrazione",
       "vatId": "Partita IVA",
-      "taxIdInvalid": "Questo numero non corrisponde al formato del paese del cliente."
+      "taxIdInvalid": "Questo numero non corrisponde al formato del paese del cliente.",
+      "peppolId": "ID Peppol del cliente",
+      "peppolHint": "L'indirizzo del cliente nella rete Peppol, ad es. 0208:0403199702 per un'azienda belga o 0192:974760673 per una norvegese. Compilalo solo se è diverso da quello dato dal numero d'impresa o dalla partita IVA.",
+      "peppolFormat": "Un ID Peppol ha la forma schema:numero, ad es. 0208:0403199702.",
+      "peppolChecksum": "Il numero di questo ID Peppol ha una cifra di controllo errata."
     },
     "detail": {
       "title": "Dettaglio contatto",
@@ -2171,6 +2179,7 @@
       "countryHint": "Codice paese di due lettere: CZ, SK, IT…",
       "registryNoteHint": "Le società iscritte nel registro delle imprese devono indicarlo sulle fatture. Le ditte individuali possono lasciarlo vuoto.",
       "ibanHint": "Bastano il numero di conto e il codice banca – l'IBAN serve soprattutto per i pagamenti dall'estero.",
+      "ibanHintSwissQr": "Le fatture in CHF ed EUR ricevono una QR-fattura svizzera con questo IBAN. Con un QR-IBAN ogni fattura riceve un riferimento QR, altrimenti un riferimento RF ricavato dal numero di fattura.",
       "defaultDueDaysHint": "Dopo quanti giorni dall'emissione scade una nuova fattura. Di solito 14.",
       "defaultsMoved": "Le impostazioni predefinite delle fatture si trovano in",
       "defaultsLink": "Impostazioni › Fatture",
@@ -2698,7 +2707,8 @@
         "modes": {
           "cnb_daily": "Cambio giornaliero ČNB",
           "none": "Non stampare la conversione in {home}",
-          "ecb_daily": "Cambio giornaliero BCE"
+          "ecb_daily": "Cambio giornaliero BCE",
+          "official": "Cambio ufficiale ({bank})"
         },
         "cnbDailyHint": "Il cambio ČNB valido alla data dell'operazione imponibile, come richiesto ai fini IVA dal § 38 della legge ceca sull'IVA. Se quel giorno la ČNB non ha pubblicato alcun cambio, viene usato l'ultimo precedente. Un documento con IVA usa sempre questo cambio.",
         "noneHint": "Il documento non mostrerà la conversione in CZK. Il cambio ČNB viene comunque salvato per i Suoi report.",
@@ -2735,7 +2745,10 @@
         "hintPack": "Come un importo in valuta estera viene convertito in {home}. Il cambio viene salvato con il documento all'emissione e poi non cambia più.",
         "ecbDailyHintPack": "Il cambio di riferimento BCE del giorno (un cambio incrociato per le valute fuori dall’euro). Se il tuo paese prescrive un altro cambio, ad esempio della banca centrale, inseriscilo nel documento.",
         "nonePayerPack": "Chi applica l'IVA deve indicarla in fattura in {home} (art. 230 della direttiva IVA), quindi questa opzione non è disponibile. Le fatture usano il cambio BCE.",
-        "noneHintPack": "Il documento non mostrerà la conversione in {home}. Il cambio BCE viene comunque salvato per i report."
+        "noneHintPack": "Il documento non mostrerà la conversione in {home}. Il cambio BCE viene comunque salvato per i report.",
+        "officialHintPack": "Il cambio pubblicato da {bank} per la data dell'operazione, secondo le regole del suo paese. Se {bank} non ha un cambio per quella valuta o quel giorno, si usa il cambio incrociato BCE e il documento lo indica.",
+        "nonePayerOfficial": "Chi applica l'IVA deve indicarla in fattura in {home} (art. 230 della direttiva IVA), quindi questa opzione non è disponibile. Le fatture usano il cambio {bank}.",
+        "noneHintOfficial": "Il documento non mostrerà la conversione in {home}. Il cambio {bank} viene comunque salvato per i report."
       },
       "groups": {
         "items": "Voci",
@@ -4336,14 +4349,15 @@
       "no_ico": "Prima inserisca l'IČO dell'azienda nelle impostazioni aziendali.",
       "business_ico_required": "Piani a pagamento e componenti aggiuntivi sono solo per aziende. Inserisci prima un IČO valido nelle impostazioni dell'azienda.",
       "business_vat_id_required": "Inserisci prima la partita IVA UE nelle impostazioni dell'azienda.",
-      "business_country_unsupported": "Per ora vendiamo piani a pagamento e componenti aggiuntivi solo ad aziende dell'UE.",
+      "business_country_unsupported": "Non vendiamo ancora piani a pagamento e componenti aggiuntivi alle aziende di questo paese.",
       "business_vat_id_invalid": "Il registro VIES non conosce questa partita IVA. Controllala nelle impostazioni dell'azienda.",
       "business_vat_check_unavailable": "Ora non riusciamo a verificare la partita IVA su VIES. Riprova tra poco.",
       "pack_not_on_plan": "Il tuo piano non offre questo pacchetto.",
       "addon_not_on_plan": "Il tuo piano non offre questo componente aggiuntivo.",
       "addon_unchanged": "L'abbonamento ha già questa quantità.",
       "addon_needs_active_subscription": "Altre unità del componente aggiuntivo si possono aggiungere solo dopo la prova, quando l'abbonamento è a pagamento.",
-      "addon_payment_failed": "Il pagamento con carta non è andato a buon fine, quindi il componente aggiuntivo non è stato aggiunto. Controlli la carta nel portale dell'abbonamento."
+      "addon_payment_failed": "Il pagamento con carta non è andato a buon fine, quindi il componente aggiuntivo non è stato aggiunto. Controlli la carta nel portale dell'abbonamento.",
+      "business_tax_id_required": "Prima inserisci nelle impostazioni dell’azienda un numero di registrazione o un numero fiscale (VAT, GST) valido del tuo paese."
     },
     "portalHint": "Nel portale Stripe può cambiare la carta o i dati di fatturazione e scaricare le fatture.",
     "sub": {
@@ -4387,8 +4401,9 @@
     "buyer": {
       "business_ico_required": "Piani a pagamento e componenti aggiuntivi sono venduti alle aziende. Inserisci prima un IČO valido nelle impostazioni dell'azienda.",
       "business_vat_id_required": "Piani a pagamento e componenti aggiuntivi sono venduti alle aziende. Inserisci prima la partita IVA UE nelle impostazioni dell'azienda.",
-      "business_country_unsupported": "Per ora vendiamo piani a pagamento e componenti aggiuntivi solo ad aziende dell'UE.",
-      "link": "Apri le impostazioni dell'azienda"
+      "business_country_unsupported": "Non vendiamo ancora piani a pagamento e componenti aggiuntivi alle aziende di questo paese.",
+      "link": "Apri le impostazioni dell'azienda",
+      "business_tax_id_required": "Piani a pagamento e componenti aggiuntivi sono venduti alle aziende. Prima inserisci nelle impostazioni dell’azienda un numero di registrazione o un numero fiscale (VAT, GST) valido del tuo paese."
     },
     "addons": {
       "title": "Pacchetti e componenti aggiuntivi",
@@ -4964,11 +4979,11 @@
   },
   "about": {
     "title": "Chi è Billanta",
-    "lead": "Billanta è uno strumento di fatturazione costruito sugli standard aperti che già regolano la fatturazione in Repubblica Ceca e Slovacchia – non in modo da aggirarli.",
+    "lead": "Billanta è uno strumento di fatturazione online per freelance e piccole imprese. È nato in Cechia e Slovacchia, sugli standard aperti su cui lì la fatturazione già funziona, e oggi è aperto anche alle aziende di altri 20 paesi.",
     "whatTitle": "Che cosa fa Billanta",
-    "whatBody": "Billanta emette fatture in formato ISDOC, recupera i dati della controparte direttamente dal registro delle imprese ARES e mantiene coerenti la numerazione e le aliquote IVA, così non deve più copiare il foglio di calcolo del mese scorso. Può anche inviare un messaggio vocale su Telegram o WhatsApp: Billanta lo trasforma in una bozza di fattura pronta per un rapido controllo – diventa definitiva solo quando la conferma Lei.",
+    "whatBody": "Billanta emette fatture con le aliquote IVA e i codici fiscali del Suo paese, tiene in ordine la numerazione, abbina i pagamenti bancari e sollecita i clienti che non hanno pagato. Può anche dettare una fattura su Telegram o WhatsApp: il messaggio vocale diventa una bozza, emessa solo quando la conferma. Le aziende ceche e slovacche hanno in più l’export ISDOC e i dati dai registri ARES e RPO.",
     "whoTitle": "Per chi è",
-    "whoBody": "Lo stiamo costruendo per freelance e piccole imprese in Repubblica Ceca e Slovacchia – persone che si fanno le fatture da sole tra un appuntamento e l'altro, non un ufficio amministrativo con il proprio reparto IT.",
+    "whoBody": "Lo costruiamo per freelance e piccole imprese che si fanno le fatture da sé tra un incontro e l’altro con i clienti, non per un ufficio amministrativo con un proprio reparto IT.",
     "whyTitle": "Perché l'abbiamo creato",
     "whyBody": "Fatturare ci ha sempre portato via più tempo del dovuto – cercare un numero di identificazione in ARES, tenere a mano il conto del prossimo numero di fattura, aprire il portatile solo per fatturare una riga tornando da un cliente. Volevamo qualcosa che si occupasse di questa parte e ci lasciasse decidere solo ciò che conta davvero: se la fattura è corretta prima di inviarla.",
     "seoTitle": "Chi è Billanta – fatturazione con ISDOC, ARES e QR"
@@ -5101,58 +5116,59 @@
         "name": "Free",
         "tagline": "Per provare e per qualche fattura occasionale",
         "cta": "Inizia gratis",
-        "features": [
-          "10 documenti al mese inclusi",
-          "1 utente + commercialista",
-          "ISDOC, pagamento con QR, ricerca nei registri e VIES",
-          "5 crediti AI al mese",
-          "Monitoraggio della soglia IVA e scadenzario fiscale",
-          "Registrazione dei tempi e backup dei dati"
-        ]
+        "features": {
+          "docs": "10 documenti al mese inclusi",
+          "users": "1 utente + commercialista",
+          "isdoc": "ISDOC, pagamento con QR, ricerca nei registri e VIES",
+          "ai": "5 crediti AI al mese",
+          "czTax": "Monitoraggio della soglia IVA e scadenzario fiscale",
+          "timeBackups": "Registrazione dei tempi e backup dei dati",
+          "csv": "Esportazione CSV di fatture e spese"
+        }
       },
       "start": {
         "name": "Start",
         "tagline": "Per i freelance che fatturano con regolarità",
         "cta": "Scegli Start",
-        "features": [
-          "Documenti illimitati",
-          "Abbinamento dei pagamenti da banca e PayPal",
-          "Solleciti automatici",
-          "Fatture ricorrenti e portale clienti",
-          "Dati per l'imposta sul reddito",
-          "Esportazione per Pohoda e Money S3",
-          "API e webhook (1.000 richieste)",
-          "30 crediti AI al mese",
-          "Accesso gratuito per il commercialista",
-          "Fatture senza il piè di pagina Billanta"
-        ]
+        "features": {
+          "unlimited": "Documenti illimitati",
+          "bankPaypal": "Abbinamento dei pagamenti da banca e PayPal",
+          "reminders": "Solleciti automatici",
+          "recurringPortal": "Fatture ricorrenti e portale clienti",
+          "incomeTax": "Dati per l'imposta sul reddito",
+          "pohoda": "Esportazione per Pohoda e Money S3",
+          "api1k": "API e webhook (1.000 richieste)",
+          "ai30": "30 crediti AI al mese",
+          "accountantFree": "Accesso gratuito per il commercialista",
+          "noFooter": "Fatture senza il piè di pagina Billanta"
+        }
       },
       "plus": {
         "name": "Plus",
         "tagline": "L'AI fa gran parte del lavoro",
         "cta": "Scegli Plus",
-        "features": [
-          "Tutto ciò che include Start",
-          "150 crediti AI al mese",
-          "Dichiarazione IVA, comunicazione di controllo ed elenchi riepilogativi per CZ e SK",
-          "Pagamenti con carta sulle fatture",
-          "3 utenti + commercialista",
-          "API e webhook (10.000 richieste)",
-          "Assistenza prioritaria"
-        ]
+        "features": {
+          "allStart": "Tutto ciò che include Start",
+          "ai150": "150 crediti AI al mese",
+          "vatFilings": "Dichiarazione IVA, comunicazione di controllo ed elenchi riepilogativi per CZ e SK",
+          "cards": "Pagamenti con carta sulle fatture",
+          "users3": "3 utenti + commercialista",
+          "api10k": "API e webhook (10.000 richieste)",
+          "priority": "Assistenza prioritaria"
+        }
       },
       "business": {
         "name": "Business",
         "tagline": "Per team e più aziende",
         "cta": "Scegli Business",
-        "features": [
-          "Tutto ciò che include Plus",
-          "Reddito netto diviso fino a 10 soci",
-          "10 utenti con ruoli",
-          "500 crediti AI al mese",
-          "API e webhook (50.000 richieste)",
-          "Assistenza prioritaria"
-        ]
+        "features": {
+          "allPlus": "Tutto ciò che include Plus",
+          "netIncome": "Reddito netto diviso fino a 10 soci",
+          "users10": "10 utenti con ruoli",
+          "ai500": "500 crediti AI al mese",
+          "api50k": "API e webhook (50.000 richieste)",
+          "priority": "Assistenza prioritaria"
+        }
       }
     },
     "limitsNote": "Con Free emette 10 documenti al mese, le note di credito non contano. Può provare l'esportazione per Pohoda o Money S3 una volta al mese e i file IVA una volta sola.",
@@ -5174,7 +5190,7 @@
         "types": "Fatture, proforma, note di credito e preventivi",
         "isdoc": "ISDOC, pagamento con QR, ricerca nei registri e VIES",
         "currencies": "Valute estere con i cambi della banca centrale",
-        "languages": "Documenti in ceco, slovacco e inglese",
+        "languages": "Documenti in {count} lingue",
         "recurring": "Fatture ricorrenti",
         "reminders": "Solleciti per i pagamenti scaduti",
         "bank": "Abbinamento dei pagamenti bancari",
@@ -5200,7 +5216,10 @@
         "stripe": "Sincronizzazione dei pagamenti Stripe",
         "vatFilingsSk": "Dichiarazione IVA, comunicazione di controllo ed elenchi riepilogativi (SK)",
         "netIncome": "Reddito netto: soci nella ripartizione",
-        "webhooks": "Webhook"
+        "webhooks": "Webhook",
+        "packCalendar": "Scadenzario fiscale – {country}",
+        "returnSummary": "Riepilogo per la dichiarazione {form}",
+        "csvExport": "Esportazione CSV di fatture e spese"
       },
       "cell": {
         "docsFree": "10",
@@ -5243,7 +5262,8 @@
       "items": [
         {
           "q": "Billanta è gratuito?",
-          "a": "Sì. Il piano Free non ha limiti di tempo e non richiede una carta. Include 10 documenti al mese. Se Le servono di più, Start non ha limiti di documenti. ISDOC, pagamenti con QR e ricerca delle aziende nel registro ARES sono inclusi in tutti i piani."
+          "a": "Sì. Il piano Free non ha limiti di tempo e non richiede una carta. Include 10 documenti al mese. Se Le servono di più, Start non ha limiti di documenti. ISDOC, pagamenti con QR e ricerca delle aziende nel registro ARES sono inclusi in tutti i piani.",
+          "aOther": "Sì. Il piano Free non ha limiti di tempo e non richiede una carta. Include 10 documenti al mese. Se Le servono di più, Start non ha limiti di documenti."
         },
         {
           "q": "I prezzi includono l'IVA?",
@@ -5275,7 +5295,8 @@
         },
         {
           "q": "Posso aggiungere utenti o aziende senza un piano più grande?",
-          "a": "Sì. In Plus e Business un utente in più costa {extraUser} al mese, nei piani a pagamento un socio nella ripartizione del reddito netto {extraPartner}, e in qualsiasi piano 10 aziende in più {companySlots} al mese. Un componente si disdice quando vuoi."
+          "a": "Sì. In Plus e Business un utente in più costa {extraUser} al mese, nei piani a pagamento un socio nella ripartizione del reddito netto {extraPartner}, e in qualsiasi piano 10 aziende in più {companySlots} al mese. Un componente si disdice quando vuoi.",
+          "aOther": "Sì. In Plus e Business un utente in più costa {extraUser} al mese, e in qualsiasi piano 10 aziende in più {companySlots} al mese. Un componente si disdice quando vuoi."
         }
       ]
     },
@@ -5328,8 +5349,24 @@
           "name": "10 aziende in più",
           "body": "Crea 10 aziende in più come titolare."
         }
-      }
-    }
+      },
+      "currencyNote": "Pacchetti e componenti aggiuntivi hanno prezzi solo in euro e corone, quindi non si possono ancora aggiungere a un piano pagato in {currency}."
+    },
+    "standards": {
+      "ubl": "fattura elettronica UBL",
+      "xrechnung": "XRechnung",
+      "ksef": "file KSeF",
+      "epcQr": "codice QR di pagamento EPC",
+      "vies": "verifica della partita IVA in VIES"
+    },
+    "packTax": {
+      "calendar": "Scadenzario fiscale – {country}",
+      "calendarReturn": "Scadenzario fiscale e riepilogo {form} – {country}",
+      "return": "Riepilogo per la dichiarazione {form}"
+    },
+    "limitsNotePack": "Free copre 10 documenti al mese; le note di credito non contano.",
+    "notOnSale": "Non vendiamo ancora piani a pagamento alle aziende di questo paese. Free funziona ovunque, senza limiti di tempo.",
+    "countryLabel": "Paese della Sua azienda"
   },
   "cookies": {
     "banner": {
@@ -6158,6 +6195,9 @@
       "editNote": "Ha già inviato questa fattura al cliente ({date}). Dopo la modifica, la pagina di dettaglio Le proporrà di inviargli la versione corretta."
     },
     "fxLabelEcbOn": "Cambio BCE al {date}",
+    "fxLabelEcbCrossOn": "Cambio incrociato BCE del {date}",
+    "fxLabelBankOn": "Cambio {bank} del {date}",
+    "fxLabelBankMonth": "Cambio {bank} del mese {month}",
     "received": {
       "title": "Pagamento ricevuto",
       "date": "Ricevuto",
@@ -6203,9 +6243,56 @@
       "currency_mismatch": "Il pagamento è in una valuta diversa da quella del documento.",
       "invoice_number_exhausted": "La serie di numerazione è esaurita. Modificane il formato nelle impostazioni.",
       "rate_limited": "Troppi tentativi in poco tempo. Riprova tra un momento.",
-      "self_billed_by_platform": "Questa fattura la emette la piattaforma stessa (autofatturazione). Registra il suo numero in Impostazioni → Pagamenti dalle piattaforme."
+      "self_billed_by_platform": "Questa fattura la emette la piattaforma stessa (autofatturazione). Registra il suo numero in Impostazioni → Pagamenti dalle piattaforme.",
+      "einvoicing_disabled": "L'invio tramite Peppol qui non è ancora attivo.",
+      "einvoicing_country_unsupported": "Per il paese della tua azienda l'invio tramite Peppol non è ancora supportato.",
+      "einvoicing_company_id_required": "Aggiungi il numero di registrazione nei dati dell'azienda.",
+      "einvoicing_dic_required": "Aggiungi il codice fiscale (DIČ) nei dati dell'azienda.",
+      "einvoice_participant_taken": "Quest'indirizzo Peppol è già usato da un'altra azienda.",
+      "einvoice_participant_not_registered": "L'azienda non è ancora registrata su Peppol.",
+      "einvoice_sealed_document": "Un documento con dati cifrati non può essere inviato tramite Peppol.",
+      "einvoice_ubl_invalid": "La fattura elettronica non ha superato la validazione. Correggi gli errori indicati nel documento.",
+      "einvoice_receiver_unknown": "Il cliente non ha un indirizzo Peppol. Aggiungi numero d'impresa, partita IVA o ID Peppol.",
+      "einvoice_sender_mismatch": "L'indirizzo del fornitore nella fattura non corrisponde alla registrazione Peppol dell'azienda.",
+      "einvoice_already_sent": "Questo documento è già stato inviato tramite Peppol."
     },
-    "searchLabel": "Cerca documenti"
+    "searchLabel": "Cerca documenti",
+    "peppolSend": {
+      "action": "Invia tramite Peppol",
+      "title": "Invia tramite Peppol",
+      "send": "Invia",
+      "body": "Il documento parte come fattura elettronica (UBL, Peppol BIS 3.0) direttamente nel gestionale contabile del cliente. Conserviamo il file inviato come copia d’archivio.",
+      "alreadySent": "Questo documento è già nella rete Peppol. Si può reinviare solo dopo un rifiuto o un errore.",
+      "done": "Inviato tramite Peppol: {status}",
+      "statusLabel": "Stato",
+      "receiver": "Destinatario: {id}",
+      "register": "Registra l'azienda su Peppol",
+      "registerAgain": "Ottieni un nuovo link di verifica",
+      "registered": "L'azienda è registrata su Peppol.",
+      "registerPending": "La registrazione attende la verifica dell'azienda.",
+      "notRegistered": "Prima di inviare, l'azienda deve essere registrata su Peppol con l'indirizzo {id}.",
+      "verify": "Verifica l'azienda presso il fornitore",
+      "idMissing": "Nei dati aziendali manca il numero d'impresa o la partita IVA da cui nasce l'indirizzo Peppol.",
+      "askOwner": "La registrazione può avviarla il titolare o un amministratore dell'azienda.",
+      "status": {
+        "queued": "in coda",
+        "sent": "inviato",
+        "delivered": "consegnato",
+        "reported": "comunicato",
+        "rejected": "rifiutato",
+        "failed": "errore"
+      },
+      "reason": {
+        "provider_unavailable": "fornitore non raggiungibile, riprova",
+        "recipient_not_found": "il destinatario non è su Peppol",
+        "document_not_supported": "il destinatario non accetta questo tipo di documento",
+        "validation": "il documento non ha superato la validazione",
+        "recipient_rejected": "il destinatario ha rifiutato il documento",
+        "transport": "errore di trasmissione",
+        "duplicate": "documento duplicato",
+        "other": "altro errore"
+      }
+    }
   },
   "invite": {
     "title": "Invito al team",
@@ -6611,8 +6698,8 @@
   "featurePages": {
     "indexTitle": "Funzionalità di fatturazione",
     "indexHeading": "Tutto ciò che serve per fatturare, per freelance e piccole imprese",
-    "indexLead": "Ogni funzionalità ha una pagina dedicata con descrizione, funzionamento e risposte alle domande più comuni. Tutto in un’unica app – senza componenti aggiuntivi né moduli extra.",
-    "indexDescription": "Funzionalità di fatturazione: pagamenti QR, ISDOC, ricerca in ARES, solleciti, abbinamento dei pagamenti bancari, fatture ricorrenti, dichiarazioni IVA ceche, export per Pohoda e Money S3.",
+    "indexLead": "Ogni funzionalità ha una pagina propria con come funziona e le risposte alle domande frequenti. ISDOC, le dichiarazioni IVA ceche e slovacche e gli export per Pohoda e Money S3 sono solo per le aziende ceche e slovacche.",
+    "indexDescription": "Funzionalità di fatturazione: solleciti, abbinamento dei pagamenti bancari, fatture ricorrenti, pagamenti QR, bozze con IA e API, più ISDOC, dichiarazioni IVA ed export per Pohoda e Money S3 per le aziende ceche e slovacche.",
     "breadcrumb": "Funzionalità",
     "allFeatures": "Tutte le funzionalità",
     "pointsTitle": "Cosa fa",
@@ -7017,26 +7104,26 @@
       },
       "currencies": {
         "name": "Fatture in valuta estera",
-        "title": "Fatture in euro e in altre valute con i cambi ČNB",
-        "description": "Fatturi in EUR, USD e altre valute. Il cambio della Banca nazionale ceca alla data dell’operazione viene compilato automaticamente e convertito in CZK ai fini IVA.",
-        "lead": "I clienti esteri pagano nella loro valuta, la Sua IVA resta corretta in corone.",
+        "title": "Fatture in euro e in altre valute con cambi ufficiali",
+        "description": "Fatturi in EUR, USD e altre valute. Il cambio alla data della prestazione si compila da solo e l’IVA viene convertita nella Sua valuta nazionale: al cambio della Banca nazionale ceca per le aziende ceche, a quello della Banca centrale europea per le altre.",
+        "lead": "I clienti esteri pagano nella loro valuta e la Sua IVA torna nella valuta nazionale.",
         "points": [
           "Fatture in euro, dollari e altre valute",
-          "Cambio ČNB alla data dell’operazione compilato all’emissione",
+          "Cambio alla data della prestazione compilato all’emissione: ČNB per le aziende ceche, BCE per le altre",
           "Il cambio può essere modificato a mano",
-          "Conversione in CZK per le dichiarazioni IVA e le comunicazioni di controllo",
+          "Conversione nella valuta nazionale per le dichiarazioni IVA e i report",
           "La fattura mostra il conto bancario nella valuta della fattura",
           "Inversione contabile per i soggetti IVA esteri"
         ],
         "steps": [
           "Scelga la valuta sulla fattura.",
-          "Il cambio ČNB viene compilato all’emissione.",
-          "Le esportazioni IVA convertono gli importi in CZK."
+          "All’emissione si compila il cambio.",
+          "Gli export IVA e i report convertono gli importi nella valuta nazionale."
         ],
         "faq": [
           {
             "q": "Quale cambio viene usato?",
-            "a": "Il cambio ČNB alla data dell’operazione. Se in quel momento non è possibile caricarlo, viene compilato durante l’esportazione IVA."
+            "a": "Per un’azienda ceca, il cambio ČNB alla data dell’operazione imponibile; se in quel momento non si riesce a caricarlo, viene completato nell’export IVA. Per le aziende slovacche e di altri paesi, il cambio di riferimento della Banca centrale europea. Può sempre modificare il cambio a mano."
           },
           {
             "q": "Posso avere un conto in euro?",
@@ -7253,10 +7340,10 @@
       "bilingual": {
         "name": "Fatture bilingui",
         "title": "Fatture bilingui per i clienti esteri",
-        "description": "Le diciture sulla fattura PDF possono essere in due lingue, ad es. “Datum vystavení / Issue date”. Ceco, slovacco e inglese.",
+        "description": "Le diciture sulla fattura PDF possono essere in due lingue, ad es. “Datum vystavení / Issue date”. Può scegliere tra 16 lingue, tra cui ceco, slovacco, inglese e tedesco.",
         "lead": "Il Suo cliente estero capisce la fattura, e la capisce anche il Suo commercialista locale.",
         "points": [
-          "Seconda lingua delle diciture: ceco, slovacco o inglese",
+          "Seconda lingua delle diciture: una qualsiasi delle 16 lingue dei documenti",
           "L’intera app e le email in tre lingue",
           "Fatture in valuta estera con conversione al cambio",
           "Se la fattura è già in quella lingua, resta monolingue"
@@ -7300,7 +7387,7 @@
       "requirements": {
         "name": "Controllo dei dati obbligatori",
         "title": "Controllo dei dati obbligatori della fattura",
-        "description": "Billanta La avvisa prima dell’emissione se a una fattura manca un dato richiesto dalla normativa IVA o commerciale ceca o slovacca – numero di identificazione, partita IVA, indirizzo.",
+        "description": "Billanta La avvisa prima dell’emissione se in una fattura manca un dato richiesto dalla legge – numero dell’azienda, partita IVA, indirizzo. Le fatture ceche e slovacche sono controllate secondo la normativa IVA e commerciale ceca e slovacca, quelle di altri paesi secondo le regole di fatturazione del paese.",
         "lead": "Una fattura senza un dato obbligatorio può risultare inutilizzabile per il cliente. Billanta la controlla prima dell’invio e Le dice esattamente che cosa aggiungere.",
         "points": [
           "Verifica i requisiti del documento fiscale secondo il § 29 della legge ceca sull’IVA e il § 435 del Codice civile ceco",
@@ -11973,7 +12060,7 @@
     "seoTitle": "Fatturazione per creator e influencer – brand, agenzie, euro",
     "eyebrow": "Per i content creator",
     "title": "Fatturi le collaborazioni con i brand senza mal di testa",
-    "lead": "Una campagna per un brand, un compenso da un’agenzia, un pagamento da una piattaforma estera. Billanta emette la fattura in corone o in euro, gestisce l’inversione contabile e sollecita i clienti che non hanno pagato.",
+    "lead": "Una campagna per un brand, un compenso da un’agenzia, un pagamento da una piattaforma estera. Billanta emette la fattura nella Sua valuta o in euro, gestisce l’inversione contabile e sollecita i clienti che non hanno pagato.",
     "cta": "Inizi a fatturare gratis",
     "demo": "Provi senza registrazione",
     "topicsTitle": "Di cosa si occupano più spesso i creator",
@@ -12005,7 +12092,7 @@
     },
     "flatTax": {
       "title": "Imposta forfettaria e spese forfettarie",
-      "body": "La maggior parte dei creator lavora in proprio e usa un regime forfettario. Billanta mostra quanto ha fatturato quest’anno, così sa a che punto è rispetto ai limiti.",
+      "body": "In Cechia e Slovacchia la maggior parte dei creator lavora in proprio e usa un regime forfettario. Billanta mostra quanto ha fatturato quest’anno, così sa a che punto è rispetto ai limiti.",
       "points": [
         "In Repubblica Ceca, la paušální daň (imposta forfettaria): un unico pagamento mensile per imposta sul reddito e contributi, se non è soggetto IVA e resta sotto il limite di reddito.",
         "Oppure le spese forfettarie in percentuale dei ricavi, con una stima di imposte e contributi nell’app.",
@@ -12782,9 +12869,9 @@
         ]
       },
       "generic": {
-        "eyebrow": "Fatturazione per CZ e SK",
+        "eyebrow": "Fatturazione online",
         "headline": "Una fattura con pagamento QR in 30 secondi.",
-        "lead": "Per freelance e piccole imprese in Cechia e Slovacchia. Niente scartoffie, niente da installare.",
+        "lead": "Per freelance e piccole imprese in Cechia, Slovacchia e altri 20 paesi. Niente scartoffie, niente da installare.",
         "benefits": [
           {
             "title": "ISDOC, IVA, CZ e SK",
@@ -12822,7 +12909,7 @@
       "communities": {
         "eyebrow": "Per community di piccole imprese",
         "headline": "Meno scartoffie, più tempo per il lavoro.",
-        "lead": "Fatturazione per lavoratori autonomi e piccole imprese in Cechia e Slovacchia. Sul telefono o sul computer.",
+        "lead": "Fatturazione per lavoratori autonomi e piccole imprese. Sul telefono o sul computer.",
         "benefits": [
           {
             "title": "Fatture con pagamento QR",
@@ -12841,7 +12928,7 @@
       "coworking": {
         "eyebrow": "Per i membri del coworking",
         "headline": "La fattura è pronta prima che il caffè si raffreddi.",
-        "lead": "Fatturazione ceca e slovacca per freelance e piccole imprese. Dal portatile o dal telefono.",
+        "lead": "Fatturazione per freelance e piccole imprese. Dal portatile o dal telefono.",
         "benefits": [
           {
             "title": "Digiti l'IČO, il resto si compila da solo",
@@ -16435,7 +16522,7 @@
   "developers": {
     "seoTitle": "Billanta per piattaforme: collega le aziende e fattura gli ordini",
     "title": "Billanta per piattaforme",
-    "lead": "Le aziende della tua piattaforma collegano il loro account Billanta in pochi clic. Poi invii ogni ordine pagato e ricevi una fattura ceca o slovacca. OAuth 2.0 con PKCE, un solo endpoint per gli ordini, nuovi tentativi sicuri.",
+    "lead": "Le aziende della tua piattaforma collegano il loro account Billanta in pochi clic. Poi invii ogni ordine pagato e ricevi la fattura pronta. OAuth 2.0 con PKCE, un solo endpoint per gli ordini, nuovi tentativi sicuri.",
     "cta": "Richiedi un’app",
     "apiReference": "Riferimento API completo",
     "register": {

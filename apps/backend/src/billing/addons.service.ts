@@ -4,7 +4,8 @@ import type Stripe from "stripe";
 import * as schema from "../../drizzle/schema";
 import { addonHoldings, syncCardAddons } from "./addons.repository";
 import { addonProformaAmounts, platformBillingEntity, type ProformaMonths } from "./bank-transfer";
-import { assertBusinessBuyer, businessBuyerStatus } from "./business-buyer";
+import { assertBusinessBuyer, businessBuyerStatus, type BuyerEvidence } from "./business-buyer";
+import { recordBuyerCheck, stripeInvoiceSettings } from "./buyer-evidence";
 import { planSummary } from "./plan-access";
 import {
   PACKS,
@@ -115,8 +116,8 @@ export class AddonsService {
     const plan = planSummary(t, new Date()).plan;
     const fits = item.kind === "pack" ? packOnPlan(item.key, plan) : addonOnPlan(item.key, plan);
     if (!fits) throw new ConflictException(item.kind === "pack" ? "pack_not_on_plan" : "addon_not_on_plan");
-    await assertBusinessBuyer(t);
-    return t;
+    const evidence = await assertBusinessBuyer(t);
+    return { t, evidence };
   }
 
   /** Stripe Checkout in payment mode; the webhook credits the pack once it is paid. */
@@ -127,8 +128,10 @@ export class AddonsService {
     input: { pack: PackKey; quantity: number; currency: PlanCurrency; locale?: string },
   ): Promise<{ url: string }> {
     if (!this.subscriptions.stripeConfigured) throw new ServiceUnavailableException("billing_not_configured");
-    const t = await this.buyer(db, tenantId, { kind: "pack", key: input.pack });
+    const { t, evidence } = await this.buyer(db, tenantId, { kind: "pack", key: input.pack });
     const lang = siteLocale(input.locale);
+    const customer = await this.subscriptions.billingCustomer(db, t, email, evidence, input.locale);
+    const invoice = stripeInvoiceSettings(evidence, input.locale ?? t.defaultLocale);
     const metadata = { tenantId, purpose: "pack", pack: input.pack, quantity: String(input.quantity) };
     const session = await this.stripe.checkout.sessions.create({
       mode: "payment",
@@ -145,18 +148,25 @@ export class AddonsService {
           },
         },
       ],
-      ...(t.stripeCustomerId
-        ? { customer: t.stripeCustomerId, customer_update: { address: "auto" as const, name: "auto" as const } }
-        : { customer_creation: "always" as const, ...(email ? { customer_email: email } : {}) }),
-      // A paid invoice is the tax document for a one-off payment.
-      invoice_creation: { enabled: true, invoice_data: { metadata } },
+      // Verified tax IDs are on the customer and Checkout collects none (see SubscriptionService.checkout).
+      customer,
+      customer_update: { address: "auto", name: "auto" },
+      // A paid invoice is the tax document for a one-off payment; the VAT note and IDs go on it explicitly.
+      invoice_creation: {
+        enabled: true,
+        invoice_data: {
+          metadata,
+          ...(invoice.footer ? { footer: invoice.footer } : {}),
+          ...(invoice.customFields.length ? { custom_fields: invoice.customFields } : {}),
+        },
+      },
       billing_address_collection: "required",
-      tax_id_collection: { enabled: true },
       locale: STRIPE_LOCALES.has(lang) ? (lang as Stripe.Checkout.SessionCreateParams.Locale) : "auto",
       success_url: `${siteUrl()}/${lang}/billing?pack=success#addons`,
       cancel_url: `${siteUrl()}/${lang}/billing?pack=canceled#addons`,
     });
     if (!session.url) throw new ServiceUnavailableException("billing_not_configured");
+    await recordBuyerCheck(db, tenantId, evidence, "pack", { stripeSessionId: session.id });
     return { url: session.url };
   }
 
@@ -164,7 +174,7 @@ export class AddonsService {
   async packTransfer(db: TenantDb, tenantId: string, userId: string | undefined, pack: PackKey, quantity: number) {
     const payee = platformBillingEntity();
     if (!payee) throw new ServiceUnavailableException("bank_transfer_not_configured");
-    await this.buyer(db, tenantId, { kind: "pack", key: pack });
+    const { evidence } = await this.buyer(db, tenantId, { kind: "pack", key: pack });
     const amounts = addonProformaAmounts({ kind: "pack", key: pack }, quantity, payee.vatRate);
     const number = await this.subscriptions.issueProforma(db, tenantId, userId, {
       kind: "pack",
@@ -175,14 +185,14 @@ export class AddonsService {
       ...amounts,
     });
     this.logger.log(`tenant ${tenantId} requested proforma ${number} (${quantity}x ${pack} pack)`);
-    return this.proforma(db, tenantId, number);
+    return this.proforma(db, tenantId, number, evidence);
   }
 
   /** A proforma for `quantity` units of an add-on for a month or a year. */
   async addonTransfer(db: TenantDb, tenantId: string, userId: string | undefined, addon: RecurringAddonKey, quantity: number, months: ProformaMonths) {
     const payee = platformBillingEntity();
     if (!payee) throw new ServiceUnavailableException("bank_transfer_not_configured");
-    await this.buyer(db, tenantId, { kind: "addon", key: addon });
+    const { evidence } = await this.buyer(db, tenantId, { kind: "addon", key: addon });
     const amounts = addonProformaAmounts({ kind: "addon", key: addon, months }, quantity, payee.vatRate);
     const number = await this.subscriptions.issueProforma(db, tenantId, userId, {
       kind: "addon",
@@ -193,12 +203,14 @@ export class AddonsService {
       ...amounts,
     });
     this.logger.log(`tenant ${tenantId} requested proforma ${number} (${quantity}x ${addon}, ${months} months)`);
-    return this.proforma(db, tenantId, number);
+    return this.proforma(db, tenantId, number, evidence);
   }
 
-  private async proforma(db: TenantDb, tenantId: string, number: string) {
+  private async proforma(db: TenantDb, tenantId: string, number: string, evidence: BuyerEvidence) {
     const list = await this.subscriptions.proformas(db, tenantId);
-    return list.find((p) => p.number === number) ?? null;
+    const proforma = list.find((p) => p.number === number) ?? null;
+    await recordBuyerCheck(db, tenantId, evidence, "proforma", { proformaId: proforma?.id ?? null });
+    return proforma;
   }
 
   /**
