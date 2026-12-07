@@ -4336,14 +4336,15 @@
       "no_ico": "Fill in the company IČO in the company settings first.",
       "business_ico_required": "Paid plans and add-ons are sold to businesses only. Fill in a valid IČO in the company settings first.",
       "business_vat_id_required": "Fill in the company's EU VAT ID in the company settings first.",
-      "business_country_unsupported": "For now, paid plans and add-ons are only sold to businesses in the EU.",
+      "business_country_unsupported": "We don't sell paid plans and add-ons to companies in this country yet.",
       "business_vat_id_invalid": "The EU VIES register doesn't know this VAT ID. Check it in the company settings.",
       "business_vat_check_unavailable": "We can't check the VAT ID in VIES right now. Please try again in a moment.",
       "pack_not_on_plan": "Your plan doesn't offer this pack.",
       "addon_not_on_plan": "Your plan doesn't offer this add-on.",
       "addon_unchanged": "The subscription already has this quantity.",
       "addon_needs_active_subscription": "More add-on units can be added once the trial is over and the subscription is being paid.",
-      "addon_payment_failed": "The card payment did not go through, so the add-on was not added. Check your card in the subscription portal."
+      "addon_payment_failed": "The card payment did not go through, so the add-on was not added. Check your card in the subscription portal.",
+      "business_tax_id_required": "Fill in a valid company registration number or VAT / GST number from your country in the company settings first."
     },
     "portalHint": "In the Stripe portal you can change your card or billing details and download invoices.",
     "sub": {
@@ -4387,8 +4388,9 @@
     "buyer": {
       "business_ico_required": "Paid plans and add-ons are sold to businesses. Fill in a valid IČO in the company settings first.",
       "business_vat_id_required": "Paid plans and add-ons are sold to businesses. Fill in the company's EU VAT ID in the company settings first.",
-      "business_country_unsupported": "For now, paid plans and add-ons are only sold to businesses in the EU.",
-      "link": "Open company settings"
+      "business_country_unsupported": "We don't sell paid plans and add-ons to companies in this country yet.",
+      "link": "Open company settings",
+      "business_tax_id_required": "Paid plans and add-ons are sold to businesses. Fill in a valid company registration number or VAT / GST number from your country in the company settings first."
     },
     "addons": {
       "title": "Packs and add-ons",
@@ -5350,7 +5352,7 @@
       "return": "{form} return summary"
     },
     "limitsNotePack": "Free covers 10 documents a month; credit notes don't count.",
-    "notOnSale": "For now we sell paid plans to companies in the EU only. Free works everywhere, with no time limit.",
+    "notOnSale": "We don't sell paid plans to companies in this country yet. Free works everywhere, with no time limit.",
     "countryLabel": "Your company's country"
   },
   "cookies": {

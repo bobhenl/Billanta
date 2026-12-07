@@ -10,10 +10,14 @@ import {
   Post,
   Query,
   Req,
+  Res,
   UseGuards,
 } from "@nestjs/common";
 import { ApiBearerAuth, ApiOperation, ApiTags } from "@nestjs/swagger";
 import { sql } from "drizzle-orm";
+import type { Response } from "express";
+import { getCnbRate } from "../exports/cnb-rates";
+import { ecSalesList, ecSalesListCsv, monthRange, type PlatformSale } from "./ec-sales-list";
 import { JwtAuthGuard } from "../auth/jwt-auth.guard";
 import { DbService } from "../db/db.service";
 import { NotificationsService } from "../notifications/notifications.service";
@@ -90,6 +94,16 @@ export class AdminBillingService {
     }
     return { id, tenantId, kind: "plan", item: null, plan: r.plan, prepaidUntil: until };
   }
+
+  /** The souhrnné hlášení lines for `month` (YYYY-MM), from card invoices and paid proformas of every company. */
+  async ecSalesList(month: string | undefined) {
+    const range = monthRange(month);
+    if (!range) throw new BadRequestException("invalid_month");
+    const sales = await this.dbService.db.execute<PlatformSale>(
+      sql`SELECT * FROM platform_ec_sales_list(${range.from.toISOString()}::timestamptz, ${range.to.toISOString()}::timestamptz)`,
+    );
+    return { month: month!, ...(await ecSalesList([...sales], (currency, date) => getCnbRate(currency, date))) };
+  }
 }
 
 /** Billanta staff confirm bank transfers here (`PLATFORM_ADMIN_EMAILS`). */
@@ -110,5 +124,26 @@ export class AdminBillingController {
   @ApiOperation({ summary: "Record the bank transfer as received and start (or extend) the prepaid plan" })
   markPaid(@Param("id", ParseUUIDPipe) id: string, @Req() req: TenantScopedRequest) {
     return this.adminBilling.markPaid(id, req.user!.email!);
+  }
+}
+
+/** Souhrnné hlášení of Billanta's own sales to companies in other EU states, for Billanta staff only. */
+@ApiTags("admin-billing")
+@ApiBearerAuth()
+@UseGuards(JwtAuthGuard, PlatformAdminGuard)
+@Controller("v1/admin/billing/ec-sales-list")
+export class AdminEcSalesListController {
+  constructor(private readonly adminBilling: AdminBillingService) {}
+
+  @Get()
+  @ApiOperation({ summary: "EC Sales List lines for ?month=YYYY-MM (JSON, or CSV with ?format=csv); sales it can't place are listed as issues" })
+  async get(@Query("month") month: string | undefined, @Query("format") format: string | undefined, @Res() res: Response) {
+    const result = await this.adminBilling.ecSalesList(month);
+    if (format === "csv") {
+      res.set({ "Content-Type": "text/csv; charset=utf-8", "Content-Disposition": `attachment; filename="souhrnne-hlaseni-${result.month}.csv"` });
+      res.send(ecSalesListCsv(result.month, result));
+      return;
+    }
+    res.json(result);
   }
 }

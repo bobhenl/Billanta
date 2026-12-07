@@ -29,6 +29,8 @@ interface Proforma {
   amountMinor: number;
   vatRate: number;
   totalMinor: number;
+  /** Missing from an older backend. */
+  vatNote?: string | null;
   status: 'pending' | 'paid' | 'canceled';
   dueDate: string;
   paidAt: string | null;
@@ -376,6 +378,8 @@ export function BillingPanel({ status, locale, readOnly }: { status: BillingStat
                     {t(`transfer.status.${p.status}`)}
                   </span>
                 </div>
+                {/* The VAT wording the final invoice carries (reverse charge, outside the EU), in Czech plus the reader's language. */}
+                {p.vatNote && p.status === 'pending' && <p className="mt-2 whitespace-pre-line text-xs text-muted-foreground">{p.vatNote}</p>}
                 {/* Paid or cancelled proformas keep one line: a QR code there only invites paying twice. */}
                 {p.payment && p.status === 'pending' && (
                   <div className="mt-3 flex flex-col gap-4 sm:flex-row">

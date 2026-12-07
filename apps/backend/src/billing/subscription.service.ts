@@ -12,7 +12,9 @@ import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import QRCode from "qrcode";
 import type Stripe from "stripe";
 import * as schema from "../../drizzle/schema";
-import { assertBusinessBuyer, businessBuyerStatus } from "./business-buyer";
+import { platformInvoiceNote, platformVatTreatment } from "@faktur/cz-compliance";
+import { assertBusinessBuyer, businessBuyerStatus, type BuyerEvidence } from "./business-buyer";
+import { invoiceLang, recordBuyerCheck, syncStripeCustomer } from "./buyer-evidence";
 import { platformBillingEntity, proformaAmounts, proformaIdentifiers, proformaSpayd, type ProformaMonths } from "./bank-transfer";
 import { planSummary } from "./plan-access";
 import { cardPeriodPriceMinor, cardCurrencyOf, cardPricesMinor, isExtraPlanCurrency, offeredCardCurrency, type CardCurrency } from "./plan-currencies";
@@ -153,7 +155,8 @@ export class SubscriptionService {
     const current = planSummary(t, new Date());
     // A second subscription would bill twice; changes go through the portal.
     if (current.source === "subscription") throw new ConflictException("already_subscribed");
-    await assertBusinessBuyer(t);
+    const evidence = await assertBusinessBuyer(t);
+    const customer = await this.billingCustomer(db, t, email, evidence, input.locale);
 
     const pmc = this.config.get<string>("STRIPE_PAYMENT_METHOD_CONFIGURATION");
     const metadata = { tenantId, plan: input.plan, interval: input.interval };
@@ -174,21 +177,46 @@ export class SubscriptionService {
           },
         },
       ],
-      ...(t.stripeCustomerId
-        ? { customer: t.stripeCustomerId, customer_update: { address: "auto" as const, name: "auto" as const } }
-        : email
-          ? { customer_email: email }
-          : {}),
+      // The tax IDs are already on the customer and there is no tax_id_collection,
+      // so Checkout shows no tax ID field: the ID on the invoice is the one we verified.
+      customer,
+      customer_update: { address: "auto", name: "auto" },
       ...(pmc ? { payment_method_configuration: pmc } : {}),
       billing_address_collection: "required",
-      tax_id_collection: { enabled: true },
       allow_promotion_codes: true,
       locale,
       success_url: `${siteUrl()}/${input.locale ?? "cs"}/billing?checkout=success`,
       cancel_url: `${siteUrl()}/${input.locale ?? "cs"}/billing?checkout=canceled`,
     });
     if (!session.url) throw new ServiceUnavailableException("billing_not_configured");
+    await recordBuyerCheck(db, tenantId, evidence, "subscription", { stripeSessionId: session.id });
     return { url: session.url };
+  }
+
+  /**
+   * The company's Stripe customer, created on first use, with the IDs, VAT
+   * note and language of `evidence` written on it (syncStripeCustomer), so
+   * every invoice Stripe issues for it carries them.
+   */
+  async billingCustomer(
+    db: TenantDb,
+    t: typeof schema.tenants.$inferSelect,
+    email: string | undefined,
+    evidence: BuyerEvidence,
+    locale: string | undefined,
+  ): Promise<string> {
+    let customer = t.stripeCustomerId;
+    if (!customer) {
+      const created = await this.stripe.customers.create({
+        ...(email ? { email } : {}),
+        name: t.legalName || t.companyName,
+        metadata: { tenantId: t.id },
+      });
+      customer = created.id;
+      await db.update(schema.tenants).set({ stripeCustomerId: customer, updatedAt: new Date() }).where(eq(schema.tenants.id, t.id));
+    }
+    await syncStripeCustomer(this.stripe, customer, evidence, locale ?? t.defaultLocale);
+    return customer;
   }
 
   /**
@@ -405,12 +433,15 @@ export class SubscriptionService {
   ) {
     const payee = platformBillingEntity();
     if (!payee) throw new ServiceUnavailableException("bank_transfer_not_configured");
-    if (!opts.renewal) await assertBusinessBuyer(await this.tenant(db, tenantId));
+    // A renewal leans on the check made for the first proforma (platform_ec_sales_list falls back to it).
+    const evidence = opts.renewal ? null : await assertBusinessBuyer(await this.tenant(db, tenantId));
     const amounts = proformaAmounts(plan, payee.vatRate, months);
     const number = await this.issueProforma(db, tenantId, userId, { kind: "plan", plan, months, ...amounts }, opts.dueDate);
     this.logger.log(`tenant ${tenantId} requested proforma ${number} (${plan}, ${months} months)`);
     const list = await this.proformas(db, tenantId);
-    return list.find((p) => p.number === number) ?? null;
+    const proforma = list.find((p) => p.number === number) ?? null;
+    if (evidence) await recordBuyerCheck(db, tenantId, evidence, "proforma", { proformaId: proforma?.id ?? null });
+    return proforma;
   }
 
   /**
@@ -474,6 +505,12 @@ export class SubscriptionService {
       .orderBy(desc(schema.platformProformas.createdAt))
       .limit(20);
     const payee = platformBillingEntity();
+    // The VAT note the final invoice will carry (reverse charge, outside the EU), shown on the proforma too.
+    const [t] = rows.length
+      ? await db.select({ country: schema.tenants.country, locale: schema.tenants.defaultLocale }).from(schema.tenants).where(eq(schema.tenants.id, tenantId)).limit(1)
+      : [];
+    const treatment = platformVatTreatment(t?.country);
+    const vatNote = treatment ? platformInvoiceNote(treatment, invoiceLang(t?.locale)) : null;
     return Promise.all(
       rows.map(async (p) => {
         const base = {
@@ -489,6 +526,7 @@ export class SubscriptionService {
           amountMinor: p.amountMinor,
           vatRate: p.vatRate,
           totalMinor: p.totalMinor,
+          vatNote,
           status: p.status,
           dueDate: p.dueDate,
           paidAt: p.paidAt,

@@ -4336,14 +4336,15 @@
       "no_ico": "Completați mai întâi IČO al firmei în setările firmei.",
       "business_ico_required": "Planurile plătite și suplimentele sunt doar pentru firme. Completează mai întâi un IČO valid în setările firmei.",
       "business_vat_id_required": "Completează mai întâi codul de TVA UE în setările firmei.",
-      "business_country_unsupported": "Deocamdată vindem planuri plătite și suplimente doar firmelor din UE.",
+      "business_country_unsupported": "Deocamdată nu vindem planuri plătite și suplimente firmelor din această țară.",
       "business_vat_id_invalid": "Registrul VIES nu cunoaște acest cod de TVA. Verifică-l în setările firmei.",
       "business_vat_check_unavailable": "Nu putem verifica acum codul de TVA în VIES. Încearcă din nou peste puțin timp.",
       "pack_not_on_plan": "Planul tău nu oferă acest pachet.",
       "addon_not_on_plan": "Planul tău nu oferă acest supliment.",
       "addon_unchanged": "Abonamentul are deja această cantitate.",
       "addon_needs_active_subscription": "Puteți adăuga mai multe unități ale suplimentului abia după perioada de probă, când abonamentul se plătește.",
-      "addon_payment_failed": "Plata cu cardul nu a reușit, așa că suplimentul nu a fost adăugat. Verificați cardul în portalul abonamentului."
+      "addon_payment_failed": "Plata cu cardul nu a reușit, așa că suplimentul nu a fost adăugat. Verificați cardul în portalul abonamentului.",
+      "business_tax_id_required": "Completați mai întâi în setările firmei un număr de înregistrare al firmei sau un cod fiscal (VAT, GST) valid din țara dvs."
     },
     "portalHint": "În portalul Stripe puteți schimba cardul sau datele de facturare și puteți descărca facturile.",
     "sub": {
@@ -4387,8 +4388,9 @@
     "buyer": {
       "business_ico_required": "Planurile plătite și suplimentele se vând firmelor. Completează mai întâi un IČO valid în setările firmei.",
       "business_vat_id_required": "Planurile plătite și suplimentele se vând firmelor. Completează mai întâi codul de TVA UE în setările firmei.",
-      "business_country_unsupported": "Deocamdată vindem planuri plătite și suplimente doar firmelor din UE.",
-      "link": "Deschide setările firmei"
+      "business_country_unsupported": "Deocamdată nu vindem planuri plătite și suplimente firmelor din această țară.",
+      "link": "Deschide setările firmei",
+      "business_tax_id_required": "Planurile plătite și suplimentele se vând firmelor. Completați mai întâi în setările firmei un număr de înregistrare al firmei sau un cod fiscal (VAT, GST) valid din țara dvs."
     },
     "addons": {
       "title": "Pachete și suplimente",
@@ -5350,7 +5352,7 @@
       "return": "Rezumat pentru declarația {form}"
     },
     "limitsNotePack": "Free acoperă 10 documente pe lună; facturile de stornare nu se numără.",
-    "notOnSale": "Deocamdată vindem planurile plătite doar firmelor din UE. Free funcționează peste tot, fără limită de timp.",
+    "notOnSale": "Deocamdată nu vindem planuri plătite firmelor din această țară. Free funcționează peste tot, fără limită de timp.",
     "countryLabel": "Țara firmei dvs."
   },
   "cookies": {

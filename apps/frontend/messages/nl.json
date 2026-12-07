@@ -4336,14 +4336,15 @@
       "no_ico": "Vul eerst het IČO (ondernemingsnummer) van het bedrijf in bij de bedrijfsinstellingen.",
       "business_ico_required": "Betaalde abonnementen en extra's zijn alleen voor bedrijven. Vul eerst een geldig IČO in bij de bedrijfsinstellingen.",
       "business_vat_id_required": "Vul eerst het EU-btw-nummer in bij de bedrijfsinstellingen.",
-      "business_country_unsupported": "Betaalde abonnementen en extra's verkopen we voorlopig alleen aan bedrijven in de EU.",
+      "business_country_unsupported": "Aan bedrijven uit dit land verkopen we nog geen betaalde abonnementen en extra’s.",
       "business_vat_id_invalid": "Het VIES-register kent dit btw-nummer niet. Controleer het bij de bedrijfsinstellingen.",
       "business_vat_check_unavailable": "We kunnen het btw-nummer nu niet in VIES controleren. Probeer het zo opnieuw.",
       "pack_not_on_plan": "Uw abonnement biedt deze bundel niet.",
       "addon_not_on_plan": "Uw abonnement biedt deze extra niet.",
       "addon_unchanged": "Het abonnement heeft dit aantal al.",
       "addon_needs_active_subscription": "Extra eenheden van een add-on kunt u pas toevoegen na de proefperiode, als het abonnement betaald wordt.",
-      "addon_payment_failed": "De kaartbetaling is mislukt, dus de add-on is niet toegevoegd. Controleer uw kaart in het abonnementsportaal."
+      "addon_payment_failed": "De kaartbetaling is mislukt, dus de add-on is niet toegevoegd. Controleer uw kaart in het abonnementsportaal.",
+      "business_tax_id_required": "Vul eerst in de bedrijfsinstellingen een geldig registratienummer of btw- / GST-nummer van uw land in."
     },
     "portalHint": "In het Stripe-portaal kun je je kaart of factuurgegevens wijzigen en facturen downloaden.",
     "sub": {
@@ -4387,8 +4388,9 @@
     "buyer": {
       "business_ico_required": "Betaalde abonnementen en extra's verkopen we aan bedrijven. Vul eerst een geldig IČO in bij de bedrijfsinstellingen.",
       "business_vat_id_required": "Betaalde abonnementen en extra's verkopen we aan bedrijven. Vul eerst het EU-btw-nummer in bij de bedrijfsinstellingen.",
-      "business_country_unsupported": "Betaalde abonnementen en extra's verkopen we voorlopig alleen aan bedrijven in de EU.",
-      "link": "Bedrijfsinstellingen openen"
+      "business_country_unsupported": "Aan bedrijven uit dit land verkopen we nog geen betaalde abonnementen en extra’s.",
+      "link": "Bedrijfsinstellingen openen",
+      "business_tax_id_required": "Betaalde abonnementen en extra's verkopen we aan bedrijven. Vul eerst in de bedrijfsinstellingen een geldig registratienummer of btw- / GST-nummer van uw land in."
     },
     "addons": {
       "title": "Bundels en extra's",
@@ -5350,7 +5352,7 @@
       "return": "{form}-overzicht voor de aangifte"
     },
     "limitsNotePack": "Free dekt 10 documenten per maand; creditnota’s tellen niet mee.",
-    "notOnSale": "Betaalde abonnementen verkopen we voorlopig alleen aan bedrijven in de EU. Free werkt overal, zonder tijdslimiet.",
+    "notOnSale": "Aan bedrijven uit dit land verkopen we nog geen betaalde abonnementen. Free werkt overal, zonder tijdslimiet.",
     "countryLabel": "Land van je bedrijf"
   },
   "cookies": {

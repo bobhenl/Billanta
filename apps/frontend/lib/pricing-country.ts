@@ -18,7 +18,7 @@ export type PricingCaps = {
   legacy: boolean;
   /** The company's home currency (CZK, EUR, GBP…). */
   home: string;
-  /** Paid plans can be bought from there today (CZ / SK by IČO, the rest of the EU by a VIES-checked VAT ID). */
+  /** Paid plans can be bought from there today (platformVatTreatment: CZ / SK by IČO, the rest of the EU by VIES, GB, AU, NZ, CA, US, SG, HK by a business number). */
   paidOnSale: boolean;
   /** The UBL e-invoice download every pack company gets (CZ / SK say ISDOC instead). */
   ubl: boolean;

@@ -4336,14 +4336,15 @@
       "no_ico": "Prima inserisca l'IČO dell'azienda nelle impostazioni aziendali.",
       "business_ico_required": "Piani a pagamento e componenti aggiuntivi sono solo per aziende. Inserisci prima un IČO valido nelle impostazioni dell'azienda.",
       "business_vat_id_required": "Inserisci prima la partita IVA UE nelle impostazioni dell'azienda.",
-      "business_country_unsupported": "Per ora vendiamo piani a pagamento e componenti aggiuntivi solo ad aziende dell'UE.",
+      "business_country_unsupported": "Non vendiamo ancora piani a pagamento e componenti aggiuntivi alle aziende di questo paese.",
       "business_vat_id_invalid": "Il registro VIES non conosce questa partita IVA. Controllala nelle impostazioni dell'azienda.",
       "business_vat_check_unavailable": "Ora non riusciamo a verificare la partita IVA su VIES. Riprova tra poco.",
       "pack_not_on_plan": "Il tuo piano non offre questo pacchetto.",
       "addon_not_on_plan": "Il tuo piano non offre questo componente aggiuntivo.",
       "addon_unchanged": "L'abbonamento ha già questa quantità.",
       "addon_needs_active_subscription": "Altre unità del componente aggiuntivo si possono aggiungere solo dopo la prova, quando l'abbonamento è a pagamento.",
-      "addon_payment_failed": "Il pagamento con carta non è andato a buon fine, quindi il componente aggiuntivo non è stato aggiunto. Controlli la carta nel portale dell'abbonamento."
+      "addon_payment_failed": "Il pagamento con carta non è andato a buon fine, quindi il componente aggiuntivo non è stato aggiunto. Controlli la carta nel portale dell'abbonamento.",
+      "business_tax_id_required": "Prima inserisci nelle impostazioni dell’azienda un numero di registrazione o un numero fiscale (VAT, GST) valido del tuo paese."
     },
     "portalHint": "Nel portale Stripe può cambiare la carta o i dati di fatturazione e scaricare le fatture.",
     "sub": {
@@ -4387,8 +4388,9 @@
     "buyer": {
       "business_ico_required": "Piani a pagamento e componenti aggiuntivi sono venduti alle aziende. Inserisci prima un IČO valido nelle impostazioni dell'azienda.",
       "business_vat_id_required": "Piani a pagamento e componenti aggiuntivi sono venduti alle aziende. Inserisci prima la partita IVA UE nelle impostazioni dell'azienda.",
-      "business_country_unsupported": "Per ora vendiamo piani a pagamento e componenti aggiuntivi solo ad aziende dell'UE.",
-      "link": "Apri le impostazioni dell'azienda"
+      "business_country_unsupported": "Non vendiamo ancora piani a pagamento e componenti aggiuntivi alle aziende di questo paese.",
+      "link": "Apri le impostazioni dell'azienda",
+      "business_tax_id_required": "Piani a pagamento e componenti aggiuntivi sono venduti alle aziende. Prima inserisci nelle impostazioni dell’azienda un numero di registrazione o un numero fiscale (VAT, GST) valido del tuo paese."
     },
     "addons": {
       "title": "Pacchetti e componenti aggiuntivi",
@@ -5350,7 +5352,7 @@
       "return": "Riepilogo per la dichiarazione {form}"
     },
     "limitsNotePack": "Free copre 10 documenti al mese; le note di credito non contano.",
-    "notOnSale": "Per ora vendiamo i piani a pagamento solo alle aziende nell’UE. Free funziona ovunque, senza limiti di tempo.",
+    "notOnSale": "Non vendiamo ancora piani a pagamento alle aziende di questo paese. Free funziona ovunque, senza limiti di tempo.",
     "countryLabel": "Paese della Sua azienda"
   },
   "cookies": {
