@@ -18,22 +18,38 @@ NL, SE, DK, FI, EE, LV, LT, LU, MT, CY, CH, LI.
 
 ### Co dnes kód dělá (důležité)
 
+Aktualizováno 2026-12-07 (body P0 1–5 z části 2 jsou v kódu hotové):
+
 - Placené tarify a doplňky se prodávají **jen firmám**
-  (`apps/backend/src/billing/business-buyer.ts`). Česká a slovenská firma
-  musí mít platné IČO. Firma z jiné země EU musí mít DIČ (VAT ID), které
-  potvrdí VIES. Když VIES neodpovídá, nákup se odmítne.
-- **Firma mimo EU si dnes placený tarif nekoupí vůbec** – dostane
-  `business_country_unsupported` („zatím prodáváme jen firmám v EU“). Pro
-  GB, US, AU, NZ, CA, SG, HK, CH a LI tedy dnes nejde o daň, ale o to, že
-  nemohou platit. Zdarma tarif je otevřený všem.
-- Stripe Checkout vybírá adresu (`billing_address_collection: required`) a
-  nabízí pole na DIČ (`tax_id_collection`), ale **Stripe Tax není zapnutý**
-  (`automatic_tax` chybí). Ceny jsou „bez DPH“ a žádná daň se nepřičítá.
-- Výsledek kontroly ve VIES se **nikam neukládá** a při obnově předplatného
-  se znovu nekontroluje.
-- V kódu není nic, co by na faktuře od Billanty (Stripe faktura) psalo
-  „daň odvede zákazník“ ani DIČ Billanty. Možná je to nastavené přímo ve
-  Stripe Dashboardu – **ověřit**.
+  (`apps/backend/src/billing/business-buyer.ts`). Spotřebitelům nikde.
+  - CZ, SK: platné IČO. Slovenské IČ DPH se navíc ověří ve VIES (neblokuje).
+  - Jiná země EU: DIČ (VAT ID) potvrzené ve VIES. Když VIES neodpovídá,
+    nákup se odmítne.
+  - **GB, AU, NZ, CA, US, SG, HK**: platné firemní nebo daňové číslo
+    (např. UK VAT nebo Companies House, ABN, NZBN nebo GST, BN, EIN, UEN,
+    BR). Číslo se kontroluje jen formátem a kontrolním součtem, ne v
+    registru. Americké SSN/ITIN se jako důkaz firmy nebere.
+  - **CH, LI a ostatní země**: zatím ne (`business_country_unsupported`).
+    Zdarma tarif je otevřený všem.
+- Každá kontrola se ukládá do tabulky `platform_buyer_checks`: číslo, země,
+  zdroj, výsledek VIES s **číslem dotazu** (consultation number) a datem,
+  Stripe session, země a DIČ z Checkoutu a příznak nesouladu.
+- DIČ ověřené bránou se zapíše přímo ke Stripe zákazníkovi a pole na DIČ v
+  Checkoutu je vypnuté. Zákazník ho tedy nemůže změnit.
+- Na Stripe fakturu se dává poznámka (footer) v jazyce zákazníka:
+  „daň odvede zákazník“ pro firmy z EU, „nepodléhá DPH v ČR – místo plnění
+  mimo EU“ pro firmy mimo EU. Stejná poznámka je u zálohových faktur pro
+  převod.
+- Pro souhrnné hlášení je admin export
+  `GET /api/v1/admin/billing/ec-sales-list?month=YYYY-MM&format=csv`
+  (jen pro Billanta staff). Částky jsou v Kč kurzem ČNB ke dni platby –
+  **[poradce]** potvrdit kurz.
+- **Stripe Tax není zapnutý** (`automatic_tax` chybí). Ceny jsou „bez DPH“
+  a žádná daň se nepřičítá.
+- DIČ Billanty (`PLATFORM_BILLING_DIC`) se posílá do VIES jako tazatel. Na
+  faktuře ho musí ukázat nastavení účtu ve Stripe Dashboardu (Settings →
+  Business → Tax details) – **ověřit**.
+- Při obnově předplatného se DIČ znovu nekontroluje (P2 #14).
 - Obchodní podmínky už říkají „jen pro podnikatele (B2B)“, české právo,
   české soudy, žádné daňové poradenství, odpovědnost za obsah dokladů nese
   uživatel a strop náhrady škody = to, co zaplatil za 3 měsíce.
@@ -241,6 +257,26 @@ Ranked by urgency. **MUST** = before taking money from that country.
 
 ### P0 – must before opening paid plans in any new country
 
+**Status 2026-12-07: items 1–5 are implemented** for GB, AU, NZ, CA, US,
+SG and HK (CH and LI are held back, see the CH section). Where it lives:
+
+- Gate: `apps/backend/src/billing/business-buyer.ts`, country list and
+  VAT notes in `packages/cz-compliance/src/platform-sales.ts`. Non-EU IDs
+  are checked by format and checksum only, with no registry lookup
+  (HMRC, ABR, NZBN). VAT or GST numbers are preferred over company numbers.
+- Evidence: table `platform_buyer_checks` (migration 0140), written at
+  checkout and on proformas, completed by the `checkout.session.completed`
+  webhook with the Checkout country, tax IDs and a mismatch flag.
+- Locked tax ID: `apps/backend/src/billing/buyer-evidence.ts` syncs the
+  verified ID onto the Stripe customer, and `tax_id_collection` is off.
+- Invoice wording: per-customer `invoice_settings.footer`, plus
+  `invoice_data.footer` on one-off pack invoices and `vatNote` on proformas.
+- ESL: `GET /api/v1/admin/billing/ec-sales-list?month=YYYY-MM[&format=csv]`
+  (PlatformAdminGuard). It covers Stripe card invoices and paid proformas.
+  GoPay payments are not included yet.
+
+The original plan follows.
+
 1. **Extend `businessBuyerGap` to non-EU countries.**
    `apps/backend/src/billing/business-buyer.ts` returns
    `business_country_unsupported` for every country outside the EU, so GB,
@@ -363,12 +399,52 @@ Ranked by urgency. **MUST** = before taking money from that country.
 - [tax] UK: acceptable business evidence for buyers without a VAT number.
 - [tax] Stripe Tax configuration for a CZ identified person.
 - [tax] CH: when to register, fiscal representative.
+- [tax] Added 2026-12-07 with the P0 code:
+  - Is the operator a VAT payer or only an identified person? The code
+    treats it as an identified person: no Czech VAT, reverse-charge note
+    for EU B2B, ESL for EU B2B services (§ 102 odst. 1 písm. d) ZDPH,
+    supply code 3). Confirm the invoice must show the CZ DIČ and the
+    wording "daň odvede zákazník" (§ 29 odst. 2 písm. c)).
+  - ESL month and FX: the export takes the payment date (Stripe
+    `status_transitions.paid_at`, the proforma's paid date) and the ČNB
+    rate of that day. Confirm against § 24a (supply or payment, whichever
+    comes first) and § 4 (rate on the day the duty arises), including for
+    yearly prepaid plans.
+  - SK buyers that pass by IČO only (no IČ DPH): place of supply is SK
+    and the buyer must self-assess even when not registered for VAT
+    (§ 9 odst. 1 applies to any "osoba povinná k dani"). Is an IČO from
+    RPO enough, and do such buyers go into the ESL without an IČ DPH?
+    The export flags them as `missing_vat_id`.
+  - GB sole traders without a VAT number: the gate accepts a Companies
+    House number only for companies; a sole trader with neither cannot
+    buy. Is other business evidence acceptable (HMRC VAT Notice 741A)?
+  - AU/NZ buyers that give an ABN or NZBN but are not GST-registered
+    count toward the AUD 75k / NZD 60k thresholds. The gate does not ask
+    whether they are registered. Acceptable while far below the thresholds?
+  - US: an EIN proves a business but does not stop state sales tax on
+    SaaS. Confirm nothing is due until economic nexus in a state.
+  - CA: no province field, so Québec buyers are not blocked; QST and the
+    French-language rule (P1 #8) remain open.
+  - CH and LI stay closed until the CHF 100,000 worldwide question is
+    answered.
+  - Non-EU IDs are checked by format and checksum only (no HMRC, ABR or
+    NZBN lookup). Enough as evidence, or is a registry lookup expected?
 - [lawyer] AU ACL, NZ CGA, UK UCTA wording; Québec French; UK GDPR
   representative; Data Act switching clauses.
 
 ---
 
-## Sources (checked 2026-12-06)
+## Sources (checked 2026-12-06, the Czech VAT Act and VIES on 2026-12-07)
+
+- Czech VAT Act 235/2004 Sb. (§ 9, § 24a, § 29, § 102) –
+  https://www.zakonyprolidi.cz/cs/2004-235
+- VIES on the web (the consultation number, `requestIdentifier`, comes
+  back from the `check-vat-number` REST call when the requester's VAT
+  number is sent; the page is a JS app, so this was checked against the
+  API response, not the page text) – https://ec.europa.eu/taxation_customs/vies/
+- Souhrnné hlášení: see the portal.gov.cz link under "CZ registration
+  thresholds" below. Supply code 3 for services is from the form
+  instructions **[poradce]** to confirm.
 
 - EU OSS / place-of-supply threshold: EU Commission explanatory notes on VAT
   e-commerce rules –

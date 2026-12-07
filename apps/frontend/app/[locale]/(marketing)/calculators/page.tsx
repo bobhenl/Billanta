@@ -6,7 +6,7 @@ import { SignupCta } from '@/components/public-tools/parts';
 import { CALCULATORS, GUIDES, isPublishedIn } from '@/lib/public-tools';
 import { jsonLd, publicPageMetadata } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
-import { COUNTRY_TOOLS, countryName, countryToolPath, livePackCountries, sortCountries, toolCountries } from '@/lib/tool-countries';
+import { CountryToolsSection } from '@/components/public-tools/country-tools-section';
 
 /**
  * Hub of the public calculators. Indexed in every language: the Slovak copy
@@ -33,8 +33,6 @@ export default async function CalculatorsHub({ params }: { params: Promise<Param
   const own = CALCULATORS.filter((c) => isPublishedIn(c, locale));
   const czech = CALCULATORS.filter((c) => !isPublishedIn(c, locale));
   const guides = GUIDES.filter((g) => isPublishedIn(g, locale));
-  const perTool = Object.fromEntries(COUNTRY_TOOLS.map((tool) => [tool, toolCountries(tool)]));
-  const countries = sortCountries(livePackCountries(), locale).filter((c) => COUNTRY_TOOLS.some((tool) => perTool[tool]!.includes(c)));
 
   const itemList = {
     '@context': 'https://schema.org',
@@ -77,26 +75,7 @@ export default async function CalculatorsHub({ params }: { params: Promise<Param
         ))}
       </ul>
 
-      {countries.length > 0 && (
-        <div className="mt-12">
-          <h2 className="text-xl font-semibold">{t('countryTools.hub.title')}</h2>
-          <p className="mt-2 max-w-2xl text-sm text-muted-foreground">{t('countryTools.hub.lead')}</p>
-          <ul className="mt-4 grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
-            {countries.map((code) => (
-              <li key={code} className="text-sm">
-                <span className="font-medium">{countryName(code, locale)}</span>
-                <span className="mt-0.5 flex flex-wrap gap-x-3">
-                  {COUNTRY_TOOLS.filter((tool) => perTool[tool]!.includes(code)).map((tool) => (
-                    <Link key={tool} href={countryToolPath(tool, code)} className="text-primary hover:underline">
-                      {t(`countryTools.hub.${tool}`)}
-                    </Link>
-                  ))}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      <CountryToolsSection locale={locale} />
 
       {guides.length > 0 && (
         <div className="mt-12">

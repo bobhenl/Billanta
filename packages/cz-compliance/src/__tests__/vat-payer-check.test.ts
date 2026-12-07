@@ -62,6 +62,24 @@ describe('checkVatPayer', () => {
     expect(await checkVatPayer('SK2020317068')).toMatchObject({ vatId: 'SK2020317068', state: 'invalid', name: null });
   });
 
+  it('sends the requester to VIES and returns the consultation number', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ valid: true, name: 'ACME GMBH', requestDate: '2026-12-07T10:00:00.000Z', requestIdentifier: 'WAPIAAAAZ1' }), { status: 200 }),
+    );
+    vi.stubGlobal('fetch', fetchMock);
+    const r = await checkVatPayer('DE136695976', { requester: 'CZ12345678' });
+    expect(r).toMatchObject({ state: 'valid', source: 'VIES', consultationNumber: 'WAPIAAAAZ1', checkedAt: '2026-12-07T10:00:00.000Z' });
+    const body = JSON.parse(String(fetchMock.mock.calls[0]![1]!.body));
+    expect(body).toMatchObject({ countryCode: 'DE', vatNumber: '136695976', requesterMemberStateCode: 'CZ', requesterNumber: '12345678' });
+  });
+
+  it('asks VIES, not ADIS, for a Czech number when a requester is given', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify({ valid: true, requestIdentifier: 'X1' }), { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+    expect(await checkVatPayer('CZ27604977', { requester: 'CZ12345678' })).toMatchObject({ source: 'VIES', consultationNumber: 'X1' });
+    expect(String(fetchMock.mock.calls[0]![0])).not.toContain('adisrws');
+  });
+
   it('never turns an outage into "not a payer"', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('{}', { status: 503 })));
     expect((await checkVatPayer('DE123456789'))?.state).toBe('unknown');

@@ -274,6 +274,17 @@ export const RO: CountryPack = {
   },
   holidays: romanianHolidays,
   deadlines: romanianDeadlines,
+  // Codul fiscal art. 290 alin. (2) allows the last BNR rate, the last ECB
+  // rate or (when the contract says so) the settlement bank's rate; BNR is
+  // the usual one. Norme metodologice (HG 1/2016) pct. 35 alin. (1): the
+  // rate BNR communicated the banking day before applies to the day.
+  vatExchangeRate: {
+    source: 'bnr',
+    list: 'before',
+    rule: 'Codul fiscal art. 290 alin. (2); HG 1/2016 pct. 35',
+    legalSource: { title: 'Codul fiscal și Normele metodologice (ANAF)', url: 'https://static.anaf.ro/static/10/Anaf/legislatie/Cod_fiscal_norme_2023.htm' },
+    checked: '2026-12-06',
+  },
   supportLevel: 'pack',
   verifiedAt: '2026-10-21',
   caveats: [

@@ -1,3 +1,4 @@
+import { inflateSync } from "node:zlib";
 import PDFDocument from "pdfkit";
 import QRCode from "qrcode";
 import { generateDataKey, open, openInvoicePdfModel, renderInvoicePdf, seal } from "@faktur/cz-compliance";
@@ -695,5 +696,134 @@ describe("a company of a pack country (DE)", () => {
     const lines = await supplierTexts(model({}, tenant, deBuyer()));
     expect(lines).toContain("No VAT charged – small business exemption under § 19 UStG.");
     expect(lines).not.toContain("Not a VAT payer");
+  });
+});
+
+/** The PDF's object text plus every compressed stream inflated. */
+function pdfText(pdf: Buffer): string {
+  const body = pdf.toString("latin1");
+  const parts = [body];
+  const re = /stream\r?\n/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(body))) {
+    const start = m.index + m[0].length;
+    const end = body.indexOf("endstream", start);
+    if (end < 0) break;
+    try {
+      parts.push(inflateSync(pdf.subarray(start, end)).toString("utf8"));
+    } catch {
+      // An uncompressed stream (the XMP) is already in `body`.
+    }
+  }
+  return parts.join("\n");
+}
+
+describe("InvoicePdfService hybrid PDF (ZUGFeRD / Factur-X)", () => {
+  const service = new InvoicePdfService();
+  const lineItems = makeLineItems();
+  const totals = computeVatBreakdown(lineItems);
+  const xml = '<?xml version="1.0" encoding="UTF-8"?><rsm:CrossIndustryInvoice xmlns:rsm="urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100"/>';
+
+  it("writes PDF/A-3b with the XML embedded and the ZUGFeRD XMP", async () => {
+    const pdf = await service.generate(makeInvoice(), makeContact(), makeTenant(), lineItems, totals, null, { xml, profile: "xrechnung", flavor: "zugferd" });
+    const text = pdfText(pdf);
+    expect(text).toContain("/AF");
+    expect(text).toContain("/EmbeddedFile");
+    expect(text).toContain("/AFRelationship /Alternative");
+    expect(text).toContain("(xrechnung.xml)");
+    expect(text).toContain("rsm:CrossIndustryInvoice");
+    expect(text).toMatch(/<pdfaid:part>3<\/pdfaid:part>/);
+    expect(text).toMatch(/<pdfaid:conformance>B<\/pdfaid:conformance>/);
+    expect(text).toContain("urn:factur-x:pdfa:CrossIndustryDocument:invoice:1p0#");
+    expect(text).toMatch(/<fx:ConformanceLevel>XRECHNUNG<\/fx:ConformanceLevel>/);
+    expect(text).toContain("/OutputIntents");
+    // PDF/A: Info Producer and XMP pdf:Producer must agree.
+    // pdfkit writes the Info strings as indirect objects: "/Producer 9 0 R" … "9 0 obj\n(PDFKit)".
+    const ref = /\/Producer (\d+) 0 R/.exec(text)?.[1];
+    const producer = ref && new RegExp(`\\n${ref} 0 obj\\n\\(([^)]*)\\)`).exec(text)?.[1];
+    expect(producer).toBeTruthy();
+    expect(text).toContain(`<pdf:Producer>${producer}</pdf:Producer>`);
+  });
+
+  it("marks Factur-X data as /Data with the EN 16931 level, and a plain PDF stays plain", async () => {
+    const pdf = await service.generate(makeInvoice(), makeContact(), makeTenant(), lineItems, totals, null, { xml, profile: "en16931", flavor: "facturx" });
+    const text = pdfText(pdf);
+    expect(text).toContain("/AFRelationship /Data");
+    expect(text).toContain("(factur-x.xml)");
+    expect(text).toMatch(/<fx:ConformanceLevel>EN 16931<\/fx:ConformanceLevel>/);
+
+    const plain = pdfText(await service.generate(makeInvoice(), makeContact(), makeTenant(), lineItems, totals));
+    expect(plain).not.toContain("/EmbeddedFile");
+    expect(plain).not.toContain("pdfaid:part");
+  });
+});
+
+describe("InvoicePdfService Swiss QR-bill", () => {
+  const swissTenant = (overrides: Partial<TenantRow> = {}) =>
+    makeTenant({
+      country: "CH",
+      legalName: "Bergholz Schreinerei GmbH",
+      addressStreet: "Talweg 14a",
+      addressPostalCode: "3011",
+      addressCity: "Bern",
+      addressCountry: "CH",
+      bankAccountIban: "CH58 0079 1123 0008 8901 2",
+      dicVatPayer: false,
+      ...overrides,
+    } as Partial<TenantRow>);
+  const swissBuyer = (overrides: Partial<ContactRow> = {}) =>
+    makeContact({ legalName: "Lindenhof AG", addressStreet: "Seestrasse 3", addressPostalCode: "8002", addressCity: "Zürich", addressCountry: "CH", ...overrides });
+
+  async function render(invoice: InvoiceRow, tenant: TenantRow, contact: ContactRow = swissBuyer()) {
+    const text = vi.spyOn(PDFDocument.prototype, "text");
+    const create = vi.spyOn(QRCode, "create");
+    const lineItems = makeLineItems();
+    const totals = computeVatBreakdown(lineItems);
+    const model = await new InvoicePdfService().buildModel(invoice, contact, tenant, lineItems, totals);
+    await new InvoicePdfService().generate(invoice, contact, tenant, lineItems, totals);
+    const out = { model, lines: text.mock.calls.map((c) => String(c[0])), payloads: create.mock.calls.map((c) => String(c[0])), total: totals.totalWithVat };
+    text.mockRestore();
+    create.mockRestore();
+    return out;
+  }
+
+  it("prints the payment part and receipt with an RF reference for a normal IBAN", async () => {
+    const out = await render(makeInvoice({ currency: "CHF", language: "de", invoiceNumber: "2026-0042" }), swissTenant());
+    const payload = out.payloads.find((p) => p.startsWith("SPC\n"))!;
+    const lines = payload.split("\n");
+    expect(lines.slice(0, 11)).toEqual(["SPC", "0200", "1", "CH5800791123000889012", "S", "Bergholz Schreinerei GmbH", "Talweg", "14a", "3011", "Bern", "CH"]);
+    expect(lines.slice(18, 20)).toEqual([out.total.toFixed(2), "CHF"]);
+    expect(lines.slice(20, 27)).toEqual(["S", "Lindenhof AG", "Seestrasse", "3", "8002", "Zürich", "CH"]);
+    expect(lines.slice(27)).toEqual(["SCOR", "RF8820260042", "2026-0042", "EPD"]);
+    expect(out.lines).toEqual(expect.arrayContaining(["Zahlteil", "Empfangsschein", "Konto / Zahlbar an", "CH58 0079 1123 0008 8901 2", "RF88 2026 0042", "Annahmestelle"]));
+    expect(out.model.swissQrBill?.qr.modules).toHaveLength(out.model.swissQrBill!.qr.size ** 2);
+    // The Swiss account gets no EPC or Czech code next to the slip.
+    expect(out.model.payment.qr).toBeNull();
+  });
+
+  it("uses a QR reference with a QR-IBAN, and no slip for one in euro", async () => {
+    const qrIban = swissTenant({ bankAccountIban: "CH4431999123000889012" });
+    const chf = await render(makeInvoice({ currency: "CHF", language: "en", variableSymbol: "20260042" }), qrIban);
+    const payload = chf.payloads.find((p) => p.startsWith("SPC\n"))!.split("\n");
+    expect(payload.slice(27, 29)).toEqual(["QRR", "000000000000000000202600427"]);
+    expect(chf.lines).toEqual(expect.arrayContaining(["Payment part", "00 00000 00000 00000 02026 00427"]));
+    const eur = await render(makeInvoice({ currency: "EUR", language: "en" }), qrIban);
+    expect(eur.model.swissQrBill).toBeNull();
+  });
+
+  it("leaves the slip off for drafts, paid documents, other currencies and non-Swiss accounts", async () => {
+    const tenant = swissTenant();
+    expect((await render(makeInvoice({ currency: "CHF", invoiceNumber: null }), tenant)).model.swissQrBill).toBeNull();
+    expect((await render(makeInvoice({ currency: "CHF", status: "paid" }), tenant)).model.swissQrBill).toBeNull();
+    expect((await render(makeInvoice({ currency: "USD" }), tenant)).model.swissQrBill).toBeNull();
+    expect((await render(makeInvoice({ currency: "CHF" }), swissTenant({ bankAccountIban: "DE89370400440532013000" }))).model.swissQrBill).toBeNull();
+    expect((await render(makeInvoice({ currency: "CHF" }), makeTenant())).model.swissQrBill).toBeNull();
+  });
+
+  it("asks the payer to fill in an incomplete buyer address by hand", async () => {
+    const out = await render(makeInvoice({ currency: "CHF", language: "fr" }), swissTenant(), swissBuyer({ addressPostalCode: null }));
+    expect(out.model.swissQrBill?.debtor).toBeNull();
+    expect(out.payloads.find((p) => p.startsWith("SPC\n"))!.split("\n").slice(20, 27)).toEqual(["", "", "", "", "", "", ""]);
+    expect(out.lines).toContain("Payable par (nom/adresse)");
   });
 });

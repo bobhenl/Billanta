@@ -38,6 +38,16 @@ export const PL: CountryPack = {
   registry: PL_WHITE_LIST,
   holidays: plHolidays,
   deadlines: plDeadlines,
+  // Art. 31a ust. 1: the NBP average rate (table A) of the last working day
+  // before the tax point. The ECB option (ust. 2a) and the income-tax rate
+  // option (ust. 2b) are the company's own choice and not modelled.
+  vatExchangeRate: {
+    source: 'nbp',
+    list: 'before',
+    rule: 'art. 31a ust. 1 ustawy o VAT',
+    legalSource: { title: 'Ustawa o podatku od towarów i usług, tekst jednolity Dz.U. 2026 poz. 1263', url: 'https://eli.gov.pl/eli/DU/2026/1263/ogl/pol/pdf' },
+    checked: '2026-12-06',
+  },
   supportLevel: 'pack',
   verifiedAt: '2026-10-21',
   caveats: [

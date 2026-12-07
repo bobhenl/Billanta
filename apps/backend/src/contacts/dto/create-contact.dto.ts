@@ -35,14 +35,18 @@ export const createContactSchema = z.object({
   addressCity: sealableText(1000).nullish(),
   addressPostalCode: sealableText(10).nullish(),
   addressCountry: z.string().length(2).optional(),
-  // How an Italian buyer receives FatturaPA (codice fiscale, SDI code, PEC),
-  // normalised and checked in the service. An empty string clears a value.
-  // `branch`: a Thai buyer's head office (00000) or branch number.
+  // How an Italian buyer receives FatturaPA (codice fiscale, SDI code, PEC)
+  // any buyer's Peppol ID and a German public buyer's Leitweg-ID (XRechnung
+  // BT-10, at most 46 characters), normalised and checked in the service. An
+  // empty string clears a value. `branch`: a Thai buyer's head office (00000)
+  // or branch number.
   taxIds: z
     .object({
       tax: z.string().max(32).optional(),
       sdi: z.string().max(16).optional(),
       pec: z.string().max(256).optional(),
+      peppol: z.string().max(80).optional(),
+      leitweg: z.string().max(60).optional(),
       branch: z.string().max(16).optional(),
     })
     .strict()

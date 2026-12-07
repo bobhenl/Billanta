@@ -76,8 +76,8 @@
       "teamRoles": "Roluri în echipă"
     },
     "hero": {
-      "title": "Facturare pentru firmele din Cehia și Slovacia, fără hârțogăraie",
-      "subtitle": "Emiteți facturi prin mesaj vocal pe Telegram sau WhatsApp, exportați-le în ISDOC și fiți siguri că totul corespunde registrului ARES și reglementărilor în vigoare.",
+      "title": "Facturare online care urmărește și plățile",
+      "subtitle": "O factură într-un minut, chiar și cu vocea. Plățile din bancă se potrivesc singure cu ea.",
       "cta": "Creați un cont gratuit",
       "note": "Fără card de credit. Sau săriți peste înregistrare: <write>completați o factură</write> · <voice>dictați una</voice>"
     },
@@ -115,8 +115,8 @@
         "description": "Întreaga aplicație și facturile funcționează în trei limbi din prima zi."
       },
       "qr": {
-        "title": "Cod QR de plată pe fiecare factură",
-        "description": "Fiecare factură are un cod QR conform standardului Asociației Băncilor din Cehia. Adăugați numărul de cont sau IBAN-ul, iar clientul doar scanează și plătește."
+        "title": "Un cod QR de plată pe facturi",
+        "description": "QR Platba pentru conturi cehe, PAY by square pentru cele slovace și codul EPC pentru conturi în euro cu IBAN: clientul scanează și plătește."
       },
       "bankSync": {
         "title": "Plățile din bancă și PayPal se asociază singure",
@@ -127,8 +127,8 @@
         "description": "Billanta urmărește facturile neîncasate și trimite clientului un reminder cu linkul facturii și plata QR."
       },
       "vat": {
-        "title": "Decont TVA pentru EPO",
-        "description": "Din facturi și cheltuieli pregătim în XML decontul de TVA și declarația de control pentru portalul fiscal ceh."
+        "title": "Decontul de TVA din facturile dvs.",
+        "description": "Firmele cehe și slovace primesc decontul de TVA și declarația de control în XML, gata de depus. În Regatul Unit, Irlanda, Australia, Noua Zeelandă, Canada și Singapore vedeți suma pentru fiecare căsuță a declarației."
       },
       "expenses": {
         "title": "Bonuri dintr-o fotografie",
@@ -266,8 +266,8 @@
       "navLabel": "Linkuri din subsol"
     },
     "seo": {
-      "title": "Billanta – facturare online pentru firmele din Cehia și Slovacia",
-      "description": "Emiteți facturi cu export ISDOC, căutarea clienților în ARES și cod QR de plată. Dictați o ciornă ca mesaj vocal pe Telegram sau WhatsApp. Începeți gratuit."
+      "title": "Billanta – facturare online gratuită pentru freelanceri și firme mici",
+      "description": "Facturare online pentru freelanceri și firme mici. O factură într-un minut, chiar și cu vocea. Plățile din bancă se potrivesc singure, iar mementourile pleacă automat. Începeți gratuit."
     },
     "faq": {
       "title": "Întrebări frecvente",
@@ -279,6 +279,10 @@
         "slovakia": {
           "q": "Billanta funcționează pentru Slovacia?",
           "a": "Da. Aplicația este disponibilă în slovacă, caută clienții în registrul slovac RPO, pune pe facturi un cod QR PAY by square, iar planurile au prețuri în euro. Pe planul Plus pregătește decontul de TVA slovac, declarația de control și declarația recapitulativă pentru eDane. Generează deja fișiere de factură electronică UBL (Peppol BIS 3.0); trimiterea prin rețeaua Peppol pentru obligația de facturare electronică din 2027 este în lucru."
+        },
+        "countries": {
+          "q": "Pot folosi Billanta și în afara Cehiei și Slovaciei?",
+          "a": "Da. Se pot înregistra și firme din Austria, Cipru, Danemarca, Estonia, Finlanda, Germania, Irlanda, Letonia, Lituania, Luxemburg, Malta, Țările de Jos, Suedia, Regatul Unit, SUA, Canada, Australia, Noua Zeelandă, Singapore și Hong Kong. Facturile folosesc codurile fiscale, cotele de TVA și limba țării dvs. (sau engleza), iar în aplicație vedeți calendarul fiscal al țării dvs. Facturile recurente, reminderele, potrivirea plăților bancare, portalul clientului și API-ul funcționează la fel peste tot. Firmele germane pot descărca fișiere XRechnung, iar în Regatul Unit, Irlanda, Australia, Noua Zeelandă, Canada și Singapore vedeți sumele pentru declarația dvs. ISDOC, formularele fiscale cehe și slovace și exporturile pentru Pohoda și Money S3 sunt doar pentru firmele cehe și slovace."
         },
         "isdoc": {
           "q": "Ce este ISDOC și de ce am nevoie de el?",
@@ -1383,7 +1387,11 @@
       "vatId": "Cod de TVA",
       "taxIdInvalid": "Acest număr nu corespunde formatului țării clientului.",
       "branch": "Sediu sau sucursală",
-      "branchHint": "Un cumpărător thailandez înregistrat în scopuri de TVA apare pe factura fiscală cu sediul (00000 sau „สำนักงานใหญ่”) ori cu numărul de sucursală din 5 cifre din certificatul de înregistrare."
+      "branchHint": "Un cumpărător thailandez înregistrat în scopuri de TVA apare pe factura fiscală cu sediul (00000 sau „สำนักงานใหญ่”) ori cu numărul de sucursală din 5 cifre din certificatul de înregistrare.",
+      "peppolId": "Peppol ID-ul clientului",
+      "peppolHint": "Adresa clientului în rețeaua Peppol, de ex. 0208:0403199702 pentru o firmă belgiană sau 0192:974760673 pentru una norvegiană. Completați doar dacă diferă de adresa dată de numărul firmei sau de codul de TVA.",
+      "peppolFormat": "Un Peppol ID are forma schemă:număr, de ex. 0208:0403199702.",
+      "peppolChecksum": "Numărul din acest Peppol ID are o cifră de control greșită."
     },
     "detail": {
       "title": "Detalii contact",
@@ -2173,6 +2181,7 @@
       "countryHint": "Codul țării din două litere: CZ, SK, DE…",
       "registryNoteHint": "Firmele înscrise în registrul comerțului trebuie să îl menționeze pe facturi. Liber-profesioniștii pot lăsa câmpul gol.",
       "ibanHint": "Numărul de cont și codul băncii sunt suficiente – IBAN-ul este necesar mai ales pentru plățile din străinătate.",
+      "ibanHintSwissQr": "Facturile în CHF și EUR primesc o factură QR elvețiană cu acest IBAN. Cu un QR-IBAN fiecare factură primește o referință QR, altfel o referință RF formată din numărul facturii.",
       "defaultDueDaysHint": "La câte zile de la emitere este scadentă o factură nouă. De obicei 14.",
       "defaultsMoved": "Valorile implicite pentru facturi se află în",
       "defaultsLink": "Setări › Facturi",
@@ -2700,7 +2709,8 @@
         "modes": {
           "cnb_daily": "Cursul zilnic ČNB",
           "none": "Nu tipări conversia în {home}",
-          "ecb_daily": "Cursul zilnic BCE"
+          "ecb_daily": "Cursul zilnic BCE",
+          "official": "Curs oficial {bank}"
         },
         "cnbDailyHint": "Cursul ČNB valabil la data livrării taxabile, așa cum cere § 38 din legea cehă a TVA. Dacă ČNB nu a publicat un curs în ziua respectivă, se folosește ultimul curs anterior. Un document cu TVA folosește întotdeauna acest curs.",
         "noneHint": "Documentul nu va afișa conversia în CZK. Cursul ČNB se salvează totuși pentru rapoartele dumneavoastră.",
@@ -2737,7 +2747,10 @@
         "hintPack": "Cum se convertește o sumă în valută în {home}. Cursul se salvează cu documentul la emitere și nu se mai schimbă.",
         "ecbDailyHintPack": "Cursul de referință BCE din ziua respectivă (curs încrucișat pentru monedele din afara euro). Dacă legea cere alt curs, de exemplu al BNR, introduceți-l manual în document.",
         "nonePayerPack": "Plătitorul de TVA trebuie să indice TVA-ul pe factură în {home} (art. 230 din Directiva TVA), deci opțiunea nu este disponibilă. Facturile se emit cu cursul BCE.",
-        "noneHintPack": "Documentul nu va afișa conversia în {home}. Cursul BCE se salvează oricum pentru rapoarte."
+        "noneHintPack": "Documentul nu va afișa conversia în {home}. Cursul BCE se salvează oricum pentru rapoarte.",
+        "officialHintPack": "Cursul publicat de {bank} pentru data operațiunii, după regulile țării dumneavoastră. Dacă {bank} nu are curs pentru acea monedă sau zi, se folosește cursul încrucișat BCE, iar documentul menționează acest lucru.",
+        "nonePayerOfficial": "Plătitorul de TVA trebuie să indice TVA-ul pe factură în {home} (art. 230 din Directiva TVA), deci opțiunea nu este disponibilă. Facturile se emit cu cursul {bank}.",
+        "noneHintOfficial": "Documentul nu va afișa conversia în {home}. Cursul {bank} se salvează oricum pentru rapoarte."
       },
       "groups": {
         "items": "Articole",
@@ -4338,14 +4351,15 @@
       "no_ico": "Completați mai întâi IČO al firmei în setările firmei.",
       "business_ico_required": "Planurile plătite și suplimentele sunt doar pentru firme. Completează mai întâi un IČO valid în setările firmei.",
       "business_vat_id_required": "Completează mai întâi codul de TVA UE în setările firmei.",
-      "business_country_unsupported": "Deocamdată vindem planuri plătite și suplimente doar firmelor din UE.",
+      "business_country_unsupported": "Deocamdată nu vindem planuri plătite și suplimente firmelor din această țară.",
       "business_vat_id_invalid": "Registrul VIES nu cunoaște acest cod de TVA. Verifică-l în setările firmei.",
       "business_vat_check_unavailable": "Nu putem verifica acum codul de TVA în VIES. Încearcă din nou peste puțin timp.",
       "pack_not_on_plan": "Planul tău nu oferă acest pachet.",
       "addon_not_on_plan": "Planul tău nu oferă acest supliment.",
       "addon_unchanged": "Abonamentul are deja această cantitate.",
       "addon_needs_active_subscription": "Puteți adăuga mai multe unități ale suplimentului abia după perioada de probă, când abonamentul se plătește.",
-      "addon_payment_failed": "Plata cu cardul nu a reușit, așa că suplimentul nu a fost adăugat. Verificați cardul în portalul abonamentului."
+      "addon_payment_failed": "Plata cu cardul nu a reușit, așa că suplimentul nu a fost adăugat. Verificați cardul în portalul abonamentului.",
+      "business_tax_id_required": "Completați mai întâi în setările firmei un număr de înregistrare al firmei sau un cod fiscal (VAT, GST) valid din țara dvs."
     },
     "portalHint": "În portalul Stripe puteți schimba cardul sau datele de facturare și puteți descărca facturile.",
     "sub": {
@@ -4389,8 +4403,9 @@
     "buyer": {
       "business_ico_required": "Planurile plătite și suplimentele se vând firmelor. Completează mai întâi un IČO valid în setările firmei.",
       "business_vat_id_required": "Planurile plătite și suplimentele se vând firmelor. Completează mai întâi codul de TVA UE în setările firmei.",
-      "business_country_unsupported": "Deocamdată vindem planuri plătite și suplimente doar firmelor din UE.",
-      "link": "Deschide setările firmei"
+      "business_country_unsupported": "Deocamdată nu vindem planuri plătite și suplimente firmelor din această țară.",
+      "link": "Deschide setările firmei",
+      "business_tax_id_required": "Planurile plătite și suplimentele se vând firmelor. Completați mai întâi în setările firmei un număr de înregistrare al firmei sau un cod fiscal (VAT, GST) valid din țara dvs."
     },
     "addons": {
       "title": "Pachete și suplimente",
@@ -4966,11 +4981,11 @@
   },
   "about": {
     "title": "Despre Billanta",
-    "lead": "Billanta este un instrument de facturare construit pe standardele deschise care stau deja la baza facturării în Cehia și Slovacia – nu pe lângă ele.",
+    "lead": "Billanta este un instrument de facturare online pentru independenți și firme mici. A pornit în Cehia și Slovacia, pe standardele deschise pe care se bazează deja facturarea de acolo, și acum este deschis și firmelor din alte 20 de țări.",
     "whatTitle": "Ce face Billanta",
-    "whatBody": "Billanta emite facturi în format ISDOC, preia datele partenerilor direct din registrul comerțului ARES și păstrează consecvente numerotarea și cotele de TVA, ca să nu mai copiați șablonul din foaia de calcul de luna trecută. Puteți trimite și o notă vocală pe Telegram sau WhatsApp, iar Billanta o transformă într-o ciornă de factură gata pentru o verificare rapidă – devine definitivă doar după ce o confirmați dumneavoastră.",
+    "whatBody": "Billanta emite facturi cu cotele de TVA și codurile fiscale ale țării dvs., ține numerotarea în ordine, potrivește plățile bancare și le reamintește clienților care nu au plătit. Puteți și dicta o factură pe Telegram sau WhatsApp: din mesajul vocal se face o ciornă, iar factura este emisă doar după ce o confirmați. Firmele cehe și slovace au în plus export ISDOC și date din registrele ARES și RPO.",
     "whoTitle": "Pentru cine este",
-    "whoBody": "Construim Billanta pentru liber-profesioniști și firme mici din Cehia și Slovacia – oameni care își fac singuri facturile între întâlnirile cu clienții, nu un departament financiar cu propriul IT.",
+    "whoBody": "Îl construim pentru independenți și firme mici care își fac singuri facturile între întâlnirile cu clienții, nu pentru un departament financiar cu IT propriu.",
     "whyTitle": "De ce am construit-o",
     "whyBody": "Facturarea ne-a luat mereu mai mult timp decât ar fi trebuit – căutarea codului de identificare în ARES, urmărirea manuală a următorului număr de factură, deschiderea laptopului doar pentru a factura un singur articol în drum spre casă de la un client. Ne-am dorit ceva care să se ocupe de partea asta și să ne lase să decidem doar ce contează cu adevărat: dacă factura este corectă înainte să plece.",
     "seoTitle": "Despre Billanta – facturare pe ISDOC, ARES și QR"
@@ -5103,58 +5118,59 @@
         "name": "Free",
         "tagline": "Pentru a încerca și pentru facturi ocazionale",
         "cta": "Începeți gratuit",
-        "features": [
-          "10 documente pe lună incluse",
-          "1 utilizator + contabil",
-          "ISDOC, plată QR, căutare în registru și VIES",
-          "5 credite AI pe lună",
-          "Urmărirea pragului de TVA și calendar fiscal",
-          "Pontaj și copii de siguranță ale datelor"
-        ]
+        "features": {
+          "docs": "10 documente pe lună incluse",
+          "users": "1 utilizator + contabil",
+          "isdoc": "ISDOC, plată QR, căutare în registru și VIES",
+          "ai": "5 credite AI pe lună",
+          "czTax": "Urmărirea pragului de TVA și calendar fiscal",
+          "timeBackups": "Pontaj și copii de siguranță ale datelor",
+          "csv": "Export CSV al facturilor și cheltuielilor"
+        }
       },
       "start": {
         "name": "Start",
         "tagline": "Pentru liber-profesioniștii care facturează regulat",
         "cta": "Alegeți Start",
-        "features": [
-          "Documente nelimitate",
-          "Asocierea plăților din bancă și PayPal",
-          "Remindere automate",
-          "Facturi recurente și portal pentru clienți",
-          "Cifre pentru impozitul pe venit",
-          "Export pentru Pohoda și Money S3",
-          "API și webhookuri (1.000 de cereri)",
-          "30 de credite AI pe lună",
-          "Acces gratuit pentru contabil",
-          "Facturi fără subsolul Billanta"
-        ]
+        "features": {
+          "unlimited": "Documente nelimitate",
+          "bankPaypal": "Asocierea plăților din bancă și PayPal",
+          "reminders": "Remindere automate",
+          "recurringPortal": "Facturi recurente și portal pentru clienți",
+          "incomeTax": "Cifre pentru impozitul pe venit",
+          "pohoda": "Export pentru Pohoda și Money S3",
+          "api1k": "API și webhookuri (1.000 de cereri)",
+          "ai30": "30 de credite AI pe lună",
+          "accountantFree": "Acces gratuit pentru contabil",
+          "noFooter": "Facturi fără subsolul Billanta"
+        }
       },
       "plus": {
         "name": "Plus",
         "tagline": "AI face cea mai mare parte a muncii",
         "cta": "Alegeți Plus",
-        "features": [
-          "Tot ce include Start",
-          "150 de credite AI pe lună",
-          "Decont TVA, declarație de control și recapitulativă pentru CZ și SK",
-          "Plăți cu cardul pe facturi",
-          "3 utilizatori + contabil",
-          "API și webhookuri (10.000 de cereri)",
-          "Asistență prioritară"
-        ]
+        "features": {
+          "allStart": "Tot ce include Start",
+          "ai150": "150 de credite AI pe lună",
+          "vatFilings": "Decont TVA, declarație de control și recapitulativă pentru CZ și SK",
+          "cards": "Plăți cu cardul pe facturi",
+          "users3": "3 utilizatori + contabil",
+          "api10k": "API și webhookuri (10.000 de cereri)",
+          "priority": "Asistență prioritară"
+        }
       },
       "business": {
         "name": "Business",
         "tagline": "Pentru echipe și mai multe firme",
         "cta": "Alegeți Business",
-        "features": [
-          "Tot ce include Plus",
-          "Venitul net împărțit între până la 10 asociați",
-          "10 utilizatori cu roluri",
-          "500 de credite AI pe lună",
-          "API și webhookuri (50.000 de cereri)",
-          "Asistență prioritară"
-        ]
+        "features": {
+          "allPlus": "Tot ce include Plus",
+          "netIncome": "Venitul net împărțit între până la 10 asociați",
+          "users10": "10 utilizatori cu roluri",
+          "ai500": "500 de credite AI pe lună",
+          "api50k": "API și webhookuri (50.000 de cereri)",
+          "priority": "Asistență prioritară"
+        }
       }
     },
     "limitsNote": "Pe Free emiteți 10 documente pe lună, notele de credit nu se numără. Exportul pentru Pohoda sau Money S3 îl puteți încerca o dată pe lună, iar fișierele de TVA o singură dată.",
@@ -5176,7 +5192,7 @@
         "types": "Facturi, proforme, facturi de stornare și oferte",
         "isdoc": "ISDOC, plată QR, căutare în registru și VIES",
         "currencies": "Valute străine la cursul băncii centrale",
-        "languages": "Documente în cehă, slovacă și engleză",
+        "languages": "Documente în {count} limbi",
         "recurring": "Facturi recurente",
         "reminders": "Remindere pentru restanțe",
         "bank": "Asocierea plăților din bancă",
@@ -5202,7 +5218,10 @@
         "stripe": "Sincronizarea plăților din Stripe",
         "vatFilingsSk": "Decont TVA, declarație de control și recapitulativă (SK)",
         "netIncome": "Venit net: asociați în împărțire",
-        "webhooks": "Webhookuri"
+        "webhooks": "Webhookuri",
+        "packCalendar": "Calendar fiscal – {country}",
+        "returnSummary": "Rezumat pentru declarația {form}",
+        "csvExport": "Export CSV al facturilor și cheltuielilor"
       },
       "cell": {
         "docsFree": "10",
@@ -5245,7 +5264,8 @@
       "items": [
         {
           "q": "Billanta este gratuită?",
-          "a": "Da. Planul Free nu are limită de timp și nu necesită card. Include 10 documente pe lună. Dacă aveți nevoie de mai multe, Start nu are limită de documente. ISDOC, plățile QR și căutarea firmelor în registrul ARES sunt incluse în toate planurile."
+          "a": "Da. Planul Free nu are limită de timp și nu necesită card. Include 10 documente pe lună. Dacă aveți nevoie de mai multe, Start nu are limită de documente. ISDOC, plățile QR și căutarea firmelor în registrul ARES sunt incluse în toate planurile.",
+          "aOther": "Da. Planul Free nu are limită de timp și nu necesită card. Include 10 documente pe lună. Dacă aveți nevoie de mai multe, Start nu are limită de documente."
         },
         {
           "q": "Prețurile includ TVA?",
@@ -5277,7 +5297,8 @@
         },
         {
           "q": "Pot adăuga utilizatori sau firme fără un plan mai mare?",
-          "a": "Da. În Plus și Business un utilizator în plus costă {extraUser} pe lună, în planurile plătite un asociat în împărțirea venitului net {extraPartner}, iar în orice plan 10 firme în plus {companySlots} pe lună. Suplimentul se anulează oricând."
+          "a": "Da. În Plus și Business un utilizator în plus costă {extraUser} pe lună, în planurile plătite un asociat în împărțirea venitului net {extraPartner}, iar în orice plan 10 firme în plus {companySlots} pe lună. Suplimentul se anulează oricând.",
+          "aOther": "Da. În Plus și Business un utilizator în plus costă {extraUser} pe lună, iar în orice plan 10 firme în plus {companySlots} pe lună. Suplimentul se anulează oricând."
         }
       ]
     },
@@ -5330,8 +5351,24 @@
           "name": "10 firme în plus",
           "body": "Ca proprietar, creezi cu 10 firme mai multe."
         }
-      }
-    }
+      },
+      "currencyNote": "Pachetele și suplimentele au prețuri doar în euro și coroane, așa că nu pot fi adăugate încă la un plan plătit în {currency}."
+    },
+    "standards": {
+      "ubl": "factură electronică UBL",
+      "xrechnung": "XRechnung",
+      "ksef": "fișier KSeF",
+      "epcQr": "cod QR de plată EPC",
+      "vies": "verificarea codului de TVA în VIES"
+    },
+    "packTax": {
+      "calendar": "Calendar fiscal – {country}",
+      "calendarReturn": "Calendar fiscal și rezumat {form} – {country}",
+      "return": "Rezumat pentru declarația {form}"
+    },
+    "limitsNotePack": "Free acoperă 10 documente pe lună; facturile de stornare nu se numără.",
+    "notOnSale": "Deocamdată nu vindem planuri plătite firmelor din această țară. Free funcționează peste tot, fără limită de timp.",
+    "countryLabel": "Țara firmei dvs."
   },
   "cookies": {
     "banner": {
@@ -5861,7 +5898,8 @@
       "markPaidShort": "Plătită",
       "viewPdf": "Deschide PDF",
       "previewPdf": "Previzualizare PDF (ciornă, fără număr și cod QR de plată)",
-      "ksefHint": "Factura ca fișier FA(3). O încărcați singur în Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta nu o trimite în KSeF."
+      "ksefHint": "Factura ca fișier FA(3). O încărcați singur în Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta nu o trimite în KSeF.",
+      "hybridPdfHint": "PDF-ul facturii cu XML-ul facturii electronice (EN 16931) încorporat. Un client german îl acceptă ca factură electronică și preia datele automat. Pentru autorități cu Leitweg-ID, în profilul XRECHNUNG."
     },
     "confirm": {
       "back": "Înapoi",
@@ -6159,6 +6197,9 @@
       "editNote": "Ați trimis deja această factură clientului ({date}). După editare, pagina de detalii vă va oferi trimiterea versiunii corectate."
     },
     "fxLabelEcbOn": "Curs BCE la data de {date}",
+    "fxLabelEcbCrossOn": "Curs încrucișat BCE din {date}",
+    "fxLabelBankOn": "Curs {bank} din {date}",
+    "fxLabelBankMonth": "Curs {bank} pentru luna {month}",
     "received": {
       "title": "Plată primită",
       "date": "Primită",
@@ -6204,9 +6245,56 @@
       "currency_mismatch": "Plata este într-o altă monedă decât documentul.",
       "invoice_number_exhausted": "Seria de numerotare s-a epuizat. Modificați-i formatul în setări.",
       "rate_limited": "Prea multe încercări într-un timp scurt. Încercați din nou peste puțin timp.",
-      "self_billed_by_platform": "Această factură o emite chiar platforma (autofacturare). Introduceți numărul ei în Setări → Plăți de la platforme."
+      "self_billed_by_platform": "Această factură o emite chiar platforma (autofacturare). Introduceți numărul ei în Setări → Plăți de la platforme.",
+      "einvoicing_disabled": "Trimiterea prin Peppol nu este încă activată aici.",
+      "einvoicing_country_unsupported": "Pentru țara firmei dvs. nu suportăm încă trimiterea prin Peppol.",
+      "einvoicing_company_id_required": "Completați în datele firmei numărul de înregistrare.",
+      "einvoicing_dic_required": "Completați în datele firmei codul fiscal (DIČ).",
+      "einvoice_participant_taken": "Această adresă Peppol este deja folosită de altă firmă.",
+      "einvoice_participant_not_registered": "Firma nu este încă înregistrată în Peppol.",
+      "einvoice_sealed_document": "Un document cu date criptate nu poate fi trimis prin Peppol.",
+      "einvoice_ubl_invalid": "Factura electronică nu a trecut validarea. Corectați erorile afișate la document.",
+      "einvoice_receiver_unknown": "Clientul nu are adresă Peppol. Completați numărul firmei, codul de TVA sau Peppol ID-ul.",
+      "einvoice_sender_mismatch": "Adresa furnizorului din factură nu se potrivește cu înregistrarea firmei în Peppol.",
+      "einvoice_already_sent": "Acest document a fost deja trimis prin Peppol."
     },
-    "searchLabel": "Căutați documente"
+    "searchLabel": "Căutați documente",
+    "peppolSend": {
+      "action": "Trimite prin Peppol",
+      "title": "Trimite prin Peppol",
+      "send": "Trimite",
+      "body": "Documentul pleacă drept factură electronică (UBL, Peppol BIS 3.0) direct în sistemul contabil al clientului. Păstrăm fișierul trimis ca exemplar de arhivă.",
+      "alreadySent": "Acest document este deja în rețeaua Peppol. Poate fi retrimis doar după o respingere sau o eroare.",
+      "done": "Trimis prin Peppol: {status}",
+      "statusLabel": "Stare",
+      "receiver": "Destinatar: {id}",
+      "register": "Înregistrează firma în Peppol",
+      "registerAgain": "Obține un nou link de verificare",
+      "registered": "Firma este înregistrată în Peppol.",
+      "registerPending": "Înregistrarea așteaptă verificarea firmei.",
+      "notRegistered": "Înainte de trimitere, firma trebuie înregistrată în Peppol cu adresa {id}.",
+      "verify": "Verifică firma la furnizor",
+      "idMissing": "În datele firmei lipsește numărul firmei sau codul de TVA din care se formează adresa Peppol.",
+      "askOwner": "Înregistrarea o poate porni proprietarul sau un administrator al firmei.",
+      "status": {
+        "queued": "în așteptare",
+        "sent": "trimis",
+        "delivered": "livrat",
+        "reported": "raportat",
+        "rejected": "respins",
+        "failed": "eroare"
+      },
+      "reason": {
+        "provider_unavailable": "furnizorul nu a răspuns, încercați din nou",
+        "recipient_not_found": "destinatarul nu este în rețeaua Peppol",
+        "document_not_supported": "destinatarul nu acceptă acest tip de document",
+        "validation": "documentul nu a trecut validarea",
+        "recipient_rejected": "destinatarul a respins documentul",
+        "transport": "eroare de transmisie",
+        "duplicate": "document duplicat",
+        "other": "altă eroare"
+      }
+    }
   },
   "invite": {
     "title": "Invitație în echipă",
@@ -6612,8 +6700,8 @@
   "featurePages": {
     "indexTitle": "Funcții de facturare",
     "indexHeading": "Tot ce are nevoie facturarea pentru independenți și firme mici",
-    "indexLead": "Fiecare funcție are propria pagină cu descriere, modul de funcționare și răspunsuri la întrebări frecvente. Totul vine într-o singură aplicație – fără suplimente sau module suplimentare.",
-    "indexDescription": "Funcții de facturare: plăți QR, ISDOC, căutare în ARES, remindere, potrivirea plăților bancare, facturi recurente, decontul de TVA ceh, export în Pohoda și Money S3.",
+    "indexLead": "Fiecare funcție are pagina ei, cu pașii și răspunsuri la întrebări frecvente. ISDOC, declarațiile de TVA cehe și slovace și exporturile pentru Pohoda și Money S3 sunt doar pentru firmele cehe și slovace.",
+    "indexDescription": "Funcții de facturare: remindere, potrivirea plăților bancare, facturi recurente, plăți QR, ciorne cu AI și API, iar pentru firmele cehe și slovace și ISDOC, declarații de TVA și exporturi pentru Pohoda și Money S3.",
     "breadcrumb": "Funcții",
     "allFeatures": "Toate funcțiile",
     "pointsTitle": "Ce face",
@@ -7018,26 +7106,26 @@
       },
       "currencies": {
         "name": "Facturi în monedă străină",
-        "title": "Facturi în euro și alte monede, cu cursul ČNB",
-        "description": "Facturați în EUR, USD și alte monede. Cursul Băncii Naționale a Cehiei pentru data faptului generator (DUZP) se completează automat și se convertește în CZK pentru TVA.",
-        "lead": "Clienții străini plătesc în moneda lor, iar TVA-ul dumneavoastră rămâne corect în coroane.",
+        "title": "Facturi în euro și alte monede, cu curs oficial",
+        "description": "Facturați în EUR, USD și alte monede. Cursul de la data livrării se completează singur, iar TVA-ul se convertește în moneda dvs. națională: la cursul Băncii Naționale Cehe pentru firmele cehe, la cursul Băncii Centrale Europene pentru celelalte.",
+        "lead": "Clientul străin plătește în moneda lui, iar TVA-ul dvs. este corect în moneda națională.",
         "points": [
           "Facturi în euro, dolari și alte monede",
-          "Cursul ČNB pentru data faptului generator se completează la emitere",
+          "Cursul de la data livrării se completează la emitere: ČNB pentru firmele cehe, BCE pentru celelalte",
           "Cursul poate fi ajustat manual",
-          "Conversie în CZK pentru deconturile de TVA și declarațiile de control",
+          "Conversie în moneda națională pentru declarațiile de TVA și rapoarte",
           "Factura afișează contul bancar în moneda facturii",
           "Taxare inversă pentru plătitorii de TVA străini"
         ],
         "steps": [
           "Alegeți moneda pe factură.",
-          "Cursul ČNB se completează la emitere.",
-          "Exporturile de TVA convertesc sumele în CZK."
+          "La emitere se completează cursul.",
+          "Exporturile de TVA și rapoartele convertesc sumele în moneda națională."
         ],
         "faq": [
           {
             "q": "Ce curs se folosește?",
-            "a": "Cursul ČNB pentru data faptului generator. Dacă nu poate fi încărcat în acel moment, se completează la exportul de TVA."
+            "a": "Pentru o firmă cehă, cursul ČNB de la data livrării; dacă nu se poate încărca în acel moment, se completează la exportul de TVA. Pentru firmele slovace și cele din alte țări, cursul de referință al Băncii Centrale Europene. Puteți modifica oricând cursul manual."
           },
           {
             "q": "Pot avea un cont în euro?",
@@ -7254,10 +7342,10 @@
       "bilingual": {
         "name": "Facturi bilingve",
         "title": "Facturi bilingve pentru clienți din străinătate",
-        "description": "Etichetele de pe factura PDF pot fi în două limbi, de ex. „Datum vystavení / Issue date”. Cehă, slovacă și engleză.",
+        "description": "Etichetele de pe factura PDF pot fi în două limbi, de ex. „Datum vystavení / Issue date”. Puteți alege dintre 16 limbi, printre care cehă, slovacă, engleză și germană.",
         "lead": "Clientul din străinătate înțelege factura, la fel și contabilul dumneavoastră local.",
         "points": [
-          "A doua limbă a etichetelor: cehă, slovacă sau engleză",
+          "A doua limbă a etichetelor: oricare dintre cele 16 limbi ale documentelor",
           "Întreaga aplicație și e-mailurile în trei limbi",
           "Facturi în valută, cu conversie la cursul de schimb",
           "Dacă factura este deja în limba respectivă, rămâne într-o singură limbă"
@@ -7301,7 +7389,7 @@
       "requirements": {
         "name": "Verificarea datelor obligatorii",
         "title": "Verificarea datelor obligatorii ale facturii",
-        "description": "Billanta vă avertizează înainte de emitere când unei facturi îi lipsește o informație cerută de legislația cehă sau slovacă privind TVA ori de dreptul comercial – IČO, cod de TVA, adresă.",
+        "description": "Billanta vă avertizează înainte de emitere dacă pe factură lipsește un element cerut de lege – codul firmei, codul de TVA, adresa. Facturile cehe și slovace sunt verificate după legislația cehă și slovacă privind TVA și dreptul comercial, iar cele din alte țări după regulile de facturare ale țării respective.",
         "lead": "O factură fără o informație obligatorie poate fi inutilizabilă pentru client. Billanta o verifică înainte să o trimiteți și vă spune exact ce trebuie completat.",
         "points": [
           "Verifică cerințele documentului fiscal conform § 29 din legea cehă a TVA și § 435 din Codul civil",
@@ -9344,7 +9432,7 @@
         },
         "fx": {
           "name": "Convertor de curs ČNB",
-          "title": "Cursuri de schimb ČNB și convertor valutar",
+          "title": "Cursurile Băncii Naționale a Cehiei (ČNB) și convertor valutar",
           "description": "Cursurile de schimb de azi ale Băncii Naționale Cehe (ČNB) și conversia între oricare două valute din listă, inclusiv CZK, pentru facturi în valută.",
           "lead": "ČNB publică cursurile în fiecare zi lucrătoare după ora 14:30. TVA-ul ceh folosește aceste cursuri pentru conversia facturilor în valută.",
           "keywords": "cnb curs de schimb czk eur usd conversie valută factură în valută",
@@ -11974,7 +12062,7 @@
     "seoTitle": "Facturare pentru creatori și influenceri – branduri, agenții, euro",
     "eyebrow": "Pentru creatori de conținut",
     "title": "Facturați colaborările cu brandurile fără bătăi de cap",
-    "lead": "O campanie pentru un brand, un onorariu de la o agenție, o plată de la o platformă din străinătate. Billanta emite factura în coroane sau în euro, se ocupă de taxarea inversă și le amintește clienților care nu au plătit.",
+    "lead": "O campanie pentru un brand, un onorariu de la o agenție, o plată de la o platformă din străinătate. Billanta emite factura în moneda dvs. sau în euro, se ocupă de taxarea inversă și le amintește clienților care nu au plătit.",
     "cta": "Începeți să facturați gratuit",
     "demo": "Încercați fără înregistrare",
     "topicsTitle": "Cu ce se confruntă cel mai des creatorii",
@@ -12006,7 +12094,7 @@
     },
     "flatTax": {
       "title": "Impozit forfetar și cheltuieli forfetare",
-      "body": "Majoritatea creatorilor lucrează ca independenți și folosesc un regim forfetar. Billanta arată cât ați facturat anul acesta, ca să știți unde vă aflați față de plafoane.",
+      "body": "În Cehia și Slovacia, majoritatea creatorilor lucrează ca independenți și folosesc un regim forfetar. Billanta arată cât ați facturat anul acesta, ca să știți unde vă aflați față de plafoane.",
       "points": [
         "În Cehia, impozitul forfetar: o singură plată lunară pentru impozitul pe venit și asigurări, dacă nu sunteți plătitor de TVA și rămâneți sub plafonul de venit.",
         "Sau cheltuieli forfetare ca procent din venit, cu o estimare a impozitului și a asigurărilor în aplicație.",
@@ -12783,9 +12871,9 @@
         ]
       },
       "generic": {
-        "eyebrow": "Facturare pentru CZ și SK",
+        "eyebrow": "Facturare online",
         "headline": "O factură cu plată QR în 30 de secunde.",
-        "lead": "Pentru independenți și firme mici din Cehia și Slovacia. Fără hârțogărie, nimic de instalat.",
+        "lead": "Pentru independenți și firme mici din Cehia, Slovacia și alte 20 de țări. Fără hârțogărie, nimic de instalat.",
         "benefits": [
           {
             "title": "ISDOC, TVA, CZ și SK",
@@ -12823,7 +12911,7 @@
       "communities": {
         "eyebrow": "Pentru comunitățile de firme mici",
         "headline": "Mai puțină hârțogărie, mai mult timp pentru muncă.",
-        "lead": "Facturare pentru liber-profesioniști și firme mici din Cehia și Slovacia. Pe telefon sau pe calculator.",
+        "lead": "Facturare pentru liber-profesioniști și firme mici. Pe telefon sau pe calculator.",
         "benefits": [
           {
             "title": "Facturi cu plată QR",
@@ -12842,7 +12930,7 @@
       "coworking": {
         "eyebrow": "Pentru membrii spațiilor de coworking",
         "headline": "Factura e gata înainte să se răcească cafeaua.",
-        "lead": "Facturare cehă și slovacă pentru independenți și firme mici. De pe laptop sau de pe telefon.",
+        "lead": "Facturare pentru independenți și firme mici. De pe laptop sau de pe telefon.",
         "benefits": [
           {
             "title": "Introduceți IČO, restul se completează",
@@ -16436,7 +16524,7 @@
   "developers": {
     "seoTitle": "Billanta pentru platforme: conectează firme și facturează comenzi",
     "title": "Billanta pentru platforme",
-    "lead": "Firmele de pe platforma ta își conectează contul Billanta în câteva clicuri. Apoi trimiți fiecare comandă plătită și primești înapoi o factură cehă sau slovacă. OAuth 2.0 cu PKCE, un singur endpoint pentru comenzi, reîncercări sigure.",
+    "lead": "Firmele de pe platforma ta își conectează contul Billanta în câteva clicuri. Apoi trimiți fiecare comandă plătită și primești înapoi factura gata făcută. OAuth 2.0 cu PKCE, un singur endpoint pentru comenzi, reîncercări sigure.",
     "cta": "Cere o aplicație",
     "apiReference": "Referința API completă",
     "register": {
@@ -16646,7 +16734,10 @@
       "party_is_supplier": "{party} are același cod de TVA ca furnizorul.",
       "party_vat_missing": "{party}: lipsește codul de înregistrare în scopuri de TVA.",
       "party_tax_id_missing": "{party}: lipsesc atât codul de TVA, cât și CUI."
-    }
+    },
+    "leitweg": "Leitweg-ID",
+    "leitwegHint": "Codul prin care o autoritate sau un achizitor public german primește facturi electronice (XRechnung, ZUGFeRD). Îl găsiți în comandă. Între firme rămâne gol.",
+    "leitwegInvalid": "Leitweg-ID are un format sau cifre de control greșite (ex. 04011000-1234512345-06)."
   },
   "countrySample": {
     "title": "Model de factură pentru alte țări",
@@ -16770,5 +16861,315 @@
     "noTenant": "Creează mai întâi o firmă.",
     "loadError": "Sinteza nu s-a putut încărca. Încearcă din nou.",
     "ratesUnavailable": "Lipsește un curs de schimb pentru un document în valută. Încearcă mai târziu."
+  },
+  "countryTools": {
+    "badge": "Țara: {country}",
+    "euroArea": "Zona euro",
+    "checked": "Cifre și surse verificate ultima dată la {date}.",
+    "index": {
+      "title": "Instrumente pe țări",
+      "lead": "Regulile diferă de la o țară la alta. Fiecare dintre aceste instrumente urmează legislația unei singure țări sau lista de cursuri a unei singure bănci centrale și spune care anume în partea de sus a paginii."
+    },
+    "rates": {
+      "name": "Cursurile de schimb {bank}",
+      "title": "Cursuri de schimb {bank} și convertor {currency} ({country})",
+      "description": {
+        "daily": "Cursurile oficiale publicate de {publisher} în {currency} pentru fiecare zi lucrătoare, inclusiv zilele trecute, cu un convertor între oricare două valute din listă.",
+        "monthly": "Cursurile lunare oficiale publicate de {publisher} în {currency}, cu un convertor între oricare două valute din listă.",
+        "quarterly": "Cursurile trimestriale oficiale publicate de {publisher} față de {currency}, cu un convertor între oricare două valute din listă."
+      },
+      "sources": {
+        "ecb": "Banca Centrală Europeană publică în fiecare zi lucrătoare, în jurul orei 16:00 CET, cursurile de referință ale euro. Multe firme din zona euro le folosesc pentru conversia facturilor în valută.",
+        "nbp": "Narodowy Bank Polski publică tabelul A al cursurilor medii în fiecare zi lucrătoare din Polonia, în jurul prânzului. Pentru TVA-ul polonez, facturile în valută se convertesc după tabelul din ziua lucrătoare dinaintea faptului generator.",
+        "mnb": "Magyar Nemzeti Bank publică cursurile oficiale ale forintului în fiecare zi lucrătoare din Ungaria. Unele valute sunt cotate la 100 de unități.",
+        "bnr": "Banca Națională a României publică cursul de referință în fiecare zi bancară, în jurul orei 13:00. Pentru TVA, facturile în valută se convertesc de obicei la cursul publicat în ziua bancară dinaintea faptului generator.",
+        "riksbank": "Sveriges Riksbank publică cursurile medii zilnice ale coroanei suedeze în fiecare zi bancară din Suedia.",
+        "nationalbanken": "Danmarks Nationalbank publică cursurile coroanei daneze în fiecare zi bancară din Danemarca, cotate la 100 de unități de valută străină.",
+        "norges-bank": "Norges Bank publică cursurile de schimb ale coroanei norvegiene în fiecare zi bancară din Norvegia. Unele valute sunt cotate la 100 de unități.",
+        "hmrc": "HM Revenue & Customs publică un curs pentru fiecare lună, pe care firmele din Regatul Unit îl pot folosi pentru conversia sumelor în valută în scopuri vamale și de TVA.",
+        "rba": "Reserve Bank of Australia publică cursuri orientative ale dolarului australian la ora 16:00, ora Sydney, în fiecare zi lucrătoare.",
+        "bank-of-canada": "Bank of Canada publică în fiecare zi lucrătoare, până la ora 16:30 ET, un singur curs mediu zilnic pentru fiecare valută față de dolarul canadian.",
+        "us-treasury": "Trezoreria SUA publică în fiecare trimestru cursuri de schimb pentru raportare. Le folosesc agențiile federale, iar firmele le folosesc adesea și pentru raportările din SUA."
+      },
+      "frequency": {
+        "daily": "publicat în fiecare zi lucrătoare",
+        "monthly": "un curs pentru toată luna",
+        "quarterly": "un curs pentru tot trimestrul"
+      },
+      "listDate": "Lista {bank} din {date}",
+      "code": "Valuta",
+      "perUnit": "{base} pentru 1 unitate",
+      "quoted": "Cotația publicată",
+      "quotedPerBase": "{value} {code} = 1 {base}",
+      "quotedPerUnits": "{units} {code} = {value} {base}",
+      "source": "Sursa: {publisher}",
+      "crossNote": "Curs încrucișat prin {currency}, din lista {bank}.",
+      "unavailable": "Nu am putut încărca acum cursurile {bank}. Încercați mai târziu sau căutați-le pe site-ul {publisher}.",
+      "fallback": "Pentru {day} nu există o listă {bank}, așa că se aplică lista din {date}.",
+      "latestOnly": "{bank} publică sub formă de date doar lista curentă, așa că zilele trecute nu pot fi afișate aici.",
+      "vatRule": "{country}: pentru TVA, o factură în valută se convertește la cursul {bank} din ultima listă publicată înainte de data faptului generator ({rule}).",
+      "noVatRule": "Legislația fiscală din {country} nu leagă conversia pentru TVA doar de această listă. Verificați ce curs acceptă autoritatea fiscală înainte să îl folosiți pentru o factură.",
+      "how": {
+        "per_unit": "{bank} arată câți {currency} costă o unitate (sau 100 de unități) din fiecare valută. Tabelul afișează cifra așa cum a fost publicată și recalculată pentru 1 unitate.",
+        "per_base": "{bank} arată câte unități din fiecare valută se obțin pentru un {currency}. Tabelul afișează cifra așa cum a fost publicată și recalculată ca {currency} pentru 1 unitate.",
+        "cross": "O pereche fără {currency} se convertește prin {currency} (curs încrucișat). Așa se combină cursurile din lista unei singure bănci.",
+        "cache": "Cursurile vin direct din fluxul oficial de date {bank}. O listă trecută nu se mai schimbă; cea curentă se actualizează în fiecare oră."
+      }
+    },
+    "regimes": {
+      "common": {
+        "validFor": "Cifre pentru anul fiscal {year}.",
+        "disclaimer": "Rezultatul este o estimare aproximativă după regulile din {country}, pentru un caz tipic. Nu înlocuiește un contabil sau un consultant fiscal local și nu ține cont de alte venituri, deduceri și cazuri speciale. Verificați sursele oficiale de mai jos înainte să vă bazați pe el.",
+        "sources": "Surse oficiale",
+        "yes": "Da",
+        "no": "Nu",
+        "months": "{n, plural, one {# lună} few {# luni} other {# de luni}}"
+      },
+      "it-forfettario": {
+        "name": "Calculator pentru regimul forfettario italian",
+        "title": "Calculator regime forfettario 2026 (Italia): impozit de 15 % sau 5 %",
+        "description": "Calculați impozitul în regime forfettario din Italia pentru 2026: coeficientul de profitabilitate pe activitate, contribuțiile INPS, cota de 15 % sau cota de 5 % pentru afaceri noi și limitele de 85.000 € și 100.000 €.",
+        "lead": "Regimul forfetar al Italiei pentru persoanele fizice care lucrează pe cont propriu: plătiți un singur impozit substitutiv pe o parte fixă din venituri, în loc de impozit pe venit pe profitul real. Introduceți veniturile și activitatea ca să vedeți impozitul pentru 2026.",
+        "fields": {
+          "revenue": "Venituri încasate în cursul anului",
+          "activity": "Activitate",
+          "contributions": "Contribuții sociale plătite în cursul anului (INPS)",
+          "startup": "Afacere nouă (anul înființării și următorii patru)"
+        },
+        "options": {
+          "activity": {
+            "trade": "Industria alimentară și a băuturilor, comerț, cazare și restaurante (40 %)",
+            "streetOther": "Comerț ambulant și în piețe cu produse nealimentare (54 %)",
+            "intermediaries": "Intermediari și agenți comerciali (62 %)",
+            "construction": "Construcții și imobiliare (86 %)",
+            "professional": "Servicii profesionale, științifice, tehnice, financiare, de educație și sănătate (78 %)",
+            "other": "Alte activități (67 %)"
+          }
+        },
+        "lines": {
+          "grossIncome": "Venit după coeficient",
+          "taxableIncome": "Venit impozabil după contribuții",
+          "tax": "Impozit substitutiv"
+        },
+        "warnings": {
+          "exitNextYear": "Venituri de peste 85.000 €: regimul încetează de anul viitor.",
+          "exitNow": "Venituri de peste 100.000 €: regimul încetează chiar în acest an, iar TVA-ul și impozitul pe venit obișnuite se aplică din momentul depășirii limitei."
+        },
+        "how": [
+          "Veniturile se înmulțesc cu coeficientul de profitabilitate al activității (codul ATECO). Rezultatul este venitul dumneavoastră; costurile reale nu se deduc.",
+          "Din acest venit se scad contribuțiile sociale plătite în cursul anului. Impozitul substitutiv înlocuiește impozitul pe venit, suprataxele regionale și comunale și IRAP.",
+          "Cota este de 15 %. În anul înființării afacerii și în următorii patru ani cota este de 5 %, dacă nu ați desfășurat o activitate similară în ultimii trei ani și noua activitate nu continuă un loc de muncă anterior.",
+          "Puteți intra în regim dacă veniturile din anul anterior au fost de cel mult 85.000 €. Facturile nu au TVA și menționează acest lucru printr-o notă."
+        ]
+      },
+      "fr-micro": {
+        "name": "Calculator micro-entrepreneur francez",
+        "title": "Calculator micro-entrepreneur 2026 (Franța): contribuții și impozit",
+        "description": "Estimați contribuțiile sociale și impozitul pe venit ale unui micro-entrepreneur francez pentru 2026: vânzări, servicii sau profesii liberale, versement libératoire sau deducerea forfetară și plafoanele de cifră de afaceri.",
+        "lead": "Regimul micro-entrepreneur din Franța: contribuțiile sociale sunt o parte fixă din cifra de afaceri, iar impozitul pe venit este fie o parte fixă din cifra de afaceri (versement libératoire), fie se calculează după baremul obișnuit, pe cifra de afaceri minus o deducere forfetară.",
+        "fields": {
+          "revenue": "Cifra de afaceri a anului",
+          "activity": "Activitate",
+          "liberatoire": "Versement libératoire (plătiți impozitul pe venit odată cu contribuțiile)"
+        },
+        "options": {
+          "activity": {
+            "sales": "Vânzare de bunuri, mâncare servită pe loc, cazare",
+            "services": "Servicii comerciale și meșteșugărești (BIC)",
+            "liberal": "Profesii liberale (BNC, regimul general)",
+            "cipav": "Profesii liberale reglementate (CIPAV)"
+          }
+        },
+        "lines": {
+          "social": "Contribuții sociale",
+          "liberatoire": "Impozit pe venit (versement libératoire)",
+          "total": "Total de plată",
+          "allowance": "Deducere forfetară pentru cheltuieli",
+          "taxableIncome": "Venit trecut în declarația de impozit"
+        },
+        "warnings": {
+          "overThreshold": "Cifra de afaceri depășește plafonul micro pentru această activitate: dacă rămâne peste plafon doi ani la rând, regimul micro încetează."
+        },
+        "how": [
+          "Contribuțiile sociale sunt cifra de afaceri × cota activității: 12,3 % pentru vânzări, 21,2 % pentru servicii comerciale și meșteșugărești, 25,6 % pentru profesiile liberale din regimul general și 23,2 % pentru cele asigurate la CIPAV.",
+          "Fără versement libératoire se scade o deducere forfetară pentru cheltuieli (71 %, 50 % sau 34 %, cel puțin 305 €), iar restul se impozitează împreună cu celelalte venituri ale gospodăriei, după baremul progresiv.",
+          "Cu versement libératoire, impozitul pe venit este de 1 %, 1,7 % sau 2,2 % din cifra de afaceri și se plătește odată cu contribuțiile. Opțiunea există doar dacă venitul impozabil al gospodăriei de acum doi ani a fost sub limita stabilită.",
+          "Plafoane pentru 2026: 203.100 € pentru vânzări și cazare, 83.600 € pentru servicii. Mica contribuție pentru formare profesională (CFP) și eventualele taxe locale nu sunt incluse."
+        ]
+      },
+      "pt-simplificado": {
+        "name": "Calculator pentru regimul simplificat portughez",
+        "title": "Calculator regime simplificado 2026 (Portugalia): venit impozabil",
+        "description": "Calculați venitul impozabil în regime simplificado din Portugalia pentru categoria B: coeficienții 0,15, 0,75 și 0,35, reducerea pentru început de activitate și limita de 200.000 €.",
+        "lead": "În regimul simplificat din Portugalia, persoanele fizice care lucrează pe cont propriu sunt impozitate pe o parte fixă din venituri. Introduceți veniturile și activitatea ca să vedeți venitul care intră în declarația IRS.",
+        "fields": {
+          "revenue": "Veniturile anului",
+          "activity": "Activitate",
+          "start": "Anul de activitate"
+        },
+        "options": {
+          "activity": {
+            "sales": "Vânzare de bunuri, restaurante și hoteluri (0,15)",
+            "professions": "Profesii din tabelul de la art. 151 (0,75)",
+            "services": "Alte servicii (0,35)"
+          },
+          "start": {
+            "none": "Al treilea an sau mai târziu",
+            "first": "Primul an (coeficient −50 %)",
+            "second": "Al doilea an (coeficient −25 %)"
+          }
+        },
+        "lines": {
+          "taxableIncome": "Venit impozabil (categoria B)"
+        },
+        "warnings": {
+          "overThreshold": "Venituri de peste 200.000 €: regimul simplificat este gândit pentru venituri de până la această sumă, iar depășirea ei vă poate muta la contabilitate organizată. Verificați art. 28 din codul IRS."
+        },
+        "how": [
+          "Venitul impozabil este veniturile × coeficientul activității (CIRS art. 31): 0,15 pentru vânzări și ospitalitate, 0,75 pentru profesiile din tabelul de la art. 151, 0,35 pentru alte servicii.",
+          "În primul și al doilea an de activitate, coeficienții 0,75 și 0,35 se reduc cu 50 % și 25 %, dacă în acei ani nu aveți venituri din salarii sau pensii și nu ați încetat o activitate cu mai puțin de cinci ani în urmă.",
+          "La coeficienții 0,75 și 0,35, 15 % din venituri trebuie acoperite de cheltuieli sau deduceri pe portalul e-fatura; orice diferență se adaugă la venitul impozabil. Acest calculator presupune că nu există diferență.",
+          "Venitul se impozitează apoi după baremul progresiv IRS, împreună cu celelalte venituri ale gospodăriei. Acest calculator nu face și acest calcul."
+        ]
+      },
+      "pl-ryczalt": {
+        "name": "Calculator ryczałt polonez",
+        "title": "Calculator ryczałt 2026 (Polonia): impozit forfetar și asigurare de sănătate",
+        "description": "Calculați ryczałt od przychodów ewidencjonowanych din Polonia pentru 2026: cota pe activitate, tranșa contribuției de sănătate și deducerea de 50 % a acesteia, contribuțiile sociale și limita.",
+        "lead": "Impozitul forfetar al Poloniei pe veniturile înregistrate: o cotă fixă aplicată veniturilor, fără deducerea costurilor. Introduceți veniturile anuale și cota activității ca să vedeți impozitul și contribuția de sănătate pentru 2026.",
+        "fields": {
+          "revenue": "Veniturile anului",
+          "rate": "Cota pentru activitatea dumneavoastră",
+          "social": "Contribuții sociale plătite (ZUS)"
+        },
+        "options": {
+          "rate": {
+            "2": "2 % – vânzarea produselor agricole proprii",
+            "3": "3 % – comerț, restaurante (cu excepția alcoolului)",
+            "10": "10 % – vânzarea de drepturi asupra imobilelor",
+            "12": "12 % – servicii IT",
+            "14": "14 % – servicii medicale, arhitectură, inginerie",
+            "15": "15 % – unele servicii, de ex. publicitate, studii de piață",
+            "17": "17 % – unele profesii libere",
+            "8_5": "8,5 % (12,5 % peste 100.000 PLN) – închirieri și alte servicii",
+            "5_5": "5,5 % – producție și construcții"
+          }
+        },
+        "lines": {
+          "health": "Contribuția de sănătate pe an",
+          "taxBase": "Venituri după deduceri",
+          "tax": "Impozit forfetar"
+        },
+        "warnings": {
+          "overLimit": "Venituri peste limită (2.000.000 €): ryczałt nu este disponibil anul viitor."
+        },
+        "how": [
+          "Impozitul este veniturile × cota activității. Costurile nu se deduc, dar se deduc contribuțiile sociale plătite la ZUS și 50 % din contribuția de sănătate plătită.",
+          "Contribuția de sănătate în 2026 este o sumă lunară fixă în funcție de veniturile anuale: 498,35 PLN până la 60.000 PLN, 830,58 PLN până la 300.000 PLN și 1.495,04 PLN peste. Calculatorul socotește 12 luni.",
+          "La cota de 8,5 %, veniturile de peste 100.000 PLN pe an se impozitează cu 12,5 %; calculatorul împarte asta proporțional pe baza rămasă după deduceri.",
+          "Ryczałt este disponibil dacă veniturile din anul anterior au fost de cel mult 2.000.000 € (8.517.200 PLN pentru 2026). Cota se stabilește după codul PKWiU al fiecărei activități; verificați-l pe al dumneavoastră înainte să vă bazați pe rezultat."
+        ]
+      },
+      "hu-kata": {
+        "name": "Calculator KATA maghiar",
+        "title": "Calculator KATA 2026 (Ungaria): impozit fix și taxa de 40 % peste limită",
+        "description": "Calculați impozitul fix KATA din Ungaria pentru 2026: 50.000 HUF pe lună, limita anuală de 18 milioane HUF proporțional cu lunile și taxa de 40 % pe veniturile care o depășesc.",
+        "lead": "Impozitul fix al Ungariei pentru micii întreprinzători individuali: o sumă lunară fixă acoperă impozitul pe venit și contribuțiile. Introduceți veniturile și lunile în KATA ca să vedeți cât plătiți în 2026.",
+        "fields": {
+          "revenue": "Venituri în cursul anului",
+          "months": "Luni în KATA"
+        },
+        "lines": {
+          "flat": "Impozit fix",
+          "cap": "Limita de venituri pentru aceste luni",
+          "special": "Taxă pe veniturile peste limită",
+          "total": "Total pe an"
+        },
+        "warnings": {
+          "overCap": "Venituri peste limită: pentru diferență se datorează o taxă de 40 %, până la 25 februarie anul următor."
+        },
+        "how": [
+          "Impozitul fix este de 50.000 HUF pentru fiecare lună începută în KATA. Lunile petrecute integral în concediu medical, cu indemnizații pentru creșterea copilului sau cu activitatea suspendată sunt scutite, dacă nu au venituri.",
+          "Limita anuală de venituri este de 18 milioane HUF sau de 1,5 milioane HUF pentru fiecare lună în KATA, dacă perioada a fost mai scurtă de un an întreg. Veniturile care o depășesc se impozitează cu 40 %.",
+          "Doar întreprinzătorii individuali cu normă întreagă pot folosi KATA și doar pentru vânzări către persoane fizice: un venit de la o firmă sau de la alt plătitor încheie KATA din ziua dinaintea încasării.",
+          "După 30 noiembrie 2026 nimeni nu mai poate intra în regim. Din 2027 îl înlocuiește o lege nouă, iar cei aflați deja în KATA pot rămâne; verificați noile reguli înainte să faceți planuri pentru 2027."
+        ]
+      },
+      "ro-micro": {
+        "name": "Calculator impozit pe veniturile microîntreprinderilor",
+        "title": "Calculator impozit microîntreprindere 2026 (România): cota de 1 %",
+        "description": "Calculați impozitul pe veniturile microîntreprinderilor pentru 2026: o singură cotă de 1 % din cifra de afaceri, pentru firmele cu o cifră de afaceri de până la 100.000 €.",
+        "lead": "Microîntreprinderile din România plătesc impozit pe venituri în loc de impozit pe profit. Din 2026 există o singură cotă, de 1 %. Introduceți cifra de afaceri a anului ca să vedeți impozitul.",
+        "fields": {
+          "revenue": "Cifra de afaceri a anului"
+        },
+        "lines": {
+          "tax": "Impozit pe veniturile microîntreprinderilor"
+        },
+        "how": [
+          "Impozitul este de 1 % din veniturile impozabile ale anului și se plătește trimestrial.",
+          "O firmă poate aplica regimul dacă veniturile din anul anterior au fost de cel mult 100.000 €, la cursul BNR de la sfârșitul acelui an, și dacă îndeplinește celelalte condiții (cel puțin un salariat, participațiile asociaților în alte microîntreprinderi).",
+          "Dacă veniturile depășesc 100.000 € în cursul anului, firma trece la impozitul pe profit începând cu acel trimestru.",
+          "Dividendele plătite asociaților se impozitează separat și nu fac parte din acest calcul."
+        ]
+      },
+      "at-basispauschalierung": {
+        "name": "Calculator pentru cheltuieli forfetare în Austria",
+        "title": "Calculator Basispauschalierung 2026 (Austria): cheltuieli de 15 % sau 6 %",
+        "description": "Calculați profitul cu Basispauschalierung din Austria pentru 2026: cheltuieli forfetare de 15 % (maximum 63.000 €) sau 6 % (maximum 25.200 €), costurile deduse în plus și limita de 420.000 €.",
+        "lead": "Austria permite firmelor mici să deducă drept cheltuieli o parte fixă din cifra de afaceri, în loc să înregistreze fiecare cost. Introduceți cifra de afaceri și activitatea ca să vedeți profitul care intră în declarația de impozit pe venit pentru 2026.",
+        "fields": {
+          "revenue": "Cifra de afaceri a anului (fără TVA)",
+          "activity": "Activitate",
+          "goods": "Mărfuri, materiale și salarii",
+          "social": "Asigurări sociale plătite (SVS)"
+        },
+        "options": {
+          "activity": {
+            "general": "Majoritatea afacerilor (15 %, cel mult 63.000 €)",
+            "reduced": "Consultanță, scris, prelegeri, predare (6 %, cel mult 25.200 €)"
+          }
+        },
+        "lines": {
+          "flat": "Cheltuieli forfetare",
+          "profit": "Profit"
+        },
+        "warnings": {
+          "overLimit": "Cifră de afaceri de peste 420.000 €: regimul forfetar nu este disponibil dacă aceasta a fost cifra de afaceri din anul anterior."
+        },
+        "how": [
+          "Cheltuielile forfetare sunt de 15 % din cifra de afaceri, cel mult 63.000 €. Pentru consultanță, scris, prelegeri, activitate științifică, predare și activități similare, precum și pentru administratorii care sunt și asociați, sunt de 6 %, cel mult 25.200 €.",
+          "Achizițiile de mărfuri și materiale, salariile și asigurările sociale se deduc pe lângă suma forfetară; toate celelalte costuri sunt acoperite de ea.",
+          "Regimul forfetar este disponibil dacă cifra de afaceri din anul anterior a fost de cel mult 420.000 €. După ce îl părăsiți, nu vă mai puteți întoarce timp de cinci ani.",
+          "Profitul se impozitează apoi după baremul progresiv al impozitului pe venit; deducerea pentru profit și alte deduceri nu sunt incluse aici."
+        ]
+      },
+      "gb-trading-allowance": {
+        "name": "Calculator trading allowance (Regatul Unit)",
+        "title": "Trading allowance 2026/27 (Regatul Unit): 1.000 £ sau cheltuieli reale",
+        "description": "Verificați dacă trading allowance de 1.000 £ din Regatul Unit sau cheltuielile reale vă dau profitul impozabil mai mic și dacă trebuie să declarați deloc veniturile mici din activitate.",
+        "lead": "În Regatul Unit, primele 1.000 £ de venit din activitate pe an sunt scutite de impozit. Peste această sumă scădeți fie 1.000 £, fie cheltuielile reale. Introduceți veniturile și cheltuielile ca să vedeți ce variantă e mai bună.",
+        "fields": {
+          "revenue": "Venit brut din activitate în anul fiscal",
+          "expenses": "Cheltuieli deductibile"
+        },
+        "lines": {
+          "withAllowance": "Profit cu deducerea de 1.000 £",
+          "withExpenses": "Profit cu cheltuielile reale",
+          "best": "Profitul impozabil mai mic"
+        },
+        "warnings": {
+          "noReport": "Venit de cel mult 1.000 £: nu trebuie să anunțați HMRC și nici să depuneți declarație pentru el.",
+          "useAllowance": "Trading allowance dă profitul mai mic.",
+          "useExpenses": "Cheltuielile reale dau profitul mai mic."
+        },
+        "how": [
+          "Venitul brut din activitate de până la 1.000 £ pe an fiscal (6 aprilie – 5 aprilie) nu trebuie declarat și nu se impozitează.",
+          "Peste 1.000 £ vă înregistrați pentru Self Assessment și alegeți: scădeți deducerea de 1.000 £ sau cheltuielile deductibile reale, nu pe amândouă.",
+          "Dacă cheltuielile sunt mai mari decât veniturile, cheltuielile reale pot da o pierdere de compensat; deducerea forfetară nu poate.",
+          "Deducerea nu se poate folosi pentru veniturile de la propria firmă sau societate de persoane, nici de la angajatorul dumneavoastră sau al soțului ori soției. Income Tax și National Insurance pe profit nu se calculează aici."
+        ]
+      }
+    }
   }
 }

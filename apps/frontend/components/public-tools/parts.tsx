@@ -24,7 +24,8 @@ export function ToolHeader({
   name,
   title,
   lead,
-  icon: Icon
+  icon: Icon,
+  badge
 }: {
   hubHref: string;
   hubLabel: string;
@@ -32,6 +33,8 @@ export function ToolHeader({
   title: string;
   lead: React.ReactNode;
   icon: LucideIcon;
+  /** Which country's rules the page is about (CountryBadge), above the heading. */
+  badge?: React.ReactNode;
 }) {
   return (
     <>
@@ -48,6 +51,7 @@ export function ToolHeader({
           <Icon className="h-6 w-6" aria-hidden="true" />
         </span>
         <div className="min-w-0">
+          {badge}
           <h1 className="max-w-3xl text-2xl font-extrabold tracking-tight sm:text-4xl">{title}</h1>
           <p className="mt-2 max-w-2xl text-muted-foreground sm:mt-3 sm:text-lg">{lead}</p>
         </div>
@@ -238,6 +242,29 @@ export function HowList({ title, items, link }: { title: string; items: string[]
  * `skAlternative` is a page about the same thing under Slovak rules: then
  * the notice says so and links there as well.
  */
+/**
+ * Shown in a language a guide is not written in, when the guide is not about
+ * Czech rules (CzOnlyNotice says that). The page is noindex there (see
+ * toolPageMetadata) and points to the English version instead of showing an
+ * English text under another language's URL.
+ */
+export async function GuideLanguageNotice({ name, path }: { name: string; path: string }) {
+  const t = await getTranslations('tools.common');
+  return (
+    <section className="container max-w-2xl py-16">
+      <div className="rounded-2xl border border-border bg-card p-6">
+        <h1 className="text-2xl font-extrabold tracking-tight">{t('langOnlyTitle')}</h1>
+        <p className="mt-3 text-muted-foreground">{t('langOnlyText', { name })}</p>
+        <div className="mt-6">
+          <Link href={path} locale="en" hrefLang="en" className={buttonClass.primary}>
+            {t('langOnlyEn')}
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export async function CzOnlyNotice({ name, path, skAlternative }: { name: string; path: string; skAlternative?: { href: string; name: string } }) {
   const t = await getTranslations('tools.common');
   return (

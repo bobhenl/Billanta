@@ -88,7 +88,7 @@ const FEATURES: { key: FeatureKey; icon: Icon }[] = [
 // No separate "how it works" steps: the hero slides already tell the
 // dictate → send → paid story, and the steps only repeated the features.
 
-const FAQ_KEYS = ['free', 'slovakia', 'isdoc', 'ares', 'voice', 'data'] as const;
+const FAQ_KEYS = ['free', 'slovakia', 'countries', 'isdoc', 'ares', 'voice', 'data'] as const;
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

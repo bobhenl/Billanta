@@ -184,6 +184,13 @@ const NAMES: Readonly<Record<string, CountrySampleNames>> = {
     person: p('이준호', '월드컵로25길 9', '서울특별시 마포구', '04003'),
     localAccount: 'Bank 000, account 000-000000-00-000',
   },
+  SG: {
+    company: p('Lionsgate Pixel Pte. Ltd.', '#08-12, 21 Tanjong Pagar Road', 'Singapore', '088444'),
+    freelancer: p('Tan Hui Min', '#05-31, Blk 214 Bishan Street 23', 'Singapore', '570214'),
+    customers: [p('Kampong Glam Coffee Works Pte. Ltd.', '15 Arab Street', 'Singapore', '199720'), p('Sentosa Cove Sailing Pte. Ltd.', '#01-07, 31 Ocean Way', 'Singapore', '098375'), p('Jurong Print Studio Pte. Ltd.', '#03-15, 9 Kian Teck Road', 'Singapore', '628773')],
+    person: p('Lim Wei Jie', '#11-204, Blk 588 Ang Mo Kio Avenue 3', 'Singapore', '560588'),
+    localAccount: 'Bank code 0000, branch 000, account 000-000000-0',
+  },
   US: {
     company: p('Maple Ridge Studio LLC', '1420 Pine Street', 'Portland, OR', '97205'),
     freelancer: p('Emily Carter', '86 Willow Avenue', 'Austin, TX', '78704'),

@@ -12,6 +12,8 @@ import { BRAND_MARK_PNG_BASE64 } from './brand-mark.js';
 import { isSealed } from './vault/confidential.js';
 import { fillTemplate } from './fill-template.js';
 import type { SealedQrInvoicePlan, SealedSpaydParams } from './vault-payments.js';
+import { embedHybridInvoiceXml, hybridPdfOptions, type HybridInvoiceAttachment } from './factur-x.js';
+import type { SwissQrSlipTexts } from './swiss-qr-bill.js';
 
 /** Joins two label sets for a bilingual PDF; the renderer splits on it where space is tight. */
 export const BILINGUAL_SEPARATOR = ' / ';
@@ -110,6 +112,18 @@ export interface InvoicePdfModel {
    * still has it, so a placeholder 0 never prints as the amount.
    */
   sealedAmounts?: SealedPdfAmounts;
+  /** The Swiss QR-bill (payment part with receipt) at the foot of the last page; CH and LI companies only. */
+  swissQrBill?: InvoicePdfSwissQrBill | null;
+}
+
+/**
+ * The slip texts (`swissQrSlipTexts`) plus the Swiss QR Code as a module
+ * matrix, row by row, "1" = dark. The matrix is drawn as vectors, which the
+ * guidelines ask for (chapter 6.4), and stays plain JSON for the browser.
+ */
+export interface InvoicePdfSwissQrBill extends Omit<SwissQrSlipTexts, 'amount'> {
+  amount: string;
+  qr: { size: number; modules: string };
 }
 
 /** JSON-safe payment-code inputs without the amount, which only the browser knows. */
@@ -402,16 +416,25 @@ export function spellOutSaraAm(s: string): string {
  * Draws the invoice. Refuses a model that still holds an envelope: the
  * ciphertext must never end up printed as if it were the text.
  */
-export async function renderInvoicePdf(PDFDocument: PdfDocumentClass, model: InvoicePdfModel, fonts: PdfFonts | null): Promise<Uint8Array> {
+export async function renderInvoicePdf(
+  PDFDocument: PdfDocumentClass,
+  model: InvoicePdfModel,
+  fonts: PdfFonts | null,
+  hybrid?: HybridInvoiceAttachment,
+): Promise<Uint8Array> {
   if ([...sealableModelTexts(model), ...customerTexts(model)].some(holdsEnvelope)) throw new Error('confidential_content');
   if (model.sealedAmounts) throw new Error('confidential_content');
+  // PDF/A embeds every font; the built-in Helvetica is not embedded.
+  if (hybrid && !fonts) throw new Error('hybrid_pdf_needs_fonts');
   const { doc, finished, regular, bold } = startPdfDoc(
     PDFDocument,
     {
       size: 'A4',
       margin: 50,
       bufferPages: true,
-      info: { Title: model.info.title, ...(model.info.creator ? { Creator: model.info.creator } : {}) },
+      ...(hybrid
+        ? hybridPdfOptions(model.info)
+        : { info: { Title: model.info.title, ...(model.info.creator ? { Creator: model.info.creator } : {}) } }),
     },
     fonts,
   );
@@ -427,8 +450,15 @@ export async function renderInvoicePdf(PDFDocument: PdfDocumentClass, model: Inv
   const totalsTop = renderTotals(doc, f, model);
   renderPaymentBlock(doc, f, model.payment, totalsTop);
   renderFooterNotes(doc, f, model, fill);
-  if (model.credit) drawBrandCredit(doc, model.credit, regular);
+  let slipPage: number | null = null;
+  if (model.swissQrBill) {
+    if (doc.y > doc.page.height - SLIP_HEIGHT - 34) doc.addPage();
+    slipPage = doc.bufferedPageRange().start + doc.bufferedPageRange().count - 1;
+    drawSwissQrBill(doc, model.swissQrBill);
+  }
+  if (model.credit) drawBrandCredit(doc, model.credit, regular, slipPage);
   if (model.watermark) drawWatermark(doc, model.watermark, regular);
+  if (hybrid) embedHybridInvoiceXml(doc, hybrid);
 
   doc.end();
   return finished;
@@ -696,9 +726,10 @@ function renderFooterNotes(doc: Doc, f: Fonts, m: InvoicePdfModel, fill: (text: 
 /**
  * One small grey line at the very bottom of every page, the way Fakturoid
  * and iDoklad sign their PDFs. Drawn inside the bottom margin, so the margin
- * is lifted for the moment or pdfkit would start a new page.
+ * is lifted for the moment or pdfkit would start a new page. On the page
+ * with a Swiss QR-bill it sits above the slip, which may carry no advertising.
  */
-function drawBrandCredit(doc: Doc, credit: { text: string; url: string }, font: string): void {
+function drawBrandCredit(doc: Doc, credit: { text: string; url: string }, font: string, slipPage: number | null = null): void {
   const range = doc.bufferedPageRange();
   for (let i = range.start; i < range.start + range.count; i++) {
     doc.switchToPage(i);
@@ -709,9 +740,10 @@ function drawBrandCredit(doc: Doc, credit: { text: string; url: string }, font: 
     const mark = 11;
     const width = Math.ceil(doc.widthOfString(credit.text)) + 1;
     const left = 50 + (495 - (mark + 5 + width)) / 2;
-    doc.image(BRAND_MARK, left, doc.page.height - 31, { width: mark, height: mark });
+    const base = i === slipPage ? doc.page.height - SLIP_HEIGHT + 2 : doc.page.height;
+    doc.image(BRAND_MARK, left, base - 31, { width: mark, height: mark });
     // pdfkit needs an explicit width to size the link annotation.
-    doc.fillColor('#4b5563').text(credit.text, left + mark + 5, doc.page.height - 28.5, { width, link: credit.url, lineBreak: false });
+    doc.fillColor('#4b5563').text(credit.text, left + mark + 5, base - 28.5, { width, link: credit.url, lineBreak: false });
     doc.page.margins.bottom = bottom;
   }
   doc.fillColor('black');
@@ -746,4 +778,147 @@ function drawWatermark(doc: Doc, mark: { stamp: string; footer: string }, font: 
     doc.page.margins.bottom = bottom;
   }
   doc.fillColor('black');
+}
+
+// Swiss QR-bill layout, SIX Swiss Implementation Guidelines for the QR-bill
+// v2.4, chapter 3: receipt 62 × 105 mm on the left, payment part 148 × 105 mm,
+// together the full A4 width at the foot of the page; 5 mm margins, the
+// QR code 46 × 46 mm, Helvetica in black only (DejaVu is not allowed).
+const MM = 72 / 25.4;
+const SLIP_HEIGHT = 105 * MM;
+const RECEIPT_WIDTH = 62 * MM;
+const SLIP_FONT = 'Helvetica';
+const SLIP_BOLD = 'Helvetica-Bold';
+
+function drawSwissQrBill(doc: Doc, bill: InvoicePdfSwissQrBill): void {
+  const top = doc.page.height - SLIP_HEIGHT;
+  const bottom = doc.page.margins.bottom;
+  doc.page.margins.bottom = 0;
+  doc.save();
+  doc.fillColor('black').strokeColor('black');
+
+  // Chapter 3.7: in a PDF the parts are marked by lines with scissors, or the
+  // instruction to separate above the line, outside the payment part.
+  doc.lineWidth(0.5);
+  doc.moveTo(0, top).lineTo(doc.page.width, top).stroke();
+  doc.moveTo(RECEIPT_WIDTH, top).lineTo(RECEIPT_WIDTH, doc.page.height).stroke();
+  drawScissors(doc, 8 * MM, top, 0);
+  drawScissors(doc, RECEIPT_WIDTH, top + 8 * MM, 90);
+  doc.font(SLIP_FONT).fontSize(7).fillColor('black');
+  doc.text(bill.labels.separate, RECEIPT_WIDTH, top - 10, { width: doc.page.width - RECEIPT_WIDTH, align: 'center', lineBreak: false });
+
+  const margin = 5 * MM;
+  // Receipt (chapter 3.6): 11 pt title, 6 pt headings, 8 pt values.
+  const rw = RECEIPT_WIDTH - 2 * margin;
+  doc.font(SLIP_BOLD).fontSize(11).text(bill.labels.receipt, margin, top + margin, { width: rw, lineBreak: false });
+  let y = top + 12 * MM;
+  const item = (x: number, width: number, heading: string, values: string[], sizes: [number, number], gap: number) => {
+    doc.font(SLIP_BOLD).fontSize(sizes[0]).text(heading, x, y, { width });
+    doc.font(SLIP_FONT).fontSize(sizes[1]);
+    for (const value of values) doc.text(value, x, doc.y, { width });
+    y = doc.y + gap;
+  };
+  const receipt: [number, number] = [6, 8];
+  item(margin, rw, bill.labels.account, [bill.account, ...bill.creditor], receipt, 6);
+  if (bill.reference) item(margin, rw, bill.labels.reference, [bill.reference], receipt, 6);
+  if (bill.debtor) item(margin, rw, bill.labels.payableBy, bill.debtor, receipt, 6);
+  else {
+    item(margin, rw, bill.labels.payableByBlank, [], receipt, 0);
+    drawCornerBox(doc, margin, y + 1, 52 * MM, 20 * MM);
+  }
+  drawAmount(doc, bill, margin, top + 68 * MM, 12 * MM, receipt);
+  doc.font(SLIP_BOLD).fontSize(6).text(bill.labels.acceptancePoint, margin, top + 82 * MM, { width: rw, align: 'right', lineBreak: false });
+
+  // Payment part (chapter 3.5): 11 pt title, 8 pt headings, 10 pt values.
+  const px = RECEIPT_WIDTH + margin;
+  doc.font(SLIP_BOLD).fontSize(11).text(bill.labels.paymentPart, px, top + margin, { width: 46 * MM, lineBreak: false });
+  drawSwissQrCode(doc, bill.qr, px, top + 17 * MM);
+  drawAmount(doc, bill, px, top + 68 * MM, 14 * MM, [8, 10]);
+  const ix = RECEIPT_WIDTH + 56 * MM;
+  const iw = 148 * MM - 56 * MM - margin;
+  const payment: [number, number] = [8, 10];
+  y = top + margin;
+  item(ix, iw, bill.labels.account, [bill.account, ...bill.creditor], payment, 7);
+  if (bill.reference) item(ix, iw, bill.labels.reference, [bill.reference], payment, 7);
+  if (bill.message) item(ix, iw, bill.labels.additionalInformation, [bill.message], payment, 7);
+  if (bill.debtor) item(ix, iw, bill.labels.payableBy, bill.debtor, payment, 7);
+  else {
+    item(ix, iw, bill.labels.payableByBlank, [], payment, 0);
+    drawCornerBox(doc, ix, y + 2, 65 * MM, 25 * MM);
+  }
+
+  doc.restore();
+  doc.page.margins.bottom = bottom;
+  doc.fillColor('black');
+}
+
+/** Currency and amount side by side, headings above the values. */
+function drawAmount(doc: Doc, bill: InvoicePdfSwissQrBill, x: number, y: number, amountX: number, sizes: [number, number]): void {
+  doc.font(SLIP_BOLD).fontSize(sizes[0]);
+  doc.text(bill.labels.currency, x, y, { lineBreak: false });
+  doc.text(bill.labels.amount, x + amountX, y, { lineBreak: false });
+  const valueY = y + sizes[0] + 3;
+  doc.font(SLIP_FONT).fontSize(sizes[1]);
+  doc.text(bill.currency, x, valueY, { lineBreak: false });
+  doc.text(bill.amount, x + amountX, valueY, { lineBreak: false });
+}
+
+/** A blank field for the payer's name and address, marked by its corners (0.75 pt). */
+function drawCornerBox(doc: Doc, x: number, y: number, w: number, h: number): void {
+  const c = 3 * MM;
+  doc.save().lineWidth(0.75).strokeColor('black');
+  doc.moveTo(x, y + c).lineTo(x, y).lineTo(x + c, y);
+  doc.moveTo(x + w - c, y).lineTo(x + w, y).lineTo(x + w, y + c);
+  doc.moveTo(x + w, y + h - c).lineTo(x + w, y + h).lineTo(x + w - c, y + h);
+  doc.moveTo(x + c, y + h).lineTo(x, y + h).lineTo(x, y + h - c);
+  doc.stroke().restore();
+}
+
+/**
+ * The Swiss QR Code at 46 × 46 mm (chapter 6.4), dark modules merged into
+ * runs per row, with the Swiss cross of 7 × 7 mm in the middle: a white
+ * square, black inside it and a white cross in the proportions of the
+ * federal coat of arms (arms 6 wide and 7 long on a grid of 32).
+ */
+function drawSwissQrCode(doc: Doc, qr: { size: number; modules: string }, x: number, y: number): void {
+  const side = 46 * MM;
+  const cell = side / qr.size;
+  for (let row = 0; row < qr.size; row++) {
+    let col = 0;
+    while (col < qr.size) {
+      if (qr.modules[row * qr.size + col] !== '1') {
+        col++;
+        continue;
+      }
+      const start = col;
+      while (col < qr.size && qr.modules[row * qr.size + col] === '1') col++;
+      // A hair of overlap so a viewer's anti-aliasing leaves no seams between rows.
+      doc.rect(x + start * cell, y + row * cell, (col - start) * cell, cell + 0.05);
+    }
+  }
+  doc.fill('black');
+  const cross = 7 * MM;
+  const cx = x + side / 2;
+  const cy = y + side / 2;
+  doc.rect(cx - cross / 2, cy - cross / 2, cross, cross).fill('white');
+  const inner = cross * (18.4 / 19.1);
+  doc.rect(cx - inner / 2, cy - inner / 2, inner, inner).fill('black');
+  const arm = (inner * 6) / 32;
+  const span = (inner * 20) / 32;
+  doc.rect(cx - arm / 2, cy - span / 2, arm, span).fill('white');
+  doc.rect(cx - span / 2, cy - arm / 2, span, arm).fill('white');
+  doc.fillColor('black');
+}
+
+/** A small vector scissors over a separation line, centred on (x, y), blades along the line. */
+function drawScissors(doc: Doc, x: number, y: number, angle: number): void {
+  doc.save();
+  doc.translate(x, y).rotate(angle);
+  doc.rect(-2.8 * MM, -1.8 * MM, 5.6 * MM, 3.6 * MM).fill('white');
+  doc.lineWidth(0.6).strokeColor('black');
+  doc.circle(-1.8 * MM, -0.9 * MM, 0.7 * MM).stroke();
+  doc.circle(-1.8 * MM, 0.9 * MM, 0.7 * MM).stroke();
+  doc.moveTo(-1.2 * MM, -0.5 * MM).lineTo(2.5 * MM, 0.6 * MM).stroke();
+  doc.moveTo(-1.2 * MM, 0.5 * MM).lineTo(2.5 * MM, -0.6 * MM).stroke();
+  doc.restore();
 }

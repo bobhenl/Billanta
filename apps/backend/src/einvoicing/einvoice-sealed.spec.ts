@@ -44,7 +44,7 @@ function setup(lines: { description: string }[], buyer: object = contact) {
   const checkUbl = vi.spyOn(invoices, "checkInvoiceUbl").mockResolvedValue({ issues: [{ rule: "BR-01", field: "document", code: "x", severity: "error" }] });
   const provider = { key: "fake", sendDocument: vi.fn() };
   const service = new EInvoicingService(provider as never, {} as never, invoices, {} as never);
-  const db = fakeDb([[participant], [invoice], [buyer], lines]);
+  const db = fakeDb([[{ country: "SK", dic: "2021111111" }], [participant], [invoice], [buyer], lines]);
   return { service, db, checkUbl, provider };
 }
 

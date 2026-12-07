@@ -24,6 +24,7 @@ import { CompanyLookup, fetchPublicCompanyHits } from '@/components/company-look
 import type { CompanyHit } from '@/lib/company-lookup';
 import { forgetGuestInvoices, nextGuestNumber, readGuestInvoices, rememberGuestInvoice, type GuestInvoiceBody } from '@/lib/guest-invoices';
 import { intlLocale } from '@/i18n/locales';
+import { readPublicCountry, writePublicCountry } from '@/lib/public-country';
 import { countryPack, defaultCountryFor, homeCurrencyForCountry, isLegacyCountry, localized, sampleTaxId, standardVatRate, taxIdFields, vatRatesOn } from '@faktur/cz-compliance';
 import { useOpenCountries } from '@/lib/use-open-countries';
 
@@ -191,9 +192,14 @@ export function GuestInvoiceForm({ dictate = false }: { dictate?: boolean }) {
   // The language's own country first once the list is in (an English visitor gets the British form), unless the visitor chose.
   useEffect(() => {
     if (countryTouched.current || !packCountries.length) return;
-    // `?country=GB` from a country's sample invoice wins over the language, if that country is open.
+    // `?country=GB` from a country's sample invoice wins over the language, if that country is open,
+    // and so does a country the visitor picked before here or on /pricing.
+    const offered = ['CZ', 'SK', ...packCountries];
     const asked = new URLSearchParams(window.location.search).get('country')?.toUpperCase();
-    changeCountry(asked && packCountries.includes(asked) ? asked : defaultCountryFor(locale, ['CZ', 'SK', ...packCountries]));
+    const saved = readPublicCountry();
+    changeCountry(
+      asked && packCountries.includes(asked) ? asked : saved && offered.includes(saved) ? saved : defaultCountryFor(locale, offered)
+    );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [packCountries]);
   // The setup cards follow what the country has, not its code: without a national VAT / GST the VAT question goes.
@@ -420,6 +426,7 @@ export function GuestInvoiceForm({ dictate = false }: { dictate?: boolean }) {
               onClick={() => {
                 countryTouched.current = true;
                 changeCountry(c);
+                writePublicCountry(c);
               }}
               aria-pressed={sellerCountry === c}
               className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
@@ -725,6 +732,7 @@ export function GuestInvoiceForm({ dictate = false }: { dictate?: boolean }) {
                   onChange={(e) => {
                     countryTouched.current = true;
                     changeCountry(e.target.value);
+                    writePublicCountry(e.target.value);
                   }}
                 >
                   {['CZ', 'SK', ...packCountries].map((c) => (

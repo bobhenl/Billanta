@@ -76,8 +76,8 @@
       "teamRoles": "Teamrollen"
     },
     "hero": {
-      "title": "Facturatie voor Tsjechische en Slowaakse bedrijven, zonder papierwerk",
-      "subtitle": "Maak facturen met je stem via Telegram of WhatsApp, exporteer ze naar ISDOC en wees er zeker van dat alles klopt met ARES en de geldende regels.",
+      "title": "Online factureren dat ook de betalingen in de gaten houdt",
+      "subtitle": "Een factuur in een minuut, ook met je stem. Betalingen van de bank worden er vanzelf aan gekoppeld.",
       "cta": "Maak een gratis account",
       "note": "Geen creditcard nodig. Of sla de registratie over: <write>vul een factuur in</write> · <voice>dicteer er een</voice>"
     },
@@ -115,8 +115,8 @@
         "description": "De hele app en je facturen werken vanaf dag één in drie talen."
       },
       "qr": {
-        "title": "Een QR-betaalcode op elke factuur",
-        "description": "Elke factuur krijgt een QR-code volgens de standaard van de Tsjechische Bankvereniging. Vul je rekeningnummer of IBAN in en je klant scant en betaalt."
+        "title": "Een betaal-QR-code op je facturen",
+        "description": "QR Platba voor Tsjechische rekeningen, PAY by square voor Slowaakse en de EPC-code voor eurorekeningen met IBAN: je klant scant en betaalt."
       },
       "bankSync": {
         "title": "Betalingen via bank en PayPal koppelen zichzelf",
@@ -127,8 +127,8 @@
         "description": "Billanta houdt onbetaalde facturen in de gaten en stuurt de klant een herinnering met de link naar de factuur en een QR-betaling."
       },
       "vat": {
-        "title": "Btw-aangifte voor EPO",
-        "description": "Uit facturen en uitgaven maken we de btw-aangifte en controleaangifte in XML voor het Tsjechische belastingportaal."
+        "title": "Btw-aangifte uit je facturen",
+        "description": "Tsjechische en Slowaakse bedrijven krijgen de btw-aangifte en de controleaangifte als XML, klaar om in te dienen. In het Verenigd Koninkrijk, Ierland, Australië, Nieuw-Zeeland, Canada en Singapore zie je het bedrag voor elk vak van je aangifte."
       },
       "expenses": {
         "title": "Bonnetjes van een foto",
@@ -266,8 +266,8 @@
       "navLabel": "Links in de voettekst"
     },
     "seo": {
-      "title": "Billanta – online facturatie voor Tsjechische en Slowaakse bedrijven",
-      "description": "Maak facturen met ISDOC-export, klantgegevens uit ARES en een QR-betaalcode. Dicteer een concept als spraakbericht via Telegram of WhatsApp. Gratis beginnen."
+      "title": "Billanta – gratis online factureren voor zzp’ers en kleine bedrijven",
+      "description": "Online factureren voor zzp’ers en kleine bedrijven. Een factuur in een minuut, ook met je stem. Bankbetalingen worden vanzelf gekoppeld en herinneringen gaan automatisch uit. Begin gratis."
     },
     "faq": {
       "title": "Veelgestelde vragen",
@@ -279,6 +279,10 @@
         "slovakia": {
           "q": "Werkt Billanta ook voor Slowakije?",
           "a": "Ja. De app is beschikbaar in het Slowaaks, zoekt klanten op in het Slowaakse RPO-register, zet een PAY by square QR-code op facturen en de abonnementen zijn in euro geprijsd. Met het Plus-abonnement maakt de app de Slowaakse btw-aangifte, controleaangifte en intracommunautaire opgave voor eDane. Er worden al UBL-e-facturen gemaakt (Peppol BIS 3.0); verzenden via het Peppol-netwerk voor de e-factuurplicht vanaf 2027 is in ontwikkeling."
+        },
+        "countries": {
+          "q": "Kan ik Billanta ook buiten Tsjechië en Slowakije gebruiken?",
+          "a": "Ja. Ook bedrijven uit Oostenrijk, Cyprus, Denemarken, Estland, Finland, Duitsland, Ierland, Letland, Litouwen, Luxemburg, Malta, Nederland, Zweden, het Verenigd Koninkrijk, de VS, Canada, Australië, Nieuw-Zeeland, Singapore en Hongkong kunnen zich aanmelden. Facturen krijgen de fiscale nummers, btw-tarieven en taal van je land (of Engels), en je ziet de belastingkalender van je land. Terugkerende facturen, herinneringen, het koppelen van bankbetalingen, het klantportaal en de API werken overal hetzelfde. Duitse bedrijven kunnen XRechnung-bestanden downloaden, en in het Verenigd Koninkrijk, Ierland, Australië, Nieuw-Zeeland, Canada en Singapore zie je de bedragen voor je aangifte. ISDOC, de Tsjechische en Slowaakse belastingformulieren en de exports voor Pohoda en Money S3 zijn alleen voor Tsjechische en Slowaakse bedrijven."
         },
         "isdoc": {
           "q": "Wat is ISDOC en waarom heb ik het nodig?",
@@ -1383,7 +1387,11 @@
       "vatId": "Btw-nummer",
       "taxIdInvalid": "Dit nummer past niet bij het formaat van het land van de klant.",
       "branch": "Hoofdkantoor of filiaal",
-      "branchHint": "Een Thaise btw-geregistreerde afnemer staat op de belastingfactuur met zijn hoofdkantoor (00000 of \"สำนักงานใหญ่\") of het vijfcijferige filiaalnummer uit zijn registratiecertificaat."
+      "branchHint": "Een Thaise btw-geregistreerde afnemer staat op de belastingfactuur met zijn hoofdkantoor (00000 of \"สำนักงานใหญ่\") of het vijfcijferige filiaalnummer uit zijn registratiecertificaat.",
+      "peppolId": "Peppol-ID van de klant",
+      "peppolHint": "Het adres van de klant op het Peppol-netwerk, bv. 0208:0403199702 voor een Belgisch of 0192:974760673 voor een Noors bedrijf. Alleen invullen als het afwijkt van het adres uit het ondernemings- of btw-nummer.",
+      "peppolFormat": "Een Peppol-ID heeft de vorm schema:nummer, bv. 0208:0403199702.",
+      "peppolChecksum": "Het nummer in deze Peppol-ID heeft een foutief controlegetal."
     },
     "detail": {
       "title": "Contactgegevens",
@@ -2173,6 +2181,7 @@
       "countryHint": "Landcode van twee letters: CZ, SK, DE…",
       "registryNoteHint": "Bedrijven in het handelsregister moeten dit op facturen vermelden. Eenmanszaken kunnen het leeg laten.",
       "ibanHint": "Rekeningnummer en bankcode zijn voldoende – IBAN is vooral nodig voor betalingen uit het buitenland.",
+      "ibanHintSwissQr": "Facturen in CHF en EUR krijgen een Zwitserse QR-factuur met deze IBAN. Met een QR-IBAN krijgt elke factuur een QR-referentie, anders een RF-referentie op basis van het factuurnummer.",
       "defaultDueDaysHint": "Hoeveel dagen na uitgifte een nieuwe factuur vervalt. Meestal 14.",
       "defaultsMoved": "Standaardinstellingen voor facturen vind je onder",
       "defaultsLink": "Instellingen › Facturen",
@@ -2700,7 +2709,8 @@
         "modes": {
           "cnb_daily": "Dagkoers van de ČNB",
           "none": "Omrekening naar {home} niet afdrukken",
-          "ecb_daily": "Dagkoers van de ECB"
+          "ecb_daily": "Dagkoers van de ECB",
+          "official": "Officiële koers ({bank})"
         },
         "cnbDailyHint": "De ČNB-koers die geldt op de datum van de belastbare levering, zoals § 38 van de Tsjechische btw-wet voor de btw vereist. Heeft de ČNB die dag geen koers gepubliceerd, dan wordt de laatste eerdere koers gebruikt. Een document met btw gebruikt altijd deze koers.",
         "noneHint": "Het document toont geen omrekening naar CZK. De ČNB-koers wordt wel opgeslagen voor je rapporten.",
@@ -2737,7 +2747,10 @@
         "hintPack": "Hoe een bedrag in vreemde valuta wordt omgerekend naar {home}. De koers wordt bij het uitreiken bij het document bewaard en verandert daarna niet meer.",
         "ecbDailyHintPack": "De ECB-referentiekoers van de dag (een kruiskoers voor valuta buiten de euro). Schrijft uw land een andere koers voor, zoals die van de centrale bank, vul die dan in het document in.",
         "nonePayerPack": "Een btw-plichtige moet de btw op de factuur in {home} vermelden (artikel 230 btw-richtlijn), dus deze optie is niet beschikbaar. Facturen gebruiken de ECB-koers.",
-        "noneHintPack": "Het document toont geen omrekening naar {home}. De ECB-koers wordt wel bewaard voor uw rapporten."
+        "noneHintPack": "Het document toont geen omrekening naar {home}. De ECB-koers wordt wel bewaard voor uw rapporten.",
+        "officialHintPack": "De koers die {bank} publiceert voor de datum van de levering, volgens de regels van uw land. Heeft {bank} geen koers voor die valuta of dag, dan wordt de ECB-kruiskoers gebruikt en staat dat op het document.",
+        "nonePayerOfficial": "Een btw-plichtige moet de btw op de factuur in {home} vermelden (artikel 230 btw-richtlijn), dus deze optie is niet beschikbaar. Facturen gebruiken de {bank}-koers.",
+        "noneHintOfficial": "Het document toont geen omrekening naar {home}. De {bank}-koers wordt wel bewaard voor uw rapporten."
       },
       "groups": {
         "items": "Regels",
@@ -4338,14 +4351,15 @@
       "no_ico": "Vul eerst het IČO (ondernemingsnummer) van het bedrijf in bij de bedrijfsinstellingen.",
       "business_ico_required": "Betaalde abonnementen en extra's zijn alleen voor bedrijven. Vul eerst een geldig IČO in bij de bedrijfsinstellingen.",
       "business_vat_id_required": "Vul eerst het EU-btw-nummer in bij de bedrijfsinstellingen.",
-      "business_country_unsupported": "Betaalde abonnementen en extra's verkopen we voorlopig alleen aan bedrijven in de EU.",
+      "business_country_unsupported": "Aan bedrijven uit dit land verkopen we nog geen betaalde abonnementen en extra’s.",
       "business_vat_id_invalid": "Het VIES-register kent dit btw-nummer niet. Controleer het bij de bedrijfsinstellingen.",
       "business_vat_check_unavailable": "We kunnen het btw-nummer nu niet in VIES controleren. Probeer het zo opnieuw.",
       "pack_not_on_plan": "Uw abonnement biedt deze bundel niet.",
       "addon_not_on_plan": "Uw abonnement biedt deze extra niet.",
       "addon_unchanged": "Het abonnement heeft dit aantal al.",
       "addon_needs_active_subscription": "Extra eenheden van een add-on kunt u pas toevoegen na de proefperiode, als het abonnement betaald wordt.",
-      "addon_payment_failed": "De kaartbetaling is mislukt, dus de add-on is niet toegevoegd. Controleer uw kaart in het abonnementsportaal."
+      "addon_payment_failed": "De kaartbetaling is mislukt, dus de add-on is niet toegevoegd. Controleer uw kaart in het abonnementsportaal.",
+      "business_tax_id_required": "Vul eerst in de bedrijfsinstellingen een geldig registratienummer of btw- / GST-nummer van uw land in."
     },
     "portalHint": "In het Stripe-portaal kun je je kaart of factuurgegevens wijzigen en facturen downloaden.",
     "sub": {
@@ -4389,8 +4403,9 @@
     "buyer": {
       "business_ico_required": "Betaalde abonnementen en extra's verkopen we aan bedrijven. Vul eerst een geldig IČO in bij de bedrijfsinstellingen.",
       "business_vat_id_required": "Betaalde abonnementen en extra's verkopen we aan bedrijven. Vul eerst het EU-btw-nummer in bij de bedrijfsinstellingen.",
-      "business_country_unsupported": "Betaalde abonnementen en extra's verkopen we voorlopig alleen aan bedrijven in de EU.",
-      "link": "Bedrijfsinstellingen openen"
+      "business_country_unsupported": "Aan bedrijven uit dit land verkopen we nog geen betaalde abonnementen en extra’s.",
+      "link": "Bedrijfsinstellingen openen",
+      "business_tax_id_required": "Betaalde abonnementen en extra's verkopen we aan bedrijven. Vul eerst in de bedrijfsinstellingen een geldig registratienummer of btw- / GST-nummer van uw land in."
     },
     "addons": {
       "title": "Bundels en extra's",
@@ -4966,11 +4981,11 @@
   },
   "about": {
     "title": "Over Billanta",
-    "lead": "Billanta is een facturatietool die is gebouwd op de open standaarden waarop Tsjechische en Slowaakse facturatie al draait – niet eromheen.",
+    "lead": "Billanta is een online facturatietool voor freelancers en kleine bedrijven. Het begon in Tsjechië en Slowakije, op de open standaarden waarop facturatie daar al draait, en staat nu ook open voor bedrijven uit 20 andere landen.",
     "whatTitle": "Wat Billanta doet",
-    "whatBody": "Billanta maakt facturen in ISDOC-formaat, haalt gegevens van de wederpartij rechtstreeks uit het ARES-handelsregister en houdt je nummering en btw-tarieven consistent, zodat je niet vastzit aan het spreadsheetsjabloon van vorige maand. Je kunt ook een spraakbericht sturen via Telegram of WhatsApp en Billanta maakt er een conceptfactuur van die je snel controleert – pas als jij bevestigt, is hij definitief.",
+    "whatBody": "Billanta maakt facturen met de btw-tarieven en fiscale nummers van je land, houdt je nummering op orde, koppelt bankbetalingen en herinnert klanten die niet hebben betaald. Je kunt een factuur ook inspreken via Telegram of WhatsApp: het spraakbericht wordt een concept, dat pas wordt uitgegeven als je het bevestigt. Tsjechische en Slowaakse bedrijven krijgen daarnaast de ISDOC-export en gegevens uit de registers ARES en RPO.",
     "whoTitle": "Voor wie het is",
-    "whoBody": "We bouwen dit voor freelancers en kleine bedrijven in Tsjechië en Slowakije – mensen die tussen klantafspraken door zelf factureren, geen financiële afdeling met eigen IT-mensen.",
+    "whoBody": "We bouwen het voor freelancers en kleine bedrijven die hun facturen zelf maken tussen klantafspraken door, niet voor een financiële afdeling met een eigen IT-team.",
     "whyTitle": "Waarom we dit hebben gebouwd",
     "whyBody": "Factureren kostte ons altijd meer tijd dan nodig – een bedrijfsnummer opzoeken in ARES, het volgende factuurnummer met de hand bijhouden, een laptop openklappen om op de terugweg van een klant één regel te factureren. We wilden iets dat dat deel overneemt en ons alleen laat beslissen over wat er echt toe doet: of de factuur klopt voordat hij de deur uitgaat.",
     "seoTitle": "Over Billanta – facturatie op basis van ISDOC, ARES en QR"
@@ -5103,58 +5118,59 @@
         "name": "Free",
         "tagline": "Om uit te proberen en voor een factuur af en toe",
         "cta": "Begin gratis",
-        "features": [
-          "10 documenten per maand inbegrepen",
-          "1 gebruiker + boekhouder",
-          "ISDOC, QR-betaling, opzoeken in het handelsregister en VIES",
-          "5 AI-credits per maand",
-          "Bewaking van de btw-drempel en belastingkalender",
-          "Urenregistratie en back-ups van je gegevens"
-        ]
+        "features": {
+          "docs": "10 documenten per maand inbegrepen",
+          "users": "1 gebruiker + boekhouder",
+          "isdoc": "ISDOC, QR-betaling, opzoeken in het handelsregister en VIES",
+          "ai": "5 AI-credits per maand",
+          "czTax": "Bewaking van de btw-drempel en belastingkalender",
+          "timeBackups": "Urenregistratie en back-ups van je gegevens",
+          "csv": "CSV-export van facturen en uitgaven"
+        }
       },
       "start": {
         "name": "Start",
         "tagline": "Voor freelancers die regelmatig factureren",
         "cta": "Kies Start",
-        "features": [
-          "Onbeperkt documenten",
-          "Betalingen via bank en PayPal automatisch gekoppeld",
-          "Automatische herinneringen",
-          "Terugkerende facturen en klantenportaal",
-          "Cijfers voor de inkomstenbelasting",
-          "Export naar Pohoda en Money S3",
-          "API en webhooks (1.000 verzoeken)",
-          "30 AI-credits per maand",
-          "Gratis toegang voor je boekhouder",
-          "Facturen zonder Billanta-voettekst"
-        ]
+        "features": {
+          "unlimited": "Onbeperkt documenten",
+          "bankPaypal": "Betalingen via bank en PayPal automatisch gekoppeld",
+          "reminders": "Automatische herinneringen",
+          "recurringPortal": "Terugkerende facturen en klantenportaal",
+          "incomeTax": "Cijfers voor de inkomstenbelasting",
+          "pohoda": "Export naar Pohoda en Money S3",
+          "api1k": "API en webhooks (1.000 verzoeken)",
+          "ai30": "30 AI-credits per maand",
+          "accountantFree": "Gratis toegang voor je boekhouder",
+          "noFooter": "Facturen zonder Billanta-voettekst"
+        }
       },
       "plus": {
         "name": "Plus",
         "tagline": "AI doet het meeste werk",
         "cta": "Kies Plus",
-        "features": [
-          "Alles uit Start",
-          "150 AI-credits per maand",
-          "Btw-aangifte, controleaangifte en intracommunautaire opgave voor CZ en SK",
-          "Kaartbetalingen op facturen",
-          "3 gebruikers + boekhouder",
-          "API en webhooks (10.000 verzoeken)",
-          "Voorrang bij support"
-        ]
+        "features": {
+          "allStart": "Alles uit Start",
+          "ai150": "150 AI-credits per maand",
+          "vatFilings": "Btw-aangifte, controleaangifte en intracommunautaire opgave voor CZ en SK",
+          "cards": "Kaartbetalingen op facturen",
+          "users3": "3 gebruikers + boekhouder",
+          "api10k": "API en webhooks (10.000 verzoeken)",
+          "priority": "Voorrang bij support"
+        }
       },
       "business": {
         "name": "Business",
         "tagline": "Voor teams en meerdere bedrijven",
         "cta": "Kies Business",
-        "features": [
-          "Alles uit Plus",
-          "Netto-inkomen verdeeld over maximaal 10 vennoten",
-          "10 gebruikers met rollen",
-          "500 AI-credits per maand",
-          "API en webhooks (50.000 verzoeken)",
-          "Voorrang bij support"
-        ]
+        "features": {
+          "allPlus": "Alles uit Plus",
+          "netIncome": "Netto-inkomen verdeeld over maximaal 10 vennoten",
+          "users10": "10 gebruikers met rollen",
+          "ai500": "500 AI-credits per maand",
+          "api50k": "API en webhooks (50.000 verzoeken)",
+          "priority": "Voorrang bij support"
+        }
       }
     },
     "limitsNote": "Met Free maak je 10 documenten per maand, creditnota's tellen niet mee. De export voor Pohoda of Money S3 probeer je één keer per maand, de btw-bestanden één keer.",
@@ -5176,7 +5192,7 @@
         "types": "Facturen, proformafacturen, creditnota's en offertes",
         "isdoc": "ISDOC, QR-betaling, opzoeken in het handelsregister en VIES",
         "currencies": "Vreemde valuta met koersen van de centrale bank",
-        "languages": "Documenten in het Tsjechisch, Slowaaks en Engels",
+        "languages": "Documenten in {count} talen",
         "recurring": "Terugkerende facturen",
         "reminders": "Herinneringen bij achterstallige betaling",
         "bank": "Bankbetalingen automatisch koppelen",
@@ -5202,7 +5218,10 @@
         "stripe": "Stripe-betalingen synchroniseren",
         "vatFilingsSk": "Btw-aangifte, controleaangifte en intracommunautaire opgave (SK)",
         "netIncome": "Netto-inkomen: vennoten in de verdeling",
-        "webhooks": "Webhooks"
+        "webhooks": "Webhooks",
+        "packCalendar": "Belastingkalender – {country}",
+        "returnSummary": "{form}-overzicht voor de aangifte",
+        "csvExport": "CSV-export van facturen en uitgaven"
       },
       "cell": {
         "docsFree": "10",
@@ -5245,7 +5264,8 @@
       "items": [
         {
           "q": "Is Billanta gratis?",
-          "a": "Ja. Het Free-abonnement heeft geen tijdslimiet en vraagt geen creditcard. Je krijgt 10 documenten per maand. Heb je er meer nodig, dan heeft Start geen documentlimiet. ISDOC, QR-betalingen en bedrijven opzoeken in het ARES-register zitten in elk abonnement."
+          "a": "Ja. Het Free-abonnement heeft geen tijdslimiet en vraagt geen creditcard. Je krijgt 10 documenten per maand. Heb je er meer nodig, dan heeft Start geen documentlimiet. ISDOC, QR-betalingen en bedrijven opzoeken in het ARES-register zitten in elk abonnement.",
+          "aOther": "Ja. Het Free-abonnement heeft geen tijdslimiet en vraagt geen creditcard. Je krijgt 10 documenten per maand. Heb je er meer nodig, dan heeft Start geen documentlimiet."
         },
         {
           "q": "Zijn de prijzen inclusief btw?",
@@ -5277,7 +5297,8 @@
         },
         {
           "q": "Kan ik gebruikers of bedrijven toevoegen zonder groter abonnement?",
-          "a": "Ja. Bij Plus en Business kost een extra gebruiker {extraUser} per maand, bij betaalde abonnementen een partner in de verdeling van het netto-inkomen {extraPartner}, en bij elk abonnement 10 extra bedrijven {companySlots} per maand. Een extra zegt u op wanneer u wilt."
+          "a": "Ja. Bij Plus en Business kost een extra gebruiker {extraUser} per maand, bij betaalde abonnementen een partner in de verdeling van het netto-inkomen {extraPartner}, en bij elk abonnement 10 extra bedrijven {companySlots} per maand. Een extra zegt u op wanneer u wilt.",
+          "aOther": "Ja. Bij Plus en Business kost een extra gebruiker {extraUser} per maand, en bij elk abonnement 10 extra bedrijven {companySlots} per maand. Een extra zegt u op wanneer u wilt."
         }
       ]
     },
@@ -5330,8 +5351,24 @@
           "name": "10 extra bedrijven",
           "body": "Maak als eigenaar 10 bedrijven meer aan."
         }
-      }
-    }
+      },
+      "currencyNote": "Pakketten en extra’s hebben alleen prijzen in euro en kronen, dus je kunt ze nog niet toevoegen aan een abonnement dat in {currency} wordt betaald."
+    },
+    "standards": {
+      "ubl": "UBL-e-factuur",
+      "xrechnung": "XRechnung",
+      "ksef": "KSeF-bestand",
+      "epcQr": "EPC-betaal-QR-code",
+      "vies": "btw-nummercontrole in VIES"
+    },
+    "packTax": {
+      "calendar": "Belastingkalender – {country}",
+      "calendarReturn": "Belastingkalender en {form}-overzicht – {country}",
+      "return": "{form}-overzicht voor de aangifte"
+    },
+    "limitsNotePack": "Free dekt 10 documenten per maand; creditnota’s tellen niet mee.",
+    "notOnSale": "Aan bedrijven uit dit land verkopen we nog geen betaalde abonnementen. Free werkt overal, zonder tijdslimiet.",
+    "countryLabel": "Land van je bedrijf"
   },
   "cookies": {
     "banner": {
@@ -5861,7 +5898,8 @@
       "markPaidShort": "Betaald",
       "viewPdf": "PDF openen",
       "previewPdf": "PDF-voorbeeld (concept, zonder nummer en betaal-QR)",
-      "ksefHint": "De factuur als FA(3)-bestand. U uploadt het zelf in Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta verstuurt het niet naar KSeF."
+      "ksefHint": "De factuur als FA(3)-bestand. U uploadt het zelf in Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta verstuurt het niet naar KSeF.",
+      "hybridPdfHint": "De factuur-pdf met de XML van de e-factuur (EN 16931) erin. Een Duitse klant accepteert hem als e-factuur en leest de gegevens automatisch in. Profiel XRECHNUNG voor overheidsklanten met een Leitweg-ID."
     },
     "confirm": {
       "back": "Terug",
@@ -6159,6 +6197,9 @@
       "editNote": "Je hebt deze factuur al naar de klant gestuurd ({date}). Na het bewerken biedt de detailpagina aan om de gecorrigeerde versie te sturen."
     },
     "fxLabelEcbOn": "ECB-koers op {date}",
+    "fxLabelEcbCrossOn": "ECB-kruiskoers van {date}",
+    "fxLabelBankOn": "{bank}-koers van {date}",
+    "fxLabelBankMonth": "{bank}-koers voor {month}",
     "received": {
       "title": "Ontvangen betaling",
       "date": "Ontvangen",
@@ -6204,9 +6245,56 @@
       "currency_mismatch": "De betaling is in een andere valuta dan het document.",
       "invoice_number_exhausted": "De nummerreeks is op. Pas het formaat aan in de instellingen.",
       "rate_limited": "Te veel pogingen in korte tijd. Probeer het zo opnieuw.",
-      "self_billed_by_platform": "Deze factuur maakt het platform zelf (self-billing). Vul het nummer in bij Instellingen → Uitbetalingen van platforms."
+      "self_billed_by_platform": "Deze factuur maakt het platform zelf (self-billing). Vul het nummer in bij Instellingen → Uitbetalingen van platforms.",
+      "einvoicing_disabled": "Versturen via Peppol staat hier nog niet aan.",
+      "einvoicing_country_unsupported": "Voor het land van uw bedrijf ondersteunen we versturen via Peppol nog niet.",
+      "einvoicing_company_id_required": "Vul het ondernemingsnummer in bij de bedrijfsgegevens.",
+      "einvoicing_dic_required": "Vul het fiscale nummer (DIČ) in bij de bedrijfsgegevens.",
+      "einvoice_participant_taken": "Een ander bedrijf gebruikt dit Peppol-adres al.",
+      "einvoice_participant_not_registered": "Het bedrijf is nog niet op Peppol geregistreerd.",
+      "einvoice_sealed_document": "Een document met versleutelde gegevens kan niet via Peppol.",
+      "einvoice_ubl_invalid": "De e-factuur is niet door de validatie. Los de fouten bij het document op.",
+      "einvoice_receiver_unknown": "De klant heeft geen Peppol-adres. Vul ondernemings-, btw-nummer of Peppol-ID in.",
+      "einvoice_sender_mismatch": "Het leveranciersadres in de e-factuur past niet bij de Peppol-registratie van het bedrijf.",
+      "einvoice_already_sent": "Dit document is al via Peppol verstuurd."
     },
-    "searchLabel": "Documenten zoeken"
+    "searchLabel": "Documenten zoeken",
+    "peppolSend": {
+      "action": "Via Peppol versturen",
+      "title": "Via Peppol versturen",
+      "send": "Versturen",
+      "body": "Het document gaat als e-factuur (UBL, Peppol BIS 3.0) rechtstreeks naar het boekhoudpakket van de klant. Het verstuurde bestand bewaren we als archiefkopie.",
+      "alreadySent": "Dit document staat al op het Peppol-netwerk. Opnieuw versturen kan alleen na een weigering of fout.",
+      "done": "Via Peppol verstuurd: {status}",
+      "statusLabel": "Status",
+      "receiver": "Ontvanger: {id}",
+      "register": "Bedrijf op Peppol registreren",
+      "registerAgain": "Nieuwe verificatielink ophalen",
+      "registered": "Het bedrijf is op Peppol geregistreerd.",
+      "registerPending": "De registratie wacht op verificatie van het bedrijf.",
+      "notRegistered": "Voor het versturen moet het bedrijf op Peppol geregistreerd zijn als {id}.",
+      "verify": "Bedrijf verifiëren bij de provider",
+      "idMissing": "In de bedrijfsgegevens ontbreekt het ondernemings- of btw-nummer waaruit het Peppol-adres volgt.",
+      "askOwner": "De eigenaar of een beheerder van het bedrijf kan de registratie starten.",
+      "status": {
+        "queued": "in wachtrij",
+        "sent": "verstuurd",
+        "delivered": "afgeleverd",
+        "reported": "gemeld",
+        "rejected": "geweigerd",
+        "failed": "fout"
+      },
+      "reason": {
+        "provider_unavailable": "provider niet bereikbaar, probeer opnieuw",
+        "recipient_not_found": "ontvanger staat niet op Peppol",
+        "document_not_supported": "ontvanger aanvaardt dit documenttype niet",
+        "validation": "document niet door de validatie",
+        "recipient_rejected": "ontvanger heeft het document geweigerd",
+        "transport": "transmissiefout",
+        "duplicate": "dubbel document",
+        "other": "andere fout"
+      }
+    }
   },
   "invite": {
     "title": "Uitnodiging voor het team",
@@ -6612,8 +6700,8 @@
   "featurePages": {
     "indexTitle": "Factuurfuncties",
     "indexHeading": "Alles wat facturatie nodig heeft voor freelancers en kleine bedrijven",
-    "indexLead": "Elke functie heeft een eigen pagina met een beschrijving, hoe het werkt en antwoorden op veelgestelde vragen. Het zit allemaal in één app – geen add-ons of extra modules.",
-    "indexDescription": "Factuurfuncties: QR-betalingen, ISDOC, opzoeken in ARES, herinneringen, bankbetalingen automatisch koppelen, terugkerende facturen, Tsjechische btw-aangiften, export naar Pohoda en Money S3.",
+    "indexLead": "Elke functie heeft een eigen pagina met hoe het werkt en antwoorden op veelgestelde vragen. ISDOC, de Tsjechische en Slowaakse btw-aangiften en de exports voor Pohoda en Money S3 zijn alleen voor Tsjechische en Slowaakse bedrijven.",
+    "indexDescription": "Factuurfuncties: herinneringen, bankbetalingen automatisch koppelen, terugkerende facturen, QR-betalingen, AI-concepten en een API, plus ISDOC, btw-aangiften en exports voor Pohoda en Money S3 voor Tsjechische en Slowaakse bedrijven.",
     "breadcrumb": "Functies",
     "allFeatures": "Alle functies",
     "pointsTitle": "Wat het doet",
@@ -7018,26 +7106,26 @@
       },
       "currencies": {
         "name": "Facturen in vreemde valuta",
-        "title": "Facturen in euro en andere valuta met ČNB-koersen",
-        "description": "Factureer in EUR, USD en andere valuta. De koers van de Tsjechische Nationale Bank op de belastbare leveringsdatum wordt automatisch ingevuld en voor de btw omgerekend naar CZK.",
-        "lead": "Buitenlandse klanten betalen in hun valuta, je btw klopt gewoon in kronen.",
+        "title": "Facturen in euro en andere valuta met officiële koersen",
+        "description": "Factureer in EUR, USD en andere valuta. De koers op de leveringsdatum wordt vanzelf ingevuld en de btw wordt omgerekend naar je eigen valuta: tegen de koers van de Tsjechische Nationale Bank voor Tsjechische bedrijven, tegen die van de Europese Centrale Bank voor de rest.",
+        "lead": "Buitenlandse klanten betalen in hun valuta, je btw klopt in je eigen valuta.",
         "points": [
           "Facturen in euro, dollar en andere valuta",
-          "ČNB-koers op de belastbare leveringsdatum ingevuld bij het uitgeven",
+          "Koers op de leveringsdatum ingevuld bij het uitgeven: ČNB voor Tsjechische bedrijven, ECB voor de rest",
           "De koers kun je met de hand aanpassen",
-          "Omrekening naar CZK voor btw-aangiften en controleoverzichten",
+          "Omrekening naar je eigen valuta voor btw-aangiften en rapporten",
           "De factuur toont de bankrekening in de valuta van de factuur",
           "Btw verlegd voor buitenlandse btw-plichtigen"
         ],
         "steps": [
           "Kies de valuta op de factuur.",
-          "De ČNB-koers wordt ingevuld wanneer je hem uitgeeft.",
-          "Btw-exports rekenen de bedragen om naar CZK."
+          "Bij het uitgeven wordt de koers ingevuld.",
+          "Btw-exports en rapporten rekenen de bedragen om naar je eigen valuta."
         ],
         "faq": [
           {
             "q": "Welke koers wordt gebruikt?",
-            "a": "De ČNB-koers op de belastbare leveringsdatum. Kan die op dat moment niet worden opgehaald, dan wordt hij ingevuld bij de btw-export."
+            "a": "Voor een Tsjechisch bedrijf de ČNB-koers op de datum van de belastbare levering; lukt het laden op dat moment niet, dan wordt hij bij de btw-export aangevuld. Voor Slowaakse bedrijven en bedrijven uit andere landen de referentiekoers van de Europese Centrale Bank. Je kunt de koers altijd met de hand aanpassen."
           },
           {
             "q": "Kan ik een eurorekening hebben?",
@@ -7254,10 +7342,10 @@
       "bilingual": {
         "name": "Tweetalige facturen",
         "title": "Tweetalige facturen voor buitenlandse klanten",
-        "description": "De labels op de pdf-factuur kunnen in twee talen staan, bijv. “Datum vystavení / Issue date”. Tsjechisch, Slowaaks en Engels.",
+        "description": "De labels op de pdf-factuur kunnen in twee talen staan, bijv. “Datum vystavení / Issue date”. Je kiest uit 16 talen, waaronder Tsjechisch, Slowaaks, Engels en Duits.",
         "lead": "Je buitenlandse klant begrijpt de factuur, en je lokale boekhouder ook.",
         "points": [
-          "Tweede taal voor labels: Tsjechisch, Slowaaks of Engels",
+          "Tweede taal voor labels: elk van de 16 documenttalen",
           "De hele app en alle e-mails in drie talen",
           "Facturen in vreemde valuta met omrekening tegen de wisselkoers",
           "Staat de factuur al in die taal, dan blijft ze eentalig"
@@ -7301,7 +7389,7 @@
       "requirements": {
         "name": "Controle van verplichte gegevens",
         "title": "Controle van verplichte factuurgegevens",
-        "description": "Billanta waarschuwt je vóór het uitgeven als een factuur een gegeven mist dat de Tsjechische of Slowaakse btw- of handelswetgeving verplicht stelt – ondernemingsnummer, btw-nummer, adres.",
+        "description": "Billanta waarschuwt je vóór het uitgeven als op een factuur een wettelijk verplicht gegeven ontbreekt – bedrijfsnummer, btw-nummer, adres. Tsjechische en Slowaakse facturen worden getoetst aan het Tsjechische en Slowaakse btw- en handelsrecht, facturen uit andere landen aan de factuurregels van dat land.",
         "lead": "Een factuur zonder verplicht gegeven kan voor je klant onbruikbaar zijn. Billanta controleert dat voordat je verstuurt en zegt precies wat je moet aanvullen.",
         "points": [
           "Controleert de eisen aan belastingdocumenten volgens § 29 van de Tsjechische btw-wet en § 435 van het Burgerlijk Wetboek",
@@ -9197,7 +9285,7 @@
           "name": "Loont de forfaitaire belasting?",
           "title": "Loont de Tsjechische forfaitaire belasting? Vergeleken met forfaitaire en werkelijke kosten",
           "description": "Vergelijk de Tsjechische forfaitaire belasting (paušální daň) met het gewone regime met forfaitaire of werkelijke kosten. Belasting en premies per optie, kinderkortingen en een duidelijk advies.",
-          "lead": "Vul je jaarinkomsten in en, als je wilt, je werkelijke kosten. We vergelijken de forfaitaire belasting met forfaitaire en werkelijke kosten en laten zien wat het goedkoopst uitkomt.",
+          "lead": "Vul je jaarinkomsten in en, als je wilt, je werkelijke kosten. We vergelijken de Tsjechische forfaitaire belasting met forfaitaire en werkelijke kosten en laten zien wat het goedkoopst uitkomt.",
           "keywords": "forfaitaire belasting paušální daň schijf zelfstandige tsjechië forfaitaire kosten werkelijke kosten vergelijking",
           "fields": {
             "year": "Jaar",
@@ -9344,9 +9432,9 @@
         },
         "fx": {
           "name": "ČNB-wisselkoersen omrekenen",
-          "title": "ČNB-wisselkoersen en valuta-omrekenaar",
+          "title": "Wisselkoersen van de Tsjechische Nationale Bank (ČNB) en valuta-omrekenaar",
           "description": "De wisselkoersen van vandaag van de Tsjechische Nationale Bank (ČNB) en omrekenen tussen twee willekeurige valuta’s op de lijst, CZK inbegrepen, voor facturen in vreemde valuta.",
-          "lead": "De ČNB publiceert de koersen elke werkdag na 14:30. Voor de Tsjechische btw worden facturen in vreemde valuta met deze koersen omgerekend.",
+          "lead": "De Tsjechische Nationale Bank (ČNB) publiceert de koersen elke werkdag na 14:30. Voor de Tsjechische btw worden facturen in vreemde valuta met deze koersen omgerekend.",
           "keywords": "čnb wisselkoers czk eur usd valuta omrekenen buitenlandse factuur",
           "listDate": "ČNB-koerslijst van {date}",
           "unavailable": "We konden de ČNB-koersen nu niet laden. Probeer het later opnieuw of zoek ze op de website van de ČNB op.",
@@ -11974,7 +12062,7 @@
     "seoTitle": "Factureren voor creators en influencers – merken, bureaus, euro's",
     "eyebrow": "Voor contentcreators",
     "title": "Factureer samenwerkingen met merken zonder kopzorgen",
-    "lead": "Een campagne voor een merk, een vergoeding van een bureau, een uitbetaling van een buitenlands platform. Billanta maakt de factuur in kronen of euro, regelt de btw-verlegging en herinnert klanten die nog niet hebben betaald.",
+    "lead": "Een campagne voor een merk, een vergoeding van een bureau, een uitbetaling van een buitenlands platform. Billanta maakt de factuur in je eigen valuta of in euro, regelt de btw-verlegging en herinnert klanten die nog niet hebben betaald.",
     "cta": "Begin gratis met factureren",
     "demo": "Probeer het zonder registratie",
     "topicsTitle": "Waar creators het vaakst mee te maken hebben",
@@ -12006,7 +12094,7 @@
     },
     "flatTax": {
       "title": "Forfaitaire belasting en forfaitaire kosten",
-      "body": "De meeste creators zijn zelfstandig en gebruiken een forfaitair stelsel. Billanta toont hoeveel je dit jaar hebt gefactureerd, zodat je weet waar je staat ten opzichte van de grenzen.",
+      "body": "In Tsjechië en Slowakije zijn de meeste creators zelfstandig en gebruiken ze een forfaitair stelsel. Billanta toont hoeveel je dit jaar hebt gefactureerd, zodat je weet waar je staat ten opzichte van de grenzen.",
       "points": [
         "In Tsjechië de forfaitaire belasting: één maandelijkse betaling voor inkomstenbelasting en verzekeringen, als je geen btw-plichtige bent en onder de inkomensgrens blijft.",
         "Of forfaitaire kosten als percentage van het inkomen, met een schatting van belasting en verzekeringen in de app.",
@@ -12783,9 +12871,9 @@
         ]
       },
       "generic": {
-        "eyebrow": "Factureren voor CZ en SK",
+        "eyebrow": "Online factureren",
         "headline": "Een factuur met QR-betaling in 30 seconden.",
-        "lead": "Voor freelancers en kleine bedrijven in Tsjechië en Slowakije. Geen papierwerk, niets te installeren.",
+        "lead": "Voor freelancers en kleine bedrijven in Tsjechië, Slowakije en 20 andere landen. Geen papierwerk, niets te installeren.",
         "benefits": [
           {
             "title": "ISDOC, btw, CZ en SK",
@@ -12823,7 +12911,7 @@
       "communities": {
         "eyebrow": "Voor ondernemersnetwerken",
         "headline": "Minder papierwerk, meer tijd voor het werk.",
-        "lead": "Factureren voor eenmanszaken en kleine bedrijven in Tsjechië en Slowakije. Op je telefoon of computer.",
+        "lead": "Factureren voor eenmanszaken en kleine bedrijven. Op je telefoon of computer.",
         "benefits": [
           {
             "title": "Facturen met QR-betaling",
@@ -12842,7 +12930,7 @@
       "coworking": {
         "eyebrow": "Voor coworkingleden",
         "headline": "Je factuur is klaar voordat je koffie koud is.",
-        "lead": "Tsjechisch en Slowaaks factureren voor freelancers en kleine bedrijven. Op een laptop of je telefoon.",
+        "lead": "Factureren voor freelancers en kleine bedrijven. Op een laptop of je telefoon.",
         "benefits": [
           {
             "title": "Typ het IČO, de rest vult zich in",
@@ -16436,7 +16524,7 @@
   "developers": {
     "seoTitle": "Billanta voor platforms: bedrijven koppelen en bestellingen factureren",
     "title": "Billanta voor platforms",
-    "lead": "Bedrijven op je platform koppelen hun Billanta-account in een paar klikken. Daarna stuur je elke betaalde bestelling en krijg je een Tsjechische of Slowaakse factuur terug. OAuth 2.0 met PKCE, één endpoint voor bestellingen, veilig opnieuw te proberen.",
+    "lead": "Bedrijven op je platform koppelen hun Billanta-account in een paar klikken. Daarna stuur je elke betaalde bestelling en krijg je de factuur terug. OAuth 2.0 met PKCE, één endpoint voor bestellingen, veilig opnieuw te proberen.",
     "cta": "Vraag een app aan",
     "apiReference": "Volledige API-referentie",
     "register": {
@@ -16646,7 +16734,10 @@
       "party_is_supplier": "{party} heeft hetzelfde btw-nummer als de leverancier.",
       "party_vat_missing": "{party}: het btw-nummer ontbreekt (in Italië de 11-cijferige Partita IVA).",
       "party_tax_id_missing": "{party}: geen btw-nummer en geen bedrijfsnummer (CUI)."
-    }
+    },
+    "leitweg": "Leitweg-ID",
+    "leitwegHint": "De code waaronder een Duitse overheidsinstantie e-facturen ontvangt (XRechnung, ZUGFeRD). Hij staat op de bestelling. Tussen bedrijven blijft dit leeg.",
+    "leitwegInvalid": "Deze Leitweg-ID heeft een ongeldig formaat of ongeldige controlecijfers (bijv. 04011000-1234512345-06)."
   },
   "countrySample": {
     "title": "Voorbeeldfactuur voor andere landen",
@@ -16770,5 +16861,315 @@
     "noTenant": "Maak eerst een bedrijf aan.",
     "loadError": "Het overzicht kon niet worden geladen. Probeer het opnieuw.",
     "ratesUnavailable": "Er ontbreekt een wisselkoers voor een document in vreemde valuta. Probeer het later opnieuw."
+  },
+  "countryTools": {
+    "badge": "Land: {country}",
+    "euroArea": "Eurozone",
+    "checked": "Cijfers en bronnen voor het laatst gecontroleerd op {date}.",
+    "index": {
+      "title": "Tools per land",
+      "lead": "De regels verschillen per land. Elke tool volgt de wet van één land of de koerslijst van één centrale bank, en vermeldt bovenaan de pagina welke."
+    },
+    "rates": {
+      "name": "Wisselkoersen {bank}",
+      "title": "Wisselkoersen {bank} en {currency}-omrekenaar ({country})",
+      "description": {
+        "daily": "Officiële wisselkoersen van {publisher} in {currency} voor elke werkdag, ook voor eerdere dagen, met een omrekenaar tussen twee willekeurige valuta’s op de lijst.",
+        "monthly": "Officiële maandkoersen van {publisher} in {currency}, met een omrekenaar tussen twee willekeurige valuta’s op de lijst.",
+        "quarterly": "Officiële kwartaalkoersen van {publisher} ten opzichte van de {currency}, met een omrekenaar tussen twee willekeurige valuta’s op de lijst."
+      },
+      "sources": {
+        "ecb": "De Europese Centrale Bank publiceert elke werkdag rond 16:00 uur MET de referentiekoersen van de euro. Veel bedrijven in de eurozone gebruiken ze om facturen in vreemde valuta om te rekenen.",
+        "nbp": "Narodowy Bank Polski publiceert elke Poolse werkdag rond het middaguur tabel A met gemiddelde koersen. Voor de Poolse btw worden facturen in vreemde valuta omgerekend met de tabel van de werkdag vóór het belastbare feit.",
+        "mnb": "Magyar Nemzeti Bank publiceert elke Hongaarse werkdag de officiële koersen van de forint. Sommige valuta’s worden per 100 eenheden genoteerd.",
+        "bnr": "Banca Națională a României publiceert elke bankwerkdag rond 13:00 uur haar referentiekoersen. Voor de Roemeense btw worden facturen in vreemde valuta meestal omgerekend tegen de koers van de bankwerkdag vóór het belastbare feit.",
+        "riksbank": "Sveriges Riksbank publiceert elke Zweedse bankwerkdag de middenkoersen van de Zweedse kroon.",
+        "nationalbanken": "Danmarks Nationalbank publiceert elke Deense bankwerkdag de koersen van de Deense kroon, genoteerd per 100 eenheden van de vreemde valuta.",
+        "norges-bank": "Norges Bank publiceert elke Noorse bankwerkdag de wisselkoersen van de Noorse kroon. Sommige valuta’s worden per 100 eenheden genoteerd.",
+        "hmrc": "HM Revenue & Customs publiceert voor elke maand een koers, waarmee Britse bedrijven bedragen in vreemde valuta mogen omrekenen voor douane en btw.",
+        "rba": "De Reserve Bank of Australia publiceert elke werkdag om 16:00 uur Sydney-tijd indicatieve koersen voor de Australische dollar.",
+        "bank-of-canada": "De Bank of Canada publiceert elke werkdag uiterlijk om 16:30 uur ET één gemiddelde dagkoers per valuta ten opzichte van de Canadese dollar.",
+        "us-treasury": "Het Amerikaanse ministerie van Financiën (U.S. Treasury) publiceert elk kwartaal wisselkoersen voor rapportage. Federale instanties gebruiken ze; bedrijven gebruiken ze vaak ook voor Amerikaanse rapportages."
+      },
+      "frequency": {
+        "daily": "elke werkdag gepubliceerd",
+        "monthly": "één koers per maand",
+        "quarterly": "één koers per kwartaal"
+      },
+      "listDate": "Koerslijst {bank} van {date}",
+      "code": "Valuta",
+      "perUnit": "{base} per 1 eenheid",
+      "quoted": "Zoals gepubliceerd",
+      "quotedPerBase": "{value} {code} = 1 {base}",
+      "quotedPerUnits": "{units} {code} = {value} {base}",
+      "source": "Bron: {publisher}",
+      "crossNote": "Kruiskoers via {currency}, uit de koerslijst van {bank}.",
+      "unavailable": "We konden de koersen van {bank} nu niet laden. Probeer het later opnieuw of zoek ze op de website van {publisher} op.",
+      "fallback": "Er is geen koerslijst van {bank} voor {day}, dus geldt de lijst van {date}.",
+      "latestOnly": "{bank} publiceert als data alleen de actuele lijst, dus eerdere dagen kunnen we hier niet tonen.",
+      "vatRule": "{country}: voor de btw wordt een factuur in vreemde valuta omgerekend tegen de koers van {bank} uit de laatste lijst die vóór het belastbare feit is gepubliceerd ({rule}).",
+      "noVatRule": "De belastingwet in {country} koppelt de omrekening voor de btw niet alleen aan deze lijst. Ga na welke koers je belastingdienst accepteert voordat je hem voor een factuur gebruikt.",
+      "how": {
+        "per_unit": "{bank} noteert hoeveel {currency} één eenheid (of 100 eenheden) van elke valuta kost. De tabel toont dat bedrag zoals gepubliceerd en omgerekend per 1 eenheid.",
+        "per_base": "{bank} noteert hoeveel eenheden van elke valuta je voor één {currency} krijgt. De tabel toont dat bedrag zoals gepubliceerd en omgerekend naar {currency} per 1 eenheid.",
+        "cross": "Een paar zonder {currency} wordt via de {currency} omgerekend (kruiskoers). Zo is de koerslijst van één bank bedoeld om te combineren.",
+        "cache": "De koersen komen rechtstreeks uit de officiële datafeed van {bank}. Een eerdere lijst verandert nooit; de actuele wordt elk uur ververst."
+      }
+    },
+    "regimes": {
+      "common": {
+        "validFor": "Cijfers voor belastingjaar {year}.",
+        "disclaimer": "Het resultaat is een ruwe schatting volgens de regels van {country} voor een gewoon geval. Het vervangt geen lokale boekhouder of belastingadviseur, en laat andere inkomsten, aftrekposten en bijzondere gevallen buiten beschouwing. Controleer de officiële bronnen hieronder voordat je erop vertrouwt.",
+        "sources": "Officiële bronnen",
+        "yes": "Ja",
+        "no": "Nee",
+        "months": "{n, plural, one {# maand} other {# maanden}}"
+      },
+      "it-forfettario": {
+        "name": "Calculator Italiaans forfettario",
+        "title": "Regime forfettario 2026 (Italië): 15 % of 5 % vervangende belasting",
+        "description": "Bereken de belasting in het Italiaanse regime forfettario voor 2026: rendementscoëfficiënt per activiteit, INPS-premies, 15 % of het startertarief van 5 % en de grenzen van €85.000 en €100.000.",
+        "lead": "Het Italiaanse forfaitaire regime voor eenmanszaken: je betaalt één vervangende belasting over een vast deel van je omzet in plaats van inkomstenbelasting over de werkelijke winst. Vul je omzet en activiteit in en zie de belasting voor 2026.",
+        "fields": {
+          "revenue": "Ontvangen omzet in het jaar",
+          "activity": "Activiteit",
+          "contributions": "Betaalde sociale premies in het jaar (INPS)",
+          "startup": "Nieuw bedrijf (startjaar en de vier jaren daarna)"
+        },
+        "options": {
+          "activity": {
+            "trade": "Voedings- en drankenindustrie, handel, logies en horeca (40 %)",
+            "streetOther": "Straat- en markthandel in non-food (54 %)",
+            "intermediaries": "Handelsbemiddelaars en agenten (62 %)",
+            "construction": "Bouw en vastgoed (86 %)",
+            "professional": "Professionele, wetenschappelijke, technische, financiële, onderwijs- en zorgdiensten (78 %)",
+            "other": "Overige activiteiten (67 %)"
+          }
+        },
+        "lines": {
+          "grossIncome": "Inkomen volgens coëfficiënt",
+          "taxableIncome": "Belastbaar inkomen na premies",
+          "tax": "Vervangende belasting"
+        },
+        "warnings": {
+          "exitNextYear": "Omzet boven €85.000: het regime stopt vanaf volgend jaar.",
+          "exitNow": "Omzet boven €100.000: het regime stopt al dit jaar, en de gewone btw en inkomstenbelasting gelden vanaf het moment dat de grens wordt overschreden."
+        },
+        "how": [
+          "De omzet wordt vermenigvuldigd met de rendementscoëfficiënt van je activiteit (ATECO-code). De uitkomst is je inkomen; werkelijke kosten worden niet afgetrokken.",
+          "De sociale premies die je in het jaar hebt betaald, gaan van dat inkomen af. De vervangende belasting komt in de plaats van de inkomstenbelasting, de regionale en gemeentelijke opslagen en de IRAP.",
+          "Het tarief is 15 %. In het startjaar van het bedrijf en de vier jaren daarna is het 5 %, als je de drie jaar ervoor geen vergelijkbaar bedrijf had en het nieuwe bedrijf geen voortzetting is van een eerdere baan.",
+          "Je kunt instappen als je omzet in het vorige jaar hoogstens €85.000 was. Facturen hebben geen btw en vermelden dat met een opmerking."
+        ]
+      },
+      "fr-micro": {
+        "name": "Calculator Franse micro-entrepreneur",
+        "title": "Micro-entrepreneur 2026 (Frankrijk): premies en inkomstenbelasting",
+        "description": "Schat de sociale premies en inkomstenbelasting van een Franse micro-entrepreneur voor 2026: verkoop, diensten of vrije beroepen, versement libératoire of de forfaitaire aftrek, en de omzetgrenzen.",
+        "lead": "Het Franse micro-entrepreneurregime: de sociale premies zijn een vast deel van de omzet, en de inkomstenbelasting is óf een vast deel van de omzet (versement libératoire) óf het gewone tarief over de omzet na een forfaitaire aftrek.",
+        "fields": {
+          "revenue": "Omzet over het jaar",
+          "activity": "Activiteit",
+          "liberatoire": "Versement libératoire (inkomstenbelasting samen met de premies betalen)"
+        },
+        "options": {
+          "activity": {
+            "sales": "Verkoop van goederen, eten ter plaatse, logies",
+            "services": "Commerciële en ambachtelijke diensten (BIC)",
+            "liberal": "Vrije beroepen (BNC, algemeen stelsel)",
+            "cipav": "Gereglementeerde vrije beroepen (CIPAV)"
+          }
+        },
+        "lines": {
+          "social": "Sociale premies",
+          "liberatoire": "Inkomstenbelasting (versement libératoire)",
+          "total": "Totaal te betalen",
+          "allowance": "Forfaitaire kostenaftrek",
+          "taxableIncome": "Inkomen in je belastingaangifte"
+        },
+        "warnings": {
+          "overThreshold": "Omzet boven de microgrens voor deze activiteit: blijft hij twee jaar op rij erboven, dan stopt het microregime."
+        },
+        "how": [
+          "Sociale premies zijn omzet × het tarief van je activiteit: 12,3 % voor verkoop, 21,2 % voor commerciële en ambachtelijke diensten, 25,6 % voor vrije beroepen in het algemene stelsel en 23,2 % voor wie bij CIPAV verzekerd is.",
+          "Zonder versement libératoire gaat er een forfaitaire kostenaftrek af (71 %, 50 % of 34 %, minstens €305) en wordt de rest samen met de andere inkomsten van je huishouden belast volgens het progressieve tarief.",
+          "Met versement libératoire is de inkomstenbelasting 1 %, 1,7 % of 2,2 % van de omzet, betaald samen met de premies. Dat kan alleen als het belastbaar inkomen van je huishouden twee jaar eerder onder de vastgestelde grens lag.",
+          "Grenzen voor 2026: €203.100 voor verkoop en logies, €83.600 voor diensten. De kleine opleidingsbijdrage (CFP) en eventuele lokale belastingen zijn niet meegerekend."
+        ]
+      },
+      "pt-simplificado": {
+        "name": "Calculator Portugees regime simplificado",
+        "title": "Regime simplificado 2026 (Portugal): belastbaar inkomen berekenen",
+        "description": "Bereken het belastbaar inkomen in het Portugese regime simplificado voor categorie B: coëfficiënten 0,15, 0,75 en 0,35, de startersverlaging en de grens van €200.000.",
+        "lead": "In het Portugese vereenvoudigde regime worden eenmanszaken belast over een vast deel van hun omzet. Vul je omzet en activiteit in en zie het inkomen dat in je IRS-aangifte komt.",
+        "fields": {
+          "revenue": "Omzet over het jaar",
+          "activity": "Activiteit",
+          "start": "Jaar van activiteit"
+        },
+        "options": {
+          "activity": {
+            "sales": "Verkoop van goederen, restaurants en hotels (0,15)",
+            "professions": "Beroepen uit de tabel van art. 151 (0,75)",
+            "services": "Overige diensten (0,35)"
+          },
+          "start": {
+            "none": "Derde jaar of later",
+            "first": "Eerste jaar (coëfficiënt −50 %)",
+            "second": "Tweede jaar (coëfficiënt −25 %)"
+          }
+        },
+        "lines": {
+          "taxableIncome": "Belastbaar inkomen (categorie B)"
+        },
+        "warnings": {
+          "overThreshold": "Omzet boven €200.000: het vereenvoudigde regime is bedoeld voor een omzet tot dit bedrag, en als je erboven komt, kun je naar een volledige boekhouding (contabilidade organizada) moeten. Zie art. 28 van de IRS-wet (Código do IRS)."
+        },
+        "how": [
+          "Het belastbaar inkomen is de omzet × de coëfficiënt van de activiteit (CIRS art. 31): 0,15 voor verkoop en horeca, 0,75 voor de beroepen uit de tabel van art. 151, 0,35 voor overige diensten.",
+          "In het eerste en tweede jaar van activiteit worden de coëfficiënten 0,75 en 0,35 met 50 % en 25 % verlaagd, als je in die jaren geen inkomen uit loondienst of pensioen hebt en niet minder dan vijf jaar eerder een activiteit hebt beëindigd.",
+          "Bij de coëfficiënten 0,75 en 0,35 moet 15 % van de omzet gedekt zijn door kosten of aftrekposten op het e-fatura-portaal; een tekort wordt bij het belastbaar inkomen opgeteld. Deze calculator gaat ervan uit dat er geen tekort is.",
+          "Het inkomen wordt daarna samen met de andere inkomsten van het huishouden belast volgens het progressieve IRS-tarief. Dat berekent deze calculator niet."
+        ]
+      },
+      "pl-ryczalt": {
+        "name": "Calculator Poolse ryczałt",
+        "title": "Calculator ryczałt 2026 (Polen): forfaitaire belasting en zorgpremie",
+        "description": "Bereken de Poolse ryczałt od przychodów ewidencjonowanych voor 2026: tarief per activiteit, schijf van de zorgpremie en de aftrek van 50 %, sociale premies en de grens.",
+        "lead": "De Poolse forfaitaire belasting op geregistreerde omzet: een vast tarief over de omzet, zonder aftrek van kosten. Vul je jaaromzet en het tarief van je activiteit in en zie de belasting en de zorgpremie voor 2026.",
+        "fields": {
+          "revenue": "Omzet over het jaar",
+          "rate": "Tarief voor je activiteit",
+          "social": "Betaalde sociale premies (ZUS)"
+        },
+        "options": {
+          "rate": {
+            "2": "2 % – verkoop van eigen landbouwproducten",
+            "3": "3 % – handel, horeca (behalve alcohol)",
+            "10": "10 % – verkoop van rechten op vastgoed",
+            "12": "12 % – IT-diensten",
+            "14": "14 % – zorgdiensten, architectuur, engineering",
+            "15": "15 % – sommige diensten, bijv. reclame, marktonderzoek",
+            "17": "17 % – sommige vrije beroepen",
+            "8_5": "8,5 % (12,5 % boven PLN 100.000) – verhuur en overige diensten",
+            "5_5": "5,5 % – productie en bouw"
+          }
+        },
+        "lines": {
+          "health": "Zorgpremie over het jaar",
+          "taxBase": "Omzet na aftrek",
+          "tax": "Forfaitaire belasting"
+        },
+        "warnings": {
+          "overLimit": "Omzet boven de grens (€2.000.000): ryczałt is volgend jaar niet mogelijk."
+        },
+        "how": [
+          "De belasting is omzet × het tarief van de activiteit. Kosten gaan er niet af, maar de aan ZUS betaalde sociale premies en 50 % van de betaalde zorgpremie wel.",
+          "De zorgpremie is in 2026 een vast maandbedrag dat afhangt van de jaaromzet: PLN 498,35 tot PLN 60.000, PLN 830,58 tot PLN 300.000 en PLN 1.495,04 daarboven. De calculator rekent met 12 maanden.",
+          "Bij het tarief van 8,5 % wordt omzet boven PLN 100.000 per jaar belast tegen 12,5 %; de calculator verdeelt dat naar verhouding over de grondslag na aftrek.",
+          "Ryczałt kan als de omzet in het vorige jaar hoogstens €2.000.000 was (PLN 8.517.200 voor 2026). Het tarief hangt af van de PKWiU-code van elke activiteit; controleer de jouwe voordat je erop vertrouwt."
+        ]
+      },
+      "hu-kata": {
+        "name": "Calculator Hongaarse KATA",
+        "title": "KATA-calculator 2026 (Hongarije): vaste belasting en 40 % boven grens",
+        "description": "Bereken de Hongaarse vaste KATA-belasting voor 2026: HUF 50.000 per maand, de jaargrens van HUF 18 miljoen naar rato per maand en de belasting van 40 % over de omzet daarboven.",
+        "lead": "De Hongaarse vaste belasting voor kleine eenmanszaken: één vast maandbedrag dekt de inkomstenbelasting en de premies. Vul je omzet en het aantal maanden onder KATA in en zie wat je in 2026 betaalt.",
+        "fields": {
+          "revenue": "Omzet in het jaar",
+          "months": "Maanden onder KATA"
+        },
+        "lines": {
+          "flat": "Vaste belasting",
+          "cap": "Omzetgrens voor deze maanden",
+          "special": "Belasting over omzet boven de grens",
+          "total": "Totaal over het jaar"
+        },
+        "warnings": {
+          "overCap": "Omzet boven de grens: over het meerdere is 40 % belasting verschuldigd, uiterlijk op 25 februari van het volgende jaar."
+        },
+        "how": [
+          "De vaste belasting is HUF 50.000 voor elke begonnen maand onder KATA. Maanden die je volledig met ziekte-uitkering of ouderschapsuitkering doorbrengt, of waarin het bedrijf stilligt, zijn vrij als er geen omzet in valt.",
+          "De jaargrens voor de omzet is HUF 18 miljoen, of HUF 1,5 miljoen per maand onder KATA als dat minder dan het hele jaar was. Omzet daarboven wordt belast tegen 40 %.",
+          "Alleen voltijdse eenmanszaken kunnen KATA gebruiken, en alleen voor verkopen aan particulieren: omzet van een bedrijf of een andere betaler beëindigt KATA vanaf de dag vóór de ontvangst.",
+          "Na 30 november 2026 kan niemand meer instappen. Vanaf 2027 komt er een nieuwe wet voor in de plaats, en wie al onder KATA valt, mag blijven; controleer de nieuwe regels voordat je voor 2027 plant."
+        ]
+      },
+      "ro-micro": {
+        "name": "Calculator Roemeense microbedrijfbelasting",
+        "title": "Calculator microbedrijfbelasting 2026 (Roemenië): 1 % van de omzet",
+        "description": "Bereken de Roemeense inkomstenbelasting voor microbedrijven voor 2026: één tarief van 1 % van de omzet, voor bedrijven met een omzet tot €100.000.",
+        "lead": "Roemeense microbedrijven betalen belasting over de omzet in plaats van over de winst. Vanaf 2026 is er één tarief van 1 %. Vul de omzet van het jaar in en zie de belasting.",
+        "fields": {
+          "revenue": "Omzet over het jaar"
+        },
+        "lines": {
+          "tax": "Microbedrijfbelasting"
+        },
+        "how": [
+          "De belasting is 1 % van de belastbare omzet van het jaar en wordt per kwartaal betaald.",
+          "Een bedrijf kan het regime gebruiken als de omzet in het vorige jaar hoogstens €100.000 was, omgerekend tegen de BNR-koers aan het eind van dat jaar, en het aan de andere voorwaarden voldoet (minstens één werknemer, aandelen van de eigenaren in andere microbedrijven).",
+          "Gaat de omzet in de loop van het jaar boven €100.000, dan stapt het bedrijf vanaf dat kwartaal over op winstbelasting.",
+          "Dividenden aan de eigenaren worden apart belast en vallen buiten deze berekening."
+        ]
+      },
+      "at-basispauschalierung": {
+        "name": "Calculator Oostenrijkse forfaitaire kosten",
+        "title": "Basispauschalierung 2026 (Oostenrijk): 15 % of 6 % forfaitaire kosten",
+        "description": "Bereken de winst volgens de Oostenrijkse Basispauschalierung voor 2026: forfaitaire kosten van 15 % (max. €63.000) of 6 % (max. €25.200), kosten die je daarnaast aftrekt en de grens van €420.000.",
+        "lead": "In Oostenrijk mogen kleine bedrijven een vast deel van de omzet als kosten aftrekken in plaats van elke kostenpost bij te houden. Vul omzet en activiteit in en zie de winst die in je aangifte inkomstenbelasting voor 2026 komt.",
+        "fields": {
+          "revenue": "Omzet over het jaar (zonder btw)",
+          "activity": "Activiteit",
+          "goods": "Goederen, materialen en lonen",
+          "social": "Betaalde sociale verzekering (SVS)"
+        },
+        "options": {
+          "activity": {
+            "general": "De meeste bedrijven (15 %, hoogstens €63.000)",
+            "reduced": "Advies, schrijven, lezingen, lesgeven (6 %, hoogstens €25.200)"
+          }
+        },
+        "lines": {
+          "flat": "Forfaitaire kosten",
+          "profit": "Winst"
+        },
+        "warnings": {
+          "overLimit": "Omzet boven €420.000: als dit de omzet van het vorige jaar was, is het forfait niet mogelijk."
+        },
+        "how": [
+          "De forfaitaire kosten zijn 15 % van de omzet, hoogstens €63.000. Voor advies, schrijven, lezingen, wetenschappelijk werk, lesgeven en vergelijkbaar werk, en voor bestuurders die ook aandeelhouder zijn, is het 6 %, hoogstens €25.200.",
+          "Inkoop van goederen en materialen, lonen en sociale verzekering trek je bovenop het forfait af; alle andere kosten zijn erin begrepen.",
+          "Het forfait kan als de omzet in het vorige jaar hoogstens €420.000 was. Stap je eruit, dan kun je er vijf jaar niet meer in.",
+          "De winst wordt daarna belast volgens het progressieve tarief van de inkomstenbelasting; de winstvrijstelling en andere aftrekposten zijn hier niet meegerekend."
+        ]
+      },
+      "gb-trading-allowance": {
+        "name": "Calculator Britse trading allowance",
+        "title": "Calculator trading allowance 2026/27 (VK): £1.000 of werkelijke kosten",
+        "description": "Kijk of de Britse trading allowance van £1.000 of je werkelijke kosten de laagste belastbare winst geeft, en of je kleine ondernemingsinkomsten überhaupt moet melden.",
+        "lead": "In het VK is de eerste £1.000 aan ondernemingsinkomsten per jaar belastingvrij. Daarboven trek je óf £1.000 óf je werkelijke kosten af. Vul je inkomsten en kosten in en zie wat voordeliger is.",
+        "fields": {
+          "revenue": "Bruto ondernemingsinkomsten over het belastingjaar",
+          "expenses": "Aftrekbare kosten"
+        },
+        "lines": {
+          "withAllowance": "Winst met de allowance van £1.000",
+          "withExpenses": "Winst met werkelijke kosten",
+          "best": "Laagste belastbare winst"
+        },
+        "warnings": {
+          "noReport": "Inkomsten van £1.000 of minder: je hoeft ze niet aan HMRC te melden en er geen aangifte voor te doen.",
+          "useAllowance": "De trading allowance geeft de laagste winst.",
+          "useExpenses": "Je werkelijke kosten geven de laagste winst."
+        },
+        "how": [
+          "Tot £1.000 aan bruto ondernemingsinkomsten per belastingjaar (6 april tot 5 april) hoef je niet te melden en wordt niet belast.",
+          "Boven £1.000 schrijf je je in voor Self Assessment en kies je: de allowance van £1.000 aftrekken of je werkelijke aftrekbare kosten, niet allebei.",
+          "Zijn de kosten hoger dan de inkomsten, dan kun je met werkelijke kosten een verlies krijgen om te verrekenen; met de allowance kan dat niet.",
+          "De allowance geldt niet voor inkomsten uit je eigen bedrijf of maatschap, of van je werkgever of de werkgever van je partner. Income Tax en National Insurance over de winst worden hier niet berekend."
+        ]
+      }
+    }
   }
 }

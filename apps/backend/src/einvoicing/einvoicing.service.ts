@@ -1,6 +1,5 @@
 import { createHash } from "node:crypto";
 import { BadRequestException, ConflictException, Inject, Injectable, Logger, NotFoundException } from "@nestjs/common";
-import { skDic } from "@faktur/cz-compliance";
 import { and, desc, eq, notInArray } from "drizzle-orm";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import * as schema from "../../drizzle/schema";
@@ -9,10 +8,10 @@ import { drizzleTx } from "../db/drizzle-tx";
 import { createExpenseSchema } from "../expenses/dto/create-expense.dto";
 import { ExpensesService } from "../expenses/expenses.service";
 import { InvoicesService } from "../invoices/invoices.service";
-import type { DeliveryStatusUpdate, EInvoiceProvider, IncomingDocument, WebhookRequest } from "./einvoice-provider";
+import type { DeliveryStatusUpdate, EInvoiceProvider, IncomingDocument, WebhookEvent, WebhookRequest } from "./einvoice-provider";
 import { applyStatusUpdate } from "./einvoice-status";
 import { parseIncomingUbl, partyEndpoint, type IncomingExpenseDraft } from "./incoming-ubl";
-import { tenantCountry } from "../tenants/home-currency";
+import { tenantPeppolProfile } from "./tenant-peppol";
 
 type TenantDb = PostgresJsDatabase<typeof schema>;
 
@@ -48,23 +47,50 @@ export class EInvoicingService {
     return row ?? null;
   }
 
-  /** Registers the company as `0245:<DIČ>`. Only Slovak companies are in scope of the 2027 mandate. */
+  /**
+   * What the dashboard needs to show or hide Peppol: whether this deployment
+   * has a provider, how the company is addressed and whether it may send.
+   * Answers when the feature is off too, so the UI can simply hide itself.
+   */
+  async capability(db: TenantDb, tenantId: string) {
+    const [tenant] = await db.select().from(schema.tenants).where(eq(schema.tenants.id, tenantId)).limit(1);
+    const profile = tenant ? tenantPeppolProfile(tenant) : null;
+    if (!this.configured) return { enabled: false, provider: null, profile, participant: null };
+    return { enabled: true, provider: this.configured.key, profile, participant: await this.getParticipant(db) };
+  }
+
+  /**
+   * Registers the company under its country's scheme (`0245:<DIČ>` in SK,
+   * `0208:<KBO>` in BE, `0192:<orgnr>` in NO). A pending registration is
+   * asked again for a fresh verification link.
+   */
   async registerParticipant(db: TenantDb, tenantId: string) {
     const [tenant] = await db.select().from(schema.tenants).where(eq(schema.tenants.id, tenantId)).limit(1);
     if (!tenant) throw new NotFoundException("tenant_not_found");
-    if (tenantCountry(tenant) !== "SK") throw new BadRequestException("einvoicing_sk_only");
-    const dic = skDic({ dic: tenant.dic ?? undefined });
-    if (!dic) throw new BadRequestException("einvoicing_dic_required");
-    const participantId = `0245:${dic}`;
+    const profile = tenantPeppolProfile(tenant);
+    if (!profile?.sendable) throw new BadRequestException("einvoicing_country_unsupported");
+    const participantId = profile.participantId;
+    if (!participantId) throw new BadRequestException(profile.country === "SK" ? "einvoicing_dic_required" : "einvoicing_company_id_required");
 
     const existing = await this.getParticipant(db);
-    if (existing?.status === "registered" || existing?.status === "pending") return existing;
+    if (existing?.status === "registered") return existing;
+    // The company changed its number since: the old registration is not ours to resume.
+    const resume = existing?.status === "pending" && existing.participantId === participantId ? existing.providerRef : null;
 
-    const result = await this.provider.registerParticipant({ participantId, legalName: tenant.legalName, countryCode: "SK", companyId: tenant.ico });
+    const result = await this.provider.registerParticipant({
+      participantId,
+      legalName: tenant.legalName,
+      countryCode: profile.country,
+      companyId: tenant.ico,
+      vatNumber: tenant.dic ? vatWithPrefix(tenant.dic, profile.country) : null,
+      address: { street: tenant.addressStreet, postalCode: tenant.addressPostalCode, city: tenant.addressCity },
+      providerRef: resume,
+    });
     const values = {
       participantId,
       status: result.status,
       providerRef: result.providerRef ?? null,
+      actionUrl: result.status === "pending" ? (result.actionUrl ?? null) : null,
       lastError: result.error ?? null,
       registeredAt: result.status === "registered" ? new Date() : null,
       updatedAt: new Date(),
@@ -111,6 +137,8 @@ export class EInvoicingService {
    * byte for byte: that copy is the tax document we must archive.
    */
   async sendInvoice(db: TenantDb, tenantId: string, invoiceId: string) {
+    const [tenant] = await db.select().from(schema.tenants).where(eq(schema.tenants.id, tenantId)).limit(1);
+    if (!tenant || !tenantPeppolProfile(tenant)?.sendable) throw new BadRequestException("einvoicing_country_unsupported");
     const sender = await this.getParticipant(db);
     if (sender?.status !== "registered") throw new BadRequestException("einvoice_participant_not_registered");
     if (await this.invoices.documentSealed(db, invoiceId)) throw new ConflictException("einvoice_sealed_document");
@@ -122,6 +150,9 @@ export class EInvoicingService {
     const xml = await this.invoices.generateInvoiceUbl(db, tenantId, invoiceId);
     const receiver = partyEndpoint(xml, "AccountingCustomerParty");
     if (!receiver) throw new BadRequestException("einvoice_receiver_unknown");
+    // Access points refuse a document whose seller endpoint is not the sender
+    // (BR-SBDH); say so here instead of after a round trip.
+    if (partyEndpoint(xml, "AccountingSupplierParty") !== sender.participantId) throw new BadRequestException("einvoice_sender_mismatch");
     const documentType = /<(?:[\w-]+:)?CreditNote\b/.test(xml) ? "credit_note" : "invoice";
 
     let outgoing: typeof schema.outgoingEInvoices.$inferSelect;
@@ -146,13 +177,25 @@ export class EInvoicingService {
       throw err;
     }
 
-    const result = await this.provider.sendDocument({
-      senderParticipantId: sender.participantId,
-      receiverParticipantId: receiver,
-      documentType,
-      xml,
-      idempotencyKey: outgoing.id,
-    });
+    let result: Awaited<ReturnType<EInvoiceProvider["sendDocument"]>>;
+    try {
+      result = await this.provider.sendDocument({
+        senderParticipantId: sender.participantId,
+        senderProviderRef: sender.providerRef,
+        receiverParticipantId: receiver,
+        documentType,
+        xml,
+        // The same document always gets the same key: when a timeout hides
+        // whether it went out, the retry cannot deliver it twice.
+        idempotencyKey: sha256(`${tenantId}:${invoiceId}:${outgoing.xmlSha256}`),
+      });
+    } catch (err) {
+      // Outcome unknown (timeout, provider down). Mark the attempt failed so
+      // the user can retry; the provider dedupes the retry by the key above.
+      this.logger.warn(`E-invoice send failed at ${this.provider.key}: ${err instanceof Error ? err.message : "unknown"}`);
+      await this.applyStatus(db, tenantId, outgoing, { messageId: "", status: "failed", reason: "provider_unavailable", occurredAt: new Date() });
+      return this.getInvoiceStatus(db, invoiceId);
+    }
     await db
       .update(schema.outgoingEInvoices)
       .set({ providerMessageId: result.messageId, updatedAt: new Date() })
@@ -269,16 +312,47 @@ export class EInvoicingService {
    */
   async handleWebhook(providerKey: string, request: WebhookRequest) {
     if (providerKey !== this.provider.key) throw new NotFoundException("einvoicing_unknown_provider");
-    const events = this.provider.parseWebhook(request);
+    const events = await this.provider.parseWebhook(request);
     let handled = 0;
     for (const event of events) {
       if (event.kind === "status") handled += (await this.webhookStatus(event.update)) ? 1 : 0;
       else if (event.kind === "incoming") handled += (await this.webhookIncoming(event.document)) ? 1 : 0;
-      // Asynchronous registrations need a lookup of pending participants,
-      // which is added with the first provider that registers asynchronously.
-      else this.logger.warn(`Ignoring e-invoicing participant event from ${providerKey}`);
+      else handled += (await this.webhookParticipant(event)) ? 1 : 0;
     }
     return { ok: true, received: events.length, handled };
+  }
+
+  /** The provider finished (or refused) an asynchronous registration, e.g. after the owner verified the company. */
+  private async webhookParticipant(event: Extract<WebhookEvent, { kind: "participant" }>): Promise<boolean> {
+    if (!event.providerRef) {
+      this.logger.warn("E-invoicing participant event without a provider reference");
+      return false;
+    }
+    const [found] = await this.dbService.sql<{ tenant_id: string | null }[]>`
+      SELECT einvoice_tenant_for_provider_ref(${this.provider.key}, ${event.providerRef}) AS tenant_id`;
+    if (!found?.tenant_id) {
+      this.logger.warn("E-invoicing participant event for an unknown registration");
+      return false;
+    }
+    await this.inTenant(found.tenant_id, (db) =>
+      db
+        .update(schema.einvoiceParticipants)
+        .set({
+          status: event.status,
+          lastError: event.error ?? null,
+          actionUrl: null,
+          registeredAt: event.status === "registered" ? new Date() : null,
+          updatedAt: new Date(),
+        })
+        .where(
+          and(
+            eq(schema.einvoiceParticipants.provider, this.provider.key),
+            eq(schema.einvoiceParticipants.providerRef, event.providerRef!),
+            notInArray(schema.einvoiceParticipants.status, ["deregistered"]),
+          ),
+        ),
+    );
+    return true;
   }
 
   private async webhookStatus(update: DeliveryStatusUpdate): Promise<boolean> {
@@ -346,6 +420,13 @@ export class EInvoicingService {
       return fn(drizzleTx(tx, schema));
     }) as Promise<T>;
   }
+}
+
+/** VAT number with its country prefix, the form providers expect ("BE0202239951", "NO923609016MVA"). */
+export function vatWithPrefix(dic: string, country: string): string {
+  const v = dic.replace(/[\s.\-]/g, "").toUpperCase();
+  const prefixed = /^[A-Z]{2}/.test(v) ? v : `${country}${v}`;
+  return /^NO\d{9}$/.test(prefixed) ? `${prefixed}MVA` : prefixed;
 }
 
 function isUniqueViolation(err: unknown): boolean {

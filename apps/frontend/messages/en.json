@@ -115,8 +115,8 @@
         "description": "The whole app and your invoices work in three languages from day one."
       },
       "qr": {
-        "title": "A QR payment code on every invoice",
-        "description": "A Czech Banking Association QR code: your customer just scans and pays."
+        "title": "A payment QR code on your invoices",
+        "description": "QR Platba for Czech accounts, PAY by square for Slovak ones and the EPC code for euro IBAN accounts: your customer just scans and pays."
       },
       "bankSync": {
         "title": "Bank and PayPal payments match themselves",
@@ -127,8 +127,8 @@
         "description": "Once an invoice is overdue, the customer gets a reminder with the invoice link and QR payment."
       },
       "vat": {
-        "title": "VAT return for EPO",
-        "description": "The XML VAT return and control statement, built from your invoices and expenses."
+        "title": "VAT and GST returns from your invoices",
+        "description": "Czech and Slovak companies get the VAT return and control statement as XML, ready to file. In the UK, Ireland, Australia, New Zealand, Canada and Singapore you see the figure for each box of your return."
       },
       "expenses": {
         "title": "Receipts from a photo",
@@ -279,6 +279,10 @@
         "slovakia": {
           "q": "Does Billanta work for Slovakia?",
           "a": "Yes. The app is available in Slovak, looks customers up in the Slovak RPO register, puts a PAY by square QR code on invoices and plans are priced in euro. On the Plus plan it prepares the Slovak VAT return, control statement and EC sales list for eDane. It already creates UBL e-invoice files (Peppol BIS 3.0); sending over the Peppol network for the e-invoicing mandate from 2027 is in progress."
+        },
+        "countries": {
+          "q": "Can I use Billanta outside Czechia and Slovakia?",
+          "a": "Yes. Companies from Austria, Cyprus, Denmark, Estonia, Finland, Germany, Ireland, Latvia, Lithuania, Luxembourg, Malta, the Netherlands, Sweden, the UK, the US, Canada, Australia, New Zealand, Singapore and Hong Kong can sign up too. Invoices use your country's tax IDs, VAT rates and language (or English), and you see your country's tax calendar. Recurring invoices, reminders, bank payment matching, the client portal and the API work the same everywhere. German companies can download XRechnung files, and in the UK, Ireland, Australia, New Zealand, Canada and Singapore you see the figures for your return. ISDOC, the Czech and Slovak tax forms and the Pohoda and Money S3 exports are for Czech and Slovak companies only."
         },
         "isdoc": {
           "q": "What is ISDOC and why do I need it?",
@@ -1383,7 +1387,11 @@
       "vatId": "VAT ID",
       "taxIdInvalid": "This ID does not match the format of the customer's country.",
       "branch": "Head office or branch",
-      "branchHint": "A Thai VAT-registered buyer is named on the tax invoice with its head office (00000 or \"สำนักงานใหญ่\") or the 5-digit branch number from its VAT certificate."
+      "branchHint": "A Thai VAT-registered buyer is named on the tax invoice with its head office (00000 or \"สำนักงานใหญ่\") or the 5-digit branch number from its VAT certificate.",
+      "peppolId": "Customer's Peppol ID",
+      "peppolHint": "The customer's address on the Peppol network, e.g. 0208:0403199702 for a Belgian company or 0192:974760673 for a Norwegian one. Fill it in only when it differs from the address its company or VAT number gives.",
+      "peppolFormat": "A Peppol ID looks like scheme:number, e.g. 0208:0403199702.",
+      "peppolChecksum": "The number in this Peppol ID fails its check digit."
     },
     "detail": {
       "title": "Contact detail",
@@ -2173,6 +2181,7 @@
       "countryHint": "Two-letter country code: CZ, SK, DE…",
       "registryNoteHint": "Companies in the commercial register must state it on invoices. Sole traders can leave it empty.",
       "ibanHint": "The account number and bank code are enough – IBAN is mainly needed for payments from abroad.",
+      "ibanHintSwissQr": "Invoices in CHF and EUR get a Swiss QR-bill with this IBAN. With a QR-IBAN each invoice gets a QR reference, otherwise an RF reference made from the invoice number.",
       "defaultDueDaysHint": "How many days after issue a new invoice is due. Usually 14.",
       "defaultsMoved": "Invoice defaults are in",
       "defaultsLink": "Settings › Invoices",
@@ -2700,7 +2709,8 @@
         "modes": {
           "cnb_daily": "Daily ČNB rate",
           "none": "Don't print the {home} conversion",
-          "ecb_daily": "Daily ECB rate"
+          "ecb_daily": "Daily ECB rate",
+          "official": "Official {bank} rate"
         },
         "cnbDailyHint": "The ČNB rate valid on the date of taxable supply, as § 38 of the Czech VAT Act requires for VAT. If ČNB published no rate that day, the last earlier one is used. A document with VAT always uses this rate.",
         "noneHint": "The document won't show a conversion to CZK. The ČNB rate is still saved for your reports.",
@@ -2737,7 +2747,10 @@
         "hintPack": "How an amount in a foreign currency is converted to {home}. The rate is saved with the document when it is issued and does not change after that.",
         "ecbDailyHintPack": "The ECB reference rate of the day (a cross rate for currencies outside the euro). If your country prescribes another rate, such as your central bank's, type it into the document.",
         "nonePayerPack": "A VAT payer must state the VAT in {home} on the invoice (Article 230 of the VAT Directive), so this option is not available. Invoices are issued with the ECB rate.",
-        "noneHintPack": "The document won't show a conversion to {home}. The ECB rate is still saved for your reports."
+        "noneHintPack": "The document won't show a conversion to {home}. The ECB rate is still saved for your reports.",
+        "officialHintPack": "The rate {bank} publishes for the tax point, by your country's rules. Where {bank} has no rate for that currency or day, the ECB cross rate is used and the document says so.",
+        "nonePayerOfficial": "A VAT payer must state the VAT in {home} on the invoice (Article 230 of the VAT Directive), so this option is not available. Invoices are issued with the {bank} rate.",
+        "noneHintOfficial": "The document won't show a conversion to {home}. The {bank} rate is still saved for your reports."
       },
       "groups": {
         "items": "Items",
@@ -4338,14 +4351,15 @@
       "no_ico": "Fill in the company IČO in the company settings first.",
       "business_ico_required": "Paid plans and add-ons are sold to businesses only. Fill in a valid IČO in the company settings first.",
       "business_vat_id_required": "Fill in the company's EU VAT ID in the company settings first.",
-      "business_country_unsupported": "For now, paid plans and add-ons are only sold to businesses in the EU.",
+      "business_country_unsupported": "We don't sell paid plans and add-ons to companies in this country yet.",
       "business_vat_id_invalid": "The EU VIES register doesn't know this VAT ID. Check it in the company settings.",
       "business_vat_check_unavailable": "We can't check the VAT ID in VIES right now. Please try again in a moment.",
       "pack_not_on_plan": "Your plan doesn't offer this pack.",
       "addon_not_on_plan": "Your plan doesn't offer this add-on.",
       "addon_unchanged": "The subscription already has this quantity.",
       "addon_needs_active_subscription": "More add-on units can be added once the trial is over and the subscription is being paid.",
-      "addon_payment_failed": "The card payment did not go through, so the add-on was not added. Check your card in the subscription portal."
+      "addon_payment_failed": "The card payment did not go through, so the add-on was not added. Check your card in the subscription portal.",
+      "business_tax_id_required": "Fill in a valid company registration number or VAT / GST number from your country in the company settings first."
     },
     "portalHint": "In the Stripe portal you can change your card or billing details and download invoices.",
     "sub": {
@@ -4389,8 +4403,9 @@
     "buyer": {
       "business_ico_required": "Paid plans and add-ons are sold to businesses. Fill in a valid IČO in the company settings first.",
       "business_vat_id_required": "Paid plans and add-ons are sold to businesses. Fill in the company's EU VAT ID in the company settings first.",
-      "business_country_unsupported": "For now, paid plans and add-ons are only sold to businesses in the EU.",
-      "link": "Open company settings"
+      "business_country_unsupported": "We don't sell paid plans and add-ons to companies in this country yet.",
+      "link": "Open company settings",
+      "business_tax_id_required": "Paid plans and add-ons are sold to businesses. Fill in a valid company registration number or VAT / GST number from your country in the company settings first."
     },
     "addons": {
       "title": "Packs and add-ons",
@@ -4966,11 +4981,11 @@
   },
   "about": {
     "title": "About Billanta",
-    "lead": "Billanta is an invoicing tool built on top of the open standards that already run Czech and Slovak invoicing – not around them.",
+    "lead": "Billanta is an online invoicing tool for freelancers and small businesses. It started in Czechia and Slovakia, on top of the open standards local invoicing already runs on, and is now open to companies from 20 more countries.",
     "whatTitle": "What Billanta does",
-    "whatBody": "Billanta issues ISDOC invoices, fills in customer details from the ARES registry and keeps your numbering and VAT rates consistent. You can also dictate an invoice over Telegram or WhatsApp: the voice note becomes a draft, and it is issued only once you confirm it.",
+    "whatBody": "Billanta issues invoices with your country's VAT rates and tax IDs, keeps your numbering consistent, matches bank payments and reminds customers who have not paid. You can also dictate an invoice over Telegram or WhatsApp: the voice note becomes a draft, and it is issued only once you confirm it. Czech and Slovak companies also get ISDOC export and company details from the ARES and RPO registers.",
     "whoTitle": "Who it's for",
-    "whoBody": "We build it for freelancers and small businesses in the Czech Republic and Slovakia who do their own invoicing between client meetings, not for a finance department with its own IT.",
+    "whoBody": "We build it for freelancers and small businesses who do their own invoicing between client meetings, not for a finance department with its own IT.",
     "whyTitle": "Why we built this",
     "whyBody": "Invoicing always took us longer than it should: looking up company IDs in ARES, tracking invoice numbers by hand, opening a laptop for one line item. We wanted a tool that does that for us and leaves us one job: checking the invoice is right.",
     "seoTitle": "About Billanta – invoicing on ISDOC, ARES and QR"
@@ -5103,58 +5118,59 @@
         "name": "Free",
         "tagline": "To try it out and for the odd invoice",
         "cta": "Start free",
-        "features": [
-          "10 documents a month included",
-          "1 user + accountant",
-          "ISDOC, QR payment, registry lookup and VIES",
-          "5 AI credits a month",
-          "VAT threshold tracking and tax calendar",
-          "Time tracking and data backups"
-        ]
+        "features": {
+          "docs": "10 documents a month included",
+          "users": "1 user + accountant",
+          "isdoc": "ISDOC, QR payment, registry lookup and VIES",
+          "ai": "5 AI credits a month",
+          "czTax": "VAT threshold tracking and tax calendar",
+          "timeBackups": "Time tracking and data backups",
+          "csv": "CSV export of invoices and expenses"
+        }
       },
       "start": {
         "name": "Start",
         "tagline": "For freelancers who invoice regularly",
         "cta": "Choose Start",
-        "features": [
-          "Unlimited documents",
-          "Bank and PayPal payment matching",
-          "Automatic reminders",
-          "Recurring invoices and client portal",
-          "Income tax figures",
-          "Export for Pohoda and Money S3",
-          "API and webhooks (1,000 requests)",
-          "30 AI credits a month",
-          "Free accountant access",
-          "Invoices without the Billanta footer"
-        ]
+        "features": {
+          "unlimited": "Unlimited documents",
+          "bankPaypal": "Bank and PayPal payment matching",
+          "reminders": "Automatic reminders",
+          "recurringPortal": "Recurring invoices and client portal",
+          "incomeTax": "Income tax figures",
+          "pohoda": "Export for Pohoda and Money S3",
+          "api1k": "API and webhooks (1,000 requests)",
+          "ai30": "30 AI credits a month",
+          "accountantFree": "Free accountant access",
+          "noFooter": "Invoices without the Billanta footer"
+        }
       },
       "plus": {
         "name": "Plus",
         "tagline": "AI does most of the work",
         "cta": "Choose Plus",
-        "features": [
-          "Everything in Start",
-          "150 AI credits a month",
-          "VAT return, control and summary statements for CZ and SK",
-          "Card payments on invoices",
-          "3 users + accountant",
-          "API and webhooks (10,000 requests)",
-          "Priority support"
-        ]
+        "features": {
+          "allStart": "Everything in Start",
+          "ai150": "150 AI credits a month",
+          "vatFilings": "VAT return, control and summary statements for CZ and SK",
+          "cards": "Card payments on invoices",
+          "users3": "3 users + accountant",
+          "api10k": "API and webhooks (10,000 requests)",
+          "priority": "Priority support"
+        }
       },
       "business": {
         "name": "Business",
         "tagline": "For teams and several companies",
         "cta": "Choose Business",
-        "features": [
-          "Everything in Plus",
-          "Net income split between up to 10 partners",
-          "10 users with roles",
-          "500 AI credits a month",
-          "API and webhooks (50,000 requests)",
-          "Priority support"
-        ]
+        "features": {
+          "allPlus": "Everything in Plus",
+          "netIncome": "Net income split between up to 10 partners",
+          "users10": "10 users with roles",
+          "ai500": "500 AI credits a month",
+          "api50k": "API and webhooks (50,000 requests)",
+          "priority": "Priority support"
+        }
       }
     },
     "limitsNote": "Free covers 10 documents a month; credit notes don't count. You can try the Pohoda or Money S3 export once a month, and the VAT files once.",
@@ -5176,7 +5192,7 @@
         "types": "Invoices, proformas, credit notes and quotes",
         "isdoc": "ISDOC, QR payment, registry lookup and VIES",
         "currencies": "Foreign currencies with central-bank rates",
-        "languages": "Documents in Czech, Slovak and English",
+        "languages": "Documents in {count} languages",
         "recurring": "Recurring invoices",
         "reminders": "Overdue reminders",
         "bank": "Bank payment matching",
@@ -5202,7 +5218,10 @@
         "stripe": "Stripe payment sync",
         "vatFilingsSk": "VAT return, control and summary statements (SK)",
         "netIncome": "Net income: partners in the split",
-        "webhooks": "Webhooks"
+        "webhooks": "Webhooks",
+        "packCalendar": "Tax calendar – {country}",
+        "returnSummary": "{form} return summary",
+        "csvExport": "CSV export of invoices and expenses"
       },
       "cell": {
         "docsFree": "10",
@@ -5245,7 +5264,8 @@
       "items": [
         {
           "q": "Is Billanta free?",
-          "a": "Yes. The Free plan has no time limit and needs no card. It includes 10 documents a month. If you need more, Start has no document limit. ISDOC, QR payments and company lookup in the ARES registry are in every plan."
+          "a": "Yes. The Free plan has no time limit and needs no card. It includes 10 documents a month. If you need more, Start has no document limit. ISDOC, QR payments and company lookup in the ARES registry are in every plan.",
+          "aOther": "Yes. The Free plan has no time limit and needs no card. It includes 10 documents a month. If you need more, Start has no document limit."
         },
         {
           "q": "Do the prices include VAT?",
@@ -5277,7 +5297,8 @@
         },
         {
           "q": "Can I add users or companies without a bigger plan?",
-          "a": "Yes. On Plus and Business you can add a user for {extraUser} a month, on paid plans a partner in the net income split for {extraPartner}, and on any plan 10 more companies for {companySlots} a month. Cancel an add-on any time."
+          "a": "Yes. On Plus and Business you can add a user for {extraUser} a month, on paid plans a partner in the net income split for {extraPartner}, and on any plan 10 more companies for {companySlots} a month. Cancel an add-on any time.",
+          "aOther": "Yes. On Plus and Business you can add a user for {extraUser} a month, and on any plan 10 more companies for {companySlots} a month. Cancel an add-on any time."
         }
       ]
     },
@@ -5330,8 +5351,24 @@
           "name": "10 company slots",
           "body": "Create 10 more companies as their owner."
         }
-      }
-    }
+      },
+      "currencyNote": "Packs and add-ons are priced in euro and koruna only, so they can't be added to a plan paid in {currency} yet."
+    },
+    "standards": {
+      "ubl": "UBL e-invoice",
+      "xrechnung": "XRechnung",
+      "ksef": "KSeF file",
+      "epcQr": "EPC payment QR code",
+      "vies": "VIES VAT ID check"
+    },
+    "packTax": {
+      "calendar": "Tax calendar – {country}",
+      "calendarReturn": "Tax calendar and {form} return summary – {country}",
+      "return": "{form} return summary"
+    },
+    "limitsNotePack": "Free covers 10 documents a month; credit notes don't count.",
+    "notOnSale": "We don't sell paid plans to companies in this country yet. Free works everywhere, with no time limit.",
+    "countryLabel": "Your company's country"
   },
   "cookies": {
     "banner": {
@@ -5861,7 +5898,8 @@
       "markPaidShort": "Paid",
       "viewPdf": "Open PDF",
       "previewPdf": "PDF preview (draft, without number and payment QR)",
-      "ksefHint": "The invoice as an FA(3) file. Upload it yourself in Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta does not send it to KSeF."
+      "ksefHint": "The invoice as an FA(3) file. Upload it yourself in Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta does not send it to KSeF.",
+      "hybridPdfHint": "The invoice PDF with the e-invoice XML (EN 16931) inside. A German customer accepts it as an e-invoice and reads the data automatically. XRECHNUNG profile for public buyers with a Leitweg-ID."
     },
     "confirm": {
       "back": "Back",
@@ -6159,6 +6197,9 @@
       "editNote": "You already sent this invoice to the customer ({date}). After editing, the detail page will offer to send them the corrected version."
     },
     "fxLabelEcbOn": "ECB rate as of {date}",
+    "fxLabelEcbCrossOn": "ECB cross rate as of {date}",
+    "fxLabelBankOn": "{bank} rate as of {date}",
+    "fxLabelBankMonth": "{bank} rate for {month}",
     "received": {
       "title": "Payment received",
       "date": "Received",
@@ -6204,9 +6245,56 @@
       "currency_mismatch": "The payment is in a different currency than the document.",
       "invoice_number_exhausted": "The number series has run out. Change its format in settings.",
       "rate_limited": "Too many attempts in a short time. Try again in a moment.",
-      "self_billed_by_platform": "The platform issues this invoice itself (self-billing). Record its number in Settings → Platform payouts instead."
+      "self_billed_by_platform": "The platform issues this invoice itself (self-billing). Record its number in Settings → Platform payouts instead.",
+      "einvoicing_disabled": "Sending via Peppol is not switched on here yet.",
+      "einvoicing_country_unsupported": "We don't support sending via Peppol for your company's country yet.",
+      "einvoicing_company_id_required": "Add the company's registration number in the company details.",
+      "einvoicing_dic_required": "Add the company's DIČ in the company details.",
+      "einvoice_participant_taken": "Another company already uses this Peppol address.",
+      "einvoice_participant_not_registered": "The company is not registered on Peppol yet.",
+      "einvoice_sealed_document": "A document with encrypted data can't be sent via Peppol.",
+      "einvoice_ubl_invalid": "The e-invoice failed validation. Fix the issues shown on the document.",
+      "einvoice_receiver_unknown": "The customer has no Peppol address. Add its company number, VAT number or Peppol ID.",
+      "einvoice_sender_mismatch": "The supplier address in the e-invoice doesn't match the company's Peppol registration.",
+      "einvoice_already_sent": "This document was already sent via Peppol."
     },
-    "searchLabel": "Search documents"
+    "searchLabel": "Search documents",
+    "peppolSend": {
+      "action": "Send via Peppol",
+      "title": "Send via Peppol",
+      "send": "Send",
+      "body": "The document goes out as an e-invoice (UBL, Peppol BIS 3.0) straight into the customer's accounting system. We keep the sent file as the archive copy.",
+      "alreadySent": "This document is already on the Peppol network. It can be sent again only after it was rejected or failed.",
+      "done": "Sent via Peppol: {status}",
+      "statusLabel": "Status",
+      "receiver": "Recipient: {id}",
+      "register": "Register the company on Peppol",
+      "registerAgain": "Get a new verification link",
+      "registered": "The company is registered on Peppol.",
+      "registerPending": "The registration is waiting for the company to be verified.",
+      "notRegistered": "Before you can send, the company has to be registered on Peppol as {id}.",
+      "verify": "Verify the company with the provider",
+      "idMissing": "The company details lack the company or VAT number its Peppol address is built from.",
+      "askOwner": "The owner or an admin of the company can start the registration.",
+      "status": {
+        "queued": "queued",
+        "sent": "sent",
+        "delivered": "delivered",
+        "reported": "reported",
+        "rejected": "rejected",
+        "failed": "failed"
+      },
+      "reason": {
+        "provider_unavailable": "the provider could not be reached, try again",
+        "recipient_not_found": "the recipient is not on Peppol",
+        "document_not_supported": "the recipient does not accept this document type",
+        "validation": "the document failed validation",
+        "recipient_rejected": "the recipient rejected the document",
+        "transport": "transport error",
+        "duplicate": "duplicate document",
+        "other": "other error"
+      }
+    }
   },
   "invite": {
     "title": "Team invitation",
@@ -6612,8 +6700,8 @@
   "featurePages": {
     "indexTitle": "Invoicing features",
     "indexHeading": "Everything invoicing needs for freelancers and small businesses",
-    "indexLead": "Each feature has its own page with how it works and answers to common questions.",
-    "indexDescription": "Invoicing features: QR payments, ISDOC, ARES lookup, reminders, bank payment matching, recurring invoices, Czech VAT returns, Pohoda and Money S3 export.",
+    "indexLead": "Each feature has its own page with how it works and answers to common questions. ISDOC, the Czech and Slovak VAT filings and the Pohoda and Money S3 exports are for Czech and Slovak companies only.",
+    "indexDescription": "Invoicing features: reminders, bank payment matching, recurring invoices, QR payments, AI drafts and an API, plus ISDOC, VAT filings and Pohoda and Money S3 exports for Czech and Slovak companies.",
     "breadcrumb": "Features",
     "allFeatures": "All features",
     "pointsTitle": "What it does",
@@ -7018,26 +7106,26 @@
       },
       "currencies": {
         "name": "Foreign-currency invoices",
-        "title": "Invoices in euros and other currencies with ČNB rates",
-        "description": "Invoice in EUR, USD and other currencies. The Czech National Bank rate for the taxable supply date is filled in automatically and converted to CZK for VAT.",
-        "lead": "Foreign clients pay in their currency, your VAT stays right in crowns.",
+        "title": "Invoices in euros and other currencies with official exchange rates",
+        "description": "Invoice in EUR, USD and other currencies. The exchange rate for the supply date fills in by itself and the VAT is converted to your home currency: at the Czech National Bank rate for Czech companies, at the European Central Bank rate for the others.",
+        "lead": "Foreign clients pay in their currency, and your VAT is right in your home currency.",
         "points": [
           "Invoices in euros, dollars and other currencies",
-          "ČNB rate for the taxable supply date filled in at issue",
+          "The rate for the taxable supply date filled in at issue: ČNB for Czech companies, ECB for the others",
           "The rate can be adjusted by hand",
-          "Conversion to CZK for VAT returns and control statements",
+          "Amounts converted to your home currency for VAT filings and reports",
           "The invoice shows the bank account in the invoice's currency",
           "Reverse charge for foreign VAT payers"
         ],
         "steps": [
           "Pick the currency on the invoice.",
-          "The ČNB rate is filled in when you issue it.",
-          "VAT exports convert the amounts to CZK."
+          "The exchange rate is filled in when you issue it.",
+          "VAT exports and reports convert the amounts to your home currency."
         ],
         "faq": [
           {
             "q": "Which rate is used?",
-            "a": "The ČNB rate for the taxable supply date. If it can't be loaded at that moment, it is filled in during the VAT export."
+            "a": "For a Czech company, the ČNB rate for the taxable supply date; if it can't be loaded at that moment, it is filled in during the VAT export. For Slovak companies and companies from other countries, the European Central Bank reference rate. You can always change the rate by hand."
           },
           {
             "q": "Can I have a euro account?",
@@ -7254,10 +7342,10 @@
       "bilingual": {
         "name": "Bilingual invoices",
         "title": "Bilingual invoices for foreign customers",
-        "description": "Labels on the PDF invoice can be in two languages, e.g. “Datum vystavení / Issue date”. Czech, Slovak and English.",
+        "description": "Labels on the PDF invoice can be in two languages, e.g. “Datum vystavení / Issue date”. You can pick from 16 languages, including Czech, Slovak, English and German.",
         "lead": "Your foreign customer understands the invoice, and so does your local accountant.",
         "points": [
-          "Second label language: Czech, Slovak or English",
+          "Second label language: any of the 16 document languages",
           "The whole app and emails in three languages",
           "Invoices in foreign currency with exchange-rate conversion",
           "If the invoice is already in that language, it stays single-language"
@@ -7301,7 +7389,7 @@
       "requirements": {
         "name": "Mandatory details check",
         "title": "Mandatory invoice details check",
-        "description": "Billanta warns you before issuing when an invoice is missing a detail required by Czech or Slovak VAT or commercial law – company ID, VAT number, address.",
+        "description": "Billanta warns you before issuing when an invoice is missing a detail the law requires – company ID, VAT number, address. Czech and Slovak invoices are checked against Czech and Slovak VAT and commercial law, invoices from other countries against that country's invoice rules.",
         "lead": "An invoice missing a mandatory detail may be unusable for your customer. Billanta checks it before you send it and tells you exactly what to add.",
         "points": [
           "Checks tax document requirements under § 29 of the Czech VAT Act and § 435 of the Civil Code",
@@ -9160,7 +9248,10 @@
       "noLiability": "The result comes with no warranty, and we are not liable for decisions made based on it.",
       "noWarranty": "The result is for information only and comes with no warranty. Check the details before you use them.",
       "invoiceCtaTemplates": "Invoice templates to fill in online",
-      "toc": "Contents"
+      "toc": "Contents",
+      "langOnlyTitle": "This guide is not written in this language yet",
+      "langOnlyText": "“{name}” has not been written in this language yet. You can read it in English.",
+      "langOnlyEn": "Open the English version"
     },
     "calculators": {
       "indexTitle": "Calculators and tools for businesses",
@@ -9197,7 +9288,7 @@
           "name": "Does the flat-rate tax pay off?",
           "title": "Does the Czech flat-rate tax pay off? Compared with flat-rate and actual expenses",
           "description": "Compare the Czech flat-rate tax (paušální daň) with the regular regime using flat-rate or actual expenses. Tax and insurance for each option, child credits and a clear recommendation.",
-          "lead": "Enter your yearly income and, if you like, actual expenses. We compare the flat-rate tax with flat-rate and actual expenses and show which comes out cheapest.",
+          "lead": "Enter your yearly income and, if you like, actual expenses. We compare the Czech flat-rate tax (paušální daň) with flat-rate and actual expenses and show which comes out cheapest.",
           "keywords": "flat-rate tax pausalni dan band sole trader czech flat-rate expenses actual expenses comparison",
           "fields": {
             "year": "Year",
@@ -9344,7 +9435,7 @@
         },
         "fx": {
           "name": "ČNB exchange rate converter",
-          "title": "ČNB exchange rates and currency converter",
+          "title": "Czech National Bank (ČNB) exchange rates and currency converter",
           "description": "Today's Czech National Bank (ČNB) exchange rates and conversion between any two currencies on the list, CZK included, for invoices in a foreign currency.",
           "lead": "The ČNB publishes rates every working day after 14:30. Czech VAT uses these rates to convert foreign-currency invoices.",
           "keywords": "cnb exchange rate czk eur usd convert currency foreign invoice",
@@ -10117,6 +10208,267 @@
             "body": "Slovak VAT payers will send e-invoices to businesses over Peppol, and every Slovak business must be able to receive them. See what changes and who it applies to.",
             "partnerBody": "From 2027 every Slovak business must be able to receive e-invoices. Share our guide with your clients or members, with a quick check of whether the mandate applies to them.",
             "cta": "Read the guide"
+          }
+        },
+        "cryptoTax": {
+          "name": "Crypto tax",
+          "title": "How cryptocurrency is taxed: general rules and country pages",
+          "description": "How selling, swapping and earning crypto is usually taxed: gains as property or other income, holding periods, swaps, mining and staking, VAT in the EU and getting paid in crypto. With a page per country and official sources.",
+          "lead": "Most countries tax crypto when you sell it, swap it or spend it, and some also when you earn it. The details differ a lot: one country exempts coins held long enough, another taxes every swap. Here are the common rules and a page for each country we checked against its law.",
+          "keywords": "crypto tax, bitcoin tax, cryptocurrency taxation, crypto gains, holding period, staking tax, mining tax, paid in crypto, Hedqvist, VAT on bitcoin",
+          "principlesTitle": "Crypto is usually taxed as property",
+          "principles": [
+            "Tax authorities generally do not treat crypto as money. The US calls digital assets property, Czechia an intangible movable thing, and the UK taxes them under Capital Gains Tax. What you pay tax on is the gain when you get rid of the coins.",
+            "The gain is the price you got minus what you paid for the coins and the fees. Some countries tax it as a capital gain with its own rate, for example Austria at 27.5 % or the US with lower rates for long-term gains. Others add it to your other income and use the normal progressive rates, as Czechia, Slovakia and Germany do.",
+            "Losses are handled very differently. In Czechia and Slovakia a loss from crypto is simply ignored. Germany lets you offset it only against other private sales, and the US limits the deduction from other income to $3,000 a year.",
+            "Whatever the country, keep a record of every purchase, sale and swap: the date, the amount and the value in your own currency at that moment. An exchange will not always give you a report you can use as it is."
+          ],
+          "holdingTitle": "Holding periods and small amounts",
+          "holding": [
+            "Some countries exempt the gain if you held the coins long enough. In Germany a private sale more than one year after buying is tax-free. In Czechia the period is more than three years. Austria had a one-year period too, but crypto bought after 28 February 2021 is taxed however long you hold it.",
+            "Other countries have no exemption at all. The US has lower rates for coins held more than one year, but no exemption. Slovakia and the UK have no holding period for crypto.",
+            "Rules for small amounts differ as well. Czechia exempts all crypto proceeds in a year if they total no more than 100 000 Kč. Germany does not tax private sales whose total gain in a year is less than 1 000 €. The UK has a yearly allowance of £3,000 for all capital gains together."
+          ],
+          "swapsTitle": "Swaps and paying with crypto",
+          "swaps": [
+            "In most countries swapping one coin for another counts as a sale. Czechia, Slovakia, Germany, the UK and the US all tax a swap as if you sold the first coin for money and bought the second one. Paying for goods or services with crypto is a sale too.",
+            "Austria is the exception among the countries we cover: a swap between cryptocurrencies bought after February 2021 is not taxed. Tax is due when you exchange them for money, goods or services.",
+            "A swap can also restart the clock. In Germany the one-year period for the coins you receive starts on the day of the swap."
+          ],
+          "incomeTitle": "Mining, staking and other rewards",
+          "income": [
+            "Coins you receive as a reward are often taxed differently from coins you buy. The US and the UK tax staking and mining rewards as income at their market value on the day you receive them. Germany does the same for staking, lending and occasional mining, with a yearly limit of 256 € for this kind of income.",
+            "Czechia and Slovakia tax mined coins only when you sell or exchange them. Austria taxes mining income straight away, but staking rewards only when you sell them.",
+            "Mining done as a lasting activity can be a business. Then costs such as hardware and electricity can be deducted under the business rules."
+          ],
+          "vatTitle": "VAT on crypto in the EU",
+          "vat": [
+            "Exchanging bitcoin for normal money and back is exempt from VAT in the EU. The Court of Justice of the EU decided this in 2015 in the Hedqvist case (C-264/14): bitcoin serves as a means of payment, so exchanging it falls under the VAT exemption for currencies.",
+            "The Czech Financial Administration applies the same exemption to swaps between cryptocurrencies, and says that mining alone does not make anyone a VAT payer.",
+            "The exemption is about the coins themselves. If you sell goods or services and take crypto as payment, VAT on your sale works as usual. A Czech VAT payer uses the usual price of what was supplied as the tax base."
+          ],
+          "freelancerTitle": "Getting paid in crypto as a freelancer",
+          "freelancer": [
+            "If a client pays you in crypto, it is still a payment for your work. You issue the invoice as usual and the income is business income. The IRS says it directly: a contractor paid in crypto has income equal to its fair market value in dollars on the day it arrives, and self-employment tax applies.",
+            "From that day you hold coins. If their price then changes and you later sell or swap them, that is a separate transaction, taxed under the rules on your country page.",
+            "It helps to set the price on the invoice in a normal currency and note that the client paid in crypto. Your books then show the income at the agreed amount."
+          ],
+          "countriesTitle": "Rules by country",
+          "countriesLead": "Each country page sums up the rules from the law and the tax authority’s own guidance, with links to them and the date we checked them.",
+          "colCountry": "Country",
+          "colRule": "How gains are taxed",
+          "colHolding": "Holding period",
+          "billantaTitle": "How Billanta helps",
+          "billanta": [
+            "Invoices in foreign currencies, converted at the central bank rate for the tax point date (Czech National Bank for Czech companies, ECB for Slovak ones).",
+            "Marking an invoice as paid with the real payment date, including partial payments.",
+            "A note on the invoice, for example that the client paid in crypto, and an internal note only you can see.",
+            "Expenses and receipts in one place, and bank payments matched to invoices."
+          ],
+          "billantaNot": "Billanta does not track crypto wallets or calculate crypto gains. For that, use your exchange’s reports or a crypto tax tool, and an accountant.",
+          "sourcesTitle": "Sources",
+          "sourceHedqvist": "Court of Justice of the EU: case C-264/14 Hedqvist (2015)",
+          "sourceGfr": "Czech Financial Administration: information on taxing cryptocurrency transactions (2022, in Czech)",
+          "sourcesCountries": "The sources for each country are listed on its own page.",
+          "officialSource": "The Hedqvist judgment of the Court of Justice of the EU",
+          "disclaimer": "This guide sums up general rules and is not tax advice. Crypto tax rules change often and depend on your situation, so check the official sources or ask a tax adviser before you file.",
+          "country": {
+            "title": "Crypto tax in {country}",
+            "regimeTitle": "How crypto is taxed",
+            "holdingTitle": "Holding period",
+            "smallTitle": "Exemptions and allowances",
+            "swapsTitle": "Swaps and paying with crypto",
+            "miningTitle": "Mining, staking and rewards",
+            "reportingTitle": "Reporting",
+            "sourcesTitle": "Official sources",
+            "hubLink": "General rules and other countries",
+            "otherCountries": "Crypto tax in other countries",
+            "disclaimer": "This page sums up the rules from the official sources above and is not tax advice. Check them, or ask a tax adviser, before you file."
+          },
+          "countries": {
+            "CZ": {
+              "summary": "Other income at 15 % or 23 %; a loss is ignored",
+              "holdingShort": "Exempt after more than 3 years",
+              "description": "How crypto is taxed in Czechia: other income at 15 % or 23 %, exemption after more than three years or for yearly proceeds up to 100 000 Kč, swaps, mining and reporting.",
+              "lead": "In Czechia a private person pays income tax on crypto sales as other income. Since 15 February 2025 the law has two exemptions: one after more than three years of holding, one for small yearly proceeds.",
+              "regime": [
+                "Income from selling crypto is other income under § 10 of the Income Tax Act (586/1992 Sb.). It is added to your other taxable income and taxed at 15 %, or at 23 % on the part of the tax base above 36 times the average wage.",
+                "You can deduct the documented purchase price of the coins you sold and the costs of the sale. If your expenses are higher than the income, the difference is ignored, so a loss from crypto does not lower your other tax.",
+                "If you trade crypto as a business, the income is business income under § 7 instead."
+              ],
+              "holding": [
+                "Income from transferring crypto is exempt if more than three years passed between buying and selling (§ 4 odst. 1 písm. zk). Merging tokens, or the issuer exchanging them for new ones, does not interrupt the period. If you inherit coins from a relative in the direct line or a spouse, their holding time counts too.",
+                "Time you held the coins before 15 February 2025, when the rule took effect, counts toward the three years.",
+                "If income exempt this way is more than 40 000 000 Kč in a year, a proportional part of it is taxed after all."
+              ],
+              "small": [
+                "All income from paid transfers of crypto in a year is exempt if it totals no more than 100 000 Kč (§ 4 odst. 1 písm. zj). The limit counts what you received, not your profit, and it is all or nothing: above 100 000 Kč the whole amount is taxable.",
+                "For 2025 only income from 15 February 2025 counts toward the limit, according to the Financial Administration.",
+                "The exemption does not apply to crypto that was part of your business assets, until three years after the business ended. The general 50 000 Kč exemption for occasional income does not apply to crypto."
+              ],
+              "swaps": [
+                "Exchanging one cryptocurrency for another, or paying for goods and services with crypto, is taxed like a sale, according to the Financial Administration. The value is set in Czech koruna at the time of the transaction; if there is no direct rate, it is converted through another currency such as the US dollar.",
+                "The law does not name a method such as FIFO or average cost. Keep records of every purchase so you can show what you paid for the coins you sold."
+              ],
+              "mining": [
+                "According to the Financial Administration, mining does not create income when the coins are mined. Income arises when you sell or exchange them: business income if mining is your business, other income if not.",
+                "The official guidance does not cover staking, so this page does not describe it."
+              ],
+              "reporting": [
+                "Taxable crypto income goes in your income tax return for the year.",
+                "An exempt income higher than 5 000 000 Kč must be reported to the tax office by the deadline for the return, with the amount, how and when you got it (§ 38v). Not reporting it can cost a fine of up to 15 % of the unreported income.",
+                "A business that is a VAT payer and is paid in crypto uses the usual price of what it supplied as the VAT base."
+              ]
+            },
+            "SK": {
+              "summary": "Other income at 19 % to 35 %, plus health insurance; a loss is ignored",
+              "holdingShort": "None",
+              "description": "How crypto is taxed in Slovakia: other income at the progressive rates of 19 % to 35 %, health insurance on top, no holding period, swaps and mining.",
+              "lead": "In Slovakia a sale of crypto is other income taxed at the normal progressive rates. There is no holding period and no small-amount exemption, and health insurance is due on top.",
+              "regime": [
+                "Income from selling crypto is other income under § 8 ods. 1 písm. t) of the Income Tax Act (595/2003 Z. z.). It is taxed at the progressive rates of § 15, that is 19 %, 25 %, 30 % or 35 % depending on the size of your tax base.",
+                "You can deduct the purchase price. If the expenses are higher than the income, the loss is ignored.",
+                "Health insurance of 15 % is due on the tax base from this income (7.5 % for people with a disability), settled in the yearly health insurance reconciliation. According to the Financial Administration, health and social insurance you paid can be deducted as an expense."
+              ],
+              "holding": [
+                "Slovakia has no holding period for crypto. A sale is taxable however long you held the coins."
+              ],
+              "small": [
+                "There is no exemption for small amounts of crypto income. The 500 € yearly exemption for some other kinds of income does not apply to crypto."
+              ],
+              "swaps": [
+                "The law counts exchanging crypto for other property, another crypto-asset or a service as a sale (§ 2 písm. ai). The Financial Administration gives paying for a car with crypto as an example of a taxable exchange.",
+                "In an exchange the income is valued at fair value (§ 17 ods. 43). For coins you got in an earlier exchange, their fair value at that time is your purchase price.",
+                "For inherited or gifted coins you can deduct only costs such as notary fees."
+              ],
+              "mining": [
+                "Mined crypto is taxed only when you sell it (§ 8 ods. 17). The cost of mining, such as electricity, is an expense, according to the Financial Administration.",
+                "The law and the Financial Administration’s guidance do not describe staking separately, so this page does not either."
+              ],
+              "reporting": [
+                "Declare the income in your income tax return for the year. The health insurance is then settled in the yearly reconciliation with your health insurer."
+              ]
+            },
+            "DE": {
+              "summary": "Private sale at your income tax rate (up to 45 %)",
+              "holdingShort": "Tax-free after 1 year",
+              "description": "How crypto is taxed in Germany: private sales within one year at your income tax rate, the 1 000 € limit, swaps, staking and mining under the Finance Ministry letter of 6 March 2025.",
+              "lead": "In Germany crypto held privately is taxed only when you sell it within a year of buying. After a year the gain is tax-free. Rewards from staking and lending are taxed when you receive them.",
+              "regime": [
+                "Selling crypto within one year of buying is a private sale (privates Veräußerungsgeschäft, § 23 EStG). The gain is added to your other income and taxed at your personal rate, which goes up to 45 % (§ 32a EStG).",
+                "Losses from private sales can be offset only against gains from private sales: in the same year, the year before or later years.",
+                "According to the Federal Ministry of Finance, frequent trading can count as a business, which has its own rules."
+              ],
+              "holding": [
+                "If more than one year passes between buying and selling, the gain is tax-free. For currency and payment tokens the period is not extended, even if you earn rewards with them.",
+                "You can track each unit to show which coins you sold. If you cannot, the coins bought first count as sold first for the holding period. For the gain you can use the average cost or, as a simplification, the first in, first out method. The rules apply to each wallet separately."
+              ],
+              "small": [
+                "Gains from all private sales in a year are tax-free if together they are less than 1 000 €. It is a limit, not an allowance: at 1 000 € or more the whole gain is taxed.",
+                "Income from staking, lending and occasional mining has its own yearly limit of 256 €, together with other income of this kind (§ 22 Nr. 3 EStG). It works the same way."
+              ],
+              "swaps": [
+                "Swapping one coin for another is a sale of the first coin. The proceeds are the market value of the coins you receive, and that value plus fees is the cost of the new coins. Their one-year period starts on the day of the swap.",
+                "Paying for goods or services with crypto is a sale too. The proceeds are the agreed price in euros or the market value of the coins."
+              ],
+              "mining": [
+                "Staking and lending rewards are income under § 22 Nr. 3 EStG at their market value when you receive them. You may use the time from which you can claim them instead.",
+                "Mining and forging done on a lasting basis are business income, where hardware and electricity are deductible. Occasional mining falls under § 22 Nr. 3.",
+                "Coins from mining, staking and lending count as bought on the day you receive them, so their one-year period starts then."
+              ],
+              "reporting": [
+                "Declare private sales and other income in your yearly income tax return. The Ministry expects you to keep records of each transaction, such as exports from exchanges and wallet data."
+              ]
+            },
+            "AT": {
+              "summary": "Special rate of 27.5 %",
+              "holdingShort": "None for coins bought after 28 Feb 2021",
+              "description": "How crypto is taxed in Austria: 27.5 % on gains and ongoing income from crypto bought after February 2021, tax-free swaps between coins, mining, staking and tax withheld by Austrian providers.",
+              "lead": "Since March 2022 Austria taxes crypto like other capital income: 27.5 % on gains and on ongoing income, however long you held the coins. Swaps between cryptocurrencies are not taxed.",
+              "regime": [
+                "Income from crypto is capital income under § 27b EStG: ongoing income, for example from lending or mining, and gains from selling. It is taxed at the special rate of 27.5 % (§ 27a).",
+                "Losses can be offset against other capital income, according to the Federal Ministry of Finance.",
+                "These rules apply to crypto bought after 28 February 2021. Older coins follow the old rules for speculative sales (§ 31): a sale within one year of buying is taxed at the normal rates, a later sale is tax-free."
+              ],
+              "holding": [
+                "Crypto bought after 28 February 2021 has no holding period. A gain is taxed whenever you sell.",
+                "For coins bought earlier, a sale more than one year after buying is tax-free."
+              ],
+              "small": [
+                "The Ministry names no small-amount exemption under the current rules.",
+                "Under the old rules for coins bought before March 2021, speculative gains are tax-free if they total no more than 440 € a year, and their losses cannot be offset."
+              ],
+              "swaps": [
+                "Swapping one cryptocurrency for another is not taxed. Costs connected with the swap are ignored.",
+                "Exchanging crypto for money, goods or services is taxed."
+              ],
+              "mining": [
+                "Mining is ongoing income, taxed at 27.5 % when you receive the coins. Fees for lending out crypto are ongoing income too.",
+                "Staking rewards, airdrops, bounties and coins from a hard fork are not taxed when you get them, only when you sell them. If a so-called staking product is really a loan of your coins, the rewards are taxed when you receive them, according to the Ministry."
+              ],
+              "reporting": [
+                "Austrian crypto providers withhold the capital gains tax (KESt) on gains after 31 December 2023. The withheld tax settles it, so you do not need to declare that income.",
+                "Income through foreign providers, or where no tax was withheld, goes in your income tax return."
+              ]
+            },
+            "GB": {
+              "summary": "Capital Gains Tax at 18 % or 24 %",
+              "holdingShort": "None",
+              "description": "How crypto is taxed in the UK: Capital Gains Tax at 18 % or 24 %, the £3,000 allowance, pooling, swaps, and Income Tax on mining and staking.",
+              "lead": "In the UK you pay Capital Gains Tax when you dispose of crypto, which includes swapping and spending it. Tokens from mining, staking and lending are taxed as income when you receive them.",
+              "regime": [
+                "A gain from disposing of cryptoassets is subject to Capital Gains Tax. GOV.UK gives a rate of 18 % on the part that falls within your basic rate band and 24 % above it.",
+                "Tokens of the same type are pooled and their cost is the average. Tokens bought on the same day as a sale, or in the 30 days after it, are matched to the sale first.",
+                "You can deduct fees, the costs of advertising, drafting contracts and valuation, and the share of the pool cost. You cannot deduct mining equipment or electricity, or costs already claimed for Income Tax."
+              ],
+              "holding": [
+                "There is no holding period. Every disposal counts, however long you held the tokens."
+              ],
+              "small": [
+                "Each person has a Capital Gains Tax allowance of £3,000 a year for all gains together. Only gains above it are taxed.",
+                "To use a loss, you must report it to HMRC first."
+              ],
+              "swaps": [
+                "A disposal is not only a sale for money. Exchanging one cryptoasset for another, paying for goods or services with it and giving it away are disposals too. Gifts to a spouse, civil partner or charity are an exception."
+              ],
+              "mining": [
+                "Tokens from mining, staking or lending, including DeFi, are income at their value in pounds when you receive them. If it is not trading, it is other taxable income. Keep a record of the value you used.",
+                "When you later dispose of those tokens, Capital Gains Tax applies to the rise in value since you received them.",
+                "Tokens from your employer count as money’s worth, subject to Income Tax and National Insurance."
+              ],
+              "reporting": [
+                "Report gains above the allowance through Self Assessment or the real-time Capital Gains Tax service. The UK tax year runs from 6 April to 5 April."
+              ]
+            },
+            "US": {
+              "summary": "Capital gains: income rates, or 0, 15 or 20 % after a year",
+              "holdingShort": "Lower rates after more than 1 year",
+              "description": "How crypto is taxed in the US: digital assets are property, short- and long-term capital gains, swaps, staking under Revenue Ruling 2023-14, getting paid in crypto and Form 1099-DA.",
+              "lead": "The IRS treats digital assets as property. Selling, swapping or spending them is taxable, and coins you receive for work or as staking rewards are income at their fair market value.",
+              "regime": [
+                "Gains from selling digital assets are capital gains. Short-term gains, on assets held one year or less, are taxed as ordinary income. Long-term gains are taxed at 0 %, 15 % or 20 %, depending on your income.",
+                "If your capital losses are higher than your gains, you can deduct up to $3,000 a year from other income ($1,500 if married filing separately) and carry the rest forward.",
+                "Your basis includes the fees you paid when buying. You can identify which units you sell; if you do not, the units bought first count as sold first.",
+                "This page covers federal tax only. States may tax crypto as well."
+              ],
+              "holding": [
+                "There is no exemption, but assets held more than one year get the lower long-term rates."
+              ],
+              "small": [
+                "The IRS guidance names no exemption for small amounts. The deduction of capital losses from other income is limited to $3,000 a year."
+              ],
+              "swaps": [
+                "Exchanging one digital asset for another is taxable. So is paying for goods or services with crypto: you have a gain or loss on the coins you spent."
+              ],
+              "mining": [
+                "Staking rewards are income at their fair market value when you gain control over them (Revenue Ruling 2023-14). Mined coins are income too.",
+                "If you are paid in crypto as an independent contractor, its fair market value in dollars when you receive it is income, and self-employment tax applies."
+              ],
+              "reporting": [
+                "Disposals go on Form 8949. Income from mining, staking and forks goes on Schedule 1, contractor pay on Schedule C. Form 1040 asks every filer whether they received or disposed of digital assets.",
+                "Brokers report gross proceeds on Form 1099-DA for sales from 1 January 2025, and the basis for certain sales from 1 January 2026."
+              ]
+            }
           }
         }
       }
@@ -11974,7 +12326,7 @@
     "seoTitle": "Invoicing for creators and influencers – brands, agencies, euros",
     "eyebrow": "For content creators",
     "title": "Invoice brand deals without the headache",
-    "lead": "A campaign for a brand, a fee from an agency, a payout from a platform abroad. Billanta issues the invoice in crowns or euros, handles reverse charge and reminds clients who have not paid.",
+    "lead": "A campaign for a brand, a fee from an agency, a payout from a platform abroad. Billanta issues the invoice in your currency or in euros, handles reverse charge and reminds clients who have not paid.",
     "cta": "Create a free account",
     "demo": "Try it without signing up",
     "topicsTitle": "What creators deal with most",
@@ -12006,7 +12358,7 @@
     },
     "flatTax": {
       "title": "Flat tax and flat-rate expenses",
-      "body": "Most creators are self-employed and use a flat-rate regime. Billanta shows how much you have invoiced this year, so you know where you stand against the limits.",
+      "body": "In Czechia and Slovakia, most creators are self-employed and use a flat-rate regime. Billanta shows how much you have invoiced this year, so you know where you stand against the limits.",
       "points": [
         "In Czechia, the flat tax: one monthly payment for income tax and insurance, if you are not a VAT payer and stay under the income limit.",
         "Or flat-rate expenses as a percentage of income, with an estimate of tax and insurance in the app.",
@@ -12783,9 +13135,9 @@
         ]
       },
       "generic": {
-        "eyebrow": "Invoicing for CZ and SK",
+        "eyebrow": "Online invoicing",
         "headline": "An invoice with a QR payment in 30 seconds.",
-        "lead": "For freelancers and small businesses in Czechia and Slovakia. No paperwork, nothing to install.",
+        "lead": "For freelancers and small businesses in Czechia, Slovakia and 20 more countries. No paperwork, nothing to install.",
         "benefits": [
           {
             "title": "ISDOC, VAT, CZ and SK",
@@ -12823,7 +13175,7 @@
       "communities": {
         "eyebrow": "For small-business communities",
         "headline": "Less paperwork, more time for the work.",
-        "lead": "Invoicing for sole traders and small businesses in Czechia and Slovakia. On your phone or computer.",
+        "lead": "Invoicing for sole traders and small businesses. On your phone or computer.",
         "benefits": [
           {
             "title": "Invoices with a QR payment",
@@ -12842,7 +13194,7 @@
       "coworking": {
         "eyebrow": "For coworking members",
         "headline": "Your invoice is done before your coffee cools.",
-        "lead": "Czech and Slovak invoicing for freelancers and small businesses. On a laptop or your phone.",
+        "lead": "Invoicing for freelancers and small businesses. On a laptop or your phone.",
         "benefits": [
           {
             "title": "Type the company ID, the rest fills in",
@@ -16436,7 +16788,7 @@
   "developers": {
     "seoTitle": "Billanta for platforms: connect companies and invoice orders",
     "title": "Billanta for platforms",
-    "lead": "Let the companies on your platform connect their Billanta account in a few clicks, then send each paid order and get a Czech or Slovak invoice back. OAuth 2.0 with PKCE, one endpoint for orders, safe to retry.",
+    "lead": "Let the companies on your platform connect their Billanta account in a few clicks, then send each paid order and get the invoice back. OAuth 2.0 with PKCE, one endpoint for orders, safe to retry.",
     "cta": "Ask for an app",
     "apiReference": "Full API reference",
     "register": {
@@ -16795,7 +17147,10 @@
       "party_is_supplier": "{party} has the same VAT number as the supplier.",
       "party_vat_missing": "{party}: the VAT number is missing (in Italy the 11-digit Partita IVA).",
       "party_tax_id_missing": "{party}: neither a VAT number nor a company number (CUI)."
-    }
+    },
+    "leitweg": "Leitweg-ID",
+    "leitwegHint": "The ID a German public authority receives e-invoices under (XRechnung, ZUGFeRD). It is on their order. Leave it empty for businesses.",
+    "leitwegInvalid": "This Leitweg-ID has the wrong format or check digits (e.g. 04011000-1234512345-06)."
   },
   "countrySample": {
     "title": "Sample invoice for other countries",
@@ -16919,5 +17274,315 @@
     "noTenant": "Create a company first.",
     "loadError": "Couldn't load the summary. Please try again.",
     "ratesUnavailable": "An exchange rate for a foreign-currency document is missing. Please try again later."
+  },
+  "countryTools": {
+    "badge": "Country: {country}",
+    "euroArea": "Euro area",
+    "checked": "Figures and sources last checked on {date}.",
+    "index": {
+      "title": "Tools by country",
+      "lead": "Rules differ from country to country. These tools each follow one country's law or one central bank's rate list, and say which one at the top of the page."
+    },
+    "rates": {
+      "name": "{bank} exchange rates",
+      "title": "{bank} exchange rates and {currency} converter ({country})",
+      "description": {
+        "daily": "Official {publisher} exchange rates in {currency} for every working day, past days included, with a converter between any two currencies on the list.",
+        "monthly": "Official {publisher} monthly exchange rates in {currency}, with a converter between any two currencies on the list.",
+        "quarterly": "Official {publisher} quarterly exchange rates against the {currency}, with a converter between any two currencies on the list."
+      },
+      "sources": {
+        "ecb": "The European Central Bank publishes euro reference rates every working day at about 16:00 CET. Many euro-area businesses use them to convert foreign-currency invoices.",
+        "nbp": "Narodowy Bank Polski publishes table A of average rates every Polish working day around noon. Polish VAT converts foreign-currency invoices at the table from the working day before the tax point.",
+        "mnb": "Magyar Nemzeti Bank publishes its official forint rates every Hungarian working day. Some currencies are quoted per 100 units.",
+        "bnr": "Banca Națională a României publishes its reference rates every banking day around 13:00. Romanian VAT usually converts foreign-currency invoices at the rate published the banking day before the tax point.",
+        "riksbank": "Sveriges Riksbank publishes daily mid rates for the Swedish krona every Swedish banking day.",
+        "nationalbanken": "Danmarks Nationalbank publishes rates for the Danish krone every Danish banking day, quoted per 100 units of the foreign currency.",
+        "norges-bank": "Norges Bank publishes exchange rates for the Norwegian krone every Norwegian banking day. Some currencies are quoted per 100 units.",
+        "hmrc": "HM Revenue & Customs publishes a rate for each month, which UK businesses may use to convert foreign-currency amounts for customs and VAT.",
+        "rba": "The Reserve Bank of Australia publishes indicative rates for the Australian dollar at 4 pm Sydney time every business day.",
+        "bank-of-canada": "The Bank of Canada publishes a single daily average rate for each currency against the Canadian dollar, every business day by 16:30 ET.",
+        "us-treasury": "The U.S. Treasury publishes reporting rates of exchange every quarter. Federal agencies use them; businesses often use them for US reporting too."
+      },
+      "frequency": {
+        "daily": "published every working day",
+        "monthly": "one rate for the month",
+        "quarterly": "one rate for the quarter"
+      },
+      "listDate": "{bank} list of {date}",
+      "code": "Currency",
+      "perUnit": "{base} per 1 unit",
+      "quoted": "As published",
+      "quotedPerBase": "{value} {code} = 1 {base}",
+      "quotedPerUnits": "{units} {code} = {value} {base}",
+      "source": "Source: {publisher}",
+      "crossNote": "Cross rate through {currency}, from the {bank} list.",
+      "unavailable": "We could not load the {bank} rates right now. Try again later or look them up on the {publisher} website.",
+      "fallback": "There is no {bank} list for {day}, so the list of {date} applies.",
+      "latestOnly": "{bank} publishes only the current list as data, so past days cannot be shown here.",
+      "vatRule": "{country}: for VAT, an invoice in a foreign currency is converted at the {bank} rate from the last list published before the tax point ({rule}).",
+      "noVatRule": "The tax law in {country} does not tie VAT conversion to this list alone. Check which rate your tax authority accepts before you use it for an invoice.",
+      "how": {
+        "per_unit": "{bank} quotes how many {currency} one unit (or 100 units) of each currency costs. The table shows that figure as published and recalculated per 1 unit.",
+        "per_base": "{bank} quotes how many units of each currency one {currency} buys. The table shows that figure as published and recalculated as {currency} per 1 unit.",
+        "cross": "A pair without the {currency} is converted through the {currency} (cross rate), which is how a single bank's list is meant to be combined.",
+        "cache": "The rates come straight from the official {bank} data feed. A past list never changes; the current one is refreshed every hour."
+      }
+    },
+    "regimes": {
+      "common": {
+        "validFor": "Figures for tax year {year}.",
+        "disclaimer": "The result is a rough estimate under {country} rules for a typical case. It does not replace a local accountant or tax adviser, and it leaves out other income, allowances and special cases. Check the official sources below before you rely on it.",
+        "sources": "Official sources",
+        "yes": "Yes",
+        "no": "No",
+        "months": "{n, plural, one {# month} other {# months}}"
+      },
+      "it-forfettario": {
+        "name": "Italian forfettario calculator",
+        "title": "Regime forfettario calculator 2026 (Italy): 15 % or 5 % substitute tax",
+        "description": "Work out the Italian regime forfettario tax for 2026: profitability coefficient by activity, INPS contributions, 15 % or 5 % start-up rate and the €85,000 and €100,000 limits.",
+        "lead": "Italy's flat-rate regime for sole traders: you pay one substitute tax on a fixed share of your revenue instead of income tax on actual profit. Enter your revenue and activity to see the tax for 2026.",
+        "fields": {
+          "revenue": "Revenue received in the year",
+          "activity": "Activity",
+          "contributions": "Social contributions paid in the year (INPS)",
+          "startup": "New business (start year and the four after it)"
+        },
+        "options": {
+          "activity": {
+            "trade": "Food and drink industry, trade, accommodation and restaurants (40 %)",
+            "streetOther": "Street and market trade in non-food goods (54 %)",
+            "intermediaries": "Trade intermediaries and agents (62 %)",
+            "construction": "Construction and real estate (86 %)",
+            "professional": "Professional, scientific, technical, financial, education and health services (78 %)",
+            "other": "Other activities (67 %)"
+          }
+        },
+        "lines": {
+          "grossIncome": "Income by coefficient",
+          "taxableIncome": "Taxable income after contributions",
+          "tax": "Substitute tax"
+        },
+        "warnings": {
+          "exitNextYear": "Revenue above €85,000: the regime ends from next year.",
+          "exitNow": "Revenue above €100,000: the regime ends in this year already, and ordinary VAT and income tax apply from the moment the limit is crossed."
+        },
+        "how": [
+          "Revenue is multiplied by the profitability coefficient of your activity (ATECO code). The result is your income; actual costs are not deducted.",
+          "Social contributions paid in the year are deducted from that income. The substitute tax replaces income tax, regional and municipal surcharges and IRAP.",
+          "The rate is 15 %. For the year the business starts and the four after it the rate is 5 %, if you did not run a similar business in the previous three years and the new one is not a continuation of a former job.",
+          "You can join if revenue in the previous year was at most €85,000. Invoices carry no VAT and say so with a note."
+        ]
+      },
+      "fr-micro": {
+        "name": "French micro-entrepreneur calculator",
+        "title": "Micro-entrepreneur calculator 2026 (France): contributions and income tax",
+        "description": "Estimate French micro-entrepreneur social contributions and income tax for 2026: sales, services or liberal professions, versement libératoire or the flat allowance, and the turnover thresholds.",
+        "lead": "France's micro-entrepreneur scheme: social contributions are a fixed share of turnover, and income tax is either a flat share of turnover (versement libératoire) or the normal scale on turnover after a flat allowance.",
+        "fields": {
+          "revenue": "Turnover for the year",
+          "activity": "Activity",
+          "liberatoire": "Versement libératoire (pay income tax with the contributions)"
+        },
+        "options": {
+          "activity": {
+            "sales": "Sales of goods, food on site, accommodation",
+            "services": "Commercial and craft services (BIC)",
+            "liberal": "Liberal professions (BNC, general scheme)",
+            "cipav": "Regulated liberal professions (CIPAV)"
+          }
+        },
+        "lines": {
+          "social": "Social contributions",
+          "liberatoire": "Income tax (versement libératoire)",
+          "total": "Total to pay",
+          "allowance": "Flat allowance for costs",
+          "taxableIncome": "Income added to your tax return"
+        },
+        "warnings": {
+          "overThreshold": "Turnover above the micro threshold for this activity: if it stays above for two years in a row, the micro scheme ends."
+        },
+        "how": [
+          "Social contributions are turnover × the rate of your activity: 12.3 % for sales, 21.2 % for commercial and craft services, 25.6 % for liberal professions in the general scheme and 23.2 % for those insured with CIPAV.",
+          "Without the versement libératoire, a flat allowance for costs is deducted (71 %, 50 % or 34 %, at least €305) and the rest is taxed with your household's other income at the progressive scale.",
+          "With the versement libératoire, income tax is 1 %, 1.7 % or 2.2 % of turnover, paid together with the contributions. It is open only if your household's taxable income two years earlier was under the set limit.",
+          "Thresholds for 2026: €203,100 for sales and accommodation, €83,600 for services. The small training contribution (CFP) and any local taxes are not included."
+        ]
+      },
+      "pt-simplificado": {
+        "name": "Portuguese simplified regime calculator",
+        "title": "Regime simplificado calculator 2026 (Portugal): taxable income by coefficient",
+        "description": "Work out taxable income under the Portuguese regime simplificado for category B: coefficients 0.15, 0.75 and 0.35, the start-up reduction and the €200,000 limit.",
+        "lead": "In Portugal's simplified regime, sole traders are taxed on a fixed share of their revenue. Enter your revenue and activity to see the income that goes into your IRS return.",
+        "fields": {
+          "revenue": "Revenue for the year",
+          "activity": "Activity",
+          "start": "Year of activity"
+        },
+        "options": {
+          "activity": {
+            "sales": "Sales of goods, restaurants and hotels (0.15)",
+            "professions": "Professions in the art. 151 table (0.75)",
+            "services": "Other services (0.35)"
+          },
+          "start": {
+            "none": "Third year or later",
+            "first": "First year (coefficient −50 %)",
+            "second": "Second year (coefficient −25 %)"
+          }
+        },
+        "lines": {
+          "taxableIncome": "Taxable income (category B)"
+        },
+        "warnings": {
+          "overThreshold": "Revenue above €200,000: the simplified regime is meant for revenue up to this amount, and exceeding it can move you to organised accounts. Check art. 28 of the IRS code."
+        },
+        "how": [
+          "Taxable income is revenue × the coefficient of the activity (CIRS art. 31): 0.15 for sales and hospitality, 0.75 for the professions listed in the art. 151 table, 0.35 for other services.",
+          "In the first and second year of activity the 0.75 and 0.35 coefficients are cut by 50 % and 25 %, if you have no employment or pension income in those years and did not stop an activity less than five years earlier.",
+          "With the 0.75 and 0.35 coefficients, 15 % of revenue must be backed by expenses or deductions on the e-fatura portal; any shortfall is added to taxable income. This calculator assumes there is none.",
+          "The income is then taxed at the progressive IRS scale together with the household's other income, which this calculator does not compute."
+        ]
+      },
+      "pl-ryczalt": {
+        "name": "Polish ryczałt calculator",
+        "title": "Ryczałt calculator 2026 (Poland): lump-sum tax and health contribution",
+        "description": "Work out the Polish ryczałt od przychodów ewidencjonowanych for 2026: rate by activity, health contribution band and its 50 % deduction, social contributions and the limit.",
+        "lead": "Poland's lump-sum tax on recorded revenue: a fixed rate on revenue, no costs deducted. Enter yearly revenue and the rate of your activity to see the tax and the health contribution for 2026.",
+        "fields": {
+          "revenue": "Revenue for the year",
+          "rate": "Rate for your activity",
+          "social": "Social contributions paid (ZUS)"
+        },
+        "options": {
+          "rate": {
+            "2": "2 % – sale of own farm produce",
+            "3": "3 % – trade, restaurants (except alcohol)",
+            "10": "10 % – sale of real estate rights",
+            "12": "12 % – IT services",
+            "14": "14 % – health services, architecture, engineering",
+            "15": "15 % – some services, e.g. advertising, market research",
+            "17": "17 % – some free professions",
+            "8_5": "8.5 % (12.5 % above PLN 100,000) – rental and other services",
+            "5_5": "5.5 % – production and construction"
+          }
+        },
+        "lines": {
+          "health": "Health contribution for the year",
+          "taxBase": "Revenue after deductions",
+          "tax": "Lump-sum tax"
+        },
+        "warnings": {
+          "overLimit": "Revenue above the limit (€2,000,000): ryczałt is not available next year."
+        },
+        "how": [
+          "The tax is revenue × the rate of the activity. Costs are not deducted, but social contributions paid to ZUS and 50 % of the health contribution paid are.",
+          "The health contribution in 2026 is a fixed monthly amount by yearly revenue: PLN 498.35 up to PLN 60,000, PLN 830.58 up to PLN 300,000 and PLN 1,495.04 above. The calculator counts 12 months.",
+          "At the 8.5 % rate, revenue above PLN 100,000 a year is taxed at 12.5 %; the calculator spreads that over the deducted base in proportion.",
+          "Ryczałt is open if revenue in the previous year was at most €2,000,000 (PLN 8,517,200 for 2026). The rate is set by the PKWiU code of each activity; check yours before you rely on it."
+        ]
+      },
+      "hu-kata": {
+        "name": "Hungarian KATA calculator",
+        "title": "KATA calculator 2026 (Hungary): flat tax and the 40 % tax above the limit",
+        "description": "Work out the Hungarian KATA flat tax for 2026: HUF 50,000 a month, the HUF 18 million yearly limit pro rata by month and the 40 % tax on revenue above it.",
+        "lead": "Hungary's flat tax for small sole traders: a fixed monthly amount covers income tax and contributions. Enter your revenue and the months under KATA to see what you pay in 2026.",
+        "fields": {
+          "revenue": "Revenue in the year",
+          "months": "Months under KATA"
+        },
+        "lines": {
+          "flat": "Flat tax",
+          "cap": "Revenue limit for these months",
+          "special": "Tax on revenue above the limit",
+          "total": "Total for the year"
+        },
+        "warnings": {
+          "overCap": "Revenue above the limit: 40 % tax is due on the excess, by 25 February of the next year."
+        },
+        "how": [
+          "The flat tax is HUF 50,000 for every started month under KATA. Months spent wholly on sick pay, parental benefits or with the business suspended are free, if there is no revenue in them.",
+          "The yearly revenue limit is HUF 18 million, or HUF 1.5 million for each month under KATA when it was less than the full year. Revenue above it is taxed at 40 %.",
+          "Only full-time sole traders can use KATA, and only for sales to private persons: revenue from a business or another payer ends KATA from the day before it is received.",
+          "No one can join after 30 November 2026. From 2027 a new law replaces it, and those already under KATA can stay; check the new rules before planning for 2027."
+        ]
+      },
+      "ro-micro": {
+        "name": "Romanian micro-company tax calculator",
+        "title": "Micro-company tax calculator 2026 (Romania): 1 % of revenue",
+        "description": "Work out the Romanian micro-company income tax for 2026: one rate of 1 % of revenue, for companies with revenue up to €100,000.",
+        "lead": "Romanian micro-companies pay tax on revenue instead of profit. From 2026 there is one rate of 1 %. Enter the year's revenue to see the tax.",
+        "fields": {
+          "revenue": "Revenue for the year"
+        },
+        "lines": {
+          "tax": "Micro-company tax"
+        },
+        "how": [
+          "The tax is 1 % of the taxable revenue of the year, paid quarterly.",
+          "A company can use the regime if its revenue in the previous year was at most €100,000, converted at the BNR rate at the end of that year, and it meets the other conditions (at least one employee, owners' shares in other micro-companies).",
+          "If revenue goes above €100,000 during the year, the company switches to profit tax from that quarter.",
+          "Dividends paid to the owners are taxed separately and are not part of this calculation."
+        ]
+      },
+      "at-basispauschalierung": {
+        "name": "Austrian flat-rate expenses calculator",
+        "title": "Basispauschalierung calculator 2026 (Austria): 15 % or 6 % flat expenses",
+        "description": "Work out profit under the Austrian Basispauschalierung for 2026: flat expenses of 15 % (max €63,000) or 6 % (max €25,200), costs deducted on top and the €420,000 limit.",
+        "lead": "Austria lets small businesses deduct a flat share of turnover as expenses instead of recording each cost. Enter turnover and activity to see the profit that goes into your income tax return for 2026.",
+        "fields": {
+          "revenue": "Turnover for the year (without VAT)",
+          "activity": "Activity",
+          "goods": "Goods, materials and wages",
+          "social": "Social insurance paid (SVS)"
+        },
+        "options": {
+          "activity": {
+            "general": "Most businesses (15 %, at most €63,000)",
+            "reduced": "Consulting, writing, lecturing, teaching (6 %, at most €25,200)"
+          }
+        },
+        "lines": {
+          "flat": "Flat expenses",
+          "profit": "Profit"
+        },
+        "warnings": {
+          "overLimit": "Turnover above €420,000: the flat rate is not available if this was the previous year's turnover."
+        },
+        "how": [
+          "Flat expenses are 15 % of turnover, at most €63,000. For consulting, writing, lecturing, scientific, teaching and similar work, and for managing directors who are shareholders, it is 6 %, at most €25,200.",
+          "Purchases of goods and materials, wages and social insurance are deducted on top of the flat amount; all other costs are covered by it.",
+          "The flat rate is available if turnover in the previous year was at most €420,000. Once you leave it, you cannot return for five years.",
+          "The profit is then taxed at the progressive income tax scale; the profit allowance and other deductions are not included here."
+        ]
+      },
+      "gb-trading-allowance": {
+        "name": "UK trading allowance calculator",
+        "title": "Trading allowance calculator 2026/27 (UK): £1,000 or actual expenses",
+        "description": "Check whether the UK £1,000 trading allowance or your actual expenses gives the lower taxable profit, and whether you need to report small trading income at all.",
+        "lead": "In the UK the first £1,000 of trading income a year is tax-free. Above it you deduct either £1,000 or your actual expenses. Enter your income and expenses to see which is better.",
+        "fields": {
+          "revenue": "Gross trading income for the tax year",
+          "expenses": "Allowable expenses"
+        },
+        "lines": {
+          "withAllowance": "Profit with the £1,000 allowance",
+          "withExpenses": "Profit with actual expenses",
+          "best": "Lower taxable profit"
+        },
+        "warnings": {
+          "noReport": "Income of £1,000 or less: you do not need to tell HMRC or file a return for it.",
+          "useAllowance": "The trading allowance gives the lower profit.",
+          "useExpenses": "Your actual expenses give the lower profit."
+        },
+        "how": [
+          "Up to £1,000 of gross trading income a tax year (6 April to 5 April) needs no reporting and is not taxed.",
+          "Above £1,000 you register for Self Assessment and choose: deduct the £1,000 allowance or your actual allowable expenses, not both.",
+          "If expenses are higher than income, using actual expenses can give a loss to offset; the allowance cannot.",
+          "The allowance cannot be used for income from your own company or partnership, or from your employer or your spouse's employer. Income Tax and National Insurance on the profit are not computed here."
+        ]
+      }
+    }
   }
 }

@@ -161,7 +161,9 @@ export function startingPrice(currency: PlanCurrency): number {
 /**
  * The comparison table under the cards: per row the value for free, start,
  * plus, business. `true`/`false` render as a tick or a dash, a string is a
- * `pricing.compare.cell.*` key, a number is printed as is.
+ * `pricing.compare.cell.*` key, a number is printed as is. Rows that hold
+ * for some countries only are filtered by COMPARE_ROW_WHEN in
+ * lib/pricing-country.ts.
  */
 export type CompareCell = boolean | number | string;
 export const COMPARISON: { group: string; rows: [row: string, cells: [CompareCell, CompareCell, CompareCell, CompareCell]][] }[] = [
@@ -171,6 +173,7 @@ export const COMPARISON: { group: string; rows: [row: string, cells: [CompareCel
       ['docs', ['docsFree', 'unlimited', 'unlimited', 'unlimited']],
       ['types', [true, true, true, true]],
       ['isdoc', [true, true, true, true]],
+      ['standards', [true, true, true, true]],
       ['currencies', [true, true, true, true]],
       ['languages', [true, true, true, true]],
       ['recurring', ['twoTemplates', true, true, true]],
@@ -205,8 +208,11 @@ export const COMPARISON: { group: string; rows: [row: string, cells: [CompareCel
       ['annual', ['onScreen', true, true, true]],
       ['vatFilings', ['oneDownload', 'oneDownload', true, true]],
       ['vatFilingsSk', ['oneDownload', 'oneDownload', true, true]],
+      ['packCalendar', [true, true, true, true]],
+      ['returnSummary', [true, true, true, true]],
       ['netIncome', perPlan((p) => PLAN_PARTNERS[p])],
-      ['accountantExport', ['csvTaste', 'csvPlus', 'csvPlus', 'csvPlus']]
+      ['accountantExport', ['csvTaste', 'csvPlus', 'csvPlus', 'csvPlus']],
+      ['csvExport', [true, true, true, true]]
     ]
   },
   {

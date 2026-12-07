@@ -6,13 +6,13 @@ import { PLAN_PRICES_MINOR, periodPriceMinor, type PaidPlan, type PlanCurrency }
  * prices for them and checkout still takes CZK/EUR only. They are derived
  * from the EUR column (PLAN_PRICES_MINOR) at REFERENCE_EUR_RATES, then moved
  * to a price point people in that country are used to (49,99 zł, 2 390 Ft,
- * 69 kr, CHF 5.90). plan-currencies.spec.ts checks each stays within 10 % of
+ * 69 kr, CHF 5.90, A$19.99). plan-currencies.spec.ts checks each stays within 10 % of
  * the EUR price and that apps/frontend/lib/plan-currencies.ts says the same.
  *
  * Kept out of plans.ts on purpose, so a price change there and this proposal
  * do not collide.
  */
-export const EXTRA_PLAN_CURRENCIES = ["PLN", "HUF", "RON", "GBP", "CHF", "SEK", "NOK", "DKK", "USD"] as const;
+export const EXTRA_PLAN_CURRENCIES = ["PLN", "HUF", "RON", "GBP", "CHF", "SEK", "NOK", "DKK", "USD", "AUD", "NZD", "CAD", "SGD"] as const;
 export type ExtraPlanCurrency = (typeof EXTRA_PLAN_CURRENCIES)[number];
 
 /** Units of the currency per 1 EUR the proposal was set from (rounded mid-2026 ECB levels). Referral credits for a payment in an extra currency use them too (referrals/rewards.ts). */
@@ -26,6 +26,10 @@ export const REFERENCE_EUR_RATES: Record<ExtraPlanCurrency, number> = {
   NOK: 11.7,
   DKK: 7.46,
   USD: 1.1,
+  AUD: 1.7,
+  NZD: 1.85,
+  CAD: 1.55,
+  SGD: 1.48,
 };
 
 /** Minor units (grosze, fillér, pence, öre, cents…), like PLAN_PRICES_MINOR. */
@@ -40,6 +44,10 @@ export const PROPOSED_PLAN_PRICES_MINOR: Record<PaidPlan, Record<ExtraPlanCurren
     NOK: { monthly: 6900, yearly: 5900 },
     DKK: { monthly: 4500, yearly: 3900 },
     USD: { monthly: 649, yearly: 549 },
+    AUD: { monthly: 999, yearly: 849 },
+    NZD: { monthly: 1099, yearly: 899 },
+    CAD: { monthly: 899, yearly: 749 },
+    SGD: { monthly: 899, yearly: 749 },
   },
   plus: {
     PLN: { monthly: 4999, yearly: 4199 },
@@ -51,6 +59,10 @@ export const PROPOSED_PLAN_PRICES_MINOR: Record<PaidPlan, Record<ExtraPlanCurren
     NOK: { monthly: 13900, yearly: 11900 },
     DKK: { monthly: 8900, yearly: 7500 },
     USD: { monthly: 1299, yearly: 1099 },
+    AUD: { monthly: 1999, yearly: 1699 },
+    NZD: { monthly: 2199, yearly: 1849 },
+    CAD: { monthly: 1849, yearly: 1549 },
+    SGD: { monthly: 1799, yearly: 1499 },
   },
   business: {
     PLN: { monthly: 9999, yearly: 8499 },
@@ -62,12 +74,16 @@ export const PROPOSED_PLAN_PRICES_MINOR: Record<PaidPlan, Record<ExtraPlanCurren
     NOK: { monthly: 27900, yearly: 22900 },
     DKK: { monthly: 17900, yearly: 14900 },
     USD: { monthly: 2599, yearly: 2199 },
+    AUD: { monthly: 3999, yearly: 3399 },
+    NZD: { monthly: 4399, yearly: 3699 },
+    CAD: { monthly: 3699, yearly: 3099 },
+    SGD: { monthly: 3599, yearly: 2999 },
   },
 };
 
 /**
  * Whether a price in minor units sits on the price point its market expects:
- * x.99 or x.49 for PLN, RON, GBP and USD; whole ten rappen for CHF (5.90, 9.40);
+ * x.99 or x.49 for PLN, RON, GBP, USD, AUD, NZD, CAD and SGD; whole ten rappen for CHF (5.90, 9.40);
  * whole tens of forints for HUF; whole kronor ending in 5 or 9 for SEK, NOK
  * and DKK.
  */
@@ -78,6 +94,10 @@ export function isNaturalPricePoint(minor: number, currency: ExtraPlanCurrency):
     case "RON":
     case "GBP":
     case "USD":
+    case "AUD":
+    case "NZD":
+    case "CAD":
+    case "SGD":
       return minor % 100 === 99 || minor % 100 === 49;
     case "CHF":
       return minor % 10 === 0;

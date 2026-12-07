@@ -17,6 +17,7 @@ import { emailPrefsSchema } from "../email-prefs";
 import { invoiceFormPrefsSchema } from "../invoice-form-prefs";
 import { enabledModulesSchema } from "../modules";
 import { BUYER_DETAILS_FIELDS } from "../../invoices/buyer-details.util";
+import { swissIbanOk } from "./bank-account.dto";
 
 const text = (max: number) => z.string().trim().max(max).nullish();
 
@@ -134,7 +135,7 @@ export const updateTenantSchema = z
     bank_account_iban: z
       .string()
       .transform((v) => v.replace(/\s+/g, "").toUpperCase())
-      .pipe(z.string().regex(/^([A-Z]{2}\d{2}[A-Z0-9]{10,30})?$/))
+      .pipe(z.string().regex(/^([A-Z]{2}\d{2}[A-Z0-9]{10,30})?$/).refine(swissIbanOk, "iban_invalid"))
       .nullish(),
     bank_account_swift: z
       .string()

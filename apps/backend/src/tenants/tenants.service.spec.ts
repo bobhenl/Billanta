@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { bankAccountSchema } from "./dto/bank-account.dto";
 import { updateTenantSchema } from "./dto/update-tenant.dto";
 import { secondaryPeriodFields, TenantsService } from "./tenants.service";
 
@@ -63,6 +64,33 @@ describe("updateTenantSchema – secondary activity days", () => {
     expect(parse("2026-02-30")).toBe(false);
     expect(parse("2026-13-01")).toBe(false);
     expect(parse("2026-6-1")).toBe(false);
+  });
+});
+
+describe("bank IBAN – Swiss QR-bill accounts", () => {
+  const company = (iban: string) => updateTenantSchema.safeParse({ bank_account_iban: iban });
+  const account = (iban: string) => bankAccountSchema.safeParse({ label: "Main", iban });
+
+  it("takes a CH/LI IBAN or QR-IBAN with valid check digits, spaced or not", () => {
+    for (const iban of ["CH58 0079 1123 0008 8901 2", "CH4431999123000889012", "LI21088100002324013AA"]) {
+      expect(company(iban).success).toBe(true);
+      expect(account(iban).success).toBe(true);
+    }
+    expect(company("ch44 3199 9123 0008 8901 2").data?.bank_account_iban).toBe("CH4431999123000889012");
+  });
+
+  it("refuses a CH/LI IBAN the QR-bill could not carry", () => {
+    // Wrong check digits, and a valid-looking but too long CH number.
+    for (const iban of ["CH4531999123000889012", "CH58007911230008890123"]) {
+      expect(company(iban).success).toBe(false);
+      expect(account(iban).success).toBe(false);
+    }
+  });
+
+  it("leaves IBANs of other countries to the format check alone", () => {
+    expect(company("CZ6508000000192000145399").success).toBe(true);
+    expect(account("DE89370400440532013000").success).toBe(true);
+    expect(company("").success).toBe(true);
   });
 });
 

@@ -1,6 +1,7 @@
 import { COUNTRY_PACKS, countryPack } from './countries/index.js';
 import type { CountryPack, CountryTaxIdKind, LocalizedText, TaxRateSet } from './countries/types.js';
 import { isValidIban } from './bank-account-validator.js';
+import type { HybridFlavor } from './factur-x.js';
 import { hasPackTaxCalendar } from './pack-tax-deadlines.js';
 import { paymentQrScheme, type PaymentQrScheme, type PaymentQrSchemeInput } from './payment-qr-scheme.js';
 import { isWeekend, publicHolidayOn, type PublicHoliday } from './public-holidays.js';
@@ -191,12 +192,22 @@ export interface CountryFeatures {
   domesticReverseChargeCodes: boolean;
   /** Poland only: the KSeF FA(3) file the company uploads itself (generateKsefFa3Xml). */
   ksefFile: boolean;
+  /** The pack's e-invoicing lists XRechnung (Germany): the XRechnung UBL file and the Leitweg-ID of public buyers. */
+  xrechnung: boolean;
+  /** The hybrid PDF/A-3 with CII inside (factur-x.ts): ZUGFeRD in Germany, Factur-X in France. Null elsewhere. */
+  hybridPdf: HybridFlavor | null;
+}
+
+/** Every e-invoice format the pack lists in any of its mandates. */
+function einvoiceFormats(code: string): Set<string> {
+  return new Set(packFor(code)?.einvoicing.flatMap((m) => m.formats) ?? []);
 }
 
 export function countryFeatures(code: string | null | undefined): CountryFeatures {
   const upper = (code ?? '').trim().toUpperCase();
   const legacy = isActiveCountry(upper);
   const cz = upper === 'CZ';
+  const formats = einvoiceFormats(upper);
   return {
     registryLookup: legacy,
     vatFilings: legacy,
@@ -211,7 +222,17 @@ export function countryFeatures(code: string | null | undefined): CountryFeature
     packReturnSummary: !legacy && countryPack(upper)?.returnSummary != null,
     domesticReverseChargeCodes: cz,
     ksefFile: upper === 'PL',
+    xrechnung: formats.has('xrechnung'),
+    hybridPdf: formats.has('zugferd') ? 'zugferd' : formats.has('facturx') ? 'facturx' : null,
   };
+}
+
+/**
+ * Whether contacts in this country can carry a Leitweg-ID (XRechnung BT-10,
+ * the routing ID of German public buyers). Keyed on the buyer's country.
+ */
+export function buyerHasLeitwegId(buyerCountry: string | null | undefined): boolean {
+  return einvoiceFormats((buyerCountry ?? '').trim().toUpperCase()).has('xrechnung');
 }
 
 /**
@@ -459,4 +480,13 @@ export function paymentQrSchemeFor(
   if (!pack?.payments.qr?.includes('epc')) return null;
   if (input.currency.trim().toUpperCase() !== 'EUR') return null;
   return isValidIban(input.payeeIban) ? 'epc' : null;
+}
+
+/**
+ * Whether invoices of `sellerCountry` carry the Swiss QR-bill (payment part
+ * and receipt). Only packs that list `swiss_qr` do: CH and LI, whose banks
+ * expect it instead of an EPC code.
+ */
+export function hasSwissQrBill(sellerCountry: string | null | undefined): boolean {
+  return packFor(sellerCountry)?.payments.qr?.includes('swiss_qr') ?? false;
 }

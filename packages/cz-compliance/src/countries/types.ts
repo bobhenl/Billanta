@@ -209,6 +209,30 @@ export interface EInvoiceMandate {
   source?: Source;
 }
 
+/**
+ * How a company of this country is reached on Peppol and which document it
+ * sends there. Present only where Billanta can address the company; code
+ * checks `pack.peppol`, never the country code.
+ */
+export interface PeppolProfile {
+  /**
+   * 'bis_billing_3' = Peppol BIS Billing 3.0 (EN 16931 UBL; Norway's EHF is
+   * the same document). 'pint_ae' = the UAE's PINT AE specialisation.
+   */
+  document: 'bis_billing_3' | 'pint_ae';
+  /** Participant identifier scheme (ICD) the company registers under, e.g. '0208'. */
+  scheme: string;
+  /** The identifier value from the company's IDs, or null when they are missing or invalid. */
+  participantId(ids: { companyId?: string | null; vatId?: string | null }): string | null;
+  /**
+   * Whether Billanta generates a document this country's network accepts.
+   * False keeps the profile for addressing while the send action stays
+   * hidden.
+   */
+  sendable: boolean;
+  source: Source;
+}
+
 export interface PaymentRules {
   /** IBAN is the domestic account format. */
   iban: boolean;
@@ -263,6 +287,25 @@ export interface CountryTaxDeadline {
  * business, registered for VAT or not.
  */
 export type TaxDeadlineAudience = 'vat' | 'ec_sales_list' | 'sole_trader' | 'everyone';
+
+/**
+ * Which official list converts a foreign-currency document to the home
+ * currency for VAT, and which day of it. Set only where the law names the
+ * source (PL) or where it lists several and one is the established default
+ * (RO). Countries that leave the choice open (SE, DK, GB, HU's bank rate
+ * default) keep the ECB fallback in the app.
+ */
+export interface VatExchangeRate {
+  /** A `RateSourceId` from rate-sources.ts. */
+  source: string;
+  /** `before`: the last list published before the tax point; `on_or_before`: the list valid on it. */
+  list: 'before' | 'on_or_before';
+  /** Legal basis, e.g. 'art. 31a ust. 1 ustawy o VAT'. */
+  rule: string;
+  legalSource: Source;
+  /** ISO date the rule was last checked. */
+  checked: string;
+}
 
 /**
  * Period totals in the home currency that a return summary is computed from.
@@ -351,11 +394,14 @@ export interface CountryPack {
   indirectTax: IndirectTax;
   invoice: InvoiceRules;
   einvoicing: readonly EInvoiceMandate[];
+  peppol?: PeppolProfile;
   payments: PaymentRules;
   registry?: CompanyRegistry;
   /** Public holidays as ISO dates. */
   holidays(year: number): string[];
   deadlines?(year: number): CountryTaxDeadline[];
+  /** Official exchange-rate list for the VAT conversion of foreign-currency documents. */
+  vatExchangeRate?: VatExchangeRate;
   /** Maps the period's invoices and expenses to the boxes of the local return. */
   returnSummary?: ReturnSummaryForm;
   defaults?: CountryDefaults;

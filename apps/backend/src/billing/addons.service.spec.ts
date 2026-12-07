@@ -10,7 +10,10 @@ vi.mock("./usage.repository", () => ({ packBalances: mocks.packBalances }));
 
 import { AddonsService } from "./addons.service";
 
-const db = {} as never;
+const inserted: Record<string, unknown>[] = [];
+const db = {
+  insert: vi.fn(() => ({ values: vi.fn(async (row: Record<string, unknown>) => void inserted.push(row)) })),
+} as never;
 const PLUS_ON_CARD = {
   id: "tenant-1",
   country: "CZ",
@@ -43,6 +46,7 @@ function setup(tenant: Record<string, unknown> = PLUS_ON_CARD, items: unknown[] 
     liveSubscription: vi.fn(async () => ({ t: tenant, sub })),
     issueProforma: vi.fn(async () => "PF2026000050"),
     proformas: vi.fn(async () => [{ number: "PF2026000050" }]),
+    billingCustomer: vi.fn(async () => "cus_1"),
   };
   const service = new AddonsService(stripe as never, subscriptions as never);
   return { service, stripe, subscriptions };
@@ -50,6 +54,7 @@ function setup(tenant: Record<string, unknown> = PLUS_ON_CARD, items: unknown[] 
 
 beforeEach(() => {
   vi.clearAllMocks();
+  inserted.length = 0;
   vi.stubEnv("PLATFORM_BILLING_NAME", "Billanta s.r.o.");
   vi.stubEnv("PLATFORM_BILLING_ICO", "12345678");
   vi.stubEnv("PLATFORM_BILLING_IBAN", "CZ6508000000192000145399");
@@ -129,6 +134,18 @@ describe("packs", () => {
       locale: "de",
     });
     expect(String(args.success_url)).toContain("/de/billing?pack=success");
+    // The verified ID sits on the customer; Checkout must not let the buyer type another one.
+    expect(args.tax_id_collection).toBeUndefined();
+    expect(inserted).toEqual([expect.objectContaining({ tenantId: "tenant-1", purpose: "pack", country: "CZ", idValue: "27604977" })]);
+  });
+
+  it("puts the outside-the-EU note on a pack invoice for a British company", async () => {
+    const gb = { ...PLUS_ON_CARD, country: "GB", ico: null, dic: "GB980780684" };
+    const { service, stripe } = setup(gb);
+    await service.packCheckout(db, "tenant-1", undefined, { pack: "ai_credits", quantity: 1, currency: "EUR", locale: "en" });
+    const args = (stripe.checkout.sessions.create.mock.calls[0] as unknown as [{ invoice_creation: { invoice_data: { footer?: string } } }])[0];
+    expect(args.invoice_creation.invoice_data.footer).toContain("Outside the scope of Czech VAT");
+    expect(inserted[0]).toMatchObject({ country: "GB", treatment: "outside_eu", idValue: expect.stringContaining("980780684") });
   });
 
   it("only sells packs the plan uses, and only to a business", async () => {

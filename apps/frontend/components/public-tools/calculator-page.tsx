@@ -85,8 +85,7 @@ export async function CalculatorPage({
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(webPageLd(locale, path, 'WebPage', t(`${k}.title`), t(`${k}.description`)))} />
       <ToolTabs kind="calculators" current={slug} />
       <ToolHeader hubHref="/calculators" hubLabel={t('menu.calculators')} name={t(`${k}.name`)} title={t(`${k}.title`)} lead={link(t(`${k}.lead`))} icon={c.icon} />
-      <ToolScope slug={slug} locale={locale} />
-      <div className="mt-6 sm:mt-8">{children}</div>
+      <ToolScope slug={slug} locale={locale} />      <div className="mt-6 sm:mt-8">{children}</div>
       {ctaFirst && <div className="mt-8">{ctaBox}</div>}
       <div className="mt-6">
         {disclaimer ? <ToolDisclaimer validity={validity} text={typeof disclaimer === 'string' ? disclaimer : undefined} /> : <ToolNote />}

@@ -76,8 +76,8 @@
       "teamRoles": "Teamrollen"
     },
     "hero": {
-      "title": "Rechnungen für Unternehmen in Tschechien und der Slowakei, ohne Papierkram",
-      "subtitle": "Stellen Sie Rechnungen per Sprachnachricht über Telegram oder WhatsApp aus, exportieren Sie sie nach ISDOC und verlassen Sie sich darauf, dass alles mit ARES und den geltenden Vorschriften übereinstimmt.",
+      "title": "Online-Rechnungen, die auch die Zahlungen im Blick behalten",
+      "subtitle": "Eine Rechnung in einer Minute, auch per Sprachnachricht. Zahlungen von der Bank werden ihr automatisch zugeordnet.",
       "cta": "Kostenloses Konto erstellen",
       "note": "Keine Kreditkarte nötig. Oder ganz ohne Registrierung: <write>Rechnung ausfüllen</write> · <voice>Rechnung diktieren</voice>"
     },
@@ -115,8 +115,8 @@
         "description": "Die gesamte App und Ihre Rechnungen funktionieren vom ersten Tag an in drei Sprachen."
       },
       "qr": {
-        "title": "Ein QR-Zahlungscode auf jeder Rechnung",
-        "description": "Jede Rechnung trägt einen QR-Code nach dem Standard der Tschechischen Bankenvereinigung. Hinterlegen Sie Kontonummer oder IBAN, und Ihr Kunde scannt einfach und zahlt."
+        "title": "Ein Zahlungs-QR-Code auf Ihren Rechnungen",
+        "description": "QR Platba für tschechische Konten, PAY by square für slowakische und der EPC-Code für Euro-Konten mit IBAN: Ihr Kunde scannt und zahlt."
       },
       "bankSync": {
         "title": "Bank- und PayPal-Zahlungen werden automatisch zugeordnet",
@@ -127,8 +127,8 @@
         "description": "Billanta behält offene Rechnungen im Blick und sendet dem Kunden eine Erinnerung mit Rechnungslink und QR-Zahlung."
       },
       "vat": {
-        "title": "USt.-Erklärung für EPO",
-        "description": "Aus Rechnungen und Ausgaben erstellen wir die USt.-Erklärung und die Kontrollmeldung als XML für das tschechische Steuerportal."
+        "title": "Umsatzsteuer-Erklärung aus Ihren Rechnungen",
+        "description": "Tschechische und slowakische Firmen erhalten die USt.-Erklärung und die Kontrollmeldung als XML zum Einreichen. Im Vereinigten Königreich, in Irland, Australien, Neuseeland, Kanada und Singapur sehen Sie den Betrag für jedes Feld Ihrer Erklärung."
       },
       "expenses": {
         "title": "Belege aus einem Foto",
@@ -266,8 +266,8 @@
       "navLabel": "Links in der Fußzeile"
     },
     "seo": {
-      "title": "Billanta – Online-Rechnungen für Unternehmen in Tschechien und der Slowakei",
-      "description": "Stellen Sie Rechnungen mit ISDOC-Export, ARES-Kundensuche und QR-Zahlungscode aus. Diktieren Sie einen Entwurf als Sprachnachricht über Telegram oder WhatsApp. Kostenlos starten."
+      "title": "Billanta – kostenlose Online-Rechnungen für Selbstständige und kleine Unternehmen",
+      "description": "Online-Rechnungen für Selbstständige und kleine Unternehmen. Eine Rechnung in einer Minute, auch per Sprache. Bankzahlungen werden automatisch zugeordnet, Mahnungen gehen von selbst raus. Kostenlos starten."
     },
     "faq": {
       "title": "Häufige Fragen",
@@ -279,6 +279,10 @@
         "slovakia": {
           "q": "Funktioniert Billanta für die Slowakei?",
           "a": "Ja. Die App ist auf Slowakisch verfügbar, sucht Kunden im slowakischen RPO-Register, druckt einen PAY-by-square-QR-Code auf Rechnungen, und die Tarife sind in Euro bepreist. Im Plus-Tarif erstellt sie die slowakische USt.-Erklärung, Kontrollmeldung und Zusammenfassende Meldung für eDane. UBL-E-Rechnungsdateien (Peppol BIS 3.0) erzeugt sie bereits; der Versand über das Peppol-Netz für die E-Rechnungspflicht ab 2027 ist in Arbeit."
+        },
+        "countries": {
+          "q": "Kann ich Billanta auch außerhalb Tschechiens und der Slowakei nutzen?",
+          "a": "Ja. Auch Firmen aus Österreich, Zypern, Dänemark, Estland, Finnland, Deutschland, Irland, Lettland, Litauen, Luxemburg, Malta, den Niederlanden, Schweden, dem Vereinigten Königreich, den USA, Kanada, Australien, Neuseeland, Singapur und Hongkong können sich registrieren. Rechnungen tragen die Steuernummern, Steuersätze und die Sprache Ihres Landes (oder Englisch), und Sie sehen den Steuerkalender Ihres Landes. Wiederkehrende Rechnungen, Zahlungserinnerungen, der Abgleich von Bankzahlungen, das Kundenportal und die API funktionieren überall gleich. Deutsche Firmen können XRechnung-Dateien herunterladen, im Vereinigten Königreich, in Irland, Australien, Neuseeland, Kanada und Singapur sehen Sie die Beträge für Ihre Erklärung. ISDOC, die tschechischen und slowakischen Steuerformulare und die Exporte für Pohoda und Money S3 gibt es nur für tschechische und slowakische Firmen."
         },
         "isdoc": {
           "q": "Was ist ISDOC und wozu brauche ich es?",
@@ -1383,7 +1387,11 @@
       "vatId": "USt-IdNr.",
       "taxIdInvalid": "Diese Nummer passt nicht zum Format des Landes des Kunden.",
       "branch": "Hauptsitz oder Filiale",
-      "branchHint": "Ein in Thailand umsatzsteuerlich registrierter Käufer steht auf der Steuerrechnung mit Hauptsitz (00000 oder „สำนักงานใหญ่“) oder der fünfstelligen Filialnummer aus seiner Registrierungsbescheinigung."
+      "branchHint": "Ein in Thailand umsatzsteuerlich registrierter Käufer steht auf der Steuerrechnung mit Hauptsitz (00000 oder „สำนักงานใหญ่“) oder der fünfstelligen Filialnummer aus seiner Registrierungsbescheinigung.",
+      "peppolId": "Peppol-ID des Kunden",
+      "peppolHint": "Die Adresse des Kunden im Peppol-Netz, z. B. 0208:0403199702 für eine belgische oder 0192:974760673 für eine norwegische Firma. Nur ausfüllen, wenn sie von der Adresse aus Firmen- oder USt-Nummer abweicht.",
+      "peppolFormat": "Eine Peppol-ID hat die Form Schema:Nummer, z. B. 0208:0403199702.",
+      "peppolChecksum": "Die Nummer in dieser Peppol-ID hat eine falsche Prüfziffer."
     },
     "detail": {
       "title": "Kontaktdetails",
@@ -2173,6 +2181,7 @@
       "countryHint": "Zweistelliger Ländercode: CZ, SK, DE…",
       "registryNoteHint": "Im Handelsregister eingetragene Unternehmen müssen dies auf Rechnungen angeben. Einzelunternehmer können das Feld leer lassen.",
       "ibanHint": "Kontonummer und Bankleitzahl genügen – die IBAN wird vor allem für Zahlungen aus dem Ausland benötigt.",
+      "ibanHintSwissQr": "Rechnungen in CHF und EUR erhalten einen Schweizer QR-Einzahlungsschein mit dieser IBAN. Mit einer QR-IBAN bekommt jede Rechnung eine QR-Referenz, sonst eine RF-Referenz aus der Rechnungsnummer.",
       "defaultDueDaysHint": "Wie viele Tage nach Ausstellung eine neue Rechnung fällig ist. Üblich sind 14.",
       "defaultsMoved": "Die Rechnungsvorgaben finden Sie unter",
       "defaultsLink": "Einstellungen › Rechnungen",
@@ -2700,7 +2709,8 @@
         "modes": {
           "cnb_daily": "Tageskurs der ČNB",
           "none": "Umrechnung in {home} nicht drucken",
-          "ecb_daily": "Tageskurs der EZB"
+          "ecb_daily": "Tageskurs der EZB",
+          "official": "Amtlicher Kurs ({bank})"
         },
         "cnbDailyHint": "Der am Leistungsdatum gültige ČNB-Kurs, wie es § 38 des tschechischen Umsatzsteuergesetzes für die USt. verlangt. Hat die ČNB an diesem Tag keinen Kurs veröffentlicht, wird der letzte vorherige verwendet. Ein Beleg mit USt. verwendet immer diesen Kurs.",
         "noneHint": "Der Beleg zeigt keine Umrechnung in CZK. Der ČNB-Kurs wird für Ihre Berichte trotzdem gespeichert.",
@@ -2737,7 +2747,10 @@
         "hintPack": "Wie ein Betrag in Fremdwährung in {home} umgerechnet wird. Der Kurs wird beim Ausstellen mit dem Beleg gespeichert und ändert sich danach nicht mehr.",
         "ecbDailyHintPack": "Der EZB-Referenzkurs des Tages (bei Währungen außerhalb des Euro ein Kreuzkurs). Schreibt Ihr Land einen anderen Kurs vor, etwa den der Zentralbank, tragen Sie ihn im Beleg ein.",
         "nonePayerPack": "Wer Umsatzsteuer ausweist, muss sie auf der Rechnung in {home} angeben (Art. 230 MwSt-Richtlinie), daher gibt es diese Option nicht. Rechnungen nutzen den EZB-Kurs.",
-        "noneHintPack": "Der Beleg zeigt keine Umrechnung in {home}. Der EZB-Kurs wird trotzdem für Ihre Auswertungen gespeichert."
+        "noneHintPack": "Der Beleg zeigt keine Umrechnung in {home}. Der EZB-Kurs wird trotzdem für Ihre Auswertungen gespeichert.",
+        "officialHintPack": "Der von {bank} veröffentlichte Kurs zum Leistungsdatum nach den Regeln Ihres Landes. Hat {bank} für die Währung oder den Tag keinen Kurs, gilt der EZB-Kreuzkurs, und der Beleg weist das aus.",
+        "nonePayerOfficial": "Wer Umsatzsteuer ausweist, muss sie auf der Rechnung in {home} angeben (Art. 230 MwSt-Richtlinie), daher gibt es diese Option nicht. Rechnungen nutzen den {bank}-Kurs.",
+        "noneHintOfficial": "Der Beleg zeigt keine Umrechnung in {home}. Der {bank}-Kurs wird trotzdem für Ihre Auswertungen gespeichert."
       },
       "groups": {
         "items": "Positionen",
@@ -4338,14 +4351,15 @@
       "no_ico": "Tragen Sie zuerst die IČO des Unternehmens in den Unternehmenseinstellungen ein.",
       "business_ico_required": "Bezahlte Tarife und Zusatzoptionen gibt es nur für Unternehmen. Tragen Sie zuerst eine gültige IČO in den Firmeneinstellungen ein.",
       "business_vat_id_required": "Tragen Sie zuerst die USt-IdNr. in den Firmeneinstellungen ein.",
-      "business_country_unsupported": "Bezahlte Tarife und Zusatzoptionen verkaufen wir vorerst nur an Unternehmen in der EU.",
+      "business_country_unsupported": "An Unternehmen aus diesem Land verkaufen wir bezahlte Tarife und Zusatzoptionen noch nicht.",
       "business_vat_id_invalid": "Das EU-Register VIES kennt diese USt-IdNr. nicht. Prüfen Sie sie in den Firmeneinstellungen.",
       "business_vat_check_unavailable": "Die USt-IdNr. lässt sich gerade nicht in VIES prüfen. Bitte versuchen Sie es gleich noch einmal.",
       "pack_not_on_plan": "Ihr Tarif bietet dieses Paket nicht an.",
       "addon_not_on_plan": "Ihr Tarif bietet diese Zusatzoption nicht an.",
       "addon_unchanged": "Das Abo hat bereits diese Anzahl.",
       "addon_needs_active_subscription": "Weitere Einheiten eines Zusatzpakets lassen sich erst nach der Testphase hinzufügen, wenn das Abo bezahlt wird.",
-      "addon_payment_failed": "Die Kartenzahlung ist fehlgeschlagen, das Zusatzpaket wurde nicht hinzugefügt. Prüfen Sie Ihre Karte im Abo-Portal."
+      "addon_payment_failed": "Die Kartenzahlung ist fehlgeschlagen, das Zusatzpaket wurde nicht hinzugefügt. Prüfen Sie Ihre Karte im Abo-Portal.",
+      "business_tax_id_required": "Tragen Sie zuerst eine gültige Handelsregister- oder Steuernummer (VAT, GST) Ihres Landes in den Firmeneinstellungen ein."
     },
     "portalHint": "Im Stripe-Portal können Sie Karte oder Rechnungsdaten ändern und Rechnungen herunterladen.",
     "sub": {
@@ -4389,8 +4403,9 @@
     "buyer": {
       "business_ico_required": "Bezahlte Tarife und Zusatzoptionen verkaufen wir an Unternehmen. Tragen Sie zuerst eine gültige IČO in den Firmeneinstellungen ein.",
       "business_vat_id_required": "Bezahlte Tarife und Zusatzoptionen verkaufen wir an Unternehmen. Tragen Sie zuerst die USt-IdNr. in den Firmeneinstellungen ein.",
-      "business_country_unsupported": "Bezahlte Tarife und Zusatzoptionen verkaufen wir vorerst nur an Unternehmen in der EU.",
-      "link": "Firmeneinstellungen öffnen"
+      "business_country_unsupported": "An Unternehmen aus diesem Land verkaufen wir bezahlte Tarife und Zusatzoptionen noch nicht.",
+      "link": "Firmeneinstellungen öffnen",
+      "business_tax_id_required": "Bezahlte Tarife und Zusatzoptionen verkaufen wir an Unternehmen. Tragen Sie zuerst eine gültige Handelsregister- oder Steuernummer (VAT, GST) Ihres Landes in den Firmeneinstellungen ein."
     },
     "addons": {
       "title": "Pakete und Zusatzoptionen",
@@ -4966,11 +4981,11 @@
   },
   "about": {
     "title": "Über Billanta",
-    "lead": "Billanta ist ein Rechnungsprogramm, das auf den offenen Standards aufbaut, auf denen die Rechnungsstellung in Tschechien und der Slowakei ohnehin beruht – statt an ihnen vorbei.",
+    "lead": "Billanta ist ein Online-Rechnungsprogramm für Freelancer und kleine Unternehmen. Es entstand in Tschechien und der Slowakei auf den offenen Standards, auf denen die Rechnungsstellung dort schon läuft, und steht heute auch Firmen aus 20 weiteren Ländern offen.",
     "whatTitle": "Was Billanta macht",
-    "whatBody": "Billanta stellt Rechnungen im ISDOC-Format aus, übernimmt die Daten Ihrer Geschäftspartner direkt aus dem Handelsregister ARES und hält Ihren Nummernkreis und die USt.-Sätze konsistent – Sie müssen also nicht mehr die Tabellenvorlage vom letzten Monat kopieren. Sie können auch eine Sprachnachricht über Telegram oder WhatsApp senden, und Billanta macht daraus einen Rechnungsentwurf zur kurzen Prüfung – endgültig wird er erst, wenn Sie ihn selbst bestätigen.",
+    "whatBody": "Billanta stellt Rechnungen mit den Steuersätzen und Steuernummern Ihres Landes aus, hält Ihre Nummernkreise sauber, gleicht Bankzahlungen ab und erinnert Kunden, die nicht bezahlt haben. Sie können eine Rechnung auch über Telegram oder WhatsApp diktieren: Aus der Sprachnachricht wird ein Entwurf, ausgestellt wird er erst, wenn Sie ihn bestätigen. Tschechische und slowakische Firmen bekommen zusätzlich den ISDOC-Export und Firmendaten aus den Registern ARES und RPO.",
     "whoTitle": "Für wen es gedacht ist",
-    "whoBody": "Wir entwickeln Billanta für Freiberufler und kleine Unternehmen in Tschechien und der Slowakei – für Menschen, die ihre Rechnungen selbst zwischen zwei Kundenterminen schreiben, nicht für eine Finanzabteilung mit eigener IT.",
+    "whoBody": "Wir bauen es für Freelancer und kleine Unternehmen, die ihre Rechnungen zwischen zwei Kundenterminen selbst schreiben, nicht für eine Finanzabteilung mit eigener IT.",
     "whyTitle": "Warum wir es entwickelt haben",
     "whyBody": "Die Rechnungsstellung hat uns immer länger gekostet als nötig – IČO in ARES nachschlagen, die nächste Rechnungsnummer von Hand mitzählen, den Laptop aufklappen, nur um auf dem Rückweg vom Kunden eine einzige Position abzurechnen. Wir wollten etwas, das uns diesen Teil abnimmt und uns nur noch das entscheiden lässt, was wirklich zählt: ob die Rechnung stimmt, bevor sie rausgeht.",
     "seoTitle": "Über Billanta – Rechnungen mit ISDOC, ARES und QR"
@@ -5103,58 +5118,59 @@
         "name": "Free",
         "tagline": "Zum Ausprobieren und für gelegentliche Rechnungen",
         "cta": "Kostenlos starten",
-        "features": [
-          "10 Belege pro Monat inklusive",
-          "1 Nutzer + Buchhaltung",
-          "ISDOC, QR-Zahlung, Registerabfrage und VIES",
-          "5 KI-Credits pro Monat",
-          "Überwachung der USt.-Schwelle und Steuerkalender",
-          "Zeiterfassung und Datensicherung"
-        ]
+        "features": {
+          "docs": "10 Belege pro Monat inklusive",
+          "users": "1 Nutzer + Buchhaltung",
+          "isdoc": "ISDOC, QR-Zahlung, Registerabfrage und VIES",
+          "ai": "5 KI-Credits pro Monat",
+          "czTax": "Überwachung der USt.-Schwelle und Steuerkalender",
+          "timeBackups": "Zeiterfassung und Datensicherung",
+          "csv": "CSV-Export von Rechnungen und Ausgaben"
+        }
       },
       "start": {
         "name": "Start",
         "tagline": "Für Freiberufler, die regelmäßig fakturieren",
         "cta": "Start wählen",
-        "features": [
-          "Unbegrenzte Belege",
-          "Abgleich von Bank- und PayPal-Zahlungen",
-          "Automatische Zahlungserinnerungen",
-          "Wiederkehrende Rechnungen und Kundenportal",
-          "Kennzahlen für die Einkommensteuer",
-          "Export für Pohoda und Money S3",
-          "API und Webhooks (1.000 Anfragen)",
-          "30 KI-Credits pro Monat",
-          "Kostenloser Zugang für die Buchhaltung",
-          "Rechnungen ohne Billanta-Fußzeile"
-        ]
+        "features": {
+          "unlimited": "Unbegrenzte Belege",
+          "bankPaypal": "Abgleich von Bank- und PayPal-Zahlungen",
+          "reminders": "Automatische Zahlungserinnerungen",
+          "recurringPortal": "Wiederkehrende Rechnungen und Kundenportal",
+          "incomeTax": "Kennzahlen für die Einkommensteuer",
+          "pohoda": "Export für Pohoda und Money S3",
+          "api1k": "API und Webhooks (1.000 Anfragen)",
+          "ai30": "30 KI-Credits pro Monat",
+          "accountantFree": "Kostenloser Zugang für die Buchhaltung",
+          "noFooter": "Rechnungen ohne Billanta-Fußzeile"
+        }
       },
       "plus": {
         "name": "Plus",
         "tagline": "Die KI erledigt den Großteil der Arbeit",
         "cta": "Plus wählen",
-        "features": [
-          "Alles aus Start",
-          "150 KI-Credits pro Monat",
-          "USt.-Erklärung, Kontrollmeldung und Zusammenfassende Meldung für CZ und SK",
-          "Kartenzahlung auf Rechnungen",
-          "3 Benutzer + Buchhaltung",
-          "API und Webhooks (10.000 Anfragen)",
-          "Bevorzugter Support"
-        ]
+        "features": {
+          "allStart": "Alles aus Start",
+          "ai150": "150 KI-Credits pro Monat",
+          "vatFilings": "USt.-Erklärung, Kontrollmeldung und Zusammenfassende Meldung für CZ und SK",
+          "cards": "Kartenzahlung auf Rechnungen",
+          "users3": "3 Benutzer + Buchhaltung",
+          "api10k": "API und Webhooks (10.000 Anfragen)",
+          "priority": "Bevorzugter Support"
+        }
       },
       "business": {
         "name": "Business",
         "tagline": "Für Teams und mehrere Unternehmen",
         "cta": "Business wählen",
-        "features": [
-          "Alles aus Plus",
-          "Nettoeinkommen auf bis zu 10 Partner aufteilen",
-          "10 Benutzer mit Rollen",
-          "500 KI-Credits pro Monat",
-          "API und Webhooks (50.000 Anfragen)",
-          "Bevorzugter Support"
-        ]
+        "features": {
+          "allPlus": "Alles aus Plus",
+          "netIncome": "Nettoeinkommen auf bis zu 10 Partner aufteilen",
+          "users10": "10 Benutzer mit Rollen",
+          "ai500": "500 KI-Credits pro Monat",
+          "api50k": "API und Webhooks (50.000 Anfragen)",
+          "priority": "Bevorzugter Support"
+        }
       }
     },
     "limitsNote": "Im Free-Tarif stellen Sie 10 Belege pro Monat aus, Gutschriften zählen nicht mit. Den Export für Pohoda oder Money S3 können Sie einmal im Monat testen, die USt.-Dateien einmal.",
@@ -5176,7 +5192,7 @@
         "types": "Rechnungen, Proformarechnungen, Gutschriften und Angebote",
         "isdoc": "ISDOC, QR-Zahlung, Registerabfrage und VIES",
         "currencies": "Fremdwährungen mit Zentralbankkursen",
-        "languages": "Belege auf Tschechisch, Slowakisch und Englisch",
+        "languages": "Belege in {count} Sprachen",
         "recurring": "Wiederkehrende Rechnungen",
         "reminders": "Zahlungserinnerungen bei Verzug",
         "bank": "Abgleich von Bankzahlungen",
@@ -5202,7 +5218,10 @@
         "stripe": "Stripe-Zahlungen synchronisieren",
         "vatFilingsSk": "USt.-Erklärung, Kontrollmeldung und Zusammenfassende Meldung (SK)",
         "netIncome": "Nettoeinkommen: Partner in der Aufteilung",
-        "webhooks": "Webhooks"
+        "webhooks": "Webhooks",
+        "packCalendar": "Steuerkalender – {country}",
+        "returnSummary": "{form}-Übersicht für die Steuererklärung",
+        "csvExport": "CSV-Export von Rechnungen und Ausgaben"
       },
       "cell": {
         "docsFree": "10",
@@ -5245,7 +5264,8 @@
       "items": [
         {
           "q": "Ist Billanta kostenlos?",
-          "a": "Ja. Der Free-Tarif ist zeitlich unbegrenzt und benötigt keine Karte. Er umfasst 10 Belege pro Monat. Wenn Sie mehr brauchen, hat Start keine Belegbegrenzung. ISDOC, QR-Zahlungen und die Firmensuche im ARES-Register sind in jedem Tarif enthalten."
+          "a": "Ja. Der Free-Tarif ist zeitlich unbegrenzt und benötigt keine Karte. Er umfasst 10 Belege pro Monat. Wenn Sie mehr brauchen, hat Start keine Belegbegrenzung. ISDOC, QR-Zahlungen und die Firmensuche im ARES-Register sind in jedem Tarif enthalten.",
+          "aOther": "Ja. Der Free-Tarif ist zeitlich unbegrenzt und benötigt keine Karte. Er umfasst 10 Belege pro Monat. Wenn Sie mehr brauchen, hat Start keine Belegbegrenzung."
         },
         {
           "q": "Sind die Preise inklusive USt.?",
@@ -5277,7 +5297,8 @@
         },
         {
           "q": "Kann ich Nutzer oder Firmen ohne größeren Tarif hinzufügen?",
-          "a": "Ja. In Plus und Business kostet ein weiterer Nutzer {extraUser} im Monat, in bezahlten Tarifen ein Partner bei der Aufteilung des Nettoeinkommens {extraPartner}, und in jedem Tarif 10 weitere Firmen {companySlots} im Monat. Zusatzoptionen sind jederzeit kündbar."
+          "a": "Ja. In Plus und Business kostet ein weiterer Nutzer {extraUser} im Monat, in bezahlten Tarifen ein Partner bei der Aufteilung des Nettoeinkommens {extraPartner}, und in jedem Tarif 10 weitere Firmen {companySlots} im Monat. Zusatzoptionen sind jederzeit kündbar.",
+          "aOther": "Ja. In Plus und Business kostet ein weiterer Nutzer {extraUser} im Monat, und in jedem Tarif 10 weitere Firmen {companySlots} im Monat. Zusatzoptionen sind jederzeit kündbar."
         }
       ]
     },
@@ -5330,8 +5351,24 @@
           "name": "10 weitere Firmen",
           "body": "Legen Sie als Inhaber 10 Firmen mehr an."
         }
-      }
-    }
+      },
+      "currencyNote": "Pakete und Zusatzoptionen gibt es nur in Euro und Kronen, zu einem Tarif in {currency} lassen sie sich noch nicht hinzufügen."
+    },
+    "standards": {
+      "ubl": "UBL-E-Rechnung",
+      "xrechnung": "XRechnung",
+      "ksef": "KSeF-Datei",
+      "epcQr": "EPC-Zahlungs-QR-Code",
+      "vies": "USt-IdNr.-Prüfung über VIES"
+    },
+    "packTax": {
+      "calendar": "Steuerkalender – {country}",
+      "calendarReturn": "Steuerkalender und {form}-Übersicht – {country}",
+      "return": "{form}-Übersicht für die Steuererklärung"
+    },
+    "limitsNotePack": "Im Free-Tarif stellen Sie 10 Belege pro Monat aus, Gutschriften zählen nicht mit.",
+    "notOnSale": "An Unternehmen aus diesem Land verkaufen wir bezahlte Tarife noch nicht. Free funktioniert überall und ohne Zeitlimit.",
+    "countryLabel": "Land Ihres Unternehmens"
   },
   "cookies": {
     "banner": {
@@ -5861,7 +5898,8 @@
       "markPaidShort": "Bezahlt",
       "viewPdf": "PDF öffnen",
       "previewPdf": "PDF-Vorschau (Entwurf, ohne Nummer und Zahlungs-QR)",
-      "ksefHint": "Die Rechnung als FA(3)-Datei. Sie laden sie selbst in der Aplikacja Podatnika KSeF hoch (Wczytaj fakturę). Billanta sendet sie nicht an KSeF."
+      "ksefHint": "Die Rechnung als FA(3)-Datei. Sie laden sie selbst in der Aplikacja Podatnika KSeF hoch (Wczytaj fakturę). Billanta sendet sie nicht an KSeF.",
+      "hybridPdfHint": "Die Rechnung als PDF mit eingebettetem E-Rechnungs-XML (EN 16931). Kunden in Deutschland nehmen sie als E-Rechnung an und lesen die Daten automatisch ein. Für öffentliche Auftraggeber mit Leitweg-ID im Profil XRECHNUNG."
     },
     "confirm": {
       "back": "Zurück",
@@ -6159,6 +6197,9 @@
       "editNote": "Sie haben diese Rechnung bereits an den Kunden gesendet ({date}). Nach dem Bearbeiten bietet die Detailseite an, ihm die korrigierte Version zu senden."
     },
     "fxLabelEcbOn": "EZB-Kurs zum {date}",
+    "fxLabelEcbCrossOn": "EZB-Kreuzkurs vom {date}",
+    "fxLabelBankOn": "{bank}-Kurs vom {date}",
+    "fxLabelBankMonth": "{bank}-Monatskurs {month}",
     "received": {
       "title": "Erhaltene Zahlung",
       "date": "Eingegangen",
@@ -6204,9 +6245,56 @@
       "currency_mismatch": "Die Zahlung ist in einer anderen Währung als der Beleg.",
       "invoice_number_exhausted": "Der Nummernkreis ist ausgeschöpft. Ändern Sie sein Format in den Einstellungen.",
       "rate_limited": "Zu viele Versuche in kurzer Zeit. Versuchen Sie es gleich noch einmal.",
-      "self_billed_by_platform": "Diese Rechnung stellt die Plattform selbst aus (Gutschriftverfahren). Erfassen Sie ihre Nummer unter Einstellungen → Auszahlungen von Plattformen."
+      "self_billed_by_platform": "Diese Rechnung stellt die Plattform selbst aus (Gutschriftverfahren). Erfassen Sie ihre Nummer unter Einstellungen → Auszahlungen von Plattformen.",
+      "einvoicing_disabled": "Der Versand über Peppol ist hier noch nicht eingeschaltet.",
+      "einvoicing_country_unsupported": "Für das Land Ihrer Firma unterstützen wir den Versand über Peppol noch nicht.",
+      "einvoicing_company_id_required": "Ergänzen Sie in den Firmendaten die Registernummer der Firma.",
+      "einvoicing_dic_required": "Ergänzen Sie in den Firmendaten die Steuernummer (DIČ).",
+      "einvoice_participant_taken": "Diese Peppol-Adresse nutzt bereits eine andere Firma.",
+      "einvoice_participant_not_registered": "Die Firma ist noch nicht bei Peppol registriert.",
+      "einvoice_sealed_document": "Ein Beleg mit verschlüsselten Daten kann nicht über Peppol gehen.",
+      "einvoice_ubl_invalid": "Die E-Rechnung hat die Prüfung nicht bestanden. Beheben Sie die angezeigten Fehler.",
+      "einvoice_receiver_unknown": "Der Kunde hat keine Peppol-Adresse. Ergänzen Sie Firmen-, USt-Nummer oder Peppol-ID.",
+      "einvoice_sender_mismatch": "Die Lieferantenadresse in der E-Rechnung passt nicht zur Peppol-Registrierung der Firma.",
+      "einvoice_already_sent": "Dieser Beleg wurde bereits über Peppol gesendet."
     },
-    "searchLabel": "Belege durchsuchen"
+    "searchLabel": "Belege durchsuchen",
+    "peppolSend": {
+      "action": "Über Peppol senden",
+      "title": "Über Peppol senden",
+      "send": "Senden",
+      "body": "Der Beleg geht als E-Rechnung (UBL, Peppol BIS 3.0) direkt in das Buchhaltungssystem des Kunden. Die gesendete Datei bewahren wir als Archivkopie auf.",
+      "alreadySent": "Dieser Beleg ist bereits im Peppol-Netz. Erneut senden geht nur nach einer Ablehnung oder einem Fehler.",
+      "done": "Über Peppol gesendet: {status}",
+      "statusLabel": "Status",
+      "receiver": "Empfänger: {id}",
+      "register": "Firma bei Peppol registrieren",
+      "registerAgain": "Neuen Bestätigungslink holen",
+      "registered": "Die Firma ist bei Peppol registriert.",
+      "registerPending": "Die Registrierung wartet auf die Bestätigung der Firma.",
+      "notRegistered": "Vor dem Senden muss die Firma bei Peppol unter {id} registriert sein.",
+      "verify": "Firma beim Anbieter bestätigen",
+      "idMissing": "In den Firmendaten fehlt die Firmen- oder USt-Nummer, aus der die Peppol-Adresse entsteht.",
+      "askOwner": "Die Registrierung kann der Inhaber oder ein Admin der Firma starten.",
+      "status": {
+        "queued": "in Warteschlange",
+        "sent": "gesendet",
+        "delivered": "zugestellt",
+        "reported": "gemeldet",
+        "rejected": "abgelehnt",
+        "failed": "Fehler"
+      },
+      "reason": {
+        "provider_unavailable": "Anbieter nicht erreichbar, bitte erneut versuchen",
+        "recipient_not_found": "Empfänger ist nicht im Peppol-Netz",
+        "document_not_supported": "Empfänger nimmt diesen Belegtyp nicht an",
+        "validation": "Beleg hat die Prüfung nicht bestanden",
+        "recipient_rejected": "Empfänger hat den Beleg abgelehnt",
+        "transport": "Übertragungsfehler",
+        "duplicate": "doppelter Beleg",
+        "other": "anderer Fehler"
+      }
+    }
   },
   "invite": {
     "title": "Einladung ins Team",
@@ -6612,8 +6700,8 @@
   "featurePages": {
     "indexTitle": "Funktionen für die Rechnungsstellung",
     "indexHeading": "Alles, was Freiberufler und kleine Unternehmen zum Rechnungsschreiben brauchen",
-    "indexLead": "Jede Funktion hat eine eigene Seite mit Beschreibung, Ablauf und Antworten auf häufige Fragen. Alles steckt in einer App – ohne Add-ons oder Zusatzmodule.",
-    "indexDescription": "Rechnungsfunktionen: QR-Zahlungen, ISDOC, ARES-Abfrage, Zahlungserinnerungen, Zahlungsabgleich, wiederkehrende Rechnungen, tschechische USt-Erklärung, Export für Pohoda und Money S3.",
+    "indexLead": "Jede Funktion hat eine eigene Seite mit Ablauf und Antworten auf häufige Fragen. ISDOC, die tschechischen und slowakischen USt.-Meldungen und die Exporte für Pohoda und Money S3 gibt es nur für tschechische und slowakische Firmen.",
+    "indexDescription": "Rechnungsfunktionen: Zahlungserinnerungen, Abgleich von Bankzahlungen, wiederkehrende Rechnungen, QR-Zahlungen, KI-Entwürfe und eine API, dazu ISDOC, USt.-Meldungen und Exporte für Pohoda und Money S3 für tschechische und slowakische Firmen.",
     "breadcrumb": "Funktionen",
     "allFeatures": "Alle Funktionen",
     "pointsTitle": "Was es kann",
@@ -7018,26 +7106,26 @@
       },
       "currencies": {
         "name": "Rechnungen in Fremdwährung",
-        "title": "Rechnungen in Euro und anderen Währungen mit ČNB-Kursen",
-        "description": "Stellen Sie Rechnungen in EUR, USD und anderen Währungen. Der Kurs der Tschechischen Nationalbank zum Leistungsdatum wird automatisch eingetragen und für die USt. in CZK umgerechnet.",
-        "lead": "Ausländische Kunden zahlen in ihrer Währung, Ihre USt. stimmt trotzdem in Kronen.",
+        "title": "Rechnungen in Euro und anderen Währungen mit offiziellen Kursen",
+        "description": "Stellen Sie Rechnungen in EUR, USD und anderen Währungen aus. Der Kurs zum Leistungsdatum wird automatisch eingetragen und die Umsatzsteuer in Ihre Landeswährung umgerechnet: für tschechische Firmen zum Kurs der Tschechischen Nationalbank, für alle anderen zum Referenzkurs der Europäischen Zentralbank.",
+        "lead": "Ausländische Kunden zahlen in ihrer Währung, Ihre Umsatzsteuer stimmt in Ihrer Landeswährung.",
         "points": [
           "Rechnungen in Euro, Dollar und anderen Währungen",
-          "ČNB-Kurs zum Leistungsdatum wird beim Ausstellen eingetragen",
+          "Kurs zum Leistungsdatum wird beim Ausstellen eingetragen: ČNB für tschechische Firmen, EZB für alle anderen",
           "Der Kurs lässt sich manuell anpassen",
-          "Umrechnung in CZK für USt.-Voranmeldungen und Kontrollmeldungen",
+          "Umrechnung in Ihre Landeswährung für Steuermeldungen und Berichte",
           "Die Rechnung zeigt das Bankkonto in der Währung der Rechnung",
           "Reverse Charge für ausländische USt.-Zahler"
         ],
         "steps": [
           "Wählen Sie die Währung auf der Rechnung.",
-          "Der ČNB-Kurs wird beim Ausstellen eingetragen.",
-          "USt.-Exporte rechnen die Beträge in CZK um."
+          "Beim Ausstellen wird der Kurs eingetragen.",
+          "Steuerexporte und Berichte rechnen die Beträge in Ihre Landeswährung um."
         ],
         "faq": [
           {
             "q": "Welcher Kurs wird verwendet?",
-            "a": "Der ČNB-Kurs zum Leistungsdatum. Kann er in diesem Moment nicht geladen werden, wird er beim USt.-Export ergänzt."
+            "a": "Für eine tschechische Firma der ČNB-Kurs zum Tag der steuerpflichtigen Leistung; lässt er sich gerade nicht laden, wird er beim Steuerexport ergänzt. Für slowakische Firmen und Firmen aus anderen Ländern der Referenzkurs der Europäischen Zentralbank. Den Kurs können Sie jederzeit von Hand ändern."
           },
           {
             "q": "Kann ich ein Euro-Konto haben?",
@@ -7254,10 +7342,10 @@
       "bilingual": {
         "name": "Zweisprachige Rechnungen",
         "title": "Zweisprachige Rechnungen für ausländische Kunden",
-        "description": "Die Beschriftungen auf der PDF-Rechnung können zweisprachig sein, z. B. „Datum vystavení / Issue date“. Tschechisch, Slowakisch und Englisch.",
+        "description": "Die Beschriftungen auf der PDF-Rechnung können zweisprachig sein, z. B. „Datum vystavení / Issue date“. Zur Wahl stehen 16 Sprachen, darunter Tschechisch, Slowakisch, Englisch und Deutsch.",
         "lead": "Ihr ausländischer Kunde versteht die Rechnung, und Ihre Buchhaltung vor Ort ebenso.",
         "points": [
-          "Zweite Sprache der Beschriftungen: Tschechisch, Slowakisch oder Englisch",
+          "Zweite Sprache der Beschriftungen: jede der 16 Belegsprachen",
           "Die ganze App und E-Mails in drei Sprachen",
           "Rechnungen in Fremdwährung mit Kursumrechnung",
           "Ist die Rechnung bereits in dieser Sprache, bleibt sie einsprachig"
@@ -7301,7 +7389,7 @@
       "requirements": {
         "name": "Prüfung der Pflichtangaben",
         "title": "Prüfung der Pflichtangaben auf Rechnungen",
-        "description": "Billanta warnt Sie vor dem Ausstellen, wenn einer Rechnung eine Angabe fehlt, die das tschechische oder slowakische Umsatzsteuer- oder Handelsrecht verlangt – IČO, USt-IdNr., Adresse.",
+        "description": "Billanta warnt Sie vor dem Ausstellen, wenn auf einer Rechnung eine gesetzliche Pflichtangabe fehlt – Firmennummer, USt-IdNr., Adresse. Tschechische und slowakische Rechnungen werden nach dem dortigen Umsatzsteuer- und Handelsrecht geprüft, Rechnungen aus anderen Ländern nach den Rechnungsregeln des jeweiligen Landes.",
         "lead": "Eine Rechnung ohne Pflichtangabe kann für Ihren Kunden unbrauchbar sein. Billanta prüft sie vor dem Versand und sagt Ihnen genau, was zu ergänzen ist.",
         "points": [
           "Prüft die Anforderungen an Steuerbelege nach § 29 des tschechischen Umsatzsteuergesetzes und § 435 des Bürgerlichen Gesetzbuchs",
@@ -9160,7 +9248,10 @@
       "noLiability": "Das Ergebnis ist ohne Gewähr, und wir haften nicht für Entscheidungen, die darauf beruhen.",
       "noWarranty": "Das Ergebnis dient nur zur Information und ist ohne Gewähr. Prüfen Sie die Angaben, bevor Sie sie verwenden.",
       "invoiceCtaTemplates": "Rechnungsvorlagen zum Online-Ausfüllen",
-      "toc": "Inhalt"
+      "toc": "Inhalt",
+      "langOnlyTitle": "Dieser Ratgeber ist in dieser Sprache noch nicht verfügbar",
+      "langOnlyText": "„{name}“ gibt es in dieser Sprache noch nicht. Sie können ihn auf Englisch lesen.",
+      "langOnlyEn": "Englische Version öffnen"
     },
     "calculators": {
       "indexTitle": "Rechner und Tools für Unternehmen",
@@ -9344,7 +9435,7 @@
         },
         "fx": {
           "name": "ČNB-Wechselkursrechner",
-          "title": "ČNB-Wechselkurse und Währungsrechner",
+          "title": "Wechselkurse der Tschechischen Nationalbank (ČNB) und Währungsrechner",
           "description": "Aktuelle Wechselkurse der Tschechischen Nationalbank (ČNB) und Umrechnung zwischen zwei beliebigen Währungen der Liste, einschließlich CZK, für Rechnungen in Fremdwährung.",
           "lead": "Die ČNB veröffentlicht die Kurse an jedem Arbeitstag nach 14:30 Uhr. Für die tschechische USt. werden Fremdwährungsrechnungen mit diesen Kursen umgerechnet.",
           "keywords": "čnb wechselkurs czk eur usd währung umrechnen fremdwährung rechnung",
@@ -10117,6 +10208,162 @@
             "body": "Slowakische USt.-Zahler senden E-Rechnungen an Unternehmen über Peppol, und jedes slowakische Unternehmen muss sie empfangen können. Sehen Sie, was sich ändert und für wen es gilt.",
             "partnerBody": "Ab 2027 muss jedes slowakische Unternehmen E-Rechnungen empfangen können. Teilen Sie unseren Leitfaden mit Ihren Mandanten oder Mitgliedern – inklusive Schnellcheck, ob die Pflicht für sie gilt.",
             "cta": "Leitfaden lesen"
+          }
+        },
+        "cryptoTax": {
+          "name": "Krypto-Steuern",
+          "title": "Wie Kryptowährungen besteuert werden: allgemeine Regeln und Länderseiten",
+          "description": "Wie Verkauf, Tausch und Erträge aus Krypto meist besteuert werden: Gewinne als Vermögen oder sonstige Einkünfte, Haltefristen, Tausch, Mining und Staking, Umsatzsteuer in der EU und Bezahlung in Krypto. Mit einer Seite pro Land und amtlichen Quellen.",
+          "lead": "Die meisten Länder besteuern Krypto, wenn Sie es verkaufen, tauschen oder damit bezahlen, manche auch schon, wenn Sie es erhalten. Die Details unterscheiden sich stark: Ein Land stellt lange gehaltene Coins steuerfrei, ein anderes besteuert jeden Tausch. Hier finden Sie die gemeinsamen Regeln und eine Seite für jedes Land, das wir anhand seines Gesetzes geprüft haben.",
+          "keywords": "Krypto Steuer, Bitcoin Steuer, Kryptowährung versteuern, Krypto Gewinne, Haltefrist, Staking Steuer, Mining Steuer, Bezahlung in Krypto, Hedqvist, Umsatzsteuer Bitcoin",
+          "principlesTitle": "Krypto wird meist wie Vermögen besteuert",
+          "principles": [
+            "Steuerbehörden behandeln Krypto in der Regel nicht als Geld. In den USA sind digitale Vermögenswerte Eigentum, in Tschechien eine unkörperliche bewegliche Sache, und Großbritannien besteuert sie mit der Capital Gains Tax. Steuer zahlen Sie auf den Gewinn, wenn Sie die Coins abgeben.",
+            "Der Gewinn ist der erzielte Preis minus das, was Sie für die Coins bezahlt haben, und die Gebühren. Manche Länder besteuern ihn als Kapitalgewinn mit eigenem Satz, zum Beispiel Österreich mit 27,5 % oder die USA mit niedrigeren Sätzen für langfristige Gewinne. Andere rechnen ihn zu Ihren übrigen Einkünften und wenden den normalen progressiven Tarif an, so wie Deutschland, Tschechien und die Slowakei.",
+            "Verluste werden sehr unterschiedlich behandelt. In Tschechien und der Slowakei bleibt ein Verlust aus Krypto einfach unberücksichtigt. Deutschland lässt ihn nur mit anderen privaten Veräußerungsgeschäften verrechnen, und die USA begrenzen den Abzug von anderen Einkünften auf 3.000 $ im Jahr.",
+            "Egal in welchem Land: Halten Sie jeden Kauf, Verkauf und Tausch fest, mit Datum, Menge und Wert in Ihrer Währung zu diesem Zeitpunkt. Eine Börse liefert nicht immer einen Bericht, den Sie direkt verwenden können."
+          ],
+          "holdingTitle": "Haltefristen und kleine Beträge",
+          "holding": [
+            "Manche Länder stellen den Gewinn steuerfrei, wenn Sie die Coins lange genug gehalten haben. In Deutschland ist ein privater Verkauf mehr als ein Jahr nach dem Kauf steuerfrei. In Tschechien sind es mehr als drei Jahre. Österreich hatte ebenfalls eine Jahresfrist, besteuert Krypto, das nach dem 28. Februar 2021 gekauft wurde, aber unabhängig von der Haltedauer.",
+            "Andere Länder kennen gar keine Steuerfreiheit. Die USA haben für Coins, die länger als ein Jahr gehalten wurden, niedrigere Sätze, aber keine Befreiung. Die Slowakei und Großbritannien haben für Krypto keine Haltefrist.",
+            "Auch die Regeln für kleine Beträge sind verschieden. Tschechien stellt alle Krypto-Erlöse eines Jahres frei, wenn sie zusammen höchstens 100 000 Kč betragen. Deutschland besteuert private Veräußerungsgeschäfte nicht, wenn der Gesamtgewinn im Jahr unter 1.000 € liegt. Großbritannien hat einen jährlichen Freibetrag von 3.000 £ für alle Kapitalgewinne zusammen."
+          ],
+          "swapsTitle": "Tausch und Bezahlen mit Krypto",
+          "swaps": [
+            "In den meisten Ländern gilt der Tausch eines Coins gegen einen anderen als Verkauf. Deutschland, Tschechien, die Slowakei, Großbritannien und die USA besteuern einen Tausch so, als hätten Sie den ersten Coin gegen Geld verkauft und den zweiten gekauft. Auch das Bezahlen von Waren oder Leistungen mit Krypto ist ein Verkauf.",
+            "Die Ausnahme unter den Ländern, die wir abdecken, ist Österreich: Ein Tausch zwischen Kryptowährungen, die nach Februar 2021 gekauft wurden, wird nicht besteuert. Steuer fällt erst beim Tausch in Geld, Waren oder Leistungen an.",
+            "Ein Tausch kann auch die Frist neu starten. In Deutschland beginnt die Jahresfrist für die erhaltenen Coins am Tag des Tauschs."
+          ],
+          "incomeTitle": "Mining, Staking und andere Belohnungen",
+          "income": [
+            "Coins, die Sie als Belohnung erhalten, werden oft anders besteuert als gekaufte. Die USA und Großbritannien besteuern Staking- und Mining-Belohnungen als Einkommen mit ihrem Marktwert am Tag des Erhalts. Deutschland macht das ebenso bei Staking, Lending und gelegentlichem Mining, mit einer jährlichen Freigrenze von 256 € für diese Art von Einkünften.",
+            "Tschechien und die Slowakei besteuern geschürfte Coins erst, wenn Sie sie verkaufen oder tauschen. Österreich besteuert Einkünfte aus Mining sofort, Staking-Belohnungen aber erst beim Verkauf.",
+            "Mining als nachhaltige Tätigkeit kann ein Gewerbe sein. Dann lassen sich Kosten wie Hardware und Strom nach den Regeln für Betriebe abziehen."
+          ],
+          "vatTitle": "Umsatzsteuer auf Krypto in der EU",
+          "vat": [
+            "Der Umtausch von Bitcoin in normales Geld und zurück ist in der EU von der Umsatzsteuer befreit. Das hat der Gerichtshof der EU 2015 in der Rechtssache Hedqvist (C-264/14) entschieden: Bitcoin dient als Zahlungsmittel, daher fällt der Umtausch unter die Steuerbefreiung für Währungen.",
+            "Die tschechische Finanzverwaltung wendet dieselbe Befreiung auch auf den Tausch zwischen Kryptowährungen an und schreibt, dass Mining allein niemanden umsatzsteuerpflichtig macht.",
+            "Die Befreiung betrifft die Coins selbst. Wenn Sie Waren oder Leistungen verkaufen und sich in Krypto bezahlen lassen, gilt für Ihren Umsatz die Umsatzsteuer wie sonst auch. Ein tschechischer Unternehmer nimmt den üblichen Preis des Gelieferten als Bemessungsgrundlage."
+          ],
+          "freelancerTitle": "Bezahlung in Krypto als Selbstständige",
+          "freelancer": [
+            "Wenn ein Kunde Sie in Krypto bezahlt, ist das trotzdem eine Zahlung für Ihre Arbeit. Sie stellen die Rechnung wie gewohnt aus, und der Betrag ist betriebliche Einnahme. Die US-Steuerbehörde IRS sagt es direkt: Wer als Auftragnehmer in Krypto bezahlt wird, hat Einkommen in Höhe des Marktwerts in Dollar am Tag des Eingangs, und darauf fällt die Self-Employment Tax an.",
+            "Ab diesem Tag halten Sie Coins. Ändert sich dann ihr Preis und verkaufen oder tauschen Sie sie später, ist das ein eigener Vorgang, besteuert nach den Regeln auf der Seite Ihres Landes.",
+            "Es hilft, den Preis auf der Rechnung in einer normalen Währung anzugeben und zu vermerken, dass der Kunde in Krypto bezahlt hat. Ihre Bücher zeigen die Einnahme dann in der vereinbarten Höhe."
+          ],
+          "countriesTitle": "Regeln nach Ländern",
+          "countriesLead": "Jede Länderseite fasst die Regeln aus dem Gesetz und den eigenen Hinweisen der Steuerverwaltung zusammen, mit Links dorthin und dem Datum unserer Prüfung.",
+          "colCountry": "Land",
+          "colRule": "Besteuerung der Gewinne",
+          "colHolding": "Haltefrist",
+          "billantaTitle": "Wobei Billanta hilft",
+          "billanta": [
+            "Rechnungen in Fremdwährungen, umgerechnet zum Kurs der Zentralbank am Leistungsdatum (Tschechische Nationalbank für tschechische Firmen, EZB für slowakische).",
+            "Rechnungen als bezahlt markieren, mit dem tatsächlichen Zahlungsdatum, auch bei Teilzahlungen.",
+            "Ein Hinweis auf der Rechnung, zum Beispiel dass der Kunde in Krypto bezahlt hat, und eine interne Notiz, die nur Sie sehen.",
+            "Ausgaben und Belege an einem Ort und Abgleich von Bankzahlungen mit Rechnungen."
+          ],
+          "billantaNot": "Billanta verfolgt keine Krypto-Wallets und berechnet keine Krypto-Gewinne. Dafür nutzen Sie die Berichte Ihrer Börse oder ein Krypto-Steuertool und eine Steuerberatung.",
+          "sourcesTitle": "Quellen",
+          "sourceHedqvist": "Gerichtshof der EU: Rechtssache C-264/14 Hedqvist (2015)",
+          "sourceGfr": "Tschechische Finanzverwaltung: Informationen zur steuerlichen Beurteilung von Kryptowährungsgeschäften (2022, auf Tschechisch)",
+          "sourcesCountries": "Die Quellen für jedes Land stehen auf seiner eigenen Seite.",
+          "officialSource": "Das Hedqvist-Urteil des Gerichtshofs der EU",
+          "disclaimer": "Dieser Ratgeber fasst allgemeine Regeln zusammen und ist keine Steuerberatung. Die Regeln für Krypto ändern sich oft und hängen von Ihrer Situation ab. Prüfen Sie vor der Steuererklärung die amtlichen Quellen oder fragen Sie eine Steuerberatung.",
+          "country": {
+            "title": "Krypto-Steuern: {country}",
+            "regimeTitle": "Wie Krypto besteuert wird",
+            "holdingTitle": "Haltefrist",
+            "smallTitle": "Befreiungen und Freigrenzen",
+            "swapsTitle": "Tausch und Bezahlen mit Krypto",
+            "miningTitle": "Mining, Staking und Belohnungen",
+            "reportingTitle": "Erklärung und Meldung",
+            "sourcesTitle": "Amtliche Quellen",
+            "hubLink": "Allgemeine Regeln und weitere Länder",
+            "otherCountries": "Krypto-Steuern in anderen Ländern",
+            "disclaimer": "Diese Seite fasst die Regeln aus den amtlichen Quellen oben zusammen und ist keine Steuerberatung. Prüfen Sie sie vor der Steuererklärung oder fragen Sie eine Steuerberatung."
+          },
+          "countries": {
+            "CZ": {
+              "summary": "Sonstige Einkünfte, 15 % oder 23 %; Verluste bleiben unberücksichtigt",
+              "holdingShort": "Steuerfrei nach mehr als 3 Jahren"
+            },
+            "SK": {
+              "summary": "Sonstige Einkünfte, 19 % bis 35 %, dazu Krankenversicherung; Verluste bleiben unberücksichtigt",
+              "holdingShort": "Keine"
+            },
+            "GB": {
+              "summary": "Capital Gains Tax mit 18 % oder 24 %",
+              "holdingShort": "Keine"
+            },
+            "US": {
+              "summary": "Kapitalgewinne: Einkommensteuersätze, nach einem Jahr 0, 15 oder 20 %",
+              "holdingShort": "Niedrigere Sätze nach mehr als 1 Jahr"
+            },
+            "DE": {
+              "summary": "Privates Veräußerungsgeschäft zum persönlichen Steuersatz (bis 45 %)",
+              "holdingShort": "Steuerfrei nach 1 Jahr",
+              "description": "Wie Krypto in Deutschland besteuert wird: private Veräußerungsgeschäfte innerhalb eines Jahres zum persönlichen Steuersatz, die Freigrenze von 1.000 €, Tausch, Staking und Mining nach dem BMF-Schreiben vom 6. März 2025.",
+              "lead": "In Deutschland wird privat gehaltenes Krypto nur besteuert, wenn Sie es innerhalb eines Jahres nach dem Kauf verkaufen. Nach einem Jahr ist der Gewinn steuerfrei. Belohnungen aus Staking und Lending werden bei Erhalt besteuert.",
+              "regime": [
+                "Der Verkauf von Krypto innerhalb eines Jahres nach dem Kauf ist ein privates Veräußerungsgeschäft (§ 23 EStG). Der Gewinn wird zu Ihren übrigen Einkünften gerechnet und mit Ihrem persönlichen Steuersatz besteuert, der bis 45 % reicht (§ 32a EStG).",
+                "Verluste aus privaten Veräußerungsgeschäften lassen sich nur mit Gewinnen aus privaten Veräußerungsgeschäften verrechnen: im selben Jahr, im Vorjahr oder in späteren Jahren.",
+                "Laut Bundesministerium der Finanzen kann häufiger Handel ein Gewerbe sein, für das eigene Regeln gelten."
+              ],
+              "holding": [
+                "Liegt zwischen Kauf und Verkauf mehr als ein Jahr, ist der Gewinn steuerfrei. Bei Währungs- und Zahlungstoken verlängert sich die Frist nicht, auch wenn Sie damit Belohnungen erzielen.",
+                "Welche Coins Sie verkauft haben, können Sie durch Einzelnachverfolgung belegen. Geht das nicht, gelten für die Haltefrist die zuerst gekauften als zuerst verkauft. Für den Gewinn können Sie die Durchschnittsmethode oder vereinfacht die FIFO-Methode verwenden. Die Regeln gelten für jede Wallet einzeln."
+              ],
+              "small": [
+                "Gewinne aus allen privaten Veräußerungsgeschäften eines Jahres bleiben steuerfrei, wenn sie zusammen weniger als 1.000 € betragen. Das ist eine Freigrenze, kein Freibetrag: Ab 1.000 € ist der ganze Gewinn steuerpflichtig.",
+                "Einkünfte aus Staking, Lending und gelegentlichem Mining haben zusammen mit anderen Einkünften dieser Art eine eigene jährliche Freigrenze von 256 € (§ 22 Nr. 3 EStG). Sie funktioniert genauso."
+              ],
+              "swaps": [
+                "Der Tausch eines Coins gegen einen anderen ist ein Verkauf des ersten. Der Erlös ist der Marktwert der erhaltenen Coins, und dieser Wert plus Gebühren sind die Anschaffungskosten der neuen Coins. Ihre Jahresfrist beginnt am Tag des Tauschs.",
+                "Auch das Bezahlen von Waren oder Leistungen mit Krypto ist ein Verkauf. Der Erlös ist der vereinbarte Preis in Euro oder der Marktwert der Coins."
+              ],
+              "mining": [
+                "Belohnungen aus Staking und Lending sind Einkünfte nach § 22 Nr. 3 EStG mit ihrem Marktwert bei Erhalt. Stattdessen dürfen Sie den Zeitpunkt verwenden, ab dem Sie sie beanspruchen können.",
+                "Nachhaltig betriebenes Mining und Forging sind gewerbliche Einkünfte, bei denen Hardware und Strom abziehbar sind. Gelegentliches Mining fällt unter § 22 Nr. 3.",
+                "Coins aus Mining, Staking und Lending gelten am Tag des Erhalts als angeschafft, ihre Jahresfrist beginnt also dann."
+              ],
+              "reporting": [
+                "Private Veräußerungsgeschäfte und sonstige Einkünfte geben Sie in Ihrer jährlichen Einkommensteuererklärung an. Das Ministerium erwartet Aufzeichnungen zu jeder Transaktion, zum Beispiel Exporte von Börsen und Wallet-Daten."
+              ]
+            },
+            "AT": {
+              "summary": "Besonderer Steuersatz von 27,5 %",
+              "holdingShort": "Keine bei Kauf nach dem 28. 2. 2021",
+              "description": "Wie Krypto in Österreich besteuert wird: 27,5 % auf Gewinne und laufende Einkünfte aus Krypto, das nach Februar 2021 gekauft wurde, steuerfreier Tausch zwischen Coins, Mining, Staking und KESt-Abzug durch österreichische Anbieter.",
+              "lead": "Seit März 2022 besteuert Österreich Krypto wie andere Kapitaleinkünfte: 27,5 % auf Gewinne und laufende Einkünfte, unabhängig von der Haltedauer. Der Tausch zwischen Kryptowährungen ist steuerfrei.",
+              "regime": [
+                "Einkünfte aus Kryptowährungen sind Kapitaleinkünfte nach § 27b EStG: laufende Einkünfte, etwa aus Lending oder Mining, und Gewinne aus dem Verkauf. Sie werden mit dem besonderen Steuersatz von 27,5 % besteuert (§ 27a).",
+                "Verluste lassen sich laut Bundesministerium für Finanzen mit anderen Kapitaleinkünften ausgleichen.",
+                "Diese Regeln gelten für Krypto, das nach dem 28. Februar 2021 gekauft wurde. Ältere Coins folgen den alten Regeln für Spekulationsgeschäfte (§ 31): Ein Verkauf innerhalb eines Jahres nach dem Kauf wird zum normalen Tarif besteuert, ein späterer Verkauf ist steuerfrei."
+              ],
+              "holding": [
+                "Krypto, das nach dem 28. Februar 2021 gekauft wurde, hat keine Haltefrist. Ein Gewinn wird besteuert, egal wann Sie verkaufen.",
+                "Bei früher gekauften Coins ist ein Verkauf mehr als ein Jahr nach dem Kauf steuerfrei."
+              ],
+              "small": [
+                "Das Ministerium nennt für die aktuellen Regeln keine Befreiung für kleine Beträge.",
+                "Nach den alten Regeln für Coins, die vor März 2021 gekauft wurden, bleiben Spekulationsgewinne steuerfrei, wenn sie im Jahr insgesamt höchstens 440 € betragen, und ihre Verluste sind nicht ausgleichsfähig."
+              ],
+              "swaps": [
+                "Der Tausch einer Kryptowährung gegen eine andere wird nicht besteuert. Kosten im Zusammenhang mit dem Tausch bleiben außer Ansatz.",
+                "Der Tausch von Krypto gegen Geld, Waren oder Leistungen wird besteuert."
+              ],
+              "mining": [
+                "Mining ist eine laufende Einkunft, die bei Erhalt der Coins mit 27,5 % besteuert wird. Entgelte für das Verleihen von Krypto sind ebenfalls laufende Einkünfte.",
+                "Staking-Belohnungen, Airdrops, Bounties und Coins aus einer Hardfork werden bei Erhalt nicht besteuert, sondern erst beim Verkauf. Ist ein sogenanntes Staking-Produkt in Wahrheit ein Darlehen Ihrer Coins, werden die Belohnungen laut Ministerium bei Erhalt besteuert."
+              ],
+              "reporting": [
+                "Österreichische Krypto-Anbieter ziehen für Gewinne nach dem 31. Dezember 2023 die Kapitalertragsteuer (KESt) ab. Damit ist die Steuer abgegolten, Sie müssen diese Einkünfte nicht erklären.",
+                "Einkünfte über ausländische Anbieter, oder wenn keine Steuer abgezogen wurde, gehören in die Einkommensteuererklärung."
+              ]
+            }
           }
         }
       }
@@ -11974,7 +12221,7 @@
     "seoTitle": "Rechnungen für Creator und Influencer – Marken, Agenturen, Euro",
     "eyebrow": "Für Content Creator",
     "title": "Markenkooperationen ohne Kopfzerbrechen abrechnen",
-    "lead": "Eine Kampagne für eine Marke, ein Honorar von einer Agentur, eine Auszahlung von einer Plattform im Ausland. Billanta stellt die Rechnung in Kronen oder Euro aus, kümmert sich um Reverse Charge und erinnert Kunden, die nicht bezahlt haben.",
+    "lead": "Eine Kampagne für eine Marke, ein Honorar von einer Agentur, eine Auszahlung von einer Plattform im Ausland. Billanta stellt die Rechnung in Ihrer Währung oder in Euro aus, kümmert sich um Reverse Charge und erinnert Kunden, die nicht bezahlt haben.",
     "cta": "Kostenlos Rechnungen schreiben",
     "demo": "Ohne Registrierung ausprobieren",
     "topicsTitle": "Womit sich Creator am häufigsten befassen",
@@ -12006,7 +12253,7 @@
     },
     "flatTax": {
       "title": "Pauschalsteuer und Ausgabenpauschale",
-      "body": "Die meisten Creator sind selbstständig und nutzen eine Pauschalregelung. Billanta zeigt, wie viel Sie in diesem Jahr in Rechnung gestellt haben, damit Sie wissen, wo Sie im Verhältnis zu den Grenzen stehen.",
+      "body": "In Tschechien und der Slowakei sind die meisten Creator selbstständig und nutzen eine Pauschalregelung. Billanta zeigt, wie viel Sie in diesem Jahr in Rechnung gestellt haben, damit Sie wissen, wo Sie im Verhältnis zu den Grenzen stehen.",
       "points": [
         "In Tschechien die Pauschalsteuer: eine monatliche Zahlung für Einkommensteuer und Versicherungen, wenn Sie nicht umsatzsteuerpflichtig sind und unter der Einkommensgrenze bleiben.",
         "Oder die Ausgabenpauschale als Prozentsatz der Einnahmen, mit einer Schätzung von Steuer und Versicherungen in der App.",
@@ -12783,9 +13030,9 @@
         ]
       },
       "generic": {
-        "eyebrow": "Rechnungen für CZ und SK",
+        "eyebrow": "Online-Rechnungen",
         "headline": "Eine Rechnung mit QR-Zahlung in 30 Sekunden.",
-        "lead": "Für Freelancer und kleine Unternehmen in Tschechien und der Slowakei. Kein Papierkram, nichts zu installieren.",
+        "lead": "Für Freelancer und kleine Unternehmen in Tschechien, der Slowakei und 20 weiteren Ländern. Kein Papierkram, nichts zu installieren.",
         "benefits": [
           {
             "title": "ISDOC, USt., CZ und SK",
@@ -12823,7 +13070,7 @@
       "communities": {
         "eyebrow": "Für Communitys von Kleinunternehmen",
         "headline": "Weniger Papierkram, mehr Zeit für die Arbeit.",
-        "lead": "Rechnungsstellung für Einzelunternehmer und kleine Unternehmen in Tschechien und der Slowakei. Auf dem Smartphone oder am Computer.",
+        "lead": "Rechnungsstellung für Einzelunternehmer und kleine Unternehmen. Auf dem Smartphone oder am Computer.",
         "benefits": [
           {
             "title": "Rechnungen mit QR-Zahlung",
@@ -12842,7 +13089,7 @@
       "coworking": {
         "eyebrow": "Für Coworking-Mitglieder",
         "headline": "Ihre Rechnung ist fertig, bevor der Kaffee kalt wird.",
-        "lead": "Tschechische und slowakische Rechnungsstellung für Freelancer und kleine Unternehmen. Am Laptop oder auf dem Smartphone.",
+        "lead": "Rechnungsstellung für Freelancer und kleine Unternehmen. Am Laptop oder auf dem Smartphone.",
         "benefits": [
           {
             "title": "IČO eingeben, der Rest füllt sich aus",
@@ -16436,7 +16683,7 @@
   "developers": {
     "seoTitle": "Billanta für Plattformen: Firmen verbinden und Bestellungen abrechnen",
     "title": "Billanta für Plattformen",
-    "lead": "Firmen auf Ihrer Plattform verbinden ihr Billanta-Konto mit wenigen Klicks. Danach schicken Sie jede bezahlte Bestellung und bekommen eine tschechische oder slowakische Rechnung zurück. OAuth 2.0 mit PKCE, ein Endpoint für Bestellungen, sicher wiederholbar.",
+    "lead": "Firmen auf Ihrer Plattform verbinden ihr Billanta-Konto mit wenigen Klicks. Danach schicken Sie jede bezahlte Bestellung und bekommen die fertige Rechnung zurück. OAuth 2.0 mit PKCE, ein Endpoint für Bestellungen, sicher wiederholbar.",
     "cta": "App anfragen",
     "apiReference": "Vollständige API-Referenz",
     "register": {
@@ -16646,7 +16893,10 @@
       "party_is_supplier": "{party} hat dieselbe USt-IdNr. wie der Lieferant.",
       "party_vat_missing": "{party}: Die USt-IdNr. fehlt (in Italien die 11-stellige Partita IVA).",
       "party_tax_id_missing": "{party}: Weder USt-IdNr. noch Firmennummer (CUI)."
-    }
+    },
+    "leitweg": "Leitweg-ID",
+    "leitwegHint": "Die Kennung, unter der eine Behörde oder ein öffentlicher Auftraggeber E-Rechnungen empfängt (XRechnung, ZUGFeRD). Sie steht in der Bestellung. Zwischen Unternehmen bleibt das Feld leer.",
+    "leitwegInvalid": "Format oder Prüfziffer der Leitweg-ID stimmt nicht (z. B. 04011000-1234512345-06)."
   },
   "countrySample": {
     "title": "Musterrechnung für weitere Länder",
@@ -16770,5 +17020,315 @@
     "noTenant": "Legen Sie zuerst eine Firma an.",
     "loadError": "Die Übersicht konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
     "ratesUnavailable": "Für einen Beleg in Fremdwährung fehlt ein Wechselkurs. Bitte versuchen Sie es später erneut."
+  },
+  "countryTools": {
+    "badge": "Land: {country}",
+    "euroArea": "Euroraum",
+    "checked": "Zahlen und Quellen zuletzt geprüft am {date}.",
+    "index": {
+      "title": "Tools nach Land",
+      "lead": "Die Regeln sind in jedem Land anders. Jedes dieser Tools folgt dem Recht eines Landes oder der Kursliste einer Zentralbank und nennt sie oben auf der Seite."
+    },
+    "rates": {
+      "name": "{bank}-Wechselkurse",
+      "title": "{bank}-Wechselkurse und {currency}-Rechner ({country})",
+      "description": {
+        "daily": "Offizielle Wechselkurse von {publisher} in {currency} für jeden Arbeitstag, auch für zurückliegende Tage, mit einem Rechner zwischen zwei beliebigen Währungen der Liste.",
+        "monthly": "Offizielle Monatskurse von {publisher} in {currency}, mit einem Rechner zwischen zwei beliebigen Währungen der Liste.",
+        "quarterly": "Offizielle Quartalskurse von {publisher} gegenüber {currency}, mit einem Rechner zwischen zwei beliebigen Währungen der Liste."
+      },
+      "sources": {
+        "ecb": "Die Europäische Zentralbank veröffentlicht an jedem Arbeitstag gegen 16:00 Uhr MEZ Referenzkurse des Euro. Viele Unternehmen im Euroraum rechnen damit Rechnungen in Fremdwährung um.",
+        "nbp": "Die Narodowy Bank Polski veröffentlicht an jedem polnischen Arbeitstag gegen Mittag die Tabelle A der Durchschnittskurse. Für die polnische Umsatzsteuer werden Fremdwährungsrechnungen mit der Tabelle des Arbeitstags vor der Steuerentstehung umgerechnet.",
+        "mnb": "Die Magyar Nemzeti Bank veröffentlicht an jedem ungarischen Arbeitstag ihre offiziellen Forint-Kurse. Einige Währungen werden je 100 Einheiten notiert.",
+        "bnr": "Die Banca Națională a României veröffentlicht an jedem Bankarbeitstag gegen 13:00 Uhr ihre Referenzkurse. Für die rumänische Umsatzsteuer werden Fremdwährungsrechnungen meist mit dem Kurs umgerechnet, der am Bankarbeitstag vor der Steuerentstehung veröffentlicht wurde.",
+        "riksbank": "Die Sveriges Riksbank veröffentlicht an jedem schwedischen Bankarbeitstag tägliche Mittelkurse der schwedischen Krone.",
+        "nationalbanken": "Die Danmarks Nationalbank veröffentlicht an jedem dänischen Bankarbeitstag Kurse der dänischen Krone, notiert je 100 Einheiten der Fremdwährung.",
+        "norges-bank": "Die Norges Bank veröffentlicht an jedem norwegischen Bankarbeitstag Wechselkurse der norwegischen Krone. Einige Währungen werden je 100 Einheiten notiert.",
+        "hmrc": "HM Revenue & Customs veröffentlicht für jeden Monat einen Kurs, mit dem Unternehmen im Vereinigten Königreich Fremdwährungsbeträge für Zoll und Umsatzsteuer umrechnen dürfen.",
+        "rba": "Die Reserve Bank of Australia veröffentlicht an jedem Geschäftstag um 16 Uhr Sydney-Zeit Richtkurse des australischen Dollars.",
+        "bank-of-canada": "Die Bank of Canada veröffentlicht an jedem Geschäftstag bis 16:30 Uhr ET einen einzigen Tagesdurchschnittskurs für jede Währung gegenüber dem kanadischen Dollar.",
+        "us-treasury": "Das U.S. Treasury veröffentlicht jedes Quartal Umrechnungskurse für die Berichterstattung. Bundesbehörden verwenden sie, Unternehmen oft auch für ihre Berichte in den USA."
+      },
+      "frequency": {
+        "daily": "an jedem Arbeitstag veröffentlicht",
+        "monthly": "ein Kurs für den Monat",
+        "quarterly": "ein Kurs für das Quartal"
+      },
+      "listDate": "{bank}-Kursliste vom {date}",
+      "code": "Währung",
+      "perUnit": "{base} pro 1 Einheit",
+      "quoted": "Wie veröffentlicht",
+      "quotedPerBase": "{value} {code} = 1 {base}",
+      "quotedPerUnits": "{units} {code} = {value} {base}",
+      "source": "Quelle: {publisher}",
+      "crossNote": "Kreuzkurs über {currency}, aus der {bank}-Kursliste.",
+      "unavailable": "Die {bank}-Kurse konnten gerade nicht geladen werden. Versuchen Sie es später erneut oder sehen Sie auf der Website von {publisher} nach.",
+      "fallback": "Für den {day} gibt es keine {bank}-Kursliste, daher gilt die Kursliste vom {date}.",
+      "latestOnly": "{bank} stellt nur die aktuelle Kursliste als Daten bereit, daher können frühere Tage hier nicht angezeigt werden.",
+      "vatRule": "{country}: Für die Umsatzsteuer wird eine Rechnung in Fremdwährung mit dem {bank}-Kurs aus der letzten Kursliste vor der Steuerentstehung umgerechnet ({rule}).",
+      "noVatRule": "Das Steuerrecht in {country} bindet die Umrechnung für die Umsatzsteuer nicht allein an diese Kursliste. Prüfen Sie, welchen Kurs Ihr Finanzamt akzeptiert, bevor Sie ihn für eine Rechnung verwenden.",
+      "how": {
+        "per_unit": "{bank} gibt an, wie viele {currency} eine Einheit (oder 100 Einheiten) jeder Währung kostet. Die Tabelle zeigt diesen Wert wie veröffentlicht und umgerechnet auf 1 Einheit.",
+        "per_base": "{bank} gibt an, wie viele Einheiten jeder Währung man für 1 {currency} bekommt. Die Tabelle zeigt diesen Wert wie veröffentlicht und umgerechnet als {currency} pro 1 Einheit.",
+        "cross": "Ein Paar ohne {currency} wird über {currency} umgerechnet (Kreuzkurs). So kombiniert man die Kursliste einer einzelnen Bank richtig.",
+        "cache": "Die Kurse kommen direkt aus dem offiziellen Datenfeed von {bank}. Eine frühere Kursliste ändert sich nie, die aktuelle wird stündlich aktualisiert."
+      }
+    },
+    "regimes": {
+      "common": {
+        "validFor": "Zahlen für das Steuerjahr {year}.",
+        "disclaimer": "Das Ergebnis ist eine grobe Schätzung nach den Regeln in {country} für einen typischen Fall. Es ersetzt keinen Buchhalter oder Steuerberater vor Ort und lässt andere Einkünfte, Freibeträge und Sonderfälle außer Acht. Prüfen Sie die offiziellen Quellen unten, bevor Sie sich darauf verlassen.",
+        "sources": "Offizielle Quellen",
+        "yes": "Ja",
+        "no": "Nein",
+        "months": "{n, plural, one {# Monat} other {# Monate}}"
+      },
+      "it-forfettario": {
+        "name": "Rechner für den italienischen Regime forfettario",
+        "title": "Regime-forfettario-Rechner 2026 (Italien): 15 % oder 5 % Ersatzsteuer",
+        "description": "Berechnen Sie die Steuer im italienischen Regime forfettario für 2026: Rentabilitätskoeffizient je Tätigkeit, INPS-Beiträge, 15 % oder 5 % Gründungssatz und die Grenzen von 85.000 € und 100.000 €.",
+        "lead": "Italiens Pauschalregelung für Einzelunternehmer: Sie zahlen eine Ersatzsteuer auf einen festen Anteil Ihrer Einnahmen statt Einkommensteuer auf den tatsächlichen Gewinn. Geben Sie Einnahmen und Tätigkeit ein, um die Steuer für 2026 zu sehen.",
+        "fields": {
+          "revenue": "Im Jahr erhaltene Einnahmen",
+          "activity": "Tätigkeit",
+          "contributions": "Im Jahr gezahlte Sozialbeiträge (INPS)",
+          "startup": "Neues Unternehmen (Gründungsjahr und die vier folgenden Jahre)"
+        },
+        "options": {
+          "activity": {
+            "trade": "Nahrungs- und Getränkeindustrie, Handel, Beherbergung und Gastronomie (40 %)",
+            "streetOther": "Straßen- und Markthandel mit Non-Food-Waren (54 %)",
+            "intermediaries": "Handelsvermittler und Handelsvertreter (62 %)",
+            "construction": "Bau und Immobilien (86 %)",
+            "professional": "Freiberufliche, wissenschaftliche, technische, Finanz-, Bildungs- und Gesundheitsdienstleistungen (78 %)",
+            "other": "Sonstige Tätigkeiten (67 %)"
+          }
+        },
+        "lines": {
+          "grossIncome": "Einkommen nach Koeffizient",
+          "taxableIncome": "Steuerpflichtiges Einkommen nach Beiträgen",
+          "tax": "Ersatzsteuer"
+        },
+        "warnings": {
+          "exitNextYear": "Einnahmen über 85.000 €: Die Regelung endet ab dem nächsten Jahr.",
+          "exitNow": "Einnahmen über 100.000 €: Die Regelung endet schon in diesem Jahr, und ab Überschreiten der Grenze gelten die normale Mehrwertsteuer und Einkommensteuer."
+        },
+        "how": [
+          "Die Einnahmen werden mit dem Rentabilitätskoeffizienten Ihrer Tätigkeit (ATECO-Code) multipliziert. Das Ergebnis ist Ihr Einkommen; tatsächliche Kosten werden nicht abgezogen.",
+          "Von diesem Einkommen werden die im Jahr gezahlten Sozialbeiträge abgezogen. Die Ersatzsteuer ersetzt die Einkommensteuer, die regionalen und kommunalen Zuschläge und die IRAP.",
+          "Der Satz beträgt 15 %. Im Gründungsjahr und in den vier folgenden Jahren beträgt er 5 %, wenn Sie in den drei Vorjahren keine ähnliche Tätigkeit ausgeübt haben und die neue keine Fortsetzung einer früheren Beschäftigung ist.",
+          "Sie können teilnehmen, wenn Ihre Einnahmen im Vorjahr höchstens 85.000 € betrugen. Rechnungen enthalten keine Mehrwertsteuer und weisen mit einem Vermerk darauf hin."
+        ]
+      },
+      "fr-micro": {
+        "name": "Rechner für französische Micro-entrepreneurs",
+        "title": "Micro-entrepreneur-Rechner 2026 (Frankreich): Beiträge und Einkommensteuer",
+        "description": "Schätzen Sie Sozialbeiträge und Einkommensteuer als französischer Micro-entrepreneur für 2026: Verkauf, Dienstleistungen oder freie Berufe, versement libératoire oder Kostenpauschale und die Umsatzgrenzen.",
+        "lead": "Die französische Micro-entrepreneur-Regelung: Die Sozialbeiträge sind ein fester Anteil des Umsatzes. Die Einkommensteuer ist entweder ebenfalls ein fester Anteil des Umsatzes (versement libératoire) oder wird nach dem normalen Tarif auf den Umsatz nach Abzug einer Kostenpauschale berechnet.",
+        "fields": {
+          "revenue": "Umsatz im Jahr",
+          "activity": "Tätigkeit",
+          "liberatoire": "Versement libératoire (Einkommensteuer zusammen mit den Beiträgen zahlen)"
+        },
+        "options": {
+          "activity": {
+            "sales": "Verkauf von Waren, Speisen zum Verzehr vor Ort, Beherbergung",
+            "services": "Gewerbliche und handwerkliche Dienstleistungen (BIC)",
+            "liberal": "Freie Berufe (BNC, allgemeines System)",
+            "cipav": "Reglementierte freie Berufe (CIPAV)"
+          }
+        },
+        "lines": {
+          "social": "Sozialbeiträge",
+          "liberatoire": "Einkommensteuer (versement libératoire)",
+          "total": "Insgesamt zu zahlen",
+          "allowance": "Kostenpauschale",
+          "taxableIncome": "Einkommen für Ihre Steuererklärung"
+        },
+        "warnings": {
+          "overThreshold": "Umsatz über der Micro-Grenze für diese Tätigkeit: Bleibt er zwei Jahre in Folge darüber, endet die Micro-Regelung."
+        },
+        "how": [
+          "Die Sozialbeiträge sind Umsatz × Satz Ihrer Tätigkeit: 12,3 % für Verkauf, 21,2 % für gewerbliche und handwerkliche Dienstleistungen, 25,6 % für freie Berufe im allgemeinen System und 23,2 % für Versicherte der CIPAV.",
+          "Ohne versement libératoire wird eine Kostenpauschale abgezogen (71 %, 50 % oder 34 %, mindestens 305 €), und der Rest wird mit den übrigen Einkünften Ihres Haushalts nach dem progressiven Tarif besteuert.",
+          "Mit versement libératoire beträgt die Einkommensteuer 1 %, 1,7 % oder 2,2 % des Umsatzes und wird zusammen mit den Beiträgen gezahlt. Das ist nur möglich, wenn das steuerpflichtige Einkommen Ihres Haushalts zwei Jahre zuvor unter der festgelegten Grenze lag.",
+          "Grenzen für 2026: 203.100 € für Verkauf und Beherbergung, 83.600 € für Dienstleistungen. Der kleine Weiterbildungsbeitrag (CFP) und lokale Steuern sind nicht enthalten."
+        ]
+      },
+      "pt-simplificado": {
+        "name": "Rechner für das portugiesische Regime simplificado",
+        "title": "Regime-simplificado-Rechner 2026 (Portugal): Einkommen nach Koeffizient",
+        "description": "Berechnen Sie das steuerpflichtige Einkommen im portugiesischen Regime simplificado für Kategorie B: Koeffizienten 0,15, 0,75 und 0,35, die Ermäßigung für Gründer und die Grenze von 200.000 €.",
+        "lead": "Im vereinfachten Regime Portugals werden Einzelunternehmer auf einen festen Anteil ihrer Einnahmen besteuert. Geben Sie Einnahmen und Tätigkeit ein, um das Einkommen für Ihre IRS-Erklärung zu sehen.",
+        "fields": {
+          "revenue": "Einnahmen im Jahr",
+          "activity": "Tätigkeit",
+          "start": "Tätigkeitsjahr"
+        },
+        "options": {
+          "activity": {
+            "sales": "Verkauf von Waren, Restaurants und Hotels (0,15)",
+            "professions": "Berufe aus der Tabelle zu Art. 151 (0,75)",
+            "services": "Sonstige Dienstleistungen (0,35)"
+          },
+          "start": {
+            "none": "Drittes Jahr oder später",
+            "first": "Erstes Jahr (Koeffizient −50 %)",
+            "second": "Zweites Jahr (Koeffizient −25 %)"
+          }
+        },
+        "lines": {
+          "taxableIncome": "Steuerpflichtiges Einkommen (Kategorie B)"
+        },
+        "warnings": {
+          "overThreshold": "Einnahmen über 200.000 €: Das vereinfachte Regime ist für Einnahmen bis zu diesem Betrag gedacht, und wer darüber liegt, muss eventuell zur organisierten Buchführung wechseln. Prüfen Sie Art. 28 des IRS-Gesetzbuchs."
+        },
+        "how": [
+          "Das steuerpflichtige Einkommen ist Einnahmen × Koeffizient der Tätigkeit (Art. 31 CIRS): 0,15 für Verkauf und Gastgewerbe, 0,75 für die Berufe aus der Tabelle zu Art. 151, 0,35 für sonstige Dienstleistungen.",
+          "Im ersten und zweiten Tätigkeitsjahr werden die Koeffizienten 0,75 und 0,35 um 50 % bzw. 25 % gesenkt, wenn Sie in diesen Jahren keine Einkünfte aus Beschäftigung oder Rente haben und nicht vor weniger als fünf Jahren eine Tätigkeit beendet haben.",
+          "Bei den Koeffizienten 0,75 und 0,35 müssen 15 % der Einnahmen durch Ausgaben oder Abzüge im Portal e-fatura belegt sein; ein Fehlbetrag wird dem steuerpflichtigen Einkommen hinzugerechnet. Dieser Rechner geht davon aus, dass es keinen gibt.",
+          "Das Einkommen wird dann zusammen mit den übrigen Einkünften des Haushalts nach dem progressiven IRS-Tarif besteuert, was dieser Rechner nicht berechnet."
+        ]
+      },
+      "pl-ryczalt": {
+        "name": "Rechner für den polnischen Ryczałt",
+        "title": "Ryczałt-Rechner 2026 (Polen): Pauschalsteuer und Krankenversicherung",
+        "description": "Berechnen Sie den polnischen ryczałt od przychodów ewidencjonowanych für 2026: Satz je Tätigkeit, Stufe des Krankenversicherungsbeitrags und sein Abzug zu 50 %, Sozialbeiträge und die Grenze.",
+        "lead": "Polens Pauschalsteuer auf erfasste Einnahmen: ein fester Satz auf die Einnahmen, ohne Abzug von Kosten. Geben Sie Ihre Jahreseinnahmen und den Satz Ihrer Tätigkeit ein, um Steuer und Krankenversicherungsbeitrag für 2026 zu sehen.",
+        "fields": {
+          "revenue": "Einnahmen im Jahr",
+          "rate": "Satz für Ihre Tätigkeit",
+          "social": "Gezahlte Sozialbeiträge (ZUS)"
+        },
+        "options": {
+          "rate": {
+            "2": "2 % – Verkauf eigener landwirtschaftlicher Erzeugnisse",
+            "3": "3 % – Handel, Gastronomie (außer Alkohol)",
+            "10": "10 % – Verkauf von Immobilienrechten",
+            "12": "12 % – IT-Dienstleistungen",
+            "14": "14 % – Gesundheitsdienstleistungen, Architektur, Ingenieurwesen",
+            "15": "15 % – einige Dienstleistungen, z. B. Werbung, Marktforschung",
+            "17": "17 % – einige freie Berufe",
+            "8_5": "8,5 % (12,5 % über 100.000 PLN) – Vermietung und sonstige Dienstleistungen",
+            "5_5": "5,5 % – Produktion und Bau"
+          }
+        },
+        "lines": {
+          "health": "Krankenversicherungsbeitrag für das Jahr",
+          "taxBase": "Einnahmen nach Abzügen",
+          "tax": "Pauschalsteuer"
+        },
+        "warnings": {
+          "overLimit": "Einnahmen über der Grenze (2.000.000 €): Der Ryczałt steht im nächsten Jahr nicht zur Verfügung."
+        },
+        "how": [
+          "Die Steuer ist Einnahmen × Satz der Tätigkeit. Kosten werden nicht abgezogen, wohl aber die an die ZUS gezahlten Sozialbeiträge und 50 % des gezahlten Krankenversicherungsbeitrags.",
+          "Der Krankenversicherungsbeitrag ist 2026 ein fester Monatsbetrag je nach Jahreseinnahmen: 498,35 PLN bis 60.000 PLN, 830,58 PLN bis 300.000 PLN und 1.495,04 PLN darüber. Der Rechner zählt 12 Monate.",
+          "Beim Satz von 8,5 % werden Einnahmen über 100.000 PLN im Jahr mit 12,5 % besteuert; der Rechner verteilt das anteilig auf die Bemessungsgrundlage nach Abzügen.",
+          "Der Ryczałt ist möglich, wenn die Einnahmen im Vorjahr höchstens 2.000.000 € betrugen (8.517.200 PLN für 2026). Der Satz richtet sich nach dem PKWiU-Code jeder Tätigkeit; prüfen Sie Ihren, bevor Sie sich darauf verlassen."
+        ]
+      },
+      "hu-kata": {
+        "name": "Rechner für die ungarische KATA",
+        "title": "KATA-Rechner 2026 (Ungarn): Pauschalsteuer und 40 % über der Grenze",
+        "description": "Berechnen Sie die ungarische KATA-Pauschalsteuer für 2026: 50.000 HUF im Monat, die Jahresgrenze von 18 Millionen HUF anteilig nach Monaten und die Steuer von 40 % auf Einnahmen darüber.",
+        "lead": "Ungarns Pauschalsteuer für kleine Einzelunternehmer: Ein fester Monatsbetrag deckt Einkommensteuer und Beiträge ab. Geben Sie Ihre Einnahmen und die Monate unter KATA ein, um zu sehen, was Sie 2026 zahlen.",
+        "fields": {
+          "revenue": "Einnahmen im Jahr",
+          "months": "Monate unter KATA"
+        },
+        "lines": {
+          "flat": "Pauschalsteuer",
+          "cap": "Einnahmengrenze für diese Monate",
+          "special": "Steuer auf Einnahmen über der Grenze",
+          "total": "Gesamt für das Jahr"
+        },
+        "warnings": {
+          "overCap": "Einnahmen über der Grenze: Auf den Überschuss sind 40 % Steuer fällig, bis zum 25. Februar des Folgejahres."
+        },
+        "how": [
+          "Die Pauschalsteuer beträgt 50.000 HUF für jeden angefangenen Monat unter KATA. Monate, die Sie ganz mit Krankengeld, Elternleistungen oder ruhendem Gewerbe verbringen, sind frei, wenn darin keine Einnahmen anfallen.",
+          "Die jährliche Einnahmengrenze beträgt 18 Millionen HUF oder 1,5 Millionen HUF je Monat unter KATA, wenn es weniger als das ganze Jahr war. Einnahmen darüber werden mit 40 % besteuert.",
+          "KATA können nur hauptberufliche Einzelunternehmer nutzen, und nur für Verkäufe an Privatpersonen: Einnahmen von einem Unternehmen oder einem anderen Zahler beenden KATA ab dem Tag vor ihrem Eingang.",
+          "Nach dem 30. November 2026 kann niemand mehr einsteigen. Ab 2027 ersetzt ein neues Gesetz die Regelung, und wer bereits unter KATA ist, kann bleiben; prüfen Sie die neuen Regeln, bevor Sie für 2027 planen."
+        ]
+      },
+      "ro-micro": {
+        "name": "Rechner für die rumänische Kleinstunternehmensteuer",
+        "title": "Kleinstunternehmensteuer-Rechner 2026 (Rumänien): 1 % der Einnahmen",
+        "description": "Berechnen Sie die rumänische Einkommensteuer für Kleinstunternehmen für 2026: ein einheitlicher Satz von 1 % der Einnahmen, für Gesellschaften mit Einnahmen bis 100.000 €.",
+        "lead": "Rumänische Kleinstunternehmen zahlen Steuer auf die Einnahmen statt auf den Gewinn. Ab 2026 gibt es einen einheitlichen Satz von 1 %. Geben Sie die Einnahmen des Jahres ein, um die Steuer zu sehen.",
+        "fields": {
+          "revenue": "Einnahmen im Jahr"
+        },
+        "lines": {
+          "tax": "Kleinstunternehmensteuer"
+        },
+        "how": [
+          "Die Steuer beträgt 1 % der steuerpflichtigen Einnahmen des Jahres und wird vierteljährlich gezahlt.",
+          "Eine Gesellschaft kann die Regelung nutzen, wenn ihre Einnahmen im Vorjahr höchstens 100.000 € betrugen, umgerechnet zum BNR-Kurs am Ende dieses Jahres, und sie die übrigen Bedingungen erfüllt (mindestens ein Beschäftigter, Anteile der Inhaber an anderen Kleinstunternehmen).",
+          "Steigen die Einnahmen im Laufe des Jahres über 100.000 €, wechselt die Gesellschaft ab diesem Quartal zur Gewinnsteuer.",
+          "An die Inhaber gezahlte Dividenden werden gesondert besteuert und sind nicht Teil dieser Berechnung."
+        ]
+      },
+      "at-basispauschalierung": {
+        "name": "Rechner für die österreichische Basispauschalierung",
+        "title": "Basispauschalierung-Rechner 2026 (Österreich): 15 % oder 6 % Pauschale",
+        "description": "Berechnen Sie den Gewinn mit der österreichischen Basispauschalierung für 2026: pauschale Betriebsausgaben von 15 % (max. 63.000 €) oder 6 % (max. 25.200 €), zusätzlich abziehbare Ausgaben und die Umsatzgrenze von 420.000 €.",
+        "lead": "In Österreich können kleine Betriebe einen pauschalen Anteil vom Umsatz als Betriebsausgaben abziehen, statt jede Ausgabe einzeln aufzuzeichnen. Geben Sie Umsatz und Tätigkeit ein, um den Gewinn für Ihre Einkommensteuererklärung 2026 zu sehen.",
+        "fields": {
+          "revenue": "Umsatz im Jahr (ohne USt)",
+          "activity": "Tätigkeit",
+          "goods": "Wareneinkauf, Material und Löhne",
+          "social": "Bezahlte Sozialversicherungsbeiträge (SVS)"
+        },
+        "options": {
+          "activity": {
+            "general": "Die meisten Betriebe (15 %, höchstens 63.000 €)",
+            "reduced": "Beratung, schriftstellerische, Vortrags- und Unterrichtstätigkeit (6 %, höchstens 25.200 €)"
+          }
+        },
+        "lines": {
+          "flat": "Pauschale Betriebsausgaben",
+          "profit": "Gewinn"
+        },
+        "warnings": {
+          "overLimit": "Umsatz über 420.000 €: Die Pauschalierung ist nicht möglich, wenn das der Umsatz des Vorjahres war."
+        },
+        "how": [
+          "Die pauschalen Betriebsausgaben betragen 15 % des Umsatzes, höchstens 63.000 €. Für beratende, schriftstellerische, vortragende, wissenschaftliche, unterrichtende und ähnliche Tätigkeiten sowie für Gesellschafter-Geschäftsführer sind es 6 %, höchstens 25.200 €.",
+          "Wareneinkauf und Material, Löhne und Sozialversicherungsbeiträge werden zusätzlich zur Pauschale abgezogen; alle anderen Betriebsausgaben sind damit abgegolten.",
+          "Die Pauschalierung ist möglich, wenn der Umsatz im Vorjahr höchstens 420.000 € betrug. Wer sie verlässt, kann fünf Jahre lang nicht zurückkehren.",
+          "Der Gewinn wird dann nach dem progressiven Einkommensteuertarif besteuert; der Gewinnfreibetrag und andere Abzüge sind hier nicht berücksichtigt."
+        ]
+      },
+      "gb-trading-allowance": {
+        "name": "Rechner für die britische Trading Allowance",
+        "title": "Trading-Allowance-Rechner 2026/27 (UK): 1.000 £ oder tatsächliche Ausgaben",
+        "description": "Prüfen Sie, ob die britische Trading Allowance von 1.000 £ oder Ihre tatsächlichen Ausgaben den niedrigeren steuerpflichtigen Gewinn ergeben und ob Sie kleine gewerbliche Einkünfte überhaupt melden müssen.",
+        "lead": "Im Vereinigten Königreich sind die ersten 1.000 £ gewerblicher Einkünfte im Jahr steuerfrei. Darüber ziehen Sie entweder 1.000 £ oder Ihre tatsächlichen Ausgaben ab. Geben Sie Einkünfte und Ausgaben ein, um zu sehen, was günstiger ist.",
+        "fields": {
+          "revenue": "Gewerbliche Bruttoeinkünfte im Steuerjahr",
+          "expenses": "Abziehbare Ausgaben"
+        },
+        "lines": {
+          "withAllowance": "Gewinn mit der Pauschale von 1.000 £",
+          "withExpenses": "Gewinn mit tatsächlichen Ausgaben",
+          "best": "Niedrigerer steuerpflichtiger Gewinn"
+        },
+        "warnings": {
+          "noReport": "Einkünfte von höchstens 1.000 £: Sie müssen sie HMRC nicht melden und keine Steuererklärung dafür abgeben.",
+          "useAllowance": "Die Trading Allowance ergibt den niedrigeren Gewinn.",
+          "useExpenses": "Ihre tatsächlichen Ausgaben ergeben den niedrigeren Gewinn."
+        },
+        "how": [
+          "Bis zu 1.000 £ gewerbliche Bruttoeinkünfte pro Steuerjahr (6. April bis 5. April) müssen nicht gemeldet werden und sind steuerfrei.",
+          "Über 1.000 £ melden Sie sich für Self Assessment an und wählen: Sie ziehen entweder die Pauschale von 1.000 £ oder Ihre tatsächlichen abziehbaren Ausgaben ab, nicht beides.",
+          "Sind die Ausgaben höher als die Einkünfte, kann der Abzug der tatsächlichen Ausgaben einen verrechenbaren Verlust ergeben; mit der Pauschale geht das nicht.",
+          "Die Pauschale gilt nicht für Einkünfte aus Ihrer eigenen Gesellschaft oder Personengesellschaft oder von Ihrem Arbeitgeber oder dem Arbeitgeber Ihres Ehepartners. Income Tax und National Insurance auf den Gewinn werden hier nicht berechnet."
+        ]
+      }
+    }
   }
 }

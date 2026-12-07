@@ -1,17 +1,33 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Check, ChevronDown, Gift, Minus, MoveHorizontal } from 'lucide-react';
+import { intlLocale } from '@/i18n/locales';
 import { Link } from '@/i18n/navigation';
 import { buttonClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
-import { transferPrice, type Plan, type PlanCurrency } from '@/lib/plans';
+import { transferPrice, type Plan } from '@/lib/plans';
+import {
+  addonApplies,
+  addonCurrencyFor,
+  chargeCurrencyFor,
+  compareRowApplies,
+  currencyOptions,
+  packTaxVariant,
+  planLines,
+  planPrice,
+  standardsOf,
+  type PricingCaps,
+  type PricingCurrency
+} from '@/lib/pricing-country';
+import { readPublicCountry, writePublicCountry } from '@/lib/public-country';
 import { PricingAddons, type AddonsCopy } from './pricing-addons';
 
 /** The card names the five things that decide a plan; the table below has the rest. */
 const CARD_FEATURES = 5;
 
-export type PlanCopy = { name: string; tagline: string; cta: string; features: string[] };
+/** `features` by line id (PLAN_LINES in lib/pricing-country.ts). */
+export type PlanCopy = { name: string; tagline: string; cta: string; features: Record<string, string> };
 
 /** The pinned feature column of the comparison table; the edge line shows what scrolls under it. */
 const STICKY = 'sticky left-0 z-[1] w-36 min-w-[9rem] shadow-[1px_0_0_hsl(var(--border))] sm:w-auto';
@@ -24,11 +40,22 @@ export type CompareCopy = {
   no: string;
   /** Phone-only hint that the table scrolls sideways. */
   swipe: string;
-  /** `hint`: a pack or add-on raises this row's limit; links to the add-ons section. */
-  groups: { label: string; rows: { label: string; cells: (string | boolean)[]; hint?: string }[] }[];
+  /**
+   * `key`: the COMPARISON row, filtered per country in the browser. `hint`: a
+   * pack or add-on raises this row's limit; links to the add-ons section.
+   */
+  groups: { label: string; rows: { key: string; label: string; cells: (string | boolean)[]; hint?: string }[] }[];
 };
 
 type Labels = {
+  country: string;
+  /** `pricing.standards.*`: e-invoice and payment standards, joined into one line per country. */
+  standards: Record<string, string>;
+  /** `pricing.packTax.*`, with `{country}` and `{form}` still in. */
+  packTax: Record<string, string>;
+  limitsNotePack: string;
+  /** Under the cards where paid plans can't be bought yet. */
+  notOnSale: string;
   yearly: string;
   monthly: string;
   yearlySave: string;
@@ -50,17 +77,21 @@ type Labels = {
 };
 
 /**
- * The plan cards with the two switches above them (billing period, currency).
- * The server page passes every string in, so this ships no message catalog.
- * Every card links to signup; the chosen plan rides along as `?plan=` for
- * when checkout exists.
+ * The plan cards with the switches above them (company country, billing
+ * period, currency). The country decides the currency and which lines,
+ * rows and add-ons are true there; the visitor may still switch the
+ * currency, among those that can be charged. The server page passes every
+ * string in, so this ships no message catalog. Every card links to signup;
+ * the chosen plan rides along as `?plan=` for when checkout exists.
  */
 export function PricingPlans({
   plans,
   copy,
   labels,
   locale,
-  initialCurrency,
+  countries,
+  caps,
+  initialCountry,
   comparison,
   addons,
   trial
@@ -69,7 +100,11 @@ export function PricingPlans({
   copy: Record<string, PlanCopy>;
   labels: Labels;
   locale: string;
-  initialCurrency: PlanCurrency;
+  /** CZ, SK and the pack countries open on this deployment. */
+  countries: string[];
+  caps: Record<string, PricingCaps>;
+  /** The locale's own country (defaultCountryFor), what the server rendered and the markup describes. */
+  initialCountry: string;
   comparison: CompareCopy;
   /** Packs and recurring add-ons, priced in the currency the switch shows. */
   addons: AddonsCopy;
@@ -77,20 +112,82 @@ export function PricingPlans({
   trial: { plan: string; label: string } | null;
 }) {
   const [yearly, setYearly] = useState(true);
-  const [currency, setCurrency] = useState<PlanCurrency>(initialCurrency);
+  const [country, setCountry] = useState(initialCountry);
+  const c = caps[country] ?? caps[initialCountry]!;
+  const [currency, setCurrency] = useState<PricingCurrency>(() => chargeCurrencyFor(c.home));
 
-  const money = (value: number) =>
+  function pickCountry(next: string) {
+    const nextCaps = caps[next];
+    if (!nextCaps) return;
+    setCountry(next);
+    setCurrency(chargeCurrencyFor(nextCaps.home));
+  }
+  // A country picked here or in the guest invoice form wins over the language's guess.
+  useEffect(() => {
+    const saved = readPublicCountry();
+    if (saved && saved !== initialCountry) pickCountry(saved);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const names = new Intl.DisplayNames([intlLocale(locale)], { type: 'region' });
+  const countryName = names.of(country) ?? country;
+  const format = (value: number, code: string) =>
     new Intl.NumberFormat(locale, {
       style: 'currency',
-      currency,
+      currency: code,
       minimumFractionDigits: Number.isInteger(value) ? 0 : 2,
       maximumFractionDigits: 2
     }).format(value);
+  const money = (value: number) => format(value, currency);
+  const addonCurrency = addonCurrencyFor(currency);
+  const addonMoney = (value: number) => format(value, addonCurrency);
+  const symbol = (code: string) =>
+    code === 'CZK' ? 'Kč' : code === 'EUR' ? '€' : (new Intl.NumberFormat(locale, { style: 'currency', currency: code }).formatToParts(0).find((p) => p.type === 'currency')?.value ?? code);
+
+  const capitalize = (text: string) => text.charAt(0).toLocaleUpperCase(intlLocale(locale)) + text.slice(1);
+  const fill = (text: string) => text.replace('{country}', countryName).replace('{form}', c.returnForm ?? '');
+  const standards = capitalize(new Intl.ListFormat(intlLocale(locale), { type: 'conjunction' }).format(standardsOf(c).map((k) => labels.standards[k] ?? k)));
+  const lineText = (text: PlanCopy, id: string) => {
+    if (id === 'standards') return standards;
+    if (id === 'packTax') {
+      const variant = packTaxVariant(c);
+      return variant ? fill(labels.packTax[variant] ?? '') : '';
+    }
+    return text.features[id] ?? '';
+  };
+  const groups = comparison.groups
+    .map((group) => ({
+      ...group,
+      rows: group.rows.filter((row) => compareRowApplies(row.key, c)).map((row) => ({ ...row, label: row.key === 'standards' ? standards : fill(row.label) }))
+    }))
+    .filter((group) => group.rows.length > 0);
+  const shownAddons: AddonsCopy = {
+    ...addons,
+    packs: addons.packs.filter((item) => addonApplies(item.key, c)),
+    recurring: addons.recurring.filter((item) => addonApplies(item.key, c))
+  };
 
   return (
     <>
-      {/* Tighter on a phone so both switches stay on one row instead of stacking. */}
+      {/* Tighter on a phone so the switches take as few rows as they can. */}
       <div className="mt-6 flex flex-wrap items-center gap-2 sm:gap-3">
+        <label className="inline-flex items-center gap-2 text-sm">
+          <span className="sr-only">{labels.country}</span>
+          <select
+            className="min-h-10 rounded-full border border-border bg-card px-3 py-1.5 text-sm font-semibold"
+            value={country}
+            onChange={(e) => {
+              pickCountry(e.target.value);
+              writePublicCountry(e.target.value);
+            }}
+          >
+            {countries.map((code) => (
+              <option key={code} value={code}>
+                {names.of(code) ?? code}
+              </option>
+            ))}
+          </select>
+        </label>
         <Segmented
           label={labels.period}
           value={yearly ? 'y' : 'm'}
@@ -100,22 +197,21 @@ export function PricingPlans({
             { value: 'm', label: labels.monthly }
           ]}
         />
-        <Segmented
-          label={labels.currency}
-          value={currency}
-          onChange={(v) => setCurrency(v as PlanCurrency)}
-          options={[
-            { value: 'CZK', label: 'Kč' },
-            { value: 'EUR', label: '€' }
-          ]}
-        />
+        {currencyOptions(c.home).length > 1 && (
+          <Segmented
+            label={labels.currency}
+            value={currency}
+            onChange={(v) => setCurrency(v as PricingCurrency)}
+            options={currencyOptions(c.home).map((code) => ({ value: code, label: symbol(code) }))}
+          />
+        )}
       </div>
 
       <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {plans.map((plan) => {
           const text = copy[plan.key];
           if (!text) return null;
-          const price = plan.price[currency];
+          const price = planPrice(plan, currency);
           const shown = yearly ? price.yearly : price.monthly;
           const free = price.monthly === 0;
           return (
@@ -144,15 +240,17 @@ export function PricingPlans({
               {/* The headline is the card price; transfer is CZK-only, so the
                   dearer line only shows next to koruna prices. */}
               <p className={cn('mt-0.5 h-4 text-xs text-muted-foreground', (free || currency !== 'CZK') && 'hidden sm:block')}>
-                {free || currency !== 'CZK' ? '' : labels.transferPrice.replace('{price}', money(transferPrice(shown, currency)))}
+                {free || currency !== 'CZK' ? '' : labels.transferPrice.replace('{price}', money(transferPrice(shown, 'CZK')))}
               </p>
               <ul className="mt-4 flex-1 space-y-1.5 text-sm">
-                {text.features.slice(0, CARD_FEATURES).map((feature) => (
-                  <li key={feature} className="flex items-start gap-2">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                    <span>{feature}</span>
-                  </li>
-                ))}
+                {planLines(plan.key, c)
+                  .slice(0, CARD_FEATURES)
+                  .map((id) => (
+                    <li key={id} className="flex items-start gap-2">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                      <span>{lineText(text, id)}</span>
+                    </li>
+                  ))}
               </ul>
               <Link
                 href={free ? '/signup' : `/signup?plan=${plan.key}`}
@@ -172,7 +270,7 @@ export function PricingPlans({
       </div>
 
       <ul className="mt-4 max-w-3xl space-y-1 text-sm text-muted-foreground">
-        {[labels.limitsNote, labels.aiCreditNote, ...labels.notes].map((note) => (
+        {[...(c.paidOnSale ? [] : [labels.notOnSale]), c.legacy ? labels.limitsNote : labels.limitsNotePack, labels.aiCreditNote, ...labels.notes].map((note) => (
           <li key={note}>{note}</li>
         ))}
       </ul>
@@ -210,7 +308,7 @@ export function PricingPlans({
                   ))}
                 </tr>
               </thead>
-              {comparison.groups.map((group) => (
+              {groups.map((group) => (
                 <tbody key={group.label}>
                   <tr className="bg-muted/50">
                     <th
@@ -222,7 +320,7 @@ export function PricingPlans({
                     </th>
                   </tr>
                   {group.rows.map((row) => (
-                    <tr key={row.label} className="border-t border-border/60">
+                    <tr key={row.key} className="border-t border-border/60">
                       <th scope="row" className={cn(STICKY, 'bg-card px-4 py-2.5 text-left font-normal')}>
                         {row.label}
                         {row.hint && (
@@ -252,7 +350,12 @@ export function PricingPlans({
         </div>
       </details>
 
-      <PricingAddons copy={addons} currency={currency} money={money} />
+      <PricingAddons
+        copy={shownAddons}
+        currency={addonCurrency}
+        money={addonMoney}
+        note={addonCurrency === currency ? undefined : addons.currencyNote.replace('{currency}', currency)}
+      />
     </>
   );
 }

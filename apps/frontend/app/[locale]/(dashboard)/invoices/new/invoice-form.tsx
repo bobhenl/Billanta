@@ -18,7 +18,7 @@ import { Typeahead, type TypeaheadGroup } from '@/components/typeahead';
 import { RegistryPicker, useCompanyRegistry } from '@/components/registry-picker';
 import { fetchContactSearch } from '@/components/company-lookup';
 import { hasSlowRegistryPart, type RegistryPart } from '@/lib/company-lookup';
-import { DOCUMENT_LANGUAGES, REVERSE_CHARGE_CODE_VALUES, countryFeatures, countryHolidayOn, defaultLineVatRate, homeCurrencyForCountry, isCountryWorkingDay, isLegacyCountry, isReverseChargeCode, nextCountryWorkingDay, vatRatesOn } from '@faktur/cz-compliance';
+import { DOCUMENT_LANGUAGES, REVERSE_CHARGE_CODE_VALUES, countryFeatures, countryHolidayOn, defaultLineVatRate, homeCurrencyForCountry, homeRateSource, isCountryWorkingDay, isLegacyCountry, isReverseChargeCode, nextCountryWorkingDay, vatRatesOn } from '@faktur/cz-compliance';
 import { Link, useRouter } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
 import { fieldKey, formattedVars, resolveVars } from '@/lib/custom-fields';
@@ -270,8 +270,9 @@ export function InvoiceForm({
   // The rate field shows the rate the way its source quotes it (ČNB: CZK per unit, ECB: units per
   // euro); the API stores home currency per unit. For EUR that is 1/x, which is its own inverse.
   const quoted = (rate: number) => (home === 'EUR' ? 1 / rate : rate);
-  // ČNB quotes crowns only; every other home currency comes from the ECB (a cross rate outside the euro).
-  const rateSource = home === 'CZK' ? 'ČNB' : 'ECB';
+  // ČNB for crowns, the ECB for the euro, the home country's own list for the rest (HMRC, NBP, Riksbank…);
+  // the backend falls back to an ECB cross rate where that list has no rate.
+  const rateSource = home === 'CZK' ? 'ČNB' : (homeRateSource(home)?.spec.short ?? 'ECB');
   // A pack company (HUF, SEK…) gets its own currency on top of the usual list.
   const currencies = CURRENCIES.includes(home) ? CURRENCIES : [home, ...CURRENCIES];
   const locale = useLocale();
@@ -1837,7 +1838,7 @@ export function InvoiceForm({
                   onClick={async () => {
                     setLoadingRate(true);
                     // The day the backend converts with at issue (the DUZP is only saved for a payer),
-                    // so it recognises this as ČNB's rate and labels it as such.
+                    // so it recognises this as the official rate and labels it as such.
                     const rate = await fetchExchangeRate(currency, (vatPayer && !isQuote && taxableSupplyDate) || issueDate).catch(() => null);
                     setLoadingRate(false);
                     if (rate) setExchangeRate(String(Number(quoted(rate).toFixed(4))));

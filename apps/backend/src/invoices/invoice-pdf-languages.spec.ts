@@ -255,17 +255,21 @@ describe("Japanese and Thai invoices", { timeout: 30_000 }, () => {
   });
 
   it("sizes every wrapped Thai row to the lines it draws", async () => {
-    // The text rotated word by word moves every line break, so some line ends right at the column edge,
-    // where measuring a line without its "\n" made pdfkit split it again.
-    // Intl.Segmenter is newer than the backend's TypeScript lib.
+    // The text rotated word by word moves every line break, so some line ends
+    // right at the column edge, where measuring a line without its "\n" made
+    // pdfkit split it again. Intl.Segmenter is newer than the backend's TS lib.
     type Segmenter = { segment(text: string): Iterable<{ segment: string }> };
     const Seg = (Intl as unknown as { Segmenter: new (lang: string, o: object) => Segmenter }).Segmenter;
     const words = [...new Seg("th", { granularity: "word" }).segment(longThai)].map((w) => w.segment);
-    const descriptions = words.map((_, i) => words.slice(i).join("") + words.slice(0, i).join("")).filter((d) => d.length > 30);
+    const rotations = words.map((_, i) => words.slice(i).join("") + words.slice(0, i).join(""));
+    // A long text breaks only between words, so it needs more lines than a
+    // fill-every-line break would give, and the row must be measured that way.
+    const descriptions = [rotations.slice(0, 3).join(" "), ...rotations];
     const items = descriptions.map((d, i) => item(d, "1000", "7", i));
     const calls = await drawn("th", thSeller, thBuyer, items, "THB");
-    const rows = descriptions.map((d) => calls.find((c) => c.s.replace(/\n/g, "") === spellOutSaraAm(d))!);
-    expect(rows.some((r) => r.s.includes("\n"))).toBe(true);
+    const bare = (s: string) => s.replace(/\s/g, "");
+    const rows = descriptions.map((d) => calls.find((c) => bare(c.s) === bare(spellOutSaraAm(d)))!);
+    expect(rows.every((r) => r?.s.includes("\n"))).toBe(true);
     rows.forEach((row, i) => {
       const lineHeight = (row.after - row.y) / row.s.split("\n").length;
       // pdfkit drew exactly the pre-wrapped lines, without splitting one again …

@@ -76,8 +76,8 @@
       "teamRoles": "Roles del equipo"
     },
     "hero": {
-      "title": "Facturación para empresas checas y eslovacas, sin papeleo",
-      "subtitle": "Emita facturas por voz a través de Telegram o WhatsApp, expórtelas a ISDOC y tenga la tranquilidad de que todo cuadra con ARES y la normativa vigente.",
+      "title": "Facturación online que también vigila los cobros",
+      "subtitle": "Una factura en un minuto, incluso por voz. Los pagos del banco se concilian solos con ella.",
       "cta": "Crear una cuenta gratuita",
       "note": "Sin tarjeta de crédito. O sin registrarse: <write>rellene una factura</write> · <voice>díctela</voice>"
     },
@@ -115,8 +115,8 @@
         "description": "Toda la aplicación y sus facturas funcionan en tres idiomas desde el primer día."
       },
       "qr": {
-        "title": "Un código QR de pago en cada factura",
-        "description": "Cada factura lleva un código QR conforme al estándar de la Asociación Bancaria Checa. Añada su número de cuenta o IBAN y su cliente solo tiene que escanear y pagar."
+        "title": "Un código QR de pago en sus facturas",
+        "description": "QR Platba para cuentas checas, PAY by square para las eslovacas y el código EPC para cuentas en euros con IBAN: su cliente escanea y paga."
       },
       "bankSync": {
         "title": "Los pagos bancarios y de PayPal se concilian solos",
@@ -127,8 +127,8 @@
         "description": "Billanta vigila las facturas impagadas y envía al cliente un recordatorio con el enlace a la factura y el pago por QR."
       },
       "vat": {
-        "title": "Declaración de IVA para EPO",
-        "description": "A partir de facturas y gastos preparamos en XML la declaración de IVA y la declaración de control para el portal tributario checo."
+        "title": "Declaración de IVA a partir de sus facturas",
+        "description": "Las empresas checas y eslovacas reciben la declaración de IVA y la declaración de control en XML, listas para presentar. En el Reino Unido, Irlanda, Australia, Nueva Zelanda, Canadá y Singapur ve el importe de cada casilla de su declaración."
       },
       "expenses": {
         "title": "Tickets a partir de una foto",
@@ -266,8 +266,8 @@
       "navLabel": "Enlaces del pie de página"
     },
     "seo": {
-      "title": "Billanta – facturación online para empresas checas y eslovacas",
-      "description": "Emita facturas con exportación ISDOC, consulta de clientes en ARES y código QR de pago. Dicte un borrador como mensaje de voz por Telegram o WhatsApp. Empiece gratis."
+      "title": "Billanta – facturación online gratis para autónomos y pequeñas empresas",
+      "description": "Facturación online para autónomos y pequeñas empresas. Una factura en un minuto, incluso por voz. Los pagos del banco se concilian solos y los recordatorios salen automáticamente. Empiece gratis."
     },
     "faq": {
       "title": "Preguntas frecuentes",
@@ -279,6 +279,10 @@
         "slovakia": {
           "q": "¿Billanta funciona para Eslovaquia?",
           "a": "Sí. La aplicación está disponible en eslovaco, busca clientes en el registro eslovaco RPO, incluye un código QR PAY by square en las facturas y los planes tienen precio en euros. En el plan Plus prepara la declaración de IVA eslovaca, la declaración de control y la declaración recapitulativa para eDane. Ya genera archivos de factura electrónica UBL (Peppol BIS 3.0); el envío por la red Peppol para la obligación de facturación electrónica a partir de 2027 está en desarrollo."
+        },
+        "countries": {
+          "q": "¿Puedo usar Billanta fuera de Chequia y Eslovaquia?",
+          "a": "Sí. También pueden registrarse empresas de Austria, Chipre, Dinamarca, Estonia, Finlandia, Alemania, Irlanda, Letonia, Lituania, Luxemburgo, Malta, los Países Bajos, Suecia, el Reino Unido, EE. UU., Canadá, Australia, Nueva Zelanda, Singapur y Hong Kong. Las facturas llevan los números fiscales, los tipos de IVA y el idioma de su país (o inglés), y ve el calendario fiscal de su país. Las facturas recurrentes, los recordatorios, la conciliación de pagos bancarios, el portal del cliente y la API funcionan igual en todas partes. Las empresas alemanas pueden descargar archivos XRechnung, y en el Reino Unido, Irlanda, Australia, Nueva Zelanda, Canadá y Singapur ve los importes de su declaración. ISDOC, los formularios fiscales checos y eslovacos y las exportaciones para Pohoda y Money S3 son solo para empresas checas y eslovacas."
         },
         "isdoc": {
           "q": "¿Qué es ISDOC y por qué lo necesito?",
@@ -1383,7 +1387,11 @@
       "vatId": "NIF-IVA",
       "taxIdInvalid": "Este número no coincide con el formato del país del cliente.",
       "branch": "Sede central o sucursal",
-      "branchHint": "Un comprador tailandés registrado en el IVA figura en la factura fiscal con su sede central (00000 o «สำนักงานใหญ่») o el número de sucursal de 5 dígitos de su certificado de registro."
+      "branchHint": "Un comprador tailandés registrado en el IVA figura en la factura fiscal con su sede central (00000 o «สำนักงานใหญ่») o el número de sucursal de 5 dígitos de su certificado de registro.",
+      "peppolId": "ID Peppol del cliente",
+      "peppolHint": "La dirección del cliente en la red Peppol, p. ej. 0208:0403199702 para una empresa belga o 0192:974760673 para una noruega. Rellénela solo si difiere de la que dan su número de empresa o de IVA.",
+      "peppolFormat": "Un ID Peppol tiene la forma esquema:número, p. ej. 0208:0403199702.",
+      "peppolChecksum": "El número de este ID Peppol tiene un dígito de control erróneo."
     },
     "detail": {
       "title": "Detalle del contacto",
@@ -2173,6 +2181,7 @@
       "countryHint": "Código de país de dos letras: CZ, SK, DE…",
       "registryNoteHint": "Las sociedades inscritas en el registro mercantil deben indicarlo en las facturas. Los autónomos pueden dejarlo vacío.",
       "ibanHint": "Basta con el número de cuenta y el código del banco; el IBAN se necesita sobre todo para pagos desde el extranjero.",
+      "ibanHintSwissQr": "Las facturas en CHF y EUR llevan una factura QR suiza con este IBAN. Con un QR-IBAN cada factura recibe una referencia QR; si no, una referencia RF creada a partir del número de factura.",
       "defaultDueDaysHint": "Cuántos días después de la emisión vence una factura nueva. Normalmente 14.",
       "defaultsMoved": "Los valores predeterminados de factura están en",
       "defaultsLink": "Ajustes › Facturas",
@@ -2700,7 +2709,8 @@
         "modes": {
           "cnb_daily": "Tipo diario del ČNB",
           "none": "No imprimir la conversión a {home}",
-          "ecb_daily": "Tipo diario del BCE"
+          "ecb_daily": "Tipo diario del BCE",
+          "official": "Tipo oficial ({bank})"
         },
         "cnbDailyHint": "El tipo del ČNB vigente en la fecha de devengo, como exige el § 38 de la Ley checa del IVA. Si ese día el ČNB no publicó tipo, se usa el último anterior. Un documento con IVA usa siempre este tipo.",
         "noneHint": "El documento no mostrará la conversión a CZK. El tipo del ČNB se guarda igualmente para sus informes.",
@@ -2737,7 +2747,10 @@
         "hintPack": "Cómo se convierte un importe en divisa a {home}. El tipo se guarda con el documento al emitirlo y ya no cambia.",
         "ecbDailyHintPack": "El tipo de referencia del BCE del día (un tipo cruzado para monedas fuera del euro). Si su país exige otro tipo, como el del banco central, escríbalo en el documento.",
         "nonePayerPack": "Un sujeto pasivo debe indicar el IVA en {home} en la factura (artículo 230 de la Directiva del IVA), así que esta opción no está disponible. Las facturas usan el tipo del BCE.",
-        "noneHintPack": "El documento no mostrará la conversión a {home}. El tipo del BCE se guarda igualmente para sus informes."
+        "noneHintPack": "El documento no mostrará la conversión a {home}. El tipo del BCE se guarda igualmente para sus informes.",
+        "officialHintPack": "El tipo que publica {bank} para la fecha de la operación, según las reglas de su país. Si {bank} no tiene tipo para esa moneda o día, se usa el tipo cruzado del BCE y el documento lo indica.",
+        "nonePayerOfficial": "Un sujeto pasivo debe indicar el IVA en {home} en la factura (artículo 230 de la Directiva del IVA), así que esta opción no está disponible. Las facturas usan el tipo del {bank}.",
+        "noneHintOfficial": "El documento no mostrará la conversión a {home}. El tipo del {bank} se guarda igualmente para sus informes."
       },
       "groups": {
         "items": "Conceptos",
@@ -4338,14 +4351,15 @@
       "no_ico": "Primero introduzca el IČO de la empresa en los ajustes de la empresa.",
       "business_ico_required": "Los planes de pago y los complementos son solo para empresas. Primero indica un IČO válido en los ajustes de la empresa.",
       "business_vat_id_required": "Primero indica el NIF-IVA europeo en los ajustes de la empresa.",
-      "business_country_unsupported": "Por ahora solo vendemos planes de pago y complementos a empresas de la UE.",
+      "business_country_unsupported": "Todavía no vendemos planes de pago ni complementos a empresas de este país.",
       "business_vat_id_invalid": "El registro VIES no conoce este NIF-IVA. Revísalo en los ajustes de la empresa.",
       "business_vat_check_unavailable": "Ahora no podemos comprobar el NIF-IVA en VIES. Inténtalo de nuevo en un momento.",
       "pack_not_on_plan": "Tu plan no ofrece este paquete.",
       "addon_not_on_plan": "Tu plan no ofrece este complemento.",
       "addon_unchanged": "La suscripción ya tiene esa cantidad.",
       "addon_needs_active_subscription": "Podrá añadir más unidades del complemento cuando termine la prueba y la suscripción sea de pago.",
-      "addon_payment_failed": "El pago con tarjeta no se ha completado, así que no se ha añadido el complemento. Revise la tarjeta en el portal de suscripción."
+      "addon_payment_failed": "El pago con tarjeta no se ha completado, así que no se ha añadido el complemento. Revise la tarjeta en el portal de suscripción.",
+      "business_tax_id_required": "Primero indique en los ajustes de la empresa un número de registro mercantil o un número fiscal (VAT, GST) válido de su país."
     },
     "portalHint": "En el portal de Stripe puede cambiar su tarjeta o sus datos de facturación y descargar facturas.",
     "sub": {
@@ -4389,8 +4403,9 @@
     "buyer": {
       "business_ico_required": "Los planes de pago y los complementos se venden a empresas. Primero indica un IČO válido en los ajustes de la empresa.",
       "business_vat_id_required": "Los planes de pago y los complementos se venden a empresas. Primero indica el NIF-IVA europeo en los ajustes de la empresa.",
-      "business_country_unsupported": "Por ahora solo vendemos planes de pago y complementos a empresas de la UE.",
-      "link": "Abrir los ajustes de la empresa"
+      "business_country_unsupported": "Todavía no vendemos planes de pago ni complementos a empresas de este país.",
+      "link": "Abrir los ajustes de la empresa",
+      "business_tax_id_required": "Los planes de pago y los complementos se venden a empresas. Primero indique en los ajustes de la empresa un número de registro mercantil o un número fiscal (VAT, GST) válido de su país."
     },
     "addons": {
       "title": "Paquetes y complementos",
@@ -4966,11 +4981,11 @@
   },
   "about": {
     "title": "Acerca de Billanta",
-    "lead": "Billanta es una herramienta de facturación construida sobre los estándares abiertos que ya sostienen la facturación checa y eslovaca, no al margen de ellos.",
+    "lead": "Billanta es una herramienta de facturación online para autónomos y pequeñas empresas. Nació en Chequia y Eslovaquia, sobre los estándares abiertos con los que allí ya funciona la facturación, y hoy está abierta también a empresas de otros 20 países.",
     "whatTitle": "Qué hace Billanta",
-    "whatBody": "Billanta emite facturas en formato ISDOC, obtiene los datos de la otra parte directamente del registro mercantil ARES y mantiene coherentes su serie de numeración y los tipos de IVA, para que no tenga que copiar la plantilla de hoja de cálculo del mes pasado. También puede enviar una nota de voz por Telegram o WhatsApp y Billanta la convertirá en un borrador de factura listo para una revisión rápida: solo es definitiva cuando usted mismo la confirma.",
+    "whatBody": "Billanta emite facturas con los tipos de IVA y los números fiscales de su país, mantiene la numeración en orden, concilia los pagos bancarios y envía recordatorios a los clientes que no han pagado. También puede dictar una factura por Telegram o WhatsApp: el mensaje de voz se convierte en un borrador y la factura solo se emite cuando usted la confirma. Las empresas checas y eslovacas tienen además la exportación ISDOC y los datos de los registros ARES y RPO.",
     "whoTitle": "Para quién es",
-    "whoBody": "La creamos para autónomos y pequeñas empresas de la República Checa y Eslovaquia: personas que se hacen las facturas entre reunión y reunión con clientes, no un departamento financiero con su propio equipo informático.",
+    "whoBody": "La construimos para autónomos y pequeñas empresas que hacen sus facturas entre reunión y reunión con clientes, no para un departamento financiero con su propio equipo de IT.",
     "whyTitle": "Por qué la creamos",
     "whyBody": "Facturar siempre nos llevaba más tiempo del necesario: buscar un número de identificación de empresa en ARES, llevar a mano el siguiente número de factura, abrir el portátil solo para facturar un único concepto al volver de ver a un cliente. Queríamos algo que se encargara de esa parte y nos dejara decidir solo lo que de verdad importa: si la factura está bien antes de enviarla.",
     "seoTitle": "Acerca de Billanta – facturación con ISDOC, ARES y QR"
@@ -5103,58 +5118,59 @@
         "name": "Free",
         "tagline": "Para probarlo y para alguna factura suelta",
         "cta": "Empezar gratis",
-        "features": [
-          "10 documentos al mes incluidos",
-          "1 usuario + contable",
-          "ISDOC, pago por QR, consulta del registro y VIES",
-          "5 créditos de IA al mes",
-          "Control del umbral de IVA y calendario fiscal",
-          "Registro de horas y copias de seguridad"
-        ]
+        "features": {
+          "docs": "10 documentos al mes incluidos",
+          "users": "1 usuario + contable",
+          "isdoc": "ISDOC, pago por QR, consulta del registro y VIES",
+          "ai": "5 créditos de IA al mes",
+          "czTax": "Control del umbral de IVA y calendario fiscal",
+          "timeBackups": "Registro de horas y copias de seguridad",
+          "csv": "Exportación CSV de facturas y gastos"
+        }
       },
       "start": {
         "name": "Start",
         "tagline": "Para autónomos que facturan con regularidad",
         "cta": "Elegir Start",
-        "features": [
-          "Documentos ilimitados",
-          "Conciliación de pagos bancarios y de PayPal",
-          "Recordatorios automáticos",
-          "Facturas recurrentes y portal del cliente",
-          "Datos para el impuesto sobre la renta",
-          "Exportación para Pohoda y Money S3",
-          "API y webhooks (1000 solicitudes)",
-          "30 créditos de IA al mes",
-          "Acceso gratuito para su contable",
-          "Facturas sin el pie de Billanta"
-        ]
+        "features": {
+          "unlimited": "Documentos ilimitados",
+          "bankPaypal": "Conciliación de pagos bancarios y de PayPal",
+          "reminders": "Recordatorios automáticos",
+          "recurringPortal": "Facturas recurrentes y portal del cliente",
+          "incomeTax": "Datos para el impuesto sobre la renta",
+          "pohoda": "Exportación para Pohoda y Money S3",
+          "api1k": "API y webhooks (1000 solicitudes)",
+          "ai30": "30 créditos de IA al mes",
+          "accountantFree": "Acceso gratuito para su contable",
+          "noFooter": "Facturas sin el pie de Billanta"
+        }
       },
       "plus": {
         "name": "Plus",
         "tagline": "La IA hace la mayor parte del trabajo",
         "cta": "Elegir Plus",
-        "features": [
-          "Todo lo de Start",
-          "150 créditos de IA al mes",
-          "Declaración de IVA, de control y recapitulativa para CZ y SK",
-          "Pagos con tarjeta en las facturas",
-          "3 usuarios + contable",
-          "API y webhooks (10 000 solicitudes)",
-          "Soporte prioritario"
-        ]
+        "features": {
+          "allStart": "Todo lo de Start",
+          "ai150": "150 créditos de IA al mes",
+          "vatFilings": "Declaración de IVA, de control y recapitulativa para CZ y SK",
+          "cards": "Pagos con tarjeta en las facturas",
+          "users3": "3 usuarios + contable",
+          "api10k": "API y webhooks (10 000 solicitudes)",
+          "priority": "Soporte prioritario"
+        }
       },
       "business": {
         "name": "Business",
         "tagline": "Para equipos y varias empresas",
         "cta": "Elegir Business",
-        "features": [
-          "Todo lo de Plus",
-          "Ingreso neto repartido hasta entre 10 socios",
-          "10 usuarios con roles",
-          "500 créditos de IA al mes",
-          "API y webhooks (50 000 solicitudes)",
-          "Soporte prioritario"
-        ]
+        "features": {
+          "allPlus": "Todo lo de Plus",
+          "netIncome": "Ingreso neto repartido hasta entre 10 socios",
+          "users10": "10 usuarios con roles",
+          "ai500": "500 créditos de IA al mes",
+          "api50k": "API y webhooks (50 000 solicitudes)",
+          "priority": "Soporte prioritario"
+        }
       }
     },
     "limitsNote": "Free incluye 10 documentos al mes; las facturas rectificativas no cuentan. Puede probar la exportación a Pohoda o Money S3 una vez al mes y los archivos de IVA una vez.",
@@ -5176,7 +5192,7 @@
         "types": "Facturas, facturas proforma, facturas rectificativas y presupuestos",
         "isdoc": "ISDOC, pago por QR, consulta del registro y VIES",
         "currencies": "Monedas extranjeras con tipos del banco central",
-        "languages": "Documentos en checo, eslovaco e inglés",
+        "languages": "Documentos en {count} idiomas",
         "recurring": "Facturas recurrentes",
         "reminders": "Recordatorios de vencimiento",
         "bank": "Conciliación de pagos bancarios",
@@ -5202,7 +5218,10 @@
         "stripe": "Sincronización de pagos de Stripe",
         "vatFilingsSk": "Declaración de IVA, de control y recapitulativa (SK)",
         "netIncome": "Ingreso neto: socios en el reparto",
-        "webhooks": "Webhooks"
+        "webhooks": "Webhooks",
+        "packCalendar": "Calendario fiscal – {country}",
+        "returnSummary": "Resumen para la declaración {form}",
+        "csvExport": "Exportación CSV de facturas y gastos"
       },
       "cell": {
         "docsFree": "10",
@@ -5245,7 +5264,8 @@
       "items": [
         {
           "q": "¿Billanta es gratis?",
-          "a": "Sí. El plan Free no tiene límite de tiempo y no necesita tarjeta. Incluye 10 documentos al mes. Si necesita más, Start no tiene límite de documentos. ISDOC, los pagos por QR y la consulta de empresas en el registro ARES están en todos los planes."
+          "a": "Sí. El plan Free no tiene límite de tiempo y no necesita tarjeta. Incluye 10 documentos al mes. Si necesita más, Start no tiene límite de documentos. ISDOC, los pagos por QR y la consulta de empresas en el registro ARES están en todos los planes.",
+          "aOther": "Sí. El plan Free no tiene límite de tiempo y no necesita tarjeta. Incluye 10 documentos al mes. Si necesita más, Start no tiene límite de documentos."
         },
         {
           "q": "¿Los precios incluyen IVA?",
@@ -5277,7 +5297,8 @@
         },
         {
           "q": "¿Puedo añadir usuarios o empresas sin un plan mayor?",
-          "a": "Sí. En Plus y Business un usuario extra cuesta {extraUser} al mes; en los planes de pago, un socio en el reparto del ingreso neto {extraPartner}; y en cualquier plan, 10 empresas más {companySlots} al mes. Un complemento se cancela cuando quieras."
+          "a": "Sí. En Plus y Business un usuario extra cuesta {extraUser} al mes; en los planes de pago, un socio en el reparto del ingreso neto {extraPartner}; y en cualquier plan, 10 empresas más {companySlots} al mes. Un complemento se cancela cuando quieras.",
+          "aOther": "Sí. En Plus y Business un usuario extra cuesta {extraUser} al mes, y en cualquier plan, 10 empresas más {companySlots} al mes. Un complemento se cancela cuando quieras."
         }
       ]
     },
@@ -5330,8 +5351,24 @@
           "name": "10 empresas más",
           "body": "Crea 10 empresas más como propietario."
         }
-      }
-    }
+      },
+      "currencyNote": "Los paquetes y complementos solo tienen precio en euros y coronas, así que aún no se pueden añadir a un plan pagado en {currency}."
+    },
+    "standards": {
+      "ubl": "factura electrónica UBL",
+      "xrechnung": "XRechnung",
+      "ksef": "archivo KSeF",
+      "epcQr": "código QR de pago EPC",
+      "vies": "comprobación del NIF-IVA en VIES"
+    },
+    "packTax": {
+      "calendar": "Calendario fiscal – {country}",
+      "calendarReturn": "Calendario fiscal y resumen {form} – {country}",
+      "return": "Resumen para la declaración {form}"
+    },
+    "limitsNotePack": "Free incluye 10 documentos al mes; las facturas rectificativas no cuentan.",
+    "notOnSale": "Todavía no vendemos planes de pago a empresas de este país. Free funciona en todas partes y sin límite de tiempo.",
+    "countryLabel": "País de su empresa"
   },
   "cookies": {
     "banner": {
@@ -5861,7 +5898,8 @@
       "markPaidShort": "Pagada",
       "viewPdf": "Abrir PDF",
       "previewPdf": "Vista previa del PDF (borrador, sin número ni QR de pago)",
-      "ksefHint": "La factura como archivo FA(3). La sube usted mismo en Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta no la envía a KSeF."
+      "ksefHint": "La factura como archivo FA(3). La sube usted mismo en Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta no la envía a KSeF.",
+      "hybridPdfHint": "El PDF de la factura con el XML de la factura electrónica (EN 16931) incrustado. Un cliente alemán lo acepta como factura electrónica y lee los datos automáticamente. Perfil XRECHNUNG para compradores públicos con Leitweg-ID."
     },
     "confirm": {
       "back": "Atrás",
@@ -6159,6 +6197,9 @@
       "editNote": "Ya envió esta factura al cliente ({date}). Después de editarla, la página de detalle le ofrecerá enviarle la versión corregida."
     },
     "fxLabelEcbOn": "Tipo de cambio del BCE a {date}",
+    "fxLabelEcbCrossOn": "Tipo de cambio cruzado BCE del {date}",
+    "fxLabelBankOn": "Tipo de cambio {bank} del {date}",
+    "fxLabelBankMonth": "Tipo de cambio {bank} del mes {month}",
     "received": {
       "title": "Pago recibido",
       "date": "Recibido",
@@ -6204,9 +6245,56 @@
       "currency_mismatch": "El pago está en una moneda distinta a la del documento.",
       "invoice_number_exhausted": "La serie de numeración se ha agotado. Cambie su formato en la configuración.",
       "rate_limited": "Demasiados intentos en poco tiempo. Inténtelo de nuevo en un momento.",
-      "self_billed_by_platform": "Esta factura la emite la propia plataforma (autofacturación). Anota su número en Ajustes → Pagos de plataformas."
+      "self_billed_by_platform": "Esta factura la emite la propia plataforma (autofacturación). Anota su número en Ajustes → Pagos de plataformas.",
+      "einvoicing_disabled": "El envío por Peppol aún no está activado aquí.",
+      "einvoicing_country_unsupported": "Aún no admitimos el envío por Peppol para el país de su empresa.",
+      "einvoicing_company_id_required": "Añada el número de registro en los datos de la empresa.",
+      "einvoicing_dic_required": "Añada el número fiscal (DIČ) en los datos de la empresa.",
+      "einvoice_participant_taken": "Otra empresa ya usa esta dirección Peppol.",
+      "einvoice_participant_not_registered": "La empresa aún no está registrada en Peppol.",
+      "einvoice_sealed_document": "Un documento con datos cifrados no puede enviarse por Peppol.",
+      "einvoice_ubl_invalid": "La factura electrónica no pasó la validación. Corrija los errores indicados en el documento.",
+      "einvoice_receiver_unknown": "El cliente no tiene dirección Peppol. Añada su número de empresa, de IVA o su ID Peppol.",
+      "einvoice_sender_mismatch": "La dirección del proveedor en la factura no coincide con el registro Peppol de la empresa.",
+      "einvoice_already_sent": "Este documento ya se envió por Peppol."
     },
-    "searchLabel": "Buscar documentos"
+    "searchLabel": "Buscar documentos",
+    "peppolSend": {
+      "action": "Enviar por Peppol",
+      "title": "Enviar por Peppol",
+      "send": "Enviar",
+      "body": "El documento sale como factura electrónica (UBL, Peppol BIS 3.0) directamente al sistema contable del cliente. Guardamos el archivo enviado como copia de archivo.",
+      "alreadySent": "Este documento ya está en la red Peppol. Solo puede reenviarse tras un rechazo o un error.",
+      "done": "Enviado por Peppol: {status}",
+      "statusLabel": "Estado",
+      "receiver": "Destinatario: {id}",
+      "register": "Registrar la empresa en Peppol",
+      "registerAgain": "Obtener un nuevo enlace de verificación",
+      "registered": "La empresa está registrada en Peppol.",
+      "registerPending": "El registro espera la verificación de la empresa.",
+      "notRegistered": "Antes de enviar, la empresa debe estar registrada en Peppol con la dirección {id}.",
+      "verify": "Verificar la empresa con el proveedor",
+      "idMissing": "En los datos de la empresa falta el número de empresa o de IVA del que sale la dirección Peppol.",
+      "askOwner": "El propietario o un administrador de la empresa puede iniciar el registro.",
+      "status": {
+        "queued": "en cola",
+        "sent": "enviado",
+        "delivered": "entregado",
+        "reported": "notificado",
+        "rejected": "rechazado",
+        "failed": "error"
+      },
+      "reason": {
+        "provider_unavailable": "el proveedor no respondió, inténtelo de nuevo",
+        "recipient_not_found": "el destinatario no está en Peppol",
+        "document_not_supported": "el destinatario no acepta este tipo de documento",
+        "validation": "el documento no pasó la validación",
+        "recipient_rejected": "el destinatario rechazó el documento",
+        "transport": "error de transmisión",
+        "duplicate": "documento duplicado",
+        "other": "otro error"
+      }
+    }
   },
   "invite": {
     "title": "Invitación al equipo",
@@ -6612,8 +6700,8 @@
   "featurePages": {
     "indexTitle": "Funciones de facturación",
     "indexHeading": "Todo lo que necesita para facturar como autónomo o pequeña empresa",
-    "indexLead": "Cada función tiene su propia página con una descripción, cómo funciona y respuestas a las preguntas más habituales. Todo viene en una sola aplicación, sin complementos ni módulos adicionales.",
-    "indexDescription": "Funciones de facturación: pagos por QR, ISDOC, búsqueda en ARES, recordatorios, conciliación de pagos bancarios, facturas recurrentes, declaraciones de IVA checas y exportación a Pohoda y Money S3.",
+    "indexLead": "Cada función tiene su propia página con cómo funciona y respuestas a preguntas frecuentes. ISDOC, las declaraciones de IVA checas y eslovacas y las exportaciones para Pohoda y Money S3 son solo para empresas checas y eslovacas.",
+    "indexDescription": "Funciones de facturación: recordatorios, conciliación de pagos bancarios, facturas recurrentes, pagos por QR, borradores con IA y API, además de ISDOC, declaraciones de IVA y exportaciones para Pohoda y Money S3 para empresas checas y eslovacas.",
     "breadcrumb": "Funciones",
     "allFeatures": "Todas las funciones",
     "pointsTitle": "Qué hace",
@@ -7018,26 +7106,26 @@
       },
       "currencies": {
         "name": "Facturas en moneda extranjera",
-        "title": "Facturas en euros y otras monedas con el tipo de cambio del ČNB",
-        "description": "Facture en EUR, USD y otras monedas. El tipo de cambio del Banco Nacional Checo en la fecha del hecho imponible se completa automáticamente y se convierte a CZK para el IVA.",
-        "lead": "Sus clientes extranjeros pagan en su moneda y su IVA sigue cuadrando en coronas.",
+        "title": "Facturas en euros y otras monedas con tipos de cambio oficiales",
+        "description": "Facture en EUR, USD y otras monedas. El tipo de cambio de la fecha de entrega se rellena solo y el IVA se convierte a su moneda nacional: al tipo del Banco Nacional Checo para las empresas checas y al del Banco Central Europeo para las demás.",
+        "lead": "Sus clientes extranjeros pagan en su moneda y su IVA cuadra en su moneda nacional.",
         "points": [
           "Facturas en euros, dólares y otras monedas",
-          "Tipo de cambio del ČNB en la fecha del hecho imponible, completado al emitir",
+          "Tipo de cambio de la fecha de entrega rellenado al emitir: ČNB para empresas checas, BCE para las demás",
           "El tipo de cambio puede ajustarse a mano",
-          "Conversión a CZK para las declaraciones de IVA y los informes de control",
+          "Conversión a su moneda nacional para las declaraciones de IVA y los informes",
           "La factura muestra la cuenta bancaria en la moneda de la factura",
           "Inversión del sujeto pasivo para sujetos pasivos de IVA extranjeros"
         ],
         "steps": [
           "Elija la moneda en la factura.",
-          "El tipo de cambio del ČNB se completa al emitirla.",
-          "Las exportaciones de IVA convierten los importes a CZK."
+          "Al emitirla se rellena el tipo de cambio.",
+          "Las exportaciones de IVA y los informes convierten los importes a su moneda nacional."
         ],
         "faq": [
           {
             "q": "¿Qué tipo de cambio se utiliza?",
-            "a": "El tipo de cambio del ČNB en la fecha del hecho imponible. Si no puede cargarse en ese momento, se completa durante la exportación del IVA."
+            "a": "Para una empresa checa, el tipo del ČNB de la fecha del hecho imponible; si en ese momento no se puede cargar, se completa en la exportación de IVA. Para las empresas eslovacas y las de otros países, el tipo de referencia del Banco Central Europeo. Siempre puede cambiar el tipo a mano."
           },
           {
             "q": "¿Puedo tener una cuenta en euros?",
@@ -7254,10 +7342,10 @@
       "bilingual": {
         "name": "Facturas bilingües",
         "title": "Facturas bilingües para clientes extranjeros",
-        "description": "Las etiquetas de la factura en PDF pueden aparecer en dos idiomas, p. ej. “Datum vystavení / Issue date”. Checo, eslovaco e inglés.",
+        "description": "Las etiquetas de la factura en PDF pueden aparecer en dos idiomas, p. ej. “Datum vystavení / Issue date”. Puede elegir entre 16 idiomas, entre ellos checo, eslovaco, inglés y alemán.",
         "lead": "Su cliente extranjero entiende la factura, y su asesor local también.",
         "points": [
-          "Segundo idioma de las etiquetas: checo, eslovaco o inglés",
+          "Segundo idioma de las etiquetas: cualquiera de los 16 idiomas de documento",
           "Toda la aplicación y los correos en tres idiomas",
           "Facturas en moneda extranjera con conversión al tipo de cambio",
           "Si la factura ya está en ese idioma, se mantiene en un solo idioma"
@@ -7301,7 +7389,7 @@
       "requirements": {
         "name": "Comprobación de datos obligatorios",
         "title": "Comprobación de los datos obligatorios de la factura",
-        "description": "Billanta le avisa antes de emitir si a una factura le falta algún dato exigido por la normativa checa o eslovaca de IVA o mercantil: número de identificación, NIF-IVA, dirección.",
+        "description": "Billanta le avisa antes de emitir cuando a una factura le falta un dato que exige la ley – número de empresa, número de IVA, dirección. Las facturas checas y eslovacas se comprueban según la ley del IVA y el derecho mercantil checos y eslovacos, y las de otros países según las normas de facturación de cada país.",
         "lead": "Una factura a la que le falta un dato obligatorio puede no servirle a su cliente. Billanta la revisa antes de que la envíe y le indica exactamente qué debe añadir.",
         "points": [
           "Comprueba los requisitos del documento fiscal según el § 29 de la Ley checa del IVA y el § 435 del Código Civil",
@@ -9344,7 +9432,7 @@
         },
         "fx": {
           "name": "Conversor de tipos de cambio del ČNB",
-          "title": "Tipos de cambio del ČNB y conversor de divisas",
+          "title": "Tipos de cambio del Banco Nacional Checo (ČNB) y conversor de divisas",
           "description": "Los tipos de cambio de hoy del Banco Nacional Checo (ČNB) y la conversión entre dos divisas cualesquiera de la lista, incluida la CZK, para facturas en moneda extranjera.",
           "lead": "El ČNB publica los tipos cada día hábil después de las 14:30. El IVA checo usa estos tipos para convertir las facturas en moneda extranjera.",
           "keywords": "cnb tipo de cambio czk eur usd convertir divisas factura extranjera",
@@ -11974,7 +12062,7 @@
     "seoTitle": "Facturación para creadores e influencers – marcas, agencias, euros",
     "eyebrow": "Para creadores de contenido",
     "title": "Facture sus colaboraciones con marcas sin quebraderos de cabeza",
-    "lead": "Una campaña para una marca, unos honorarios de una agencia, un pago de una plataforma extranjera. Billanta emite la factura en coronas o en euros, gestiona la inversión del sujeto pasivo y envía recordatorios a los clientes que no han pagado.",
+    "lead": "Una campaña para una marca, unos honorarios de una agencia, un pago de una plataforma extranjera. Billanta emite la factura en su moneda o en euros, gestiona la inversión del sujeto pasivo y envía recordatorios a los clientes que no han pagado.",
     "cta": "Empezar a facturar gratis",
     "demo": "Probar sin registrarse",
     "topicsTitle": "Lo que más preocupa a los creadores",
@@ -12006,7 +12094,7 @@
     },
     "flatTax": {
       "title": "Impuesto fijo y gastos a tanto alzado",
-      "body": "La mayoría de los creadores son autónomos y se acogen a un régimen a tanto alzado. Billanta muestra cuánto ha facturado este año, para que sepa dónde está respecto a los límites.",
+      "body": "En Chequia y Eslovaquia, la mayoría de los creadores son autónomos y se acogen a un régimen a tanto alzado. Billanta muestra cuánto ha facturado este año, para que sepa dónde está respecto a los límites.",
       "points": [
         "En Chequia, el impuesto fijo: un único pago mensual de impuesto sobre la renta y seguros, si no es sujeto pasivo de IVA y no supera el límite de ingresos.",
         "O gastos a tanto alzado como porcentaje de los ingresos, con una estimación de impuestos y seguros en la aplicación.",
@@ -12783,9 +12871,9 @@
         ]
       },
       "generic": {
-        "eyebrow": "Facturación para CZ y SK",
+        "eyebrow": "Facturación online",
         "headline": "Una factura con pago QR en 30 segundos.",
-        "lead": "Para freelancers y pequeñas empresas en Chequia y Eslovaquia. Sin papeleo y sin nada que instalar.",
+        "lead": "Para freelancers y pequeñas empresas en Chequia, Eslovaquia y otros 20 países. Sin papeleo y sin nada que instalar.",
         "benefits": [
           {
             "title": "ISDOC, IVA, CZ y SK",
@@ -12823,7 +12911,7 @@
       "communities": {
         "eyebrow": "Para comunidades de pequeñas empresas",
         "headline": "Menos papeleo, más tiempo para el trabajo.",
-        "lead": "Facturación para autónomos y pequeñas empresas en Chequia y Eslovaquia. En el móvil o en el ordenador.",
+        "lead": "Facturación para autónomos y pequeñas empresas. En el móvil o en el ordenador.",
         "benefits": [
           {
             "title": "Facturas con pago QR",
@@ -12842,7 +12930,7 @@
       "coworking": {
         "eyebrow": "Para miembros de coworkings",
         "headline": "Su factura está lista antes de que se enfríe el café.",
-        "lead": "Facturación checa y eslovaca para freelancers y pequeñas empresas. En el portátil o en el móvil.",
+        "lead": "Facturación para freelancers y pequeñas empresas. En el portátil o en el móvil.",
         "benefits": [
           {
             "title": "Escriba el número de empresa y el resto se rellena solo",
@@ -16436,7 +16524,7 @@
   "developers": {
     "seoTitle": "Billanta para plataformas: conecta empresas y factura pedidos",
     "title": "Billanta para plataformas",
-    "lead": "Las empresas de tu plataforma conectan su cuenta de Billanta en unos clics. Luego envías cada pedido pagado y recibes una factura checa o eslovaca. OAuth 2.0 con PKCE, un endpoint para pedidos y reintentos seguros.",
+    "lead": "Las empresas de tu plataforma conectan su cuenta de Billanta en unos clics. Luego envías cada pedido pagado y recibes la factura hecha. OAuth 2.0 con PKCE, un endpoint para pedidos y reintentos seguros.",
     "cta": "Solicitar una aplicación",
     "apiReference": "Referencia completa de la API",
     "register": {
@@ -16646,7 +16734,10 @@
       "party_is_supplier": "{party} tiene el mismo NIF-IVA que el proveedor.",
       "party_vat_missing": "{party}: falta el NIF-IVA (en Italia, la Partita IVA de 11 cifras).",
       "party_tax_id_missing": "{party}: no hay NIF-IVA ni número de empresa (CUI)."
-    }
+    },
+    "leitweg": "Leitweg-ID",
+    "leitwegHint": "El identificador con el que una administración o un comprador público alemán recibe facturas electrónicas (XRechnung, ZUGFeRD). Figura en su pedido. Entre empresas se deja vacío.",
+    "leitwegInvalid": "El formato o los dígitos de control de este Leitweg-ID no son válidos (p. ej. 04011000-1234512345-06)."
   },
   "countrySample": {
     "title": "Modelo de factura para otros países",
@@ -16770,5 +16861,315 @@
     "noTenant": "Primero crea una empresa.",
     "loadError": "No se pudo cargar el resumen. Inténtalo de nuevo.",
     "ratesUnavailable": "Falta un tipo de cambio para un documento en moneda extranjera. Inténtalo más tarde."
+  },
+  "countryTools": {
+    "badge": "País: {country}",
+    "euroArea": "Zona del euro",
+    "checked": "Cifras y fuentes revisadas por última vez el {date}.",
+    "index": {
+      "title": "Herramientas por país",
+      "lead": "Las normas cambian de un país a otro. Cada una de estas herramientas sigue la ley de un solo país o la lista de tipos de un solo banco central, y lo indica en la parte superior de la página."
+    },
+    "rates": {
+      "name": "Tipos de cambio {bank}",
+      "title": "Tipos de cambio {bank} y conversor de {currency} ({country})",
+      "description": {
+        "daily": "Tipos de cambio oficiales publicados por {publisher} en {currency} para cada día hábil, incluidos los días anteriores, con un conversor entre dos divisas cualesquiera de la lista.",
+        "monthly": "Tipos de cambio mensuales oficiales publicados por {publisher} en {currency}, con un conversor entre dos divisas cualesquiera de la lista.",
+        "quarterly": "Tipos de cambio trimestrales oficiales publicados por {publisher} frente a {currency}, con un conversor entre dos divisas cualesquiera de la lista."
+      },
+      "sources": {
+        "ecb": "El Banco Central Europeo publica los tipos de referencia del euro cada día hábil hacia las 16:00 CET. Muchas empresas de la zona del euro los usan para convertir facturas en moneda extranjera.",
+        "nbp": "Narodowy Bank Polski publica la tabla A de tipos medios cada día hábil polaco hacia el mediodía. Para el IVA polaco, las facturas en moneda extranjera se convierten con la tabla del día hábil anterior al devengo.",
+        "mnb": "Magyar Nemzeti Bank publica sus tipos oficiales del forinto cada día hábil húngaro. Algunas divisas se cotizan por 100 unidades.",
+        "bnr": "Banca Națională a României publica sus tipos de referencia cada día bancario hacia las 13:00. Para el IVA rumano, las facturas en moneda extranjera suelen convertirse al tipo publicado el día bancario anterior al devengo.",
+        "riksbank": "Sveriges Riksbank publica tipos medios diarios de la corona sueca cada día bancario sueco.",
+        "nationalbanken": "Danmarks Nationalbank publica los tipos de la corona danesa cada día bancario danés, cotizados por 100 unidades de la moneda extranjera.",
+        "norges-bank": "Norges Bank publica los tipos de cambio de la corona noruega cada día bancario noruego. Algunas divisas se cotizan por 100 unidades.",
+        "hmrc": "HM Revenue & Customs publica un tipo para cada mes, que las empresas del Reino Unido pueden usar para convertir importes en moneda extranjera a efectos de aduanas e IVA.",
+        "rba": "El Reserve Bank of Australia publica tipos indicativos del dólar australiano a las 16:00, hora de Sídney, cada día hábil.",
+        "bank-of-canada": "El Bank of Canada publica cada día hábil, antes de las 16:30 ET, un único tipo medio diario para cada divisa frente al dólar canadiense.",
+        "us-treasury": "El Tesoro de EE. UU. publica cada trimestre tipos de cambio para la presentación de informes. Los usan las agencias federales, y las empresas a menudo también para sus informes en EE. UU."
+      },
+      "frequency": {
+        "daily": "publicado cada día hábil",
+        "monthly": "un tipo para todo el mes",
+        "quarterly": "un tipo para todo el trimestre"
+      },
+      "listDate": "Lista {bank} del {date}",
+      "code": "Divisa",
+      "perUnit": "{base} por 1 unidad",
+      "quoted": "Según la publicación",
+      "quotedPerBase": "{value} {code} = 1 {base}",
+      "quotedPerUnits": "{units} {code} = {value} {base}",
+      "source": "Fuente: {publisher}",
+      "crossNote": "Tipo cruzado a través de {currency}, según la lista {bank}.",
+      "unavailable": "No hemos podido cargar ahora los tipos {bank}. Vuelva a intentarlo más tarde o consúltelos en el sitio web de {publisher}.",
+      "fallback": "No hay lista {bank} para el {day}, así que se aplica la lista del {date}.",
+      "latestOnly": "{bank} solo publica como datos la lista actual, así que aquí no se pueden mostrar días anteriores.",
+      "vatRule": "{country}: a efectos de IVA, una factura en moneda extranjera se convierte al tipo {bank} de la última lista publicada antes del devengo ({rule}).",
+      "noVatRule": "La ley tributaria de {country} no vincula la conversión para el IVA solo a esta lista. Compruebe qué tipo acepta su administración tributaria antes de usarlo en una factura.",
+      "how": {
+        "per_unit": "{bank} indica cuántos {currency} cuesta una unidad (o 100 unidades) de cada divisa. La tabla muestra esa cifra tal como se publica y recalculada por 1 unidad.",
+        "per_base": "{bank} indica cuántas unidades de cada divisa se obtienen por un {currency}. La tabla muestra esa cifra tal como se publica y recalculada como {currency} por 1 unidad.",
+        "cross": "Un par sin {currency} se convierte a través de {currency} (tipo cruzado), que es como se combinan los tipos de la lista de un solo banco.",
+        "cache": "Los tipos vienen directamente del canal oficial de datos {bank}. Una lista pasada nunca cambia; la actual se actualiza cada hora."
+      }
+    },
+    "regimes": {
+      "common": {
+        "validFor": "Cifras para el ejercicio fiscal {year}.",
+        "disclaimer": "El resultado es una estimación aproximada según las normas de {country} para un caso típico. No sustituye a un contable o asesor fiscal local y no tiene en cuenta otros ingresos, deducciones ni casos especiales. Consulte las fuentes oficiales de abajo antes de fiarse de él.",
+        "sources": "Fuentes oficiales",
+        "yes": "Sí",
+        "no": "No",
+        "months": "{n, plural, one {# mes} other {# meses}}"
+      },
+      "it-forfettario": {
+        "name": "Calculadora del forfettario italiano",
+        "title": "Calculadora regime forfettario 2026 (Italia): impuesto del 15 % o 5 %",
+        "description": "Calcule el impuesto del regime forfettario italiano para 2026: coeficiente de rentabilidad según la actividad, cotizaciones al INPS, tipo del 15 % o del 5 % para nuevas actividades y los límites de 85.000 € y 100.000 €.",
+        "lead": "El régimen a tanto alzado de Italia para autónomos: se paga un único impuesto sustitutivo sobre una parte fija de los ingresos, en lugar del impuesto sobre la renta sobre el beneficio real. Introduzca sus ingresos y su actividad para ver el impuesto de 2026.",
+        "fields": {
+          "revenue": "Ingresos cobrados en el año",
+          "activity": "Actividad",
+          "contributions": "Cotizaciones sociales pagadas en el año (INPS)",
+          "startup": "Nueva actividad (año de inicio y los cuatro siguientes)"
+        },
+        "options": {
+          "activity": {
+            "trade": "Industria de alimentos y bebidas, comercio, alojamiento y restauración (40 %)",
+            "streetOther": "Venta ambulante y en mercados de productos no alimentarios (54 %)",
+            "intermediaries": "Intermediarios y agentes comerciales (62 %)",
+            "construction": "Construcción e inmobiliaria (86 %)",
+            "professional": "Servicios profesionales, científicos, técnicos, financieros, de educación y de salud (78 %)",
+            "other": "Otras actividades (67 %)"
+          }
+        },
+        "lines": {
+          "grossIncome": "Rendimiento según el coeficiente",
+          "taxableIncome": "Base imponible tras cotizaciones",
+          "tax": "Impuesto sustitutivo"
+        },
+        "warnings": {
+          "exitNextYear": "Ingresos superiores a 85.000 €: el régimen termina a partir del año que viene.",
+          "exitNow": "Ingresos superiores a 100.000 €: el régimen termina ya en este año, y el IVA y el impuesto sobre la renta ordinarios se aplican desde el momento en que se supera el límite."
+        },
+        "how": [
+          "Los ingresos se multiplican por el coeficiente de rentabilidad de su actividad (código ATECO). El resultado es su rendimiento; los gastos reales no se deducen.",
+          "De ese rendimiento se restan las cotizaciones sociales pagadas en el año. El impuesto sustitutivo reemplaza al impuesto sobre la renta, a los recargos regionales y municipales y al IRAP.",
+          "El tipo es del 15 %. En el año de inicio de la actividad y en los cuatro siguientes es del 5 %, si no ha ejercido una actividad similar en los tres años anteriores y la nueva no es continuación de un empleo anterior.",
+          "Puede acogerse al régimen si sus ingresos del año anterior no superaron los 85.000 €. Las facturas no llevan IVA y lo indican con una nota."
+        ]
+      },
+      "fr-micro": {
+        "name": "Calculadora de micro-entrepreneur francés",
+        "title": "Calculadora micro-entrepreneur 2026 (Francia): cotizaciones e impuestos",
+        "description": "Calcule las cotizaciones sociales y el impuesto sobre la renta de un micro-entrepreneur francés para 2026: ventas, servicios o profesiones liberales, versement libératoire o la reducción a tanto alzado, y los umbrales de facturación.",
+        "lead": "El régimen de micro-entrepreneur de Francia: las cotizaciones sociales son un porcentaje fijo de la facturación, y el impuesto sobre la renta es o bien un porcentaje fijo de la facturación (versement libératoire), o bien la escala normal sobre la facturación tras una reducción a tanto alzado.",
+        "fields": {
+          "revenue": "Facturación del año",
+          "activity": "Actividad",
+          "liberatoire": "Versement libératoire (pagar el impuesto sobre la renta junto con las cotizaciones)"
+        },
+        "options": {
+          "activity": {
+            "sales": "Venta de bienes, comida para consumir en el local, alojamiento",
+            "services": "Servicios comerciales y artesanales (BIC)",
+            "liberal": "Profesiones liberales (BNC, régimen general)",
+            "cipav": "Profesiones liberales reguladas (CIPAV)"
+          }
+        },
+        "lines": {
+          "social": "Cotizaciones sociales",
+          "liberatoire": "Impuesto sobre la renta (versement libératoire)",
+          "total": "Total a pagar",
+          "allowance": "Reducción a tanto alzado por gastos",
+          "taxableIncome": "Ingresos que se suman a su declaración"
+        },
+        "warnings": {
+          "overThreshold": "Facturación por encima del umbral micro para esta actividad: si se mantiene por encima dos años seguidos, el régimen micro termina."
+        },
+        "how": [
+          "Las cotizaciones sociales son la facturación × el tipo de su actividad: 12,3 % para ventas, 21,2 % para servicios comerciales y artesanales, 25,6 % para profesiones liberales del régimen general y 23,2 % para las aseguradas en la CIPAV.",
+          "Sin versement libératoire se aplica una reducción a tanto alzado por gastos (71 %, 50 % o 34 %, como mínimo 305 €) y el resto tributa junto con los demás ingresos de su hogar según la escala progresiva.",
+          "Con el versement libératoire, el impuesto sobre la renta es el 1 %, el 1,7 % o el 2,2 % de la facturación, y se paga junto con las cotizaciones. Solo es posible si la renta imponible de su hogar de dos años antes estaba por debajo del límite fijado.",
+          "Umbrales para 2026: 203.100 € para ventas y alojamiento, 83.600 € para servicios. No se incluyen la pequeña contribución a la formación (CFP) ni los posibles impuestos locales."
+        ]
+      },
+      "pt-simplificado": {
+        "name": "Calculadora del régimen simplificado portugués",
+        "title": "Calculadora regime simplificado 2026 (Portugal): base imponible",
+        "description": "Calcule la base imponible en el regime simplificado portugués para la categoría B: coeficientes 0,15, 0,75 y 0,35, la reducción por inicio de actividad y el límite de 200.000 €.",
+        "lead": "En el régimen simplificado de Portugal, los autónomos tributan sobre una parte fija de sus ingresos. Introduzca sus ingresos y su actividad para ver la renta que va a su declaración del IRS.",
+        "fields": {
+          "revenue": "Ingresos del año",
+          "activity": "Actividad",
+          "start": "Año de actividad"
+        },
+        "options": {
+          "activity": {
+            "sales": "Venta de bienes, restauración y hoteles (0,15)",
+            "professions": "Profesiones de la tabla del art. 151 (0,75)",
+            "services": "Otros servicios (0,35)"
+          },
+          "start": {
+            "none": "Tercer año o posterior",
+            "first": "Primer año (coeficiente −50 %)",
+            "second": "Segundo año (coeficiente −25 %)"
+          }
+        },
+        "lines": {
+          "taxableIncome": "Base imponible (categoría B)"
+        },
+        "warnings": {
+          "overThreshold": "Ingresos superiores a 200.000 €: el régimen simplificado está pensado para ingresos hasta este importe, y superarlo puede llevarle a la contabilidad organizada. Consulte el art. 28 del código del IRS."
+        },
+        "how": [
+          "La base imponible son los ingresos × el coeficiente de la actividad (CIRS art. 31): 0,15 para ventas y hostelería, 0,75 para las profesiones de la tabla del art. 151, 0,35 para otros servicios.",
+          "En el primer y el segundo año de actividad, los coeficientes 0,75 y 0,35 se reducen un 50 % y un 25 %, si en esos años no tiene rentas del trabajo ni pensiones y no cesó una actividad hace menos de cinco años.",
+          "Con los coeficientes 0,75 y 0,35, el 15 % de los ingresos debe estar justificado con gastos o deducciones en el portal e-fatura; lo que falte se suma a la base imponible. Esta calculadora supone que no falta nada.",
+          "Después, la renta tributa según la escala progresiva del IRS junto con los demás ingresos del hogar, algo que esta calculadora no calcula."
+        ]
+      },
+      "pl-ryczalt": {
+        "name": "Calculadora del ryczałt polaco",
+        "title": "Calculadora ryczałt 2026 (Polonia): impuesto y cotización sanitaria",
+        "description": "Calcule el ryczałt od przychodów ewidencjonowanych polaco para 2026: tipo según la actividad, tramo de la cotización sanitaria y su deducción del 50 %, cotizaciones sociales y el límite.",
+        "lead": "El impuesto a tanto alzado de Polonia sobre los ingresos registrados: un tipo fijo sobre los ingresos, sin deducir gastos. Introduzca sus ingresos anuales y el tipo de su actividad para ver el impuesto y la cotización sanitaria de 2026.",
+        "fields": {
+          "revenue": "Ingresos del año",
+          "rate": "Tipo de su actividad",
+          "social": "Cotizaciones sociales pagadas (ZUS)"
+        },
+        "options": {
+          "rate": {
+            "2": "2 % – venta de productos agrícolas propios",
+            "3": "3 % – comercio, restauración (salvo alcohol)",
+            "10": "10 % – venta de derechos sobre inmuebles",
+            "12": "12 % – servicios informáticos",
+            "14": "14 % – servicios sanitarios, arquitectura, ingeniería",
+            "15": "15 % – algunos servicios, p. ej. publicidad, estudios de mercado",
+            "17": "17 % – algunas profesiones liberales",
+            "8_5": "8,5 % (12,5 % por encima de 100.000 PLN) – alquiler y otros servicios",
+            "5_5": "5,5 % – producción y construcción"
+          }
+        },
+        "lines": {
+          "health": "Cotización sanitaria del año",
+          "taxBase": "Ingresos tras deducciones",
+          "tax": "Impuesto a tanto alzado"
+        },
+        "warnings": {
+          "overLimit": "Ingresos por encima del límite (2.000.000 €): el ryczałt no estará disponible el año que viene."
+        },
+        "how": [
+          "El impuesto son los ingresos × el tipo de la actividad. No se deducen gastos, pero sí las cotizaciones sociales pagadas a la ZUS y el 50 % de la cotización sanitaria pagada.",
+          "En 2026 la cotización sanitaria es un importe mensual fijo según los ingresos anuales: 498,35 PLN hasta 60.000 PLN, 830,58 PLN hasta 300.000 PLN y 1.495,04 PLN por encima. La calculadora cuenta 12 meses.",
+          "Con el tipo del 8,5 %, los ingresos por encima de 100.000 PLN al año tributan al 12,5 %; la calculadora lo reparte de forma proporcional sobre la base tras deducciones.",
+          "El ryczałt es posible si los ingresos del año anterior no superaron los 2.000.000 € (8.517.200 PLN para 2026). El tipo depende del código PKWiU de cada actividad; compruebe el suyo antes de fiarse del resultado."
+        ]
+      },
+      "hu-kata": {
+        "name": "Calculadora KATA húngara",
+        "title": "Calculadora KATA 2026 (Hungría): cuota fija e impuesto del 40 %",
+        "description": "Calcule el impuesto fijo húngaro KATA para 2026: 50.000 HUF al mes, el límite anual de 18 millones de HUF proporcional a los meses y el impuesto del 40 % sobre los ingresos que lo superen.",
+        "lead": "El impuesto fijo de Hungría para pequeños autónomos: una cuota mensual fija cubre el impuesto sobre la renta y las cotizaciones. Introduzca sus ingresos y los meses en KATA para ver lo que paga en 2026.",
+        "fields": {
+          "revenue": "Ingresos del año",
+          "months": "Meses en KATA"
+        },
+        "lines": {
+          "flat": "Cuota fija",
+          "cap": "Límite de ingresos para estos meses",
+          "special": "Impuesto sobre los ingresos por encima del límite",
+          "total": "Total del año"
+        },
+        "warnings": {
+          "overCap": "Ingresos por encima del límite: se debe un impuesto del 40 % sobre el exceso, a más tardar el 25 de febrero del año siguiente."
+        },
+        "how": [
+          "La cuota fija es de 50.000 HUF por cada mes iniciado en KATA. Los meses pasados por completo de baja por enfermedad, con prestaciones parentales o con la actividad suspendida no pagan cuota, si no hay ingresos en ellos.",
+          "El límite anual de ingresos es de 18 millones de HUF, o de 1,5 millones de HUF por cada mes en KATA si fue menos de un año completo. Los ingresos por encima tributan al 40 %.",
+          "Solo los autónomos a tiempo completo pueden usar KATA, y solo para ventas a particulares: un ingreso de una empresa u otro pagador pone fin a KATA desde el día anterior a recibirlo.",
+          "Nadie puede acogerse después del 30 de noviembre de 2026. A partir de 2027 lo sustituye una nueva ley, y quienes ya estén en KATA pueden seguir; consulte las nuevas normas antes de hacer planes para 2027."
+        ]
+      },
+      "ro-micro": {
+        "name": "Calculadora del impuesto de microempresas de Rumanía",
+        "title": "Calculadora impuesto de microempresas 2026 (Rumanía): 1 % de ingresos",
+        "description": "Calcule el impuesto rumano sobre los ingresos de las microempresas para 2026: un único tipo del 1 % de los ingresos, para empresas con ingresos de hasta 100.000 €.",
+        "lead": "En Rumanía, las microempresas tributan por sus ingresos en lugar de por su beneficio. Desde 2026 hay un único tipo del 1 %. Introduzca los ingresos del año para ver el impuesto.",
+        "fields": {
+          "revenue": "Ingresos del año"
+        },
+        "lines": {
+          "tax": "Impuesto de microempresas"
+        },
+        "how": [
+          "El impuesto es el 1 % de los ingresos imponibles del año y se paga trimestralmente.",
+          "Una empresa puede acogerse al régimen si sus ingresos del año anterior no superaron los 100.000 €, convertidos al tipo del BNR de final de ese año, y cumple las demás condiciones (al menos un empleado, participaciones de los socios en otras microempresas).",
+          "Si los ingresos superan los 100.000 € durante el año, la empresa pasa al impuesto sobre beneficios desde ese trimestre.",
+          "Los dividendos pagados a los socios tributan aparte y no forman parte de este cálculo."
+        ]
+      },
+      "at-basispauschalierung": {
+        "name": "Calculadora de gastos a tanto alzado de Austria",
+        "title": "Calculadora Basispauschalierung 2026 (Austria): gastos del 15 % o 6 %",
+        "description": "Calcule el beneficio con la Basispauschalierung austriaca para 2026: gastos a tanto alzado del 15 % (máx. 63.000 €) o del 6 % (máx. 25.200 €), los gastos que se deducen aparte y el límite de 420.000 €.",
+        "lead": "Austria permite a las pequeñas empresas deducir como gastos una parte fija de la facturación, en lugar de registrar cada gasto. Introduzca la facturación y la actividad para ver el beneficio que va a su declaración del impuesto sobre la renta de 2026.",
+        "fields": {
+          "revenue": "Facturación del año (sin IVA)",
+          "activity": "Actividad",
+          "goods": "Mercancías, materiales y salarios",
+          "social": "Seguridad social pagada (SVS)"
+        },
+        "options": {
+          "activity": {
+            "general": "La mayoría de negocios (15 %, como máximo 63.000 €)",
+            "reduced": "Consultoría, escritura, conferencias, enseñanza (6 %, como máximo 25.200 €)"
+          }
+        },
+        "lines": {
+          "flat": "Gastos a tanto alzado",
+          "profit": "Beneficio"
+        },
+        "warnings": {
+          "overLimit": "Facturación superior a 420.000 €: el tanto alzado no está disponible si esa fue la facturación del año anterior."
+        },
+        "how": [
+          "Los gastos a tanto alzado son el 15 % de la facturación, como máximo 63.000 €. Para consultoría, escritura, conferencias, trabajo científico, enseñanza y actividades similares, y para administradores que son socios, son el 6 %, como máximo 25.200 €.",
+          "Las compras de mercancías y materiales, los salarios y la seguridad social se deducen además del importe a tanto alzado; todos los demás gastos quedan cubiertos por él.",
+          "El tanto alzado está disponible si la facturación del año anterior no superó los 420.000 €. Si lo abandona, no puede volver durante cinco años.",
+          "Después, el beneficio tributa según la escala progresiva del impuesto sobre la renta; la deducción por beneficio y otras deducciones no se incluyen aquí."
+        ]
+      },
+      "gb-trading-allowance": {
+        "name": "Calculadora de trading allowance (Reino Unido)",
+        "title": "Trading allowance 2026/27 (Reino Unido): 1.000 £ o gastos reales",
+        "description": "Compruebe si la trading allowance británica de 1.000 £ o sus gastos reales dan el menor beneficio imponible, y si necesita siquiera declarar pequeños ingresos de actividad.",
+        "lead": "En el Reino Unido, las primeras 1.000 £ de ingresos de actividad al año están libres de impuestos. Por encima, se deducen o bien 1.000 £ o bien los gastos reales. Introduzca sus ingresos y gastos para ver qué opción es mejor.",
+        "fields": {
+          "revenue": "Ingresos brutos de actividad del año fiscal",
+          "expenses": "Gastos deducibles"
+        },
+        "lines": {
+          "withAllowance": "Beneficio con la deducción de 1.000 £",
+          "withExpenses": "Beneficio con gastos reales",
+          "best": "Menor beneficio imponible"
+        },
+        "warnings": {
+          "noReport": "Ingresos de 1.000 £ o menos: no tiene que comunicarlo a HMRC ni presentar una declaración por ellos.",
+          "useAllowance": "La trading allowance da el menor beneficio.",
+          "useExpenses": "Sus gastos reales dan el menor beneficio."
+        },
+        "how": [
+          "Hasta 1.000 £ de ingresos brutos de actividad por año fiscal (del 6 de abril al 5 de abril) no hay que declararlos y no tributan.",
+          "Por encima de 1.000 £ se registra en Self Assessment y elige: deducir la cantidad de 1.000 £ o sus gastos deducibles reales, no ambos.",
+          "Si los gastos superan los ingresos, usar los gastos reales puede dar una pérdida compensable; la deducción fija no.",
+          "La deducción no se puede usar para ingresos de su propia sociedad o partnership, ni de su empleador o del de su cónyuge. El Income Tax y la National Insurance sobre el beneficio no se calculan aquí."
+        ]
+      }
+    }
   }
 }

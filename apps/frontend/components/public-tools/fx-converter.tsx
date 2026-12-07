@@ -7,28 +7,29 @@ import { AmountField, parseAmount, ResultRow, SelectField, toolCard } from '@/co
 import { cn } from '@/lib/utils';
 
 /**
- * Converter over the ČNB list the page fetched on the server (CZK per 1 unit).
- * Any pair works: koruna is one more currency at rate 1, and a pair without
- * koruna goes through it (cross rate), which is how ČNB rates are meant to
- * be combined.
+ * Converter over the rate list the page fetched on the server (`base` per
+ * 1 unit; ČNB and CZK by default). Any pair works: the base currency is one
+ * more currency at rate 1, and a pair without it goes through it (cross
+ * rate), which is how a central bank's list is meant to be combined.
+ * `crossNote` names the list for other banks than ČNB.
  */
-export function FxConverter({ rates }: { rates: [string, number][] }) {
+export function FxConverter({ rates, base = 'CZK', crossNote }: { rates: [string, number][]; base?: string; crossNote?: string }) {
   const t = useTranslations('tools.calculators.items.fx');
   const tc = useTranslations('tools.common');
   const locale = useLocale();
-  const perCzk = new Map<string, number>([['CZK', 1], ...rates]);
-  const codes = ['CZK', ...rates.map(([code]) => code).filter((c) => c !== 'CZK')];
-  const [from, setFrom] = useState(codes.includes('EUR') ? 'EUR' : (codes[1] ?? 'CZK'));
-  const [to, setTo] = useState('CZK');
+  const perBase = new Map<string, number>([[base, 1], ...rates]);
+  const codes = [base, ...rates.map(([code]) => code).filter((c) => c !== base)];
+  const [from, setFrom] = useState(base !== 'EUR' && codes.includes('EUR') ? 'EUR' : codes.includes('USD') ? 'USD' : (codes[1] ?? base));
+  const [to, setTo] = useState(base);
   const [amount, setAmount] = useState('1 000');
-  const fromRate = perCzk.get(from) ?? 0;
-  const toRate = perCzk.get(to) ?? 0;
+  const fromRate = perBase.get(from) ?? 0;
+  const toRate = perBase.get(to) ?? 0;
   const rate = toRate ? fromRate / toRate : 0;
   const value = parseAmount(amount);
   const result = value * rate;
   const number = (n: number, digits: number) => new Intl.NumberFormat(locale, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n);
   const options = codes.map((c) => ({ value: c, label: c }));
-  const crossed = from !== 'CZK' && to !== 'CZK' && from !== to;
+  const crossed = from !== base && to !== base && from !== to;
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_1fr]">
@@ -57,7 +58,7 @@ export function FxConverter({ rates }: { rates: [string, number][] }) {
           <ResultRow label={`${number(value, 2)} ${from}`} value={`${number(result, 2)} ${to}`} strong />
         </dl>
         <p className="mt-3 text-xs text-muted-foreground">{t('rate', { from, to, rate: number(rate, rate < 0.1 ? 6 : 4) })}</p>
-        {crossed && <p className="mt-1 text-xs text-muted-foreground">{t('crossRate', { from, to })}</p>}
+        {crossed && <p className="mt-1 text-xs text-muted-foreground">{crossNote ?? t('crossRate', { from, to })}</p>}
       </section>
     </div>
   );

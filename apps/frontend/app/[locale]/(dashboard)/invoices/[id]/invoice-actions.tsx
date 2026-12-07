@@ -11,6 +11,7 @@ import {
   ExternalLink,
   FileCode2,
   FilePlus2,
+  Network,
   FileText,
   Pencil,
   Repeat2,
@@ -35,6 +36,7 @@ import { DocumentError, renderSealedIsdoc, renderSealedPdf, renderSealedUbl, sav
 import { CONVERSIONS, type DocumentType, type InvoiceStatus } from '@/lib/invoice-ui';
 import { cn } from '@/lib/utils';
 import { NationalEInvoiceItems } from './national-einvoice-items';
+import type { PeppolState } from './peppol-types';
 import type { SealedDocument } from '@/lib/vault/content';
 import {
   cancelInvoice,
@@ -42,14 +44,16 @@ import {
   issueInvoice,
   markInvoicePaid,
   markInvoiceUnpaid,
+  registerPeppol,
   rotateInvoiceLink,
   saveInvoiceAsTemplate,
   sendInvoice,
   sendReminder,
+  sendViaPeppol,
   type ActionResult
 } from '../actions';
 
-type Dialog = null | 'issue' | 'paid' | 'cancel' | 'delete' | 'template' | 'send' | 'remind' | 'edit' | 'rotate' | 'ksef';
+type Dialog = null | 'issue' | 'paid' | 'cancel' | 'delete' | 'template' | 'send' | 'remind' | 'edit' | 'rotate' | 'ksef' | 'peppol';
 
 /** TNumerKSeF of the FA(3) schema; the backend checks the same pattern. */
 const KSEF_NUMBER =
@@ -85,7 +89,9 @@ export function InvoiceActions({
   isdoc: isdocOffered = true,
   ksef: ksefOffered = false,
   xrechnung = false,
-  taxCountry = null
+  hybridPdf = null,
+  taxCountry = null,
+  peppol = null
 }: {
   id: string;
   documentType: DocumentType;
@@ -121,8 +127,12 @@ export function InvoiceActions({
   ksef?: boolean;
   /** A company taxed in Germany also gets the XRechnung variant of the UBL. */
   xrechnung?: boolean;
+  /** ZUGFeRD (DE) or Factur-X (FR): the PDF with the e-invoice XML inside, where the company's pack lists it. */
+  hybridPdf?: 'zugferd' | 'facturx' | null;
   /** The company's tax country: IT and RO get their national e-invoice file too. */
   taxCountry?: string | null;
+  /** Set when this deployment has a Peppol provider and the company's country can send. */
+  peppol?: PeppolState | null;
 }) {
   const t = useTranslations('doc');
   const tVault = useTranslations('vault.actions');
@@ -185,6 +195,11 @@ export function InvoiceActions({
   const canIssue = useCanDo('invoices.issue') && canWriteArea;
   const canSend = useCanDo('invoices.send') && canWriteArea;
   const canCancel = useCanDo('invoices.cancel') && canWriteArea;
+  const canRegisterPeppol = useCanDo('settings.integrations');
+  // A live or delivered transmission is final; a rejected or failed one may be sent again.
+  const peppolLive = !!peppol?.current && !['rejected', 'failed'].includes(peppol.current.status);
+  const peppolStatusText = (status: string) => (t.has(`peppolSend.status.${status}`) ? t(`peppolSend.status.${status}`) : status);
+  const peppolReasonText = (reason: string) => (t.has(`peppolSend.reason.${reason}`) ? t(`peppolSend.reason.${reason}`) : reason);
   const canEdit = canWriteArea && canCreate;
   const isDraft = status === 'draft' || status === 'pending_review';
   const menuItem = 'flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-semibold hover:bg-secondary disabled:opacity-60';
@@ -420,8 +435,20 @@ export function InvoiceActions({
                     XRechnung
                   </a>
                 )}
+                {hybridPdf && (documentType === 'invoice' || documentType === 'credit_note') && (
+                  <a href={`/api/files/invoices/${id}/zugferd`} title={t('actions.hybridPdfHint')} className={menuItem}>
+                    <FileCode2 className="h-4 w-4" />
+                    {hybridPdf === 'zugferd' ? 'ZUGFeRD PDF' : 'Factur-X PDF'}
+                  </a>
+                )}
                 {(documentType === 'invoice' || documentType === 'credit_note') && (
                   <NationalEInvoiceItems id={id} taxCountry={taxCountry} className={menuItem} />
+                )}
+                {peppol && canSend && status !== 'cancelled' && (
+                  <button type="button" className={menuItem} disabled={pending} onClick={() => setDialog('peppol')}>
+                    <Network className="h-4 w-4" />
+                    {peppol.current ? `${t('peppolSend.action')} · ${peppolStatusText(peppol.current.status)}` : t('peppolSend.action')}
+                  </button>
                 )}
               </>
             )}
@@ -859,6 +886,71 @@ export function InvoiceActions({
         </label>
         {ksefInvalid && <p className="mt-2 text-sm text-destructive">{t('confirm.ksefNumberInvalid')}</p>}
       </Modal>
+
+      {peppol && (
+        <Modal
+          open={dialog === 'peppol'}
+          onClose={() => setDialog(null)}
+          title={t('peppolSend.title')}
+          footer={
+            <>
+              <button type="button" className={buttonClass.secondary} onClick={() => setDialog(null)}>
+                {t('confirm.back')}
+              </button>
+              {peppol.registration === 'registered' ? (
+                <button
+                  type="button"
+                  className={buttonClass.primary}
+                  disabled={pending || peppolLive}
+                  onClick={() => act(() => sendViaPeppol(id), (data) => t('peppolSend.done', { status: data.current ? peppolStatusText(data.current.status) : '' }))}
+                >
+                  <Network className="h-4 w-4" />
+                  {t('peppolSend.send')}
+                </button>
+              ) : (
+                canRegisterPeppol &&
+                peppol.participantId && (
+                  <button
+                    type="button"
+                    className={buttonClass.primary}
+                    disabled={pending}
+                    onClick={() => act(() => registerPeppol(), (data) => (data.participant.status === 'registered' ? t('peppolSend.registered') : t('peppolSend.registerPending')))}
+                  >
+                    {peppol.registration === 'pending' ? t('peppolSend.registerAgain') : t('peppolSend.register')}
+                  </button>
+                )
+              )}
+            </>
+          }
+        >
+          <div className="space-y-3 text-sm">
+            {peppol.current && (
+              <p>
+                <span className="font-semibold">{t('peppolSend.statusLabel')}: </span>
+                {peppolStatusText(peppol.current.status)}
+                {peppol.current.statusReason && <span className="text-muted-foreground"> ({peppolReasonText(peppol.current.statusReason)})</span>}
+                <span className="block text-xs text-muted-foreground">{t('peppolSend.receiver', { id: peppol.current.receiverParticipantId })}</span>
+              </p>
+            )}
+            {peppol.registration === 'registered' ? (
+              <p className="text-muted-foreground">{peppolLive ? t('peppolSend.alreadySent') : t('peppolSend.body')}</p>
+            ) : !peppol.participantId ? (
+              <p className="text-muted-foreground">{t('peppolSend.idMissing')}</p>
+            ) : (
+              <>
+                <p className="text-muted-foreground">{t('peppolSend.notRegistered', { id: peppol.participantId })}</p>
+                {peppol.registration === 'pending' && peppol.actionUrl && (
+                  <a href={peppol.actionUrl} target="_blank" rel="noreferrer noopener" className="inline-flex items-center gap-1 font-semibold text-primary hover:underline">
+                    <ExternalLink className="h-4 w-4" />
+                    {t('peppolSend.verify')}
+                  </a>
+                )}
+                {!canRegisterPeppol && <p className="text-muted-foreground">{t('peppolSend.askOwner')}</p>}
+              </>
+            )}
+          </div>
+        </Modal>
+      )}
     </>
   );
 }

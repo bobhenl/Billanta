@@ -75,6 +75,18 @@ const ARTEFACTS = {
     url: 'https://www.fatturapa.gov.it/export/documenti/fatturapa/v1.5/Schema_VFPR12_v1.2.4.xsd',
     sha256: '0b238434b0ad24c4cfc543afd6d1adcabc5978cdeab0b4235b0bc72f748e7b31'
   },
+  // CEN EN 16931 CII rules (EUPL 1.2), with the official precompiled XSLT inside.
+  cenCii: {
+    file: 'en16931-cii-1.3.17.zip',
+    url: 'https://github.com/ConnectingEurope/eInvoicing-EN16931/releases/download/validation-1.3.17/en16931-cii-1.3.17.zip',
+    sha256: 'e5f3235824b6b38454b1d54cf3f14e01efb5b33971fbefc4e64997d0ef619e89'
+  },
+  // KoSIT XRechnung 3.0.2 rules (Apache 2.0), UBL and CII, precompiled XSLT inside.
+  kosit: {
+    file: 'xrechnung-3.0.2-schematron-2.6.0.zip',
+    url: 'https://github.com/itplr-kosit/xrechnung-schematron/releases/download/v2.6.0/xrechnung-3.0.2-schematron-2.6.0.zip',
+    sha256: 'ca5e07afd04e72cd283d581590ffff3a15f4aac9d2f40c993345d78e67ea22b4'
+  },
   // Imported by both FatturaPA schemas for the optional signature.
   xmldsig: {
     file: 'xmldsig-core-schema.xsd',
@@ -138,6 +150,33 @@ export async function prepareValidator(cacheDir: string): Promise<Validator> {
     xslt[set] = out;
   }
   return { classpath, ublZip: ublZip!, xslt };
+}
+
+export interface CiiValidator {
+  classpath: string[];
+  /** `jar:` URLs of the official precompiled XSLT: CEN EN 16931 CII and KoSIT XRechnung CII. */
+  xslt: { cen: string; xrechnung: string };
+}
+
+/** The CII rule sets, read by Saxon straight out of the pinned release zips. */
+export async function prepareCiiValidator(cacheDir: string): Promise<CiiValidator> {
+  mkdirSync(cacheDir, { recursive: true });
+  const [saxon, xmlresolver, cen, kosit] = await Promise.all(
+    [ARTEFACTS.saxon, ARTEFACTS.xmlresolver, ARTEFACTS.cenCii, ARTEFACTS.kosit].map((a) => fetchVerified(cacheDir, a))
+  );
+  return {
+    classpath: [saxon!, xmlresolver!],
+    xslt: {
+      cen: `jar:${pathToFileURL(cen!).href}!/xslt/EN16931-CII-validation.xslt`,
+      xrechnung: `jar:${pathToFileURL(kosit!).href}!/schematron/cii/XRechnung-CII-validation.xsl`
+    }
+  };
+}
+
+/** Runs one CII rule set over every XML file in `inputDir`, one SVRL report per file in `outputDir`. */
+export function validateCiiDirectory(validator: CiiValidator, set: 'cen' | 'xrechnung', inputDir: string, outputDir: string): void {
+  mkdirSync(outputDir, { recursive: true });
+  runJava(validator.classpath, ['net.sf.saxon.Transform', `-s:${inputDir}`, `-xsl:${validator.xslt[set]}`, `-o:${outputDir}`]);
 }
 
 /** Runs one rule set over every XML file in `inputDir`, writing one SVRL report per file to `outputDir`. */

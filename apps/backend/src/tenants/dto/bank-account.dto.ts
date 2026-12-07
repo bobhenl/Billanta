@@ -1,7 +1,11 @@
 import { createZodDto } from "nestjs-zod";
 import { z } from "zod";
+import { isSwissQrAccount } from "@faktur/cz-compliance";
 
 const blank = z.literal("").transform(() => null);
+
+/** A CH/LI IBAN ends up on the Swiss QR-bill, which takes only 21 characters with valid check digits. */
+export const swissIbanOk = (iban: string) => !/^(CH|LI)/.test(iban) || isSwissQrAccount(iban);
 
 export const bankAccountSchema = z
   .object({
@@ -21,7 +25,7 @@ export const bankAccountSchema = z
     iban: z
       .string()
       .transform((v) => v.replace(/\s+/g, "").toUpperCase())
-      .pipe(z.string().regex(/^([A-Z]{2}\d{2}[A-Z0-9]{10,30})?$/))
+      .pipe(z.string().regex(/^([A-Z]{2}\d{2}[A-Z0-9]{10,30})?$/).refine(swissIbanOk, "iban_invalid"))
       .transform((v) => v || null)
       .nullish(),
     swift: z

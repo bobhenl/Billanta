@@ -116,7 +116,7 @@
       },
       "qr": {
         "title": "QR platba na každej faktúre",
-        "description": "QR kód podľa štandardu Českej bankovej asociácie, odberateľ ho len naskenuje a zaplatí."
+        "description": "QR kód PAY by square (pri českom účte QR Platba), odberateľ ho len naskenuje a zaplatí."
       },
       "bankSync": {
         "title": "Platby z banky a PayPalu sa spárujú samy",
@@ -127,8 +127,8 @@
         "description": "Po splatnosti odíde odberateľovi upomienka s odkazom na faktúru a QR platbou."
       },
       "vat": {
-        "title": "Priznanie k DPH",
-        "description": "XML podklady k DPH z vašich faktúr a výdavkov pre portál finančnej správy."
+        "title": "Priznanie k DPH z vašich faktúr",
+        "description": "Slovenské a české firmy dostanú XML priznanie k DPH a kontrolný výkaz pripravené na podanie. Vo Veľkej Británii, Írsku, Austrálii, na Novom Zélande, v Kanade a Singapure uvidíte sumu pre každé pole priznania."
       },
       "expenses": {
         "title": "Bločky z fotky",
@@ -279,6 +279,10 @@
         "slovakia": {
           "q": "Funguje Billanta aj na Slovensku?",
           "a": "Áno. Aplikácia je aj v slovenčine, odberateľa načíta zo slovenského registra RPO, na faktúry dáva QR kód PAY by square a tarif platíte v eurách. V tarife Plus pripraví daňové priznanie k DPH, kontrolný a súhrnný výkaz pre eDane. Súbor e-faktúry UBL (Peppol BIS 3.0) vytvorí už teraz, odosielanie cez sieť Peppol pre povinnú e-fakturáciu od roku 2027 pripravujeme."
+        },
+        "countries": {
+          "q": "Môžem Billantu používať aj mimo Slovenska a Česka?",
+          "a": "Áno. Zaregistrovať sa môžu aj firmy z Rakúska, Cypru, Dánska, Estónska, Fínska, Nemecka, Írska, Lotyšska, Litvy, Luxemburska, Malty, Holandska, Švédska, Veľkej Británie, USA, Kanady, Austrálie, Nového Zélandu, Singapuru a Hongkongu. Faktúry majú daňové čísla, sadzby DPH a jazyk danej krajiny (alebo angličtinu) a v aplikácii je daňový kalendár tej krajiny. Opakované faktúry, upomienky, párovanie platieb z banky, klientsky portál aj API fungujú všade rovnako. Nemecké firmy si stiahnu súbor XRechnung, vo Veľkej Británii, Írsku, Austrálii, na Novom Zélande, v Kanade a Singapure uvidíte čísla pre svoje priznanie. ISDOC, slovenské a české daňové formuláre a exporty do Pohody a Money S3 sú len pre slovenské a české firmy."
         },
         "isdoc": {
           "q": "Čo je ISDOC a prečo ho potrebujem?",
@@ -1383,7 +1387,11 @@
       "vatId": "IČ DPH (VAT ID)",
       "taxIdInvalid": "Toto číslo nezodpovedá formátu krajiny odberateľa.",
       "branch": "Sídlo alebo pobočka",
-      "branchHint": "Thajský platiteľ DPH uvádza na daňovom doklade sídlo (00000 alebo „สำนักงานใหญ่“) alebo päťmiestne číslo pobočky z osvedčenia o registrácii."
+      "branchHint": "Thajský platiteľ DPH uvádza na daňovom doklade sídlo (00000 alebo „สำนักงานใหญ่“) alebo päťmiestne číslo pobočky z osvedčenia o registrácii.",
+      "peppolId": "Peppol ID odberateľa",
+      "peppolHint": "Elektronická adresa v sieti Peppol, napr. 0208:0403199702 pre belgickú firmu alebo 0192:974760673 pre nórsku. Vyplňte, len keď sa líši od adresy odvodenej z IČO alebo DIČ.",
+      "peppolFormat": "Peppol ID má tvar schéma:číslo, napr. 0208:0403199702.",
+      "peppolChecksum": "Číslo v Peppol ID nesedí na kontrolnú číslicu."
     },
     "detail": {
       "title": "Detail kontaktu",
@@ -2173,6 +2181,7 @@
       "countryHint": "Dvojpísmenový kód krajiny: SK, CZ, DE…",
       "registryNoteHint": "Firmy zapísané v obchodnom registri ho musia uvádzať na faktúrach. SZČO môže nechať prázdne.",
       "ibanHint": "Stačí vyplniť číslo účtu a kód banky – IBAN treba hlavne pre platby zo zahraničia.",
+      "ibanHintSwissQr": "Faktúry v CHF a EUR dostanú švajčiarsku QR faktúru s týmto IBAN. Ak zadáte QR-IBAN, každá faktúra dostane QR referenciu, inak referenciu RF z čísla faktúry.",
       "defaultDueDaysHint": "Koľko dní po vystavení je nová faktúra splatná. Bežne 14.",
       "defaultsMoved": "Predvolené hodnoty faktúr nájdete v",
       "defaultsLink": "Nastavenia › Faktúry",
@@ -2700,7 +2709,8 @@
         "modes": {
           "cnb_daily": "Denný kurz ČNB",
           "none": "Prepočet na {home} netlačiť",
-          "ecb_daily": "Denný kurz ECB"
+          "ecb_daily": "Denný kurz ECB",
+          "official": "Oficiálny kurz {bank}"
         },
         "cnbDailyHint": "Kurz ČNB platný ku dňu uskutočnenia zdaniteľného plnenia (DUZP), ako to pre DPH vyžaduje § 38 českého zákona o DPH. Keď ČNB v ten deň kurz nevyhlásila, použije sa posledný predchádzajúci. Doklad s DPH má vždy tento kurz.",
         "noneHint": "Na doklade nebude prepočet na koruny. Kurz ČNB sa aj tak uloží pre vaše prehľady.",
@@ -2737,7 +2747,10 @@
         "hintPack": "Ako sa suma v cudzej mene prepočíta na {home}. Kurz sa uloží k dokladu pri vystavení a potom sa už nemení.",
         "ecbDailyHintPack": "Referenčný kurz ECB daného dňa (pri menách mimo eura krížový kurz). Ak vaša krajina predpisuje iný kurz, napríklad centrálnej banky, zadajte ho do dokladu ručne.",
         "nonePayerPack": "Platiteľ DPH musí uviesť daň na faktúre v {home} (čl. 230 smernice o DPH), preto táto voľba nie je k dispozícii. Faktúry sa vystavujú s kurzom ECB.",
-        "noneHintPack": "Doklad nebude ukazovať prepočet na {home}. Kurz ECB sa aj tak uloží pre vaše prehľady."
+        "noneHintPack": "Doklad nebude ukazovať prepočet na {home}. Kurz ECB sa aj tak uloží pre vaše prehľady.",
+        "officialHintPack": "Kurz, ktorý vyhlasuje {bank}, k dátumu dodania podľa pravidiel vašej krajiny. Ak {bank} pre danú menu alebo deň kurz nemá, použije sa krížový kurz ECB a doklad to tak aj uvedie.",
+        "nonePayerOfficial": "Platiteľ DPH musí uviesť daň na faktúre v {home} (čl. 230 smernice o DPH), preto táto voľba nie je k dispozícii. Faktúry sa vystavujú s kurzom {bank}.",
+        "noneHintOfficial": "Doklad nebude ukazovať prepočet na {home}. Kurz {bank} sa aj tak uloží pre vaše prehľady."
       },
       "groups": {
         "items": "Položky",
@@ -4338,14 +4351,15 @@
       "no_ico": "Najprv v nastaveniach firmy vyplňte IČO.",
       "business_ico_required": "Platené tarify a doplnky predávame len firmám a podnikateľom. Najprv v nastaveniach firmy vyplňte platné IČO.",
       "business_vat_id_required": "Najprv v nastaveniach firmy vyplňte európske IČ DPH (VAT ID).",
-      "business_country_unsupported": "Platené tarify a doplnky zatiaľ predávame len firmám z EÚ.",
+      "business_country_unsupported": "Firmám z tejto krajiny zatiaľ platené tarify a doplnky nepredávame.",
       "business_vat_id_invalid": "Európsky register VIES toto IČ DPH nepozná. Skontrolujte ho v nastaveniach firmy.",
       "business_vat_check_unavailable": "IČ DPH teraz nevieme overiť v registri VIES. Skúste to, prosím, o chvíľu.",
       "pack_not_on_plan": "Tento balík váš tarif neponúka.",
       "addon_not_on_plan": "Tento doplnok váš tarif neponúka.",
       "addon_unchanged": "Predplatné už tento počet má.",
       "addon_needs_active_subscription": "Ďalšie kusy doplnku sa dajú pridať až po skončení skúšobnej doby, keď predplatné beží a platí sa.",
-      "addon_payment_failed": "Platba kartou neprešla, doplnok sme nepridali. Skontrolujte kartu na portáli predplatného."
+      "addon_payment_failed": "Platba kartou neprešla, doplnok sme nepridali. Skontrolujte kartu na portáli predplatného.",
+      "business_tax_id_required": "Najprv v nastaveniach firmy vyplňte platné registračné číslo firmy alebo daňové číslo (VAT, GST) vašej krajiny."
     },
     "portalHint": "V portáli Stripe zmeníte kartu alebo fakturačné údaje a stiahnete faktúry.",
     "sub": {
@@ -4389,8 +4403,9 @@
     "buyer": {
       "business_ico_required": "Platené tarify a doplnky predávame firmám a podnikateľom. Najprv v nastaveniach firmy vyplňte platné IČO.",
       "business_vat_id_required": "Platené tarify a doplnky predávame firmám a podnikateľom. Najprv v nastaveniach firmy vyplňte európske IČ DPH (VAT ID).",
-      "business_country_unsupported": "Platené tarify a doplnky zatiaľ predávame len firmám z EÚ.",
-      "link": "Otvoriť nastavenia firmy"
+      "business_country_unsupported": "Firmám z tejto krajiny zatiaľ platené tarify a doplnky nepredávame.",
+      "link": "Otvoriť nastavenia firmy",
+      "business_tax_id_required": "Platené tarify a doplnky predávame firmám a podnikateľom. Najprv v nastaveniach firmy vyplňte platné registračné číslo firmy alebo daňové číslo (VAT, GST) vašej krajiny."
     },
     "addons": {
       "title": "Balíky a doplnky",
@@ -4966,11 +4981,11 @@
   },
   "about": {
     "title": "O Billante",
-    "lead": "Billanta je fakturačný nástroj postavený na otvorených štandardoch, ktoré na Slovensku aj v Česku už fungujú – nie vedľa nich.",
+    "lead": "Billanta je online fakturácia pre živnostníkov a malé firmy. Vznikla na Slovensku a v Česku na otvorených štandardoch, na ktorých tu fakturácia už funguje, a dnes ju môžu používať aj firmy z ďalších 20 krajín.",
     "whatTitle": "Čo Billanta robí",
-    "whatBody": "Billanta vystavuje faktúry vo formáte ISDOC, načíta údaje o odberateľovi z registra a stráži číselné rady aj sadzby DPH. Faktúru môžete aj nadiktovať cez Telegram alebo WhatsApp: z hlasovky vznikne návrh a vystavená je až vtedy, keď ju potvrdíte.",
+    "whatBody": "Billanta vystavuje faktúry so sadzbami DPH a daňovými číslami vašej krajiny, stráži číselné rady, páruje platby z banky a pošle upomienku odberateľom, ktorí neplatia. Faktúru môžete aj nadiktovať cez Telegram alebo WhatsApp: z hlasovky vznikne návrh a vystavená je až vtedy, keď ju potvrdíte. Slovenské a české firmy majú navyše export do ISDOC a údaje z registrov RPO a ARES.",
     "whoTitle": "Pre koho je Billanta",
-    "whoBody": "Staviame ju pre SZČO a malé firmy na Slovensku a v Česku, ktoré si fakturujú samy medzi stretnutiami, nie pre účtovné oddelenie s vlastným IT.",
+    "whoBody": "Staviame ju pre živnostníkov a malé firmy, ktoré si fakturujú samy medzi stretnutiami, nie pre účtovné oddelenie s vlastným IT.",
     "whyTitle": "Prečo sme to postavili",
     "whyBody": "Fakturácia nám vždy zabrala viac času, než by mala: hľadanie IČO v ARES, ručné stráženie číselného radu, notebook kvôli jednej položke. Chceli sme nástroj, ktorý to urobí za nás a nám nechá len kontrolu, či je faktúra v poriadku.",
     "seoTitle": "O Billante – fakturácia nad ISDOC, ARES a QR"
@@ -5103,58 +5118,59 @@
         "name": "Zadarmo",
         "tagline": "Na vyskúšanie a občasné faktúry",
         "cta": "Začať zadarmo",
-        "features": [
-          "10 dokladov mesačne v cene",
-          "1 používateľ + účtovník",
-          "ISDOC, QR platba, registre a VIES",
-          "5 AI kreditov mesačne",
-          "Sledovanie limitu DPH a daňový kalendár",
-          "Evidencia času a zálohy dát"
-        ]
+        "features": {
+          "docs": "10 dokladov mesačne v cene",
+          "users": "1 používateľ + účtovník",
+          "isdoc": "ISDOC, QR platba, registre a VIES",
+          "ai": "5 AI kreditov mesačne",
+          "czTax": "Sledovanie limitu DPH a daňový kalendár",
+          "timeBackups": "Evidencia času a zálohy dát",
+          "csv": "Export faktúr a výdavkov do CSV"
+        }
       },
       "start": {
         "name": "Start",
         "tagline": "Pre živnostníkov, ktorí fakturujú pravidelne",
         "cta": "Vybrať Start",
-        "features": [
-          "Neobmedzene dokladov",
-          "Párovanie platieb z banky a PayPalu",
-          "Automatické upomienky",
-          "Opakované faktúry a klientský portál",
-          "Podklady k dani z príjmov",
-          "Export pre Pohodu a Money S3",
-          "API a webhooky (1 000 požiadaviek)",
-          "30 AI kreditov mesačne",
-          "Prístup pre účtovníka zdarma",
-          "Faktúry bez pätičky Billanty"
-        ]
+        "features": {
+          "unlimited": "Neobmedzene dokladov",
+          "bankPaypal": "Párovanie platieb z banky a PayPalu",
+          "reminders": "Automatické upomienky",
+          "recurringPortal": "Opakované faktúry a klientský portál",
+          "incomeTax": "Podklady k dani z príjmov",
+          "pohoda": "Export pre Pohodu a Money S3",
+          "api1k": "API a webhooky (1 000 požiadaviek)",
+          "ai30": "30 AI kreditov mesačne",
+          "accountantFree": "Prístup pre účtovníka zdarma",
+          "noFooter": "Faktúry bez pätičky Billanty"
+        }
       },
       "plus": {
         "name": "Plus",
         "tagline": "AI urobí väčšinu práce za vás",
         "cta": "Vybrať Plus",
-        "features": [
-          "Všetko zo Startu",
-          "150 AI kreditov mesačne",
-          "Priznanie k DPH, kontrolný a súhrnný výkaz za SK aj CZ",
-          "Platby kartou na faktúre",
-          "3 používatelia + účtovník",
-          "API a webhooky (10 000 požiadaviek)",
-          "Prednostná podpora"
-        ]
+        "features": {
+          "allStart": "Všetko zo Startu",
+          "ai150": "150 AI kreditov mesačne",
+          "vatFilings": "Priznanie k DPH, kontrolný a súhrnný výkaz za SK aj CZ",
+          "cards": "Platby kartou na faktúre",
+          "users3": "3 používatelia + účtovník",
+          "api10k": "API a webhooky (10 000 požiadaviek)",
+          "priority": "Prednostná podpora"
+        }
       },
       "business": {
         "name": "Firma",
         "tagline": "Pre tímy a viac firiem",
         "cta": "Vybrať Firmu",
-        "features": [
-          "Všetko z Plus",
-          "Rozdelenie čistého príjmu až medzi 10 spoločníkov",
-          "10 používateľov s rolami",
-          "500 AI kreditov mesačne",
-          "API a webhooky (50 000 požiadaviek)",
-          "Prednostná podpora"
-        ]
+        "features": {
+          "allPlus": "Všetko z Plus",
+          "netIncome": "Rozdelenie čistého príjmu až medzi 10 spoločníkov",
+          "users10": "10 používateľov s rolami",
+          "ai500": "500 AI kreditov mesačne",
+          "api50k": "API a webhooky (50 000 požiadaviek)",
+          "priority": "Prednostná podpora"
+        }
       }
     },
     "limitsNote": "Na tarife Zadarmo vystavíte 10 dokladov mesačne, dobropisy sa nerátajú. Export pre Pohodu alebo Money S3 si vyskúšate raz mesačne a súbory pre DPH raz za celý čas.",
@@ -5176,7 +5192,7 @@
         "types": "Faktúry, zálohové faktúry, dobropisy a ponuky",
         "isdoc": "ISDOC, QR platba, registre a VIES",
         "currencies": "Cudzie meny s kurzom",
-        "languages": "Doklady slovensky, česky a anglicky",
+        "languages": "Doklady v {count} jazykoch",
         "recurring": "Opakované faktúry",
         "reminders": "Upomienky po splatnosti",
         "bank": "Párovanie platieb z banky",
@@ -5202,7 +5218,10 @@
         "stripe": "Synchronizácia platieb zo Stripe",
         "vatFilingsSk": "Priznanie k DPH, kontrolný a súhrnný výkaz (SK)",
         "netIncome": "Čistý príjem: spoločníci vo výpočte",
-        "webhooks": "Webhooky"
+        "webhooks": "Webhooky",
+        "packCalendar": "Daňový kalendár – {country}",
+        "returnSummary": "Súhrn pre priznanie {form}",
+        "csvExport": "Export faktúr a výdavkov do CSV"
       },
       "cell": {
         "docsFree": "10",
@@ -5245,7 +5264,8 @@
       "items": [
         {
           "q": "Je Billanta zadarmo?",
-          "a": "Áno. Tarif Zadarmo nemá časové obmedzenie a nepotrebuje platobnú kartu. Zahŕňa 10 dokladov mesačne. Keď ich potrebujete viac, Start má doklady bez obmedzenia. ISDOC, QR platba a vyhľadanie firiem v registroch sú vo všetkých tarifoch."
+          "a": "Áno. Tarif Zadarmo nemá časové obmedzenie a nepotrebuje platobnú kartu. Zahŕňa 10 dokladov mesačne. Keď ich potrebujete viac, Start má doklady bez obmedzenia. ISDOC, QR platba a vyhľadanie firiem v registroch sú vo všetkých tarifoch.",
+          "aOther": "Áno. Tarif Zadarmo nemá časové obmedzenie a nepotrebuje platobnú kartu. Zahŕňa 10 dokladov mesačne. Keď ich potrebujete viac, Start má doklady bez obmedzenia."
         },
         {
           "q": "Sú ceny vrátane DPH?",
@@ -5277,7 +5297,8 @@
         },
         {
           "q": "Môžem pridať používateľov alebo firmy bez vyššieho tarifu?",
-          "a": "Áno. Na tarifoch Plus a Firma si prikúpite používateľa za {extraUser} mesačne, na platených tarifoch spoločníka do rozdelenia čistého príjmu za {extraPartner} a na každom tarife 10 ďalších firiem za {companySlots} mesačne. Doplnok kedykoľvek zrušíte."
+          "a": "Áno. Na tarifoch Plus a Firma si prikúpite používateľa za {extraUser} mesačne, na platených tarifoch spoločníka do rozdelenia čistého príjmu za {extraPartner} a na každom tarife 10 ďalších firiem za {companySlots} mesačne. Doplnok kedykoľvek zrušíte.",
+          "aOther": "Áno. Na tarifoch Plus a Firma si prikúpite používateľa za {extraUser} mesačne a na každom tarife 10 ďalších firiem za {companySlots} mesačne. Doplnok kedykoľvek zrušíte."
         }
       ]
     },
@@ -5330,8 +5351,24 @@
           "name": "10 firiem navyše",
           "body": "Ako vlastník založíte o 10 firiem viac."
         }
-      }
-    }
+      },
+      "currencyNote": "Balíčky a doplnky majú ceny len v eurách a korunách, k tarifu platenému v {currency} sa zatiaľ pridať nedajú."
+    },
+    "standards": {
+      "ubl": "e-faktúra UBL",
+      "xrechnung": "XRechnung",
+      "ksef": "súbor pre KSeF",
+      "epcQr": "QR platba EPC",
+      "vies": "overenie IČ DPH vo VIES"
+    },
+    "packTax": {
+      "calendar": "Daňový kalendár – {country}",
+      "calendarReturn": "Daňový kalendár a súhrn pre {form} – {country}",
+      "return": "Súhrn pre priznanie {form}"
+    },
+    "limitsNotePack": "Zadarmo pokryje 10 dokladov mesačne, dobropisy sa nepočítajú.",
+    "notOnSale": "Firmám z tejto krajiny zatiaľ platené tarify nepredávame. Zadarmo funguje všade a bez časového obmedzenia.",
+    "countryLabel": "Krajina vašej firmy"
   },
   "cookies": {
     "banner": {
@@ -5861,7 +5898,8 @@
       "markPaidShort": "Uhradené",
       "viewPdf": "Otvoriť PDF",
       "previewPdf": "Náhľad PDF (koncept, bez čísla a QR platby)",
-      "ksefHint": "Súbor faktúry v štruktúre FA(3). Nahráte ho sami v aplikácii Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta ho do KSeF neodosiela."
+      "ksefHint": "Súbor faktúry v štruktúre FA(3). Nahráte ho sami v aplikácii Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta ho do KSeF neodosiela.",
+      "hybridPdfHint": "PDF faktúry s vloženým XML e-faktúry (EN 16931). Nemecký odberateľ ho prijme ako e-faktúru a strojovo si ho načíta. Pre úrad s Leitweg-ID vo variante XRECHNUNG."
     },
     "confirm": {
       "back": "Späť",
@@ -6159,6 +6197,9 @@
       "editNote": "Túto faktúru ste odberateľovi už poslali ({date}). Po úprave vám na detaile ponúkneme poslať mu opravenú verziu."
     },
     "fxLabelEcbOn": "Kurz ECB k {date}",
+    "fxLabelEcbCrossOn": "Krížový kurz ECB zo dňa {date}",
+    "fxLabelBankOn": "Kurz {bank} zo dňa {date}",
+    "fxLabelBankMonth": "Kurz {bank} na mesiac {month}",
     "received": {
       "title": "Prijatá platba",
       "date": "Prijaté",
@@ -6204,9 +6245,56 @@
       "currency_mismatch": "Platba je v inej mene než doklad.",
       "invoice_number_exhausted": "Číselný rad je vyčerpaný. Upravte jeho formát v nastaveniach.",
       "rate_limited": "Príliš veľa pokusov za krátky čas. Skúste to o chvíľu.",
-      "self_billed_by_platform": "Túto faktúru vystavuje sama platforma (self-billing). Jej číslo zapíšte v Nastaveniach → Výplaty z platforiem."
+      "self_billed_by_platform": "Túto faktúru vystavuje sama platforma (self-billing). Jej číslo zapíšte v Nastaveniach → Výplaty z platforiem.",
+      "einvoicing_disabled": "Odosielanie cez Peppol tu zatiaľ nie je zapnuté.",
+      "einvoicing_country_unsupported": "Pre krajinu vašej firmy odosielanie cez Peppol zatiaľ nepodporujeme.",
+      "einvoicing_company_id_required": "Doplňte vo firemných údajoch IČO (registračné číslo firmy).",
+      "einvoicing_dic_required": "Doplňte vo firemných údajoch DIČ.",
+      "einvoice_participant_taken": "Túto Peppol adresu už používa iná firma.",
+      "einvoice_participant_not_registered": "Firma ešte nie je v Peppole zaregistrovaná.",
+      "einvoice_sealed_document": "Doklad so šifrovanými údajmi sa nedá poslať cez Peppol.",
+      "einvoice_ubl_invalid": "E-faktúra neprešla kontrolou. Opravte chyby uvedené pri doklade.",
+      "einvoice_receiver_unknown": "Odberateľ nemá Peppol adresu. Doplňte mu IČO, DIČ alebo Peppol ID.",
+      "einvoice_sender_mismatch": "Adresa dodávateľa v e-faktúre nesedí s registráciou firmy v Peppole.",
+      "einvoice_already_sent": "Tento doklad už bol cez Peppol odoslaný."
     },
-    "searchLabel": "Hľadať doklady"
+    "searchLabel": "Hľadať doklady",
+    "peppolSend": {
+      "action": "Odoslať cez Peppol",
+      "title": "Odoslať cez Peppol",
+      "send": "Odoslať",
+      "body": "Doklad odíde ako e-faktúra (UBL, Peppol BIS 3.0) priamo do účtovného systému odberateľa. Odoslaný súbor uložíme ako archívnu kópiu.",
+      "alreadySent": "Tento doklad už v sieti Peppol je. Znova ho možno poslať len po odmietnutí alebo chybe.",
+      "done": "Odoslané cez Peppol: {status}",
+      "statusLabel": "Stav",
+      "receiver": "Príjemca: {id}",
+      "register": "Zaregistrovať firmu v Peppole",
+      "registerAgain": "Získať nový odkaz na overenie",
+      "registered": "Firma je v Peppole zaregistrovaná.",
+      "registerPending": "Registrácia čaká na overenie firmy.",
+      "notRegistered": "Kým sa dá odosielať, firma musí byť v Peppole zaregistrovaná pod adresou {id}.",
+      "verify": "Overiť firmu u poskytovateľa",
+      "idMissing": "Vo firemných údajoch chýba IČO alebo DIČ, z ktorého sa Peppol adresa skladá.",
+      "askOwner": "Registráciu môže spustiť majiteľ alebo správca firmy.",
+      "status": {
+        "queued": "v poradí",
+        "sent": "odoslané",
+        "delivered": "doručené",
+        "reported": "nahlásené",
+        "rejected": "odmietnuté",
+        "failed": "chyba"
+      },
+      "reason": {
+        "provider_unavailable": "poskytovateľ nebol dostupný, skúste to znova",
+        "recipient_not_found": "príjemca v sieti Peppol nie je",
+        "document_not_supported": "príjemca tento typ dokladu neprijíma",
+        "validation": "doklad neprešiel kontrolou",
+        "recipient_rejected": "príjemca doklad odmietol",
+        "transport": "chyba prenosu",
+        "duplicate": "duplicitný doklad",
+        "other": "iná chyba"
+      }
+    }
   },
   "invite": {
     "title": "Pozvánka do tímu",
@@ -6612,8 +6700,8 @@
   "featurePages": {
     "indexTitle": "Funkcie fakturácie",
     "indexHeading": "Všetko, čo fakturácia pre živnostníkov a malé firmy potrebuje",
-    "indexLead": "Každá funkcia má vlastnú stránku s postupom a odpoveďami na časté otázky.",
-    "indexDescription": "Funkcie fakturačnej aplikácie: QR platby, ISDOC, ARES a RPO, upomienky, párovanie platieb, opakované faktúry, DPH, export do Pohody a Money S3 a API.",
+    "indexLead": "Každá funkcia má vlastnú stránku s postupom a odpoveďami na časté otázky. ISDOC, podania DPH a exporty do Pohody a Money S3 sú len pre slovenské a české firmy.",
+    "indexDescription": "Funkcie fakturačnej aplikácie: upomienky, párovanie platieb z banky, opakované faktúry, QR platby, návrhy faktúr s AI a API. Pre slovenské a české firmy navyše ISDOC, RPO a ARES, DPH a export do Pohody a Money S3.",
     "breadcrumb": "Funkcie",
     "allFeatures": "Všetky funkcie",
     "pointsTitle": "Čo dokáže",
@@ -7018,26 +7106,26 @@
       },
       "currencies": {
         "name": "Faktúry v cudzej mene",
-        "title": "Faktúry v eurách a ďalších menách s kurzom ČNB",
-        "description": "Fakturujte v EUR, USD a ďalších menách. Kurz ČNB ku dňu zdaniteľného plnenia sa doplní sám a pre DPH sa prepočíta do korún.",
-        "lead": "Zahraničný klient platí vo svojej mene, vy máte DPH v poriadku.",
+        "title": "Faktúry v eurách a ďalších menách s oficiálnym kurzom",
+        "description": "Fakturujte v EUR, USD a ďalších menách. Kurz ku dňu dodania sa doplní sám a DPH sa prepočíta do vašej domácej meny: pri slovenských a ostatných firmách kurzom Európskej centrálnej banky, pri českých kurzom ČNB.",
+        "lead": "Zahraničný klient platí vo svojej mene, vy máte DPH v poriadku vo svojej domácej mene.",
         "points": [
           "Faktúry v eurách, dolároch a ďalších menách",
-          "Kurz ČNB ku dňu zdaniteľného plnenia sa doplní pri vystavení",
+          "Kurz ku dňu dodania sa doplní pri vystavení: ECB pre slovenské a ostatné firmy, ČNB pre české",
           "Kurz môžete ručne upraviť",
-          "Prepočet do korún pre české DPH priznanie a kontrolné hlásenie",
+          "Prepočet do domácej meny pre podania DPH a prehľady",
           "Na faktúre sa ukáže bankový účet v mene faktúry",
           "Prenesená daňová povinnosť pre zahraničných platiteľov DPH"
         ],
         "steps": [
           "Na faktúre zvolíte menu.",
-          "Pri vystavení sa doplní kurz ČNB.",
-          "V exportoch pre DPH sa sumy prepočítajú do korún."
+          "Pri vystavení sa doplní kurz.",
+          "V exportoch pre DPH a v prehľadoch sa sumy prepočítajú do domácej meny."
         ],
         "faq": [
           {
             "q": "Aký kurz sa použije?",
-            "a": "Kurz ČNB ku dňu dodania. Ak ho práve nejde načítať, doplní sa pri exporte pre DPH."
+            "a": "Pri slovenskej firme a firmách z iných krajín referenčný kurz Európskej centrálnej banky. Pri českej firme kurz ČNB ku dňu dodania; ak ho práve nejde načítať, doplní sa pri exporte pre DPH. Kurz môžete vždy ručne upraviť."
           },
           {
             "q": "Môžem mať eurový účet?",
@@ -7254,10 +7342,10 @@
       "bilingual": {
         "name": "Dvojjazyčné faktúry",
         "title": "Dvojjazyčné faktúry pre zahraničných odberateľov",
-        "description": "Popisky na PDF faktúre môžu byť v dvoch jazykoch, napr. „Dátum vystavenia / Issue date“. Čeština, slovenčina a angličtina.",
+        "description": "Popisky na PDF faktúre môžu byť v dvoch jazykoch, napr. „Dátum vystavenia / Issue date“. Vyberať môžete zo 16 jazykov, okrem iného slovenčinu, češtinu, angličtinu a nemčinu.",
         "lead": "Zahraničný odberateľ faktúre rozumie a vaša účtovníčka tiež.",
         "points": [
-          "Druhý jazyk popiskov: čeština, slovenčina alebo angličtina",
+          "Druhý jazyk popiskov: ktorýkoľvek zo 16 jazykov dokladov",
           "Celá aplikácia aj e-maily v troch jazykoch",
           "Faktúry v cudzej mene s prepočtom kurzom",
           "Keď má faktúra rovnaký jazyk, zostane jednojazyčná"
@@ -7301,7 +7389,7 @@
       "requirements": {
         "name": "Kontrola povinných údajov",
         "title": "Kontrola povinných údajov na faktúre",
-        "description": "Billanta pred vystavením upozorní, keď na faktúre chýba údaj, ktorý vyžaduje zákon o DPH alebo Obchodný zákonník – IČO, IČ DPH, adresa či položky.",
+        "description": "Billanta pred vystavením upozorní, keď na faktúre chýba údaj, ktorý vyžaduje zákon – IČO, IČ DPH, adresa či položky. Slovenské a české faktúry kontroluje podľa zákona o DPH a Obchodného či Občianskeho zákonníka, faktúry firiem z iných krajín podľa pravidiel ich krajiny.",
         "lead": "Faktúra bez povinného údaja môže byť pre odberateľa nepoužiteľná. Billanta ju prejde skôr, než ju pošlete, a povie presne, čo doplniť.",
         "points": [
           "Kontrola náležitostí faktúry podľa § 74 zákona o DPH a § 3a Obchodného zákonníka",
@@ -9164,7 +9252,10 @@
       "noLiability": "Výsledok je bez záruky. Za rozhodnutia urobené podľa neho nezodpovedáme.",
       "noWarranty": "Výsledok má len informatívny charakter a je bez záruky. Pred použitím si údaje overte.",
       "invoiceCtaTemplates": "Vzory faktúr s vyplnením online",
-      "toc": "Obsah"
+      "toc": "Obsah",
+      "langOnlyTitle": "Tento návod zatiaľ v tomto jazyku nie je",
+      "langOnlyText": "„{name}“ sme v tomto jazyku zatiaľ nenapísali. Môžete si ho prečítať v angličtine.",
+      "langOnlyEn": "Otvoriť anglickú verziu"
     },
     "calculators": {
       "indexTitle": "Kalkulačky a nástroje pre podnikateľov",
@@ -9347,7 +9438,7 @@
         },
         "fx": {
           "name": "Prevodník kurzov ČNB",
-          "title": "Kurzy ČNB a prevodník mien",
+          "title": "Kurzy ČNB (Česko) a prevodník mien",
           "description": "Aktuálne kurzy Českej národnej banky a prevod medzi ľubovoľnými menami z kurzového lístka vrátane eura a českej koruny, napríklad pre faktúry českým odberateľom.",
           "lead": "ČNB vyhlasuje kurzy každý pracovný deň po 14:30. V Česku sa podľa nich prepočítavajú faktúry v cudzej mene pre DPH. Na Slovensku sa pre DPH používa referenčný kurz ECB.",
           "keywords": "kurz čnb česká koruna czk eur prepočet meny faktúra",
@@ -10120,6 +10211,267 @@
             "body": "Slovenskí platitelia DPH budú firmám posielať e-faktúry cez sieť Peppol a prijímať ich musí každá firma, aj neplatiteľ. Pozrite si, čo sa mení, a overte si to za minútu.",
             "partnerBody": "Od roku 2027 musí každá slovenská firma vedieť prijímať e-faktúry. Pošlite svojim klientom alebo členom náš návod s rýchlou kontrolou, či sa ich povinnosť týka.",
             "cta": "Prečítať návod"
+          }
+        },
+        "cryptoTax": {
+          "name": "Dane z kryptomien",
+          "title": "Ako sa zdaňujú kryptomeny: všeobecné pravidlá a prehľad podľa krajín",
+          "description": "Ako sa zvyčajne zdaňuje predaj, výmena a zárobky z kryptomien: zisk ako majetok alebo ostatný príjem, doba držby, výmeny, ťažba a staking, DPH v EÚ a platba v krypte za vašu prácu. So stránkou pre každú krajinu a oficiálnymi zdrojmi.",
+          "lead": "Väčšina krajín zdaňuje kryptomeny, keď ich predáte, vymeníte alebo nimi zaplatíte, a niektoré aj vo chvíli, keď ich získate. Podrobnosti sa však veľmi líšia: jedna krajina oslobodí mince držané dosť dlho, iná zdaní každú výmenu. Tu sú spoločné pravidlá a stránka pre každú krajinu, ktorú sme overili podľa jej zákona.",
+          "keywords": "dane z kryptomien, daň z bitcoinu, zdaňovanie kryptomien, zisk z kryptomien, doba držby, staking dane, ťažba dane, platba v krypte, Hedqvist, DPH bitcoin",
+          "principlesTitle": "Kryptomeny sa zvyčajne zdaňujú ako majetok",
+          "principles": [
+            "Daňové úrady kryptomeny väčšinou nepovažujú za peniaze. V USA sú digitálne aktíva majetok, v Česku nehmotná hnuteľná vec a v Spojenom kráľovstve sa zdaňujú daňou z kapitálových ziskov. Daň platíte zo zisku vo chvíli, keď sa mincí zbavíte.",
+            "Zisk je cena, ktorú ste dostali, mínus to, čo ste za mince zaplatili, a poplatky. Niektoré krajiny ho zdaňujú ako kapitálový zisk s vlastnou sadzbou, napríklad Rakúsko 27,5 % alebo USA s nižšími sadzbami pre dlhodobé zisky. Iné ho pripočítajú k ostatným príjmom a použijú bežné progresívne sadzby, ako Slovensko, Česko a Nemecko.",
+            "So stratou sa zaobchádza veľmi rozdielne. Na Slovensku a v Česku sa strata z kryptomien jednoducho neberie do úvahy. Nemecko ju dovolí započítať len proti iným súkromným predajom a USA obmedzujú odpočet od ostatných príjmov na 3 000 $ ročne.",
+            "Nech ste v ktorejkoľvek krajine, zapisujte si každý nákup, predaj a výmenu: dátum, množstvo a hodnotu vo svojej mene v tej chvíli. Burza vám nie vždy dá prehľad, ktorý môžete rovno použiť."
+          ],
+          "holdingTitle": "Doba držby a malé sumy",
+          "holding": [
+            "Niektoré krajiny oslobodia zisk, ak ste mince držali dosť dlho. V Nemecku je súkromný predaj po viac ako roku od nákupu bez dane. V Česku je to viac ako tri roky. Rakúsko malo tiež ročnú lehotu, ale kryptomeny kúpené po 28. februári 2021 zdaňuje bez ohľadu na dobu držby.",
+            "Iné krajiny oslobodenie nemajú vôbec. USA majú pre mince držané dlhšie ako rok nižšie sadzby, ale oslobodenie nie. Slovensko a Spojené kráľovstvo pre kryptomeny žiadnu dobu držby nemajú.",
+            "Líšia sa aj pravidlá pre malé sumy. Česko oslobodzuje všetky príjmy z kryptomien za rok, ak spolu neprekročia 100 000 Kč. Nemecko nezdaňuje súkromné predaje, ktorých celkový zisk za rok je nižší ako 1 000 €. Spojené kráľovstvo má ročnú nezdaniteľnú sumu 3 000 £ pre všetky kapitálové zisky spolu."
+          ],
+          "swapsTitle": "Výmeny a platenie kryptom",
+          "swaps": [
+            "Vo väčšine krajín sa výmena jednej mince za inú počíta ako predaj. Slovensko, Česko, Nemecko, Spojené kráľovstvo aj USA zdaňujú výmenu, akoby ste prvú mincu predali za peniaze a kúpili druhú. Platenie za tovar alebo služby kryptomenou je tiež predaj.",
+            "Výnimkou medzi krajinami, ktoré pokrývame, je Rakúsko: výmena medzi kryptomenami kúpenými po februári 2021 sa nezdaňuje. Daň príde až pri výmene za peniaze, tovar alebo služby.",
+            "Výmena môže tiež znovu spustiť lehotu. V Nemecku začína ročná lehota pre získané mince plynúť dňom výmeny."
+          ],
+          "incomeTitle": "Ťažba, staking a ďalšie odmeny",
+          "income": [
+            "Mince, ktoré dostanete ako odmenu, sa často zdaňujú inak ako tie kúpené. USA a Spojené kráľovstvo zdaňujú odmeny zo stakingu a ťažby ako príjem v trhovej hodnote ku dňu, keď ich dostanete. Nemecko robí to isté pri stakingu, požičiavaní a príležitostnej ťažbe, s ročným limitom 256 € pre tento druh príjmov.",
+            "Slovensko a Česko zdaňujú vyťažené mince až pri ich predaji alebo výmene. Rakúsko zdaňuje príjem z ťažby hneď, odmeny zo stakingu však až pri predaji.",
+            "Ťažba ako sústavná činnosť môže byť podnikanie. Potom sa náklady ako hardvér a elektrina uplatňujú podľa pravidiel pre podnikanie."
+          ],
+          "vatTitle": "DPH a kryptomeny v EÚ",
+          "vat": [
+            "Výmena bitcoinu za bežné peniaze a späť je v EÚ oslobodená od DPH. Rozhodol o tom Súdny dvor EÚ v roku 2015 vo veci Hedqvist (C-264/14): bitcoin slúži ako platobný prostriedok, takže jeho výmena patrí pod oslobodenie pre meny.",
+            "Česká finančná správa uplatňuje rovnaké oslobodenie aj na výmeny medzi kryptomenami a uvádza, že samotná ťažba nikoho platiteľom DPH nerobí.",
+            "Oslobodenie sa týka samotných mincí. Ak predávate tovar alebo služby a necháte si zaplatiť v krypte, DPH z vášho plnenia funguje ako zvyčajne. Český platiteľ použije ako základ dane obvyklú cenu toho, čo dodal."
+          ],
+          "freelancerTitle": "Keď vám klient zaplatí v krypte",
+          "freelancer": [
+            "Keď vám klient zaplatí kryptomenou, je to stále platba za vašu prácu. Faktúru vystavíte ako zvyčajne a príjem je príjmom z podnikania. Americký IRS to hovorí priamo: živnostník zaplatený v krypte má príjem vo výške trhovej hodnoty v dolároch ku dňu, keď platba príde, a platí z neho odvody za samostatnú činnosť.",
+            "Od toho dňa mince držíte. Keď sa potom ich cena zmení a vy ich neskôr predáte alebo vymeníte, je to samostatná transakcia, zdanená podľa pravidiel na stránke vašej krajiny.",
+            "Pomôže, keď cenu na faktúre uvediete v bežnej mene a poznamenáte, že klient zaplatil kryptomenou. V účtovníctve potom máte príjem v dohodnutej výške."
+          ],
+          "countriesTitle": "Pravidlá podľa krajín",
+          "countriesLead": "Každá stránka zhŕňa pravidlá zo zákona a z vlastných informácií daňovej správy danej krajiny, s odkazmi na ne a dátumom, kedy sme ich overili.",
+          "colCountry": "Krajina",
+          "colRule": "Ako sa zdaňuje zisk",
+          "colHolding": "Doba držby",
+          "billantaTitle": "S čím pomôže Billanta",
+          "billanta": [
+            "Faktúry v cudzích menách, prepočítané kurzom centrálnej banky ku dňu dodania (ECB pre slovenské firmy, ČNB pre české).",
+            "Označenie faktúry ako zaplatenej so skutočným dátumom platby, vrátane čiastočných platieb.",
+            "Poznámka na faktúre, napríklad že klient zaplatil v krypte, a interná poznámka, ktorú vidíte len vy.",
+            "Výdavky a bločky na jednom mieste a párovanie bankových platieb s faktúrami."
+          ],
+          "billantaNot": "Billanta nesleduje kryptomenové peňaženky ani nepočíta zisky z kryptomien. Na to použite prehľady z burzy alebo nástroj na dane z krypta a účtovníka.",
+          "sourcesTitle": "Zdroje",
+          "sourceHedqvist": "Súdny dvor EÚ: vec C-264/14 Hedqvist (2015)",
+          "sourceGfr": "Česká finančná správa: informácie k daňovému posúdeniu transakcií s kryptomenami (2022, po česky)",
+          "sourcesCountries": "Zdroje pre každú krajinu nájdete na jej stránke.",
+          "officialSource": "Rozsudok Súdneho dvora EÚ vo veci Hedqvist",
+          "disclaimer": "Tento návod zhŕňa všeobecné pravidlá a nie je daňovým poradenstvom. Pravidlá pre kryptomeny sa často menia a závisia od vašej situácie, preto si ich pred podaním priznania overte v oficiálnych zdrojoch alebo u daňového poradcu.",
+          "country": {
+            "title": "Zdaňovanie kryptomien: {country}",
+            "regimeTitle": "Ako sa kryptomeny zdaňujú",
+            "holdingTitle": "Doba držby",
+            "smallTitle": "Oslobodenia a nezdaniteľné sumy",
+            "swapsTitle": "Výmeny a platenie kryptom",
+            "miningTitle": "Ťažba, staking a odmeny",
+            "reportingTitle": "Priznanie a hlásenia",
+            "sourcesTitle": "Oficiálne zdroje",
+            "hubLink": "Všeobecné pravidlá a ďalšie krajiny",
+            "otherCountries": "Zdaňovanie kryptomien v ďalších krajinách",
+            "disclaimer": "Táto stránka zhŕňa pravidlá z oficiálnych zdrojov vyššie a nie je daňovým poradenstvom. Pred podaním priznania si ich overte alebo sa opýtajte daňového poradcu."
+          },
+          "countries": {
+            "CZ": {
+              "summary": "Ostatný príjem, 15 % alebo 23 %; strata sa neberie do úvahy",
+              "holdingShort": "Oslobodené po viac ako 3 rokoch",
+              "description": "Ako sa zdaňujú kryptomeny v Česku: ostatný príjem s daňou 15 % alebo 23 %, oslobodenie po viac ako troch rokoch alebo pre ročné príjmy do 100 000 Kč, výmeny, ťažba a oznamovacia povinnosť.",
+              "lead": "V Česku platí fyzická osoba z predaja kryptomien daň ako z ostatných príjmov. Od 15. februára 2025 pozná zákon dve oslobodenia: po viac ako troch rokoch držby a pre malé ročné príjmy.",
+              "regime": [
+                "Príjem z predaja kryptomien je ostatný príjem podľa § 10 českého zákona o daniach z príjmov (586/1992 Sb.). Pripočíta sa k ostatným zdaniteľným príjmom a zdaňuje sa sadzbou 15 %, z časti základu dane nad 36-násobok priemernej mzdy sadzbou 23 %.",
+                "Odpočítať môžete preukázanú obstarávaciu cenu predaných mincí a výdavky spojené s predajom. Ak sú výdavky vyššie ako príjem, na rozdiel sa neprihliada, takže strata z kryptomien nezníži vašu ostatnú daň.",
+                "Ak kryptomeny obchodujete ako podnikanie, ide namiesto toho o príjem zo samostatnej činnosti podľa § 7."
+              ],
+              "holding": [
+                "Príjem z prevodu kryptoaktív je oslobodený, ak medzi nadobudnutím a prevodom uplynuli viac ako tri roky (§ 4 odst. 1 písm. zk). Zlúčenie tokenov alebo ich výmena emitentom lehotu nepreruší. Keď kryptoaktíva zdedíte od príbuzného v priamom rade alebo od manžela, započíta sa aj doba, počas ktorej ich držal poručiteľ.",
+                "Doba držby pred 15. februárom 2025, keď pravidlo začalo platiť, sa do troch rokov započítava.",
+                "Ak takto oslobodené príjmy prekročia za rok 40 000 000 Kč, pomerná časť z nich oslobodená nie je."
+              ],
+              "small": [
+                "Všetky príjmy z odplatného prevodu kryptoaktív za rok sú oslobodené, ak spolu neprekročia 100 000 Kč (§ 4 odst. 1 písm. zj). Limit sa počíta z toho, čo ste dostali, nie zo zisku, a platí všetko alebo nič: nad 100 000 Kč sa zdaňuje celá suma.",
+                "Za rok 2025 sa do limitu podľa českej finančnej správy počítajú len príjmy od 15. februára 2025.",
+                "Oslobodenie sa nevzťahuje na kryptoaktíva, ktoré patrili do obchodného majetku, až do troch rokov od ukončenia činnosti. Všeobecné oslobodenie 50 000 Kč pre príležitostné príjmy sa na kryptomeny nevzťahuje."
+              ],
+              "swaps": [
+                "Výmena jednej kryptomeny za inú alebo platenie kryptomenou za tovar a služby sa podľa českej finančnej správy zdaňuje rovnako ako predaj. Hodnota sa určí v korunách k okamihu transakcie; ak priamy kurz nie je, prepočíta sa cez inú menu, napríklad americký dolár.",
+                "Zákon nepredpisuje metódu ako FIFO alebo priemernú cenu. Evidujte si každý nákup, aby ste vedeli doložiť, koľko ste za predané mince zaplatili."
+              ],
+              "mining": [
+                "Podľa českej finančnej správy ťažba sama osebe príjem nezakladá. Príjem vzniká až pri predaji alebo výmene vyťažených mincí: ako príjem z podnikania, ak je ťažba vaším podnikaním, inak ako ostatný príjem.",
+                "Oficiálne informácie českej finančnej správy sa stakingu nevenujú, preto ho táto stránka neopisuje."
+              ],
+              "reporting": [
+                "Zdaniteľné príjmy z kryptomien uvediete v daňovom priznaní za daný rok.",
+                "Oslobodený príjem vyšší ako 5 000 000 Kč musíte do lehoty na podanie priznania oznámiť správcovi dane, s jeho výškou, okolnosťami a dátumom získania (§ 38v). Za neoznámenie hrozí pokuta až 15 % neoznámeného príjmu.",
+                "Platiteľ DPH, ktorému klient zaplatí v krypte, použije ako základ dane obvyklú cenu toho, čo dodal."
+              ]
+            },
+            "SK": {
+              "summary": "Ostatný príjem, 19 % až 35 %, k tomu zdravotné poistenie; strata sa neberie do úvahy",
+              "holdingShort": "Žiadna",
+              "description": "Ako sa zdaňujú kryptomeny na Slovensku: ostatný príjem s progresívnou sadzbou 19 % až 35 %, navyše zdravotné poistenie, žiadna doba držby, výmeny a ťažba.",
+              "lead": "Na Slovensku je predaj kryptomien ostatným príjmom zdaneným bežnými progresívnymi sadzbami. Žiadna doba držby ani oslobodenie malých súm neexistuje a navyše sa platí zdravotné poistenie.",
+              "regime": [
+                "Príjem z predaja kryptomien je ostatný príjem podľa § 8 ods. 1 písm. t) zákona o dani z príjmov (595/2003 Z. z.). Zdaňuje sa progresívnymi sadzbami podľa § 15, teda 19 %, 25 %, 30 % alebo 35 % podľa výšky základu dane.",
+                "Odpočítať môžete obstarávaciu cenu. Ak sú výdavky vyššie ako príjem, strata sa neberie do úvahy.",
+                "Zo základu dane z tohto príjmu sa platí zdravotné poistenie 15 % (7,5 % pre osoby so zdravotným postihnutím), vyrovná sa v ročnom zúčtovaní. Zaplatené zdravotné a sociálne poistenie si podľa finančnej správy môžete odpočítať ako výdavok."
+              ],
+              "holding": [
+                "Slovensko pre kryptomeny žiadnu dobu držby nemá. Predaj sa zdaňuje bez ohľadu na to, ako dlho ste mince držali."
+              ],
+              "small": [
+                "Pre malé príjmy z kryptomien oslobodenie neexistuje. Ročné oslobodenie 500 € pre niektoré iné ostatné príjmy sa na kryptomeny nevzťahuje."
+              ],
+              "swaps": [
+                "Zákon považuje za predaj aj výmenu kryptoaktíva za iný majetok, iné kryptoaktívum alebo službu (§ 2 písm. ai). Finančná správa ako príklad zdaniteľnej výmeny uvádza zaplatenie auta kryptomenou.",
+                "Pri výmene sa príjem oceňuje reálnou hodnotou (§ 17 ods. 43). Pri minciach získaných skoršou výmenou je obstarávacou cenou ich reálna hodnota v tom čase.",
+                "Pri zdedených alebo darovaných minciach môžete odpočítať len výdavky ako poplatky notárovi."
+              ],
+              "mining": [
+                "Vyťažené kryptomeny sa zdaňujú až pri predaji (§ 8 ods. 17). Náklady na ťažbu, napríklad elektrina, sú podľa finančnej správy výdavkom.",
+                "Zákon ani informácie finančnej správy staking osobitne neopisujú, preto ho neopisuje ani táto stránka."
+              ],
+              "reporting": [
+                "Príjem uvediete v daňovom priznaní za daný rok. Zdravotné poistenie sa potom vyrovná v ročnom zúčtovaní so zdravotnou poisťovňou."
+              ]
+            },
+            "DE": {
+              "summary": "Súkromný predaj podľa vašej sadzby dane z príjmov (až 45 %)",
+              "holdingShort": "Bez dane po 1 roku",
+              "description": "Ako sa zdaňujú kryptomeny v Nemecku: súkromný predaj do jedného roka podľa vašej sadzby, limit 1 000 €, výmeny, staking a ťažba podľa listu ministerstva financií zo 6. marca 2025.",
+              "lead": "V Nemecku sa súkromne držané kryptomeny zdaňujú, len keď ich predáte do roka od nákupu. Po roku je zisk bez dane. Odmeny zo stakingu a požičiavania sa zdaňujú vo chvíli, keď ich dostanete.",
+              "regime": [
+                "Predaj kryptomien do jedného roka od nákupu je súkromný predaj (privates Veräußerungsgeschäft, § 23 EStG). Zisk sa pripočíta k ostatným príjmom a zdaňuje sa vašou osobnou sadzbou, ktorá ide až do 45 % (§ 32a EStG).",
+                "Straty zo súkromných predajov sa dajú započítať len proti ziskom zo súkromných predajov: v tom istom roku, v predchádzajúcom roku alebo v ďalších rokoch.",
+                "Podľa spolkového ministerstva financií môže byť časté obchodovanie podnikaním, ktoré má vlastné pravidlá."
+              ],
+              "holding": [
+                "Ak medzi nákupom a predajom uplynie viac ako rok, zisk je bez dane. Pri menových a platobných tokenoch sa lehota nepredlžuje, ani keď s nimi získavate odmeny.",
+                "Ktoré mince ste predali, môžete doložiť sledovaním jednotlivých kusov. Ak to nejde, pre dobu držby platí, že prvé nakúpené sa predávajú prvé. Na výpočet zisku môžete použiť priemernú cenu alebo zjednodušene metódu FIFO. Pravidlá platia pre každú peňaženku zvlášť."
+              ],
+              "small": [
+                "Zisky zo všetkých súkromných predajov za rok sú bez dane, ak spolu nedosiahnu 1 000 €. Je to limit, nie odpočítateľná suma: od 1 000 € sa zdaňuje celý zisk.",
+                "Príjmy zo stakingu, požičiavania a príležitostnej ťažby majú vlastný ročný limit 256 €, spolu s ďalšími príjmami tohto druhu (§ 22 Nr. 3 EStG). Funguje rovnako."
+              ],
+              "swaps": [
+                "Výmena jednej mince za inú je predajom tej prvej. Príjmom je trhová hodnota získaných mincí a táto hodnota plus poplatky je obstarávacou cenou nových mincí. Ich ročná lehota začína dňom výmeny.",
+                "Platenie za tovar alebo služby kryptomenou je tiež predaj. Príjmom je dohodnutá cena v eurách alebo trhová hodnota mincí."
+              ],
+              "mining": [
+                "Odmeny zo stakingu a požičiavania sú príjmom podľa § 22 Nr. 3 EStG v trhovej hodnote ku dňu, keď ich dostanete. Namiesto toho môžete použiť okamih, od ktorého na ne máte nárok.",
+                "Sústavná ťažba a forging sú príjmom z podnikania, kde sa dá odpočítať hardvér a elektrina. Príležitostná ťažba patrí pod § 22 Nr. 3.",
+                "Mince z ťažby, stakingu a požičiavania sa považujú za nakúpené dňom, keď ich dostanete, takže ich ročná lehota začína plynúť vtedy."
+              ],
+              "reporting": [
+                "Súkromné predaje a ostatné príjmy uvediete v ročnom priznaní k dani z príjmov. Ministerstvo očakáva, že si budete viesť záznamy o každej transakcii, napríklad exporty z búrz a dáta z peňaženiek."
+              ]
+            },
+            "AT": {
+              "summary": "Osobitná sadzba 27,5 %",
+              "holdingShort": "Žiadna pri minciach kúpených po 28. 2. 2021",
+              "description": "Ako sa zdaňujú kryptomeny v Rakúsku: 27,5 % zo ziskov a priebežných príjmov z kryptomien kúpených po februári 2021, výmeny medzi mincami bez dane, ťažba, staking a zrážka dane rakúskymi poskytovateľmi.",
+              "lead": "Od marca 2022 zdaňuje Rakúsko kryptomeny ako iné kapitálové príjmy: 27,5 % zo ziskov aj priebežných príjmov bez ohľadu na dobu držby. Výmeny medzi kryptomenami sa nezdaňujú.",
+              "regime": [
+                "Príjmy z kryptomien sú kapitálovými príjmami podľa § 27b EStG: priebežné príjmy, napríklad z požičiavania alebo ťažby, a zisky z predaja. Zdaňujú sa osobitnou sadzbou 27,5 % (§ 27a).",
+                "Straty sa podľa spolkového ministerstva financií dajú započítať proti iným kapitálovým príjmom.",
+                "Tieto pravidlá platia pre kryptomeny kúpené po 28. februári 2021. Staršie mince sa riadia skoršími pravidlami pre špekulačné obchody (§ 31): predaj do jedného roka od nákupu sa zdaňuje bežnými sadzbami, neskorší predaj je bez dane."
+              ],
+              "holding": [
+                "Kryptomeny kúpené po 28. februári 2021 žiadnu dobu držby nemajú. Zisk sa zdaňuje, nech predáte kedykoľvek.",
+                "Pri skôr kúpených minciach je predaj po viac ako roku od nákupu bez dane."
+              ],
+              "small": [
+                "Ministerstvo pre súčasné pravidlá žiadne oslobodenie malých súm neuvádza.",
+                "Podľa skorších pravidiel pre mince kúpené pred marcom 2021 sú špekulačné zisky bez dane, ak za rok neprekročia 440 €, a ich straty sa nedajú započítať."
+              ],
+              "swaps": [
+                "Výmena jednej kryptomeny za inú sa nezdaňuje. Na náklady spojené s výmenou sa neprihliada.",
+                "Výmena kryptomeny za peniaze, tovar alebo služby sa zdaňuje."
+              ],
+              "mining": [
+                "Ťažba je priebežný príjem zdanený sadzbou 27,5 % vo chvíli, keď mince dostanete. Poplatky za požičanie kryptomien sú tiež priebežný príjem.",
+                "Odmeny zo stakingu, airdropy, bounty a mince z hard forku sa nezdaňujú pri získaní, ale až pri predaji. Ak je takzvaný staking v skutočnosti pôžička vašich mincí, odmeny sa podľa ministerstva zdaňujú pri získaní."
+              ],
+              "reporting": [
+                "Rakúski poskytovatelia kryptomenových služieb zrážajú daň z kapitálových výnosov (KESt) zo ziskov po 31. decembri 2023. Zrazená daň je konečná, takže tento príjem nemusíte uvádzať v priznaní.",
+                "Príjmy cez zahraničných poskytovateľov, alebo ak daň zrazená nebola, uvediete v daňovom priznaní."
+              ]
+            },
+            "GB": {
+              "summary": "Daň z kapitálových ziskov 18 % alebo 24 %",
+              "holdingShort": "Žiadna",
+              "description": "Ako sa zdaňujú kryptomeny v Spojenom kráľovstve: daň z kapitálových ziskov 18 % alebo 24 %, nezdaniteľná suma 3 000 £, priemerovanie nákupov, výmeny a daň z príjmov z ťažby a stakingu.",
+              "lead": "V Spojenom kráľovstve platíte daň z kapitálových ziskov (Capital Gains Tax), keď sa kryptomien zbavíte, a to aj výmenou alebo platením. Tokeny z ťažby, stakingu a požičiavania sa zdaňujú ako príjem vo chvíli, keď ich dostanete.",
+              "regime": [
+                "Zisk z odplatného prevodu kryptoaktív podlieha dani z kapitálových ziskov. GOV.UK uvádza sadzbu 18 % pre časť, ktorá patrí do vášho základného daňového pásma, a 24 % nad ním.",
+                "Tokeny rovnakého druhu sa združujú do jedného fondu s priemernou cenou. Tokeny kúpené v ten istý deň ako predaj alebo do 30 dní po ňom sa s predajom párujú prednostne.",
+                "Odpočítať môžete poplatky, náklady na inzerciu, spísanie zmluvy a ocenenie a podiel na cene fondu. Odpočítať nemôžete vybavenie na ťažbu ani elektrinu ani náklady už uplatnené pri dani z príjmov."
+              ],
+              "holding": [
+                "Doba držby neexistuje. Počíta sa každý prevod bez ohľadu na to, ako dlho ste tokeny držali."
+              ],
+              "small": [
+                "Každý má ročnú nezdaniteľnú sumu 3 000 £ pre všetky kapitálové zisky spolu. Zdaňujú sa len zisky nad ňou.",
+                "Aby ste mohli stratu využiť, musíte ju najprv nahlásiť HMRC."
+              ],
+              "swaps": [
+                "Prevod nie je len predaj za peniaze. Výmena jedného kryptoaktíva za iné, platenie ním za tovar alebo služby aj darovanie sú tiež prevody. Výnimkou sú dary manželovi, registrovanému partnerovi alebo charite."
+              ],
+              "mining": [
+                "Tokeny z ťažby, stakingu alebo požičiavania, vrátane DeFi, sú príjmom v hodnote v librách ku dňu, keď ich dostanete. Ak nejde o obchodovanie, sú ostatným zdaniteľným príjmom. Hodnotu, ktorú ste použili, si zaznamenajte.",
+                "Keď sa týchto tokenov neskôr zbavíte, daň z kapitálových ziskov sa platí z nárastu hodnoty od ich získania.",
+                "Tokeny od zamestnávateľa sú nepeňažným príjmom, z ktorého sa platí daň z príjmov a National Insurance."
+              ],
+              "reporting": [
+                "Zisky nad nezdaniteľnú sumu nahlásite cez Self Assessment alebo službu na priebežné hlásenie dane z kapitálových ziskov. Britský daňový rok trvá od 6. apríla do 5. apríla."
+              ]
+            },
+            "US": {
+              "summary": "Kapitálové zisky: sadzby dane z príjmov, alebo 0, 15 či 20 % po roku",
+              "holdingShort": "Nižšie sadzby po viac ako 1 roku",
+              "description": "Ako sa zdaňujú kryptomeny v USA: digitálne aktíva ako majetok, krátkodobé a dlhodobé kapitálové zisky, výmeny, staking podľa Revenue Ruling 2023-14, platba v krypte a formulár 1099-DA.",
+              "lead": "Americký IRS považuje digitálne aktíva za majetok. Predaj, výmena aj platenie nimi sa zdaňujú a mince, ktoré dostanete za prácu alebo ako odmenu zo stakingu, sú príjmom v trhovej hodnote.",
+              "regime": [
+                "Zisky z predaja digitálnych aktív sú kapitálové zisky. Krátkodobé zisky, z aktív držaných rok alebo menej, sa zdaňujú ako bežný príjem. Dlhodobé zisky sa zdaňujú sadzbou 0 %, 15 % alebo 20 % podľa výšky vašich príjmov.",
+                "Ak sú kapitálové straty vyššie ako zisky, môžete od ostatných príjmov odpočítať až 3 000 $ ročne (1 500 $ pri manželoch podávajúcich priznanie oddelene) a zvyšok preniesť do ďalších rokov.",
+                "Do obstarávacej ceny patria poplatky zaplatené pri nákupe. Môžete určiť, ktoré kusy predávate; ak to neurobíte, platí, že prvé nakúpené sa predávajú prvé.",
+                "Stránka opisuje len federálnu daň. Kryptomeny môžu zdaňovať aj jednotlivé štáty."
+              ],
+              "holding": [
+                "Oslobodenie neexistuje, ale aktíva držané dlhšie ako rok majú nižšie dlhodobé sadzby."
+              ],
+              "small": [
+                "Informácie IRS žiadne oslobodenie malých súm neuvádzajú. Odpočet kapitálových strát od ostatných príjmov je obmedzený na 3 000 $ ročne."
+              ],
+              "swaps": [
+                "Výmena jedného digitálneho aktíva za iné sa zdaňuje. Rovnako platenie za tovar alebo služby kryptomenou: na minutých minciach máte zisk alebo stratu."
+              ],
+              "mining": [
+                "Odmeny zo stakingu sú príjmom v trhovej hodnote vo chvíli, keď nad nimi získate kontrolu (Revenue Ruling 2023-14). Vyťažené mince sú tiež príjmom.",
+                "Ak vám ako nezávislému dodávateľovi zaplatia v krypte, príjmom je trhová hodnota v dolároch v deň prijatia a platia sa z nej odvody za samostatnú činnosť."
+              ],
+              "reporting": [
+                "Prevody sa uvádzajú na formulári 8949. Príjmy z ťažby, stakingu a forkov patria do Schedule 1, odmeny za prácu dodávateľa do Schedule C. Formulár 1040 sa každého pýta, či digitálne aktíva získal alebo sa ich zbavil.",
+                "Brokeri hlásia hrubé výnosy na formulári 1099-DA pri predajoch od 1. januára 2025 a pri niektorých predajoch od 1. januára 2026 aj obstarávaciu cenu."
+              ]
+            }
           }
         }
       }
@@ -11977,7 +12329,7 @@
     "seoTitle": "Fakturácia pre tvorcov a influencerov – značky, agentúry, eurá",
     "eyebrow": "Pre tvorcov obsahu",
     "title": "Fakturujte spolupráce so značkami bez stresu",
-    "lead": "Kampaň pre značku, odmena od agentúry, výplata od zahraničnej platformy. Billanta vystaví faktúru v eurách aj v korunách, postráži prenesenie daňovej povinnosti a pripomenie, keď niekto neplatí.",
+    "lead": "Kampaň pre značku, odmena od agentúry, výplata od zahraničnej platformy. Billanta vystaví faktúru v eurách aj v iných menách, postráži prenesenie daňovej povinnosti a pripomenie, keď niekto neplatí.",
     "cta": "Založiť účet zadarmo",
     "demo": "Vyskúšať bez registrácie",
     "topicsTitle": "Čo tvorcovia riešia najčastejšie",
@@ -12009,7 +12361,7 @@
     },
     "flatTax": {
       "title": "Paušálne výdavky a paušálna daň",
-      "body": "Väčšina tvorcov podniká ako SZČO a uplatňuje paušálne výdavky. Billanta vám ukáže, koľko ste tento rok vyfakturovali, takže viete, kde ste voči limitom.",
+      "body": "Na Slovensku a v Česku väčšina tvorcov podniká ako SZČO a uplatňuje paušálne výdavky alebo paušálnu daň. Billanta vám ukáže, koľko ste tento rok vyfakturovali, takže viete, kde ste voči limitom.",
       "points": [
         "Na Slovensku paušálne výdavky a odhad dane a odvodov pre SZČO priamo v aplikácii.",
         "V Česku paušálna daň: jedna mesačná platba za daň aj poistenie, ak nie ste platiteľ DPH a zmestíte sa do limitu príjmov.",
@@ -12786,9 +13138,9 @@
         ]
       },
       "generic": {
-        "eyebrow": "Fakturácia pre SK a CZ",
+        "eyebrow": "Online fakturácia",
         "headline": "Faktúra s QR platbou za 30 sekúnd.",
-        "lead": "Pre živnostníkov a malé firmy na Slovensku aj v Česku. Bez papierovania a bez inštalácie.",
+        "lead": "Pre živnostníkov a malé firmy na Slovensku, v Česku a v ďalších 20 krajinách. Bez papierovania a bez inštalácie.",
         "benefits": [
           {
             "title": "ISDOC, DPH, SK aj CZ",
@@ -12826,7 +13178,7 @@
       "communities": {
         "eyebrow": "Pre komunity živnostníkov",
         "headline": "Menej papierovania, viac času na zákazky.",
-        "lead": "Fakturácia pre živnostníkov a malé firmy na Slovensku aj v Česku. Z mobilu aj z počítača.",
+        "lead": "Fakturácia pre živnostníkov a malé firmy. Z mobilu aj z počítača.",
         "benefits": [
           {
             "title": "Faktúra s QR platbou",
@@ -12845,7 +13197,7 @@
       "coworking": {
         "eyebrow": "Pre členov coworkingu",
         "headline": "Faktúra hotová skôr, než vychladne káva.",
-        "lead": "Slovenská a česká fakturácia pre živnostníkov a malé firmy. Z notebooku aj z mobilu.",
+        "lead": "Fakturácia pre živnostníkov a malé firmy. Z notebooku aj z mobilu.",
         "benefits": [
           {
             "title": "Zadáte IČO, zvyšok sa doplní",
@@ -16438,7 +16790,7 @@
   "developers": {
     "seoTitle": "Billanta pre platformy: prepojenie firiem a faktúry k objednávkam",
     "title": "Billanta pre platformy",
-    "lead": "Firmy na vašej platforme si prepoja účet v Billante na pár kliknutí. Vy potom pošlete každú zaplatenú objednávku a dostanete späť českú alebo slovenskú faktúru. OAuth 2.0 s PKCE, jeden endpoint pre objednávky a bezpečné opakovanie.",
+    "lead": "Firmy na vašej platforme si prepoja účet v Billante na pár kliknutí. Vy potom pošlete každú zaplatenú objednávku a dostanete späť hotovú faktúru. OAuth 2.0 s PKCE, jeden endpoint pre objednávky a bezpečné opakovanie.",
     "cta": "Požiadať o aplikáciu",
     "apiReference": "Kompletná API referencia",
     "register": {
@@ -16797,7 +17149,10 @@
       "party_is_supplier": "{party} má rovnaké IČ DPH ako dodávateľ.",
       "party_vat_missing": "{party}: chýba IČ DPH (v Taliansku 11-miestna Partita IVA).",
       "party_tax_id_missing": "{party}: chýba IČ DPH aj IČO (CUI)."
-    }
+    },
+    "leitweg": "Leitweg-ID",
+    "leitwegHint": "Identifikátor, cez ktorý nemecký úrad alebo verejný obstarávateľ prijíma e-faktúry (XRechnung, ZUGFeRD). Nájdete ho v objednávke. Medzi firmami sa nevypĺňa.",
+    "leitwegInvalid": "Leitweg-ID nemá platný formát alebo kontrolné číslice (napr. 04011000-1234512345-06)."
   },
   "countrySample": {
     "title": "Vzor faktúry pre ďalšie krajiny",
@@ -16921,5 +17276,315 @@
     "noTenant": "Najprv si založte firmu.",
     "loadError": "Podklad sa nepodarilo načítať. Skúste to prosím znova.",
     "ratesUnavailable": "Chýba výmenný kurz pre niektorý doklad v cudzej mene. Skúste to neskôr."
+  },
+  "countryTools": {
+    "badge": "Krajina: {country}",
+    "euroArea": "Eurozóna",
+    "checked": "Sumy a zdroje sme naposledy overili {date}.",
+    "index": {
+      "title": "Nástroje podľa krajín",
+      "lead": "Pravidlá sa v každej krajine líšia. Každý z týchto nástrojov vychádza z práva jednej krajiny alebo z kurzového lístka jednej centrálnej banky a hneď hore na stránke uvádza, o ktorú ide."
+    },
+    "rates": {
+      "name": "Kurzy {bank}",
+      "title": "Kurzy {bank} a prevodník meny {currency} ({country})",
+      "description": {
+        "daily": "Oficiálne kurzy voči mene {currency}, ako ich vyhlasuje {publisher}, pre každý pracovný deň vrátane minulých dní. S prevodníkom medzi ľubovoľnými dvoma menami z lístka.",
+        "monthly": "Oficiálne mesačné kurzy voči mene {currency}, ako ich vyhlasuje {publisher}. S prevodníkom medzi ľubovoľnými dvoma menami z lístka.",
+        "quarterly": "Oficiálne štvrťročné kurzy voči mene {currency}, ako ich vyhlasuje {publisher}. S prevodníkom medzi ľubovoľnými dvoma menami z lístka."
+      },
+      "sources": {
+        "ecb": "Európska centrálna banka vyhlasuje referenčné kurzy eura každý pracovný deň okolo 16:00 SEČ. Mnohé firmy v eurozóne podľa nich prepočítavajú faktúry v cudzej mene.",
+        "nbp": "Narodowy Bank Polski vyhlasuje každý poľský pracovný deň okolo obeda tabuľku A priemerných kurzov. Pre poľskú DPH sa faktúra v cudzej mene prepočíta podľa tabuľky z pracovného dňa pred vznikom daňovej povinnosti.",
+        "mnb": "Magyar Nemzeti Bank vyhlasuje oficiálne kurzy forintu každý maďarský pracovný deň. Niektoré meny uvádza za 100 jednotiek.",
+        "bnr": "Banca Națională a României vyhlasuje referenčné kurzy každý bankový deň okolo 13:00. Pre rumunskú DPH sa faktúra v cudzej mene zvyčajne prepočíta kurzom vyhláseným v bankový deň pred vznikom daňovej povinnosti.",
+        "riksbank": "Sveriges Riksbank vyhlasuje denné stredné kurzy švédskej koruny každý švédsky bankový deň.",
+        "nationalbanken": "Danmarks Nationalbank vyhlasuje kurzy dánskej koruny každý dánsky bankový deň, a to za 100 jednotiek cudzej meny.",
+        "norges-bank": "Norges Bank vyhlasuje kurzy nórskej koruny každý nórsky bankový deň. Niektoré meny uvádza za 100 jednotiek.",
+        "hmrc": "HM Revenue & Customs vyhlasuje kurz na každý mesiac. Britské firmy podľa neho môžu prepočítavať sumy v cudzej mene pre clo a DPH.",
+        "rba": "Reserve Bank of Australia vyhlasuje orientačné kurzy austrálskeho dolára každý pracovný deň o 16:00 sydneyského času.",
+        "bank-of-canada": "Bank of Canada vyhlasuje každý pracovný deň do 16:30 východoamerického času jeden denný priemerný kurz každej meny voči kanadskému doláru.",
+        "us-treasury": "Ministerstvo financií USA (U.S. Treasury) vyhlasuje každý štvrťrok kurzy na vykazovanie. Používajú ich federálne úrady a firmy často aj na výkazy v USA."
+      },
+      "frequency": {
+        "daily": "vyhlasuje sa každý pracovný deň",
+        "monthly": "jeden kurz na celý mesiac",
+        "quarterly": "jeden kurz na celý štvrťrok"
+      },
+      "listDate": "Kurzový lístok {bank} zo dňa {date}",
+      "code": "Mena",
+      "perUnit": "{base} za 1 jednotku",
+      "quoted": "Ako bolo vyhlásené",
+      "quotedPerBase": "{value} {code} = 1 {base}",
+      "quotedPerUnits": "{units} {code} = {value} {base}",
+      "source": "Zdroj: {publisher}",
+      "crossNote": "Krížový kurz cez menu {currency} podľa kurzového lístka {bank}.",
+      "unavailable": "Kurzy {bank} sa teraz nepodarilo načítať. Skúste to neskôr alebo ich nájdete priamo na webe {publisher}.",
+      "fallback": "Na deň {day} neexistuje kurzový lístok {bank}, preto platí lístok zo dňa {date}.",
+      "latestOnly": "{bank} zverejňuje v dátach len aktuálny kurzový lístok, preto tu minulé dni nemôžeme zobraziť.",
+      "vatRule": "{country}: pre DPH sa faktúra v cudzej mene prepočíta kurzom {bank} z posledného lístka vyhláseného pred vznikom daňovej povinnosti ({rule}).",
+      "noVatRule": "Daňové predpisy krajiny {country} neviažu prepočet pre DPH len na tento kurzový lístok. Skôr než ho použijete na faktúru, overte si, aký kurz váš daňový úrad uznáva.",
+      "how": {
+        "per_unit": "{bank} uvádza, koľko {currency} stojí jedna jednotka (alebo 100 jednotiek) každej meny. Tabuľka ukazuje tento údaj tak, ako bol vyhlásený, aj prepočítaný na 1 jednotku.",
+        "per_base": "{bank} uvádza, koľko jednotiek každej meny dostanete za 1 {currency}. Tabuľka ukazuje tento údaj tak, ako bol vyhlásený, aj prepočítaný na {currency} za 1 jednotku.",
+        "cross": "Dvojica mien bez {currency} sa prepočíta cez {currency} (krížový kurz). Práve takto sa majú kurzy z lístka jednej banky kombinovať.",
+        "cache": "Kurzy berieme priamo z oficiálneho dátového zdroja {bank}. Starší lístok sa už nikdy nemení, aktuálny obnovujeme každú hodinu."
+      }
+    },
+    "regimes": {
+      "common": {
+        "validFor": "Sumy pre zdaňovacie obdobie {year}.",
+        "disclaimer": "Výsledok je hrubý odhad podľa pravidiel pre krajinu {country} v bežnom prípade. Nenahrádza miestneho účtovníka ani daňového poradcu a nepočíta s ďalšími príjmami, odpočtami ani osobitnými prípadmi. Skôr než sa naň spoľahnete, overte si to v oficiálnych zdrojoch nižšie.",
+        "sources": "Oficiálne zdroje",
+        "yes": "Áno",
+        "no": "Nie",
+        "months": "{n, plural, one {# mesiac} few {# mesiace} other {# mesiacov}}"
+      },
+      "it-forfettario": {
+        "name": "Kalkulačka talianskeho režimu forfettario",
+        "title": "Kalkulačka regime forfettario 2026 (Taliansko): náhradná daň 15 % alebo 5 %",
+        "description": "Vypočítajte daň v talianskom regime forfettario na rok 2026: koeficient ziskovosti podľa činnosti, odvody INPS, zvýhodnená sadzba 15 % alebo 5 % pre začínajúcich a limity 85 000 € a 100 000 €.",
+        "lead": "Taliansky paušálny režim pre živnostníkov: namiesto dane z príjmov zo skutočného zisku platíte jednu náhradnú daň z pevne určeného podielu tržieb. Zadajte tržby a činnosť a uvidíte daň za rok 2026.",
+        "fields": {
+          "revenue": "Tržby prijaté v roku",
+          "activity": "Činnosť",
+          "contributions": "Sociálne odvody zaplatené v roku (INPS)",
+          "startup": "Nové podnikanie (rok začatia a štyri roky po ňom)"
+        },
+        "options": {
+          "activity": {
+            "trade": "Potravinárstvo, obchod, ubytovanie a reštaurácie (40 %)",
+            "streetOther": "Pouličný a trhový predaj nepotravinového tovaru (54 %)",
+            "intermediaries": "Obchodní sprostredkovatelia a zástupcovia (62 %)",
+            "construction": "Stavebníctvo a nehnuteľnosti (86 %)",
+            "professional": "Odborné, vedecké, technické, finančné, vzdelávacie a zdravotnícke služby (78 %)",
+            "other": "Ostatné činnosti (67 %)"
+          }
+        },
+        "lines": {
+          "grossIncome": "Príjem podľa koeficientu",
+          "taxableIncome": "Základ dane po odpočítaní odvodov",
+          "tax": "Náhradná daň"
+        },
+        "warnings": {
+          "exitNextYear": "Tržby nad 85 000 €: režim od budúceho roka končí.",
+          "exitNow": "Tržby nad 100 000 €: režim končí už v tomto roku a od chvíle prekročenia limitu platí bežná DPH a daň z príjmov."
+        },
+        "how": [
+          "Tržby sa vynásobia koeficientom ziskovosti vašej činnosti (kód ATECO). Výsledok je váš príjem, skutočné náklady sa neodpočítavajú.",
+          "Od tohto príjmu sa odpočítajú sociálne odvody zaplatené v roku. Náhradná daň nahrádza daň z príjmov, regionálne a obecné prirážky aj IRAP.",
+          "Sadzba je 15 %. V roku začatia podnikania a štyri roky po ňom je sadzba 5 %, ak ste v predchádzajúcich troch rokoch podobnú činnosť nevykonávali a nové podnikanie nie je pokračovaním bývalého zamestnania.",
+          "Do režimu môžete vstúpiť, ak tržby v predchádzajúcom roku neprekročili 85 000 €. Faktúry sú bez DPH a uvádzajú to v poznámke."
+        ]
+      },
+      "fr-micro": {
+        "name": "Kalkulačka pre francúzskeho micro-entrepreneur",
+        "title": "Kalkulačka micro-entrepreneur 2026 (Francúzsko): odvody a daň z príjmov",
+        "description": "Odhadnite sociálne odvody a daň z príjmov francúzskeho micro-entrepreneur na rok 2026: predaj, služby alebo slobodné povolania, versement libératoire alebo paušálny odpočet a limity obratu.",
+        "lead": "Francúzsky režim micro-entrepreneur: sociálne odvody sú pevný podiel z obratu a daň z príjmov je buď pevný podiel z obratu (versement libératoire), alebo bežná progresívna daň z obratu po odpočítaní paušálu.",
+        "fields": {
+          "revenue": "Obrat za rok",
+          "activity": "Činnosť",
+          "liberatoire": "Versement libératoire (daň z príjmov platená spolu s odvodmi)"
+        },
+        "options": {
+          "activity": {
+            "sales": "Predaj tovaru, jedlo na mieste, ubytovanie",
+            "services": "Obchodné a remeselné služby (BIC)",
+            "liberal": "Slobodné povolania (BNC, všeobecný režim)",
+            "cipav": "Regulované slobodné povolania (CIPAV)"
+          }
+        },
+        "lines": {
+          "social": "Sociálne odvody",
+          "liberatoire": "Daň z príjmov (versement libératoire)",
+          "total": "Spolu na zaplatenie",
+          "allowance": "Paušálny odpočet nákladov",
+          "taxableIncome": "Príjem, ktorý uvediete v daňovom priznaní"
+        },
+        "warnings": {
+          "overThreshold": "Obrat nad limitom režimu micro pre túto činnosť: ak ho prekročíte dva roky po sebe, režim micro končí."
+        },
+        "how": [
+          "Sociálne odvody sú obrat × sadzba vašej činnosti: 12,3 % pri predaji, 21,2 % pri obchodných a remeselných službách, 25,6 % pri slobodných povolaniach vo všeobecnom režime a 23,2 % pri poistených v CIPAV.",
+          "Bez versement libératoire sa odpočíta paušál na náklady (71 %, 50 % alebo 34 %, najmenej 305 €) a zvyšok sa zdaní spolu s ostatnými príjmami domácnosti podľa progresívnej stupnice.",
+          "S versement libératoire je daň z príjmov 1 %, 1,7 % alebo 2,2 % z obratu a platí sa spolu s odvodmi. Môžete si ho zvoliť, len ak zdaniteľný príjem vašej domácnosti pred dvoma rokmi neprekročil stanovený limit.",
+          "Limity na rok 2026: 203 100 € pri predaji a ubytovaní, 83 600 € pri službách. Malý príspevok na vzdelávanie (CFP) ani miestne dane nie sú započítané."
+        ]
+      },
+      "pt-simplificado": {
+        "name": "Kalkulačka portugalského zjednodušeného režimu",
+        "title": "Kalkulačka regime simplificado 2026 (Portugalsko): základ dane",
+        "description": "Vypočítajte základ dane v portugalskom regime simplificado pre kategóriu B: koeficienty 0,15, 0,75 a 0,35, zníženie pre začínajúcich podnikateľov a limit 200 000 €.",
+        "lead": "V portugalskom zjednodušenom režime sa živnostníci zdaňujú z pevne určeného podielu tržieb. Zadajte tržby a činnosť a uvidíte príjem, ktorý ide do vášho priznania k IRS.",
+        "fields": {
+          "revenue": "Tržby za rok",
+          "activity": "Činnosť",
+          "start": "Rok podnikania"
+        },
+        "options": {
+          "activity": {
+            "sales": "Predaj tovaru, reštaurácie a hotely (0,15)",
+            "professions": "Profesie z tabuľky čl. 151 (0,75)",
+            "services": "Ostatné služby (0,35)"
+          },
+          "start": {
+            "none": "Tretí rok alebo neskôr",
+            "first": "Prvý rok (koeficient −50 %)",
+            "second": "Druhý rok (koeficient −25 %)"
+          }
+        },
+        "lines": {
+          "taxableIncome": "Základ dane (kategória B)"
+        },
+        "warnings": {
+          "overThreshold": "Tržby nad 200 000 €: zjednodušený režim je určený pre tržby do tejto výšky a ich prekročenie vás môže presunúť do riadneho účtovníctva. Overte si čl. 28 zákona o IRS."
+        },
+        "how": [
+          "Základ dane sú tržby × koeficient činnosti (čl. 31 CIRS): 0,15 pri predaji a pohostinstve, 0,75 pri profesiách uvedených v tabuľke čl. 151 a 0,35 pri ostatných službách.",
+          "V prvom a druhom roku podnikania sa koeficienty 0,75 a 0,35 znižujú o 50 % a 25 %, ak v týchto rokoch nemáte príjmy zo zamestnania ani dôchodok a neukončili ste inú činnosť pred menej ako piatimi rokmi.",
+          "Pri koeficientoch 0,75 a 0,35 musí byť 15 % tržieb podložených výdavkami alebo odpočtami na portáli e-fatura. Čo chýba, sa pripočíta k základu dane. Kalkulačka počíta s tým, že nič nechýba.",
+          "Príjem sa potom zdaní progresívnou sadzbou IRS spolu s ostatnými príjmami domácnosti. To už táto kalkulačka nepočíta."
+        ]
+      },
+      "pl-ryczalt": {
+        "name": "Kalkulačka poľského ryczałtu",
+        "title": "Kalkulačka ryczałt 2026 (Poľsko): paušálna daň a zdravotné poistenie",
+        "description": "Vypočítajte poľský ryczałt od przychodów ewidencjonowanych na rok 2026: sadzba podľa činnosti, pásmo zdravotného poistenia a jeho 50 % odpočet, sociálne odvody a limit.",
+        "lead": "Poľská paušálna daň z evidovaných príjmov: pevná sadzba z tržieb, bez odpočtu nákladov. Zadajte ročné tržby a sadzbu svojej činnosti a uvidíte daň a zdravotné poistenie za rok 2026.",
+        "fields": {
+          "revenue": "Tržby za rok",
+          "rate": "Sadzba pre vašu činnosť",
+          "social": "Zaplatené sociálne odvody (ZUS)"
+        },
+        "options": {
+          "rate": {
+            "2": "2 % – predaj vlastných poľnohospodárskych produktov",
+            "3": "3 % – obchod, reštaurácie (okrem alkoholu)",
+            "10": "10 % – predaj práv k nehnuteľnostiam",
+            "12": "12 % – IT služby",
+            "14": "14 % – zdravotnícke služby, architektúra, inžinierstvo",
+            "15": "15 % – niektoré služby, napr. reklama, prieskum trhu",
+            "17": "17 % – niektoré slobodné povolania",
+            "8_5": "8,5 % (nad 100 000 PLN 12,5 %) – prenájom a ďalšie služby",
+            "5_5": "5,5 % – výroba a stavebníctvo"
+          }
+        },
+        "lines": {
+          "health": "Zdravotné poistenie za rok",
+          "taxBase": "Tržby po odpočtoch",
+          "tax": "Paušálna daň"
+        },
+        "warnings": {
+          "overLimit": "Tržby nad limitom (2 000 000 €): ryczałt budúci rok použiť nemôžete."
+        },
+        "how": [
+          "Daň sú tržby × sadzba činnosti. Náklady sa neodpočítavajú, ale odpočítavajú sa sociálne odvody zaplatené do ZUS a 50 % zaplateného zdravotného poistenia.",
+          "Zdravotné poistenie je v roku 2026 pevná mesačná suma podľa ročných tržieb: 498,35 PLN do 60 000 PLN, 830,58 PLN do 300 000 PLN a 1 495,04 PLN nad túto hranicu. Kalkulačka počíta 12 mesiacov.",
+          "Pri sadzbe 8,5 % sa tržby nad 100 000 PLN ročne zdania sadzbou 12,5 %. Kalkulačka to rozpočíta na základ po odpočtoch pomerne.",
+          "Ryczałt môžete použiť, ak tržby v predchádzajúcom roku neprekročili 2 000 000 € (8 517 200 PLN na rok 2026). Sadzba sa riadi kódom PKWiU každej činnosti. Skôr než sa na výsledok spoľahnete, overte si ten svoj."
+        ]
+      },
+      "hu-kata": {
+        "name": "Kalkulačka maďarskej KATA",
+        "title": "Kalkulačka KATA 2026 (Maďarsko): paušálna daň a 40 % daň nad limit",
+        "description": "Vypočítajte maďarskú paušálnu daň KATA na rok 2026: 50 000 HUF mesačne, ročný limit 18 miliónov HUF pomerne podľa mesiacov a 40 % daň z tržieb nad limit.",
+        "lead": "Maďarská paušálna daň pre malých živnostníkov: pevná mesačná suma pokryje daň z príjmov aj odvody. Zadajte tržby a počet mesiacov v KATA a uvidíte, koľko zaplatíte za rok 2026.",
+        "fields": {
+          "revenue": "Tržby v roku",
+          "months": "Mesiace v KATA"
+        },
+        "lines": {
+          "flat": "Paušálna daň",
+          "cap": "Limit tržieb pre tieto mesiace",
+          "special": "Daň z tržieb nad limit",
+          "total": "Spolu za rok"
+        },
+        "warnings": {
+          "overCap": "Tržby nad limitom: z prebytku sa platí daň 40 %, a to do 25. februára nasledujúceho roka."
+        },
+        "how": [
+          "Paušálna daň je 50 000 HUF za každý začatý mesiac v KATA. Mesiace, keď ste celé poberali nemocenské alebo rodičovské dávky, alebo keď bolo podnikanie prerušené, sú bez dane, ak v nich nemáte žiadne tržby.",
+          "Ročný limit tržieb je 18 miliónov HUF, alebo 1,5 milióna HUF za každý mesiac v KATA, ak ste v nej neboli celý rok. Tržby nad limit sa zdaňujú sadzbou 40 %.",
+          "KATA môžu využiť len živnostníci na hlavnú činnosť a len pri predaji súkromným osobám: príjem od firmy alebo iného platiteľa ukončí KATA odo dňa pred jeho prijatím.",
+          "Po 30. novembri 2026 už do KATA nikto vstúpiť nemôže. Od roku 2027 ju nahrádza nový zákon a tí, ktorí už v KATA sú, v nej môžu zostať. Skôr než budete plánovať rok 2027, overte si nové pravidlá."
+        ]
+      },
+      "ro-micro": {
+        "name": "Kalkulačka rumunskej dane mikropodnikov",
+        "title": "Kalkulačka dane mikropodnikov 2026 (Rumunsko): 1 % z tržieb",
+        "description": "Vypočítajte rumunskú daň z príjmov mikropodnikov na rok 2026: jedna sadzba 1 % z tržieb pre firmy s tržbami do 100 000 €.",
+        "lead": "Rumunské mikropodniky platia daň z tržieb namiesto dane zo zisku. Od roku 2026 platí jedna sadzba 1 %. Zadajte ročné tržby a uvidíte daň.",
+        "fields": {
+          "revenue": "Tržby za rok"
+        },
+        "lines": {
+          "tax": "Daň mikropodnikov"
+        },
+        "how": [
+          "Daň je 1 % zo zdaniteľných tržieb za rok a platí sa štvrťročne.",
+          "Firma môže režim použiť, ak jej tržby v predchádzajúcom roku neprekročili 100 000 € prepočítaných kurzom BNR ku koncu toho roka a spĺňa ďalšie podmienky (aspoň jeden zamestnanec, podiely vlastníkov v iných mikropodnikoch).",
+          "Ak tržby počas roka prekročia 100 000 €, firma od tohto štvrťroka prechádza na daň zo zisku.",
+          "Dividendy vyplatené vlastníkom sa zdaňujú osobitne a do tohto výpočtu nepatria."
+        ]
+      },
+      "at-basispauschalierung": {
+        "name": "Kalkulačka rakúskeho paušálu na výdavky",
+        "title": "Kalkulačka Basispauschalierung 2026 (Rakúsko): paušál 15 % alebo 6 %",
+        "description": "Vypočítajte zisk v rakúskej Basispauschalierung na rok 2026: paušálne výdavky 15 % (max. 63 000 €) alebo 6 % (max. 25 200 €), náklady odpočítateľné navyše a limit 420 000 €.",
+        "lead": "Rakúsko umožňuje malým firmám odpočítať namiesto evidencie jednotlivých nákladov pevný podiel obratu ako výdavky. Zadajte obrat a činnosť a uvidíte zisk, ktorý ide do priznania k dani z príjmov za rok 2026.",
+        "fields": {
+          "revenue": "Obrat za rok (bez DPH)",
+          "activity": "Činnosť",
+          "goods": "Tovar, materiál a mzdy",
+          "social": "Zaplatené sociálne poistenie (SVS)"
+        },
+        "options": {
+          "activity": {
+            "general": "Väčšina podnikania (15 %, najviac 63 000 €)",
+            "reduced": "Poradenstvo, písanie, prednášky, výučba (6 %, najviac 25 200 €)"
+          }
+        },
+        "lines": {
+          "flat": "Paušálne výdavky",
+          "profit": "Zisk"
+        },
+        "warnings": {
+          "overLimit": "Obrat nad 420 000 €: ak to bol obrat predchádzajúceho roka, paušál použiť nemôžete."
+        },
+        "how": [
+          "Paušálne výdavky sú 15 % z obratu, najviac 63 000 €. Pri poradenskej, spisovateľskej, prednáškovej, vedeckej, pedagogickej a podobnej činnosti a pri konateľoch, ktorí sú zároveň spoločníkmi, je to 6 %, najviac 25 200 €.",
+          "Nákupy tovaru a materiálu, mzdy a sociálne poistenie sa odpočítavajú navyše k paušálu. Všetky ostatné náklady paušál pokrýva.",
+          "Paušál môžete použiť, ak obrat v predchádzajúcom roku neprekročil 420 000 €. Keď z neho odídete, päť rokov sa k nemu nemôžete vrátiť.",
+          "Zisk sa potom zdaní progresívnou sadzbou dane z príjmov. Nezdaniteľná časť zisku (Gewinnfreibetrag) a ďalšie odpočty tu nie sú započítané."
+        ]
+      },
+      "gb-trading-allowance": {
+        "name": "Kalkulačka britského trading allowance",
+        "title": "Kalkulačka trading allowance 2026/27 (Veľká Británia): 1 000 £ alebo výdavky",
+        "description": "Zistite, či vám nižší zdaniteľný zisk dá britský trading allowance vo výške 1 000 £, alebo skutočné výdavky, a či malé príjmy z podnikania musíte vôbec priznať.",
+        "lead": "Vo Veľkej Británii je prvých 1 000 £ ročných príjmov z podnikania oslobodených od dane. Nad túto sumu odpočítate buď 1 000 £, alebo skutočné výdavky. Zadajte príjmy a výdavky a uvidíte, čo sa oplatí viac.",
+        "fields": {
+          "revenue": "Hrubé príjmy z podnikania za daňový rok",
+          "expenses": "Uznateľné výdavky"
+        },
+        "lines": {
+          "withAllowance": "Zisk s odpočtom 1 000 £",
+          "withExpenses": "Zisk so skutočnými výdavkami",
+          "best": "Nižší zdaniteľný zisk"
+        },
+        "warnings": {
+          "noReport": "Príjmy do 1 000 £ vrátane: HMRC ich hlásiť ani podávať priznanie nemusíte.",
+          "useAllowance": "Nižší zisk vám dá trading allowance.",
+          "useExpenses": "Nižší zisk vám dajú skutočné výdavky."
+        },
+        "how": [
+          "Hrubé príjmy z podnikania do 1 000 £ za daňový rok (6. apríla až 5. apríla) sa nehlásia a nezdaňujú.",
+          "Nad 1 000 £ sa zaregistrujete do Self Assessment a vyberiete si: odpočítate buď paušál 1 000 £, alebo skutočné uznateľné výdavky, nie oboje.",
+          "Ak sú výdavky vyššie ako príjmy, so skutočnými výdavkami môžete vykázať stratu na započítanie. S paušálom to nejde.",
+          "Paušál sa nedá použiť na príjmy od vlastnej firmy alebo spoločnosti (partnership), od vášho zamestnávateľa ani od zamestnávateľa manžela či manželky. Daň z príjmov (Income Tax) a National Insurance zo zisku sa tu nepočítajú."
+        ]
+      }
+    }
   }
 }

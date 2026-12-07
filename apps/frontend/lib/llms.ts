@@ -4,8 +4,13 @@ import { brandsFor, comparedPages } from '@/lib/competitors';
 import { FEATURE_PAGES } from '@/lib/feature-pages';
 import { GLOSSARY } from '@/lib/glossary';
 import { glossaryText } from '@/lib/glossary-content';
+import { DOCUMENT_LANGUAGES } from '@faktur/cz-compliance';
 import { addonFaqParams, BANK_TRANSFER_SURCHARGE_PERCENT, COMPARISON, formatPlanPrice, PLANS, type PlanCurrency } from '@/lib/plans';
+import { pricingCaps } from '@/lib/pricing-caps';
+import { compareRowApplies, planLines } from '@/lib/pricing-country';
 import { CALCULATORS, GUIDES, GUIDES_HUB_LOCALES } from '@/lib/public-tools';
+import { CRYPTO_TAX_SLUG, cryptoCountryPath, liveCryptoCountries } from '@/lib/crypto-tax';
+import { countryName } from '@/lib/tool-countries';
 import { REFERRAL_REWARDS } from '@/lib/referral';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 import { staticSitemapPages } from '@/app/sitemap';
@@ -43,8 +48,12 @@ function price(currency: PlanCurrency, value: number) {
   return formatPlanPrice(value, currency, 'en');
 }
 
+// The plan lines and table rows as a Czech company sees them, the default of the main locale;
+// /pricing itself switches them per country.
+const CZ_CAPS = pricingCaps('CZ');
+
 function pricingLines(): string[] {
-  const plans = en.pricing.plans as Record<string, { name: string; tagline: string; features: string[] }>;
+  const plans = en.pricing.plans as Record<string, { name: string; tagline: string; features: Record<string, string> }>;
   return [
     ...PLANS.map((p) => {
       const copy = plans[p.key]!;
@@ -52,10 +61,10 @@ function pricingLines(): string[] {
         p.price.CZK.monthly === 0
           ? 'free, no time limit'
           : `${price('CZK', p.price.CZK.yearly)} / ${price('EUR', p.price.EUR.yearly)} a month billed yearly, ${price('CZK', p.price.CZK.monthly)} / ${price('EUR', p.price.EUR.monthly)} billed monthly`;
-      return `- ${copy.name} (${copy.tagline}): ${cost}. ${copy.features.join('; ')}.`;
+      return `- ${copy.name} (${copy.tagline}): ${cost}. ${planLines(p.key, CZ_CAPS).map((id) => copy.features[id]).filter(Boolean).join('; ')}.`;
     }),
     '',
-    `Prices exclude VAT. Card subscriptions can be cancelled any time. Paying by bank transfer against a proforma costs ${BANK_TRANSFER_SURCHARGE_PERCENT} % more and is in CZK only. ${en.pricing.limitsNote} ${en.pricing.aiCreditNote}`
+    `Prices exclude VAT. Card subscriptions can be cancelled any time. Paying by bank transfer against a proforma costs ${BANK_TRANSFER_SURCHARGE_PERCENT} % more and is in CZK only. The plan lines above are for a Czech company; elsewhere the Czech and Slovak tax tools are left out and the country's own tax calendar and e-invoice formats are listed instead. ${en.pricing.limitsNote} ${en.pricing.aiCreditNote}`
   ];
 }
 
@@ -81,7 +90,11 @@ function toolLines(): string[] {
     `- [Calculators](${url('en', '/calculators')}): free, no sign-up`,
     ...CALCULATORS.map((c) => `  - [${calc[c.key]!.name}](${url(enLocale(c.locales), `/calculators/${c.slug}`)}): ${calc[c.key]!.description}`),
     `- [Guides](${url(enLocale(GUIDES_HUB_LOCALES), '/guides')})`,
-    ...GUIDES.map((g) => `  - [${guide[g.key]!.name}](${url(enLocale(g.locales), `/guides/${g.slug}`)}): ${guide[g.key]!.description}`),
+    ...GUIDES.flatMap((g) => [
+      `  - [${guide[g.key]!.name}](${url(enLocale(g.locales), `/guides/${g.slug}`)}): ${guide[g.key]!.description}`,
+      // Every crypto country page is written and indexed in English.
+      ...(g.slug === CRYPTO_TAX_SLUG ? liveCryptoCountries('en').map((c) => `    - [Crypto tax in ${countryName(c.code, 'en')}](${url('en', cryptoCountryPath(c.code))})`) : [])
+    ]),
     `- [Glossary](${url(routing.defaultLocale, '/glossary')}): Czech and Slovak invoicing and VAT terms, each with a definition, an example and the law`,
     ...GLOSSARY.map((term) => {
       const text = glossaryText('en', term.slug)!;
@@ -123,6 +136,7 @@ function described(): Set<string> {
     ...CALCULATORS.map((c) => `/calculators/${c.slug}`),
     '/guides',
     ...GUIDES.map((g) => `/guides/${g.slug}`),
+    ...liveCryptoCountries('en').map((c) => cryptoCountryPath(c.code)),
     '/glossary',
     ...GLOSSARY.map((t) => `/glossary/${t.slug}`)
   ]);
@@ -135,18 +149,19 @@ function morePages(): string[] {
     .map((p) => `- ${url(homeLocale(p.locales), p.path)}`);
 }
 
-const SUMMARY = `> ${SITE_NAME} is an online invoicing app for freelancers (OSVČ in Czechia, SZČO in Slovakia) and small companies in the Czech Republic and Slovakia. It has a free plan with no time limit, and works in Czech, Slovak and English.`;
+const SUMMARY = `> ${SITE_NAME} is an online invoicing app for freelancers (OSVČ in Czechia, SZČO in Slovakia) and small companies. It started in the Czech Republic and Slovakia and is open to companies from 20 more countries. It has a free plan with no time limit, and works in Czech, Slovak and English.`;
 
 const FACTS = [
-  'Who it is for: sole traders and small companies invoicing in CZK or EUR, VAT payers and non-payers alike, and their accountants.',
-  'Markets: Czech Republic and Slovakia. Customers are looked up in the Czech ARES and Slovak RPO registers and checked in EU VIES.',
+  'Who it is for: sole traders and small companies, VAT payers and non-payers alike, and their accountants.',
+  'Markets: Czech Republic and Slovakia, plus Austria, Cyprus, Denmark, Estonia, Finland, Germany, Ireland, Latvia, Lithuania, Luxembourg, Malta, the Netherlands, Sweden, the UK, the US, Canada, Australia, New Zealand, Singapore and Hong Kong. Invoices use the tax IDs, VAT rates and tax calendar of the company’s country.',
+  'Customers are looked up in the Czech ARES and Slovak RPO registers and checked in EU VIES.',
   'Invoices carry a QR payment code: QR Platba (SPAYD) for Czech accounts, PAY by square for Slovak IBANs.',
-  'Documents: invoices, proforma invoices, credit notes and quotes, in Czech, Slovak or English, in foreign currencies with central-bank rates.',
-  'Exports: ISDOC for Czech accounting software, UBL e-invoices (Peppol BIS 3.0), CSV and exports for Pohoda and Money S3. Sending over the Peppol network for the Slovak e-invoicing mandate from 2027 is in progress.',
-  'Drafts are checked for the details Czech and Slovak VAT and commercial law require before sending.',
+  'Documents: invoices, proforma invoices, credit notes and quotes, in any of 16 languages, in foreign currencies with central-bank rates (ČNB for Czech companies, ECB for the others).',
+  'Exports: UBL e-invoices (Peppol BIS 3.0), XRechnung for German companies and CSV. Czech and Slovak companies also get ISDOC and exports for Pohoda and Money S3. Sending over the Peppol network for the Slovak e-invoicing mandate from 2027 is in progress.',
+  'Drafts are checked before sending for the details the law requires: Czech and Slovak VAT and commercial law, or the invoice rules of the company’s country.',
   'AI: an invoice can be drafted from a voice or text message (Telegram, WhatsApp) and receipts read from a photo. Plans include AI credits, or you can use your own AI key without limits.',
   'Payments: bank payment matching, Fio bank sync, PayPal sync, reminders, partial payments, a client portal and card payments on invoices (Plus and up).',
-  'Tax: VAT threshold tracking, a tax calendar, income tax figures, and on Plus the VAT return, control statement and EC sales list (EPO in Czechia, eDane in Slovakia).',
+  'Tax: VAT threshold tracking, a tax calendar, income tax figures, and on Plus the VAT return, control statement and EC sales list (EPO in Czechia, eDane in Slovakia). Companies in the UK, Ireland, Australia, New Zealand, Canada and Singapore see the box figures for their VAT or GST return.',
   `Accountants: from the Start plan, one accountant gets access to a client's company free of charge.`,
   `Guest invoice: ${url(routing.defaultLocale, '/create-invoice')} creates a PDF invoice with no sign-up and stores nothing.`
 ].map((f) => `- ${f}`);
@@ -209,7 +224,9 @@ function comparisonTable(): string[] {
     `|---|${names.map(() => '---').join('|')}|`,
     ...COMPARISON.flatMap((g) => [
       `| **${groups[g.group] ?? g.group}** |${names.map(() => ' ').join('|')}|`,
-      ...g.rows.map(([row, values]) => `| ${rows[row] ?? row} | ${values.map(cell).join(' | ')} |`)
+      ...g.rows
+        .filter(([row]) => compareRowApplies(row, CZ_CAPS))
+        .map(([row, values]) => `| ${fill(rows[row] ?? row, { count: DOCUMENT_LANGUAGES.length })} | ${values.map(cell).join(' | ')} |`)
     ])
   ];
 }

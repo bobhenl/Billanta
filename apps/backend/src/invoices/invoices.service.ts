@@ -8,13 +8,16 @@ import {
   checkInvoiceRequirements,
   documentKeyWrap,
   documentLanguageOf,
+  generateCiiXml,
   generateIsdocXml,
   generateUblInvoiceXml,
   generateXRechnungXml,
   isLegacyCountry,
+  parsePeppolParticipantId,
   validatePeppolInvoice,
   validateXRechnung,
   type DocumentLanguage,
+  type HomeCurrency,
   type PeppolIssue,
   type RequirementIssue,
   type IsdocInvoiceInput,
@@ -25,9 +28,8 @@ import {
 import { and, asc, desc, eq, gt, gte, ilike, inArray, isNotNull, isNull, lt, ne, notInArray, or, sql } from "drizzle-orm";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import { fuzzyScore } from "../common/fuzzy";
-import { getCnbDay } from "../exports/cnb-rates";
 import { getHomeRateDay } from "../exports/home-rates";
-import { exchangeRateSettingsOf, isCnbRate, resolveRateMode, type StoredRateMode } from "./exchange-rate-mode";
+import { exchangeRateSettingsOf, isCnbRate, rateModeOf, resolveRateMode, type StoredRateMode } from "./exchange-rate-mode";
 import * as schema from "../../drizzle/schema";
 import { withIdempotencyKey } from "../common/idempotency";
 import { buildInvoiceEmail, EmailService, type EmailAttachment, type EmailCustomization, type SendInvoiceEmailParams } from "../email/email.service";
@@ -71,7 +73,14 @@ import { buyerDetailsLinkOf, clientPortalLinkOf, invoiceLinkOf, newShortKey } fr
 import { paymentDraftDescriptionAlwaysOf, paymentDraftDescriptionOf } from "../tenants/invoice-form-prefs";
 import { BRAND_CREDIT_TENANT_FIELDS, brandCreditFor, creditLangOf } from "./brand-credit";
 import { EXTRA_FILE_DRAFT, EXTRA_FILE_PREFIX } from "./invoice-pdf-labels";
-import { assertXRechnungCountry, xrechnungInput } from "./xrechnung-input";
+import {
+  assertHybridPdfCountry,
+  assertXRechnungCountry,
+  ciiProfileOf,
+  hybridCiiOptions,
+  leitwegIdFor,
+  xrechnungInput,
+} from "./xrechnung-input";
 import { amountLeftToPay, isRemindableDocument } from "./invoice-reminders.util";
 import { appendNoteLine } from "../bank-reconciliation/payment-note";
 import { assertLegacyCountry, tenantDocumentDefaults, tenantHomeCurrency, tenantHomeCurrencyOf, tenantTaxCountry } from "../tenants/home-currency";
@@ -252,24 +261,26 @@ export function rateModeAfterEdit(
 }
 
 /**
- * `rateModeAfterEdit`, except that a new rate equal to ČNB's for the
- * document's day (the "Načíst z ČNB" button) is stored as the ČNB rate with
- * its list day instead of as a plain typed rate.
+ * `rateModeAfterEdit`, except that a new rate equal to the official one for
+ * the document's day (the "Načíst z ČNB" button; ECB or the home list of a
+ * pack company) is stored as that list's rate with its list day instead of
+ * as a plain typed rate.
  */
 export async function rateAfterEdit(
   invoice: Pick<InvoiceRow, "currency" | "exchangeRate" | "exchangeRateMode" | "taxableSupplyDate" | "issueDate">,
   values: Partial<typeof schema.invoices.$inferInsert>,
+  home: HomeCurrency = "CZK",
 ): Promise<Partial<typeof schema.invoices.$inferInsert>> {
   const change = rateModeAfterEdit(invoice, values);
   if (change.exchangeRateMode !== "manual" || values.exchangeRate == null) return change;
   const currency = (values.currency ?? invoice.currency).toUpperCase();
   const supply = values.taxableSupplyDate !== undefined ? values.taxableSupplyDate : invoice.taxableSupplyDate;
   const day = supply ?? values.issueDate ?? invoice.issueDate;
-  if (currency === "CZK" || !day) return change;
-  const cnb = await getCnbDay(new Date(day));
-  const cnbRate = cnb?.rates.get(currency)?.rate ?? null;
-  if (!isCnbRate(Number(values.exchangeRate), cnbRate)) return change;
-  return { exchangeRate: cnbRate!.toFixed(6), exchangeRateMode: "cnb_daily", exchangeRateDate: cnb!.date };
+  if (currency === home || !day) return change;
+  const official = await getHomeRateDay(home, currency, new Date(day));
+  if (!official || !isCnbRate(Number(values.exchangeRate), official.rate)) return change;
+  // CZK rates keep the 6 decimals ČNB-era documents have; EUR per HUF needs more.
+  return { exchangeRate: official.rate.toFixed(home === "CZK" ? 6 : 10), exchangeRateMode: rateModeOf(official.source), exchangeRateDate: official.date };
 }
 
 /** Per-field audit entries ("seller.dic: CZ1 → CZ2") between two party snapshots. */
@@ -798,9 +809,9 @@ export class InvoicesService {
     if (dto.contact_id !== undefined && (dto.contact_id ?? null) !== invoice.contactId && dto.buyer_contact_person === undefined) {
       values.buyerContactPerson = newContact?.contactPerson ?? null;
     }
-    // A rate changed by hand on an issued document is no longer the ČNB or
-    // annual rate it was printed as; label it as a plain rate from now on.
-    if (issued) Object.assign(values, await rateAfterEdit(invoice, values));
+    // A rate changed by hand on an issued document is no longer the official
+    // or annual rate it was printed as; label it as a plain rate from now on.
+    if (issued && values.exchangeRate !== undefined) Object.assign(values, await rateAfterEdit(invoice, values, await tenantHomeCurrency(db, tenantId)));
     const changes = this.audit?.diff(invoice as Record<string, unknown>, values as Record<string, unknown>) ?? [];
     if (issued) changes.push(...(await this.snapshotAfterEdit(db, tenantId, invoice, values)));
 
@@ -2468,8 +2479,10 @@ export class InvoicesService {
   /**
    * The home-currency rate a document gets at issue and how it was chosen:
    * a rate typed on the draft, or the official list valid on the taxable
-   * supply date (issue date when there is none): ČNB, or ECB for a Slovak
-   * company (home-rates.ts). A typed rate that is the official one for that
+   * supply date (issue date when there is none): ČNB, ECB for a Slovak
+   * company, the home currency's own list (or an ECB cross rate) for a pack
+   * company (home-rates.ts), stored under the mode of the list really used.
+   * A typed rate that is the official one for that
    * day (the form's "Načíst kurz" button) is stored as such, with its list
    * day. The jednotný kurz never goes on a document (exchange-rate-mode.ts).
    * Nothing for documents in the home currency.
@@ -2498,8 +2511,9 @@ export class InvoicesService {
       // Sealed amounts: the VAT is unknown here, so the conversion line is never left out for it.
       totalVat: amountsSealed(invoice) ? 1 : computeVatBreakdown(lineItems, { reverseCharge: invoice.reverseCharge }).totalVat,
       manualRate,
-      manualIsCnb: manualRate != null && isCnbRate(manualRate, official?.rate),
+      manualIsOfficial: manualRate != null && isCnbRate(manualRate, official?.rate),
       home,
+      official: official?.source ?? null,
     });
     if (source === "manual") return { exchangeRate: invoice.exchangeRate, exchangeRateMode: mode, exchangeRateDate: null };
     return { exchangeRate: official ? official.rate.toFixed(10) : null, exchangeRateMode: mode, exchangeRateDate: official?.date ?? null };
@@ -2772,6 +2786,9 @@ export class InvoicesService {
       prepaidAmount: proformaDeposit(invoice, related) || undefined,
       paymentMethod: invoice.paymentMethod,
       paymentMethodLabel: invoice.paymentMethodLabel,
+      // The buyer's own Peppol address wins over the one its IDs give: a
+      // company may receive under another scheme (e.g. its VAT number).
+      endpoints: { customer: parsePeppolParticipantId(contact?.taxIds?.peppol) },
     };
     return { invoice, input, options, lineItems, related, tenant, contact };
   }
@@ -2783,10 +2800,34 @@ export class InvoicesService {
    * (§ 27 Abs. 38 UStG). `leitwegId` routes it to a public buyer.
    */
   async generateInvoiceXRechnung(db: TenantDb, tenantId: string, invoiceId: string, leitwegId?: string | null): Promise<string> {
-    const { tenant, input, options } = await this.ublInput(db, tenantId, invoiceId);
+    const { tenant, contact, input, options } = await this.ublInput(db, tenantId, invoiceId);
     assertXRechnungCountry(tenant);
-    const x = xrechnungInput(tenant, input, options, leitwegId);
+    const x = xrechnungInput(tenant, input, options, leitwegIdFor(contact, leitwegId));
     return generateXRechnungXml(x.input, x.options);
+  }
+
+  /**
+   * ZUGFeRD 2.x / Factur-X 1.0: the invoice PDF as PDF/A-3 with the CII XML
+   * of the same data embedded, for a company whose pack lists the format.
+   * Since 2025 a German buyer must accept it as an e-invoice
+   * (§ 14 Abs. 1 UStG; BMF letter of 15 October 2024, Rz. 35). The profile
+   * is EN 16931, or XRECHNUNG for a public buyer with a Leitweg-ID.
+   */
+  async generateInvoiceZugferd(
+    db: TenantDb,
+    tenantId: string,
+    invoiceId: string,
+    request: { profile?: string | null; leitwegId?: string | null } = {},
+  ): Promise<{ filename: string; content: Buffer }> {
+    const { invoice, tenant, contact, input, options, lineItems, related } = await this.ublInput(db, tenantId, invoiceId);
+    const flavor = assertHybridPdfCountry(tenant);
+    const leitwegId = leitwegIdFor(contact, request.leitwegId);
+    const profile = ciiProfileOf(request.profile, leitwegId);
+    const x = xrechnungInput(tenant, input, options, leitwegId);
+    const xml = generateCiiXml(x.input, hybridCiiOptions(x.input, x.options, flavor, profile, documentLanguageOf(invoice.language)));
+    const totals = computeVatBreakdown(lineItems, { reverseCharge: invoice.reverseCharge });
+    const content = await this.invoicePdfService.generate(invoice, contact, tenant, lineItems, totals, related, { xml, profile, flavor });
+    return { filename: `${invoiceFileBase(invoice)}.${flavor === "zugferd" ? "zugferd" : "factur-x"}.pdf`, content };
   }
 
   /** The German (BR-DE) pre-flight for the XRechnung export. */
@@ -2796,9 +2837,9 @@ export class InvoicesService {
     invoiceId: string,
     leitwegId?: string | null,
   ): Promise<{ issues: XRechnungIssue[] }> {
-    const { tenant, input, options } = await this.ublInput(db, tenantId, invoiceId);
+    const { tenant, contact, input, options } = await this.ublInput(db, tenantId, invoiceId);
     assertXRechnungCountry(tenant);
-    const x = xrechnungInput(tenant, input, options, leitwegId);
+    const x = xrechnungInput(tenant, input, options, leitwegIdFor(contact, leitwegId));
     return { issues: validateXRechnung(x.input, x.options) };
   }
 

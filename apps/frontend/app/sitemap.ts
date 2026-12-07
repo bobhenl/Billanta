@@ -6,6 +6,8 @@ import { FEATURE_PAGES } from '@/lib/feature-pages';
 import { GLOSSARY, glossaryLocales } from '@/lib/glossary';
 import { GLOSSARY_LOCALES } from '@/lib/glossary-content';
 import { CALCULATORS, GUIDES, GUIDES_HUB_LOCALES, REMINDERS, TEMPLATES } from '@/lib/public-tools';
+import { RATE_SOURCES, SIMPLIFIED_REGIMES } from '@faktur/cz-compliance';
+import { ratePagePath, regimePagePath } from '@/lib/country-tools';
 import { fetchBlogSitemap } from '@/lib/blog';
 import { fetchChangelogSitemap } from '@/lib/changelog';
 import { landingCountries } from '@/lib/open-countries';
@@ -18,6 +20,7 @@ import { fetchDirectory, isThin, MIN_INDEXED_LISTINGS, townsOf } from '@/lib/bus
 import { DIRECTORY_TRADES } from '@/lib/business-presets';
 import { SCHOOL_LESSONS, lessonTextLocales } from '@/lib/school-lessons';
 import { countryToolSitemapEntries } from '@/lib/tool-countries';
+import { cryptoCountrySitemapEntries } from '@/lib/crypto-tax';
 
 /**
  * Sitemap for the whole public site, sharded via Next's `generateSitemaps()`.
@@ -104,6 +107,9 @@ const STATIC_ENTRIES: UrlEntry[] = [
   // (lib/public-tools.ts); the sk copy of a Czech-rules page is noindex.
   { path: '/calculators', changeFrequency: 'monthly', priority: 0.7 },
   ...CALCULATORS.map((c): UrlEntry => ({ path: '/calculators/' + c.slug, changeFrequency: 'monthly', priority: 0.7, locales: c.locales })),
+  // Other countries' rate lists (new list every working day) and simplified regimes (lib/country-tools.ts).
+  ...RATE_SOURCES.map((s): UrlEntry => ({ path: ratePagePath(s), changeFrequency: s.frequency === 'daily' ? 'daily' : 'monthly', priority: 0.6 })),
+  ...SIMPLIFIED_REGIMES.map((r): UrlEntry => ({ path: regimePagePath(r), changeFrequency: 'yearly', priority: 0.6 })),
   { path: '/guides', changeFrequency: 'monthly', priority: 0.6, locales: GUIDES_HUB_LOCALES },
   ...GUIDES.map((g): UrlEntry => ({ path: '/guides/' + g.slug, changeFrequency: 'monthly', priority: 0.7, locales: g.locales })),
   // Glossary: one-country terms only in their own language (lib/glossary.ts).
@@ -139,7 +145,8 @@ function buildAllEntries(): UrlEntry[] {
   // Calculators per country (/calculators/vat/gb): live countries only (EXTRA_COUNTRIES, read at run
   // time, hence here and not in STATIC_ENTRIES), each in the languages it is indexed in.
   const countryToolEntries: UrlEntry[] = countryToolSitemapEntries().map((e) => ({ path: e.path, changeFrequency: 'monthly', priority: 0.6, locales: e.locales }));
-  return [...STATIC_ENTRIES, ...municipalityEntries, ...countryToolEntries];
+  const cryptoEntries: UrlEntry[] = cryptoCountrySitemapEntries().map((e) => ({ path: e.path, changeFrequency: 'monthly', priority: 0.6, locales: e.locales }));
+  return [...STATIC_ENTRIES, ...municipalityEntries, ...countryToolEntries, ...cryptoEntries];
 }
 
 function totalUrlCount(): number {
@@ -153,7 +160,8 @@ export function sitemapShardCount(): number {
 /**
  * Next 15 serves each shard at `/sitemap/<id>.xml` and emits no index file
  * at `/sitemap.xml` itself, so `robots.ts` lists every shard URL directly
- * (multiple `Sitemap:` lines are valid robots.txt).
+ * (multiple `Sitemap:` lines are valid robots.txt) and `sitemap.xml/route.ts`
+ * serves an index of the same list.
  */
 export function sitemapShardUrls(): string[] {
   return Array.from({ length: sitemapShardCount() }, (_, id) => `${SITE_URL}/sitemap/${id}.xml`);
