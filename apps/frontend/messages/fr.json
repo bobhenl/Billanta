@@ -136,7 +136,7 @@
       },
       "recurring": {
         "title": "Factures récurrentes et groupées",
-        "description": "Forfaits et loyers sont émis selon le calendrier prévu. À partir d’un modèle, vous facturez de nombreux clients d’un coup."
+        "description": "Forfaits et loyers sont facturés selon un calendrier, en brouillon à vérifier ou avec envoi automatique. Depuis un modèle, facturez plusieurs clients à la fois."
       },
       "templates": {
         "title": "Modèles et variables personnalisées",
@@ -2963,7 +2963,7 @@
         },
         "draft_ready": {
           "label": "Nouveau brouillon à vérifier",
-          "hint": "L’IA a préparé une facture à partir d’une note vocale ou d’un message et elle attend votre validation."
+          "hint": "L'IA a préparé un brouillon de facture à partir d'un message vocal ou texte, ou une facture récurrente a laissé un brouillon, en attente de validation."
         },
         "bank_import": {
           "label": "Import de relevé bancaire",
@@ -5229,7 +5229,7 @@
       "cell": {
         "docsFree": "10",
         "unlimited": "Illimité",
-        "twoTemplates": "2 modèles",
+        "twoTemplates": "2 récurrences actives",
         "manual": "Manuel",
         "automatic": "Automatique",
         "csvPlus": "CSV, Pohoda, Money S3",
@@ -5905,7 +5905,8 @@
       "viewPdf": "Ouvrir le PDF",
       "previewPdf": "Aperçu PDF (brouillon, sans numéro ni QR de paiement)",
       "ksefHint": "La facture au format FA(3). Vous la chargez vous-même dans Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta ne l'envoie pas à KSeF.",
-      "hybridPdfHint": "Le PDF de la facture avec le XML de la facture électronique (EN 16931) intégré. Un client allemand l’accepte comme facture électronique et en lit les données automatiquement. Profil XRECHNUNG pour les acheteurs publics avec un Leitweg-ID."
+      "hybridPdfHint": "Le PDF de la facture avec le XML de la facture électronique (EN 16931) intégré. Un client allemand l’accepte comme facture électronique et en lit les données automatiquement. Profil XRECHNUNG pour les acheteurs publics avec un Leitweg-ID.",
+      "makeRecurring": "Rendre récurrente"
     },
     "confirm": {
       "back": "Retour",
@@ -6300,7 +6301,8 @@
         "duplicate": "document en double",
         "other": "autre erreur"
       }
-    }
+    },
+    "recurringLink": "Récurrentes"
   },
   "invite": {
     "title": "Invitation dans l’équipe",
@@ -6900,27 +6902,36 @@
       "recurring": {
         "name": "Factures récurrentes",
         "title": "Factures récurrentes",
-        "description": "Configurez une facture récurrente pour vos prestations régulières. Elle est émise automatiquement chaque semaine, mois, trimestre ou année.",
-        "lead": "Loyer, forfaits mensuels, maintenance de site web – les factures que vous émettez à l’identique chaque mois peuvent s’émettre toutes seules.",
+        "description": "Créez une facture récurrente pour vos prestations régulières. À chaque échéance, un brouillon est préparé pour vérification, ou la facture est émise et envoyée au client par e-mail automatiquement.",
+        "lead": "Loyer, forfait, maintenance de site – des factures identiques chaque mois. Vous choisissez si elles vous attendent en brouillon ou partent toutes seules.",
         "points": [
-          "Périodicité hebdomadaire, mensuelle, trimestrielle ou annuelle",
-          "Un modèle avec le client, les lignes et les conditions de paiement",
-          "Chaque nouvelle facture reçoit le numéro suivant de votre série",
-          "Mettez en pause ou arrêtez la récurrence à tout moment"
+          "Chaque semaine, mois, trimestre, année ou tous les quelques mois",
+          "Deux modes : brouillon à vérifier, ou émission et envoi automatiques par e-mail",
+          "Chaque facture émise reçoit le numéro suivant de votre série et la date de l’échéance",
+          "Fin à une date, après un nombre de factures, ou quand vous l’arrêtez",
+          "Pause, reprise ou suppression à tout moment ; l’historique montre chaque facture créée"
         ],
         "steps": [
-          "Créez un modèle de facture et choisissez une fréquence.",
-          "Le jour prévu, l’application émet une nouvelle facture.",
-          "Vérifiez-la ou envoyez-la directement à votre client."
+          "Créez une récurrence de zéro, ou choisissez « Rendre récurrente » sur une facture.",
+          "Choisissez l’intervalle, la date de début et le mode.",
+          "À l’échéance, l’application crée la facture. En mode brouillon, vous la vérifiez et l’envoyez vous-même ; en mode automatique, elle est émise et envoyée au client par e-mail."
         ],
         "faq": [
           {
             "q": "Puis-je modifier le montant d’une facture récurrente ?",
-            "a": "Oui, modifiez le modèle à tout moment ; le changement s’applique aux factures suivantes."
+            "a": "Oui, modifiez la récurrence à tout moment. Le changement s’applique aux prochaines factures ; celles déjà créées restent telles quelles."
           },
           {
             "q": "Chaque facture reçoit-elle un nouveau numéro ?",
-            "a": "Oui, chaque facture émise prend le numéro suivant de votre série."
+            "a": "Oui, chaque facture émise reçoit le numéro suivant de votre série. Un brouillon reçoit son numéro seulement à l’émission."
+          },
+          {
+            "q": "Et si une facture automatique ne peut pas être envoyée ?",
+            "a": "Si le client n’a pas d’adresse e-mail, si votre abonnement n’est pas actif, si la personne qui a activé l’envoi automatique ne peut plus émettre de factures, ou si la facture contient des données chiffrées, elle reste en brouillon et vous recevez une notification."
+          },
+          {
+            "q": "Comment ça marche le 31 et après une pause ?",
+            "a": "Une récurrence fixée au 31 tombe le dernier jour des mois plus courts. Après une pause, elle reprend à l’échéance suivante ; les échéances manquées ne sont pas facturées après coup."
           }
         ]
       },
@@ -7525,7 +7536,7 @@
         "faq": [
           {
             "q": "Quelle différence avec les factures récurrentes ?",
-            "a": "Une facture récurrente crée elle-même un brouillon selon un calendrier. Un modèle s’utilise quand vous voulez, pour un client ou plusieurs à la fois."
+            "a": "Une facture récurrente suit un calendrier : elle crée un brouillon, ou émet et envoie la facture par e-mail toute seule. Un modèle s’utilise quand vous voulez, pour un client ou plusieurs à la fois."
           }
         ],
         "details": [
@@ -8109,7 +8120,7 @@
       "items": {
         "recurring": {
           "title": "Factures récurrentes",
-          "text": "Les forfaits et abonnements sont émis et envoyés chaque mois automatiquement."
+          "text": "Forfaits et abonnements peuvent être émis et envoyés tout seuls chaque mois."
         },
         "reminders": {
           "title": "Relances",
@@ -12388,7 +12399,7 @@
       },
       "recurring": {
         "title": "Partenariats suivis",
-        "body": "Un contrat d’ambassadeur avec une rémunération mensuelle ? Une facture récurrente est émise et envoyée automatiquement."
+        "body": "Un contrat d’ambassadeur avec un forfait mensuel ? Une facture récurrente peut être émise et envoyée toute seule chaque mois, ou vous attendre en brouillon."
       }
     },
     "flatTax": {
@@ -12793,7 +12804,7 @@
         },
         "recurring": {
           "title": "Factures récurrentes",
-          "body": "Le forfait mensuel d’un client étranger part tout seul, avec un QR code pour les clients locaux."
+          "body": "Le forfait mensuel d’un client étranger peut partir tout seul, et les clients locaux reçoivent un QR code."
         },
         "remote": {
           "title": "Fonctionne depuis n’importe où",
@@ -17601,5 +17612,146 @@
     "billantaSummary": "Dans Rapports, vous trouvez un récapitulatif de la taxe sur les ventes par taux, tel que vous l’avez saisi, pour vous aider dans votre déclaration. Il ne répartit pas la taxe par État, car Billanta n’enregistre pas d’État pour chaque ligne de facture.",
     "billantaNot": "Billanta ne vous dit pas où vous avez un nexus, ne vous enregistre auprès d’aucun État et ne déclare ni ne paie la taxe sur les ventes à votre place. Cela reste à votre charge ou à celle de votre comptable.",
     "dataNote": "Les seuils proviennent de synthèses publiées par des éditeurs de logiciels fiscaux, recoupées entre elles, et non de l’administration fiscale de chaque État. Dernière vérification : {date}. Les règles changent, vérifiez-les donc auprès de l’État avant de vous enregistrer ou d’arrêter la collecte."
+  },
+  "recurring": {
+    "title": "Factures récurrentes",
+    "lead": "Des factures qui se répètent selon un calendrier. À chaque échéance, selon votre choix, un brouillon est créé pour relecture, ou la facture est émise et envoyée au client par e-mail.",
+    "new": "Nouveau calendrier",
+    "newTitle": "Nouvelle facture récurrente",
+    "loadError": "Impossible de charger les factures récurrentes. Actualisez la page.",
+    "unknownContact": "Client inconnu",
+    "sealedTotal": "Chiffré",
+    "nextRun": "Prochaine échéance",
+    "runsOf": "{done} factures sur {max} créées",
+    "runsDone": "Factures créées : {done}",
+    "endsOn": "se termine le {date}",
+    "fromInvoice": "Rempli à partir de la facture {number}. Vérifiez les lignes et choisissez la fréquence.",
+    "fromDraft": "Rempli à partir d'un brouillon. Vérifiez les lignes et choisissez la fréquence.",
+    "fromSealed": "Cette facture contient des montants ou des textes chiffrés et ne peut pas être copiée ici. Saisissez les lignes à la main.",
+    "lastSkipped": "L'échéance du {date} est restée un brouillon et n'a pas été envoyée.",
+    "empty": {
+      "title": "Aucune facture récurrente",
+      "hint": "Loyer, abonnement ou forfait mensuel : réglez-le une fois et les factures arrivent toutes seules."
+    },
+    "modeShort": {
+      "draft": "Brouillon à relire",
+      "auto": "Émettre et envoyer automatiquement"
+    },
+    "status": {
+      "active": "Actif",
+      "paused": "En pause",
+      "ended": "Terminé"
+    },
+    "interval": {
+      "weekly": "{n, plural, =1 {Chaque semaine} other {Toutes les # semaines}}",
+      "monthly": "{n, plural, =1 {Chaque mois} other {Tous les # mois}}",
+      "quarterly": "{n, plural, =1 {Chaque trimestre} other {Tous les # trimestres}}",
+      "yearly": "{n, plural, =1 {Chaque année} other {Tous les # ans}}"
+    },
+    "skip": {
+      "plan_lapsed": "L'abonnement n'est pas actif.",
+      "no_issuer": "La personne qui a activé l'émission automatique ne peut plus émettre ni envoyer de factures. Enregistrez à nouveau le calendrier pour le reprendre.",
+      "no_email": "Le client n'a pas d'adresse e-mail.",
+      "email_sealed": "L'e-mail du client est chiffré et le serveur ne peut pas le lire.",
+      "sealed": "La facture contient des données chiffrées que le serveur ne peut pas imprimer.",
+      "issue_failed": "L'émission a échoué.",
+      "send_failed": "La facture est émise, mais l'e-mail n'a pas pu être envoyé."
+    },
+    "history": {
+      "title": "Factures de ce calendrier",
+      "empty": "Rien pour le moment. La première facture est créée à la date de début.",
+      "attention": "À vérifier",
+      "sent": "Envoyée"
+    },
+    "actions": {
+      "pause": "Mettre en pause",
+      "resume": "Reprendre",
+      "delete": "Supprimer",
+      "deleteTitle": "Supprimer ce calendrier ?",
+      "deleteBody": "Aucune nouvelle facture ne sera créée. Les factures déjà créées restent inchangées.",
+      "back": "Retour",
+      "paused": "Calendrier en pause",
+      "resumed": "Le calendrier reprend. Les périodes manquées pendant la pause sont ignorées.",
+      "deleted": "Calendrier supprimé"
+    },
+    "errors": {
+      "generic": "Échec de l'enregistrement. Veuillez réessayer.",
+      "start_in_past": "La date de début ne peut pas être dans le passé.",
+      "end_before_start": "La date de fin doit être après la date de début.",
+      "contact_not_found": "Ce client n'existe plus.",
+      "recurring_auto_sealed": "Les factures avec des données chiffrées ne peuvent pas être émises automatiquement. Choisissez le brouillon à relire.",
+      "subscription_inactive": "L'émission automatique nécessite un abonnement actif.",
+      "schedule_ended": "Ce calendrier est déjà terminé. Modifiez d'abord sa fin puis enregistrez-le.",
+      "recurring_not_found": "Ce calendrier n'existe plus.",
+      "plan_required": "Votre offre ne permet pas d'autres factures récurrentes. Passez à une offre supérieure pour en ajouter.",
+      "permission_denied": "L'émission automatique nécessite le droit d'émettre et d'envoyer des factures."
+    },
+    "form": {
+      "contact": "Client",
+      "contactPick": "Choisissez un client",
+      "sealedContact": "Nom chiffré",
+      "noContacts": "Vous n'avez pas encore de client. Ajoutez-en un dans Contacts.",
+      "currency": "Devise",
+      "items": "Lignes",
+      "sealedItems": "Les lignes sont chiffrées et ne s’ouvrent que dans le formulaire de facture. Ici, vous pouvez modifier le calendrier, les lignes restent telles quelles.",
+      "item": {
+        "description": "Description",
+        "quantity": "Quantité",
+        "unit": "Unité",
+        "unitPrice": "Prix unitaire",
+        "vatRate": "TVA",
+        "discount": "Remise %",
+        "add": "Ajouter une ligne",
+        "remove": "Supprimer la ligne"
+      },
+      "total": "Total par facture :",
+      "schedule": "Calendrier",
+      "interval": "Répéter",
+      "intervals": {
+        "monthly": "Chaque mois",
+        "quarterly": "Chaque trimestre",
+        "yearly": "Chaque année",
+        "everyN": "Tous les quelques mois",
+        "weekly": "Chaque semaine"
+      },
+      "everyN": "Tous les combien de mois",
+      "startDate": "Première facture le",
+      "startHint": "Les factures suivantes gardent ce jour du mois. Le 31 devient le dernier jour des mois plus courts.",
+      "dueInDays": "Échéance (jours)",
+      "dueHint": "Vide : votre délai par défaut de {days} jours.",
+      "end": "Fin",
+      "ends": {
+        "never": "Jamais",
+        "date": "À une date",
+        "count": "Après un nombre de factures"
+      },
+      "mode": "Ce qui se passe à chaque échéance",
+      "modes": {
+        "draft": {
+          "label": "Créer un brouillon à relire",
+          "hint": "Vous recevez une notification, relisez le brouillon et l’émettez vous-même."
+        },
+        "auto": {
+          "label": "Émettre et envoyer par e-mail automatiquement",
+          "hint": "Le jour de l'échéance, la facture reçoit son numéro et part au client par e-mail. Si quelque chose bloque, elle reste un brouillon et vous êtes notifié."
+        }
+      },
+      "noEmail": "Ce client n'a pas d'adresse e-mail. Les échéances automatiques resteront des brouillons tant que vous n'en ajoutez pas.",
+      "sealedEmail": "L'e-mail de ce client est chiffré, le serveur ne peut pas y envoyer. Les échéances automatiques resteront des brouillons.",
+      "autoSealed": "Les lignes chiffrées ne peuvent pas être émises automatiquement.",
+      "create": "Créer le calendrier",
+      "save": "Enregistrer",
+      "created": "Calendrier créé",
+      "saved": "Modifications enregistrées",
+      "errors": {
+        "contact": "Choisissez un client.",
+        "items": "Ajoutez au moins une ligne avec une description.",
+        "numbers": "Vérifiez les quantités, prix et remises.",
+        "everyN": "Indiquez entre 2 et 36 mois.",
+        "endDate": "Choisissez la date de fin.",
+        "maxRuns": "Indiquez entre 1 et 1000 factures.",
+        "dueInDays": "Indiquez entre 0 et 365 jours, ou laissez vide."
+      }
+    }
   }
 }

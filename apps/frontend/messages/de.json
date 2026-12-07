@@ -136,7 +136,7 @@
       },
       "recurring": {
         "title": "Wiederkehrende und Sammelrechnungen",
-        "description": "Pauschalen und Mieten werden planmäßig ausgestellt. Aus einer Vorlage fakturieren Sie viele Kunden auf einmal."
+        "description": "Pauschalen und Miete werden nach Plan abgerechnet, als Entwurf zur Prüfung oder direkt versendet. Aus einer Vorlage stellen Sie Rechnungen für viele Kunden auf einmal aus."
       },
       "templates": {
         "title": "Vorlagen und eigene Variablen",
@@ -2963,7 +2963,7 @@
         },
         "draft_ready": {
           "label": "Neuer Entwurf zur Prüfung",
-          "hint": "Die KI hat aus einer Sprachnotiz oder Nachricht einen Rechnungsentwurf erstellt, der auf Freigabe wartet."
+          "hint": "Die KI hat aus einer Sprachnotiz oder Nachricht einen Rechnungsentwurf erstellt, oder eine wiederkehrende Rechnung hat einen Entwurf hinterlassen, der auf Freigabe wartet."
         },
         "bank_import": {
           "label": "Import von Kontoauszügen",
@@ -5229,7 +5229,7 @@
       "cell": {
         "docsFree": "10",
         "unlimited": "Unbegrenzt",
-        "twoTemplates": "2 Vorlagen",
+        "twoTemplates": "2 aktive Pläne",
         "manual": "Manuell",
         "automatic": "Automatisch",
         "csvPlus": "CSV, Pohoda, Money S3",
@@ -5905,7 +5905,8 @@
       "viewPdf": "PDF öffnen",
       "previewPdf": "PDF-Vorschau (Entwurf, ohne Nummer und Zahlungs-QR)",
       "ksefHint": "Die Rechnung als FA(3)-Datei. Sie laden sie selbst in der Aplikacja Podatnika KSeF hoch (Wczytaj fakturę). Billanta sendet sie nicht an KSeF.",
-      "hybridPdfHint": "Die Rechnung als PDF mit eingebettetem E-Rechnungs-XML (EN 16931). Kunden in Deutschland nehmen sie als E-Rechnung an und lesen die Daten automatisch ein. Für öffentliche Auftraggeber mit Leitweg-ID im Profil XRECHNUNG."
+      "hybridPdfHint": "Die Rechnung als PDF mit eingebettetem E-Rechnungs-XML (EN 16931). Kunden in Deutschland nehmen sie als E-Rechnung an und lesen die Daten automatisch ein. Für öffentliche Auftraggeber mit Leitweg-ID im Profil XRECHNUNG.",
+      "makeRecurring": "Wiederkehrend machen"
     },
     "confirm": {
       "back": "Zurück",
@@ -6300,7 +6301,8 @@
         "duplicate": "doppelter Beleg",
         "other": "anderer Fehler"
       }
-    }
+    },
+    "recurringLink": "Wiederkehrend"
   },
   "invite": {
     "title": "Einladung ins Team",
@@ -6900,27 +6902,36 @@
       "recurring": {
         "name": "Wiederkehrende Rechnungen",
         "title": "Wiederkehrende Rechnungen",
-        "description": "Richten Sie für regelmäßige Leistungen eine wiederkehrende Rechnung ein. Sie wird automatisch jede Woche, jeden Monat, jedes Quartal oder jedes Jahr ausgestellt.",
-        "lead": "Miete, Pauschalen, Websitepflege – Rechnungen, die Sie jeden Monat gleich ausstellen, können sich selbst ausstellen.",
+        "description": "Richten Sie für regelmäßige Leistungen eine wiederkehrende Rechnung ein. Am jeweiligen Termin entsteht ein Entwurf zur Prüfung, oder die Rechnung wird automatisch ausgestellt und per E-Mail an den Kunden geschickt.",
+        "lead": "Miete, Pauschalen, Website-Betreuung – Rechnungen, die jeden Monat gleich aussehen. Sie wählen, ob sie als Entwurf auf Sie warten oder von selbst rausgehen.",
         "points": [
-          "Wöchentlicher, monatlicher, vierteljährlicher oder jährlicher Rhythmus",
-          "Eine Vorlage mit Kunde, Positionen und Zahlungsbedingungen",
-          "Jede neue Rechnung erhält die nächste Nummer Ihres Nummernkreises",
-          "Pausieren oder beenden Sie den Rhythmus jederzeit"
+          "Wöchentlich, monatlich, quartalsweise, jährlich oder alle paar Monate",
+          "Zwei Modi: Entwurf zur Prüfung oder automatisch ausstellen und per E-Mail senden",
+          "Jede ausgestellte Rechnung erhält die nächste Nummer Ihres Nummernkreises und das Datum des Termins",
+          "Endet an einem Datum, nach einer bestimmten Anzahl Rechnungen oder wenn Sie es beenden",
+          "Jederzeit pausieren, fortsetzen oder löschen; der Verlauf zeigt jede erstellte Rechnung"
         ],
         "steps": [
-          "Erstellen Sie eine Rechnungsvorlage und wählen Sie die Häufigkeit.",
-          "Am geplanten Tag stellt die App eine neue Rechnung aus.",
-          "Prüfen Sie sie oder senden Sie sie direkt an Ihren Kunden."
+          "Legen Sie einen Plan neu an oder wählen Sie bei einer Rechnung „Wiederkehrend machen“.",
+          "Wählen Sie Intervall, Starttermin und Modus.",
+          "Am Termin erstellt die App die Rechnung. Im Entwurfsmodus prüfen und senden Sie sie selbst, im automatischen Modus wird sie ausgestellt und per E-Mail an den Kunden geschickt."
         ],
         "faq": [
           {
             "q": "Kann ich den Betrag einer wiederkehrenden Rechnung ändern?",
-            "a": "Ja, bearbeiten Sie die Vorlage jederzeit; die Änderung gilt für künftige Rechnungen."
+            "a": "Ja, Sie können den Plan jederzeit bearbeiten. Die Änderung gilt für die nächsten Rechnungen, bereits erstellte bleiben unverändert."
           },
           {
-            "q": "Erhält jede Rechnung eine neue Nummer?",
-            "a": "Ja, jede ausgestellte Rechnung erhält die nächste Nummer Ihres Nummernkreises."
+            "q": "Bekommt jede Rechnung eine neue Nummer?",
+            "a": "Ja, jede ausgestellte Rechnung erhält die nächste Nummer Ihres Nummernkreises. Ein Entwurf bekommt seine Nummer erst beim Ausstellen."
+          },
+          {
+            "q": "Was, wenn eine automatische Rechnung nicht gesendet werden kann?",
+            "a": "Hat der Kunde keine E-Mail-Adresse, ist Ihr Abo nicht aktiv, darf die Person, die den automatischen Versand eingeschaltet hat, keine Rechnungen mehr ausstellen, oder enthält die Rechnung verschlüsselte Daten, bleibt sie ein Entwurf und Sie erhalten eine Benachrichtigung."
+          },
+          {
+            "q": "Wie läuft es am 31. und nach einer Pause?",
+            "a": "Ein Plan zum 31. läuft in kürzeren Monaten am letzten Tag des Monats. Nach einer Pause geht es mit dem nächsten Termin weiter; verpasste Termine werden nicht nachträglich berechnet."
           }
         ]
       },
@@ -7525,7 +7536,7 @@
         "faq": [
           {
             "q": "Was ist der Unterschied zu wiederkehrenden Rechnungen?",
-            "a": "Eine wiederkehrende Rechnung erstellt nach Zeitplan selbst einen Entwurf. Eine Vorlage nutzen Sie, wann Sie wollen, für einen Kunden oder viele auf einmal."
+            "a": "Eine wiederkehrende Rechnung läuft nach Plan und erstellt entweder einen Entwurf oder stellt die Rechnung selbst aus und sendet sie per E-Mail. Eine Vorlage nutzen Sie, wann Sie wollen, für einen Kunden oder viele auf einmal."
           }
         ],
         "details": [
@@ -8109,7 +8120,7 @@
       "items": {
         "recurring": {
           "title": "Wiederkehrende Rechnungen",
-          "text": "Pauschalen und Abos werden jeden Monat von selbst ausgestellt und versendet."
+          "text": "Pauschalen und Abos können jeden Monat von selbst ausgestellt und versendet werden."
         },
         "reminders": {
           "title": "Mahnungen",
@@ -12657,7 +12668,7 @@
       },
       "recurring": {
         "title": "Laufende Kooperationen",
-        "body": "Ein Botschaftervertrag mit monatlichem Honorar? Eine wiederkehrende Rechnung wird automatisch ausgestellt und versendet."
+        "body": "Ein Botschaftervertrag mit Monatspauschale? Eine wiederkehrende Rechnung kann jeden Monat von selbst ausgestellt und gesendet werden oder als Entwurf auf Sie warten."
       }
     },
     "flatTax": {
@@ -13062,7 +13073,7 @@
         },
         "recurring": {
           "title": "Wiederkehrende Rechnungen",
-          "body": "Eine monatliche Pauschale für einen ausländischen Kunden geht automatisch raus – mit QR-Code für Kunden im Inland."
+          "body": "Eine Monatspauschale für einen ausländischen Kunden kann von selbst rausgehen, für inländische Kunden mit QR-Code."
         },
         "remote": {
           "title": "Funktioniert überall",
@@ -17870,5 +17881,146 @@
     "billantaSummary": "Unter Berichte finden Sie eine Übersicht der Sales Tax nach Steuersatz, so wie Sie ihn eingegeben haben, als Grundlage für Ihre Erklärung. Sie teilt die Steuer nicht nach Staaten auf, weil Billanta pro Rechnungsposition keinen Staat speichert.",
     "billantaNot": "Billanta sagt Ihnen nicht, wo Sie Nexus haben, registriert Sie bei keinem Staat und meldet oder zahlt keine Sales Tax für Sie. Das bleibt bei Ihnen oder Ihrer Steuerberatung.",
     "dataNote": "Die Schwellen stammen aus Übersichten von Anbietern von Steuersoftware, die wir untereinander abgeglichen haben, nicht von der Steuerbehörde jedes Staates. Zuletzt geprüft am {date}. Die Regeln ändern sich, prüfen Sie sie deshalb beim Staat, bevor Sie sich registrieren oder die Erhebung einstellen."
+  },
+  "recurring": {
+    "title": "Wiederkehrende Rechnungen",
+    "lead": "Rechnungen, die sich nach Plan wiederholen. Jeder Lauf erstellt je nach Wahl einen Entwurf zur Prüfung oder stellt die Rechnung aus und schickt sie per E-Mail an den Kunden.",
+    "new": "Neuer Plan",
+    "newTitle": "Neue wiederkehrende Rechnung",
+    "loadError": "Die wiederkehrenden Rechnungen konnten nicht geladen werden. Bitte die Seite neu laden.",
+    "unknownContact": "Unbekannter Kunde",
+    "sealedTotal": "Verschlüsselt",
+    "nextRun": "Nächster Lauf",
+    "runsOf": "{done} von {max} Rechnungen erstellt",
+    "runsDone": "Erstellte Rechnungen: {done}",
+    "endsOn": "endet am {date}",
+    "fromInvoice": "Aus Rechnung {number} übernommen. Prüfen Sie die Positionen und wählen Sie, wie oft sie sich wiederholt.",
+    "fromDraft": "Aus einem Entwurf übernommen. Prüfen Sie die Positionen und wählen Sie, wie oft sie sich wiederholt.",
+    "fromSealed": "Diese Rechnung hat verschlüsselte Beträge oder Texte und kann hier nicht kopiert werden. Bitte die Positionen von Hand eingeben.",
+    "lastSkipped": "Der Lauf vom {date} blieb ein Entwurf und wurde nicht versendet.",
+    "empty": {
+      "title": "Noch keine wiederkehrenden Rechnungen",
+      "hint": "Miete, Abo oder monatliche Pauschale einmal einrichten, danach kommen die Rechnungen von selbst."
+    },
+    "modeShort": {
+      "draft": "Entwurf zur Prüfung",
+      "auto": "Automatisch ausstellen und senden"
+    },
+    "status": {
+      "active": "Aktiv",
+      "paused": "Pausiert",
+      "ended": "Beendet"
+    },
+    "interval": {
+      "weekly": "{n, plural, =1 {Wöchentlich} other {Alle # Wochen}}",
+      "monthly": "{n, plural, =1 {Monatlich} other {Alle # Monate}}",
+      "quarterly": "{n, plural, =1 {Vierteljährlich} other {Alle # Quartale}}",
+      "yearly": "{n, plural, =1 {Jährlich} other {Alle # Jahre}}"
+    },
+    "skip": {
+      "plan_lapsed": "Das Abonnement ist nicht aktiv.",
+      "no_issuer": "Die Person, die das automatische Ausstellen eingeschaltet hat, darf keine Rechnungen mehr ausstellen und senden. Speichern Sie den Plan erneut, um ihn zu übernehmen.",
+      "no_email": "Der Kunde hat keine E-Mail-Adresse.",
+      "email_sealed": "Die E-Mail des Kunden ist verschlüsselt, der Server kann sie nicht lesen.",
+      "sealed": "Die Rechnung enthält verschlüsselte Angaben, die der Server nicht drucken kann.",
+      "issue_failed": "Das Ausstellen ist fehlgeschlagen.",
+      "send_failed": "Die Rechnung ist ausgestellt, aber die E-Mail konnte nicht gesendet werden."
+    },
+    "history": {
+      "title": "Rechnungen aus diesem Plan",
+      "empty": "Noch nichts. Die erste Rechnung entsteht am Startdatum.",
+      "attention": "Braucht Aufmerksamkeit",
+      "sent": "Gesendet"
+    },
+    "actions": {
+      "pause": "Pausieren",
+      "resume": "Fortsetzen",
+      "delete": "Löschen",
+      "deleteTitle": "Diesen Plan löschen?",
+      "deleteBody": "Es werden keine weiteren Rechnungen erstellt. Bereits erstellte Rechnungen bleiben unverändert.",
+      "back": "Zurück",
+      "paused": "Plan pausiert",
+      "resumed": "Plan läuft wieder. Während der Pause verpasste Zeiträume werden übersprungen.",
+      "deleted": "Plan gelöscht"
+    },
+    "errors": {
+      "generic": "Speichern fehlgeschlagen. Bitte erneut versuchen.",
+      "start_in_past": "Das Startdatum darf nicht in der Vergangenheit liegen.",
+      "end_before_start": "Das Enddatum muss nach dem Startdatum liegen.",
+      "contact_not_found": "Diesen Kunden gibt es nicht mehr.",
+      "recurring_auto_sealed": "Rechnungen mit verschlüsselten Angaben können nicht automatisch ausgestellt werden. Wählen Sie Entwurf zur Prüfung.",
+      "subscription_inactive": "Automatisches Ausstellen braucht ein aktives Abonnement.",
+      "schedule_ended": "Dieser Plan ist bereits beendet. Ändern Sie zuerst sein Ende und speichern Sie ihn.",
+      "recurring_not_found": "Diesen Plan gibt es nicht mehr.",
+      "plan_required": "Ihr Tarif erlaubt keine weiteren wiederkehrenden Rechnungen. Wechseln Sie für mehr auf einen höheren Tarif.",
+      "permission_denied": "Automatisches Ausstellen braucht das Recht, Rechnungen auszustellen und zu senden."
+    },
+    "form": {
+      "contact": "Kunde",
+      "contactPick": "Kunden wählen",
+      "sealedContact": "Verschlüsselter Name",
+      "noContacts": "Sie haben noch keine Kunden. Legen Sie zuerst einen in den Kontakten an.",
+      "currency": "Währung",
+      "items": "Positionen",
+      "sealedItems": "Die Positionen sind verschlüsselt und öffnen sich nur im Rechnungsformular. Hier können Sie den Plan ändern, die Positionen bleiben, wie sie sind.",
+      "item": {
+        "description": "Beschreibung",
+        "quantity": "Menge",
+        "unit": "Einheit",
+        "unitPrice": "Einzelpreis",
+        "vatRate": "USt.",
+        "discount": "Rabatt %",
+        "add": "Position hinzufügen",
+        "remove": "Position entfernen"
+      },
+      "total": "Summe pro Rechnung:",
+      "schedule": "Plan",
+      "interval": "Wiederholen",
+      "intervals": {
+        "monthly": "Monatlich",
+        "quarterly": "Vierteljährlich",
+        "yearly": "Jährlich",
+        "everyN": "Alle paar Monate",
+        "weekly": "Wöchentlich"
+      },
+      "everyN": "Alle wie viele Monate",
+      "startDate": "Erste Rechnung am",
+      "startHint": "Spätere Rechnungen behalten diesen Tag im Monat. Der 31. wird in kürzeren Monaten zum letzten Tag.",
+      "dueInDays": "Fällig in (Tagen)",
+      "dueHint": "Leer nimmt Ihre Standardfrist von {days} Tagen.",
+      "end": "Ende",
+      "ends": {
+        "never": "Nie",
+        "date": "An einem Datum",
+        "count": "Nach einer Anzahl Rechnungen"
+      },
+      "mode": "Was bei jedem Lauf passiert",
+      "modes": {
+        "draft": {
+          "label": "Entwurf zur Prüfung erstellen",
+          "hint": "Sie bekommen eine Benachrichtigung, prüfen den Entwurf und stellen ihn selbst aus."
+        },
+        "auto": {
+          "label": "Automatisch ausstellen und per E-Mail senden",
+          "hint": "Die Rechnung bekommt am Lauftag ihre Nummer und geht per E-Mail an den Kunden. Wenn etwas im Weg ist, bleibt sie ein Entwurf und Sie werden benachrichtigt."
+        }
+      },
+      "noEmail": "Dieser Kunde hat keine E-Mail-Adresse. Automatische Läufe bleiben Entwürfe, bis Sie eine eintragen.",
+      "sealedEmail": "Die E-Mail dieses Kunden ist verschlüsselt, der Server kann nicht an sie senden. Automatische Läufe bleiben Entwürfe.",
+      "autoSealed": "Verschlüsselte Positionen können nicht automatisch ausgestellt werden.",
+      "create": "Plan erstellen",
+      "save": "Änderungen speichern",
+      "created": "Plan erstellt",
+      "saved": "Änderungen gespeichert",
+      "errors": {
+        "contact": "Wählen Sie einen Kunden.",
+        "items": "Fügen Sie mindestens eine Position mit Beschreibung hinzu.",
+        "numbers": "Prüfen Sie Mengen, Preise und Rabatte.",
+        "everyN": "Geben Sie 2 bis 36 Monate ein.",
+        "endDate": "Wählen Sie das Enddatum.",
+        "maxRuns": "Geben Sie 1 bis 1000 Rechnungen ein.",
+        "dueInDays": "Geben Sie 0 bis 365 Tage ein oder lassen Sie das Feld leer."
+      }
+    }
   }
 }

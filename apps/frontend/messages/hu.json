@@ -136,7 +136,7 @@
       },
       "recurring": {
         "title": "Ismétlődő és tömeges számlák",
-        "description": "Az átalánydíjak és bérleti díjak számlái ütemezetten készülnek el. Egy sablonból egyszerre több vevőnek is számlázhat."
+        "description": "Az átalánydíjak és a bérleti díj ütemezés szerint számlázódnak, ellenőrizendő piszkozatként vagy automatikus küldéssel. Sablonból egyszerre sok ügyfélnek is számlázhat."
       },
       "templates": {
         "title": "Sablonok és egyéni változók",
@@ -2963,7 +2963,7 @@
         },
         "draft_ready": {
           "label": "Új ellenőrizendő piszkozat",
-          "hint": "Az AI hangüzenetből vagy üzenetből számlapiszkozatot készített, amely jóváhagyásra vár."
+          "hint": "Az AI hangüzenetből vagy üzenetből számlatervezetet készített, vagy egy ismétlődő számla tervezetet hagyott, és jóváhagyásra vár."
         },
         "bank_import": {
           "label": "Bankszámlakivonat importálása",
@@ -5229,7 +5229,7 @@
       "cell": {
         "docsFree": "10",
         "unlimited": "Korlátlan",
-        "twoTemplates": "2 sablon",
+        "twoTemplates": "2 aktív ütemezés",
         "manual": "Kézi",
         "automatic": "Automatikus",
         "csvPlus": "CSV, Pohoda, Money S3",
@@ -5905,7 +5905,8 @@
       "viewPdf": "PDF megnyitása",
       "previewPdf": "PDF-előnézet (piszkozat, sorszám és fizetési QR-kód nélkül)",
       "ksefHint": "A számla FA(3) fájlként. Ön tölti fel az Aplikacja Podatnika KSeF alkalmazásban (Wczytaj fakturę). A Billanta nem küldi el a KSeF-be.",
-      "hybridPdfHint": "A számla PDF-je beágyazott e-számla XML-lel (EN 16931). A német vevő e-számlaként fogadja el, és gépi úton beolvassa. Leitweg-ID-vel rendelkező közintézménynek XRECHNUNG profilban."
+      "hybridPdfHint": "A számla PDF-je beágyazott e-számla XML-lel (EN 16931). A német vevő e-számlaként fogadja el, és gépi úton beolvassa. Leitweg-ID-vel rendelkező közintézménynek XRECHNUNG profilban.",
+      "makeRecurring": "Ismétlődővé tétel"
     },
     "confirm": {
       "back": "Vissza",
@@ -6300,7 +6301,8 @@
         "duplicate": "ismétlődő bizonylat",
         "other": "egyéb hiba"
       }
-    }
+    },
+    "recurringLink": "Ismétlődő"
   },
   "invite": {
     "title": "Meghívás a csapatba",
@@ -6900,27 +6902,36 @@
       "recurring": {
         "name": "Ismétlődő számlák",
         "title": "Ismétlődő számlák",
-        "description": "Állítson be ismétlődő számlát a rendszeres szolgáltatásokhoz. Automatikusan kiállításra kerül hetente, havonta, negyedévente vagy évente.",
-        "lead": "Bérleti díj, átalánydíj, weboldal-karbantartás – a minden hónapban ugyanúgy kiállított számlák kiállíthatják saját magukat.",
+        "description": "Rendszeres szolgáltatásokhoz állítson be ismétlődő számlát. A megadott napon piszkozat készül ellenőrzésre, vagy a számla magától kiállítódik és e-mailben megy az ügyfélnek.",
+        "lead": "Bérleti díj, átalánydíj, weboldal-karbantartás – számlák, amelyek minden hónapban ugyanúgy néznek ki. Ön dönti el, hogy piszkozatként várnak-e Önre, vagy maguktól mennek ki.",
         "points": [
-          "Heti, havi, negyedéves vagy éves ütemezés",
-          "Sablon vevővel, tételekkel és fizetési feltételekkel",
-          "Minden új számla a sorszámtartomány következő számát kapja",
-          "Az ütemezés bármikor szüneteltethető vagy leállítható"
+          "Hetente, havonta, negyedévente, évente vagy néhány havonta",
+          "Két mód: piszkozat ellenőrzésre, vagy automatikus kiállítás és e-mailes küldés",
+          "Minden kiállított számla a sorozat következő sorszámát és a futás napjának dátumát kapja",
+          "Véget ér egy dátumon, adott számú számla után, vagy amikor leállítja",
+          "Bármikor szüneteltetheti, folytathatja vagy törölheti, az előzmények minden létrehozott számlát mutatnak"
         ],
         "steps": [
-          "Hozzon létre számlasablont, és válasszon gyakoriságot.",
-          "Az ütemezett napon az alkalmazás kiállítja az új számlát.",
-          "Nézze át, vagy küldje el közvetlenül a vevőnek."
+          "Hozzon létre ütemezést az elejétől, vagy egy számlánál válassza ezt: „Ismétlődővé tétel”.",
+          "Válassza ki az időközt, a kezdő dátumot és a módot.",
+          "A megadott napon az alkalmazás létrehozza a számlát. Piszkozat módban Ön ellenőrzi és küldi el, automatikus módban kiállítódik és e-mailben megy az ügyfélnek."
         ],
         "faq": [
           {
             "q": "Módosíthatom az ismétlődő számla összegét?",
-            "a": "Igen, a sablont bármikor szerkesztheti; a változás a jövőbeli számlákra vonatkozik."
+            "a": "Igen, az ütemezést bármikor szerkesztheti. A változás a következő számlákra vonatkozik, a már létrehozottak változatlanok maradnak."
           },
           {
             "q": "Minden számla új sorszámot kap?",
-            "a": "Igen, minden kiállított számla a sorszámtartomány következő számát kapja."
+            "a": "Igen, minden kiállított számla a sorozat következő sorszámát kapja. A piszkozat csak kiállításkor kap sorszámot."
+          },
+          {
+            "q": "Mi történik, ha egy automatikus számlát nem lehet elküldeni?",
+            "a": "Ha az ügyfélnek nincs e-mail-címe, az előfizetés nem aktív, az automatikus küldést bekapcsoló személy már nem állíthat ki számlát, vagy a számla titkosított adatokat tartalmaz, a számla piszkozat marad, és értesítést kap."
+          },
+          {
+            "q": "Hogyan működik 31-én és szüneteltetés után?",
+            "a": "A 31-re beállított ütemezés a rövidebb hónapokban a hónap utolsó napján fut. Szüneteltetés után a következő időponttól folytatódik, a kimaradt időpontokat utólag nem számlázza ki."
           }
         ]
       },
@@ -7525,7 +7536,7 @@
         "faq": [
           {
             "q": "Miben különbözik ez az ismétlődő számláktól?",
-            "a": "Az ismétlődő számla ütemezés szerint magától hoz létre piszkozatot. A sablont akkor használja, amikor szeretné, egy ügyfélnek vagy egyszerre többnek."
+            "a": "Az ismétlődő számla ütemezés szerint fut, és vagy piszkozatot készít, vagy magától kiállítja és e-mailben elküldi a számlát. A sablont akkor használja, amikor akarja, egy vagy több ügyfélnek egyszerre."
           }
         ],
         "details": [
@@ -8109,7 +8120,7 @@
       "items": {
         "recurring": {
           "title": "Ismétlődő számlák",
-          "text": "Az átalánydíjas és előfizetéses számlák havonta maguktól kiállítódnak és elküldődnek."
+          "text": "Az átalánydíjak és előfizetések minden hónapban maguktól kiállítódhatnak és elmehetnek."
         },
         "reminders": {
           "title": "Fizetési emlékeztetők",
@@ -12388,7 +12399,7 @@
       },
       "recurring": {
         "title": "Folyamatos együttműködések",
-        "body": "Nagyköveti szerződés havi díjjal? Az ismétlődő számla magától kiállításra és elküldésre kerül."
+        "body": "Nagyköveti szerződés havi díjjal? Az ismétlődő számla minden hónapban magától kiállítódhat és elmehet, vagy piszkozatként várhat Önre."
       }
     },
     "flatTax": {
@@ -12793,7 +12804,7 @@
         },
         "recurring": {
           "title": "Ismétlődő számlák",
-          "body": "Egy külföldi ügyfélnek szóló havi átalánydíj magától megy ki, a helyi ügyfeleknek QR-kóddal."
+          "body": "Egy külföldi ügyfél havi díja magától kimehet, a hazai ügyfelek QR-kódot kapnak."
         },
         "remote": {
           "title": "Bárhonnan működik",
@@ -17601,5 +17612,146 @@
     "billantaSummary": "A Kimutatásokban kulcsonként összesíted a forgalmi adót, úgy, ahogy megadtad, a bevalláshoz. Államonként nem bontja, mert a Billanta nem tárol államot a számla tételeinél.",
     "billantaNot": "A Billanta nem mondja meg, hol van nexusod, nem regisztrál egyik államban sem, és nem vall be és nem fizet helyetted forgalmi adót. Ez a te vagy a könyvelőd feladata marad.",
     "dataNote": "A küszöbök adószoftver-kiadók összefoglalóiból származnak, egymással összevetve, nem minden állam adóhatóságától. Utoljára ellenőrizve: {date}. A szabályok változnak, ezért regisztráció vagy az adóbeszedés leállítása előtt ellenőrizd őket az államnál."
+  },
+  "recurring": {
+    "title": "Ismétlődő számlák",
+    "lead": "Ütemterv szerint ismétlődő számlák. Minden futás a választásod szerint ellenőrizendő tervezetet készít, vagy kiállítja a számlát és e-mailben elküldi a vevőnek.",
+    "new": "Új ütemterv",
+    "newTitle": "Új ismétlődő számla",
+    "loadError": "Nem sikerült betölteni az ismétlődő számlákat. Frissítsd az oldalt.",
+    "unknownContact": "Ismeretlen vevő",
+    "sealedTotal": "Titkosítva",
+    "nextRun": "Következő futás",
+    "runsOf": "{max} számlából {done} elkészült",
+    "runsDone": "Elkészült számlák: {done}",
+    "endsOn": "vége: {date}",
+    "fromInvoice": "A(z) {number} számla alapján kitöltve. Ellenőrizd a tételeket, és válaszd ki, milyen gyakran ismétlődjön.",
+    "fromDraft": "Egy tervezet alapján kitöltve. Ellenőrizd a tételeket, és válaszd ki, milyen gyakran ismétlődjön.",
+    "fromSealed": "Ennek a számlának titkosított összegei vagy szövegei vannak, ezért ide nem másolható. Add meg a tételeket kézzel.",
+    "lastSkipped": "A(z) {date} napi futás tervezet maradt, és nem lett elküldve.",
+    "empty": {
+      "title": "Még nincs ismétlődő számla",
+      "hint": "A bérleti díjat, előfizetést vagy havi átalányt egyszer állítod be, utána a számlák maguktól jönnek."
+    },
+    "modeShort": {
+      "draft": "Tervezet ellenőrzésre",
+      "auto": "Automatikus kiállítás és küldés"
+    },
+    "status": {
+      "active": "Aktív",
+      "paused": "Szüneteltetve",
+      "ended": "Befejeződött"
+    },
+    "interval": {
+      "weekly": "{n, plural, =1 {Hetente} other {# hetente}}",
+      "monthly": "{n, plural, =1 {Havonta} other {# havonta}}",
+      "quarterly": "{n, plural, =1 {Negyedévente} other {# negyedévente}}",
+      "yearly": "{n, plural, =1 {Évente} other {# évente}}"
+    },
+    "skip": {
+      "plan_lapsed": "Az előfizetés nem aktív.",
+      "no_issuer": "Aki bekapcsolta az automatikus kiállítást, már nem állíthat ki és küldhet számlát. Mentsd újra az ütemtervet, hogy átvedd.",
+      "no_email": "A vevőnek nincs e-mail-címe.",
+      "email_sealed": "A vevő e-mail-címe titkosított, a szerver nem tudja elolvasni.",
+      "sealed": "A számla titkosított adatokat tartalmaz, amelyeket a szerver nem tud kinyomtatni.",
+      "issue_failed": "A kiállítás nem sikerült.",
+      "send_failed": "A számla ki van állítva, de az e-mailt nem sikerült elküldeni."
+    },
+    "history": {
+      "title": "Az ütemterv számlái",
+      "empty": "Még semmi. Az első számla a kezdő napon készül el.",
+      "attention": "Figyelmet igényel",
+      "sent": "Elküldve"
+    },
+    "actions": {
+      "pause": "Szüneteltetés",
+      "resume": "Folytatás",
+      "delete": "Törlés",
+      "deleteTitle": "Törlöd ezt az ütemtervet?",
+      "deleteBody": "Több számla nem készül. A már elkészült számlák változatlanok maradnak.",
+      "back": "Vissza",
+      "paused": "Ütemterv szüneteltetve",
+      "resumed": "Az ütemterv újra fut. A szünet alatt kimaradt időszakokat nem pótolja.",
+      "deleted": "Ütemterv törölve"
+    },
+    "errors": {
+      "generic": "A mentés nem sikerült. Próbáld újra.",
+      "start_in_past": "A kezdő dátum nem lehet a múltban.",
+      "end_before_start": "A záró dátumnak a kezdő dátum után kell lennie.",
+      "contact_not_found": "Ez a vevő már nem létezik.",
+      "recurring_auto_sealed": "Titkosított adatokat tartalmazó számlák nem állíthatók ki automatikusan. Válaszd a tervezetet ellenőrzésre.",
+      "subscription_inactive": "Az automatikus kiállításhoz aktív előfizetés kell.",
+      "schedule_ended": "Ez az ütemterv már véget ért. Előbb módosítsd a végét, és mentsd el.",
+      "recurring_not_found": "Ez az ütemterv már nem létezik.",
+      "plan_required": "A csomagod nem enged több ismétlődő számlát. Továbbiakhoz válts magasabb csomagra.",
+      "permission_denied": "Az automatikus kiállításhoz számlakiállítási és -küldési jog kell."
+    },
+    "form": {
+      "contact": "Vevő",
+      "contactPick": "Válassz vevőt",
+      "sealedContact": "Titkosított név",
+      "noContacts": "Még nincs vevőd. Először add hozzá a Kapcsolatokban.",
+      "currency": "Pénznem",
+      "items": "Tételek",
+      "sealedItems": "A tételek titkosítottak, és csak a számlaűrlapon nyílnak meg. Itt az ütemtervet módosíthatod, a tételek változatlanok maradnak.",
+      "item": {
+        "description": "Leírás",
+        "quantity": "Mennyiség",
+        "unit": "Egység",
+        "unitPrice": "Egységár",
+        "vatRate": "ÁFA",
+        "discount": "Kedvezmény %",
+        "add": "Tétel hozzáadása",
+        "remove": "Tétel törlése"
+      },
+      "total": "Összesen számlánként:",
+      "schedule": "Ütemterv",
+      "interval": "Ismétlés",
+      "intervals": {
+        "monthly": "Havonta",
+        "quarterly": "Negyedévente",
+        "yearly": "Évente",
+        "everyN": "Néhány havonta",
+        "weekly": "Hetente"
+      },
+      "everyN": "Hány havonta",
+      "startDate": "Első számla napja",
+      "startHint": "A későbbi számlák a hónap ugyanazon napjára esnek. A 31-e rövidebb hónapokban az utolsó nap lesz.",
+      "dueInDays": "Fizetési határidő (nap)",
+      "dueHint": "Üresen az alapértelmezett {days} nap érvényes.",
+      "end": "Vége",
+      "ends": {
+        "never": "Soha",
+        "date": "Egy dátumon",
+        "count": "Adott számú számla után"
+      },
+      "mode": "Mi történik minden futáskor",
+      "modes": {
+        "draft": {
+          "label": "Tervezet készítése ellenőrzésre",
+          "hint": "Értesítést kapsz, ellenőrzöd a tervezetet, és magad állítod ki."
+        },
+        "auto": {
+          "label": "Automatikus kiállítás és e-mailes küldés",
+          "hint": "A futás napján a számla sorszámot kap, és e-mailben megy a vevőnek. Ha valami akadályozza, tervezet marad, és értesítést kapsz."
+        }
+      },
+      "noEmail": "Ennek a vevőnek nincs e-mail-címe. Az automatikus futások tervezetek maradnak, amíg meg nem adod.",
+      "sealedEmail": "Ennek a vevőnek titkosított az e-mail-címe, a szerver nem tud rá küldeni. Az automatikus futások tervezetek maradnak.",
+      "autoSealed": "Titkosított tételek nem állíthatók ki automatikusan.",
+      "create": "Ütemterv létrehozása",
+      "save": "Módosítások mentése",
+      "created": "Ütemterv létrehozva",
+      "saved": "Módosítások mentve",
+      "errors": {
+        "contact": "Válassz vevőt.",
+        "items": "Adj meg legalább egy tételt leírással.",
+        "numbers": "Ellenőrizd a mennyiségeket, árakat és kedvezményeket.",
+        "everyN": "Adj meg 2 és 36 közötti hónapszámot.",
+        "endDate": "Válaszd ki a záró dátumot.",
+        "maxRuns": "Adj meg 1 és 1000 közötti számlaszámot.",
+        "dueInDays": "Adj meg 0 és 365 közötti napot, vagy hagyd üresen."
+      }
+    }
   }
 }

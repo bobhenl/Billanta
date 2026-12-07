@@ -136,7 +136,7 @@
       },
       "recurring": {
         "title": "Facturas periódicas y masivas",
-        "description": "Las cuotas fijas y los alquileres se emiten según el calendario. A partir de una plantilla puede facturar a muchos clientes a la vez."
+        "description": "Cuotas y alquileres se facturan según calendario, como borrador para revisar o con envío automático. Desde una plantilla facturas a muchos clientes a la vez."
       },
       "templates": {
         "title": "Plantillas y variables propias",
@@ -2963,7 +2963,7 @@
         },
         "draft_ready": {
           "label": "Nuevo borrador para revisar",
-          "hint": "La IA ha preparado un borrador de factura a partir de una nota de voz o un mensaje y espera su aprobación."
+          "hint": "La IA preparó un borrador de factura a partir de una nota de voz o un mensaje, o una factura recurrente dejó un borrador, y espera aprobación."
         },
         "bank_import": {
           "label": "Importación de extracto bancario",
@@ -5229,7 +5229,7 @@
       "cell": {
         "docsFree": "10",
         "unlimited": "Ilimitado",
-        "twoTemplates": "2 plantillas",
+        "twoTemplates": "2 programaciones activas",
         "manual": "Manual",
         "automatic": "Automático",
         "csvPlus": "CSV, Pohoda, Money S3",
@@ -5905,7 +5905,8 @@
       "viewPdf": "Abrir PDF",
       "previewPdf": "Vista previa del PDF (borrador, sin número ni QR de pago)",
       "ksefHint": "La factura como archivo FA(3). La sube usted mismo en Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta no la envía a KSeF.",
-      "hybridPdfHint": "El PDF de la factura con el XML de la factura electrónica (EN 16931) incrustado. Un cliente alemán lo acepta como factura electrónica y lee los datos automáticamente. Perfil XRECHNUNG para compradores públicos con Leitweg-ID."
+      "hybridPdfHint": "El PDF de la factura con el XML de la factura electrónica (EN 16931) incrustado. Un cliente alemán lo acepta como factura electrónica y lee los datos automáticamente. Perfil XRECHNUNG para compradores públicos con Leitweg-ID.",
+      "makeRecurring": "Hacer recurrente"
     },
     "confirm": {
       "back": "Atrás",
@@ -6300,7 +6301,8 @@
         "duplicate": "documento duplicado",
         "other": "otro error"
       }
-    }
+    },
+    "recurringLink": "Recurrentes"
   },
   "invite": {
     "title": "Invitación al equipo",
@@ -6900,27 +6902,36 @@
       "recurring": {
         "name": "Facturas recurrentes",
         "title": "Facturas recurrentes",
-        "description": "Configure una factura recurrente para servicios periódicos. Se emite automáticamente cada semana, mes, trimestre o año.",
-        "lead": "Alquileres, igualas, mantenimiento web: las facturas que emite igual cada mes pueden emitirse solas.",
+        "description": "Configura una factura recurrente para servicios periódicos. En cada fecha se crea un borrador para revisar, o la factura se emite sola y se envía al cliente por correo.",
+        "lead": "Alquiler, cuotas, mantenimiento web – facturas que son iguales cada mes. Tú eliges si te esperan como borrador o salen solas.",
         "points": [
-          "Periodicidad semanal, mensual, trimestral o anual",
-          "Una plantilla con cliente, líneas y condiciones de pago",
-          "Cada nueva factura recibe el siguiente número de su serie",
-          "Pause o finalice la programación cuando quiera"
+          "Cada semana, mes, trimestre, año o cada pocos meses",
+          "Dos modos: borrador para revisar, o emisión y envío automáticos por correo",
+          "Cada factura emitida recibe el siguiente número de tu serie y la fecha de la ejecución",
+          "Termina en una fecha, tras un número de facturas o cuando la detengas",
+          "Pausa, reanuda o elimina cuando quieras; el historial muestra cada factura creada"
         ],
         "steps": [
-          "Cree una plantilla de factura y elija la periodicidad.",
-          "El día programado, la aplicación emite una nueva factura.",
-          "Revísela o envíela directamente a su cliente."
+          "Crea una programación desde cero, o en una factura elige «Hacer recurrente».",
+          "Elige el intervalo, la fecha de inicio y el modo.",
+          "En la fecha, la app crea la factura. En modo borrador la revisas y la envías tú; en modo automático se emite y se envía al cliente por correo."
         ],
         "faq": [
           {
             "q": "¿Puedo cambiar el importe de una factura recurrente?",
-            "a": "Sí, puede editar la plantilla en cualquier momento; el cambio se aplica a las facturas futuras."
+            "a": "Sí, edita la programación cuando quieras. El cambio se aplica a las siguientes facturas; las ya creadas no cambian."
           },
           {
             "q": "¿Cada factura recibe un número nuevo?",
-            "a": "Sí, cada factura emitida toma el siguiente número de su serie."
+            "a": "Sí, cada factura emitida recibe el siguiente número de tu serie. Un borrador recibe su número al emitirse."
+          },
+          {
+            "q": "¿Y si una factura automática no se puede enviar?",
+            "a": "Si el cliente no tiene correo, tu suscripción no está activa, la persona que activó el envío automático ya no puede emitir facturas, o la factura contiene datos cifrados, se queda como borrador y recibes un aviso."
+          },
+          {
+            "q": "¿Cómo funciona el día 31 y después de una pausa?",
+            "a": "Una programación el día 31 se ejecuta el último día de los meses más cortos. Tras una pausa sigue con la siguiente fecha; las fechas perdidas no se facturan después."
           }
         ]
       },
@@ -7525,7 +7536,7 @@
         "faq": [
           {
             "q": "¿En qué se diferencia de las facturas recurrentes?",
-            "a": "Una factura recurrente crea un borrador por sí sola según un calendario. Una plantilla se usa cuando tú quieras, para un cliente o para muchos a la vez."
+            "a": "Una factura recurrente sigue un calendario y crea un borrador o emite y envía la factura por correo ella sola. Una plantilla la usas cuando quieras, para un cliente o para varios a la vez."
           }
         ],
         "details": [
@@ -8109,7 +8120,7 @@
       "items": {
         "recurring": {
           "title": "Facturas recurrentes",
-          "text": "Las cuotas y suscripciones se emiten y envían solas cada mes."
+          "text": "Cuotas y suscripciones pueden emitirse y enviarse solas cada mes."
         },
         "reminders": {
           "title": "Recordatorios",
@@ -12388,7 +12399,7 @@
       },
       "recurring": {
         "title": "Colaboraciones continuas",
-        "body": "¿Un contrato de embajador con una cuota mensual? Una factura recurrente se emite y se envía sola."
+        "body": "¿Un contrato de embajador con cuota mensual? Una factura recurrente puede emitirse y enviarse sola cada mes, o esperarte como borrador."
       }
     },
     "flatTax": {
@@ -12793,7 +12804,7 @@
         },
         "recurring": {
           "title": "Facturas recurrentes",
-          "body": "Una iguala mensual para un cliente extranjero se envía sola, con código QR para los clientes locales."
+          "body": "La cuota mensual de un cliente extranjero puede salir sola, y los clientes locales reciben un código QR."
         },
         "remote": {
           "title": "Funciona desde cualquier lugar",
@@ -17601,5 +17612,146 @@
     "billantaSummary": "En Informes tienes un resumen del impuesto sobre las ventas por tipo, tal como lo introdujiste, para ayudarte con la declaración. No lo divide por estados, porque Billanta no guarda un estado en cada línea de factura.",
     "billantaNot": "Billanta no te dice dónde tienes nexus, no te registra en ningún estado y no declara ni paga el impuesto sobre las ventas por ti. Eso queda en tus manos o en las de tu asesor.",
     "dataNote": "Los umbrales vienen de resúmenes de editores de software fiscal, contrastados entre sí, no de la agencia tributaria de cada estado. Última revisión: {date}. Las reglas cambian, así que confírmalas con el estado antes de registrarte o dejar de cobrar el impuesto."
+  },
+  "recurring": {
+    "title": "Facturas recurrentes",
+    "lead": "Facturas que se repiten según un calendario. En cada ejecución, según elijas, se crea un borrador para revisar o se emite la factura y se envía al cliente por correo.",
+    "new": "Nuevo calendario",
+    "newTitle": "Nueva factura recurrente",
+    "loadError": "No se pudieron cargar las facturas recurrentes. Recarga la página.",
+    "unknownContact": "Cliente desconocido",
+    "sealedTotal": "Cifrado",
+    "nextRun": "Próxima ejecución",
+    "runsOf": "{done} de {max} facturas creadas",
+    "runsDone": "Facturas creadas: {done}",
+    "endsOn": "termina el {date}",
+    "fromInvoice": "Rellenado a partir de la factura {number}. Revisa las líneas y elige cada cuánto se repite.",
+    "fromDraft": "Rellenado a partir de un borrador. Revisa las líneas y elige cada cuánto se repite.",
+    "fromSealed": "Esta factura tiene importes o textos cifrados y no se puede copiar aquí. Rellena las líneas a mano.",
+    "lastSkipped": "La ejecución del {date} se quedó en borrador y no se envió.",
+    "empty": {
+      "title": "Aún no hay facturas recurrentes",
+      "hint": "Alquiler, suscripción o cuota mensual: lo configuras una vez y las facturas llegan solas."
+    },
+    "modeShort": {
+      "draft": "Borrador para revisar",
+      "auto": "Emitir y enviar automáticamente"
+    },
+    "status": {
+      "active": "Activo",
+      "paused": "En pausa",
+      "ended": "Terminado"
+    },
+    "interval": {
+      "weekly": "{n, plural, =1 {Semanal} other {Cada # semanas}}",
+      "monthly": "{n, plural, =1 {Mensual} other {Cada # meses}}",
+      "quarterly": "{n, plural, =1 {Trimestral} other {Cada # trimestres}}",
+      "yearly": "{n, plural, =1 {Anual} other {Cada # años}}"
+    },
+    "skip": {
+      "plan_lapsed": "La suscripción no está activa.",
+      "no_issuer": "La persona que activó la emisión automática ya no puede emitir ni enviar facturas. Guarda el calendario de nuevo para asumirlo.",
+      "no_email": "El cliente no tiene correo electrónico.",
+      "email_sealed": "El correo del cliente está cifrado y el servidor no puede leerlo.",
+      "sealed": "La factura contiene datos cifrados que el servidor no puede imprimir.",
+      "issue_failed": "La emisión falló.",
+      "send_failed": "La factura está emitida, pero no se pudo enviar el correo."
+    },
+    "history": {
+      "title": "Facturas de este calendario",
+      "empty": "Nada todavía. La primera factura se crea en la fecha de inicio.",
+      "attention": "Requiere atención",
+      "sent": "Enviada"
+    },
+    "actions": {
+      "pause": "Pausar",
+      "resume": "Reanudar",
+      "delete": "Eliminar",
+      "deleteTitle": "¿Eliminar este calendario?",
+      "deleteBody": "No se crearán más facturas. Las facturas ya creadas no cambian.",
+      "back": "Volver",
+      "paused": "Calendario en pausa",
+      "resumed": "El calendario vuelve a funcionar. Los periodos perdidos durante la pausa se omiten.",
+      "deleted": "Calendario eliminado"
+    },
+    "errors": {
+      "generic": "No se pudo guardar. Inténtalo de nuevo.",
+      "start_in_past": "La fecha de inicio no puede estar en el pasado.",
+      "end_before_start": "La fecha de fin debe ser posterior a la de inicio.",
+      "contact_not_found": "Este cliente ya no existe.",
+      "recurring_auto_sealed": "Las facturas con datos cifrados no se pueden emitir automáticamente. Elige borrador para revisar.",
+      "subscription_inactive": "La emisión automática necesita una suscripción activa.",
+      "schedule_ended": "Este calendario ya terminó. Cambia primero su fin y guárdalo.",
+      "recurring_not_found": "Este calendario ya no existe.",
+      "plan_required": "Tu plan no permite más facturas recurrentes. Cambia a un plan superior para añadir más.",
+      "permission_denied": "La emisión automática necesita permiso para emitir y enviar facturas."
+    },
+    "form": {
+      "contact": "Cliente",
+      "contactPick": "Elige un cliente",
+      "sealedContact": "Nombre cifrado",
+      "noContacts": "Aún no tienes clientes. Añade uno primero en Contactos.",
+      "currency": "Moneda",
+      "items": "Líneas",
+      "sealedItems": "Las líneas están cifradas y solo se abren en el formulario de factura. Aquí puedes cambiar el calendario; las líneas se quedan como están.",
+      "item": {
+        "description": "Descripción",
+        "quantity": "Cantidad",
+        "unit": "Unidad",
+        "unitPrice": "Precio unitario",
+        "vatRate": "IVA",
+        "discount": "Descuento %",
+        "add": "Añadir línea",
+        "remove": "Quitar línea"
+      },
+      "total": "Total por factura:",
+      "schedule": "Calendario",
+      "interval": "Repetir",
+      "intervals": {
+        "monthly": "Mensual",
+        "quarterly": "Trimestral",
+        "yearly": "Anual",
+        "everyN": "Cada varios meses",
+        "weekly": "Semanal"
+      },
+      "everyN": "Cada cuántos meses",
+      "startDate": "Primera factura el",
+      "startHint": "Las siguientes facturas mantienen este día del mes. El 31 pasa a ser el último día en los meses más cortos.",
+      "dueInDays": "Vencimiento (días)",
+      "dueHint": "Vacío usa tu plazo por defecto de {days} días.",
+      "end": "Fin",
+      "ends": {
+        "never": "Nunca",
+        "date": "En una fecha",
+        "count": "Tras un número de facturas"
+      },
+      "mode": "Qué pasa en cada ejecución",
+      "modes": {
+        "draft": {
+          "label": "Crear un borrador para revisar",
+          "hint": "Recibes un aviso, revisas el borrador y lo emites tú."
+        },
+        "auto": {
+          "label": "Emitir y enviar por correo automáticamente",
+          "hint": "El día de la ejecución la factura recibe su número y se envía al cliente por correo. Si algo lo impide, queda como borrador y recibes un aviso."
+        }
+      },
+      "noEmail": "Este cliente no tiene correo electrónico. Las ejecuciones automáticas quedarán como borradores hasta que lo añadas.",
+      "sealedEmail": "El correo de este cliente está cifrado y el servidor no puede enviarle. Las ejecuciones automáticas quedarán como borradores.",
+      "autoSealed": "Las líneas cifradas no se pueden emitir automáticamente.",
+      "create": "Crear calendario",
+      "save": "Guardar cambios",
+      "created": "Calendario creado",
+      "saved": "Cambios guardados",
+      "errors": {
+        "contact": "Elige un cliente.",
+        "items": "Añade al menos una línea con descripción.",
+        "numbers": "Revisa las cantidades, precios y descuentos.",
+        "everyN": "Indica entre 2 y 36 meses.",
+        "endDate": "Elige la fecha de fin.",
+        "maxRuns": "Indica entre 1 y 1000 facturas.",
+        "dueInDays": "Indica entre 0 y 365 días, o déjalo vacío."
+      }
+    }
   }
 }

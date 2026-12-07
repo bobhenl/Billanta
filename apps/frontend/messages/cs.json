@@ -136,7 +136,7 @@
       },
       "recurring": {
         "title": "Opakované a hromadné faktury",
-        "description": "Paušály a nájmy se vystaví samy v nastaveném intervalu. Ze šablony vystavíte doklady i pro víc zákazníků naráz."
+        "description": "Paušály a nájmy se fakturují v nastaveném intervalu, jako koncept ke kontrole, nebo se rovnou odešlou. Ze šablony vystavíte doklady i pro víc zákazníků naráz."
       },
       "templates": {
         "title": "Šablony a vlastní proměnné",
@@ -2963,7 +2963,7 @@
         },
         "draft_ready": {
           "label": "Nový návrh ke kontrole",
-          "hint": "AI připravila fakturu z hlasovky nebo zprávy (Telegram, WhatsApp) a čeká na schválení."
+          "hint": "AI připravila fakturu z hlasovky nebo zprávy (Telegram, WhatsApp), nebo pravidelná faktura nechala koncept, a čeká na schválení."
         },
         "bank_import": {
           "label": "Import bankovního výpisu",
@@ -5229,7 +5229,7 @@
       "cell": {
         "docsFree": "10",
         "unlimited": "Neomezeně",
-        "twoTemplates": "2 šablony",
+        "twoTemplates": "2 aktivní opakování",
         "manual": "Ručně",
         "automatic": "Automaticky",
         "csvPlus": "CSV, Pohoda, Money S3",
@@ -5905,7 +5905,8 @@
       "viewPdf": "Otevřít PDF",
       "previewPdf": "Náhled PDF (koncept, bez čísla a QR platby)",
       "ksefHint": "Soubor faktury ve struktuře FA(3). Nahrajete ho sami v Aplikaci Podatnika KSeF (Wczytaj fakturę). Billanta ho do KSeF neodesílá.",
-      "hybridPdfHint": "PDF faktury s vloženým XML e-faktury (EN 16931). Německý odběratel ho přijme jako e-fakturu a strojově si ho načte. Pro úřad s Leitweg-ID ve variantě XRECHNUNG."
+      "hybridPdfHint": "PDF faktury s vloženým XML e-faktury (EN 16931). Německý odběratel ho přijme jako e-fakturu a strojově si ho načte. Pro úřad s Leitweg-ID ve variantě XRECHNUNG.",
+      "makeRecurring": "Opakovat pravidelně"
     },
     "confirm": {
       "back": "Zpět",
@@ -6300,7 +6301,8 @@
         "duplicate": "duplicitní doklad",
         "other": "jiná chyba"
       }
-    }
+    },
+    "recurringLink": "Pravidelné"
   },
   "invite": {
     "title": "Pozvánka do týmu",
@@ -6900,27 +6902,36 @@
       "recurring": {
         "name": "Opakované faktury",
         "title": "Opakované (pravidelné) faktury",
-        "description": "Pro pravidelné služby nastavte opakovanou fakturu. Vystaví se sama každý týden, měsíc, čtvrtletí nebo rok.",
-        "lead": "Nájem, paušál, správa webu – faktury, které vystavujete každý měsíc stejně, se mohou vystavovat samy.",
+        "description": "Pro pravidelné služby nastavte opakovanou fakturu. V den opakování připraví koncept ke kontrole, nebo fakturu sama vystaví a pošle odběrateli e-mailem.",
+        "lead": "Nájem, paušál, správa webu – faktury, které posíláte každý měsíc stejně. Vyberete si, jestli na vás počkají jako koncept, nebo odejdou samy.",
         "points": [
-          "Opakování po týdnech, měsících, čtvrtletích nebo letech",
-          "Šablona s odběratelem, položkami a splatností",
-          "Nová faktura dostane správné číslo z vaší číselné řady",
-          "Opakování můžete kdykoli pozastavit nebo ukončit"
+          "Každý týden, měsíc, čtvrtletí, rok nebo jednou za několik měsíců",
+          "Dva režimy: koncept ke kontrole, nebo automatické vystavení a odeslání e-mailem",
+          "Vystavená faktura dostane další číslo z vaší řady a datum vystavení i DUZP v den opakování",
+          "Konec k datu, po daném počtu faktur, nebo až opakování zastavíte",
+          "Pozastavení, obnovení i smazání kdykoli, v historii vidíte každou vytvořenou fakturu"
         ],
         "steps": [
-          "Vytvoříte šablonu faktury a zvolíte frekvenci.",
-          "Aplikace v den opakování vystaví novou fakturu.",
-          "Fakturu zkontrolujete nebo ji rovnou pošlete odběrateli."
+          "Vytvořte opakování od nuly, nebo u faktury zvolte „Opakovat pravidelně“.",
+          "Zvolte interval, první den a režim.",
+          "V den opakování aplikace fakturu vytvoří. V režimu konceptu ji zkontrolujete a pošlete sami, v automatickém režimu se vystaví a odešle odběrateli e-mailem."
         ],
         "faq": [
           {
             "q": "Můžu u opakované faktury změnit částku?",
-            "a": "Ano, šablonu upravíte kdykoli a změna platí pro další vystavené faktury."
+            "a": "Ano, opakování upravíte kdykoli. Změna platí pro faktury, které vytvoří příště, už vytvořené zůstanou beze změny."
           },
           {
             "q": "Dostane každá faktura nové číslo?",
-            "a": "Ano, každá vystavená faktura dostane další číslo z vaší číselné řady."
+            "a": "Ano, každá vystavená faktura dostane další číslo z vaší číselné řady. Koncept dostane číslo až při vystavení."
+          },
+          {
+            "q": "Co když automatickou fakturu nejde odeslat?",
+            "a": "Když odběratel nemá e-mail, předplatné není aktivní, člověk, který automatické odesílání zapnul, už nemůže fakturovat, nebo faktura obsahuje šifrovaná data, zůstane faktura jako koncept a přijde vám upozornění."
+          },
+          {
+            "q": "Jak to funguje s 31. dnem a po pozastavení?",
+            "a": "Opakování nastavené na 31. proběhne v kratších měsících poslední den v měsíci. Po pozastavení pokračuje dalším termínem, zmeškané termíny se zpětně nefakturují."
           }
         ]
       },
@@ -7525,7 +7536,7 @@
         "faq": [
           {
             "q": "Jaký je rozdíl oproti opakovaným fakturám?",
-            "a": "Opakovaná faktura sama vytvoří koncept podle plánu. Šablonu použijete, kdykoli chcete, pro jednoho odběratele nebo pro víc najednou."
+            "a": "Opakovaná faktura běží podle plánu a buď připraví koncept, nebo fakturu sama vystaví a odešle e-mailem. Šablonu použijete, kdykoli chcete, pro jednoho odběratele nebo pro víc najednou."
           }
         ],
         "details": [
@@ -8109,7 +8120,7 @@
       "items": {
         "recurring": {
           "title": "Opakované faktury",
-          "text": "Paušály a předplatné se vystaví i odešlou samy každý měsíc."
+          "text": "Paušály a předplatné se můžou každý měsíc samy vystavit i odeslat."
         },
         "reminders": {
           "title": "Upomínky",
@@ -13117,7 +13128,7 @@
       },
       "recurring": {
         "title": "Pravidelné spolupráce",
-        "body": "Ambasadorská smlouva na měsíční paušál? Opakovaná faktura se vystaví a odešle sama."
+        "body": "Ambasadorská smlouva na měsíční paušál? Opakovaná faktura se může každý měsíc sama vystavit a odeslat, nebo na vás počkat jako koncept."
       }
     },
     "flatTax": {
@@ -13522,7 +13533,7 @@
         },
         "recurring": {
           "title": "Pravidelné faktury",
-          "body": "Měsíční paušál pro zahraničního klienta odejde sám, pro tuzemské klienty s QR platbou."
+          "body": "Měsíční paušál pro zahraničního klienta může odejít sám, pro tuzemské klienty s QR platbou."
         },
         "remote": {
           "title": "Odkudkoli",
@@ -18479,5 +18490,146 @@
     "billantaSummary": "V Reportech najdete souhrn daně z prodeje podle sazeb, jak jste je zadali, jako podklad pro přiznání. Daň nerozděluje podle států, protože Billanta u položek faktury stát neukládá.",
     "billantaNot": "Billanta vám neřekne, kde máte nexus, neregistruje vás u žádného státu a daň z prodeje za vás nepodává ani neplatí. To zůstává na vás nebo na vašem účetním.",
     "dataNote": "Limity pocházejí ze souhrnů od vydavatelů daňového softwaru, porovnaných mezi sebou, ne přímo od daňového úřadu každého státu. Naposledy ověřeno {date}. Pravidla se mění, proto si je před registrací nebo ukončením výběru daně ověřte u daného státu."
+  },
+  "recurring": {
+    "title": "Pravidelné faktury",
+    "lead": "Faktury, které se opakují podle plánu. Každé spuštění podle vaší volby připraví koncept ke kontrole, nebo fakturu vystaví a pošle odběrateli e-mailem.",
+    "new": "Nový plán",
+    "newTitle": "Nová pravidelná faktura",
+    "loadError": "Pravidelné faktury se nepodařilo načíst. Zkuste stránku obnovit.",
+    "unknownContact": "Neznámý odběratel",
+    "sealedTotal": "Šifrováno",
+    "nextRun": "Další spuštění",
+    "runsOf": "Vytvořeno {done} z {max} faktur",
+    "runsDone": "Vytvořeno faktur: {done}",
+    "endsOn": "končí {date}",
+    "fromInvoice": "Vyplněno podle faktury {number}. Zkontrolujte položky a zvolte, jak často se má opakovat.",
+    "fromDraft": "Vyplněno podle konceptu. Zkontrolujte položky a zvolte, jak často se má opakovat.",
+    "fromSealed": "Tato faktura má šifrované částky nebo texty, proto ji sem nejde zkopírovat. Položky vyplňte ručně.",
+    "lastSkipped": "Spuštění {date} zůstalo jako koncept a neodešlo se.",
+    "empty": {
+      "title": "Zatím žádné pravidelné faktury",
+      "hint": "Nájem, předplatné nebo měsíční paušál nastavíte jednou a faktury pak chodí samy."
+    },
+    "modeShort": {
+      "draft": "Koncept ke kontrole",
+      "auto": "Automaticky vystavit a poslat"
+    },
+    "status": {
+      "active": "Aktivní",
+      "paused": "Pozastaveno",
+      "ended": "Skončilo"
+    },
+    "interval": {
+      "weekly": "{n, plural, =1 {Každý týden} few {Každé # týdny} other {Každých # týdnů}}",
+      "monthly": "{n, plural, =1 {Každý měsíc} few {Každé # měsíce} other {Každých # měsíců}}",
+      "quarterly": "{n, plural, =1 {Čtvrtletně} few {Každá # čtvrtletí} other {Každých # čtvrtletí}}",
+      "yearly": "{n, plural, =1 {Každý rok} few {Každé # roky} other {Každých # let}}"
+    },
+    "skip": {
+      "plan_lapsed": "Předplatné není aktivní.",
+      "no_issuer": "Člověk, který automatické vystavení zapnul, už nemá právo vystavovat a odesílat faktury. Uložte plán znovu a převezměte ho.",
+      "no_email": "Odběratel nemá e-mail.",
+      "email_sealed": "E-mail odběratele je šifrovaný a server ho nepřečte.",
+      "sealed": "Doklad obsahuje šifrované údaje, které server nevytiskne.",
+      "issue_failed": "Vystavení se nepovedlo.",
+      "send_failed": "Faktura je vystavená, ale e-mail se nepodařilo odeslat."
+    },
+    "history": {
+      "title": "Faktury z tohoto plánu",
+      "empty": "Zatím nic. První faktura vznikne v den začátku.",
+      "attention": "Vyžaduje pozornost",
+      "sent": "Odesláno"
+    },
+    "actions": {
+      "pause": "Pozastavit",
+      "resume": "Obnovit",
+      "delete": "Smazat",
+      "deleteTitle": "Smazat tento plán?",
+      "deleteBody": "Další faktury už nevzniknou. Faktury, které už vytvořil, zůstanou beze změny.",
+      "back": "Zpět",
+      "paused": "Plán je pozastavený",
+      "resumed": "Plán znovu běží. Období zmeškaná během pozastavení se přeskočí.",
+      "deleted": "Plán je smazaný"
+    },
+    "errors": {
+      "generic": "Uložení se nepovedlo. Zkuste to prosím znovu.",
+      "start_in_past": "Den začátku nemůže být v minulosti.",
+      "end_before_start": "Konec musí být po začátku.",
+      "contact_not_found": "Tento odběratel už neexistuje.",
+      "recurring_auto_sealed": "Faktury se šifrovanými údaji nejde vystavovat automaticky. Zvolte koncept ke kontrole.",
+      "subscription_inactive": "Automatické vystavení potřebuje aktivní předplatné.",
+      "schedule_ended": "Tento plán už skončil. Nejdřív změňte jeho konec a uložte ho.",
+      "recurring_not_found": "Tento plán už neexistuje.",
+      "plan_required": "Váš tarif další pravidelné faktury nedovolí. Pro další přejděte na vyšší tarif.",
+      "permission_denied": "Automatické vystavení potřebuje právo faktury vystavovat a odesílat."
+    },
+    "form": {
+      "contact": "Odběratel",
+      "contactPick": "Vyberte odběratele",
+      "sealedContact": "Šifrovaný název",
+      "noContacts": "Zatím nemáte žádné odběratele. Nejdřív ho přidejte v Kontaktech.",
+      "currency": "Měna",
+      "items": "Položky",
+      "sealedItems": "Položky jsou šifrované a otevřou se jen ve formuláři faktury. Tady můžete změnit plán, položky zůstanou, jak jsou.",
+      "item": {
+        "description": "Popis",
+        "quantity": "Množství",
+        "unit": "Jednotka",
+        "unitPrice": "Cena za jednotku",
+        "vatRate": "DPH",
+        "discount": "Sleva %",
+        "add": "Přidat položku",
+        "remove": "Odebrat položku"
+      },
+      "total": "Celkem za fakturu:",
+      "schedule": "Plán",
+      "interval": "Opakovat",
+      "intervals": {
+        "monthly": "Každý měsíc",
+        "quarterly": "Čtvrtletně",
+        "yearly": "Každý rok",
+        "everyN": "Po několika měsících",
+        "weekly": "Každý týden"
+      },
+      "everyN": "Po kolika měsících",
+      "startDate": "První faktura dne",
+      "startHint": "Další faktury drží stejný den v měsíci. Z 31. se v kratších měsících stane poslední den.",
+      "dueInDays": "Splatnost (dny)",
+      "dueHint": "Prázdné použije vaši výchozí splatnost {days} dní.",
+      "end": "Konec",
+      "ends": {
+        "never": "Nikdy",
+        "date": "K datu",
+        "count": "Po počtu faktur"
+      },
+      "mode": "Co se stane při každém spuštění",
+      "modes": {
+        "draft": {
+          "label": "Připravit koncept ke kontrole",
+          "hint": "Přijde vám upozornění, koncept zkontrolujete a vystavíte sami."
+        },
+        "auto": {
+          "label": "Automaticky vystavit a poslat e-mailem",
+          "hint": "Faktura v den spuštění dostane číslo a odejde odběrateli e-mailem. Pokud něco brání, zůstane jako koncept a přijde vám upozornění."
+        }
+      },
+      "noEmail": "Tento odběratel nemá e-mail. Automatická spuštění zůstanou jako koncepty, dokud ho nedoplníte.",
+      "sealedEmail": "E-mail tohoto odběratele je šifrovaný, server na něj nemůže posílat. Automatická spuštění zůstanou jako koncepty.",
+      "autoSealed": "Šifrované položky nejde vystavovat automaticky.",
+      "create": "Vytvořit plán",
+      "save": "Uložit změny",
+      "created": "Plán je vytvořený",
+      "saved": "Změny jsou uložené",
+      "errors": {
+        "contact": "Vyberte odběratele.",
+        "items": "Přidejte aspoň jednu položku s popisem.",
+        "numbers": "Zkontrolujte množství, ceny a slevy.",
+        "everyN": "Zadejte počet měsíců od 2 do 36.",
+        "endDate": "Vyberte datum konce.",
+        "maxRuns": "Zadejte počet faktur od 1 do 1000.",
+        "dueInDays": "Zadejte 0 až 365 dní, nebo nechte prázdné."
+      }
+    }
   }
 }

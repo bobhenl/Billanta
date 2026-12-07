@@ -136,7 +136,7 @@
       },
       "recurring": {
         "title": "Opakované a hromadné faktúry",
-        "description": "Paušály a nájmy sa vystavia samy v nastavenom intervale. Zo šablóny vystavíte doklady aj pre viac zákazníkov naraz."
+        "description": "Paušály a nájmy sa fakturujú v nastavenom intervale, ako koncept na kontrolu, alebo sa rovno odošlú. Zo šablóny vystavíte doklady aj pre viac zákazníkov naraz."
       },
       "templates": {
         "title": "Šablóny a vlastné premenné",
@@ -2963,7 +2963,7 @@
         },
         "draft_ready": {
           "label": "Nový návrh na kontrolu",
-          "hint": "AI pripravila faktúru z hlasovky alebo správy a čaká na schválenie."
+          "hint": "AI pripravila faktúru z hlasovky alebo správy, alebo pravidelná faktúra nechala koncept, a čaká na schválenie."
         },
         "bank_import": {
           "label": "Import bankového výpisu",
@@ -5229,7 +5229,7 @@
       "cell": {
         "docsFree": "10",
         "unlimited": "Neobmedzene",
-        "twoTemplates": "2 šablóny",
+        "twoTemplates": "2 aktívne opakovania",
         "manual": "Ručne",
         "automatic": "Automaticky",
         "csvPlus": "CSV, Pohoda, Money S3",
@@ -5905,7 +5905,8 @@
       "viewPdf": "Otvoriť PDF",
       "previewPdf": "Náhľad PDF (koncept, bez čísla a QR platby)",
       "ksefHint": "Súbor faktúry v štruktúre FA(3). Nahráte ho sami v aplikácii Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta ho do KSeF neodosiela.",
-      "hybridPdfHint": "PDF faktúry s vloženým XML e-faktúry (EN 16931). Nemecký odberateľ ho prijme ako e-faktúru a strojovo si ho načíta. Pre úrad s Leitweg-ID vo variante XRECHNUNG."
+      "hybridPdfHint": "PDF faktúry s vloženým XML e-faktúry (EN 16931). Nemecký odberateľ ho prijme ako e-faktúru a strojovo si ho načíta. Pre úrad s Leitweg-ID vo variante XRECHNUNG.",
+      "makeRecurring": "Opakovať pravidelne"
     },
     "confirm": {
       "back": "Späť",
@@ -6300,7 +6301,8 @@
         "duplicate": "duplicitný doklad",
         "other": "iná chyba"
       }
-    }
+    },
+    "recurringLink": "Pravidelné"
   },
   "invite": {
     "title": "Pozvánka do tímu",
@@ -6900,27 +6902,36 @@
       "recurring": {
         "name": "Opakované faktúry",
         "title": "Opakované (pravidelné) faktúry",
-        "description": "Pre pravidelné služby nastavte opakovanú faktúru. Vystaví sa sama každý týždeň, mesiac, štvrťrok alebo rok.",
-        "lead": "Nájom, paušál, správa webu – faktúry, ktoré vystavujete každý mesiac rovnako, sa môžu vystavovať samy.",
+        "description": "Pre pravidelné služby nastavte opakovanú faktúru. V deň opakovania pripraví koncept na kontrolu, alebo faktúru sama vystaví a pošle odberateľovi e-mailom.",
+        "lead": "Nájom, paušál, správa webu – faktúry, ktoré posielate každý mesiac rovnako. Vyberiete si, či na vás počkajú ako koncept, alebo odídu samy.",
         "points": [
-          "Opakovanie po týždňoch, mesiacoch, štvrťrokoch alebo rokoch",
-          "Šablóna s odberateľom, položkami a splatnosťou",
-          "Nová faktúra dostane správne číslo z vášho číselného radu",
-          "Opakovanie môžete kedykoľvek pozastaviť alebo ukončiť"
+          "Každý týždeň, mesiac, štvrťrok, rok alebo raz za niekoľko mesiacov",
+          "Dva režimy: koncept na kontrolu, alebo automatické vystavenie a odoslanie e-mailom",
+          "Vystavená faktúra dostane ďalšie číslo z vášho radu a dátum vystavenia aj dodania v deň opakovania",
+          "Koniec k dátumu, po danom počte faktúr, alebo keď opakovanie zastavíte",
+          "Pozastavenie, obnovenie aj zmazanie kedykoľvek, v histórii vidíte každú vytvorenú faktúru"
         ],
         "steps": [
-          "Vytvoríte šablónu faktúry a zvolíte frekvenciu.",
-          "Aplikácia v deň opakovania vystaví novú faktúru.",
-          "Faktúru skontrolujete alebo ju rovno pošlete odberateľovi."
+          "Vytvorte opakovanie od nuly, alebo pri faktúre zvoľte „Opakovať pravidelne“.",
+          "Zvoľte interval, prvý deň a režim.",
+          "V deň opakovania aplikácia faktúru vytvorí. V režime konceptu ju skontrolujete a pošlete sami, v automatickom režime sa vystaví a odošle odberateľovi e-mailom."
         ],
         "faq": [
           {
             "q": "Môžem pri opakovanej faktúre zmeniť sumu?",
-            "a": "Áno, šablónu upravíte kedykoľvek a zmena platí pre ďalšie vystavené faktúry."
+            "a": "Áno, opakovanie upravíte kedykoľvek. Zmena platí pre faktúry, ktoré vytvorí nabudúce, už vytvorené zostanú bez zmeny."
           },
           {
             "q": "Dostane každá faktúra nové číslo?",
-            "a": "Áno, každá vystavená faktúra dostane ďalšie číslo z vášho číselného radu."
+            "a": "Áno, každá vystavená faktúra dostane ďalšie číslo z vášho číselného radu. Koncept dostane číslo až pri vystavení."
+          },
+          {
+            "q": "Čo ak automatickú faktúru nejde odoslať?",
+            "a": "Keď odberateľ nemá e-mail, predplatné nie je aktívne, človek, ktorý automatické odosielanie zapol, už nemôže fakturovať, alebo faktúra obsahuje šifrované údaje, zostane ako koncept a príde vám upozornenie."
+          },
+          {
+            "q": "Ako to funguje s 31. dňom a po pozastavení?",
+            "a": "Opakovanie nastavené na 31. prebehne v kratších mesiacoch posledný deň v mesiaci. Po pozastavení pokračuje ďalším termínom, zmeškané termíny sa spätne nefakturujú."
           }
         ]
       },
@@ -7525,7 +7536,7 @@
         "faq": [
           {
             "q": "Aký je rozdiel oproti opakovaným faktúram?",
-            "a": "Opakovaná faktúra sama vytvorí koncept podľa plánu. Šablónu použijete, kedykoľvek chcete, pre jedného odberateľa alebo pre viacerých naraz."
+            "a": "Opakovaná faktúra beží podľa plánu a buď pripraví koncept, alebo faktúru sama vystaví a odošle e-mailom. Šablónu použijete, kedykoľvek chcete, pre jedného odberateľa alebo pre viacerých naraz."
           }
         ],
         "details": [
@@ -8109,7 +8120,7 @@
       "items": {
         "recurring": {
           "title": "Opakované faktúry",
-          "text": "Paušály a predplatné sa vystavia aj odošlú samy každý mesiac."
+          "text": "Paušály a predplatné sa môžu každý mesiac samy vystaviť aj odoslať."
         },
         "reminders": {
           "title": "Upomienky",
@@ -13120,7 +13131,7 @@
       },
       "recurring": {
         "title": "Pravidelné spolupráce",
-        "body": "Ambasádorská zmluva s mesačným paušálom? Opakovaná faktúra sa vystaví a odošle sama."
+        "body": "Ambasádorská zmluva s mesačným paušálom? Opakovaná faktúra sa môže každý mesiac sama vystaviť a odoslať, alebo na vás počkať ako koncept."
       }
     },
     "flatTax": {
@@ -13525,7 +13536,7 @@
         },
         "recurring": {
           "title": "Pravidelné faktúry",
-          "body": "Mesačný paušál pre zahraničného klienta odíde sám, pre domácich klientov s QR platbou."
+          "body": "Mesačný paušál pre zahraničného klienta môže odísť sám, pre domácich klientov s QR platbou."
         },
         "remote": {
           "title": "Odkiaľkoľvek",
@@ -18481,5 +18492,146 @@
     "billantaSummary": "V Reportoch nájdete súhrn dane z predaja podľa sadzieb, ako ste ich zadali, ako podklad k priznaniu. Daň nerozdeľuje podľa štátov, pretože Billanta pri položkách faktúry štát neukladá.",
     "billantaNot": "Billanta vám nepovie, kde máte nexus, neregistruje vás v žiadnom štáte a daň z predaja za vás nepodáva ani neplatí. To zostáva na vás alebo na vašom účtovníkovi.",
     "dataNote": "Limity pochádzajú zo súhrnov od vydavateľov daňového softvéru, porovnaných navzájom, nie priamo od daňového úradu každého štátu. Naposledy overené {date}. Pravidlá sa menia, preto si ich pred registráciou alebo ukončením výberu dane overte v danom štáte."
+  },
+  "recurring": {
+    "title": "Pravidelné faktúry",
+    "lead": "Faktúry, ktoré sa opakujú podľa plánu. Každé spustenie podľa vašej voľby pripraví koncept na kontrolu, alebo faktúru vystaví a pošle odberateľovi e-mailom.",
+    "new": "Nový plán",
+    "newTitle": "Nová pravidelná faktúra",
+    "loadError": "Pravidelné faktúry sa nepodarilo načítať. Skúste stránku obnoviť.",
+    "unknownContact": "Neznámy odberateľ",
+    "sealedTotal": "Šifrované",
+    "nextRun": "Ďalšie spustenie",
+    "runsOf": "Vytvorených {done} z {max} faktúr",
+    "runsDone": "Vytvorené faktúry: {done}",
+    "endsOn": "končí {date}",
+    "fromInvoice": "Vyplnené podľa faktúry {number}. Skontrolujte položky a zvoľte, ako často sa má opakovať.",
+    "fromDraft": "Vyplnené podľa konceptu. Skontrolujte položky a zvoľte, ako často sa má opakovať.",
+    "fromSealed": "Táto faktúra má šifrované sumy alebo texty, preto ju sem nemožno skopírovať. Položky vyplňte ručne.",
+    "lastSkipped": "Spustenie {date} zostalo ako koncept a neodoslalo sa.",
+    "empty": {
+      "title": "Zatiaľ žiadne pravidelné faktúry",
+      "hint": "Nájom, predplatné alebo mesačný paušál nastavíte raz a faktúry potom chodia samy."
+    },
+    "modeShort": {
+      "draft": "Koncept na kontrolu",
+      "auto": "Automaticky vystaviť a poslať"
+    },
+    "status": {
+      "active": "Aktívny",
+      "paused": "Pozastavený",
+      "ended": "Skončený"
+    },
+    "interval": {
+      "weekly": "{n, plural, =1 {Každý týždeň} few {Každé # týždne} other {Každých # týždňov}}",
+      "monthly": "{n, plural, =1 {Každý mesiac} few {Každé # mesiace} other {Každých # mesiacov}}",
+      "quarterly": "{n, plural, =1 {Štvrťročne} few {Každé # štvrťroky} other {Každých # štvrťrokov}}",
+      "yearly": "{n, plural, =1 {Každý rok} few {Každé # roky} other {Každých # rokov}}"
+    },
+    "skip": {
+      "plan_lapsed": "Predplatné nie je aktívne.",
+      "no_issuer": "Človek, ktorý automatické vystavenie zapol, už nemá právo vystavovať a odosielať faktúry. Uložte plán znova a prevezmite ho.",
+      "no_email": "Odberateľ nemá e-mail.",
+      "email_sealed": "E-mail odberateľa je šifrovaný a server ho neprečíta.",
+      "sealed": "Doklad obsahuje šifrované údaje, ktoré server nevytlačí.",
+      "issue_failed": "Vystavenie sa nepodarilo.",
+      "send_failed": "Faktúra je vystavená, ale e-mail sa nepodarilo odoslať."
+    },
+    "history": {
+      "title": "Faktúry z tohto plánu",
+      "empty": "Zatiaľ nič. Prvá faktúra vznikne v deň začiatku.",
+      "attention": "Vyžaduje pozornosť",
+      "sent": "Odoslané"
+    },
+    "actions": {
+      "pause": "Pozastaviť",
+      "resume": "Obnoviť",
+      "delete": "Vymazať",
+      "deleteTitle": "Vymazať tento plán?",
+      "deleteBody": "Ďalšie faktúry už nevzniknú. Faktúry, ktoré už vytvoril, zostanú bez zmeny.",
+      "back": "Späť",
+      "paused": "Plán je pozastavený",
+      "resumed": "Plán znova beží. Obdobia zmeškané počas pozastavenia sa preskočia.",
+      "deleted": "Plán je vymazaný"
+    },
+    "errors": {
+      "generic": "Uloženie sa nepodarilo. Skúste to, prosím, znova.",
+      "start_in_past": "Deň začiatku nemôže byť v minulosti.",
+      "end_before_start": "Koniec musí byť po začiatku.",
+      "contact_not_found": "Tento odberateľ už neexistuje.",
+      "recurring_auto_sealed": "Faktúry so šifrovanými údajmi nemožno vystavovať automaticky. Zvoľte koncept na kontrolu.",
+      "subscription_inactive": "Automatické vystavenie potrebuje aktívne predplatné.",
+      "schedule_ended": "Tento plán už skončil. Najprv zmeňte jeho koniec a uložte ho.",
+      "recurring_not_found": "Tento plán už neexistuje.",
+      "plan_required": "Váš tarif ďalšie pravidelné faktúry nedovolí. Pre ďalšie prejdite na vyšší tarif.",
+      "permission_denied": "Automatické vystavenie potrebuje právo faktúry vystavovať a odosielať."
+    },
+    "form": {
+      "contact": "Odberateľ",
+      "contactPick": "Vyberte odberateľa",
+      "sealedContact": "Šifrovaný názov",
+      "noContacts": "Zatiaľ nemáte žiadnych odberateľov. Najprv ho pridajte v Kontaktoch.",
+      "currency": "Mena",
+      "items": "Položky",
+      "sealedItems": "Položky sú šifrované a otvoria sa len vo formulári faktúry. Tu môžete zmeniť plán, položky zostanú, ako sú.",
+      "item": {
+        "description": "Popis",
+        "quantity": "Množstvo",
+        "unit": "Jednotka",
+        "unitPrice": "Cena za jednotku",
+        "vatRate": "DPH",
+        "discount": "Zľava %",
+        "add": "Pridať položku",
+        "remove": "Odobrať položku"
+      },
+      "total": "Spolu za faktúru:",
+      "schedule": "Plán",
+      "interval": "Opakovať",
+      "intervals": {
+        "monthly": "Každý mesiac",
+        "quarterly": "Štvrťročne",
+        "yearly": "Každý rok",
+        "everyN": "Po niekoľkých mesiacoch",
+        "weekly": "Každý týždeň"
+      },
+      "everyN": "Po koľkých mesiacoch",
+      "startDate": "Prvá faktúra dňa",
+      "startHint": "Ďalšie faktúry držia rovnaký deň v mesiaci. Z 31. sa v kratších mesiacoch stane posledný deň.",
+      "dueInDays": "Splatnosť (dni)",
+      "dueHint": "Prázdne použije vašu predvolenú splatnosť {days} dní.",
+      "end": "Koniec",
+      "ends": {
+        "never": "Nikdy",
+        "date": "K dátumu",
+        "count": "Po počte faktúr"
+      },
+      "mode": "Čo sa stane pri každom spustení",
+      "modes": {
+        "draft": {
+          "label": "Pripraviť koncept na kontrolu",
+          "hint": "Príde vám upozornenie, koncept skontrolujete a vystavíte sami."
+        },
+        "auto": {
+          "label": "Automaticky vystaviť a poslať e-mailom",
+          "hint": "Faktúra v deň spustenia dostane číslo a odíde odberateľovi e-mailom. Ak niečo bráni, zostane ako koncept a príde vám upozornenie."
+        }
+      },
+      "noEmail": "Tento odberateľ nemá e-mail. Automatické spustenia zostanú ako koncepty, kým ho nedoplníte.",
+      "sealedEmail": "E-mail tohto odberateľa je šifrovaný, server naň nemôže posielať. Automatické spustenia zostanú ako koncepty.",
+      "autoSealed": "Šifrované položky nemožno vystavovať automaticky.",
+      "create": "Vytvoriť plán",
+      "save": "Uložiť zmeny",
+      "created": "Plán je vytvorený",
+      "saved": "Zmeny sú uložené",
+      "errors": {
+        "contact": "Vyberte odberateľa.",
+        "items": "Pridajte aspoň jednu položku s popisom.",
+        "numbers": "Skontrolujte množstvá, ceny a zľavy.",
+        "everyN": "Zadajte počet mesiacov od 2 do 36.",
+        "endDate": "Vyberte dátum konca.",
+        "maxRuns": "Zadajte počet faktúr od 1 do 1000.",
+        "dueInDays": "Zadajte 0 až 365 dní, alebo nechajte prázdne."
+      }
+    }
   }
 }

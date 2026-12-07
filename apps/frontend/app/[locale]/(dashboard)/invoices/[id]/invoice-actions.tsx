@@ -14,6 +14,7 @@ import {
   Network,
   FileText,
   Pencil,
+  Repeat,
   Repeat2,
   RotateCcw,
   Send,
@@ -192,6 +193,7 @@ export function InvoiceActions({
   // The area level first, then the finer actions from Settings → Team (the backend checks the same).
   const canWriteArea = useCanWrite('invoices');
   const canCreate = useCanDo('invoices.create');
+  const canRecurring = useCanWrite('recurring');
   const canIssue = useCanDo('invoices.issue') && canWriteArea;
   const canSend = useCanDo('invoices.send') && canWriteArea;
   const canCancel = useCanDo('invoices.cancel') && canWriteArea;
@@ -468,6 +470,12 @@ export function InvoiceActions({
               <Link href={`/invoices/new?from=${id}`} className={menuItem}>
                 <Copy className="h-4 w-4" />
                 {t('actions.duplicate')}
+              </Link>
+            )}
+            {canRecurring && documentType === 'invoice' && (
+              <Link href={`/invoices/recurring/new?from=${id}`} className={menuItem}>
+                <Repeat className="h-4 w-4" />
+                {t('actions.makeRecurring')}
               </Link>
             )}
             {/* Same copy, but the due date follows the default term ("Podle faktury" in the new-invoice form). */}

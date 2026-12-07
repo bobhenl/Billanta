@@ -136,7 +136,7 @@
       },
       "recurring": {
         "title": "Recurring and bulk invoices",
-        "description": "Retainers and rent are issued on schedule. From a template you can bill many customers at once."
+        "description": "Retainers and rent are billed on schedule, as a draft to check or sent automatically. From a template you can bill many customers at once."
       },
       "templates": {
         "title": "Templates and custom variables",
@@ -2963,7 +2963,7 @@
         },
         "draft_ready": {
           "label": "New draft to review",
-          "hint": "AI drafted an invoice from a voice note or message and it awaits approval."
+          "hint": "AI drafted an invoice from a voice note or message, or a recurring invoice left a draft, and it awaits approval."
         },
         "bank_import": {
           "label": "Bank statement import",
@@ -5229,7 +5229,7 @@
       "cell": {
         "docsFree": "10",
         "unlimited": "Unlimited",
-        "twoTemplates": "2 templates",
+        "twoTemplates": "2 active schedules",
         "manual": "Manual",
         "automatic": "Automatic",
         "csvPlus": "CSV, Pohoda, Money S3",
@@ -5905,7 +5905,8 @@
       "viewPdf": "Open PDF",
       "previewPdf": "PDF preview (draft, without number and payment QR)",
       "ksefHint": "The invoice as an FA(3) file. Upload it yourself in Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta does not send it to KSeF.",
-      "hybridPdfHint": "The invoice PDF with the e-invoice XML (EN 16931) inside. A German customer accepts it as an e-invoice and reads the data automatically. XRECHNUNG profile for public buyers with a Leitweg-ID."
+      "hybridPdfHint": "The invoice PDF with the e-invoice XML (EN 16931) inside. A German customer accepts it as an e-invoice and reads the data automatically. XRECHNUNG profile for public buyers with a Leitweg-ID.",
+      "makeRecurring": "Make recurring"
     },
     "confirm": {
       "back": "Back",
@@ -6300,7 +6301,8 @@
         "duplicate": "duplicate document",
         "other": "other error"
       }
-    }
+    },
+    "recurringLink": "Recurring"
   },
   "invite": {
     "title": "Team invitation",
@@ -6900,27 +6902,36 @@
       "recurring": {
         "name": "Recurring invoices",
         "title": "Recurring invoices",
-        "description": "Set up a recurring invoice for regular services. It is issued automatically every week, month, quarter or year.",
-        "lead": "Rent, retainers, website care – invoices you issue the same way every month can issue themselves.",
+        "description": "Set up a recurring invoice for regular services. On each date it creates a draft for you to check, or issues the invoice and e-mails it to the customer by itself.",
+        "lead": "Rent, retainers, website care – invoices you send the same way every month. Choose whether each one waits for you as a draft or goes out on its own.",
         "points": [
-          "Weekly, monthly, quarterly or yearly schedules",
-          "A template with customer, line items and payment terms",
-          "Each new invoice gets the next number in your series",
-          "Pause or end the schedule at any time"
+          "Weekly, monthly, quarterly, yearly or every few months",
+          "Two modes: a draft to review, or issue and e-mail automatically",
+          "Each issued invoice gets the next number in your series, dated the day it runs",
+          "Ends on a date, after a set number of invoices, or when you stop it",
+          "Pause, resume or delete it any time; the history shows every invoice it created"
         ],
         "steps": [
-          "Create an invoice template and choose a frequency.",
-          "On the scheduled day the app issues a new invoice.",
-          "Review it or send it straight to your customer."
+          "Create a schedule from scratch, or open an invoice and choose “Make recurring”.",
+          "Pick the interval, the start date and the mode.",
+          "On each date the app creates the invoice. In draft mode you check it and send it yourself; in automatic mode it is issued and e-mailed to the customer."
         ],
         "faq": [
           {
             "q": "Can I change the amount of a recurring invoice?",
-            "a": "Yes, edit the template at any time; the change applies to future invoices."
+            "a": "Yes, edit the schedule at any time. The change applies to the invoices it creates next; the ones already created stay as they are."
           },
           {
             "q": "Does every invoice get a new number?",
-            "a": "Yes, each issued invoice takes the next number in your series."
+            "a": "Yes, each issued invoice takes the next number in your series. A draft gets its number when you issue it."
+          },
+          {
+            "q": "What if an automatic invoice can’t be sent?",
+            "a": "If the customer has no e-mail address, your subscription isn’t active, the person who switched on automatic sending can no longer issue invoices, or the invoice holds encrypted data, it stays a draft and you get a notification."
+          },
+          {
+            "q": "What happens on the 31st and after a pause?",
+            "a": "A schedule set to the 31st runs on the last day of shorter months. After a pause it carries on from the next date; missed dates are not billed afterwards."
           }
         ]
       },
@@ -7525,7 +7536,7 @@
         "faq": [
           {
             "q": "How is this different from recurring invoices?",
-            "a": "A recurring invoice creates a draft by itself on a schedule. A template is used whenever you want, for one customer or many at once."
+            "a": "A recurring invoice runs on a schedule and either creates a draft or issues the invoice and e-mails it by itself. A template is used whenever you want, for one customer or many at once."
           }
         ],
         "details": [
@@ -8109,7 +8120,7 @@
       "items": {
         "recurring": {
           "title": "Recurring invoices",
-          "text": "Retainers and subscriptions are issued and sent every month on their own."
+          "text": "Retainers and subscriptions can be issued and e-mailed every month on their own."
         },
         "reminders": {
           "title": "Reminders",
@@ -13117,7 +13128,7 @@
       },
       "recurring": {
         "title": "Ongoing deals",
-        "body": "An ambassador contract with a monthly fee? A recurring invoice is issued and sent by itself."
+        "body": "An ambassador contract with a monthly fee? A recurring invoice can be issued and e-mailed by itself every month, or wait for you as a draft."
       }
     },
     "flatTax": {
@@ -13522,7 +13533,7 @@
         },
         "recurring": {
           "title": "Recurring invoices",
-          "body": "A monthly retainer for a foreign client goes out on its own, with a QR code for local clients."
+          "body": "A monthly retainer for a foreign client can go out on its own, with a QR code for local clients."
         },
         "remote": {
           "title": "Works from anywhere",
@@ -18479,5 +18490,146 @@
     "billantaSummary": "Reports has a summary of sales tax by rate, as you entered it, to help with your return. It does not split the tax by state, because Billanta does not store a state for each invoice line.",
     "billantaNot": "Billanta does not tell you where you have nexus, does not register you with any state and does not file or pay sales tax for you. That stays with you or your accountant.",
     "dataNote": "The thresholds come from summaries by tax software publishers, checked against each other, not from every state’s revenue department. Last checked on {date}. Rules change, so confirm with the state before you register or stop collecting."
+  },
+  "recurring": {
+    "title": "Recurring invoices",
+    "lead": "Invoices that repeat on a schedule. Each run makes a draft for you to review, or issues the invoice and e-mails it to the customer, whichever you choose.",
+    "new": "New schedule",
+    "newTitle": "New recurring invoice",
+    "loadError": "Could not load the recurring invoices. Try refreshing the page.",
+    "unknownContact": "Unknown customer",
+    "sealedTotal": "Encrypted",
+    "nextRun": "Next run",
+    "runsOf": "{done} of {max} invoices made",
+    "runsDone": "Invoices made: {done}",
+    "endsOn": "ends {date}",
+    "fromInvoice": "Filled in from invoice {number}. Check the items and choose how often it repeats.",
+    "fromDraft": "Filled in from a draft. Check the items and choose how often it repeats.",
+    "fromSealed": "This invoice has encrypted amounts or texts, so it cannot be copied here. Fill in the items by hand.",
+    "lastSkipped": "The run on {date} stayed a draft and was not sent.",
+    "empty": {
+      "title": "No recurring invoices yet",
+      "hint": "Set up rent, a subscription or a monthly retainer once and the invoices come on their own."
+    },
+    "modeShort": {
+      "draft": "Draft for review",
+      "auto": "Issue and e-mail automatically"
+    },
+    "status": {
+      "active": "Active",
+      "paused": "Paused",
+      "ended": "Ended"
+    },
+    "interval": {
+      "weekly": "{n, plural, =1 {Weekly} other {Every # weeks}}",
+      "monthly": "{n, plural, =1 {Monthly} other {Every # months}}",
+      "quarterly": "{n, plural, =1 {Quarterly} other {Every # quarters}}",
+      "yearly": "{n, plural, =1 {Yearly} other {Every # years}}"
+    },
+    "skip": {
+      "plan_lapsed": "The subscription is not active.",
+      "no_issuer": "The person who turned on automatic issuing can no longer issue and send invoices. Save the schedule again to take it over.",
+      "no_email": "The customer has no e-mail address.",
+      "email_sealed": "The customer's e-mail is encrypted, so the server cannot read it.",
+      "sealed": "The invoice contains encrypted details the server cannot print.",
+      "issue_failed": "Issuing failed.",
+      "send_failed": "The invoice was issued, but the e-mail could not be sent."
+    },
+    "history": {
+      "title": "Invoices from this schedule",
+      "empty": "Nothing yet. The first invoice is made on the start date.",
+      "attention": "Needs attention",
+      "sent": "Sent"
+    },
+    "actions": {
+      "pause": "Pause",
+      "resume": "Resume",
+      "delete": "Delete",
+      "deleteTitle": "Delete this schedule?",
+      "deleteBody": "No more invoices will be made. Invoices it already made stay as they are.",
+      "back": "Back",
+      "paused": "Schedule paused",
+      "resumed": "Schedule resumed. Periods missed while paused are skipped.",
+      "deleted": "Schedule deleted"
+    },
+    "errors": {
+      "generic": "Could not save. Please try again.",
+      "start_in_past": "The start date cannot be in the past.",
+      "end_before_start": "The end date must be after the start date.",
+      "contact_not_found": "This customer no longer exists.",
+      "recurring_auto_sealed": "Invoices with encrypted details cannot be issued automatically. Use draft for review.",
+      "subscription_inactive": "Automatic issuing needs an active subscription.",
+      "schedule_ended": "This schedule has already ended. Change its end and save it first.",
+      "recurring_not_found": "This schedule no longer exists.",
+      "plan_required": "Your plan does not allow more recurring invoices. Upgrade to add more.",
+      "permission_denied": "Automatic issuing needs the right to issue and send invoices."
+    },
+    "form": {
+      "contact": "Customer",
+      "contactPick": "Choose a customer",
+      "sealedContact": "Encrypted name",
+      "noContacts": "You have no customers yet. Add one in Contacts first.",
+      "currency": "Currency",
+      "items": "Items",
+      "sealedItems": "The items are encrypted and only open in the invoice form. Here you can change the schedule; the items stay as they are.",
+      "item": {
+        "description": "Description",
+        "quantity": "Quantity",
+        "unit": "Unit",
+        "unitPrice": "Unit price",
+        "vatRate": "VAT",
+        "discount": "Discount %",
+        "add": "Add item",
+        "remove": "Remove item"
+      },
+      "total": "Total per invoice:",
+      "schedule": "Schedule",
+      "interval": "Repeats",
+      "intervals": {
+        "monthly": "Monthly",
+        "quarterly": "Quarterly",
+        "yearly": "Yearly",
+        "everyN": "Every few months",
+        "weekly": "Weekly"
+      },
+      "everyN": "Every how many months",
+      "startDate": "First invoice on",
+      "startHint": "Later invoices keep this day of the month. The 31st becomes the last day in shorter months.",
+      "dueInDays": "Due in (days)",
+      "dueHint": "Empty uses your default of {days} days.",
+      "end": "Ends",
+      "ends": {
+        "never": "Never",
+        "date": "On a date",
+        "count": "After a number of invoices"
+      },
+      "mode": "What happens on each run",
+      "modes": {
+        "draft": {
+          "label": "Create a draft for review",
+          "hint": "You get a notification, check the draft and issue it yourself."
+        },
+        "auto": {
+          "label": "Issue and e-mail automatically",
+          "hint": "The invoice gets its number and is e-mailed to the customer on the run date. If anything blocks it, it stays a draft and you get a notification."
+        }
+      },
+      "noEmail": "This customer has no e-mail address. Automatic runs will stay drafts until you add one.",
+      "sealedEmail": "This customer's e-mail is encrypted, so the server cannot send to it. Automatic runs will stay drafts.",
+      "autoSealed": "Encrypted items cannot be issued automatically.",
+      "create": "Create schedule",
+      "save": "Save changes",
+      "created": "Schedule created",
+      "saved": "Changes saved",
+      "errors": {
+        "contact": "Choose a customer.",
+        "items": "Add at least one item with a description.",
+        "numbers": "Check the quantities, prices and discounts.",
+        "everyN": "Enter a number of months between 2 and 36.",
+        "endDate": "Choose the end date.",
+        "maxRuns": "Enter a number of invoices between 1 and 1000.",
+        "dueInDays": "Enter between 0 and 365 days, or leave it empty."
+      }
+    }
   }
 }

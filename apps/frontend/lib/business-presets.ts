@@ -1,6 +1,6 @@
 import type { AppModule } from './access';
 
-/** Modules a company can switch on/off in Settings → Modules (recurring has no dashboard UI yet). */
+/** Modules a company can switch on/off in Settings → Modules (recurring has its own page under Invoices and stays on). */
 export const TOGGLEABLE_MODULES = ['expenses', 'bank', 'quotes', 'time', 'reports', 'ai'] as const satisfies readonly AppModule[];
 export type ToggleableModule = (typeof TOGGLEABLE_MODULES)[number];
 export type ModuleSet = Record<ToggleableModule, boolean>;

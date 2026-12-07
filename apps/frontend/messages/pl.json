@@ -136,7 +136,7 @@
       },
       "recurring": {
         "title": "Faktury cykliczne i masowe",
-        "description": "Abonamenty i czynsz wystawiają się zgodnie z harmonogramem. Z szablonu możesz zafakturować wielu klientów naraz."
+        "description": "Abonamenty i czynsz rozliczasz według harmonogramu, jako szkic do sprawdzenia albo z automatyczną wysyłką. Z szablonu wystawisz faktury wielu klientom naraz."
       },
       "templates": {
         "title": "Szablony i własne zmienne",
@@ -2963,7 +2963,7 @@
         },
         "draft_ready": {
           "label": "Nowy szkic do sprawdzenia",
-          "hint": "AI przygotowało szkic faktury z notatki głosowej lub wiadomości i czeka on na zatwierdzenie."
+          "hint": "AI przygotowało szkic faktury z notatki głosowej lub wiadomości albo faktura cykliczna zostawiła szkic, który czeka na zatwierdzenie."
         },
         "bank_import": {
           "label": "Import wyciągu bankowego",
@@ -5229,7 +5229,7 @@
       "cell": {
         "docsFree": "10",
         "unlimited": "Bez limitu",
-        "twoTemplates": "2 szablony",
+        "twoTemplates": "2 aktywne harmonogramy",
         "manual": "Ręcznie",
         "automatic": "Automatycznie",
         "csvPlus": "CSV, Pohoda, Money S3",
@@ -5905,7 +5905,8 @@
       "viewPdf": "Otwórz PDF",
       "previewPdf": "Podgląd PDF (szkic, bez numeru i kodu QR płatności)",
       "ksefHint": "Faktura jako plik w strukturze FA(3). Wczytasz go sam w Aplikacji Podatnika KSeF (Wczytaj fakturę). Billanta nie wysyła go do KSeF.",
-      "hybridPdfHint": "PDF faktury z osadzonym plikiem XML e-faktury (EN 16931). Niemiecki odbiorca przyjmie go jako e-fakturę i odczyta dane automatycznie. Dla urzędu z Leitweg-ID w profilu XRECHNUNG."
+      "hybridPdfHint": "PDF faktury z osadzonym plikiem XML e-faktury (EN 16931). Niemiecki odbiorca przyjmie go jako e-fakturę i odczyta dane automatycznie. Dla urzędu z Leitweg-ID w profilu XRECHNUNG.",
+      "makeRecurring": "Ustaw jako cykliczną"
     },
     "confirm": {
       "back": "Wstecz",
@@ -6300,7 +6301,8 @@
         "duplicate": "zduplikowany dokument",
         "other": "inny błąd"
       }
-    }
+    },
+    "recurringLink": "Cykliczne"
   },
   "invite": {
     "title": "Zaproszenie do zespołu",
@@ -6900,27 +6902,36 @@
       "recurring": {
         "name": "Faktury cykliczne",
         "title": "Faktury cykliczne",
-        "description": "Ustaw fakturę cykliczną dla regularnych usług. Wystawia się automatycznie co tydzień, miesiąc, kwartał lub rok.",
-        "lead": "Czynsz, abonamenty, opieka nad stroną – faktury, które co miesiąc wystawiasz tak samo, mogą wystawiać się same.",
+        "description": "Ustaw fakturę cykliczną dla stałych usług. W dniu terminu powstanie szkic do sprawdzenia albo faktura zostanie sama wystawiona i wysłana klientowi e-mailem.",
+        "lead": "Czynsz, abonament, opieka nad stroną – faktury, które co miesiąc wyglądają tak samo. Ty wybierasz, czy poczekają jako szkic, czy wyjdą same.",
         "points": [
-          "Harmonogram tygodniowy, miesięczny, kwartalny lub roczny",
-          "Szablon z klientem, pozycjami i warunkami płatności",
-          "Każda nowa faktura dostaje kolejny numer z Twojej serii",
-          "Wstrzymaj lub zakończ harmonogram w dowolnym momencie"
+          "Co tydzień, co miesiąc, co kwartał, co rok lub co kilka miesięcy",
+          "Dwa tryby: szkic do sprawdzenia albo automatyczne wystawienie i wysyłka e-mailem",
+          "Każda wystawiona faktura dostaje kolejny numer z Twojej serii i datę terminu",
+          "Koniec w wybranym dniu, po określonej liczbie faktur albo gdy go zatrzymasz",
+          "Wstrzymasz, wznowisz lub usuniesz go w każdej chwili, a historia pokazuje każdą utworzoną fakturę"
         ],
         "steps": [
-          "Utwórz szablon faktury i wybierz częstotliwość.",
-          "W zaplanowanym dniu aplikacja wystawi nową fakturę.",
-          "Przejrzyj ją albo wyślij od razu klientowi."
+          "Utwórz harmonogram od zera albo przy fakturze wybierz „Ustaw jako cykliczną”.",
+          "Wybierz interwał, datę rozpoczęcia i tryb.",
+          "W dniu terminu aplikacja tworzy fakturę. W trybie szkicu sprawdzasz ją i wysyłasz sam, w trybie automatycznym zostaje wystawiona i wysłana klientowi e-mailem."
         ],
         "faq": [
           {
             "q": "Czy mogę zmienić kwotę faktury cyklicznej?",
-            "a": "Tak, szablon edytujesz w dowolnym momencie; zmiana dotyczy przyszłych faktur."
+            "a": "Tak, harmonogram edytujesz w każdej chwili. Zmiana dotyczy kolejnych faktur, już utworzone zostają bez zmian."
           },
           {
             "q": "Czy każda faktura dostaje nowy numer?",
-            "a": "Tak, każda wystawiona faktura otrzymuje kolejny numer z Twojej serii."
+            "a": "Tak, każda wystawiona faktura dostaje kolejny numer z Twojej serii. Szkic dostaje numer dopiero przy wystawieniu."
+          },
+          {
+            "q": "Co jeśli automatycznej faktury nie da się wysłać?",
+            "a": "Jeśli klient nie ma adresu e-mail, subskrypcja nie jest aktywna, osoba, która włączyła automatyczną wysyłkę, nie może już wystawiać faktur, albo faktura zawiera zaszyfrowane dane, zostaje szkicem, a Ty dostajesz powiadomienie."
+          },
+          {
+            "q": "Jak to działa z 31. dniem i po wstrzymaniu?",
+            "a": "Harmonogram ustawiony na 31. w krótszych miesiącach działa w ostatnim dniu miesiąca. Po wstrzymaniu rusza od następnego terminu, a pominięte terminy nie są fakturowane wstecz."
           }
         ]
       },
@@ -7525,7 +7536,7 @@
         "faq": [
           {
             "q": "Czym to się różni od faktur cyklicznych?",
-            "a": "Faktura cykliczna sama tworzy szkic według harmonogramu. Szablonu używasz, kiedy chcesz, dla jednego klienta lub wielu naraz."
+            "a": "Faktura cykliczna działa według harmonogramu i tworzy szkic albo sama wystawia fakturę i wysyła ją e-mailem. Szablonu używasz, kiedy chcesz, dla jednego klienta lub wielu naraz."
           }
         ],
         "details": [
@@ -8109,7 +8120,7 @@
       "items": {
         "recurring": {
           "title": "Faktury cykliczne",
-          "text": "Abonamenty i subskrypcje wystawiają się i wysyłają same co miesiąc."
+          "text": "Abonamenty i subskrypcje mogą co miesiąc same się wystawiać i wysyłać."
         },
         "reminders": {
           "title": "Przypomnienia",
@@ -12388,7 +12399,7 @@
       },
       "recurring": {
         "title": "Stałe współprace",
-        "body": "Umowa ambasadorska z miesięcznym honorarium? Faktura cykliczna wystawi się i wyśle sama."
+        "body": "Umowa ambasadorska z miesięcznym ryczałtem? Faktura cykliczna może co miesiąc sama się wystawić i wysłać albo poczekać na Ciebie jako szkic."
       }
     },
     "flatTax": {
@@ -12793,7 +12804,7 @@
         },
         "recurring": {
           "title": "Faktury cykliczne",
-          "body": "Miesięczny ryczałt dla zagranicznego klienta wychodzi sam, z kodem QR dla klientów lokalnych."
+          "body": "Miesięczny ryczałt dla zagranicznego klienta może wyjść sam, a krajowi klienci dostają kod QR."
         },
         "remote": {
           "title": "Działa z każdego miejsca",
@@ -17601,5 +17612,146 @@
     "billantaSummary": "W Raportach znajdziesz zestawienie podatku od sprzedaży według stawek, tak jak je wpisano, jako pomoc przy deklaracji. Nie dzieli podatku według stanów, bo Billanta nie zapisuje stanu przy pozycjach faktury.",
     "billantaNot": "Billanta nie mówi, gdzie masz nexus, nie rejestruje Cię w żadnym stanie i nie składa ani nie płaci za Ciebie podatku od sprzedaży. To zostaje po Twojej stronie albo po stronie księgowego.",
     "dataNote": "Progi pochodzą z zestawień wydawców oprogramowania podatkowego, porównanych ze sobą, a nie z urzędu skarbowego każdego stanu. Ostatnio sprawdzono {date}. Przepisy się zmieniają, więc przed rejestracją lub zakończeniem poboru podatku sprawdź je w danym stanie."
+  },
+  "recurring": {
+    "title": "Faktury cykliczne",
+    "lead": "Faktury, które powtarzają się według harmonogramu. Każde uruchomienie, zależnie od wyboru, tworzy szkic do sprawdzenia albo wystawia fakturę i wysyła ją klientowi e-mailem.",
+    "new": "Nowy harmonogram",
+    "newTitle": "Nowa faktura cykliczna",
+    "loadError": "Nie udało się wczytać faktur cyklicznych. Odśwież stronę.",
+    "unknownContact": "Nieznany klient",
+    "sealedTotal": "Zaszyfrowane",
+    "nextRun": "Następne uruchomienie",
+    "runsOf": "Utworzono {done} z {max} faktur",
+    "runsDone": "Utworzone faktury: {done}",
+    "endsOn": "kończy się {date}",
+    "fromInvoice": "Uzupełniono na podstawie faktury {number}. Sprawdź pozycje i wybierz, jak często ma się powtarzać.",
+    "fromDraft": "Uzupełniono na podstawie szkicu. Sprawdź pozycje i wybierz, jak często ma się powtarzać.",
+    "fromSealed": "Ta faktura ma zaszyfrowane kwoty lub teksty, więc nie da się jej tu skopiować. Wpisz pozycje ręcznie.",
+    "lastSkipped": "Uruchomienie z {date} zostało szkicem i nie zostało wysłane.",
+    "empty": {
+      "title": "Brak faktur cyklicznych",
+      "hint": "Czynsz, abonament lub miesięczny ryczałt ustawiasz raz, a faktury przychodzą same."
+    },
+    "modeShort": {
+      "draft": "Szkic do sprawdzenia",
+      "auto": "Wystaw i wyślij automatycznie"
+    },
+    "status": {
+      "active": "Aktywny",
+      "paused": "Wstrzymany",
+      "ended": "Zakończony"
+    },
+    "interval": {
+      "weekly": "{n, plural, =1 {Co tydzień} few {Co # tygodnie} other {Co # tygodni}}",
+      "monthly": "{n, plural, =1 {Co miesiąc} few {Co # miesiące} other {Co # miesięcy}}",
+      "quarterly": "{n, plural, =1 {Co kwartał} few {Co # kwartały} other {Co # kwartałów}}",
+      "yearly": "{n, plural, =1 {Co rok} few {Co # lata} other {Co # lat}}"
+    },
+    "skip": {
+      "plan_lapsed": "Subskrypcja nie jest aktywna.",
+      "no_issuer": "Osoba, która włączyła automatyczne wystawianie, nie może już wystawiać i wysyłać faktur. Zapisz harmonogram ponownie, aby go przejąć.",
+      "no_email": "Klient nie ma adresu e-mail.",
+      "email_sealed": "E-mail klienta jest zaszyfrowany i serwer go nie odczyta.",
+      "sealed": "Faktura zawiera zaszyfrowane dane, których serwer nie wydrukuje.",
+      "issue_failed": "Wystawienie się nie powiodło.",
+      "send_failed": "Faktura jest wystawiona, ale nie udało się wysłać e-maila."
+    },
+    "history": {
+      "title": "Faktury z tego harmonogramu",
+      "empty": "Na razie nic. Pierwsza faktura powstanie w dniu rozpoczęcia.",
+      "attention": "Wymaga uwagi",
+      "sent": "Wysłano"
+    },
+    "actions": {
+      "pause": "Wstrzymaj",
+      "resume": "Wznów",
+      "delete": "Usuń",
+      "deleteTitle": "Usunąć ten harmonogram?",
+      "deleteBody": "Kolejne faktury nie powstaną. Faktury już utworzone pozostaną bez zmian.",
+      "back": "Wstecz",
+      "paused": "Harmonogram wstrzymany",
+      "resumed": "Harmonogram znów działa. Okresy pominięte podczas wstrzymania nie zostaną nadrobione.",
+      "deleted": "Harmonogram usunięty"
+    },
+    "errors": {
+      "generic": "Nie udało się zapisać. Spróbuj ponownie.",
+      "start_in_past": "Data rozpoczęcia nie może być w przeszłości.",
+      "end_before_start": "Data zakończenia musi być po dacie rozpoczęcia.",
+      "contact_not_found": "Ten klient już nie istnieje.",
+      "recurring_auto_sealed": "Faktur z zaszyfrowanymi danymi nie można wystawiać automatycznie. Wybierz szkic do sprawdzenia.",
+      "subscription_inactive": "Automatyczne wystawianie wymaga aktywnej subskrypcji.",
+      "schedule_ended": "Ten harmonogram już się zakończył. Najpierw zmień jego koniec i zapisz.",
+      "recurring_not_found": "Ten harmonogram już nie istnieje.",
+      "plan_required": "Twój plan nie pozwala na więcej faktur cyklicznych. Przejdź na wyższy plan, aby dodać kolejne.",
+      "permission_denied": "Automatyczne wystawianie wymaga uprawnienia do wystawiania i wysyłania faktur."
+    },
+    "form": {
+      "contact": "Klient",
+      "contactPick": "Wybierz klienta",
+      "sealedContact": "Zaszyfrowana nazwa",
+      "noContacts": "Nie masz jeszcze klientów. Najpierw dodaj klienta w Kontaktach.",
+      "currency": "Waluta",
+      "items": "Pozycje",
+      "sealedItems": "Pozycje są zaszyfrowane i otwierają się tylko w formularzu faktury. Tutaj możesz zmienić harmonogram, pozycje zostaną bez zmian.",
+      "item": {
+        "description": "Opis",
+        "quantity": "Ilość",
+        "unit": "Jednostka",
+        "unitPrice": "Cena jedn.",
+        "vatRate": "VAT",
+        "discount": "Rabat %",
+        "add": "Dodaj pozycję",
+        "remove": "Usuń pozycję"
+      },
+      "total": "Razem na fakturę:",
+      "schedule": "Harmonogram",
+      "interval": "Powtarzaj",
+      "intervals": {
+        "monthly": "Co miesiąc",
+        "quarterly": "Co kwartał",
+        "yearly": "Co rok",
+        "everyN": "Co kilka miesięcy",
+        "weekly": "Co tydzień"
+      },
+      "everyN": "Co ile miesięcy",
+      "startDate": "Pierwsza faktura dnia",
+      "startHint": "Kolejne faktury trzymają ten sam dzień miesiąca. 31. w krótszych miesiącach staje się ostatnim dniem.",
+      "dueInDays": "Termin płatności (dni)",
+      "dueHint": "Puste pole oznacza domyślne {days} dni.",
+      "end": "Koniec",
+      "ends": {
+        "never": "Nigdy",
+        "date": "W dniu",
+        "count": "Po liczbie faktur"
+      },
+      "mode": "Co się dzieje przy każdym uruchomieniu",
+      "modes": {
+        "draft": {
+          "label": "Utwórz szkic do sprawdzenia",
+          "hint": "Dostajesz powiadomienie, sprawdzasz szkic i wystawiasz go sam."
+        },
+        "auto": {
+          "label": "Wystaw i wyślij e-mailem automatycznie",
+          "hint": "W dniu uruchomienia faktura dostaje numer i trafia do klienta e-mailem. Jeśli coś stoi na przeszkodzie, zostaje szkicem, a ty dostajesz powiadomienie."
+        }
+      },
+      "noEmail": "Ten klient nie ma adresu e-mail. Automatyczne uruchomienia zostaną szkicami, dopóki go nie dodasz.",
+      "sealedEmail": "E-mail tego klienta jest zaszyfrowany, serwer nie może na niego wysyłać. Automatyczne uruchomienia zostaną szkicami.",
+      "autoSealed": "Zaszyfrowanych pozycji nie można wystawiać automatycznie.",
+      "create": "Utwórz harmonogram",
+      "save": "Zapisz zmiany",
+      "created": "Harmonogram utworzony",
+      "saved": "Zmiany zapisane",
+      "errors": {
+        "contact": "Wybierz klienta.",
+        "items": "Dodaj co najmniej jedną pozycję z opisem.",
+        "numbers": "Sprawdź ilości, ceny i rabaty.",
+        "everyN": "Podaj liczbę miesięcy od 2 do 36.",
+        "endDate": "Wybierz datę zakończenia.",
+        "maxRuns": "Podaj liczbę faktur od 1 do 1000.",
+        "dueInDays": "Podaj od 0 do 365 dni albo zostaw puste."
+      }
+    }
   }
 }
