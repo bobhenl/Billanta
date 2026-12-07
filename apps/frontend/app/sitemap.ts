@@ -20,6 +20,7 @@ import { fetchDirectory, isThin, MIN_INDEXED_LISTINGS, townsOf } from '@/lib/bus
 import { DIRECTORY_TRADES } from '@/lib/business-presets';
 import { SCHOOL_LESSONS, lessonTextLocales } from '@/lib/school-lessons';
 import { countryToolSitemapEntries } from '@/lib/tool-countries';
+import { cryptoCountrySitemapEntries } from '@/lib/crypto-tax';
 
 /**
  * Sitemap for the whole public site, sharded via Next's `generateSitemaps()`.
@@ -144,7 +145,8 @@ function buildAllEntries(): UrlEntry[] {
   // Calculators per country (/calculators/vat/gb): live countries only (EXTRA_COUNTRIES, read at run
   // time, hence here and not in STATIC_ENTRIES), each in the languages it is indexed in.
   const countryToolEntries: UrlEntry[] = countryToolSitemapEntries().map((e) => ({ path: e.path, changeFrequency: 'monthly', priority: 0.6, locales: e.locales }));
-  return [...STATIC_ENTRIES, ...municipalityEntries, ...countryToolEntries];
+  const cryptoEntries: UrlEntry[] = cryptoCountrySitemapEntries().map((e) => ({ path: e.path, changeFrequency: 'monthly', priority: 0.6, locales: e.locales }));
+  return [...STATIC_ENTRIES, ...municipalityEntries, ...countryToolEntries, ...cryptoEntries];
 }
 
 function totalUrlCount(): number {

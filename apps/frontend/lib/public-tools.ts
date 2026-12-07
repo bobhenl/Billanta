@@ -1,5 +1,5 @@
 import type { LucideIcon } from 'lucide-react';
-import { ArrowLeftRight, BellRing, BookOpenCheck, Building2, Calculator, CalendarClock, CalendarDays, FileCode2, FileMinus2, FileSearch, FileText, Gavel, Globe2, HandCoins, Landmark, ListChecks, MailWarning, Percent, QrCode, Receipt, Repeat, Scale, ShieldCheck, Wallet } from 'lucide-react';
+import { ArrowLeftRight, BellRing, Bitcoin, BookOpenCheck, Building2, Calculator, CalendarClock, CalendarDays, FileCode2, FileMinus2, FileSearch, FileText, Gavel, Globe2, HandCoins, Landmark, ListChecks, MailWarning, Percent, QrCode, Receipt, Repeat, Scale, ShieldCheck, Wallet } from 'lucide-react';
 import { routing } from '@/i18n/routing';
 
 /**
@@ -26,6 +26,8 @@ export interface PublicTool {
 
 const ALL = routing.locales;
 const CZ_ONLY = ['cs', 'en'] as const;
+// Hand-written in cs, sk, en and de only; the other languages would show an English fallback.
+const CRYPTO_GUIDE = ['cs', 'sk', 'en', 'de'] as const;
 
 export const CALCULATORS = [
   { slug: 'self-employed-tax', key: 'osvc', icon: Calculator, locales: CZ_ONLY },
@@ -57,7 +59,9 @@ export const GUIDES = [
   { slug: 'identified-person', key: 'identified', icon: Globe2, locales: CZ_ONLY },
   // Slovak rules, so published in Slovak (primary) as well as cs and en for
   // Czech companies that invoice Slovak customers.
-  { slug: 'e-invoicing-slovakia-2027', key: 'skEinvoicing', icon: FileCode2, locales: ALL }
+  { slug: 'e-invoicing-slovakia-2027', key: 'skEinvoicing', icon: FileCode2, locales: ALL },
+  // General principles plus one page per country (/guides/crypto-tax/<cc>, lib/crypto-tax.ts).
+  { slug: 'crypto-tax', key: 'cryptoTax', icon: Bitcoin, locales: CRYPTO_GUIDE }
 ] as const satisfies readonly PublicTool[];
 
 /**

@@ -9,6 +9,8 @@ import { addonFaqParams, BANK_TRANSFER_SURCHARGE_PERCENT, COMPARISON, formatPlan
 import { pricingCaps } from '@/lib/pricing-caps';
 import { compareRowApplies, planLines } from '@/lib/pricing-country';
 import { CALCULATORS, GUIDES, GUIDES_HUB_LOCALES } from '@/lib/public-tools';
+import { CRYPTO_TAX_SLUG, cryptoCountryPath, liveCryptoCountries } from '@/lib/crypto-tax';
+import { countryName } from '@/lib/tool-countries';
 import { REFERRAL_REWARDS } from '@/lib/referral';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 import { staticSitemapPages } from '@/app/sitemap';
@@ -88,7 +90,11 @@ function toolLines(): string[] {
     `- [Calculators](${url('en', '/calculators')}): free, no sign-up`,
     ...CALCULATORS.map((c) => `  - [${calc[c.key]!.name}](${url(enLocale(c.locales), `/calculators/${c.slug}`)}): ${calc[c.key]!.description}`),
     `- [Guides](${url(enLocale(GUIDES_HUB_LOCALES), '/guides')})`,
-    ...GUIDES.map((g) => `  - [${guide[g.key]!.name}](${url(enLocale(g.locales), `/guides/${g.slug}`)}): ${guide[g.key]!.description}`),
+    ...GUIDES.flatMap((g) => [
+      `  - [${guide[g.key]!.name}](${url(enLocale(g.locales), `/guides/${g.slug}`)}): ${guide[g.key]!.description}`,
+      // Every crypto country page is written and indexed in English.
+      ...(g.slug === CRYPTO_TAX_SLUG ? liveCryptoCountries('en').map((c) => `    - [Crypto tax in ${countryName(c.code, 'en')}](${url('en', cryptoCountryPath(c.code))})`) : [])
+    ]),
     `- [Glossary](${url(routing.defaultLocale, '/glossary')}): Czech and Slovak invoicing and VAT terms, each with a definition, an example and the law`,
     ...GLOSSARY.map((term) => {
       const text = glossaryText('en', term.slug)!;
@@ -130,6 +136,7 @@ function described(): Set<string> {
     ...CALCULATORS.map((c) => `/calculators/${c.slug}`),
     '/guides',
     ...GUIDES.map((g) => `/guides/${g.slug}`),
+    ...liveCryptoCountries('en').map((c) => cryptoCountryPath(c.code)),
     '/glossary',
     ...GLOSSARY.map((t) => `/glossary/${t.slug}`)
   ]);
