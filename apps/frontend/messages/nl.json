@@ -136,7 +136,7 @@
       },
       "recurring": {
         "title": "Terugkerende en bulkfacturen",
-        "description": "Vaste maandbedragen en huur worden volgens schema gefactureerd. Vanuit een sjabloon factureer je veel klanten tegelijk."
+        "description": "Abonnementen en huur worden volgens schema gefactureerd, als concept om te controleren of automatisch verstuurd. Vanuit een sjabloon factureert u veel klanten tegelijk."
       },
       "templates": {
         "title": "Sjablonen en eigen variabelen",
@@ -2963,7 +2963,7 @@
         },
         "draft_ready": {
           "label": "Nieuw concept om te controleren",
-          "hint": "AI heeft een factuur opgesteld op basis van een spraakbericht of bericht en die wacht op goedkeuring."
+          "hint": "De AI heeft een factuurconcept gemaakt van een spraakbericht of bericht, of een terugkerende factuur heeft een concept achtergelaten, en het wacht op goedkeuring."
         },
         "bank_import": {
           "label": "Import bankafschrift",
@@ -5229,7 +5229,7 @@
       "cell": {
         "docsFree": "10",
         "unlimited": "Onbeperkt",
-        "twoTemplates": "2 sjablonen",
+        "twoTemplates": "2 actieve schema’s",
         "manual": "Handmatig",
         "automatic": "Automatisch",
         "csvPlus": "CSV, Pohoda, Money S3",
@@ -5905,7 +5905,8 @@
       "viewPdf": "PDF openen",
       "previewPdf": "PDF-voorbeeld (concept, zonder nummer en betaal-QR)",
       "ksefHint": "De factuur als FA(3)-bestand. U uploadt het zelf in Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta verstuurt het niet naar KSeF.",
-      "hybridPdfHint": "De factuur-pdf met de XML van de e-factuur (EN 16931) erin. Een Duitse klant accepteert hem als e-factuur en leest de gegevens automatisch in. Profiel XRECHNUNG voor overheidsklanten met een Leitweg-ID."
+      "hybridPdfHint": "De factuur-pdf met de XML van de e-factuur (EN 16931) erin. Een Duitse klant accepteert hem als e-factuur en leest de gegevens automatisch in. Profiel XRECHNUNG voor overheidsklanten met een Leitweg-ID.",
+      "makeRecurring": "Terugkerend maken"
     },
     "confirm": {
       "back": "Terug",
@@ -6300,7 +6301,8 @@
         "duplicate": "dubbel document",
         "other": "andere fout"
       }
-    }
+    },
+    "recurringLink": "Terugkerend"
   },
   "invite": {
     "title": "Uitnodiging voor het team",
@@ -6900,27 +6902,36 @@
       "recurring": {
         "name": "Terugkerende facturen",
         "title": "Terugkerende facturen",
-        "description": "Stel een terugkerende factuur in voor vaste diensten. Hij wordt automatisch elke week, maand, elk kwartaal of jaar uitgegeven.",
-        "lead": "Huur, vaste opdrachten, websiteonderhoud – facturen die je elke maand hetzelfde uitgeeft, kunnen zichzelf uitgeven.",
+        "description": "Stel een terugkerende factuur in voor vaste diensten. Op elke datum staat er een concept klaar om te controleren, of de factuur wordt automatisch uitgegeven en per e-mail naar de klant gestuurd.",
+        "lead": "Huur, abonnementen, websiteonderhoud – facturen die elke maand hetzelfde zijn. U kiest of ze als concept op u wachten of vanzelf verstuurd worden.",
         "points": [
-          "Wekelijks, maandelijks, per kwartaal of jaarlijks",
-          "Een sjabloon met klant, regels en betalingsvoorwaarden",
-          "Elke nieuwe factuur krijgt het volgende nummer in je reeks",
-          "Pauzeer of beëindig de planning wanneer je wilt"
+          "Wekelijks, maandelijks, per kwartaal, jaarlijks of om de paar maanden",
+          "Twee modi: concept om te controleren, of automatisch uitgeven en per e-mail versturen",
+          "Elke uitgegeven factuur krijgt het volgende nummer uit uw reeks en de datum waarop hij wordt aangemaakt",
+          "Stopt op een datum, na een aantal facturen of wanneer u hem stopt",
+          "Pauzeer, hervat of verwijder hem wanneer u wilt; de geschiedenis toont elke aangemaakte factuur"
         ],
         "steps": [
-          "Maak een factuursjabloon en kies een frequentie.",
-          "Op de geplande dag geeft de app een nieuwe factuur uit.",
-          "Controleer hem of stuur hem meteen naar je klant."
+          "Maak een schema vanaf nul, of kies bij een factuur „Terugkerend maken”.",
+          "Kies het interval, de startdatum en de modus.",
+          "Op de datum maakt de app de factuur aan. In conceptmodus controleert en verstuurt u hem zelf, in automatische modus wordt hij uitgegeven en per e-mail naar de klant gestuurd."
         ],
         "faq": [
           {
             "q": "Kan ik het bedrag van een terugkerende factuur wijzigen?",
-            "a": "Ja, pas het sjabloon op elk moment aan; de wijziging geldt voor toekomstige facturen."
+            "a": "Ja, u kunt het schema altijd aanpassen. De wijziging geldt voor de volgende facturen; al aangemaakte blijven ongewijzigd."
           },
           {
             "q": "Krijgt elke factuur een nieuw nummer?",
-            "a": "Ja, elke uitgegeven factuur krijgt het volgende nummer in je reeks."
+            "a": "Ja, elke uitgegeven factuur krijgt het volgende nummer uit uw reeks. Een concept krijgt pas een nummer bij het uitgeven."
+          },
+          {
+            "q": "Wat als een automatische factuur niet verstuurd kan worden?",
+            "a": "Als de klant geen e-mailadres heeft, uw abonnement niet actief is, de persoon die automatisch versturen aanzette geen facturen meer mag uitgeven, of de factuur versleutelde gegevens bevat, blijft hij een concept en krijgt u een melding."
+          },
+          {
+            "q": "Hoe werkt het op de 31e en na een pauze?",
+            "a": "Een schema op de 31e loopt in kortere maanden op de laatste dag van de maand. Na een pauze gaat het verder met de volgende datum; gemiste data worden niet achteraf gefactureerd."
           }
         ]
       },
@@ -7525,7 +7536,7 @@
         "faq": [
           {
             "q": "Wat is het verschil met terugkerende facturen?",
-            "a": "Een terugkerende factuur maakt zelf volgens een schema een concept aan. Een sjabloon gebruik je wanneer je wilt, voor één klant of voor veel tegelijk."
+            "a": "Een terugkerende factuur loopt volgens schema en maakt een concept aan of geeft de factuur zelf uit en verstuurt hem per e-mail. Een sjabloon gebruikt u wanneer u wilt, voor één klant of veel tegelijk."
           }
         ],
         "details": [
@@ -8109,7 +8120,7 @@
       "items": {
         "recurring": {
           "title": "Terugkerende facturen",
-          "text": "Vaste opdrachten en abonnementen worden elke maand vanzelf uitgegeven en verstuurd."
+          "text": "Vaste bedragen en abonnementen kunnen elke maand vanzelf worden uitgegeven en verstuurd."
         },
         "reminders": {
           "title": "Herinneringen",
@@ -12438,7 +12449,7 @@
       },
       "recurring": {
         "title": "Doorlopende samenwerkingen",
-        "body": "Een ambassadeurscontract met een maandelijkse vergoeding? Een terugkerende factuur wordt vanzelf uitgegeven en verstuurd."
+        "body": "Een ambassadeurscontract met een vast maandbedrag? Een terugkerende factuur kan elke maand vanzelf worden uitgegeven en verstuurd, of als concept op u wachten."
       }
     },
     "flatTax": {
@@ -12843,7 +12854,7 @@
         },
         "recurring": {
           "title": "Terugkerende facturen",
-          "body": "Een maandelijkse retainer voor een buitenlandse klant gaat vanzelf de deur uit, met een QR-code voor lokale klanten."
+          "body": "Het maandbedrag voor een buitenlandse klant kan vanzelf de deur uit, en binnenlandse klanten krijgen een QR-code."
         },
         "remote": {
           "title": "Werkt overal",
@@ -17651,5 +17662,146 @@
     "billantaSummary": "Onder Rapporten vind je een overzicht van de sales tax per tarief, zoals je het hebt ingevuld, als hulp bij je aangifte. Het splitst de belasting niet per staat, want Billanta slaat geen staat op per factuurregel.",
     "billantaNot": "Billanta vertelt je niet waar je nexus hebt, registreert je bij geen enkele staat en doet geen aangifte of betaling van sales tax voor je. Dat blijft bij jou of je boekhouder.",
     "dataNote": "De drempels komen uit overzichten van makers van belastingsoftware, onderling vergeleken, niet van de belastingdienst van elke staat. Laatst gecontroleerd op {date}. Regels veranderen, dus check ze bij de staat voordat je je registreert of stopt met innen."
+  },
+  "recurring": {
+    "title": "Terugkerende facturen",
+    "lead": "Facturen die volgens een schema terugkomen. Elke run maakt naar keuze een concept om na te kijken, of verstuurt de factuur en mailt hem naar de klant.",
+    "new": "Nieuw schema",
+    "newTitle": "Nieuwe terugkerende factuur",
+    "loadError": "De terugkerende facturen konden niet worden geladen. Vernieuw de pagina.",
+    "unknownContact": "Onbekende klant",
+    "sealedTotal": "Versleuteld",
+    "nextRun": "Volgende run",
+    "runsOf": "{done} van {max} facturen gemaakt",
+    "runsDone": "Gemaakte facturen: {done}",
+    "endsOn": "eindigt op {date}",
+    "fromInvoice": "Ingevuld vanuit factuur {number}. Controleer de regels en kies hoe vaak hij terugkomt.",
+    "fromDraft": "Ingevuld vanuit een concept. Controleer de regels en kies hoe vaak hij terugkomt.",
+    "fromSealed": "Deze factuur heeft versleutelde bedragen of teksten en kan hier niet worden gekopieerd. Vul de regels met de hand in.",
+    "lastSkipped": "De run van {date} bleef een concept en is niet verstuurd.",
+    "empty": {
+      "title": "Nog geen terugkerende facturen",
+      "hint": "Huur, abonnement of maandelijks vast bedrag stel je één keer in, daarna komen de facturen vanzelf."
+    },
+    "modeShort": {
+      "draft": "Concept om na te kijken",
+      "auto": "Automatisch uitreiken en versturen"
+    },
+    "status": {
+      "active": "Actief",
+      "paused": "Gepauzeerd",
+      "ended": "Beëindigd"
+    },
+    "interval": {
+      "weekly": "{n, plural, =1 {Wekelijks} other {Elke # weken}}",
+      "monthly": "{n, plural, =1 {Maandelijks} other {Elke # maanden}}",
+      "quarterly": "{n, plural, =1 {Elk kwartaal} other {Elke # kwartalen}}",
+      "yearly": "{n, plural, =1 {Jaarlijks} other {Elke # jaar}}"
+    },
+    "skip": {
+      "plan_lapsed": "Het abonnement is niet actief.",
+      "no_issuer": "Wie automatisch uitreiken aanzette, mag geen facturen meer uitreiken en versturen. Sla het schema opnieuw op om het over te nemen.",
+      "no_email": "De klant heeft geen e-mailadres.",
+      "email_sealed": "Het e-mailadres van de klant is versleuteld en de server kan het niet lezen.",
+      "sealed": "De factuur bevat versleutelde gegevens die de server niet kan afdrukken.",
+      "issue_failed": "Uitreiken is mislukt.",
+      "send_failed": "De factuur is uitgereikt, maar de e-mail kon niet worden verstuurd."
+    },
+    "history": {
+      "title": "Facturen uit dit schema",
+      "empty": "Nog niets. De eerste factuur wordt op de startdatum gemaakt.",
+      "attention": "Vraagt aandacht",
+      "sent": "Verstuurd"
+    },
+    "actions": {
+      "pause": "Pauzeren",
+      "resume": "Hervatten",
+      "delete": "Verwijderen",
+      "deleteTitle": "Dit schema verwijderen?",
+      "deleteBody": "Er worden geen nieuwe facturen meer gemaakt. Facturen die al gemaakt zijn, blijven zoals ze zijn.",
+      "back": "Terug",
+      "paused": "Schema gepauzeerd",
+      "resumed": "Het schema loopt weer. Periodes die tijdens de pauze zijn gemist, worden overgeslagen.",
+      "deleted": "Schema verwijderd"
+    },
+    "errors": {
+      "generic": "Opslaan is mislukt. Probeer het opnieuw.",
+      "start_in_past": "De startdatum kan niet in het verleden liggen.",
+      "end_before_start": "De einddatum moet na de startdatum liggen.",
+      "contact_not_found": "Deze klant bestaat niet meer.",
+      "recurring_auto_sealed": "Facturen met versleutelde gegevens kunnen niet automatisch worden uitgereikt. Kies concept om na te kijken.",
+      "subscription_inactive": "Automatisch uitreiken vraagt een actief abonnement.",
+      "schedule_ended": "Dit schema is al beëindigd. Pas eerst het einde aan en sla het op.",
+      "recurring_not_found": "Dit schema bestaat niet meer.",
+      "plan_required": "Je abonnement staat geen extra terugkerende facturen toe. Stap over op een hoger abonnement om er meer toe te voegen.",
+      "permission_denied": "Automatisch uitreiken vraagt het recht om facturen uit te reiken en te versturen."
+    },
+    "form": {
+      "contact": "Klant",
+      "contactPick": "Kies een klant",
+      "sealedContact": "Versleutelde naam",
+      "noContacts": "Je hebt nog geen klanten. Voeg er eerst een toe bij Contacten.",
+      "currency": "Valuta",
+      "items": "Regels",
+      "sealedItems": "De regels zijn versleuteld en openen alleen in het factuurformulier. Hier kun je het schema aanpassen, de regels blijven zoals ze zijn.",
+      "item": {
+        "description": "Omschrijving",
+        "quantity": "Aantal",
+        "unit": "Eenheid",
+        "unitPrice": "Stukprijs",
+        "vatRate": "Btw",
+        "discount": "Korting %",
+        "add": "Regel toevoegen",
+        "remove": "Regel verwijderen"
+      },
+      "total": "Totaal per factuur:",
+      "schedule": "Schema",
+      "interval": "Herhalen",
+      "intervals": {
+        "monthly": "Maandelijks",
+        "quarterly": "Elk kwartaal",
+        "yearly": "Jaarlijks",
+        "everyN": "Om de paar maanden",
+        "weekly": "Wekelijks"
+      },
+      "everyN": "Om de hoeveel maanden",
+      "startDate": "Eerste factuur op",
+      "startHint": "Latere facturen houden deze dag van de maand aan. De 31e wordt in kortere maanden de laatste dag.",
+      "dueInDays": "Betaaltermijn (dagen)",
+      "dueHint": "Leeg gebruikt je standaardtermijn van {days} dagen.",
+      "end": "Einde",
+      "ends": {
+        "never": "Nooit",
+        "date": "Op een datum",
+        "count": "Na een aantal facturen"
+      },
+      "mode": "Wat er bij elke run gebeurt",
+      "modes": {
+        "draft": {
+          "label": "Concept maken om na te kijken",
+          "hint": "Je krijgt een melding, kijkt het concept na en reikt het zelf uit."
+        },
+        "auto": {
+          "label": "Automatisch uitreiken en mailen",
+          "hint": "Op de rundag krijgt de factuur een nummer en gaat hij per e-mail naar de klant. Als iets het tegenhoudt, blijft het een concept en krijg je een melding."
+        }
+      },
+      "noEmail": "Deze klant heeft geen e-mailadres. Automatische runs blijven concepten tot je er een toevoegt.",
+      "sealedEmail": "Het e-mailadres van deze klant is versleuteld, de server kan er niet naartoe sturen. Automatische runs blijven concepten.",
+      "autoSealed": "Versleutelde regels kunnen niet automatisch worden uitgereikt.",
+      "create": "Schema maken",
+      "save": "Wijzigingen opslaan",
+      "created": "Schema gemaakt",
+      "saved": "Wijzigingen opgeslagen",
+      "errors": {
+        "contact": "Kies een klant.",
+        "items": "Voeg minstens één regel met omschrijving toe.",
+        "numbers": "Controleer aantallen, prijzen en kortingen.",
+        "everyN": "Vul 2 tot 36 maanden in.",
+        "endDate": "Kies de einddatum.",
+        "maxRuns": "Vul 1 tot 1000 facturen in.",
+        "dueInDays": "Vul 0 tot 365 dagen in, of laat het leeg."
+      }
+    }
   }
 }

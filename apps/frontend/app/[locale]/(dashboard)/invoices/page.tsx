@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 import type { ReactNode } from 'react';
-import { CalendarRange, Check, ChevronDown, LayoutTemplate, Plus, Search, Users, X } from 'lucide-react';
+import { CalendarRange, Check, ChevronDown, LayoutTemplate, Plus, Repeat, Search, Users, X } from 'lucide-react';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { Link, redirect } from '@/i18n/navigation';
 import { DOCUMENT_LANGUAGES, currencyOptionLabel, invoiceCurrencyOptions, vatRatesOn, type DocumentLanguage, type HomeCurrency } from '@faktur/cz-compliance';
 import { docLanguageLabel } from '@/lib/doc-languages';
 import { apiFetch, ApiError, NoTenantError, NotSignedInError } from '@/lib/api-client';
-import { fetchCanWrite, fetchHomeCurrency, fetchTaxCountry, fetchTaxModelAccess, fetchUsage } from '@/lib/tenant';
+import { fetchCanWrite, fetchHomeCurrency, fetchMyAccess, hiddenSections, fetchTaxCountry, fetchTaxModelAccess, fetchUsage } from '@/lib/tenant';
 import { DocumentsMeter } from '@/components/plan-lock';
 import type { TaxPartner } from '@/lib/net-income';
 import { DOCUMENT_TYPES, type InvoiceRow } from '@/lib/invoice-ui';
@@ -237,6 +237,10 @@ export default async function InvoicesPage(props: { searchParams: Promise<Filter
   let fieldOptions: { label: string; values: string[] }[];
   let partners: TaxPartner[];
   const usageLoad = fetchUsage();
+  // Recurring has its own permission area and module switch.
+  const recurringLoad = fetchMyAccess()
+    .then((access) => !hiddenSections(access).includes('recurring'))
+    .catch(() => true);
   try {
     [invoices, customers, bankAccounts, team, home, canEdit, fieldOptions, partners] = await Promise.all([
       // With a text filter, documents whose encrypted texts might match come back marked for SealedSearchTable.
@@ -381,6 +385,7 @@ export default async function InvoicesPage(props: { searchParams: Promise<Filter
   );
 
   const planUsage = await usageLoad;
+  const showRecurring = await recurringLoad;
   return (
     <div className="mx-auto max-w-6xl">
       <div className="flex flex-wrap items-start justify-between gap-4">
@@ -392,7 +397,7 @@ export default async function InvoicesPage(props: { searchParams: Promise<Filter
         {/* Templates, bulk and new all create documents: nothing here for a read-only member. */}
         {canEdit && (
         <div className="flex flex-wrap gap-2">
-          {/* Icons only on a phone, so the three buttons share one row. */}
+          {/* Icons only on a phone, so the buttons share one row. */}
           <Link
             href="/invoices/templates"
             title={tDoc('templatesLink')}
@@ -411,6 +416,17 @@ export default async function InvoicesPage(props: { searchParams: Promise<Filter
             <Users className="h-4 w-4" />
             <span className="hidden sm:inline">{tDoc('bulkLink')}</span>
           </Link>
+          {showRecurring && (
+            <Link
+              href="/invoices/recurring"
+              title={tDoc('recurringLink')}
+              aria-label={tDoc('recurringLink')}
+              className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-2 text-sm font-semibold transition-colors hover:bg-accent hover:text-primary sm:px-4"
+            >
+              <Repeat className="h-4 w-4" />
+              <span className="hidden sm:inline">{tDoc('recurringLink')}</span>
+            </Link>
+          )}
           <Link
             href="/invoices/new"
             className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-sm font-bold text-primary-foreground transition-opacity hover:opacity-90"

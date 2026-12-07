@@ -136,7 +136,7 @@
       },
       "recurring": {
         "title": "Facturi recurente și în masă",
-        "description": "Abonamentele și chiriile se emit conform programului. Dintr-un șablon puteți factura mai mulți clienți deodată."
+        "description": "Abonamentele și chiria se facturează după program, ca ciornă de verificat sau cu trimitere automată. Dintr-un șablon facturați mai mulți clienți deodată."
       },
       "templates": {
         "title": "Șabloane și variabile proprii",
@@ -2963,7 +2963,7 @@
         },
         "draft_ready": {
           "label": "Ciornă nouă de verificat",
-          "hint": "AI a creat o ciornă de factură dintr-o notă vocală sau un mesaj și așteaptă aprobarea."
+          "hint": "AI a pregătit o ciornă de factură dintr-un mesaj vocal sau text, sau o factură recurentă a lăsat o ciornă, și așteaptă aprobarea."
         },
         "bank_import": {
           "label": "Import de extras bancar",
@@ -5229,7 +5229,7 @@
       "cell": {
         "docsFree": "10",
         "unlimited": "Nelimitat",
-        "twoTemplates": "2 șabloane",
+        "twoTemplates": "2 programări active",
         "manual": "Manual",
         "automatic": "Automat",
         "csvPlus": "CSV, Pohoda, Money S3",
@@ -5905,7 +5905,8 @@
       "viewPdf": "Deschide PDF",
       "previewPdf": "Previzualizare PDF (ciornă, fără număr și cod QR de plată)",
       "ksefHint": "Factura ca fișier FA(3). O încărcați singur în Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta nu o trimite în KSeF.",
-      "hybridPdfHint": "PDF-ul facturii cu XML-ul facturii electronice (EN 16931) încorporat. Un client german îl acceptă ca factură electronică și preia datele automat. Pentru autorități cu Leitweg-ID, în profilul XRECHNUNG."
+      "hybridPdfHint": "PDF-ul facturii cu XML-ul facturii electronice (EN 16931) încorporat. Un client german îl acceptă ca factură electronică și preia datele automat. Pentru autorități cu Leitweg-ID, în profilul XRECHNUNG.",
+      "makeRecurring": "Fă recurentă"
     },
     "confirm": {
       "back": "Înapoi",
@@ -6300,7 +6301,8 @@
         "duplicate": "document duplicat",
         "other": "altă eroare"
       }
-    }
+    },
+    "recurringLink": "Recurente"
   },
   "invite": {
     "title": "Invitație în echipă",
@@ -6900,27 +6902,36 @@
       "recurring": {
         "name": "Facturi recurente",
         "title": "Facturi recurente",
-        "description": "Configurați o factură recurentă pentru servicii regulate. Se emite automat în fiecare săptămână, lună, trimestru sau an.",
-        "lead": "Chirie, abonamente de servicii, întreținerea site-ului – facturile pe care le emiteți la fel în fiecare lună se pot emite singure.",
+        "description": "Configurați o factură recurentă pentru servicii regulate. La fiecare dată se creează o ciornă de verificat, sau factura se emite singură și pleacă la client prin e-mail.",
+        "lead": "Chirie, abonamente, întreținere site – facturi care arată la fel în fiecare lună. Alegeți dacă vă așteaptă ca ciornă sau pleacă singure.",
         "points": [
-          "Programări săptămânale, lunare, trimestriale sau anuale",
-          "Un șablon cu clientul, liniile facturii și condițiile de plată",
-          "Fiecare factură nouă primește următorul număr din serie",
-          "Puteți întrerupe sau încheia programarea oricând"
+          "Săptămânal, lunar, trimestrial, anual sau la câteva luni",
+          "Două moduri: ciornă de verificat sau emitere și trimitere automată prin e-mail",
+          "Fiecare factură emisă primește următorul număr din serie și data rulării",
+          "Se încheie la o dată, după un număr stabilit de facturi sau când o opriți",
+          "O puneți pe pauză, o reluați sau o ștergeți oricând, iar istoricul arată fiecare factură creată"
         ],
         "steps": [
-          "Creați un șablon de factură și alegeți frecvența.",
-          "În ziua programată aplicația emite o factură nouă.",
-          "Verificați-o sau trimiteți-o direct clientului."
+          "Creați o programare de la zero sau, la o factură, alegeți „Fă recurentă”.",
+          "Alegeți intervalul, data de început și modul.",
+          "La dată, aplicația creează factura. În modul ciornă o verificați și o trimiteți dvs., în modul automat se emite și se trimite clientului prin e-mail."
         ],
         "faq": [
           {
             "q": "Pot schimba suma unei facturi recurente?",
-            "a": "Da, puteți edita șablonul oricând; modificarea se aplică facturilor viitoare."
+            "a": "Da, editați programarea oricând. Schimbarea se aplică facturilor următoare, cele deja create rămân neschimbate."
           },
           {
             "q": "Fiecare factură primește un număr nou?",
-            "a": "Da, fiecare factură emisă primește următorul număr din serie."
+            "a": "Da, fiecare factură emisă primește următorul număr din serie. O ciornă primește număr abia la emitere."
+          },
+          {
+            "q": "Ce se întâmplă dacă o factură automată nu poate fi trimisă?",
+            "a": "Dacă clientul nu are adresă de e-mail, abonamentul nu este activ, persoana care a pornit trimiterea automată nu mai poate emite facturi, sau factura conține date criptate, factura rămâne ciornă și primiți o notificare."
+          },
+          {
+            "q": "Cum funcționează pe 31 și după o pauză?",
+            "a": "O programare pe 31 rulează în lunile mai scurte în ultima zi a lunii. După o pauză continuă cu următoarea dată, iar datele ratate nu se facturează retroactiv."
           }
         ]
       },
@@ -7525,7 +7536,7 @@
         "faq": [
           {
             "q": "Prin ce diferă de facturile recurente?",
-            "a": "O factură recurentă creează singură o ciornă după un program. Un șablon îl folosești oricând vrei, pentru un client sau pentru mai mulți deodată."
+            "a": "O factură recurentă rulează după program și fie creează o ciornă, fie emite singură factura și o trimite prin e-mail. Un șablon îl folosiți oricând vreți, pentru un client sau pentru mai mulți deodată."
           }
         ],
         "details": [
@@ -8109,7 +8120,7 @@
       "items": {
         "recurring": {
           "title": "Facturi recurente",
-          "text": "Abonamentele și serviciile lunare se emit și se trimit singure în fiecare lună."
+          "text": "Abonamentele se pot emite și trimite singure în fiecare lună."
         },
         "reminders": {
           "title": "Remindere",
@@ -12388,7 +12399,7 @@
       },
       "recurring": {
         "title": "Colaborări pe termen lung",
-        "body": "Un contract de ambasador cu onorariu lunar? O factură recurentă se emite și se trimite singură."
+        "body": "Un contract de ambasador cu sumă lunară? O factură recurentă se poate emite și trimite singură în fiecare lună, sau vă poate aștepta ca ciornă."
       }
     },
     "flatTax": {
@@ -12793,7 +12804,7 @@
         },
         "recurring": {
           "title": "Facturi recurente",
-          "body": "Un abonament lunar de servicii pentru un client străin pleacă singur, cu cod QR pentru clienții locali."
+          "body": "Suma lunară pentru un client străin poate pleca singură, iar clienții locali primesc un cod QR."
         },
         "remote": {
           "title": "Funcționează de oriunde",
@@ -17601,5 +17612,146 @@
     "billantaSummary": "În Rapoarte ai un rezumat al taxei pe vânzări pe cote, așa cum le-ai introdus, ca ajutor pentru declarație. Nu împarte taxa pe state, pentru că Billanta nu salvează statul la fiecare rând de factură.",
     "billantaNot": "Billanta nu îți spune unde ai nexus, nu te înregistrează în niciun stat și nu depune și nu plătește taxa pe vânzări în locul tău. Asta rămâne în grija ta sau a contabilului tău.",
     "dataNote": "Pragurile provin din rezumate ale producătorilor de software fiscal, comparate între ele, nu de la autoritatea fiscală a fiecărui stat. Ultima verificare: {date}. Regulile se schimbă, așa că verifică-le la stat înainte să te înregistrezi sau să încetezi colectarea."
+  },
+  "recurring": {
+    "title": "Facturi recurente",
+    "lead": "Facturi care se repetă după un program. La fiecare rulare, după alegerea ta, se creează o ciornă de verificat sau factura este emisă și trimisă clientului pe e-mail.",
+    "new": "Program nou",
+    "newTitle": "Factură recurentă nouă",
+    "loadError": "Facturile recurente nu au putut fi încărcate. Reîncarcă pagina.",
+    "unknownContact": "Client necunoscut",
+    "sealedTotal": "Criptat",
+    "nextRun": "Următoarea rulare",
+    "runsOf": "{done} din {max} facturi create",
+    "runsDone": "Facturi create: {done}",
+    "endsOn": "se încheie pe {date}",
+    "fromInvoice": "Completat după factura {number}. Verifică articolele și alege cât de des se repetă.",
+    "fromDraft": "Completat după o ciornă. Verifică articolele și alege cât de des se repetă.",
+    "fromSealed": "Această factură are sume sau texte criptate, așa că nu poate fi copiată aici. Completează articolele manual.",
+    "lastSkipped": "Rularea din {date} a rămas ciornă și nu a fost trimisă.",
+    "empty": {
+      "title": "Nicio factură recurentă încă",
+      "hint": "Chiria, abonamentul sau onorariul lunar le setezi o dată, iar facturile vin singure."
+    },
+    "modeShort": {
+      "draft": "Ciornă de verificat",
+      "auto": "Emite și trimite automat"
+    },
+    "status": {
+      "active": "Activ",
+      "paused": "Întrerupt",
+      "ended": "Încheiat"
+    },
+    "interval": {
+      "weekly": "{n, plural, =1 {Săptămânal} few {La fiecare # săptămâni} other {La fiecare # de săptămâni}}",
+      "monthly": "{n, plural, =1 {Lunar} few {La fiecare # luni} other {La fiecare # de luni}}",
+      "quarterly": "{n, plural, =1 {Trimestrial} few {La fiecare # trimestre} other {La fiecare # de trimestre}}",
+      "yearly": "{n, plural, =1 {Anual} few {La fiecare # ani} other {La fiecare # de ani}}"
+    },
+    "skip": {
+      "plan_lapsed": "Abonamentul nu este activ.",
+      "no_issuer": "Persoana care a pornit emiterea automată nu mai are dreptul să emită și să trimită facturi. Salvează din nou programul pentru a-l prelua.",
+      "no_email": "Clientul nu are adresă de e-mail.",
+      "email_sealed": "E-mailul clientului este criptat, iar serverul nu îl poate citi.",
+      "sealed": "Factura conține date criptate pe care serverul nu le poate tipări.",
+      "issue_failed": "Emiterea a eșuat.",
+      "send_failed": "Factura a fost emisă, dar e-mailul nu a putut fi trimis."
+    },
+    "history": {
+      "title": "Facturi din acest program",
+      "empty": "Nimic încă. Prima factură se creează la data de început.",
+      "attention": "Necesită atenție",
+      "sent": "Trimisă"
+    },
+    "actions": {
+      "pause": "Întrerupe",
+      "resume": "Reia",
+      "delete": "Șterge",
+      "deleteTitle": "Ștergi acest program?",
+      "deleteBody": "Nu se vor mai crea facturi. Facturile deja create rămân neschimbate.",
+      "back": "Înapoi",
+      "paused": "Program întrerupt",
+      "resumed": "Programul rulează din nou. Perioadele ratate în pauză sunt sărite.",
+      "deleted": "Program șters"
+    },
+    "errors": {
+      "generic": "Salvarea a eșuat. Încearcă din nou.",
+      "start_in_past": "Data de început nu poate fi în trecut.",
+      "end_before_start": "Data de sfârșit trebuie să fie după data de început.",
+      "contact_not_found": "Acest client nu mai există.",
+      "recurring_auto_sealed": "Facturile cu date criptate nu pot fi emise automat. Alege ciornă de verificat.",
+      "subscription_inactive": "Emiterea automată necesită un abonament activ.",
+      "schedule_ended": "Acest program s-a încheiat deja. Schimbă-i mai întâi sfârșitul și salvează-l.",
+      "recurring_not_found": "Acest program nu mai există.",
+      "plan_required": "Planul tău nu permite mai multe facturi recurente. Treci la un plan superior pentru a adăuga altele.",
+      "permission_denied": "Emiterea automată necesită dreptul de a emite și trimite facturi."
+    },
+    "form": {
+      "contact": "Client",
+      "contactPick": "Alege un client",
+      "sealedContact": "Nume criptat",
+      "noContacts": "Nu ai încă niciun client. Adaugă mai întâi unul în Contacte.",
+      "currency": "Monedă",
+      "items": "Articole",
+      "sealedItems": "Articolele sunt criptate și se deschid doar în formularul facturii. Aici poți schimba programul, articolele rămân la fel.",
+      "item": {
+        "description": "Descriere",
+        "quantity": "Cantitate",
+        "unit": "Unitate",
+        "unitPrice": "Preț unitar",
+        "vatRate": "TVA",
+        "discount": "Reducere %",
+        "add": "Adaugă articol",
+        "remove": "Elimină articolul"
+      },
+      "total": "Total pe factură:",
+      "schedule": "Program",
+      "interval": "Se repetă",
+      "intervals": {
+        "monthly": "Lunar",
+        "quarterly": "Trimestrial",
+        "yearly": "Anual",
+        "everyN": "La câteva luni",
+        "weekly": "Săptămânal"
+      },
+      "everyN": "La câte luni",
+      "startDate": "Prima factură pe",
+      "startHint": "Facturile următoare păstrează aceeași zi a lunii. Ziua de 31 devine ultima zi în lunile mai scurte.",
+      "dueInDays": "Scadență (zile)",
+      "dueHint": "Gol înseamnă termenul implicit de {days} zile.",
+      "end": "Sfârșit",
+      "ends": {
+        "never": "Niciodată",
+        "date": "La o dată",
+        "count": "După un număr de facturi"
+      },
+      "mode": "Ce se întâmplă la fiecare rulare",
+      "modes": {
+        "draft": {
+          "label": "Creează o ciornă de verificat",
+          "hint": "Primești o notificare, verifici ciorna și o emiți tu."
+        },
+        "auto": {
+          "label": "Emite și trimite automat pe e-mail",
+          "hint": "În ziua rulării factura primește număr și pleacă la client pe e-mail. Dacă ceva o blochează, rămâne ciornă și primești o notificare."
+        }
+      },
+      "noEmail": "Acest client nu are adresă de e-mail. Rulările automate rămân ciorne până o adaugi.",
+      "sealedEmail": "E-mailul acestui client este criptat, serverul nu poate trimite la el. Rulările automate rămân ciorne.",
+      "autoSealed": "Articolele criptate nu pot fi emise automat.",
+      "create": "Creează programul",
+      "save": "Salvează modificările",
+      "created": "Program creat",
+      "saved": "Modificări salvate",
+      "errors": {
+        "contact": "Alege un client.",
+        "items": "Adaugă cel puțin un articol cu descriere.",
+        "numbers": "Verifică cantitățile, prețurile și reducerile.",
+        "everyN": "Introdu între 2 și 36 de luni.",
+        "endDate": "Alege data de sfârșit.",
+        "maxRuns": "Introdu între 1 și 1000 de facturi.",
+        "dueInDays": "Introdu între 0 și 365 de zile sau lasă gol."
+      }
+    }
   }
 }

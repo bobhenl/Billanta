@@ -815,10 +815,20 @@ export const invoices = pgTable(
     // own value: editing the contact later never changes it, so issued
     // documents keep what they were issued with without a snapshot key.
     buyerContactPerson: text("buyer_contact_person"),
+    // The recurring schedule that made this document and the run it belongs
+    // to (0146). Unique together, so a retried cron run can never make (or
+    // issue and e-mail) a second invoice for the same run.
+    recurringTemplateId: uuid("recurring_template_id").references((): AnyPgColumn => recurringInvoiceTemplates.id, {
+      onDelete: "set null",
+    }),
+    recurringRunDate: date("recurring_run_date", { mode: "string" }),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => ({
+    recurringRunUnique: uniqueIndex("invoices_recurring_run_unique")
+      .on(table.recurringTemplateId, table.recurringRunDate)
+      .where(sql`recurring_template_id IS NOT NULL`),
     // A given invoice number must be unique per tenant per (implied) year —
     // enforced together with invoice_number_sequences at issuance time; this
     // index guards against two concurrent issuances colliding.
@@ -1172,6 +1182,14 @@ export const tosAcceptances = pgTable("tos_acceptances", {
 // (not implemented here) reads `is_active` templates whose `next_run_date`
 // has arrived and creates a real draft invoice from the snapshot.
 // ---------------------------------------------------------------------------
+/** `recurring_invoice_templates.last_outcome`. `issued` = issued, but the e-mail waits or failed. */
+export type RecurringRunOutcome = {
+  invoiceId: string | null;
+  runDate: string;
+  result: "draft" | "issued" | "sent" | "skipped";
+  reason?: string | null;
+};
+
 export const recurringInvoiceTemplates = pgTable("recurring_invoice_templates", {
   id: uuid("id").primaryKey().defaultRandom(),
   tenantId: uuid("tenant_id")
@@ -1199,7 +1217,29 @@ export const recurringInvoiceTemplates = pgTable("recurring_invoice_templates", 
   lineItemsSnapshot: jsonb("line_items_snapshot").notNull().default(sql`'[]'::jsonb`),
   // Sealed totals copied as they are into every draft (category "amounts").
   encAmounts: text("enc_amounts"),
+  // false = paused (also set once the schedule has ended or was deleted).
   isActive: boolean("is_active").notNull().default(true),
+  // 0146. "draft": each run makes a draft for review. "auto": each run issues
+  // the invoice and e-mails it, through the normal issue path, in the name of
+  // `autoIssueUserId` (the member who switched it on and was allowed to issue
+  // and send). Anything that stops a run from issuing leaves a draft and a
+  // notification instead (schedule.ts `autoIssueSkip`).
+  mode: varchar("mode", { length: 8 }).$type<"draft" | "auto">().notNull().default("draft"),
+  autoIssueUserId: uuid("auto_issue_user_id").references(() => users.id, { onDelete: "set null" }),
+  // The first run; its day of the month is the day every later run aims for
+  // (the 31st runs on the last day of shorter months).
+  startDate: timestamp("start_date", { withTimezone: true, mode: "date" }).notNull().defaultNow(),
+  // Optional end: no run after this day, or after `maxRuns` invoices.
+  endDate: timestamp("end_date", { withTimezone: true, mode: "date" }),
+  maxRuns: integer("max_runs"),
+  runsCount: integer("runs_count").notNull().default(0),
+  // Days from the run to the due date; null = the company's default.
+  dueInDays: integer("due_in_days"),
+  // Deleted from the list. The row stays so generated invoices keep their link.
+  deletedAt: timestamp("deleted_at", { withTimezone: true }),
+  lastRunAt: timestamp("last_run_at", { withTimezone: true }),
+  // What the last run did: { invoiceId, result: draft|issued|sent|skipped, reason? }.
+  lastOutcome: jsonb("last_outcome").$type<RecurringRunOutcome>(),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });

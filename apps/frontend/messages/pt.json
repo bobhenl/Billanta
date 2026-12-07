@@ -136,7 +136,7 @@
       },
       "recurring": {
         "title": "Faturas recorrentes e em lote",
-        "description": "Avenças e rendas são emitidas conforme o calendário. A partir de um modelo, pode faturar vários clientes de uma só vez."
+        "description": "Avenças e rendas são faturadas por calendário, como rascunho para rever ou com envio automático. A partir de um modelo fatura vários clientes de uma vez."
       },
       "templates": {
         "title": "Modelos e variáveis personalizadas",
@@ -2963,7 +2963,7 @@
         },
         "draft_ready": {
           "label": "Novo rascunho para rever",
-          "hint": "A IA preparou uma fatura a partir de uma nota de voz ou mensagem e aguarda aprovação."
+          "hint": "A IA preparou um rascunho de fatura a partir de uma nota de voz ou mensagem, ou uma fatura recorrente deixou um rascunho, e aguarda aprovação."
         },
         "bank_import": {
           "label": "Importação de extrato bancário",
@@ -5229,7 +5229,7 @@
       "cell": {
         "docsFree": "10",
         "unlimited": "Ilimitado",
-        "twoTemplates": "2 modelos",
+        "twoTemplates": "2 agendamentos ativos",
         "manual": "Manual",
         "automatic": "Automático",
         "csvPlus": "CSV, Pohoda, Money S3",
@@ -5905,7 +5905,8 @@
       "viewPdf": "Abrir PDF",
       "previewPdf": "Pré-visualização do PDF (rascunho, sem número nem QR de pagamento)",
       "ksefHint": "A fatura como ficheiro FA(3). Carrega-a você mesmo na Aplikacja Podatnika KSeF (Wczytaj fakturę). A Billanta não a envia para o KSeF.",
-      "hybridPdfHint": "O PDF da fatura com o XML da fatura eletrónica (EN 16931) incorporado. Um cliente alemão aceita-o como fatura eletrónica e lê os dados automaticamente. Perfil XRECHNUNG para compradores públicos com Leitweg-ID."
+      "hybridPdfHint": "O PDF da fatura com o XML da fatura eletrónica (EN 16931) incorporado. Um cliente alemão aceita-o como fatura eletrónica e lê os dados automaticamente. Perfil XRECHNUNG para compradores públicos com Leitweg-ID.",
+      "makeRecurring": "Tornar recorrente"
     },
     "confirm": {
       "back": "Voltar",
@@ -6300,7 +6301,8 @@
         "duplicate": "documento duplicado",
         "other": "outro erro"
       }
-    }
+    },
+    "recurringLink": "Recorrentes"
   },
   "invite": {
     "title": "Convite para a equipa",
@@ -6900,27 +6902,36 @@
       "recurring": {
         "name": "Faturas recorrentes",
         "title": "Faturas recorrentes",
-        "description": "Configure uma fatura recorrente para serviços regulares. É emitida automaticamente todas as semanas, meses, trimestres ou anos.",
-        "lead": "Rendas, avenças, manutenção de sites – as faturas que emite sempre da mesma forma todos os meses podem emitir-se sozinhas.",
+        "description": "Configure uma fatura recorrente para serviços regulares. Em cada data é criado um rascunho para rever, ou a fatura é emitida e enviada ao cliente por e-mail automaticamente.",
+        "lead": "Renda, avenças, manutenção do site – faturas iguais todos os meses. Escolhe se ficam à sua espera como rascunho ou se saem sozinhas.",
         "points": [
-          "Periodicidade semanal, mensal, trimestral ou anual",
-          "Um modelo com cliente, linhas e condições de pagamento",
-          "Cada nova fatura recebe o número seguinte da sua série",
-          "Suspenda ou termine a recorrência a qualquer momento"
+          "Todas as semanas, meses, trimestres, anos ou de poucos em poucos meses",
+          "Dois modos: rascunho para rever, ou emissão e envio automáticos por e-mail",
+          "Cada fatura emitida recebe o número seguinte da sua série e a data da execução",
+          "Termina numa data, após um número de faturas ou quando a parar",
+          "Pause, retome ou apague quando quiser; o histórico mostra cada fatura criada"
         ],
         "steps": [
-          "Crie um modelo de fatura e escolha a periodicidade.",
-          "No dia agendado a aplicação emite uma nova fatura.",
-          "Reveja-a ou envie-a diretamente ao seu cliente."
+          "Crie um agendamento do zero, ou numa fatura escolha «Tornar recorrente».",
+          "Escolha o intervalo, a data de início e o modo.",
+          "Na data, a app cria a fatura. No modo rascunho revê-a e envia-a você; no modo automático é emitida e enviada ao cliente por e-mail."
         ],
         "faq": [
           {
             "q": "Posso alterar o valor de uma fatura recorrente?",
-            "a": "Sim, edite o modelo a qualquer momento; a alteração aplica-se às faturas seguintes."
+            "a": "Sim, edite o agendamento quando quiser. A alteração aplica-se às próximas faturas; as já criadas ficam como estão."
           },
           {
-            "q": "Cada fatura recebe um novo número?",
-            "a": "Sim, cada fatura emitida recebe o número seguinte da sua série."
+            "q": "Cada fatura recebe um número novo?",
+            "a": "Sim, cada fatura emitida recebe o número seguinte da sua série. Um rascunho só recebe número ao ser emitido."
+          },
+          {
+            "q": "E se uma fatura automática não puder ser enviada?",
+            "a": "Se o cliente não tiver e-mail, a sua subscrição não estiver ativa, a pessoa que ativou o envio automático já não puder emitir faturas, ou a fatura tiver dados cifrados, fica em rascunho e recebe uma notificação."
+          },
+          {
+            "q": "Como funciona no dia 31 e depois de uma pausa?",
+            "a": "Um agendamento no dia 31 corre no último dia dos meses mais curtos. Depois de uma pausa continua na data seguinte; as datas perdidas não são faturadas depois."
           }
         ]
       },
@@ -7525,7 +7536,7 @@
         "faq": [
           {
             "q": "Qual é a diferença em relação às faturas recorrentes?",
-            "a": "Uma fatura recorrente cria um rascunho sozinha, segundo um calendário. Um modelo usa-se quando quiser, para um cliente ou para muitos de uma vez."
+            "a": "Uma fatura recorrente segue um calendário e cria um rascunho ou emite e envia a fatura por e-mail sozinha. Um modelo usa-o quando quiser, para um cliente ou vários de uma vez."
           }
         ],
         "details": [
@@ -8109,7 +8120,7 @@
       "items": {
         "recurring": {
           "title": "Faturas recorrentes",
-          "text": "Avenças e subscrições são emitidas e enviadas todos os meses, automaticamente."
+          "text": "Avenças e subscrições podem ser emitidas e enviadas sozinhas todos os meses."
         },
         "reminders": {
           "title": "Lembretes",
@@ -12388,7 +12399,7 @@
       },
       "recurring": {
         "title": "Parcerias contínuas",
-        "body": "Um contrato de embaixador com um valor mensal? Uma fatura recorrente é emitida e enviada sozinha."
+        "body": "Um contrato de embaixador com valor mensal? Uma fatura recorrente pode ser emitida e enviada sozinha todos os meses, ou esperar por si como rascunho."
       }
     },
     "flatTax": {
@@ -12793,7 +12804,7 @@
         },
         "recurring": {
           "title": "Faturas recorrentes",
-          "body": "Uma avença mensal para um cliente estrangeiro sai automaticamente, com código QR para clientes locais."
+          "body": "A avença mensal de um cliente estrangeiro pode sair sozinha, e os clientes locais recebem um código QR."
         },
         "remote": {
           "title": "Funciona em qualquer lugar",
@@ -17601,5 +17612,146 @@
     "billantaSummary": "Em Relatórios tem um resumo do imposto sobre vendas por taxa, tal como a introduziu, para ajudar na declaração. Não o divide por estado, porque a Billanta não guarda um estado em cada linha da fatura.",
     "billantaNot": "A Billanta não lhe diz onde tem nexus, não o regista em nenhum estado e não declara nem paga o imposto sobre vendas por si. Isso fica a seu cargo ou do seu contabilista.",
     "dataNote": "Os limiares vêm de resumos de editores de software fiscal, comparados entre si, e não da autoridade tributária de cada estado. Última verificação: {date}. As regras mudam, por isso confirme-as junto do estado antes de se registar ou de deixar de cobrar."
+  },
+  "recurring": {
+    "title": "Faturas recorrentes",
+    "lead": "Faturas que se repetem segundo um calendário. Em cada execução, conforme escolher, é criado um rascunho para rever ou a fatura é emitida e enviada ao cliente por e-mail.",
+    "new": "Novo calendário",
+    "newTitle": "Nova fatura recorrente",
+    "loadError": "Não foi possível carregar as faturas recorrentes. Atualize a página.",
+    "unknownContact": "Cliente desconhecido",
+    "sealedTotal": "Encriptado",
+    "nextRun": "Próxima execução",
+    "runsOf": "{done} de {max} faturas criadas",
+    "runsDone": "Faturas criadas: {done}",
+    "endsOn": "termina a {date}",
+    "fromInvoice": "Preenchido a partir da fatura {number}. Verifique as linhas e escolha a frequência.",
+    "fromDraft": "Preenchido a partir de um rascunho. Verifique as linhas e escolha a frequência.",
+    "fromSealed": "Esta fatura tem valores ou textos encriptados e não pode ser copiada aqui. Preencha as linhas à mão.",
+    "lastSkipped": "A execução de {date} ficou em rascunho e não foi enviada.",
+    "empty": {
+      "title": "Ainda não há faturas recorrentes",
+      "hint": "Renda, subscrição ou avença mensal: configure uma vez e as faturas chegam sozinhas."
+    },
+    "modeShort": {
+      "draft": "Rascunho para rever",
+      "auto": "Emitir e enviar automaticamente"
+    },
+    "status": {
+      "active": "Ativo",
+      "paused": "Em pausa",
+      "ended": "Terminado"
+    },
+    "interval": {
+      "weekly": "{n, plural, =1 {Semanal} other {A cada # semanas}}",
+      "monthly": "{n, plural, =1 {Mensal} other {A cada # meses}}",
+      "quarterly": "{n, plural, =1 {Trimestral} other {A cada # trimestres}}",
+      "yearly": "{n, plural, =1 {Anual} other {A cada # anos}}"
+    },
+    "skip": {
+      "plan_lapsed": "A subscrição não está ativa.",
+      "no_issuer": "A pessoa que ativou a emissão automática já não pode emitir nem enviar faturas. Guarde o calendário de novo para o assumir.",
+      "no_email": "O cliente não tem endereço de e-mail.",
+      "email_sealed": "O e-mail do cliente está encriptado e o servidor não o consegue ler.",
+      "sealed": "A fatura contém dados encriptados que o servidor não consegue imprimir.",
+      "issue_failed": "A emissão falhou.",
+      "send_failed": "A fatura foi emitida, mas não foi possível enviar o e-mail."
+    },
+    "history": {
+      "title": "Faturas deste calendário",
+      "empty": "Ainda nada. A primeira fatura é criada na data de início.",
+      "attention": "Requer atenção",
+      "sent": "Enviada"
+    },
+    "actions": {
+      "pause": "Pausar",
+      "resume": "Retomar",
+      "delete": "Eliminar",
+      "deleteTitle": "Eliminar este calendário?",
+      "deleteBody": "Não serão criadas mais faturas. As faturas já criadas ficam como estão.",
+      "back": "Voltar",
+      "paused": "Calendário em pausa",
+      "resumed": "O calendário volta a correr. Os períodos perdidos durante a pausa são ignorados.",
+      "deleted": "Calendário eliminado"
+    },
+    "errors": {
+      "generic": "Não foi possível guardar. Tente novamente.",
+      "start_in_past": "A data de início não pode estar no passado.",
+      "end_before_start": "A data de fim tem de ser posterior à de início.",
+      "contact_not_found": "Este cliente já não existe.",
+      "recurring_auto_sealed": "Faturas com dados encriptados não podem ser emitidas automaticamente. Escolha rascunho para rever.",
+      "subscription_inactive": "A emissão automática precisa de uma subscrição ativa.",
+      "schedule_ended": "Este calendário já terminou. Altere primeiro o fim e guarde-o.",
+      "recurring_not_found": "Este calendário já não existe.",
+      "plan_required": "O seu plano não permite mais faturas recorrentes. Mude para um plano superior para adicionar mais.",
+      "permission_denied": "A emissão automática precisa de permissão para emitir e enviar faturas."
+    },
+    "form": {
+      "contact": "Cliente",
+      "contactPick": "Escolha um cliente",
+      "sealedContact": "Nome encriptado",
+      "noContacts": "Ainda não tem clientes. Adicione primeiro um em Contactos.",
+      "currency": "Moeda",
+      "items": "Linhas",
+      "sealedItems": "As linhas estão encriptadas e só abrem no formulário da fatura. Aqui pode alterar o calendário; as linhas ficam como estão.",
+      "item": {
+        "description": "Descrição",
+        "quantity": "Quantidade",
+        "unit": "Unidade",
+        "unitPrice": "Preço unitário",
+        "vatRate": "IVA",
+        "discount": "Desconto %",
+        "add": "Adicionar linha",
+        "remove": "Remover linha"
+      },
+      "total": "Total por fatura:",
+      "schedule": "Calendário",
+      "interval": "Repetir",
+      "intervals": {
+        "monthly": "Mensal",
+        "quarterly": "Trimestral",
+        "yearly": "Anual",
+        "everyN": "De poucos em poucos meses",
+        "weekly": "Semanal"
+      },
+      "everyN": "De quantos em quantos meses",
+      "startDate": "Primeira fatura a",
+      "startHint": "As faturas seguintes mantêm este dia do mês. O dia 31 passa a ser o último dia nos meses mais curtos.",
+      "dueInDays": "Vencimento (dias)",
+      "dueHint": "Vazio usa o seu prazo predefinido de {days} dias.",
+      "end": "Fim",
+      "ends": {
+        "never": "Nunca",
+        "date": "Numa data",
+        "count": "Após um número de faturas"
+      },
+      "mode": "O que acontece em cada execução",
+      "modes": {
+        "draft": {
+          "label": "Criar um rascunho para rever",
+          "hint": "Recebe uma notificação, revê o rascunho e emite-o você mesmo."
+        },
+        "auto": {
+          "label": "Emitir e enviar por e-mail automaticamente",
+          "hint": "No dia da execução a fatura recebe número e segue para o cliente por e-mail. Se algo o impedir, fica em rascunho e recebe uma notificação."
+        }
+      },
+      "noEmail": "Este cliente não tem endereço de e-mail. As execuções automáticas ficam em rascunho até o adicionar.",
+      "sealedEmail": "O e-mail deste cliente está encriptado e o servidor não lhe consegue enviar. As execuções automáticas ficam em rascunho.",
+      "autoSealed": "Linhas encriptadas não podem ser emitidas automaticamente.",
+      "create": "Criar calendário",
+      "save": "Guardar alterações",
+      "created": "Calendário criado",
+      "saved": "Alterações guardadas",
+      "errors": {
+        "contact": "Escolha um cliente.",
+        "items": "Adicione pelo menos uma linha com descrição.",
+        "numbers": "Verifique as quantidades, preços e descontos.",
+        "everyN": "Indique entre 2 e 36 meses.",
+        "endDate": "Escolha a data de fim.",
+        "maxRuns": "Indique entre 1 e 1000 faturas.",
+        "dueInDays": "Indique entre 0 e 365 dias, ou deixe vazio."
+      }
+    }
   }
 }

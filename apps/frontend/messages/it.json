@@ -136,7 +136,7 @@
       },
       "recurring": {
         "title": "Fatture ricorrenti e massive",
-        "description": "Canoni e affitti vengono emessi secondo calendario. Da un modello può fatturare a molti clienti in una volta."
+        "description": "Canoni e affitti vengono fatturati a calendario, come bozza da controllare o con invio automatico. Da un modello fatturi a molti clienti insieme."
       },
       "templates": {
         "title": "Modelli e variabili personalizzate",
@@ -2963,7 +2963,7 @@
         },
         "draft_ready": {
           "label": "Nuova bozza da verificare",
-          "hint": "L'IA ha preparato una fattura da un messaggio vocale o di testo ed è in attesa di approvazione."
+          "hint": "L'IA ha preparato una bozza di fattura da un messaggio vocale o di testo, oppure una fattura ricorrente ha lasciato una bozza, in attesa di approvazione."
         },
         "bank_import": {
           "label": "Importazione estratto conto",
@@ -5229,7 +5229,7 @@
       "cell": {
         "docsFree": "10",
         "unlimited": "Illimitati",
-        "twoTemplates": "2 modelli",
+        "twoTemplates": "2 ricorrenze attive",
         "manual": "Manuale",
         "automatic": "Automatico",
         "csvPlus": "CSV, Pohoda, Money S3",
@@ -5905,7 +5905,8 @@
       "viewPdf": "Apri PDF",
       "previewPdf": "Anteprima PDF (bozza, senza numero e QR di pagamento)",
       "ksefHint": "La fattura come file FA(3). La carica lei stesso in Aplikacja Podatnika KSeF (Wczytaj fakturę). Billanta non la invia a KSeF.",
-      "hybridPdfHint": "Il PDF della fattura con l’XML della fattura elettronica (EN 16931) incorporato. Un cliente tedesco lo accetta come fattura elettronica e ne legge i dati in automatico. Profilo XRECHNUNG per gli enti pubblici con Leitweg-ID."
+      "hybridPdfHint": "Il PDF della fattura con l’XML della fattura elettronica (EN 16931) incorporato. Un cliente tedesco lo accetta come fattura elettronica e ne legge i dati in automatico. Profilo XRECHNUNG per gli enti pubblici con Leitweg-ID.",
+      "makeRecurring": "Rendi ricorrente"
     },
     "confirm": {
       "back": "Indietro",
@@ -6300,7 +6301,8 @@
         "duplicate": "documento duplicato",
         "other": "altro errore"
       }
-    }
+    },
+    "recurringLink": "Ricorrenti"
   },
   "invite": {
     "title": "Invito al team",
@@ -6900,27 +6902,36 @@
       "recurring": {
         "name": "Fatture ricorrenti",
         "title": "Fatture ricorrenti",
-        "description": "Imposti una fattura ricorrente per i servizi periodici. Viene emessa automaticamente ogni settimana, mese, trimestre o anno.",
-        "lead": "Affitti, canoni, manutenzione di siti web – le fatture che emette ogni mese allo stesso modo possono emettersi da sole.",
+        "description": "Imposta una fattura ricorrente per i servizi periodici. A ogni scadenza viene creata una bozza da controllare, oppure la fattura viene emessa e inviata al cliente via e-mail in automatico.",
+        "lead": "Affitto, canoni, manutenzione del sito – fatture uguali ogni mese. Scegli tu se ti aspettano come bozza o partono da sole.",
         "points": [
-          "Cadenza settimanale, mensile, trimestrale o annuale",
-          "Un modello con cliente, righe e condizioni di pagamento",
-          "Ogni nuova fattura riceve il numero successivo della serie",
-          "Sospenda o termini la ricorrenza in qualsiasi momento"
+          "Ogni settimana, mese, trimestre, anno o ogni qualche mese",
+          "Due modalità: bozza da controllare, oppure emissione e invio automatici via e-mail",
+          "Ogni fattura emessa riceve il numero successivo della tua serie e la data della scadenza",
+          "Finisce a una data, dopo un numero di fatture o quando la fermi",
+          "Metti in pausa, riprendi o elimina quando vuoi; lo storico mostra ogni fattura creata"
         ],
         "steps": [
-          "Crei un modello di fattura e scelga la frequenza.",
-          "Nel giorno previsto l’app emette una nuova fattura.",
-          "La controlli o la invii direttamente al cliente."
+          "Crea una ricorrenza da zero, oppure su una fattura scegli «Rendi ricorrente».",
+          "Scegli intervallo, data di inizio e modalità.",
+          "Alla scadenza l’app crea la fattura. In modalità bozza la controlli e la invii tu, in modalità automatica viene emessa e inviata al cliente via e-mail."
         ],
         "faq": [
           {
             "q": "Posso cambiare l’importo di una fattura ricorrente?",
-            "a": "Sì, modifichi il modello in qualsiasi momento; la modifica vale per le fatture future."
+            "a": "Sì, modifica la ricorrenza quando vuoi. La modifica vale per le fatture successive; quelle già create restano invariate."
           },
           {
             "q": "Ogni fattura riceve un nuovo numero?",
-            "a": "Sì, ogni fattura emessa prende il numero successivo della serie."
+            "a": "Sì, ogni fattura emessa riceve il numero successivo della tua serie. Una bozza riceve il numero solo all’emissione."
+          },
+          {
+            "q": "E se una fattura automatica non può essere inviata?",
+            "a": "Se il cliente non ha un indirizzo e-mail, l’abbonamento non è attivo, la persona che ha attivato l’invio automatico non può più emettere fatture, o la fattura contiene dati cifrati, resta in bozza e ricevi una notifica."
+          },
+          {
+            "q": "Come funziona il 31 e dopo una pausa?",
+            "a": "Una ricorrenza fissata al 31 cade l’ultimo giorno dei mesi più corti. Dopo una pausa riparte dalla scadenza successiva; le scadenze saltate non vengono fatturate dopo."
           }
         ]
       },
@@ -7525,7 +7536,7 @@
         "faq": [
           {
             "q": "In cosa è diverso dalle fatture ricorrenti?",
-            "a": "Una fattura ricorrente crea da sola una bozza secondo una pianificazione. Un modello lo usi quando vuoi, per un cliente o per molti insieme."
+            "a": "Una fattura ricorrente segue un calendario e crea una bozza oppure emette e invia la fattura via e-mail da sola. Un modello lo usi quando vuoi, per un cliente o per molti insieme."
           }
         ],
         "details": [
@@ -8109,7 +8120,7 @@
       "items": {
         "recurring": {
           "title": "Fatture ricorrenti",
-          "text": "Canoni e abbonamenti vengono emessi e inviati da soli ogni mese."
+          "text": "Canoni e abbonamenti possono essere emessi e inviati da soli ogni mese."
         },
         "reminders": {
           "title": "Solleciti",
@@ -12388,7 +12399,7 @@
       },
       "recurring": {
         "title": "Collaborazioni continuative",
-        "body": "Un contratto da ambassador con compenso mensile? Una fattura ricorrente viene emessa e inviata da sola."
+        "body": "Un contratto da ambassador con un compenso mensile? Una fattura ricorrente può essere emessa e inviata da sola ogni mese, oppure aspettarti come bozza."
       }
     },
     "flatTax": {
@@ -12793,7 +12804,7 @@
         },
         "recurring": {
           "title": "Fatture ricorrenti",
-          "body": "Il canone mensile per un cliente estero parte da solo, con un codice QR per i clienti locali."
+          "body": "Il canone mensile di un cliente estero può partire da solo, e i clienti locali ricevono un codice QR."
         },
         "remote": {
           "title": "Funziona ovunque",
@@ -17601,5 +17612,146 @@
     "billantaSummary": "In Report trovi un riepilogo dell’imposta sulle vendite per aliquota, come l’hai inserita, per aiutarti con la dichiarazione. Non la divide per stato, perché Billanta non salva uno stato per ogni riga di fattura.",
     "billantaNot": "Billanta non ti dice dove hai un nexus, non ti registra in nessuno stato e non dichiara né versa l’imposta sulle vendite al posto tuo. Questo resta a te o al tuo commercialista.",
     "dataNote": "Le soglie vengono da riepiloghi di produttori di software fiscale, confrontati tra loro, non dall’amministrazione fiscale di ogni stato. Ultimo controllo: {date}. Le regole cambiano, quindi verificale con lo stato prima di registrarti o di smettere di riscuotere l’imposta."
+  },
+  "recurring": {
+    "title": "Fatture ricorrenti",
+    "lead": "Fatture che si ripetono secondo un calendario. A ogni esecuzione, come preferisci, viene creata una bozza da controllare oppure la fattura viene emessa e inviata al cliente via e-mail.",
+    "new": "Nuovo calendario",
+    "newTitle": "Nuova fattura ricorrente",
+    "loadError": "Impossibile caricare le fatture ricorrenti. Ricarica la pagina.",
+    "unknownContact": "Cliente sconosciuto",
+    "sealedTotal": "Cifrato",
+    "nextRun": "Prossima esecuzione",
+    "runsOf": "{done} di {max} fatture create",
+    "runsDone": "Fatture create: {done}",
+    "endsOn": "termina il {date}",
+    "fromInvoice": "Compilato dalla fattura {number}. Controlla le righe e scegli ogni quanto ripeterla.",
+    "fromDraft": "Compilato da una bozza. Controlla le righe e scegli ogni quanto ripeterla.",
+    "fromSealed": "Questa fattura ha importi o testi cifrati e non può essere copiata qui. Inserisci le righe a mano.",
+    "lastSkipped": "L'esecuzione del {date} è rimasta una bozza e non è stata inviata.",
+    "empty": {
+      "title": "Nessuna fattura ricorrente",
+      "hint": "Affitto, abbonamento o canone mensile: lo imposti una volta e le fatture arrivano da sole."
+    },
+    "modeShort": {
+      "draft": "Bozza da controllare",
+      "auto": "Emetti e invia automaticamente"
+    },
+    "status": {
+      "active": "Attivo",
+      "paused": "In pausa",
+      "ended": "Terminato"
+    },
+    "interval": {
+      "weekly": "{n, plural, =1 {Ogni settimana} other {Ogni # settimane}}",
+      "monthly": "{n, plural, =1 {Ogni mese} other {Ogni # mesi}}",
+      "quarterly": "{n, plural, =1 {Ogni trimestre} other {Ogni # trimestri}}",
+      "yearly": "{n, plural, =1 {Ogni anno} other {Ogni # anni}}"
+    },
+    "skip": {
+      "plan_lapsed": "L'abbonamento non è attivo.",
+      "no_issuer": "La persona che ha attivato l'emissione automatica non può più emettere e inviare fatture. Salva di nuovo il calendario per prenderlo in carico.",
+      "no_email": "Il cliente non ha un indirizzo e-mail.",
+      "email_sealed": "L'e-mail del cliente è cifrata e il server non può leggerla.",
+      "sealed": "La fattura contiene dati cifrati che il server non può stampare.",
+      "issue_failed": "L'emissione non è riuscita.",
+      "send_failed": "La fattura è emessa, ma non è stato possibile inviare l'e-mail."
+    },
+    "history": {
+      "title": "Fatture di questo calendario",
+      "empty": "Ancora niente. La prima fattura viene creata alla data di inizio.",
+      "attention": "Richiede attenzione",
+      "sent": "Inviata"
+    },
+    "actions": {
+      "pause": "Metti in pausa",
+      "resume": "Riprendi",
+      "delete": "Elimina",
+      "deleteTitle": "Eliminare questo calendario?",
+      "deleteBody": "Non verranno create altre fatture. Quelle già create restano invariate.",
+      "back": "Indietro",
+      "paused": "Calendario in pausa",
+      "resumed": "Il calendario riparte. I periodi persi durante la pausa vengono saltati.",
+      "deleted": "Calendario eliminato"
+    },
+    "errors": {
+      "generic": "Salvataggio non riuscito. Riprova.",
+      "start_in_past": "La data di inizio non può essere nel passato.",
+      "end_before_start": "La data di fine deve essere dopo la data di inizio.",
+      "contact_not_found": "Questo cliente non esiste più.",
+      "recurring_auto_sealed": "Le fatture con dati cifrati non possono essere emesse automaticamente. Scegli la bozza da controllare.",
+      "subscription_inactive": "L'emissione automatica richiede un abbonamento attivo.",
+      "schedule_ended": "Questo calendario è già terminato. Cambia prima la fine e salvalo.",
+      "recurring_not_found": "Questo calendario non esiste più.",
+      "plan_required": "Il tuo piano non consente altre fatture ricorrenti. Passa a un piano superiore per aggiungerne.",
+      "permission_denied": "L'emissione automatica richiede il permesso di emettere e inviare fatture."
+    },
+    "form": {
+      "contact": "Cliente",
+      "contactPick": "Scegli un cliente",
+      "sealedContact": "Nome cifrato",
+      "noContacts": "Non hai ancora clienti. Aggiungine uno prima in Contatti.",
+      "currency": "Valuta",
+      "items": "Righe",
+      "sealedItems": "Le righe sono cifrate e si aprono solo nel modulo della fattura. Qui puoi cambiare il calendario, le righe restano come sono.",
+      "item": {
+        "description": "Descrizione",
+        "quantity": "Quantità",
+        "unit": "Unità",
+        "unitPrice": "Prezzo unitario",
+        "vatRate": "IVA",
+        "discount": "Sconto %",
+        "add": "Aggiungi riga",
+        "remove": "Rimuovi riga"
+      },
+      "total": "Totale per fattura:",
+      "schedule": "Calendario",
+      "interval": "Ripeti",
+      "intervals": {
+        "monthly": "Ogni mese",
+        "quarterly": "Ogni trimestre",
+        "yearly": "Ogni anno",
+        "everyN": "Ogni qualche mese",
+        "weekly": "Ogni settimana"
+      },
+      "everyN": "Ogni quanti mesi",
+      "startDate": "Prima fattura il",
+      "startHint": "Le fatture successive mantengono questo giorno del mese. Il 31 diventa l’ultimo giorno nei mesi più corti.",
+      "dueInDays": "Scadenza (giorni)",
+      "dueHint": "Vuoto usa il tuo termine predefinito di {days} giorni.",
+      "end": "Fine",
+      "ends": {
+        "never": "Mai",
+        "date": "A una data",
+        "count": "Dopo un numero di fatture"
+      },
+      "mode": "Cosa succede a ogni esecuzione",
+      "modes": {
+        "draft": {
+          "label": "Crea una bozza da controllare",
+          "hint": "Ricevi una notifica, controlli la bozza e la emetti tu."
+        },
+        "auto": {
+          "label": "Emetti e invia via e-mail automaticamente",
+          "hint": "Il giorno dell'esecuzione la fattura riceve il numero e parte al cliente via e-mail. Se qualcosa la blocca, resta una bozza e ricevi una notifica."
+        }
+      },
+      "noEmail": "Questo cliente non ha un indirizzo e-mail. Le esecuzioni automatiche resteranno bozze finché non lo aggiungi.",
+      "sealedEmail": "L'e-mail di questo cliente è cifrata, il server non può inviarle nulla. Le esecuzioni automatiche resteranno bozze.",
+      "autoSealed": "Le righe cifrate non possono essere emesse automaticamente.",
+      "create": "Crea calendario",
+      "save": "Salva modifiche",
+      "created": "Calendario creato",
+      "saved": "Modifiche salvate",
+      "errors": {
+        "contact": "Scegli un cliente.",
+        "items": "Aggiungi almeno una riga con descrizione.",
+        "numbers": "Controlla quantità, prezzi e sconti.",
+        "everyN": "Indica da 2 a 36 mesi.",
+        "endDate": "Scegli la data di fine.",
+        "maxRuns": "Indica da 1 a 1000 fatture.",
+        "dueInDays": "Indica da 0 a 365 giorni, oppure lascia vuoto."
+      }
+    }
   }
 }
