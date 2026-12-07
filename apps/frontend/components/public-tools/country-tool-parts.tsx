@@ -5,6 +5,7 @@ import { ArrowRight, ExternalLink, Globe2, MapPin } from 'lucide-react';
 import { countryToolAvailable, countryToolIndexable, isLegacyCountry, VIES_COUNTRIES } from '@faktur/cz-compliance';
 import { Link } from '@/i18n/navigation';
 import { NewsletterSignup } from '@/components/newsletter-signup';
+import { CountryMoreLinks } from '@/components/public-tools/country-more-links';
 import { RelatedTools, SignupCta, InvoiceCta, ToolNote } from '@/components/public-tools/parts';
 import { ToolTabs } from '@/components/public-tools/tool-tabs';
 import { getCalculator, isPublishedIn } from '@/lib/public-tools';
@@ -161,6 +162,9 @@ export async function CountryToolShell({
       </div>
       <div className="mt-12">
         <CountrySwitchLinks tool={tool} locale={locale} current={code} />
+      </div>
+      <div className="mt-12">
+        <CountryMoreLinks code={code} locale={locale} current={path} />
       </div>
       <div className="mt-12">{tool === 'invoice-requirements' ? <InvoiceCta /> : <SignupCta />}</div>
       <div className="mt-12 max-w-3xl">

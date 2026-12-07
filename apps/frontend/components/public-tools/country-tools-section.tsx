@@ -2,12 +2,15 @@ import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { getCalculator, isPublishedIn } from '@/lib/public-tools';
 import { countryName, countryToolGroups, getRateSource, type CountryToolLink } from '@/lib/country-tools';
+import { landingPath } from '@/lib/country-links';
+import { landingCountries } from '@/lib/open-countries';
 
 /**
  * "By country" block of the calculators hub: every tool whose rules are one
  * country's, grouped under that country (national calculators, the pack
  * countries' VAT / invoice / calendar pages, other central banks' rate
- * lists, simplified regimes). A Czech-only calculator that is not published
+ * lists, simplified regimes), led by the country's /invoicing-in overview
+ * when it has one. A Czech-only calculator that is not published
  * in this language links to the Czech page, as in the main list.
  */
 export async function CountryToolsSection({ locale }: { locale: string }) {
@@ -16,12 +19,19 @@ export async function CountryToolsSection({ locale }: { locale: string }) {
   const euroArea = t('euroArea');
   // CZ and SK first (the home markets), then alphabetically in this language.
   const rank = (code: string) => (code === 'CZ' ? 0 : code === 'SK' ? 1 : 2);
+  const landings = landingCountries();
   const groups = countryToolGroups()
-    .map((g) => ({ ...g, name: countryName(locale, g.country, euroArea) }))
+    .map((g) => ({
+      ...g,
+      links: landings.includes(g.country) ? [{ href: landingPath(g.country), kind: 'landing' as const }, ...g.links] : g.links,
+      name: countryName(locale, g.country, euroArea)
+    }))
     .sort((a, b) => rank(a.country) - rank(b.country) || a.name.localeCompare(b.name, locale));
 
-  const label = (l: CountryToolLink) => {
+  const label = (l: CountryToolLink | { href: string; kind: 'landing' }) => {
     switch (l.kind) {
+      case 'landing':
+        return tools('countryTools.hub.landing');
       case 'calculator':
         return tools(`calculators.items.${getCalculator(l.id)!.key}.name`);
       case 'pack':
