@@ -50,10 +50,15 @@ export function chargeCurrencyFor(home: string, flag?: string): PricingCurrency 
   return chargeable.includes(home) ? (home as PricingCurrency) : 'EUR';
 }
 
-/** What the manual switch offers: koruna and euro, plus the country's own currency when it can be charged. */
+/**
+ * What the manual switch offers. Koruna only to a Czech company (a German
+ * visitor asked why the page showed Kč at all); euro to everyone; plus the
+ * country's own currency when it can be charged. One option hides the switch.
+ */
 export function currencyOptions(home: string, flag?: string): PricingCurrency[] {
   const own = chargeCurrencyFor(home, flag);
-  return own === 'CZK' || own === 'EUR' ? ['CZK', 'EUR'] : ['CZK', 'EUR', own];
+  if (own === 'CZK') return ['CZK', 'EUR'];
+  return own === 'EUR' ? ['EUR'] : ['EUR', own];
 }
 
 /** Packs and add-ons are priced in koruna and euro only; any other plan currency shows them in euro. */

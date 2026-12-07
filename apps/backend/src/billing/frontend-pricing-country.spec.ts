@@ -48,9 +48,11 @@ describe("frontend /pricing per country", () => {
     expect(c.chargeCurrencyFor(caps("AU").home, "1")).toBe("AUD");
     // No proposed Hong Kong dollar price: euro even with the flag on.
     expect(c.chargeCurrencyFor(caps("HK").home, "1")).toBe("EUR");
-    expect(c.currencyOptions(caps("DE").home, "1")).toEqual(["CZK", "EUR"]);
-    expect(c.currencyOptions(caps("GB").home, "0")).toEqual(["CZK", "EUR"]);
-    expect(c.currencyOptions(caps("GB").home, "1")).toEqual(["CZK", "EUR", "GBP"]);
+    // Koruna is offered to a Czech company only.
+    expect(c.currencyOptions(caps("CZ").home, "1")).toEqual(["CZK", "EUR"]);
+    expect(c.currencyOptions(caps("DE").home, "1")).toEqual(["EUR"]);
+    expect(c.currencyOptions(caps("GB").home, "0")).toEqual(["EUR"]);
+    expect(c.currencyOptions(caps("GB").home, "1")).toEqual(["EUR", "GBP"]);
   });
 
   it("prices a plan in the proposed local currency, Free at zero", () => {

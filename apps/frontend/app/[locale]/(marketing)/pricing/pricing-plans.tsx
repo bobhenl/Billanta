@@ -197,12 +197,14 @@ export function PricingPlans({
             { value: 'm', label: labels.monthly }
           ]}
         />
-        <Segmented
-          label={labels.currency}
-          value={currency}
-          onChange={(v) => setCurrency(v as PricingCurrency)}
-          options={currencyOptions(c.home).map((code) => ({ value: code, label: symbol(code) }))}
-        />
+        {currencyOptions(c.home).length > 1 && (
+          <Segmented
+            label={labels.currency}
+            value={currency}
+            onChange={(v) => setCurrency(v as PricingCurrency)}
+            options={currencyOptions(c.home).map((code) => ({ value: code, label: symbol(code) }))}
+          />
+        )}
       </div>
 
       <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
