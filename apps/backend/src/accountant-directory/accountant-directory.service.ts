@@ -1,9 +1,12 @@
-import { BadRequestException, ConflictException, Injectable, NotFoundException } from "@nestjs/common";
-import { eq, sql } from "drizzle-orm";
+import { BadRequestException, ConflictException, Injectable, Logger, NotFoundException } from "@nestjs/common";
+import { eq, sql, type SQL } from "drizzle-orm";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import * as schema from "../../drizzle/schema";
 import { DbService } from "../db/db.service";
+import { EmailService } from "../email/email.service";
+import { siteUrl } from "../invoices/brand-credit";
 import { filterListings, toPublicListing, type ListingValues, type PublicListing, type PublicListingRow } from "./listing";
+import { reviewMail, reviewMailLanguage, type ReviewSubject } from "./review-mail";
 
 type TenantDb = PostgresJsDatabase<typeof schema>;
 
@@ -32,9 +35,13 @@ const LISTING_COLUMNS = {
  */
 @Injectable()
 export class AccountantDirectoryService {
+  private readonly logger = new Logger(AccountantDirectoryService.name);
   private cache: { at: number; rows: PublicListing[] } | null = null;
 
-  constructor(private readonly dbService: DbService) {}
+  constructor(
+    private readonly dbService: DbService,
+    private readonly email: EmailService,
+  ) {}
 
   async own(db: TenantDb, tenantId: string) {
     const [tenant] = await db.select({ ico: schema.tenants.ico }).from(schema.tenants).where(eq(schema.tenants.id, tenantId));
@@ -100,24 +107,46 @@ export class AccountantDirectoryService {
     return [...rows];
   }
 
-  /** `partner`: decide the company's pending partner request the same way. */
-  async review(id: string, status: "approved" | "rejected", note: string | null | undefined, updatedAt: string, partner = false) {
+  /** `partner`: decide the company's pending partner request the same way. `actorId`: the staff user, for the log. */
+  async review(id: string, status: "approved" | "rejected", note: string | null | undefined, updatedAt: string, partner = false, actorId = "?") {
     const rows = await this.dbService.db.execute<{ ok: boolean }>(
       sql`SELECT review_accountant_listing(${id}::uuid, ${status}, ${note ?? null}, ${updatedAt}::timestamptz, ${partner}::boolean) AS ok`,
     );
     // False: unknown id, withdrawn meanwhile, or edited since the admin loaded it.
     if (![...rows][0]?.ok) throw new ConflictException("listing_changed");
     this.cache = null;
+    // audit_log is per company and staff act outside one, so the decision goes to the app log.
+    this.logger.log(`accountant directory: listing ${id} ${status}${partner ? " with partner request" : ""} by user ${actorId}`);
+    await this.notify(sql`id = ${id}::uuid`, "listing", status, note);
     return { ok: true };
   }
 
   /** Approve or reject (or revoke) the partner tier on its own, for a company with a reviewed listing. */
-  async reviewPartner(tenantId: string, status: "approved" | "rejected", note: string | null | undefined) {
+  async reviewPartner(tenantId: string, status: "approved" | "rejected", note: string | null | undefined, actorId = "?") {
     const rows = await this.dbService.db.execute<{ ok: boolean }>(
       sql`SELECT review_accountant_partner(${tenantId}::uuid, ${status}, ${note ?? null}) AS ok`,
     );
     // False: no request from that company, or approving without an approved listing.
     if (![...rows][0]?.ok) throw new ConflictException("partner_not_reviewable");
+    this.logger.log(`accountant directory: partner tier of company ${tenantId} ${status} by user ${actorId}`);
+    await this.notify(sql`tenant_id = ${tenantId}::uuid`, "partner", status, note);
     return { ok: true };
+  }
+
+  /**
+   * Tells the applicant at the listing's contact address. The decision is
+   * already saved, so a failed e-mail is only logged, never thrown.
+   */
+  private async notify(where: SQL, subject: ReviewSubject, status: "approved" | "rejected", note: string | null | undefined) {
+    try {
+      const rows = await this.dbService.db.execute<{ contact_email: string | null; languages: string[] | null }>(
+        sql`SELECT contact_email, languages FROM admin_accountant_listings(NULL) WHERE ${where} LIMIT 1`,
+      );
+      const row = [...rows][0];
+      if (!row?.contact_email) return;
+      await this.email.sendPlatformEmail({ to: row.contact_email, ...reviewMail(reviewMailLanguage(row.languages), subject, status, note, siteUrl()) });
+    } catch (error) {
+      this.logger.error(`accountant review e-mail failed: ${(error as Error).message}`);
+    }
   }
 }

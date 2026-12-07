@@ -3,10 +3,11 @@ import { join } from "node:path";
 import { GUARDS_METADATA } from "@nestjs/common/constants";
 import type { SQL } from "drizzle-orm";
 import { PgDialect } from "drizzle-orm/pg-core";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { JwtAuthGuard } from "../auth/jwt-auth.guard";
 import type { DbService } from "../db/db.service";
-import { PlatformAdminGuard } from "../partners/platform-admin.guard";
+import { HiddenPlatformAdminGuard } from "../partners/platform-admin.guard";
+import type { TenantScopedRequest } from "../tenancy/tenant-context.middleware";
 import { renderFeedbackStatusEmail, signFeedbackUnsubscribeToken, verifyFeedbackUnsubscribeToken } from "./feedback-email";
 import { isPublic, PUBLIC_FIELDS, publicRow, safePath, submitFeedbackSchema } from "./feedback-public";
 import { AdminFeedbackController, MeFeedbackController, PublicFeedbackController } from "./feedback.controller";
@@ -139,7 +140,7 @@ describe("feedback privacy rules", () => {
   it("guards: the board is open, everything else needs a sign-in, moderation a platform admin", () => {
     expect(Reflect.getMetadata(GUARDS_METADATA, PublicFeedbackController) ?? []).toEqual([]);
     expect(Reflect.getMetadata(GUARDS_METADATA, MeFeedbackController)).toEqual([JwtAuthGuard]);
-    expect(Reflect.getMetadata(GUARDS_METADATA, AdminFeedbackController)).toEqual([JwtAuthGuard, PlatformAdminGuard]);
+    expect(Reflect.getMetadata(GUARDS_METADATA, AdminFeedbackController)).toEqual([JwtAuthGuard, HiddenPlatformAdminGuard]);
   });
 });
 
@@ -179,5 +180,23 @@ describe("feedback status e-mail", () => {
     expect(mail.html).toContain("Hotovo &amp; nasadené");
     expect(mail.html).not.toContain("nástenku");
     expect(mail.text).toContain("https://billanta.example/sk/unsubscribe/t");
+  });
+});
+
+describe("feedback moderation", () => {
+  const req = (stepUpAt?: number) =>
+    ({ user: { id: "staff-1", email: "staff@billanta.cz", stepUpAt, stepUpMethod: stepUpAt ? "totp" : undefined } }) as unknown as TenantScopedRequest;
+  const ID = "00000000-0000-4000-8000-000000000001";
+
+  it("needs a fresh step-up to approve, reject, change status or delete", async () => {
+    const service = { review: vi.fn(async () => ({ id: ID })), setStatus: vi.fn(), remove: vi.fn() };
+    const c = new AdminFeedbackController(service as unknown as FeedbackService);
+    expect(() => c.review(req(), ID, { review: "approved" })).toThrow("step_up_required");
+    expect(() => c.status(req(Date.now() - 10 * 60 * 1000), ID, { status: "planned", admin_note: null })).toThrow("step_up_required");
+    expect(() => c.remove(req(), ID)).toThrow("step_up_required");
+    expect(service.review).not.toHaveBeenCalled();
+    expect(service.setStatus).not.toHaveBeenCalled();
+    expect(service.remove).not.toHaveBeenCalled();
+    await expect(c.review(req(Date.now()), ID, { review: "approved" })).resolves.toEqual({ id: ID });
   });
 });

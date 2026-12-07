@@ -4,6 +4,7 @@ import { useState, useTransition } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { deleteFeedback, reviewFeedback, setFeedbackStatus } from '@/app/[locale]/(dashboard)/admin/feedback/actions';
 import { buttonClass, inputClass } from '@/components/modal';
+import { useStepUp } from '@/components/step-up';
 import { toast } from '@/components/toaster';
 import { useRouter } from '@/i18n/navigation';
 import { intlLocale } from '@/i18n/locales';
@@ -36,12 +37,15 @@ function FeedbackRow({ item }: { item: AdminFeedbackItem }) {
   const [pending, startTransition] = useTransition();
   const [status, setStatus] = useState<FeedbackStatus>(item.status);
   const [note, setNote] = useState(item.adminNote ?? '');
+  // Moderation decides what the public board shows, so it asks for a fresh 2FA/password check.
+  const { withStepUp, stepUpDialog } = useStepUp();
 
   const fail = () => toast({ text: t('errors.generic'), tone: 'err' });
 
   const review = (r: FeedbackReview) =>
     startTransition(async () => {
-      const res = await reviewFeedback(item.id, r);
+      const res = await withStepUp(() => reviewFeedback(item.id, r));
+      if (!res) return;
       if (!res.ok) return fail();
       toast({ text: t(`reviewed.${r}`), tone: 'ok' });
       router.refresh();
@@ -49,7 +53,8 @@ function FeedbackRow({ item }: { item: AdminFeedbackItem }) {
 
   const saveStatus = () =>
     startTransition(async () => {
-      const res = await setFeedbackStatus(item.id, status, note.trim() || null);
+      const res = await withStepUp(() => setFeedbackStatus(item.id, status, note.trim() || null));
+      if (!res) return;
       if (!res.ok) return fail();
       toast({ text: res.data.mailed ? t('statusSavedMailed') : t('statusSaved'), tone: 'ok' });
       router.refresh();
@@ -58,7 +63,8 @@ function FeedbackRow({ item }: { item: AdminFeedbackItem }) {
   const remove = () => {
     if (!window.confirm(t('deleteConfirm'))) return;
     startTransition(async () => {
-      const res = await deleteFeedback(item.id);
+      const res = await withStepUp(() => deleteFeedback(item.id));
+      if (!res) return;
       if (!res.ok) return fail();
       toast({ text: t('deleted'), tone: 'ok' });
       router.refresh();
@@ -135,6 +141,7 @@ function FeedbackRow({ item }: { item: AdminFeedbackItem }) {
         </button>
       </div>
       <p className="mt-1 text-xs text-muted-foreground">{t('mailHint')}</p>
+      {stepUpDialog}
     </li>
   );
 }

@@ -7,7 +7,11 @@ import type { SQL } from "drizzle-orm";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { JwtAuthGuard } from "../auth/jwt-auth.guard";
 import type { DbService } from "../db/db.service";
-import { PlatformAdminGuard } from "../partners/platform-admin.guard";
+import { NotFoundException } from "@nestjs/common";
+import type { EmailService } from "../email/email.service";
+import { HiddenPlatformAdminGuard, PlatformAdminGuard } from "../partners/platform-admin.guard";
+import type { TenantScopedRequest } from "../tenancy/tenant-context.middleware";
+import { reviewMail, reviewMailLanguage } from "./review-mail";
 import { AccountantDirectoryService } from "./accountant-directory.service";
 import { AdminAccountantsController, PublicAccountantsController } from "./public-accountants.controller";
 
@@ -41,7 +45,7 @@ describe("public accountant directory", () => {
 
   it("reads through the SECURITY DEFINER function, not the RLS-protected table", async () => {
     const execute = vi.fn(async (_query: SQL) => [] as unknown[]);
-    const service = new AccountantDirectoryService({ db: { execute } } as unknown as DbService);
+    const service = new AccountantDirectoryService({ db: { execute } } as unknown as DbService, {} as EmailService);
     await service.listPublic({});
     expect(execute).toHaveBeenCalledTimes(1);
     expect(dialect.sqlToQuery(execute.mock.calls[0]![0]).sql).toBe("SELECT * FROM public_accountant_listings()");
@@ -49,7 +53,7 @@ describe("public accountant directory", () => {
 
   it("is open, while the review queue needs a signed-in platform admin", () => {
     expect(Reflect.getMetadata(GUARDS_METADATA, PublicAccountantsController) ?? []).toEqual([]);
-    expect(Reflect.getMetadata(GUARDS_METADATA, AdminAccountantsController)).toEqual([JwtAuthGuard, PlatformAdminGuard]);
+    expect(Reflect.getMetadata(GUARDS_METADATA, AdminAccountantsController)).toEqual([JwtAuthGuard, HiddenPlatformAdminGuard]);
   });
 });
 
@@ -111,5 +115,74 @@ describe("PlatformAdminGuard", () => {
   it("refuses everyone when the env is unset", async () => {
     vi.stubEnv("PLATFORM_ADMIN_EMAILS", "");
     await expect(new PlatformAdminGuard(fakeDb([{ email: "staff@billanta.cz", verified: new Date() }])).canActivate(ctx({ id: "u1", email: "staff@billanta.cz" }))).rejects.toThrow();
+  });
+});
+
+describe("accountant review moderation", () => {
+  const req = (stepUpAt?: number) =>
+    ({ user: { id: "staff-1", email: "staff@billanta.cz", stepUpAt, stepUpMethod: stepUpAt ? "totp" : undefined } }) as unknown as TenantScopedRequest;
+  const ID = "00000000-0000-4000-8000-000000000001";
+
+  /** The decision query answers ok, the contact lookup answers `contact`. */
+  const setup = (contact: unknown[], ok = true) => {
+    const execute = vi.fn(async (query: SQL) => {
+      const text = dialect.sqlToQuery(query).sql;
+      return text.includes("contact_email") ? contact : [{ ok }];
+    });
+    const sendPlatformEmail = vi.fn(async (_mail: { to: string; title: string; body?: string | null }) => undefined);
+    const service = new AccountantDirectoryService({ db: { execute } } as unknown as DbService, { sendPlatformEmail } as unknown as EmailService);
+    return { service, execute, sendPlatformEmail, controller: new AdminAccountantsController(service) };
+  };
+  const dto = { status: "approved" as const, note: null, updatedAt: "2026-12-01T10:00:00.000Z" };
+
+  it("hides the queue from non-admins as a 404", async () => {
+    vi.stubEnv("PLATFORM_ADMIN_EMAILS", "staff@billanta.cz");
+    const ctx = { switchToHttp: () => ({ getRequest: () => ({ user: { id: "u1", email: "owner@firma.cz" } }) }) } as unknown as ExecutionContext;
+    await expect(new HiddenPlatformAdminGuard({ db: {} } as unknown as DbService).canActivate(ctx)).rejects.toBeInstanceOf(NotFoundException);
+    vi.unstubAllEnvs();
+  });
+
+  it("needs a fresh step-up for every decision, before anything is written", async () => {
+    const { controller, execute } = setup([]);
+    expect(() => controller.review(req(), ID, dto)).toThrow("step_up_required");
+    expect(() => controller.review(req(Date.now() - 10 * 60 * 1000), ID, dto)).toThrow("step_up_required");
+    expect(() => controller.reviewPartner(req(), ID, { status: "rejected", note: null })).toThrow("step_up_required");
+    expect(execute).not.toHaveBeenCalled();
+  });
+
+  it("e-mails the applicant at the listing's contact address in its language", async () => {
+    const { controller, sendPlatformEmail } = setup([{ contact_email: "ucetni@example.sk", languages: ["sk", "en"] }]);
+    await expect(controller.review(req(Date.now()), ID, { ...dto, status: "rejected", note: "Chýba IČO" })).resolves.toEqual({ ok: true });
+    expect(sendPlatformEmail).toHaveBeenCalledTimes(1);
+    const mail = sendPlatformEmail.mock.calls[0]![0];
+    expect(mail.to).toBe("ucetni@example.sk");
+    expect(mail.title).toMatch(/zatiaľ nezverejníme/);
+    expect(mail.body).toContain("Chýba IČO");
+  });
+
+  it("partner decisions get their own mail; a failed send never undoes the decision", async () => {
+    const { controller, sendPlatformEmail } = setup([{ contact_email: "a@b.cz", languages: [] }]);
+    sendPlatformEmail.mockRejectedValueOnce(new Error("resend down"));
+    await expect(controller.reviewPartner(req(Date.now()), ID, { status: "approved", note: null })).resolves.toEqual({ ok: true });
+    expect(sendPlatformEmail.mock.calls[0]![0].title).toMatch(/Partnerský program/);
+  });
+
+  it("sends nothing when the decision did not go through", async () => {
+    const { controller, sendPlatformEmail } = setup([{ contact_email: "a@b.cz", languages: [] }], false);
+    await expect(controller.review(req(Date.now()), ID, dto)).rejects.toThrow("listing_changed");
+    expect(sendPlatformEmail).not.toHaveBeenCalled();
+  });
+
+  it("review mails: language pick, note appended, no em dashes", () => {
+    expect(reviewMailLanguage(["de", "EN"])).toBe("en");
+    expect(reviewMailLanguage(null)).toBe("cs");
+    for (const lang of ["cs", "sk", "en"] as const)
+      for (const subject of ["listing", "partner"] as const)
+        for (const status of ["approved", "rejected"] as const) {
+          const mail = reviewMail(lang, subject, status, "  why  ", "https://billanta.com");
+          expect(mail.body).toContain(`https://billanta.com/${lang}/settings/accountant-profile`);
+          expect(mail.body.endsWith("\n\nwhy")).toBe(true);
+          expect(`${mail.title}${mail.body}`).not.toContain("\u2014");
+        }
   });
 });
