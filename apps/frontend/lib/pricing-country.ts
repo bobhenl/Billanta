@@ -9,7 +9,7 @@
  * gains a return summary or an e-invoice format shows it here by itself.
  */
 import type { Plan, PlanCurrency, PlanKey, PackKey, RecurringAddonKey } from './plans';
-import { PROPOSED_PLAN_PRICES, pricingCurrencies, type ExtraPlanCurrency } from './plan-currencies';
+import { EUR_HIGH_TIER_PRICES, PROPOSED_PLAN_PRICES, pricingCurrencies, type EurPriceTier, type ExtraPlanCurrency } from './plan-currencies';
 
 export type PricingCurrency = PlanCurrency | ExtraPlanCurrency;
 
@@ -18,6 +18,8 @@ export type PricingCaps = {
   legacy: boolean;
   /** The company's home currency (CZK, EUR, GBP…). */
   home: string;
+  /** The euro price list the company is charged from: the richer euro countries pay more (PLAN_EUR_HIGH_TIER). */
+  eurTier: EurPriceTier;
   /** Paid plans can be bought from there today (platformVatTreatment: CZ / SK by IČO, the rest of the EU by VIES, GB, AU, NZ, CA, US, SG, HK by a business number). */
   paidOnSale: boolean;
   /** The UBL e-invoice download every pack company gets (CZ / SK say ISDOC instead). */
@@ -64,10 +66,14 @@ export function currencyOptions(home: string, flag?: string): PricingCurrency[] 
 /** Packs and add-ons are priced in koruna and euro only; any other plan currency shows them in euro. */
 export const addonCurrencyFor = (currency: PricingCurrency): PlanCurrency => (currency === 'CZK' ? 'CZK' : 'EUR');
 
-/** Per-month price of a plan in any chargeable currency; Free is free everywhere. */
-export function planPrice(plan: Plan, currency: PricingCurrency): { monthly: number; yearly: number } {
-  if (currency === 'CZK' || currency === 'EUR') return plan.price[currency];
+/**
+ * Per-month price of a plan in any chargeable currency, euro from the
+ * company's own list (PricingCaps.eurTier); Free is free everywhere.
+ */
+export function planPrice(plan: Plan, currency: PricingCurrency, eurTier: EurPriceTier = 'base'): { monthly: number; yearly: number } {
   if (plan.key === 'free') return { monthly: 0, yearly: 0 };
+  if (currency === 'EUR' && eurTier === 'high') return EUR_HIGH_TIER_PRICES[plan.key];
+  if (currency === 'CZK' || currency === 'EUR') return plan.price[currency];
   return PROPOSED_PLAN_PRICES[plan.key][currency];
 }
 

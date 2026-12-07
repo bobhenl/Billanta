@@ -1,4 +1,5 @@
 import { countryFeatures, countryPack, homeCurrencyForCountry, isLegacyCountry, packReturnSummary, platformVatTreatment } from '@faktur/cz-compliance';
+import { eurPriceTier } from './plan-currencies';
 import type { PricingCaps } from './pricing-country';
 
 /**
@@ -15,6 +16,8 @@ export function pricingCaps(country: string): PricingCaps {
   return {
     legacy,
     home: homeCurrencyForCountry(code),
+    // Run time, the same variable the backend's checkout reads, so the page and the charge switch together.
+    eurTier: eurPriceTier(code, process.env.PLAN_EUR_HIGH_TIER),
     // The same list businessBuyerGap (apps/backend/src/billing/business-buyer.ts) sells to:
     // CZ / SK by IČO, the rest of the EU by VIES, GB, AU, NZ, CA, US, SG, HK, CH, LI and JP by a valid
     // business number. The page has no province, so Canada stays on sale; a company in Québec is

@@ -43,6 +43,8 @@ export interface SubscriptionInfo {
   currency: string | null;
   periodEnd: string | null;
   cancelAt: string | null;
+  /** Per-month card price of the running plan on the list it was sold at (minor units). In status only; missing from an older backend. */
+  planPrices?: { monthly: number; yearly: number } | null;
 }
 
 async function changeSubscription(path: string, body: unknown = {}) {

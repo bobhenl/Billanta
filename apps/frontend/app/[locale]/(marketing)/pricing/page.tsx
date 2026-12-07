@@ -154,7 +154,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
         ...PLANS.map((plan) => ({
           '@type': 'Offer',
           name: copy[plan.key]?.name ?? plan.key,
-          price: String(planPrice(plan, currency).yearly),
+          price: String(planPrice(plan, currency, defaultCaps.eurTier).yearly),
           priceCurrency: currency,
           url: `${SITE_URL}/${locale}/pricing`
         })),

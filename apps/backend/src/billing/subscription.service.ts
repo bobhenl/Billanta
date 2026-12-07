@@ -17,7 +17,19 @@ import { assertBusinessBuyer, businessBuyerStatus, type BuyerEvidence } from "./
 import { checkoutNoticeParams, invoiceLang, recordBuyerCheck, syncStripeCustomer } from "./buyer-evidence";
 import { platformBillingEntity, proformaAmounts, proformaIdentifiers, proformaSpayd, type ProformaMonths } from "./bank-transfer";
 import { planSummary } from "./plan-access";
-import { cardPeriodPriceMinor, cardCurrencyOf, cardPricesMinor, isExtraPlanCurrency, offeredCardCurrency, type CardCurrency } from "./plan-currencies";
+import {
+  EUR_HIGH_TIER_COUNTRIES,
+  cardCurrencyOf,
+  cardPeriodPriceMinor,
+  cardPlanPriceMinor,
+  cardPricesMinor,
+  eurPriceTierFor,
+  isExtraPlanCurrency,
+  offeredCheckoutCurrency,
+  subscriptionEurTier,
+  type CardCurrency,
+  type EurPriceTier,
+} from "./plan-currencies";
 import {
   BANK_TRANSFER_SURCHARGE_PERCENT,
   CARD_TRIAL_DAYS,
@@ -93,22 +105,29 @@ export class SubscriptionService {
     const t = await this.tenant(db, tenantId);
     const payee = platformBillingEntity();
     const plan = planSummary(t, new Date());
+    const live = plan.source === "subscription";
+    const subPlan = t.subscriptionPlan;
     return {
       plan,
       subscriptionInterval: t.subscriptionInterval,
       // Only while it is the company's live plan; a canceled one has nothing to manage.
-      subscription:
-        plan.source === "subscription"
-          ? {
-              interval: t.subscriptionInterval,
-              currency: t.subscriptionCurrency,
-              periodEnd: t.subscriptionPeriodEnd?.toISOString() ?? null,
-              cancelAt: t.subscriptionCancelAt?.toISOString() ?? null,
-            }
-          : null,
+      subscription: live
+        ? {
+            interval: t.subscriptionInterval,
+            currency: t.subscriptionCurrency,
+            periodEnd: t.subscriptionPeriodEnd?.toISOString() ?? null,
+            cancelAt: t.subscriptionCancelAt?.toISOString() ?? null,
+            // What the interval switch would charge per month: the list the subscription was sold at, not today's.
+            planPrices:
+              isPaidPlan(subPlan) && t.subscriptionCurrency
+                ? cardPlanPriceMinor(subPlan, t.subscriptionCurrency, await this.runningEurTier(t))
+                : null,
+          }
+        : null,
       hasStripeCustomer: Boolean(t.stripeCustomerId),
-      // Card subscription prices (the headline) and the dearer bank-transfer ones.
-      prices: cardPricesMinor(),
+      // Card subscription prices (the headline) and the dearer bank-transfer ones,
+      // on the euro list of the company's country.
+      prices: cardPricesMinor(process.env, eurPriceTierFor(t.country)),
       transferPrices: transferPricesMinor(),
       transferSurchargePercent: BANK_TRANSFER_SURCHARGE_PERCENT,
       card: { enabled: this.stripeConfigured },
@@ -149,9 +168,11 @@ export class SubscriptionService {
     input: { plan: PaidPlan; interval: BillingInterval; currency: CardCurrency; locale?: string },
   ): Promise<{ url: string }> {
     if (!this.stripeConfigured) throw new ServiceUnavailableException("billing_not_configured");
-    // PLN, HUF and the rest stay unpriced until PLAN_EXTRA_CURRENCIES=1.
-    if (!offeredCardCurrency(input.currency)) throw new BadRequestException("currency_not_offered");
     const t = await this.tenant(db, tenantId);
+    // PLN, HUF and the rest stay unpriced until PLAN_EXTRA_CURRENCIES=1; the higher euro list buys in euro only.
+    if (!offeredCheckoutCurrency(input.currency, t.country)) throw new BadRequestException("currency_not_offered");
+    // From the company's own country, never from the request.
+    const tier = input.currency === "EUR" ? eurPriceTierFor(t.country) : "base";
     const current = planSummary(t, new Date());
     // A second subscription would bill twice; changes go through the portal.
     if (current.source === "subscription") throw new ConflictException("already_subscribed");
@@ -159,7 +180,8 @@ export class SubscriptionService {
     const customer = await this.billingCustomer(db, t, email, evidence, input.locale);
 
     const pmc = this.config.get<string>("STRIPE_PAYMENT_METHOD_CONFIGURATION");
-    const metadata = { tenantId, plan: input.plan, interval: input.interval };
+    // priceTier stays on the subscription, so an interval switch keeps the list it was sold at.
+    const metadata = { tenantId, plan: input.plan, interval: input.interval, ...(tier === "high" ? { priceTier: tier } : {}) };
     const locale = input.locale === "cs" || input.locale === "sk" || input.locale === "en" ? input.locale : "auto";
     const session = await this.stripe.checkout.sessions.create({
       mode: "subscription",
@@ -171,7 +193,7 @@ export class SubscriptionService {
           quantity: 1,
           price_data: {
             currency: input.currency.toLowerCase(),
-            unit_amount: cardPeriodPriceMinor(input.plan, input.currency, input.interval),
+            unit_amount: cardPeriodPriceMinor(input.plan, input.currency, input.interval, tier),
             recurring: { interval: input.interval },
             product_data: { name: PRODUCT_NAMES[input.plan] },
           },
@@ -234,6 +256,19 @@ export class SubscriptionService {
       !t.classroomClassId &&
       Boolean(t.ico);
     return { available, withheld: Boolean(t.trialWithheldAt), totalDays: CARD_TRIAL_DAYS };
+  }
+
+  /**
+   * The euro list a running subscription was sold at. Only a EUR one of a
+   * company in a higher-tier country can be on the higher list, so only that
+   * one costs a Stripe read; when Stripe does not answer, the base list.
+   */
+  private async runningEurTier(t: typeof schema.tenants.$inferSelect): Promise<EurPriceTier> {
+    const country = (t.country ?? "").toUpperCase();
+    if (t.subscriptionCurrency !== "EUR" || !(EUR_HIGH_TIER_COUNTRIES as readonly string[]).includes(country)) return "base";
+    if (!this.stripeConfigured || !t.stripeSubscriptionId) return "base";
+    const sub = await this.stripe.subscriptions.retrieve(t.stripeSubscriptionId).catch(() => null);
+    return subscriptionEurTier(sub?.metadata);
   }
 
   /**
@@ -403,7 +438,7 @@ export class SubscriptionService {
           price_data: {
             currency: item.price.currency,
             product: productOf(item),
-            unit_amount: cardPeriodPriceMinor(plan, currency, interval),
+            unit_amount: cardPeriodPriceMinor(plan, currency, interval, subscriptionEurTier(sub.metadata)),
             recurring: { interval },
           },
         },

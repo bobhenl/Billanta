@@ -15,6 +15,7 @@ CZ and SK behave exactly as before. Every change below branches on
 | `EXTRA_COUNTRIES` | backend and frontend (runtime) | Pack countries a company can really pick: `DE,PL` or `all`. Empty by default, so production offers CZ and SK only. |
 | `COMING_SOON_COUNTRIES` | frontend (runtime) | Packs listed on the welcome screen as "coming soon", not selectable. |
 | `PLAN_EXTRA_CURRENCIES` / `NEXT_PUBLIC_PLAN_EXTRA_CURRENCIES` | backend / frontend build | Shows the proposed prices in more currencies. Off. See "Prices" below. |
+| `PLAN_EUR_HIGH_TIER` | backend and frontend (runtime) | The higher euro list for DE, AT, NL, BE, LU, IE, FI and FR. Off. See "Prices" below. |
 
 Both apps must get the same `EXTRA_COUNTRIES`. The backend refuses any other
 country with `country_not_supported` (`tenants/country-change.ts`).
@@ -597,3 +598,27 @@ rewards convert it through EUR at the reference rate. Before flipping it:
   currency cannot add card add-ons (the backend refuses, the panel hides the
   button) until add-on prices exist in that currency;
 - bank transfer (proformas) stays CZK only.
+
+### Higher euro list
+
+Germany, Austria, the Netherlands, Belgium, Luxembourg, Ireland, Finland and
+France pay more in euro than Slovakia and the rest of the euro area: Start
+7.49 / 5.99 €, Plus 13.99 / 11.49 €, Business 27.99 / 22.99 € (monthly /
+yearly per month), against 5.99 / 4.99, 11.99 / 9.99 and 23.99 / 19.99 €.
+The list and the prices are `EUR_HIGH_TIER_*` in
+`apps/backend/src/billing/plan-currencies.ts`, mirrored in
+`apps/frontend/lib/plan-currencies.ts` (a spec keeps them equal).
+
+It has its own flag, `PLAN_EUR_HIGH_TIER=1`, read at run time by both apps
+from the shared `.env`, so it is flipped without a rebuild and apart from
+`PLAN_EXTRA_CURRENCIES`. With it on:
+
+- Checkout takes the list from the company's stored country, never from the
+  request, bills it as inline `price_data` and writes `priceTier: high` on
+  the subscription's metadata;
+- such a company can check out in euro only (`currency_not_offered`
+  otherwise), so it cannot step around the list by paying in CZK or PLN, and
+  the billing panel shows it the euro prices alone;
+- the monthly/yearly switch prices from the subscription's own `priceTier`,
+  so a subscription sold before (no `priceTier`) keeps the base price;
+- add-ons and packs keep their one euro price everywhere.
