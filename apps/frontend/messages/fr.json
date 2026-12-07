@@ -88,12 +88,13 @@
       },
       "send": {
         "step": "Envoyez",
-        "sent": "Envoyée avec un QR code de paiement"
+        "sent": "Envoyée avec un QR code de paiement",
+        "sentLink": "Envoyée avec le lien vers la facture"
       },
       "paid": {
         "step": "Soyez payé",
         "title": "Paiement reçu",
-        "matched": "Rapproché de la facture 2026-0004"
+        "matched": "Rapproché de la facture {number}"
       }
     },
     "features": {
@@ -116,19 +117,28 @@
       },
       "qr": {
         "title": "Un QR code de paiement sur vos factures",
-        "description": "QR Platba pour les comptes tchèques, PAY by square pour les slovaques et le code EPC pour les comptes en euros avec IBAN : votre client scanne et paie."
+        "cz": "Chaque facture porte un code QR Platba. Votre client le scanne dans son appli bancaire et paie.",
+        "sk": "Chaque facture porte un code PAY by square. Votre client le scanne dans son appli bancaire et paie.",
+        "epc": "Les factures en euros portent le QR code EPC pour un virement SEPA. Votre client le scanne dans son appli bancaire et paie.",
+        "swiss": "Chaque facture est accompagnée de la section paiement de la QR-facture suisse, que la banque de votre client sait lire."
       },
       "bankSync": {
         "title": "Paiements bancaires et PayPal rapprochés automatiquement",
-        "description": "Connectez Fio, une autre banque via PSD2 ou PayPal : Billanta récupère les paiements reçus et marque les factures comme payées, frais PayPal compris."
+        "fio": "Connectez Fio, une autre banque via PSD2 ou PayPal : les factures payées sont marquées toutes seules.",
+        "psd2": "Connectez votre banque via PSD2, PayPal ou Stripe : les factures payées sont marquées toutes seules.",
+        "other": "Connectez PayPal ou Stripe, ou importez un relevé de votre banque : les factures payées sont marquées toutes seules."
       },
       "reminders": {
         "title": "Relances des factures en retard",
-        "description": "Billanta surveille les factures impayées et envoie au client une relance avec le lien vers la facture et le paiement par QR code."
+        "description": "Billanta surveille les factures impayées et envoie au client une relance avec le lien vers la facture et le paiement par QR code.",
+        "descriptionLink": "Billanta surveille les factures impayées et envoie au client une relance avec le lien vers la facture."
       },
       "vat": {
         "title": "Déclaration de TVA à partir de vos factures",
-        "description": "Les entreprises tchèques et slovaques reçoivent la déclaration de TVA et le relevé de contrôle en XML, prêts à déposer. Au Royaume-Uni, en Irlande, en Australie, en Nouvelle-Zélande, au Canada et à Singapour, vous voyez le montant de chaque case de votre déclaration."
+        "cz": "La déclaration de TVA tchèque, le relevé de contrôle et l’état récapitulatif en XML, prêts à téléverser sur le portail EPO.",
+        "sk": "La déclaration de TVA slovaque, le relevé de contrôle et l’état récapitulatif en XML, prêts à téléverser sur eDane.",
+        "titlePack": "Les chiffres de votre déclaration à partir de vos factures",
+        "pack": "Pour chaque période, vous voyez le montant de chaque case de votre déclaration ({form})."
       },
       "expenses": {
         "title": "Justificatifs depuis une photo",
@@ -310,6 +320,10 @@
     "notFound": {
       "title": "Cette page n'existe pas",
       "body": "Le lien est peut-être ancien ou l'adresse contient une faute. Essayez plutôt :"
+    },
+    "countryPicker": {
+      "label": "Votre pays",
+      "hint": "Les exemples, fonctions et prix du site suivent le pays depuis lequel vous facturez."
     }
   },
   "dashboard": {
@@ -5500,6 +5514,10 @@
         "googleAnalytics": {
           "purpose": "Google Analytics : statistiques de fréquentation (distingue les visiteurs qui reviennent et maintient la session). Sans fonctions publicitaires ni identifiant utilisateur. Uniquement avec consentement.",
           "duration": "13 mois"
+        },
+        "country": {
+          "purpose": "Le pays choisi dans l’en-tête du site, pour que les exemples, fonctions et prix lui correspondent. Seulement si vous en choisissez un.",
+          "duration": "1 an"
         }
       },
       "functionalNote": "Les cookies fonctionnels ne sont créés que lorsque vous utilisez un lien qui en a besoin (une invitation, un code promo, le passage depuis une autre application) ou un choix dans l’application, et ne servent qu’à ce que vous vouliez faire avec ce lien ou ce choix. C’est pourquoi nous ne demandons pas de consentement pour eux. Nous ne les partageons avec personne.",

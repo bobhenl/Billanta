@@ -9,6 +9,7 @@ import {
   ServiceUnavailableException,
 } from "@nestjs/common";
 import { randomBytes } from "node:crypto";
+import { PSD2_COUNTRIES } from "@faktur/cz-compliance";
 import { and, asc, eq, inArray, isNull, lt, sql } from "drizzle-orm";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import * as schema from "../../drizzle/schema";
@@ -61,15 +62,8 @@ const PSD2_MAX_CONSENT_MS = 180 * DAY_MS;
 const PAYPAL_MANUAL_INTERVAL_MS = 60_000;
 const PSD2_BACKFILL_INTERVAL_MS = 60_000;
 const STRIPE_MANUAL_INTERVAL_MS = 60_000;
-/**
- * The EEA countries Enable Banking covers, home markets first. Neobanks are
- * listed under their licence country: Revolut under LT (and most others),
- * Wise under BE. A country with no banks simply returns an empty list.
- */
-export const PSD2_COUNTRIES = [
-  "CZ", "SK", "AT", "DE", "PL", "HU", "LT", "BE", "BG", "CY", "DK", "EE", "ES", "FI", "FR", "GR", "HR", "IE", "IS",
-  "IT", "LI", "LU", "LV", "MT", "NL", "NO", "PT", "RO", "SE", "SI",
-];
+// The PSD2 country list lives in cz-compliance, so the public pages promise bank sync for the same countries.
+export { PSD2_COUNTRIES };
 /** The bank list per country barely changes: one fetch a day serves every tenant. */
 const BANK_LIST_TTL_MS = DAY_MS;
 const bankListCache = new Map<string, { at: number; banks: Promise<Aspsp[]> }>();

@@ -88,12 +88,13 @@
       },
       "send": {
         "step": "Trimiteți",
-        "sent": "Trimisă cu cod QR de plată"
+        "sent": "Trimisă cu cod QR de plată",
+        "sentLink": "Trimisă cu linkul facturii"
       },
       "paid": {
         "step": "Încasați",
         "title": "Plată primită",
-        "matched": "Potrivită cu factura 2026-0004"
+        "matched": "Potrivită cu factura {number}"
       }
     },
     "features": {
@@ -116,19 +117,28 @@
       },
       "qr": {
         "title": "Un cod QR de plată pe facturi",
-        "description": "QR Platba pentru conturi cehe, PAY by square pentru cele slovace și codul EPC pentru conturi în euro cu IBAN: clientul scanează și plătește."
+        "cz": "Fiecare factură are un cod QR Platba. Clientul îl scanează în aplicația băncii și plătește.",
+        "sk": "Fiecare factură are un cod PAY by square. Clientul îl scanează în aplicația băncii și plătește.",
+        "epc": "Facturile în euro au codul QR EPC pentru un transfer SEPA. Clientul îl scanează în aplicația băncii și plătește.",
+        "swiss": "Fiecare factură vine cu partea de plată a facturii QR elvețiene (QR-bill), pe care banca clientului o citește."
       },
       "bankSync": {
         "title": "Plățile din bancă și PayPal se asociază singure",
-        "description": "Conectați Fio, altă bancă prin PSD2 sau PayPal, iar Billanta descarcă plățile primite și marchează facturile ca plătite, inclusiv cu comisionul PayPal."
+        "fio": "Conectați Fio, altă bancă prin PSD2 sau PayPal – facturile plătite se marchează singure.",
+        "psd2": "Conectați-vă banca prin PSD2, PayPal sau Stripe – facturile plătite se marchează singure.",
+        "other": "Conectați PayPal sau Stripe ori încărcați un extras de la banca dvs. – facturile plătite se marchează singure."
       },
       "reminders": {
         "title": "Remindere pentru restanțe",
-        "description": "Billanta urmărește facturile neîncasate și trimite clientului un reminder cu linkul facturii și plata QR."
+        "description": "Billanta urmărește facturile neîncasate și trimite clientului un reminder cu linkul facturii și plata QR.",
+        "descriptionLink": "Billanta urmărește facturile neîncasate și trimite clientului un reminder cu linkul facturii."
       },
       "vat": {
         "title": "Decontul de TVA din facturile dvs.",
-        "description": "Firmele cehe și slovace primesc decontul de TVA și declarația de control în XML, gata de depus. În Regatul Unit, Irlanda, Australia, Noua Zeelandă, Canada și Singapore vedeți suma pentru fiecare căsuță a declarației."
+        "cz": "Decontul de TVA ceh, declarația de control și declarația recapitulativă în XML, gata de încărcat pe portalul EPO.",
+        "sk": "Decontul de TVA slovac, declarația de control și declarația recapitulativă în XML, gata de încărcat în eDane.",
+        "titlePack": "Cifrele pentru declarația fiscală din facturile dvs.",
+        "pack": "Pentru fiecare perioadă vedeți suma pentru fiecare căsuță a declarației ({form})."
       },
       "expenses": {
         "title": "Bonuri dintr-o fotografie",
@@ -310,6 +320,10 @@
     "notFound": {
       "title": "Această pagină nu există",
       "body": "Linkul poate fi vechi sau adresa are o greșeală. Încercați de aici:"
+    },
+    "countryPicker": {
+      "label": "Țara dvs.",
+      "hint": "Exemplele, funcțiile și prețurile de pe site urmează țara din care facturați."
     }
   },
   "dashboard": {
@@ -5500,6 +5514,10 @@
         "googleAnalytics": {
           "purpose": "Google Analytics: statistici de trafic (recunoaște vizitatorii care revin și păstrează sesiunea). Fără funcții de publicitate și fără ID de utilizator. Doar cu consimțământ.",
           "duration": "13 luni"
+        },
+        "country": {
+          "purpose": "Țara aleasă în antetul site-ului, ca exemplele, funcțiile și prețurile să i se potrivească. Doar dacă alegeți una.",
+          "duration": "1 an"
         }
       },
       "functionalNote": "Cookie-urile funcționale se creează doar când folosiți un link care are nevoie de ele (o invitație, un cod promoțional, trecerea de la altă aplicație) sau o alegere în aplicație și servesc doar scopului pe care l-ați urmărit cu acel link sau acea alegere. De aceea nu cerem consimțământ pentru ele. Nu le partajăm cu nimeni.",

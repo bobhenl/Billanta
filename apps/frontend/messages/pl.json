@@ -88,12 +88,13 @@
       },
       "send": {
         "step": "Wyślij",
-        "sent": "Wysłano z kodem QR do płatności"
+        "sent": "Wysłano z kodem QR do płatności",
+        "sentLink": "Wysłano z linkiem do faktury"
       },
       "paid": {
         "step": "Odbierz zapłatę",
         "title": "Płatność przychodząca",
-        "matched": "Sparowano z fakturą 2026-0004"
+        "matched": "Sparowano z fakturą {number}"
       }
     },
     "features": {
@@ -116,19 +117,28 @@
       },
       "qr": {
         "title": "Kod QR do płatności na fakturach",
-        "description": "QR Platba dla kont czeskich, PAY by square dla słowackich i kod EPC dla kont w euro z IBAN: klient skanuje i płaci."
+        "cz": "Każda faktura ma kod QR Platba. Klient skanuje go w aplikacji bankowej i płaci.",
+        "sk": "Każda faktura ma kod PAY by square. Klient skanuje go w aplikacji bankowej i płaci.",
+        "epc": "Faktury w euro mają kod QR EPC do przelewu SEPA. Klient skanuje go w aplikacji bankowej i płaci.",
+        "swiss": "Do każdej faktury dołączona jest część płatnicza szwajcarskiego QR-bill, którą odczyta bank klienta."
       },
       "bankSync": {
         "title": "Płatności z banku i PayPala parują się same",
-        "description": "Połącz Fio, inny bank przez PSD2 lub PayPal, a Billanta pobierze przychodzące płatności i oznaczy faktury jako opłacone, łącznie z prowizją PayPala."
+        "fio": "Połącz Fio, inny bank przez PSD2 lub PayPal – opłacone faktury oznaczą się same.",
+        "psd2": "Połącz swój bank przez PSD2, PayPal lub Stripe – opłacone faktury oznaczą się same.",
+        "other": "Połącz PayPal lub Stripe albo wgraj wyciąg ze swojego banku – opłacone faktury oznaczą się same."
       },
       "reminders": {
         "title": "Przypomnienia o zaległościach",
-        "description": "Billanta pilnuje nieopłaconych faktur i wysyła klientowi przypomnienie z linkiem do faktury i płatnością QR."
+        "description": "Billanta pilnuje nieopłaconych faktur i wysyła klientowi przypomnienie z linkiem do faktury i płatnością QR.",
+        "descriptionLink": "Billanta pilnuje nieopłaconych faktur i wysyła klientowi przypomnienie z linkiem do faktury."
       },
       "vat": {
         "title": "Deklaracja VAT z Twoich faktur",
-        "description": "Czeskie i słowackie firmy dostają deklarację VAT i raport kontrolny w XML, gotowe do złożenia. W Wielkiej Brytanii, Irlandii, Australii, Nowej Zelandii, Kanadzie i Singapurze widzisz kwotę do każdego pola deklaracji."
+        "cz": "Czeska deklaracja VAT, raport kontrolny i informacja podsumowująca w XML, gotowe do wgrania na portal EPO.",
+        "sk": "Słowacka deklaracja VAT, raport kontrolny i informacja podsumowująca w XML, gotowe do wgrania w eDane.",
+        "titlePack": "Dane do deklaracji podatkowej z Twoich faktur",
+        "pack": "Za każdy okres widzisz kwotę do każdego pola deklaracji ({form})."
       },
       "expenses": {
         "title": "Paragony ze zdjęcia",
@@ -310,6 +320,10 @@
     "notFound": {
       "title": "Tej strony tu nie ma",
       "body": "Link może być nieaktualny albo w adresie jest literówka. Spróbuj stąd:"
+    },
+    "countryPicker": {
+      "label": "Twój kraj",
+      "hint": "Przykłady, funkcje i ceny na stronie dopasowują się do kraju, z którego wystawiasz faktury."
     }
   },
   "dashboard": {
@@ -5500,6 +5514,10 @@
         "googleAnalytics": {
           "purpose": "Google Analytics: statystyki odwiedzin (rozpoznaje powracających odwiedzających i utrzymuje sesję). Bez funkcji reklamowych i bez identyfikatora użytkownika. Tylko za zgodą.",
           "duration": "13 miesięcy"
+        },
+        "country": {
+          "purpose": "Kraj wybrany w nagłówku strony, aby przykłady, funkcje i ceny do niego pasowały. Tylko gdy go wybierzesz.",
+          "duration": "1 rok"
         }
       },
       "functionalNote": "Funkcjonalne pliki cookie powstają tylko wtedy, gdy użyjesz linku, który ich wymaga (zaproszenie, kod promocyjny, przeniesienie z innej aplikacji), lub dokonasz wyboru w aplikacji, i służą tylko temu, o co Ci chodziło przy tym linku lub wyborze. Dlatego nie prosimy o zgodę na nie. Nie udostępniamy ich nikomu.",

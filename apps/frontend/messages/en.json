@@ -88,12 +88,13 @@
       },
       "send": {
         "step": "Send",
-        "sent": "Sent with a QR payment code"
+        "sent": "Sent with a QR payment code",
+        "sentLink": "Sent with a link to the invoice"
       },
       "paid": {
         "step": "Get paid",
         "title": "Incoming payment",
-        "matched": "Matched to invoice 2026-0004"
+        "matched": "Matched to invoice {number}"
       }
     },
     "features": {
@@ -116,19 +117,28 @@
       },
       "qr": {
         "title": "A payment QR code on your invoices",
-        "description": "QR Platba for Czech accounts, PAY by square for Slovak ones and the EPC code for euro IBAN accounts: your customer just scans and pays."
+        "cz": "Every invoice carries a QR Platba code. Your customer scans it in their banking app and pays.",
+        "sk": "Every invoice carries a PAY by square code. Your customer scans it in their banking app and pays.",
+        "epc": "Euro invoices carry the EPC QR code for a SEPA transfer. Your customer scans it in their banking app and pays.",
+        "swiss": "Every invoice comes with the payment part of a Swiss QR-bill, which your customer's bank reads."
       },
       "bankSync": {
         "title": "Bank and PayPal payments match themselves",
-        "description": "Fio, another bank over PSD2 or PayPal – paid invoices are marked on their own."
+        "fio": "Fio, another bank over PSD2 or PayPal – paid invoices are marked on their own.",
+        "psd2": "Connect your bank over PSD2, PayPal or Stripe – paid invoices are marked on their own.",
+        "other": "Connect PayPal or Stripe, or upload a statement from your bank – paid invoices are marked on their own."
       },
       "reminders": {
         "title": "Overdue reminders",
-        "description": "Once an invoice is overdue, the customer gets a reminder with the invoice link and QR payment."
+        "description": "Once an invoice is overdue, the customer gets a reminder with the invoice link and QR payment.",
+        "descriptionLink": "Once an invoice is overdue, the customer gets a reminder with a link to the invoice."
       },
       "vat": {
-        "title": "VAT and GST returns from your invoices",
-        "description": "Czech and Slovak companies get the VAT return and control statement as XML, ready to file. In the UK, Ireland, Australia, New Zealand, Canada and Singapore you see the figure for each box of your return."
+        "title": "VAT returns from your invoices",
+        "cz": "The Czech VAT return, control statement and EC sales list as XML, ready to upload to the EPO portal.",
+        "sk": "The Slovak VAT return, control statement and EC sales list as XML, ready to upload to eDane.",
+        "titlePack": "Tax return figures from your invoices",
+        "pack": "For each period you see the amount for every box of your {form} return."
       },
       "expenses": {
         "title": "Receipts from a photo",
@@ -310,6 +320,10 @@
     "notFound": {
       "title": "This page isn't here",
       "body": "The link may be old, or the address has a typo. Try one of these instead:"
+    },
+    "countryPicker": {
+      "label": "Your country",
+      "hint": "Examples, features and prices on this site follow the country you invoice from."
     }
   },
   "dashboard": {
@@ -5500,6 +5514,10 @@
         "googleAnalytics": {
           "purpose": "Google Analytics: visit statistics (tells returning visitors apart and keeps the session). No advertising features, no user ID. Only with consent.",
           "duration": "13 months"
+        },
+        "country": {
+          "purpose": "The country you picked in the site header, so examples, features and prices match it. Only when you pick one.",
+          "duration": "1 year"
         }
       },
       "functionalNote": "Functional cookies are created only when you use a link that needs them (an invite, a promo code, moving from another app) or a choice in the app, and serve only what you meant by that link or choice. That is why we do not ask for consent for them. We do not share them with anyone.",
