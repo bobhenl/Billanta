@@ -25,7 +25,7 @@ import type { CompanyHit } from '@/lib/company-lookup';
 import { forgetGuestInvoices, nextGuestNumber, readGuestInvoices, rememberGuestInvoice, type GuestInvoiceBody } from '@/lib/guest-invoices';
 import { intlLocale } from '@/i18n/locales';
 import { readPublicCountry, writePublicCountry } from '@/lib/public-country';
-import { countryPack, defaultCountryFor, homeCurrencyForCountry, isLegacyCountry, localized, sampleTaxId, standardVatRate, taxIdFields, vatRatesOn } from '@faktur/cz-compliance';
+import { countryPack, defaultCountryFor, homeCurrencyForCountry, invoiceCurrencyOptions, isLegacyCountry, localized, sampleTaxId, standardVatRate, taxIdFields, vatRatesOn } from '@faktur/cz-compliance';
 import { useOpenCountries } from '@/lib/use-open-countries';
 
 /**
@@ -59,7 +59,6 @@ const STORAGE_KEY = 'billanta.guestInvoice.supplier';
 const PROFILE_KEY = 'billanta.guestInvoice.profile';
 const emptyParty: Party = { name: '', street: '', city: '', postalCode: '', ico: '', dic: '' };
 const emptySupplier: Supplier = { ...emptyParty, email: '', phone: '', bankAccountNumber: '', bankCode: '', iban: '', swift: '', localAccount: '', taxIds: {} };
-const CURRENCIES = ['CZK', 'EUR', 'USD', 'GBP', 'PLN', 'HUF', 'CHF', 'SEK', 'NOK', 'DKK', 'RON', 'BGN', 'UAH', 'CAD', 'AUD', 'JPY', 'CNY'];
 /**
  * The backend knows five methods. PayPal, Revolut and a set-off go out as
  * "other" with their own name printed on the PDF, like a tenant's custom
@@ -880,7 +879,7 @@ export function GuestInvoiceForm({ dictate = false }: { dictate?: boolean }) {
             <label className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
               {t('fields.currency')}
               <select className={`${inputClass} w-auto py-1.5`} value={currency} onChange={(e) => setCurrency(e.target.value)}>
-                {(CURRENCIES.includes(homeCurrencyForCountry(sellerCountry)) ? CURRENCIES : [homeCurrencyForCountry(sellerCountry), ...CURRENCIES]).map((c) => (
+                {invoiceCurrencyOptions(homeCurrencyForCountry(sellerCountry), locale, currency).map((c) => (
                   <option key={c}>{c}</option>
                 ))}
               </select>

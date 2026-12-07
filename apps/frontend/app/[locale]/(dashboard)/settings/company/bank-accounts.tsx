@@ -2,7 +2,8 @@
 
 import { useState, useTransition } from 'react';
 import { Landmark, Loader2, Pencil, Plus, Trash2 } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { currencyOptionLabel, invoiceCurrencyOptions } from '@faktur/cz-compliance';
 import { useRouter } from '@/i18n/navigation';
 import { Modal, buttonClass, inputClass } from '@/components/modal';
 import { InfoHint } from '@/components/info-hint';
@@ -13,16 +14,15 @@ import { deleteBankAccount, saveBankAccount } from '../actions';
 import { BankCodeOptions } from '@/components/bank-code-options';
 import { editAccount } from '@/lib/bank-account-input';
 
-const CURRENCIES = ['EUR', 'USD', 'GBP', 'CZK', 'PLN', 'CHF', 'HUF'];
-
 type Draft = { label: string; accountNumber: string; bankCode: string; iban: string; swift: string; currency: string };
 const EMPTY: Draft = { label: '', accountNumber: '', bankCode: '', iban: '', swift: '', currency: '' };
 
 /** Extra accounts besides the primary one – e.g. an EUR account used automatically on EUR invoices. */
 export function BankAccounts({ accounts, readOnly, homeCurrency }: { accounts: BankAccount[]; readOnly: boolean; homeCurrency: string }) {
   const t = useTranslations('settings.company.accounts');
-  // A pack company's own currency (SEK, AUD…) and a currency saved earlier must stay pickable.
-  const currencies = [...new Set([homeCurrency, ...CURRENCIES, ...accounts.map((a) => a.currency ?? '').filter(Boolean)])];
+  const locale = useLocale();
+  // The same list as the invoice form, so every invoice currency can get its own account; a code saved earlier stays pickable.
+  const currencies = [...new Set([...invoiceCurrencyOptions(homeCurrency, locale), ...accounts.map((a) => a.currency ?? '').filter(Boolean)])];
   const router = useRouter();
   const [editing, setEditing] = useState<{ id: string | null; draft: Draft } | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<BankAccount | null>(null);
@@ -183,7 +183,7 @@ export function BankAccounts({ accounts, readOnly, homeCurrency }: { accounts: B
               <option value="">{t('currencyNone')}</option>
               {currencies.map((c) => (
                 <option key={c} value={c}>
-                  {c}
+                  {currencyOptionLabel(c, locale)}
                 </option>
               ))}
             </select>
