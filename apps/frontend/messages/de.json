@@ -16869,9 +16869,15 @@
       "fixed": "Behoben"
     },
     "breadcrumb": "Brotkrümelnavigation",
-    "fallbackNote": "Diese Neuigkeit ist noch nicht in Ihre Sprache übersetzt und wird im Original angezeigt.",
-    "allEntries": "← Alle Neuigkeiten",
-    "feedbackCta": "Fehlt Ihnen etwas? <link>Schlagen Sie es vor oder stimmen Sie für andere Ideen.</link>"
+    "feedbackCta": "Fehlt Ihnen etwas? <link>Schlagen Sie es vor oder stimmen Sie für andere Ideen.</link>",
+    "quarter": "{quarter}. Quartal {year}",
+    "quarterTitle": "Neuigkeiten: {period}",
+    "quarterSeoTitle": "Billanta-Neuigkeiten im {period}",
+    "quarterLead": "Was wir in Billanta im {period} hinzugefügt, verbessert und behoben haben.",
+    "latestLink": "Neueste",
+    "archiveTitle": "Ältere Neuigkeiten",
+    "fallbackSome": "Einige Neuigkeiten sind noch nicht in Ihre Sprache übersetzt und erscheinen deshalb im Original.",
+    "entryLink": "Link zu dieser Neuigkeit"
   },
   "whatsNew": {
     "button": "Neuigkeiten",
@@ -17076,7 +17082,6 @@
   "countryLanding": {
     "metaTitle": "Rechnungen in {country}: {tax}, Währung und Pflichtangaben",
     "metaDescription": "Was eine Rechnung in {country} enthalten muss, die {tax}-Sätze, Unternehmensnummern und eine Musterrechnung in {currency}.",
-    "eyebrow": "Rechnungen nach Land",
     "title": "Rechnungen in {country}",
     "lead": "Die Rechnungsregeln in {country} im Überblick: Währung, {tax}-Sätze, die Nummern eines Unternehmens und was auf jeder Rechnung stehen muss. Unten eine Musterrechnung mit erfundenen Daten.",
     "glanceTitle": "Auf einen Blick",
@@ -17527,5 +17532,45 @@
         ]
       }
     }
+  },
+  "countryHub": {
+    "title": "Rechnungen nach Land",
+    "metaTitle": "Rechnungen nach Land: Steuer, Währung und Pflichtangaben",
+    "lead": "Die Rechnungsregeln für jedes Land, das Billanta unterstützt: die Steuer und ihre Sätze, die Währung, die Nummern eines Unternehmens und was auf jeder Rechnung stehen muss. Wählen Sie ein Land für die Details und eine Beispielrechnung.",
+    "note": "Steuersätze und Regeln ändern sich. Jede Länderseite nennt ihre Quellen.",
+    "region": {
+      "eu": "Europäische Union",
+      "europe": "Übriges Europa",
+      "americas": "Amerika",
+      "apac": "Asien und Pazifik",
+      "mena": "Naher Osten und Nordafrika"
+    },
+    "line": "{rates} · {currency}",
+    "breadcrumb": "Brotkrümelnavigation"
+  },
+  "usSalesTax": {
+    "title": "Sales Tax in den USA: wann Sie sich registrieren müssen",
+    "intro": "Die USA haben keine bundesweite Umsatzsteuer. Jeder Bundesstaat legt seine eigene Sales Tax fest, und Städte und Countys schlagen oft einen eigenen Satz auf. Sie erheben sie nur in Staaten, in denen Sie Nexus haben, also eine ausreichend starke Verbindung zum Staat.",
+    "nexus": "Seit dem Urteil des Supreme Court in South Dakota v. Wayfair (2018) kann auch ein Verkäufer ohne Büro oder Personal in einem Staat dort Nexus haben, sobald seine Umsätze in den Staat eine Schwelle überschreiten. Das nennt man Economic Nexus.",
+    "wayfairLink": "Zum Urteil",
+    "period": "Was als Umsatz zählt, ist je nach Staat verschieden (Brutto-, Einzelhandels- oder steuerpflichtige Umsätze), ebenso der Zeitraum, über den die Schwelle gemessen wird (Vorjahr oder laufendes Kalenderjahr oder die letzten 12 Monate). Die Tabelle zeigt den Zeitraum nicht, prüfen Sie ihn deshalb beim Staat. Eine überschrittene Schwelle ist ein Zeichen, genauer hinzusehen, keine endgültige Antwort.",
+    "tableTitle": "Schwellen für Economic Nexus nach Staat",
+    "stateCol": "Staat",
+    "salesCol": "Umsatz",
+    "countCol": "Transaktionen",
+    "notesCol": "Hinweise",
+    "count": "{n} Transaktionen",
+    "noCount": "Keine Mengenschwelle",
+    "bothNeeded": "Beide Schwellen müssen erreicht sein.",
+    "countDropped": "Ab {date} keine Transaktionsschwelle mehr.",
+    "localOnly": "Keine staatliche Sales Tax, nur lokale.",
+    "measures": "Gezählt wird:",
+    "noTaxTitle": "Staaten ohne staatliche Sales Tax",
+    "noTax": "{states} haben keine staatliche Sales Tax. Alaska hat aber lokale Sales Tax und steht deshalb in der Tabelle oben.",
+    "billantaTitle": "Was Billanta mit der US-Sales-Tax macht",
+    "billantaRate": "Den Sales-Tax-Satz tragen Sie selbst auf der Rechnung ein, und die Rechnung weist die Steuer in einer eigenen Zeile aus.",
+    "billantaSummary": "Unter Berichte finden Sie eine Übersicht der Sales Tax nach Steuersatz, so wie Sie ihn eingegeben haben, als Grundlage für Ihre Erklärung. Sie teilt die Steuer nicht nach Staaten auf, weil Billanta pro Rechnungsposition keinen Staat speichert.",
+    "billantaNot": "Billanta sagt Ihnen nicht, wo Sie Nexus haben, registriert Sie bei keinem Staat und meldet oder zahlt keine Sales Tax für Sie. Das bleibt bei Ihnen oder Ihrer Steuerberatung.",
+    "dataNote": "Die Schwellen stammen aus Übersichten von Anbietern von Steuersoftware, die wir untereinander abgeglichen haben, nicht von der Steuerbehörde jedes Staates. Zuletzt geprüft am {date}. Die Regeln ändern sich, prüfen Sie sie deshalb beim Staat, bevor Sie sich registrieren oder die Erhebung einstellen."
   }
 }

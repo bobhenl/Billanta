@@ -67,8 +67,12 @@ export class ChangelogService {
     return this.dbService.db;
   }
 
-  /** Published entries for a visitor in `locale`, one per series, newest first. */
-  async listPublic(locale: ChangelogLocale, limit = 300) {
+  /**
+   * Published entries for a visitor in `locale`, one per series, newest first.
+   * The public site reads the whole list: its quarter archives reach back to
+   * the first entry, so the default is far above what one page shows.
+   */
+  async listPublic(locale: ChangelogLocale, limit = 2000) {
     const chain = fallbackChain(locale);
     const rows = await this.db
       .select(publicColumns)

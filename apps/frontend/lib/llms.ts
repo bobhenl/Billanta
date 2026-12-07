@@ -214,7 +214,12 @@ export function buildLlmsTxt(): string {
     ...compareLines(),
     ...section(
       'Invoicing by country',
-      sortCountries(landingCountries(), 'en').map((c) => `- [Invoicing in ${countryName(c, 'en')}](${url('en', `/invoicing-in/${c.toLowerCase()}`)})`)
+      landingCountries().length
+        ? [
+            `- [All countries, by region](${url('en', '/invoicing-in')})`,
+            ...sortCountries(landingCountries(), 'en').map((c) => `- [Invoicing in ${countryName(c, 'en')}](${url('en', `/invoicing-in/${c.toLowerCase()}`)})`)
+          ]
+        : []
     ),
     ...section('More pages', morePages()),
     '',

@@ -16600,9 +16600,15 @@
       "fixed": "Corrigido"
     },
     "breadcrumb": "Navegação estrutural",
-    "fallbackNote": "Esta novidade ainda não está traduzida para o seu idioma, por isso mostramos o original.",
-    "allEntries": "← Todas as novidades",
-    "feedbackCta": "Falta-lhe alguma coisa? <link>Sugira ou vote nas ideias de outros.</link>"
+    "feedbackCta": "Falta-lhe alguma coisa? <link>Sugira ou vote nas ideias de outros.</link>",
+    "quarter": "{quarter}.º trimestre de {year}",
+    "quarterTitle": "Novidades: {period}",
+    "quarterSeoTitle": "Novidades da Billanta: {period}",
+    "quarterLead": "O que acrescentámos, melhorámos e corrigimos na Billanta no {period}.",
+    "latestLink": "Mais recentes",
+    "archiveTitle": "Novidades anteriores",
+    "fallbackSome": "Algumas novidades ainda não estão traduzidas para a sua língua, por isso aparecem no original.",
+    "entryLink": "Ligação para esta novidade"
   },
   "whatsNew": {
     "button": "Novidades",
@@ -16807,7 +16813,6 @@
   "countryLanding": {
     "metaTitle": "Faturar em {country}: {tax}, moeda e menções obrigatórias",
     "metaDescription": "O que uma fatura em {country} tem de incluir, as taxas de {tax}, os números de empresa e um modelo de fatura em {currency}.",
-    "eyebrow": "Faturação por país",
     "title": "Faturar em {country}",
     "lead": "Um resumo das regras de faturação em {country}: a moeda, as taxas de {tax}, os números que uma empresa usa e o que tem de constar em cada fatura. Abaixo, um modelo de fatura com dados fictícios.",
     "glanceTitle": "Em resumo",
@@ -17258,5 +17263,45 @@
         ]
       }
     }
+  },
+  "countryHub": {
+    "title": "Faturação por país",
+    "metaTitle": "Faturação por país: imposto, moeda e menções obrigatórias",
+    "lead": "As regras de faturação de cada país que a Billanta suporta: o imposto e as suas taxas, a moeda, os números que uma empresa usa e o que uma fatura tem de mostrar. Escolha um país para ver os detalhes e uma fatura de exemplo.",
+    "note": "As taxas e as regras mudam. Cada página de país indica as suas fontes.",
+    "region": {
+      "eu": "União Europeia",
+      "europe": "Resto da Europa",
+      "americas": "Américas",
+      "apac": "Ásia e Pacífico",
+      "mena": "Médio Oriente e Norte de África"
+    },
+    "line": "{rates} · {currency}",
+    "breadcrumb": "Navegação estrutural"
+  },
+  "usSalesTax": {
+    "title": "Sales tax nos EUA: quando tem de se registar",
+    "intro": "Os EUA não têm IVA federal. Cada estado fixa o seu próprio imposto sobre vendas (sales tax), e cidades e condados juntam muitas vezes a sua própria taxa. Só o cobra nos estados onde tem nexus, ou seja, uma ligação suficientemente forte ao estado.",
+    "nexus": "Desde a decisão do Supremo Tribunal em South Dakota v. Wayfair (2018), um vendedor sem escritório nem pessoal num estado pode ainda assim ter nexus lá, assim que as suas vendas para esse estado passam um limiar. Chama-se economic nexus.",
+    "wayfairLink": "Ler a decisão",
+    "period": "O que conta como vendas varia de estado para estado (vendas brutas, a retalho ou tributáveis), tal como o período em que o limiar é medido (o ano civil anterior ou o atual, ou os últimos 12 meses). A tabela não mostra o período, por isso confirme-o junto do estado. Encare um limiar ultrapassado como um sinal para verificar, não como uma resposta final.",
+    "tableTitle": "Limiares de economic nexus por estado",
+    "stateCol": "Estado",
+    "salesCol": "Vendas",
+    "countCol": "Transações",
+    "notesCol": "Notas",
+    "count": "{n} transações",
+    "noCount": "Sem limiar de número",
+    "bothNeeded": "Os dois limiares têm de ser atingidos.",
+    "countDropped": "Sem limiar de número de transações desde {date}.",
+    "localOnly": "Sem imposto estadual sobre vendas, só local.",
+    "measures": "Conta:",
+    "noTaxTitle": "Estados sem imposto estadual sobre vendas",
+    "noTax": "{states} não têm imposto estadual sobre vendas. O Alasca tem, no entanto, imposto local sobre vendas, por isso está na tabela acima.",
+    "billantaTitle": "O que a Billanta faz com a sales tax dos EUA",
+    "billantaRate": "É o utilizador que indica a taxa do imposto sobre vendas na fatura, e a fatura mostra o imposto numa linha à parte.",
+    "billantaSummary": "Em Relatórios tem um resumo do imposto sobre vendas por taxa, tal como a introduziu, para ajudar na declaração. Não o divide por estado, porque a Billanta não guarda um estado em cada linha da fatura.",
+    "billantaNot": "A Billanta não lhe diz onde tem nexus, não o regista em nenhum estado e não declara nem paga o imposto sobre vendas por si. Isso fica a seu cargo ou do seu contabilista.",
+    "dataNote": "Os limiares vêm de resumos de editores de software fiscal, comparados entre si, e não da autoridade tributária de cada estado. Última verificação: {date}. As regras mudam, por isso confirme-as junto do estado antes de se registar ou de deixar de cobrar."
   }
 }

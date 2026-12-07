@@ -79,7 +79,8 @@ export function WhatsNew() {
             {data?.entries.map((e) => (
               <Link
                 key={e.seriesKey}
-                href={`/changelog/${e.slug}`}
+                // The newest few are on the main page (lib/changelog-pages.ts); no page per entry any more.
+                href={`/changelog#${e.seriesKey}`}
                 onClick={() => setOpen(false)}
                 className={cn(
                   'block border-b border-border/60 px-3 py-2.5 transition-colors last:border-0 hover:bg-secondary/60',

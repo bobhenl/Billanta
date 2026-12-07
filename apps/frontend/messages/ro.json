@@ -16600,9 +16600,15 @@
       "fixed": "Reparație"
     },
     "breadcrumb": "Navigare",
-    "fallbackNote": "Această noutate nu e încă tradusă în limba ta, așa că o afișăm în original.",
-    "allEntries": "← Toate noutățile",
-    "feedbackCta": "Îți lipsește ceva? <link>Propune sau votează ideile altora.</link>"
+    "feedbackCta": "Îți lipsește ceva? <link>Propune sau votează ideile altora.</link>",
+    "quarter": "T{quarter} {year}",
+    "quarterTitle": "Noutăți: {period}",
+    "quarterSeoTitle": "Noutăți Billanta: {period}",
+    "quarterLead": "Ce am adăugat, îmbunătățit și reparat în Billanta în {period}.",
+    "latestLink": "Cele mai noi",
+    "archiveTitle": "Noutăți mai vechi",
+    "fallbackSome": "Unele noutăți nu sunt încă traduse în limba ta, așa că le afișăm în original.",
+    "entryLink": "Link către această noutate"
   },
   "whatsNew": {
     "button": "Noutăți",
@@ -16807,7 +16813,6 @@
   "countryLanding": {
     "metaTitle": "Facturare în {country}: {tax}, monedă și elemente obligatorii",
     "metaDescription": "Ce trebuie să conțină o factură în {country}, cotele de {tax}, codurile firmelor și un model de factură în {currency}.",
-    "eyebrow": "Facturare pe țări",
     "title": "Facturare în {country}",
     "lead": "Un rezumat al regulilor de facturare în {country}: moneda, cotele de {tax}, codurile pe care le folosește o firmă și ce trebuie să apară pe fiecare factură. Mai jos, un model de factură cu date inventate.",
     "glanceTitle": "Pe scurt",
@@ -17258,5 +17263,45 @@
         ]
       }
     }
+  },
+  "countryHub": {
+    "title": "Facturare pe țări",
+    "metaTitle": "Facturare pe țări: taxă, monedă și mențiuni obligatorii",
+    "lead": "Regulile de facturare pentru fiecare țară pe care o acceptă Billanta: taxa și cotele ei, moneda, codurile folosite de o firmă și ce trebuie să conțină o factură. Alege o țară pentru detalii și un model de factură.",
+    "note": "Cotele și regulile se schimbă. Fiecare pagină de țară își indică sursele.",
+    "region": {
+      "eu": "Uniunea Europeană",
+      "europe": "Restul Europei",
+      "americas": "America",
+      "apac": "Asia și Pacific",
+      "mena": "Orientul Mijlociu și Africa de Nord"
+    },
+    "line": "{rates} · {currency}",
+    "breadcrumb": "Navigare"
+  },
+  "usSalesTax": {
+    "title": "Taxa pe vânzări în SUA: când trebuie să te înregistrezi",
+    "intro": "SUA nu au TVA federal. Fiecare stat își stabilește propria taxă pe vânzări (sales tax), iar orașele și comitatele adaugă des propria cotă. O colectezi doar în statele în care ai nexus, adică o legătură destul de puternică cu statul.",
+    "nexus": "De la decizia Curții Supreme în cauza South Dakota v. Wayfair (2018), un vânzător fără birou sau angajați într-un stat poate avea totuși nexus acolo când vânzările lui în acel stat depășesc un prag. Aceasta se numește economic nexus.",
+    "wayfairLink": "Textul deciziei",
+    "period": "Ce se socotește drept vânzări diferă de la stat la stat (vânzări brute, cu amănuntul sau taxabile), la fel și perioada în care se măsoară pragul (anul calendaristic trecut sau curent ori ultimele 12 luni). Tabelul nu arată perioada, așa că verific-o la stat. Un prag depășit e un semn că e momentul să verifici, nu un răspuns final.",
+    "tableTitle": "Praguri de economic nexus pe state",
+    "stateCol": "Stat",
+    "salesCol": "Vânzări",
+    "countCol": "Tranzacții",
+    "notesCol": "Note",
+    "count": "{n} tranzacții",
+    "noCount": "Fără prag de număr",
+    "bothNeeded": "Trebuie atinse ambele praguri.",
+    "countDropped": "Fără prag de număr de tranzacții de la {date}.",
+    "localOnly": "Fără taxă pe vânzări la nivel de stat, doar locală.",
+    "measures": "Se socotește:",
+    "noTaxTitle": "State fără taxă pe vânzări la nivel de stat",
+    "noTax": "{states} nu au taxă pe vânzări la nivel de stat. Alaska are însă taxă locală pe vânzări, de aceea apare în tabelul de mai sus.",
+    "billantaTitle": "Ce face Billanta cu taxa pe vânzări din SUA",
+    "billantaRate": "Cota taxei pe vânzări o introduci tu pe factură, iar factura arată taxa pe un rând separat.",
+    "billantaSummary": "În Rapoarte ai un rezumat al taxei pe vânzări pe cote, așa cum le-ai introdus, ca ajutor pentru declarație. Nu împarte taxa pe state, pentru că Billanta nu salvează statul la fiecare rând de factură.",
+    "billantaNot": "Billanta nu îți spune unde ai nexus, nu te înregistrează în niciun stat și nu depune și nu plătește taxa pe vânzări în locul tău. Asta rămâne în grija ta sau a contabilului tău.",
+    "dataNote": "Pragurile provin din rezumate ale producătorilor de software fiscal, comparate între ele, nu de la autoritatea fiscală a fiecărui stat. Ultima verificare: {date}. Regulile se schimbă, așa că verifică-le la stat înainte să te înregistrezi sau să încetezi colectarea."
   }
 }

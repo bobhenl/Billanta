@@ -4,14 +4,17 @@ import { notFound } from 'next/navigation';
 import { ArrowRight, ExternalLink, X } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { countryDeadlineList, countryInvoiceSample, countryPack, localized, type CountryInvoiceSample, type CountryPack } from '@faktur/cz-compliance';
+import { Breadcrumbs } from '@/components/breadcrumbs';
 import { CountryMoreLinks } from '@/components/public-tools/country-more-links';
 import { CountryInvoiceDetails } from '@/components/public-tools/country-sample-invoice';
+import { UsSalesTaxSection } from '@/components/public-tools/us-sales-tax';
 import { Link } from '@/i18n/navigation';
 import { intlLocale } from '@/i18n/locales';
 import { landingPath } from '@/lib/country-links';
 import { demoEnabled } from '@/lib/demo';
 import { landingCountries } from '@/lib/open-countries';
 import { jsonLd, publicPageMetadata, webPageLd } from '@/lib/seo';
+import { SITE_NAME } from '@/lib/site';
 import { countryToolPath, toolCountries } from '@/lib/tool-countries';
 import { buttonClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
@@ -28,7 +31,10 @@ import { cn } from '@/lib/utils';
  * submission to an authority), so it never promises MTD, ELSTER and the like.
  * The payment section only claims the QR codes the PDF really prints
  * (EPC for euro invoices, the Swiss QR-bill; see invoice-pdf.service.ts).
- * No BreadcrumbList: Home > this page is two rungs.
+ * Breadcrumb Home > Invoicing by country > <country>: three rungs, so the
+ * row and its BreadcrumbList are both drawn (components/breadcrumbs.tsx),
+ * the middle rung labelled from the hub's own title key.
+ * The US page adds the sales-tax section (components/public-tools/us-sales-tax.tsx).
  */
 type Params = { locale: string; country: string };
 
@@ -84,6 +90,7 @@ export default async function InvoicingInCountry({ params }: { params: Promise<P
   setRequestLocale(locale);
   const t = await getTranslations('countryLanding');
   const ts = await getTranslations('countrySample');
+  const tHub = await getTranslations('countryHub');
   const today = isoToday();
   const sample = countryInvoiceSample(code, today, contentLang(locale));
   const pack = countryPack(code);
@@ -134,8 +141,16 @@ export default async function InvoicingInCountry({ params }: { params: Promise<P
   return (
     <div className="container max-w-4xl py-12 sm:py-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(webPageLd(locale, path, 'WebPage', title, t('lead', v)))} />
-      <p className="text-sm font-semibold text-primary">{t('eyebrow')}</p>
-      <h1 className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{title}</h1>
+      <Breadcrumbs
+        locale={locale}
+        label={tHub('breadcrumb')}
+        crumbs={[
+          [SITE_NAME, '/'],
+          [tHub('title'), '/invoicing-in'],
+          [v.country, path]
+        ]}
+      />
+      <h1 className="mt-6 text-3xl font-extrabold tracking-tight sm:text-4xl">{title}</h1>
       <p className="mt-3 max-w-2xl text-muted-foreground sm:text-lg">{t('lead', v)}</p>
 
       <h2 className="mt-10 text-xl font-bold tracking-tight">{t('glanceTitle')}</h2>
@@ -171,6 +186,7 @@ export default async function InvoicingInCountry({ params }: { params: Promise<P
 
       <TaxIds pack={pack} locale={locale} v={v} />
       <GettingPaid pack={pack} v={v} />
+      {code === 'US' && <UsSalesTaxSection locale={locale} />}
 
       {deadlines.length > 0 && (
         <section>

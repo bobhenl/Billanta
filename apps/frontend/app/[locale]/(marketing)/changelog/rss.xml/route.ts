@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
-import { fetchChangelog } from '@/lib/changelog';
+import { fetchChangelog, fetchChangelogLayout } from '@/lib/changelog';
+import { entryHref } from '@/lib/changelog-pages';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 
 export const revalidate = 300;
@@ -29,11 +30,13 @@ export async function GET(_request: Request, { params }: { params: Promise<{ loc
   const { locale } = await params;
   if (!(routing.locales as readonly string[]).includes(locale)) return new Response('Not found', { status: 404 });
   const t = await getTranslations({ locale, namespace: 'changelog' });
-  const entries = (await fetchChangelog(locale)).slice(0, 50);
+  const [all, { layout }] = await Promise.all([fetchChangelog(locale), fetchChangelogLayout()]);
+  const entries = all.slice(0, 50);
   const page = `${SITE_URL}/${locale}/changelog`;
   const items = entries
     .map((e) => {
-      const url = `${page}/${e.slug}`;
+      // The entry's anchor on the page that shows it in full; there is no page per entry any more.
+      const url = `${SITE_URL}/${locale}${entryHref(layout, e.seriesKey) ?? `/changelog#${e.seriesKey}`}`;
       return [
         '<item>',
         `<title>${escapeXml(e.title)}</title>`,

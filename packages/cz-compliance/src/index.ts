@@ -56,6 +56,8 @@ export * from './isdoc-check.js';
 export * from './countries/types.js';
 export * from './countries/contract.js';
 export * from './countries/index.js';
+// The US sales-tax tables, for the public /invoicing-in/us page.
+export { NO_STATE_SALES_TAX, US_ECONOMIC_NEXUS, US_STATES, type UsEconomicNexus } from './countries/us/index.js';
 export * from './tenant-country.js';
 export * from './country-profile.js';
 export * from './platform-sales.js';

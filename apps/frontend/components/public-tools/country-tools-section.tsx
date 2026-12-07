@@ -16,6 +16,7 @@ import { landingCountries } from '@/lib/open-countries';
 export async function CountryToolsSection({ locale }: { locale: string }) {
   const t = await getTranslations('countryTools');
   const tools = await getTranslations('tools');
+  const tHub = await getTranslations('countryHub');
   const euroArea = t('euroArea');
   // CZ and SK first (the home markets), then alphabetically in this language.
   const rank = (code: string) => (code === 'CZ' ? 0 : code === 'SK' ? 1 : 2);
@@ -47,6 +48,13 @@ export async function CountryToolsSection({ locale }: { locale: string }) {
     <div className="mt-12">
       <h2 className="text-xl font-semibold">{t('index.title')}</h2>
       <p className="mt-1 max-w-2xl text-sm text-muted-foreground">{t('index.lead')}</p>
+      {landings.length > 0 && (
+        <p className="mt-2 text-sm">
+          <Link href="/invoicing-in" className="font-semibold text-primary hover:underline">
+            {tHub('title')} →
+          </Link>
+        </p>
+      )}
       <div className="mt-5 grid gap-x-6 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
         {groups.map((g) => (
           <section key={g.country}>
