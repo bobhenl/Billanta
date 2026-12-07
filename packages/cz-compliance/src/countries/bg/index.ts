@@ -197,7 +197,7 @@ export const BG: CountryPack = {
     ],
     // ППЗДДС чл. 78: one continuous 10-digit sequence; ranges may be split between locations.
     numbering: { gapless: true, multipleSeries: false, seriesRegistration: false },
-    language: { required: ['bg'], note: 'Invoices are drawn up in Bulgarian; names and addresses may be in Latin script.' },
+    language: { default: 'bg', required: ['bg'], note: 'Invoices are drawn up in Bulgarian; names and addresses may be in Latin script.' },
     homeCurrencyTaxRequired: true,
     // Закон за счетоводството чл. 12.
     retentionYears: 10,

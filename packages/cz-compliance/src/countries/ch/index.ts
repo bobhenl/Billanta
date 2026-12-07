@@ -93,7 +93,8 @@ export function swissStyleInvoice(source: { title: string; url: string }): Invoi
     // Receipts up to CHF 400 may leave out the recipient (Art. 57 MWSTV).
     simplifiedThreshold: { amount: 400, currency: 'CHF' },
     numbering: { gapless: false, multipleSeries: true },
-    language: { note: 'Any official language (de, fr, it, rm) or English; the authority may ask for a translation otherwise.' },
+    // German as the starting language: the largest language region (owner decision 2026-12-07).
+    language: { default: 'de', note: 'Any official language (de, fr, it, rm) or English; the authority may ask for a translation otherwise.' },
     // Art. 54 Abs. 2 MWSTG: amounts in a foreign currency are converted to CHF for the tax.
     homeCurrencyTaxRequired: true,
     // Art. 70 Abs. 2 MWSTG and Art. 958f OR: 10 years (20 for immovable property).

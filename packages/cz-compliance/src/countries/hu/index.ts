@@ -198,6 +198,7 @@ export const HU: CountryPack = {
     ],
     // Áfa tv. 169. § b): one or more series allowed, each sequential.
     numbering: { gapless: true, multipleSeries: true, seriesRegistration: false },
+    language: { default: 'hu' },
     homeCurrencyTaxRequired: true,
     // 2000. évi C. törvény (Számv. tv.) 169. § – 8 years for supporting accounting documents.
     retentionYears: 8,

@@ -10,6 +10,7 @@
  * (apps/backend/assets/fonts). Arabic is not here: it needs right-to-left
  * layout the PDF renderer does not have.
  */
+import { countryPack } from './countries/index.js';
 import { isActiveCountry } from './tenant-country.js';
 
 export const DOCUMENT_LANGUAGES = ['cs', 'sk', 'en', 'de', 'pl', 'fr', 'es', 'it', 'nl', 'pt', 'hu', 'ro', 'uk', 'bg', 'sl', 'hr', 'ja', 'th'] as const;
@@ -85,38 +86,20 @@ export function documentSiteLocale(lang: string | null | undefined): 'cs' | 'sk'
   return code === 'cs' || code === 'sk' ? code : 'en';
 }
 
-/**
- * The language a company of `country` issues in when it has not picked one.
- * Countries whose language a document can speak get it; the rest English.
- * Belgium is left out on purpose: the required language (nl, fr or de)
- * depends on the region of the seller's seat, which we do not know.
- */
-const COUNTRY_LANGUAGE: Record<string, DocumentLanguage> = {
-  CZ: 'cs',
-  SK: 'sk',
-  DE: 'de',
-  AT: 'de',
-  LI: 'de',
-  PL: 'pl',
-  FR: 'fr',
-  ES: 'es',
-  IT: 'it',
-  NL: 'nl',
-  PT: 'pt',
-  HU: 'hu',
-  RO: 'ro',
-  UA: 'uk',
-  BG: 'bg',
-  SI: 'sl',
-  HR: 'hr',
-  GB: 'en',
-  IE: 'en',
-  JP: 'ja',
-  TH: 'th',
-};
+/** Countries without a pack whose language a document speaks. */
+const NON_PACK_COUNTRY_LANGUAGE: Record<string, DocumentLanguage> = { UA: 'uk' };
 
+/**
+ * The language a company of `country` issues in when it has not picked one:
+ * the pack's `invoice.language.default` (CH German, LU French…), English
+ * where it has none. Belgium has none on purpose: the required language
+ * (nl, fr or de) depends on the region of the seller's seat, which we do
+ * not know.
+ */
 export function countryDocumentLanguage(country: string | null | undefined): DocumentLanguage {
   const code = (country ?? '').trim().toUpperCase();
   if (isActiveCountry(code)) return code === 'SK' ? 'sk' : 'cs';
-  return COUNTRY_LANGUAGE[code] ?? 'en';
+  const fromPack = countryPack(code)?.invoice.language?.default;
+  if (isDocumentLanguage(fromPack)) return fromPack;
+  return NON_PACK_COUNTRY_LANGUAGE[code] ?? 'en';
 }

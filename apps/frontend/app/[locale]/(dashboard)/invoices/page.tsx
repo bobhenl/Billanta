@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { CalendarRange, Check, ChevronDown, LayoutTemplate, Plus, Search, Users, X } from 'lucide-react';
 import { getLocale, getTranslations } from 'next-intl/server';
 import { Link, redirect } from '@/i18n/navigation';
-import { DOCUMENT_LANGUAGES, vatRatesOn, type DocumentLanguage, type HomeCurrency } from '@faktur/cz-compliance';
+import { DOCUMENT_LANGUAGES, currencyOptionLabel, invoiceCurrencyOptions, vatRatesOn, type DocumentLanguage, type HomeCurrency } from '@faktur/cz-compliance';
 import { docLanguageLabel } from '@/lib/doc-languages';
 import { apiFetch, ApiError, NoTenantError, NotSignedInError } from '@/lib/api-client';
 import { fetchCanWrite, fetchHomeCurrency, fetchTaxCountry, fetchTaxModelAccess, fetchUsage } from '@/lib/tenant';
@@ -30,7 +30,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const STATUS_FILTERS = ['draft', 'issued', 'overdue', 'paid', 'cancelled'] as const;
 const PAYMENT_METHODS = ['bank_transfer', 'cash', 'card', 'cash_on_delivery', 'other'] as const;
-const CURRENCIES = ['CZK', 'EUR', 'USD', 'GBP', 'PLN'] as const;
 const DATE_FIELDS = ['issue', 'due', 'taxable', 'paid', 'sent', 'created'] as const;
 const SENT = ['yes', 'no'] as const;
 const SOURCES = ['manual', 'ai', 'api', 'recurring', 'import', 'profile_order', 'marketplace'] as const;
@@ -268,7 +267,8 @@ export default async function InvoicesPage(props: { searchParams: Promise<Filter
     );
   }
 
-  const currencyOptions = [...new Set<string>([home, ...CURRENCIES, ...(filters.currency ? [filters.currency] : [])])];
+  // The same list as the invoice form, plus a legacy code picked from an older link.
+  const currencyOptions = invoiceCurrencyOptions(home, locale, filters.currency);
 
   // Today's rates of the tax country, plus 0 and a rate picked from an older link.
   const vatRateOptions = [...new Set([0, ...vatRatesOn(await fetchTaxCountry(), new Date().toISOString().slice(0, 10)), ...(filters.vat_rate ? [Number(filters.vat_rate)] : [])])]
@@ -614,7 +614,7 @@ export default async function InvoicesPage(props: { searchParams: Promise<Filter
               <option value="">{tDoc('filters.any')}</option>
               {currencyOptions.map((c) => (
                 <option key={c} value={c}>
-                  {c}
+                  {currencyOptionLabel(c, locale)}
                 </option>
               ))}
             </select>

@@ -32,6 +32,7 @@ import { getHomeRateDay } from "../exports/home-rates";
 import { exchangeRateSettingsOf, isCnbRate, rateModeOf, resolveRateMode, type StoredRateMode } from "./exchange-rate-mode";
 import * as schema from "../../drizzle/schema";
 import { withIdempotencyKey } from "../common/idempotency";
+import { unsupportedCurrencyChange } from "../common/invoice-currency";
 import { buildInvoiceEmail, EmailService, type EmailAttachment, type EmailCustomization, type SendInvoiceEmailParams } from "../email/email.service";
 import { documentIsSealed, sealedSendPlan } from "../vault/vault-email";
 import { emailIsSealed } from "../vault/sealed-contacts";
@@ -775,6 +776,7 @@ export class InvoicesService {
         if (missing) throw new BadRequestException(missing);
       }
     }
+    if (unsupportedCurrencyChange(invoice.currency, dto.currency)) throw new BadRequestException("unsupported_currency");
     const newContact = dto.contact_id ? await this.requireContact(db, dto.contact_id) : null;
     const documentType = dto.document_type ?? invoice.documentType;
     const relatedId = dto.related_invoice_id !== undefined ? dto.related_invoice_id : invoice.relatedInvoiceId;

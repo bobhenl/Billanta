@@ -119,6 +119,7 @@ export const NL: CountryPack = {
     // Wet OB art. 34d with Uitvoeringsbesluit OB 1968 art. 5a: simplified invoice up to EUR 100 incl. VAT.
     simplifiedThreshold: { amount: 100, currency: 'EUR' },
     numbering: { gapless: true, multipleSeries: true },
+    language: { default: 'nl' },
     homeCurrencyTaxRequired: true,
     // AWR art. 52 lid 4: 7 years (10 for real-estate invoices).
     retentionYears: 7,

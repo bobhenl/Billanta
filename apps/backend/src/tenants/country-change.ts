@@ -1,5 +1,14 @@
 import { BadRequestException, ConflictException } from "@nestjs/common";
-import { homeCurrencyForCountry, isEnabledCountry, isLegacyCountry, normalizeTaxIds, parseCountryList, type CountryList } from "@faktur/cz-compliance";
+import {
+  countryDocumentLanguage,
+  homeCurrencyForCountry,
+  isEnabledCountry,
+  isLegacyCountry,
+  normalizeTaxIds,
+  parseCountryList,
+  type CountryList,
+  type DocumentLanguage,
+} from "@faktur/cz-compliance";
 import { sql } from "drizzle-orm";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import type * as schema from "../../drizzle/schema";
@@ -49,6 +58,26 @@ export function addressCountryAfter(
   const address = (currentAddress ?? "").trim().toUpperCase();
   const previous = (previousTaxCountry ?? "CZ").trim().toUpperCase();
   return address === "" || address === previous ? change.country : undefined;
+}
+
+/**
+ * The default document language after a tax-country change. The column
+ * defaults to Czech, so without this a Swiss company would start issuing
+ * Czech invoices. It follows the new country's language (the pack's
+ * `invoice.language.default`: CH German, LU French) when the patch does not
+ * set it and it still held the old country's language; a language the
+ * company picked itself stays.
+ */
+export function documentLanguageAfter(
+  change: { country: string } | null,
+  previousTaxCountry: string | null | undefined,
+  currentLanguage: string | null | undefined,
+  requestedLanguage: string | undefined,
+): DocumentLanguage | undefined {
+  if (requestedLanguage !== undefined || !change) return undefined;
+  const current = (currentLanguage ?? "").trim().toLowerCase();
+  const previous = countryDocumentLanguage(previousTaxCountry ?? "CZ");
+  return current === "" || current === previous ? countryDocumentLanguage(change.country) : undefined;
 }
 
 /**

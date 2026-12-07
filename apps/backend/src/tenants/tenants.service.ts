@@ -10,7 +10,7 @@ import type { EmailLocale } from "../email/email-render";
 import { NotificationsService } from "../notifications/notifications.service";
 import { assertMayDo, sectionsForTenantPatch, type Actor } from "../tenancy/permissions";
 import { findBankAccount, listBankAccounts } from "./bank-accounts";
-import { addressCountryAfter, countryChange, isCountryLocked, taxIdValues } from "./country-change";
+import { addressCountryAfter, countryChange, documentLanguageAfter, isCountryLocked, taxIdValues } from "./country-change";
 import type { BankAccountDto } from "./dto/bank-account.dto";
 import type { UpdateTenantDto } from "./dto/update-tenant.dto";
 import { getNumberFormats, saveNumberFormats, type NumberFormatsInput } from "./number-formats";
@@ -219,6 +219,8 @@ export class TenantsService {
       if (change) Object.assign(values, change);
       const address = addressCountryAfter(change, row?.country, row?.addressCountry, values.addressCountry);
       if (address) values.addressCountry = address;
+      const language = documentLanguageAfter(change, row?.country, row?.defaultLocale, dto.default_locale);
+      if (language) values.defaultLocale = language;
     }
     // Checked against the country as it will be stored: onboarding sends both in one patch.
     if (dto.ico !== undefined || dto.dic !== undefined || dto.tax_ids != null) {

@@ -2,6 +2,7 @@ import { createZodDto } from "nestjs-zod";
 import { z } from "zod";
 import { DOCUMENT_LANGUAGES, REVERSE_CHARGE_CODE_VALUES } from "@faktur/cz-compliance";
 import { sealableText, sealedEnvelope } from "../../vault/sealed";
+import { anyCurrencyCode, invoiceCurrency } from "../../common/invoice-currency";
 
 const lineItemSchema = z.object({
   // Plain, or sealed in the browser (Důvěrný režim, vault/sealed.ts).
@@ -40,7 +41,7 @@ export const invoiceFieldsSchema = z.object({
   // DUZP; null/omitted = same as the issue date.
   taxable_supply_date: z.coerce.date().nullish(),
   // Missing = the company's home currency (CZK, EUR in SK, the pack's own), filled in by the service.
-  currency: z.string().length(3).optional(),
+  currency: invoiceCurrency().optional(),
   // CZK per 1 unit of `currency`; null = take the ČNB rate at issue time.
   /** One of GET /v1/tenants/me/bank-accounts; null = automatic (currency match, else primary). */
   bank_account_id: z.string().uuid().nullish(),
@@ -119,6 +120,9 @@ export class CreateInvoiceDto extends createZodDto(createInvoiceSchema) {}
  * goes to the audit log next to the changed fields.
  */
 export const updateInvoiceSchema = invoiceFieldsSchema.partial().extend({
+  // Looser than on create: an imported document may keep a currency outside
+  // the list; the service refuses only a switch to one (unsupportedCurrencyChange).
+  currency: anyCurrencyCode().optional(),
   edit_reason: z.string().trim().max(1000).nullish(),
   // Sealing the amounts of a document that was paid: its plain paid sum,
   // fees and home-currency proceeds as one payment envelope (vault-payments.ts).

@@ -51,6 +51,23 @@ describe('document languages', () => {
     expect(countryDocumentLanguage(null)).toBe('en');
   });
 
+  it('takes the default from the pack: CH German, LU French', () => {
+    expect(countryDocumentLanguage('CH')).toBe('de');
+    expect(countryDocumentLanguage('LU')).toBe('fr');
+    expect(countryDocumentLanguage('LI')).toBe('de');
+    expect(countryDocumentLanguage('lu')).toBe('fr');
+  });
+
+  it('only sets pack defaults that a document can print, and within the required languages', () => {
+    for (const [code, pack] of Object.entries(COUNTRY_PACKS)) {
+      const lang = pack.invoice.language;
+      if (!lang?.default) continue;
+      expect(isDocumentLanguage(lang.default), code).toBe(true);
+      if (lang.required?.length) expect(lang.required, code).toContain(lang.default);
+      expect(countryDocumentLanguage(code)).toBe(lang.default);
+    }
+  });
+
   it('covers the invoice language every pack requires, except Arabic', () => {
     const missing: string[] = [];
     for (const [code, pack] of Object.entries(COUNTRY_PACKS)) {

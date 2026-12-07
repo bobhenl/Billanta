@@ -5579,7 +5579,8 @@
       "amounts_plaintext": "The document wasn't saved: the amounts weren't encrypted. Please try again.",
       "amounts_sealed": "The document's amounts are encrypted, so the server can't do this.",
       "amounts_partly_paid": "A partly paid document can't be encrypted. Encrypt it once it is paid in full.",
-      "record_read_only": "You can only view this record: you may edit only your own."
+      "record_read_only": "You can only view this record: you may edit only your own.",
+      "unsupported_currency": "This currency cannot be used on a document. Pick one from the list."
     },
     "copy": {
       "title": "Prefill from another invoice",

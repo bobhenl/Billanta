@@ -133,6 +133,7 @@ export const GB: CountryPack = {
     simplifiedThreshold: { amount: 250, currency: 'GBP' },
     // "A sequential number based on one or more series" (§16.3).
     numbering: { gapless: true, multipleSeries: true },
+    language: { default: 'en' },
     homeCurrencyTaxRequired: true,
     // VAT Notice 700/21: VAT records kept 6 years.
     retentionYears: 6,

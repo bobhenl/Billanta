@@ -60,11 +60,27 @@ CZ/SK and is only used by CZ/SK code paths.
   the default; due-date holiday warning from the pack's holidays; Czech
   reverse charge codes (§ 92a) are offered to CZ companies only (not SK, not
   packs); new documents default to the country's language (`countryDocumentLanguage`), English where Billanta has none.
+  The pack sets it in `invoice.language.default`, the one place to change it:
+  CH and LI start in German, LU in French, GB and IE in English. When a
+  company changes its tax country, its document language follows the new
+  country unless the company had picked another one by hand
+  (`documentLanguageAfter` in `tenants/country-change.ts`). Each document
+  can still be switched to any language in the form.
 - Drafts, API and AI drafts, templates, recurring invoices, time-tracking
   invoices, expenses and the guest invoice default to the home currency, the
   document language and the standard rate of the tax country, not CZK, Czech
   and 21 %. Rates are date-aware (SK 23 / 19 / 5 % since 2025, the old set
   before).
+- Document currencies: one shared list, `INVOICE_CURRENCIES` in
+  cz-compliance (`invoice-currencies.ts`). It is the union of the ČNB daily
+  list, the ECB reference list and every pack's home currency, so each code
+  has a rate on some official list. The backend DTOs (`common/invoice-currency.ts`)
+  and the frontend pickers (`invoiceCurrencyOptions`) use the same list. The
+  picker shows the home currency first, then EUR, USD, GBP, CZK, PLN, then
+  the rest by name (`Intl.DisplayNames` in the UI language). An imported
+  document keeps a currency outside the list (e.g. BGN) when edited, but
+  cannot be switched to one. To add a currency, add it to the list and its
+  official rate source must quote it.
 - Contacts: a customer's IDs are checked against the customer's own country
   (`contacts/contact-ids.ts`): CZ/SK need an 8-digit IČO, a pack country goes
   through its checksum, a country without a pack is taken as typed. A
@@ -171,8 +187,11 @@ country, not the company's.
   foreign ID (e.g. DE Handelsregister) has no column on contacts.
 - **VAT rates by subdivision** (US states, CA provinces, ES Canarias, PT
   Açores/Madeira) are not chosen automatically; the company picks the rate.
-- **Currencies without cents** (HUF, ISK, JPY) and with three decimals (BHD,
-  OMR) print with two decimals; amounts are stored with two.
+- **Currencies without cents**: amounts are stored with two decimals. The
+  PDF and e-mails print the ISO 4217 minor units (`currencyMinorUnits`:
+  JPY, KRW, ISK, HUF whole, BHD and OMR three), but an amount that does have
+  cents (259.14 JPY typed or imported) keeps them, so the lines still add
+  up. Exports, ISDOC / UBL and the payment QR codes keep two decimals.
 - **Tax rounding**: a pack can set its own rule (`taxRounding`). JP uses
   it: the tax is rounded down to whole yen once per rate per invoice (NTA
   Q&A 問57) on the PDF, the e-mail, the public invoice page, the payment QR,
@@ -214,9 +233,9 @@ Computed from the pack data (`einvoicing` mandates in force for B2B/B2C,
 | CY, MT | No mandate. Wording of the small-business note is ours. |
 | DE | German PDF and e-mails. XRechnung 3.0 and ZUGFeRD (PDF/A-3) downloads cover the e-invoice duty from 2027-01-01 (turnover > 800 000 EUR) and 2028 (all); Leitweg-ID on contacts for public buyers. Sending through a portal is not built (below). Regional holidays missing. |
 | DK | No sending mandate; the bookkeeping act wants a registered digital bookkeeping system (turnover > 300 000 DKK) – Billanta is not registered, so it is invoicing only. |
-| EE, FI, IE, LV, LU, NL, SE | No mandate in force (LV, LU from 2028, NL 2030). LT also fine for invoicing; i.SAF reporting stays with the accountant. |
+| EE, FI, IE, LV, LU, NL, SE | No mandate in force (LV, LU from 2028, NL 2030). LU documents start in French. LT also fine for invoicing; i.SAF reporting stays with the accountant. |
 | GB | Invoicing fine; MTD VAT returns need HMRC recognition (not offered). |
-| CH, LI | Ready: the PDF prints the Swiss QR-bill (QR-IBAN with QRR, or IBAN with RF reference). Cantonal holidays are still missing (only the four nationwide ones). |
+| CH, LI | Ready: the PDF prints the Swiss QR-bill (QR-IBAN with QRR, or IBAN with RF reference). Documents start in German, QR-bill headings included. Cantonal holidays are still missing (only the four nationwide ones). |
 | AU, NZ | Fine; state/regional holidays missing. |
 | HK | No indirect tax; invoice content is common practice. |
 | JP | Japanese PDF and e-mails (Noto Sans JP). Qualified invoice items (消費税法 art. 57-4, NTA Q&A 問54): 登録番号 of the seller, 取引年月日, totals and tax per rate, the reduced 8 % rate marked "※" with its legend. Tax rounded down once per rate per invoice (問57). The registration number is checked for format and check digit, not against the NTA publication site. Rendered and text-extracted 2026-12-07. Not reviewed by a Japanese accountant. |
@@ -227,7 +246,7 @@ Computed from the pack data (`einvoicing` mandates in force for B2B/B2C,
 | Pack | What is missing |
 |---|---|
 | US, CA | Sales tax / GST-HST-PST by state or province is picked by hand. |
-| IS | No ISK minor unit on the PDF; payment by bank claim (krafa) not possible. |
+| IS | Payment by bank claim (krafa) not possible. |
 | BH, QA | No mandate in the pack; QA has no VAT yet. Arabic not required by the pack data – check locally. |
 | SG | InvoiceNow reporting is required for new voluntary GST registrants (since 2025-11 / 2026-04); fine for others. Has sample parties, so `/invoicing-in/sg` is served when SG is open. |
 | AE | E-invoicing from 2027-01-01 (large) / 2027-07-01 (others) in PINT AE through an MoF-accredited provider. Not built (see [peppol.md](peppol.md)); opening now gives a few months only. |

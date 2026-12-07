@@ -134,6 +134,28 @@ describe("TenantsService.update tax office", () => {
     expect(sets[0]).toMatchObject({ country: "DE", homeCurrency: "EUR", addressCountry: "DE" });
   });
 
+  it("starts the document language of a company that moves to CH in German, unless it picked one", async () => {
+    const saved = process.env.EXTRA_COUNTRIES;
+    process.env.EXTRA_COUNTRIES = "CH";
+    const patchFrom = async (defaultLocale: string) => {
+      const sets: Record<string, unknown>[] = [];
+      const chain = { from: () => chain, where: () => chain, limit: async () => [{ id: "t1", country: "CZ", addressCountry: "CZ", defaultLocale }] };
+      const db = {
+        select: () => chain,
+        execute: async () => [{ locked: false }],
+        update: () => ({ set: (v: Record<string, unknown>) => (sets.push(v), { where: async () => undefined }) }),
+      } as never;
+      await new TenantsService().update(db, "t1", actor, { country: "CH" }).catch(() => undefined);
+      return sets[0];
+    };
+    try {
+      expect(await patchFrom("cs")).toMatchObject({ country: "CH", defaultLocale: "de" });
+      expect(await patchFrom("en")).not.toHaveProperty("defaultLocale");
+    } finally {
+      process.env.EXTRA_COUNTRIES = saved;
+    }
+  });
+
   it("rejects clearing the office while its pracoviště stays", async () => {
     await expect(
       new TenantsService().update(dbReturning([{ id: "t1", taxOffice: 461, taxWorkplace: 3004 }]), "t1", actor, { tax_office: null }),

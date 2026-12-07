@@ -1,4 +1,5 @@
 import { createZodDto } from "nestjs-zod";
+import { invoiceCurrency } from "../../common/invoice-currency";
 import { z } from "zod";
 import { sealableText, sealedEnvelope } from "../../vault/sealed";
 
@@ -18,7 +19,7 @@ export const invoiceTemplateSchema = z.object({
   contact_id: z.string().uuid().nullish(),
   document_type: z.enum(["invoice", "proforma", "credit_note", "quote"]).default("invoice"),
   // Missing = the company's home currency (CZK, EUR in SK, the pack's own), filled in by the service.
-  currency: z.string().length(3).optional(),
+  currency: invoiceCurrency().optional(),
   due_in_days: z.coerce.number().int().min(0).max(365).nullish(),
   payment_method: z.enum(["bank_transfer", "cash", "card", "cash_on_delivery", "other"]).default("bank_transfer"),
   note_above: sealableText(2000).nullish(),

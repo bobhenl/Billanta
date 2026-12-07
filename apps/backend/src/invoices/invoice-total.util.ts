@@ -1,4 +1,4 @@
-import { packTaxRounding, roundTaxAmount, type DocumentTaxRounding } from "@faktur/cz-compliance";
+import { formatCurrencyAmount, packTaxRounding, roundTaxAmount, type DocumentTaxRounding } from "@faktur/cz-compliance";
 import * as schema from "../../drizzle/schema";
 
 type InvoiceLineItem = Pick<
@@ -41,9 +41,9 @@ export function computeInvoiceTotal(lineItems: InvoiceLineItem[], options: { rev
   return computeVatBreakdown(lineItems, options).totalWithVat;
 }
 
-/** Formats a computed total for display in email bodies, e.g. "1815.00 CZK". */
+/** Formats a computed total for display in email bodies, e.g. "1815.00 CZK" or "12345 JPY" (ISO 4217 minor units). */
 export function formatInvoiceAmount(total: number, currency: string): string {
-  return `${total.toFixed(2)} ${currency}`;
+  return formatCurrencyAmount(total, currency);
 }
 
 /** One VAT-rate bucket of an invoice's totals, keyed by the rate itself (not a category label — see `vatRateToIsdocCategory` in `isdoc-input.builder.ts` for the ISDOC-specific category mapping). */

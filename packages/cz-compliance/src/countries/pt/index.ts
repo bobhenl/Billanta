@@ -173,7 +173,7 @@ export const PT: CountryPack = {
       // to AT before use and gets a validation code that forms the ATCUD.
       seriesRegistration: true,
     },
-    language: { required: ['pt'], note: 'Portuguese (CIVA art. 36.º n.º 1); bilingual invoices are common.' },
+    language: { default: 'pt', required: ['pt'], note: 'Portuguese (CIVA art. 36.º n.º 1); bilingual invoices are common.' },
     homeCurrencyTaxRequired: true,
     // CIVA art. 52.º: 10 years.
     retentionYears: 10,

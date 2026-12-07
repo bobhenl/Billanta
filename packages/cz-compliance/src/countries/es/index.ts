@@ -155,7 +155,7 @@ export const ES: CountryPack = {
       seriesRegistration: false,
     },
     // Art. 12.1: any language; AEAT may ask for a translation (art. 12.2).
-    language: { note: 'Any language; AEAT can require a Spanish translation (RD 1619/2012 art. 12).' },
+    language: { default: 'es', note: 'Any language; AEAT can require a Spanish translation (RD 1619/2012 art. 12).' },
     homeCurrencyTaxRequired: true,
     // RD 1619/2012 art. 19 via LGT art. 66 (prescription, 4 years).
     retentionYears: 4,

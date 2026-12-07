@@ -114,7 +114,7 @@ export const HR: CountryPack = {
     ],
     // Pravilnik o fiskalizaciji: number = sequence / business premises / device; premises are registered in ePorezna.
     numbering: { gapless: true, multipleSeries: true },
-    language: { required: ['hr'], note: 'Invoices in Croatian; another language may be added next to it.' },
+    language: { default: 'hr', required: ['hr'], note: 'Invoices in Croatian; another language may be added next to it.' },
     homeCurrencyTaxRequired: true,
     // Zakon o PDV-u art. 79(9) read with Opći porezni zakon: invoices kept for 11 years.
     retentionYears: 11,

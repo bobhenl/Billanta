@@ -134,6 +134,7 @@ export const IE: CountryPack = {
       { field: 'tax_in_local_currency', when: 'tax_registered', rule: 'Art. 230 Directive 2006/112/EC – VAT in euro' },
     ],
     numbering: { gapless: true, multipleSeries: true },
+    language: { default: 'en' },
     homeCurrencyTaxRequired: true,
     // s. 84 VATCA 2010: records kept 6 years.
     retentionYears: 6,

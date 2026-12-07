@@ -5579,7 +5579,8 @@
       "amounts_plaintext": "El documento no se ha guardado: los importes no estaban cifrados. Inténtalo de nuevo.",
       "amounts_sealed": "Los importes del documento están cifrados, así que el servidor no puede hacerlo.",
       "amounts_partly_paid": "Un documento pagado parcialmente no se puede cifrar. Cífralo cuando esté pagado del todo.",
-      "record_read_only": "Solo puede ver este registro: solo puede editar los suyos."
+      "record_read_only": "Solo puede ver este registro: solo puede editar los suyos.",
+      "unsupported_currency": "Esta moneda no se puede usar en un documento. Elija una de la lista."
     },
     "copy": {
       "title": "Rellenar a partir de otra factura",

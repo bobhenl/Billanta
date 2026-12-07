@@ -27,6 +27,9 @@ describe("tenant country helpers", () => {
     // No language set: the country's, English where no document speaks it (Belgium: by region).
     expect(tenantDocumentLanguage({ country: "FR", defaultLocale: null })).toBe("fr");
     expect(tenantDocumentLanguage({ country: "BE", defaultLocale: null })).toBe("en");
+    // From the pack: Switzerland German, Luxembourg French.
+    expect(tenantDocumentLanguage({ country: "CH", defaultLocale: null })).toBe("de");
+    expect(tenantDocumentLanguage({ country: "LU", defaultLocale: null })).toBe("fr");
     // A language no document speaks yet falls to the country rule.
     expect(tenantDocumentLanguage({ country: "SK", defaultLocale: "ar" })).toBe("sk");
     expect(tenantDocumentLanguage({ country: "SA", defaultLocale: "ar" })).toBe("en");

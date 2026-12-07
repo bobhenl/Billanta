@@ -60,6 +60,7 @@ export * from './tenant-country.js';
 export * from './country-profile.js';
 export * from './platform-sales.js';
 export * from './document-languages.js';
+export * from './invoice-currencies.js';
 export * from './country-samples.js';
 export * from './country-tools.js';
 export * from './pack-return.js';

@@ -1,4 +1,5 @@
 import { createZodDto } from "nestjs-zod";
+import { invoiceCurrency } from "../../common/invoice-currency";
 import { z } from "zod";
 import { sealedEnvelope } from "../../vault/sealed";
 
@@ -34,7 +35,7 @@ export const createRecurringInvoiceSchema = z.object({
   // caller having to compute an initial date.
   nextRunDate: z.coerce.date().optional(),
   // Missing = the company's home currency (CZK, EUR in SK, the pack's own), filled in by the service.
-  currency: z.string().length(3).optional(),
+  currency: invoiceCurrency().optional(),
   lineItems: z.array(lineItemSchema).min(1),
   // The totals envelope that goes with sealed item amounts (copied into every draft).
   encAmounts: sealedEnvelope(4000).nullish(),

@@ -1,4 +1,5 @@
 import { createZodDto } from "nestjs-zod";
+import { invoiceCurrency } from "../../common/invoice-currency";
 import { z } from "zod";
 
 /**
@@ -57,7 +58,7 @@ const extractedInvoiceDataSchema = z.object({
     .nullish(),
   line_items: z.array(lineItemSchema).default([]),
   // Missing = the company's home currency (CZK, EUR in SK, the pack's own), filled in by the service.
-  currency: z.string().length(3).optional(),
+  currency: invoiceCurrency().optional(),
   // Free-text hint (e.g. "do 14 dnů"), NOT a parsed date — the reviewer
   // resolves this to a real due_date in the dashboard (blueprint §6 step 6).
   due_date_hint: z.string().nullish(),

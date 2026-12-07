@@ -5579,7 +5579,8 @@
       "amounts_plaintext": "Der Beleg wurde nicht gespeichert: Die Beträge waren nicht verschlüsselt. Bitte versuchen Sie es erneut.",
       "amounts_sealed": "Die Beträge des Belegs sind verschlüsselt, daher kann der Server das nicht ausführen.",
       "amounts_partly_paid": "Ein teilweise bezahlter Beleg kann nicht verschlüsselt werden. Verschlüsseln Sie ihn nach vollständiger Zahlung.",
-      "record_read_only": "Diesen Eintrag können Sie nur ansehen: bearbeiten dürfen Sie nur Ihre eigenen."
+      "record_read_only": "Diesen Eintrag können Sie nur ansehen: bearbeiten dürfen Sie nur Ihre eigenen.",
+      "unsupported_currency": "Diese Währung kann auf einem Beleg nicht verwendet werden. Wählen Sie eine aus der Liste."
     },
     "copy": {
       "title": "Aus einer anderen Rechnung vorausfüllen",

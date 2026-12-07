@@ -42,6 +42,7 @@ export const PL_INVOICE_RULES: InvoiceRules = {
     gapless: false,
     multipleSeries: true,
   },
+  language: { default: 'pl' },
   // Art. 106e ust. 11: the VAT amount in PLN when invoicing in another currency.
   homeCurrencyTaxRequired: true,
   // Art. 112: until the end of the limitation period, i.e. 5 years from the

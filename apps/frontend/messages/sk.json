@@ -5579,7 +5579,8 @@
       "amounts_plaintext": "Doklad sa neuložil: sumy neboli zašifrované. Skúste to znova.",
       "amounts_sealed": "Sumy dokladu sú zašifrované a server s nimi túto akciu neurobí.",
       "amounts_partly_paid": "Čiastočne uhradený doklad sa nedá zašifrovať. Zašifrujte ho po úplnej úhrade.",
-      "record_read_only": "Tento záznam si môžete len prezerať: upravovať smiete len svoje vlastné."
+      "record_read_only": "Tento záznam si môžete len prezerať: upravovať smiete len svoje vlastné.",
+      "unsupported_currency": "Túto menu nie je možné na doklade použiť. Vyberte menu zo zoznamu."
     },
     "copy": {
       "title": "Predvyplniť podľa inej faktúry",

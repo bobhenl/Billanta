@@ -175,6 +175,7 @@ export const IT: CountryPack = {
       gapless: true,
       multipleSeries: true,
     },
+    language: { default: 'it' },
     homeCurrencyTaxRequired: true,
     // Art. 2220 codice civile and art. 39 DPR 633/1972; e-invoices in conservazione digitale (DMEF 17 June 2014).
     retentionYears: 10,

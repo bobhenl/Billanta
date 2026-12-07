@@ -1,4 +1,5 @@
 import { createZodDto } from "nestjs-zod";
+import { invoiceCurrency } from "../../common/invoice-currency";
 import { z } from "zod";
 
 const money = z.coerce.number().min(0).max(1_000_000);
@@ -8,7 +9,7 @@ export const projectSchema = z.object({
   contact_id: z.string().uuid().nullish(),
   hourly_rate: money.nullish(),
   // Missing = the company's home currency (CZK, EUR in SK, the pack's own).
-  currency: z.string().length(3).optional(),
+  currency: invoiceCurrency().optional(),
   color: z.string().trim().max(16).nullish(),
   archived: z.boolean().optional(),
 });

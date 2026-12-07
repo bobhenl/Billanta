@@ -118,7 +118,7 @@ export const SI: CountryPack = {
     ],
     simplifiedThreshold: { amount: 100, currency: 'EUR' },
     numbering: { gapless: true, multipleSeries: true },
-    language: { required: ['sl'], note: 'Domestic invoices in Slovenian (Zakon o javni rabi slovenščine); bilingual is fine.' },
+    language: { default: 'sl', required: ['sl'], note: 'Domestic invoices in Slovenian (Zakon o javni rabi slovenščine); bilingual is fine.' },
     homeCurrencyTaxRequired: true,
     // ZDDV-1 art. 87: invoices are kept for 10 years after the year they relate to.
     retentionYears: 10,

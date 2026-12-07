@@ -5579,7 +5579,8 @@
       "amounts_plaintext": "Het document is niet opgeslagen: de bedragen waren niet versleuteld. Probeer het opnieuw.",
       "amounts_sealed": "De bedragen van het document zijn versleuteld, dus de server kan dit niet doen.",
       "amounts_partly_paid": "Een deels betaald document kan niet worden versleuteld. Versleutel het zodra het volledig betaald is.",
-      "record_read_only": "U kunt dit item alleen bekijken: u mag alleen uw eigen items bewerken."
+      "record_read_only": "U kunt dit item alleen bekijken: u mag alleen uw eigen items bewerken.",
+      "unsupported_currency": "Deze valuta kan niet op een document worden gebruikt. Kies er een uit de lijst."
     },
     "copy": {
       "title": "Invullen vanuit een andere factuur",

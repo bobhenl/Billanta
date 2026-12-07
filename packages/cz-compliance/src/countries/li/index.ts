@@ -80,7 +80,7 @@ export const LI: CountryPack = {
   taxIds: LI_TAX_IDS,
   // The Zollvertrag (1923) and the VAT treaty with CH oblige LI to mirror Swiss VAT law and rates (BuA 19/2023).
   indirectTax: swissStyleIndirectTax('MWSTG (LI)', { title: 'Mehrwertsteuergesetz (LI)', url: LI_MWSTG }),
-  invoice: { ...swissStyleInvoice({ title: 'Art. 26 MWSTG (LI)', url: LI_MWSTG }), language: { note: 'German is the official language; English is accepted in practice.' } },
+  invoice: { ...swissStyleInvoice({ title: 'Art. 26 MWSTG (LI)', url: LI_MWSTG }), language: { default: 'de', note: 'German is the official language; English is accepted in practice.' } },
   // No e-invoice mandate found for B2B or B2G.
   einvoicing: [],
   payments: {
