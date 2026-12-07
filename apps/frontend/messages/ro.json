@@ -4792,6 +4792,7 @@
             "Google: autentificare cu Google și backup în propriul Google Drive al utilizatorului, doar dacă utilizatorul le activează.",
             "Telegram și Meta (WhatsApp): doar dacă utilizatorul își conectează contul la o aplicație de chat.",
             "Microsoft (Clarity): analize pe paginile publice (doar cu consimțământ, acolo unde este necesar).",
+            "Google (Google Ireland Ltd. și Google LLC, Google Analytics): statistici de trafic pe paginile publice (doar cu consimțământ, acolo unde este necesar).",
             "În rest, datele ajung doar acolo unde le trimite utilizatorul: la banca sa sau la PayPal printr-o conexiune pe care a activat-o (Fio, PSD2 prin Enable Banking, PayPal), la propriile webhookuri și spații de stocare pentru backup și în e-mailurile către clienții săi. Interogările în registrele publice (ARES, RPO, VIES și registre străine precum Companies House sau registrul UID elvețian) conțin doar numărul firmei, codul de TVA sau denumirea firmei căutate.",
             "Lista persoanelor împuternicite din acest articol este actualizată la data intrării în vigoare indicată sus. Anunțăm modificările conform Acordului de prelucrare a datelor."
           ]
@@ -4815,7 +4816,7 @@
         {
           "title": "Cookie-uri și analize",
           "body": [
-            "Cookie-urile necesare (conectare, limbă, alegerea privind cookie-urile) sunt folosite întotdeauna. Cookie-urile de analiză (Microsoft Clarity) sunt folosite doar pe paginile publice, niciodată în aplicația de facturare, și doar cu consimțământ în UE/SEE și în alte regiuni în care legea o cere. Dacă browserul trimite semnalul Global Privacy Control, îl considerăm un refuz al analizelor. Detalii găsiți în Politica privind cookie-urile."
+            "Cookie-urile necesare (conectare, limbă, alegerea privind cookie-urile) sunt folosite întotdeauna. Cookie-urile de analiză (Microsoft Clarity și Google Analytics) sunt folosite doar pe paginile publice, niciodată în aplicația de facturare, și doar cu consimțământ în UE/SEE și în alte regiuni în care legea o cere. Dacă browserul trimite semnalul Global Privacy Control, îl considerăm un refuz al analizelor. Detalii găsiți în Politica privind cookie-urile."
           ]
         },
         {
@@ -5399,7 +5400,7 @@
   "cookies": {
     "banner": {
       "title": "Cookie-uri",
-      "body": "Avem nevoie de cookie-uri esențiale pentru ca site-ul să funcționeze. Analiza (Microsoft Clarity și o notă despre de unde ați venit) ne ajută să îl îmbunătățim – o activăm doar cu consimțământul dumneavoastră.",
+      "body": "Avem nevoie de cookie-uri esențiale pentru ca site-ul să funcționeze. Analiza (Microsoft Clarity, Google Analytics și o notă despre de unde ați venit) ne ajută să îl îmbunătățim – o activăm doar cu consimțământul dumneavoastră.",
       "more": "Aflați mai multe",
       "accept": "Acceptați toate",
       "reject": "Doar esențiale",
@@ -5408,9 +5409,9 @@
       "necessary": "Esențiale",
       "necessaryHint": "Conectarea, limba, alegerea privind cookie-urile, codul dintr-un link pe care l-ați urmat. Mereu active.",
       "analytics": "Analiză",
-      "analyticsHint": "Microsoft Clarity: hărți termice anonime și înregistrări ale sesiunilor de pe paginile publice. În plus, de unde ați venit prima dată (sursa campaniei sau site-ul care v-a trimis), salvat împreună cu contul dacă vă înregistrați.",
+      "analyticsHint": "Microsoft Clarity: hărți termice anonime și înregistrări ale sesiunilor de pe paginile publice. Google Analytics: statistici de trafic pentru paginile publice (ce pagini sunt citite și de unde vin vizitatorii), fără funcții de publicitate. În plus, de unde ați venit prima dată (sursa campaniei sau site-ul care v-a trimis), salvat împreună cu contul dacă vă înregistrați.",
       "saved": "Preferințele privind cookie-urile au fost salvate",
-      "bodyDefault": "Avem nevoie de cookie-uri esențiale pentru ca site-ul să funcționeze. Analiza (Microsoft Clarity și o notă despre de unde ați venit) ne ajută să îl îmbunătățim și este activă implicit în regiunea dumneavoastră – o puteți dezactiva aici."
+      "bodyDefault": "Avem nevoie de cookie-uri esențiale pentru ca site-ul să funcționeze. Analiza (Microsoft Clarity, Google Analytics și o notă despre de unde ați venit) ne ajută să îl îmbunătățim și este activă implicit în regiunea dumneavoastră – o puteți dezactiva aici."
     },
     "page": {
       "title": "Politica privind cookie-urile",
@@ -5490,10 +5491,14 @@
         "clarity": {
           "purpose": "Microsoft Clarity: măsurarea traficului, hărți termice și înregistrări ale sesiunilor. Doar cu consimțământ.",
           "duration": "De la 1 zi la 1 an"
+        },
+        "googleAnalytics": {
+          "purpose": "Google Analytics: statistici de trafic (recunoaște vizitatorii care revin și păstrează sesiunea). Fără funcții de publicitate și fără ID de utilizator. Doar cu consimțământ.",
+          "duration": "13 luni"
         }
       },
       "functionalNote": "Cookie-urile funcționale se creează doar când folosiți un link care are nevoie de ele (o invitație, un cod promoțional, trecerea de la altă aplicație) sau o alegere în aplicație și servesc doar scopului pe care l-ați urmărit cu acel link sau acea alegere. De aceea nu cerem consimțământ pentru ele. Nu le partajăm cu nimeni.",
-      "analyticsNote": "Cookie-urile de analiză se folosesc doar pe paginile publice (pagina principală, prețuri, pagini informative). În aplicație, unde lucrați cu facturi și date ale clienților, nu rulează niciodată nicio analiză. În UE/SEE, Regatul Unit, Elveția, Brazilia, Canada și statele SUA în care înregistrarea unei vizite necesită consimțământul tuturor părților (de ex. California, Pennsylvania, Florida, Washington) le activăm doar cu consimțământul dumneavoastră; dacă nu putem stabili unde vă aflați, de asemenea vă întrebăm. În rest rulează implicit și le puteți dezactiva oricând. Locația dumneavoastră este estimată doar din țara și statul raportate de rețeaua care livrează site-ul și nu este stocată. Clarity este operat de Microsoft; datele pot fi prelucrate în afara UE în baza Cadrului UE-SUA privind confidențialitatea datelor. Dacă browserul dumneavoastră trimite semnalul Global Privacy Control (GPC), îl tratăm peste tot ca „Doar esențiale” și nu afișăm deloc bannerul de cookie-uri.",
+      "analyticsNote": "Cookie-urile de analiză se folosesc doar pe paginile publice (pagina principală, prețuri, pagini informative). În aplicație, unde lucrați cu facturi și date ale clienților, nu rulează niciodată nicio analiză. În UE/SEE, Regatul Unit, Elveția, Brazilia, Canada și statele SUA în care înregistrarea unei vizite necesită consimțământul tuturor părților (de ex. California, Pennsylvania, Florida, Washington) le activăm doar cu consimțământul dumneavoastră; dacă nu putem stabili unde vă aflați, de asemenea vă întrebăm. În rest rulează implicit și le puteți dezactiva oricând. Locația dumneavoastră este estimată doar din țara și statul raportate de rețeaua care livrează site-ul și nu este stocată. Clarity este operat de Microsoft; datele pot fi prelucrate în afara UE în baza Cadrului UE-SUA privind confidențialitatea datelor. Google Analytics este furnizat de Google Ireland Ltd. împreună cu Google LLC; datele pot fi prelucrate și în SUA în baza Cadrului UE-SUA privind confidențialitatea datelor. Îl folosim fără funcții de publicitate și fără semnale Google și nu îi trimitem ID de utilizator, adresă de e-mail sau date din facturi. Dacă browserul dumneavoastră trimite semnalul Global Privacy Control (GPC), îl tratăm peste tot ca „Doar esențiale” și nu afișăm deloc bannerul de cookie-uri.",
       "attributionNote": "Informația despre de unde ați venit (billanta_src) nu este stocată nicăieri înainte de consimțământ: este păstrată doar în memoria paginii deschise, iar cookie-ul este scris abia după ce permiteți analiza. Dacă refuzați sau vă retrageți consimțământul, îl ștergem.",
       "schoolsNote": "Pe paginile pentru școli (/for-schools), pentru alăturarea la o clasă (/join) și în accesul elevului la clasă nu rulăm deloc analiză, nici cu consimțământ: le folosesc copii, care nu își pot da singuri un consimțământ valabil. Bannerul de cookie-uri nu se deschide acolo de la sine.",
       "withdraw": "Vă puteți modifica sau retrage consimțământul oricând cu butonul de mai jos sau cu linkul „Setări cookie-uri” din subsolul site-ului.",

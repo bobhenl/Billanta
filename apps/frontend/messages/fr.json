@@ -4792,6 +4792,7 @@
             "Google : connexion avec Google et sauvegardes sur le Google Drive propre de l’utilisateur, seulement si l’utilisateur les active.",
             "Telegram et Meta (WhatsApp) : uniquement si l’utilisateur associe son compte à une application de messagerie.",
             "Microsoft (Clarity) : mesure d’audience sur les pages publiques (uniquement avec consentement là où il est requis).",
+            "Google (Google Ireland Ltd. et Google LLC, Google Analytics) : statistiques de fréquentation des pages publiques (uniquement avec consentement là où il est requis).",
             "Au-delà, les données ne vont que là où l’utilisateur les envoie : à sa banque ou à PayPal via une connexion qu’il a activée (Fio, PSD2 via Enable Banking, PayPal), à ses propres webhooks et stockages de sauvegarde, et dans les e-mails à ses clients. Les recherches dans les registres publics (ARES, RPO, VIES et registres étrangers comme Companies House ou le registre IDE suisse) ne contiennent que le numéro d’entreprise, le numéro de TVA ou le nom de l’entreprise recherchée.",
             "La liste des sous-traitants de cet article est à jour à la date d’entrée en vigueur indiquée en haut. Nous annonçons les changements selon l’Accord de traitement des données."
           ]
@@ -4815,7 +4816,7 @@
         {
           "title": "Cookies et mesure d’audience",
           "body": [
-            "Les cookies nécessaires (connexion, langue, choix relatif aux cookies) sont toujours utilisés. Les cookies de mesure d’audience (Microsoft Clarity) ne sont utilisés que sur les pages publiques, jamais dans l’application de facturation, et uniquement avec consentement dans l’UE/EEE et dans les autres régions où la loi l’exige. Si le navigateur envoie un signal Global Privacy Control, nous le traitons comme un refus de la mesure d’audience. Pour plus de détails, voir la Politique relative aux cookies."
+            "Les cookies nécessaires (connexion, langue, choix relatif aux cookies) sont toujours utilisés. Les cookies de mesure d’audience (Microsoft Clarity et Google Analytics) ne sont utilisés que sur les pages publiques, jamais dans l’application de facturation, et uniquement avec consentement dans l’UE/EEE et dans les autres régions où la loi l’exige. Si le navigateur envoie un signal Global Privacy Control, nous le traitons comme un refus de la mesure d’audience. Pour plus de détails, voir la Politique relative aux cookies."
           ]
         },
         {
@@ -5399,7 +5400,7 @@
   "cookies": {
     "banner": {
       "title": "Cookies",
-      "body": "Les cookies essentiels sont nécessaires au fonctionnement du site. Les cookies analytiques (Microsoft Clarity et une note indiquant d’où vous venez) nous aident à l’améliorer – nous ne les activons qu’avec votre consentement.",
+      "body": "Les cookies essentiels sont nécessaires au fonctionnement du site. Les cookies analytiques (Microsoft Clarity, Google Analytics et une note indiquant d’où vous venez) nous aident à l’améliorer – nous ne les activons qu’avec votre consentement.",
       "more": "En savoir plus",
       "accept": "Tout accepter",
       "reject": "Essentiels uniquement",
@@ -5408,9 +5409,9 @@
       "necessary": "Essentiels",
       "necessaryHint": "Connexion, langue, votre choix concernant les cookies, le code d’un lien que vous avez suivi. Toujours actifs.",
       "analytics": "Analytiques",
-      "analyticsHint": "Microsoft Clarity : cartes de chaleur et enregistrements de sessions anonymes des pages publiques. Ainsi que votre provenance initiale (source de campagne ou site référent), enregistrée avec votre compte si vous en créez un.",
+      "analyticsHint": "Microsoft Clarity : cartes de chaleur et enregistrements de sessions anonymes des pages publiques. Google Analytics : statistiques de fréquentation des pages publiques (quelles pages sont lues et d’où viennent les visiteurs), sans fonctions publicitaires. Ainsi que votre provenance initiale (source de campagne ou site référent), enregistrée avec votre compte si vous en créez un.",
       "saved": "Préférences de cookies enregistrées",
-      "bodyDefault": "Les cookies essentiels sont nécessaires au fonctionnement du site. Les cookies analytiques (Microsoft Clarity et une note indiquant d’où vous venez) nous aident à l’améliorer et sont activés par défaut dans votre région – vous pouvez les désactiver ici."
+      "bodyDefault": "Les cookies essentiels sont nécessaires au fonctionnement du site. Les cookies analytiques (Microsoft Clarity, Google Analytics et une note indiquant d’où vous venez) nous aident à l’améliorer et sont activés par défaut dans votre région – vous pouvez les désactiver ici."
     },
     "page": {
       "title": "Politique relative aux cookies",
@@ -5490,10 +5491,14 @@
         "clarity": {
           "purpose": "Microsoft Clarity : mesure d’audience, cartes de chaleur et enregistrements de sessions. Uniquement avec consentement.",
           "duration": "1 jour à 1 an"
+        },
+        "googleAnalytics": {
+          "purpose": "Google Analytics : statistiques de fréquentation (distingue les visiteurs qui reviennent et maintient la session). Sans fonctions publicitaires ni identifiant utilisateur. Uniquement avec consentement.",
+          "duration": "13 mois"
         }
       },
       "functionalNote": "Les cookies fonctionnels ne sont créés que lorsque vous utilisez un lien qui en a besoin (une invitation, un code promo, le passage depuis une autre application) ou un choix dans l’application, et ne servent qu’à ce que vous vouliez faire avec ce lien ou ce choix. C’est pourquoi nous ne demandons pas de consentement pour eux. Nous ne les partageons avec personne.",
-      "analyticsNote": "Les cookies analytiques ne sont utilisés que sur les pages publiques (accueil, tarifs, pages d’information). Aucune mesure d’audience ne s’exécute jamais dans l’application, où vous travaillez avec les factures et les données clients. Dans l’UE/EEE, au Royaume-Uni, en Suisse, au Brésil, au Canada et dans les États américains où l’enregistrement d’une visite exige le consentement de toutes les parties (par ex. Californie, Pennsylvanie, Floride, Washington), nous ne les activons qu’avec votre consentement ; si nous ne pouvons pas déterminer où vous vous trouvez, nous vous le demandons aussi. Ailleurs, ils sont actifs par défaut et vous pouvez les désactiver à tout moment. Votre localisation est uniquement estimée à partir du pays et de l’État indiqués par le réseau qui distribue le site, et n’est pas conservée. Clarity est exploité par Microsoft ; les données peuvent être traitées hors de l’UE dans le cadre du Data Privacy Framework UE-États-Unis. Si votre navigateur envoie un signal Global Privacy Control (GPC), nous le traitons partout comme « Essentiels uniquement » et n’affichons pas du tout le bandeau cookies.",
+      "analyticsNote": "Les cookies analytiques ne sont utilisés que sur les pages publiques (accueil, tarifs, pages d’information). Aucune mesure d’audience ne s’exécute jamais dans l’application, où vous travaillez avec les factures et les données clients. Dans l’UE/EEE, au Royaume-Uni, en Suisse, au Brésil, au Canada et dans les États américains où l’enregistrement d’une visite exige le consentement de toutes les parties (par ex. Californie, Pennsylvanie, Floride, Washington), nous ne les activons qu’avec votre consentement ; si nous ne pouvons pas déterminer où vous vous trouvez, nous vous le demandons aussi. Ailleurs, ils sont actifs par défaut et vous pouvez les désactiver à tout moment. Votre localisation est uniquement estimée à partir du pays et de l’État indiqués par le réseau qui distribue le site, et n’est pas conservée. Clarity est exploité par Microsoft ; les données peuvent être traitées hors de l’UE dans le cadre du Data Privacy Framework UE-États-Unis. Google Analytics est fourni par Google Ireland Ltd. avec Google LLC ; les données peuvent aussi être traitées aux États-Unis dans le cadre du Data Privacy Framework UE-États-Unis. Nous l’utilisons sans fonctions publicitaires ni signaux Google, et nous ne lui transmettons aucun identifiant utilisateur, adresse e-mail ou donnée de facture. Si votre navigateur envoie un signal Global Privacy Control (GPC), nous le traitons partout comme « Essentiels uniquement » et n’affichons pas du tout le bandeau cookies.",
       "attributionNote": "Votre provenance (billanta_src) n’est stockée nulle part avant votre consentement : elle est seulement conservée dans la mémoire de la page ouverte, et le cookie n’est écrit qu’une fois les cookies analytiques autorisés. Si vous refusez ou retirez votre consentement, nous le supprimons.",
       "schoolsNote": "Sur les pages destinées aux écoles (/for-schools), sur celle permettant de rejoindre une classe (/join) et dans l’accès d’un élève à sa classe, nous n’exécutons aucune mesure d’audience, même avec consentement : des enfants les utilisent et ne peuvent pas donner eux-mêmes un consentement valable. Le bandeau cookies ne s’y ouvre pas de lui-même.",
       "withdraw": "Vous pouvez modifier ou retirer votre consentement à tout moment avec le bouton ci-dessous ou le lien « Paramètres des cookies » en pied de page du site.",

@@ -4792,6 +4792,7 @@
             "Google: Anmeldung mit Google und Sicherungen auf das eigene Google Drive des Nutzers, nur wenn der Nutzer sie einschaltet.",
             "Telegram und Meta (WhatsApp): nur wenn der Nutzer sein Konto mit einer Chat-App verknüpft.",
             "Microsoft (Clarity): Analyse auf öffentlichen Seiten (nur mit Einwilligung, wo diese erforderlich ist).",
+            "Google (Google Ireland Ltd. und Google LLC, Google Analytics): Besucherstatistiken auf öffentlichen Seiten (nur mit Einwilligung, wo diese erforderlich ist).",
             "Darüber hinaus gelangen Daten nur dorthin, wohin der Nutzer sie sendet: an seine Bank oder PayPal über eine von ihm aktivierte Verbindung (Fio, PSD2 über Enable Banking, PayPal), an eigene Webhooks und Backup-Speicher sowie per E-Mail an seine Kunden. Abfragen in öffentlichen Registern (ARES, RPO, VIES und ausländische Register wie Companies House oder das Schweizer UID-Register) enthalten nur die gesuchte Firmennummer, USt-IdNr. oder den gesuchten Firmennamen.",
             "Die Liste der Auftragsverarbeiter in diesem Abschnitt ist zum oben angegebenen Gültigkeitsdatum aktuell. Über Änderungen informieren wir nach dem Auftragsverarbeitungsvertrag."
           ]
@@ -4815,7 +4816,7 @@
         {
           "title": "Cookies und Analyse",
           "body": [
-            "Notwendige Cookies (Anmeldung, Sprache, Cookie-Auswahl) werden immer verwendet. Analyse-Cookies (Microsoft Clarity) werden nur auf öffentlichen Seiten verwendet, nie innerhalb der Rechnungs-App, und in der EU/im EWR sowie in anderen Regionen, in denen das Gesetz es verlangt, nur mit Einwilligung. Sendet der Browser ein Global-Privacy-Control-Signal, werten wir das als Ablehnung der Analyse. Einzelheiten finden Sie in der Cookie-Richtlinie."
+            "Notwendige Cookies (Anmeldung, Sprache, Cookie-Auswahl) werden immer verwendet. Analyse-Cookies (Microsoft Clarity und Google Analytics) werden nur auf öffentlichen Seiten verwendet, nie innerhalb der Rechnungs-App, und in der EU/im EWR sowie in anderen Regionen, in denen das Gesetz es verlangt, nur mit Einwilligung. Sendet der Browser ein Global-Privacy-Control-Signal, werten wir das als Ablehnung der Analyse. Einzelheiten finden Sie in der Cookie-Richtlinie."
           ]
         },
         {
@@ -5399,7 +5400,7 @@
   "cookies": {
     "banner": {
       "title": "Cookies",
-      "body": "Für den Betrieb der Website benötigen wir notwendige Cookies. Analyse-Cookies (Microsoft Clarity und ein Vermerk, woher Sie gekommen sind) helfen uns, sie zu verbessern – diese aktivieren wir nur mit Ihrer Einwilligung.",
+      "body": "Für den Betrieb der Website benötigen wir notwendige Cookies. Analyse-Cookies (Microsoft Clarity, Google Analytics und ein Vermerk, woher Sie gekommen sind) helfen uns, sie zu verbessern – diese aktivieren wir nur mit Ihrer Einwilligung.",
       "more": "Mehr erfahren",
       "accept": "Alle akzeptieren",
       "reject": "Nur notwendige",
@@ -5408,9 +5409,9 @@
       "necessary": "Notwendig",
       "necessaryHint": "Anmeldung, Sprache, Ihre Cookie-Auswahl, der Code aus einem aufgerufenen Link. Immer aktiv.",
       "analytics": "Analyse",
-      "analyticsHint": "Microsoft Clarity: anonyme Heatmaps und Sitzungsaufzeichnungen der öffentlichen Seiten. Dazu, woher Sie ursprünglich gekommen sind (Kampagnenquelle oder verlinkende Website) – gespeichert mit Ihrem Konto, wenn Sie sich registrieren.",
+      "analyticsHint": "Microsoft Clarity: anonyme Heatmaps und Sitzungsaufzeichnungen der öffentlichen Seiten. Google Analytics: Besucherstatistiken der öffentlichen Seiten (welche Seiten gelesen werden und woher Besucher kommen), ohne Werbefunktionen. Dazu, woher Sie ursprünglich gekommen sind (Kampagnenquelle oder verlinkende Website) – gespeichert mit Ihrem Konto, wenn Sie sich registrieren.",
       "saved": "Cookie-Einstellungen gespeichert",
-      "bodyDefault": "Für den Betrieb der Website benötigen wir notwendige Cookies. Analyse-Cookies (Microsoft Clarity und ein Vermerk, woher Sie gekommen sind) helfen uns, sie zu verbessern, und sind in Ihrer Region standardmäßig aktiv – Sie können sie hier deaktivieren."
+      "bodyDefault": "Für den Betrieb der Website benötigen wir notwendige Cookies. Analyse-Cookies (Microsoft Clarity, Google Analytics und ein Vermerk, woher Sie gekommen sind) helfen uns, sie zu verbessern, und sind in Ihrer Region standardmäßig aktiv – Sie können sie hier deaktivieren."
     },
     "page": {
       "title": "Cookie-Richtlinie",
@@ -5490,10 +5491,14 @@
         "clarity": {
           "purpose": "Microsoft Clarity: Reichweitenmessung, Heatmaps und Sitzungsaufzeichnungen. Nur mit Einwilligung.",
           "duration": "1 Tag bis 1 Jahr"
+        },
+        "googleAnalytics": {
+          "purpose": "Google Analytics: Besucherstatistiken (unterscheidet wiederkehrende Besucher und hält die Sitzung). Ohne Werbefunktionen und ohne Nutzer-ID. Nur mit Einwilligung.",
+          "duration": "13 Monate"
         }
       },
       "functionalNote": "Funktionale Cookies entstehen nur, wenn Sie einen Link nutzen, der sie benötigt (Einladung, Aktionscode, Wechsel von einer anderen App), oder eine Auswahl in der App treffen, und dienen nur dem, was Sie mit diesem Link oder dieser Auswahl bezweckt haben. Deshalb fragen wir dafür nicht nach einer Einwilligung. Wir geben sie an niemanden weiter.",
-      "analyticsNote": "Analyse-Cookies werden nur auf den öffentlichen Seiten verwendet (Startseite, Preise, Informationsseiten). In der App, in der Sie mit Rechnungen und Kundendaten arbeiten, läuft niemals eine Analyse. In der EU/im EWR, im Vereinigten Königreich, in der Schweiz, in Brasilien, Kanada und in den US-Bundesstaaten, in denen die Aufzeichnung eines Besuchs die Zustimmung aller Beteiligten erfordert (z. B. Kalifornien, Pennsylvania, Florida, Washington), aktivieren wir sie nur mit Ihrer Einwilligung; können wir Ihren Standort nicht bestimmen, fragen wir ebenfalls. Anderswo sind sie standardmäßig aktiv und Sie können sie jederzeit deaktivieren. Ihr Standort wird nur anhand des Landes und Bundesstaats geschätzt, die das Netzwerk meldet, das die Website ausliefert, und wird nicht gespeichert. Clarity wird von Microsoft betrieben; Daten können auf Grundlage des EU-US Data Privacy Framework außerhalb der EU verarbeitet werden. Sendet Ihr Browser ein Global Privacy Control (GPC)-Signal, behandeln wir es überall als „Nur notwendige“ und zeigen das Cookie-Banner gar nicht erst an.",
+      "analyticsNote": "Analyse-Cookies werden nur auf den öffentlichen Seiten verwendet (Startseite, Preise, Informationsseiten). In der App, in der Sie mit Rechnungen und Kundendaten arbeiten, läuft niemals eine Analyse. In der EU/im EWR, im Vereinigten Königreich, in der Schweiz, in Brasilien, Kanada und in den US-Bundesstaaten, in denen die Aufzeichnung eines Besuchs die Zustimmung aller Beteiligten erfordert (z. B. Kalifornien, Pennsylvania, Florida, Washington), aktivieren wir sie nur mit Ihrer Einwilligung; können wir Ihren Standort nicht bestimmen, fragen wir ebenfalls. Anderswo sind sie standardmäßig aktiv und Sie können sie jederzeit deaktivieren. Ihr Standort wird nur anhand des Landes und Bundesstaats geschätzt, die das Netzwerk meldet, das die Website ausliefert, und wird nicht gespeichert. Clarity wird von Microsoft betrieben; Daten können auf Grundlage des EU-US Data Privacy Framework außerhalb der EU verarbeitet werden. Google Analytics wird von Google Ireland Ltd. zusammen mit Google LLC bereitgestellt; Daten können auf Grundlage des EU-US Data Privacy Framework auch in den USA verarbeitet werden. Wir nutzen es ohne Werbefunktionen und ohne Google Signals und übermitteln keine Nutzer-ID, E-Mail-Adresse oder Rechnungsdaten. Sendet Ihr Browser ein Global Privacy Control (GPC)-Signal, behandeln wir es überall als „Nur notwendige“ und zeigen das Cookie-Banner gar nicht erst an.",
       "attributionNote": "Woher Sie gekommen sind (billanta_src), wird vor Ihrer Einwilligung nirgends gespeichert: Die Angabe liegt nur im Speicher der geöffneten Seite, und das Cookie wird erst geschrieben, wenn Sie die Analyse erlauben. Lehnen Sie ab oder widerrufen Sie die Einwilligung, löschen wir es.",
       "schoolsNote": "Auf den Seiten für Schulen (/for-schools), beim Beitritt zu einer Klasse (/join) und im Klassenzugang von Schülern läuft keinerlei Analyse, auch nicht mit Einwilligung: Diese Seiten nutzen Kinder, die selbst keine wirksame Einwilligung erteilen können. Das Cookie-Banner öffnet sich dort nicht von selbst.",
       "withdraw": "Ihre Einwilligung können Sie jederzeit über die Schaltfläche unten oder den Link „Cookie-Einstellungen“ in der Fußzeile der Website ändern oder widerrufen.",

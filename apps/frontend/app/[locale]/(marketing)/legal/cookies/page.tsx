@@ -22,8 +22,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
  * no maxAge in i18n/routing.ts), the consent cookie and region answer
  * (lib/consent.ts), the invoice list filters (lib/invoice-list-prefs.ts),
  * the link cookies (middleware.ts), the attribution cookie
- * (components/signup-attribution.tsx) and Clarity's cookies
- * (components/clarity.tsx).
+ * (components/signup-attribution.tsx), Clarity's cookies
+ * (components/clarity.tsx) and Google Analytics' (lib/google-analytics.ts).
  */
 const ROWS = [
   { name: 'authjs.session-token', category: 'necessary', key: 'session' },
@@ -41,7 +41,8 @@ const ROWS = [
   { name: 'billanta_inv_quick', category: 'functional', key: 'invoiceFilters' },
   { name: 'localStorage, sessionStorage', category: 'functional', key: 'preferences' },
   { name: 'billanta_src', category: 'analytics', key: 'attribution' },
-  { name: '_clck, _clsk, CLID, ANONCHK, MR, MUID, SM', category: 'analytics', key: 'clarity' }
+  { name: '_clck, _clsk, CLID, ANONCHK, MR, MUID, SM', category: 'analytics', key: 'clarity' },
+  { name: '_ga, _ga_<id>', category: 'analytics', key: 'googleAnalytics' }
 ] as const;
 
 function CategoryBadge({ category, label }: { category: (typeof ROWS)[number]['category']; label: string }) {

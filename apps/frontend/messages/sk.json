@@ -4792,6 +4792,7 @@
             "Google: prihlásenie cez Google a zálohy na vlastný Google Disk používateľa, len ak ich používateľ zapne.",
             "Telegram a Meta (WhatsApp): len ak používateľ prepojí účet s chatovou aplikáciou.",
             "Microsoft (Clarity): analytika verejných stránok (len so súhlasom tam, kde sa vyžaduje).",
+            "Google (Google Ireland Ltd. a Google LLC, Google Analytics): štatistiky návštevnosti verejných stránok (len so súhlasom tam, kde sa vyžaduje).",
             "Údaje sa ďalej odovzdávajú len tam, kam ich pošle sám používateľ: banka alebo PayPal cez zapnuté napojenie (Fio, PSD2 cez Enable Banking, PayPal), vlastné webhooky a úložiská záloh, e-maily odberateľom. Dopyty do verejných registrov (ARES, RPO, VIES a zahraničné registre ako Companies House alebo švajčiarsky register UID) obsahujú len hľadané IČO, DIČ alebo názov firmy.",
             "Zoznam sprostredkovateľov v tomto článku je aktuálny k dátumu účinnosti uvedenému hore. O zmenách informujeme podľa Zmluvy o spracúvaní."
           ]
@@ -4815,7 +4816,7 @@
         {
           "title": "Cookies a analytika",
           "body": [
-            "Nevyhnutné cookies (prihlásenie, jazyk, voľba cookies) používame vždy. Analytické cookies (Microsoft Clarity) len na verejných stránkach, nikdy v aplikácii s faktúrami; v EÚ/EHP a ďalších oblastiach, kde to zákon vyžaduje, len so súhlasom. Ak prehliadač posiela signál Global Privacy Control, berieme ho ako odmietnutie analytiky. Podrobnosti sú v Zásadách cookies."
+            "Nevyhnutné cookies (prihlásenie, jazyk, voľba cookies) používame vždy. Analytické cookies (Microsoft Clarity a Google Analytics) len na verejných stránkach, nikdy v aplikácii s faktúrami; v EÚ/EHP a ďalších oblastiach, kde to zákon vyžaduje, len so súhlasom. Ak prehliadač posiela signál Global Privacy Control, berieme ho ako odmietnutie analytiky. Podrobnosti sú v Zásadách cookies."
           ]
         },
         {
@@ -5399,7 +5400,7 @@
   "cookies": {
     "banner": {
       "title": "Cookies",
-      "body": "Nevyhnutné cookies potrebujeme, aby web fungoval. Analytické (Microsoft Clarity a údaj, odkiaľ ste k nám prišli) nám pomáhajú web zlepšovať – zapneme ich len s vaším súhlasom.",
+      "body": "Nevyhnutné cookies potrebujeme, aby web fungoval. Analytické (Microsoft Clarity, Google Analytics a údaj, odkiaľ ste k nám prišli) nám pomáhajú web zlepšovať – zapneme ich len s vaším súhlasom.",
       "more": "Viac informácií",
       "accept": "Prijať všetko",
       "reject": "Len nevyhnutné",
@@ -5408,9 +5409,9 @@
       "necessary": "Nevyhnutné",
       "necessaryHint": "Prihlásenie, jazyk, vaša voľba cookies, kód z odkazu, cez ktorý ste prišli. Nedá sa vypnúť.",
       "analytics": "Analytické",
-      "analyticsHint": "Microsoft Clarity: anonymné heatmapy a záznamy návštev verejných stránok. A odkiaľ ste k nám prvýkrát prišli (zdroj kampane alebo web s odkazom), uložené k účtu, ak sa zaregistrujete.",
+      "analyticsHint": "Microsoft Clarity: anonymné heatmapy a záznamy návštev verejných stránok. Google Analytics: štatistiky návštevnosti verejných stránok (ktoré stránky sa čítajú a odkiaľ návštevníci prichádzajú), bez reklamných funkcií. A odkiaľ ste k nám prvýkrát prišli (zdroj kampane alebo web s odkazom), uložené k účtu, ak sa zaregistrujete.",
       "saved": "Nastavenia cookies uložené",
-      "bodyDefault": "Nevyhnutné cookies potrebujeme, aby web fungoval. Analytické (Microsoft Clarity a údaj, odkiaľ ste k nám prišli) nám pomáhajú web zlepšovať a vo vašej oblasti ich máme zapnuté predvoleným nastavením – tu ich môžete vypnúť."
+      "bodyDefault": "Nevyhnutné cookies potrebujeme, aby web fungoval. Analytické (Microsoft Clarity, Google Analytics a údaj, odkiaľ ste k nám prišli) nám pomáhajú web zlepšovať a vo vašej oblasti ich máme zapnuté predvoleným nastavením – tu ich môžete vypnúť."
     },
     "page": {
       "title": "Zásady cookies",
@@ -5490,10 +5491,14 @@
         "clarity": {
           "purpose": "Microsoft Clarity: meranie návštevnosti, heatmapy a záznamy návštev. Len so súhlasom.",
           "duration": "1 deň až 1 rok"
+        },
+        "googleAnalytics": {
+          "purpose": "Google Analytics: štatistiky návštevnosti (rozlíši vracajúcich sa návštevníkov a udržiava reláciu). Bez reklamných funkcií a bez ID používateľa. Len so súhlasom.",
+          "duration": "13 mesiacov"
         }
       },
       "functionalNote": "Funkčné cookies vznikajú len vtedy, keď sami použijete odkaz, ktorý ich potrebuje (pozvánka, promo kód, prechod z inej aplikácie), alebo voľbu v aplikácii, a slúžia len na to, čo ste týmto odkazom alebo voľbou chceli. Preto na ne nežiadame súhlas. Nikomu ich neposkytujeme.",
-      "analyticsNote": "Analytické cookies používame len na verejných stránkach (úvod, cenník, informačné stránky). V aplikácii, kde pracujete s faktúrami a údajmi o odberateľoch, sa žiadna analytika nespúšťa. V EÚ/EHP, Spojenom kráľovstve, Švajčiarsku, Brazílii, Kanade a v amerických štátoch, kde nahrávanie návštevy vyžaduje súhlas všetkých strán (napr. Kalifornia, Pensylvánia, Florida, Washington), ich zapneme len s vaším súhlasom; ak vašu polohu nespoznáme, pýtame sa tiež. Inde bežia predvoleným nastavením a môžete ich kedykoľvek vypnúť. Polohu odhadujeme len podľa krajiny a štátu, ktoré hlási sieť doručujúca web – neukladáme ju. Clarity prevádzkuje Microsoft; údaje môžu byť spracované aj mimo EÚ v rámci EU-US Data Privacy Framework. Ak váš prehliadač posiela signál Global Privacy Control (GPC), berieme ho všade ako „Len nevyhnutné“ a okno s cookies vôbec nezobrazíme.",
+      "analyticsNote": "Analytické cookies používame len na verejných stránkach (úvod, cenník, informačné stránky). V aplikácii, kde pracujete s faktúrami a údajmi o odberateľoch, sa žiadna analytika nespúšťa. V EÚ/EHP, Spojenom kráľovstve, Švajčiarsku, Brazílii, Kanade a v amerických štátoch, kde nahrávanie návštevy vyžaduje súhlas všetkých strán (napr. Kalifornia, Pensylvánia, Florida, Washington), ich zapneme len s vaším súhlasom; ak vašu polohu nespoznáme, pýtame sa tiež. Inde bežia predvoleným nastavením a môžete ich kedykoľvek vypnúť. Polohu odhadujeme len podľa krajiny a štátu, ktoré hlási sieť doručujúca web – neukladáme ju. Clarity prevádzkuje Microsoft; údaje môžu byť spracované aj mimo EÚ v rámci EU-US Data Privacy Framework. Google Analytics poskytuje Google Ireland Ltd. spolu s Google LLC; údaje môžu byť spracované aj v USA v rámci EU-US Data Privacy Framework. Používame ho bez reklamných funkcií a bez Google signálov a neposielame mu ID používateľa, e-mail ani údaje z faktúr. Ak váš prehliadač posiela signál Global Privacy Control (GPC), berieme ho všade ako „Len nevyhnutné“ a okno s cookies vôbec nezobrazíme.",
       "attributionNote": "Údaj o tom, odkiaľ ste prišli (billanta_src), si pred udelením súhlasu nikam neukladáme: len ho držíme v pamäti otvorenej stránky a súbor cookie zapíšeme až po súhlase s analytikou. Keď súhlas odmietnete alebo odvoláte, cookie zmažeme.",
       "schoolsNote": "Na stránkach pre školy (/for-schools) a na vstup do triedy (/join) ani v žiackom prístupe do triedy nespúšťame žiadnu analytiku, a to ani so súhlasom: používajú ich deti, ktoré samy platný súhlas dať nemôžu. Okno s cookies sa tam samo neotvára.",
       "withdraw": "Súhlas môžete kedykoľvek zmeniť alebo odvolať tlačidlom nižšie alebo odkazom „Nastavenia cookies“ v pätičke webu.",

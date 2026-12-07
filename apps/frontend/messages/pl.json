@@ -4792,6 +4792,7 @@
             "Google: logowanie przez Google i kopie zapasowe na własny Dysk Google użytkownika, tylko jeśli użytkownik je włączy.",
             "Telegram i Meta (WhatsApp): tylko jeśli użytkownik połączy swoje konto z komunikatorem.",
             "Microsoft (Clarity): analityka na stronach publicznych (tylko za zgodą tam, gdzie jest wymagana).",
+            "Google (Google Ireland Ltd. i Google LLC, Google Analytics): statystyki odwiedzin stron publicznych (tylko za zgodą tam, gdzie jest wymagana).",
             "Poza tym dane trafiają tylko tam, dokąd wyśle je użytkownik: do jego banku lub PayPala przez połączenie, które włączył (Fio, PSD2 przez Enable Banking, PayPal), do jego własnych webhooków i magazynów kopii zapasowych oraz w e-mailach do jego klientów. Zapytania do publicznych rejestrów (ARES, RPO, VIES i rejestrów zagranicznych, takich jak Companies House lub szwajcarski rejestr UID) zawierają tylko wyszukiwany numer firmy, numer VAT lub nazwę firmy.",
             "Lista podmiotów przetwarzających w tym artykule jest aktualna na dzień wejścia w życie podany na górze. O zmianach informujemy zgodnie z Umową powierzenia przetwarzania."
           ]
@@ -4815,7 +4816,7 @@
         {
           "title": "Pliki cookie i analityka",
           "body": [
-            "Niezbędne pliki cookie (logowanie, język, wybór dotyczący cookie) są używane zawsze. Analityczne pliki cookie (Microsoft Clarity) są używane tylko na stronach publicznych, nigdy w aplikacji do fakturowania, i tylko za zgodą w UE/EOG oraz innych regionach, w których wymaga tego prawo. Jeśli przeglądarka wysyła sygnał Global Privacy Control, traktujemy go jako odmowę analityki. Szczegóły znajdziesz w Polityce plików cookie."
+            "Niezbędne pliki cookie (logowanie, język, wybór dotyczący cookie) są używane zawsze. Analityczne pliki cookie (Microsoft Clarity i Google Analytics) są używane tylko na stronach publicznych, nigdy w aplikacji do fakturowania, i tylko za zgodą w UE/EOG oraz innych regionach, w których wymaga tego prawo. Jeśli przeglądarka wysyła sygnał Global Privacy Control, traktujemy go jako odmowę analityki. Szczegóły znajdziesz w Polityce plików cookie."
           ]
         },
         {
@@ -5399,7 +5400,7 @@
   "cookies": {
     "banner": {
       "title": "Pliki cookie",
-      "body": "Niezbędne pliki cookie są potrzebne do działania strony. Analityka (Microsoft Clarity i zapis, skąd przyszedłeś) pomaga nam ją ulepszać – włączamy ją tylko za Twoją zgodą.",
+      "body": "Niezbędne pliki cookie są potrzebne do działania strony. Analityka (Microsoft Clarity, Google Analytics i zapis, skąd przyszedłeś) pomaga nam ją ulepszać – włączamy ją tylko za Twoją zgodą.",
       "more": "Dowiedz się więcej",
       "accept": "Akceptuj wszystkie",
       "reject": "Tylko niezbędne",
@@ -5408,9 +5409,9 @@
       "necessary": "Niezbędne",
       "necessaryHint": "Logowanie, język, Twój wybór dotyczący cookie, kod z linku, z którego przyszedłeś. Zawsze włączone.",
       "analytics": "Analityczne",
-      "analyticsHint": "Microsoft Clarity: anonimowe mapy cieplne i nagrania sesji na stronach publicznych. Do tego, skąd przyszedłeś po raz pierwszy (źródło kampanii lub strona odsyłająca), zapisywane z Twoim kontem, jeśli się zarejestrujesz.",
+      "analyticsHint": "Microsoft Clarity: anonimowe mapy cieplne i nagrania sesji na stronach publicznych. Google Analytics: statystyki odwiedzin stron publicznych (które strony są czytane i skąd przychodzą odwiedzający), bez funkcji reklamowych. Do tego, skąd przyszedłeś po raz pierwszy (źródło kampanii lub strona odsyłająca), zapisywane z Twoim kontem, jeśli się zarejestrujesz.",
       "saved": "Ustawienia cookie zapisane",
-      "bodyDefault": "Niezbędne pliki cookie są potrzebne do działania strony. Analityka (Microsoft Clarity i zapis, skąd przyszedłeś) pomaga nam ją ulepszać i w Twoim regionie jest domyślnie włączona – tutaj możesz ją wyłączyć."
+      "bodyDefault": "Niezbędne pliki cookie są potrzebne do działania strony. Analityka (Microsoft Clarity, Google Analytics i zapis, skąd przyszedłeś) pomaga nam ją ulepszać i w Twoim regionie jest domyślnie włączona – tutaj możesz ją wyłączyć."
     },
     "page": {
       "title": "Polityka plików cookie",
@@ -5490,10 +5491,14 @@
         "clarity": {
           "purpose": "Microsoft Clarity: pomiar ruchu, mapy cieplne i nagrania sesji. Tylko za zgodą.",
           "duration": "Od 1 dnia do 1 roku"
+        },
+        "googleAnalytics": {
+          "purpose": "Google Analytics: statystyki odwiedzin (rozpoznaje powracających odwiedzających i utrzymuje sesję). Bez funkcji reklamowych i bez identyfikatora użytkownika. Tylko za zgodą.",
+          "duration": "13 miesięcy"
         }
       },
       "functionalNote": "Funkcjonalne pliki cookie powstają tylko wtedy, gdy użyjesz linku, który ich wymaga (zaproszenie, kod promocyjny, przeniesienie z innej aplikacji), lub dokonasz wyboru w aplikacji, i służą tylko temu, o co Ci chodziło przy tym linku lub wyborze. Dlatego nie prosimy o zgodę na nie. Nie udostępniamy ich nikomu.",
-      "analyticsNote": "Analityczne pliki cookie są używane tylko na stronach publicznych (strona główna, cennik, strony informacyjne). W aplikacji, w której pracujesz z fakturami i danymi klientów, nigdy nie działa żadna analityka. W UE/EOG, Wielkiej Brytanii, Szwajcarii, Brazylii, Kanadzie i w tych stanach USA, w których nagrywanie wizyty wymaga zgody wszystkich stron (np. Kalifornia, Pensylwania, Floryda, Waszyngton), włączamy je tylko za Twoją zgodą; jeśli nie możemy ustalić, gdzie jesteś, również pytamy. Gdzie indziej działają domyślnie i możesz je w każdej chwili wyłączyć. Twoja lokalizacja jest szacowana tylko na podstawie kraju i stanu zgłaszanych przez sieć dostarczającą stronę i nie jest przechowywana. Clarity jest obsługiwane przez Microsoft; dane mogą być przetwarzane poza UE na podstawie ram ochrony danych UE-USA (Data Privacy Framework). Jeśli Twoja przeglądarka wysyła sygnał Global Privacy Control (GPC), wszędzie traktujemy go jako „Tylko niezbędne” i w ogóle nie wyświetlamy banera cookie.",
+      "analyticsNote": "Analityczne pliki cookie są używane tylko na stronach publicznych (strona główna, cennik, strony informacyjne). W aplikacji, w której pracujesz z fakturami i danymi klientów, nigdy nie działa żadna analityka. W UE/EOG, Wielkiej Brytanii, Szwajcarii, Brazylii, Kanadzie i w tych stanach USA, w których nagrywanie wizyty wymaga zgody wszystkich stron (np. Kalifornia, Pensylwania, Floryda, Waszyngton), włączamy je tylko za Twoją zgodą; jeśli nie możemy ustalić, gdzie jesteś, również pytamy. Gdzie indziej działają domyślnie i możesz je w każdej chwili wyłączyć. Twoja lokalizacja jest szacowana tylko na podstawie kraju i stanu zgłaszanych przez sieć dostarczającą stronę i nie jest przechowywana. Clarity jest obsługiwane przez Microsoft; dane mogą być przetwarzane poza UE na podstawie ram ochrony danych UE-USA (Data Privacy Framework). Google Analytics dostarcza Google Ireland Ltd. wraz z Google LLC; dane mogą być przetwarzane także w USA na podstawie ram ochrony danych UE-USA (Data Privacy Framework). Używamy go bez funkcji reklamowych i bez sygnałów Google i nie przekazujemy mu identyfikatora użytkownika, adresu e-mail ani danych z faktur. Jeśli Twoja przeglądarka wysyła sygnał Global Privacy Control (GPC), wszędzie traktujemy go jako „Tylko niezbędne” i w ogóle nie wyświetlamy banera cookie.",
       "attributionNote": "Informacja, skąd przyszedłeś (billanta_src), nie jest nigdzie zapisywana przed wyrażeniem zgody: jest przechowywana tylko w pamięci otwartej strony, a plik cookie zostaje zapisany dopiero, gdy zezwolisz na analitykę. Jeśli odmówisz lub wycofasz zgodę, usuwamy go.",
       "schoolsNote": "Na stronach dla szkół (/for-schools), do dołączania do klasy (/join) i w dostępie ucznia do klasy nie uruchamiamy żadnej analityki, nawet za zgodą: korzystają z nich dzieci, które nie mogą same udzielić ważnej zgody. Baner cookie nie otwiera się tam sam.",
       "withdraw": "Zgodę możesz w każdej chwili zmienić lub wycofać przyciskiem poniżej lub linkiem „Ustawienia cookie” w stopce strony.",

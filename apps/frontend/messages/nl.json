@@ -4792,6 +4792,7 @@
             "Google: inloggen met Google en back-ups naar de eigen Google Drive van de gebruiker, alleen als de gebruiker die aanzet.",
             "Telegram en Meta (WhatsApp): alleen als de gebruiker zijn account aan een chatapp koppelt.",
             "Microsoft (Clarity): analyse op openbare pagina’s (alleen met toestemming waar die vereist is).",
+            "Google (Google Ireland Ltd. en Google LLC, Google Analytics): bezoekersstatistieken op openbare pagina’s (alleen met toestemming waar die vereist is).",
             "Verder gaan gegevens alleen naar waar de gebruiker ze naartoe stuurt: zijn bank of PayPal via een koppeling die hij heeft ingeschakeld (Fio, PSD2 via Enable Banking, PayPal), zijn eigen webhooks en back-upopslag, en e-mails aan zijn klanten. Zoekopdrachten in openbare registers (ARES, RPO, VIES en buitenlandse registers zoals Companies House of het Zwitserse UID-register) bevatten alleen het gezochte bedrijfsnummer, btw-nummer of de bedrijfsnaam.",
             "De lijst van verwerkers in dit artikel is actueel op de ingangsdatum die bovenaan staat. Wijzigingen melden we volgens de verwerkersovereenkomst."
           ]
@@ -4815,7 +4816,7 @@
         {
           "title": "Cookies en analyse",
           "body": [
-            "Noodzakelijke cookies (inloggen, taal, cookiekeuze) worden altijd gebruikt. Analytische cookies (Microsoft Clarity) worden alleen op openbare pagina’s gebruikt, nooit in de factuurapp zelf, en alleen met toestemming in de EU/EER en andere regio’s waar de wet dat vereist. Stuurt de browser een Global Privacy Control-signaal, dan behandelen we dat als weigering van analyse. Zie het cookiebeleid voor details."
+            "Noodzakelijke cookies (inloggen, taal, cookiekeuze) worden altijd gebruikt. Analytische cookies (Microsoft Clarity en Google Analytics) worden alleen op openbare pagina’s gebruikt, nooit in de factuurapp zelf, en alleen met toestemming in de EU/EER en andere regio’s waar de wet dat vereist. Stuurt de browser een Global Privacy Control-signaal, dan behandelen we dat als weigering van analyse. Zie het cookiebeleid voor details."
           ]
         },
         {
@@ -5399,7 +5400,7 @@
   "cookies": {
     "banner": {
       "title": "Cookies",
-      "body": "Essentiële cookies hebben we nodig om de site te laten werken. Analytische cookies (Microsoft Clarity en een notitie van waar je vandaan kwam) helpen ons de site te verbeteren – die zetten we alleen aan met je toestemming.",
+      "body": "Essentiële cookies hebben we nodig om de site te laten werken. Analytische cookies (Microsoft Clarity, Google Analytics en een notitie van waar je vandaan kwam) helpen ons de site te verbeteren – die zetten we alleen aan met je toestemming.",
       "more": "Meer informatie",
       "accept": "Alles accepteren",
       "reject": "Alleen essentiële",
@@ -5408,9 +5409,9 @@
       "necessary": "Essentieel",
       "necessaryHint": "Inloggen, taal, je cookiekeuze, de code uit een link die je hebt gevolgd. Altijd aan.",
       "analytics": "Analytisch",
-      "analyticsHint": "Microsoft Clarity: anonieme heatmaps en sessie-opnames van de openbare pagina's. Plus waar je voor het eerst vandaan kwam (campagnebron of verwijzende site), opgeslagen bij je account als je je registreert.",
+      "analyticsHint": "Microsoft Clarity: anonieme heatmaps en sessie-opnames van de openbare pagina's. Google Analytics: bezoekersstatistieken van de openbare pagina's (welke pagina's gelezen worden en waar bezoekers vandaan komen), zonder advertentiefuncties. Plus waar je voor het eerst vandaan kwam (campagnebron of verwijzende site), opgeslagen bij je account als je je registreert.",
       "saved": "Cookievoorkeuren opgeslagen",
-      "bodyDefault": "Essentiële cookies hebben we nodig om de site te laten werken. Analytische cookies (Microsoft Clarity en een notitie van waar je vandaan kwam) helpen ons de site te verbeteren en staan in jouw regio standaard aan – je kunt ze hier uitzetten."
+      "bodyDefault": "Essentiële cookies hebben we nodig om de site te laten werken. Analytische cookies (Microsoft Clarity, Google Analytics en een notitie van waar je vandaan kwam) helpen ons de site te verbeteren en staan in jouw regio standaard aan – je kunt ze hier uitzetten."
     },
     "page": {
       "title": "Cookiebeleid",
@@ -5490,10 +5491,14 @@
         "clarity": {
           "purpose": "Microsoft Clarity: bezoekersmeting, heatmaps en sessie-opnames. Alleen met toestemming.",
           "duration": "1 dag tot 1 jaar"
+        },
+        "googleAnalytics": {
+          "purpose": "Google Analytics: bezoekersstatistieken (herkent terugkerende bezoekers en houdt de sessie bij). Zonder advertentiefuncties en zonder gebruikers-ID. Alleen met toestemming.",
+          "duration": "13 maanden"
         }
       },
       "functionalNote": "Functionele cookies worden alleen aangemaakt als je een link gebruikt die ze nodig heeft (een uitnodiging, een promocode, overstappen van een andere app) of een keuze maakt in de app, en dienen alleen voor wat je met die link of keuze bedoelde. Daarom vragen we er geen toestemming voor. We delen ze met niemand.",
-      "analyticsNote": "Analytische cookies gebruiken we alleen op de openbare pagina's (home, prijzen, informatiepagina's). In de app, waar je met facturen en klantgegevens werkt, draait nooit analytics. In de EU/EER, het Verenigd Koninkrijk, Zwitserland, Brazilië, Canada en de Amerikaanse staten waar het opnemen van een bezoek toestemming van alle partijen vereist (bijv. Californië, Pennsylvania, Florida, Washington), zetten we ze alleen aan met je toestemming; als we niet kunnen zien waar je bent, vragen we het ook. Elders staan ze standaard aan en kun je ze altijd uitzetten. Je locatie wordt alleen geschat op basis van het land en de staat die het netwerk doorgeeft dat de site levert, en wordt niet opgeslagen. Clarity wordt beheerd door Microsoft; gegevens kunnen buiten de EU worden verwerkt onder het EU-US Data Privacy Framework. Als je browser een Global Privacy Control-signaal (GPC) stuurt, behandelen we dat overal als \"Alleen essentiële\" en tonen we de cookiebanner helemaal niet.",
+      "analyticsNote": "Analytische cookies gebruiken we alleen op de openbare pagina's (home, prijzen, informatiepagina's). In de app, waar je met facturen en klantgegevens werkt, draait nooit analytics. In de EU/EER, het Verenigd Koninkrijk, Zwitserland, Brazilië, Canada en de Amerikaanse staten waar het opnemen van een bezoek toestemming van alle partijen vereist (bijv. Californië, Pennsylvania, Florida, Washington), zetten we ze alleen aan met je toestemming; als we niet kunnen zien waar je bent, vragen we het ook. Elders staan ze standaard aan en kun je ze altijd uitzetten. Je locatie wordt alleen geschat op basis van het land en de staat die het netwerk doorgeeft dat de site levert, en wordt niet opgeslagen. Clarity wordt beheerd door Microsoft; gegevens kunnen buiten de EU worden verwerkt onder het EU-US Data Privacy Framework. Google Analytics wordt geleverd door Google Ireland Ltd. samen met Google LLC; gegevens kunnen ook in de VS worden verwerkt onder het EU-US Data Privacy Framework. We gebruiken het zonder advertentiefuncties en zonder Google-signalen, en sturen er geen gebruikers-ID, e-mailadres of factuurgegevens naar. Als je browser een Global Privacy Control-signaal (GPC) stuurt, behandelen we dat overal als \"Alleen essentiële\" en tonen we de cookiebanner helemaal niet.",
       "attributionNote": "Waar je vandaan kwam (billanta_src) slaan we nergens op voordat je toestemming geeft: het staat alleen in het geheugen van de geopende pagina, en de cookie wordt pas geschreven zodra je analytics toestaat. Als je weigert of je toestemming intrekt, verwijderen we hem.",
       "schoolsNote": "Op de pagina's voor scholen (/for-schools), voor aansluiten bij een klas (/join) en in de klastoegang van een leerling draaien we helemaal geen analytics, ook niet met toestemming: kinderen gebruiken ze en kunnen zelf geen geldige toestemming geven. De cookiebanner opent daar niet vanzelf.",
       "withdraw": "Je kunt je toestemming altijd wijzigen of intrekken met de knop hieronder of via de link “Cookie-instellingen” in de voettekst van de site.",
