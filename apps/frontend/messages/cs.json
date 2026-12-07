@@ -2171,6 +2171,7 @@
       "countryHint": "Dvoupísmenný kód země: CZ, SK, DE…",
       "registryNoteHint": "Firmy zapsané v obchodním rejstříku ho musí uvádět na fakturách. OSVČ může nechat prázdné.",
       "ibanHint": "Stačí vyplnit číslo účtu a kód banky – IBAN je potřeba hlavně pro platby ze zahraničí.",
+      "ibanHintSwissQr": "Faktury ve CHF a EUR dostanou švýcarskou QR fakturu s tímto IBAN. Když zadáte QR-IBAN, každá faktura dostane QR referenci, jinak referenci RF z čísla faktury.",
       "defaultDueDaysHint": "Kolik dní po vystavení je nová faktura splatná. Běžně 14.",
       "defaultsMoved": "Výchozí hodnoty faktur najdete v",
       "defaultsLink": "Nastavení › Faktury",

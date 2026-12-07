@@ -2171,6 +2171,7 @@
       "countryHint": "Codul țării din două litere: CZ, SK, DE…",
       "registryNoteHint": "Firmele înscrise în registrul comerțului trebuie să îl menționeze pe facturi. Liber-profesioniștii pot lăsa câmpul gol.",
       "ibanHint": "Numărul de cont și codul băncii sunt suficiente – IBAN-ul este necesar mai ales pentru plățile din străinătate.",
+      "ibanHintSwissQr": "Facturile în CHF și EUR primesc o factură QR elvețiană cu acest IBAN. Cu un QR-IBAN fiecare factură primește o referință QR, altfel o referință RF formată din numărul facturii.",
       "defaultDueDaysHint": "La câte zile de la emitere este scadentă o factură nouă. De obicei 14.",
       "defaultsMoved": "Valorile implicite pentru facturi se află în",
       "defaultsLink": "Setări › Facturi",

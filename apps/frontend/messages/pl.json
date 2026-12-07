@@ -2171,6 +2171,7 @@
       "countryHint": "Dwuliterowy kod kraju: CZ, SK, DE…",
       "registryNoteHint": "Spółki wpisane do rejestru handlowego muszą to podawać na fakturach. Przedsiębiorcy jednoosobowi mogą zostawić puste pole.",
       "ibanHint": "Wystarczy numer konta i kod banku – IBAN jest potrzebny głównie do płatności z zagranicy.",
+      "ibanHintSwissQr": "Faktury w CHF i EUR otrzymują szwajcarski QR-rachunek z tym numerem IBAN. Przy QR-IBAN każda faktura dostaje referencję QR, w przeciwnym razie referencję RF utworzoną z numeru faktury.",
       "defaultDueDaysHint": "Ile dni po wystawieniu przypada termin płatności nowej faktury. Zwykle 14.",
       "defaultsMoved": "Domyślne ustawienia faktur znajdziesz w",
       "defaultsLink": "Ustawienia › Faktury",

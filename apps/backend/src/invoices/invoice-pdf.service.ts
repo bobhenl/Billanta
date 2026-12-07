@@ -34,6 +34,20 @@ import {
   type SealedPdfAmounts,
   type SealedPdfQrPlan,
   type SealedQrInvoicePlan,
+  creditorReferenceFrom,
+  hasSwissQrBill,
+  isQrIban,
+  isSealed,
+  isSwissQrAccount,
+  qrReferenceFrom,
+  splitSwissStreet,
+  swissQrBillPayload,
+  swissQrLanguage,
+  swissQrSlipTexts,
+  swissQrText,
+  validateSwissQrBill,
+  type SwissQrAddress,
+  type SwissQrBillInput,
 } from "@faktur/cz-compliance";
 import { generatePayBySquareString } from "@faktur/cz-compliance/pay-by-square";
 import PDFDocument from "pdfkit";
@@ -451,7 +465,10 @@ export class InvoicePdfService {
       qrMode !== "off" &&
       invoice.paymentMethod === "bank_transfer" &&
       // A pack country gets a code only for a euro invoice (EPC), so its draft keeps no place for one otherwise.
-      (isLegacyCountry(tenantTaxCountry(tenant)) || invoice.currency === "EUR");
+      // CH and LI print the QR-bill slip instead, from the issued document only.
+      (isLegacyCountry(tenantTaxCountry(tenant)) || (invoice.currency === "EUR" && !hasSwissQrBill(tenantTaxCountry(tenant))));
+    // The Swiss QR-bill replaces the payment code for CH and LI. It needs the amount, so not with sealed amounts.
+    const swissQrBill = wantsQr && qrMode !== "link" && !sealedAmounts ? this.swissQrBill(invoice, contact, tenant, totals, payable) : null;
 
     // With the credit switched off the document carries no trace of Billanta, metadata included.
     const credit = brandCreditFor(tenant, documentSiteLocale(lang), "pdf");
@@ -539,6 +556,7 @@ export class InvoicePdfService {
       },
       credit: credit ? { text: `${credit.label} · ${siteUrl().replace(/^https?:\/\//, "")}`, url: credit.url } : null,
       watermark: variant ? { stamp: demoWatermarkText(lang, variant), footer: demoFooterText(lang, variant) } : null,
+      swissQrBill,
       ...(sealedAmounts
         ? {
             sealedAmounts: {
@@ -792,6 +810,79 @@ export class InvoicePdfService {
     });
     // EPC069-12 asks for error correction level M.
     return payload ? { png: await QRCode.toBuffer(payload, { type: "png", margin: 1, width: 280, errorCorrectionLevel: "M" }), kind: "epc" } : null;
+  }
+
+  /**
+   * The Swiss QR-bill of a CH / LI company: payment part and receipt for
+   * what is left to pay by transfer. A QR-IBAN gets a QR reference from the
+   * variable symbol or the invoice number; a normal IBAN an RF creditor
+   * reference from the invoice number. Null when anything the guidelines
+   * require is missing (address, a CH/LI account, CHF or EUR), rather than
+   * a slip a bank would reject.
+   */
+  private swissQrBill(invoice: InvoiceRow, contact: ContactRow, tenant: TenantRow, totals: InvoiceVatBreakdown, payable: boolean) {
+    if (!hasSwissQrBill(tenantTaxCountry(tenant))) return null;
+    const amount =
+      invoice.status === "paid" ? 0 : Math.max(0, Math.round((totals.totalWithVat - Number(invoice.amountPaid ?? 0)) * 100) / 100);
+    if (!payable || !(amount > 0) || invoice.paymentMethod !== "bank_transfer") return null;
+    const currency = invoice.currency.toUpperCase() as SwissQrBillInput["currency"];
+    if (currency !== "CHF" && currency !== "EUR") return null;
+    const account = tenant.bankAccountIban?.replace(/\s+/g, "").toUpperCase() ?? "";
+    if (!isSwissQrAccount(account)) return null;
+
+    const text = (value: string | null | undefined, max: number) => swissQrText(value).slice(0, max).trim();
+    const address = (name: string | null | undefined, street: string | null | undefined, postal: string | null | undefined, town: string | null | undefined, country: string | null | undefined): SwissQrAddress | null => {
+      const parts = splitSwissStreet(swissQrText(street));
+      const out = {
+        name: text(name, 70),
+        street: text(parts.street, 70),
+        buildingNumber: text(parts.buildingNumber, 16),
+        postalCode: text(postal, 16),
+        town: text(town, 35),
+        country: (country ?? "").trim().toUpperCase(),
+      };
+      return out.name && out.postalCode && out.town && /^[A-Z]{2}$/.test(out.country) ? out : null;
+    };
+    const creditor = address(tenant.legalName, tenant.addressStreet, tenant.addressPostalCode, tenant.addressCity, tenant.addressCountry);
+    if (!creditor) return null;
+    // An encrypted buyer stays off the slip: the payer fills in the blank box.
+    const buyerSealed = [contact.legalName, contact.addressStreet, contact.addressPostalCode, contact.addressCity].some((v) => !!v && isSealed(v));
+    const debtor = buyerSealed
+      ? null
+      : address(contact.legalName, contact.addressStreet, contact.addressPostalCode, contact.addressCity, contact.addressCountry);
+
+    let reference: string | null;
+    if (isQrIban(account)) {
+      // v2.4: a QR-IBAN with its QR reference is for CHF only.
+      if (currency !== "CHF") return null;
+      reference = qrReferenceFrom(invoice.variableSymbol || invoice.invoiceNumber || "");
+      if (!reference) return null;
+    } else {
+      reference = creditorReferenceFrom(invoice.invoiceNumber ?? "");
+    }
+    const input: SwissQrBillInput = {
+      account,
+      creditor,
+      amount,
+      currency,
+      debtor,
+      reference,
+      message: text(invoice.invoiceNumber, 140) || null,
+    };
+    const payload = swissQrBillPayload(input);
+    if (!payload) {
+      const codes = validateSwissQrBill(input).map((e) => `${e.code}:${e.field}`);
+      this.logger.warn(`Swiss QR-bill skipped for invoice ${invoice.id}: ${codes.join(", ")}`);
+      return null;
+    }
+    // Chapter 6.1: error correction level M.
+    const matrix = QRCode.create(payload, { errorCorrectionLevel: "M" }).modules;
+    const slip = swissQrSlipTexts(input, swissQrLanguage(invoice.language));
+    return {
+      ...slip,
+      amount: slip.amount!,
+      qr: { size: matrix.size, modules: Array.from(matrix.data, (d) => (d ? "1" : "0")).join("") },
+    };
   }
 
   /** A code that opens the invoice's web page; a draft has no working page yet. */

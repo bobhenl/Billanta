@@ -3,7 +3,7 @@ import { COUNTRY_PACKS } from '../countries/index.js';
 import { isValidIban } from '../bank-account-validator.js';
 import { countryInvoiceSample, defaultCountryFor, hasSampleNames, sampleIban, samplePrice, sampleTaxId } from '../country-samples.js';
 
-const SAFE_NOW = ['AT', 'CY', 'DE', 'DK', 'EE', 'FI', 'IE', 'LT', 'LU', 'LV', 'MT', 'NL', 'SE', 'GB', 'CH', 'LI', 'AU', 'NZ', 'HK', 'US', 'CA'];
+const SAFE_NOW = ['AT', 'CY', 'DE', 'DK', 'EE', 'FI', 'IE', 'LT', 'LU', 'LV', 'MT', 'NL', 'SE', 'GB', 'CH', 'LI', 'AU', 'NZ', 'HK', 'SG', 'US', 'CA'];
 const DAY = '2026-12-06';
 
 describe('sampleTaxId', () => {
@@ -34,6 +34,7 @@ describe('sampleIban', () => {
   it('is null without an IBAN format', () => {
     expect(sampleIban('US')).toBeNull();
     expect(sampleIban('AU')).toBeNull();
+    expect(sampleIban('SG')).toBeNull();
   });
 });
 

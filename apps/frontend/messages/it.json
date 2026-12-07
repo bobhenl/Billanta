@@ -2171,6 +2171,7 @@
       "countryHint": "Codice paese di due lettere: CZ, SK, IT…",
       "registryNoteHint": "Le società iscritte nel registro delle imprese devono indicarlo sulle fatture. Le ditte individuali possono lasciarlo vuoto.",
       "ibanHint": "Bastano il numero di conto e il codice banca – l'IBAN serve soprattutto per i pagamenti dall'estero.",
+      "ibanHintSwissQr": "Le fatture in CHF ed EUR ricevono una QR-fattura svizzera con questo IBAN. Con un QR-IBAN ogni fattura riceve un riferimento QR, altrimenti un riferimento RF ricavato dal numero di fattura.",
       "defaultDueDaysHint": "Dopo quanti giorni dall'emissione scade una nuova fattura. Di solito 14.",
       "defaultsMoved": "Le impostazioni predefinite delle fatture si trovano in",
       "defaultsLink": "Impostazioni › Fatture",
