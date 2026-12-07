@@ -1,5 +1,21 @@
 import { describe, expect, it } from "vitest";
-import { countryChange, taxIdValues } from "./country-change";
+import { addressCountryAfter, countryChange, taxIdValues } from "./country-change";
+
+describe("addressCountryAfter", () => {
+  const de = { country: "DE" };
+  it("moves an address that still shows the old tax country (the CZ default)", () => {
+    expect(addressCountryAfter(de, "CZ", "CZ", undefined)).toBe("DE");
+    expect(addressCountryAfter(de, "CZ", null, undefined)).toBe("DE");
+    expect(addressCountryAfter(de, "sk", "SK", undefined)).toBe("DE");
+  });
+  it("keeps an address the patch sets or the company typed abroad", () => {
+    expect(addressCountryAfter(de, "CZ", "CZ", "AT")).toBeUndefined();
+    expect(addressCountryAfter(de, "CZ", "AT", undefined)).toBeUndefined();
+  });
+  it("does nothing without a country change", () => {
+    expect(addressCountryAfter(null, "CZ", "CZ", undefined)).toBeUndefined();
+  });
+});
 
 describe("countryChange", () => {
   it("does nothing when the field is left out or unchanged", () => {

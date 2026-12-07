@@ -32,6 +32,26 @@ export function countryChange(
 }
 
 /**
+ * The seller address country after a tax-country change. The column
+ * defaults to CZ and onboarding without a registry hit sends only the tax
+ * country, so a DE company would print "Czechia" under its address. The
+ * address follows the tax country when the patch does not set it and it
+ * still showed the old tax country; an address abroad that the company
+ * typed itself stays.
+ */
+export function addressCountryAfter(
+  change: { country: string } | null,
+  previousTaxCountry: string | null | undefined,
+  currentAddress: string | null | undefined,
+  requestedAddress: string | undefined,
+): string | undefined {
+  if (requestedAddress !== undefined || !change) return undefined;
+  const address = (currentAddress ?? "").trim().toUpperCase();
+  const previous = (previousTaxCountry ?? "CZ").trim().toUpperCase();
+  return address === "" || address === previous ? change.country : undefined;
+}
+
+/**
  * The company and VAT IDs as they will be stored for `country`. CZ / SK keep
  * the IČO (8 digits) and DIČ (CZ/SK + 8–10 digits) formats the form has
  * always enforced; a pack country is checked and normalised by its pack

@@ -116,6 +116,24 @@ describe("TenantsService.update tax office", () => {
     expect(String(result instanceof Error ? result.message : "")).not.toContain("tax_workplace_mismatch");
   });
 
+  it("moves the default CZ address along when onboarding picks a pack country", async () => {
+    const saved = process.env.EXTRA_COUNTRIES;
+    process.env.EXTRA_COUNTRIES = "DE";
+    const sets: Record<string, unknown>[] = [];
+    const chain = { from: () => chain, where: () => chain, limit: async () => [{ id: "t1", country: "CZ", addressCountry: "CZ" }] };
+    const db = {
+      select: () => chain,
+      execute: async () => [{ locked: false }],
+      update: () => ({ set: (v: Record<string, unknown>) => (sets.push(v), { where: async () => undefined }) }),
+    } as never;
+    try {
+      await new TenantsService().update(db, "t1", actor, { country: "DE" }).catch(() => undefined);
+    } finally {
+      process.env.EXTRA_COUNTRIES = saved;
+    }
+    expect(sets[0]).toMatchObject({ country: "DE", homeCurrency: "EUR", addressCountry: "DE" });
+  });
+
   it("rejects clearing the office while its pracoviště stays", async () => {
     await expect(
       new TenantsService().update(dbReturning([{ id: "t1", taxOffice: 461, taxWorkplace: 3004 }]), "t1", actor, { tax_office: null }),
