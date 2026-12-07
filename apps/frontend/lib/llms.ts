@@ -10,7 +10,8 @@ import { pricingCaps } from '@/lib/pricing-caps';
 import { compareRowApplies, planLines } from '@/lib/pricing-country';
 import { CALCULATORS, GUIDES, GUIDES_HUB_LOCALES } from '@/lib/public-tools';
 import { CRYPTO_TAX_SLUG, cryptoCountryPath, liveCryptoCountries } from '@/lib/crypto-tax';
-import { countryName } from '@/lib/tool-countries';
+import { countryName, sortCountries } from '@/lib/tool-countries';
+import { landingCountries, openPackCountries } from '@/lib/open-countries';
 import { REFERRAL_REWARDS } from '@/lib/referral';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 import { staticSitemapPages } from '@/app/sitemap';
@@ -149,14 +150,30 @@ function morePages(): string[] {
     .map((p) => `- ${url(homeLocale(p.locales), p.path)}`);
 }
 
-const SUMMARY = `> ${SITE_NAME} is an online invoicing app for freelancers (OSVČ in Czechia, SZČO in Slovakia) and small companies. It started in the Czech Republic and Slovakia and is open to companies from 20 more countries. It has a free plan with no time limit, and works in Czech, Slovak and English.`;
+/** "A, B and C". */
+const listEn = (items: string[]) => (items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`);
 
-const FACTS = [
+// The open countries come from EXTRA_COUNTRIES at request time, like the
+// sitemap, so the text never names a country the deployment does not serve.
+const summary = () => {
+  const more = openPackCountries().length;
+  const open = more ? ` and is open to companies from ${more} more ${more === 1 ? 'country' : 'countries'}` : '';
+  return `> ${SITE_NAME} is an online invoicing app for freelancers (OSVČ in Czechia, SZČO in Slovakia) and small companies. It started in the Czech Republic and Slovakia${open}. It has a free plan with no time limit, and works in Czech, Slovak and English.`;
+};
+
+const marketsFact = () => {
+  const packs = sortCountries(openPackCountries(), 'en').map((c) => countryName(c, 'en'));
+  return packs.length
+    ? `Markets: Czech Republic and Slovakia, plus ${listEn(packs)}. Invoices use the tax IDs, VAT rates and tax calendar of the company’s country.`
+    : 'Markets: Czech Republic and Slovakia.';
+};
+
+const facts = () => [
   'Who it is for: sole traders and small companies, VAT payers and non-payers alike, and their accountants.',
-  'Markets: Czech Republic and Slovakia, plus Austria, Cyprus, Denmark, Estonia, Finland, Germany, Ireland, Latvia, Lithuania, Luxembourg, Malta, the Netherlands, Sweden, the UK, the US, Canada, Australia, New Zealand, Singapore and Hong Kong. Invoices use the tax IDs, VAT rates and tax calendar of the company’s country.',
+  marketsFact(),
   'Customers are looked up in the Czech ARES and Slovak RPO registers and checked in EU VIES.',
   'Invoices carry a QR payment code: QR Platba (SPAYD) for Czech accounts, PAY by square for Slovak IBANs.',
-  'Documents: invoices, proforma invoices, credit notes and quotes, in any of 16 languages, in foreign currencies with central-bank rates (ČNB for Czech companies, ECB for the others).',
+  `Documents: invoices, proforma invoices, credit notes and quotes, in any of ${DOCUMENT_LANGUAGES.length} languages, in foreign currencies at the official rates of the company’s country (ČNB in Czechia, the ECB in the euro area, and lists such as HMRC, Riksbank, NBP or ESTV elsewhere; an ECB cross rate where a country has none).`,
   'Exports: UBL e-invoices (Peppol BIS 3.0), XRechnung for German companies and CSV. Czech and Slovak companies also get ISDOC and exports for Pohoda and Money S3. Sending over the Peppol network for the Slovak e-invoicing mandate from 2027 is in progress.',
   'Drafts are checked before sending for the details the law requires: Czech and Slovak VAT and commercial law, or the invoice rules of the company’s country.',
   'AI: an invoice can be drafted from a voice or text message (Telegram, WhatsApp) and receipts read from a photo. Plans include AI credits, or you can use your own AI key without limits.',
@@ -172,9 +189,9 @@ export function buildLlmsTxt(): string {
   return [
     `# ${SITE_NAME}`,
     '',
-    SUMMARY,
+    summary(),
     '',
-    ...FACTS,
+    ...facts(),
     '',
     `## Pricing`,
     '',
@@ -195,6 +212,10 @@ export function buildLlmsTxt(): string {
     '## Comparisons',
     '',
     ...compareLines(),
+    ...section(
+      'Invoicing by country',
+      sortCountries(landingCountries(), 'en').map((c) => `- [Invoicing in ${countryName(c, 'en')}](${url('en', `/invoicing-in/${c.toLowerCase()}`)})`)
+    ),
     ...section('More pages', morePages()),
     '',
     '## Languages',
