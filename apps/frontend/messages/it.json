@@ -2698,7 +2698,8 @@
         "modes": {
           "cnb_daily": "Cambio giornaliero ČNB",
           "none": "Non stampare la conversione in {home}",
-          "ecb_daily": "Cambio giornaliero BCE"
+          "ecb_daily": "Cambio giornaliero BCE",
+          "official": "Cambio ufficiale ({bank})"
         },
         "cnbDailyHint": "Il cambio ČNB valido alla data dell'operazione imponibile, come richiesto ai fini IVA dal § 38 della legge ceca sull'IVA. Se quel giorno la ČNB non ha pubblicato alcun cambio, viene usato l'ultimo precedente. Un documento con IVA usa sempre questo cambio.",
         "noneHint": "Il documento non mostrerà la conversione in CZK. Il cambio ČNB viene comunque salvato per i Suoi report.",
@@ -2735,7 +2736,10 @@
         "hintPack": "Come un importo in valuta estera viene convertito in {home}. Il cambio viene salvato con il documento all'emissione e poi non cambia più.",
         "ecbDailyHintPack": "Il cambio di riferimento BCE del giorno (un cambio incrociato per le valute fuori dall’euro). Se il tuo paese prescrive un altro cambio, ad esempio della banca centrale, inseriscilo nel documento.",
         "nonePayerPack": "Chi applica l'IVA deve indicarla in fattura in {home} (art. 230 della direttiva IVA), quindi questa opzione non è disponibile. Le fatture usano il cambio BCE.",
-        "noneHintPack": "Il documento non mostrerà la conversione in {home}. Il cambio BCE viene comunque salvato per i report."
+        "noneHintPack": "Il documento non mostrerà la conversione in {home}. Il cambio BCE viene comunque salvato per i report.",
+        "officialHintPack": "Il cambio pubblicato da {bank} per la data dell'operazione, secondo le regole del suo paese. Se {bank} non ha un cambio per quella valuta o quel giorno, si usa il cambio incrociato BCE e il documento lo indica.",
+        "nonePayerOfficial": "Chi applica l'IVA deve indicarla in fattura in {home} (art. 230 della direttiva IVA), quindi questa opzione non è disponibile. Le fatture usano il cambio {bank}.",
+        "noneHintOfficial": "Il documento non mostrerà la conversione in {home}. Il cambio {bank} viene comunque salvato per i report."
       },
       "groups": {
         "items": "Voci",
@@ -6179,6 +6183,9 @@
       "editNote": "Ha già inviato questa fattura al cliente ({date}). Dopo la modifica, la pagina di dettaglio Le proporrà di inviargli la versione corretta."
     },
     "fxLabelEcbOn": "Cambio BCE al {date}",
+    "fxLabelEcbCrossOn": "Cambio incrociato BCE del {date}",
+    "fxLabelBankOn": "Cambio {bank} del {date}",
+    "fxLabelBankMonth": "Cambio {bank} del mese {month}",
     "received": {
       "title": "Pagamento ricevuto",
       "date": "Ricevuto",

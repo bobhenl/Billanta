@@ -2698,7 +2698,8 @@
         "modes": {
           "cnb_daily": "Tipo diario del ČNB",
           "none": "No imprimir la conversión a {home}",
-          "ecb_daily": "Tipo diario del BCE"
+          "ecb_daily": "Tipo diario del BCE",
+          "official": "Tipo oficial ({bank})"
         },
         "cnbDailyHint": "El tipo del ČNB vigente en la fecha de devengo, como exige el § 38 de la Ley checa del IVA. Si ese día el ČNB no publicó tipo, se usa el último anterior. Un documento con IVA usa siempre este tipo.",
         "noneHint": "El documento no mostrará la conversión a CZK. El tipo del ČNB se guarda igualmente para sus informes.",
@@ -2735,7 +2736,10 @@
         "hintPack": "Cómo se convierte un importe en divisa a {home}. El tipo se guarda con el documento al emitirlo y ya no cambia.",
         "ecbDailyHintPack": "El tipo de referencia del BCE del día (un tipo cruzado para monedas fuera del euro). Si su país exige otro tipo, como el del banco central, escríbalo en el documento.",
         "nonePayerPack": "Un sujeto pasivo debe indicar el IVA en {home} en la factura (artículo 230 de la Directiva del IVA), así que esta opción no está disponible. Las facturas usan el tipo del BCE.",
-        "noneHintPack": "El documento no mostrará la conversión a {home}. El tipo del BCE se guarda igualmente para sus informes."
+        "noneHintPack": "El documento no mostrará la conversión a {home}. El tipo del BCE se guarda igualmente para sus informes.",
+        "officialHintPack": "El tipo que publica {bank} para la fecha de la operación, según las reglas de su país. Si {bank} no tiene tipo para esa moneda o día, se usa el tipo cruzado del BCE y el documento lo indica.",
+        "nonePayerOfficial": "Un sujeto pasivo debe indicar el IVA en {home} en la factura (artículo 230 de la Directiva del IVA), así que esta opción no está disponible. Las facturas usan el tipo del {bank}.",
+        "noneHintOfficial": "El documento no mostrará la conversión a {home}. El tipo del {bank} se guarda igualmente para sus informes."
       },
       "groups": {
         "items": "Conceptos",
@@ -6179,6 +6183,9 @@
       "editNote": "Ya envió esta factura al cliente ({date}). Después de editarla, la página de detalle le ofrecerá enviarle la versión corregida."
     },
     "fxLabelEcbOn": "Tipo de cambio del BCE a {date}",
+    "fxLabelEcbCrossOn": "Tipo de cambio cruzado BCE del {date}",
+    "fxLabelBankOn": "Tipo de cambio {bank} del {date}",
+    "fxLabelBankMonth": "Tipo de cambio {bank} del mes {month}",
     "received": {
       "title": "Pago recibido",
       "date": "Recibido",

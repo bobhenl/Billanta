@@ -2698,7 +2698,8 @@
         "modes": {
           "cnb_daily": "Dagkoers van de ČNB",
           "none": "Omrekening naar {home} niet afdrukken",
-          "ecb_daily": "Dagkoers van de ECB"
+          "ecb_daily": "Dagkoers van de ECB",
+          "official": "Officiële koers ({bank})"
         },
         "cnbDailyHint": "De ČNB-koers die geldt op de datum van de belastbare levering, zoals § 38 van de Tsjechische btw-wet voor de btw vereist. Heeft de ČNB die dag geen koers gepubliceerd, dan wordt de laatste eerdere koers gebruikt. Een document met btw gebruikt altijd deze koers.",
         "noneHint": "Het document toont geen omrekening naar CZK. De ČNB-koers wordt wel opgeslagen voor je rapporten.",
@@ -2735,7 +2736,10 @@
         "hintPack": "Hoe een bedrag in vreemde valuta wordt omgerekend naar {home}. De koers wordt bij het uitreiken bij het document bewaard en verandert daarna niet meer.",
         "ecbDailyHintPack": "De ECB-referentiekoers van de dag (een kruiskoers voor valuta buiten de euro). Schrijft uw land een andere koers voor, zoals die van de centrale bank, vul die dan in het document in.",
         "nonePayerPack": "Een btw-plichtige moet de btw op de factuur in {home} vermelden (artikel 230 btw-richtlijn), dus deze optie is niet beschikbaar. Facturen gebruiken de ECB-koers.",
-        "noneHintPack": "Het document toont geen omrekening naar {home}. De ECB-koers wordt wel bewaard voor uw rapporten."
+        "noneHintPack": "Het document toont geen omrekening naar {home}. De ECB-koers wordt wel bewaard voor uw rapporten.",
+        "officialHintPack": "De koers die {bank} publiceert voor de datum van de levering, volgens de regels van uw land. Heeft {bank} geen koers voor die valuta of dag, dan wordt de ECB-kruiskoers gebruikt en staat dat op het document.",
+        "nonePayerOfficial": "Een btw-plichtige moet de btw op de factuur in {home} vermelden (artikel 230 btw-richtlijn), dus deze optie is niet beschikbaar. Facturen gebruiken de {bank}-koers.",
+        "noneHintOfficial": "Het document toont geen omrekening naar {home}. De {bank}-koers wordt wel bewaard voor uw rapporten."
       },
       "groups": {
         "items": "Regels",
@@ -6179,6 +6183,9 @@
       "editNote": "Je hebt deze factuur al naar de klant gestuurd ({date}). Na het bewerken biedt de detailpagina aan om de gecorrigeerde versie te sturen."
     },
     "fxLabelEcbOn": "ECB-koers op {date}",
+    "fxLabelEcbCrossOn": "ECB-kruiskoers van {date}",
+    "fxLabelBankOn": "{bank}-koers van {date}",
+    "fxLabelBankMonth": "{bank}-koers voor {month}",
     "received": {
       "title": "Ontvangen betaling",
       "date": "Ontvangen",

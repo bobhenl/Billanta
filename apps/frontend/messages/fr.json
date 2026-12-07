@@ -2698,7 +2698,8 @@
         "modes": {
           "cnb_daily": "Taux quotidien ČNB",
           "none": "Ne pas imprimer la conversion en {home}",
-          "ecb_daily": "Taux quotidien BCE"
+          "ecb_daily": "Taux quotidien BCE",
+          "official": "Taux officiel ({bank})"
         },
         "cnbDailyHint": "Le taux ČNB en vigueur à la date du fait générateur, comme l’exige le § 38 de la loi tchèque sur la TVA. Si la ČNB n’a publié aucun taux ce jour-là, le dernier taux antérieur est utilisé. Un document avec TVA utilise toujours ce taux.",
         "noneHint": "Le document n’affichera pas de conversion en CZK. Le taux ČNB reste enregistré pour vos rapports.",
@@ -2735,7 +2736,10 @@
         "hintPack": "Comment un montant en devise est converti en {home}. Le taux est enregistré avec le document à l'émission et ne change plus ensuite.",
         "ecbDailyHintPack": "Le taux de référence BCE du jour (un taux croisé pour les devises hors euro). Si votre pays impose un autre taux, par exemple celui de la banque centrale, saisissez-le dans le document.",
         "nonePayerPack": "Un assujetti doit indiquer la TVA en {home} sur la facture (article 230 de la directive TVA), cette option n'est donc pas disponible. Les factures utilisent le taux BCE.",
-        "noneHintPack": "Le document ne montrera pas de conversion en {home}. Le taux BCE est quand même enregistré pour vos rapports."
+        "noneHintPack": "Le document ne montrera pas de conversion en {home}. Le taux BCE est quand même enregistré pour vos rapports.",
+        "officialHintPack": "Le taux publié par {bank} pour la date de l'opération, selon les règles de votre pays. Si {bank} n'a pas de taux pour cette devise ou ce jour, le taux croisé BCE est utilisé et le document l'indique.",
+        "nonePayerOfficial": "Un assujetti doit indiquer la TVA en {home} sur la facture (article 230 de la directive TVA), cette option n'est donc pas disponible. Les factures utilisent le taux {bank}.",
+        "noneHintOfficial": "Le document ne montrera pas de conversion en {home}. Le taux {bank} est quand même enregistré pour vos rapports."
       },
       "groups": {
         "items": "Lignes",
@@ -6179,6 +6183,9 @@
       "editNote": "Vous avez déjà envoyé cette facture au client ({date}). Après modification, la page de détail vous proposera de lui envoyer la version corrigée."
     },
     "fxLabelEcbOn": "Taux BCE au {date}",
+    "fxLabelEcbCrossOn": "Taux croisé BCE du {date}",
+    "fxLabelBankOn": "Taux {bank} du {date}",
+    "fxLabelBankMonth": "Taux {bank} du mois {month}",
     "received": {
       "title": "Paiement reçu",
       "date": "Reçu le",

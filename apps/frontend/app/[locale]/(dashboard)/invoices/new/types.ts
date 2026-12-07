@@ -241,7 +241,7 @@ export type ReportRateMode = 'daily' | 'annual';
 /** Currencies the rate settings offer (and show a computed jednotný kurz for) by default. */
 export const RATE_CURRENCIES = ['EUR', 'USD', 'GBP', 'PLN'];
 /** What an issued document stored; null = issued before the setting existed. */
-export type StoredRateMode = 'cnb_daily' | 'annual' | 'manual' | 'none';
+export type { StoredRateMode } from '@/lib/invoice-ui';
 
 /** One "jednotný kurz": CZK per 1 unit of `currency` for the calendar year. */
 export interface AnnualRate {

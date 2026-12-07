@@ -2698,7 +2698,8 @@
         "modes": {
           "cnb_daily": "Napi ČNB-árfolyam",
           "none": "Ne nyomtassa a(z) {home} átszámítást",
-          "ecb_daily": "Napi EKB-árfolyam"
+          "ecb_daily": "Napi EKB-árfolyam",
+          "official": "Hivatalos árfolyam ({bank})"
         },
         "cnbDailyHint": "A teljesítés napján érvényes ČNB-árfolyam, ahogy azt a cseh ÁFA-törvény 38. §-a az ÁFA-hoz előírja. Ha a ČNB aznap nem tett közzé árfolyamot, az utolsó korábbit használjuk. Az ÁFÁ-s bizonylat mindig ezt az árfolyamot használja.",
         "noneHint": "A bizonylaton nem jelenik meg a CZK-átszámítás. A ČNB-árfolyamot a kimutatásokhoz így is elmentjük.",
@@ -2735,7 +2736,10 @@
         "hintPack": "Hogyan számítjuk át a devizás összeget {home} pénznemre. Az árfolyam kiállításkor a bizonylattal együtt mentődik, és utána nem változik.",
         "ecbDailyHintPack": "Az EKB napi referencia-árfolyama (euró kívüli pénznemeknél keresztárfolyam). Ha az ország más árfolyamot ír elő, például az MNB-ét, írja be kézzel a bizonylatba.",
         "nonePayerPack": "Az áfaalanynak a számlán {home} pénznemben is fel kell tüntetnie az adót (áfairányelv 230. cikk), ezért ez a lehetőség nem elérhető. A számlák EKB-árfolyammal készülnek.",
-        "noneHintPack": "A bizonylat nem mutat {home} átszámítást. Az EKB-árfolyam a kimutatásokhoz így is mentődik."
+        "noneHintPack": "A bizonylat nem mutat {home} átszámítást. Az EKB-árfolyam a kimutatásokhoz így is mentődik.",
+        "officialHintPack": "A(z) {bank} által közzétett árfolyam a teljesítés napjára, az Ön országának szabályai szerint. Ha a(z) {bank} az adott pénznemre vagy napra nem közöl árfolyamot, az EKB keresztárfolyamát használjuk, és a bizonylat ezt fel is tünteti.",
+        "nonePayerOfficial": "Az áfaalanynak a számlán {home} pénznemben is fel kell tüntetnie az adót (áfairányelv 230. cikk), ezért ez a lehetőség nem elérhető. A számlák {bank}-árfolyammal készülnek.",
+        "noneHintOfficial": "A bizonylat nem mutat {home} átszámítást. A(z) {bank}-árfolyam a kimutatásokhoz így is mentődik."
       },
       "groups": {
         "items": "Tételek",
@@ -6179,6 +6183,9 @@
       "editNote": "Ezt a számlát már elküldte a vevőnek ({date}). Szerkesztés után a részletek oldalon felajánljuk a javított változat elküldését."
     },
     "fxLabelEcbOn": "EKB-árfolyam ({date})",
+    "fxLabelEcbCrossOn": "EKB keresztárfolyam ({date})",
+    "fxLabelBankOn": "{bank} árfolyam ({date})",
+    "fxLabelBankMonth": "{bank} havi árfolyam ({month})",
     "received": {
       "title": "Beérkezett fizetés",
       "date": "Beérkezett",

@@ -2698,7 +2698,8 @@
         "modes": {
           "cnb_daily": "Dzienny kurs ČNB",
           "none": "Nie drukuj przeliczenia na {home}",
-          "ecb_daily": "Dzienny kurs EBC"
+          "ecb_daily": "Dzienny kurs EBC",
+          "official": "Oficjalny kurs {bank}"
         },
         "cnbDailyHint": "Kurs ČNB obowiązujący w dniu dokonania dostawy, jak wymaga § 38 czeskiej ustawy o VAT. Jeśli ČNB tego dnia nie opublikował kursu, używamy ostatniego wcześniejszego. Dokument z VAT zawsze używa tego kursu.",
         "noneHint": "Dokument nie pokaże przeliczenia na CZK. Kurs ČNB i tak zapisujemy do Twoich raportów.",
@@ -2735,7 +2736,10 @@
         "hintPack": "Jak kwota w obcej walucie jest przeliczana na {home}. Kurs zapisuje się przy wystawieniu dokumentu i potem się nie zmienia.",
         "ecbDailyHintPack": "Kurs referencyjny EBC z danego dnia (dla walut spoza euro kurs krzyżowy). Jeśli przepisy wymagają innego kursu, np. NBP, wpisz go w dokumencie ręcznie.",
         "nonePayerPack": "Podatnik VAT musi podać podatek na fakturze w {home} (art. 230 dyrektywy VAT), dlatego ta opcja jest niedostępna. Faktury są wystawiane po kursie EBC.",
-        "noneHintPack": "Dokument nie pokaże przeliczenia na {home}. Kurs EBC i tak zapisze się do raportów."
+        "noneHintPack": "Dokument nie pokaże przeliczenia na {home}. Kurs EBC i tak zapisze się do raportów.",
+        "officialHintPack": "Kurs ogłaszany przez {bank} na datę transakcji, według przepisów Twojego kraju. Gdy {bank} nie ma kursu dla danej waluty lub dnia, stosowany jest kurs krzyżowy EBC i dokument to wskazuje.",
+        "nonePayerOfficial": "Podatnik VAT musi podać podatek na fakturze w {home} (art. 230 dyrektywy VAT), dlatego ta opcja jest niedostępna. Faktury są wystawiane po kursie {bank}.",
+        "noneHintOfficial": "Dokument nie pokaże przeliczenia na {home}. Kurs {bank} i tak zapisze się do raportów."
       },
       "groups": {
         "items": "Pozycje",
@@ -6179,6 +6183,9 @@
       "editNote": "Ta faktura została już wysłana klientowi ({date}). Po edycji strona szczegółów zaproponuje wysłanie mu poprawionej wersji."
     },
     "fxLabelEcbOn": "Kurs EBC z dnia {date}",
+    "fxLabelEcbCrossOn": "Kurs krzyżowy EBC z dnia {date}",
+    "fxLabelBankOn": "Kurs {bank} z dnia {date}",
+    "fxLabelBankMonth": "Kurs {bank} na miesiąc {month}",
     "received": {
       "title": "Otrzymana płatność",
       "date": "Otrzymano",

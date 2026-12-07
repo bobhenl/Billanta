@@ -2698,7 +2698,8 @@
         "modes": {
           "cnb_daily": "Tageskurs der ČNB",
           "none": "Umrechnung in {home} nicht drucken",
-          "ecb_daily": "Tageskurs der EZB"
+          "ecb_daily": "Tageskurs der EZB",
+          "official": "Amtlicher Kurs ({bank})"
         },
         "cnbDailyHint": "Der am Leistungsdatum gültige ČNB-Kurs, wie es § 38 des tschechischen Umsatzsteuergesetzes für die USt. verlangt. Hat die ČNB an diesem Tag keinen Kurs veröffentlicht, wird der letzte vorherige verwendet. Ein Beleg mit USt. verwendet immer diesen Kurs.",
         "noneHint": "Der Beleg zeigt keine Umrechnung in CZK. Der ČNB-Kurs wird für Ihre Berichte trotzdem gespeichert.",
@@ -2735,7 +2736,10 @@
         "hintPack": "Wie ein Betrag in Fremdwährung in {home} umgerechnet wird. Der Kurs wird beim Ausstellen mit dem Beleg gespeichert und ändert sich danach nicht mehr.",
         "ecbDailyHintPack": "Der EZB-Referenzkurs des Tages (bei Währungen außerhalb des Euro ein Kreuzkurs). Schreibt Ihr Land einen anderen Kurs vor, etwa den der Zentralbank, tragen Sie ihn im Beleg ein.",
         "nonePayerPack": "Wer Umsatzsteuer ausweist, muss sie auf der Rechnung in {home} angeben (Art. 230 MwSt-Richtlinie), daher gibt es diese Option nicht. Rechnungen nutzen den EZB-Kurs.",
-        "noneHintPack": "Der Beleg zeigt keine Umrechnung in {home}. Der EZB-Kurs wird trotzdem für Ihre Auswertungen gespeichert."
+        "noneHintPack": "Der Beleg zeigt keine Umrechnung in {home}. Der EZB-Kurs wird trotzdem für Ihre Auswertungen gespeichert.",
+        "officialHintPack": "Der von {bank} veröffentlichte Kurs zum Leistungsdatum nach den Regeln Ihres Landes. Hat {bank} für die Währung oder den Tag keinen Kurs, gilt der EZB-Kreuzkurs, und der Beleg weist das aus.",
+        "nonePayerOfficial": "Wer Umsatzsteuer ausweist, muss sie auf der Rechnung in {home} angeben (Art. 230 MwSt-Richtlinie), daher gibt es diese Option nicht. Rechnungen nutzen den {bank}-Kurs.",
+        "noneHintOfficial": "Der Beleg zeigt keine Umrechnung in {home}. Der {bank}-Kurs wird trotzdem für Ihre Auswertungen gespeichert."
       },
       "groups": {
         "items": "Positionen",
@@ -6179,6 +6183,9 @@
       "editNote": "Sie haben diese Rechnung bereits an den Kunden gesendet ({date}). Nach dem Bearbeiten bietet die Detailseite an, ihm die korrigierte Version zu senden."
     },
     "fxLabelEcbOn": "EZB-Kurs zum {date}",
+    "fxLabelEcbCrossOn": "EZB-Kreuzkurs vom {date}",
+    "fxLabelBankOn": "{bank}-Kurs vom {date}",
+    "fxLabelBankMonth": "{bank}-Monatskurs {month}",
     "received": {
       "title": "Erhaltene Zahlung",
       "date": "Eingegangen",

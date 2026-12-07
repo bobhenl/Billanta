@@ -15,6 +15,7 @@ import {
   validatePeppolInvoice,
   validateXRechnung,
   type DocumentLanguage,
+  type HomeCurrency,
   type PeppolIssue,
   type RequirementIssue,
   type IsdocInvoiceInput,
@@ -25,9 +26,8 @@ import {
 import { and, asc, desc, eq, gt, gte, ilike, inArray, isNotNull, isNull, lt, ne, notInArray, or, sql } from "drizzle-orm";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import { fuzzyScore } from "../common/fuzzy";
-import { getCnbDay } from "../exports/cnb-rates";
 import { getHomeRateDay } from "../exports/home-rates";
-import { exchangeRateSettingsOf, isCnbRate, resolveRateMode, type StoredRateMode } from "./exchange-rate-mode";
+import { exchangeRateSettingsOf, isCnbRate, rateModeOf, resolveRateMode, type StoredRateMode } from "./exchange-rate-mode";
 import * as schema from "../../drizzle/schema";
 import { withIdempotencyKey } from "../common/idempotency";
 import { buildInvoiceEmail, EmailService, type EmailAttachment, type EmailCustomization, type SendInvoiceEmailParams } from "../email/email.service";
@@ -252,24 +252,26 @@ export function rateModeAfterEdit(
 }
 
 /**
- * `rateModeAfterEdit`, except that a new rate equal to ČNB's for the
- * document's day (the "Načíst z ČNB" button) is stored as the ČNB rate with
- * its list day instead of as a plain typed rate.
+ * `rateModeAfterEdit`, except that a new rate equal to the official one for
+ * the document's day (the "Načíst z ČNB" button; ECB or the home list of a
+ * pack company) is stored as that list's rate with its list day instead of
+ * as a plain typed rate.
  */
 export async function rateAfterEdit(
   invoice: Pick<InvoiceRow, "currency" | "exchangeRate" | "exchangeRateMode" | "taxableSupplyDate" | "issueDate">,
   values: Partial<typeof schema.invoices.$inferInsert>,
+  home: HomeCurrency = "CZK",
 ): Promise<Partial<typeof schema.invoices.$inferInsert>> {
   const change = rateModeAfterEdit(invoice, values);
   if (change.exchangeRateMode !== "manual" || values.exchangeRate == null) return change;
   const currency = (values.currency ?? invoice.currency).toUpperCase();
   const supply = values.taxableSupplyDate !== undefined ? values.taxableSupplyDate : invoice.taxableSupplyDate;
   const day = supply ?? values.issueDate ?? invoice.issueDate;
-  if (currency === "CZK" || !day) return change;
-  const cnb = await getCnbDay(new Date(day));
-  const cnbRate = cnb?.rates.get(currency)?.rate ?? null;
-  if (!isCnbRate(Number(values.exchangeRate), cnbRate)) return change;
-  return { exchangeRate: cnbRate!.toFixed(6), exchangeRateMode: "cnb_daily", exchangeRateDate: cnb!.date };
+  if (currency === home || !day) return change;
+  const official = await getHomeRateDay(home, currency, new Date(day));
+  if (!official || !isCnbRate(Number(values.exchangeRate), official.rate)) return change;
+  // CZK rates keep the 6 decimals ČNB-era documents have; EUR per HUF needs more.
+  return { exchangeRate: official.rate.toFixed(home === "CZK" ? 6 : 10), exchangeRateMode: rateModeOf(official.source), exchangeRateDate: official.date };
 }
 
 /** Per-field audit entries ("seller.dic: CZ1 → CZ2") between two party snapshots. */
@@ -796,9 +798,9 @@ export class InvoicesService {
     if (dto.contact_id !== undefined && (dto.contact_id ?? null) !== invoice.contactId && dto.buyer_contact_person === undefined) {
       values.buyerContactPerson = newContact?.contactPerson ?? null;
     }
-    // A rate changed by hand on an issued document is no longer the ČNB or
-    // annual rate it was printed as; label it as a plain rate from now on.
-    if (issued) Object.assign(values, await rateAfterEdit(invoice, values));
+    // A rate changed by hand on an issued document is no longer the official
+    // or annual rate it was printed as; label it as a plain rate from now on.
+    if (issued && values.exchangeRate !== undefined) Object.assign(values, await rateAfterEdit(invoice, values, await tenantHomeCurrency(db, tenantId)));
     const changes = this.audit?.diff(invoice as Record<string, unknown>, values as Record<string, unknown>) ?? [];
     if (issued) changes.push(...(await this.snapshotAfterEdit(db, tenantId, invoice, values)));
 
@@ -2457,8 +2459,10 @@ export class InvoicesService {
   /**
    * The home-currency rate a document gets at issue and how it was chosen:
    * a rate typed on the draft, or the official list valid on the taxable
-   * supply date (issue date when there is none): ČNB, or ECB for a Slovak
-   * company (home-rates.ts). A typed rate that is the official one for that
+   * supply date (issue date when there is none): ČNB, ECB for a Slovak
+   * company, the home currency's own list (or an ECB cross rate) for a pack
+   * company (home-rates.ts), stored under the mode of the list really used.
+   * A typed rate that is the official one for that
    * day (the form's "Načíst kurz" button) is stored as such, with its list
    * day. The jednotný kurz never goes on a document (exchange-rate-mode.ts).
    * Nothing for documents in the home currency.
@@ -2487,8 +2491,9 @@ export class InvoicesService {
       // Sealed amounts: the VAT is unknown here, so the conversion line is never left out for it.
       totalVat: amountsSealed(invoice) ? 1 : computeVatBreakdown(lineItems, { reverseCharge: invoice.reverseCharge }).totalVat,
       manualRate,
-      manualIsCnb: manualRate != null && isCnbRate(manualRate, official?.rate),
+      manualIsOfficial: manualRate != null && isCnbRate(manualRate, official?.rate),
       home,
+      official: official?.source ?? null,
     });
     if (source === "manual") return { exchangeRate: invoice.exchangeRate, exchangeRateMode: mode, exchangeRateDate: null };
     return { exchangeRate: official ? official.rate.toFixed(10) : null, exchangeRateMode: mode, exchangeRateDate: official?.date ?? null };

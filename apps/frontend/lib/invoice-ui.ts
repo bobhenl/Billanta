@@ -4,7 +4,7 @@
  * (apps/backend/src/invoices/invoices.service.ts `list()` / `detail()`).
  */
 
-import type { HomeCurrency } from '@faktur/cz-compliance';
+import { rateSource, type HomeCurrency } from '@faktur/cz-compliance';
 import type { AccessLock } from './record-lock';
 
 export type InvoiceStatus = 'draft' | 'pending_review' | 'issued' | 'paid' | 'cancelled';
@@ -14,6 +14,23 @@ export type InvoiceSource = 'manual' | 'ai_telegram' | 'ai_whatsapp' | 'ai_voice
 
 export const DOCUMENT_TYPES: DocumentType[] = ['invoice', 'proforma', 'credit_note', 'quote'];
 export const INVOICE_STATUSES: InvoiceStatus[] = ['draft', 'pending_review', 'issued', 'paid', 'cancelled'];
+
+/** The official lists of a non-CZK, non-EUR home currency, by stored mode (backend exchange-rate-mode.ts OFFICIAL_MODES). */
+const OFFICIAL_MODE_SOURCES = {
+  nbp_daily: 'nbp',
+  mnb_daily: 'mnb',
+  bnr_daily: 'bnr',
+  riksbank_daily: 'riksbank',
+  dnb_daily: 'nationalbanken',
+  norgesbank_daily: 'norges-bank',
+  hmrc_monthly: 'hmrc',
+  rba_daily: 'rba',
+  boc_daily: 'bank-of-canada',
+  ustreasury_quarterly: 'us-treasury'
+} as const;
+type OfficialMode = keyof typeof OFFICIAL_MODE_SOURCES;
+
+export type StoredRateMode = 'cnb_daily' | 'ecb_daily' | 'ecb_cross' | OfficialMode | 'annual' | 'manual' | 'none';
 
 export interface InvoiceRow {
   id: string;
@@ -27,11 +44,11 @@ export interface InvoiceRow {
   issueDate: string | null;
   dueDate: string | null;
   taxableSupplyDate: string | null;
-  /** Home currency per 1 unit of `currency` (ČNB, or ECB for a Slovak company, stored at issue); null at home. */
+  /** Home currency per 1 unit of `currency` (ČNB, ECB for a euro company, the home country's official list otherwise; stored at issue); null at home. */
   exchangeRate?: string | null;
   /** How the rate was chosen at issue (Settings → Faktury → Kurz); null = issued before the setting. */
-  exchangeRateMode?: 'cnb_daily' | 'ecb_daily' | 'annual' | 'manual' | 'none' | null;
-  /** ČNB / ECB fixing day (cnb_daily, ecb_daily) or 1 January of the rate's year (annual), YYYY-MM-DD. */
+  exchangeRateMode?: StoredRateMode | null;
+  /** Day of the list the rate comes from (the first day of the month for HMRC) or 1 January of the rate's year (annual), YYYY-MM-DD. */
   exchangeRateDate?: string | null;
   paidAt: string | null;
   /** Sum received so far (numeric string); equals the total once paid. */
@@ -94,7 +111,9 @@ export interface BuyerDetailsOutcome {
 /**
  * Which wording the CZK conversion of a foreign-currency document gets, the
  * same as its PDF (backend invoices/exchange-rate-mode.ts `rateLineLabel`):
- * `on` = ČNB rate of a given day, `ecb` = ECB rate of a given day (a Slovak company), `annual` = the company's rate for a year,
+ * `on` = ČNB rate of a given day, `ecb` = ECB rate of a given day (a euro company), `ecbCross` = an ECB
+ * cross rate (a home currency whose own list was unavailable), `bank` / `bankMonth` = the home country's
+ * official list of a day / of a month (HMRC), `annual` = the company's rate for a year,
  * `manual` = a typed rate, `hidden` = not printed, `legacy` = before the setting.
  */
 export function fxLabelOf(row: {
@@ -102,7 +121,12 @@ export function fxLabelOf(row: {
   exchangeRateDate?: string | null;
   taxableSupplyDate?: string | null;
   issueDate?: string | null;
-}): { kind: 'on' | 'ecb'; date: string } | { kind: 'annual'; year: string } | { kind: 'manual' | 'hidden' | 'legacy' } {
+}):
+  | { kind: 'on' | 'ecb' | 'ecbCross'; date: string }
+  | { kind: 'bank'; bank: string; date: string }
+  | { kind: 'bankMonth'; bank: string; date: string; month: string }
+  | { kind: 'annual'; year: string }
+  | { kind: 'manual' | 'hidden' | 'legacy' } {
   const fallback = row.taxableSupplyDate ?? row.issueDate ?? null;
   switch (row.exchangeRateMode) {
     case 'none':
@@ -119,17 +143,38 @@ export function fxLabelOf(row: {
       const date = row.exchangeRateDate ?? fallback;
       return date ? { kind: 'ecb', date } : { kind: 'legacy' };
     }
-    default:
-      return { kind: 'legacy' };
+    case 'ecb_cross':
+      return row.exchangeRateDate ? { kind: 'ecbCross', date: row.exchangeRateDate } : { kind: 'manual' };
+    default: {
+      const bank = officialBankOf(row.exchangeRateMode);
+      if (!bank) return { kind: 'legacy' };
+      const date = row.exchangeRateDate;
+      // Without the list day nothing names the bank: it would claim a rate nobody can check.
+      if (!date) return { kind: 'manual' };
+      if (row.exchangeRateMode === 'hmrc_monthly') return { kind: 'bankMonth', bank, date, month: `${date.slice(5, 7)}/${date.slice(0, 4)}` };
+      return { kind: 'bank', bank, date };
+    }
   }
+}
+
+/** Short name of the official list behind a stored mode (NBP, HMRC…), or null for ČNB, ECB and the non-list modes. */
+export function officialBankOf(mode: string | null | undefined): string | null {
+  const id = mode && mode in OFFICIAL_MODE_SOURCES ? OFFICIAL_MODE_SOURCES[mode as OfficialMode] : null;
+  return id ? (rateSource(id)?.short ?? null) : null;
+}
+
+/** The publisher a stored rate names: the official list of its mode, else ČNB for a CZK home and the ECB otherwise. */
+export function rateSourceName(mode: string | null | undefined, home: HomeCurrency): string {
+  return officialBankOf(mode) ?? (home === 'CZK' && mode !== 'ecb_cross' ? 'ČNB' : 'ECB');
 }
 
 /**
  * A stored rate (home currency per 1 unit) the way its source quotes it:
- * ČNB as CZK per unit, ECB as units per euro (25,2 CZK/EUR, not 0,0397).
+ * ECB as units per euro for a euro company (25,2 CZK/EUR, not 0,0397),
+ * any other home as home currency per unit (CZK/EUR, PLN/EUR).
  */
 export function rateQuote(rate: number, currency: string, home: HomeCurrency): { value: number; pair: string } {
-  return home === 'EUR' ? { value: 1 / rate, pair: `${currency}/EUR` } : { value: rate, pair: `CZK/${currency}` };
+  return home === 'EUR' ? { value: 1 / rate, pair: `${currency}/EUR` } : { value: rate, pair: `${home}/${currency}` };
 }
 
 /** The draft is waiting for the customer, or the customer has filled in their details and it still is a draft. */

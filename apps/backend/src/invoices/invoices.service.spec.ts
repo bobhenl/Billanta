@@ -17,6 +17,17 @@ vi.mock("../exports/cnb-rates", async (orig) => ({ ...(await orig<typeof import(
 // ECB publishes 25.2 CZK per euro on Friday 13 March 2026.
 const ecb = vi.hoisted(() => ({ getEcbFixing: vi.fn(async () => ({ rate: 25.2, day: "2026-03-13" })) }));
 vi.mock("../exports/ecb-rates", async (orig) => ({ ...(await orig<typeof import("../exports/ecb-rates")>()), getEcbFixing: ecb.getEcbFixing }));
+// The other official lists: HMRC's March 2026 list quotes 0.85 GBP per euro, Riksbank 11.2 SEK.
+const official = vi.hoisted(() => ({
+  fetchRateList: vi.fn(async (spec: { id: string }) =>
+    spec.id === "hmrc"
+      ? { date: "2026-03-01", rows: [{ code: "EUR", perUnit: 0.85, quoted: 0.85, units: 1 }] }
+      : spec.id === "riksbank"
+        ? { date: "2026-03-13", rows: [{ code: "EUR", perUnit: 11.2, quoted: 11.2, units: 1 }] }
+        : null,
+  ),
+}));
+vi.mock("@faktur/cz-compliance", async (orig) => ({ ...(await orig<typeof import("@faktur/cz-compliance")>()), fetchRateList: official.fetchRateList }));
 
 // The plan's document counter has its own SQL; here it allows unless a test says otherwise.
 const limits = vi.hoisted(() => ({ countIssuedDocument: vi.fn(async () => undefined) }));
@@ -706,6 +717,17 @@ describe("InvoicesService.issue – exchange rate mode", () => {
     const set = await issueEur({ exchangeRateMode: "annual", annualRates: [{ year: 2026, currency: "CZK", rate: 0.04 }] }, "payer", { currency: "CZK" }, lineItems, "SK");
     expect(set).toMatchObject({ exchangeRate: (1 / 25.2).toFixed(10), exchangeRateMode: "ecb_daily", exchangeRateDate: "2026-03-13" });
     expect(cnb.getCnbDay).not.toHaveBeenCalled();
+  });
+
+  it("a British company stores HMRC's monthly rate, never ČNB", async () => {
+    const set = await issueEur({}, "payer", {}, lineItems, "GB");
+    expect(set).toMatchObject({ exchangeRate: (0.85).toFixed(10), exchangeRateMode: "hmrc_monthly", exchangeRateDate: "2026-03-01" });
+    expect(cnb.getCnbDay).not.toHaveBeenCalled();
+  });
+
+  it("a Swedish company stores the Riksbank rate", async () => {
+    const set = await issueEur({}, "payer", {}, lineItems, "SE");
+    expect(set).toMatchObject({ exchangeRate: (11.2).toFixed(10), exchangeRateMode: "riksbank_daily", exchangeRateDate: "2026-03-13" });
   });
 
   it("a Slovak company's EUR invoice needs no rate", async () => {

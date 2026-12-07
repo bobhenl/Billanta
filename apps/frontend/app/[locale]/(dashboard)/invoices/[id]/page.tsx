@@ -601,6 +601,12 @@ export default async function InvoiceDetailPage(props: { params: Promise<{ id: s
                         ? t('fxLabelOn', { date: formatDate(fx.date, locale) ?? fx.date })
                         : fx.kind === 'ecb'
                           ? t('fxLabelEcbOn', { date: formatDate(fx.date, locale) ?? fx.date })
+                          : fx.kind === 'ecbCross'
+                          ? t('fxLabelEcbCrossOn', { date: formatDate(fx.date, locale) ?? fx.date })
+                          : fx.kind === 'bank'
+                          ? t('fxLabelBankOn', { bank: fx.bank, date: formatDate(fx.date, locale) ?? fx.date })
+                          : fx.kind === 'bankMonth'
+                          ? t('fxLabelBankMonth', { bank: fx.bank, month: fx.month })
                           : fx.kind === 'annual'
                           ? t('fxLabelAnnual', { year: fx.year })
                           : fx.kind === 'manual'

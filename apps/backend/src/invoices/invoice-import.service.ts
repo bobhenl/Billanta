@@ -24,6 +24,7 @@ import { connectFakturoid, fetchFakturoidData, FakturoidError, mapFakturoidAccou
 import { MAX_ATTACHMENT_BYTES } from "./invoice-attachments.service";
 import { getCnbDay, type CnbDay } from "../exports/cnb-rates";
 import { getHomeRateDay } from "../exports/home-rates";
+import { rateModeOf } from "./exchange-rate-mode";
 import type { HomeCurrency } from "@faktur/cz-compliance";
 import { tenantHomeCurrency } from "../tenants/home-currency";
 import { AuditService } from "../audit/audit.service";
@@ -214,11 +215,13 @@ type ApiImportSource = "bitfaktura" | "fakturoid";
  * the next invoice continues the row instead of colliding with it.
  */
 /**
- * Foreign-currency documents need the CZK rate for VAT and income-tax
- * reports: the source's own rate when it has one, else ČNB on the DUZP. A
- * rate we looked up ourselves is a ČNB rate, so it is stored as one with its
- * list day; that keeps the PDF's "kurz ČNB ze dne" line and the exports from
- * treating it as typed in by hand.
+ * Foreign-currency documents need the home-currency rate for VAT and
+ * income-tax reports: the source's own rate when it has one, else the
+ * official one on the DUZP (ČNB for CZK, ECB for EUR, the home list of a
+ * pack currency, home-rates.ts). A rate we looked up ourselves is stored
+ * under the mode of the list it came from, with its list day; that keeps
+ * the PDF's "kurz ČNB ze dne" line and the exports from treating it as
+ * typed in by hand.
  */
 export async function importedRate(
   inv: Pick<ImportedInvoice, "currency" | "exchangeRate" | "exchangeRateMode" | "exchangeRateDate" | "taxableSupplyDate" | "issueDate">,
@@ -227,15 +230,17 @@ export async function importedRate(
 ): Promise<Pick<typeof schema.invoices.$inferInsert, "exchangeRate" | "exchangeRateMode" | "exchangeRateDate">> {
   if (inv.currency === home) return { exchangeRate: null };
   if (inv.exchangeRate != null) {
+    // A file's "ČNB rate" is in crowns; outside a CZK home we cannot vouch for it, so it is kept as typed.
+    const mode = inv.exchangeRateMode === "cnb_daily" && home !== "CZK" ? "manual" : inv.exchangeRateMode;
     return {
       exchangeRate: String(inv.exchangeRate),
-      ...(inv.exchangeRateMode ? { exchangeRateMode: inv.exchangeRateMode, exchangeRateDate: inv.exchangeRateDate ?? null } : {}),
+      ...(mode ? { exchangeRateMode: mode, exchangeRateDate: mode === "manual" ? null : (inv.exchangeRateDate ?? null) } : {}),
     };
   }
-  // A Slovak company converts to EUR at the ECB rate of the day before (home-rates.ts).
-  if (home === "EUR") {
-    const ecb = await getHomeRateDay("EUR", inv.currency, inv.taxableSupplyDate ?? inv.issueDate);
-    return ecb ? { exchangeRate: String(ecb.rate), exchangeRateMode: "ecb_daily", exchangeRateDate: ecb.date } : { exchangeRate: null };
+  // A Slovak company converts to EUR at the ECB rate of the day before, a pack company at its own list (home-rates.ts).
+  if (home !== "CZK") {
+    const official = await getHomeRateDay(home, inv.currency, inv.taxableSupplyDate ?? inv.issueDate);
+    return official ? { exchangeRate: String(official.rate), exchangeRateMode: rateModeOf(official.source), exchangeRateDate: official.date } : { exchangeRate: null };
   }
   const day = await cnbDay(inv.taxableSupplyDate ?? inv.issueDate);
   const rate = day?.rates.get(inv.currency.toUpperCase())?.rate ?? null;

@@ -13,6 +13,7 @@
  */
 import type { TaxAdvancePeriod } from "@faktur/cz-compliance";
 import type { CardCurrency } from "../src/billing/plan-currencies";
+import type { StoredRateMode } from "../src/invoices/exchange-rate-mode";
 import { sql } from "drizzle-orm";
 import {
   bigint,
@@ -738,8 +739,8 @@ export const invoices = pgTable(
     /** Home currency (CZK, EUR for SK companies) per 1 unit of `currency`, set at issue; null for the home currency. */
     exchangeRate: numeric("exchange_rate", { precision: 20, scale: 10 }),
     /** How `exchangeRate` was chosen at issue (exchange-rate-mode.ts); null = issued before the setting existed. */
-    exchangeRateMode: text("exchange_rate_mode").$type<"cnb_daily" | "ecb_daily" | "annual" | "manual" | "none">(),
-    /** The ČNB list / ECB fixing day for `cnb_daily` / `ecb_daily`, 1 January of the rate's year for `annual`; null otherwise. */
+    exchangeRateMode: text("exchange_rate_mode").$type<StoredRateMode>(),
+    /** Day of the official list for the daily modes (ČNB, ECB, NBP…), the first day of the month or quarter for `hmrc_monthly` / `ustreasury_quarterly`, 1 January of the rate's year for `annual`; null otherwise. */
     exchangeRateDate: date("exchange_rate_date", { mode: "string" }),
     /** Account printed for payment; null = auto (matching currency, else the company's primary account). */
     bankAccountId: uuid("bank_account_id").references(() => tenantBankAccounts.id, { onDelete: "set null" }),

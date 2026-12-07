@@ -2698,7 +2698,8 @@
         "modes": {
           "cnb_daily": "Daily ČNB rate",
           "none": "Don't print the {home} conversion",
-          "ecb_daily": "Daily ECB rate"
+          "ecb_daily": "Daily ECB rate",
+          "official": "Official {bank} rate"
         },
         "cnbDailyHint": "The ČNB rate valid on the date of taxable supply, as § 38 of the Czech VAT Act requires for VAT. If ČNB published no rate that day, the last earlier one is used. A document with VAT always uses this rate.",
         "noneHint": "The document won't show a conversion to CZK. The ČNB rate is still saved for your reports.",
@@ -2735,7 +2736,10 @@
         "hintPack": "How an amount in a foreign currency is converted to {home}. The rate is saved with the document when it is issued and does not change after that.",
         "ecbDailyHintPack": "The ECB reference rate of the day (a cross rate for currencies outside the euro). If your country prescribes another rate, such as your central bank's, type it into the document.",
         "nonePayerPack": "A VAT payer must state the VAT in {home} on the invoice (Article 230 of the VAT Directive), so this option is not available. Invoices are issued with the ECB rate.",
-        "noneHintPack": "The document won't show a conversion to {home}. The ECB rate is still saved for your reports."
+        "noneHintPack": "The document won't show a conversion to {home}. The ECB rate is still saved for your reports.",
+        "officialHintPack": "The rate {bank} publishes for the tax point, by your country's rules. Where {bank} has no rate for that currency or day, the ECB cross rate is used and the document says so.",
+        "nonePayerOfficial": "A VAT payer must state the VAT in {home} on the invoice (Article 230 of the VAT Directive), so this option is not available. Invoices are issued with the {bank} rate.",
+        "noneHintOfficial": "The document won't show a conversion to {home}. The {bank} rate is still saved for your reports."
       },
       "groups": {
         "items": "Items",
@@ -6179,6 +6183,9 @@
       "editNote": "You already sent this invoice to the customer ({date}). After editing, the detail page will offer to send them the corrected version."
     },
     "fxLabelEcbOn": "ECB rate as of {date}",
+    "fxLabelEcbCrossOn": "ECB cross rate as of {date}",
+    "fxLabelBankOn": "{bank} rate as of {date}",
+    "fxLabelBankMonth": "{bank} rate for {month}",
     "received": {
       "title": "Payment received",
       "date": "Received",

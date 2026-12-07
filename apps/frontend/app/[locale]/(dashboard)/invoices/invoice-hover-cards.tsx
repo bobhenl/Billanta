@@ -4,7 +4,7 @@ import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 
 import { useLocale, useTranslations } from 'next-intl';
 import type { HomeCurrency } from '@faktur/cz-compliance';
 import { Link } from '@/i18n/navigation';
-import { formatDate, formatMoney, fxLabelOf, rateQuote, type InvoiceRow } from '@/lib/invoice-ui';
+import { formatDate, formatMoney, fxLabelOf, rateQuote, rateSourceName, type InvoiceRow } from '@/lib/invoice-ui';
 import { ConfidentialText } from '@/components/vault/confidential-text';
 import { useOpenedTotals } from '@/components/vault/sealed-amounts';
 
@@ -138,12 +138,12 @@ export function AmountHover({ row, home = 'CZK', children }: { row: InvoiceRow; 
     const amount = formatMoney(total * rate, home, locale);
     const quote = rateQuote(rate, row.currency, home);
     const rateText = new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 3 }).format(quote.value);
-    const vars = { amount, rate: rateText, pair: quote.pair, source: home === 'CZK' ? 'ČNB' : 'ECB' };
+    const vars = { amount, rate: rateText, pair: quote.pair, source: rateSourceName(row.exchangeRateMode, home) };
     const fx = fxLabelOf(row);
     if (fx.kind === 'annual' && fx.year) info = t('fxAnnual', { ...vars, year: fx.year });
     else if (fx.kind === 'manual' || fx.kind === 'hidden') info = t('fxManual', vars);
     else {
-      const date = formatDate(fx.kind === 'on' || fx.kind === 'ecb' ? fx.date : (row.taxableSupplyDate ?? row.issueDate), locale);
+      const date = formatDate('date' in fx ? fx.date : (row.taxableSupplyDate ?? row.issueDate), locale);
       info = date ? t('fx', { ...vars, date }) : t('fxNoDate', vars);
     }
   } else if (row.currency === home && totalVat !== 0) {

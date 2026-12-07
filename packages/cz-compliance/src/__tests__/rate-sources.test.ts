@@ -1,5 +1,15 @@
 import { describe, expect, it, vi } from 'vitest';
-import { addIsoDays, fetchRateList, RATE_SOURCES, rateListDay, rateSource, vatRateSourceForHome, type RateList } from '../rate-sources.js';
+import {
+  addIsoDays,
+  fetchRateList,
+  homeRateSource,
+  RATE_SOURCES,
+  rateListDay,
+  rateRowFor,
+  rateSource,
+  vatRateSourceForHome,
+  type RateList,
+} from '../rate-sources.js';
 
 const src = (id: string) => {
   const s = rateSource(id);
@@ -173,5 +183,43 @@ describe('vatRateSourceForHome', () => {
   });
   it('leaves homes without a statutory list to the caller', () => {
     for (const home of ['HUF', 'SEK', 'DKK', 'GBP', 'EUR', 'CZK', 'XXX']) expect(vatRateSourceForHome(home)).toBeNull();
+  });
+});
+
+describe('homeRateSource', () => {
+  it('keeps the statutory list and its day rule', () => {
+    expect(homeRateSource('PLN')).toMatchObject({ spec: { id: 'nbp' }, list: 'before', statutory: true });
+    expect(homeRateSource('RON')).toMatchObject({ spec: { id: 'bnr' }, list: 'before', statutory: true });
+  });
+  it("otherwise takes the home currency's own publisher on the tax point", () => {
+    const expected: Record<string, string> = {
+      GBP: 'hmrc',
+      SEK: 'riksbank',
+      HUF: 'mnb',
+      DKK: 'nationalbanken',
+      NOK: 'norges-bank',
+      AUD: 'rba',
+      CAD: 'bank-of-canada',
+      USD: 'us-treasury',
+    };
+    for (const [home, id] of Object.entries(expected)) expect(homeRateSource(home)).toMatchObject({ spec: { id }, list: 'on_or_before', statutory: false });
+  });
+  it('leaves CZK, EUR and currencies without a source to the caller', () => {
+    for (const home of ['CZK', 'EUR', 'NZD', 'SGD', 'HKD', 'XXX']) expect(homeRateSource(home)).toBeNull();
+  });
+});
+
+describe('rateRowFor', () => {
+  it('finds ISO codes, and the US Treasury list by its labels', () => {
+    const list: RateList = {
+      date: '2026-09-30',
+      rows: [
+        { code: 'Euro Zone-Euro', perUnit: 1 / 0.85, quoted: 0.85, units: 1 },
+        { code: 'EUR', perUnit: 4.2, quoted: 4.2, units: 1 },
+      ],
+    };
+    expect(rateRowFor(src('us-treasury'), list, 'eur')?.quoted).toBe(0.85);
+    expect(rateRowFor(src('nbp'), list, 'eur')?.quoted).toBe(4.2);
+    expect(rateRowFor(src('us-treasury'), list, 'XYZ')).toBeUndefined();
   });
 });

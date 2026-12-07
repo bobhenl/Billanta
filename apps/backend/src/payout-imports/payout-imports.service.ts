@@ -5,6 +5,7 @@ import * as schema from "../../drizzle/schema";
 import { AuditService } from "../audit/audit.service";
 import { readTableFile, TableFileError } from "../common/table-file";
 import { getHomeRateDay, type HomeRate } from "../exports/home-rates";
+import { rateModeOf } from "../invoices/exchange-rate-mode";
 import { computeInvoiceTotal, round2 } from "../invoices/invoice-total.util";
 import { tenantCountry, tenantHomeCurrencyOf } from "../tenants/home-currency";
 import { parsePayoutTable, type PayoutSkip } from "./payout-csv";
@@ -20,7 +21,7 @@ export interface PayoutRateUsed {
   rate: number | null;
   /** Day of the published list the rate comes from. */
   date: string | null;
-  source: "cnb" | "ecb" | null;
+  source: HomeRate["source"] | null;
 }
 
 export interface PayoutPreview {
@@ -110,7 +111,7 @@ export class PayoutImportsService {
             // The platform has already paid it out (or credited the wallet).
             amountPaid: income.amount,
             exchangeRate: rate ? String(rate.rate) : null,
-            exchangeRateMode: rate ? (rate.source === "ecb" ? "ecb_daily" : "cnb_daily") : null,
+            exchangeRateMode: rate ? rateModeOf(rate.source) : null,
             exchangeRateDate: rate?.date ?? null,
             noteBelow: income.noteBelow,
             internalNote: income.note,
