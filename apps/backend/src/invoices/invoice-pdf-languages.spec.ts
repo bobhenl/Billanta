@@ -281,3 +281,40 @@ describe("Japanese and Thai invoices", { timeout: 30_000 }, () => {
     });
   });
 });
+
+describe("amounts in a currency without cents", { timeout: 30_000 }, () => {
+  const items = (unitPrice: string) =>
+    [{ id: "li-1", tenantId: "tenant-1", invoiceId: "inv-1", description: "Beratung", quantity: "3", unitPrice, vatRate: "21", sortOrder: 0 }] as LineItemRow[];
+
+  async function render(currency: string, unitPrice: string) {
+    const text = vi.spyOn(PDFDocument.prototype, "text");
+    try {
+      const doc = invoice("en", { currency, exchangeRate: "0.1500" });
+      const rows = items(unitPrice);
+      await new InvoicePdfService().generate(doc, contact, tenant, rows, computeVatBreakdown(rows));
+      return text.mock.calls.map((c) => String(c[0]));
+    } finally {
+      text.mockRestore();
+    }
+  }
+
+  it("prints whole yen for a Czech company invoicing in JPY, and the CZK lines with cents", async () => {
+    const out = await render("JPY", "1500");
+    // 3 x 1500 = 4500, VAT 945, total 5445.
+    expect(out).toEqual(expect.arrayContaining(["4,500 JPY", "5,445 JPY"]));
+    expect(out.some((s) => s.includes("5,445.00 JPY") || s.includes("4,500.00 JPY"))).toBe(false);
+    // 5445 JPY x 0.15 = 816.75 CZK keeps its two decimals.
+    expect(out.some((s) => s.includes("816.75 CZK"))).toBe(true);
+  });
+
+  it("keeps the cents of a yen amount that has them, so the lines still add up", async () => {
+    const out = await render("JPY", "259.14");
+    // 3 x 259.14 = 777.42
+    expect(out).toContain("777.42 JPY");
+  });
+
+  it("prints three decimals for BHD", async () => {
+    const out = await render("BHD", "10");
+    expect(out).toContain("30.000 BHD");
+  });
+});

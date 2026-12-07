@@ -5579,7 +5579,8 @@
       "amounts_plaintext": "Il documento non è stato salvato: gli importi non erano cifrati. Riprova.",
       "amounts_sealed": "Gli importi del documento sono cifrati, quindi il server non può farlo.",
       "amounts_partly_paid": "Un documento pagato in parte non si può cifrare. Cifralo dopo il pagamento completo.",
-      "record_read_only": "Puoi solo visualizzare questo elemento: puoi modificare solo i tuoi."
+      "record_read_only": "Puoi solo visualizzare questo elemento: puoi modificare solo i tuoi.",
+      "unsupported_currency": "Questa valuta non può essere usata su un documento. Scegline una dall’elenco."
     },
     "copy": {
       "title": "Precompila da un’altra fattura",

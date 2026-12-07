@@ -60,7 +60,7 @@ describe("invoice form prefs", () => {
 
   it("rejects malformed blank-invoice defaults", () => {
     const bad = [
-      { default_currency: "eur" },
+      { default_currency: "XYZ" },
       { default_contact_id: "not-a-uuid" },
       { default_bank_account_id: "acc-1" },
       { default_items: [{ description: "" }] },

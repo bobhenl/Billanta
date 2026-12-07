@@ -2,6 +2,7 @@ import { z } from "zod";
 import { DOCUMENT_LANGUAGES, isDocumentLanguage, type DocumentLanguage } from "@faktur/cz-compliance";
 import { EXCHANGE_RATE_SETTINGS, REPORT_RATE_MODES } from "../invoices/exchange-rate-mode";
 import { PUBLIC_LINK_PREFIXES } from "../public-links/public-link";
+import { invoiceCurrency } from "../common/invoice-currency";
 
 /**
  * Settings → Invoices: which optional fields the invoice form shows
@@ -112,7 +113,7 @@ export const invoiceFormPrefsSchema = z
     reminder_max: z.number().int().min(1).max(10).default(REMINDER_DEFAULTS.max),
     // Defaults for a blank new invoice. The ids are only hints: the form
     // loads them through RLS and ignores ones that no longer exist.
-    default_currency: z.string().regex(/^[A-Z]{3}$/).nullish(),
+    default_currency: invoiceCurrency().nullish(),
     default_bank_account_id: z.string().uuid().nullish(),
     default_contact_id: z.string().uuid().nullish(),
     default_items: z.array(defaultItemSchema).max(MAX_DEFAULT_ITEMS).default([]),

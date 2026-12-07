@@ -13,6 +13,7 @@ import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { eq, ilike, or } from "drizzle-orm";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import { z } from "zod/v4";
+import { INVOICE_CURRENCIES } from "@faktur/cz-compliance";
 import * as schema from "../../drizzle/schema";
 import { decryptSecret, encryptSecret } from "../backup-destinations/encryption.util";
 import { ContactsService } from "../contacts/contacts.service";
@@ -62,7 +63,7 @@ const InvoiceSuggestionSchema = z.object({
       }),
     )
     .describe("Billable line items; empty if the text names none"),
-  currency: z.enum(["CZK", "EUR", "USD", "GBP", "PLN"]),
+  currency: z.enum(INVOICE_CURRENCIES),
   due_in_days: z.number().nullable().describe("Payment term in days if stated (e.g. 'splatnost 14 dní' -> 14), else null"),
   issue_date: z.string().nullable().describe("Issue date as YYYY-MM-DD if stated, else null"),
 });

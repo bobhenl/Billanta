@@ -5579,7 +5579,8 @@
       "amounts_plaintext": "O documento não foi guardado: os valores não estavam cifrados. Tente novamente.",
       "amounts_sealed": "Os valores do documento estão cifrados, por isso o servidor não pode fazer isto.",
       "amounts_partly_paid": "Um documento parcialmente pago não pode ser cifrado. Cifre-o depois de pago na totalidade.",
-      "record_read_only": "Só pode ver este registo: só pode editar os seus."
+      "record_read_only": "Só pode ver este registo: só pode editar os seus.",
+      "unsupported_currency": "Esta moeda não pode ser usada num documento. Escolha uma da lista."
     },
     "copy": {
       "title": "Preencher a partir de outra fatura",

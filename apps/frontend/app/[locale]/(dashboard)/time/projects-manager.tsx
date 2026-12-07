@@ -3,6 +3,7 @@
 import { useEffect, useState, useTransition } from 'react';
 import { Archive, ArchiveRestore, FolderKanban, Pencil, Plus, Trash2 } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
+import { currencyOptionLabel, invoiceCurrencyOptions } from '@faktur/cz-compliance';
 import { Link, useRouter } from '@/i18n/navigation';
 import { ColorDot } from '@/components/color-dot';
 import { InfoHint } from '@/components/info-hint';
@@ -17,7 +18,6 @@ import { createProject, deleteProject, updateProject, type ProjectInput } from '
 import { ConfidentialText } from '@/components/vault/confidential-text';
 
 const COLORS = ['#6366f1', '#0ea5e9', '#10b981', '#f59e0b', '#ef4444', '#ec4899', '#8b5cf6', '#64748b'];
-const CURRENCIES = ['CZK', 'EUR', 'USD', 'GBP', 'PLN'];
 const field = `${inputClass} h-10`;
 const label = 'mb-1 block text-xs font-semibold text-muted-foreground';
 
@@ -207,8 +207,10 @@ export function ProjectsManager({ projects, contacts, home = 'CZK' }: { projects
             <label className="block">
               <span className={label}>{t('projects.currency')}</span>
               <select className={field} value={form.currency} onChange={(e) => setForm({ ...form, currency: e.target.value })}>
-                {[...new Set([home, ...CURRENCIES, form.currency])].map((c) => (
-                  <option key={c}>{c}</option>
+                {invoiceCurrencyOptions(home, locale, form.currency).map((c) => (
+                  <option key={c} value={c}>
+                    {currencyOptionLabel(c, locale)}
+                  </option>
                 ))}
               </select>
             </label>

@@ -5579,7 +5579,8 @@
       "amounts_plaintext": "Documentul nu a fost salvat: sumele nu erau criptate. Încercați din nou.",
       "amounts_sealed": "Sumele documentului sunt criptate, așa că serverul nu poate face acest lucru.",
       "amounts_partly_paid": "Un document plătit parțial nu poate fi criptat. Criptați-l după plata integrală.",
-      "record_read_only": "Această înregistrare o puteți doar vizualiza: puteți edita doar pe ale dumneavoastră."
+      "record_read_only": "Această înregistrare o puteți doar vizualiza: puteți edita doar pe ale dumneavoastră.",
+      "unsupported_currency": "Această monedă nu poate fi folosită pe un document. Alegeți una din listă."
     },
     "copy": {
       "title": "Precompletați dintr-o altă factură",

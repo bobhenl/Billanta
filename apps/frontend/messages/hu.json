@@ -5579,7 +5579,8 @@
       "amounts_plaintext": "A bizonylat nem mentődött el: az összegek nem voltak titkosítva. Próbálja újra.",
       "amounts_sealed": "A bizonylat összegei titkosítva vannak, ezért a szerver ezt nem tudja elvégezni.",
       "amounts_partly_paid": "Részben kifizetett bizonylat nem titkosítható. Titkosítsa a teljes kifizetés után.",
-      "record_read_only": "Ezt a tételt csak megtekintheti: csak a sajátjait szerkesztheti."
+      "record_read_only": "Ezt a tételt csak megtekintheti: csak a sajátjait szerkesztheti.",
+      "unsupported_currency": "Ez a pénznem nem használható bizonylaton. Válasszon egyet a listából."
     },
     "copy": {
       "title": "Előkitöltés másik számlából",

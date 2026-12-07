@@ -5,7 +5,9 @@ import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { Injectable, Logger } from "@nestjs/common";
 import {
+  amountFractionDigits,
   BILINGUAL_SEPARATOR,
+  currencyMinorUnits,
   czechAccountToIban,
   epcQrPayload,
   generateQrInvoiceString,
@@ -578,9 +580,10 @@ export class InvoicePdfService {
         : null;
 
     // The decimals of the amounts: the pack's when it rounds the tax to its
-    // currency's unit (JP: whole yen), else two.
-    const decimals = packTaxRounding(tenantTaxCountry(tenant), invoice.currency)?.decimals ?? 2;
-    const homeDecimals = packTaxRounding(tenantTaxCountry(tenant), tenantHomeCurrencyOf(tenant))?.decimals ?? 2;
+    // currency's unit (JP: whole yen), else the currency's ISO 4217 minor
+    // units (a CZ company invoicing in JPY or HUF prints whole amounts too).
+    const decimals = packTaxRounding(tenantTaxCountry(tenant), invoice.currency)?.decimals ?? currencyMinorUnits(invoice.currency);
+    const homeDecimals = packTaxRounding(tenantTaxCountry(tenant), tenantHomeCurrencyOf(tenant))?.decimals ?? currencyMinorUnits(tenantHomeCurrencyOf(tenant));
     // JP: reduced-rate lines carry a mark explained in a legend (NTA Q&A 73).
     const reducedMark = packReducedRateMark(tenantTaxCountry(tenant), lang);
     const supplyDay = (invoice.taxableSupplyDate ?? invoice.issueDate ?? new Date()).toISOString().slice(0, 10);
@@ -1173,8 +1176,8 @@ export class InvoicePdfService {
       const rateText = docNumber(invoice, perEuro ? 1 / rate : rate, { maximumFractionDigits: 4 });
       fx = [
         `${rateLabel} ${rateText} ${perEuro ? `${currency}/${home}` : `${home}/${currency}`}`,
-        `${t.vatInHome.replaceAll("{currency}", home)} ${this.formatAmount(invoice, totals.totalVat * rate, home, homeDecimals)}`,
-        `${t.totalInHome.replaceAll("{currency}", home)} ${this.formatAmount(invoice, totals.totalWithVat * rate, home, homeDecimals)}`,
+        `${t.vatInHome.replaceAll("{currency}", home)} ${this.formatAmount(invoice, roundTo(totals.totalVat * rate, homeDecimals), home, homeDecimals)}`,
+        `${t.totalInHome.replaceAll("{currency}", home)} ${this.formatAmount(invoice, roundTo(totals.totalWithVat * rate, homeDecimals), home, homeDecimals)}`,
       ];
     }
     return {
@@ -1232,8 +1235,14 @@ export class InvoicePdfService {
     return docNumber(invoice, n);
   }
 
+  /**
+   * Amounts are stored with two decimals, so one in a zero-decimal currency
+   * can still carry cents (an imported or hand-typed 259.14 JPY). Those are
+   * printed, not rounded away, so the document matches its total.
+   */
   private formatAmount(invoice: InvoiceRow, amount: number, currency: string, decimals = 2): string {
-    return `${docNumber(invoice, amount, { minimumFractionDigits: decimals, maximumFractionDigits: decimals })} ${currency}`;
+    const digits = amountFractionDigits(amount, currency, decimals);
+    return `${docNumber(invoice, amount, { minimumFractionDigits: digits, maximumFractionDigits: digits })} ${currency}`;
   }
 
   /** A whole-yen invoice still shows a unit price of 12.5 as it is, up to two decimals. */
@@ -1241,4 +1250,10 @@ export class InvoicePdfService {
     const cents = Math.round(n * 100);
     return cents % 100 === 0 ? 0 : cents % 10 === 0 ? 1 : 2;
   }
+}
+
+/** A converted amount rounded to the currency's printed decimals. */
+function roundTo(amount: number, decimals: number): number {
+  const factor = 10 ** decimals;
+  return Math.round(amount * factor) / factor;
 }

@@ -5579,7 +5579,8 @@
       "amounts_plaintext": "Dokument nie został zapisany: kwoty nie były zaszyfrowane. Spróbuj ponownie.",
       "amounts_sealed": "Kwoty dokumentu są zaszyfrowane, więc serwer nie może tego wykonać.",
       "amounts_partly_paid": "Częściowo opłaconego dokumentu nie można zaszyfrować. Zaszyfruj go po pełnej zapłacie.",
-      "record_read_only": "Ten rekord możesz tylko przeglądać: edytować możesz tylko własne."
+      "record_read_only": "Ten rekord możesz tylko przeglądać: edytować możesz tylko własne.",
+      "unsupported_currency": "Tej waluty nie można użyć na dokumencie. Wybierz walutę z listy."
     },
     "copy": {
       "title": "Wypełnij na podstawie innej faktury",

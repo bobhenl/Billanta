@@ -85,6 +85,8 @@ export function errorCode(error: unknown, fallback: string): string {
       const nested = typeof body.message === 'object' && body.message ? (body.message as { error?: unknown }).error : undefined;
       const code = typeof body.error === 'string' && body.error.includes('_') ? body.error : nested;
       if (typeof code === 'string') return code;
+      // A plain BadRequestException("unsupported_currency") carries its code as the message.
+      if (error.status === 400 && typeof body.message === 'string' && /^[a-z]+(_[a-z]+)+$/.test(body.message)) return body.message;
     } catch {
       // not JSON
     }

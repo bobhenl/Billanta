@@ -18,7 +18,7 @@ import { Typeahead, type TypeaheadGroup } from '@/components/typeahead';
 import { RegistryPicker, useCompanyRegistry } from '@/components/registry-picker';
 import { fetchContactSearch } from '@/components/company-lookup';
 import { hasSlowRegistryPart, type RegistryPart } from '@/lib/company-lookup';
-import { DOCUMENT_LANGUAGES, REVERSE_CHARGE_CODE_VALUES, countryFeatures, countryHolidayOn, defaultLineVatRate, homeCurrencyForCountry, homeRateSource, isCountryWorkingDay, isLegacyCountry, isReverseChargeCode, nextCountryWorkingDay, vatRatesOn } from '@faktur/cz-compliance';
+import { DOCUMENT_LANGUAGES, REVERSE_CHARGE_CODE_VALUES, countryFeatures, countryHolidayOn, defaultLineVatRate, currencyOptionLabel, homeCurrencyForCountry, homeRateSource, invoiceCurrencyOptions, isCountryWorkingDay, isLegacyCountry, isReverseChargeCode, nextCountryWorkingDay, vatRatesOn } from '@faktur/cz-compliance';
 import { Link, useRouter } from '@/i18n/navigation';
 import { cn } from '@/lib/utils';
 import { fieldKey, formattedVars, resolveVars } from '@/lib/custom-fields';
@@ -70,7 +70,6 @@ interface Row {
 }
 
 const DUE_PRESETS = [7, 14, 30];
-const CURRENCIES = ['CZK', 'EUR', 'USD', 'GBP', 'PLN'];
 const PAYMENT_METHODS: PaymentMethod[] = ['bank_transfer', 'cash', 'card', 'cash_on_delivery', 'other'];
 const UNITS = ['ks', 'hod', 'den', 'měs', 'm', 'm²', 'kg', 'km', 'bal'];
 /** Credit notes are created from an issued invoice ("Vytvořit dobropis"), never from scratch. */
@@ -273,11 +272,12 @@ export function InvoiceForm({
   // ČNB for crowns, the ECB for the euro, the home country's own list for the rest (HMRC, NBP, Riksbank…);
   // the backend falls back to an ECB cross rate where that list has no rate.
   const rateSource = home === 'CZK' ? 'ČNB' : (homeRateSource(home)?.spec.short ?? 'ECB');
-  // A pack company (HUF, SEK…) gets its own currency on top of the usual list.
-  const currencies = CURRENCIES.includes(home) ? CURRENCIES : [home, ...CURRENCIES];
   const locale = useLocale();
   const router = useRouter();
   const editing = mode.kind === 'edit';
+  // The shared list the API accepts, home currency first. An edited document
+  // keeps a legacy currency it already has (an imported BGN invoice).
+  const currencies = invoiceCurrencyOptions(home, locale, editing ? template?.currency : null);
   const issuedEdit = mode.kind === 'edit' && Boolean(mode.issued);
   const [editReason, setEditReason] = useState(mode.kind === 'edit' ? mode.reason ?? '' : '');
   const { vatPayer } = defaults;
@@ -1803,7 +1803,9 @@ export function InvoiceForm({
               <span className="text-sm font-medium">{t('dates.currency')}</span>
               <select value={currency} onChange={(event) => setCurrency(event.target.value)} className={field}>
                 {currencies.map((c) => (
-                  <option key={c}>{c}</option>
+                  <option key={c} value={c}>
+                    {currencyOptionLabel(c, locale)}
+                  </option>
                 ))}
               </select>
             </label>

@@ -5579,7 +5579,8 @@
       "amounts_plaintext": "Le document n’a pas été enregistré : les montants n’étaient pas chiffrés. Veuillez réessayer.",
       "amounts_sealed": "Les montants du document sont chiffrés, le serveur ne peut donc pas effectuer cette action.",
       "amounts_partly_paid": "Un document partiellement payé ne peut pas être chiffré. Chiffrez-le une fois payé en totalité.",
-      "record_read_only": "Vous pouvez seulement consulter cet élément : vous ne pouvez modifier que les vôtres."
+      "record_read_only": "Vous pouvez seulement consulter cet élément : vous ne pouvez modifier que les vôtres.",
+      "unsupported_currency": "Cette devise ne peut pas être utilisée sur un document. Choisissez-en une dans la liste."
     },
     "copy": {
       "title": "Pré-remplir à partir d’une autre facture",

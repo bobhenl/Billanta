@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Plus, Trash2, X } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { InfoHint } from '@/components/info-hint';
 import { buttonClass, inputClass } from '@/components/modal';
 import { Typeahead, type TypeaheadGroup } from '@/components/typeahead';
@@ -10,10 +10,9 @@ import { cn } from '@/lib/utils';
 import { searchCustomers } from '../../invoices/new/actions';
 import type { Contact, DocLanguage } from '../../invoices/new/types';
 import { ConfidentialText } from '@/components/vault/confidential-text';
-import { DOCUMENT_LANGUAGE_NAMES, DOCUMENT_LANGUAGES, defaultLineVatRate, vatRatesOn } from '@faktur/cz-compliance';
+import { DOCUMENT_LANGUAGE_NAMES, DOCUMENT_LANGUAGES, currencyOptionLabel, defaultLineVatRate, invoiceCurrencyOptions, vatRatesOn } from '@faktur/cz-compliance';
 
 /** Same lists as the invoice form offers. */
-const CURRENCIES = ['CZK', 'EUR', 'USD', 'GBP', 'PLN'];
 const PAYMENT_METHODS = ['bank_transfer', 'cash', 'card', 'cash_on_delivery', 'other'] as const;
 export const MAX_DEFAULT_ITEMS = 10;
 
@@ -73,7 +72,9 @@ export function InvoiceDefaultsFields({
   const today = new Date().toISOString().slice(0, 10);
   const vatRates = vatRatesOn(country, today).map(String);
   const defaultVat = String(defaultLineVatRate(country, vatPayer, today) ?? '');
-  const currencies = CURRENCIES.includes(home) ? CURRENCIES : [home, ...CURRENCIES];
+  const locale = useLocale();
+  // The shared list the API accepts (INVOICE_CURRENCIES), home currency first.
+  const currencies = invoiceCurrencyOptions(home, locale);
   const setItem = (i: number, patch: Partial<ItemDraft>) => set('items', value.items.map((item, j) => (j === i ? { ...item, ...patch } : item)));
   const fetchContacts = async (q: string): Promise<TypeaheadGroup<Contact>[]> => {
     const { contacts } = await searchCustomers(q, 'none');
@@ -125,7 +126,7 @@ export function InvoiceDefaultsFields({
           <select className={cn(inputClass, 'mt-1')} value={value.currency || home} disabled={readOnly} onChange={(e) => set('currency', e.target.value)}>
             {currencies.map((c) => (
               <option key={c} value={c}>
-                {c}
+                {currencyOptionLabel(c, locale)}
               </option>
             ))}
           </select>

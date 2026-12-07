@@ -5579,7 +5579,8 @@
       "amounts_plaintext": "Doklad se neuložil: částky nebyly zašifrované. Zkuste to znovu.",
       "amounts_sealed": "Částky dokladu jsou zašifrované a server s nimi tuto akci neudělá.",
       "amounts_partly_paid": "Částečně uhrazený doklad nejde zašifrovat. Zašifrujte ho po úplné úhradě.",
-      "record_read_only": "Tento záznam můžete jen prohlížet: upravovat smíte jen své vlastní."
+      "record_read_only": "Tento záznam můžete jen prohlížet: upravovat smíte jen své vlastní.",
+      "unsupported_currency": "Tuto měnu nelze na dokladu použít. Vyberte měnu ze seznamu."
     },
     "copy": {
       "title": "Předvyplnit podle jiné faktury",
