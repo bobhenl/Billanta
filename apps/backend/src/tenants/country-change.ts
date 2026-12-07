@@ -1,5 +1,5 @@
 import { BadRequestException, ConflictException } from "@nestjs/common";
-import { homeCurrencyForCountry, isEnabledCountry, isLegacyCountry, normalizeTaxIds, parseCountryList, type CountryList } from "@faktur/cz-compliance";
+import { homeCurrencyForCountry, isEnabledCountry, isLegacyCountry, isPackHolidayRegion, normalizeTaxIds, parseCountryList, type CountryList } from "@faktur/cz-compliance";
 import { sql } from "drizzle-orm";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import type * as schema from "../../drizzle/schema";
@@ -77,4 +77,24 @@ export async function isCountryLocked(db: PostgresJsDatabase<typeof schema>): Pr
     sql`SELECT EXISTS (SELECT 1 FROM invoices WHERE status NOT IN ('draft', 'pending_review')) AS locked`,
   );
   return Boolean(row?.locked);
+}
+
+/**
+ * The holiday region (DE Land, CH canton) to store, or undefined to leave it.
+ * It must be one of the tax country's `holidayRegions`; a country change
+ * drops a region that no longer fits, so DE-BY never outlives a move to CH.
+ */
+export function holidayRegionValue(
+  country: string,
+  requested: string | null | undefined,
+  current: string | null | undefined,
+  countryChanged: boolean,
+): string | null | undefined {
+  if (requested === undefined) {
+    return countryChanged && current && !isPackHolidayRegion(country, current) ? null : undefined;
+  }
+  if (requested === null || requested.trim() === "") return null;
+  const region = requested.trim().toUpperCase();
+  if (!isPackHolidayRegion(country, region)) throw new BadRequestException("invalid_holiday_region");
+  return region;
 }

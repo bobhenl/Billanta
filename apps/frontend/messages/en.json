@@ -2210,7 +2210,10 @@
         "contact": "Contact for the authorities",
         "contactHint": "E-mail and phone written into the filings (VAT return and others). They are not printed on invoices. Leave empty to use the company contact."
       },
-      "taxIdInvalid": "{label} is not valid."
+      "taxIdInvalid": "{label} is not valid.",
+      "holidayRegion": "Regional holidays",
+      "holidayRegionNational": "National holidays only",
+      "holidayRegionHint": "The federal state or canton with its own holidays. Due dates and tax deadlines move to the next working day around them."
     },
     "team": {
       "title": "Team",

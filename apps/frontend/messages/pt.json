@@ -2210,7 +2210,10 @@
         "contact": "Contacto para as autoridades",
         "contactHint": "E-mail e telefone escritos nas declarações (IVA e outras). Não aparecem nas faturas. Deixe vazio para usar o contacto da empresa."
       },
-      "taxIdInvalid": "{label} não é válido."
+      "taxIdInvalid": "{label} não é válido.",
+      "holidayRegion": "Feriados regionais",
+      "holidayRegionNational": "Apenas feriados nacionais",
+      "holidayRegionHint": "O estado federado ou cantão com feriados próprios. Os vencimentos e prazos fiscais passam então para o dia útil seguinte."
     },
     "team": {
       "title": "Equipa",

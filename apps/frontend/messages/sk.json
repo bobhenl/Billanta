@@ -2210,7 +2210,10 @@
         "contact": "Kontakt pre úrady",
         "contactHint": "E-mail a telefón, ktoré sa zapíšu do podaní (priznanie k DPH a ďalšie). Na faktúrach sa netlačia. Ak ich necháte prázdne, použije sa kontakt firmy."
       },
-      "taxIdInvalid": "{label} nemá platný formát."
+      "taxIdInvalid": "{label} nemá platný formát.",
+      "holidayRegion": "Sviatky podľa regiónu",
+      "holidayRegionNational": "Iba celoštátne sviatky",
+      "holidayRegionHint": "Spolková krajina alebo kantón s vlastnými sviatkami. Podľa nich posúvame splatnosť a daňové termíny na ďalší pracovný deň."
     },
     "team": {
       "title": "Tím",

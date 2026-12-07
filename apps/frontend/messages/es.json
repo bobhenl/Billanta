@@ -2210,7 +2210,10 @@
         "contact": "Contacto para la administración",
         "contactHint": "Correo y teléfono que se escriben en las declaraciones (IVA y otras). No se imprimen en las facturas. Si los deja vacíos, se usa el contacto de la empresa."
       },
-      "taxIdInvalid": "{label} no es válido."
+      "taxIdInvalid": "{label} no es válido.",
+      "holidayRegion": "Festivos regionales",
+      "holidayRegionNational": "Solo festivos nacionales",
+      "holidayRegionHint": "El estado federado o cantón con festivos propios. Los vencimientos y plazos fiscales pasan entonces al siguiente día hábil."
     },
     "team": {
       "title": "Equipo",

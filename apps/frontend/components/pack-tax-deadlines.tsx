@@ -52,11 +52,11 @@ export function PackTaxDeadlines({
   // "Today" is the browser's, computed after mount so server and client render the same.
   const [today, setToday] = useState<string | null>(null);
   useEffect(() => setToday(isoToday()), []);
-  const { country, vatStatus, legalEntity } = profile;
+  const { country, vatStatus, legalEntity, region } = profile;
   const keysKey = keys.join(',');
   const all = useMemo<PackTaxDeadline[]>(
-    () => (today ? upcomingPackDeadlines({ country, vatStatus, legalEntity }, today, 45, keysKey ? keysKey.split(',') : []) : []),
-    [country, vatStatus, legalEntity, keysKey, today]
+    () => (today ? upcomingPackDeadlines({ country, vatStatus, legalEntity, region }, today, 45, keysKey ? keysKey.split(',') : []) : []),
+    [country, vatStatus, legalEntity, region, keysKey, today]
   );
   const titles = useMemo(
     () => new Map(packTaxKinds({ country, vatStatus, legalEntity }).map((k) => [k.key, localized(k.title, locale)])),

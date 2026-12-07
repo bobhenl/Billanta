@@ -932,6 +932,13 @@
       "when": 1793605400000,
       "tag": "0143_estv_rate_mode",
       "breakpoints": true
+    },
+    {
+      "idx": 134,
+      "version": "7",
+      "when": 1793605500000,
+      "tag": "0145_holiday_region",
+      "breakpoints": true
     }
   ]
 }

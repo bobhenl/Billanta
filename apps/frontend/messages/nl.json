@@ -2210,7 +2210,10 @@
         "contact": "Contact voor de overheid",
         "contactHint": "E-mail en telefoon die in de aangiften (btw-aangifte en andere) worden gezet. Ze staan niet op facturen. Laat leeg om het bedrijfscontact te gebruiken."
       },
-      "taxIdInvalid": "{label} is niet geldig."
+      "taxIdInvalid": "{label} is niet geldig.",
+      "holidayRegion": "Regionale feestdagen",
+      "holidayRegionNational": "Alleen landelijke feestdagen",
+      "holidayRegionHint": "De deelstaat of het kanton met eigen feestdagen. Vervaldata en belastingtermijnen schuiven dan op naar de volgende werkdag."
     },
     "team": {
       "title": "Team",

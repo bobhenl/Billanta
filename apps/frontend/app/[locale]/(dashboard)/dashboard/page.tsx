@@ -47,7 +47,7 @@ export default async function DashboardHomePage() {
   const locale = await getLocale();
   let summary: DashboardSummary;
   let config: DashboardConfig | null;
-  let profile: TaxProfile | undefined;
+  let profile: (TaxProfile & { region?: string | null }) | undefined;
   let advances: TaxAdvances = [];
   let country = 'CZ';
   let time: TimeSummary | null = null;
@@ -78,7 +78,7 @@ export default async function DashboardHomePage() {
     ]);
     abilities = abilitiesOf(await access);
     country = taxCountryOf(tenant);
-    profile = { country, vatStatus: vatStatusOf(tenant), legalEntity: isLegalEntityName(tenant?.legalName) || isPackLegalEntityName(tenant?.legalName), flatTax: tenant?.flatTaxRegime ?? null };
+    profile = { country, vatStatus: vatStatusOf(tenant), legalEntity: isLegalEntityName(tenant?.legalName) || isPackLegalEntityName(tenant?.legalName), flatTax: tenant?.flatTaxRegime ?? null, region: tenant?.holidayRegion ?? null };
     advances = normalizeTaxAdvances(tenant?.taxAdvances);
     // Only after money has actually come in (last 12 months is close enough to "ever").
     // Inviting others is the company's call (Settings → Doporučení is for owners and admins).

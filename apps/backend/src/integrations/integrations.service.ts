@@ -289,6 +289,7 @@ export class IntegrationsService {
         vatPayer: schema.tenants.dicVatPayer,
         vatStatus: schema.tenants.vatStatus,
         country: schema.tenants.country,
+        holidayRegion: schema.tenants.holidayRegion,
         taxAdvances: schema.tenants.taxAdvances,
         flatTaxRegime: schema.tenants.flatTaxRegime,
       })
@@ -296,7 +297,7 @@ export class IntegrationsService {
       .where(eq(schema.tenants.id, tenantId));
     // A document language other than cs / sk (de, fr…) reads English, as in the e-mails.
     const lang: Lang = t?.locale === "sk" || t?.locale === "en" ? t.locale : !t?.locale || t.locale === "cs" ? "cs" : "en";
-    const profile: TaxProfile = { country: t?.country ?? "CZ", vatStatus: t?.vatStatus ?? "non_payer", legalEntity: isLegalEntityName(t?.legalName) || isPackLegalEntityName(t?.legalName), flatTax: t?.flatTaxRegime ?? null };
+    const profile: TaxProfile & { region: string | null } = { region: t?.holidayRegion ?? null, country: t?.country ?? "CZ", vatStatus: t?.vatStatus ?? "non_payer", legalEntity: isLegalEntityName(t?.legalName) || isPackLegalEntityName(t?.legalName), flatTax: t?.flatTaxRegime ?? null };
     return { company: t?.company ?? "Billanta", lang, vatPayer: Boolean(t?.vatPayer), profile, advances: normalizeTaxAdvances(t?.taxAdvances) };
   }
 
