@@ -127,8 +127,8 @@
         "description": "Po splatnosti odíde odberateľovi upomienka s odkazom na faktúru a QR platbou."
       },
       "vat": {
-        "title": "Priznanie k DPH",
-        "description": "XML podklady k DPH z vašich faktúr a výdavkov pre portál finančnej správy."
+        "title": "Priznanie k DPH z vašich faktúr",
+        "description": "Slovenské a české firmy dostanú XML priznanie k DPH a kontrolný výkaz pripravené na podanie. Vo Veľkej Británii, Írsku, Austrálii, na Novom Zélande, v Kanade a Singapure uvidíte sumu pre každé pole priznania."
       },
       "expenses": {
         "title": "Bločky z fotky",
@@ -279,6 +279,10 @@
         "slovakia": {
           "q": "Funguje Billanta aj na Slovensku?",
           "a": "Áno. Aplikácia je aj v slovenčine, odberateľa načíta zo slovenského registra RPO, na faktúry dáva QR kód PAY by square a tarif platíte v eurách. V tarife Plus pripraví daňové priznanie k DPH, kontrolný a súhrnný výkaz pre eDane. Súbor e-faktúry UBL (Peppol BIS 3.0) vytvorí už teraz, odosielanie cez sieť Peppol pre povinnú e-fakturáciu od roku 2027 pripravujeme."
+        },
+        "countries": {
+          "q": "Môžem Billantu používať aj mimo Slovenska a Česka?",
+          "a": "Áno. Zaregistrovať sa môžu aj firmy z Rakúska, Cypru, Dánska, Estónska, Fínska, Nemecka, Írska, Lotyšska, Litvy, Luxemburska, Malty, Holandska, Švédska, Veľkej Británie, USA, Kanady, Austrálie, Nového Zélandu, Singapuru a Hongkongu. Faktúry majú daňové čísla, sadzby DPH a jazyk danej krajiny (alebo angličtinu) a v aplikácii je daňový kalendár tej krajiny. Opakované faktúry, upomienky, párovanie platieb z banky, klientsky portál aj API fungujú všade rovnako. Nemecké firmy si stiahnu súbor XRechnung, vo Veľkej Británii, Írsku, Austrálii, na Novom Zélande, v Kanade a Singapure uvidíte čísla pre svoje priznanie. ISDOC, slovenské a české daňové formuláre a exporty do Pohody a Money S3 sú len pre slovenské a české firmy."
         },
         "isdoc": {
           "q": "Čo je ISDOC a prečo ho potrebujem?",
@@ -4969,11 +4973,11 @@
   },
   "about": {
     "title": "O Billante",
-    "lead": "Billanta je fakturačný nástroj postavený na otvorených štandardoch, ktoré na Slovensku aj v Česku už fungujú – nie vedľa nich.",
+    "lead": "Billanta je online fakturácia pre živnostníkov a malé firmy. Vznikla na Slovensku a v Česku na otvorených štandardoch, na ktorých tu fakturácia už funguje, a dnes ju môžu používať aj firmy z ďalších 20 krajín.",
     "whatTitle": "Čo Billanta robí",
-    "whatBody": "Billanta vystavuje faktúry vo formáte ISDOC, načíta údaje o odberateľovi z registra a stráži číselné rady aj sadzby DPH. Faktúru môžete aj nadiktovať cez Telegram alebo WhatsApp: z hlasovky vznikne návrh a vystavená je až vtedy, keď ju potvrdíte.",
+    "whatBody": "Billanta vystavuje faktúry so sadzbami DPH a daňovými číslami vašej krajiny, stráži číselné rady, páruje platby z banky a pošle upomienku odberateľom, ktorí neplatia. Faktúru môžete aj nadiktovať cez Telegram alebo WhatsApp: z hlasovky vznikne návrh a vystavená je až vtedy, keď ju potvrdíte. Slovenské a české firmy majú navyše export do ISDOC a údaje z registrov RPO a ARES.",
     "whoTitle": "Pre koho je Billanta",
-    "whoBody": "Staviame ju pre SZČO a malé firmy na Slovensku a v Česku, ktoré si fakturujú samy medzi stretnutiami, nie pre účtovné oddelenie s vlastným IT.",
+    "whoBody": "Staviame ju pre živnostníkov a malé firmy, ktoré si fakturujú samy medzi stretnutiami, nie pre účtovné oddelenie s vlastným IT.",
     "whyTitle": "Prečo sme to postavili",
     "whyBody": "Fakturácia nám vždy zabrala viac času, než by mala: hľadanie IČO v ARES, ručné stráženie číselného radu, notebook kvôli jednej položke. Chceli sme nástroj, ktorý to urobí za nás a nám nechá len kontrolu, či je faktúra v poriadku.",
     "seoTitle": "O Billante – fakturácia nad ISDOC, ARES a QR"
@@ -6640,8 +6644,8 @@
   "featurePages": {
     "indexTitle": "Funkcie fakturácie",
     "indexHeading": "Všetko, čo fakturácia pre živnostníkov a malé firmy potrebuje",
-    "indexLead": "Každá funkcia má vlastnú stránku s postupom a odpoveďami na časté otázky.",
-    "indexDescription": "Funkcie fakturačnej aplikácie: QR platby, ISDOC, ARES a RPO, upomienky, párovanie platieb, opakované faktúry, DPH, export do Pohody a Money S3 a API.",
+    "indexLead": "Každá funkcia má vlastnú stránku s postupom a odpoveďami na časté otázky. ISDOC, podania DPH a exporty do Pohody a Money S3 sú len pre slovenské a české firmy.",
+    "indexDescription": "Funkcie fakturačnej aplikácie: upomienky, párovanie platieb z banky, opakované faktúry, QR platby, návrhy faktúr s AI a API. Pre slovenské a české firmy navyše ISDOC, RPO a ARES, DPH a export do Pohody a Money S3.",
     "breadcrumb": "Funkcie",
     "allFeatures": "Všetky funkcie",
     "pointsTitle": "Čo dokáže",
@@ -7046,26 +7050,26 @@
       },
       "currencies": {
         "name": "Faktúry v cudzej mene",
-        "title": "Faktúry v eurách a ďalších menách s kurzom ČNB",
-        "description": "Fakturujte v EUR, USD a ďalších menách. Kurz ČNB ku dňu zdaniteľného plnenia sa doplní sám a pre DPH sa prepočíta do korún.",
-        "lead": "Zahraničný klient platí vo svojej mene, vy máte DPH v poriadku.",
+        "title": "Faktúry v eurách a ďalších menách s oficiálnym kurzom",
+        "description": "Fakturujte v EUR, USD a ďalších menách. Kurz ku dňu dodania sa doplní sám a DPH sa prepočíta do vašej domácej meny: pri slovenských a ostatných firmách kurzom Európskej centrálnej banky, pri českých kurzom ČNB.",
+        "lead": "Zahraničný klient platí vo svojej mene, vy máte DPH v poriadku vo svojej domácej mene.",
         "points": [
           "Faktúry v eurách, dolároch a ďalších menách",
-          "Kurz ČNB ku dňu zdaniteľného plnenia sa doplní pri vystavení",
+          "Kurz ku dňu dodania sa doplní pri vystavení: ECB pre slovenské a ostatné firmy, ČNB pre české",
           "Kurz môžete ručne upraviť",
-          "Prepočet do korún pre české DPH priznanie a kontrolné hlásenie",
+          "Prepočet do domácej meny pre podania DPH a prehľady",
           "Na faktúre sa ukáže bankový účet v mene faktúry",
           "Prenesená daňová povinnosť pre zahraničných platiteľov DPH"
         ],
         "steps": [
           "Na faktúre zvolíte menu.",
-          "Pri vystavení sa doplní kurz ČNB.",
-          "V exportoch pre DPH sa sumy prepočítajú do korún."
+          "Pri vystavení sa doplní kurz.",
+          "V exportoch pre DPH a v prehľadoch sa sumy prepočítajú do domácej meny."
         ],
         "faq": [
           {
             "q": "Aký kurz sa použije?",
-            "a": "Kurz ČNB ku dňu dodania. Ak ho práve nejde načítať, doplní sa pri exporte pre DPH."
+            "a": "Pri slovenskej firme a firmách z iných krajín referenčný kurz Európskej centrálnej banky. Pri českej firme kurz ČNB ku dňu dodania; ak ho práve nejde načítať, doplní sa pri exporte pre DPH. Kurz môžete vždy ručne upraviť."
           },
           {
             "q": "Môžem mať eurový účet?",
@@ -7282,10 +7286,10 @@
       "bilingual": {
         "name": "Dvojjazyčné faktúry",
         "title": "Dvojjazyčné faktúry pre zahraničných odberateľov",
-        "description": "Popisky na PDF faktúre môžu byť v dvoch jazykoch, napr. „Dátum vystavenia / Issue date“. Čeština, slovenčina a angličtina.",
+        "description": "Popisky na PDF faktúre môžu byť v dvoch jazykoch, napr. „Dátum vystavenia / Issue date“. Vyberať môžete zo 16 jazykov, okrem iného slovenčinu, češtinu, angličtinu a nemčinu.",
         "lead": "Zahraničný odberateľ faktúre rozumie a vaša účtovníčka tiež.",
         "points": [
-          "Druhý jazyk popiskov: čeština, slovenčina alebo angličtina",
+          "Druhý jazyk popiskov: ktorýkoľvek zo 16 jazykov dokladov",
           "Celá aplikácia aj e-maily v troch jazykoch",
           "Faktúry v cudzej mene s prepočtom kurzom",
           "Keď má faktúra rovnaký jazyk, zostane jednojazyčná"
@@ -7329,7 +7333,7 @@
       "requirements": {
         "name": "Kontrola povinných údajov",
         "title": "Kontrola povinných údajov na faktúre",
-        "description": "Billanta pred vystavením upozorní, keď na faktúre chýba údaj, ktorý vyžaduje zákon o DPH alebo Obchodný zákonník – IČO, IČ DPH, adresa či položky.",
+        "description": "Billanta pred vystavením upozorní, keď na faktúre chýba údaj, ktorý vyžaduje zákon – IČO, IČ DPH, adresa či položky. Slovenské a české faktúry kontroluje podľa zákona o DPH a Obchodného či Občianskeho zákonníka, faktúry firiem z iných krajín podľa pravidiel ich krajiny.",
         "lead": "Faktúra bez povinného údaja môže byť pre odberateľa nepoužiteľná. Billanta ju prejde skôr, než ju pošlete, a povie presne, čo doplniť.",
         "points": [
           "Kontrola náležitostí faktúry podľa § 74 zákona o DPH a § 3a Obchodného zákonníka",
@@ -12005,7 +12009,7 @@
     "seoTitle": "Fakturácia pre tvorcov a influencerov – značky, agentúry, eurá",
     "eyebrow": "Pre tvorcov obsahu",
     "title": "Fakturujte spolupráce so značkami bez stresu",
-    "lead": "Kampaň pre značku, odmena od agentúry, výplata od zahraničnej platformy. Billanta vystaví faktúru v eurách aj v korunách, postráži prenesenie daňovej povinnosti a pripomenie, keď niekto neplatí.",
+    "lead": "Kampaň pre značku, odmena od agentúry, výplata od zahraničnej platformy. Billanta vystaví faktúru v eurách aj v iných menách, postráži prenesenie daňovej povinnosti a pripomenie, keď niekto neplatí.",
     "cta": "Založiť účet zadarmo",
     "demo": "Vyskúšať bez registrácie",
     "topicsTitle": "Čo tvorcovia riešia najčastejšie",
@@ -12037,7 +12041,7 @@
     },
     "flatTax": {
       "title": "Paušálne výdavky a paušálna daň",
-      "body": "Väčšina tvorcov podniká ako SZČO a uplatňuje paušálne výdavky. Billanta vám ukáže, koľko ste tento rok vyfakturovali, takže viete, kde ste voči limitom.",
+      "body": "Na Slovensku a v Česku väčšina tvorcov podniká ako SZČO a uplatňuje paušálne výdavky alebo paušálnu daň. Billanta vám ukáže, koľko ste tento rok vyfakturovali, takže viete, kde ste voči limitom.",
       "points": [
         "Na Slovensku paušálne výdavky a odhad dane a odvodov pre SZČO priamo v aplikácii.",
         "V Česku paušálna daň: jedna mesačná platba za daň aj poistenie, ak nie ste platiteľ DPH a zmestíte sa do limitu príjmov.",
@@ -12814,9 +12818,9 @@
         ]
       },
       "generic": {
-        "eyebrow": "Fakturácia pre SK a CZ",
+        "eyebrow": "Online fakturácia",
         "headline": "Faktúra s QR platbou za 30 sekúnd.",
-        "lead": "Pre živnostníkov a malé firmy na Slovensku aj v Česku. Bez papierovania a bez inštalácie.",
+        "lead": "Pre živnostníkov a malé firmy na Slovensku, v Česku a v ďalších 20 krajinách. Bez papierovania a bez inštalácie.",
         "benefits": [
           {
             "title": "ISDOC, DPH, SK aj CZ",
@@ -12854,7 +12858,7 @@
       "communities": {
         "eyebrow": "Pre komunity živnostníkov",
         "headline": "Menej papierovania, viac času na zákazky.",
-        "lead": "Fakturácia pre živnostníkov a malé firmy na Slovensku aj v Česku. Z mobilu aj z počítača.",
+        "lead": "Fakturácia pre živnostníkov a malé firmy. Z mobilu aj z počítača.",
         "benefits": [
           {
             "title": "Faktúra s QR platbou",
@@ -12873,7 +12877,7 @@
       "coworking": {
         "eyebrow": "Pre členov coworkingu",
         "headline": "Faktúra hotová skôr, než vychladne káva.",
-        "lead": "Slovenská a česká fakturácia pre živnostníkov a malé firmy. Z notebooku aj z mobilu.",
+        "lead": "Fakturácia pre živnostníkov a malé firmy. Z notebooku aj z mobilu.",
         "benefits": [
           {
             "title": "Zadáte IČO, zvyšok sa doplní",
@@ -16466,7 +16470,7 @@
   "developers": {
     "seoTitle": "Billanta pre platformy: prepojenie firiem a faktúry k objednávkam",
     "title": "Billanta pre platformy",
-    "lead": "Firmy na vašej platforme si prepoja účet v Billante na pár kliknutí. Vy potom pošlete každú zaplatenú objednávku a dostanete späť českú alebo slovenskú faktúru. OAuth 2.0 s PKCE, jeden endpoint pre objednávky a bezpečné opakovanie.",
+    "lead": "Firmy na vašej platforme si prepoja účet v Billante na pár kliknutí. Vy potom pošlete každú zaplatenú objednávku a dostanete späť hotovú faktúru. OAuth 2.0 s PKCE, jeden endpoint pre objednávky a bezpečné opakovanie.",
     "cta": "Požiadať o aplikáciu",
     "apiReference": "Kompletná API referencia",
     "register": {

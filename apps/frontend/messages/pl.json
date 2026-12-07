@@ -127,8 +127,8 @@
         "description": "Billanta pilnuje nieopłaconych faktur i wysyła klientowi przypomnienie z linkiem do faktury i płatnością QR."
       },
       "vat": {
-        "title": "Deklaracja VAT dla EPO",
-        "description": "Z faktur i wydatków przygotowujemy deklarację VAT w XML oraz raport kontrolny dla czeskiego portalu podatkowego."
+        "title": "Deklaracja VAT z Twoich faktur",
+        "description": "Czeskie i słowackie firmy dostają deklarację VAT i raport kontrolny w XML, gotowe do złożenia. W Wielkiej Brytanii, Irlandii, Australii, Nowej Zelandii, Kanadzie i Singapurze widzisz kwotę do każdego pola deklaracji."
       },
       "expenses": {
         "title": "Paragony ze zdjęcia",
@@ -279,6 +279,10 @@
         "slovakia": {
           "q": "Czy Billanta działa na Słowacji?",
           "a": "Tak. Aplikacja jest dostępna po słowacku, wyszukuje klientów w słowackim rejestrze RPO, umieszcza na fakturach kod QR PAY by square, a ceny planów są w euro. W planie Plus przygotowuje słowacką deklarację VAT, raport kontrolny i informację podsumowującą dla eDane. Już teraz tworzy pliki e-faktur UBL (Peppol BIS 3.0); wysyłka przez sieć Peppol w ramach obowiązku e-fakturowania od 2027 roku jest w przygotowaniu."
+        },
+        "countries": {
+          "q": "Czy mogę korzystać z Billanty poza Czechami i Słowacją?",
+          "a": "Tak. Zarejestrować się mogą też firmy z Austrii, Cypru, Danii, Estonii, Finlandii, Niemiec, Irlandii, Łotwy, Litwy, Luksemburga, Malty, Holandii, Szwecji, Wielkiej Brytanii, USA, Kanady, Australii, Nowej Zelandii, Singapuru i Hongkongu. Faktury mają numery podatkowe, stawki VAT i język Twojego kraju (albo angielski), a w aplikacji widzisz kalendarz podatkowy swojego kraju. Faktury cykliczne, przypomnienia, parowanie płatności bankowych, portal klienta i API działają wszędzie tak samo. Niemieckie firmy mogą pobrać pliki XRechnung, a w Wielkiej Brytanii, Irlandii, Australii, Nowej Zelandii, Kanadzie i Singapurze widzisz kwoty do swojej deklaracji. ISDOC, czeskie i słowackie formularze podatkowe oraz eksporty do Pohody i Money S3 są tylko dla firm czeskich i słowackich."
         },
         "isdoc": {
           "q": "Czym jest ISDOC i do czego go potrzebuję?",
@@ -4969,11 +4973,11 @@
   },
   "about": {
     "title": "O Billancie",
-    "lead": "Billanta to narzędzie do fakturowania zbudowane na otwartych standardach, na których już działa czeskie i słowackie fakturowanie – a nie obok nich.",
+    "lead": "Billanta to narzędzie do fakturowania online dla freelancerów i małych firm. Powstała w Czechach i na Słowacji, na otwartych standardach, na których działa tam fakturowanie, a dziś mogą z niej korzystać także firmy z 20 kolejnych krajów.",
     "whatTitle": "Co robi Billanta",
-    "whatBody": "Billanta wystawia faktury w formacie ISDOC, pobiera dane kontrahentów bezpośrednio z rejestru przedsiębiorców ARES i pilnuje spójności numeracji oraz stawek VAT, więc nie musisz kopiować szablonu z arkusza z zeszłego miesiąca. Możesz też wysłać notatkę głosową przez Telegram lub WhatsApp, a Billanta zamieni ją w szkic faktury gotowy do szybkiego sprawdzenia – ostateczny staje się dopiero wtedy, gdy sam go zatwierdzisz.",
+    "whatBody": "Billanta wystawia faktury ze stawkami VAT i numerami podatkowymi Twojego kraju, pilnuje numeracji, paruje płatności z banku i przypomina klientom, którzy nie zapłacili. Fakturę możesz też podyktować przez Telegram lub WhatsApp: z wiadomości głosowej powstaje szkic, a wystawiona jest dopiero wtedy, gdy ją zatwierdzisz. Czeskie i słowackie firmy mają dodatkowo eksport ISDOC i dane z rejestrów ARES i RPO.",
     "whoTitle": "Dla kogo jest",
-    "whoBody": "Tworzymy ją dla freelancerów i małych firm w Czechach i na Słowacji – ludzi, którzy wystawiają faktury sami między spotkaniami z klientami, a nie dla działu finansowego z własnym zespołem IT.",
+    "whoBody": "Tworzymy ją dla freelancerów i małych firm, które same wystawiają faktury między spotkaniami z klientami, a nie dla działu finansowego z własnym IT.",
     "whyTitle": "Dlaczego ją stworzyliśmy",
     "whyBody": "Fakturowanie zawsze zajmowało nam więcej czasu, niż powinno – wyszukiwanie numeru firmy w ARES, ręczne pilnowanie kolejnego numeru faktury, otwieranie laptopa tylko po to, żeby w drodze od klienta zafakturować jedną pozycję. Chcieliśmy czegoś, co zajmie się tą częścią, a nam zostawi decyzję tylko w tym, co naprawdę ważne: czy faktura jest poprawna, zanim wyjdzie.",
     "seoTitle": "O Billancie – fakturowanie z ISDOC, ARES i QR"
@@ -6640,8 +6644,8 @@
   "featurePages": {
     "indexTitle": "Funkcje fakturowania",
     "indexHeading": "Wszystko, czego potrzebuje fakturowanie dla freelancerów i małych firm",
-    "indexLead": "Każda funkcja ma własną stronę z opisem, sposobem działania i odpowiedziami na częste pytania. Wszystko w jednej aplikacji – bez dodatków i dodatkowych modułów.",
-    "indexDescription": "Funkcje fakturowania: płatności QR, ISDOC, wyszukiwanie w ARES, przypomnienia, parowanie płatności bankowych, faktury cykliczne, czeskie deklaracje VAT, eksport do Pohoda i Money S3.",
+    "indexLead": "Każda funkcja ma własną stronę z opisem działania i odpowiedziami na częste pytania. ISDOC, czeskie i słowackie deklaracje VAT oraz eksporty do Pohody i Money S3 są tylko dla firm czeskich i słowackich.",
+    "indexDescription": "Funkcje fakturowania: przypomnienia, parowanie płatności bankowych, faktury cykliczne, płatności QR, szkice z AI i API, a dla firm czeskich i słowackich także ISDOC, deklaracje VAT i eksporty do Pohody i Money S3.",
     "breadcrumb": "Funkcje",
     "allFeatures": "Wszystkie funkcje",
     "pointsTitle": "Co potrafi",
@@ -7046,26 +7050,26 @@
       },
       "currencies": {
         "name": "Faktury w walutach obcych",
-        "title": "Faktury w euro i innych walutach z kursami ČNB",
-        "description": "Wystawiaj faktury w EUR, USD i innych walutach. Kurs Czeskiego Banku Narodowego z dnia powstania obowiązku podatkowego uzupełnia się automatycznie i przelicza na CZK dla VAT.",
-        "lead": "Zagraniczni klienci płacą w swojej walucie, a Twój VAT zgadza się w koronach.",
+        "title": "Faktury w euro i innych walutach z oficjalnymi kursami",
+        "description": "Wystawiaj faktury w EUR, USD i innych walutach. Kurs z dnia dostawy uzupełnia się sam, a VAT jest przeliczany na Twoją walutę krajową: dla firm czeskich po kursie Czeskiego Banku Narodowego, dla pozostałych po kursie Europejskiego Banku Centralnego.",
+        "lead": "Zagraniczny klient płaci w swojej walucie, a Twój VAT zgadza się w walucie krajowej.",
         "points": [
           "Faktury w euro, dolarach i innych walutach",
-          "Kurs ČNB z dnia powstania obowiązku podatkowego uzupełniany przy wystawieniu",
+          "Kurs z dnia dostawy uzupełniany przy wystawieniu: ČNB dla firm czeskich, EBC dla pozostałych",
           "Kurs można poprawić ręcznie",
-          "Przeliczenie na CZK dla deklaracji VAT i raportów kontrolnych",
+          "Przeliczenie na walutę krajową do deklaracji VAT i raportów",
           "Faktura pokazuje konto bankowe w walucie faktury",
           "Odwrotne obciążenie dla zagranicznych podatników VAT"
         ],
         "steps": [
           "Wybierz walutę na fakturze.",
-          "Kurs ČNB uzupełni się przy wystawieniu.",
-          "Eksporty VAT przeliczą kwoty na CZK."
+          "Przy wystawieniu uzupełnia się kurs.",
+          "Eksporty VAT i raporty przeliczają kwoty na walutę krajową."
         ],
         "faq": [
           {
             "q": "Jaki kurs jest używany?",
-            "a": "Kurs ČNB z dnia powstania obowiązku podatkowego. Jeśli w danej chwili nie da się go pobrać, zostanie uzupełniony przy eksporcie VAT."
+            "a": "Dla firmy czeskiej kurs ČNB z dnia dostawy; jeśli nie da się go w tej chwili pobrać, uzupełni się przy eksporcie VAT. Dla firm słowackich i z innych krajów kurs referencyjny Europejskiego Banku Centralnego. Kurs możesz zawsze zmienić ręcznie."
           },
           {
             "q": "Czy mogę mieć konto w euro?",
@@ -7282,10 +7286,10 @@
       "bilingual": {
         "name": "Faktury dwujęzyczne",
         "title": "Faktury dwujęzyczne dla klientów zagranicznych",
-        "description": "Etykiety na fakturze PDF mogą być w dwóch językach, np. „Datum vystavení / Issue date”. Czeski, słowacki i angielski.",
+        "description": "Etykiety na fakturze PDF mogą być w dwóch językach, np. „Datum vystavení / Issue date”. Do wyboru jest 16 języków, m.in. czeski, słowacki, angielski i niemiecki.",
         "lead": "Faktura jest zrozumiała dla zagranicznego klienta i dla Twojej lokalnej księgowej.",
         "points": [
-          "Drugi język etykiet: czeski, słowacki lub angielski",
+          "Drugi język etykiet: dowolny z 16 języków dokumentów",
           "Cała aplikacja i e-maile w trzech językach",
           "Faktury w walucie obcej z przeliczeniem po kursie",
           "Jeśli faktura jest już w tym języku, pozostaje jednojęzyczna"
@@ -7329,7 +7333,7 @@
       "requirements": {
         "name": "Kontrola danych obowiązkowych",
         "title": "Kontrola obowiązkowych danych na fakturze",
-        "description": "Billanta ostrzeże Cię przed wystawieniem, gdy na fakturze brakuje danych wymaganych przez czeskie lub słowackie przepisy o VAT albo prawo handlowe – numeru firmy, NIP, adresu.",
+        "description": "Billanta ostrzega przed wystawieniem, gdy na fakturze brakuje danych wymaganych przez prawo – numeru firmy, numeru VAT, adresu. Faktury czeskie i słowackie sprawdza według tamtejszych przepisów o VAT i prawa handlowego, faktury z innych krajów według zasad danego kraju.",
         "lead": "Faktura bez obowiązkowych danych może być dla klienta bezużyteczna. Billanta sprawdzi ją przed wysłaniem i powie dokładnie, co uzupełnić.",
         "points": [
           "Sprawdza wymogi dokumentu podatkowego według § 29 czeskiej ustawy o VAT i § 435 kodeksu cywilnego",
@@ -12002,7 +12006,7 @@
     "seoTitle": "Fakturowanie dla twórców i influencerów – marki, agencje, euro",
     "eyebrow": "Dla twórców treści",
     "title": "Fakturuj współprace z markami bez bólu głowy",
-    "lead": "Kampania dla marki, honorarium od agencji, wypłata z platformy z zagranicy. Billanta wystawi fakturę w koronach lub euro, obsłuży odwrotne obciążenie i przypomni klientom, którzy nie zapłacili.",
+    "lead": "Kampania dla marki, honorarium od agencji, wypłata z platformy z zagranicy. Billanta wystawi fakturę w Twojej walucie lub w euro, obsłuży odwrotne obciążenie i przypomni klientom, którzy nie zapłacili.",
     "cta": "Zacznij fakturować za darmo",
     "demo": "Wypróbuj bez rejestracji",
     "topicsTitle": "Z czym twórcy mierzą się najczęściej",
@@ -12034,7 +12038,7 @@
     },
     "flatTax": {
       "title": "Podatek ryczałtowy i koszty ryczałtowe",
-      "body": "Większość twórców prowadzi działalność na własny rachunek i korzysta z rozliczenia ryczałtowego. Billanta pokazuje, ile w tym roku zafakturowałeś, więc wiesz, gdzie jesteś względem limitów.",
+      "body": "W Czechach i na Słowacji większość twórców prowadzi działalność na własny rachunek i korzysta z rozliczenia ryczałtowego. Billanta pokazuje, ile w tym roku zafakturowałeś, więc wiesz, gdzie jesteś względem limitów.",
       "points": [
         "W Czechach podatek ryczałtowy (paušální daň): jedna miesięczna płatność za podatek dochodowy i ubezpieczenia, jeśli nie jesteś podatnikiem VAT i nie przekraczasz limitu przychodów.",
         "Albo koszty ryczałtowe jako procent przychodów, z szacunkiem podatku i ubezpieczeń w aplikacji.",
@@ -12811,9 +12815,9 @@
         ]
       },
       "generic": {
-        "eyebrow": "Fakturowanie dla CZ i SK",
+        "eyebrow": "Fakturowanie online",
         "headline": "Faktura z płatnością QR w 30 sekund.",
-        "lead": "Dla freelancerów i małych firm w Czechach i na Słowacji. Bez papierów, nic do instalowania.",
+        "lead": "Dla freelancerów i małych firm w Czechach, na Słowacji i w 20 innych krajach. Bez papierów, nic do instalowania.",
         "benefits": [
           {
             "title": "ISDOC, VAT, CZ i SK",
@@ -12851,7 +12855,7 @@
       "communities": {
         "eyebrow": "Dla społeczności małych firm",
         "headline": "Mniej papierów, więcej czasu na pracę.",
-        "lead": "Fakturowanie dla jednoosobowych firm i małych przedsiębiorstw w Czechach i na Słowacji. Na telefonie lub komputerze.",
+        "lead": "Fakturowanie dla jednoosobowych firm i małych przedsiębiorstw. Na telefonie lub komputerze.",
         "benefits": [
           {
             "title": "Faktury z płatnością QR",
@@ -12870,7 +12874,7 @@
       "coworking": {
         "eyebrow": "Dla członków coworkingu",
         "headline": "Faktura gotowa, zanim ostygnie Ci kawa.",
-        "lead": "Czeskie i słowackie fakturowanie dla freelancerów i małych firm. Na laptopie lub telefonie.",
+        "lead": "Fakturowanie dla freelancerów i małych firm. Na laptopie lub telefonie.",
         "benefits": [
           {
             "title": "Wpisz numer firmy, reszta uzupełni się sama",
@@ -16464,7 +16468,7 @@
   "developers": {
     "seoTitle": "Billanta dla platform: łączenie firm i faktury do zamówień",
     "title": "Billanta dla platform",
-    "lead": "Firmy na Twojej platformie łączą konto Billanta w kilku kliknięciach. Potem wysyłasz każde opłacone zamówienie i dostajesz z powrotem czeską lub słowacką fakturę. OAuth 2.0 z PKCE, jeden endpoint dla zamówień, bezpieczne ponawianie.",
+    "lead": "Firmy na Twojej platformie łączą konto Billanta w kilku kliknięciach. Potem wysyłasz każde opłacone zamówienie i dostajesz z powrotem gotową fakturę. OAuth 2.0 z PKCE, jeden endpoint dla zamówień, bezpieczne ponawianie.",
     "cta": "Poproś o aplikację",
     "apiReference": "Pełna dokumentacja API",
     "register": {

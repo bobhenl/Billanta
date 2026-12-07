@@ -142,18 +142,19 @@ function morePages(): string[] {
     .map((p) => `- ${url(homeLocale(p.locales), p.path)}`);
 }
 
-const SUMMARY = `> ${SITE_NAME} is an online invoicing app for freelancers (OSVČ in Czechia, SZČO in Slovakia) and small companies in the Czech Republic and Slovakia. It has a free plan with no time limit, and works in Czech, Slovak and English.`;
+const SUMMARY = `> ${SITE_NAME} is an online invoicing app for freelancers (OSVČ in Czechia, SZČO in Slovakia) and small companies. It started in the Czech Republic and Slovakia and is open to companies from 20 more countries. It has a free plan with no time limit, and works in Czech, Slovak and English.`;
 
 const FACTS = [
-  'Who it is for: sole traders and small companies invoicing in CZK or EUR, VAT payers and non-payers alike, and their accountants.',
-  'Markets: Czech Republic and Slovakia. Customers are looked up in the Czech ARES and Slovak RPO registers and checked in EU VIES.',
+  'Who it is for: sole traders and small companies, VAT payers and non-payers alike, and their accountants.',
+  'Markets: Czech Republic and Slovakia, plus Austria, Cyprus, Denmark, Estonia, Finland, Germany, Ireland, Latvia, Lithuania, Luxembourg, Malta, the Netherlands, Sweden, the UK, the US, Canada, Australia, New Zealand, Singapore and Hong Kong. Invoices use the tax IDs, VAT rates and tax calendar of the company’s country.',
+  'Customers are looked up in the Czech ARES and Slovak RPO registers and checked in EU VIES.',
   'Invoices carry a QR payment code: QR Platba (SPAYD) for Czech accounts, PAY by square for Slovak IBANs.',
-  'Documents: invoices, proforma invoices, credit notes and quotes, in Czech, Slovak or English, in foreign currencies with central-bank rates.',
-  'Exports: ISDOC for Czech accounting software, UBL e-invoices (Peppol BIS 3.0), CSV and exports for Pohoda and Money S3. Sending over the Peppol network for the Slovak e-invoicing mandate from 2027 is in progress.',
-  'Drafts are checked for the details Czech and Slovak VAT and commercial law require before sending.',
+  'Documents: invoices, proforma invoices, credit notes and quotes, in any of 16 languages, in foreign currencies with central-bank rates (ČNB for Czech companies, ECB for the others).',
+  'Exports: UBL e-invoices (Peppol BIS 3.0), XRechnung for German companies and CSV. Czech and Slovak companies also get ISDOC and exports for Pohoda and Money S3. Sending over the Peppol network for the Slovak e-invoicing mandate from 2027 is in progress.',
+  'Drafts are checked before sending for the details the law requires: Czech and Slovak VAT and commercial law, or the invoice rules of the company’s country.',
   'AI: an invoice can be drafted from a voice or text message (Telegram, WhatsApp) and receipts read from a photo. Plans include AI credits, or you can use your own AI key without limits.',
   'Payments: bank payment matching, Fio bank sync, PayPal sync, reminders, partial payments, a client portal and card payments on invoices (Plus and up).',
-  'Tax: VAT threshold tracking, a tax calendar, income tax figures, and on Plus the VAT return, control statement and EC sales list (EPO in Czechia, eDane in Slovakia).',
+  'Tax: VAT threshold tracking, a tax calendar, income tax figures, and on Plus the VAT return, control statement and EC sales list (EPO in Czechia, eDane in Slovakia). Companies in the UK, Ireland, Australia, New Zealand, Canada and Singapore see the box figures for their VAT or GST return.',
   `Accountants: from the Start plan, one accountant gets access to a client's company free of charge.`,
   `Guest invoice: ${url(routing.defaultLocale, '/create-invoice')} creates a PDF invoice with no sign-up and stores nothing.`
 ].map((f) => `- ${f}`);

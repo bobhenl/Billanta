@@ -127,8 +127,8 @@
         "description": "Once an invoice is overdue, the customer gets a reminder with the invoice link and QR payment."
       },
       "vat": {
-        "title": "VAT return for EPO",
-        "description": "The XML VAT return and control statement, built from your invoices and expenses."
+        "title": "VAT and GST returns from your invoices",
+        "description": "Czech and Slovak companies get the VAT return and control statement as XML, ready to file. In the UK, Ireland, Australia, New Zealand, Canada and Singapore you see the figure for each box of your return."
       },
       "expenses": {
         "title": "Receipts from a photo",
@@ -279,6 +279,10 @@
         "slovakia": {
           "q": "Does Billanta work for Slovakia?",
           "a": "Yes. The app is available in Slovak, looks customers up in the Slovak RPO register, puts a PAY by square QR code on invoices and plans are priced in euro. On the Plus plan it prepares the Slovak VAT return, control statement and EC sales list for eDane. It already creates UBL e-invoice files (Peppol BIS 3.0); sending over the Peppol network for the e-invoicing mandate from 2027 is in progress."
+        },
+        "countries": {
+          "q": "Can I use Billanta outside Czechia and Slovakia?",
+          "a": "Yes. Companies from Austria, Cyprus, Denmark, Estonia, Finland, Germany, Ireland, Latvia, Lithuania, Luxembourg, Malta, the Netherlands, Sweden, the UK, the US, Canada, Australia, New Zealand, Singapore and Hong Kong can sign up too. Invoices use your country's tax IDs, VAT rates and language (or English), and you see your country's tax calendar. Recurring invoices, reminders, bank payment matching, the client portal and the API work the same everywhere. German companies can download XRechnung files, and in the UK, Ireland, Australia, New Zealand, Canada and Singapore you see the figures for your return. ISDOC, the Czech and Slovak tax forms and the Pohoda and Money S3 exports are for Czech and Slovak companies only."
         },
         "isdoc": {
           "q": "What is ISDOC and why do I need it?",
@@ -4969,11 +4973,11 @@
   },
   "about": {
     "title": "About Billanta",
-    "lead": "Billanta is an invoicing tool built on top of the open standards that already run Czech and Slovak invoicing – not around them.",
+    "lead": "Billanta is an online invoicing tool for freelancers and small businesses. It started in Czechia and Slovakia, on top of the open standards local invoicing already runs on, and is now open to companies from 20 more countries.",
     "whatTitle": "What Billanta does",
-    "whatBody": "Billanta issues ISDOC invoices, fills in customer details from the ARES registry and keeps your numbering and VAT rates consistent. You can also dictate an invoice over Telegram or WhatsApp: the voice note becomes a draft, and it is issued only once you confirm it.",
+    "whatBody": "Billanta issues invoices with your country's VAT rates and tax IDs, keeps your numbering consistent, matches bank payments and reminds customers who have not paid. You can also dictate an invoice over Telegram or WhatsApp: the voice note becomes a draft, and it is issued only once you confirm it. Czech and Slovak companies also get ISDOC export and company details from the ARES and RPO registers.",
     "whoTitle": "Who it's for",
-    "whoBody": "We build it for freelancers and small businesses in the Czech Republic and Slovakia who do their own invoicing between client meetings, not for a finance department with its own IT.",
+    "whoBody": "We build it for freelancers and small businesses who do their own invoicing between client meetings, not for a finance department with its own IT.",
     "whyTitle": "Why we built this",
     "whyBody": "Invoicing always took us longer than it should: looking up company IDs in ARES, tracking invoice numbers by hand, opening a laptop for one line item. We wanted a tool that does that for us and leaves us one job: checking the invoice is right.",
     "seoTitle": "About Billanta – invoicing on ISDOC, ARES and QR"
@@ -6640,8 +6644,8 @@
   "featurePages": {
     "indexTitle": "Invoicing features",
     "indexHeading": "Everything invoicing needs for freelancers and small businesses",
-    "indexLead": "Each feature has its own page with how it works and answers to common questions.",
-    "indexDescription": "Invoicing features: QR payments, ISDOC, ARES lookup, reminders, bank payment matching, recurring invoices, Czech VAT returns, Pohoda and Money S3 export.",
+    "indexLead": "Each feature has its own page with how it works and answers to common questions. ISDOC, the Czech and Slovak VAT filings and the Pohoda and Money S3 exports are for Czech and Slovak companies only.",
+    "indexDescription": "Invoicing features: reminders, bank payment matching, recurring invoices, QR payments, AI drafts and an API, plus ISDOC, VAT filings and Pohoda and Money S3 exports for Czech and Slovak companies.",
     "breadcrumb": "Features",
     "allFeatures": "All features",
     "pointsTitle": "What it does",
@@ -7046,26 +7050,26 @@
       },
       "currencies": {
         "name": "Foreign-currency invoices",
-        "title": "Invoices in euros and other currencies with ČNB rates",
-        "description": "Invoice in EUR, USD and other currencies. The Czech National Bank rate for the taxable supply date is filled in automatically and converted to CZK for VAT.",
-        "lead": "Foreign clients pay in their currency, your VAT stays right in crowns.",
+        "title": "Invoices in euros and other currencies with official exchange rates",
+        "description": "Invoice in EUR, USD and other currencies. The exchange rate for the supply date fills in by itself and the VAT is converted to your home currency: at the Czech National Bank rate for Czech companies, at the European Central Bank rate for the others.",
+        "lead": "Foreign clients pay in their currency, and your VAT is right in your home currency.",
         "points": [
           "Invoices in euros, dollars and other currencies",
-          "ČNB rate for the taxable supply date filled in at issue",
+          "The rate for the taxable supply date filled in at issue: ČNB for Czech companies, ECB for the others",
           "The rate can be adjusted by hand",
-          "Conversion to CZK for VAT returns and control statements",
+          "Amounts converted to your home currency for VAT filings and reports",
           "The invoice shows the bank account in the invoice's currency",
           "Reverse charge for foreign VAT payers"
         ],
         "steps": [
           "Pick the currency on the invoice.",
-          "The ČNB rate is filled in when you issue it.",
-          "VAT exports convert the amounts to CZK."
+          "The exchange rate is filled in when you issue it.",
+          "VAT exports and reports convert the amounts to your home currency."
         ],
         "faq": [
           {
             "q": "Which rate is used?",
-            "a": "The ČNB rate for the taxable supply date. If it can't be loaded at that moment, it is filled in during the VAT export."
+            "a": "For a Czech company, the ČNB rate for the taxable supply date; if it can't be loaded at that moment, it is filled in during the VAT export. For Slovak companies and companies from other countries, the European Central Bank reference rate. You can always change the rate by hand."
           },
           {
             "q": "Can I have a euro account?",
@@ -7282,10 +7286,10 @@
       "bilingual": {
         "name": "Bilingual invoices",
         "title": "Bilingual invoices for foreign customers",
-        "description": "Labels on the PDF invoice can be in two languages, e.g. “Datum vystavení / Issue date”. Czech, Slovak and English.",
+        "description": "Labels on the PDF invoice can be in two languages, e.g. “Datum vystavení / Issue date”. You can pick from 16 languages, including Czech, Slovak, English and German.",
         "lead": "Your foreign customer understands the invoice, and so does your local accountant.",
         "points": [
-          "Second label language: Czech, Slovak or English",
+          "Second label language: any of the 16 document languages",
           "The whole app and emails in three languages",
           "Invoices in foreign currency with exchange-rate conversion",
           "If the invoice is already in that language, it stays single-language"
@@ -7329,7 +7333,7 @@
       "requirements": {
         "name": "Mandatory details check",
         "title": "Mandatory invoice details check",
-        "description": "Billanta warns you before issuing when an invoice is missing a detail required by Czech or Slovak VAT or commercial law – company ID, VAT number, address.",
+        "description": "Billanta warns you before issuing when an invoice is missing a detail the law requires – company ID, VAT number, address. Czech and Slovak invoices are checked against Czech and Slovak VAT and commercial law, invoices from other countries against that country's invoice rules.",
         "lead": "An invoice missing a mandatory detail may be unusable for your customer. Billanta checks it before you send it and tells you exactly what to add.",
         "points": [
           "Checks tax document requirements under § 29 of the Czech VAT Act and § 435 of the Civil Code",
@@ -12002,7 +12006,7 @@
     "seoTitle": "Invoicing for creators and influencers – brands, agencies, euros",
     "eyebrow": "For content creators",
     "title": "Invoice brand deals without the headache",
-    "lead": "A campaign for a brand, a fee from an agency, a payout from a platform abroad. Billanta issues the invoice in crowns or euros, handles reverse charge and reminds clients who have not paid.",
+    "lead": "A campaign for a brand, a fee from an agency, a payout from a platform abroad. Billanta issues the invoice in your currency or in euros, handles reverse charge and reminds clients who have not paid.",
     "cta": "Create a free account",
     "demo": "Try it without signing up",
     "topicsTitle": "What creators deal with most",
@@ -12034,7 +12038,7 @@
     },
     "flatTax": {
       "title": "Flat tax and flat-rate expenses",
-      "body": "Most creators are self-employed and use a flat-rate regime. Billanta shows how much you have invoiced this year, so you know where you stand against the limits.",
+      "body": "In Czechia and Slovakia, most creators are self-employed and use a flat-rate regime. Billanta shows how much you have invoiced this year, so you know where you stand against the limits.",
       "points": [
         "In Czechia, the flat tax: one monthly payment for income tax and insurance, if you are not a VAT payer and stay under the income limit.",
         "Or flat-rate expenses as a percentage of income, with an estimate of tax and insurance in the app.",
@@ -12811,9 +12815,9 @@
         ]
       },
       "generic": {
-        "eyebrow": "Invoicing for CZ and SK",
+        "eyebrow": "Online invoicing",
         "headline": "An invoice with a QR payment in 30 seconds.",
-        "lead": "For freelancers and small businesses in Czechia and Slovakia. No paperwork, nothing to install.",
+        "lead": "For freelancers and small businesses in Czechia, Slovakia and 20 more countries. No paperwork, nothing to install.",
         "benefits": [
           {
             "title": "ISDOC, VAT, CZ and SK",
@@ -12851,7 +12855,7 @@
       "communities": {
         "eyebrow": "For small-business communities",
         "headline": "Less paperwork, more time for the work.",
-        "lead": "Invoicing for sole traders and small businesses in Czechia and Slovakia. On your phone or computer.",
+        "lead": "Invoicing for sole traders and small businesses. On your phone or computer.",
         "benefits": [
           {
             "title": "Invoices with a QR payment",
@@ -12870,7 +12874,7 @@
       "coworking": {
         "eyebrow": "For coworking members",
         "headline": "Your invoice is done before your coffee cools.",
-        "lead": "Czech and Slovak invoicing for freelancers and small businesses. On a laptop or your phone.",
+        "lead": "Invoicing for freelancers and small businesses. On a laptop or your phone.",
         "benefits": [
           {
             "title": "Type the company ID, the rest fills in",
@@ -16464,7 +16468,7 @@
   "developers": {
     "seoTitle": "Billanta for platforms: connect companies and invoice orders",
     "title": "Billanta for platforms",
-    "lead": "Let the companies on your platform connect their Billanta account in a few clicks, then send each paid order and get a Czech or Slovak invoice back. OAuth 2.0 with PKCE, one endpoint for orders, safe to retry.",
+    "lead": "Let the companies on your platform connect their Billanta account in a few clicks, then send each paid order and get the invoice back. OAuth 2.0 with PKCE, one endpoint for orders, safe to retry.",
     "cta": "Ask for an app",
     "apiReference": "Full API reference",
     "register": {

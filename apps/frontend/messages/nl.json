@@ -127,8 +127,8 @@
         "description": "Billanta houdt onbetaalde facturen in de gaten en stuurt de klant een herinnering met de link naar de factuur en een QR-betaling."
       },
       "vat": {
-        "title": "Btw-aangifte voor EPO",
-        "description": "Uit facturen en uitgaven maken we de btw-aangifte en controleaangifte in XML voor het Tsjechische belastingportaal."
+        "title": "Btw-aangifte uit je facturen",
+        "description": "Tsjechische en Slowaakse bedrijven krijgen de btw-aangifte en de controleaangifte als XML, klaar om in te dienen. In het Verenigd Koninkrijk, Ierland, Australië, Nieuw-Zeeland, Canada en Singapore zie je het bedrag voor elk vak van je aangifte."
       },
       "expenses": {
         "title": "Bonnetjes van een foto",
@@ -279,6 +279,10 @@
         "slovakia": {
           "q": "Werkt Billanta ook voor Slowakije?",
           "a": "Ja. De app is beschikbaar in het Slowaaks, zoekt klanten op in het Slowaakse RPO-register, zet een PAY by square QR-code op facturen en de abonnementen zijn in euro geprijsd. Met het Plus-abonnement maakt de app de Slowaakse btw-aangifte, controleaangifte en intracommunautaire opgave voor eDane. Er worden al UBL-e-facturen gemaakt (Peppol BIS 3.0); verzenden via het Peppol-netwerk voor de e-factuurplicht vanaf 2027 is in ontwikkeling."
+        },
+        "countries": {
+          "q": "Kan ik Billanta ook buiten Tsjechië en Slowakije gebruiken?",
+          "a": "Ja. Ook bedrijven uit Oostenrijk, Cyprus, Denemarken, Estland, Finland, Duitsland, Ierland, Letland, Litouwen, Luxemburg, Malta, Nederland, Zweden, het Verenigd Koninkrijk, de VS, Canada, Australië, Nieuw-Zeeland, Singapore en Hongkong kunnen zich aanmelden. Facturen krijgen de fiscale nummers, btw-tarieven en taal van je land (of Engels), en je ziet de belastingkalender van je land. Terugkerende facturen, herinneringen, het koppelen van bankbetalingen, het klantportaal en de API werken overal hetzelfde. Duitse bedrijven kunnen XRechnung-bestanden downloaden, en in het Verenigd Koninkrijk, Ierland, Australië, Nieuw-Zeeland, Canada en Singapore zie je de bedragen voor je aangifte. ISDOC, de Tsjechische en Slowaakse belastingformulieren en de exports voor Pohoda en Money S3 zijn alleen voor Tsjechische en Slowaakse bedrijven."
         },
         "isdoc": {
           "q": "Wat is ISDOC en waarom heb ik het nodig?",
@@ -4969,11 +4973,11 @@
   },
   "about": {
     "title": "Over Billanta",
-    "lead": "Billanta is een facturatietool die is gebouwd op de open standaarden waarop Tsjechische en Slowaakse facturatie al draait – niet eromheen.",
+    "lead": "Billanta is een online facturatietool voor freelancers en kleine bedrijven. Het begon in Tsjechië en Slowakije, op de open standaarden waarop facturatie daar al draait, en staat nu ook open voor bedrijven uit 20 andere landen.",
     "whatTitle": "Wat Billanta doet",
-    "whatBody": "Billanta maakt facturen in ISDOC-formaat, haalt gegevens van de wederpartij rechtstreeks uit het ARES-handelsregister en houdt je nummering en btw-tarieven consistent, zodat je niet vastzit aan het spreadsheetsjabloon van vorige maand. Je kunt ook een spraakbericht sturen via Telegram of WhatsApp en Billanta maakt er een conceptfactuur van die je snel controleert – pas als jij bevestigt, is hij definitief.",
+    "whatBody": "Billanta maakt facturen met de btw-tarieven en fiscale nummers van je land, houdt je nummering op orde, koppelt bankbetalingen en herinnert klanten die niet hebben betaald. Je kunt een factuur ook inspreken via Telegram of WhatsApp: het spraakbericht wordt een concept, dat pas wordt uitgegeven als je het bevestigt. Tsjechische en Slowaakse bedrijven krijgen daarnaast de ISDOC-export en gegevens uit de registers ARES en RPO.",
     "whoTitle": "Voor wie het is",
-    "whoBody": "We bouwen dit voor freelancers en kleine bedrijven in Tsjechië en Slowakije – mensen die tussen klantafspraken door zelf factureren, geen financiële afdeling met eigen IT-mensen.",
+    "whoBody": "We bouwen het voor freelancers en kleine bedrijven die hun facturen zelf maken tussen klantafspraken door, niet voor een financiële afdeling met een eigen IT-team.",
     "whyTitle": "Waarom we dit hebben gebouwd",
     "whyBody": "Factureren kostte ons altijd meer tijd dan nodig – een bedrijfsnummer opzoeken in ARES, het volgende factuurnummer met de hand bijhouden, een laptop openklappen om op de terugweg van een klant één regel te factureren. We wilden iets dat dat deel overneemt en ons alleen laat beslissen over wat er echt toe doet: of de factuur klopt voordat hij de deur uitgaat.",
     "seoTitle": "Over Billanta – facturatie op basis van ISDOC, ARES en QR"
@@ -6640,8 +6644,8 @@
   "featurePages": {
     "indexTitle": "Factuurfuncties",
     "indexHeading": "Alles wat facturatie nodig heeft voor freelancers en kleine bedrijven",
-    "indexLead": "Elke functie heeft een eigen pagina met een beschrijving, hoe het werkt en antwoorden op veelgestelde vragen. Het zit allemaal in één app – geen add-ons of extra modules.",
-    "indexDescription": "Factuurfuncties: QR-betalingen, ISDOC, opzoeken in ARES, herinneringen, bankbetalingen automatisch koppelen, terugkerende facturen, Tsjechische btw-aangiften, export naar Pohoda en Money S3.",
+    "indexLead": "Elke functie heeft een eigen pagina met hoe het werkt en antwoorden op veelgestelde vragen. ISDOC, de Tsjechische en Slowaakse btw-aangiften en de exports voor Pohoda en Money S3 zijn alleen voor Tsjechische en Slowaakse bedrijven.",
+    "indexDescription": "Factuurfuncties: herinneringen, bankbetalingen automatisch koppelen, terugkerende facturen, QR-betalingen, AI-concepten en een API, plus ISDOC, btw-aangiften en exports voor Pohoda en Money S3 voor Tsjechische en Slowaakse bedrijven.",
     "breadcrumb": "Functies",
     "allFeatures": "Alle functies",
     "pointsTitle": "Wat het doet",
@@ -7046,26 +7050,26 @@
       },
       "currencies": {
         "name": "Facturen in vreemde valuta",
-        "title": "Facturen in euro en andere valuta met ČNB-koersen",
-        "description": "Factureer in EUR, USD en andere valuta. De koers van de Tsjechische Nationale Bank op de belastbare leveringsdatum wordt automatisch ingevuld en voor de btw omgerekend naar CZK.",
-        "lead": "Buitenlandse klanten betalen in hun valuta, je btw klopt gewoon in kronen.",
+        "title": "Facturen in euro en andere valuta met officiële koersen",
+        "description": "Factureer in EUR, USD en andere valuta. De koers op de leveringsdatum wordt vanzelf ingevuld en de btw wordt omgerekend naar je eigen valuta: tegen de koers van de Tsjechische Nationale Bank voor Tsjechische bedrijven, tegen die van de Europese Centrale Bank voor de rest.",
+        "lead": "Buitenlandse klanten betalen in hun valuta, je btw klopt in je eigen valuta.",
         "points": [
           "Facturen in euro, dollar en andere valuta",
-          "ČNB-koers op de belastbare leveringsdatum ingevuld bij het uitgeven",
+          "Koers op de leveringsdatum ingevuld bij het uitgeven: ČNB voor Tsjechische bedrijven, ECB voor de rest",
           "De koers kun je met de hand aanpassen",
-          "Omrekening naar CZK voor btw-aangiften en controleoverzichten",
+          "Omrekening naar je eigen valuta voor btw-aangiften en rapporten",
           "De factuur toont de bankrekening in de valuta van de factuur",
           "Btw verlegd voor buitenlandse btw-plichtigen"
         ],
         "steps": [
           "Kies de valuta op de factuur.",
-          "De ČNB-koers wordt ingevuld wanneer je hem uitgeeft.",
-          "Btw-exports rekenen de bedragen om naar CZK."
+          "Bij het uitgeven wordt de koers ingevuld.",
+          "Btw-exports en rapporten rekenen de bedragen om naar je eigen valuta."
         ],
         "faq": [
           {
             "q": "Welke koers wordt gebruikt?",
-            "a": "De ČNB-koers op de belastbare leveringsdatum. Kan die op dat moment niet worden opgehaald, dan wordt hij ingevuld bij de btw-export."
+            "a": "Voor een Tsjechisch bedrijf de ČNB-koers op de datum van de belastbare levering; lukt het laden op dat moment niet, dan wordt hij bij de btw-export aangevuld. Voor Slowaakse bedrijven en bedrijven uit andere landen de referentiekoers van de Europese Centrale Bank. Je kunt de koers altijd met de hand aanpassen."
           },
           {
             "q": "Kan ik een eurorekening hebben?",
@@ -7282,10 +7286,10 @@
       "bilingual": {
         "name": "Tweetalige facturen",
         "title": "Tweetalige facturen voor buitenlandse klanten",
-        "description": "De labels op de pdf-factuur kunnen in twee talen staan, bijv. “Datum vystavení / Issue date”. Tsjechisch, Slowaaks en Engels.",
+        "description": "De labels op de pdf-factuur kunnen in twee talen staan, bijv. “Datum vystavení / Issue date”. Je kiest uit 16 talen, waaronder Tsjechisch, Slowaaks, Engels en Duits.",
         "lead": "Je buitenlandse klant begrijpt de factuur, en je lokale boekhouder ook.",
         "points": [
-          "Tweede taal voor labels: Tsjechisch, Slowaaks of Engels",
+          "Tweede taal voor labels: elk van de 16 documenttalen",
           "De hele app en alle e-mails in drie talen",
           "Facturen in vreemde valuta met omrekening tegen de wisselkoers",
           "Staat de factuur al in die taal, dan blijft ze eentalig"
@@ -7329,7 +7333,7 @@
       "requirements": {
         "name": "Controle van verplichte gegevens",
         "title": "Controle van verplichte factuurgegevens",
-        "description": "Billanta waarschuwt je vóór het uitgeven als een factuur een gegeven mist dat de Tsjechische of Slowaakse btw- of handelswetgeving verplicht stelt – ondernemingsnummer, btw-nummer, adres.",
+        "description": "Billanta waarschuwt je vóór het uitgeven als op een factuur een wettelijk verplicht gegeven ontbreekt – bedrijfsnummer, btw-nummer, adres. Tsjechische en Slowaakse facturen worden getoetst aan het Tsjechische en Slowaakse btw- en handelsrecht, facturen uit andere landen aan de factuurregels van dat land.",
         "lead": "Een factuur zonder verplicht gegeven kan voor je klant onbruikbaar zijn. Billanta controleert dat voordat je verstuurt en zegt precies wat je moet aanvullen.",
         "points": [
           "Controleert de eisen aan belastingdocumenten volgens § 29 van de Tsjechische btw-wet en § 435 van het Burgerlijk Wetboek",
@@ -12002,7 +12006,7 @@
     "seoTitle": "Factureren voor creators en influencers – merken, bureaus, euro's",
     "eyebrow": "Voor contentcreators",
     "title": "Factureer samenwerkingen met merken zonder kopzorgen",
-    "lead": "Een campagne voor een merk, een vergoeding van een bureau, een uitbetaling van een buitenlands platform. Billanta maakt de factuur in kronen of euro, regelt de btw-verlegging en herinnert klanten die nog niet hebben betaald.",
+    "lead": "Een campagne voor een merk, een vergoeding van een bureau, een uitbetaling van een buitenlands platform. Billanta maakt de factuur in je eigen valuta of in euro, regelt de btw-verlegging en herinnert klanten die nog niet hebben betaald.",
     "cta": "Begin gratis met factureren",
     "demo": "Probeer het zonder registratie",
     "topicsTitle": "Waar creators het vaakst mee te maken hebben",
@@ -12034,7 +12038,7 @@
     },
     "flatTax": {
       "title": "Forfaitaire belasting en forfaitaire kosten",
-      "body": "De meeste creators zijn zelfstandig en gebruiken een forfaitair stelsel. Billanta toont hoeveel je dit jaar hebt gefactureerd, zodat je weet waar je staat ten opzichte van de grenzen.",
+      "body": "In Tsjechië en Slowakije zijn de meeste creators zelfstandig en gebruiken ze een forfaitair stelsel. Billanta toont hoeveel je dit jaar hebt gefactureerd, zodat je weet waar je staat ten opzichte van de grenzen.",
       "points": [
         "In Tsjechië de forfaitaire belasting: één maandelijkse betaling voor inkomstenbelasting en verzekeringen, als je geen btw-plichtige bent en onder de inkomensgrens blijft.",
         "Of forfaitaire kosten als percentage van het inkomen, met een schatting van belasting en verzekeringen in de app.",
@@ -12811,9 +12815,9 @@
         ]
       },
       "generic": {
-        "eyebrow": "Factureren voor CZ en SK",
+        "eyebrow": "Online factureren",
         "headline": "Een factuur met QR-betaling in 30 seconden.",
-        "lead": "Voor freelancers en kleine bedrijven in Tsjechië en Slowakije. Geen papierwerk, niets te installeren.",
+        "lead": "Voor freelancers en kleine bedrijven in Tsjechië, Slowakije en 20 andere landen. Geen papierwerk, niets te installeren.",
         "benefits": [
           {
             "title": "ISDOC, btw, CZ en SK",
@@ -12851,7 +12855,7 @@
       "communities": {
         "eyebrow": "Voor ondernemersnetwerken",
         "headline": "Minder papierwerk, meer tijd voor het werk.",
-        "lead": "Factureren voor eenmanszaken en kleine bedrijven in Tsjechië en Slowakije. Op je telefoon of computer.",
+        "lead": "Factureren voor eenmanszaken en kleine bedrijven. Op je telefoon of computer.",
         "benefits": [
           {
             "title": "Facturen met QR-betaling",
@@ -12870,7 +12874,7 @@
       "coworking": {
         "eyebrow": "Voor coworkingleden",
         "headline": "Je factuur is klaar voordat je koffie koud is.",
-        "lead": "Tsjechisch en Slowaaks factureren voor freelancers en kleine bedrijven. Op een laptop of je telefoon.",
+        "lead": "Factureren voor freelancers en kleine bedrijven. Op een laptop of je telefoon.",
         "benefits": [
           {
             "title": "Typ het IČO, de rest vult zich in",
@@ -16464,7 +16468,7 @@
   "developers": {
     "seoTitle": "Billanta voor platforms: bedrijven koppelen en bestellingen factureren",
     "title": "Billanta voor platforms",
-    "lead": "Bedrijven op je platform koppelen hun Billanta-account in een paar klikken. Daarna stuur je elke betaalde bestelling en krijg je een Tsjechische of Slowaakse factuur terug. OAuth 2.0 met PKCE, één endpoint voor bestellingen, veilig opnieuw te proberen.",
+    "lead": "Bedrijven op je platform koppelen hun Billanta-account in een paar klikken. Daarna stuur je elke betaalde bestelling en krijg je de factuur terug. OAuth 2.0 met PKCE, één endpoint voor bestellingen, veilig opnieuw te proberen.",
     "cta": "Vraag een app aan",
     "apiReference": "Volledige API-referentie",
     "register": {
