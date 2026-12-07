@@ -2,8 +2,8 @@
  * Where the cookie banner is required. Ported from VoxelRank's
  * src/consentRegion.js; the lists and the safe-side rules are the same.
  *
- * Billanta has one optional category, `analytics`, and the only thing in it
- * is Microsoft Clarity (heatmaps + session recordings, public pages only).
+ * Billanta has one optional category, `analytics`: Microsoft Clarity
+ * (heatmaps + session recordings) and Google Analytics, public pages only.
  * So VoxelRank's three answers fold into one here:
  *
  *   banner  the visitor must say yes before Clarity starts. True in the

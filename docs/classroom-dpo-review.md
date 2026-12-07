@@ -53,7 +53,7 @@ Czech or Slovak school DPO to accept the 0.2 text with minor edits.
 | Retention | class end + 30 days read-only (`CLASSROOM_GRACE_DAYS`), then `classroom_delete_class` by cron every 15 min; reminders to owner teacher 30 and 7 days before end; deleting a teacher account deletes their classes | `classroom.cron.ts` |
 | Backups (prod) | daily `pg_dump`, `age`-encrypted if `BACKUP_AGE_RECIPIENT` is set (key offline with owner), local 14 days, `rclone` to Google Drive, remote pruned after 60 days | `deploy/maintenance.sh` |
 | Hosting | single shared VPS (also runs two other products), Docker, no TLS yet; IP registered to OVH Hosting, Inc. (Canada); Cloudflare planned | `deploy/`, RDAP |
-| Analytics | Microsoft Clarity only on `(marketing)` pages and consent-gated; `/join` (under `(auth)`) and the dashboard have none | `clarity.tsx`, layouts |
+| Analytics | Microsoft Clarity and Google Analytics only on `(marketing)` pages and consent-gated; `/join` (under `(auth)`) and the dashboard have none | `clarity.tsx`, `google-analytics.tsx`, layouts |
 | School record | country, IČO, name, level, legal form, address, web, e-mail domain, verification, caps; **no school contact or DPO e-mail** | `classroom_schools` |
 | DPA acceptance | `terms_version = "classroom-dpa-0.1"` and `terms_accepted_at` on `classroom_teachers` | `classroom-config.ts`, apply form |
 | Registry lookup | ARES / SK registries can be used in pupil companies; they return public data that may include **real sole traders (natural persons)** | demo modules |
@@ -244,6 +244,7 @@ document why not. My recommendation as a DPO:
 | Google (Sign-in) | teacher login, optional | no | US/global | |
 | Cloudflare | planned CDN/TLS | yes once enabled (terminates TLS) | global | not yet live; 30-day notice needed when added |
 | Microsoft Clarity | marketing pages only | no | US | not on `/join` or dashboard; must stay that way |
+| Google Analytics | marketing pages only | no | US (Google Ireland Ltd. / Google LLC) | not on `/join` or dashboard; must stay that way |
 
 ### 7.2 Hosting in Canada
 

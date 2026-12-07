@@ -322,7 +322,7 @@ musí platit dřív, než se služba nabídne školám.
 
 - Od Žáků se nesbírá nic kromě přezdívky a toho, co zadají do cvičné firmy.
 - Na stránkách vstupu do třídy a v aplikaci nejsou analytické ani reklamní
-  nástroje. Analytika (Microsoft Clarity) je jen na marketingových
+  nástroje. Analytika (Microsoft Clarity, Google Analytics) je jen na marketingových
   stránkách a jen se souhlasem.
 - Výmaz po skončení třídy probíhá automaticky (kontrola každých 15 minut).
   Učitel dostane upozornění 30 a 7 dní před koncem třídy.

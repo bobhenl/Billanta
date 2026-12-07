@@ -338,7 +338,7 @@ musia platiť skôr, než sa služba ponúkne školám.
 - Od Žiakov sa nezískava nič okrem prezývky a toho, čo zadajú do cvičnej
   firmy.
 - Na stránkach vstupu do triedy a v aplikácii nie sú analytické ani
-  reklamné nástroje. Analytika (Microsoft Clarity) je iba na marketingových
+  reklamné nástroje. Analytika (Microsoft Clarity, Google Analytics) je iba na marketingových
   stránkach a iba so súhlasom.
 - Vymazanie po skončení triedy prebieha automaticky (kontrola každých 15
   minút). Učiteľ dostane upozornenie 30 a 7 dní pred koncom triedy.

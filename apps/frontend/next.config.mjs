@@ -76,9 +76,10 @@ const nextConfig = {
   // WebSocket to another origin, so a decrypted text cannot leave by those
   // routes even if a script tried. That page explains it, and anyone can read
   // the header. blob: and data: stay local to the browser. None of these
-  // pages load Clarity (marketing layout only) or talk to a third party from
+  // pages load Clarity or Google Analytics (marketing layout only) or talk to a third party from
   // the browser; Stripe, PayPal and bank sign-ins are redirects, not fetches.
-  // The marketing pages keep the plain rule, as Clarity posts to its own host.
+  // The marketing pages keep the plain rule, as Clarity and Google Analytics
+  // load scripts from and post to their own hosts.
   // A later rule for the same header wins, so the strict one comes second.
   async headers() {
     return [

@@ -1,6 +1,7 @@
 import { setRequestLocale } from 'next-intl/server';
 import { Clarity } from '@/components/clarity';
 import { CookieConsent } from '@/components/cookie-consent';
+import { GoogleAnalytics } from '@/components/google-analytics';
 import { MarketingFooter } from '@/components/marketing-footer';
 import { MarketingNavbar } from '@/components/marketing-navbar';
 import { MarketingTabBar } from '@/components/marketing-tab-bar';
@@ -30,10 +31,12 @@ export default async function MarketingLayout({ children, params }: { children: 
         <MarketingFooter />
       </div>
       <MarketingTabBar />
-      {/* Consent + analytics live on the public pages only – never in the
-          dashboard, where Clarity would record invoice contents. */}
+      {/* Consent + analytics (Clarity, Google Analytics) live on the public
+          pages only – never in the dashboard, where Clarity would record
+          invoice contents. */}
       <CookieConsent />
       <Clarity />
+      <GoogleAnalytics />
       <AttributionCookie />
     </div>
   );

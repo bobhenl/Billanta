@@ -4796,6 +4796,7 @@
             "Google: sign-in with Google and backups to the user’s own Google Drive, only if the user turns them on.",
             "Telegram and Meta (WhatsApp): only if the user links their account to a chat app.",
             "Microsoft (Clarity): analytics on public pages (only with consent where it is required).",
+            "Google (Google Ireland Ltd. and Google LLC, Google Analytics): visit statistics for public pages (only with consent where it is required).",
             "Beyond that, data goes only where the user sends it: their bank or PayPal through a connection they enabled (Fio, PSD2 via Enable Banking, PayPal), their own webhooks and backup storage, and emails to their customers. Lookups in public registers (ARES, RPO, VIES and foreign registers such as Companies House or the Swiss UID register) contain only the company ID, VAT number or company name being searched for.",
             "The list of processors in this section is current as of the effective date shown above. We announce changes as set out in the Data Processing Agreement."
           ]
@@ -4819,7 +4820,7 @@
         {
           "title": "Cookies and analytics",
           "body": [
-            "Necessary cookies (sign-in, language, cookie choice) are always used. Analytics cookies (Microsoft Clarity) are used only on public pages, never inside the invoicing app, and only with consent in the EU/EEA and other regions where the law requires it. If the browser sends a Global Privacy Control signal, we treat it as declining analytics. See the Cookie Policy for details."
+            "Necessary cookies (sign-in, language, cookie choice) are always used. Analytics cookies (Microsoft Clarity and Google Analytics) are used only on public pages, never inside the invoicing app, and only with consent in the EU/EEA and other regions where the law requires it. If the browser sends a Global Privacy Control signal, we treat it as declining analytics. See the Cookie Policy for details."
           ]
         },
         {
@@ -5403,7 +5404,7 @@
   "cookies": {
     "banner": {
       "title": "Cookies",
-      "body": "We need essential cookies for the site to work. Analytics (Microsoft Clarity and a note of where you came from) help us improve it – we only turn them on with your consent.",
+      "body": "We need essential cookies for the site to work. Analytics (Microsoft Clarity, Google Analytics and a note of where you came from) help us improve it – we only turn them on with your consent.",
       "more": "Learn more",
       "accept": "Accept all",
       "reject": "Essential only",
@@ -5412,9 +5413,9 @@
       "necessary": "Essential",
       "necessaryHint": "Sign-in, language, your cookie choice, the code from a link you followed. Always on.",
       "analytics": "Analytics",
-      "analyticsHint": "Microsoft Clarity: anonymous heatmaps and session recordings of the public pages. Plus where you first came from (campaign source or linking site), saved with your account if you sign up.",
+      "analyticsHint": "Microsoft Clarity: anonymous heatmaps and session recordings of the public pages. Google Analytics: visit statistics for the public pages (which pages are read and where visitors come from), with no advertising features. Plus where you first came from (campaign source or linking site), saved with your account if you sign up.",
       "saved": "Cookie preferences saved",
-      "bodyDefault": "We need essential cookies for the site to work. Analytics (Microsoft Clarity and a note of where you came from) help us improve it and are on by default in your region – you can turn them off here."
+      "bodyDefault": "We need essential cookies for the site to work. Analytics (Microsoft Clarity, Google Analytics and a note of where you came from) help us improve it and are on by default in your region – you can turn them off here."
     },
     "page": {
       "title": "Cookie Policy",
@@ -5494,10 +5495,14 @@
         "clarity": {
           "purpose": "Microsoft Clarity: traffic measurement, heatmaps and session recordings. Only with consent.",
           "duration": "1 day to 1 year"
+        },
+        "googleAnalytics": {
+          "purpose": "Google Analytics: visit statistics (tells returning visitors apart and keeps the session). No advertising features, no user ID. Only with consent.",
+          "duration": "13 months"
         }
       },
       "functionalNote": "Functional cookies are created only when you use a link that needs them (an invite, a promo code, moving from another app) or a choice in the app, and serve only what you meant by that link or choice. That is why we do not ask for consent for them. We do not share them with anyone.",
-      "analyticsNote": "Analytics cookies are used only on the public pages (home, pricing, information pages). No analytics ever runs inside the app, where you work with invoices and customer data. In the EU/EEA, the UK, Switzerland, Brazil, Canada and the US states where recording a visit needs every party's consent (e.g. California, Pennsylvania, Florida, Washington), we turn them on only with your consent; if we cannot tell where you are, we ask too. Elsewhere they run by default and you can turn them off at any time. Your location is estimated only from the country and state reported by the network that delivers the site, and is not stored. Clarity is operated by Microsoft; data may be processed outside the EU under the EU-US Data Privacy Framework. If your browser sends a Global Privacy Control (GPC) signal, we treat it everywhere as \"Essential only\" and do not show the cookie banner at all.",
+      "analyticsNote": "Analytics cookies are used only on the public pages (home, pricing, information pages). No analytics ever runs inside the app, where you work with invoices and customer data. In the EU/EEA, the UK, Switzerland, Brazil, Canada and the US states where recording a visit needs every party's consent (e.g. California, Pennsylvania, Florida, Washington), we turn them on only with your consent; if we cannot tell where you are, we ask too. Elsewhere they run by default and you can turn them off at any time. Your location is estimated only from the country and state reported by the network that delivers the site, and is not stored. Clarity is operated by Microsoft; data may be processed outside the EU under the EU-US Data Privacy Framework. Google Analytics is provided by Google Ireland Ltd. with Google LLC; data may also be processed in the USA under the EU-US Data Privacy Framework. We use it without advertising features or Google signals, and we send it no user ID, email address or invoice data. If your browser sends a Global Privacy Control (GPC) signal, we treat it everywhere as \"Essential only\" and do not show the cookie banner at all.",
       "attributionNote": "Where you came from (billanta_src) is not stored anywhere before you consent: it is only held in the open page's memory, and the cookie is written once you allow analytics. If you refuse or withdraw consent, we delete it.",
       "schoolsNote": "On the pages for schools (/for-schools), for joining a class (/join) and in a pupil's class access we run no analytics at all, even with consent: children use them and cannot give valid consent themselves. The cookie banner does not open there by itself.",
       "withdraw": "You can change or withdraw consent at any time with the button below or the “Cookie settings” link in the site footer.",

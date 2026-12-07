@@ -4796,6 +4796,7 @@
             "Google: accesso con Google e backup sul Google Drive dell’utente, solo se l’utente li attiva.",
             "Telegram e Meta (WhatsApp): solo se l’utente collega il proprio account a un’app di chat.",
             "Microsoft (Clarity): analisi sulle pagine pubbliche (solo con consenso dove è richiesto).",
+            "Google (Google Ireland Ltd. e Google LLC, Google Analytics): statistiche sulle visite alle pagine pubbliche (solo con consenso dove è richiesto).",
             "Oltre a ciò, i dati vanno solo dove li invia l’utente: alla sua banca o a PayPal tramite una connessione da lui attivata (Fio, PSD2 tramite Enable Banking, PayPal), ai suoi webhook e archivi di backup, e nelle e-mail ai suoi clienti. Le ricerche nei registri pubblici (ARES, RPO, VIES e registri esteri come Companies House o il registro IDI svizzero) contengono solo il numero d’impresa, la partita IVA o il nome dell’azienda cercata.",
             "L’elenco dei responsabili in questo articolo è aggiornato alla data di entrata in vigore indicata in alto. Comunichiamo le modifiche secondo l’Accordo sul trattamento dei dati."
           ]
@@ -4819,7 +4820,7 @@
         {
           "title": "Cookie e analisi",
           "body": [
-            "I cookie necessari (accesso, lingua, scelta sui cookie) sono sempre usati. I cookie analitici (Microsoft Clarity) sono usati solo sulle pagine pubbliche, mai all’interno dell’app di fatturazione, e solo con consenso nell’UE/SEE e nelle altre regioni in cui la legge lo richiede. Se il browser invia un segnale Global Privacy Control, lo trattiamo come rifiuto dell’analisi. Per i dettagli veda la Cookie policy."
+            "I cookie necessari (accesso, lingua, scelta sui cookie) sono sempre usati. I cookie analitici (Microsoft Clarity e Google Analytics) sono usati solo sulle pagine pubbliche, mai all’interno dell’app di fatturazione, e solo con consenso nell’UE/SEE e nelle altre regioni in cui la legge lo richiede. Se il browser invia un segnale Global Privacy Control, lo trattiamo come rifiuto dell’analisi. Per i dettagli veda la Cookie policy."
           ]
         },
         {
@@ -5403,7 +5404,7 @@
   "cookies": {
     "banner": {
       "title": "Cookie",
-      "body": "Per far funzionare il sito ci servono i cookie essenziali. I cookie analitici (Microsoft Clarity e un’annotazione della provenienza della visita) ci aiutano a migliorarlo – li attiviamo solo con il Suo consenso.",
+      "body": "Per far funzionare il sito ci servono i cookie essenziali. I cookie analitici (Microsoft Clarity, Google Analytics e un’annotazione della provenienza della visita) ci aiutano a migliorarlo – li attiviamo solo con il Suo consenso.",
       "more": "Maggiori informazioni",
       "accept": "Accetta tutti",
       "reject": "Solo essenziali",
@@ -5412,9 +5413,9 @@
       "necessary": "Essenziali",
       "necessaryHint": "Accesso, lingua, la Sua scelta sui cookie, il codice di un link che ha seguito. Sempre attivi.",
       "analytics": "Analitici",
-      "analyticsHint": "Microsoft Clarity: mappe di calore anonime e registrazioni delle sessioni sulle pagine pubbliche. Inoltre, la provenienza della Sua prima visita (fonte della campagna o sito di rimando), salvata con il Suo account se si registra.",
+      "analyticsHint": "Microsoft Clarity: mappe di calore anonime e registrazioni delle sessioni sulle pagine pubbliche. Google Analytics: statistiche sulle visite alle pagine pubbliche (quali pagine vengono lette e da dove arrivano i visitatori), senza funzioni pubblicitarie. Inoltre, la provenienza della Sua prima visita (fonte della campagna o sito di rimando), salvata con il Suo account se si registra.",
       "saved": "Preferenze sui cookie salvate",
-      "bodyDefault": "Per far funzionare il sito ci servono i cookie essenziali. I cookie analitici (Microsoft Clarity e un’annotazione della provenienza della visita) ci aiutano a migliorarlo e nella Sua area sono attivi per impostazione predefinita – può disattivarli qui."
+      "bodyDefault": "Per far funzionare il sito ci servono i cookie essenziali. I cookie analitici (Microsoft Clarity, Google Analytics e un’annotazione della provenienza della visita) ci aiutano a migliorarlo e nella Sua area sono attivi per impostazione predefinita – può disattivarli qui."
     },
     "page": {
       "title": "Informativa sui cookie",
@@ -5494,10 +5495,14 @@
         "clarity": {
           "purpose": "Microsoft Clarity: misurazione del traffico, mappe di calore e registrazioni delle sessioni. Solo con consenso.",
           "duration": "Da 1 giorno a 1 anno"
+        },
+        "googleAnalytics": {
+          "purpose": "Google Analytics: statistiche sulle visite (distingue i visitatori di ritorno e mantiene la sessione). Senza funzioni pubblicitarie né ID utente. Solo con consenso.",
+          "duration": "13 mesi"
         }
       },
       "functionalNote": "I cookie funzionali vengono creati solo quando utilizza un link che li richiede (un invito, un codice promozionale, il trasferimento da un’altra app) o una scelta nell’app, e servono unicamente a ciò che intendeva con quel link o quella scelta. Per questo non chiediamo il consenso. Non li condividiamo con nessuno.",
-      "analyticsNote": "I cookie analitici vengono usati solo sulle pagine pubbliche (home, prezzi, pagine informative). All’interno dell’app, dove lavora con fatture e dati dei clienti, non viene mai eseguita alcuna analisi. Nell’UE/SEE, nel Regno Unito, in Svizzera, Brasile, Canada e negli Stati USA in cui la registrazione di una visita richiede il consenso di tutte le parti (ad es. California, Pennsylvania, Florida, Washington), li attiviamo solo con il Suo consenso; se non riusciamo a determinare dove si trova, lo chiediamo comunque. Altrove sono attivi per impostazione predefinita e può disattivarli in qualsiasi momento. La Sua posizione viene stimata solo in base al paese e allo stato comunicati dalla rete che distribuisce il sito e non viene memorizzata. Clarity è gestito da Microsoft; i dati possono essere trattati al di fuori dell’UE nell’ambito del EU-US Data Privacy Framework. Se il Suo browser invia un segnale Global Privacy Control (GPC), lo trattiamo ovunque come \"Solo essenziali\" e non mostriamo affatto il banner dei cookie.",
+      "analyticsNote": "I cookie analitici vengono usati solo sulle pagine pubbliche (home, prezzi, pagine informative). All’interno dell’app, dove lavora con fatture e dati dei clienti, non viene mai eseguita alcuna analisi. Nell’UE/SEE, nel Regno Unito, in Svizzera, Brasile, Canada e negli Stati USA in cui la registrazione di una visita richiede il consenso di tutte le parti (ad es. California, Pennsylvania, Florida, Washington), li attiviamo solo con il Suo consenso; se non riusciamo a determinare dove si trova, lo chiediamo comunque. Altrove sono attivi per impostazione predefinita e può disattivarli in qualsiasi momento. La Sua posizione viene stimata solo in base al paese e allo stato comunicati dalla rete che distribuisce il sito e non viene memorizzata. Clarity è gestito da Microsoft; i dati possono essere trattati al di fuori dell’UE nell’ambito del EU-US Data Privacy Framework. Google Analytics è fornito da Google Ireland Ltd. insieme a Google LLC; i dati possono essere trattati anche negli Stati Uniti nell’ambito del EU-US Data Privacy Framework. Lo usiamo senza funzioni pubblicitarie né Google Signals e non gli inviamo ID utente, indirizzi e-mail o dati delle fatture. Se il Suo browser invia un segnale Global Privacy Control (GPC), lo trattiamo ovunque come \"Solo essenziali\" e non mostriamo affatto il banner dei cookie.",
       "attributionNote": "La provenienza della visita (billanta_src) non viene memorizzata da nessuna parte prima del Suo consenso: resta solo nella memoria della pagina aperta e il cookie viene scritto quando autorizza i cookie analitici. Se rifiuta o revoca il consenso, lo eliminiamo.",
       "schoolsNote": "Sulle pagine per le scuole (/for-schools), per l’iscrizione a una classe (/join) e nell’accesso alla classe di un alunno non eseguiamo alcuna analisi, nemmeno con il consenso: le usano bambini, che non possono prestare da soli un consenso valido. Lì il banner dei cookie non si apre automaticamente.",
       "withdraw": "Può modificare o revocare il consenso in qualsiasi momento con il pulsante qui sotto o con il link “Impostazioni cookie” nel piè di pagina del sito.",
