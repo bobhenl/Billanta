@@ -4,6 +4,7 @@ import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/serve
 import { ArrowLeft, Bitcoin, ExternalLink } from 'lucide-react';
 import { Link } from '@/i18n/navigation';
 import { NewsletterSignup } from '@/components/newsletter-signup';
+import { CountryMoreLinks } from '@/components/public-tools/country-more-links';
 import { GuideSection } from '@/components/public-tools/guide-page';
 import { GuideSources, RelatedTools, SignupCta } from '@/components/public-tools/parts';
 import { ToolTabs } from '@/components/public-tools/tool-tabs';
@@ -137,6 +138,9 @@ export default async function CryptoTaxCountryPage({ params }: { params: Promise
       </div>
       <div className="mt-12 max-w-2xl">
         <GuideSources checked={c.checked} officialUrl={c.sources[0]!.url} officialLabel={c.sources[0]!.title} disclaimer={t('country.disclaimer')} />
+      </div>
+      <div className="mt-12">
+        <CountryMoreLinks code={c.code} locale={locale} current={path} />
       </div>
       {others.length > 0 && (
         <nav aria-labelledby="crypto-countries" className="mt-12 max-w-2xl">

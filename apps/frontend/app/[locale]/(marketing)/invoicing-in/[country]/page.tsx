@@ -1,14 +1,18 @@
 import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
-import { ArrowRight, X } from 'lucide-react';
+import { ArrowRight, ExternalLink, X } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { countryInvoiceSample, type CountryInvoiceSample } from '@faktur/cz-compliance';
+import { countryDeadlineList, countryInvoiceSample, countryPack, localized, type CountryInvoiceSample, type CountryPack } from '@faktur/cz-compliance';
+import { CountryMoreLinks } from '@/components/public-tools/country-more-links';
 import { CountryInvoiceDetails } from '@/components/public-tools/country-sample-invoice';
 import { Link } from '@/i18n/navigation';
 import { intlLocale } from '@/i18n/locales';
+import { landingPath } from '@/lib/country-links';
 import { demoEnabled } from '@/lib/demo';
 import { landingCountries } from '@/lib/open-countries';
 import { jsonLd, publicPageMetadata, webPageLd } from '@/lib/seo';
+import { countryToolPath, toolCountries } from '@/lib/tool-countries';
 import { buttonClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
 
@@ -16,17 +20,23 @@ import { cn } from '@/lib/utils';
  * "Invoicing in <country>" for a pack country this deployment opened
  * (EXTRA_COUNTRIES, read per request). Everything on it comes from the
  * country pack: currency, tax rates, business numbers, what an invoice must
- * show, e-invoicing mandates. That data differs per country, which is why
+ * show, e-invoicing mandates, how businesses get paid, the next tax
+ * deadlines and the sources. That data differs per country, which is why
  * these pages exist at all; a country without sample parties or invoice
  * requirements gets no page (landingCountries, shared with the sitemap).
  * The page says plainly what Billanta does not do there (no tax filing, no
  * submission to an authority), so it never promises MTD, ELSTER and the like.
+ * The payment section only claims the QR codes the PDF really prints
+ * (EPC for euro invoices, the Swiss QR-bill; see invoice-pdf.service.ts).
  * No BreadcrumbList: Home > this page is two rungs.
  */
 type Params = { locale: string; country: string };
 
 // EXTRA_COUNTRIES is read at runtime, so a page can't be built ahead.
 export const dynamic = 'force-dynamic';
+
+/** How many upcoming deadlines the page lists; the full year is on the tax calendar page. */
+const NEXT_DEADLINES = 4;
 
 /** The country code for a URL segment, only in its one canonical (lowercase) spelling. */
 function landingCode(segment: string): string | null {
@@ -41,6 +51,18 @@ const contentLang = (locale: string) => (locale === 'cs' || locale === 'sk' ? lo
 function texts(sample: CountryInvoiceSample, locale: string, fallbackTax: string) {
   const country = new Intl.DisplayNames([intlLocale(locale)], { type: 'region' }).of(sample.country) ?? sample.country;
   return { country, tax: sample.taxName ?? fallbackTax, currency: sample.currency };
+}
+
+/** Text the pack gives in the country's language and English: the own one first, the English one in brackets when it differs. */
+function ownAndEnglish(text: Record<string, string | undefined> & { en: string }): string {
+  const own = Object.entries(text).find(([l, v]) => l !== 'en' && v)?.[1];
+  return own && own !== text.en ? `${own} (${text.en})` : text.en;
+}
+
+/** The next deadlines from today, this year's list and next year's, in the order of the tax calendar page. */
+function upcomingDeadlines(code: string, today: string) {
+  const year = Number(today.slice(0, 4));
+  return [...(countryDeadlineList(code, year) ?? []), ...(countryDeadlineList(code, year + 1) ?? [])].filter((d) => d.date >= today).slice(0, NEXT_DEADLINES);
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
@@ -64,9 +86,10 @@ export default async function InvoicingInCountry({ params }: { params: Promise<P
   const ts = await getTranslations('countrySample');
   const today = isoToday();
   const sample = countryInvoiceSample(code, today, contentLang(locale));
+  const pack = countryPack(code);
   // landingCountries() only lets in countries with a pack, so this is a type guard, not a second gate.
-  if (!sample) notFound();
-  const v =texts(sample, locale, ts('taxFallback'));
+  if (!sample || !pack) notFound();
+  const v = texts(sample, locale, ts('taxFallback'));
   const path = `/invoicing-in/${segment}`;
   const title = t('title', v);
 
@@ -80,14 +103,33 @@ export default async function InvoicingInCountry({ params }: { params: Promise<P
         : t('noNationalRate');
   const ids = sample.taxIds.map((x) => x.label);
   const dateExample = new Intl.DateTimeFormat(sample.formatLocale, { dateStyle: 'short' }).format(new Date(`${today}T12:00:00`));
+  const day = (iso: string, style: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(intlLocale(locale), { ...style, timeZone: 'UTC' }).format(new Date(`${iso}T12:00:00Z`));
+  const languages = new Intl.DisplayNames([intlLocale(locale)], { type: 'language' });
 
-  const glance: [string, string][] = [
+  const glance: [string, ReactNode][] = [
     [t('currency'), `${currencyName} (${sample.currency})`],
     [t('taxRates', v), rates],
-    ...(ids.length ? [[t('ids'), ids.join(', ')] as [string, string]] : []),
-    ...(sample.registrationThreshold ? [[t('registration', v), money(sample.registrationThreshold)] as [string, string]] : []),
+    ...(ids.length ? [[t('ids'), ids.join(', ')] as [string, ReactNode]] : []),
+    ...(sample.registrationThreshold ? [[t('registration', v), money(sample.registrationThreshold)] as [string, ReactNode]] : []),
+    ...(pack.invoice.title ? [[t('docTitle'), ownAndEnglish(pack.invoice.title.standard)] as [string, ReactNode]] : []),
+    ...glanceLanguage(pack, t('language'), (l) => languages.of(l) ?? l),
+    ...(pack.defaults ? [[t('paymentTerms'), t('paymentTermsDays', { days: pack.defaults.paymentTermsDays })] as [string, ReactNode]] : []),
+    ...(pack.defaults ? [[t('taxYear'), day(`2001-${pack.defaults.fiscalYearStart}`, { day: 'numeric', month: 'long' })] as [string, ReactNode]] : []),
+    ...(pack.cashRounding
+      ? [
+          [
+            t('cashRounding'),
+            t('cashRoundingValue', {
+              step: new Intl.NumberFormat(intlLocale(locale), { style: 'currency', currency: pack.currency, minimumFractionDigits: pack.cashRounding < 1 ? 2 : 0 }).format(pack.cashRounding)
+            })
+          ] as [string, ReactNode]
+        ]
+      : []),
     [t('dateFormat'), dateExample]
   ];
+
+  const deadlines = upcomingDeadlines(code, today);
+  const calendar = toolCountries('tax-calendar').includes(code) ? countryToolPath('tax-calendar', code) : null;
 
   return (
     <div className="container max-w-4xl py-12 sm:py-16">
@@ -106,26 +148,58 @@ export default async function InvoicingInCountry({ params }: { params: Promise<P
         ))}
       </dl>
 
-      {sample.einvoicing.length > 0 && (
-        <>
-          <h2 className="mt-10 text-xl font-bold tracking-tight">{t('einvoicingTitle')}</h2>
-          <ul className="mt-3 list-disc space-y-1 pl-5 text-sm">
-            {sample.einvoicing.map((m) => (
-              <li key={`${m.scope}-${m.model}-${m.from}`}>
-                {t(m.from === 'in_force' ? 'einvoicingInForce' : 'einvoicingFrom', {
-                  scope: t(`scope.${m.scope}`),
-                  model: t(`model.${m.model}`),
-                  from: m.from === 'in_force' ? '' : new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: 'long' }).format(new Date(`${m.from}T12:00:00`))
-                })}
-                {m.platform ? ` (${m.platform})` : ''}
-              </li>
-            ))}
-          </ul>
-        </>
+      <h2 className="mt-10 text-xl font-bold tracking-tight">{t('einvoicingTitle')}</h2>
+      {sample.einvoicing.length > 0 ? (
+        <ul className="mt-3 list-disc space-y-1 pl-5 text-sm">
+          {sample.einvoicing.map((m) => (
+            <li key={`${m.scope}-${m.model}-${m.from}`}>
+              {t(m.from === 'in_force' ? 'einvoicingInForce' : 'einvoicingFrom', {
+                scope: t(`scope.${m.scope}`),
+                model: t(`model.${m.model}`),
+                from: m.from === 'in_force' ? '' : new Intl.DateTimeFormat(intlLocale(locale), { dateStyle: 'long' }).format(new Date(`${m.from}T12:00:00`))
+              })}
+              {m.platform ? ` (${m.platform})` : ''}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="mt-3 text-sm">{t('einvoicingNone', v)}</p>
       )}
 
       <h2 className="mt-10 text-xl font-bold tracking-tight">{t('sampleTitle')}</h2>
       <CountryInvoiceDetails country={code} today={today} sample={sample} />
+
+      <TaxIds pack={pack} locale={locale} v={v} />
+      <GettingPaid pack={pack} v={v} />
+
+      {deadlines.length > 0 && (
+        <section>
+          <h2 className="mt-12 text-xl font-bold tracking-tight">{t('deadlinesTitle', v)}</h2>
+          <ul className="mt-3 divide-y divide-border rounded-xl border border-border bg-card text-sm">
+            {deadlines.map((d) => {
+              const own = d.title[locale];
+              return (
+                <li key={`${d.date}-${d.kind}`} className="grid gap-1 px-4 py-3 sm:grid-cols-3">
+                  <time dateTime={d.date} className="font-medium tabular-nums">
+                    {day(d.date, { dateStyle: 'long' })}
+                  </time>
+                  <span className="sm:col-span-2" lang={own ? locale : 'en'}>
+                    {own ?? d.title.en}
+                    {d.appliesTo && <span className="text-muted-foreground"> ({typeof d.appliesTo === 'string' ? d.appliesTo : localized(d.appliesTo, locale)})</span>}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+          {calendar && (
+            <p className="mt-3 text-sm">
+              <Link href={calendar} className="font-medium text-primary hover:underline">
+                {t('deadlinesLink', v)} →
+              </Link>
+            </p>
+          )}
+        </section>
+      )}
 
       <h2 className="mt-12 text-xl font-bold tracking-tight">{t('doesTitle', v)}</h2>
       <p className="mt-2 text-sm leading-relaxed">{t('does', v)}</p>
@@ -145,6 +219,123 @@ export default async function InvoicingInCountry({ params }: { params: Promise<P
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       )}
+
+      <div className="mt-12">
+        <CountryMoreLinks code={code} locale={locale} current={landingPath(code)} />
+      </div>
+
+      {pack.sources.length > 0 && (
+        <aside className="mt-12 space-y-2 rounded-xl border border-border bg-card p-4 text-sm">
+          <h2 className="font-semibold">{t('sourcesTitle', { date: day(pack.verifiedAt, { dateStyle: 'long' }) })}</h2>
+          <ul className="space-y-1">
+            {pack.sources.map((s) => (
+              <li key={s.url}>
+                <a href={s.url} target="_blank" rel="noopener" className="inline-flex items-center gap-1 font-medium text-primary hover:underline">
+                  {s.title}
+                  <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )}
     </div>
+  );
+}
+
+/** The language row: the languages the law requires, else the pack's note (English only, so marked as such). */
+function glanceLanguage(pack: CountryPack, label: string, name: (code: string) => string): [string, ReactNode][] {
+  const rule = pack.invoice.language;
+  if (rule?.required?.length) return [[label, rule.required.map(name).join(', ')]];
+  if (rule?.note) return [[label, <span lang="en">{rule.note}</span>]];
+  return [];
+}
+
+type Vars = { country: string; tax: string; currency: string };
+
+/** Every number a business of the country can have, its format and whether the invoice must show it. */
+async function TaxIds({ pack, locale, v }: { pack: CountryPack; locale: string; v: Vars }) {
+  if (pack.taxIds.length === 0) return null;
+  const t = await getTranslations('countryLanding');
+  const lang = contentLang(locale);
+  return (
+    <section>
+      <h2 className="mt-12 text-xl font-bold tracking-tight">{t('idsTitle', v)}</h2>
+      <p className="mt-2 text-sm text-muted-foreground">{t('idsLead', v)}</p>
+      <div className="mt-4 overflow-x-auto">
+        <table className="w-full min-w-[32rem] text-left text-sm">
+          <thead className="text-muted-foreground">
+            <tr className="border-b border-border">
+              <th className="py-2 pr-4 font-medium">{t('idCol')}</th>
+              <th className="py-2 pr-4 font-medium">{t('kindCol')}</th>
+              <th className="py-2 pr-4 font-medium">{t('exampleCol')}</th>
+              <th className="py-2 font-medium">{t('invoiceCol')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {pack.taxIds.map((spec) => (
+              <tr key={spec.key ?? spec.kind} className="border-b border-border/60 align-top">
+                <td className="py-2 pr-4 font-medium">
+                  {spec.source ? (
+                    <a href={spec.source.url} target="_blank" rel="noopener" className="text-primary hover:underline" title={spec.source.title}>
+                      {localized(spec.label, lang)}
+                    </a>
+                  ) : (
+                    localized(spec.label, lang)
+                  )}
+                </td>
+                <td className="py-2 pr-4">{t(`idKind.${spec.kind}`, v)}</td>
+                <td className="py-2 pr-4 font-mono">{spec.example}</td>
+                <td className="py-2">{t(spec.requiredOnInvoice ? 'onInvoice' : 'notOnInvoice')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="mt-3 text-sm">
+        {pack.registry && (
+          <>
+            {t('registry')}{' '}
+            <a href={pack.registry.url} target="_blank" rel="noopener" className="font-medium text-primary hover:underline">
+              {pack.registry.name}
+            </a>
+            .{' '}
+          </>
+        )}
+        <Link href="/calculators/company-lookup" className="font-medium text-primary hover:underline">
+          {t('lookup')}
+        </Link>
+      </p>
+    </section>
+  );
+}
+
+/** Account format, the usual ways to pay, the payment reference and the QR code Billanta prints, from pack.payments. */
+async function GettingPaid({ pack, v }: { pack: CountryPack; v: Vars }) {
+  const t = await getTranslations('countryLanding');
+  const name = (m: string) => (t.has(`method.${m}`) ? t(`method.${m}`) : null);
+  const methods = pack.payments.localMethods.map(name).filter((m): m is string => !!m);
+  const reference = pack.payments.reference === 'sepa_rf' ? 'refRf' : pack.payments.reference === 'fi_reference' ? 'refNumber' : pack.payments.reference === 'free_text' ? 'refFree' : null;
+  return (
+    <section>
+      <h2 className="mt-12 text-xl font-bold tracking-tight">{t('payTitle', v)}</h2>
+      <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed">
+        <li>{t(pack.payments.iban ? 'payIban' : 'payDomestic', v)}</li>
+        {methods.length > 0 && <li>{t('payMethods', { ...v, methods: methods.join(', ') })}</li>}
+        {reference && <li>{t(reference, v)}</li>}
+        {(pack.payments.qr ?? []).map((q) => {
+          if (q === 'epc') return <li key={q}>{t('qrEpc', v)}</li>;
+          if (q === 'swiss_qr') return <li key={q}>{t('qrSwiss', v)}</li>;
+          const scheme = name(q);
+          return scheme ? <li key={q}>{t('qrOther', { ...v, scheme })}</li> : null;
+        })}
+        <li>
+          {t('customMethods')}{' '}
+          <Link href="/features/custom-payment-methods" className="font-medium text-primary hover:underline">
+            {t('customMethodsLink')}
+          </Link>
+        </li>
+      </ul>
+    </section>
   );
 }
