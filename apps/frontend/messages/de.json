@@ -2171,6 +2171,7 @@
       "countryHint": "Zweistelliger Ländercode: CZ, SK, DE…",
       "registryNoteHint": "Im Handelsregister eingetragene Unternehmen müssen dies auf Rechnungen angeben. Einzelunternehmer können das Feld leer lassen.",
       "ibanHint": "Kontonummer und Bankleitzahl genügen – die IBAN wird vor allem für Zahlungen aus dem Ausland benötigt.",
+      "ibanHintSwissQr": "Rechnungen in CHF und EUR erhalten einen Schweizer QR-Einzahlungsschein mit dieser IBAN. Mit einer QR-IBAN bekommt jede Rechnung eine QR-Referenz, sonst eine RF-Referenz aus der Rechnungsnummer.",
       "defaultDueDaysHint": "Wie viele Tage nach Ausstellung eine neue Rechnung fällig ist. Üblich sind 14.",
       "defaultsMoved": "Die Rechnungsvorgaben finden Sie unter",
       "defaultsLink": "Einstellungen › Rechnungen",

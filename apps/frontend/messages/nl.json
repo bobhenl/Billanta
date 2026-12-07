@@ -2171,6 +2171,7 @@
       "countryHint": "Landcode van twee letters: CZ, SK, DE…",
       "registryNoteHint": "Bedrijven in het handelsregister moeten dit op facturen vermelden. Eenmanszaken kunnen het leeg laten.",
       "ibanHint": "Rekeningnummer en bankcode zijn voldoende – IBAN is vooral nodig voor betalingen uit het buitenland.",
+      "ibanHintSwissQr": "Facturen in CHF en EUR krijgen een Zwitserse QR-factuur met deze IBAN. Met een QR-IBAN krijgt elke factuur een QR-referentie, anders een RF-referentie op basis van het factuurnummer.",
       "defaultDueDaysHint": "Hoeveel dagen na uitgifte een nieuwe factuur vervalt. Meestal 14.",
       "defaultsMoved": "Standaardinstellingen voor facturen vind je onder",
       "defaultsLink": "Instellingen › Facturen",

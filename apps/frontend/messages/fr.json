@@ -2171,6 +2171,7 @@
       "countryHint": "Code pays à deux lettres : CZ, SK, DE…",
       "registryNoteHint": "Les sociétés inscrites au registre du commerce doivent l’indiquer sur les factures. Les entrepreneurs individuels peuvent laisser ce champ vide.",
       "ibanHint": "Le numéro de compte et le code banque suffisent – l’IBAN sert surtout aux paiements depuis l’étranger.",
+      "ibanHintSwissQr": "Les factures en CHF et en EUR reçoivent une QR-facture suisse avec cet IBAN. Avec un QR-IBAN, chaque facture reçoit une référence QR, sinon une référence RF tirée du numéro de facture.",
       "defaultDueDaysHint": "Nombre de jours après l’émission avant l’échéance d’une nouvelle facture. Généralement 14.",
       "defaultsMoved": "Les valeurs par défaut des factures se trouvent dans",
       "defaultsLink": "Paramètres › Factures",

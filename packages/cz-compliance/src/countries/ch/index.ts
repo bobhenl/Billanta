@@ -175,7 +175,7 @@ export const CH: CountryPack = {
   verifiedAt: '2026-10-21',
   caveats: [
     'Holidays are cantonal. Only the four observed everywhere are listed; Karfreitag, Ostermontag, Pfingstmontag and Stephanstag are holidays in most cantons, Berchtoldstag, Fronleichnam, Mariä Himmelfahrt and others in some. Needs CH-xx subdivisions.',
-    'Payment reference: QR-bills use either a 27-digit QR reference (QRR, mod 10 recursive, with a QR-IBAN) or the ISO 11649 creditor reference (SCOR). The contract only has "sepa_rf"; a "ch_qrr" value is needed.',
+    'Payment reference: the QR-bill (swiss-qr-bill.ts) uses a 27-digit QR reference (QRR) with a QR-IBAN and an ISO 11649 RF reference otherwise. "reference" says "sepa_rf" because the contract has no QRR value. The QRR is built from the invoice number alone; a bank-assigned customer prefix (BESR-ID) is not supported yet.',
     'Small business: CHF 100,000 worldwide turnover (Art. 10 Abs. 2 lit. a MWSTG); CHF 250,000 for non-profit sports/cultural clubs. Voluntary registration is possible.',
     'Annual settlement (Art. 35 Abs. 1bis MWSTG, from 2025) for turnover up to CHF 5.005 million with instalments is not in the deadline list.',
     'Federal B2G e-invoice formats are not confirmed from the EFV pages (Peppol and eBill assumed).',

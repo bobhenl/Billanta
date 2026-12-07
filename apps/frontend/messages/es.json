@@ -2171,6 +2171,7 @@
       "countryHint": "Código de país de dos letras: CZ, SK, DE…",
       "registryNoteHint": "Las sociedades inscritas en el registro mercantil deben indicarlo en las facturas. Los autónomos pueden dejarlo vacío.",
       "ibanHint": "Basta con el número de cuenta y el código del banco; el IBAN se necesita sobre todo para pagos desde el extranjero.",
+      "ibanHintSwissQr": "Las facturas en CHF y EUR llevan una factura QR suiza con este IBAN. Con un QR-IBAN cada factura recibe una referencia QR; si no, una referencia RF creada a partir del número de factura.",
       "defaultDueDaysHint": "Cuántos días después de la emisión vence una factura nueva. Normalmente 14.",
       "defaultsMoved": "Los valores predeterminados de factura están en",
       "defaultsLink": "Ajustes › Facturas",

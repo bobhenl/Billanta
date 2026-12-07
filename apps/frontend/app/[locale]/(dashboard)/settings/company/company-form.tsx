@@ -14,7 +14,7 @@ import { lookupCompanyById } from '@/lib/company-lookup-actions';
 import { buttonClass, inputClass } from '@/components/modal';
 import { toast } from '@/components/toaster';
 import { cn } from '@/lib/utils';
-import { countryFeatures, homeCurrencyForCountry, isLegacyCountry, isLegalEntityName, localized, taxIdFields, type VatStatus } from '@faktur/cz-compliance';
+import { countryFeatures, hasSwissQrBill, homeCurrencyForCountry, isLegacyCountry, isLegalEntityName, localized, taxIdFields, type VatStatus } from '@faktur/cz-compliance';
 import { taxCountryOf } from '@/lib/tax-country';
 import type { BankAccount, TenantSettings } from '@/lib/tenant';
 import { vatStatusOf } from '@/lib/vat-status';
@@ -437,7 +437,7 @@ export function CompanyForm({
               <BankCodeOptions id="company-bank-codes" />
             </>
           )}
-          {field('bankAccountIban', 'IBAN', { placeholder: pack ? undefined : 'CZ65 0800 0000 1920 0014 5399', maxLength: 42 }, 'sm:col-span-3', t('ibanHint'))}
+          {field('bankAccountIban', 'IBAN', { placeholder: pack ? undefined : 'CZ65 0800 0000 1920 0014 5399', maxLength: 42 }, 'sm:col-span-3', t(hasSwissQrBill(taxCountry) ? 'ibanHintSwissQr' : 'ibanHint'))}
           {field('bankAccountSwift', 'SWIFT / BIC', { maxLength: 11 }, 'sm:col-span-1')}
         </div>
         <BankAccounts accounts={accounts} readOnly={readOnly} />

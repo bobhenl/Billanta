@@ -59,6 +59,7 @@ export * from './country-samples.js';
 export * from './country-tools.js';
 export * from './pack-return.js';
 export * from './epc-qr.js';
+export * from './swiss-qr-bill.js';
 export * from './vault/confidential.js';
 export * from './client-link-key.js';
 export * from './vault-categories.js';

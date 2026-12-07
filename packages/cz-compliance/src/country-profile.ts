@@ -409,3 +409,12 @@ export function paymentQrSchemeFor(
   if (input.currency.trim().toUpperCase() !== 'EUR') return null;
   return isValidIban(input.payeeIban) ? 'epc' : null;
 }
+
+/**
+ * Whether invoices of `sellerCountry` carry the Swiss QR-bill (payment part
+ * and receipt). Only packs that list `swiss_qr` do: CH and LI, whose banks
+ * expect it instead of an EPC code.
+ */
+export function hasSwissQrBill(sellerCountry: string | null | undefined): boolean {
+  return packFor(sellerCountry)?.payments.qr?.includes('swiss_qr') ?? false;
+}

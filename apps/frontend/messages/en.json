@@ -2171,6 +2171,7 @@
       "countryHint": "Two-letter country code: CZ, SK, DE…",
       "registryNoteHint": "Companies in the commercial register must state it on invoices. Sole traders can leave it empty.",
       "ibanHint": "The account number and bank code are enough – IBAN is mainly needed for payments from abroad.",
+      "ibanHintSwissQr": "Invoices in CHF and EUR get a Swiss QR-bill with this IBAN. With a QR-IBAN each invoice gets a QR reference, otherwise an RF reference made from the invoice number.",
       "defaultDueDaysHint": "How many days after issue a new invoice is due. Usually 14.",
       "defaultsMoved": "Invoice defaults are in",
       "defaultsLink": "Settings › Invoices",

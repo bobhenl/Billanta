@@ -2171,6 +2171,7 @@
       "countryHint": "Kétbetűs országkód: CZ, SK, DE…",
       "registryNoteHint": "A cégjegyzékbe bejegyzett cégeknek ezt fel kell tüntetniük a számlákon. Egyéni vállalkozók üresen hagyhatják.",
       "ibanHint": "A számlaszám és a bankkód elegendő – IBAN főleg külföldi fizetésekhez kell.",
+      "ibanHintSwissQr": "A CHF és EUR számlák svájci QR-számlát kapnak ezzel az IBAN-nal. QR-IBAN esetén minden számla QR-hivatkozást kap, egyébként a számlaszámból képzett RF-hivatkozást.",
       "defaultDueDaysHint": "Hány nappal a kiállítás után jár le egy új számla. Általában 14.",
       "defaultsMoved": "A számlák alapértelmezései itt találhatók:",
       "defaultsLink": "Beállítások › Számlák",
