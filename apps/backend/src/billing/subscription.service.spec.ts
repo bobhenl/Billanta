@@ -2,16 +2,16 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import * as schema from "../../drizzle/schema";
 import { SubscriptionService } from "./subscription.service";
 
-// VIES is a network call; the euro-list checkouts below get a verified EU buyer instead. Everyone else goes through the real check.
+// VIES is a network call; the country-tier checkouts below get a verified buyer instead. Everyone else goes through the real check.
 vi.mock("./business-buyer", async (importOriginal) => {
   const real = await importOriginal<typeof import("./business-buyer")>();
   return {
     ...real,
     assertBusinessBuyer: (t: { country?: string | null }, ...rest: unknown[]) =>
-      ["DE", "IT", "SK"].includes(t.country ?? "")
+      ["DE", "IT", "SK", "US", "JP", "TH"].includes(t.country ?? "")
         ? Promise.resolve({
             country: t.country,
-            treatment: "eu_reverse_charge",
+            treatment: ["US", "JP", "TH"].includes(t.country ?? "") ? "outside_eu" : "eu_reverse_charge",
             proof: { kind: "vat_id", key: "dic", value: `${t.country}123456789`, label: "VAT ID", source: "vies" },
             vatId: `${t.country}123456789`,
             otherIds: [],
@@ -236,8 +236,13 @@ describe("SubscriptionService card subscription", () => {
   });
 });
 
-describe("SubscriptionService higher euro list", () => {
-  beforeEach(() => vi.stubEnv("PLAN_EUR_HIGH_TIER", "1"));
+describe("SubscriptionService country price tiers", () => {
+  // All three switches on: EU/EEA companies must still see the base list (Regulation 2018/302).
+  beforeEach(() => {
+    vi.stubEnv("PLAN_COUNTRY_TIERS", "1");
+    vi.stubEnv("PLAN_EUR_HIGH_TIER", "1");
+    vi.stubEnv("PLAN_EXTRA_CURRENCIES", "1");
+  });
   afterEach(() => {
     vi.unstubAllEnvs();
     vi.restoreAllMocks();
@@ -261,9 +266,9 @@ describe("SubscriptionService higher euro list", () => {
     return { service, stripe, db };
   }
 
-  async function checkoutArgs(country: string, currency: "EUR" | "CZK" = "EUR") {
+  async function checkoutArgs(country: string, currency: string = "EUR") {
     const { service, stripe, db } = company(country);
-    await service.checkout(db as never, "tenant-1", "a@b.example", { plan: "plus", interval: "month", currency, locale: "en" });
+    await service.checkout(db as never, "tenant-1", "a@b.example", { plan: "plus", interval: "month", currency: currency as "EUR", locale: "en" });
     return stripe.checkout.sessions.create.mock.calls[0][0] as {
       line_items: { price_data: { currency: string; unit_amount: number } }[];
       metadata: Record<string, string>;
@@ -271,37 +276,51 @@ describe("SubscriptionService higher euro list", () => {
     };
   }
 
-  it("charges a German company the higher list and marks the subscription with it, whatever the request says", async () => {
-    const args = await checkoutArgs("DE");
-    expect(args.line_items[0]!.price_data).toMatchObject({ currency: "eur", unit_amount: 1399 });
-    expect(args.subscription_data.metadata.priceTier).toBe("high");
+  it("charges each country its own tier in its own currency and marks the subscription with it", async () => {
+    const us = await checkoutArgs("US", "USD");
+    expect(us.line_items[0]!.price_data).toMatchObject({ currency: "usd", unit_amount: 2199 });
+    expect(us.subscription_data.metadata).toMatchObject({ priceTier: "high", priceCountry: "US" });
+    expect(us.metadata.priceTier).toBe("high");
+
+    vi.restoreAllMocks();
+    const jp = await checkoutArgs("JP", "EUR");
+    expect(jp.line_items[0]!.price_data).toMatchObject({ currency: "eur", unit_amount: 1199 });
+    expect(jp.subscription_data.metadata).toMatchObject({ priceTier: "base", priceCountry: "JP" });
+
+    vi.restoreAllMocks();
+    const th = await checkoutArgs("TH", "EUR");
+    expect(th.line_items[0]!.price_data).toMatchObject({ currency: "eur", unit_amount: 699 });
+    expect(th.subscription_data.metadata).toMatchObject({ priceTier: "low", priceCountry: "TH" });
   });
 
-  it("keeps Slovakia and Italy on the base euro list", async () => {
-    for (const country of ["SK", "IT"]) {
+  it("keeps Germany, Slovakia and Italy on the base list in any currency", async () => {
+    for (const [country, currency, amount] of [["DE", "EUR", 1199], ["SK", "EUR", 1199], ["IT", "CZK", 28900], ["DE", "USD", 1799]] as const) {
       vi.restoreAllMocks();
-      const args = await checkoutArgs(country);
-      expect(args.line_items[0]!.price_data.unit_amount, country).toBe(1199);
-      expect(args.subscription_data.metadata.priceTier, country).toBeUndefined();
+      const args = await checkoutArgs(country, currency);
+      expect(args.line_items[0]!.price_data.unit_amount, `${country} ${currency}`).toBe(amount);
+      expect(args.subscription_data.metadata.priceTier, country).toBe("base");
     }
   });
 
-  it("gives a German company the base list while the flag is off", async () => {
-    vi.stubEnv("PLAN_EUR_HIGH_TIER", "");
-    const args = await checkoutArgs("DE");
-    expect(args.line_items[0]!.price_data.unit_amount).toBe(1199);
-    expect(args.metadata.priceTier).toBeUndefined();
+  it("gives a US company the base list and the free currency choice while PLAN_COUNTRY_TIERS is off", async () => {
+    vi.stubEnv("PLAN_COUNTRY_TIERS", "");
+    const args = await checkoutArgs("US", "EUR");
+    expect(args.line_items[0]!.price_data).toMatchObject({ currency: "eur", unit_amount: 1199 });
+    expect(args.metadata.priceTier).toBe("base");
   });
 
-  it("does not let a company on the higher list buy in koruna instead", async () => {
-    const { service, stripe, db } = company("DE");
-    await expect(service.checkout(db as never, "tenant-1", "a@b.de", { plan: "plus", interval: "month", currency: "CZK" })).rejects.toMatchObject({
-      message: "currency_not_offered",
-    });
-    expect(stripe.checkout.sessions.create).not.toHaveBeenCalled();
+  it("does not let a locked company buy in another currency", async () => {
+    for (const [country, currency] of [["US", "EUR"], ["US", "CZK"], ["TH", "USD"]] as const) {
+      vi.restoreAllMocks();
+      const { service, stripe, db } = company(country);
+      await expect(service.checkout(db as never, "tenant-1", "a@b.example", { plan: "plus", interval: "month", currency: currency as "EUR" })).rejects.toMatchObject({
+        message: "currency_not_offered",
+      });
+      expect(stripe.checkout.sessions.create, `${country} ${currency}`).not.toHaveBeenCalled();
+    }
   });
 
-  function eurSub(metadata: Record<string, string>) {
+  function sub(currency: string, metadata: Record<string, string>) {
     return {
       id: "sub_1",
       status: "active",
@@ -309,72 +328,81 @@ describe("SubscriptionService higher euro list", () => {
       cancel_at: null,
       cancel_at_period_end: false,
       metadata,
-      items: { data: [{ id: "si_1", current_period_end: 1_800_000_000, price: { currency: "eur", product: "prod_1", recurring: { interval: "month" } } }] },
+      items: { data: [{ id: "si_1", current_period_end: 1_800_000_000, price: { currency, product: "prod_1", recurring: { interval: "month" } } }] },
     };
   }
 
-  it("switches the interval on the list the subscription was sold at", async () => {
-    const high = company("DE", { stripeSubscriptionId: "sub_1", subscriptionPlan: "plus" });
-    high.stripe.subscriptions.retrieve.mockResolvedValue(eurSub({ plan: "plus", interval: "month", priceTier: "high" }));
-    high.stripe.subscriptions.update.mockImplementation(async (_id: string, p: Record<string, unknown>) => ({ ...eurSub({}), ...p }));
-    await high.service.changeInterval(fakeDb([]).db as never, "tenant-1", "year");
-    expect(high.stripe.subscriptions.update.mock.calls[0][1]).toMatchObject({ items: [{ price_data: { unit_amount: 1149 * 12 } }] });
-
-    // Sold before the higher list: a German company keeps the base price, even with the flag on.
+  async function yearlyAmount(country: string, currency: string, metadata: Record<string, string>) {
     vi.restoreAllMocks();
-    const old = company("DE", { stripeSubscriptionId: "sub_1", subscriptionPlan: "plus" });
-    old.stripe.subscriptions.retrieve.mockResolvedValue(eurSub({ plan: "plus", interval: "month" }));
-    old.stripe.subscriptions.update.mockImplementation(async (_id: string, p: Record<string, unknown>) => ({ ...eurSub({}), ...p }));
-    await old.service.changeInterval(fakeDb([]).db as never, "tenant-1", "year");
-    expect(old.stripe.subscriptions.update.mock.calls[0][1]).toMatchObject({ items: [{ price_data: { unit_amount: 999 * 12 } }] });
+    const c = company(country, { stripeSubscriptionId: "sub_1", subscriptionPlan: "plus" });
+    c.stripe.subscriptions.retrieve.mockResolvedValue(sub(currency.toLowerCase(), metadata));
+    c.stripe.subscriptions.update.mockImplementation(async (_id: string, p: Record<string, unknown>) => ({ ...sub(currency.toLowerCase(), {}), ...p }));
+    await c.service.changeInterval(fakeDb([]).db as never, "tenant-1", "year");
+    return (c.stripe.subscriptions.update.mock.calls[0][1] as { items: { price_data: { unit_amount: number } }[] }).items[0]!.price_data.unit_amount;
+  }
+
+  it("switches the interval on the list the subscription was sold at, not today's country", async () => {
+    expect(await yearlyAmount("US", "USD", { plan: "plus", priceTier: "high" })).toBe(1799 * 12);
+    expect(await yearlyAmount("TH", "EUR", { plan: "plus", priceTier: "low" })).toBe(599 * 12);
+    // Sold before the tiers: base, even for a US company with the flag on.
+    expect(await yearlyAmount("US", "USD", { plan: "plus" })).toBe(1499 * 12);
+    // A German subscription sold under the old higher euro list keeps it.
+    expect(await yearlyAmount("DE", "EUR", { plan: "plus", priceTier: "high" })).toBe(1149 * 12);
   });
 
-  it("lists the higher euro prices only for a German company, and a running subscription at its own list", async () => {
+  it("lists prices on the country's terms, and a running subscription at its own list", async () => {
+    const us = company("US");
+    const usStatus = await us.service.status(fakeDb([]).db as never, "tenant-1");
+    expect(usStatus.prices.plus).toEqual({ USD: { monthly: 2199, yearly: 1799 } });
+    expect(usStatus).toMatchObject({ priceTier: "high", defaultCurrency: "USD", currencyLocked: true });
+
+    vi.restoreAllMocks();
+    const de = company("DE");
+    const deStatus = await de.service.status(fakeDb([]).db as never, "tenant-1");
+    expect(deStatus.prices.plus.EUR).toEqual({ monthly: 1199, yearly: 999 });
+    expect(deStatus.prices.plus.CZK).toEqual({ monthly: 28900, yearly: 23900 });
+    expect(deStatus).toMatchObject({ priceTier: "base", defaultCurrency: "EUR", currencyLocked: false });
+
     const future = new Date(Date.now() + 30 * 86_400_000);
-    const running = { plan: "plus", subscriptionStatus: "active", subscriptionPlan: "plus", subscriptionCurrency: "EUR", subscriptionPeriodEnd: future, stripeSubscriptionId: "sub_1" };
-    const de = company("DE", running);
-    de.stripe.subscriptions.retrieve.mockResolvedValue(eurSub({ plan: "plus" }));
-    const s = await de.service.status(fakeDb([]).db as never, "tenant-1");
-    expect(s.prices.plus).toEqual({ EUR: { monthly: 1399, yearly: 1149 } });
-    expect(s.plan.source).toBe("subscription");
-    expect(s.subscription?.planPrices).toEqual({ monthly: 1199, yearly: 999 });
+    const running = { plan: "plus", subscriptionStatus: "active", subscriptionPlan: "plus", subscriptionPeriodEnd: future, stripeSubscriptionId: "sub_1" };
+    vi.restoreAllMocks();
+    const oldUs = company("US", { ...running, subscriptionCurrency: "USD" });
+    oldUs.stripe.subscriptions.retrieve.mockResolvedValue(sub("usd", { plan: "plus" }));
+    expect((await oldUs.service.status(fakeDb([]).db as never, "tenant-1")).subscription?.planPrices).toEqual({ monthly: 1799, yearly: 1499 });
 
     vi.restoreAllMocks();
-    const sk = company("SK");
-    const skStatus = await sk.service.status(fakeDb([]).db as never, "tenant-1");
-    expect(skStatus.prices.plus.EUR).toEqual({ monthly: 1199, yearly: 999 });
-    expect(skStatus.prices.plus.CZK).toEqual({ monthly: 28900, yearly: 23900 });
+    const legacyDe = company("DE", { ...running, subscriptionCurrency: "EUR" });
+    legacyDe.stripe.subscriptions.retrieve.mockResolvedValue(sub("eur", { plan: "plus", priceTier: "high" }));
+    expect((await legacyDe.service.status(fakeDb([]).db as never, "tenant-1")).subscription?.planPrices).toEqual({ monthly: 1399, yearly: 1149 });
+
+    // Slovakia never costs a Stripe read: EU, no old list.
+    vi.restoreAllMocks();
+    const sk = company("SK", { ...running, subscriptionCurrency: "EUR" });
+    expect((await sk.service.status(fakeDb([]).db as never, "tenant-1")).subscription?.planPrices).toEqual({ monthly: 1199, yearly: 999 });
+    expect(sk.stripe.subscriptions.retrieve).not.toHaveBeenCalled();
   });
 
-  it("does not let a company on the higher list pay by koruna transfer, but renews a period already bought", async () => {
+  it("does not let a locked company pay by koruna transfer, but renews a period already bought", async () => {
     vi.stubEnv("PLATFORM_BILLING_NAME", "Billanta s.r.o.");
     vi.stubEnv("PLATFORM_BILLING_ICO", "12345678");
     vi.stubEnv("PLATFORM_BILLING_IBAN", "CZ6508000000192000145399");
     vi.stubEnv("PLATFORM_BILLING_VAT_RATE", "21");
 
-    const de = company("DE");
-    const deDb = fakeDb([{ pending: 0, seq: "46" }]);
-    await expect(de.service.requestProforma(deDb.db as never, "tenant-1", "user-1", "plus", 1)).rejects.toMatchObject({
+    const us = company("US");
+    const usDb = fakeDb([{ pending: 0, seq: "46" }]);
+    await expect(us.service.requestProforma(usDb.db as never, "tenant-1", "user-1", "plus", 1)).rejects.toMatchObject({
       message: "currency_not_offered",
     });
-    expect(deDb.inserted).toEqual([]);
-    expect((await de.service.status(fakeDb([]).db as never, "tenant-1")).bankTransfer).toEqual({ enabled: false });
-    await de.service.requestProforma(deDb.db as never, "tenant-1", undefined, "plus", 1, { renewal: true });
+    expect(usDb.inserted).toEqual([]);
+    expect((await us.service.status(fakeDb([]).db as never, "tenant-1")).bankTransfer).toEqual({ enabled: false });
+    await us.service.requestProforma(usDb.db as never, "tenant-1", undefined, "plus", 1, { renewal: true });
+    expect(usDb.inserted).toEqual([expect.objectContaining({ plan: "plus", currency: "CZK" })]);
+
+    vi.restoreAllMocks();
+    const de = company("DE");
+    const deDb = fakeDb([{ pending: 0, seq: "47" }]);
+    await de.service.requestProforma(deDb.db as never, "tenant-1", "user-1", "plus", 1);
     expect(deDb.inserted).toEqual([expect.objectContaining({ plan: "plus", currency: "CZK" })]);
-
-    vi.restoreAllMocks();
-    const sk = company("SK");
-    const skDb = fakeDb([{ pending: 0, seq: "47" }]);
-    await sk.service.requestProforma(skDb.db as never, "tenant-1", "user-1", "plus", 1);
-    expect(skDb.inserted).toEqual([expect.objectContaining({ plan: "plus", currency: "CZK" })]);
-    expect((await sk.service.status(fakeDb([]).db as never, "tenant-1")).bankTransfer).toMatchObject({ enabled: true });
-
-    // With the flag off a German company may still choose the transfer.
-    vi.stubEnv("PLAN_EUR_HIGH_TIER", "");
-    vi.restoreAllMocks();
-    const off = company("DE");
-    const offDb = fakeDb([{ pending: 0, seq: "48" }]);
-    await off.service.requestProforma(offDb.db as never, "tenant-1", "user-1", "plus", 1);
-    expect(offDb.inserted).toHaveLength(1);
+    expect((await de.service.status(fakeDb([]).db as never, "tenant-1")).bankTransfer).toMatchObject({ enabled: true });
   });
 });

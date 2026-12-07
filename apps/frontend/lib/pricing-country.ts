@@ -8,8 +8,8 @@
  * The rules branch on capabilities, never on a country code: a pack that
  * gains a return summary or an e-invoice format shows it here by itself.
  */
-import type { Plan, PlanCurrency, PlanKey, PackKey, RecurringAddonKey } from './plans';
-import { EUR_HIGH_TIER_PRICES, PROPOSED_PLAN_PRICES, pricingCurrencies, type EurPriceTier, type ExtraPlanCurrency } from './plan-currencies';
+import { PLANS, startingPrice, type Plan, type PlanCurrency, type PlanKey, type PackKey, type RecurringAddonKey } from './plans';
+import { PROPOSED_PLAN_PRICES, TIER_PRICES, pricingCurrencies, type ExtraPlanCurrency, type PriceTier } from './plan-currencies';
 
 export type PricingCurrency = PlanCurrency | ExtraPlanCurrency;
 
@@ -18,8 +18,10 @@ export type PricingCaps = {
   legacy: boolean;
   /** The company's home currency (CZK, EUR, GBP…). */
   home: string;
-  /** The euro price list the company is charged from: the richer euro countries pay more (PLAN_EUR_HIGH_TIER). */
-  eurTier: EurPriceTier;
+  /** The price list the company is charged from: base in the EU/EEA, by country outside it (PLAN_COUNTRY_TIERS). */
+  tier: PriceTier;
+  /** The one currency checkout sells in for this country, or null when the company may choose. */
+  locked: PricingCurrency | null;
   /** Paid plans can be bought from there today (platformVatTreatment: CZ / SK by IČO, the rest of the EU by VIES, GB, AU, NZ, CA, US, SG, HK by a business number). */
   paidOnSale: boolean;
   /** The UBL e-invoice download every pack company gets (CZ / SK say ISDOC instead). */
@@ -57,7 +59,9 @@ export function chargeCurrencyFor(home: string, flag?: string): PricingCurrency 
  * visitor asked why the page showed Kč at all); euro to everyone; plus the
  * country's own currency when it can be charged. One option hides the switch.
  */
-export function currencyOptions(home: string, flag?: string): PricingCurrency[] {
+export function currencyOptions(home: string, flag?: string, locked: PricingCurrency | null = null): PricingCurrency[] {
+  // Checkout sells in this one currency only, so the page offers no other.
+  if (locked) return [locked];
   const own = chargeCurrencyFor(home, flag);
   if (own === 'CZK') return ['CZK', 'EUR'];
   return own === 'EUR' ? ['EUR'] : ['EUR', own];
@@ -66,15 +70,33 @@ export function currencyOptions(home: string, flag?: string): PricingCurrency[] 
 /** Packs and add-ons are priced in koruna and euro only; any other plan currency shows them in euro. */
 export const addonCurrencyFor = (currency: PricingCurrency): PlanCurrency => (currency === 'CZK' ? 'CZK' : 'EUR');
 
+/** The currency the page opens in: the locked one, else the country's own (chargeCurrencyFor). */
+export const initialCurrency = (caps: Pick<PricingCaps, 'home' | 'locked'>, flag?: string): PricingCurrency =>
+  caps.locked ?? chargeCurrencyFor(caps.home, flag);
+
 /**
- * Per-month price of a plan in any chargeable currency, euro from the
- * company's own list (PricingCaps.eurTier); Free is free everywhere.
+ * Per-month price of a plan in any chargeable currency on the company's
+ * list (PricingCaps.tier); Free is free everywhere. A tier without the
+ * currency falls back to the base list, as the backend's cardPlanPriceMinor.
  */
-export function planPrice(plan: Plan, currency: PricingCurrency, eurTier: EurPriceTier = 'base'): { monthly: number; yearly: number } {
+export function planPrice(plan: Plan, currency: PricingCurrency, tier: PriceTier = 'base'): { monthly: number; yearly: number } {
   if (plan.key === 'free') return { monthly: 0, yearly: 0 };
-  if (currency === 'EUR' && eurTier === 'high') return EUR_HIGH_TIER_PRICES[plan.key];
+  const tiered = tier === 'base' ? undefined : TIER_PRICES[tier][currency]?.[plan.key];
+  if (tiered) return tiered;
   if (currency === 'CZK' || currency === 'EUR') return plan.price[currency];
   return PROPOSED_PLAN_PRICES[plan.key][currency];
+}
+
+/**
+ * The "from" price of marketing copy ("od 4,99 €"): the cheapest paid plan
+ * billed yearly, per month, in the currency and on the list /pricing would
+ * open with for `caps`. Without a known country, the base euro price.
+ */
+export function fromPrice(caps: Pick<PricingCaps, 'home' | 'locked' | 'tier'> | null, flag?: string): { value: number; currency: PricingCurrency } {
+  if (!caps) return { value: startingPrice('EUR'), currency: 'EUR' };
+  const currency = initialCurrency(caps, flag);
+  const paid = PLANS.filter((p) => p.key !== 'free');
+  return { value: Math.min(...paid.map((p) => planPrice(p, currency, caps.tier).yearly)), currency };
 }
 
 /**

@@ -4,6 +4,7 @@ import { loadMessages } from '@/i18n/messages';
 import { routing } from '@/i18n/routing';
 import { getFeaturePage } from '@/lib/feature-pages';
 import { getMunicipalityBySlug } from '@/lib/municipalities';
+import { pricingMetaParams } from '@/lib/pricing-caps';
 import { getCalculator, getGuide, getReminder, getTemplate, GUIDES_HUB_LOCALES, isPublishedIn } from '@/lib/public-tools';
 import { PRIVATE_CARD } from '@/lib/site';
 
@@ -43,7 +44,7 @@ export async function resolveOgCard(locale: string, path: string[]): Promise<OgC
       case 'contact':
         return { title: t('contact.title'), subtitle: t('contact.lead'), section: s.legal };
       case 'pricing':
-        return { title: t('pricing.title'), subtitle: t('pricing.metaDescription'), section: s.pricing };
+        return { title: t('pricing.title'), subtitle: t('pricing.metaDescription', pricingMetaParams(l)), section: s.pricing };
       case 'features':
         return { title: t('featurePages.indexTitle'), subtitle: t('featurePages.indexDescription'), section: s.features };
       case 'create-invoice':

@@ -4303,7 +4303,8 @@
       "transferTitle": "Virement bancaire – sans renouvellement automatique",
       "transferBody": "Une facture proforma avec QR code pour un mois ou un an d’avance, {percent} % plus cher. Nous vous envoyons un rappel avant la fin de la période.",
       "transferPrice": "Par virement {price} / mois ({total})",
-      "currency": "Devise"
+      "currency": "Devise",
+      "countryPrices": "Le prix et la devise dépendent du pays où votre entreprise est immatriculée."
     },
     "terms": {
       "renewYearly": "L’abonnement se renouvelle automatiquement chaque année au même prix jusqu’à sa résiliation.",
@@ -5126,7 +5127,7 @@
     "title": "Tarifs",
     "lead": "Commencez gratuitement, sans carte bancaire. Passez à une formule supérieure quand vous en avez besoin.",
     "seoTitle": "Tarifs du logiciel de facturation – commencez gratuitement",
-    "metaDescription": "Tarifs Billanta : Free avec 10 documents par mois, Start dès 4,99 €, Plus avec IA dès 9,99 € et Business pour les équipes. Sans carte bancaire, prix HT.",
+    "metaDescription": "Tarifs Billanta : Free avec 10 documents par mois, Start dès {start}, Plus avec IA dès {plus} et Business pour les équipes. Sans carte bancaire, prix HT.",
     "yearly": "Annuel",
     "monthly": "Mensuel",
     "yearlySave": "2 mois offerts",
@@ -8918,7 +8919,7 @@
       },
       "entry": {
         "label": "Formule la moins chère",
-        "billanta": "119 CZK/mois",
+        "billanta": "{price}/mois",
         "fakturoid": "151 CZK/mois",
         "idoklad": "187 CZK/mois",
         "superfaktura": "129 CZK/mois",

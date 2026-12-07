@@ -132,7 +132,7 @@ export const isRecurringAddonKey = (value: unknown): value is RecurringAddonKey 
 const perPlan = <T,>(pick: (plan: PlanKey) => T): [T, T, T, T] => [pick('free'), pick('start'), pick('plus'), pick('business')];
 
 /** "119 Kč", "4,99 €", "€0.20": whole amounts without decimals, the rest with two. */
-export function formatPlanPrice(value: number, currency: PlanCurrency, locale: string): string {
+export function formatPlanPrice(value: number, currency: PlanCurrency | (string & {}), locale: string): string {
   return new Intl.NumberFormat(locale, {
     style: 'currency',
     currency,

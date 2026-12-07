@@ -1,17 +1,19 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { beforeAll, describe, expect, it, vi } from "vitest";
-import { cardPeriodPriceMinor, eurPriceTierFor } from "./plan-currencies";
+import { cardPeriodPriceMinor, checkoutTerms, type PriceTier } from "./plan-currencies";
 
 // /pricing per country (apps/frontend/lib/pricing-country.ts and
 // pricing-caps.ts). apps/frontend has no test runner of its own, so the
 // rules are checked here, against the real country packs and messages.
-type Caps = { legacy: boolean; home: string; eurTier: string; paidOnSale: boolean; returnForm: string | null; xrechnung: boolean };
+type Caps = { legacy: boolean; home: string; tier: PriceTier; locked: string | null; paidOnSale: boolean; returnForm: string | null; xrechnung: boolean };
 type Country = {
   chargeCurrencyFor: (home: string, flag?: string) => string;
-  currencyOptions: (home: string, flag?: string) => string[];
+  currencyOptions: (home: string, flag?: string, locked?: string | null) => string[];
+  initialCurrency: (caps: Caps, flag?: string) => string;
+  fromPrice: (caps: Caps | null, flag?: string) => { value: number; currency: string };
   planLines: (plan: string, caps: Caps) => string[];
-  planPrice: (plan: { key: string; price: Record<string, { monthly: number; yearly: number }> }, currency: string, eurTier?: string) => { monthly: number; yearly: number };
+  planPrice: (plan: { key: string; price: Record<string, { monthly: number; yearly: number }> }, currency: string, tier?: PriceTier) => { monthly: number; yearly: number };
   compareRowApplies: (row: string, caps: Caps) => boolean;
   addonApplies: (key: string, caps: Caps) => boolean;
   standardsOf: (caps: Caps) => string[];
@@ -26,16 +28,39 @@ type Plans = {
 
 const LOCALES = ["cs", "sk", "en", "de", "pl", "uk", "hu", "ro", "fr", "es", "it", "nl", "pt"];
 const frontend = (path: string) => join(__dirname, "../../../frontend", path);
-const messages = (locale: string) => JSON.parse(readFileSync(frontend(`messages/${locale}.json`), "utf8")) as { pricing: Record<string, any> };
+const messages = (locale: string) =>
+  JSON.parse(readFileSync(frontend(`messages/${locale}.json`), "utf8")) as { pricing: Record<string, any>; comparePage: Record<string, any> };
+
+type Marketing = {
+  marketingFromPrice: (locale: string) => string;
+  pricingMetaParams: (locale: string) => { start: string; plus: string };
+  compareEntryPrice: (locale: string) => string;
+};
+
+/** Runs `fn` with the env vars set, then restores them. */
+function withEnv<T>(env: Record<string, string>, fn: () => T): T {
+  for (const [k, v] of Object.entries(env)) vi.stubEnv(k, v);
+  try {
+    return fn();
+  } finally {
+    vi.unstubAllEnvs();
+  }
+}
+const ALL = { PLAN_COUNTRY_TIERS: "1", PLAN_EUR_HIGH_TIER: "1", NEXT_PUBLIC_PLAN_EXTRA_CURRENCIES: "1" };
+// Intl puts a narrow no-break space in some locales; compare on plain spaces.
+const plain = (s: string) => s.replace(/[  ]/g, " ");
 
 describe("frontend /pricing per country", () => {
   let c: Country;
   let caps: (country: string) => Caps;
   let plans: Plans;
+  let m: Marketing;
   beforeAll(async () => {
     // Computed paths keep the frontend files out of the backend's tsc program.
     c = (await import(frontend("lib/pricing-country.ts"))) as Country;
-    caps = ((await import(frontend("lib/pricing-caps.ts"))) as { pricingCaps: typeof caps }).pricingCaps;
+    const capsModule = (await import(frontend("lib/pricing-caps.ts"))) as Marketing & { pricingCaps: typeof caps };
+    caps = capsModule.pricingCaps;
+    m = capsModule;
     plans = (await import(frontend("lib/plans.ts"))) as Plans;
   }, 60_000);
 
@@ -64,38 +89,99 @@ describe("frontend /pricing per country", () => {
     expect(c.planPrice(free, "AUD")).toEqual({ monthly: 0, yearly: 0 });
   });
 
-  it("prices the richer euro countries from the higher euro list, only with PLAN_EUR_HIGH_TIER=1, as the backend bills them", () => {
-    const plus = plans.PLANS.find((p) => p.key === "plus")!;
-    const free = plans.PLANS.find((p) => p.key === "free")!;
-    const eurPlus = (country: string) => {
-      const k = caps(country);
-      return c.planPrice(plus, c.chargeCurrencyFor(k.home, "1"), k.eurTier);
-    };
-    vi.stubEnv("PLAN_EUR_HIGH_TIER", "1");
-    try {
-      expect(eurPlus("DE")).toEqual({ monthly: 13.99, yearly: 11.49 });
-      for (const country of ["AT", "NL", "BE", "LU", "IE", "FI", "FR"]) expect(caps(country).eurTier, country).toBe("high");
-      expect(eurPlus("SK")).toEqual({ monthly: 11.99, yearly: 9.99 });
-      expect(eurPlus("IT")).toEqual({ monthly: 11.99, yearly: 9.99 });
-      for (const country of ["SK", "IT", "ES", "PT", "GR", "EE", "LV", "LT", "CY", "MT", "SI", "HR", "CZ", "GB"]) expect(caps(country).eurTier, country).toBe("base");
-      // The tier is a euro thing: Free stays free, koruna and pounds ignore it.
-      expect(c.planPrice(free, "EUR", "high")).toEqual({ monthly: 0, yearly: 0 });
-      expect(c.planPrice(plus, "CZK", "high")).toEqual(plus.price.CZK);
-      expect(c.planPrice(plus, "GBP", "high")).toEqual({ monthly: 14.99, yearly: 12.49 });
-      // The same number the backend charges at checkout.
-      for (const plan of ["start", "plus", "business"] as const) {
-        const p = c.planPrice(plans.PLANS.find((x) => x.key === plan)!, "EUR", caps("DE").eurTier);
-        expect(Math.round(p.monthly * 100), plan).toBe(cardPeriodPriceMinor(plan, "EUR", "month", eurPriceTierFor("DE", { PLAN_EUR_HIGH_TIER: "1" })));
-        expect(Math.round(p.yearly * 100 * 12), plan).toBe(cardPeriodPriceMinor(plan, "EUR", "year", eurPriceTierFor("DE", { PLAN_EUR_HIGH_TIER: "1" })));
+  it("keeps every EU/EEA country on the base list with a free choice, whatever the flags", () => {
+    withEnv(ALL, () => {
+      for (const country of ["DE", "AT", "NL", "FR", "SK", "CZ", "IT", "PL", "NO", "IS", "LI"]) {
+        expect(caps(country).tier, country).toBe("base");
+        expect(caps(country).locked, country).toBeNull();
       }
-    } finally {
-      vi.unstubAllEnvs();
-    }
-    vi.stubEnv("PLAN_EUR_HIGH_TIER", "");
-    try {
-      expect(eurPlus("DE")).toEqual({ monthly: 11.99, yearly: 9.99 });
-    } finally {
-      vi.unstubAllEnvs();
+      const plus = plans.PLANS.find((p) => p.key === "plus")!;
+      expect(c.planPrice(plus, c.initialCurrency(caps("DE")), caps("DE").tier)).toEqual({ monthly: 11.99, yearly: 9.99 });
+      expect(c.currencyOptions(caps("PL").home, "1", caps("PL").locked)).toEqual(["EUR", "PLN"]);
+    });
+  });
+
+  it("prices and locks a country outside the EU/EEA from its tier, only with PLAN_COUNTRY_TIERS=1, as the backend bills it", () => {
+    const plus = plans.PLANS.find((p) => p.key === "plus")!;
+    const shown = (country: string) => {
+      const k = caps(country);
+      return { currency: c.initialCurrency(k, "1"), options: c.currencyOptions(k.home, "1", k.locked), price: c.planPrice(plus, c.initialCurrency(k, "1"), k.tier) };
+    };
+    withEnv(ALL, () => {
+      expect(shown("US")).toEqual({ currency: "USD", options: ["USD"], price: { monthly: 21.99, yearly: 17.99 } });
+      expect(shown("CH")).toEqual({ currency: "CHF", options: ["CHF"], price: { monthly: 22.9, yearly: 18.9 } });
+      expect(shown("GB")).toEqual({ currency: "GBP", options: ["GBP"], price: { monthly: 14.99, yearly: 12.49 } });
+      expect(shown("JP")).toEqual({ currency: "EUR", options: ["EUR"], price: { monthly: 11.99, yearly: 9.99 } });
+      expect(shown("TH")).toEqual({ currency: "EUR", options: ["EUR"], price: { monthly: 6.99, yearly: 5.99 } });
+      // The same number checkout charges, country by country.
+      for (const country of ["US", "CH", "GB", "JP", "TH", "CA", "AU", "SG", "HK", "NZ", "DE", "SK", "CZ"]) {
+        const k = caps(country);
+        const terms = checkoutTerms(country, { PLAN_COUNTRY_TIERS: "1", PLAN_EUR_HIGH_TIER: "1", PLAN_EXTRA_CURRENCIES: "1" });
+        expect(k.tier, country).toBe(terms.tier);
+        const currency = c.initialCurrency(k, "1");
+        expect(currency, country).toBe(terms.defaultCurrency);
+        for (const plan of ["start", "plus", "business"] as const) {
+          const p = c.planPrice(plans.PLANS.find((x) => x.key === plan)!, currency, k.tier);
+          expect(Math.round(p.monthly * 100), `${country} ${plan}`).toBe(cardPeriodPriceMinor(plan, terms.defaultCurrency, "month", terms.tier));
+          expect(Math.round(p.yearly * 100 * 12), `${country} ${plan}`).toBe(cardPeriodPriceMinor(plan, terms.defaultCurrency, "year", terms.tier));
+        }
+      }
+    });
+    withEnv({ PLAN_EUR_HIGH_TIER: "1", NEXT_PUBLIC_PLAN_EXTRA_CURRENCIES: "1" }, () => {
+      expect(caps("US")).toMatchObject({ tier: "base", locked: null });
+      expect(shown("US")).toEqual({ currency: "USD", options: ["EUR", "USD"], price: { monthly: 17.99, yearly: 14.99 } });
+    });
+  });
+
+  it("starts the 'from' price at the cheapest yearly plan on the country's list, base euro when the country is unknown", () => {
+    withEnv(ALL, () => {
+      expect(c.fromPrice(null)).toEqual({ value: 4.99, currency: "EUR" });
+      expect(c.fromPrice(caps("CZ"))).toEqual({ value: 119, currency: "CZK" });
+      expect(c.fromPrice(caps("DE"))).toEqual({ value: 4.99, currency: "EUR" });
+      expect(c.fromPrice(caps("US"))).toEqual({ value: 9.99, currency: "USD" });
+      expect(c.fromPrice(caps("TH"))).toEqual({ value: 2.99, currency: "EUR" });
+    });
+    // No pack open: German and English pages fall back to CZ, so the copy quotes the base euro price.
+    withEnv({ ...ALL, EXTRA_COUNTRIES: "" }, () => {
+      expect(plain(m.marketingFromPrice("de"))).toBe("4,99 €");
+      expect(plain(m.marketingFromPrice("en"))).toBe("€4.99");
+      expect(plain(m.marketingFromPrice("cs"))).toBe("119 Kč");
+      expect(plain(m.marketingFromPrice("sk"))).toBe("4,99 €");
+    });
+    withEnv({ ...ALL, EXTRA_COUNTRIES: "US,DE" }, () => {
+      expect(plain(m.marketingFromPrice("en"))).toBe("$9.99");
+      expect(plain(m.marketingFromPrice("de"))).toBe("4,99 €");
+      expect(plain(m.pricingMetaParams("en").start)).toBe("$9.99");
+      expect(plain(m.pricingMetaParams("en").plus)).toBe("$17.99");
+    });
+    withEnv({ PLAN_COUNTRY_TIERS: "", NEXT_PUBLIC_PLAN_EXTRA_CURRENCIES: "1", EXTRA_COUNTRIES: "US" }, () => {
+      expect(plain(m.marketingFromPrice("en"))).toBe("$7.99");
+    });
+  });
+
+  // The comparison prose (comparePage.brands.*) quotes Billanta's Czech and Slovak prices in words. CZ and
+  // SK are in the EU, so no flag may move them; if this fails, that prose is wrong too.
+  it("keeps the comparison entry price on the base list the prose quotes", () => {
+    withEnv(ALL, () => {
+      for (const locale of LOCALES) {
+        const expected = locale === "sk" ? c.fromPrice(caps("SK")) : c.fromPrice(caps("CZ"));
+        expect(expected, locale).toEqual(locale === "sk" ? { value: 4.99, currency: "EUR" } : { value: 119, currency: "CZK" });
+      }
+      expect(plain(m.compareEntryPrice("cs"))).toBe("119 Kč");
+      expect(plain(m.compareEntryPrice("sk"))).toBe("4,99 €");
+    });
+    const cs = JSON.stringify(messages("cs").comparePage);
+    expect(cs).toContain("Billanta Start 119 Kč");
+    expect(cs).toContain("Billanta Start 4,99 €");
+  });
+
+  it("has the price placeholders the pages fill in, in all locales", () => {
+    for (const locale of LOCALES) {
+      const msg = messages(locale);
+      expect(msg.pricing.metaDescription, locale).toContain("{start}");
+      expect(msg.pricing.metaDescription, locale).toContain("{plus}");
+      expect(msg.comparePage.rows.entry.billanta, locale).toContain("{price}");
+      expect(msg.pricing.metaDescription, locale).not.toMatch(/€|Kč|\$/);
     }
   });
 

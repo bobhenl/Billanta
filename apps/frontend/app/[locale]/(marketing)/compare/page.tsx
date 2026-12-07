@@ -6,6 +6,7 @@ import { ChipRow, chipClass } from '@/components/chip-row';
 import { Link } from '@/i18n/navigation';
 import { brandsFor, comparedAtLabel, rowsFor } from '@/lib/competitors';
 import { breadcrumbLd, jsonLd, publicPageMetadata, webPageLd } from '@/lib/seo';
+import { compareEntryPrice } from '@/lib/pricing-caps';
 import { SITE_NAME } from '@/lib/site';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -25,6 +26,8 @@ export default async function ComparePage({ params }: { params: Promise<{ locale
   setRequestLocale(locale);
   const t = await getTranslations('comparePage');
   const comparedAt = comparedAtLabel(locale);
+  // The Billanta entry price comes from the price list (lib/pricing-caps.ts), never typed into the messages.
+  const entryPrice = compareEntryPrice(locale);
   const reasons = t.raw('reasons') as { title: string; body: string }[];
   const BRANDS = brandsFor(locale);
   const COMPARED_BRANDS = BRANDS.filter((b) => b.key !== 'billanta');
@@ -70,7 +73,7 @@ export default async function ComparePage({ params }: { params: Promise<{ locale
                     <dt className={b.key === 'billanta' ? 'font-bold text-primary' : 'text-muted-foreground'}>{b.name}</dt>
                     <dd className={`flex items-center gap-1 text-right ${good ? 'font-medium' : 'text-muted-foreground'}`}>
                       {good && <Check className="h-3.5 w-3.5 shrink-0 text-success" aria-hidden="true" />}
-                      {t(`rows.${row.key}.${b.key}`)}
+                      {t(`rows.${row.key}.${b.key}`, { price: entryPrice })}
                     </dd>
                   </div>
                 );
@@ -111,7 +114,7 @@ export default async function ComparePage({ params }: { params: Promise<{ locale
                     <td key={b.key} className={`px-3 py-2.5 ${b.key === 'billanta' ? 'bg-primary/5' : ''} ${good ? '' : 'text-muted-foreground'}`}>
                       <span className="flex gap-1.5">
                         {good && <Check className="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden="true" />}
-                        <span className={good ? 'font-medium text-foreground' : ''}>{t(`rows.${row.key}.${b.key}`)}</span>
+                        <span className={good ? 'font-medium text-foreground' : ''}>{t(`rows.${row.key}.${b.key}`, { price: entryPrice })}</span>
                       </span>
                     </td>
                   );

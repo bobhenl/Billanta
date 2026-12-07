@@ -12,6 +12,10 @@ import { comparedBrandsFor } from '@/lib/competitors';
 import { lessonContent, lessonPublishedIn, SCHOOL_LESSONS } from '@/lib/school-lessons';
 import { SITE_NAME } from '@/lib/site';
 import { switchBrandsFor } from '@/lib/switch';
+import { pricingMetaParams } from '@/lib/pricing-caps';
+
+/** The page fills `{start}` and `{plus}` from the price list; the index has to as well. */
+const fillPrices = (text: string, params: Record<string, string>) => text.replace(/\{(\w+)\}/g, (all, key: string) => params[key] ?? all);
 
 type Messages = typeof cs;
 
@@ -78,7 +82,7 @@ async function buildIndex(locale: string): Promise<Entry[]> {
   const entries: Entry[] = [
     entry('page', '/', m.marketing.seo.title, m.marketing.seo.description),
     entry('page', '/create-invoice', m.guestInvoice.seoTitle, m.guestInvoice.seoDescription),
-    entry('page', '/pricing', m.pricing.seoTitle, m.pricing.metaDescription, m.pricing.lead),
+    entry('page', '/pricing', m.pricing.seoTitle, fillPrices(m.pricing.metaDescription, pricingMetaParams(locale)), m.pricing.lead),
     entry('page', '/features', m.featurePages.indexHeading, m.featurePages.indexDescription),
     entry('page', '/invoicing', m.municipalityPages.indexTitle, m.municipalityPages.indexLead),
     entry('page', '/about', m.about.title, m.about.lead, `${m.about.whatBody} ${m.about.whoBody}`),

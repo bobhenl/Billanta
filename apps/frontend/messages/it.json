@@ -4303,7 +4303,8 @@
       "transferTitle": "Bonifico bancario – senza rinnovo automatico",
       "transferBody": "Una fattura proforma con codice QR per un mese o un anno in anticipo, con un sovrapprezzo del {percent} %. Prima della fine del periodo Le inviamo un promemoria.",
       "transferPrice": "Con bonifico {price} / mese ({total})",
-      "currency": "Valuta"
+      "currency": "Valuta",
+      "countryPrices": "Prezzo e valuta dipendono dal paese in cui è registrata la tua azienda."
     },
     "terms": {
       "renewYearly": "L'abbonamento si rinnova automaticamente ogni anno allo stesso prezzo finché non lo disdice.",
@@ -5126,7 +5127,7 @@
     "title": "Prezzi",
     "lead": "Inizi gratis, senza carta. Passi a un piano superiore quando ne ha bisogno.",
     "seoTitle": "Prezzi del software di fatturazione – inizia gratis",
-    "metaDescription": "Prezzi di Billanta: Free con 10 documenti al mese, Start da 4,99 €, Plus con AI da 9,99 € e Business per i team. Nessuna carta richiesta, prezzi IVA esclusa.",
+    "metaDescription": "Prezzi di Billanta: Free con 10 documenti al mese, Start da {start}, Plus con AI da {plus} e Business per i team. Nessuna carta richiesta, prezzi IVA esclusa.",
     "yearly": "Annuale",
     "monthly": "Mensile",
     "yearlySave": "2 mesi gratis",
@@ -8918,7 +8919,7 @@
       },
       "entry": {
         "label": "Piano più economico",
-        "billanta": "119 CZK/mese",
+        "billanta": "{price}/mese",
         "fakturoid": "151 CZK/mese",
         "idoklad": "187 CZK/mese",
         "superfaktura": "129 CZK/mese",

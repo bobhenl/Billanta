@@ -18,7 +18,7 @@ import { routing } from '@/i18n/routing';
 import { MarketingHeroSlides } from '@/components/marketing-hero-slides';
 import { FaqAccordion } from '@/components/segment-page';
 import { TEASER_ROW_KEYS, brandsFor, comparedAtLabel, rowsFor } from '@/lib/competitors';
-import { defaultCurrency, formatPlanPrice, startingPrice } from '@/lib/plans';
+import { compareEntryPrice, marketingFromPrice } from '@/lib/pricing-caps';
 import { jsonLd, organizationLd, publicPageMetadata } from '@/lib/seo';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 
@@ -49,6 +49,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   // homepage title already leads with it.
   return publicPageMetadata({ locale, path: '/', title: { absolute: t('seo.title') }, description: t('seo.description') });
 }
+
+// The "from" price follows the countries and price tiers switched on at run time (EXTRA_COUNTRIES,
+// PLAN_COUNTRY_TIERS), like /pricing.
+export const revalidate = 3600;
 
 type Icon = ComponentType<{ className?: string }>;
 type FeatureKey =
@@ -100,9 +104,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const tCompare = await getTranslations('comparePage');
   const tDemo = await getTranslations('demo');
   const BRANDS = brandsFor(locale).slice(0, 4);
-  // The "how much" answer quotes the price list, so a price change can't leave it stale.
-  const currency = defaultCurrency(locale);
-  const faqParams = { price: formatPlanPrice(startingPrice(currency), currency, locale) };
+  // The "how much" answer quotes the price list, so a price change can't leave it stale: the price
+  // /pricing opens with for this locale's country, the base euro price when the locale names none.
+  // FAQPage below takes the same params, so the markup quotes what the accordion shows.
+  const faqParams = { price: marketingFromPrice(locale) };
+  // The comparison teaser's Billanta entry price, as on /compare.
+  const entryPrice = compareEntryPrice(locale);
   const TEASER_ROWS = rowsFor(locale).filter((r) => (TEASER_ROW_KEYS as readonly string[]).includes(r.key));
 
   const structuredData = [
@@ -222,7 +229,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                       <dt className={b.key === 'billanta' ? 'font-bold text-primary' : 'text-muted-foreground'}>{b.name}</dt>
                       <dd className={`flex items-center gap-1 text-right ${good.includes(b.key) ? 'font-medium' : 'text-muted-foreground'}`}>
                         {good.includes(b.key) && <Check className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />}
-                        {tCompare(`rows.${row}.${b.key}`)}
+                        {tCompare(`rows.${row}.${b.key}`, { price: entryPrice })}
                       </dd>
                     </div>
                   ))}
@@ -256,7 +263,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
                         className={`px-3 py-2.5 ${b.key === 'billanta' ? 'bg-primary/5' : ''} ${good.includes(b.key) ? 'font-medium' : 'text-muted-foreground'}`}
                       >
                         {good.includes(b.key) && <Check className="mr-1 inline h-4 w-4 align-[-3px] text-emerald-600 dark:text-emerald-400" aria-hidden="true" />}
-                        {tCompare(`rows.${row}.${b.key}`)}
+                        {tCompare(`rows.${row}.${b.key}`, { price: entryPrice })}
                       </td>
                     ))}
                   </tr>

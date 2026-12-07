@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { ArrowRight, CreditCard, Landmark } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { defaultCountryFor, DOCUMENT_LANGUAGES } from '@faktur/cz-compliance';
+import { DOCUMENT_LANGUAGES } from '@faktur/cz-compliance';
 import { FaqList, faqLd } from '@/components/segment-page';
 import { ShareQr } from '@/components/share-qr';
 import { Link } from '@/i18n/navigation';
@@ -19,9 +19,8 @@ import {
   RECURRING_ADDONS,
   type PlanKey
 } from '@/lib/plans';
-import { openPackCountries } from '@/lib/open-countries';
-import { pricingCaps } from '@/lib/pricing-caps';
-import { addonApplies, addonCurrencyFor, chargeCurrencyFor, planPrice } from '@/lib/pricing-country';
+import { pricingCaps, pricingCountries, pricingMetaParams } from '@/lib/pricing-caps';
+import { addonApplies, addonCurrencyFor, initialCurrency, planPrice } from '@/lib/pricing-country';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 import type { AddonItemCopy, AddonsCopy } from './pricing-addons';
 import { PricingPlans, type CompareCopy, type PlanCopy } from './pricing-plans';
@@ -41,7 +40,8 @@ export const revalidate = 3600;
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'pricing' });
-  return publicPageMetadata({ locale, path: '/pricing', title: t('seoTitle'), description: t('metaDescription') });
+  // The prices the page opens with, so the snippet never quotes another list.
+  return publicPageMetadata({ locale, path: '/pricing', title: t('seoTitle'), description: t('metaDescription', pricingMetaParams(locale)) });
 }
 
 export default async function PricingPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -50,12 +50,11 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
   const t = await getTranslations('pricing');
   const tDemo = await getTranslations('demo');
   const trial = trialDays();
-  const countries = ['CZ', 'SK', ...openPackCountries()];
-  const defaultCountry = defaultCountryFor(locale, countries);
+  const { countries, defaultCountry } = pricingCountries(locale);
   const caps = Object.fromEntries(countries.map((c) => [c, pricingCaps(c)]));
   const defaultCaps = caps[defaultCountry] ?? pricingCaps(defaultCountry);
-  // What the page shows first, so what its Offers say.
-  const currency = chargeCurrencyFor(defaultCaps.home);
+  // What the page shows first (PricingPlans opens with initialCurrency too), so what its Offers say.
+  const currency = initialCurrency(defaultCaps);
   const addonCurrency = addonCurrencyFor(currency);
 
   const copy: Record<string, PlanCopy> = Object.fromEntries(
@@ -154,7 +153,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
         ...PLANS.map((plan) => ({
           '@type': 'Offer',
           name: copy[plan.key]?.name ?? plan.key,
-          price: String(planPrice(plan, currency, defaultCaps.eurTier).yearly),
+          price: String(planPrice(plan, currency, defaultCaps.tier).yearly),
           priceCurrency: currency,
           url: `${SITE_URL}/${locale}/pricing`
         })),
