@@ -17776,5 +17776,13 @@
         "dueInDays": "Podaj od 0 do 365 dni albo zostaw puste."
       }
     }
+  },
+  "turnstile": {
+    "loadFailed": "Nie udało się wczytać zabezpieczenia przed botami. Wyłącz blokowanie treści dla tej strony lub spróbuj innej sieci.",
+    "missing": "Weryfikacja, że nie jesteś botem, nie została wykonana. Może ją blokować rozszerzenie przeglądarki – wyłącz je dla tej strony i spróbuj ponownie.",
+    "expired": "Weryfikacja wygasła. Wyślij formularz ponownie.",
+    "failed": "Weryfikacja, że nie jesteś botem, nie powiodła się. Spróbuj ponownie.",
+    "pending": "Trwa jeszcze weryfikacja, że nie jesteś botem. Poczekaj chwilę i wyślij ponownie.",
+    "required": "Po kilku nieudanych próbach potwierdź, że nie jesteś botem, i zaloguj się ponownie."
   }
 }

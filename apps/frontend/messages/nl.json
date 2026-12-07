@@ -17826,5 +17826,13 @@
         "dueInDays": "Vul 0 tot 365 dagen in, of laat het leeg."
       }
     }
+  },
+  "turnstile": {
+    "loadFailed": "De botcontrole kon niet laden. Zet contentblokkering uit voor deze pagina of probeer een ander netwerk.",
+    "missing": "De controle dat je geen bot bent, is niet uitgevoerd. Misschien blokkeert een browserextensie die – zet die uit voor deze pagina en probeer het opnieuw.",
+    "expired": "De controle is verlopen. Verstuur het formulier opnieuw.",
+    "failed": "De controle dat je geen bot bent, is mislukt. Probeer het opnieuw.",
+    "pending": "De controle dat je geen bot bent, loopt nog. Wacht even en verstuur opnieuw.",
+    "required": "Na enkele mislukte pogingen: bevestig dat je geen bot bent en log opnieuw in."
   }
 }

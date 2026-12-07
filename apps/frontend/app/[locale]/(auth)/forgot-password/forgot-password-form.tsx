@@ -3,6 +3,7 @@
 import { type FormEvent, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
+import { useTurnstile } from '@/components/turnstile';
 import { buttonClass, inputClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
 
@@ -27,17 +28,35 @@ export function ForgotPasswordForm() {
   const [email, setEmail] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const captcha = useTurnstile('forgot_password');
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setError(null);
+    if (!captcha.ready) {
+      setError(captcha.message('pending'));
+      return;
+    }
     setSubmitting(true);
 
     try {
-      await fetch('/api/auth/forgot-password', {
+      const res = await fetch('/api/auth/forgot-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, locale })
+        body: JSON.stringify({ email, locale, turnstileToken: captcha.token })
       });
+      // The only answer that is not the generic one: the bot check failed,
+      // which says nothing about the address.
+      if (res.status === 403) {
+        const body = (await res.json().catch(() => null)) as { error?: string; reason?: string } | null;
+        if (body?.error === 'captcha_failed') {
+          captcha.reset();
+          setError(captcha.message(body.reason));
+          setSubmitting(false);
+          return;
+        }
+      }
     } catch {
       // Deliberately ignored: the confirmation message is shown regardless
       // of network-level failure too, per this endpoint's anti-enumeration
@@ -87,6 +106,13 @@ export function ForgotPasswordForm() {
             className={`min-h-10 ${inputClass}`}
           />
         </div>
+
+        {captcha.widget}
+        {error && (
+          <p role="alert" className="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm">
+            {error}
+          </p>
+        )}
 
         <button
           type="submit"

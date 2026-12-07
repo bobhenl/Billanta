@@ -17776,5 +17776,13 @@
         "dueInDays": "Indiquez entre 0 et 365 jours, ou laissez vide."
       }
     }
+  },
+  "turnstile": {
+    "loadFailed": "La protection anti-robots n’a pas pu se charger. Désactivez le blocage de contenu pour cette page ou essayez un autre réseau.",
+    "missing": "La vérification que vous n’êtes pas un robot n’a pas eu lieu. Une extension du navigateur la bloque peut-être – désactivez-la pour cette page et réessayez.",
+    "expired": "La vérification a expiré. Envoyez à nouveau le formulaire.",
+    "failed": "La vérification que vous n’êtes pas un robot a échoué. Veuillez réessayer.",
+    "pending": "La vérification que vous n’êtes pas un robot est encore en cours. Patientez un instant et renvoyez.",
+    "required": "Après plusieurs tentatives échouées, confirmez que vous n’êtes pas un robot et reconnectez-vous."
   }
 }

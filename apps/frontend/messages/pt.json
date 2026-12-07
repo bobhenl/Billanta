@@ -17776,5 +17776,13 @@
         "dueInDays": "Indique entre 0 e 365 dias, ou deixe vazio."
       }
     }
+  },
+  "turnstile": {
+    "loadFailed": "Não foi possível carregar a proteção contra bots. Desative o bloqueio de conteúdo para esta página ou tente outra rede.",
+    "missing": "A verificação de que não é um bot não foi executada. Talvez uma extensão do navegador a esteja a bloquear – desative-a para esta página e tente novamente.",
+    "expired": "A verificação expirou. Envie o formulário novamente.",
+    "failed": "A verificação de que não é um bot falhou. Tente novamente.",
+    "pending": "A verificação de que não é um bot ainda está em curso. Aguarde um momento e envie novamente.",
+    "required": "Após várias tentativas falhadas, confirme que não é um bot e inicie sessão novamente."
   }
 }

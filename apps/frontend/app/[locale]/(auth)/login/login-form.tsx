@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils';
 import { OAuthButton } from '@/components/oauth-button';
 import { PROVIDER_NAMES, type OAuthProviderId } from '@/lib/oauth-providers';
 import { PasswordInput } from '@/components/password-input';
+import { useTurnstile } from '@/components/turnstile';
 
 /**
  * Login form – email/password via NextAuth's Credentials provider, plus a
@@ -31,16 +32,30 @@ export function LoginForm({ providers, next }: { providers: OAuthProviderId[]; n
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // The server asks for a bot check only after a few failed attempts (auth.ts).
+  const [needsCaptcha, setNeedsCaptcha] = useState(false);
+  const captcha = useTurnstile('login', needsCaptcha);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!captcha.ready) {
+      setError(captcha.message('pending'));
+      return;
+    }
     setSubmitting(true);
     setError(null);
 
-    const result = await signIn('credentials', { email, password, redirect: false });
+    const result = await signIn('credentials', { email, password, redirect: false, ...(captcha.token ? { turnstileToken: captcha.token } : {}) });
 
     if (result?.error) {
-      setError(t('error'));
+      // A token counts once, whatever the answer was.
+      if (captcha.enabled) captcha.reset();
+      if (result.code === 'captcha_required') {
+        setError(needsCaptcha ? captcha.message('failed') : captcha.message('required'));
+        setNeedsCaptcha(true);
+      } else {
+        setError(t('error'));
+      }
       setSubmitting(false);
       return;
     }
@@ -94,6 +109,8 @@ export function LoginForm({ providers, next }: { providers: OAuthProviderId[]; n
             {t('forgotPasswordLink')}
           </Link>
         </div>
+
+        {captcha.widget}
 
         {error && (
           <p role="alert" className="rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm">

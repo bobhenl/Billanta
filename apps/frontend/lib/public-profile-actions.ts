@@ -2,7 +2,7 @@
 
 import { headers } from 'next/headers';
 import QRCode from 'qrcode';
-import { generateSpaydString } from '@faktur/cz-compliance';
+import { generateSpaydString, TURNSTILE_TOKEN_HEADER } from '@faktur/cz-compliance';
 import type { BuyerFieldsValue } from '@/components/buyer-fields';
 
 /**
@@ -20,6 +20,7 @@ export interface ProfileOrderInput {
   buyer: BuyerFieldsValue;
   note: string;
   website: string;
+  turnstileToken?: string | null;
 }
 
 export interface OrderPayment {
@@ -32,21 +33,28 @@ export interface OrderPayment {
   recipient: string;
 }
 
-type Failure = 'invalid' | 'closed' | 'limit' | 'daily_cap' | 'unknown_service' | 'custom_items_disabled' | 'empty_order' | 'failed';
+type Failure = 'invalid' | 'closed' | 'limit' | 'daily_cap' | 'unknown_service' | 'custom_items_disabled' | 'empty_order' | 'captcha' | 'failed';
+type FailureResult = { ok: false; error: Failure; fields?: Record<string, string>; captchaReason?: string };
 
-export type ProfileOrderResult = { ok: true; payment: OrderPayment | null; qrSvg: string | null } | { ok: false; error: Failure; fields?: Record<string, string> };
-export type ProfileMessageResult = { ok: true } | { ok: false; error: Failure; fields?: Record<string, string> };
+export type ProfileOrderResult = { ok: true; payment: OrderPayment | null; qrSvg: string | null } | FailureResult;
+export type ProfileMessageResult = { ok: true } | FailureResult;
 
-async function visitorHeaders(): Promise<Record<string, string>> {
+async function visitorHeaders(turnstileToken?: string | null): Promise<Record<string, string>> {
   const h = await headers();
   // Same rule as lib/client-ip.ts: only the last X-Forwarded-For entry comes from our own proxy.
   const ip = h.get('x-forwarded-for')?.split(',').map((p) => p.trim()).filter(Boolean).pop() ?? h.get('x-real-ip') ?? '';
-  return { 'Content-Type': 'application/json', ...(ip ? { 'x-guest-ip': ip } : {}) };
+  return {
+    'Content-Type': 'application/json',
+    ...(ip ? { 'x-guest-ip': ip } : {}),
+    // The backend checks it (TurnstileGuard); a no-op until TURNSTILE_SECRET_KEY is set.
+    ...(turnstileToken ? { [TURNSTILE_TOKEN_HEADER]: turnstileToken.slice(0, 2048) } : {})
+  };
 }
 
 /** Maps the backend's error answer to a code the form translates, with per-field codes for a 400. */
-async function failure(res: Response, fieldOf: (path: string) => string | null): Promise<{ ok: false; error: Failure; fields?: Record<string, string> }> {
-  const data = (await res.json().catch(() => null)) as { error?: string; issues?: { path: string; message: string }[] } | null;
+async function failure(res: Response, fieldOf: (path: string) => string | null): Promise<FailureResult> {
+  const data = (await res.json().catch(() => null)) as { error?: string; reason?: string; issues?: { path: string; message: string }[] } | null;
+  if (res.status === 403 && data?.error === 'captcha_failed') return { ok: false, error: 'captcha', captchaReason: data.reason };
   if (res.status === 400) {
     if (data?.error === 'unknown_service' || data?.error === 'custom_items_disabled' || data?.error === 'empty_order') return { ok: false, error: data.error };
     const fields: Record<string, string> = {};
@@ -84,7 +92,7 @@ export async function submitProfileOrder(slug: string, input: ProfileOrderInput)
   try {
     const res = await fetch(`${BACKEND_URL}/api/v1/public/profiles/${encodeURIComponent(slug)}/orders`, {
       method: 'POST',
-      headers: await visitorHeaders(),
+      headers: await visitorHeaders(input.turnstileToken),
       body: JSON.stringify({
         serviceId: input.serviceId || null,
         quantity: input.quantity,
@@ -118,12 +126,12 @@ export async function submitProfileOrder(slug: string, input: ProfileOrderInput)
   }
 }
 
-export async function sendProfileMessage(slug: string, input: { name: string; email: string; message: string; serviceId: string | null; website: string }): Promise<ProfileMessageResult> {
+export async function sendProfileMessage(slug: string, input: { name: string; email: string; message: string; serviceId: string | null; website: string; turnstileToken?: string | null }): Promise<ProfileMessageResult> {
   if (!SLUG.test(slug)) return { ok: false, error: 'closed' };
   try {
     const res = await fetch(`${BACKEND_URL}/api/v1/public/profiles/${encodeURIComponent(slug)}/messages`, {
       method: 'POST',
-      headers: await visitorHeaders(),
+      headers: await visitorHeaders(input.turnstileToken),
       body: JSON.stringify({
         name: input.name,
         email: input.email,

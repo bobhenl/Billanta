@@ -17776,5 +17776,13 @@
         "dueInDays": "Indica da 0 a 365 giorni, oppure lascia vuoto."
       }
     }
+  },
+  "turnstile": {
+    "loadFailed": "Non è stato possibile caricare la protezione anti-bot. Disattiva il blocco dei contenuti per questa pagina o prova un’altra rete.",
+    "missing": "Il controllo che non sei un bot non è stato eseguito. Forse lo blocca un’estensione del browser – disattivala per questa pagina e riprova.",
+    "expired": "Il controllo è scaduto. Invia di nuovo il modulo.",
+    "failed": "Il controllo che non sei un bot non è riuscito. Riprova.",
+    "pending": "Il controllo che non sei un bot è ancora in corso. Attendi un attimo e invia di nuovo.",
+    "required": "Dopo diversi tentativi falliti, conferma di non essere un bot e accedi di nuovo."
   }
 }

@@ -18654,5 +18654,13 @@
         "dueInDays": "Zadejte 0 až 365 dní, nebo nechte prázdné."
       }
     }
+  },
+  "turnstile": {
+    "loadFailed": "Ochrana proti robotům se nenačetla. Vypněte pro tuto stránku blokování obsahu, nebo zkuste jinou síť.",
+    "missing": "Ověření, že nejste robot, neproběhlo. Možná ho blokuje rozšíření prohlížeče – vypněte ho pro tuto stránku a zkuste to znovu.",
+    "expired": "Ověření vypršelo. Odešlete formulář znovu.",
+    "failed": "Ověření, že nejste robot, se nepovedlo. Zkuste to prosím znovu.",
+    "pending": "Ještě probíhá ověření, že nejste robot. Chvilku počkejte a odešlete znovu.",
+    "required": "Po několika neúspěšných pokusech potvrďte, že nejste robot, a přihlaste se znovu."
   }
 }
