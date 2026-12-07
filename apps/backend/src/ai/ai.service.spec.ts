@@ -198,6 +198,17 @@ describe("AiService", () => {
     expect(packContacts.lookupById).not.toHaveBeenCalled();
   });
 
+  it("reads a German company's receipt with the neutral prompt and a Czech one's with the original", async () => {
+    parseMock.mockResolvedValue({ stop_reason: "end_turn", parsed_output: { supplier: { ico: null, name: null } } });
+    const file = { buffer: Buffer.from("x"), mediaType: "image/png" as const };
+    await new AiService(contacts).readReceipt(fakeDb([[{ ...TENANT, country: "DE", defaultLocale: "de" }]]).db as never, "t1", file);
+    await new AiService(contacts).readReceipt(fakeDb([[{ ...TENANT, country: "CZ" }]]).db as never, "t1", file);
+    const [de, cz] = parseMock.mock.calls.map((call) => call[0]);
+    expect(de.system).toContain("registered in Germany");
+    expect(de.system).not.toMatch(/Czech|Slovak/);
+    expect(cz.system).toContain("Czech/Slovak invoicing app");
+  });
+
   it("uses the tenant's own decrypted key in own mode", async () => {
     const { encryptSecret } = await import("../backup-destinations/encryption.util");
     parseMock.mockResolvedValue({ stop_reason: "end_turn", parsed_output: { ...SUGGESTION, customer: { ico: null, name: null } } });

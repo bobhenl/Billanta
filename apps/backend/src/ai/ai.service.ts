@@ -30,6 +30,7 @@ import { assertPlainFile } from "../vault/sealed-files";
 import { aiCountryContext, type AiCountryContext } from "./ai-country-context";
 import { applyPackRules, packContextLine, packSuggestionSchema, packSystemPrompt } from "./ai-pack-prompt";
 import { lookupBuyer } from "./buyer-lookup";
+import { receiptSchema, receiptSystemPrompt, type ReceiptSuggestion } from "./ai-receipt-prompt";
 
 type TenantDb = PostgresJsDatabase<typeof schema>;
 type AiMode = (typeof schema.aiModeEnum.enumValues)[number];
@@ -92,41 +93,6 @@ Only extract what the text says or unambiguously implies. When a field is not gi
 Amounts: numbers only, no currency symbols; unit prices exclude VAT unless the text clearly says the amount includes VAT, in which case convert to the price without VAT.
 Default currency is CZK unless the text indicates another (e.g. "€", "eur").
 The person reviews every field before anything is saved, so leaving a field empty is always better than guessing.`;
-
-/**
- * What the model reads off a received invoice / receipt (photo or PDF). The
- * currency list is the company's: home currency plus the invoice currencies
- * (CZK/EUR/USD/GBP/PLN for a Czech company, as before; CHF first for a Swiss one).
- */
-const receiptSchema = (currencies: [string, ...string[]]) => z.object({
-  supplier: z.object({
-    name: z.string().nullable().describe("Supplier (seller) company or person name, else null"),
-    ico: z.string().nullable().describe("Supplier's 8-digit IČO if printed, else null"),
-    dic: z.string().nullable().describe("Supplier's DIČ / VAT ID if printed (e.g. CZ12345678), else null"),
-  }),
-  document_number: z.string().nullable().describe("The supplier's invoice / receipt number, else null"),
-  variable_symbol: z.string().nullable().describe("Variabilní symbol (digits only) if printed, else null"),
-  issue_date: z.string().nullable().describe("Issue date or DUZP as YYYY-MM-DD, else null"),
-  due_date: z.string().nullable().describe("Due date as YYYY-MM-DD if printed, else null"),
-  total_amount: z.number().nullable().describe("Total amount to pay INCLUDING VAT, else null"),
-  vat_rate: z
-    .number()
-    .nullable()
-    .describe("The main VAT percent (21, 12, 0); when several rates appear, the one covering most of the total; else null"),
-  currency: z.enum(currencies),
-  description: z.string().nullable().describe("A short Czech description of what was bought (max ~80 chars)"),
-  category: z
-    .enum(["material", "services", "software", "travel", "fuel", "office", "telecom", "rent", "marketing", "other"])
-    .nullable()
-    .describe("Best-fitting expense category, else null"),
-  already_paid: z.boolean().describe("True for a till receipt or a document marked as paid (\"uhrazeno\", card payment)"),
-});
-export type ReceiptSuggestion = z.infer<ReturnType<typeof receiptSchema>>;
-
-const RECEIPT_PROMPT = `You read a received invoice or receipt (Czech, Slovak or other) from a photo or PDF and extract fields for an expense record in a Czech/Slovak invoicing app.
-The SUPPLIER is the business that issued the document (dodavatel / prodávající), not the customer (odběratel).
-Only extract what is printed. When a field is missing or illegible, return null; never invent IDs, amounts or dates.
-Amounts: numbers only, no currency symbols. The person reviews every field before anything is saved.`;
 
 export const RECEIPT_MEDIA_TYPES = ["image/jpeg", "image/png", "image/webp", "image/gif", "application/pdf"] as const;
 export type ReceiptMediaType = (typeof RECEIPT_MEDIA_TYPES)[number];
@@ -324,6 +290,7 @@ export class AiService {
         ? ({ type: "document", source: { type: "base64", media_type: "application/pdf", data } } as const)
         : ({ type: "image", source: { type: "base64", media_type: file.mediaType, data } } as const);
     const today = new Date().toISOString().slice(0, 10);
+    const ctx = aiCountryContext(tenant, today);
 
     let parsed: ReceiptSuggestion | null;
     try {
@@ -332,8 +299,8 @@ export class AiService {
         max_tokens: 16000,
         betas: ["server-side-fallback-2026-07-01"],
         fallbacks: "default",
-        output_config: { effort: "low", format: betaZodOutputFormat(receiptSchema(aiCountryContext(tenant, today).currencies)) },
-        system: RECEIPT_PROMPT,
+        output_config: { effort: "low", format: betaZodOutputFormat(receiptSchema(ctx)) },
+        system: receiptSystemPrompt(ctx),
         messages: [
           {
             role: "user",
