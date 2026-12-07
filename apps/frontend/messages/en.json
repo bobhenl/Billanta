@@ -4307,7 +4307,8 @@
       "transferTitle": "Bank transfer – no automatic renewal",
       "transferBody": "A proforma with a QR code for a month or a year ahead, {percent} % more. We send a reminder before the period ends.",
       "transferPrice": "By transfer {price} / month ({total})",
-      "currency": "Currency"
+      "currency": "Currency",
+      "countryPrices": "The price and currency follow the country your company is registered in."
     },
     "terms": {
       "renewYearly": "The subscription renews automatically every year at the same price until you cancel it.",
@@ -5131,7 +5132,7 @@
     "title": "Pricing",
     "lead": "Start free, no card needed. Move up a plan when you need it.",
     "seoTitle": "Invoicing pricing – start free",
-    "metaDescription": "Billanta pricing: Free with 10 documents a month, Start from €4.99, Plus with AI from €9.99 and Business for teams. No card needed, prices excl. VAT.",
+    "metaDescription": "Billanta pricing: Free with 10 documents a month, Start from {start}, Plus with AI from {plus} and Business for teams. No card needed, prices excl. VAT.",
     "yearly": "Yearly",
     "monthly": "Monthly",
     "yearlySave": "2 months free",
@@ -8932,7 +8933,7 @@
       },
       "entry": {
         "label": "Cheapest plan",
-        "billanta": "CZK 119/mo",
+        "billanta": "{price}/mo",
         "fakturoid": "CZK 151/mo",
         "idoklad": "CZK 187/mo",
         "superfaktura": "CZK 129/mo",

@@ -4307,7 +4307,8 @@
       "transferTitle": "Transferência bancária – sem renovação automática",
       "transferBody": "Uma fatura proforma com código QR para um mês ou um ano de antecedência, mais {percent} %. Enviamos um lembrete antes de o período terminar.",
       "transferPrice": "Por transferência {price} / mês ({total})",
-      "currency": "Moeda"
+      "currency": "Moeda",
+      "countryPrices": "O preço e a moeda dependem do país onde a sua empresa está registada."
     },
     "terms": {
       "renewYearly": "A subscrição renova-se automaticamente todos os anos ao mesmo preço até a cancelar.",
@@ -5131,7 +5132,7 @@
     "title": "Preços",
     "lead": "Comece grátis, sem cartão. Mude de plano quando precisar.",
     "seoTitle": "Preços de faturação – comece grátis",
-    "metaDescription": "Preços da Billanta: Free com 10 documentos por mês, Start desde 4,99 €, Plus com IA desde 9,99 € e Business para equipas. Sem cartão, preços sem IVA.",
+    "metaDescription": "Preços da Billanta: Free com 10 documentos por mês, Start desde {start}, Plus com IA desde {plus} e Business para equipas. Sem cartão, preços sem IVA.",
     "yearly": "Anual",
     "monthly": "Mensal",
     "yearlySave": "2 meses grátis",
@@ -8932,7 +8933,7 @@
       },
       "entry": {
         "label": "Plano mais barato",
-        "billanta": "119 CZK/mês",
+        "billanta": "{price}/mês",
         "fakturoid": "151 CZK/mês",
         "idoklad": "187 CZK/mês",
         "superfaktura": "129 CZK/mês",

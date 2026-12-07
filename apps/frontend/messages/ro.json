@@ -4307,7 +4307,8 @@
       "transferTitle": "Transfer bancar – fără reînnoire automată",
       "transferBody": "O proformă cu cod QR pentru o lună sau un an în avans, cu {percent} % mai scump. Vă trimitem un reminder înainte de sfârșitul perioadei.",
       "transferPrice": "Prin transfer {price} / lună ({total})",
-      "currency": "Monedă"
+      "currency": "Monedă",
+      "countryPrices": "Prețul și moneda depind de țara în care este înregistrată firma."
     },
     "terms": {
       "renewYearly": "Abonamentul se reînnoiește automat în fiecare an la același preț, până când îl anulați.",
@@ -5131,7 +5132,7 @@
     "title": "Prețuri",
     "lead": "Începeți gratuit, fără card. Treceți la un plan superior când aveți nevoie.",
     "seoTitle": "Prețuri pentru facturare – începeți gratuit",
-    "metaDescription": "Prețuri Billanta: Free cu 10 documente pe lună, Start de la 4,99 €, Plus cu AI de la 9,99 € și Business pentru echipe. Fără card, prețuri fără TVA.",
+    "metaDescription": "Prețuri Billanta: Free cu 10 documente pe lună, Start de la {start}, Plus cu AI de la {plus} și Business pentru echipe. Fără card, prețuri fără TVA.",
     "yearly": "Anual",
     "monthly": "Lunar",
     "yearlySave": "2 luni gratuite",
@@ -8932,7 +8933,7 @@
       },
       "entry": {
         "label": "Cel mai ieftin plan",
-        "billanta": "119 CZK/lună",
+        "billanta": "{price}/lună",
         "fakturoid": "151 CZK/lună",
         "idoklad": "187 CZK/lună",
         "superfaktura": "129 CZK/lună",

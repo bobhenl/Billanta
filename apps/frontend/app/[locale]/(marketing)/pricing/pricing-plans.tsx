@@ -10,7 +10,7 @@ import { transferPrice, type Plan } from '@/lib/plans';
 import {
   addonApplies,
   addonCurrencyFor,
-  chargeCurrencyFor,
+  initialCurrency,
   compareRowApplies,
   currencyOptions,
   packTaxVariant,
@@ -114,13 +114,13 @@ export function PricingPlans({
   const [yearly, setYearly] = useState(true);
   const [country, setCountry] = useState(initialCountry);
   const c = caps[country] ?? caps[initialCountry]!;
-  const [currency, setCurrency] = useState<PricingCurrency>(() => chargeCurrencyFor(c.home));
+  const [currency, setCurrency] = useState<PricingCurrency>(() => initialCurrency(c));
 
   function pickCountry(next: string) {
     const nextCaps = caps[next];
     if (!nextCaps) return;
     setCountry(next);
-    setCurrency(chargeCurrencyFor(nextCaps.home));
+    setCurrency(initialCurrency(nextCaps));
   }
   // A country picked here or in the guest invoice form wins over the language's guess.
   useEffect(() => {
@@ -197,12 +197,12 @@ export function PricingPlans({
             { value: 'm', label: labels.monthly }
           ]}
         />
-        {currencyOptions(c.home).length > 1 && (
+        {currencyOptions(c.home, undefined, c.locked).length > 1 && (
           <Segmented
             label={labels.currency}
             value={currency}
             onChange={(v) => setCurrency(v as PricingCurrency)}
-            options={currencyOptions(c.home).map((code) => ({ value: code, label: symbol(code) }))}
+            options={currencyOptions(c.home, undefined, c.locked).map((code) => ({ value: code, label: symbol(code) }))}
           />
         )}
       </div>
@@ -211,7 +211,7 @@ export function PricingPlans({
         {plans.map((plan) => {
           const text = copy[plan.key];
           if (!text) return null;
-          const price = planPrice(plan, currency, c.eurTier);
+          const price = planPrice(plan, currency, c.tier);
           const shown = yearly ? price.yearly : price.monthly;
           const free = price.monthly === 0;
           return (

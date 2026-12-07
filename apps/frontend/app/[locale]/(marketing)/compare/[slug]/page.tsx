@@ -10,6 +10,7 @@ import { routing } from '@/i18n/routing';
 import { brandsFor, comparedAtLabel, comparedBrandsFor, comparedPages, getComparedBrand, rowsFor } from '@/lib/competitors';
 import { breadcrumbLd, jsonLd, publicPageMetadata, webPageLd } from '@/lib/seo';
 import { SITE_NAME } from '@/lib/site';
+import { compareEntryPrice } from '@/lib/pricing-caps';
 import { isSwitchBrand } from '@/lib/switch';
 
 /**
@@ -63,7 +64,9 @@ export default async function CompareBrandPage({ params }: { params: Promise<Par
   const billanta = brandsFor(locale)[0]!;
   const path = `/compare/${slug}`;
   const title = t(`${k}.title`);
-  const cell = (row: string, b: string) => t(`rows.${row}.${b}`);
+  // The Billanta entry price comes from the price list (lib/pricing-caps.ts), never typed into the messages.
+  const entryPrice = compareEntryPrice(locale);
+  const cell = (row: string, b: string) => t(`rows.${row}.${b}`, { price: entryPrice });
 
   return (
     <section className="container py-12 sm:py-16">

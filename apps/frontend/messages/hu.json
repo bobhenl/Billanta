@@ -4307,7 +4307,8 @@
       "transferTitle": "Banki átutalás – automatikus megújítás nélkül",
       "transferBody": "Díjbekérő QR-kóddal egy hónapra vagy egy évre előre, {percent} %-kal drágábban. Az időszak vége előtt emlékeztetőt küldünk.",
       "transferPrice": "Átutalással {price} / hó ({total})",
-      "currency": "Pénznem"
+      "currency": "Pénznem",
+      "countryPrices": "Az árat és a pénznemet a cég bejegyzésének országa határozza meg."
     },
     "terms": {
       "renewYearly": "Az előfizetés évente automatikusan, azonos áron megújul, amíg le nem mondja.",
@@ -5131,7 +5132,7 @@
     "title": "Árak",
     "lead": "Kezdje ingyen, bankkártya nélkül. Váltson nagyobb csomagra, amikor szüksége van rá.",
     "seoTitle": "Számlázó program árak – kezdje ingyen",
-    "metaDescription": "Billanta árak: Free havi 10 bizonylattal, Start 4,99 €-tól, Plus MI-vel 9,99 €-tól és Business csapatoknak. Bankkártya nem kell, az árak ÁFA nélkül értendők.",
+    "metaDescription": "Billanta árak: Free havi 10 bizonylattal, Start {start}-tól, Plus MI-vel {plus}-tól és Business csapatoknak. Bankkártya nem kell, az árak ÁFA nélkül értendők.",
     "yearly": "Éves",
     "monthly": "Havi",
     "yearlySave": "2 hónap ingyen",
@@ -8932,7 +8933,7 @@
       },
       "entry": {
         "label": "Legolcsóbb csomag",
-        "billanta": "119 CZK/hó",
+        "billanta": "{price}/hó",
         "fakturoid": "151 CZK/hó",
         "idoklad": "187 CZK/hó",
         "superfaktura": "129 CZK/hó",

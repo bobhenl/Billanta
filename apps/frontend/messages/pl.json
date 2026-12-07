@@ -4307,7 +4307,8 @@
       "transferTitle": "Przelew bankowy – bez automatycznego odnawiania",
       "transferBody": "Proforma z kodem QR na miesiąc lub rok z góry, o {percent} % drożej. Przed końcem okresu wyślemy przypomnienie.",
       "transferPrice": "Przelewem {price} / miesiąc ({total})",
-      "currency": "Waluta"
+      "currency": "Waluta",
+      "countryPrices": "Cena i waluta zależą od kraju, w którym firma jest zarejestrowana."
     },
     "terms": {
       "renewYearly": "Subskrypcja odnawia się automatycznie co rok w tej samej cenie, dopóki jej nie anulujesz.",
@@ -5131,7 +5132,7 @@
     "title": "Cennik",
     "lead": "Zacznij za darmo, bez karty. Przejdź na wyższy plan, gdy będzie potrzebny.",
     "seoTitle": "Cennik programu do faktur – zacznij za darmo",
-    "metaDescription": "Cennik Billanta: Free z 10 dokumentami miesięcznie, Start od 4,99 €, Plus z AI od 9,99 € i Business dla zespołów. Bez karty, ceny netto (bez VAT).",
+    "metaDescription": "Cennik Billanta: Free z 10 dokumentami miesięcznie, Start od {start}, Plus z AI od {plus} i Business dla zespołów. Bez karty, ceny netto (bez VAT).",
     "yearly": "Rocznie",
     "monthly": "Miesięcznie",
     "yearlySave": "2 miesiące gratis",
@@ -8932,7 +8933,7 @@
       },
       "entry": {
         "label": "Najtańszy plan",
-        "billanta": "119 CZK/mies.",
+        "billanta": "{price}/mies.",
         "fakturoid": "151 CZK/mies.",
         "idoklad": "187 CZK/mies.",
         "superfaktura": "129 CZK/mies.",

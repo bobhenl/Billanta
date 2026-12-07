@@ -18,17 +18,18 @@ import { checkoutNoticeParams, invoiceLang, recordBuyerCheck, syncStripeCustomer
 import { platformBillingEntity, proformaAmounts, proformaIdentifiers, proformaSpayd, type ProformaMonths } from "./bank-transfer";
 import { planSummary } from "./plan-access";
 import {
-  EUR_HIGH_TIER_COUNTRIES,
+  LEGACY_EUR_HIGH_TIER_COUNTRIES,
   cardCurrencyOf,
   cardPeriodPriceMinor,
   cardPlanPriceMinor,
   cardPricesMinor,
-  eurPriceTierFor,
+  checkoutTerms,
+  isEeaCountry,
   isExtraPlanCurrency,
   offeredCheckoutCurrency,
-  subscriptionEurTier,
+  subscriptionPriceTier,
   type CardCurrency,
-  type EurPriceTier,
+  type PriceTier,
 } from "./plan-currencies";
 import {
   BANK_TRANSFER_SURCHARGE_PERCENT,
@@ -107,6 +108,7 @@ export class SubscriptionService {
     const plan = planSummary(t, new Date());
     const live = plan.source === "subscription";
     const subPlan = t.subscriptionPlan;
+    const terms = checkoutTerms(t.country);
     return {
       plan,
       subscriptionInterval: t.subscriptionInterval,
@@ -120,21 +122,24 @@ export class SubscriptionService {
             // What the interval switch would charge per month: the list the subscription was sold at, not today's.
             planPrices:
               isPaidPlan(subPlan) && t.subscriptionCurrency
-                ? cardPlanPriceMinor(subPlan, t.subscriptionCurrency, await this.runningEurTier(t))
+                ? cardPlanPriceMinor(subPlan, t.subscriptionCurrency, await this.runningPriceTier(t))
                 : null,
           }
         : null,
       hasStripeCustomer: Boolean(t.stripeCustomerId),
       // Card subscription prices (the headline) and the dearer bank-transfer ones,
-      // on the euro list of the company's country.
-      prices: cardPricesMinor(process.env, eurPriceTierFor(t.country)),
+      // on the terms of the company's registered country.
+      prices: cardPricesMinor(terms),
+      priceTier: terms.tier,
+      defaultCurrency: terms.defaultCurrency,
+      currencyLocked: terms.locked,
       transferPrices: transferPricesMinor(),
       transferSurchargePercent: BANK_TRANSFER_SURCHARGE_PERCENT,
       card: { enabled: this.stripeConfigured },
       // "ok", "needs_vies" (checked at purchase) or what to fill in before buying.
       buyer: businessBuyerStatus(t),
       trialOffer: this.trialOffer(t, plan.source),
-      // Proformas are koruna only, which the higher euro list does not sell in.
+      // Proformas are koruna only, which a company locked to another currency does not buy in.
       bankTransfer: payee && offeredCheckoutCurrency("CZK", t.country)
         ? {
             enabled: true,
@@ -170,10 +175,11 @@ export class SubscriptionService {
   ): Promise<{ url: string }> {
     if (!this.stripeConfigured) throw new ServiceUnavailableException("billing_not_configured");
     const t = await this.tenant(db, tenantId);
-    // PLN, HUF and the rest stay unpriced until PLAN_EXTRA_CURRENCIES=1; the higher euro list buys in euro only.
+    // PLN, HUF and the rest stay unpriced until PLAN_EXTRA_CURRENCIES=1; outside the EU/EEA the
+    // country tiers sell in one currency.
     if (!offeredCheckoutCurrency(input.currency, t.country)) throw new BadRequestException("currency_not_offered");
-    // From the company's own country, never from the request.
-    const tier = input.currency === "EUR" ? eurPriceTierFor(t.country) : "base";
+    // From the company's registered country, never from the request or its IP.
+    const tier = checkoutTerms(t.country).tier;
     const current = planSummary(t, new Date());
     // A second subscription would bill twice; changes go through the portal.
     if (current.source === "subscription") throw new ConflictException("already_subscribed");
@@ -181,8 +187,15 @@ export class SubscriptionService {
     const customer = await this.billingCustomer(db, t, email, evidence, input.locale);
 
     const pmc = this.config.get<string>("STRIPE_PAYMENT_METHOD_CONFIGURATION");
-    // priceTier stays on the subscription, so an interval switch keeps the list it was sold at.
-    const metadata = { tenantId, plan: input.plan, interval: input.interval, ...(tier === "high" ? { priceTier: tier } : {}) };
+    // priceTier stays on the subscription, so an interval switch keeps the list it was sold at
+    // even if the table or the company's country changes later.
+    const metadata = {
+      tenantId,
+      plan: input.plan,
+      interval: input.interval,
+      priceTier: tier,
+      ...(t.country ? { priceCountry: t.country.toUpperCase() } : {}),
+    };
     const locale = input.locale === "cs" || input.locale === "sk" || input.locale === "en" ? input.locale : "auto";
     const session = await this.stripe.checkout.sessions.create({
       mode: "subscription",
@@ -260,16 +273,18 @@ export class SubscriptionService {
   }
 
   /**
-   * The euro list a running subscription was sold at. Only a EUR one of a
-   * company in a higher-tier country can be on the higher list, so only that
-   * one costs a Stripe read; when Stripe does not answer, the base list.
+   * The list a running subscription was sold at. Only a company outside the
+   * EU/EEA, or a EUR one sold under the old higher euro list, can be off the
+   * base list, so only those cost a Stripe read; when Stripe does not
+   * answer, the base list.
    */
-  private async runningEurTier(t: typeof schema.tenants.$inferSelect): Promise<EurPriceTier> {
+  private async runningPriceTier(t: typeof schema.tenants.$inferSelect): Promise<PriceTier> {
     const country = (t.country ?? "").toUpperCase();
-    if (t.subscriptionCurrency !== "EUR" || !(EUR_HIGH_TIER_COUNTRIES as readonly string[]).includes(country)) return "base";
+    const legacy = t.subscriptionCurrency === "EUR" && (LEGACY_EUR_HIGH_TIER_COUNTRIES as readonly string[]).includes(country);
+    if (!legacy && (!country || isEeaCountry(country))) return "base";
     if (!this.stripeConfigured || !t.stripeSubscriptionId) return "base";
     const sub = await this.stripe.subscriptions.retrieve(t.stripeSubscriptionId).catch(() => null);
-    return subscriptionEurTier(sub?.metadata);
+    return subscriptionPriceTier(sub?.metadata);
   }
 
   /**
@@ -439,7 +454,7 @@ export class SubscriptionService {
           price_data: {
             currency: item.price.currency,
             product: productOf(item),
-            unit_amount: cardPeriodPriceMinor(plan, currency, interval, subscriptionEurTier(sub.metadata)),
+            unit_amount: cardPeriodPriceMinor(plan, currency, interval, subscriptionPriceTier(sub.metadata)),
             recurring: { interval },
           },
         },
@@ -471,11 +486,11 @@ export class SubscriptionService {
     const payee = platformBillingEntity();
     if (!payee) throw new ServiceUnavailableException("bank_transfer_not_configured");
     // A renewal leans on the check made for the first proforma (platform_ec_sales_list falls back to it),
-    // and keeps a koruna period already bought even on the higher euro list.
+    // and keeps a koruna period already bought even when the country now locks another currency.
     let evidence = null;
     if (!opts.renewal) {
       const t = await this.tenant(db, tenantId);
-      // Proformas are in koruna only, so on the higher euro list a transfer would undercut the card price.
+      // Proformas are in koruna only, so for a company locked to its country's list a transfer would step around it.
       if (!offeredCheckoutCurrency("CZK", t.country)) throw new BadRequestException("currency_not_offered");
       evidence = await assertBusinessBuyer(t);
     }

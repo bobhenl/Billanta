@@ -4307,7 +4307,8 @@
       "transferTitle": "Převodem – bez automatického obnovení",
       "transferBody": "Zálohová faktura s QR kódem na měsíc nebo rok dopředu, o {percent} % dráž. Před koncem období pošleme připomínku.",
       "transferPrice": "Převodem {price} / měsíc ({total})",
-      "currency": "Měna"
+      "currency": "Měna",
+      "countryPrices": "Cenu a měnu určuje země, ve které je firma registrována."
     },
     "terms": {
       "renewYearly": "Předplatné se obnovuje automaticky každý rok za stejnou cenu, dokud ho nezrušíte.",
@@ -5131,7 +5132,7 @@
     "title": "Ceník",
     "lead": "Začněte zdarma, bez platební karty. Na vyšší tarif přejdete, až ho budete potřebovat.",
     "seoTitle": "Ceník fakturace – začněte zdarma",
-    "metaDescription": "Ceník Billanty: Zdarma s 10 doklady měsíčně, Start od 119 Kč, Plus s AI od 239 Kč a Firma pro týmy. Bez platební karty, ceny bez DPH.",
+    "metaDescription": "Ceník Billanty: Zdarma s 10 doklady měsíčně, Start od {start}, Plus s AI od {plus} a Firma pro týmy. Bez platební karty, ceny bez DPH.",
     "yearly": "Ročně",
     "monthly": "Měsíčně",
     "yearlySave": "2 měsíce zdarma",
@@ -8932,7 +8933,7 @@
       },
       "entry": {
         "label": "Nejlevnější tarif",
-        "billanta": "119 Kč/měs.",
+        "billanta": "{price}/měs.",
         "fakturoid": "151 Kč/měs.",
         "idoklad": "187 Kč/měs.",
         "superfaktura": "129 Kč/měs.",

@@ -4307,7 +4307,8 @@
       "transferTitle": "Overschrijving – geen automatische verlenging",
       "transferBody": "Een proforma met QR-code voor een maand of een jaar vooruit, {percent} % duurder. Voor het einde van de periode sturen we je een herinnering.",
       "transferPrice": "Per overschrijving {price} / maand ({total})",
-      "currency": "Valuta"
+      "currency": "Valuta",
+      "countryPrices": "Prijs en valuta hangen af van het land waar je bedrijf is geregistreerd."
     },
     "terms": {
       "renewYearly": "Het abonnement wordt elk jaar automatisch tegen dezelfde prijs verlengd tot je het opzegt.",
@@ -5131,7 +5132,7 @@
     "title": "Prijzen",
     "lead": "Begin gratis, zonder creditcard. Stap over naar een hoger abonnement wanneer je dat nodig hebt.",
     "seoTitle": "Prijzen voor facturatie – begin gratis",
-    "metaDescription": "Prijzen van Billanta: Free met 10 documenten per maand, Start vanaf €4,99, Plus met AI vanaf €9,99 en Business voor teams. Geen creditcard nodig, prijzen excl. btw.",
+    "metaDescription": "Prijzen van Billanta: Free met 10 documenten per maand, Start vanaf {start}, Plus met AI vanaf {plus} en Business voor teams. Geen creditcard nodig, prijzen excl. btw.",
     "yearly": "Jaarlijks",
     "monthly": "Maandelijks",
     "yearlySave": "2 maanden gratis",
@@ -8932,7 +8933,7 @@
       },
       "entry": {
         "label": "Goedkoopste abonnement",
-        "billanta": "CZK 119/mnd",
+        "billanta": "{price}/mnd",
         "fakturoid": "CZK 151/mnd",
         "idoklad": "CZK 187/mnd",
         "superfaktura": "CZK 129/mnd",

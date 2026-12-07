@@ -4307,7 +4307,8 @@
       "transferTitle": "Überweisung – keine automatische Verlängerung",
       "transferBody": "Eine Proformarechnung mit QR-Code für einen Monat oder ein Jahr im Voraus, {percent} % teurer. Vor Ablauf des Zeitraums senden wir eine Erinnerung.",
       "transferPrice": "Per Überweisung {price} / Monat ({total})",
-      "currency": "Währung"
+      "currency": "Währung",
+      "countryPrices": "Preis und Währung richten sich nach dem Land, in dem Ihr Unternehmen registriert ist."
     },
     "terms": {
       "renewYearly": "Das Abo verlängert sich jährlich automatisch zum gleichen Preis, bis Sie es kündigen.",
@@ -5131,7 +5132,7 @@
     "title": "Preise",
     "lead": "Starten Sie kostenlos, ohne Karte. Wechseln Sie in einen höheren Tarif, wenn Sie ihn brauchen.",
     "seoTitle": "Preise für Rechnungssoftware – kostenlos starten",
-    "metaDescription": "Billanta-Preise: Free mit 10 Belegen pro Monat, Start ab 4,99 €, Plus mit KI ab 9,99 € und Business für Teams. Keine Karte nötig, Preise zzgl. USt.",
+    "metaDescription": "Billanta-Preise: Free mit 10 Belegen pro Monat, Start ab {start}, Plus mit KI ab {plus} und Business für Teams. Keine Karte nötig, Preise zzgl. USt.",
     "yearly": "Jährlich",
     "monthly": "Monatlich",
     "yearlySave": "2 Monate gratis",
@@ -8932,7 +8933,7 @@
       },
       "entry": {
         "label": "Günstigster Tarif",
-        "billanta": "119 CZK/Monat",
+        "billanta": "{price}/Monat",
         "fakturoid": "151 CZK/Monat",
         "idoklad": "187 CZK/Monat",
         "superfaktura": "129 CZK/Monat",

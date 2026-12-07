@@ -61,30 +61,113 @@ export const PROPOSED_PLAN_PRICES = {
   }
 } as const satisfies Record<Exclude<PlanKey, 'free'>, Record<ExtraPlanCurrency, { monthly: number; yearly: number }>>;
 
-/**
- * The richer euro countries pay a higher euro price than Slovakia and the
- * rest of the euro area. Mirrors EUR_HIGH_TIER_COUNTRIES and
- * EUR_HIGH_TIER_PRICES_MINOR in apps/backend/src/billing/plan-currencies.ts
- * (a backend spec checks), which bills it. Per month without VAT in whole
- * units, same shape as PLANS[].price.EUR.
- */
-export const EUR_HIGH_TIER_COUNTRIES = ['DE', 'AT', 'NL', 'BE', 'LU', 'IE', 'FI', 'FR'];
-
-export const EUR_HIGH_TIER_PRICES = {
-  start: { monthly: 7.49, yearly: 5.99 },
-  plus: { monthly: 13.99, yearly: 11.49 },
-  business: { monthly: 27.99, yearly: 22.99 }
-} as const satisfies Record<Exclude<PlanKey, 'free'>, { monthly: number; yearly: number }>;
-
-export type EurPriceTier = 'base' | 'high';
+export type PriceTier = 'high' | 'base' | 'low';
+type TierPrices = Record<Exclude<PlanKey, 'free'>, { monthly: number; yearly: number }>;
 
 /**
- * The euro list of a company in `country`. `flag` is PLAN_EUR_HIGH_TIER,
- * read at run time on the server (lib/pricing-caps.ts), the same variable
- * the backend reads, so both switch together without a rebuild.
+ * Country price tiers outside the EU/EEA. The EU and the EEA (IS, LI, NO)
+ * are always on the base list in every currency: Regulation (EU) 2018/302
+ * (geo-blocking), art. 4(1)(b), does not allow a different price for a
+ * company because of where in the Union it is established. The reasoning,
+ * the World Bank source and the rule sit next to COUNTRY_PRICE_TIERS in
+ * apps/backend/src/billing/plan-currencies.ts, which bills them; this is
+ * its mirror (a backend spec fails when the two differ). Whole units, per
+ * month without VAT, same shape as PLANS[].price.
  */
-export function eurPriceTier(country: string, flag: string | undefined): EurPriceTier {
-  return flag === '1' && (EUR_HIGH_TIER_COUNTRIES as readonly string[]).includes(country.toUpperCase()) ? 'high' : 'base';
+export const EEA_NON_EU_COUNTRIES = ['IS', 'LI', 'NO'];
+
+export const COUNTRY_PRICE_TIERS: Readonly<Record<string, PriceTier>> = {
+  SG: 'high',
+  QA: 'high',
+  CH: 'high',
+  US: 'high',
+  HK: 'high',
+  AE: 'high',
+  SA: 'high',
+  AU: 'high',
+  BH: 'high',
+  CA: 'high',
+  GB: 'base',
+  KR: 'base',
+  NZ: 'base',
+  JP: 'base',
+  OM: 'base',
+  TH: 'low'
+};
+
+export const TIER_PRICES: Record<Exclude<PriceTier, 'base'>, Partial<Record<PlanCurrency | ExtraPlanCurrency, TierPrices>>> = {
+  high: {
+    EUR: { start: { monthly: 7.49, yearly: 5.99 }, plus: { monthly: 13.99, yearly: 11.49 }, business: { monthly: 27.99, yearly: 22.99 } },
+    GBP: { start: { monthly: 9.49, yearly: 7.99 }, plus: { monthly: 17.99, yearly: 14.99 }, business: { monthly: 34.99, yearly: 28.99 } },
+    CHF: { start: { monthly: 11.9, yearly: 9.5 }, plus: { monthly: 22.9, yearly: 18.9 }, business: { monthly: 41.9, yearly: 34.9 } },
+    USD: { start: { monthly: 11.99, yearly: 9.99 }, plus: { monthly: 21.99, yearly: 17.99 }, business: { monthly: 41.99, yearly: 34.99 } },
+    AUD: { start: { monthly: 17.99, yearly: 14.99 }, plus: { monthly: 33.99, yearly: 27.99 }, business: { monthly: 65.99, yearly: 53.99 } },
+    NZD: { start: { monthly: 18.99, yearly: 15.99 }, plus: { monthly: 35.99, yearly: 29.99 }, business: { monthly: 69.99, yearly: 58.99 } },
+    CAD: { start: { monthly: 15.49, yearly: 12.99 }, plus: { monthly: 28.99, yearly: 23.99 }, business: { monthly: 55.99, yearly: 46.99 } },
+    SGD: { start: { monthly: 15.49, yearly: 12.99 }, plus: { monthly: 28.99, yearly: 23.99 }, business: { monthly: 55.99, yearly: 46.99 } }
+  },
+  low: {
+    EUR: { start: { monthly: 3.49, yearly: 2.99 }, plus: { monthly: 6.99, yearly: 5.99 }, business: { monthly: 13.99, yearly: 11.99 } },
+    USD: { start: { monthly: 3.99, yearly: 3.49 }, plus: { monthly: 7.99, yearly: 6.49 }, business: { monthly: 15.99, yearly: 12.99 } }
+  }
+};
+
+/** Countries of the Americas, charged in USD (when offered) rather than EUR. */
+export const AMERICAS_COUNTRIES = [
+  'US', 'CA', 'MX', 'GT', 'BZ', 'SV', 'HN', 'NI', 'CR', 'PA', 'CU', 'DO', 'HT', 'JM', 'PR', 'TT', 'BS', 'BB',
+  'CO', 'VE', 'EC', 'PE', 'BO', 'BR', 'PY', 'UY', 'AR', 'CL', 'GY', 'SR'
+];
+
+/**
+ * The older PLAN_EUR_HIGH_TIER list. It named eight euro countries, which
+ * the regulation above does not allow, so it is empty, and pricingTerms()
+ * ignores any EU/EEA country even if one is put back.
+ */
+export const EUR_HIGH_TIER_COUNTRIES: readonly string[] = [];
+
+const tierHas = (tier: PriceTier, currency: string) => tier === 'base' || TIER_PRICES[tier][currency as PlanCurrency] !== undefined;
+
+/** The currency a company in `country` is charged in: its own when priced (and on the tier), else USD in the Americas, else EUR. */
+export function homePlanCurrency(country: string, home: string, extraFlag: string | undefined, tier: PriceTier = 'base'): PlanCurrency | ExtraPlanCurrency {
+  const offered = pricingCurrencies(extraFlag) as string[];
+  const fits = (c: string) => offered.includes(c) && tierHas(tier, c);
+  // homeCurrencyForCountry() answers CZK for a country without a pack; koruna is only Czechia's own.
+  const own = home === 'CZK' && country.toUpperCase() !== 'CZ' ? '' : home;
+  if (fits(own)) return own as PlanCurrency | ExtraPlanCurrency;
+  if (AMERICAS_COUNTRIES.includes(country.toUpperCase()) && fits('USD')) return 'USD';
+  return 'EUR';
+}
+
+export type PricingFlags = {
+  /** PLAN_COUNTRY_TIERS, runtime, the same variable the backend's checkout reads. */
+  tiers: string | undefined;
+  /** PLAN_EUR_HIGH_TIER, runtime. */
+  eurHigh: string | undefined;
+  /** NEXT_PUBLIC_PLAN_EXTRA_CURRENCIES (build). */
+  extra: string | undefined;
+};
+
+/**
+ * The tier of a company in `country` and the one currency it is locked to
+ * (null: free choice). Mirrors checkoutTerms() in the backend, which a
+ * backend spec compares country by country. `eu` comes from the caller
+ * (isEuCountry in @faktur/cz-compliance) so this file stays light enough
+ * for the client bundle.
+ */
+export function pricingTerms(
+  country: string,
+  home: string,
+  eu: boolean,
+  flags: PricingFlags
+): { tier: PriceTier; locked: PlanCurrency | ExtraPlanCurrency | null } {
+  const code = country.trim().toUpperCase();
+  if (!code || eu || EEA_NON_EU_COUNTRIES.includes(code)) return { tier: 'base', locked: null };
+  if (flags.tiers === '1') {
+    const tier = COUNTRY_PRICE_TIERS[code] ?? 'base';
+    return { tier, locked: homePlanCurrency(code, home, flags.extra, tier) };
+  }
+  if (flags.eurHigh === '1' && EUR_HIGH_TIER_COUNTRIES.includes(code)) return { tier: 'high', locked: 'EUR' };
+  return { tier: 'base', locked: null };
 }
 
 /** CZK and EUR only, unless the build switched the proposal on. */

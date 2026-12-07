@@ -52,6 +52,10 @@ export interface BillingStatus {
   hasStripeCustomer: boolean;
   /** Card subscription prices, the headline. */
   prices: Record<PaidPlanKey, Record<Currency, { monthly: number; yearly: number }>>;
+  /** The currency checkout opens with: the one of the company's registered country. */
+  defaultCurrency?: Currency;
+  /** Price list and currency follow the country (outside the EU/EEA with PLAN_COUNTRY_TIERS=1); `prices` has that one currency. */
+  currencyLocked?: boolean;
   /** The same per month when paid by bank transfer, with the surcharge (CZK and EUR only). */
   transferPrices: Record<PaidPlanKey, Partial<Record<Currency, { monthly: number; yearly: number }>>>;
   transferSurchargePercent: number;
@@ -82,9 +86,10 @@ export function BillingPanel({ status, locale, readOnly }: { status: BillingStat
   const t = useTranslations('billing');
   const format = useFormatter();
   const [interval, setInterval] = useState<Interval>('year');
-  // A company on the higher euro list is offered euro only, so koruna may be missing even in Czech.
+  // The currency of the company's registered country (the backend picks it); outside the EU/EEA with
+  // country prices on it is the only one offered, so koruna may be missing even in Czech.
   const [currency, setCurrency] = useState<Currency>(() => {
-    const wanted = locale === 'cs' ? 'CZK' : 'EUR';
+    const wanted = status.defaultCurrency ?? (locale === 'cs' ? 'CZK' : 'EUR');
     return wanted in status.prices.plus ? wanted : (Object.keys(status.prices.plus)[0] ?? 'EUR');
   });
   const [pending, startTransition] = useTransition();
@@ -285,6 +290,7 @@ export function BillingPanel({ status, locale, readOnly }: { status: BillingStat
               )}
             </div>
           </div>
+          {status.currencyLocked && <p className="mt-2 text-xs text-muted-foreground">{t('choose.countryPrices')}</p>}
 
           {/* The titles carry the difference; the details repeat the terms below, so they sit behind (i). */}
           <div className="mt-3 grid gap-2 text-sm sm:grid-cols-2">

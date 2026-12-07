@@ -6,9 +6,9 @@ import { GLOSSARY } from '@/lib/glossary';
 import { glossaryText } from '@/lib/glossary-content';
 import { DOCUMENT_LANGUAGES } from '@faktur/cz-compliance';
 import { addonFaqParams, BANK_TRANSFER_SURCHARGE_PERCENT, COMPARISON, formatPlanPrice, PLANS, type PlanCurrency } from '@/lib/plans';
-import { EUR_HIGH_TIER_COUNTRIES, EUR_HIGH_TIER_PRICES, eurPriceTier } from '@/lib/plan-currencies';
-import { pricingCaps } from '@/lib/pricing-caps';
-import { compareRowApplies, planLines } from '@/lib/pricing-country';
+import type { PriceTier } from '@/lib/plan-currencies';
+import { marketingFromPrice, pricingCaps } from '@/lib/pricing-caps';
+import { compareRowApplies, planLines, planPrice, type PricingCurrency } from '@/lib/pricing-country';
 import { CALCULATORS, GUIDES, GUIDES_HUB_LOCALES } from '@/lib/public-tools';
 import { CRYPTO_TAX_SLUG, cryptoCountryPath, liveCryptoCountries } from '@/lib/crypto-tax';
 import { countryName, sortCountries } from '@/lib/tool-countries';
@@ -54,16 +54,33 @@ function price(currency: PlanCurrency, value: number) {
 // /pricing itself switches them per country.
 const CZ_CAPS = pricingCaps('CZ');
 
-/** The higher euro list, while it is on (PLAN_EUR_HIGH_TIER, read at request time like checkout), so the euro prices above are not read as everyone's. */
-function highEuroLine(): string[] {
-  const countries = [...EUR_HIGH_TIER_COUNTRIES];
-  if (eurPriceTier(countries[0]!, process.env.PLAN_EUR_HIGH_TIER) !== 'high') return [];
+/**
+ * The country price lists outside the EU/EEA, while they are on
+ * (PLAN_COUNTRY_TIERS, read at request time like checkout), for the open
+ * countries off the base list, so the prices above are not read as
+ * everyone's. One line per list and currency.
+ */
+function countryTierLines(): string[] {
   const plans = en.pricing.plans as Record<string, { name: string }>;
-  const list = (['start', 'plus', 'business'] as const)
-    .map((k) => `${plans[k]!.name} ${price('EUR', EUR_HIGH_TIER_PRICES[k].yearly)} (${price('EUR', EUR_HIGH_TIER_PRICES[k].monthly)} billed monthly)`)
-    .join(', ');
-  const names = countries.map((c) => countryName(c, 'en'));
-  return [`- Companies in ${names.slice(0, -1).join(', ')} and ${names[names.length - 1]} pay a higher euro price, a month billed yearly: ${list}.`];
+  const groups = new Map<string, { tier: string; currency: string; names: string[] }>();
+  for (const code of openPackCountries()) {
+    const caps = pricingCaps(code);
+    if (caps.tier === 'base' || !caps.locked) continue;
+    const key = `${caps.tier} ${caps.locked}`;
+    const group = groups.get(key) ?? { tier: caps.tier, currency: caps.locked, names: [] };
+    group.names.push(countryName(code, 'en'));
+    groups.set(key, group);
+  }
+  return [...groups.values()].map(({ tier, currency, names }) => {
+    const list = (['start', 'plus', 'business'] as const)
+      .map((k) => {
+        const p = planPrice(PLANS.find((plan) => plan.key === k)!, currency as PricingCurrency, tier as PriceTier);
+        return `${plans[k]!.name} ${formatPlanPrice(p.yearly, currency, 'en')} (${formatPlanPrice(p.monthly, currency, 'en')} billed monthly)`;
+      })
+      .join(', ');
+    const where = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : names[0];
+    return `- Companies in ${where} pay a ${tier === 'high' ? 'higher' : 'lower'} price in ${currency}, a month billed yearly: ${list}.`;
+  });
 }
 
 function pricingLines(): string[] {
@@ -77,7 +94,7 @@ function pricingLines(): string[] {
           : `${price('CZK', p.price.CZK.yearly)} / ${price('EUR', p.price.EUR.yearly)} a month billed yearly, ${price('CZK', p.price.CZK.monthly)} / ${price('EUR', p.price.EUR.monthly)} billed monthly`;
       return `- ${copy.name} (${copy.tagline}): ${cost}. ${planLines(p.key, CZ_CAPS).map((id) => copy.features[id]).filter(Boolean).join('; ')}.`;
     }),
-    ...highEuroLine(),
+    ...countryTierLines(),
     '',
     `Prices exclude VAT. Card subscriptions can be cancelled any time. Paying by bank transfer against a proforma costs ${BANK_TRANSFER_SURCHARGE_PERCENT} % more and is in CZK only. The plan lines above are for a Czech company; elsewhere the Czech and Slovak tax tools are left out and the country's own tax calendar and e-invoice formats are listed instead. ${en.pricing.limitsNote} ${en.pricing.aiCreditNote}`
   ];
@@ -274,9 +291,9 @@ function comparisonTable(): string[] {
 function faqs(locale: string): string[] {
   const m = MESSAGES[locale]!;
   const currency: PlanCurrency = locale === 'cs' ? 'CZK' : 'EUR';
-  const cheapest = Math.min(...PLANS.filter((p) => p.price[currency].yearly > 0).map((p) => p.price[currency].yearly));
   const params = {
-    price: formatPlanPrice(cheapest, currency, locale),
+    // The homepage answer quotes this; the same country logic as the page.
+    price: marketingFromPrice(locale),
     percent: BANK_TRANSFER_SURCHARGE_PERCENT,
     welcome: REFERRAL_REWARDS.accountant.welcome,
     reward: REFERRAL_REWARDS.accountant.reward,

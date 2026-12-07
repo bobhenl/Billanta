@@ -15,7 +15,8 @@ CZ and SK behave exactly as before. Every change below branches on
 | `EXTRA_COUNTRIES` | backend and frontend (runtime) | Pack countries a company can really pick: `DE,PL` or `all`. Empty by default, so production offers CZ and SK only. |
 | `COMING_SOON_COUNTRIES` | frontend (runtime) | Packs listed on the welcome screen as "coming soon", not selectable. |
 | `PLAN_EXTRA_CURRENCIES` / `NEXT_PUBLIC_PLAN_EXTRA_CURRENCIES` | backend / frontend build | Shows the proposed prices in more currencies. Off. See "Prices" below. |
-| `PLAN_EUR_HIGH_TIER` | backend and frontend (runtime) | The higher euro list for DE, AT, NL, BE, LU, IE, FI and FR. Off. See "Prices" below. |
+| `PLAN_COUNTRY_TIERS` | backend and frontend (runtime) | Country price tiers outside the EU/EEA, tier and currency locked to the registered country. Off. See "Prices" below. |
+| `PLAN_EUR_HIGH_TIER` | backend and frontend (runtime) | The old higher euro list. Its country list is empty (Regulation (EU) 2018/302); it only keeps subscriptions sold on it at their price. See "Prices" below. |
 
 Both apps must get the same `EXTRA_COUNTRIES`. The backend refuses any other
 country with `country_not_supported` (`tenants/country-change.ts`).
@@ -599,29 +600,76 @@ rewards convert it through EUR at the reference rate. Before flipping it:
   button) until add-on prices exist in that currency;
 - bank transfer (proformas) stays CZK only.
 
-### Higher euro list
+### One list for the EU and EEA
 
-Germany, Austria, the Netherlands, Belgium, Luxembourg, Ireland, Finland and
-France pay more in euro than Slovakia and the rest of the euro area: Start
-7.49 / 5.99 €, Plus 13.99 / 11.49 €, Business 27.99 / 22.99 € (monthly /
-yearly per month), against 5.99 / 4.99, 11.99 / 9.99 and 23.99 / 19.99 €.
-The list and the prices are `EUR_HIGH_TIER_*` in
-`apps/backend/src/billing/plan-currencies.ts`, mirrored in
-`apps/frontend/lib/plan-currencies.ts` (a spec keeps them equal).
+Every company registered in the EU, Iceland, Liechtenstein or Norway pays
+the same base list, in whichever offered currency it picks. Geo-blocking
+Regulation (EU) 2018/302, art. 4(1)(b), forbids different general
+conditions of access, prices included, by a customer's nationality, place
+of residence or place of establishment for electronically supplied
+services, and Billanta is one. Its art. 4(2) lets prices differ only where
+they are not tied to those three, and a list picked from the registered
+country is tied to exactly that.
 
-It has its own flag, `PLAN_EUR_HIGH_TIER=1`, read at run time by both apps
-from the shared `.env`, so it is flipped without a rebuild and apart from
-`PLAN_EXTRA_CURRENCIES`. With it on:
+So the old higher euro list (DE, AT, NL, BE, LU, IE, FI and FR on Start
+7.49 / 5.99 €, Plus 13.99 / 11.49 €, Business 27.99 / 22.99 €) is gone:
+`EUR_HIGH_TIER_COUNTRIES` is empty and `eurPriceTierFor()` answers `base` for
+any EU/EEA country, even one put back on the list. `PLAN_EUR_HIGH_TIER` and
+its code path stay so a subscription sold on that list keeps its price: the
+monthly/yearly switch still reads `priceTier: high` from its metadata. A
+spec checks every EU/EEA country stays on the base list with every flag on.
 
-- Checkout takes the list from the company's stored country, never from the
-  request, bills it as inline `price_data` and writes `priceTier: high` on
-  the subscription's metadata;
-- such a company can check out in euro only (`currency_not_offered`
-  otherwise), so it cannot step around the list by paying in CZK or PLN, and
-  the billing panel shows it the euro prices alone;
-- bank-transfer proformas are koruna only, so such a company cannot request
-  one (`currency_not_offered`) and the panel hides the option; the prepaid
-  cron still renews a koruna period bought before the flag;
-- the monthly/yearly switch prices from the subscription's own `priceTier`,
-  so a subscription sold before (no `priceTier`) keeps the base price;
+### Country tiers outside the EU and EEA
+
+`PLAN_COUNTRY_TIERS=1`, read at run time by both apps, prices companies
+outside the EU/EEA on one of three lists by GDP per capita (PPP, World Bank
+WDI `NY.GDP.PCAP.PP.CD`, 2025 values, AE 2024, read 2026-12-07). The EU
+average is 65,503: at or above it `high`, below half of it (32,752) `low`,
+the rest `base`. The table is `COUNTRY_PRICE_TIERS` in
+`apps/backend/src/billing/plan-currencies.ts`; edit it there, the frontend
+copy must match (a spec compares them). A country missing from it is `base`.
+
+| Tier | Countries |
+|---|---|
+| high | SG, QA, CH, US, HK, AE, SA, AU, BH, CA |
+| base | GB, KR, NZ, JP, OM (and any country not listed) |
+| low | TH |
+
+Monthly / yearly per month:
+
+| List | Start | Plus | Business |
+|---|---|---|---|
+| high EUR | 7.49 / 5.99 | 13.99 / 11.49 | 27.99 / 22.99 |
+| high USD | 11.99 / 9.99 | 21.99 / 17.99 | 41.99 / 34.99 |
+| high GBP | 9.49 / 7.99 | 17.99 / 14.99 | 34.99 / 28.99 |
+| high CHF | 11.90 / 9.50 | 22.90 / 18.90 | 41.90 / 34.90 |
+| high AUD | 17.99 / 14.99 | 33.99 / 27.99 | 65.99 / 53.99 |
+| high NZD | 18.99 / 15.99 | 35.99 / 29.99 | 69.99 / 58.99 |
+| high CAD, SGD | 15.49 / 12.99 | 28.99 / 23.99 | 55.99 / 46.99 |
+| base | the normal list (EUR, CZK and the proposed currencies) | | |
+| low EUR | 3.49 / 2.99 | 6.99 / 5.99 | 13.99 / 11.99 |
+| low USD | 3.99 / 3.49 | 7.99 / 6.49 | 15.99 / 12.99 |
+
+These are fixed, rounded prices, not live exchange rates. With the flag on:
+
+- tier and currency both follow the company's registered country
+  (`tenants.country`), never the request or the visitor's IP. The currency
+  is the country's own when plans are priced in it on that tier, else USD in
+  the Americas when offered, else EUR. The company cannot pick another one
+  (`currency_not_offered`), so a US company cannot buy the low list or a
+  cheaper currency;
+- Checkout writes `priceTier` and `priceCountry` on the subscription's
+  metadata, and the monthly/yearly switch prices from `priceTier`, so a
+  running subscription keeps the list it was sold at (one sold before has
+  none and stays `base`). Nothing touches live subscriptions;
+- bank-transfer proformas are koruna only, so a locked company cannot
+  request one (`currency_not_offered`); the prepaid cron still renews a
+  koruna period bought before;
+- /pricing and the homepage and comparison "from" price use the same terms
+  for the country the page opens with (from the locale and the open packs).
+  Geo-IP is never used, at checkout or on the page. An unknown country shows
+  the base euro price;
+- referral rewards are a share of what the company actually paid, so they
+  follow the tier by themselves; platform insights still estimate MRR from
+  the base list;
 - add-ons and packs keep their one euro price everywhere.
