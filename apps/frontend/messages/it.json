@@ -1611,11 +1611,11 @@
         "done": "Fatto",
         "download": "Scarica"
       },
-      "docsHint": "La utilizzi come bearer token: Authorization: Bearer <key>. Il riferimento completo dell'API è in apps/backend/README.md.",
+      "docsHint": "La utilizzi come bearer token: Authorization: Bearer <key>. Tutti gli endpoint sono descritti nella pagina per sviluppatori (/developers) e nel riferimento Swagger (/api/docs).",
       "loadError": "Impossibile caricare le chiavi API.",
       "readOnly": "Solo il proprietario o un amministratore può creare e revocare le chiavi.",
       "listTitle": "Le Sue chiavi",
-      "listHint": "Ogni chiave ha accesso completo all'API della Sua azienda. Crei una chiave per ogni sistema collegato, così da poterle revocare singolarmente.",
+      "listHint": "Ogni chiave ha il livello di accesso scelto alla creazione: sola lettura, lettura e scrittura (solo bozze, senza emettere, inviare o eliminare) oppure anche emissione delle fatture per ordini pagati. Crei una chiave per ogni sistema collegato, così da poterle revocare singolarmente.",
       "showRevoked": "Mostra revocate ({count})",
       "generateFailed": "Impossibile creare la chiave",
       "revokeFailed": "Impossibile revocare la chiave",
@@ -3198,7 +3198,7 @@
       },
       "api": {
         "title": "REST API",
-        "hint": "L'API crea e legge fatture, contatti e altro dal Suo e-commerce o dal Suo sistema.",
+        "hint": "L'API legge le fatture e crea bozze di fatture, modelli, progetti e registrazioni di tempo dal Suo e-commerce o dal Suo sistema.",
         "description": "Crei una chiave API per collegare un e-commerce, un CRM o i Suoi script. La documentazione elenca tutti gli endpoint.",
         "keys": "Gestisci le chiavi API",
         "docs": "Documentazione API"

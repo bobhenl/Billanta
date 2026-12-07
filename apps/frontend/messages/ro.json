@@ -1611,11 +1611,11 @@
         "done": "Gata",
         "download": "Descărcați"
       },
-      "docsHint": "Folosiți-o ca bearer token: Authorization: Bearer <key>. Referința completă a API-ului este în apps/backend/README.md.",
+      "docsHint": "Folosiți-o ca bearer token: Authorization: Bearer <key>. Toate endpointurile sunt descrise pe pagina pentru dezvoltatori (/developers) și în referința Swagger (/api/docs).",
       "loadError": "Cheile API nu au putut fi încărcate.",
       "readOnly": "Doar proprietarul sau un administrator poate crea și revoca chei.",
       "listTitle": "Cheile dumneavoastră",
-      "listHint": "Fiecare cheie are acces complet la API-ul firmei dumneavoastră. Creați câte o cheie pentru fiecare sistem conectat, ca fiecare să poată fi revocată separat.",
+      "listHint": "Fiecare cheie are nivelul de acces ales la creare: doar citire, citire și scriere (doar ciorne, fără emitere, trimitere sau ștergere) sau, în plus, emiterea facturilor pentru comenzi plătite. Creați câte o cheie pentru fiecare sistem conectat, ca fiecare să poată fi revocată separat.",
       "showRevoked": "Afișați cheile revocate ({count})",
       "generateFailed": "Cheia nu a putut fi creată",
       "revokeFailed": "Cheia nu a putut fi revocată",
@@ -3198,7 +3198,7 @@
       },
       "api": {
         "title": "REST API",
-        "hint": "API-ul creează și citește facturi, clienți și altele din magazinul online sau din propriul sistem.",
+        "hint": "API-ul citește facturi și creează ciorne de facturi, șabloane, proiecte și înregistrări de timp din magazinul online sau din propriul sistem.",
         "description": "Creați o cheie API pentru a conecta un magazin online, un CRM sau propriile scripturi. Documentația enumeră toate endpointurile.",
         "keys": "Gestionați cheile API",
         "docs": "Documentația API"

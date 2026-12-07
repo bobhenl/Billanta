@@ -1611,11 +1611,11 @@
         "done": "Fertig",
         "download": "Herunterladen"
       },
-      "docsHint": "Verwenden Sie ihn als Bearer-Token: Authorization: Bearer <key>. Die vollständige API-Referenz finden Sie in apps/backend/README.md.",
+      "docsHint": "Verwenden Sie ihn als Bearer-Token: Authorization: Bearer <key>. Alle Endpunkte sind auf der Entwicklerseite (/developers) und in der Swagger-Referenz (/api/docs) beschrieben.",
       "loadError": "Die API-Schlüssel konnten nicht geladen werden.",
       "readOnly": "Nur der Inhaber oder ein Administrator kann Schlüssel erstellen und widerrufen.",
       "listTitle": "Ihre Schlüssel",
-      "listHint": "Jeder Schlüssel hat vollen Zugriff auf die API Ihres Unternehmens. Erstellen Sie pro angebundenem System einen eigenen Schlüssel, damit sich jeder einzeln widerrufen lässt.",
+      "listHint": "Jeder Schlüssel hat die Zugriffsstufe, die Sie beim Erstellen gewählt haben: nur lesen, lesen und schreiben (nur Entwürfe, kein Ausstellen, Versenden oder Löschen) oder zusätzlich Rechnungen für bezahlte Bestellungen ausstellen. Erstellen Sie pro angebundenem System einen eigenen Schlüssel, damit sich jeder einzeln widerrufen lässt.",
       "showRevoked": "Widerrufene anzeigen ({count})",
       "generateFailed": "Der Schlüssel konnte nicht erstellt werden",
       "revokeFailed": "Der Schlüssel konnte nicht widerrufen werden",
@@ -3198,7 +3198,7 @@
       },
       "api": {
         "title": "REST-API",
-        "hint": "Über die API erstellen und lesen Sie Rechnungen, Kontakte und mehr aus Ihrem Onlineshop oder eigenen System.",
+        "hint": "Über die API lesen Sie Rechnungen und erstellen Rechnungsentwürfe, Vorlagen, Projekte und Zeiteinträge aus Ihrem Onlineshop oder eigenen System.",
         "description": "Erstellen Sie einen API-Schlüssel, um einen Onlineshop, ein CRM oder eigene Skripte anzubinden. Die Dokumentation listet alle Endpunkte auf.",
         "keys": "API-Schlüssel verwalten",
         "docs": "API-Dokumentation"

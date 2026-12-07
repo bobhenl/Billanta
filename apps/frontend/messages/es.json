@@ -1611,11 +1611,11 @@
         "done": "Listo",
         "download": "Descargar"
       },
-      "docsHint": "Úsela como token de portador: Authorization: Bearer <key>. Consulte apps/backend/README.md para ver la referencia completa de la API.",
+      "docsHint": "Úsela como token de portador: Authorization: Bearer <key>. Todos los endpoints se describen en la página para desarrolladores (/developers) y en la referencia Swagger (/api/docs).",
       "loadError": "No se han podido cargar las claves de API.",
       "readOnly": "Solo el propietario o un administrador pueden crear y revocar claves.",
       "listTitle": "Sus claves",
-      "listHint": "Cada clave tiene acceso completo a la API de su empresa. Cree una clave por cada sistema conectado para poder revocarlas por separado.",
+      "listHint": "Cada clave tiene el nivel de acceso que eligió al crearla: solo lectura, lectura y escritura (solo borradores, sin emitir, enviar ni eliminar) o, además, emisión de facturas de pedidos pagados. Cree una clave por cada sistema conectado para poder revocarlas por separado.",
       "showRevoked": "Mostrar revocadas ({count})",
       "generateFailed": "No se ha podido crear la clave",
       "revokeFailed": "No se ha podido revocar la clave",
@@ -3198,7 +3198,7 @@
       },
       "api": {
         "title": "API REST",
-        "hint": "La API crea y consulta facturas, contactos y más desde su tienda online o su propio sistema.",
+        "hint": "La API consulta facturas y crea borradores de facturas, plantillas, proyectos y registros de tiempo desde su tienda online o su propio sistema.",
         "description": "Cree una clave de API para conectar una tienda online, un CRM o sus propios scripts. La documentación recoge todos los endpoints.",
         "keys": "Gestionar claves de API",
         "docs": "Documentación de la API"

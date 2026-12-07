@@ -1611,11 +1611,11 @@
         "done": "Hotovo",
         "download": "Stiahnuť"
       },
-      "docsHint": "Použite ho ako bearer token: Authorization: Bearer <kľúč>. Úplnú dokumentáciu API nájdete v apps/backend/README.md.",
+      "docsHint": "Použite ho ako bearer token: Authorization: Bearer <kľúč>. Všetky endpointy opisuje stránka pre vývojárov (/developers) a referenčná dokumentácia Swagger (/api/docs).",
       "loadError": "API kľúče sa nepodarilo načítať.",
       "readOnly": "Kľúče môže vytvárať a rušiť len vlastník alebo správca.",
       "listTitle": "Vaše kľúče",
-      "listHint": "Každý kľúč má plný prístup k API vašej firmy. Pre každý napojený systém si vytvorte vlastný kľúč, aby sa dal zrušiť samostatne.",
+      "listHint": "Každý kľúč má úroveň prístupu zvolenú pri vytvorení: len na čítanie, čítanie aj zápis (len koncepty, bez vystavenia, odoslania a mazania), alebo navyše vystavovanie faktúr k zaplateným objednávkam. Pre každý napojený systém si vytvorte vlastný kľúč, aby sa dal zrušiť samostatne.",
       "showRevoked": "Zobraziť zrušené ({count})",
       "generateFailed": "Kľúč sa nepodarilo vytvoriť",
       "revokeFailed": "Kľúč sa nepodarilo zrušiť",
@@ -3198,7 +3198,7 @@
       },
       "api": {
         "title": "REST API",
-        "hint": "Cez API môžete vytvárať a čítať faktúry, kontakty a ďalšie dáta z e-shopu alebo vlastného systému.",
+        "hint": "Cez API môžete čítať faktúry a vytvárať koncepty faktúr, šablóny, projekty a záznamy času z e-shopu alebo vlastného systému.",
         "description": "Na napojenie e-shopu, CRM alebo vlastných skriptov vytvorte API kľúč. Dokumentácia popisuje všetky endpointy.",
         "keys": "Spravovať API kľúče",
         "docs": "Dokumentácia API"

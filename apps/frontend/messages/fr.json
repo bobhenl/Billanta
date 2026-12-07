@@ -1611,11 +1611,11 @@
         "done": "Terminé",
         "download": "Télécharger"
       },
-      "docsHint": "Utilisez-la comme jeton bearer : Authorization: Bearer <key>. Consultez apps/backend/README.md pour la référence complète de l’API.",
+      "docsHint": "Utilisez-la comme jeton bearer : Authorization: Bearer <key>. Tous les endpoints sont décrits sur la page développeurs (/developers) et dans la référence Swagger (/api/docs).",
       "loadError": "Impossible de charger les clés API.",
       "readOnly": "Seul le propriétaire ou un administrateur peut créer et révoquer des clés.",
       "listTitle": "Vos clés",
-      "listHint": "Chaque clé a un accès complet à l’API de votre entreprise. Créez une clé par système connecté pour pouvoir les révoquer séparément.",
+      "listHint": "Chaque clé a le niveau d’accès choisi à sa création : lecture seule, lecture et écriture (brouillons uniquement, sans émission, envoi ni suppression), ou en plus l’émission de factures pour les commandes payées. Créez une clé par système connecté pour pouvoir les révoquer séparément.",
       "showRevoked": "Afficher les clés révoquées ({count})",
       "generateFailed": "Impossible de créer la clé",
       "revokeFailed": "Impossible de révoquer la clé",
@@ -3198,7 +3198,7 @@
       },
       "api": {
         "title": "API REST",
-        "hint": "L’API crée et lit des factures, des contacts et plus encore depuis votre boutique en ligne ou votre propre système.",
+        "hint": "L’API lit les factures et crée des brouillons de factures, des modèles, des projets et des saisies de temps depuis votre boutique en ligne ou votre propre système.",
         "description": "Créez une clé API pour connecter une boutique en ligne, un CRM ou vos propres scripts. La documentation liste tous les endpoints.",
         "keys": "Gérer les clés API",
         "docs": "Documentation de l’API"

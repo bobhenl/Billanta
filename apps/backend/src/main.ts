@@ -33,11 +33,11 @@ async function bootstrap() {
   app.useGlobalPipes(new ZodValidationPipe());
 
   const swaggerConfig = new DocumentBuilder()
-    .setTitle("Faktur Backend API")
+    .setTitle("Billanta API")
     .setDescription(
-      "CZ/SK invoicing SaaS - REST API. See docs/CZ-SK-Invoicing-SaaS-Blueprint.md " +
-        "§2 (tech stack), §4 (multi-tenancy/RLS), §6 (AI microservice contract), " +
-        "§9 (legal/liability audit trail).",
+      "Billanta invoicing REST API. Send an API key from Settings → API keys as a bearer token " +
+        "(Authorization: Bearer <key>). A key reads data and, with write access, creates and edits drafts; " +
+        "issuing and sending stay in the dashboard.",
     )
     .setVersion("0.0.1")
     .addBearerAuth()

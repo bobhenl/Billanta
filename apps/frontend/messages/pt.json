@@ -1611,11 +1611,11 @@
         "done": "Concluir",
         "download": "Descarregar"
       },
-      "docsHint": "Use-a como bearer token: Authorization: Bearer <key>. Consulte apps/backend/README.md para a referência completa da API.",
+      "docsHint": "Use-a como bearer token: Authorization: Bearer <key>. Todos os endpoints estão descritos na página para programadores (/developers) e na referência Swagger (/api/docs).",
       "loadError": "Não foi possível carregar as chaves de API.",
       "readOnly": "Só o proprietário ou um administrador pode criar e revogar chaves.",
       "listTitle": "As suas chaves",
-      "listHint": "Cada chave tem acesso total à API da sua empresa. Crie uma chave por cada sistema ligado, para poder revogar cada uma separadamente.",
+      "listHint": "Cada chave tem o nível de acesso escolhido ao criá-la: só leitura, leitura e escrita (apenas rascunhos, sem emitir, enviar ou eliminar) ou também emissão de faturas para encomendas pagas. Crie uma chave por cada sistema ligado, para poder revogar cada uma separadamente.",
       "showRevoked": "Mostrar revogadas ({count})",
       "generateFailed": "Não foi possível criar a chave",
       "revokeFailed": "Não foi possível revogar a chave",
@@ -3198,7 +3198,7 @@
       },
       "api": {
         "title": "API REST",
-        "hint": "A API cria e lê faturas, contactos e muito mais a partir da sua loja online ou do seu sistema.",
+        "hint": "A API lê faturas e cria rascunhos de faturas, modelos, projetos e registos de tempo a partir da sua loja online ou do seu sistema.",
         "description": "Crie uma chave de API para ligar uma loja online, um CRM ou os seus próprios scripts. A documentação lista todos os endpoints.",
         "keys": "Gerir chaves de API",
         "docs": "Documentação da API"

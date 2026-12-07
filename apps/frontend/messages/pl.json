@@ -1611,11 +1611,11 @@
         "done": "Gotowe",
         "download": "Pobierz"
       },
-      "docsHint": "Używaj go jako tokenu bearer: Authorization: Bearer <key>. Pełną dokumentację API znajdziesz w apps/backend/README.md.",
+      "docsHint": "Używaj go jako tokenu bearer: Authorization: Bearer <key>. Wszystkie endpointy opisuje strona dla deweloperów (/developers) i dokumentacja Swagger (/api/docs).",
       "loadError": "Nie udało się wczytać kluczy API.",
       "readOnly": "Klucze może tworzyć i unieważniać tylko właściciel lub administrator.",
       "listTitle": "Twoje klucze",
-      "listHint": "Każdy klucz ma pełny dostęp do API Twojej firmy. Utwórz osobny klucz dla każdego podłączonego systemu, aby każdy można było unieważnić niezależnie.",
+      "listHint": "Każdy klucz ma poziom dostępu wybrany przy tworzeniu: tylko odczyt, odczyt i zapis (tylko szkice, bez wystawiania, wysyłania i usuwania) albo dodatkowo wystawianie faktur do opłaconych zamówień. Utwórz osobny klucz dla każdego podłączonego systemu, aby każdy można było unieważnić niezależnie.",
       "showRevoked": "Pokaż unieważnione ({count})",
       "generateFailed": "Nie udało się utworzyć klucza",
       "revokeFailed": "Nie udało się unieważnić klucza",
@@ -3198,7 +3198,7 @@
       },
       "api": {
         "title": "REST API",
-        "hint": "API tworzy i odczytuje faktury, kontakty i inne dane z Twojego sklepu internetowego lub własnego systemu.",
+        "hint": "API odczytuje faktury i tworzy szkice faktur, szablony, projekty oraz wpisy czasu pracy z Twojego sklepu internetowego lub własnego systemu.",
         "description": "Utwórz klucz API, aby podłączyć sklep internetowy, CRM lub własne skrypty. Dokumentacja opisuje wszystkie endpointy.",
         "keys": "Zarządzaj kluczami API",
         "docs": "Dokumentacja API"

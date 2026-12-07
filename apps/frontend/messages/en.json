@@ -1611,11 +1611,11 @@
         "done": "Done",
         "download": "Download"
       },
-      "docsHint": "Use it as a bearer token: Authorization: Bearer <key>. See apps/backend/README.md for the full API reference.",
+      "docsHint": "Use it as a bearer token: Authorization: Bearer <key>. Every endpoint is described on the developer page (/developers) and in the Swagger reference (/api/docs).",
       "loadError": "Could not load API keys.",
       "readOnly": "Only the owner or an admin can create and revoke keys.",
       "listTitle": "Your keys",
-      "listHint": "Every key has full access to your company's API. Create one key per connected system so each can be revoked on its own.",
+      "listHint": "Each key has the access level you picked when you created it: read-only, read and write (drafts only, no issuing, sending or deleting), or also issuing invoices for paid orders. Create one key per connected system so each can be revoked on its own.",
       "showRevoked": "Show revoked ({count})",
       "generateFailed": "Could not create the key",
       "revokeFailed": "Could not revoke the key",
@@ -3198,7 +3198,7 @@
       },
       "api": {
         "title": "REST API",
-        "hint": "The API creates and reads invoices, contacts and more from your e-shop or own system.",
+        "hint": "The API reads invoices and creates invoice drafts, templates, projects and time entries from your e-shop or own system.",
         "description": "Create an API key to connect an e-shop, CRM or your own scripts. The documentation lists every endpoint.",
         "keys": "Manage API keys",
         "docs": "API documentation"

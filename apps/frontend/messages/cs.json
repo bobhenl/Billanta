@@ -1611,11 +1611,11 @@
         "done": "Hotovo",
         "download": "Stáhnout"
       },
-      "docsHint": "Použijte jej jako bearer token: Authorization: Bearer <klíč>. Úplnou dokumentaci API najdete v apps/backend/README.md.",
+      "docsHint": "Použijte jej jako bearer token: Authorization: Bearer <klíč>. Všechny endpointy popisuje stránka pro vývojáře (/developers) a referenční dokumentace Swagger (/api/docs).",
       "loadError": "API klíče se nepodařilo načíst.",
       "readOnly": "Klíče může vytvářet a rušit jen vlastník nebo správce.",
       "listTitle": "Vaše klíče",
-      "listHint": "Každý klíč má plný přístup k API vaší firmy. Pro každý napojený systém si vytvořte vlastní klíč, ať ho jde zrušit zvlášť.",
+      "listHint": "Každý klíč má úroveň přístupu zvolenou při vytvoření: jen pro čtení, čtení i zápis (jen koncepty, bez vystavení, odeslání a mazání), nebo navíc vystavování faktur k zaplaceným objednávkám. Pro každý napojený systém si vytvořte vlastní klíč, ať ho jde zrušit zvlášť.",
       "showRevoked": "Zobrazit zrušené ({count})",
       "generateFailed": "Klíč se nepodařilo vytvořit",
       "revokeFailed": "Klíč se nepodařilo zrušit",
@@ -3198,7 +3198,7 @@
       },
       "api": {
         "title": "REST API",
-        "hint": "Přes API lze vytvářet a číst faktury, kontakty a další data z e-shopu nebo vlastního systému.",
+        "hint": "Přes API lze číst faktury a vytvářet koncepty faktur, šablony, projekty a záznamy času z e-shopu nebo vlastního systému.",
         "description": "Pro napojení e-shopu, CRM nebo vlastních skriptů vytvořte API klíč. Dokumentace popisuje všechny endpointy.",
         "keys": "Spravovat API klíče",
         "docs": "Dokumentace API"

@@ -1611,11 +1611,11 @@
         "done": "Kész",
         "download": "Letöltés"
       },
-      "docsHint": "Bearer tokenként használja: Authorization: Bearer <key>. A teljes API-leírást az apps/backend/README.md tartalmazza.",
+      "docsHint": "Bearer tokenként használja: Authorization: Bearer <key>. Minden végpontot leír a fejlesztői oldal (/developers) és a Swagger-referencia (/api/docs).",
       "loadError": "Nem sikerült betölteni az API-kulcsokat.",
       "readOnly": "Kulcsot csak a tulajdonos vagy egy adminisztrátor hozhat létre és vonhat vissza.",
       "listTitle": "Az Ön kulcsai",
-      "listHint": "Minden kulcs teljes hozzáféréssel rendelkezik a cége API-jához. Minden csatlakoztatott rendszerhez hozzon létre külön kulcsot, hogy egyenként visszavonhatók legyenek.",
+      "listHint": "Minden kulcs a létrehozáskor választott hozzáférési szinttel rendelkezik: csak olvasás, olvasás és írás (csak piszkozatok, kiállítás, küldés és törlés nélkül), vagy emellett számlák kiállítása kifizetett rendelésekhez. Minden csatlakoztatott rendszerhez hozzon létre külön kulcsot, hogy egyenként visszavonhatók legyenek.",
       "showRevoked": "Visszavontak megjelenítése ({count})",
       "generateFailed": "Nem sikerült létrehozni a kulcsot",
       "revokeFailed": "Nem sikerült visszavonni a kulcsot",
@@ -3198,7 +3198,7 @@
       },
       "api": {
         "title": "REST API",
-        "hint": "Az API-val számlákat, partnereket és mást hozhat létre és olvashat be a webáruházából vagy saját rendszeréből.",
+        "hint": "Az API-val számlákat olvashat, és számlapiszkozatokat, sablonokat, projekteket és időbejegyzéseket hozhat létre a webáruházából vagy saját rendszeréből.",
         "description": "Hozzon létre API-kulcsot webáruház, CRM vagy saját szkriptek csatlakoztatásához. A dokumentáció minden végpontot felsorol.",
         "keys": "API-kulcsok kezelése",
         "docs": "API-dokumentáció"

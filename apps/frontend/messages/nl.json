@@ -1611,11 +1611,11 @@
         "done": "Klaar",
         "download": "Downloaden"
       },
-      "docsHint": "Gebruik hem als bearer-token: Authorization: Bearer <key>. Zie apps/backend/README.md voor de volledige API-referentie.",
+      "docsHint": "Gebruik hem als bearer-token: Authorization: Bearer <key>. Alle endpoints staan op de ontwikkelaarspagina (/developers) en in de Swagger-referentie (/api/docs).",
       "loadError": "API-sleutels konden niet worden geladen.",
       "readOnly": "Alleen de eigenaar of een beheerder kan sleutels aanmaken en intrekken.",
       "listTitle": "Je sleutels",
-      "listHint": "Elke sleutel heeft volledige toegang tot de API van je bedrijf. Maak één sleutel per gekoppeld systeem, zodat je ze afzonderlijk kunt intrekken.",
+      "listHint": "Elke sleutel heeft het toegangsniveau dat je bij het aanmaken koos: alleen lezen, lezen en schrijven (alleen concepten, niet uitreiken, versturen of verwijderen) of daarnaast facturen voor betaalde orders uitreiken. Maak één sleutel per gekoppeld systeem, zodat je ze afzonderlijk kunt intrekken.",
       "showRevoked": "Ingetrokken tonen ({count})",
       "generateFailed": "De sleutel kon niet worden aangemaakt",
       "revokeFailed": "De sleutel kon niet worden ingetrokken",
@@ -3198,7 +3198,7 @@
       },
       "api": {
         "title": "REST API",
-        "hint": "Met de API maak en lees je facturen, contacten en meer vanuit je webshop of eigen systeem.",
+        "hint": "Met de API lees je facturen en maak je conceptfacturen, sjablonen, projecten en tijdregistraties vanuit je webshop of eigen systeem.",
         "description": "Maak een API-sleutel aan om een webshop, CRM of je eigen scripts te koppelen. De documentatie beschrijft elk endpoint.",
         "keys": "API-sleutels beheren",
         "docs": "API-documentatie"
