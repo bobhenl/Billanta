@@ -134,7 +134,8 @@ export class SubscriptionService {
       // "ok", "needs_vies" (checked at purchase) or what to fill in before buying.
       buyer: businessBuyerStatus(t),
       trialOffer: this.trialOffer(t, plan.source),
-      bankTransfer: payee
+      // Proformas are koruna only, which the higher euro list does not sell in.
+      bankTransfer: payee && offeredCheckoutCurrency("CZK", t.country)
         ? {
             enabled: true,
             vatRate: payee.vatRate,
@@ -469,8 +470,15 @@ export class SubscriptionService {
   ) {
     const payee = platformBillingEntity();
     if (!payee) throw new ServiceUnavailableException("bank_transfer_not_configured");
-    // A renewal leans on the check made for the first proforma (platform_ec_sales_list falls back to it).
-    const evidence = opts.renewal ? null : await assertBusinessBuyer(await this.tenant(db, tenantId));
+    // A renewal leans on the check made for the first proforma (platform_ec_sales_list falls back to it),
+    // and keeps a koruna period already bought even on the higher euro list.
+    let evidence = null;
+    if (!opts.renewal) {
+      const t = await this.tenant(db, tenantId);
+      // Proformas are in koruna only, so on the higher euro list a transfer would undercut the card price.
+      if (!offeredCheckoutCurrency("CZK", t.country)) throw new BadRequestException("currency_not_offered");
+      evidence = await assertBusinessBuyer(t);
+    }
     const amounts = proformaAmounts(plan, payee.vatRate, months);
     const number = await this.issueProforma(db, tenantId, userId, { kind: "plan", plan, months, ...amounts }, opts.dueDate);
     this.logger.log(`tenant ${tenantId} requested proforma ${number} (${plan}, ${months} months)`);

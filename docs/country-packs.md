@@ -619,6 +619,9 @@ from the shared `.env`, so it is flipped without a rebuild and apart from
 - such a company can check out in euro only (`currency_not_offered`
   otherwise), so it cannot step around the list by paying in CZK or PLN, and
   the billing panel shows it the euro prices alone;
+- bank-transfer proformas are koruna only, so such a company cannot request
+  one (`currency_not_offered`) and the panel hides the option; the prepaid
+  cron still renews a koruna period bought before the flag;
 - the monthly/yearly switch prices from the subscription's own `priceTier`,
   so a subscription sold before (no `priceTier`) keeps the base price;
 - add-ons and packs keep their one euro price everywhere.

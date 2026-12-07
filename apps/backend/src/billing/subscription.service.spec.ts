@@ -345,4 +345,36 @@ describe("SubscriptionService higher euro list", () => {
     expect(skStatus.prices.plus.EUR).toEqual({ monthly: 1199, yearly: 999 });
     expect(skStatus.prices.plus.CZK).toEqual({ monthly: 28900, yearly: 23900 });
   });
+
+  it("does not let a company on the higher list pay by koruna transfer, but renews a period already bought", async () => {
+    vi.stubEnv("PLATFORM_BILLING_NAME", "Billanta s.r.o.");
+    vi.stubEnv("PLATFORM_BILLING_ICO", "12345678");
+    vi.stubEnv("PLATFORM_BILLING_IBAN", "CZ6508000000192000145399");
+    vi.stubEnv("PLATFORM_BILLING_VAT_RATE", "21");
+
+    const de = company("DE");
+    const deDb = fakeDb([{ pending: 0, seq: "46" }]);
+    await expect(de.service.requestProforma(deDb.db as never, "tenant-1", "user-1", "plus", 1)).rejects.toMatchObject({
+      message: "currency_not_offered",
+    });
+    expect(deDb.inserted).toEqual([]);
+    expect((await de.service.status(fakeDb([]).db as never, "tenant-1")).bankTransfer).toEqual({ enabled: false });
+    await de.service.requestProforma(deDb.db as never, "tenant-1", undefined, "plus", 1, { renewal: true });
+    expect(deDb.inserted).toEqual([expect.objectContaining({ plan: "plus", currency: "CZK" })]);
+
+    vi.restoreAllMocks();
+    const sk = company("SK");
+    const skDb = fakeDb([{ pending: 0, seq: "47" }]);
+    await sk.service.requestProforma(skDb.db as never, "tenant-1", "user-1", "plus", 1);
+    expect(skDb.inserted).toEqual([expect.objectContaining({ plan: "plus", currency: "CZK" })]);
+    expect((await sk.service.status(fakeDb([]).db as never, "tenant-1")).bankTransfer).toMatchObject({ enabled: true });
+
+    // With the flag off a German company may still choose the transfer.
+    vi.stubEnv("PLAN_EUR_HIGH_TIER", "");
+    vi.restoreAllMocks();
+    const off = company("DE");
+    const offDb = fakeDb([{ pending: 0, seq: "48" }]);
+    await off.service.requestProforma(offDb.db as never, "tenant-1", "user-1", "plus", 1);
+    expect(offDb.inserted).toHaveLength(1);
+  });
 });
