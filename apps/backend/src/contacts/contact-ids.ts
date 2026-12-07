@@ -1,5 +1,5 @@
 import { BadRequestException } from "@nestjs/common";
-import { isEuCountry, isLegacyCountry, normalizeFatturaPaRecipient, normalizeTaxIds, type FatturaPaRecipient } from "@faktur/cz-compliance";
+import { isEuCountry, isLegacyCountry, normalizeFatturaPaRecipient, normalizeTaxIds, taxIdFields, type FatturaPaRecipient } from "@faktur/cz-compliance";
 
 type Ids = { ico?: string | null; dic?: string | null };
 
@@ -40,10 +40,24 @@ function withEuPrefix(country: string, dic: string | null | undefined): string |
  * value removes its key, other keys stay. 400 `invalid_tax_id` naming the
  * first invalid key.
  */
-export function mergeEinvoiceIds(stored: Record<string, string> | null | undefined, sent: FatturaPaRecipient): Record<string, string> {
-  const checked = normalizeFatturaPaRecipient(sent);
+export function mergeEinvoiceIds(
+  stored: Record<string, string> | null | undefined,
+  sent: FatturaPaRecipient & { branch?: string },
+  country?: string | null,
+): Record<string, string> {
+  const { branch, ...fatturaPa } = sent;
+  const checked = normalizeFatturaPaRecipient(fatturaPa);
   if (!checked.ok) throw new BadRequestException({ error: "invalid_tax_id", field: checked.invalid });
   const out: Record<string, string> = { ...(stored ?? {}) };
   for (const key of Object.keys(sent)) delete out[key];
-  return { ...out, ...(checked.value as Record<string, string>) };
+  const extra: Record<string, string> = {};
+  if (branch?.trim()) {
+    // The head office or branch number the buyer's pack prints on a tax
+    // invoice (TH, DG Notification No. 199); refused where no pack asks for it.
+    const field = taxIdFields(country).find((f) => f.column === "tax_ids" && f.key === "branch");
+    const value = field?.normalize(branch);
+    if (!field || !value || !field.validate(value)) throw new BadRequestException({ error: "invalid_tax_id", field: "branch" });
+    extra.branch = value;
+  }
+  return { ...out, ...(checked.value as Record<string, string>), ...extra };
 }

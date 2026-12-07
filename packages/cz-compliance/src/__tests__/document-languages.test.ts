@@ -41,13 +41,17 @@ describe('document languages', () => {
     expect(countryDocumentLanguage('at')).toBe('de');
     expect(countryDocumentLanguage('UA')).toBe('uk');
     expect(countryDocumentLanguage('SI')).toBe('sl');
+    expect(countryDocumentLanguage('JP')).toBe('ja');
+    expect(countryDocumentLanguage('TH')).toBe('th');
+    // No Korean document language: KR is not ready (no NTS e-tax invoice transmission).
+    expect(countryDocumentLanguage('KR')).toBe('en');
     // Belgium: nl, fr or de by region, which we do not know.
     expect(countryDocumentLanguage('BE')).toBe('en');
     expect(countryDocumentLanguage('SA')).toBe('en');
     expect(countryDocumentLanguage(null)).toBe('en');
   });
 
-  it('covers the invoice language every pack requires, except Arabic and Thai', () => {
+  it('covers the invoice language every pack requires, except Arabic', () => {
     const missing: string[] = [];
     for (const [code, pack] of Object.entries(COUNTRY_PACKS)) {
       const required = pack.invoice.language?.required ?? [];
@@ -56,6 +60,6 @@ describe('document languages', () => {
       // A pack whose language we speak defaults to it (BE picks by region, so not checked here).
       else if (required.length === 1) expect(countryDocumentLanguage(code)).toBe(required[0]);
     }
-    expect(missing.sort()).toEqual(['OM:ar', 'SA:ar', 'TH:th']);
+    expect(missing.sort()).toEqual(['OM:ar', 'SA:ar']);
   });
 });

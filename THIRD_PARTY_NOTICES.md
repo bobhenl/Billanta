@@ -53,6 +53,19 @@ SOFTWARE.
   `apps/frontend/assets/og/DejaVuSans*.ttf`, verbatim copies used to render the
   Open Graph cards (`app/og/`). Licence text: `apps/frontend/assets/og/DejaVu-LICENSE.txt`.
 
+## Bundled PDF fonts (apps/backend/assets/fonts)
+
+Both under the SIL Open Font License 1.1, verbatim, unmodified files; the
+licence text sits next to each font. pdfkit embeds only the glyphs a document
+uses.
+
+- **Noto Sans JP** Regular and Bold (Google / Adobe, the Japanese subset of
+  Noto Sans CJK, https://github.com/notofonts/noto-cjk, `Sans/SubsetOTF/JP`):
+  Japanese invoices. Licence: `NotoSansJP-OFL.txt`.
+- **Sarabun** Regular and Bold (Cadson Demak,
+  https://github.com/google/fonts/tree/main/ofl/sarabun): Thai invoices.
+  Licence: `Sarabun-OFL.txt`.
+
 The QR Faktura (SID) and QR Platba (SPAYD) formats are public specifications
 of the Czech Banking Association (qr-faktura.cz, qr-platba.cz).
 

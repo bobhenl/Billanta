@@ -1,8 +1,8 @@
-import { BadRequestException, Body, Controller, Get, HttpCode, HttpException, HttpStatus, Ip, NotFoundException, Param, Post, Req, Res } from "@nestjs/common";
+import { BadRequestException, Body, Controller, Get, HttpCode, HttpException, HttpStatus, Ip, NotFoundException, Param, Post, Query, Req, Res } from "@nestjs/common";
 import { z } from "zod";
 import type { Request, Response } from "express";
 import { ApiOperation, ApiTags } from "@nestjs/swagger";
-import { PDF_FONT_FILES } from "../invoices/invoice-pdf.service";
+import { pdfFontFile } from "../invoices/invoice-pdf.service";
 import { PublicInvoicesService } from "./public-invoices.service";
 import { SlidingWindowLimiter, visitorBucket, visitorIp } from "../guest-invoices/guest-limits";
 
@@ -110,10 +110,11 @@ export class PublicInvoicesController {
 
   @Get("pdf-fonts/:weight")
   @ApiOperation({ summary: "DejaVu Sans (regular | bold), for the client's browser that draws an encrypted document's PDF" })
-  pdfFont(@Param("weight") weight: string, @Res() res: Response): void {
-    if ((weight !== "regular" && weight !== "bold") || !PDF_FONT_FILES) throw new NotFoundException("font_not_found");
-    res.set({ "Content-Type": "font/ttf", "Cache-Control": "public, max-age=604800, immutable", "X-Content-Type-Options": "nosniff" });
-    res.sendFile(PDF_FONT_FILES[weight]);
+  pdfFont(@Param("weight") weight: string, @Query("script") script: string | undefined, @Res() res: Response): void {
+    const file = pdfFontFile(weight, script);
+    if (!file) throw new NotFoundException("font_not_found");
+    res.set({ "Content-Type": file.type, "Cache-Control": "public, max-age=604800, immutable", "X-Content-Type-Options": "nosniff" });
+    res.sendFile(file.path);
   }
 
   @Get(":token/attachments/:attachmentId")

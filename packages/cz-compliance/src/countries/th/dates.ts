@@ -30,6 +30,17 @@ export function thHolidays(year: number): string[] {
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
+const S83 = {
+  title: 'ประมวลรัษฎากร มาตรา 83 – P.P.30 by the 15th of the following month',
+  url: 'https://www.rd.go.th/5207.html',
+};
+const EFILING_MOF_7 = {
+  title: 'ประกาศกระทรวงการคลัง (ฉบับที่ 7) – e-filing P.P.30 by the 23rd',
+  url: 'https://www.rd.go.th/fileadmin/user_upload/kormor/newlaw/mofexpandfornet7A.pdf',
+};
+const EFILING_UNTIL = '2027-01-31';
+const CHECKED = '2026-12-07';
+
 /**
  * P.P.30 is due by the 15th of the following month on paper (Revenue Code
  * s. 83) or the 23rd when filed online (8-day extension, MoF Notification
@@ -40,17 +51,23 @@ const pad = (n: number) => String(n).padStart(2, '0');
 export function thDeadlines(year: number): CountryTaxDeadline[] {
   const out: CountryTaxDeadline[] = [];
   for (let m = 1; m <= 12; m++) {
+    const due = `${year}-${pad(m)}-15`;
     out.push({
-      date: `${year}-${pad(m)}-15`,
+      date: due,
       kind: 'vat_return',
       title: { th: 'ยื่นแบบ ภ.พ.30 (กระดาษ)', en: 'VAT return P.P.30 (paper)' },
       appliesTo: 'VAT-registered businesses, previous month',
+      source: S83,
+      checked: CHECKED,
     });
     out.push({
       date: `${year}-${pad(m)}-23`,
       kind: 'vat_return_efiling',
       title: { th: 'ยื่นแบบ ภ.พ.30 (ออนไลน์)', en: 'VAT return P.P.30 (e-filing)' },
       appliesTo: 'VAT-registered businesses filing online, previous month',
+      // The extension covers returns originally due up to 2027-01-31 only;
+      // later 23rds stay unsourced, so they are not shown until it is renewed.
+      ...(due <= EFILING_UNTIL ? { source: EFILING_MOF_7, checked: CHECKED } : {}),
     });
   }
   out.push({

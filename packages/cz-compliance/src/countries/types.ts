@@ -58,7 +58,31 @@ export interface TaxIdSpec {
   validate(value: string): boolean;
   /** Whether a business invoice must show it (when the supplier has one). */
   requiredOnInvoice: boolean;
+  /**
+   * Storage key in `tax_ids` when a pack has more than one ID of the same
+   * kind, e.g. TH 'branch' next to the 'vat' tax ID. Defaults to `kind`.
+   */
+  key?: string;
+  /**
+   * How the value prints on a document, when the law words it rather than
+   * printing the bare number (TH: 00000 is "สำนักงานใหญ่" / "Head office").
+   * Returns the whole line, label included.
+   */
+  format?(value: string, lang: string): string;
   source?: Source;
+}
+
+/**
+ * How the tax on an invoice is rounded, when the law fixes it. Unset: the
+ * CZ/SK way (tax per rate rounded to two decimals).
+ */
+export interface TaxRounding {
+  /** JP: one rounding per tax rate per invoice, never per line (消費税法施行令 art. 70-10). */
+  scope: 'per_rate_per_invoice';
+  /** The direction; JP leaves it to the business, truncation (切捨て) is the usual one. */
+  mode: 'down' | 'half_up' | 'up';
+  rule: string;
+  source: Source;
 }
 
 export interface TaxRate {
@@ -159,6 +183,12 @@ export interface InvoiceRules {
   language?: { required?: readonly string[]; note?: string };
   /** Tax amounts must also be shown in the home currency when invoicing in another one. */
   homeCurrencyTaxRequired: boolean;
+  taxRounding?: TaxRounding;
+  /**
+   * Lines at a reduced rate must say so (JP 軽減対象資産の譲渡等である旨):
+   * they get `mark` after the description and `legend` under the table.
+   */
+  reducedRateMark?: { mark: string; legend: LocalizedText; rule: string; source: Source };
   /** Years the issuer must keep invoices. */
   retentionYears: number;
   source?: Source;

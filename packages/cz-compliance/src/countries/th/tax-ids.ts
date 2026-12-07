@@ -23,3 +23,28 @@ export function isValidThTaxId(value: string): boolean {
 export function isValidThBankAccount(value: string): boolean {
   return /^(\d{10}|\d{12})$/.test(value.replace(/[\s-]/g, ''));
 }
+
+/**
+ * The establishment that issues or receives a tax invoice: "สำนักงานใหญ่"
+ * (head office) or the 5-digit branch number from the VAT registration
+ * certificate. DG Notification on VAT No. 199, clauses 8 and 9, allows head
+ * office written as 00000 and a branch as its 5 digits, so the number is
+ * stored and the words are printed. "สาขาที่ 1" is accepted as 00001.
+ */
+export function normalizeThBranch(value: string): string {
+  const v = value.trim();
+  if (/^(สำนักงานใหญ่|สนญ\.?|head ?office|ho|hq)$/i.test(v)) return '00000';
+  const digits = v.replace(/^(สาขาที่|สาขา|branch( no\.?)?)\s*/i, '').replace(/[\s-]/g, '');
+  return /^\d{1,5}$/.test(digits) ? digits.padStart(5, '0') : digits;
+}
+
+export function isValidThBranch(value: string): boolean {
+  return /^\d{5}$/.test(value);
+}
+
+/** The branch line as the notification words it, in Thai or English. */
+export function formatThBranch(value: string, lang: string): string {
+  const head = value === '00000';
+  if (lang === 'th') return head ? 'สำนักงานใหญ่' : `สาขาที่ ${value}`;
+  return head ? 'Head office' : `Branch No. ${value}`;
+}

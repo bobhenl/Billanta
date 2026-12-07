@@ -1381,7 +1381,9 @@
       "moreDetails": "Altri dettagli",
       "companyId": "Numero di registrazione",
       "vatId": "Partita IVA",
-      "taxIdInvalid": "Questo numero non corrisponde al formato del paese del cliente."
+      "taxIdInvalid": "Questo numero non corrisponde al formato del paese del cliente.",
+      "branch": "Sede o filiale",
+      "branchHint": "Un acquirente thailandese registrato ai fini IVA è indicato nella fattura fiscale con la sede (00000 o «สำนักงานใหญ่») o con il numero di filiale a 5 cifre del certificato di registrazione."
     },
     "detail": {
       "title": "Dettaglio contatto",

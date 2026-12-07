@@ -7,9 +7,14 @@ import { jpDeadlines, jpHolidays } from '../countries/jp/dates.js';
 import { isValidJpBankAccount, isValidJpCorporateNumber, isValidJpInvoiceRegistrationNumber } from '../countries/jp/tax-ids.js';
 import { TH } from '../countries/th/index.js';
 import { thDeadlines, thHolidays } from '../countries/th/dates.js';
-import { isValidThBankAccount, isValidThTaxId } from '../countries/th/tax-ids.js';
+import { formatThBranch, isValidThBankAccount, isValidThBranch, isValidThTaxId, normalizeThBranch } from '../countries/th/tax-ids.js';
+import { KR } from '../countries/kr/index.js';
+import { krDeadlines, krHolidays } from '../countries/kr/dates.js';
+import { formatKrBusinessNumber, isValidKrBusinessNumber, normalizeKrBusinessNumber } from '../countries/kr/tax-ids.js';
+import { isPackReducedRate, packReducedRateMark, packTaxRounding, roundTaxAmount, taxIdFields } from '../country-profile.js';
+import { wrapThaiText } from '../invoice-pdf.js';
 
-describe.each([TH, JP, HK])('$code pack', (pack) => {
+describe.each([TH, JP, HK, KR])('$code pack', (pack) => {
   it('passes the contract checks', () => {
     expect(countryPackProblems(pack)).toEqual([]);
   });
@@ -30,6 +35,10 @@ describe('TH', () => {
     expect(isValidThTaxId('0107544000108')).toBe(true);
     expect(isValidThTaxId('0-1075-44000-10-8')).toBe(true);
     expect(isValidThTaxId('0107544000109')).toBe(false);
+    // Built with the algorithm, not real IDs: they tell weights 13..2 from 12..1.
+    expect(isValidThTaxId('3101234567893')).toBe(true);
+    expect(isValidThTaxId('3101234567898')).toBe(false);
+    expect(isValidThTaxId('0105555123450')).toBe(true);
     expect(isValidThTaxId('010754400010')).toBe(false);
     expect(isValidThTaxId('')).toBe(false);
   });
@@ -138,5 +147,144 @@ describe('HK', () => {
     expect(HK.holidays(2027)).toContain('2027-12-27');
     // Easter 2030 is 21 April.
     expect(HK.holidays(2030)).toEqual(expect.arrayContaining(['2030-04-19', '2030-04-20', '2030-04-22']));
+  });
+});
+
+describe('TH head office / branch', () => {
+  it('stores the 5-digit number from the words or digits', () => {
+    expect(normalizeThBranch('สำนักงานใหญ่')).toBe('00000');
+    expect(normalizeThBranch('Head office')).toBe('00000');
+    expect(normalizeThBranch('สาขาที่ 1')).toBe('00001');
+    expect(normalizeThBranch('Branch No. 00012')).toBe('00012');
+    expect(isValidThBranch('00012')).toBe(true);
+    expect(isValidThBranch('0012')).toBe(false);
+    expect(isValidThBranch(normalizeThBranch('branch 123456'))).toBe(false);
+  });
+
+  it('prints the words of DG Notification No. 199', () => {
+    expect(formatThBranch('00000', 'th')).toBe('สำนักงานใหญ่');
+    expect(formatThBranch('00003', 'th')).toBe('สาขาที่ 00003');
+    expect(formatThBranch('00000', 'en')).toBe('Head office');
+    expect(formatThBranch('00003', 'en')).toBe('Branch No. 00003');
+  });
+
+  it('is a tax_ids field with its own key and formatter', () => {
+    const branch = taxIdFields('TH').find((f) => f.key === 'branch')!;
+    expect(branch.column).toBe('tax_ids');
+    expect(branch.format?.('00000', 'th')).toBe('สำนักงานใหญ่');
+  });
+
+  it('sources the e-filing 23rd only while the extension runs', () => {
+    const vat = (y: number) => thDeadlines(y).filter((d) => d.kind.startsWith('vat_return'));
+    expect(vat(2027).find((d) => d.date === '2027-01-23')?.source).toBeDefined();
+    const feb = vat(2027).find((d) => d.date === '2027-02-23');
+    expect(feb).toBeDefined();
+    expect(feb?.source).toBeUndefined();
+    expect(vat(2026).find((d) => d.date === '2026-12-15')?.source?.url).toContain('rd.go.th');
+  });
+});
+
+describe('JP qualified invoice tax', () => {
+  it('rounds once per rate per invoice, down to whole yen', () => {
+    expect(packTaxRounding('JP', 'JPY')).toEqual({ mode: 'down', decimals: 0 });
+    expect(packTaxRounding('jp', null)).toEqual({ mode: 'down', decimals: 0 });
+    // A foreign-currency invoice keeps the currency's cents.
+    expect(packTaxRounding('JP', 'USD')).toEqual({ mode: 'down', decimals: 2 });
+    expect(packTaxRounding('DE', 'EUR')).toBeNull();
+    expect(packTaxRounding('CZ', 'CZK')).toBeNull();
+  });
+
+  it('truncates symmetrically and ignores float noise', () => {
+    const yen = { mode: 'down', decimals: 0 } as const;
+    // Two 8 % lines of 1,049 yen: 83.92 + 83.92 = 167.84, so 167, where
+    // rounding each line first would give 83 + 83 = 166.
+    expect(roundTaxAmount(1049 * 0.08 + 1049 * 0.08, yen)).toBe(167);
+    expect(roundTaxAmount(1049 * 0.08, yen) * 2).toBe(166);
+    expect(roundTaxAmount(-167.84, yen)).toBe(-167);
+    expect(Object.is(roundTaxAmount(-0.4, yen), 0)).toBe(true);
+    expect(roundTaxAmount(0.1 * 3, { mode: 'down', decimals: 1 })).toBe(0.3);
+    // 0.29 * 100 is 28.999999999999996 in floating point.
+    expect(roundTaxAmount(0.29, { mode: 'down', decimals: 2 })).toBe(0.29);
+    expect(roundTaxAmount(2.5, { mode: 'half_up', decimals: 0 })).toBe(3);
+    expect(roundTaxAmount(2.1, { mode: 'up', decimals: 0 })).toBe(3);
+  });
+
+  it('marks reduced-rate lines with a legend', () => {
+    expect(packReducedRateMark('JP', 'ja')).toEqual({ mark: '※', legend: '※は軽減税率（8%）対象' });
+    expect(packReducedRateMark('JP', 'en')?.legend).toContain('8 %');
+    expect(packReducedRateMark('DE', 'de')).toBeNull();
+    expect(isPackReducedRate('JP', 8, '2026-12-01')).toBe(true);
+    expect(isPackReducedRate('JP', 10, '2026-12-01')).toBe(false);
+    expect(isPackReducedRate('JP', 0, '2026-12-01')).toBe(false);
+    expect(isPackReducedRate('JP', null, '2026-12-01')).toBe(false);
+  });
+
+  it('sources the 2026 and 2027 due dates', () => {
+    for (const y of [2026, 2027]) {
+      const dated = jpDeadlines(y).filter((d) => d.source);
+      expect(dated.length).toBeGreaterThan(0);
+      expect(dated.every((d) => d.checked === '2026-12-07')).toBe(true);
+    }
+  });
+});
+
+describe('wrapThaiText', () => {
+  const text = 'ค่าบริการพัฒนาซอฟต์แวร์รายเดือนสำหรับลูกค้า';
+  const measure = (s: string) => s.length;
+
+  it('breaks only between words, within the width', () => {
+    const lines = wrapThaiText(text, 12, measure).split('\n');
+    expect(lines.length).toBeGreaterThan(1);
+    expect(lines.join('')).toBe(text);
+    for (const line of lines) {
+      // A vowel or tone mark parted from its consonant would start a line.
+      expect(line).not.toMatch(/^[ัิ-ฺ็-๎]/);
+      expect(measure(line)).toBeLessThanOrEqual(12);
+    }
+  });
+
+  it('leaves text without Thai and short text alone', () => {
+    expect(wrapThaiText('Consulting services for December', 5, measure)).toBe('Consulting services for December');
+    expect(wrapThaiText('ค่าบริการ', 100, measure)).toBe('ค่าบริการ');
+  });
+});
+
+describe('KR', () => {
+  it('validates the business registration number check digit', () => {
+    expect(isValidKrBusinessNumber('1248100998')).toBe(true);
+    expect(isValidKrBusinessNumber(normalizeKrBusinessNumber('124-81-00998'))).toBe(true);
+    expect(isValidKrBusinessNumber('1248100999')).toBe(false);
+    expect(isValidKrBusinessNumber('2208100998')).toBe(false);
+    expect(isValidKrBusinessNumber('124810099')).toBe(false);
+    expect(formatKrBusinessNumber('1248100998')).toBe('124-81-00998');
+  });
+
+  it('has 10 % VAT in whole won and the NTS e-tax invoice mandate', () => {
+    expect(KR.indirectTax.rateSets.at(-1)!.rates.map((r) => r.rate)).toEqual([10, 0]);
+    expect(KR.currencyMinorUnits).toBe(0);
+    expect(KR.invoice.title?.standard.ko).toBe('세금계산서');
+    expect(KR.einvoicing).toEqual([expect.objectContaining({ scope: 'b2b', model: 'real_time_reporting', from: 'in_force' })]);
+    expect(KR.caveats[0]).toMatch(/^NOT READY/);
+  });
+
+  it('lists the 2026 holidays incl. the restored Labour and Constitution days', () => {
+    expect(krHolidays(2026)).toEqual(expect.arrayContaining(['2026-05-01', '2026-07-17', '2026-06-03', '2026-09-25', '2026-10-05']));
+    // Unpublished year: solar dates only.
+    expect(krHolidays(2030)).toContain('2030-03-01');
+    expect(krHolidays(2030)).toHaveLength(10);
+  });
+
+  it('matches the NTS 2026 calendar and moves deadlines off holidays', () => {
+    const d = Object.fromEntries(krDeadlines(2026).map((x) => [x.kind, x.date]));
+    expect(d).toEqual({
+      vat_final_2: '2026-01-26',
+      corporate_tax_dec_fy: '2026-03-31',
+      vat_preliminary_1: '2026-04-27',
+      income_tax_individual: '2026-06-01',
+      vat_final_1: '2026-07-27',
+      vat_preliminary_2: '2026-10-26',
+    });
+    expect(krDeadlines(2026).every((x) => x.source && x.checked)).toBe(true);
+    expect(krDeadlines(2030).some((x) => x.source)).toBe(false);
   });
 });

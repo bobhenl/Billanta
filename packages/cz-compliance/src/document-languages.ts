@@ -6,12 +6,13 @@
  *
  * Some countries require the local language on the invoice (FR: CGI
  * art. 289 and the Toubon law, BG, SI, HR, PT, RO: see each pack's
- * `invoice.language`). Arabic and Thai are not here: they need a font and
- * text shaping the PDF renderer does not have.
+ * `invoice.language`). Japanese and Thai print in their own embedded fonts
+ * (apps/backend/assets/fonts). Arabic is not here: it needs right-to-left
+ * layout the PDF renderer does not have.
  */
 import { isActiveCountry } from './tenant-country.js';
 
-export const DOCUMENT_LANGUAGES = ['cs', 'sk', 'en', 'de', 'pl', 'fr', 'es', 'it', 'nl', 'pt', 'hu', 'ro', 'uk', 'bg', 'sl', 'hr'] as const;
+export const DOCUMENT_LANGUAGES = ['cs', 'sk', 'en', 'de', 'pl', 'fr', 'es', 'it', 'nl', 'pt', 'hu', 'ro', 'uk', 'bg', 'sl', 'hr', 'ja', 'th'] as const;
 export type DocumentLanguage = (typeof DOCUMENT_LANGUAGES)[number];
 
 export function isDocumentLanguage(value: unknown): value is DocumentLanguage {
@@ -42,6 +43,8 @@ export const DOCUMENT_LANGUAGE_NAMES: Record<DocumentLanguage, string> = {
   bg: 'Български',
   sl: 'Slovenščina',
   hr: 'Hrvatski',
+  ja: '日本語',
+  th: 'ไทย',
 };
 
 /**
@@ -66,6 +69,9 @@ export const DOCUMENT_INTL_LOCALE: Record<DocumentLanguage, string> = {
   bg: 'bg-BG',
   sl: 'sl-SI',
   hr: 'hr-HR',
+  ja: 'ja-JP',
+  // Thai dates print in the Buddhist era (2569 for 2026), as Thai invoices do.
+  th: 'th-TH',
 };
 
 /**
@@ -105,6 +111,8 @@ const COUNTRY_LANGUAGE: Record<string, DocumentLanguage> = {
   HR: 'hr',
   GB: 'en',
   IE: 'en',
+  JP: 'ja',
+  TH: 'th',
 };
 
 export function countryDocumentLanguage(country: string | null | undefined): DocumentLanguage {

@@ -21,7 +21,7 @@ import {
   UseInterceptors,
 } from "@nestjs/common";
 import { FileFieldsInterceptor, FileInterceptor } from "@nestjs/platform-express";
-import { PDF_FONT_FILES } from "./invoice-pdf.service";
+import { pdfFontFile } from "./invoice-pdf.service";
 import { MAX_ONE_TIME_FILE_BYTES, MAX_ONE_TIME_FILES, sealedSendFiles, type UploadedPart } from "./sealed-send-files";
 import type { UploadedFileLike } from "../vault/sealed-files";
 import { ApiBearerAuth, ApiBody, ApiConsumes, ApiOperation, ApiTags } from "@nestjs/swagger";
@@ -201,10 +201,11 @@ export class InvoicesController {
   @Get("pdf-fonts/:weight")
   @UseGuards(JwtAuthGuard)
   @ApiOperation({ summary: "DejaVu Sans (regular | bold) used by the invoice PDF" })
-  pdfFont(@Param("weight") weight: string, @Res() res: Response): void {
-    if ((weight !== "regular" && weight !== "bold") || !PDF_FONT_FILES) throw new NotFoundException("font_not_found");
-    res.set({ "Content-Type": "font/ttf", "Cache-Control": "private, max-age=604800, immutable", "X-Content-Type-Options": "nosniff" });
-    res.sendFile(PDF_FONT_FILES[weight]);
+  pdfFont(@Param("weight") weight: string, @Query("script") script: string | undefined, @Res() res: Response): void {
+    const file = pdfFontFile(weight, script);
+    if (!file) throw new NotFoundException("font_not_found");
+    res.set({ "Content-Type": file.type, "Cache-Control": "private, max-age=604800, immutable", "X-Content-Type-Options": "nosniff" });
+    res.sendFile(file.path);
   }
 
   @Get("item-suggestions")

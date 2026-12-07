@@ -1381,7 +1381,9 @@
       "moreDetails": "More details",
       "companyId": "Company ID",
       "vatId": "VAT ID",
-      "taxIdInvalid": "This ID does not match the format of the customer's country."
+      "taxIdInvalid": "This ID does not match the format of the customer's country.",
+      "branch": "Head office or branch",
+      "branchHint": "A Thai VAT-registered buyer is named on the tax invoice with its head office (00000 or \"สำนักงานใหญ่\") or the 5-digit branch number from its VAT certificate."
     },
     "detail": {
       "title": "Contact detail",

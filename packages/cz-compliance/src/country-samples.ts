@@ -163,6 +163,27 @@ const NAMES: Readonly<Record<string, CountrySampleNames>> = {
     person: p('Chan Tai Man', 'Flat 12A, 5 Tai Po Road', 'New Territories', ''),
     localAccount: 'Bank code 000, account 000-123456-001',
   },
+  JP: {
+    company: p('株式会社みどりの木デザイン', '神南2-14-7', '東京都渋谷区', '150-0041'),
+    freelancer: p('佐倉 葵', '本町3-8-2', '大阪府大阪市中央区', '541-0053'),
+    customers: [p('有限会社しおかぜ珈琲', '海岸通1-5-3', '神奈川県横浜市中区', '231-0002'), p('株式会社やまびこ木工所', '旭町4-2-10', '長野県松本市', '390-0871'), p('合同会社ほしぞら旅舎', '大手町2-6-1', '北海道函館市', '040-0064')],
+    person: p('田中 健太', '桜丘5-3-12', '東京都世田谷区', '156-0054'),
+    localAccount: 'Bank 0000, branch 000, ordinary account 0001234',
+  },
+  TH: {
+    company: p('บริษัท ใบไม้เขียว ดิจิทัล จำกัด', '88/12 ถนนนิมมานเหมินท์', 'เชียงใหม่', '50200'),
+    freelancer: p('สุนิสา แก้วมณี', '45 ซอยสุขุมวิท 31', 'กรุงเทพมหานคร', '10110'),
+    customers: [p('บริษัท ทะเลคราม ทัวร์ จำกัด', '19 ถนนทวีวงศ์ ป่าตอง', 'ภูเก็ต', '83150'), p('ห้างหุ้นส่วนจำกัด บ้านไม้สัก เฟอร์นิเจอร์', '7 ถนนมิตรภาพ', 'ขอนแก่น', '40000'), p('บริษัท สวนชาลมหนาว จำกัด', '210 ถนนพหลโยธิน', 'เชียงราย', '57000')],
+    person: p('ธนากร ศรีสุข', '23 ถนนราชดำเนิน', 'นครศรีธรรมราช', '80000'),
+    localAccount: 'Bank 000, account 000-0-00123-4',
+  },
+  KR: {
+    company: p('주식회사 푸른솔디자인', '테헤란로 152길 7', '서울특별시 강남구', '06236'),
+    freelancer: p('김하늘', '해운대로 570번길 12', '부산광역시 해운대구', '48094'),
+    customers: [p('주식회사 바다빛여행', '중앙로 41', '제주특별자치도 제주시', '63166'), p('한결목공방 주식회사', '동성로3길 18', '대구광역시 중구', '41940'), p('유한회사 들꽃베이커리', '충장로 55', '광주광역시 동구', '61475')],
+    person: p('이준호', '월드컵로25길 9', '서울특별시 마포구', '04003'),
+    localAccount: 'Bank 000, account 000-000000-00-000',
+  },
   US: {
     company: p('Maple Ridge Studio LLC', '1420 Pine Street', 'Portland, OR', '97205'),
     freelancer: p('Emily Carter', '86 Willow Avenue', 'Austin, TX', '78704'),
@@ -201,7 +222,7 @@ export function sampleNames(code: string): CountrySampleNames {
  */
 const PRICE_SCALE: Readonly<Record<string, number>> = {
   EUR: 1, GBP: 1, CHF: 1, USD: 1, AUD: 1.5, NZD: 1.7, CAD: 1.5, SGD: 1.5, HKD: 8, AED: 4, BHD: 0.4, QAR: 4, OMR: 0.4, SAR: 4,
-  SEK: 11, DKK: 7.5, NOK: 11, ISK: 150, PLN: 4, HUF: 400, RON: 5, BGN: 2, JPY: 160, THB: 40,
+  SEK: 11, DKK: 7.5, NOK: 11, ISK: 150, PLN: 4, HUF: 400, RON: 5, BGN: 2, JPY: 160, THB: 40, KRW: 1500,
 };
 
 /** `euros` in `currency`, rounded to two significant digits so it looks like a price someone set. */

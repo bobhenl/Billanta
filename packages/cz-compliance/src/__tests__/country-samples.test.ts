@@ -62,6 +62,18 @@ describe('countryInvoiceSample', () => {
     expect(s.supplier.name).not.toBe(s.customer.name);
   });
 
+  it.each([
+    ['JP', 'JPY', 10],
+    ['TH', 'THB', 7],
+    ['KR', 'KRW', 10],
+  ])('%s: fictitious parties in the local script and the local rate', (cc, currency, rate) => {
+    const s = countryInvoiceSample(cc, DAY)!;
+    expect(hasSampleNames(cc)).toBe(true);
+    expect([s.currency, s.standardRate]).toEqual([currency, rate]);
+    expect(s.supplier.name).not.toBe(s.customer.name);
+    expect(s.supplier.name).toMatch(/[^\x00-\x7F]/);
+  });
+
   it('follows the pack, not a fixed table', () => {
     const gb = countryInvoiceSample('GB', DAY)!;
     const de = countryInvoiceSample('DE', DAY, 'de')!;

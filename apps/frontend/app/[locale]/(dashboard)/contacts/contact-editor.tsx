@@ -5,7 +5,7 @@ import { RegistryPicker, useCompanyRegistry } from '@/components/registry-picker
 import { Typeahead, type TypeaheadGroup } from '@/components/typeahead';
 import { type FormEvent, useEffect, useState, useTransition } from 'react';
 import { BadgeCheck, Building2, ChevronDown, Loader2, LockKeyhole, RefreshCw, User } from 'lucide-react';
-import { isLegacyCountry, isSealed, taxIdLabel } from '@faktur/cz-compliance';
+import { isLegacyCountry, isSealed, taxIdFields, taxIdLabel } from '@faktur/cz-compliance';
 import { useVault } from '@/components/vault/vault-provider';
 import { contactIsSealed, contactsConfidential, openContact, sealContact, sealsContacts } from '@/lib/vault/contacts';
 import { useLocale, useTranslations } from 'next-intl';
@@ -45,7 +45,7 @@ const EMPTY: ContactInput = {
 
 type EInvoiceIds = NonNullable<ContactInput['taxIds']>;
 
-const pickEinvoiceIds = (ids: Record<string, string> | null | undefined): EInvoiceIds => ({ tax: ids?.tax ?? '', sdi: ids?.sdi ?? '', pec: ids?.pec ?? '' });
+const pickEinvoiceIds = (ids: Record<string, string> | null | undefined): EInvoiceIds => ({ tax: ids?.tax ?? '', sdi: ids?.sdi ?? '', pec: ids?.pec ?? '', branch: ids?.branch ?? '' });
 
 // The stored tax_ids are edited through their own state (einvoiceIds), not the form.
 function formOf<T extends { taxIds?: unknown }>(contact: T) {
@@ -96,6 +96,8 @@ export function ContactEditor({
   const locale = useLocale();
   // A Czech or Slovak customer has an 8-digit IČO; anyone else the ID of their own country (HRB, NIP, KVK…).
   const buyerCountry = (form.addressCountry || 'CZ').toUpperCase();
+  // A pack that prints the buyer's head office or branch on the tax invoice (TH).
+  const branchField = taxIdFields(buyerCountry).find((f) => f.column === 'tax_ids' && f.key === 'branch');
   const legacyBuyer = isLegacyCountry(buyerCountry);
   const icoLabel = legacyBuyer ? 'IČO' : (taxIdLabel(buyerCountry, 'ico', locale) ?? t('companyId'));
   const dicLabel = legacyBuyer ? 'DIČ' : (taxIdLabel(buyerCountry, 'dic', locale) ?? t('vatId'));
@@ -207,6 +209,7 @@ export function ContactEditor({
       ...(buyerCountry === 'IT' && {
         taxIds: { tax: (einvoiceIds.tax ?? '').trim(), sdi: (einvoiceIds.sdi ?? '').trim(), pec: (einvoiceIds.pec ?? '').trim() }
       }),
+      ...(branchField && { taxIds: { branch: (einvoiceIds.branch ?? '').trim() } }),
       ...(aresVerified !== undefined && { aresVerified })
     };
     // POST's schema has no nullable ico/dic/email – omit empty ones there.
@@ -475,6 +478,14 @@ export function ContactEditor({
             </button>
           )}
         </label>
+        )}
+        {branchField && (
+          <label className="block sm:col-span-2">
+            <span className={label}>
+              <InfoHint hint={t('branchHint')}>{t('branch')}</InfoHint>
+            </span>
+            <input className={field} maxLength={16} placeholder={branchField.example} value={einvoiceIds.branch ?? ''} onChange={setEinvoiceId('branch')} />
+          </label>
         )}
         {buyerCountry === 'IT' && (
           <fieldset className="grid gap-3 rounded-xl border border-border p-3 sm:col-span-2 sm:grid-cols-3">

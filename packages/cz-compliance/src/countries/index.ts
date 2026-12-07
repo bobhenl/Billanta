@@ -23,6 +23,7 @@ import { IE } from './ie/index.js';
 import { IS } from './is/index.js';
 import { IT } from './it/index.js';
 import { JP } from './jp/index.js';
+import { KR } from './kr/index.js';
 import { LI } from './li/index.js';
 import { LT } from './lt/index.js';
 import { LU } from './lu/index.js';
@@ -52,7 +53,7 @@ import { US } from './us/index.js';
  * docs/expansion/architecture.md phase 1.
  */
 export const COUNTRY_PACKS: Readonly<Record<CountryCode, CountryPack>> = Object.fromEntries(
-  [AE, AT, AU, BE, BG, BH, CA, CH, CY, DE, DK, EE, ES, FI, FR, GB, GR, HK, HR, HU, IE, IS, IT, JP, LI, LT, LU, LV, MT, NL, NO, NZ, OM, PL, PT, QA, RO, SA, SE, SG, SI, TH, US].map((p) => [p.code, p])
+  [AE, AT, AU, BE, BG, BH, CA, CH, CY, DE, DK, EE, ES, FI, FR, GB, GR, HK, HR, HU, IE, IS, IT, JP, KR, LI, LT, LU, LV, MT, NL, NO, NZ, OM, PL, PT, QA, RO, SA, SE, SG, SI, TH, US].map((p) => [p.code, p])
 );
 
 export const countryPack = (code: string | null | undefined): CountryPack | undefined =>

@@ -106,18 +106,42 @@ export function jpDeadlines(year: number): CountryTaxDeadline[] {
       kind: 'income_tax_individual',
       title: { ja: '所得税の確定申告期限', en: 'Income tax return (individuals)' },
       appliesTo: 'individuals, previous calendar year',
+      audience: 'sole_trader',
+      source: DUE_DATES,
+      checked: CHECKED,
     },
     {
       date: nextBusinessDay(iso(year, 3, 31)),
       kind: 'consumption_tax_individual',
       title: { ja: '消費税の確定申告期限（個人事業者）', en: 'Consumption tax return (sole proprietors)' },
       appliesTo: 'taxable sole proprietors, previous calendar year',
+      audience: 'sole_trader',
+      source: DUE_DATES,
+      checked: CHECKED,
     },
     {
       date: nextBusinessDay(iso(year, 5, 31)),
       kind: 'corporate_tax_march_fy',
       title: { ja: '法人税・消費税の確定申告期限（3月決算）', en: 'Corporation and consumption tax returns (March year end)' },
       appliesTo: 'corporations with a fiscal year ending 31 March',
+      audience: 'everyone',
+      // Other year ends: two months after the end, so only the common one is listed.
+      optIn: true,
+      source: DUE_DATES,
+      checked: CHECKED,
     },
   ];
 }
+
+/**
+ * NTA due-date page (納期限): income tax by 15 March, individual consumption
+ * tax by 31 March, corporation consumption tax within two months of the year
+ * end, and a due date on a Saturday, Sunday or holiday moves to the next day
+ * (国税通則法 art. 10(2)). It lists 令和9年3月15日（月） and 3月31日（水）
+ * for the 2026 returns, which these functions give.
+ */
+const DUE_DATES = {
+  title: 'National Tax Agency – 納期限 (due dates of returns and payments)',
+  url: 'https://www.nta.go.jp/taxes/nozei/nofu/24200042/noufu_kigen.htm',
+};
+const CHECKED = '2026-12-07';

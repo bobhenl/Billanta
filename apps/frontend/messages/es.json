@@ -1381,7 +1381,9 @@
       "moreDetails": "Más datos",
       "companyId": "Número de registro",
       "vatId": "NIF-IVA",
-      "taxIdInvalid": "Este número no coincide con el formato del país del cliente."
+      "taxIdInvalid": "Este número no coincide con el formato del país del cliente.",
+      "branch": "Sede central o sucursal",
+      "branchHint": "Un comprador tailandés registrado en el IVA figura en la factura fiscal con su sede central (00000 o «สำนักงานใหญ่») o el número de sucursal de 5 dígitos de su certificado de registro."
     },
     "detail": {
       "title": "Detalle del contacto",

@@ -37,8 +37,14 @@ export const createContactSchema = z.object({
   addressCountry: z.string().length(2).optional(),
   // How an Italian buyer receives FatturaPA (codice fiscale, SDI code, PEC),
   // normalised and checked in the service. An empty string clears a value.
+  // `branch`: a Thai buyer's head office (00000) or branch number.
   taxIds: z
-    .object({ tax: z.string().max(32).optional(), sdi: z.string().max(16).optional(), pec: z.string().max(256).optional() })
+    .object({
+      tax: z.string().max(32).optional(),
+      sdi: z.string().max(16).optional(),
+      pec: z.string().max(256).optional(),
+      branch: z.string().max(16).optional(),
+    })
     .strict()
     .optional(),
   isVatPayer: z.boolean().nullish(),

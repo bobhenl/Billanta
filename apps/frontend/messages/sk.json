@@ -1381,7 +1381,9 @@
       "moreDetails": "Ďalšie údaje",
       "companyId": "Identifikačné číslo firmy",
       "vatId": "IČ DPH (VAT ID)",
-      "taxIdInvalid": "Toto číslo nezodpovedá formátu krajiny odberateľa."
+      "taxIdInvalid": "Toto číslo nezodpovedá formátu krajiny odberateľa.",
+      "branch": "Sídlo alebo pobočka",
+      "branchHint": "Thajský platiteľ DPH uvádza na daňovom doklade sídlo (00000 alebo „สำนักงานใหญ่“) alebo päťmiestne číslo pobočky z osvedčenia o registrácii."
     },
     "detail": {
       "title": "Detail kontaktu",

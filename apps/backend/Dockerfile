@@ -82,6 +82,9 @@ COPY --from=build /repo/packages/cz-compliance/dist ./packages/cz-compliance/dis
 
 COPY --from=build /repo/apps/backend/package.json ./apps/backend/package.json
 COPY --from=build /repo/apps/backend/dist ./apps/backend/dist
+# Japanese and Thai PDF fonts (OFL, about 9.4 MB). Read from disk only when a
+# document in one of those languages is drawn.
+COPY --from=build /repo/apps/backend/assets ./apps/backend/assets
 
 WORKDIR /repo/apps/backend
 

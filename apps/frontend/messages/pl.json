@@ -1381,7 +1381,9 @@
       "moreDetails": "Więcej szczegółów",
       "companyId": "Numer rejestrowy firmy",
       "vatId": "NIP UE (VAT ID)",
-      "taxIdInvalid": "Ten numer nie pasuje do formatu kraju klienta."
+      "taxIdInvalid": "Ten numer nie pasuje do formatu kraju klienta.",
+      "branch": "Siedziba lub oddział",
+      "branchHint": "Tajski nabywca zarejestrowany jako podatnik VAT jest wskazany na fakturze podatkowej z siedzibą (00000 lub „สำนักงานใหญ่”) albo pięciocyfrowym numerem oddziału z zaświadczenia o rejestracji."
     },
     "detail": {
       "title": "Szczegóły kontaktu",

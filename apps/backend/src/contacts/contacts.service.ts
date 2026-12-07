@@ -346,7 +346,7 @@ export class ContactsService {
       tenantTaxCountry((await db.select({ country: schema.tenants.country }).from(schema.tenants).where(eq(schema.tenants.id, tenantId)))[0]);
     const ids = checkContactIds(addressCountry, input);
     if (!ids.ok) throw new BadRequestException({ error: "invalid_tax_id", field: ids.invalid });
-    const dto = { ...input, ico: ids.ico ?? undefined, dic: ids.dic ?? undefined, taxIds: input.taxIds && mergeEinvoiceIds({}, input.taxIds) };
+    const dto = { ...input, ico: ids.ico ?? undefined, dic: ids.dic ?? undefined, taxIds: input.taxIds && mergeEinvoiceIds({}, input.taxIds, addressCountry) };
     // tenantId is taken from the verified request context (req.user.tenantId
     // via the controller), never from client-supplied input — the DTO
     // deliberately has no tenantId field.
@@ -668,7 +668,7 @@ export class ContactsService {
     }
     const [before] = await db.select().from(schema.contacts).where(eq(schema.contacts.id, id)).limit(1);
     const set: Record<string, unknown> = Object.fromEntries(Object.entries(fields).filter(([, v]) => v !== undefined));
-    if (fields.taxIds) set.taxIds = mergeEinvoiceIds(before?.taxIds, fields.taxIds);
+    if (fields.taxIds) set.taxIds = mergeEinvoiceIds(before?.taxIds, fields.taxIds, fields.addressCountry ?? before?.addressCountry);
     if (before) await assertContactWrite(db, before.tenantId, fields, before);
     const [row] = await db
       .update(schema.contacts)

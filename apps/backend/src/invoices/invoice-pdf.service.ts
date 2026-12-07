@@ -13,6 +13,9 @@ import {
   isEuCrossBorderReverseCharge,
   isEuReverseChargeService,
   indirectTaxName,
+  isPackReducedRate,
+  packReducedRateMark,
+  packTaxRounding,
   isLegacyCountry,
   localized,
   packInvoiceTitle,
@@ -124,6 +127,58 @@ function resolveFonts(): { regular: string; bold: string } | null {
 /** Font files on disk; the browser renderer downloads the same two (`GET /invoices/pdf-fonts/:weight`). */
 export const PDF_FONT_FILES: { regular: string; bold: string } | null = resolveFonts();
 const FONTS: PdfFonts | null = PDF_FONT_FILES;
+
+/** apps/backend/assets/fonts, from src/ (dev, tests) or dist/src/ (the image). */
+function assetFontDir(): string | null {
+  for (const dir of [join(__dirname, "../../assets/fonts"), join(__dirname, "../../../assets/fonts")]) {
+    if (existsSync(join(dir, "Sarabun-Regular.ttf"))) return dir;
+  }
+  return null;
+}
+const ASSET_FONTS = assetFontDir();
+
+/**
+ * Scripts DejaVu has no glyphs for: Noto Sans JP (Japanese) and Sarabun
+ * (Thai, shaped by fontkit), both OFL, in assets/fonts with their
+ * licences. pdfkit reads a file only when a document uses it, so the 9 MB
+ * of Noto Sans JP stay on disk until a Japanese invoice is drawn.
+ */
+export const PDF_SCRIPT_FONT_FILES: Partial<Record<Lang, { regular: string; bold: string }>> = ASSET_FONTS
+  ? {
+      ja: { regular: join(ASSET_FONTS, "NotoSansJP-Regular.otf"), bold: join(ASSET_FONTS, "NotoSansJP-Bold.otf") },
+      th: { regular: join(ASSET_FONTS, "Sarabun-Regular.ttf"), bold: join(ASSET_FONTS, "Sarabun-Bold.ttf") },
+    }
+  : {};
+
+/**
+ * One font file for the browser renderer: DejaVu, or with `script` (ja, th)
+ * that script's font. Null for an unknown weight or script.
+ */
+export function pdfFontFile(weight: string, script?: string | null): { path: string; type: string } | null {
+  if (weight !== "regular" && weight !== "bold") return null;
+  if (script) {
+    const files = Object.prototype.hasOwnProperty.call(PDF_SCRIPT_FONT_FILES, script) ? PDF_SCRIPT_FONT_FILES[script as Lang] : undefined;
+    return files ? { path: files[weight], type: files[weight].endsWith(".otf") ? "font/otf" : "font/ttf" } : null;
+  }
+  return PDF_FONT_FILES ? { path: PDF_FONT_FILES[weight], type: "font/ttf" } : null;
+}
+
+/** The script font a document in `lang` needs (the key for `pdfFontFile`), or null when DejaVu covers it. */
+export function pdfFontScript(lang: Lang, second?: Lang | null): Lang | null {
+  if (PDF_SCRIPT_FONT_FILES[lang]) return lang;
+  return second && PDF_SCRIPT_FONT_FILES[second] ? second : null;
+}
+
+/**
+ * The fonts of a document in `lang` (with an optional second language): the
+ * script's own font where DejaVu lacks it, with DejaVu as the fallback for
+ * what that font lacks (Noto Sans JP has no ř or č), else DejaVu alone.
+ */
+export function pdfFontsFor(lang: Lang, second?: Lang | null): PdfFonts | null {
+  const script = PDF_SCRIPT_FONT_FILES[lang] ?? (second ? PDF_SCRIPT_FONT_FILES[second] : undefined);
+  if (!script) return FONTS;
+  return PDF_FONT_FILES ? { ...script, fallback: PDF_FONT_FILES } : script;
+}
 
 const pngDataUrl = (png: Buffer) => `data:image/png;base64,${png.toString("base64")}`;
 
@@ -403,7 +458,10 @@ export class InvoicePdfService {
     // Category "amounts": the plain columns hold placeholders, so a server PDF would print zeros.
     assertAmountsReadable(invoice);
     const model = await this.buildModel(invoice, contact, tenant, lineItems, totals, related);
-    const pdf = await renderInvoicePdf(PDFDocument, model, FONTS);
+    const lang = documentLanguageOf(invoice.language);
+    const second = pdfSecondLanguageOf(tenant.invoiceFormPrefs);
+    const fonts = pdfFontsFor(lang, second && second !== lang ? second : null);
+    const pdf = await renderInvoicePdf(PDFDocument, model, fonts);
     return Buffer.from(pdf.buffer, pdf.byteOffset, pdf.byteLength);
   }
 
@@ -491,12 +549,23 @@ export class InvoicePdfService {
           : { label: t.qr.toUpperCase(), pending: t.qrAfterIssue }
         : null;
 
+    // The decimals of the amounts: the pack's when it rounds the tax to its
+    // currency's unit (JP: whole yen), else two.
+    const decimals = packTaxRounding(tenantTaxCountry(tenant), invoice.currency)?.decimals ?? 2;
+    const homeDecimals = packTaxRounding(tenantTaxCountry(tenant), tenantHomeCurrencyOf(tenant))?.decimals ?? 2;
+    // JP: reduced-rate lines carry a mark explained in a legend (NTA Q&A 73).
+    const reducedMark = packReducedRateMark(tenantTaxCountry(tenant), lang);
+    const supplyDay = (invoice.taxableSupplyDate ?? invoice.issueDate ?? new Date()).toISOString().slice(0, 10);
+    const reduced = (rate: number) => !!reducedMark && !invoice.reverseCharge && isPackReducedRate(tenantTaxCountry(tenant), rate, supplyDay);
+    const markReduced = showVat && lineItems.some((i) => i.vatRate != null && reduced(Number(i.vatRate)));
+
     const accent = pdfAccentOf(tenant.invoiceFormPrefs);
     const stamp = invoice.status === "paid" ? t.paid : invoice.status === "cancelled" ? t.cancelled : null;
     const variant = tenant.isDemo ? (tenant.classroomClassId ? "classroom" : "demo") : draft ? "draft" : null;
     const method = invoice.paymentMethodLabel || t.methods[invoice.paymentMethod];
     return {
       version: 1,
+      fontScript: pdfFontScript(lang, second && second !== lang ? second : null),
       info: { title: `${invoice.invoiceNumber}`, creator: credit ? BRAND_NAME : null },
       title: this.title(t, invoice, tenant, lang, !!second && second !== lang),
       number: `${t.no} ${invoice.invoiceNumber}`,
@@ -522,8 +591,8 @@ export class InvoicePdfService {
       rows: this.headerRows(t, invoice, tenant, contact, related, docVars.numbers, vars),
       noteAbove: invoice.noteAbove,
       vars,
-      table: this.table(lineItems, invoice, showVat, lumpSum),
-      totals: this.totals(t, totals, invoice, tenantHomeCurrencyOf(tenant), showVat),
+      table: this.table(lineItems, invoice, showVat, lumpSum, decimals, markReduced ? (rate) => (reduced(rate) ? reducedMark!.mark : "") : null),
+      totals: this.totals(t, totals, invoice, tenantHomeCurrencyOf(tenant), showVat, decimals, homeDecimals),
       payment: {
         rows: this.bankRows(t, invoice, tenant, contact),
         qr: qrSlot,
@@ -536,6 +605,7 @@ export class InvoicePdfService {
           invoice.documentType !== "quote" && invoice.paymentInstructions ? `${method}: ${fillTemplate(invoice.paymentInstructions, vars)}` : null,
         noteBelow: invoice.noteBelow,
         issuedBy: invoice.issuedByName ? `${t.issuedBy}: ${invoice.issuedByName}` : null,
+        reducedRate: markReduced ? reducedMark!.legend : null,
       },
       credit: credit ? { text: `${credit.label} · ${siteUrl().replace(/^https?:\/\//, "")}`, url: credit.url } : null,
       watermark: variant ? { stamp: demoWatermarkText(lang, variant), footer: demoFooterText(lang, variant) } : null,
@@ -872,8 +942,16 @@ export class InvoicePdfService {
     const extraIds = pack
       ? taxIdFields(sellerCountry)
           .filter((f) => f.column === "tax_ids" && tenant.taxIds?.[f.key])
-          .map((f) => ({ text: `${localized(f.label, lang)}: ${tenant.taxIds[f.key]}` }))
+          .map((f) => ({ text: f.format ? f.format(tenant.taxIds[f.key]!, lang) : `${localized(f.label, lang)}: ${tenant.taxIds[f.key]}` }))
       : [];
+    // A buyer in the seller's country prints the same pack IDs it has on file (TH: head office / branch,
+    // DG Notification No. 199).
+    const buyerExtraIds =
+      pack && (!buyerCountry || buyerCountry === sellerCountry)
+        ? taxIdFields(sellerCountry)
+            .filter((f) => f.column === "tax_ids" && f.requiredOnInvoice && contact.taxIds?.[f.key])
+            .map((f) => ({ text: f.format ? f.format(contact.taxIds[f.key]!, lang) : `${localized(f.label, lang)}: ${contact.taxIds[f.key]}` }))
+        : [];
     const nonPayerNote = (pack ? smallBusinessNote(sellerCountry, lang) : null) ?? t.nonVatPayer;
     const supplier = [
       ...address(tenant.addressStreet, tenant.addressCity, displayPostalCode(tenant.addressPostalCode, sellerCountry)),
@@ -893,6 +971,7 @@ export class InvoicePdfService {
       ...(foreignBuyer && buyerCountry ? [{ text: countryName(buyerCountry, lang) }] : []),
       ...(contact.ico ? [{ text: `${buyerLabel("ico")}: ${contact.ico}` }] : []),
       ...(contact.dic ? [{ text: `${buyerLabel("dic")}: ${contact.dic}` }] : []),
+      ...buyerExtraIds,
       ...(invoice.buyerContactPerson ? [{ text: `${t.contactPerson}: ${invoice.buyerContactPerson}`, width: 240 }] : []),
     ];
     return { supplier: { name: tenant.legalName, lines: supplier }, customer: { name: contact.legalName, lines: customer } };
@@ -939,7 +1018,14 @@ export class InvoicePdfService {
     return { left, right };
   }
 
-  private table(lineItems: LineItemRow[], invoice: InvoiceRow, showVat: boolean, lumpSum: boolean): InvoicePdfModel["table"] {
+  private table(
+    lineItems: LineItemRow[],
+    invoice: InvoiceRow,
+    showVat: boolean,
+    lumpSum: boolean,
+    decimals = 2,
+    mark: ((rate: number) => string) | null = null,
+  ): InvoicePdfModel["table"] {
     const currency = invoice.currency;
     return {
       showVat,
@@ -949,15 +1035,23 @@ export class InvoicePdfService {
         description: item.description,
         code: item.code ?? null,
         quantity: `${this.formatNumber(invoice, Number(item.quantity))}${item.unit ? ` ${item.unit}` : ""}`,
-        unitPrice: this.formatAmount(invoice, Number(item.unitPrice), currency),
+        unitPrice: this.formatAmount(invoice, Number(item.unitPrice), currency, Math.max(decimals, this.fractionDigits(Number(item.unitPrice)))),
         discount: Number(item.discountPercent) ? `${this.formatNumber(invoice, Number(item.discountPercent))}%` : "",
-        vatRate: `${invoice.reverseCharge ? 0 : item.vatRate != null ? Number(item.vatRate) : 0}%`,
-        total: this.formatAmount(invoice, lineBase(item), currency),
+        vatRate: `${invoice.reverseCharge ? 0 : item.vatRate != null ? Number(item.vatRate) : 0}%${mark && item.vatRate != null ? mark(Number(item.vatRate)) : ""}`,
+        total: this.formatAmount(invoice, lineBase(item), currency, decimals),
       })),
     };
   }
 
-  private totals(t: Labels, totals: InvoiceVatBreakdown, invoice: InvoiceRow, home: HomeCurrency, showVat: boolean): InvoicePdfModel["totals"] {
+  private totals(
+    t: Labels,
+    totals: InvoiceVatBreakdown,
+    invoice: InvoiceRow,
+    home: HomeCurrency,
+    showVat: boolean,
+    decimals = 2,
+    homeDecimals = 2,
+  ): InvoicePdfModel["totals"] {
     const currency = invoice.currency;
     // Paid or partly paid: "Celkem", then what was paid and what is left (0 once
     // settled), so a paid invoice no longer reads "Celkem k úhradě" with the full sum.
@@ -977,8 +1071,8 @@ export class InvoicePdfService {
       const rateText = docNumber(invoice, perEuro ? 1 / rate : rate, { maximumFractionDigits: 4 });
       fx = [
         `${rateLabel} ${rateText} ${perEuro ? `${currency}/${home}` : `${home}/${currency}`}`,
-        `${t.vatInHome.replaceAll("{currency}", home)} ${this.formatAmount(invoice, totals.totalVat * rate, home)}`,
-        `${t.totalInHome.replaceAll("{currency}", home)} ${this.formatAmount(invoice, totals.totalWithVat * rate, home)}`,
+        `${t.vatInHome.replaceAll("{currency}", home)} ${this.formatAmount(invoice, totals.totalVat * rate, home, homeDecimals)}`,
+        `${t.totalInHome.replaceAll("{currency}", home)} ${this.formatAmount(invoice, totals.totalWithVat * rate, home, homeDecimals)}`,
       ];
     }
     return {
@@ -986,15 +1080,18 @@ export class InvoicePdfService {
       byRate: showVat
         ? totals.byRate.map((entry) => ({
             base: `${t.base} ${entry.vatRatePercent}%`,
-            amount: this.formatAmount(invoice, entry.totalWithoutVat, currency),
-            vat: `${t.vat} ${this.formatAmount(invoice, entry.vatAmount, currency)}`,
+            amount: this.formatAmount(invoice, entry.totalWithoutVat, currency, decimals),
+            vat: `${t.vat} ${this.formatAmount(invoice, entry.vatAmount, currency, decimals)}`,
           }))
         : [],
       label,
-      amount: this.formatAmount(invoice, totals.totalWithVat, currency),
+      amount: this.formatAmount(invoice, totals.totalWithVat, currency, decimals),
       paid:
         paid > 0
-          ? { amount: `−${this.formatAmount(invoice, paid, currency)}`, remaining: this.formatAmount(invoice, Math.round((totals.totalWithVat - paid) * 100) / 100, currency) }
+          ? {
+              amount: `−${this.formatAmount(invoice, paid, currency, decimals)}`,
+              remaining: this.formatAmount(invoice, Math.round((totals.totalWithVat - paid) * 100) / 100, currency, decimals),
+            }
           : null,
       fx,
     };
@@ -1033,7 +1130,13 @@ export class InvoicePdfService {
     return docNumber(invoice, n);
   }
 
-  private formatAmount(invoice: InvoiceRow, amount: number, currency: string): string {
-    return `${docNumber(invoice, amount, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${currency}`;
+  private formatAmount(invoice: InvoiceRow, amount: number, currency: string, decimals = 2): string {
+    return `${docNumber(invoice, amount, { minimumFractionDigits: decimals, maximumFractionDigits: decimals })} ${currency}`;
+  }
+
+  /** A whole-yen invoice still shows a unit price of 12.5 as it is, up to two decimals. */
+  private fractionDigits(n: number): number {
+    const cents = Math.round(n * 100);
+    return cents % 100 === 0 ? 0 : cents % 10 === 0 ? 1 : 2;
   }
 }

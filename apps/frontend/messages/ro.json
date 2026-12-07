@@ -1381,7 +1381,9 @@
       "moreDetails": "Mai multe detalii",
       "companyId": "Număr de înregistrare",
       "vatId": "Cod de TVA",
-      "taxIdInvalid": "Acest număr nu corespunde formatului țării clientului."
+      "taxIdInvalid": "Acest număr nu corespunde formatului țării clientului.",
+      "branch": "Sediu sau sucursală",
+      "branchHint": "Un cumpărător thailandez înregistrat în scopuri de TVA apare pe factura fiscală cu sediul (00000 sau „สำนักงานใหญ่”) ori cu numărul de sucursală din 5 cifre din certificatul de înregistrare."
     },
     "detail": {
       "title": "Detalii contact",

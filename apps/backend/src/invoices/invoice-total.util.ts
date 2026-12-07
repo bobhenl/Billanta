@@ -1,3 +1,4 @@
+import { packTaxRounding, roundTaxAmount, type DocumentTaxRounding } from "@faktur/cz-compliance";
 import * as schema from "../../drizzle/schema";
 
 type InvoiceLineItem = Pick<
@@ -73,7 +74,7 @@ export interface InvoiceVatBreakdown {
  */
 export function computeVatBreakdown(
   lineItems: InvoiceLineItem[],
-  options: { reverseCharge?: boolean } = {},
+  options: { reverseCharge?: boolean; taxRounding?: DocumentTaxRounding | null } = {},
 ): InvoiceVatBreakdown {
   const byRateMap = new Map<number, VatBreakdownEntry>();
 
@@ -101,8 +102,11 @@ export function computeVatBreakdown(
   const byRate = [...byRateMap.values()]
     .sort((a, b) => a.vatRatePercent - b.vatRatePercent)
     .map((entry) => {
-      const totalWithoutVat = round2(entry.totalWithoutVat);
-      const vatAmount = round2(entry.vatAmount);
+      // A pack with its own rule rounds the tax of each rate once, its way
+      // (JP: down to whole yen, NTA Q&A 57); the base half up to the same unit.
+      const rounding = options.taxRounding;
+      const totalWithoutVat = rounding ? roundTaxAmount(entry.totalWithoutVat, { mode: "half_up", decimals: rounding.decimals }) : round2(entry.totalWithoutVat);
+      const vatAmount = rounding ? roundTaxAmount(entry.vatAmount, rounding) : round2(entry.vatAmount);
       return { ...entry, totalWithoutVat, vatAmount, totalWithVat: round2(totalWithoutVat + vatAmount) };
     });
 
@@ -121,4 +125,13 @@ export function computeVatBreakdown(
     totalWithVat: round2(totals.totalWithVat),
     byRate,
   };
+}
+
+/**
+ * The `taxRounding` option of computeVatBreakdown for a document by a seller
+ * in `country`: null (two decimals, half up) unless the seller's pack
+ * prescribes its own rule (JP: down to whole yen, once per rate).
+ */
+export function documentTaxRounding(country: string | null | undefined, currency: string | null | undefined): DocumentTaxRounding | null {
+  return packTaxRounding(country, currency);
 }

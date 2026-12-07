@@ -40,6 +40,8 @@ const WORK_LABEL: Record<DocumentLanguage, string> = {
   bg: "Работа",
   sl: "Delo",
   hr: "Rad",
+  ja: "作業",
+  th: "ค่าบริการ",
 };
 const czDate = (d: Date) => `${d.getUTCDate()}. ${d.getUTCMonth() + 1}. ${d.getUTCFullYear()}`;
 

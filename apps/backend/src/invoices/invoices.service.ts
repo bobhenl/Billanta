@@ -50,7 +50,7 @@ import {
   loadNumberFormats,
   variableSymbolFor,
 } from "./invoice-numbering.util";
-import { computeInvoiceTotal, computeVatBreakdown, formatInvoiceAmount, lineBase, round2 } from "./invoice-total.util";
+import { computeInvoiceTotal, computeVatBreakdown, documentTaxRounding, formatInvoiceAmount, lineBase, round2 } from "./invoice-total.util";
 import { enumerableCustomFields, hasCustomValue, parseCustomValue } from "./custom-field-options";
 import { documentVars } from "./custom-fields";
 import { belongsToPartner } from "./partner-filter";
@@ -431,7 +431,7 @@ export class InvoicesService {
     if (kind === "invoice" && this.attachmentsService) {
       attachments.push(...(await this.attachmentsService.forEmail(db, invoice.id)));
     }
-    const breakdown = computeVatBreakdown(lineItems, { reverseCharge: invoice.reverseCharge });
+    const breakdown = computeVatBreakdown(lineItems, { reverseCharge: invoice.reverseCharge, taxRounding: documentTaxRounding(tenantTaxCountry(liveTenant), invoice.currency) });
     // {company}, {ico}, {iban}, {customer}… as on the document (its snapshot, if issued).
     const tenant = liveTenant ? documentParties(invoice, await resolveTenantForInvoice(db, liveTenant, invoice), contact).tenant : undefined;
     const buyer = applyBuyerSnapshot(contact, invoice.buyerSnapshot);
@@ -600,10 +600,12 @@ export class InvoicesService {
             );
           });
 
+    const country = await this.taxCountry(db);
     const list = itemRows.map(({ invoice, contactName, contactIco, contactColor }) => {
       const sealed = amountsSealed(invoice);
       const totals = computeVatBreakdown(itemsByInvoice.get(invoice.id) ?? [], {
         reverseCharge: invoice.reverseCharge,
+        taxRounding: documentTaxRounding(country, invoice.currency),
       });
       return {
         ...invoice,
@@ -904,6 +906,12 @@ export class InvoicesService {
    * documents linked to it in either direction (the quote it came from,
    * its credit notes, the final invoice of a proforma…).
    */
+  /** The tax country of the request's company (RLS leaves only its row). */
+  private async taxCountry(db: TenantDb): Promise<string> {
+    const [row] = await db.select({ country: schema.tenants.country }).from(schema.tenants).limit(1);
+    return tenantTaxCountry(row);
+  }
+
   async detail(db: TenantDb, id: string) {
     const invoice = await this.requireInvoice(db, id);
     const [contact] = invoice.contactId
@@ -914,7 +922,10 @@ export class InvoicesService {
       .from(schema.invoiceLineItems)
       .where(eq(schema.invoiceLineItems.invoiceId, id))
       .orderBy(asc(schema.invoiceLineItems.sortOrder));
-    const totals = computeVatBreakdown(items, { reverseCharge: invoice.reverseCharge });
+    const totals = computeVatBreakdown(items, {
+      reverseCharge: invoice.reverseCharge,
+      taxRounding: documentTaxRounding(await this.taxCountry(db), invoice.currency),
+    });
 
     const relatedRows = await db
       .select({
@@ -2047,7 +2058,7 @@ export class InvoicesService {
     try {
       const { invoice, contact, tenant, lineItems } = await this.loadIssuedInvoiceForDocument(db, tenantId, invoiceId);
       if (!isRemindableDocument(invoice.documentType)) return null;
-      return await this.invoicePdfService.paymentQr(invoice, contact, tenant, computeVatBreakdown(lineItems, { reverseCharge: invoice.reverseCharge }));
+      return await this.invoicePdfService.paymentQr(invoice, contact, tenant, computeVatBreakdown(lineItems, { reverseCharge: invoice.reverseCharge, taxRounding: documentTaxRounding(tenantTaxCountry(tenant), invoice.currency) }));
     } catch {
       return null;
     }
@@ -2630,7 +2641,7 @@ export class InvoicesService {
     );
     // Sealed amounts: the browser draws it (invoicePdfModel); a server PDF would print zeros.
     assertAmountsReadable(invoice);
-    const totals = computeVatBreakdown(lineItems, { reverseCharge: invoice.reverseCharge });
+    const totals = computeVatBreakdown(lineItems, { reverseCharge: invoice.reverseCharge, taxRounding: documentTaxRounding(tenantTaxCountry(tenant), invoice.currency) });
     const content = await this.invoicePdfService.generate(invoice, contact, tenant, lineItems, totals, related);
     return { filename: `${invoiceFileBase(invoice)}.pdf`, content };
   }
@@ -2661,7 +2672,7 @@ export class InvoicesService {
    */
   async invoicePdfModel(db: TenantDb, tenantId: string, invoiceId: string): Promise<{ filename: string; model: InvoicePdfModel }> {
     const { invoice, contact, tenant, lineItems, related } = await this.loadIssuedInvoiceForDocument(db, tenantId, invoiceId, true);
-    const totals = computeVatBreakdown(lineItems, { reverseCharge: invoice.reverseCharge });
+    const totals = computeVatBreakdown(lineItems, { reverseCharge: invoice.reverseCharge, taxRounding: documentTaxRounding(tenantTaxCountry(tenant), invoice.currency) });
     const model = await this.invoicePdfService.buildModel(invoice, contact, tenant, lineItems, totals, related);
     // The payments' envelopes, so the browser prints what was paid and asks only for the rest.
     if (model.sealedAmounts) model.sealedAmounts.payments = await this.sealedPaymentEnvelopes(db, invoice.id);
@@ -2746,7 +2757,7 @@ export class InvoicesService {
       throw new BadRequestException("ubl_invoice_only");
     }
     if (!keepSealed) assertAmountsReadable(invoice);
-    const totals = computeVatBreakdown(lineItems, { reverseCharge: invoice.reverseCharge });
+    const totals = computeVatBreakdown(lineItems, { reverseCharge: invoice.reverseCharge, taxRounding: documentTaxRounding(tenantTaxCountry(tenant), invoice.currency) });
     const input = (keepSealed ? buildIsdocInvoiceInputSealed : buildIsdocInvoiceInput)(invoice, contact, tenant, lineItems, totals);
     // An invoice's related document is the proforma it came from, which is
     // not a preceding invoice in the EN 16931 sense.

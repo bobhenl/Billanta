@@ -2,7 +2,7 @@ import { ConflictException, Injectable, Logger, NotFoundException, Optional } fr
 import { asc, eq, sql } from "drizzle-orm";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import * as schema from "../../drizzle/schema";
-import { clientCipher, czechAccountToIban, replaceEnvelopes, sealedQrInvoiceString, type InvoicePdfModel, type SealedQrInvoicePlan } from "@faktur/cz-compliance";
+import { clientCipher, czechAccountToIban, replaceEnvelopes, sealedQrInvoiceString, type DocumentTaxRounding, type InvoicePdfModel, type SealedQrInvoicePlan } from "@faktur/cz-compliance";
 import { DbService } from "../db/db.service";
 import { drizzleTx } from "../db/drizzle-tx";
 import { InvoicesService } from "../invoices/invoices.service";
@@ -11,7 +11,7 @@ import { EmailService } from "../email/email.service";
 import { ABUSE_PAUSE_THRESHOLD } from "../abuse/sending-guard";
 import { resolveInvoiceToken } from "../public-links/resolve";
 import { showsBrandCredit } from "../invoices/brand-credit";
-import { computeVatBreakdown, type InvoiceVatBreakdown } from "../invoices/invoice-total.util";
+import { computeVatBreakdown, documentTaxRounding, type InvoiceVatBreakdown } from "../invoices/invoice-total.util";
 import { isSealed } from "../vault/sealed";
 import { documentBuyerTexts } from "../vault/vault-email";
 
@@ -346,7 +346,7 @@ export class PublicInvoicesService {
 
     const supplierRow = supplierRows[0];
     const qr = qrRows[0];
-    const breakdown = publicInvoiceBreakdown(lineItemRows, qr?.reverse_charge === true);
+    const breakdown = publicInvoiceBreakdown(lineItemRows, qr?.reverse_charge === true, documentTaxRounding(supplierRow?.tax_country, header.currency));
     const total = breakdown.totalWithVat;
     let qrInvoice: string | null = null;
     let qrInvoicePlan: SealedQrInvoicePlan | null = null;
@@ -606,10 +606,14 @@ export function pdfFilename(invoiceNumber: string): string {
  * The /i/ page totals, computed exactly like the PDF (computeVatBreakdown):
  * line discounts taken off, no VAT under reverse charge, rounded per rate.
  */
-export function publicInvoiceBreakdown(rows: PublicInvoiceLineItemRow[], reverseCharge: boolean): InvoiceVatBreakdown {
+export function publicInvoiceBreakdown(
+  rows: PublicInvoiceLineItemRow[],
+  reverseCharge: boolean,
+  taxRounding: DocumentTaxRounding | null = null,
+): InvoiceVatBreakdown {
   return computeVatBreakdown(
     rows.map((row) => ({ quantity: row.quantity, unitPrice: row.unit_price, vatRate: row.vat_rate, discountPercent: row.discount_percent ?? null })),
-    { reverseCharge },
+    { reverseCharge, taxRounding },
   );
 }
 

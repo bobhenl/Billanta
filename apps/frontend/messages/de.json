@@ -1381,7 +1381,9 @@
       "moreDetails": "Weitere Angaben",
       "companyId": "Registernummer",
       "vatId": "USt-IdNr.",
-      "taxIdInvalid": "Diese Nummer passt nicht zum Format des Landes des Kunden."
+      "taxIdInvalid": "Diese Nummer passt nicht zum Format des Landes des Kunden.",
+      "branch": "Hauptsitz oder Filiale",
+      "branchHint": "Ein in Thailand umsatzsteuerlich registrierter Käufer steht auf der Steuerrechnung mit Hauptsitz (00000 oder „สำนักงานใหญ่“) oder der fünfstelligen Filialnummer aus seiner Registrierungsbescheinigung."
     },
     "detail": {
       "title": "Kontaktdetails",

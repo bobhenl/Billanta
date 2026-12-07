@@ -63,6 +63,11 @@ export type InvoicePdfQrSlot = { label: string; png: string } | { label: string;
  * descriptions can be sealed; `vars` fills their `{…}` placeholders.
  */
 export interface InvoicePdfModel {
+  /**
+   * The script font the document needs besides DejaVu ('ja', 'th'), for a
+   * renderer that fetches its fonts itself (the browser); null or absent: DejaVu.
+   */
+  fontScript?: string | null;
   version: 1;
   info: { title: string; creator: string | null };
   title: string;
@@ -93,6 +98,8 @@ export interface InvoicePdfModel {
     paymentInstructions: string | null;
     noteBelow: string | null;
     issuedBy: string | null;
+    /** The legend of a reduced-rate mark on the lines (JP: "※は軽減税率（8%）対象"). */
+    reducedRate?: string | null;
   };
   credit: { text: string; url: string } | null;
   watermark: { stamp: string; footer: string } | null;
@@ -163,6 +170,56 @@ export type PdfFontSource = string | ArrayBuffer | Uint8Array;
 export interface PdfFonts {
   regular: PdfFontSource;
   bold: PdfFontSource;
+  /**
+   * The Latin font for a document whose body font is a script font (Noto
+   * Sans JP, Sarabun). Those lack letters like Ř or Č, so a text the body
+   * font cannot draw but this one can (a Czech buyer's name on a Japanese
+   * invoice) is drawn in this one instead of printing empty boxes.
+   */
+  fallback?: { regular: PdfFontSource; bold: PdfFontSource };
+}
+
+const THAI = /[฀-๿]/;
+
+type Segmenter = { segment(text: string): Iterable<{ segment: string }> };
+let thaiSegmenter: Segmenter | null | undefined;
+/** Thai word segmentation, or null where Intl.Segmenter is missing (old browsers). */
+function thaiWords(): Segmenter | null {
+  if (thaiSegmenter === undefined) {
+    const Seg = (Intl as unknown as { Segmenter?: new (lang: string, o: object) => Segmenter }).Segmenter;
+    thaiSegmenter = Seg ? new Seg('th', { granularity: 'word' }) : null;
+  }
+  return thaiSegmenter;
+}
+
+/**
+ * Thai has no spaces between words, and pdfkit's line breaker sees a Thai
+ * sentence as one long word, so it broke lines in the middle of words and
+ * could part a vowel mark from its consonant. U+200B would mark the breaks,
+ * but Sarabun has no glyph for it and prints a box. So the lines are broken
+ * here, at the word boundaries Intl.Segmenter finds, and handed to pdfkit
+ * already wrapped.
+ */
+export function wrapThaiText(text: string, width: number, measure: (s: string) => number): string {
+  const words = thaiWords();
+  if (!words || !THAI.test(text)) return text;
+  return text
+    .split('\n')
+    .map((para) => {
+      const lines: string[] = [];
+      let line = '';
+      for (const { segment } of words.segment(para)) {
+        if (line && measure(line + segment) > width) {
+          lines.push(line.trimEnd());
+          line = segment.trimStart();
+        } else {
+          line += segment;
+        }
+      }
+      lines.push(line);
+      return lines.join('\n');
+    })
+    .join('\n');
 }
 
 /** The pdfkit `PDFDocument` class, from `pdfkit` on the server or `pdfkit/js/pdfkit.standalone` in the browser. */
@@ -237,6 +294,7 @@ export function startPdfDoc(PDFDocument: PdfDocumentClass, options: object, font
   if (fonts) {
     doc.registerFont('Body', fonts.regular as never);
     doc.registerFont('Body-Bold', fonts.bold as never);
+    if (fonts.fallback) withFallbackFont(doc, fonts.fallback);
   }
   const chunks: Uint8Array[] = [];
   doc.on('data', (chunk: Uint8Array) => chunks.push(chunk));
@@ -253,6 +311,91 @@ export function startPdfDoc(PDFDocument: PdfDocumentClass, options: object, font
     doc.on('error', reject);
   });
   return { doc, finished, regular: fonts ? 'Body' : 'Helvetica', bold: fonts ? 'Body-Bold' : 'Helvetica-Bold' };
+}
+
+type TextOptions = { width?: number; lineBreak?: boolean } & Record<string, unknown>;
+type FontkitFont = { hasGlyphForCodePoint(cp: number): boolean };
+
+/**
+ * Patches `doc.font`, `doc.text` and `doc.widthOfString` so a text the body
+ * font has no glyphs for, but the fallback has, is set in the fallback, and
+ * Thai text is wrapped at word boundaries. Mixed text that neither font
+ * covers alone stays in the body font: the script is what matters there.
+ */
+function withFallbackFont(doc: Doc, fallback: NonNullable<PdfFonts['fallback']>): void {
+  doc.registerFont('Fallback', fallback.regular as never);
+  doc.registerFont('Fallback-Bold', fallback.bold as never);
+  const d = doc as unknown as {
+    font(name: unknown, ...rest: unknown[]): Doc;
+    text(text: unknown, ...rest: unknown[]): Doc;
+    widthOfString(text: string, options?: object): number;
+    heightOfString(text: string, options?: { width?: number; lineBreak?: boolean }): number;
+    _font?: { font?: FontkitFont };
+    x: number;
+  };
+  const font = d.font.bind(doc);
+  const text = d.text.bind(doc);
+  const widthOf = d.widthOfString.bind(doc);
+  const heightOf = d.heightOfString.bind(doc);
+  let current: unknown = null;
+  const covers = (s: string) => {
+    const fk = d._font?.font;
+    if (!fk?.hasGlyphForCodePoint) return true;
+    for (const ch of s) {
+      const cp = ch.codePointAt(0)!;
+      if (cp > 0x20 && !fk.hasGlyphForCodePoint(cp)) return false;
+    }
+    return true;
+  };
+  /** Runs `fn` in the fallback when the body font cannot draw `s` and the fallback can. */
+  const inBestFont = <T>(s: string, fn: () => T): T => {
+    if ((current !== 'Body' && current !== 'Body-Bold') || covers(s)) return fn();
+    const body = current;
+    font(body === 'Body' ? 'Fallback' : 'Fallback-Bold');
+    const fallbackCovers = covers(s);
+    if (!fallbackCovers) font(body);
+    try {
+      return fn();
+    } finally {
+      if (fallbackCovers) font(body);
+    }
+  };
+  d.font = (name, ...rest) => {
+    current = name;
+    return font(name, ...rest);
+  };
+  /** Thai `s` as it is drawn: SARA AM spelled out and the lines broken at words. */
+  const thai = (s: string, width: number | undefined, x: number, lineBreak: unknown): string => {
+    if (!THAI.test(s)) return s;
+    const spelled = spellOutSaraAm(s);
+    if (lineBreak === false) return spelled;
+    const w = width ?? doc.page.width - x - doc.page.margins.right;
+    // pdfkit measures each line with its "\n", which Sarabun draws as a
+    // non-zero .notdef: a line that fits only without it got split again.
+    return inBestFont(spelled, () => wrapThaiText(spelled, w, (t) => widthOf(`${t}\n`)));
+  };
+  d.widthOfString = (s, options) => inBestFont(String(s), () => widthOf(s, options));
+  d.heightOfString = (value, options) => {
+    const s = thai(String(value), options?.width, d.x, options?.lineBreak);
+    return inBestFont(s, () => heightOf(s, options));
+  };
+  d.text = (value, ...rest) => {
+    if (typeof value !== 'string') return text(value, ...rest);
+    const options = (rest.find((a) => a && typeof a === 'object') ?? {}) as TextOptions;
+    const s = thai(value, options.width, typeof rest[0] === 'number' ? rest[0] : d.x, options.lineBreak);
+    return inBestFont(s, () => text(s, ...rest));
+  };
+}
+
+/**
+ * U+0E33 SARA AM as NIKHAHIT + SARA AA, the sequence Sarabun's ccmp turns
+ * it into anyway. pdfkit maps each glyph to the text of its first use, so
+ * the decomposed AA glyph copied out as "ำา", or as nothing when SARA AM
+ * came before any plain SARA AA. Spelled out, both glyphs map to
+ * themselves and copy as the NFKC form of the same word.
+ */
+export function spellOutSaraAm(s: string): string {
+  return s.replace(/\u0E33/g, '\u0E4D\u0E32');
 }
 
 /**
@@ -533,6 +676,7 @@ function renderPaymentBlock(doc: Doc, f: Fonts, payment: InvoicePdfModel['paymen
 function renderFooterNotes(doc: Doc, f: Fonts, m: InvoicePdfModel, fill: (text: string | null) => string | null): void {
   const n = m.notes;
   const notes = [
+    n.reducedRate ?? null,
     mentionsReverseCharge(n.noteBelow) ? null : n.reverseCharge,
     n.proforma,
     n.paymentInstructions,

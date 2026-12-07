@@ -1381,7 +1381,9 @@
       "moreDetails": "További adatok",
       "companyId": "Cégjegyzékszám",
       "vatId": "Közösségi adószám",
-      "taxIdInvalid": "Ez a szám nem felel meg az ügyfél országának formátumának."
+      "taxIdInvalid": "Ez a szám nem felel meg az ügyfél országának formátumának.",
+      "branch": "Székhely vagy fióktelep",
+      "branchHint": "A thaiföldi áfaalany vevőt az adószámlán a székhelyével (00000 vagy „สำนักงานใหญ่”) vagy a regisztrációs igazolásán szereplő ötjegyű fióktelepszámmal kell feltüntetni."
     },
     "detail": {
       "title": "Partner adatai",

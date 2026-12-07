@@ -139,8 +139,13 @@ country, not the company's.
 
 ## Known gaps (not done here)
 
-- **Arabic and Thai** documents (OM, SA, TH) need a right-to-left / shaping
-  font stack the PDF renderer does not have.
+- **Arabic** documents (OM, SA) need a right-to-left font stack the PDF
+  renderer does not have. Thai and Japanese print since 2026-12-07 (below).
+- **Japanese text mixed with Czech letters in one string** (e.g. "コンサル
+  Novák ř") prints ř and č as boxes: the fallback to DejaVu works per string,
+  not per character. A string in Japanese only, or in Latin only, is fine.
+- **Korean** has no document language: it needs a Hangul font (Noto Sans KR,
+  about 9.5 MB), left out while KR is not ready.
 - **BE** has no single language: the document language follows the buyer's
   region (nl / fr / de), so a Belgian company picks it per invoice; the
   default is English.
@@ -153,9 +158,14 @@ country, not the company's.
   Açores/Madeira) are not chosen automatically; the company picks the rate.
 - **Currencies without cents** (HUF, ISK, JPY) and with three decimals (BHD,
   OMR) print with two decimals; amounts are stored with two.
-- **Tax rounding** follows the CZ/SK code for every country; the packs'
-  own rounding rules (JP: once per rate per invoice) were not checked
-  against it.
+- **Tax rounding**: a pack can set its own rule (`taxRounding`). JP uses
+  it: the tax is rounded down to whole yen once per rate per invoice (NTA
+  Q&A 問57) on the PDF, the e-mail, the public invoice page, the payment QR,
+  the UBL and the invoice list. Exports (CSV, accounting formats), the
+  dashboard and net-income summaries, the sealed amounts in the browser PDF
+  (`invoice-pdf-amounts.ts`) and the home-currency VAT of a JP invoice in
+  a foreign currency still round to two decimals, half up. KRW has no
+  minor unit but no rounding rule either (KR is not ready).
 - **Holiday names**: pack holidays have dates only, so the due-date warning
   names the country instead of the holiday.
 - **Dashboard money formatting** follows the UI locale, not the country.
@@ -169,7 +179,7 @@ country, not the company's.
 - The frontend has no test runner, so the UI gating above was typechecked,
   not mutation-tested. The backend rules all have tests.
 
-## Readiness per pack (2026-12-06)
+## Readiness per pack (2026-12-06, JP, TH and KR 2026-12-07)
 
 "Safe" = a company can sign up (once its code is in `EXTRA_COUNTRIES`) and
 issue an invoice that is correct today: tax IDs, rates, reverse charge and
@@ -194,6 +204,8 @@ Computed from the pack data (`einvoicing` mandates in force for B2B/B2C,
 | CH, LI | Fine; Swiss QR-bill reference (QRR) is not supported, so no QR. Cantonal holidays missing. |
 | AU, NZ | Fine; state/regional holidays missing. |
 | HK | No indirect tax; invoice content is common practice. |
+| JP | Japanese PDF and e-mails (Noto Sans JP). Qualified invoice items (消費税法 art. 57-4, NTA Q&A 問54): 登録番号 of the seller, 取引年月日, totals and tax per rate, the reduced 8 % rate marked "※" with its legend. Tax rounded down once per rate per invoice (問57). The registration number is checked for format and check digit, not against the NTA publication site. Rendered and text-extracted 2026-12-07. Not reviewed by a Japanese accountant. |
+| TH | Thai PDF and e-mails (Sarabun, shaped by fontkit, lines broken at words). Tax invoice items of Revenue Code s. 86/4, VAT 7 %, 13-digit tax ID with its check digit, head office / branch of the seller and of a buyer with a branch on file (DG Notification No. 199). Dates in the Buddhist era. e-Tax Invoice is voluntary and not built. A non-VAT-registered company may not issue tax invoices at all. Rendered and text-extracted 2026-12-07. Not reviewed by a Thai accountant. |
 
 **Open with care** (works, but something important is manual)
 
@@ -222,11 +234,11 @@ Computed from the pack data (`einvoicing` mandates in force for B2B/B2C,
 | ES | SII / TicketBAI for some taxpayers now, VERI*FACTU software rules from 2027-01-01 (companies) and 2027-07-01 (autónomos). |
 | PT | Certified invoicing software, series registration (ATCUD) and e-fatura reporting (Portuguese PDF done). |
 | SA | ZATCA FATOORA clearance; Arabic required. |
-| OM, TH | Invoice language required (ar, th) which the PDF cannot print yet. OM adds Peppol from 2027-04. |
-| JP | Qualified invoice system: tax rounding and the registration number need a native check; no Japanese PDF. |
+| OM | Invoice language required (ar), which the PDF cannot print yet. Peppol from 2027-04. |
+| KR | 전자세금계산서: every corporation, and every individual business with KRW 80M+ supply in the previous year, must issue electronic tax invoices and transmit them to the NTS by the day after issue (VAT Act art. 32(2)–(3), Decree art. 68). Late or missing transmission costs 0.3 % / 0.5 % of the supply value, a paper invoice where an e-invoice was due 1 % (art. 60(2)). Billanta cannot transmit. To integrate: register the software as an issuing system with the NTS (표준인증, Enforcement Rules art. 50(2) and (5): risk management plan, system description, security pledge), and as an ASP issuing for others hold KRW 200M equity (art. 50(6)); each issuer signs with its own certificate (공동인증서 or a business certificate). The cheaper path is an existing certified ASP's API. No Korean PDF. |
 
 Countries safe to open today: **AT, CY, DE (small companies), DK, EE, FI,
-IE, LT, LU, LV, MT, NL, SE, GB, CH, LI, AU, NZ, HK**, plus BG, SI and FR
+IE, LT, LU, LV, MT, NL, SE, GB, CH, LI, AU, NZ, HK, JP, TH**, plus BG, SI and FR
 (small companies, until 2027-09) with care.
 
 Unblocked by the new document languages (2026-12-06): **BG, SI, FR** (no

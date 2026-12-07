@@ -1381,7 +1381,9 @@
       "moreDetails": "Plus de détails",
       "companyId": "Numéro d'immatriculation",
       "vatId": "Numéro de TVA",
-      "taxIdInvalid": "Ce numéro ne correspond pas au format du pays du client."
+      "taxIdInvalid": "Ce numéro ne correspond pas au format du pays du client.",
+      "branch": "Siège ou succursale",
+      "branchHint": "Un acheteur thaïlandais assujetti à la TVA figure sur la facture fiscale avec son siège (00000 ou « สำนักงานใหญ่ ») ou le numéro de succursale à 5 chiffres de son certificat d’immatriculation."
     },
     "detail": {
       "title": "Fiche du contact",

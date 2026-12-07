@@ -41,4 +41,17 @@ describe("mergeEinvoiceIds", () => {
   it("refuses an invalid value with the key", () => {
     expect(() => mergeEinvoiceIds({}, { sdi: "AB" })).toThrow(expect.objectContaining({ response: { error: "invalid_tax_id", field: "sdi" } }));
   });
+
+  it("stores a Thai buyer's head office or branch as its five digits", () => {
+    expect(mergeEinvoiceIds({ branch: "00001" }, { branch: "สำนักงานใหญ่" }, "TH")).toEqual({ branch: "00000" });
+    expect(mergeEinvoiceIds({}, { branch: "สาขาที่ 3" }, "th")).toEqual({ branch: "00003" });
+    expect(mergeEinvoiceIds({ branch: "00003", other: "x" }, { branch: "" }, "TH")).toEqual({ other: "x" });
+  });
+
+  it("refuses a branch where the buyer's country has none, or one that is not a number", () => {
+    const refused = expect.objectContaining({ response: { error: "invalid_tax_id", field: "branch" } });
+    expect(() => mergeEinvoiceIds({}, { branch: "00003" }, "DE")).toThrow(refused);
+    expect(() => mergeEinvoiceIds({}, { branch: "00003" })).toThrow(refused);
+    expect(() => mergeEinvoiceIds({}, { branch: "123456" }, "TH")).toThrow(refused);
+  });
 });

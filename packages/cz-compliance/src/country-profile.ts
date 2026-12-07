@@ -67,6 +67,8 @@ export interface TaxIdField {
   normalize(value: string): string;
   validate(value: string): boolean;
   requiredOnInvoice: boolean;
+  /** The printed line, when the pack words it (TH branch). */
+  format?(value: string, lang: string): string;
 }
 
 /**
@@ -84,8 +86,9 @@ export function taxIdFields(code: string | null | undefined): TaxIdField[] {
     let column: TaxIdColumn = spec.kind === 'company' ? 'ico' : spec.kind === 'vat' ? 'dic' : 'tax_ids';
     // A second ID of the same kind (US EIN + state ID…) cannot share the column.
     if (column !== 'tax_ids' && used.has(column)) column = 'tax_ids';
-    let key: string = column === 'tax_ids' ? spec.kind : column;
-    for (let i = 2; used.has(key); i++) key = `${spec.kind}${i}`;
+    const base = spec.key ?? spec.kind;
+    let key: string = column === 'tax_ids' ? base : column;
+    for (let i = 2; used.has(key); i++) key = `${base}${i}`;
     used.add(key);
     return {
       kind: spec.kind,
@@ -96,6 +99,7 @@ export function taxIdFields(code: string | null | undefined): TaxIdField[] {
       normalize: spec.normalize,
       validate: spec.validate,
       requiredOnInvoice: spec.requiredOnInvoice,
+      ...(spec.format ? { format: spec.format } : {}),
     };
   });
 }
@@ -349,6 +353,56 @@ export function packInvoiceTitle(code: string | null | undefined, lang: string, 
   const kind = pack.indirectTax.kind;
   if (!taxRegistered || kind === 'sales_tax' || kind === 'none') return lang === 'en' ? 'Invoice' : null;
   return null;
+}
+
+/** A pack's tax rounding resolved for one document. */
+export interface DocumentTaxRounding {
+  mode: 'down' | 'half_up' | 'up';
+  /** Decimals of the rounded tax: the pack currency's minor units, 2 in any other currency. */
+  decimals: number;
+}
+
+/**
+ * The tax rounding a seller of `country` applies on a document in
+ * `currency`, or null for the default (tax per rate rounded half up to two
+ * decimals, the CZ/SK way). JP: per rate per invoice, to whole yen.
+ */
+export function packTaxRounding(country: string | null | undefined, currency: string | null | undefined): DocumentTaxRounding | null {
+  const pack = packFor(country);
+  const rule = pack?.invoice.taxRounding;
+  if (!pack || !rule) return null;
+  const same = (currency ?? pack.currency).trim().toUpperCase() === pack.currency;
+  return { mode: rule.mode, decimals: same ? pack.currencyMinorUnits : 2 };
+}
+
+/**
+ * Rounds a tax amount once, the way `rounding` says. Symmetric around zero,
+ * so a credit note's tax is the exact negative of the invoice's. The 1e-6
+ * snap first drops float noise (0.1 * 3 = 0.30000000000000004), or a
+ * truncation would lose a whole unit on it.
+ */
+export function roundTaxAmount(amount: number, rounding: DocumentTaxRounding): number {
+  const factor = 10 ** rounding.decimals;
+  const scaled = Math.round(Math.abs(amount) * factor * 1e6) / 1e6;
+  const units = rounding.mode === 'down' ? Math.floor(scaled) : rounding.mode === 'up' ? Math.ceil(scaled) : Math.floor(scaled + 0.5);
+  const out = (Math.sign(amount) * units) / factor;
+  return out === 0 ? 0 : out;
+}
+
+/**
+ * The mark a reduced-rate line carries and the legend explaining it, for a
+ * pack that requires one (JP), else null.
+ */
+export function packReducedRateMark(country: string | null | undefined, lang: string): { mark: string; legend: string } | null {
+  const rule = packFor(country)?.invoice.reducedRateMark;
+  return rule ? { mark: rule.mark, legend: localized(rule.legend, lang) } : null;
+}
+
+/** Whether `rate` is one of the pack's reduced rates on `date` (not standard, not zero). */
+export function isPackReducedRate(country: string | null | undefined, rate: number | null | undefined, date: string): boolean {
+  if (rate == null) return false;
+  const set = packRateSetOn((country ?? '').trim().toUpperCase(), date);
+  return !!set?.rates.some((r) => r.rate === rate && (r.kind === 'reduced' || r.kind === 'super_reduced'));
 }
 
 /** ISO days of the public holidays of a pack country in `year`; empty for CZ / SK (they have public-holidays.ts) and unknown codes. */

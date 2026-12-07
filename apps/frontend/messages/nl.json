@@ -1381,7 +1381,9 @@
       "moreDetails": "Meer gegevens",
       "companyId": "Registratienummer",
       "vatId": "Btw-nummer",
-      "taxIdInvalid": "Dit nummer past niet bij het formaat van het land van de klant."
+      "taxIdInvalid": "Dit nummer past niet bij het formaat van het land van de klant.",
+      "branch": "Hoofdkantoor of filiaal",
+      "branchHint": "Een Thaise btw-geregistreerde afnemer staat op de belastingfactuur met zijn hoofdkantoor (00000 of \"สำนักงานใหญ่\") of het vijfcijferige filiaalnummer uit zijn registratiecertificaat."
     },
     "detail": {
       "title": "Contactgegevens",

@@ -1,10 +1,10 @@
 import PDFDocument from "pdfkit";
-import { DOCUMENT_LANGUAGES } from "@faktur/cz-compliance";
+import { DOCUMENT_LANGUAGES, spellOutSaraAm } from "@faktur/cz-compliance";
 import { describe, expect, it, vi } from "vitest";
 import * as schema from "../../drizzle/schema";
-import { computeVatBreakdown } from "./invoice-total.util";
+import { computeVatBreakdown, documentTaxRounding } from "./invoice-total.util";
 import { EXTRA_DRAFT_STAMP, EXTRA_PDF_LABELS, type ExtraDocLanguage } from "./invoice-pdf-labels";
-import { InvoicePdfService, PDF_FONT_FILES } from "./invoice-pdf.service";
+import { InvoicePdfService, PDF_FONT_FILES, PDF_SCRIPT_FONT_FILES, pdfFontFile, pdfFontScript, pdfFontsFor } from "./invoice-pdf.service";
 import { docNumber } from "../common/doc-format";
 
 type InvoiceRow = typeof schema.invoices.$inferSelect;
@@ -93,6 +93,9 @@ const EXPECTED: Record<ExtraDocLanguage, { title: string; due: string; supply: s
   bg: { title: "Фактура", due: "Срок за плащане", supply: "Дата на данъчното събитие", date: "19.10.2026" },
   sl: { title: "Račun", due: "Rok plačila", supply: "Datum opravljene dobave/storitve", date: "19. 10. 2026" },
   hr: { title: "Račun", due: "Datum dospijeća", supply: "Datum isporuke", date: "19. 10. 2026." },
+  ja: { title: "請求書", due: "お支払期限", supply: "取引年月日", date: "2026/10/19" },
+  // Buddhist era, as Thai invoices print it. SARA AM is drawn spelled out, see the test.
+  th: { title: "ใบกำกับภาษี", due: "วันครบกำหนดชำระ", supply: "วันที่ส่งมอบ", date: "19/10/2569" },
 };
 
 // The first render loads and subsets the fonts, which takes seconds on a cold disk.
@@ -100,7 +103,7 @@ describe("invoice PDF in the extra document languages", { timeout: 30_000 }, () 
   for (const lang of Object.keys(EXPECTED) as ExtraDocLanguage[]) {
     it(`prints a ${lang} invoice with ${lang} labels and dates`, async () => {
       const out = await printed(lang);
-      const has = (s: string) => out.some((line) => line.includes(s));
+      const has = (s: string) => out.some((line) => line.includes(spellOutSaraAm(s)));
       const want = EXPECTED[lang];
       expect(has(want.title), want.title).toBe(true);
       expect(has(want.due), want.due).toBe(true);
@@ -141,7 +144,9 @@ describe("the embedded font", () => {
 
   it("has a glyph for every character of every document language", () => {
     expect(PDF_FONT_FILES).not.toBeNull();
-    const text = [...strings(EXTRA_PDF_LABELS), ...strings(EXTRA_DRAFT_STAMP)].join("");
+    // Japanese and Thai print in their own fonts; checked below.
+    const latin = (Object.keys(EXTRA_PDF_LABELS) as ExtraDocLanguage[]).filter((l) => !PDF_SCRIPT_FONT_FILES[l]);
+    const text = latin.flatMap((l) => [...strings(EXTRA_PDF_LABELS[l]), ...strings(EXTRA_DRAFT_STAMP[l])]).join("");
     // Thousands separators: a no-break space (pl, hu, uk, bg, pt) and the narrow one French uses.
     const numbers = DOCUMENT_LANGUAGES.map((lang) => docNumber({ language: lang }, 1234567.5, { minimumFractionDigits: 2 })).join("");
     const chars = [...new Set([...text, ...numbers, "\u00a0", "\u202f"])];
@@ -150,5 +155,125 @@ describe("the embedded font", () => {
       const missing = chars.filter((c) => !font.hasGlyphForCodePoint(c.codePointAt(0)!));
       expect(missing, file).toEqual([]);
     }
+  });
+
+  it.each(["ja", "th"] as const)("covers every %s label with the script font or the DejaVu fallback", (lang) => {
+    const files = PDF_SCRIPT_FONT_FILES[lang];
+    expect(files, lang).toBeDefined();
+    const chars = [...new Set([...strings(EXTRA_PDF_LABELS[lang]), ...strings(EXTRA_DRAFT_STAMP[lang])].join(""))];
+    for (const weight of ["regular", "bold"] as const) {
+      const script = fontkit.openSync(files![weight]);
+      const dejavu = fontkit.openSync(PDF_FONT_FILES![weight]);
+      const missing = chars.filter((c) => !script.hasGlyphForCodePoint(c.codePointAt(0)!) && !dejavu.hasGlyphForCodePoint(c.codePointAt(0)!));
+      expect(missing, `${lang} ${weight}`).toEqual([]);
+    }
+    // The script font itself carries the script, not the fallback.
+    const own = fontkit.openSync(files!.regular);
+    expect(own.hasGlyphForCodePoint((lang === "ja" ? "請" : "ก").codePointAt(0)!)).toBe(true);
+  });
+});
+
+describe("the script fonts", () => {
+  it("picks the script font for ja and th, with DejaVu behind it", () => {
+    expect(pdfFontScript("ja")).toBe("ja");
+    expect(pdfFontScript("cs", "th")).toBe("th");
+    expect(pdfFontScript("de", "en")).toBeNull();
+    const ja = pdfFontsFor("ja");
+    expect(ja?.regular).toMatch(/NotoSansJP-Regular\.otf$/);
+    expect(ja?.fallback?.regular).toBe(PDF_FONT_FILES!.regular);
+    expect(pdfFontsFor("cs", "th")?.bold).toMatch(/Sarabun-Bold\.ttf$/);
+    expect(pdfFontsFor("de")?.regular).toBe(PDF_FONT_FILES!.regular);
+  });
+
+  it("serves the script font files and nothing else", () => {
+    expect(pdfFontFile("bold", "ja")).toMatchObject({ type: "font/otf" });
+    expect(pdfFontFile("regular", "th")).toMatchObject({ type: "font/ttf" });
+    expect(pdfFontFile("regular", "constructor")).toBeNull();
+    expect(pdfFontFile("italic", "ja")).toBeNull();
+    expect(pdfFontFile("regular")?.path).toBe(PDF_FONT_FILES!.regular);
+  });
+});
+
+/** Each drawn string with its y before and after, so row heights can be checked. */
+async function drawn(language: string, seller: Partial<TenantRow>, buyer: Partial<ContactRow>, items: LineItemRow[], currency: string) {
+  const calls: Array<{ s: string; y: number; after: number }> = [];
+  const original = PDFDocument.prototype.text;
+  const spy = vi.spyOn(PDFDocument.prototype, "text").mockImplementation(function (this: PDFKit.PDFDocument, ...args: unknown[]) {
+    const y = typeof args[2] === "number" ? args[2] : this.y;
+    const out = (original as (...a: unknown[]) => PDFKit.PDFDocument).apply(this, args);
+    calls.push({ s: String(args[0]), y, after: this.y });
+    return out;
+  });
+  try {
+    const t = { ...tenant, ...seller } as TenantRow;
+    const c = { ...contact, ...buyer } as ContactRow;
+    const breakdown = computeVatBreakdown(items, { taxRounding: documentTaxRounding(t.country, currency) });
+    await new InvoicePdfService().generate(invoice(language, { currency }), c, t, items, breakdown);
+    return calls;
+  } finally {
+    spy.mockRestore();
+  }
+}
+
+describe("Japanese and Thai invoices", { timeout: 30_000 }, () => {
+  const item = (description: string, unitPrice: string, vatRate: string, sortOrder: number) =>
+    ({ id: `li-${sortOrder}`, tenantId: "tenant-1", invoiceId: "inv-1", description, quantity: "1", unitPrice, vatRate, sortOrder }) as LineItemRow;
+  const jpSeller = { country: "JP", addressCountry: "JP", dic: "T7000012050002", ico: null, taxIds: {} } as unknown as Partial<TenantRow>;
+  const jpBuyer = { legalName: "見本食品合同会社", dic: null, addressCountry: "JP", taxIds: {} } as unknown as Partial<ContactRow>;
+
+  it("marks the reduced rate, explains the mark and truncates the tax of each rate", async () => {
+    const items = [item("お茶", "1237", "8", 0), item("設計", "837", "10", 1), item("保守", "838", "10", 2)];
+    const out = (await drawn("ja", jpSeller, jpBuyer, items, "JPY")).map((c) => c.s);
+    expect(out).toContain("8%※");
+    expect(out).toContain("10%");
+    expect(out.some((s) => s.includes("※は軽減税率"))).toBe(true);
+    expect(out.some((s) => s.includes("登録番号") && s.includes("T7000012050002"))).toBe(true);
+    // 1,675 × 10 % = 167.5 and 1,237 × 8 % = 98.96, each rounded down once.
+    expect(out.some((s) => /\b167 JPY/.test(s))).toBe(true);
+    expect(out.some((s) => /\b98 JPY/.test(s))).toBe(true);
+  });
+
+  it("prints no reduced-rate mark for a seller outside Japan", async () => {
+    const out = (await drawn("ja", {}, {}, [item("お茶", "1237", "8", 0)], "EUR")).map((c) => c.s);
+    expect(out.some((s) => s.includes("※"))).toBe(false);
+  });
+
+  const thSeller = { country: "TH", addressCountry: "TH", dic: "0105555123450", ico: null, taxIds: { branch: "00000" } } as unknown as Partial<TenantRow>;
+  const thBuyer = { legalName: "ห้างหุ้นส่วนจำกัด ทดสอบ", dic: "3101234567893", addressCountry: "TH", taxIds: { branch: "00003" } } as unknown as Partial<ContactRow>;
+  const longThai = "ค่าบริการที่ปรึกษาด้านระบบบัญชีและการออกใบกำกับภาษีอิเล็กทรอนิกส์สำหรับสำนักงานใหญ่และสาขาทั้งหมด";
+
+  it("prints the head office of the seller and the branch of the buyer", async () => {
+    const out = (await drawn("th", thSeller, thBuyer, [item("ค่าบริการ", "1000", "7", 0)], "THB")).map((c) => c.s);
+    expect(out).toContain("สํานักงานใหญ่");
+    expect(out).toContain("สาขาที่ 00003");
+  });
+
+  it("spells out SARA AM so the text copies out of the PDF", async () => {
+    const out = (await drawn("th", thSeller, thBuyer, [item(longThai, "1000", "7", 0)], "THB")).map((c) => c.s);
+    expect(out.join("")).not.toContain("ำ");
+    expect(out.some((s) => s.includes("ํา"))).toBe(true);
+  });
+
+  it("sizes every wrapped Thai row to the lines it draws", async () => {
+    // The text rotated word by word moves every line break, so some line ends right at the column edge,
+    // where measuring a line without its "\n" made pdfkit split it again.
+    // Intl.Segmenter is newer than the backend's TypeScript lib.
+    type Segmenter = { segment(text: string): Iterable<{ segment: string }> };
+    const Seg = (Intl as unknown as { Segmenter: new (lang: string, o: object) => Segmenter }).Segmenter;
+    const words = [...new Seg("th", { granularity: "word" }).segment(longThai)].map((w) => w.segment);
+    const descriptions = words.map((_, i) => words.slice(i).join("") + words.slice(0, i).join("")).filter((d) => d.length > 30);
+    const items = descriptions.map((d, i) => item(d, "1000", "7", i));
+    const calls = await drawn("th", thSeller, thBuyer, items, "THB");
+    const rows = descriptions.map((d) => calls.find((c) => c.s.replace(/\n/g, "") === spellOutSaraAm(d))!);
+    expect(rows.some((r) => r.s.includes("\n"))).toBe(true);
+    rows.forEach((row, i) => {
+      const lineHeight = (row.after - row.y) / row.s.split("\n").length;
+      // pdfkit drew exactly the pre-wrapped lines, without splitting one again …
+      expect(lineHeight, row.s).toBeGreaterThan(9);
+      expect(lineHeight, row.s).toBeLessThan(14);
+      // … and the next row starts below them (unless it went to a new page).
+      const next = rows[i + 1];
+      if (next && next.y > row.y) expect(next.y).toBeGreaterThanOrEqual(row.after);
+    });
   });
 });
