@@ -691,6 +691,22 @@ describe("a company of a pack country (DE)", () => {
     }
   });
 
+  it.each([
+    ["NL", "Voorbeeld B.V.", "NL91ABNA0417164300", "ABNANL2A"],
+    ["CY", "Paradeigma Ltd", "CY17002001280000001200527600", "BCYPCY2N"],
+  ])("prints the EPC code on a %s euro invoice", async (country, legalName, iban, bic) => {
+    const toBuffer = vi.spyOn(QRCode, "toBuffer");
+    try {
+      const tenant = german({ country, legalName, addressCountry: country, bankAccountIban: iban, bankAccountSwift: bic, taxIds: {} } as Partial<TenantRow>);
+      const m = await model({}, tenant, czBuyer());
+      expect(m.payment.qr?.label).toBe("SEPA QR PAYMENT");
+      const payload = String(toBuffer.mock.calls.at(-1)?.[0]);
+      expect(payload.split("\n").slice(0, 7)).toEqual(["BCD", "002", "1", "SCT", bic, legalName, iban]);
+    } finally {
+      toBuffer.mockRestore();
+    }
+  });
+
   it("a non-payer prints its pack's small-business note instead of the Czech one", async () => {
     const tenant = german({ vatStatus: "non_payer", dicVatPayer: false, dic: null } as Partial<TenantRow>);
     const lines = await supplierTexts(model({}, tenant, deBuyer()));
