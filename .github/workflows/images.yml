@@ -28,6 +28,8 @@ env:
   NEXT_PUBLIC_DISCORD_INVITE_URL: ${{ vars.NEXT_PUBLIC_DISCORD_INVITE_URL || '' }}
   # '1' shows plan prices in the extra currencies (lib/plan-currencies.ts). Set PLAN_EXTRA_CURRENCIES=1 in the backend .env together with it.
   NEXT_PUBLIC_PLAN_EXTRA_CURRENCIES: ${{ vars.NEXT_PUBLIC_PLAN_EXTRA_CURRENCIES || '1' }}
+  # Public Clarity project ID (not a secret); the tag still waits for cookie consent.
+  NEXT_PUBLIC_CLARITY_ID: ${{ vars.NEXT_PUBLIC_CLARITY_ID || 'zph1m311ix' }}
 
 jobs:
   build:
@@ -67,6 +69,7 @@ jobs:
             NEXT_PUBLIC_EXTRA_LOCALES=${{ env.NEXT_PUBLIC_EXTRA_LOCALES }}
             NEXT_PUBLIC_DISCORD_INVITE_URL=${{ env.NEXT_PUBLIC_DISCORD_INVITE_URL }}
             NEXT_PUBLIC_PLAN_EXTRA_CURRENCIES=${{ env.NEXT_PUBLIC_PLAN_EXTRA_CURRENCIES }}
+            NEXT_PUBLIC_CLARITY_ID=${{ env.NEXT_PUBLIC_CLARITY_ID }}
           labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
           tags: |
             ${{ env.REGISTRY }}/billanta-${{ matrix.name }}:${{ github.sha }}
