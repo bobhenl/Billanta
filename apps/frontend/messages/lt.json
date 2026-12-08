@@ -3738,8 +3738,237 @@
               "small": [
                 "Visos metų pajamos iš atlygintinio kriptovaliutų perleidimo atleidžiamos, jei iš viso neviršija 100 000 Kč (4 str. 1 d. zj p.). Riba skaičiuoja tai, ką gavote, o ne pelną, ir veikia principu „viskas arba nieko“: viršijus 100 000 Kč apmokestinama visa suma.",
                 "Pasak finansų administracijos, 2025 m. į ribą įskaitomos tik pajamos nuo 2025 m. vasario 15 d.",
-                "The exemption does not apply to crypto that was part of your business assets, until three years after the business ended. The general 50 000 Kč exemption for occasional income does not apply to crypto."
+                "Atleidimas netaikomas kriptovaliutoms, kurios buvo jūsų verslo turtas, iki trejų metų po verslo pabaigos. Bendrasis 50 000 Kč atleidimas atsitiktinėms pajamoms kriptovaliutoms netaikomas."
+              ],
+              "swaps": [
+                "Pasak finansų administracijos, vienos kriptovaliutos keitimas į kitą ar mokėjimas kriptovaliuta už prekes ir paslaugas apmokestinamas kaip pardavimas. Vertė nustatoma Čekijos kronomis sandorio metu; jei tiesioginio kurso nėra, perskaičiuojama per kitą valiutą, pvz., JAV dolerį.",
+                "Įstatymas nenurodo metodo, pvz., FIFO ar vidutinės kainos. Fiksuokite kiekvieną pirkimą, kad galėtumėte parodyti, kiek mokėjote už parduotas monetas."
+              ],
+              "mining": [
+                "Pasak finansų administracijos, kasimas pajamų nesukuria monetų iškasimo metu. Pajamos atsiranda jas pardavus ar iškeitus: verslo pajamos, jei kasimas yra jūsų verslas, kitu atveju – kitos pajamos.",
+                "Oficialios gairės staking neaprašo, todėl šis puslapis jo neaprašo."
+              ],
+              "reporting": [
+                "Apmokestinamos kriptovaliutų pajamos įrašomos į metų pajamų mokesčio deklaraciją.",
+                "Apie atleistas pajamas, didesnes nei 5 000 000 Kč, mokesčių inspekcijai reikia pranešti iki deklaracijos termino, nurodant sumą, kaip ir kada jas gavote (38v str.). Nepranešus gresia bauda iki 15 % nedeklaruotų pajamų.",
+                "Verslas, kuris yra PVM mokėtojas ir gauna atlygį kriptovaliuta, PVM bazei naudoja įprastą to, ką patiekė, kainą."
               ]
+            },
+            "SK": {
+              "summary": "Kitos pajamos, 19–35 %, ir sveikatos draudimas; nuostolis neįskaitomas",
+              "holdingShort": "Nėra",
+              "description": "Kaip kriptovaliutos apmokestinamos Slovakijoje: kitos pajamos pagal progresinius 19–35 % tarifus, papildomai sveikatos draudimas, be laikymo termino, keitimai ir kasimas.",
+              "lead": "Slovakijoje kriptovaliutų pardavimas yra kitos pajamos, apmokestinamos įprastais progresiniais tarifais. Nėra nei laikymo termino, nei atleidimo mažoms sumoms, o papildomai mokamas sveikatos draudimas.",
+              "regime": [
+                "Pajamos iš kriptovaliutų pardavimo yra kitos pajamos pagal Pajamų mokesčio įstatymo (595/2003 Z. z.) 8 str. 1 d. t p. Jos apmokestinamos 15 str. progresiniais tarifais, t. y. 19 %, 25 %, 30 % arba 35 % pagal jūsų mokesčio bazės dydį.",
+                "Galite atimti įsigijimo kainą. Jei išlaidos didesnės už pajamas, nuostolis neįskaitomas.",
+                "Nuo šių pajamų mokesčio bazės mokamas 15 % sveikatos draudimas (asmenims su negalia – 7,5 %), sureguliuojamas metiniame sveikatos draudimo perskaičiavime. Pasak finansų administracijos, sumokėtas sveikatos ir socialinis draudimas gali būti atimamas kaip išlaidos."
+              ],
+              "holding": [
+                "Slovakijoje kriptovaliutoms laikymo termino nėra. Pardavimas apmokestinamas, kad ir kiek laikėte monetas."
+              ],
+              "small": [
+                "Atleidimo mažoms kriptovaliutų pajamoms nėra. 500 € metinis atleidimas kai kurioms kitoms pajamoms kriptovaliutoms netaikomas."
+              ],
+              "swaps": [
+                "Įstatymas kriptovaliutos keitimą į kitą turtą, kitą kriptoturtą ar paslaugą laiko pardavimu (2 str. ai p.). Finansų administracija kaip apmokestinamo keitimo pavyzdį pateikia automobilio pirkimą už kriptovaliutą.",
+                "Keičiant pajamos vertinamos tikrąja verte (17 str. 43 d.). Ankstesnio keitimo metu gautų monetų įsigijimo kaina yra jų tikroji vertė tuo metu.",
+                "Paveldėtoms ar dovanotoms monetoms galite atimti tik tokias išlaidas kaip notaro mokesčiai."
+              ],
+              "mining": [
+                "Iškastos kriptovaliutos apmokestinamos tik jas pardavus (8 str. 17 d.). Pasak finansų administracijos, kasimo išlaidos, pvz., elektra, yra išlaidos.",
+                "Įstatymas ir finansų administracijos gairės staking atskirai neaprašo, todėl neaprašo ir šis puslapis."
+              ],
+              "reporting": [
+                "Pajamas deklaruokite metų pajamų mokesčio deklaracijoje. Sveikatos draudimas tada sureguliuojamas metiniame perskaičiavime su jūsų sveikatos draudiku."
+              ]
+            },
+            "DE": {
+              "summary": "Privatus pardavimas jūsų pajamų mokesčio tarifu (iki 45 %)",
+              "holdingShort": "Neapmokestinama po 1 metų",
+              "description": "Kaip kriptovaliutos apmokestinamos Vokietijoje: privatūs pardavimai per vienerius metus jūsų pajamų mokesčio tarifu, 1 000 € riba, keitimai, staking ir kasimas pagal 2025 m. kovo 6 d. Finansų ministerijos raštą.",
+              "lead": "Vokietijoje privačiai laikomos kriptovaliutos apmokestinamos tik jas pardavus per metus nuo pirkimo. Po metų prieaugis neapmokestinamas. Staking ir skolinimo atlygiai apmokestinami juos gavus.",
+              "regime": [
+                "Kriptovaliutos pardavimas per vienerius metus nuo pirkimo yra privatus pardavimas (privates Veräußerungsgeschäft, § 23 EStG). Prieaugis pridedamas prie kitų pajamų ir apmokestinamas jūsų asmeniniu tarifu, siekiančiu iki 45 % (§ 32a EStG).",
+                "Privačių pardavimų nuostoliai gali būti įskaitomi tik į privačių pardavimų prieaugį: tais pačiais, ankstesniais ar vėlesniais metais.",
+                "Pasak Federalinės finansų ministerijos, dažna prekyba gali būti laikoma verslu, kuriam taikomos savos taisyklės."
+              ],
+              "holding": [
+                "Jei tarp pirkimo ir pardavimo praeina daugiau nei metai, prieaugis neapmokestinamas. Valiutos ir mokėjimo žetonams terminas nepratęsiamas, net jei su jais uždirbate atlygius.",
+                "Galite sekti kiekvieną vienetą, kad parodytumėte, kurias monetas pardavėte. Jei negalite, laikymo terminui pirmiausia nupirktos monetos laikomos pirmiausia parduotomis. Prieaugiui galite naudoti vidutinę kainą arba, supaprastintai, FIFO metodą. Taisyklės taikomos kiekvienai piniginei atskirai."
+              ],
+              "small": [
+                "Visų metų privačių pardavimų prieaugis neapmokestinamas, jei kartu jis mažesnis nei 1 000 €. Tai riba, o ne lengvata: esant 1 000 € ar daugiau, apmokestinamas visas prieaugis.",
+                "Staking, skolinimo ir atsitiktinio kasimo pajamoms kartu su kitomis tokio pobūdžio pajamomis taikoma atskira 256 € metinė riba (§ 22 Nr. 3 EStG). Ji veikia taip pat."
+              ],
+              "swaps": [
+                "Vienos monetos keitimas į kitą yra pirmosios monetos pardavimas. Pajamos – gautų monetų rinkos vertė, o ši vertė su mokesčiais yra naujų monetų įsigijimo kaina. Jų vienerių metų terminas prasideda keitimo dieną.",
+                "Mokėjimas kriptovaliuta už prekes ar paslaugas taip pat yra pardavimas. Pajamos – sutarta kaina eurais arba monetų rinkos vertė."
+              ],
+              "mining": [
+                "Staking ir skolinimo atlygiai yra pajamos pagal § 22 Nr. 3 EStG jų rinkos verte gavimo metu. Vietoj to galite naudoti laiką, nuo kurio galite juos reikalauti.",
+                "Nuolatinis kasimas ir forging yra verslo pajamos, kuriose įranga ir elektra atskaitomos. Atsitiktiniam kasimui taikomas § 22 Nr. 3.",
+                "Kasimo, staking ir skolinimo monetos laikomos įsigytomis gavimo dieną, todėl jų vienerių metų terminas prasideda tada."
+              ],
+              "reporting": [
+                "Privačius pardavimus ir kitas pajamas deklaruokite metinėje pajamų mokesčio deklaracijoje. Ministerija tikisi, kad saugosite kiekvieno sandorio įrašus, pvz., biržų eksportus ir piniginių duomenis."
+              ]
+            },
+            "AT": {
+              "summary": "Specialus 27,5 % tarifas",
+              "holdingShort": "Nėra po 2021-02-28 pirktoms monetoms",
+              "description": "Kaip kriptovaliutos apmokestinamos Austrijoje: 27,5 % nuo prieaugio ir einamųjų pajamų iš po 2021 m. vasario pirktų kriptovaliutų, neapmokestinami monetų tarpusavio keitimai, kasimas, staking ir Austrijos teikėjų išskaičiuojamas mokestis.",
+              "lead": "Nuo 2022 m. kovo Austrija kriptovaliutas apmokestina kaip kitas kapitalo pajamas: 27,5 % nuo prieaugio ir einamųjų pajamų, kad ir kiek laikėte monetas. Kriptovaliutų tarpusavio keitimai neapmokestinami.",
+              "regime": [
+                "Kriptovaliutų pajamos yra kapitalo pajamos pagal § 27b EStG: einamosios pajamos, pvz., iš skolinimo ar kasimo, ir pardavimo prieaugis. Jos apmokestinamos specialiu 27,5 % tarifu (§ 27a).",
+                "Pasak Federalinės finansų ministerijos, nuostoliai gali būti įskaitomi į kitas kapitalo pajamas.",
+                "Šios taisyklės taikomos po 2021 m. vasario 28 d. pirktoms kriptovaliutoms. Senesnėms monetoms taikomos senosios spekuliacinių pardavimų taisyklės (§ 31): pardavimas per metus nuo pirkimo apmokestinamas įprastais tarifais, vėlesnis – neapmokestinamas."
+              ],
+              "holding": [
+                "Po 2021 m. vasario 28 d. pirktoms kriptovaliutoms laikymo termino nėra. Prieaugis apmokestinamas, kad ir kada parduotumėte.",
+                "Anksčiau pirktoms monetoms pardavimas praėjus daugiau nei metams nuo pirkimo neapmokestinamas."
+              ],
+              "small": [
+                "Ministerija pagal dabartines taisykles atleidimo mažoms sumoms nenurodo.",
+                "Pagal senąsias taisykles iki 2021 m. kovo pirktoms monetoms spekuliacinis prieaugis neapmokestinamas, jei per metus neviršija 440 €, o jų nuostoliai neįskaitomi."
+              ],
+              "swaps": [
+                "Vienos kriptovaliutos keitimas į kitą neapmokestinamas. Su keitimu susijusios išlaidos neįskaitomos.",
+                "Kriptovaliutos keitimas į pinigus, prekes ar paslaugas apmokestinamas."
+              ],
+              "mining": [
+                "Kasimas yra einamosios pajamos, apmokestinamos 27,5 % gavus monetas. Mokesčiai už kriptovaliutų paskolinimą taip pat yra einamosios pajamos.",
+                "Staking atlygiai, airdrop, bounty ir hard fork monetos apmokestinamos ne jas gavus, o tik pardavus. Pasak ministerijos, jei vadinamasis staking produktas iš tikrųjų yra jūsų monetų paskola, atlygiai apmokestinami juos gavus."
+              ],
+              "reporting": [
+                "Austrijos kriptovaliutų teikėjai išskaičiuoja kapitalo pajamų mokestį (KESt) nuo prieaugio po 2023 m. gruodžio 31 d. Išskaičiuotas mokestis jį padengia, todėl šių pajamų deklaruoti nereikia.",
+                "Pajamos per užsienio teikėjus arba tos, nuo kurių mokestis neišskaičiuotas, įrašomos į pajamų mokesčio deklaraciją."
+              ]
+            },
+            "GB": {
+              "summary": "Kapitalo prieaugio mokestis 18 % arba 24 %",
+              "holdingShort": "Nėra",
+              "description": "Kaip kriptovaliutos apmokestinamos JK: kapitalo prieaugio mokestis 18 % arba 24 %, 3 000 £ lengvata, telkimas (pooling), keitimai ir pajamų mokestis nuo kasimo ir staking.",
+              "lead": "JK kapitalo prieaugio mokestį mokate perleisdami kriptovaliutas, o tai apima ir keitimą bei išleidimą. Kasimo, staking ir skolinimo žetonai apmokestinami kaip pajamos juos gavus.",
+              "regime": [
+                "Kriptoturto perleidimo prieaugiui taikomas kapitalo prieaugio mokestis (Capital Gains Tax). GOV.UK nurodo 18 % tarifą daliai, patenkančiai į jūsų bazinio tarifo ribą, ir 24 % virš jos.",
+                "To paties tipo žetonai telkiami, o jų kaina yra vidutinė. Pardavimo dieną arba per 30 dienų po jo pirkti žetonai pirmiausia susiejami su pardavimu.",
+                "Galite atimti mokesčius, reklamos, sutarčių rengimo ir vertinimo išlaidas bei telkinio kainos dalį. Negalite atimti kasimo įrangos ar elektros arba išlaidų, jau atskaitytų pajamų mokesčiui."
+              ],
+              "holding": [
+                "Laikymo termino nėra. Skaičiuojamas kiekvienas perleidimas, kad ir kiek laikėte žetonus."
+              ],
+              "small": [
+                "Kiekvienas asmuo turi 3 000 £ metinę kapitalo prieaugio mokesčio lengvatą visam prieaugiui kartu. Apmokestinamas tik prieaugis virš jos.",
+                "Kad galėtumėte panaudoti nuostolį, pirmiausia turite apie jį pranešti HMRC."
+              ],
+              "swaps": [
+                "Perleidimas yra ne tik pardavimas už pinigus. Vieno kriptoturto keitimas į kitą, mokėjimas juo už prekes ar paslaugas ir dovanojimas taip pat yra perleidimai. Išimtis – dovanos sutuoktiniui, civiliniam partneriui ar labdarai."
+              ],
+              "mining": [
+                "Kasimo, staking ar skolinimo žetonai, įskaitant DeFi, yra pajamos jų verte svarais gavimo metu. Jei tai ne prekyba, tai kitos apmokestinamosios pajamos. Fiksuokite naudotą vertę.",
+                "Vėliau tuos žetonus perleidus, kapitalo prieaugio mokestis taikomas vertės padidėjimui nuo jų gavimo.",
+                "Iš darbdavio gauti žetonai laikomi pinigų verte, kuriai taikomas pajamų mokestis ir nacionalinis draudimas."
+              ],
+              "reporting": [
+                "Prieaugį virš lengvatos deklaruokite per Self Assessment arba realaus laiko kapitalo prieaugio mokesčio paslaugą. JK mokestiniai metai trunka nuo balandžio 6 d. iki balandžio 5 d."
+              ]
+            },
+            "US": {
+              "summary": "Kapitalo prieaugis: pajamų tarifai arba 0, 15 ar 20 % po metų",
+              "holdingShort": "Mažesni tarifai po daugiau nei 1 metų",
+              "description": "Kaip kriptovaliutos apmokestinamos JAV: skaitmeninis turtas yra nuosavybė, trumpalaikis ir ilgalaikis kapitalo prieaugis, keitimai, staking pagal Revenue Ruling 2023-14, atlygis kriptovaliuta ir forma 1099-DA.",
+              "lead": "IRS skaitmeninį turtą laiko nuosavybe. Jo pardavimas, keitimas ar išleidimas apmokestinamas, o už darbą ar kaip staking atlygį gautos monetos yra pajamos jų tikrąja rinkos verte.",
+              "regime": [
+                "Skaitmeninio turto pardavimo prieaugis yra kapitalo prieaugis. Trumpalaikis prieaugis (turtas laikytas metus ar trumpiau) apmokestinamas kaip įprastos pajamos. Ilgalaikis prieaugis apmokestinamas 0 %, 15 % arba 20 % pagal jūsų pajamas.",
+                "Jei kapitalo nuostoliai didesni už prieaugį, iš kitų pajamų galite atimti iki 3 000 $ per metus (1 500 $, jei sutuoktiniai deklaruoja atskirai), o likutį perkelti į ateitį.",
+                "Jūsų įsigijimo vertė apima pirkimo mokesčius. Galite nurodyti, kuriuos vienetus parduodate; jei nenurodote, pirmiausia pirkti vienetai laikomi pirmiausia parduotais.",
+                "Šis puslapis apima tik federalinį mokestį. Valstijos taip pat gali apmokestinti kriptovaliutas."
+              ],
+              "holding": [
+                "Atleidimo nėra, bet ilgiau nei metus laikytam turtui taikomi mažesni ilgalaikiai tarifai."
+              ],
+              "small": [
+                "IRS gairės atleidimo mažoms sumoms nenurodo. Kapitalo nuostolių atskaitymas iš kitų pajamų ribojamas 3 000 $ per metus."
+              ],
+              "swaps": [
+                "Vieno skaitmeninio turto keitimas į kitą apmokestinamas. Taip pat ir mokėjimas kriptovaliuta už prekes ar paslaugas: išleistoms monetoms turite prieaugį ar nuostolį."
+              ],
+              "mining": [
+                "Staking atlygiai yra pajamos jų tikrąja rinkos verte, kai įgyjate jų kontrolę (Revenue Ruling 2023-14). Iškastos monetos taip pat yra pajamos.",
+                "Jei kaip nepriklausomam rangovui jums mokama kriptovaliuta, jos tikroji rinkos vertė doleriais gavimo metu yra pajamos, ir taikomas savarankiško darbo mokestis."
+              ],
+              "reporting": [
+                "Perleidimai įrašomi formoje 8949. Kasimo, staking ir fork pajamos – Schedule 1, rangovo atlygis – Schedule C. Formoje 1040 kiekvieno deklaruojančiojo klausiama, ar jis gavo ar perleido skaitmeninio turto.",
+                "Brokeriai bendrąsias pajamas formoje 1099-DA nurodo pardavimams nuo 2025 m. sausio 1 d., o tam tikriems pardavimams ir įsigijimo vertę – nuo 2026 m. sausio 1 d."
+              ]
+            },
+            "CA": {
+              "summary": "Pusė kapitalo prieaugio apmokestinama kaip pajamos",
+              "holdingShort": "Nėra",
+              "description": "Kaip kriptovaliutos apmokestinamos Kanadoje: kapitalo prieaugis ar verslo pajamos, 50 % įtraukimo tarifas, „paviršutinio nuostolio“ taisyklė, keitimai, kasimas ir staking bei Schedule 3.",
+              "lead": "Kanadoje kriptovaliutų prieaugis yra arba kapitalo prieaugis, kurio pusė apmokestinama, arba verslo pajamos, apmokestinamos visos. Kriptovaliutos keitimas ar išleidimas laikomas jos perleidimu, o kiekviena vertė deklaracijoje nurodoma Kanados doleriais.",
+              "regime": [
+                "CRA kiekvienu atveju atskirai sprendžia, ar jūsų veikla su kriptovaliutomis yra verslas, ar investicija. Verslo požymiai: dažnas pirkimas ir pardavimas, trumpas laikymas, specialios rinkos žinios ir pirkimas skolintais pinigais. Verslo pelnas visas yra apmokestinamos pajamos.",
+                "Jei tai investicija, perleidimas duoda kapitalo prieaugį ar nuostolį. Pusė kapitalo prieaugio pridedama prie jūsų pajamų ir apmokestinama įprastais tarifais.",
+                "Pusė kapitalo nuostolio yra leidžiamas kapitalo nuostolis. Jis gali mažinti tik apmokestinamą kapitalo prieaugį, ne kitas pajamas. Nepanaudotą grynąjį kapitalo nuostolį galima perkelti 3 metus atgal arba neribotai į ateitį.",
+                "Pagal „paviršutinio nuostolio“ taisyklę nuostolio negalite pritaikyti, jei jūs ar su jumis susijęs asmuo tą patį turtą perkate per 30 dienų iki ar po pardavimo ir vis dar jį turite praėjus 30 dienų po pardavimo."
+              ],
+              "holding": [
+                "Laikymo termino, po kurio kriptovaliutos neapmokestinamos, nėra. Laikymo trukmė svarbi tik kaip vienas iš požymių, ar vykdote verslą."
+              ],
+              "small": [
+                "CRA kriptovaliutų gide neapmokestinama suma kriptovaliutų prieaugiui nenurodyta. Lengvata ta, kad apmokestinama tik pusė kapitalo prieaugio."
+              ],
+              "swaps": [
+                "Kriptovaliutos pardavimas už pinigus, keitimas į kitą kriptoturtą ir mokėjimas ja už prekes ar paslaugas yra perleidimai. Tai, ką gaunate, įvertinkite Kanados doleriais sandorio metu.",
+                "Jei už prekes ar paslaugas jums mokama kriptovaliuta, tai barterio sandoris, o vertė įtraukiama į pajamas."
+              ],
+              "mining": [
+                "Kasimas paprastai yra verslas, o iškastos kriptovaliutos vertė įtraukiama į pajamas ją uždirbus. Staking atlygiai paprastai taip pat yra pajamos.",
+                "Konkrečios CRA taisyklės dėl airdrop neradome."
+              ],
+              "reporting": [
+                "Kapitalo prieaugį nurodykite Schedule 3: bendras pajamas 15200 eilutėje, prieaugį – 15301 eilutėje. Įrašus, pvz., datas, sumas Kanados doleriais, piniginių adresus ir biržų išrašus, saugokite 6 metus.",
+                "Kanada planuoja priimti tarptautines kriptovaliutų platformų ataskaitų taisykles (CARF). Kai tikrinome, tai dar buvo pasiūlymas."
+              ]
+            },
+            "AU": {
+              "summary": "Kapitalo prieaugio mokestis, 50 % nuolaida po 12 mėnesių",
+              "holdingShort": "12 mėnesių (50 % nuolaida)",
+              "description": "Kaip kriptovaliutos apmokestinamos Australijoje: kapitalo prieaugio mokestis, 50 % nuolaida po 12 mėnesių ir planuojamas jos pakeitimas, asmeninio naudojimo turto atleidimas, keitimai, staking, airdrop ir myTax.",
+              "lead": "Australijoje kriptovaliuta yra CGT turtas, ne pinigai. Jos pardavimas, keitimas ar išleidimas yra perleidimas kapitalo prieaugio mokesčio tikslais, o staking atlygiai yra įprastos pajamos juos gavus.",
+              "regime": [
+                "ATO kriptovaliutas laiko turtu kapitalo prieaugio mokesčio (CGT) tikslais. Grynasis kapitalo prieaugis pridedamas prie jūsų apmokestinamųjų pajamų ir apmokestinamas įprastais tarifais.",
+                "Grynojo kapitalo nuostolio negalima atimti iš kitų pajamų. Jis gali mažinti tik tų pačių ar vėlesnių metų kapitalo prieaugį.",
+                "Jei kriptovaliutomis prekiaujate ar jas kasate kaip verslą, monetos yra prekių atsargos, o pelnas – įprastos verslo pajamos."
+              ],
+              "holding": [
+                "Jei esate Australijos rezidentas ir kriptovaliutą laikėte bent 12 mėnesių, kapitalo prieaugį galite sumažinti 50 % (CGT nuolaida).",
+                "Tai keičiasi. Prieaugiui, susidarančiam po 2027 m. liepos 1 d., nuolaidą keičia įsigijimo vertės indeksavimas ir minimalus 30 % mokestis. Prieš planuodami pagal tai, peržiūrėkite ATO puslapį apie reformą."
+              ],
+              "small": [
+                "Kriptovaliuta gali būti asmeninio naudojimo turtas, jei ją įsigijote už mažiau nei 10 000 $ ir laikote daugiausia asmeniniams pirkiniams. Tada jos kapitalo prieaugis neskaičiuojamas, kaip ir nuostolis.",
+                "Tai nėra asmeninio naudojimo turtas, jei ją laikote kaip investiciją, kaip pelno siekimo schemos dalį ar versle. Pasak ATO, naudojant fiat pinigus, kitą kriptovaliutą ar mokėjimo vartus atleidimas paprastai netaikomas."
+              ],
+              "swaps": [
+                "Kriptovaliutos pardavimas už pinigus, keitimas į kitą kriptovaliutą ir mokėjimas ja už prekes ar paslaugas yra perleidimai. Jūsų kapitalo pajamos – to, ką gaunate, rinkos vertė."
+              ],
+              "mining": [
+                "Staking atlygiai yra įprastos pajamos jų verte Australijos doleriais gavimo metu. Vėliau žetonus perleidus, vertės pokyčiui taikomas CGT.",
+                "Airdrop yra įprastos pajamos, jei jį gaunate mainais už prekes ar paslaugas. Kitu atveju gavus tai nėra pajamos, o perleidžiant taikomas CGT. ATO paskelbė sprendimo projektą šiuo klausimu (TR 2026/D1).",
+                "Kriptovaliuta, gauta kaip atlygis už darbą, yra įprastos pajamos. Jei kasate kaip verslą, iškastos monetos yra prekių atsargos."
+              ],
+              "reporting": [
+                "Kapitalo prieaugį nurodykite myTax skiltyje Capital gains or losses arba popierinės deklaracijos 18 punkte. Staking atlygiai įrašomi į kitas pajamas.",
+                "ATO gauna duomenis iš kriptovaliutų biržų (paskirtųjų paslaugų teikėjų) ir lygina juos su deklaracijomis. Kiekvieno sandorio įrašus saugokite 5 metus."
+              ]
+            },
+            "NL": {
+              "summary": "Box 3 mokestis nuo sausio 1 d. turėtos vertės",
+              "holdingShort": "Neaktualu",
+              "description": "Kaip kriptovaliutos apmokestinamos Nyderlanduose: box 3 nuo sausio 1 d. turėtos vertės, 2026 m. numanoma grąža ir neapmokestinama suma, galimybė deklaruoti faktinę grąžą, kasimas ir deklaracija.",
+              "lead": "Nyderlanduose mokesčio nuo kiekvieno pardavimo ar keitimo nemokate. Kriptovaliutos priklauso box 3: apmokestinama numanoma grąža nuo sausio 1 d. turėtos vertės arba faktinė grąža, jei ji mažesnė."
             }
           }
         }
