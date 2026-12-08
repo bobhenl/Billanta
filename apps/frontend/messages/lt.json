@@ -6591,6 +6591,529 @@
       ]
     }
   },
+  "partnerSegments": {
+    "common": {
+      "contact": "Susisiekite su mumis",
+      "hubCrumb": "Partneriams",
+      "faqTitle": "Ko klausia partneriai",
+      "allSegments": "Visos partnerių programos"
+    },
+    "how": {
+      "title": "Kaip tai veikia partneriams",
+      "lead": "Jokių vardų sąrašų, jokių paskyrų kūrimo po vieną. Jūsų žmonės registruojasi patys, o jūsų privalumas jau pritaikytas.",
+      "steps": {
+        "code": {
+          "title": "Išduodame jūsų kodą",
+          "body": "Vienas grupės kodas su sutartu privalumu: nemokamu laikotarpiu, nuolaida ar papildomais kreditais."
+        },
+        "share": {
+          "title": "Gaunate QR kodą, plakatą ir nuorodą",
+          "body": "Atsispausdinkite plakatą, įdėkite QR kodą į skaidrę arba nuorodą į naujienlaiškį ar grupės pokalbį."
+        },
+        "scan": {
+          "title": "Nariai nuskenuoja ir jau viduje",
+          "body": "Kiekvienas atidaro nuorodą, susikuria savo įmonę ir pradeda išrašinėti sąskaitas. Pirmiausia gali išbandyti demo be registracijos."
+        },
+        "track": {
+          "title": "Matote registracijas ir gaunate kreditų",
+          "body": "Matote, kiek žmonių prisijungė per jūsų kodą, ir gaunate kreditų už kiekvieną pradėjusį mokėti (pagal numatytuosius nustatymus iki {reward} kreditų, pagal pirmąjį mokėjimą, 1 kreditas = 1 CZK)."
+        }
+      }
+    },
+    "contact": {
+      "title": "Susitarkime",
+      "body": "Parašykite kelias eilutes apie savo grupę ir kiek joje žmonių. Per dvi darbo dienas atsakysime su kodu ir siūlomu privalumu.",
+      "mail": "Siųsti el. laišką",
+      "about": "Kontaktai"
+    },
+    "hub": {
+      "eyebrow": "Partnerių programos",
+      "title": "Atneškite Billanta savo žmonėms",
+      "seoTitle": "Partnerių programos – kursai, bendradarbystės erdvės, bendruomenės, bankai",
+      "lead": "Kursai, bendradarbystės erdvės, bendruomenės, mokyklos, kūrėjai, buhalteriai ir bankai: kiekvienas gauna vieną kodą visai savo grupei, privalumą nariams ir kreditų už kiekvieną pradėjusią mokėti įmonę.",
+      "more": "Žiūrėti pasiūlymą",
+      "mailSubject": "Partnerystė su Billanta",
+      "directory": "Partnerių katalogas",
+      "segments": {
+        "courses": {
+          "title": "Verslo pradžios kursai",
+          "body": "Perkvalifikavimo ir verslo pradžios kursai, inkubatoriai. Kol vyksta kursai, dalyviai sąskaitas išrašo nemokamai."
+        },
+        "coworkings": {
+          "title": "Bendradarbystės erdvės",
+          "body": "Vienas nuolatinis QR kodas visiems nariams, plakatas ant sienos ir kreditai erdvei."
+        },
+        "communities": {
+          "title": "Bendruomenės ir asociacijos",
+          "body": "Savarankiškai dirbančiųjų asociacijos, sąjungos, Facebook ir Discord grupės. Narių kodas ir, jei norite, pranešimas."
+        },
+        "expats": {
+          "title": "Užsieniečiai ir skaitmeniniai klajokliai",
+          "body": "Sąskaitos anglų kalba, EUR ir CZK, atvirkštinis apmokestinimas. Persikraustymo agentūroms ir užsieniečių grupėms."
+        },
+        "schools": {
+          "title": "Mokyklos",
+          "body": "Pamokos apie sąskaitų išrašymą ir verslo vedimą, su klasės demo."
+        },
+        "creators": {
+          "title": "Kūrėjai",
+          "body": "Jūsų kodas auditorijai ir kreditai už kiekvieną likusią įmonę."
+        },
+        "events": {
+          "title": "Renginiai ir mugės",
+          "body": "Kodas konferencijos, mugės ar susitikimo dalyviams."
+        },
+        "accountants": {
+          "title": "Buhalteriai",
+          "body": "Įrašas buhalterių kataloge, prieiga prie klientų įmonių ir eksportai."
+        },
+        "banks": {
+          "title": "Bankai",
+          "body": "Pasiūlymas verslo sąskaitų klientams, banko sinchronizavimas ir bendro prekės ženklo kodai."
+        },
+        "hosting": {
+          "title": "Talpinimo paslaugų teikėjai",
+          "body": "Žaidimų serverių, svetainių ir VPS talpinimas. Kodas klientams, kurie savo serveryje vykdo verslą, ir kreditai už kiekvieną pradėjusį mokėti."
+        },
+        "sellers": {
+          "title": "El. prekybos platformos",
+          "body": "El. parduotuvių platformos, mokėjimų sąsajos ir el. prekybos agentūros. Kodas prekybininkams ir kreditai už kiekvieną pradėjusį mokėti."
+        }
+      }
+    },
+    "courses": {
+      "eyebrow": "Verslo pradžios ir perkvalifikavimo kursams",
+      "title": "Jūsų dalyviai pradeda verslą. Jų sąskaitų išrašymas gali prasidėti per pamoką.",
+      "seoTitle": "Sąskaitų išrašymas verslo pradžios kursams ir inkubatoriams",
+      "lead": "Užimtumo tarnybos perkvalifikavimo kursams, verslo pradžios programoms, pvz., CzechInvest, ir inkubatoriams. Dalyviai pirmąją sąskaitą išrašo kursų metu, nemokamai, su kodu, kurį išdalijate per pirmąjį užsiėmimą.",
+      "demoButton": "Atidaryti tuščią demo",
+      "offerTitle": "Ką siūlome jūsų kursams",
+      "offers": {
+        "free": {
+          "title": "Nemokamai, kol vyksta kursai",
+          "body": "Dalyviai mokamą planą naudoja nemokamai visą kursų laiką ir dar šiek tiek, todėl padengiamos ir pirmosios tikros sąskaitos."
+        },
+        "code": {
+          "title": "Vienas kodas visai grupei",
+          "body": "Vienas QR kodas ar slaptažodis kiekvienam kursų srautui. Niekam nereikia rinkti el. pašto adresų ar kurti paskyrų."
+        },
+        "lessons": {
+          "title": "Paruoštos pamokos",
+          "body": "Trumpos pamokos apie sąskaitas, PVM ir mokėjimus, kurias lektoriai gali naudoti tokias, kokios yra, arba pasirinkti dalis."
+        },
+        "empty": {
+          "title": "Pradžia „ką tik įsteigta“",
+          "body": "Demo atsidaro kaip tuščias naujas verslas: be pavyzdinių dokumentų, tik su pradedančiajam reikalingais nustatymais."
+        },
+        "noAccounts": {
+          "title": "Kiekvienas susikuria savo įmonę",
+          "body": "Dalyviai įveda savo identifikavimo numerį ir banko sąskaitą. Duomenys priklauso jiems, o ne kursams."
+        },
+        "lecturer": {
+          "title": "Pagalba lektoriams",
+          "body": "Prieš pirmąjį srautą mielai aprodysime programą jūsų lektoriams internetu, per maždaug pusvalandį."
+        }
+      },
+      "lesson": {
+        "title": "Pamoka, kuri baigiasi tikra sąskaita",
+        "lead": "Paprastas planas, telpantis į vieną užsiėmimą:",
+        "points": [
+          "Ką turi apimti galiojanti sąskaita ir kodėl",
+          "Naujo verslo nustatymas: identifikavimo numeris, adresas, banko sąskaita",
+          "Pirmosios sąskaitos su QR mokėjimo kodu išrašymas",
+          "Mokėjimo įrašymas ir mandagaus priminimo išsiuntimas",
+          "Ko metų pabaigoje norės buhalteris ar mokesčių inspekcija"
+        ],
+        "link": "Pamokos mokykloms ir kursams"
+      },
+      "faq": [
+        {
+          "q": "Kas gali pasinaudoti pasiūlymu kursams?",
+          "a": "Bet kurie kursai, padedantys žmonėms pradėti verslą: perkvalifikavimo kursai, verslo pradžios programos, inkubatoriai ir akceleratoriai. Parašykite mums, ir paruošime kodą kitam jūsų srautui."
+        },
+        {
+          "q": "Kas bus pasibaigus nemokamam laikotarpiui?",
+          "a": "Dalyviai gali likti nemokamame plane arba pasirinkti mokamą. Niekas automatiškai neapmokestinama, ir niekas nepraranda savo sąskaitų."
+        },
+        {
+          "q": "Ar dalyviai gali praktikuotis dar neturėdami tikro verslo?",
+          "a": "Taip. Tuščias demo veikia be registracijos, o demo įmonę vėliau galima perkelti į tikrą paskyrą."
+        },
+        {
+          "q": "Ar kursai mato dalyvių sąskaitas?",
+          "a": "Ne. Kursai mato tik tai, kiek žmonių prisijungė per jų kodą. Kiekvienos įmonės duomenys lieka privatūs."
+        }
+      ],
+      "mailSubject": "Billanta mūsų kursams",
+      "contactTitle": "Gaukite kodą kitiems savo kursams",
+      "contactBody": "Parašykite, kada prasideda kursai ir kiek juose dalyvių. Kodą, plakatą ir pamokas atsiųsime prieš pirmąjį užsiėmimą."
+    },
+    "coworkings": {
+      "eyebrow": "Bendradarbystės erdvėms",
+      "title": "Vienas QR kodas ant sienos, privalumas kiekvienam nariui",
+      "seoTitle": "Sąskaitų išrašymo privalumas bendradarbystės erdvių nariams",
+      "lead": "Dauguma bendradarbystės erdvių narių yra laisvai samdomi, kas mėnesį išrašantys sąskaitas. Suteikite jiems geresnę pradžią Billanta kaip narystės dalį, su vienu nuolatiniu kodu, kurio niekada nereikia atnaujinti.",
+      "demoButton": "Išbandyti demo",
+      "offerTitle": "Ką siūlome jūsų erdvei",
+      "offers": {
+        "permanent": {
+          "title": "Nuolatinis kodas",
+          "body": "Vienas QR kodas ir slaptažodis visiems nariams, dabar ir vėliau. Nauji nariai tiesiog naudoja tą patį."
+        },
+        "benefit": {
+          "title": "Privalumas nariams",
+          "body": "Nemokamas laikotarpis ar nuolaida mokamam planui, kurią galite įtraukti į narystės privalumus."
+        },
+        "credit": {
+          "title": "Kreditai erdvei",
+          "body": "Už kiekvieną pradėjusią mokėti narių įmonę erdvė gauna kreditų (pagal numatytuosius nustatymus iki {reward} kreditų, pagal pirmąjį mokėjimą). Didesnius susitarimus aptariame individualiai."
+        },
+        "poster": {
+          "title": "Plakatas ant sienos",
+          "body": "Spausdinamas A4 ar A3 plakatas su jūsų kodu virtuvei, registratūrai ar posėdžių kambariui."
+        },
+        "qr": {
+          "title": "QR kodas ekranams ir pokalbiams",
+          "body": "Tas pats kodas veikia fojė ekrane, jūsų naujienlaiškyje ar narių grupės pokalbyje."
+        },
+        "members": {
+          "title": "Jums jokio administravimo",
+          "body": "Nariai registruojasi patys. Jums nereikia valdyti paskyrų, licencijų ar išvykimų."
+        }
+      },
+      "faq": [
+        {
+          "q": "Ar kodas kada nors nustoja galioti?",
+          "a": "Ne, bendradarbystės erdvės kodas yra nuolatinis, nebent paprašote jį pakeisti. Šiandien atspausdinti plakatai veiks ir toliau."
+        },
+        {
+          "q": "Ar patiems reikia naudoti Billanta?",
+          "a": "Ne. Kreditus galima panaudoti jūsų pačių prenumeratai, jei ją naudojate, o didesnėms bendruomenėms sutariame kitokį atlygį."
+        },
+        {
+          "q": "Ar matome, kas užsiregistravo?",
+          "a": "Matote registracijų ir mokančių įmonių skaičių, bet ne jų pavadinimus ar sąskaitas."
+        }
+      ],
+      "mailSubject": "Billanta mūsų bendradarbystės erdvei",
+      "contactTitle": "Gaukite kodą savo erdvei",
+      "contactBody": "Parašykite erdvės pavadinimą ir maždaug kiek joje narių. Atsiųsime kodą ir plakatą spausdinti."
+    },
+    "communities": {
+      "eyebrow": "Bendruomenėms ir asociacijoms",
+      "title": "Privalumas nariams, kuriuo bendruomenė tikrai naudosis",
+      "seoTitle": "Sąskaitų išrašymo privalumas asociacijoms ir laisvai samdomų bendruomenėms",
+      "lead": "Savarankiškai dirbančiųjų asociacijoms, profesinėms sąjungoms ir profesinėms grupėms bei laisvai samdomų Facebook ar Discord bendruomenėms. Vienas narių kodas, jei norite, pranešimas apie sąskaitas ir kreditai bendruomenei.",
+      "demoButton": "Išbandyti demo",
+      "offerTitle": "Ką siūlome jūsų bendruomenei",
+      "offers": {
+        "code": {
+          "title": "Narių kodas",
+          "body": "Vienas kodas visiems nariams, kurį paskelbiate naujienlaiškyje, narių zonoje ar prisegtame įraše."
+        },
+        "benefit": {
+          "title": "Privalumas nariams",
+          "body": "Nemokamas laikotarpis ar nuolaida mokamam planui – konkretus privalumas, kurį galite įvardyti savo pasiūlyme."
+        },
+        "talk": {
+          "title": "Pranešimas ar internetinis seminaras (neprivaloma)",
+          "body": "Trumpas praktiškas užsiėmimas apie sąskaitas, PVM terminus ir laiku gaunamus mokėjimus. Be pardavimų kalbų."
+        },
+        "credit": {
+          "title": "Kreditai bendruomenei",
+          "body": "Už kiekvieną pradėjusią mokėti narių įmonę bendruomenė gauna kreditų (pagal numatytuosius nustatymus iki {reward} kreditų, pagal pirmąjį mokėjimą)."
+        },
+        "online": {
+          "title": "Sukurta internetinėms grupėms",
+          "body": "Nuoroda ir QR kodas, veikiantys įraše, pokalbyje ar transliacijoje. Nariai pirmiausia gali išbandyti demo be registracijos."
+        },
+        "members": {
+          "title": "Nariai lieka nepriklausomi",
+          "body": "Kiekvienas narys turi savo įmonę ir duomenis. Bendruomenė niekieno paskyros nevaldo."
+        }
+      },
+      "faq": [
+        {
+          "q": "Ar yra minimalus grupės dydis?",
+          "a": "Ne. Vietinė asociacija su trisdešimt narių laukiama taip pat kaip tūkstantinė grupė."
+        },
+        {
+          "q": "Apie ką pranešimas?",
+          "a": "Apie tai, ko reikia jūsų nariams: pirmąją sąskaitą, PVM registracijos ribas, priminimus, darbą su buhalteriu. Maždaug 30–45 minutės, internetu ar gyvai."
+        },
+        {
+          "q": "Ar matome, kokias sąskaitas išrašo mūsų nariai?",
+          "a": "Ne. Matote tik, kiek narių prisijungė ir kiek moka. Jų įmonės lieka privačios."
+        }
+      ],
+      "mailSubject": "Billanta mūsų bendruomenei",
+      "contactTitle": "Gaukite narių kodą",
+      "contactBody": "Papasakokite apie savo bendruomenę ir ar norėtumėte pranešimo. Atsiųsime kodą, QR kodą ir trumpą tekstą jūsų nariams."
+    },
+    "expats": {
+      "eyebrow": "Užsieniečiams ir skaitmeniniams klajokliams",
+      "title": "Sąskaitų išrašymas Čekijoje ir Slovakijoje anglų kalba",
+      "seoTitle": "Sąskaitų išrašymas užsieniečiams ir laisvai samdomiems Čekijoje ir Slovakijoje",
+      "lead": "Užsieniečiams, kurie Čekijoje ar Slovakijoje turi verslo licenciją ar įmonę, ir jiems padedančioms persikraustymo agentūroms, užsieniečių grupėms bei bendradarbystės erdvėms. Programa ir sąskaitos kalba angliškai, o taisyklės – vietinės.",
+      "demoButton": "Atidaryti demo anglų kalba",
+      "offerTitle": "Ką gaunate",
+      "offers": {
+        "english": {
+          "title": "Programa ir sąskaitos anglų kalba",
+          "body": "Naudokite visą programą anglų kalba ir išrašykite sąskaitas angliškai arba dviem kalbomis greta."
+        },
+        "currencies": {
+          "title": "EUR, CZK ir kitos valiutos",
+          "body": "Išrašykite sąskaitas eurais ar bet kuria kita valiuta. PVM Čekijos kronomis apskaičiuojamas pagal Čekijos nacionalinio banko kursą."
+        },
+        "reverseCharge": {
+          "title": "Atvirkštinis apmokestinimas ES klientams",
+          "body": "Sąskaitose PVM mokėtojams kitose ES šalyse įrašoma tinkama pastaba, o PVM paliekamas klientui."
+        },
+        "checks": {
+          "title": "Patikra prieš išsiunčiant",
+          "body": "Programa įspėja, kai trūksta ko nors, ko reikalauja įstatymas, todėl čekų buhalteris sąskaitos negrąžins."
+        },
+        "recurring": {
+          "title": "Periodinės sąskaitos",
+          "body": "Mėnesinis mokestis užsienio klientui gali būti išsiunčiamas savaime, su QR kodu vietos klientams."
+        },
+        "remote": {
+          "title": "Veikia iš bet kur",
+          "body": "Naršyklėje ir telefone, iš Prahos, Bratislavos ar bet kur kitur."
+        }
+      },
+      "musts": {
+        "title": "Ką turi apimti Čekijos ar Slovakijos sąskaita",
+        "lead": "Trumpai, laisvai samdomam ar nedidelei įmonei:",
+        "points": [
+          "Jūsų vardas ar įmonės pavadinimas, adresas ir įmonės kodas (IČO)",
+          "Kliento pavadinimas ir adresas, jo identifikavimo ir PVM mokėtojo kodas, jei jį turi",
+          "Unikalus sąskaitos numeris, išrašymo data ir mokėjimo terminas",
+          "Ką pristatėte, kiekis ir kaina",
+          "Jei esate PVM mokėtojas: jūsų PVM mokėtojo kodas, apmokestinamojo sandorio data, tarifas ir PVM suma – Čekijoje CZK, Slovakijoje EUR",
+          "Jei nesate PVM mokėtojas, gera praktika tai nurodyti sąskaitoje",
+          "PVM mokėtojui ES klientui: abiejų šalių PVM mokėtojo kodai ir pastaba apie atvirkštinį apmokestinimą"
+        ],
+        "note": "Tai santrauka, o ne mokesčių konsultacija. Detalės priklauso nuo jūsų situacijos; toliau pateikti gidai paaiškina plačiau.",
+        "readMore": "Skaityti daugiau",
+        "links": {
+          "requiredFields": "Privalomų rekvizitų patikra",
+          "currencies": "Sąskaitos užsienio valiuta",
+          "bilingual": "Dvikalbės sąskaitos",
+          "fx": "Čekijos nacionalinio banko valiutų kursai",
+          "identified": "Identifikuotas asmuo PVM tikslais",
+          "vatFiling": "PVM deklaracija ir kontrolinė ataskaita"
+        }
+      },
+      "faq": [
+        {
+          "q": "Ar reikia mokėti čekų ar slovakų kalbą?",
+          "a": "Ne. Programa, sąskaitos, laiškai klientams ir pagalba prieinami anglų kalba."
+        },
+        {
+          "q": "Ar galiu iš Čekijos išrašyti sąskaitą eurais?",
+          "a": "Taip. Sąskaitas galite išrašyti EUR ar kita valiuta. Jei esate Čekijos PVM mokėtojas, PVM suma rodoma ir CZK – programa ją užpildo pagal Čekijos nacionalinio banko kursą."
+        },
+        {
+          "q": "Mano klientas – įmonė Vokietijoje. Kas keičiasi?",
+          "a": "Jei ji yra PVM mokėtoja, sąskaita paprastai išrašoma be Čekijos PVM taikant atvirkštinį apmokestinimą, su abiem PVM mokėtojo kodais. Gali tekti pateikti ir Bendrijos vidaus tiekimo ataskaitą."
+        },
+        {
+          "q": "Padedame užsieniečiams persikraustyti. Ar galime tai pasiūlyti savo klientams?",
+          "a": "Taip. Išduodame kodą jūsų klientams su privalumu, o jūs gaunate kreditų už kiekvieną pradėjusią mokėti įmonę."
+        }
+      ],
+      "mailSubject": "Billanta užsieniečiams",
+      "contactTitle": "Padedate užsieniečiams įsikurti?",
+      "contactBody": "Persikraustymo agentūros, užsieniečių bendruomenės ir bendradarbystės erdvės gauna kodą savo klientams ar nariams. Rašykite mums angliškai, čekiškai ar slovakiškai."
+    },
+    "banks": {
+      "eyebrow": "Bankams",
+      "title": "Sąskaitų išrašymas jūsų verslo sąskaitų klientams",
+      "seoTitle": "Partnerystė bankams – sąskaitų išrašymas verslo klientams",
+      "lead": "Smulkusis verslas atsidaro sąskaitą pas jus, o tada ieško, kaip išrašyti sąskaitas. Pasiūlykite jiems Billanta kaip sąskaitos dalį: sąskaitos su jūsų sąskaitos numeriu ir QR mokėjimu, automatiškai susiejami mokėjimai ir bendro prekės ženklo kodas.",
+      "demoButton": "Išbandyti demo",
+      "offerTitle": "Ką gali apimti partnerystė",
+      "offers": {
+        "clients": {
+          "title": "Pasiūlymas naujoms verslo sąskaitoms",
+          "body": "Nemokamas laikotarpis ar nuolaida klientams, atsidarantiems verslo sąskaitą, pateikiama jūsų programėlėje, skyriuje ar pasveikinimo laiške."
+        },
+        "sync": {
+          "title": "Banko sinchronizavimas ir mokėjimų susiejimas",
+          "body": "Gaunami mokėjimai su sąskaitomis susiejami automatiškai, todėl jūsų klientai mato, kas apmokėta, neeksportuodami išrašų."
+        },
+        "cobranded": {
+          "title": "Bendro prekės ženklo kodai",
+          "body": "Kodas ir nukreipimo puslapis su abiem prekės ženklais bei jūsų klientams pasirinktu privalumu."
+        },
+        "onboarding": {
+          "title": "Greita pradžia naujiems verslams",
+          "body": "Daug naujų sąskaitų turėtojų steigia verslą. Per kelias minutes jie gauna paruoštą sąskaitą su jūsų sąskaita ir QR kodu."
+        },
+        "api": {
+          "title": "Integracija",
+          "body": "API ir webhook sąskaitoms ir mokėjimams bei tiesioginis išrašų ryšys, jei jūsų bankas jį siūlo."
+        },
+        "security": {
+          "title": "Duomenų apsauga nuo pat pradžių",
+          "body": "Kiekvienos įmonės duomenys atskirti duomenų bazės lygmeniu, su atsarginėmis kopijomis ir audito žurnalu."
+        }
+      },
+      "models": {
+        "title": "Kaip galime bendradarbiauti",
+        "lead": "Apimtį pritaikome bankui – nuo paprasto kodo iki gilesnės integracijos:",
+        "points": [
+          "Privalumo kodas verslo sąskaitų klientams su registracijų ataskaitomis",
+          "Bendro prekės ženklo nukreipimo puslapis ir medžiaga skyriams",
+          "Išrašų ryšys automatiniam mokėjimų susiejimui",
+          "Bandomasis projektas su ribota klientų grupe prieš platesnį paleidimą"
+        ]
+      },
+      "faq": [
+        {
+          "q": "Ar klientams reikia sąskaitos jūsų banke, kad naudotų Billanta?",
+          "a": "Ne. Billanta veikia su bet kuriuo banku. Partnerystė jūsų klientams suteikia privalumą ir sklandesnę pradžią su jūsų sąskaita."
+        },
+        {
+          "q": "Ar Billanta mato klientų banko duomenis?",
+          "a": "Tik tai, ką klientas prijungia pats, ir tik mokėjimams su sąskaitomis susieti. Kiekvienos įmonės duomenys lieka privatūs."
+        },
+        {
+          "q": "Kiek trunka bandomasis projektas?",
+          "a": "Privalumo kodas gali veikti per kelias dienas. Išrašų integracija priklauso nuo banko sąsajos; planą sutariame kartu."
+        }
+      ],
+      "mailSubject": "Billanta ir mūsų bankas",
+      "contactTitle": "Pasikalbėkime apie partnerystę",
+      "contactBody": "Parašykite mums kontaktinį asmenį ir ką turite omenyje. Paruošime pasiūlymą, pritaikytą jūsų bankui."
+    },
+    "hosting": {
+      "eyebrow": "Talpinimo paslaugų teikėjams",
+      "title": "Sąskaitų išrašymas klientams, kurie uždirba jūsų serveriuose",
+      "seoTitle": "Partnerių programa žaidimų serverių ir svetainių talpinimo teikėjams",
+      "lead": "Minecraft ir kitų žaidimų serverių, svetainių talpinimo ir VPS teikėjams. Daug jūsų klientų parduoda rangus per Tebex, turi el. parduotuvę ar išrašo sąskaitas klientams. Suteikite jiems tinkamą sąskaitų išrašymą su vienu mūsų kodu.",
+      "demoButton": "Išbandyti demo",
+      "offerTitle": "Ką siūlome jums ir jūsų klientams",
+      "offers": {
+        "code": {
+          "title": "Kodas jūsų klientams",
+          "body": "Vienas kodas jūsų klientų zonai, žinių bazei, naujienlaiškiui ar Discord. Klientai registruojasi patys."
+        },
+        "benefit": {
+          "title": "Privalumas, kuriuo jie naudosis",
+          "body": "Nemokamas laikotarpis ar nuolaida mokamam planui, suderinta su jumis. Kažkas konkretaus, ką galite nurodyti šalia savo talpinimo planų."
+        },
+        "credit": {
+          "title": "Kreditai jums",
+          "body": "Už kiekvieną pradėjusią mokėti klientų įmonę gaunate kreditų (pagal numatytuosius nustatymus iki {reward} kreditų, pagal pirmąjį mokėjimą)."
+        },
+        "guide": {
+          "title": "Gidas jūsų klientams",
+          "body": "Trumpas straipsnis apie pajamas iš Tebex ar el. parduotuvės: kas laikoma pajamomis, užsienio valiuta, PVM riba. Galite nemokamai paskelbti savo svetainėje."
+        },
+        "listing": {
+          "title": "Vieta mūsų partnerių puslapyje",
+          "body": "Jums sutikus, įtraukiame jus tarp Billanta partnerių su atskleista partnerio nuoroda."
+        },
+        "private": {
+          "title": "Klientų duomenys lieka jų",
+          "body": "Matote, kiek klientų atėjo ir kiek moka. Jų sąskaitų niekada nematote."
+        }
+      },
+      "customers": {
+        "title": "Su kuo susiduria jūsų klientai",
+        "lead": "Tipiniai klausimai žmonių, kurie uždirba iš serverio ar svetainės:",
+        "points": [
+          "Tebex išmokos ateina eurais, svarais ar doleriais, ir mokesčiams jas reikia perskaičiuoti į kronas.",
+          "Sparčiai augantis serveris ar parduotuvė gali nepastebimai peržengti PVM registracijos ribą. Billanta rodo, kur jie yra.",
+          "Rėmėjai, partneriai ir klientai nori tinkamos sąskaitos su QR mokėjimo kodu.",
+          "Pajamos iš platformų ateina be sąskaitos, bet jas vis tiek reikia apskaityti."
+        ],
+        "note": "Billanta nuskaito Tebex, BuiltByBit, Paddle ar Gumroad išmokas iš jų eksporto ir paruošia dokumentus."
+      },
+      "faq": [
+        {
+          "q": "Ar dirbate tik su Minecraft talpinimo teikėjais?",
+          "a": "Ne. Laukiamas bet kuris Čekijos ar Slovakijos žaidimų serverių, svetainių ar VPS talpinimo teikėjas, kurio klientai vykdo verslą."
+        },
+        {
+          "q": "Ar galime kodą įdėti į savo klientų zoną?",
+          "a": "Taip. Gaunate nuorodą ir QR kodą, kurie veikia klientų zonoje, el. laiške ar Discord žinutėje."
+        },
+        {
+          "q": "Ar jums reikia ko nors iš mūsų sistemų?",
+          "a": "Ne. Nieko nereikia integruoti. Klientai registruojasi per nuorodą patys."
+        }
+      ],
+      "mailSubject": "Billanta mūsų talpinimo klientams",
+      "contactTitle": "Gaukite kodą savo klientams",
+      "contactBody": "Papasakokite apie savo talpinimo paslaugas ir klientus. Atsiųsime kodą, QR kodą ir trumpą tekstą, kurį galėsite naudoti."
+    },
+    "sellers": {
+      "eyebrow": "El. prekybos platformoms",
+      "title": "Sąskaitų išrašymas prekybininkams, kurie parduoda per jus",
+      "seoTitle": "Partnerių programa el. parduotuvių platformoms ir mokėjimų sąsajoms",
+      "lead": "El. parduotuvių platformoms, prekyvietėms, mokėjimų sąsajoms ir el. prekybos agentūroms. Be užsakymų, jūsų prekybininkai tvarko sąskaitas verslui, mokėjimų kortelėmis išmokas ir dokumentus buhalteriui. Suteikite jiems tam skirtą sąskaitų išrašymą su vienu mūsų kodu.",
+      "demoButton": "Išbandyti demo",
+      "offerTitle": "Ką siūlome jums ir jūsų prekybininkams",
+      "offers": {
+        "code": {
+          "title": "Kodas jūsų prekybininkams",
+          "body": "Vienas kodas jūsų administravimo skydeliui, pagalbos centrui, naujienlaiškiui ar naujų parduotuvių įvedimui. Prekybininkai registruojasi patys."
+        },
+        "benefit": {
+          "title": "Privalumas, kuriuo jie naudosis",
+          "body": "Nemokamas laikotarpis ar nuolaida mokamam planui, suderinta su jumis. Kažkas konkretaus jūsų priedų sąrašui."
+        },
+        "credit": {
+          "title": "Kreditai jums",
+          "body": "Už kiekvieną pradėjusią mokėti prekybininko įmonę gaunate kreditų (pagal numatytuosius nustatymus iki {reward} kreditų, pagal pirmąjį mokėjimą)."
+        },
+        "api": {
+          "title": "API ir webhook",
+          "body": "Kas nori daugiau, gali prijungti Billanta per REST API ir webhook. Paruošto priedo jūsų platformai dar neturime, bet mielai apie jį pasikalbėsime."
+        },
+        "guide": {
+          "title": "Gidas jūsų prekybininkams",
+          "body": "Trumpas straipsnis apie sąskaitų išrašymą el. parduotuvei: sąskaitos verslui, mokėjimai kortelėmis, užsienio valiuta ir PVM riba. Galite nemokamai paskelbti savo svetainėje."
+        },
+        "private": {
+          "title": "Prekybininkų duomenys lieka jų",
+          "body": "Matote, kiek prekybininkų atėjo ir kiek moka. Jų sąskaitų niekada nematote."
+        }
+      },
+      "customers": {
+        "title": "Su kuo susiduria jūsų prekybininkai",
+        "lead": "Tipiniai mažų el. parduotuvių ir pardavėjų klausimai:",
+        "points": [
+          "Stripe, PayPal ar Revolut išmokas reikia susieti su sąskaitomis. Billanta gali jas nuskaityti.",
+          "Pardavimas užsienyje reiškia sąskaitas eurais su centrinio banko kursu ir perskaičiavimą į kronas PVM tikslais.",
+          "Verslo klientai nori tinkamos sąskaitos su įmonės kodu, PVM mokėtojo kodu ir QR mokėjimo kodu, o ne vien užsakymo patvirtinimo.",
+          "Mėnesio pabaigoje buhalteris nori dokumentų vienoje vietoje ir formatu, kurį gali importuoti."
+        ],
+        "note": "Billanta pati neišrašo dokumentų užsakymams. Ryšį su konkrečia platforma galima sukurti per API."
+      },
+      "faq": [
+        {
+          "q": "Kam skirta partnerystė?",
+          "a": "El. parduotuvių platformoms, prekyvietėms, mokėjimų sąsajoms, el. prekybos agentūroms ir visiems kitiems, kurie dirba su prekybininkais Čekijoje ar Slovakijoje."
+        },
+        {
+          "q": "Ar turime ką nors integruoti?",
+          "a": "Ne. Užtenka pasidalyti nuoroda ar kodu. API integracija yra galimybė, o ne reikalavimas."
+        },
+        {
+          "q": "Kur galime paskelbti kodą?",
+          "a": "Bet kur: administravimo skydelyje, pagalbos centre, el. laiške ar internetiniame seminare. Gaunate nuorodą, QR kodą ir trumpą tekstą."
+        }
+      ],
+      "mailSubject": "Billanta mūsų prekybininkams",
+      "contactTitle": "Gaukite kodą savo prekybininkams",
+      "contactBody": "Papasakokite apie savo platformą ir prekybininkus. Atsiųsime kodą, QR kodą ir trumpą tekstą, kurį galėsite naudoti."
+    }
+  },
   "promo": {
     "signupNote": "Nuolaidos kodas {code} bus pritaikytas, kai tik sukursite įmonę.",
     "appliedToast": "Nuolaidos kodas {code} pritaikytas: {benefit}.",
