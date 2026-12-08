@@ -426,6 +426,17 @@
       "strong": "stiprus"
     }
   },
+  "about": {
+    "title": "Apie Billanta",
+    "lead": "Billanta – internetinis sąskaitų išrašymo įrankis laisvai samdomiems specialistams ir smulkiam verslui. Jis pradėjo Čekijoje ir Slovakijoje, remdamasis atvirais standartais, kuriais ten jau veikia sąskaitų išrašymas, o dabar atviras ir įmonėms iš dar 20 šalių.",
+    "whatTitle": "Ką daro Billanta",
+    "whatBody": "Billanta išrašo sąskaitas su jūsų šalies PVM tarifais ir mokesčių kodais, prižiūri nuoseklią numeraciją, susieja banko mokėjimus ir primena nesumokėjusiems klientams. Sąskaitą galite ir padiktuoti per Telegram ar WhatsApp: balso žinutė tampa juodraščiu, o išrašoma tik jums patvirtinus. Čekijos ir Slovakijos įmonės dar gauna ISDOC eksportą ir įmonių duomenis iš ARES ir RPO registrų.",
+    "whoTitle": "Kam jis skirtas",
+    "whoBody": "Kuriame jį laisvai samdomiems specialistams ir smulkiam verslui, kurie sąskaitas išrašo patys tarp susitikimų su klientais, o ne finansų skyriui su savo IT.",
+    "whyTitle": "Kodėl jį sukūrėme",
+    "whyBody": "Sąskaitų išrašymas mums visada užtrukdavo ilgiau, nei turėtų: įmonių kodų paieška ARES, rankinis sąskaitų numerių sekimas, nešiojamojo kompiuterio atidarymas dėl vienos eilutės. Norėjome įrankio, kuris tai padarytų už mus ir paliktų vieną darbą – patikrinti, ar sąskaita teisinga.",
+    "seoTitle": "Apie Billanta – sąskaitos su ISDOC, ARES ir QR"
+  },
   "common": {
     "comingSoonBody": "Šis skyrius dar kuriamas.",
     "logOut": "Atsijungti",
@@ -757,6 +768,119 @@
     "limitsNotePack": "Free apima 10 dokumentų per mėnesį; kreditinės sąskaitos neįskaičiuojamos.",
     "notOnSale": "Šios šalies įmonėms mokamų planų kol kas neparduodame. Free veikia visur ir neturi laiko limito.",
     "countryLabel": "Jūsų įmonės šalis"
+  },
+  "cookies": {
+    "banner": {
+      "title": "Slapukai",
+      "body": "Būtinieji slapukai reikalingi, kad svetainė veiktų. Analitika (Microsoft Clarity, Google Analytics ir įrašas, iš kur atėjote) padeda mums ją tobulinti – įjungiame ją tik jums sutikus.",
+      "more": "Kaip naudojame slapukus",
+      "accept": "Priimti visus",
+      "reject": "Tik būtinieji",
+      "settings": "Nustatymai",
+      "save": "Išsaugoti pasirinkimą",
+      "necessary": "Būtinieji",
+      "necessaryHint": "Prisijungimas, kalba, jūsų slapukų pasirinkimas, kodas iš nuorodos, kuria atėjote. Visada įjungti.",
+      "analytics": "Analitika",
+      "analyticsHint": "Microsoft Clarity: anoniminiai šilumos žemėlapiai ir viešųjų puslapių seansų įrašai. Google Analytics: viešųjų puslapių lankomumo statistika (kurie puslapiai skaitomi ir iš kur ateina lankytojai), be reklamos funkcijų. Taip pat iš kur pirmą kartą atėjote (kampanijos šaltinis ar nukreipusi svetainė), išsaugoma su jūsų paskyra, jei užsiregistruojate.",
+      "saved": "Slapukų nustatymai išsaugoti",
+      "bodyDefault": "Būtinieji slapukai reikalingi, kad svetainė veiktų. Analitika (Microsoft Clarity, Google Analytics ir įrašas, iš kur atėjote) padeda mums ją tobulinti ir jūsų regione įjungta pagal numatymą – čia galite ją išjungti."
+    },
+    "page": {
+      "title": "Slapukų politika",
+      "intro": "Billanta naudojami slapukai ir panašios saugyklos, kam kiekviena skirta ir kiek laiko galioja.",
+      "columns": {
+        "name": "Pavadinimas",
+        "purpose": "Paskirtis",
+        "category": "Kategorija",
+        "duration": "Trukmė"
+      },
+      "categories": {
+        "necessary": "Būtinieji",
+        "functional": "Funkciniai",
+        "analytics": "Analitiniai"
+      },
+      "rows": {
+        "session": {
+          "purpose": "Palaiko jūsų prisijungimą. Demo ir prie klasės prisijungiantys mokiniai naudoja tą patį slapuką.",
+          "duration": "30 dienų; demo ar klasei – iki jų pabaigos"
+        },
+        "csrf": {
+          "purpose": "Apsaugo prisijungimo formą nuo klastojimo ir grąžina jus į puslapį, iš kurio atėjote.",
+          "duration": "Kol uždaroma naršyklė"
+        },
+        "oauth": {
+          "purpose": "Apsaugo prisijungimą per Google ar kitą teikėją. Tik prisijungimo metu.",
+          "duration": "15 minučių"
+        },
+        "tenant": {
+          "purpose": "Įsimena, kurioje įmonėje dirbate programėlėje.",
+          "duration": "1 metai; demo ar klasei – iki jų pabaigos"
+        },
+        "demoTransfer": {
+          "purpose": "Leidžia perkelti demo duomenis į naujai sukurtą paskyrą.",
+          "duration": "Iki demo pabaigos"
+        },
+        "locale": {
+          "purpose": "Įsimena jūsų kalbą.",
+          "duration": "Kol uždaroma naršyklė"
+        },
+        "consent": {
+          "purpose": "Saugo jūsų pasirinkimą šiame slapukų lange.",
+          "duration": "6 mėnesiai"
+        },
+        "region": {
+          "purpose": "Įsimena, ar jūsų regione analitikai reikia sutikimo, kad to nereikėtų tikrinti kiekvieno apsilankymo metu (naršyklėje, niekada nesiunčiama į serverį).",
+          "duration": "7 dienos"
+        },
+        "theme": {
+          "purpose": "Įsimena šviesią ar tamsią temą (naršyklėje, niekada nesiunčiama į serverį).",
+          "duration": "Kol ištrinama"
+        },
+        "referral": {
+          "purpose": "Rekomendacijos kodas iš nuorodos, kuria jus pakvietė kitas naudotojas, kad jam būtų priskirtas atlygis jums užsiregistravus. Tik atėjus per tokią nuorodą.",
+          "duration": "30 dienų arba kol panaudojamas"
+        },
+        "promo": {
+          "purpose": "Akcijos ar renginio kodas iš nuorodos (?promo= arba /join/KODAS), kad jis būtų pritaikytas jūsų naujai įmonei. Tik atėjus per tokią nuorodą.",
+          "duration": "30 dienų arba kol panaudojamas"
+        },
+        "switch": {
+          "purpose": "Programėlė, iš kurios pereinate (nuoroda „Pereiti iš…“ į registraciją), kad pasveikinimo ekranas pasiūlytų jos importą. Tik užsiregistravus per tokią nuorodą.",
+          "duration": "30 dienų"
+        },
+        "invoiceFilters": {
+          "purpose": "Greitieji sąskaitų sąrašo filtrai programėlėje.",
+          "duration": "1 metai"
+        },
+        "preferences": {
+          "purpose": "Smulkūs pasirinkimai ir nebaigta įvestis programėlėje ir įrankiuose: suskleistos skiltys, diagramos tipas, uždaryti patarimai, tiekėjo duomenys sąskaitos be registracijos formoje. Jie lieka naršyklėje ir niekada nesiunčiami į serverį.",
+          "duration": "Kol ištrinama arba uždaromas skirtukas"
+        },
+        "attribution": {
+          "purpose": "Iš kur pirmą kartą atėjote: kampanijos žymos (utm_*), čia nukreipusi svetainė (tik domenas) ir pirmasis puslapis. Užsiregistravus išsaugoma su jūsų paskyra, kad žinotume, kurie kanalai veikia. Tik su analitikos sutikimu.",
+          "duration": "90 dienų"
+        },
+        "clarity": {
+          "purpose": "Microsoft Clarity: srauto matavimas, šilumos žemėlapiai ir seansų įrašai. Tik su sutikimu.",
+          "duration": "Nuo 1 dienos iki 1 metų"
+        },
+        "googleAnalytics": {
+          "purpose": "Google Analytics: lankomumo statistika (atskiria grįžtančius lankytojus ir palaiko seansą). Be reklamos funkcijų, be naudotojo ID. Tik su sutikimu.",
+          "duration": "13 mėnesių"
+        },
+        "country": {
+          "purpose": "Svetainės antraštėje pasirinkta šalis, kad pavyzdžiai, funkcijos ir kainos jai atitiktų. Tik ją pasirinkus.",
+          "duration": "1 metai"
+        }
+      },
+      "functionalNote": "Funkciniai slapukai sukuriami tik tada, kai naudojate nuorodą, kuriai jų reikia (kvietimą, akcijos kodą, perėjimą iš kitos programėlės), arba pasirinkimą programėlėje, ir tarnauja tik tam, ko tuo norėjote. Todėl sutikimo jiems neprašome. Su niekuo jais nesidalijame.",
+      "analyticsNote": "Analitiniai slapukai naudojami tik viešuosiuose puslapiuose (pagrindinis, kainos, informaciniai puslapiai). Programėlėje, kur dirbate su sąskaitomis ir klientų duomenimis, analitika niekada neveikia. ES/EEE, JK, Šveicarijoje, Brazilijoje, Kanadoje ir tose JAV valstijose, kur vizito įrašymui reikia visų šalių sutikimo (pvz., Kalifornijoje, Pensilvanijoje, Floridoje, Vašingtone), juos įjungiame tik jums sutikus; jei negalime nustatyti, kur esate, taip pat klausiame. Kitur jie veikia pagal numatymą, ir bet kada galite juos išjungti. Jūsų buvimo vieta nustatoma tik pagal šalį ir valstiją, kurią praneša svetainę pristatantis tinklas, ir nesaugoma. Clarity valdo Microsoft; duomenys gali būti tvarkomi už ES ribų pagal ES ir JAV duomenų privatumo sistemą. Google Analytics teikia Google Ireland Ltd. kartu su Google LLC; duomenys taip pat gali būti tvarkomi JAV pagal ES ir JAV duomenų privatumo sistemą. Naudojame ją be reklamos funkcijų ir Google signals, ir nesiunčiame jai jokio naudotojo ID, el. pašto adreso ar sąskaitų duomenų. Jei jūsų naršyklė siunčia Global Privacy Control (GPC) signalą, visur jį vertiname kaip „Tik būtinieji“ ir slapukų juostos visai nerodome.",
+      "attributionNote": "Tai, iš kur atėjote (billanta_src), iki jūsų sutikimo niekur nesaugoma: tai laikoma tik atidaryto puslapio atmintyje, o slapukas įrašomas tik jums leidus analitiką. Jei atsisakote ar atšaukiate sutikimą, jį ištriname.",
+      "schoolsNote": "Mokykloms skirtuose puslapiuose (/for-schools), prisijungimo prie klasės puslapyje (/join) ir mokinio klasės prieigoje jokios analitikos nenaudojame net ir su sutikimu: juos naudoja vaikai, kurie patys negali duoti galiojančio sutikimo. Slapukų juosta ten savaime neatsidaro.",
+      "withdraw": "Sutikimą bet kada galite pakeisti ar atšaukti toliau esančiu mygtuku arba nuoroda „Slapukų nustatymai“ svetainės poraštėje.",
+      "change": "Keisti slapukų nustatymus",
+      "seoTitle": "Slapukų ir saugyklų politika"
+    }
   },
   "toasts": {
     "invoiceCreated": "Sąskaitos juodraštis išsaugotas",
@@ -2000,6 +2124,289 @@
     "confidential": {
       "name": "Konfidencialus režimas",
       "description": "Šifruokite dokumentų tekstus, priedus, kontaktus ir sumas tiesiai naršyklėje. Serveris gauna tik užšifruotus duomenis ir neturi jiems rakto."
+    }
+  },
+  "guestInvoice": {
+    "seoTitle": "Nemokama sąskaita internetu be registracijos – PDF su QR",
+    "seoDescription": "Sukurkite sąskaitą internetu nemokamai, be paskyros. Užpildykite tiekėją, pirkėją ir eilutes ir atsisiųskite PDF su mokėjimo QR kodu. Niekas nesaugoma.",
+    "heading": "Sąskaita internetu be registracijos",
+    "lead": "Užpildykite duomenis ir atsisiųskite paruoštą PDF sąskaitą. Be paskyros, be el. pašto.",
+    "sections": {
+      "document": "Dokumentas",
+      "supplier": "Tiekėjas (jūs)",
+      "customer": "Pirkėjas",
+      "items": "Eilutės"
+    },
+    "fields": {
+      "number": "Sąskaitos numeris",
+      "issueDate": "Išrašymo data",
+      "dueDate": "Mokėjimo terminas",
+      "currency": "Valiuta",
+      "paymentMethod": "Mokėjimo būdas",
+      "language": "Sąskaitos kalba",
+      "vatPayer": "Esu PVM mokėtojas",
+      "name": "Vardas, pavardė arba įmonės pavadinimas",
+      "street": "Gatvė ir numeris",
+      "city": "Miestas",
+      "postalCode": "Pašto kodas",
+      "ico": "Įmonės kodas (IČO)",
+      "dic": "PVM mokėtojo kodas",
+      "email": "El. paštas",
+      "phone": "Telefonas",
+      "account": "Sąskaitos numeris",
+      "bankCode": "Banko kodas",
+      "iban": "IBAN",
+      "description": "Aprašymas",
+      "quantity": "Kiekis",
+      "unit": "Mato vnt.",
+      "unitPlaceholder": "vnt.",
+      "unitPrice": "Vieneto kaina",
+      "vatRate": "PVM",
+      "note": "Pastaba sąskaitoje",
+      "taxableSupplyDate": "Apmokestinimo data",
+      "accountWithCode": "Sąskaitos numeris / banko kodas",
+      "paymentLabel": "Mokėjimo būdo pavadinimas",
+      "paymentInstructions": "Kur mokėti",
+      "swift": "SWIFT (BIC)",
+      "country": "Tiekėjo šalis"
+    },
+    "hints": {
+      "vatPayer": "Pažymėkite tik jei esate įregistruoti PVM mokėtoju. Tada sąskaitoje rodomas PVM, apmokestinimo data ir suskirstymas pagal tarifus.",
+      "iban": "Neprivaloma; Čekijos sąskaitai jį apskaičiuojame iš sąskaitos numerio. Praverčia mokėjimams iš užsienio.",
+      "remembered": "Jūsų tiekėjo duomenis įsimena tik ši naršyklė, kad kitą kartą nereikėtų jų vėl rašyti.",
+      "number": "Turint paskyrą, sąskaitų numeriai automatiškai tęsia jūsų numeracijos seriją.",
+      "duzp": "Apmokestinamojo tiekimo data. Paprastai sutampa su išrašymo data.",
+      "qr": "Sąskaitos numerį paverčiame QR mokėjimu; pirkėjas jį tiesiog nuskenuoja savo banko programėlėje.",
+      "foreign": "Patarimas: ES pirkėjui pridėkite jo PVM mokėtojo kodą. Turint paskyrą, jį patikriname VIES ir randame įmonę užsienio registruose.",
+      "account": "Įklijuokite visą sąskaitą iš karto, pvz., 19-123456789/0100 arba IBAN – mes ją išskaidysime į numerį ir banko kodą. Sąskaita tampa QR mokėjimu, kurį pirkėjas tiesiog nuskenuoja banko programėlėje.",
+      "lookup": "Pradėkite rašyti įmonės pavadinimą, IČO arba PVM mokėtojo kodą. Ieškome Čekijos ARES, Slovakijos juridinių asmenų registre (RPO) ir ES VIES. Pasirinkite įmonę, ir adresas, IČO bei PVM mokėtojo kodas užsipildys.",
+      "paymentInstructions": "Spausdinama sąskaitoje šalia mokėjimo būdo, kad pirkėjas žinotų, kur siųsti pinigus.",
+      "swift": "Banko identifikatorius mokėjimams iš užsienio. Pagrindiniams Čekijos ir Slovakijos bankams jį užpildome pagal banko kodą, todėl galite palikti tuščią."
+    },
+    "methods": {
+      "bank_transfer": "Banko pavedimas",
+      "cash": "Grynieji",
+      "card": "Kortelė",
+      "cash_on_delivery": "Išperkamasis mokestis",
+      "other": "Kita",
+      "paypal": "PayPal",
+      "revolut": "Revolut",
+      "offset": "Įskaitymas"
+    },
+    "addItem": "Pridėti eilutę",
+    "removeItem": "Pašalinti eilutę",
+    "total": "Mokėtina suma",
+    "download": "Atsisiųsti PDF sąskaitą",
+    "privacy": "Sąskaitą sugeneruojame ir iš karto pamirštame; serveryje nieko nelieka.",
+    "doneTitle": "Jūsų sąskaita atsisiųsta.",
+    "signup": "Sukurti nemokamą paskyrą",
+    "errors": {
+      "invalid": "Kai kurie duomenys netinkami. Patikrinkite privalomus laukus, datas ir skaičius.",
+      "rateLimited": "Per trumpą laiką sukurta per daug sąskaitų. Bandykite dar kartą po kelių minučių.",
+      "failed": "Sąskaitos sukurti nepavyko. Bandykite dar kartą.",
+      "busy": "Paslauga šiuo metu perkrauta. Netrukus bandykite dar kartą arba sukurkite nemokamą paskyrą."
+    },
+    "setup": {
+      "title": "Keli greiti klausimai",
+      "lead": "Parodysime tik tuos laukus, kurių jums tikrai reikia.",
+      "q1": "Kokios sąskaitos jums reikia?",
+      "q2": "Už ką išrašote sąskaitą?",
+      "useCases": {
+        "freelancer": {
+          "title": "Ne PVM mokėtojas",
+          "text": "Be PVM – tiek individualiai veiklai, tiek įmonėms"
+        },
+        "vat": {
+          "title": "PVM mokėtojas",
+          "text": "PVM pagal tarifus, apmokestinimo data ir PVM mokėtojo kodas"
+        },
+        "foreign": {
+          "title": "Pirkėjas užsienyje",
+          "text": "Anglų kalba, eurais, su IBAN"
+        },
+        "oneoff": {
+          "title": "Vienkartinė / privačiam asmeniui",
+          "text": "Tik būtiniausia, be pirkėjo įmonės kodo"
+        },
+        "regular": {
+          "title": "Įprasta sąskaita",
+          "text": "Be pardavimo mokesčio, tiek įmonėms, tiek fiziniams asmenims"
+        }
+      },
+      "billing": {
+        "hours": "Darbo valandos",
+        "goods": "Prekės vienetais",
+        "project": "Darbas ar projektas"
+      },
+      "skip": "Praleisti ir rodyti visus laukus",
+      "current": "Nustatymai:",
+      "change": "Keisti",
+      "showAll": "Visi laukai",
+      "q0": "Kur įregistruotas jūsų verslas?",
+      "packUseCases": {
+        "freelancer": {
+          "title": "Neregistruotas mokesčiui {tax}",
+          "text": "Be mokesčio {tax} – tiek individualiai veiklai, tiek įmonėms"
+        },
+        "vat": {
+          "title": "Registruotas mokesčiui {tax}",
+          "text": "{tax} pagal tarifus ({rates}) ir jūsų mokesčių mokėtojo numeris"
+        },
+        "foreign": {
+          "text": "Anglų kalba, su IBAN ir SWIFT mokėjimui iš užsienio"
+        }
+      }
+    },
+    "placeholders": {
+      "hours": "Pvz., Svetainės kūrimas – rugsėjis",
+      "goods": "Pvz., Keramikinis puodelis 0,3 l",
+      "project": "Pvz., Logotipo ir vizualinio identiteto dizainas",
+      "paymentLabel": "pvz., Stripe, kuponas, barteris",
+      "instructions": {
+        "paypal": "jan@example.com arba paypal.me/jan",
+        "revolut": "@jan arba revolut.me/jan",
+        "other": "Kur ir kaip mokėti"
+      },
+      "iban": "CZ65 0800 0000 1920 0014 5399"
+    },
+    "dueIn": "{days} d.",
+    "ares": {
+      "found": "Užpildyta iš įmonių registro",
+      "notFound": "Šio IČO registruose neradome; duomenis užpildykite rankiniu būdu."
+    },
+    "ai": {
+      "title": "Užpildyti su DI",
+      "lead": "Įrašykite arba padiktuokite, už ką išrašote sąskaitą. DI užpildys eilutes, kainas, mokėjimo terminą, o pagal įmonės kodą – ir pirkėją.",
+      "placeholder": {
+        "hours": "Pvz., „sąskaita įmonei, kurios kodas 27604977, 12 valandų konsultacijų po 50 €, apmokėti per 14 dienų“",
+        "goods": "Pvz., „30 puodelių po 10 € ir 2× siuntimas po 6 € kavinei Liepa, apmokėti per 7 dienas“",
+        "project": "Pvz., „logotipo dizainas už 600 € įmonei, kurios kodas 27604977, apmokėti per 30 dienų“"
+      },
+      "dictate": "Diktuoti",
+      "stop": "Sustabdyti",
+      "run": "Užpildyti",
+      "remaining": "Liko nemokamų bandymų: {remaining} iš {limit}",
+      "applied": "Atlikta, DI užpildė formą. Patikrinkite duomenis.",
+      "exhausted": "Šiandienos nemokamus DI bandymus išnaudojote. Su paskyra DI (net iš Telegram balso žinutės) prieinamas kasdien.",
+      "signupCta": "Sukurti nemokamą paskyrą",
+      "errors": {
+        "ai_guest_limit": "Šiandienos DI bandymus išnaudojote.",
+        "ai_global_limit": "Šiandienos nemokamas DI išnaudotas visiems. Bandykite rytoj arba sukurkite paskyrą.",
+        "ai_unavailable": "DI šiuo metu nepasiekiamas.",
+        "failed": "Šio teksto apdoroti nepavyko. Pabandykite suformuluoti kitaip."
+      },
+      "tapToSpeak": "Bakstelėkite ir kalbėkite",
+      "noSpeech": "Jūsų naršyklė nepalaiko diktavimo (pvz., Firefox). Įrašykite tekstą į laukelį ir spustelėkite „Užpildyti“."
+    },
+    "showcase": {
+      "title": "Nemokama paskyra gali kur kas daugiau",
+      "lead": "Šis puslapis – tik paragavimas. Programėlėje dar gausite:",
+      "all": "Visos funkcijos",
+      "items": {
+        "recurring": {
+          "title": "Periodinės sąskaitos",
+          "text": "Abonentinės ir prenumeratos sąskaitos gali būti išrašomos ir siunčiamos el. paštu kas mėnesį savaime."
+        },
+        "reminders": {
+          "title": "Priminimai",
+          "text": "Stebime nesumokėtas sąskaitas ir mandagiai primename pirkėjui."
+        },
+        "bank": {
+          "title": "Mokėjimų susiejimas",
+          "text": "Banko išrašai susiejami su sąskaitomis pagal kintamąjį simbolį."
+        },
+        "ai": {
+          "title": "DI ir balso žinutės",
+          "text": "Sąskaita iš vieno sakinio ar Telegram balso žinutės, išlaidos iš čekio nuotraukos."
+        },
+        "exports": {
+          "title": "Eksportai buhalteriui",
+          "text": "ISDOC, Pohoda ir Money S3 XML, CSV ir Čekijos PVM deklaracijos EPO portalui."
+        },
+        "registry": {
+          "title": "Įmonių registrai",
+          "text": "ARES, Slovakijos RPO, VIES ir užsienio registrai nuo Prancūzijos iki Šveicarijos."
+        },
+        "payments": {
+          "title": "Mokėjimai kortele ir dalinės įmokos",
+          "text": "Mokėjimas internetu per sąskaitos nuorodą ir dalinių mokėjimų sekimas."
+        }
+      }
+    },
+    "account": {
+      "title": "Norite išsaugoti sąskaitas ir siųsti jas el. paštu?",
+      "signup": "Sukurti nemokamą paskyrą",
+      "login": "Prisijungti",
+      "signedIn": "Esate prisijungę. Sąskaitą galite išsaugoti tiesiai programėlėje.",
+      "openApp": "Nauja sąskaita programėlėje"
+    },
+    "faq": {
+      "title": "Klausimai",
+      "items": [
+        {
+          "q": "Ar sąskaitos sukūrimas tikrai nemokamas?",
+          "a": "Taip. Sąskaitą užpildote ir atsisiunčiate kaip PDF be registracijos, be el. pašto ir be mokesčio."
+        },
+        {
+          "q": "Ar saugote sąskaitos duomenis?",
+          "a": "Ne. Sugeneruojame PDF, ir serveryje iš jo nieko nelieka. Atsisiųstas sąskaitas saugo tik jūsų naršyklė, kad galėtumėte jas perkelti į paskyrą – ištrinkite jas mygtuku „Pamiršti“, kitaip jos dings po 90 dienų. Jei sąskaitos dar prireiks, išsaugokite PDF arba susikurkite paskyrą."
+        },
+        {
+          "q": "Ar sąskaitoje bus mokėjimo QR kodas?",
+          "a": "Taip, jei nurodysite banko sąskaitą. Čekijos sąskaitai sukuriamas QR Platba kodas, Slovakijos IBAN – PAY by square, kurį skaito Slovakijos bankai."
+        },
+        {
+          "q": "Ar tinka PVM mokėtojams ir Slovakijai?",
+          "a": "Taip. Tinka PVM mokėtojų ir ne mokėtojų sąskaitoms, čekų, slovakų ar anglų kalba. Čekijos įmonė įkeliama iš ARES pagal jos kodą; Slovakijos pirkėjas užpildomas rankiniu būdu."
+        },
+        {
+          "q": "Kada verta turėti paskyrą?",
+          "a": "Kai sąskaitas išrašote reguliariai. Paskyra tęsia numerių seriją, registruoja mokėjimus, padeda su priminimais ir eksportuoja sąskaitas į ISDOC buhalteriui. Free plane – 10 dokumentų per mėnesį."
+        }
+      ]
+    },
+    "template": {
+      "documentType": "Dokumento tipas",
+      "documentTypes": {
+        "invoice": "Sąskaita faktūra",
+        "proforma": "Išankstinė sąskaita",
+        "credit_note": "Kreditinė sąskaita"
+      },
+      "reverseCharge": "Atvirkštinis apmokestinimas (PVM apskaito pirkėjas)",
+      "relatedInvoiceNumber": "Taisomos sąskaitos numeris",
+      "hintReverseCharge": "Sąskaitoje PVM nerodomas ir nurodoma, kad jį apskaito pirkėjas (Čekijos PVM įstatymo § 92a). Tik tarp PVM mokėtojų.",
+      "hintCreditNote": "Kainai sumažinti įveskite neigiamą vieneto kainą, pvz., -2000.",
+      "identifiedNote": "Atvirkštinis apmokestinimas – PVM apskaito pirkėjas."
+    },
+    "dictatePage": {
+      "seoTitle": "Padiktuokite sąskaitą – paruošta per kelias sekundes",
+      "seoDescription": "Pasakykite, kam ir už ką išrašote sąskaitą. DI užpildys pirkėją iš įmonių registro, eilutes, kainas ir mokėjimo terminą, o jūs atsisiųsite PDF su mokėjimo QR kodu. Nemokamai, be registracijos.",
+      "heading": "Padiktuokite sąskaitą",
+      "lead": "Bakstelėkite mikrofoną ir pasakykite, kam ir už ką išrašote sąskaitą. Forma užsipildo pati; jūs patikrinate ir atsisiunčiate PDF.",
+      "example": "Pabandykite: „Sąskaita įmonei, kurios kodas 27604977, logotipo dizainas už 600 €, apmokėti per 14 dienų.“"
+    },
+    "carryOver": {
+      "title": "Išsaugokite sąskaitas paskyroje – perkelsime numeraciją ir pirkėjus.",
+      "kept": "{n, plural, one {Šioje naršyklėje saugoma # sąskaita.} few {Šioje naršyklėje saugomos # sąskaitos.} many {Šioje naršyklėje saugoma # sąskaitos.} other {Šioje naršyklėje saugoma # sąskaitų.}}",
+      "cta": "Išsaugoti nemokamoje paskyroje",
+      "forget": "Pamiršti",
+      "signupNote": "Užsiregistravus perkelsime sąskaitas, kurias šioje naršyklėje sukūrėte be paskyros: numeracija tęsiasi, o pirkėjai išsaugomi kaip kontaktai.",
+      "where": "Jas saugo tik ši naršyklė ir ištrina po 90 dienų – bendrame kompiuteryje naudokite „Pamiršti“."
+    },
+    "lookup": {
+      "placeholder": "Įmonės pavadinimas arba IČO – likusius duomenis užpildysime",
+      "placeholderShort": "Įmonės pavadinimas arba IČO"
+    },
+    "requiredLegend": "Žvaigždute * pažymėta tai, ką šis dokumentas privalo turėti.",
+    "addIbanSwift": "Pridėti IBAN ir SWIFT",
+    "moreDoc": "Dokumento tipas ir mokėjimo būdas",
+    "addNote": "Pridėti pastabą sąskaitoje",
+    "quantityLess": "Vienu mažiau",
+    "quantityMore": "Vienu daugiau",
+    "pack": {
+      "note": "Sąskaita iš šalies: {country}. Valiuta – {currency}, su šios šalies mokesčių tarifais ir identifikavimo numeriais.",
+      "localAccount": "Sąskaitos numeris",
+      "localAccountHint": "Kaip jį žino jūsų klientai, pvz., sort code ir sąskaitos numeris arba routing ir sąskaitos numeris."
     }
   },
   "comparePage": {
@@ -4724,11 +5131,588 @@
       "cta": "Įjungti 2FA"
     }
   },
+  "og": {
+    "sections": {
+      "compare": "Palyginimas",
+      "forAccountants": "Buhalteriams",
+      "partners": "Partneriai",
+      "directory": "Buhalterių katalogas",
+      "profile": "Įmonės profilis"
+    },
+    "services": "{n, plural, one {# paslauga} few {# paslaugos} many {# paslaugos} other {# paslaugų}}",
+    "privateTitle": "Bendrinamas dokumentas",
+    "privateSubtitle": "Atidarykite nuorodą, kad pamatytumėte dokumentą.",
+    "privateSection": "Privati nuoroda"
+  },
   "switchBanner": {
     "title": "Pereinate iš kitos programos? Perkelkite duomenis per kelias minutes",
     "text": "Perkelkite kontaktus, išrašytas sąskaitas ir numeracijos seką iš Fakturoid, iDoklad, SuperFaktura ar kitos programos eksporto.",
     "cta": "Importuoti duomenis",
     "dismiss": "Slėpti"
+  },
+  "invoiceTemplates": {
+    "menu": "Sąskaitų šablonai",
+    "indexTitle": "Čekijos sąskaitų šablonai – PVM mokėtojams ir ne mokėtojams",
+    "indexName": "Sąskaitų šablonai",
+    "indexDescription": "Sąskaitų šablonai pagal Čekijos teisę: ne PVM mokėtojo ir PVM mokėtojo sąskaitos, išankstinė sąskaita, kreditinė sąskaita, vidaus atvirkštinis apmokestinimas ir identifikuotas asmuo. Kiekvienas su privalomais rekvizitais ir nemokamu internetiniu redaktoriumi.",
+    "indexLead": "Pasirinkite savo situaciją ir pamatysite užpildytą pavyzdį, privalomus rekvizitus su nuorodomis į įstatymą ir mygtuką, atveriantį šiam dokumentui paruoštą redaktorių. PDF nemokamas, registracija nereikalinga.",
+    "howTitle": "Kaip naudoti šabloną",
+    "how": [
+      "Peržiūrėkite pavyzdį ir pamatysite, kas ir kur turi būti sąskaitoje.",
+      "Atidarykite redaktorių su jau nustatytu dokumento tipu ir įrašykite savo duomenis.",
+      "Atsisiųskite paruoštą PDF su mokėjimo QR kodu. Niekas nesaugoma, paskyros nereikia."
+    ],
+    "common": {
+      "sample": "Pavyzdys",
+      "fictional": "Išgalvoti duomenys, tik iliustracijai.",
+      "whenTitle": "Kada naudoti šį dokumentą",
+      "fieldsTitle": "Privalomi rekvizitai",
+      "fieldsLead": "Kiekvienas punktas nurodo Čekijos įstatymo skirsnį, kuris jį reikalauja (čekų kalba).",
+      "pitfallsTitle": "Į ką atkreipti dėmesį",
+      "useButton": "Užpildyti šį šabloną internetu",
+      "useNote": "Redaktorius atsidaro su nustatytu dokumento tipu. PDF nemokamas, registracija nereikalinga.",
+      "otherTitle": "Kiti šablonai",
+      "allTemplates": "Visi sąskaitų šablonai",
+      "lawRef": "{law} § {p} {o} d.",
+      "lawRefShort": "{law} § {p}",
+      "rulesNote": "Šie šablonai atitinka Čekijos teisę. Ypatingais atvejais (užsienio pirkėjai, neapmokestinami tiekimai) patikrinkite įstatyme arba pasitarkite su mokesčių konsultantu."
+    },
+    "laws": {
+      "ZDPH": "PVM įstatymo",
+      "OZ": "Civilinio kodekso",
+      "ZU": "Apskaitos įstatymo",
+      "ZoDPH": "Slovakijos PVM įstatymo",
+      "ObZ": "Slovakijos Komercinio kodekso",
+      "ZoU": "Slovakijos apskaitos įstatymo",
+      "OSR": "Civilinio proceso kodekso",
+      "NVU": "Vyriausybės nutarimo Nr. 351/2013 Sb.",
+      "NVUO": "Slovakijos Vyriausybės nutarimo Nr. 21/2013 Z. z."
+    },
+    "doc": {
+      "supplier": "Tiekėjas",
+      "customer": "Pirkėjas",
+      "number": "Dokumento Nr.",
+      "issueDate": "Išrašymo data",
+      "duzp": "Apmokestinamojo tiekimo data",
+      "dueDate": "Mokėjimo terminas",
+      "payment": "Mokėjimas",
+      "bankTransfer": "Banko pavedimas",
+      "vs": "Kintamasis simbolis",
+      "description": "Aprašymas",
+      "quantity": "Kiekis",
+      "unitPrice": "Vieneto kaina",
+      "rate": "PVM",
+      "amount": "Suma",
+      "base": "Vertė",
+      "vat": "PVM",
+      "recap": "PVM suvestinė",
+      "totalDue": "Mokėtina suma",
+      "related": "Taiso sąskaitą",
+      "reason": "Taisymo priežastis",
+      "reverseBase": "Apmokestinamoji vertė (atvirkštinis apmokestinimas)"
+    },
+    "currency": "CZK",
+    "bank": {
+      "account": "1920014539/0800",
+      "iban": "CZ65 0800 0000 0019 2001 4539"
+    },
+    "parties": {
+      "nonPayer": {
+        "name": "Jana Nováková",
+        "lines": [
+          "Vinohradská 12",
+          "120 00 Praha 2"
+        ],
+        "ids": [
+          "Įmonės kodas (IČO): 12345678",
+          "Ne PVM mokėtojas."
+        ]
+      },
+      "payer": {
+        "name": "Jana Nováková",
+        "lines": [
+          "Vinohradská 12",
+          "120 00 Praha 2"
+        ],
+        "ids": [
+          "Įmonės kodas (IČO): 12345678",
+          "PVM mokėtojo kodas (DIČ): CZ7356120123"
+        ]
+      },
+      "identified": {
+        "name": "Jana Nováková",
+        "lines": [
+          "Vinohradská 12",
+          "120 00 Praha 2"
+        ],
+        "ids": [
+          "Įmonės kodas (IČO): 12345678",
+          "PVM mokėtojo kodas (DIČ): CZ7356120123",
+          "PVM tikslais identifikuotas asmuo"
+        ]
+      },
+      "contractor": {
+        "name": "Stavby Kučera s.r.o.",
+        "lines": [
+          "Lidická 45",
+          "602 00 Brno"
+        ],
+        "ids": [
+          "Įmonės kodas (IČO): 24681357",
+          "PVM mokėtojo kodas (DIČ): CZ24681357",
+          "Įrašas C 98765, Brno apygardos teismas"
+        ]
+      },
+      "domestic": {
+        "name": "Pekárna U Mlýna s.r.o.",
+        "lines": [
+          "Mlýnská 8",
+          "602 00 Brno"
+        ],
+        "ids": [
+          "Įmonės kodas (IČO): 87654321",
+          "PVM mokėtojo kodas (DIČ): CZ87654321"
+        ]
+      },
+      "developer": {
+        "name": "Rezidence Hájek s.r.o.",
+        "lines": [
+          "Na Pankráci 30",
+          "140 00 Praha 4"
+        ],
+        "ids": [
+          "Įmonės kodas (IČO): 13579246",
+          "PVM mokėtojo kodas (DIČ): CZ13579246"
+        ]
+      },
+      "eu": {
+        "name": "Hafenstadt Media GmbH",
+        "lines": [
+          "Speicherstraße 4",
+          "20457 Hamburg",
+          "Vokietija"
+        ],
+        "ids": [
+          "USt-IdNr.: DE123456789"
+        ]
+      }
+    },
+    "items": {
+      "nonPayer": {
+        "name": "Ne PVM mokėtojas",
+        "title": "Sąskaitos šablonas ne PVM mokėtojams (Čekija)",
+        "description": "Čekijos sąskaitos šablonas ne PVM mokėtojams: užpildytas pavyzdys, Civilinio kodekso ir Apskaitos įstatymo reikalaujami rekvizitai ir nemokamas internetinis redaktorius su PDF.",
+        "lead": "Dažniausia Čekijos laisvai samdomo specialisto sąskaita. Ne mokėtojas nenurodo PVM ir apmokestinamojo tiekimo datos, bet privalo nurodyti, kas sąskaitą išrašė, kam ir už ką.",
+        "docTitle": "Sąskaita",
+        "number": "2026-0018",
+        "notes": [
+          "Ne PVM mokėtojas.",
+          "Savarankiškai dirbantis asmuo, įregistruotas verslo registre."
+        ],
+        "lines": [
+          {
+            "d": "Produktų fotografavimas internetinei parduotuvei (40 kadrų)",
+            "q": 1,
+            "u": "vnt.",
+            "p": 8500,
+            "r": 0
+          },
+          {
+            "d": "Nuotraukų retušavimas",
+            "q": 4,
+            "u": "val.",
+            "p": 600,
+            "r": 0
+          }
+        ],
+        "when": [
+          "Nesate įregistruoti PVM mokėtoju (apyvarta iki 2 000 000 CZK per kalendorinius metus) ir išrašote sąskaitą pirkėjui Čekijoje.",
+          "Tai taikoma savarankiškai dirbantiems asmenims ir įmonėms, kurios nėra PVM mokėtojos. Teikdami paslaugas įmonėms kitoje ES šalyje paprastai tampate identifikuotu asmeniu – žr. atskirą šabloną."
+        ],
+        "fields": [
+          {
+            "name": "Tiekėjo pavadinimas, registruotas adresas ir įmonės kodas (IČO)",
+            "text": "Verslininkas juos nurodo kiekviename verslo dokumente, taip pat sąskaitose.",
+            "rule": "§435/1 OZ"
+          },
+          {
+            "name": "Įrašas viešajame registre",
+            "text": "Tik jei jame esate: įmonė nurodo teismą ir įrašo numerį. Tik verslo registre įregistruotas savarankiškai dirbantis asmuo neprivalo.",
+            "rule": "§435/1 OZ"
+          },
+          {
+            "name": "Pirkėjas",
+            "text": "Pavadinimas ir adresas, o įmonei – ir įmonės kodas, kad būtų aišku, kas yra šalys.",
+            "rule": "§11/1 ZU"
+          },
+          {
+            "name": "Dokumento numeris",
+            "text": "Unikalus sąskaitos numeris, geriausia iš didėjančios serijos.",
+            "rule": "§11/1 ZU"
+          },
+          {
+            "name": "Kas patiekta ir suma",
+            "text": "Ką pristatėte, kiek ir už kokią kainą. Bendra mokėtina suma.",
+            "rule": "§11/1 ZU"
+          },
+          {
+            "name": "Išrašymo data",
+            "text": "Kada dokumentas sudarytas.",
+            "rule": "§11/1 ZU"
+          },
+          {
+            "name": "Įrašas, kad nesate PVM mokėtojas",
+            "text": "Griežtai nebūtinas, bet sutaupo klausimų, kodėl nėra PVM."
+          }
+        ],
+        "pitfalls": [
+          "Nenurodykite PVM mokėtojo kodo „CZ…“, jei nesate nei mokėtojas, nei identifikuotas asmuo – pirkėjas galėtų tikėtis mokesčių dokumento.",
+          "Mokėjimo terminas ir banko sąskaita teisiškai nebūtini, bet be jų pinigus gausite vėliau."
+        ]
+      },
+      "vatPayer": {
+        "name": "PVM mokėtojas",
+        "title": "Sąskaitos šablonas PVM mokėtojams (Čekijos mokesčių dokumentas)",
+        "description": "Čekijos PVM sąskaitos šablonas: mokesčių dokumentas su PVM mokėtojų kodais, apmokestinamojo tiekimo data ir PVM suvestine. Privalomi rekvizitai pagal PVM įstatymo § 29 ir nemokamas internetinis redaktorius.",
+        "lead": "PVM mokėtojo sąskaita yra mokesčių dokumentas. Be įprastų rekvizitų joje turi būti abiejų šalių PVM mokėtojo kodai, apmokestinamojo tiekimo data, apmokestinamoji vertė, tarifas ir PVM suma.",
+        "docTitle": "PVM sąskaita faktūra",
+        "number": "2026-0042",
+        "notes": [
+          "Savarankiškai dirbantis asmuo, įregistruotas verslo registre."
+        ],
+        "lines": [
+          {
+            "d": "Logotipo ir vizualinio identiteto dizainas",
+            "q": 1,
+            "u": "vnt.",
+            "p": 12000,
+            "r": 21
+          },
+          {
+            "d": "Konsultacija dėl pakuočių spaudos",
+            "q": 3,
+            "u": "val.",
+            "p": 900,
+            "r": 21
+          }
+        ],
+        "when": [
+          "Esate Čekijos PVM mokėtojas, tiekiate prekes ar paslaugas Čekijoje ir PVM apskaitote jūs.",
+          "Mokesčių dokumentą išrašykite per 15 dienų nuo apmokestinamojo tiekimo ar mokėjimo gavimo."
+        ],
+        "fields": [
+          {
+            "name": "Tiekėjas ir jo PVM mokėtojo kodas",
+            "text": "Pavadinimas, registruotas adresas ir mokesčių mokėtojo kodas (DIČ).",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Pirkėjas ir jo PVM mokėtojo kodas",
+            "text": "Jei pirkėjas yra PVM mokėtojas, nurodomas ir jo PVM mokėtojo kodas.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Dokumento numeris",
+            "text": "Unikalus vienoje ar keliose serijose.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Tiekimo apimtis ir dalykas",
+            "text": "Ką ir kiek patiekėte.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Išrašymo data ir apmokestinamojo tiekimo data",
+            "text": "Apmokestinamojo tiekimo data privaloma, kai ji skiriasi nuo išrašymo datos – praktiškai nurodykite ją visada.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Vieneto kaina be PVM ir nuolaida",
+            "text": "Vieneto kaina be PVM ir nuolaida, jei ji neįskaičiuota.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Apmokestinamoji vertė, tarifas ir PVM suma",
+            "text": "Pagal kiekvieną tarifą; PVM suma kronomis net užsienio valiutos sąskaitoje.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Civilinio kodekso rekvizitai",
+            "text": "Registruotas adresas, įmonės kodas ir įrašas viešajame registre, jei toks yra.",
+            "rule": "§435/1 OZ"
+          }
+        ],
+        "pitfalls": [
+          "Sąskaitoje eurais PVM nurodykite ir kronomis, su naudotu valiutos kursu.",
+          "Mokėjimo terminas nėra privalomas mokesčių dokumento rekvizitas, bet be jo skolą sunku išieškoti."
+        ]
+      },
+      "proforma": {
+        "name": "Išankstinė sąskaita",
+        "title": "Išankstinės sąskaitos šablonas (Čekijos zálohová faktura)",
+        "description": "Čekijos išankstinės sąskaitos šablonas: ką joje nurodyti, kodėl tai ne mokesčių dokumentas ir kokį dokumentą išrašyti gavus mokėjimą. Nemokamas internetinis redaktorius ir PDF.",
+        "lead": "Išankstinė sąskaita prašo apmokėti iš anksto. Tai nėra mokesčių dokumentas, todėl pirkėjas negali iš jos atskaityti PVM. Gavęs mokėjimą PVM mokėtojas išrašo mokesčių dokumentą.",
+        "docTitle": "Išankstinė sąskaita",
+        "number": "ZF-2026-0007",
+        "notes": [
+          "Ši išankstinė sąskaita nėra mokesčių dokumentas.",
+          "Mokesčių dokumentą už mokėjimą atsiųsime, kai jis pasieks mūsų sąskaitą."
+        ],
+        "lines": [
+          {
+            "d": "50 % avansas už svetainės kūrimą",
+            "q": 1,
+            "u": "vnt.",
+            "p": 20000,
+            "r": 21
+          }
+        ],
+        "when": [
+          "Norite gauti apmokėjimą iš anksto prieš pradėdami darbą ar išsiųsdami prekes.",
+          "Gavęs mokėjimą PVM mokėtojas paprastai išrašo už jį mokesčių dokumentą ir galutinėje sąskaitoje atima avansą. Ne mokėtojas tiesiog atima jį galutinėje sąskaitoje."
+        ],
+        "fields": [
+          {
+            "name": "Tiekėjas ir pirkėjas",
+            "text": "Pavadinimas, registruotas adresas ir įmonės kodas; tai verslo dokumentas.",
+            "rule": "§435/1 OZ"
+          },
+          {
+            "name": "Išankstinės sąskaitos numeris",
+            "text": "Naudokite atskirą seriją, kad nesusimaišytų su mokesčių dokumentais."
+          },
+          {
+            "name": "Avanso suma ir mokėjimo terminas",
+            "text": "Kiek ir iki kada, ir banko sąskaita."
+          },
+          {
+            "name": "Įrašas, kad tai ne mokesčių dokumentas",
+            "text": "Rekomenduojama: pirkėjas supras, kad negali iš jos susigrąžinti PVM."
+          },
+          {
+            "name": "Mokesčių dokumentas po mokėjimo",
+            "text": "Gavus avansą paprastai atsiranda prievolė apskaičiuoti PVM; mokėtojas už jį išrašo mokesčių dokumentą.",
+            "rule": "§28/1 ZDPH"
+          }
+        ],
+        "pitfalls": [
+          "Išankstinėje sąskaitoje nenurodykite apmokestinamojo tiekimo datos – ji atsiranda tik gavus mokėjimą.",
+          "Nepamirškite atimti avanso galutinėje sąskaitoje, kitaip pirkėjas sumokės dukart."
+        ]
+      },
+      "creditNote": {
+        "name": "Kreditinė sąskaita",
+        "title": "Kreditinės sąskaitos šablonas (Čekijos taisomasis mokesčių dokumentas)",
+        "description": "Čekijos kreditinės sąskaitos šablonas: nuoroda į pradinę sąskaitą, taisymo priežastis ir vertės bei PVM skirtumas. Privalomi rekvizitai pagal PVM įstatymo § 46.",
+        "lead": "Kai po sąskaitos išrašymo sumažinate kainą (nuolaida, pretenzija, grąžintos prekės) arba ją padidinate, išrašote taisomąjį mokesčių dokumentą. Jis taiso pradinę sąskaitą, o ne ją pakeičia.",
+        "docTitle": "Kreditinė sąskaita",
+        "number": "OD-2026-0003",
+        "related": "2026-0042",
+        "reason": "Kainos nuolaida po pretenzijos dėl logotipo dizaino",
+        "lines": [
+          {
+            "d": "Nuolaida – logotipo dizainas",
+            "q": 1,
+            "u": "vnt.",
+            "p": -2000,
+            "r": 21
+          }
+        ],
+        "when": [
+          "Po sąskaitos išrašymo suteikta nuolaida, pripažinta pretenzija, grąžintos prekės ar atšaukta tiekimo dalis.",
+          "Pradinė sąskaita lieka galioti; kreditinė sąskaita fiksuoja tik skirtumą."
+        ],
+        "fields": [
+          {
+            "name": "Abi šalys ir jų PVM mokėtojo kodai",
+            "text": "Kaip ir įprastame mokesčių dokumente.",
+            "rule": "§46/1 ZDPH"
+          },
+          {
+            "name": "Kreditinės sąskaitos numeris",
+            "text": "Atskiras numeris iš jūsų serijos.",
+            "rule": "§46/1 ZDPH"
+          },
+          {
+            "name": "Pradinio dokumento numeris",
+            "text": "Sąskaita, kurią taisote.",
+            "rule": "§46/1 ZDPH"
+          },
+          {
+            "name": "Taisymo priežastis",
+            "text": "Trumpai ir konkrečiai, pvz., nuolaida po pretenzijos.",
+            "rule": "§46/1 ZDPH"
+          },
+          {
+            "name": "Vertės ir PVM skirtumas",
+            "text": "Skirtumas tarp pataisytos ir pradinės vertės bei PVM, sumažinimo atveju – neigiamas.",
+            "rule": "§46/1 ZDPH"
+          },
+          {
+            "name": "Apmokestinamosios vertės taisymas",
+            "text": "Kada ir kokiomis sąlygomis atliekamas taisymas.",
+            "rule": "§42/1 ZDPH"
+          }
+        ],
+        "pitfalls": [
+          "Ne PVM mokėtojas taisomojo mokesčių dokumento neišrašo – užtenka paprastos kreditinės sąskaitos kaip apskaitos dokumento su nuoroda į pradinę sąskaitą.",
+          "Pradinės sąskaitos neanuliuokite ir neperrašykite; ji lieka jūsų apskaitoje."
+        ]
+      },
+      "reverseCharge": {
+        "name": "Atvirkštinis apmokestinimas",
+        "title": "Vidaus atvirkštinio apmokestinimo sąskaitos šablonas (Čekija)",
+        "description": "Čekijos vidaus atvirkštinio apmokestinimo sąskaitos šablonas (PVM įstatymo § 92a), pvz., statybos darbams: įrašas „daň odvede zákazník“, pirkėjo PVM mokėtojo kodas ir suma be PVM.",
+        "lead": "Statybos ir montavimo darbams, atliekoms, metalams ir kitiems tiekimams pagal Čekijos PVM įstatymo § 92a PVM apskaito pirkėjas. Tiekėjas išrašo sąskaitą be PVM ir prideda „daň odvede zákazník“ (mokestį sumokės pirkėjas).",
+        "docTitle": "PVM sąskaita faktūra",
+        "number": "2026-0115",
+        "notes": [
+          "Daň odvede zákazník (atvirkštinis apmokestinimas).",
+          "Atvirkštinis apmokestinimas pagal PVM įstatymo § 92e (statybos ir montavimo darbai)."
+        ],
+        "lines": [
+          {
+            "d": "Mūro darbai – vonios kambario renovacija, butas 2.04",
+            "q": 1,
+            "u": "vnt.",
+            "p": 84000,
+            "r": 21
+          },
+          {
+            "d": "Sienų ir grindų plytelių klijavimas su medžiagomis",
+            "q": 26,
+            "u": "m²",
+            "p": 1250,
+            "r": 21
+          }
+        ],
+        "when": [
+          "Abu esate Čekijos PVM mokėtojai, o tiekimui taikoma ši tvarka (§ 92b–92e ir Vyriausybės nutarimas).",
+          "Dažniausiai statybos ir montavimo darbai (CZ-CPA 41–43), atliekų ir laužo tiekimas arba taršos leidimai."
+        ],
+        "fields": [
+          {
+            "name": "Įrašas „daň odvede zákazník“",
+            "text": "Privalomas teiginys mokesčių dokumente, kai PVM apskaito pirkėjas.",
+            "rule": "§29/2 ZDPH"
+          },
+          {
+            "name": "Tiekėjo ir pirkėjo PVM mokėtojo kodai",
+            "text": "Tvarka taikoma tik tarp PVM mokėtojų, todėl pirkėjo PVM mokėtojo kodas būtinas.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Apmokestinamoji vertė be PVM",
+            "text": "PVM sumos nenurodote; ją apskaičiuoja ir deklaruoja pirkėjas. Nurodytas tarifas jam padeda.",
+            "rule": "§92a/1 ZDPH"
+          },
+          {
+            "name": "Kiti mokesčių dokumento rekvizitai",
+            "text": "Numeris, datos, tiekimo dalykas ir apimtis, vieneto kaina.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Kontrolinė ataskaita",
+            "text": "Tiekėjas tiekimą nurodo kontrolinės ataskaitos A.1 skyriuje, pirkėjas – B.1 skyriuje."
+          }
+        ],
+        "pitfalls": [
+          "Jei pirkėjas nėra PVM mokėtojas (pvz., privatus asmuo), tvarka netaikoma ir skaičiuojate PVM.",
+          "Prieš siųsdami PVM mokėtojų registre patikrinkite, ar pirkėjas tikrai yra mokėtojas."
+        ]
+      },
+      "identified": {
+        "name": "Identifikuotas asmuo",
+        "title": "Sąskaitos šablonas identifikuotam asmeniui (paslaugos į ES)",
+        "description": "Čekijos sąskaitos šablonas identifikuotam asmeniui, išrašančiam sąskaitą įmonei kitoje ES šalyje: abiejų šalių PVM mokėtojo kodai, be PVM, įrašas „daň odvede zákazník“. Privalomi rekvizitai ir nemokamas internetinis redaktorius.",
+        "lead": "Čekijos ne PVM mokėtojas, teikiantis paslaugą įmonei kitoje ES šalyje, tampa identifikuotu asmeniu. Jis išrašo sąskaitą be Čekijos PVM, nurodo savo ir pirkėjo PVM mokėtojo kodus ir pažymi, kad mokestį apskaito pirkėjas.",
+        "docTitle": "PVM sąskaita faktūra",
+        "number": "2026-0021",
+        "notes": [
+          "Daň odvede zákazník (atvirkštinis apmokestinimas).",
+          "Atvirkštinis apmokestinimas – Tarybos direktyvos 2006/112/EB 196 straipsnis."
+        ],
+        "lines": [
+          {
+            "d": "Svetainės dizainas – internetinės parduotuvės temos atnaujinimas, 2026 m. spalis",
+            "q": 1,
+            "u": "vnt.",
+            "p": 18000,
+            "r": 0
+          }
+        ],
+        "when": [
+          "Nesate PVM mokėtojas ir teikiate paslaugą (programavimo, dizaino, rinkodaros) įmonei, įregistruotai PVM mokėtoja kitoje ES šalyje.",
+          "Identifikuotu asmeniu užsiregistruokite per 15 dienų nuo tiekimo; PVM mokėtoju netampate."
+        ],
+        "fields": [
+          {
+            "name": "Tiekėjo PVM mokėtojo kodas",
+            "text": "Identifikuotas asmuo gauna PVM mokėtojo kodą CZ… ir nurodo jį sąskaitoje.",
+            "rule": "§6i/1 ZDPH"
+          },
+          {
+            "name": "Pirkėjo PVM mokėtojo kodas iš kitos šalies",
+            "text": "Patikrinkite jį VIES; be galiojančio PVM mokėtojo kodo atvirkštinis apmokestinimas netaikomas.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Įrašas „daň odvede zákazník“",
+            "text": "Pirkėjas PVM deklaruoja savo šalyje; sąskaitoje nurodoma suma be PVM.",
+            "rule": "§29/2 ZDPH"
+          },
+          {
+            "name": "Tiekimo data",
+            "text": "Diena, kai paslauga suteikta; ji lemia, kada ją deklaruojate.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Bendrijos vidaus tiekimo ataskaita",
+            "text": "Pateikite suvestinę ataskaitą (souhrnné hlášení) už mėnesį, kurį suteikėte paslaugą.",
+            "rule": "§102/1 ZDPH"
+          }
+        ],
+        "pitfalls": [
+          "Jei išrašote sąskaitą privačiam asmeniui ES, identifikuotu asmeniu netampate; tai įprasta ne mokėtojo sąskaita.",
+          "Už paslaugas, kurias perkate iš užsienio įmonių (Facebook ar Google reklama), Čekijos PVM apskaitote patys – tai kita tos pačios prievolės pusė."
+        ]
+      }
+    },
+    "requirementsLink": {
+      "title": "Ką privalo turėti sąskaita?",
+      "text": "Pasakykite, kas esate ir ką išrašote, ir išvardysime privalomus rekvizitus būtent jūsų atvejui."
+    }
+  },
+  "contact": {
+    "title": "Kontaktai",
+    "lead": "Kaip su mumis susisiekti, kas valdo Billanta ir kur rasti greitus atsakymus.",
+    "emailTitle": "Parašykite mums",
+    "emailBody": "Klausimus apie sąskaitas, paskyrą ar bendradarbiavimą siųskite el. paštu.",
+    "noEmailTitle": "Kur rasti pagalbos",
+    "noEmailBody": "Viešo el. pašto adreso dar neturime. DUK atsako į dažniausius klausimus, o programėlę be paskyros galite išbandyti demonstracinėje versijoje.",
+    "helpTitle": "Greiti atsakymai",
+    "links": {
+      "faq": {
+        "title": "DUK",
+        "body": "Kainos, PVM, eksportai buhalteriams ir kiti dažni klausimai."
+      },
+      "demo": {
+        "title": "Išbandyti demo",
+        "body": "Programėlė su pavyzdiniais duomenimis, be registracijos."
+      },
+      "accountants": {
+        "title": "Rasti buhalterį",
+        "body": "Buhalteriai ir įmonės, dirbantys su Billanta."
+      },
+      "partners": {
+        "title": "Partneriams",
+        "body": "Kursai, bendradarbystės erdvės, bendruomenės ir kiti, norintys rekomenduoti Billanta."
+      }
+    },
+    "operatorTitle": "Valdytojas",
+    "privacyTitle": "Asmens duomenys",
+    "privacyBody": "Aukščiau nurodytas valdytojas yra jūsų asmens duomenų valdytojas. Privatumo politikoje paaiškinta, ką tvarkome ir kaip pasinaudoti savo teisėmis (susipažinti, ištaisyti, ištrinti ir kt.).",
+    "legalTitle": "Teisiniai dokumentai"
   },
   "amounts": {
     "hide": "Slėpti sumas",
@@ -4737,6 +5721,110 @@
   "updateNotice": {
     "text": "Išleista nauja Billanta versija. Atnaujinkite puslapį, kad viskas veiktų.",
     "reload": "Atnaujinti"
+  },
+  "securityPage": {
+    "seoTitle": "Konfidencialus režimas: ką serveris mato ir ko nemato",
+    "eyebrow": "Saugumas",
+    "title": "Konfidencialus režimas: dokumentų duomenys, kurių serveris negali perskaityti",
+    "lead": "Dokumentų tekstus, priedus, kontaktus ir sumas galite užšifruoti tiesiai naršyklėje, kiekvieną dalį atskirai. Serveris gauna tik užšifruotus duomenis ir neturi jiems rakto. Čia galite tai išbandyti ir patikrinti patys.",
+    "featuresLink": "Visos funkcijos",
+    "demoTitle": "Išbandykite",
+    "demoLead": "Prisijungti nereikia. Puslapis užšifruoja jūsų sakinį tuo pačiu kodu kaip programėlė ir tikrai išsiunčia jį į serverį. Greta matote, ką įvedėte, kas išsiųsta ir ką gavo serveris. Programėlė taip pat šifruoja kontaktus ir sumas.",
+    "howTitle": "Kaip tai veikia",
+    "howSteps": [
+      {
+        "title": "Raktas sukuriamas jūsų pusėje",
+        "body": "Įjungus režimą, naršyklė sukuria atsitiktinį AES-256 raktą. Serveris gauna tik jo kopijas, užrakintas jūsų slaptažodžiu, prieigos raktu (passkey) ar atkūrimo kodu."
+      },
+      {
+        "title": "Užšifruojama prieš išsiunčiant",
+        "body": "Tekstas, kontaktas ar suma užšifruojami prieš paliekant naršyklę. Kiekvienas priedas gauna savo raktą. Serveris saugo tik užšifruotą eilutę (enc:v1:…) ir nieko su ja nedaro."
+      },
+      {
+        "title": "Iššifruojama tik jūsų pusėje",
+        "body": "Atrakinus naršyklė laiko raktą taip, kad puslapis galėtų jį naudoti, bet negalėtų perskaityti jo turinio."
+      }
+    ],
+    "categoriesTitle": "Ką galite užšifruoti",
+    "categoriesLead": "Keturias dalis nustatymuose įjungiate atskirai, dabar ar vėliau. Kiekviena išjungia tik tas funkcijas, kurioms serveryje tektų skaityti tuos duomenis. Prieš įjungiant dalį nustatymuose parodomas tikslus sąrašas.",
+    "categories": [
+      {
+        "title": "Tekstai ir pastabos",
+        "body": "Eilučių aprašymai, tekstas virš ir po eilutėmis bei vidinės pastabos."
+      },
+      {
+        "title": "Priedai ir čekiai",
+        "body": "Dokumentų failai ir išlaidų čekiai. Kiekvienas failas turi savo raktą, o jo pavadinimas ir tipas taip pat užšifruojami. Serveris žino tik dydį ir įkėlimo datą."
+      },
+      {
+        "title": "Kontaktai",
+        "body": "Pavadinimas, adresas, kontaktinis asmuo, telefonas ir pastaba. El. paštas – tik jei norite: tada Billanta tam klientui nieko nesiunčia, o dokumentą išsiunčiate patys arba nuoroda. Įmonės kodas, PVM mokėtojo kodas ir šalis lieka skaitomi. Įmonių registras gauna tik įmonės kodą, o atsakymas nesaugomas."
+      },
+      {
+        "title": "Sumos",
+        "body": "Kainos, kiekiai, PVM tarifai, nuolaidos, sumos ir mokėjimai. Serveris vietoj jų saugo nulius, todėl jokioje jo sumoje nėra tikros sumos."
+      }
+    ],
+    "hiddenTitle": "Ko serveris nemato (įjungtose dalyse)",
+    "hidden": [
+      "Eilučių aprašymų ir pastabų",
+      "Priedų ir čekių turinio, pavadinimų ir tipų",
+      "Kontaktų pavadinimų, adresų, telefonų ir pastabų, o jei pasirinksite – ir el. pašto",
+      "Kainų, kiekių, PVM, sumų ir mokėjimų",
+      "Rakto ir jį atrakinančio slaptažodžio"
+    ],
+    "visibleTitle": "Ką serveris mato visada ir kodėl",
+    "visible": [
+      "Dokumento numerį ir mokėjimo nuorodą – numeracijai ir mokėjimų susiejimui",
+      "Išrašymo ir mokėjimo termino datas – priminimams",
+      "Valiutą ir dokumento būseną",
+      "Kontakto įmonės kodą, PVM mokėtojo kodą ir šalį – registrams ir PVM patikrai",
+      "Kontakto el. paštą, nebent jį užšifruojate – kad dokumentą būtų galima išsiųsti",
+      "Failų dydžius ir įkėlimo datas",
+      "Viską dalyse, kurių neįjungėte"
+    ],
+    "browserTitle": "Kas sukuriama jūsų naršyklėje",
+    "browserLead": "Failus ir skaičiavimus, kuriems reikia užšifruotų duomenų, sudaro tik naršyklė su atrakintu režimu.",
+    "browser": [
+      "PDF, ISDOC, UBL ir mokėjimo QR kodas",
+      "Dokumentų CSV eksportas buhalteriui",
+      "PVM deklaracija, kontrolinė ataskaita ir Bendrijos vidaus tiekimo ataskaita",
+      "Paieška užšifruotuose tekstuose ir kontaktuose",
+      "Kliento nuoroda neša raktą po ženklo #. Naršyklės niekada nesiunčia šios adreso dalies į serverį, todėl dokumentą atidaro tik kliento naršyklė."
+    ],
+    "changesTitle": "Kas veikia kitaip",
+    "changes": [
+      "Priminimuose yra tik dokumento numeris, mokėjimo terminas ir nuoroda, jokių užšifruotų duomenų.",
+      "Mokėjimas su sutampančia mokėjimo nuoroda pasiūlomas susieti, o jūs tai patvirtinate. Serveris negali palyginti sumų.",
+      "Jei užšifruojate kontakto el. paštą, Billanta tam kontaktui nieko nesiunčia. Dokumentą siunčiate iš savo pašto dėžutės arba nuoroda."
+    ],
+    "cspTitle": "Naršyklė kontroliuoja, kur puslapis gali siųsti duomenis",
+    "cspBody": "Programėlė, dokumentų nuorodos ir šis puslapis pateikiami su Content-Security-Policy antrašte, kurioje yra connect-src 'self'. Tada pati naršyklė atmeta bet kokią tokio puslapio užklausą į kitą serverį, net jei scenarijus to bandytų. Iššifruotas tekstas taip ištekėti negali.",
+    "cspHow": "Antraštę gali perskaityti kiekvienas: naršyklės įrankiuose (F12, skirtukas Network) spustelėkite pirmą užklausą – patį puslapį – ir atsakymo antraštėse raskite Content-Security-Policy.",
+    "protectTitle": "Apsaugai susilpninti reikia papildomo patikrinimo",
+    "protect": [
+      "Išjungti dalies šifravimą, pašalinti atrakinimo būdą ar pakeisti saugyklos slaptažodį ar atkūrimo kodą galima tik po naujo patikrinimo: dviejų veiksnių kodo, jūsų slaptažodžio ar prieigos rakto.",
+      "Prisijungimas ar dviejų veiksnių autentifikavimas saugyklos neatrakina. Raktą atveria tik saugyklos slaptažodis, prieigos raktas arba atkūrimo kodas.",
+      "Savo įrenginyje galite leisti įsiminti atrakinimą. Raktas naršyklėje saugomas taip, kad jo nebūtų galima perskaityti ar nukopijuoti. Mygtukas „Užrakinti“ arba atsijungimas jį pašalina."
+    ],
+    "limitsTitle": "Kur yra ribos",
+    "limitsLead": "Kai kas su užšifruotais dokumentais neveikia, nes serveriui tektų skaityti duomenis. Kitos ribos kyla iš to, kaip veikia žiniatinklis.",
+    "limits": [
+      "Siuntimas per Peppol: įstatymas reikalauja, kad išsiųstas XML liktų archyvuotas serveryje skaitomu pavidalu.",
+      "Mokėjimai kortele, daliniai mokėjimai ir DI pasiūlymai su sumomis – dokumentams su užšifruotomis sumomis.",
+      "Eksportai, kuriuos serveris sudaro be jūsų naršyklės, pvz., automatinė atsarginė kopija ar failų siuntimas buhalteriui per SFTP: užšifruoti duomenys juose lieka užšifruoti. Pohoda, Money S3, CSV ir deklaracijas atrakinus sudaro jūsų naršyklė.",
+      "DI užšifruotą tekstą ar čekį gauna tik jums aiškiai patvirtinus. Jis vieną kartą pereina per serverį ir nesaugomas.",
+      "Mūsų serveris pateikia programėlės kodą. Jei jis būtų pažeistas, galėtų pateikti kitokį kodą. Kodo ir maišos reikšmių paskelbimas leidžia tokį pakeitimą aptikti, bet pats savaime jo neužkerta.",
+      "Kai užšifruotą dokumentą siunčiate el. paštu su PDF, failas vieną kartą pereina per serverį, nes iš jo siunčiamas el. laiškas. Programėlė apie tai įspėja iš anksto, o serveris jo nesaugo ir neregistruoja. Jei siunčiate tik nuorodą, serveris užšifruotų duomenų niekada negauna.",
+      "Taisyklė connect-src taikoma tiesiogiai įkeltam puslapiui. Jei į programėlę pereinate iš viešosios svetainės neperkraudami puslapio, iki perkrovimo galioja puslapio, iš kurio atėjote, taisyklė.",
+      "Duomenis gali matyti kiekvienas, kas turi prieigą prie jūsų atrakintos naršyklės. Režimas saugo nuo serverio, o ne nuo žmogaus prie jūsų kompiuterio.",
+      "Jei pamiršite ir slaptažodį, ir atkūrimo kodą ir neturite prieigos rakto, užšifruotų duomenų niekas negalės atkurti, net ir mes."
+    ],
+    "verifyTitle": "Kodo patikra",
+    "verifyLead": "Kiekvienas versijos surinkimas įrašo šifravimo kodo SHA-256 maišos reikšmes į viešą failą. Jūsų naršyklė gali jas perskaičiuoti čia pat.",
+    "planned": [
+      "Šifravimo kodo kopiją taip pat paskelbsime atskirame GitHub saugykloje, kad jo istorija būtų vieša ir už mūsų serverio ribų."
+    ]
   },
   "stepUp": {
     "title": "Patvirtinkite, kad tai jūs",
@@ -5071,9 +6159,30 @@
           "noReport": "Pajamos iki 1 000 £: apie jas nereikia pranešti HMRC ar teikti deklaracijos.",
           "useAllowance": "Prekybos lengvata duoda mažesnį pelną.",
           "useExpenses": "Jūsų faktinės išlaidos duoda mažesnį pelną."
-        }
+        },
+        "how": [
+          "Iki 1 000 £ bendrųjų prekybos pajamų per mokestinius metus (balandžio 6 d. – balandžio 5 d.) deklaruoti nereikia ir jos neapmokestinamos.",
+          "Viršijus 1 000 £, registruojatės Self Assessment ir renkatės: atimti 1 000 £ lengvatą arba faktines leidžiamas išlaidas, bet ne abu.",
+          "Jei išlaidos didesnės už pajamas, faktinės išlaidos gali duoti nuostolį, kurį galima įskaityti; lengvata – ne.",
+          "Lengvatos negalima taikyti pajamoms iš savo įmonės ar ūkinės bendrijos arba iš savo ar sutuoktinio darbdavio. Pajamų mokestis ir nacionalinis draudimas nuo pelno čia neskaičiuojami."
+        ]
       }
     }
+  },
+  "countryHub": {
+    "title": "Sąskaitos pagal šalis",
+    "metaTitle": "Sąskaitos pagal šalis: mokesčiai, valiuta ir sąskaitų taisyklės",
+    "lead": "Sąskaitų taisyklės kiekvienai Billanta palaikomai šaliai: mokestis ir jo tarifai, valiuta, įmonių naudojami numeriai ir ką privalo nurodyti sąskaita. Pasirinkite šalį, kad pamatytumėte išsamią informaciją ir sąskaitos pavyzdį.",
+    "note": "Tarifai ir taisyklės keičiasi. Kiekvieno šalies puslapio šaltiniai nurodyti jame.",
+    "region": {
+      "eu": "Europos Sąjunga",
+      "europe": "Likusi Europa",
+      "americas": "Amerika",
+      "apac": "Azija ir Ramusis vandenynas",
+      "mena": "Artimieji Rytai ir Šiaurės Afrika"
+    },
+    "line": "{rates} · {currency}",
+    "breadcrumb": "Naršymo kelias"
   },
   "turnstile": {
     "loadFailed": "Nepavyko įkelti apsaugos nuo robotų. Šiame puslapyje išjunkite turinio blokavimą arba pabandykite kitą tinklą.",
