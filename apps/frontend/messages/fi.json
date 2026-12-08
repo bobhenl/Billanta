@@ -6730,8 +6730,51 @@
       "preferences": "Kieli ja ulkoasu",
       "cardPayments": "Korttimaksut (Stripe)",
       "webhooks": "Discord- ja Slack-webhookit",
-      "calendar": "Eräpäiväkalenteri"
+      "calendar": "Eräpäiväkalenteri",
+      "epo": "Ilmoitukset veroportaaliin (EPO)",
+      "bankConnections": "Pankkiyhteydet",
+      "exchangeRate": "Ulkomaan valuuttojen valuuttakurssi",
+      "contactVisibilityWhere": "Yhteystiedot – asiakkaan tiedot",
+      "vaultMethods": "Pääsyavaimet ja avaustavat",
+      "serverViewWhere": "Salatun asiakirjan tiedot"
     }
+  },
+  "shortcuts": {
+    "title": "Pikanäppäimet",
+    "groups": {
+      "general": "Yleiset",
+      "create": "Luo",
+      "goTo": "Siirry",
+      "invoiceForm": "Laskulomake"
+    },
+    "palette": "Haku ja toiminnot",
+    "search": "Hae tältä sivulta",
+    "help": "Tämä yleiskatsaus",
+    "newInvoice": "Uusi lasku",
+    "newInvoiceAnywhere": "Uusi lasku (myös kentästä)",
+    "newProforma": "Uusi ennakkolasku",
+    "newExpense": "Uusi kulu",
+    "newContact": "Uusi yhteystieto",
+    "goDashboard": "Hallintapaneeli",
+    "goInvoices": "Laskut",
+    "goExpenses": "Kulut",
+    "goBank": "Pankki",
+    "goContacts": "Yhteystiedot",
+    "goSettings": "Asetukset",
+    "saveDraft": "Tallenna",
+    "saveIssue": "Tallenna ja vahvista",
+    "runAi": "Täytä tekoälyllä",
+    "note": "Yksikirjaimiset pikanäppäimet toimivat tekstikenttien ulkopuolella. Selain varaa Ctrl+N:n, siksi N / Alt+N. Macilla käytä ⌘-näppäintä Ctrl:n sijaan.",
+    "saveForm": "Tallenna lomake (kulu, asiakas, asetukset…)",
+    "filters": "Avaa / sulje suodattimet"
+  },
+  "notifications": {
+    "bell": "Ilmoitukset",
+    "bellUnread": "Ilmoitukset – {count} lukematta",
+    "title": "Ilmoitukset",
+    "readAll": "Merkitse kaikki luetuiksi",
+    "settings": "Ilmoitusasetukset",
+    "empty": "Ei vielä mitään uutta. Kerromme, kun jotain tapahtuu."
   },
   "qrScan": {
     "title": "Skannaa laskun QR-koodi",
@@ -8416,6 +8459,111 @@
         "message": "Viestin pituuden on oltava 5–2000 merkkiä.",
         "serviceId": "Valitse aihe uudelleen."
       }
+    }
+  },
+  "time": {
+    "title": "Ajanseuranta",
+    "description": "Seuraa työaikaasi ja muuta laskuttamattomat tunnit laskuluonnokseksi.",
+    "noTenant": "Viimeistele ensin yrityksesi asetukset.",
+    "loadError": "Ajanseurantaa ei voitu ladata.",
+    "error": "Jokin meni vikaan.",
+    "kpi": {
+      "week": "Tämä viikko",
+      "unbilled": "Laskuttamatta",
+      "unbilledHours": "{hours} h laskutettavana",
+      "projects": "Aktiiviset projektit"
+    },
+    "period": {
+      "week": "Tämä viikko",
+      "month": "Tämä kuukausi",
+      "lastMonth": "Edellinen kuukausi",
+      "all": "Kaikki"
+    },
+    "allStates": "Kaikki",
+    "state": {
+      "unbilled": "Laskutettavana",
+      "billed": "Laskutettu",
+      "nonbillable": "Ei laskutettava"
+    },
+    "searchPlaceholder": "Hae kuvausta, projektia, asiakasta…",
+    "columns": {
+      "date": "Päivämäärä",
+      "description": "Kuvaus",
+      "project": "Projekti",
+      "contact": "Asiakas",
+      "duration": "Aika",
+      "amount": "Summa",
+      "state": "Tila",
+      "rate": "Hinta"
+    },
+    "whatAreYouWorkingOn": "Mitä teet?",
+    "noProject": "Ei projektia",
+    "noDescription": "(ei kuvausta)",
+    "start": "Aloita",
+    "stop": "Pysäytä",
+    "stopped": "Kirjattu {time} h",
+    "addManual": "Lisää käsin",
+    "editEntry": "Muokkaa merkintää",
+    "from": "Alkaen",
+    "durationHint": "Esim. 1:30, 1,5 tai 90m.",
+    "durationRead": "Kirjataan {time} h.",
+    "rateHint": "Tyhjä = projektin tuntihinta.",
+    "billable": "Laskutettava",
+    "save": "Tallenna",
+    "cancel": "Peruuta",
+    "saved": "Tallennettu",
+    "added": "Merkintä lisätty",
+    "delete": "Poista",
+    "deleted": "Poistettu",
+    "deleteConfirm": "Poistetaanko tämä merkintä?",
+    "draft": "luonnos",
+    "select": "Valitse",
+    "selectAll": "Valitse kaikki laskutettavat",
+    "selected": "{count} valittu",
+    "clearSelection": "Tyhjennä valinta",
+    "sumLabel": "Yhteensä {count, plural, one {# merkintä} other {# merkintää}}",
+    "empty": "Täällä ei ole vielä mitään. Käynnistä ajastin tai lisää työ käsin.",
+    "emptyFiltered": "Mikään merkintä ei vastaa suodattimia.",
+    "invoice": {
+      "action": "Laskuta",
+      "groupBy": "Laskurivit",
+      "groupHint": "Miten merkinnät yhdistetään laskuriveiksi. Saat luonnoksen tarkistettavaksi ennen vahvistamista.",
+      "group": {
+        "project": "Yksi rivi projektia kohden",
+        "day": "Yksi rivi päivää kohden",
+        "entry": "Yksi rivi merkintää kohden"
+      },
+      "pickContact": "Valitse asiakas…",
+      "manyContacts": "Valitse vain yhden asiakkaan merkintöjä.",
+      "manyCurrencies": "Valitse merkintöjä vain yhdessä valuutassa.",
+      "done": "Laskuluonnos luotu"
+    },
+    "projects": {
+      "title": "Projektit",
+      "new": "Uusi projekti",
+      "edit": "Muokkaa projektia",
+      "name": "Nimi",
+      "noContact": "Ei asiakasta",
+      "contactHint": "Projektin merkinnät laskutetaan tältä asiakkaalta.",
+      "currency": "Valuutta",
+      "color": "Väri",
+      "total": "Yhteensä",
+      "archive": "Arkistoi",
+      "restore": "Palauta",
+      "archived": "Projekti arkistoitu",
+      "restored": "Projekti palautettu",
+      "showArchived": "Arkistoidut ({count})",
+      "hideArchived": "Piilota arkistoidut",
+      "deleteConfirm": "Poistetaanko projekti? Sen merkinnät säilyvät, mutta ilman projektia.",
+      "deleted": "Projekti poistettu",
+      "empty": "Projekti muistaa tuntihinnan ja asiakkaan, joten tuntien laskuttaminen käy nopeasti."
+    },
+    "dashboard": {
+      "title": "Ajanseuranta",
+      "week": "Tämä viikko",
+      "unbilled": "Laskutettavana",
+      "running": "Käynnissä",
+      "open": "Avaa"
     }
   },
   "clientPortal": {
@@ -16305,6 +16453,151 @@
       "noteProrated": "”Toteutunut”-merkityt rivit ovat tämän jakson osuus vuodelta {year} maksetuista summista jakson osuuden mukaan vuoden tuloista, jaettuina osakkaiden kesken heidän tulojensa mukaan."
     }
   },
+  "bankRules": {
+    "title": "Maksusäännöt",
+    "intro": "Mitä tehdään maksulle, jota ei kohdistettu laskuun. Säännöt ajetaan jokaisen tuonnin ja synkronoinnin jälkeen, vain uusille kohdistamattomille maksuille. Kohdistus laskuun tehdään aina ensin.",
+    "backToBank": "Takaisin pankkiin",
+    "noTenant": "Valitse tai luo ensin yritys.",
+    "loadError": "Sääntöjä ei voitu ladata.",
+    "newRule": "Uusi sääntö",
+    "empty": "Ei vielä sääntöjä",
+    "emptyHint": "Esimerkiksi: kirjaa puhelinoperaattorille menevät maksut kuluiksi, ohita pankkikulut. Voit aloittaa säännön myös maksun valikosta.",
+    "list": {
+      "order": "Sääntöjä kokeillaan ylhäältä alas, ja ensimmäistä maksuun sopivaa käytetään.",
+      "enabled": "Sääntö päällä",
+      "off": "Pois",
+      "moveUp": "Siirrä ylös",
+      "moveDown": "Siirrä alas",
+      "edit": "Muokkaa",
+      "delete": "Poista",
+      "enabledDone": "Sääntö otettu käyttöön.",
+      "disabledDone": "Sääntö poistettu käytöstä."
+    },
+    "field": {
+      "counterparty_name": "Vastapuoli",
+      "counterparty_account": "Maksajan tili tai sähköposti",
+      "message": "Viesti saajalle",
+      "variable_symbol": "Viitenumero (VS)",
+      "any": "Mikä tahansa kenttä"
+    },
+    "operator": {
+      "contains": "sisältää",
+      "equals": "on täsmälleen",
+      "regex": "vastaa säännöllistä lauseketta"
+    },
+    "direction": {
+      "any": "Saapuvat ja lähtevät",
+      "in": "Saapuvat",
+      "out": "Lähtevät"
+    },
+    "summary": {
+      "between": "summa {min}–{max}",
+      "atLeast": "summa vähintään {min}",
+      "atMost": "summa enintään {max}",
+      "and": " ja ",
+      "or": " tai "
+    },
+    "action": {
+      "ignore": "Ohita",
+      "draft_expense": "Luo tarkistettava kulu",
+      "draft_invoice": "Luo laskuluonnos",
+      "import_only": "Lataa vain tapahtumat, joissa on"
+    },
+    "actionHint": {
+      "ignore": "Maksu merkitään ohitetuksi. Voit palauttaa sen kohdistettavaksi milloin tahansa.",
+      "draft_expense": "Vain lähtevät maksut. Luo kulun, jonka merkintä on Tarkistettava ja joka on linkitetty maksuun.",
+      "draft_invoice": "Vain saapuvat maksut. Luo tarkistettavan laskuluonnoksen. Sen vahvistaminen on aina sinun päätöksesi.",
+      "import_only": "PSD2:n kautta yhdistetylle henkilökohtaiselle tilille: tallennetaan vain tapahtumat, joiden vastapuoli tai viesti sisältää jonkin sanoista, sekä saapuvat että lähtevät. Mikään muu ei päädy Billantaan. Tili, jolla ei ole tällaista sääntöä, lataa vain saapuvat maksut."
+    },
+    "form": {
+      "titleNew": "Uusi sääntö",
+      "titleEdit": "Muokkaa sääntöä",
+      "name": "Nimi",
+      "namePlaceholder": "Esim. Elisa – puhelin",
+      "conditions": "Ehdot",
+      "conditionsHint": "Kirjainkoolla ja aksenteilla ei ole väliä ehdoissa ”sisältää” ja ”on täsmälleen”. Suunnan, valuutan ja summan on aina täsmättävä.",
+      "field": "Kenttä",
+      "operator": "Vertailu",
+      "value": "Arvo",
+      "valuePlaceholder": "Esim. Elisa",
+      "addCondition": "Lisää ehto",
+      "removeCondition": "Poista ehto",
+      "advanced": "Lisäasetukset: säännölliset lausekkeet",
+      "regexHint": "Säännöllinen lauseke (JavaScript, kirjainkoko ei merkitse), enintään 200 merkkiä. Esim. ^ELISA tai lasku \\d+/2026. Lausekkeita, joiden suoritus voisi kestää äärimmäisen kauan (sisäkkäiset toistot kuten (a+)+, takaisinviittaukset, lookahead-ehdot), ei voi tallentaa.",
+      "direction": "Suunta",
+      "currency": "Valuutta",
+      "currencyAny": "Mikä tahansa",
+      "minAmount": "Summa vähintään",
+      "maxAmount": "Summa enintään",
+      "amountHint": "Summia verrataan ilman etumerkkiä, joten lähtevä 500 lasketaan 500:ksi.",
+      "action": "Mitä tehdään",
+      "category": "Kululuokka",
+      "categoryNone": "Ei luokkaa",
+      "contact": "Asiakas",
+      "contactNone": "Maksajan sähköpostin perusteella",
+      "enabled": "Sääntö on päällä",
+      "cancel": "Peruuta",
+      "save": "Tallenna",
+      "saveAndApply": "Tallenna ja käytä olemassa oleviin",
+      "saved": "Sääntö tallennettu.",
+      "created": "Sääntö luotu.",
+      "textMatch": "Miten ehdot yhdistetään",
+      "textMatchAll": "Kaikkien ehtojen on täytyttävä (AND)",
+      "textMatchAny": "Yksi ehto riittää (OR)"
+    },
+    "preview": {
+      "title": "Esikatselu",
+      "count": "{count, plural, one {# kohdistamaton maksu sopii} other {# kohdistamatonta maksua sopii}} tähän sääntöön.",
+      "loading": "Lasketaan…",
+      "incomplete": "Lisää vähintään yksi ehto nähdäksesi, mihin maksuihin sääntö vaikuttaisi.",
+      "more": "ja {count} muuta",
+      "onlyUnmatched": "Esikatselu näyttää vain tällä hetkellä kohdistamattomat maksut. Mikään ei vielä muutu."
+    },
+    "apply": {
+      "button": "Käytä olemassa oleviin",
+      "confirmTitle": "Käytetäänkö sääntöä ”{name}” olemassa oleviin maksuihin?",
+      "what": {
+        "ignore": "Ne merkitään ohitetuiksi.",
+        "draft_expense": "Jokaisesta tulee tarkistettava kulu.",
+        "draft_invoice": "Jokaisesta tulee tarkistettava laskuluonnos."
+      },
+      "rematchFirst": "Yritämme ensin vielä kerran kohdistaa maksut laskuihin.",
+      "done": "Sääntöä käytetty: {applied, plural, one {# maksu} other {# maksua}}.",
+      "doneMore": "Sääntöä käytetty: {applied, plural, one {# maksu} other {# maksua}}. Jäljellä {remaining}, aja sääntö uudelleen.",
+      "nothing": "Mikään kohdistamaton maksu ei tällä hetkellä sovi tähän sääntöön."
+    },
+    "delete": {
+      "title": "Poistetaanko sääntö?",
+      "body": "Sääntö ”{name}” poistetaan. Maksut, jotka se on jo käsitellyt, pysyvät ennallaan.",
+      "confirm": "Poista",
+      "done": "Sääntö poistettu."
+    },
+    "errors": {
+      "generic": "Se ei onnistunut",
+      "rule_needs_condition": "Lisää vähintään yksi teksti- tai summaehto. Pelkkä suunta koskisi kaikkia maksuja.",
+      "invalid_amount_range": "Vähimmäissumman on oltava pienempi tai yhtä suuri kuin enimmäissumman.",
+      "invalid_regex": "Säännöllinen lauseke ei ole kelvollinen tai on yli 200 merkkiä pitkä.",
+      "unsafe_regex": "Tämän säännöllisen lausekkeen suoritus voisi kestää liian kauan. Yksinkertaista sitä (ei sisäkkäisiä toistoja, takaisinviittauksia tai lookahead-ehtoja, enintään kaksi *- tai +-merkkiä).",
+      "action_needs_outgoing": "Kuluja voi syntyä vain lähtevistä maksuista. Aseta suunnaksi Lähtevät.",
+      "action_needs_incoming": "Laskuluonnoksia voi syntyä vain saapuvista maksuista. Aseta suunnaksi Saapuvat.",
+      "contact_not_found": "Valittua asiakasta ei enää ole.",
+      "bank_rule_not_found": "Sääntöä ei enää ole.",
+      "forbidden": "Sinulla ei ole oikeutta muuttaa sääntöjä.",
+      "import_rule_needs_words": "Anna vähintään yksi sana.",
+      "import_rule_needs_psd2": "Vain PSD2:n kautta yhdistettyjä tilejä voi suodattaa latauksen yhteydessä.",
+      "import_rule_not_applicable": "Tämä sääntö päättää vain, mitä seuraava synkronointi lataa. Sitä ei voi käyttää tallennettuihin maksuihin.",
+      "bank_connection_not_found": "Valittua tiliä ei enää ole."
+    },
+    "importOnly": {
+      "account": "Tili",
+      "allAccounts": "Kaikki PSD2:n kautta yhdistetyt tilit",
+      "removedAccount": "Poistettu tili",
+      "keywords": "Sanat (pilkulla erotettuina)",
+      "keywordsPlaceholder": "esim. Google, Meta",
+      "hint": "Kirjainkoolla ei ole väliä, aksenteilla on. Sana voi olla missä tahansa vastapuolen nimessä, tilinumerossa tai viestissä. Sääntö on voimassa seuraavasta synkronoinnista alkaen eikä koske jo tallennettuja maksuja. Jos tällaisia sääntöjä on useita, tapahtuma säilytetään, jos se sopii mihin tahansa niistä.",
+      "summary": "{account}: vain tapahtumat, joissa on {words}"
+    }
+  },
   "amounts": {
     "hide": "Piilota summat",
     "show": "Näytä summat"
@@ -18095,6 +18388,147 @@
     "billantaSummary": "Raporteissa on yhteenveto myyntiverosta verokannoittain sellaisena kuin syötit sen, avuksi veroilmoitukseen. Se ei jaa veroa osavaltioittain, koska Billanta ei tallenna osavaltiota jokaiselle laskuriville.",
     "billantaNot": "Billanta ei kerro, missä sinulla on nexus, ei rekisteröi sinua mihinkään osavaltioon eikä ilmoita tai maksa myyntiveroa puolestasi. Se jää sinulle tai kirjanpitäjällesi.",
     "dataNote": "Kynnykset perustuvat vero-ohjelmistojen julkaisijoiden yhteenvetoihin, jotka on tarkistettu toisiaan vasten, eivät jokaisen osavaltion veroviranomaisen tietoihin. Tarkistettu viimeksi {date}. Säännöt muuttuvat, joten varmista asia osavaltiolta ennen kuin rekisteröidyt tai lopetat veron keräämisen."
+  },
+  "recurring": {
+    "title": "Toistuvat laskut",
+    "lead": "Laskut, jotka toistuvat aikataulun mukaan. Jokaisella kerralla syntyy joko luonnos tarkistettavaksi tai vahvistettu lasku, joka lähetetään asiakkaalle sähköpostilla – valintasi mukaan.",
+    "new": "Uusi aikataulu",
+    "newTitle": "Uusi toistuva lasku",
+    "loadError": "Toistuvia laskuja ei voitu ladata. Kokeile päivittää sivu.",
+    "unknownContact": "Tuntematon asiakas",
+    "sealedTotal": "Salattu",
+    "nextRun": "Seuraava kerta",
+    "runsOf": "{done}/{max} laskua tehty",
+    "runsDone": "Tehtyjä laskuja: {done}",
+    "endsOn": "päättyy {date}",
+    "fromInvoice": "Täytetty laskun {number} pohjalta. Tarkista rivit ja valitse, kuinka usein lasku toistuu.",
+    "fromDraft": "Täytetty luonnoksen pohjalta. Tarkista rivit ja valitse, kuinka usein lasku toistuu.",
+    "fromSealed": "Tämän laskun summat tai tekstit on salattu, joten sitä ei voi kopioida tähän. Täytä rivit käsin.",
+    "lastSkipped": "Päivän {date} lasku jäi luonnokseksi eikä sitä lähetetty.",
+    "empty": {
+      "title": "Ei vielä toistuvia laskuja",
+      "hint": "Määritä vuokra, tilaus tai kuukausittainen palvelusopimus kerran, niin laskut syntyvät itsestään."
+    },
+    "modeShort": {
+      "draft": "Luonnos tarkistettavaksi",
+      "auto": "Vahvista ja lähetä automaattisesti"
+    },
+    "status": {
+      "active": "Aktiivinen",
+      "paused": "Keskeytetty",
+      "ended": "Päättynyt"
+    },
+    "interval": {
+      "weekly": "{n, plural, =1 {Viikoittain} other {# viikon välein}}",
+      "monthly": "{n, plural, =1 {Kuukausittain} other {# kuukauden välein}}",
+      "quarterly": "{n, plural, =1 {Neljännesvuosittain} other {# neljänneksen välein}}",
+      "yearly": "{n, plural, =1 {Vuosittain} other {# vuoden välein}}"
+    },
+    "skip": {
+      "plan_lapsed": "Tilaus ei ole voimassa.",
+      "no_issuer": "Henkilö, joka otti automaattisen vahvistamisen käyttöön, ei voi enää vahvistaa ja lähettää laskuja. Tallenna aikataulu uudelleen ottaaksesi sen nimiisi.",
+      "no_email": "Asiakkaalla ei ole sähköpostiosoitetta.",
+      "email_sealed": "Asiakkaan sähköposti on salattu, joten palvelin ei pysty lukemaan sitä.",
+      "sealed": "Laskussa on salattuja tietoja, joita palvelin ei pysty tulostamaan.",
+      "issue_failed": "Vahvistaminen epäonnistui.",
+      "send_failed": "Lasku vahvistettiin, mutta sähköpostia ei voitu lähettää."
+    },
+    "history": {
+      "title": "Tämän aikataulun laskut",
+      "empty": "Ei vielä mitään. Ensimmäinen lasku tehdään aloituspäivänä.",
+      "attention": "Vaatii huomiota",
+      "sent": "Lähetetty"
+    },
+    "actions": {
+      "pause": "Keskeytä",
+      "resume": "Jatka",
+      "delete": "Poista",
+      "deleteTitle": "Poistetaanko tämä aikataulu?",
+      "deleteBody": "Uusia laskuja ei enää tehdä. Jo tehdyt laskut pysyvät ennallaan.",
+      "back": "Takaisin",
+      "paused": "Aikataulu keskeytetty",
+      "resumed": "Aikataulua jatketaan. Keskeytyksen aikana väliin jääneet jaksot ohitetaan.",
+      "deleted": "Aikataulu poistettu"
+    },
+    "errors": {
+      "generic": "Tallennus ei onnistunut. Yritä uudelleen.",
+      "start_in_past": "Aloituspäivä ei voi olla menneisyydessä.",
+      "end_before_start": "Päättymispäivän on oltava aloituspäivän jälkeen.",
+      "contact_not_found": "Tätä asiakasta ei enää ole.",
+      "recurring_auto_sealed": "Salattuja tietoja sisältäviä laskuja ei voi vahvistaa automaattisesti. Käytä luonnosta tarkistettavaksi.",
+      "subscription_inactive": "Automaattinen vahvistaminen vaatii voimassa olevan tilauksen.",
+      "schedule_ended": "Tämä aikataulu on jo päättynyt. Muuta ensin sen päättymistä ja tallenna.",
+      "recurring_not_found": "Tätä aikataulua ei enää ole.",
+      "plan_required": "Pakettisi ei salli enempää toistuvia laskuja. Päivitä paketti lisätäksesi niitä.",
+      "permission_denied": "Automaattinen vahvistaminen vaatii oikeuden vahvistaa ja lähettää laskuja."
+    },
+    "form": {
+      "contact": "Asiakas",
+      "contactPick": "Valitse asiakas",
+      "sealedContact": "Salattu nimi",
+      "noContacts": "Sinulla ei ole vielä asiakkaita. Lisää ensin asiakas kohdassa Yhteystiedot.",
+      "currency": "Valuutta",
+      "items": "Rivit",
+      "sealedItems": "Rivit on salattu, ja ne avautuvat vain laskulomakkeessa. Täällä voit muuttaa aikataulua; rivit pysyvät ennallaan.",
+      "item": {
+        "description": "Kuvaus",
+        "quantity": "Määrä",
+        "unit": "Yksikkö",
+        "unitPrice": "Yksikköhinta",
+        "vatRate": "ALV",
+        "discount": "Alennus %",
+        "add": "Lisää rivi",
+        "remove": "Poista rivi"
+      },
+      "total": "Yhteensä laskua kohden:",
+      "schedule": "Aikataulu",
+      "interval": "Toistuu",
+      "intervals": {
+        "monthly": "Kuukausittain",
+        "quarterly": "Neljännesvuosittain",
+        "yearly": "Vuosittain",
+        "everyN": "Muutaman kuukauden välein",
+        "weekly": "Viikoittain"
+      },
+      "everyN": "Kuinka monen kuukauden välein",
+      "startDate": "Ensimmäinen lasku",
+      "startHint": "Myöhemmät laskut tehdään samana kuukauden päivänä. 31. päivä muuttuu lyhyempinä kuukausina kuun viimeiseksi päiväksi.",
+      "dueInDays": "Maksuaika (päivää)",
+      "dueHint": "Tyhjänä käytetään oletustasi, {days} päivää.",
+      "end": "Päättyy",
+      "ends": {
+        "never": "Ei koskaan",
+        "date": "Tiettynä päivänä",
+        "count": "Tietyn laskumäärän jälkeen"
+      },
+      "mode": "Mitä kullakin kerralla tapahtuu",
+      "modes": {
+        "draft": {
+          "label": "Luo luonnos tarkistettavaksi",
+          "hint": "Saat ilmoituksen, tarkistat luonnoksen ja vahvistat sen itse."
+        },
+        "auto": {
+          "label": "Vahvista ja lähetä automaattisesti",
+          "hint": "Lasku saa numeronsa ja lähetetään asiakkaalle sähköpostilla laskupäivänä. Jos jokin estää sen, lasku jää luonnokseksi ja saat ilmoituksen."
+        }
+      },
+      "noEmail": "Tällä asiakkaalla ei ole sähköpostiosoitetta. Automaattiset laskut jäävät luonnoksiksi, kunnes lisäät osoitteen.",
+      "sealedEmail": "Tämän asiakkaan sähköposti on salattu, joten palvelin ei voi lähettää siihen. Automaattiset laskut jäävät luonnoksiksi.",
+      "autoSealed": "Salattuja rivejä ei voi vahvistaa automaattisesti.",
+      "create": "Luo aikataulu",
+      "save": "Tallenna muutokset",
+      "created": "Aikataulu luotu",
+      "saved": "Muutokset tallennettu",
+      "errors": {
+        "contact": "Valitse asiakas.",
+        "items": "Lisää vähintään yksi rivi, jolla on kuvaus.",
+        "numbers": "Tarkista määrät, hinnat ja alennukset.",
+        "everyN": "Anna kuukausien määrä väliltä 2–36.",
+        "endDate": "Valitse päättymispäivä.",
+        "maxRuns": "Anna laskujen määrä väliltä 1–1000.",
+        "dueInDays": "Anna 0–365 päivää tai jätä kenttä tyhjäksi."
+      }
+    }
   },
   "adminInsights": {
     "title": "Billantan tilannekuva",
