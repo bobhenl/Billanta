@@ -18423,6 +18423,7 @@
   "foreignCityPages": {
     "metaTitle": "Rechnungen schreiben in {city}, {country}",
     "metaDescription": "Rechnungen in {city}: die geprüften Sätze und Regeln für {region}, was in ganz {country} gilt und wie Sie mit Billanta korrekte Rechnungen verschicken.",
+    "metaDescriptionBasic": "Rechnungen in {city} ({country}): die landesweiten Regeln für Rechnungen und wie Sie mit Billanta korrekte Rechnungen verschicken.",
     "heading": "Rechnungen schreiben in {city}",
     "lead": "Was ein Unternehmen in {city} ({region}, {country}) vor dem Rechnungsversand wissen sollte: zuerst die geprüften örtlichen Regeln, dann das, was in ganz {country} gleich ist.",
     "factsTitle": "{city} auf einen Blick",

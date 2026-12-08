@@ -70,7 +70,9 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const t = await getTranslations({ locale, namespace: 'foreignCityPages' });
   const v = vars(city, locale);
   const path = cityPath(city);
-  const metadata = publicPageMetadata({ locale, path, locales: [locale], title: t('metaTitle', v), description: t('metaDescription', v) });
+  // Without local facts the page has no local rates to promise, so neither does its snippet.
+  const description = t(cityFacts(city).length > 0 ? 'metaDescription' : 'metaDescriptionBasic', v);
+  const metadata = publicPageMetadata({ locale, path, locales: [locale], title: t('metaTitle', v), description });
   // The page exists in one language only; no other locale is an alternate of it.
   const home = `${SITE_URL}/${locale}${path}`;
   const alternates = { ...metadata.alternates, languages: { [locale]: home, 'x-default': home } };

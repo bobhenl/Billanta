@@ -18154,6 +18154,7 @@
   "foreignCityPages": {
     "metaTitle": "Facturer à {city}, {country}",
     "metaDescription": "Facturer à {city} : les taux et règles vérifiés pour {region}, ce qui vaut dans tout le pays ({country}) et comment envoyer des factures correctes avec Billanta.",
+    "metaDescriptionBasic": "Facturer à {city} ({country}) : les règles nationales pour les factures et comment envoyer des factures correctes avec Billanta.",
     "heading": "Facturer à {city}",
     "lead": "Ce qu’une entreprise de {city} ({region}, {country}) doit savoir avant d’envoyer une facture : d’abord les règles locales que nous avons vérifiées, puis ce qui est identique dans tout le pays.",
     "factsTitle": "{city} en bref",

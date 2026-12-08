@@ -19096,6 +19096,7 @@
   "foreignCityPages": {
     "metaTitle": "Fakturace v {city}, {country}",
     "metaDescription": "Fakturace v {city}: místní sazby a pravidla, která máme ověřená pro {region}, co platí v celé zemi {country} a jak s Billantou posílat správné faktury.",
+    "metaDescriptionBasic": "Fakturace v {city} ({country}): celostátní pravidla pro faktury a jak s Billantou posílat správné faktury.",
     "heading": "Fakturace v {city}",
     "lead": "Co by měla firma z {city} ({region}, {country}) vědět před vystavením faktury: místní pravidla, která jsme ověřili, a pak to, co platí v celé zemi {country}.",
     "factsTitle": "{city} v kostce",
