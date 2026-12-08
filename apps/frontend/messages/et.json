@@ -13881,5 +13881,679 @@
       "note": "Read märkega „tegelik“ näitavad, mida aasta {year} eest tegelikult maksti, jagatuna partnerite vahel nende tulu järgi.",
       "noteProrated": "Read märkega „tegelik“ näitavad selle perioodi osa aasta {year} eest makstust, vastavalt perioodi osale aasta tulust, jagatuna partnerite vahel nende tulu järgi."
     }
+  },
+  "about": {
+    "title": "Billantast",
+    "lead": "Billanta on veebipõhine arveldustööriist vabakutselistele ja väikeettevõtetele. See sai alguse Tšehhis ja Slovakkias, nende avatud standardite peal, millel kohalik arveldus juba töötab, ja on nüüd avatud ettevõtetele veel 20 riigist.",
+    "whatTitle": "Mida Billanta teeb",
+    "whatBody": "Billanta väljastab arveid sinu riigi käibemaksumäärade ja maksukohustuslase numbritega, hoiab numeratsiooni järjepidevana, seob pangamakseid ja tuletab maksmata klientidele meelde. Arve saad dikteerida ka Telegrami või WhatsAppi kaudu: häälsõnumist saab mustand ja see väljastatakse alles siis, kui sa kinnitad. Tšehhi ja Slovakkia ettevõtted saavad ka ISDOC-ekspordi ning ettevõtte andmed registritest ARES ja RPO.",
+    "whoTitle": "Kellele see on",
+    "whoBody": "Teeme seda vabakutselistele ja väikeettevõtetele, kes teevad arveid ise klientide kohtumiste vahel, mitte oma IT-ga finantsosakonnale.",
+    "whyTitle": "Miks me selle tegime",
+    "whyBody": "Arveldamine võttis meil alati rohkem aega, kui peaks: ettevõtte koodide otsimine ARES-ist, arvenumbrite käsitsi jälgimine, sülearvuti avamine ühe rea pärast. Tahtsime tööriista, mis teeb selle meie eest ja jätab meile ühe töö: kontrollida, et arve on õige.",
+    "seoTitle": "Billantast – arveldus ISDOC-i, ARES-i ja QR-i peal"
+  },
+  "toasts": {
+    "invoiceCreated": "Arve mustand salvestatud",
+    "saved": "Salvestatud",
+    "emailChanged": "Sinu e-post muudeti. Logi järgmisel korral sisse uue aadressiga.",
+    "emailChangeTaken": "Selle aadressi on vahepeal võtnud teine konto.",
+    "emailChangeInvalid": "Link on vigane või aegunud. Taotle muudatust uuesti.",
+    "emailVerified": "E-post kinnitatud. Aitäh!",
+    "emailVerifyInvalid": "Link on vigane või aegunud. Saada töölaualt uus."
+  },
+  "invite": {
+    "title": "Kutse meeskonda",
+    "heading": "{company} kutsus sind oma meeskonda",
+    "asRole": "Liitud rollis {role}.",
+    "accept": "Võta kutse vastu",
+    "accepted": "Oled nüüd meeskonnaliige.",
+    "failed": "Vastuvõtmine ebaõnnestus",
+    "alreadyAccepted": "See kutse on juba vastu võetud.",
+    "expired": "See kutse on aegunud. Küsi uut.",
+    "emailMismatch": "See kutse on aadressile {email}. Logi sisse selle e-postiga.",
+    "notFound": "Kutset ei leitud",
+    "notFoundHint": "Link on vigane või kutse tühistati.",
+    "toDashboard": "Mine töölauale",
+    "toLogin": "Logi sisse",
+    "signup": {
+      "intro": "Sul pole vaja oma ettevõtet. Piisab nimest ja paroolist ning lähed otse meeskonda.",
+      "nameLabel": "Täisnimi",
+      "namePlaceholder": "Mari Maasikas",
+      "tosLabel": "Olen vähemalt 18-aastane ja nõustun <tos>kasutustingimustega</tos>. Olen lugenud <privacy>privaatsuspoliitikat</privacy>.",
+      "submit": "Loo konto ja liitu",
+      "emailTaken": "Sul on selle e-postiga juba konto. Kutse vastuvõtmiseks logi sisse.",
+      "invalid": "See kutse ei kehti enam. Küsi uut."
+    },
+    "accessTitle": "Millele sul on juurdepääs",
+    "accessManage": "Saad hallata ka meeskonda ja ettevõtte seadeid."
+  },
+  "templates": {
+    "title": "Arvete mallid",
+    "lead": "Salvesta korduvad arved mallina ja väljasta need ühe klõpsuga – ükshaaval või hulgi mitmele kliendile. Loo mall mis tahes dokumendist valikuga „Salvesta mallina“ või alusta valmis näidisest.",
+    "bulkCta": "Hulgiarveldus",
+    "loadError": "Malle ei õnnestunud laadida.",
+    "saved": "Sinu mallid ({count})",
+    "emptyTitle": "Salvestatud malle veel pole",
+    "emptyHint": "Ava mis tahes arve ja vali selle menüüst „Salvesta mallina“. Või alusta allpool olevast näidisest.",
+    "anyCustomer": "Kindlat klienti pole",
+    "menu": "Malli toimingud",
+    "use": "Loo dokument",
+    "useNamed": "Loo dokument mallist {name}",
+    "bulk": "Hulgiarve",
+    "rename": "Muuda nime ja kirjeldust",
+    "delete": "Kustuta",
+    "deleteTitle": "Kas kustutada mall?",
+    "deleteBody": "Mall „{name}“ kustutatakse. Sellest loodud dokumendid jäävad muutmata.",
+    "moreItems": "+ veel {count}",
+    "usage": "Kasutatud {count}× · {when}",
+    "neverUsed": "Veel kasutamata",
+    "starters": "Näidised",
+    "startersHint": "Eeltäidetud vorm tüüpiliste ridadega – lisa ainult klient ja hinnad.",
+    "name": "Nimi",
+    "description": "Kirjeldus",
+    "cancel": "Loobu",
+    "save": "Salvesta",
+    "renamed": "Mall uuendatud.",
+    "deleted": "Mall kustutatud.",
+    "failed": "Toiming ebaõnnestus: {reason}",
+    "presets": {
+      "hourly": {
+        "name": "Tunnitöö",
+        "description": "Konsultatsioon, arendus või teenused tunnitasu alusel.",
+        "items": {
+          "0": "Konsultatsioon"
+        }
+      },
+      "retainer": {
+        "name": "Igakuine tasu",
+        "description": "Regulaarne igakuine teenus – haldus, tugi, hooldus.",
+        "items": {
+          "0": "Igakuine teenustasu"
+        }
+      },
+      "goods": {
+        "name": "Kaupade müük",
+        "description": "Kaubad tükikaupa koos tarnega.",
+        "items": {
+          "0": "Kaubad",
+          "1": "Tarne"
+        }
+      },
+      "advance": {
+        "name": "Projekti ettemaks",
+        "items": {
+          "0": "Projekti ettemaks"
+        },
+        "description": "Ettemaksuarve enne töö algust."
+      },
+      "quote": {
+        "name": "Projekti hinnapakkumine",
+        "description": "Projekti etappideks jagatud hinnapakkumine.",
+        "items": {
+          "0": "Analüüs ja planeerimine",
+          "1": "Visuaalne disain",
+          "2": "Teostus"
+        }
+      },
+      "rent": {
+        "name": "Üür",
+        "items": {
+          "0": "Üür",
+          "1": "Kõrvalkulude ettemaksed"
+        },
+        "description": "Igakuine üür ja kõrvalkulude ettemaksed."
+      },
+      "units": {
+        "hour": "h",
+        "month": "kuu",
+        "piece": "tk"
+      }
+    }
+  },
+  "bulk": {
+    "title": "Hulgiarveldus",
+    "lead": "Vali mall ja kliendid – igaüks saab oma dokumendi samade ridadega. Sobib hästi püsitasude, liikmemaksude või üüri jaoks.",
+    "noTemplates": "Kõigepealt on vaja malli",
+    "noTemplatesHint": "Hulgiarveldus algab salvestatud mallist. Loo see olemasolevast arvest või galerii näidisest.",
+    "step1": "1. Mall",
+    "step2": "2. Kliendid",
+    "step3": "3. Väljasta",
+    "itemsCount": "{count, plural, one {# rida} other {# rida}}",
+    "selectedCount": "Valitud: {count}",
+    "search": "Otsi kliente (nimi, kood, e-post, linn)",
+    "selectAll": "Vali kõik ({count})",
+    "noContacts": "Sul pole veel kontakte.",
+    "noEmail": "e-post puudub",
+    "issueDate": "Väljastamise kuupäev",
+    "issueNow": "Väljasta kohe (määra numbrid)",
+    "summary": "Luuakse <b>{count, plural, one {# dokument} other {# dokumenti}}</b> kogusummas <b>{total}</b> ilma käibemaksuta.",
+    "submitDrafts": "Loo {count, plural, one {# mustand} other {# mustandit}}",
+    "submitIssue": "Väljasta {count, plural, one {# dokument} other {# dokumenti}}",
+    "doneDrafts": "Loodud {count, plural, one {# mustand} other {# mustandit}}.",
+    "doneIssued": "Väljastatud {count, plural, one {# dokument} other {# dokumenti}}.",
+    "errors": {
+      "template": "Vali mall.",
+      "contacts": "Vali vähemalt üks klient.",
+      "tooMany": "Korraga kõige rohkem {max} klienti.",
+      "failed": "Hulgiarveldus ebaõnnestus: {reason}"
+    }
+  },
+  "shortcuts": {
+    "saveDraft": "Salvesta",
+    "title": "Kiirklahvid",
+    "groups": {
+      "general": "Üldine",
+      "create": "Loo",
+      "goTo": "Mine",
+      "invoiceForm": "Arvevorm"
+    },
+    "palette": "Otsing ja toimingud",
+    "search": "Otsi sellelt lehelt",
+    "help": "See ülevaade",
+    "newInvoice": "Uus arve",
+    "newInvoiceAnywhere": "Uus arve (ka väljalt)",
+    "newProforma": "Uus ettemaksuarve",
+    "newExpense": "Uus kulu",
+    "newContact": "Uus kontakt",
+    "goDashboard": "Töölaud",
+    "goInvoices": "Arved",
+    "goExpenses": "Kulud",
+    "goBank": "Pank",
+    "goContacts": "Kontaktid",
+    "goSettings": "Seaded",
+    "saveIssue": "Salvesta ja väljasta",
+    "runAi": "Käivita AI eeltäitmine",
+    "note": "Ühetähelised kiirklahvid töötavad väljaspool tekstivälju. Brauser reserveerib Ctrl+N, seega N / Alt+N. Macis kasuta Ctrl asemel ⌘.",
+    "saveForm": "Salvesta vorm (kulu, klient, seaded…)",
+    "filters": "Ava / sulge filtrid"
+  },
+  "notifications": {
+    "bell": "Teavitused",
+    "title": "Teavitused",
+    "bellUnread": "Teavitused – {count} lugemata",
+    "readAll": "Märgi kõik loetuks",
+    "settings": "Teavituste seaded",
+    "empty": "Veel pole midagi uut. Anname teada, kui midagi juhtub."
+  },
+  "qrScan": {
+    "title": "Skanni arve QR-kood",
+    "hint": "Suuna kaamera dokumendil olevale QR-makse või QR-arve koodile. Pilti töödeldakse ainult sinu seadmes.",
+    "denied": "Kaamerale pole juurdepääsu. Luba see brauseris või laadi üles dokumendi foto.",
+    "unsupported": "See brauser ei toeta kaamerat. Laadi selle asemel üles foto või PDF.",
+    "close": "Sulge"
+  },
+  "dictation": {
+    "start": "Dikteeri",
+    "stop": "Lõpeta dikteerimine",
+    "listening": "Kuulan… (puuduta lõpetamiseks)",
+    "denied": "Mikrofon pole lubatud. Luba see brauseris või kirjuta tekst.",
+    "failed": "Dikteerimist ei õnnestunud alustada."
+  },
+  "netEstimate": {
+    "label": "Sulle jääb",
+    "flatRate": "Kulunorm",
+    "rate": "kulunorm {rate} %",
+    "noFlat": "kulunormita",
+    "lines": {
+      "withoutVat": "Ilma käibemaksuta",
+      "fee": "Maksetasu",
+      "fxLoss": "Konverteerimiskahjum",
+      "fxGain": "Konverteerimistulu",
+      "tax": "Tulumaks 15 %",
+      "insurance": "Sotsiaal- + ravikindlustus",
+      "caveat": "Alumine piir: kuni sinu aasta kasutab ära maksusoodustuse ja minimaalsed ettemaksed, jääb sulle kuni {full}."
+    }
+  },
+  "welcome": {
+    "title": "Tere tulemast Billantasse",
+    "subtitle": "Kolm kiiret küsimust. Kõike saad hiljem seadetes muuta.",
+    "companyTitle": "Sinu ettevõte",
+    "companyHint": "Täidame arve andmed registrist. Võid selle ka vahele jätta.",
+    "vatQuestion": "Kas oled käibemaksukohustuslane?",
+    "yes": "Jah",
+    "no": "Ei",
+    "businessTitle": "Kuidas sa oma äri ajad?",
+    "businessHint": "Lülitame sisse sobivad moodulid.",
+    "modulesTitle": "Moodulid",
+    "modulesHint": "Arveldus on alati sees. Ülejäänu lülita ise.",
+    "skip": "Jäta vahele",
+    "finish": "Valmis, hakkame arveldama",
+    "saved": "Kõik valmis",
+    "failed": "Salvestamine ebaõnnestus",
+    "searchLabel": "Ettevõte, nimi või IČO",
+    "searchPlaceholder": "Ettevõtte nimi, sinu nimi või IČO",
+    "searchEmpty": "Midagi ei leitud. Proovi teist nime või IČO-d või teist registrit.",
+    "importTitle": "Tuled teisest rakendusest?",
+    "importHint": "Pärast salvestamist juhendame sind kontaktide, arvete ja numbriseeria importimisel.",
+    "importNone": "Alustan nullist",
+    "importOther": "Muu rakendus / Excel",
+    "finishImport": "Valmis, impordime",
+    "guest": {
+      "title": "{n, plural, one {# ilma kontota tehtud arve} other {# ilma kontota tehtud arvet}}",
+      "hint": "Salvestame need väljastatud dokumentidena ja kliendid kontaktidena. Numeratsioon jätkub viimase järel.",
+      "toggle": "Too need kontole",
+      "done": "Üle toodud {invoices, plural, one {# arve} other {# arvet}} ja {contacts, plural, one {# uus kontakt} other {# uut kontakti}}.",
+      "failed": "Ilma kontota tehtud arveid ei õnnestunud praegu üle tuua",
+      "claim": "Too kontole",
+      "dismiss": "Unusta need",
+      "bannerHint": "Tegid need selles brauseris ilma kontota. Salvestame need väljastatud dokumentidena ja kliendid kontaktidena."
+    },
+    "countryQuestion": "Kus on sinu ettevõte registreeritud?",
+    "countryHint": "Riik määrab käibemaksumäärad, raamatupidamise valuuta ja registrid, kust otsime. Pärast esimese arve väljastamist seda muuta ei saa.",
+    "countrySoon": "Tulekul",
+    "countryLocked": "Riik on fikseeritud, sest oled juba arve väljastanud.",
+    "countryNotSupported": "Seda riiki me veel ei toeta."
+  },
+  "registry": {
+    "label": "Äriregister",
+    "options": {
+      "auto": "Automaatne (CZ + SK)",
+      "CZ": "Tšehhi – ARES",
+      "SK": "Slovakkia – RPO",
+      "FR": "Prantsusmaa",
+      "NO": "Norra",
+      "PL": "Poola – NIP",
+      "EU": "EL – KMKR number (VIES)",
+      "DE": "Saksamaa (LEI)",
+      "AT": "Austria (LEI)",
+      "IT": "Itaalia (LEI)",
+      "GB": "Ühendkuningriik",
+      "US": "USA (LEI)",
+      "WORLD": "Kogu maailm (LEI)",
+      "FI": "Soome",
+      "DK": "Taani",
+      "CH": "Šveits"
+    }
+  },
+  "publicProfile": {
+    "services": "Teenused",
+    "contact": "Kontakt",
+    "message": {
+      "button": "Kontakt",
+      "errors": {
+        "invalid": "Kontrolli esiletõstetud välju.",
+        "failed": "Midagi läks valesti, proovi uuesti.",
+        "closed": "See ettevõte ei võta praegu profiili kaudu sõnumeid vastu.",
+        "limit": "Liiga palju sõnumeid, proovi hetke pärast uuesti.",
+        "daily_cap": "Sellel ettevõttel on täna olnud palju sõnumeid. Proovi homme uuesti.",
+        "name": "Sisesta oma nimi (vähemalt 2 märki).",
+        "email": "Sisesta kehtiv e-post.",
+        "message": "Sõnum peab olema 5 kuni 2000 märki pikk.",
+        "serviceId": "Vali teema uuesti."
+      },
+      "title": "Kirjuta meile",
+      "hint": "Sinu sõnum läheb otse ettevõttele {company}. Nad vastavad sinu e-postile.",
+      "name": "Nimi",
+      "email": "E-post",
+      "about": "Teema",
+      "aboutGeneral": "Üldine küsimus",
+      "message": "Sõnum",
+      "submit": "Saada sõnum",
+      "legal": "Saates jagad oma nime, e-posti ja sõnumit ettevõttega, et nad saaksid vastata.",
+      "doneTitle": "Sõnum saadetud",
+      "doneText": "{company} sai selle kätte ja vastab sinu e-postile."
+    },
+    "ico": "Ettevõtte kood",
+    "dic": "KMKR number",
+    "cta": {
+      "button": "Saada päring",
+      "subject": "Päring – {company}",
+      "body": "Tere\n\nMind huvitab:\n\n"
+    },
+    "poweredBy": "Profiil tehtud teenusega <brand>Billanta</brand> – arveldus vabakutselistele ja ettevõtetele",
+    "order": {
+      "button": "Telli",
+      "title": "Telli",
+      "hint": "Vali teenus ja täida oma arveldusandmed. {company} vaatab tellimuse üle ja võtab sinuga ühendust.",
+      "service": "Teenus",
+      "noService": "Ainult minu enda read",
+      "quantity": "Kogus",
+      "estimate": "Umbes {amount}. Lõpliku hinna kinnitab tarnija.",
+      "priceLater": "Hinna lisab tarnija.",
+      "customItems": "Muud read",
+      "customItemsHint": "Kirjuta, mida veel vajad. Hinna lisab tarnija.",
+      "itemDescription": "Mida vajad",
+      "addItem": "Lisa rida",
+      "removeItem": "Eemalda rida",
+      "buyerTitle": "Arveldusandmed",
+      "note": "Märkus",
+      "notePlaceholder": "Tähtaeg, üksikasjad, muu",
+      "submit": "Saada tellimus",
+      "legal": "Saates jagad oma andmeid tarnijaga, et ta saaks tellimuse täita ja arve väljastada.",
+      "doneTitle": "Tellimus saadetud",
+      "doneText": "{company} vaatab selle nüüd üle ja väljastab arve ise. Rohkem pole vaja midagi teha.",
+      "payTitle": "Ettemaks",
+      "payHint": "{company} palub ettemaksu. Maksa nende andmetega või skanni QR-kood oma pangarakenduses.",
+      "payAmount": "Summa",
+      "payAccount": "Kontonumber",
+      "payVs": "Viitenumber",
+      "payRecipient": "Saaja",
+      "payNote": "Kasuta täpselt seda viitenumbrit, et tarnija saaks sinu makse siduda. Arve tuleb tarnijalt.",
+      "errors": {
+        "invalid": "Kontrolli esiletõstetud välju.",
+        "closed": "See ettevõte ei võta praegu tellimusi vastu.",
+        "limit": "Liiga palju katseid, proovi hetke pärast uuesti.",
+        "daily_cap": "Sellel ettevõttel on täna olnud palju tellimusi. Proovi homme uuesti.",
+        "unknown_service": "Seda teenust enam ei pakuta. Laadi leht uuesti.",
+        "custom_items_disabled": "See ettevõte ei võta vastu omaenda ridu. Laadi leht uuesti.",
+        "empty_order": "Vali teenus või lisa rida.",
+        "items": "Kontrolli ridu (kirjeldus vähemalt 2 märki).",
+        "failed": "Midagi läks valesti, proovi uuesti."
+      }
+    }
+  },
+  "partners": {
+    "categories": {
+      "service": "Teenused",
+      "all": "Kõik",
+      "accounting": "Raamatupidajad",
+      "banking": "Pangad",
+      "software": "Tarkvara",
+      "other": "Muu"
+    },
+    "title": "Partnerid",
+    "seoTitle": "Billanta partnerid – raamatupidajad, pangad ja tööriistad",
+    "lead": "Raamatupidajad, pangad ja tööriistad, mis Billantaga hästi koos töötavad.",
+    "filterLabel": "Partnerite kategooriad",
+    "empty": "Lisame praegu partnereid. Seni vaata raamatupidajate programmi.",
+    "featured": "Soovitatud",
+    "visit": "Külasta",
+    "become": {
+      "title": "Tahad partneriks saada?",
+      "body": "Raamatupidajad ja raamatupidamisbürood saavad liituda raamatupidajate kataloogiga, kust ettevõtted neid leiavad. Krediidid maksvate klientide eest on kõigile samad ja iga ettevõte saab tuttavaid kutsuda seadetes oleva lingiga.",
+      "accountants": "Raamatupidajate programm",
+      "signup": "Loo konto",
+      "programmes": "Partnerprogrammid"
+    },
+    "disclosure": "Lingid partneritele on partnerlingid. Võime saada tasu klõpsu või registreerumise eest; see ei muuda sinu hinda."
+  },
+  "buyerDetails": {
+    "ico": "Ettevõtte kood",
+    "dic": "KMKR number",
+    "form": {
+      "vatId": "KMKR number",
+      "title": "Arveldusandmed",
+      "errors": {
+        "invalid": "Kontrolli esiletõstetud välju.",
+        "limit": "Liiga palju katseid, proovi hetke pärast uuesti.",
+        "failed": "Midagi läks valesti, proovi uuesti.",
+        "closed": "See link enam ei tööta. Küsi tarnijalt uut.",
+        "submitted": "Andmed on juba saadetud.",
+        "field": "Kontrolli seda välja.",
+        "ico_required": "Tšehhi või Slovakkia ettevõte vajab ettevõtte koodi.",
+        "ico_format": "Ettevõtte koodis on 8 numbrit.",
+        "ico_foreign": "Ettevõtte kood (IČO) on ainult Tšehhi ja Slovakkia ettevõtetele.",
+        "dic_format": "KMKR number ei näe õige välja.",
+        "email_required": "Sisesta oma e-post, et tarnija saaks sinuga ühendust võtta.",
+        "required": "See väli on kohustuslik.",
+        "phone_format": "See telefoninumber ei näe õige välja."
+      },
+      "hint": "{supplier} koostab dokumendi nende andmete järgi.",
+      "kind": "Klient on",
+      "company": "Ettevõte või FIE",
+      "person": "Eraisik",
+      "country": "Riik",
+      "ico": "Ettevõtte kood (IČO)",
+      "dic": "KMKR number (DIČ)",
+      "lookup": "Laadi registrist",
+      "lookupNeedsIco": "Täida kõigepealt ettevõtte kood.",
+      "lookupNeedsVat": "Täida kõigepealt KMKR number.",
+      "lookupNotFound": "Registrist ei leitud midagi, täida andmed ise.",
+      "lookupDone": "Andmed laaditud, palun kontrolli neid.",
+      "companyName": "Ettevõtte nimi",
+      "personName": "Täisnimi",
+      "street": "Tänav ja maja number",
+      "city": "Linn",
+      "postalCode": "Postiindeks",
+      "email": "E-post arve jaoks",
+      "submit": "Saada andmed",
+      "optional": "valikuline",
+      "phone": "Telefon",
+      "companySearch": "Leia oma ettevõte registrist",
+      "companySearchHint": "Hakka kirjutama nime, ettevõtte koodi või linna ja vali oma ettevõte. Ülejäänu täidame meie."
+    },
+    "quantity": "Kogus",
+    "amount": "Summa",
+    "title": "Palun täida oma arveldusandmed",
+    "intro": "{supplier} valmistab sulle ette dokumenti ({document}). Kirjuta, kelle nimele see koostada.",
+    "documentType": {
+      "invoice": "arve",
+      "proforma": "ettemaksuarve",
+      "quote": "hinnapakkumine"
+    },
+    "supplier": "Tarnija",
+    "withoutVat": "{amount} ilma käibemaksuta",
+    "dueDate": "Maksetähtaeg {date}",
+    "item": "Rida",
+    "total": "Kokku",
+    "doneTitle": "Aitäh, saime sinu andmed kätte",
+    "doneText": "{supplier} viib nüüd arve lõpuni. Võid selle lehe sulgeda.",
+    "privacy": "Need andmed saab ainult {supplier}, et sinu dokument koostada.",
+    "trust": {
+      "verifiedAres": "Kontrollisime ettevõtet {supplier} Tšehhi äriregistris (ARES).",
+      "verifiedRpo": "Kontrollisime ettevõtet {supplier} Slovakkia juriidiliste isikute registris (RPO).",
+      "private": "See link on privaatne. Sinu andmeid näeb ainult see tarnija."
+    }
+  },
+  "clientPortal": {
+    "title": "Dokumendid: {name}",
+    "lead": "Puuduta dokumenti, et näha selle makseandmeid.",
+    "outstanding": "Jääk tasuda",
+    "overdueOf": "sellest {amount} tähtaja ületanud",
+    "allPaid": "Kõik on makstud, aitäh.",
+    "filterLabel": "Filtreeri dokumente",
+    "filters": {
+      "all": "Kõik",
+      "unpaid": "Tasuda",
+      "paid": "Makstud",
+      "quotes": "Hinnapakkumised"
+    },
+    "state": {
+      "unpaid": "Tasuda",
+      "paid": "Makstud",
+      "quote": "Hinnapakkumine",
+      "overdue": "Tähtaja ületanud",
+      "accepted": "Vastu võetud",
+      "rejected": "Tagasi lükatud",
+      "issued": "Väljastatud",
+      "cancelled": "Tühistatud"
+    },
+    "empty": "Dokumente pole.",
+    "unnumbered": "Numbrita",
+    "due": "tähtaeg {date}",
+    "validUntil": "kehtib kuni {date}",
+    "types": {
+      "invoice": "Arve",
+      "proforma": "Ettemaksuarve",
+      "credit_note": "Kreeditarve",
+      "quote": "Hinnapakkumine"
+    },
+    "footer": "{company} saatis sulle selle lingi – palun ära jaga seda",
+    "notFoundTitle": "Portaali ei leitud",
+    "notFoundBody": "Link on vigane või tühistati. Küsi tarnijalt uut.",
+    "titleNoName": "Sinu dokumendid"
+  },
+  "siteSearch": {
+    "title": "Otsi saidilt",
+    "label": "Mida otsid",
+    "placeholder": "Nt kreeditarve, QR-makse, Brno…",
+    "submit": "Otsi",
+    "count": "{count, plural, =0 {Päringule „{query}“ ei leitud midagi.} one {# tulemus päringule „{query}“} other {# tulemust päringule „{query}“}}",
+    "empty": "Proovi teist sõna või mõnda neist:",
+    "suggestTitle": "Populaarsed otsingud:",
+    "kind": {
+      "page": "Leht",
+      "feature": "Funktsioon",
+      "city": "Omavalitsus",
+      "calculator": "Kalkulaatorid",
+      "guide": "Juhendid",
+      "glossary": "Sõnastik"
+    },
+    "suggest": {
+      "qr": "QR-makse",
+      "dph": "käibemaks",
+      "banka": "pank",
+      "dobropis": "kreeditarve"
+    },
+    "keyboardHint": "↑ ↓ vali · Enter ava · Esc sulge"
+  },
+  "glossary": {
+    "legendLabel": "Mida sildid ja värvid tähendavad",
+    "statusTitle": "Dokumendi olek",
+    "typeTitle": "Dokumendi tüüp",
+    "status": {
+      "draft": "Pooleliolev numbrita dokument. Muuda või kustuta vabalt; sinu klient seda veel ei näe.",
+      "pending_review": "Mustand, mille AI koostas hääl- või tekstisõnumist. Kontrolli andmeid enne väljastamist.",
+      "issued": "Väljastatud nummerdatud dokument, mis pole veel makstud. Seda parandatakse kreeditarvega; väikese paranduse, näiteks trükivea, saab teha kohapeal põhjusega, mis läheb ajalukku.",
+      "paid": "Täielikult makstud – märgitud käsitsi, seotud pangaga või makstud kaardiga.",
+      "cancelled": "Tühistatud. Number jääb kasutatuks; dokument jäetakse aruannetest ja käibemaksust välja.",
+      "overdue": "Väljastatud, maksmata ja maksetähtaeg möödas. Saad saata meeldetuletuse."
+    },
+    "type": {
+      "invoice": "Maksudokument tarnitud kaupade või teenuste eest.",
+      "proforma": "Ettemaksu taotlus. Ei ole maksudokument; pärast makset väljastad selle põhjal arve.",
+      "credit_note": "Parandav maksudokument, mis vähendab või tühistab algse arve summa.",
+      "quote": "Pakkumine sinu kliendile. Kui kokku lepitud, muuda see arveks või ettemaksuarveks."
+    },
+    "contactColor": "Kontakti värvisilt ({color}). Selle tähenduse otsustad kontakti üksikasjades – näiteks VIP või aeglane maksja.",
+    "contactColorPlain": "Kontakti värvisilt. Selle tähenduse otsustad kontakti üksikasjades."
+  },
+  "holidays": {
+    "newYear": "Uusaasta",
+    "slovakRepublic": "Slovaki Vabariigi loomise päev",
+    "epiphany": "Kolmekuningapäev",
+    "goodFriday": "Suur reede",
+    "easterMonday": "Teine lihavõttepüha",
+    "labourDay": "Töörahva püha",
+    "victoryDay": "Võidupüha Euroopas",
+    "cyrilMethodius": "Pühade Kirilli ja Metodiuse päev",
+    "janHus": "Jan Husi päev",
+    "snp": "Slovaki rahvusülestõusu aastapäev",
+    "constitution": "Põhiseaduse päev",
+    "ourLadyOfSorrows": "Valusa Jumalaema päev",
+    "statehood": "Tšehhi riikluse päev",
+    "independence": "Iseseisvuspäev",
+    "allSaints": "Pühakutepäev",
+    "freedomDemocracy": "Vabaduse ja demokraatia eest võitlemise päev",
+    "christmasEve": "Jõululaupäev",
+    "christmasDay": "Esimene jõulupüha",
+    "stStephen": "Teine jõulupüha"
+  },
+  "referrals": {
+    "title": "Kutsu ja teeni krediite",
+    "description": "Kutsu tuttavaid ettevõtteid või oma kliente. Iga ettevõtte eest, mis võtab tasulise paketi ja jääb, saad krediite oma tellimuse jaoks.",
+    "loadError": "Soovitusprogrammi ei õnnestunud laadida.",
+    "failed": "Ebaõnnestus",
+    "readOnly": "Krediite kasutada või programmi muuta saab ainult ettevõtte omanik või administraator.",
+    "credits": "{credits, plural, one {# krediit} other {# krediiti}}",
+    "welcomeToast": "Tere tulemast! Sinu kutse tõi sulle {credits} krediiti.",
+    "copyFailed": "Linki ei õnnestunud kopeerida. Vali see ja kopeeri käsitsi.",
+    "link": {
+      "title": "Sinu kutselink",
+      "body": "Uus ettevõte saab kohe pärast registreerumist {welcome} krediiti. Sina saad nii palju krediite, kui palju ta maksab CZK-des oma esimese paketimakse eest, kuni {reward}. Lisame need pärast teist kuumakset või 30 päeva pärast aastamakset. 1 krediit = 1 CZK.",
+      "copy": "Kopeeri",
+      "copied": "Kopeeritud",
+      "code": "Kood: {code}"
+    },
+    "nudge": {
+      "copied": "Kopeeritud",
+      "title": "Sinu esimene arve sai makstud. Soovita Billantat edasi",
+      "body": "Saada link kellelegi, kes ajab äri. Registreerumisel saab ta {welcome, plural, one {# krediidi} other {# krediiti}} ja sina saad kuni {reward, plural, one {# krediidi} other {# krediiti}}, kui ta hakkab paketi eest maksma. Üks krediit on 1 CZK tellimuse hinnast.",
+      "copy": "Kopeeri link",
+      "more": "Kuidas soovitamine töötab",
+      "dismiss": "Peida"
+    },
+    "stats": {
+      "balance": "Saldo",
+      "invited": "Kutsutud ettevõtted",
+      "paying": "Maksavad"
+    },
+    "invited": {
+      "title": "Kutsutud ettevõtted",
+      "empty": "Sinu lingiga pole veel keegi registreerunud.",
+      "company": "Ettevõte #{n}",
+      "paying": "Maksab · +{credits} kr.",
+      "waiting": "Ei maksa veel",
+      "heldUntil": "Makstud · +{credits} kr. kuupäeval {date}",
+      "heldMonthly": "Makstud · +{credits} kr. pärast teist makset",
+      "voided": "Makse tagastatud või tühistatud · preemiat pole"
+    },
+    "program": {
+      "title": "Programm",
+      "hint": "Partnerprogramm on raamatupidajatele ja raamatupidamisbüroodele, kelle kataloogikirje oleme heaks kiitnud. Krediidid on samad nagu sõprade soovitamise eest.",
+      "saved": "Programm muudetud.",
+      "friend": {
+        "title": "Soovita sõbrale",
+        "body": "Kutsutud ettevõte saab {welcome} krediiti, sina saad iga maksva ettevõtte eest kuni {reward}."
+      },
+      "accountant": {
+        "title": "Raamatupidajate partnerprogramm",
+        "body": "Sinu klient saab {welcome} krediiti, sina saad iga maksva kliendi eest kuni {reward}, sama palju kui sõprade soovitamise eest.",
+        "needsApproval": "Kui oleme sinu kirje jaotises Raamatupidaja profiil heaks kiitnud."
+      }
+    },
+    "redeem": {
+      "title": "Maksa pakett krediitidega",
+      "hint": "Aasta maksab aastapaketi hinna. Käimasolevat paketti pikendatakse.",
+      "button": "{months, plural, one {1 kuu} other {# kuud}} · {credits} kr.",
+      "done": "Pakett {plan} on makstud kuni {until}.",
+      "running": "Sinu pakett {plan} on krediitidega makstud kuni {until}."
+    },
+    "ledger": {
+      "title": "Krediitide ajalugu",
+      "empty": "Liikumisi veel pole.",
+      "reason": {
+        "referral_welcome": "Tervitusboonus kutse eest",
+        "referral_reward": "Preemia maksva ettevõtte eest",
+        "plan_purchase": "Pakett {plan} {months, plural, one {1 kuuks} other {# kuuks}}",
+        "adjustment": "Korrigeerimine"
+      }
+    },
+    "errors": {
+      "insufficient_credits": "Sul pole selle paketi jaoks piisavalt krediite.",
+      "other_plan_running": "Krediidid maksavad juba teise paketi eest. Pikendada saab ainult käimasolevat.",
+      "ico_required": "Partnerprogramm vajab ettevõtte koodi (Seaded → Ettevõte).",
+      "partner_not_approved": "Raamatupidajate partnerprogramm lülitub sisse, kui oleme sinu kirje jaotises Raamatupidaja profiil heaks kiitnud.",
+      "listing_required": "Täida ja saada kõigepealt oma kirje jaotises Raamatupidaja profiil."
+    },
+    "qr": {
+      "title": "QR-kood sinu lingiga",
+      "hint": "Prindi see või näita telefonis. Kes selle skannib, registreerub sinu lingi kaudu."
+    },
+    "profileLink": {
+      "body": "Oled raamatupidaja? Sinu kataloogikirje ja partnerprogrammi taotlus on jaotises Raamatupidaja profiil.",
+      "cta": "Ava raamatupidaja profiil"
+    },
+    "shareMore": "QR-kood ja veebisaidi märgid"
+  },
+  "twoFactor": {
+    "notice": {
+      "title": "Nõutav on kaheastmeline autentimine",
+      "body": "Kuna see annab juurdepääsu rahale ja andmetele, saab uusi ühendusi lisada ainult kaheastmelise autentimisega. Olemasolevad ühendused töötavad edasi.",
+      "cta": "Lülita 2FA sisse"
+    }
+  },
+  "companyLookup": {
+    "group": "Registrist",
+    "placeholder": "Ettevõtte nimi, FIE või ettevõtte kood",
+    "empty": "Midagi ei leitud. Proovi ettevõtte koodi või teist kirjapilti.",
+    "ico": "Kood",
+    "searchingSlovak": "Otsin ka Slovakkia registrist…"
+  },
+  "vatCheck": {
+    "checking": "KMKR numbri kontrollimine…",
+    "state": {
+      "payer": "Käibemaksukohustuslane kontrollitud",
+      "unreliable": "Ebausaldusväärne käibemaksukohustuslane",
+      "not_registered": "Pole käibemaksukohustuslane",
+      "valid": "Kehtiv VIES-is",
+      "invalid": "Ei kehti VIES-is"
+    },
+    "source": {
+      "ADIS": "Tšehhi käibemaksukohustuslaste registrist",
+      "VIES": "ELi VIES-süsteemist",
+      "none": "Tundmatu allikas"
+    }
   }
 }
