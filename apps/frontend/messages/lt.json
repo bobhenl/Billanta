@@ -4635,7 +4635,7 @@
     }
   },
   "legal": {
-    "updated": "Galioja nuo: 2026 m. gruodžio 7 d.",
+    "updated": "Galioja nuo: 2026 m. gruodžio 9 d.",
     "operator": "Billanta, Příkop 843/4, 602 00 Brno, Čekija, el. paštas hello@billanta.com",
     "toc": "Turinys",
     "related": "Susiję dokumentai",
@@ -4857,6 +4857,8 @@
             "Talpinimas ir duomenų bazė: OVHcloud (OVH Hosting Inc.), virtualus serveris duomenų centre Kanadoje. Kanadai taikomas Europos Komisijos sprendimas dėl tinkamumo, žr. 5 skirsnį.",
             "Resend: el. laiškų siuntimas (sąskaitos, priminimai, paskyros patvirtinimas).",
             "Stripe ir GoPay: prenumeratos mokėjimai. Kortelės duomenis tvarko tik šios mokėjimų sąsajos, Billanta jų niekada nemato.",
+            "Cloudflare (Cloudflare, Inc.): tinklas, per kurį veikia svetainė. Jis saugo svetainę nuo atakų, laiko viešus puslapius podėlyje ir tikrina formas dėl robotų (Turnstile). Per jį eina visas svetainės srautas, įskaitant IP adresus. Cloudflare yra sertifikuota pagal EU–US Data Privacy Framework.",
+            "Paddle (Paddle.com Market Ltd, Jungtinė Karalystė): perpardavėjas ir Merchant of Record užsakymams, apmokėtiems Paddle kasoje. Paddle gauna atsiskaitymo vardą, el. paštą, šalį ir mokėjimo duomenis ir tvarko juos kaip savarankiškas valdytojas pagal savo privatumo pranešimą. Jungtinei Karalystei taikomas Europos Komisijos sprendimas dėl tinkamumo.",
             "Anthropic: DI sąskaitų juodraščiai iš teksto ir vaizdų. OpenAI: balso žinučių pavertimas tekstu. Abu – tik kai naudotojas naudoja DI funkciją.",
             "Google: prisijungimas su Google ir atsarginės kopijos į paties naudotojo Google Drive, tik jei naudotojas juos įjungia.",
             "Telegram ir Meta (WhatsApp): tik jei naudotojas susieja paskyrą su pokalbių programėle.",

@@ -25,7 +25,14 @@ export const LOCALE_INFO = {
   es: { name: 'Español', intl: 'es-ES', indexed: true },
   it: { name: 'Italiano', intl: 'it-IT', indexed: true },
   nl: { name: 'Nederlands', intl: 'nl-NL', indexed: true },
-  pt: { name: 'Português', intl: 'pt-PT', indexed: true }
+  pt: { name: 'Português', intl: 'pt-PT', indexed: true },
+  sv: { name: 'Svenska', intl: 'sv-SE', indexed: false },
+  da: { name: 'Dansk', intl: 'da-DK', indexed: false },
+  fi: { name: 'Suomi', intl: 'fi-FI', indexed: false },
+  et: { name: 'Eesti', intl: 'et-EE', indexed: false },
+  lv: { name: 'Latviešu', intl: 'lv-LV', indexed: false },
+  lt: { name: 'Lietuvių', intl: 'lt-LT', indexed: false },
+  ja: { name: '日本語', intl: 'ja-JP', indexed: false }
 } as const satisfies Record<string, { name: string; intl: string; indexed: boolean }>;
 
 export type AppLocale = keyof typeof LOCALE_INFO;

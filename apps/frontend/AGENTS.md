@@ -34,7 +34,7 @@ adding it there.
 ## i18n
 
 - Locales `cs` (default), `sk`, `en`, plus `de`, `pl`, `uk`, `hu`, `ro`,
-  `fr`, `es`, `it`, `nl`, `pt`, always prefixed (`/cs/...`). The list, native
+  `fr`, `es`, `it`, `nl`, `pt`, `sv`, `da`, `fi`, `et`, `lv`, `lt`, `ja`, always prefixed (`/cs/...`). The list, native
   names, Intl tags and the `indexed` flag live in `i18n/locales.ts`;
   `next.config.mjs` and `public/sw.js` keep their own copy of the codes.
 - The newer locales are **off by default**. `NEXT_PUBLIC_EXTRA_LOCALES`

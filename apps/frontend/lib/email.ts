@@ -177,6 +177,48 @@ export const EMAIL_VERIFY: Record<AppLocale, AccountEmailText> = {
     intro: 'Obrigado pelo registo. Clique no botão abaixo para confirmar que este endereço de e-mail é seu. A ligação é válida durante 24 horas.',
     button: 'Confirmar e-mail',
     ignore: 'Se não criou uma conta, ignore este e-mail.'
+  },
+  sv: {
+    subject: 'Bekräfta din e-postadress',
+    intro: 'Tack för din registrering. Klicka på knappen nedan för att bekräfta att den här e-postadressen är din. Länken gäller i 24 timmar.',
+    button: 'Bekräfta e-post',
+    ignore: 'Om du inte har skapat något konto kan du ignorera det här e-postmeddelandet.'
+  },
+  da: {
+    subject: 'Bekræft din e-mail',
+    intro: 'Tak for din tilmelding. Klik på knappen nedenfor for at bekræfte, at denne e-mailadresse er din. Linket er gyldigt i 24 timer.',
+    button: 'Bekræft e-mail',
+    ignore: 'Hvis du ikke har oprettet en konto, kan du se bort fra denne e-mail.'
+  },
+  fi: {
+    subject: 'Vahvista sähköpostiosoitteesi',
+    intro: 'Kiitos rekisteröitymisestä. Vahvista alla olevalla painikkeella, että tämä sähköpostiosoite on sinun. Linkki on voimassa 24 tuntia.',
+    button: 'Vahvista sähköposti',
+    ignore: 'Jos et luonut tiliä, voit jättää tämän viestin huomiotta.'
+  },
+  et: {
+    subject: 'Kinnita oma e-posti aadress',
+    intro: 'Täname registreerumise eest. Klõpsa alloleval nupul, et kinnitada, et see e-posti aadress kuulub sulle. Link kehtib 24 tundi.',
+    button: 'Kinnita e-post',
+    ignore: 'Kui sa kontot ei loonud, jäta see kiri tähelepanuta.'
+  },
+  lv: {
+    subject: 'Apstipriniet savu e-pastu',
+    intro: 'Paldies par reģistrāciju. Noklikšķiniet uz pogas zemāk, lai apstiprinātu, ka šī e-pasta adrese pieder jums. Saite ir derīga 24 stundas.',
+    button: 'Apstiprināt e-pastu',
+    ignore: 'Ja neesat izveidojis kontu, ignorējiet šo e-pastu.'
+  },
+  lt: {
+    subject: 'Patvirtinkite savo el. paštą',
+    intro: 'Dėkojame, kad užsiregistravote. Paspauskite toliau esantį mygtuką ir patvirtinkite, kad šis el. pašto adresas priklauso jums. Nuoroda galioja 24 valandas.',
+    button: 'Patvirtinti el. paštą',
+    ignore: 'Jei paskyros nekūrėte, šį laišką ignoruokite.'
+  },
+  ja: {
+    subject: 'メールアドレスの確認',
+    intro: 'ご登録ありがとうございます。下のボタンをクリックして、このメールアドレスがご本人のものであることを確認してください。リンクの有効期限は24時間です。',
+    button: 'メールアドレスを確認',
+    ignore: 'アカウントを作成していない場合は、このメールを無視してください。'
   }
 };
 

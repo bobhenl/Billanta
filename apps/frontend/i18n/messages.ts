@@ -36,7 +36,7 @@ async function load(locale: AppLocale): Promise<Messages> {
 
 /**
  * The message catalog of `locale`. cs, sk and en are complete and load as
- * they are. A newer locale (de, pl, uk, hu, ro, fr, es, it, nl, pt) may be translated in part,
+ * they are. A newer locale (de, pl, uk, hu, ro, fr, es, it, nl, pt, sv, da, fi, et, lv, lt, ja) may be translated in part,
  * so its file is merged over en.json and any key it lacks shows in English
  * instead of as a missing-message error.
  */
