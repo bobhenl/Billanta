@@ -804,6 +804,1857 @@
       "caveat": "Nedre grænse: indtil dit år har brugt skattefradraget og minimumsforskuddene, beholder du op til {full}."
     }
   },
+  "featurePages": {
+    "indexTitle": "Funktioner til fakturering",
+    "indexHeading": "Alt, hvad fakturering kræver, for freelancere og små virksomheder",
+    "indexLead": "Hver funktion har sin egen side med, hvordan den virker, og svar på almindelige spørgsmål. ISDOC, de tjekkiske og slovakiske momsangivelser og eksporten til Pohoda og Money S3 er kun for tjekkiske og slovakiske virksomheder.",
+    "indexDescription": "Funktioner til fakturering: rykkere, matchning af bankbetalinger, gentagne fakturaer, QR-betalinger, AI-udkast og et API samt ISDOC, momsangivelser og eksport til Pohoda og Money S3 for tjekkiske og slovakiske virksomheder.",
+    "breadcrumb": "Funktioner",
+    "allFeatures": "Alle funktioner",
+    "pointsTitle": "Hvad den kan",
+    "stepsTitle": "Sådan virker det",
+    "faqTitle": "FAQ",
+    "relatedTitle": "Flere funktioner",
+    "linksTitle": "Relaterede funktioner, beregnere og guider",
+    "cta": "Opret en gratis konto",
+    "ctaNote": "Intet betalingskort.",
+    "more": "Læs mere",
+    "items": {
+      "qr": {
+        "name": "QR-betaling på fakturaer",
+        "title": "QR-betalingskoder på fakturaer (SPAYD)",
+        "description": "Hver faktura får en QR-betalingskode efter den tjekkiske SPAYD-standard. Din kunde scanner den i sin bankapp og betaler.",
+        "lead": "Din kunde skal ikke taste kontonummer, beløb eller variabelt symbol. De scanner QR-koden i bankens app, og betalingen er klar.",
+        "points": [
+          "QR-kode efter SPAYD-standarden, som alle tjekkiske banker understøtter",
+          "Konto, beløb, valuta, variabelt symbol og forfaldsdato kommer direkte fra fakturaen",
+          "Koden står på PDF'en og på linket til onlinefakturaen, som du sender",
+          "Ved en delvist betalt faktura beder koden kun om restbeløbet"
+        ],
+        "steps": [
+          "Tilføj din bankkonto (kontonummer eller IBAN) under indstillinger.",
+          "Udsted en faktura – QR-koden genereres automatisk.",
+          "Din kunde scanner og betaler, og du matcher betalingen med fakturaen."
+        ],
+        "faq": [
+          {
+            "q": "Virker QR-betalingen med alle banker?",
+            "a": "SPAYD-standarden (QR Platba) understøttes af mobilapps fra alle store tjekkiske banker og de fleste slovakiske."
+          },
+          {
+            "q": "Skal jeg slå det til?",
+            "a": "Nej. Så snart din bankkonto er udfyldt, viser fakturaerne koden automatisk."
+          }
+        ]
+      },
+      "isdoc": {
+        "name": "ISDOC-eksport",
+        "title": "Fakturaer i ISDOC-format",
+        "description": "Eksportér fakturaer som ISDOC, den tjekkiske standard for e-fakturering, som de fleste regnskabsprogrammer kan importere.",
+        "lead": "ISDOC er det tjekkiske format for elektroniske fakturaer. Din revisor importerer det uden at taste noget igen.",
+        "points": [
+          "Download af ISDOC 6.0.2 for enhver udstedt faktura",
+          "Indeholder leverandør, kunde, varelinjer, momssatser og betalingsoplysninger",
+          "Kan vedhæftes e-mailen med fakturaen",
+          "PDF-download er også muligt",
+          "UBL 2.1 e-fakturafil (Peppol BIS 3.0), fx til slovakiske kunder"
+        ],
+        "steps": [
+          "Udsted en faktura som normalt.",
+          "Vælg ISDOC-eksport i fakturaens detaljer.",
+          "Send filen til din revisor eller kunde til import."
+        ],
+        "faq": [
+          {
+            "q": "Hvem har brug for ISDOC?",
+            "a": "Mest revisorer og virksomheder, der importerer fakturaer automatisk. Nogle offentlige myndigheder og store virksomheder kræver e-fakturaer."
+          },
+          {
+            "q": "Erstatter ISDOC PDF'en?",
+            "a": "Nej, det supplerer den. Din kunde får stadig en læsbar PDF; ISDOC er til maskiner."
+          }
+        ],
+        "details": [
+          {
+            "title": "Sådan får du filen",
+            "text": [
+              "Udsted fakturaen, åbn den, og vælg ISDOC i menuen Mere. Filen dannes ud fra de aktuelle data i det udstedte dokument i ISDOC version 6.0.2. Kladder har ingen ISDOC-fil, fordi de endnu ikke er endelige.",
+              "Hvis din kunde eller deres revisor vil have ISDOC med hver faktura, så slå ISDOC-vedhæftningen til under Indstillinger → E-mails til kunder. Hver fakturamail har så både PDF'en og .isdoc-filen med."
+            ]
+          },
+          {
+            "title": "UBL og Peppol",
+            "text": [
+              "Ud over ISDOC kan du downloade en UBL 2.1-fil i Peppol BIS 3.0-format for fakturaer og kreditnotaer. Slovakiet planlægger at kræve strukturerede e-fakturaer fra 2027, og UBL er det format, der bruges der. Før download kan appen tjekke, om fakturaen har alt, hvad Peppol kræver. Filen er en download; appen sender den ikke via Peppol-netværket for dig."
+            ]
+          },
+          {
+            "title": "Hvem kan bruge det",
+            "text": [
+              "ISDOC er et tjekkisk format og tilbydes tjekkiske og slovakiske virksomheder; virksomheder fra andre lande får UBL. Downloads er med i alle planer. Appen importerer ikke ISDOC-filer, som du modtager. Vil du se indholdet af en, så åbn den i den gratis ISDOC-fremviser, som også tjekker den mod de påkrævede fakturaoplysninger."
+            ]
+          }
+        ]
+      },
+      "registry": {
+        "name": "Virksomhedsopslag i ARES og registre",
+        "title": "Udfyld kunder fra ARES ud fra virksomhedsnummer eller navn",
+        "description": "Skriv et virksomhedsnummer eller navn, så hentes kundens oplysninger fra ARES. Vi søger også i det slovakiske RPO, EU's VIES og udenlandske registre.",
+        "lead": "Skriv et par bogstaver af navnet eller virksomhedsnummeret. Adresse, momsnummer og juridisk navn kommer fra det officielle register, så der er ingen tastefejl på fakturaen.",
+        "points": [
+          "Tjekkiske virksomheder fra ARES via nummer eller navn",
+          "Slovakiske virksomheder fra RPO, enhver EU-virksomhed via momsnummer i VIES",
+          "Udenlandske registre: Frankrig, Norge, Finland, Danmark, Schweiz, Polen, Storbritannien og det globale LEI-indeks",
+          "Dine gemte kontakter vises med det samme, og resultater fra registrene kommer løbende"
+        ],
+        "steps": [
+          "Skriv virksomhedsnummeret eller navnet i kundefeltet.",
+          "Vælg virksomheden – oplysningerne udfyldes.",
+          "Kunden gemmes i dine kontakter til næste gang."
+        ],
+        "faq": [
+          {
+            "q": "Er opslaget gratis?",
+            "a": "Ja. Registrene er offentlige, og opslaget er en del af appen."
+          },
+          {
+            "q": "Kan jeg finde en enkeltmandsvirksomhed ud fra navnet?",
+            "a": "Ja. Skriv for- og efternavn – ARES matcher hele ord, så skriv mindst ét ord færdigt."
+          }
+        ]
+      },
+      "reminders": {
+        "name": "Automatiske rykkere",
+        "title": "Automatiske betalingsrykkere for forfaldne fakturaer",
+        "description": "Efter forfaldsdatoen sender vi din kunde en høflig rykker på e-mail. Du vælger intervallet og det maksimale antal rykkere.",
+        "lead": "Hold op med at holde styr på, hvem der ikke har betalt. Rykkere sendes automatisk, når en faktura er forfalden.",
+        "points": [
+          "Rykkere for forfaldne fakturaer sendes automatisk på e-mail",
+          "Indstilleligt interval mellem rykkere og et maksimalt antal",
+          "Hver rykker linker til fakturaen med QR-betaling",
+          "Rykkerne stopper, så snart fakturaen er betalt"
+        ],
+        "steps": [
+          "Rykkere er slået til som standard; indstil interval og maksimum under Indstillinger → Fakturaer.",
+          "En faktura efter forfaldsdatoen markeres som forfalden.",
+          "Din kunde får rykkere, indtil de betaler, eller grænsen er nået."
+        ],
+        "faq": [
+          {
+            "q": "Hvor ofte sendes rykkere?",
+            "a": "Som standard hver 7. dag, højst 3 gange. Du kan ændre begge dele under Indstillinger → Fakturaer."
+          },
+          {
+            "q": "Kan jeg sende en rykker manuelt?",
+            "a": "Ja, fra fakturaens detaljer når som helst, også før forfaldsdatoen og på Gratis-planen."
+          }
+        ],
+        "details": [
+          {
+            "title": "Hvornår en rykker sendes",
+            "text": [
+              "En gang om dagen leder appen efter udstedte fakturaer og proformafakturaer, der er forfaldne og stadig ikke fuldt betalt. Den første rykker sendes ved første kørsel efter forfaldsdatoen, de næste efter det interval, du har valgt. Som standard er intervallet 7 dage og maksimum 3 rykkere; du kan sætte intervallet fra 1 til 60 dage og maksimum fra 1 til 10. Tilbud og kreditnotaer får aldrig rykkere, og det gør kunder uden e-mailadresse heller ikke.",
+              "Hver rykker er på fakturaens sprog og angiver restbeløb, forfaldsdato, variabelt symbol og en QR-betalingskode med link til onlinefakturaen. Fra anden rykker er tonen skarpere. Du kan omskrive emne og tekst under Indstillinger → E-mails til kunder med variabler som {reminder_no} eller {remaining}."
+            ]
+          },
+          {
+            "title": "Planer og manuelle rykkere",
+            "text": [
+              "Automatiske rykkere er en del af Start-planen og højere. På alle planer, også Gratis, kan du sende en rykker manuelt fra fakturaens detaljer, selv før forfaldsdatoen. Appen giver dig besked om forfaldne fakturaer og om hver afsendt rykker.",
+              "Rykkere tilføjer ikke morarenter eller gebyrer og sendes kun på e-mail. Til et formelt brev kan du bruge de gratis skabeloner til rykker og betalingspåkrav."
+            ]
+          }
+        ]
+      },
+      "bankMatching": {
+        "name": "Matchning af bankbetalinger",
+        "title": "Automatisk matchning af betalinger med fakturaer",
+        "description": "Indgående betalinger matches med fakturaer ud fra variabelt symbol og beløb. Fio, PayPal og Stripe synkroniseres af sig selv; for alle andre banker uploader du et kontoudtog som CSV.",
+        "lead": "I stedet for at krydse betalte fakturaer af manuelt tildeler appen selv betalingerne og markerer fakturaen som betalt.",
+        "points": [
+          "Fio, PayPal og Stripe: betalinger hentes af sig selv",
+          "Alle andre banker: upload et kontoudtog som CSV",
+          "Matchning ud fra variabelt symbol, beløb og valuta",
+          "Delbetalinger registreres på fakturaen som delbetalinger",
+          "Ikke-matchede betalinger venter på manuel tildeling"
+        ],
+        "steps": [
+          "Under Bank forbinder du Fio, PayPal eller Stripe eller uploader et kontoudtog som CSV.",
+          "Appen henter betalingerne og matcher dem med fakturaer.",
+          "Gennemgå de resterende ikke-matchede betalinger, og tildel dem manuelt."
+        ],
+        "faq": [
+          {
+            "q": "Hvilke banker understøttes?",
+            "a": "Fio direkte via deres gratis API. Alle andre banker via et kontoudtog som CSV: vi genkender de almindelige tjekkiske og slovakiske bankeksporter, og dato, beløb og valuta er nok."
+          },
+          {
+            "q": "Kan Billanta foretage betalinger fra min konto?",
+            "a": "Nej. Fio-tokenet oprettes med tilladelsen “kun visning af konto”, som ikke kan sende noget. Vi gemmer det krypteret."
+          },
+          {
+            "q": "Hvad hvis kunden glemmer det variable symbol?",
+            "a": "Betalingen forbliver ikke-matchet, og du tildeler den manuelt til fakturaen."
+          }
+        ]
+      },
+      "recurring": {
+        "name": "Gentagne fakturaer",
+        "title": "Gentagne fakturaer",
+        "description": "Opret en gentagen faktura til faste ydelser. På hver dato laver den et udkast, som du tjekker, eller udsteder fakturaen og sender den selv til kunden på e-mail.",
+        "lead": "Husleje, faste aftaler, vedligeholdelse af hjemmesider – fakturaer, du sender på samme måde hver måned. Vælg, om hver enkelt venter på dig som udkast eller sendes af sig selv.",
+        "points": [
+          "Ugentligt, månedligt, kvartalsvis, årligt eller med nogle måneders mellemrum",
+          "To tilstande: et udkast til gennemsyn eller automatisk udstedelse og afsendelse",
+          "Hver udstedt faktura får det næste nummer i din serie og dateres den dag, den kører",
+          "Slutter på en dato, efter et bestemt antal fakturaer, eller når du stopper den",
+          "Sæt på pause, genoptag eller slet når som helst; historikken viser hver faktura, den har oprettet"
+        ],
+        "steps": [
+          "Opret en plan fra bunden, eller åbn en faktura, og vælg “Gør gentagen”.",
+          "Vælg interval, startdato og tilstand.",
+          "På hver dato opretter appen fakturaen. I udkasttilstand tjekker du den og sender den selv; i automatisk tilstand udstedes den og sendes til kunden på e-mail."
+        ],
+        "faq": [
+          {
+            "q": "Kan jeg ændre beløbet på en gentagen faktura?",
+            "a": "Ja, redigér planen når som helst. Ændringen gælder de fakturaer, den opretter fremover; dem, der allerede er oprettet, forbliver uændrede."
+          },
+          {
+            "q": "Får hver faktura et nyt nummer?",
+            "a": "Ja, hver udstedt faktura får det næste nummer i din serie. Et udkast får sit nummer, når du udsteder det."
+          },
+          {
+            "q": "Hvad hvis en automatisk faktura ikke kan sendes?",
+            "a": "Hvis kunden ikke har en e-mailadresse, dit abonnement ikke er aktivt, den person, der slog automatisk afsendelse til, ikke længere kan udstede fakturaer, eller fakturaen indeholder krypterede data, forbliver den et udkast, og du får en notifikation."
+          },
+          {
+            "q": "Hvad sker der den 31. og efter en pause?",
+            "a": "En plan sat til den 31. kører den sidste dag i kortere måneder. Efter en pause fortsætter den fra næste dato; oversprungne datoer faktureres ikke bagefter."
+          }
+        ]
+      },
+      "voice": {
+        "name": "Faktura med stemmen",
+        "title": "Opret fakturaer med stemmen via Telegram",
+        "description": "Diktér en faktura ind i din telefon. AI gør talebeskeden til et fakturaudkast, som du bare skal gennemse.",
+        "lead": "På farten og skal fakturere nogen? Send en talebesked, så venter udkastet i appen.",
+        "points": [
+          "Talebeskeder via en forbundet Telegram-konto",
+          "AI finder kundens navn, varer, antal og priser",
+          "Der oprettes et udkast – intet udstedes eller sendes uden din gennemgang",
+          "Lavet til tjekkisk og slovakisk tale"
+        ],
+        "steps": [
+          "En ejer eller administrator forbinder Telegram under Indstillinger → Telegram og WhatsApp.",
+          "Send botten en talebesked: hvem du fakturerer, og for hvad.",
+          "Åbn udkastet under Fakturaer, tjek kunden og varelinjerne, og udsted det."
+        ],
+        "faq": [
+          {
+            "q": "Bliver en faktura sendt uden min gennemgang?",
+            "a": "Nej. En talebesked opretter altid kun et udkast, som du bekræfter."
+          },
+          {
+            "q": "Skal jeg tale formelt?",
+            "a": "Nej, almindelig hverdagstale er fint."
+          },
+          {
+            "q": "Bruger en talebesked mine AI-kreditter?",
+            "a": "Nej. Talebeskeder sendt via Telegram tæller ikke med i din plans månedlige AI-kreditter."
+          }
+        ],
+        "details": [
+          {
+            "title": "Hvad der sker med din talebesked",
+            "text": [
+              "Botten henter optagelsen, omdanner den til tekst og finder det, en faktura skal bruge: kundens navn, deres virksomhedsnummer, hvis du siger det, varerne med antal og enhedspris, momssatsen, hvis du nævner den, valutaen og eventuelle bemærkninger. Når du siger et virksomhedsnummer, tjekker appen det i ARES-registret.",
+              "Resultatet er et udkast i din fakturaliste, markeret til gennemsyn og endnu uden nummer. Hvis virksomhedsnummeret ikke findes i registret, markeres udkastet, så du kigger nærmere på det. Vælg kunden fra dine kontakter, tilføj forfaldsdatoen, tjek beløbene, og udsted fakturaen med ét klik."
+            ]
+          },
+          {
+            "title": "Forbindelse og grænser",
+            "text": [
+              "Kun ejeren eller en administrator af virksomheden kan forbinde Telegram. Appen viser en engangskode, der gælder i 30 minutter; knappen åbner botten med koden udfyldt. Forbind fra en privat chat. Én Telegram-konto hører til én virksomhed, men flere kolleger kan hver forbinde deres egen konto til den samme virksomhed.",
+              "En talebesked kan være op til 10 minutter lang, og én person kan sende op til 20 beskeder i timen. Længere beskeder springes over."
+            ]
+          },
+          {
+            "title": "Hvad den ikke gør",
+            "text": [
+              "Talekanalen udsteder, nummererer eller sender aldrig en faktura. Udstedelse er altid et klik fra en person i appen. WhatsApp er endnu ikke forbundet; i dag virker kun Telegram. Botten svarer på tjekkisk. Vil du hellere skrive eller indsætte ordreteksten, så brug AI-udfyldning af faktura i fakturaformularen i stedet."
+            ]
+          }
+        ]
+      },
+      "expenses": {
+        "name": "Registrering af udgifter",
+        "title": "Registrering af udgifter og omkostninger",
+        "description": "Registrer modtagne fakturaer og udgifter ét sted, og se din indtægt, dine omkostninger og dit anslåede nettooverskud.",
+        "lead": "Udgifter hører til ved siden af fakturaerne. Registrer dem i samme app, og se det reelle resultat af din virksomhed.",
+        "points": [
+          "Modtagne fakturaer og udgifter inklusive moms",
+          "Aflæs et foto eller en PDF af en kvittering, og udfyld formularen",
+          "Op til 10 vedhæftede filer pr. udgift",
+          "Kategorier og filtre",
+          "Indtægter mod udgifter på overblikket"
+        ],
+        "steps": [
+          "Tilføj en udgift, eller slip et foto eller en PDF af kvitteringen.",
+          "Tjek den udfyldte leverandør, beløb, moms og dato, og gem.",
+          "Den tæller med i dine oversigter, dit skatteoverslag og dine eksporter."
+        ],
+        "faq": [
+          {
+            "q": "Kommer udgifter med i momsangivelsen?",
+            "a": "Ja, udgifter med moms indgår i filerne til den tjekkiske og slovakiske momsangivelse og kontrolerklæring."
+          },
+          {
+            "q": "Kan jeg eksportere udgifter?",
+            "a": "Ja, som CSV og også i Pohoda- og Money S3-filerne til din revisor."
+          }
+        ],
+        "details": [
+          {
+            "title": "Aflæsning af kvitteringer",
+            "text": [
+              "Slip et foto eller en PDF i formularen til ny udgift. Appen leder først efter en QR-kode på dokumentet. Hvis QR-koden indeholder fakturaoplysningerne, udfyldes formularen derfra uden AI. Ellers læser AI filen (JPEG, PNG, WebP, GIF eller PDF op til 10 MB) og udfylder leverandør, virksomhedsnummer, momsnummer, dokumentnummer, variabelt symbol, datoer, total, momssats, valuta og kategori. Intet gemmes, før du har tjekket det og klikket på gem.",
+              "Én AI-aflæsning bruger én AI-kredit. Gratis har 5 kreditter om måneden, Start 30, Plus 150 og Business 500; en mislykket aflæsning giver kreditten tilbage. Med din egen AI-nøgle bruger aflæsningerne ingen kreditter."
+            ]
+          },
+          {
+            "title": "Hvad en udgift indeholder",
+            "text": [
+              "Leverandør, beskrivelse, beløb med én momssats, valuta, dato, kategori, dokumentnummer, variabelt symbol, forfaldsdato og om den er betalt. Der er ti kategorier, fx materialer, tjenester, software, rejser, brændstof eller husleje. Du kan vedhæfte op til 10 filer på hver 5 MB: PDF, billeder, CSV, TXT eller XML. For tjekkiske virksomheder kan en udgift have indenlandsk omvendt betalingspligt.",
+              "En udgående bankbetaling, der ikke er matchet med noget, kan blive til en udgift med ét klik; appen forbinder betalingen og markerer udgiften som betalt."
+            ]
+          },
+          {
+            "title": "Hvor udgifterne havner",
+            "text": [
+              "Udgifter vises i oversigterne på overblikket og i skatteoverslaget, i udgifts-CSV'en, i Pohoda- og Money S3-filerne som modtagne fakturaer og i de tjekkiske og slovakiske momsfiler. Registrering af udgifter er med i alle planer. Én momssats pr. udgift; en kvittering med to satser kræver to udgifter. Modtagne ISDOC-filer importeres ikke."
+            ]
+          }
+        ]
+      },
+      "vat": {
+        "name": "Tjekkiske momsangivelser til EPO",
+        "title": "Tjekkisk momsangivelse, kontrolerklæring og EU-salgsliste som XML til EPO",
+        "description": "Ud fra dine fakturaer og udgifter udarbejder vi XML-filerne til den tjekkiske momsangivelse, kontrolerklæring og EU-salgsliste, klar til at uploade til skatteportalen EPO.",
+        "lead": "Tjekkiske momsregistrerede virksomheder taster ikke tal ind i skemaer igen. Download XML-filen, og upload den til skatteportalen.",
+        "points": [
+          "Momsangivelse (DPHDP3) som XML",
+          "Kontrolerklæring (DPHKH1) med hvert dokument",
+          "EU-salgsliste (DPHSHV) for leverancer i EU",
+          "Hver fil tjekkes mod skattemyndighedens aktuelle XML-skema"
+        ],
+        "steps": [
+          "Udsted fakturaer, og registrer udgifter i løbet af perioden.",
+          "Vælg perioden under Eksporter, og download XML-filen.",
+          "Upload den til EPO, tjek den, og indsend."
+        ],
+        "faq": [
+          {
+            "q": "Indsender appen angivelsen for mig?",
+            "a": "Nej. Vi udarbejder filen; du uploader og indsender den selv og er fortsat ansvarlig for angivelsen."
+          },
+          {
+            "q": "Er dette også for ikke-momsregistrerede?",
+            "a": "Ikke-momsregistrerede har ikke brug for disse filer; de kan bruge den årlige oversigt over indtægter og udgifter."
+          }
+        ],
+        "details": [
+          {
+            "title": "Sådan udarbejder du filerne",
+            "text": [
+              "Åbn Indstillinger → Eksport til revisor, vælg månedlig eller kvartalsvis angivelse og perioden, og download den fil, du har brug for. Dataene kommer fra de fakturaer, du har udstedt, og de udgifter, du har registreret. I kontrolerklæringen opføres dokumenter over 10.000 CZK enkeltvis, og mindre dokumenter lægges sammen. EU-salgslisten oprettes kun, når der er noget at indberette.",
+              "Hver fil tjekkes mod det skema, skattemyndigheden aktuelt offentliggør. Hvis noget ikke passer, fortæller appen dig hvad, og den advarer også om manglende koder for omvendt betalingspligt eller momsnumre. Upload filen til EPO-portalen, tjek den der, og indsend den. Appen viser en kort vejledning til EPO."
+            ]
+          },
+          {
+            "title": "Slovakiet og identificerede personer",
+            "text": [
+              "Slovakiske virksomheder får den slovakiske momsangivelse, kontrolerklæring og EU-salgsliste som XML til eDane-portalen. For en identificeret person udarbejder appen den månedlige momsangivelse og udelader kontrolerklæringen, som identificerede personer ikke indsender."
+            ]
+          },
+          {
+            "title": "Plan og frister",
+            "text": [
+              "Momsfilerne er en del af Plus-planen og højere. På Gratis og Start kan du downloade én angivelse for at prøve og købe flere for 49 CZK stykket. Tjekkiske og slovakiske momsregistrerede og identificerede personer får en påmindelse på e-mail og i appen et par dage før fristen og på selve dagen.",
+              "Appen indsender intet til EPO, eDane eller en datová schránka. Du uploader og indsender selv filen og er fortsat ansvarlig for angivelsen."
+            ]
+          }
+        ]
+      },
+      "accounting": {
+        "name": "Eksport til din revisor",
+        "title": "Eksportér fakturaer til Pohoda, Money S3 og CSV til din revisor",
+        "description": "Eksportér fakturaer som Pohoda- eller Money S3-XML, CSV til Excel og en årlig oversigt over indtægter og udgifter.",
+        "lead": "Din revisor taster intet igen. Send en fil, som deres program kan importere.",
+        "points": [
+          "Pohoda- og Money S3-XML med udstedte fakturaer og udgifter",
+          "Faktura- og udgifts-CSV til Excel eller andre værktøjer",
+          "Filtrér efter udstedelsesdato eller leveringsdato, valuta og dokumenttype",
+          "Revisorrolle med egne pladser på alle planer"
+        ],
+        "steps": [
+          "Åbn Indstillinger → Eksport til revisor, og vælg en måned eller et datointerval.",
+          "Vælg et format – Pohoda XML, Money S3 XML eller CSV.",
+          "Send filen til din revisor, eller inviter dem til selv at eksportere den."
+        ],
+        "faq": [
+          {
+            "q": "Understøtter I andre regnskabsprogrammer end Pohoda?",
+            "a": "Money S3 får også sin egen XML. De fleste andre programmer importerer CSV, og hver faktura kan også downloades som ISDOC."
+          },
+          {
+            "q": "Hvordan omregnes udenlandske valutaer?",
+            "a": "Rapporter for tjekkiske virksomheder omregner fakturaer i udenlandsk valuta til den tjekkiske nationalbanks kurs."
+          }
+        ],
+        "details": [
+          {
+            "title": "Hvad hver fil indeholder",
+            "text": [
+              "Faktura-CSV'en viser udstedte dokumenter for perioden; du kan datere dem efter udstedelsesdato eller leveringsdato og filtrere efter valuta, sprog, kunde, dokumenttype og status. Udgifts-CSV'en har dato, leverandør, virksomhedsnummer, dokumentnummer, variabelt symbol, beskrivelse, kategori, beløb, momssats, valuta, forfaldsdato og betaling.",
+              "Pohoda- og Money S3-filerne er XML i det format, hvert program importerer. De indeholder udstedte dokumenter og også dine udgifter som modtagne fakturaer, så din revisor indlæser hele perioden på én gang."
+            ]
+          },
+          {
+            "title": "Planer og lande",
+            "text": [
+              "CSV-filerne er gratis på alle planer. Pohoda og Money S3 er en del af Start-planen og højere; på Gratis får du én sådan eksport om måneden og kan købe en mere for 19 CZK. Pohoda og Money S3 er for tjekkiske og slovakiske virksomheder; CSV virker overalt.",
+              "I stedet for at sende filer kan du invitere din revisor til teamet. Alle planer har plads til 2 revisorer ud over de brugere, planen indeholder, og revisoren kan selv køre eksporterne."
+            ]
+          },
+          {
+            "title": "Hvad den ikke gør",
+            "text": [
+              "Appen sender ikke data ind i Pohoda eller Money; din revisor importerer filen. ISDOC downloades pr. faktura, ikke for en hel periode. En fuld kopi af dine data findes under Indstillinger → Backup."
+            ]
+          }
+        ]
+      },
+      "partialPayments": {
+        "name": "Delbetalinger",
+        "title": "Delbetalinger og rater",
+        "description": "Registrer delbetalinger på en faktura, og se altid, hvor meget der er betalt, og hvor meget der mangler.",
+        "lead": "Ikke alle fakturaer betales på én gang. Hold styr på rater, og hold øje med saldoen.",
+        "points": [
+          "Flere betalinger pr. faktura, som beløb eller procent",
+          "Restbeløb på PDF'en, i lister og på onlinelinket",
+          "QR-betalingen beder kun om restbeløbet",
+          "Fakturaen markeres som betalt, når hele beløbet er kommet ind"
+        ],
+        "steps": [
+          "Åbn fakturaen, vælg Markér som betalt, og indtast den del, der er kommet ind.",
+          "Appen lægger den til det, der er betalt før, og viser restbeløbet.",
+          "Når hele beløbet er kommet ind, markeres fakturaen som betalt."
+        ],
+        "faq": [
+          {
+            "q": "Matches delbetalinger også fra kontoudtog?",
+            "a": "Den automatiske matchning parrer kun en betaling, der svarer til restbeløbet. En mindre betaling venter på banksiden, og når du matcher den manuelt, registreres den som en delbetaling."
+          },
+          {
+            "q": "Fortsætter rykkerne efter en delbetaling?",
+            "a": "Ja, fakturaen forbliver ubetalt, indtil hele beløbet er kommet ind, og rykkeren beder om restbeløbet."
+          }
+        ],
+        "details": [
+          {
+            "title": "Sådan registreres en delbetaling",
+            "text": [
+              "I fakturaens detaljer vælger du Markér som betalt og derefter Delbetaling og indtaster beløbet eller en procentdel af totalen, hvis det er nemmere. Appen lægger hver betaling til summen, der er betalt indtil nu. En delvist betalt faktura forbliver ubetalt; i fakturalisten kan du filtrere fakturaer, der er ubetalte, delvist betalte eller fuldt betalte. Når summen når totalen, skifter fakturaen selv til betalt.",
+              "Fra banken parrer den automatiske matchning kun en betaling, når den svarer til restbeløbet. En mindre betaling venter på dig på banksiden; når du matcher den manuelt med fakturaen, registreres den som en delbetaling."
+            ]
+          },
+          {
+            "title": "Hvor restbeløbet vises",
+            "text": [
+              "PDF'en viser, hvor meget der mangler at blive betalt, og QR-betalingskoden beder kun om det beløb. Rykkere angiver restbeløbet, kundeportalen viser saldoen, og kortbetaling på onlinefakturaen tilbydes kun for resten. I e-mailtekster kan du bruge variablerne {paid} og {remaining}."
+            ]
+          },
+          {
+            "title": "Begrænsninger",
+            "text": [
+              "Appen gemmer det samlede betalte beløb, ikke en liste over enkelte betalinger med datoer; hver delbetaling skrives i revisionsloggen. Hvis en kunde betaler mere end totalen, markeres fakturaen som betalt, og det ekstra registreres ikke noget sted, så tilbagebetaling eller kreditering er op til dig. Delbetalinger virker på alle planer."
+            ]
+          }
+        ]
+      },
+      "integrations": {
+        "name": "API, webhooks og kalender",
+        "title": "API, Discord- og Slack-webhooks, RSS og iCal",
+        "description": "Forbind faktureringen med dine andre værktøjer: et REST API med nøgler, webhooks til Discord, Slack og dine egne systemer, et RSS-feed med fakturaer og forfaldsdatoer i din kalender.",
+        "lead": "Send beskeder til dit teams chat og forfaldsdatoer til din kalender.",
+        "points": [
+          "REST API med dine egne nøgler: kun læsning, læsning og skrivning eller udstedelse af ordrer",
+          "Webhooks for 13 hændelser, fx betalt, set eller forfalden – Discord, Slack eller signeret JSON",
+          "MCP-server til AI-assistenter som Claude eller Cursor",
+          "iCal-kalender med forfaldsdatoer til Google, Apple og Outlook",
+          "RSS-feed med udstedte fakturaer"
+        ],
+        "steps": [
+          "Webhooks, RSS og kalenderen findes under Indstillinger → Integrationer.",
+          "Opret en API-nøgle under Indstillinger → API-nøgler.",
+          "For en webhook vælger du de hændelser, du vil høre om."
+        ],
+        "faq": [
+          {
+            "q": "Hvordan tjekker jeg, at en webhook kom fra jer?",
+            "a": "JSON-webhooks har en HMAC-header X-Billanta-Signature, der er signeret med den hemmelighed, der vises under indstillinger."
+          },
+          {
+            "q": "Er kalenderen offentlig?",
+            "a": "Linket indeholder et hemmeligt token, som kun kendes af dem, du deler det med, og du kan udskifte det når som helst."
+          }
+        ],
+        "details": [
+          {
+            "title": "API-nøgler, og hvad de kan",
+            "text": [
+              "En ejer eller administrator opretter en nøgle under Indstillinger → API-nøgler og vælger dens adgang: kun læsning, læsning og skrivning eller læsning, skrivning og udstedelse af fakturaer for ordrer. Den fulde nøgle vises kun én gang; appen gemmer kun dens fingeraftryk, og du kan tilbagekalde den når som helst. Send den i Authorization-headeren som et Bearer-token.",
+              "Med en nøgle kan du læse og oprette fakturaer og kladder, markere dem som betalt, bruge fakturaskabeloner og registrere projekter og tid. En nøgle kan ikke udstede eller sende fakturaer eller downloade PDF'er; den eneste undtagelse er udstedelse af fakturaer for webshopordrer, som kræver sin egen tilladelse og holder sig inden for daglige grænser, du sætter. En ordre, der ikke består et tjek, gemmes som et udkast, som du gennemgår."
+            ]
+          },
+          {
+            "title": "Webhooks, kalender og RSS",
+            "text": [
+              "Under Indstillinger → Integrationer kan du tilføje op til 10 webhooks. Appen genkender Discord- og Slack-adresser og formaterer beskeden til dem; andre adresser får JSON signeret med headeren X-Billanta-Signature. Vælg hændelserne, fx faktura betalt, set, forfalden, rykker sendt, bankimport eller en momsfrist, og send en testbesked. Levering forsøges én gang uden genforsøg.",
+              "Kalender- og RSS-adresserne indeholder dit eget hemmelige token. Kalenderen indeholder forfaldsdatoer for ubetalte fakturaer og regninger og, for tjekkiske og slovakiske virksomheder, skattefrister for det kommende år."
+            ]
+          },
+          {
+            "title": "AI-assistenter og grænser",
+            "text": [
+              "MCP-serveren lader en AI-assistent læse dine fakturaer, kontakter, udgifter og bankbetalinger og oprette kontakter, udgifter og fakturaudkast. Den udsteder, sender eller sletter aldrig noget. Trinene til opsætning findes under Indstillinger → API-nøgler.",
+              "API-nøgler og webhooks er en del af Start-planen og højere. API-kald pr. måned: Start 1.000, Plus 10.000, Business 50.000; yderligere 10.000 koster 49 CZK og udløber ikke. Kalenderen og RSS virker på alle planer."
+            ]
+          }
+        ]
+      },
+      "migration": {
+        "name": "Skift fra et andet system",
+        "title": "Skift fra BitFaktura, Fakturoid, iDoklad eller Excel",
+        "description": "Tag kontakter og hele din fakturahistorik med fra et andet faktureringssystem eller fra Excel. Forhåndsvisning før du gemmer, ingen e-mails sendes, og nummereringen fortsætter.",
+        "lead": "At starte forfra betyder ikke, at du mister din historik. En CSV-eksport fra det gamle system er alt, hvad du behøver.",
+        "points": [
+          "Importér kontakter og udstedte fakturaer fra CSV",
+          "Fra BitFaktura og Fakturoid direkte via API: fakturaer, adressebog og originale PDF-filer",
+          "Kolonner fra Fakturoid, iDoklad, faktorio, Invoice Ninja eller dit eget regneark genkendes automatisk",
+          "Forhåndsvisning med antal fakturaer, periode og totaler, før du gemmer",
+          "Fakturaer med flere linjer, proformafakturaer og kreditnotaer",
+          "Intet sendes, og importerede fakturaer får ingen rykkere",
+          "Nummereringen fortsætter efter det sidst importerede nummer"
+        ],
+        "steps": [
+          "Eksportér kontakter og fakturaer fra det gamle system til CSV.",
+          "Upload filerne under Indstillinger → Skift fra et andet system.",
+          "Tjek forhåndsvisningen, og bekræft importen."
+        ],
+        "faq": [
+          {
+            "q": "Hvad hvis jeg kører importen to gange?",
+            "a": "Fakturaer, hvis nummer du allerede har, springes over, så du trygt kan gentage importen, fx med en opdateret fil."
+          },
+          {
+            "q": "Opdager mine kunder importen?",
+            "a": "Nej. Importerede fakturaer gemmes som allerede udstedte; der sendes ingen e-mails eller rykkere."
+          },
+          {
+            "q": "Skal jeg uploade kontakter først?",
+            "a": "Nej. Fakturaimporten opretter de kunder, du ikke har endnu. En separat import af kontakter er nyttig for kunder, du endnu ikke har faktureret."
+          }
+        ]
+      },
+      "quotes": {
+        "name": "Tilbud og proformafakturaer",
+        "title": "Tilbud og proformafakturaer",
+        "description": "Send et tilbud, lad kunden acceptere det online, og gør det til en proformafaktura eller en endelig faktura med ét klik. Separate nummerserier for hver dokumenttype.",
+        "lead": "Fra tilbud over forudbetaling til endelig faktura uden at taste noget igen.",
+        "points": [
+          "Tilbud, proformafakturaer, fakturaer og kreditnotaer",
+          "Kunden accepterer eller afviser et tilbud online med en bemærkning",
+          "Gør et tilbud til en proformafaktura eller faktura med ét klik",
+          "Fakturaen efter en betalt proformafaktura udstedes som udlignet af forudbetalingen",
+          "Separate nummerserier: ZF for proformafakturaer, OD for kreditnotaer, NA for tilbud"
+        ],
+        "steps": [
+          "Opret et tilbud, og send kunden et link.",
+          "Kunden accepterer det, og du får besked.",
+          "Udsted en proformafaktura eller faktura fra tilbuddet med ét klik."
+        ],
+        "faq": [
+          {
+            "q": "Er en proformafaktura et skattedokument?",
+            "a": "Nej. Skattedokumentet er den faktura, der udstedes, efter at forudbetalingen er betalt, og som appen udarbejder ud fra den betalte proformafaktura."
+          },
+          {
+            "q": "Skal kunden have en konto for at acceptere et tilbud?",
+            "a": "Nej. Linket, du sender på e-mail, er nok."
+          }
+        ]
+      },
+      "currencies": {
+        "name": "Fakturaer i udenlandsk valuta",
+        "title": "Fakturaer i euro og andre valutaer med officielle valutakurser",
+        "description": "Fakturér i EUR, USD og andre valutaer. Valutakursen for leveringsdatoen udfyldes af sig selv, og momsen omregnes til din hjemmevaluta: til den tjekkiske nationalbanks kurs for tjekkiske virksomheder og til Den Europæiske Centralbanks kurs for de øvrige.",
+        "lead": "Udenlandske kunder betaler i deres valuta, og din moms er korrekt i din hjemmevaluta.",
+        "points": [
+          "Fakturaer i euro, dollar og andre valutaer",
+          "Kursen for den momspligtige leveringsdato udfyldes ved udstedelse: ČNB for tjekkiske virksomheder, ECB for de øvrige",
+          "Kursen kan justeres manuelt",
+          "Beløb omregnet til din hjemmevaluta til momsangivelser og rapporter",
+          "Fakturaen viser bankkontoen i fakturaens valuta",
+          "Omvendt betalingspligt for udenlandske momsregistrerede"
+        ],
+        "steps": [
+          "Vælg valutaen på fakturaen.",
+          "Valutakursen udfyldes, når du udsteder den.",
+          "Momseksporter og rapporter omregner beløbene til din hjemmevaluta."
+        ],
+        "faq": [
+          {
+            "q": "Hvilken kurs bruges?",
+            "a": "For en tjekkisk virksomhed ČNB-kursen for den momspligtige leveringsdato; hvis den ikke kan hentes i øjeblikket, udfyldes den under momseksporten. For slovakiske virksomheder og virksomheder fra andre lande Den Europæiske Centralbanks referencekurs. Du kan altid ændre kursen manuelt."
+          },
+          {
+            "q": "Kan jeg have en eurokonto?",
+            "a": "Ja. Tilføj flere bankkonti i virksomhedens indstillinger; kontoen i fakturaens valuta vælges automatisk."
+          }
+        ]
+      },
+      "team": {
+        "name": "Team og roller",
+        "title": "Fakturering for teams og revisorer",
+        "description": "Inviter kolleger og din revisor. Rollerne ejer, administrator, revisor og læser, rettigheder pr. område og flere virksomheder under ét login.",
+        "lead": "Alle ser og ændrer kun det, de skal.",
+        "points": [
+          "E-mailinvitationer til kolleger og eksterne revisorer",
+          "Rollerne ejer, administrator, revisor og læser",
+          "Læse- eller skriveadgang pr. område: fakturaer, kontakter, udgifter, bank, rapporter, projekter og gentagne fakturaer",
+          "Flere virksomheder under ét login",
+          "Virksomhedsindstillinger og API-nøgler for ejere og administratorer, medmindre de giver andre adgang"
+        ],
+        "steps": [
+          "Send en invitation under Indstillinger → Team.",
+          "Din kollega accepterer den og logger ind.",
+          "Justér deres rettigheder efter behov."
+        ],
+        "faq": [
+          {
+            "q": "Kan revisoren nøjes med at læse?",
+            "a": "Ja. Giv dem rollen læser, eller sæt enkelte områder til kun læsning. Bemærk, at revisorrollen som standard kan redigere."
+          },
+          {
+            "q": "Betaler jeg pr. bruger?",
+            "a": "Hver plan indeholder et antal personer: Gratis og Start 1, Plus 3, Business 10 plus op til 2 revisorer på alle planer. Ekstra brugere kan købes på Plus og Business."
+          }
+        ],
+        "details": [
+          {
+            "title": "De fire roller",
+            "text": [
+              "Ejeren kan alt og kan ikke fjernes. En administrator kan også alt, herunder invitere folk og ændre virksomhedsindstillinger. En revisor kan som standard redigere fakturaer, kontakter, udgifter, bankbetalinger og eksporter og kun læse indstillingerne. En læser ser alt og ændrer intet.",
+              "For hver person kan du gå videre: sætte hvert område til ingen, læse eller skrive, tillade eller blokere enkelte handlinger som udstedelse, afsendelse, annullering eller godkendelse af udgifter og begrænse, hvilke poster de ser – hele virksomheden, alt men kun redigere deres egne, eller kun deres egne. Færdige skabeloner som Fakturerer, Udgiftsassistent eller Skatterådgiver udfylder det for dig."
+            ]
+          },
+          {
+            "title": "Hvor mange personer du kan tilføje",
+            "text": [
+              "Antallet af personer afhænger af planen, inklusive ejeren: Gratis 1, Start 1, Plus 3, Business 10. På alle planer kan du derudover tilføje op til 2 revisorer. På Plus og Business kan du købe ekstra brugere. Efter en nedgradering fjernes ingen; appen afviser bare nye invitationer."
+            ]
+          },
+          {
+            "title": "Invitationer og sikkerhed",
+            "text": [
+              "En invitation gælder i 7 dage. Din kollega ser, hvilken virksomhed og rolle den gælder, og skal logge ind med den samme e-mailadresse, som den blev sendt til. At give nogen bredere adgang kræver en ny bekræftelse med adgangskode, kode fra godkendelsesapp eller adgangsnøgle. Invitationer og rolleændringer skrives i revisionsloggen."
+            ]
+          }
+        ]
+      },
+      "bankSync": {
+        "name": "Bank- og PayPal-synkronisering",
+        "title": "Automatisk download af betalinger fra din bank og PayPal",
+        "description": "Forbind Fio, PayPal eller Stripe, så hentes indgående betalinger og matches med fakturaer af sig selv. Ingen eksport eller upload af kontoudtog.",
+        "lead": "Fio tilbyder sine kunder et gratis API. Opret et token med kun læseadgang, og indsæt det i Billanta.",
+        "points": [
+          "Indgående betalinger hentes hver time eller med det samme med Synkronisér nu",
+          "Token med kun visning, gemt krypteret og aldrig vist igen",
+          "Matchede fakturaer markeres som betalt, og du får en notifikation",
+          "Hver betaling hentes kun én gang, også når perioder overlapper",
+          "Sæt kontoen på pause, eller afbryd forbindelsen når som helst",
+          "PayPal via Transaction Search API, inklusive det gebyr, PayPal har trukket, bogført på fakturaen"
+        ],
+        "steps": [
+          "I Fios netbank åbner du Indstillinger → API og tilføjer et token med “kun visning af konto”.",
+          "I Billanta går du til Bank, klikker på Forbind en bank, vælger Fio banka og indsætter tokenet.",
+          "Derefter hentes og matches betalinger af sig selv."
+        ],
+        "faq": [
+          {
+            "q": "Hvad koster det?",
+            "a": "Fios API er gratis for deres kunder, og forbindelsen er en del af Billanta."
+          },
+          {
+            "q": "Hvor langt tilbage hentes betalinger?",
+            "a": "De seneste 30 dage ved første download, derefter altid fra forrige download."
+          },
+          {
+            "q": "Hvad med andre banker?",
+            "a": "Upload et kontoudtog som CSV under Bank. Vi genkender de almindelige tjekkiske og slovakiske bankeksporter, og for andre banker er dato, beløb og valuta nok."
+          },
+          {
+            "q": "Og PayPal-betalinger?",
+            "a": "Under Bank klikker du på Forbind en bank, vælger PayPal og indsætter Client ID og Secret fra din REST-app med Transaction search slået til. Modtagne betalinger matches ud fra fakturanummer eller variabelt symbol og beløb, og PayPal-gebyret bogføres på fakturaen. PayPal offentliggør transaktioner med en forsinkelse på op til 3 timer."
+          }
+        ]
+      },
+      "paymentMethods": {
+        "name": "Egne betalingsmetoder",
+        "title": "Egne betalingsmetoder på fakturaer",
+        "description": "Ud over bankoverførsel, kontanter, kort og efterkrav kan du tilføje dine egne betalingsmetoder, fx PayPal eller en betalingsløsning, med en vejledning i, hvordan man betaler.",
+        "lead": "Kunden ser præcis, hvordan der skal betales, og du skal ikke skrive vejledningen igen hver gang.",
+        "points": [
+          "Overførsel, kontanter, kort, efterkrav og “andet” er altid tilgængelige",
+          "En egen metode har et navn, en adfærd (som overførsel, kontanter…) og en vejledning",
+          "Vejledningen trykkes på dokumentet under varelinjerne",
+          "Variabler virker i vejledningen, fx {amount} eller {number}",
+          "Færdige skabeloner at vælge imellem"
+        ],
+        "steps": [
+          "Under Indstillinger → Betalingsmetoder tilføjer du din egen metode eller vælger en skabelon.",
+          "Vælg den som betalingsmetode i fakturaformularen.",
+          "Vejledningen trykkes på fakturaen, og du kan stadig redigere den der."
+        ],
+        "faq": [
+          {
+            "q": "Kan Billanta tage imod kortbetalinger?",
+            "a": "Ja. Når du forbinder din egen Stripe-konto, får hver faktura en knap til Betal med kort, og en betalt faktura markeres af sig selv, inklusive gebyr. PayPal-betalinger matches, når du forbinder PayPal under Bank. Hver faktura har også en QR-betaling."
+          },
+          {
+            "q": "Hvem kan ændre betalingsmetoder?",
+            "a": "Virksomhedens ejer eller en administrator."
+          }
+        ]
+      },
+      "publicProfile": {
+        "name": "Offentlig virksomhedsprofil",
+        "title": "Offentlig virksomhedsprofil på din egen adresse",
+        "description": "En enkel offentlig side for din virksomhed: hvad du laver, hvad det koster, og hvordan man kontakter dig. Sæt linket i din e-mailsignatur, på fakturaer eller på sociale medier.",
+        "lead": "Et visitkort på nettet uden at bygge en hjemmeside. Slå det til, udfyld det, og del linket.",
+        "points": [
+          "Din egen profiladresse med direkte tjek af, om den er ledig",
+          "Beskrivelse, op til 12 ydelser med priser og kontaktoplysninger",
+          "Valgfri kontaktformular og bestillinger, der kommer ind som udkast",
+          "En deaktiveret profil er skjult, og dens indstillinger forbliver gemt"
+        ],
+        "steps": [
+          "Under Indstillinger → Offentlig profil vælger du en adresse.",
+          "Udfyld beskrivelse, ydelser og kontaktoplysninger.",
+          "Udgiv profilen, og kopiér linket."
+        ],
+        "faq": [
+          {
+            "q": "Hvad sker der med den gamle adresse efter en ændring?",
+            "a": "Den holder op med at virke. Del den nye adresse igen."
+          },
+          {
+            "q": "Er mine fakturaer synlige på profilen?",
+            "a": "Nej. Profilen viser det, du skriver i den, og de virksomhedsoplysninger, du vælger at vise. Fakturaer og bankoplysninger er aldrig på den."
+          }
+        ],
+        "details": [
+          {
+            "title": "Hvad profilen viser",
+            "text": [
+              "Profilen ligger på sin egen adresse hos Billanta, fx /p/dit-navn. Vælg adressen under Indstillinger → Offentlig profil: 3 til 40 tegn, små bogstaver, tal og bindestreger. Appen tjekker med det samme, om den er ledig.",
+              "Skriv en kort slogan og en tekst om din virksomhed, og tilføj op til 12 ydelser med beskrivelse og pris, enten som tekst (“fra 500 kr.”) eller som enhedspris. Ved siden af kan profilen vise dit virksomhedsnavn, logo, virksomhedsnummer og momsnummer, adresse, e-mail, hjemmeside og telefon. Du bestemmer, hvilke oplysninger der vises; telefonen er skjult, medmindre du slår den til. Bankoplysninger vises aldrig."
+            ]
+          },
+          {
+            "title": "Kontaktformular og bestillinger",
+            "text": [
+              "En knap til Anmod om tilbud åbner den besøgendes e-mail med din adresse udfyldt. Du kan også slå en kontaktformular til; beskeder kommer som notifikationer i appen. Med bestillinger slået til vælger en besøgende dine ydelser, udfylder sine oplysninger (opslag på virksomhedsnummer virker også her) og sender bestillingen. Den lander i dine fakturaer som et udkast til gennemsyn; intet udstedes eller sendes automatisk. Vil du have betaling på forhånd, ser den besøgende dine betalingsoplysninger med en QR-kode efter bestillingen.",
+              "Hver besøgende kan sende højst 5 beskeder eller bestillinger i timen. Med branche og by udfyldt kan du også optræde i Billantas virksomhedskatalog. Ændringer vises på profilen inden for cirka et minut."
+            ]
+          }
+        ]
+      },
+      "backups": {
+        "name": "Backup af data",
+        "title": "Automatisk backup til dit eget lager",
+        "description": "Dine virksomhedsdata eksporteres jævnligt til din egen server via SFTP, til Google Drive eller til en webhook – eventuelt krypteret med din nøgle. Du kan også downloade hele databasen når som helst.",
+        "lead": "Du har altid en kopi af dine fakturaer og udgifter, uafhængigt af os.",
+        "points": [
+          "Din egen server, NAS eller hosting via SFTP med en SSH-nøgle",
+          "Backup krypteret med age med din nøgle eller adgangssætning",
+          "Google Drive: appen ser kun de filer, den selv opretter",
+          "Webhook: vi sender backuppen til din server, signeret",
+          "Manuel download af hele databasen som SQLite-fil",
+          "En separat plan for hver destination"
+        ],
+        "steps": [
+          "Under Indstillinger → Backup af data tilføjer du en destination.",
+          "Vælg, hvor ofte backuppen skal køre.",
+          "Backups gemmes automatisk, og du ser deres status i oversigten."
+        ],
+        "faq": [
+          {
+            "q": "Er backup gratis?",
+            "a": "Manuel download og lagring på dit eget lager er også tilgængelige på gratisplanen."
+          },
+          {
+            "q": "Hvorfor tage backup?",
+            "a": "En kopi hos dig er en forsikring mod nedbrud, eller at tjenesten lukker. Vi anbefaler at have det slået til."
+          },
+          {
+            "q": "Kan mine data blive kun hos mig?",
+            "a": "Send backups til din egen SFTP-server, og kryptér dem med en nøgle, som kun du har – ingen andre kan læse filen. Åbn den med standardværktøjet age og SQLite-databasen med en hvilken som helst fremviser."
+          }
+        ]
+      },
+      "templates": {
+        "name": "Skabeloner og massefakturering",
+        "title": "Fakturaskabeloner og massefakturering",
+        "description": "Gem en faktura som skabelon, og genbrug den med ét klik, én ad gangen eller samlet for op til 200 kunder.",
+        "lead": "Fakturér faste aftaler, kontingenter eller husleje til alle på én gang. Hver kunde får sit eget dokument.",
+        "points": [
+          "En skabelon fra ethvert dokument via “Gem som skabelon”",
+          "Et galleri med færdige skabeloner, fx acontofaktura eller husleje",
+          "Massefakturering af én skabelon til op til 200 valgte kunder",
+          "Udkast til gennemsyn eller udstedt med det samme med numre fra din serie"
+        ],
+        "steps": [
+          "Åbn en faktura, og vælg Gem som skabelon, eller vælg en færdig skabelon.",
+          "Under Massefakturering vælger du skabelonen, kunderne og udstedelsesdatoen.",
+          "Du får et udkast for hver kunde eller udstedte dokumenter, hvis du sætter hak i Udsted med det samme."
+        ],
+        "faq": [
+          {
+            "q": "Hvordan adskiller det sig fra gentagne fakturaer?",
+            "a": "En gentagen faktura kører efter en plan og opretter enten et udkast eller udsteder fakturaen og sender den af sig selv. En skabelon bruges, når du vil, til én kunde eller mange på én gang."
+          }
+        ],
+        "details": [
+          {
+            "title": "Hvad en skabelon husker",
+            "text": [
+              "En skabelon gemmer dokumenttypen (faktura, proformafaktura, kreditnota eller tilbud), kunden, hvis du vil have en fast, valutaen, betalingsfristen i dage, betalingsmetoden, teksterne over og under varelinjerne og op til 200 linjer med antal, enhed, pris, momssats og rabat. De mest brugte skabeloner vises først.",
+              "Færdige skabeloner dækker timearbejde, et månedligt fast honorar, salg af varer, en acontofaktura, et tilbud og husleje. Vælg en, ret det, du har brug for, og gem den som din egen."
+            ]
+          },
+          {
+            "title": "Massefakturering trin for trin",
+            "text": [
+              "Åbn Fakturaer → Massefakturering, vælg skabelonen, og sæt hak ved kunderne fra dine kontakter. Søg og Vælg alle hjælper med lange lister; én kørsel tager op til 200 kunder. Sæt én udstedelsesdato for alle; forfaldsdatoen er udstedelsesdatoen plus skabelonens betalingsfrist. Som standard får hver kunde et udkast, som du kan tjekke og udstede. Sætter du hak i Udsted med det samme, udstedes hvert dokument straks og får det næste nummer fra din nummerserie.",
+              "Hver kunde får de samme varelinjer og beløb. Massefakturering sender ikke e-mails; send dokumenterne fra fakturalisten, når du er klar, og på Gratis-planen tæller udstedte dokumenter med i den månedlige grænse på 10."
+            ]
+          }
+        ]
+      },
+      "aiPrefill": {
+        "name": "AI-udfyldning af faktura",
+        "title": "En faktura ud fra én sætning med AI",
+        "description": "Skriv “faktura til 27604977, 3 timers rådgivning à 1500 CZK”, så udfylder AI kunden fra registret, varelinjerne og priserne. Du skal bare gennemse og udstede.",
+        "lead": "AI laver et udkast og udsteder aldrig noget af sig selv. Brug Billantas AI, din egen nøgle, eller slå det helt fra.",
+        "points": [
+          "Udfyldning af faktura fra tekst eller en talebesked",
+          "Aflæsning af kvitteringer og modtagne fakturaer fra et foto eller en PDF",
+          "Billantas AI med en daglig grænse eller din egen Anthropic-nøgle uden grænse",
+          "Din egen nøgle gemmes krypteret",
+          "Slået fra = ingen data sendes til AI",
+          "Den samme udfyldning i det offentlige API"
+        ],
+        "steps": [
+          "Under Indstillinger → AI vælger du AI-kilden.",
+          "I fakturaformularen skriver du, hvad du vil fakturere.",
+          "Gennemse udkastet, og udsted det."
+        ],
+        "faq": [
+          {
+            "q": "Kan AI tage fejl?",
+            "a": "Ja, og derfor er resultatet altid et udkast. Tjek oplysningerne, før du udsteder."
+          },
+          {
+            "q": "Hvor sendes dataene hen?",
+            "a": "Teksten sendes til Anthropics Claude-model til behandling. Med AI slået fra sendes intet."
+          }
+        ]
+      },
+      "bilingual": {
+        "name": "Tosprogede fakturaer",
+        "title": "Tosprogede fakturaer til udenlandske kunder",
+        "description": "Etiketterne på PDF-fakturaen kan være på to sprog, fx “Datum vystavení / Issue date”. Du kan vælge mellem 18 sprog, herunder tjekkisk, slovakisk, engelsk og tysk.",
+        "lead": "Din udenlandske kunde forstår fakturaen, og det gør din lokale revisor også.",
+        "points": [
+          "Andet sprog for etiketter: et hvilket som helst af de 18 dokumentsprog",
+          "Alle dokumenttyper: faktura, proformafaktura, kreditnota og tilbud",
+          "Fakturaer i udenlandsk valuta med valutaomregning",
+          "Hvis fakturaen allerede er på det sprog, forbliver den på ét sprog"
+        ],
+        "steps": [
+          "Under Indstillinger → Fakturaer vælger du Tosproget PDF og det andet sprog.",
+          "Udsted fakturaen som normalt.",
+          "PDF'en har etiketter på begge sprog."
+        ],
+        "faq": [
+          {
+            "q": "Bliver teksterne på varelinjerne også oversat?",
+            "a": "Nej. Dokumentets etiketter er tosprogede; varelinjerne skriver du, som du har brug for."
+          },
+          {
+            "q": "Er e-mailen med fakturaen også tosproget?",
+            "a": "Nej. E-mailen er på fakturaens hovedsprog. E-mails til kunder kan være på et hvilket som helst af de 18 dokumentsprog."
+          }
+        ],
+        "details": [
+          {
+            "title": "Sådan kombineres de to sprog",
+            "text": [
+              "Hver faktura har et hovedsprog, som du vælger i feltet Sprog i fakturaformularen; virksomhedens standard står i fakturaindstillingerne. Med et andet PDF-sprog slået til viser hver etiket på PDF'en begge versioner, fx “Odběratel / Customer” eller “Datum splatnosti / Due date”. Etiketter, der er ens på begge sprog, trykkes én gang.",
+              "Du kan kombinere to vilkårlige af de 18 dokumentsprog: tjekkisk, slovakisk, engelsk, tysk, polsk, fransk, spansk, italiensk, hollandsk, portugisisk, ungarsk, rumænsk, ukrainsk, bulgarsk, slovensk, kroatisk, japansk og thai. Udsteder du en faktura direkte på det andet sprog, er PDF'en kun på det ene sprog uden gentagne etiketter."
+            ]
+          },
+          {
+            "title": "Hvad der forbliver på ét sprog",
+            "text": [
+              "Kun de trykte etiketter er tosprogede. Beskrivelser af varelinjer og bemærkninger forbliver præcis, som du skriver dem, så til en udenlandsk kunde skal du skrive dem på et sprog, kunden forstår, eller på begge. E-mailen med fakturaen, siden med onlinefakturaen og ISDOC-filen bruger kun dokumentets hovedsprog.",
+              "Det andet sprog er én indstilling for hele virksomheden. Der er ikke et separat andet sprog pr. kunde; for en enkelt faktura ændrer du hovedsproget i formularen. Indstillingen er med i alle planer, og ejere og administratorer kan ændre den."
+            ]
+          }
+        ]
+      },
+      "emails": {
+        "name": "E-mails og variabler",
+        "title": "Egne e-mailtekster og variabler på dokumenter",
+        "description": "Redigér e-mails med fakturaer og rykkere, og indsæt variabler som '{number}', '{due_date}' eller din egen tekst i dem og i bemærkninger på dokumenter.",
+        "lead": "Skriv teksten én gang; de rigtige oplysninger udfyldes, når den sendes.",
+        "points": [
+          "Egen tekst til e-mails med fakturaer og rykkere",
+          "Et tomt felt bruger standardteksten",
+          "Variabler som {number}, {due_date}, {vs} eller {customer}",
+          "Op til 30 egne variabler i e-mails og bemærkninger",
+          "Numeriske variabler i formler i egne fakturafelter"
+        ],
+        "steps": [
+          "Under Indstillinger → E-mails til kunder redigerer du teksterne.",
+          "Klik på en variabel for at indsætte den ved markøren.",
+          "Ved afsendelse erstattes variablerne med dokumentets oplysninger."
+        ],
+        "faq": [
+          {
+            "q": "Hvor er listen over variabler?",
+            "a": "Under Indstillinger → Variabler, hvor du også kan tilføje dine egne."
+          }
+        ],
+        "details": [
+          {
+            "title": "Hvad du kan indstille",
+            "text": [
+              "Under Indstillinger → E-mails til kunder indstiller du det afsendernavn, dine kunder ser, svaradressen (som standard din virksomheds e-mail) og om du vil have en bcc-kopi af hver e-mail. Derefter redigerer du emne og tekst i fakturamailen og rykkermailen, en fælles signatur og knappens farve. En forhåndsvisning viser resultatet.",
+              "E-mails sendes fra Billantas afsenderadresse med dit navn og din svaradresse, ikke fra din egen mailserver. PDF'en vedhæftes som standard; for tjekkiske og slovakiske virksomheder kan du også vedhæfte ISDOC-filen plus de filer, du har markeret til afsendelse på fakturaen. E-mailen viser også beløb, forfaldsdato, variabelt symbol, en QR-betalingskode og et link til onlinefakturaen."
+            ]
+          },
+          {
+            "title": "Variabler",
+            "text": [
+              "Indbyggede variabler omfatter {number}, {amount}, {remaining}, {due_date}, {issue_date}, {vs}, {customer}, {link}, {company}, {iban}, {year} og {reminder_no}; den fulde liste findes under Indstillinger → Variabler. Du kan tilføje op til 30 af dine egne, fx et kontraktnummer, og bruge dem i e-mailtekster, signaturen og bemærkningerne over og under varelinjerne. En variabel, appen ikke kender, bliver stående i teksten, som du skrev den."
+            ]
+          },
+          {
+            "title": "Godt at vide",
+            "text": [
+              "E-mailen følger fakturaens sprog, men din egen tekst er én version, der bruges til alle sprog. Rykkermails har ingen vedhæftede filer, kun linket til fakturaen. Appen registrerer, om en e-mail blev leveret eller afvist, og fortæller dig, når kunden åbner onlinefakturaen; den sporer ikke åbning af e-mails. E-mailindstillinger er med i alle planer."
+            ]
+          }
+        ]
+      },
+      "requirements": {
+        "name": "Tjek af obligatoriske oplysninger",
+        "title": "Tjek af obligatoriske fakturaoplysninger",
+        "description": "Billanta advarer dig før udstedelse, hvis en faktura mangler en oplysning, som loven kræver – virksomhedsnummer, momsnummer, adresse. Tjekkiske og slovakiske fakturaer tjekkes mod tjekkisk og slovakisk moms- og handelslovgivning, fakturaer fra andre lande mod det lands fakturaregler.",
+        "lead": "En faktura, der mangler en obligatorisk oplysning, kan være ubrugelig for din kunde. Billanta tjekker den, før du sender den, og fortæller dig præcis, hvad du skal tilføje.",
+        "points": [
+          "Tjekker kravene til skattedokumenter efter § 29 i den tjekkiske momslov og § 435 i den tjekkiske civillov",
+          "For slovakiske leverandører efter § 74 i den slovakiske momslov og § 3a i den slovakiske handelslov",
+          "Leverandørens og kundens navn og adresse, virksomhedsnummer (IČO), momsnummer og registrering i registret",
+          "Kræver kundens momsnummer på fakturaer med omvendt betalingspligt",
+          "Markerer fakturaer uden linjer, linjer uden navn eller med antal nul",
+          "For udenlandske kunder et ekstra tjek af e-fakturaen mod Peppol BIS 3.0-reglerne (EN 16931)"
+        ],
+        "steps": [
+          "Forbered et fakturaudkast som normalt.",
+          "Fakturaens detaljer viser manglende eller ufuldstændige oplysninger, hver med den lovparagraf, den stammer fra.",
+          "Udfyld dem, og udsted fakturaen."
+        ],
+        "faq": [
+          {
+            "q": "Blokerer tjekket udstedelsen?",
+            "a": "Nej. Det advarer kun – det skelner mellem fejl og anbefalinger, men beslutningen er din."
+          },
+          {
+            "q": "Erstatter det en revisor eller skatterådgiver?",
+            "a": "Nej. Det tjekker dokumentets formelle krav, ikke om momssatsen eller skatteordningen er rigtig i dit konkrete tilfælde."
+          },
+          {
+            "q": "Hvad er Peppol-tjekket?",
+            "a": "For fakturaer til udlandet bekræfter det, at UBL-e-fakturaen består de vigtigste Peppol BIS 3.0-regler – fx at kunden har et momsnummer, og at lande er udfyldt."
+          }
+        ]
+      },
+      "time": {
+        "name": "Tidsregistrering",
+        "title": "Tidsregistrering og fakturering af fakturerbare timer",
+        "description": "Registrer projektarbejde med et stopur, eller log det manuelt. Billanta gør ufakturerede timer til et fakturaudkast til projektets timepris med ét klik.",
+        "lead": "Fakturerer du pr. time? Stopuret kører videre, selv når browseren er lukket, og ved månedens udgang vælger du registreringerne og klikker på Fakturér.",
+        "points": [
+          "Stopur med ét klik, og den løbende tid vises også på overblikket",
+          "Manuelle registreringer med nemme varigheder: 1:30, 1,5 eller 90m",
+          "Projekter med kunde, timepris, valuta og farve",
+          "Tilsidesæt timeprisen på en enkelt registrering, eller log ikke-fakturerbart arbejde til dokumentation",
+          "Fakturér pr. projekt, pr. dag eller pr. registrering – du får et udkast til gennemsyn",
+          "Fakturerede registreringer låses og linker til deres faktura; sletter du udkastet, frigives de"
+        ],
+        "steps": [
+          "Opret et projekt med en kunde og en timepris.",
+          "Start stopuret, eller tilføj arbejde manuelt.",
+          "Vælg ufakturerede registreringer, og vælg, hvordan de skal samles til fakturalinjer.",
+          "Gennemse udkastet, og udsted fakturaen."
+        ],
+        "faq": [
+          {
+            "q": "Skal jeg have et projekt?",
+            "a": "Nej. En registrering kan være uden projekt – så vælger du kunden, når du fakturerer."
+          },
+          {
+            "q": "Hvordan beregnes antallet på fakturaen?",
+            "a": "Som arbejdede timer med tre decimaler og enheden “h”; enhedsprisen er projektets eller registreringens timepris."
+          },
+          {
+            "q": "Kan kolleger se mit kørende stopur?",
+            "a": "Hvert teammedlem har sit eget stopur. Registreringer og projekter deles i hele virksomheden."
+          }
+        ]
+      },
+      "clientPortal": {
+        "name": "Kundeportal",
+        "title": "Kundeportal – alle en kundes dokumenter bag ét link",
+        "description": "Send hver kunde ét fast link, der viser alle deres fakturaer og tilbud, hvad der mangler at blive betalt, og hvad der er forfaldent. Ingen tilmelding, ingen adgangskode.",
+        "lead": "Kunderne slipper for at grave i gamle e-mails. Én side viser deres dokumenter, hver faktura med QR-betaling og PDF.",
+        "points": [
+          "Ét link pr. kunde, slået til med et klik under Kontakter",
+          "Beløb, der mangler at blive betalt, pr. valuta, inklusive den forfaldne del",
+          "Filtre: alle, til betaling, betalt, tilbud",
+          "Hvert dokument åbner med QR-betaling, PDF og accept af tilbud",
+          "Kladder og dokumenter, der venter på gennemsyn, vises aldrig",
+          "Forny eller slå linket fra når som helst; det gamle holder op med at virke",
+          "Linket føjes automatisk til e-mails med fakturaer og rykkere, og skabeloner får variablen {portal_link}"
+        ],
+        "steps": [
+          "Åbn kunden under Kontakter, og slå kundeportalen til.",
+          "Kopiér linket, eller lad den næste fakturamail bære det.",
+          "Kunden åbner oversigten og betaler med QR-kode.",
+          "Betalinger matches fra kontoudtoget, og portalen opdateres med det samme."
+        ],
+        "faq": [
+          {
+            "q": "Skal kunden have en konto?",
+            "a": "Nej. Selve linket giver adgang, så send det kun til kunden. Hvis det lækker, så opret et nyt."
+          },
+          {
+            "q": "Kan kunden se interne bemærkninger?",
+            "a": "Nej. Portalen viser kun udstedte dokumenter og deres offentlige oplysninger, aldrig interne bemærkninger eller kladder."
+          },
+          {
+            "q": "Kan søgemaskiner finde portalen?",
+            "a": "Nej. Siden er markeret noindex, og linket videregives ikke i Referer-headeren."
+          }
+        ]
+      },
+      "companies": {
+        "name": "Flere virksomheder",
+        "title": "Flere virksomheder under ét login",
+        "description": "Fakturér for dit selskab og din enkeltmandsvirksomhed fra én konto. Hver virksomhed har sine egne dokumenter, nummerserier, team og indstillinger, ét klik fra hinanden.",
+        "lead": "Ét login, separate bøger for hver virksomhed.",
+        "points": [
+          "Tilføj en virksomhed under Indstillinger → Mine virksomheder",
+          "Skift virksomhed fra menuen under din avatar",
+          "Data, nummerserier, bank og backup holdes adskilt",
+          "En forskellig rolle i hver virksomhed, fx ejer her og revisor der",
+          "Revisorer betjener flere kunder uden ekstra konti"
+        ],
+        "steps": [
+          "Åbn Indstillinger → Mine virksomheder, eller Tilføj en virksomhed i avatarmenuen.",
+          "Indtast den nye virksomheds navn, og acceptér vilkårene.",
+          "Udfyld virksomhedsoplysningerne, og begynd at fakturere."
+        ],
+        "faq": [
+          {
+            "q": "Faktureres hver virksomhed separat?",
+            "a": "Ja, hver virksomhed har sin egen plan, og du kan bruge gratisplanen til hver af dem. Den gratis prøveperiode på en betalt plan tilbydes normalt én gang pr. person, så en anden virksomhed, du ejer, starter som regel på Gratis."
+          },
+          {
+            "q": "Kan jeg flytte dokumenter mellem virksomheder?",
+            "a": "Nej, et dokument hører altid til én virksomhed. Hver virksomhed har også sin egen kontaktliste."
+          },
+          {
+            "q": "Hvor mange virksomheder kan jeg have?",
+            "a": "Op til 10 som ejer og 10 mere for hvert tilkøb af virksomhedspladser. Alle kan invitere dig til flere virksomheder via deres team."
+          }
+        ],
+        "details": [
+          {
+            "title": "Sådan holdes virksomheder adskilt",
+            "text": [
+              "Hver virksomhed har sine egne fakturaer, kontakter, udgifter, nummerserier, bankkonti, indstillinger, team og plan. Adskillelsen håndhæves i selve databasen: mens du arbejder i én virksomhed, kan appen kun læse og skrive den virksomheds poster. Det tager ét klik at skifte i avatarmenuen eller under Indstillinger → Mine virksomheder, og appen husker, hvilken virksomhed du havde åben.",
+              "Din rolle kan være forskellig i hver virksomhed. Du kan eje din enkeltmandsvirksomhed, være administrator i en vens firma og revisor for flere kunder, alt sammen under én e-mail og én adgangskode."
+            ]
+          },
+          {
+            "title": "Tilføj en virksomhed trin for trin",
+            "text": [
+              "Gå til Indstillinger → Mine virksomheder, udfyld navnet under Tilføj endnu en virksomhed, acceptér vilkårene, og klik på Opret virksomhed. Du bliver dens ejer og lander på Virksomhedsoplysninger. Indtast virksomhedsnummeret, så udfylder appen navn og adresse fra virksomhedsregistret. Opsæt derefter bankkonto og nummerserie, og udsted den første faktura.",
+              "Skattelandet vælges under opsætningen og kan ændres, indtil den første faktura er udstedt."
+            ]
+          },
+          {
+            "title": "Grænser og betaling",
+            "text": [
+              "Du kan eje op til 10 virksomheder. Har du brug for flere, kan du tilføje 10 pladser mere for 99 CZK om måneden på alle planer. Virksomheder, du er inviteret til, tæller ikke med. Hver virksomhed har sin egen plan og sin egen regning; der er ikke et fælles abonnement for dem alle, og dokumenter eller kontakter kan ikke flyttes fra én virksomhed til en anden."
+            ]
+          }
+        ]
+      },
+      "cardPayments": {
+        "name": "Kortbetalinger",
+        "title": "Kortbetaling direkte fra fakturaen",
+        "description": "Din kunde åbner fakturalinket og betaler med kort, Apple Pay eller Google Pay. Fakturaen markeres som betalt, og gebyret til betalingsløsningen registreres sammen med betalingen.",
+        "lead": "Hurtigere betalinger, ingen kopiering af kontonumre.",
+        "points": [
+          "En knap til \"Betal med kort\" på fakturalinket",
+          "Pengene går direkte til din Stripe-konto; Billanta har dem aldrig",
+          "Fakturaen markeres automatisk som betalt",
+          "Stripes gebyr registreres sammen med betalingen til avancer og bogføring",
+          "En delvist betalt faktura beder kun om resten",
+          "QR-koden til bankoverførsel bliver stående ved siden af kortbetalingen"
+        ],
+        "steps": [
+          "Opret en begrænset nøgle til Checkout i Stripe.",
+          "Indsæt den under Indstillinger → Betalingsmetoder → Kortbetalinger.",
+          "Send fakturaen, og din kunde betaler med kort fra linket."
+        ],
+        "faq": [
+          {
+            "q": "Hvad koster det?",
+            "a": "Billanta tager intet ekstra. Du betaler kun Stripes gebyrer efter din egen Stripe-prisaftale."
+          },
+          {
+            "q": "Hvornår markeres fakturaen som betalt?",
+            "a": "Så snart kunden vender tilbage fra betalingssiden og senest ti minutter efter betalingen."
+          },
+          {
+            "q": "Ser Billanta kortoplysningerne?",
+            "a": "Nej. Kunden indtaster kun kortet på Stripes sikre side."
+          }
+        ]
+      },
+      "taxEstimate": {
+        "name": "Overslag over skat og bidrag",
+        "title": "Hvad du beholder af en faktura efter skat og bidrag",
+        "description": "Hver faktura viser et omtrentligt nettobeløb efter indkomstskat og social- og sygesikring efter tjekkiske regler for selvstændige. For hele året beregner vi skat, sikring og næste års forskud.",
+        "lead": "En faktura på 20.000 CZK betyder ikke 20.000 CZK på din konto. Billanta viser dig, hvad du beholder.",
+        "points": [
+          "En linje “Du beholder” på hver faktura med et omtrentligt nettobeløb",
+          "Virker med faste udgiftsprocenter på 60, 80, 40 eller 30 % eller ingen",
+          "Omregnet til CZK på fakturaer i udenlandsk valuta",
+          "Overslag over årets indkomstskat med skatteyderens fradrag",
+          "Social- og sygesikring, inklusive næste års forskud",
+          "Indtast de forskud, du har betalt, så justeres overslaget"
+        ],
+        "steps": [
+          "Udsted en faktura, og se med det samme, hvad du beholder.",
+          "Vælg din faste sats; Billanta husker den.",
+          "Åbn årsoverslaget under Eksporter, bygget på betalte fakturaer og udgifter."
+        ],
+        "faq": [
+          {
+            "q": "Hvor præcist er det?",
+            "a": "Det er en grov rettesnor efter tjekkiske regler for selvstændige. På en faktura bruger det 15 % skat og sikring af det beløb uden minimumsforskud eller fradrag. Årsoverslaget medregner også skatteyderens fradrag og minimumsbeløb, men det erstatter ikke en selvangivelse eller en skatterådgiver."
+          },
+          {
+            "q": "Hvad bygger årsoverslaget på?",
+            "a": "Betalte fakturaer og registrerede udgifter for det valgte år. Udgifter kan være en fast sats eller faktiske."
+          },
+          {
+            "q": "Er det med på gratisplanen?",
+            "a": "Linjen “Du beholder” på fakturaer er. Årsoverslaget følger med de betalte planer fra Start."
+          }
+        ]
+      },
+      "auditLog": {
+        "name": "Ændringshistorik",
+        "title": "Ændringshistorik: hvem ændrede hvad, og hvorfor",
+        "description": "Hver ændring af en faktura, kontakt, virksomhedsindstillinger, bankkonto, teammedlem eller API-nøgle registreres med forfatter, tidspunkt og den gamle værdi.",
+        "lead": "Når noget ændres på en faktura, ved du hvem, hvornår og hvorfor. Også når det var AI eller et system forbundet via API.",
+        "points": [
+          "Ændringer af fakturaer, kontakter, virksomheden, bankkonti, teamet og API-nøgler",
+          "Den gamle og den nye værdi for hver ændring",
+          "Forfatter: et teammedlem, AI, en API-nøgle eller systemet",
+          "Et udstedt dokument kan kun rettes med en angivet begrundelse",
+          "Hele virksomhedens historik ét sted under Aktivitet"
+        ],
+        "steps": [
+          "Arbejd som normalt; historikken registrerer sig selv.",
+          "Når du retter et udstedt dokument, så angiv en begrundelse.",
+          "Under Aktivitet ser du, hvad der er ændret i virksomheden."
+        ],
+        "faq": [
+          {
+            "q": "Kan en post i historikken slettes eller redigeres?",
+            "a": "Nej. Historikken er en registrering af, hvad der skete, så den kan ikke redigeres i appen."
+          },
+          {
+            "q": "Kan min revisor se den?",
+            "a": "Virksomhedens medlemmer ser den efter deres rettigheder, så en inviteret revisor gør det også, hvis rollen tillader det."
+          }
+        ]
+      }
+    },
+    "indexSeoTitle": "Funktioner til fakturering for freelancere og SMV'er",
+    "demo": {
+      "text": "Vil du prøve først uden at tilmelde dig?",
+      "link": "Prøv demoen"
+    },
+    "audiences": {
+      "title": "Også til",
+      "accountants": "Revisorer",
+      "partners": "Partnere",
+      "coworkings": "Kontorfællesskaber",
+      "schools": "Skoler og lærere"
+    },
+    "confidential": {
+      "name": "Fortrolig tilstand",
+      "description": "Kryptér dokumenttekster, vedhæftede filer, kontakter og beløb direkte i din browser. Serveren får kun krypterede data og har ingen nøgle til dem."
+    }
+  },
+  "comparePage": {
+    "title": "Billanta mod alternativerne",
+    "seoTitle": "Tjekkiske og slovakiske faktureringsapps sammenlignet: Billanta, Fakturoid, iDoklad og flere",
+    "lead": "Hvad du får gratis, hvad den billigste betalte plan koster, og hvor AI, bankmatchning og API'et kommer ind. Side om side på én side.",
+    "feature": "Sammenlignet",
+    "rows": {
+      "free": {
+        "label": "Gratisplan",
+        "billanta": "10 dok./md., derefter 5 CZK pr. stk.",
+        "fakturoid": "5 kunder",
+        "idoklad": "5 kunder",
+        "superfaktura": "5 kunder",
+        "vyfakturuj": "5 kunder",
+        "bitfaktura": "1 faktura/md.",
+        "kros": "5 kunder, kun ikke-momsregistrerede",
+        "billdu": "Nej, kun prøveperiode"
+      },
+      "entry": {
+        "label": "Billigste plan",
+        "billanta": "{price}/md.",
+        "fakturoid": "151 CZK/md.",
+        "idoklad": "187 CZK/md.",
+        "superfaktura": "129 CZK/md.",
+        "vyfakturuj": "175 CZK/md.",
+        "bitfaktura": "129 CZK/md.",
+        "kros": "5,90 €/md.",
+        "billdu": "4,99 €/md., 10 kunder"
+      },
+      "bank": {
+        "label": "Bankmatchning",
+        "billanta": "Betalte planer",
+        "fakturoid": "Fra 2. betalte plan",
+        "idoklad": "Fra 2. betalte plan",
+        "superfaktura": "Betalte planer",
+        "vyfakturuj": "Betalte planer",
+        "bitfaktura": "Import fra 1., matchning fra 2. betalte plan",
+        "kros": "Betalte planer",
+        "billdu": "–"
+      },
+      "ai": {
+        "label": "AI-aflæsning af dokumenter",
+        "billanta": "Ja, også gratis",
+        "fakturoid": "Tilkøb",
+        "idoklad": "3 gratis, derefter betalt",
+        "superfaktura": "20 gratis, derefter betalt",
+        "vyfakturuj": "–",
+        "bitfaktura": "Begrænset",
+        "kros": "Dataindlæsning kun på den øverste plan",
+        "billdu": "–"
+      },
+      "voice": {
+        "label": "Faktura via stemme / besked",
+        "billanta": "Ja, Telegram og WhatsApp",
+        "fakturoid": "–",
+        "idoklad": "–",
+        "superfaktura": "–",
+        "vyfakturuj": "–",
+        "bitfaktura": "–",
+        "kros": "–",
+        "billdu": "–"
+      },
+      "taxEstimate": {
+        "label": "Overslag over skat og bidrag",
+        "billanta": "På hver faktura, årligt fra Start",
+        "fakturoid": "Betalte planer",
+        "idoklad": "–",
+        "superfaktura": "–",
+        "vyfakturuj": "–",
+        "bitfaktura": "–",
+        "kros": "Selvangivelse for indkomstskat (type A og B)",
+        "billdu": "–"
+      },
+      "import": {
+        "label": "Import fra en anden app",
+        "billanta": "Genkender eksporter fra Fakturoid, iDoklad, SuperFaktura, Vyfakturuj, KROS, Billdu og BitFaktura (CSV, Excel); Fakturoid og BitFaktura også via API",
+        "fakturoid": "–",
+        "idoklad": "–",
+        "superfaktura": "–",
+        "vyfakturuj": "Fra Fakturoid og iDoklad",
+        "bitfaktura": "–",
+        "kros": "–",
+        "billdu": "–"
+      },
+      "api": {
+        "label": "API",
+        "billanta": "Betalte planer",
+        "fakturoid": "Også gratis",
+        "idoklad": "Fra 2. betalte plan",
+        "superfaktura": "Kun den øverste plan",
+        "vyfakturuj": "Fra 2. betalte plan",
+        "bitfaktura": "Også gratis",
+        "kros": "Tilkøb til 4,90 €, inkluderet i KROS Firma",
+        "billdu": "Kun den øverste plan"
+      },
+      "recurring": {
+        "label": "Gentagne fakturaer",
+        "billanta": "Ja, 2 også gratis",
+        "fakturoid": "Kun den øverste plan",
+        "idoklad": "Ja",
+        "superfaktura": "Fra 2. betalte plan",
+        "vyfakturuj": "Fra 2. betalte plan",
+        "bitfaktura": "Betalte planer",
+        "kros": "Tilkøb til 1,90 €, inkluderet i KROS Firma",
+        "billdu": "Kun den øverste plan"
+      },
+      "reminders": {
+        "label": "Automatiske rykkere",
+        "billanta": "Betalte planer",
+        "fakturoid": "Fra 2. betalte plan",
+        "idoklad": "Fra 2. betalte plan",
+        "superfaktura": "Fra 2. betalte plan, også SMS",
+        "vyfakturuj": "Betalte planer",
+        "bitfaktura": "Ja, også gratis",
+        "kros": "Betalte planer",
+        "billdu": "Fra 2. betalte plan"
+      },
+      "einvoice": {
+        "label": "ISDOC / e-faktura",
+        "billanta": "ISDOC- og UBL-filer",
+        "fakturoid": "ISDOC",
+        "idoklad": "ISDOC",
+        "superfaktura": "ISDOC",
+        "vyfakturuj": "ISDOC",
+        "bitfaktura": "ISDOC, betalte planer",
+        "kros": "Annonceret, 50 sendte/md. fra Základ",
+        "billdu": "Annonceret før 1. januar 2027"
+      },
+      "vatReports": {
+        "label": "Slovakiske momsangivelser (angivelse, kontrolerklæring og EU-salgsliste)",
+        "billanta": "XML til indsendelse, fra Plus",
+        "superfaktura": "–",
+        "kros": "–",
+        "idoklad": "–",
+        "billdu": "–",
+        "fakturoid": "Ikke til Slovakiet",
+        "vyfakturuj": "–",
+        "bitfaktura": "–"
+      },
+      "qr": {
+        "label": "QR-betaling",
+        "billanta": "Ja, også gratis",
+        "fakturoid": "Ja, også gratis",
+        "idoklad": "–",
+        "superfaktura": "–",
+        "vyfakturuj": "Ja",
+        "bitfaktura": "–",
+        "kros": "Ja, også på gratisplanen",
+        "billdu": "–"
+      },
+      "currencies": {
+        "label": "Udenlandske valutaer",
+        "billanta": "Ja, ČNB-kurs udfyldt",
+        "fakturoid": "–",
+        "idoklad": "Ja, med kurs",
+        "superfaktura": "–",
+        "vyfakturuj": "Ja, også gratis",
+        "bitfaktura": "Ja, ČNB- eller ECB-kurs",
+        "kros": "Betalte planer, aktuelle valutakurser",
+        "billdu": "–"
+      },
+      "czsk": {
+        "label": "Tjekkiet og Slovakiet",
+        "billanta": "Én konto, også SK-bidrag",
+        "fakturoid": "Ingen SK-skattefunktioner",
+        "idoklad": "–",
+        "superfaktura": "–",
+        "vyfakturuj": "–",
+        "bitfaktura": "–",
+        "kros": "–",
+        "billdu": "–"
+      },
+      "mobile": {
+        "label": "Mobil",
+        "billanta": "Installerbar webapp",
+        "fakturoid": "iOS, Android",
+        "idoklad": "iOS, Android",
+        "superfaktura": "iOS, Android",
+        "vyfakturuj": "iOS, Android",
+        "bitfaktura": "–",
+        "kros": "–",
+        "billdu": "iOS, Android"
+      },
+      "history": {
+        "label": "Ændringshistorik",
+        "billanta": "Ja",
+        "fakturoid": "–",
+        "idoklad": "–",
+        "superfaktura": "–",
+        "vyfakturuj": "–",
+        "bitfaktura": "Ja",
+        "kros": "–",
+        "billdu": "–"
+      }
+    },
+    "disclaimer": "Baseret på de offentlige tjekkiske prislister pr. {date}. Månedspriser ved årlig betaling, ekskl. moms, medmindre andet er angivet. \"2. betalte plan\" = den næstbilligste betalte plan. Gratisplanernes grænser vises som kunder, også hvor en prisliste kalder dem kontakter. Omtrentligt, tjek hos udbyderen. Navnene er varemærker tilhørende deres ejere.",
+    "reasonsTitle": "Det, der gør Billanta anderledes",
+    "reasons": [
+      {
+        "title": "Gratis uden grænse for antal kunder",
+        "body": "Fakturér hvem som helst. Du betaler kun for dokumenter ud over 10 om måneden, ét ad gangen, ikke for en hel plan."
+      },
+      {
+        "title": "AI inkluderet",
+        "body": "En kvittering fra et foto eller en faktura dikteret ind i din telefon. Alle planer har AI-kreditter, ubegrænset med din egen nøgle."
+      },
+      {
+        "title": "Tjekkiet og Slovakiet",
+        "body": "ARES og det slovakiske register, koruna og euro, dokumenter på tjekkisk, slovakisk og engelsk i én konto."
+      },
+      {
+        "title": "Ændringshistorik",
+        "body": "Hvem ændrede hvad, og hvorfor. Et udstedt dokument kan kun redigeres med en begrundelse, som hele teamet kan se."
+      },
+      {
+        "title": "Dine data forbliver dine",
+        "body": "Automatisk backup til Google Drive og download af det hele med ét klik."
+      },
+      {
+        "title": "Nemt at skifte",
+        "body": "Fra iDoklad eller Excel via CSV, fra BitFaktura og Fakturoid direkte via API, inklusive originale PDF-filer."
+      }
+    ],
+    "switchTitle": "Skifter du fra en anden app?",
+    "switchBody": "Start gratis, og tag dine kontakter og dokumenter med via en import.",
+    "pricingCta": "Priser",
+    "signupCta": "Opret en gratis konto",
+    "notStated": "– = ikke angivet i prislisten (betyder ikke, at det mangler)",
+    "verified": "Tjekket mod prislisterne i {date}",
+    "brand": {
+      "suitsUsTitle": "Når Billanta er det bedre valg",
+      "suitsThemTitle": "Når {brand} giver mere mening",
+      "priceTitle": "Pris",
+      "tableTitle": "Billanta og {brand}, punkt for punkt",
+      "versus": "Billanta mod {brand}",
+      "importCta": "Sådan virker importen",
+      "faqTitle": "Ofte stillede spørgsmål",
+      "othersTitle": "Flere sammenligninger",
+      "all": "Fuld sammenligning",
+      "switchGuide": "Trin-for-trin-guide til at skifte"
+    },
+    "brands": {
+      "fakturoid": {
+        "seoTitle": "Alternativ til Fakturoid: sådan klarer Billanta sig",
+        "title": "Billanta eller Fakturoid?",
+        "lead": "Fakturoid er en veletableret tjekkisk faktureringsapp, som mange freelancere og revisorer kender. Billanta bygger på en anden model: gratis uden grænse for antal kunder og med AI inkluderet. Her er, hvad det betyder for dig.",
+        "suitsUs": [
+          "Du fakturerer mere end fem kunder og vil ikke betale for en plan bare af den grund.",
+          "Du vil tage billeder af kvitteringer eller diktere en faktura ind i din telefon uden et betalt tilkøb.",
+          "Du har brug for gentagne fakturaer, men ikke den øverste plan.",
+          "Du handler både i Tjekkiet og Slovakiet eller sender UBL-e-fakturaer (Peppol)."
+        ],
+        "suitsThem": [
+          "Du vil have en rigtig app fra App Store eller Google Play frem for en webapp på din hjemmeskærm.",
+          "Du forbinder dit eget system og har brug for API'et på gratisplanen.",
+          "Din revisor har arbejdet med Fakturoid i årevis, og et skifte ville ikke spare dig noget."
+        ],
+        "price": "Fakturoids gratisplan begrænser antallet af kunder; Billantas begrænser antallet af dokumenter pr. måned. Fakturerer du nogle få faste kunder, slår begge gratisplaner til. Har du mange små opgaver for forskellige folk, koster Billanta mindre, fordi dokumenter over grænsen betales enkeltvis.",
+        "switchTitle": "Sådan skifter du fra Fakturoid",
+        "switchSteps": [
+          "I Fakturoid kopierer du Client ID og Client secret til API v3 fra indstillingerne for din brugerkonto. Uden API'et kan en eksport af fakturaer og kontakter til CSV også bruges.",
+          "I Billanta går du til Indstillinger → Import fra et andet system, vælger Fakturoid og indsætter dem eller uploader eksporten. Importen kortlægger selv eksportens kolonner.",
+          "Via API'et kommer fakturaer, proformafakturaer, kreditnotaer, betalinger, originale PDF-filer og adressebogen med. Du ser en forhåndsvisning, før noget gemmes."
+        ],
+        "faq": [
+          {
+            "q": "Er Billanta billigere end Fakturoid?",
+            "a": "Billantas billigste betalte plan, Start, koster 119 CZK om måneden ved årlig betaling (149 CZK månedligt); Fakturoids billigste koster 151 CZK. Fakturoids gratisplan er begrænset til fem kunder, Billantas til ti dokumenter om måneden uden grænse for antal kunder. Begge prislister står ovenfor med datoen, hvor vi tjekkede dem."
+          },
+          {
+            "q": "Hvad får jeg gratis i Billanta?",
+            "a": "Ti dokumenter om måneden uden grænse for antal kunder, derefter 5 CZK pr. stk., så en travl måned i ny og næ ikke tvinger dig til at skifte plan. To gentagne fakturaer, QR-betalinger, ISDOC, AI-aflæsning af kvitteringer og fakturering med stemmen (med en månedlig grænse) samt import af historik er også gratis. Matchning af bankbetalinger og automatiske rykkere følger med de betalte planer."
+          },
+          {
+            "q": "Hvordan flytter jeg mine data fra Fakturoid?",
+            "a": "På to måder. Direkte via API'et: kopiér Client ID og Client secret fra indstillingerne for din Fakturoid-brugerkonto, indsæt dem i Billanta, så kommer fakturaer, proformafakturaer, kreditnotaer, betalinger, originale PDF-filer og hele adressebogen med. Eller upload en eksport af fakturaer og kontakter til CSV eller Excel, som importen genkender på kolonnerne. Kolonner, den ikke kender, kortlægger du manuelt i forhåndsvisningen."
+          },
+          {
+            "q": "Hvad kommer med fra Fakturoid?",
+            "a": "Kunder med virksomhedsnummer, momsnummer og adresse, udstedte fakturaer med datoer, beløb, valuta og betalingsstatus og varelinjer, hvis eksporten har dem. Uden varelinjer dækker én linje hele beløbet. Kunder, du allerede har i Billanta, matches på virksomhedsnummer, ellers på navn, så intet bliver dubleret. Din næste faktura fortsætter efter det højeste importerede nummer, og hvis den gamle serie brugte et andet nummerformat, tilbyder forhåndsvisningen at beholde det."
+          },
+          {
+            "q": "Ændres der noget i min Fakturoid-konto?",
+            "a": "Nej. Importen læser kun dine data; intet i Fakturoid ændres eller slettes. Via API'et sender Billanta kun læseforespørgsler og gemmer aldrig dine adgangsoplysninger. Importerede fakturaer sendes ikke igen og får ingen rykkere. Du kan køre begge apps side om side et stykke tid; sørg bare for, at fakturanumre ikke gentages. Fakturaer, hvis numre allerede findes i Billanta, springes over."
+          },
+          {
+            "q": "Kan Billanta lave ISDOC- og UBL-e-fakturaer?",
+            "a": "Ja, på alle planer inklusive gratisplanen. For hver faktura kan du downloade en ISDOC-fil til tjekkiske regnskabsprogrammer og en UBL-e-faktura i Peppol BIS 3.0-format, som slovakiske og andre udenlandske kunder beder om. Fakturoids prisliste indeholder ISDOC."
+          },
+          {
+            "q": "Kan jeg fakturere fra min telefon med Billanta, endda med stemmen?",
+            "a": "Ja. Billanta er en webapp, som du installerer på hjemmeskærmen på en iPhone eller Android-telefon. Den har endnu ingen app i butikkerne; det har Fakturoid. Du kan diktere en faktura eller sende den som en Telegram- eller WhatsApp-besked på alle planer, også gratisplanen. AI laver et udkast, og du udsteder det selv."
+          }
+        ]
+      },
+      "idoklad": {
+        "seoTitle": "Alternativ til iDoklad: sådan klarer Billanta sig",
+        "title": "Billanta eller iDoklad?",
+        "lead": "iDoklad er en udbredt online faktureringsapp fra producenten af regnskabsprogrammet Money. Vi har sammenlignet, hvordan den adskiller sig fra Billanta, og hvem hver af dem passer til.",
+        "suitsUs": [
+          "Du har mere end fem kunder og vil blive på en gratisplan.",
+          "Du vil have matchning af bankbetalinger og rykkere på den billigste betalte plan.",
+          "Du vil bruge AI-aflæsning af dokumenter jævnligt, ikke kun til nogle få prøvedokumenter.",
+          "Du vil have et overslag over skat og bidrag på hver faktura."
+        ],
+        "suitsThem": [
+          "Du fører dit regnskab i Money og vil have fakturering fra samme leverandør.",
+          "Du vil have en rigtig mobilapp til iOS eller Android.",
+          "Du har allerede iDoklad sat op, og dens begrænsninger generer dig ikke."
+        ],
+        "price": "Begge gratisplaner kan bruges, men de begrænser forskellige ting: iDoklad antallet af kunder, Billanta dokumenter pr. måned. På betalte planer handler forskellen mest om, hvad den billigste indeholder. Billantas har betalingsmatchning og rykkere; iDoklad kræver en højere plan til det.",
+        "switchTitle": "Sådan skifter du fra iDoklad",
+        "switchSteps": [
+          "I iDoklad markerer du dine udstedte fakturaer og eksporterer dem til Excel eller CSV. Eksportér kontakter fra adressebogen på samme måde.",
+          "I Billanta går du til Indstillinger → Import fra et andet system og vælger iDoklad. Importen genkender eksporten på kolonnerne og kortlægger dem selv; upload en .xlsx-fil, som den er.",
+          "Upload kontakter først og derefter fakturaer. Forhåndsvisningen viser kolonner, kunder og nummerering, og intet gemmes, før du bekræfter."
+        ],
+        "faq": [
+          {
+            "q": "Er Billanta billigere end iDoklad?",
+            "a": "Billantas billigste betalte plan, Start, koster 119 CZK om måneden ved årlig betaling; iDoklads billigste koster 187 CZK. Start indeholder også matchning af bankbetalinger og automatiske rykkere, som iDoklad forbeholder højere planer."
+          },
+          {
+            "q": "Hvorfor tæller iDoklads gratisplan kunder og Billantas dokumenter?",
+            "a": "Hver prisliste måler sin gratisplan forskelligt. iDoklad begrænser, hvor mange kunder du fakturerer (fem); Billanta, hvor mange dokumenter du udsteder om måneden (ti, derefter 5 CZK pr. stk.). Med mange forskellige kunder og færre fakturaer er Billanta bedre. Billantas gratisplan har også to gentagne fakturaer, AI-aflæsning af kvitteringer og import af historik."
+          },
+          {
+            "q": "Hvordan flytter jeg mine data fra iDoklad?",
+            "a": "Eksportér dine udstedte fakturaer og kontakter fra iDoklad til Excel eller CSV, og upload dem i Billanta under Indstillinger → Import fra et andet system. Der er ingen grund til at konvertere en .xlsx-fil. Importen genkender en iDoklad-eksport på kolonnenavnene, kortlægger dem selv og regner momssatsen ud fra beløbene. Kolonner, den ikke kender, kortlægger du manuelt i forhåndsvisningen."
+          },
+          {
+            "q": "Hvad kommer med fra iDoklad?",
+            "a": "Kunder med virksomhedsnummer, momsnummer og adresse, udstedte fakturaer med datoer, beløb, valuta og betalingsstatus og varelinjer, hvis eksporten har dem. Uden varelinjer dækker én linje hele beløbet. Kunder, du allerede har i Billanta, matches på virksomhedsnummer, ellers på navn, så intet bliver dubleret. Din næste faktura fortsætter efter det højeste importerede nummer, og hvis den gamle serie brugte et andet nummerformat, tilbyder forhåndsvisningen at beholde det."
+          },
+          {
+            "q": "Ændres der noget i min iDoklad-konto?",
+            "a": "Nej. Importen læser kun dine data; intet i iDoklad ændres eller slettes. Importerede fakturaer sendes ikke igen og får ingen rykkere. Du kan køre begge apps side om side et stykke tid; sørg bare for, at fakturanumre ikke gentages. Fakturaer, hvis numre allerede findes i Billanta, springes over."
+          },
+          {
+            "q": "Kan Billanta lave ISDOC- og UBL-e-fakturaer?",
+            "a": "Ja, på alle planer inklusive gratisplanen. For hver faktura kan du downloade en ISDOC-fil til tjekkiske regnskabsprogrammer og en UBL-e-faktura i Peppol BIS 3.0-format, som slovakiske og andre udenlandske kunder beder om. iDoklads prisliste indeholder ISDOC."
+          },
+          {
+            "q": "Kan jeg fakturere fra min telefon med Billanta, endda med stemmen?",
+            "a": "Ja. Billanta er en webapp, som du installerer på hjemmeskærmen på en iPhone eller Android-telefon. Den har endnu ingen app i butikkerne; det har iDoklad. Du kan diktere en faktura eller sende den som en Telegram- eller WhatsApp-besked på alle planer, også gratisplanen. AI laver et udkast, og du udsteder det selv."
+          }
+        ]
+      },
+      "superfaktura": {
+        "seoTitle": "Alternativ til SuperFaktura: sådan klarer Billanta sig",
+        "title": "Billanta eller SuperFaktura?",
+        "lead": "SuperFaktura kommer fra Slovakiet og har også en tjekkisk version. Billanta er en nyere faktureringsapp til begge lande med AI inkluderet. Hvor adskiller de sig, og hvornår er hver af dem det værd?",
+        "suitsUs": [
+          "Du fakturerer mere end fem kunder og vil ikke betale med det samme.",
+          "Du vil have gentagne fakturaer uden en højere plan.",
+          "Du har brug for API'et på en almindelig betalt plan, ikke kun den øverste.",
+          "Du vil diktere en faktura ind i din telefon eller sende den som en Telegram- eller WhatsApp-besked."
+        ],
+        "suitsThem": [
+          "Du vil også sende rykkere via SMS.",
+          "Du vil have en rigtig app til iOS eller Android.",
+          "Du har SuperFaktura forbundet med andre tjenester og vil ikke forbinde dem igen."
+        ],
+        "price": "De billigste betalte planer ligger tæt i pris. Forskellen er, hvad de indeholder: SuperFaktura har gentagne fakturaer og API'et kun på højere planer, Billanta på sin billigste betalte. Billanta indeholder også to gentagne fakturaer gratis.",
+        "switchTitle": "Sådan skifter du fra SuperFaktura",
+        "switchSteps": [
+          "I SuperFaktura vælger du perioden i fakturaoversigten og downloader listen som Excel eller CSV. Eksportér kundernes adressebog på samme måde.",
+          "I Billanta går du til Indstillinger → Import fra et andet system og vælger SuperFaktura. Importen genkender eksporten på kolonnerne og kortlægger dem selv; upload en .xlsx-fil, som den er.",
+          "Upload kontakter først og derefter fakturaer. Forhåndsvisningen viser kolonner, kunder og nummerering, og intet gemmes, før du bekræfter."
+        ],
+        "faq": [
+          {
+            "q": "Er Billanta billigere end SuperFaktura?",
+            "a": "De billigste betalte planer ligger tæt: Billanta Start koster 119 CZK om måneden ved årlig betaling, SuperFaktura 129 CZK. SuperFaktura forbeholder gentagne fakturaer og API'et højere planer. På gratisplanerne begrænser SuperFaktura kunder til fem, Billanta dokumenter til ti om måneden, derefter 5 CZK pr. stk."
+          },
+          {
+            "q": "Hvordan flytter jeg mine data fra SuperFaktura?",
+            "a": "Download fakturaoversigten og kundernes adressebog fra SuperFaktura som Excel eller CSV, og upload dem i Billanta under Indstillinger → Import fra et andet system. Importen genkender både tjekkiske og slovakiske SuperFaktura-eksporter på kolonnenavnene, også fakturaer i euro, og holder et slovakisk momsnummer (IČ DPH) adskilt fra skattenummeret. Kolonner, den ikke kender, kortlægger du manuelt i forhåndsvisningen."
+          },
+          {
+            "q": "Hvad kommer med fra SuperFaktura?",
+            "a": "Kunder med virksomhedsnummer, momsnummer og adresse, udstedte fakturaer med datoer, beløb, valuta og betalingsstatus og varelinjer, hvis eksporten har dem. Uden varelinjer dækker én linje hele beløbet. Kunder, du allerede har i Billanta, matches på virksomhedsnummer, ellers på navn, så intet bliver dubleret. Din næste faktura fortsætter efter det højeste importerede nummer, og hvis den gamle serie brugte et andet nummerformat, tilbyder forhåndsvisningen at beholde det."
+          },
+          {
+            "q": "Ændres der noget i min SuperFaktura-konto?",
+            "a": "Nej. Importen læser kun dine data; intet i SuperFaktura ændres eller slettes. Importerede fakturaer sendes ikke igen og får ingen rykkere. Du kan køre begge apps side om side et stykke tid; sørg bare for, at fakturanumre ikke gentages. Fakturaer, hvis numre allerede findes i Billanta, springes over."
+          },
+          {
+            "q": "Kan Billanta lave ISDOC- og UBL-e-fakturaer?",
+            "a": "Ja, på alle planer inklusive gratisplanen. For hver faktura kan du downloade en ISDOC-fil til tjekkiske regnskabsprogrammer og en UBL-e-faktura i Peppol BIS 3.0-format, som slovakiske og andre udenlandske kunder beder om. SuperFakturas prisliste indeholder ISDOC."
+          },
+          {
+            "q": "Kan jeg fakturere fra min telefon med Billanta, endda med stemmen?",
+            "a": "Ja. Billanta er en webapp, som du installerer på hjemmeskærmen på en iPhone eller Android-telefon. Den har endnu ingen app i butikkerne; det har SuperFaktura. Du kan diktere en faktura eller sende den som en Telegram- eller WhatsApp-besked på alle planer, også gratisplanen. AI laver et udkast, og du udsteder det selv."
+          },
+          {
+            "q": "Sender Billanta rykkere?",
+            "a": "Ja, på e-mail: automatisk på betalte planer, manuelt på gratisplanen. Billanta sender endnu ikke rykkere via SMS; det gør SuperFaktura."
+          }
+        ]
+      },
+      "vyfakturuj": {
+        "seoTitle": "Alternativ til Vyfakturuj: sådan klarer Billanta sig",
+        "title": "Billanta eller Vyfakturuj?",
+        "lead": "Vyfakturuj er en tjekkisk online faktureringsapp med mobilapps og udenlandske valutaer selv på gratisplanen. Vi har sammenlignet den med Billanta punkt for punkt.",
+        "suitsUs": [
+          "Du vil have en gratisplan uden grænse for antal kunder.",
+          "Du leder efter en billigere startplan med matchning af bankbetalinger.",
+          "Du vil også have gentagne fakturaer på gratisplanen.",
+          "Du aflæser kvitteringer fra fotos eller dikterer fakturaer ind i din telefon."
+        ],
+        "suitsThem": [
+          "Du fakturerer i udenlandske valutaer og vil have det på gratisplanen.",
+          "Du vil have en rigtig app til iOS eller Android.",
+          "Vyfakturuj fungerer for dig, og du har ikke flere kunder, end dens gratisplan tillader."
+        ],
+        "price": "Vyfakturujs billigste betalte plan koster mere og tilbyder kun gentagne fakturaer på en højere plan. Billanta indeholder to gentagne fakturaer gratis, og gratisplanen har ingen grænse for antal kunder.",
+        "switchTitle": "Sådan skifter du fra Vyfakturuj",
+        "switchSteps": [
+          "I Vyfakturuj filtrerer du de udstedte fakturaer for den periode, du vil flytte, og downloader dem til CSV eller Excel, helst med varelinjer. Eksportér kontakter separat.",
+          "I Billanta går du til Indstillinger → Import fra et andet system og vælger Vyfakturuj. Importen genkender eksporten på kolonnerne og kortlægger dem selv; upload en .xlsx-fil, som den er.",
+          "Upload kontakter først og derefter fakturaer. Forhåndsvisningen viser kolonner, kunder og nummerering, og intet gemmes, før du bekræfter."
+        ],
+        "faq": [
+          {
+            "q": "Er Billanta billigere end Vyfakturuj?",
+            "a": "Ja. Billanta Start koster 119 CZK om måneden ved årlig betaling; Vyfakturujs billigste plan koster 175 CZK. Vyfakturuj tilbyder kun gentagne fakturaer på en højere plan, Billanta indeholder to gratis. Vyfakturujs gratisplan er begrænset til fem kunder, Billantas til ti dokumenter om måneden uden grænse for antal kunder."
+          },
+          {
+            "q": "Hvordan flytter jeg fakturaer fra Vyfakturuj?",
+            "a": "Eksportér dokumentlisten til CSV eller Excel, helst med varelinjer, og upload den i Billanta under Indstillinger → Import fra et andet system. Importen genkender en Vyfakturuj-eksport på kolonnerne og tager varelinjerne med linje for linje med antal, pris og momssats. Kolonner, den ikke kender, kortlægger du manuelt i forhåndsvisningen."
+          },
+          {
+            "q": "Hvad kommer med fra Vyfakturuj?",
+            "a": "Kunder med virksomhedsnummer, momsnummer og adresse, udstedte fakturaer med datoer, beløb, valuta og betalingsstatus og varelinjer, hvis eksporten har dem. Uden varelinjer dækker én linje hele beløbet. Kunder, du allerede har i Billanta, matches på virksomhedsnummer, ellers på navn, så intet bliver dubleret. Din næste faktura fortsætter efter det højeste importerede nummer, og hvis den gamle serie brugte et andet nummerformat, tilbyder forhåndsvisningen at beholde det."
+          },
+          {
+            "q": "Ændres der noget i min Vyfakturuj-konto?",
+            "a": "Nej. Importen læser kun dine data; intet i Vyfakturuj ændres eller slettes. Importerede fakturaer sendes ikke igen og får ingen rykkere. Du kan køre begge apps side om side et stykke tid; sørg bare for, at fakturanumre ikke gentages. Fakturaer, hvis numre allerede findes i Billanta, springes over."
+          },
+          {
+            "q": "Kan Billanta lave ISDOC- og UBL-e-fakturaer?",
+            "a": "Ja, på alle planer inklusive gratisplanen. For hver faktura kan du downloade en ISDOC-fil til tjekkiske regnskabsprogrammer og en UBL-e-faktura i Peppol BIS 3.0-format, som slovakiske og andre udenlandske kunder beder om. Vyfakturujs prisliste indeholder ISDOC."
+          },
+          {
+            "q": "Kan jeg fakturere fra min telefon med Billanta, endda med stemmen?",
+            "a": "Ja. Billanta er en webapp, som du installerer på hjemmeskærmen på en iPhone eller Android-telefon. Den har endnu ingen app i butikkerne; det har Vyfakturuj. Du kan diktere en faktura eller sende den som en Telegram- eller WhatsApp-besked på alle planer, også gratisplanen. AI laver et udkast, og du udsteder det selv."
+          },
+          {
+            "q": "Kan Billanta fakturere i udenlandsk valuta?",
+            "a": "Ja, på alle planer. For en faktura i euro eller en anden valuta udfylder Billanta selv den tjekkiske nationalbanks kurs. Importen bevarer også valuta og kurs."
+          }
+        ]
+      },
+      "bitfaktura": {
+        "seoTitle": "Alternativ til BitFaktura: sådan klarer Billanta sig",
+        "title": "Billanta eller BitFaktura?",
+        "lead": "BitFaktura har meget med i sine basisplaner, men gratisplanen er meget smal. Og BitFaktura er den app, det er nemmest at flytte fra til Billanta, inklusive originale PDF-filer.",
+        "suitsUs": [
+          "Du udsteder mere end én faktura om måneden og vil ikke betale for det.",
+          "Du vil have matchning af bankbetalinger på den billigste betalte plan.",
+          "Du har også brug for gentagne fakturaer på gratisplanen.",
+          "Du vil diktere en faktura ind i din telefon eller tage et billede af en kvittering."
+        ],
+        "suitsThem": [
+          "Du vil have automatiske rykkere på gratisplanen.",
+          "Du har brug for API'et på gratisplanen.",
+          "Du fakturerer i udenlandsk valuta og vil vælge mellem ČNB- og ECB-kursen."
+        ],
+        "price": "BitFakturas gratisplan dækker cirka én faktura om måneden; Billantas dækker ti dokumenter, og hvert ud over det betales separat. De billigste betalte planer ligger tæt i pris, men Billantas indeholder allerede matchning af bankbetalinger.",
+        "switchTitle": "Sådan skifter du fra BitFaktura",
+        "switchSteps": [
+          "I BitFaktura åbner du Indstillinger → Kontoindstillinger → Integrationer og kopierer API-autorisationskoden. Uden den kan en eksport af fakturaer til CSV også bruges.",
+          "I Billanta går du til Indstillinger → Import fra et andet system, vælger BitFaktura og indtaster kontonavnet og koden eller uploader eksporten.",
+          "Billanta indlæser dine fakturaer med deres originale PDF-filer og hele kontaktlisten. En serie som 1/09/2025 fortsætter, og du ser en forhåndsvisning, før du gemmer."
+        ],
+        "faq": [
+          {
+            "q": "Hvor mange fakturaer kan jeg udstede gratis i Billanta sammenlignet med BitFaktura?",
+            "a": "BitFakturas gratisplan dækker cirka én faktura om måneden; Billantas dækker ti dokumenter, uanset hvor mange kunder du har, derefter 5 CZK pr. stk. De billigste betalte planer ligger tæt (Billanta Start 119 CZK om måneden ved årlig betaling, BitFaktura 129 CZK), men Billantas indeholder allerede matchning af bankbetalinger."
+          },
+          {
+            "q": "Hvordan flytter jeg mine data fra BitFaktura?",
+            "a": "API'et er nemmest: kopiér autorisationskoden fra Indstillinger → Kontoindstillinger → Integrationer i BitFaktura, og indtast den i Billanta sammen med dit kontonavn. Uden koden eksporterer du dine fakturaer til CSV eller Excel; importen genkender en BitFaktura-eksport på kolonnerne. Kolonner, den ikke kender, kortlægger du manuelt i forhåndsvisningen."
+          },
+          {
+            "q": "Kommer faktura-PDF'erne med fra BitFaktura?",
+            "a": "Ja, via API'et. Billanta henter fakturaer med deres originale PDF-filer, hele adressebogen inklusive kontakter, du endnu ikke har faktureret, valutakurser og betalingsmetoder. En CSV-eksport har ikke PDF'erne med."
+          },
+          {
+            "q": "Hvad kommer med fra BitFaktura?",
+            "a": "Kunder med virksomhedsnummer, momsnummer og adresse, udstedte fakturaer med datoer, beløb, valuta og betalingsstatus og varelinjer, hvis eksporten har dem. Uden varelinjer dækker én linje hele beløbet. Kunder, du allerede har i Billanta, matches på virksomhedsnummer, ellers på navn, så intet bliver dubleret. Din næste faktura fortsætter efter det højeste importerede nummer, og hvis den gamle serie brugte et andet nummerformat, tilbyder forhåndsvisningen at beholde det."
+          },
+          {
+            "q": "Ændres der noget i min BitFaktura-konto?",
+            "a": "Nej. Importen læser kun dine data; intet i BitFaktura ændres eller slettes. Via API'et sender Billanta kun læseforespørgsler og gemmer aldrig dine adgangsoplysninger. Importerede fakturaer sendes ikke igen og får ingen rykkere. Du kan køre begge apps side om side et stykke tid; sørg bare for, at fakturanumre ikke gentages. Fakturaer, hvis numre allerede findes i Billanta, springes over."
+          },
+          {
+            "q": "Kan Billanta lave ISDOC- og UBL-e-fakturaer?",
+            "a": "Ja, på alle planer inklusive gratisplanen. For hver faktura kan du downloade en ISDOC-fil til tjekkiske regnskabsprogrammer og en UBL-e-faktura i Peppol BIS 3.0-format, som slovakiske og andre udenlandske kunder beder om. BitFakturas prisliste har kun ISDOC på betalte planer."
+          },
+          {
+            "q": "Kan jeg fakturere fra min telefon med Billanta, endda med stemmen?",
+            "a": "Ja. Billanta er en webapp, som du installerer på hjemmeskærmen på en iPhone eller Android-telefon. Den har endnu ingen app i butikkerne. Du kan diktere en faktura eller sende den som en Telegram- eller WhatsApp-besked på alle planer, også gratisplanen. AI laver et udkast, og du udsteder det selv."
+          }
+        ]
+      },
+      "kros": {
+        "seoTitle": "Alternativ til KROS Fakturácia: sammenlignet med Billanta",
+        "title": "Billanta eller KROS Fakturácia?",
+        "lead": "KROS Fakturácia er faktureringsprogrammet fra KROS, et slovakisk firma, der også laver regnskabsprogrammer. Billanta er en nyere faktureringsapp til Slovakiet og Tjekkiet med AI inkluderet. Hvor adskiller de sig, og hvornår giver hver af dem mening?",
+        "suitsUs": [
+          "Du er momsregistreret og vil starte gratis. KROS' gratisplan er kun for ikke-momsregistrerede.",
+          "Du fakturerer mere end fem kunder og vil ikke betale med det samme.",
+          "Du vil have gentagne fakturaer og API'et med i planens pris, ikke som tilkøb.",
+          "Du vil have den slovakiske momsangivelse, kontrolerklæring og EU-salgsliste udarbejdet direkte fra dine fakturaer.",
+          "Du vil diktere en faktura ind i din telefon eller sende den som en Telegram- eller WhatsApp-besked."
+        ],
+        "suitsThem": [
+          "Din revisor bruger KROS' regnskabsprogrammer (Alfa plus, Omega), og du vil have en direkte forbindelse.",
+          "Du vil indsende din selvangivelse for indkomstskat fra samme program.",
+          "Du fakturerer sjældent, er ikke momsregistreret, og fem kunder er nok."
+        ],
+        "price": "Den billigste betalte KROS-plan koster 5,90 € om måneden ved årlig betaling, Billanta Start 4,99 €. Gentagne fakturaer (1,90 €) og API'et (4,90 €) er ekstra tilkøb på KROS' lavere planer; Billanta har dem med i alle betalte planer, og to gentagne fakturaer er gratis.",
+        "switchTitle": "Sådan skifter du fra KROS Fakturácia",
+        "switchSteps": [
+          "I KROS Fakturácia markerer du dine udstedte fakturaer og eksporterer dem til Excel eller CSV. Eksportér dine partnere på samme måde.",
+          "I Billanta går du til Indstillinger → Import fra et andet system og vælger KROS. Importen genkender eksporten på kolonnerne og kortlægger dem selv; upload en .xlsx-fil, som den er.",
+          "Upload kontakter først og derefter fakturaer. Forhåndsvisningen viser kolonner, kunder og nummerering, og intet gemmes, før du bekræfter."
+        ],
+        "faq": [
+          {
+            "q": "Er Billanta billigere end KROS Fakturácia?",
+            "a": "Den billigste betalte KROS-plan koster 5,90 € om måneden ved årlig betaling, Billanta Start 4,99 €. Gentagne fakturaer og API'et er ekstra tilkøb på KROS' lavere planer; Billanta har dem med. KROS tilbyder kun en gratisplan til ikke-momsregistrerede med fem kunder; Billantas gratisplan er for alle med ti dokumenter om måneden."
+          },
+          {
+            "q": "Hvordan flytter jeg mine data fra KROS Fakturácia?",
+            "a": "Eksportér dine udstedte fakturaer og partnere til Excel eller CSV, og upload dem i Billanta under Indstillinger → Import fra et andet system; en .xlsx-fil skal ikke konverteres. Importen genkender de slovakiske KROS-kolonnenavne, fakturaer i euro og momsnumre og regner momssatsen ud fra beløbene. Kolonner, den ikke kender, kortlægger du manuelt i forhåndsvisningen."
+          },
+          {
+            "q": "Hvad kommer med fra KROS Fakturácia?",
+            "a": "Kunder med virksomhedsnummer, momsnummer og adresse, udstedte fakturaer med datoer, beløb, valuta og betalingsstatus og varelinjer, hvis eksporten har dem. Uden varelinjer dækker én linje hele beløbet. Kunder, du allerede har i Billanta, matches på virksomhedsnummer, ellers på navn, så intet bliver dubleret. Din næste faktura fortsætter efter det højeste importerede nummer, og hvis den gamle serie brugte et andet nummerformat, tilbyder forhåndsvisningen at beholde det."
+          },
+          {
+            "q": "Ændres der noget i min KROS Fakturácia-konto?",
+            "a": "Nej. Importen læser kun dine data; intet i KROS Fakturácia ændres eller slettes. Importerede fakturaer sendes ikke igen og får ingen rykkere. Du kan køre begge apps side om side et stykke tid; sørg bare for, at fakturanumre ikke gentages. Fakturaer, hvis numre allerede findes i Billanta, springes over."
+          },
+          {
+            "q": "Kan Billanta håndtere den obligatoriske slovakiske eFaktúra fra 2027?",
+            "a": "Billanta laver allerede en UBL-e-fakturafil i Peppol BIS 3.0-format. Afsendelse via Peppol-netværket, som kravet stiller fra 1. januar 2027, er på vej. KROS har annonceret det til efteråret 2026."
+          },
+          {
+            "q": "Kan jeg fakturere fra min telefon med Billanta, endda med stemmen?",
+            "a": "Ja. Billanta er en webapp, som du installerer på hjemmeskærmen på en iPhone eller Android-telefon. Den har endnu ingen app i butikkerne. Du kan diktere en faktura eller sende den som en Telegram- eller WhatsApp-besked på alle planer, også gratisplanen. AI laver et udkast, og du udsteder det selv."
+          },
+          {
+            "q": "Udarbejder Billanta de slovakiske momsangivelser?",
+            "a": "Ja. Fra Plus-planen bygger den XML-filerne til momsangivelsen, kontrolerklæringen og EU-salgslisten ud fra dine fakturaer og udgifter, klar til indsendelse på den slovakiske skatteforvaltnings portal."
+          }
+        ]
+      },
+      "billdu": {
+        "seoTitle": "Alternativ til Billdu: sammenlignet med Billanta",
+        "title": "Billanta eller Billdu?",
+        "lead": "Billdu er en slovakisk faktureringsapp bygget primært til mobilen, som også bruges i udlandet. Billanta er en nyere faktureringsapp til Slovakiet og Tjekkiet med AI inkluderet. Hvor adskiller de sig, og hvornår giver hver af dem mening?",
+        "suitsUs": [
+          "Du vil fakturere gratis for altid, ikke kun i en prøveperiode.",
+          "Du har mere end ti kunder og vil ikke have en højere plan bare af den grund.",
+          "Du vil have gentagne fakturaer og API'et uden den øverste plan.",
+          "Du vil have matchning af bankbetalinger, PAY by square og den slovakiske momsangivelse med kontrolerklæring.",
+          "Du vil diktere en faktura ind i din telefon eller sende den som en Telegram- eller WhatsApp-besked."
+        ],
+        "suitsThem": [
+          "Du vil have en rigtig iOS- eller Android-app og fakturerer mest fra din telefon.",
+          "Du har brug for en stregkodescanner eller kassebon til en butik.",
+          "Du fakturerer også kunder uden for Slovakiet og Tjekkiet og vil have en app, der er kendt i udlandet."
+        ],
+        "price": "Den billigste Billdu-plan, Lite, koster 4,99 € om måneden ved årlig betaling, det samme som Billanta Start, men den er begrænset til ti kunder. Ved månedlig betaling koster Billdu Lite 7,99 € og Billanta Start 5,99 €. Billdu forbeholder gentagne fakturaer og API'et sin øverste plan.",
+        "switchTitle": "Sådan skifter du fra Billdu",
+        "switchSteps": [
+          "I Billdus webapp åbner du fakturalisten og downloader dokumenteksporten som CSV eller Excel, hvis din plan tillader det. Eksportér kunder separat.",
+          "I Billanta går du til Indstillinger → Import fra et andet system og vælger Billdu. Importen genkender eksporten på kolonnerne og kortlægger dem selv; upload en .xlsx-fil, som den er.",
+          "Upload kontakter først og derefter fakturaer. Forhåndsvisningen viser kolonner, kunder og nummerering, og intet gemmes, før du bekræfter."
+        ],
+        "faq": [
+          {
+            "q": "Er Billanta billigere end Billdu?",
+            "a": "Ved årlig betaling koster både Billdu Lite og Billanta Start 4,99 € om måneden, men Billdu Lite er begrænset til ti kunder. Ved månedlig betaling koster Billdu Lite 7,99 € og Billanta Start 5,99 €. Billdu forbeholder gentagne fakturaer og API'et sin øverste plan."
+          },
+          {
+            "q": "Har Billanta en gratisplan? Det har Billdu ikke.",
+            "a": "Ja, for altid, ikke kun en prøveperiode. Ti dokumenter om måneden uden grænse for antal kunder, derefter 0,20 € pr. stk., to gentagne fakturaer, AI-aflæsning af kvitteringer og fakturering med stemmen. Matchning af bankbetalinger og automatiske rykkere følger med de betalte planer."
+          },
+          {
+            "q": "Hvordan flytter jeg mine data fra Billdu?",
+            "a": "I Billdus webapp downloader du eksporterne af dokumenter og kunder som CSV eller Excel og uploader dem i Billanta under Indstillinger → Import fra et andet system. Importen forstår Billdus engelske kolonnenavne, omregner betalingsstatus og datoer og læser “Client ID” som virksomhedsnummeret. Kolonner, den ikke kender, kortlægger du manuelt i forhåndsvisningen."
+          },
+          {
+            "q": "Hvad kommer med fra Billdu?",
+            "a": "Kunder med virksomhedsnummer, momsnummer og adresse, udstedte fakturaer med datoer, beløb, valuta og betalingsstatus og varelinjer, hvis eksporten har dem. Uden varelinjer dækker én linje hele beløbet. Kunder, du allerede har i Billanta, matches på virksomhedsnummer, ellers på navn, så intet bliver dubleret. Din næste faktura fortsætter efter det højeste importerede nummer, og hvis den gamle serie brugte et andet nummerformat, tilbyder forhåndsvisningen at beholde det."
+          },
+          {
+            "q": "Ændres der noget i min Billdu-konto?",
+            "a": "Nej. Importen læser kun dine data; intet i Billdu ændres eller slettes. Importerede fakturaer sendes ikke igen og får ingen rykkere. Du kan køre begge apps side om side et stykke tid; sørg bare for, at fakturanumre ikke gentages. Fakturaer, hvis numre allerede findes i Billanta, springes over."
+          },
+          {
+            "q": "Kan Billanta håndtere den obligatoriske slovakiske eFaktúra fra 2027?",
+            "a": "Billanta laver allerede en UBL-e-fakturafil i Peppol BIS 3.0-format. Afsendelse via Peppol-netværket, som kravet stiller fra 1. januar 2027, er på vej. Billdu har også annonceret det inden starten af 2027."
+          },
+          {
+            "q": "Kan jeg fakturere fra min telefon med Billanta, endda med stemmen?",
+            "a": "Ja. Billanta er en webapp, som du installerer på hjemmeskærmen på en iPhone eller Android-telefon. Den har endnu ingen app i butikkerne; det har Billdu. Du kan diktere en faktura eller sende den som en Telegram- eller WhatsApp-besked på alle planer, også gratisplanen. AI laver et udkast, og du udsteder det selv."
+          }
+        ]
+      }
+    }
+  },
   "twoFactor": {
     "notice": {
       "title": "Totrinsbekræftelse er påkrævet",
