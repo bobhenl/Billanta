@@ -29,8 +29,11 @@ export async function MarketingFooter() {
   const tTemplates = await getTranslations('invoiceTemplates');
   const [locale, partners] = await Promise.all([getLocale(), fetchPartners({ footer: true })]);
 
-  // One style for every entry, none coloured like a call to action.
-  const linkClass = 'text-left text-muted-foreground transition-colors hover:text-foreground hover:underline underline-offset-4';
+  // One style for every entry, none coloured like a call to action. min-h-6
+  // gives each link a 24 px touch target (WCAG 2.5.8); the lists drop their
+  // row gap for it, so the columns stay about as tall as before.
+  const linkClass =
+    'inline-flex min-h-6 items-center text-left text-muted-foreground transition-colors hover:text-foreground hover:underline underline-offset-4';
 
   const columns: { href: string; label: string; external?: boolean }[][] = [
     [
@@ -97,7 +100,7 @@ export async function MarketingFooter() {
           {/* Two columns on phones, three on a tablet, all five from lg. Each column is its own list, so a long label only lengthens its own column. */}
           <nav aria-label={t('navLabel')} className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3 lg:grid-cols-5">
             {columns.map((links, i) => (
-              <ul key={i} className="space-y-1">
+              <ul key={i}>
                 {links.map((link) => (
                   <li key={link.href}>
                     {link.external ? (

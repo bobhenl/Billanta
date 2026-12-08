@@ -80,11 +80,12 @@ export function LanguageSwitcher({
   return (
     <details ref={ref} data-menu className={cn('group relative shrink-0', className)}>
       <summary
-        aria-label={t('label')}
         title={t('label')}
         className="flex h-9 cursor-pointer list-none items-center gap-1 rounded-full px-2.5 text-xs font-bold uppercase tracking-wide text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground group-open:bg-secondary group-open:text-foreground [&::-webkit-details-marker]:hidden"
       >
         <Globe className="h-4 w-4" aria-hidden="true" />
+        {/* Hidden text instead of aria-label, so the spoken name still contains the visible code (WCAG 2.5.3). */}
+        <span className="sr-only normal-case">{t('label')}: </span>
         {locale}
         <ChevronDown className="h-3.5 w-3.5 transition-transform group-open:rotate-180" aria-hidden="true" />
       </summary>
