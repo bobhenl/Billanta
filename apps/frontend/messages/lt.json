@@ -6460,6 +6460,21 @@
     },
     "recurringLink": "Periodinė"
   },
+  "netEstimate": {
+    "label": "Jums lieka",
+    "flatRate": "Fiksuotos išlaidos",
+    "rate": "fiksuotos {rate} %",
+    "noFlat": "be fiksuotų išlaidų",
+    "lines": {
+      "withoutVat": "Be PVM",
+      "fee": "Mokėjimo mokestis",
+      "fxLoss": "Konvertavimo nuostolis",
+      "fxGain": "Konvertavimo pelnas",
+      "tax": "Pajamų mokestis 15 %",
+      "insurance": "Socialinis + sveikatos",
+      "caveat": "Mažiausias įvertis: kol jūsų metai neišnaudoja mokesčio lengvatos ir minimalių avansų, jums lieka iki {full}."
+    }
+  },
   "featurePages": {
     "indexTitle": "Sąskaitų išrašymo funkcijos",
     "indexHeading": "Viskas, ko reikia sąskaitoms išrašyti laisvai samdomiems ir mažoms įmonėms",
@@ -13504,6 +13519,209 @@
       ]
     }
   },
+  "taxReturn": {
+    "metaTitle": "Mokesčių deklaracijos suvestinė",
+    "title": "Mokesčių deklaracijos suvestinė už {year}",
+    "titleSk": "Mokesčių deklaracijos suvestinė už {year} (Slovakija)",
+    "back": "Ataskaitos",
+    "notAdvice": "Tai jūsų dokumentų suvestinė, ne mokesčių konsultacija. Prieš teikdami patikrinkite skaičius, jei reikia – su buhalteriu. Už tai, ką pateikiate, atsakote jūs.",
+    "noTenant": "Pirmiausia užpildykite įmonės sąskaitų duomenis.",
+    "loadError": "Nepavyko įkelti suvestinės. Bandykite po akimirkos.",
+    "ratesUnavailable": "Kai kurie užsienio valiutos dokumentai neturi valiutos kurso, ir jo rasti nepavyko. Bandykite po akimirkos.",
+    "yearLabel": "Metai",
+    "downloadPdf": "Atsisiųsti PDF",
+    "downloadCsv": "Atsisiųsti CSV",
+    "runningYear": "{year} m. dar nesibaigė: skaičiai keisis iki metų pabaigos, o deklaracija teikiama kitais metais.",
+    "income": "Pajamos iš apmokėtų sąskaitų",
+    "incomeAccrual": "Pajamos iš išrašytų sąskaitų",
+    "invoiceCount": "Dokumentų: {count}, atėmus kreditines sąskaitas",
+    "actualExpenses": "Faktinės išlaidos iš viso",
+    "expenseCount": "Išlaidų: {count}",
+    "basisCash": "Pinigų principo apskaita: pajamos pagal apmokėjimo dieną, išlaidos pagal mokėjimo dieną.",
+    "basisAccrual": "Buhalterinė apskaita: pajamos pagal tiekimo datą.",
+    "vatPayerYes": "Esate PVM mokėtojas, sumos be PVM.",
+    "vatPayerNo": "Nesate PVM mokėtojas, sumos su visais mokesčiais.",
+    "missingRates": "Neįtraukta užsienio valiutos dokumentų be kurso: {count}.",
+    "categoriesTitle": "Išlaidos pagal kategorijas",
+    "uncategorised": "Be kategorijos",
+    "noExpenses": "Šiais metais išlaidų nėra.",
+    "legalEntity": "Įmonė teikia pelno mokesčio deklaraciją (DPPO). Fiksuotos išlaidos ir fiksuotas mokestis netaikomi, o pelną lemia apskaita – šias sumas naudokite kaip kryžminę patikrą.",
+    "legalEntitySk": "Įmonė teikia pelno mokesčio deklaraciją (DPPO). Fiksuotos išlaidos netaikomos, o pelną lemia apskaita – šias sumas naudokite kaip kryžminę patikrą.",
+    "flatTitle": "Fiksuotos išlaidos ar faktinės išlaidos",
+    "flatTitleSk": "Fiksuotos išlaidos ar faktinės išlaidos",
+    "flatLead": "Pagal Čekijos pajamų mokesčio įstatymo 7 straipsnio 7 dalį vietoj faktinių išlaidų galite nurodyti pajamų dalį. Tarifas priklauso nuo veiklos, kiekviena turi metinę ribą.",
+    "flatLeadSk": "Slovakijoje yra vienas fiksuotas tarifas (ZDP 6 str. 10 d.) su metine riba; sumokėtas draudimas atimamas papildomai.",
+    "rateLabel": "Jūsų veikla",
+    "rates": {
+      "30": "30 % – verslo turto nuoma.",
+      "40": "40 % – laisvosios profesijos ir kitas verslas pagal specialius įstatymus, autorinės pajamos.",
+      "60": "60 % – kiti verslai (dauguma laisvųjų, kvalifikuotų ir licencijuojamų verslų).",
+      "80": "80 % – amatai, žemės ūkis, miškų ir vandens ūkis."
+    },
+    "flatRow": "Fiksuotas tarifas {rate} % (daugiausia {cap})",
+    "capped": "riba",
+    "better": {
+      "flat": "Fiksuotas {rate} % tarifas jums duoda didesnes išlaidas nei faktinės išlaidos.",
+      "actual": "Jūsų faktinės išlaidos didesnės nei fiksuotas {rate} % tarifas.",
+      "equal": "Fiksuotas {rate} % tarifas ir faktinės išlaidos išeina vienodai."
+    },
+    "estimateTitle": "Apytikslis mokesčių ir draudimo įvertis",
+    "estimateLead": "Pajamų mokestis po pagrindinės mokėtojo lengvatos ir metų socialinis bei sveikatos draudimas pagal šių metų tarifus ir minimumus.",
+    "estimateLeadSk": "Pajamų mokestis po pagrindinio asmeninio neapmokestinamojo dydžio ir metų draudimas pagal šių metų tarifus.",
+    "option": {
+      "flat_expenses": "Fiksuotos išlaidos",
+      "actual_expenses": "Faktinės išlaidos"
+    },
+    "expenses": "Išlaidos",
+    "profit": "Pelnas",
+    "tax": "Pajamų mokestis",
+    "social": "Socialinis draudimas",
+    "health": "Sveikatos draudimas",
+    "socialSk": "Sumokėtas socialinis draudimas",
+    "healthSk": "Metų sveikatos draudimas",
+    "total": "Iš viso per metus",
+    "skInsuranceNote": "Sumokėtas draudimas imamas iš avansų skiltyje Nustatymai → Sąskaitų duomenys ir mažina mokesčio bazę abiem atvejais.",
+    "noParams": "{year} m. tarifai ir ribos dar nepaskelbti, todėl mokesčių įverčio nėra. Sumos ir terminai galioja.",
+    "flatTaxTitle": "Fiksuotas mokestis (paušální daň)",
+    "flatTaxLead": "Vienas mėnesinis mokėjimas, apimantis pajamų mokestį, socialinį ir sveikatos draudimą (ZDP 2a str.). Ne PVM mokėtojams, kurių pajamos iki 2 mln. CZK; prisijungiate pranešę iki sausio 10 d.",
+    "flatTaxBand": "Su tokiomis pajamomis būtumėte {band} grupėje: {total} per metus.",
+    "flatTaxNo": {
+      "vat_payer": "PVM mokėtojas fiksuoto mokesčio taikyti negali.",
+      "over_limit": "Su tokiomis pajamomis fiksuotas mokestis negalimas (riba 2 mln. CZK, žemesniems fiksuotiems tarifams mažesnė).",
+      "no_data": "Trūksta šių metų fiksuoto mokesčio sumų."
+    },
+    "best": {
+      "flat_tax": "Pagal šį įvertį pigiausias yra fiksuotas mokestis.",
+      "flat_expenses": "Pagal šį įvertį pigiausias yra įprastas režimas su fiksuotomis išlaidomis.",
+      "actual_expenses": "Pagal šį įvertį pigiausias yra įprastas režimas su faktinėmis išlaidomis."
+    },
+    "inFlatTaxRegime": "Pagal jūsų nustatymus taikote fiksuoto mokesčio režimą. Jei per metus iš jo neišėjote ir neviršijote ribos, paprastai neteikiate nei deklaracijos, nei draudimo ataskaitų.",
+    "flatTaxCalculator": "Visas palyginimas fiksuoto mokesčio skaičiuoklėje",
+    "deadlinesTitle": "Pateikimo terminai",
+    "deadline": {
+      "CZ": {
+        "paper": "Popieriuje",
+        "electronic": "Elektroniniu būdu (duomenų dėžutė, Moje daně)",
+        "advisor": "Per mokesčių konsultantą (įgaliojimas pateiktas iki pirmojo termino)"
+      },
+      "SK": {
+        "paper": "Įprastas terminas",
+        "extended": "Pranešus apie pratęsimą"
+      }
+    },
+    "diffTitle": "Čekija ir Slovakija – skirtumai",
+    "diff": {
+      "cz": "Čekija",
+      "sk": "Slovakija",
+      "flatLabel": "Fiksuotos išlaidos",
+      "flatCz": "Pagal veiklą: {caps}.",
+      "flatSk": "Vienas fiksuotas {rate} % tarifas, daugiausia {cap} per metus.",
+      "deadlineLabel": "Deklaracijos terminas",
+      "deadlineCz": "{paper} popieriuje, {electronic} elektroniniu būdu, {advisor} per mokesčių konsultantą.",
+      "deadlineSk": "{paper}; pranešus mokesčių inspekcijai – {extended} (iki 6 mėnesių su užsienio pajamomis).",
+      "insuranceLabel": "Draudimas",
+      "insuranceCz": "Savarankiškai dirbančio asmens draudimas nėra mokesčių išlaida (ZDP 25 str.).",
+      "insuranceSk": "Sumokėtas draudimas atimamas iš mokesčio bazės, taip pat ir prie fiksuotų išlaidų.",
+      "flatTaxLabel": "Fiksuotas mokestis",
+      "flatTaxCz": "Taip, ne PVM mokėtojams, kurių pajamos iki 2 mln. CZK.",
+      "flatTaxSk": "Ne. Esant mažesnėms pajamoms taikomas sumažintas 15 % pajamų mokesčio tarifas.",
+      "formLabel": "Ką teikiate",
+      "formCz": "Gyventojo pajamų mokesčio deklaraciją, o per mėnesį – ataskaitas ČSSZ ir sveikatos draudimo įstaigai.",
+      "formSk": "B tipo mokesčių deklaraciją; Socialinio draudimo agentūra pajamas gauna iš mokesčių inspekcijos."
+    },
+    "notesTitle": "Pastabos",
+    "noteInsurance": "Savarankiškai dirbančio asmens socialinio ir sveikatos draudimo avansai nėra mokesčių išlaida (ZDP 25 str. 1 d. h p.), todėl jų tarp išlaidų nėra.",
+    "noteInsuranceSk": "Sumokėtas socialinis ir sveikatos draudimas atimamas iš mokesčio bazės tiek prie fiksuotų, tiek prie faktinių išlaidų (ZDP 6 str. 10 ir 11 d.).",
+    "noteEstimate": "Įvertis naudoja tik pagrindinę mokėtojo lengvatą, be kitų lengvatų, atskaitymų ar kitų pajamų (darbo, nuomos).",
+    "noteEstimateSk": "Įvertis naudoja tik pagrindinį asmeninį neapmokestinamąjį dydį, be kitų atskaitymų, vaiko premijos ar kitų pajamų.",
+    "noteData": "Skaičiai paimti tik iš programėlės dokumentų. Pajamas ir išlaidas, kurių čia nėra (grynieji be dokumento, kita veikla), pridėkite patys.",
+    "nudge": {
+      "title": "Mokesčių deklaracija už {year}",
+      "body": "Jūsų {year} m. pajamos, išlaidos pagal kategorijas, fiksuoti tarifai ir terminai jau paruošti iš jūsų dokumentų. PDF ir CSV jūsų buhalteriui, nemokamai.",
+      "cta": "Atidaryti suvestinę",
+      "dismiss": "Slėpti"
+    },
+    "landing": {
+      "seoTitle": "Nemokama mokesčių deklaracijos suvestinė už {year} savarankiškai dirbantiems Čekijoje ir Slovakijoje",
+      "eyebrow": "Pajamų mokesčio deklaracija",
+      "title": "Mokesčių deklaracijos suvestinė už {year}",
+      "lead": "Billanta susumuoja pajamas iš apmokėtų sąskaitų ir išlaidas pagal kategorijas, palygina jas su fiksuotomis išlaidomis ir parodo pateikimo terminus. Čekijai ir Slovakijai, PDF ir CSV formatu.",
+      "cta": "Sukurti nemokamą paskyrą",
+      "demo": "Išbandyti demonstraciją",
+      "free": "Suvestinė įtraukta į kiekvieną planą, taip pat ir nemokamą.",
+      "featuresTitle": "Kas yra suvestinėje",
+      "features": {
+        "income": {
+          "title": "Pajamos iš apmokėtų sąskaitų",
+          "body": "Už visus metus pagal apmokėjimo dieną, atėmus kreditines sąskaitas, užsienio valiutos perskaičiuotos dokumento kursu."
+        },
+        "categories": {
+          "title": "Išlaidos pagal kategorijas",
+          "body": "Medžiagos, paslaugos, programinė įranga, kelionės ir kt. – įskaitant išlaidas be kategorijos."
+        },
+        "flat": {
+          "title": "Fiksuotos ar faktinės išlaidos",
+          "body": "Kiekvienas fiksuotų išlaidų tarifas su metine riba šalia jūsų faktinių išlaidų."
+        },
+        "flatTax": {
+          "title": "Fiksuotas mokestis",
+          "body": "Čekijos savarankiškai dirbantiems – palyginimas su fiksuotu mokesčiu ir apytikslis mokesčių bei draudimo įvertis."
+        },
+        "deadlines": {
+          "title": "Pateikimo terminai",
+          "body": "Popieriuje, elektroniniu būdu ir per konsultantą, perkelti dėl savaitgalių ir švenčių."
+        },
+        "export": {
+          "title": "PDF ir CSV jūsų buhalteriui",
+          "body": "Vienu paspaudimu, aiškiai pažymėta kaip deklaracijos pagrindas, ne mokesčių konsultacija."
+        }
+      },
+      "country": {
+        "CZ": {
+          "title": "Čekija – deklaracija už {year}",
+          "deadline": {
+            "paper": "Popieriuje",
+            "electronic": "Elektroniniu būdu",
+            "advisor": "Per mokesčių konsultantą"
+          },
+          "flat": "Fiksuotos išlaidos: {caps}.",
+          "extra": "Fiksuotas mokestis ne PVM mokėtojams, kurių pajamos iki 2 mln. CZK; draudimo ataskaitos ČSSZ ir sveikatos draudimo įstaigai per mėnesį po deklaracijos."
+        },
+        "SK": {
+          "title": "Slovakija – deklaracija už {year}",
+          "deadline": {
+            "paper": "Įprastas terminas",
+            "extended": "Pranešus apie pratęsimą"
+          },
+          "flat": "Fiksuotos išlaidos – {rate} % pajamų, daugiausia {cap} per metus.",
+          "extra": "Sumokėtas draudimas atimamas papildomai prie fiksuotų išlaidų; Slovakijoje fiksuoto mokesčio nėra."
+        }
+      },
+      "calculatorsTitle": "Mokesčių skaičiuoklės",
+      "calculatorsLead": "Be registracijos: mokesčiai ir draudimas Čekijos ir Slovakijos savarankiškai dirbantiems, fiksuoto mokesčio palyginimas ir minimalūs avansai.",
+      "faqTitle": "DUK",
+      "faq": [
+        {
+          "q": "Ar tai mokesčių konsultacija?",
+          "a": "Ne. Tai jūsų pačių dokumentų suvestinė su apytiksliu skaičiavimu pagal įstatyminius tarifus. Prieš teikdami patikrinkite skaičius, jei reikia – su buhalteriu ar mokesčių konsultantu."
+        },
+        {
+          "q": "Kada fiksuotos išlaidos naudingesnės už faktines?",
+          "a": "Kai jūsų faktinės išlaidos mažesnės už pajamų dalį, kurią leidžia jūsų veikla. Suvestinė parodo abu skaičius greta, su metine riba."
+        },
+        {
+          "q": "Ar tai nemokama?",
+          "a": "Taip, kiekviename plane, įskaitant nemokamą, tiek Čekijos, tiek Slovakijos savarankiškai dirbantiems."
+        },
+        {
+          "q": "O jei išrašau sąskaitas kita valiuta?",
+          "a": "Užsienio valiutos sąskaitos perskaičiuojamos su dokumentu išsaugotu kursu. Dokumentai be kurso išvardijami atskirai, kad niekas nepasimestų."
+        }
+      ],
+      "disclaimer": "Tarifai, ribos ir terminai atitinka atitinkamų metų Čekijos ir Slovakijos pajamų mokesčio įstatymus bei mokesčių administravimo kodeksus. Informacija orientacinė ir nepakeičia mokesčių konsultanto."
+    },
+    "notSupported": "Mokesčių deklaracijos pagrindas kol kas atitinka tik Čekijos ir Slovakijos taisykles."
+  },
   "newsletter": {
     "signup": {
       "title": "Naujienos apie mokesčių ir sąskaitų išrašymo pokyčius",
@@ -16085,6 +16303,28 @@
       "invoice-requirements": "Ką turi apimti sąskaita",
       "tax-calendar": "Mokesčių kalendorius"
     }
+  },
+  "returnSummary": {
+    "metaTitle": "PVM / GST deklaracijos suvestinė",
+    "title": "Suvestinė: {form}",
+    "back": "← Ataskaitos",
+    "from": "Nuo",
+    "to": "Iki",
+    "show": "Rodyti",
+    "downloadCsv": "Atsisiųsti CSV",
+    "box": "Laukelis",
+    "label": "Pavadinimas formoje",
+    "amount": "Suma",
+    "byHand": "užpildyti ranka",
+    "reverseChargeNote": "Išlaidų su atvirkštiniu apmokestinimu: {count}. Jų mokesčio nėra jokiame laukelyje; pridėkite jį ranka.",
+    "exemptNote": "Billanta neskiria neapmokestinamų pardavimų nuo apmokestinamų nuliniu tarifu: abu yra nulinio tarifo laukelyje.",
+    "portal": "Pateikti: {title}",
+    "source": "Apie formą",
+    "disclaimer": "Suvestinė deklaracijai pateikti, ne mokesčių konsultacija. Sumos imamos iš išrašytų dokumentų pagal apmokestinimo momentą ir iš išlaidų pagal datą, jūsų pagrindine valiuta. Formos laukeliai patikrinti {checked}. Peržiūrėkite juos prieš teikdami.",
+    "notSupported": "Ši suvestinė skirta įmonėms šalyje, turinčioje savo paketą (JK, Australija, Naujoji Zelandija, Kanada, Airija, Singapūras, JAV). Čekijai ir Slovakijai naudokite PVM eksportus skiltyje Nustatymai › Eksportai.",
+    "noTenant": "Pirmiausia sukurkite įmonę.",
+    "loadError": "Nepavyko įkelti suvestinės. Bandykite dar kartą.",
+    "ratesUnavailable": "Trūksta užsienio valiutos dokumento kurso. Bandykite vėliau."
   },
   "countryTools": {
     "badge": "Šalis: {country}",
