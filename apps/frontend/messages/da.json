@@ -1237,7 +1237,7 @@
       "paypal": {
         "connect": "Forbind PayPal",
         "clientId": "Client ID",
-        "secret": "Secret",
+        "secret": "Hemmelighed (secret)",
         "credentialsHint": "developer.paypal.com → Apps & Credentials: opret en REST-app, slå Transaction search til, og kopiér Client ID og Secret. Vi læser kun modtagne betalinger og gemmer nøglerne krypteret.",
         "sandbox": "Testkonto (sandbox)",
         "sandboxHint": "Sæt kun hak ved PayPal-sandbox-nøgler. Dens betalinger er ikke rigtige.",
@@ -5866,7 +5866,7 @@
     },
     "fields": {
       "itemCode": "Varenummer",
-      "itemCodePlaceholder": "Code / EAN",
+      "itemCodePlaceholder": "Kode / EAN",
       "unit": "Enhed",
       "discount": "Rabat på linje",
       "taxableSupplyDate": "Dato for afgiftspligtig levering",
@@ -9015,7 +9015,7 @@
       "recovery": "Gendannelseskode",
       "password": "Adgangskode",
       "recent_sign_in": "Nyligt login",
-      "passkey": "Passkey",
+      "passkey": "Adgangsnøgle",
       "private": "Privat",
       "own": "Kun egne",
       "edit_own": "Redigerer kun egne",
@@ -9921,7 +9921,7 @@
           },
           "rate": "Kurs: 1 {from} = {rate} {to}",
           "tableTitle": "Kursliste",
-          "code": "Code",
+          "code": "Kode",
           "perUnit": "CZK pr. 1 enhed",
           "how": [
             "Til tjekkisk moms omregnes en faktura i fremmed valuta efter den ČNB-kurs, der gjaldt den dag, momsen forfaldt (normalt leveringsdatoen).",
@@ -12099,6 +12099,107 @@
     "aiReviewed": "Denne artikel er skrevet med hjælp fra AI og gennemgået af et menneske før offentliggørelsen. Ser du en fejl, så <contact>giv os besked</contact>.",
     "toc": "Indhold"
   },
+  "adminBlog": {
+    "title": "Blog",
+    "description": "Køen af AI-udkast og alle indlæg. Intet går live uden et klik.",
+    "empty": "Ingen indlæg endnu.",
+    "editTitle": "Rediger indlæg",
+    "warningCount": "{n, plural, one {# advarsel} other {# advarsler}}",
+    "status": {
+      "draft": "Udkast",
+      "pending_review": "Til gennemsyn",
+      "published": "Udgivet",
+      "rejected": "Afvist"
+    },
+    "kind": {
+      "manual": "Manuelt",
+      "tax_deadlines": "Skattefrister",
+      "brief": "AI ud fra et oplæg",
+      "tool_howto": "Vejledning til værktøj",
+      "trade_invoicing": "Fakturering efter fag"
+    },
+    "drafts": {
+      "taxTitle": "Skattefrister for en måned",
+      "taxHint": "AI skriver intro og tips; listen over frister bygges af kode ud fra skattekalenderen.",
+      "year": "År",
+      "month": "Måned",
+      "generate": "Opret udkast",
+      "briefTitle": "Indlæg ud fra et oplæg",
+      "briefHint": "Angiv et emne, verificerede fakta og kilder. AI skriver et udkast ud fra dem (højst 3 om ugen).",
+      "topic": "Emne",
+      "nothingNew": "Den måned har allerede et indlæg eller har ingen frister.",
+      "created": "Udkast oprettet."
+    },
+    "fields": {
+      "locale": "Sprog",
+      "slug": "Slug",
+      "translationKey": "Oversættelsesnøgle",
+      "title": "Titel",
+      "description": "Resumé",
+      "body": "Brødtekst",
+      "bodyHint": "Adskil afsnit med en tom linje. Tilladt: ## overskrift, ### underoverskrift, - punkter, **fed**, [link](https://…).",
+      "sources": "Kilder",
+      "sourcesPlaceholder": "Titel | https://…  (én pr. linje)",
+      "facts": "Fakta",
+      "factsHint": "Materiale til kontrollerne: hvert tal i teksten skal stå her eller i en kildetitel. Tom = tal tjekkes ikke."
+    },
+    "warningsTitle": "Kontrollerne fandt problemer",
+    "warningsAfterSave": "Advarsler genberegnes, når du gemmer.",
+    "edit": "Rediger",
+    "preview": "Forhåndsvisning",
+    "save": "Gem",
+    "saved": "Gemt.",
+    "publishAnyway": "Jeg har læst advarslerne, udgiv alligevel",
+    "publish": "Udgiv",
+    "published": "Indlægget er live.",
+    "reject": "Afvis",
+    "rejected": "Indlægget er afvist.",
+    "unpublish": "Afpublicér",
+    "unpublished": "Indlægget er tilbage blandt udkastene.",
+    "delete": "Slet",
+    "deleteConfirm": "Slet dette indlæg? Det kan ikke fortrydes.",
+    "deleted": "Slettet.",
+    "saveBeforePublish": "Det er den gemte version, der udgives. Gem først dine ændringer.",
+    "errors": {
+      "post_has_warnings": "Indlægget har advarsler. Sæt flueben for at bekræfte, at du har læst dem.",
+      "slug_taken": "Den slug findes allerede på dette sprog.",
+      "weekly_draft_limit": "Der er allerede oprettet tre udkast ud fra et oplæg i denne uge. Prøv igen i næste uge.",
+      "ai_platform_unavailable": "AI er ikke konfigureret (ingen API-nøgle).",
+      "ai_refused": "AI afslog at skrive dette indlæg. Ændr oplægget.",
+      "ai_unparseable": "AI-svaret kunne ikke behandles. Prøv igen.",
+      "generic": "Handlingen mislykkedes ({code})."
+    },
+    "warnings": {
+      "title_length": "Titlen bør være på 10–140 tegn.",
+      "description_length": "Resuméet bør være på 50–320 tegn.",
+      "body_too_short": "Brødteksten er for kort.",
+      "body_truncated": "Brødteksten slutter ikke med en hel sætning; den kan være afskåret.",
+      "no_sources": "Ingen kilder.",
+      "banned_phrase": "Teksten indeholder et forbudt løfte eller udtryk (f.eks. „garanteret“).",
+      "raw_html": "Teksten indeholder HTML.",
+      "bad_link": "Links må kun pege på https:// eller på en side på dette websted (/…).",
+      "unknown_number": "Teksten indeholder et tal, der ikke står i fakta eller kilderne.",
+      "absolute_claim": "Teksten siger „altid“ eller „aldrig“, hvor fakta ikke gør.",
+      "em_dash": "Teksten indeholder en lang tankestreg (em dash). Brug den korte „–“.",
+      "law_reference": "Teksten henviser til en paragraf, der ikke står i fakta, eller til en lov uden kendt link."
+    },
+    "autopublish": {
+      "title": "Automatiske indlæg",
+      "hint": "Udkast ud fra vores egne data (værktøjer, branchetyper). En slået til type går kun live af sig selv, når den består alle kontroller, ikke handler om en lovændring, og der højst er udgivet {n} automatiske indlæg på det sprog de seneste 7 dage. Alt andet venter på godkendelse, indlæg om skattefrister gør det altid.",
+      "kinds": {
+        "tool_howto": "Én ny vejledning hver tirsdag på tjekkisk og slovakisk.",
+        "trade_invoicing": "Ét nyt fag hver tirsdag på tjekkisk og slovakisk."
+      },
+      "thisWeek": "Automatisk udgivet de seneste 7 dage: cs {cs}/{n}, sk {sk}/{n}.",
+      "on": "Automatisk udgivelse er slået til.",
+      "off": "Automatisk udgivelse er slået fra.",
+      "topic": "Indlægstype",
+      "draftNext": "Skriv næste emne",
+      "allWritten": "Alle emner af denne type har allerede et indlæg på det sprog.",
+      "published": "Indlægget bestod alle kontroller og er live.",
+      "badge": "auto"
+    }
+  },
   "unsubscribe": {
     "title": "Afmeld",
     "intro": "Du holder op med at modtage {what} for {company}. Andre e-mails kommer stadig.",
@@ -12163,7 +12264,7 @@
     "languages": "Sprog",
     "price": "Pris",
     "contact": "Kontakt",
-    "website": "Website",
+    "website": "Websted",
     "profile": {
       "title": "Revisorprofil",
       "description": "Din plads i det offentlige revisorkatalog og i partnerprogrammet for revisorer. Vi godkender begge manuelt.",
@@ -12227,7 +12328,7 @@
       "priceHint": "Prisindikation",
       "priceHintPlaceholder": "f.eks. fra 1.500 CZK om måneden",
       "contactEmail": "E-mail til forespørgsler",
-      "website": "Website",
+      "website": "Websted",
       "contactNote": "Udfyld en e-mail, et website eller begge dele. De vises offentligt.",
       "save": "Send til godkendelse",
       "withdraw": "Fjern fra listen",
@@ -12290,6 +12391,53 @@
       "ADIS": "Fra det tjekkiske register over momsbetalere",
       "VIES": "Fra EU's VIES-system",
       "none": "Ukendt kilde"
+    }
+  },
+  "adminAccountants": {
+    "title": "Revisorkatalog – gennemsyn",
+    "description": "Nye og redigerede opslag holdes uden for kataloget, indtil du godkender dem.",
+    "loadError": "Opslagene kunne ikke indlæses.",
+    "statusLabel": "Opslagets status",
+    "status": {
+      "pending": "Til gennemsyn",
+      "approved": "Godkendt",
+      "rejected": "Afvist",
+      "withdrawn": "Trukket tilbage"
+    },
+    "empty": "Intet her.",
+    "updated": "redigeret {date}",
+    "ico": "Virksomhedsnummer",
+    "fields": {
+      "places": "Område",
+      "services": "Ydelser",
+      "languages": "Sprog",
+      "price": "Pris",
+      "contact": "Kontakt"
+    },
+    "note": "Note til revisoren",
+    "notePlaceholder": "Valgfri. Ved afvisning, så skriv hvorfor.",
+    "approve": "Godkend",
+    "reject": "Afvis",
+    "approved": "Opslag godkendt.",
+    "rejected": "Opslag afvist.",
+    "changed": "Revisoren har redigeret opslaget i mellemtiden. Den nye version er indlæst, gennemse den igen.",
+    "failed": "Handlingen mislykkedes",
+    "withdrawnHint": "Revisoren har trukket opslaget tilbage. Du kan gennemse det igen, når vedkommende gemmer det.",
+    "partner": {
+      "label": "Partnerprogram",
+      "status": {
+        "none": "Ikke anmodet",
+        "pending": "Venter på godkendelse",
+        "approved": "Godkendt",
+        "rejected": "Afvist"
+      },
+      "withListing": "Godkend også revisorpartnerprogrammet",
+      "approve": "Godkend partnerprogram",
+      "reject": "Afvis partnerprogram",
+      "revoke": "Tilbagekald partnerprogram",
+      "approvedToast": "Partnerprogram godkendt.",
+      "rejectedToast": "Partnerprogram afvist.",
+      "notReviewable": "Partnerprogrammet kan kun godkendes med et godkendt opslag."
     }
   },
   "annualEstimate": {
@@ -12895,6 +13043,53 @@
       "not_found": "Klasser er ikke slået til.",
       "forbidden": "Anmodningen blev afvist. Genindlæs siden, og prøv igen."
     }
+  },
+  "adminClassroom": {
+    "title": "Klasselokale – lærernes ansøgninger",
+    "description": "Tjek skolen og læreren. Godkendelse verificerer også skolen og dens e-maildomæne.",
+    "loadError": "Ansøgningerne kunne ikke indlæses.",
+    "empty": "Ingen ansøgninger.",
+    "status": {
+      "pending": "Afventer",
+      "approved": "Godkendt",
+      "rejected": "Afvist"
+    },
+    "emailVerified": "e-mail verificeret",
+    "emailUnverified": "e-mail ikke verificeret",
+    "ico": "ID",
+    "fields": {
+      "school": "Skole",
+      "address": "Adresse",
+      "web": "Websted",
+      "schoolState": "Skolens status",
+      "subject": "Fag",
+      "expectedStudents": "Elever",
+      "invited": "Invitation",
+      "note": "Note"
+    },
+    "verification": {
+      "pending": "ikke verificeret",
+      "verified": "verificeret",
+      "rejected": "afvist"
+    },
+    "suspended": "suspenderet",
+    "invitedYes": "inviteret af en kollega fra skolen",
+    "domain": "Skolens e-maildomæne",
+    "domainHint": "Kolleger på dette domæne godkendes automatisk. Udfyld det først, når du har tjekket, at det tilhører skolen (ikke gmail og lignende).",
+    "note": "Note",
+    "noteHint": "Ved afvisning sendes den pr. e-mail til læreren.",
+    "approve": "Godkend",
+    "reject": "Afvis",
+    "approved": "Lærer godkendt.",
+    "rejected": "Ansøgning afvist.",
+    "suspend": "Suspendér skole",
+    "unsuspend": "Genopret skole",
+    "suspendConfirm": "Suspendér {school}? Alle dens klasser lukkes for nye elever, og dens lærere mister adgang til elevernes virksomheder.",
+    "suspendedDone": "Skole suspenderet.",
+    "unsuspended": "Skole genoprettet.",
+    "failed": "Mislykkedes",
+    "rejectConfirm": "Afvis {name}? Vedkommendes klasser slutter og forbliver skrivebeskyttede i 30 dage, og vedkommende fjernes fra andre klasser.",
+    "manage": "Administrér"
   },
   "offline": {
     "offline": "Offline",
@@ -13739,6 +13934,61 @@
       "contactBody": "Fortæl os om jeres platform og jeres forhandlere. Vi sender en kode, en QR-kode og en kort tekst, I kan bruge."
     }
   },
+  "adminPosters": {
+    "title": "Plakater og flyers",
+    "description": "A4- og A5-plakater og A6-flyers med en QR-kode til skoler, skabere, arrangementer og kommunale opslagstavler. Klar til tryk, også i sort-hvid.",
+    "fields": {
+      "template": "Målgruppe",
+      "lang": "Plakatens sprog",
+      "target": "Hvor QR-koden fører hen",
+      "size": "Format",
+      "promo": "Kampagnekode (valgfri)",
+      "event": "Arrangementets navn (valgfrit)",
+      "tabs": "Afrivningsstrimler"
+    },
+    "templates": {
+      "school": "Skoler",
+      "courses": "Omskolings- og iværksætterkurser",
+      "creators": "Skabere og freelancere",
+      "communities": "Fællesskaber for små virksomheder",
+      "event": "Arrangementer (workshop, meetup)",
+      "coworking": "Coworking (for medlemmer)",
+      "local": "Lokale håndværkere (opslagstavle)",
+      "expats": "Udlændinge (engelsk)",
+      "generic": "Generelt"
+    },
+    "langs": {
+      "cs": "Tjekkisk",
+      "sk": "Slovakisk",
+      "en": "Engelsk"
+    },
+    "targets": {
+      "demo": "Demo",
+      "pricing": "Priser",
+      "signup": "Tilmelding",
+      "home": "Forside",
+      "forSchools": "Side for skoler",
+      "forCreators": "Side for skabere",
+      "events": "Side for arrangementer",
+      "forCourses": "For kurser (/for-courses)",
+      "forCommunities": "For fællesskaber (/for-communities)",
+      "forExpats": "For udlændinge (/for-expats)"
+    },
+    "sizes": {
+      "a4": "A4-plakat",
+      "a3": "A3-plakat",
+      "a5": "A5-plakat",
+      "a6": "A6-flyer",
+      "a6x4": "A6-flyer, 4 på et A4-ark"
+    },
+    "eventPlaceholder": "f.eks. Startup Weekend Brno",
+    "tabsHint": "Strimler med QR-kode og adresse til at rive af, til opslagstavler.",
+    "apply": "Opdater forhåndsvisning",
+    "print": "Udskriv",
+    "printHint": "Sæt skaleringen til 100 % i udskriftsdialogen, og slå sidehoved og sidefod fra. Vælg Gem som PDF for en PDF.",
+    "qrTarget": "QR-koden fører til:",
+    "promoHint": "Med en kode fører QR-koden til /join/KODE, og koden trykkes stort, så folk kan skrive den."
+  },
   "posters": {
     "scan": "Scan eller besøg",
     "codeLabel": "Din kode",
@@ -13948,6 +14198,68 @@
       "forbidden": "Kun virksomhedens ejer eller en administrator kan indløse en kampagnekode."
     }
   },
+  "adminPromoCodes": {
+    "title": "Kampagnekoder",
+    "description": "Koder til arrangementer, skabere og skoler. En kode slås fra, slettes aldrig – virksomheder, der har indløst den, beholder den.",
+    "loadError": "Kampagnekoderne kunne ikke indlæses.",
+    "empty": "Ingen kampagnekoder endnu.",
+    "failed": "Mislykkedes",
+    "created": "Kode oprettet.",
+    "activated": "Kode slået til.",
+    "deactivated": "Kode slået fra.",
+    "activate": "Slå til",
+    "deactivate": "Slå fra",
+    "inactive": "fra",
+    "validity": "gyldig {from} – {until}",
+    "used": "{used} indløst",
+    "usedOf": "{used} / {max} indløst",
+    "paying": "{count, plural, one {# betalende} other {# betalende}}",
+    "kind": {
+      "event": "Arrangement",
+      "creator": "Skaber",
+      "school": "Skole",
+      "other": "Andet"
+    },
+    "form": {
+      "title": "Ny kode",
+      "code": "Kode",
+      "kind": "Type",
+      "benefitType": "Fordel",
+      "trialDays": "Prøvedage",
+      "freeMonths": "Gratis måneder",
+      "value": "Beløb",
+      "plan": "Plan",
+      "maxRedemptions": "Maks. indløsninger",
+      "unlimited": "ubegrænset",
+      "ownerLabel": "Tilhører",
+      "ownerPlaceholder": "f.eks. Startup Week Brno",
+      "validFrom": "Gyldig fra",
+      "validUntil": "Gyldig til",
+      "note": "Note",
+      "submit": "Opret kode",
+      "referralCode": "Skaberens henvisningskode",
+      "referralPlaceholder": "valgfri, giver belønningen",
+      "businessPreset": "Branchetype",
+      "presetNone": "lad dem vælge",
+      "defaultLocale": "Sidens sprog",
+      "localeVisitor": "besøgendes eget",
+      "moreDetails": "Flere indstillinger"
+    },
+    "errors": {
+      "code_taken": "Den kode findes allerede.",
+      "invalid_dates": "Slutdatoen ligger før startdatoen.",
+      "referral_unknown": "Den henvisningskode findes ikke."
+    },
+    "referrer": "henviser {code}",
+    "copyLink": "Kopiér link",
+    "copied": "Link kopieret.",
+    "downloadQr": "Download QR-kode",
+    "locale": {
+      "cs": "Tjekkisk",
+      "sk": "Slovakisk",
+      "en": "Engelsk"
+    }
+  },
   "join": {
     "metaTitle": "Tilmeld dig med en kode",
     "from": "Invitation fra {owner}",
@@ -13968,7 +14280,7 @@
     "form": {
       "title": "Indtast din kode",
       "hint": "Koden eller kodeordet fra plakaten, slidet eller invitationen. Store og små bogstaver er ligegyldige.",
-      "label": "Code",
+      "label": "Kode",
       "placeholder": "f.eks. KAVARNA-BRNO",
       "submit": "Fortsæt"
     }
@@ -14847,6 +15159,52 @@
         "user_not_found": "Kontoen blev ikke fundet.",
         "failed": "Gemning mislykkedes."
       }
+    }
+  },
+  "adminNewsletter": {
+    "title": "Nyhedsbrev",
+    "description": "Opdateringer til abonnenter med bekræftet samtykke. Et nummer sendes i portioner via e-mailkøen, altid med et afmeldingslink.",
+    "loadError": "Nyhedsbrevet kunne ikke indlæses.",
+    "stats": "Abonnenter",
+    "statuses": {
+      "pending": "Afventer bekræftelse",
+      "confirmed": "Bekræftet",
+      "unsubscribed": "Afmeldt"
+    },
+    "topicCounts": "Efter emne (bekræftede)",
+    "newIssue": "Nyt nummer",
+    "draftFromBlog": "Udkast fra blog og frister",
+    "locale": "Sprog",
+    "country": "Land",
+    "allCountries": "Tjekkiet og Slovakiet",
+    "topics": "Emner (hvem får det)",
+    "subject": "Emne",
+    "body": "Brødtekst (markdown: ## overskrift, - punkter, **fed**, [link](https://…))",
+    "save": "Gem udkast",
+    "delete": "Slet",
+    "deleteConfirm": "Slet dette udkast?",
+    "preview": "Forhåndsvisning",
+    "send": "Send",
+    "sendConfirm": "Send dette nummer til {count} abonnenter? Det kan ikke fortrydes.",
+    "audience": "Modtagere: {count}",
+    "queued": "I kø: {count}",
+    "issues": "Numre",
+    "noIssues": "Ingen numre endnu.",
+    "issueStatuses": {
+      "draft": "Udkast",
+      "sending": "Sender",
+      "sent": "Sendt"
+    },
+    "edit": "Rediger",
+    "close": "Luk",
+    "saved": "Gemt",
+    "sendStarted": "Afsendelse startet",
+    "errors": {
+      "issue_not_editable": "Et sendt nummer kan ikke redigeres.",
+      "issue_already_sent": "Nummeret er allerede sendt.",
+      "issue_not_found": "Nummeret blev ikke fundet.",
+      "unsubscribe_unavailable": "Signeringsnøglen til afmeldingslinks mangler.",
+      "failed": "Handlingen mislykkedes."
     }
   },
   "embeds": {
@@ -17430,6 +17788,41 @@
       "curl": "Det samme med curl:"
     }
   },
+  "adminOAuthClients": {
+    "title": "Platformsapps",
+    "description": "Apps, der kan tilbyde „Forbind Billanta“. Apps slås fra, slettes aldrig.",
+    "loadError": "Appsene kunne ikke indlæses.",
+    "new": "Registrér en app",
+    "newTitle": "Ny app",
+    "editTitle": "Rediger app",
+    "edit": "Rediger",
+    "rotate": "Ny hemmelighed",
+    "disable": "Slå fra",
+    "enable": "Slå til",
+    "disabled": "(fra)",
+    "public": "offentlig app, ingen hemmelighed",
+    "empty": "Ingen app er registreret endnu.",
+    "cancel": "Annuller",
+    "save": "Gem",
+    "saved": "Gemt.",
+    "created": "Appen er registreret: {clientId}",
+    "saveFailed": "Ikke gemt: {error}",
+    "confirmDisable": "Slå {name} fra? Alle dens tokens holder straks op med at virke.",
+    "confirmRotate": "Opret en ny hemmelighed for {name}? Den nuværende holder straks op med at virke.",
+    "secretTitle": "Client secret for {clientId}",
+    "secretWarning": "Kopiér den nu, og send den sikkert til udvikleren. Den vises ikke igen.",
+    "copy": "Kopiér",
+    "done": "Færdig",
+    "fields": {
+      "name": "Navn vist for brugere",
+      "homepage": "Websted",
+      "redirectUris": "Redirect-URI'er",
+      "redirectUrisHint": "Én pr. linje. Skal passe præcist. Kun https eller http på localhost.",
+      "confidential": "Serverapp med client secret",
+      "confidentialHint": "Lad feltet være tomt for en mobil- eller browserapp, der ikke kan holde på en hemmelighed.",
+      "scopes": "Scopes, appen må anmode om"
+    }
+  },
   "changelog": {
     "seoTitle": "Billanta-ændringslog – hvad vi har tilføjet og rettet",
     "title": "Ændringslog",
@@ -17535,6 +17928,120 @@
       "rate_limited": "For mange anmodninger på én gang. Prøv igen om lidt.",
       "voting_closed": "Afstemningen om dette punkt er lukket.",
       "not_signed_in": "Log ind først."
+    }
+  },
+  "adminChangelog": {
+    "title": "Ændringslog",
+    "description": "Hver ændring har én række pr. sprog med en fælles serienøgle. Når den første række udgives, postes den på Discord, hvis webhooken er sat op.",
+    "new": "Ny post",
+    "empty": "Ingen poster endnu.",
+    "announced": "annonceret på Discord",
+    "addTranslation": "Tilføj oversættelse",
+    "published": "Udgivet",
+    "draft": "Udkast",
+    "editTitle": "Rediger post",
+    "fields": {
+      "locale": "Sprog",
+      "kind": "Type",
+      "publishedAt": "Udgivelsesdato",
+      "slug": "Slug (URL)",
+      "seriesKey": "Serienøgle",
+      "title": "Titel",
+      "body": "Tekst (Markdown)"
+    },
+    "seriesHint": "Oversættelser af samme ændring deler en serienøgle. En tom nøgle bliver som standard til sluggen.",
+    "edit": "Rediger",
+    "preview": "Forhåndsvisning",
+    "bodyHint": "Markdown som i bloggen. Første afsnit er uddraget, der vises i appen.",
+    "save": "Gem",
+    "saved": "Gemt.",
+    "publish": "Udgiv",
+    "publishedToast": "Udgivet.",
+    "unpublish": "Afpublicér",
+    "unpublished": "Afpubliceret.",
+    "delete": "Slet",
+    "deleteConfirm": "Slet denne række? Det kan ikke fortrydes.",
+    "deleted": "Slettet.",
+    "announcedHint": "Denne ændring er allerede annonceret på Discord.",
+    "notAnnouncedHint": "Endnu ikke postet på Discord (webhooken er ikke sat op, eller opslaget mislykkedes).",
+    "errors": {
+      "generic": "Det mislykkedes at gemme.",
+      "slug_taken": "Denne slug findes allerede på dette sprog.",
+      "series_locale_taken": "Denne serie har allerede en række på dette sprog."
+    }
+  },
+  "adminFeedback": {
+    "title": "Feedback",
+    "description": "Godkend idéer til den offentlige tavle, læs fejlrapporter, og sæt statusser. Flyttes et punkt til Planlagt, Færdig eller Afvist, får forfatteren én e-mail, medmindre vedkommende har slået det fra.",
+    "filter": "Filtrér efter gennemsyn",
+    "filters": {
+      "pending": "Til gennemsyn",
+      "approved": "Godkendt",
+      "rejected": "Afvist",
+      "all": "Alle"
+    },
+    "empty": "Intet her.",
+    "reviewed": {
+      "pending": "Tilbage til gennemsyn.",
+      "approved": "Godkendt.",
+      "rejected": "Afvist."
+    },
+    "votes": "{n, plural, one {# stemme} other {# stemmer}}",
+    "author": "Forfatter",
+    "page": "Side",
+    "mailed": "E-mail sendt for status",
+    "approve": "Udgiv",
+    "accept": "Acceptér",
+    "reject": "Afvis",
+    "delete": "Slet",
+    "deleteConfirm": "Slet dette punkt og dets stemmer?",
+    "deleted": "Slettet.",
+    "bugPrivate": "Fejlrapporter vises aldrig offentligt, heller ikke når de er accepteret.",
+    "status": "Status",
+    "note": "Teamets note (offentlig)",
+    "saveStatus": "Gem status",
+    "statusSaved": "Status gemt.",
+    "statusSavedMailed": "Status gemt, og forfatteren fik en e-mail.",
+    "mailHint": "Forfatteren får højst én e-mail pr. status.",
+    "errors": {
+      "generic": "Handlingen mislykkedes."
+    }
+  },
+  "adminSiteBanner": {
+    "title": "Banner på webstedet",
+    "description": "Én meddelelse øverst på webstedet og i appen. Besøgende kan lukke den; den vises igen, når teksten eller udløbet ændres.",
+    "live": "Banneret vises nu.",
+    "hidden": "Banneret vises ikke nu.",
+    "fields": {
+      "enabled": "Vis banneret",
+      "preset": "Foruddefineret tekst",
+      "severity": "Farve",
+      "at": "Tidspunkt for vedligeholdelse",
+      "customText": "Egen tekst",
+      "expiresAt": "Skjul efter"
+    },
+    "presets": {
+      "none": "Ingen (kun egen tekst)",
+      "maintenance": "Planlagt vedligeholdelse",
+      "incident": "Tekniske problemer",
+      "new_feature": "Ny funktion"
+    },
+    "severities": {
+      "info": "Info",
+      "warn": "Advarsel",
+      "err": "Nedbrud"
+    },
+    "customTextHint": "Vises som den er på alle sprog, så skriv den på tjekkisk og engelsk, eller brug kun en foruddefineret tekst.",
+    "expiresHint": "Tom betyder, at den vises, indtil du slår den fra.",
+    "preview": "Forhåndsvisning",
+    "previewEmpty": "Vælg en foruddefineret tekst, eller skriv din egen.",
+    "save": "Gem",
+    "savedLive": "Gemt. Banneret vises.",
+    "savedHidden": "Gemt. Banneret vises ikke.",
+    "errors": {
+      "generic": "Det mislykkedes at gemme.",
+      "empty_banner": "Et slået til banner skal have en foruddefineret tekst eller egen tekst.",
+      "maintenance_needs_time": "Udfyld tidspunktet for vedligeholdelse."
     }
   },
   "nationalEInvoice": {
@@ -18285,6 +18792,153 @@
         "maxRuns": "Indtast et antal fakturaer mellem 1 og 1000.",
         "dueInDays": "Indtast mellem 0 og 365 dage, eller lad feltet stå tomt."
       }
+    }
+  },
+  "adminInsights": {
+    "title": "Billanta-indsigt",
+    "description": "Kun for ejeren. Totaler og virksomhedslisten uden fakturaindhold eller kontakter.",
+    "loadError": "Indsigten kunne ikke indlæses.",
+    "rateLimited": "For mange indlæsninger. Prøv igen om nogle minutter.",
+    "never": "aldrig",
+    "generatedAt": "Pr. {at}",
+    "stepUp": {
+      "title": "Bekræft, at det er dig",
+      "text": "Denne side viser data på tværs af alle virksomheder, så vi beder dig først bekræfte din identitet igen.",
+      "failed": "Bekræftelsen mislykkedes.",
+      "button": "Bekræft og vis"
+    },
+    "stats": {
+      "users": "Brugere",
+      "companies": "Virksomheder",
+      "demoCompanies": "{n} demo ikke medregnet",
+      "paying": "Betalende",
+      "trials": "På prøve",
+      "pastDue": "Forfalden",
+      "mrr": "MRR (skøn)",
+      "mrrNote": "Listepriser pr. valuta, uden rabatter.",
+      "conversion": "Andel betalende",
+      "conversionHint": "{paying} af {companies} virksomheder"
+    },
+    "paying": {
+      "title": "Betalende virksomheder efter plan",
+      "plan": "Plan",
+      "currency": "Valuta",
+      "source": "Betaling",
+      "companies": "Virksomheder",
+      "card": "Kort",
+      "prepaid": "Forudbetalt",
+      "empty": "Ingen betalende virksomheder endnu."
+    },
+    "signups": {
+      "title": "Tilmeldinger pr. uge",
+      "note": "Seneste {weeks} uger, nye virksomheder (og brugere).",
+      "row": "{companies} / {users}",
+      "range": "Interval",
+      "weeks": "{n} uger"
+    },
+    "invoices": {
+      "title": "Udstedte fakturaer pr. måned",
+      "note": "Kun antal, ingen beløb. Demovirksomheder udeladt."
+    },
+    "countries": {
+      "title": "Virksomhedernes lande",
+      "empty": "Ingen virksomheder.",
+      "note": "Klik på et land for at filtrere kundelisten."
+    },
+    "customers": {
+      "title": "Kunder",
+      "note": "Klik på en kolonneoverskrift for at sortere og på en række for at se detaljer. E-mails er maskeret.",
+      "company": "Virksomhed",
+      "plan": "Plan",
+      "created": "Oprettet",
+      "trialEnds": "Prøveperiode slutter",
+      "lastLogin": "Seneste login",
+      "lastActivity": "Seneste aktivitet",
+      "users": "Brugere",
+      "invoices": "Fakturaer",
+      "owner": "Ejer",
+      "verified": "verificeret",
+      "unverified": "ikke verificeret",
+      "source": "Kilde",
+      "ownerLastLogin": "login",
+      "ownerLastActivity": "aktivitet",
+      "dormant": "Inaktiv",
+      "dormantHint": "På prøve uden aktivitet i 7 dage eller mere.",
+      "empty": "Ingen kunder.",
+      "prev": "← Forrige",
+      "next": "Næste →",
+      "page": "Side {page}",
+      "pages": "Kundesider",
+      "search": "Søg",
+      "searchPlaceholder": "Virksomhed, e-mail, land eller kilde",
+      "searchLabel": "Søg i kunder",
+      "clear": "Ryd filtre",
+      "showing": "{from}–{to} af {total}",
+      "filteredOf": "filtreret fra {n}",
+      "pageOf": "Side {page} af {pages}",
+      "allPlans": "Alle planer",
+      "planLabel": "Plan",
+      "truncated": "Kun de {n} nyeste virksomheder er på listen."
+    },
+    "status": {
+      "paying": "Betalende",
+      "past_due": "Forfalden",
+      "trial": "Prøve",
+      "free": "Gratis"
+    },
+    "plans": {
+      "free": "Free",
+      "start": "Start",
+      "plus": "Plus",
+      "business": "Business"
+    },
+    "nav": {
+      "title": "Andre værktøjer",
+      "pending": "{n} venter"
+    },
+    "cards": {
+      "title": "Hurtigfiltre",
+      "note": "Klik på et kort for kun at vise de virksomheder nedenfor. Klik igen for at rydde filteret.",
+      "paying": "Betalende",
+      "past_due": "Forfalden",
+      "trial": "På prøve",
+      "free": "Gratis",
+      "dormant": "Inaktive prøver",
+      "trial_ending": "Prøveperioden slutter inden for 7 dage",
+      "new30": "Nye inden for 30 dage",
+      "active7": "Aktive inden for 7 dage",
+      "inactive30": "Ingen aktivitet i 30 dage",
+      "no_invoices": "Ingen faktura udstedt",
+      "unverified": "Ejerens e-mail ikke verificeret"
+    },
+    "mrrByPlan": {
+      "title": "MRR efter plan",
+      "note": "Samme skøn som ovenfor, fordelt efter plan.",
+      "empty": "Ingen betalende virksomhed endnu."
+    },
+    "revenue": {
+      "title": "Modtagne betalinger pr. måned",
+      "note": "Seneste 12 måneder, uden moms, hver valuta for sig. Betalinger via Paddle er endnu ikke medregnet.",
+      "month": "Måned",
+      "currency": "Valuta",
+      "card": "Kort (Stripe)",
+      "transfer": "Bankoverførsel",
+      "payments": "Betalinger",
+      "amount": "Beløb",
+      "empty": "Ingen modtagne betalinger endnu."
+    },
+    "sources": {
+      "title": "Tilmeldingskilder",
+      "note": "Hvor virksomhedsejerne kom fra, top 10. Klik på en for at søge efter den.",
+      "unknown": "ukendt"
+    },
+    "detail": {
+      "show": "Vis detaljer",
+      "ageLabel": "Alder",
+      "trialLeftLabel": "Prøvetid tilbage",
+      "days": "{n, plural, one {# dag} other {# dage}}",
+      "invoicesPerUser": "Fakturaer pr. bruger",
+      "notLoaded": "Den fulde e-mail, tilføjelser og aktivitetshistorik indlæses med vilje ikke her. De data bliver hos hver virksomhed."
     }
   },
   "turnstile": {
