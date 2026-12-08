@@ -92,7 +92,7 @@ export default async function DirectoryTownPage({ params }: Props) {
       )}
 
       <p className="mt-10 text-sm">
-        <Link href={`/invoicing/${m.slug}`} className="font-semibold text-primary hover:underline">
+        <Link href={`/invoicing/${m.slug}`} locale={municipalityLocale(m)} className="font-semibold text-primary hover:underline">
           {t('townInvoicing', { name: m.name })}
         </Link>
       </p>

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { SkEinvoicingCallout } from '@/components/public-tools/sk-einvoicing-callout';
-import { getAllMunicipalities, getRegionGroups, isMajorMunicipality, regionAnchorId } from '@/lib/municipalities';
+import { getAllMunicipalities, getRegionGroups, isMajorMunicipality, municipalityLocale, regionAnchorId } from '@/lib/municipalities';
 import { breadcrumbLd, jsonLd, publicPageMetadata, webPageLd } from '@/lib/seo';
 import { SITE_NAME } from '@/lib/site';
 
@@ -32,6 +32,8 @@ export default async function MunicipalityIndexPage({ params }: { params: Promis
   setRequestLocale(locale);
   const t = await getTranslations('municipalityPages');
   // cs lists Czech municipalities, sk Slovak ones (each town page is indexed in its own language).
+  // Town links always go to the town's own language: linking /en/invoicing/x from here let
+  // Google crawl ~9,000 noindex copies per extra locale (GSC showed 20k+ "noindex" URLs).
   const country = locale === 'cs' ? 'CZ' : locale === 'sk' ? 'SK' : null;
   const groups = getRegionGroups().filter((g) => !country || g.country === country);
   const total = getAllMunicipalities().filter((m) => !country || m.country === country).length;
@@ -90,7 +92,7 @@ export default async function MunicipalityIndexPage({ params }: { params: Promis
                     {major.map((m) => (
                       <li key={m.slug}>
                         <Link
-                          href={`/invoicing/${m.slug}`}
+                          href={`/invoicing/${m.slug}`} locale={municipalityLocale(m)}
                           className="text-sm hover:text-primary hover:underline"
                         >
                           {m.name}
@@ -109,7 +111,7 @@ export default async function MunicipalityIndexPage({ params }: { params: Promis
                   {group.municipalities.map((m) => (
                     <li key={m.slug}>
                       <Link
-                        href={`/invoicing/${m.slug}`}
+                        href={`/invoicing/${m.slug}`} locale={municipalityLocale(m)}
                         className="text-muted-foreground transition-colors hover:text-foreground hover:underline"
                       >
                         {m.name}

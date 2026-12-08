@@ -130,7 +130,7 @@ export default async function MunicipalityPage({ params }: { params: Promise<Par
     return (
       <>
         {t(key, { km: km(d), dir })}{' '}
-        <Link href={`/invoicing/${from.slug}`} className="font-medium text-primary hover:underline">
+        <Link href={`/invoicing/${from.slug}`} locale={municipalityLocale(from)} className="font-medium text-primary hover:underline">
           {from.name}
         </Link>
       </>
@@ -237,7 +237,7 @@ export default async function MunicipalityPage({ params }: { params: Promise<Par
             {nearby.map(({ municipality: n, km: d }) => (
               <li key={n.slug}>
                 <Link
-                  href={`/invoicing/${n.slug}`}
+                  href={`/invoicing/${n.slug}`} locale={municipalityLocale(n)}
                   className="text-sm hover:text-primary hover:underline"
                 >
                   {n.name} <span className="text-muted-foreground">· {t('km', { km: km(d) })}</span>
@@ -293,7 +293,7 @@ export default async function MunicipalityPage({ params }: { params: Promise<Par
           <ul className="mt-3 grid gap-2 sm:grid-cols-2">
             {nearbyMajor.map(({ municipality: n, km: d }) => (
               <li key={n.slug} className="text-sm text-muted-foreground">
-                <Link href={`/invoicing/${n.slug}`} className="font-medium text-foreground hover:text-primary hover:underline">
+                <Link href={`/invoicing/${n.slug}`} locale={municipalityLocale(n)} className="font-medium text-foreground hover:text-primary hover:underline">
                   {n.name}
                 </Link>{' '}
                 · {t('nearbyMajorItem', { km: km(d), dir: direction(municipality, n) ?? 'n' })}
@@ -311,7 +311,7 @@ export default async function MunicipalityPage({ params }: { params: Promise<Par
           <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 text-sm">
             {district.others.map((n) => (
               <li key={n.slug}>
-                <Link href={`/invoicing/${n.slug}`} className="text-muted-foreground hover:text-foreground hover:underline">
+                <Link href={`/invoicing/${n.slug}`} locale={municipalityLocale(n)} className="text-muted-foreground hover:text-foreground hover:underline">
                   {n.name}
                 </Link>
               </li>
