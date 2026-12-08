@@ -11718,6 +11718,107 @@
     "aiReviewed": "Šis straipsnis parengtas padedant DI, o prieš paskelbiant jį peržiūrėjo žmogus. Jei pastebėjote klaidą, <contact>praneškite mums</contact>.",
     "toc": "Turinys"
   },
+  "adminBlog": {
+    "title": "Tinklaraštis",
+    "description": "DI juodraščių eilė ir visi įrašai. Niekas nepaskelbiama be paspaudimo.",
+    "empty": "Įrašų dar nėra.",
+    "editTitle": "Redaguoti įrašą",
+    "warningCount": "{n, plural, =1 {# įspėjimas} one {# įspėjimas} few {# įspėjimai} many {# įspėjimo} other {# įspėjimų}}",
+    "status": {
+      "draft": "Juodraštis",
+      "pending_review": "Peržiūrėti",
+      "published": "Paskelbta",
+      "rejected": "Atmesta"
+    },
+    "kind": {
+      "manual": "Rankinis",
+      "tax_deadlines": "Mokesčių terminai",
+      "brief": "DI pagal užduotį",
+      "tool_howto": "Įrankio vadovas",
+      "trade_invoicing": "Sąskaitos pagal veiklą"
+    },
+    "drafts": {
+      "taxTitle": "Mėnesio mokesčių terminai",
+      "taxHint": "DI parašo įžangą ir patarimus, terminų sąrašą kodas sudaro iš mokesčių kalendoriaus.",
+      "year": "Metai",
+      "month": "Mėnuo",
+      "generate": "Sukurti juodraštį",
+      "briefTitle": "Įrašas pagal užduotį",
+      "briefHint": "Nurodykite temą, patikrintus faktus ir šaltinius. DI iš jų parašys juodraštį (daugiausia 3 per savaitę).",
+      "topic": "Tema",
+      "nothingNew": "Tam mėnesiui įrašas jau yra arba jis neturi terminų.",
+      "created": "Juodraštis sukurtas."
+    },
+    "fields": {
+      "locale": "Kalba",
+      "slug": "Slug",
+      "translationKey": "Vertimo raktas",
+      "title": "Pavadinimas",
+      "description": "Santrauka",
+      "body": "Tekstas",
+      "bodyHint": "Pastraipas atskirkite tuščia eilute. Leidžiama: ## antraštė, ### paantraštė, - punktai, **paryškinta**, [nuoroda](https://…).",
+      "sources": "Šaltiniai",
+      "sourcesPlaceholder": "Pavadinimas | https://…  (po vieną eilutėje)",
+      "facts": "Faktai",
+      "factsHint": "Medžiaga patikroms: kiekvienas teksto skaičius turi būti čia arba šaltinio pavadinime. Tuščia = skaičiai netikrinami."
+    },
+    "warningsTitle": "Patikros rado problemų",
+    "warningsAfterSave": "Įspėjimai perskaičiuojami išsaugant.",
+    "edit": "Redaguoti",
+    "preview": "Peržiūra",
+    "save": "Išsaugoti",
+    "saved": "Išsaugota.",
+    "publishAnyway": "Perskaičiau įspėjimus, vis tiek paskelbti",
+    "publish": "Paskelbti",
+    "published": "Įrašas paskelbtas.",
+    "reject": "Atmesti",
+    "rejected": "Įrašas atmestas.",
+    "unpublish": "Atšaukti paskelbimą",
+    "unpublished": "Įrašas grąžintas į juodraščius.",
+    "delete": "Ištrinti",
+    "deleteConfirm": "Ištrinti šį įrašą? To atšaukti negalima.",
+    "deleted": "Ištrinta.",
+    "saveBeforePublish": "Paskelbiama išsaugota versija. Pirmiausia išsaugokite pakeitimus.",
+    "errors": {
+      "post_has_warnings": "Įraše yra įspėjimų. Pažymėkite langelį ir patvirtinkite, kad juos perskaitėte.",
+      "slug_taken": "Toks slug šia kalba jau yra.",
+      "weekly_draft_limit": "Šią savaitę jau sukurti trys juodraščiai pagal užduotį. Bandykite kitą savaitę.",
+      "ai_platform_unavailable": "DI nesukonfigūruotas (nėra API rakto).",
+      "ai_refused": "DI atsisakė rašyti šį įrašą. Pakeiskite užduotį.",
+      "ai_unparseable": "Nepavyko apdoroti DI atsakymo. Bandykite dar kartą.",
+      "generic": "Veiksmas nepavyko ({code})."
+    },
+    "warnings": {
+      "title_length": "Pavadinimas turėtų būti 10–140 simbolių.",
+      "description_length": "Santrauka turėtų būti 50–320 simbolių.",
+      "body_too_short": "Tekstas per trumpas.",
+      "body_truncated": "Tekstas nesibaigia pilnu sakiniu, gali būti nukirptas.",
+      "no_sources": "Nėra šaltinių.",
+      "banned_phrase": "Tekste yra draudžiamas pažadas ar frazė (pvz., „garantuota“).",
+      "raw_html": "Tekste yra HTML.",
+      "bad_link": "Nuorodos gali vesti tik į https:// arba į šios svetainės puslapį (/…).",
+      "unknown_number": "Tekste yra skaičius, kurio nėra nei faktuose, nei šaltiniuose.",
+      "absolute_claim": "Tekste sakoma „visada“ ar „niekada“, nors faktuose to nėra.",
+      "em_dash": "Tekste yra ilgasis brūkšnys. Naudokite trumpąjį brūkšnį „–“.",
+      "law_reference": "Tekste cituojamas paragrafas, kurio nėra faktuose, arba įstatymas be žinomos nuorodos."
+    },
+    "autopublish": {
+      "title": "Automatiniai įrašai",
+      "hint": "Juodraščiai iš mūsų pačių duomenų (įrankiai, veiklos rūšys). Įjungta rūšis pasiskelbia pati tik tada, kai praeina visas patikras, nėra apie keičiamą įstatymą ir per pastarąsias 7 dienas ta kalba išėjo ne daugiau kaip {n} automatinių įrašų. Visa kita laukia patvirtinimo, mokesčių terminų įrašai – visada.",
+      "kinds": {
+        "tool_howto": "Kiekvieną antradienį vienas naujas vadovas, čekų ir slovakų kalbomis.",
+        "trade_invoicing": "Kiekvieną antradienį viena nauja veikla, čekų ir slovakų kalbomis."
+      },
+      "thisWeek": "Automatiškai paskelbta per 7 dienas: cs {cs}/{n}, sk {sk}/{n}.",
+      "on": "Automatinis skelbimas įjungtas.",
+      "off": "Automatinis skelbimas išjungtas.",
+      "topic": "Įrašo tipas",
+      "draftNext": "Parašyti kitą temą",
+      "allWritten": "Kiekviena šio tipo tema ta kalba jau turi įrašą.",
+      "published": "Įrašas praėjo visas patikras ir paskelbtas.",
+      "badge": "auto"
+    }
+  },
   "unsubscribe": {
     "title": "Atsisakyti prenumeratos",
     "intro": "Nebegausite šių laiškų: {what} (įmonė – {company}). Kiti laiškai bus siunčiami toliau.",
@@ -13518,6 +13619,68 @@
       "promo_plan_conflict": "Įmonė turi apmokėtą kitą planą. Kodą galima panaudoti, kai tas laikotarpis baigsis.",
       "promo_rate_limited": "Per daug bandymų. Bandykite dar kartą po valandos.",
       "forbidden": "Nuolaidos kodą gali panaudoti tik įmonės savininkas ar administratorius."
+    }
+  },
+  "adminPromoCodes": {
+    "title": "Akcijų kodai",
+    "description": "Kodai renginiams, kūrėjams ir mokykloms. Kodas išjungiamas, bet niekada netrinamas – jį panaudojusios įmonės jį išsaugo.",
+    "loadError": "Nepavyko įkelti akcijų kodų.",
+    "empty": "Akcijų kodų dar nėra.",
+    "failed": "Nepavyko",
+    "created": "Kodas sukurtas.",
+    "activated": "Kodas įjungtas.",
+    "deactivated": "Kodas išjungtas.",
+    "activate": "Įjungti",
+    "deactivate": "Išjungti",
+    "inactive": "išjungtas",
+    "validity": "galioja {from} – {until}",
+    "used": "Panaudota: {used}",
+    "usedOf": "Panaudota: {used} / {max}",
+    "paying": "Mokančių: {count}",
+    "kind": {
+      "event": "Renginys",
+      "creator": "Kūrėjas",
+      "school": "Mokykla",
+      "other": "Kita"
+    },
+    "form": {
+      "title": "Naujas kodas",
+      "code": "Kodas",
+      "kind": "Tipas",
+      "benefitType": "Nauda",
+      "trialDays": "Bandomojo laikotarpio dienos",
+      "freeMonths": "Nemokami mėnesiai",
+      "value": "Suma",
+      "plan": "Planas",
+      "maxRedemptions": "Maks. panaudojimų",
+      "unlimited": "neribota",
+      "ownerLabel": "Priklauso",
+      "ownerPlaceholder": "pvz., Startup Week Brno",
+      "validFrom": "Galioja nuo",
+      "validUntil": "Galioja iki",
+      "note": "Pastaba",
+      "submit": "Sukurti kodą",
+      "referralCode": "Kūrėjo rekomendacijos kodas",
+      "referralPlaceholder": "nebūtina, už jį gaunamas atlygis",
+      "businessPreset": "Veiklos rūšis",
+      "presetNone": "leisti pasirinkti",
+      "defaultLocale": "Puslapio kalba",
+      "localeVisitor": "lankytojo kalba",
+      "moreDetails": "Daugiau nustatymų"
+    },
+    "errors": {
+      "code_taken": "Toks kodas jau yra.",
+      "invalid_dates": "Pabaigos data yra ankstesnė už pradžios datą.",
+      "referral_unknown": "Tokio rekomendacijos kodo nėra."
+    },
+    "referrer": "rekomendavo {code}",
+    "copyLink": "Kopijuoti nuorodą",
+    "copied": "Nuoroda nukopijuota.",
+    "downloadQr": "Atsisiųsti QR kodą",
+    "locale": {
+      "cs": "Čekų",
+      "sk": "Slovakų",
+      "en": "Anglų"
     }
   },
   "join": {
@@ -17699,6 +17862,153 @@
         "maxRuns": "Įveskite sąskaitų skaičių nuo 1 iki 1000.",
         "dueInDays": "Įveskite nuo 0 iki 365 dienų arba palikite tuščią."
       }
+    }
+  },
+  "adminInsights": {
+    "title": "Billanta apžvalga",
+    "description": "Tik savininkui. Suvestinės ir įmonių sąrašas be sąskaitų turinio ir kontaktų.",
+    "loadError": "Nepavyko įkelti apžvalgos.",
+    "rateLimited": "Per daug įkėlimų. Bandykite po kelių minučių.",
+    "never": "niekada",
+    "generatedAt": "Būklė: {at}",
+    "stepUp": {
+      "title": "Patvirtinkite, kad tai jūs",
+      "text": "Šiame puslapyje rodomi visų įmonių duomenys, todėl pirmiausia prašome dar kartą patvirtinti tapatybę.",
+      "failed": "Patvirtinti nepavyko.",
+      "button": "Patvirtinti ir rodyti"
+    },
+    "stats": {
+      "users": "Naudotojai",
+      "companies": "Įmonės",
+      "demoCompanies": "Neįskaičiuota demonstracinių: {n}",
+      "paying": "Mokančios",
+      "trials": "Bandomasis laikotarpis",
+      "pastDue": "Pradelsta",
+      "mrr": "MRR (įvertis)",
+      "mrrNote": "Kainoraščio kainos, pagal valiutą, be nuolaidų.",
+      "conversion": "Mokančiųjų dalis",
+      "conversionHint": "{paying} iš {companies} įmonių"
+    },
+    "paying": {
+      "title": "Mokančios įmonės pagal planą",
+      "plan": "Planas",
+      "currency": "Valiuta",
+      "source": "Mokėjimas",
+      "companies": "Įmonės",
+      "card": "Kortelė",
+      "prepaid": "Išankstinis mokėjimas",
+      "empty": "Mokančių įmonių dar nėra."
+    },
+    "signups": {
+      "title": "Registracijos per savaitę",
+      "note": "Pastarosios savaitės ({weeks}), naujos įmonės (ir naudotojai).",
+      "row": "{companies} / {users}",
+      "range": "Laikotarpis",
+      "weeks": "{n, plural, =1 {# savaitė} one {# savaitė} few {# savaitės} many {# savaitės} other {# savaičių}}"
+    },
+    "invoices": {
+      "title": "Išrašytos sąskaitos per mėnesį",
+      "note": "Tik kiekiai, be sumų. Demonstracinės įmonės neįtrauktos."
+    },
+    "countries": {
+      "title": "Įmonių šalys",
+      "empty": "Įmonių nėra.",
+      "note": "Spustelėkite šalį ir klientų sąrašas bus išfiltruotas."
+    },
+    "customers": {
+      "title": "Klientai",
+      "note": "Spustelėkite stulpelio antraštę rūšiavimui, eilutę – išsamumui. El. pašto adresai paslėpti.",
+      "company": "Įmonė",
+      "plan": "Planas",
+      "created": "Sukurta",
+      "trialEnds": "Bandomasis baigiasi",
+      "lastLogin": "Paskutinis prisijungimas",
+      "lastActivity": "Paskutinė veikla",
+      "users": "Naudotojai",
+      "invoices": "Sąskaitos",
+      "owner": "Savininkas",
+      "verified": "patvirtintas",
+      "unverified": "nepatvirtintas",
+      "source": "Šaltinis",
+      "ownerLastLogin": "prisijungimas",
+      "ownerLastActivity": "veikla",
+      "dormant": "Neaktyvi",
+      "dormantHint": "Bandomasis laikotarpis be veiklos 7 ar daugiau dienų.",
+      "empty": "Klientų nėra.",
+      "prev": "← Ankstesnis",
+      "next": "Kitas →",
+      "page": "Puslapis {page}",
+      "pages": "Klientų puslapiai",
+      "search": "Ieškoti",
+      "searchPlaceholder": "Įmonė, el. paštas, šalis ar šaltinis",
+      "searchLabel": "Ieškoti klientų",
+      "clear": "Išvalyti filtrus",
+      "showing": "{from}–{to} iš {total}",
+      "filteredOf": "išfiltruota iš {n}",
+      "pageOf": "Puslapis {page} iš {pages}",
+      "allPlans": "Visi planai",
+      "planLabel": "Planas",
+      "truncated": "Sąraše tik naujausios įmonės ({n})."
+    },
+    "status": {
+      "paying": "Moka",
+      "past_due": "Pradelsta",
+      "trial": "Bandomasis",
+      "free": "Free"
+    },
+    "plans": {
+      "free": "Free",
+      "start": "Start",
+      "plus": "Plus",
+      "business": "Business"
+    },
+    "nav": {
+      "title": "Kiti įrankiai",
+      "pending": "Laukia: {n}"
+    },
+    "cards": {
+      "title": "Greitieji filtrai",
+      "note": "Spustelėkite kortelę, ir žemiau bus rodomos tik tos įmonės. Spustelėkite dar kartą, kad filtras būtų panaikintas.",
+      "paying": "Mokančios",
+      "past_due": "Pradelsta",
+      "trial": "Bandomasis laikotarpis",
+      "free": "Free",
+      "dormant": "Neaktyvūs bandomieji",
+      "trial_ending": "Bandomasis baigiasi per 7 dienas",
+      "new30": "Naujos per 30 dienų",
+      "active7": "Aktyvios per 7 dienas",
+      "inactive30": "Be veiklos 30 dienų",
+      "no_invoices": "Neišrašyta nė viena sąskaita",
+      "unverified": "Savininko el. paštas nepatvirtintas"
+    },
+    "mrrByPlan": {
+      "title": "MRR pagal planą",
+      "note": "Tas pats įvertis kaip aukščiau, padalytas pagal planą.",
+      "empty": "Mokančių įmonių dar nėra."
+    },
+    "revenue": {
+      "title": "Gauti mokėjimai per mėnesį",
+      "note": "Pastarieji 12 mėnesių, be PVM, kiekviena valiuta atskirai. Mokėjimai per Paddle kol kas neįtraukti.",
+      "month": "Mėnuo",
+      "currency": "Valiuta",
+      "card": "Kortelė (Stripe)",
+      "transfer": "Banko pervedimas",
+      "payments": "Mokėjimai",
+      "amount": "Suma",
+      "empty": "Mokėjimų dar negauta."
+    },
+    "sources": {
+      "title": "Registracijos šaltiniai",
+      "note": "Iš kur atėjo įmonių savininkai, 10 dažniausių. Spustelėkite, kad ieškotumėte.",
+      "unknown": "nežinomas"
+    },
+    "detail": {
+      "show": "Rodyti išsamiau",
+      "ageLabel": "Amžius",
+      "trialLeftLabel": "Liko bandomojo",
+      "days": "{n, plural, =1 {# diena} one {# diena} few {# dienos} many {# dienos} other {# dienų}}",
+      "invoicesPerUser": "Sąskaitų vienam naudotojui",
+      "notLoaded": "Visas el. pašto adresas, priedai ir veiklos istorija čia sąmoningai neįkeliami. Tie duomenys lieka kiekvienoje įmonėje."
     }
   },
   "turnstile": {
