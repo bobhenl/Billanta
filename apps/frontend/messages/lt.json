@@ -7167,6 +7167,617 @@
       "submit": "Tęsti"
     }
   },
+  "learnPages": {
+    "common": {
+      "toolsTitle": "Įrankiai ir gidai",
+      "toolsLead": "Nemokamai ir be registracijos. Skaičiuokite, tikrinkite ir skaitykite.",
+      "nextTitle": "Kur toliau",
+      "faqTitle": "Dažnai užduodami klausimai",
+      "signup": "Susikurti nemokamą paskyrą",
+      "demo": "Išbandyti demonstracinę versiją",
+      "more": "Daugiau",
+      "allRoles": "Visi vaidmenys",
+      "pages": {
+        "first": {
+          "title": "Pirmoji sąskaita faktūra",
+          "body": "Ką turi apimti sąskaita faktūra Čekijoje ir Slovakijoje ir kaip ją išrašyti žingsnis po žingsnio."
+        },
+        "beginners": {
+          "title": "Sąskaitų išrašymas pradedantiesiems",
+          "body": "PVM nemokėtojas, pirmasis klientas, numeracija, mokėjimai ir priminimai."
+        },
+        "advanced": {
+          "title": "Sąskaitų išrašymas pažengusiems",
+          "body": "PVM mokėtojai, atvirkštinis apmokestinimas, užsienio klientai, periodinės sąskaitos ir API."
+        },
+        "schools": {
+          "title": "Mokykloms",
+          "body": "Mokykite išrašyti sąskaitas tikroje programėlėje, kiekvienam mokiniui – tuščia įmonė."
+        },
+        "roles": {
+          "title": "Komandos vaidmenys",
+          "body": "Savininkas, administratorius, buhalteris ir tik skaitymas: kas ką mato ir kas gali keisti."
+        },
+        "accountants": {
+          "title": "Buhalteriams",
+          "body": "Prieiga prie klientų, buhalterinės eksportų rinkmenos ir PVM duomenys vienoje vietoje."
+        },
+        "owners": {
+          "title": "Įmonių savininkams",
+          "body": "Visa apžvalga, komanda, prenumerata, duomenų atsarginės kopijos ir kelios įmonės su vienu prisijungimu."
+        },
+        "assistants": {
+          "title": "Asistentams ir biuro vadovams",
+          "body": "Administratoriaus vaidmuo arba siauresnė prieiga tik prie sąskaitų ar išlaidų."
+        }
+      },
+      "basicsTitle": "Sąskaitų išrašymo pagrindai"
+    },
+    "firstInvoice": {
+      "seoTitle": "Pirmoji sąskaita faktūra: ką ji turi apimti ir kaip ją išrašyti",
+      "eyebrow": "Gidas pradedantiesiems",
+      "title": "Pirmoji sąskaita faktūra",
+      "lead": "Ką turi apimti sąskaita faktūra Čekijoje ir Slovakijoje, kaip ją išrašyti žingsnis po žingsnio ir kokių klaidų vengti. Be teisinio žargono.",
+      "guestCta": "Sukurti sąskaitą be registracijos",
+      "demoCta": "Išbandyti su tuščia įmone",
+      "contentTitle": "Kas turi būti sąskaitoje",
+      "contentLead": "PVM nemokėtojui reikia mažiau duomenų nei mokėtojui. Billanta pagal jūsų nustatymus patikrina, kad nieko netrūktų.",
+      "alwaysLabel": "Visada",
+      "vatLabel": "PVM mokėtojams papildomai",
+      "countries": {
+        "cz": {
+          "title": "Čekija",
+          "always": [
+            "Jūsų vardas, pavardė arba įmonės pavadinimas, registruotas adresas ir įmonės kodas (IČO)",
+            "Įrašas registre (individualią veiklą vykdantis asmuo gali nurodyti įrašą verslo liudijimų registre)",
+            "Klientas: pavadinimas, adresas, o įmonės atveju – jos IČO",
+            "Unikalus sąskaitos numeris iš jūsų numerių serijos",
+            "Išrašymo data ir apmokėjimo terminas",
+            "Už ką išrašote sąskaitą, kiekis ir kaina",
+            "Bendra suma ir kaip mokėti; pavedimo atveju – sąskaitos numeris ir kintamasis simbolis"
+          ],
+          "vat": [
+            "Jūsų ir kliento PVM mokėtojo kodas (DIČ)",
+            "Apmokestinamojo sandorio data (DUZP)",
+            "Vieneto kaina be PVM ir galima nuolaida",
+            "Apmokestinamoji vertė, tarifas (21 % arba 12 %) ir PVM suma kronomis (CZK)",
+            "Atvirkštinio apmokestinimo atveju – sakinys, kad mokestį sumoka klientas"
+          ],
+          "law": "Pagal Civilinio kodekso 435 str. ir PVM įstatymo 29 str."
+        },
+        "sk": {
+          "title": "Slovakija",
+          "always": [
+            "Jūsų vardas, pavardė arba įmonės pavadinimas, registruotas adresas ir IČO",
+            "Įrašas komerciniame arba verslo liudijimų registre, įskaitant įrašo numerį",
+            "Klientas: pavadinimas, adresas, o įmonės atveju – jos IČO",
+            "Unikalus eilės tvarka einantis sąskaitos numeris",
+            "Išrašymo data ir apmokėjimo terminas",
+            "Už ką išrašote sąskaitą, kiekis ir kaina",
+            "Bendra suma ir kaip mokėti; pavedimo atveju – IBAN ir kintamasis simbolis"
+          ],
+          "vat": [
+            "Jūsų ir kliento PVM mokėtojo kodas (IČ DPH)",
+            "Prekių tiekimo arba paslaugų teikimo data",
+            "Vieneto kaina be PVM ir galima nuolaida",
+            "Apmokestinamoji vertė, tarifas (23 %, 19 % arba 5 %) ir PVM suma eurais",
+            "Atvirkštinio apmokestinimo atveju – žodžiai „prenesenie daňovej povinnosti“"
+          ],
+          "law": "Pagal Prekybos kodekso 3a str. ir PVM įstatymo 74 str."
+        }
+      },
+      "stepsTitle": "Žingsnis po žingsnio",
+      "steps": [
+        {
+          "title": "Užpildykite savo duomenis",
+          "body": "Įveskite IČO, ir įmonės duomenys įsikels iš Čekijos ar Slovakijos verslo registro. Pridėkite banko sąskaitą."
+        },
+        {
+          "title": "Pridėkite klientą",
+          "body": "Užtenka ir kliento IČO. Privačiam asmeniui įveskite vardą, pavardę ir adresą."
+        },
+        {
+          "title": "Aprašykite, už ką išrašote sąskaitą",
+          "body": "Darbas ar prekės, kiekis ir kaina. Būkite konkretūs: „Logotipo dizainas, 3 variantai“, o ne „paslaugos“."
+        },
+        {
+          "title": "Patikrinkite datas",
+          "body": "Išrašymo data – šiandien, apmokėjimo terminas paprastai po 14 dienų. PVM mokėtojas prideda sandorio datą ir išrašo sąskaitą per 15 dienų nuo jos."
+        },
+        {
+          "title": "Išrašykite ir išsiųskite",
+          "body": "Sąskaita gauna kitą jūsų serijos numerį ir QR kodą apmokėti. Išsiųskite ją el. paštu arba atsisiųskite PDF."
+        },
+        {
+          "title": "Sekite apmokėjimą",
+          "body": "Pažymėkite apmokėtą, kai pinigai ateina, arba leiskite banko mokėjimams susieti automatiškai. Praėjus terminui, išsiųskite priminimą."
+        }
+      ],
+      "mistakesTitle": "Dažnos klaidos",
+      "mistakes": {
+        "vatShown": {
+          "title": "PVM nemokėtojo sąskaitoje",
+          "body": "Jei nesate PVM mokėtojas, PVM nenurodykite. Įrašę jį į sąskaitą, būsite skolingi jį valstybei."
+        },
+        "numbering": {
+          "title": "Spragos ir pasikartojantys numeriai",
+          "body": "Numeriai turi eiti iš eilės ir nesikartoti. Billanta juos priskiria pati, kai išrašote sąskaitą."
+        },
+        "buyer": {
+          "title": "Klaidingi kliento duomenys",
+          "body": "Klaida pavadinime ar IČO uždelsia apmokėjimą. Iš registro įkelti duomenys yra tikslūs."
+        },
+        "dates": {
+          "title": "Pavėluotos ar klaidingos datos",
+          "body": "PVM mokėtojui reikia teisingos sandorio datos, o sąskaitą jis turi išrašyti per 15 dienų nuo sandorio."
+        },
+        "editing": {
+          "title": "Išrašytos sąskaitos perrašymas",
+          "body": "Neperrašykite išrašytos sąskaitos. Klaidą ištaisykite kreditine sąskaita ir nauja sąskaita."
+        },
+        "copies": {
+          "title": "Prarastos kopijos",
+          "body": "Sąskaitas reikia saugoti keletą metų. Jos lieka programėlėje, o atsargines kopijas galite nustatyti patys."
+        }
+      },
+      "ctaBox": {
+        "title": "Pirmiausia išbandykite",
+        "body": "Demonstracinėje versijoje gausite tuščią įmonę, o pirmoji sąskaita užtruks kelias minutes. Niekas niekur neišsiunčiama."
+      },
+      "faq": [
+        {
+          "q": "Ar pirmajai sąskaitai reikia Billanta paskyros?",
+          "a": "Ne. Vienkartinę sąskaitą galite išrašyti be registracijos. Paskyra praverčia, kai norite numerių serijų, mokėjimų sekimo ir visko vienoje vietoje."
+        },
+        {
+          "q": "Ar sąskaitai reikia antspaudo ar parašo?",
+          "a": "Ne, įstatymas nereikalauja nei vieno, nei kito. Svarbiausia – privalomi duomenys."
+        },
+        {
+          "q": "Ar galiu išrašyti sąskaitą be IČO?",
+          "a": "Sąskaitas išrašo verslas, todėl IČO reikia. Privatus asmuo be verslo liudijimo atsitiktines pajamas tvarko kitaip."
+        },
+        {
+          "q": "Kokį apmokėjimo terminą nustatyti?",
+          "a": "Įprasta – 14 dienų. Tarp įmonių įstatymas numato ribą (Čekijoje 30 dienų, Slovakijoje 60), nebent aiškiai susitarsite kitaip."
+        },
+        {
+          "q": "Ar užtenka PDF el. paštu?",
+          "a": "Taip. Elektroninė sąskaita galioja taip pat kaip popierinė, jei klientas su tuo sutinka, o šiandien tai įprasta."
+        },
+        {
+          "q": "O jei sąskaitoje suklydau?",
+          "a": "Kol tai juodraštis, tiesiog ją pataisykite. Išrašyta sąskaita taisoma kreditine sąskaita, po kurios išrašoma nauja."
+        }
+      ]
+    },
+    "beginners": {
+      "seoTitle": "Sąskaitų išrašymas pradedantiesiems: PVM nemokėtojas, pirmasis klientas",
+      "eyebrow": "Sąskaitų išrašymas pradedantiesiems",
+      "title": "Pradedate verslą? Sąskaitas išrašykite taip",
+      "lead": "Pagrindai individualią veiklą vykdantiems asmenims, kurie nėra PVM mokėtojai: pirmasis klientas, numeracija, mokėjimai, priminimai ir kada tampate PVM mokėtoju.",
+      "topicsTitle": "Ką reikia žinoti",
+      "topics": {
+        "nonVat": {
+          "title": "Ne PVM mokėtojas",
+          "body": "Sąskaitas išrašote be PVM ir jo apskritai nenurodote. Užtenka eilutės, kad nesate PVM mokėtojas."
+        },
+        "firstCustomer": {
+          "title": "Pirmasis klientas",
+          "body": "Iš anksto susitarkite dėl kainos, apimties ir apmokėjimo termino. Užtenka el. laiško, kuriame susitarimas aiškus."
+        },
+        "numbering": {
+          "title": "Numeracija",
+          "body": "Pasirinkite seriją, pavyzdžiui, metai ir eilės numeris (2026001). Billanta numerius priskiria pati ir tęsia naujaisiais metais."
+        },
+        "payment": {
+          "title": "Kaip gauti apmokėjimą",
+          "body": "Nurodykite sąskaitos numerį ir kintamąjį simbolį. Klientas nuskaito QR kodą banko programėlėje ir nieko nerenka ranka."
+        },
+        "reminders": {
+          "title": "Priminimai",
+          "body": "Kai mokėjimas neateina, Billanta po termino išsiunčia klientui mandagų priminimą. Kada – sprendžiate jūs."
+        },
+        "tax": {
+          "title": "Mokesčiai ir įmokos",
+          "body": "Sąskaitos yra jūsų mokesčių deklaracijos pagrindas. Fiksuotas išlaidas arba paušalinį mokestį apskaičiuokite toliau esančiomis skaičiuoklėmis."
+        }
+      },
+      "vatTitle": "Kada tampate PVM mokėtoju",
+      "vatLead": "Riba skaičiuojama pagal apyvartą per kalendorinius metus. Billanta gali parodyti, kiek jums iki jos liko.",
+      "vat": {
+        "cz": {
+          "title": "Čekija",
+          "points": [
+            "Riba – 2 000 000 CZK apyvartos per kalendorinius metus",
+            "Ją viršiję, PVM mokėtoju tampate nuo kitų metų sausio 1 d.",
+            "Jei apyvarta viršija 2 536 500 CZK, mokėtoju tampate jau kitą dieną",
+            "Užsiregistruoti galite ir savanoriškai, pavyzdžiui, jei parduodate daugiausia PVM mokėtojams"
+          ]
+        },
+        "sk": {
+          "title": "Slovakija",
+          "points": [
+            "Riba – 50 000 EUR apyvartos per kalendorinius metus",
+            "Ją viršiję, turite pateikti prašymą registruotis; mokėtoju tampate kitą dieną po registracijos",
+            "Jei apyvarta viršija 62 500 EUR, mokėtoju tampate nuo to sandorio, kuriuo riba buvo viršyta",
+            "Užsiregistruoti galite ir savanoriškai"
+          ]
+        }
+      },
+      "monthTitle": "Pirmasis sąskaitų išrašymo mėnuo",
+      "month": [
+        {
+          "title": "Nustatykite įmonę",
+          "body": "IČO, adresas, banko sąskaita ir numerių serija. Su registru tai užtrunka kelias minutes."
+        },
+        {
+          "title": "Išrašykite pirmąją sąskaitą",
+          "body": "Geriausia iškart po atlikto darbo, kad apmokėjimas nevėluotų."
+        },
+        {
+          "title": "Registruokite išlaidas",
+          "body": "Nufotografuokite arba įkelkite čekius. Jie papildo jūsų apžvalgą ir mokesčių deklaraciją."
+        },
+        {
+          "title": "Tikrinkite mokėjimus",
+          "body": "Prijunkite banką arba žymėkite mokėjimus ranka. Apžvalgoje matysite, kas jums skolingas."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ar turiu nurodyti, kad nesu PVM mokėtojas?",
+          "a": "Įstatymas to griežtai nereikalauja, bet tai gera praktika, sutaupanti klausimų. Billanta tai įrašo už jus."
+        },
+        {
+          "q": "Ar galiu sąskaitas kurti Excel ar Word?",
+          "a": "Galite, bet numeraciją, datas ir kopijas turite sekti patys. Programėlė tai daro už jus ir nieko nepamiršta."
+        },
+        {
+          "q": "Kas yra Čekijos paušalinis mokestis?",
+          "a": "Vienas mėnesinis mokėjimas, apimantis pajamų mokestį, socialinį ir sveikatos draudimą, skirtas Čekijos individualią veiklą vykdantiems asmenims, kurių pajamos neviršija tam tikros ribos. Tinka ne visiems, todėl pasiskaičiuokite."
+        },
+        {
+          "q": "Ar man reikia buhalterio?",
+          "a": "Pradžioje dažnai ne, ypač taikant fiksuotas išlaidas. Kai verslas auga, pakvieskite buhalterį į Billanta, ir jis apskaitą matys pats."
+        },
+        {
+          "q": "Kiek kainuoja Billanta?",
+          "a": "Pagrindinis sąskaitų išrašymas nemokamas. Aukštesni planai prideda, pavyzdžiui, banko mokėjimų susiejimą ar daugiau naudotojų. Daugiau – kainų puslapyje."
+        }
+      ]
+    },
+    "advanced": {
+      "seoTitle": "Sąskaitų išrašymas pažengusiems: PVM, užsienio klientai, periodinės sąskaitos, API",
+      "eyebrow": "Sąskaitų išrašymas pažengusiems",
+      "title": "Kai sąskaitų išrašymas – kasdienybės dalis",
+      "lead": "PVM mokėtojams ir augančioms įmonėms: atvirkštinis apmokestinimas, užsienio klientai, periodinės sąskaitos, mokėjimų susiejimas, API, kelios įmonės ir komandos vaidmenys.",
+      "topicsTitle": "Temos, su kuriomis anksčiau ar vėliau susidursite",
+      "topics": {
+        "vat": {
+          "title": "PVM mokėtojai",
+          "body": "Tarifai, sandorio datos ir duomenys deklaracijai. Čekijos PVM deklaracijos, kontrolinės ataskaitos ir ES pardavimų sąrašai atsisiunčiami XML formatu, skirtu EPO."
+        },
+        "reverseCharge": {
+          "title": "Atvirkštinis apmokestinimas",
+          "body": "Kai kuriems sandoriams ir ES PVM mokėtojams mokestį sumoka klientas. Billanta paprašo jo PVM mokėtojo kodo ir prideda privalomą formuluotę."
+        },
+        "foreign": {
+          "title": "Užsienio klientai",
+          "body": "Sąskaitos eurais ar doleriais, sandorio datos valiutos kursas ir PVM perskaičiavimas. Sąskaitos gali būti ir dvikalbės."
+        },
+        "recurring": {
+          "title": "Periodinės sąskaitos",
+          "body": "Nuomą ar abonentinį mokestį apmokestinkite pagal vieną šabloną. Kiekvieną mėnesį sukuriama sąskaita su kitu serijos numeriu."
+        },
+        "bank": {
+          "title": "Mokėjimų susiejimas",
+          "body": "Banko mokėjimai susiejami pagal kintamąjį simbolį ir sumą. Apmokėtos sąskaitos pažymimos automatiškai."
+        },
+        "api": {
+          "title": "API ir webhook",
+          "body": "Prijunkite savo e. parduotuvę ar sistemą. Webhook praneša, kai sąskaita apmokėta, peržiūrėta arba pradelsta."
+        },
+        "companies": {
+          "title": "Kelios įmonės",
+          "body": "Vienas prisijungimas, atskira apskaita. Kiekvienoje įmonėje galite turėti kitą vaidmenį. Priklauso nuo plano."
+        },
+        "roles": {
+          "title": "Komandos vaidmenys",
+          "body": "Buhalteris, asistentas ar tik skaityti galintis kolega mato ir keičia tik tai, ką turi."
+        },
+        "isdoc": {
+          "title": "ISDOC ir e. sąskaitos",
+          "body": "Klientų apskaitos programos ISDOC sąskaitas nuskaito pačios, nieko perrašinėti nereikia."
+        }
+      },
+      "switch": {
+        "title": "Pereinate iš kitos programėlės?",
+        "body": "Perkelkite kontaktus ir išrašytas sąskaitas iš CSV, Fakturoid ar BitFaktura. Numeracija tęsiasi ten, kur baigėte.",
+        "cta": "Kaip pereiti",
+        "compare": "Palyginti su kitais"
+      },
+      "faq": [
+        {
+          "q": "Ar Billanta žino, kada taikyti atvirkštinį apmokestinimą?",
+          "a": "Klientui, turinčiam kitos ES šalies PVM mokėtojo kodą, ji pasiūlo atvirkštinį apmokestinimą ir patikrina kodą VIES sistemoje. Vidaus atvejais, pavyzdžiui, statybos darbams, jį įjungiate pačioje sąskaitoje."
+        },
+        {
+          "q": "Ar galiu išrašyti sąskaitą užsienio valiuta?",
+          "a": "Taip. Čekijos įmonėms išrašant įrašomas ČNB kursas sandorio dienai, jį galima pakeisti ranka. PVM perskaičiuojamas į CZK."
+        },
+        {
+          "q": "Ar Billanta parengia Čekijos kontrolinę ataskaitą?",
+          "a": "Taip. Čekijos PVM mokėtojams ji parengia kontrolinės ataskaitos XML su visais dokumentais, taip pat PVM deklaraciją ir ES pardavimų sąrašą."
+        },
+        {
+          "q": "Ar API yra kiekviename plane?",
+          "a": "API ir webhook yra mokamuose planuose. Daugiau – kainų puslapyje."
+        },
+        {
+          "q": "Ar galiu valdyti kelias įmones?",
+          "a": "Taip, aukščiausiame plane. Kiekviena įmonė turi savo duomenis, numerių serijas, banką ir komandą."
+        }
+      ]
+    },
+    "roles": {
+      "seoTitle": "Komandos vaidmenys: savininkas, administratorius, buhalteris ir tik skaitymas",
+      "eyebrow": "Komanda ir vaidmenys",
+      "title": "Komandos vaidmenys",
+      "lead": "Pakvieskite buhalterį, asistentą ar kolegą. Kiekvienas mato tik tai, ko jam reikia, ir keičia tik tai, ką gali. Štai kas tiksliai.",
+      "featureLink": "Funkcija „Komanda ir vaidmenys“",
+      "cards": {
+        "owner": {
+          "who": "Tas, kuris sukūrė įmonę Billanta",
+          "body": "Mato ir daro viską. Atsako už įmonę ir yra vienintelis, kuris nustato duomenų atsargines kopijas.",
+          "points": [
+            "Visas sąskaitų išrašymas, išlaidos, bankas ir ataskaitos",
+            "Komanda, prenumerata, įmonės nustatymai ir API raktai",
+            "Duomenų atsarginės kopijos – tik jis",
+            "Savininko vaidmens pakeisti negalima, o savininko pašalinti – taip pat"
+          ],
+          "link": "Daugiau savininkams"
+        },
+        "admin": {
+          "who": "Biuro vadovas, partneris, dešinioji ranka",
+          "body": "Valdo įmonę savininko vardu. Gali beveik viską, išskyrus duomenų atsarginių kopijų nustatymą.",
+          "points": [
+            "Visas sąskaitų išrašymas, išlaidos, bankas ir ataskaitos",
+            "Kviečia kolegas ir nustato jų prieigą",
+            "Įmonės nustatymai, prenumerata, API raktai, istorijos importas",
+            "Prijungia banko sąskaitas"
+          ],
+          "link": "Daugiau asistentams"
+        },
+        "accountant": {
+          "who": "Išorinis buhalteris arba mokesčių konsultantas",
+          "body": "Dirba su dokumentais ir eksportais, į įmonės administravimą nesikiša.",
+          "points": [
+            "Sąskaitos, kontaktai, išlaidos ir ataskaitos",
+            "Sinchronizuoja banką, bet naujų sąskaitų neprijungia",
+            "Buhalteriniai eksportai pirmoje vietoje",
+            "Nemato komandos, prenumeratos ir API raktų"
+          ],
+          "link": "Daugiau buhalteriams"
+        },
+        "viewer": {
+          "who": "Partneris, investuotojas, tikrintojas",
+          "body": "Žiūri, bet nieko nekeičia. Tinka visiems, kam reikia apžvalgos.",
+          "points": [
+            "Skaito sąskaitas, kontaktus, išlaidas, banką ir ataskaitas",
+            "Negali nieko išrašyti, redaguoti ar ištrinti",
+            "Nemato įmonės nustatymų"
+          ]
+        }
+      },
+      "tableTitle": "Kas ką gali",
+      "tableLead": "Numatytoji kiekvieno vaidmens prieiga. Buhalterio ir tik skaitymo vaidmenims savininkas ar administratorius gali keisti prieigą pagal sritis.",
+      "table": {
+        "area": "Sritis",
+        "rows": {
+          "invoices": "Sąskaitos faktūros",
+          "contacts": "Kontaktai",
+          "expenses": "Išlaidos",
+          "bank": "Bankas ir mokėjimai",
+          "reports": "Ataskaitos ir eksportai",
+          "settings": "Įmonės nustatymai",
+          "team": "Komanda ir prenumerata",
+          "import": "Istorijos importas",
+          "backups": "Duomenų atsarginės kopijos"
+        },
+        "levels": {
+          "write": "Redaguoja",
+          "read": "Skaito",
+          "none": "Ne"
+        }
+      },
+      "tableNote": "Buhalteris sinchronizuoja banką; naujas sąskaitas prijungia savininkas arba administratorius. Buhalteriai integracijose patys gali įjungti mokėjimo terminų kalendorių. Kiekvienas gali palikti įmonę arba susikurti savo.",
+      "presetsTitle": "Paruošti profiliai",
+      "presetsLead": "Kviesdami ką nors pasirinkite profilį, ir prieiga bus nustatyta už jus. Ją galite pakeisti bet kada.",
+      "presets": {
+        "invoicer": {
+          "title": "Sąskaitų išrašytojas",
+          "body": "Išrašo sąskaitas ir tvarko kontaktus, skaito banką. Neturi prieigos prie išlaidų ir ataskaitų."
+        },
+        "expenses": {
+          "title": "Išlaidų asistentas",
+          "body": "Registruoja išlaidas ir čekius, skaito sąskaitas ir kontaktus."
+        },
+        "auditor": {
+          "title": "Mokesčių konsultantas / auditorius",
+          "body": "Skaito viską, nieko nekeičia. Puikiai tinka patikrai ar metų uždarymui."
+        },
+        "viewer": {
+          "title": "Tik skaitymas",
+          "body": "Mato sąskaitas, kontaktus ir išlaidas. Nemato banko ir ataskaitų."
+        }
+      },
+      "demoTitle": "Pažiūrėkite kiekvieno vaidmens akimis",
+      "demoLead": "Atidarykite demonstracinę versiją kaip savininkas, buhalteris ar tik skaitantis kolega. Apžvalga, meniu ir nustatymai rodo tik tai, ką tas vaidmuo gali.",
+      "faq": [
+        {
+          "q": "Kiek žmonių galiu pakviesti?",
+          "a": "Priklauso nuo plano – nuo vieno naudotojo iki visos komandos. Daugiau – kainų puslapyje."
+        },
+        {
+          "q": "Ar mano buhalteris moka už paskyrą?",
+          "a": "Ne. Jį pakviečiate el. paštu, o jis prisijungia savo paskyra, kuri gali aptarnauti kelis klientus."
+        },
+        {
+          "q": "Ką narys mato puslapyje, kurio negali naudoti?",
+          "a": "Meniu ir apžvalga siūlo tik tai, ką jis gali. Jei paslėptą puslapį atidaro per nuorodą, mato pranešimą, kad prieigos neturi."
+        },
+        {
+          "q": "Ar galiu sužinoti, kas ką pakeitė?",
+          "a": "Taip. Pakeitimų istorijoje matyti autorius, laikas ir kiekvieno pakeitimo sena bei nauja reikšmė."
+        },
+        {
+          "q": "Ar vienas žmogus skirtingose įmonėse gali turėti skirtingus vaidmenis?",
+          "a": "Taip. Pavyzdžiui, savo įmonės savininkas ir kliento įmonės buhalteris."
+        }
+      ]
+    },
+    "owners": {
+      "seoTitle": "Billanta įmonių savininkams: apžvalga, komanda ir kontrolė",
+      "eyebrow": "Savininkams",
+      "title": "Įmonių savininkams",
+      "lead": "Jūs sukuriate įmonę Billanta ir jums priklauso paskutinis žodis. Matote viską, kviečiate komandą ir sprendžiate, kas ką gali.",
+      "cardsTitle": "Ką gaunate kaip savininkas",
+      "cards": {
+        "overview": {
+          "title": "Visa apžvalga",
+          "body": "Kas jums skolingas, kas pradelsta, apyvarta ir išlaidos. Viskas viename ekrane, ir telefone."
+        },
+        "team": {
+          "title": "Komanda jūsų kontrolėje",
+          "body": "Skiltyje Nustatymai → Komanda pakvieskite buhalterį ar asistentą ir nustatykite jų prieigą pagal sritis."
+        },
+        "audit": {
+          "title": "Pakeitimų istorija",
+          "body": "Kiekvienai sąskaitai matote, kas ją pakeitė, kada ir kodėl. Net jei tai buvo DI ar API."
+        },
+        "billing": {
+          "title": "Prenumerata ir nustatymai",
+          "body": "Jūs arba administratorius tvarkote planą, įmonės duomenis, numerių serijas ir API raktus."
+        },
+        "backups": {
+          "title": "Atsarginės kopijos – tik per jus",
+          "body": "Tik savininkas nustato, kur ir kaip dažnai daromos įmonės duomenų atsarginės kopijos. Niekas kitas jų nukreipti negali."
+        },
+        "companies": {
+          "title": "Kelios įmonės",
+          "body": "Pridėkite kitą įmonę su tuo pačiu prisijungimu. Duomenys ir komandos lieka atskirti. Priklauso nuo plano."
+        }
+      },
+      "stepsTitle": "Kaip suburti komandą",
+      "steps": [
+        {
+          "title": "Pakvieskite buhalterį",
+          "body": "Įveskite jo el. paštą ir vaidmenį Buhalteris. Eksportus ir apskaitą jis pasiima pats, jums nieko siųsti nereikia."
+        },
+        {
+          "title": "Pakvieskite asistentą",
+          "body": "Biuro vadovui suteikite Administratoriaus vaidmenį. Tas, kuris tik išrašo sąskaitas, gauna profilį Sąskaitų išrašytojas."
+        },
+        {
+          "title": "Nustatykite prieigą",
+          "body": "Buhalterio ir tik skaitymo vaidmenims įjunkite ar išjunkite atskiras sritis, pavyzdžiui, banką ar ataskaitas."
+        },
+        {
+          "title": "Tikrinkite istoriją",
+          "body": "Veikloje matyti, kas ką pakeitė. Išrašytą sąskaitą galima taisyti tik nurodžius priežastį."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Ar kas nors iš komandos gali mane pašalinti?",
+          "a": "Ne. Savininko negalima pašalinti iš įmonės, o jo vaidmens pakeisti negalima."
+        },
+        {
+          "q": "Kodėl atsargines kopijas nustato tik savininkas?",
+          "a": "Atsarginėje kopijoje yra visi įmonės duomenys, todėl kur ji keliauja, sprendžia tik tas, kuris už įmonę atsako."
+        },
+        {
+          "q": "O jei mano buhalteris išeina?",
+          "a": "Pašalinkite jį skiltyje Nustatymai → Komanda, ir jo prieiga iškart baigiasi. Duomenys lieka įmonėje."
+        },
+        {
+          "q": "Ar galiu matyti įmonę taip, kaip ją mato mano buhalteris?",
+          "a": "Demonstracinėje versijoje – taip: atidarykite ją buhalterio arba tik skaitymo rodinyje."
+        }
+      ]
+    },
+    "assistants": {
+      "seoTitle": "Billanta asistentams ir biuro vadovams",
+      "eyebrow": "Asistentams",
+      "title": "Asistentams ir biuro vadovams",
+      "lead": "Tvarkote sąskaitas ir dokumentus kažkieno kito vardu? Billanta suteikia jums tinkamą prieigą: prie visos įmonės arba tik prie sąskaitų ar išlaidų.",
+      "cardsTitle": "Kokią prieigą galite gauti",
+      "cards": {
+        "admin": {
+          "title": "Administratorius",
+          "body": "Valdote įmonę savininko vardu: sąskaitos, išlaidos, bankas, komanda ir nustatymai. Tik duomenų atsarginės kopijos lieka savininkui."
+        },
+        "invoicer": {
+          "title": "Sąskaitų išrašytojas",
+          "body": "Išrašote sąskaitas ir tvarkote kontaktus. Matote banko mokėjimus, bet ne išlaidas ar ataskaitas."
+        },
+        "expenses": {
+          "title": "Išlaidų asistentas",
+          "body": "Registruojate išlaidas ir čekius. Sąskaitas ir kontaktus matote, bet jų nekeičiate."
+        },
+        "contacts": {
+          "title": "Kontaktai iš registro",
+          "body": "Naują klientą pridėkite pagal IČO, ir duomenys įsikels iš verslo registro. Nieko perrašinėti nereikia."
+        },
+        "tailored": {
+          "title": "Programėlė, pritaikyta jūsų vaidmeniui",
+          "body": "Apžvalga, meniu, paieška ir mobilioji navigacija rodo tik tuos veiksmus, kuriuos galite atlikti."
+        },
+        "limits": {
+          "title": "Aiškios ribos",
+          "body": "Prie nustatymų, kurių negalite naudoti, rodomas pranešimas, kad juos tvarko administratoriai. Nieko sugadinti negalite."
+        }
+      },
+      "stepsTitle": "Kaip pradėti",
+      "steps": [
+        {
+          "title": "Priimkite kvietimą",
+          "body": "Savininkas pakviečia jus el. paštu. Prisijunkite savo paskyra arba ją susikurkite vietoje."
+        },
+        {
+          "title": "Apsižvalgykite apžvalgoje",
+          "body": "Pradiniame ekrane matote tik tai, prie ko turite prieigą: juodraščius, terminus ar išlaidas."
+        },
+        {
+          "title": "Išrašykite arba registruokite",
+          "body": "Sąskaitų išrašytojas išrašo sąskaitą, išlaidų asistentas įkelia čekį. Viskas patenka į pakeitimų istoriją."
+        },
+        {
+          "title": "Reikia daugiau?",
+          "body": "Paprašykite savininko ar administratoriaus išplėsti jūsų prieigą. Pakeitimas įsigalioja iškart."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kuo skiriasi administratorius ir savininkas?",
+          "a": "Administratorius gali beveik viską, ką gali savininkas, bet nenustato duomenų atsarginių kopijų ir negali pašalinti savininko ar pakeisti jo vaidmens."
+        },
+        {
+          "q": "Ar galiu dirbti kelioms įmonėms?",
+          "a": "Taip. Vienas prisijungimas gali priklausyti kelioms įmonėms, kiekvienoje – su kitu vaidmeniu."
+        },
+        {
+          "q": "Ar kaip sąskaitų išrašytojas matysiu išlaidas ar pelną?",
+          "a": "Ne. Profilis Sąskaitų išrašytojas neturi prieigos prie išlaidų ir ataskaitų."
+        },
+        {
+          "q": "O jei išeinu iš įmonės?",
+          "a": "Įmonę galite palikti patys bet kada. Jūsų išrašytos sąskaitos lieka įmonėje."
+        }
+      ]
+    }
+  },
   "switchBanner": {
     "title": "Pereinate iš kitos programos? Perkelkite duomenis per kelias minutes",
     "text": "Perkelkite kontaktus, išrašytas sąskaitas ir numeracijos seką iš Fakturoid, iDoklad, SuperFaktura ar kitos programos eksporto.",
