@@ -2039,6 +2039,289 @@
       "description": "Kryptér dokumenttekster, vedhæftede filer, kontakter og beløb direkte i din browser. Serveren får kun krypterede data og har ingen nøgle til dem."
     }
   },
+  "guestInvoice": {
+    "seoTitle": "Gratis faktura online uden tilmelding – PDF med QR-kode",
+    "seoDescription": "Lav en faktura online gratis, uden konto. Udfyld leverandør, kunde og varelinjer, og download en PDF med QR-betalingskode. Intet bliver gemt.",
+    "heading": "Faktura online uden tilmelding",
+    "lead": "Udfyld oplysningerne, og download en færdig PDF-faktura. Ingen konto, ingen e-mail.",
+    "sections": {
+      "document": "Dokument",
+      "supplier": "Leverandør (dig)",
+      "customer": "Kunde",
+      "items": "Varelinjer"
+    },
+    "fields": {
+      "number": "Fakturanummer",
+      "issueDate": "Udstedelsesdato",
+      "dueDate": "Forfaldsdato",
+      "currency": "Valuta",
+      "paymentMethod": "Betalingsmetode",
+      "language": "Fakturasprog",
+      "vatPayer": "Jeg er momsregistreret",
+      "name": "Navn eller firmanavn",
+      "street": "Gade og nummer",
+      "city": "By",
+      "postalCode": "Postnummer",
+      "ico": "Virksomhedsnummer (IČO)",
+      "dic": "Momsnummer",
+      "email": "E-mail",
+      "phone": "Telefon",
+      "account": "Kontonummer",
+      "bankCode": "Bankkode",
+      "iban": "IBAN",
+      "description": "Beskrivelse",
+      "quantity": "Antal",
+      "unit": "Enhed",
+      "unitPlaceholder": "stk.",
+      "unitPrice": "Enhedspris",
+      "vatRate": "Moms",
+      "note": "Bemærkning på fakturaen",
+      "taxableSupplyDate": "Leveringsdato",
+      "accountWithCode": "Kontonummer / bankkode",
+      "paymentLabel": "Navn på betalingsmetode",
+      "paymentInstructions": "Hvor der skal betales",
+      "swift": "SWIFT (BIC)",
+      "country": "Leverandørens land"
+    },
+    "hints": {
+      "vatPayer": "Sæt kun flueben, hvis du er momsregistreret. Fakturaen viser så moms, leveringsdato og en opdeling efter sats.",
+      "iban": "Valgfrit; for en tjekkisk konto udleder vi det af kontonummeret. Nyttigt ved betalinger fra udlandet.",
+      "remembered": "Kun denne browser husker dine leverandøroplysninger, så du ikke skal skrive dem igen næste gang.",
+      "number": "Med en konto følger fakturanumrene automatisk din nummerserie.",
+      "duzp": "Datoen for den momspligtige levering. Normalt den samme som udstedelsesdatoen.",
+      "qr": "Vi laver kontonummeret om til en QR-betaling; din kunde scanner den bare i sin bankapp.",
+      "foreign": "Tip: For en kunde i EU skal du tilføje kundens momsnummer. Med en konto tjekker vi det i VIES og finder virksomheden i udenlandske registre.",
+      "account": "Indsæt hele kontoen på én gang, f.eks. 19-123456789/0100 eller et IBAN – vi deler det op i nummer og bankkode. Kontoen bliver til en QR-betaling, som kunden bare scanner i sin bankapp.",
+      "lookup": "Begynd at skrive et firmanavn, IČO eller momsnummer. Vi søger i det tjekkiske ARES, det slovakiske register over juridiske personer (RPO) og EU's VIES. Vælg en, så udfyldes adresse, IČO og momsnummer.",
+      "paymentInstructions": "Står på fakturaen ved siden af betalingsmetoden, så kunden ved, hvor pengene skal sendes hen.",
+      "swift": "Bankens identifikation til betalinger fra udlandet. For de største tjekkiske og slovakiske banker udfylder vi den ud fra bankkoden, så du kan lade feltet stå tomt."
+    },
+    "methods": {
+      "bank_transfer": "Bankoverførsel",
+      "cash": "Kontant",
+      "card": "Kort",
+      "cash_on_delivery": "Efterkrav",
+      "other": "Andet",
+      "paypal": "PayPal",
+      "revolut": "Revolut",
+      "offset": "Modregning"
+    },
+    "addItem": "Tilføj linje",
+    "removeItem": "Fjern linje",
+    "total": "I alt at betale",
+    "download": "Download PDF-faktura",
+    "privacy": "Vi laver fakturaen og glemmer den med det samme; intet bliver liggende på serveren.",
+    "doneTitle": "Din faktura er downloadet.",
+    "signup": "Opret en gratis konto",
+    "errors": {
+      "invalid": "Nogle oplysninger er ikke gyldige. Tjek de obligatoriske felter, datoer og tal.",
+      "rateLimited": "For mange fakturaer på kort tid. Prøv igen om et par minutter.",
+      "failed": "Fakturaen kunne ikke oprettes. Prøv igen.",
+      "busy": "Tjenesten har travlt lige nu. Prøv igen om lidt, eller opret en gratis konto."
+    },
+    "setup": {
+      "title": "Et par hurtige spørgsmål",
+      "lead": "Vi viser kun de felter, du faktisk har brug for.",
+      "q1": "Hvilken slags faktura har du brug for?",
+      "q2": "Hvad fakturerer du?",
+      "useCases": {
+        "freelancer": {
+          "title": "Ikke momsregistreret",
+          "text": "Uden moms – for både enkeltmandsvirksomheder og selskaber"
+        },
+        "vat": {
+          "title": "Momsregistreret",
+          "text": "Moms efter sats, leveringsdato og momsnummer"
+        },
+        "foreign": {
+          "title": "Kunde i udlandet",
+          "text": "På engelsk, i euro, med IBAN"
+        },
+        "oneoff": {
+          "title": "Enkeltstående / privatperson",
+          "text": "Kun det nødvendige, uden kundens virksomhedsnummer"
+        },
+        "regular": {
+          "title": "Almindelig faktura",
+          "text": "Uden salgsafgift, for både virksomheder og privatpersoner"
+        }
+      },
+      "billing": {
+        "hours": "Arbejdstimer",
+        "goods": "Varer pr. stk.",
+        "project": "En opgave eller et projekt"
+      },
+      "skip": "Spring over, og vis alle felter",
+      "current": "Opsætning:",
+      "change": "Skift",
+      "showAll": "Alle felter",
+      "q0": "Hvor er din virksomhed registreret?",
+      "packUseCases": {
+        "freelancer": {
+          "title": "Ikke registreret for {tax}",
+          "text": "Uden {tax} – for både enkeltmandsvirksomheder og selskaber"
+        },
+        "vat": {
+          "title": "Registreret for {tax}",
+          "text": "{tax} efter sats ({rates}) og dit skattenummer"
+        },
+        "foreign": {
+          "text": "På engelsk, med IBAN og SWIFT til en betaling fra udlandet"
+        }
+      }
+    },
+    "placeholders": {
+      "hours": "F.eks. Webudvikling – september",
+      "goods": "F.eks. Keramikkrus 0,3 l",
+      "project": "F.eks. Design af logo og visuel identitet",
+      "paymentLabel": "f.eks. Stripe, gavekort, byttehandel",
+      "instructions": {
+        "paypal": "jan@example.com eller paypal.me/jan",
+        "revolut": "@jan eller revolut.me/jan",
+        "other": "Hvor og hvordan der skal betales"
+      },
+      "iban": "CZ65 0800 0000 1920 0014 5399"
+    },
+    "dueIn": "{days} dage",
+    "ares": {
+      "found": "Udfyldt fra erhvervsregistret",
+      "notFound": "Vi kunne ikke finde dette IČO i registrene; udfyld oplysningerne manuelt."
+    },
+    "ai": {
+      "title": "Udfyld med AI",
+      "lead": "Skriv eller indtal, hvad du fakturerer. AI udfylder varelinjer, priser, forfaldsdato og – ud fra et virksomhedsnummer – kunden.",
+      "placeholder": {
+        "hours": "F.eks. „faktura til virksomhedsnummer 27604977, 12 timers rådgivning à 50 €, forfald om 14 dage“",
+        "goods": "F.eks. „30 krus à 10 € og 2× fragt à 6 € til Linden Café, forfald om 7 dage“",
+        "project": "F.eks. „logodesign for 600 € til virksomhedsnummer 27604977, forfald om 30 dage“"
+      },
+      "dictate": "Indtal",
+      "stop": "Stop",
+      "run": "Udfyld",
+      "remaining": "{remaining} af {limit} gratis forsøg tilbage",
+      "applied": "Færdig, AI har udfyldt formularen. Tjek venligst oplysningerne.",
+      "exhausted": "Du har brugt dagens gratis AI-forsøg. Med en konto kan du bruge AI (også fra en talebesked på Telegram) hver dag.",
+      "signupCta": "Opret en gratis konto",
+      "errors": {
+        "ai_guest_limit": "Du har brugt dine AI-forsøg for i dag.",
+        "ai_global_limit": "Dagens gratis AI er brugt op for alle. Prøv i morgen, eller opret en konto.",
+        "ai_unavailable": "AI er ikke tilgængelig lige nu.",
+        "failed": "Vi kunne ikke behandle teksten. Prøv at formulere den anderledes."
+      },
+      "tapToSpeak": "Tryk og tal",
+      "noSpeech": "Din browser kan ikke tage diktat (det gælder f.eks. Firefox). Skriv i feltet, og klik på Udfyld."
+    },
+    "showcase": {
+      "title": "En gratis konto kan meget mere",
+      "lead": "Denne side er kun en smagsprøve. I appen får du også:",
+      "all": "Alle funktioner",
+      "items": {
+        "recurring": {
+          "title": "Gentagne fakturaer",
+          "text": "Faste aftaler og abonnementer kan udstedes og sendes på e-mail hver måned af sig selv."
+        },
+        "reminders": {
+          "title": "Rykkere",
+          "text": "Vi holder øje med ubetalte fakturaer og minder høfligt din kunde om dem."
+        },
+        "bank": {
+          "title": "Matchning af betalinger",
+          "text": "Kontoudtog matches med fakturaer efter variabelt symbol."
+        },
+        "ai": {
+          "title": "AI og talebeskeder",
+          "text": "En faktura ud fra en sætning eller en talebesked på Telegram, udgifter ud fra et billede af kvitteringen."
+        },
+        "exports": {
+          "title": "Eksport til din revisor",
+          "text": "ISDOC, Pohoda- og Money S3-XML, CSV og tjekkiske momsangivelser til EPO-portalen."
+        },
+        "registry": {
+          "title": "Virksomhedsregistre",
+          "text": "ARES, slovakisk RPO, VIES og udenlandske registre fra Frankrig til Schweiz."
+        },
+        "payments": {
+          "title": "Kortbetalinger og delbetalinger",
+          "text": "Onlinebetaling fra fakturalinket og overblik over delvise betalinger."
+        }
+      }
+    },
+    "account": {
+      "title": "Vil du gemme dine fakturaer og sende dem på e-mail?",
+      "signup": "Opret en gratis konto",
+      "login": "Log ind",
+      "signedIn": "Du er logget ind. Du kan gemme fakturaen direkte i appen.",
+      "openApp": "Ny faktura i appen"
+    },
+    "faq": {
+      "title": "Spørgsmål",
+      "items": [
+        {
+          "q": "Er det virkelig gratis at lave fakturaen?",
+          "a": "Ja. Du udfylder fakturaen og downloader den som PDF uden tilmelding, uden e-mail og uden gebyr."
+        },
+        {
+          "q": "Gemmer I fakturaoplysningerne?",
+          "a": "Nej. Vi laver PDF'en, og intet fra den bliver liggende på serveren. Kun din browser gemmer de fakturaer, du har downloadet, så du kan tage dem med over i en konto – slet dem med Glem dem, ellers forsvinder de efter 90 dage. Hvis du får brug for fakturaen igen, så gem PDF'en eller opret en konto."
+        },
+        {
+          "q": "Får fakturaen en QR-betalingskode?",
+          "a": "Ja, når du udfylder en bankkonto. En tjekkisk konto får en QR Platba-kode, et slovakisk IBAN får PAY by square, som slovakiske banker kan læse."
+        },
+        {
+          "q": "Virker det for momsregistrerede og for Slovakiet?",
+          "a": "Ja. Det klarer fakturaer fra både momsregistrerede og ikke-momsregistrerede, på tjekkisk, slovakisk eller engelsk. Et tjekkisk firma hentes fra ARES ud fra virksomhedsnummeret; en slovakisk kunde udfyldes manuelt."
+        },
+        {
+          "q": "Hvornår kan en konto betale sig?",
+          "a": "Når du fakturerer jævnligt. En konto holder styr på nummerserien, registrerer betalinger, hjælper med rykkere og eksporterer fakturaer til ISDOC til din revisor. Gratisplanen omfatter 10 dokumenter om måneden."
+        }
+      ]
+    },
+    "template": {
+      "documentType": "Dokumenttype",
+      "documentTypes": {
+        "invoice": "Faktura",
+        "proforma": "Proformafaktura",
+        "credit_note": "Kreditnota"
+      },
+      "reverseCharge": "Omvendt betalingspligt (kunden afregner momsen)",
+      "relatedInvoiceNumber": "Nummer på den korrigerede faktura",
+      "hintReverseCharge": "Fakturaen viser ingen moms og angiver, at kunden afregner den (§ 92a i den tjekkiske momslov). Kun mellem momsregistrerede.",
+      "hintCreditNote": "Ved et prisnedslag skal du angive en negativ enhedspris, f.eks. -2000.",
+      "identifiedNote": "Omvendt betalingspligt – kunden afregner momsen."
+    },
+    "dictatePage": {
+      "seoTitle": "Indtal en faktura – klar på få sekunder",
+      "seoDescription": "Sig, hvem du fakturerer, og for hvad. AI udfylder kunden fra virksomhedsregistret, varelinjerne, priserne og forfaldsdatoen, og du downloader en PDF med QR-betalingskode. Gratis, uden tilmelding.",
+      "heading": "Indtal en faktura",
+      "lead": "Tryk på mikrofonen, og sig, hvem du fakturerer, og for hvad. Formularen udfylder sig selv; du tjekker den og downloader PDF'en.",
+      "example": "Prøv: „Faktura til virksomhedsnummer 27604977, logodesign for 600 €, forfald om 14 dage.“"
+    },
+    "carryOver": {
+      "title": "Gem dine fakturaer på en konto – vi tager nummereringen og kunderne med over.",
+      "kept": "{n, plural, one {# faktura er} other {# fakturaer er}} gemt i denne browser.",
+      "cta": "Gem på en gratis konto",
+      "forget": "Glem dem",
+      "signupNote": "Når du har tilmeldt dig, henter vi de fakturaer, du har lavet i denne browser uden konto: nummereringen fortsætter, og kunderne gemmes som kontakter.",
+      "where": "Kun denne browser gemmer dem, og den sletter dem efter 90 dage – brug Glem dem på en delt computer."
+    },
+    "lookup": {
+      "placeholder": "Firmanavn eller IČO – vi udfylder resten",
+      "placeholderShort": "Firmanavn eller IČO"
+    },
+    "requiredLegend": "En stjerne * markerer, hvad dette dokument skal indeholde.",
+    "addIbanSwift": "Tilføj IBAN og SWIFT",
+    "moreDoc": "Dokumenttype og betalingsmetode",
+    "addNote": "Tilføj en bemærkning til fakturaen",
+    "quantityLess": "En mindre",
+    "quantityMore": "En mere",
+    "pack": {
+      "note": "En faktura fra {country}: i {currency}, med landets skattesatser og identifikationsnumre.",
+      "localAccount": "Kontonummer",
+      "localAccountHint": "Sådan som dine kunder kender det, f.eks. sort code og kontonummer eller routing- og kontonummer."
+    }
+  },
   "comparePage": {
     "title": "Billanta mod alternativerne",
     "seoTitle": "Tjekkiske og slovakiske faktureringsapps sammenlignet: Billanta, Fakturoid, iDoklad og flere",
@@ -2655,6 +2938,536 @@
       }
     }
   },
+  "tools": {
+    "menu": {
+      "resources": "Ressourcer",
+      "calculators": "Beregnere",
+      "calculatorsHint": "Skat, moms, QR-betaling, virksomhedsopslag, forfaldsdatoer",
+      "guides": "Vejledninger",
+      "guidesHint": "Tjekkisk moms og slovakisk e-fakturering",
+      "compare": "Sammenlign med konkurrenter",
+      "blog": "Blog",
+      "blogHint": "Frister, lovgivning og vejledninger",
+      "findAccountant": "Leder du efter en revisor?",
+      "findAccountantHint": "Anbefalede revisorer efter region",
+      "glossary": "Ordliste",
+      "glossaryHint": "Begreber om fakturering og moms forklaret",
+      "businessDirectory": "Virksomhedsoversigt",
+      "businessDirectoryHint": "Enkeltmandsvirksomheder og selskaber efter branche og by",
+      "templatesHint": "Eksempler på alle typer fakturaer",
+      "reminders": "Skabeloner til betalingspåmindelser",
+      "remindersHint": "Påmindelse, betalingskrav, varsel om retslige skridt"
+    },
+    "search": {
+      "showAll": "Vis alle resultater for „{query}“",
+      "pages": "Sider",
+      "close": "Luk søgning",
+      "noResults": "Ingen hurtige resultater. Prøv et andet ord, eller åbn alle resultater.",
+      "slashHint": "åbner søgning"
+    },
+    "common": {
+      "disclaimerTitle": "Groft skøn",
+      "disclaimer": "Resultatet er kun et groft skøn og erstatter ikke en revisor eller skatterådgiver. Det ser bort fra anden indkomst, fradrag, børnefradrag og opstart eller lukning af virksomheden i løbet af året. Før du indberetter eller betaler noget på grundlag af det, så tjek med din revisor eller på hjemmesiderne for den tjekkiske skatteforvaltning (Finanční správa) og socialsikringskontoret (ČSSZ).",
+      "validFor": "Beløbene gælder for {year}.",
+      "ratesSince": "Satserne gælder fra {date}.",
+      "ctaTitle": "Fakturerer du allerede? Billanta regner det ud fra dine bilag",
+      "ctaText": "Appen viser dit skøn over skat og forsikring, minimumsacontobeløb og momsindberetninger direkte ud fra de fakturaer og udgifter, du registrerer.",
+      "ctaButton": "Opret en gratis konto",
+      "ctaNote": "Intet kort nødvendigt. Basisplanen er gratis.",
+      "related": "Flere beregnere",
+      "allCalculators": "Alle beregnere",
+      "relatedGuides": "Vejledninger",
+      "allGuides": "Alle vejledninger",
+      "howTitle": "Sådan beregnes det",
+      "resultTitle": "Resultat",
+      "perYear": "om året",
+      "perMonth": "om måneden",
+      "czOnlyTitle": "Denne side handler om tjekkiske regler",
+      "czOnlyText": "„{name}“ dækker tjekkisk lovgivning. Slovakiet har andre satser, frister og blanketter, så der findes ingen slovakisk version.",
+      "czOnlyCs": "Åbn den tjekkiske version",
+      "czOnlySk": "Slovakiske regler: Finančná správa SR",
+      "czTag": "Tjekkiske regler",
+      "lastChecked": "Vi tjekkede sidst disse oplysninger den {date}.",
+      "officialSource": "Bindende oplysninger og blanketter findes på den tjekkiske skatteforvaltnings hjemmeside",
+      "guideDisclaimer": "Denne vejledning opsummerer de grundlæggende regler og erstatter ikke en revisor eller skatterådgiver. Loven og blanketterne ændrer sig, så tjek detaljerne på skatteforvaltningens hjemmeside.",
+      "updated": "Opdateret",
+      "invoiceCtaTitle": "Skal du lave en faktura ud fra dette?",
+      "invoiceCtaText": "Udsted en faktura med QR-betalingskode, firmaoplysninger fra ARES og den rigtige forfaldsdato, uden konto. Med en Billanta-konto gemmes dine fakturaer, betalinger følges op, og din revisor får bilagene.",
+      "invoiceCtaButton": "Lav en gratis faktura",
+      "overview": "Oversigt",
+      "myNumbers": {
+        "hint": "Du er logget ind. Åbn beregneren i appen med indtægter og udgifter fra dine bilag.",
+        "cta": "Åbn med mine tal"
+      },
+      "czOnlyTextAlt": "„{name}“ handler om tjekkiske regler. For slovakiske enkeltmandsvirksomheder findes en separat beregner efter slovakiske regler.",
+      "noLiability": "Resultatet gives uden garanti, og vi hæfter ikke for beslutninger, der træffes på grundlag af det.",
+      "noWarranty": "Resultatet er kun til orientering og gives uden garanti. Tjek detaljerne, før du bruger dem.",
+      "invoiceCtaTemplates": "Fakturaskabeloner, du kan udfylde online",
+      "toc": "Indhold",
+      "langOnlyTitle": "Denne vejledning er endnu ikke skrevet på dette sprog",
+      "langOnlyText": "„{name}“ er endnu ikke skrevet på dette sprog. Du kan læse den på engelsk.",
+      "langOnlyEn": "Åbn den engelske version"
+    },
+    "calculators": {
+      "indexTitle": "Beregnere og værktøjer til virksomheder",
+      "indexDescription": "Gratis værktøjer til tjekkiske freelancere og selskaber: skat og forsikring, moms, ČNB-kurser, QR-betalingskoder, virksomhedsopslag efter IČO, IBAN-omregning og forfaldsdatoer for fakturaer.",
+      "indexLead": "Hurtige, grove beregninger, der ikke kræver dine data. Du indtaster tallene, og intet bliver gemt.",
+      "items": {
+        "osvc": {
+          "name": "Skat og forsikring for enkeltmandsvirksomhed",
+          "title": "Beregner for skat og forsikring for tjekkiske enkeltmandsvirksomheder (OSVČ)",
+          "description": "Få et groft tal for indkomstskat, social- og sygesikring for en tjekkisk enkeltmandsvirksomhed (OSVČ) og næste års acontobeløb.",
+          "lead": "Indtast årets indtægter og udgifter. Beregneren udregner indkomstskat, social- og sygesikring og de månedlige acontobeløb, du skal betale næste år.",
+          "keywords": "indkomstskat socialsikring sygesikring acontobeløb faste udgifter enkeltmandsvirksomhed osvc tjekkiet",
+          "how": [
+            "Overskuddet er indtægter minus faktiske udgifter eller minus faste udgifter (en andel af indtægterne med et loft).",
+            "Indkomstskatten er 15 % af overskuddet rundet ned til hele hundreder og 23 % af den del, der overstiger 36 gange gennemsnitslønnen. Derefter trækkes det grundlæggende skattefradrag fra.",
+            "Socialsikring er 29,2 % af 55 % af overskuddet, mindst af minimumsgrundlaget og højst af maksimumsgrundlaget.",
+            "Sygesikring er 13,5 % af 50 % af overskuddet, mindst af halvdelen af gennemsnitslønnen for hver måned.",
+            "Næste års acontobeløb beregnes ud fra årets grundlag, men aldrig under næste års minimumsacontobeløb."
+          ],
+          "rates": {
+            "30": "30 % – udlejning af erhvervsaktiver (maks. {cap} CZK)",
+            "40": "40 % – liberale erhverv, royalties (maks. {cap} CZK)",
+            "60": "60 % – andre næringer (maks. {cap} CZK)",
+            "80": "80 % – håndværk, landbrug (maks. {cap} CZK)"
+          },
+          "result": {
+            "tax": "Indkomstskat efter fradrag",
+            "social": "Socialsikring",
+            "health": "Sygesikring"
+          }
+        },
+        "flatTax": {
+          "name": "Kan den faste skat betale sig?",
+          "title": "Kan den tjekkiske faste skat betale sig? Sammenlignet med faste og faktiske udgifter",
+          "description": "Sammenlign den tjekkiske faste skat (paušální daň) med den almindelige ordning med faste eller faktiske udgifter. Skat og forsikring for hver mulighed, børnefradrag og en klar anbefaling.",
+          "lead": "Indtast din årlige indtægt og eventuelt dine faktiske udgifter. Vi sammenligner den tjekkiske faste skat (paušální daň) med faste og faktiske udgifter og viser, hvad der bliver billigst.",
+          "keywords": "fast skat pausalni dan trin enkeltmandsvirksomhed tjekkiet faste udgifter faktiske udgifter sammenligning",
+          "fields": {
+            "year": "År",
+            "income": "Årets indtægter",
+            "actualExpenses": "Årets faktiske udgifter",
+            "actualHint": "Valgfrit. Uden dem sammenligner vi kun den faste skat og faste udgifter.",
+            "flatRate": "Hovedaktivitet",
+            "children": "Antal børn",
+            "spouse": "Ægtefællefradrag",
+            "vatPayer": "Jeg er momsregistreret",
+            "spouseInfo": "Kun hvis din partner tjener op til 68.000 CZK om året, og et barn under 3 år bor i din husstand.",
+            "childrenInfo": "Skattefradrag for forsørgede børn, der bor i din husstand."
+          },
+          "rates": {
+            "30": "Udlejning af erhvervsejendom (30 %, op til {cap} CZK)",
+            "40": "Liberale erhverv og anden erhvervsvirksomhed (40 %, op til {cap} CZK)",
+            "60": "Andre næringer (60 %, op til {cap} CZK)",
+            "80": "Håndværk og landbrug (80 %, udgifter op til {cap} CZK)"
+          },
+          "options": {
+            "flat_tax": "Fast skat",
+            "flat_expenses": "Faste udgifter {rate} %",
+            "actual_expenses": "Faktiske udgifter"
+          },
+          "result": {
+            "best": "Bedst",
+            "band": "Trin",
+            "bandValue": "Trin {band}",
+            "oneSum": "Én betaling dækker indkomstskat, social- og sygesikring.",
+            "expenses": "Udgifter",
+            "tax": "Indkomstskat",
+            "social": "Socialsikring",
+            "health": "Sygesikring",
+            "bonus": "Skattebonus for børn",
+            "total": "I alt for året"
+          },
+          "unavailable": {
+            "vat_payer": "En momsregistreret kan ikke komme ind i ordningen med fast skat.",
+            "over_limit": "Med denne indtægt og aktivitet passer du ikke i noget trin (højst 2.000.000 CZK).",
+            "no_data": "Vi har endnu ikke alle parametre for dette år."
+          },
+          "recommend": {
+            "same": "Begge muligheder giver det samme.",
+            "flat_tax": "Den faste skat betaler sig: Du sparer {amount} om året i forhold til den almindelige ordning.",
+            "flat_expenses": "Den almindelige ordning med faste udgifter betaler sig: {amount} mindre end den faste skat.",
+            "actual_expenses": "Den almindelige ordning med faktiske udgifter betaler sig: {amount} mindre end den faste skat.",
+            "noFlatOnly": "Du kan ikke komme ind i ordningen med fast skat, så den almindelige ordning er det, der er tilbage.",
+            "noFlat": {
+              "flat_expenses": "Du kan ikke komme ind i ordningen med fast skat. Faste udgifter giver {amount} bedre end faktiske udgifter.",
+              "actual_expenses": "Du kan ikke komme ind i ordningen med fast skat. Faktiske udgifter giver {amount} bedre end faste udgifter."
+            }
+          },
+          "monthlyTitle": "Betaling i trin {band}",
+          "monthlyFrom": "fra {date}: {amount} om måneden",
+          "retroactiveNote": "Nedsættelsen gælder tilbage fra januar; det, du har betalt for meget, får du tilbage fra skattekontoret som overbetaling.",
+          "creditsNote": "Børne- og ægtefællefradrag gælder ikke i ordningen med fast skat, så de kan gøre den almindelige ordning billig nok til at vinde.",
+          "compareNote": "Den almindelige ordning medregner kun erhvervsindkomst med det grundlæggende skattefradrag og de fradrag, du har valgt. Anden indkomst og andre fradrag er udeladt, og forsikringen beregnes som for en hovedaktivitet.",
+          "conditionsTitle": "Hvem kan komme ind i ordningen med fast skat",
+          "conditions": [
+            "Du er enkeltmandsvirksomhed (OSVČ) og ikke momsregistreret (en identificeret person er fint).",
+            "Erhvervsindkomsten holder sig under 2.000.000 CZK om året.",
+            "Trin 1: indtægt op til 1.000.000 CZK for enhver aktivitet, op til 1.500.000 CZK, hvis mindst 75 % af indtægten falder ind under faste udgifter på 80 % eller 60 %, og op til 2.000.000 CZK, hvis mindst 75 % falder ind under satsen på 80 %.",
+            "Trin 2: op til 1.500.000 CZK for enhver aktivitet og op til 2.000.000 CZK, hvis mindst 75 % af indtægten falder ind under satsen på 80 % eller 60 %. Trin 3: op til 2.000.000 CZK.",
+            "Du har ingen anden indkomst bortset fra små undtagelser (f.eks. en lille løn, renter eller lejeindtægt inden for grænser).",
+            "Du er ikke interessent i et interessentskab eller komplementar i et kommanditselskab, og du er ikke insolvent.",
+            "Du giver skattekontoret besked om, at du træder ind, senest den 10. januar det pågældende år."
+          ],
+          "how": [
+            "Den faste skat er ét månedligt beløb fastsat efter trinnet. Trinnet afhænger af indtægten og hovedaktiviteten (§ 2a i den tjekkiske indkomstskattelov).",
+            "I den almindelige ordning trækker vi udgifterne fra (faste op til loftet for aktiviteten eller faktiske udgifter), trækker fradragene fra skatten og beregner forsikringen af halvdelen af overskuddet, mindst af minimumsgrundlaget.",
+            "Børnefradraget nedsætter skatten, og det, der er tilbage, udbetales som skattebonus. Bonussen udbetales fra 100 CZK og kun, hvis indtægten når seks gange mindstelønnen (§ 35c).",
+            "Dette er et skøn for hele året. Intet bliver gemt; beregningen kører i din browser."
+          ],
+          "app": {
+            "title": "Kan den faste skat betale sig?",
+            "lead": "Beregneren med dine tal fra Billanta. Du kan ændre alt, intet bliver gemt.",
+            "publicLink": "Offentlig version af beregneren",
+            "noTenant": "Opsæt først din virksomhed, så kan vi udfylde beregneren på forhånd.",
+            "notOsvc": "Ordningen med fast skat er kun for tjekkiske enkeltmandsvirksomheder. Din virksomhed ser ikke ud til at være en sådan i Indstillinger, så betragt resultatet som en grov rettesnor.",
+            "prefilled": "Udfyldt på forhånd for {year}: betalte indtægter {income} og udgifter {expenses} fra dine bilag i Billanta.",
+            "loadError": "Dine totaler kunne ikke indlæses. Indtast tallene manuelt.",
+            "regimeFlat": "Ifølge Indstillinger er du i ordningen med fast skat.",
+            "regimeRegular": "Ifølge Indstillinger er du ikke i ordningen med fast skat.",
+            "secondary": "Ifølge Indstillinger er dette en bibeskæftigelse. Beregneren regner forsikringen som for en hovedaktivitet; for en bibeskæftigelse kan den være lavere.",
+            "sealed": "Intet er udfyldt på forhånd endnu: {count, plural, one {# bilag har} other {# bilag har}} forseglede beløb. Lås boksen op, så udfylder denne browser tallene, eller indtast dine indtægter og udgifter manuelt.",
+            "sealedUnreadable": "Intet er udfyldt på forhånd: {count, plural, one {# bilag kunne ikke åbnes} other {# bilag kunne ikke åbnes}}. Indtast dine indtægter og udgifter manuelt."
+          }
+        },
+        "vat": {
+          "name": "Momsberegner",
+          "title": "Momsberegner",
+          "description": "Læg moms til en nettopris, eller regn den ud fra en bruttopris. Tjekkiske og slovakiske satser.",
+          "lead": "Indtast et beløb og en sats. Beregneren giver grundlaget, momsen og prisen med moms, begge veje.",
+          "keywords": "moms sats 21 12 23 beregn moms netto brutto pris tjekkiet slovakiet",
+          "fields": {
+            "country": "Land",
+            "rate": "Momssats",
+            "mode": "Jeg indtaster",
+            "fromBase": "Pris uden moms",
+            "fromGross": "Pris med moms",
+            "amount": "Beløb"
+          },
+          "result": {
+            "base": "Momsgrundlag",
+            "vat": "Moms",
+            "gross": "Pris med moms"
+          },
+          "how": [
+            "Ud fra en nettopris: moms = grundlag × sats / 100, rundet til nærmeste cent.",
+            "Ud fra en bruttopris: grundlag = pris / (1 + sats / 100), og momsen er forskellen. Den gamle tjekkiske „koefficient“ er ikke brugt siden 2019.",
+            "På en faktura beregnes momsen for hver sats for sig. Afrunding af fakturaens total sker til sidst."
+          ],
+          "countries": {
+            "CZ": "Tjekkiet",
+            "SK": "Slovakiet"
+          }
+        },
+        "minimums": {
+          "name": "Minimumsacontobeløb for enkeltmandsvirksomheder",
+          "title": "Minimumsacontobeløb til forsikring for enkeltmandsvirksomheder",
+          "description": "De mindste månedlige acontobeløb til social- og sygesikring for enkeltmandsvirksomheder i Tjekkiet og Slovakiet samt trin 1 af den tjekkiske faste skat.",
+          "lead": "Minimale månedlige acontobeløb for enkeltmandsvirksomheder, hvor virksomheden er hovedbeskæftigelsen. Hvis du starter i år, eller dit overskud var lavt, er det disse beløb, du betaler.",
+          "keywords": "minimum acontobeløb socialsikring sygesikring enkeltmandsvirksomhed fast skat tjekkiet slovakiet",
+          "cz": "Tjekkiet (CZK om måneden)",
+          "sk": "Slovakiet (EUR om måneden)",
+          "period": "Periode",
+          "from": "fra {date}",
+          "kinds": {
+            "health": "Sygesikring",
+            "social": "Socialsikring",
+            "flat_tax": "Fast skat, trin 1"
+          },
+          "notesTitle": "Hvornår skal der betales",
+          "notesCz": [
+            "Tjekkisk socialsikring (ČSSZ) forfalder for hver måned senest den sidste dag i måneden.",
+            "Tjekkisk sygesikring forfalder senest den 8. i den følgende måned.",
+            "Den tjekkiske faste skat forfalder senest den 20. i måneden."
+          ],
+          "notesSk": [
+            "I Slovakiet forfalder begge senest den 8. i den følgende måned: socialsikring til Sociálna poisťovňa og sygesikring til din sygeforsikring."
+          ],
+          "none": "Endnu ingen data for dette år.",
+          "previousYears": "Tidligere år"
+        },
+        "fx": {
+          "name": "ČNB-valutaomregner",
+          "title": "Den tjekkiske nationalbanks (ČNB) valutakurser og valutaomregner",
+          "description": "Dagens valutakurser fra den tjekkiske nationalbank (ČNB) og omregning mellem to vilkårlige valutaer på listen, CZK inklusive, til fakturaer i fremmed valuta.",
+          "lead": "ČNB offentliggør kurser hver hverdag efter kl. 14:30. Tjekkisk moms bruger disse kurser til at omregne fakturaer i fremmed valuta.",
+          "keywords": "cnb valutakurs czk eur usd omregn valuta udenlandsk faktura",
+          "listDate": "ČNB-kursliste af {date}",
+          "unavailable": "Vi kunne ikke hente ČNB-kurserne lige nu. Prøv igen senere, eller slå dem op på ČNB's hjemmeside.",
+          "fields": {
+            "amount": "Beløb",
+            "from": "Fra",
+            "to": "Til",
+            "swap": "Byt valutaer"
+          },
+          "rate": "Kurs: 1 {from} = {rate} {to}",
+          "tableTitle": "Kursliste",
+          "code": "Code",
+          "perUnit": "CZK pr. 1 enhed",
+          "how": [
+            "Til tjekkisk moms omregnes en faktura i fremmed valuta efter den ČNB-kurs, der gjaldt den dag, momsen forfaldt (normalt leveringsdatoen).",
+            "En kurs, der er offentliggjort på en hverdag efter kl. 14:30, gælder indtil den næste. I weekender og på helligdage gælder den senest offentliggjorte kurs.",
+            "I bogføringen kan du bruge en fast kurs i stedet for den daglige, hvis dine interne regler siger det."
+          ],
+          "source": "Kilde: Den tjekkiske nationalbank",
+          "crossRate": "Krydskurs via CZK, fra ČNB-kurslisten.",
+          "date": {
+            "label": "Kurser den",
+            "show": "Vis",
+            "today": "Dagens kurser",
+            "fallback": "ČNB offentliggjorde ingen kurser den {day} (weekend eller helligdag), så listen af {date} gælder.",
+            "notYet": "ČNB har endnu ikke offentliggjort dagens kurser (det sker på hverdage efter kl. 14:30), så listen af {date} gælder."
+          }
+        },
+        "qrPayment": {
+          "name": "QR-betalingsgenerator",
+          "title": "Generator til tjekkiske QR-betalingskoder",
+          "description": "Lav en tjekkisk QR Platba-kode ud fra et kontonummer eller IBAN, et beløb og et variabelt symbol. Download den som PNG; intet bliver gemt.",
+          "lead": "Indtast konto og beløb, så vises koden med det samme. Betaleren scanner den i sin bankapp, og overførslen er udfyldt.",
+          "keywords": "qr platba generator tjekkisk qr-betalingskode spayd faktura bankoverførsel variabelt symbol",
+          "fields": {
+            "account": "Kontonummer eller IBAN",
+            "accountHint": "For eksempel 19-2000145399/0800 eller CZ65 0800 0000 1920 0014 5399.",
+            "amount": "Beløb",
+            "currency": "Valuta",
+            "vs": "Variabelt symbol",
+            "vsHint": "Op til 10 cifre, normalt fakturanummeret.",
+            "message": "Besked til modtageren"
+          },
+          "result": {
+            "alt": "QR-betalingskode",
+            "download": "Download PNG",
+            "spayd": "Vis den kodede tekst",
+            "empty": "QR-koden vises her, når kontoen er gyldig."
+          },
+          "errors": {
+            "invalidAccount": "Kontonummeret stemmer ikke. Tjek præfikset, nummeret og bankkoden efter skråstregen.",
+            "invalidIban": "IBAN'et har forkert form eller forkerte kontrolcifre."
+          },
+          "how": [
+            "Koden bruger QR Platba (SPAYD), formatet fra den tjekkiske bankforening, som alle tjekkiske bankapps kan læse.",
+            "Et indenlandsk kontonummer omregnes til IBAN, og begge dele kontrolberegnes, så en tastefejl opdages, før du sender koden.",
+            "Koden laves i din browser. Konto og beløb sendes ingen steder hen.",
+            "Brug kun euro til en eurokonto. Slovakiske banker bruger formatet PAY by square i stedet for QR Platba."
+          ],
+          "howTitle": "Sådan virker det"
+        },
+        "companyLookup": {
+          "name": "Virksomhedsopslag efter IČO, momsnummer eller navn",
+          "title": "Virksomhedsopslag efter IČO, momsnummer eller navn (ARES, RPO, VIES)",
+          "description": "Find en virksomhed efter IČO, momsnummer (DIČ) eller navn i det tjekkiske ARES, det slovakiske RPO eller EU's VIES. Se adressen, momsnummeret, og om den er momsregistreret eller en upålidelig momsbetaler.",
+          "lead": "Indtast et virksomhedsnummer, et momsnummer eller en del af navnet. Vi søger i ARES, det slovakiske RPO, EU's VIES og andre registre, du vælger.",
+          "keywords": "ares ičo dič virksomhedsopslag tjek momsnummer vies rpo tjekkisk virksomhedssøgning upålidelig momsbetaler hjemstedsadresse",
+          "fields": {
+            "query": "IČO, momsnummer eller navn",
+            "queryHint": "IČO (op til 8 cifre), momsnummer med landekode (CZ…, SK…, DE…) eller mindst 3 tegn af navnet.",
+            "registry": "Register",
+            "search": "Slå op",
+            "searching": "Slår op…"
+          },
+          "result": {
+            "hits": "{n, plural, one {# resultat} other {# resultater}}",
+            "ico": "IČO",
+            "regNumber": "Registreringsnummer",
+            "dic": "Momsnummer (DIČ)",
+            "noDic": "ikke oplyst",
+            "vat": "Moms",
+            "vatChecking": "tjekker…",
+            "vatState": {
+              "payer": "momsregistreret",
+              "unreliable": "upålidelig momsbetaler",
+              "not_registered": "ikke momsregistreret",
+              "valid": "gyldigt momsnummer",
+              "invalid": "ugyldigt eller inaktivt momsnummer",
+              "unknown": "kunne ikke tjekkes"
+            },
+            "vatSource": {
+              "ADIS": "Register over momsregistrerede, den tjekkiske skatteforvaltning",
+              "VIES": "VIES, Europa-Kommissionen"
+            },
+            "unreliableNote": "Den tjekkiske skatteforvaltning fører denne virksomhed som upålidelig momsbetaler. Hvis du betaler den moms, kan du hæfte for den moms (§ 109 i den tjekkiske momslov).",
+            "address": "Hjemstedsadresse",
+            "country": "Land",
+            "source": "Kilde: {source}",
+            "invoice": "Fakturer denne virksomhed",
+            "empty": "Indtast et IČO, et momsnummer eller et navn, så vises resultatet her."
+          },
+          "errors": {
+            "invalid": "Indtast et IČO (op til 8 cifre), et momsnummer med landekode eller mindst 3 tegn af navnet.",
+            "notFound": "Intet fundet. Prøv et andet register eller en anden stavemåde.",
+            "busy": "Registret svarer ikke, eller du har søgt for ofte. Prøv igen om et øjeblik."
+          },
+          "how": [
+            "Et IČO slås op i ARES og det slovakiske RPO, afhængigt af det register, du vælger. Et momsnummer med landekode tjekkes i VIES, et tjekkisk DIČ i den tjekkiske skatteforvaltnings register over momsregistrerede.",
+            "For et tjekkisk DIČ viser vi, om virksomheden er momsregistreret, og om den er opført som upålidelig momsbetaler. For andre lande siger VIES kun, om momsnummeret er gyldigt.",
+            "Navne søges i ARES og RPO. For virksomheder fra andre lande skal du vælge deres register.",
+            "I Billanta udfyldes kunden ud fra IČO eller momsnummer direkte på fakturaen."
+          ],
+          "howTitle": "Sådan virker det"
+        },
+        "iban": {
+          "name": "Kontonummer til IBAN",
+          "title": "Omregner fra tjekkisk kontonummer til IBAN",
+          "description": "Omregn et tjekkisk kontonummer til IBAN eller et IBAN tilbage til den indenlandske form, med kontrolcifrene tjekket.",
+          "lead": "Skriv et indenlandsk kontonummer eller et IBAN. Værktøjet fortæller, hvilket det er, og viser den anden form.",
+          "keywords": "iban omregner tjekkisk kontonummer til iban bankkode præfiks kontotjek",
+          "fields": {
+            "input": "Kontonummer eller IBAN",
+            "inputHint": "For eksempel 19-2000145399/0800 eller CZ65 0800 0000 1920 0014 5399."
+          },
+          "result": {
+            "valid": "Nummeret er gyldigt",
+            "invalidAccount": "Kontonummeret består ikke kontrolberegningen",
+            "invalidIban": "IBAN'et består ikke kontrollen",
+            "domestic": "Kontonummer",
+            "bankCode": "Bankkode",
+            "foreign": "Dette er et udenlandsk IBAN; det har ingen tjekkisk indenlandsk form.",
+            "empty": "Indtast et kontonummer eller IBAN."
+          },
+          "how": [
+            "Et tjekkisk IBAN har 24 tegn: CZ, to kontrolcifre, bankkoden, et 6-cifret præfiks og et 10-cifret kontonummer.",
+            "Præfikset og nummeret har hver en mod-11-kontrol, og IBAN'et tilføjer en mod-97-kontrol.",
+            "Gyldigt betyder, at kontoen kan eksistere. Om den er åben, og hvem den tilhører, kan ingen kontrolberegning afgøre."
+          ],
+          "howTitle": "Sådan virker det"
+        },
+        "dueDate": {
+          "name": "Beregner for forfaldsdato på fakturaer",
+          "title": "Beregner for forfaldsdato på fakturaer",
+          "description": "Beregn en fakturas forfaldsdato ud fra udstedelsesdatoen og betalingsfristen, med weekender og tjekkiske og slovakiske helligdage markeret.",
+          "lead": "Vælg udstedelsesdatoen og fristen i dage. Du ser den præcise dato, og om den falder på en weekend eller helligdag.",
+          "keywords": "forfaldsdato faktura beregner betalingsbetingelser 14 dage 30 dage arbejdsdage helligdage tjekkiet slovakiet",
+          "fields": {
+            "country": "Helligdage i",
+            "issued": "Udstedelsesdato",
+            "term": "Betalingsfrist",
+            "days": "{n, plural, one {# dag} other {# dage}}"
+          },
+          "countries": {
+            "CZ": "Tjekkiet",
+            "SK": "Slovakiet"
+          },
+          "result": {
+            "due": "Forfaldsdato",
+            "holiday": "Den falder på en helligdag: {name}.",
+            "weekend": "Den falder i en weekend.",
+            "nextWorking": "For at undgå tvivl om, hvornår fakturaen er forfalden, så brug i stedet den næste arbejdsdag: {date}.",
+            "working": "Det er en arbejdsdag.",
+            "empty": "Indtast udstedelsesdatoen."
+          },
+          "how": [
+            "Fristen løber i kalenderdage fra udstedelsesdatoen; weekender og helligdage springes ikke over.",
+            "Helligdagene beregnes for hvert år, inklusive langfredag og 2. påskedag.",
+            "Mellem virksomheder tillader tjekkisk og slovakisk lov kun en frist på over 60 dage, når det er udtrykkeligt aftalt og ikke groft urimeligt over for kreditor."
+          ],
+          "howTitle": "Sådan virker det"
+        },
+        "szco": {
+          "name": "Skat for slovakisk enkeltmandsvirksomhed",
+          "title": "Beregner for skat og forsikring for slovakiske enkeltmandsvirksomheder (SZČO)",
+          "description": "Få et groft tal for indkomstskat, syge- og socialsikring for en slovakisk enkeltmandsvirksomhed (SZČO) for året, med faste udgifter på 60 %.",
+          "lead": "Indtast årets indtægter. Beregneren udregner slovakisk personlig indkomstskat, sygesikring, den socialsikring, der skal betales fra juli året efter, og det nye acontobeløb til sygesikring.",
+          "keywords": "slovakiet enkeltmandsvirksomhed szco selvstændig indkomstskat faste udgifter socialsikring sygesikring personfradrag",
+          "how": [
+            "Overskuddet er indtægter minus faste udgifter på 60 % (højst 20.000 EUR om året) eller minus faktiske udgifter.",
+            "Skattegrundlaget er overskuddet minus den social- og sygesikring, der er betalt i løbet af året. Personfradraget trækkes fra; over en indkomstgrænse aftrappes det gradvist.",
+            "Skatten er 15 %, hvis indtægterne ikke overstiger 100.000 EUR (60.000 EUR for 2024). Ellers 19 % og 25 % af den del, der overstiger 176,8 gange eksistensminimum, og fra 2026 også 30 % og 35 %.",
+            "Sygesikring er 15 % (16 % fra 2026) af overskuddet divideret med 1,486, mindst minimumsgrundlaget for hver måned. Forskellen i forhold til de betalte acontobeløb udlignes ved den årlige opgørelse.",
+            "Socialsikring begynder først i juli året efter, og kun hvis indtægterne overstiger den lovbestemte grænse. Grundlaget er overskuddet divideret med 1,486 og med antallet af måneder, mellem minimums- og maksimumsgrundlaget."
+          ]
+        },
+        "taxCalendar": {
+          "name": "Skattekalender",
+          "title": "Skattekalender for enkeltmandsvirksomheder og selskaber: frister for moms, forsikring og selvangivelse",
+          "description": "Et års skattefrister efter måned: moms, kontrolerklæringer, acontobeløb til forsikring og selvangivelse. For Tjekkiet og Slovakiet, flyttet til arbejdsdage, med et abonnement til din telefons kalender.",
+          "lead": "Vælg land, hvordan du driver virksomhed, og din momsstatus. Du ser alle årets frister efter måned og kan tilføje dem til din egen kalender.",
+          "keywords": "tjekkisk skattekalender 2026 2027 slovakiske skattefrister frist momsangivelse kontrolerklæring socialsikring sygesikring selvstændig frist selvangivelse ics",
+          "how": [
+            "Fristerne følger tjekkisk eller slovakisk lov. Når en frist falder på en weekend eller helligdag, flytter vi den til næste arbejdsdag (§ 33 i den tjekkiske skatteprocedurelov, § 27 i den slovakiske skatteprocedurelov).",
+            "Hver frist viser, hvilken periode der indberettes eller betales for.",
+            "EU-salgslisten og den identificerede persons angivelse skal kun indsendes for en måned, hvor der er sket noget, så de er markeret „kun hvis“.",
+            "Kalenderabonnementet kræver ingen tilmelding. Adressen indeholder kun dine valg, vi gemmer intet om dig, og det ruller selv over i det nye år."
+          ],
+          "howTitle": "Sådan virker det",
+          "ctaTitle": "Lad Billanta holde styr på dine frister",
+          "ctaText": "Billanta viser dine næste frister på oversigten, valgt ud fra din momsstatus og virksomhedsform, og synkroniserer dem til din telefons kalender. Ud fra dine fakturaer og udgifter forbereder den XML til den tjekkiske momsangivelse og kontrolerklæring.",
+          "disclaimer": "Fristerne er beregnet ud fra loven og flyttet fra weekender og helligdage til næste arbejdsdag. Skatteforvaltningens officielle kalender viser også andre indberetninger (OSS, CESOP, punktafgifter). Dette er en kalender; vi holder ikke styr på, hvad du allerede har indberettet.",
+          "explainedTitle": "Hvad hver frist betyder ({country})",
+          "fields": {
+            "country": "Land",
+            "year": "År",
+            "entity": "Jeg driver virksomhed som",
+            "vat": "Moms",
+            "extras": "Andre frister"
+          },
+          "countries": {
+            "CZ": "Tjekkiet",
+            "SK": "Slovakiet"
+          },
+          "entities": {
+            "CZ": {
+              "osvc": "Enkeltmandsvirksomhed",
+              "flat": "Enkeltmandsvirksomhed, ordning med fast skat",
+              "company": "Selskab (s.r.o., a.s.)"
+            },
+            "SK": {
+              "osvc": "Enkeltmandsvirksomhed (SZČO)",
+              "flat": "Ordning med fast skat",
+              "company": "Selskab (s.r.o., a.s.)"
+            }
+          },
+          "vat": {
+            "none": "Ikke momsregistreret",
+            "monthly": "Månedlig momsangivelse",
+            "quarterly": "Kvartalsvis momsangivelse",
+            "identified": "Identificeret person"
+          },
+          "extras": {
+            "payroll": "Jeg har ansatte",
+            "road_tax": "Vægtafgift",
+            "property_tax": "Ejendomsskat"
+          },
+          "flatNotPossible": "Ordningen med fast skat kan ikke kombineres med momsregistrering, så dette er en almindelig enkeltmandsvirksomheds frister.",
+          "khMonthly": "Et selskab indsender kontrolerklæringen hver måned senest den 25., også når det angiver moms kvartalsvis (§ 101e i momsloven).",
+          "heading": "Skattekalender {year} – {country}",
+          "count": "{n, plural, =0 {Ingen frister for dette valg.} one {# frist} other {# frister}}",
+          "noDeadlines": "Ingen frist",
+          "nextBadge": "Næste frist",
+          "movedShort": "flyttet fra {date}",
+          "moved": "Den lovbestemte frist er {date}, en weekend eller helligdag, så den flyttes til næste arbejdsdag.",
+          "onlyIf": {
+            "ec_sales_list": "Kun hvis du har faktureret varer eller tjenesteydelser til en virksomhed i et andet EU-land i den foregående måned.",
+            "vat_identified": "Kun hvis du har købt en tjenesteydelse fra udlandet (f.eks. annoncer) i den foregående måned."
+          },
+          "period": {
+            "month": "for {month}",
+            "quarter": "for {quarter}. kvartal {year}",
+            "year": "for {year}",
+            "yearAhead": "for {year}"
+          },
+          "kinds": {
+            "CZ": {
+              "vat_monthly": "Momsangivelse og kontrolerklæring",
+              "vat_quarterly": "Momsangivelse og kontrolerklæring (kvartalsvis)",
+              "control_statement": "Kontrolerklæring (månedlig)",
+              "vat_other": "Moms: OSS, CESOP og andre indberetninger",
+              "vat_identified": "Momsangivelse (identificeret person)",
+              "ec_sales_list": "EU-salgsliste",
+              "health": "Acontobeløb til sygesikring",
+              "social": "Acontobeløb til socialsikring",
+              "income_tax": "Selvangivelse og betaling af indkomstskat",
+              "flat_tax": "Fast skat",
+              "overviews": "Årsopgørelser for social- og sygesikring",
+              "payroll": "Lønskat for ansatte",
+              "road_tax": "Vægtafgift",
+              "property_tax": "Ejendomsskat"
+            }
+          }
+        }
+      }
+    }
+  },
   "twoFactor": {
     "notice": {
       "title": "Totrinsbekræftelse er påkrævet",
@@ -2749,6 +3562,332 @@
     "incident": "Vi har tekniske problemer og arbejder på en løsning.",
     "newFeature": "Der er noget nyt i Billanta. <link>Se, hvad der er ændret.</link>",
     "dismiss": "Luk meddelelse"
+  },
+  "countryTools": {
+    "badge": "Land: {country}",
+    "euroArea": "Euroområdet",
+    "checked": "Tal og kilder sidst tjekket den {date}.",
+    "index": {
+      "title": "Værktøjer efter land",
+      "lead": "Reglerne er forskellige fra land til land. Hvert af disse værktøjer følger ét lands lovgivning eller én centralbanks kursliste og siger øverst på siden, hvilken."
+    },
+    "rates": {
+      "name": "{bank}-valutakurser",
+      "title": "{bank}-valutakurser og {currency}-omregner ({country})",
+      "description": {
+        "daily": "Officielle {publisher}-valutakurser i {currency} for hver hverdag, også tidligere dage, med en omregner mellem to vilkårlige valutaer på listen.",
+        "monthly": "Officielle månedlige {publisher}-valutakurser i {currency}, med en omregner mellem to vilkårlige valutaer på listen.",
+        "quarterly": "Officielle kvartalsvise {publisher}-valutakurser over for {currency}, med en omregner mellem to vilkårlige valutaer på listen."
+      },
+      "sources": {
+        "ecb": "Den Europæiske Centralbank offentliggør referencekurser for euro hver hverdag omkring kl. 16:00 CET. Mange virksomheder i euroområdet bruger dem til at omregne fakturaer i fremmed valuta.",
+        "nbp": "Narodowy Bank Polski offentliggør tabel A med gennemsnitskurser hver polsk hverdag omkring middag. Polsk moms omregner fakturaer i fremmed valuta efter tabellen fra hverdagen før leveringsdatoen.",
+        "mnb": "Magyar Nemzeti Bank offentliggør sine officielle forintkurser hver ungarsk hverdag. Nogle valutaer noteres pr. 100 enheder.",
+        "bnr": "Banca Națională a României offentliggør sine referencekurser hver bankdag omkring kl. 13:00. Rumænsk moms omregner normalt fakturaer i fremmed valuta efter den kurs, der blev offentliggjort bankdagen før leveringsdatoen.",
+        "riksbank": "Sveriges Riksbank offentliggør daglige midtkurser for svenske kroner hver svensk bankdag.",
+        "nationalbanken": "Danmarks Nationalbank offentliggør kurser for danske kroner hver dansk bankdag, noteret pr. 100 enheder af den fremmede valuta.",
+        "norges-bank": "Norges Bank offentliggør valutakurser for norske kroner hver norsk bankdag. Nogle valutaer noteres pr. 100 enheder.",
+        "hmrc": "HM Revenue & Customs offentliggør en kurs for hver måned, som britiske virksomheder kan bruge til at omregne beløb i fremmed valuta til told og moms.",
+        "rba": "Reserve Bank of Australia offentliggør vejledende kurser for australske dollar kl. 16 Sydney-tid hver hverdag.",
+        "bank-of-canada": "Bank of Canada offentliggør én daglig gennemsnitskurs for hver valuta over for canadiske dollar, hver hverdag senest kl. 16:30 ET.",
+        "us-treasury": "U.S. Treasury offentliggør hvert kvartal kurser til indberetning. Føderale myndigheder bruger dem, og virksomheder bruger dem ofte også til amerikansk indberetning.",
+        "estv": "Den schweiziske skatteforvaltning (ESTV) fastsætter daglige kurser til moms, som toldmyndigheden BAZG offentliggør omkring kl. 07:00. En liste gælder fra næste dag; fredagens liste dækker også weekenden og mandag. Virksomheder i Schweiz og Liechtenstein bruger den til at omregne fakturaer i fremmed valuta."
+      },
+      "frequency": {
+        "daily": "offentliggøres hver hverdag",
+        "monthly": "én kurs for måneden",
+        "quarterly": "én kurs for kvartalet"
+      },
+      "listDate": "{bank}-liste af {date}",
+      "code": "Valuta",
+      "perUnit": "{base} pr. 1 enhed",
+      "quoted": "Som offentliggjort",
+      "quotedPerBase": "{value} {code} = 1 {base}",
+      "quotedPerUnits": "{units} {code} = {value} {base}",
+      "source": "Kilde: {publisher}",
+      "crossNote": "Krydskurs via {currency}, fra {bank}-listen.",
+      "unavailable": "Vi kunne ikke hente {bank}-kurserne lige nu. Prøv igen senere, eller slå dem op på {publisher}s hjemmeside.",
+      "fallback": "Der er ingen {bank}-liste for {day}, så listen af {date} gælder.",
+      "latestOnly": "{bank} offentliggør kun den aktuelle liste som data, så tidligere dage kan ikke vises her.",
+      "vatRule": "{country}: Til moms omregnes en faktura i fremmed valuta efter {bank}-kursen fra den sidste liste, der blev offentliggjort før leveringsdatoen ({rule}).",
+      "noVatRule": "Skatteloven i {country} binder ikke momsomregning til denne liste alene. Tjek, hvilken kurs din skattemyndighed accepterer, før du bruger den til en faktura.",
+      "how": {
+        "per_unit": "{bank} angiver, hvor mange {currency} én enhed (eller 100 enheder) af hver valuta koster. Tabellen viser tallet som offentliggjort og omregnet pr. 1 enhed.",
+        "per_base": "{bank} angiver, hvor mange enheder af hver valuta man får for én {currency}. Tabellen viser tallet som offentliggjort og omregnet til {currency} pr. 1 enhed.",
+        "cross": "Et valutapar uden {currency} omregnes via {currency} (krydskurs), sådan som én banks liste er beregnet til at blive kombineret.",
+        "cache": "Kurserne kommer direkte fra {bank}s officielle datafeed. En tidligere liste ændres aldrig; den aktuelle opdateres hver time."
+      }
+    },
+    "regimes": {
+      "common": {
+        "validFor": "Tal for skatteåret {year}.",
+        "disclaimer": "Resultatet er et groft skøn efter reglerne i {country} for et typisk tilfælde. Det erstatter ikke en lokal revisor eller skatterådgiver og ser bort fra anden indkomst, fradrag og særlige tilfælde. Tjek de officielle kilder nedenfor, før du stoler på det.",
+        "sources": "Officielle kilder",
+        "yes": "Ja",
+        "no": "Nej",
+        "months": "{n, plural, one {# måned} other {# måneder}}"
+      },
+      "it-forfettario": {
+        "name": "Italiensk forfettario-beregner",
+        "title": "Regime forfettario-beregner 2026 (Italien): 15 % eller 5 % substitutionsskat",
+        "description": "Beregn den italienske skat under regime forfettario for 2026: rentabilitetskoefficient efter aktivitet, INPS-bidrag, opstartssats på 15 % eller 5 % og grænserne på 85.000 € og 100.000 €.",
+        "lead": "Italiens fastsatsordning for enkeltmandsvirksomheder: Du betaler én substitutionsskat af en fast andel af din omsætning i stedet for indkomstskat af det faktiske overskud. Indtast din omsætning og aktivitet for at se skatten for 2026.",
+        "fields": {
+          "revenue": "Omsætning modtaget i året",
+          "activity": "Aktivitet",
+          "contributions": "Sociale bidrag betalt i året (INPS)",
+          "startup": "Ny virksomhed (startåret og de fire følgende år)"
+        },
+        "options": {
+          "activity": {
+            "trade": "Fødevare- og drikkevareindustri, handel, overnatning og restauranter (40 %)",
+            "streetOther": "Gade- og torvehandel med andre varer end fødevarer (54 %)",
+            "intermediaries": "Handelsformidlere og agenter (62 %)",
+            "construction": "Byggeri og fast ejendom (86 %)",
+            "professional": "Liberale, videnskabelige, tekniske, finansielle, uddannelses- og sundhedsydelser (78 %)",
+            "other": "Andre aktiviteter (67 %)"
+          }
+        },
+        "lines": {
+          "grossIncome": "Indkomst efter koefficient",
+          "taxableIncome": "Skattepligtig indkomst efter bidrag",
+          "tax": "Substitutionsskat"
+        },
+        "warnings": {
+          "exitNextYear": "Omsætning over 85.000 €: Ordningen ophører fra næste år.",
+          "exitNow": "Omsætning over 100.000 €: Ordningen ophører allerede i år, og almindelig moms og indkomstskat gælder fra det øjeblik, grænsen overskrides."
+        },
+        "how": [
+          "Omsætningen ganges med rentabilitetskoefficienten for din aktivitet (ATECO-kode). Resultatet er din indkomst; faktiske omkostninger trækkes ikke fra.",
+          "Sociale bidrag betalt i året trækkes fra denne indkomst. Substitutionsskatten erstatter indkomstskat, regionale og kommunale tillæg og IRAP.",
+          "Satsen er 15 %. I det år, virksomheden starter, og de fire følgende år er satsen 5 %, hvis du ikke har drevet en lignende virksomhed i de foregående tre år, og den nye ikke er en fortsættelse af et tidligere job.",
+          "Du kan komme med, hvis omsætningen i det foregående år var højst 85.000 €. Fakturaer er uden moms og oplyser det med en bemærkning."
+        ]
+      },
+      "fr-micro": {
+        "name": "Fransk micro-entrepreneur-beregner",
+        "title": "Micro-entrepreneur-beregner 2026 (Frankrig): bidrag og indkomstskat",
+        "description": "Beregn franske sociale bidrag og indkomstskat for micro-entrepreneurs for 2026: salg, tjenesteydelser eller liberale erhverv, versement libératoire eller det faste fradrag samt omsætningsgrænserne.",
+        "lead": "Frankrigs micro-entrepreneur-ordning: Sociale bidrag er en fast andel af omsætningen, og indkomstskatten er enten en fast andel af omsætningen (versement libératoire) eller den normale skala på omsætningen efter et fast fradrag.",
+        "fields": {
+          "revenue": "Omsætning for året",
+          "activity": "Aktivitet",
+          "liberatoire": "Versement libératoire (betal indkomstskat sammen med bidragene)"
+        },
+        "options": {
+          "activity": {
+            "sales": "Salg af varer, mad på stedet, overnatning",
+            "services": "Kommercielle tjenesteydelser og håndværk (BIC)",
+            "liberal": "Liberale erhverv (BNC, generel ordning)",
+            "cipav": "Regulerede liberale erhverv (CIPAV)"
+          }
+        },
+        "lines": {
+          "social": "Sociale bidrag",
+          "liberatoire": "Indkomstskat (versement libératoire)",
+          "total": "I alt at betale",
+          "allowance": "Fast fradrag for omkostninger",
+          "taxableIncome": "Indkomst, der lægges til din selvangivelse"
+        },
+        "warnings": {
+          "overThreshold": "Omsætning over micro-grænsen for denne aktivitet: Hvis den ligger over i to år i træk, ophører micro-ordningen."
+        },
+        "how": [
+          "Sociale bidrag er omsætning × satsen for din aktivitet: 12,3 % for salg, 21,2 % for kommercielle tjenesteydelser og håndværk, 25,6 % for liberale erhverv i den generelle ordning og 23,2 % for dem, der er forsikret hos CIPAV.",
+          "Uden versement libératoire trækkes et fast fradrag for omkostninger fra (71 %, 50 % eller 34 %, mindst 305 €), og resten beskattes sammen med husstandens øvrige indkomst efter den progressive skala.",
+          "Med versement libératoire er indkomstskatten 1 %, 1,7 % eller 2,2 % af omsætningen og betales sammen med bidragene. Den er kun mulig, hvis husstandens skattepligtige indkomst to år tidligere lå under den fastsatte grænse.",
+          "Grænser for 2026: 203.100 € for salg og overnatning, 83.600 € for tjenesteydelser. Det lille uddannelsesbidrag (CFP) og eventuelle lokale skatter er ikke medregnet."
+        ]
+      },
+      "pt-simplificado": {
+        "name": "Portugisisk regime simplificado-beregner",
+        "title": "Regime simplificado-beregner 2026 (Portugal): skattepligtig indkomst efter koefficient",
+        "description": "Beregn den skattepligtige indkomst under det portugisiske regime simplificado for kategori B: koefficienterne 0,15, 0,75 og 0,35, opstartsnedsættelsen og grænsen på 200.000 €.",
+        "lead": "I Portugals forenklede ordning beskattes enkeltmandsvirksomheder af en fast andel af deres omsætning. Indtast din omsætning og aktivitet for at se den indkomst, der indgår i din IRS-selvangivelse.",
+        "fields": {
+          "revenue": "Omsætning for året",
+          "activity": "Aktivitet",
+          "start": "Aktivitetsår"
+        },
+        "options": {
+          "activity": {
+            "sales": "Salg af varer, restauranter og hoteller (0,15)",
+            "professions": "Erhverv i tabellen i art. 151 (0,75)",
+            "services": "Andre tjenesteydelser (0,35)"
+          },
+          "start": {
+            "none": "Tredje år eller senere",
+            "first": "Første år (koefficient −50 %)",
+            "second": "Andet år (koefficient −25 %)"
+          }
+        },
+        "lines": {
+          "taxableIncome": "Skattepligtig indkomst (kategori B)"
+        },
+        "warnings": {
+          "overThreshold": "Omsætning over 200.000 €: Den forenklede ordning er beregnet til omsætning op til dette beløb, og overskrides det, kan du blive flyttet til organiseret regnskab. Tjek art. 28 i IRS-loven."
+        },
+        "how": [
+          "Den skattepligtige indkomst er omsætning × aktivitetens koefficient (CIRS art. 31): 0,15 for salg og hotel- og restaurationsbranchen, 0,75 for erhvervene i tabellen i art. 151, 0,35 for andre tjenesteydelser.",
+          "I første og andet aktivitetsår nedsættes koefficienterne 0,75 og 0,35 med 50 % og 25 %, hvis du ikke har løn- eller pensionsindkomst i de år og ikke har indstillet en aktivitet mindre end fem år tidligere.",
+          "Med koefficienterne 0,75 og 0,35 skal 15 % af omsætningen være dækket af udgifter eller fradrag på e-fatura-portalen; et eventuelt underskud lægges til den skattepligtige indkomst. Denne beregner går ud fra, at der ikke er noget.",
+          "Indkomsten beskattes derefter efter den progressive IRS-skala sammen med husstandens øvrige indkomst, som denne beregner ikke regner på."
+        ]
+      },
+      "pl-ryczalt": {
+        "name": "Polsk ryczałt-beregner",
+        "title": "Ryczałt-beregner 2026 (Polen): fast omsætningsskat og sundhedsbidrag",
+        "description": "Beregn den polske ryczałt od przychodów ewidencjonowanych for 2026: sats efter aktivitet, sundhedsbidragets trin og fradraget på 50 % af det, sociale bidrag og grænsen.",
+        "lead": "Polens faste skat af registreret omsætning: en fast sats af omsætningen uden fradrag for omkostninger. Indtast årets omsætning og satsen for din aktivitet for at se skatten og sundhedsbidraget for 2026.",
+        "fields": {
+          "revenue": "Omsætning for året",
+          "rate": "Sats for din aktivitet",
+          "social": "Betalte sociale bidrag (ZUS)"
+        },
+        "options": {
+          "rate": {
+            "2": "2 % – salg af egne landbrugsprodukter",
+            "3": "3 % – handel, restauranter (undtagen alkohol)",
+            "10": "10 % – salg af rettigheder over fast ejendom",
+            "12": "12 % – IT-ydelser",
+            "14": "14 % – sundhedsydelser, arkitektur, ingeniørarbejde",
+            "15": "15 % – visse tjenesteydelser, f.eks. reklame, markedsanalyse",
+            "17": "17 % – visse liberale erhverv",
+            "8_5": "8,5 % (12,5 % over 100.000 PLN) – udlejning og andre tjenesteydelser",
+            "5_5": "5,5 % – produktion og byggeri"
+          }
+        },
+        "lines": {
+          "health": "Sundhedsbidrag for året",
+          "taxBase": "Omsætning efter fradrag",
+          "tax": "Fast omsætningsskat"
+        },
+        "warnings": {
+          "overLimit": "Omsætning over grænsen (2.000.000 €): Ryczałt er ikke mulig næste år."
+        },
+        "how": [
+          "Skatten er omsætning × aktivitetens sats. Omkostninger trækkes ikke fra, men det gør sociale bidrag betalt til ZUS og 50 % af det betalte sundhedsbidrag.",
+          "Sundhedsbidraget i 2026 er et fast månedligt beløb efter årets omsætning: 498,35 PLN op til 60.000 PLN, 830,58 PLN op til 300.000 PLN og 1.495,04 PLN derover. Beregneren regner med 12 måneder.",
+          "Ved satsen på 8,5 % beskattes omsætning over 100.000 PLN om året med 12,5 %; beregneren fordeler det forholdsmæssigt over grundlaget efter fradrag.",
+          "Ryczałt er mulig, hvis omsætningen i det foregående år var højst 2.000.000 € (8.517.200 PLN for 2026). Satsen fastsættes af PKWiU-koden for hver aktivitet; tjek din, før du stoler på den."
+        ]
+      },
+      "hu-kata": {
+        "name": "Ungarsk KATA-beregner",
+        "title": "KATA-beregner 2026 (Ungarn): fast skat og 40 % skat over grænsen",
+        "description": "Beregn den ungarske faste KATA-skat for 2026: 50.000 HUF om måneden, årsgrænsen på 18 mio. HUF forholdsmæssigt efter måneder og 40 % skat af omsætning over grænsen.",
+        "lead": "Ungarns faste skat for små enkeltmandsvirksomheder: Et fast månedligt beløb dækker indkomstskat og bidrag. Indtast din omsætning og antallet af måneder under KATA for at se, hvad du betaler i 2026.",
+        "fields": {
+          "revenue": "Omsætning i året",
+          "months": "Måneder under KATA"
+        },
+        "lines": {
+          "flat": "Fast skat",
+          "cap": "Omsætningsgrænse for disse måneder",
+          "special": "Skat af omsætning over grænsen",
+          "total": "I alt for året"
+        },
+        "warnings": {
+          "overCap": "Omsætning over grænsen: Der skal betales 40 % skat af det overskydende beløb senest den 25. februar året efter."
+        },
+        "how": [
+          "Den faste skat er 50.000 HUF for hver påbegyndt måned under KATA. Måneder, der helt går med sygedagpenge, forældreydelser eller med virksomheden sat i bero, er gratis, hvis der ikke er omsætning i dem.",
+          "Årsgrænsen for omsætning er 18 mio. HUF, eller 1,5 mio. HUF for hver måned under KATA, hvis det var mindre end hele året. Omsætning over grænsen beskattes med 40 %.",
+          "Kun enkeltmandsvirksomheder på fuld tid kan bruge KATA, og kun til salg til privatpersoner: Omsætning fra en virksomhed eller en anden betaler afslutter KATA fra dagen før, den modtages.",
+          "Ingen kan komme med efter den 30. november 2026. Fra 2027 erstattes den af en ny lov, og de, der allerede er under KATA, kan blive; tjek de nye regler, før du planlægger for 2027."
+        ]
+      },
+      "ro-micro": {
+        "name": "Rumænsk beregner for mikrovirksomhedsskat",
+        "title": "Beregner for mikrovirksomhedsskat 2026 (Rumænien): 1 % af omsætningen",
+        "description": "Beregn den rumænske indkomstskat for mikrovirksomheder for 2026: én sats på 1 % af omsætningen for virksomheder med en omsætning op til 100.000 €.",
+        "lead": "Rumænske mikrovirksomheder betaler skat af omsætningen i stedet for overskuddet. Fra 2026 er der én sats på 1 %. Indtast årets omsætning for at se skatten.",
+        "fields": {
+          "revenue": "Omsætning for året"
+        },
+        "lines": {
+          "tax": "Mikrovirksomhedsskat"
+        },
+        "how": [
+          "Skatten er 1 % af årets skattepligtige omsætning og betales kvartalsvis.",
+          "En virksomhed kan bruge ordningen, hvis dens omsætning i det foregående år var højst 100.000 €, omregnet efter BNR-kursen ved årets udgang, og den opfylder de øvrige betingelser (mindst én ansat, ejernes andele i andre mikrovirksomheder).",
+          "Hvis omsætningen kommer over 100.000 € i løbet af året, skifter virksomheden til selskabsskat fra det kvartal.",
+          "Udbytte til ejerne beskattes separat og indgår ikke i denne beregning."
+        ]
+      },
+      "at-basispauschalierung": {
+        "name": "Østrigsk beregner for faste udgifter",
+        "title": "Basispauschalierung-beregner 2026 (Østrig): 15 % eller 6 % faste udgifter",
+        "description": "Beregn overskuddet under den østrigske Basispauschalierung for 2026: faste udgifter på 15 % (højst 63.000 €) eller 6 % (højst 25.200 €), omkostninger, der trækkes fra oveni, og grænsen på 420.000 €.",
+        "lead": "Østrig lader små virksomheder trække en fast andel af omsætningen fra som udgifter i stedet for at registrere hver enkelt omkostning. Indtast omsætning og aktivitet for at se det overskud, der indgår i din selvangivelse for 2026.",
+        "fields": {
+          "revenue": "Omsætning for året (uden moms)",
+          "activity": "Aktivitet",
+          "goods": "Varer, materialer og lønninger",
+          "social": "Betalt socialforsikring (SVS)"
+        },
+        "options": {
+          "activity": {
+            "general": "De fleste virksomheder (15 %, højst 63.000 €)",
+            "reduced": "Rådgivning, skrivning, foredrag, undervisning (6 %, højst 25.200 €)"
+          }
+        },
+        "lines": {
+          "flat": "Faste udgifter",
+          "profit": "Overskud"
+        },
+        "warnings": {
+          "overLimit": "Omsætning over 420.000 €: Den faste sats er ikke mulig, hvis det var omsætningen i det foregående år."
+        },
+        "how": [
+          "De faste udgifter er 15 % af omsætningen, højst 63.000 €. For rådgivning, skrivning, foredrag, videnskabeligt arbejde, undervisning og lignende samt for direktører, der er medejere, er det 6 %, højst 25.200 €.",
+          "Indkøb af varer og materialer, lønninger og socialforsikring trækkes fra oveni det faste beløb; alle andre omkostninger er dækket af det.",
+          "Den faste sats er mulig, hvis omsætningen i det foregående år var højst 420.000 €. Når du har forladt den, kan du ikke vende tilbage i fem år.",
+          "Overskuddet beskattes derefter efter den progressive indkomstskatteskala; overskudsfradraget og andre fradrag er ikke medregnet her."
+        ]
+      },
+      "gb-trading-allowance": {
+        "name": "Britisk beregner for trading allowance",
+        "title": "Trading allowance-beregner 2026/27 (UK): 1.000 £ eller faktiske udgifter",
+        "description": "Tjek, om den britiske trading allowance på 1.000 £ eller dine faktiske udgifter giver det laveste skattepligtige overskud, og om du overhovedet skal indberette en lille erhvervsindkomst.",
+        "lead": "I Storbritannien er de første 1.000 £ erhvervsindkomst om året skattefri. Derover trækker du enten 1.000 £ eller dine faktiske udgifter fra. Indtast din indkomst og dine udgifter for at se, hvad der er bedst.",
+        "fields": {
+          "revenue": "Bruttoerhvervsindkomst for skatteåret",
+          "expenses": "Fradragsberettigede udgifter"
+        },
+        "lines": {
+          "withAllowance": "Overskud med fradraget på 1.000 £",
+          "withExpenses": "Overskud med faktiske udgifter",
+          "best": "Laveste skattepligtige overskud"
+        },
+        "warnings": {
+          "noReport": "Indkomst på 1.000 £ eller mindre: Du behøver ikke at give HMRC besked eller indsende en selvangivelse for den.",
+          "useAllowance": "Trading allowance giver det laveste overskud.",
+          "useExpenses": "Dine faktiske udgifter giver det laveste overskud."
+        },
+        "how": [
+          "Op til 1.000 £ i bruttoerhvervsindkomst pr. skatteår (6. april til 5. april) skal ikke indberettes og beskattes ikke.",
+          "Over 1.000 £ tilmelder du dig Self Assessment og vælger: Træk fradraget på 1.000 £ eller dine faktiske fradragsberettigede udgifter fra, ikke begge dele.",
+          "Hvis udgifterne er højere end indkomsten, kan faktiske udgifter give et underskud, der kan modregnes; det kan fradraget ikke.",
+          "Fradraget kan ikke bruges til indkomst fra dit eget selskab eller interessentskab eller fra din arbejdsgiver eller din ægtefælles arbejdsgiver. Income Tax og National Insurance af overskuddet beregnes ikke her."
+        ]
+      }
+    }
+  },
+  "countryHub": {
+    "title": "Fakturering efter land",
+    "metaTitle": "Fakturering efter land: skat, valuta og fakturaregler",
+    "lead": "Fakturaregler for hvert land, Billanta understøtter: skatten og dens satser, valutaen, de numre, en virksomhed bruger, og hvad en faktura skal indeholde. Vælg et land for at se detaljerne og en eksempelfaktura.",
+    "note": "Satser og regler ændrer sig. Hver landeside angiver sine kilder.",
+    "region": {
+      "eu": "Den Europæiske Union",
+      "europe": "Resten af Europa",
+      "americas": "Amerika",
+      "apac": "Asien og Stillehavet",
+      "mena": "Mellemøsten og Nordafrika"
+    },
+    "line": "{rates} · {currency}",
+    "breadcrumb": "Brødkrummesti"
   },
   "turnstile": {
     "loadFailed": "Bot-tjekket kunne ikke indlæses. Slå indholdsblokering fra for denne side, eller prøv et andet netværk.",
