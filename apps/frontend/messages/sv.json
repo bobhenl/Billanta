@@ -3522,6 +3522,266 @@
       }
     }
   },
+  "schools": {
+    "seoTitle": "Billanta för skolor – gratis fakturering i undervisningen",
+    "eyebrow": "För skolor och lärare",
+    "title": "Fakturering som eleverna faktiskt får prova",
+    "lead": "Billanta är gratis för undervisning. I övningsföretag går eleverna igenom en fakturas hela livscykel: utfärda den, rätta den, kräva betalning och fakturera en utländsk kund, enligt både tjeckiska och slovakiska regler.",
+    "freeBadge": "Gratis för undervisning",
+    "lessonsLink": "Lektioner och arbetsblad",
+    "practiceTitle": "Vad eleverna övar",
+    "practiceLead": "Samma steg som varje frilansare och varje bokförare tar, utan risk att förstöra något på riktigt.",
+    "practice": {
+      "vatInvoice": {
+        "title": "Momsfaktura",
+        "body": "Obligatoriska uppgifter, momssatser, skattepliktsdatumet och varför de spelar roll. Kontrollen av obligatoriska uppgifter visar direkt vad som saknas."
+      },
+      "creditNote": {
+        "title": "Kreditfaktura",
+        "body": "En rabatt efter utfärdandet, returnerade varor eller fel pris. Eleverna ser hur den ursprungliga fakturan korrigeras och vad det ändrar för momsen."
+      },
+      "reminder": {
+        "title": "Påminnelse och betalning",
+        "body": "En förfallen faktura, en påminnelse, en delbetalning och matchningen av den. Något som skolan sällan hinner öva."
+      },
+      "foreign": {
+        "title": "Utländsk kund",
+        "body": "En faktura i euro, centralbankens kurs, omvänd skattskyldighet och ett tvåspråkigt dokument för en kund från ett annat EU-land."
+      },
+      "czsk": {
+        "title": "Tjeckiska mot slovakiska regler",
+        "body": "Samma faktura enligt tjeckiska och slovakiska regler: olika momssatser och olika skattenummer."
+      },
+      "roles": {
+        "title": "Ägare och lärare",
+        "body": "Vem får se och ändra vad. Varje elev driver sitt företag som ägare, och läraren kan titta med endast läsrätt. En övning med åtkomst som redovisningskonsult är på gång."
+      }
+    },
+    "access": {
+      "title": "Så får du Billanta till din klass",
+      "lead": "Vi håller på att färdigställa ett klassrumsläge. Lärare som hör av sig nu blir bland de första att få det.",
+      "steps": {
+        "request": {
+          "title": "Skriv till oss",
+          "body": "Skolan, ämnet, årskursen och ungefär hur många elever. Från en e-postadress på skolan kan vi verifiera dig snabbare."
+        },
+        "setup": {
+          "title": "Vi lägger upp klassen",
+          "body": "Du får lärarbehörighet och övningsföretag som eleverna kan arbeta i. Snart skapar du dem själv."
+        },
+        "teach": {
+          "title": "Du undervisar",
+          "body": "Eleverna utfärdar dokument i sina övningsföretag, och du ser deras arbete och kan gå igenom det med dem."
+        }
+      },
+      "soon": "Till dess kan du visa eleverna demot utan registrering på projektorn.",
+      "cta": "Begär åtkomst för din skola",
+      "signup": "Skapa ett lärarkonto",
+      "mailSubject": "Billanta för skolor – begäran om åtkomst"
+    },
+    "safeguardsTitle": "En övningsmiljö, inte ett riktigt företag",
+    "safeguards": {
+      "practice": {
+        "title": "Övningsföretag",
+        "body": "Eleverna arbetar med påhittade företag och kunder. De behöver inte ange några verkliga personuppgifter."
+      },
+      "watermark": {
+        "title": "Dokument med vattenstämpel",
+        "body": "Dokument från klassrumsläget får en synlig övningsmarkering, så att ingen tar dem för en riktig faktura."
+      },
+      "notReal": {
+        "title": "Endast för undervisning",
+        "body": "Åtkomsten för undervisning är inte avsedd för ett riktigt företag. Den som börjar fakturera på riktigt öppnar ett vanligt konto."
+      }
+    },
+    "privacyLink": "Ett kort <link>integritetsmeddelande för elever och föräldrar</link> förklarar vad som sparas om eleverna och vem som kan se det.",
+    "resourcesTitle": "Undervisningsmaterial",
+    "resourcesLead": "Lektioner och arbetsblad, guider till lagstiftningen och sidor som förklarar varje ämne i detalj.",
+    "resources": {
+      "firstInvoice": "Din första faktura: vad den måste innehålla",
+      "beginners": "Fakturering för nybörjare",
+      "requiredFields": "Obligatoriska uppgifter på en faktura",
+      "currencies": "Fakturor i utländsk valuta",
+      "reminders": "Påminnelser och försenade betalningar",
+      "vatCalculator": "Momskalkylator"
+    },
+    "faqTitle": "Frågor som lärare ställer",
+    "faq": [
+      {
+        "q": "Är Billanta för skolor verkligen gratis?",
+        "a": "Ja. Skolan, läraren och eleverna betalar ingenting för undervisning. Bara ett vanligt konto för ett riktigt företag kostar pengar."
+      },
+      {
+        "q": "Vilka skolor är åtkomsten för undervisning till för?",
+        "a": "Grund- och gymnasieskolor, särskilt skolor med ekonomiinriktning, yrkeshögskolor och universitet samt omställningskurser. Om du undervisar i fakturering någon annanstans, skriv till oss också."
+      },
+      {
+        "q": "När blir klassrumsläget klart?",
+        "a": "Snart. Lärare som begär åtkomst nu får den bland de första och kan berätta för oss vad de behöver i klassrummet."
+      },
+      {
+        "q": "Kan elever använda Billanta för sitt eget företag?",
+        "a": "Inte med åtkomsten för undervisning, som bara är till för övning. För riktig fakturering öppnar eleven ett vanligt konto som fungerar oberoende av skolan."
+      },
+      {
+        "q": "Hur är det med elevernas personuppgifter?",
+        "a": "Övningen behöver inga. Eleverna går med i en klass med endast klasskoden och ett smeknamn, utan e-post eller lösenord. Företagen och kunderna är påhittade, och övningsföretag raderas 30 dagar efter att klassen avslutats."
+      }
+    ],
+    "otherCountries": "Demot har även företag från {countries}, med deras valuta, skattesatser och företagsnummer. Lektionsuppgifterna fungerar där också, utom de som handlar om tjeckiska och slovakiska regler.",
+    "otherCountriesLink": "Välj ett land i demot"
+  },
+  "creators": {
+    "seoTitle": "Fakturering för kreatörer och influencers – varumärken, byråer, euro",
+    "eyebrow": "För innehållsskapare",
+    "title": "Fakturera varumärkessamarbeten utan huvudvärk",
+    "lead": "En kampanj för ett varumärke, ett arvode från en byrå, en utbetalning från en plattform utomlands. Billanta utfärdar fakturan i din valuta eller i euro, hanterar omvänd skattskyldighet och påminner kunder som inte har betalat.",
+    "cta": "Skapa ett gratis konto",
+    "demo": "Prova utan registrering",
+    "topicsTitle": "Det kreatörer oftast brottas med",
+    "topics": {
+      "brands": {
+        "title": "Varumärken och byråer",
+        "body": "En faktura per kampanj eller per leverans. Raderna anger exakt vad du levererar: antal inlägg eller videor, en licens att använda innehållet."
+      },
+      "eur": {
+        "title": "Fakturor i euro",
+        "body": "Fakturera i EUR och andra valutor. Centralbankens kurs fylls i av sig själv, och fakturan visar även det omräknade beloppet."
+      },
+      "reverseCharge": {
+        "title": "Omvänd skattskyldighet",
+        "body": "Ett företag i ett annat EU-land redovisar oftast momsen själv. Fakturan får då kundens momsnummer och en notering om omvänd skattskyldighet. Den som inte är momsregistrerad måste ofta registrera sig för momsändamål på grund av det."
+      },
+      "abroad": {
+        "title": "Kunder utanför EU",
+        "body": "Ett samarbete med ett amerikanskt varumärke eller en plattform: en faktura på engelska, i dollar eller euro, med rätt formulering om omsättningsland."
+      },
+      "advance": {
+        "title": "Förskott och offerter",
+        "body": "Skicka en offert, få ett förskott betalt och utfärda slutfakturan efter kampanjen. Allt på ett ställe och kopplat till varandra."
+      },
+      "recurring": {
+        "title": "Löpande samarbeten",
+        "body": "Ett ambassadörsavtal med ett månadsarvode? En återkommande faktura kan utfärdas och e-postas av sig själv varje månad, eller vänta på dig som utkast."
+      }
+    },
+    "flatTax": {
+      "title": "Schablonskatt och schablonavdrag",
+      "body": "I Tjeckien och Slovakien är de flesta kreatörer egenföretagare och använder ett schablonsystem. Billanta visar hur mycket du har fakturerat i år, så att du vet var du står i förhållande till gränserna.",
+      "points": [
+        "I Tjeckien schablonskatten: en månatlig betalning för inkomstskatt och försäkringar, om du inte är momsregistrerad och håller dig under inkomstgränsen.",
+        "Eller schablonavdrag som en procentandel av inkomsten, med en uppskattning av skatt och försäkringar i appen.",
+        "I Slovakien schablonavdrag och en uppskattning av skatt och avgifter för egenföretagare.",
+        "Kontrollera alltid din egen situation med en redovisningskonsult, som kan se dina faktureringsuppgifter direkt i Billanta."
+      ]
+    },
+    "linksTitle": "Läs vidare",
+    "links": {
+      "currencies": "Fakturor i utländsk valuta",
+      "bilingual": "Tvåspråkiga fakturor",
+      "quotes": "Offerter och förskottsfakturor",
+      "taxEstimate": "Uppskattning av skatt och försäkringar"
+    },
+    "partner": {
+      "title": "Vill du ha en egen kod till din publik?",
+      "body": "Vi samarbetar med kreatörer som pratar med sina följare om företagande och pengar. Din publik får en förmån vid registrering, och du ser hur många som använt din kod.",
+      "points": [
+        "Vi skapar koden efter ett kort samtal.",
+        "Vi kommer överens om förmånen för dina följare och villkoren tillsammans.",
+        "Och ja, du kan fakturera oss för samarbetet från Billanta.",
+        "Du måste tydligt märka betalda inlägg och partnerinlägg som reklam eller samarbete."
+      ],
+      "cta": "Be om en kod",
+      "mailSubject": "Billanta – rabattkod för kreatörer"
+    },
+    "faqTitle": "Frågor som kreatörer ställer",
+    "faq": [
+      {
+        "q": "Måste jag vara momsregistrerad för att fakturera utländska företag?",
+        "a": "Inte nödvändigtvis. Den som inte är momsregistrerad och levererar tjänster till ett företag i ett annat EU-land måste dock oftast registrera sig för momsändamål och lämna periodiska sammanställningar. Billanta sätter rätt notering på fakturan, men registreringen och redovisningen sköter du och din redovisningskonsult eller skattemyndigheten."
+      },
+      {
+        "q": "Kan jag fakturera en tjeckisk byrå i euro?",
+        "a": "Ja, om ni kommer överens om det. Billanta fyller i centralbankens kurs och beloppet i kronor som behövs för skatten."
+      },
+      {
+        "q": "Vad gäller om ett varumärke betalar mig i produkter i stället för pengar?",
+        "a": "Ett byteshandelsavtal är oftast också skattepliktig inkomst. Hur det ska redovisas beror på avtalet, så fråga din redovisningskonsult. Sedan utfärdar du dokumentet i Billanta som vilken faktura som helst."
+      },
+      {
+        "q": "Hur får jag en rabattkod till mina följare?",
+        "a": "Skriv till oss. Vi skapar koderna själva när vi kommit överens om villkoren, och sedan delar du bara ut dem, till exempel som en QR-kod från den här sidan."
+      }
+    ]
+  },
+  "events": {
+    "seoTitle": "Billanta för träffar, coworking och nätverk",
+    "eyebrow": "För arrangörer",
+    "title": "Låt deltagarna prova fakturering på plats",
+    "lead": "För en träff, en kurs eller en coworkingyta tar vi fram en egen kod och QR-kod. Deltagarna provar Billanta på 30 sekunder, utan registrering.",
+    "demoCta": "Prova demot",
+    "offerTitle": "Det här får du av oss",
+    "offer": {
+      "code": {
+        "title": "En kod för deltagarna",
+        "body": "En förmån vid registrering, till exempel några månader gratis. Vi kommer överens om villkoren för varje evenemang."
+      },
+      "qr": {
+        "title": "En QR-kod för affischer och presentationer",
+        "body": "Ladda ner den som PNG eller SVG och skriv ut den i valfri storlek. Koden finns redan i länken."
+      },
+      "demo": {
+        "title": "Ett demo på 30 sekunder",
+        "body": "Deltagarna skannar QR-koden och hamnar i ett exempelföretag med fakturor, betalningar och moms. Ingen e-post, inget lösenord."
+      }
+    },
+    "stepsTitle": "Så fungerar det",
+    "steps": {
+      "write": {
+        "title": "Skriv till oss",
+        "body": "När och var evenemanget är, hur många ni räknar med och vilka de är."
+      },
+      "print": {
+        "title": "Vi skickar koden",
+        "body": "Du får koden och en QR-kod. Du kan också rita samma QR-kod här med knappen Dela."
+      },
+      "scan": {
+        "title": "Deltagarna skannar",
+        "body": "Vem som helst kan prova demot direkt. De som vill stanna registrerar sig med er kod."
+      }
+    },
+    "contact": {
+      "title": "Hör av dig",
+      "body": "Det är gratis för arrangörer. Några rader om ert evenemang räcker, så återkommer vi med ett förslag.",
+      "cta": "Berätta om ert evenemang",
+      "mailSubject": "Billanta – kod för ett evenemang",
+      "schools": "Undervisar du? Billanta för skolor"
+    },
+    "faqTitle": "Frågor som arrangörer ställer",
+    "faq": [
+      {
+        "q": "Vad kostar det?",
+        "a": "Ingenting för arrangörer. Vi tar fram deltagarkoden och QR-koden gratis."
+      },
+      {
+        "q": "Behöver deltagarna installera något?",
+        "a": "Nej. Demot körs i webbläsaren på en mobil eller dator och kräver ingen registrering."
+      },
+      {
+        "q": "Vad får deltagarna exakt med koden?",
+        "a": "En förmån vid registrering som vi kommer överens om, till exempel några månader gratis. De anger koden vid registreringen, eller så finns den redan i länken från QR-koden."
+      }
+    ],
+    "coworking": {
+      "title": "För coworking: en QR-kod för alla medlemmar",
+      "body": "En coworkingyta behöver inget evenemang, en permanent kod räcker. Sätt upp QR-koden i receptionen eller köket, eller berätta lösenfrasen för medlemmarna.",
+      "points": [
+        "En permanent QR-kod eller lösenfras för alla medlemmar.",
+        "De skannar den och är med. Ni skapar aldrig konton ett i taget.",
+        "För medlemmar som stannar hos Billanta kan coworkingytan tjäna värvningskrediter."
+      ]
+    }
+  },
   "partnerSegments": {
     "common": {
       "contact": "Prata med oss",
@@ -4656,6 +4916,141 @@
       ]
     }
   },
+  "switchBanner": {
+    "title": "Byter du från en annan app? Importera dina data på några minuter",
+    "text": "För över kontakter, utfärdade fakturor och din nummerserie från en export från Fakturoid, iDoklad, SuperFaktura eller någon annan.",
+    "cta": "Importera data",
+    "dismiss": "Dölj"
+  },
+  "switchPage": {
+    "seoTitle": "Byt till Billanta från en annan faktureringsapp",
+    "navTitle": "Byt till Billanta",
+    "title": "Byt till Billanta och ta med dina data",
+    "lead": "För över kontakter, utfärdade fakturor och din nummerserie från din nuvarande apps export. Du ser en förhandsvisning innan något sparas.",
+    "pickTitle": "Var kommer du ifrån?",
+    "cardCta": "Guide för bytet",
+    "otherTitle": "En annan app eller Excel",
+    "otherText": "Importen läser också ditt eget kalkylark. Kolumner den inte känner igen matchar du i förhandsvisningen.",
+    "howTitle": "Så går bytet till",
+    "how": [
+      "Ladda ner en export av fakturor och kontakter från din gamla app som CSV eller Excel.",
+      "Ladda upp filen till Billanta. Vi känner igen vilken app den kommer från och matchar kolumnerna.",
+      "Kontrollera fakturor, kunder och numrering i förhandsvisningen. Ingenting sparas förrän du bekräftar."
+    ],
+    "exportTitle": "Så får du ut dina data",
+    "transfersTitle": "Vad som följer med",
+    "transfers": [
+      "Kunder med organisationsnummer, skattenummer och adress. De du redan har i Billanta matchas, inte dupliceras.",
+      "Utfärdade fakturor med datum, belopp, valuta och betalningsstatus. Ingenting skickas igen och inga påminnelser går ut.",
+      "Din nummerserie: nästa faktura följer på den sista importerade och, om du vill, tar vi även över nummerformatet.",
+      "Fakturarader när exporten innehåller dem; annars en rad för hela beloppet."
+    ],
+    "note": "Vi beskriver stegen i allmänna termer; knapparnas namn kan skilja sig mellan versioner av appen.",
+    "ctaTitle": "Skapa ett gratis konto och ladda upp din export",
+    "ctaLead": "Efter registreringen tar vi dig direkt till importen. Ingenting ändras i din gamla app.",
+    "ctaButton": "Skapa konto och importera",
+    "haveAccount": "Har du redan ett konto? Öppna importen",
+    "compareLink": "Billanta jämfört med {brand}",
+    "othersTitle": "Byte från andra appar",
+    "faqTitle": "Vanliga frågor",
+    "faq": [
+      {
+        "q": "Förlorar jag något i min gamla app?",
+        "a": "Nej. Importen läser bara filen du laddar ner. Ingenting ändras i den gamla appen och du kan fortsätta använda den tills du är säker."
+      },
+      {
+        "q": "Vad händer om importen inte känner igen vissa kolumner?",
+        "a": "I förhandsvisningen väljer du vad varje kolumn innehåller och kontrollerar filen igen. Ingenting sparas utan din bekräftelse."
+      },
+      {
+        "q": "Fortsätter fakturanumreringen?",
+        "a": "Ja. Nästa faktura får numret efter det högsta importerade. Om din gamla app använde ett annat nummerformat erbjuder förhandsvisningen att ta över det."
+      },
+      {
+        "q": "Måste jag konvertera en Excelfil till CSV?",
+        "a": "Nej, ladda upp .xlsx-filen direkt. Bara det gamla .xls-formatet behöver sparas om som .xlsx i Excel."
+      }
+    ],
+    "brands": {
+      "fakturoid": {
+        "title": "Byte från Fakturoid till Billanta",
+        "lead": "Det finns två sätt att lämna Fakturoid: en direkt API-koppling eller en CSV-export. Båda slutar i en förhandsvisning där du kontrollerar allt.",
+        "steps": [
+          "I inställningarna för ditt användarkonto i Fakturoid får du åtkomst till API v3 (Client ID och Client secret).",
+          "Ange dem i importen i Billanta så hämtar vi fakturor, förskottsfakturor, kreditfakturor och adressboken på en gång.",
+          "Utan API:t exporterar du listorna över fakturor och kontakter till CSV; ladda upp kontakterna först."
+        ],
+        "extra": "Med API-kopplingen för vi även över förskottsfakturor, kreditfakturor, betalningar och de ursprungliga PDF-filerna.",
+        "seoTitle": "Byte från Fakturoid till Billanta – guide för export och import"
+      },
+      "idoklad": {
+        "title": "Byte från iDoklad till Billanta",
+        "lead": "Från iDoklad exporterar du listan över utfärdade fakturor och dina kontakter. Du laddar upp Excelfilen direkt, ingen konvertering behövs.",
+        "steps": [
+          "I listan över utfärdade fakturor markerar du de dokument som ska flyttas.",
+          "Använd exporten till Excel eller CSV.",
+          "Exportera kontakter på samma sätt och ladda upp dem till Billanta först."
+        ],
+        "extra": "Vi räknar ut momssatsen från beloppen även när exporten saknar en separat kolumn för den.",
+        "seoTitle": "Byte från iDoklad till Billanta – guide för export och import"
+      },
+      "superfaktura": {
+        "title": "Byte från SuperFaktura till Billanta",
+        "lead": "Från SuperFaktura laddar du ner fakturaöversikten och kundregistret. Importen läser både tjeckiska och slovakiska exporter, inklusive fakturor i euro.",
+        "steps": [
+          "I fakturaöversikten filtrerar du fram den period du vill flytta.",
+          "Ladda ner listan som Excel eller CSV.",
+          "Exportera kunder på samma sätt och ladda upp dem till Billanta först."
+        ],
+        "extra": "Ett slovakiskt momsnummer (IČ DPH) stannar hos kunden, separat från skattenumret (DIČ).",
+        "seoTitle": "Byte från SuperFaktura till Billanta – guide för export och import"
+      },
+      "vyfakturuj": {
+        "title": "Byte från Vyfakturuj till Billanta",
+        "lead": "Från Vyfakturuj för du över utfärdade fakturor inklusive deras rader. Det enda som behövs är en export av dokument och kontakter.",
+        "steps": [
+          "I dokumentlistan filtrerar du fram utfärdade fakturor för den period du vill flytta.",
+          "Ladda ner dem som CSV eller Excel, helst med rader.",
+          "Exportera kontakter separat och ladda upp dem till Billanta först."
+        ],
+        "extra": "En export med rader förs över rad för rad, med antal, pris och momssats.",
+        "seoTitle": "Byte från Vyfakturuj till Billanta – guide för export och import"
+      },
+      "kros": {
+        "title": "Byte från KROS Fakturácia till Billanta",
+        "lead": "Från KROS Fakturácia exporterar du utfärdade fakturor och partner till Excel. Importen läser slovakiska kolumnnamn och fakturor i euro.",
+        "steps": [
+          "I listan över utfärdade fakturor markerar du de dokument som ska flyttas.",
+          "Exportera listan till Excel eller CSV.",
+          "Exportera partner på samma sätt och ladda upp dem till Billanta först."
+        ],
+        "extra": "Det slovakiska momsnumret (IČ DPH) hålls separat från skattenumret (DIČ), och vi räknar ut momssatsen från beloppen.",
+        "seoTitle": "Byte från KROS Fakturácia till Billanta – guide för export och import"
+      },
+      "billdu": {
+        "title": "Byte från Billdu till Billanta",
+        "lead": "Från Billdu laddar du ner dokumentexporten i webbappen. Importen förstår även engelska kolumnnamn.",
+        "steps": [
+          "I Billdus webbapp öppnar du fakturalistan och letar upp dokumentexporten.",
+          "Välj CSV eller Excel och den period du vill flytta.",
+          "Exportera kunder separat och ladda upp dem till Billanta först."
+        ],
+        "extra": "Betalningsstatus och datum i formatet ÅÅÅÅ-MM-DD konverteras åt dig.",
+        "seoTitle": "Byte från Billdu till Billanta – guide för export och import"
+      },
+      "bitfaktura": {
+        "title": "Byte från BitFaktura till Billanta",
+        "lead": "Du kan lämna BitFaktura med en API-kod eller med en CSV-export av fakturor. En nummerserie som 1/09/2025 fortsätter.",
+        "steps": [
+          "Under integrationer i kontoinställningarna i BitFaktura visas en auktoriseringskod för API:t.",
+          "Ange den i importen i Billanta tillsammans med ditt kontonamn så hämtar vi fakturor och hela adressboken.",
+          "Utan koden exporterar du fakturor till CSV och laddar upp filen i importen."
+        ],
+        "extra": "Med API-koden hämtar vi även kontakter du inte har fakturerat än, växelkurser och betalningssätt.",
+        "seoTitle": "Byte från BitFaktura till Billanta – guide för export och import"
+      }
+    }
+  },
   "invoiceTemplates": {
     "menu": "Fakturamallar",
     "indexTitle": "Tjeckiska fakturamallar – för momsregistrerade och icke momsregistrerade",
@@ -5143,6 +5538,37 @@
       "title": "Vad måste en faktura innehålla?",
       "text": "Berätta vem du är och vad du utfärdar, så listar vi de obligatoriska uppgifterna för just ditt fall."
     }
+  },
+  "contact": {
+    "title": "Kontakt",
+    "lead": "Hur du når oss, vem som driver Billanta och var du hittar snabba svar.",
+    "emailTitle": "Skriv till oss",
+    "emailBody": "Skicka frågor om fakturering, ditt konto eller samarbete med oss via e-post.",
+    "noEmailTitle": "Var du hittar hjälp",
+    "noEmailBody": "Vi har ingen publik e-postadress än. Vanliga frågor besvarar de vanligaste frågorna, och du kan prova appen utan konto i demot.",
+    "helpTitle": "Snabba svar",
+    "links": {
+      "faq": {
+        "title": "Vanliga frågor",
+        "body": "Priser, moms, exporter till redovisningskonsulter och andra vanliga frågor."
+      },
+      "demo": {
+        "title": "Prova demot",
+        "body": "Appen med exempeldata, utan registrering."
+      },
+      "accountants": {
+        "title": "Hitta en redovisningskonsult",
+        "body": "Redovisningskonsulter och byråer som arbetar med Billanta."
+      },
+      "partners": {
+        "title": "För partner",
+        "body": "Kurser, coworkingytor, föreningar och andra som vill rekommendera Billanta."
+      }
+    },
+    "operatorTitle": "Operatör",
+    "privacyTitle": "Personuppgifter",
+    "privacyBody": "Operatören som anges ovan är personuppgiftsansvarig för dina personuppgifter. Integritetspolicyn förklarar vad vi behandlar och hur du använder dina rättigheter (tillgång, rättelse, radering med mera).",
+    "legalTitle": "Juridiska dokument"
   },
   "securityPage": {
     "seoTitle": "Konfidentiellt läge: vad servern ser och inte ser",
