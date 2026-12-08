@@ -16271,5 +16271,1458 @@
       "classroom_accountant_limit": "Õpilane peab juba raamatupidamist lubatud arvu ettevõtete jaoks.",
       "classroom_invalid_mode": "Klass ei luba seda režiimi."
     }
+  },
+  "classroomJoin": {
+    "title": "Liitu klassiga",
+    "notFound": {
+      "title": "Me ei leidnud seda klassi",
+      "body": "Kontrolli koodi või küsi õpetajalt uut linki.",
+      "retry": "Sisesta kood uuesti"
+    },
+    "signedIn": {
+      "title": "Oled sisse logitud oma kontole",
+      "body": "Klassidega liitutakse ilma kontota. Logi välja või ava link privaatses aknas."
+    },
+    "heading": "Klass {className}",
+    "ended": "Õpe selles klassis on lõppenud. Saad ainult oma ettevõtet vaadata.",
+    "closed": "Õpetaja on liitumise sulgenud. Kui oled juba klassis, kasuta oma isiklikku koodi.",
+    "nickname": "Hüüdnimi",
+    "nicknameHint": "Ära kasuta oma täisnime. Piisab hüüdnimest, mille õpetaja ära tunneb.",
+    "kind": "Millist ettevõtet tahad juhtida?",
+    "join": "Liitu klassiga",
+    "joining": "Sinu ettevõtte seadistamine…",
+    "privacy": "E-posti ega parooli pole vaja. Ettevõte on harjutamiseks ja kustutatakse 30 päeva pärast klassi lõppu.",
+    "privacyLink": "<link>Mida me salvestame ja kes seda näeb</link>",
+    "haveCode": "Olen juba klassis ja mul on isiklik kood",
+    "personalCode": "Isiklik kood",
+    "personalCodeHint": "Said koodi esimesel liitumisel. Kui sul seda pole, küsi õpetajalt uut.",
+    "reenter": "Jätka oma ettevõttega",
+    "newHere": "Olen siin uus",
+    "done": {
+      "title": "Tere tulemast, {nickname}!",
+      "body": "See on sinu isiklik kood. Kirjuta see üles: sellega pääsed oma ettevõttesse tagasi teisest seadmest või pärast väljalogimist.",
+      "copy": "Kopeeri kood",
+      "copied": "Kood kopeeritud.",
+      "continue": "Kirjutasin selle üles, jätka"
+    },
+    "errors": {
+      "classroom_not_found": "Selle koodiga klassi ei leitud.",
+      "classroom_closed": "Selle klassiga liitumine on suletud.",
+      "classroom_class_full": "Klass on täis. Anna sellest õpetajale teada.",
+      "classroom_school_full": "Kool on jõudnud õpilaste piirini. Anna sellest õpetajale teada.",
+      "classroom_nickname_taken": "Kellelgi klassis on juba see hüüdnimi. Vali teine.",
+      "classroom_invalid_nickname": "Hüüdnimes peab olema 2 kuni 30 märki: tähed, numbrid, tühikud või punkt.",
+      "classroom_invalid_kind": "Vali üks pakutud ettevõttetüüpidest.",
+      "classroom_reenter_invalid": "Me ei tunne seda isiklikku koodi. Kontrolli seda või küsi õpetajalt uut.",
+      "classroom_locked_out": "Liiga palju katseid. Proovi hetke pärast uuesti.",
+      "classroom_signed_in": "Oled sisse logitud oma kontole. Logi välja või kasuta privaatset akent.",
+      "classroom_unavailable": "Liitumine praegu ei tööta. Proovi hetke pärast uuesti.",
+      "rate_limited": "Sellest võrgust on liiga palju katseid. Proovi mõne minuti pärast uuesti.",
+      "not_found": "Klassid pole sisse lülitatud.",
+      "forbidden": "Päring lükati tagasi. Laadi leht uuesti ja proovi uuesti."
+    }
+  },
+  "adminClassroom": {
+    "title": "Klassiruum – õpetajate taotlused",
+    "description": "Kontrolli kooli ja õpetajat. Heakskiitmine kinnitab ka kooli ja selle e-posti domeeni.",
+    "loadError": "Taotlusi ei õnnestunud laadida.",
+    "empty": "Taotlusi pole.",
+    "status": {
+      "pending": "Ootel",
+      "approved": "Heaks kiidetud",
+      "rejected": "Tagasi lükatud"
+    },
+    "emailVerified": "e-post kinnitatud",
+    "emailUnverified": "e-post kinnitamata",
+    "ico": "Registrikood",
+    "fields": {
+      "school": "Kool",
+      "address": "Aadress",
+      "web": "Veebisait",
+      "schoolState": "Kooli olek",
+      "subject": "Õppeaine",
+      "expectedStudents": "Õpilased",
+      "invited": "Kutse",
+      "note": "Märkus"
+    },
+    "note": "Märkus",
+    "verification": {
+      "pending": "kinnitamata",
+      "verified": "kinnitatud",
+      "rejected": "tagasi lükatud"
+    },
+    "suspended": "peatatud",
+    "invitedYes": "kutsus sama kooli kolleeg",
+    "domain": "Kooli e-posti domeen",
+    "domainHint": "Selle domeeni kolleegid kiidetakse heaks automaatselt. Täida see alles siis, kui oled kontrollinud, et see kuulub koolile (mitte gmail jms).",
+    "noteHint": "Tagasilükkamisel saadetakse see õpetajale e-postiga.",
+    "approve": "Kiida heaks",
+    "reject": "Lükka tagasi",
+    "approved": "Õpetaja heaks kiidetud.",
+    "rejected": "Taotlus tagasi lükatud.",
+    "suspend": "Peata kool",
+    "unsuspend": "Taasta kool",
+    "suspendConfirm": "Kas peatada {school}? Kõik selle klassid suletakse uutele õpilastele ja õpetajad kaotavad juurdepääsu õpilaste ettevõtetele.",
+    "suspendedDone": "Kool peatatud.",
+    "unsuspended": "Kool taastatud.",
+    "failed": "Ebaõnnestus",
+    "rejectConfirm": "Kas lükata {name} tagasi? Tema klassid lõpevad ja jäävad 30 päevaks ainult lugemiseks ning ta eemaldatakse teistest klassidest.",
+    "manage": "Halda"
+  },
+  "offline": {
+    "offline": "Võrguühenduseta",
+    "offlineHint": "Ühendus puudub. Mustandid hoitakse selles seadmes ja saadetakse, kui oled uuesti võrgus.",
+    "waiting": "{count, plural, one {# ootel} other {# ootel}}",
+    "title": "Ootab sünkroonimist",
+    "statusPending": "Ootab sünkroonimist",
+    "onlineNote": "Saadetakse automaatselt. Mustandeid klientidele ei saadeta ja need ei saa numbrit.",
+    "offlineNote": "Saadetakse, kui see seade on uuesti võrgus.",
+    "kindContact": "Kontakt",
+    "kindInvoice": "Mustand",
+    "statusFailed": "Salvestamine ebaõnnestus ({code})",
+    "statusConflict": "Selle ettevõtte koodiga kontakt on juba olemas: {name}",
+    "useExisting": "Kasuta olemasolevat kontakti",
+    "retry": "Proovi uuesti",
+    "discard": "Loobu",
+    "discardConfirm": "Kas loobuda sellest kirjest? See kustutatakse sellest seadmest ja seda ei saadeta kunagi.",
+    "leaveConfirm": "{count, plural, one {# mustand pole veel sünkroonitud} other {# mustandit pole veel sünkroonitud}}. Kui jätkad, kustutatakse kõik sünkroonimist ootav sellest seadmest. Kas jätkata?",
+    "contactQueued": "Kontakt on salvestatud selles seadmes ja saadetakse, kui oled võrgus.",
+    "invoiceQueued": "Arve mustand on salvestatud selles seadmes ja saadetakse kohe, kui oled võrgus.",
+    "noCustomer": "Klient puudub",
+    "queuedContact": "Sünkroonimist ootav kontakt",
+    "issueNeedsConnection": "Arve väljastamiseks on vaja ühendust. Salvesta see mustandina ja väljasta, kui oled võrgus.",
+    "issueNeedsSyncedCustomer": "Klient pole veel serverisse jõudnud. Salvesta arve mustandina ja väljasta see, kui klient on sünkroonitud.",
+    "editNeedsConnection": "Salvestatud dokumendi muutmiseks on vaja ühendust.",
+    "searchNeedsConnection": "Klientide ja registrite otsimiseks on vaja ühendust. Võrguühenduseta saad valida tärniga märgitud kontakti või võrguühenduseta loodud kontakti.",
+    "formNote": "Oled võrguühenduseta: mustand hoitakse selles seadmes ja saadetakse, kui oled võrgus. Numbri saab see väljastamisel.",
+    "aiNeedsConnection": "AI ja häälsisestus vajavad ühendust. Tekst jääb siia – käivita see, kui oled uuesti võrgus.",
+    "copyNeedsConnection": "Teisest arvest kopeerimiseks on vaja ühendust.",
+    "kindVoice": "Häälmärge",
+    "voiceRecord": "Salvesta häälmärge",
+    "voiceStop": "Lõpeta salvestamine {time} / {max}",
+    "voiceLabel": "Häälmärge ({duration})",
+    "voiceQueued": "Häälmärge on salvestatud selles seadmes. Kui oled võrgus, saab sellest arve mustand, mille üle vaatad.",
+    "voiceHint": "Oled võrguühenduseta. Dikteeri arve häälmärkmena – kui oled võrgus, transkribeerime selle ja valmistame ülevaatamiseks mustandi. Väljastad selle ise.",
+    "voiceUnsupported": "See brauser ei saa heli salvestada.",
+    "voiceMicDenied": "Billanta vajab juurdepääsu mikrofonile. Luba see brauseri seadetes.",
+    "voiceTooShort": "Salvestis on liiga lühike.",
+    "voiceTooLong": "Salvestis on liiga suur, hoia see lühemana.",
+    "voiceNotSaved": "Häälmärget ei õnnestunud selles seadmes salvestada.",
+    "voiceErrors": {
+      "voice_unavailable": "Häälmärkmed pole praegu saadaval. Proovi hiljem uuesti või loobu märkmest.",
+      "voice_empty": "Salvestisest ei olnud kõnet kuulda.",
+      "voice_too_large": "Salvestis on töötlemiseks liiga suur.",
+      "ai_disabled": "AI on selle ettevõtte jaoks välja lülitatud. Lülita see sisse jaotises Seaded → AI või loobu märkmest.",
+      "ai_key_missing": "Sinu enda AI-võti puudub. Lisa see jaotises Seaded → AI."
+    }
+  },
+  "shareQr": {
+    "button": "Jaga / QR-kood",
+    "title": "Jaga seda lehte",
+    "lead": "Skanni QR-kood telefoniga või laadi see alla plakati või slaidi jaoks.",
+    "alt": "QR-kood, mis viib aadressile {url}",
+    "promoLabel": "Sooduskood (valikuline)",
+    "promoPlaceholder": "nt MEETUP26",
+    "promoHint": "Koodiga viib QR lehele, kus saab grupiga liituda, näiteks ürituse või kaastöötamiskeskusega. Koode väljastame meie, nii et väljamõeldud kood ei tööta.",
+    "copy": "Kopeeri link",
+    "copied": "Link kopeeritud.",
+    "failed": "See ei õnnestunud, proovi uuesti.",
+    "share": "Jaga telefonist"
+  },
+  "schools": {
+    "seoTitle": "Billanta koolidele – tasuta arveldus õppetööks",
+    "eyebrow": "Koolidele ja õpetajatele",
+    "title": "Arveldus, mida õpilased saavad päriselt proovida",
+    "lead": "Billanta on õppetööks tasuta. Harjutusettevõtetes läbivad õpilased arve kogu elutsükli: väljastamine, parandamine, sissenõudmine ja välismaisele kliendile arve esitamine, nii Tšehhi kui ka Slovakkia reeglite järgi.",
+    "freeBadge": "Õppetööks tasuta",
+    "lessonsLink": "Tunnid ja töölehed",
+    "practiceTitle": "Mida õpilased harjutavad",
+    "practiceLead": "Samad sammud, mida teeb iga vabakutseline ja iga raamatupidaja, ilma riskita midagi päris asja katki teha.",
+    "practice": {
+      "vatInvoice": {
+        "title": "Käibemaksuga arve",
+        "body": "Kohustuslikud väljad, käibemaksumäärad, maksustatava tehingu kuupäev ja miks need olulised on. Kohustuslike väljade kontroll näitab kohe, mis puudu on."
+      },
+      "creditNote": {
+        "title": "Kreeditarve",
+        "body": "Allahindlus pärast väljastamist, tagastatud kaup või vale hind. Õpilased näevad, kuidas algset arvet parandatakse ja mida see käibemaksu jaoks muudab."
+      },
+      "reminder": {
+        "title": "Meeldetuletus ja makse",
+        "body": "Tähtaja ületanud arve, meeldetuletus, osaline makse ja selle sidumine. Harjutus, milleni kool harva jõuab."
+      },
+      "foreign": {
+        "title": "Välismaine klient",
+        "body": "Arve eurodes, keskpanga kurss, pöördmaksustamine ja kakskeelne dokument teise ELi riigi kliendile."
+      },
+      "czsk": {
+        "title": "Tšehhi vs. Slovakkia reeglid",
+        "body": "Sama arve Tšehhi ja Slovakkia reeglite järgi: erinevad käibemaksumäärad ja erinevad maksukoodid."
+      },
+      "roles": {
+        "title": "Omanik ja õpetaja",
+        "body": "Kes tohib mida näha ja muuta. Iga õpilane juhib oma ettevõtet omanikuna ja õpetaja saab sinna ainult lugemiseks sisse vaadata. Raamatupidaja juurdepääsuga harjutus on töös."
+      }
+    },
+    "access": {
+      "title": "Kuidas saada Billanta oma klassile",
+      "lead": "Lõpetame klassiruumi režiimi. Õpetajad, kes võtavad praegu ühendust, saavad selle esimeste seas.",
+      "steps": {
+        "request": {
+          "title": "Kirjuta meile",
+          "body": "Kool, õppeaine, klass ja ligikaudne õpilaste arv. Kooli e-posti aadressilt saame sind kiiremini kinnitada."
+        },
+        "setup": {
+          "title": "Seadistame klassi",
+          "body": "Saad õpetaja juurdepääsu ja harjutusettevõtted, millega õpilased töötavad. Varsti saad neid ise luua."
+        },
+        "teach": {
+          "title": "Sina õpetad",
+          "body": "Õpilased väljastavad dokumente oma harjutusettevõtetes ning sina näed nende tööd ja saad selle nendega läbi käia."
+        }
+      },
+      "soon": "Seni saad õpilastele projektoril näidata registreerumiseta demot.",
+      "cta": "Taotle oma koolile juurdepääsu",
+      "signup": "Loo õpetaja konto",
+      "mailSubject": "Billanta koolidele – juurdepääsu taotlus"
+    },
+    "safeguardsTitle": "Harjutuskeskkond, mitte päris äri",
+    "safeguards": {
+      "practice": {
+        "title": "Harjutusettevõtted",
+        "body": "Õpilased töötavad väljamõeldud ettevõtete ja klientidega. Nad ei pea sisestama ühtegi päris isikuandmet."
+      },
+      "watermark": {
+        "title": "Vesimärgiga dokumendid",
+        "body": "Klassiruumi režiimi dokumentidel on nähtav harjutusmärk, et keegi ei peaks neid päris arveks."
+      },
+      "notReal": {
+        "title": "Ainult õppetööks",
+        "body": "Õppejuurdepääs ei ole mõeldud päris äri jaoks. Kes hakkab päriselt arveid esitama, avab tavalise konto."
+      }
+    },
+    "privacyLink": "Lühike <link>privaatsusteade õpilastele ja vanematele</link> selgitab, mida õpilaste kohta salvestatakse ja kes seda näeb.",
+    "resourcesTitle": "Õppematerjalid",
+    "resourcesLead": "Tunnid ja töölehed, juhendid õigusaktide kohta ja lehed, mis selgitavad iga teemat üksikasjalikult.",
+    "resources": {
+      "firstInvoice": "Sinu esimene arve: mis sellel peab olema",
+      "beginners": "Arveldus algajatele",
+      "requiredFields": "Arve kohustuslikud väljad",
+      "currencies": "Arved välisvaluutas",
+      "reminders": "Meeldetuletused ja hilinenud maksed",
+      "vatCalculator": "Käibemaksu kalkulaator"
+    },
+    "faqTitle": "Õpetajate küsimused",
+    "faq": [
+      {
+        "q": "Kas Billanta koolidele on tõesti tasuta?",
+        "a": "Jah. Kool, õpetaja ja õpilased ei maksa õppetöö eest midagi. Tasuline on ainult tavaline konto päris äri jaoks."
+      },
+      {
+        "q": "Milliste koolide jaoks on õppejuurdepääs?",
+        "a": "Põhi- ja keskkoolid, eriti ärikoolid ja majandusainetega koolid, kõrgkoolid ja ülikoolid ning ümberõppekursused. Kui õpetad arveldust mujal, kirjuta meile samuti."
+      },
+      {
+        "q": "Millal klassiruumi režiim valmis saab?",
+        "a": "Varsti. Õpetajad, kes taotlevad juurdepääsu praegu, saavad selle esimeste seas ja saavad meile öelda, mida nad tunnis vajavad."
+      },
+      {
+        "q": "Kas õpilased saavad Billantat kasutada oma äri jaoks?",
+        "a": "Õppejuurdepääsuga mitte, see on ainult harjutamiseks. Päris arvelduseks avab õpilane tavalise konto, mis töötab koolist sõltumatult."
+      },
+      {
+        "q": "Kuidas on lood õpilaste isikuandmetega?",
+        "a": "Harjutamiseks pole neid vaja. Õpilased liituvad klassiga ainult klassi koodi ja hüüdnimega, ilma e-posti ja paroolita. Ettevõtted ja kliendid on välja mõeldud ning harjutusettevõtted kustutatakse 30 päeva pärast klassi lõppu."
+      }
+    ],
+    "otherCountries": "Demos on ka ettevõtteid riikidest {countries}, nende valuuta, maksumäärade ja registrinumbritega. Tundide ülesanded töötavad ka seal, välja arvatud need, mis käsitlevad Tšehhi ja Slovakkia reegleid.",
+    "otherCountriesLink": "Vali demos riik"
+  },
+  "creators": {
+    "seoTitle": "Arveldus sisuloojatele ja mõjuisikutele – brändid, agentuurid, eurod",
+    "eyebrow": "Sisuloojatele",
+    "title": "Esita arveid brändikoostööde eest ilma peavaluta",
+    "lead": "Kampaania brändile, tasu agentuurilt, väljamakse välismaiselt platvormilt. Billanta väljastab arve sinu valuutas või eurodes, tegeleb pöördmaksustamisega ja tuletab meelde klientidele, kes pole maksnud.",
+    "cta": "Loo tasuta konto",
+    "demo": "Proovi registreerumiseta",
+    "topicsTitle": "Millega sisuloojad kõige rohkem tegelevad",
+    "topics": {
+      "brands": {
+        "title": "Brändid ja agentuurid",
+        "body": "Üks arve kampaania või tulemuse kohta. Arveread ütlevad täpselt, mida sa tarnid: postituste või videote arv, sisu kasutamise litsents."
+      },
+      "eur": {
+        "title": "Arved eurodes",
+        "body": "Esita arveid EUR-is ja muudes valuutades. Keskpanga kurss täitub ise ja arvel on näha ka ümberarvestatud summa."
+      },
+      "reverseCharge": {
+        "title": "Pöördmaksustamine",
+        "body": "Teise ELi riigi ettevõte arvestab käibemaksu tavaliselt ise. Arvel on siis kliendi KMKR number ja pöördmaksustamise märge. Käibemaksukohustuslaseks mitteolija peab sellepärast sageli registreeruma käibemaksu jaoks."
+      },
+      "abroad": {
+        "title": "Kliendid väljaspool ELi",
+        "body": "Tehing USA brändi või platvormiga: arve inglise keeles, dollarites või eurodes, käibe toimumiskoha kohta õige sõnastusega."
+      },
+      "advance": {
+        "title": "Ettemaksed ja hinnapakkumised",
+        "body": "Saada hinnapakkumine, võta ettemaks ja väljasta pärast kampaaniat lõpparve. Kõik ühes kohas ja omavahel seotud."
+      },
+      "recurring": {
+        "title": "Pidevad koostööd",
+        "body": "Saadikuleping igakuise tasuga? Korduva arve saab iga kuu ise väljastada ja e-postiga saata või jätta sind mustandina ootama."
+      }
+    },
+    "flatTax": {
+      "title": "Pauškalmaks ja kulunorm",
+      "body": "Tšehhis ja Slovakkias on enamik sisuloojaid FIE-d ja kasutavad lihtsustatud režiimi. Billanta näitab, kui palju oled sel aastal arveid esitanud, nii et tead, kus sa piiride suhtes oled.",
+      "points": [
+        "Tšehhis pauškalmaks: üks igakuine makse tulumaksu ja kindlustuse eest, kui sa pole käibemaksukohustuslane ja jääd tulupiirist allapoole.",
+        "Või kulunorm protsendina tulust, koos maksu ja kindlustuse hinnanguga rakenduses.",
+        "Slovakkias kulunorm ning FIE maksu ja maksete hinnang.",
+        "Kontrolli alati oma olukorda raamatupidajaga, kes näeb sinu arvelduse andmeid otse Billantast."
+      ]
+    },
+    "linksTitle": "Loe edasi",
+    "links": {
+      "currencies": "Arved välisvaluutas",
+      "bilingual": "Kakskeelsed arved",
+      "quotes": "Hinnapakkumised ja ettemaksuarved",
+      "taxEstimate": "Maksu ja kindlustuse hinnang"
+    },
+    "partner": {
+      "title": "Tahad oma publikule oma koodi?",
+      "body": "Teeme koostööd sisuloojatega, kes räägivad jälgijatele ärist ja rahast. Sinu publik saab registreerumisel soodustuse ja sina näed, mitu inimest sinu koodi kasutas.",
+      "points": [
+        "Väljastame koodi pärast lühikest vestlust.",
+        "Lepime koos kokku jälgijate soodustuse ja tingimused.",
+        "Ja jah, koostöö eest saad meile arve esitada Billantast.",
+        "Tasulised ja partnerpostitused pead selgelt märgistama reklaami või koostööna."
+      ],
+      "cta": "Küsi koodi",
+      "mailSubject": "Billanta – sooduskood sisuloojatele"
+    },
+    "faqTitle": "Sisuloojate küsimused",
+    "faq": [
+      {
+        "q": "Kas pean välismaistele ettevõtetele arve esitamiseks olema käibemaksukohustuslane?",
+        "a": "Mitte tingimata. Käibemaksukohustuslaseks mitteolija, kes osutab teenuseid teise ELi riigi ettevõttele, peab aga tavaliselt registreeruma käibemaksu jaoks ja esitama ühendusesisese käibe aruandeid. Billanta lisab arvele õige märke, kuid registreerimine ja aruanded on sinu ning sinu raamatupidaja või maksuameti asi."
+      },
+      {
+        "q": "Kas saan Tšehhi agentuurile arve esitada eurodes?",
+        "a": "Jah, kui selles kokku lepite. Billanta täidab keskpanga kursi ja maksu jaoks vajaliku summa kroonides."
+      },
+      {
+        "q": "Mis siis, kui bränd maksab mulle raha asemel toodetega?",
+        "a": "Bartertehing on tavaliselt samuti maksustatav tulu. Kuidas seda arvestada, sõltub tehingust, seega küsi oma raamatupidajalt. Seejärel väljastad dokumendi Billantas nagu iga teise arve."
+      },
+      {
+        "q": "Kuidas saan oma jälgijatele sooduskoodi?",
+        "a": "Kirjuta meile. Väljastame koodid ise, kui oleme tingimustes kokku leppinud, ja siis sa lihtsalt jagad neid, näiteks QR-koodina sellelt lehelt."
+      }
+    ]
+  },
+  "events": {
+    "seoTitle": "Billanta kohtumistele, kaastöötamiskeskustele ja kogukondadele",
+    "eyebrow": "Ürituste korraldajatele",
+    "title": "Lase osalejatel arveldust kohapeal proovida",
+    "lead": "Kohtumise, kursuse või kaastöötamiskeskuse jaoks seadistame sinu oma koodi ja QR-koodi. Osalejad proovivad Billantat 30 sekundiga, registreerumiseta.",
+    "demoCta": "Proovi demot",
+    "offerTitle": "Mida sa meilt saad",
+    "offer": {
+      "code": {
+        "title": "Kood osalejatele",
+        "body": "Soodustus registreerumisel, näiteks mõni kuu tasuta. Tingimused lepime kokku iga ürituse jaoks."
+      },
+      "qr": {
+        "title": "QR-kood plakatitele ja slaididele",
+        "body": "Laadi see alla PNG või SVG vormingus ja prindi mis tahes suuruses. Kood on juba lingis."
+      },
+      "demo": {
+        "title": "Demo 30 sekundiga",
+        "body": "Osalejad skannivad QR-koodi ja jõuavad näidisettevõttesse arvete, maksete ja käibemaksuga. Ilma e-posti ja paroolita."
+      }
+    },
+    "stepsTitle": "Kuidas see töötab",
+    "steps": {
+      "write": {
+        "title": "Kirjuta meile",
+        "body": "Millal ja kus üritus toimub, mitut inimest ootad ja kes nad on."
+      },
+      "print": {
+        "title": "Saadame koodi",
+        "body": "Saad koodi ja QR-koodi. Sama QR-i saad joonistada ka siin nupuga Jaga."
+      },
+      "scan": {
+        "title": "Osalejad skannivad",
+        "body": "Igaüks saab demot kohe proovida. Kes tahab jääda, registreerub sinu koodiga."
+      }
+    },
+    "contact": {
+      "title": "Räägime",
+      "body": "Korraldajatele on see tasuta. Piisab paarist reast sinu ürituse kohta ja tuleme tagasi pakkumisega.",
+      "cta": "Räägi meile oma üritusest",
+      "mailSubject": "Billanta – kood üritusele",
+      "schools": "Õpetad? Billanta koolidele"
+    },
+    "faqTitle": "Korraldajate küsimused",
+    "faq": [
+      {
+        "q": "Mis see maksab?",
+        "a": "Korraldajatele mitte midagi. Valmistame osalejate koodi ja QR-koodi tasuta."
+      },
+      {
+        "q": "Kas osalejad peavad midagi installima?",
+        "a": "Ei. Demo töötab telefoni või arvuti brauseris ja ei vaja registreerumist."
+      },
+      {
+        "q": "Mida osalejad koodiga täpselt saavad?",
+        "a": "Kokkulepitud soodustuse registreerumisel, näiteks mõni kuu tasuta. Nad sisestavad koodi registreerumisel või on see juba QR-koodi lingis."
+      }
+    ],
+    "coworking": {
+      "title": "Kaastöötamiskeskustele: üks QR-kood kõigile liikmetele",
+      "body": "Kaastöötamiskeskus ei vaja üritust, piisab püsivast koodist. Pane QR-kood vastuvõttu või kööki või ütle liikmetele salasõna.",
+      "points": [
+        "Üks püsiv QR-kood või salasõna kõigile liikmetele.",
+        "Nad skannivad selle ja ongi sees. Sa ei loo kunagi kontosid ükshaaval.",
+        "Liikmete eest, kes jäävad Billantaga, saab kaastöötamiskeskus teenida soovituskrediiti."
+      ]
+    }
+  },
+  "adminPosters": {
+    "title": "Plakatid ja flaierid",
+    "description": "A4 ja A5 plakatid ning A6 flaierid QR-koodiga koolidele, sisuloojatele, üritustele ja valla teadetetahvlitele. Valmis printimiseks, ka mustvalgelt.",
+    "fields": {
+      "template": "Sihtrühm",
+      "lang": "Plakati keel",
+      "target": "Kuhu QR-kood viib",
+      "size": "Formaat",
+      "promo": "Sooduskood (valikuline)",
+      "event": "Ürituse nimi (valikuline)",
+      "tabs": "Äratõmmatavad ribad"
+    },
+    "templates": {
+      "school": "Koolid",
+      "courses": "Ümberõppe- ja ettevõtluskursused",
+      "creators": "Sisuloojad ja vabakutselised",
+      "communities": "Väikeettevõtete kogukonnad",
+      "event": "Üritused (töötuba, kohtumine)",
+      "coworking": "Kaastöötamiskeskus (liikmetele)",
+      "local": "Kohalikud meistrid (teadetetahvel)",
+      "expats": "Välismaalased (inglise keeles)",
+      "generic": "Üldine"
+    },
+    "langs": {
+      "cs": "Tšehhi",
+      "sk": "Slovaki",
+      "en": "Inglise"
+    },
+    "targets": {
+      "demo": "Demo",
+      "pricing": "Hinnad",
+      "signup": "Registreerumine",
+      "home": "Avaleht",
+      "forSchools": "Koolide leht",
+      "forCreators": "Sisuloojate leht",
+      "events": "Ürituste leht",
+      "forCourses": "Kursustele (/for-courses)",
+      "forCommunities": "Kogukondadele (/for-communities)",
+      "forExpats": "Välismaalastele (/for-expats)"
+    },
+    "sizes": {
+      "a4": "A4 plakat",
+      "a3": "A3 plakat",
+      "a5": "A5 plakat",
+      "a6": "A6 flaier",
+      "a6x4": "A6 flaier, 4 tükki A4 lehel"
+    },
+    "eventPlaceholder": "nt Startup Weekend Tartu",
+    "tabsHint": "Äratõmmatavad ribad QR-koodi ja aadressiga teadetetahvlite jaoks.",
+    "apply": "Uuenda eelvaadet",
+    "print": "Prindi",
+    "printHint": "Printimisaknas määra mõõtkavaks 100 % ning lülita päised ja jalused välja. PDF-i jaoks vali Salvesta PDF-ina.",
+    "qrTarget": "QR-kood viib aadressile:",
+    "promoHint": "Koodiga viib QR aadressile /join/KOOD ja kood prinditakse suurelt, et inimesed saaksid selle sisestada."
+  },
+  "adminPromoCodes": {
+    "locale": {
+      "cs": "Tšehhi",
+      "sk": "Slovaki",
+      "en": "Inglise"
+    },
+    "title": "Sooduskoodid",
+    "description": "Koodid üritustele, sisuloojatele ja koolidele. Kood lülitatakse välja, mitte ei kustutata – ettevõtted, kes selle lunastasid, jäävad selle juurde.",
+    "loadError": "Sooduskoode ei õnnestunud laadida.",
+    "empty": "Sooduskoode veel pole.",
+    "failed": "Ebaõnnestus",
+    "created": "Kood loodud.",
+    "activated": "Kood sisse lülitatud.",
+    "deactivated": "Kood välja lülitatud.",
+    "activate": "Lülita sisse",
+    "deactivate": "Lülita välja",
+    "inactive": "väljas",
+    "validity": "kehtib {from} – {until}",
+    "used": "{used} lunastatud",
+    "usedOf": "{used} / {max} lunastatud",
+    "paying": "{count, plural, one {# maksab} other {# maksavad}}",
+    "kind": {
+      "event": "Üritus",
+      "creator": "Sisulooja",
+      "school": "Kool",
+      "other": "Muu"
+    },
+    "form": {
+      "title": "Uus kood",
+      "kind": "Tüüp",
+      "benefitType": "Soodustus",
+      "trialDays": "Prooviperioodi päevad",
+      "freeMonths": "Tasuta kuud",
+      "value": "Kogus",
+      "plan": "Pakett",
+      "maxRedemptions": "Max lunastusi",
+      "unlimited": "piiramatu",
+      "ownerLabel": "Kuulub",
+      "ownerPlaceholder": "nt Startup Week Tartu",
+      "validFrom": "Kehtib alates",
+      "validUntil": "Kehtib kuni",
+      "note": "Märkus",
+      "submit": "Loo kood",
+      "referralCode": "Sisulooja soovituskood",
+      "referralPlaceholder": "valikuline, teenib tasu",
+      "businessPreset": "Äri tüüp",
+      "presetNone": "lase neil valida",
+      "defaultLocale": "Lehe keel",
+      "localeVisitor": "külastaja enda oma",
+      "moreDetails": "Rohkem seadeid"
+    },
+    "errors": {
+      "code_taken": "See kood on juba olemas.",
+      "invalid_dates": "Lõppkuupäev on enne alguskuupäeva.",
+      "referral_unknown": "Sellist soovituskoodi pole olemas."
+    },
+    "referrer": "soovitaja {code}",
+    "copyLink": "Kopeeri link",
+    "copied": "Link kopeeritud.",
+    "downloadQr": "Laadi QR-kood alla"
+  },
+  "posters": {
+    "scan": "Skanni või külasta",
+    "codeLabel": "Sinu kood",
+    "eventLine": "Ürituse {event} osalejatele",
+    "foot": "Tasuta kuni 10 dokumenti kuus. Kaarti pole vaja.",
+    "tabTitle": "Arveldus veebis",
+    "templates": {
+      "generic": {
+        "eyebrow": "Arveldus veebis",
+        "headline": "Arve QR-maksega 30 sekundiga.",
+        "lead": "Vabakutselistele ja väikeettevõtetele Tšehhis, Slovakkias ja veel 20 riigis. Ilma paberimajanduseta, midagi pole vaja installida.",
+        "benefits": [
+          {
+            "title": "ISDOC, käibemaks, CZ ja SK",
+            "text": "Arved kroonides või eurodes, Tšehhi ja Slovakkia reeglite järgi."
+          },
+          {
+            "title": "Andmed ARES-ist",
+            "text": "Sisesta ettevõtte kood ja klient täitub."
+          },
+          {
+            "title": "Meeldetuletused lähevad ise teele",
+            "text": "Kui arve on tähtaja ületanud, tuletame kliendile e-postiga meelde."
+          }
+        ]
+      },
+      "school": {
+        "eyebrow": "Õpilastele ja õpetajatele",
+        "headline": "Väljasta oma esimene arve enne kella helisemist.",
+        "lead": "Demoettevõte ilma e-posti ja paroolita. Proovi käibemaksu, QR-makseid ja meeldetuletusi väljamõeldud andmetel.",
+        "benefits": [
+          {
+            "title": "Demo, registreerumiseta",
+            "text": "Näidisettevõte 24 tunniks. Midagi ei saadeta e-postiga ega võeta tasu."
+          },
+          {
+            "title": "Nagu päris",
+            "text": "Arve nõuded, käibemaks, ISDOC ja raamatupidaja vaade samadest andmetest."
+          },
+          {
+            "title": "Kui alustad ettevõtlusega",
+            "text": "Jäta näidis maha ja jätka oma kontol oma ettevõtte koodiga."
+          }
+        ]
+      },
+      "courses": {
+        "benefits": [
+          {
+            "title": "Demo, registreerumiseta",
+            "text": "Näidisettevõte 24 tunniks, ilma e-posti ja paroolita."
+          },
+          {
+            "title": "Klient ettevõtte koodi järgi",
+            "text": "Sisesta kood ja andmed täituvad äriregistrist."
+          },
+          {
+            "title": "Piirid ja tähtajad",
+            "text": "Käive käibemaksukohustuslaseks registreerimise suunas ja tähtaegadega maksukalender."
+          }
+        ],
+        "eyebrow": "Ettevõtluse alustamise kursustele",
+        "headline": "Äri algab esimesest arvest. Saada oma täna.",
+        "lead": "Harjuta näidisettevõttega ja jätka päriselt, kui sul on ettevõtte kood."
+      },
+      "creators": {
+        "eyebrow": "Sisuloojatele ja vabakutselistele",
+        "headline": "Kokkulepe tehtud. Arve teele 30 sekundiga.",
+        "lead": "Esita arveid brändidele ja agentuuridele kroonides või eurodes, QR-makse ja ELi KMKR numbri kontrolliga.",
+        "benefits": [
+          {
+            "title": "QR-makse arvel",
+            "text": "Kliendid maksavad oma pangarakendusest ilma sinu kontonumbrit ümber trükkimata."
+          },
+          {
+            "title": "Kliendid ELis",
+            "text": "KMKR numbri kontroll VIES-is ja pöördmaksustamine arvel."
+          },
+          {
+            "title": "Arve häälsõnumist",
+            "text": "Dikteeri see Telegrami või WhatsAppi. Billanta koostab mustandi, sina kontrollid."
+          }
+        ]
+      },
+      "event": {
+        "eyebrow": "Töötubadele ja kohtumistele",
+        "headline": "Esita arve otse siit. Sülearvutist või telefonist.",
+        "lead": "Tšehhi ja Slovakkia arveldus vabakutselistele ja väikeettevõtetele. ISDOC, käibemaks, äriregistrid ja VIES igas paketis.",
+        "benefits": [
+          {
+            "title": "Sisesta ettevõtte kood, ülejäänu täitub ise",
+            "text": "Kliendi andmed Tšehhi ja Slovakkia äriregistritest."
+          },
+          {
+            "title": "Sinu raamatupidaja saab, mida vajab",
+            "text": "ISDOC ning ekspordid Pohoda ja Money S3 jaoks."
+          },
+          {
+            "title": "Hoiab piiridel silma peal",
+            "text": "Käive käibemaksukohustuslaseks registreerimise suunas ja tähtaegadega maksukalender."
+          }
+        ]
+      },
+      "coworking": {
+        "benefits": [
+          {
+            "title": "Sisesta ettevõtte kood, ülejäänu täitub ise",
+            "text": "Kliendi andmed Tšehhi ja Slovakkia äriregistritest."
+          },
+          {
+            "title": "Arved QR-maksega",
+            "text": "Kliendid maksavad oma pangarakendusest ilma kontonumbrit ümber trükkimata."
+          },
+          {
+            "title": "Sinu raamatupidaja saab, mida vajab",
+            "text": "ISDOC ning ekspordid Pohoda ja Money S3 jaoks."
+          }
+        ],
+        "eyebrow": "Kaastöötamiskeskuse liikmetele",
+        "headline": "Sinu arve on valmis enne, kui kohv jahtub.",
+        "lead": "Arveldus vabakutselistele ja väikeettevõtetele. Sülearvutis või telefonis."
+      },
+      "communities": {
+        "benefits": [
+          {
+            "title": "Arved QR-maksega",
+            "text": "Kliendid maksavad oma pangarakendusest ilma kontonumbrit ümber trükkimata."
+          },
+          {
+            "title": "Sinu raamatupidaja saab, mida vajab",
+            "text": "ISDOC ning ekspordid Pohoda ja Money S3 jaoks."
+          },
+          {
+            "title": "Meeldetuletused lähevad ise teele",
+            "text": "Kui arve on tähtaja ületanud, tuletame kliendile e-postiga meelde."
+          }
+        ],
+        "eyebrow": "Väikeettevõtete kogukondadele",
+        "headline": "Vähem paberitööd, rohkem aega töö jaoks.",
+        "lead": "Arveldus FIE-dele ja väikeettevõtetele. Telefonis või arvutis."
+      },
+      "local": {
+        "eyebrow": "Meistritele ja FIE-dele",
+        "headline": "Esita arve telefonist, otse töö juures.",
+        "lead": "Sisesta kliendi ettevõtte kood, kaubad ja hind. Billanta arvutab käibemaksu, lisab QR-makse ja saadab arve e-postiga.",
+        "benefits": [
+          {
+            "title": "Juhuslike arvete jaoks tasuta",
+            "text": "10 dokumenti kuus hinna sees, kaarti pole vaja."
+          },
+          {
+            "title": "QR-kood sinu kliendile",
+            "text": "Nad maksavad kohapeal telefonist, ilma kontonumbreid ümber trükkimata."
+          },
+          {
+            "title": "Midagi pole vaja installida",
+            "text": "Töötab telefonis ja arvutis, andmed varundatud."
+          }
+        ]
+      },
+      "expats": {
+        "benefits": [
+          {
+            "title": "Kakskeelsed arved",
+            "text": "Sildid tšehhi ja inglise keeles, nt Datum vystavení / Issue date."
+          },
+          {
+            "title": "Eurod, dollarid ja muu",
+            "text": "ČNB kurss tarnekuupäeva seisuga täitub ja käibemaks arvestatakse ümber CZK-sse."
+          },
+          {
+            "title": "Klient ettevõtte koodi järgi",
+            "text": "Sisesta IČO ja andmed täituvad registrist."
+          }
+        ],
+        "eyebrow": "Välismaalastele Tšehhis ja Slovakkias",
+        "headline": "Tšehhi arved, inglise keeles.",
+        "lead": "Kogu rakendus töötab inglise keeles. Arved järgivad Tšehhi ja Slovakkia reegleid."
+      }
+    },
+    "scanOrType": "Skanni või sisesta kood aadressil"
+  },
+  "promo": {
+    "signupNote": "Sooduskood {code} rakendatakse kohe, kui oled oma ettevõtte seadistanud.",
+    "appliedToast": "Sooduskood {code} rakendatud: {benefit}.",
+    "notAppliedToast": "Sooduskoodi ei õnnestunud rakendada. {reason}",
+    "benefit": {
+      "trial_days": "{count, plural, one {# päev} other {# päeva}} paketi {plan} proovimiseks",
+      "free_months": "{count, plural, one {# kuu} other {# kuud}} paketti {plan} tasuta"
+    },
+    "card": {
+      "title": "Mul on sooduskood",
+      "hint": "Kood üritusest, sisuloojalt või koolist. Iga ettevõte saab lunastada ühe.",
+      "label": "Sooduskood",
+      "placeholder": "nt STARTUP-WEEK",
+      "submit": "Rakenda",
+      "applied": "Kood {code} rakendatud ({date})"
+    },
+    "errors": {
+      "generic": "Midagi läks valesti. Proovi uuesti.",
+      "promo_invalid": "See kood ei kehti. Kontrolli, kas see on õigesti sisestatud.",
+      "promo_expired": "Selle koodi kehtivus on lõppenud.",
+      "promo_used_up": "See kood on jõudnud lunastamise piirini.",
+      "promo_already_applied": "Sinu ettevõte on juba sooduskoodi lunastanud. Koode ei saa kombineerida.",
+      "promo_subscription_active": "Ettevõte maksab kaarditellimusega, nii et tasuta kuid ei saa lisada. Kirjuta meile ja lahendame selle.",
+      "promo_plan_conflict": "Ettevõttel on makstud teine pakett. Koodi saab lunastada, kui see periood lõpeb.",
+      "promo_rate_limited": "Liiga palju katseid. Proovi tunni aja pärast uuesti.",
+      "forbidden": "Sooduskoodi saab lunastada ainult ettevõtte omanik või administraator."
+    }
+  },
+  "join": {
+    "metaTitle": "Liitu koodiga",
+    "from": "Kutse saatjalt {owner}",
+    "fromBillanta": "Kutse Billantasse",
+    "title": "Esita arveid Billantaga",
+    "benefit": "Selle koodiga saad {benefit}.",
+    "preset": "Seadistame rakenduse sinu äritüübi jaoks: {preset}.",
+    "email": "Jätka e-postiga",
+    "or": "või",
+    "try": "Lihtsalt proovi",
+    "trying": "Demo ettevalmistamine…",
+    "tryHint": "Näidisettevõte, registreerumiseta. Kood jääb sinuga, kui lood konto.",
+    "remembered": "Jätame koodi {code} meelde 30 päevaks.",
+    "haveAccount": "Kas sul on juba konto? Logi sisse.",
+    "signedIn": "Oled sisse logitud. Kood kehtib avatud ettevõttele, kui saad selle tellimust hallata.",
+    "toDashboard": "Jätka rakendusse",
+    "invalid": "See kood ei kehti või on aegunud. Kontrolli, kas see on õigesti sisestatud.",
+    "form": {
+      "title": "Sisesta oma kood",
+      "hint": "Kood või salasõna plakatilt, slaidilt või kutselt. Suur- või väiketähtedel pole vahet.",
+      "placeholder": "nt KOHVIK-TARTU",
+      "submit": "Jätka"
+    }
+  },
+  "newsletter": {
+    "signup": {
+      "title": "Uudised maksu- ja arveldusmuudatuste kohta",
+      "body": "Aeg-ajalt lühike e-kiri, kui muutuvad määrad, piirid, tähtajad või Slovakkia e-arveldus. Ilma rämpspostita.",
+      "email": "E-post",
+      "emailPlaceholder": "sina@example.com",
+      "country": "Riik",
+      "countries": {
+        "CZ": "Tšehhi",
+        "SK": "Slovakkia"
+      },
+      "topicsLabel": "Mis sind huvitab",
+      "topics": {
+        "tax_rates": "Maksu- ja käibemaksumäärad",
+        "limits": "Piirid (käibemaks, pauškalmaks, sularaha)",
+        "deadlines": "Maksutähtajad",
+        "sk_einvoicing": "Slovakkia e-arveldus 2027"
+      },
+      "consent": "Nõustun saama sellele aadressile Billanta e-kirju maksude, piiride, tähtaegade ja e-arvelduse muudatuste kohta. Võin selle nõusoleku igal ajal tagasi võtta iga e-kirja lingiga.",
+      "privacy": "Töötlemist kirjeldatakse <link>privaatsuspoliitikas</link>. Tellimus algab alles pärast seda, kui kinnitad selle e-kirjast.",
+      "submit": "Telli",
+      "sentTitle": "Vaata oma e-posti",
+      "sentBody": "Saatsime sulle lingi tellimuse kinnitamiseks. Enne kinnitamist ei saadeta midagi.",
+      "errors": {
+        "invalid_email": "Sisesta kehtiv e-posti aadress.",
+        "no_topics": "Vali vähemalt üks teema.",
+        "consent_required": "Tellimiseks on vaja nõusolekut.",
+        "rate_limited": "Liiga palju katseid. Proovi hiljem uuesti.",
+        "failed": "Tellimine ebaõnnestus. Proovi uuesti."
+      }
+    },
+    "settings": {
+      "country": "Riik",
+      "errors": {
+        "consent_required": "Tellimiseks on vaja nõusolekut.",
+        "user_not_found": "Kontot ei leitud.",
+        "failed": "Salvestamine ebaõnnestus."
+      },
+      "title": "Billanta uudised",
+      "hint": "Lühike e-kiri, kui muutuvad määrad, piirid, maksutähtajad või Slovakkia e-arveldus. See on äriline teadaanne, seega saadetakse ainult sinu nõusolekul.",
+      "toggle": "Saada mulle uudiseid muudatuste kohta",
+      "consent": "Nõustun saama oma konto e-posti aadressile (sisse lülitatud seadetes) Billanta e-kirju maksude, piiride, tähtaegade ja e-arvelduse muudatuste kohta. Võin selle nõusoleku igal ajal tagasi võtta.",
+      "pending": "Saatsime sulle kinnitus-e-kirja. Tellimus algab, kui klõpsad selles olevale lingile.",
+      "topics": "Teemad",
+      "saved": "Salvestatud"
+    },
+    "confirm": {
+      "errors": {
+        "rate_limited": "Liiga palju katseid. Proovi hiljem uuesti.",
+        "invalid_confirm_link": "Link on vigane või seda on juba kasutatud tellimusest loobumiseks. Telli uuesti.",
+        "confirm_link_expired": "Link on aegunud. Telli uuesti ja saadame uue.",
+        "unavailable": "Kinnitamine ebaõnnestus. Proovi hetke pärast uuesti."
+      },
+      "metaTitle": "Kinnita oma tellimus",
+      "title": "Kinnita oma tellimus",
+      "intro": "Kinnita, et {email} peaks saama Billanta uudiseid teemadel:",
+      "button": "Kinnita tellimus",
+      "doneTitle": "Tellimus kinnitatud",
+      "doneBody": "Aitäh! Kirjutame, kui midagi muutub. Tellimusest saad loobuda ühe klõpsuga igas e-kirjas.",
+      "backHome": "Tagasi Billantasse"
+    }
+  },
+  "adminNewsletter": {
+    "country": "Riik",
+    "saved": "Salvestatud",
+    "title": "Uudiskiri",
+    "description": "Uudised kinnitatud nõusolekuga tellijatele. Number saadetakse osade kaupa e-posti järjekorra kaudu, alati tellimusest loobumise lingiga.",
+    "loadError": "Uudiskirja ei õnnestunud laadida.",
+    "stats": "Tellijad",
+    "statuses": {
+      "pending": "Ootab kinnitust",
+      "confirmed": "Kinnitatud",
+      "unsubscribed": "Loobunud"
+    },
+    "topicCounts": "Teemade kaupa (kinnitatud)",
+    "newIssue": "Uus number",
+    "draftFromBlog": "Mustand blogist ja tähtaegadest",
+    "locale": "Keel",
+    "allCountries": "Tšehhi ja Slovakkia",
+    "topics": "Teemad (kes selle saab)",
+    "subject": "Teema",
+    "body": "Sisu (markdown: ## pealkiri, - täpid, **paks**, [link](https://…))",
+    "save": "Salvesta mustand",
+    "delete": "Kustuta",
+    "deleteConfirm": "Kas kustutada see mustand?",
+    "preview": "Eelvaade",
+    "send": "Saada",
+    "sendConfirm": "Kas saata see number {count} tellijale? Seda ei saa tagasi võtta.",
+    "audience": "Saajad: {count}",
+    "queued": "Järjekorras: {count}",
+    "issues": "Numbrid",
+    "noIssues": "Numbreid veel pole.",
+    "issueStatuses": {
+      "draft": "Mustand",
+      "sending": "Saatmisel",
+      "sent": "Saadetud"
+    },
+    "edit": "Muuda",
+    "close": "Sulge",
+    "sendStarted": "Saatmine alustatud",
+    "errors": {
+      "issue_not_editable": "Saadetud numbrit ei saa muuta.",
+      "issue_already_sent": "Number on juba saadetud.",
+      "issue_not_found": "Numbrit ei leitud.",
+      "unsubscribe_unavailable": "Tellimusest loobumise linkide allkirjastamise võti puudub.",
+      "failed": "Toiming ebaõnnestus."
+    }
+  },
+  "embeds": {
+    "builder": {
+      "lang": "Keel",
+      "preview": "Eelvaade",
+      "tabs": {
+        "qr": "QR-makse",
+        "vat": "Käibemaksu kalkulaator",
+        "pay": "Maksenupp"
+      },
+      "vs": "Viitenumber",
+      "langs": {
+        "cs": "Tšehhi",
+        "sk": "Slovaki",
+        "en": "Inglise"
+      },
+      "theme": "Stiil",
+      "light": "Hele",
+      "dark": "Tume",
+      "format": "Vorming",
+      "image": "Pilt",
+      "html": "Lihtne HTML",
+      "account": "Kontonumber või IBAN",
+      "name": "Saaja",
+      "nameHint": "Slovakkia pangad (PAY by square) nõuavad seda.",
+      "amount": "Summa (valikuline)",
+      "currency": "Valuuta",
+      "message": "Selgitus saajale",
+      "invoice": "Avalik arve link",
+      "invoiceHint": "Kopeeri see arve üksikasjadest (Jaga linki).",
+      "invalidAccount": "Kontonumber või IBAN ei ole kehtiv.",
+      "needAccount": "Eelvaate ja koodi nägemiseks täida kontonumber.",
+      "invalidInvoice": "See ei ole avalik arve link.",
+      "needInvoice": "Nupu ja koodi nägemiseks kleebi avalik arve link.",
+      "code": "Kood sinu veebisaidile",
+      "copy": "Kopeeri kood",
+      "copied": "Kopeeritud",
+      "copyFailed": "Koodi ei õnnestunud kopeerida.",
+      "keepLink": "Palun jäta vidina alla olev link alles – just see hoiab vidina tasuta."
+    },
+    "qr": {
+      "title": "QR-makse",
+      "alt": "Makse QR-kood",
+      "scan": "Skanni see oma pangarakenduses.",
+      "account": "Konto",
+      "vs": "Viitenumber",
+      "message": "Selgitus",
+      "invalid": "Selle lingi kontonumber ei ole kehtiv."
+    },
+    "vat": {
+      "frameTitle": "Käibemaksu kalkulaator"
+    },
+    "sections": {
+      "settings": {
+        "title": "Märgid ja vidinad sinu veebisaidile",
+        "description": "Pane oma saidile märk, QR-makse või kalkulaator. Lingid sisaldavad sinu koodi, nii et nende kaudu registreerumised loetakse sinu arvele."
+      },
+      "partners": {
+        "title": "Märk sinu veebisaidile",
+        "description": "Näita külastajatele, et teed meiega koostööd. Lihtsalt kopeeri kood oma saidile."
+      },
+      "accountants": {
+        "title": "Billanta partneri märk",
+        "description": "Näita klientidele, et tunned rakendust. Pane kood oma veebisaidi jalusesse või teenuste lehele."
+      },
+      "calculator": {
+        "title": "Pane kalkulaator oma veebisaidile",
+        "description": "Kirjutad maksudest või ettevõtlusest? Põimi käibemaksu kalkulaator artiklisse ühe koodijupiga, tasuta, ilma reklaamide ja jälgimiseta."
+      }
+    }
+  },
+  "switchBanner": {
+    "title": "Tuled teisest rakendusest? Impordi oma andmed minutitega",
+    "text": "Too üle kontaktid, väljastatud arved ja oma numeratsioon Fakturoidi, iDokladi, SuperFaktura või muu ekspordi põhjal.",
+    "cta": "Impordi andmed",
+    "dismiss": "Peida"
+  },
+  "switchPage": {
+    "seoTitle": "Vaheta teiselt arveldusrakenduselt Billantale",
+    "navTitle": "Vaheta Billantale",
+    "title": "Vaheta Billantale ja võta oma andmed kaasa",
+    "lead": "Too üle kontaktid, väljastatud arved ja oma numeratsioon praeguse rakenduse ekspordist. Enne salvestamist näed eelvaadet.",
+    "pickTitle": "Kust sa tuled?",
+    "cardCta": "Vahetamise juhend",
+    "otherTitle": "Muu rakendus või Excel",
+    "otherText": "Import loeb ka sinu enda tabelit. Iga veeru, mida see ära ei tunne, seod eelvaates.",
+    "howTitle": "Kuidas vahetamine käib",
+    "how": [
+      "Laadi vanast rakendusest alla arvete ja kontaktide eksport CSV või Exceli failina.",
+      "Laadi fail Billantasse üles. Tunneme ära, millisest rakendusest see pärineb, ja seome veerud.",
+      "Kontrolli eelvaates arveid, kliente ja numeratsiooni. Enne kinnitamist ei salvestata midagi."
+    ],
+    "exportTitle": "Kuidas oma andmed kätte saada",
+    "transfersTitle": "Mis üle tuleb",
+    "transfers": [
+      "Kliendid ettevõtte koodi, maksukoodi ja aadressiga. Need, kes sul Billantas juba on, seotakse, mitte ei dubleerita.",
+      "Väljastatud arved kuupäevade, summade, valuuta ja makse olekuga. Midagi ei saadeta uuesti ja meeldetuletusi ei lähe.",
+      "Sinu numeratsioon: järgmine arve jätkab viimasest imporditust ja soovi korral võtame üle ka numbri vormingu.",
+      "Arveread, kui eksport neid sisaldab; muidu üks rida kogusummaga."
+    ],
+    "note": "Kirjeldame samme üldiselt; nuppude nimed võivad rakenduse versiooniti erineda.",
+    "ctaTitle": "Loo tasuta konto ja laadi oma eksport üles",
+    "ctaLead": "Pärast registreerumist viime sind otse importi. Sinu vanas rakenduses ei muutu midagi.",
+    "ctaButton": "Loo konto ja impordi",
+    "haveAccount": "Kas sul on juba konto? Ava import",
+    "compareLink": "Billanta ja {brand} võrdluses",
+    "othersTitle": "Vahetamine teistelt rakendustelt",
+    "faqTitle": "Korduma kippuvad küsimused",
+    "faq": [
+      {
+        "q": "Kas kaotan oma vanas rakenduses midagi?",
+        "a": "Ei. Import ainult loeb faili, mille alla laadid. Vanas rakenduses ei muutu midagi ja saad seda edasi kasutada, kuni oled kindel."
+      },
+      {
+        "q": "Mis siis, kui import mõnda veergu ära ei tunne?",
+        "a": "Eelvaates valid, mida iga veerg sisaldab, ja kontrollid faili uuesti. Ilma sinu kinnituseta ei salvestata midagi."
+      },
+      {
+        "q": "Kas arvete numeratsioon jätkub?",
+        "a": "Jah. Järgmine arve saab kõrgeimale imporditud numbrile järgneva numbri. Kui vana rakendus kasutas teist numbri vormingut, pakub eelvaade selle ülevõtmist."
+      },
+      {
+        "q": "Kas pean Exceli faili CSV-ks teisendama?",
+        "a": "Ei, laadi .xlsx fail otse üles. Ainult vana .xls vorming tuleb Excelis uuesti .xlsx-ina salvestada."
+      }
+    ],
+    "brands": {
+      "fakturoid": {
+        "title": "Vahetamine Fakturoidilt Billantale",
+        "lead": "Fakturoidist lahkumiseks on kaks võimalust: otsene API-ühendus või CSV-eksport. Mõlemad lõpevad eelvaatega, kus kõik üle kontrollid.",
+        "steps": [
+          "Fakturoidi kasutajakonto seaded annavad sulle API v3 juurdepääsu (Client ID ja Client secret).",
+          "Sisesta need Billanta impordis ja laadime arved, ettemaksuarved, kreeditarved ja aadressiraamatu korraga.",
+          "Ilma API-ta ekspordi arvete ja kontaktide loendid CSV-sse; laadi kõigepealt üles kontaktid."
+        ],
+        "extra": "API-ühendusega toome üle ka ettemaksuarved, kreeditarved, maksed ja algsed PDF-id.",
+        "seoTitle": "Vahetamine Fakturoidilt Billantale – ekspordi ja impordi juhend"
+      },
+      "idoklad": {
+        "title": "Vahetamine iDokladilt Billantale",
+        "lead": "iDokladist ekspordi väljastatud arvete loend ja oma kontaktid. Exceli faili laadid üles otse, teisendamist pole vaja.",
+        "steps": [
+          "Väljastatud arvete loendis vali dokumendid, mida üle viia.",
+          "Kasuta eksporti Excelisse või CSV-sse.",
+          "Ekspordi samamoodi kontaktid ja laadi need kõigepealt Billantasse."
+        ],
+        "extra": "Arvutame käibemaksumäära summadest ka siis, kui ekspordis pole selle jaoks eraldi veergu.",
+        "seoTitle": "Vahetamine iDokladilt Billantale – ekspordi ja impordi juhend"
+      },
+      "kros": {
+        "steps": [
+          "Väljastatud arvete loendis vali dokumendid, mida üle viia.",
+          "Ekspordi loend Excelisse või CSV-sse.",
+          "Ekspordi samamoodi partnerid ja laadi need kõigepealt Billantasse."
+        ],
+        "title": "Vahetamine KROS Fakturáciast Billantale",
+        "lead": "KROS Fakturáciast ekspordi väljastatud arved ja partnerid Excelisse. Import loeb Slovakkia veerunimesid ja eurodes arveid.",
+        "extra": "Slovakkia KMKR number (IČ DPH) jääb eraldi maksukoodist (DIČ) ja käibemaksumäära arvutame summadest.",
+        "seoTitle": "Vahetamine KROS Fakturáciast Billantale – ekspordi ja impordi juhend"
+      },
+      "superfaktura": {
+        "title": "Vahetamine SuperFakturalt Billantale",
+        "lead": "SuperFakturast laadi alla arvete ülevaade ja klientide kataloog. Import loeb nii Tšehhi kui ka Slovakkia eksporte, sealhulgas arveid eurodes.",
+        "steps": [
+          "Arvete ülevaates filtreeri periood, mida soovid üle viia.",
+          "Laadi loend alla Exceli või CSV-na.",
+          "Ekspordi samamoodi kliendid ja laadi need kõigepealt Billantasse."
+        ],
+        "extra": "Slovakkia KMKR number (IČ DPH) jääb kliendi juurde, eraldi maksukoodist (DIČ).",
+        "seoTitle": "Vahetamine SuperFakturalt Billantale – ekspordi ja impordi juhend"
+      },
+      "vyfakturuj": {
+        "title": "Vahetamine Vyfakturujilt Billantale",
+        "lead": "Vyfakturujist tood üle väljastatud arved koos arveridadega. Piisab dokumentide ja kontaktide ekspordist.",
+        "steps": [
+          "Dokumentide loendis filtreeri väljastatud arved perioodi kohta, mida soovid üle viia.",
+          "Laadi need alla CSV või Exceli failina, soovitatavalt koos arveridadega.",
+          "Ekspordi kontaktid eraldi ja laadi need kõigepealt Billantasse."
+        ],
+        "extra": "Arveridadega eksport tuleb üle rida-realt, koguse, hinna ja käibemaksumääraga.",
+        "seoTitle": "Vahetamine Vyfakturujilt Billantale – ekspordi ja impordi juhend"
+      },
+      "billdu": {
+        "title": "Vahetamine Billdult Billantale",
+        "lead": "Billdust laadi veebirakenduses alla dokumentide eksport. Import saab aru ka ingliskeelsetest veerunimedest.",
+        "steps": [
+          "Ava Billdu veebirakenduses arvete loend ja leia dokumentide eksport.",
+          "Vali CSV või Excel ja periood, mida soovid üle viia.",
+          "Ekspordi kliendid eraldi ja laadi need kõigepealt Billantasse."
+        ],
+        "extra": "Makse olek ja kuupäevad vormingus YYYY-MM-DD teisendatakse sinu eest.",
+        "seoTitle": "Vahetamine Billdult Billantale – ekspordi ja impordi juhend"
+      },
+      "bitfaktura": {
+        "title": "Vahetamine BitFakturalt Billantale",
+        "lead": "BitFakturast saad lahkuda API-koodi või arvete CSV-ekspordiga. Numeratsioon nagu 1/09/2025 jätkub.",
+        "steps": [
+          "BitFaktura konto seadete integratsioonides on näha API autoriseerimiskood.",
+          "Sisesta see Billanta impordis koos oma konto nimega ja laadime arved ja kogu aadressiraamatu.",
+          "Ilma koodita ekspordi arved CSV-sse ja laadi fail impordis üles."
+        ],
+        "extra": "API-koodiga laadime ka kontaktid, kellele sa pole veel arvet esitanud, vahetuskursid ja makseviisid.",
+        "seoTitle": "Vahetamine BitFakturalt Billantale – ekspordi ja impordi juhend"
+      }
+    }
+  },
+  "glossaryPages": {
+    "breadcrumb": "Sõnastik",
+    "indexTitle": "Sõnastik: arveldus ja käibemaks Tšehhis ja Slovakkias",
+    "indexLead": "Lühikesed selgitused mõistetele, millega puutud kokku arveldamisel ja käibemaksuga Tšehhis ja Slovakkias. Igal mõistel on definitsioon, näide ja link seadusele.",
+    "indexDescription": "Mida tähendavad Tšehhis ja Slovakkias DUZP, pöördmaksustamine, kontrollaruanne või ettemaksuarve. Lühidalt, näite ja seaduse lingiga.",
+    "groupBoth": "Mõlemad riigid",
+    "groupCz": "Tšehhi mõisted",
+    "groupSk": "Slovakkia mõisted",
+    "metaTitle": "{term} – tähendus",
+    "definition": "Definitsioon",
+    "explanation": "Selgitus",
+    "example": "Näide",
+    "law": "Seadus",
+    "related": "Seotud mõisted",
+    "allTerms": "Kõik mõisted",
+    "disclaimer": "Lühike selgitus, mitte maksunõuanne. Kehtib lingitud seaduse sõnastus.",
+    "lawRef": "§ {p}",
+    "lawRefOdst": "§ {p} lg {o}",
+    "laws": {
+      "ZDPH": "Tšehhi käibemaksuseadus (seadus nr 235/2004 Sb.)",
+      "OZ": "Tšehhi tsiviilseadustik (seadus nr 89/2012 Sb.)",
+      "ZDP": "Tšehhi tulumaksuseadus (seadus nr 586/1992 Sb.)",
+      "DR": "Tšehhi maksukorralduse seadustik (seadus nr 280/2009 Sb.)",
+      "ZoDPH": "Slovakkia käibemaksuseadus (seadus nr 222/2004 Z. z.)",
+      "ZoDP": "Slovakkia tulumaksuseadus (seadus nr 595/2003 Z. z.)",
+      "ObZ": "Slovakkia äriseadustik (seadus nr 513/1991 Zb.)"
+    },
+    "otherTitle": "See mõiste kuulub teisele riigile",
+    "otherText": "Leht „{term}“ selgitab ühe riigi reegleid.",
+    "otherOriginal": "Loe originaali",
+    "readOriginal": "Loe originaali",
+    "otherEnglish": "Loe inglise keeles",
+    "otherCounterpart": "Vastav mõiste on {term}",
+    "marketCz": "Tšehhi",
+    "marketSk": "Slovakkia",
+    "onlyCz": "Tšehhi õiguse mõiste. Selle lehe põhiversioon on tšehhi keeles.",
+    "onlySk": "Slovakkia õiguse mõiste. Selle lehe põhiversioon on slovaki keeles.",
+    "tools": {
+      "heading": "Tööriistad ja juhendid",
+      "createInvoice": "Loo arve registreerumiseta"
+    }
+  },
+  "businessDirectory": {
+    "title": "Ettevõtete kataloog",
+    "seoTitle": "FIE-de ja ettevõtete kataloog tegevusala ja linna järgi",
+    "metaDescription": "FIE-d ja ettevõtted, kes esitavad arveid {site} kaudu. Sirvi tegevusala ja linna järgi ning võta nendega ühendust otse nende avalikult profiililt.",
+    "lead": "FIE-d ja ettevõtted, kes esitavad arveid {site} kaudu ja otsustasid kataloogis olla. Sirvi tegevusala või linna järgi.",
+    "byTrade": "Tegevusala järgi",
+    "byTown": "Linna järgi",
+    "latest": "Kataloogis",
+    "emptyAll": "Kataloog alles alustab. Ole esimeste seas, kes sinna lisatakse.",
+    "emptyTrade": "Selles tegevusalas pole veel kedagi. Esitad arveid Billantaga? Lülita oma kataloogikirje sisse.",
+    "emptyTown": "Kohast {name} pole veel kedagi kataloogis.",
+    "count": "{n, plural, one {# ettevõte} other {# ettevõtet}}",
+    "tradeSeoTitle": "{trade} – ettevõtete kataloog",
+    "tradeTowns": "{trade} linnade kaupa",
+    "otherTrades": "Muud tegevusalad",
+    "townSeoTitle": "{name}: FIE-d ja ettevõtted",
+    "townMetaDescription": "FIE-d ja ettevõtted kohast {name}, kes esitavad arveid {site} kaudu. Nende teenused ja kontaktid ühes kohas.",
+    "townTitle": "{name}: FIE-d ja ettevõtted, kes esitavad arveid Billantaga",
+    "townIntro": "Ettevõtted ja FIE-d kohast {name} ({district}, {region}), kes esitavad arveid {site} kaudu ja on kataloogis. Iga profiili avaldas ettevõte ise.",
+    "townTrades": "Tegevusalad selles linnas",
+    "townInvoicing": "Arveldus kohas {name}: kohalik teave",
+    "townSection": "FIE-d ja ettevõtted kohast {name}, kes esitavad arveid {site} kaudu",
+    "townSectionAll": "{n, plural, one {Vaata # ettevõtet kataloogis} other {Vaata kõiki # ettevõtet kataloogis}}",
+    "howTitle": "Kuidas kataloogi pääseda",
+    "howBody": "Kataloog näitab ainult ettevõtteid, kes avaldasid Billantas profiili ja lülitasid kataloogikirje ise sisse. Kedagi ei lisata ilma nõusolekuta ja kirje saab igal ajal välja lülitada.",
+    "joinTitle": "Tahad ka siia?",
+    "joinBody": "Registreeru Billantas tasuta, avalda oma ettevõtte profiil ja lülita kataloogikirje sisse jaotises Seaded → Avalik profiil.",
+    "joinCta": "Loo tasuta konto",
+    "profileListed": "Ettevõtete kataloogis:",
+    "trades": {
+      "tradesman": "Meistrid",
+      "construction": "Ehitus",
+      "it": "IT ja tarkvara",
+      "design": "Disain ja graafika",
+      "marketing": "Turundus ja reklaam",
+      "photo": "Foto ja video",
+      "consulting": "Nõustamine",
+      "education": "Haridus ja kursused",
+      "beauty": "Ilu ja juuksurid",
+      "health": "Tervis ja teraapia",
+      "transport": "Transport ja kolimine",
+      "gastro": "Toitlustus",
+      "eshop": "E-poed ja jaemüük",
+      "cleaning": "Koristus ja hooldus",
+      "other": "Muud teenused"
+    },
+    "tradeIntro": {
+      "tradesman": "Elektrikud, torulukksepad, puusepad ja teised meistrid, kes esitavad arveid Billantaga. Vaata nende avalikku profiili ja võta nendega otse ühendust.",
+      "construction": "Ehitusettevõtted ja töövõtjad – müüritööst võtmed-kätte renoveerimiseni. Iga profiil näitab teenuseid ja kontakti, mille ettevõte avaldada otsustas.",
+      "it": "Vabakutselised arendajad, võrguadministraatorid ja IT-konsultandid ning väiksemad IT-ettevõtted. Leia tarnija lähedalt või ükskõik kust riigis.",
+      "design": "Graafilised disainerid, veebidisainerid ja illustraatorid, kes esitavad arveid Billantaga. Nende profiilil on teenused ja link portfooliole.",
+      "marketing": "Turundajad, tekstikirjutajad ja agentuurid väikestele ja suurematele ettevõtetele. Kampaaniad, sotsiaalmeedia, tekstid ja PPC.",
+      "photo": "Fotograafid ja videograafid pulmadeks, ettevõtetele, toodetele ja üritustele. Kirjuta neile otse profiililt.",
+      "consulting": "Nõustajad äri, rahanduse, õiguse ja personali alal. Väikesed firmad ja iseseisvad konsultandid.",
+      "education": "Juhendajad, kursused ja eraõpetajad – keeled, järeleaitamine, sport ja ettevõtete koolitused.",
+      "beauty": "Kosmeetikud, juuksurid, küünetehnikud ja muud iluteenused sinu lähedal.",
+      "health": "Füsioterapeudid, massöörid, terapeudid ja muud tervise ja heaolu teenuse pakkujad.",
+      "transport": "Vedajad, kullerid ja kolimisteenused. Väikestest töödest korrapärase veoni.",
+      "gastro": "Restoranid, kohvikud, toitlustajad ja kondiitrid, kes esitavad arveid Billantaga.",
+      "eshop": "Väikesed e-poed ja kauplused – käsitööst eritoodeteni.",
+      "cleaning": "Koristusfirmad, kodu ja aia hooldus, akende pesu ja muud teenused maja ümber.",
+      "other": "Muud FIE-d ja ettevõtted, kes ei sobi teistesse tegevusaladesse."
+    }
+  },
+  "schoolLessons": {
+    "hubName": "Koolidele",
+    "indexName": "Tunnid",
+    "indexTitle": "Kasutusvalmis arveldustunnid koolidele",
+    "indexMetaTitle": "Arveldustunnid koolidele ja kõrgkoolidele – valmis tunnid töölehtedega",
+    "indexLead": "45-minutilised tunnid Tšehhi arvelduse ja käibemaksu kohta kolmel tasemel: põhikooli finantskirjaoskusest kuni käibemaksudeklaratsioonide ja raamatupidajaga töötamiseni kõrgkoolis. Eesmärgid, märkused õpetajale, ülesanne registreerumiseta demos ja vastustega tööleht. Tasuta, printimiseks või projektorile.",
+    "indexMeta": "Kasutusvalmis 45-minutilised tunnid Tšehhi arvelduse ja käibemaksu kohta põhikoolile, keskkoolile, kõrgkoolidele ja kursustele: mis on arve, arve andmed, maksustatava tehingu kuupäev, käibemaksumäärad, kreeditarved, ettemaksed, meeldetuletused, käibemaksudeklaratsioonid, kontrollaruanne ja panga sidumine. Töölehed vastustega.",
+    "howTitle": "Kuidas tunnid toimivad",
+    "how": [
+      "Igal tunnil on eesmärgid, tunnikava, põhimõistete selgitus koos linkidega täpsetele sätetele ja märkused õpetajale.",
+      "Õpilased läbivad Billanta demos samm-sammult ülesande. Demo ei vaja registreerumist ega e-posti ning iga õpilane saab oma näidisandmetega ettevõtte.",
+      "Prindi tööleht õpilase versioonis (ilma vastusteta). Vastused ja vastustega print ilmuvad, kui logid sisse õpetaja kontoga."
+    ],
+    "rvpNote": "Põhikooli tunnid sobivad finantskirjaoskuse alla ja keskkooli tunnid Tšehhi ärikoolide raamõppekavade (RVP) majanduse ja raamatupidamise sisu alla. Kuidas need klasside ja ainetega seotakse, otsustab kool.",
+    "lawBasis": "Tunnid järgivad Tšehhi õigust. Lingid õigusaktidele viivad tšehhikeelsetele tekstidele.",
+    "minutes": "{n} min",
+    "lessonNumber": "Tund {n}",
+    "openLesson": "Ava tund",
+    "allLessons": "Kõik tunnid",
+    "goals": "Tunni eesmärgid",
+    "timeline": "Tunnikava",
+    "teacherNotes": "Märkused õpetajale",
+    "concepts": "Põhimõisted",
+    "task": "Ülesanne demos",
+    "check": "Valmis, kui",
+    "worksheet": "Tööleht",
+    "worksheetName": "Nimi ja klass:",
+    "answer": "Vastus õpetajale",
+    "law": "Õigusaktid",
+    "lawNote": "Lingid viivad kehtivatele Tšehhi terviktekstidele lehel zakonyprolidi.cz.",
+    "tools": "Seotud juhendid ja kalkulaatorid",
+    "demoCta": "Ava demo",
+    "demoPick": "Vali demos ettevõte „{kind}“. Registreerumist pole vaja.",
+    "teacherOnly": "Ainult õpetajale – õpilase väljatrükis peidetud.",
+    "printStudent": "Prindi õpilastele",
+    "printTeacher": "Prindi koos vastustega",
+    "checked": "Viimati kontrollisime õigusviiteid {date}. Seadused muutuvad, seega kontrolli enne tundi kehtivat sõnastust. Tunnid on õppetööks ega ole maksunõuanne.",
+    "skAlternative": "Slovakkia FIE maksukalkulaator",
+    "levelNav": "Tase",
+    "tracks": {
+      "basic": {
+        "name": "Põhikool",
+        "audience": "Finantskirjaoskus, vanus 13 kuni 15",
+        "lead": "Mis on arve, kuidas seda väljastada, millal see on makstud ja kuidas saata viisakas meeldetuletus. Õpilastele ilma maksuõiguseta.",
+        "short": "Põhik."
+      },
+      "standard": {
+        "name": "Keskkool",
+        "audience": "Ärikoolid ja majanduskursused",
+        "lead": "Arve andmed, käibemaks, ettemaksed, kreeditarved ja meeldetuletused seaduse järgi.",
+        "short": "Keskk."
+      },
+      "advanced": {
+        "name": "Kõrgkool, ülikool ja kursused",
+        "audience": "Kõrgkoolid, ülikoolid ja ümberõppekursused",
+        "lead": "Käibemaksudeklaratsioon ja kontrollaruanne, välismaised kliendid, panga sidumine ja raamatupidajaga töötamine.",
+        "short": "Ülikool"
+      }
+    },
+    "answersLocked": "Õpetajad näevad vastuseid pärast sisselogimist.",
+    "answersLogin": "Logi sisse",
+    "answersSignup": "Loo õpetaja konto",
+    "country": {
+      "title": "Sama harjutus teise riigi jaoks",
+      "lead": "Tund järgib Tšehhi ja Slovakkia õigust. Vali teine riik ja klass saab sama tüüpi küsimused selle riigi reeglite ja numbritega.",
+      "pick": "Riik",
+      "source": "Koostatud samadest riigiandmetest kui meie kalkulaatorid. Enne kui hindad mõne arvu põhjal, kontrolli ametlikku allikat.",
+      "q": {
+        "no_tax": "Kas riigis {country} on üleriigiline käibemaks või sarnane maks?",
+        "standard_rate": "Milline on {tax} standardmäär riigis {country}?",
+        "reduced_rates": "Millised {tax} vähendatud määrad on riigis {country}?",
+        "tax_from_net": "Hind ilma maksuta {tax} on {net}. Kui palju on {tax} määraga {rate} % ja mis on kogusumma?",
+        "tax_from_gross": "Hind koos {rate} % maksuga {tax} on {gross}. Kui palju sellest on {tax} ja mis on hind ilma selleta?",
+        "registration": "Millal peab ettevõte riigis {country} registreeruma maksu {tax} jaoks?",
+        "small_business": "Kas väikeettevõte riigis {country} võib jääda maksu {tax} süsteemist välja ja mis peab siis tema arvetel olema kirjas?",
+        "required_fields": "Nimeta andmed, mis peavad olema igal arvel riigis {country}.",
+        "document_title": "Kuidas peab arve riigis {country} olema pealkirjastatud?",
+        "gapless": "Kas arvenumbrid riigis {country} peavad moodustama ühe katkematu jada?",
+        "retention": "Kui kaua peab ettevõte riigis {country} oma arveid säilitama?",
+        "supply_date": "Kas arvel riigis {country} peab lisaks väljastamise kuupäevale olema ka tarne kuupäev?",
+        "home_currency": "Esitad arve välisvaluutas. Kas arvel riigis {country} peab {tax} olema näidatud ka valuutas {currency}?",
+        "reverse_charge": "Mis peab arvel riigis {country} olema kirjas, kui maksu maksab klient (pöördmaksustamine)?",
+        "customer_vat_id": "Kas arvel riigis {country} peab olema kliendi KMKR number?",
+        "einvoicing": "Mis ajast peavad ettevõtted riigis {country} saatma üksteisele e-arveid?"
+      },
+      "a": {
+        "no_tax": "Ei. Riigis {country} pole ühtset üleriigilist määra: kas sellist maksu pole või määravad määrad osariigid ja piirkonnad.",
+        "reduced_rates_none": "Pole, ainult standardmäär.",
+        "tax_from_net": "{tax} on {amount}, kogusumma on {gross}.",
+        "tax_from_gross": "{tax} on {amount}, hind ilma selleta on {net}.",
+        "registration": "Kui tema käive ületab {amount}.",
+        "small_business": "Jah, alla {amount}. Arvel on siis kirjas: {note}",
+        "document_title": "„{title}“",
+        "gapless_yes": "Jah, jadas ei tohi olla lünki.",
+        "gapless_no": "Ei, numbrid peavad olema unikaalsed, kuid lüngad on lubatud.",
+        "retention": "{years, plural, one {# aasta} other {# aastat}}",
+        "supply_date_yes": "Jah, tarne kuupäev on kohustuslik andmeväli.",
+        "supply_date_no": "Ei, piisab väljastamise kuupäevast.",
+        "home_currency_yes": "Jah, {tax} tuleb näidata ka valuutas {currency}.",
+        "home_currency_no": "Ei, piisab arve valuutast.",
+        "customer_vat_id_yes": "Jah, vähemalt mõne kliendi puhul (näiteks välismaine ettevõte).",
+        "customer_vat_id_no": "See ei ole kohustuslike andmete loendis, kuid see on tavapärane.",
+        "einvoicing_from": "Alates {date}.",
+        "einvoicing_none": "Sellist kohustust veel pole."
+      }
+    }
+  },
+  "coworkingPoster": {
+    "login": "Logi sisse",
+    "title": "Kaastöötamiskeskuse plakat",
+    "lead": "QR-koodiga plakat kööki, vastuvõttu või koosolekuruumi. Prindi see otse brauserist või salvesta PDF-ina.",
+    "back": "Tagasi kaastöötamiskeskuste lehele",
+    "sizeLabel": "Suurus",
+    "download": "Laadi plakat alla",
+    "ctaButton": "Laadi plakat alla",
+    "printHint": "See avab printimisakna: vali printer või Salvesta PDF-ina. Hoia mõõtkava 100% juures.",
+    "withInvite": "Plakati QR-kood sisaldab sinu ettevõtte kutsekoodi ({code}). Saad krediiti iga ettevõtte eest, kes selle kaudu registreerub ja maksma hakkab.",
+    "generic": "Praegu viib QR-kood meie veebisaidile. Logi sisse ja see sisaldab sinu ettevõtte kutsekoodi, nii et uued ettevõtted toovad sulle krediiti.",
+    "groupCode": "Tahad ühte püsivat koodi kõigile liikmetele koos liikmesoodustusega? Seadistame selle ja paneme plakatile.",
+    "contact": "Kirjuta meile",
+    "mailSubject": "Kood ja plakat meie kaastöötamiskeskusele",
+    "qrTarget": "QR viib aadressile:",
+    "ctaTitle": "Plakat sinu seinale",
+    "ctaBody": "A4 või A3, valmis printimiseks. Kui oled sisse logitud, sisaldab selle QR-kood sinu ettevõtte kutsekoodi."
+  },
+  "contact": {
+    "emailTitle": "Kirjuta meile",
+    "title": "Kontakt",
+    "lead": "Kuidas meiega ühendust võtta, kes Billantat haldab ja kust leida kiireid vastuseid.",
+    "emailBody": "Saada küsimused arvelduse, oma konto või meiega koostöö kohta e-postiga.",
+    "noEmailTitle": "Kust abi leida",
+    "noEmailBody": "Meil pole veel avalikku e-posti aadressi. KKK vastab kõige levinumatele küsimustele ja rakendust saad demos proovida ilma kontota.",
+    "helpTitle": "Kiired vastused",
+    "links": {
+      "faq": {
+        "title": "KKK",
+        "body": "Hinnad, käibemaks, ekspordid raamatupidajatele ja muud levinud küsimused."
+      },
+      "demo": {
+        "title": "Proovi demot",
+        "body": "Rakendus näidisandmetega, registreerumiseta."
+      },
+      "accountants": {
+        "title": "Leia raamatupidaja",
+        "body": "Raamatupidajad ja firmad, kes töötavad Billantaga."
+      },
+      "partners": {
+        "title": "Partneritele",
+        "body": "Kursused, kaastöötamiskeskused, kogukonnad ja teised, kes tahavad Billantat soovitada."
+      }
+    },
+    "operatorTitle": "Haldaja",
+    "privacyTitle": "Isikuandmed",
+    "privacyBody": "Ülal nimetatud haldaja on sinu isikuandmete vastutav töötleja. Privaatsuspoliitika selgitab, mida me töötleme ja kuidas oma õigusi kasutada (juurdepääs, parandamine, kustutamine jm).",
+    "legalTitle": "Juriidilised dokumendid"
+  },
+  "municipalityPages": {
+    "regionLabel": "Piirkond",
+    "districtLabel": "Ringkond",
+    "countryCz": "Tšehhi",
+    "countrySk": "Slovakkia",
+    "breadcrumbBrowse": "Linnad ja vallad",
+    "heading": "Arveldustarkvara: {name}",
+    "lead": "Väljasta arveid, jälgi käibemaksu ja ekspordi ISDOC-i – olenemata sellest, kas teed äri kohas {name} või kusagil mujal Tšehhis ja Slovakkias.",
+    "body": "Billanta väljastab arveid ISDOC-vormingus, täidab kliendi andmed ARES-ist ning hoiab sinu numeratsiooni ja käibemaksumäärad õigena. Arve saad dikteerida ka Telegramis või WhatsAppis: sellest saab mustand, mis väljastatakse alles siis, kui selle kinnitad.",
+    "localNote": "ISDOC, ARES ja käibemaksumäärad toimivad kogu Tšehhis ja Slovakkias ühtemoodi – ka ringkonnas {district}. Billanta ei vaja kohalikku seadistust ega eraldi kontot.",
+    "cta": "Loo tasuta konto",
+    "browseCta": "Vaata kõiki linnu ja valdu piirkonnas {region}",
+    "indexTitle": "Arveldustarkvara linnade ja valdade kaupa",
+    "indexLead": "Vali piirkond, et leida oma linna või valla leht. Billanta töötab ühtemoodi kõikjal Tšehhis ja Slovakkias.",
+    "indexCoverageNote": "Praegu {count, plural, one {# omavalitsus} other {# omavalitsust}}.",
+    "otherCountry": "Slovakkia omavalitsused on slovakikeelses versioonis →",
+    "regionMunicipalityCount": "{count, plural, one {# linn või vald} other {# linna ja valda}}",
+    "expandListLabel": "Näita loendit",
+    "backToIndex": "Tagasi linnade ja valdade kataloogi",
+    "districtTitle": "Rohkem omavalitsusi ringkonnas {district}",
+    "districtCount": "Ringkonnas {district} on meie kataloogis {count, plural, one {# omavalitsus} other {# omavalitsust}}.",
+    "metaDescription": "{name}, ringkond {district}: arved QR-maksega, ISDOC, käibemaksu kontrollid ja registripäringud. FIE-dele ja ettevõtetele, alustamine tasuta.",
+    "whereTitle": "Kus asub {name}",
+    "seatPosition": "{km, number} km ringkonnalinnast {dir, select, n {põhja} ne {kirde} e {ida} se {kagu} s {lõuna} sw {edela} w {lääne} other {loode}} pool",
+    "regionPosition": "{km, number} km piirkonnakeskusest {dir, select, n {põhja} ne {kirde} e {ida} se {kagu} s {lõuna} sw {edela} w {lääne} other {loode}} pool",
+    "isDistrictSeat": "Ringkonna {district} keskuslinn.",
+    "isRegionSeat": "Piirkonnakeskus ({region}).",
+    "mapLink": "Näita kaardil (OpenStreetMap) ↗",
+    "taxTitle": "Ametid FIE-dele",
+    "taxNoteCz": "FIE-dele alalise elukoha, ettevõtetele registrijärgse asukoha järgi. Deklaratsioonid ja käibemaks esitatakse veebis portaali MOJE daně kaudu – Billanta valmistab ette numbrid.",
+    "taxNoteSk": "FIE-dele alalise elukoha, ettevõtetele registrijärgse asukoha järgi. Deklaratsioonid ja käibemaks esitatakse veebis Finantshalduse portaali kaudu – Billanta valmistab ette numbrid.",
+    "nearbyTitle": "Lähimad omavalitsused",
+    "countryLabel": "Riik",
+    "socialNote": "FIE-d saadavad siia sotsiaalkindlustuse ettemaksed ja iga-aastase tulude ja kulude ülevaate, alalise elukoha järgi.",
+    "healthNoteCz": "Ravikindlustus läheb haigekassale, mille valid ise. Elukoht ei loe.",
+    "healthNoteSk": "Ravikindlustus läheb haigekassale, mille valid ise. Elukoht ei loe.",
+    "tradeNoteCz": "Ettevõtlusloa saad registreerida igas ettevõtlusametis või veebis. Sama vorm registreerib sind ka maksu-, sotsiaal- ja ravikindlustuse jaoks.",
+    "tradeNoteSk": "Ettevõtlusloa saad registreerida igas ringkonnaametis (ettevõtlusosakond) või veebis portaali slovensko.sk kaudu.",
+    "nearbyMajorTitle": "Suuremad linnad lähedal",
+    "majorTowns": "Suuremad linnad",
+    "nearbyMajorItem": "{km, number} km {dir, select, n {põhja} ne {kirde} e {ida} se {kagu} s {lõuna} sw {edela} w {lääne} other {loode}} pool",
+    "accountantsTitle": "Raamatupidajad – {region}",
+    "accountantsNote": "Billanta kataloogi raamatupidajad, kes ütlevad, et töötavad selle piirkonna klientidega. Kiidame iga kirje käsitsi heaks; valik on sinu.",
+    "accountantsEmpty": "Siin pole end veel ükski raamatupidaja kirja pannud. Kui otsid raamatupidajat, annab Billanta talle juurdepääsu sinu dokumentidele ilma faile e-postiga saatmata.",
+    "accountantsJoin": "Oled raamatupidaja kohas {name} või selle lähedal? Pane end tasuta kirja →",
+    "populationCz": "{count, plural, one {# elanik} other {# elanikku}} (Tšehhi Statistikaamet, 1. jaan 2025).",
+    "populationSk": "{count, plural, one {# elanik} other {# elanikku}} (Slovakkia Statistikaamet, 30. juuni 2025)."
+  },
+  "amounts": {
+    "hide": "Peida summad",
+    "show": "Näita summasid"
+  },
+  "updateNotice": {
+    "text": "Billantast on uus versioon. Laadi leht uuesti, et kõik töötaks.",
+    "reload": "Laadi uuesti"
+  },
+  "planLimits": {
+    "from": "Alates paketist {plan}",
+    "documents": "{used} / {limit} dokumenti sel kuul",
+    "aiCredits": "Sel kuul on jäänud {remaining} / {limit} AI-krediiti",
+    "apiRequests": "{used} / {limit} API-päringut sel kuul",
+    "tasteLeft": "Tasuta proovimiseks: {left}×",
+    "planRequired": "See kuulub paketti {plan}.",
+    "documentsOut": "Oled sel kuul väljastanud kõik {limit} dokumenti, mis sinu paketis sisalduvad. Rohkem saad väljastada alates paketist {plan} või järgmise kuu 1. kuupäevast.",
+    "buyPack": "Osta pakk",
+    "packLeft": "Pakkides on jäänud {left}",
+    "documentsOutPack": "Või osta 10 dokumendi pakk, mis jääb alles, kuni selle ära kasutad."
+  },
+  "vaultPublic": {
+    "integrity": {
+      "title": "Koodi kontroll",
+      "lead": "Iga rakenduse järk salvestab krüpteerimiskoodi ja seda sisaldavate failide SHA-256 räsid.",
+      "sourceHash": "Lähtefail {path}",
+      "repo": "Avalik lähtekood",
+      "chunks": "Failid, mida sinu brauser laadib",
+      "check": "Kontrolli selles brauseris",
+      "match": "Ühtib",
+      "mismatch": "Ei ühti",
+      "error": "Faili ei õnnestunud alla laadida",
+      "loadedHere": "sellel lehel laaditud",
+      "missing": "Manifest pole veel saadaval. Selle loob tootmisjärk.",
+      "honest": "Sama server saadab nii manifesti kui ka failid, seega näitab kokkulangevus ainult seda, et manifest kirjeldab serveeritavat. Päris kontroll on võrrelda räsisid avaldatud lähtekoodi järguga.",
+      "download": "Laadi lähtefail alla (confidential.ts)"
+    },
+    "demo": {
+      "label": "Sisesta ükskõik milline lause",
+      "placeholder": "Näiteks: Nõustamine ettevõtte müügi kohta, 12 tundi",
+      "send": "Krüpteeri ja saada",
+      "keyNote": "Võti luuakse ainult selle lehe jaoks ja seda ei saadeta kunagi. Uuesti laadimisel kaob see.",
+      "typed": "Mida sa sisestasid",
+      "typedHint": "Jääb ainult sinu brauserisse.",
+      "sent": "Mida serverisse saadeti",
+      "sentHint": "POST {path} päringu täpne sisu.",
+      "received": "Mida server sai (HTTP {status})",
+      "receivedHint": "Server tagastab täpselt selle, mida sai. See ei salvesta midagi.",
+      "open": "Dekrüpteeri siin",
+      "openedAs": "Sinu brauser dekrüpteeris selle tagasi kujule:",
+      "rateLimited": "Liiga palju katseid. Oota paar minutit.",
+      "failed": "Päring ebaõnnestus. Proovi uuesti.",
+      "devtoolsTitle": "Kontrolli ise oma brauseri tööriistades",
+      "devtoolsSteps": [
+        "Vajuta F12 (Macis Cmd+Option+I) ja ava vahekaart Network.",
+        "Klõpsa uuesti Krüpteeri ja saada.",
+        "Klõpsa loendis päringul „echo“ ning ava Payload ja Response.",
+        "Näed ainult stringi enc:v1:…, mitte oma lauset. Ctrl+F vahekaardil Network otsib kõigist päringutest: proovi leida mõni sõna oma lausest."
+      ]
+    },
+    "csp": {
+      "liveTitle": "Selle lehe päis Content-Security-Policy, äsja laaditud",
+      "liveMissing": "Päist ei õnnestunud lugeda. Leiad selle oma brauseri tööriistadest selle lehe päringult."
+    }
   }
 }
