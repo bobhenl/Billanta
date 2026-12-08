@@ -18820,7 +18820,9 @@
       "trials": "V skúšobnej dobe",
       "pastDue": "Po splatnosti",
       "mrr": "MRR (odhad)",
-      "mrrNote": "Podľa cenníka, každá mena zvlášť, bez zliav."
+      "mrrNote": "Podľa cenníka, každá mena zvlášť, bez zliav.",
+      "conversion": "Podiel platiacich",
+      "conversionHint": "{paying} z {companies} firiem"
     },
     "paying": {
       "title": "Platiace firmy podľa tarifu",
@@ -18834,8 +18836,10 @@
     },
     "signups": {
       "title": "Registrácie po týždňoch",
-      "note": "Posledných 12 týždňov, nové firmy (a používatelia).",
-      "row": "{companies} / {users}"
+      "note": "Posledných {weeks} týždňov, nové firmy (a používatelia).",
+      "row": "{companies} / {users}",
+      "range": "Rozsah",
+      "weeks": "{n} týždňov"
     },
     "invoices": {
       "title": "Vystavené faktúry po mesiacoch",
@@ -18843,11 +18847,12 @@
     },
     "countries": {
       "title": "Krajiny firiem",
-      "empty": "Žiadne firmy."
+      "empty": "Žiadne firmy.",
+      "note": "Kliknutím na krajinu vyfiltrujete zoznam zákazníkov."
     },
     "customers": {
       "title": "Zákazníci",
-      "note": "Najnovší hore. E-maily sú skrátené.",
+      "note": "Kliknutím na hlavičku stĺpca triedite, kliknutím na riadok zobrazíte detail. E-maily sú skrátené.",
       "company": "Firma",
       "plan": "Tarif",
       "created": "Založené",
@@ -18868,7 +18873,17 @@
       "prev": "← Predchádzajúca",
       "next": "Ďalšia →",
       "page": "Strana {page}",
-      "pages": "Stránkovanie zákazníkov"
+      "pages": "Stránkovanie zákazníkov",
+      "search": "Hľadať",
+      "searchPlaceholder": "Firma, e-mail, krajina alebo zdroj",
+      "searchLabel": "Hľadať zákazníkov",
+      "clear": "Zrušiť filtre",
+      "showing": "{from}–{to} z {total}",
+      "filteredOf": "vyfiltrované z {n}",
+      "pageOf": "Strana {page} z {pages}",
+      "allPlans": "Všetky tarify",
+      "planLabel": "Tarif",
+      "truncated": "V zozname je len {n} najnovších firiem."
     },
     "status": {
       "paying": "Platí",
@@ -18881,6 +18896,54 @@
       "start": "Start",
       "plus": "Plus",
       "business": "Business"
+    },
+    "nav": {
+      "title": "Ďalšie nástroje",
+      "pending": "{n} čaká"
+    },
+    "cards": {
+      "title": "Rýchle filtre",
+      "note": "Kliknutím na kartu zobrazíte v zozname nižšie len tieto firmy. Ďalším kliknutím filter zrušíte.",
+      "paying": "Platia",
+      "past_due": "Po splatnosti",
+      "trial": "V skúšobnej dobe",
+      "free": "Zadarmo",
+      "dormant": "Spiace skúšky",
+      "trial_ending": "Skúška končí do 7 dní",
+      "new30": "Nové za 30 dní",
+      "active7": "Aktívne za 7 dní",
+      "inactive30": "Bez aktivity 30 dní",
+      "no_invoices": "Bez vystavenej faktúry",
+      "unverified": "Neoverený e-mail vlastníka"
+    },
+    "mrrByPlan": {
+      "title": "MRR podľa tarifu",
+      "note": "Rovnaký odhad ako hore, rozdelený podľa tarifu.",
+      "empty": "Zatiaľ žiadna platiaca firma."
+    },
+    "revenue": {
+      "title": "Prijaté platby po mesiacoch",
+      "note": "Posledných 12 mesiacov, bez DPH, každá mena zvlášť. Platby cez Paddle zatiaľ nie sú zahrnuté.",
+      "month": "Mesiac",
+      "currency": "Mena",
+      "card": "Karta (Stripe)",
+      "transfer": "Prevod",
+      "payments": "Platieb",
+      "amount": "Suma",
+      "empty": "Zatiaľ žiadne prijaté platby."
+    },
+    "sources": {
+      "title": "Zdroje registrácií",
+      "note": "Odkiaľ prišli vlastníci firiem, prvých 10. Kliknutím ich vyhľadáte.",
+      "unknown": "neznámy"
+    },
+    "detail": {
+      "show": "Zobraziť detail",
+      "ageLabel": "Vek",
+      "trialLeftLabel": "Zostáva zo skúšky",
+      "days": "{n, plural, one {# deň} few {# dni} other {# dní}}",
+      "invoicesPerUser": "Faktúr na používateľa",
+      "notLoaded": "Celý e-mail, doplnky ani história aktivity sa sem zámerne nenačítavajú. Tie údaje zostávajú pri každej firme."
     }
   },
   "turnstile": {

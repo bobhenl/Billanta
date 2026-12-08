@@ -17876,7 +17876,9 @@
       "trials": "En essai",
       "pastDue": "En retard",
       "mrr": "MRR (estimation)",
-      "mrrNote": "Prix catalogue, par devise, sans remises."
+      "mrrNote": "Prix catalogue, par devise, sans remises.",
+      "conversion": "Part payante",
+      "conversionHint": "{paying} sur {companies} entreprises"
     },
     "paying": {
       "title": "Entreprises payantes par offre",
@@ -17890,8 +17892,10 @@
     },
     "signups": {
       "title": "Inscriptions par semaine",
-      "note": "12 dernières semaines, nouvelles entreprises (et utilisateurs).",
-      "row": "{companies} / {users}"
+      "note": "{weeks} dernières semaines, nouvelles entreprises (et utilisateurs).",
+      "row": "{companies} / {users}",
+      "range": "Période",
+      "weeks": "{n} semaines"
     },
     "invoices": {
       "title": "Factures émises par mois",
@@ -17899,11 +17903,12 @@
     },
     "countries": {
       "title": "Pays des entreprises",
-      "empty": "Aucune entreprise."
+      "empty": "Aucune entreprise.",
+      "note": "Cliquez sur un pays pour filtrer la liste des clients."
     },
     "customers": {
       "title": "Clients",
-      "note": "Les plus récents en premier. Les e-mails sont masqués.",
+      "note": "Cliquez sur l'en-tête d'une colonne pour trier et sur une ligne pour voir le détail. Les e-mails sont masqués.",
       "company": "Entreprise",
       "plan": "Offre",
       "created": "Créée",
@@ -17924,7 +17929,17 @@
       "prev": "← Précédente",
       "next": "Suivante →",
       "page": "Page {page}",
-      "pages": "Pages clients"
+      "pages": "Pages clients",
+      "search": "Rechercher",
+      "searchPlaceholder": "Entreprise, e-mail, pays ou origine",
+      "searchLabel": "Rechercher des clients",
+      "clear": "Retirer les filtres",
+      "showing": "{from}–{to} sur {total}",
+      "filteredOf": "filtré sur {n}",
+      "pageOf": "Page {page} sur {pages}",
+      "allPlans": "Toutes les formules",
+      "planLabel": "Formule",
+      "truncated": "La liste ne contient que les {n} entreprises les plus récentes."
     },
     "status": {
       "paying": "Payant",
@@ -17937,6 +17952,54 @@
       "start": "Start",
       "plus": "Plus",
       "business": "Business"
+    },
+    "nav": {
+      "title": "Autres outils",
+      "pending": "{n} en attente"
+    },
+    "cards": {
+      "title": "Filtres rapides",
+      "note": "Cliquez sur une carte pour ne voir que ces entreprises ci-dessous. Un second clic retire le filtre.",
+      "paying": "Payantes",
+      "past_due": "En retard",
+      "trial": "En période d'essai",
+      "free": "Gratuites",
+      "dormant": "Essais dormants",
+      "trial_ending": "L'essai finit sous 7 jours",
+      "new30": "Nouvelles en 30 jours",
+      "active7": "Actives en 7 jours",
+      "inactive30": "Aucune activité depuis 30 jours",
+      "no_invoices": "Aucune facture émise",
+      "unverified": "E-mail du titulaire non vérifié"
+    },
+    "mrrByPlan": {
+      "title": "MRR par formule",
+      "note": "La même estimation qu'en haut, répartie par formule.",
+      "empty": "Aucune entreprise payante pour le moment."
+    },
+    "revenue": {
+      "title": "Paiements reçus par mois",
+      "note": "Les 12 derniers mois, hors TVA, chaque devise à part. Les paiements via Paddle ne sont pas encore inclus.",
+      "month": "Mois",
+      "currency": "Devise",
+      "card": "Carte (Stripe)",
+      "transfer": "Virement",
+      "payments": "Paiements",
+      "amount": "Montant",
+      "empty": "Aucun paiement reçu pour le moment."
+    },
+    "sources": {
+      "title": "Origine des inscriptions",
+      "note": "D'où viennent les titulaires, les 10 premières. Cliquez pour la rechercher.",
+      "unknown": "inconnue"
+    },
+    "detail": {
+      "show": "Voir le détail",
+      "ageLabel": "Ancienneté",
+      "trialLeftLabel": "Reste d'essai",
+      "days": "{n, plural, one {# jour} other {# jours}}",
+      "invoicesPerUser": "Factures par utilisateur",
+      "notLoaded": "L'e-mail complet, les modules et l'historique d'activité ne sont volontairement pas chargés ici. Ces données restent chez chaque entreprise."
     }
   },
   "turnstile": {

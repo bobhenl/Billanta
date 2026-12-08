@@ -18145,7 +18145,9 @@
       "trials": "In der Testphase",
       "pastDue": "Überfällig",
       "mrr": "MRR (Schätzung)",
-      "mrrNote": "Listenpreise, je Währung, ohne Rabatte."
+      "mrrNote": "Listenpreise, je Währung, ohne Rabatte.",
+      "conversion": "Anteil zahlend",
+      "conversionHint": "{paying} von {companies} Firmen"
     },
     "paying": {
       "title": "Zahlende Firmen nach Tarif",
@@ -18159,8 +18161,10 @@
     },
     "signups": {
       "title": "Registrierungen pro Woche",
-      "note": "Letzte 12 Wochen, neue Firmen (und Nutzer).",
-      "row": "{companies} / {users}"
+      "note": "Letzte {weeks} Wochen, neue Firmen (und Nutzer).",
+      "row": "{companies} / {users}",
+      "range": "Zeitraum",
+      "weeks": "{n} Wochen"
     },
     "invoices": {
       "title": "Ausgestellte Rechnungen pro Monat",
@@ -18168,11 +18172,12 @@
     },
     "countries": {
       "title": "Länder der Firmen",
-      "empty": "Keine Firmen."
+      "empty": "Keine Firmen.",
+      "note": "Klicken Sie auf ein Land, um die Kundenliste zu filtern."
     },
     "customers": {
       "title": "Kunden",
-      "note": "Neueste zuerst. E-Mails sind gekürzt.",
+      "note": "Ein Klick auf eine Spaltenüberschrift sortiert, ein Klick auf eine Zeile zeigt Details. E-Mails sind gekürzt.",
       "company": "Firma",
       "plan": "Tarif",
       "created": "Erstellt",
@@ -18193,7 +18198,17 @@
       "prev": "← Zurück",
       "next": "Weiter →",
       "page": "Seite {page}",
-      "pages": "Kundenseiten"
+      "pages": "Kundenseiten",
+      "search": "Suchen",
+      "searchPlaceholder": "Firma, E-Mail, Land oder Herkunft",
+      "searchLabel": "Kunden suchen",
+      "clear": "Filter aufheben",
+      "showing": "{from}–{to} von {total}",
+      "filteredOf": "gefiltert aus {n}",
+      "pageOf": "Seite {page} von {pages}",
+      "allPlans": "Alle Tarife",
+      "planLabel": "Tarif",
+      "truncated": "Die Liste enthält nur die {n} neuesten Firmen."
     },
     "status": {
       "paying": "Zahlend",
@@ -18206,6 +18221,54 @@
       "start": "Start",
       "plus": "Plus",
       "business": "Business"
+    },
+    "nav": {
+      "title": "Weitere Werkzeuge",
+      "pending": "{n} offen"
+    },
+    "cards": {
+      "title": "Schnellfilter",
+      "note": "Klicken Sie auf eine Karte, um unten nur diese Firmen zu sehen. Ein zweiter Klick hebt den Filter auf.",
+      "paying": "Zahlend",
+      "past_due": "Überfällig",
+      "trial": "In der Testphase",
+      "free": "Kostenlos",
+      "dormant": "Ruhende Tests",
+      "trial_ending": "Test endet in 7 Tagen",
+      "new30": "Neu in 30 Tagen",
+      "active7": "Aktiv in 7 Tagen",
+      "inactive30": "30 Tage ohne Aktivität",
+      "no_invoices": "Keine Rechnung ausgestellt",
+      "unverified": "E-Mail des Inhabers nicht bestätigt"
+    },
+    "mrrByPlan": {
+      "title": "MRR nach Tarif",
+      "note": "Dieselbe Schätzung wie oben, nach Tarif aufgeteilt.",
+      "empty": "Noch keine zahlende Firma."
+    },
+    "revenue": {
+      "title": "Eingegangene Zahlungen pro Monat",
+      "note": "Letzte 12 Monate, ohne MwSt., jede Währung getrennt. Zahlungen über Paddle sind noch nicht enthalten.",
+      "month": "Monat",
+      "currency": "Währung",
+      "card": "Karte (Stripe)",
+      "transfer": "Überweisung",
+      "payments": "Zahlungen",
+      "amount": "Betrag",
+      "empty": "Noch keine Zahlungen eingegangen."
+    },
+    "sources": {
+      "title": "Herkunft der Anmeldungen",
+      "note": "Woher die Inhaber kamen, die ersten 10. Ein Klick sucht danach.",
+      "unknown": "unbekannt"
+    },
+    "detail": {
+      "show": "Details anzeigen",
+      "ageLabel": "Alter",
+      "trialLeftLabel": "Test noch",
+      "days": "{n, plural, one {# Tag} other {# Tage}}",
+      "invoicesPerUser": "Rechnungen pro Nutzer",
+      "notLoaded": "Die volle E-Mail, Zusatzmodule und der Aktivitätsverlauf werden hier bewusst nicht geladen. Diese Daten bleiben bei der jeweiligen Firma."
     }
   },
   "turnstile": {

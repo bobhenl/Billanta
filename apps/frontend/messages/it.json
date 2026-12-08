@@ -17876,7 +17876,9 @@
       "trials": "In prova",
       "pastDue": "Scadute",
       "mrr": "MRR (stima)",
-      "mrrNote": "Prezzi di listino, per valuta, senza sconti."
+      "mrrNote": "Prezzi di listino, per valuta, senza sconti.",
+      "conversion": "Quota paganti",
+      "conversionHint": "{paying} su {companies} aziende"
     },
     "paying": {
       "title": "Aziende paganti per piano",
@@ -17890,8 +17892,10 @@
     },
     "signups": {
       "title": "Iscrizioni per settimana",
-      "note": "Ultime 12 settimane, nuove aziende (e utenti).",
-      "row": "{companies} / {users}"
+      "note": "Ultime {weeks} settimane, nuove aziende (e utenti).",
+      "row": "{companies} / {users}",
+      "range": "Periodo",
+      "weeks": "{n} settimane"
     },
     "invoices": {
       "title": "Fatture emesse per mese",
@@ -17899,11 +17903,12 @@
     },
     "countries": {
       "title": "Paesi delle aziende",
-      "empty": "Nessuna azienda."
+      "empty": "Nessuna azienda.",
+      "note": "Fai clic su un paese per filtrare la lista clienti."
     },
     "customers": {
       "title": "Clienti",
-      "note": "I più recenti in alto. Le e-mail sono mascherate.",
+      "note": "Fai clic sull'intestazione di una colonna per ordinare e su una riga per vedere i dettagli. Le e-mail sono mascherate.",
       "company": "Azienda",
       "plan": "Piano",
       "created": "Creata",
@@ -17924,7 +17929,17 @@
       "prev": "← Precedente",
       "next": "Successiva →",
       "page": "Pagina {page}",
-      "pages": "Pagine clienti"
+      "pages": "Pagine clienti",
+      "search": "Cerca",
+      "searchPlaceholder": "Azienda, e-mail, paese o origine",
+      "searchLabel": "Cerca clienti",
+      "clear": "Togli i filtri",
+      "showing": "{from}–{to} di {total}",
+      "filteredOf": "filtrate su {n}",
+      "pageOf": "Pagina {page} di {pages}",
+      "allPlans": "Tutti i piani",
+      "planLabel": "Piano",
+      "truncated": "La lista contiene solo le {n} aziende più recenti."
     },
     "status": {
       "paying": "Pagante",
@@ -17937,6 +17952,54 @@
       "start": "Start",
       "plus": "Plus",
       "business": "Business"
+    },
+    "nav": {
+      "title": "Altri strumenti",
+      "pending": "{n} in attesa"
+    },
+    "cards": {
+      "title": "Filtri rapidi",
+      "note": "Fai clic su una scheda per vedere sotto solo queste aziende. Un altro clic toglie il filtro.",
+      "paying": "Paganti",
+      "past_due": "Scadute",
+      "trial": "In prova",
+      "free": "Gratuite",
+      "dormant": "Prove inattive",
+      "trial_ending": "La prova finisce entro 7 giorni",
+      "new30": "Nuove in 30 giorni",
+      "active7": "Attive in 7 giorni",
+      "inactive30": "Nessuna attività da 30 giorni",
+      "no_invoices": "Nessuna fattura emessa",
+      "unverified": "E-mail del titolare non verificata"
+    },
+    "mrrByPlan": {
+      "title": "MRR per piano",
+      "note": "La stessa stima di sopra, divisa per piano.",
+      "empty": "Ancora nessuna azienda pagante."
+    },
+    "revenue": {
+      "title": "Pagamenti ricevuti per mese",
+      "note": "Ultimi 12 mesi, IVA esclusa, ogni valuta a parte. I pagamenti tramite Paddle non sono ancora inclusi.",
+      "month": "Mese",
+      "currency": "Valuta",
+      "card": "Carta (Stripe)",
+      "transfer": "Bonifico",
+      "payments": "Pagamenti",
+      "amount": "Importo",
+      "empty": "Ancora nessun pagamento ricevuto."
+    },
+    "sources": {
+      "title": "Origine delle registrazioni",
+      "note": "Da dove arrivano i titolari, le prime 10. Fai clic per cercarla.",
+      "unknown": "sconosciuta"
+    },
+    "detail": {
+      "show": "Mostra dettagli",
+      "ageLabel": "Età",
+      "trialLeftLabel": "Prova rimasta",
+      "days": "{n, plural, one {# giorno} other {# giorni}}",
+      "invoicesPerUser": "Fatture per utente",
+      "notLoaded": "L'e-mail completa, i moduli aggiuntivi e la cronologia delle attività non vengono caricati qui di proposito. Quei dati restano presso ogni azienda."
     }
   },
   "turnstile": {

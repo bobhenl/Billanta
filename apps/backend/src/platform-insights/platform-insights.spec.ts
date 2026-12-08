@@ -7,8 +7,23 @@ import { JwtAuthGuard } from "../auth/jwt-auth.guard";
 import type { DbService } from "../db/db.service";
 import { HiddenPlatformAdminGuard } from "../partners/platform-admin.guard";
 import type { TenantScopedRequest } from "../tenancy/tenant-context.middleware";
-import { maskEmail, pageNumber, planStats, toCustomerDto, toOverviewDto, type CompanyRow, type PlanRow } from "./platform-insights";
-import { PlatformInsightsController, type PlatformInsightsService } from "./platform-insights.controller";
+import {
+  CUSTOMER_FILTER_KEYS,
+  CUSTOMERS_PAGE_SIZE,
+  maskEmail,
+  pageNumber,
+  parseCustomerQuery,
+  planStats,
+  queryCustomers,
+  revenueByMonth,
+  signupWeeks,
+  toCustomerDto,
+  toOverviewDto,
+  type AdminCustomerDto,
+  type CompanyRow,
+  type PlanRow,
+} from "./platform-insights";
+import { PlatformInsightsController, PlatformInsightsService } from "./platform-insights.controller";
 
 const NOW = new Date("2026-12-07T12:00:00Z");
 
@@ -54,7 +69,7 @@ describe("PlatformInsightsController", () => {
   const service = () =>
     ({
       overview: vi.fn(async () => ({ users: 1 })),
-      customers: vi.fn(async (page: number) => ({ page, pageSize: 50, customers: [] })),
+      customers: vi.fn(async (query: { page: number }) => ({ page: query.page, pageSize: 50, customers: [] })),
     }) as unknown as PlatformInsightsService & { overview: ReturnType<typeof vi.fn>; customers: ReturnType<typeof vi.fn> };
   const req = (stepUpAt?: number) => ({ user: { id: "u1", email: "staff@billanta.cz", stepUpAt, stepUpMethod: stepUpAt ? "totp" : undefined } }) as unknown as TenantScopedRequest;
 
@@ -66,7 +81,7 @@ describe("PlatformInsightsController", () => {
     expect(s.overview).not.toHaveBeenCalled();
     expect(s.customers).not.toHaveBeenCalled();
     await expect(c.overview(req(Date.now()))).resolves.toEqual({ users: 1 });
-    await expect(c.customers(req(Date.now()), "3")).resolves.toMatchObject({ page: 3 });
+    await expect(c.customers(req(Date.now()), { page: "3" })).resolves.toMatchObject({ page: 3 });
   });
 
   it("rate-limits each person", () => {
@@ -232,6 +247,11 @@ describe("planStats", () => {
       { currency: "CZK", amountMinor: 28900 + 23900 },
       { currency: "EUR", amountMinor: 599 + 2399 },
     ]);
+    expect(stats.mrrByPlan).toEqual([
+      { plan: "plus", currency: "CZK", amountMinor: 28900 + 23900 },
+      { plan: "business", currency: "EUR", amountMinor: 2399 },
+      { plan: "start", currency: "EUR", amountMinor: 599 },
+    ]);
   });
 });
 
@@ -247,12 +267,31 @@ describe("toOverviewDto", () => {
         countries: [{ country: "SK", companies: 1, iban: LEAKY.bank_account_iban }],
         topCustomers: [{ email: LEAKY.email }],
       },
-      { paying: [], trials: 0, pastDue: 0, mrr: [] },
+      { paying: [], trials: 0, pastDue: 0, mrr: [], mrrByPlan: [] },
       NOW,
+      26,
+      [{ month: "2026-12", currency: "CZK", source: "card", payments: 2, amountMinor: 57800, company_name: "Klient s.r.o." } as never],
     );
     expect(Object.keys(dto).sort()).toEqual(
-      ["generatedAt", "users", "companies", "demoCompanies", "paying", "trials", "pastDue", "mrr", "signupsByWeek", "invoicesByMonth", "countries"].sort(),
+      [
+        "generatedAt",
+        "weeks",
+        "users",
+        "companies",
+        "demoCompanies",
+        "paying",
+        "trials",
+        "pastDue",
+        "mrr",
+        "mrrByPlan",
+        "signupsByWeek",
+        "invoicesByMonth",
+        "countries",
+        "revenueByMonth",
+      ].sort(),
     );
+    expect(dto.weeks).toBe(26);
+    expect(dto.revenueByMonth).toEqual([{ month: "2026-12", currency: "CZK", source: "card", payments: 2, amountMinor: 57800 }]);
     expect(dto.signupsByWeek).toEqual([{ week: "2026-11-30", users: 2, companies: 1 }]);
     expect(dto.invoicesByMonth).toEqual([{ month: "2026-12", count: 7 }]);
     expect(dto.countries).toEqual([{ country: "SK", companies: 1 }]);
@@ -260,6 +299,7 @@ describe("toOverviewDto", () => {
     expect(json).not.toContain(LEAKY.email);
     expect(json).not.toContain(LEAKY.bank_account_iban);
     expect(json).not.toContain("99999");
+    expect(json).not.toContain("Klient");
   });
 });
 
@@ -269,6 +309,198 @@ describe("pageNumber", () => {
     expect(pageNumber("0")).toBe(1);
     expect(pageNumber("2.5")).toBe(1);
     expect(pageNumber("4")).toBe(4);
+  });
+});
+
+describe("PlatformInsightsController query parameters", () => {
+  const req = { user: { id: "u2", email: "staff@billanta.cz", stepUpAt: Date.now(), stepUpMethod: "totp" } } as unknown as TenantScopedRequest;
+
+  it("hands the service only whitelisted values", async () => {
+    const overview = vi.fn(async () => ({}));
+    const customers = vi.fn(async () => ({}));
+    const c = new PlatformInsightsController({ overview, customers } as unknown as PlatformInsightsService);
+    await c.overview(req, "52");
+    await c.overview(req, "1000");
+    expect(overview.mock.calls).toEqual([[52], [12]]);
+    await c.customers(req, { sort: "company_name; DROP TABLE tenants", dir: "sideways", filter: "constructor", plan: "gold", country: "Czechia", page: "-1", q: "  Novák \u0000 " });
+    expect(customers).toHaveBeenCalledWith({ page: 1, sort: "created", dir: "desc", q: "Novák", filter: null, plan: null, country: null });
+  });
+});
+
+describe("PlatformInsightsService.customers", () => {
+  const companyRow = (i: number): CompanyRow => ({
+    ...plan(),
+    company_name: `Firma ${String(i).padStart(4, "0")}`,
+    country: "CZ",
+    created_at: "2026-11-01T08:00:00Z",
+    last_login_at: null,
+    last_activity_at: null,
+    user_count: 1,
+    invoice_count: 0,
+    owner_email_masked: null,
+    owner_email_verified: true,
+    owner_signup_source: null,
+    owner_last_login_at: null,
+    owner_last_activity_at: null,
+  });
+  const service = (sizes: number[]) => {
+    let n = 0;
+    const execute = vi.fn(async () => Array.from({ length: sizes.shift() ?? 0 }, () => companyRow(n++)));
+    return { s: new PlatformInsightsService({ db: { execute } } as unknown as DbService), execute };
+  };
+
+  it("reads every company in chunks of 200 until a short one, then sorts and pages all of them", async () => {
+    const { s, execute } = service([200, 200, 5]);
+    const r = await s.customers(parseCustomerQuery({ sort: "name", dir: "desc" }), NOW);
+    expect(execute).toHaveBeenCalledTimes(3);
+    expect(r).toMatchObject({ grandTotal: 405, total: 405, pages: 9, truncated: false });
+    expect(r.customers[0].companyName).toBe("Firma 0404");
+  });
+
+  it("stops at 5000 companies and says so", async () => {
+    const { s, execute } = service(Array.from({ length: 30 }, () => 200));
+    const r = await s.customers(parseCustomerQuery({}), NOW);
+    expect(execute).toHaveBeenCalledTimes(25);
+    expect(r).toMatchObject({ grandTotal: 5000, truncated: true });
+  });
+});
+
+describe("signupWeeks", () => {
+  it("accepts 12, 26 and 52 only", () => {
+    expect([undefined, "12", "26", "52", "53", "0", "abc"].map(signupWeeks)).toEqual([12, 12, 26, 52, 12, 12, 12]);
+  });
+});
+
+describe("revenueByMonth", () => {
+  it("adds up sales per month, currency and channel and drops junk", () => {
+    expect(
+      revenueByMonth([
+        { source: "stripe", paid_at: "2026-12-03T10:00:00Z", currency: "czk", amount_minor: "28900" },
+        { source: "stripe", paid_at: new Date("2026-12-20T10:00:00Z"), currency: "CZK", amount_minor: 28900 },
+        { source: "proforma", paid_at: "2026-12-04T10:00:00Z", currency: "CZK", amount_minor: 100000 },
+        { source: "proforma", paid_at: "2026-11-30T23:00:00Z", currency: "EUR", amount_minor: 2399 },
+        { source: "stripe", paid_at: "not a date", currency: "CZK", amount_minor: 1 },
+        { source: "stripe", paid_at: "2026-12-01T00:00:00Z", currency: "CZK", amount_minor: "x" },
+      ]),
+    ).toEqual([
+      { month: "2026-12", currency: "CZK", source: "card", payments: 2, amountMinor: 57800 },
+      { month: "2026-12", currency: "CZK", source: "transfer", payments: 1, amountMinor: 100000 },
+      { month: "2026-11", currency: "EUR", source: "transfer", payments: 1, amountMinor: 2399 },
+    ]);
+  });
+});
+
+describe("parseCustomerQuery", () => {
+  it("defaults to the newest signups, first page", () => {
+    expect(parseCustomerQuery({})).toEqual({ page: 1, sort: "created", dir: "desc", q: "", filter: null, plan: null, country: null });
+  });
+
+  it("takes known values and gives each sort its own default direction", () => {
+    expect(parseCustomerQuery({ sort: "name", filter: "trial_ending", plan: "plus", country: "sk", page: "3" })).toEqual({
+      page: 3,
+      sort: "name",
+      dir: "asc",
+      q: "",
+      filter: "trial_ending",
+      plan: "plus",
+      country: "SK",
+    });
+    expect(parseCustomerQuery({ sort: "invoices" }).dir).toBe("desc");
+    expect(parseCustomerQuery({ sort: "invoices", dir: "asc" }).dir).toBe("asc");
+  });
+
+  it("refuses anything off the lists, including inherited object keys and arrays", () => {
+    const q = parseCustomerQuery({ sort: "__proto__", filter: "toString", plan: ["plus"], country: "CZE", dir: "ASC", page: "10001" });
+    expect(q).toMatchObject({ sort: "created", dir: "desc", filter: null, plan: null, country: null, page: 1 });
+  });
+
+  it("caps the search at 100 characters", () => {
+    expect(parseCustomerQuery({ q: "a".repeat(500) }).q).toHaveLength(100);
+    expect(parseCustomerQuery({ q: ["a", "b"] }).q).toBe("");
+  });
+});
+
+describe("queryCustomers", () => {
+  const base: AdminCustomerDto = {
+    companyName: "",
+    country: "CZ",
+    plan: "free",
+    status: "free",
+    createdAt: "2026-10-01T00:00:00.000Z",
+    trialEndsAt: null,
+    lastLoginAt: null,
+    lastActivityAt: null,
+    dormant: false,
+    userCount: 1,
+    invoiceCount: 0,
+    ownerEmail: null,
+    ownerEmailVerified: true,
+    ownerSignupSource: null,
+    ownerLastLoginAt: null,
+    ownerLastActivityAt: null,
+  };
+  const c = (over: Partial<AdminCustomerDto>): AdminCustomerDto => ({ ...base, ...over });
+  const all = [
+    c({ companyName: "Novák s.r.o.", plan: "plus", status: "paying", createdAt: "2026-12-01T00:00:00.000Z", invoiceCount: 40, lastActivityAt: "2026-12-06T00:00:00.000Z", ownerEmail: "ve***@gmail.com" }),
+    c({ companyName: "Alfa a.s.", country: "SK", plan: "plus", status: "trial", trialEndsAt: "2026-12-10T00:00:00.000Z", createdAt: "2026-11-30T00:00:00.000Z", invoiceCount: 2, ownerSignupSource: "google" }),
+    c({ companyName: "Beta", plan: "start", status: "trial", trialEndsAt: "2026-12-30T00:00:00.000Z", dormant: true, ownerEmailVerified: false, invoiceCount: 7 }),
+    c({ companyName: "Zeta", status: "past_due", plan: "start", createdAt: "2026-09-01T00:00:00.000Z", invoiceCount: 3, lastActivityAt: "2026-10-01T00:00:00.000Z" }),
+  ];
+  const run = (raw: Record<string, unknown>) => queryCustomers(all, parseCustomerQuery(raw), NOW);
+  const names = (raw: Record<string, unknown>) => run(raw).customers.map((x) => x.companyName);
+
+  it("sorts by the chosen column, both ways, empty values last", () => {
+    expect(names({})).toEqual(["Novák s.r.o.", "Alfa a.s.", "Beta", "Zeta"]);
+    expect(names({ sort: "name" })).toEqual(["Alfa a.s.", "Beta", "Novák s.r.o.", "Zeta"]);
+    expect(names({ sort: "name", dir: "desc" })).toEqual(["Zeta", "Novák s.r.o.", "Beta", "Alfa a.s."]);
+    expect(names({ sort: "invoices" })).toEqual(["Novák s.r.o.", "Beta", "Zeta", "Alfa a.s."]);
+    expect(names({ sort: "invoices", dir: "asc" })).toEqual(["Alfa a.s.", "Zeta", "Beta", "Novák s.r.o."]);
+    expect(names({ sort: "trialEnds" })).toEqual(["Alfa a.s.", "Beta", "Novák s.r.o.", "Zeta"]);
+    expect(names({ sort: "trialEnds", dir: "desc" })).toEqual(["Beta", "Alfa a.s.", "Novák s.r.o.", "Zeta"]);
+    expect(names({ sort: "lastActivity", dir: "asc" })).toEqual(["Zeta", "Novák s.r.o.", "Alfa a.s.", "Beta"]);
+    expect(names({ sort: "plan" })).toEqual(["Novák s.r.o.", "Alfa a.s.", "Beta", "Zeta"]);
+  });
+
+  it("searches name, masked e-mail, country and source without caring about case or accents", () => {
+    expect(names({ q: "NOVAK" })).toEqual(["Novák s.r.o."]);
+    expect(names({ q: "gmail" })).toEqual(["Novák s.r.o."]);
+    expect(names({ q: "sk" })).toEqual(["Alfa a.s."]);
+    expect(names({ q: "google" })).toEqual(["Alfa a.s."]);
+    expect(run({ q: "nobody" })).toMatchObject({ total: 0, grandTotal: 4, pages: 1, customers: [] });
+  });
+
+  it("filters by card, plan and country, and counts each card over all companies", () => {
+    expect(names({ filter: "trial" })).toEqual(["Alfa a.s.", "Beta"]);
+    expect(names({ filter: "trial_ending" })).toEqual(["Alfa a.s."]);
+    expect(names({ filter: "dormant" })).toEqual(["Beta"]);
+    expect(names({ filter: "unverified" })).toEqual(["Beta"]);
+    expect(names({ filter: "inactive30" })).toEqual(["Alfa a.s.", "Beta", "Zeta"]);
+    expect(names({ plan: "start" })).toEqual(["Beta", "Zeta"]);
+    expect(names({ country: "sk" })).toEqual(["Alfa a.s."]);
+    const r = run({ filter: "paying" });
+    expect(r.total).toBe(1);
+    expect(Object.keys(r.counts).sort()).toEqual([...CUSTOMER_FILTER_KEYS].sort());
+    expect(r.counts).toMatchObject({ paying: 1, trial: 2, past_due: 1, free: 0, dormant: 1, trial_ending: 1, new30: 2, active7: 1, inactive30: 3, no_invoices: 0, unverified: 1 });
+    // Each card's number is exactly what clicking it lists.
+    for (const k of CUSTOMER_FILTER_KEYS) expect(run({ filter: k }).total).toBe(r.counts[k]);
+    expect(r.sources).toEqual([
+      { source: null, companies: 3 },
+      { source: "google", companies: 1 },
+    ]);
+  });
+
+  it("pages by 50 and keeps the page inside the range", () => {
+    const many = Array.from({ length: 120 }, (_, i) => c({ companyName: `Firma ${String(i).padStart(3, "0")}`, createdAt: new Date(Date.UTC(2026, 0, 1) + i * 86_400_000).toISOString() }));
+    const page = (p: string) => queryCustomers(many, parseCustomerQuery({ page: p, sort: "name" }), NOW);
+    expect(page("1")).toMatchObject({ page: 1, pages: 3, total: 120, pageSize: CUSTOMERS_PAGE_SIZE });
+    expect(page("1").customers).toHaveLength(50);
+    expect(page("2").customers[0].companyName).toBe("Firma 050");
+    expect(page("3").customers).toHaveLength(20);
+    expect(page("99")).toMatchObject({ page: 3 });
+    expect(page("99").customers[0].companyName).toBe("Firma 100");
+    // No row twice, none missing, across the pages.
+    const seen = ["1", "2", "3"].flatMap((p) => page(p).customers.map((x) => x.companyName));
+    expect(new Set(seen).size).toBe(120);
   });
 });
 

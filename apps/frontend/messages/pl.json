@@ -17876,7 +17876,9 @@
       "trials": "Na okresie próbnym",
       "pastDue": "Zaległe",
       "mrr": "MRR (szacunek)",
-      "mrrNote": "Ceny cennikowe, osobno dla każdej waluty, bez rabatów."
+      "mrrNote": "Ceny cennikowe, osobno dla każdej waluty, bez rabatów.",
+      "conversion": "Udział płacących",
+      "conversionHint": "{paying} z {companies} firm"
     },
     "paying": {
       "title": "Płacące firmy według planu",
@@ -17890,8 +17892,10 @@
     },
     "signups": {
       "title": "Rejestracje tygodniowo",
-      "note": "Ostatnie 12 tygodni, nowe firmy (i użytkownicy).",
-      "row": "{companies} / {users}"
+      "note": "Ostatnie {weeks} tygodni, nowe firmy (i użytkownicy).",
+      "row": "{companies} / {users}",
+      "range": "Zakres",
+      "weeks": "{n} tygodni"
     },
     "invoices": {
       "title": "Wystawione faktury miesięcznie",
@@ -17899,11 +17903,12 @@
     },
     "countries": {
       "title": "Kraje firm",
-      "empty": "Brak firm."
+      "empty": "Brak firm.",
+      "note": "Kliknij kraj, aby przefiltrować listę klientów."
     },
     "customers": {
       "title": "Klienci",
-      "note": "Najnowsi na górze. Adresy e-mail są skrócone.",
+      "note": "Kliknij nagłówek kolumny, aby sortować, a wiersz, aby zobaczyć szczegóły. Adresy e-mail są skrócone.",
       "company": "Firma",
       "plan": "Plan",
       "created": "Utworzono",
@@ -17924,7 +17929,17 @@
       "prev": "← Poprzednia",
       "next": "Następna →",
       "page": "Strona {page}",
-      "pages": "Strony klientów"
+      "pages": "Strony klientów",
+      "search": "Szukaj",
+      "searchPlaceholder": "Firma, e-mail, kraj lub źródło",
+      "searchLabel": "Szukaj klientów",
+      "clear": "Wyczyść filtry",
+      "showing": "{from}–{to} z {total}",
+      "filteredOf": "przefiltrowano z {n}",
+      "pageOf": "Strona {page} z {pages}",
+      "allPlans": "Wszystkie plany",
+      "planLabel": "Plan",
+      "truncated": "Lista zawiera tylko {n} najnowszych firm."
     },
     "status": {
       "paying": "Płaci",
@@ -17937,6 +17952,54 @@
       "start": "Start",
       "plus": "Plus",
       "business": "Business"
+    },
+    "nav": {
+      "title": "Inne narzędzia",
+      "pending": "{n} czeka"
+    },
+    "cards": {
+      "title": "Szybkie filtry",
+      "note": "Kliknij kartę, aby poniżej zobaczyć tylko te firmy. Kolejne kliknięcie usuwa filtr.",
+      "paying": "Płacą",
+      "past_due": "Po terminie",
+      "trial": "W okresie próbnym",
+      "free": "Darmowe",
+      "dormant": "Uśpione próby",
+      "trial_ending": "Próba kończy się w 7 dni",
+      "new30": "Nowe w 30 dni",
+      "active7": "Aktywne w 7 dni",
+      "inactive30": "Brak aktywności od 30 dni",
+      "no_invoices": "Brak wystawionej faktury",
+      "unverified": "Niepotwierdzony e-mail właściciela"
+    },
+    "mrrByPlan": {
+      "title": "MRR według planu",
+      "note": "Ten sam szacunek co wyżej, podzielony według planu.",
+      "empty": "Jeszcze żadna firma nie płaci."
+    },
+    "revenue": {
+      "title": "Otrzymane płatności według miesięcy",
+      "note": "Ostatnie 12 miesięcy, bez VAT, każda waluta osobno. Płatności przez Paddle nie są jeszcze uwzględnione.",
+      "month": "Miesiąc",
+      "currency": "Waluta",
+      "card": "Karta (Stripe)",
+      "transfer": "Przelew",
+      "payments": "Płatności",
+      "amount": "Kwota",
+      "empty": "Jeszcze brak otrzymanych płatności."
+    },
+    "sources": {
+      "title": "Źródła rejestracji",
+      "note": "Skąd przyszli właściciele firm, pierwsze 10. Kliknij, aby wyszukać.",
+      "unknown": "nieznane"
+    },
+    "detail": {
+      "show": "Pokaż szczegóły",
+      "ageLabel": "Wiek",
+      "trialLeftLabel": "Pozostało próby",
+      "days": "{n, plural, one {# dzień} other {# dni}}",
+      "invoicesPerUser": "Faktur na użytkownika",
+      "notLoaded": "Pełny e-mail, dodatki i historia aktywności celowo nie są tu ładowane. Te dane zostają przy każdej firmie."
     }
   },
   "turnstile": {
