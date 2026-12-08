@@ -3025,6 +3025,1140 @@
       }
     }
   },
+  "partnerSegments": {
+    "common": {
+      "contact": "Prata med oss",
+      "hubCrumb": "För partner",
+      "faqTitle": "Frågor som partner ställer",
+      "allSegments": "Alla partnerprogram"
+    },
+    "how": {
+      "title": "Så fungerar det för partner",
+      "lead": "Inga namnlistor, inga konton som skapas ett i taget. Dina medlemmar registrerar sig själva, med din förmån redan inlagd.",
+      "steps": {
+        "code": {
+          "title": "Vi skapar din kod",
+          "body": "En gruppkod med den förmån vi kommer överens om: en gratisperiod, en rabatt eller extra kredit."
+        },
+        "share": {
+          "title": "Du får en QR-kod, en affisch och en länk",
+          "body": "Skriv ut affischen, lägg QR-koden på en bild i presentationen eller klistra in länken i ditt nyhetsbrev eller gruppchatten."
+        },
+        "scan": {
+          "title": "Medlemmarna skannar och är med",
+          "body": "Var och en öppnar länken, lägger upp sitt eget företag och börjar fakturera. De kan prova demot först, utan registrering."
+        },
+        "track": {
+          "title": "Du ser registreringar och tjänar kredit",
+          "body": "Du ser hur många som gått med via din kod och får kredit för var och en som börjar betala (som standard upp till {reward} krediter, baserat på den första betalningen, 1 kredit = 1 CZK)."
+        }
+      }
+    },
+    "contact": {
+      "title": "Vi sätter upp det",
+      "body": "Skriv några rader om din grupp och hur många den har. Vi svarar inom två arbetsdagar med en kod och ett förslag på förmån.",
+      "mail": "Skicka ett e-postmeddelande",
+      "about": "Kontaktuppgifter"
+    },
+    "hub": {
+      "eyebrow": "Partnerprogram",
+      "title": "Ge dina medlemmar Billanta",
+      "seoTitle": "Partnerprogram – kurser, coworking, föreningar, banker",
+      "lead": "Kurser, coworkingytor, föreningar, skolor, kreatörer, redovisningskonsulter och banker: var och en får en kod för hela sin grupp, en förmån för medlemmarna och kredit för varje företag som börjar betala.",
+      "more": "Se erbjudandet",
+      "mailSubject": "Partnerskap med Billanta",
+      "directory": "Partnerkatalog",
+      "segments": {
+        "courses": {
+          "title": "Starta eget-kurser",
+          "body": "Omställnings- och starta eget-kurser, inkubatorer. Deltagarna fakturerar gratis under kursen."
+        },
+        "coworkings": {
+          "title": "Coworking",
+          "body": "En permanent QR-kod för alla medlemmar, en affisch för väggen och kredit för lokalen."
+        },
+        "communities": {
+          "title": "Föreningar och nätverk",
+          "body": "Föreningar för egenföretagare, fackförbund, Facebook- och Discordgrupper. En medlemskod och en föreläsning om ni vill."
+        },
+        "expats": {
+          "title": "Expats och digitala nomader",
+          "body": "Fakturor på engelska, i EUR och CZK, omvänd skattskyldighet. För relocation-byråer och expatgrupper."
+        },
+        "schools": {
+          "title": "Skolor",
+          "body": "Lektioner om fakturering och att driva företag, med ett demo för klassrummet."
+        },
+        "creators": {
+          "title": "Kreatörer",
+          "body": "En egen kod för din publik och kredit för varje företag som stannar."
+        },
+        "events": {
+          "title": "Evenemang och mässor",
+          "body": "En kod för deltagarna på en konferens, en mässa eller en träff."
+        },
+        "accountants": {
+          "title": "Redovisningskonsulter",
+          "body": "En plats i katalogen över redovisningskonsulter, åtkomst till dina klienters företag och exporter."
+        },
+        "banks": {
+          "title": "Banker",
+          "body": "Ett erbjudande för kunder med företagskonto, banksynk och samprofilerade koder."
+        },
+        "hosting": {
+          "title": "Hostingleverantörer",
+          "body": "Spelserver-, webb- och VPS-leverantörer. En kod för kunder som driver företag på sin server, och kredit för var och en som börjar betala."
+        },
+        "sellers": {
+          "title": "E-handelsplattformar",
+          "body": "E-handelsplattformar, betalningsleverantörer och e-handelsbyråer. En kod för handlare och kredit för var och en som börjar betala."
+        }
+      }
+    },
+    "courses": {
+      "eyebrow": "För starta eget- och omställningskurser",
+      "title": "Dina deltagare startar företag. Deras fakturering kan börja redan på lektionen.",
+      "seoTitle": "Fakturering för starta eget-kurser och inkubatorer",
+      "lead": "För omställningskurser via arbetsförmedlingen, startprogram som CzechInvests och inkubatorer. Deltagarna utfärdar sin första faktura under kursen, gratis, med en kod du delar ut vid första träffen.",
+      "demoButton": "Öppna det tomma demot",
+      "offerTitle": "Det här erbjuder vi din kurs",
+      "offers": {
+        "free": {
+          "title": "Gratis under kursen",
+          "body": "Deltagarna använder den betalda planen gratis under kursens längd och lite till, så att även de första riktiga fakturorna täcks."
+        },
+        "code": {
+          "title": "En kod för hela gruppen",
+          "body": "En enda QR-kod eller lösenfras för varje kursomgång. Ingen behöver samla in e-postadresser eller skapa konton."
+        },
+        "lessons": {
+          "title": "Färdiga lektioner",
+          "body": "Korta lektioner om fakturering, moms och betalningar som lärarna kan använda som de är eller plocka delar ur."
+        },
+        "empty": {
+          "title": "En start som ”nystartat”",
+          "body": "Demot öppnas som ett tomt nytt företag: inga exempeldokument, bara de inställningar en nybörjare behöver."
+        },
+        "noAccounts": {
+          "title": "Var och en lägger upp sitt eget företag",
+          "body": "Deltagarna anger sitt eget organisationsnummer och bankkonto. Data tillhör dem, inte kursen."
+        },
+        "lecturer": {
+          "title": "Hjälp för lärare",
+          "body": "Vi går gärna igenom appen med era lärare före första omgången, online, på ungefär en halvtimme."
+        }
+      },
+      "lesson": {
+        "title": "En lektion som slutar med en riktig faktura",
+        "lead": "En enkel disposition som ryms i ett pass:",
+        "points": [
+          "Vad en giltig faktura måste innehålla och varför",
+          "Lägga upp det nya företaget: organisationsnummer, adress, bankkonto",
+          "Utfärda en första faktura med QR-kod för betalning",
+          "Registrera en betalning och skicka en vänlig påminnelse",
+          "Vad redovisningskonsulten eller skattemyndigheten vill ha vid årets slut"
+        ],
+        "link": "Lektioner för skolor och kurser"
+      },
+      "faq": [
+        {
+          "q": "Vem kan använda kurserbjudandet?",
+          "a": "Alla kurser som hjälper människor att starta företag: omställningskurser, startprogram, inkubatorer och acceleratorer. Skriv till oss så sätter vi upp en kod för er nästa omgång."
+        },
+        {
+          "q": "Vad händer när gratisperioden tar slut?",
+          "a": "Deltagarna kan stanna på gratisplanen eller välja en betald. Ingenting debiteras automatiskt och ingen förlorar sina fakturor."
+        },
+        {
+          "q": "Kan deltagarna öva utan att ha ett riktigt företag än?",
+          "a": "Ja. Det tomma demot fungerar utan registrering, och ett demoföretag kan senare flyttas till ett riktigt konto."
+        },
+        {
+          "q": "Ser kursen deltagarnas fakturor?",
+          "a": "Nej. Kursen ser bara hur många som gått med via dess kod. Varje företags data förblir privata."
+        }
+      ],
+      "mailSubject": "Billanta för vår kurs",
+      "contactTitle": "Få en kod till er nästa kurs",
+      "contactBody": "Berätta när kursen startar och hur många deltagare den har. Vi skickar koden, en affisch och lektionerna före första träffen."
+    },
+    "coworkings": {
+      "eyebrow": "För coworkingytor",
+      "title": "En QR-kod på väggen, en förmån för varje medlem",
+      "seoTitle": "Faktureringsförmån för coworkingmedlemmar",
+      "lead": "De flesta coworkingmedlemmar är frilansare som fakturerar varje månad. Ge dem en bättre start i Billanta som en del av medlemskapet, med en permanent kod som aldrig behöver uppdateras.",
+      "demoButton": "Prova demot",
+      "offerTitle": "Det här erbjuder vi er coworking",
+      "offers": {
+        "permanent": {
+          "title": "En permanent kod",
+          "body": "En QR-kod och lösenfras för alla medlemmar, nu och senare. Nya medlemmar använder bara samma."
+        },
+        "benefit": {
+          "title": "En medlemsförmån",
+          "body": "En gratisperiod eller en rabatt på den betalda planen, som ni kan lista bland medlemsförmånerna."
+        },
+        "credit": {
+          "title": "Kredit för coworkingytan",
+          "body": "För varje medlemsföretag som börjar betala får coworkingytan kredit (som standard upp till {reward} krediter, baserat på den första betalningen). Större upplägg kommer vi överens om individuellt."
+        },
+        "poster": {
+          "title": "En affisch för väggen",
+          "body": "En utskrivbar affisch i A4 eller A3 med er kod, för köket, receptionen eller mötesrummet."
+        },
+        "qr": {
+          "title": "En QR-kod för skärmar och chattar",
+          "body": "Samma kod fungerar på en skärm i entrén, i ert nyhetsbrev eller i medlemmarnas gruppchatt."
+        },
+        "members": {
+          "title": "Ingen administration för er",
+          "body": "Medlemmarna registrerar sig själva. Ni hanterar inga konton, licenser eller avslut."
+        }
+      },
+      "faq": [
+        {
+          "q": "Går koden någonsin ut?",
+          "a": "Nej, en coworkingkod är permanent om ni inte ber oss ändra den. Affischer ni skriver ut i dag fortsätter att fungera."
+        },
+        {
+          "q": "Måste vi själva använda Billanta?",
+          "a": "Nej. Krediten kan gå till ert eget abonnemang om ni använder det, och för större gemenskaper kommer vi överens om en annan belöning."
+        },
+        {
+          "q": "Kan vi se vem som registrerat sig?",
+          "a": "Ni ser antalet registreringar och betalande företag, inte deras namn eller fakturor."
+        }
+      ],
+      "mailSubject": "Billanta för vår coworking",
+      "contactTitle": "Få en kod till er coworking",
+      "contactBody": "Berätta vad lokalen heter och ungefär hur många medlemmar den har. Vi skickar koden och en affisch att skriva ut."
+    },
+    "communities": {
+      "eyebrow": "För föreningar och nätverk",
+      "title": "En medlemsförmån som er gemenskap faktiskt använder",
+      "seoTitle": "Faktureringsförmån för föreningar och frilansnätverk",
+      "lead": "För föreningar för egenföretagare, fackförbund och yrkesgrupper, och för Facebook- eller Discordgrupper för frilansare. En medlemskod, en föreläsning om fakturering om ni vill och kredit för gemenskapen.",
+      "demoButton": "Prova demot",
+      "offerTitle": "Det här erbjuder vi er gemenskap",
+      "offers": {
+        "code": {
+          "title": "En medlemskod",
+          "body": "En kod för alla medlemmar, som ni delar i nyhetsbrevet, medlemssidorna eller ett fäst inlägg."
+        },
+        "benefit": {
+          "title": "En förmån för medlemmarna",
+          "body": "En gratisperiod eller en rabatt på den betalda planen, en konkret förmån ni kan nämna i ert erbjudande."
+        },
+        "talk": {
+          "title": "En föreläsning eller ett webbinarium (valfritt)",
+          "body": "Ett kort, praktiskt pass om fakturering, momsdatum och att få betalt i tid. Ingen säljpitch."
+        },
+        "credit": {
+          "title": "Kredit för gemenskapen",
+          "body": "För varje medlemsföretag som börjar betala tjänar gemenskapen kredit (som standard upp till {reward} krediter, baserat på den första betalningen)."
+        },
+        "online": {
+          "title": "Gjort för grupper online",
+          "body": "En länk och en QR-kod som fungerar i ett inlägg, en chatt eller en stream. Medlemmarna kan prova demot först, utan registrering."
+        },
+        "members": {
+          "title": "Medlemmarna förblir självständiga",
+          "body": "Varje medlem har sitt eget företag och sina egna data. Gemenskapen hanterar ingens konto."
+        }
+      },
+      "faq": [
+        {
+          "q": "Finns det någon minsta gruppstorlek?",
+          "a": "Nej. En lokal förening med trettio medlemmar är lika välkommen som en grupp med tusentals."
+        },
+        {
+          "q": "Vad tar föreläsningen upp?",
+          "a": "Det era medlemmar behöver: en första faktura, gränser för momsregistrering, påminnelser, att arbeta med en redovisningskonsult. Ungefär 30 till 45 minuter, online eller på plats."
+        },
+        {
+          "q": "Kan vi se vad våra medlemmar fakturerar?",
+          "a": "Nej. Ni ser bara hur många medlemmar som gått med och hur många som betalar. Deras företag förblir privata."
+        }
+      ],
+      "mailSubject": "Billanta för vår gemenskap",
+      "contactTitle": "Få en medlemskod",
+      "contactBody": "Berätta om er gemenskap och om ni vill ha en föreläsning. Vi skickar koden, en QR-kod och en kort text till era medlemmar."
+    },
+    "expats": {
+      "eyebrow": "För expats och digitala nomader",
+      "title": "Fakturering i Tjeckien och Slovakien, på engelska",
+      "seoTitle": "Fakturering för expats och frilansare i Tjeckien och Slovakien",
+      "lead": "För utlänningar som driver enskild firma eller bolag i Tjeckien eller Slovakien, och för de relocation-byråer, expatgrupper och coworkingytor som hjälper dem. Appen och fakturorna talar engelska; reglerna är de lokala.",
+      "demoButton": "Öppna demot på engelska",
+      "offerTitle": "Det här får du",
+      "offers": {
+        "english": {
+          "title": "Appen och fakturorna på engelska",
+          "body": "Använd hela appen på engelska och utfärda fakturor på engelska, eller på två språk sida vid sida."
+        },
+        "currencies": {
+          "title": "EUR, CZK och andra valutor",
+          "body": "Fakturera i euro eller någon annan valuta. Momsen i tjeckiska kronor läggs till utifrån tjeckiska centralbankens kurs."
+        },
+        "reverseCharge": {
+          "title": "Omvänd skattskyldighet för EU-kunder",
+          "body": "Fakturor till momsregistrerade i andra EU-länder får rätt notering och lämnar momsen till kunden."
+        },
+        "checks": {
+          "title": "Kontroller innan du skickar",
+          "body": "Appen varnar när något som lagen kräver saknas, så att en tjeckisk redovisningskonsult inte skickar tillbaka fakturan."
+        },
+        "recurring": {
+          "title": "Återkommande fakturor",
+          "body": "Ett månatligt arvode till en utländsk kund kan gå ut av sig självt, med en QR-kod för lokala kunder."
+        },
+        "remote": {
+          "title": "Fungerar var du än är",
+          "body": "I webbläsaren och i mobilen, från Prag, Bratislava eller var som helst."
+        }
+      },
+      "musts": {
+        "title": "Vad en tjeckisk eller slovakisk faktura måste innehålla",
+        "lead": "Kortversionen, för en frilansare eller ett litet bolag:",
+        "points": [
+          "Ditt namn eller företagsnamn, adress och organisationsnummer (IČO)",
+          "Kundens namn och adress, samt organisations- och momsnummer om kunden har sådana",
+          "Ett unikt fakturanummer, fakturadatum och förfallodatum",
+          "Vad du levererade, antal och pris",
+          "Om du är momsregistrerad: ditt momsnummer, skattepliktsdatum, momssats och momsbelopp, i CZK i Tjeckien och i EUR i Slovakien",
+          "Om du inte är momsregistrerad är det god praxis att skriva det på fakturan",
+          "För en momsregistrerad EU-kund: båda momsnumren och noteringen om omvänd skattskyldighet"
+        ],
+        "note": "En sammanfattning, inte skatterådgivning. Detaljerna beror på din situation; guiderna nedan går djupare.",
+        "readMore": "Läs mer",
+        "links": {
+          "requiredFields": "Kontroll av obligatoriska uppgifter",
+          "currencies": "Fakturor i utländsk valuta",
+          "bilingual": "Tvåspråkiga fakturor",
+          "fx": "Tjeckiska centralbankens växelkurser",
+          "identified": "Identifierad person för moms",
+          "vatFiling": "Momsdeklaration och kontrollrapport"
+        }
+      },
+      "faq": [
+        {
+          "q": "Måste jag kunna tjeckiska eller slovakiska för att använda den?",
+          "a": "Nej. Appen, fakturorna, e-posten till kunder och hjälpen finns på engelska."
+        },
+        {
+          "q": "Kan jag fakturera i euro från Tjeckien?",
+          "a": "Ja. Du kan fakturera i EUR eller en annan valuta. Om du är momsregistrerad i Tjeckien visas momsbeloppet även i CZK, som appen fyller i utifrån tjeckiska centralbankens kurs."
+        },
+        {
+          "q": "Min kund är ett företag i Tyskland. Vad ändras?",
+          "a": "Om kunden är momsregistrerad går fakturan oftast ut utan tjeckisk moms med omvänd skattskyldighet, med båda momsnumren på den. Du kan också behöva lämna en periodisk sammanställning."
+        },
+        {
+          "q": "Vi hjälper expats att flytta. Kan vi erbjuda detta till våra kunder?",
+          "a": "Ja. Vi skapar en kod för era kunder med en förmån, och ni tjänar kredit för varje företag som börjar betala."
+        }
+      ],
+      "mailSubject": "Billanta för expats",
+      "contactTitle": "Hjälper ni expats att komma i ordning?",
+      "contactBody": "Relocation-byråer, expatgemenskaper och coworkingytor får en kod för sina kunder eller medlemmar. Skriv till oss på engelska, tjeckiska eller slovakiska."
+    },
+    "banks": {
+      "eyebrow": "För banker",
+      "title": "Fakturering för era kunder med företagskonto",
+      "seoTitle": "Partnerskap för banker – fakturering för företagskunder",
+      "lead": "Småföretag öppnar ett konto hos er och letar sedan efter ett sätt att fakturera. Erbjud dem Billanta som en del av kontot: fakturor med ert kontonummer och QR-betalning, betalningar som matchas automatiskt och en samprofilerad kod.",
+      "demoButton": "Prova demot",
+      "offerTitle": "Vad ett partnerskap kan omfatta",
+      "offers": {
+        "clients": {
+          "title": "Ett erbjudande för nya företagskonton",
+          "body": "En gratisperiod eller en rabatt för kunder som öppnar ett företagskonto, som delas ut i er app, på kontoret eller i välkomstmejlet."
+        },
+        "sync": {
+          "title": "Banksynk och matchning av betalningar",
+          "body": "Inkommande betalningar matchas automatiskt mot fakturor, så att era kunder ser vad som är betalt utan att exportera kontoutdrag."
+        },
+        "cobranded": {
+          "title": "Samprofilerade koder",
+          "body": "En kod och en landningssida med båda varumärkena, med den förmån ni väljer för era kunder."
+        },
+        "onboarding": {
+          "title": "En snabb start för nya företag",
+          "body": "Många nya kontoinnehavare håller på att starta företag. De får en färdig faktura med ert konto och QR-kod på några minuter."
+        },
+        "api": {
+          "title": "Integration",
+          "body": "Ett API och webhooks för fakturor och betalningar, och en direkt koppling för kontoutdrag där er bank erbjuder en."
+        },
+        "security": {
+          "title": "Dataskydd från grunden",
+          "body": "Varje företags data är isolerade på databasnivå, med säkerhetskopior och en granskningslogg."
+        }
+      },
+      "models": {
+        "title": "Så kan vi samarbeta",
+        "lead": "Vi anpassar omfattningen efter banken, från en enkel kod till en djupare integration:",
+        "points": [
+          "En förmånskod för kunder med företagskonto, med rapportering av registreringar",
+          "En samprofilerad landningssida och material för bankkontoren",
+          "En koppling för kontoutdrag för automatisk matchning av betalningar",
+          "En pilot med en begränsad grupp kunder före en bredare lansering"
+        ]
+      },
+      "faq": [
+        {
+          "q": "Behöver kunderna ett konto hos er bank för att använda Billanta?",
+          "a": "Nej. Billanta fungerar med alla banker. Ett partnerskap ger era kunder en förmån och en smidigare start med ert konto."
+        },
+        {
+          "q": "Ser Billanta kundernas bankdata?",
+          "a": "Bara det kunden själv kopplar, och bara för att matcha betalningar mot fakturor. Varje företags data förblir privata."
+        },
+        {
+          "q": "Hur lång tid tar en pilot?",
+          "a": "En förmånskod kan vara igång inom några dagar. En integration för kontoutdrag beror på bankens gränssnitt; vi gör planen tillsammans."
+        }
+      ],
+      "mailSubject": "Billanta och vår bank",
+      "contactTitle": "Låt oss prata om ett partnerskap",
+      "contactBody": "Skriv till oss med kontaktperson och vad ni har i tankarna. Vi tar fram ett förslag anpassat för er bank."
+    },
+    "hosting": {
+      "eyebrow": "För hostingleverantörer",
+      "title": "Fakturering för kunder som tjänar pengar på era servrar",
+      "seoTitle": "Partnerprogram för spelserver- och webbhotell",
+      "lead": "För leverantörer av Minecraft- och andra spelservrar, webbhotell och VPS-leverantörer. Många av era kunder säljer ranker via Tebex, driver en webbutik eller fakturerar kunder. Ge dem fakturering som passar, med en kod från oss.",
+      "demoButton": "Prova demot",
+      "offerTitle": "Det här erbjuder vi er och era kunder",
+      "offers": {
+        "code": {
+          "title": "En kod för era kunder",
+          "body": "En kod för er kundportal, kunskapsbas, nyhetsbrev eller Discord. Kunderna registrerar sig själva."
+        },
+        "benefit": {
+          "title": "En förmån de kommer att använda",
+          "body": "En gratisperiod eller en rabatt på en betald plan, som vi kommer överens om med er. Något konkret att lista bredvid era hostingpaket."
+        },
+        "credit": {
+          "title": "Kredit för er",
+          "body": "För varje kundföretag som börjar betala får ni kredit (som standard upp till {reward} krediter, baserat på den första betalningen)."
+        },
+        "guide": {
+          "title": "En guide för era kunder",
+          "body": "En kort artikel om inkomster från Tebex eller en webbutik: vad som räknas som inkomst, utländsk valuta, momsgränsen. Fri att publicera på er webbplats."
+        },
+        "listing": {
+          "title": "En plats på vår partnersida",
+          "body": "Med ert samtycke listar vi er bland Billantas partner, med en tydligt angiven partnerlänk."
+        },
+        "private": {
+          "title": "Kundernas data förblir deras",
+          "body": "Ni ser hur många kunder som kom och hur många som betalar. Ni ser aldrig deras fakturor."
+        }
+      },
+      "customers": {
+        "title": "Det här brottas era kunder med",
+        "lead": "Typiska frågor från dem som tjänar pengar på en server eller en webbplats:",
+        "points": [
+          "Utbetalningar från Tebex kommer i euro, pund eller dollar och måste räknas om till kronor för skatten.",
+          "En server eller butik som växer snabbt kan passera gränsen för momsregistrering utan att någon märker det. Billanta visar var de ligger.",
+          "Sponsorer, partner och kunder vill ha en ordentlig faktura med QR-kod för betalning.",
+          "Inkomster från plattformar kommer utan faktura, men de måste ändå bokföras."
+        ],
+        "note": "Billanta läser in utbetalningar från Tebex, BuiltByBit, Paddle eller Gumroad från deras export och tar fram underlagen."
+      },
+      "faq": [
+        {
+          "q": "Arbetar ni bara med Minecraft-hosting?",
+          "a": "Nej. Alla spelserver-, webb- och VPS-leverantörer i Tjeckien eller Slovakien vars kunder driver företag är välkomna."
+        },
+        {
+          "q": "Kan vi lägga koden i vår kundportal?",
+          "a": "Ja. Ni får en länk och en QR-kod som fungerar i en kundportal, ett e-postmeddelande eller ett Discordmeddelande."
+        },
+        {
+          "q": "Behöver ni något från våra system?",
+          "a": "Nej. Det finns inget att integrera. Kunderna registrerar sig själva via länken."
+        }
+      ],
+      "mailSubject": "Billanta för våra hostingkunder",
+      "contactTitle": "Få en kod till era kunder",
+      "contactBody": "Berätta om er hosting och era kunder. Vi skickar en kod, en QR-kod och en kort text ni kan använda."
+    },
+    "sellers": {
+      "eyebrow": "För e-handelsplattformar",
+      "title": "Fakturering för handlare som säljer via er",
+      "seoTitle": "Partnerprogram för e-handelsplattformar och betalningsleverantörer",
+      "lead": "För e-handelsplattformar, marknadsplatser, betalningsleverantörer och e-handelsbyråer. Utöver beställningar hanterar era handlare fakturor till företag, utbetalningar från kortbetalningar och underlag till redovisningskonsulten. Ge dem fakturering för det, med en kod från oss.",
+      "demoButton": "Prova demot",
+      "offerTitle": "Det här erbjuder vi er och era handlare",
+      "offers": {
+        "code": {
+          "title": "En kod för era handlare",
+          "body": "En kod för er administrationspanel, hjälpcenter, nyhetsbrev eller introduktionen av nya butiker. Handlarna registrerar sig själva."
+        },
+        "benefit": {
+          "title": "En förmån de kommer att använda",
+          "body": "En gratisperiod eller en rabatt på en betald plan, som vi kommer överens om med er. Något konkret för er lista över tillägg."
+        },
+        "credit": {
+          "title": "Kredit för er",
+          "body": "För varje handlarföretag som börjar betala får ni kredit (som standard upp till {reward} krediter, baserat på den första betalningen)."
+        },
+        "api": {
+          "title": "API och webhooks",
+          "body": "Den som vill ha mer kan koppla Billanta via REST-API:t och webhooks. Vi har inget färdigt tillägg för er plattform än och pratar gärna om ett."
+        },
+        "guide": {
+          "title": "En guide för era handlare",
+          "body": "En kort artikel om fakturering från en webbutik: fakturor till företag, kortbetalningar, utländsk valuta och momsgränsen. Fri att publicera på er webbplats."
+        },
+        "private": {
+          "title": "Handlarnas data förblir deras",
+          "body": "Ni ser hur många handlare som kom och hur många som betalar. Ni ser aldrig deras fakturor."
+        }
+      },
+      "customers": {
+        "title": "Det här brottas era handlare med",
+        "lead": "Typiska frågor från små webbutiker och säljare:",
+        "points": [
+          "Utbetalningar från Stripe, PayPal eller Revolut måste matchas mot fakturor. Billanta kan läsa in dem.",
+          "Försäljning utomlands innebär fakturor i euro med centralbankens kurs och omräkning till kronor för momsen.",
+          "Företagskunder vill ha en ordentlig faktura med organisationsnummer, momsnummer och QR-kod för betalning, inte bara en orderbekräftelse.",
+          "Vid månadens slut vill redovisningskonsulten ha underlagen på ett ställe och i ett format som går att importera."
+        ],
+        "note": "Billanta utfärdar inte dokument för beställningar av sig själv. En koppling till en viss plattform kan byggas via API:t."
+      },
+      "faq": [
+        {
+          "q": "Vem är partnerskapet till för?",
+          "a": "För e-handelsplattformar, marknadsplatser, betalningsleverantörer, e-handelsbyråer och alla andra som arbetar med handlare i Tjeckien eller Slovakien."
+        },
+        {
+          "q": "Måste vi integrera något?",
+          "a": "Nej. Det räcker att dela en länk eller en kod. En API-integration är ett alternativ, inget krav."
+        },
+        {
+          "q": "Var kan vi publicera koden?",
+          "a": "Var som helst: i er administrationspanel, hjälpcentret, ett e-postmeddelande eller ett webbinarium. Ni får en länk, en QR-kod och en kort text."
+        }
+      ],
+      "mailSubject": "Billanta för våra handlare",
+      "contactTitle": "Få en kod till era handlare",
+      "contactBody": "Berätta om er plattform och era handlare. Vi skickar en kod, en QR-kod och en kort text ni kan använda."
+    }
+  },
+  "learnPages": {
+    "common": {
+      "toolsTitle": "Verktyg och guider",
+      "toolsLead": "Gratis och utan registrering. Räkna, kontrollera och läs mer.",
+      "nextTitle": "Vart härnäst",
+      "faqTitle": "Vanliga frågor",
+      "signup": "Skapa ett gratis konto",
+      "demo": "Prova demot",
+      "more": "Mer",
+      "allRoles": "Alla roller",
+      "pages": {
+        "first": {
+          "title": "Din första faktura",
+          "body": "Vad en faktura måste innehålla i Tjeckien och Slovakien, och hur du utfärdar en steg för steg."
+        },
+        "beginners": {
+          "title": "Fakturering för nybörjare",
+          "body": "Inte momsregistrerad, den första kunden, numrering, betalningar och påminnelser."
+        },
+        "advanced": {
+          "title": "Fakturering för vana användare",
+          "body": "Momsregistrerade, omvänd skattskyldighet, utländska kunder, återkommande fakturor och API:t."
+        },
+        "schools": {
+          "title": "För skolor",
+          "body": "Lär ut fakturering i en riktig app, med ett tomt företag för varje elev."
+        },
+        "roles": {
+          "title": "Roller i teamet",
+          "body": "Ägare, administratör, redovisningskonsult och endast läsning: vem ser vad och vem får ändra."
+        },
+        "accountants": {
+          "title": "För redovisningskonsulter",
+          "body": "Åtkomst till klienter, bokföringsexporter och momsunderlag på ett ställe."
+        },
+        "owners": {
+          "title": "För företagsägare",
+          "body": "Full överblick, ditt team, abonnemanget, säkerhetskopior och flera företag under en inloggning."
+        },
+        "assistants": {
+          "title": "För assistenter och kontorschefer",
+          "body": "Administratörsrollen, eller smalare åtkomst till bara fakturor eller utgifter."
+        }
+      },
+      "basicsTitle": "Grunderna i fakturering"
+    },
+    "firstInvoice": {
+      "seoTitle": "Din första faktura: vad den måste innehålla och hur du utfärdar den",
+      "eyebrow": "En guide för nybörjare",
+      "title": "Din första faktura",
+      "lead": "Vad en faktura måste innehålla i Tjeckien och Slovakien, hur du utfärdar en steg för steg och vilka misstag du ska undvika. Utan juridisk jargong.",
+      "guestCta": "Skapa en faktura utan registrering",
+      "demoCta": "Prova på ett tomt företag",
+      "contentTitle": "Vad som måste stå på fakturan",
+      "contentLead": "Ett företag som inte är momsregistrerat behöver färre uppgifter än ett som är det. Billanta kontrollerar mot dina inställningar att inget saknas.",
+      "alwaysLabel": "Alltid",
+      "vatLabel": "Även för momsregistrerade",
+      "countries": {
+        "cz": {
+          "title": "Tjeckien",
+          "always": [
+            "Ditt namn eller företagsnamn, säte och organisationsnummer (IČO)",
+            "Din registrering (en enskild näringsidkare kan ange registreringen i näringsregistret)",
+            "Kunden: namn, adress och, för ett företag, dess IČO",
+            "Ett unikt fakturanummer från din nummerserie",
+            "Fakturadatum och förfallodatum",
+            "Vad du fakturerar, antal och pris",
+            "Summan och hur betalningen ska ske; vid överföring kontonummer och variabelsymbol"
+          ],
+          "vat": [
+            "Ditt momsnummer (DIČ) och kundens",
+            "Skattepliktsdatumet (DUZP)",
+            "À-pris utan moms och eventuell rabatt",
+            "Beskattningsunderlag, momssats (21 % eller 12 %) och momsbelopp i CZK",
+            "Vid omvänd skattskyldighet en mening om att kunden redovisar skatten"
+          ],
+          "law": "Enligt § 435 i civillagen och § 29 i momslagen."
+        },
+        "sk": {
+          "title": "Slovakien",
+          "always": [
+            "Ditt namn eller firmanamn, säte och IČO",
+            "Din registrering i handels- eller näringsregistret, inklusive registreringsnummer",
+            "Kunden: namn, adress och, för ett företag, dess IČO",
+            "Ett unikt löpande fakturanummer",
+            "Fakturadatum och förfallodatum",
+            "Vad du fakturerar, antal och pris",
+            "Summan och hur betalningen ska ske; vid överföring IBAN och variabelsymbol"
+          ],
+          "vat": [
+            "Ditt momsnummer (IČ DPH) och kundens",
+            "Datum för leveransen av varan eller tjänsten",
+            "À-pris utan moms och eventuell rabatt",
+            "Beskattningsunderlag, momssats (23 %, 19 % eller 5 %) och momsbelopp i euro",
+            "Vid omvänd skattskyldighet orden ”prenesenie daňovej povinnosti”"
+          ],
+          "law": "Enligt § 3a i handelslagen och § 74 i momslagen."
+        }
+      },
+      "stepsTitle": "Steg för steg",
+      "steps": [
+        {
+          "title": "Fyll i dina uppgifter",
+          "body": "Ange ditt IČO så hämtas företagsuppgifterna från det tjeckiska eller slovakiska företagsregistret. Lägg till ditt bankkonto."
+        },
+        {
+          "title": "Lägg till kunden",
+          "body": "Kundens IČO räcker också. För en privatperson anger du namn och adress."
+        },
+        {
+          "title": "Beskriv vad du fakturerar",
+          "body": "Arbetet eller varorna, antal och pris. Var konkret: ”Logotyp, 3 varianter” hellre än ”tjänster”."
+        },
+        {
+          "title": "Kontrollera datumen",
+          "body": "Fakturadatumet är i dag, förfallodatumet oftast 14 dagar senare. En momsregistrerad lägger till leveransdatumet och utfärdar inom 15 dagar från det."
+        },
+        {
+          "title": "Utfärda och skicka",
+          "body": "Fakturan får nästa nummer i din serie och en QR-kod för betalning. Skicka den med e-post eller ladda ner PDF-filen."
+        },
+        {
+          "title": "Håll koll på betalningen",
+          "body": "Markera den som betald när pengarna kommer, eller låt bankbetalningarna matchas av sig själva. Efter förfallodatumet skickar du en påminnelse."
+        }
+      ],
+      "mistakesTitle": "Vanliga misstag",
+      "mistakes": {
+        "vatShown": {
+          "title": "Moms på fakturan från en som inte är momsregistrerad",
+          "body": "Om du inte är momsregistrerad ska du utelämna momsen. Skriver du den på fakturan är du skyldig staten den."
+        },
+        "numbering": {
+          "title": "Luckor och dubbla nummer",
+          "body": "Numren ska följa på varandra utan upprepningar. Billanta tilldelar dem själv när du utfärdar."
+        },
+        "buyer": {
+          "title": "Fel kunduppgifter",
+          "body": "Ett stavfel i namnet eller IČO försenar betalningen. Uppgifter som hämtas från registret är exakta."
+        },
+        "dates": {
+          "title": "Sena eller felaktiga datum",
+          "body": "En momsregistrerad behöver rätt leveransdatum och måste utfärda inom 15 dagar från leveransen."
+        },
+        "editing": {
+          "title": "Att skriva om en utfärdad faktura",
+          "body": "Skriv inte över en utfärdad faktura. Rätta ett misstag med en kreditfaktura och en ny faktura."
+        },
+        "copies": {
+          "title": "Förlorade kopior",
+          "body": "Fakturor måste sparas i flera år. De ligger kvar i appen, och du kan ställa in säkerhetskopior."
+        }
+      },
+      "ctaBox": {
+        "title": "Prova först",
+        "body": "Demot ger dig ett tomt företag, och din första faktura tar några minuter. Ingenting skickas någonstans."
+      },
+      "faq": [
+        {
+          "q": "Behöver jag ett Billanta-konto för min första faktura?",
+          "a": "Nej. Du kan utfärda en enstaka faktura utan att registrera dig. Ett konto hjälper när du vill ha nummerserier, uppföljning av betalningar och allt på ett ställe."
+        },
+        {
+          "q": "Behöver en faktura en stämpel eller en underskrift?",
+          "a": "Nej, lagen kräver ingetdera. Det är de obligatoriska uppgifterna som räknas."
+        },
+        {
+          "q": "Kan jag fakturera utan IČO?",
+          "a": "Fakturor utfärdas av företag, så du behöver ett IČO. En privatperson utan näringstillstånd hanterar tillfälliga inkomster på ett annat sätt."
+        },
+        {
+          "q": "Vilket förfallodatum ska jag sätta?",
+          "a": "14 dagar är vanligt. Mellan företag utgår lagen från en gräns (30 dagar i Tjeckien, 60 i Slovakien) om ni inte uttryckligen kommer överens om något annat."
+        },
+        {
+          "q": "Räcker det med en PDF via e-post?",
+          "a": "Ja. En elektronisk faktura är lika giltig som en på papper om kunden godkänner det, vilket är normalt i dag."
+        },
+        {
+          "q": "Vad gör jag om jag har gjort ett fel på fakturan?",
+          "a": "Så länge den är ett utkast redigerar du den bara. En utfärdad faktura rättas med en kreditfaktura, följd av en ny faktura."
+        }
+      ]
+    },
+    "beginners": {
+      "seoTitle": "Fakturering för nybörjare: inte momsregistrerad, första kunden",
+      "eyebrow": "Fakturering för nybörjare",
+      "title": "Startar du företag? Fakturera så här",
+      "lead": "Grunderna för enskilda näringsidkare som inte är momsregistrerade: den första kunden, numrering, betalningar, påminnelser och när du blir momsregistrerad.",
+      "topicsTitle": "Det här behöver du veta",
+      "topics": {
+        "nonVat": {
+          "title": "Inte momsregistrerad",
+          "body": "Du fakturerar utan moms och lämnar momsen helt utanför fakturan. Lägg bara till en rad om att du inte är momsregistrerad."
+        },
+        "firstCustomer": {
+          "title": "Den första kunden",
+          "body": "Kom överens om pris, omfattning och förfallodatum i förväg. Ett e-postmeddelande som gör affären tydlig räcker."
+        },
+        "numbering": {
+          "title": "Numrering",
+          "body": "Välj en serie, till exempel år och löpnummer (2026001). Billanta tilldelar nummer själv och fortsätter in i det nya året."
+        },
+        "payment": {
+          "title": "Att få betalt",
+          "body": "Ange ditt kontonummer och din variabelsymbol. Kunden skannar QR-koden i sin bankapp och skriver ingenting."
+        },
+        "reminders": {
+          "title": "Påminnelser",
+          "body": "När en betalning inte kommer skickar Billanta en vänlig påminnelse till kunden efter förfallodatumet. Du väljer när."
+        },
+        "tax": {
+          "title": "Skatter och avgifter",
+          "body": "Fakturorna är underlaget för din deklaration. Räkna ut schablonavdrag eller den tjeckiska schablonskatten med kalkylatorerna nedan."
+        }
+      },
+      "vatTitle": "När du blir momsregistrerad",
+      "vatLead": "Gränsen räknas på din omsättning under ett kalenderår. Billanta kan visa hur långt ifrån den du är.",
+      "vat": {
+        "cz": {
+          "title": "Tjeckien",
+          "points": [
+            "Gränsen är 2 000 000 CZK i omsättning under ett kalenderår",
+            "Passerar du den blir du momsregistrerad från den 1 januari året därpå",
+            "Om omsättningen överstiger 2 536 500 CZK är du momsregistrerad från dagen efter",
+            "Du kan också registrera dig frivilligt, till exempel om du mest säljer till momsregistrerade"
+          ]
+        },
+        "sk": {
+          "title": "Slovakien",
+          "points": [
+            "Gränsen är 50 000 EUR i omsättning under ett kalenderår",
+            "Passerar du den måste du ansöka om registrering; du är momsregistrerad från dagen efter att den beviljats",
+            "Om omsättningen överstiger 62 500 EUR blir du momsregistrerad redan med den leverans som passerade gränsen",
+            "Du kan också registrera dig frivilligt"
+          ]
+        }
+      },
+      "monthTitle": "Din första månad med fakturering",
+      "month": [
+        {
+          "title": "Lägg upp ditt företag",
+          "body": "IČO, adress, bankkonto och nummerserie. Med registret tar det några minuter."
+        },
+        {
+          "title": "Utfärda din första faktura",
+          "body": "Helst direkt när arbetet är klart, så att betalningen inte dröjer."
+        },
+        {
+          "title": "Registrera utgifter",
+          "body": "Fotografera eller ladda upp kvitton. De ingår i din översikt och din deklaration."
+        },
+        {
+          "title": "Kontrollera betalningar",
+          "body": "Koppla din bank eller markera betalningar för hand. Översikten visar vem som är skyldig dig pengar."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Måste jag skriva att jag inte är momsregistrerad?",
+          "a": "Lagen kräver det inte strikt, men det är god praxis och besparar frågor. Billanta lägger till det åt dig."
+        },
+        {
+          "q": "Kan jag göra fakturor i Excel eller Word?",
+          "a": "Det kan du, men då måste du själv hålla koll på numrering, datum och kopior. En app gör det åt dig och glömmer ingenting."
+        },
+        {
+          "q": "Vad är den tjeckiska schablonskatten?",
+          "a": "En månatlig betalning som täcker inkomstskatt, social- och sjukförsäkring för tjeckiska enskilda näringsidkare under en viss inkomst. Den passar inte alla, så räkna på det."
+        },
+        {
+          "q": "Behöver jag en redovisningskonsult?",
+          "a": "Ofta inte i början, särskilt inte med schablonavdrag. När verksamheten växer bjuder du in din redovisningskonsult till Billanta, så ser hen underlagen själv."
+        },
+        {
+          "q": "Vad kostar Billanta?",
+          "a": "Grundläggande fakturering är gratis. Högre planer lägger till sådant som bankmatchning eller fler användare. Se prissidan för detaljer."
+        }
+      ]
+    },
+    "advanced": {
+      "seoTitle": "Fakturering för vana användare: moms, utländska kunder, återkommande fakturor, API",
+      "eyebrow": "Fakturering för vana användare",
+      "title": "När fakturering är en del av vardagen",
+      "lead": "För momsregistrerade och växande företag: omvänd skattskyldighet, utländska kunder, återkommande fakturor, matchning av betalningar, API:t, flera företag och roller i teamet.",
+      "topicsTitle": "Ämnen du stöter på förr eller senare",
+      "topics": {
+        "vat": {
+          "title": "Momsregistrerade",
+          "body": "Momssatser, leveransdatum och underlaget för din deklaration. Tjeckiska momsdeklarationer, kontrollrapporter och sammanställningar laddas ner som XML för EPO."
+        },
+        "reverseCharge": {
+          "title": "Omvänd skattskyldighet",
+          "body": "För vissa leveranser och för momsregistrerade i EU redovisar kunden skatten. Billanta frågar efter kundens momsnummer och lägger till den obligatoriska texten."
+        },
+        "foreign": {
+          "title": "Utländska kunder",
+          "body": "Fakturor i euro eller dollar, växelkursen för leveransdatumet och omräkningen för moms. Fakturor kan också vara tvåspråkiga."
+        },
+        "recurring": {
+          "title": "Återkommande fakturor",
+          "body": "Fakturera hyra eller ett fast arvode från en mall. Varje månad kommer en faktura med nästa nummer i serien."
+        },
+        "bank": {
+          "title": "Matchning av betalningar",
+          "body": "Bankbetalningar matchas via variabelsymbol och belopp. Betalda fakturor markeras av sig själva."
+        },
+        "api": {
+          "title": "API och webhooks",
+          "body": "Koppla din webbutik eller ditt eget system. Webhooks meddelar när en faktura har betalats, visats eller förfallit."
+        },
+        "companies": {
+          "title": "Flera företag",
+          "body": "En inloggning, separat bokföring. Du kan ha en annan roll i varje företag. Beror på din plan."
+        },
+        "roles": {
+          "title": "Roller i teamet",
+          "body": "En redovisningskonsult, en assistent eller en kollega med endast läsrätt ser och ändrar bara det hen ska."
+        },
+        "isdoc": {
+          "title": "ISDOC och e-fakturor",
+          "body": "Kundernas bokföringsprogram läser ISDOC-fakturor av sig själva, utan att något behöver skrivas in igen."
+        }
+      },
+      "switch": {
+        "title": "Byter du från en annan app?",
+        "body": "För över kontakter och utfärdade fakturor från CSV, Fakturoid eller BitFaktura. Numreringen fortsätter där du slutade.",
+        "cta": "Så byter du",
+        "compare": "Jämför med andra"
+      },
+      "faq": [
+        {
+          "q": "Vet Billanta när omvänd skattskyldighet ska användas?",
+          "a": "För en kund med momsnummer från ett annat EU-land föreslår den omvänd skattskyldighet och kontrollerar numret i VIES. För inhemska fall, som byggtjänster, slår du på det för fakturan."
+        },
+        {
+          "q": "Kan jag fakturera i utländsk valuta?",
+          "a": "Ja. För tjeckiska företag fylls ČNB:s kurs för leveransdatumet i vid utfärdandet och kan justeras för hand. Momsen räknas om till CZK."
+        },
+        {
+          "q": "Klarar Billanta den tjeckiska kontrollrapporten?",
+          "a": "Ja. För tjeckiska momsregistrerade tar den fram kontrollrapporten som XML med varje dokument, liksom momsdeklarationen och sammanställningen."
+        },
+        {
+          "q": "Finns API:t i alla planer?",
+          "a": "API:t och webhooks ingår i de betalda planerna. Se prissidan för detaljer."
+        },
+        {
+          "q": "Kan jag hantera flera företag?",
+          "a": "Ja, i den högsta planen. Varje företag har egna data, nummerserier, bank och team."
+        }
+      ]
+    },
+    "roles": {
+      "seoTitle": "Roller i teamet: ägare, administratör, redovisningskonsult och endast läsning",
+      "eyebrow": "Team och roller",
+      "title": "Roller i teamet",
+      "lead": "Bjud in din redovisningskonsult, en assistent eller en kollega. Alla ser bara det de behöver och ändrar bara det de får. Här är exakt vad.",
+      "featureLink": "Funktionen Team och roller",
+      "cards": {
+        "owner": {
+          "who": "Den som skapade företaget i Billanta",
+          "body": "Ser och gör allt. Ansvarar för företaget och är den enda som ställer in säkerhetskopior.",
+          "points": [
+            "All fakturering, utgifter, bank och rapporter",
+            "Teamet, abonnemanget, företagsinställningar och API-nycklar",
+            "Säkerhetskopior, och ingen annan",
+            "Ägarens roll kan inte ändras och ägaren kan inte tas bort"
+          ],
+          "link": "Mer för ägare"
+        },
+        "admin": {
+          "who": "Kontorschef, delägare, högra hand",
+          "body": "Driver företaget åt ägaren. Får göra nästan allt utom att ställa in säkerhetskopior.",
+          "points": [
+            "All fakturering, utgifter, bank och rapporter",
+            "Bjuder in kollegor och ställer in deras åtkomst",
+            "Företagsinställningar, abonnemang, API-nycklar, import av historik",
+            "Kopplar bankkonton"
+          ],
+          "link": "Mer för assistenter"
+        },
+        "accountant": {
+          "who": "Extern redovisningskonsult eller skatterådgivare",
+          "body": "Arbetar med dokument och exporter och håller sig utanför företagets administration.",
+          "points": [
+            "Fakturor, kontakter, utgifter och rapporter",
+            "Synkar banken men kopplar inte nya konton",
+            "Bokföringsexporter högst upp",
+            "Ser inte teamet, abonnemanget eller API-nycklarna"
+          ],
+          "link": "Mer för redovisningskonsulter"
+        },
+        "viewer": {
+          "who": "Delägare, investerare, granskare",
+          "body": "Tittar, ändrar ingenting. Passar alla som behöver överblicken.",
+          "points": [
+            "Läser fakturor, kontakter, utgifter, bank och rapporter",
+            "Kan inte utfärda, redigera eller ta bort något",
+            "Ser inte företagsinställningarna"
+          ]
+        }
+      },
+      "tableTitle": "Vem får göra vad",
+      "tableLead": "Standardåtkomsten för varje roll. För redovisningskonsult och endast läsning kan ägaren eller en administratör justera åtkomsten område för område.",
+      "table": {
+        "area": "Område",
+        "rows": {
+          "invoices": "Fakturor",
+          "contacts": "Kontakter",
+          "expenses": "Utgifter",
+          "bank": "Bank och betalningar",
+          "reports": "Rapporter och exporter",
+          "settings": "Företagsinställningar",
+          "team": "Team och abonnemang",
+          "import": "Import av historik",
+          "backups": "Säkerhetskopior"
+        },
+        "levels": {
+          "write": "Redigerar",
+          "read": "Läser",
+          "none": "Nej"
+        }
+      },
+      "tableNote": "Redovisningskonsulten synkar banken; nya konton kopplas av ägaren eller en administratör. Redovisningskonsulter kan själva slå på kalendern med förfallodatum under integrationer. Alla kan lämna ett företag eller skapa ett eget.",
+      "presetsTitle": "Färdiga profiler",
+      "presetsLead": "Välj en profil när du bjuder in någon så ställs åtkomsten in åt dig. Du kan justera den när som helst.",
+      "presets": {
+        "invoicer": {
+          "title": "Fakturerare",
+          "body": "Utfärdar fakturor och hanterar kontakter, läser banken. Ingen åtkomst till utgifter eller rapporter."
+        },
+        "expenses": {
+          "title": "Utgiftsassistent",
+          "body": "Registrerar utgifter och kvitton, läser fakturor och kontakter."
+        },
+        "auditor": {
+          "title": "Skatterådgivare / revisor",
+          "body": "Läser allt, ändrar ingenting. Perfekt för en granskning eller bokslutet."
+        },
+        "viewer": {
+          "title": "Endast läsning",
+          "body": "Ser fakturor, kontakter och utgifter. Inte banken eller rapporterna."
+        }
+      },
+      "demoTitle": "Se det med varje rolls ögon",
+      "demoLead": "Öppna demot som ägare, redovisningskonsult eller kollega med endast läsrätt. Översikten, menyn och inställningarna visar bara det den rollen kan göra.",
+      "faq": [
+        {
+          "q": "Hur många personer kan jag bjuda in?",
+          "a": "Det beror på din plan, från en enda användare till ett helt team. Se prissidan för detaljer."
+        },
+        {
+          "q": "Betalar min redovisningskonsult för ett konto?",
+          "a": "Nej. Du bjuder in hen via e-post och hen loggar in med sitt eget konto, som kan användas för flera klienter."
+        },
+        {
+          "q": "Vad ser en medlem på en sida hen inte kan använda?",
+          "a": "Menyn och översikten erbjuder bara det hen kan göra. Om hen öppnar en dold sida via en länk visas ett meddelande om att hen saknar åtkomst till den."
+        },
+        {
+          "q": "Kan jag ta reda på vem som ändrade vad?",
+          "a": "Ja. Ändringshistoriken visar vem som gjorde varje ändring, när, och det gamla och nya värdet."
+        },
+        {
+          "q": "Kan en person ha olika roller i olika företag?",
+          "a": "Ja. Till exempel ägare av sitt eget företag och redovisningskonsult hos en klient."
+        }
+      ]
+    },
+    "owners": {
+      "seoTitle": "Billanta för företagsägare: överblick, team och kontroll",
+      "eyebrow": "För ägare",
+      "title": "För företagsägare",
+      "lead": "Du skapar företaget i Billanta och har sista ordet. Du ser allt, bjuder in ditt team och bestämmer vem som får göra vad.",
+      "cardsTitle": "Vad du får som ägare",
+      "cards": {
+        "overview": {
+          "title": "Full överblick",
+          "body": "Vem som är skyldig dig, vad som har förfallit, omsättning och utgifter. Allt på en skärm, även i mobilen."
+        },
+        "team": {
+          "title": "Koll på ditt team",
+          "body": "Under Inställningar → Team bjuder du in din redovisningskonsult eller en assistent och justerar deras åtkomst område för område."
+        },
+        "audit": {
+          "title": "Ändringshistorik",
+          "body": "För varje faktura ser du vem som ändrade den, när och varför. Även när det var AI eller API:t."
+        },
+        "billing": {
+          "title": "Abonnemang och inställningar",
+          "body": "Du, eller en administratör, hanterar planen, företagsuppgifter, nummerserier och API-nycklar."
+        },
+        "backups": {
+          "title": "Säkerhetskopior bara via dig",
+          "body": "Bara ägaren bestämmer vart och hur ofta företagets data säkerhetskopieras. Ingen annan kan styra om dem."
+        },
+        "companies": {
+          "title": "Flera företag",
+          "body": "Lägg till ett företag till under samma inloggning. Data och team hålls åtskilda. Beror på din plan."
+        }
+      },
+      "stepsTitle": "Så bygger du ditt team",
+      "steps": [
+        {
+          "title": "Bjud in din redovisningskonsult",
+          "body": "Ange hens e-postadress och rollen Redovisningskonsult. Hen hämtar exporter och underlag själv, så du behöver inte skicka något."
+        },
+        {
+          "title": "Bjud in en assistent",
+          "body": "Ge en kontorschef rollen Administratör. Den som bara fakturerar får profilen Fakturerare."
+        },
+        {
+          "title": "Justera åtkomsten",
+          "body": "För redovisningskonsult och endast läsning slår du på eller av enskilda områden, som banken eller rapporterna."
+        },
+        {
+          "title": "Kontrollera historiken",
+          "body": "Aktivitet visar vem som ändrade vad. En utfärdad faktura kan bara korrigeras med en angiven orsak."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kan någon i teamet ta bort mig?",
+          "a": "Nej. Ägaren kan inte tas bort från företaget och ägarens roll kan inte ändras."
+        },
+        {
+          "q": "Varför ställer bara ägaren in säkerhetskopior?",
+          "a": "En säkerhetskopia innehåller alla företagets data, så bara den som ansvarar för företaget bestämmer vart den går."
+        },
+        {
+          "q": "Vad händer om min redovisningskonsult slutar?",
+          "a": "Ta bort hen under Inställningar → Team så upphör åtkomsten direkt. Data stannar hos företaget."
+        },
+        {
+          "q": "Kan jag se företaget så som min redovisningskonsult ser det?",
+          "a": "I demot, ja: öppna det i vyn för redovisningskonsult eller endast läsning."
+        }
+      ]
+    },
+    "assistants": {
+      "seoTitle": "Billanta för assistenter och kontorschefer",
+      "eyebrow": "För assistenter",
+      "title": "För assistenter och kontorschefer",
+      "lead": "Sköter du fakturor och pappersarbete åt någon annan? Billanta ger dig åtkomst som passar: hela företaget, eller bara fakturor eller utgifter.",
+      "cardsTitle": "Åtkomst du kan få",
+      "cards": {
+        "admin": {
+          "title": "Administratör",
+          "body": "Du driver företaget åt ägaren: fakturor, utgifter, bank, team och inställningar. Bara säkerhetskopiorna ligger kvar hos ägaren."
+        },
+        "invoicer": {
+          "title": "Fakturerare",
+          "body": "Du utfärdar fakturor och sköter kontakter. Du ser bankbetalningar, men inte utgifter eller rapporter."
+        },
+        "expenses": {
+          "title": "Utgiftsassistent",
+          "body": "Du registrerar utgifter och kvitton. Du ser fakturor och kontakter men ändrar dem inte."
+        },
+        "contacts": {
+          "title": "Kontakter från registret",
+          "body": "Lägg till en ny kund via IČO så hämtas uppgifterna från företagsregistret. Inget att skriva in igen."
+        },
+        "tailored": {
+          "title": "En app som passar din roll",
+          "body": "Översikten, menyn, sökningen och mobilnavigeringen visar bara de åtgärder du får utföra."
+        },
+        "limits": {
+          "title": "Tydliga gränser",
+          "body": "Inställningar du inte kan använda visar ett meddelande om att administratörer hanterar dem. Du kan inte förstöra något."
+        }
+      },
+      "stepsTitle": "Kom igång",
+      "steps": [
+        {
+          "title": "Acceptera inbjudan",
+          "body": "Ägaren bjuder in dig via e-post. Logga in med ditt konto eller skapa ett direkt."
+        },
+        {
+          "title": "Titta runt i översikten",
+          "body": "Startskärmen visar bara det du har åtkomst till: utkast, förfallodatum eller utgifter."
+        },
+        {
+          "title": "Utfärda eller registrera",
+          "body": "En fakturerare utfärdar en faktura, en utgiftsassistent laddar upp ett kvitto. Allt hamnar i ändringshistoriken."
+        },
+        {
+          "title": "Behöver du mer?",
+          "body": "Be ägaren eller en administratör att utöka din åtkomst. Ändringen gäller direkt."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Vad är skillnaden mellan en administratör och ägaren?",
+          "a": "En administratör får göra nästan allt som ägaren kan, men ställer inte in säkerhetskopior och kan inte ta bort ägaren eller ändra ägarens roll."
+        },
+        {
+          "q": "Kan jag arbeta för flera företag?",
+          "a": "Ja. En inloggning kan höra till flera företag, med en annan roll i varje."
+        },
+        {
+          "q": "Ser jag utgifter eller vinst som fakturerare?",
+          "a": "Nej. Profilen Fakturerare har ingen åtkomst till utgifter eller rapporter."
+        },
+        {
+          "q": "Vad händer om jag lämnar företaget?",
+          "a": "Du kan själv lämna ett företag när som helst. Fakturorna du utfärdade stannar hos företaget."
+        }
+      ]
+    }
+  },
   "invoiceTemplates": {
     "menu": "Fakturamallar",
     "indexTitle": "Tjeckiska fakturamallar – för momsregistrerade och icke momsregistrerade",
