@@ -3438,6 +3438,297 @@
         }
       }
     },
+    "import": {
+      "title": "Perėjimas iš kitos sistemos",
+      "description": "Kontaktai ir sąskaitos iš jūsų senos sistemos, peržiūrimi prieš išsaugant.",
+      "readOnly": "Importą paleisti gali tik įmonės savininkas arba administratorius.",
+      "template": "Atsisiųsti CSV šabloną",
+      "step1": {
+        "title": "Eksportas iš senos sistemos",
+        "hint": "Pakanka paprasto CSV failo (atskirto kabliataškiais, kableliais ar tabuliacija, UTF-8 arba Windows-1250). Stulpelių pavadinimai atpažįstami automatiškai: čekiški, slovakiški ir angliški."
+      },
+      "sources": {
+        "fakturoid": {
+          "name": "Fakturoid",
+          "steps": [
+            "Greičiausia – tiesioginis ryšys: Fakturoid atidarykite naudotojo paskyros nustatymus ir API v3 skiltyje nukopijuokite Client ID ir Client secret.",
+            "Įrašykite juos 3 žingsnyje žemiau. Įkelsime sąskaitas, išankstines sąskaitas, pataisymus, visą adresų knygą, valiutų kursus, mokėjimus ir originalius PDF. Tada kontaktų žingsnį galite praleisti.",
+            "Be ryšio eksportuokite ir sąskaitų sąrašą, ir kontaktus į CSV ir įkelkite juos žemiau, pirmiausia kontaktus."
+          ]
+        },
+        "idoklad": {
+          "name": "iDoklad",
+          "steps": [
+            "Išrašytų sąskaitų sąraše pažymėkite sąskaitas ir eksportuokite jas į Excel arba CSV.",
+            "Jei gavote Excel failą, išsaugokite jį kaip CSV (UTF-8).",
+            "Tokiu pat būdu eksportuokite kontaktus iš adresų knygos."
+          ]
+        },
+        "bitfaktura": {
+          "name": "bitfaktura",
+          "steps": [
+            "Greičiausia – tiesioginis ryšys: BitFaktura atidarykite Settings → Account settings → Integration ir nukopijuokite API autorizacijos kodą.",
+            "3 žingsnyje žemiau įrašykite paskyros pavadinimą (pvz., company iš company.bitfaktura.cz) ir kodą. Įkelsime sąskaitas ir visą kontaktų sąrašą (taip pat kontaktus, kuriems dar neišrašėte sąskaitų), valiutų kursus ir mokėjimo būdus. Tada kontaktų CSV 2 žingsnyje galite praleisti.",
+            "Be kodo galite eksportuoti sąskaitas į CSV ir įkelti failą žemiau."
+          ]
+        },
+        "faktorio": {
+          "name": "faktorio",
+          "steps": [
+            "Eksportuokite išrašytas sąskaitas ir kontaktus į CSV.",
+            "Pirmiausia įkelkite kontaktus, tada sąskaitas."
+          ]
+        },
+        "invoiceNinja": {
+          "name": "Invoice Ninja",
+          "steps": [
+            "Settings atidarykite Import | Export ir eksportuokite Invoices bei Clients į CSV.",
+            "Pirmiausia įkelkite klientus kaip kontaktus, tada sąskaitas."
+          ]
+        },
+        "excel": {
+          "name": "Excel / kita",
+          "steps": [
+            "Atsisiųskite šabloną žemiau arba naudokite savo lentelę su sąskaitos numeriu, klientu, išrašymo data ir suma.",
+            "Viena eilutė = viena sąskaita. Kelios eilutės tuo pačiu numeriu tampa viena sąskaita su keliomis eilutėmis (stulpeliai Item, Quantity, Unit price).",
+            "Išsaugokite lentelę kaip CSV ir įkelkite ją žemiau."
+          ]
+        },
+        "superfaktura": {
+          "name": "SuperFaktura",
+          "steps": [
+            "Sąskaitų apžvalgoje išfiltruokite laikotarpį, kurį norite perkelti.",
+            "Atsisiųskite sąrašą kaip Excel (.xlsx) arba CSV.",
+            "Tokiu pat būdu eksportuokite klientų sąrašą ir įkelkite jį pirmiausia."
+          ]
+        },
+        "vyfakturuj": {
+          "name": "Vyfakturuj",
+          "steps": [
+            "Dokumentų sąraše išfiltruokite išrašytas norimo laikotarpio sąskaitas.",
+            "Atsisiųskite jas kaip CSV arba Excel. Jei eksportas siūlo eilutes, įtraukite jas – perkelsime kiekvieną sąskaitos eilutę.",
+            "Kontaktus eksportuokite atskirai ir įkelkite pirmiausia."
+          ]
+        },
+        "kros": {
+          "name": "KROS Fakturácia",
+          "steps": [
+            "Išrašytų sąskaitų sąraše pažymėkite dokumentus, kuriuos norite perkelti.",
+            "Eksportuokite sąrašą į Excel (.xlsx) arba CSV.",
+            "Eksportuokite klientus iš partnerių sąrašo ir įkelkite juos pirmiausia."
+          ]
+        },
+        "billdu": {
+          "name": "Billdu",
+          "steps": [
+            "Billdu interneto programėlėje atidarykite sąskaitų sąrašą ir raskite dokumentų eksportą.",
+            "Pasirinkite CSV arba Excel ir laikotarpį, kurį norite perkelti.",
+            "Klientus eksportuokite atskirai ir įkelkite pirmiausia."
+          ]
+        }
+      },
+      "step2": {
+        "title": "Kontaktai",
+        "hint": "Kontaktai suderinami pagal įmonės kodą (IČO), kitaip pagal pavadinimą. Esami kontaktai papildomi, niekas netrinama. Šį žingsnį galite praleisti: sąskaitų importas trūkstamus klientus sukuria pats.",
+        "lead": "Neprivaloma, bet rekomenduojama: perkelsite ir kontaktus, kuriems dar neišrašėte sąskaitų.",
+        "upload": "Įkelti kontaktus (CSV)",
+        "done": "Atlikta: naujų {created}, atnaujinta {updated}",
+        "skipped": "Nepavyko panaudoti eilučių: {count}."
+      },
+      "step3": {
+        "title": "Sąskaitos",
+        "hint": "Sąskaitos išsaugomos tokios, kokios yra: originalus numeris, datos ir apmokėjimo būsena. Niekam nieko nesiunčiama, o importuotoms sąskaitoms priminimai netaikomi. Numeriai, kuriuos čia jau turite, praleidžiami, todėl importą saugu kartoti. Jei numeriai atitinka mūsų formatą (pvz., 2025-0042), numeracija tęsiama nuo didžiausio.",
+        "lead": "Pirmiausia matote peržiūrą. Niekas neišsaugoma, kol nepatvirtinsite.",
+        "upload": "Pasirinkti sąskaitų failą",
+        "nothing": "Šiame faile nėra nieko naujo importuoti.",
+        "extraOnly": "Naujų dokumentų nėra. Pridėsime tik tai:",
+        "summary": "Paruošta sąskaitų: {count}",
+        "range": "Laikotarpis: {from} – {to}",
+        "statuses": "Apmokėta: {paid} · neapmokėta: {issued} · anuliuota: {cancelled}",
+        "totals": "Iš viso: {totals}",
+        "contacts": "Kontaktai – nauji: {created}, esami: {matched}",
+        "source": "Iš BitFaktura įkelta dokumentų: {invoices}, kontaktų: {contacts}.",
+        "sourceAll": "Perkeliama viskas, nieko nepraleista.",
+        "sourceSkipped": "Bus praleista dokumentų: {count}; kiekvieno priežastis nurodyta žemiau.",
+        "business": "Užpildysime tuščius įmonės duomenis: {fields}",
+        "businessDone": "Užpildėme jūsų įmonės duomenis: {fields}.",
+        "businessCheck": "Patikrinkite juos",
+        "businessFields": {
+          "ico": "įmonės kodas (IČO)",
+          "dic": "PVM mokėtojo kodas (DIČ)",
+          "registryNote": "registro įrašas",
+          "address": "registracijos adresas"
+        },
+        "more": "…ir dar {count}.",
+        "confirm": "Importuoti sąskaitas ({count})",
+        "confirmExtra": "Pridėti",
+        "done": "Importuota sąskaitų: {count}, naujų kontaktų: {contacts}.",
+        "open": "Rodyti sąskaitas",
+        "openContacts": "Rodyti kontaktus",
+        "columns": {
+          "number": "Numeris",
+          "customer": "Klientas",
+          "date": "Išrašyta",
+          "total": "Iš viso",
+          "status": "Būsena"
+        },
+        "api": {
+          "lead": "Įkelkite tiesiai iš BitFaktura per API: sąskaitas, kontaktus ir originalius PDF. Kodas naudojamas tik šiam importui ir jo nesaugome. Po to drąsiai sugeneruokite naują kodą BitFaktura.",
+          "account": "BitFaktura paskyra",
+          "accountPlaceholder": "company.bitfaktura.cz",
+          "token": "API autorizacijos kodas",
+          "load": "Įkelti peržiūrą",
+          "privacy": "Iš BitFaktura tik skaitome ir ten nieko nekeičiame."
+        },
+        "pdfs": "Originalūs BitFaktura PDF: {archived} išsaugota kaip archyviniai priedai (klientams nesiunčiami).",
+        "pdfsMissing": "Nepavyko atsisiųsti: {missing}.",
+        "sellers": {
+          "title": "Sąskaitas išrašė tiekėjų: {count}",
+          "lead": "Šią BitFaktura paskyrą naudoja daugiau nei vienas verslas. Pasirinkite, kieno sąskaitos priklauso čia. Naujos įmonės iš to nekuriame.",
+          "choose": "Importuoti sąskaitas tiekėjo",
+          "all": "Visi tiekėjai",
+          "row": "{name} (įmonės kodas {ico}): sąskaitų – {count}"
+        },
+        "sellerUpdate": {
+          "title": "Naujausioje sąskaitoje ({number}, {date}) tiekėjo duomenys skiriasi nuo jūsų įmonės duomenų.",
+          "fields": {
+            "name": "Pavadinimas",
+            "dic": "PVM mokėtojo kodas (DIČ)",
+            "address": "Registracijos adresas"
+          },
+          "empty": "tuščia",
+          "apply": "Naudoti naujausios sąskaitos duomenis",
+          "applied": "Jūsų įmonės duomenys atnaujinti.",
+          "failed": "Duomenų išsaugoti nepavyko."
+        },
+        "fakturoid": {
+          "lead": "Įkelkite tiesiai iš Fakturoid per API: sąskaitas, kontaktus ir originalius PDF. Prisijungimo duomenys naudojami tik šiam importui ir jų nesaugome. Po to drąsiai sugeneruokite naują Client secret Fakturoid.",
+          "clientId": "Client ID",
+          "clientSecret": "Client secret",
+          "account": "Paskyra (neprivaloma)",
+          "accountPlaceholder": "mycompany",
+          "accountHint": "Reikia tik jei turite daugiau nei vieną Fakturoid paskyrą. Tinka ir įklijuotas adresas iš naršyklės.",
+          "privacy": "Iš Fakturoid tik skaitome ir ten nieko nekeičiame.",
+          "source": "Iš Fakturoid įkelta dokumentų: {invoices}, kontaktų: {contacts}.",
+          "pdfs": "Originalūs Fakturoid PDF: {archived} išsaugota kaip archyviniai priedai (klientams nesiunčiami).",
+          "sellersLead": "Fakturoid sąskaitose nurodyta daugiau nei vienas tiekėjas. Pasirinkite, kieno sąskaitos priklauso čia. Naujos įmonės iš to nekuriame."
+        }
+      },
+      "status": {
+        "issued": "Neapmokėta",
+        "paid": "Apmokėta",
+        "cancelled": "Anuliuota"
+      },
+      "skipped": {
+        "title": "Praleista eilučių: {count}",
+        "row": "Eilutė {line} ({number}):",
+        "reasons": {
+          "missing_number": "trūksta sąskaitos numerio.",
+          "missing_customer": "trūksta kliento.",
+          "invalid_date": "išrašymo datos nėra arba ji neįskaitoma.",
+          "invalid_amount": "suma neįskaitoma.",
+          "duplicate_in_file": "numeris faile jau buvo anksčiau.",
+          "already_exists": "sąskaitą šiuo numeriu jau turite.",
+          "unsupported_kind": "šio tipo dokumento importuoti negalime.",
+          "unsupported_discount": "sąskaitoje yra eilutės nuolaida, kurios dar neimportuojame.",
+          "other_seller": "išrašė kitas tiekėjas (įmonės kodas), nei pasirinkote."
+        }
+      },
+      "errors": {
+        "unknown_columns": "Tai neatrodo kaip sąskaitų sąrašas: nėra stulpelio su sąskaitos numeriu, klientu ar suma.",
+        "too_many_rows": "Failas per didelis; padalykite jį į mažesnes dalis (daugiausia 5 000 sąskaitų).",
+        "no_file": "Pasirinkite CSV failą.",
+        "forbidden": "Importą paleisti gali tik savininkas arba administratorius.",
+        "failed": "Importas nepavyko, bandykite dar kartą.",
+        "bitfaktura_account": "Tokios BitFaktura paskyros neradome. Įveskite ją kaip company.bitfaktura.cz.",
+        "bitfaktura_unauthorized": "BitFaktura nepriėmė kodo. Patikrinkite API autorizacijos kodą skiltyje Settings → Integration.",
+        "bitfaktura_unreachable": "BitFaktura šiuo metu neatsako, netrukus bandykite dar kartą.",
+        "fakturoid_unauthorized": "Fakturoid nepriėmė prisijungimo duomenų. Patikrinkite Client ID ir Client secret naudotojo paskyros nustatymuose.",
+        "fakturoid_account": "Tos Fakturoid paskyros nematome. Įveskite ją taip, kaip rodoma app.fakturoid.cz/mycompany, arba palikite lauką tuščią.",
+        "fakturoid_blocked": "Fakturoid paskyra užblokuota arba jos planas neapmokėtas, todėl per API ji duomenų neduoda.",
+        "fakturoid_unreachable": "Fakturoid šiuo metu neatsako, netrukus bandykite dar kartą.",
+        "xls_unsupported": "Senojo .xls formato perskaityti negalime. Atidarykite failą Excel ir išsaugokite kaip .xlsx arba CSV.",
+        "xlsx_unreadable": "Šio .xlsx failo perskaityti nepavyko. Išsaugokite jį iš naujo arba kaip CSV.",
+        "invalid_mapping": "Stulpelių susiejimas neteisingas. Įkelkite failą iš naujo.",
+        "pattern_clash": "Importuotos numeracijos perimti negalima, nes ji persidengia su kita. Pakoreguokite ją skiltyje Nustatymai → Numeracija."
+      },
+      "mapping": {
+        "detected": "Šis failas atrodo kaip eksportas iš {source}; stulpelius suderinome patys.",
+        "notDetected": "Nepavyko nustatyti, iš kur failas, todėl stulpelius suderinome pagal pavadinimus.",
+        "title": "Kaip skaitome stulpelius",
+        "requiredTitle": "Suderinkite stulpelius",
+        "requiredLead": "Neradome stulpelio, kuriame yra: {fields}. Pasirinkite jį žemiau ir patikrinkite failą dar kartą.",
+        "required": {
+          "number": "sąskaitos numeris",
+          "customer": "klientas",
+          "amount": "suma (iš viso, be PVM arba vieneto kaina)"
+        },
+        "noHeader": "Stulpelis {n}",
+        "empty": "(tuščia)",
+        "selectLabel": "Duomenys stulpelyje {column}",
+        "ignore": "Neimportuoti",
+        "apply": "Patikrinti dar kartą",
+        "fields": {
+          "number": "Sąskaitos numeris",
+          "customer": "Klientas",
+          "issueDate": "Išrašymo data",
+          "dueDate": "Apmokėjimo terminas",
+          "taxableSupplyDate": "Apmokestinimo data",
+          "totalNet": "Iš viso be PVM",
+          "totalVat": "PVM iš viso",
+          "totalGross": "Iš viso su PVM",
+          "vatRate": "PVM tarifas",
+          "currency": "Valiuta",
+          "status": "Būsena",
+          "paidDate": "Apmokėta",
+          "paidAmount": "Sumokėta suma",
+          "variableSymbol": "Kintamasis simbolis",
+          "documentType": "Dokumento tipas",
+          "ico": "Įmonės kodas (IČO)",
+          "dic": "Mokesčių mokėtojo kodas (DIČ)",
+          "vatId": "PVM mokėtojo kodas (IČ DPH)",
+          "email": "El. paštas",
+          "phone": "Telefonas",
+          "street": "Gatvė",
+          "city": "Miestas",
+          "postalCode": "Pašto kodas",
+          "country": "Šalis",
+          "contactPerson": "Kontaktinis asmuo",
+          "description": "Eilutė",
+          "quantity": "Kiekis",
+          "unit": "Vienetas",
+          "unitPrice": "Vieneto kaina",
+          "lineVatRate": "Eilutės PVM tarifas",
+          "note": "Pastaba",
+          "internalNote": "Vidinė pastaba",
+          "orderNumber": "Užsakymo numeris",
+          "constantSymbol": "Konstantinis simbolis",
+          "paymentMethod": "Mokėjimo būdas",
+          "issuePlace": "Išrašymo vieta",
+          "issuedBy": "Išrašė",
+          "reverseCharge": "Atvirkštinis apmokestinimas",
+          "reverseChargeCode": "Atvirkštinio apmokestinimo kodas",
+          "exchangeRate": "Valiutos kursas",
+          "exchangeRateCnb": "ČNB kursas",
+          "exchangeRateKind": "Kurso tipas",
+          "exchangeRateDate": "Kurso data"
+        }
+      },
+      "numbering": {
+        "title": "Numeracija",
+        "row": "{type}: numeriai kaip {pattern}, paskutinis {current}, kitas bus {next}.",
+        "types": {
+          "invoice": "Sąskaitos",
+          "proforma": "Išankstinės sąskaitos",
+          "credit_note": "Kreditinės sąskaitos",
+          "quote": "Pasiūlymai"
+        },
+        "existing": "Kitoje numeracijoje jau turite savų dokumentų: {count}.",
+        "adopt": "Tęsti importuotą numeraciją (pakeičia jūsų numeracijos nustatymus)",
+        "adopted": "Numeracija dabar tęsia importuotą seką.",
+        "check": "Patikrinti numeraciją"
+      }
+    },
     "companies": {
       "title": "Mano įmonės",
       "description": "Įmonės, prie kurių turite prieigą. Kiekviena turi savo duomenis ir prenumeratą.",
