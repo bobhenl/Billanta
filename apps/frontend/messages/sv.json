@@ -890,5 +890,1240 @@
     "emailChangeInvalid": "Länken är ogiltig eller har gått ut. Begär ändringen igen.",
     "emailVerified": "E-postadressen är bekräftad. Tack!",
     "emailVerifyInvalid": "Länken är ogiltig eller har gått ut. Skicka en ny från översikten."
+  },
+  "featurePages": {
+    "indexTitle": "Funktioner för fakturering",
+    "indexHeading": "Allt som faktureringen kräver för frilansare och småföretag",
+    "indexLead": "Varje funktion har en egen sida som visar hur den fungerar och svarar på vanliga frågor. ISDOC, de tjeckiska och slovakiska momsdeklarationerna och exporterna till Pohoda och Money S3 gäller bara tjeckiska och slovakiska företag.",
+    "indexDescription": "Funktioner för fakturering: påminnelser, matchning av bankbetalningar, återkommande fakturor, QR-betalningar, AI-utkast och API, plus ISDOC, momsdeklarationer och export till Pohoda och Money S3 för tjeckiska och slovakiska företag.",
+    "breadcrumb": "Funktioner",
+    "allFeatures": "Alla funktioner",
+    "pointsTitle": "Vad den gör",
+    "stepsTitle": "Så fungerar det",
+    "faqTitle": "Vanliga frågor",
+    "relatedTitle": "Fler funktioner",
+    "linksTitle": "Relaterade funktioner, kalkylatorer och guider",
+    "cta": "Skapa ett gratiskonto",
+    "ctaNote": "Inget kreditkort.",
+    "more": "Läs mer",
+    "items": {
+      "qr": {
+        "name": "QR-betalning på fakturor",
+        "title": "QR-koder för betalning på fakturor (SPAYD)",
+        "description": "Varje faktura får en QR-kod för betalning enligt den tjeckiska standarden SPAYD. Kunden skannar den i sin bankapp och betalar.",
+        "lead": "Kunden behöver inte skriva av kontonummer, belopp eller variabelsymbol. De skannar QR-koden i bankens app och betalningen är klar.",
+        "points": [
+          "QR-kod enligt standarden SPAYD som alla tjeckiska banker stöder",
+          "Konto, belopp, valuta, variabelsymbol och förfallodatum hämtas direkt från fakturan",
+          "Koden finns på PDF:en och på länken till onlinefakturan som du skickar",
+          "För en delvis betald faktura begär koden bara det återstående beloppet"
+        ],
+        "steps": [
+          "Lägg till ditt bankkonto (kontonummer eller IBAN) i inställningarna.",
+          "Utfärda en faktura – QR-koden skapas automatiskt.",
+          "Kunden skannar och betalar, och du matchar betalningen mot fakturan."
+        ],
+        "faq": [
+          {
+            "q": "Fungerar QR-betalningen med alla banker?",
+            "a": "Standarden SPAYD (QR Platba) stöds i mobilapparna hos alla stora tjeckiska banker och de flesta slovakiska."
+          },
+          {
+            "q": "Måste jag slå på den?",
+            "a": "Nej. När ditt bankkonto är ifyllt visar fakturorna koden automatiskt."
+          }
+        ]
+      },
+      "isdoc": {
+        "name": "ISDOC-export",
+        "title": "Fakturor i ISDOC-format",
+        "description": "Exportera fakturor som ISDOC, den tjeckiska standarden för e-fakturor som de flesta bokföringsprogram kan importera.",
+        "lead": "ISDOC är det tjeckiska formatet för elektroniska fakturor. Din redovisningskonsult importerar det utan att skriva av något.",
+        "points": [
+          "Nedladdning i ISDOC 6.0.2 av alla utfärdade fakturor",
+          "Innehåller leverantör, kund, rader, momssatser och betalningsuppgifter",
+          "Kan bifogas mejlet med fakturan",
+          "PDF-nedladdning finns också",
+          "UBL 2.1-e-faktura (Peppol BIS 3.0), t.ex. för slovakiska kunder"
+        ],
+        "steps": [
+          "Utfärda en faktura som vanligt.",
+          "Välj ISDOC-export i fakturans detaljvy.",
+          "Skicka filen till din redovisningskonsult eller kund för import."
+        ],
+        "faq": [
+          {
+            "q": "Vem behöver ISDOC?",
+            "a": "Främst redovisningskonsulter och företag som importerar fakturor automatiskt. Vissa offentliga organ och stora företag kräver e-fakturor."
+          },
+          {
+            "q": "Ersätter ISDOC PDF:en?",
+            "a": "Nej, det kompletterar den. Kunden får fortfarande en läsbar PDF; ISDOC är till för maskiner."
+          }
+        ],
+        "details": [
+          {
+            "title": "Så får du filen",
+            "text": [
+              "Utfärda fakturan, öppna den och välj ISDOC i menyn Mer. Filen skapas från det utfärdade dokumentets aktuella data i ISDOC version 6.0.2. Utkast har ingen ISDOC-fil, eftersom de inte är slutgiltiga än.",
+              "Om kunden eller deras redovisningskonsult vill ha ISDOC med varje faktura slår du på ISDOC-bilagan under Inställningar → Mejl till kunder. Varje fakturamejl innehåller då både PDF:en och .isdoc-filen."
+            ]
+          },
+          {
+            "title": "UBL och Peppol",
+            "text": [
+              "Utöver ISDOC kan du ladda ner en UBL 2.1-fil i formatet Peppol BIS 3.0 för fakturor och kreditfakturor. Slovakien planerar att kräva strukturerade e-fakturor från 2027, och där används UBL. Innan du laddar ner kan appen kontrollera att fakturan har allt Peppol kräver. Filen är en nedladdning; appen skickar den inte via Peppol-nätverket åt dig."
+            ]
+          },
+          {
+            "title": "Vem kan använda det",
+            "text": [
+              "ISDOC är ett tjeckiskt format och erbjuds tjeckiska och slovakiska företag; företag från andra länder får UBL. Nedladdningarna ingår i alla planer. Appen importerar inte ISDOC-filer som du tar emot. Vill du titta i en sådan fil kan du öppna den i den kostnadsfria ISDOC-visaren, som också kontrollerar den mot de obligatoriska fakturauppgifterna."
+            ]
+          }
+        ]
+      },
+      "registry": {
+        "name": "Företagsuppslag i ARES och register",
+        "title": "Fyll i kunder från ARES med organisationsnummer eller namn",
+        "description": "Skriv ett organisationsnummer eller namn så hämtas kundens uppgifter från ARES. Vi söker också i slovakiska RPO, EU:s VIES och utländska register.",
+        "lead": "Skriv några bokstäver av namnet eller organisationsnumret. Adress, momsregistreringsnummer och juridiskt namn hämtas från det officiella registret, så inga stavfel hamnar på fakturan.",
+        "points": [
+          "Tjeckiska företag från ARES via organisationsnummer eller namn",
+          "Slovakiska företag från RPO, alla EU-företag via momsnummer i VIES",
+          "Utländska register: Frankrike, Norge, Finland, Danmark, Schweiz, Polen, Storbritannien och det globala LEI-indexet",
+          "Dina sparade kontakter visas direkt, resultat från registren strömmar in"
+        ],
+        "steps": [
+          "Skriv organisationsnumret eller namnet i kundfältet.",
+          "Välj företaget – uppgifterna fylls i.",
+          "Kunden sparas bland dina kontakter till nästa gång."
+        ],
+        "faq": [
+          {
+            "q": "Är uppslaget gratis?",
+            "a": "Ja. Registren är offentliga och uppslaget ingår i appen."
+          },
+          {
+            "q": "Kan jag hitta en enskild näringsidkare på namn?",
+            "a": "Ja. Skriv för- och efternamn – ARES matchar hela ord, så skriv klart minst ett ord."
+          }
+        ]
+      },
+      "reminders": {
+        "name": "Automatiska påminnelser",
+        "title": "Automatiska betalningspåminnelser för förfallna fakturor",
+        "description": "Efter förfallodagen mejlar vi en vänlig påminnelse till kunden. Du väljer intervallet och det högsta antalet påminnelser.",
+        "lead": "Sluta hålla koll på vem som inte har betalat. Påminnelser skickas automatiskt när en faktura har förfallit.",
+        "points": [
+          "Påminnelser om förfallna fakturor mejlas automatiskt",
+          "Inställbart intervall mellan påminnelser och högsta antal",
+          "Varje påminnelse länkar till fakturan med dess QR-betalning",
+          "Påminnelserna slutar så fort fakturan är betald"
+        ],
+        "steps": [
+          "Påminnelser är på som standard; ställ in intervall och högsta antal under Inställningar → Fakturor.",
+          "En faktura som passerat förfallodagen markeras som förfallen.",
+          "Kunden får påminnelser tills de betalar eller gränsen nås."
+        ],
+        "faq": [
+          {
+            "q": "Hur ofta skickas påminnelser?",
+            "a": "Som standard var 7:e dag, högst 3 gånger. Du kan ändra båda under Inställningar → Fakturor."
+          },
+          {
+            "q": "Kan jag skicka en påminnelse manuellt?",
+            "a": "Ja, från fakturans detaljvy när som helst, även före förfallodagen och i Free-planen."
+          }
+        ],
+        "details": [
+          {
+            "title": "När en påminnelse skickas",
+            "text": [
+              "En gång om dagen letar appen efter utfärdade fakturor och förskottsfakturor som har passerat förfallodagen och ännu inte är helt betalda. Den första påminnelsen skickas vid första körningen efter förfallodagen, nästa efter det intervall du ställt in. Som standard är intervallet 7 dagar och högsta antalet 3 påminnelser; intervallet kan vara 1 till 60 dagar och antalet 1 till 10. Offerter och kreditfakturor får aldrig påminnelser, och inte heller kunder utan e-postadress.",
+              "Varje påminnelse är på fakturans språk och anger återstående belopp, förfallodatum, variabelsymbol och en QR-kod för betalning, med länk till onlinefakturan. Från den andra påminnelsen är tonen skarpare. Du kan skriva om ämne och text under Inställningar → Mejl till kunder, med variabler som {reminder_no} eller {remaining}."
+            ]
+          },
+          {
+            "title": "Planer och manuella påminnelser",
+            "text": [
+              "Automatiska påminnelser ingår i Start och högre planer. I alla planer, även Free, kan du skicka en påminnelse för hand från fakturans detaljvy, även före förfallodagen. Appen meddelar dig om förfallna fakturor och om varje påminnelse som skickats.",
+              "Påminnelser lägger inte till dröjsmålsränta eller avgifter och skickas bara via e-post. För ett formellt brev kan du använda de kostnadsfria mallarna för påminnelse och betalningskrav."
+            ]
+          }
+        ]
+      },
+      "bankMatching": {
+        "name": "Matchning av bankbetalningar",
+        "title": "Automatisk matchning av betalningar mot fakturor",
+        "description": "Inkommande betalningar matchas mot fakturor utifrån variabelsymbol och belopp. Fio, PayPal och Stripe synkas av sig själva; för andra banker laddar du upp ett kontoutdrag i CSV.",
+        "lead": "I stället för att bocka av betalda fakturor för hand tilldelar appen betalningarna själv och markerar fakturan som betald.",
+        "points": [
+          "Fio, PayPal och Stripe: betalningar hämtas av sig själva",
+          "Alla andra banker: ladda upp ett kontoutdrag i CSV",
+          "Matchning efter variabelsymbol, belopp och valuta",
+          "Delbetalningar registreras på fakturan",
+          "Omatchade betalningar ligger kvar för manuell tilldelning"
+        ],
+        "steps": [
+          "Under Bank kopplar du Fio, PayPal eller Stripe, eller laddar upp ett kontoutdrag i CSV.",
+          "Appen hämtar betalningarna och matchar dem mot fakturor.",
+          "Gå igenom de omatchade betalningar som återstår och tilldela dem för hand."
+        ],
+        "faq": [
+          {
+            "q": "Vilka banker stöds?",
+            "a": "Fio direkt via dess kostnadsfria API. Alla andra banker via kontoutdrag i CSV: vi känner igen de vanliga exporterna från tjeckiska och slovakiska banker, och datum, belopp och valuta räcker."
+          },
+          {
+            "q": "Kan Billanta göra betalningar från mitt konto?",
+            "a": "Nej. Fio-token skapas med behörigheten ”bara visa kontot”, som inte kan skicka något. Vi lagrar den krypterad."
+          },
+          {
+            "q": "Vad händer om kunden glömmer variabelsymbolen?",
+            "a": "Betalningen förblir omatchad och du tilldelar den till fakturan manuellt."
+          }
+        ]
+      },
+      "recurring": {
+        "name": "Återkommande fakturor",
+        "title": "Återkommande fakturor",
+        "description": "Skapa en återkommande faktura för löpande tjänster. På varje datum skapar den ett utkast som du kontrollerar, eller utfärdar fakturan och mejlar den till kunden av sig själv.",
+        "lead": "Hyra, löpande avtal, skötsel av en webbplats – fakturor du skickar likadant varje månad. Välj om varje faktura ska vänta på dig som utkast eller gå iväg av sig själv.",
+        "points": [
+          "Varje vecka, månad, kvartal, år eller med några månaders mellanrum",
+          "Två lägen: ett utkast att granska, eller utfärda och mejla automatiskt",
+          "Varje utfärdad faktura får nästa nummer i din serie, daterad den dag den körs",
+          "Slutar på ett datum, efter ett visst antal fakturor eller när du stoppar den",
+          "Pausa, återuppta eller ta bort när som helst; historiken visar alla fakturor den har skapat"
+        ],
+        "steps": [
+          "Skapa ett schema från början, eller öppna en faktura och välj ”Gör återkommande”.",
+          "Välj intervall, startdatum och läge.",
+          "På varje datum skapar appen fakturan. I utkastläget kontrollerar och skickar du den själv; i automatiskt läge utfärdas den och mejlas till kunden."
+        ],
+        "faq": [
+          {
+            "q": "Kan jag ändra beloppet på en återkommande faktura?",
+            "a": "Ja, redigera schemat när du vill. Ändringen gäller de fakturor som skapas härnäst; de som redan har skapats förblir som de är."
+          },
+          {
+            "q": "Får varje faktura ett nytt nummer?",
+            "a": "Ja, varje utfärdad faktura tar nästa nummer i din serie. Ett utkast får sitt nummer när du utfärdar det."
+          },
+          {
+            "q": "Vad händer om en automatisk faktura inte kan skickas?",
+            "a": "Om kunden saknar e-postadress, ditt abonnemang inte är aktivt, personen som slog på automatisk sändning inte längre får utfärda fakturor eller fakturan innehåller krypterade data, förblir den ett utkast och du får en avisering."
+          },
+          {
+            "q": "Vad händer den 31:a och efter en paus?",
+            "a": "Ett schema inställt på den 31:a körs den sista dagen i kortare månader. Efter en paus fortsätter det från nästa datum; missade datum faktureras inte i efterhand."
+          }
+        ]
+      },
+      "voice": {
+        "name": "Faktura med rösten",
+        "title": "Skapa fakturor med rösten via Telegram",
+        "description": "Diktera en faktura i telefonen. AI gör om röstmeddelandet till ett fakturautkast som du bara granskar.",
+        "lead": "Ute på resande fot och behöver fakturera någon? Skicka ett röstmeddelande så väntar utkastet i appen.",
+        "points": [
+          "Röstmeddelanden via ett kopplat Telegram-konto",
+          "AI plockar ut kundens namn, rader, antal och priser",
+          "Det skapas ett utkast – inget utfärdas eller skickas utan din granskning",
+          "Byggt för tjeckiskt och slovakiskt tal"
+        ],
+        "steps": [
+          "En ägare eller administratör kopplar Telegram under Inställningar → Telegram och WhatsApp.",
+          "Skicka ett röstmeddelande till boten: vem du fakturerar och för vad.",
+          "Öppna utkastet under Fakturor, kontrollera kund och rader och utfärda."
+        ],
+        "faq": [
+          {
+            "q": "Skickas en faktura utan att jag har granskat den?",
+            "a": "Nej. Ett röstmeddelande skapar alltid bara ett utkast som du bekräftar."
+          },
+          {
+            "q": "Måste jag tala formellt?",
+            "a": "Nej, vardagligt tal går bra."
+          },
+          {
+            "q": "Använder ett röstmeddelande mina AI-krediter?",
+            "a": "Nej. Röstmeddelanden via Telegram räknas inte mot din plans månatliga AI-krediter."
+          }
+        ],
+        "details": [
+          {
+            "title": "Vad som händer med ditt röstmeddelande",
+            "text": [
+              "Boten hämtar inspelningen, gör om den till text och plockar ut det en faktura behöver: kundens namn, organisationsnumret om du säger det, raderna med antal och styckpris, momssatsen om du nämner den, valutan och eventuell anteckning. När du säger ett organisationsnummer kontrollerar appen det i registret ARES.",
+              "Resultatet blir ett utkast i fakturalistan, markerat för granskning och ännu utan nummer. Om organisationsnumret inte finns i registret flaggas utkastet så att du tittar närmare på det. Välj kunden bland dina kontakter, lägg till förfallodatum, kontrollera beloppen och utfärda fakturan med ett klick."
+            ]
+          },
+          {
+            "title": "Koppling och gränser",
+            "text": [
+              "Bara företagets ägare eller en administratör kan koppla Telegram. Appen visar en engångskod som gäller i 30 minuter; knappen öppnar boten med koden ifylld. Koppla från en privat chatt. Ett Telegram-konto hör till ett företag, men flera kollegor kan var och en koppla sitt eget konto till samma företag.",
+              "Ett röstmeddelande kan vara upp till 10 minuter långt, och en person kan skicka upp till 20 meddelanden i timmen. Längre meddelanden hoppas över."
+            ]
+          },
+          {
+            "title": "Vad det inte gör",
+            "text": [
+              "Röstkanalen utfärdar, numrerar eller skickar aldrig en faktura. Att utfärda är alltid ett klick av en människa i appen. WhatsApp är inte kopplat än; i dag fungerar bara Telegram. Boten svarar på tjeckiska. Vill du hellre skriva eller klistra in beställningstexten använder du AI-förifyllning i fakturaformuläret i stället."
+            ]
+          }
+        ]
+      },
+      "expenses": {
+        "name": "Utgiftshantering",
+        "title": "Hantering av utgifter och kostnader",
+        "description": "Registrera mottagna fakturor och utgifter på ett ställe och se dina intäkter, kostnader och uppskattade nettovinst.",
+        "lead": "Utgifter hör hemma bredvid fakturorna. Håll koll på dem i samma app och se företagets verkliga resultat.",
+        "points": [
+          "Mottagna fakturor och utgifter inklusive moms",
+          "Läs av ett foto eller en PDF av ett kvitto och fyll i formuläret",
+          "Upp till 10 bilagor per utgift",
+          "Kategorier och filter",
+          "Intäkter mot utgifter i översikten"
+        ],
+        "steps": [
+          "Lägg till en utgift, eller släpp ett foto eller en PDF av kvittot.",
+          "Kontrollera ifylld leverantör, belopp, moms och datum och spara.",
+          "Utgiften räknas med i översikter, skatteuppskattning och exporter."
+        ],
+        "faq": [
+          {
+            "q": "Kommer utgifterna med i momsdeklarationen?",
+            "a": "Ja, utgifter med moms ingår i filerna för den tjeckiska och slovakiska momsdeklarationen och kontrollrapporten."
+          },
+          {
+            "q": "Kan jag exportera utgifter?",
+            "a": "Ja, som CSV och även i filerna för Pohoda och Money S3 till din redovisningskonsult."
+          }
+        ],
+        "details": [
+          {
+            "title": "Avläsning av kvitton",
+            "text": [
+              "Släpp ett foto eller en PDF i formuläret för ny utgift. Appen letar först efter en QR-kod på dokumentet. Om QR-koden innehåller fakturauppgifterna fylls formuläret i från den, utan AI. Annars läser AI filen (JPEG, PNG, WebP, GIF eller PDF upp till 10 MB) och fyller i leverantör, organisationsnummer, momsregistreringsnummer, dokumentnummer, variabelsymbol, datum, totalbelopp, momssats, valuta och kategori. Inget sparas förrän du har kontrollerat och klickat på spara.",
+              "En AI-avläsning använder en AI-kredit. Free har 5 krediter i månaden, Start 30, Plus 150 och Business 500; en misslyckad avläsning ger tillbaka krediten. Med en egen AI-nyckel använder avläsningarna inga krediter."
+            ]
+          },
+          {
+            "title": "Vad en utgift innehåller",
+            "text": [
+              "Leverantör, beskrivning, belopp med en momssats, valuta, datum, kategori, dokumentnummer, variabelsymbol, förfallodatum och om den är betald. Det finns tio kategorier, till exempel material, tjänster, programvara, resor, drivmedel eller hyra. Du kan bifoga upp till 10 filer på 5 MB vardera: PDF, bilder, CSV, TXT eller XML. För tjeckiska företag kan en utgift ha inhemsk omvänd skattskyldighet.",
+              "En utgående bankbetalning som inte är matchad mot något kan bli en utgift med ett klick; appen kopplar betalningen och markerar utgiften som betald."
+            ]
+          },
+          {
+            "title": "Var utgifterna hamnar",
+            "text": [
+              "Utgifter visas i översiktens sammanställningar och i skatteuppskattningen, i utgifts-CSV:n, i filerna för Pohoda och Money S3 som mottagna fakturor och i de tjeckiska och slovakiska momsfilerna. Utgiftsregistrering ingår i alla planer. En momssats per utgift; ett kvitto med två satser kräver två utgifter. Mottagna ISDOC-filer importeras inte."
+            ]
+          }
+        ]
+      },
+      "vat": {
+        "name": "Tjeckiska momsdeklarationer för EPO",
+        "title": "Tjeckisk momsdeklaration, kontrollrapport och sammanställning som XML för EPO",
+        "description": "Från dina fakturor och utgifter tar vi fram XML-filerna för den tjeckiska momsdeklarationen, kontrollrapporten och sammanställningen, klara att ladda upp till skatteportalen EPO.",
+        "lead": "Tjeckiska momsregistrerade företag behöver inte skriva av siffror i blanketter. Ladda ner XML-filen och ladda upp den till skatteportalen.",
+        "points": [
+          "Momsdeklaration (DPHDP3) som XML",
+          "Kontrollrapport (DPHKH1) med alla dokument",
+          "Sammanställning (DPHSHV) för leveranser inom EU",
+          "Varje fil kontrolleras mot skattemyndighetens aktuella XML-schema"
+        ],
+        "steps": [
+          "Utfärda fakturor och registrera utgifter under perioden.",
+          "Välj perioden under Exporter och ladda ner XML-filen.",
+          "Ladda upp den till EPO, kontrollera och skicka in."
+        ],
+        "faq": [
+          {
+            "q": "Lämnar appen in deklarationen åt mig?",
+            "a": "Nej. Vi tar fram filen; du laddar upp och skickar in den själv och ansvarar fortfarande för deklarationen."
+          },
+          {
+            "q": "Är det här även för företag som inte är momsregistrerade?",
+            "a": "De behöver inte de här filerna; de kan använda den årliga sammanställningen av intäkter och utgifter."
+          }
+        ],
+        "details": [
+          {
+            "title": "Så tar du fram filerna",
+            "text": [
+              "Öppna Inställningar → Exporter till redovisningskonsult, välj månads- eller kvartalsredovisning och perioden, och ladda ner filen du behöver. Uppgifterna kommer från de fakturor du har utfärdat och de utgifter du har registrerat. I kontrollrapporten listas dokument över 10 000 CZK ett och ett och mindre summeras. Sammanställningen skapas bara när det finns något att rapportera.",
+              "Varje fil kontrolleras mot det schema som skattemyndigheten för närvarande publicerar. Om något inte stämmer säger appen vad, och den varnar också för saknade koder för omvänd skattskyldighet eller momsnummer. Ladda upp filen till portalen EPO, kontrollera den där och skicka in. Appen visar en kort guide för EPO."
+            ]
+          },
+          {
+            "title": "Slovakien och identifierade personer",
+            "text": [
+              "Slovakiska företag får den slovakiska momsdeklarationen, kontrollrapporten och sammanställningen som XML för portalen eDane. För en identifierad person tar appen fram den månatliga momsdeklarationen och utelämnar kontrollrapporten, som identifierade personer inte lämnar."
+            ]
+          },
+          {
+            "title": "Plan och tidsfrister",
+            "text": [
+              "Momsfilerna ingår i Plus och högre planer. I Free och Start kan du ladda ner en deklaration på prov och köpa fler för 49 CZK styck. Tjeckiska och slovakiska momsregistrerade och identifierade personer får en påminnelse via e-post och i appen några dagar före tidsfristen och på själva dagen.",
+              "Appen skickar inte in något till EPO, eDane eller en datová schránka. Du laddar upp och skickar in filen själv, och du ansvarar fortfarande för deklarationen."
+            ]
+          }
+        ]
+      },
+      "accounting": {
+        "name": "Exporter till redovisningskonsult",
+        "title": "Exportera fakturor till Pohoda, Money S3 och CSV för din redovisningskonsult",
+        "description": "Exportera fakturor som XML för Pohoda eller Money S3, CSV för Excel och en årlig sammanställning av intäkter och utgifter.",
+        "lead": "Din redovisningskonsult behöver inte skriva av något. Skicka en fil som deras program kan importera.",
+        "points": [
+          "XML för Pohoda och Money S3 med utfärdade fakturor och utgifter",
+          "CSV med fakturor och utgifter för Excel eller andra verktyg",
+          "Filtrera efter fakturadatum eller skattepliktsdatum, valuta och dokumenttyp",
+          "Rollen redovisningskonsult med egna platser i alla planer"
+        ],
+        "steps": [
+          "Öppna Inställningar → Exporter till redovisningskonsult och välj en månad eller ett datumintervall.",
+          "Välj format – Pohoda XML, Money S3 XML eller CSV.",
+          "Skicka filen till din redovisningskonsult, eller bjud in dem att exportera själva."
+        ],
+        "faq": [
+          {
+            "q": "Stöder ni andra bokföringsprogram än Pohoda?",
+            "a": "Money S3 får också en egen XML. De flesta andra program importerar CSV, och varje faktura kan dessutom laddas ner som ISDOC."
+          },
+          {
+            "q": "Hur räknas utländska valutor om?",
+            "a": "Rapporter för tjeckiska företag räknar om fakturor i utländsk valuta till Tjeckiska nationalbankens kurs."
+          }
+        ],
+        "details": [
+          {
+            "title": "Vad varje fil innehåller",
+            "text": [
+              "Faktura-CSV:n listar utfärdade dokument för perioden; du kan datera dem efter fakturadatum eller skattepliktsdatum och filtrera efter valuta, språk, kund, dokumenttyp och status. Utgifts-CSV:n har datum, leverantör, organisationsnummer, dokumentnummer, variabelsymbol, beskrivning, kategori, belopp, momssats, valuta, förfallodatum och betalning.",
+              "Filerna för Pohoda och Money S3 är XML i det format som respektive program importerar. De innehåller utfärdade dokument och även dina utgifter som mottagna fakturor, så att din redovisningskonsult läser in hela perioden på en gång."
+            ]
+          },
+          {
+            "title": "Planer och länder",
+            "text": [
+              "CSV-filerna är gratis i alla planer. Pohoda och Money S3 ingår i Start och högre planer; i Free får du en sådan export i månaden och kan köpa ytterligare en för 19 CZK. Pohoda och Money S3 är för tjeckiska och slovakiska företag; CSV fungerar överallt.",
+              "I stället för att skicka filer kan du bjuda in din redovisningskonsult till teamet. Varje plan har plats för 2 redovisningskonsulter utöver de användare som ingår, och konsulten kan köra exporterna själv."
+            ]
+          },
+          {
+            "title": "Vad det inte gör",
+            "text": [
+              "Appen skickar inte in data i Pohoda eller Money; din redovisningskonsult importerar filen. ISDOC laddas ner per faktura, inte för en hel period. En fullständig kopia av dina data finns under Inställningar → Säkerhetskopior."
+            ]
+          }
+        ]
+      },
+      "partialPayments": {
+        "name": "Delbetalningar",
+        "title": "Delbetalningar och avbetalningar",
+        "description": "Registrera delbetalningar mot en faktura och se alltid hur mycket som är betalt och hur mycket som återstår.",
+        "lead": "Inte alla fakturor betalas på en gång. Håll koll på avbetalningarna och på saldot.",
+        "points": [
+          "Flera betalningar per faktura, som belopp eller procent",
+          "Återstående belopp på PDF:en, i listor och på onlinelänken",
+          "QR-betalningen begär bara det återstående beloppet",
+          "Fakturan markeras som betald när hela beloppet har kommit in"
+        ],
+        "steps": [
+          "Öppna fakturan, välj Markera som betald och ange delen som har kommit in.",
+          "Appen lägger till den till det som betalats tidigare och visar vad som återstår.",
+          "När hela beloppet har kommit in markeras fakturan som betald."
+        ],
+        "faq": [
+          {
+            "q": "Matchas delbetalningar också från kontoutdrag?",
+            "a": "Den automatiska matchningen parar bara ihop en betalning som är lika med det återstående beloppet. En mindre betalning väntar på banksidan, och när du matchar den för hand registreras den som delbetalning."
+          },
+          {
+            "q": "Fortsätter påminnelserna efter en delbetalning?",
+            "a": "Ja, fakturan förblir obetald tills hela beloppet har kommit in, och påminnelsen begär det återstående beloppet."
+          }
+        ],
+        "details": [
+          {
+            "title": "Så registreras en delbetalning",
+            "text": [
+              "Välj Markera som betald i fakturans detaljvy, sedan Delbetalning, och ange beloppet, eller en procentandel av totalen om det är enklare. Appen lägger till varje betalning till summan som betalats hittills. En delvis betald faktura förblir obetald; i fakturalistan kan du filtrera fram fakturor som är obetalda, delvis betalda eller helt betalda. När summan når totalen växlar fakturan till betald av sig själv.",
+              "Från banken parar den automatiska matchningen bara ihop en betalning när den är lika med det återstående beloppet. En mindre betalning väntar på dig på banksidan; när du matchar den mot fakturan för hand registreras den som delbetalning."
+            ]
+          },
+          {
+            "title": "Var det återstående beloppet visas",
+            "text": [
+              "PDF:en visar hur mycket som återstår att betala, och QR-koden för betalning begär bara det beloppet. Påminnelser anger det återstående beloppet, kundportalen visar saldot och kortbetalning på onlinefakturan erbjuds bara för resten. I mejltexter kan du använda variablerna {paid} och {remaining}."
+            ]
+          },
+          {
+            "title": "Begränsningar",
+            "text": [
+              "Appen sparar det totalt betalda beloppet, inte en lista över enskilda betalningar med datum; varje delbetalning skrivs i ändringsloggen. Om kunden betalar mer än totalen markeras fakturan som betald och överskottet registreras ingenstans, så återbetalning eller kreditering är upp till dig. Delbetalningar fungerar i alla planer."
+            ]
+          }
+        ]
+      },
+      "integrations": {
+        "name": "API, webhooks och kalender",
+        "title": "API, webhooks för Discord och Slack, RSS och iCal",
+        "description": "Koppla faktureringen till dina andra verktyg: ett REST-API med nycklar, webhooks för Discord, Slack och dina egna system, ett RSS-flöde med fakturor och förfallodatum i din kalender.",
+        "lead": "Skicka aviseringar till teamets chatt och förfallodatum till din kalender.",
+        "points": [
+          "REST-API med egna nycklar: endast läsning, läsning och skrivning, eller utfärdande av ordrar",
+          "Webhooks för 13 händelser, t.ex. betald, visad eller förfallen – Discord, Slack eller signerad JSON",
+          "MCP-server för AI-assistenter som Claude eller Cursor",
+          "iCal-kalender med förfallodatum för Google, Apple och Outlook",
+          "RSS-flöde med utfärdade fakturor"
+        ],
+        "steps": [
+          "Webhooks, RSS och kalendern finns under Inställningar → Integrationer.",
+          "Skapa en API-nyckel under Inställningar → API-nycklar.",
+          "För en webhook väljer du de händelser du vill få veta om."
+        ],
+        "faq": [
+          {
+            "q": "Hur verifierar jag att en webhook kommer från er?",
+            "a": "JSON-webhooks har en HMAC-header X-Billanta-Signature signerad med hemligheten som visas i inställningarna."
+          },
+          {
+            "q": "Är kalendern publik?",
+            "a": "Länken innehåller en hemlig token som bara den du delar den med känner till, och du kan byta den när som helst."
+          }
+        ],
+        "details": [
+          {
+            "title": "API-nycklar och vad de kan göra",
+            "text": [
+              "En ägare eller administratör skapar en nyckel under Inställningar → API-nycklar och väljer behörighet: endast läsning, läsning och skrivning, eller läsning, skrivning och utfärdande av fakturor för ordrar. Hela nyckeln visas bara en gång; appen sparar bara dess fingeravtryck, och du kan återkalla den när som helst. Skicka den i Authorization-headern som Bearer-token.",
+              "Med en nyckel kan du läsa och skapa fakturor och utkast, markera dem som betalda, använda fakturamallar och registrera projekt och tid. En nyckel kan inte utfärda eller skicka fakturor eller ladda ner PDF:er; enda undantaget är utfärdande av fakturor för webbshopsordrar, som kräver en egen behörighet och håller sig inom dagliga gränser som du ställer in. En order som inte klarar en kontroll sparas som utkast för granskning."
+            ]
+          },
+          {
+            "title": "Webhooks, kalender och RSS",
+            "text": [
+              "Under Inställningar → Integrationer kan du lägga till upp till 10 webhooks. Appen känner igen adresser till Discord och Slack och formaterar meddelandet för dem; andra adresser får JSON signerad med headern X-Billanta-Signature. Välj händelser, till exempel faktura betald, visad, förfallen, påminnelse skickad, bankimport eller en momsfrist, och skicka ett testmeddelande. Leverans görs en gång, utan nya försök.",
+              "Kalender- och RSS-adresserna innehåller en egen hemlig token. Kalendern innehåller förfallodatum för obetalda fakturor och räkningar och, för tjeckiska och slovakiska företag, skattefrister för det kommande året."
+            ]
+          },
+          {
+            "title": "AI-assistenter och gränser",
+            "text": [
+              "MCP-servern låter en AI-assistent läsa dina fakturor, kontakter, utgifter och bankbetalningar och skapa kontakter, utgifter och fakturautkast. Den utfärdar, skickar eller tar aldrig bort något. Stegen för att komma igång finns under Inställningar → API-nycklar.",
+              "API-nycklar och webhooks ingår i Start och högre planer. API-anrop per månad: Start 1 000, Plus 10 000, Business 50 000; ytterligare 10 000 kostar 49 CZK och går inte ut. Kalendern och RSS fungerar i alla planer."
+            ]
+          }
+        ]
+      },
+      "migration": {
+        "name": "Byt från ett annat system",
+        "title": "Byt från BitFaktura, Fakturoid, iDoklad eller Excel",
+        "description": "Ta med kontakter och hela fakturahistoriken från ett annat faktureringssystem eller från Excel. Förhandsvisning innan något sparas, inga mejl skickas och nummerserien fortsätter.",
+        "lead": "Att börja om betyder inte att du förlorar din historik. En CSV-export från det gamla systemet är allt du behöver.",
+        "points": [
+          "Importera kontakter och utfärdade fakturor från CSV",
+          "Från BitFaktura och Fakturoid direkt via API: fakturor, adressbok och original-PDF:er",
+          "Kolumner från Fakturoid, iDoklad, faktorio, Invoice Ninja eller ditt eget kalkylark känns igen automatiskt",
+          "Förhandsvisning med antal fakturor, period och summor innan något sparas",
+          "Fakturor med flera rader, förskottsfakturor och kreditfakturor",
+          "Inget skickas och importerade fakturor får inga påminnelser",
+          "Nummerserien fortsätter efter det sista importerade numret"
+        ],
+        "steps": [
+          "Exportera kontakter och fakturor från det gamla systemet till CSV.",
+          "Ladda upp filerna under Inställningar → Byt från ett annat system.",
+          "Kontrollera förhandsvisningen och bekräfta importen."
+        ],
+        "faq": [
+          {
+            "q": "Vad händer om jag kör importen två gånger?",
+            "a": "Fakturor vars nummer du redan har hoppas över, så du kan tryggt köra importen igen, till exempel med en uppdaterad fil."
+          },
+          {
+            "q": "Märker mina kunder importen?",
+            "a": "Nej. Importerade fakturor sparas som redan utfärdade; inga mejl eller påminnelser skickas."
+          },
+          {
+            "q": "Måste jag ladda upp kontakterna först?",
+            "a": "Nej. Fakturaimporten skapar de kunder du inte redan har. En separat kontaktimport är användbar för kunder som du ännu inte har fakturerat."
+          }
+        ]
+      },
+      "quotes": {
+        "name": "Offerter och förskottsfakturor",
+        "title": "Offerter och förskottsfakturor",
+        "description": "Skicka en offert, låt kunden godkänna den online och gör om den till en förskottsfaktura eller slutfaktura med ett klick. Separata nummerserier för varje dokumenttyp.",
+        "lead": "Från offert till handpenning till slutfaktura, utan att skriva av något.",
+        "points": [
+          "Offerter, förskottsfakturor, fakturor och kreditfakturor",
+          "Kunden godkänner eller avböjer en offert online, med en kommentar",
+          "Gör om en offert till förskottsfaktura eller faktura med ett klick",
+          "Fakturan efter en betald förskottsfaktura utfärdas som reglerad genom handpenningen",
+          "Separata nummerserier: ZF för förskottsfakturor, OD för kreditfakturor, NA för offerter"
+        ],
+        "steps": [
+          "Skapa en offert och skicka kunden en länk.",
+          "Kunden godkänner den och du får en avisering.",
+          "Utfärda en förskottsfaktura eller faktura från offerten med ett klick."
+        ],
+        "faq": [
+          {
+            "q": "Är en förskottsfaktura ett skattedokument?",
+            "a": "Nej. Skattedokumentet är fakturan som utfärdas när handpenningen har betalats, och den tar appen fram från den betalda förskottsfakturan."
+          },
+          {
+            "q": "Behöver kunden ett konto för att godkänna en offert?",
+            "a": "Nej. Länken du mejlar dem räcker."
+          }
+        ]
+      },
+      "currencies": {
+        "name": "Fakturor i utländsk valuta",
+        "title": "Fakturor i euro och andra valutor med officiella växelkurser",
+        "description": "Fakturera i EUR, USD och andra valutor. Växelkursen för leveransdagen fylls i automatiskt och momsen räknas om till din hemvaluta: till Tjeckiska nationalbankens kurs för tjeckiska företag och till Europeiska centralbankens kurs för övriga.",
+        "lead": "Utländska kunder betalar i sin valuta, och din moms blir rätt i hemvalutan.",
+        "points": [
+          "Fakturor i euro, dollar och andra valutor",
+          "Kursen för skattepliktsdatumet fylls i vid utfärdandet: ČNB för tjeckiska företag, ECB för övriga",
+          "Kursen kan justeras för hand",
+          "Beloppen räknas om till din hemvaluta för momsdeklarationer och rapporter",
+          "Fakturan visar bankkontot i fakturans valuta",
+          "Omvänd skattskyldighet för utländska momsregistrerade kunder"
+        ],
+        "steps": [
+          "Välj valuta på fakturan.",
+          "Växelkursen fylls i när du utfärdar den.",
+          "Momsexporter och rapporter räknar om beloppen till din hemvaluta."
+        ],
+        "faq": [
+          {
+            "q": "Vilken kurs används?",
+            "a": "För ett tjeckiskt företag ČNB:s kurs för skattepliktsdatumet; om den inte kan hämtas just då fylls den i vid momsexporten. För slovakiska företag och företag från andra länder Europeiska centralbankens referenskurs. Du kan alltid ändra kursen för hand."
+          },
+          {
+            "q": "Kan jag ha ett eurokonto?",
+            "a": "Ja. Lägg till flera bankkonton i företagsinställningarna; kontot i fakturans valuta väljs automatiskt."
+          }
+        ]
+      },
+      "team": {
+        "name": "Team och roller",
+        "title": "Fakturering för team och redovisningskonsulter",
+        "description": "Bjud in kollegor och din redovisningskonsult. Rollerna ägare, administratör, redovisningskonsult och läsare, behörigheter per område och flera företag under en inloggning.",
+        "lead": "Alla ser och ändrar bara det de ska.",
+        "points": [
+          "Inbjudningar via e-post för kollegor och externa redovisningskonsulter",
+          "Rollerna ägare, administratör, redovisningskonsult och läsare",
+          "Läs- eller skrivbehörighet per område: fakturor, kontakter, utgifter, bank, rapporter, projekt och återkommande fakturor",
+          "Flera företag under en inloggning",
+          "Företagsinställningar och API-nycklar för ägare och administratörer, om de inte ger dem till någon annan"
+        ],
+        "steps": [
+          "Skicka en inbjudan under Inställningar → Team.",
+          "Kollegan godkänner den och loggar in.",
+          "Justera behörigheterna vid behov."
+        ],
+        "faq": [
+          {
+            "q": "Kan redovisningskonsulten bara läsa?",
+            "a": "Ja. Ge dem rollen läsare, eller ställ in enskilda områden som endast läsning. Observera att rollen redovisningskonsult som standard kan redigera."
+          },
+          {
+            "q": "Betalar jag per användare?",
+            "a": "Varje plan omfattar ett antal personer: Free och Start 1, Plus 3, Business 10, plus upp till 2 redovisningskonsulter i alla planer. Extra användare kan köpas i Plus och Business."
+          }
+        ],
+        "details": [
+          {
+            "title": "De fyra rollerna",
+            "text": [
+              "Ägaren kan göra allt och kan inte tas bort. En administratör kan också göra allt, inklusive att bjuda in personer och ändra företagsinställningar. En redovisningskonsult kan som standard redigera fakturor, kontakter, utgifter, bankbetalningar och exporter, och bara läsa inställningarna. En läsare ser allt och ändrar inget.",
+              "För varje person kan du gå längre: ställ in varje område på ingen, läsa eller skriva, tillåt eller blockera enskilda åtgärder som att utfärda, skicka, makulera eller godkänna utgifter, och begränsa vilka poster de ser – hela företaget, allt men bara redigera sina egna, eller bara sina egna. Färdiga förval som Fakturerare, Utgiftsassistent eller Skatterådgivare fyller i detta åt dig."
+            ]
+          },
+          {
+            "title": "Hur många personer du kan lägga till",
+            "text": [
+              "Antalet personer beror på planen, ägaren inräknad: Free 1, Start 1, Plus 3, Business 10. I alla planer kan du lägga till upp till 2 redovisningskonsulter utöver det. I Plus och Business kan du köpa extra användare. Efter en nedgradering tas ingen bort; appen tackar bara nej till nya inbjudningar."
+            ]
+          },
+          {
+            "title": "Inbjudningar och säkerhet",
+            "text": [
+              "En inbjudan gäller i 7 dagar. Kollegan ser vilket företag och vilken roll den gäller och måste logga in med samma e-postadress som den skickades till. Att utöka någons behörighet kräver en ny bekräftelse med lösenord, kod från autentiseringsappen eller nyckel (passkey). Inbjudningar och rolländringar skrivs i ändringsloggen."
+            ]
+          }
+        ]
+      },
+      "bankSync": {
+        "name": "Synkning med bank och PayPal",
+        "title": "Automatisk hämtning av betalningar från banken och PayPal",
+        "description": "Koppla Fio, PayPal eller Stripe så hämtas inkommande betalningar och matchas mot fakturor av sig själva. Inga exporter eller uppladdningar av kontoutdrag.",
+        "lead": "Fio erbjuder sina kunder ett kostnadsfritt API. Skapa en token med läsbehörighet och klistra in den i Billanta.",
+        "points": [
+          "Inkommande betalningar hämtas varje timme, eller direkt med Synka nu",
+          "Token med bara läsbehörighet, lagras krypterad och visas aldrig igen",
+          "Matchade fakturor markeras som betalda och du får en avisering",
+          "Varje betalning hämtas bara en gång, även när perioderna överlappar",
+          "Pausa eller koppla från kontot när som helst",
+          "PayPal via Transaction Search API, inklusive avgiften som PayPal behöll, bokförd på fakturan"
+        ],
+        "steps": [
+          "Öppna Inställningar → API i Fios internetbank och lägg till en token ”bara visa kontot”.",
+          "Gå till Bank i Billanta, klicka på Koppla en bank, välj Fio banka och klistra in token.",
+          "Från och med då hämtas och matchas betalningarna av sig själva."
+        ],
+        "faq": [
+          {
+            "q": "Vad kostar det?",
+            "a": "Fios API är gratis för deras kunder och kopplingen ingår i Billanta."
+          },
+          {
+            "q": "Hur långt bakåt hämtas betalningar?",
+            "a": "De senaste 30 dagarna vid första hämtningen, därefter alltid från föregående hämtning."
+          },
+          {
+            "q": "Hur gör jag med andra banker?",
+            "a": "Ladda upp ett kontoutdrag i CSV under Bank. Vi känner igen de vanliga exporterna från tjeckiska och slovakiska banker, och för andra banker räcker datum, belopp och valuta."
+          },
+          {
+            "q": "Och PayPal-betalningar?",
+            "a": "Klicka på Koppla en bank under Bank, välj PayPal och klistra in Client ID och Secret för din REST-app med Transaction search aktiverat. Mottagna betalningar matchas efter fakturanummer eller variabelsymbol och belopp, och PayPal-avgiften bokförs på fakturan. PayPal publicerar transaktioner med upp till 3 timmars fördröjning."
+          }
+        ]
+      },
+      "paymentMethods": {
+        "name": "Egna betalningssätt",
+        "title": "Egna betalningssätt på fakturor",
+        "description": "Utöver banköverföring, kontanter, kort och postförskott kan du lägga till egna betalningssätt, som PayPal eller en betalningslösning, med instruktioner för hur man betalar.",
+        "lead": "Kunden ser exakt hur de ska betala, och du behöver inte skriva instruktionerna varje gång.",
+        "points": [
+          "Överföring, kontanter, kort, postförskott och ”annat” finns alltid",
+          "Ett eget betalningssätt har namn, beteende (som överföring, kontanter…) och instruktioner",
+          "Instruktionerna skrivs ut på dokumentet under raderna",
+          "Variabler fungerar i instruktionerna, t.ex. {amount} eller {number}",
+          "Färdiga förval att välja bland"
+        ],
+        "steps": [
+          "Under Inställningar → Betalningssätt lägger du till ett eget sätt eller väljer ett förval.",
+          "Välj det som betalningssätt i fakturaformuläret.",
+          "Instruktionerna skrivs ut på fakturan, och du kan fortfarande redigera dem där."
+        ],
+        "faq": [
+          {
+            "q": "Kan Billanta ta emot kortbetalningar?",
+            "a": "Ja. När du kopplar ditt eget Stripe-konto får varje faktura en knapp Betala med kort och en betald faktura markeras av sig själv, avgiften inräknad. PayPal-betalningar matchas när du kopplar PayPal under Bank. Varje faktura har dessutom en QR-betalning."
+          },
+          {
+            "q": "Vem kan ändra betalningssätt?",
+            "a": "Företagets ägare eller en administratör."
+          }
+        ]
+      },
+      "publicProfile": {
+        "name": "Offentlig företagsprofil",
+        "title": "Offentlig företagsprofil på din egen adress",
+        "description": "En enkel offentlig sida för ditt företag: vad du gör, vad det kostar och hur man når dig. Lägg länken i mejlsignaturen, på fakturor eller i sociala medier.",
+        "lead": "Ett visitkort på webben utan att bygga en webbplats. Slå på, fyll i, dela länken.",
+        "points": [
+          "Egen profiladress, med direktkontroll av att den är ledig",
+          "Beskrivning, upp till 12 tjänster med priser och kontaktuppgifter",
+          "Valfritt kontaktformulär och beställningar som kommer in som utkast",
+          "En avstängd profil är dold och dess inställningar finns kvar"
+        ],
+        "steps": [
+          "Välj en adress under Inställningar → Offentlig profil.",
+          "Fyll i beskrivning, tjänster och kontaktuppgifter.",
+          "Publicera profilen och kopiera länken."
+        ],
+        "faq": [
+          {
+            "q": "Vad händer med den gamla adressen efter en ändring?",
+            "a": "Den slutar fungera. Dela den nya adressen igen."
+          },
+          {
+            "q": "Syns mina fakturor på profilen?",
+            "a": "Nej. Profilen visar det du skriver i den och de företagsuppgifter du väljer att visa. Fakturor och bankuppgifter finns aldrig där."
+          }
+        ],
+        "details": [
+          {
+            "title": "Vad profilen visar",
+            "text": [
+              "Profilen finns på en egen adress på Billanta, till exempel /p/ditt-namn. Välj adressen under Inställningar → Offentlig profil: 3 till 40 tecken, små bokstäver, siffror och bindestreck. Appen kontrollerar direkt om den är ledig.",
+              "Skriv en kort slogan och en text om ditt företag, och lägg till upp till 12 tjänster med beskrivning och pris, antingen som text (”från 500 CZK”) eller som styckpris. Bredvid kan profilen visa företagsnamn, logotyp, organisationsnummer och momsregistreringsnummer, adress, e-post, webbplats och telefon. Du bestämmer vilka uppgifter som visas; telefonen är dold om du inte slår på den. Bankuppgifter visas aldrig."
+            ]
+          },
+          {
+            "title": "Kontaktformulär och beställningar",
+            "text": [
+              "En knapp Begär offert öppnar besökarens e-post med din adress ifylld. Du kan också slå på ett kontaktformulär; meddelanden kommer in som aviseringar i appen. Med beställningar påslagna väljer besökaren dina tjänster, fyller i sina uppgifter (uppslag på organisationsnummer fungerar även här) och skickar beställningen. Den hamnar bland dina fakturor som utkast för granskning; inget utfärdas eller mejlas automatiskt. Vill du ha betalt i förskott ser besökaren dina betalningsuppgifter med QR-kod efter beställningen.",
+              "Varje besökare kan skicka högst 5 meddelanden eller beställningar i timmen. Med bransch och ort ifyllda kan du också synas i Billantas företagskatalog. Ändringar syns på profilen inom ungefär en minut."
+            ]
+          }
+        ]
+      },
+      "backups": {
+        "name": "Säkerhetskopior",
+        "title": "Automatiska säkerhetskopior till din egen lagring",
+        "description": "Företagets data exporteras regelbundet till din egen server via SFTP, till Google Drive eller till en webhook – valfritt krypterat med din nyckel. Du kan också ladda ner hela databasen när som helst.",
+        "lead": "Du har alltid en kopia av dina fakturor och utgifter, oberoende av oss.",
+        "points": [
+          "Din egen server, NAS eller webbhotell via SFTP med SSH-nyckel",
+          "Säkerhetskopior krypterade med age med din nyckel eller lösenfras",
+          "Google Drive: appen ser bara de filer den själv skapar",
+          "Webhook: vi skickar säkerhetskopian till din server, signerad",
+          "Manuell nedladdning av hela databasen som SQLite-fil",
+          "Eget schema för varje mål"
+        ],
+        "steps": [
+          "Lägg till ett mål under Inställningar → Säkerhetskopior.",
+          "Välj hur ofta säkerhetskopieringen ska köras.",
+          "Säkerhetskopiorna sparas automatiskt och du ser deras status i översikten."
+        ],
+        "faq": [
+          {
+            "q": "Är säkerhetskopiorna gratis?",
+            "a": "Manuell nedladdning och sparande till din egen lagring finns även i gratisplanen."
+          },
+          {
+            "q": "Varför säkerhetskopiera?",
+            "a": "En kopia hos dig är en försäkring mot avbrott eller att tjänsten upphör. Vi rekommenderar att du har det påslaget."
+          },
+          {
+            "q": "Kan mina data stanna bara hos mig?",
+            "a": "Skicka säkerhetskopiorna till din egen SFTP-server och kryptera dem med en nyckel som bara du har – ingen annan kan läsa filen. Öppna den med standardverktyget age och SQLite-databasen med valfri visare."
+          }
+        ]
+      },
+      "templates": {
+        "name": "Mallar och massfakturering",
+        "title": "Fakturamallar och massfakturering",
+        "description": "Spara en faktura som mall och återanvänd den med ett klick, en i taget eller i bulk för upp till 200 kunder.",
+        "lead": "Fakturera löpande avtal, medlemsavgifter eller hyra till alla på en gång. Varje kund får sitt eget dokument.",
+        "points": [
+          "En mall från valfritt dokument via ”Spara som mall”",
+          "Ett galleri med färdiga förval, t.ex. förskottsfaktura eller hyra",
+          "Massfakturering av en mall för upp till 200 valda kunder",
+          "Utkast att granska, eller utfärdade direkt med nummer från din serie"
+        ],
+        "steps": [
+          "Öppna en faktura och välj Spara som mall, eller välj ett förval.",
+          "Under Massfakturering väljer du mall, kunder och fakturadatum.",
+          "Du får ett utkast för varje kund, eller utfärdade dokument om du kryssar i Utfärda direkt."
+        ],
+        "faq": [
+          {
+            "q": "Hur skiljer sig det här från återkommande fakturor?",
+            "a": "En återkommande faktura körs enligt ett schema och skapar antingen ett utkast eller utfärdar fakturan och mejlar den av sig själv. En mall använder du när du vill, för en kund eller många på en gång."
+          }
+        ],
+        "details": [
+          {
+            "title": "Vad en mall kommer ihåg",
+            "text": [
+              "En mall sparar dokumenttyp (faktura, förskottsfaktura, kreditfaktura eller offert), kunden om du vill ha en fast, valutan, betalningsvillkoren i dagar, betalningssättet, texterna ovanför och under raderna och upp till 200 rader med antal, enhet, pris, momssats och rabatt. De mest använda mallarna visas först.",
+              "Färdiga förval täcker timarbete, ett månatligt löpande avtal, försäljning av varor, en förskottsfaktura, en offert och hyra. Välj ett, ändra det du behöver och spara det som ditt eget."
+            ]
+          },
+          {
+            "title": "Massfakturering steg för steg",
+            "text": [
+              "Öppna Fakturor → Massfakturering, välj mallen och kryssa i kunderna bland dina kontakter. Sök och Markera alla hjälper vid långa listor; en körning tar upp till 200 kunder. Ange ett fakturadatum för alla; förfallodatumet är fakturadatumet plus mallens betalningsvillkor. Som standard får varje kund ett utkast som du kan kontrollera och utfärda. Om du kryssar i Utfärda direkt utfärdas varje dokument direkt och får nästa nummer i din nummerserie.",
+              "Varje kund får samma rader och belopp. Massfaktureringen skickar inga mejl; skicka dokumenten från fakturalistan när du är redo, och i Free-planen räknas utfärdade dokument mot månadsgränsen på 10."
+            ]
+          }
+        ]
+      },
+      "aiPrefill": {
+        "name": "AI-förifyllning av fakturor",
+        "title": "En faktura från en mening med AI",
+        "description": "Skriv ”faktura till 27604977, 3 timmar konsultation à 1500 CZK” så fyller AI i kunden från registret, raderna och priserna. Du bara granskar och utfärdar.",
+        "lead": "AI tar fram ett utkast och utfärdar aldrig något själv. Använd Billantas AI, din egen nyckel eller stäng av den helt.",
+        "points": [
+          "Förifyllning av fakturor från text eller ett röstmeddelande",
+          "Avläsning av kvitton och mottagna fakturor från ett foto eller en PDF",
+          "Billantas AI med en daglig gräns, eller din egen Anthropic-nyckel utan gräns",
+          "Din egen nyckel lagras krypterad",
+          "Av = inga data skickas till AI",
+          "Samma förifyllning i det publika API:et"
+        ],
+        "steps": [
+          "Välj AI-källa under Inställningar → AI.",
+          "Skriv i fakturaformuläret vad du vill fakturera.",
+          "Granska utkastet och utfärda det."
+        ],
+        "faq": [
+          {
+            "q": "Kan AI göra fel?",
+            "a": "Ja, och därför är resultatet alltid ett utkast. Kontrollera uppgifterna innan du utfärdar."
+          },
+          {
+            "q": "Vart skickas uppgifterna?",
+            "a": "Texten skickas till Anthropics modell Claude för bearbetning. Med AI avstängd skickas inget."
+          }
+        ]
+      },
+      "bilingual": {
+        "name": "Tvåspråkiga fakturor",
+        "title": "Tvåspråkiga fakturor för utländska kunder",
+        "description": "Etiketterna på PDF-fakturan kan vara på två språk, t.ex. ”Datum vystavení / Issue date”. Du kan välja bland 18 språk, däribland tjeckiska, slovakiska, engelska och tyska.",
+        "lead": "Din utländska kund förstår fakturan, och det gör din lokala redovisningskonsult också.",
+        "points": [
+          "Andra etikettspråk: vilket som helst av de 18 dokumentspråken",
+          "Alla dokumenttyper: faktura, förskottsfaktura, kreditfaktura och offert",
+          "Fakturor i utländsk valuta med omräkning till växelkurs",
+          "Om fakturan redan är på det språket förblir den enspråkig"
+        ],
+        "steps": [
+          "Välj Tvåspråkig PDF och det andra språket under Inställningar → Fakturor.",
+          "Utfärda fakturan som vanligt.",
+          "PDF:en har etiketter på båda språken."
+        ],
+        "faq": [
+          {
+            "q": "Översätts radtexterna också?",
+            "a": "Nej. Dokumentets etiketter är tvåspråkiga; raderna skriver du som du behöver."
+          },
+          {
+            "q": "Är mejlet med fakturan också tvåspråkigt?",
+            "a": "Nej. Mejlet är på fakturans huvudspråk. Mejl till kunder kan vara på vilket som helst av de 18 dokumentspråken."
+          }
+        ],
+        "details": [
+          {
+            "title": "Så kombineras de två språken",
+            "text": [
+              "Varje faktura har ett huvudspråk, som du väljer i fältet Språk i fakturaformuläret; företagets standard finns i fakturainställningarna. Med ett andra PDF-språk påslaget visar varje etikett på PDF:en båda versionerna, till exempel ”Odběratel / Customer” eller ”Datum splatnosti / Due date”. Etiketter som är likadana på båda språken skrivs ut en gång.",
+              "Du kan kombinera två valfria av de 18 dokumentspråken: tjeckiska, slovakiska, engelska, tyska, polska, franska, spanska, italienska, nederländska, portugisiska, ungerska, rumänska, ukrainska, bulgariska, slovenska, kroatiska, japanska och thailändska. Om du utfärdar en faktura direkt på det andra språket blir PDF:en bara på det språket, utan upprepade etiketter."
+            ]
+          },
+          {
+            "title": "Vad som förblir på ett språk",
+            "text": [
+              "Bara de tryckta etiketterna är tvåspråkiga. Radbeskrivningar och anteckningar förblir exakt som du skriver dem, så för en utländsk kund skriver du dem på ett språk de förstår, eller på båda. Mejlet med fakturan, sidan med onlinefakturan och ISDOC-filen använder bara dokumentets huvudspråk.",
+              "Det andra språket är en inställning för hela företaget. Det finns inget separat andraspråk per kund; för en enskild faktura ändrar du huvudspråket i formuläret. Inställningen ingår i alla planer, och ägare och administratörer kan ändra den."
+            ]
+          }
+        ]
+      },
+      "emails": {
+        "name": "Mejl och variabler",
+        "title": "Egna mejltexter och variabler på dokument",
+        "description": "Redigera faktura- och påminnelsemejlen och lägg in variabler som '{number}', '{due_date}' eller din egen text i dem och i dokumentens anteckningar.",
+        "lead": "Skriv texten en gång; de riktiga uppgifterna fylls i när den skickas.",
+        "points": [
+          "Egen text för faktura- och påminnelsemejlen",
+          "Ett tomt fält använder standardtexten",
+          "Variabler som {number}, {due_date}, {vs} eller {customer}",
+          "Upp till 30 egna variabler i mejl och anteckningar",
+          "Numeriska variabler i formler för egna fakturafält"
+        ],
+        "steps": [
+          "Redigera texterna under Inställningar → Mejl till kunder.",
+          "Klicka på en variabel för att infoga den vid markören.",
+          "Vid sändning ersätts variablerna med dokumentets uppgifter."
+        ],
+        "faq": [
+          {
+            "q": "Var finns listan med variabler?",
+            "a": "Under Inställningar → Variabler, där du också kan lägga till egna."
+          }
+        ],
+        "details": [
+          {
+            "title": "Vad du kan ställa in",
+            "text": [
+              "Under Inställningar → Mejl till kunder ställer du in avsändarnamnet som kunderna ser, svarsadressen (som standard företagets e-post) och om du vill ha en dold kopia av varje mejl. Sedan redigerar du ämne och text för fakturamejlet och påminnelsemejlet, en gemensam signatur och knappens färg. En förhandsvisning visar resultatet.",
+              "Mejlen skickas från Billantas avsändaradress med ditt namn och din svarsadress, inte från din egen e-postserver. PDF:en bifogas som standard; för tjeckiska och slovakiska företag kan du bifoga ISDOC-filen också, plus filer som du har markerat för sändning på fakturan. Mejlet visar också belopp, förfallodatum, variabelsymbol, en QR-kod för betalning och en länk till onlinefakturan."
+            ]
+          },
+          {
+            "title": "Variabler",
+            "text": [
+              "De inbyggda variablerna omfattar {number}, {amount}, {remaining}, {due_date}, {issue_date}, {vs}, {customer}, {link}, {company}, {iban}, {year} och {reminder_no}; hela listan finns under Inställningar → Variabler. Du kan lägga till upp till 30 egna, till exempel ett avtalsnummer, och använda dem i mejltexter, signaturen och anteckningarna ovanför och under raderna. En variabel som appen inte känner till blir kvar i texten som du skrev den."
+            ]
+          },
+          {
+            "title": "Bra att veta",
+            "text": [
+              "Mejlet följer fakturans språk, men din egen text är en version som används för alla språk. Påminnelsemejl har inga bilagor, bara länken till fakturan. Appen registrerar om ett mejl levererades eller studsade och meddelar dig när kunden öppnar onlinefakturan; den spårar inte när mejl öppnas. Mejlinställningar finns i alla planer."
+            ]
+          }
+        ]
+      },
+      "requirements": {
+        "name": "Kontroll av obligatoriska uppgifter",
+        "title": "Kontroll av obligatoriska fakturauppgifter",
+        "description": "Billanta varnar dig innan du utfärdar om en faktura saknar en uppgift som lagen kräver – organisationsnummer, momsregistreringsnummer, adress. Tjeckiska och slovakiska fakturor kontrolleras mot tjeckisk och slovakisk moms- och handelslagstiftning, fakturor från andra länder mot det landets fakturaregler.",
+        "lead": "En faktura som saknar en obligatorisk uppgift kan vara oanvändbar för kunden. Billanta kontrollerar den innan du skickar och säger exakt vad som ska läggas till.",
+        "points": [
+          "Kontrollerar kraven på skattedokument enligt § 29 i den tjeckiska momslagen och § 435 i civillagen",
+          "För slovakiska leverantörer enligt § 74 i den slovakiska momslagen och § 3a i handelslagen",
+          "Leverantörens och kundens namn och adress, organisationsnummer (IČO), momsregistreringsnummer och registeruppgift",
+          "Kräver kundens momsregistreringsnummer på fakturor med omvänd skattskyldighet",
+          "Flaggar fakturor utan rader, rader utan namn eller med antal noll",
+          "För utländska kunder en extra kontroll av e-fakturan mot reglerna i Peppol BIS 3.0 (EN 16931)"
+        ],
+        "steps": [
+          "Förbered ett fakturautkast som vanligt.",
+          "Fakturans detaljvy listar saknade eller ofullständiga uppgifter, var och en med den lagparagraf den kommer från.",
+          "Fyll i dem och utfärda fakturan."
+        ],
+        "faq": [
+          {
+            "q": "Blockerar kontrollen utfärdandet?",
+            "a": "Nej. Den bara varnar – den skiljer fel från rekommendationer, men beslutet är ditt."
+          },
+          {
+            "q": "Ersätter den en redovisningskonsult eller skatterådgivare?",
+            "a": "Nej. Den kontrollerar dokumentets formella krav, inte om momssatsen eller skatteordningen är rätt i just ditt fall."
+          },
+          {
+            "q": "Vad är Peppol-kontrollen?",
+            "a": "För fakturor till utlandet kontrollerar den att UBL-e-fakturan klarar de viktigaste reglerna i Peppol BIS 3.0 – till exempel att kunden har ett momsregistreringsnummer och att länder är ifyllda."
+          }
+        ]
+      },
+      "time": {
+        "name": "Tidrapportering",
+        "title": "Tidrapportering och fakturering av debiterbara timmar",
+        "description": "Registrera projektarbete med en timer eller för hand. Billanta gör om ofakturerade timmar till ett fakturautkast med projektets timpris med ett klick.",
+        "lead": "Fakturerar du per timme? Timern fortsätter gå även när webbläsaren är stängd, och vid månadens slut markerar du posterna och klickar på Fakturera.",
+        "points": [
+          "Timer med ett klick, och den pågående tiden syns även i översikten",
+          "Manuella poster med enkla tidsangivelser: 1:30, 1,5 eller 90m",
+          "Projekt med kund, timpris, valuta och färg",
+          "Ändra timpriset på en enskild post, eller registrera ej debiterbart arbete för ordningens skull",
+          "Fakturera per projekt, per dag eller per post – du får ett utkast att granska",
+          "Fakturerade poster låses och länkar till sin faktura; tar du bort utkastet frigörs de"
+        ],
+        "steps": [
+          "Skapa ett projekt med kund och timpris.",
+          "Starta timern eller lägg till arbete manuellt.",
+          "Markera ofakturerade poster och välj hur de ska slås ihop till fakturarader.",
+          "Granska utkastet och utfärda fakturan."
+        ],
+        "faq": [
+          {
+            "q": "Behöver jag ett projekt?",
+            "a": "Nej. En post kan sakna projekt – då väljer du kunden när du fakturerar."
+          },
+          {
+            "q": "Hur räknas antalet på fakturan ut?",
+            "a": "Som arbetade timmar, med tre decimaler och enheten ”h”; styckpriset är projektets eller postens timpris."
+          },
+          {
+            "q": "Kan kollegor se min pågående timer?",
+            "a": "Varje teammedlem har sin egen timer. Poster och projekt delas inom hela företaget."
+          }
+        ]
+      },
+      "clientPortal": {
+        "name": "Kundportal",
+        "title": "Kundportal – alla en kunds dokument bakom en länk",
+        "description": "Skicka varje kund en permanent länk som visar alla deras fakturor och offerter, vad som återstår att betala och vad som har förfallit. Ingen registrering, inget lösenord.",
+        "lead": "Kunderna slipper leta i gamla mejl. En sida listar deras dokument, varje faktura med QR-betalning och PDF.",
+        "points": [
+          "En länk per kund, påslagen med ett klick under Kontakter",
+          "Belopp kvar att betala per valuta, inklusive den förfallna delen",
+          "Filter: alla, att betala, betalda, offerter",
+          "Varje dokument öppnas med QR-betalning, PDF och godkännande av offert",
+          "Utkast och dokument som väntar på granskning visas aldrig",
+          "Förnya eller stäng av länken när som helst; den gamla slutar fungera",
+          "Länken läggs automatiskt till i faktura- och påminnelsemejl, och mallarna får variabeln {portal_link}"
+        ],
+        "steps": [
+          "Öppna kunden under Kontakter och slå på kundportalen.",
+          "Kopiera länken, eller låt nästa fakturamejl ta med den.",
+          "Kunden öppnar översikten och betalar med QR-kod.",
+          "Betalningar matchas från kontoutdraget och portalen uppdateras direkt."
+        ],
+        "faq": [
+          {
+            "q": "Behöver kunden ett konto?",
+            "a": "Nej. Länken i sig ger åtkomst, så skicka den bara till kunden. Om den läcker skapar du en ny."
+          },
+          {
+            "q": "Ser kunden interna anteckningar?",
+            "a": "Nej. Portalen visar bara utfärdade dokument och deras publika uppgifter, aldrig interna anteckningar eller utkast."
+          },
+          {
+            "q": "Kan sökmotorer hitta portalen?",
+            "a": "Nej. Sidan är märkt noindex och länken skickas inte vidare i Referer-headern."
+          }
+        ]
+      },
+      "companies": {
+        "name": "Flera företag",
+        "title": "Flera företag under en inloggning",
+        "description": "Fakturera för ditt aktiebolag och din enskilda firma från ett konto. Varje företag har egna dokument, nummerserier, team och inställningar, ett klick ifrån varandra.",
+        "lead": "En inloggning, separata böcker för varje företag.",
+        "points": [
+          "Lägg till ett företag under Inställningar → Mina företag",
+          "Byt företag från menyn under din avatar",
+          "Data, nummerserier, bank och säkerhetskopior hålls åtskilda",
+          "En annan roll i varje företag, t.ex. ägare här, redovisningskonsult där",
+          "Redovisningskonsulter betjänar flera kunder utan extra konton"
+        ],
+        "steps": [
+          "Öppna Inställningar → Mina företag, eller Lägg till företag i avatarmenyn.",
+          "Ange det nya företagets namn och godkänn villkoren.",
+          "Fyll i företagsuppgifterna och börja fakturera."
+        ],
+        "faq": [
+          {
+            "q": "Faktureras varje företag separat?",
+            "a": "Ja, varje företag har sin egen plan, och du kan använda gratisplanen för vart och ett. Den kostnadsfria provperioden för en betalplan erbjuds normalt en gång per person, så ett andra företag som du äger börjar oftast på Free."
+          },
+          {
+            "q": "Kan jag flytta dokument mellan företag?",
+            "a": "Nej, ett dokument hör alltid till ett företag. Varje företag har också sin egen kontaktlista."
+          },
+          {
+            "q": "Hur många företag kan jag ha?",
+            "a": "Upp till 10 som ägare, och 10 till för varje tillägg med företagsplatser. Vem som helst kan bjuda in dig till fler företag via sitt team."
+          }
+        ],
+        "details": [
+          {
+            "title": "Så hålls företagen åtskilda",
+            "text": [
+              "Varje företag har egna fakturor, kontakter, utgifter, nummerserier, bankkonton, inställningar, team och plan. Uppdelningen upprätthålls i själva databasen: när du arbetar i ett företag kan appen bara läsa och skriva det företagets poster. Att byta tar ett klick i avatarmenyn eller under Inställningar → Mina företag, och appen kommer ihåg vilket företag du hade öppet.",
+              "Din roll kan vara olika i varje företag. Du kan äga din enskilda firma, vara administratör i en väns företag och redovisningskonsult för flera kunder, allt under en e-postadress och ett lösenord."
+            ]
+          },
+          {
+            "title": "Lägga till ett företag steg för steg",
+            "text": [
+              "Gå till Inställningar → Mina företag, fyll i namnet under Lägg till ett företag till, godkänn villkoren och klicka på Skapa företag. Du blir dess ägare och hamnar på Företagsuppgifter. Ange organisationsnumret så fyller appen i namn och adress från företagsregistret. Ställ sedan in bankkonto och nummerserie och utfärda den första fakturan.",
+              "Skattelandet väljs under konfigurationen och kan ändras tills den första fakturan har utfärdats."
+            ]
+          },
+          {
+            "title": "Gränser och betalning",
+            "text": [
+              "Du kan äga upp till 10 företag. Behöver du fler kan du lägga till 10 platser till för 99 CZK i månaden, i valfri plan. Företag som du har bjudits in till räknas inte. Varje företag har sin egen plan och sin egen faktura; det finns inget gemensamt abonnemang för alla, och dokument eller kontakter kan inte flyttas från ett företag till ett annat."
+            ]
+          }
+        ]
+      },
+      "cardPayments": {
+        "name": "Kortbetalningar",
+        "title": "Kortbetalning direkt från fakturan",
+        "description": "Kunden öppnar fakturalänken och betalar med kort, Apple Pay eller Google Pay. Fakturan markeras som betald och betalväxelns avgift registreras med betalningen.",
+        "lead": "Snabbare betalningar, ingen kopiering av kontonummer.",
+        "points": [
+          "En knapp ”Betala med kort” på fakturalänken",
+          "Pengarna går direkt till ditt Stripe-konto, Billanta hanterar dem aldrig",
+          "Fakturan markeras automatiskt som betald",
+          "Stripes avgift registreras med betalningen för marginaler och bokföring",
+          "En delvis betald faktura begär bara resten",
+          "QR-koden för banköverföring finns kvar bredvid kortalternativet"
+        ],
+        "steps": [
+          "Skapa en begränsad nyckel för Checkout i Stripe.",
+          "Klistra in den under Inställningar → Betalningssätt → Kortbetalningar.",
+          "Skicka fakturan så betalar kunden med kort via länken."
+        ],
+        "faq": [
+          {
+            "q": "Vad kostar det?",
+            "a": "Billanta tar inget extra. Du betalar bara Stripes avgifter enligt din egen Stripe-prislista."
+          },
+          {
+            "q": "När markeras fakturan som betald?",
+            "a": "Så fort kunden kommer tillbaka från betalningssidan, och senast tio minuter efter betalningen."
+          },
+          {
+            "q": "Ser Billanta kortuppgifterna?",
+            "a": "Nej. Kunden anger kortet bara på Stripes säkra sida."
+          }
+        ]
+      },
+      "taxEstimate": {
+        "name": "Uppskattning av skatt och avgifter",
+        "title": "Vad du får behålla av en faktura efter skatt och avgifter",
+        "description": "Varje faktura visar ett ungefärligt nettobelopp efter inkomstskatt och social- och sjukförsäkringsavgifter enligt tjeckiska regler för enskilda näringsidkare. För hela året räknar vi fram skatt, avgifter och nästa års förskott.",
+        "lead": "En faktura på 20 000 CZK betyder inte 20 000 CZK på kontot. Billanta visar vad du får behålla.",
+        "points": [
+          "En rad ”Du behåller” på varje faktura med ett ungefärligt nettobelopp",
+          "Fungerar med schablonavdrag för kostnader på 60, 80, 40 eller 30 %, eller utan",
+          "Omräknat till CZK på fakturor i utländsk valuta",
+          "Uppskattning av årets inkomstskatt med skattereduktionen för skattebetalare",
+          "Social- och sjukförsäkring, inklusive nästa års förskott",
+          "Ange de förskott du har betalat så justeras uppskattningen"
+        ],
+        "steps": [
+          "Utfärda en faktura och se direkt vad du får behålla.",
+          "Välj ditt schablonavdrag, Billanta kommer ihåg det.",
+          "Öppna årsuppskattningen under Exporter, byggd på betalda fakturor och utgifter."
+        ],
+        "faq": [
+          {
+            "q": "Hur exakt är det?",
+            "a": "Det är en grov vägledning enligt tjeckiska regler för enskilda näringsidkare. På en faktura används 15 % skatt och avgifter på beloppet, utan minimiförskott eller skattereduktioner. Årsuppskattningen räknar även med skattereduktionen och minimibeloppen, men den ersätter inte en deklaration eller en skatterådgivare."
+          },
+          {
+            "q": "Vad bygger årsuppskattningen på?",
+            "a": "Betalda fakturor och registrerade utgifter för det valda året. Kostnaderna kan vara schablonmässiga eller faktiska."
+          },
+          {
+            "q": "Finns det i gratisplanen?",
+            "a": "Raden ”Du behåller” på fakturor gör det. Årsuppskattningen ingår i betalplanerna, från Start."
+          }
+        ]
+      },
+      "auditLog": {
+        "name": "Ändringshistorik",
+        "title": "Ändringshistorik: vem ändrade vad och varför",
+        "description": "Varje ändring av en faktura, kontakt, företagsinställningar, bankkonto, teammedlem eller API-nyckel registreras, med vem som gjorde den, när och det gamla värdet.",
+        "lead": "När något ändras på en faktura vet du vem, när och varför. Även när det var AI eller ett system kopplat via API.",
+        "points": [
+          "Ändringar av fakturor, kontakter, företaget, bankkonton, teamet och API-nycklar",
+          "Gammalt och nytt värde för varje ändring",
+          "Upphovsman: en teammedlem, AI, en API-nyckel eller systemet",
+          "Ett utfärdat dokument kan bara rättas med angiven orsak",
+          "Hela företagets historik på ett ställe, under Aktivitet"
+        ],
+        "steps": [
+          "Arbeta som vanligt, historiken registreras av sig själv.",
+          "När du rättar ett utfärdat dokument anger du en orsak.",
+          "Under Aktivitet ser du vad som har ändrats i företaget."
+        ],
+        "faq": [
+          {
+            "q": "Kan en post i historiken tas bort eller redigeras?",
+            "a": "Nej. Historiken är ett register över vad som har hänt, så den kan inte redigeras i appen."
+          },
+          {
+            "q": "Kan min redovisningskonsult se den?",
+            "a": "Företagets medlemmar ser den enligt sina behörigheter, så en inbjuden redovisningskonsult gör det också om rollen tillåter det."
+          }
+        ]
+      }
+    },
+    "indexSeoTitle": "Faktureringsfunktioner för frilansare och småföretag",
+    "demo": {
+      "text": "Vill du testa först, utan att registrera dig?",
+      "link": "Prova demon"
+    },
+    "audiences": {
+      "title": "Även för",
+      "accountants": "Redovisningskonsulter",
+      "partners": "Partner",
+      "coworkings": "Coworkingplatser",
+      "schools": "Skolor och lärare"
+    },
+    "confidential": {
+      "name": "Konfidentiellt läge",
+      "description": "Kryptera dokumenttexter, bilagor, kontakter och belopp direkt i webbläsaren. Servern får bara krypterade data och har ingen nyckel till dem."
+    }
   }
 }
