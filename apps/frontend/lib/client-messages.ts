@@ -44,7 +44,9 @@ const SERVER_ONLY = [
   'og',
   'changelog',
   'countryHub',
-  'usSalesTax'
+  'usSalesTax',
+  'countryLanding',
+  'returnSummary'
 ];
 
 /** Used only by client components of the signed-in app; the dashboard layout adds them. */
@@ -69,7 +71,8 @@ const DASHBOARD_ONLY = [
   'offline',
   'promo',
   'adminOAuthClients',
-  'adminPromoCodes',
+  'adminPromoCodes'
+,
   'classroom',
   'adminClassroom',
   'vault',
@@ -86,7 +89,10 @@ const DASHBOARD_ONLY = [
   'adminChangelog',
   'adminFeedback',
   'adminSiteBanner',
-  'emailVerify'
+  'emailVerify',
+  'nationalEInvoice',
+  'adminInsights',
+  'accounting'
 ];
 
 function omit(messages: AbstractIntlMessages, namespaces: string[]): AbstractIntlMessages {
@@ -95,8 +101,62 @@ function omit(messages: AbstractIntlMessages, namespaces: string[]): AbstractInt
   return out;
 }
 
+type Tree = Record<string, unknown>;
+
+/**
+ * Calculators and guides whose whole subtree a public client component
+ * reads (`useTranslations('tools.calculators.items.<key>')` and the like).
+ * Every other item keeps only its `name` (the search box lists them). The
+ * rest of `tools` is long article copy for server components: about 70 kB
+ * per locale that went into every page's HTML (Dec 2026).
+ */
+const CLIENT_CALCULATORS = [
+  'companyLookup',
+  'dueDate',
+  'flatTax',
+  'fx',
+  'iban',
+  'invoiceRequirements',
+  'isdocViewer',
+  'qrPayment',
+  'taxCalendar',
+  'vat',
+  'vatReliability'
+];
+const CLIENT_GUIDES = ['vatFiling'];
+
+function pickItems(section: unknown, whole: string[], partial: Record<string, string[]> = {}): unknown {
+  if (!section || typeof section !== 'object') return section;
+  const items = (section as Tree).items as Record<string, Tree> | undefined;
+  if (!items) return section;
+  const out: Record<string, Tree> = {};
+  for (const [key, item] of Object.entries(items)) {
+    if (whole.includes(key)) {
+      out[key] = item;
+      continue;
+    }
+    const kept: Tree = { name: item.name };
+    for (const sub of partial[key] ?? []) kept[sub] = item[sub];
+    out[key] = kept;
+  }
+  return { ...(section as Tree), items: out };
+}
+
+function trimTools(messages: AbstractIntlMessages): AbstractIntlMessages {
+  const tools = messages.tools as Tree | undefined;
+  if (!tools) return messages;
+  return {
+    ...messages,
+    tools: {
+      ...tools,
+      calculators: pickItems(tools.calculators, CLIENT_CALCULATORS),
+      guides: pickItems(tools.guides, CLIENT_GUIDES, { skEinvoicing: ['check'] })
+    } as AbstractIntlMessages
+  };
+}
+
 /** For the root layout: public site, auth pages and public token pages. */
-export const publicClientMessages = (messages: AbstractIntlMessages) => omit(messages, [...SERVER_ONLY, ...DASHBOARD_ONLY]);
+export const publicClientMessages = (messages: AbstractIntlMessages) => trimTools(omit(messages, [...SERVER_ONLY, ...DASHBOARD_ONLY]));
 
 /** For the dashboard layout, which replaces the root provider's messages. */
 export const dashboardClientMessages = (messages: AbstractIntlMessages) => omit(messages, SERVER_ONLY);

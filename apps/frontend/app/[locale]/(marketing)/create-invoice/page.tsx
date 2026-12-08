@@ -5,6 +5,7 @@ import { SITE_NAME, SITE_URL } from '@/lib/site';
 import { GuestAccountCta } from '@/components/account-cta';
 import { FaqList, faqLd } from '@/components/segment-page';
 import { openPackCountries } from '@/lib/open-countries';
+import { intlLocale } from '@/i18n/locales';
 import { GuestInvoiceForm } from './guest-invoice-form';
 
 // Like the homepage: rebuilt at run time, so the country buttons come with the deployment's open
@@ -26,6 +27,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function GuestInvoicePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const openCountries = openPackCountries();
+  // Named on the server so the browser's ICU cannot change the hydrated text (see GuestInvoiceForm).
+  const regionNames = new Intl.DisplayNames([intlLocale(locale)], { type: 'region' });
+  const countryNames = Object.fromEntries(['CZ', 'SK', ...openCountries].map((c) => [c, regionNames.of(c) ?? c]));
   const t = await getTranslations('guestInvoice');
 
   const faq = t.raw('faq.items') as { q: string; a: string }[];
@@ -54,7 +59,7 @@ export default async function GuestInvoicePage({ params }: { params: Promise<{ l
           never record what visitors type here: names, addresses, amounts,
           the AI prompt. data-clarity-mask hides the whole subtree. */}
       <div data-clarity-mask="true">
-        <GuestInvoiceForm openCountries={openPackCountries()} />
+        <GuestInvoiceForm openCountries={openCountries} countryNames={countryNames} />
       </div>
       <FaqList title={t('faq.title')} faq={faq} />
     </section>

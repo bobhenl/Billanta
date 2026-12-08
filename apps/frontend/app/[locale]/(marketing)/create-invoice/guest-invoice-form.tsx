@@ -125,11 +125,23 @@ function writeStorage(key: string, value: unknown) {
 /**
  * `dictate`: the /dictate-invoice share page, where the voice fill is the whole point.
  * `openCountries`: the pack countries the server rendered with, so the country buttons do not grow after load.
+ * `countryNames`: their names from the server's Intl. ICU versions disagree on some (Node's "Hongkong – ZAO
+ * Číny" against a newer Chrome's "Hongkong"), and a name the browser builds itself then fails hydration.
  */
-export function GuestInvoiceForm({ dictate = false, openCountries }: { dictate?: boolean; openCountries?: string[] }) {
+export function GuestInvoiceForm({
+  dictate = false,
+  openCountries,
+  countryNames
+}: {
+  dictate?: boolean;
+  openCountries?: string[];
+  countryNames?: Record<string, string>;
+}) {
   const t = useTranslations('guestInvoice');
   const tDemo = useTranslations('demo');
   const locale = useLocale();
+  const regionNames = useMemo(() => new Intl.DisplayNames([intlLocale(locale)], { type: 'region' }), [locale]);
+  const countryName = (code: string) => countryNames?.[code] ?? regionNames.of(code) ?? code;
 
   const [profile, setProfile] = useState<Profile | null>(null);
   const [draftUseCase, setDraftUseCase] = useState<UseCase | null>(null);
@@ -437,7 +449,7 @@ export function GuestInvoiceForm({ dictate = false, openCountries }: { dictate?:
                 sellerCountry === c ? 'border-primary bg-accent/60' : 'border-border hover:border-primary hover:bg-accent/60'
               }`}
             >
-              {new Intl.DisplayNames([intlLocale(locale)], { type: 'region' }).of(c) ?? c}
+              {countryName(c)}
             </button>
           ))}
         </div>
@@ -582,7 +594,7 @@ export function GuestInvoiceForm({ dictate = false, openCountries }: { dictate?:
       <div className="mt-8 flex flex-wrap items-center gap-2 rounded-xl border border-border bg-secondary/50 px-4 py-3 text-sm">
         <span className="text-muted-foreground">{t('setup.current')}</span>
         <span className="font-semibold">
-          {new Intl.DisplayNames([intlLocale(locale)], { type: 'region' }).of(sellerCountry) ?? sellerCountry} · {caseLabel(profile.useCase, 'title')} · {t(`setup.billing.${profile.billing}`)}
+          {countryName(sellerCountry)} · {caseLabel(profile.useCase, 'title')} · {t(`setup.billing.${profile.billing}`)}
         </span>
         <button
           type="button"
@@ -741,7 +753,7 @@ export function GuestInvoiceForm({ dictate = false, openCountries }: { dictate?:
                 >
                   {['CZ', 'SK', ...packCountries].map((c) => (
                     <option key={c} value={c}>
-                      {new Intl.DisplayNames([intlLocale(locale)], { type: 'region' }).of(c) ?? c}
+                      {countryName(c)}
                     </option>
                   ))}
                 </select>
@@ -749,7 +761,7 @@ export function GuestInvoiceForm({ dictate = false, openCountries }: { dictate?:
               {pack && (
                 <p className="text-xs text-muted-foreground">
                   {t('pack.note', {
-                    country: new Intl.DisplayNames([intlLocale(locale)], { type: 'region' }).of(sellerCountry) ?? sellerCountry,
+                    country: countryName(sellerCountry),
                     currency: pack.currency
                   })}
                 </p>
