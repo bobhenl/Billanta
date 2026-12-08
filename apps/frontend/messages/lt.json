@@ -2671,6 +2671,311 @@
     "newFeature": "Billanta yra naujovių. <link>Pažiūrėkite, kas pasikeitė.</link>",
     "dismiss": "Uždaryti pranešimą"
   },
+  "countryTools": {
+    "badge": "Šalis: {country}",
+    "euroArea": "Euro zona",
+    "checked": "Skaičiai ir šaltiniai paskutinį kartą patikrinti: {date}.",
+    "index": {
+      "title": "Įrankiai pagal šalį",
+      "lead": "Taisyklės kiekvienoje šalyje skiriasi. Kiekvienas iš šių įrankių remiasi vienos šalies įstatymais arba vieno centrinio banko kursų sąrašu ir tai nurodo puslapio viršuje."
+    },
+    "rates": {
+      "name": "{bank} valiutų kursai",
+      "title": "{bank} valiutų kursai ir valiutos {currency} skaičiuoklė (šalis: {country})",
+      "description": {
+        "daily": "Oficialūs {publisher} valiutų kursai valiuta {currency} kiekvienai darbo dienai, įskaitant ankstesnes, su skaičiuokle tarp bet kurių dviejų sąrašo valiutų.",
+        "monthly": "Oficialūs {publisher} mėnesio valiutų kursai valiuta {currency}, su skaičiuokle tarp bet kurių dviejų sąrašo valiutų.",
+        "quarterly": "Oficialūs {publisher} ketvirčio valiutų kursai valiutos {currency} atžvilgiu, su skaičiuokle tarp bet kurių dviejų sąrašo valiutų."
+      },
+      "sources": {
+        "ecb": "Europos centrinis bankas euro orientacinius kursus skelbia kiekvieną darbo dieną apie 16:00 CET. Daug euro zonos įmonių pagal juos perskaičiuoja sąskaitas užsienio valiuta.",
+        "nbp": "Narodowy Bank Polski kiekvieną Lenkijos darbo dieną apie vidurdienį skelbia vidutinių kursų lentelę A. Pagal Lenkijos PVM taisykles sąskaitos užsienio valiuta perskaičiuojamos pagal darbo dienos prieš apmokestinimo momentą lentelę.",
+        "mnb": "Magyar Nemzeti Bank oficialius forinto kursus skelbia kiekvieną Vengrijos darbo dieną. Kai kurios valiutos kotiruojamos už 100 vienetų.",
+        "bnr": "Banca Națională a României orientacinius kursus skelbia kiekvieną banko darbo dieną apie 13:00. Pagal Rumunijos PVM taisykles sąskaitos užsienio valiuta paprastai perskaičiuojamos pagal kursą, paskelbtą banko darbo dieną prieš apmokestinimo momentą.",
+        "riksbank": "Sveriges Riksbank kiekvieną Švedijos banko darbo dieną skelbia Švedijos kronos dienos vidutinius kursus.",
+        "nationalbanken": "Danmarks Nationalbank kiekvieną Danijos banko darbo dieną skelbia Danijos kronos kursus, kotiruojamus už 100 užsienio valiutos vienetų.",
+        "norges-bank": "Norges Bank kiekvieną Norvegijos banko darbo dieną skelbia Norvegijos kronos kursus. Kai kurios valiutos kotiruojamos už 100 vienetų.",
+        "hmrc": "HM Revenue & Customs skelbia kiekvieno mėnesio kursą, pagal kurį JK įmonės gali perskaičiuoti sumas užsienio valiuta muitų ir PVM tikslais.",
+        "rba": "Reserve Bank of Australia kiekvieną darbo dieną 16 val. Sidnėjaus laiku skelbia orientacinius Australijos dolerio kursus.",
+        "bank-of-canada": "Bank of Canada kiekvieną darbo dieną iki 16:30 ET skelbia vieną dienos vidutinį kiekvienos valiutos kursą Kanados dolerio atžvilgiu.",
+        "us-treasury": "JAV iždas kas ketvirtį skelbia ataskaitinius valiutų kursus. Juos naudoja federalinės agentūros, o įmonės dažnai ir JAV ataskaitoms.",
+        "estv": "Šveicarijos federalinė mokesčių administracija (ESTV) nustato dienos kursus PVM tikslams, juos apie 07:00 skelbia muitinė BAZG. Sąrašas galioja nuo kitos dienos; penktadienio sąrašas taikomas ir savaitgaliui bei pirmadieniui. Šveicarijos ir Lichtenšteino įmonės pagal jį perskaičiuoja sąskaitas užsienio valiuta."
+      },
+      "frequency": {
+        "daily": "skelbiama kiekvieną darbo dieną",
+        "monthly": "vienas kursas mėnesiui",
+        "quarterly": "vienas kursas ketvirčiui"
+      },
+      "listDate": "{bank} sąrašas, data: {date}",
+      "code": "Valiuta",
+      "perUnit": "{base} už 1 vienetą",
+      "quoted": "Kaip paskelbta",
+      "quotedPerBase": "{value} {code} = 1 {base}",
+      "quotedPerUnits": "{units} {code} = {value} {base}",
+      "source": "Šaltinis: {publisher}",
+      "crossNote": "Kryžminis kursas per valiutą {currency}, pagal {bank} sąrašą.",
+      "unavailable": "Šiuo metu nepavyko įkelti {bank} kursų. Bandykite vėliau arba ieškokite jų {publisher} svetainėje.",
+      "fallback": "Dienai {day} {bank} sąrašo nėra, todėl taikomas sąrašas, kurio data {date}.",
+      "latestOnly": "{bank} duomenimis skelbia tik dabartinį sąrašą, todėl ankstesnių dienų čia parodyti negalime.",
+      "vatRule": "Šalis {country}: PVM tikslais sąskaita užsienio valiuta perskaičiuojama pagal {bank} kursą iš paskutinio sąrašo, paskelbto prieš apmokestinimo momentą ({rule}).",
+      "noVatRule": "Šalies {country} mokesčių įstatymai PVM perskaičiavimo nesieja vien su šiuo sąrašu. Prieš naudodami jį sąskaitai, pasitikslinkite, kokį kursą pripažįsta jūsų mokesčių administratorius.",
+      "how": {
+        "per_unit": "{bank} nurodo, kiek valiutos {currency} kainuoja vienas (arba 100) kiekvienos valiutos vienetas. Lentelėje šis skaičius parodytas kaip paskelbtas ir perskaičiuotas 1 vienetui.",
+        "per_base": "{bank} nurodo, kiek kiekvienos valiutos vienetų galima nusipirkti už vieną {currency}. Lentelėje šis skaičius parodytas kaip paskelbtas ir perskaičiuotas į {currency} už 1 vienetą.",
+        "cross": "Pora be valiutos {currency} perskaičiuojama per valiutą {currency} (kryžminis kursas) – būtent taip derinami vieno banko sąrašo kursai.",
+        "cache": "Kursai imami tiesiai iš oficialaus {bank} duomenų srauto. Ankstesnis sąrašas niekada nesikeičia; dabartinis atnaujinamas kas valandą."
+      }
+    },
+    "regimes": {
+      "common": {
+        "validFor": "Skaičiai {year} mokestiniams metams.",
+        "disclaimer": "Rezultatas – apytikslis įvertinimas pagal šalies {country} taisykles tipiniu atveju. Jis nepakeičia vietinio buhalterio ar mokesčių konsultanto ir neįtraukia kitų pajamų, lengvatų ir ypatingų atvejų. Prieš juo remdamiesi, patikrinkite toliau nurodytus oficialius šaltinius.",
+        "sources": "Oficialūs šaltiniai",
+        "yes": "Taip",
+        "no": "Ne",
+        "months": "{n, plural, one {# mėnuo} few {# mėnesiai} many {# mėnesio} other {# mėnesių}}"
+      },
+      "it-forfettario": {
+        "name": "Italijos forfettario skaičiuoklė",
+        "title": "Regime forfettario skaičiuoklė 2026 (Italija): 15 % arba 5 % pakaitinis mokestis",
+        "description": "Apskaičiuokite Italijos regime forfettario mokestį 2026 m.: pelningumo koeficientas pagal veiklą, INPS įmokos, 15 % arba 5 % pradedančiųjų tarifas ir 85 000 € bei 100 000 € ribos.",
+        "lead": "Italijos fiksuoto tarifo režimas individualiai veiklai: vietoj pajamų mokesčio nuo faktinio pelno mokate vieną pakaitinį mokestį nuo fiksuotos pajamų dalies. Įveskite pajamas ir veiklą ir pamatysite 2026 m. mokestį.",
+        "fields": {
+          "revenue": "Per metus gautos pajamos",
+          "activity": "Veikla",
+          "contributions": "Per metus sumokėtos socialinės įmokos (INPS)",
+          "startup": "Naujas verslas (pradžios metai ir ketveri po jų)"
+        },
+        "options": {
+          "activity": {
+            "trade": "Maisto ir gėrimų pramonė, prekyba, apgyvendinimas ir maitinimas (40 %)",
+            "streetOther": "Gatvės ir turgaus prekyba ne maisto prekėmis (54 %)",
+            "intermediaries": "Prekybos tarpininkai ir agentai (62 %)",
+            "construction": "Statyba ir nekilnojamasis turtas (86 %)",
+            "professional": "Profesinės, mokslinės, techninės, finansinės, švietimo ir sveikatos paslaugos (78 %)",
+            "other": "Kita veikla (67 %)"
+          }
+        },
+        "lines": {
+          "grossIncome": "Pajamos pagal koeficientą",
+          "taxableIncome": "Apmokestinamosios pajamos po įmokų",
+          "tax": "Pakaitinis mokestis"
+        },
+        "warnings": {
+          "exitNextYear": "Pajamos viršija 85 000 €: režimas baigiasi nuo kitų metų.",
+          "exitNow": "Pajamos viršija 100 000 €: režimas baigiasi jau šiais metais, o įprastas PVM ir pajamų mokestis taikomi nuo ribos viršijimo momento."
+        },
+        "how": [
+          "Pajamos padauginamos iš jūsų veiklos (ATECO kodo) pelningumo koeficiento. Rezultatas yra jūsų pajamos; faktinės išlaidos neatimamos.",
+          "Iš šių pajamų atimamos per metus sumokėtos socialinės įmokos. Pakaitinis mokestis pakeičia pajamų mokestį, regioninius ir savivaldybių priedus bei IRAP.",
+          "Tarifas – 15 %. Verslo pradžios metais ir ketverius metus po jų tarifas – 5 %, jei ankstesnius trejus metus nevykdėte panašios veiklos ir nauja veikla nėra buvusio darbo tęsinys.",
+          "Prisijungti galite, jei ankstesniais metais pajamos buvo ne didesnės nei 85 000 €. Sąskaitose PVM nėra, ir tai nurodoma pastaba."
+        ]
+      },
+      "fr-micro": {
+        "name": "Prancūzijos mikroverslininko skaičiuoklė",
+        "title": "Mikroverslininko skaičiuoklė 2026 (Prancūzija): įmokos ir pajamų mokestis",
+        "description": "Įvertinkite Prancūzijos mikroverslininko socialines įmokas ir pajamų mokestį 2026 m.: prekių pardavimas, paslaugos ar laisvosios profesijos, versement libératoire arba fiksuotas atskaitymas ir apyvartos ribos.",
+        "lead": "Prancūzijos mikroverslininko režimas: socialinės įmokos yra fiksuota apyvartos dalis, o pajamų mokestis – arba fiksuota apyvartos dalis (versement libératoire), arba įprasta skalė nuo apyvartos po fiksuoto atskaitymo.",
+        "fields": {
+          "revenue": "Metų apyvarta",
+          "activity": "Veikla",
+          "liberatoire": "Versement libératoire (pajamų mokestis mokamas kartu su įmokomis)"
+        },
+        "options": {
+          "activity": {
+            "sales": "Prekių pardavimas, maitinimas vietoje, apgyvendinimas",
+            "services": "Komercinės ir amatų paslaugos (BIC)",
+            "liberal": "Laisvosios profesijos (BNC, bendroji sistema)",
+            "cipav": "Reguliuojamos laisvosios profesijos (CIPAV)"
+          }
+        },
+        "lines": {
+          "social": "Socialinės įmokos",
+          "liberatoire": "Pajamų mokestis (versement libératoire)",
+          "total": "Iš viso mokėti",
+          "allowance": "Fiksuotas išlaidų atskaitymas",
+          "taxableIncome": "Pajamos, įtraukiamos į jūsų deklaraciją"
+        },
+        "warnings": {
+          "overThreshold": "Apyvarta viršija šios veiklos mikro ribą: jei ji lieka didesnė dvejus metus iš eilės, mikro režimas baigiasi."
+        },
+        "how": [
+          "Socialinės įmokos = apyvarta × jūsų veiklos tarifas: 12,3 % prekių pardavimui, 21,2 % komercinėms ir amatų paslaugoms, 25,6 % laisvosioms profesijoms bendrojoje sistemoje ir 23,2 % apdraustiesiems CIPAV.",
+          "Be versement libératoire atimamas fiksuotas išlaidų atskaitymas (71 %, 50 % arba 34 %, ne mažiau nei 305 €), o likusi dalis apmokestinama kartu su kitomis namų ūkio pajamomis pagal progresinę skalę.",
+          "Su versement libératoire pajamų mokestis yra 1 %, 1,7 % arba 2,2 % apyvartos ir mokamas kartu su įmokomis. Jis galimas tik tada, jei jūsų namų ūkio apmokestinamosios pajamos prieš dvejus metus buvo mažesnės už nustatytą ribą.",
+          "2026 m. ribos: 203 100 € prekių pardavimui ir apgyvendinimui, 83 600 € paslaugoms. Nedidelė mokymo įmoka (CFP) ir vietiniai mokesčiai neįtraukti."
+        ]
+      },
+      "pt-simplificado": {
+        "name": "Portugalijos supaprastinto režimo skaičiuoklė",
+        "title": "Regime simplificado skaičiuoklė 2026 (Portugalija): apmokestinamosios pajamos pagal koeficientą",
+        "description": "Apskaičiuokite apmokestinamąsias pajamas pagal Portugalijos regime simplificado B kategorijai: koeficientai 0,15, 0,75 ir 0,35, pradedančiųjų sumažinimas ir 200 000 € riba.",
+        "lead": "Portugalijos supaprastintame režime individualią veiklą vykdantys asmenys apmokestinami nuo fiksuotos pajamų dalies. Įveskite pajamas ir veiklą ir pamatysite pajamas, kurios patenka į jūsų IRS deklaraciją.",
+        "fields": {
+          "revenue": "Metų pajamos",
+          "activity": "Veikla",
+          "start": "Veiklos metai"
+        },
+        "options": {
+          "activity": {
+            "sales": "Prekių pardavimas, restoranai ir viešbučiai (0,15)",
+            "professions": "Profesijos iš 151 str. lentelės (0,75)",
+            "services": "Kitos paslaugos (0,35)"
+          },
+          "start": {
+            "none": "Treti ar vėlesni metai",
+            "first": "Pirmieji metai (koeficientas −50 %)",
+            "second": "Antrieji metai (koeficientas −25 %)"
+          }
+        },
+        "lines": {
+          "taxableIncome": "Apmokestinamosios pajamos (B kategorija)"
+        },
+        "warnings": {
+          "overThreshold": "Pajamos viršija 200 000 €: supaprastintas režimas skirtas pajamoms iki šios sumos, o ją viršijus gali tekti pereiti prie organizuotos apskaitos. Patikrinkite IRS kodekso 28 str."
+        },
+        "how": [
+          "Apmokestinamosios pajamos = pajamos × veiklos koeficientas (CIRS 31 str.): 0,15 prekybai ir svetingumui, 0,75 profesijoms iš 151 str. lentelės, 0,35 kitoms paslaugoms.",
+          "Pirmaisiais ir antraisiais veiklos metais koeficientai 0,75 ir 0,35 sumažinami 50 % ir 25 %, jei tais metais neturite darbo užmokesčio ar pensijos pajamų ir veiklos nenutraukėte mažiau nei prieš penkerius metus.",
+          "Taikant koeficientus 0,75 ir 0,35, 15 % pajamų turi būti pagrįsta išlaidomis ar atskaitymais e-fatura portale; trūkstama dalis pridedama prie apmokestinamųjų pajamų. Ši skaičiuoklė laiko, kad trūkumo nėra.",
+          "Tada pajamos apmokestinamos pagal progresinę IRS skalę kartu su kitomis namų ūkio pajamomis; to ši skaičiuoklė neskaičiuoja."
+        ]
+      },
+      "pl-ryczalt": {
+        "name": "Lenkijos ryczałt skaičiuoklė",
+        "title": "Ryczałt skaičiuoklė 2026 (Lenkija): fiksuotas mokestis ir sveikatos draudimo įmoka",
+        "description": "Apskaičiuokite Lenkijos ryczałt od przychodów ewidencjonowanych 2026 m.: tarifas pagal veiklą, sveikatos draudimo įmokos grupė ir jos 50 % atskaitymas, socialinės įmokos ir riba.",
+        "lead": "Lenkijos fiksuotas mokestis nuo apskaitytų pajamų: fiksuotas tarifas nuo pajamų, išlaidos neatimamos. Įveskite metų pajamas ir savo veiklos tarifą ir pamatysite 2026 m. mokestį ir sveikatos draudimo įmoką.",
+        "fields": {
+          "revenue": "Metų pajamos",
+          "rate": "Jūsų veiklos tarifas",
+          "social": "Sumokėtos socialinės įmokos (ZUS)"
+        },
+        "options": {
+          "rate": {
+            "2": "2 % – savo ūkio produkcijos pardavimas",
+            "3": "3 % – prekyba, restoranai (išskyrus alkoholį)",
+            "10": "10 % – nekilnojamojo turto teisių pardavimas",
+            "12": "12 % – IT paslaugos",
+            "14": "14 % – sveikatos paslaugos, architektūra, inžinerija",
+            "15": "15 % – kai kurios paslaugos, pvz., reklama, rinkos tyrimai",
+            "17": "17 % – kai kurios laisvosios profesijos",
+            "8_5": "8,5 % (12,5 % virš 100 000 PLN) – nuoma ir kitos paslaugos",
+            "5_5": "5,5 % – gamyba ir statyba"
+          }
+        },
+        "lines": {
+          "health": "Metų sveikatos draudimo įmoka",
+          "taxBase": "Pajamos po atskaitymų",
+          "tax": "Fiksuotas mokestis"
+        },
+        "warnings": {
+          "overLimit": "Pajamos viršija ribą (2 000 000 €): kitais metais ryczałt negalimas."
+        },
+        "how": [
+          "Mokestis = pajamos × veiklos tarifas. Išlaidos neatimamos, tačiau atimamos ZUS sumokėtos socialinės įmokos ir 50 % sumokėtos sveikatos draudimo įmokos.",
+          "2026 m. sveikatos draudimo įmoka – fiksuota mėnesio suma pagal metų pajamas: 498,35 PLN iki 60 000 PLN, 830,58 PLN iki 300 000 PLN ir 1 495,04 PLN virš šios sumos. Skaičiuoklė skaičiuoja 12 mėnesių.",
+          "Taikant 8,5 % tarifą, metų pajamos virš 100 000 PLN apmokestinamos 12,5 %; skaičiuoklė tai proporcingai paskirsto atskaitytai bazei.",
+          "Ryczałt galimas, jei ankstesniais metais pajamos buvo ne didesnės nei 2 000 000 € (8 517 200 PLN 2026 m.). Tarifą lemia kiekvienos veiklos PKWiU kodas; prieš juo remdamiesi, pasitikrinkite savo."
+        ]
+      },
+      "hu-kata": {
+        "name": "Vengrijos KATA skaičiuoklė",
+        "title": "KATA skaičiuoklė 2026 (Vengrija): fiksuotas mokestis ir 40 % mokestis virš ribos",
+        "description": "Apskaičiuokite Vengrijos KATA fiksuotą mokestį 2026 m.: 50 000 HUF per mėnesį, 18 mln. HUF metų riba proporcingai mėnesiams ir 40 % mokestis nuo pajamų virš jos.",
+        "lead": "Vengrijos fiksuotas mokestis smulkiems individualios veiklos vykdytojams: fiksuota mėnesio suma apima pajamų mokestį ir įmokas. Įveskite pajamas ir KATA mėnesius ir pamatysite, kiek mokėsite 2026 m.",
+        "fields": {
+          "revenue": "Metų pajamos",
+          "months": "Mėnesiai taikant KATA"
+        },
+        "lines": {
+          "flat": "Fiksuotas mokestis",
+          "cap": "Pajamų riba šiems mėnesiams",
+          "special": "Mokestis nuo pajamų virš ribos",
+          "total": "Iš viso per metus"
+        },
+        "warnings": {
+          "overCap": "Pajamos viršija ribą: nuo perviršio mokamas 40 % mokestis iki kitų metų vasario 25 d."
+        },
+        "how": [
+          "Fiksuotas mokestis – 50 000 HUF už kiekvieną pradėtą KATA mėnesį. Mėnesiai, visiškai praleisti gaunant ligos išmoką, vaiko priežiūros išmokas ar sustabdžius veiklą, nemokami, jei juose nėra pajamų.",
+          "Metų pajamų riba – 18 mln. HUF arba 1,5 mln. HUF už kiekvieną KATA mėnesį, jei KATA taikytas trumpiau nei visus metus. Pajamos virš jos apmokestinamos 40 %.",
+          "KATA gali taikyti tik visu etatu dirbantys individualios veiklos vykdytojai ir tik pardavimams fiziniams asmenims: pajamos iš įmonės ar kito mokėtojo KATA nutraukia nuo dienos prieš jų gavimą.",
+          "Po 2026 m. lapkričio 30 d. niekas negali prisijungti. Nuo 2027 m. jį pakeičia naujas įstatymas, o jau taikantys KATA gali likti; prieš planuodami 2027 m., pasitikrinkite naujas taisykles."
+        ]
+      },
+      "ro-micro": {
+        "name": "Rumunijos mikroįmonės mokesčio skaičiuoklė",
+        "title": "Mikroįmonės mokesčio skaičiuoklė 2026 (Rumunija): 1 % pajamų",
+        "description": "Apskaičiuokite Rumunijos mikroįmonės pajamų mokestį 2026 m.: vienas 1 % pajamų tarifas įmonėms, kurių pajamos iki 100 000 €.",
+        "lead": "Rumunijos mikroįmonės moka mokestį nuo pajamų, o ne nuo pelno. Nuo 2026 m. taikomas vienas 1 % tarifas. Įveskite metų pajamas ir pamatysite mokestį.",
+        "fields": {
+          "revenue": "Metų pajamos"
+        },
+        "lines": {
+          "tax": "Mikroįmonės mokestis"
+        },
+        "how": [
+          "Mokestis – 1 % metų apmokestinamųjų pajamų, mokamas kas ketvirtį.",
+          "Įmonė gali taikyti režimą, jei jos ankstesnių metų pajamos, perskaičiuotos pagal BNR kursą tų metų pabaigoje, buvo ne didesnės nei 100 000 € ir ji atitinka kitas sąlygas (bent vienas darbuotojas, savininkų dalys kitose mikroįmonėse).",
+          "Jei per metus pajamos viršija 100 000 €, nuo to ketvirčio įmonė pereina prie pelno mokesčio.",
+          "Savininkams išmokami dividendai apmokestinami atskirai ir į šį skaičiavimą neįeina."
+        ]
+      },
+      "at-basispauschalierung": {
+        "name": "Austrijos fiksuotų išlaidų skaičiuoklė",
+        "title": "Basispauschalierung skaičiuoklė 2026 (Austrija): 15 % arba 6 % fiksuotos išlaidos",
+        "description": "Apskaičiuokite pelną pagal Austrijos Basispauschalierung 2026 m.: fiksuotos išlaidos 15 % (iki 63 000 €) arba 6 % (iki 25 200 €), papildomai atimamos išlaidos ir 420 000 € riba.",
+        "lead": "Austrijoje smulkus verslas gali atimti fiksuotą apyvartos dalį kaip išlaidas, užuot apskaitęs kiekvieną išlaidą. Įveskite apyvartą ir veiklą ir pamatysite pelną, kuris patenka į jūsų 2026 m. pajamų mokesčio deklaraciją.",
+        "fields": {
+          "revenue": "Metų apyvarta (be PVM)",
+          "activity": "Veikla",
+          "goods": "Prekės, medžiagos ir darbo užmokestis",
+          "social": "Sumokėtas socialinis draudimas (SVS)"
+        },
+        "options": {
+          "activity": {
+            "general": "Dauguma verslų (15 %, ne daugiau nei 63 000 €)",
+            "reduced": "Konsultavimas, rašymas, paskaitos, mokymas (6 %, ne daugiau nei 25 200 €)"
+          }
+        },
+        "lines": {
+          "flat": "Fiksuotos išlaidos",
+          "profit": "Pelnas"
+        },
+        "warnings": {
+          "overLimit": "Apyvarta viršija 420 000 €: fiksuotas tarifas negalimas, jei tokia buvo ankstesnių metų apyvarta."
+        },
+        "how": [
+          "Fiksuotos išlaidos – 15 % apyvartos, ne daugiau nei 63 000 €. Konsultavimo, rašymo, paskaitų, mokslinei, mokymo ir panašiai veiklai bei vadovams, kurie yra dalininkai, – 6 %, ne daugiau nei 25 200 €.",
+          "Prekių ir medžiagų pirkimas, darbo užmokestis ir socialinis draudimas atimami papildomai prie fiksuotos sumos; visas kitas išlaidas ji apima.",
+          "Fiksuotas tarifas galimas, jei ankstesniais metais apyvarta buvo ne didesnė nei 420 000 €. Jo atsisakius, grįžti negalima penkerius metus.",
+          "Tada pelnas apmokestinamas pagal progresinę pajamų mokesčio skalę; pelno lengvata ir kiti atskaitymai čia neįtraukti."
+        ]
+      },
+      "gb-trading-allowance": {
+        "name": "JK prekybos lengvatos skaičiuoklė",
+        "title": "Prekybos lengvatos skaičiuoklė 2026/27 (JK): 1 000 £ ar faktinės išlaidos",
+        "description": "Patikrinkite, ar JK 1 000 £ prekybos lengvata, ar faktinės išlaidos duoda mažesnį apmokestinamąjį pelną ir ar apie nedideles prekybos pajamas apskritai reikia pranešti.",
+        "lead": "JK pirmieji 1 000 £ prekybos pajamų per metus neapmokestinami. Virš šios sumos atimate arba 1 000 £, arba faktines išlaidas. Įveskite pajamas ir išlaidas ir pamatysite, kas naudingiau.",
+        "fields": {
+          "revenue": "Bendrosios mokestinių metų prekybos pajamos",
+          "expenses": "Leidžiamos atskaityti išlaidos"
+        },
+        "lines": {
+          "withAllowance": "Pelnas su 1 000 £ lengvata",
+          "withExpenses": "Pelnas su faktinėmis išlaidomis",
+          "best": "Mažesnis apmokestinamasis pelnas"
+        },
+        "warnings": {
+          "noReport": "Pajamos iki 1 000 £: apie jas nereikia pranešti HMRC ar teikti deklaracijos.",
+          "useAllowance": "Prekybos lengvata duoda mažesnį pelną.",
+          "useExpenses": "Jūsų faktinės išlaidos duoda mažesnį pelną."
+        }
+      }
+    }
+  },
   "turnstile": {
     "loadFailed": "Nepavyko įkelti apsaugos nuo robotų. Šiame puslapyje išjunkite turinio blokavimą arba pabandykite kitą tinklą.",
     "missing": "Patikra, ar nesate robotas, neįvyko. Ją gali blokuoti naršyklės plėtinys – išjunkite jį šiame puslapyje ir bandykite dar kartą.",
