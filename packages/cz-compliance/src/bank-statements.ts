@@ -1,17 +1,22 @@
 import { normalizeIban } from './bank-account-validator.js';
 
 /**
- * Parsers for the bank statement files Czech and Slovak banks let you
- * download: camt.053 (ISO 20022 XML, every bank since the SEPA migration)
- * and GPC / ABO (the fixed-width format older accounting software reads,
- * still offered by Fio, KB, ČSOB, Raiffeisen and others). Both return the
- * same entry shape, so the caller does not care which file it got.
+ * Parsers for the bank statement files banks let you download:
  *
- * Pure functions: the caller decodes the bytes (GPC is Windows-1250) and
- * decides what to keep. Nothing here touches the database.
+ * - camt.053 / camt.052 / camt.054 (ISO 20022 XML: the statement, the
+ *   intraday report and the debit/credit notification; every SEPA bank),
+ * - GPC / ABO (the fixed-width format older Czech accounting software
+ *   reads, still offered by Fio, KB, ČSOB, Raiffeisen and others),
+ * - MT940 (the SWIFT statement most German, Dutch, Polish and Austrian
+ *   banks still offer, see mt940.ts),
+ * - OFX / QFX (Open Financial Exchange, US and UK banks, see ofx.ts).
+ *
+ * All return the same entry shape, so the caller does not care which file
+ * it got. Pure functions: the caller decodes the bytes (GPC is
+ * Windows-1250) and decides what to keep. Nothing here touches the database.
  */
 
-export type BankStatementFormat = 'camt053' | 'gpc';
+export type BankStatementFormat = 'camt053' | 'camt052' | 'camt054' | 'gpc' | 'mt940' | 'ofx';
 
 export interface BankStatementEntry {
   /** Booking day, `YYYY-MM-DD`. */
@@ -90,20 +95,20 @@ export function canonicalBankAccount(raw: string | null | undefined): string | n
   return trimmed;
 }
 
-function domesticAccount(prefix: string, number: string, bankCode: string | null): string | null {
+export function domesticAccount(prefix: string, number: string, bankCode: string | null): string | null {
   const p = prefix.replace(/^0+/, '');
   const n = number.replace(/^0+/, '');
   if (n === '') return null;
   return `${p ? `${p}-` : ''}${n}${bankCode ? `/${bankCode}` : ''}`;
 }
 
-function nullIfBlank(value: string | null | undefined): string | null {
+export function nullIfBlank(value: string | null | undefined): string | null {
   const trimmed = (value ?? '').replace(/\s+/g, ' ').trim();
   return trimmed === '' ? null : trimmed;
 }
 
 /** "1 234.5" → "1234.50"; null when it is not a plain non-negative decimal. */
-function decimalAmount(raw: string | null | undefined): string | null {
+export function decimalAmount(raw: string | null | undefined): string | null {
   const value = (raw ?? '').trim();
   if (!/^\d+(\.\d{1,5})?$/.test(value)) return null;
   const [whole, fraction = ''] = value.split('.');
@@ -198,7 +203,7 @@ function textAt(node: XmlNode | undefined, ...path: string[]): string | null {
 // ---------------------------------------------------------------------------
 
 /** "VS1234/SS5678/KS0308" (ČBA convention in EndToEndId) or "VS: 1234" in a message. */
-function symbolFrom(text: string | null, key: 'VS' | 'SS' | 'KS'): string | null {
+export function symbolFrom(text: string | null, key: 'VS' | 'SS' | 'KS'): string | null {
   if (!text) return null;
   const match = new RegExp(`(?:^|[^A-Z])${key}[:\\s]*(\\d{1,10})(?!\\d)`, 'i').exec(text);
   return match ? match[1]! : null;
@@ -226,9 +231,20 @@ function camtDate(node: XmlNode | undefined): string | null {
   return match ? match[1]! : null;
 }
 
+/** The three bank-to-customer messages share the entry structure; only the wrapper differs. */
+const CAMT_ROOTS = [
+  { format: 'camt053', root: 'BkToCstmrStmt', item: 'Stmt' },
+  { format: 'camt052', root: 'BkToCstmrAcctRpt', item: 'Rpt' },
+  { format: 'camt054', root: 'BkToCstmrDbtCdtNtfctn', item: 'Ntfctn' },
+] as const;
+
 /**
  * Parses an ISO 20022 camt.053 bank-to-customer statement (versions .02
- * to .08 share the parts read here). Only booked entries (`Sts` BOOK) are
+ * to .08 share the parts read here). The intraday report camt.052 and the
+ * debit/credit notification camt.054 carry the same `Ntry` elements under
+ * another wrapper and are read the same way; the result's `format` says
+ * which one it was. A camt.052 lists pending entries too, which are left
+ * out like everywhere else. Only booked entries (`Sts` BOOK) are
  * returned; reversals (`RvslInd`) are skipped, they undo an earlier entry
  * rather than move new money. An entry booking several transactions
  * (`NtryDtls` with more than one `TxDtls`) yields one entry per transaction.
@@ -241,14 +257,15 @@ function camtDate(node: XmlNode | undefined): string | null {
 export function parseCamt053(xml: string): ParsedBankStatement {
   const content = xml.charCodeAt(0) === 0xfeff ? xml.slice(1) : xml;
   const document = child(parseXml(content), 'Document');
-  const report = child(document, 'BkToCstmrStmt');
-  if (!report) throw new BankStatementParseError('Not a camt.053 statement (no BkToCstmrStmt element)');
+  const kind = CAMT_ROOTS.find((k) => child(document, k.root));
+  if (!kind) throw new BankStatementParseError('Not a camt.052/053/054 file (no BkToCstmrStmt, BkToCstmrAcctRpt or BkToCstmrDbtCdtNtfctn element)');
+  const report = child(document, kind.root);
 
   let accountNumber: string | null = null;
   const entries: BankStatementEntry[] = [];
   const errors: string[] = [];
 
-  childrenNamed(report, 'Stmt').forEach((statement, statementIndex) => {
+  childrenNamed(report, kind.item).forEach((statement, statementIndex) => {
     const accountIban = textAt(statement, 'Acct', 'Id', 'IBAN');
     accountNumber ??= accountIban ? normalizeIban(accountIban) : textAt(statement, 'Acct', 'Id', 'Othr', 'Id');
     const accountCurrency = textAt(statement, 'Acct', 'Ccy');
@@ -322,8 +339,8 @@ export function parseCamt053(xml: string): ParsedBankStatement {
     });
   });
 
-  if (errors.length > 0) throw new BankStatementParseError('The camt.053 file has invalid entries', errors);
-  return { format: 'camt053', accountNumber, entries: dropSharedReferences(entries) };
+  if (errors.length > 0) throw new BankStatementParseError(`The ${kind.format.replace('camt', 'camt.')} file has invalid entries`, errors);
+  return { format: kind.format, accountNumber, entries: dropSharedReferences(entries) };
 }
 
 // ---------------------------------------------------------------------------
@@ -480,7 +497,7 @@ export function parseGpc(content: string): ParsedBankStatement {
  * share it; some banks fill the GPC document number with a batch number or
  * zeros. Shared ones are dropped for every entry that has them.
  */
-function dropSharedReferences(entries: BankStatementEntry[]): BankStatementEntry[] {
+export function dropSharedReferences(entries: BankStatementEntry[]): BankStatementEntry[] {
   const counts = new Map<string, number>();
   for (const e of entries) if (e.bankReference) counts.set(e.bankReference, (counts.get(e.bankReference) ?? 0) + 1);
   return entries.map((e) => (e.bankReference && counts.get(e.bankReference)! > 1 ? { ...e, bankReference: null } : e));
@@ -490,20 +507,34 @@ function dropSharedReferences(entries: BankStatementEntry[]): BankStatementEntry
 // Format detection and de-duplication
 // ---------------------------------------------------------------------------
 
+/** camt message → format, by its wrapper element or namespace. */
+function camtKind(head: string): BankStatementFormat | null {
+  if (/BkToCstmrStmt|camt\.053/.test(head)) return 'camt053';
+  if (/BkToCstmrAcctRpt|camt\.052/.test(head)) return 'camt052';
+  if (/BkToCstmrDbtCdtNtfctn|camt\.054/.test(head)) return 'camt054';
+  return null;
+}
+
 /**
  * Picks the parser for an upload. The extension decides when it is clear
- * (`.xml` camt, `.gpc` / `.abo` GPC, `.csv` CSV); otherwise the content is
- * sniffed. Returns null when it looks like none of them.
+ * (`.gpc` / `.abo` GPC, `.csv` CSV, `.ofx` / `.qfx` OFX, `.sta` /
+ * `.mt940` / `.940` MT940); otherwise the content is sniffed (`.xml` is
+ * sniffed too: camt and OFX 2 are both XML). Returns null when it looks
+ * like none of them.
  */
 export function detectBankStatementFormat(filename: string, content: string): BankStatementFormat | 'csv' | null {
   const name = filename.toLowerCase();
   const head = content.slice(0, 2048).replace(/^﻿/, '').trimStart();
   if (name.endsWith('.gpc') || name.endsWith('.abo')) return 'gpc';
   if (name.endsWith('.csv')) return 'csv';
-  if (name.endsWith('.xml') || head.startsWith('<')) {
-    return /BkToCstmrStmt|camt\.053/.test(content.slice(0, 4096)) ? 'camt053' : null;
-  }
+  if (name.endsWith('.ofx') || name.endsWith('.qfx')) return 'ofx';
+  if (name.endsWith('.sta') || name.endsWith('.mt940') || name.endsWith('.940')) return 'mt940';
+  // OFX 1.x opens with a plain-text header, OFX 2 with an XML prolog and an <?OFX ?> instruction.
+  if (/^OFXHEADER\s*:/i.test(head) || /<\?OFX\s|<OFX>/i.test(content.slice(0, 4096))) return 'ofx';
+  if (name.endsWith('.xml') || head.startsWith('<')) return camtKind(content.slice(0, 4096));
   if (/^07[45]/.test(head)) return 'gpc';
+  // MT940: the SWIFT envelope "{1:", or a :20: reference line with :61: movements below it.
+  if (head.startsWith('{1:') || (/^:20:/m.test(head) && /^:61:/m.test(content))) return 'mt940';
   return null;
 }
 
