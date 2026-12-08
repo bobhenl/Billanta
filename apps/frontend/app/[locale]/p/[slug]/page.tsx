@@ -6,7 +6,7 @@ import { Link } from '@/i18n/navigation';
 import { getPublicProfile, type PublicProfile } from '@/lib/public-profiles';
 import { jsonLd, ogImage } from '@/lib/seo';
 import { isDirectoryTrade } from '@/lib/business-presets';
-import { getMunicipalityBySlug } from '@/lib/municipalities';
+import { getMunicipalityBySlug, municipalityLocale } from '@/lib/municipalities';
 import { profileUrl, SITE_NAME, SITE_URL } from '@/lib/site';
 import { buttonClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
@@ -251,7 +251,7 @@ export default async function PublicProfilePage({ params }: Props) {
             <a href={`${SITE_URL}/${locale}/directory/${directoryTrade}`} className="rounded-full border border-border bg-card px-3 py-1 transition-colors hover:border-primary hover:text-primary">
               {tDir(`trades.${directoryTrade}`)}
             </a>
-            <a href={`${SITE_URL}/${locale}/directory/town/${directoryTown.slug}`} className="rounded-full border border-border bg-card px-3 py-1 hover:border-primary hover:text-primary">
+            <a href={`${SITE_URL}/${municipalityLocale(directoryTown)}/directory/town/${directoryTown.slug}`} className="rounded-full border border-border bg-card px-3 py-1 hover:border-primary hover:text-primary">
               {directoryTown.name}
             </a>
           </nav>

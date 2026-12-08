@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { Link } from '@/i18n/navigation';
+import { Link, permanentRedirect } from '@/i18n/navigation';
 import { buttonClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
 import {
@@ -46,8 +46,8 @@ import { SITE_NAME, SITE_URL } from '@/lib/site';
  *   - emit LocalBusiness/postal-address structured data, since Billanta has
  *     no physical presence in any of these towns;
  *   - pretend the product behaves differently here (`localNote` says so).
- * Each page is indexed only in its own language, and for now only the
- * larger towns are (see isIndexedMunicipality).
+ * Each page exists only in its own language (other locales redirect there),
+ * and for now only the larger towns are indexed (see isIndexedMunicipality).
  * If Google's spam policies ever require pulling this route, everything
  * lives under this `invoicing` segment plus `data/municipalities.json`
  * and `lib/municipalities.ts`.
@@ -78,7 +78,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale, slug } = await params;
   const municipality = getMunicipalityBySlug(slug);
-  if (!municipality) return {};
+  if (!municipality || locale !== municipalityLocale(municipality)) return {};
 
   const t = await getTranslations({ locale, namespace: 'municipalityPages' });
   const metadata = publicPageMetadata({
@@ -103,6 +103,13 @@ export default async function MunicipalityPage({ params }: { params: Promise<Par
   const municipality = getMunicipalityBySlug(slug);
   if (!municipality) {
     notFound();
+  }
+  // One language per town. The other locale copies were noindex anyway, but
+  // crawlers still fetched all ~110,000 of them, each an on-demand render the
+  // page cache could not hold, and that kept the server at full CPU with
+  // requests queueing for 40 s (Dec 2026). A redirect costs next to nothing.
+  if (locale !== municipalityLocale(municipality)) {
+    permanentRedirect({ href: `/invoicing/${slug}`, locale: municipalityLocale(municipality) });
   }
 
   const t = await getTranslations('municipalityPages');

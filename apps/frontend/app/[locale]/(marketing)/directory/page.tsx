@@ -5,6 +5,7 @@ import { ChipRow, chipClass } from '@/components/chip-row';
 import { DirectoryJoin } from '@/components/directory-join';
 import { DirectoryListings, directoryItemListLd } from '@/components/directory-listings';
 import { fetchDirectory, isThin, townsOf } from '@/lib/business-directory';
+import { municipalityLocale } from '@/lib/municipalities';
 import { DIRECTORY_TRADES } from '@/lib/business-presets';
 import { breadcrumbLd, jsonLd, publicPageMetadata } from '@/lib/seo';
 import { SITE_NAME } from '@/lib/site';
@@ -67,7 +68,7 @@ export default async function DirectoryHubPage({ params }: Props) {
           <ChipRow label={t('byTown')} className="mt-3">
             {towns.map(({ municipality: m, count }) => (
               <li key={m.slug}>
-                <Link href={`/directory/town/${m.slug}`} className={chipClass}>
+                <Link href={`/directory/town/${m.slug}`} locale={municipalityLocale(m)} className={chipClass}>
                   {m.name}
                   <span className="text-xs text-muted-foreground">{count}</span>
                 </Link>

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { Link } from '@/i18n/navigation';
+import { Link, permanentRedirect } from '@/i18n/navigation';
 import { ChipRow, chipClass } from '@/components/chip-row';
 import { DirectoryJoin } from '@/components/directory-join';
 import { DirectoryListings, directoryItemListLd } from '@/components/directory-listings';
@@ -21,14 +21,15 @@ export function generateStaticParams() {
 }
 
 /**
- * Listed profiles of one municipality. Like /invoicing/[slug], the page is
- * indexed only in the language of the town's country, and only with at
- * least MIN_INDEXED_LISTINGS listings; anything thinner is noindex.
+ * Listed profiles of one municipality. Like /invoicing/[slug], the page
+ * exists only in the language of the town's country (other locales
+ * redirect there), and is indexed only with at least MIN_INDEXED_LISTINGS
+ * listings; anything thinner is noindex.
  */
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   const m = getMunicipalityBySlug(slug);
-  if (!m) return {};
+  if (!m || locale !== municipalityLocale(m)) return {};
   const t = await getTranslations({ locale, namespace: 'businessDirectory' });
   const path = `/directory/town/${slug}`;
   const metadata = publicPageMetadata({ locale, path, title: t('townSeoTitle', { name: m.name }), description: t('townMetaDescription', { name: m.name, site: SITE_NAME }) });
@@ -42,6 +43,8 @@ export default async function DirectoryTownPage({ params }: Props) {
   const { locale, slug } = await params;
   const m = getMunicipalityBySlug(slug);
   if (!m) notFound();
+  // Same as /invoicing/[slug]: crawlers walking every locale copy of every town kept the server busy.
+  if (locale !== municipalityLocale(m)) permanentRedirect({ href: `/directory/town/${slug}`, locale: municipalityLocale(m) });
   setRequestLocale(locale);
   const t = await getTranslations('businessDirectory');
   const tradeLabel = (k: string) => t(`trades.${k}`);

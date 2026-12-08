@@ -6,6 +6,7 @@ import { ChipRow, chipClass } from '@/components/chip-row';
 import { DirectoryJoin } from '@/components/directory-join';
 import { DirectoryListings, directoryItemListLd } from '@/components/directory-listings';
 import { fetchDirectory, isThin, townsOf } from '@/lib/business-directory';
+import { municipalityLocale } from '@/lib/municipalities';
 import { DIRECTORY_TRADES, isDirectoryTrade } from '@/lib/business-presets';
 import { breadcrumbLd, jsonLd, publicPageMetadata } from '@/lib/seo';
 import { SITE_NAME } from '@/lib/site';
@@ -73,7 +74,7 @@ export default async function DirectoryTradePage({ params }: Props) {
           <ChipRow label={t('tradeTowns', { trade: label })} className="mt-3">
             {towns.map(({ municipality: m }) => (
               <li key={m.slug}>
-                <Link href={`/directory/town/${m.slug}`} className={chipClass}>
+                <Link href={`/directory/town/${m.slug}`} locale={municipalityLocale(m)} className={chipClass}>
                   {m.name}
                 </Link>
               </li>
