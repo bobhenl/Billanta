@@ -189,7 +189,9 @@ export const DK: CountryPack = {
     requirements: [
       { field: 'issue_date', rule: 'Momsbek. § 58 stk. 1 nr. 1' },
       { field: 'invoice_number', rule: 'Momsbek. § 58 stk. 1 nr. 2' },
-      { field: 'supplier_company_id', rule: 'Momsbek. § 58 stk. 1 nr. 3' },
+      // The registration number is the CVR / SE number, which is also the momsnummer
+      // without "DK", so either one will do. As a company ID alone it would only warn.
+      { field: 'supplier_vat_id', or: 'supplier_company_id', rule: 'Momsbek. § 58 stk. 1 nr. 3' },
       { field: 'customer_vat_id', when: 'cross_border', rule: 'Momsbek. § 58 stk. 1 nr. 4' },
       { field: 'supplier_name', rule: 'Momsbek. § 58 stk. 1 nr. 5' },
       { field: 'supplier_address', rule: 'Momsbek. § 58 stk. 1 nr. 5' },
