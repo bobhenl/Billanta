@@ -2002,6 +2002,622 @@
       "description": "Šifruokite dokumentų tekstus, priedus, kontaktus ir sumas tiesiai naršyklėje. Serveris gauna tik užšifruotus duomenis ir neturi jiems rakto."
     }
   },
+  "comparePage": {
+    "title": "Billanta ir alternatyvos",
+    "seoTitle": "Čekijos ir Slovakijos sąskaitų programų palyginimas: Billanta, Fakturoid, iDoklad ir kitos",
+    "lead": "Ką gaunate nemokamai, kiek kainuoja pigiausias mokamas planas ir kur atsiranda DI, banko mokėjimų priskyrimas ir API. Viskas šalia viena kitos viename puslapyje.",
+    "feature": "Lyginama",
+    "rows": {
+      "free": {
+        "label": "Nemokamas planas",
+        "billanta": "10 dok./mėn., paskui po 5 CZK",
+        "fakturoid": "5 pirkėjai",
+        "idoklad": "5 pirkėjai",
+        "superfaktura": "5 pirkėjai",
+        "vyfakturuj": "5 pirkėjai",
+        "bitfaktura": "1 sąskaita/mėn.",
+        "kros": "5 pirkėjai, tik PVM nemokėtojams",
+        "billdu": "Ne, tik bandomasis laikotarpis"
+      },
+      "entry": {
+        "label": "Pigiausias planas",
+        "billanta": "{price}/mėn.",
+        "fakturoid": "151 CZK/mėn.",
+        "idoklad": "187 CZK/mėn.",
+        "superfaktura": "129 CZK/mėn.",
+        "vyfakturuj": "175 CZK/mėn.",
+        "bitfaktura": "129 CZK/mėn.",
+        "kros": "5,90 €/mėn.",
+        "billdu": "4,99 €/mėn., 10 pirkėjų"
+      },
+      "bank": {
+        "label": "Banko mokėjimų priskyrimas",
+        "billanta": "Mokami planai",
+        "fakturoid": "Nuo 2-ojo mokamo plano",
+        "idoklad": "Nuo 2-ojo mokamo plano",
+        "superfaktura": "Mokami planai",
+        "vyfakturuj": "Mokami planai",
+        "bitfaktura": "Importas nuo 1-ojo, priskyrimas nuo 2-ojo mokamo plano",
+        "kros": "Mokami planai",
+        "billdu": "–"
+      },
+      "ai": {
+        "label": "DI dokumentų nuskaitymas",
+        "billanta": "Taip, net nemokamai",
+        "fakturoid": "Priedas",
+        "idoklad": "3 nemokamai, paskui mokamai",
+        "superfaktura": "20 nemokamai, paskui mokamai",
+        "vyfakturuj": "–",
+        "bitfaktura": "Ribotai",
+        "kros": "Duomenų nuskaitymas tik aukščiausiame plane",
+        "billdu": "–"
+      },
+      "voice": {
+        "label": "Sąskaita balsu / žinute",
+        "billanta": "Taip, Telegram ir WhatsApp",
+        "fakturoid": "–",
+        "idoklad": "–",
+        "superfaktura": "–",
+        "vyfakturuj": "–",
+        "bitfaktura": "–",
+        "kros": "–",
+        "billdu": "–"
+      },
+      "taxEstimate": {
+        "label": "Mokesčių ir įmokų įvertinimas",
+        "billanta": "Prie kiekvienos sąskaitos, metinis nuo Start",
+        "fakturoid": "Mokami planai",
+        "idoklad": "–",
+        "superfaktura": "–",
+        "vyfakturuj": "–",
+        "bitfaktura": "–",
+        "kros": "Pajamų mokesčio deklaracija (A ir B tipo)",
+        "billdu": "–"
+      },
+      "import": {
+        "label": "Importas iš kitos programos",
+        "billanta": "Atpažįsta Fakturoid, iDoklad, SuperFaktura, Vyfakturuj, KROS, Billdu ir BitFaktura eksportus (CSV, Excel); Fakturoid ir BitFaktura – ir per API",
+        "fakturoid": "–",
+        "idoklad": "–",
+        "superfaktura": "–",
+        "vyfakturuj": "Iš Fakturoid ir iDoklad",
+        "bitfaktura": "–",
+        "kros": "–",
+        "billdu": "–"
+      },
+      "api": {
+        "label": "API",
+        "billanta": "Mokami planai",
+        "fakturoid": "Net nemokamai",
+        "idoklad": "Nuo 2-ojo mokamo plano",
+        "superfaktura": "Tik aukščiausiame plane",
+        "vyfakturuj": "Nuo 2-ojo mokamo plano",
+        "bitfaktura": "Net nemokamai",
+        "kros": "4,90 € priedas, įeina į KROS Firma",
+        "billdu": "Tik aukščiausiame plane"
+      },
+      "recurring": {
+        "label": "Periodinės sąskaitos",
+        "billanta": "Taip, 2 net nemokamai",
+        "fakturoid": "Tik aukščiausiame plane",
+        "idoklad": "Taip",
+        "superfaktura": "Nuo 2-ojo mokamo plano",
+        "vyfakturuj": "Nuo 2-ojo mokamo plano",
+        "bitfaktura": "Mokami planai",
+        "kros": "1,90 € priedas, įeina į KROS Firma",
+        "billdu": "Tik aukščiausiame plane"
+      },
+      "reminders": {
+        "label": "Automatiniai priminimai",
+        "billanta": "Mokami planai",
+        "fakturoid": "Nuo 2-ojo mokamo plano",
+        "idoklad": "Nuo 2-ojo mokamo plano",
+        "superfaktura": "Nuo 2-ojo mokamo plano, ir SMS",
+        "vyfakturuj": "Mokami planai",
+        "bitfaktura": "Taip, net nemokamai",
+        "kros": "Mokami planai",
+        "billdu": "Nuo 2-ojo mokamo plano"
+      },
+      "einvoice": {
+        "label": "ISDOC / e. sąskaita",
+        "billanta": "ISDOC ir UBL failai",
+        "fakturoid": "ISDOC",
+        "idoklad": "ISDOC",
+        "superfaktura": "ISDOC",
+        "vyfakturuj": "ISDOC",
+        "bitfaktura": "ISDOC, mokami planai",
+        "kros": "Paskelbta, 50 išsiųstų/mėn. nuo Základ",
+        "billdu": "Paskelbta iki 2027-01-01"
+      },
+      "vatReports": {
+        "label": "Slovakijos PVM ataskaitos (deklaracija, kontrolinė ataskaita ir ES pardavimų sąrašas)",
+        "billanta": "XML pateikimui, nuo Plus",
+        "superfaktura": "–",
+        "kros": "–",
+        "idoklad": "–",
+        "billdu": "–",
+        "fakturoid": "Ne Slovakijai",
+        "vyfakturuj": "–",
+        "bitfaktura": "–"
+      },
+      "qr": {
+        "label": "QR mokėjimas",
+        "billanta": "Taip, net nemokamai",
+        "fakturoid": "Taip, net nemokamai",
+        "idoklad": "–",
+        "superfaktura": "–",
+        "vyfakturuj": "Taip",
+        "bitfaktura": "–",
+        "kros": "Taip, ir nemokamame plane",
+        "billdu": "–"
+      },
+      "currencies": {
+        "label": "Užsienio valiutos",
+        "billanta": "Taip, ČNB kursas įrašomas pats",
+        "fakturoid": "–",
+        "idoklad": "Taip, su kursu",
+        "superfaktura": "–",
+        "vyfakturuj": "Taip, net nemokamai",
+        "bitfaktura": "Taip, ČNB ar ECB kursas",
+        "kros": "Mokami planai, dabartiniai kursai",
+        "billdu": "–"
+      },
+      "czsk": {
+        "label": "Čekija ir Slovakija",
+        "billanta": "Viena paskyra, ir SK įmokos",
+        "fakturoid": "Be SK mokesčių funkcijų",
+        "idoklad": "–",
+        "superfaktura": "–",
+        "vyfakturuj": "–",
+        "bitfaktura": "–",
+        "kros": "–",
+        "billdu": "–"
+      },
+      "mobile": {
+        "label": "Mobilusis",
+        "billanta": "Įdiegiama internetinė programa",
+        "fakturoid": "iOS, Android",
+        "idoklad": "iOS, Android",
+        "superfaktura": "iOS, Android",
+        "vyfakturuj": "iOS, Android",
+        "bitfaktura": "–",
+        "kros": "–",
+        "billdu": "iOS, Android"
+      },
+      "history": {
+        "label": "Pakeitimų istorija",
+        "billanta": "Taip",
+        "fakturoid": "–",
+        "idoklad": "–",
+        "superfaktura": "–",
+        "vyfakturuj": "–",
+        "bitfaktura": "Taip",
+        "kros": "–",
+        "billdu": "–"
+      }
+    },
+    "disclaimer": "Pagal viešus Čekijos kainoraščius, galiojusius {date}. Mėnesio kainos mokant už metus, be PVM, jei nenurodyta kitaip. „2-asis mokamas planas“ = antras pigiausias mokamas planas. Nemokamo plano limitai nurodyti kaip pirkėjai, net jei kainoraštyje jie vadinami kontaktais. Apytiksliai, pasitikslinkite pas teikėją. Pavadinimai yra jų savininkų prekių ženklai.",
+    "reasonsTitle": "Kuo Billanta kitokia",
+    "reasons": [
+      {
+        "title": "Nemokamai be pirkėjų limito",
+        "body": "Išrašykite sąskaitas bet kam. Mokate tik už dokumentus virš 10 per mėnesį, po vieną, o ne už visą planą."
+      },
+      {
+        "title": "DI įskaičiuotas",
+        "body": "Čekis iš nuotraukos arba sąskaita, padiktuota į telefoną. Kiekviename plane yra DI kreditų, su savo raktu – neribotai."
+      },
+      {
+        "title": "Čekija ir Slovakija",
+        "body": "ARES ir Slovakijos registras, kronos ir eurai, dokumentai čekų, slovakų ir anglų kalbomis vienoje paskyroje."
+      },
+      {
+        "title": "Pakeitimų istorija",
+        "body": "Kas, ką ir kodėl pakeitė. Išrašytą dokumentą galima redaguoti tik nurodžius priežastį, kurią mato visa komanda."
+      },
+      {
+        "title": "Jūsų duomenys lieka jūsų",
+        "body": "Automatinės atsarginės kopijos į Google Drive ir visų duomenų atsisiuntimas vienu paspaudimu."
+      },
+      {
+        "title": "Lengva pereiti",
+        "body": "Iš iDoklad ar Excel per CSV, iš BitFaktura ir Fakturoid tiesiai per API, įskaitant originalius PDF."
+      }
+    ],
+    "switchTitle": "Pereinate iš kitos programos?",
+    "switchBody": "Pradėkite nemokamai ir perkelkite kontaktus bei dokumentus importu.",
+    "pricingCta": "Kainos",
+    "signupCta": "Sukurti nemokamą paskyrą",
+    "notStated": "– = kainoraštyje nenurodyta (nereiškia, kad funkcijos nėra)",
+    "verified": "Patikrinta pagal kainoraščius: {date}",
+    "brand": {
+      "suitsUsTitle": "Kada geriau rinktis Billanta",
+      "suitsThemTitle": "Kada prasmingiau rinktis {brand}",
+      "priceTitle": "Kaina",
+      "tableTitle": "Billanta ir {brand} punktas po punkto",
+      "versus": "Billanta ar {brand}",
+      "importCta": "Kaip veikia importas",
+      "faqTitle": "Dažnai užduodami klausimai",
+      "othersTitle": "Daugiau palyginimų",
+      "all": "Išsamus palyginimas",
+      "switchGuide": "Perėjimo gidas žingsnis po žingsnio"
+    },
+    "brands": {
+      "fakturoid": {
+        "seoTitle": "Fakturoid alternatyva: kaip atrodo Billanta",
+        "title": "Billanta ar Fakturoid?",
+        "lead": "Fakturoid – seniai veikianti Čekijos sąskaitų programa, kurią žino daug laisvai samdomų ir buhalterių. Billanta veikia kitu modeliu: nemokamai be pirkėjų limito ir su DI. Štai ką tai reiškia jums.",
+        "suitsUs": [
+          "Išrašote sąskaitas daugiau nei penkiems pirkėjams ir nenorite vien dėl to mokėti už planą.",
+          "Norite fotografuoti čekius ar diktuoti sąskaitas į telefoną be mokamo priedo.",
+          "Jums reikia periodinių sąskaitų, bet ne aukščiausio plano.",
+          "Verslą vystote ir Čekijoje, ir Slovakijoje arba siunčiate UBL (Peppol) e. sąskaitas."
+        ],
+        "suitsThem": [
+          "Norite vietinės programėlės iš App Store ar Google Play, o ne internetinės programos pradžios ekrane.",
+          "Jungiate savo sistemą ir jums reikia API nemokamame plane.",
+          "Jūsų buhalteris su Fakturoid dirba metų metus, ir perėjimas jums nieko nesutaupytų."
+        ],
+        "price": "Fakturoid nemokamas planas riboja pirkėjų skaičių, Billanta – dokumentų per mėnesį. Jei išrašote kelis nuolatiniams klientams, tiks abu nemokami planai. Jei turite daug smulkių užsakymų skirtingiems žmonėms, Billanta kainuoja mažiau, nes dokumentai virš limito apmokami po vieną.",
+        "switchTitle": "Kaip pereiti iš Fakturoid",
+        "switchSteps": [
+          "Fakturoid naudotojo paskyros nustatymuose nukopijuokite API v3 Client ID ir Client secret. Be API tiks ir sąskaitų bei kontaktų eksportas į CSV.",
+          "Billanta eikite į Nustatymai → Importas iš kitos sistemos, pasirinkite Fakturoid ir įklijuokite juos arba įkelkite eksportą. Importas pats susieja eksporto stulpelius.",
+          "Per API perkeliamos sąskaitos, išankstinės ir kreditinės sąskaitos, mokėjimai, originalūs PDF ir adresų knyga. Prieš išsaugant matysite peržiūrą."
+        ],
+        "faq": [
+          {
+            "q": "Ar Billanta pigesnė už Fakturoid?",
+            "a": "Pigiausias Billanta mokamas planas Start kainuoja 119 CZK per mėnesį mokant už metus (149 CZK mokant kas mėnesį); pigiausias Fakturoid – 151 CZK. Fakturoid nemokamas planas ribojamas penkiais pirkėjais, Billanta – dešimčia dokumentų per mėnesį be pirkėjų limito. Abu kainoraščiai pateikti aukščiau su patikrinimo data."
+          },
+          {
+            "q": "Ką Billanta gaunu nemokamai?",
+            "a": "Dešimt dokumentų per mėnesį be pirkėjų limito, paskui po 5 CZK, todėl retkarčiais pasitaikantis įtemptas mėnuo neverčia keisti plano. Nemokamai taip pat yra dvi periodinės sąskaitos, QR mokėjimai, ISDOC, DI čekių nuskaitymas ir sąskaitos balsu (su mėnesio limitu) bei istorijos importas. Banko mokėjimų priskyrimas ir automatiniai priminimai yra mokamuose planuose."
+          },
+          {
+            "q": "Kaip perkelti duomenis iš Fakturoid?",
+            "a": "Dviem būdais. Tiesiai per API: nukopijuokite Client ID ir Client secret iš Fakturoid naudotojo paskyros nustatymų, įklijuokite juos į Billanta, ir bus perkeltos sąskaitos, išankstinės ir kreditinės sąskaitos, mokėjimai, originalūs PDF ir visa adresų knyga. Arba įkelkite sąskaitų ir kontaktų eksportą į CSV ar Excel, kurį importas atpažįsta pagal stulpelius. Nežinomus stulpelius peržiūroje susiekite rankiniu būdu."
+          },
+          {
+            "q": "Kas perkeliama iš Fakturoid?",
+            "a": "Pirkėjai su įmonės kodu, PVM mokėtojo kodu ir adresu, išrašytos sąskaitos su datomis, sumomis, valiuta ir mokėjimo būsena bei eilutės, jei jos yra eksporte. Be eilučių visa suma įrašoma viena eilute. Pirkėjai, kuriuos jau turite Billanta, susiejami pagal įmonės kodą, kitaip – pagal pavadinimą, todėl niekas nesidubliuoja. Kita jūsų sąskaita tęsia numeraciją nuo didžiausio importuoto numerio, o jei sena serija naudojo kitą numerio formatą, peržiūroje pasiūloma jį išlaikyti."
+          },
+          {
+            "q": "Ar kas nors pasikeis mano Fakturoid paskyroje?",
+            "a": "Ne. Importas tik skaito jūsų duomenis; programoje Fakturoid niekas nepakeičiama ir neištrinama. Per API Billanta siunčia tik skaitymo užklausas ir niekada nesaugo jūsų prisijungimo duomenų. Importuotos sąskaitos iš naujo nesiunčiamos ir priminimų negauna. Kurį laiką galite naudoti abi programas lygiagrečiai; tik žiūrėkite, kad sąskaitų numeriai nesikartotų. Sąskaitos, kurių numeriai Billanta jau yra, praleidžiamos."
+          },
+          {
+            "q": "Ar Billanta kuria ISDOC ir UBL e. sąskaitas?",
+            "a": "Taip, kiekviename plane, įskaitant nemokamą. Kiekvienai sąskaitai galite atsisiųsti ISDOC failą Čekijos apskaitos programoms ir UBL e. sąskaitą Peppol BIS 3.0 formatu, kurios prašo Slovakijos ir kiti užsienio pirkėjai. Fakturoid kainoraštyje ISDOC yra."
+          },
+          {
+            "q": "Ar su Billanta galiu išrašyti sąskaitas telefonu, net balsu?",
+            "a": "Taip. Billanta – internetinė programa, kurią įsidiegiate iPhone ar Android telefono pradžios ekrane. Vietinės programėlės parduotuvėse dar neturi; Fakturoid turi. Sąskaitą padiktuoti ar išsiųsti kaip Telegram ar WhatsApp žinutę galite kiekviename plane, įskaitant nemokamą. DI paruošia juodraštį, o išrašote jį patys."
+          }
+        ]
+      },
+      "idoklad": {
+        "seoTitle": "iDoklad alternatyva: kaip atrodo Billanta",
+        "title": "Billanta ar iDoklad?",
+        "lead": "iDoklad – plačiai naudojama internetinė sąskaitų programa iš Money apskaitos programos kūrėjo. Palyginome, kuo ji skiriasi nuo Billanta ir kam tinka kiekviena.",
+        "suitsUs": [
+          "Turite daugiau nei penkis pirkėjus ir norite likti nemokamame plane.",
+          "Norite banko mokėjimų priskyrimo ir priminimų pigiausiame mokamame plane.",
+          "DI dokumentų nuskaitymą norite naudoti reguliariai, o ne tik keliems bandomiesiems dokumentams.",
+          "Norite mokesčių ir įmokų įvertinimo prie kiekvienos sąskaitos."
+        ],
+        "suitsThem": [
+          "Apskaitą vedate Money programoje ir norite sąskaitų iš to paties tiekėjo.",
+          "Norite vietinės mobiliosios programėlės iOS ar Android.",
+          "iDoklad jau turite nustatytą ir jo limitai jums netrukdo."
+        ],
+        "price": "Abu nemokami planai tinkami naudoti, bet riboja skirtingus dalykus: iDoklad – pirkėjų skaičių, Billanta – dokumentus per mėnesį. Mokamuose planuose skirtumas daugiausia tas, ką apima pigiausias. Billanta pigiausiame yra mokėjimų priskyrimas ir priminimai; iDoklad jiems reikia aukštesnio plano.",
+        "switchTitle": "Kaip pereiti iš iDoklad",
+        "switchSteps": [
+          "iDoklad pažymėkite išrašytas sąskaitas ir eksportuokite jas į Excel ar CSV. Taip pat eksportuokite kontaktus iš adresų knygos.",
+          "Billanta eikite į Nustatymai → Importas iš kitos sistemos ir pasirinkite iDoklad. Importas atpažįsta eksportą pagal stulpelius ir pats juos susieja; .xlsx failą įkelkite tokį, koks yra.",
+          "Pirmiausia įkelkite kontaktus, paskui sąskaitas. Peržiūroje matysite stulpelius, pirkėjus ir numeraciją, o niekas neišsaugoma, kol nepatvirtinate."
+        ],
+        "faq": [
+          {
+            "q": "Ar Billanta pigesnė už iDoklad?",
+            "a": "Pigiausias Billanta mokamas planas Start kainuoja 119 CZK per mėnesį mokant už metus; pigiausias iDoklad – 187 CZK. Start taip pat apima banko mokėjimų priskyrimą ir automatinius priminimus, kuriuos iDoklad palieka aukštesniems planams."
+          },
+          {
+            "q": "Kodėl iDoklad nemokamas planas skaičiuoja pirkėjus, o Billanta – dokumentus?",
+            "a": "Kiekvienas kainoraštis savo nemokamą planą matuoja kitaip. iDoklad riboja, kiek pirkėjų išrašote sąskaitas (penkis); Billanta – kiek dokumentų išrašote per mėnesį (dešimt, paskui po 5 CZK). Turint daug skirtingų klientų ir mažiau sąskaitų, Billanta išeina geriau. Billanta nemokamame plane taip pat yra dvi periodinės sąskaitos, DI čekių nuskaitymas ir istorijos importas."
+          },
+          {
+            "q": "Kaip perkelti duomenis iš iDoklad?",
+            "a": "Eksportuokite išrašytas sąskaitas ir kontaktus iš iDoklad į Excel ar CSV ir įkelkite juos Billanta skiltyje Nustatymai → Importas iš kitos sistemos. .xlsx failo konvertuoti nereikia. Importas iDoklad eksportą atpažįsta pagal stulpelių pavadinimus, pats juos susieja ir PVM tarifą apskaičiuoja iš sumų. Nežinomus stulpelius peržiūroje susiekite rankiniu būdu."
+          },
+          {
+            "q": "Kas perkeliama iš iDoklad?",
+            "a": "Pirkėjai su įmonės kodu, PVM mokėtojo kodu ir adresu, išrašytos sąskaitos su datomis, sumomis, valiuta ir mokėjimo būsena bei eilutės, jei jos yra eksporte. Be eilučių visa suma įrašoma viena eilute. Pirkėjai, kuriuos jau turite Billanta, susiejami pagal įmonės kodą, kitaip – pagal pavadinimą, todėl niekas nesidubliuoja. Kita jūsų sąskaita tęsia numeraciją nuo didžiausio importuoto numerio, o jei sena serija naudojo kitą numerio formatą, peržiūroje pasiūloma jį išlaikyti."
+          },
+          {
+            "q": "Ar kas nors pasikeis mano iDoklad paskyroje?",
+            "a": "Ne. Importas tik skaito jūsų duomenis; programoje iDoklad niekas nepakeičiama ir neištrinama. Importuotos sąskaitos iš naujo nesiunčiamos ir priminimų negauna. Kurį laiką galite naudoti abi programas lygiagrečiai; tik žiūrėkite, kad sąskaitų numeriai nesikartotų. Sąskaitos, kurių numeriai Billanta jau yra, praleidžiamos."
+          },
+          {
+            "q": "Ar Billanta kuria ISDOC ir UBL e. sąskaitas?",
+            "a": "Taip, kiekviename plane, įskaitant nemokamą. Kiekvienai sąskaitai galite atsisiųsti ISDOC failą Čekijos apskaitos programoms ir UBL e. sąskaitą Peppol BIS 3.0 formatu, kurios prašo Slovakijos ir kiti užsienio pirkėjai. iDoklad kainoraštyje ISDOC yra."
+          },
+          {
+            "q": "Ar su Billanta galiu išrašyti sąskaitas telefonu, net balsu?",
+            "a": "Taip. Billanta – internetinė programa, kurią įsidiegiate iPhone ar Android telefono pradžios ekrane. Vietinės programėlės parduotuvėse dar neturi; iDoklad turi. Sąskaitą padiktuoti ar išsiųsti kaip Telegram ar WhatsApp žinutę galite kiekviename plane, įskaitant nemokamą. DI paruošia juodraštį, o išrašote jį patys."
+          }
+        ]
+      },
+      "superfaktura": {
+        "seoTitle": "SuperFaktura alternatyva: kaip atrodo Billanta",
+        "title": "Billanta ar SuperFaktura?",
+        "lead": "SuperFaktura kilusi iš Slovakijos ir turi čekišką versiją. Billanta – naujesnė sąskaitų programa abiem šalims su DI. Kuo jos skiriasi ir kada kuri apsimoka?",
+        "suitsUs": [
+          "Išrašote sąskaitas daugiau nei penkiems pirkėjams ir nenorite mokėti iš karto.",
+          "Norite periodinių sąskaitų be aukštesnio plano.",
+          "Jums reikia API įprastame mokamame plane, o ne tik aukščiausiame.",
+          "Norite sąskaitą padiktuoti į telefoną arba išsiųsti kaip Telegram ar WhatsApp žinutę."
+        ],
+        "suitsThem": [
+          "Norite priminimus siųsti ir SMS žinutėmis.",
+          "Norite vietinės programėlės iOS ar Android.",
+          "SuperFaktura sujungta su kitomis paslaugomis ir nenorite jų jungti iš naujo."
+        ],
+        "price": "Pigiausi mokami planai kainuoja panašiai. Skirtumas – ką jie apima: SuperFaktura periodines sąskaitas ir API turi tik aukštesniuose planuose, Billanta – pigiausiame mokamame. Billanta taip pat nemokamai suteikia dvi periodines sąskaitas.",
+        "switchTitle": "Kaip pereiti iš SuperFaktura",
+        "switchSteps": [
+          "SuperFaktura sąskaitų apžvalgoje nustatykite laikotarpį ir atsisiųskite sąrašą Excel ar CSV formatu. Taip pat eksportuokite klientų adresų knygą.",
+          "Billanta eikite į Nustatymai → Importas iš kitos sistemos ir pasirinkite SuperFaktura. Importas atpažįsta eksportą pagal stulpelius ir pats juos susieja; .xlsx failą įkelkite tokį, koks yra.",
+          "Pirmiausia įkelkite kontaktus, paskui sąskaitas. Peržiūroje matysite stulpelius, pirkėjus ir numeraciją, o niekas neišsaugoma, kol nepatvirtinate."
+        ],
+        "faq": [
+          {
+            "q": "Ar Billanta pigesnė už SuperFaktura?",
+            "a": "Pigiausi mokami planai panašūs: Billanta Start – 119 CZK per mėnesį mokant už metus, SuperFaktura – 129 CZK. SuperFaktura periodines sąskaitas ir API palieka aukštesniems planams. Nemokamuose planuose SuperFaktura riboja pirkėjus iki penkių, Billanta – dokumentus iki dešimties per mėnesį, paskui po 5 CZK."
+          },
+          {
+            "q": "Kaip perkelti duomenis iš SuperFaktura?",
+            "a": "Atsisiųskite sąskaitų apžvalgą ir klientų adresų knygą iš SuperFaktura Excel ar CSV formatu ir įkelkite juos Billanta skiltyje Nustatymai → Importas iš kitos sistemos. Importas pagal stulpelių pavadinimus atpažįsta ir čekiškus, ir slovakiškus SuperFaktura eksportus, įskaitant sąskaitas eurais, ir Slovakijos PVM mokėtojo kodą (IČ DPH) laiko atskirai nuo mokesčių kodo. Nežinomus stulpelius peržiūroje susiekite rankiniu būdu."
+          },
+          {
+            "q": "Kas perkeliama iš SuperFaktura?",
+            "a": "Pirkėjai su įmonės kodu, PVM mokėtojo kodu ir adresu, išrašytos sąskaitos su datomis, sumomis, valiuta ir mokėjimo būsena bei eilutės, jei jos yra eksporte. Be eilučių visa suma įrašoma viena eilute. Pirkėjai, kuriuos jau turite Billanta, susiejami pagal įmonės kodą, kitaip – pagal pavadinimą, todėl niekas nesidubliuoja. Kita jūsų sąskaita tęsia numeraciją nuo didžiausio importuoto numerio, o jei sena serija naudojo kitą numerio formatą, peržiūroje pasiūloma jį išlaikyti."
+          },
+          {
+            "q": "Ar kas nors pasikeis mano SuperFaktura paskyroje?",
+            "a": "Ne. Importas tik skaito jūsų duomenis; programoje SuperFaktura niekas nepakeičiama ir neištrinama. Importuotos sąskaitos iš naujo nesiunčiamos ir priminimų negauna. Kurį laiką galite naudoti abi programas lygiagrečiai; tik žiūrėkite, kad sąskaitų numeriai nesikartotų. Sąskaitos, kurių numeriai Billanta jau yra, praleidžiamos."
+          },
+          {
+            "q": "Ar Billanta kuria ISDOC ir UBL e. sąskaitas?",
+            "a": "Taip, kiekviename plane, įskaitant nemokamą. Kiekvienai sąskaitai galite atsisiųsti ISDOC failą Čekijos apskaitos programoms ir UBL e. sąskaitą Peppol BIS 3.0 formatu, kurios prašo Slovakijos ir kiti užsienio pirkėjai. SuperFaktura kainoraštyje ISDOC yra."
+          },
+          {
+            "q": "Ar su Billanta galiu išrašyti sąskaitas telefonu, net balsu?",
+            "a": "Taip. Billanta – internetinė programa, kurią įsidiegiate iPhone ar Android telefono pradžios ekrane. Vietinės programėlės parduotuvėse dar neturi; SuperFaktura turi. Sąskaitą padiktuoti ar išsiųsti kaip Telegram ar WhatsApp žinutę galite kiekviename plane, įskaitant nemokamą. DI paruošia juodraštį, o išrašote jį patys."
+          },
+          {
+            "q": "Ar Billanta siunčia priminimus?",
+            "a": "Taip, el. paštu: mokamuose planuose automatiškai, nemokamame – rankiniu būdu. SMS priminimų Billanta dar nesiunčia; SuperFaktura siunčia."
+          }
+        ]
+      },
+      "vyfakturuj": {
+        "seoTitle": "Vyfakturuj alternatyva: kaip atrodo Billanta",
+        "title": "Billanta ar Vyfakturuj?",
+        "lead": "Vyfakturuj – Čekijos internetinė sąskaitų programa su mobiliosiomis programėlėmis ir užsienio valiutomis net nemokamame plane. Palyginome ją su Billanta punktas po punkto.",
+        "suitsUs": [
+          "Norite nemokamo plano be pirkėjų limito.",
+          "Ieškote pigesnio pradinio plano su banko mokėjimų priskyrimu.",
+          "Norite periodinių sąskaitų ir nemokamame plane.",
+          "Čekius nuskaitote iš nuotraukų arba sąskaitas diktuojate į telefoną."
+        ],
+        "suitsThem": [
+          "Išrašote sąskaitas užsienio valiutomis ir norite to nemokamame plane.",
+          "Norite vietinės programėlės iOS ar Android.",
+          "Vyfakturuj jums tinka, o pirkėjų turite ne daugiau, nei leidžia jo nemokamas planas."
+        ],
+        "price": "Pigiausias Vyfakturuj mokamas planas kainuoja daugiau, o periodines sąskaitas siūlo tik aukštesniame plane. Billanta nemokamai suteikia dvi periodines sąskaitas, o jos nemokamas planas neturi pirkėjų limito.",
+        "switchTitle": "Kaip pereiti iš Vyfakturuj",
+        "switchSteps": [
+          "Vyfakturuj atsifiltruokite išrašytas sąskaitas už norimą perkelti laikotarpį ir atsisiųskite jas CSV ar Excel formatu, geriausia su eilutėmis. Kontaktus eksportuokite atskirai.",
+          "Billanta eikite į Nustatymai → Importas iš kitos sistemos ir pasirinkite Vyfakturuj. Importas atpažįsta eksportą pagal stulpelius ir pats juos susieja; .xlsx failą įkelkite tokį, koks yra.",
+          "Pirmiausia įkelkite kontaktus, paskui sąskaitas. Peržiūroje matysite stulpelius, pirkėjus ir numeraciją, o niekas neišsaugoma, kol nepatvirtinate."
+        ],
+        "faq": [
+          {
+            "q": "Ar Billanta pigesnė už Vyfakturuj?",
+            "a": "Taip. Billanta Start kainuoja 119 CZK per mėnesį mokant už metus; pigiausias Vyfakturuj planas – 175 CZK. Vyfakturuj periodines sąskaitas siūlo tik aukštesniame plane, Billanta dvi suteikia nemokamai. Vyfakturuj nemokamas planas ribojamas penkiais pirkėjais, Billanta – dešimčia dokumentų per mėnesį be pirkėjų limito."
+          },
+          {
+            "q": "Kaip perkelti sąskaitas iš Vyfakturuj?",
+            "a": "Eksportuokite dokumentų sąrašą į CSV ar Excel, geriausia su eilutėmis, ir įkelkite jį Billanta skiltyje Nustatymai → Importas iš kitos sistemos. Importas Vyfakturuj eksportą atpažįsta pagal stulpelius ir perkelia eilutes po vieną su kiekiu, kaina ir PVM tarifu. Nežinomus stulpelius peržiūroje susiekite rankiniu būdu."
+          },
+          {
+            "q": "Kas perkeliama iš Vyfakturuj?",
+            "a": "Pirkėjai su įmonės kodu, PVM mokėtojo kodu ir adresu, išrašytos sąskaitos su datomis, sumomis, valiuta ir mokėjimo būsena bei eilutės, jei jos yra eksporte. Be eilučių visa suma įrašoma viena eilute. Pirkėjai, kuriuos jau turite Billanta, susiejami pagal įmonės kodą, kitaip – pagal pavadinimą, todėl niekas nesidubliuoja. Kita jūsų sąskaita tęsia numeraciją nuo didžiausio importuoto numerio, o jei sena serija naudojo kitą numerio formatą, peržiūroje pasiūloma jį išlaikyti."
+          },
+          {
+            "q": "Ar kas nors pasikeis mano Vyfakturuj paskyroje?",
+            "a": "Ne. Importas tik skaito jūsų duomenis; programoje Vyfakturuj niekas nepakeičiama ir neištrinama. Importuotos sąskaitos iš naujo nesiunčiamos ir priminimų negauna. Kurį laiką galite naudoti abi programas lygiagrečiai; tik žiūrėkite, kad sąskaitų numeriai nesikartotų. Sąskaitos, kurių numeriai Billanta jau yra, praleidžiamos."
+          },
+          {
+            "q": "Ar Billanta kuria ISDOC ir UBL e. sąskaitas?",
+            "a": "Taip, kiekviename plane, įskaitant nemokamą. Kiekvienai sąskaitai galite atsisiųsti ISDOC failą Čekijos apskaitos programoms ir UBL e. sąskaitą Peppol BIS 3.0 formatu, kurios prašo Slovakijos ir kiti užsienio pirkėjai. Vyfakturuj kainoraštyje ISDOC yra."
+          },
+          {
+            "q": "Ar su Billanta galiu išrašyti sąskaitas telefonu, net balsu?",
+            "a": "Taip. Billanta – internetinė programa, kurią įsidiegiate iPhone ar Android telefono pradžios ekrane. Vietinės programėlės parduotuvėse dar neturi; Vyfakturuj turi. Sąskaitą padiktuoti ar išsiųsti kaip Telegram ar WhatsApp žinutę galite kiekviename plane, įskaitant nemokamą. DI paruošia juodraštį, o išrašote jį patys."
+          },
+          {
+            "q": "Ar Billanta gali išrašyti sąskaitą užsienio valiuta?",
+            "a": "Taip, kiekviename plane. Sąskaitai eurais ar kita valiuta Billanta pati įrašo Čekijos nacionalinio banko kursą. Importas taip pat išlaiko valiutą ir kursą."
+          }
+        ]
+      },
+      "bitfaktura": {
+        "seoTitle": "BitFaktura alternatyva: kaip atrodo Billanta",
+        "title": "Billanta ar BitFaktura?",
+        "lead": "BitFaktura bazinuose planuose siūlo daug, bet jos nemokamas planas labai siauras. Be to, iš BitFaktura į Billanta pereiti lengviausia, net su originaliais PDF.",
+        "suitsUs": [
+          "Išrašote daugiau nei vieną sąskaitą per mėnesį ir nenorite už tai mokėti.",
+          "Norite banko mokėjimų priskyrimo pigiausiame mokamame plane.",
+          "Jums reikia periodinių sąskaitų ir nemokamame plane.",
+          "Norite sąskaitą padiktuoti į telefoną arba nufotografuoti čekį."
+        ],
+        "suitsThem": [
+          "Norite automatinių priminimų nemokamame plane.",
+          "Jums reikia API nemokamame plane.",
+          "Išrašote sąskaitas užsienio valiuta ir norite rinktis tarp ČNB ir ECB kurso."
+        ],
+        "price": "BitFaktura nemokamas planas apima maždaug vieną sąskaitą per mėnesį, Billanta – dešimt dokumentų, o kiekvienas papildomas apmokamas atskirai. Pigiausi mokami planai kainuoja panašiai, bet Billanta jau apima banko mokėjimų priskyrimą.",
+        "switchTitle": "Kaip pereiti iš BitFaktura",
+        "switchSteps": [
+          "BitFaktura atidarykite Nustatymai → Paskyros nustatymai → Integracijos ir nukopijuokite API autorizacijos kodą. Be jo tiks ir sąskaitų eksportas į CSV.",
+          "Billanta eikite į Nustatymai → Importas iš kitos sistemos, pasirinkite BitFaktura ir įveskite paskyros pavadinimą bei kodą arba įkelkite eksportą.",
+          "Billanta įkelia jūsų sąskaitas su originaliais PDF ir visą kontaktų sąrašą. Serija, pvz., 1/09/2025, tęsiasi, o prieš išsaugant matysite peržiūrą."
+        ],
+        "faq": [
+          {
+            "q": "Kiek sąskaitų Billanta galiu išrašyti nemokamai, palyginti su BitFaktura?",
+            "a": "BitFaktura nemokamas planas apima maždaug vieną sąskaitą per mėnesį; Billanta – dešimt dokumentų, nesvarbu, kiek turite pirkėjų, paskui po 5 CZK. Pigiausi mokami planai panašūs (Billanta Start – 119 CZK per mėnesį mokant už metus, BitFaktura – 129 CZK), bet Billanta jau apima banko mokėjimų priskyrimą."
+          },
+          {
+            "q": "Kaip perkelti duomenis iš BitFaktura?",
+            "a": "Paprasčiausia per API: nukopijuokite autorizacijos kodą iš BitFaktura skilties Nustatymai → Paskyros nustatymai → Integracijos ir įveskite jį Billanta kartu su paskyros pavadinimu. Be kodo eksportuokite sąskaitas į CSV ar Excel; importas BitFaktura eksportą atpažįsta pagal stulpelius. Nežinomus stulpelius peržiūroje susiekite rankiniu būdu."
+          },
+          {
+            "q": "Ar perkeliami sąskaitų PDF iš BitFaktura?",
+            "a": "Taip, per API. Billanta atsisiunčia sąskaitas su originaliais PDF, visą adresų knygą, įskaitant kontaktus, kuriems dar neišrašėte sąskaitų, valiutų kursus ir mokėjimo būdus. CSV eksporte PDF nėra."
+          },
+          {
+            "q": "Kas perkeliama iš BitFaktura?",
+            "a": "Pirkėjai su įmonės kodu, PVM mokėtojo kodu ir adresu, išrašytos sąskaitos su datomis, sumomis, valiuta ir mokėjimo būsena bei eilutės, jei jos yra eksporte. Be eilučių visa suma įrašoma viena eilute. Pirkėjai, kuriuos jau turite Billanta, susiejami pagal įmonės kodą, kitaip – pagal pavadinimą, todėl niekas nesidubliuoja. Kita jūsų sąskaita tęsia numeraciją nuo didžiausio importuoto numerio, o jei sena serija naudojo kitą numerio formatą, peržiūroje pasiūloma jį išlaikyti."
+          },
+          {
+            "q": "Ar kas nors pasikeis mano BitFaktura paskyroje?",
+            "a": "Ne. Importas tik skaito jūsų duomenis; programoje BitFaktura niekas nepakeičiama ir neištrinama. Per API Billanta siunčia tik skaitymo užklausas ir niekada nesaugo jūsų prisijungimo duomenų. Importuotos sąskaitos iš naujo nesiunčiamos ir priminimų negauna. Kurį laiką galite naudoti abi programas lygiagrečiai; tik žiūrėkite, kad sąskaitų numeriai nesikartotų. Sąskaitos, kurių numeriai Billanta jau yra, praleidžiamos."
+          },
+          {
+            "q": "Ar Billanta kuria ISDOC ir UBL e. sąskaitas?",
+            "a": "Taip, kiekviename plane, įskaitant nemokamą. Kiekvienai sąskaitai galite atsisiųsti ISDOC failą Čekijos apskaitos programoms ir UBL e. sąskaitą Peppol BIS 3.0 formatu, kurios prašo Slovakijos ir kiti užsienio pirkėjai. BitFaktura kainoraštyje ISDOC yra tik mokamuose planuose."
+          },
+          {
+            "q": "Ar su Billanta galiu išrašyti sąskaitas telefonu, net balsu?",
+            "a": "Taip. Billanta – internetinė programa, kurią įsidiegiate iPhone ar Android telefono pradžios ekrane. Vietinės programėlės parduotuvėse dar neturi. Sąskaitą padiktuoti ar išsiųsti kaip Telegram ar WhatsApp žinutę galite kiekviename plane, įskaitant nemokamą. DI paruošia juodraštį, o išrašote jį patys."
+          }
+        ]
+      },
+      "kros": {
+        "seoTitle": "KROS Fakturácia alternatyva: palyginimas su Billanta",
+        "title": "Billanta ar KROS Fakturácia?",
+        "lead": "KROS Fakturácia – sąskaitų programa iš Slovakijos įmonės KROS, kuri kuria ir apskaitos programas. Billanta – naujesnė sąskaitų programa Slovakijai ir Čekijai su DI. Kuo jos skiriasi ir kada kuri prasminga?",
+        "suitsUs": [
+          "Esate PVM mokėtojas ir norite pradėti nemokamai. KROS nemokamas planas skirtas tik PVM nemokėtojams.",
+          "Išrašote sąskaitas daugiau nei penkiems pirkėjams ir nenorite mokėti iš karto.",
+          "Norite periodinių sąskaitų ir API plano kainoje, o ne kaip priedų.",
+          "Norite Slovakijos PVM deklaracijos, kontrolinės ataskaitos ir ES pardavimų sąrašo tiesiai iš savo sąskaitų.",
+          "Norite sąskaitą padiktuoti į telefoną arba išsiųsti kaip Telegram ar WhatsApp žinutę."
+        ],
+        "suitsThem": [
+          "Jūsų buhalteris naudoja KROS apskaitos programas (Alfa plus, Omega) ir norite tiesioginio ryšio.",
+          "Norite pajamų mokesčio deklaraciją pateikti iš tos pačios programos.",
+          "Sąskaitas išrašote retai, nesate PVM mokėtojas ir jums užtenka penkių pirkėjų."
+        ],
+        "price": "Pigiausias mokamas KROS planas kainuoja 5,90 € per mėnesį mokant už metus, Billanta Start – 4,99 €. Periodinės sąskaitos (1,90 €) ir API (4,90 €) žemesniuose KROS planuose yra papildomi priedai; Billanta juos įtraukia į kiekvieną mokamą planą, o dvi periodinės sąskaitos nemokamos.",
+        "switchTitle": "Kaip pereiti iš KROS Fakturácia",
+        "switchSteps": [
+          "KROS Fakturácia pažymėkite išrašytas sąskaitas ir eksportuokite jas į Excel ar CSV. Taip pat eksportuokite partnerius.",
+          "Billanta eikite į Nustatymai → Importas iš kitos sistemos ir pasirinkite KROS. Importas atpažįsta eksportą pagal stulpelius ir pats juos susieja; .xlsx failą įkelkite tokį, koks yra.",
+          "Pirmiausia įkelkite kontaktus, paskui sąskaitas. Peržiūroje matysite stulpelius, pirkėjus ir numeraciją, o niekas neišsaugoma, kol nepatvirtinate."
+        ],
+        "faq": [
+          {
+            "q": "Ar Billanta pigesnė už KROS Fakturácia?",
+            "a": "Pigiausias mokamas KROS planas kainuoja 5,90 € per mėnesį mokant už metus, Billanta Start – 4,99 €. Periodinės sąskaitos ir API žemesniuose KROS planuose yra papildomi priedai; Billanta juos įtraukia. KROS nemokamą planą siūlo tik PVM nemokėtojams su penkiais pirkėjais; Billanta nemokamas planas skirtas visiems, su dešimčia dokumentų per mėnesį."
+          },
+          {
+            "q": "Kaip perkelti duomenis iš KROS Fakturácia?",
+            "a": "Eksportuokite išrašytas sąskaitas ir partnerius į Excel ar CSV ir įkelkite juos Billanta skiltyje Nustatymai → Importas iš kitos sistemos; .xlsx failo konvertuoti nereikia. Importas atpažįsta slovakiškus KROS stulpelių pavadinimus, sąskaitas eurais ir PVM mokėtojo kodus, o PVM tarifą apskaičiuoja iš sumų. Nežinomus stulpelius peržiūroje susiekite rankiniu būdu."
+          },
+          {
+            "q": "Kas perkeliama iš KROS Fakturácia?",
+            "a": "Pirkėjai su įmonės kodu, PVM mokėtojo kodu ir adresu, išrašytos sąskaitos su datomis, sumomis, valiuta ir mokėjimo būsena bei eilutės, jei jos yra eksporte. Be eilučių visa suma įrašoma viena eilute. Pirkėjai, kuriuos jau turite Billanta, susiejami pagal įmonės kodą, kitaip – pagal pavadinimą, todėl niekas nesidubliuoja. Kita jūsų sąskaita tęsia numeraciją nuo didžiausio importuoto numerio, o jei sena serija naudojo kitą numerio formatą, peržiūroje pasiūloma jį išlaikyti."
+          },
+          {
+            "q": "Ar kas nors pasikeis mano KROS Fakturácia paskyroje?",
+            "a": "Ne. Importas tik skaito jūsų duomenis; programoje KROS Fakturácia niekas nepakeičiama ir neištrinama. Importuotos sąskaitos iš naujo nesiunčiamos ir priminimų negauna. Kurį laiką galite naudoti abi programas lygiagrečiai; tik žiūrėkite, kad sąskaitų numeriai nesikartotų. Sąskaitos, kurių numeriai Billanta jau yra, praleidžiamos."
+          },
+          {
+            "q": "Ar Billanta susitvarkys su privaloma Slovakijos eFaktúra nuo 2027 m.?",
+            "a": "Billanta jau kuria UBL e. sąskaitos failą Peppol BIS 3.0 formatu. Siuntimas per Peppol tinklą, kurio prievolė galioja nuo 2027 m. sausio 1 d., ruošiamas. KROS jį paskelbė 2026 m. rudeniui."
+          },
+          {
+            "q": "Ar su Billanta galiu išrašyti sąskaitas telefonu, net balsu?",
+            "a": "Taip. Billanta – internetinė programa, kurią įsidiegiate iPhone ar Android telefono pradžios ekrane. Vietinės programėlės parduotuvėse dar neturi. Sąskaitą padiktuoti ar išsiųsti kaip Telegram ar WhatsApp žinutę galite kiekviename plane, įskaitant nemokamą. DI paruošia juodraštį, o išrašote jį patys."
+          },
+          {
+            "q": "Ar Billanta paruošia Slovakijos PVM ataskaitas?",
+            "a": "Taip. Nuo Plus plano iš jūsų sąskaitų ir išlaidų ji sudaro PVM deklaracijos, kontrolinės ataskaitos ir ES pardavimų sąrašo XML, paruoštą pateikti Slovakijos finansų administracijos portale."
+          }
+        ]
+      },
+      "billdu": {
+        "seoTitle": "Billdu alternatyva: palyginimas su Billanta",
+        "title": "Billanta ar Billdu?",
+        "lead": "Billdu – Slovakijos sąskaitų programa, sukurta pirmiausia telefonui ir naudojama ir užsienyje. Billanta – naujesnė sąskaitų programa Slovakijai ir Čekijai su DI. Kuo jos skiriasi ir kada kuri prasminga?",
+        "suitsUs": [
+          "Norite sąskaitas išrašyti nemokamai visam laikui, ne tik bandomuoju laikotarpiu.",
+          "Turite daugiau nei dešimt pirkėjų ir nenorite vien dėl to aukštesnio plano.",
+          "Norite periodinių sąskaitų ir API be aukščiausio plano.",
+          "Norite banko mokėjimų priskyrimo, PAY by square ir Slovakijos PVM deklaracijos su kontroline ataskaita.",
+          "Norite sąskaitą padiktuoti į telefoną arba išsiųsti kaip Telegram ar WhatsApp žinutę."
+        ],
+        "suitsThem": [
+          "Norite vietinės iOS ar Android programėlės ir sąskaitas išrašote daugiausia telefonu.",
+          "Parduotuvei jums reikia brūkšninių kodų skaitytuvo ar kasos kvitų.",
+          "Sąskaitas išrašote ir pirkėjams už Slovakijos ir Čekijos ribų ir norite užsienyje žinomos programos."
+        ],
+        "price": "Pigiausias Billdu planas Lite kainuoja 4,99 € per mėnesį mokant už metus, tiek pat, kiek Billanta Start, bet jame ribojama iki dešimties pirkėjų. Mokant kas mėnesį Billdu Lite kainuoja 7,99 €, Billanta Start – 5,99 €. Periodines sąskaitas ir API Billdu palieka aukščiausiam planui.",
+        "switchTitle": "Kaip pereiti iš Billdu",
+        "switchSteps": [
+          "Billdu internetinėje programoje atidarykite sąskaitų sąrašą ir atsisiųskite dokumentų eksportą CSV ar Excel formatu, jei jūsų planas tai leidžia. Klientus eksportuokite atskirai.",
+          "Billanta eikite į Nustatymai → Importas iš kitos sistemos ir pasirinkite Billdu. Importas atpažįsta eksportą pagal stulpelius ir pats juos susieja; .xlsx failą įkelkite tokį, koks yra.",
+          "Pirmiausia įkelkite kontaktus, paskui sąskaitas. Peržiūroje matysite stulpelius, pirkėjus ir numeraciją, o niekas neišsaugoma, kol nepatvirtinate."
+        ],
+        "faq": [
+          {
+            "q": "Ar Billanta pigesnė už Billdu?",
+            "a": "Mokant už metus Billdu Lite ir Billanta Start kainuoja po 4,99 € per mėnesį, bet Billdu Lite ribojamas dešimčia pirkėjų. Mokant kas mėnesį Billdu Lite kainuoja 7,99 €, Billanta Start – 5,99 €. Periodines sąskaitas ir API Billdu palieka aukščiausiam planui."
+          },
+          {
+            "q": "Ar Billanta turi nemokamą planą? Billdu neturi.",
+            "a": "Taip, visam laikui, ne tik bandomąjį laikotarpį. Dešimt dokumentų per mėnesį be pirkėjų limito, paskui po 0,20 €, dvi periodinės sąskaitos, DI čekių nuskaitymas ir sąskaitos balsu. Banko mokėjimų priskyrimas ir automatiniai priminimai yra mokamuose planuose."
+          },
+          {
+            "q": "Kaip perkelti duomenis iš Billdu?",
+            "a": "Billdu internetinėje programoje atsisiųskite dokumentų ir klientų eksportus CSV ar Excel formatu ir įkelkite juos Billanta skiltyje Nustatymai → Importas iš kitos sistemos. Importas supranta Billdu angliškus stulpelių pavadinimus, konvertuoja mokėjimo būseną ir datas, o „Client ID“ skaito kaip įmonės kodą. Nežinomus stulpelius peržiūroje susiekite rankiniu būdu."
+          },
+          {
+            "q": "Kas perkeliama iš Billdu?",
+            "a": "Pirkėjai su įmonės kodu, PVM mokėtojo kodu ir adresu, išrašytos sąskaitos su datomis, sumomis, valiuta ir mokėjimo būsena bei eilutės, jei jos yra eksporte. Be eilučių visa suma įrašoma viena eilute. Pirkėjai, kuriuos jau turite Billanta, susiejami pagal įmonės kodą, kitaip – pagal pavadinimą, todėl niekas nesidubliuoja. Kita jūsų sąskaita tęsia numeraciją nuo didžiausio importuoto numerio, o jei sena serija naudojo kitą numerio formatą, peržiūroje pasiūloma jį išlaikyti."
+          },
+          {
+            "q": "Ar kas nors pasikeis mano Billdu paskyroje?",
+            "a": "Ne. Importas tik skaito jūsų duomenis; programoje Billdu niekas nepakeičiama ir neištrinama. Importuotos sąskaitos iš naujo nesiunčiamos ir priminimų negauna. Kurį laiką galite naudoti abi programas lygiagrečiai; tik žiūrėkite, kad sąskaitų numeriai nesikartotų. Sąskaitos, kurių numeriai Billanta jau yra, praleidžiamos."
+          },
+          {
+            "q": "Ar Billanta susitvarkys su privaloma Slovakijos eFaktúra nuo 2027 m.?",
+            "a": "Billanta jau kuria UBL e. sąskaitos failą Peppol BIS 3.0 formatu. Siuntimas per Peppol tinklą, kurio prievolė galioja nuo 2027 m. sausio 1 d., ruošiamas. Billdu taip pat jį paskelbė iki 2027 m. pradžios."
+          },
+          {
+            "q": "Ar su Billanta galiu išrašyti sąskaitas telefonu, net balsu?",
+            "a": "Taip. Billanta – internetinė programa, kurią įsidiegiate iPhone ar Android telefono pradžios ekrane. Vietinės programėlės parduotuvėse dar neturi; Billdu turi. Sąskaitą padiktuoti ar išsiųsti kaip Telegram ar WhatsApp žinutę galite kiekviename plane, įskaitant nemokamą. DI paruošia juodraštį, o išrašote jį patys."
+          }
+        ]
+      }
+    }
+  },
   "twoFactor": {
     "notice": {
       "title": "Būtinas dviejų veiksnių autentifikavimas",
