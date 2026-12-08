@@ -111,8 +111,31 @@ describe("parseUploadedStatement", () => {
     }
   });
 
+  it("stores camt.052 under the camt053 source and id, so it dedupes against the statement", () => {
+    const report = camt.replace("camt.053.001.02", "camt.052.001.08").replace(/BkToCstmrStmt/g, "BkToCstmrAcctRpt").replace(/Stmt>/g, "Rpt>");
+    const fromReport = parseUploadedStatement("intraday.xml", Buffer.from(report, "utf8"));
+    const fromStatement = parseUploadedStatement("vypis.xml", Buffer.from(camt, "utf8"));
+    expect(fromReport.source).toBe("camt053");
+    expect(fromReport.rows.map((r) => r.externalId)).toEqual(fromStatement.rows.map((r) => r.externalId));
+    expect(fromReport.rows[0]!.externalId).toBe("camt053:CZ6508000000192000145399:A1");
+  });
+
+  it("parses MT940 and OFX uploads, also a .txt MT940", () => {
+    const mt940 = ":20:X\r\n:25:DE89370400440532013000\r\n:60F:C261130EUR0,00\r\n:61:2612011201C250,00NTRFNONREF//B1\r\n:86:Rechnung VS 2026009\r\n:61:2612011201D9,00NTRFNONREF//B2\r\n-";
+    const parsed = parseUploadedStatement("umsaetze.txt", Buffer.from(mt940, "utf8"));
+    expect(parsed.source).toBe("mt940");
+    expect(parsed.rows).toEqual([
+      expect.objectContaining({ amount: "250.00", currency: "EUR", variableSymbol: "2026009", externalId: "mt940:DE89370400440532013000:B1" }),
+    ]);
+
+    const ofx = "OFXHEADER:100\n<OFX><STMTRS><CURDEF>GBP<BANKACCTFROM><ACCTID>12345678</BANKACCTFROM><STMTTRN><DTPOSTED>20261202<TRNAMT>99.10<FITID>T1<NAME>Client Ltd</STMTTRN></STMTRS></OFX>";
+    const fromOfx = parseUploadedStatement("bank.qfx", Buffer.from(ofx, "utf8"));
+    expect(fromOfx.source).toBe("ofx");
+    expect(fromOfx.rows[0]).toMatchObject({ amount: "99.10", currency: "GBP", counterpartyName: "Client Ltd", externalId: "ofx:12345678:T1" });
+  });
+
   it("knows the accepted extensions", () => {
-    expect(["a.CSV", "a.xml", "a.gpc", "a.ABO"].every(hasStatementExtension)).toBe(true);
+    expect(["a.CSV", "a.xml", "a.gpc", "a.ABO", "a.sta", "a.STA", "a.mt940", "a.940", "a.txt", "a.ofx", "a.QFX"].every(hasStatementExtension)).toBe(true);
     expect(hasStatementExtension("a.pdf")).toBe(false);
   });
 });

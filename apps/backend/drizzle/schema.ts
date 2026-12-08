@@ -151,6 +151,7 @@ export const bankStatementSourceEnum = pgEnum("bank_statement_source", [
   "camt053",
   "gpc",
   "stripe",
+  "ofx",
 ]);
 
 export const bankTransactionStatusEnum = pgEnum("bank_transaction_status", [

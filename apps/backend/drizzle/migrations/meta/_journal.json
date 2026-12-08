@@ -974,6 +974,13 @@
       "when": 1793606100000,
       "tag": "0149_indexnow_sent",
       "breakpoints": true
+    },
+    {
+      "idx": 140,
+      "version": "7",
+      "when": 1793606200000,
+      "tag": "0150_bank_statement_ofx",
+      "breakpoints": true
     }
   ]
 }

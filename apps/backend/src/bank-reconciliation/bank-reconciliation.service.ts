@@ -42,7 +42,7 @@ export function bankTransactionOrder() {
   return [desc(t.transactionDate), sql`${t.occurredAt} DESC NULLS LAST`, desc(t.createdAt)];
 }
 
-export type BankImportSource = "csv" | "camt053" | "gpc" | "fio" | "psd2" | "paypal" | "stripe";
+export type BankImportSource = "csv" | "camt053" | "gpc" | "mt940" | "ofx" | "fio" | "psd2" | "paypal" | "stripe";
 type IncomingRow = ParsedBankTransactionRow & {
   externalId?: string | null;
   occurredAt?: Date | null;
