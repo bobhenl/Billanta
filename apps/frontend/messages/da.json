@@ -340,6 +340,135 @@
       "yourCountry": "Dit land: {country}."
     }
   },
+  "publicInvoice": {
+    "title": "Faktura {number}",
+    "unnumbered": "Udkast til faktura",
+    "issueDateLabel": "Udstedelsesdato",
+    "dueDateLabel": "Forfaldsdato",
+    "variableSymbolLabel": "Variabelt symbol",
+    "lineItemsTitle": "Linjer",
+    "columns": {
+      "description": "Beskrivelse",
+      "quantity": "Antal",
+      "unitPrice": "Enhedspris",
+      "vatRate": "Moms",
+      "lineTotal": "I alt",
+      "discount": "Rabat"
+    },
+    "subtotalLabel": "Subtotal",
+    "vatTotalLabel": "Moms i alt",
+    "totalLabel": "I alt at betale",
+    "paymentTitle": "Betal denne faktura",
+    "paymentInstructions": "Scan QR-koden i din bankapp.",
+    "paymentDisclaimer": "Dette er en almindelig tjekkisk/slovakisk QR-kode til øjeblikkelig bankoverførsel (SPAYD / „QR Platba“), ikke en kortbetaling.",
+    "noBankAccount": "Leverandøren har ikke tilføjet en bankkonto. Kontakt dem direkte for at betale.",
+    "notFoundTitle": "Fakturaen blev ikke fundet",
+    "notFoundBody": "Linket er ugyldigt eller udløbet. Bed afsenderen om et nyt.",
+    "attachmentsTitle": "Bilag",
+    "quoteTitle": "Tilbud {number}",
+    "validUntilLabel": "Gyldigt til",
+    "quote": {
+      "title": "Accepterer du dette tilbud?",
+      "hint": "Leverandøren ser dit svar med det samme. Det kan ikke ændres, når det er sendt.",
+      "previewNote": "Dette er leverandørens forhåndsvisning – knapperne er slået fra.",
+      "nameLabel": "Dit navn",
+      "noteLabel": "Bemærkning (valgfrit)",
+      "accept": "Acceptér tilbud",
+      "reject": "Afvis",
+      "confirmReject": "Vil du virkelig afvise dette tilbud?",
+      "acceptedTitle": "Tilbuddet er accepteret",
+      "rejectedTitle": "Tilbuddet er afvist",
+      "answeredBy": "{name}, {date}",
+      "errors": {
+        "name": "Udfyld dit navn.",
+        "invalid": "Tjek oplysningerne.",
+        "closed": "Dette tilbud kan ikke længere besvares.",
+        "failed": "Afsendelsen mislykkedes, prøv igen."
+      }
+    },
+    "paidSoFarLabel": "Betalt indtil nu",
+    "remainingLabel": "Mangler at blive betalt",
+    "payerNote": {
+      "title": "Min bemærkning",
+      "hint": "Kun du kan se den – den gemmes kun i denne browser, og leverandøren ser den aldrig.",
+      "placeholder": "F.eks. godkendt, betales senest fredag",
+      "saved": "Gemt i denne browser.",
+      "add": "Tilføj en privat bemærkning"
+    },
+    "paymentMethod": "Betalingsmåde",
+    "report": {
+      "link": "Ventede du ikke dette dokument? Anmeld det",
+      "title": "Anmeld et mistænkeligt dokument",
+      "hint": "Anmeldelsen går til udbyderen af {name}, ikke til udstederen. Hvis flere modtagere anmelder et dokument, sætter vi udstederens afsendelse af e-mails på pause og gennemgår det.",
+      "reason": "Årsag",
+      "reasons": {
+        "fraud": "Svindel eller falsk faktura",
+        "not_ordered": "Jeg har ikke bestilt noget",
+        "spam": "Uopfordret post",
+        "other": "Anden årsag"
+      },
+      "message": "Detaljer (valgfrit)",
+      "messagePlaceholder": "Hvad virker mistænkeligt?",
+      "email": "Din e-mail (valgfrit)",
+      "emailPlaceholder": "Hvis vi får brug for at spørge dig om noget",
+      "submit": "Send anmeldelse",
+      "sending": "Sender…",
+      "cancel": "Annullér",
+      "doneTitle": "Tak, vi har modtaget din anmeldelse",
+      "doneBody": "Vi gennemgår dokumentet. Er det svindel, så lad være med at betale, og overvej at kontakte politiet.",
+      "errors": {
+        "invalid": "Tjek de oplysninger, du har indtastet.",
+        "limit": "For mange anmeldelser, prøv igen senere.",
+        "failed": "Anmeldelsen kunne ikke sendes, prøv igen."
+      }
+    },
+    "card": {
+      "pay": "Betal {amount} med kort",
+      "note": "Betalingen foregår via Stripes sikre betalingsside. Hverken leverandøren eller {name} ser dine kortoplysninger.",
+      "success": "Tak, din kortbetaling er modtaget. Fakturaen er markeret som betalt.",
+      "processing": "Vi bekræfter betalingen. Fakturaen markeres som betalt, så snart Stripe bekræfter den, som regel inden for få minutter.",
+      "cancelled": "Kortbetalingen blev annulleret. Du kan prøve igen eller betale med bankoverførsel.",
+      "errors": {
+        "unavailable": "Kortbetaling er ikke tilgængelig for denne faktura lige nu.",
+        "failed": "Betalingssiden kunne ikke åbnes. Prøv igen om lidt."
+      }
+    },
+    "paymentDisclaimerBySquare": "Dette er en almindelig slovakisk QR-kode til bankoverførsel (PAY by square), ikke en kortbetaling.",
+    "madeWith": "Lavet med {name}",
+    "cta": {
+      "question": "Sender du også fakturaer?",
+      "action": "Prøv {name} gratis"
+    },
+    "amountDueLabel": "Beløb at betale",
+    "dueOn": "Forfalder {date}",
+    "validUntilOn": "Gyldigt til {date}",
+    "overdue": "Forfalden",
+    "quoteTotalLabel": "Samlet pris",
+    "totalShortLabel": "I alt",
+    "issuedOn": "Udstedt {date}",
+    "pay": {
+      "account": "Kontonummer",
+      "iban": "IBAN",
+      "amount": "Beløb",
+      "copy": "Kopiér",
+      "copied": "Kopieret",
+      "copyLabel": "Kopiér {label}"
+    },
+    "print": "Udskriv / PDF",
+    "downloadPdf": "Download PDF",
+    "downloadPdfShort": "PDF",
+    "confidentialItem": "Fortrolig linje",
+    "sealed": {
+      "noKey": "Nogle tekster er krypterede. Den fulde tekst findes i linket fra den oprindelige e-mail.",
+      "openedLink": "Nøglen fra dit link åbnede de krypterede tekster. Denne browser husker den, så senere links også åbner dokumentet.",
+      "openedStored": "En nøgle, som denne browser huskede fra et tidligere link, åbnede de krypterede tekster.",
+      "openedPreview": "Forhåndsvisning: nøglen fra linket åbnede teksterne. Den blev ikke gemt i denne browser.",
+      "forget": "Glem nøglen i denne browser",
+      "forgotten": "Nøglen er slettet fra denne browser. Den fulde tekst findes i linket fra den oprindelige e-mail."
+    },
+    "confidentialAmount": "Fortroligt beløb",
+    "paymentDisclaimerEpc": "Dette er en almindelig QR-kode til SEPA-bankoverførsel (EPC QR), ikke en kortbetaling."
+  },
   "auth": {
     "signup": {
       "title": "Opret en konto",
@@ -2990,6 +3119,83 @@
       "note": "En faktura fra {country}: i {currency}, med landets skattesatser og identifikationsnumre.",
       "localAccount": "Kontonummer",
       "localAccountHint": "Sådan som dine kunder kender det, f.eks. sort code og kontonummer eller routing- og kontonummer."
+    }
+  },
+  "publicProfile": {
+    "services": "Ydelser",
+    "contact": "Kontakt",
+    "ico": "Virksomhedsnummer",
+    "dic": "Momsnummer",
+    "cta": {
+      "button": "Send forespørgsel",
+      "subject": "Forespørgsel – {company}",
+      "body": "Hej\n\nJeg er interesseret i:\n\n"
+    },
+    "poweredBy": "Profil lavet med <brand>Billanta</brand> – fakturering for freelancere og virksomheder",
+    "order": {
+      "button": "Bestil",
+      "title": "Bestilling",
+      "hint": "Vælg en ydelse, og udfyld dine faktureringsoplysninger. {company} gennemgår bestillingen og vender tilbage til dig.",
+      "service": "Ydelse",
+      "noService": "Kun mine egne linjer",
+      "quantity": "Antal",
+      "estimate": "Ca. {amount}. Leverandøren bekræfter den endelige pris.",
+      "priceLater": "Leverandøren tilføjer prisen.",
+      "customItems": "Andre linjer",
+      "customItemsHint": "Fortæl, hvad du ellers har brug for. Leverandøren tilføjer prisen.",
+      "itemDescription": "Hvad du har brug for",
+      "addItem": "Tilføj linje",
+      "removeItem": "Fjern linje",
+      "buyerTitle": "Faktureringsoplysninger",
+      "note": "Bemærkning",
+      "notePlaceholder": "Frist, detaljer, alt andet",
+      "submit": "Send bestilling",
+      "legal": "Når du sender, deler du dine oplysninger med leverandøren, så de kan behandle bestillingen og udstede en faktura.",
+      "doneTitle": "Bestillingen er sendt",
+      "doneText": "{company} gennemgår den nu og udsteder selv fakturaen. Du skal ikke gøre mere.",
+      "payTitle": "Forudbetaling",
+      "payHint": "{company} beder om forudbetaling. Betal med disse oplysninger, eller scan QR-koden i din bankapp.",
+      "payAmount": "Beløb",
+      "payAccount": "Kontonummer",
+      "payVs": "Variabelt symbol",
+      "payRecipient": "Modtager",
+      "payNote": "Brug præcis dette variable symbol, så leverandøren kan matche din betaling. Fakturaen kommer fra leverandøren.",
+      "errors": {
+        "invalid": "Tjek de markerede felter.",
+        "closed": "Denne virksomhed tager ikke imod bestillinger lige nu.",
+        "limit": "For mange forsøg, prøv igen om lidt.",
+        "daily_cap": "Denne virksomhed har fået mange bestillinger i dag. Prøv igen i morgen.",
+        "unknown_service": "Denne ydelse tilbydes ikke længere. Genindlæs siden.",
+        "custom_items_disabled": "Denne virksomhed tager ikke imod egne linjer. Genindlæs siden.",
+        "empty_order": "Vælg en ydelse, eller tilføj en linje.",
+        "items": "Tjek linjerne (beskrivelse på mindst 2 tegn).",
+        "failed": "Noget gik galt, prøv igen."
+      }
+    },
+    "message": {
+      "button": "Kontakt",
+      "title": "Skriv til os",
+      "hint": "Din besked går direkte til {company}. De svarer på din e-mail.",
+      "name": "Navn",
+      "email": "E-mail",
+      "about": "Emne",
+      "aboutGeneral": "Generelt spørgsmål",
+      "message": "Besked",
+      "submit": "Send besked",
+      "legal": "Når du sender, deler du dit navn, din e-mail og din besked med virksomheden, så de kan svare.",
+      "doneTitle": "Beskeden er sendt",
+      "doneText": "{company} har modtaget den og svarer på din e-mail.",
+      "errors": {
+        "invalid": "Tjek de markerede felter.",
+        "closed": "Denne virksomhed tager ikke imod beskeder via sin profil lige nu.",
+        "limit": "For mange beskeder, prøv igen om lidt.",
+        "daily_cap": "Denne virksomhed har fået mange beskeder i dag. Prøv igen i morgen.",
+        "failed": "Noget gik galt, prøv igen.",
+        "name": "Indtast dit navn (mindst 2 tegn).",
+        "email": "Indtast en gyldig e-mail.",
+        "message": "Beskeden skal være på 5 til 2000 tegn.",
+        "serviceId": "Vælg emnet igen."
+      }
     }
   },
   "glossary": {
@@ -5866,6 +6072,37 @@
     "aiReviewed": "Denne artikel er skrevet med hjælp fra AI og gennemgået af et menneske før offentliggørelsen. Ser du en fejl, så <contact>giv os besked</contact>.",
     "toc": "Indhold"
   },
+  "unsubscribe": {
+    "title": "Afmeld",
+    "intro": "Du holder op med at modtage {what} for {company}. Andre e-mails kommer stadig.",
+    "introNoCompany": "Du holder op med at modtage {what}. Andre e-mails kommer stadig.",
+    "confirm": "Afmeld",
+    "done": "Færdig, du er afmeldt. Vi sender ikke disse e-mails igen.",
+    "already": "Du er allerede afmeldt disse e-mails.",
+    "manage": "Log ind, og gå til <link>Indstillinger → E-mailnotifikationer</link> for at ændre andre e-mails.",
+    "types": {
+      "invoice_paid": "e-mails om betalte fakturaer",
+      "invoice_viewed": "e-mails om åbnede fakturaer",
+      "invoice_overdue": "e-mails om forfaldne fakturaer",
+      "reminder_sent": "e-mails om sendte rykkere",
+      "invoice_sent": "e-mails om sendte fakturaer",
+      "draft_ready": "e-mails om nye udkast til gennemsyn",
+      "bank_import": "e-mails om import af kontoudtog",
+      "member_joined": "e-mails om nye teammedlemmer",
+      "quote_response": "e-mails om svar på tilbud",
+      "buyer_details": "e-mails om oplysninger udfyldt af kunder",
+      "weekly_digest": "den ugentlige oversigt",
+      "all": "alle valgfrie e-mailnotifikationer",
+      "newsletter": "nyheder fra Billanta om ændringer i skat og fakturering",
+      "bank_consent": "e-mails om udløb af adgang til bankkonti",
+      "vat_filing_due": "e-mails om frister for momsangivelse",
+      "feedback_status": "e-mails om status for dine idéer og fejlmeldinger"
+    },
+    "errors": {
+      "invalid": "Linket er ugyldigt eller ufuldstændigt. Prøv at kopiere hele linket fra e-mailen.",
+      "unavailable": "Afmeldingen kunne ikke gennemføres lige nu. Prøv igen om lidt."
+    }
+  },
   "og": {
     "sections": {
       "compare": "Sammenligning",
@@ -5878,6 +6115,133 @@
     "privateTitle": "Delt dokument",
     "privateSubtitle": "Åbn linket for at se dokumentet.",
     "privateSection": "Privat link"
+  },
+  "accountantDirectory": {
+    "seoTitle": "Leder du efter en revisor? Anbefalede revisorer efter region",
+    "title": "Leder du efter en revisor?",
+    "lead": "Revisorer og bogføringsfirmaer, der arbejder med Billanta. Vælg en region og en ydelse, og kontakt dem direkte.",
+    "filters": {
+      "label": "Filtrér revisorer",
+      "region": "Region",
+      "anyRegion": "Tjekkiet og Slovakiet",
+      "service": "Ydelse",
+      "anyService": "Alle ydelser",
+      "apply": "Filtrér",
+      "reset": "Ryd filtre"
+    },
+    "count": "{n, plural, one {# revisor} other {# revisorer}}",
+    "empty": "Ingen passer til det endnu. Prøv en anden region eller ydelse.",
+    "emptyAll": "Listen er lige startet. Vi tilføjer revisorer én ad gangen, hver efter en kontrol.",
+    "remote": "Også på afstand",
+    "languages": "Sprog",
+    "price": "Pris",
+    "contact": "Kontakt",
+    "website": "Website",
+    "profile": {
+      "title": "Revisorprofil",
+      "description": "Din plads i det offentlige revisorkatalog og i partnerprogrammet for revisorer. Vi godkender begge manuelt.",
+      "loadError": "Revisorprofilen kunne ikke indlæses.",
+      "partnerTitle": "Partnerprogram for revisorer"
+    },
+    "emailSubject": "Forespørgsel om regnskabsydelser ({site})",
+    "howTitle": "Sådan kommer revisorer på listen",
+    "howBody": "Revisorer tilføjer sig selv under Indstillinger → Revisorprofil, og vi godkender hver profil manuelt, før den bliver offentlig. Ingen betaler for at stå på listen. Pris og vilkår aftaler du direkte med revisoren; Billanta er ikke en del af det.",
+    "joinTitle": "Er du revisor?",
+    "joinBody": "Udfyld en revisorprofil, og tilbyd dine ydelser til virksomheder, der fakturerer med Billanta.",
+    "joinCta": "Revisorprogram",
+    "regions": {
+      "CZ-10": "Prag",
+      "CZ-20": "Region Midtbøhmen",
+      "CZ-31": "Region Sydbøhmen",
+      "CZ-32": "Region Plzeň",
+      "CZ-41": "Region Karlovy Vary",
+      "CZ-42": "Region Ústí nad Labem",
+      "CZ-51": "Region Liberec",
+      "CZ-52": "Region Hradec Králové",
+      "CZ-53": "Region Pardubice",
+      "CZ-63": "Region Vysočina",
+      "CZ-64": "Region Sydmähren",
+      "CZ-71": "Region Olomouc",
+      "CZ-72": "Region Zlín",
+      "CZ-80": "Region Mähren-Schlesien",
+      "SK-BL": "Region Bratislava",
+      "SK-TA": "Region Trnava",
+      "SK-TC": "Region Trenčín",
+      "SK-NI": "Region Nitra",
+      "SK-ZI": "Region Žilina",
+      "SK-BC": "Region Banská Bystrica",
+      "SK-PV": "Region Prešov",
+      "SK-KI": "Region Košice"
+    },
+    "services": {
+      "bookkeeping": "Bogføring",
+      "tax_records": "Skatteregnskab (enkeltmandsvirksomheder)",
+      "tax_return": "Selvangivelse",
+      "vat": "Momsangivelser og kontrolerklæringer",
+      "payroll": "Løn og personale",
+      "annual_accounts": "Årsregnskab",
+      "advisory": "Skatterådgivning",
+      "startup": "Opstart af virksomhed"
+    },
+    "promo": {
+      "title": "Leder du efter en revisor?",
+      "body": "Har du ingen at sende dine eksporter til? Vores liste har revisorer efter region og ydelse.",
+      "cta": "Find en revisor"
+    },
+    "settings": {
+      "title": "Profil i revisorkataloget",
+      "intro": "Virksomheder, der leder efter en revisor, finder dig på siden „Leder du efter en revisor?“. Vi offentliggør din profil efter en kontrol.",
+      "displayName": "Dit navn eller firmanavn",
+      "bio": "Et par ord om dig",
+      "regions": "Regioner, du dækker",
+      "remote": "Jeg arbejder også på afstand",
+      "services": "Ydelser",
+      "languages": "Sprog",
+      "priceHint": "Prisindikation",
+      "priceHintPlaceholder": "f.eks. fra 1.500 CZK om måneden",
+      "contactEmail": "E-mail til forespørgsler",
+      "website": "Website",
+      "contactNote": "Udfyld en e-mail, et website eller begge dele. De vises offentligt.",
+      "save": "Send til godkendelse",
+      "withdraw": "Fjern fra listen",
+      "saved": "Sendt til godkendelse",
+      "withdrawn": "Profilen er fjernet",
+      "editNote": "Hver ændring skal godkendes igen.",
+      "viewPage": "Se siden",
+      "reviewNote": "Bemærkning fra os: {note}",
+      "status": {
+        "pending": "Venter på godkendelse",
+        "approved": "Offentliggjort",
+        "rejected": "Ikke godkendt",
+        "withdrawn": "Fjernet"
+      },
+      "errors": {
+        "services_required": "Vælg mindst én ydelse.",
+        "languages_required": "Vælg mindst ét sprog.",
+        "region_required": "Vælg en region, eller markér arbejde på afstand.",
+        "contact_required": "Udfyld en e-mail eller et website.",
+        "invalid_website": "Websitet ligner ikke en gyldig adresse.",
+        "generic": "Gemning mislykkedes. Prøv igen.",
+        "ico_required": "Tilføj først dit virksomhedsnummer under Indstillinger → Virksomhed."
+      },
+      "needIco": "En profil i kataloget kræver dit virksomhedsnummer (IČO). Tilføj det under Indstillinger → Virksomhed."
+    },
+    "partner": {
+      "approved": "Dit partnerprogram for revisorer er godkendt. Kreditter for klienter er de samme som ved en almindelig henvisning.",
+      "pending": "Din ansøgning til partnerprogrammet venter på godkendelse. Vi gennemgår den sammen med din profil i kataloget.",
+      "intro": "Partnerprogrammet markerer revisorer, vi har tjekket. Kreditter for klienter er de samme som ved en almindelig henvisning. Virksomheder finder dig i revisorkataloget, og du arbejder med klienter via revisorrollen og eksporter. Vi slår det til manuelt, når vi har godkendt din profil i revisorkataloget.",
+      "rejected": "Vi godkendte ikke ansøgningen denne gang. Du kan sende den igen.",
+      "rejectedNote": "Vi godkendte ikke ansøgningen: {note}. Du kan sende den igen.",
+      "needListing": "Send først din profil til revisorkataloget.",
+      "ask": "Ansøg om partnerprogrammet for revisorer",
+      "profileLink": "Revisorprofil",
+      "sent": "Ansøgningen er sendt. Vi vender tilbage efter en kontrol.",
+      "errors": {
+        "listing_required": "Send først din profil til revisorkataloget under Revisorprofil.",
+        "ico_required": "Tilføj først dit virksomhedsnummer under Indstillinger → Virksomhed.",
+        "generic": "Ansøgningen kunne ikke sendes. Prøv igen."
+      }
+    }
   },
   "demo": {
     "cta": "Prøv demoen",
@@ -6862,6 +7226,240 @@
       "contactBody": "Fortæl os om jeres platform og jeres forhandlere. Vi sender en kode, en QR-kode og en kort tekst, I kan bruge."
     }
   },
+  "posters": {
+    "scan": "Scan eller besøg",
+    "codeLabel": "Din kode",
+    "eventLine": "Til deltagere i {event}",
+    "foot": "Gratis op til 10 bilag om måneden. Intet kort påkrævet.",
+    "tabTitle": "Fakturering online",
+    "templates": {
+      "school": {
+        "eyebrow": "For elever og lærere",
+        "headline": "Udsted din første faktura, før klokken ringer.",
+        "lead": "En demovirksomhed uden e-mail og adgangskode. Prøv moms, QR-betalinger og rykkere på opdigtede data.",
+        "benefits": [
+          {
+            "title": "Demo uden tilmelding",
+            "text": "En eksempelvirksomhed i 24 timer. Intet sendes, og intet opkræves."
+          },
+          {
+            "title": "Som den rigtige",
+            "text": "Krav til fakturaer, moms, ISDOC og revisorens visning ud fra de samme data."
+          },
+          {
+            "title": "Når du starter virksomhed",
+            "text": "Drop eksemplet, og fortsæt på din egen konto med dit virksomhedsnummer."
+          }
+        ]
+      },
+      "creators": {
+        "eyebrow": "For skabere og freelancere",
+        "headline": "Aftalen er på plads. Fakturaen er ude på 30 sekunder.",
+        "lead": "Fakturér brands og bureauer i kroner eller euro, med QR-betaling og kontrol af EU-momsnumre.",
+        "benefits": [
+          {
+            "title": "QR-betaling på fakturaen",
+            "text": "Kunder betaler fra deres bankapp uden at taste dit kontonummer."
+          },
+          {
+            "title": "Kunder i EU",
+            "text": "Kontrol af momsnummer i VIES og omvendt betalingspligt på fakturaen."
+          },
+          {
+            "title": "Faktura fra en talebesked",
+            "text": "Indtal den på Telegram eller WhatsApp. Billanta laver et udkast, og du tjekker det."
+          }
+        ]
+      },
+      "event": {
+        "eyebrow": "For workshops og meetups",
+        "headline": "Fakturér lige herfra. På en bærbar eller din telefon.",
+        "lead": "Tjekkisk og slovakisk fakturering for freelancere og små virksomheder. ISDOC, moms, erhvervsregistre og VIES i alle planer.",
+        "benefits": [
+          {
+            "title": "Skriv virksomhedsnummeret, resten udfyldes",
+            "text": "Kundeoplysninger fra tjekkiske og slovakiske erhvervsregistre."
+          },
+          {
+            "title": "Din revisor får det, der skal bruges",
+            "text": "ISDOC plus eksporter til Pohoda og Money S3."
+          },
+          {
+            "title": "Holder øje med grænser",
+            "text": "Omsætning i forhold til momsregistrering og en skattekalender med frister."
+          }
+        ]
+      },
+      "local": {
+        "eyebrow": "For håndværkere og selvstændige",
+        "headline": "Fakturér fra telefonen, lige på stedet.",
+        "lead": "Indtast kundens virksomhedsnummer, linjerne og prisen. Billanta beregner moms, tilføjer en QR-betaling og sender fakturaen på e-mail.",
+        "benefits": [
+          {
+            "title": "Gratis til lejlighedsvise fakturaer",
+            "text": "10 bilag om måneden inkluderet, intet kort påkrævet."
+          },
+          {
+            "title": "En QR-kode til din kunde",
+            "text": "De betaler på stedet fra telefonen uden at taste kontonumre."
+          },
+          {
+            "title": "Intet at installere",
+            "text": "Virker på telefon og computer, og dine data sikkerhedskopieres."
+          }
+        ]
+      },
+      "generic": {
+        "eyebrow": "Fakturering online",
+        "headline": "En faktura med QR-betaling på 30 sekunder.",
+        "lead": "For freelancere og små virksomheder i Tjekkiet, Slovakiet og 20 andre lande. Intet papirarbejde, intet at installere.",
+        "benefits": [
+          {
+            "title": "ISDOC, moms, CZ og SK",
+            "text": "Fakturaer i kroner eller euro efter tjekkiske og slovakiske regler."
+          },
+          {
+            "title": "Oplysninger fra ARES",
+            "text": "Skriv virksomhedsnummeret, så udfyldes kunden."
+          },
+          {
+            "title": "Rykkere sendes af sig selv",
+            "text": "Når en faktura er forfalden, rykker vi kunden på e-mail."
+          }
+        ]
+      },
+      "courses": {
+        "eyebrow": "For iværksætterkurser",
+        "headline": "En virksomhed starter med den første faktura. Send din i dag.",
+        "lead": "Øv dig på en eksempelvirksomhed, og fortsæt for alvor, når du har dit virksomhedsnummer.",
+        "benefits": [
+          {
+            "title": "Demo uden tilmelding",
+            "text": "En eksempelvirksomhed i 24 timer, uden e-mail og adgangskode."
+          },
+          {
+            "title": "Kunde ud fra virksomhedsnummeret",
+            "text": "Skriv nummeret, så udfyldes oplysningerne fra erhvervsregistret."
+          },
+          {
+            "title": "Grænser og frister",
+            "text": "Omsætning i forhold til momsregistrering og en skattekalender med frister."
+          }
+        ]
+      },
+      "communities": {
+        "eyebrow": "For fællesskaber af små virksomheder",
+        "headline": "Mindre papirarbejde, mere tid til arbejdet.",
+        "lead": "Fakturering for selvstændige og små virksomheder. På telefon eller computer.",
+        "benefits": [
+          {
+            "title": "Fakturaer med QR-betaling",
+            "text": "Kunder betaler fra deres bankapp uden at taste kontonummeret."
+          },
+          {
+            "title": "Din revisor får det, der skal bruges",
+            "text": "ISDOC plus eksporter til Pohoda og Money S3."
+          },
+          {
+            "title": "Rykkere sendes af sig selv",
+            "text": "Når en faktura er forfalden, rykker vi kunden på e-mail."
+          }
+        ]
+      },
+      "coworking": {
+        "eyebrow": "For coworking-medlemmer",
+        "headline": "Din faktura er klar, før kaffen bliver kold.",
+        "lead": "Fakturering for freelancere og små virksomheder. På en bærbar eller din telefon.",
+        "benefits": [
+          {
+            "title": "Skriv virksomhedsnummeret, resten udfyldes",
+            "text": "Kundeoplysninger fra tjekkiske og slovakiske erhvervsregistre."
+          },
+          {
+            "title": "Fakturaer med QR-betaling",
+            "text": "Kunder betaler fra deres bankapp uden at taste kontonummeret."
+          },
+          {
+            "title": "Din revisor får det, der skal bruges",
+            "text": "ISDOC plus eksporter til Pohoda og Money S3."
+          }
+        ]
+      },
+      "expats": {
+        "eyebrow": "For udlændinge i Tjekkiet og Slovakiet",
+        "headline": "Tjekkiske fakturaer, på engelsk.",
+        "lead": "Hele appen findes på engelsk. Fakturaerne følger tjekkiske og slovakiske regler.",
+        "benefits": [
+          {
+            "title": "Tosprogede fakturaer",
+            "text": "Betegnelser på tjekkisk og engelsk, f.eks. Datum vystavení / Issue date."
+          },
+          {
+            "title": "Euro, dollar og mere",
+            "text": "ČNB-kursen for leveringsdatoen udfyldes, og momsen omregnes til CZK."
+          },
+          {
+            "title": "Kunde ud fra virksomhedsnummeret",
+            "text": "Skriv IČO, så udfyldes oplysningerne fra registret."
+          }
+        ]
+      }
+    },
+    "scanOrType": "Scan, eller indtast koden på"
+  },
+  "promo": {
+    "signupNote": "Kampagnekoden {code} anvendes, så snart du har oprettet din virksomhed.",
+    "appliedToast": "Kampagnekoden {code} er anvendt: {benefit}.",
+    "notAppliedToast": "Kampagnekoden kunne ikke anvendes. {reason}",
+    "benefit": {
+      "trial_days": "{count, plural, one {# dag} other {# dage}} med {plan}-planen til afprøvning",
+      "free_months": "{count, plural, one {# måned} other {# måneder}} med {plan}-planen gratis"
+    },
+    "card": {
+      "title": "Jeg har en kampagnekode",
+      "hint": "En kode fra et arrangement, en skaber eller en skole. Hver virksomhed kan indløse én.",
+      "label": "Kampagnekode",
+      "placeholder": "f.eks. STARTUP-WEEK",
+      "submit": "Anvend",
+      "applied": "Koden {code} er anvendt ({date})"
+    },
+    "errors": {
+      "generic": "Noget gik galt. Prøv igen.",
+      "promo_invalid": "Koden er ikke gyldig. Tjek, at den er skrevet korrekt.",
+      "promo_expired": "Koden er udløbet.",
+      "promo_used_up": "Koden har nået sin grænse for indløsninger.",
+      "promo_already_applied": "Din virksomhed har allerede indløst en kampagnekode. Koder kan ikke kombineres.",
+      "promo_subscription_active": "Virksomheden betaler med kortabonnement, så gratis måneder kan ikke tilføjes. Skriv til os, så finder vi en løsning.",
+      "promo_plan_conflict": "Virksomheden har en anden plan betalt. Koden kan indløses, når den periode er slut.",
+      "promo_rate_limited": "For mange forsøg. Prøv igen om en time.",
+      "forbidden": "Kun virksomhedens ejer eller en administrator kan indløse en kampagnekode."
+    }
+  },
+  "join": {
+    "metaTitle": "Tilmeld dig med en kode",
+    "from": "Invitation fra {owner}",
+    "fromBillanta": "Invitation til Billanta",
+    "title": "Fakturér med Billanta",
+    "benefit": "Denne kode giver dig {benefit}.",
+    "preset": "Vi indstiller appen til din type virksomhed: {preset}.",
+    "email": "Fortsæt med e-mail",
+    "or": "eller",
+    "try": "Prøv det bare",
+    "trying": "Forbereder demoen…",
+    "tryHint": "En eksempelvirksomhed uden tilmelding. Koden gemmes til, når du opretter en konto.",
+    "remembered": "Vi husker koden {code} i 30 dage.",
+    "haveAccount": "Har du allerede en konto? Log ind.",
+    "signedIn": "Du er logget ind. Koden gælder for den virksomhed, du har åben, hvis du kan administrere dens abonnement.",
+    "toDashboard": "Fortsæt til appen",
+    "invalid": "Koden er ikke gyldig eller er udløbet. Tjek, at den er skrevet korrekt.",
+    "form": {
+      "title": "Indtast din kode",
+      "hint": "Koden eller kodeordet fra plakaten, slidet eller invitationen. Store og små bogstaver er ligegyldige.",
+      "label": "Code",
+      "placeholder": "f.eks. KAVARNA-BRNO",
+      "submit": "Fortsæt"
+    }
+  },
   "learnPages": {
     "common": {
       "toolsTitle": "Værktøjer og guider",
@@ -7473,6 +8071,172 @@
       ]
     }
   },
+  "newsletter": {
+    "signup": {
+      "title": "Nyheder om ændringer i skat og fakturering",
+      "body": "En kort e-mail en gang imellem, når satser, grænser, frister eller slovakisk e-fakturering ændres. Ingen spam.",
+      "email": "E-mail",
+      "emailPlaceholder": "dig@example.com",
+      "country": "Land",
+      "countries": {
+        "CZ": "Tjekkiet",
+        "SK": "Slovakiet"
+      },
+      "topicsLabel": "Hvad interesserer dig",
+      "topics": {
+        "tax_rates": "Skatte- og momssatser",
+        "limits": "Grænser (moms, paušální daň, kontanter)",
+        "deadlines": "Skattefrister",
+        "sk_einvoicing": "Slovakisk e-fakturering 2027"
+      },
+      "consent": "Jeg accepterer at modtage e-mails fra Billanta om ændringer i skatter, grænser, frister og e-fakturering på denne adresse. Jeg kan til enhver tid trække samtykket tilbage via linket i hver e-mail.",
+      "privacy": "Behandlingen er beskrevet i <link>privatlivspolitikken</link>. Abonnementet starter først, når du bekræfter det fra e-mailen.",
+      "submit": "Abonnér",
+      "sentTitle": "Tjek din e-mail",
+      "sentBody": "Vi har sendt dig et link til at bekræfte abonnementet. Intet sendes, før du bekræfter.",
+      "errors": {
+        "invalid_email": "Indtast en gyldig e-mail.",
+        "no_topics": "Vælg mindst ét emne.",
+        "consent_required": "Samtykke er nødvendigt for at abonnere.",
+        "rate_limited": "For mange forsøg. Prøv igen senere.",
+        "failed": "Tilmeldingen mislykkedes. Prøv igen."
+      }
+    },
+    "confirm": {
+      "metaTitle": "Bekræft dit abonnement",
+      "title": "Bekræft dit abonnement",
+      "intro": "Bekræft, at {email} skal modtage nyheder fra Billanta om:",
+      "button": "Bekræft abonnement",
+      "doneTitle": "Abonnementet er bekræftet",
+      "doneBody": "Tak! Vi skriver, når noget ændrer sig. Du kan afmelde med ét klik i hver e-mail.",
+      "backHome": "Tilbage til Billanta",
+      "errors": {
+        "invalid_confirm_link": "Linket er ugyldigt eller er allerede brugt til at afmelde. Tilmeld dig igen.",
+        "confirm_link_expired": "Linket er udløbet. Tilmeld dig igen, så sender vi et nyt.",
+        "rate_limited": "For mange forsøg. Prøv igen senere.",
+        "unavailable": "Bekræftelsen mislykkedes. Prøv igen om lidt."
+      }
+    },
+    "settings": {
+      "title": "Nyheder fra Billanta",
+      "hint": "En kort e-mail, når satser, grænser, skattefrister eller slovakisk e-fakturering ændres. Det er en kommerciel henvendelse, så den sendes kun med dit samtykke.",
+      "toggle": "Send mig nyheder om ændringer",
+      "consent": "Jeg accepterer at modtage e-mails fra Billanta om ændringer i skatter, grænser, frister og e-fakturering på min kontos e-mail (slået til i Indstillinger). Jeg kan til enhver tid trække samtykket tilbage.",
+      "pending": "Vi har sendt dig en bekræftelsesmail. Abonnementet starter, når du klikker på linket i den.",
+      "country": "Land",
+      "topics": "Emner",
+      "saved": "Gemt",
+      "errors": {
+        "consent_required": "Samtykke er nødvendigt for at abonnere.",
+        "user_not_found": "Kontoen blev ikke fundet.",
+        "failed": "Gemning mislykkedes."
+      }
+    }
+  },
+  "embeds": {
+    "qr": {
+      "title": "QR-betaling",
+      "alt": "QR-kode til betaling",
+      "scan": "Scan den i din bankapp.",
+      "account": "Konto",
+      "vs": "Variabelt symbol",
+      "message": "Besked",
+      "invalid": "Kontonummeret i dette link er ikke gyldigt."
+    },
+    "vat": {
+      "frameTitle": "Momsberegner"
+    },
+    "builder": {
+      "tabs": {
+        "badge": "Badge",
+        "qr": "QR-betaling",
+        "pay": "Betalingsknap",
+        "vat": "Momsberegner"
+      },
+      "lang": "Sprog",
+      "langs": {
+        "cs": "Tjekkisk",
+        "sk": "Slovakisk",
+        "en": "Engelsk"
+      },
+      "theme": "Stil",
+      "light": "Lys",
+      "dark": "Mørk",
+      "kind": "Badge",
+      "format": "Format",
+      "image": "Billede",
+      "html": "Ren HTML",
+      "account": "Kontonummer eller IBAN",
+      "name": "Betalingsmodtager",
+      "nameHint": "Slovakiske banker (PAY by square) kræver det.",
+      "amount": "Beløb (valgfrit)",
+      "currency": "Valuta",
+      "vs": "Variabelt symbol",
+      "message": "Besked til betalingsmodtageren",
+      "invoice": "Offentligt link til fakturaen",
+      "invoiceHint": "Kopiér det fra fakturadetaljen (Del link).",
+      "invalidAccount": "Kontonummeret eller IBAN er ikke gyldigt.",
+      "needAccount": "Udfyld et kontonummer for at se forhåndsvisning og kode.",
+      "invalidInvoice": "Dette er ikke et offentligt link til en faktura.",
+      "needInvoice": "Indsæt et offentligt link til en faktura for at se knappen og koden.",
+      "preview": "Forhåndsvisning",
+      "code": "Kode til dit website",
+      "copy": "Kopiér kode",
+      "copied": "Kopieret",
+      "copyFailed": "Koden kunne ikke kopieres.",
+      "keepLink": "Behold linket under widgetten – det er det, der holder widgetten gratis."
+    },
+    "sections": {
+      "settings": {
+        "title": "Mærker og widgets til dit website",
+        "description": "Sæt et mærke, en QR-betaling eller en beregner på dit website. Linkene bærer din kode, så tilmeldinger via dem tæller for dig."
+      },
+      "partners": {
+        "title": "Et mærke til dit website",
+        "description": "Vis besøgende, at du arbejder sammen med os. Kopiér bare koden ind på dit website."
+      },
+      "accountants": {
+        "title": "Mærket Billanta Partner",
+        "description": "Vis kunderne, at du kender appen. Sæt koden i bunden af dit website eller på siden med dine ydelser."
+      },
+      "calculator": {
+        "title": "Sæt beregneren på dit website",
+        "description": "Skriver du om skat eller om at drive virksomhed? Indlejr momsberegneren i en artikel med ét kodestykke, gratis, uden reklamer og sporing."
+      }
+    },
+    "snippet": {
+      "cs": {
+        "customer": "Fakturujeme s Billantou",
+        "partner": "Partner Billanty",
+        "qrTitle": "QR platba",
+        "qrLink": "Generátor QR plateb – {name}",
+        "payButton": "Zaplatit fakturu",
+        "payLink": "Online platby faktur – {name}",
+        "vatTitle": "Kalkulačka DPH",
+        "vatLink": "Kalkulačka DPH – {name}"
+      },
+      "sk": {
+        "customer": "Fakturujeme s Billantou",
+        "partner": "Partner Billanty",
+        "qrTitle": "QR platba",
+        "qrLink": "Generátor QR platieb – {name}",
+        "payButton": "Zaplatiť faktúru",
+        "payLink": "Online platby faktúr – {name}",
+        "vatTitle": "Kalkulačka DPH",
+        "vatLink": "Kalkulačka DPH – {name}"
+      },
+      "en": {
+        "customer": "We invoice with Billanta",
+        "partner": "Billanta Partner",
+        "qrTitle": "QR payment",
+        "qrLink": "QR payment generator – {name}",
+        "payButton": "Pay invoice",
+        "payLink": "Online invoice payments – {name}",
+        "vatTitle": "VAT calculator",
+        "vatLink": "VAT calculator – {name}"
+      }
+    }
+  },
   "switchBanner": {
     "title": "Skifter du fra en anden app? Importér dine data på få minutter",
     "text": "Tag kontakter, udstedte fakturaer og din nummerserie med fra en eksport fra Fakturoid, iDoklad, SuperFaktura eller en anden app.",
@@ -7648,6 +8412,70 @@
     "tools": {
       "heading": "Værktøjer og guider",
       "createInvoice": "Opret en faktura uden tilmelding"
+    }
+  },
+  "businessDirectory": {
+    "title": "Virksomhedskatalog",
+    "seoTitle": "Katalog over selvstændige og virksomheder efter branche og by",
+    "metaDescription": "Selvstændige og virksomheder, der fakturerer med {site}. Søg efter branche og by, og kontakt dem direkte fra deres offentlige profil.",
+    "lead": "Selvstændige og virksomheder, der fakturerer med {site} og har valgt at stå i kataloget. Søg efter branche eller by.",
+    "byTrade": "Efter branche",
+    "byTown": "Efter by",
+    "latest": "Tilføjet",
+    "emptyAll": "Kataloget er lige startet. Vær blandt de første på listen.",
+    "emptyTrade": "Ingen fra denne branche er på listen endnu. Fakturerer du med Billanta? Slå din profil i kataloget til.",
+    "emptyTown": "Ingen fra {name} er på listen endnu.",
+    "count": "{n, plural, one {# virksomhed} other {# virksomheder}}",
+    "tradeSeoTitle": "{trade} – virksomhedskatalog",
+    "tradeTowns": "{trade} efter by",
+    "otherTrades": "Andre brancher",
+    "townSeoTitle": "{name}: selvstændige og virksomheder",
+    "townMetaDescription": "Selvstændige og virksomheder fra {name}, der fakturerer med {site}. Deres ydelser og kontaktoplysninger samlet ét sted.",
+    "townTitle": "{name}: selvstændige og virksomheder, der fakturerer med Billanta",
+    "townIntro": "Virksomheder og selvstændige fra {name} ({district}-distriktet, {region}), der fakturerer med {site} og står i kataloget. Hver profil er offentliggjort af virksomheden selv.",
+    "townTrades": "Brancher i denne by",
+    "townInvoicing": "Fakturering i {name}: lokale oplysninger",
+    "townSection": "Selvstændige og virksomheder fra {name}, der fakturerer med {site}",
+    "townSectionAll": "{n, plural, one {Se # virksomhed i kataloget} other {Se alle # virksomheder i kataloget}}",
+    "howTitle": "Sådan kommer du på listen",
+    "howBody": "Kataloget viser kun virksomheder, der har offentliggjort en profil i Billanta og selv slået visningen i kataloget til. Ingen tilføjes uden samtykke, og visningen kan slås fra når som helst.",
+    "joinTitle": "Vil du også være her?",
+    "joinBody": "Tilmeld dig Billanta gratis, offentliggør din virksomhedsprofil, og slå visningen i kataloget til under Indstillinger → Offentlig profil.",
+    "joinCta": "Opret en gratis konto",
+    "profileListed": "I virksomhedskataloget:",
+    "trades": {
+      "tradesman": "Håndværkere",
+      "construction": "Byggeri",
+      "it": "IT og software",
+      "design": "Design og grafik",
+      "marketing": "Marketing og reklame",
+      "photo": "Foto og video",
+      "consulting": "Rådgivning",
+      "education": "Undervisning og kurser",
+      "beauty": "Skønhed og frisør",
+      "health": "Sundhed og terapi",
+      "transport": "Transport og flytning",
+      "gastro": "Mad og catering",
+      "eshop": "Webshops og detailhandel",
+      "cleaning": "Rengøring og vedligeholdelse",
+      "other": "Andre ydelser"
+    },
+    "tradeIntro": {
+      "tradesman": "Elektrikere, VVS'ere, tømrere og andre håndværkere, der fakturerer med Billanta. Se deres offentlige profil, og kontakt dem direkte.",
+      "construction": "Byggefirmaer og entreprenører – fra murerarbejde til nøglefærdige renoveringer. Hver profil viser de ydelser og kontaktoplysninger, virksomheden har valgt at offentliggøre.",
+      "it": "Freelanceudviklere, netværksadministratorer og IT-konsulenter samt mindre IT-virksomheder. Find en leverandør i nærheden eller hvor som helst i landet.",
+      "design": "Grafiske designere, webdesignere og illustratorer, der fakturerer med Billanta. Deres profil viser ydelser og et link til deres portfolio.",
+      "marketing": "Marketingfolk, tekstforfattere og bureauer for små og større virksomheder. Kampagner, sociale medier, tekster og PPC.",
+      "photo": "Fotografer og videografer til bryllupper, virksomheder, produkter og arrangementer. Skriv til dem direkte fra deres profil.",
+      "consulting": "Rådgivere inden for forretning, økonomi, jura og HR. Små firmaer og selvstændige konsulenter.",
+      "education": "Lektiehjælp, kurser og privatlærere – sprog, undervisning, sport og firmakurser.",
+      "beauty": "Kosmetologer, frisører, negleteknikere og andre skønhedsydelser i nærheden.",
+      "health": "Fysioterapeuter, massører, terapeuter og andre udbydere inden for sundhed og velvære.",
+      "transport": "Vognmænd, kurerer og flyttefirmaer. Fra små opgaver til fast transport.",
+      "gastro": "Restauranter, caféer, cateringfirmaer og konditorer, der fakturerer med Billanta.",
+      "eshop": "Små webshops og butikker – fra håndlavede varer til specialprodukter.",
+      "cleaning": "Rengøringsfirmaer, vedligeholdelse af hus og have, vinduespudsning og andre ydelser omkring huset.",
+      "other": "Andre selvstændige og virksomheder, der ikke passer ind i de andre brancher."
     }
   },
   "invoiceTemplates": {
@@ -8183,6 +9011,327 @@
       "text": "Fortæl os, hvem du er, og hvad du udsteder, så viser vi de påkrævede oplysninger for netop din situation."
     }
   },
+  "paymentReminders": {
+    "indexTitle": "Gratis skabeloner til rykkere og betalingskrav",
+    "indexName": "Skabeloner til rykkere",
+    "indexDescription": "Skabeloner til rykker, betalingskrav og varsel før retssag efter tjekkisk ret. Udfyld skyldner og beløb, vælg en tone, og kopiér teksten eller download en PDF.",
+    "indexLead": "Tre breve til en forfalden faktura, fra en venlig rykker til et varsel før retssag. Generatoren nedenfor udfylder dem for dig – kopiér teksten ind i en e-mail, eller download en PDF. Ingen tilmelding.",
+    "step": "Trin {n}",
+    "howTitle": "Hvad du gør ved en ubetalt faktura",
+    "how": [
+      "Send en høflig rykker nogle dage efter forfaldsdatoen. Ofte er den bare blevet overset.",
+      "Kommer betalingen stadig ikke, så send et betalingskrav med en ny frist og en bemærkning om morarenter.",
+      "Før du sagsøger, skal du sende et varsel før retssag mindst 7 dage i forvejen. Uden det tilkender retten dig måske ikke dine sagsomkostninger.",
+      "Gem hvert brev sammen med dokumentation for, at du har sendt det."
+    ],
+    "common": {
+      "whenTitle": "Hvornår det skal sendes",
+      "fieldsTitle": "Hvad brevet skal indeholde",
+      "fieldsLead": "Hvor loven stiller et krav, linker punktet til bestemmelsen.",
+      "pitfallsTitle": "Pas på",
+      "otherTitle": "Andre skabeloner",
+      "allTemplates": "Alle skabeloner til rykkere",
+      "invoiceTemplates": "Fakturaskabeloner",
+      "rulesNote": "Skabelonerne følger tjekkisk ret og er ikke juridisk rådgivning. Ved store eller omstridte krav bør du tale med en advokat."
+    },
+    "auto": {
+      "title": "Lad Billanta sende rykkerne for dig",
+      "text": "Når en faktura udstedt i Billanta forfalder, får din kunde automatisk en høflig rykker på e-mail med et link til fakturaen og dens QR-betaling. Du vælger intervallet og det maksimale antal rykkere, og de stopper, så snart fakturaen er betalt.",
+      "cta": "Opret en gratis konto",
+      "more": "Sådan fungerer automatiske rykkere"
+    },
+    "fromInvoices": {
+      "title": "Er fakturaen forfalden? Skabeloner til rykkere",
+      "text": "En rykker, et betalingskrav og et varsel før retssag. Udfyld dem online, og kopiér dem eller download en PDF."
+    },
+    "items": {
+      "reminder": {
+        "name": "Rykker",
+        "title": "Skabelon til rykker for en ubetalt faktura",
+        "description": "En høflig eller bestemt rykker for en forfalden faktura. Udfyld oplysningerne, og kopiér teksten ind i en e-mail, eller download en gratis PDF.",
+        "lead": "Det første brev efter forfaldsdatoen: det henviser til fakturaen og sætter en ny frist.",
+        "when": [
+          "Send en rykker nogle dage efter forfaldsdatoen, typisk 3 til 7 dage. Kunden er i misligholdelse fra dagen efter forfaldsdatoen, men det første brev er mest en påmindelse om, at fakturaen findes.",
+          "Loven foreskriver ingen form for en rykker. En e-mail er nok, medmindre jeres kontrakt siger andet."
+        ],
+        "fields": [
+          {
+            "name": "Fakturanummer, beløb og forfaldsdato",
+            "text": "Så kunden nemt kan finde og matche betalingen."
+          },
+          {
+            "name": "En bemærkning om, at skyldneren er i misligholdelse",
+            "text": "Den, der ikke betaler til tiden, er i misligholdelse. I den første rykker er en saglig bemærkning nok.",
+            "rule": "§1968 OZ"
+          },
+          {
+            "name": "Ny frist og betalingsoplysninger",
+            "text": "En konkret dato og kontonummeret, helst med fakturanummeret som betalingsreference."
+          },
+          {
+            "name": "En opfordring til at give besked, hvis der allerede er betalt",
+            "text": "Betalinger og rykkere krydser hinanden. En høflig linje undgår en unødig diskussion."
+          }
+        ],
+        "pitfalls": [
+          "Tjek dit kontoudtog, før du sender. En rykker for en betalt faktura skader forholdet.",
+          "Hold den saglig og uden trusler. Den skarpere tone hører til i betalingskravet.",
+          "En rykker forlænger ikke noget: morarenter løber fra dagen efter forfaldsdatoen, uanset den nye frist."
+        ]
+      },
+      "demand": {
+        "name": "Betalingskrav",
+        "title": "Skabelon til betalingskrav med morarenter",
+        "description": "Et betalingskrav med henvisning til lovbestemte morarenter og inddrivelsesomkostninger på 1.200 CZK. Udfyld det online, og kopiér det eller download en PDF.",
+        "lead": "Det andet brev: skarpere, med morarenter og omkostninger ved at inddrive gælden.",
+        "when": [
+          "Send et betalingskrav, når rykkeren ikke virkede, som regel 2 til 4 uger efter forfaldsdatoen.",
+          "Det fortæller skyldneren, at de ud over det skyldige beløb kan skylde morarenter og, mellem virksomheder, omkostningerne ved at inddrive gælden."
+        ],
+        "fields": [
+          {
+            "name": "Skyldigt beløb og fakturaen",
+            "text": "Fakturanummer, beløb og forfaldsdatoen, hvorefter skyldneren er i misligholdelse.",
+            "rule": "§1968 OZ"
+          },
+          {
+            "name": "Morarenter",
+            "text": "Kreditor kan kræve lovbestemte morarenter. Den årlige sats er den tjekkiske nationalbanks reporente, der gælder på den første dag i det kalenderhalvår, hvor misligholdelsen begyndte, plus 8 procentpoint.",
+            "rule": "§1970 OZ, §2 NVU"
+          },
+          {
+            "name": "Omkostninger ved inddrivelse",
+            "text": "Mindst 1.200 CZK pr. krav. Kræv dem kun af virksomheder.",
+            "rule": "§3 NVU"
+          },
+          {
+            "name": "Ny frist og betalingsoplysninger",
+            "text": "En konkret dato, hvor betalingen senest skal være modtaget, og hvor den skal sendes hen."
+          }
+        ],
+        "pitfalls": [
+          "Beregn renter fra dagen efter forfaldsdatoen, ikke fra rykkerens dato.",
+          "Fastsætter jeres kontrakt sin egen rentesats eller en konventionalbod, så henvis til kontrakten i stedet for den lovbestemte sats.",
+          "Kræv ikke de 1.200 CZK af forbrugere."
+        ]
+      },
+      "preAction": {
+        "name": "Varsel før retssag",
+        "title": "Skabelon til varsel før retssag for en ubetalt faktura",
+        "description": "Et varsel før retssag (opfordring til opfyldelse efter § 142a i den tjekkiske retsplejelov). Send det mindst 7 dage før du sagsøger, ellers får du måske ikke dine sagsomkostninger dækket.",
+        "lead": "Det sidste brev, før du går til retten: uden det får du måske ikke dine sagsomkostninger tilbage.",
+        "when": [
+          "Send et varsel før retssag, når du har besluttet at gå til retten med gælden.",
+          "En sagsøger, der vinder, har kun ret til sine sagsomkostninger, hvis de har sendt sagsøgte en opfordring til opfyldelse mindst 7 dage før sagsanlægget, til dennes leveringsadresse, bopæl eller hjemsted."
+        ],
+        "fields": [
+          {
+            "name": "En udtrykkelig opfordring til opfyldelse",
+            "text": "Brevet skal gøre det klart, præcis hvad skyldneren skal betale og hvornår.",
+            "rule": "§142a/1 OSR"
+          },
+          {
+            "name": "Skyldnerens adresse",
+            "text": "Leveringsadressen, bopælen eller hjemstedet. Tjek den i handelsregistret eller ARES.",
+            "rule": "§142a/1 OSR"
+          },
+          {
+            "name": "Varsel om retssag",
+            "text": "At du sagsøger og kræver dine sagsomkostninger, hvis fristen udløber uden betaling."
+          },
+          {
+            "name": "Morarenter og omkostninger",
+            "text": "Læg de lovbestemte morarenter til det skyldige beløb og, mellem virksomheder, omkostningerne ved at inddrive gælden.",
+            "rule": "§1970 OZ, §3 NVU"
+          }
+        ],
+        "pitfalls": [
+          "Der skal gå mindst 7 dage mellem afsendelsen af varslet og sagsanlægget.",
+          "Send det anbefalet eller til skyldnerens datová schránka, og gem kvitteringen for afsendelse. Du får brug for den i retten.",
+          "Et varsel, der kun er sendt på e-mail, er sværere at bevise."
+        ]
+      }
+    }
+  },
+  "reminderGenerator": {
+    "title": "Udfyld brevet",
+    "preview": "Forhåndsvisning",
+    "copy": "Kopiér tekst",
+    "copied": "Kopieret",
+    "pdf": "Download PDF",
+    "note": "Vi gemmer intet. PDF'en laves kun til dig og slettes med det samme.",
+    "preActionHint": "Send varslet anbefalet eller til skyldnerens datová schránka, og gem kvitteringen for afsendelse.",
+    "fields": {
+      "kind": "Brev",
+      "tone": "Tone",
+      "polite": "Høflig",
+      "firm": "Bestemt",
+      "creditor": "Kreditor (dig)",
+      "creditorPh": "Jan Novák, virksomhedsnr. 12345678",
+      "debtor": "Skyldner",
+      "debtorPh": "Firma s.r.o., virksomhedsnr. 87654321",
+      "invoice": "Fakturanummer",
+      "due": "Forfaldsdato",
+      "amount": "Skyldigt beløb",
+      "currency": "Valuta",
+      "account": "Kontonummer",
+      "accountPh": "123456789/0100",
+      "accountHint": "Valgfrit. Ellers henviser vi til kontoen på fakturaen.",
+      "deadline": "Ny betalingsfrist",
+      "days": "{n, plural, one {# dag} other {# dage}}"
+    },
+    "blank": {
+      "invoice": "[fakturanummer]",
+      "amount": "[beløb]",
+      "due": "[forfaldsdato]",
+      "dayAfter": "[dagen efter forfaldsdatoen]",
+      "deadline": "[ny frist]",
+      "creditor": "[dit navn]",
+      "debtor": "[skyldner]",
+      "date": "[dato]"
+    },
+    "file": {
+      "reminder": "rykker",
+      "demand": "betalingskrav",
+      "preAction": "varsel-foer-retssag"
+    },
+    "errors": {
+      "copy": "Teksten kunne ikke kopieres. Markér den i forhåndsvisningen i stedet.",
+      "rateLimited": "For mange PDF'er på kort tid. Prøv igen om lidt.",
+      "busy": "Serveren er optaget lige nu. Prøv igen om lidt.",
+      "failed": "PDF'en kunne ikke oprettes. Prøv igen."
+    },
+    "letter": {
+      "from": "Fra: {creditor}"
+    }
+  },
+  "schoolLessons": {
+    "hubName": "For skoler",
+    "indexName": "Lektioner",
+    "indexTitle": "Færdige lektioner i fakturering til skoler",
+    "indexMetaTitle": "Lektioner i fakturering til skoler og videregående uddannelser – færdige lektioner med arbejdsark",
+    "indexLead": "Lektioner på 45 minutter om tjekkisk fakturering og moms på tre niveauer: fra økonomisk forståelse i udskolingen til momsangivelser og samarbejde med en revisor på videregående uddannelser. Mål, lærervejledning, en opgave i demoen uden tilmelding og et arbejdsark med svar. Gratis, til print eller projektor.",
+    "indexMeta": "Færdige lektioner på 45 minutter om tjekkisk fakturering og moms til udskoling, ungdomsuddannelser, videregående uddannelser og kurser: hvad en faktura er, fakturaoplysninger, afgiftspligtigt tidspunkt, momssatser, kreditnotaer, acontobetalinger, rykkere, momsangivelser, kontrolerklæringen og bankmatchning. Arbejdsark med svar.",
+    "howTitle": "Sådan fungerer lektionerne",
+    "how": [
+      "Hver lektion har mål, en lektionsplan, en forklaring af nøglebegreberne med links til de præcise bestemmelser og noter til læreren.",
+      "Eleverne løser en trin-for-trin-opgave i Billantas demo. Demoen kræver hverken tilmelding eller e-mail, og hver elev får sin egen virksomhed med eksempeldata.",
+      "Print arbejdsarket i elevudgaven (uden svar). Svarene og udskriften med svar vises, når du logger ind med en lærerkonto."
+    ],
+    "rvpNote": "Lektionerne til udskolingen passer til økonomisk forståelse, og lektionerne til ungdomsuddannelserne til økonomi- og regnskabsindholdet i de tjekkiske rammeplaner (RVP) for handelsakademier. Hvordan de fordeles på årgange og fag, bestemmer skolen.",
+    "lawBasis": "Lektionerne følger tjekkisk ret. Links til lovgivningen fører til de tjekkiske tekster.",
+    "minutes": "{n} min.",
+    "lessonNumber": "Lektion {n}",
+    "openLesson": "Åbn lektion",
+    "allLessons": "Alle lektioner",
+    "goals": "Mål for lektionen",
+    "timeline": "Lektionsplan",
+    "teacherNotes": "Noter til læreren",
+    "concepts": "Nøglebegreber",
+    "task": "Opgave i demoen",
+    "check": "Færdig, når",
+    "worksheet": "Arbejdsark",
+    "worksheetName": "Navn og klasse:",
+    "answer": "Svar til læreren",
+    "law": "Lovgivning",
+    "lawNote": "Links fører til de aktuelle konsoliderede tjekkiske tekster på zakonyprolidi.cz.",
+    "tools": "Relaterede guider og beregnere",
+    "demoCta": "Åbn demoen",
+    "demoPick": "Vælg virksomheden „{kind}“ i demoen. Ingen tilmelding nødvendig.",
+    "teacherOnly": "Kun for læreren – skjult i elevudskriften.",
+    "printStudent": "Print til elever",
+    "printTeacher": "Print med svar",
+    "checked": "Vi tjekkede senest lovhenvisningerne den {date}. Love ændrer sig, så tjek den aktuelle ordlyd før lektionen. Lektionerne er til undervisning og er ikke skatterådgivning.",
+    "skAlternative": "Slovakisk skatteberegner for selvstændige",
+    "levelNav": "Niveau",
+    "tracks": {
+      "basic": {
+        "name": "Udskoling",
+        "audience": "Økonomisk forståelse, 13 til 15 år",
+        "lead": "Hvad en faktura er, hvordan man udsteder en, hvornår den betales, og hvordan man sender en høflig rykker. Ingen skatteret for eleverne.",
+        "short": "Udskoling"
+      },
+      "standard": {
+        "name": "Ungdomsuddannelse",
+        "audience": "Handelsakademier og økonomiske uddannelser",
+        "lead": "Fakturaoplysninger, moms, acontobetalinger, kreditnotaer og rykkere efter loven.",
+        "short": "Ungdomsudd."
+      },
+      "advanced": {
+        "name": "Videregående uddannelser og kurser",
+        "audience": "Erhvervsakademier, universiteter og omskolingskurser",
+        "lead": "Momsangivelse og kontrolerklæring, udenlandske kunder, bankmatchning og samarbejde med en revisor.",
+        "short": "Videregående"
+      }
+    },
+    "answersLocked": "Lærere ser svarene, når de logger ind.",
+    "answersLogin": "Log ind",
+    "answersSignup": "Opret en lærerkonto",
+    "country": {
+      "title": "Den samme øvelse for et andet land",
+      "lead": "Lektionen følger tjekkisk og slovakisk ret. Vælg et andet land, så får klassen samme slags spørgsmål med det lands regler og tal.",
+      "pick": "Land",
+      "source": "Bygget på de samme landedata som vores beregnere. Tjek den officielle kilde, før du giver karakter ud fra et tal.",
+      "q": {
+        "no_tax": "Findes der en landsdækkende moms eller en lignende skat i {country}?",
+        "standard_rate": "Hvad er standardsatsen for {tax} i {country}?",
+        "reduced_rates": "Hvilke nedsatte {tax}-satser har {country}?",
+        "tax_from_net": "En pris uden {tax} er {net}. Hvor meget er {tax} ved {rate} %, og hvad er beløbet i alt?",
+        "tax_from_gross": "En pris inklusive {rate} % {tax} er {gross}. Hvor meget af den er {tax}, og hvad er prisen uden?",
+        "registration": "Hvornår skal en virksomhed i {country} registreres for {tax}?",
+        "small_business": "Kan en lille virksomhed i {country} stå uden for {tax}, og hvad skal dens fakturaer så angive?",
+        "required_fields": "Nævn de oplysninger, som hver faktura i {country} skal vise.",
+        "document_title": "Hvad skal en faktura i {country} have som titel?",
+        "gapless": "Skal fakturanumre i {country} udgøre én ubrudt serie?",
+        "retention": "Hvor længe skal en virksomhed i {country} opbevare sine fakturaer?",
+        "supply_date": "Skal en faktura i {country} vise leveringsdatoen ud over udstedelsesdatoen?",
+        "home_currency": "Du fakturerer i en fremmed valuta. Skal en faktura i {country} også vise {tax} i {currency}?",
+        "reverse_charge": "Hvad skal en faktura i {country} angive, når kunden betaler afgiften (omvendt betalingspligt)?",
+        "customer_vat_id": "Skal en faktura i {country} vise kundens momsnummer?",
+        "einvoicing": "Siden hvornår skal virksomheder i {country} sende e-fakturaer til hinanden?"
+      },
+      "a": {
+        "no_tax": "Nej. {country} har ingen fælles landsdækkende sats: enten findes en sådan skat ikke, eller satserne fastsættes af stater og regioner.",
+        "standard_rate": "{rate} %",
+        "reduced_rates": "{rates}",
+        "reduced_rates_none": "Ingen, kun standardsatsen.",
+        "tax_from_net": "{tax} er {amount}, i alt er {gross}.",
+        "tax_from_gross": "{tax} er {amount}, prisen uden er {net}.",
+        "registration": "Når omsætningen overstiger {amount}.",
+        "small_business": "Ja, under {amount}. Fakturaen angiver så: {note}",
+        "document_title": "“{title}”",
+        "gapless_yes": "Ja, huller i serien er ikke tilladt.",
+        "gapless_no": "Nej, numrene skal være entydige, men huller er tilladt.",
+        "retention": "{years, plural, one {# år} other {# år}}",
+        "supply_date_yes": "Ja, leveringsdatoen er en påkrævet oplysning.",
+        "supply_date_no": "Nej, udstedelsesdatoen er nok.",
+        "home_currency_yes": "Ja, {tax} skal også vises i {currency}.",
+        "home_currency_no": "Nej, fakturaens valuta er nok.",
+        "customer_vat_id_yes": "Ja, i hvert fald for nogle kunder (f.eks. en virksomhed i udlandet).",
+        "customer_vat_id_no": "Det står ikke på listen over påkrævede oplysninger, men det er almindelig praksis.",
+        "einvoicing_from": "Fra {date}.",
+        "einvoicing_none": "Der er endnu ingen sådan pligt."
+      }
+    }
+  },
+  "coworkingPoster": {
+    "title": "Plakat til coworking",
+    "lead": "En plakat med en QR-kode til køkkenet, receptionen eller mødelokalet. Print den direkte fra browseren, eller gem den som PDF.",
+    "back": "Tilbage til siden om coworking",
+    "sizeLabel": "Størrelse",
+    "download": "Download plakat",
+    "printHint": "Det åbner udskriftsdialogen: vælg en printer eller Gem som PDF. Behold skaleringen på 100 %.",
+    "withInvite": "QR-koden på plakaten bærer din virksomheds invitationskode ({code}). Du får kredit for hver virksomhed, der tilmelder sig via den og begynder at betale.",
+    "generic": "Lige nu fører QR-koden til vores website. Log ind, så bærer den din virksomheds invitationskode, og nye virksomheder giver dig kredit.",
+    "login": "Log ind",
+    "groupCode": "Vil du have én fast kode til alle medlemmer med en medlemsfordel? Vi sætter den op og sætter den på plakaten.",
+    "contact": "Skriv til os",
+    "mailSubject": "En kode og en plakat til vores coworking-sted",
+    "qrTarget": "QR-koden fører til:",
+    "ctaTitle": "En plakat til din væg",
+    "ctaBody": "A4 eller A3, klar til print. Når du er logget ind, bærer dens QR-kode din virksomheds invitationskode.",
+    "ctaButton": "Download plakat"
+  },
   "contact": {
     "title": "Kontakt",
     "lead": "Sådan når du os, hvem der driver Billanta, og hvor du finder hurtige svar.",
@@ -8238,6 +9387,50 @@
     "buyPack": "Køb en pakke",
     "packLeft": "{left} tilbage i pakker",
     "documentsOutPack": "Eller køb en pakke med 10 dokumenter, som gælder, indtil du har brugt dem."
+  },
+  "vaultPublic": {
+    "integrity": {
+      "title": "Kontrol af koden",
+      "lead": "Hvert build af appen registrerer SHA-256-hashene af krypteringskoden og af de filer, der indeholder den.",
+      "sourceHash": "Kildefil {path}",
+      "repo": "Offentlig kildekode",
+      "chunks": "Filer, din browser indlæser",
+      "check": "Tjek i denne browser",
+      "match": "Stemmer",
+      "mismatch": "Stemmer ikke",
+      "error": "Filen kunne ikke downloades",
+      "loadedHere": "indlæst på denne side",
+      "missing": "Manifestet er ikke tilgængeligt endnu. Det laves af produktionsbuildet.",
+      "honest": "Den samme server sender manifestet og filerne, så et match viser kun, at manifestet beskriver det, der leveres. Den reelle kontrol er at sammenligne hashene med et build af den offentliggjorte kildekode.",
+      "download": "Download kildefilen (confidential.ts)"
+    },
+    "demo": {
+      "label": "Skriv en vilkårlig sætning",
+      "placeholder": "For eksempel: Rådgivning om salg af virksomheden, 12 timer",
+      "send": "Kryptér og send",
+      "keyNote": "Nøglen laves kun til denne side og sendes aldrig. Den forsvinder, når du genindlæser.",
+      "typed": "Det, du skrev",
+      "typedHint": "Bliver kun i din browser.",
+      "sent": "Det, der blev sendt til serveren",
+      "sentHint": "Den præcise brødtekst i anmodningen POST {path}.",
+      "received": "Det, serveren modtog (HTTP {status})",
+      "receivedHint": "Serveren returnerer præcis det, den modtog. Den gemmer intet.",
+      "open": "Dekryptér her",
+      "openedAs": "Din browser dekrypterede det tilbage til:",
+      "rateLimited": "For mange forsøg. Vent et par minutter.",
+      "failed": "Anmodningen mislykkedes. Prøv igen.",
+      "devtoolsTitle": "Tjek det selv i din browsers værktøjer",
+      "devtoolsSteps": [
+        "Tryk på F12 (Cmd+Option+I på en Mac), og åbn fanen Network.",
+        "Klik på Kryptér og send igen.",
+        "Klik på anmodningen „echo“ i listen, og åbn Payload og Response.",
+        "Du ser kun en enc:v1:…-streng, ikke din sætning. Ctrl+F i fanen Network søger i alle anmodninger: prøv at finde et ord fra din sætning."
+      ]
+    },
+    "csp": {
+      "liveTitle": "Content-Security-Policy-headeren for denne side, hentet lige nu",
+      "liveMissing": "Headeren kunne ikke læses. Du finder den i din browsers værktøjer under anmodningen for denne side."
+    }
   },
   "securityPage": {
     "seoTitle": "Fortrolig tilstand: hvad serveren ser, og hvad den ikke ser",
@@ -8434,6 +9627,28 @@
       "curl": "Det samme med curl:"
     }
   },
+  "changelog": {
+    "seoTitle": "Billanta-ændringslog – hvad vi har tilføjet og rettet",
+    "title": "Ændringslog",
+    "lead": "Hvad der er nyt i Billanta, hvad vi har forbedret, og hvad vi har rettet. De seneste ændringer står øverst.",
+    "rss": "RSS",
+    "empty": "Intet her endnu. De første opdateringer kommer snart.",
+    "kind": {
+      "new": "Nyt",
+      "improved": "Forbedret",
+      "fixed": "Rettet"
+    },
+    "breadcrumb": "Brødkrumme",
+    "feedbackCta": "Mangler du noget? <link>Foreslå det, eller stem på andre idéer.</link>",
+    "quarter": "{quarter}. kvt. {year}",
+    "quarterTitle": "Ændringslog: {period}",
+    "quarterSeoTitle": "Billanta-ændringslog for {period}",
+    "quarterLead": "Hvad vi har tilføjet, forbedret og rettet i Billanta i {period}.",
+    "latestLink": "Seneste",
+    "archiveTitle": "Ældre opdateringer",
+    "fallbackSome": "Nogle opdateringer er endnu ikke oversat til dit sprog, så de vises på originalsproget.",
+    "entryLink": "Link til denne opdatering"
+  },
   "whatsNew": {
     "button": "Nyheder",
     "buttonUnseen": "Nyheder – {count, plural, one {# ny opdatering} other {# nye opdateringer}}",
@@ -8452,6 +9667,72 @@
     "incident": "Vi har tekniske problemer og arbejder på en løsning.",
     "newFeature": "Der er noget nyt i Billanta. <link>Se, hvad der er ændret.</link>",
     "dismiss": "Luk meddelelse"
+  },
+  "feedback": {
+    "seoTitle": "Idéer og køreplan for Billanta",
+    "title": "Idéer og køreplan",
+    "lead": "Foreslå, hvad Billanta skal kunne, og stem på andre idéer. Se, hvad vi arbejder på, og hvad der er færdigt.",
+    "views": {
+      "board": "Idéer",
+      "roadmap": "Køreplan"
+    },
+    "filterAll": "Alle",
+    "status": {
+      "open": "Åben",
+      "planned": "Planlagt",
+      "done": "Færdig",
+      "declined": "Afvist"
+    },
+    "sortLabel": "Sortér",
+    "sort": {
+      "votes": "Flest stemmer",
+      "new": "Nyeste"
+    },
+    "empty": "Intet her endnu. Vær den første til at foreslå noget.",
+    "roadmap": {
+      "planned": "Planlagt",
+      "done": "Færdig",
+      "empty": "Intet endnu."
+    },
+    "kind": {
+      "idea": "Idé",
+      "bug": "Fejl",
+      "other": "Andet"
+    },
+    "vote": "Stem ({count})",
+    "voteHint": "Stem på denne idé",
+    "votes": "{count, plural, one {# stemme} other {# stemmer}}",
+    "teamNote": "Billanta-teamet:",
+    "signIn": "Log ind",
+    "signInToVote": "Log ind for at stemme.",
+    "signInToPost": "Brugere, der er logget ind, kan tilføje idéer. Alle kan læse dem og følge køreplanen.",
+    "mine": {
+      "title": "Mine indlæg",
+      "private": "privat",
+      "review": {
+        "pending": "venter på gennemsyn",
+        "approved": "offentliggjort",
+        "rejected": "ikke offentliggjort"
+      }
+    },
+    "emails": "Send mig en e-mail, når status for min idé ændres.",
+    "form": {
+      "title": "Foreslå en idé",
+      "kind": "Type",
+      "bugPrivate": "Kun vores team ser fejlmeldinger. De vises aldrig på den offentlige tavle.",
+      "subject": "Kort fortalt, hvad handler det om",
+      "body": "Beskrivelse",
+      "review": "Vores team gennemgår idéer, før de offentliggøres.",
+      "send": "Send",
+      "sent": "Tak! Vi offentliggør din idé, når vi har gennemgået den.",
+      "sentBug": "Tak for meldingen! Vi kigger på den."
+    },
+    "errors": {
+      "generic": "Noget gik galt. Prøv igen.",
+      "rate_limited": "For mange anmodninger på én gang. Prøv igen om lidt.",
+      "voting_closed": "Afstemningen om dette punkt er lukket.",
+      "not_signed_in": "Log ind først."
+    }
   },
   "nationalEInvoice": {
     "fatturapa": "FatturaPA (Italien)",
