@@ -2618,6 +2618,1134 @@
       }
     }
   },
+  "tools": {
+    "menu": {
+      "resources": "Ištekliai",
+      "calculators": "Skaičiuoklės",
+      "calculatorsHint": "Mokesčiai, PVM, QR mokėjimas, įmonių paieška, mokėjimo terminai",
+      "guides": "Gidai",
+      "guidesHint": "Čekijos PVM ir Slovakijos e. sąskaitos",
+      "compare": "Palyginimas su konkurentais",
+      "blog": "Tinklaraštis",
+      "blogHint": "Terminai, teisės aktai ir patarimai",
+      "findAccountant": "Ieškote buhalterio?",
+      "findAccountantHint": "Rekomenduojami buhalteriai pagal regioną",
+      "glossary": "Žodynėlis",
+      "glossaryHint": "Sąskaitų ir PVM terminų paaiškinimai",
+      "businessDirectory": "Verslų katalogas",
+      "businessDirectoryHint": "Individualią veiklą vykdantys asmenys ir įmonės pagal veiklą ir miestą",
+      "templatesHint": "Pavyzdžiai kiekvienam sąskaitos tipui",
+      "reminders": "Mokėjimo priminimų šablonai",
+      "remindersHint": "Priminimas, raginimas sumokėti, įspėjimas prieš teismą"
+    },
+    "search": {
+      "showAll": "Rodyti visus rezultatus: „{query}“",
+      "pages": "Puslapiai",
+      "close": "Uždaryti paiešką",
+      "noResults": "Greitų atitikmenų nėra. Pabandykite kitą žodį arba atidarykite visus rezultatus.",
+      "slashHint": "atidaro paiešką"
+    },
+    "common": {
+      "disclaimerTitle": "Apytikslis įvertinimas",
+      "disclaimer": "Rezultatas yra tik apytikslis įvertinimas ir nepakeičia buhalterio ar mokesčių konsultanto. Jame neatsižvelgiama į kitas pajamas, atskaitymus, lengvatas už vaikus ir verslo pradžią ar pabaigą per metus. Prieš ką nors deklaruodami ar mokėdami pagal jį, pasitarkite su buhalteriu arba patikrinkite Čekijos finansų administracijos (Finanční správa) ir socialinio draudimo įstaigos (ČSSZ) svetainėse.",
+      "validFor": "Sumos galioja {year} m.",
+      "ratesSince": "Tarifai galioja nuo {date}.",
+      "ctaTitle": "Jau išrašote sąskaitas? Billanta tai apskaičiuoja iš jūsų dokumentų",
+      "ctaText": "Programa parodo mokesčių ir įmokų įvertinimą, minimalius avansus ir PVM ataskaitas tiesiai iš jūsų įvestų sąskaitų ir išlaidų.",
+      "ctaButton": "Sukurti nemokamą paskyrą",
+      "ctaNote": "Kortelės nereikia. Bazinis planas nemokamas.",
+      "related": "Daugiau skaičiuoklių",
+      "allCalculators": "Visos skaičiuoklės",
+      "relatedGuides": "Gidai",
+      "allGuides": "Visi gidai",
+      "howTitle": "Kaip skaičiuojama",
+      "resultTitle": "Rezultatas",
+      "perYear": "per metus",
+      "perMonth": "per mėnesį",
+      "czOnlyTitle": "Šis puslapis apie Čekijos taisykles",
+      "czOnlyText": "„{name}“ aprašo Čekijos teisę. Slovakijoje tarifai, terminai ir formos kitokie, todėl slovakiškos versijos nėra.",
+      "czOnlyCs": "Atidaryti čekišką versiją",
+      "czOnlySk": "Slovakijos taisyklės: Finančná správa SR",
+      "czTag": "Čekijos taisyklės",
+      "lastChecked": "Šią informaciją paskutinį kartą tikrinome {date}.",
+      "officialSource": "Privaloma informacija ir formos – Čekijos finansų administracijos svetainėje",
+      "guideDisclaimer": "Šis gidas apibendrina pagrindines taisykles ir nepakeičia buhalterio ar mokesčių konsultanto. Įstatymai ir formos keičiasi, todėl detales patikrinkite finansų administracijos svetainėje.",
+      "updated": "Atnaujinta",
+      "invoiceCtaTitle": "Reikia iš to sąskaitos?",
+      "invoiceCtaText": "Išrašykite sąskaitą su QR mokėjimo kodu, įmonės duomenimis iš ARES ir teisingu mokėjimo terminu be paskyros. Su Billanta paskyra sąskaitos išsaugomos, mokėjimai sekami, o buhalteris gauna dokumentus.",
+      "invoiceCtaButton": "Sukurti nemokamą sąskaitą",
+      "overview": "Apžvalga",
+      "myNumbers": {
+        "hint": "Esate prisijungę. Atidarykite skaičiuoklę programoje su pajamomis ir išlaidomis iš savo dokumentų.",
+        "cta": "Atidaryti su mano skaičiais"
+      },
+      "czOnlyTextAlt": "„{name}“ skirta Čekijos taisyklėms. Slovakijos individualią veiklą vykdantiems asmenims yra atskira skaičiuoklė pagal Slovakijos taisykles.",
+      "noLiability": "Rezultatui netaikoma jokia garantija, ir mes neatsakome už pagal jį priimtus sprendimus.",
+      "noWarranty": "Rezultatas yra tik informacinis ir be garantijos. Prieš naudodami detales, jas patikrinkite.",
+      "invoiceCtaTemplates": "Sąskaitų šablonai pildyti internetu",
+      "toc": "Turinys",
+      "langOnlyTitle": "Šis gidas šia kalba dar neparašytas",
+      "langOnlyText": "„{name}“ šia kalba dar neparašytas. Galite jį perskaityti anglų kalba.",
+      "langOnlyEn": "Atidaryti anglišką versiją"
+    },
+    "calculators": {
+      "indexTitle": "Skaičiuoklės ir įrankiai verslui",
+      "indexDescription": "Nemokami įrankiai Čekijos laisvai samdomiems ir įmonėms: mokesčiai ir įmokos, PVM, ČNB kursai, QR mokėjimo kodai, įmonių paieška pagal IČO, IBAN konvertavimas ir sąskaitų mokėjimo terminai.",
+      "indexLead": "Greiti apytiksliai skaičiavimai, kuriems nereikia jūsų duomenų. Įvedate skaičius, ir niekas neišsaugoma.",
+      "items": {
+        "osvc": {
+          "name": "Individualios veiklos mokesčiai ir įmokos",
+          "title": "Čekijos individualios veiklos (OSVČ) mokesčių ir įmokų skaičiuoklė",
+          "description": "Apytiksliai apskaičiuokite Čekijos individualią veiklą vykdančio asmens (OSVČ) pajamų mokestį, socialinio ir sveikatos draudimo įmokas bei kitų metų avansus.",
+          "lead": "Įveskite metų pajamas ir išlaidas. Skaičiuoklė apskaičiuos pajamų mokestį, socialinio ir sveikatos draudimo įmokas bei mėnesio avansus, kuriuos mokėsite kitais metais.",
+          "keywords": "pajamų mokestis socialinis sveikatos draudimas avansai fiksuotos išlaidos individuali veikla osvc čekija income tax sole trader",
+          "how": [
+            "Pelnas = pajamos minus faktinės išlaidos arba minus fiksuotos išlaidos (pajamų dalis su viršutine riba).",
+            "Pajamų mokestis – 15 % pelno, suapvalinto žemyn iki šimtų, ir 23 % nuo dalies, viršijančios 36 vidutinius darbo užmokesčius. Tada atimama pagrindinė mokesčių mokėtojo lengvata.",
+            "Socialinio draudimo įmoka – 29,2 % nuo 55 % pelno, ne mažiau nei nuo minimalios ir ne daugiau nei nuo maksimalios bazės.",
+            "Sveikatos draudimo įmoka – 13,5 % nuo 50 % pelno, ne mažiau nei nuo pusės vidutinio darbo užmokesčio už kiekvieną mėnesį.",
+            "Kitų metų avansai skaičiuojami iš šių metų bazės, bet niekada nebūna mažesni už kitų metų minimalius avansus."
+          ],
+          "rates": {
+            "30": "30 % – verslo turto nuoma (daugiausia {cap} CZK)",
+            "40": "40 % – laisvosios profesijos, autoriniai atlyginimai (daugiausia {cap} CZK)",
+            "60": "60 % – kiti verslai (daugiausia {cap} CZK)",
+            "80": "80 % – amatai, žemės ūkis (daugiausia {cap} CZK)"
+          },
+          "result": {
+            "tax": "Pajamų mokestis po lengvatos",
+            "social": "Socialinis draudimas",
+            "health": "Sveikatos draudimas"
+          }
+        },
+        "flatTax": {
+          "name": "Ar apsimoka fiksuotas mokestis?",
+          "title": "Ar apsimoka Čekijos fiksuotas mokestis? Palyginimas su fiksuotomis ir faktinėmis išlaidomis",
+          "description": "Palyginkite Čekijos fiksuotą mokestį (paušální daň) su įprastu režimu taikant fiksuotas ar faktines išlaidas. Mokesčiai ir įmokos kiekvienam variantui, lengvatos už vaikus ir aiški rekomendacija.",
+          "lead": "Įveskite metų pajamas ir, jei norite, faktines išlaidas. Palyginsime Čekijos fiksuotą mokestį (paušální daň) su fiksuotomis ir faktinėmis išlaidomis ir parodysime, kas pigiausia.",
+          "keywords": "fiksuotas mokestis paušální daň grupė individuali veikla čekija fiksuotos išlaidos faktinės išlaidos palyginimas flat-rate tax",
+          "fields": {
+            "year": "Metai",
+            "income": "Metų pajamos",
+            "actualExpenses": "Faktinės metų išlaidos",
+            "actualHint": "Neprivaloma. Be jų lyginame tik fiksuotą mokestį ir fiksuotas išlaidas.",
+            "flatRate": "Pagrindinė veikla",
+            "children": "Vaikų skaičius",
+            "spouse": "Lengvata už sutuoktinį",
+            "vatPayer": "Esu PVM mokėtojas",
+            "spouseInfo": "Tik jei jūsų partneris uždirba iki 68 000 CZK per metus ir jūsų namų ūkyje gyvena vaikas iki 3 metų.",
+            "childrenInfo": "Mokesčių lengvata už išlaikomus vaikus, gyvenančius jūsų namų ūkyje."
+          },
+          "rates": {
+            "30": "Verslo turto nuoma (30 %, iki {cap} CZK)",
+            "40": "Laisvosios profesijos ir kitas verslas (40 %, iki {cap} CZK)",
+            "60": "Kiti verslai (60 %, iki {cap} CZK)",
+            "80": "Amatai ir ūkininkavimas (80 %, išlaidos iki {cap} CZK)"
+          },
+          "options": {
+            "flat_tax": "Fiksuotas mokestis",
+            "flat_expenses": "Fiksuotos išlaidos {rate} %",
+            "actual_expenses": "Faktinės išlaidos"
+          },
+          "result": {
+            "best": "Geriausia",
+            "band": "Grupė",
+            "bandValue": "{band} grupė",
+            "oneSum": "Vienas mokėjimas apima pajamų mokestį, socialinio ir sveikatos draudimo įmokas.",
+            "expenses": "Išlaidos",
+            "tax": "Pajamų mokestis",
+            "social": "Socialinis draudimas",
+            "health": "Sveikatos draudimas",
+            "bonus": "Mokesčių premija už vaikus",
+            "total": "Iš viso per metus"
+          },
+          "unavailable": {
+            "vat_payer": "PVM mokėtojas negali taikyti fiksuoto mokesčio režimo.",
+            "over_limit": "Su tokiomis pajamomis ir veikla netinkate nė vienai grupei (daugiausia 2 000 000 CZK).",
+            "no_data": "Dar neturime visų šių metų parametrų."
+          },
+          "recommend": {
+            "same": "Abu variantai išeina vienodai.",
+            "flat_tax": "Apsimoka fiksuotas mokestis: per metus sutaupote {amount}, palyginti su įprastu režimu.",
+            "flat_expenses": "Apsimoka įprastas režimas su fiksuotomis išlaidomis: {amount} mažiau nei fiksuotas mokestis.",
+            "actual_expenses": "Apsimoka įprastas režimas su faktinėmis išlaidomis: {amount} mažiau nei fiksuotas mokestis.",
+            "noFlatOnly": "Fiksuoto mokesčio režimo taikyti negalite, todėl lieka įprastas režimas.",
+            "noFlat": {
+              "flat_expenses": "Fiksuoto mokesčio režimo taikyti negalite. Fiksuotos išlaidos išeina {amount} geriau nei faktinės.",
+              "actual_expenses": "Fiksuoto mokesčio režimo taikyti negalite. Faktinės išlaidos išeina {amount} geriau nei fiksuotos."
+            }
+          },
+          "monthlyTitle": "{band} grupės mokėjimas",
+          "monthlyFrom": "nuo {date}: {amount} per mėnesį",
+          "retroactiveNote": "Sumažinimas taikomas atgaline data nuo sausio; tai, ką sumokėjote per daug, mokesčių inspekcija grąžins kaip permoką.",
+          "creditsNote": "Lengvatos už vaikus ir sutuoktinį fiksuoto mokesčio režime netaikomos, todėl dėl jų įprastas režimas gali tapti pakankamai pigus, kad laimėtų.",
+          "compareNote": "Įprastas režimas skaičiuoja tik verslo pajamas su pagrindine mokesčių mokėtojo lengvata ir jūsų pasirinktomis lengvatomis. Kitos pajamos ir atskaitymai neįtraukti, o įmokos skaičiuojamos kaip pagrindinei veiklai.",
+          "conditionsTitle": "Kas gali taikyti fiksuoto mokesčio režimą",
+          "conditions": [
+            "Esate individualią veiklą vykdantis asmuo (OSVČ) ir ne PVM mokėtojas (identifikuotas asmuo – tinka).",
+            "Verslo pajamos neviršija 2 000 000 CZK per metus.",
+            "1 grupė: pajamos iki 1 000 000 CZK bet kuriai veiklai, iki 1 500 000 CZK, jei bent 75 % pajamų patenka į 80 % ar 60 % fiksuotas išlaidas, ir iki 2 000 000 CZK, jei bent 75 % patenka į 80 % tarifą.",
+            "2 grupė: iki 1 500 000 CZK bet kuriai veiklai ir iki 2 000 000 CZK, jei bent 75 % pajamų patenka į 80 % ar 60 % tarifą. 3 grupė: iki 2 000 000 CZK.",
+            "Neturite kitų pajamų, išskyrus nedideles išimtis (pvz., nedidelį atlyginimą, palūkanas ar nuomą neviršijant ribų).",
+            "Nesate bendrosios ūkinės bendrijos narys ar komanditinės ūkinės bendrijos tikrasis narys ir nesate nemokus.",
+            "Apie prisijungimą mokesčių inspekcijai pranešate iki tų metų sausio 10 d."
+          ],
+          "how": [
+            "Fiksuotas mokestis – viena mėnesio suma, nustatyta pagal grupę. Grupė priklauso nuo pajamų ir pagrindinės veiklos (Čekijos pajamų mokesčio įstatymo 2a str.).",
+            "Įprastame režime atimame išlaidas (fiksuotas iki veiklos ribos arba faktines), iš mokesčio atimame lengvatas ir įmokas skaičiuojame nuo pusės pelno, ne mažiau nei nuo minimalios bazės.",
+            "Lengvata už vaiką mažina mokestį, o likutis išmokamas kaip mokesčių premija. Premija išmokama nuo 100 CZK ir tik tada, jei pajamos siekia šešis minimalius atlyginimus (35c str.).",
+            "Tai visų metų įvertinimas. Niekas neišsaugoma; skaičiuojama jūsų naršyklėje."
+          ],
+          "app": {
+            "title": "Ar apsimoka fiksuotas mokestis?",
+            "lead": "Skaičiuoklė su jūsų skaičiais iš Billanta. Viską galite keisti, niekas neišsaugoma.",
+            "publicLink": "Vieša skaičiuoklės versija",
+            "noTenant": "Pirmiausia nustatykite savo įmonę, tada galėsime iš anksto užpildyti skaičiuoklę.",
+            "notOsvc": "Fiksuoto mokesčio režimas skirtas tik Čekijos individualią veiklą vykdantiems asmenims. Pagal Nustatymus jūsų įmonė tokia neatrodo, todėl rezultatą laikykite tik apytiksliu.",
+            "prefilled": "Iš anksto užpildyta {year} m.: gautos pajamos {income} ir išlaidos {expenses} iš jūsų dokumentų Billanta.",
+            "loadError": "Nepavyko įkelti jūsų sumų. Įveskite skaičius rankiniu būdu.",
+            "regimeFlat": "Pagal Nustatymus taikote fiksuoto mokesčio režimą.",
+            "regimeRegular": "Pagal Nustatymus fiksuoto mokesčio režimo netaikote.",
+            "secondary": "Pagal Nustatymus tai papildoma veikla. Skaičiuoklė įmokas skaičiuoja kaip pagrindinei veiklai; papildomai jos gali būti mažesnės.",
+            "sealed": "Dar niekas neužpildyta: {count, plural, one {# dokumento} few {# dokumentų} many {# dokumento} other {# dokumentų}} sumos užšifruotos. Atrakinkite saugyklą ir ši naršyklė įrašys skaičius arba įveskite pajamas ir išlaidas rankiniu būdu.",
+            "sealedUnreadable": "Niekas neužpildyta: {count, plural, one {# dokumento nepavyko atidaryti} few {# dokumentų nepavyko atidaryti} many {# dokumento nepavyko atidaryti} other {# dokumentų nepavyko atidaryti}}. Įveskite pajamas ir išlaidas rankiniu būdu."
+          }
+        },
+        "vat": {
+          "name": "PVM skaičiuoklė",
+          "title": "PVM skaičiuoklė",
+          "description": "Pridėkite PVM prie kainos be PVM arba išskaičiuokite jį iš kainos su PVM. Čekijos ir Slovakijos tarifai.",
+          "lead": "Įveskite sumą ir tarifą. Skaičiuoklė pateiks bazę, PVM ir kainą su PVM abiem kryptimis.",
+          "keywords": "pvm tarifas 21 12 23 apskaičiuoti pvm kaina be pvm su pvm čekija slovakija vat",
+          "fields": {
+            "country": "Šalis",
+            "rate": "PVM tarifas",
+            "mode": "Įvedu",
+            "fromBase": "Kaina be PVM",
+            "fromGross": "Kaina su PVM",
+            "amount": "Suma"
+          },
+          "result": {
+            "base": "Apmokestinamoji vertė",
+            "vat": "PVM",
+            "gross": "Kaina su PVM"
+          },
+          "how": [
+            "Iš kainos be PVM: PVM = bazė × tarifas / 100, suapvalinta iki cento.",
+            "Iš kainos su PVM: bazė = kaina / (1 + tarifas / 100), o PVM yra skirtumas. Senasis Čekijos „koeficientas“ nenaudojamas nuo 2019 m.",
+            "Sąskaitoje PVM skaičiuojamas kiekvienam tarifui atskirai. Sąskaitos sumos apvalinimas atliekamas pabaigoje."
+          ],
+          "countries": {
+            "CZ": "Čekija",
+            "SK": "Slovakija"
+          }
+        },
+        "minimums": {
+          "name": "Minimalūs individualios veiklos avansai",
+          "title": "Minimalūs individualios veiklos draudimo įmokų avansai",
+          "description": "Mažiausi mėnesio socialinio ir sveikatos draudimo avansai individualią veiklą vykdantiems asmenims Čekijoje ir Slovakijoje bei Čekijos fiksuoto mokesčio 1 grupė.",
+          "lead": "Minimalūs mėnesio avansai individualią veiklą vykdantiems asmenims, kuriems verslas yra pagrindinė veikla. Jei pradedate šiais metais arba jūsų pelnas buvo mažas, mokate būtent šias sumas.",
+          "keywords": "minimalus avansas socialinis sveikatos draudimas individuali veikla fiksuotas mokestis čekija slovakija",
+          "cz": "Čekija (CZK per mėnesį)",
+          "sk": "Slovakija (EUR per mėnesį)",
+          "period": "Laikotarpis",
+          "from": "nuo {date}",
+          "kinds": {
+            "health": "Sveikatos draudimas",
+            "social": "Socialinis draudimas",
+            "flat_tax": "Fiksuotas mokestis, 1 grupė"
+          },
+          "notesTitle": "Kada mokėti",
+          "notesCz": [
+            "Čekijos socialinio draudimo įmoka (ČSSZ) už kiekvieną mėnesį mokama iki paskutinės jo dienos.",
+            "Čekijos sveikatos draudimo įmoka mokama iki kito mėnesio 8 d.",
+            "Čekijos fiksuotas mokestis mokamas iki mėnesio 20 d."
+          ],
+          "notesSk": [
+            "Slovakijoje abi mokamos iki kito mėnesio 8 d.: socialinio draudimo – Sociálna poisťovňa, sveikatos draudimo – jūsų sveikatos draudikui."
+          ],
+          "none": "Šių metų duomenų dar nėra.",
+          "previousYears": "Ankstesni metai"
+        },
+        "fx": {
+          "name": "ČNB valiutų kursų skaičiuoklė",
+          "title": "Čekijos nacionalinio banko (ČNB) valiutų kursai ir valiutų skaičiuoklė",
+          "description": "Šiandienos Čekijos nacionalinio banko (ČNB) valiutų kursai ir perskaičiavimas tarp bet kurių dviejų sąrašo valiutų, įskaitant CZK, sąskaitoms užsienio valiuta.",
+          "lead": "ČNB kursus skelbia kiekvieną darbo dieną po 14:30. Pagal Čekijos PVM taisykles šiais kursais perskaičiuojamos sąskaitos užsienio valiuta.",
+          "keywords": "čnb valiutų kursas czk eur usd perskaičiuoti valiutą sąskaita užsienio valiuta exchange rate",
+          "listDate": "ČNB kursų sąrašas, data: {date}",
+          "unavailable": "Šiuo metu nepavyko įkelti ČNB kursų. Bandykite vėliau arba ieškokite jų ČNB svetainėje.",
+          "fields": {
+            "amount": "Suma",
+            "from": "Iš",
+            "to": "Į",
+            "swap": "Sukeisti valiutas"
+          },
+          "rate": "Kursas: 1 {from} = {rate} {to}",
+          "tableTitle": "Kursų sąrašas",
+          "code": "Kodas",
+          "perUnit": "CZK už 1 vienetą",
+          "how": [
+            "Čekijos PVM tikslais sąskaita užsienio valiuta perskaičiuojama pagal ČNB kursą, galiojusį dieną, kai atsirado prievolė apskaičiuoti mokestį (paprastai apmokestinamojo sandorio dieną).",
+            "Darbo dieną po 14:30 paskelbtas kursas galioja iki kito. Savaitgaliais ir švenčių dienomis taikomas paskutinis paskelbtas kursas.",
+            "Apskaitoje vietoj dienos kurso galite naudoti fiksuotą kursą, jei taip numato jūsų vidaus taisyklės."
+          ],
+          "source": "Šaltinis: Čekijos nacionalinis bankas",
+          "crossRate": "Kryžminis kursas per CZK, pagal ČNB kursų sąrašą.",
+          "date": {
+            "label": "Kursai dienai",
+            "show": "Rodyti",
+            "today": "Šiandienos kursai",
+            "fallback": "Dieną {day} ČNB kursų neskelbė (savaitgalis ar šventė), todėl taikomas sąrašas, kurio data {date}.",
+            "notYet": "ČNB šiandienos kursų dar nepaskelbė (darbo dienomis tai daro po 14:30), todėl taikomas sąrašas, kurio data {date}."
+          }
+        },
+        "qrPayment": {
+          "name": "QR mokėjimo generatorius",
+          "title": "Čekijos QR mokėjimo kodo generatorius",
+          "description": "Sukurkite Čekijos QR Platba kodą iš sąskaitos numerio ar IBAN, sumos ir kintamojo simbolio. Atsisiųskite jį kaip PNG; niekas neišsaugoma.",
+          "lead": "Įveskite sąskaitą ir sumą, ir kodas atsiras iš karto. Mokėtojas nuskaito jį savo banko programėle, ir pavedimas užpildomas.",
+          "keywords": "qr platba generatorius čekijos qr mokėjimo kodas spayd sąskaita banko pavedimas kintamasis simbolis",
+          "fields": {
+            "account": "Sąskaitos numeris arba IBAN",
+            "accountHint": "Pvz., 19-2000145399/0800 arba CZ65 0800 0000 1920 0014 5399.",
+            "amount": "Suma",
+            "currency": "Valiuta",
+            "vs": "Kintamasis simbolis",
+            "vsHint": "Iki 10 skaitmenų, dažniausiai sąskaitos numeris.",
+            "message": "Žinutė gavėjui"
+          },
+          "result": {
+            "alt": "QR mokėjimo kodas",
+            "download": "Atsisiųsti PNG",
+            "spayd": "Rodyti užkoduotą tekstą",
+            "empty": "QR kodas atsiras čia, kai sąskaitos numeris bus teisingas."
+          },
+          "errors": {
+            "invalidAccount": "Sąskaitos numeris nesutampa. Patikrinkite prefiksą, numerį ir banko kodą po pasvirojo brūkšnio.",
+            "invalidIban": "IBAN netinkamos formos arba kontroliniai skaitmenys neteisingi."
+          },
+          "how": [
+            "Kodas naudoja QR Platba (SPAYD) – Čekijos bankų asociacijos formatą, kurį skaito kiekviena Čekijos banko programėlė.",
+            "Vietinis sąskaitos numeris konvertuojamas į IBAN ir abiejų dalių kontroliniai skaitmenys patikrinami, todėl klaida pastebima prieš išsiunčiant kodą.",
+            "Kodas sukuriamas jūsų naršyklėje. Sąskaita ir suma niekur nesiunčiamos.",
+            "Eurus naudokite tik euro sąskaitai. Slovakijos bankai vietoj QR Platba naudoja PAY by square formatą."
+          ],
+          "howTitle": "Kaip tai veikia"
+        },
+        "companyLookup": {
+          "name": "Įmonės paieška pagal IČO, PVM kodą ar pavadinimą",
+          "title": "Įmonės paieška pagal IČO, PVM kodą ar pavadinimą (ARES, RPO, VIES)",
+          "description": "Raskite įmonę pagal IČO, PVM mokėtojo kodą (DIČ) ar pavadinimą Čekijos ARES, Slovakijos RPO ar ES VIES. Matysite adresą, PVM kodą ir ar ji yra PVM mokėtoja ar nepatikima mokėtoja.",
+          "lead": "Įveskite įmonės kodą, PVM mokėtojo kodą ar pavadinimo dalį. Ieškome ARES, Slovakijos RPO, ES VIES ir kituose jūsų pasirinktuose registruose.",
+          "keywords": "ares ičo dič įmonės paieška pvm kodo patikra vies rpo čekijos įmonių paieška nepatikimas pvm mokėtojas buveinės adresas",
+          "fields": {
+            "query": "IČO, PVM kodas arba pavadinimas",
+            "queryHint": "IČO (iki 8 skaitmenų), PVM kodas su šalies kodu (CZ…, SK…, DE…) arba bent 3 pavadinimo simboliai.",
+            "registry": "Registras",
+            "search": "Ieškoti",
+            "searching": "Ieškoma…"
+          },
+          "result": {
+            "hits": "{n, plural, one {# rezultatas} few {# rezultatai} many {# rezultato} other {# rezultatų}}",
+            "ico": "IČO",
+            "regNumber": "Registracijos numeris",
+            "dic": "PVM mokėtojo kodas (DIČ)",
+            "noDic": "nenurodytas",
+            "vat": "PVM",
+            "vatChecking": "tikrinama…",
+            "vatState": {
+              "payer": "PVM mokėtojas",
+              "unreliable": "nepatikimas PVM mokėtojas",
+              "not_registered": "ne PVM mokėtojas",
+              "valid": "galiojantis PVM kodas",
+              "invalid": "negaliojantis arba neaktyvus PVM kodas",
+              "unknown": "nepavyko patikrinti"
+            },
+            "vatSource": {
+              "ADIS": "PVM mokėtojų registras, Čekijos finansų administracija",
+              "VIES": "VIES, Europos Komisija"
+            },
+            "unreliableNote": "Čekijos finansų administracija šią įmonę nurodo kaip nepatikimą mokėtoją. Jei jai mokate PVM, galite atsakyti už tą PVM (Čekijos PVM įstatymo 109 str.).",
+            "address": "Buveinės adresas",
+            "country": "Šalis",
+            "source": "Šaltinis: {source}",
+            "invoice": "Išrašyti sąskaitą šiai įmonei",
+            "empty": "Įveskite IČO, PVM kodą arba pavadinimą, ir rezultatas atsiras čia."
+          },
+          "errors": {
+            "invalid": "Įveskite IČO (iki 8 skaitmenų), PVM kodą su šalies kodu arba bent 3 pavadinimo simbolius.",
+            "notFound": "Nieko nerasta. Pabandykite kitą registrą arba kitą rašybą.",
+            "busy": "Registras neatsako arba ieškojote per dažnai. Pabandykite po akimirkos."
+          },
+          "how": [
+            "IČO ieškomas ARES ir Slovakijos RPO, priklausomai nuo pasirinkto registro. PVM kodas su šalies kodu tikrinamas VIES, Čekijos DIČ – Čekijos finansų administracijos PVM mokėtojų registre.",
+            "Čekijos DIČ atveju parodome, ar įmonė yra PVM mokėtoja ir ar ji nurodyta kaip nepatikima mokėtoja. Kitoms šalims VIES pasako tik, ar PVM kodas galioja.",
+            "Pavadinimų ieškoma ARES ir RPO. Kitų šalių įmonėms pasirinkite jų registrą.",
+            "Billanta pirkėjo duomenys užpildomi pagal IČO ar PVM kodą tiesiai sąskaitoje."
+          ],
+          "howTitle": "Kaip tai veikia"
+        },
+        "iban": {
+          "name": "Sąskaitos numeris į IBAN",
+          "title": "Čekijos sąskaitos numerio konvertavimas į IBAN",
+          "description": "Konvertuokite Čekijos sąskaitos numerį į IBAN arba IBAN atgal į vietinę formą, patikrinus kontrolinius skaitmenis.",
+          "lead": "Įveskite vietinį sąskaitos numerį arba IBAN. Įrankis atpažins, kuris tai, ir parodys kitą formą.",
+          "keywords": "iban konverteris čekijos sąskaitos numeris į iban banko kodas prefiksas sąskaitos patikra",
+          "fields": {
+            "input": "Sąskaitos numeris arba IBAN",
+            "inputHint": "Pvz., 19-2000145399/0800 arba CZ65 0800 0000 1920 0014 5399."
+          },
+          "result": {
+            "valid": "Numeris teisingas",
+            "invalidAccount": "Sąskaitos numerio kontrolinė suma neteisinga",
+            "invalidIban": "IBAN patikra nepavyko",
+            "domestic": "Sąskaitos numeris",
+            "bankCode": "Banko kodas",
+            "foreign": "Tai užsienio IBAN; jis neturi Čekijos vietinės formos.",
+            "empty": "Įveskite sąskaitos numerį arba IBAN."
+          },
+          "how": [
+            "Čekijos IBAN turi 24 simbolius: CZ, du kontrolinius skaitmenis, banko kodą, 6 skaitmenų prefiksą ir 10 skaitmenų sąskaitos numerį.",
+            "Prefiksas ir numeris turi po mod-11 kontrolinę sumą, o IBAN prideda mod-97.",
+            "Teisingas reiškia, kad tokia sąskaita gali egzistuoti. Ar ji atidaryta ir kam priklauso, kontrolinė suma nepasako."
+          ],
+          "howTitle": "Kaip tai veikia"
+        },
+        "dueDate": {
+          "name": "Sąskaitos mokėjimo termino skaičiuoklė",
+          "title": "Sąskaitos mokėjimo termino skaičiuoklė",
+          "description": "Apskaičiuokite sąskaitos mokėjimo terminą pagal išrašymo datą ir mokėjimo terminą, pažymint savaitgalius ir Čekijos bei Slovakijos šventes.",
+          "lead": "Pasirinkite išrašymo datą ir terminą dienomis. Matysite tikslią datą ir ar ji patenka į savaitgalį ar šventę.",
+          "keywords": "sąskaitos mokėjimo terminas skaičiuoklė mokėjimo sąlygos 14 dienų 30 dienų darbo dienos šventės čekija slovakija",
+          "fields": {
+            "country": "Šventės šalyje",
+            "issued": "Išrašymo data",
+            "term": "Mokėjimo terminas",
+            "days": "{n, plural, one {# diena} few {# dienos} many {# dienos} other {# dienų}}"
+          },
+          "countries": {
+            "CZ": "Čekija",
+            "SK": "Slovakija"
+          },
+          "result": {
+            "due": "Mokėjimo terminas",
+            "holiday": "Patenka į šventę: {name}.",
+            "weekend": "Patenka į savaitgalį.",
+            "nextWorking": "Kad neliktų abejonių, kada sąskaita pradelsta, verčiau naudokite kitą darbo dieną: {date}.",
+            "working": "Tai darbo diena.",
+            "empty": "Įveskite išrašymo datą."
+          },
+          "how": [
+            "Terminas skaičiuojamas kalendorinėmis dienomis nuo išrašymo datos; savaitgaliai ir šventės nepraleidžiami.",
+            "Šventės apskaičiuojamos kiekvieniems metams, įskaitant Didįjį penktadienį ir Velykų pirmadienį.",
+            "Tarp verslų Čekijos ir Slovakijos teisė leidžia ilgesnį nei 60 dienų terminą tik tada, kai jis aiškiai sutartas ir nėra itin nesąžiningas kreditoriui."
+          ],
+          "howTitle": "Kaip tai veikia"
+        },
+        "szco": {
+          "name": "Slovakijos individualios veiklos mokesčiai",
+          "title": "Slovakijos individualios veiklos (SZČO) mokesčių ir įmokų skaičiuoklė",
+          "description": "Apytiksliai apskaičiuokite Slovakijos individualią veiklą vykdančio asmens (SZČO) metų pajamų mokestį, sveikatos ir socialinio draudimo įmokas su 60 % fiksuotomis išlaidomis.",
+          "lead": "Įveskite metų pajamas. Skaičiuoklė apskaičiuos Slovakijos gyventojų pajamų mokestį, sveikatos draudimą, socialinį draudimą, mokamą nuo kitų metų liepos, ir naują sveikatos draudimo avansą.",
+          "keywords": "slovakija individuali veikla szčo savarankiškai dirbantis pajamų mokestis fiksuotos išlaidos socialinis draudimas sveikatos draudimas neapmokestinamoji suma",
+          "how": [
+            "Pelnas = pajamos minus 60 % fiksuotų išlaidų (daugiausia 20 000 EUR per metus) arba minus faktinės išlaidos.",
+            "Mokesčio bazė = pelnas minus per metus sumokėtos socialinio ir sveikatos draudimo įmokos. Atimama mokesčių mokėtojo neapmokestinamoji suma; virš tam tikrų pajamų ji palaipsniui mažėja.",
+            "Mokestis – 15 %, jei pajamos neviršija 100 000 EUR (2024 m. – 60 000 EUR). Kitu atveju 19 % ir 25 % nuo dalies, viršijančios 176,8 pragyvenimo minimumo, o nuo 2026 m. dar ir 30 % bei 35 %.",
+            "Sveikatos draudimas – 15 % (nuo 2026 m. 16 %) pelno, padalyto iš 1,486, ne mažiau nei minimali bazė už kiekvieną mėnesį. Skirtumas nuo sumokėtų avansų sureguliuojamas metiniame perskaičiavime.",
+            "Socialinis draudimas prasideda tik nuo kitų metų liepos ir tik jei pajamos viršija įstatyme nustatytą ribą. Bazė = pelnas, padalytas iš 1,486 ir iš mėnesių, tarp minimalios ir maksimalios bazės."
+          ]
+        },
+        "taxCalendar": {
+          "name": "Mokesčių kalendorius",
+          "title": "Mokesčių kalendorius individualiai veiklai ir įmonėms: PVM, įmokų ir deklaracijų terminai",
+          "description": "Metų mokesčių terminai pagal mėnesius: PVM, kontrolinės ataskaitos, įmokų avansai ir deklaracija. Čekijai ir Slovakijai, perkelti į darbo dienas, su prenumerata jūsų telefono kalendoriui.",
+          "lead": "Pasirinkite šalį, verslo formą ir PVM statusą. Matysite visus metų terminus pagal mėnesius ir galėsite juos įsidėti į savo kalendorių.",
+          "keywords": "čekijos mokesčių kalendorius 2026 2027 slovakijos mokesčių terminai pvm deklaracijos terminas kontrolinė ataskaita socialinis sveikatos draudimas savarankiškai dirbantys pajamų mokesčio deklaracijos terminas ics",
+          "how": [
+            "Terminai atitinka Čekijos ar Slovakijos teisę. Kai terminas patenka į savaitgalį ar šventę, perkeliame jį į kitą darbo dieną (Čekijos mokesčių kodekso 33 str., Slovakijos mokesčių administravimo įstatymo 27 str.).",
+            "Prie kiekvieno termino nurodyta, už kurį laikotarpį teikiama ar mokama.",
+            "ES pardavimų sąrašas ir identifikuoto asmens deklaracija teikiami tik už mėnesį, kai kas nors įvyko, todėl jie pažymėti „tik jei“.",
+            "Kalendoriaus prenumeratai registracijos nereikia. Adrese yra tik jūsų pasirinkimai, apie jus nieko nesaugome, o į naujus metus jis pereina pats."
+          ],
+          "howTitle": "Kaip tai veikia",
+          "ctaTitle": "Leiskite Billanta sekti jūsų terminus",
+          "ctaText": "Billanta valdymo skydelyje rodo artimiausius terminus pagal jūsų PVM statusą ir teisinę formą ir sinchronizuoja juos su telefono kalendoriumi. Iš jūsų sąskaitų ir išlaidų ji paruošia Čekijos PVM deklaracijos ir kontrolinės ataskaitos XML.",
+          "disclaimer": "Terminai apskaičiuoti pagal įstatymus ir nuo savaitgalių bei švenčių perkelti į kitą darbo dieną. Oficialiame finansų administracijos kalendoriuje yra ir kitų ataskaitų (OSS, CESOP, akcizai). Tai kalendorius; nesekame, ką jau pateikėte.",
+          "explainedTitle": "Ką reiškia kiekvienas terminas (šalis: {country})",
+          "fields": {
+            "country": "Šalis",
+            "year": "Metai",
+            "entity": "Verslo forma",
+            "vat": "PVM",
+            "extras": "Kiti terminai"
+          },
+          "countries": {
+            "CZ": "Čekija",
+            "SK": "Slovakija"
+          },
+          "entities": {
+            "CZ": {
+              "osvc": "Individuali veikla",
+              "flat": "Individuali veikla, fiksuoto mokesčio režimas",
+              "company": "Įmonė (s.r.o., a.s.)"
+            },
+            "SK": {
+              "osvc": "Individuali veikla (SZČO)",
+              "flat": "Fiksuoto mokesčio režimas",
+              "company": "Įmonė (s.r.o., a.s.)"
+            }
+          },
+          "vat": {
+            "none": "Ne PVM mokėtojas",
+            "monthly": "Mėnesinis mokėtojas",
+            "quarterly": "Ketvirtinis mokėtojas",
+            "identified": "Identifikuotas asmuo"
+          },
+          "extras": {
+            "payroll": "Turiu darbuotojų",
+            "road_tax": "Kelių mokestis",
+            "property_tax": "Nekilnojamojo turto mokestis"
+          },
+          "flatNotPossible": "Fiksuoto mokesčio režimo negalima derinti su PVM registracija, todėl čia – įprastos individualios veiklos terminai.",
+          "khMonthly": "Įmonė kontrolinę ataskaitą teikia kas mėnesį iki 25 d., net jei PVM deklaruoja kas ketvirtį (PVM įstatymo 101e str.).",
+          "heading": "Mokesčių kalendorius {year} – {country}",
+          "count": "{n, plural, =0 {Šiam pasirinkimui terminų nėra.} one {# terminas} few {# terminai} many {# termino} other {# terminų}}",
+          "noDeadlines": "Terminų nėra",
+          "nextBadge": "Artimiausias terminas",
+          "movedShort": "perkelta nuo {date}",
+          "moved": "Įstatyme nustatytas terminas yra {date}, tai savaitgalis ar šventė, todėl jis perkeliamas į kitą darbo dieną.",
+          "onlyIf": {
+            "ec_sales_list": "Tik jei praėjusį mėnesį išrašėte sąskaitas už prekes ar paslaugas verslui kitoje ES šalyje.",
+            "vat_identified": "Tik jei praėjusį mėnesį pirkote paslaugą iš užsienio (pvz., reklamą)."
+          },
+          "period": {
+            "month": "už {month}",
+            "quarter": "už {year} m. {quarter} ketv.",
+            "year": "už {year} m.",
+            "yearAhead": "{year} m."
+          },
+          "kinds": {
+            "CZ": {
+              "vat_monthly": "PVM deklaracija ir kontrolinė ataskaita",
+              "vat_quarterly": "PVM deklaracija ir kontrolinė ataskaita (ketvirtinė)",
+              "control_statement": "Kontrolinė ataskaita (mėnesinė)",
+              "vat_other": "PVM: OSS, CESOP ir kitos ataskaitos",
+              "vat_identified": "PVM deklaracija (identifikuotas asmuo)",
+              "ec_sales_list": "ES pardavimų sąrašas",
+              "health": "Sveikatos draudimo avansas",
+              "social": "Socialinio draudimo avansas",
+              "income_tax": "Pajamų mokesčio deklaracija ir mokėjimas",
+              "flat_tax": "Fiksuotas mokestis",
+              "overviews": "Metinės socialinio ir sveikatos draudimo ataskaitos",
+              "payroll": "Darbuotojų pajamų mokestis",
+              "road_tax": "Kelių mokestis",
+              "property_tax": "Nekilnojamojo turto mokestis"
+            },
+            "SK": {
+              "vat_monthly": "PVM deklaracija ir kontrolinė ataskaita",
+              "vat_quarterly": "PVM deklaracija ir kontrolinė ataskaita (ketvirtinė)",
+              "control_statement": "Kontrolinė ataskaita (mėnesinė)",
+              "vat_other": "PVM: OSS ir kitos ataskaitos",
+              "vat_identified": "PVM deklaracija (registruotas asmuo)",
+              "ec_sales_list": "ES pardavimų sąrašas",
+              "health": "Sveikatos draudimo avansas",
+              "social": "Savarankiškai dirbančiųjų socialinis draudimas",
+              "income_tax": "Pajamų mokesčio deklaracija ir mokėjimas",
+              "flat_tax": "Fiksuotas mokestis (tik Čekijoje)",
+              "overviews": "Metinės ataskaitos (tik Čekijoje)",
+              "payroll": "Darbuotojų pajamų mokestis",
+              "road_tax": "Transporto priemonių mokestis",
+              "property_tax": "Nekilnojamojo turto mokestis"
+            }
+          },
+          "kindHints": {
+            "CZ": {
+              "vat_monthly": "Mėnesinis PVM mokėtojas PVM deklaraciją ir kontrolinę ataskaitą (kontrolní hlášení) pateikia iki 25-osios dienos po mėnesio pabaigos ir iki tos pačios dienos sumoka mokestį (Čekijos PVM įstatymo 101 ir 101e str.).",
+              "vat_quarterly": "Mokėtojas, kurio praėjusių metų apyvarta iki 15 mln. CZK ir kuris nėra nepatikimas mokėtojas, gali deklaruoti kas ketvirtį (PVM įstatymo 99a str.). Deklaracija ir mokėjimas – iki 25-osios dienos po ketvirčio pabaigos. Kontrolinę ataskaitą kas ketvirtį teikia tik fiziniai asmenys; įmonės ją teikia kas mėnesį.",
+              "control_statement": "Ketvirtinę PVM deklaraciją teikianti įmonė kontrolinę ataskaitą taip pat teikia už ketvirčio mėnesius, iki kito mėnesio 25 d. (PVM įstatymo 101e str.).",
+              "vat_other": "Ataskaitos pagal specialiąsias schemas (OSS, CESOP) teikiamos pagal oficialų Čekijos finansų administracijos kalendorių.",
+              "vat_identified": "Identifikuotas asmuo deklaraciją teikia tik už mėnesį, kai turėjo pats apskaičiuoti PVM, dažniausiai pirkęs paslaugą iš užsienio (reklamą, programinę įrangą), per 25 dienas po jo pabaigos (PVM įstatymo 101 str.).",
+              "ec_sales_list": "ES pardavimų sąrašą teikia kiekvienas, kuris tą mėnesį tiekė prekes ar paslaugas verslui kitoje ES šalyje, per 25 dienas po mėnesio pabaigos (PVM įstatymo 102 str.).",
+              "health": "Savarankiškai dirbančio asmens mėnesio sveikatos draudimo avansas mokamas iki kito mėnesio 8 d. (Įstatymo Nr. 592/1992 Sb. 7 str.).",
+              "social": "Savarankiškai dirbančio asmens mėnesio socialinio draudimo avansas mokamas iki kito mėnesio 20 d. (Įstatymo Nr. 589/1992 Sb. 14a str.).",
+              "income_tax": "Elektroninė pajamų mokesčio deklaracija pateikiama ir mokestis sumokamas iki gegužės 1 d.; kadangi tai šventė, praktiškai iki kitos darbo dienos. Popierinė – iki balandžio 1 d., su mokesčių konsultantu – iki liepos 1 d. (Mokesčių kodekso 136 str.). Taikoma individualiai veiklai ir įmonėms.",
+              "flat_tax": "Fiksuoto mokesčio režime (paušální režim) vienas mėnesio mokėjimas pakeičia įmokų avansus ir deklaraciją; jis mokamas iki atitinkamo mėnesio 20 d. (Pajamų mokesčio įstatymo 2a ir 38lc str.).",
+              "overviews": "Savarankiškai dirbantys asmenys metines ataskaitas (přehledy) Čekijos socialinio draudimo administracijai ir sveikatos draudikui pateikia per mėnesį po deklaracijos termino, t. y. su elektronine deklaracija – birželio pradžioje.",
+              "payroll": "Darbdavys išskaičiuotą praėjusio mėnesio pajamų mokestį sumoka iki 20 d. (Pajamų mokesčio įstatymo 38h str.). Tą pačią dieną mokamos ir darbuotojų draudimo įmokos.",
+              "road_tax": "Praėjusių metų kelių mokesčio deklaracija pateikiama ir mokestis sumokamas iki sausio 31 d. (Įstatymas Nr. 16/1993 Sb.).",
+              "property_tax": "Nekilnojamojo turto mokestis mokamas iki gegužės 31 d.; jei jis didesnis nei 5 000 CZK, galima mokėti dviem dalimis (iki gegužės 31 d. ir lapkričio 30 d.). Deklaracija teikiama iki sausio 31 d. tik kai kas nors pasikeitė (Įstatymas Nr. 338/1992 Sb.)."
+            },
+            "SK": {
+              "vat_monthly": "Mėnesinis PVM mokėtojas PVM deklaraciją ir kontrolinę ataskaitą (kontrolný výkaz) pateikia per 25 dienas po mėnesio pabaigos ir iki tos pačios dienos sumoka mokestį (Įstatymo Nr. 222/2004 Z. z. 78 ir 78a str.).",
+              "vat_quarterly": "Mažesnę apyvartą turintis mokėtojas gali turėti ketvirtinį mokestinį laikotarpį (PVM įstatymo 77 str.). Deklaracija ir kontrolinė ataskaita – per 25 dienas po ketvirčio pabaigos.",
+              "control_statement": "Slovakijos mokėtojas kontrolinę ataskaitą teikia už savo mokestinį laikotarpį, todėl papildomų mėnesinių eilučių nėra (PVM įstatymo 78a str.).",
+              "vat_other": "Ataskaitos pagal specialiąsias schemas (OSS) teikiamos pagal Slovakijos finansų administracijos kalendorių.",
+              "vat_identified": "Pagal 7 ar 7a str. registruotas asmuo deklaraciją teikia tik už mėnesį, kai turėjo mokėti PVM, pvz., pirkęs paslaugą iš užsienio, per 25 dienas po jo pabaigos.",
+              "ec_sales_list": "ES pardavimų sąrašą (súhrnný výkaz) teikia kiekvienas, kuris tą mėnesį tiekė prekes ar paslaugas verslui kitoje ES šalyje, per 25 dienas po mėnesio pabaigos (PVM įstatymo 80 str.).",
+              "health": "Savarankiškai dirbančio asmens sveikatos draudimo avansas mokamas iki kito mėnesio 8 d. (Įstatymo Nr. 580/2004 Z. z. 24 str.).",
+              "social": "Privalomai apdraustas savarankiškai dirbantis asmuo socialinio draudimo įmoką sumoka iki mėnesio, einančio po apmokamo mėnesio, 8 d. (Įstatymo Nr. 461/2003 Z. z. 139 str.).",
+              "income_tax": "Fizinių asmenų ir įmonių pajamų mokesčio deklaracija pateikiama ir mokestis sumokamas iki kovo 31 d. Pranešimu terminą galima pratęsti 3 mėnesiams, o turint užsienio pajamų – 6 mėnesiams (Įstatymo Nr. 595/2003 Z. z. 49 str.).",
+              "flat_tax": "Fiksuoto mokesčio režimas yra Čekijos; Slovakijoje nieko panašaus nėra.",
+              "overviews": "Metinės ataskaitos yra Čekijos; Slovakijoje socialinio draudimo agentūra ir sveikatos draudikai remiasi mokesčių deklaracija.",
+              "payroll": "Darbdavys išskaičiuotą mokestį sumoka per 5 dienas po darbo užmokesčio išmokėjimo, todėl fiksuotos mėnesio dienos nėra.",
+              "road_tax": "Praėjusių metų transporto priemonių mokesčio deklaracija pateikiama ir mokestis sumokamas iki sausio 31 d. (Įstatymas Nr. 361/2014 Z. z.).",
+              "property_tax": "Slovakijoje nekilnojamojo turto mokestis mokamas pagal savivaldybės sprendimą, todėl vienos fiksuotos datos nėra."
+            }
+          },
+          "subscribe": {
+            "title": "Pridėti į kalendorių",
+            "text": "Prenumeruokite terminus savo kalendoriuje (iPhone, Android, Outlook, Google). Be registracijos, su jūsų pasirinkimais; į naujus metus pereina pats.",
+            "webcal": "Prenumeruoti kalendoriuje",
+            "google": "Google Calendar",
+            "download": "Atsisiųsti .ics",
+            "urlLabel": "Kalendoriaus adresas pridėti rankiniu būdu"
+          },
+          "ics": {
+            "name": "Mokesčių kalendorius – {country}",
+            "footer": "Orientaciniai terminai pagal įstatymus, perkelti į darbo dienas. Nesekame, ką jau pateikėte.",
+            "category": "Mokesčiai"
+          }
+        },
+        "vatReliability": {
+          "name": "Nepatikimo PVM mokėtojo patikra",
+          "title": "Nepatikimo PVM mokėtojo patikra: Čekijos PVM kodas ir paskelbta banko sąskaita",
+          "description": "Nemokamai patikrinkite, ar Čekijos tiekėjas yra nepatikimas PVM mokėtojas ir ar jo banko sąskaita paskelbta PVM mokėtojų registre. Pagal PVM kodą ar įmonės kodą, tiesiai iš Čekijos finansų administracijos registro.",
+          "lead": "Įveskite tiekėjo Čekijos PVM kodą (DIČ) arba įmonės kodą (IČO) ir, jei norite, sąskaitą, į kurią prašoma mokėti. Patikrinsime ją Čekijos PVM mokėtojų registre.",
+          "keywords": "nepatikimas pvm mokėtojas čekija patikra dič pvm mokėtojų registras paskelbta banko sąskaita pvm atsakomybė tiekėjo patikra",
+          "how": [
+            "Tiesiogiai kreipiamės į Čekijos finansų administracijos PVM mokėtojų registrą. Rezultatas galioja patikros momentu.",
+            "Jei esate Čekijos PVM mokėtojas, o tiekėjas apmokestinamojo sandorio ar mokėjimo dieną nurodytas kaip nepatikimas, jūs atsakote už jo nesumokėtą PVM (Čekijos PVM įstatymo 109 str.). To išvengsite sumokėję PVM tiesiai į jo mokesčių inspekciją (PVM įstatymo 109a str.).",
+            "Taip pat atsakote, kai už sandorį mokate į sąskaitą, kurios mokėtojas nepaskelbė, nesvarbu, kokia suma (PVM įstatymo 109 str. 2 d. c p.).",
+            "Jūsų įvestą sąskaitą palyginame su paskelbtosiomis, nesvarbu, ar ją įvedate kaip numerį su banko kodu, ar kaip IBAN. Paskelbtų sąskaitų sąrašo nerodome, tik kiek jų yra."
+          ],
+          "howTitle": "Kaip tai veikia",
+          "ctaTitle": "Billanta PVM mokėtojus patikrina už jus",
+          "ctaText": "Kai Billanta įkeliate pirkėją ar tiekėją pagal įmonės ar PVM kodą, ji patikrina jo statusą PVM mokėtojų registre ir įspėja apie nepatikimą mokėtoją. Rankinių patikrų nereikia.",
+          "fields": {
+            "id": "PVM kodas arba įmonės kodas",
+            "idHint": "Čekijos PVM kodas (CZ12345678) arba įmonės kodas (IČO).",
+            "account": "Banko sąskaita (neprivaloma)",
+            "accountHint": "Sąskaita, į kurią prašoma mokėti, formatu 123456789/0800 arba IBAN.",
+            "check": "Tikrinti",
+            "checking": "Tikrinamas registras…"
+          },
+          "result": {
+            "state": {
+              "payer": "Patikimas PVM mokėtojas",
+              "unreliable": "Nepatikimas PVM mokėtojas",
+              "not_registered": "Ne PVM mokėtojas",
+              "valid": "Galiojantis PVM kodas",
+              "invalid": "Negaliojantis PVM kodas",
+              "unknown": "Nepavyko patikrinti"
+            },
+            "stateNote": {
+              "payer": "Finansų administracija šios įmonės nenurodo kaip nepatikimos mokėtojos.",
+              "unreliable": "Jei esate Čekijos PVM mokėtojas, atsakote už jos jums tiektų prekių ar paslaugų PVM, kurio ji nesumoka (PVM įstatymo 109 str.). Pakanka, kad ji būtų nurodyta apmokestinamojo sandorio ar mokėjimo dieną. Vietoj to PVM galite sumokėti tiesiai į jos mokesčių inspekciją (PVM įstatymo 109a str.).",
+              "not_registered": "Šio PVM kodo PVM mokėtojų registre nėra. Įmonė neturėtų jums skaičiuoti PVM.",
+              "valid": "PVM kodas galioja.",
+              "invalid": "PVM kodo registre nėra arba jis nebeaktyvus.",
+              "unknown": "Registras šiuo metu neatsakė."
+            },
+            "name": "Pavadinimas",
+            "vatId": "PVM kodas",
+            "published": "Paskelbtos sąskaitos",
+            "publishedCount": "{n, plural, =0 {nėra} one {# sąskaita} few {# sąskaitos} many {# sąskaitos} other {# sąskaitų}}",
+            "accountYes": "Sąskaita {account} yra tarp paskelbtųjų.",
+            "accountNo": "Sąskaitos {account} tarp paskelbtųjų nėra.",
+            "accountNoNote": "Jei už sandorį mokate į sąskaitą, kurios mokėtojas nepaskelbė, atsakote už to mokėjimo PVM, nesvarbu, kokia suma (PVM įstatymo 109 str. 2 d. c p.).",
+            "accountInvalid": "„{account}“ neatrodo kaip sąskaitos numeris ar IBAN.",
+            "source": "Šaltinis: PVM mokėtojų registras, Čekijos finansų administracija. Rezultatas galioja patikros momentu.",
+            "empty": "Įveskite PVM kodą arba įmonės kodą, ir rezultatas atsiras čia."
+          },
+          "errors": {
+            "invalid": "Įveskite Čekijos PVM kodą (CZ ir 8–10 skaitmenų) arba įmonės kodą.",
+            "busy": "Per daug patikrų per trumpą laiką. Pabandykite po akimirkos.",
+            "unavailable": "PVM mokėtojų registras šiuo metu neatsako. Pabandykite po akimirkos arba patikrinkite įmonę finansų administracijos svetainėje."
+          }
+        },
+        "invoiceRequirements": {
+          "name": "Sąskaitos rekvizitai",
+          "title": "Sąskaitos rekvizitai Čekijoje ir Slovakijoje 2026",
+          "description": "Sužinokite, ką turi turėti jūsų sąskaita: PVM mokėtojas ar ne, kreditinė sąskaita, išankstinė sąskaita, atvirkštinis apmokestinimas, ES pirkėjas. Čekijai ir Slovakijai, su nuorodomis į įstatymus.",
+          "lead": "Nurodykite, kas esate ir ką išrašote. Išvardysime privalomus rekvizitus būtent jūsų atvejui, o jūs galėsite pažymėti, ką jūsų sąskaita jau turi.",
+          "keywords": "sąskaitos rekvizitai čekijos sąskaitos privalomi rekvizitai slovakijos sąskaita pvm mokėtojas mokesčių dokumentas kreditinė sąskaita išankstinė atvirkštinis apmokestinimas",
+          "scenarioTitle": "Kas esate ir ką išrašote",
+          "progressTitle": "Jūsų sąskaita",
+          "progress": "Privalomų: {done} iš {total}",
+          "allDone": "Turite visus privalomus rekvizitus.",
+          "missingTitle": "{n, plural, one {Trūksta # privalomo rekvizito:} few {Trūksta # privalomų rekvizitų:} many {Trūksta # privalomo rekvizito:} other {Trūksta # privalomų rekvizitų:}}",
+          "tickHint": "Pažymėkite, ką jūsų sąskaita turi. Žymės išlieka pakeitus situaciją.",
+          "reset": "Išvalyti žymes",
+          "howTitle": "Kaip tai veikia",
+          "how": [
+            "PVM mokėtojas išrašo mokesčių dokumentą su Čekijos PVM įstatymo 29 str. (Slovakijoje – 74 str.) rekvizitais. Ne mokėtojas ir išankstinė sąskaita vadovaujasi tik verslo teise (Civilinio kodekso 435 str., Slovakijos Komercinio kodekso 3a str.) ir gera praktika.",
+            "Sąlyginiai rekvizitai privalomi tik nurodytu atveju; rekomenduojami įstatymo nereikalaujami, bet sąskaitos be jų apmokamos lėčiau.",
+            "Kiekvienas rekvizitas turi nuorodą į įstatymo straipsnį, iš kurio kyla. Paruoštą ISDOC sąskaitą galite patikrinti mūsų ISDOC peržiūros priemone."
+          ],
+          "ctaTitle": "Išrašykite sąskaitą, kurioje nieko netrūksta",
+          "ctaText": "Billanta sąskaitos formoje privalomi laukai jau yra, todėl niekas nepraleidžiama. PDF atsisiųskite nemokamai, be paskyros."
+        },
+        "isdocViewer": {
+          "name": "ISDOC peržiūra",
+          "title": "ISDOC sąskaitų peržiūra ir patikra internetu",
+          "description": "Atidarykite ISDOC ar ISDOCX sąskaitą ir patikrinkite ją: įmonės kodą, PVM kodą, banko sąskaitą, PVM sumas ir privalomus rekvizitus. Failas niekada nepalieka jūsų naršyklės.",
+          "lead": "Įkelkite .isdoc ar .isdocx failą. Parodysime jį kaip įskaitomą sąskaitą ir iš karto patikrinsime, ar nieko netrūksta ir ar skaičiai sutampa.",
+          "keywords": "ISDOC peržiūra atidaryti ISDOC failą isdocx peržiūrėti sąskaitą patikrinti sąskaitą čekijos e. sąskaita PVM kodas",
+          "dropTitle": "Numeskite ISDOC sąskaitą čia",
+          "dropHint": ".isdoc, .isdocx ar .xml failas. Skaitome jį tik jūsų naršyklėje ir niekur nesiunčiame.",
+          "choose": "Pasirinkti failą",
+          "reading": "Skaitoma…",
+          "sample": "Išbandyti pavyzdinę sąskaitą",
+          "sampleName": "pavyzdys.isdoc",
+          "privacy": "Failas niekur neįkeliamas.",
+          "errors": {
+            "not_xml": "Failo nepavyksta perskaityti kaip XML. Ar tai tikrai ISDOC?",
+            "not_isdoc": "Failas yra XML, bet ne ISDOC sąskaita.",
+            "too_big": "Failas didesnis nei 25 MB, o sąskaita tokia niekada nebūna.",
+            "read": "Failo nepavyko perskaityti. Pabandykite jį atsisiųsti iš naujo."
+          },
+          "another": "Atidaryti kitą failą",
+          "verdictOk": "Sąskaita atrodo gerai.",
+          "verdictIssues": "{missing, plural, =0 {Netrūksta nė vieno privalomo rekvizito} one {Trūksta # privalomo rekvizito} few {Trūksta # privalomų rekvizitų} many {Trūksta # privalomo rekvizito} other {Trūksta # privalomų rekvizitų}}{problems, plural, =0 {.} one {, ir radome # problemą.} few {, ir radome # problemas.} many {, ir radome # problemos.} other {, ir radome # problemų.}}",
+          "verdictHint": "Žemiau matysite, ko tiksliai trūksta. Kai kurie rekvizitai (įrašas registre, nuoroda į atleidimą) gali būti pastaboje, kurios neatpažįstame.",
+          "findings": {
+            "supplierIcoInvalid": "Tiekėjo įmonės kodo {value} kontrolinis skaitmuo neteisingas.",
+            "customerIcoInvalid": "Pirkėjo įmonės kodo {value} kontrolinis skaitmuo neteisingas.",
+            "supplierDicInvalid": "Tiekėjo PVM kodo {value} formatas ar kontrolinis skaitmuo neteisingas.",
+            "customerDicInvalid": "Pirkėjo PVM kodo {value} formatas ar kontrolinis skaitmuo neteisingas.",
+            "bankAccountInvalid": "Sąskaitos numeris {value} neatitinka Čekijos nacionalinio banko patikros.",
+            "ibanInvalid": "IBAN {value} kontrolinė suma neteisinga.",
+            "noLines": "Sąskaitoje nėra eilučių.",
+            "lineAmountMismatch": "Eilutė {value}: kiekis × kaina = {expected}, sąskaitoje – {actual}.",
+            "linesTotalMismatch": "Eilučių suma – {expected}, bet suma be PVM – {actual}.",
+            "subtotalVatMismatch": "PVM pagal {value} % tarifą turėtų būti {expected}, sąskaitoje – {actual}.",
+            "vatTotalMismatch": "PVM pagal tarifus sudaro {expected}, bet bendras PVM – {actual}.",
+            "inclusiveMismatch": "Bazė ir PVM kartu sudaro {expected}, bet suma su PVM – {actual}.",
+            "payableMismatch": "Mokėtina suma turėtų būti {expected}, sąskaitoje – {actual}.",
+            "invalidDate": "Data „{value}“ neteisinga.",
+            "dueBeforeIssue": "Mokėjimo terminas {value} yra ankstesnis už išrašymo datą.",
+            "vatOnNonPayer": "Ne PVM mokėtojas negali skaičiuoti PVM, bet sąskaitoje PVM yra.",
+            "simplifiedOverLimit": "Supaprastintas dokumentas leidžiamas tik iki {expected}; šis – {actual}."
+          },
+          "scenarioTitle": "Tiekėjo situacija",
+          "scenarioHint": "Nustatėme ją pagal failą. Jei neteisinga, pakeiskite, ir patikra atsinaujins.",
+          "status": {
+            "ok": "Gerai",
+            "missing": "Trūksta",
+            "invalid": "Neteisinga reikšmė",
+            "unknown": "Negalima patikrinti"
+          },
+          "kinds": {
+            "invoice": "Sąskaita faktūra",
+            "credit_note": "Kreditinė sąskaita",
+            "debit_note": "Debetinė sąskaita",
+            "proforma": "Išankstinė sąskaita",
+            "advance_tax": "Mokesčių dokumentas gautam mokėjimui",
+            "advance_credit": "Gauto mokėjimo koregavimas",
+            "simplified": "Supaprastintas mokesčių dokumentas",
+            "unknown": "Dokumentas"
+          },
+          "supplier": "Tiekėjas",
+          "customer": "Pirkėjas",
+          "noCustomer": "Pirkėjas nenurodytas.",
+          "ico": "Kodas",
+          "dic": "PVM kodas",
+          "issueDate": "Išrašyta",
+          "taxPointDate": "Tiekimo data",
+          "dueDate": "Apmokėti iki",
+          "currency": "Valiuta",
+          "corrects": "Koreguoja",
+          "order": "Užsakymas",
+          "lines": "Eilutės",
+          "noLines": "Eilučių nėra.",
+          "lineNoText": "Eilutė be aprašymo",
+          "vatRate": "PVM {rate} %",
+          "reverseCharge": "atvirkštinis apmokestinimas",
+          "vatRecap": "PVM suvestinė",
+          "recapRow": "bazė {base}, PVM {vat}",
+          "taxExclusive": "Suma be PVM",
+          "vatTotal": "PVM iš viso",
+          "rounding": "Apvalinimas",
+          "alreadyClaimed": "Atskaityti avansai",
+          "paidDeposits": "Sumokėta iš anksto",
+          "payable": "Mokėti",
+          "payment": "Mokėjimas",
+          "noPayment": "Faile nėra mokėjimo duomenų.",
+          "account": "Sąskaitos numeris",
+          "variableSymbol": "Kintamasis simbolis",
+          "constantSymbol": "Pastovusis simbolis",
+          "specificSymbol": "Specifinis simbolis",
+          "method": "Mokėjimo būdas",
+          "methods": {
+            "10": "Grynaisiais",
+            "20": "Čekiu",
+            "31": "Kredito pervedimas",
+            "42": "Banko pavedimas",
+            "48": "Kortele",
+            "49": "Tiesioginis debetas",
+            "50": "Išperkamasis mokestis",
+            "97": "Įskaitymas"
+          },
+          "howTitle": "Kaip tai veikia",
+          "how": [
+            "ISDOC – Čekijos e. sąskaitų formatas. .isdocx failas yra zip archyvas su sąskaita, PDF ir priedais – jį išpakuojame už jus.",
+            "Failą skaitome tik jūsų naršyklėje. Niekas neįkeliama į serverį ir niekas nelieka uždarius puslapį.",
+            "Tikriname įmonės kodo, PVM kodo, banko sąskaitos ir IBAN kontrolines sumas, eilučių ir PVM sumas bei privalomus rekvizitus pagal tai, kas sąskaitą išrašė. PVM registracijos ar įmonės viešuose registruose netikriname."
+          ]
+        }
+      }
+    },
+    "guides": {
+      "indexTitle": "PVM ir e. sąskaitų gidai",
+      "indexDescription": "Paprasti gidai Čekijos PVM mokėtojams ir identifikuotiems asmenims (PVM deklaracija, kontrolinė ataskaita, ES pardavimų sąrašas, atvirkštinis apmokestinimas) ir apie privalomas Slovakijos e. sąskaitas nuo 2027 m.",
+      "indexLead": "Ką teikti ir kas keičiasi, žingsnis po žingsnio. Dauguma gidų apie Čekijos PVM, vienas – apie Slovakijos e. sąskaitas.",
+      "items": {
+        "vatFiling": {
+          "name": "PVM deklaracija, kontrolinė ataskaita ir ES pardavimų sąrašas",
+          "title": "Kaip pateikti Čekijos PVM deklaraciją, kontrolinę ataskaitą ir ES pardavimų sąrašą",
+          "description": "Kas teikia Čekijos PVM deklaraciją, kontrolinę ataskaitą (kontrolní hlášení) ir ES pardavimų sąrašą (souhrnné hlášení), terminai ir kaip juos pateikti internetu per EPO.",
+          "lead": "Čekijos PVM mokėtojas mokesčių inspekcijai reguliariai teikia iki trijų ataskaitų. Štai kas jas teikia, iki kada ir kaip.",
+          "keywords": "pvm deklaracija kontrolinė ataskaita es pardavimų sąrašas dphdp3 dphkh1 dphshv epo terminas 25 d. čekija",
+          "deadlinesTitle": "Artimiausi terminai",
+          "monthly": "Mėnesiniai mokėtojai: už {period}",
+          "quarterly": "Ketvirtiniai mokėtojai: už {year} m. {quarter} ketv.",
+          "inDays": "{days, plural, =0 {šiandien} one {po # dienos} few {po # dienų} many {po # dienos} other {po # dienų}}",
+          "deadlinesNote": "Jei 25 d. patenka į savaitgalį ar šventę, terminas perkeliamas į kitą darbo dieną.",
+          "sections": [
+            {
+              "title": "PVM deklaracija (DPHDP3)",
+              "body": "Ją už kiekvieną mokestinį laikotarpį teikia kiekvienas PVM mokėtojas, net neturėdamas sąskaitų. Mokestinis laikotarpis – mėnuo arba ketvirtis, jei praėjusių metų apyvarta neviršijo 15 mln. CZK, nesate nepatikimas mokėtojas ar PVM grupės narys ir pasirenkate ketvirtinį deklaravimą. Deklaracija pateikiama ir mokestis sumokamas iki 25-osios dienos po laikotarpio pabaigos."
+            },
+            {
+              "title": "Kontrolinė ataskaita (DPHKH1)",
+              "body": "Ją teikia mokėtojai, kurie per laikotarpį atliko ar gavo vidaus sandorių. Juridiniai asmenys (pvz., s.r.o.) ją visada teikia kas mėnesį iki kito mėnesio 25 d.; fiziniai asmenys – tuo pačiu terminu kaip deklaraciją, todėl ketvirtiniai mokėtojai teikia kas ketvirtį. Dokumentai virš 10 000 CZK su PVM nurodomi po vieną (A.4 ir B.2 skyriai), mažesni – sumomis. Ją galima pateikti tik elektroniniu būdu, o už pavėlavimą taikomos fiksuotos baudos nuo 1 000 CZK."
+            },
+            {
+              "title": "ES pardavimų sąrašas (DPHSHV)",
+              "body": "Teikiamas už kiekvieną mėnesį, kai atvirkštinio apmokestinimo būdu tiekėte prekes ar paslaugas verslui kitoje ES šalyje. Terminas – 25 dienos po mėnesio pabaigos. Jei tiekiate tik paslaugas, galite teikti kas ketvirtį. Jį teikia ir identifikuoti asmenys, suteikę paslaugą į ES."
+            },
+            {
+              "title": "Pateikimas internetu",
+              "body": "Deklaracija ir ataskaitos teikiamos elektroniniu būdu kaip XML. Dauguma failą įkelia į portalą Moje daně (programa EPO), patikrina ir išsiunčia per duomenų dėžutę arba su kvalifikuotu elektroniniu parašu. Mokestį sumokėkite į savo mokesčių inspekcijos sąskaitą, kaip kintamąjį simbolį nurodę mokesčių mokėtojo kodą be CZ prefikso."
+            }
+          ],
+          "stepsTitle": "Žingsnis po žingsnio",
+          "steps": [
+            "Įsitikinkite, kad turite visas laikotarpio išrašytas ir gautas sąskaitas ir kad apmokestinimo datos teisingos.",
+            "Sukurkite XML failus. Billanta juos rasite skiltyje Nustatymai → Eksportas → PVM.",
+            "Portale Moje daně atidarykite EPO, pasirinkite failo įkėlimą ir įkelkite XML.",
+            "Užpildykite mokesčių inspekciją ir kitus duomenis, kurių eksportas nepateikia, tada paleiskite patikrą.",
+            "Išsiųskite per duomenų dėžutę arba su elektroniniu parašu ir išsaugokite patvirtinimą.",
+            "Sumokėkite mokestį iki 25-osios dienos po laikotarpio pabaigos."
+          ],
+          "beforeTitle": "Prieš pateikdami",
+          "before": [
+            "Sąskaitas užsienio valiuta perskaičiuokite pagal ČNB kursą tos dienos, kai atsirado prievolė apskaičiuoti mokestį.",
+            "Gautoms sąskaitoms kontrolinėje ataskaitoje reikia tiekėjo PVM kodo ir sąskaitos numerio.",
+            "Koreguojantys mokesčių dokumentai (kreditinės sąskaitos) priskiriami laikotarpiui, kai juos išrašėte ar gavote.",
+            "Iš užsienio atvirkštinio apmokestinimo būdu pirktos paslaugos deklaruojamos kaip pardavimo PVM, o mokėtojas jas gali atskaityti kaip pirkimo PVM."
+          ],
+          "formsLine": "Aprašytos formos: DPHDP3 versija {dp3}, DPHKH1 versija {kh1}, DPHSHV versija {shv}."
+        },
+        "identified": {
+          "name": "Identifikuotas asmuo Čekijos PVM tikslais",
+          "title": "Identifikuotas asmuo Čekijos PVM tikslais: kada juo tampate ir ką teikti",
+          "description": "Čekijos verslas, kuris nėra PVM mokėtojas, tampa identifikuotu asmeniu, kai perka reklamą ar paslaugas iš užsienio arba parduoda paslaugas į ES. Ką tai reiškia ir ką teikti.",
+          "lead": "Net jei nesate PVM mokėtojas, galite tapti identifikuotu asmeniu (identifikovaná osoba). Dažnai užtenka sumokėti už Facebook ar Google reklamą. Tada nuo to pirkimo turite deklaruoti ir sumokėti Čekijos PVM.",
+          "keywords": "identifikuotas asmuo pvm atvirkštinis apmokestinimas facebook google reklama paslaugos iš užsienio registracija 15 dienų čekija",
+          "sections": [
+            {
+              "title": "Kas yra identifikuotas asmuo",
+              "body": "Verslas, kuris nėra PVM mokėtojas, bet dėl tarpvalstybinių sandorių turi registruotis PVM tikslais. Juo tampate daugiausia tada, kai:"
+            },
+            {
+              "title": "Reklamos ir paslaugų pirkimas iš užsienio",
+              "body": "Google Ads, Facebook ir Instagram reklama, programinės įrangos prenumeratos ar kitos paslaugos iš užsienio tiekėjo: paslaugų teikimo vieta yra Čekija, nes esate verslas. Tiekėjas išrašo sąskaitą be PVM, o mokestį (paprastai 21 %) deklaruojate ir sumokate patys. Tai vadinama atvirkštiniu apmokestinimu. Identifikuotas asmuo šio PVM atgauti negali, todėl jums tai realios išlaidos."
+            },
+            {
+              "title": "Ką ir kada teikti",
+              "body": "PVM deklaraciją teikiate tik už mėnesius, kai atsirado prievolė apskaičiuoti mokestį, iki kito mėnesio 25 d., ir iki tos pačios datos sumokate mokestį. Jei suteikėte paslaugą verslui kitoje ES šalyje, už tą mėnesį teikiate ir ES pardavimų sąrašą. Identifikuoti asmenys kontrolinės ataskaitos neteikia. Viskas teikiama elektroniniu būdu."
+            },
+            {
+              "title": "Kada tampate PVM mokėtoju",
+              "body": "Identifikuotas asmuo vis dar nėra PVM mokėtojas. Juo tampate, kai kalendorinių metų apyvarta viršija 2 000 000 CZK, nuo kitų metų sausio 1 d. Jei per metus ji viršija 2 536 500 CZK, mokėtoju tampate jau kitą dieną."
+            }
+          ],
+          "who": [
+            "gaunate paslaugą iš užsienio tiekėjo (pvz., reklamą iš Google ar Meta),",
+            "teikiate paslaugą verslui kitoje ES šalyje,",
+            "per kalendorinius metus perkate prekių iš kitos ES šalies už daugiau nei 326 000 CZK."
+          ],
+          "registrationTitle": "Registracija",
+          "registration": "Registracijos prašymą savo mokesčių inspekcijai pateikite per 15 dienų nuo tapimo identifikuotu asmeniu. Gausite PVM kodą (DIČ), kurį pateikiate užsienio tiekėjams, kad jie išrašytų sąskaitas be PVM.",
+          "exampleTitle": "Pavyzdys",
+          "example": "Kovo mėnesį už Facebook reklamą sumokate 10 000 CZK. Meta išrašo sąskaitą be PVM. Iki balandžio 25 d. pateikiate kovo PVM deklaraciją su 2 100 CZK mokesčiu ir tokią pat sumą sumokate mokesčių inspekcijai. Mėnesiais be tokių pirkimų nieko neteikiate."
+        },
+        "skEinvoicing": {
+          "name": "E. sąskaitos Slovakijoje 2027",
+          "title": "E. sąskaitos Slovakijoje nuo 2027 m.: kam privaloma, nuo kada ir kaip pasiruošti",
+          "description": "Nuo 2027 m. sausio 1 d. Slovakijos PVM mokėtojai vidaus B2B sąskaitas turi siųsti kaip e. sąskaitas per Peppol, o kiekvienas Slovakijos verslas turi gebėti jas gauti. Datos, išimtys, baudos ir kontrolinis sąrašas.",
+          "lead": "Nuo 2027 m. sausio 1 d. el. paštu siunčiamos PDF sąskaitos Slovakijoje nebeužteks. PVM mokėtojai verslams siųs struktūrizuotas e. sąskaitas per sertifikuotą teikėją, o kiekvienas verslas turės gebėti jas gauti, nesvarbu, ar jis PVM mokėtojas. Santrauka pagal Slovakijos PVM įstatymą ir Slovakijos finansų administracijos gaires.",
+          "keywords": "slovakija e. sąskaitos 2027 privalomos e. sąskaitos slovakija peppol įstatymas 385/2025 85o str. sertifikuotas teikėjas 0245 dič slovakijos pvm e. sąskaita",
+          "whenTitle": "Kas keičiasi ir kada",
+          "timeline": [
+            {
+              "date": "2026",
+              "text": "Savanoriškas etapas. Jau dabar galite siųsti e. sąskaitas per sertifikuotą teikėją, jei jį turi ir pirkėjas. Dar niekas neprivaloma."
+            },
+            {
+              "date": "2027-01-01",
+              "text": "Privalomas vidaus etapas. Slovakijos PVM mokėtojai už nuo šios dienos atliktus sandorius e. sąskaitas turi išrašyti per 15 dienų, o kiekvienas verslas ir juridinis asmuo Slovakijoje turi gebėti jas gauti."
+            },
+            {
+              "date": "2030-07-01",
+              "text": "Antrasis etapas pagal ES ViDA direktyvą: e. sąskaitos ir ES vidaus tiekimui, terminas sutrumpėja iki 10 dienų, o Slovakijos kontrolinė ataskaita ir ES pardavimų sąrašas panaikinami."
+            }
+          ],
+          "whoTitle": "Kam tai taikoma",
+          "issueLabel": "Privalo išrašyti e. sąskaitą:",
+          "issuers": [
+            "Slovakijos PVM mokėtojas (registruotas pagal Slovakijos PVM įstatymo 4, 4b ar 4c str.),",
+            "už prekių ar paslaugų tiekimą, kurio vieta yra Slovakija,",
+            "kitam apmokestinamajam asmeniui (įmonei ar individualią veiklą vykdančiam asmeniui, PVM mokėtojui ar ne) arba juridiniam asmeniui, pvz., savivaldybei ar asociacijai.",
+            "Tai apima sąskaitas, kreditines ir debetines sąskaitas bei sąskaitas už gautus avansus."
+          ],
+          "receiveLabel": "Privalo gebėti gauti e. sąskaitas:",
+          "receivers": "kiekvienas verslas ir kiekvienas juridinis asmuo Slovakijoje, net jei jis nėra PVM mokėtojas. Praktiškai tai reiškia sutartį su sertifikuotu teikėju nuo 2027 m. sausio 1 d. Kai e. sąskaita privaloma, pirkėjo sutikimo nereikia.",
+          "outsideLabel": "Netaikoma:",
+          "outside": [
+            "pardavimams fiziniams asmenims (B2C),",
+            "pagal 28–43 ir 47 str. neapmokestinamam tiekimui (pvz., finansinėms ir draudimo paslaugoms),",
+            "pardavimams, įformintiems eKasa kvitu iki 400 € arba supaprastinta sąskaita iki 100 €,",
+            "tiekimui PVM grupės viduje ir įslaptintiems sandoriams,",
+            "tarpvalstybiniam tiekimui (iki 2030 m. birželio 30 d.),",
+            "išankstinei sąskaitai, kuri nėra mokesčių dokumentas."
+          ],
+          "czNote": "Čekijos įmonė, kuri nėra registruota PVM mokėtoja Slovakijoje, Slovakijos e. sąskaitų išrašyti neprivalo iki 2030 m. birželio 30 d. Jei esate registruoti PVM mokėtoju Slovakijoje, pasiteiraukite mokesčių konsultanto, ar prievolė jums taikoma.",
+          "howTitle": "Kaip tai veikia",
+          "howBody": "E. sąskaita nėra PDF ar skenuotas dokumentas. Tai XML failas Peppol BIS Billing 3.0 formatu (Europos standartas EN 16931). Jis nesiunčiamas el. paštu ir neįkeliamas į valstybės portalą, o pristatomas per Peppol tinklą:",
+          "howSteps": [
+            "Užsiregistruojate pas sertifikuotą pristatymo teikėją. 2026 m. spalio 16 d. Slovakijos finansų administracija tokių nurodė 80 ir paprasto plano kainą vertina 5–12 € per mėnesį.",
+            "Jūsų adresas tinkle yra 0245:DIČ – jūsų Slovakijos mokesčių mokėtojo kodas su prefiksu 0245.",
+            "Jūsų sąskaitų programa sukuria XML ir perduoda jį jūsų teikėjui, kuris pristato jį pirkėjo teikėjui.",
+            "Teikėjai sąskaitos duomenis mokesčių administratoriui praneša automatiškai: tiekėjo – išrašant, pirkėjo – per 5 dienas nuo gavimo.",
+            "E. sąskaitos saugomos 10 metų."
+          ],
+          "correctionsTitle": "Koregavimai ir avansai",
+          "corrections": "Sąskaitą koreguojate kreditine sąskaita (e. sąskaitos tipas 381), kuri nurodo pradinę sąskaitą, ir, jei reikia, nauja sąskaita. Tipas 384 (pataisyta sąskaita) Slovakijoje dar nenaudojamas. Sąskaita už gautą avansą yra mokesčių dokumentas ir siunčiama kaip e. sąskaita su kodu 388. Išankstinė sąskaita nėra mokesčių dokumentas.",
+          "penaltiesTitle": "Baudos",
+          "penalties": "Už nepraneštus, pavėluotai ar klaidingai praneštus duomenis mokesčių inspekcija gali skirti iki 10 000 € baudą, o už pakartotinį pažeidimą – iki 100 000 €. Už akivaizdžią greitai ištaisytą klaidą ar įrodytą teikėjo sutrikimą baudžiama nėra.",
+          "pendingTitle": "Pasiūlyta, bet dar ne įstatymas",
+          "pending": "Slovakijos parlamente svarstoma pataisa pridėtų laikotarpį be baudų nuo 2027 m. sausio 1 d. iki birželio 30 d. ir panaikintų pirkėjo prievolę pranešti apie gautas sąskaitas. Kol parlamentas jos nepriims, galioja aukščiau aprašytos taisyklės.",
+          "checklistTitle": "Pasirengimo kontrolinis sąrašas",
+          "checklist": [
+            "Išsiaiškinkite, ar esate Slovakijos PVM mokėtojas ir kam išrašote sąskaitas. Padės patikra žemiau.",
+            "Iš finansų administracijos sąrašo pasirinkite sertifikuotą teikėją ir palyginkite kainas.",
+            "Įsitikinkite, kad jūsų sąskaitų programa gali sukurti Peppol BIS 3.0 XML ir perduoti jį teikėjui.",
+            "Pirkėjams įrašykite IČO ir DIČ. Be DIČ e. sąskaitos pristatyti nepavyks.",
+            "Su buhalteriu susitarkite, kaip bus gaunamos ir apskaitomos gaunamos e. sąskaitos.",
+            "Atnaujinkite, kaip tvarkote koregavimus (kreditinė sąskaita 381) ir avansines sąskaitas (388).",
+            "Išbandykite siuntimą 2026 m., kol etapas dar savanoriškas.",
+            "Nustatykite XML failų archyvavimą 10 metų."
+          ],
+          "checkTitle": "Ar tai taikoma jums? Greita patikra",
+          "checkLead": "Atsakykite į kelis klausimus. Rezultatas galioja įprastai sąskaitai nuo 2027 m. sausio 1 d.",
+          "check": {
+            "country": "Kur įsikūrusi jūsų įmonė?",
+            "countrySk": "Slovakijoje",
+            "countryCz": "Čekijoje",
+            "payer": "Ar esate PVM mokėtojas Slovakijoje?",
+            "b2b": "Ar išrašote sąskaitas Slovakijos įmonėms, individualią veiklą vykdantiems asmenims ar viešosioms įstaigoms?",
+            "exempt": "Ar jūsų tiekimas neapmokestinamas PVM (pvz., finansinės paslaugos)?",
+            "yes": "Taip",
+            "no": "Ne",
+            "issueTitle": "Išrašymas",
+            "receiveTitle": "Gavimas",
+            "result": {
+              "mandatory": "Nuo 2027 m. sausio 1 d. šiems pirkėjams turite siųsti e. sąskaitas per Peppol per 15 dienų nuo tiekimo.",
+              "nonPayer": "Kaip ne PVM mokėtojas e. sąskaitų išrašyti neprivalote. Jei norite, galite.",
+              "exempt": "Prievolė neapima neapmokestinamo tiekimo. Jei atliekate ir apmokestinamą tiekimą, jam ji taikoma.",
+              "noB2b": "Fiziniams asmenims e. sąskaitų siųsti neprivalote. Jei išrašote sąskaitas ir verslams, jos patenka į prievolę.",
+              "cz": "Čekijos įmonė be Slovakijos PVM registracijos Slovakijos e. sąskaitų išrašyti neprivalo iki 2030 m. birželio 30 d."
+            },
+            "receiveSk": "Nuo 2027 m. sausio 1 d. turite gebėti gauti e. sąskaitas, net jei nesate PVM mokėtojas. Tam reikia sertifikuoto teikėjo.",
+            "receiveCz": "Prievolė gauti taikoma verslams ir juridiniams asmenims Slovakijoje, ne jums."
+          },
+          "billantaTitle": "Kaip padeda Billanta",
+          "billanta": [
+            {
+              "text": "Sąskaitų ir kreditinių sąskaitų eksportas kaip UBL / Peppol BIS Billing 3.0 XML su Slovakijos 0245:DIČ adresu ir nuoroda į pradinę sąskaitą kreditinėse sąskaitose.",
+              "soon": false
+            },
+            {
+              "text": "Patikra prieš išrašant įspėja apie trūkstamą DIČ, PVM kodą, adresą ar nuorodą į pradinę sąskaitą.",
+              "soon": false
+            },
+            {
+              "text": "Slovakijos įmonių paieška pagal IČO ir PAY by square QR mokėjimai sąskaitoje.",
+              "soon": false
+            },
+            {
+              "text": "E. sąskaitų siuntimas per sertifikuotą teikėją tiesiai iš Billanta.",
+              "soon": true
+            },
+            {
+              "text": "Gaunamų e. sąskaitų priėmimas kaip išlaidų juodraščių jūsų peržiūrai.",
+              "soon": true
+            },
+            {
+              "text": "Pristatymo ir pranešimo būsena prie kiekvienos sąskaitos.",
+              "soon": true
+            }
+          ],
+          "soon": "netrukus",
+          "faqTitle": "DUK",
+          "faq": [
+            {
+              "q": "Ar nuo 2027 m. dar galėsiu siųsti PDF sąskaitą el. paštu?",
+              "a": "Ne sąskaitai, kuriai taikoma prievolė. PDF ar skenuotas dokumentas nėra e. sąskaita. Mokesčių dokumentas yra Peppol BIS 3.0 XML, pristatytas per sertifikuotą teikėją. PDF galite siųsti papildomai, kaip įskaitomą kopiją."
+            },
+            {
+              "q": "Nesu PVM mokėtojas. Ar turiu ką nors daryti?",
+              "a": "Jei verslą vykdote Slovakijoje, taip, bet tik gauti. Nuo 2027 m. sausio 1 d. kiekvienas verslas ir juridinis asmuo Slovakijoje turi gebėti gauti e. sąskaitas, todėl jums reikia sertifikuoto teikėjo. Išrašyti jų neprivalote."
+            },
+            {
+              "q": "Ar reikia pirkėjo sutikimo?",
+              "a": "Ne. Kai e. sąskaita privaloma, pirkėjo sutikimo nereikia."
+            },
+            {
+              "q": "Ar e. sąskaita siunčiama į mokesčių administratoriaus portalą?",
+              "a": "Ne. Ji keliauja nuo jūsų teikėjo pirkėjo teikėjui per Peppol tinklą. Teikėjai pasirinktus sąskaitos duomenis mokesčių administratoriui siunčia automatiškai."
+            },
+            {
+              "q": "Ar tai taikoma Čekijos įmonėms, išrašančioms sąskaitas Slovakijos pirkėjams?",
+              "a": "Tarpvalstybinės sąskaitos iki 2030 m. birželio 30 d. nepatenka į prievolę, todėl Čekijos įmonė be Slovakijos PVM registracijos jų išrašyti neprivalo. Nuo 2030 m. liepos 1 d. e. sąskaitos išplečiamos prekybai ES viduje."
+            },
+            {
+              "q": "Ar pradžia atidėta?",
+              "a": "Ne. 2027 m. sausio 1 d. data galioja. Slovakijos parlamente svarstoma pataisa (spaudinys 1454) siūlo tik šešių mėnesių laikotarpį be baudų, ir 2026 m. spalio 19 d. ji dar nebuvo priimta."
+            }
+          ],
+          "linksTitle": "Šaltiniai",
+          "links": {
+            "faq": "Slovakijos finansų administracija: e. sąskaitų DUK (PDF, slovakų k.)",
+            "providers": "Sertifikuotų teikėjų sąrašas",
+            "law": "Slovakijos PVM įstatymas, galiojantis nuo 2027 m. sausio 1 d. (Slov-Lex)",
+            "bill": "Pataisos projektas, spaudinys 1454 (Slovakijos parlamentas)"
+          },
+          "officialSource": "Privaloma informacija – Slovakijos finansų administracijos svetainėje",
+          "disclaimer": "Šis gidas apibendrina pagrindines Slovakijos PVM įstatymo ir Slovakijos finansų administracijos gairių taisykles. Jis nepakeičia buhalterio ar mokesčių konsultanto. Taisyklės dar gali keistis, todėl detales patikrinkite finansų administracijos svetainėje.",
+          "callout": {
+            "title": "Slovakijos e. sąskaitos nuo 2027 m. sausio 1 d.",
+            "body": "Slovakijos PVM mokėtojai verslams siųs e. sąskaitas per Peppol, o kiekvienas Slovakijos verslas turės gebėti jas gauti. Pažiūrėkite, kas keičiasi ir kam tai taikoma.",
+            "partnerBody": "Nuo 2027 m. kiekvienas Slovakijos verslas turi gebėti gauti e. sąskaitas. Pasidalykite mūsų gidu su savo klientais ar nariais – jame yra greita patikra, ar prievolė jiems taikoma.",
+            "cta": "Skaityti gidą"
+          }
+        },
+        "cryptoTax": {
+          "name": "Kriptovaliutų mokesčiai",
+          "title": "Kaip apmokestinamos kriptovaliutos: bendrosios taisyklės ir šalių puslapiai",
+          "description": "Kaip paprastai apmokestinamas kriptovaliutų pardavimas, keitimas ir uždarbis: prieaugis kaip turto ar kitos pajamos, laikymo terminai, keitimai, kasimas ir staking, PVM ES ir atlygis kriptovaliuta. Su puslapiu kiekvienai šaliai ir oficialiais šaltiniais.",
+          "lead": "Daugumoje šalių kriptovaliutos apmokestinamos jas parduodant, keičiant ar išleidžiant, o kai kur ir uždirbant. Detalės labai skiriasi: viena šalis atleidžia pakankamai ilgai laikytas monetas, kita apmokestina kiekvieną keitimą. Štai bendros taisyklės ir puslapis kiekvienai šaliai, kurią patikrinome pagal jos įstatymus.",
+          "keywords": "kriptovaliutų mokesčiai, bitcoin mokestis, kriptovaliutų apmokestinimas, kripto pelnas, laikymo terminas, staking mokestis, kasimo mokestis, atlygis kriptovaliuta, Hedqvist, PVM bitcoin",
+          "principlesTitle": "Kriptovaliutos paprastai apmokestinamos kaip turtas",
+          "principles": [
+            "Mokesčių administratoriai kriptovaliutų paprastai nelaiko pinigais. JAV skaitmeninį turtą vadina nuosavybe, Čekija – nematerialiu kilnojamuoju daiktu, o JK jį apmokestina kapitalo prieaugio mokesčiu. Mokestį mokate nuo prieaugio, kai monetų atsikratote.",
+            "Prieaugis – gauta kaina minus tai, ką sumokėjote už monetas, ir mokesčiai. Kai kurios šalys jį apmokestina kaip kapitalo prieaugį savu tarifu, pvz., Austrija 27,5 %, o JAV taiko mažesnius tarifus ilgalaikiam prieaugiui. Kitos jį prideda prie kitų pajamų ir taiko įprastus progresinius tarifus, kaip Čekija, Slovakija ir Vokietija.",
+            "Nuostoliai traktuojami labai skirtingai. Čekijoje ir Slovakijoje kriptovaliutų nuostolis tiesiog neįskaitomas. Vokietija leidžia jį įskaityti tik kitiems privatiems pardavimams, o JAV atskaitymą iš kitų pajamų riboja 3 000 $ per metus.",
+            "Kad ir kokia šalis, fiksuokite kiekvieną pirkimą, pardavimą ir keitimą: datą, kiekį ir vertę savo valiuta tuo metu. Birža ne visada pateiks ataskaitą, kurią galėtumėte naudoti tokią, kokia yra."
+          ],
+          "holdingTitle": "Laikymo terminai ir mažos sumos",
+          "holding": [
+            "Kai kurios šalys atleidžia prieaugį, jei monetas laikėte pakankamai ilgai. Vokietijoje privatus pardavimas praėjus daugiau nei metams nuo pirkimo neapmokestinamas. Čekijoje terminas – daugiau nei treji metai. Austrijoje taip pat buvo vienerių metų terminas, bet po 2021 m. vasario 28 d. pirktos kriptovaliutos apmokestinamos, kad ir kiek jas laikytumėte.",
+            "Kitos šalys atleidimo neturi visai. JAV taiko mažesnius tarifus ilgiau nei metus laikytoms monetoms, bet neatleidžia. Slovakijoje ir JK kriptovaliutoms laikymo termino nėra.",
+            "Taisyklės mažoms sumoms taip pat skiriasi. Čekija atleidžia visas metų kriptovaliutų pajamas, jei jos iš viso neviršija 100 000 Kč. Vokietija neapmokestina privačių pardavimų, kurių bendras metų prieaugis mažesnis nei 1 000 €. JK taiko 3 000 £ metinę lengvatą visam kapitalo prieaugiui kartu."
+          ],
+          "swapsTitle": "Keitimai ir mokėjimas kriptovaliuta",
+          "swaps": [
+            "Daugumoje šalių vienos monetos keitimas į kitą laikomas pardavimu. Čekija, Slovakija, Vokietija, JK ir JAV keitimą apmokestina taip, lyg pirmąją monetą būtumėte pardavę už pinigus ir nupirkę antrąją. Mokėjimas kriptovaliuta už prekes ar paslaugas taip pat yra pardavimas.",
+            "Austrija yra išimtis tarp mūsų aprašomų šalių: po 2021 m. vasario pirktų kriptovaliutų tarpusavio keitimas neapmokestinamas. Mokestis mokamas jas iškeitus į pinigus, prekes ar paslaugas.",
+            "Keitimas taip pat gali iš naujo paleisti laikrodį. Vokietijoje gautų monetų vienerių metų terminas prasideda keitimo dieną."
+          ],
+          "incomeTitle": "Kasimas, staking ir kiti atlygiai",
+          "income": [
+            "Atlygiu gautos monetos dažnai apmokestinamos kitaip nei pirktos. JAV ir JK staking ir kasimo atlygius apmokestina kaip pajamas pagal jų rinkos vertę gavimo dieną. Vokietija daro tą patį su staking, skolinimu ir atsitiktiniu kasimu, su 256 € metine riba tokioms pajamoms.",
+            "Čekija ir Slovakija iškastas monetas apmokestina tik jas pardavus ar iškeitus. Austrija kasimo pajamas apmokestina iš karto, o staking atlygius – tik juos pardavus.",
+            "Nuolatinis kasimas gali būti verslas. Tada tokios išlaidos kaip įranga ir elektra gali būti atskaitomos pagal verslo taisykles."
+          ],
+          "vatTitle": "Kriptovaliutų PVM ES",
+          "vat": [
+            "Bitcoin keitimas į įprastus pinigus ir atgal ES neapmokestinamas PVM. 2015 m. tai nusprendė ES Teisingumo Teismas byloje Hedqvist (C-264/14): bitcoin naudojamas kaip mokėjimo priemonė, todėl jo keitimui taikomas valiutų PVM atleidimas.",
+            "Čekijos finansų administracija tą patį atleidimą taiko kriptovaliutų tarpusavio keitimui ir nurodo, kad vien kasimas nieko nepadaro PVM mokėtoju.",
+            "Atleidimas susijęs su pačiomis monetomis. Jei parduodate prekes ar paslaugas ir mokėjimą imate kriptovaliuta, jūsų pardavimo PVM veikia kaip įprasta. Čekijos PVM mokėtojas apmokestinamąja verte laiko įprastą to, kas patiekta, kainą."
+          ],
+          "freelancerTitle": "Atlygis kriptovaliuta laisvai samdomam",
+          "freelancer": [
+            "Jei klientas jums sumoka kriptovaliuta, tai vis tiek atlygis už jūsų darbą. Sąskaitą išrašote kaip įprasta, o pajamos yra verslo pajamos. IRS sako tiesiai: kriptovaliuta apmokėtas rangovas turi pajamų, lygių jos tikrajai rinkos vertei doleriais gavimo dieną, ir taikomas savarankiško darbo mokestis.",
+            "Nuo tos dienos turite monetų. Jei paskui jų kaina pasikeičia ir vėliau jas parduodate ar iškeičiate, tai atskiras sandoris, apmokestinamas pagal jūsų šalies puslapyje aprašytas taisykles.",
+            "Naudinga kainą sąskaitoje nurodyti įprasta valiuta ir pažymėti, kad klientas sumokėjo kriptovaliuta. Tada jūsų apskaitoje pajamos atsispindi sutarta suma."
+          ],
+          "countriesTitle": "Taisyklės pagal šalį",
+          "countriesLead": "Kiekvienos šalies puslapyje apibendrintos įstatymų ir paties mokesčių administratoriaus gairių taisyklės su nuorodomis ir patikrinimo data.",
+          "colCountry": "Šalis",
+          "colRule": "Kaip apmokestinamas prieaugis",
+          "colHolding": "Laikymo terminas",
+          "billantaTitle": "Kaip padeda Billanta",
+          "billanta": [
+            "Sąskaitos užsienio valiuta, perskaičiuotos pagal centrinio banko kursą apmokestinimo datai (Čekijos įmonėms – Čekijos nacionalinio banko, Slovakijos – ECB).",
+            "Sąskaitos pažymėjimas apmokėta su tikra mokėjimo data, įskaitant dalinius mokėjimus.",
+            "Pastaba sąskaitoje, pvz., kad klientas sumokėjo kriptovaliuta, ir vidinė pastaba, kurią matote tik jūs.",
+            "Išlaidos ir čekiai vienoje vietoje, o banko mokėjimai priskirti sąskaitoms."
+          ],
+          "billantaNot": "Billanta neseka kriptovaliutų piniginių ir neskaičiuoja kriptovaliutų prieaugio. Tam naudokite biržos ataskaitas ar kriptovaliutų mokesčių įrankį ir buhalterį.",
+          "sourcesTitle": "Šaltiniai",
+          "sourceHedqvist": "ES Teisingumo Teismas: byla C-264/14 Hedqvist (2015)",
+          "sourceGfr": "Čekijos finansų administracija: informacija apie kriptovaliutų sandorių apmokestinimą (2022, čekų k.)",
+          "sourcesCountries": "Kiekvienos šalies šaltiniai nurodyti jos puslapyje.",
+          "officialSource": "ES Teisingumo Teismo sprendimas Hedqvist byloje",
+          "disclaimer": "Šis gidas apibendrina bendrąsias taisykles ir nėra mokesčių konsultacija. Kriptovaliutų mokesčių taisyklės dažnai keičiasi ir priklauso nuo jūsų situacijos, todėl prieš deklaruodami patikrinkite oficialius šaltinius arba pasitarkite su mokesčių konsultantu.",
+          "country": {
+            "title": "Kriptovaliutų mokesčiai: {country}",
+            "regimeTitle": "Kaip apmokestinamos kriptovaliutos",
+            "holdingTitle": "Laikymo terminas",
+            "smallTitle": "Atleidimai ir lengvatos",
+            "swapsTitle": "Keitimai ir mokėjimas kriptovaliuta",
+            "miningTitle": "Kasimas, staking ir atlygiai",
+            "reportingTitle": "Deklaravimas",
+            "sourcesTitle": "Oficialūs šaltiniai",
+            "hubLink": "Bendrosios taisyklės ir kitos šalys",
+            "otherCountries": "Kriptovaliutų mokesčiai kitose šalyse",
+            "disclaimer": "Šis puslapis apibendrina taisykles iš aukščiau nurodytų oficialių šaltinių ir nėra mokesčių konsultacija. Prieš deklaruodami jas patikrinkite arba pasitarkite su mokesčių konsultantu."
+          },
+          "countries": {
+            "CZ": {
+              "summary": "Kitos pajamos, 15 % arba 23 %; nuostolis neįskaitomas",
+              "holdingShort": "Atleidžiama po daugiau nei 3 metų",
+              "description": "Kaip kriptovaliutos apmokestinamos Čekijoje: kitos pajamos 15 % arba 23 %, atleidimas po daugiau nei trejų metų arba metinėms pajamoms iki 100 000 Kč, keitimai, kasimas ir deklaravimas.",
+              "lead": "Čekijoje privatus asmuo nuo kriptovaliutų pardavimo moka pajamų mokestį kaip nuo kitų pajamų. Nuo 2025 m. vasario 15 d. įstatyme yra du atleidimai: vienas po daugiau nei trejų metų laikymo, kitas mažoms metinėms pajamoms.",
+              "regime": [
+                "Pajamos iš kriptovaliutų pardavimo yra kitos pajamos pagal Pajamų mokesčio įstatymo (586/1992 Sb.) 10 str. Jos pridedamos prie kitų apmokestinamųjų pajamų ir apmokestinamos 15 %, o mokesčio bazės dalis, viršijanti 36 vidutinius darbo užmokesčius, – 23 %.",
+                "Galite atimti dokumentais pagrįstą parduotų monetų įsigijimo kainą ir pardavimo išlaidas. Jei išlaidos didesnės už pajamas, skirtumas neįskaitomas, todėl kriptovaliutų nuostolis nemažina kitų jūsų mokesčių.",
+                "Jei kriptovaliutomis prekiaujate kaip verslu, pajamos vietoj to yra verslo pajamos pagal 7 str."
+              ],
+              "holding": [
+                "Pajamos iš kriptovaliutų perleidimo atleidžiamos, jei tarp pirkimo ir pardavimo praėjo daugiau nei treji metai (4 str. 1 d. zk p.). Žetonų sujungimas ar jų pakeitimas naujais, kurį atlieka emitentas, termino nenutraukia. Jei monetas paveldite iš tiesioginės linijos giminaičio ar sutuoktinio, įskaitomas ir jų laikymo laikas.",
+                "Laikas, kurį monetas laikėte iki 2025 m. vasario 15 d., kai taisyklė įsigaliojo, įskaitomas į trejus metus.",
+                "Jei tokiu būdu atleistos pajamos per metus viršija 40 000 000 Kč, proporcinga jų dalis vis dėlto apmokestinama."
+              ],
+              "small": [
+                "Visos metų pajamos iš atlygintinio kriptovaliutų perleidimo atleidžiamos, jei iš viso neviršija 100 000 Kč (4 str. 1 d. zj p.). Riba skaičiuoja tai, ką gavote, o ne pelną, ir veikia principu „viskas arba nieko“: viršijus 100 000 Kč apmokestinama visa suma.",
+                "Pasak finansų administracijos, 2025 m. į ribą įskaitomos tik pajamos nuo 2025 m. vasario 15 d.",
+                "The exemption does not apply to crypto that was part of your business assets, until three years after the business ended. The general 50 000 Kč exemption for occasional income does not apply to crypto."
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
   "twoFactor": {
     "notice": {
       "title": "Būtinas dviejų veiksnių autentifikavimas",
