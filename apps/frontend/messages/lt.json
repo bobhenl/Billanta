@@ -6258,6 +6258,78 @@
       }
     }
   },
+  "annualEstimate": {
+    "year": "Metai",
+    "incomeCzk": "Metų pajamos (CZK)",
+    "incomeEur": "Metų pajamos (EUR)",
+    "income": "Pajamos",
+    "expenses": "Išlaidos",
+    "actualMode": "Faktinės išlaidos",
+    "actualExpenses": "Faktinės išlaidos",
+    "start": "Veikla per metus",
+    "startFull": "Visus metus",
+    "startFrom": "Nuo {date} ({months, plural, one {# mėnuo} few {# mėnesiai} many {# mėnesio} other {# mėnesių}})",
+    "paidSocial": "Sumokėtas socialinis draudimas (neprivaloma)",
+    "paidHealth": "Sumokėtas sveikatos draudimas (neprivaloma)",
+    "paidHint": "Už šiuos metus sumokėti avansai. Juos įrašę matysite, kiek liko sumokėti arba kiek permokėta.",
+    "balance": "Mokėti (+) / permokėta (−)",
+    "nextAdvance": "Naujas mėnesinis avansas",
+    "total": "Mokestis + draudimas iš viso",
+    "paramsFallback": "Šių metų parametrų dar nėra; naudojami {year} m.",
+    "downloadCsv": "Atsisiųsti CSV",
+    "csvName": "mokesciu-ir-draudimo-samata",
+    "resultTitle": "Sąmata",
+    "perMonth": "per mėnesį",
+    "disclaimer": "Rezultatas – tik apytikslė sąmata, nepakeičianti buhalterio ar mokesčių konsultanto. Ji skaičiuoja tik verslo pajamas su pagrindine mokesčių mokėtojo nuolaida arba neapmokestinamąja dalimi ir neatsižvelgia į vaikus, atskaitymus ir kitas pajamas. Prieš pateikdami ar mokėdami ką nors pagal ją, pasitikrinkite pas buhalterį arba institucijų svetainėse.",
+    "cz": {
+      "modes": {
+        "30": "Fiksuotos 30 % – verslo turto nuoma (daugiausia {cap} CZK)",
+        "40": "Fiksuotos 40 % – laisvosios profesijos, autoriniai atlyginimai (daugiausia {cap} CZK)",
+        "60": "Fiksuotos 60 % – kitos verslo rūšys (daugiausia {cap} CZK)",
+        "80": "Fiksuotos 80 % – amatai, žemės ūkis (daugiausia {cap} CZK)"
+      },
+      "flatExpenses": "Fiksuotos išlaidos {rate} %",
+      "profit": "Pelnas",
+      "taxBase": "Mokesčio bazė (suapvalinta iki šimtų žemyn)",
+      "taxCredit": "Mokesčių mokėtojo nuolaida",
+      "incomeTax": "Pajamų mokestis",
+      "incomeTaxHint": "15 %, viršijus 36 vidutinius darbo užmokesčius – 23 %. Taikoma tik pagrindinė mokesčių mokėtojo nuolaida, be vaikų, sutuoktinio ar atskaitymų.",
+      "social": "Socialinis draudimas",
+      "socialHint": "29,2 % nuo 55 % pelno, bet ne mažiau nei minimali pagrindinės veiklos bazė už kiekvieną veiklos mėnesį.",
+      "health": "Sveikatos draudimas",
+      "healthHint": "13,5 % nuo 50 % pelno, bet ne mažiau nei pusė vidutinio darbo užmokesčio už kiekvieną veiklos mėnesį.",
+      "params": "{year} m. naudojame vidutinį darbo užmokestį {wage} CZK, mokesčių mokėtojo nuolaidą {credit} CZK ir minimalią socialinio draudimo bazę – {share} % vidutinio darbo užmokesčio (pagrindinė veikla).",
+      "paramsShareChange": "Nuo {month}/{year} minimumas sumažėja iki {share} % (socialinio draudimo avansas ne mažesnis nei {advance} CZK).",
+      "startHint": "Minimalios draudimo bazės skaičiuojamos tik už veiklos mėnesius. Mokesčių mokėtojo nuolaida ir fiksuotų išlaidų riba lieka visos."
+    },
+    "sk": {
+      "flatMode": "Fiksuotos išlaidos 60 % (daugiausia {cap})",
+      "actualHint": "Be sumokėto socialinio ir sveikatos draudimo – jis atskaitomas atskirai.",
+      "flatExpenses": "Fiksuotos išlaidos 60 %",
+      "paidInsurance": "Sumokėtas draudimas",
+      "taxBase": "Mokesčio bazė",
+      "allowance": "Neapmokestinamoji dalis (nezdaniteľná časť)",
+      "taxable": "Apmokestinamoji suma",
+      "incomeTax": "Pajamų mokestis",
+      "incomeTaxReduced": "Pajamų mokestis (15 %)",
+      "incomeTaxHint": "15 %, kai pajamos iki 100 000 EUR (2024 m. – iki 60 000 EUR), kitu atveju 19 %, o mokesčio bazei, viršijančiai 176,8 karto pragyvenimo minimumą, – 25 %. Nuo 2026 m. tarifai: 19 % iki 43 983 EUR, 25 % iki 60 349 EUR, 30 % iki 75 010 EUR ir 35 % daugiau. Be vaiko išmokos ar kitų atskaitymų.",
+      "health": "Sveikatos draudimas už metus",
+      "healthHint": "{rate} % nuo draudžiamųjų pajamų bazės (pelnas, padalytas iš 1,486), bet ne mažiau nei minimali bazė už kiekvieną veiklos mėnesį.",
+      "social": "Socialinis draudimas nuo {year} m. liepos",
+      "socialNone": "nėra",
+      "socialHint": "Jį pagal jūsų mokesčių deklaraciją nustato Socialinio draudimo agentūra (Sociálna poisťovňa): bazė – pelnas, padalytas iš 1,486 ir iš mėnesių skaičiaus, tarp minimalios ir maksimalios bazės. Neviršijus pajamų ribos, prievolės nėra.",
+      "socialMicroHint": "Pajamos tik šiek tiek viršija ribą, todėl nuo 2026 m. liepos taikoma sumažinta mikroįmoka (mikroodvod).",
+      "total": "Mokestis + draudimas už metus",
+      "totalHint": "Pajamų mokestis, sveikatos draudimas už metus ir per metus sumokėtas socialinis draudimas.",
+      "params": "{year} m. naudojame pragyvenimo minimumą {zm} ir fiksuotų išlaidų ribą {cap}.",
+      "socialFallback": "Kitų metų socialinio draudimo parametrai dar nepaskelbti; naudojami galiojantys nuo {year} m. liepos.",
+      "startHint": "Minimali sveikatos draudimo bazė skaičiuojama tik už veiklos mėnesius. Fiksuotų išlaidų riba ir neapmokestinamoji dalis lieka visos.",
+      "paidSocialHint": "Per metus sumokėtas socialinis draudimas. Jis mažina mokesčio bazę.",
+      "paidHealthHint": "Per metus sumokėti sveikatos draudimo avansai. Jie mažina mokesčio bazę ir perskaičiuojami metinėje deklaracijoje."
+    },
+    "csvNote": "Pastaba",
+    "csvDisclaimer": "Apytikslė sąmata be jokių garantijų. Ji nepakeičia mokesčių deklaracijos ar mokesčių konsultanto. Prieš naudodami skaičius, juos patikrinkite."
+  },
   "demo": {
     "cta": "Išbandyti demo",
     "ctaHint": "Be registracijos, pavyzdinė įmonė 24 valandoms",
@@ -8821,6 +8893,252 @@
       }
     }
   },
+  "reminderGenerator": {
+    "title": "Užpildykite laišką",
+    "preview": "Peržiūra",
+    "copy": "Kopijuoti tekstą",
+    "copied": "Nukopijuota",
+    "pdf": "Atsisiųsti PDF",
+    "note": "Nieko nesaugome. PDF sukuriamas tik jums ir iškart ištrinamas.",
+    "preActionHint": "Pranešimą siųskite registruotu paštu arba į skolininko duomenų dėžutę ir saugokite išsiuntimo įrodymą.",
+    "fields": {
+      "kind": "Laiškas",
+      "tone": "Tonas",
+      "polite": "Mandagus",
+      "firm": "Griežtas",
+      "creditor": "Kreditorius (jūs)",
+      "creditorPh": "Jan Novák, įmonės kodas 12345678",
+      "debtor": "Skolininkas",
+      "debtorPh": "Firma s.r.o., įmonės kodas 87654321",
+      "invoice": "Sąskaitos numeris",
+      "due": "Apmokėjimo terminas",
+      "amount": "Skolos suma",
+      "currency": "Valiuta",
+      "account": "Sąskaitos numeris",
+      "accountPh": "123456789/0100",
+      "accountHint": "Neprivaloma. Kitu atveju nurodome sąskaitą, nurodytą sąskaitoje faktūroje.",
+      "deadline": "Naujas mokėjimo terminas",
+      "days": "{n, plural, one {# diena} few {# dienos} many {# dienos} other {# dienų}}"
+    },
+    "blank": {
+      "invoice": "[sąskaitos numeris]",
+      "amount": "[suma]",
+      "due": "[apmokėjimo terminas]",
+      "dayAfter": "[kita diena po termino]",
+      "deadline": "[naujas terminas]",
+      "creditor": "[jūsų vardas]",
+      "debtor": "[skolininkas]",
+      "date": "[data]"
+    },
+    "file": {
+      "reminder": "priminimas-apie-mokejima",
+      "demand": "reikalavimas-sumoketi",
+      "preAction": "pranesimas-pries-teisma"
+    },
+    "errors": {
+      "copy": "Nepavyko nukopijuoti teksto. Pažymėkite jį peržiūroje.",
+      "rateLimited": "Per daug PDF per trumpą laiką. Bandykite po akimirkos.",
+      "busy": "Serveris šiuo metu užimtas. Bandykite po akimirkos.",
+      "failed": "Nepavyko sukurti PDF. Bandykite dar kartą."
+    },
+    "letter": {
+      "from": "Siuntėjas: {creditor}",
+      "to": "Gavėjas: {debtor}",
+      "date": "Data: {date}",
+      "subject": "Dėl: {title} – sąskaita Nr. {invoice}",
+      "payAccount": "į sąskaitą {account}",
+      "payInvoice": "į sąskaitoje faktūroje nurodytą sąskaitą",
+      "closing": "Pagarbiai",
+      "reminder": {
+        "title": "Priminimas apie mokėjimą",
+        "polite": {
+          "greeting": "Laba diena,",
+          "body": [
+            "draugiškai primename, kad sąskaitos Nr. {invoice} (suma {amount}) apmokėjimo terminas buvo {due}, tačiau mokėjimo dar negavome.",
+            "Prašome sumokėti {pay} ne vėliau kaip iki {deadline}, mokėjimo paskirtyje nurodant sąskaitos numerį.",
+            "Jei jau sumokėjote, į šį priminimą nekreipkite dėmesio. Dėkojame."
+          ]
+        },
+        "firm": {
+          "greeting": "Laba diena,",
+          "body": [
+            "sąskaitos Nr. {invoice} (suma {amount}) apmokėjimo terminas buvo {due}, tačiau ji lieka neapmokėta. Terminą praleidote nuo {dayAfter}.",
+            "Prašome sumokėti {pay} ne vėliau kaip iki {deadline}.",
+            "Jei iki tol mokėjimas neateis, reikalausime ir įstatyminių delspinigių."
+          ]
+        }
+      },
+      "demand": {
+        "title": "Reikalavimas sumokėti",
+        "polite": {
+          "greeting": "Laba diena,",
+          "body": [
+            "nepaisant mūsų priminimo, vis dar negavome mokėjimo pagal sąskaitą Nr. {invoice} (suma {amount}, apmokėjimo terminas {due}).",
+            "Todėl prašome sumokėti {pay} ne vėliau kaip iki {deadline}.",
+            "Atkreipiame dėmesį, kad terminą praleidote nuo {dayAfter} ir kad be skolos sumos galime reikalauti įstatyminių delspinigių.",
+            "Jei jums sunku sumokėti, susisiekite su mumis. Mielai susitarsime dėl sprendimo."
+          ]
+        },
+        "firm": {
+          "greeting": "Laba diena,",
+          "body": [
+            "reikalaujame sumokėti pagal sąskaitą Nr. {invoice} (suma {amount}), kurios apmokėjimo terminas buvo {due}. Terminą praleidote nuo {dayAfter}.",
+            "Skolą sumokėkite {pay} ne vėliau kaip iki {deadline}.",
+            "Be skolos sumos reikalaujame įstatyminių delspinigių, kurių norma – Čekijos nacionalinio banko repo palūkanų norma plius 8 procentiniai punktai, ir 1 200 CZK skolos išieškojimo išlaidų.",
+            "Jei iki tol mokėjimas neateis, skolą perduosime išieškoti."
+          ]
+        }
+      },
+      "preAction": {
+        "title": "Pranešimas prieš kreipiantis į teismą",
+        "polite": {
+          "greeting": "Laba diena,",
+          "body": [
+            "šiuo raštu raginame įvykdyti prievolę pagal Čekijos civilinio proceso kodekso 142a str.",
+            "Dar nesumokėjote pagal sąskaitą Nr. {invoice} (suma {amount}, apmokėjimo terminas {due}). Terminą praleidote nuo {dayAfter}.",
+            "Skolą sumokėkite {pay} ne vėliau kaip iki {deadline} kartu su įstatyminiais delspinigiais.",
+            "Jei iki tol mokėjimas neateis, pateiksime ieškinį ir reikalausime ir bylinėjimosi išlaidų. To norėtume išvengti, todėl, jei jums sunku sumokėti, susisiekite su mumis."
+          ]
+        },
+        "firm": {
+          "greeting": "Laba diena,",
+          "body": [
+            "šiuo raštu raginame įvykdyti prievolę pagal Čekijos civilinio proceso kodekso 142a str.",
+            "Nepaisant ankstesnių priminimų, nesumokėjote pagal sąskaitą Nr. {invoice} (suma {amount}, apmokėjimo terminas {due}). Terminą praleidote nuo {dayAfter}.",
+            "Skolą sumokėkite {pay} ne vėliau kaip iki {deadline} kartu su įstatyminiais delspinigiais ir 1 200 CZK skolos išieškojimo išlaidų.",
+            "Jei iki tol mokėjimas neateis, be atskiro įspėjimo pateiksime ieškinį ir reikalausime ir bylinėjimosi išlaidų."
+          ]
+        }
+      }
+    }
+  },
+  "schoolLessons": {
+    "hubName": "Mokykloms",
+    "indexName": "Pamokos",
+    "indexTitle": "Paruoštos sąskaitų išrašymo pamokos mokykloms",
+    "indexMetaTitle": "Sąskaitų išrašymo pamokos mokykloms ir kolegijoms – paruoštos pamokos su užduočių lapais",
+    "indexLead": "45 minučių pamokos apie Čekijos sąskaitų išrašymą ir PVM trimis lygiais: nuo finansinio raštingumo pagrindinėje mokykloje iki PVM deklaracijų ir darbo su buhalteriu kolegijoje. Tikslai, pastabos mokytojui, užduotis demonstracinėje versijoje be registracijos ir užduočių lapas su atsakymais. Nemokamai, spausdinti arba projektoriui.",
+    "indexMeta": "Paruoštos 45 minučių pamokos apie Čekijos sąskaitų išrašymą ir PVM pagrindinėms ir vidurinėms mokykloms, kolegijoms ir kursams: kas yra sąskaita faktūra, sąskaitos duomenys, apmokestinimo momentas, PVM tarifai, kreditinės sąskaitos, avansai, priminimai, PVM deklaracijos, kontrolinė ataskaita ir mokėjimų susiejimas. Užduočių lapai su atsakymais.",
+    "howTitle": "Kaip vyksta pamokos",
+    "how": [
+      "Kiekviena pamoka turi tikslus, pamokos planą, pagrindinių sąvokų paaiškinimą su nuorodomis į konkrečias nuostatas ir pastabas mokytojui.",
+      "Mokiniai žingsnis po žingsnio atlieka užduotį Billanta demonstracinėje versijoje. Jai nereikia registracijos ar el. pašto, o kiekvienas mokinys gauna savo įmonę su pavyzdiniais duomenimis.",
+      "Spausdinkite užduočių lapą mokinio versija (be atsakymų). Atsakymai ir spaudinys su atsakymais pasirodo prisijungus mokytojo paskyra."
+    ],
+    "rvpNote": "Pagrindinės mokyklos pamokos tinka finansiniam raštingumui, o vidurinės – ekonomikos ir apskaitos turiniui pagal Čekijos verslo akademijų bendrąsias programas (RVP). Kaip jas priskirti klasėms ir dalykams, sprendžia mokykla.",
+    "lawBasis": "Pamokos paremtos Čekijos teise. Nuorodos į teisės aktus veda į čekiškus tekstus.",
+    "minutes": "{n} min.",
+    "lessonNumber": "{n} pamoka",
+    "openLesson": "Atidaryti pamoką",
+    "allLessons": "Visos pamokos",
+    "goals": "Pamokos tikslai",
+    "timeline": "Pamokos planas",
+    "teacherNotes": "Pastabos mokytojui",
+    "concepts": "Pagrindinės sąvokos",
+    "task": "Užduotis demonstracinėje versijoje",
+    "check": "Atlikta, kai",
+    "worksheet": "Užduočių lapas",
+    "worksheetName": "Vardas ir klasė:",
+    "answer": "Atsakymas mokytojui",
+    "law": "Teisės aktai",
+    "lawNote": "Nuorodos veda į galiojančius suvestinius čekiškus tekstus svetainėje zakonyprolidi.cz.",
+    "tools": "Susiję gidai ir skaičiuoklės",
+    "demoCta": "Atidaryti demonstracinę versiją",
+    "demoPick": "Demonstracinėje versijoje pasirinkite įmonę „{kind}“. Registracija nereikalinga.",
+    "teacherOnly": "Tik mokytojui – mokinio spaudinyje paslėpta.",
+    "printStudent": "Spausdinti mokiniams",
+    "printTeacher": "Spausdinti su atsakymais",
+    "checked": "Teisines nuorodas paskutinį kartą tikrinome {date}. Įstatymai keičiasi, todėl prieš pamoką patikrinkite galiojančią redakciją. Pamokos skirtos mokymui ir nėra mokesčių konsultacija.",
+    "skAlternative": "Slovakijos savarankiškai dirbančiųjų mokesčių skaičiuoklė",
+    "levelNav": "Lygis",
+    "tracks": {
+      "basic": {
+        "name": "Pagrindinė mokykla",
+        "audience": "Finansinis raštingumas, 13–15 metų",
+        "lead": "Kas yra sąskaita faktūra, kaip ją išrašyti, kada ji apmokama ir kaip mandagiai priminti. Jokios mokesčių teisės mokiniams.",
+        "short": "Pagrind."
+      },
+      "standard": {
+        "name": "Vidurinė mokykla",
+        "audience": "Verslo akademijos ir ekonomikos kursai",
+        "lead": "Sąskaitos duomenys, PVM, avansai, kreditinės sąskaitos ir priminimai pagal įstatymą.",
+        "short": "Vidur."
+      },
+      "advanced": {
+        "name": "Kolegija, universitetas ir kursai",
+        "audience": "Kolegijos, universitetai ir perkvalifikavimo kursai",
+        "lead": "PVM deklaracija ir kontrolinė ataskaita, užsienio klientai, mokėjimų susiejimas ir darbas su buhalteriu.",
+        "short": "Universitetas"
+      }
+    },
+    "answersLocked": "Mokytojai atsakymus mato prisijungę.",
+    "answersLogin": "Prisijungti",
+    "answersSignup": "Susikurti mokytojo paskyrą",
+    "country": {
+      "title": "Ta pati užduotis kitai šaliai",
+      "lead": "Pamoka paremta Čekijos ir Slovakijos teise. Pasirinkite kitą šalį, ir klasė gaus tokio paties tipo klausimus su tos šalies taisyklėmis ir skaičiais.",
+      "pick": "Šalis",
+      "source": "Sudaryta iš tų pačių šalių duomenų kaip mūsų skaičiuoklės. Prieš vertindami pagal skaičių, patikrinkite oficialų šaltinį.",
+      "q": {
+        "no_tax": "{country}: ar yra visos šalies PVM ar panašus mokestis?",
+        "standard_rate": "{country}: koks standartinis {tax} tarifas?",
+        "reduced_rates": "{country}: kokie lengvatiniai {tax} tarifai?",
+        "tax_from_net": "Kaina be {tax} yra {net}. Kiek sudaro {tax}, kai tarifas {rate} %, ir kokia bendra suma?",
+        "tax_from_gross": "Kaina su {tax} (tarifas {rate} %) yra {gross}. Kiek iš jos sudaro {tax} ir kokia kaina be jo?",
+        "registration": "{country}: kada įmonė turi registruotis {tax} mokėtoja?",
+        "small_business": "{country}: ar maža įmonė gali likti už {tax} sistemos ribų ir ką tada turi nurodyti jos sąskaitos?",
+        "required_fields": "{country}: išvardykite duomenis, kurie privalo būti kiekvienoje sąskaitoje.",
+        "document_title": "{country}: kaip turi būti pavadinta sąskaita faktūra?",
+        "gapless": "{country}: ar sąskaitų numeriai turi sudaryti vieną nepertraukiamą seriją?",
+        "retention": "{country}: kiek laiko įmonė turi saugoti sąskaitas?",
+        "supply_date": "{country}: ar sąskaitoje be išrašymo datos turi būti nurodyta ir tiekimo data?",
+        "home_currency": "Išrašote sąskaitą užsienio valiuta. {country}: ar sąskaitoje {tax} turi būti nurodytas ir valiuta {currency}?",
+        "reverse_charge": "{country}: ką turi nurodyti sąskaita, kai mokestį sumoka klientas (atvirkštinis apmokestinimas)?",
+        "customer_vat_id": "{country}: ar sąskaitoje turi būti nurodytas kliento PVM mokėtojo kodas?",
+        "einvoicing": "{country}: nuo kada įmonės turi siųsti viena kitai e. sąskaitas?"
+      },
+      "a": {
+        "no_tax": "Ne. Šalyje {country} nėra vieno visos šalies tarifo: arba tokio mokesčio nėra, arba tarifus nustato valstijos ir regionai.",
+        "standard_rate": "{rate} %",
+        "reduced_rates": "{rates}",
+        "reduced_rates_none": "Jokių, tik standartinis tarifas.",
+        "tax_from_net": "{tax} sudaro {amount}, bendra suma – {gross}.",
+        "tax_from_gross": "{tax} sudaro {amount}, kaina be jo – {net}.",
+        "registration": "Kai jos apyvarta viršija {amount}.",
+        "small_business": "Taip, jei apyvarta mažesnė nei {amount}. Tada sąskaitoje rašoma: {note}",
+        "document_title": "„{title}“",
+        "gapless_yes": "Taip, spragos serijoje neleidžiamos.",
+        "gapless_no": "Ne, numeriai turi būti unikalūs, bet spragos leidžiamos.",
+        "retention": "{years, plural, one {# metai} few {# metai} many {# metų} other {# metų}}",
+        "supply_date_yes": "Taip, tiekimo data yra privalomas duomuo.",
+        "supply_date_no": "Ne, užtenka išrašymo datos.",
+        "home_currency_yes": "Taip, {tax} turi būti nurodytas ir valiuta {currency}.",
+        "home_currency_no": "Ne, užtenka sąskaitos valiutos.",
+        "customer_vat_id_yes": "Taip, bent kai kuriems klientams (pavyzdžiui, įmonei užsienyje).",
+        "customer_vat_id_no": "Tarp privalomų duomenų jo nėra, bet tai įprasta praktika.",
+        "einvoicing_from": "Nuo {date}.",
+        "einvoicing_none": "Tokios prievolės dar nėra."
+      }
+    }
+  },
+  "coworkingPoster": {
+    "title": "Plakatas bendradarbystės erdvei",
+    "lead": "Plakatas su QR kodu virtuvei, registratūrai ar posėdžių kambariui. Spausdinkite tiesiai iš naršyklės arba išsaugokite kaip PDF.",
+    "back": "Atgal į bendradarbystės erdvių puslapį",
+    "sizeLabel": "Dydis",
+    "download": "Atsisiųsti plakatą",
+    "printHint": "Atsidarys spausdinimo langas: pasirinkite spausdintuvą arba „Išsaugoti kaip PDF“. Mastelį palikite 100 %.",
+    "withInvite": "Plakato QR kode yra jūsų įmonės kvietimo kodas ({code}). Už kiekvieną per jį užsiregistravusią ir pradėjusią mokėti įmonę gaunate kreditą.",
+    "generic": "Šiuo metu QR kodas veda į mūsų svetainę. Prisijunkite, ir jame bus jūsų įmonės kvietimo kodas, todėl naujos įmonės jums atneš kreditą.",
+    "login": "Prisijungti",
+    "groupCode": "Norite vieno nuolatinio kodo visiems nariams su nario privalumu? Jį sukursime ir įdėsime į plakatą.",
+    "contact": "Parašykite mums",
+    "mailSubject": "Kodas ir plakatas mūsų bendradarbystės erdvei",
+    "qrTarget": "QR veda į:",
+    "ctaTitle": "Plakatas ant jūsų sienos",
+    "ctaBody": "A4 arba A3, paruoštas spausdinti. Kai esate prisijungę, jo QR kode yra jūsų įmonės kvietimo kodas.",
+    "ctaButton": "Atsisiųsti plakatą"
+  },
   "contact": {
     "title": "Kontaktai",
     "lead": "Kaip su mumis susisiekti, kas valdo Billanta ir kur rasti greitus atsakymus.",
@@ -8851,6 +9169,219 @@
     "privacyTitle": "Asmens duomenys",
     "privacyBody": "Aukščiau nurodytas valdytojas yra jūsų asmens duomenų valdytojas. Privatumo politikoje paaiškinta, ką tvarkome ir kaip pasinaudoti savo teisėmis (susipažinti, ištaisyti, ištrinti ir kt.).",
     "legalTitle": "Teisiniai dokumentai"
+  },
+  "netIncome": {
+    "title": "Po mokesčių",
+    "intro": "Kas lieka iš jūsų apmokėtų sąskaitų atskaičius pajamų mokestį, socialinį ir sveikatos draudimą bei bendras išlaidas. Taip pat keliems partneriams, kurie dalijasi pajamomis.",
+    "back": "Ataskaitos",
+    "noTenant": "Pirmiausia sukurkite įmonę.",
+    "loadError": "Nepavyko įkelti skaičiavimo. Bandykite dar kartą.",
+    "notSupported": "Skaičiavimas po mokesčių kol kas taiko tik Čekijos taisykles (fiksuotos išlaidos, ČSSZ, sveikatos draudimo įstaiga).",
+    "periodKindLabel": "Laikotarpis",
+    "periodKind": {
+      "month": "Mėnuo",
+      "quarter": "Ketvirtis",
+      "year": "Metai"
+    },
+    "prev": "Ankstesnis laikotarpis",
+    "next": "Kitas laikotarpis",
+    "quarterLabel": "{year} m. {q} ketv.",
+    "missingRates": "{count, plural, one {Neįtraukta # sąskaita be valiutos kurso.} few {Neįtrauktos # sąskaitos be valiutos kurso.} many {Neįtraukta # sąskaitos be valiutos kurso.} other {Neįtraukta # sąskaitų be valiutos kurso.}}",
+    "cards": {
+      "income": "Iš viso pajamų",
+      "taxes": "Mokestis ir draudimas",
+      "afterTaxes": "Po mokesčių",
+      "net": "Grynosios pajamos"
+    },
+    "creditsHint": {
+      "month": "Mėnesiui taikoma 1/12 metinių mokesčio nuolaidų ir 1/12 fiksuotų išlaidų ribos. Tikrasis mokestis nustatomas už visus metus, todėl mėnesių suma gali nesutapti su metais.",
+      "quarter": "Ketvirčiui taikoma 1/4 metinių mokesčio nuolaidų ir 1/4 fiksuotų išlaidų ribos. Tikrasis mokestis nustatomas už visus metus.",
+      "year": "Metams taikomos visos metinės mokesčio nuolaidos ir visa fiksuotų išlaidų riba, kaip deklaracijoje."
+    },
+    "table": {
+      "title": "Skaičiavimas",
+      "titlePartners": "Skaičiavimas pagal partnerį",
+      "metric": "Eilutė",
+      "share": "dalis {percent} %",
+      "total": "Iš viso",
+      "income": "Pajamos",
+      "flatExpenses": "Fiksuotos išlaidos",
+      "base": "Mokesčio bazė",
+      "taxBeforeCredits": "Mokestis prieš nuolaidas",
+      "credits": "Mokesčio nuolaidos",
+      "incomeTax": "Pajamų mokestis",
+      "social": "Socialinis draudimas",
+      "health": "Sveikatos draudimas",
+      "taxes": "Mokestis ir draudimas iš viso",
+      "fees": "Mokesčiai ir konvertavimas",
+      "sharedExpenses": "Bendros išlaidos",
+      "net": "Grynosios pajamos",
+      "refund": "Primokėta / grąžinta"
+    },
+    "formula": "Bazė = pajamos − {flat} % fiksuotų išlaidų. Mokestis – {tax} % bazės, socialinis – {socialRate} % nuo {socialBase} % bazės, sveikatos – {healthRate} % nuo {healthBase} % bazės.",
+    "estimateNote": "Apytikslė sąmata: be minimalių avansų, be 23 % tarifo ir be bazės apvalinimo. Ji nepakeičia mokesčių deklaracijos ar metinių ataskaitų.",
+    "partnerFallback": "{n} partneris",
+    "partnerMe": "Aš",
+    "months": {
+      "title": "Pagal mėnesį",
+      "hint": "Kiekvienas mėnuo skaičiuojamas atskirai, su 1/12 mokesčio nuolaidų. Naudinga lyginant mėnesius.",
+      "month": "Mėnuo",
+      "income": "Pajamos",
+      "taxes": "Mokestis ir draudimas",
+      "net": "Grynosios pajamos"
+    },
+    "list": {
+      "title": "Laikotarpio pajamos ({count})",
+      "hint": "Apmokėtos sąskaitos pagal apmokėjimo dieną ir kitos pajamos iš nustatymų. Užsienio sąskaita apmokestinama pagal valiutos kursu perskaičiuotą sumą. Tai, kiek mažiau iš tikrųjų pasiekė sąskaitą (PayPal mokestis, blogesnis kursas), rodoma eilutėje „Mokesčiai ir konvertavimas“ ir atimama tik iš grynųjų pajamų.",
+      "hintVat": "Apmokėtos sąskaitos pagal apmokėjimo dieną, be PVM, ir kitos pajamos iš nustatymų. Užsienio sąskaita apmokestinama pagal valiutos kursu perskaičiuotą sumą. Tai, kiek mažiau iš tikrųjų pasiekė sąskaitą, rodoma eilutėje „Mokesčiai ir konvertavimas“ ir atimama tik iš grynųjų pajamų.",
+      "empty": "Šiuo laikotarpiu apmokėtų sąskaitų nėra.",
+      "show": "Rodyti visas pajamas ({count})",
+      "paidOn": "apmokėta {date}",
+      "source": {
+        "czk": "CZK",
+        "received": "faktiškai gauta",
+        "converted": "perskaičiuota pagal kursą"
+      },
+      "extra": "kitos pajamos",
+      "splitLabel": "Sąskaitos {number} padalijimas",
+      "saved": "Padalijimas išsaugotas.",
+      "failed": "Nepavyko išsaugoti padalijimo.",
+      "filter": "Filtruoti pagal žymą",
+      "filterAll": "Visos",
+      "fees": "mokesčiai ir konvertavimas: {amount}"
+    },
+    "shares": {
+      "custom": "Savas santykis…",
+      "apply": "Taikyti santykį"
+    },
+    "config": {
+      "title": "Skaičiavimo nustatymai",
+      "readOnly": "Nustatymus gali keisti tik įmonės savininkas arba administratorius.",
+      "rates": "Tarifai",
+      "fields": {
+        "flat_expense_percent": "Fiksuotos išlaidos",
+        "flat_expense_cap": "Metinė fiksuotų išlaidų riba vienam asmeniui",
+        "income_tax_percent": "Pajamų mokestis",
+        "social_rate_percent": "Socialinis draudimas",
+        "social_base_percent": "Draudžiamųjų pajamų bazė – socialinis",
+        "health_rate_percent": "Sveikatos draudimas",
+        "health_base_percent": "Draudžiamųjų pajamų bazė – sveikatos"
+      },
+      "ratesHintLabel": "Kodėl socialiniam – 55 %?",
+      "ratesHint": "Nuo 2024 m. Čekijos socialinio draudimo bazė yra 55 % pelno (anksčiau 50 %), sveikatos draudimo bazė lieka 50 %. 60 % fiksuotų išlaidų riba – 1 200 000 CZK per metus; palikite tuščią, jei ribos nėra.",
+      "partners": "Partneriai",
+      "partnersHint": "Kiekvienas partneris apmokestinamas atskirai pagal savo dalį. Dalis – tai santykis: 1, 1, 1 reiškia po trečdalį, 1 ir 2 – trečdalį ir du trečdalius.",
+      "partnerName": "Vardas",
+      "partnerShare": "Dalis",
+      "partnerCredits": "Metinės mokesčio nuolaidos",
+      "partnerFallback": "{n} partneris",
+      "addPartner": "Pridėti partnerį",
+      "remove": "Pašalinti",
+      "creditsHintLabel": "Kas laikoma nuolaidomis?",
+      "creditsHint": "Metinių mokesčio nuolaidų suma: 30 840 CZK mokesčių mokėtojui, taip pat sutuoktiniui, vaikams ir kt., jei taikoma. Nuolaidos mokestį gali sumažinti daugiausia iki nulio.",
+      "sharedExpenses": "Bendros išlaidos",
+      "sharedExpensesHint": "Verslo sąnaudos (nuoma, programinė įranga…), atimamos iš grynųjų pajamų pagal santykį. Jos nekeičia mokesčio bazės, kuri skaičiuojama iš fiksuotų išlaidų.",
+      "label": "Aprašymas",
+      "amount": "Suma",
+      "per": "Už",
+      "perMonth": "mėnesį",
+      "perYear": "metus",
+      "splitOf": "Padalijimas: {label}",
+      "addExpense": "Pridėti išlaidą",
+      "extraIncome": "Kitos pajamos",
+      "extraIncomeHint": "Pajamos, kurios nėra sąskaita, pvz., iš mokesčių ir valiutų kursų pelno. Apmokestinamos taip pat kaip sąskaitos.",
+      "date": "Data",
+      "addExtra": "Pridėti pajamas",
+      "save": "Išsaugoti nustatymus",
+      "saved": "Nustatymai išsaugoti.",
+      "resetRates": "Numatytieji tarifai",
+      "yearTitle": "{year} m. nustatymai",
+      "prevYear": "Ankstesni metai",
+      "nextYear": "Kiti metai",
+      "yearInherited": "{year} m. dar neturi savų nustatymų, todėl taikomos {from} m. reikšmės.",
+      "yearDefault": "{year} m. dar neturi savų nustatymų, todėl taikomos bendrosios reikšmės.",
+      "copyFrom": "Kopijuoti iš {from} m.",
+      "createYear": "Nustatyti {year} m.",
+      "yearHint": "Tarifai ir nuolaidos kasmet keičiasi. Pakeitimas taikomas pasirinktiems ir vėlesniems metams, kol šie neturi savų nustatymų.",
+      "taxScope": "Kas apmokestinamas",
+      "scopePerPartner": "Kiekvienas partneris atskirai",
+      "scopeOnePerson": "Vienas mokesčių mokėtojas, rezultatas dalijamas",
+      "scopeOnePersonHint": "Fiksuotos išlaidos, jų riba, nuolaidos, mokestis ir draudimas apskaičiuojami vieną kartą nuo visų pajamų, kaip vienam individualią veiklą vykdančiam asmeniui. Tada rezultatas padalijamas pagal dalis. Pakeitimas taikomas pasirinktiems ir vėlesniems metams be savų nustatymų.",
+      "partnerCreditsIn": "Mokesčio nuolaidos {year} m.",
+      "perOnce": "vienkartinė",
+      "from": "Nuo",
+      "to": "Iki",
+      "partnerMember": "Komandos narys",
+      "partnerMemberNone": "Ne komandoje",
+      "partnerClaimOwn": "Jo sukurtos sąskaitos priklauso jam",
+      "credits": {
+        "none": "Be mokesčio nuolaidų",
+        "taxpayer": "Mokesčių mokėtojo nuolaida ({amount} CZK)",
+        "spouse": "Mokesčių mokėtojas + sutuoktinis ({amount} CZK)",
+        "custom": "Kita suma…",
+        "customAmount": "Visos metų nuolaidos"
+      },
+      "secondaryActivityHint": "Kai metinis pelnas mažesnis nei {amount} CZK, socialinio draudimo mokėti nereikia. Sveikatos draudimas mokamas nuo faktinio pelno, be minimumo.",
+      "secondaryActivityUnknown": "{year} m. riba dar nežinoma, todėl socialinis draudimas skaičiuojamas visada.",
+      "secondaryActivityState": "Papildoma veikla:",
+      "secondaryWholeYear": "visus metus",
+      "secondaryNone": "ne",
+      "secondaryActivityChange": "Pakeisti įmonės nustatymuose",
+      "secondaryActivityPartial": "Riba sumažėja dvyliktąja dalimi už kiekvieną mėnesį be papildomos veiklos. Pagrindinės veiklos mėnesiai visada draudžiami.",
+      "secondaryActivityLegacy": "Anksčiau įjungta šioje ataskaitoje. Dabar nustatoma įmonės nustatymuose.",
+      "secondaryActivityLegacyClear": "Išjungti",
+      "actual": {
+        "title": "Faktiškai sumokėta už metus",
+        "hint": "Pateikę mokesčių deklaraciją ir draudimo ataskaitas, įrašykite, kiek iš tikrųjų sumokėjote. Suma padalijama partneriams pagal jų sąskaitas.",
+        "actual_tax": "Pajamų mokestis",
+        "actual_social": "Socialinis draudimas",
+        "actual_health": "Sveikatos draudimas",
+        "actual_refund": "Primokėta (+) / grąžinta (−)",
+        "refundHint": "Vėliau sumokėtą sumą įrašykite teigiamą, o grąžintą permoką – su minuso ženklu. Jei laukas tuščias, naudojama sąmata."
+      }
+    },
+    "errors": {
+      "duplicate_partner": "Du partneriai turi tą patį ID. Pašalinkite vieną ir pridėkite iš naujo.",
+      "shares_must_be_positive": "Bent viena dalis turi būti didesnė už nulį.",
+      "generic": "Nepavyko išsaugoti nustatymų. Patikrinkite skaičius ir bandykite dar kartą.",
+      "expense_date_required": "Vienkartinei išlaidai reikia datos.",
+      "expense_range_invalid": "Išlaida baigiasi anksčiau, nei prasideda.",
+      "duplicate_partner_user": "Komandos narį galima susieti tik su vienu partneriu.",
+      "partner_user_not_member": "Šio žmogaus komandoje nebėra.",
+      "partner_limit": "Daugiau partnerių reikalauja aukštesnio plano. Free – 1, Start – 2, Plus – 3, Business – 10. Mokamuose planuose daugiau partnerių galite pridėti skiltyje Planas ir mokėjimai."
+    },
+    "noAccess": {
+      "title": "Tik savininkams, administratoriams ir partneriams",
+      "body": "Ataskaita po mokesčių rodo kiekvieno partnerio pajamas ir mokesčius, todėl ją mato tik įmonės savininkas, administratoriai ir komandos nariai, ataskaitos nustatymuose susieti su partneriu."
+    },
+    "split": "Padalyti",
+    "onePersonNote": "Mokestis apskaičiuojamas vieną kartą nuo visos sumos ir padalijamas pagal dalis.",
+    "tips": {
+      "title": "Patarimai",
+      "dismiss": "Slėpti patarimą",
+      "open": "Redaguoti",
+      "openYear": "Patikrinti nustatymus",
+      "yearMissing": "{year} m. neturi savų nustatymų, todėl naudojami {from} m. tarifai ir nuolaidos. Jei šiais metais kas nors pasikeitė, nukopijuokite ir pakoreguokite.",
+      "yearMissingDefault": "{year} m. neturi savų nustatymų, todėl naudojami bendrieji tarifai ir nuolaidos. Nustatykite juos šiems metams.",
+      "noCredits": "{name}: nenustatyta jokių mokesčio nuolaidų, net pagrindinės mokesčių mokėtojo nuolaidos.",
+      "noCreditsOne": "Mokesčių mokėtojui nenustatyta jokių mokesčio nuolaidų, net pagrindinės mokesčių mokėtojo nuolaidos.",
+      "capReached": "{name}: fiksuotos išlaidos pasiekė metinę ribą, todėl ją viršijančios pajamos apmokestinamos visos.",
+      "capReachedOne": "Fiksuotos išlaidos pasiekė metinę ribą, todėl ją viršijančios pajamos apmokestinamos visos.",
+      "highBand": "{name}: mokesčio bazė viršija 23 % tarifo ribą ({limit} per metus, proporcingai laikotarpiui). Sąmata naudoja tik pagrindinį tarifą, todėl tikrasis mokestis bus didesnis.",
+      "highBandOne": "Mokesčio bazė viršija 23 % tarifo ribą ({limit} per metus, proporcingai laikotarpiui). Sąmata naudoja tik pagrindinį tarifą, todėl tikrasis mokestis bus didesnis.",
+      "singleEarner": "Pajamų turi tik {name}. Jei mokesčius moka tik vienas iš jūsų, nustatykite šiems metams vieną mokesčių mokėtoją."
+    },
+    "sealed": {
+      "locked": "Į šią ataskaitą dar neįtraukti užšifruotų sumų dokumentai: {count, plural, one {# dokumentas} few {# dokumentai} many {# dokumento} other {# dokumentų}}. Atrakinkite saugyklą, ir ši naršyklė juos pridės.",
+      "unreadable": "{count, plural, one {Nepavyko atidaryti # dokumento} few {Nepavyko atidaryti # dokumentų} many {Nepavyko atidaryti # dokumento} other {Nepavyko atidaryti # dokumentų}}, todėl ataskaitoje rodomi tik neužšifruoti dokumentai.",
+      "failed": "Nepavyko įkelti užšifruotų dokumentų ({count}). Ataskaitoje rodomi tik neužšifruoti dokumentai. Pabandykite iš naujo įkelti puslapį."
+    },
+    "actual": {
+      "badgeActual": "faktiškai",
+      "badgeEstimate": "sąmata",
+      "note": "Eilutės, pažymėtos „faktiškai“, rodo, kiek iš tikrųjų sumokėta už {year} m., padalyta partneriams pagal jų pajamas.",
+      "noteProrated": "Eilutės, pažymėtos „faktiškai“, rodo šio laikotarpio dalį to, kas sumokėta už {year} m., pagal jo dalį metų pajamose, padalytą partneriams pagal jų pajamas."
+    }
   },
   "amounts": {
     "hide": "Slėpti sumas",
