@@ -1237,7 +1237,7 @@
       "paypal": {
         "connect": "Prijungti PayPal",
         "clientId": "Client ID",
-        "secret": "Secret",
+        "secret": "Slaptasis raktas",
         "credentialsHint": "developer.paypal.com → Apps & Credentials: sukurkite REST programėlę, įjunkite Transaction search ir nukopijuokite Client ID bei Secret. Skaitome tik gautus mokėjimus, o raktus saugome užšifruotus.",
         "sandbox": "Bandomoji paskyra (sandbox)",
         "sandboxHint": "Pažymėkite tik PayPal sandbox raktams. Jos mokėjimai netikri.",
@@ -3604,9 +3604,9 @@
         "fakturoid": {
           "lead": "Įkelkite tiesiai iš Fakturoid per API: sąskaitas, kontaktus ir originalius PDF. Prisijungimo duomenys naudojami tik šiam importui ir jų nesaugome. Po to drąsiai sugeneruokite naują Client secret Fakturoid.",
           "clientId": "Client ID",
-          "clientSecret": "Client secret",
+          "clientSecret": "Kliento slaptasis raktas",
           "account": "Paskyra (neprivaloma)",
-          "accountPlaceholder": "mycompany",
+          "accountPlaceholder": "manoimone",
           "accountHint": "Reikia tik jei turite daugiau nei vieną Fakturoid paskyrą. Tinka ir įklijuotas adresas iš naršyklės.",
           "privacy": "Iš Fakturoid tik skaitome ir ten nieko nekeičiame.",
           "source": "Iš Fakturoid įkelta dokumentų: {invoices}, kontaktų: {contacts}.",
@@ -4199,7 +4199,7 @@
       "syncDone": "Atlikta. Juodraščiai: {drafted}, išrašyta: {issued}, nepavyko: {failed}, įkelta: {uploaded}.",
       "confirmDisconnect": "Atjungti šią paskyrą? Ištrinsime prisijungimo duomenis, bet paliksime užsakymų įrašus, kad joks užsakymas nebūtų apmokestintas dukart.",
       "disconnected": "Atjungta",
-      "sandbox": "sandbox",
+      "sandbox": "bandomoji aplinka",
       "capInvalid": "Dienos riba turi būti nuo 1 iki 500.",
       "status": {
         "active": "Aktyvi",
@@ -18221,7 +18221,7 @@
       "e-invoice": "e. sąskaita internetinėje bankininkystėje",
       "e-lasku": "e. sąskaita internetinėje bankininkystėje (e-lasku)",
       "autogiro": "Autogiro tiesioginis debetas",
-      "direct_debit": "Direct Debit",
+      "direct_debit": "Tiesioginis debetas",
       "bank_transfer": "banko pavedimas",
       "fps": "FPS",
       "cheque": "čekis",
