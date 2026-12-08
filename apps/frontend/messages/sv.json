@@ -1,0 +1,894 @@
+{
+  "app": {
+    "name": "Billanta",
+    "tagline": "Fakturering och bokföring online för företag och frilansare",
+    "readOnlyRole": "Din roll är Endast läsning – du kan se dokument men inte ändra dem.",
+    "readOnly": {
+      "title": "Du kan bara visa det här",
+      "body": "Din behörighet i det här företaget låter dig inte skapa eller ändra dokument. Fråga ägaren eller en administratör om du behöver det.",
+      "back": "Tillbaka"
+    }
+  },
+  "nav": {
+    "dashboard": "Översikt",
+    "invoices": "Fakturor",
+    "expenses": "Utgifter",
+    "bank": "Bank",
+    "contacts": "Kontakter",
+    "settings": "Inställningar",
+    "billing": "Betalning",
+    "primaryNavigation": "Huvudnavigering",
+    "time": "Tid",
+    "reports": "Rapporter",
+    "activity": "Aktivitetslogg"
+  },
+  "theme": {
+    "toggle": "Byt tema",
+    "light": "Ljust läge",
+    "dark": "Mörkt läge",
+    "short": {
+      "system": "System",
+      "light": "Ljust",
+      "dark": "Mörkt"
+    }
+  },
+  "language": {
+    "label": "Språk",
+    "cs": "Čeština",
+    "sk": "Slovenčina",
+    "en": "English",
+    "de": "Deutsch",
+    "pl": "Polski",
+    "uk": "Українська",
+    "hu": "Magyar",
+    "ro": "Română",
+    "fr": "Français",
+    "es": "Español",
+    "it": "Italiano",
+    "nl": "Nederlands",
+    "pt": "Português"
+  },
+  "marketing": {
+    "nav": {
+      "features": "Funktioner",
+      "pricing": "Priser",
+      "login": "Logga in",
+      "signup": "Skapa konto",
+      "label": "Huvudnavigering",
+      "home": "Hem",
+      "start": "Kom igång",
+      "cities": "Städer",
+      "about": "Om oss",
+      "faq": "Vanliga frågor",
+      "guestInvoice": "Faktura utan registrering",
+      "createInvoice": "Skapa faktura",
+      "createInvoiceShort": "Faktura",
+      "search": "Sök",
+      "app": "App",
+      "account": "Konto",
+      "accountants": "För redovisningskonsulter",
+      "partners": "Partner",
+      "schools": "För skolor",
+      "creators": "För kreatörer",
+      "events": "För evenemang och communityn",
+      "forPartners": "För partner",
+      "firstInvoice": "Första fakturan",
+      "teamRoles": "Roller i teamet"
+    },
+    "hero": {
+      "title": "Fakturering online som håller koll på betalningarna",
+      "subtitle": "Skapa en faktura på en minut, till och med med rösten. Betalningar från banken matchas automatiskt.",
+      "cta": "Skapa ett gratiskonto",
+      "note": "Inget kort behövs. Eller hoppa över registreringen: <write>fyll i en faktura</write> · <voice>diktera en</voice>"
+    },
+    "heroSlides": {
+      "voice": {
+        "step": "Diktera",
+        "reply": "Ditt fakturautkast är klart att granska"
+      },
+      "send": {
+        "step": "Skicka",
+        "sent": "Skickad med QR-kod för betalning",
+        "sentLink": "Skickad med länk till fakturan"
+      },
+      "paid": {
+        "step": "Få betalt",
+        "title": "Inkommande betalning",
+        "matched": "Matchad mot faktura {number}"
+      }
+    },
+    "features": {
+      "title": "Allt du behöver för fakturering",
+      "isdoc": {
+        "title": "ISDOC-export",
+        "description": "Fakturor i ISDOC-format, klara för din redovisningskonsult och skattemyndigheten – inget manuellt omskrivande."
+      },
+      "aiVoice": {
+        "title": "Faktura från ett röstmeddelande",
+        "description": "Skicka ett röstmeddelande på Telegram eller WhatsApp så tar AI fram ett utkast som du granskar."
+      },
+      "compliance": {
+        "title": "Kontroll av obligatoriska uppgifter",
+        "description": "Innan du utfärdar en faktura kontrollerar vi att den innehåller allt som tjeckisk eller slovakisk moms- och handelslagstiftning kräver – organisationsnummer, momsregistreringsnummer, adresser, rader. Kunduppgifterna hämtas från ARES."
+      },
+      "multilang": {
+        "title": "Tjeckiska, slovakiska och engelska",
+        "description": "Hela appen och dina fakturor fungerar på tre språk från första dagen."
+      },
+      "qr": {
+        "title": "QR-kod för betalning på dina fakturor",
+        "cz": "Varje faktura har en QR Platba-kod. Kunden skannar den i sin bankapp och betalar.",
+        "sk": "Varje faktura har en PAY by square-kod. Kunden skannar den i sin bankapp och betalar.",
+        "epc": "Fakturor i euro har en EPC QR-kod för SEPA-överföring. Kunden skannar den i sin bankapp och betalar.",
+        "swiss": "Varje faktura får betalningsdelen av en schweizisk QR-faktura, som kundens bank kan läsa."
+      },
+      "bankSync": {
+        "title": "Betalningar från bank och PayPal matchas av sig själva",
+        "fio": "Koppla Fio, PayPal eller Stripe, eller ladda upp ett kontoutdrag från valfri bank – betalda fakturor markeras automatiskt.",
+        "other": "Koppla PayPal eller Stripe, eller ladda upp ett kontoutdrag från din bank – betalda fakturor markeras automatiskt."
+      },
+      "reminders": {
+        "title": "Påminnelser om förfallna fakturor",
+        "description": "När en faktura har förfallit får kunden en påminnelse med länk till fakturan och QR-betalning.",
+        "descriptionLink": "När en faktura har förfallit får kunden en påminnelse med länk till fakturan."
+      },
+      "vat": {
+        "title": "Momsdeklarationer från dina fakturor",
+        "cz": "Den tjeckiska momsdeklarationen, kontrollrapporten och sammanställningen som XML, klara att ladda upp till portalen EPO.",
+        "sk": "Den slovakiska momsdeklarationen, kontrollrapporten och sammanställningen som XML, klara att ladda upp till eDane.",
+        "titlePack": "Underlag för deklarationen från dina fakturor",
+        "pack": "För varje period ser du beloppet för varje ruta i din deklaration {form}."
+      },
+      "expenses": {
+        "title": "Kvitton från ett foto",
+        "description": "Fota ett kvitto eller ladda upp en PDF så fyller AI i leverantör, belopp, moms och förfallodatum."
+      },
+      "recurring": {
+        "title": "Återkommande fakturor och massfakturering",
+        "description": "Löpande avtal och hyra faktureras enligt schema, som utkast att kontrollera eller skickade automatiskt. Från en mall kan du fakturera många kunder på en gång."
+      },
+      "templates": {
+        "title": "Mallar och egna variabler",
+        "description": "Spara ett dokument som mall, redigera e-posttexter och lägg in variabler som '{number}' eller '{due_date}'."
+      },
+      "time": {
+        "title": "Tidrapportering",
+        "description": "Timer och manuella tidsposter per projekt. Gör ofakturerat arbete till en faktura med projektets timpris med ett klick."
+      },
+      "taxEstimate": {
+        "title": "Vad du får behålla",
+        "description": "Varje faktura visar ett ungefärligt belopp efter skatt och avgifter enligt tjeckiska regler för enskilda näringsidkare; för året även dina nästa förskott."
+      },
+      "currencies": {
+        "title": "Fakturor i utländsk valuta",
+        "description": "EUR, USD med flera. ČNB:s kurs för leveransdagen fylls i automatiskt och räknas om till CZK för momsen."
+      },
+      "clientPortal": {
+        "title": "Kundportal",
+        "description": "En permanent länk per kund: alla deras fakturor och offerter, vad som återstår att betala och vad som har förfallit."
+      },
+      "migration": {
+        "title": "Byt från en annan app",
+        "description": "Från BitFaktura och Fakturoid direkt via API med originalens PDF:er, från iDoklad eller Excel via CSV. Du ser en förhandsvisning innan något sparas."
+      },
+      "api": {
+        "title": "API och webhooks",
+        "description": "Ett REST-API med egna nycklar, webhooks till Slack, Discord eller ditt eget system och en kalender med förfallodatum."
+      },
+      "team": {
+        "title": "Team, redovisningskonsult, flera företag",
+        "description": "Bjud in kollegor och din redovisningskonsult med egna roller. Driv en enskild firma och ett aktiebolag från samma konto."
+      },
+      "auditLog": {
+        "title": "Ändringshistorik",
+        "description": "Vem ändrade vad och när, även ändringar gjorda av AI och via API. Ett utfärdat dokument kan bara rättas med angiven orsak."
+      },
+      "reports": {
+        "title": "Rapporter per period",
+        "description": "Intäkter, utgifter och största kunder för en månad, ett kvartal eller ett år, jämfört med föregående period."
+      },
+      "backups": {
+        "title": "Säkerhetskopior till din egen lagring",
+        "description": "Företagets data sparas regelbundet till Google Drive, din server via SFTP eller en webhook. Ladda ner allt med ett klick."
+      }
+    },
+    "howItWorks": {
+      "title": "Så fungerar det",
+      "steps": {
+        "capture": {
+          "title": "Diktera eller skriv",
+          "description": "Ett röstmeddelande på Telegram eller WhatsApp, ett foto av ett kvitto eller en enda mening. AI fyller i kunden från ARES och raderna.",
+          "highlight": "AI ingår även i gratisplanen"
+        },
+        "draft": {
+          "title": "Kontrollera utkastet",
+          "description": "Billanta kontrollerar obligatoriska uppgifter, moms och nummerserie. Inget utfärdas förrän du bekräftar.",
+          "highlight": "Kontroll av obligatoriska uppgifter"
+        },
+        "issue": {
+          "title": "Utfärda och skicka",
+          "description": "En PDF med QR-kod för betalning, ISDOC och UBL för Slovakien. Kunden får ett mejl med länk till fakturan.",
+          "highlight": "10 dokument i månaden gratis"
+        },
+        "getPaid": {
+          "title": "Betalningar matchas av sig själva",
+          "description": "Från Fio, PayPal, Stripe eller ett uppladdat kontoutdrag. Varje faktura visar vad du får behålla efter inkomstskatt och avgifter.",
+          "highlight": "Du behåller: nettobeloppet"
+        }
+      }
+    },
+    "finalCta": {
+      "title": "Börja med din första faktura",
+      "subtitle": "Gratis, inget kort behövs.",
+      "cta": "Skapa ett gratiskonto"
+    },
+    "footer": {
+      "tagline": "Modern fakturering för företag och frilansare.",
+      "product": {
+        "title": "Produkt",
+        "features": "Funktioner",
+        "pricing": "Priser",
+        "faq": "Vanliga frågor",
+        "guestInvoice": "Faktura utan registrering",
+        "compare": "Jämför med andra",
+        "firstInvoice": "Din första faktura",
+        "beginners": "För nybörjare",
+        "advanced": "För vana användare",
+        "teamRoles": "Roller i teamet",
+        "developers": "För utvecklare"
+      },
+      "company": {
+        "title": "Företaget",
+        "about": "Om oss",
+        "accountants": "För redovisningskonsulter",
+        "partners": "Partner",
+        "blog": "Blogg",
+        "schools": "För skolor",
+        "creators": "För kreatörer",
+        "events": "För evenemang och communityn",
+        "forPartners": "För partner",
+        "changelog": "Ändringslogg",
+        "feedback": "Idéer och färdplan",
+        "community": "Discord-community",
+        "hosting": "För hostingleverantörer"
+      },
+      "legal": {
+        "title": "Juridik",
+        "terms": "Användarvillkor",
+        "privacy": "Integritetspolicy",
+        "cookies": "Cookiepolicy",
+        "cookieSettings": "Cookieinställningar",
+        "dpa": "Personuppgiftsbiträdesavtal",
+        "refunds": "Återbetalningspolicy",
+        "contact": "Kontakt",
+        "confidential": "Konfidentiellt läge och säkerhet"
+      },
+      "account": {
+        "title": "Konto",
+        "login": "Logga in",
+        "signup": "Skapa konto",
+        "openApp": "Gå till appen"
+      },
+      "partners": {
+        "title": "Partner",
+        "all": "Alla partner"
+      },
+      "navLabel": "Länkar i sidfoten"
+    },
+    "seo": {
+      "title": "Billanta – gratis fakturering online för frilansare och småföretag",
+      "description": "Fakturering online för frilansare och småföretag. En faktura på en minut, till och med med rösten. Betalda fakturor matchas automatiskt och påminnelser skickas av sig själva. Kom igång gratis."
+    },
+    "faq": {
+      "title": "Vanliga frågor",
+      "items": {
+        "free": {
+          "q": "Vad kostar Billanta?",
+          "a": "Du kan börja gratis, utan kort, med 10 dokument i månaden. Betalplanerna börjar på {price} i månaden exkl. moms vid årsbetalning; se prissidan för detaljer."
+        },
+        "slovakia": {
+          "q": "Fungerar Billanta för Slovakien?",
+          "a": "Ja. Appen finns på slovakiska, hämtar kunder från det slovakiska registret RPO, sätter en PAY by square-kod på fakturorna och planerna prissätts i euro. I Plus-planen tar den fram den slovakiska momsdeklarationen, kontrollrapporten och sammanställningen för eDane. Den skapar redan UBL-e-fakturor (Peppol BIS 3.0); sändning via Peppol-nätverket för e-fakturakravet från 2027 är på gång."
+        },
+        "countries": {
+          "q": "Kan jag använda Billanta utanför Tjeckien och Slovakien?",
+          "aNone": "Inte än. Just nu kan du registrera dig med ett företag registrerat i Tjeckien eller Slovakien. Du kan ändå fakturera kunder var som helst, på deras språk och i deras valuta.",
+          "aOpen": "Ja. Företag från {countries} kan också registrera sig. Fakturorna använder ditt lands skatte-ID, momssatser och språk (eller engelska), och du ser ditt lands skattekalender. Återkommande fakturor, påminnelser, betalningsmatchning, kundportalen och API:et fungerar likadant överallt.",
+          "aXrechnung": "Tyska företag kan ladda ner XRechnung-filer.",
+          "aReturns": "I {countries} ser du siffrorna till din deklaration.",
+          "aOnly": "ISDOC, de tjeckiska och slovakiska skatteblanketterna och exporterna till Pohoda och Money S3 gäller bara tjeckiska och slovakiska företag."
+        },
+        "isdoc": {
+          "q": "Vad är ISDOC och varför behöver jag det?",
+          "a": "ISDOC är den tjeckiska standarden för elektroniska fakturor. Bokföringsprogram kan importera den automatiskt, så din redovisningskonsult behöver aldrig skriva av något."
+        },
+        "ares": {
+          "q": "Hur fungerar uppslaget i ARES?",
+          "a": "Ange ett organisationsnummer (IČO) så hämtar Billanta kundens namn, adress och momsregistreringsnummer direkt från det offentliga registret ARES. Inget behöver skrivas om och inga stavfel smyger sig in."
+        },
+        "voice": {
+          "q": "Kan jag diktera en faktura?",
+          "a": "Ja. Skicka ett röstmeddelande via Telegram eller WhatsApp så tar AI fram ett fakturautkast. Det blir slutgiltigt först när du själv har granskat och bekräftat det."
+        },
+        "data": {
+          "q": "Vad händer med mina uppgifter?",
+          "a": "Varje företags data hålls åtskild från alla andra företag i databasen. Du kan när som helst ladda ner en säkerhetskopia eller låta den sparas automatiskt till din egen lagring via inställningarna."
+        }
+      }
+    },
+    "compare": {
+      "title": "Jämfört med alternativen",
+      "lead": "Mer gratis, lägre pris och AI i varje plan.",
+      "more": "Fullständig jämförelse med Fakturoid, iDoklad och andra"
+    },
+    "notFound": {
+      "title": "Sidan finns inte här",
+      "body": "Länken kan vara gammal eller så innehåller adressen ett stavfel. Prova någon av de här i stället:"
+    },
+    "countryPicker": {
+      "label": "Ditt land",
+      "hint": "Exempel, funktioner och priser på webbplatsen följer landet du fakturerar från."
+    },
+    "countryScope": {
+      "compare": "Jämförelsen gäller appar och priser för företag i {market}.",
+      "compareLink": "Priser för {country}",
+      "templates": "Mallarna följer lagstiftningen i {law}. Fakturerar du från {country}? Redigeraren ställer in fakturan enligt det landets regler.",
+      "templatesLink": "Skapa en faktura från {country}",
+      "only": "Den här funktionen är för företag i {countries}.",
+      "ubl": "Företag från andra länder exporterar fakturor som UBL i stället.",
+      "qrNone": "Fakturor från {country} har ännu ingen QR-kod för betalning. Kunden betalar med bankuppgifterna på fakturan.",
+      "yourCountry": "Ditt land: {country}."
+    }
+  },
+  "auth": {
+    "signup": {
+      "title": "Skapa ett konto",
+      "subtitle": "Din första faktura är bara några minuter bort.",
+      "companyNameLabel": "Ditt namn eller företagsnamn",
+      "companyNamePlaceholder": "Anna Andersson eller Exempel AB",
+      "emailLabel": "E-post",
+      "emailPlaceholder": "du@epost.se",
+      "passwordLabel": "Lösenord",
+      "passwordPlaceholder": "Välj ett starkt lösenord",
+      "tosLabel": "Jag är minst 18 år, agerar som näringsidkare och godkänner <tos>användarvillkoren</tos>, inklusive ansvarsbegränsningen, och <dpa>personuppgiftsbiträdesavtalet</dpa>.",
+      "submit": "Skapa konto",
+      "emailTakenError": "Det finns redan ett konto med den här e-postadressen.",
+      "genericError": "Något gick fel. Försök igen.",
+      "rateLimitedError": "För många försök. Försök igen om en stund.",
+      "hasAccount": "Har du redan ett konto?",
+      "loginLink": "Logga in",
+      "companyNameHint": "Egenföretagare? Ditt eget namn räcker. Organisationsnummer (IČO) och faktureringsuppgifter lägger du till i nästa steg.",
+      "aboutYouLegend": "Om dig (valfritt)",
+      "managesClientsLabel": "Jag sköter bokföringen åt kunder",
+      "isTeacherLabel": "Jag är lärare",
+      "trialNote": "{days, plural, one {# dag} other {# dagar}} av {plan} gratis, inget kort. Den startar när du anger ditt organisationsnummer (IČO), sedan fortsätter du med Free-planen."
+    },
+    "login": {
+      "title": "Logga in",
+      "subtitle": "Välkommen tillbaka.",
+      "emailLabel": "E-post",
+      "emailPlaceholder": "du@epost.se",
+      "passwordLabel": "Lösenord",
+      "passwordPlaceholder": "Ditt lösenord",
+      "submit": "Logga in",
+      "orContinueWith": "eller fortsätt med",
+      "error": "Fel e-postadress eller lösenord.",
+      "noAccount": "Har du inget konto?",
+      "signupLink": "Registrera dig",
+      "forgotPasswordLink": "Glömt lösenordet?",
+      "continueWith": "Fortsätt med {provider}"
+    },
+    "forgotPassword": {
+      "title": "Glömt ditt lösenord?",
+      "subtitle": "Ange din e-postadress så skickar vi en länk för att återställa lösenordet.",
+      "emailLabel": "E-post",
+      "emailPlaceholder": "du@epost.se",
+      "submit": "Skicka återställningslänk",
+      "successMessage": "Om det finns ett konto med den här e-postadressen har vi skickat en länk för att återställa lösenordet. Kolla din inkorg (och skräpposten).",
+      "backToLogin": "Tillbaka till inloggningen"
+    },
+    "resetPassword": {
+      "title": "Återställ ditt lösenord",
+      "subtitle": "Välj ett nytt lösenord för ditt konto.",
+      "passwordLabel": "Nytt lösenord",
+      "passwordPlaceholder": "Välj ett starkt lösenord",
+      "confirmPasswordLabel": "Bekräfta nytt lösenord",
+      "confirmPasswordPlaceholder": "Skriv det igen",
+      "submit": "Återställ lösenord",
+      "mismatchError": "Lösenorden stämmer inte överens.",
+      "invalidInputError": "Lösenordet måste vara minst 8 tecken långt.",
+      "invalidTokenError": "Återställningslänken är ogiltig eller har gått ut.",
+      "genericError": "Något gick fel. Försök igen.",
+      "successMessage": "Ditt lösenord har återställts. Nu kan du logga in med det nya lösenordet.",
+      "goToLogin": "Gå till inloggningen",
+      "requestNewLink": "Begär en ny återställningslänk",
+      "rateLimitedError": "För många försök. Försök igen om en stund."
+    },
+    "twoFactor": {
+      "title": "Tvåstegsverifiering",
+      "subtitle": "Du loggar in som {email}. Ange den sexsiffriga koden från din autentiseringsapp.",
+      "codeLabel": "Verifieringskod",
+      "recoveryHint": "Har du inte telefonen till hands? Ange en av dina återställningskoder.",
+      "submit": "Verifiera",
+      "cancel": "Avbryt och logga ut",
+      "errors": {
+        "invalid_code": "Koden stämmer inte. Kontrollera klockan i telefonen och försök igen.",
+        "rate_limited": "För många försök. Försök igen om några minuter.",
+        "not_signed_in": "Din inloggning har gått ut. Logga in igen."
+      }
+    },
+    "passwordStrength": {
+      "label": "Lösenordets styrka: {level}",
+      "tooWeak": "för svagt",
+      "weak": "svagt",
+      "fair": "godtagbart",
+      "good": "bra",
+      "strong": "starkt"
+    }
+  },
+  "about": {
+    "title": "Om Billanta",
+    "lead": "Billanta är ett faktureringsverktyg online för frilansare och småföretag. Det började i Tjeckien och Slovakien, byggt på de öppna standarder som den lokala faktureringen redan bygger på, och är nu öppet för företag från ytterligare 20 länder.",
+    "whatTitle": "Vad Billanta gör",
+    "whatBody": "Billanta utfärdar fakturor med ditt lands momssatser och skatte-ID, håller ordning på nummerserien, matchar bankbetalningar och påminner kunder som inte har betalat. Du kan också diktera en faktura via Telegram eller WhatsApp: röstmeddelandet blir ett utkast som utfärdas först när du bekräftar det. Tjeckiska och slovakiska företag får dessutom ISDOC-export och företagsuppgifter från registren ARES och RPO.",
+    "whoTitle": "Vem det är till för",
+    "whoBody": "Vi bygger det för frilansare och småföretag som sköter faktureringen själva mellan kundmötena, inte för en ekonomiavdelning med egen IT.",
+    "whyTitle": "Varför vi byggde det",
+    "whyBody": "Faktureringen tog alltid längre tid än den borde: slå upp organisationsnummer i ARES, hålla koll på fakturanummer för hand, öppna datorn för en enda rad. Vi ville ha ett verktyg som gör det åt oss och lämnar ett enda jobb kvar: att kontrollera att fakturan stämmer.",
+    "seoTitle": "Om Billanta – fakturering med ISDOC, ARES och QR"
+  },
+  "common": {
+    "comingSoonBody": "Den här delen håller på att byggas.",
+    "logOut": "Logga ut",
+    "accountMenu": "Kontomeny",
+    "moreInfo": "Mer information",
+    "userMenu": {
+      "profile": "Min profil",
+      "company": "Företagsuppgifter",
+      "team": "Team",
+      "exports": "Exporter till redovisningskonsult",
+      "billing": "Abonnemang",
+      "settings": "Inställningar",
+      "companies": "Företag",
+      "addCompany": "Lägg till företag",
+      "manageCompanies": "Hantera företag",
+      "activity": "Aktivitetslogg",
+      "referrals": "Bjud in och tjäna krediter",
+      "website": "Billantas webbplats",
+      "classroom": "Klassrum",
+      "admin": "Billanta-admin"
+    },
+    "installApp": {
+      "label": "Installera appen",
+      "iosTitle": "Lägg till på hemskärmen (iPhone/iPad)",
+      "iosBody": "Tryck på Dela-ikonen i Safari (fyrkanten med en pil) och välj ”Lägg till på hemskärmen”. Sedan öppnas appen i helskärm som vilken app som helst.",
+      "manualTitle": "Installera appen",
+      "manualBody": "Öppna webbläsarens meny (⋮ eller ⋯) och välj ”Installera app” eller ”Lägg till på hemskärmen”. I Chrome och Edge på datorn finns också en installationsikon till höger i adressfältet.",
+      "ok": "Uppfattat"
+    },
+    "close": "Stäng",
+    "showPassword": "Visa lösenord",
+    "hidePassword": "Dölj lösenord",
+    "moreActions": "Fler åtgärder",
+    "actionErrors": {
+      "forbidden": "Din roll i det här företaget tillåter inte det här.",
+      "not_found": "Posten finns inte längre. Ladda om sidan.",
+      "server_error": "Något gick fel på servern. Försök igen.",
+      "transaction_not_unmatched": "Den här betalningen är redan matchad eller hanterad.",
+      "transaction_not_incoming": "Det här fungerar bara för inkommande betalningar.",
+      "transaction_not_outgoing": "Det här fungerar bara för utgående betalningar.",
+      "invoice_already_linked": "Fakturan är redan matchad mot en annan betalning.",
+      "contact_not_found": "Kontakten finns inte längre.",
+      "contact_in_use": "Kontakten används på dokument och kan inte tas bort."
+    }
+  },
+  "mobile": {
+    "more": "Mer",
+    "explore": "Utforska",
+    "language": "Språk",
+    "appearance": "Utseende",
+    "create": "Skapa",
+    "groupWork": "Arbete",
+    "groupAccount": "Konto",
+    "groupProduct": "Produkt",
+    "groupResources": "Resurser",
+    "groupPartners": "Redovisningskonsulter och partner",
+    "groupHelp": "Hjälp"
+  },
+  "pricing": {
+    "title": "Priser",
+    "lead": "Börja gratis, inget kort behövs. Gå upp en plan när du behöver det.",
+    "seoTitle": "Priser för fakturering – börja gratis",
+    "metaDescription": "Billantas priser: Free med 10 dokument i månaden, Start från {start}, Plus med AI från {plus} och Business för team. Inget kort behövs, priser exkl. moms.",
+    "yearly": "Årsvis",
+    "monthly": "Månadsvis",
+    "yearlySave": "2 månader gratis",
+    "currency": "Valuta",
+    "period": "Fakturering",
+    "perMonth": "/ mån",
+    "billedYearly": "faktureras årsvis, {total}",
+    "billedMonthly": "faktureras månadsvis",
+    "forever": "för alltid",
+    "popular": "Mest populär",
+    "vatNote": "Priserna är exklusive moms. Byt eller säg upp din plan när du vill.",
+    "aiKeyNote": "Har du en egen AI-nyckel? Koppla den i inställningarna och betala din leverantör direkt för AI-funktionerna, utan planens gränser.",
+    "plans": {
+      "free": {
+        "name": "Free",
+        "tagline": "För att testa och för enstaka fakturor",
+        "cta": "Börja gratis",
+        "features": {
+          "docs": "10 dokument i månaden ingår",
+          "users": "1 användare + redovisningskonsult",
+          "isdoc": "ISDOC, QR-betalning, registeruppslag och VIES",
+          "ai": "5 AI-krediter i månaden",
+          "czTax": "Bevakning av momsgränsen och skattekalender",
+          "timeBackups": "Tidrapportering och säkerhetskopior",
+          "csv": "CSV-export av fakturor och utgifter"
+        }
+      },
+      "start": {
+        "name": "Start",
+        "tagline": "För frilansare som fakturerar regelbundet",
+        "cta": "Välj Start",
+        "features": {
+          "unlimited": "Obegränsat antal dokument",
+          "bankPaypal": "Matchning av betalningar från bank och PayPal",
+          "reminders": "Automatiska påminnelser",
+          "recurringPortal": "Återkommande fakturor och kundportal",
+          "incomeTax": "Underlag för inkomstskatten",
+          "pohoda": "Export till Pohoda och Money S3",
+          "api1k": "API och webhooks (1 000 anrop)",
+          "ai30": "30 AI-krediter i månaden",
+          "accountantFree": "Gratis åtkomst för redovisningskonsult",
+          "noFooter": "Fakturor utan Billanta-sidfot"
+        }
+      },
+      "plus": {
+        "name": "Plus",
+        "tagline": "AI gör det mesta av jobbet",
+        "cta": "Välj Plus",
+        "features": {
+          "allStart": "Allt i Start",
+          "ai150": "150 AI-krediter i månaden",
+          "vatFilings": "Momsdeklaration, kontrollrapport och sammanställning för CZ och SK",
+          "cards": "Kortbetalning på fakturor",
+          "users3": "3 användare + redovisningskonsult",
+          "api10k": "API och webhooks (10 000 anrop)",
+          "priority": "Prioriterad support"
+        }
+      },
+      "business": {
+        "name": "Business",
+        "tagline": "För team och flera företag",
+        "cta": "Välj Business",
+        "features": {
+          "allPlus": "Allt i Plus",
+          "netIncome": "Fördelning av nettoinkomst mellan upp till 10 delägare",
+          "users10": "10 användare med roller",
+          "ai500": "500 AI-krediter i månaden",
+          "api50k": "API och webhooks (50 000 anrop)",
+          "priority": "Prioriterad support"
+        }
+      }
+    },
+    "limitsNote": "Free omfattar 10 dokument i månaden; kreditfakturor räknas inte. Du kan prova exporten till Pohoda eller Money S3 en gång i månaden och momsfilerna en gång.",
+    "aiCreditNote": "En AI-kredit = en faktura från ett röst- eller textmeddelande, eller ett kvitto som läses av från ett foto.",
+    "compare": {
+      "title": "Jämför planer",
+      "feature": "Funktion",
+      "yes": "Ja",
+      "no": "Nej",
+      "groups": {
+        "invoicing": "Fakturering",
+        "payments": "Betalningar och bank",
+        "ai": "AI",
+        "tax": "Skatt och redovisningskonsult",
+        "team": "Team och data"
+      },
+      "rows": {
+        "docs": "Dokument per månad",
+        "types": "Fakturor, förskottsfakturor, kreditfakturor och offerter",
+        "isdoc": "ISDOC, QR-betalning, registeruppslag och VIES",
+        "currencies": "Utländska valutor med centralbankskurser",
+        "languages": "Dokument på {count} språk",
+        "recurring": "Återkommande fakturor",
+        "reminders": "Påminnelser om förfallna fakturor",
+        "bank": "Matchning av bankbetalningar",
+        "paypal": "Synkning med PayPal",
+        "portal": "Kundportal",
+        "cards": "Kortbetalning på fakturor",
+        "aiCredits": "AI-krediter per månad",
+        "voice": "Fakturor från röst- och textmeddelanden",
+        "receipts": "Kvitton från ett foto",
+        "ownKey": "Egen AI-nyckel, utan gräns",
+        "vatLimit": "Bevakning av momsgränsen och skattekalender",
+        "annual": "Underlag för inkomstskatten",
+        "vatFilings": "Momsdeklaration, kontrollrapport och sammanställning (CZ)",
+        "accountantExport": "Export till redovisningskonsult",
+        "users": "Användare",
+        "companies": "Företag under ett konto",
+        "api": "API (anrop per månad)",
+        "time": "Tidrapportering",
+        "backups": "Säkerhetskopior (Google Drive, SFTP, krypterat, nedladdning)",
+        "support": "Support",
+        "invoiceLock": "Lösenordsskyddade fakturor",
+        "brandFooter": "Ingen sidfot ”Skapad med Billanta”",
+        "stripe": "Synkning av Stripe-betalningar",
+        "vatFilingsSk": "Momsdeklaration, kontrollrapport och sammanställning (SK)",
+        "netIncome": "Nettoinkomst: delägare i fördelningen",
+        "webhooks": "Webhooks",
+        "packCalendar": "Skattekalender – {country}",
+        "returnSummary": "Sammanfattning av deklarationen {form}",
+        "csvExport": "CSV-export av fakturor och utgifter"
+      },
+      "cell": {
+        "docsFree": "10",
+        "unlimited": "Obegränsat",
+        "twoTemplates": "2 aktiva scheman",
+        "manual": "Manuellt",
+        "automatic": "Automatiskt",
+        "csvPlus": "CSV, Pohoda, Money S3",
+        "threeAccountant": "3 + redovisningskonsult",
+        "email": "E-post",
+        "priority": "Prioriterad",
+        "onScreen": "På skärmen",
+        "oneDownload": "1 nedladdning på prov",
+        "csvTaste": "CSV, Pohoda och Money S3 en gång i månaden",
+        "oneAccountant": "1 + redovisningskonsult",
+        "tenAccountant": "10 + redovisningskonsult",
+        "ownPlan": "Upp till 10, var och en med egen plan"
+      },
+      "swipe": "Svep tabellen i sidled för att se alla planer.",
+      "addonHint": "Mer med ett tillägg"
+    },
+    "compareCompetitors": "Så står sig Billanta mot Fakturoid, iDoklad och andra",
+    "trialNote": "{days, plural, one {# dag} other {# dagar}} av {plan} gratis, en gång per organisationsnummer (IČO). Därefter går företaget automatiskt över till Free och alla data finns kvar.",
+    "trialCard": "De första {days, plural, one {# dagen} other {# dagarna}} gratis, inget kort",
+    "methods": {
+      "title": "Så betalar du",
+      "card": {
+        "title": "Med kort",
+        "body": "Priserna ovan gäller abonnemang med kort, Apple Pay eller Google Pay. Det förnyas automatiskt och du kan säga upp det när du vill."
+      },
+      "transfer": {
+        "title": "Med banköverföring",
+        "body": "För en månad eller ett år mot en förskottsfaktura med QR-kod, {percent} % dyrare, eftersom vi matchar betalningarna för hand. Inget förnyas automatiskt."
+      }
+    },
+    "transferPrice": "med överföring {price} / mån",
+    "transferCzkOnly": "Banköverföring sker endast i tjeckiska kronor.",
+    "faq": {
+      "title": "Frågor om priser",
+      "items": [
+        {
+          "q": "Är Billanta gratis?",
+          "a": "Ja. Free-planen har ingen tidsgräns och kräver inget kort. Den omfattar 10 dokument i månaden. Behöver du fler har Start ingen dokumentgräns. ISDOC, QR-betalningar och företagsuppslag i registret ARES ingår i alla planer.",
+          "aOther": "Ja. Free-planen har ingen tidsgräns och kräver inget kort. Den omfattar 10 dokument i månaden. Behöver du fler har Start ingen dokumentgräns."
+        },
+        {
+          "q": "Ingår moms i priserna?",
+          "a": "Nej, alla priser visas exklusive moms."
+        },
+        {
+          "q": "Kan jag byta eller säga upp min plan när som helst?",
+          "a": "Ja. Ett kortabonnemang kan sägas upp när som helst och planen gäller till slutet av den betalda perioden. Du kan ladda ner en säkerhetskopia av dina data i alla planer."
+        },
+        {
+          "q": "Kan jag betala med banköverföring?",
+          "a": "Ja, en månad eller ett år i förskott mot en förskottsfaktura, {percent} % mer än med kort, eftersom vi matchar de betalningarna för hand. Banköverföring sker endast i tjeckiska kronor."
+        },
+        {
+          "q": "Vad är en AI-kredit?",
+          "a": "En faktura som tas fram från ett röst- eller textmeddelande, eller ett kvitto som läses av. Med en egen AI-nyckel betalar du din AI-leverantör direkt, utan planens gränser."
+        },
+        {
+          "q": "Behöver min redovisningskonsult en egen plan?",
+          "a": "Nej. I alla planer, även Free, kan upp till 2 redovisningskonsulter få gratis åtkomst till ditt företag."
+        },
+        {
+          "q": "Varför står det ”Skapad med Billanta” på fakturorna?",
+          "a": "I gratisplanen har varje dokument en liten länk till Billanta i sidfoten på PDF:en, mejlet och onlinefakturan. Det är så Free-planen betalar sig. I en betalplan och under provperioden kan du stänga av den under fakturor i Inställningar."
+        },
+        {
+          "q": "Vad händer om dokumenten eller AI-krediterna tar slut?",
+          "a": "Köp ett engångspaket: 10 dokument för {documentsPack} i Free-planen eller 50 AI-krediter för {aiCreditsPack} i valfri plan. Ett paket går inte ut och används först när planens månadsgräns är förbrukad."
+        },
+        {
+          "q": "Kan jag lägga till användare eller företag utan en större plan?",
+          "a": "Ja. I Plus och Business kan du lägga till en användare för {extraUser} i månaden, i betalplanerna en delägare i nettoinkomstfördelningen för {extraPartner} och i alla planer 10 företag till för {companySlots} i månaden. Säg upp ett tillägg när du vill.",
+          "aOther": "Ja. I Plus och Business kan du lägga till en användare för {extraUser} i månaden och i alla planer 10 företag till för {companySlots} i månaden. Säg upp ett tillägg när du vill."
+        }
+      ]
+    },
+    "addons": {
+      "title": "Paket och tillägg",
+      "lead": "Saknar du bara lite? Du behöver inte gå upp en plan. Köp ett engångspaket eller ett månadstillägg i appen under Plan och betalning.",
+      "packsTitle": "Engångspaket",
+      "recurringTitle": "Månadstillägg",
+      "transferPrice": "med överföring {price}",
+      "allPlans": "I alla planer",
+      "forPlans": "I {plans}",
+      "notes": {
+        "packs": "Paket går inte ut och används först när planens månadsgräns är förbrukad.",
+        "recurring": "Månadstillägg betalas så länge du använder dem och kan sägas upp när som helst.",
+        "payment": "Med kort betalar du en gång eller tillsammans med abonnemanget. Med banköverföring mot förskottsfaktura i tjeckiska kronor, {percent} % mer.",
+        "business": "Betalplaner och tillägg säljs till företag med IČO eller ett momsregistreringsnummer i EU. Priserna är exklusive moms."
+      },
+      "packs": {
+        "documents": {
+          "name": "10 dokument",
+          "body": "Tio extra dokument när månadsgränsen är förbrukad."
+        },
+        "ai_credits": {
+          "name": "50 AI-krediter",
+          "body": "För AI-funktioner när månadens krediter tar slut."
+        },
+        "api_requests": {
+          "name": "10 000 API-anrop",
+          "body": "För API-integrationer när månadsgränsen tar slut."
+        },
+        "vat_filings": {
+          "name": "En nedladdning av momsfiler",
+          "body": "Momsdeklaration, kontrollrapport och sammanställning för en period, utan att byta plan."
+        },
+        "accounting_export": {
+          "name": "En export till redovisningskonsult",
+          "body": "En export till din redovisningskonsult utöver månadens."
+        }
+      },
+      "recurring": {
+        "extra_user": {
+          "name": "Extra användare",
+          "body": "En teammedlem till utöver de platser som ingår i din plan."
+        },
+        "extra_partner": {
+          "name": "Extra delägare",
+          "body": "En delägare till i fördelningen av nettoinkomsten."
+        },
+        "company_slots": {
+          "name": "10 företagsplatser",
+          "body": "Skapa 10 företag till som ägare."
+        }
+      },
+      "currencyNote": "Paket och tillägg prissätts bara i euro och kronor, så de kan ännu inte läggas till en plan som betalas i {currency}."
+    },
+    "standards": {
+      "ubl": "UBL-e-faktura",
+      "xrechnung": "XRechnung",
+      "ksef": "KSeF-fil",
+      "epcQr": "EPC QR-kod för betalning",
+      "vies": "Kontroll av momsnummer i VIES"
+    },
+    "packTax": {
+      "calendar": "Skattekalender – {country}",
+      "calendarReturn": "Skattekalender och sammanfattning av deklarationen {form} – {country}",
+      "return": "Sammanfattning av deklarationen {form}"
+    },
+    "limitsNotePack": "Free omfattar 10 dokument i månaden; kreditfakturor räknas inte.",
+    "notOnSale": "Vi säljer ännu inga betalplaner till företag i det här landet. Free fungerar överallt, utan tidsgräns.",
+    "countryLabel": "Ditt företags land"
+  },
+  "cookies": {
+    "banner": {
+      "title": "Cookies",
+      "body": "Vi behöver nödvändiga cookies för att webbplatsen ska fungera. Analys (Microsoft Clarity, Google Analytics och en anteckning om var du kom ifrån) hjälper oss att förbättra den – den slår vi bara på med ditt samtycke.",
+      "more": "Så använder vi cookies",
+      "accept": "Godkänn alla",
+      "reject": "Bara nödvändiga",
+      "settings": "Inställningar",
+      "save": "Spara val",
+      "necessary": "Nödvändiga",
+      "necessaryHint": "Inloggning, språk, ditt cookieval, koden från en länk du följt. Alltid på.",
+      "analytics": "Analys",
+      "analyticsHint": "Microsoft Clarity: anonyma värmekartor och sessionsinspelningar av de publika sidorna. Google Analytics: besöksstatistik för de publika sidorna (vilka sidor som läses och varifrån besökarna kommer), utan annonsfunktioner. Plus var du först kom ifrån (kampanjkälla eller länkande webbplats), som sparas med ditt konto om du registrerar dig.",
+      "saved": "Cookieinställningarna har sparats",
+      "bodyDefault": "Vi behöver nödvändiga cookies för att webbplatsen ska fungera. Analys (Microsoft Clarity, Google Analytics och en anteckning om var du kom ifrån) hjälper oss att förbättra den och är på som standard i din region – du kan stänga av den här."
+    },
+    "page": {
+      "title": "Cookiepolicy",
+      "intro": "Vilka cookies och liknande lagring Billanta använder, vad var och en är till för och hur länge den finns kvar.",
+      "columns": {
+        "name": "Namn",
+        "purpose": "Syfte",
+        "category": "Kategori",
+        "duration": "Lagringstid"
+      },
+      "categories": {
+        "necessary": "Nödvändiga",
+        "functional": "Funktionella",
+        "analytics": "Analys"
+      },
+      "rows": {
+        "session": {
+          "purpose": "Håller dig inloggad. Demon och elever som går med i en klass använder samma cookie.",
+          "duration": "30 dagar; för en demo eller klass, tills den avslutas"
+        },
+        "csrf": {
+          "purpose": "Skyddar inloggningsformuläret mot förfalskning och skickar dig tillbaka till sidan du kom från.",
+          "duration": "Tills webbläsaren stängs"
+        },
+        "oauth": {
+          "purpose": "Säkrar inloggning med Google eller en annan leverantör. Bara medan du loggar in.",
+          "duration": "15 minuter"
+        },
+        "tenant": {
+          "purpose": "Kommer ihåg vilket företag du arbetar i inne i appen.",
+          "duration": "1 år; för en demo eller klass, tills den avslutas"
+        },
+        "demoTransfer": {
+          "purpose": "Låter dig ta med demodata till ett nyskapat konto.",
+          "duration": "Tills demon avslutas"
+        },
+        "locale": {
+          "purpose": "Kommer ihåg ditt språk.",
+          "duration": "Tills webbläsaren stängs"
+        },
+        "consent": {
+          "purpose": "Sparar ditt val i den här cookiedialogen.",
+          "duration": "6 månader"
+        },
+        "region": {
+          "purpose": "Kommer ihåg om analys kräver samtycke i din region, så att det inte slås upp vid varje besök (i webbläsaren, skickas aldrig till servern).",
+          "duration": "7 dagar"
+        },
+        "theme": {
+          "purpose": "Kommer ihåg ljust eller mörkt tema (i webbläsaren, skickas aldrig till servern).",
+          "duration": "Tills den raderas"
+        },
+        "referral": {
+          "purpose": "Värvningskoden från en länk som en annan användare bjöd in dig med, så att deras belöning krediteras när du registrerar dig. Bara när du kommer via en sådan länk.",
+          "duration": "30 dagar eller tills den används"
+        },
+        "promo": {
+          "purpose": "En kampanj- eller evenemangskod från en länk (?promo= eller /join/KOD), så att den gäller för ditt nya företag. Bara när du kommer via en sådan länk.",
+          "duration": "30 dagar eller tills den används"
+        },
+        "switch": {
+          "purpose": "Appen du byter från (en länk ”Byt från…” till registreringen), så att välkomstskärmen erbjuder import därifrån. Bara när du registrerar dig via en sådan länk.",
+          "duration": "30 dagar"
+        },
+        "invoiceFilters": {
+          "purpose": "Snabbfilter för fakturalistan i appen.",
+          "duration": "1 år"
+        },
+        "preferences": {
+          "purpose": "Små val och ofärdig inmatning i appen och verktygen: hopfällda avsnitt, diagramtyp, stängda tips, leverantörsuppgifter i fakturaformuläret utan registrering. De stannar i webbläsaren och skickas aldrig till servern.",
+          "duration": "Tills de raderas eller fliken stängs"
+        },
+        "attribution": {
+          "purpose": "Var du först kom ifrån: kampanjtaggar (utm_*), webbplatsen som länkade hit (bara domänen) och första sidan. Sparas med ditt konto när du registrerar dig, så att vi vet vilka kanaler som fungerar. Bara med samtycke till analys.",
+          "duration": "90 dagar"
+        },
+        "clarity": {
+          "purpose": "Microsoft Clarity: trafikmätning, värmekartor och sessionsinspelningar. Bara med samtycke.",
+          "duration": "1 dag till 1 år"
+        },
+        "googleAnalytics": {
+          "purpose": "Google Analytics: besöksstatistik (skiljer återkommande besökare åt och håller sessionen). Inga annonsfunktioner, inget användar-ID. Bara med samtycke.",
+          "duration": "13 månader"
+        },
+        "country": {
+          "purpose": "Landet du valde i sidhuvudet, så att exempel, funktioner och priser stämmer med det. Bara när du väljer ett.",
+          "duration": "1 år"
+        }
+      },
+      "functionalNote": "Funktionella cookies skapas bara när du använder en länk som behöver dem (en inbjudan, en kampanjkod, byte från en annan app) eller gör ett val i appen, och tjänar bara det du avsåg med länken eller valet. Därför ber vi inte om samtycke för dem. Vi delar dem inte med någon.",
+      "analyticsNote": "Analyscookies används bara på de publika sidorna (startsidan, priser, informationssidor). Ingen analys körs någonsin inne i appen, där du arbetar med fakturor och kunddata. I EU/EES, Storbritannien, Schweiz, Brasilien, Kanada och de amerikanska delstater där inspelning av ett besök kräver alla parters samtycke (t.ex. Kalifornien, Pennsylvania, Florida, Washington) slår vi bara på dem med ditt samtycke; om vi inte kan avgöra var du befinner dig frågar vi också. På andra platser körs de som standard och du kan stänga av dem när som helst. Din plats uppskattas bara utifrån det land och den delstat som nätverket som levererar webbplatsen rapporterar, och den sparas inte. Clarity drivs av Microsoft; data kan behandlas utanför EU enligt EU-US Data Privacy Framework. Google Analytics tillhandahålls av Google Ireland Ltd. tillsammans med Google LLC; data kan även behandlas i USA enligt EU-US Data Privacy Framework. Vi använder det utan annonsfunktioner och utan Google-signaler, och vi skickar inget användar-ID, ingen e-postadress och inga fakturadata. Om din webbläsare skickar en Global Privacy Control-signal (GPC) behandlar vi den överallt som ”Bara nödvändiga” och visar inte cookiebannern alls.",
+      "attributionNote": "Var du kom ifrån (billanta_src) sparas ingenstans innan du samtycker: det finns bara i den öppna sidans minne, och cookien skrivs först när du tillåter analys. Om du nekar eller drar tillbaka samtycket raderar vi den.",
+      "schoolsNote": "På sidorna för skolor (/for-schools), för att gå med i en klass (/join) och i en elevs klassåtkomst kör vi ingen analys alls, inte ens med samtycke: barn använder dem och kan inte själva ge ett giltigt samtycke. Cookiebannern öppnas inte av sig själv där.",
+      "withdraw": "Du kan ändra eller dra tillbaka ditt samtycke när som helst med knappen nedan eller länken ”Cookieinställningar” i sidfoten.",
+      "change": "Ändra cookieinställningar",
+      "seoTitle": "Policy för cookies och lagring"
+    }
+  },
+  "toasts": {
+    "invoiceCreated": "Fakturautkastet har sparats",
+    "saved": "Sparat",
+    "emailChanged": "Din e-postadress har ändrats. Logga in med den nya adressen nästa gång.",
+    "emailChangeTaken": "Adressen har under tiden tagits av ett annat konto.",
+    "emailChangeInvalid": "Länken är ogiltig eller har gått ut. Begär ändringen igen.",
+    "emailVerified": "E-postadressen är bekräftad. Tack!",
+    "emailVerifyInvalid": "Länken är ogiltig eller har gått ut. Skicka en ny från översikten."
+  }
+}
