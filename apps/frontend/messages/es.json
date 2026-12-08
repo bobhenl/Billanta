@@ -2088,6 +2088,14 @@
           "non_payer": "{source} no le registra como sujeto pasivo de IVA.",
           "registry": "El registro de sujetos pasivos de IVA",
           "apply": "Establecer: {status}"
+        },
+        "pack": {
+          "title": "Registro de {tax}",
+          "payer": "Registrado a efectos de {tax}",
+          "payerHint": "Factura con {tax} y presenta las declaraciones correspondientes.",
+          "non_payer": "No registrado a efectos de {tax}",
+          "non_payerHint": "Factura sin {tax}.",
+          "none": "En su país no existe IVA ni GST, así que sus facturas no llevan ningún impuesto."
         }
       },
       "advances": {

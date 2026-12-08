@@ -223,7 +223,9 @@ export function checkPackRequirements(pack: CountryPack, input: InvoiceRequireme
       case 'customer_vat_id':
         if (!c || !blank(c.dic)) break;
         // Reverse charge and intra-EU supplies cannot go out without it; elsewhere the buyer may simply have none.
-        if (input.reverseCharge || r.when === 'cross_border') add(r.rule, 'customer', 'dicMissingReverse');
+        // A seller outside the EU (GB) needs it only for some supplies to an EU buyer (NI goods), which
+        // the form cannot tell from a service outside the scope of its VAT, so that stays a warning.
+        if (input.reverseCharge || (r.when === 'cross_border' && pack.euMember)) add(r.rule, 'customer', 'dicMissingReverse');
         else add(r.rule, 'customer', 'dicMissing', 'warning');
         break;
       case 'line_description':

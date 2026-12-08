@@ -397,6 +397,8 @@ export function InvoiceForm({
   const [reverseChargeOpened, setReverseChargeOpened] = useState(Boolean(template?.reverseCharge));
   const foreignBuyerVat = /^[A-Z]{2}/i.test(customerDic?.trim() ?? '') && !customerDic!.trim().toUpperCase().startsWith(sellerCountry === 'GR' ? 'EL' : sellerCountry.toUpperCase());
   const showReverseCharge = reverseChargeOpened || reverseCharge || foreignBuyerVat;
+  // US sales tax and HK have no reverse charge; a document that already has it keeps the box to untick it.
+  const reverseChargeOffered = vatPayer && (countryFeatures(sellerCountry).reverseCharge || reverseCharge);
   const domesticReverseCharge = vatPayer && reverseCharge && countryFeatures(sellerCountry).domesticReverseChargeCodes && /^CZ/i.test(customerDic?.trim() ?? '');
   // bitfaktura-style "I enter prices incl. VAT"; the default lives in Settings → Invoices.
   const [grossPrices, setGrossPricesState] = useState(defaults.prefs.pricesIncludeVat);
@@ -1959,7 +1961,7 @@ export function InvoiceForm({
           ) : (
             <div className="flex flex-wrap gap-1.5">{chip('language', t('settings.language'))}</div>
           )}
-          {vatPayer && !showReverseCharge && (
+          {reverseChargeOffered && !showReverseCharge && (
             <div className="flex flex-wrap gap-1.5">
               <button
                 type="button"
@@ -1971,7 +1973,7 @@ export function InvoiceForm({
               </button>
             </div>
           )}
-          {vatPayer && showReverseCharge && (
+          {reverseChargeOffered && showReverseCharge && (
             <label data-field="reverseCharge" className="flex items-start gap-2.5 text-sm">
               <input type="checkbox" checked={reverseCharge} onChange={(e) => setReverseCharge(e.target.checked)} className="mt-0.5 h-4 w-4 accent-primary" />
               <InfoHint hint={t('settings.reverseChargeHint')}>

@@ -190,6 +190,12 @@ export interface CountryFeatures {
   packReturnSummary: boolean;
   /** The domestic reverse-charge codes of the Czech kontrolní hlášení. */
   domesticReverseChargeCodes: boolean;
+  /**
+   * The reverse-charge option on the invoice form. Off where the pack has no
+   * VAT-style tax to shift (US sales tax, HK with no consumption tax): ticking
+   * it would only drop the tax and print a note no law there knows.
+   */
+  reverseCharge: boolean;
   /** Poland only: the KSeF FA(3) file the company uploads itself (generateKsefFa3Xml). */
   ksefFile: boolean;
   /** The pack's e-invoicing lists XRechnung (Germany): the XRechnung UBL file and the Leitweg-ID of public buyers. */
@@ -221,6 +227,7 @@ export function countryFeatures(code: string | null | undefined): CountryFeature
     packTaxCalendar: !legacy && hasPackTaxCalendar(upper),
     packReturnSummary: !legacy && countryPack(upper)?.returnSummary != null,
     domesticReverseChargeCodes: cz,
+    reverseCharge: !hasNoReverseCharge(upper),
     ksefFile: upper === 'PL',
     xrechnung: formats.has('xrechnung'),
     hybridPdf: formats.has('zugferd') ? 'zugferd' : formats.has('facturx') ? 'facturx' : null,
@@ -335,16 +342,46 @@ const EU_REVERSE_CHARGE_EN = 'Reverse charge – the customer accounts for the V
  * when that is not English, the English line too, because the buyer sits in
  * another member state. The pack's own wording first (DE "Steuerschuldnerschaft
  * des Leistungsempfängers" is prescribed by § 14a Abs. 5 UStG), else the
- * directive's. Null for CZ / SK, whose PDF keeps its § 92a / § 69 texts.
+ * directive's. Null for CZ / SK, whose PDF keeps its § 92a / § 69 texts,
+ * and for a pack with no VAT-style tax (US, HK), where the EU wording would
+ * be wrong.
  */
 export function reverseChargeWording(sellerCountry: string | null | undefined, lang: string, kind: 'cross_border' | 'domestic' = 'cross_border'): string[] | null {
   const upper = (sellerCountry ?? '').trim().toUpperCase();
-  if (isActiveCountry(upper)) return null;
+  if (isActiveCountry(upper) || hasNoReverseCharge(upper)) return null;
   const note = packFor(upper)?.indirectTax.reverseChargeNote;
   const text = kind === 'domestic' ? note?.domestic ?? note?.crossBorder : note?.crossBorder;
   if (!text) return [EU_REVERSE_CHARGE_EN];
   const local = localized(text, lang);
   return local === text.en || lang === 'en' ? [text.en] : [local, text.en];
+}
+
+/**
+ * A pack whose tax has no reverse charge: US sales tax is owed by the seller
+ * or self-assessed as use tax by the buyer, never shifted on the invoice, and
+ * HK has no consumption tax at all.
+ */
+export function hasNoReverseCharge(code: string | null | undefined): boolean {
+  const kind = packFor(code)?.indirectTax.kind;
+  return kind === 'sales_tax' || kind === 'none';
+}
+
+/**
+ * What the seller block of a pack-country invoice says when the seller is not
+ * registered for the tax. The pack's own exemption note first (CA, CH, JP…).
+ * A VAT or GST country without one gets a plain English statement, so the
+ * buyer sees why no tax is charged ("Not registered for GST." in AU, NZ, SG);
+ * in other languages the caller keeps its label. False where any such line
+ * would mislead: a US seller has no single registration (each state's permit
+ * is separate) and HK has no consumption tax. Null for CZ / SK.
+ */
+export function unregisteredSellerNote(sellerCountry: string | null | undefined, lang: string): string | false | null {
+  const pack = packFor(sellerCountry);
+  if (!pack) return null;
+  if (hasNoReverseCharge(sellerCountry)) return false;
+  const own = smallBusinessNote(sellerCountry, lang);
+  if (own) return own;
+  return lang === 'en' ? `Not registered for ${localized(pack.indirectTax.name, 'en')}.` : null;
 }
 
 /** The pack's small-business exemption note (Kleinunternehmer, franchise en base…), for a seller that does not charge VAT. */
@@ -357,6 +394,20 @@ export function smallBusinessNote(sellerCountry: string | null | undefined, lang
 export function indirectTaxName(code: string | null | undefined, lang: string): string | null {
   const pack = packFor(code);
   return pack && pack.indirectTax.kind !== 'none' ? localized(pack.indirectTax.name, lang) : null;
+}
+
+/**
+ * The tax's name for column headings and totals in one document language:
+ * the pack's short form where it sets one for that language (CA 'TPS/TVH' in
+ * French, CH 'MWST' in German), the English name for English. Null otherwise,
+ * so the label keeps the language's own word (a French "TVA" stays on an AU
+ * invoice rather than turning into "GST").
+ */
+export function indirectTaxShortName(code: string | null | undefined, lang: string): string | null {
+  const tax = packFor(code)?.indirectTax;
+  if (!tax || tax.kind === 'none') return null;
+  const base = lang.split('-')[0]!;
+  return tax.shortName?.[lang] ?? tax.shortName?.[base] ?? (base === 'en' ? tax.name.en : null);
 }
 
 /**

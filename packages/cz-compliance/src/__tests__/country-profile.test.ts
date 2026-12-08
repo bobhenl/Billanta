@@ -45,9 +45,9 @@ describe('features', () => {
   it('keeps CZ/SK-only features to CZ and SK', () => {
     expect(countryFeatures('CZ')).toMatchObject({ registryLookup: true, vatFilings: true, isdoc: true, eet: true, dataBox: true });
     expect(countryFeatures('SK')).toMatchObject({ registryLookup: true, vatFilings: true, isdoc: true, eet: false, dataBox: false });
-    // DE has its own reviewed tax calendar and its e-invoice formats, none of the CZ/SK features.
+    // DE has its own reviewed tax calendar, its e-invoice formats and reverse charge, none of the CZ/SK features.
     const de = countryFeatures('DE');
-    expect(Object.entries(de).every(([k, v]) => (k === 'hybridPdf' ? v === 'zugferd' : v === (k === 'packTaxCalendar' || k === 'xrechnung')))).toBe(true);
+    expect(Object.entries(de).every(([k, v]) => (k === 'hybridPdf' ? v === 'zugferd' : v === (k === 'packTaxCalendar' || k === 'xrechnung' || k === 'reverseCharge')))).toBe(true);
     expect(countryFeatures('AT').xrechnung).toBe(false);
     expect(countryFeatures('CZ').xrechnung).toBe(false);
     expect(countryFeatures('PL')).toMatchObject({ ksefFile: true, isdoc: false });

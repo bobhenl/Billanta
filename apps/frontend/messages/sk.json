@@ -2089,6 +2089,14 @@
           "non_payer": "{source} vás ako platiteľa DPH nevedie.",
           "registry": "Register platiteľov DPH",
           "apply": "Nastaviť: {status}"
+        },
+        "pack": {
+          "title": "Registrácia k {tax}",
+          "payer": "Platiteľ {tax}",
+          "payerHint": "Na faktúrach účtujete {tax} a podávate k nej priznania.",
+          "non_payer": "Neplatiteľ {tax}",
+          "non_payerHint": "Fakturujete bez {tax}.",
+          "none": "Vo vašej krajine sa DPH ani GST neplatí, faktúry preto žiadnu daň neobsahujú."
         }
       },
       "advances": {

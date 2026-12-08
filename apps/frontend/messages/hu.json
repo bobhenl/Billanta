@@ -2088,6 +2088,14 @@
           "non_payer": "A(z) {source} szerint Ön nem ÁFA-alany.",
           "registry": "Az ÁFA-alanyok nyilvántartása",
           "apply": "Beállítás erre: {status}"
+        },
+        "pack": {
+          "title": "{tax}-regisztráció",
+          "payer": "{tax} szerint regisztrált",
+          "payerHint": "A számláin {tax}-t számít fel, és beadja a bevallásokat.",
+          "non_payer": "{tax} szerint nem regisztrált",
+          "non_payerHint": "{tax} nélkül számláz.",
+          "none": "Az Ön országában nincs sem ÁFA, sem GST, ezért a számlái nem tartalmaznak adót."
         }
       },
       "advances": {

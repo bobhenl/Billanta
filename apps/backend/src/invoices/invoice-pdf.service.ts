@@ -14,7 +14,6 @@ import {
   generateSpaydString,
   isEuCrossBorderReverseCharge,
   isEuReverseChargeService,
-  indirectTaxName,
   isPackReducedRate,
   packReducedRateMark,
   packTaxRounding,
@@ -24,7 +23,9 @@ import {
   paymentQrScheme,
   paymentQrSchemeFor,
   reverseChargeWording,
-  smallBusinessNote,
+  unregisteredSellerNote,
+  hasNoReverseCharge,
+  indirectTaxShortName,
   taxIdFields,
   taxIdLabel,
   qrInvoiceForSpayd,
@@ -427,11 +428,19 @@ export function bilingualLabels(primary: Labels, second: Labels): Labels {
   return join(primary, second) as Labels;
 }
 
-/** English labels name the pack's own tax ("GST summary" in AU, NZ, CA, SG); other languages and CZ / SK keep theirs. */
+/** The word for VAT in a language's labels, which a pack's own tax name replaces. */
+const GENERIC_TAX_WORD: Partial<Record<Lang, RegExp>> = { en: /VAT/, fr: /TVA/, it: /IVA/, de: /USt\.|Umsatzsteuer/ };
+
+/**
+ * Labels that name the pack's own tax ("GST summary" in AU, NZ, SG, "TPS/TVH"
+ * in French for CA, "MWST" in German for CH and LI), in each language the pack
+ * names it in; other languages and CZ / SK keep theirs.
+ */
 export function packLabels(labels: Labels, country: string | null | undefined, lang: Lang): Labels {
-  const name = lang === "en" ? indirectTaxName(country, lang) : null;
-  if (!name || name === "VAT") return labels;
-  const swap = (v: string) => v.replace("VAT", name);
+  const word = GENERIC_TAX_WORD[lang];
+  const name = word ? indirectTaxShortName(country, lang) : null;
+  if (!word || !name || name === labels.vat.match(word)?.[0]) return labels;
+  const swap = (v: string) => v.replace(word, name);
   return { ...labels, vat: swap(labels.vat), vatRecap: swap(labels.vatRecap), vatInHome: swap(labels.vatInHome) } as Labels;
 }
 
@@ -1057,14 +1066,17 @@ export class InvoicePdfService {
             .filter((f) => f.column === "tax_ids" && f.requiredOnInvoice && contact.taxIds?.[f.key])
             .map((f) => ({ text: f.format ? f.format(contact.taxIds[f.key]!, lang) : `${localized(f.label, lang)}: ${contact.taxIds[f.key]}` }))
         : [];
-    const nonPayerNote = (pack ? smallBusinessNote(sellerCountry, lang) : null) ?? t.nonVatPayer;
+    // "Not a VAT payer" is a Czech idea; a pack says it its own way, or not at all where there is
+    // no registration to speak of (US sales tax, HK).
+    const packNote = pack ? unregisteredSellerNote(sellerCountry, lang) : null;
+    const nonPayerNote = packNote === false ? null : (packNote ?? t.nonVatPayer);
     const supplier = [
       ...address(tenant.addressStreet, tenant.addressCity, displayPostalCode(tenant.addressPostalCode, sellerCountry)),
       ...(foreignBuyer ? [{ text: countryName(sellerCountry, lang) }] : []),
       ...(tenant.ico ? [{ text: `${ownLabel("ico")}: ${tenant.ico}` }] : []),
       ...(tenant.dic && ownDic ? [{ text: `${ownLabel("dic")}: ${tenant.dic}` }] : []),
       ...extraIds,
-      ...(!tenant.dicVatPayer ? [{ text: nonPayerNote, ...(pack ? { width: 240 } : {}) }] : []),
+      ...(!tenant.dicVatPayer && nonPayerNote ? [{ text: nonPayerNote, ...(pack ? { width: 240 } : {}) }] : []),
       // The trade or commercial register entry describes the seller, so it sits with the seller.
       ...(tenant.registryNote ? [{ text: fillTemplate(tenant.registryNote, vars), width: 240 }] : []),
       ...(tenant.email ? [{ text: tenant.email }] : []),
@@ -1225,6 +1237,8 @@ export class InvoicePdfService {
    */
   private reverseChargeNote(t: Labels, invoice: InvoiceRow, tenant: TenantRow, contact: ContactRow | undefined, lang: Lang): string | null {
     const kind = reverseChargeNoteKind(invoice, tenant, contact);
+    // US sales tax and HK have nothing to shift, so neither the EU nor the Czech wording fits.
+    if (hasNoReverseCharge(tenantTaxCountry(tenant))) return null;
     // A pack country prints its own prescribed wording (plus the English line for the buyer abroad).
     const packWording = kind ? reverseChargeWording(tenantTaxCountry(tenant), lang, kind === "eu" ? "cross_border" : "domestic") : null;
     if (packWording) return packWording.join(BILINGUAL_SEPARATOR);

@@ -2088,6 +2088,14 @@
           "non_payer": "{source} nie podaje Cię jako podatnika VAT.",
           "registry": "Rejestr podatników VAT",
           "apply": "Ustaw na: {status}"
+        },
+        "pack": {
+          "title": "Rejestracja do {tax}",
+          "payer": "Zarejestrowany do {tax}",
+          "payerHint": "Doliczasz {tax} na fakturach i składasz deklaracje.",
+          "non_payer": "Niezarejestrowany do {tax}",
+          "non_payerHint": "Wystawiasz faktury bez {tax}.",
+          "none": "W twoim kraju nie ma VAT ani GST, więc faktury nie zawierają podatku."
         }
       },
       "advances": {

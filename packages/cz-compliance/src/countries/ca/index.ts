@@ -150,6 +150,8 @@ export const CA: CountryPack = {
   indirectTax: {
     kind: 'gst',
     name: { en: 'GST/HST', fr: 'TPS/TVH' },
+    // A French label would otherwise say TVA, the French VAT, not the federal TPS/TVH.
+    shortName: { fr: 'TPS/TVH' },
     rateSets: [
       {
         // Excise Tax Act s. 165(1); 5 % since 1 January 2008. Zero-rated supplies: Schedule VI.
