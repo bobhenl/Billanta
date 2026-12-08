@@ -12388,6 +12388,53 @@
       "none": "Nežinomas šaltinis"
     }
   },
+  "adminAccountants": {
+    "title": "Buhalterių katalogas – peržiūra",
+    "description": "Nauji ir redaguoti įrašai kataloge nerodomi, kol jų nepatvirtinate.",
+    "loadError": "Nepavyko įkelti įrašų.",
+    "statusLabel": "Įrašo būsena",
+    "status": {
+      "pending": "Peržiūrėti",
+      "approved": "Patvirtinta",
+      "rejected": "Atmesta",
+      "withdrawn": "Atsiimta"
+    },
+    "empty": "Čia nieko nėra.",
+    "updated": "redaguota {date}",
+    "ico": "Įmonės kodas",
+    "fields": {
+      "places": "Vietovė",
+      "services": "Paslaugos",
+      "languages": "Kalbos",
+      "price": "Kaina",
+      "contact": "Kontaktai"
+    },
+    "note": "Pastaba buhalteriui",
+    "notePlaceholder": "Nebūtina. Atmesdami nurodykite priežastį.",
+    "approve": "Patvirtinti",
+    "reject": "Atmesti",
+    "approved": "Įrašas patvirtintas.",
+    "rejected": "Įrašas atmestas.",
+    "changed": "Buhalteris per tą laiką redagavo įrašą. Įkelta nauja versija, peržiūrėkite ją dar kartą.",
+    "failed": "Veiksmas nepavyko",
+    "withdrawnHint": "Buhalteris atsiėmė įrašą. Vėl peržiūrėti galėsite, kai jis jį išsaugos.",
+    "partner": {
+      "label": "Partnerių programa",
+      "status": {
+        "none": "Neprašyta",
+        "pending": "Laukia patvirtinimo",
+        "approved": "Patvirtinta",
+        "rejected": "Atmesta"
+      },
+      "withListing": "Kartu patvirtinti ir buhalterių partnerių programą",
+      "approve": "Patvirtinti partnerių programą",
+      "reject": "Atmesti partnerių programą",
+      "revoke": "Atšaukti partnerių programą",
+      "approvedToast": "Partnerių programa patvirtinta.",
+      "rejectedToast": "Partnerių programa atmesta.",
+      "notReviewable": "Partnerių programą galima patvirtinti tik su patvirtintu įrašu."
+    }
+  },
   "annualEstimate": {
     "year": "Metai",
     "incomeCzk": "Metų pajamos (CZK)",
@@ -12991,6 +13038,53 @@
       "not_found": "Klasės neįjungtos.",
       "forbidden": "Užklausa atmesta. Įkelkite puslapį iš naujo ir bandykite dar kartą."
     }
+  },
+  "adminClassroom": {
+    "title": "Klasė – mokytojų paraiškos",
+    "description": "Patikrinkite mokyklą ir mokytoją. Patvirtinus taip pat patvirtinama mokykla ir jos el. pašto domenas.",
+    "loadError": "Nepavyko įkelti paraiškų.",
+    "empty": "Paraiškų nėra.",
+    "status": {
+      "pending": "Laukia",
+      "approved": "Patvirtinta",
+      "rejected": "Atmesta"
+    },
+    "emailVerified": "el. paštas patvirtintas",
+    "emailUnverified": "el. paštas nepatvirtintas",
+    "ico": "Kodas",
+    "fields": {
+      "school": "Mokykla",
+      "address": "Adresas",
+      "web": "Svetainė",
+      "schoolState": "Mokyklos būsena",
+      "subject": "Dalykas",
+      "expectedStudents": "Mokiniai",
+      "invited": "Kvietimas",
+      "note": "Pastaba"
+    },
+    "verification": {
+      "pending": "nepatvirtinta",
+      "verified": "patvirtinta",
+      "rejected": "atmesta"
+    },
+    "suspended": "sustabdyta",
+    "invitedYes": "pakvietė kolega iš mokyklos",
+    "domain": "Mokyklos el. pašto domenas",
+    "domainHint": "Kolegos iš šio domeno patvirtinami automatiškai. Įveskite jį tik patikrinę, kad jis priklauso mokyklai (ne gmail ir panašūs).",
+    "note": "Pastaba",
+    "noteHint": "Atmetus ji išsiunčiama mokytojui el. paštu.",
+    "approve": "Patvirtinti",
+    "reject": "Atmesti",
+    "approved": "Mokytojas patvirtintas.",
+    "rejected": "Paraiška atmesta.",
+    "suspend": "Sustabdyti mokyklą",
+    "unsuspend": "Atkurti mokyklą",
+    "suspendConfirm": "Sustabdyti mokyklą „{school}“? Visos jos klasės užsidarys naujiems mokiniams, o mokytojai praras prieigą prie mokinių įmonių.",
+    "suspendedDone": "Mokykla sustabdyta.",
+    "unsuspended": "Mokykla atkurta.",
+    "failed": "Nepavyko",
+    "rejectConfirm": "Atmesti: {name}? Jo klasės baigsis ir 30 dienų liks tik skaitymui, o jis bus pašalintas iš kitų klasių.",
+    "manage": "Tvarkyti"
   },
   "offline": {
     "offline": "Neprisijungta",
@@ -13834,6 +13928,61 @@
       "contactTitle": "Gaukite kodą savo prekybininkams",
       "contactBody": "Papasakokite apie savo platformą ir prekybininkus. Atsiųsime kodą, QR kodą ir trumpą tekstą, kurį galėsite naudoti."
     }
+  },
+  "adminPosters": {
+    "title": "Plakatai ir skrajutės",
+    "description": "A4 ir A5 plakatai bei A6 skrajutės su QR kodu mokykloms, kūrėjams, renginiams ir savivaldybių skelbimų lentoms. Paruošta spausdinti, ir nespalvotai.",
+    "fields": {
+      "template": "Auditorija",
+      "lang": "Plakato kalba",
+      "target": "Kur veda QR kodas",
+      "size": "Formatas",
+      "promo": "Akcijos kodas (nebūtina)",
+      "event": "Renginio pavadinimas (nebūtina)",
+      "tabs": "Nuplėšiamos juostelės"
+    },
+    "templates": {
+      "school": "Mokyklos",
+      "courses": "Perkvalifikavimo ir verslo pradžios kursai",
+      "creators": "Kūrėjai ir laisvai samdomi",
+      "communities": "Smulkiojo verslo bendruomenės",
+      "event": "Renginiai (seminaras, susitikimas)",
+      "coworking": "Bendradarbystės erdvės (nariams)",
+      "local": "Vietiniai amatininkai (skelbimų lenta)",
+      "expats": "Užsieniečiai (angliškai)",
+      "generic": "Bendras"
+    },
+    "langs": {
+      "cs": "Čekų",
+      "sk": "Slovakų",
+      "en": "Anglų"
+    },
+    "targets": {
+      "demo": "Demonstracija",
+      "pricing": "Kainos",
+      "signup": "Registracija",
+      "home": "Pagrindinis puslapis",
+      "forSchools": "Mokyklų puslapis",
+      "forCreators": "Kūrėjų puslapis",
+      "events": "Renginių puslapis",
+      "forCourses": "Kursams (/for-courses)",
+      "forCommunities": "Bendruomenėms (/for-communities)",
+      "forExpats": "Užsieniečiams (/for-expats)"
+    },
+    "sizes": {
+      "a4": "A4 plakatas",
+      "a3": "A3 plakatas",
+      "a5": "A5 plakatas",
+      "a6": "A6 skrajutė",
+      "a6x4": "A6 skrajutė, 4 viename A4 lape"
+    },
+    "eventPlaceholder": "pvz., Startup Weekend Brno",
+    "tabsHint": "Nuplėšiamos juostelės su QR kodu ir adresu skelbimų lentoms.",
+    "apply": "Atnaujinti peržiūrą",
+    "print": "Spausdinti",
+    "printHint": "Spausdinimo lange nustatykite 100 % mastelį ir išjunkite antraštes bei poraštes. PDF failui pasirinkite „Išsaugoti kaip PDF“.",
+    "qrTarget": "QR kodas veda į:",
+    "promoHint": "Su kodu QR veda į /join/KODAS, o kodas atspausdinamas dideliu šriftu, kad žmonės galėtų jį įvesti."
   },
   "posters": {
     "scan": "Nuskenuokite arba apsilankykite",
@@ -15005,6 +15154,52 @@
         "user_not_found": "Paskyra nerasta.",
         "failed": "Išsaugoti nepavyko."
       }
+    }
+  },
+  "adminNewsletter": {
+    "title": "Naujienlaiškis",
+    "description": "Naujienos prenumeratoriams su patvirtintu sutikimu. Numeris siunčiamas dalimis per el. pašto eilę, visada su atsisakymo nuoroda.",
+    "loadError": "Nepavyko įkelti naujienlaiškio.",
+    "stats": "Prenumeratoriai",
+    "statuses": {
+      "pending": "Laukia patvirtinimo",
+      "confirmed": "Patvirtinta",
+      "unsubscribed": "Atsisakė"
+    },
+    "topicCounts": "Pagal temą (patvirtinti)",
+    "newIssue": "Naujas numeris",
+    "draftFromBlog": "Juodraštis iš tinklaraščio ir terminų",
+    "locale": "Kalba",
+    "country": "Šalis",
+    "allCountries": "Čekija ir Slovakija",
+    "topics": "Temos (kas gauna)",
+    "subject": "Tema",
+    "body": "Tekstas (markdown: ## antraštė, - punktai, **paryškinta**, [nuoroda](https://…))",
+    "save": "Išsaugoti juodraštį",
+    "delete": "Ištrinti",
+    "deleteConfirm": "Ištrinti šį juodraštį?",
+    "preview": "Peržiūra",
+    "send": "Siųsti",
+    "sendConfirm": "Siųsti šį numerį prenumeratoriams ({count})? To atšaukti negalima.",
+    "audience": "Gavėjų: {count}",
+    "queued": "Eilėje: {count}",
+    "issues": "Numeriai",
+    "noIssues": "Numerių dar nėra.",
+    "issueStatuses": {
+      "draft": "Juodraštis",
+      "sending": "Siunčiama",
+      "sent": "Išsiųsta"
+    },
+    "edit": "Redaguoti",
+    "close": "Uždaryti",
+    "saved": "Išsaugota",
+    "sendStarted": "Siuntimas pradėtas",
+    "errors": {
+      "issue_not_editable": "Išsiųsto numerio redaguoti negalima.",
+      "issue_already_sent": "Numeris jau išsiųstas.",
+      "issue_not_found": "Numeris nerastas.",
+      "unsubscribe_unavailable": "Trūksta atsisakymo nuorodų pasirašymo rakto.",
+      "failed": "Veiksmas nepavyko."
     }
   },
   "embeds": {
@@ -17556,6 +17751,41 @@
       "curl": "Tas pats su curl:"
     }
   },
+  "adminOAuthClients": {
+    "title": "Platformos programos",
+    "description": "Programos, galinčios siūlyti „Prijungti Billanta“. Programos išjungiamos, bet niekada netrinamos.",
+    "loadError": "Nepavyko įkelti programų.",
+    "new": "Užregistruoti programą",
+    "newTitle": "Nauja programa",
+    "editTitle": "Redaguoti programą",
+    "edit": "Redaguoti",
+    "rotate": "Nauja paslaptis",
+    "disable": "Išjungti",
+    "enable": "Įjungti",
+    "disabled": "(išjungta)",
+    "public": "vieša programa, be paslapties",
+    "empty": "Nė viena programa dar neužregistruota.",
+    "cancel": "Atšaukti",
+    "save": "Išsaugoti",
+    "saved": "Išsaugota.",
+    "created": "Programa užregistruota: {clientId}",
+    "saveFailed": "Neišsaugota: {error}",
+    "confirmDisable": "Išjungti „{name}“? Visi jos prieigos raktai iškart nustos veikti.",
+    "confirmRotate": "Sukurti naują paslaptį programai „{name}“? Dabartinė iškart nustos veikti.",
+    "secretTitle": "Kliento paslaptis: {clientId}",
+    "secretWarning": "Nukopijuokite ją dabar ir saugiai nusiųskite kūrėjui. Daugiau ji nebus rodoma.",
+    "copy": "Kopijuoti",
+    "done": "Baigta",
+    "fields": {
+      "name": "Naudotojams rodomas pavadinimas",
+      "homepage": "Svetainė",
+      "redirectUris": "Peradresavimo URI",
+      "redirectUrisHint": "Po vieną eilutėje. Turi tiksliai sutapti. Tik https arba http per localhost.",
+      "confidential": "Serverio programa su kliento paslaptimi",
+      "confidentialHint": "Nežymėkite mobiliajai ar naršyklės programai, kuri negali saugoti paslapties.",
+      "scopes": "Leidimai, kurių programa gali prašyti"
+    }
+  },
   "changelog": {
     "seoTitle": "Billanta pakeitimų žurnalas – ką pridėjome ir ištaisėme",
     "title": "Pakeitimų žurnalas",
@@ -17661,6 +17891,120 @@
       "rate_limited": "Per daug užklausų vienu metu. Bandykite po akimirkos.",
       "voting_closed": "Balsavimas už šį elementą uždarytas.",
       "not_signed_in": "Pirmiausia prisijunkite."
+    }
+  },
+  "adminChangelog": {
+    "title": "Pakeitimų žurnalas",
+    "description": "Kiekvienas pakeitimas turi po vieną eilutę kiekvienai kalbai su bendru serijos raktu. Paskelbus pirmąją eilutę, ji paskelbiama Discord, jei nustatytas webhook.",
+    "new": "Naujas įrašas",
+    "empty": "Įrašų dar nėra.",
+    "announced": "paskelbta Discord",
+    "addTranslation": "Pridėti vertimą",
+    "published": "Paskelbta",
+    "draft": "Juodraštis",
+    "editTitle": "Redaguoti įrašą",
+    "fields": {
+      "locale": "Kalba",
+      "kind": "Tipas",
+      "publishedAt": "Paskelbimo data",
+      "slug": "Slug (URL)",
+      "seriesKey": "Serijos raktas",
+      "title": "Pavadinimas",
+      "body": "Tekstas (Markdown)"
+    },
+    "seriesHint": "To paties pakeitimo vertimai turi bendrą serijos raktą. Tuščias raktas = slug.",
+    "edit": "Redaguoti",
+    "preview": "Peržiūra",
+    "bodyHint": "Markdown, kaip tinklaraštyje. Pirmoji pastraipa – programėlėje rodoma ištrauka.",
+    "save": "Išsaugoti",
+    "saved": "Išsaugota.",
+    "publish": "Paskelbti",
+    "publishedToast": "Paskelbta.",
+    "unpublish": "Atšaukti paskelbimą",
+    "unpublished": "Paskelbimas atšauktas.",
+    "delete": "Ištrinti",
+    "deleteConfirm": "Ištrinti šią eilutę? To atšaukti negalima.",
+    "deleted": "Ištrinta.",
+    "announcedHint": "Šis pakeitimas jau paskelbtas Discord.",
+    "notAnnouncedHint": "Discord dar nepaskelbta (webhook nenustatytas arba skelbimas nepavyko).",
+    "errors": {
+      "generic": "Išsaugoti nepavyko.",
+      "slug_taken": "Toks slug šia kalba jau yra.",
+      "series_locale_taken": "Ši serija šia kalba jau turi eilutę."
+    }
+  },
+  "adminFeedback": {
+    "title": "Atsiliepimai",
+    "description": "Tvirtinkite idėjas viešai lentai, skaitykite pranešimus apie klaidas ir nustatykite būsenas. Perkėlus elementą į Suplanuota, Padaryta ar Atmesta, autoriui vieną kartą išsiunčiamas el. laiškas, nebent jis tai išjungė.",
+    "filter": "Filtruoti pagal peržiūrą",
+    "filters": {
+      "pending": "Peržiūrėti",
+      "approved": "Patvirtinta",
+      "rejected": "Atmesta",
+      "all": "Visi"
+    },
+    "empty": "Čia nieko nėra.",
+    "reviewed": {
+      "pending": "Grąžinta peržiūrai.",
+      "approved": "Patvirtinta.",
+      "rejected": "Atmesta."
+    },
+    "votes": "{n, plural, =1 {# balsas} one {# balsas} few {# balsai} many {# balso} other {# balsų}}",
+    "author": "Autorius",
+    "page": "Puslapis",
+    "mailed": "Laiškas išsiųstas būsenai",
+    "approve": "Paskelbti",
+    "accept": "Priimti",
+    "reject": "Atmesti",
+    "delete": "Ištrinti",
+    "deleteConfirm": "Ištrinti šį elementą ir jo balsus?",
+    "deleted": "Ištrinta.",
+    "bugPrivate": "Pranešimai apie klaidas niekada nerodomi viešai, net ir priimti.",
+    "status": "Būsena",
+    "note": "Komandos pastaba (vieša)",
+    "saveStatus": "Išsaugoti būseną",
+    "statusSaved": "Būsena išsaugota.",
+    "statusSavedMailed": "Būsena išsaugota, autoriui išsiųstas laiškas.",
+    "mailHint": "Autorius gauna daugiausia vieną laišką kiekvienai būsenai.",
+    "errors": {
+      "generic": "Veiksmas nepavyko."
+    }
+  },
+  "adminSiteBanner": {
+    "title": "Svetainės juosta",
+    "description": "Vienas pranešimas svetainės ir programėlės viršuje. Lankytojai gali jį uždaryti, jis vėl rodomas pasikeitus tekstui ar galiojimo pabaigai.",
+    "live": "Juosta dabar rodoma.",
+    "hidden": "Juosta dabar nerodoma.",
+    "fields": {
+      "enabled": "Rodyti juostą",
+      "preset": "Paruoštas tekstas",
+      "severity": "Spalva",
+      "at": "Priežiūros laikas",
+      "customText": "Savas tekstas",
+      "expiresAt": "Slėpti po"
+    },
+    "presets": {
+      "none": "Nėra (tik savas tekstas)",
+      "maintenance": "Planuojami priežiūros darbai",
+      "incident": "Techninės problemos",
+      "new_feature": "Nauja funkcija"
+    },
+    "severities": {
+      "info": "Informacija",
+      "warn": "Įspėjimas",
+      "err": "Sutrikimas"
+    },
+    "customTextHint": "Rodomas toks, koks yra, visomis kalbomis, todėl rašykite čekiškai ir angliškai arba naudokite tik paruoštą tekstą.",
+    "expiresHint": "Tuščia – rodoma, kol išjungsite.",
+    "preview": "Peržiūra",
+    "previewEmpty": "Pasirinkite paruoštą tekstą arba parašykite savo.",
+    "save": "Išsaugoti",
+    "savedLive": "Išsaugota. Juosta rodoma.",
+    "savedHidden": "Išsaugota. Juosta nerodoma.",
+    "errors": {
+      "generic": "Išsaugoti nepavyko.",
+      "empty_banner": "Įjungtai juostai reikia paruošto ar savo teksto.",
+      "maintenance_needs_time": "Įveskite priežiūros laiką."
     }
   },
   "nationalEInvoice": {
