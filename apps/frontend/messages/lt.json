@@ -612,7 +612,315 @@
       ]
     },
     "privacy": {
-      "title": "Privatumo politika"
+      "title": "Privatumo politika",
+      "intro": "Kaip Billanta tvarko paskyrų naudotojų, svetainės lankytojų ir sąskaitose nurodytų klientų asmens duomenis (BDAR).",
+      "sections": [
+        {
+          "title": "Duomenų valdytojas ir tvarkytojas",
+          "body": [
+            "Paskyrų naudotojų ir svetainės lankytojų asmens duomenų valdytojas yra {operator}.",
+            "Klientų duomenų, kuriuos naudotojai įveda į paslaugą (kontaktai, sąskaitos), valdytojas yra naudotojas, o Billanta yra tik duomenų tvarkytoja pagal Duomenų tvarkymo sutartį (DPA).",
+            "Klasės režimo mokinių duomenų valdytoja yra mokykla, žr. 16 skirsnį."
+          ]
+        },
+        {
+          "title": "Kokius duomenis tvarkome",
+          "body": [
+            "Paskyros duomenys: vardas, el. paštas, slaptažodžio maiša arba Google prisijungimo tapatybė, vaidmuo komandoje, nustatymai.",
+            "Įmonės ir sąskaitų duomenys: įmonės pavadinimas, įmonės kodas, PVM mokėtojo kodas, adresas, banko sąskaita, logotipas, išrašyti dokumentai, mokėjimai, išlaidos.",
+            "Klientų duomenys dokumentuose: pavadinimai, įmonių kodai, PVM mokėtojo kodai, adresai, kontaktinių asmenų el. paštai ir telefono numeriai.",
+            "Techniniai duomenys: IP adresas, naršyklės tipas, prisijungimų įrašai ir saugumo žurnalai. Analitika – tik gavus sutikimą, žr. 7 skirsnį.",
+            "Naudojant DI funkcijas: balso žinutės, tekstai ir dokumentų nuotraukos, kurias naudotojas siunčia apdoroti."
+          ]
+        },
+        {
+          "title": "Tikslai ir teisiniai pagrindai",
+          "body": [
+            "Paslaugos teikimas pagal sutartį (BDAR 6 straipsnio 1 dalies b punktas).",
+            "Teisinės prievolės, visų pirma apskaitos ir mokesčių. Prenumeratos mokėjimų įrašai saugomi 10 metų (6 straipsnio 1 dalies c punktas).",
+            "Teisėtas interesas: paslaugos saugumas, piktnaudžiavimo prevencija ir reikalavimų gynimas (6 straipsnio 1 dalies f punktas).",
+            "Sutikimas: analitikos slapukai regionuose, kuriuose jo reikalaujama (6 straipsnio 1 dalies a punktas); sutikimą galima bet kada atšaukti. Kitur – mūsų teisėtas interesas tobulinti svetainę (6 straipsnio 1 dalies f punktas); jam galite bet kada nepritarti išjungdami analitiką slapukų nustatymuose.",
+            "Paskyros duomenų reikia sutarčiai sudaryti ir vykdyti. Be jų paskyros sukurti negalima. Nėra jokio automatizuoto sprendimų priėmimo ar profiliavimo, turinčio jums teisinių pasekmių. Valdytojas nepaskyrė duomenų apsaugos pareigūno, nes BDAR to nereikalauja."
+          ]
+        },
+        {
+          "title": "Duomenų tvarkytojai ir gavėjai",
+          "body": [
+            "Talpinimas ir duomenų bazė: OVHcloud (OVH Hosting Inc.), virtualus serveris duomenų centre Kanadoje. Kanadai taikomas Europos Komisijos sprendimas dėl tinkamumo, žr. 5 skirsnį.",
+            "Resend: el. laiškų siuntimas (sąskaitos, priminimai, paskyros patvirtinimas).",
+            "Stripe ir GoPay: prenumeratos mokėjimai. Kortelės duomenis tvarko tik šios mokėjimų sąsajos, Billanta jų niekada nemato.",
+            "Anthropic: DI sąskaitų juodraščiai iš teksto ir vaizdų. OpenAI: balso žinučių pavertimas tekstu. Abu – tik kai naudotojas naudoja DI funkciją.",
+            "Google: prisijungimas su Google ir atsarginės kopijos į paties naudotojo Google Drive, tik jei naudotojas juos įjungia.",
+            "Telegram ir Meta (WhatsApp): tik jei naudotojas susieja paskyrą su pokalbių programėle.",
+            "Microsoft (Clarity): viešų puslapių analitika (tik gavus sutikimą ten, kur jo reikalaujama).",
+            "Umami (mūsų pačių serveryje): anoniminė viešų puslapių lankomumo statistika be slapukų.",
+            "Google (Google Ireland Ltd. ir Google LLC, Google Analytics): viešų puslapių lankomumo statistika (tik gavus sutikimą ten, kur jo reikalaujama).",
+            "Be to, duomenys keliauja tik ten, kur juos siunčia pats naudotojas: į jo banką ar PayPal per jo įjungtą jungtį (Fio, PSD2 per Enable Banking, PayPal), į jo paties webhook ir atsarginių kopijų saugyklą bei el. laiškais jo klientams. Paieškose viešuosiuose registruose (ARES, RPO, VIES ir užsienio registruose, pvz., Companies House ar Šveicarijos UID registre) nurodomas tik ieškomas įmonės kodas, PVM mokėtojo kodas ar įmonės pavadinimas.",
+            "Šiame skirsnyje pateiktas duomenų tvarkytojų sąrašas yra aktualus pirmiau nurodytą įsigaliojimo dieną. Apie pakeitimus pranešame, kaip nustatyta Duomenų tvarkymo sutartyje."
+          ]
+        },
+        {
+          "title": "Duomenų perdavimas už ES ribų",
+          "body": [
+            "Serveris, kuriame veikia programėlė ir duomenų bazė, yra Kanadoje. Šis perdavimas grindžiamas Europos Komisijos sprendimu dėl Kanados tinkamumo (2002/2/EB, BDAR 45 straipsnis).",
+            "Kai kurie duomenų tvarkytojai (Anthropic, OpenAI, Stripe, Microsoft, Google, Resend) gali tvarkyti duomenis JAV. Perdavimas grindžiamas ES ir JAV duomenų privatumo sistema, jei gavėjas yra sertifikuotas, o kitais atvejais – Europos Komisijos standartinėmis sutarčių sąlygomis (BDAR 46 straipsnis)."
+          ]
+        },
+        {
+          "title": "Saugojimas",
+          "body": [
+            "Paskyros duomenys saugomi, kol paskyra egzistuoja, ir 30 dienų po jos uždarymo. Tada jie ištrinami, išskyrus duomenis, kuriuos privalome saugoti pagal įstatymą (pvz., prenumeratos mokėjimų įrašus 10 metų). Iš atsarginių kopijų jie pašalinami ne vėliau kaip per 90 dienų. Nemokama paskyra, prie kurios niekas neprisijungė daugiau nei 12 mėnesių, gali būti uždaryta iš anksto įspėjus.",
+            "Naudotojo dokumentai lieka paskyroje, kol naudotojas juos ištrina ar uždaro paskyrą. Naudotojas atsako už jų archyvavimą įstatymo nustatytą laikotarpį.",
+            "Valdytojas po apdorojimo nearchyvuoja DI paslaugai siųstų balso žinučių ir vaizdų; saugomas tik gautas sąskaitos juodraštis. DI teikėjai gali juos trumpai saugoti pagal savo sąlygas (pvz., piktnaudžiavimo stebėsenai) ir nenaudoja jų modeliams mokyti.",
+            "Saugumo žurnalai saugomi ne ilgiau kaip 12 mėnesių."
+          ]
+        },
+        {
+          "title": "Slapukai ir analitika",
+          "body": [
+            "Būtinieji slapukai (prisijungimas, kalba, slapukų pasirinkimas) naudojami visada. Analitikos slapukai (Microsoft Clarity ir Google Analytics) naudojami tik viešuose puslapiuose, niekada sąskaitų programėlėje, o ES/EEE ir kituose regionuose, kur to reikalauja įstatymas, – tik gavus sutikimą. Jei naršyklė siunčia Global Privacy Control signalą, laikome, kad analitikos atsisakoma. Daugiau informacijos – Slapukų politikoje. Viešų puslapių lankomumą taip pat matuojame su Umami mūsų pačių serveryje. Ji nenaudoja slapukų ir nesaugo IP adresų, todėl veikia be sutikimo."
+          ]
+        },
+        {
+          "title": "Jūsų teisės",
+          "body": [
+            "Turite teisę susipažinti su duomenimis, juos ištaisyti, ištrinti, apriboti jų tvarkymą ir perkelti, taip pat teisę nesutikti su tvarkymu, grindžiamu teisėtu interesu. Sutikimą galite bet kada atšaukti.",
+            "Prašymus siųskite adresu hello@billanta.com. Atsakysime per vieną mėnesį. Skundą galite pateikti Čekijos asmens duomenų apsaugos tarnybai (www.uoou.cz) arba savo šalies priežiūros institucijai."
+          ]
+        },
+        {
+          "title": "Saugumas",
+          "body": [
+            "Duomenys perduodant šifruojami (TLS). Kiekvienos įmonės duomenys duomenų bazėje yra atskirti (eilučių lygio sauga). Jautrūs raktai (banko žetonai, DI raktai, atsarginių kopijų konfigūracijos) saugomi užšifruoti. Prieiga prie produkcinių duomenų suteikiama tik tiems, kam jos reikia."
+          ]
+        },
+        {
+          "title": "Atsarginės kopijos",
+          "body": [
+            "Kiekvieną naktį darome visos paslaugos duomenų bazės atsarginę kopiją. Ji serveryje užšifruojama įrankiu age naudojant viešąjį raktą. Privatusis raktas, kuriuo kopiją galima atidaryti, serveryje nėra – valdytojas jį laiko neprisijungęs. Užšifruotos kopijos saugomos paslaugos serveryje ir niekur kitur nesiunčiamos. Jas ištriname ne vėliau kaip po 90 dienų (6 skirsnis).",
+            "Atskirai verslas gali įjungti savo duomenų atsargines kopijas: į savo Google Drive, į savo SFTP serverį, per webhook arba atsisiunčiant. Šios kopijos keliauja tik ten, kur nustato naudotojas, ir naudotojas gali jas užšifruoti savo age raktu arba slaptafraze. Google Drive Billanta gali pasiekti tik savo sukurtus failus. Už pasirinktą saugyklą atsako naudotojas."
+          ]
+        },
+        {
+          "title": "Naujienlaiškis",
+          "body": [
+            "Naujienlaiškį siunčiame tik tiems, kas užsiregistruoja ir patvirtina registraciją nuoroda el. laiške (dvigubas patvirtinimas). Nepatvirtintos registracijos ištrinamos per 30 dienų.",
+            "Saugome el. pašto adresą, kalbą, šalį, pasirinktas temas, kur užsiregistravote, sutikimo formuluotę ir registracijos bei patvirtinimo laiką. Teisinis pagrindas – sutikimas (BDAR 6 straipsnio 1 dalies a punktas).",
+            "Atsisakyti galite bet kada vienu paspaudimu kiekvieno numerio poraštėje. Po to nieko nebesiunčiame ir saugome tik sutikimo bei atsisakymo įrašą, kad galėtume įrodyti, jog rašėme teisėtai."
+          ]
+        },
+        {
+          "title": "Iš kur ateina nauji naudotojai",
+          "body": [
+            "Kai į svetainę patenkate per nuorodą su kampanijos parametrais (utm) arba iš kitos svetainės, lankymosi šaltinį 90 dienų įsimename slapuke billanta_src: utm parametrus, tik nukreipusios svetainės domeną (be kelio ir užklausos), pirmą aplankytą puslapį ir laiką. Jei tada susikuriate paskyrą, šiuos duomenis išsaugome kartu su ja, kad žinotume, kurie kanalai mums atveda naudotojų.",
+            "Šį slapuką nustatome tik tada, jei leidote analitikos slapukus. Teisinis pagrindas – sutikimas (BDAR 6 straipsnio 1 dalies a punktas)."
+          ]
+        },
+        {
+          "title": "Rekomendacijų programa",
+          "body": [
+            "Kai ateinate per kvietimo nuorodą, kviečiančiojo kodą 30 dienų laikome slapuke billanta_ref, kad kvietimas būtų įskaitytas jums užsiregistravus.",
+            "Tada apie verslą įrašome, kas jį pakvietė, kada jis užsiregistravo, kada ir kiek sumokėjo už planą, atlygio būseną ir kreditų judėjimą. Tikslas – suteikti atlygius ir užkirsti kelią piktnaudžiavimui programa (sutartis ir teisėtas interesas, BDAR 6 straipsnio 1 dalies b ir f punktai).",
+            "Kviečiantysis nemato pakviesto verslo pavadinimo ar duomenų, tik eilės numerį, ar jis moka ir kiek kreditų už jį gavo."
+          ]
+        },
+        {
+          "title": "Vieši katalogai",
+          "body": [
+            "Verslų katalogas: verslas jame rodomas tik tada, jei įjungia savo viešą profilį ir jame įtraukimą į katalogą (pagal numatytuosius nustatymus išjungta). Įraše rodomas verslo pavadinimas, trumpas aprašymas, veiklos sritis, vietovė, šalis, logotipas, o miestas – tik jei verslas profilyje rodo adresą. Kataloge niekada nerodomas įmonės kodas, el. paštas ar telefonas.",
+            "Buhalterių katalogas: buhalteris ar apskaitos įmonė įrašą pateikia pats, ir jis paskelbiamas tik valdytojui jį patvirtinus. Jame rodomas pavadinimas, aprašymas, regionai, ar dirbama nuotoliniu būdu, paslaugos, kalbos, orientacinė kaina, kontaktinis el. paštas ar svetainė ir nuoroda į viešą profilį, jei jis įjungtas.",
+            "Abu įrašus skelbiame verslo prašymu, ir verslas gali bet kada juos redaguoti, išjungti ar atšaukti."
+          ]
+        },
+        {
+          "title": "Kreipimasis į verslo partnerius",
+          "body": [
+            "Į galimus partnerius (talpinimo paslaugų teikėjus, el. parduotuvių platformas, agentūras, serverių operatorius ir verslą vykdančius turinio kūrėjus) kreipiamės po vieną, rankiniu būdu. Naudojame tik kontaktą, kurį asmuo ar įmonė paskelbė verslo ar bendradarbiavimo tikslais, pvz., savo svetainėje ar socialinių tinklų profilyje. Neperkame kontaktų sąrašų ir nerenkame kontaktų masiškai.",
+            "Saugome vardą, paskelbtą kontaktą, kur jį radome, datą ir pokalbio eigą. Teisinis pagrindas – mūsų teisėtas interesas užmegzti verslo santykius (BDAR 6 straipsnio 1 dalies f punktas).",
+            "Jei atsakote, kad nesate suinteresuoti, arba nesutinkate su tvarkymu, daugiau su jumis nesusisieksime. Saugome tik vardą su pastaba „nesikreipti“, kad tai nepasikartotų. Kontaktai, kurie neatvedė į partnerystę, ištrinami ne vėliau kaip po 6 mėnesių."
+          ]
+        },
+        {
+          "title": "Klasės režimas",
+          "body": [
+            "Klasės režime mokinių asmens duomenų valdytoja yra mokykla, veikianti per klasę sukūrusį mokytoją. Valdytojas yra tik duomenų tvarkytojas pagal mokyklos duomenų tvarkymo sutartį, kurią paskelbsime puslapyje „Sutartis su mokykla“.",
+            "Mokiniai prie klasės prisijungia tik su klasės kodu ir slapyvardžiu, be el. pašto ar slaptažodžio. Saugome slapyvardį, mokomosios įmonės su išgalvotais duomenimis turinį, asmeninį grįžimo kodą (užšifruotą ir kaip maišą) bei techninius duomenis, reikalingus paslaugai teikti ir piktnaudžiavimui išvengti. DI funkcijos išjungtos, o mokinių puslapiuose analitikos nėra.",
+            "Klasės mokomosios įmonės ištrinamos praėjus 30 dienų po klasės pabaigos, o mokytojo pašalintas mokinys – iš karto. Supaprastintas klasės privatumo pranešimas skirtas mokiniams ir tėvams. Prašymus dėl mokinių duomenų nagrinėja mokykla.",
+            "Mokytojų duomenis (vardą, el. paštą, mokyklą, dalyką) valdytojas pagal šią politiką tvarko kaip duomenų valdytojas, kad patikrintų mokytojus ir administruotų jų paskyras."
+          ]
+        },
+        {
+          "title": "Naudotojai JK, Šveicarijoje ir kitose šalyse",
+          "body": [
+            "Ši politika taikoma visų šalių naudotojams ir lankytojams. Jei jūsų šalies teisė suteikia jums daugiau teisių, jų laikomės. Visus prašymus siųskite adresu hello@billanta.com.",
+            "Jungtinė Karalystė: jūsų duomenis tvarkome ir pagal UK GDPR bei Data Protection Act 2018. Turite 8 skirsnyje išvardytas teises ir galite pateikti skundą Information Commissioner’s Office (ICO, ico.org.uk). JK teisė taip pat pripažįsta, kad Kanada užtikrina tinkamą apsaugą. Perdavimas į JAV grindžiamas JK ES ir JAV duomenų privatumo sistemos išplėtimu, jei gavėjas yra sertifikuotas, o kitais atvejais – standartinėmis sutarčių sąlygomis su JK priedu.",
+            "Šveicarija: taip pat taikomas Šveicarijos federalinis duomenų apsaugos įstatymas (FADP). Skundą galite pateikti Federaliniam duomenų apsaugos ir informacijos komisarui (FDPIC, edoeb.admin.ch). Duomenys perduodami į Kanadą ir JAV (4 ir 5 skirsniai). Šveicarija pripažįsta, kad Kanada užtikrina tinkamą apsaugą. Perdavimas į JAV grindžiamas Šveicarijos ir JAV duomenų privatumo sistema, jei gavėjas yra sertifikuotas, o kitais atvejais – Šveicarijos teisei pritaikytomis standartinėmis sutarčių sąlygomis. Lichtenšteine BDAR taikomas tiesiogiai, o priežiūros institucija yra Datenschutzstelle Liechtenstein (datenschutzstelle.li).",
+            "Naujoji Zelandija: taip pat taikomas Privacy Act 2020. Įvykus privatumo pažeidimui, kuris padarė ar gali padaryti didelę žalą, kuo greičiau pranešame Privacy Commissioner ir paveiktiems asmenims. Skundą galite pateikti Privacy Commissioner (privacy.org.nz).",
+            "Kanada: jūsų asmeninę informaciją tvarkome pagal PIPEDA. Už atitiktį atsakingas 1 skirsnyje nurodytas valdytojas, pasiekiamas adresu hello@billanta.com. Apie pažeidimus, keliančius realią didelės žalos riziką, pranešame Kanados privatumo komisarui ir paveiktiems asmenims. Skundą galite pateikti Office of the Privacy Commissioner of Canada (priv.gc.ca).",
+            "Singapūras: mūsų kontaktinis asmuo duomenų apsaugos klausimais pagal Personal Data Protection Act 2012 (PDPA) yra 1 skirsnyje nurodytas valdytojas, pasiekiamas adresu hello@billanta.com. Taip pat galite kreiptis į Personal Data Protection Commission (pdpc.gov.sg)."
+          ]
+        }
+      ]
+    },
+    "dpa": {
+      "title": "Duomenų tvarkymo sutartis (DPA)",
+      "intro": "Sutartis dėl asmens duomenų tvarkymo pagal BDAR 28 straipsnį tarp naudotojo (duomenų valdytojo) ir valdytojo (duomenų tvarkytojo), Paslaugų teikimo sąlygų dalis.",
+      "sections": [
+        {
+          "title": "Šalys ir dalykas",
+          "body": [
+            "Duomenų valdytojas yra Billanta naudotojas. Duomenų tvarkytojas yra {operator}.",
+            "Duomenų tvarkytojas tvarko asmens duomenis, kuriuos duomenų valdytojas įveda į paslaugą, tik tiek, kiek reikia paslaugai teikti pagal Paslaugų teikimo sąlygas, ir tol, kol jos galioja."
+          ]
+        },
+        {
+          "title": "Pobūdis, tikslas ir apimtis",
+          "body": [
+            "Tikslas: dokumentų išrašymas ir siuntimas, kontaktų, mokėjimų ir išlaidų apskaita, duomenų eksportas ir atsarginės kopijos bei DI dokumentų juodraščiai, jei duomenų valdytojas juos naudoja.",
+            "Duomenų subjektai: duomenų valdytojo klientai ir tiekėjai bei jų kontaktiniai asmenys ir duomenų valdytojo komandos nariai.",
+            "Duomenų kategorijos: tapatybės ir kontaktiniai duomenys (vardas, įmonė, įmonės kodas, PVM mokėtojo kodas, adresas, el. paštas, telefonas), mokėjimų ir sąskaitų duomenys, įskaitant banko sąskaitų numerius ir sąskaitos operacijas, o jei duomenų valdytojas naudoja DI funkcijas, – balso žinutės, tekstai ir dokumentų nuotraukos. Specialių kategorijų duomenys (BDAR 9 straipsnis) netvarkomi, ir duomenų valdytojas neturėtų jų įkelti."
+          ]
+        },
+        {
+          "title": "Duomenų tvarkytojo pareigos",
+          "body": [
+            "Tvarkyti duomenis tik pagal dokumentais įformintus duomenų valdytojo nurodymus. Nurodymais laikoma tai, kaip duomenų valdytojas nustato ir naudoja paslaugą.",
+            "Nedelsiant informuoti duomenų valdytoją, jei, jo nuomone, nurodymas pažeidžia BDAR ar kitą duomenų apsaugos teisę.",
+            "Perduoti duomenis į trečiąsias šalis tik pagal duomenų valdytojo nurodymus ir BDAR V skyrių, kaip aprašyta Privatumo politikoje (5 skirsnis).",
+            "Užtikrinti, kad visi, turintys prieigą prie duomenų, būtų įsipareigoję laikytis konfidencialumo.",
+            "Taikyti tinkamas technines ir organizacines priemones pagal BDAR 32 straipsnį: šifravimą perduodant, kiekvieno duomenų valdytojo duomenų atskyrimą, užšifruotą raktų saugojimą, prieigos kontrolę ir atsargines kopijas.",
+            "Padėti duomenų valdytojui nagrinėti duomenų subjektų prašymus ir vykdyti pareigas pagal BDAR 32–36 straipsnius.",
+            "Pranešti duomenų valdytojui apie asmens duomenų saugumo pažeidimą be nepagrįsto delsimo, bet ne vėliau kaip per 48 valandas nuo tada, kai apie jį sužinojo."
+          ]
+        },
+        {
+          "title": "Pagalbiniai duomenų tvarkytojai",
+          "body": [
+            "Duomenų valdytojas suteikia bendrą leidimą pasitelkti Privatumo politikoje (4 skirsnis) išvardytus pagalbinius duomenų tvarkytojus.",
+            "Duomenų tvarkytojas apie kiekvieną numatomą pakeitimą praneša duomenų valdytojui el. paštu bent prieš 14 dienų. Duomenų valdytojas gali pagrįstai prieštarauti arba nutraukti sutartį. Duomenų tvarkytojas savo pagalbiniams tvarkytojams nustato tokias pačias duomenų apsaugos pareigas.",
+            "Skubiai keisdamas dėl saugumo ar veiklos priežasčių, duomenų tvarkytojas gali naują pagalbinį tvarkytoją pasitelkti iš karto ir be nepagrįsto delsimo apie tai informuoti duomenų valdytoją. Duomenų tvarkytojas lieka visiškai atsakingas duomenų valdytojui už savo pagalbinių tvarkytojų pareigų vykdymą (BDAR 28 straipsnio 4 dalis)."
+          ]
+        },
+        {
+          "title": "Pabaiga, ištrynimas ir auditas",
+          "body": [
+            "Pasibaigus sutarčiai, duomenų tvarkytojas 30 dienų leidžia duomenų valdytojui eksportuoti duomenis. Tada duomenų valdytojo pasirinkimu jis juos ištrina arba grąžina kaip eksportą, nebent įstatymas reikalauja juos saugoti. Iš atsarginių kopijų duomenys pašalinami ne vėliau kaip per 90 dienų.",
+            "Duomenų tvarkytojas pateiks duomenų valdytojui informaciją, reikalingą šios sutarties laikymuisi įrodyti. Auditas vietoje galimas iš anksto susitarus, duomenų valdytojo sąskaita ir ne dažniau kaip kartą per metus.",
+            "Šalių atsakomybei pagal šią sutartį taikomas Sąlygų atsakomybės apribojimas (10 skirsnis). Jis netaikomas duomenų subjektų reikalavimams pagal BDAR 82 straipsnį tiek, kiek jų negalima apriboti sutartimi."
+          ]
+        }
+      ]
+    },
+    "refunds": {
+      "title": "Pinigų grąžinimo politika",
+      "intro": "Kada ir kaip galite susigrąžinti pinigus už mokamą Billanta planą. Užsakymus, apmokėtus Paddle mokėjimo lange, kaip perpardavėjas ir prekybininkas (Merchant of Record) tvarko Paddle.com.",
+      "sections": [
+        {
+          "title": "Kas parduoda ir kas tvarko mokėjimus",
+          "body": [
+            "Billanta valdo {operator} (toliau – valdytojas).",
+            "Mūsų užsakymų procesą vykdo mūsų internetinis perpardavėjas Paddle.com. Paddle.com yra prekybininkas (Merchant of Record) kiekvienam Paddle mokėjimo lange apmokėtam užsakymui: jis priima mokėjimą, išrašo kvitą ar sąskaitą ir sprendžia mokėjimų klausimus bei pinigų grąžinimą.",
+            "Mokėjimus, kurie neina per Paddle mokėjimo langą (pvz., mokėjimas kortele per Stripe ar banko pavedimas pagal mūsų išankstinę sąskaitą), valdytojas gauna tiesiogiai ir jų grąžinimą tvarko pats."
+          ]
+        },
+        {
+          "title": "Ką grąžiname",
+          "body": [
+            "Pirmasis mokėjimas: per 14 dienų nuo pirmojo mokamo plano (mėnesinio ar metinio) mokėjimo galite paprašyti grąžinti visą sumą. Priežasties nurodyti nereikia. Tai apima viską, kas įeina į tą mokėjimą, įskaitant kartu su planu užsakytus priedus.",
+            "Mėnesinių ir metinių planų pratęsimai negrąžinami. Prenumeratą galite bet kada atšaukti, ir kiti mokėjimai nebebus nuskaitomi.",
+            "Vienkartiniai paketai (pvz., DI kreditai ar papildomi dokumentai) grąžinami per 14 dienų nuo pirkimo, jei dar nė vieno nepanaudojote.",
+            "Mokėjimo klaidos visada grąžinamos visa suma, nepriklausomai nuo datos: dvigubas nuskaitymas, nuskaitymas po laiku atlikto atšaukimo ar neteisingos sumos nuskaitymas.",
+            "Negrąžiname mokėjimų sukčiavimo ar akivaizdaus piktnaudžiavimo šia politika atvejais, pvz., pakartotinai perkant ir prašant grąžinti pinigus."
+          ]
+        },
+        {
+          "title": "Kaip paprašyti grąžinti pinigus",
+          "body": [
+            "Jei mokėjote per Paddle: eikite į paddle.net, raskite savo užsakymą pagal naudotą el. pašto adresą ir pasirinkite „Request refund“ arba pasinaudokite nuoroda Paddle mokėjimo patvirtinimo laiške.",
+            "Taip pat galite mums parašyti 1 skirsnyje nurodytu el. pašto adresu, kad ir kaip mokėjote. Nurodykite įmonės pavadinimą, paskyros el. paštą ir mokėjimo datą. Paddle užsakymų atveju grąžinimą Paddle sistemoje pradėsime patys.",
+            "Pinigai grąžinami tuo pačiu būdu, kuriuo buvo sumokėti: į kortelę, kuria mokėjote, arba į banko sąskaitą, iš kurios atėjo pavedimas. Kada jie bus matomi, priklauso nuo jūsų banko ar kortelės išdavėjo."
+          ]
+        },
+        {
+          "title": "Kas vyksta po pinigų grąžinimo",
+          "body": [
+            "Grąžinus pinigus mokamas planas baigiasi, ir paskyra perkeliama į nemokamą planą. Jūsų duomenys lieka paskyroje ir juos vis dar galite eksportuoti; taikomi nemokamo plano limitai.",
+            "Grąžinimo koreguojamąjį dokumentą išrašo tas, kas išrašė pradinį: Paddle užsakymams per Paddle, valdytojas – kitiems mokėjimams."
+          ]
+        },
+        {
+          "title": "Prenumeratos atšaukimas",
+          "body": [
+            "Atšaukti galite bet kada nustatymų atsiskaitymų puslapyje. Paddle užsakymus taip pat galite atšaukti Paddle klientų portale. Atšaukimas įsigalioja apmokėto laikotarpio pabaigoje: iki tol paslauga veikia, ir kiti mokėjimai nenuskaitomi.",
+            "Už nepanaudotą laikotarpio dalį pinigai negrąžinami, išskyrus 2 skirsnyje nurodytus atvejus."
+          ]
+        },
+        {
+          "title": "Ryšys su Paslaugų teikimo sąlygomis ir Paddle sąlygomis",
+          "body": [
+            "Ši politika yra Paslaugų teikimo sąlygų dalis (12 ir 20 skirsniai). Sąlygų taisyklė, kad už nepanaudotą laikotarpio dalį pinigai negrąžinami, taikoma su čia nustatytomis išimtimis.",
+            "Paddle užsakymų atveju mokėjimui taip pat taikomos Paddle pirkėjo sąlygos (Buyer Terms) ir Paddle pinigų grąžinimo politika. Ši politika neriboja jokių jūsų teisių pagal jas.",
+            "Billanta skirta tik verslui, todėl įstatyme numatyta vartotojo teisė atsisakyti nuotolinės sutarties netaikoma (sąlygų 2 skirsnis). Šioje politikoje numatytas pinigų grąžinimas yra savanoriškas valdytojo įsipareigojimas visiems klientams.",
+            "Valdytojas gali keisti šią politiką. Pakeitimas taikomas mokėjimams, atliktiems po jo paskelbimo."
+          ]
+        }
+      ]
+    },
+    "classroomPrivacy": {
+      "title": "Privatumas klasėje",
+      "intro": "Trumpas paaiškinimas mokiniams, studentams ir jų tėvams: ką Billanta saugo, kai prisijungiate prie klasės, ir kas tai gali matyti.",
+      "sections": [
+        {
+          "title": "Ką saugome",
+          "body": [
+            "Jūsų pasirinktą slapyvardį. Nenaudokite tikrojo vardo ir pavardės – užtenka slapyvardžio, kurį atpažins mokytojas.",
+            "Jūsų mokomąją įmonę ir viską, ką joje sukuriate: sąskaitas, klientus, išlaidas ir kitus įrašus. Duomenys yra išgalvoti, todėl neįveskite tikrų duomenų apie save ar kitus.",
+            "Jūsų asmeninį kodą, kuriuo grįžtate į savo įmonę. Jį saugome užšifruotą.",
+            "Kelis techninius duomenis, kurių paslaugai reikia veikti ir piktnaudžiavimui išvengti, pvz., kiek bandymų prisijungti nepavyko."
+          ]
+        },
+        {
+          "title": "Ko nesaugome ir nenaudojame",
+          "body": [
+            "Neprašome jūsų el. pašto, telefono numerio ar slaptažodžio.",
+            "Klasėje nėra dirbtinio intelekto (DI), analitikos ar reklamos. Nieko jums nesiunčiame ir nenaudojame jūsų duomenų rinkodarai."
+          ]
+        },
+        {
+          "title": "Kas gali matyti jūsų duomenis",
+          "body": [
+            "Jūsų įmonę gali matyti jūsų mokytojas ir kiti tos pačios klasės mokytojai. Jie gali tik žiūrėti, nieko joje nekeičia. Klasės draugai jūsų įmonės nemato.",
+            "Billanta darbuotojai duomenis pasiekia tik tada, kai to reikia pagalbai ar saugumui."
+          ]
+        },
+        {
+          "title": "Kada jūsų duomenys ištrinami",
+          "body": [
+            "Pasibaigus klasei, savo įmonę dar galite peržiūrėti 30 dienų. Tada ji ištrinama kartu su jūsų slapyvardžiu ir asmeniniu kodu. Iš užšifruotų atsarginių kopijų ji dingsta ne vėliau kaip per 90 dienų.",
+            "Jei mokytojas pašalina jus iš klasės, jūsų įmonė ištrinama iš karto."
+          ]
+        },
+        {
+          "title": "Į ką kreiptis",
+          "body": [
+            "Apie jūsų duomenis klasėje sprendžia jūsų mokykla. Billanta juos tik tvarko mokyklos vardu pagal sutartį su mokykla. Turėdami klausimą ar norėdami, kad duomenys būtų ištrinti, kreipkitės į mokytoją ar mokyklą.",
+            "Tėvai išsamesnės informacijos gali paprašyti mokyklos arba parašyti Billanta valdytojui: {operator}."
+          ]
+        }
+      ]
+    },
+    "schoolContract": {
+      "title": "Duomenų tvarkymo sutartis su mokykla",
+      "intro": "Sąlygos mokykloms ir sutartis dėl mokinių asmens duomenų tvarkymo klasės režime.",
+      "sections": [
+        {
+          "title": "Netrukus",
+          "body": [
+            "Duomenų tvarkymo sutartis su mokykla bus paskelbta šiame puslapyje prieš paleidžiant klasės režimą.",
+            "Iki tol, kaip tvarkome mokinių duomenis, apibendrina Klasės privatumo pranešimas ir sąlygų 17 skirsnis. Turėdami klausimų kreipkitės: {operator}."
+          ]
+        }
+      ]
     }
   },
   "about": {
