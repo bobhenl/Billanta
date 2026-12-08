@@ -8207,6 +8207,111 @@
       }
     }
   },
+  "time": {
+    "title": "Darbo laiko apskaita",
+    "description": "Sekite savo darbą ir nesąskaituotas valandas paverskite sąskaitos juodraščiu.",
+    "noTenant": "Pirmiausia baikite nustatyti įmonę.",
+    "loadError": "Nepavyko įkelti darbo laiko apskaitos.",
+    "error": "Kažkas nepavyko.",
+    "kpi": {
+      "week": "Ši savaitė",
+      "unbilled": "Neįtraukta į sąskaitas",
+      "unbilledHours": "{hours} val. išrašyti",
+      "projects": "Aktyvūs projektai"
+    },
+    "period": {
+      "week": "Ši savaitė",
+      "month": "Šis mėnuo",
+      "lastMonth": "Praėjęs mėnuo",
+      "all": "Viskas"
+    },
+    "allStates": "Visi",
+    "state": {
+      "unbilled": "Išrašyti",
+      "billed": "Išrašyta sąskaita",
+      "nonbillable": "Neapmokestinama"
+    },
+    "searchPlaceholder": "Ieškoti aprašymo, projekto, kliento…",
+    "columns": {
+      "date": "Data",
+      "description": "Aprašymas",
+      "project": "Projektas",
+      "contact": "Klientas",
+      "duration": "Laikas",
+      "amount": "Suma",
+      "state": "Būsena",
+      "rate": "Įkainis"
+    },
+    "whatAreYouWorkingOn": "Prie ko dirbate?",
+    "noProject": "Be projekto",
+    "noDescription": "(be aprašymo)",
+    "start": "Pradėti",
+    "stop": "Sustabdyti",
+    "stopped": "Įrašyta {time} val.",
+    "addManual": "Pridėti ranka",
+    "editEntry": "Redaguoti įrašą",
+    "from": "Nuo",
+    "durationHint": "Pvz., 1:30, 1.5 arba 90m.",
+    "durationRead": "Bus įrašyta {time} val.",
+    "rateHint": "Tuščia = projekto įkainis.",
+    "billable": "Apmokestinama",
+    "save": "Išsaugoti",
+    "cancel": "Atšaukti",
+    "saved": "Išsaugota",
+    "added": "Įrašas pridėtas",
+    "delete": "Ištrinti",
+    "deleted": "Ištrinta",
+    "deleteConfirm": "Ištrinti šį įrašą?",
+    "draft": "juodraštis",
+    "select": "Pažymėti",
+    "selectAll": "Pažymėti visus išrašyti",
+    "selected": "Pažymėta: {count}",
+    "clearSelection": "Panaikinti žymėjimą",
+    "sumLabel": "Iš viso įrašų: {count}",
+    "empty": "Čia dar nieko nėra. Paleiskite laikmatį arba pridėkite darbą ranka.",
+    "emptyFiltered": "Filtrus atitinkančių įrašų nėra.",
+    "invoice": {
+      "action": "Išrašyti sąskaitą",
+      "groupBy": "Sąskaitos eilutės",
+      "groupHint": "Kaip sujungti įrašus į sąskaitos eilutes. Gausite juodraštį, kurį patikrinsite prieš išrašydami.",
+      "group": {
+        "project": "Viena eilutė projektui",
+        "day": "Viena eilutė dienai",
+        "entry": "Viena eilutė įrašui"
+      },
+      "pickContact": "Pasirinkite klientą…",
+      "manyContacts": "Pažymėkite vieno kliento įrašus.",
+      "manyCurrencies": "Pažymėkite vienos valiutos įrašus.",
+      "done": "Sąskaitos juodraštis sukurtas"
+    },
+    "projects": {
+      "title": "Projektai",
+      "new": "Naujas projektas",
+      "edit": "Redaguoti projektą",
+      "name": "Pavadinimas",
+      "noContact": "Be kliento",
+      "contactHint": "Projekto įrašams sąskaitos išrašomos šiam klientui.",
+      "currency": "Valiuta",
+      "color": "Spalva",
+      "total": "Iš viso",
+      "archive": "Archyvuoti",
+      "restore": "Atkurti",
+      "archived": "Projektas archyvuotas",
+      "restored": "Projektas atkurtas",
+      "showArchived": "Archyvuoti ({count})",
+      "hideArchived": "Slėpti archyvuotus",
+      "deleteConfirm": "Ištrinti projektą? Jo įrašai lieka, tik be projekto.",
+      "deleted": "Projektas ištrintas",
+      "empty": "Projektas įsimena įkainį ir klientą, todėl valandas išrašyti greita."
+    },
+    "dashboard": {
+      "title": "Darbo laiko apskaita",
+      "week": "Ši savaitė",
+      "unbilled": "Išrašyti",
+      "running": "Vyksta",
+      "open": "Atidaryti"
+    }
+  },
   "reports": {
     "pageTitle": "Ataskaitos",
     "exportsLink": "Eksportai buhalteriams ir institucijoms →",
@@ -11358,6 +11463,98 @@
       }
     }
   },
+  "referrals": {
+    "title": "Pakvieskite ir gaukite kreditų",
+    "description": "Pakvieskite pažįstamus verslus ar savo klientus. Už kiekvieną, kuris pasirenka mokamą planą ir lieka, gaunate kreditų savo prenumeratai.",
+    "loadError": "Nepavyko įkelti rekomendacijų programos.",
+    "failed": "Nepavyko",
+    "readOnly": "Kreditus naudoti ar programą keisti gali tik įmonės savininkas arba administratorius.",
+    "credits": "Kreditų: {credits}",
+    "welcomeToast": "Sveiki! Kvietimas jums atnešė {credits} kreditų.",
+    "copyFailed": "Nepavyko nukopijuoti nuorodos. Pažymėkite ją ir nukopijuokite ranka.",
+    "link": {
+      "title": "Jūsų kvietimo nuoroda",
+      "body": "Nauja įmonė iškart po registracijos gauna {welcome} kreditų. Jūs gaunate tiek kreditų, kiek ji sumoka CZK už pirmąjį plano mokėjimą, daugiausia {reward}. Juos pridedame po antrojo mėnesinio mokėjimo arba praėjus 30 dienų po metinio mokėjimo. 1 kreditas = 1 CZK.",
+      "copy": "Kopijuoti",
+      "copied": "Nukopijuota",
+      "code": "Kodas: {code}"
+    },
+    "stats": {
+      "balance": "Likutis",
+      "invited": "Pakviestos įmonės",
+      "paying": "Mokančios"
+    },
+    "program": {
+      "title": "Programa",
+      "hint": "Partnerių programa skirta buhalteriams ir apskaitos įmonėms, kurių įrašą kataloge patvirtinome. Kreditai tokie patys kaip ir rekomenduojant draugams.",
+      "saved": "Programa pakeista.",
+      "friend": {
+        "title": "Rekomenduokite draugui",
+        "body": "Pakviesta įmonė gauna {welcome} kreditų, jūs – iki {reward} už kiekvieną mokančią."
+      },
+      "accountant": {
+        "title": "Buhalterių partnerių programa",
+        "body": "Jūsų klientas gauna {welcome} kreditų, jūs – iki {reward} už kiekvieną mokantį klientą, kaip ir rekomenduojant draugams.",
+        "needsApproval": "Kai patvirtinsime jūsų įrašą skiltyje Buhalterio profilis."
+      }
+    },
+    "redeem": {
+      "title": "Apmokėti planą kreditais",
+      "hint": "Metai kainuoja tiek, kiek metinis planas. Veikiantis planas pratęsiamas.",
+      "button": "{months, plural, one {# mėn.} other {# mėn.}} · {credits} kr.",
+      "done": "Planas {plan} apmokėtas iki {until}.",
+      "running": "Jūsų planas {plan} kreditais apmokėtas iki {until}."
+    },
+    "plans": {
+      "start": "Start",
+      "plus": "Plus",
+      "business": "Business"
+    },
+    "invited": {
+      "title": "Pakviestos įmonės",
+      "empty": "Per jūsų nuorodą dar niekas neužsiregistravo.",
+      "company": "Įmonė nr. {n}",
+      "paying": "Moka · +{credits} kr.",
+      "waiting": "Dar nemoka",
+      "heldUntil": "Apmokėta · +{credits} kr. {date}",
+      "heldMonthly": "Apmokėta · +{credits} kr. po antrojo mokėjimo",
+      "voided": "Mokėjimas grąžintas ar atšauktas · be atlygio"
+    },
+    "ledger": {
+      "title": "Kreditų istorija",
+      "empty": "Judėjimų dar nėra.",
+      "reason": {
+        "referral_welcome": "Pasveikinimo premija už kvietimą",
+        "referral_reward": "Atlygis už mokančią įmonę",
+        "plan_purchase": "Planas {plan}, {months} mėn.",
+        "adjustment": "Koregavimas"
+      }
+    },
+    "errors": {
+      "insufficient_credits": "Šiam planui neturite pakankamai kreditų.",
+      "other_plan_running": "Kreditais jau mokama už kitą planą. Pratęsti galima tik veikiantį.",
+      "ico_required": "Partnerių programai reikia įmonės kodo (Nustatymai → Įmonė).",
+      "partner_not_approved": "Buhalterių partnerių programa įsijungia, kai patvirtiname jūsų įrašą skiltyje Buhalterio profilis.",
+      "listing_required": "Pirmiausia užpildykite ir išsiųskite savo įrašą skiltyje Buhalterio profilis."
+    },
+    "nudge": {
+      "title": "Jūsų pirmoji sąskaita apmokėta. Rekomenduokite Billanta kitiems",
+      "body": "Nusiųskite nuorodą verslą turinčiam žmogui. Užsiregistravęs jis gaus {welcome} kreditų, o jūs, kai jis pradės mokėti už planą, – iki {reward} kreditų. Vienas kreditas – 1 CZK nuolaida prenumeratai.",
+      "copy": "Kopijuoti nuorodą",
+      "copied": "Nukopijuota",
+      "more": "Kaip veikia rekomendacijos",
+      "dismiss": "Slėpti"
+    },
+    "qr": {
+      "title": "QR kodas su jūsų nuoroda",
+      "hint": "Atsispausdinkite jį arba parodykite telefone. Kas jį nuskenuos, užsiregistruos per jūsų nuorodą."
+    },
+    "profileLink": {
+      "body": "Esate buhalteris? Jūsų įrašas kataloge ir paraiška partnerių programai yra skiltyje Buhalterio profilis.",
+      "cta": "Atidaryti buhalterio profilį"
+    },
+    "shareMore": "QR kodas ir ženkleliai svetainei"
+  },
   "partners": {
     "title": "Partneriai",
     "seoTitle": "Billanta partneriai – buhalteriai, bankai ir įrankiai",
@@ -13113,6 +13310,187 @@
       "contactTitle": "Gaukite kodą savo prekybininkams",
       "contactBody": "Papasakokite apie savo platformą ir prekybininkus. Atsiųsime kodą, QR kodą ir trumpą tekstą, kurį galėsite naudoti."
     }
+  },
+  "posters": {
+    "scan": "Nuskenuokite arba apsilankykite",
+    "codeLabel": "Jūsų kodas",
+    "eventLine": "Renginio „{event}“ dalyviams",
+    "foot": "Nemokamai iki 10 dokumentų per mėnesį. Kortelės nereikia.",
+    "tabTitle": "Sąskaitų išrašymas internetu",
+    "templates": {
+      "school": {
+        "eyebrow": "Mokiniams ir mokytojams",
+        "headline": "Išrašykite pirmąją sąskaitą dar prieš skambutį.",
+        "lead": "Demonstracinė įmonė be el. pašto ir slaptažodžio. Išbandykite PVM, QR mokėjimus ir priminimus su išgalvotais duomenimis.",
+        "benefits": [
+          {
+            "title": "Demonstracija be registracijos",
+            "text": "Pavyzdinė įmonė 24 valandoms. Niekas nesiunčiama el. paštu ir niekas neapmokestinama."
+          },
+          {
+            "title": "Kaip tikrovėje",
+            "text": "Sąskaitos rekvizitai, PVM, ISDOC ir buhalterio vaizdas iš tų pačių duomenų."
+          },
+          {
+            "title": "Kai pradėsite verslą",
+            "text": "Palikite pavyzdį ir tęskite savo paskyroje su savo įmonės kodu."
+          }
+        ]
+      },
+      "creators": {
+        "eyebrow": "Kūrėjams ir laisvai samdomiems",
+        "headline": "Susitarta. Sąskaita išsiųsta per 30 sekundžių.",
+        "lead": "Išrašykite sąskaitas prekių ženklams ir agentūroms kronomis ar eurais, su QR mokėjimu ir ES PVM kodų patikra.",
+        "benefits": [
+          {
+            "title": "QR mokėjimas sąskaitoje",
+            "text": "Klientai moka iš banko programėlės, neperrašinėdami jūsų sąskaitos numerio."
+          },
+          {
+            "title": "Klientai ES",
+            "text": "PVM kodo patikra VIES ir atvirkštinis apmokestinimas sąskaitoje."
+          },
+          {
+            "title": "Sąskaita iš balso žinutės",
+            "text": "Padiktuokite ją Telegram ar WhatsApp. Billanta paruošia juodraštį, jūs patikrinate."
+          }
+        ]
+      },
+      "event": {
+        "eyebrow": "Seminarams ir susitikimams",
+        "headline": "Išrašykite sąskaitą tiesiai iš čia. Nešiojamuoju ar telefonu.",
+        "lead": "Čekiškos ir slovakiškos sąskaitos laisvai samdomiems ir smulkiam verslui. ISDOC, PVM, verslo registrai ir VIES kiekviename plane.",
+        "benefits": [
+          {
+            "title": "Įveskite įmonės kodą, kita užsipildys",
+            "text": "Kliento duomenys iš Čekijos ir Slovakijos verslo registrų."
+          },
+          {
+            "title": "Jūsų buhalteris gauna, ko reikia",
+            "text": "ISDOC ir eksportai Pohoda bei Money S3."
+          },
+          {
+            "title": "Seka ribas",
+            "text": "Apyvarta PVM registracijos ribos atžvilgiu ir mokesčių kalendorius su terminais."
+          }
+        ]
+      },
+      "local": {
+        "eyebrow": "Amatininkams ir savarankiškai dirbantiems",
+        "headline": "Išrašykite sąskaitą telefonu, tiesiai darbo vietoje.",
+        "lead": "Įveskite kliento įmonės kodą, eilutes ir kainą. Billanta apskaičiuoja PVM, prideda QR mokėjimą ir išsiunčia sąskaitą el. paštu.",
+        "benefits": [
+          {
+            "title": "Nemokamai retoms sąskaitoms",
+            "text": "10 dokumentų per mėnesį įskaičiuota, kortelės nereikia."
+          },
+          {
+            "title": "QR kodas jūsų klientui",
+            "text": "Jie sumoka vietoje telefonu, neperrašinėdami sąskaitų numerių."
+          },
+          {
+            "title": "Nieko nereikia diegti",
+            "text": "Veikia telefone ir kompiuteryje, o jūsų duomenims daromos atsarginės kopijos."
+          }
+        ]
+      },
+      "generic": {
+        "eyebrow": "Sąskaitų išrašymas internetu",
+        "headline": "Sąskaita su QR mokėjimu per 30 sekundžių.",
+        "lead": "Laisvai samdomiems ir smulkiam verslui Čekijoje, Slovakijoje ir dar 20 šalių. Be popierizmo, nieko nereikia diegti.",
+        "benefits": [
+          {
+            "title": "ISDOC, PVM, CZ ir SK",
+            "text": "Sąskaitos kronomis ar eurais pagal Čekijos ir Slovakijos taisykles."
+          },
+          {
+            "title": "Duomenys iš ARES",
+            "text": "Įveskite įmonės kodą, ir klientas užsipildys."
+          },
+          {
+            "title": "Priminimai išsiunčiami patys",
+            "text": "Kai sąskaita pradelsta, priminsime klientui el. paštu."
+          }
+        ]
+      },
+      "courses": {
+        "eyebrow": "Verslo pradžios kursams",
+        "headline": "Verslas prasideda nuo pirmosios sąskaitos. Išsiųskite savo šiandien.",
+        "lead": "Praktikuokitės pavyzdinėje įmonėje, o gavę įmonės kodą tęskite tikrai.",
+        "benefits": [
+          {
+            "title": "Demonstracija be registracijos",
+            "text": "Pavyzdinė įmonė 24 valandoms, be el. pašto ir slaptažodžio."
+          },
+          {
+            "title": "Klientas pagal įmonės kodą",
+            "text": "Įveskite kodą, ir duomenys užsipildys iš verslo registro."
+          },
+          {
+            "title": "Ribos ir terminai",
+            "text": "Apyvarta PVM registracijos ribos atžvilgiu ir mokesčių kalendorius su terminais."
+          }
+        ]
+      },
+      "communities": {
+        "eyebrow": "Smulkiojo verslo bendruomenėms",
+        "headline": "Mažiau popierizmo, daugiau laiko darbui.",
+        "lead": "Sąskaitų išrašymas savarankiškai dirbantiems ir smulkiam verslui. Telefonu ar kompiuteriu.",
+        "benefits": [
+          {
+            "title": "Sąskaitos su QR mokėjimu",
+            "text": "Klientai moka iš banko programėlės, neperrašinėdami sąskaitos numerio."
+          },
+          {
+            "title": "Jūsų buhalteris gauna, ko reikia",
+            "text": "ISDOC ir eksportai Pohoda bei Money S3."
+          },
+          {
+            "title": "Priminimai išsiunčiami patys",
+            "text": "Kai sąskaita pradelsta, priminsime klientui el. paštu."
+          }
+        ]
+      },
+      "coworking": {
+        "eyebrow": "Bendradarbystės erdvių nariams",
+        "headline": "Sąskaita paruošta, kol kava dar neatvėso.",
+        "lead": "Sąskaitų išrašymas laisvai samdomiems ir smulkiam verslui. Nešiojamuoju ar telefonu.",
+        "benefits": [
+          {
+            "title": "Įveskite įmonės kodą, kita užsipildys",
+            "text": "Kliento duomenys iš Čekijos ir Slovakijos verslo registrų."
+          },
+          {
+            "title": "Sąskaitos su QR mokėjimu",
+            "text": "Klientai moka iš banko programėlės, neperrašinėdami sąskaitos numerio."
+          },
+          {
+            "title": "Jūsų buhalteris gauna, ko reikia",
+            "text": "ISDOC ir eksportai Pohoda bei Money S3."
+          }
+        ]
+      },
+      "expats": {
+        "eyebrow": "Užsieniečiams Čekijoje ir Slovakijoje",
+        "headline": "Čekiškos sąskaitos – angliškai.",
+        "lead": "Visa programėlė veikia ir anglų kalba. Sąskaitos atitinka Čekijos ir Slovakijos taisykles.",
+        "benefits": [
+          {
+            "title": "Dvikalbės sąskaitos",
+            "text": "Užrašai čekų ir anglų kalbomis, pvz., Datum vystavení / Issue date."
+          },
+          {
+            "title": "Eurai, doleriai ir kt.",
+            "text": "ČNB kursas tiekimo dienai užsipildo pats, o PVM perskaičiuojamas į CZK."
+          },
+          {
+            "title": "Klientas pagal įmonės kodą",
+            "text": "Įveskite IČO, ir duomenys užsipildys iš registro."
+          }
+        ]
+      }
+    },
+    "scanOrType": "Nuskenuokite arba įveskite kodą adresu"
   },
   "promo": {
     "signupNote": "Nuolaidos kodas {code} bus pritaikytas, kai tik sukursite įmonę.",
@@ -16364,6 +16742,107 @@
       "passkey_failed": "Nepavyko patikrinti prieigos rakto. Bandykite dar kartą arba įveskite kodą ar slaptažodį."
     },
     "usePasskey": "Patvirtinti prieigos raktu"
+  },
+  "paymentAudit": {
+    "title": "Metinis mokėjimų auditas",
+    "intro": "Kiekviena metų sąskaita palyginta su pinigais, kurie iš tikrųjų atėjo per banką, PayPal, Stripe ar kortele, ir mokėjimai, kurių nepaaiškina jokia sąskaita. Verta peržiūrėti prieš mokesčių deklaraciją.",
+    "back": "Atgal į ataskaitas",
+    "prev": "Ankstesni metai",
+    "next": "Kiti metai",
+    "yearLabel": "Audito metai",
+    "filterLabel": "Filtruoti pagal būseną",
+    "export": "Eksportuoti CSV",
+    "noTenant": "Pirmiausia nustatykite įmonę.",
+    "loadError": "Nepavyko įkelti mokėjimų audito. Pabandykite atnaujinti puslapį.",
+    "noAccess": {
+      "title": "Tik savininkams ir administratoriams",
+      "body": "Mokėjimų auditas rodo kiekvieną įmonės mokėjimą su jo klientu, todėl jį mato tik savininkas ir administratoriai."
+    },
+    "cards": {
+      "invoices": "Metų sąskaitos",
+      "problems": "Patikrinti",
+      "underpaid": "Dar trūksta ({home})",
+      "withoutInvoice": "Mokėjimai be sąskaitos"
+    },
+    "filter": {
+      "problems": "Patikrinti",
+      "all": "Visi"
+    },
+    "status": {
+      "paid": "Apmokėta",
+      "paidFee": "Apmokėta, mokestis {fee}",
+      "paidFeeShort": "Apmokėta su mokesčiu",
+      "underpaid": "Nepriemokėta",
+      "overpaid": "Permokėta",
+      "unpaid": "Neapmokėta",
+      "manual": "Pažymėta ranka, mokėjimas nerastas",
+      "sealed": "Užšifruotos sumos",
+      "unverified": "Negalima patikrinti (trūksta kurso)"
+    },
+    "txStatus": {
+      "no_invoice": "Be sąskaitos",
+      "not_issued": "Tik juodraštyje ar anuliuotoje sąskaitoje",
+      "ignored": "Ignoruojama"
+    },
+    "cols": {
+      "number": "Sąskaita",
+      "date": "Data",
+      "party": "Klientas",
+      "payer": "Mokėtojas",
+      "currency": "Valiuta",
+      "total": "Iš viso",
+      "received": "Gauta",
+      "fee": "Mokesčiai",
+      "difference": "Skirtumas",
+      "differenceHome": "Skirtumas ({home})",
+      "status": "Būsena",
+      "sources": "Šaltiniai",
+      "amount": "Suma",
+      "source": "Šaltinis"
+    },
+    "csv": {
+      "kind": "Tipas",
+      "invoice": "Sąskaita",
+      "payment": "Mokėjimas be sąskaitos"
+    },
+    "invoices": {
+      "heading": "Sąskaitos",
+      "empty": "Sąskaitų su šia būsena nėra.",
+      "noProblems": "Kiekviena metų sąskaita atitinka gautus pinigus.",
+      "note": "Apmokėtos sąskaitos skaičiuojamos tais metais, kai buvo apmokėtos, neapmokėtos – kai buvo išrašytos. Skirtumas, kurį paaiškina įrašytas mokestis, rodomas kaip „apmokėta su mokesčiu“. Kitos valiutos mokėjimas lyginamas pagal tos dienos oficialų kursą, su {percent} % paklaida."
+    },
+    "transactions": {
+      "heading": "Mokėjimai be sąskaitos",
+      "intro": "Metų gaunami mokėjimai, nesusieti su išrašyta sąskaita. Jūsų pačių PayPal pervedimai ir valiutų konvertavimai neįtraukiami.",
+      "empty": "Kiekvienas metų gaunamas mokėjimas turi savo sąskaitą.",
+      "draft": "Juodraštis",
+      "likelyTransfer": "Greičiausiai jūsų pačių pervedimas iš PayPal"
+    },
+    "sources": {
+      "heading": "Pagal šaltinį",
+      "empty": "Šiais metais mokėjimų negauta.",
+      "incoming": "Gauta",
+      "paired": "Susieta",
+      "withoutInvoice": "Be sąskaitos",
+      "ignored": "Ignoruojama",
+      "ownMoves": "Pervedimai ir konvertavimai",
+      "feesNote": "Metų sąskaitų mokesčiai iš viso: {fees}."
+    },
+    "sourceNames": {
+      "paypal": "PayPal",
+      "stripe": "Stripe",
+      "wise": "Wise",
+      "revolut": "Revolut",
+      "fio": "Fio",
+      "psd2": "PSD2",
+      "upload": "Įkeltas išrašas",
+      "card": "Mokėjimas kortele"
+    },
+    "sealed": {
+      "locked": "Auditas dar nepatikrino sąskaitų su užšifruotomis sumomis: {count}. Atrakinkite seifą, ir ši naršyklė jas užpildys.",
+      "unreadable": "Neatidarytų sąskaitų, kurios išlaiko būseną „Užšifruotos sumos“: {count}.",
+      "failed": "Nepavyko įkelti užšifruotų sąskaitų ({count}). Pabandykite atnaujinti puslapį."
+    }
   },
   "developers": {
     "seoTitle": "Billanta platformoms: prijunkite įmones ir išrašykite sąskaitas už užsakymus",
