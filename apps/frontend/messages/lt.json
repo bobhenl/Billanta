@@ -1260,6 +1260,239 @@
       "slate": "Pilka"
     }
   },
+  "billing": {
+    "title": "Planas ir atsiskaitymas",
+    "description": "Kokį planą turi įmonė, kiek liko bandomojo laikotarpio ir kaip mokate.",
+    "loadError": "Nepavyko įkelti jūsų plano. Pabandykite iš naujo įkelti puslapį.",
+    "checkoutSuccess": "Ačiū, mokėjimas pavyko. Planas įsijungs po kelių sekundžių.",
+    "checkoutCanceled": "Mokėjimo neužbaigėte. Nieko nenuskaičiuota.",
+    "planNames": {
+      "free": "Free",
+      "start": "Start",
+      "plus": "Plus",
+      "business": "Business"
+    },
+    "trialBanner": {
+      "active": "Nemokamai bandote planą {plan}, liko {days, plural, =1 {# diena} one {# diena} few {# dienos} many {# dienos} other {# dienų}}.",
+      "ended": "Plano {plan} bandomasis laikotarpis baigėsi. Visi jūsų duomenys išliko; mokamas funkcijas galima tik peržiūrėti.",
+      "choose": "Pasirinkti planą",
+      "upgrade": "Pagerinti planą"
+    },
+    "current": {
+      "label": "Dabartinis planas",
+      "trial": "Nemokamas bandomasis laikotarpis, liko {days, plural, =1 {# diena} one {# diena} few {# dienos} many {# dienos} other {# dienų}} (iki {date}). Be kortelės, niekas automatiškai nenuskaičiuojama.",
+      "trialEnded": "Plano {plan} bandomasis laikotarpis baigėsi. Dabar įmonė naudoja planą Free. Niekas neištrinta; aukštesnio plano funkcijas galima tik peržiūrėti.",
+      "prepaid": "Apmokėta iki {date}.",
+      "subscriptionMonth": "Prenumerata, mokama kas mėnesį.",
+      "subscriptionYear": "Prenumerata, mokama kasmet.",
+      "free": "Nemokamas planas. Pagerinkite, kai prireiks daugiau.",
+      "pastDue": "Paskutinis mokėjimas nepavyko. Stripe bandys dar kartą; tuo tarpu mokėjimo būdą galite pakeisti portale."
+    },
+    "portal": "Tvarkyti prenumeratą",
+    "choose": {
+      "title": "Pasirinkite planą",
+      "yearly": "Kasmet",
+      "monthly": "Kas mėnesį",
+      "perMonth": "/ mėn.",
+      "billedYearly": "{total} per metus",
+      "billedMonthly": "mokama kas mėnesį",
+      "payCard": "Mokėti kortele",
+      "renewCard": "Pratęsti kortele",
+      "cardUnavailable": "Mokėjimai kortele dar neįjungti.",
+      "cardTitle": "Prenumerata kortele – atsinaujina automatiškai, pigiau",
+      "cardBody": "Kortelė, Apple Pay ar Google Pay. Atsinaujina savaime, o atšaukti galite čia vienu spustelėjimu.",
+      "transferTitle": "Banko pavedimas – be automatinio atnaujinimo",
+      "transferBody": "Išankstinė sąskaita su QR kodu mėnesiui ar metams į priekį, {percent} % brangiau. Prieš baigiantis laikotarpiui atsiųsime priminimą.",
+      "transferPrice": "Pavedimu {price} / mėn. ({total})",
+      "currency": "Valiuta",
+      "countryPrices": "Kaina ir valiuta priklauso nuo šalies, kurioje registruota jūsų įmonė."
+    },
+    "terms": {
+      "renewYearly": "Prenumerata automatiškai atsinaujina kasmet ta pačia kaina, kol jos neatšauksite.",
+      "renewMonthly": "Prenumerata automatiškai atsinaujina kas mėnesį ta pačia kaina, kol jos neatšauksite.",
+      "cancel": "Atšaukti galite bet kada vienu žingsniu tiesiog šiame puslapyje. Tada planas veikia iki apmokėto laikotarpio pabaigos.",
+      "methods": "Mokėkite kortele, Apple Pay, Google Pay ar kitu būdu, kurį siūlo atsiskaitymo puslapis.",
+      "transfer": "Banko pavedimu mokate metams į priekį, {percent} % brangiau nei kortele. Niekas neatsinaujina savaime: likus 14 ir 3 dienoms iki pabaigos el. paštu atsiųsime naują išankstinę sąskaitą su QR kodu. Planas įsijungia, kai mokėjimas pasiekia mūsų sąskaitą.",
+      "transferMonthly": "Banko pavedimu mokate mėnesiui į priekį, {percent} % brangiau nei kortele. Niekas neatsinaujina savaime: likus 14 ir 3 dienoms iki pabaigos el. paštu atsiųsime naują išankstinę sąskaitą su QR kodu.",
+      "transferCzkOnly": "Banko pavedimas galimas tik CZK.",
+      "vat": "Kainos nurodytos be PVM."
+    },
+    "transfer": {
+      "title": "Mokėjimai banko pavedimu",
+      "button": "Mokėti banko pavedimu",
+      "created": "Jūsų išankstinė sąskaita paruošta. Mokėjimo duomenys pateikti žemiau.",
+      "months": "{n, plural, =1 {# mėnuo} one {# mėnuo} few {# mėnesiai} many {# mėnesio} other {# mėnesių}}",
+      "status": {
+        "pending": "Laukiama mokėjimo",
+        "paid": "Apmokėta",
+        "canceled": "Atšaukta"
+      },
+      "qrAlt": "Mokėjimo QR kodas",
+      "amount": "Suma",
+      "vat": "įskaitant PVM {rate} %",
+      "vs": "Kintamasis simbolis",
+      "account": "Sąskaitos numeris",
+      "due": "Terminas",
+      "payee": "Gavėjas",
+      "ico": "Įmonės kodas",
+      "dic": "PVM mokėtojo kodas",
+      "note": "Nuskaitykite QR kodą banko programėle arba įveskite sąskaitą ir kintamąjį simbolį ranka. Planą įjungsime, kai susiesime mokėjimą – paprastai per vieną darbo dieną.",
+      "paidOn": "Mokėjimas gautas {date}."
+    },
+    "errors": {
+      "generic": "Kažkas nepavyko. Bandykite dar kartą.",
+      "billing_not_configured": "Mokėjimai kortele dar neįjungti.",
+      "already_subscribed": "Įmonė jau turi prenumeratą. Ją tvarkote šio puslapio viršuje.",
+      "no_stripe_customer": "Įmonė dar neturi Stripe prenumeratos.",
+      "bank_transfer_not_configured": "Banko pavedimas dar neįjungtas.",
+      "too_many_pending_proformas": "Jau turite tris neapmokėtas išankstines sąskaitas. Apmokėkite vieną iš jų arba palaukite, kol ją susiesime.",
+      "forbidden": "Mokėti gali tik įmonės savininkas arba administratorius.",
+      "no_subscription": "Įmonė neturi veikiančios prenumeratos kortele.",
+      "same_interval": "Jau mokate tokiu būdu.",
+      "subscription_past_due": "Paskutinis mokėjimas nepavyko. Pirmiausia pakeiskite kortelę prenumeratos portale.",
+      "subscription_not_changeable": "Šios prenumeratos čia pakeisti negalima. Parašykite mums – sutvarkysime.",
+      "trial_card_disabled": "Bandomojo laikotarpio pratęsimas kortele šiuo metu neįjungtas.",
+      "trial_card_not_available": "Ši įmonė negali pratęsti bandomojo laikotarpio kortele.",
+      "no_ico": "Pirmiausia įmonės nustatymuose įrašykite įmonės kodą (IČO).",
+      "business_ico_required": "Mokami planai ir priedai parduodami tik įmonėms. Pirmiausia įmonės nustatymuose įrašykite galiojantį IČO.",
+      "business_vat_id_required": "Pirmiausia įmonės nustatymuose įrašykite įmonės ES PVM mokėtojo kodą.",
+      "business_country_unsupported": "Šios šalies įmonėms mokamų planų ir priedų dar neparduodame.",
+      "business_vat_id_invalid": "ES VIES registras šio PVM mokėtojo kodo nežino. Patikrinkite jį įmonės nustatymuose.",
+      "business_vat_check_unavailable": "Šiuo metu negalime patikrinti PVM mokėtojo kodo VIES. Bandykite po akimirkos.",
+      "pack_not_on_plan": "Jūsų planas šio paketo nesiūlo.",
+      "addon_not_on_plan": "Jūsų planas šio priedo nesiūlo.",
+      "addon_unchanged": "Prenumerata jau turi tokį kiekį.",
+      "addon_needs_active_subscription": "Daugiau priedo vienetų galima pridėti, kai baigsis bandomasis laikotarpis ir prenumerata bus mokama.",
+      "addon_payment_failed": "Mokėjimas kortele nepavyko, todėl priedas nepridėtas. Patikrinkite kortelę prenumeratos portale.",
+      "business_tax_id_required": "Pirmiausia įmonės nustatymuose įrašykite galiojantį savo šalies įmonės registracijos numerį arba PVM / GST numerį.",
+      "business_region_unsupported": "Kvebeko įmonėms mokamų planų ir priedų dar neparduodame. Pirmiausia mūsų sąlygos turi turėti prancūzišką versiją.",
+      "billing_provider_unavailable": "Mokėjimų paslaugų teikėjas šiuo metu neatsako. Bandykite po akimirkos.",
+      "price_not_configured": "Šio produkto kol kas negalima įsigyti kortele. Bandykite vėliau arba mokėkite banko pavedimu.",
+      "invalid_quantity": "Pasirinkite kiekį nuo 1 iki 20."
+    },
+    "portalHint": "Stripe portale galite pakeisti kortelę ar atsiskaitymo duomenis ir atsisiųsti sąskaitas.",
+    "sub": {
+      "renewsOn": "Kitas mokėjimas ir atnaujinimas {date}.",
+      "endsOn": "Prenumerata atšaukta ir baigsis {date}. Iki tol planas veikia.",
+      "cancel": "Atšaukti prenumeratą",
+      "cancelConfirm": "Prenumerata nebus atnaujinta. Planas veiks iki {date}, tada įmonė pereis į planą Free. Jūsų duomenys išliks.",
+      "cancelConfirmNoDate": "Prenumerata nebus atnaujinta. Planas veiks iki apmokėto laikotarpio pabaigos, tada įmonė pereis į planą Free. Jūsų duomenys išliks.",
+      "cancelYes": "Taip, atšaukti",
+      "keep": "Palikti prenumeratą",
+      "canceled": "Prenumerata nebus atnaujinta. Planas veiks iki apmokėto laikotarpio pabaigos.",
+      "resume": "Palikti mano prenumeratą",
+      "resumed": "Prenumerata vėl bus atnaujinama.",
+      "switchToYear": "Pereiti prie metinio mokėjimo ({price} / mėn.)",
+      "switchToMonth": "Pereiti prie mėnesinio mokėjimo ({price} / mėn.)",
+      "switchNote": "Naujas laikotarpis prasideda iš karto. Nepanaudotą dabartinio laikotarpio dalį atimsime iš pirmojo mokėjimo.",
+      "switched": "Atlikta, dabar mokate {interval, select, year {kasmet} other {kas mėnesį}}."
+    },
+    "trialCard": {
+      "title": "Išbandykite Billanta {days} d.",
+      "body": "Pridėkite kortelę, ir bandomasis laikotarpis iš viso pailgės iki {days} d. Niekas nenuskaičiuojama, o prieš jam baigiantis paklausime, ar norite tęsti.",
+      "bodyWithheld": "Šiai įmonei negalėjome suteikti bandomojo laikotarpio be kortelės. Su kortele gausite {days} d. Niekas nenuskaičiuojama, o prieš jam baigiantis paklausime, ar norite tęsti.",
+      "button": "Pridėti kortelę",
+      "hint": "Kortelę tikrina Stripe. Kiekviena kortelė bandomąjį laikotarpį pratęsia tik kartą.",
+      "extended": "Atlikta – bandomasis laikotarpis dabar trunka {days} d. Kortelė išsaugota, nieko nenuskaičiuota.",
+      "errors": {
+        "generic": "Nepavyko pratęsti bandomojo laikotarpio. Bandykite dar kartą.",
+        "trial_card_card_used": "Ši kortelė jau pratęsė bandomąjį laikotarpį.",
+        "trial_card_user_had_trial": "Jūsų paskyra jau turėjo bandomąjį laikotarpį su kita įmone.",
+        "trial_card_trial_over": "Bandomasis laikotarpis jau baigėsi ir jo nebegalima pratęsti.",
+        "trial_card_no_ico": "Pirmiausia įmonės nustatymuose įrašykite įmonės kodą (IČO).",
+        "trial_card_invalid_ico": "Įmonės kodas (IČO) neteisingas. Pataisykite jį įmonės nustatymuose.",
+        "trial_card_not_in_registry": "Įmonės kodo (IČO) neradome įmonių registre. Pataisykite jį įmonės nustatymuose.",
+        "trial_card_registry_down": "Įmonių registras neatsako. Bandykite po akimirkos.",
+        "trial_card_not_available": "Ši įmonė negali pratęsti bandomojo laikotarpio kortele.",
+        "trial_card_invalid_session": "Ši išsaugota kortelė nepriklauso šiai įmonei.",
+        "trial_card_incomplete": "Kortelės išsaugojimas nebaigtas. Bandykite dar kartą.",
+        "trial_card_disabled": "Bandomojo laikotarpio pratęsimas kortele šiuo metu neįjungtas."
+      }
+    },
+    "buyer": {
+      "business_ico_required": "Mokami planai ir priedai parduodami įmonėms. Pirmiausia įmonės nustatymuose įrašykite galiojantį IČO.",
+      "business_vat_id_required": "Mokami planai ir priedai parduodami įmonėms. Pirmiausia įmonės nustatymuose įrašykite įmonės ES PVM mokėtojo kodą.",
+      "business_country_unsupported": "Šios šalies įmonėms mokamų planų ir priedų dar neparduodame.",
+      "link": "Atidaryti įmonės nustatymus",
+      "business_tax_id_required": "Mokami planai ir priedai parduodami įmonėms. Pirmiausia įmonės nustatymuose įrašykite galiojantį savo šalies įmonės registracijos numerį arba PVM / GST numerį.",
+      "business_region_unsupported": "Kvebeko įmonėms mokamų planų ir priedų neparduodame, kol mūsų sąlygos nebus prieinamos prancūziškai. Planą Free galite naudoti toliau."
+    },
+    "addons": {
+      "title": "Paketai ir priedai",
+      "description": "Reikia šiek tiek daugiau, nei suteikia planas? Įsigykite paketą ar priedą ir pasilikite savo planą.",
+      "packsTitle": "Vienkartiniai paketai",
+      "packs": {
+        "documents": {
+          "name": "10 dokumentų",
+          "body": "Dešimt papildomų dokumentų, kai išnaudojamas mėnesio limitas."
+        },
+        "ai_credits": {
+          "name": "50 DI kreditų",
+          "body": "DI funkcijoms, kai baigiasi mėnesio kreditai."
+        },
+        "api_requests": {
+          "name": "10 000 API užklausų",
+          "body": "API integracijoms, kai baigiasi mėnesio limitas."
+        },
+        "vat_filings": {
+          "name": "Vienas PVM ataskaitų atsisiuntimas",
+          "body": "PVM deklaracija, kontrolinė ataskaita ir suvestinė ataskaita vienam laikotarpiui, nekeičiant plano."
+        },
+        "accounting_export": {
+          "name": "Vienas eksportas buhalteriui",
+          "body": "Vienas eksportas buhalteriui be mėnesinio."
+        }
+      },
+      "left": "Liko: {left}",
+      "quantity": "Kiekis",
+      "less": "Mažiau",
+      "more": "Daugiau",
+      "payCard": "Mokėti {total} kortele",
+      "payTransfer": "Mokėti {total} pavedimu",
+      "transferCreated": "Išankstinė sąskaita paruošta. Ją rasite aukščiau, skiltyje „Mokėjimai banko pavedimu“; įskaitysime, kai ateis mokėjimas.",
+      "recurringTitle": "Mėnesiniai priedai",
+      "transferMonths": "{n, plural, =1 {# mėnuo} one {# mėnuo} few {# mėnesiai} many {# mėnesio} other {# mėnesių}}",
+      "recurring": {
+        "extra_user": {
+          "name": "Papildomas naudotojas",
+          "body": "Dar vienas komandos narys virš jūsų plane įskaičiuotų vietų."
+        },
+        "extra_partner": {
+          "name": "Papildomas partneris",
+          "body": "Dar vienas partneris grynųjų pajamų paskirstyme."
+        },
+        "company_slots": {
+          "name": "10 įmonių vietų",
+          "body": "Sukurkite dar 10 įmonių kaip jų savininkas."
+        }
+      },
+      "perMonth": "/ mėn.",
+      "activeCard": "{n}× prenumeratoje kortele",
+      "activeTransfer": "{n}× apmokėta iki {date}",
+      "paused": "Jūsų dabartinis planas šio priedo nenaudoja. Jis vėl galios, kai pereisite į planą, kuris jį naudoja.",
+      "removed": "Priedas pašalintas.",
+      "updated": "Priedas atnaujintas.",
+      "removeCard": "Pašalinti iš prenumeratos",
+      "setCardMonthly": "Nustatyti {n}× už {total} / mėn.",
+      "setCardYearly": "Nustatyti {n}× už {total} / metus",
+      "payTransferAddon": "{n}× pavedimu, laikotarpis: {months, plural, =1 {# mėnuo} one {# mėnuo} few {# mėnesiai} many {# mėnesio} other {# mėnesių}}, {total}",
+      "terms": {
+        "packs": "Paketai nesibaigia. Jie naudojami tik išnaudojus plano mėnesio limitą, pradedant seniausiais.",
+        "cardAddons": "Priedai kortele apmokestinami kartu su prenumerata. Pridėtas priedas iš karto apmokestinamas už likusį laikotarpį; pašalintas įskaitomas į kitą mokėjimą.",
+        "cardNeedsSubscription": "Mėnesiniai priedai kortele pridedami prie veikiančios prenumeratos kortele.",
+        "cardUnavailable": "Mokėjimai kortele dar neįjungti.",
+        "transfer": "Mokant pavedimu išrašome išankstinę sąskaitą, {percent} % brangiau nei kortele. Paketai įskaitomi, kai ateina mokėjimas.",
+        "transferCzkOnly": "Banko pavedimas galimas tik CZK.",
+        "business": "Paketai ir priedai parduodami įmonėms, turinčioms IČO arba ES PVM mokėtojo kodą.",
+        "vat": "Kainos nurodytos be PVM."
+      },
+      "heldTitle": "Jūsų paketai",
+      "heldLeft": "Liko {left} iš {units}, įsigyta {date}",
+      "packSuccess": "Mokėjimas gautas. Paketas bus įskaitytas po akimirkos.",
+      "packCanceled": "Paketo mokėjimas atšauktas. Nieko nenuskaičiuota."
+    },
+    "portalHintPaddle": "Paddle portale galite pakeisti kortelę ar atsiskaitymo duomenis ir atsisiųsti sąskaitas."
+  },
   "auth": {
     "signup": {
       "title": "Sukurkite paskyrą",
