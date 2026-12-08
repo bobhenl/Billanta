@@ -6264,7 +6264,8 @@
         "companyIdMissing": "hiányzik a cégjegyzékszám",
         "vatIdOrTaxNumberMissing": "hiányzik a közösségi adószám vagy az adószám, adja meg a Beállítások › Cég menüpontban",
         "taxNumberMissing": "hiányzik az adószám, adja meg a Beállítások › Cég menüpontban"
-      }
+      },
+      "rateMissing": "Nem sikerült betölteni az árfolyamot az áfa hazai pénznemben való feltüntetéséhez. Adja meg kézzel az árfolyamot a bizonylaton, és állítsa ki újra."
     },
     "net": {
       "toggle": "Díjak és árfolyam (PayPal, Stripe, Wise…)",

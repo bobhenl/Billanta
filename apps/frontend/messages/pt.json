@@ -6264,7 +6264,8 @@
         "companyIdMissing": "falta o número de registo da empresa",
         "vatIdOrTaxNumberMissing": "falta o número de IVA ou o número fiscal, adicione-o em Definições › Empresa",
         "taxNumberMissing": "falta o número fiscal, adicione-o em Definições › Empresa"
-      }
+      },
+      "rateMissing": "Não foi possível carregar a taxa de câmbio para indicar o IVA na sua moeda nacional. Introduza a taxa no documento e emita-o novamente."
     },
     "net": {
       "toggle": "Comissões e câmbio (PayPal, Stripe, Wise…)",

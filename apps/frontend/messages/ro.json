@@ -6264,7 +6264,8 @@
         "companyIdMissing": "lipsește numărul de înregistrare al firmei",
         "vatIdOrTaxNumberMissing": "lipsește codul de TVA sau numărul fiscal, completați în Setări › Firmă",
         "taxNumberMissing": "lipsește numărul fiscal, completați în Setări › Firmă"
-      }
+      },
+      "rateMissing": "Cursul de schimb pentru exprimarea TVA în moneda națională nu a putut fi încărcat. Introduceți cursul pe document și emiteți-l din nou."
     },
     "net": {
       "toggle": "Comisioane și curs de schimb (PayPal, Stripe, Wise…)",
