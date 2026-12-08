@@ -14530,6 +14530,299 @@
     "packLeft": "Paketuose liko: {left}",
     "documentsOutPack": "Arba nusipirkite 10 dokumentų paketą, kuris galioja, kol jį išnaudosite."
   },
+  "vault": {
+    "settingsLink": "Konfidencialaus režimo nustatymai",
+    "unlock": {
+      "title": "Atrakinti konfidencialų režimą",
+      "lead": "Užšifruoti tekstai atsidaro tik jūsų naršyklėje. Jūsų slaptažodis ir kodas niekada nesiunčiami į serverį.",
+      "cancel": "Atgal",
+      "submit": "Atrakinti",
+      "passkeyButton": "Naudoti prieigos raktą",
+      "methods": {
+        "password": "Seifo slaptažodis",
+        "recovery": "Atkūrimo kodas",
+        "passkey": "Prieigos raktas"
+      },
+      "password": "Seifo slaptažodis",
+      "currentPassword": "Dabartinis seifo slaptažodis",
+      "recovery": "Atkūrimo kodas",
+      "newPasswordRequired": "Naujas seifo slaptažodis (ne mažiau kaip 10 simbolių)",
+      "newPasswordOptional": "Naujas seifo slaptažodis (neprivaloma, jei pamiršote savąjį)",
+      "passkeyLead": "Naršyklė paprašys piršto atspaudo, veido arba saugos rakto.",
+      "settingsHint": "Slaptažodį, prieigos raktus ir atkūrimo kodą tvarkote skiltyje",
+      "errors": {
+        "passwordShort": "Naujas slaptažodis turi būti ne trumpesnis nei 10 simbolių.",
+        "passkeyFailed": "Prieigos raktas nesuveikė. Bandykite slaptažodžiu arba atkūrimo kodu.",
+        "saveFailed": "Naujo slaptažodžio išsaugoti nepavyko. Bandykite dar kartą.",
+        "recoveryMalformed": "Atkūrimo kodą sudaro 30 simbolių (6 grupės po 5). Patikrinkite jį.",
+        "noPassword": "Seifo slaptažodžio dar neturite. Atrakinkite atkūrimo kodu ir nustatykite jį.",
+        "wrongSecret": "Slaptažodis arba kodas nesutampa.",
+        "unlockFailed": "Atrakinti nepavyko. Bandykite dar kartą."
+      }
+    },
+    "text": {
+      "locked": "Užšifruota",
+      "otherKey": "Užšifruota kitu raktu",
+      "unlock": "Atrakinti"
+    },
+    "seal": {
+      "button": {
+        "invoice": "Užšifruoti",
+        "contact": "Užšifruoti kliento dokumentus",
+        "company": "Užšifruoti visą įmonę"
+      },
+      "title": {
+        "invoice": "Užšifruoti šį dokumentą",
+        "contact": "Užšifruoti visus šio kliento dokumentus",
+        "company": "Užšifruoti visus įmonės dokumentus"
+      },
+      "cancel": "Atgal",
+      "confirm": "Užšifruoti",
+      "progress": "Šifruojama… {n}",
+      "lead": "Užšifruokite – turinį matysite tik jūs ir raktą turintys nariai, serveris jo perskaityti negali.",
+      "what": "Užšifruojami eilučių aprašymai ir pastabos (virš eilučių, po eilutėmis ir vidinės).",
+      "keeps": "Ataskaitos ir apžvalgos veikia toliau. Šis mygtukas nešifruoja sumų, datų ar kintamųjų simbolių; sumos turi savo kategoriją „Sumos“.",
+      "loses": "Užšifruotų dokumentų PDF, ISDOC ir UBL kuria tik jūsų naršyklė. Serveris prie laiško juos prisega tik tada, kai failas iš jūsų naršyklės per jį praeina vieną kartą, ir jo nesaugo. Teksto paieška veikia tik jūsų naršyklėje po atrakinimo.",
+      "locked": "Užrakinti dokumentai praleidžiami.",
+      "done": "Užšifruota dokumentų: {n}.",
+      "nothing": "Nebuvo ką šifruoti.",
+      "failed": "Šifruoti nepavyko. Jau užšifruoti dokumentai lieka užšifruoti."
+    },
+    "editor": {
+      "lockedTitle": "Šis dokumentas užšifruotas",
+      "lockedLead": "Atrakinkite, kad redaguotumėte. Jis atsidaro tik jūsų naršyklėje.",
+      "otherKey": "Šis dokumentas užšifruotas raktu, kurio ši įmonė neturi.",
+      "unlock": "Atrakinti",
+      "sealFailed": "Dokumento užšifruoti nepavyko. Niekas neišsaugota.",
+      "sealToggle": "Užšifruoti šį dokumentą",
+      "sealOnHint": "Eilučių aprašymus ir pastabas matysite tik jūs ir raktą turintys nariai. PDF, ISDOC ir UBL kuria jūsų naršyklė; eilučių pasiūlymai derinami tik jūsų naršyklėje.",
+      "sealOffHint": "Dokumentas išsaugomas be šifravimo, kaip anksčiau.",
+      "aiConsent": "Siųsti šį tekstą DI – jis vieną kartą keliauja į serverį ir DI teikėjui ir nesaugomas",
+      "aiConsentHint": "Serveris teksto nesaugo ir neregistruoja. Tai, ką grąžina DI, išsaugant užšifruojama jūsų naršyklėje. Sutikimas galioja tik šiam vienam kartui.",
+      "amountsPartlyPaid": "Užšifruotų sumų negalima išsaugoti su daliniu mokėjimu. Išvalykite sumokėtą sumą ir pažymėkite dokumentą kaip apmokėtą, kai jis bus apmokėtas."
+    },
+    "actions": {
+      "blocked": "Užšifruotų tekstų atidaryti nepavyko. Atrakinkite seifą tinkamu raktu ir bandykite dar kartą.",
+      "sendHint": "Šis dokumentas užšifruotas, todėl serveris pats PDF ar ISDOC sukurti negali. Pagal konfidencialaus režimo nustatymus nuoroda išsiunčiama dabar, o PDF – iš jūsų naršyklės, arba išsiunčiama tik nuoroda.",
+      "linkCopied": "Nuoroda su raktu nukopijuota",
+      "keyLink": "Kliento nuoroda su raktu",
+      "copyLink": "Kopijuoti",
+      "emailWaiting": "Laiškas laukia PDF. Jis išsiunčiamas iš naršyklės su atrakintu režimu – žr. pranešimą viršuje.",
+      "pdfFollows": "Nuoroda išsiųsta. PDF išsiųskite papildomu laišku iš pranešimo viršuje.",
+      "unlockFirst": "Užšifruotų priedų be atrakinimo pridėti negalima.",
+      "decryptFailed": "Priedo iššifruoti nepavyko.",
+      "passFiles": "Prisegti užšifruotus failus ({n})",
+      "passFilesHint": "Jūsų naršyklė juos iššifruoja, ir jie vieną kartą per serverį patenka į šį laišką. Serveris jų nesaugo ir neregistruoja.",
+      "passFilesWaiting": "Šis dokumentas laukia, kol naršyklė sukurs PDF, o priedai serveryje laukti negali. Pažymėkite ir „Prisegti PDF/ISDOC“, kad viskas būtų išsiųsta kartu, arba išsiųskite laišką be jų.",
+      "pdfLocal": "PDF kuria jūsų naršyklė, serveris užšifruotų tekstų niekada nemato.",
+      "isdocLocal": "ISDOC kuria jūsų naršyklė, serveris užšifruotų tekstų niekada nemato.",
+      "attachOnce": "Prisegti PDF/ISDOC – failas vieną kartą praeina per serverį išsiuntimui ir nesaugomas",
+      "attachOnceHint": "PDF ir ISDOC kuria jūsų naršyklė. Serveris juos perduoda klientui šiame viename laiške ir nesaugo bei neregistruoja.",
+      "ublLocal": "UBL kuria jūsų naršyklė, serveris užšifruotų tekstų niekada nemato."
+    },
+    "categories": {
+      "recommended": "Rekomenduojama",
+      "planned": "Netrukus",
+      "losesTitle": "Kas nustoja veikti:",
+      "texts": {
+        "title": "Eilučių aprašymai ir pastabos",
+        "description": "Ką tiekėte, ir pastabos dokumente. Sumos, datos ir simboliai lieka įskaitomi.",
+        "loses": [
+          "Siuntimas per Peppol: dokumento su užšifruotu tekstu per Peppol siųsti negalima, nes įstatymas reikalauja, kad išsiųstas XML liktų archyvuotas serveryje įskaitomu pavidalu",
+          "Teksto paieška ir eilučių pasiūlymai serveryje (po atrakinimo juos atlieka jūsų naršyklė)",
+          "DI užpildymas be aiškaus paspaudimo (tekstas per serverį pas DI keliauja vieną kartą, tik jums patvirtinus, ir nesaugomas)",
+          "Vieša nuoroda: visą tekstą klientas mato tik per nuorodą su raktu iš dokumento puslapio. Nuoroda be rakto (pvz., iš automatinio priminimo) jį rodo tik įrenginyje, kuriame klientas anksčiau atidarė pilną nuorodą",
+          "Įskaitomi tekstai serverio eksportuose buhalteriui (Pohoda, Money ir CSV rodo „[Důvěrný obsah]“; eksportą su iššifruotais tekstais sudaro jūsų naršyklė)"
+        ],
+        "changes": [
+          "PDF, ISDOC ir UBL kuria jūsų naršyklė",
+          "PDF/ISDOC priedas laiške: failą kuria jūsų naršyklė, jis vieną kartą praeina per serverį ir nesaugomas"
+        ]
+      },
+      "attachments": {
+        "title": "Priedai ir kvitai",
+        "description": "Failai prie dokumentų ir kvitai prie išlaidų.",
+        "loses": [
+          "DI kvitą skaito tik su jūsų vienkartiniu sutikimu: failas praeina per serverį ir nesaugomas",
+          "Užšifruotų priedų nėra bendrinamoje nuorodoje jūsų klientui",
+          "Sąskaitos laiškas juos apima tik jei atrakinate ir patvirtinate siųsdami",
+          "Jūsų buhalteris juos gali atidaryti tik kaip komandos narys su savo raktu; eksportuose failų nėra"
+        ],
+        "how": [
+          "Kiekvienas failas prieš patekdamas į serverį užšifruojamas jūsų naršyklėje savo raktu.",
+          "Failo pavadinimas ir tipas taip pat užšifruojami. Serveris žino tik dydį ir įkėlimo datą.",
+          "Peržiūros ir atsisiuntimai iššifruojami jūsų naršyklėje.",
+          "Senesni priedai lieka įskaitomi, kol neužšifruosite jų mygtuku „Užšifruoti esamus priedus“."
+        ]
+      },
+      "contacts": {
+        "title": "Kontaktų vardai ir adresai",
+        "description": "Klientų pavadinimai, adresai, kontaktiniai asmenys, telefonai ir vidinės pastabos. Įmonės kodas, PVM mokėtojo kodas ir šalis lieka įskaitomi.",
+        "loses": [
+          "Kontaktų paieška ir pasiūlymai veikia tik jūsų naršyklėje",
+          "ARES atsako tik pagal įmonės kodą ir nieko nesaugo; pavadinimai registrui niekada nesiunčiami",
+          "Banko mokėjimų derinimas pagal mokėtojo vardą nemato užšifruotų vardų (derinimas pagal kintamąjį simbolį veikia toliau)",
+          "Užšifruotas kontakto el. paštas: serveris juo nieko nesiunčia, todėl sąskaitą siunčiate iš savo pašto dėžutės arba nuoroda",
+          "Serveris negali sukurti dokumento su užšifruotu klientu PDF ar ISDOC",
+          "Priminimuose yra tik dokumento numeris, suma ir nuoroda",
+          "Siuntimas per Peppol: dokumento su užšifruotu klientu per Peppol siųsti negalima (išsiųstas XML turi likti archyvuotas serveryje įskaitomu pavidalu)"
+        ],
+        "how": [
+          "Pavadinimas, gatvė, miestas, pašto kodas, kontaktinis asmuo, telefonas ir vidinė pastaba užšifruojami jūsų naršyklėje prieš patenkant į serverį.",
+          "Į kiekvieną dokumentą nukopijuotas klientas ir jo kontaktinis asmuo užšifruojami taip pat.",
+          "Įmonės kodas, PVM mokėtojo kodas ir šalis lieka įskaitomi registrams, PVM patikrai ir QR mokėjimui. El. paštas lieka įskaitomas, nebent jį užšifruosite kontakte.",
+          "Senesni kontaktai lieka įskaitomi, kol neužšifruosite jų mygtuku „Užšifruoti esamus kontaktus“."
+        ]
+      },
+      "amounts": {
+        "title": "Sumos",
+        "description": "Kiekiai, vieneto kainos, PVM tarifai, nuolaidos ir dokumentų sumos. Dokumento numeris, kintamasis simbolis, terminas, valiuta ir būsena lieka įskaitomi.",
+        "loses": [
+          "Automatinis mokėjimų derinimas serveryje: atrakinus seifą jūsų naršyklė pasiūlo atitikmenis, o jūs juos patvirtinate",
+          "Mokėjimai skaičiuojami tik jūsų naršyklėje: apie užšifruotą dokumentą serveris žino tik mokėjimo datą ir būseną, ne sumą ar mokestį",
+          "Siuntimas per Peppol ir DI pasiūlymai su sumomis. Mokėjimas kortele tik dokumente, kuriame jį leidžiate – tada mokėtina suma įskaitoma patenka į Billanta ir Stripe. Atrakinus seifą jūsų naršyklė sumokėtą sumą užšifruoja į mokėjimus, o Billanta sumą ir mokestį ištrina",
+          "Priminimuose, savaitinėje suvestinėje ir pradelstų sumų laiškuose suma nenurodoma"
+        ],
+        "how": [
+          "Kiekviena eilutė jūsų naršyklėje užšifruojama kaip viena dalis: kiekis, kaina, PVM tarifas ir nuolaida. Dokumento sumos gauna savo voką. Viskas dokumento raktu, todėl jas atveria ir kliento nuoroda.",
+          "Serveris vietoj skaičių saugo nulius, todėl jokioje jo sumoje nėra tikros sumos.",
+          "Dokumentai iš DI (Telegram, WhatsApp) išlaiko įskaitomas sumas, kol neišsaugosite jų redaktoriuje.",
+          "Ankstesni dokumentai lieka įskaitomi, kol neužšifruosite jų mygtuku „Užšifruoti esamas sumas“."
+        ],
+        "changes": [
+          "PDF, ISDOC, UBL ir QR mokėjimą kuria jūsų naršyklė, o kliento nuorodoje – kliento naršyklė",
+          "Eksportus buhalteriui (CSV, Pohoda, Money S3), PVM deklaracijas ir ataskaitas, mokesčių deklaracijos pagrindą, metų suvestinę, pajamų mokesčio deklaraciją bei ČSSZ ir sveikatos draudimo apžvalgas sudaro jūsų naršyklė, kai atrakinate seifą. Dokumentas, kurio ji negali atidaryti, sustabdo failą",
+          "Apžvalga ir laikotarpio ataskaita prideda užšifruotus dokumentus, kol seifas atrakintas",
+          "Grynąsias pajamas ir fiksuoto mokesčio skaičiuoklės užpildymą apskaičiuoja jūsų naršyklė, kai atrakinate seifą",
+          "Periodinės sąskaitos nukopijuoja užšifruotas sumas nepakeistas"
+        ]
+      },
+      "howTitle": "Kaip tai veikia:",
+      "changesTitle": "Veikia kitaip:"
+    },
+    "enable": {
+      "offTitle": "Konfidencialus režimas išjungtas",
+      "ownerOnly": "Jį įjungti gali tik įmonės savininkas.",
+      "introTitle": "Konfidencialus režimas",
+      "intro": "Pasirinkti tekstai užšifruojami tiesiai jūsų naršyklėje raktu, kurį žino tik jūsų įmonė. Nei serveris, nei jo atsarginės kopijos, nei mes jų perskaityti negalime.",
+      "notE2eeNote": "Atrakinate seifo slaptažodžiu, prieigos raktu arba atkūrimo kodu. Prisijungimas ar dviejų veiksnių autentifikavimas rakto neatveria – kitaip serveris turėtų jį žinoti.",
+      "chooseTitle": "Ką šifruoti",
+      "chooseLead": "Kiekviena parinktis išjungia funkcijas, kurioms reikia skaityti tekstą. Likusi programėlės dalis veikia toliau.",
+      "warningsTitle": "Prieš įjungdami",
+      "warnings": {
+        "lost": "Suprantu, kad praradus visus seifo slaptažodžius ir atkūrimo kodą užšifruotų duomenų atkurti nebus galima. Pagalbos komanda jų taip pat neatvers.",
+        "archive": "Suprantu, kad dokumentus turime saugoti 10 metų, o PVM deklaracijas ir ataskaitas teikti patys. Reguliariai atsisiųsime dokumentų archyvą.",
+        "features": "Suprantu, kurios funkcijos užšifruotiems dokumentams nustoja veikti."
+      },
+      "next": "Tęsti",
+      "back": "Atgal",
+      "passwordTitle": "Seifo slaptažodis",
+      "passwordLead": "Kitoks nei prisijungimo slaptažodis, ne mažiau kaip {n} simbolių. Jis niekada nesiunčiamas į serverį.",
+      "password": "Seifo slaptažodis",
+      "passwordAgain": "Pakartokite slaptažodį",
+      "codeTitle": "Atkūrimo kodas",
+      "codeLead": "Rodomas tik dabar. Atsispausdinkite jį arba laikykite ne kompiuteryje. Jis atrakina duomenis, jei pamiršite slaptažodį, ir jį duodate kolegoms, kurie turi turėti prieigą.",
+      "copied": "Nukopijuota",
+      "copy": "Kopijuoti",
+      "download": "Atsisiųsti kaip failą",
+      "codeFileHeader": "Konfidencialaus režimo atkūrimo kodas ({site}). Laikykite jį saugioje vietoje.",
+      "retype": "Patikrinimui įveskite kodą dar kartą",
+      "retypeMismatch": "Kodas kol kas nesutampa.",
+      "submit": "Įjungti konfidencialų režimą",
+      "done": "Konfidencialus režimas įjungtas.",
+      "errors": {
+        "acks": "Patvirtinkite visus įspėjimus.",
+        "passwordShort": "Slaptažodis turi būti ne trumpesnis nei {n} simbolių.",
+        "passwordMismatch": "Slaptažodžiai nesutampa.",
+        "failed": "Įjungti nepavyko. Bandykite dar kartą.",
+        "vault_already_enabled": "Konfidencialus režimas jau įjungtas.",
+        "owner_only": "Jį įjungti gali tik įmonės savininkas.",
+        "plan_required": "Konfidencialus režimas yra planų Plus ir Business dalis."
+      }
+    },
+    "settings": {
+      "title": "Konfidencialus režimas",
+      "description": "Šifruokite dokumentus, priedus, kontaktus ir sumas savo naršyklėje.",
+      "loadError": "Nepavyko įkelti nustatymų.",
+      "failed": "Nepavyko. Bandykite dar kartą.",
+      "onTitle": "Konfidencialus režimas įjungtas",
+      "unlockedHere": "Atrakinta šioje naršyklėje. Atsijungus raktas ištrinamas.",
+      "lockedHere": "Užrakinta šioje naršyklėje.",
+      "lock": "Užrakinti",
+      "unlock": "Atrakinti",
+      "archiveTitle": "Archyvas – jūsų atsakomybė",
+      "archiveBody": "Dokumentus privalote saugoti 10 metų, o PVM deklaracijos ir ataskaitos lieka jūsų pareiga. Reguliariai atsisiųskite dokumentų archyvą ir laikykite atkūrimo kodą ne kompiuteryje.",
+      "archiveLink": "Eksportai ir archyvas",
+      "sealTitle": "Užšifruoti esamus dokumentus",
+      "sealLead": "Senesni dokumentai lieka neužšifruoti, kol jų neredaguosite arba neužšifruosite čia.",
+      "sealNew": "Naujus dokumentus šifruoti automatiškai",
+      "sealNewHint": "Redaktoriuje parinktis „Užšifruoti šį dokumentą“ bus įjungta pagal numatymą.",
+      "saved": "Išsaugota",
+      "methodsTitle": "Mano atrakinimo būdai",
+      "passwordSet": "Seifo slaptažodis nustatytas",
+      "passwordMissing": "Seifo slaptažodžio dar neturite",
+      "changePassword": "Keisti",
+      "setPassword": "Nustatyti",
+      "passkeyUnnamed": "Prieigos raktas",
+      "passkeyRemoved": "Prieigos raktas pašalintas",
+      "removePasskey": "Pašalinti prieigos raktą",
+      "passkeyLead": "Atrakinkite pirštu arba veidu",
+      "addPasskey": "Pridėti prieigos raktą",
+      "newPassword": "Naujas seifo slaptažodis (ne mažiau kaip {n} simbolių)",
+      "savePassword": "Išsaugoti slaptažodį",
+      "passwordShort": "Slaptažodis turi būti ne trumpesnis nei {n} simbolių.",
+      "passwordSaved": "Seifo slaptažodis išsaugotas",
+      "passkeyHint": "Patvirtinkite dabartiniu slaptažodžiu arba atkūrimo kodu, tada naršyklė paprašys sukurti prieigos raktą.",
+      "passkeyLabel": "Pavadinimas (pvz., Nešiojamasis)",
+      "passkeyNoPrf": "Šis įrenginys ar naršyklė nepalaiko prieigos raktų šifravimui.",
+      "passkeyAdded": "Prieigos raktas pridėtas",
+      "recoveryTitle": "Atkūrimo kodas",
+      "recoveryLead": "Naujas kodas senąjį iškart panaikina. Kolegos, atrakinę senuoju kodu, išlaiko savo slaptažodį.",
+      "recoveryShownOnce": "Kodas rodomas tik dabar. Laikykite jį saugioje vietoje.",
+      "recoveryWritten": "Išsisaugojau",
+      "recoveryNew": "Sukurti naują atkūrimo kodą",
+      "recoveryReplaced": "Naujas atkūrimo kodas aktyvus",
+      "categoriesTitle": "Kas šifruojama",
+      "categoriesLead": "Kategoriją galite pridėti vėliau. Išjungus kategoriją tik nustojama šifruoti naujus duomenis; kas užšifruota, lieka užšifruota.",
+      "categoriesMin": "Palikite įjungtą bent vieną kategoriją.",
+      "categoryOffConfirm": "Išjungti šią kategoriją? Nauji failai ir tekstai nebebus šifruojami. Tai, kas jau užšifruota, lieka užšifruota.",
+      "passkeyStepUp": "Atrakina seifą ir patvirtina jautrius pakeitimus",
+      "passkeyUnlockOnly": "Tik atrakina seifą. Kad jis patvirtintų ir jautrius pakeitimus, pridėkite jį iš naujo ir pašalinkite šį.",
+      "categoryOffTitle": "Nustoti šifruoti šią kategoriją?",
+      "categoryOff": "Išjungti",
+      "categoryOffBack": "Atgal"
+    },
+    "plan": {
+      "title": "Konfidencialus režimas yra planų Plus ir Business dalis",
+      "body": "Patobulinus planą, įmonės savininkas jį įjungia čia. Jei vėliau planą sumažinsite, jau užšifruotus dokumentus vis tiek bus galima atrakinti ir skaityti.",
+      "upgrade": "Peržiūrėti planus",
+      "downgradedTitle": "Kad šifruotumėte daugiau dokumentų, reikia plano Plus arba Business",
+      "downgradedBody": "Užšifruotus dokumentus vis dar galite atrakinti, skaityti ir redaguoti. Nauji dokumentai išsaugomi be šifravimo."
+    },
+    "clientLink": {
+      "ready": "Nuorodoje yra užšifruotų tekstų raktas (po #). Su ja klientas mato visą tekstą; serveris rakto niekada negauna.",
+      "locked": "Šis dokumentas užšifruotas. Atrakinkite seifą, ir nuoroda gaus raktą, kurio klientui reikia visam tekstui perskaityti.",
+      "prepare": "Šis dokumentas užšifruotas dar prieš atsirandant klientų raktams. Suteikite jam savo raktą, tada galėsite jį siųsti nuoroda. Į serverį keliauja tik iš naujo užšifruoti tekstai.",
+      "failed": "Nepavyko paruošti kliento rakto. Bandykite dar kartą.",
+      "loading": "Ruošiamas kliento raktas…",
+      "unlock": "Atrakinti seifą",
+      "prepareButton": "Paruošti kliento nuorodą",
+      "shareOnly": "Siųskite ją tik savo klientui. Kiekvienas, turintis pilną nuorodą, taip pat gali perskaityti užšifruotus tekstus.",
+      "serverEmail": "Serverio siunčiamame laiške yra nuoroda be rakto. Klientas ten mato sumas, bet ne užšifruotus tekstus, nebent anksčiau toje pačioje naršyklėje atidarė nuorodą su raktu. Kad jis galėtų skaityti tekstus, nuorodą aukščiau išsiųskite jam patys."
+    },
+    "search": {
+      "lockedHint": "Dokumentų su užšifruotais tekstais, kuriuose serveris ieškoti negali: {n}. Atrakinkite, ir juose ieškos jūsų naršyklė.",
+      "unlock": "Atrakinti ir ieškoti",
+      "searching": "Užšifruotuose tekstuose ieškoma jūsų naršyklėje…",
+      "included": "Rezultatai apima užšifruotus tekstus, ieškotus tik jūsų naršyklėje.",
+      "failed": "Nepavyko ieškoti užšifruotuose tekstuose. Rezultatai apima tik įskaitomus tekstus.",
+      "skippedLocked": "Užrakintų dokumentų, kuriuose neieškota: {n}."
+    },
+    "export": {
+      "title": "Eksportas su iššifruotais tekstais",
+      "lead": "Pasirinkto laikotarpio dokumentai su eilučių aprašymais ir pastabomis. Failas sudaromas jūsų naršyklėje ir įrašomas tiesiai į jūsų kompiuterį; serveris jo niekada nemato. Elkitės su juo kaip su jautriu dokumentu."
+    }
+  },
   "vaultPublic": {
     "integrity": {
       "title": "Kodo patikra",
