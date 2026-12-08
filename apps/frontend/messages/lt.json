@@ -6131,6 +6131,133 @@
     "privateSubtitle": "Atidarykite nuorodą, kad pamatytumėte dokumentą.",
     "privateSection": "Privati nuoroda"
   },
+  "accountantDirectory": {
+    "seoTitle": "Ieškote buhalterio? Rekomenduojami buhalteriai pagal regioną",
+    "title": "Ieškote buhalterio?",
+    "lead": "Buhalteriai ir apskaitos įmonės, dirbantys su Billanta. Pasirinkite regioną bei paslaugą ir susisiekite tiesiogiai.",
+    "filters": {
+      "label": "Filtruoti buhalterius",
+      "region": "Regionas",
+      "anyRegion": "Čekija ir Slovakija",
+      "service": "Paslauga",
+      "anyService": "Bet kokia paslauga",
+      "apply": "Filtruoti",
+      "reset": "Išvalyti filtrus"
+    },
+    "count": "{n, plural, one {# buhalteris} few {# buhalteriai} many {# buhalterio} other {# buhalterių}}",
+    "empty": "Kol kas niekas neatitinka. Išbandykite kitą regioną ar paslaugą.",
+    "emptyAll": "Sąrašas tik pradedamas pildyti. Buhalterius pridedame po vieną, kiekvieną po patikros.",
+    "remote": "Ir nuotoliu",
+    "languages": "Kalbos",
+    "price": "Kaina",
+    "contact": "Susisiekti",
+    "website": "Svetainė",
+    "profile": {
+      "title": "Buhalterio profilis",
+      "description": "Jūsų įrašas viešame buhalterių kataloge ir buhalterių partnerių programoje. Abu tvirtiname rankiniu būdu.",
+      "loadError": "Nepavyko įkelti buhalterio profilio.",
+      "partnerTitle": "Buhalterių partnerių programa"
+    },
+    "emailSubject": "Užklausa dėl apskaitos paslaugų ({site})",
+    "howTitle": "Kaip buhalteriai patenka į sąrašą",
+    "howBody": "Buhalteriai patys prisideda skiltyje Nustatymai → Buhalterio profilis, o kiekvieną įrašą prieš paskelbdami patvirtiname rankiniu būdu. Už vietą sąraše niekas nemoka. Dėl kainos ir sąlygų susitariate su buhalteriu tiesiogiai; Billanta tame nedalyvauja.",
+    "joinTitle": "Esate buhalteris?",
+    "joinBody": "Užpildykite buhalterio profilį ir pasiūlykite savo paslaugas įmonėms, kurios sąskaitas išrašo su Billanta.",
+    "joinCta": "Buhalterių programa",
+    "regions": {
+      "CZ-10": "Praha",
+      "CZ-20": "Vidurio Bohemijos kraštas",
+      "CZ-31": "Pietų Bohemijos kraštas",
+      "CZ-32": "Plzenio kraštas",
+      "CZ-41": "Karlovy Varų kraštas",
+      "CZ-42": "Ūsčio prie Labės kraštas",
+      "CZ-51": "Libereco kraštas",
+      "CZ-52": "Hradec Kralovės kraštas",
+      "CZ-53": "Pardubicių kraštas",
+      "CZ-63": "Vysočinos kraštas",
+      "CZ-64": "Pietų Moravijos kraštas",
+      "CZ-71": "Olomouco kraštas",
+      "CZ-72": "Zlyno kraštas",
+      "CZ-80": "Moravijos-Silezijos kraštas",
+      "SK-BL": "Bratislavos kraštas",
+      "SK-TA": "Trnavos kraštas",
+      "SK-TC": "Trenčyno kraštas",
+      "SK-NI": "Nitros kraštas",
+      "SK-ZI": "Žilinos kraštas",
+      "SK-BC": "Banska Bistricos kraštas",
+      "SK-PV": "Prešovo kraštas",
+      "SK-KI": "Košicių kraštas"
+    },
+    "services": {
+      "bookkeeping": "Buhalterinė apskaita",
+      "tax_records": "Mokesčių apskaita (individuali veikla)",
+      "tax_return": "Pajamų mokesčio deklaracija",
+      "vat": "PVM deklaracijos ir ataskaitos",
+      "payroll": "Darbo užmokestis ir personalas",
+      "annual_accounts": "Metinės finansinės ataskaitos",
+      "advisory": "Mokesčių konsultacijos",
+      "startup": "Įmonės ir verslo steigimas"
+    },
+    "promo": {
+      "title": "Ieškote buhalterio?",
+      "body": "Neturite, kam siųsti eksportų? Mūsų sąraše rasite buhalterius pagal regioną ir paslaugą.",
+      "cta": "Rasti buhalterį"
+    },
+    "settings": {
+      "title": "Įrašas buhalterių kataloge",
+      "intro": "Įmonės, ieškančios buhalterio, ras jus puslapyje „Ieškote buhalterio?“. Jūsų įrašą paskelbiame po patikros.",
+      "displayName": "Jūsų vardas arba įmonės pavadinimas",
+      "bio": "Keli žodžiai apie jus",
+      "regions": "Regionai, kuriuose dirbate",
+      "remote": "Dirbu ir nuotoliu",
+      "services": "Paslaugos",
+      "languages": "Kalbos",
+      "priceHint": "Orientacinė kaina",
+      "priceHintPlaceholder": "pvz., nuo 1 500 CZK per mėnesį",
+      "contactEmail": "El. paštas užklausoms",
+      "website": "Svetainė",
+      "contactNote": "Užpildykite el. paštą, svetainę arba abu. Jie rodomi viešai.",
+      "save": "Pateikti patikrai",
+      "withdraw": "Pašalinti iš sąrašo",
+      "saved": "Pateikta patikrai",
+      "withdrawn": "Įrašas pašalintas",
+      "editNote": "Kiekvienas pakeitimas vėl siunčiamas patikrai.",
+      "viewPage": "Peržiūrėti puslapį",
+      "reviewNote": "Mūsų pastaba: {note}",
+      "status": {
+        "pending": "Laukia patikros",
+        "approved": "Paskelbta",
+        "rejected": "Nepatvirtinta",
+        "withdrawn": "Pašalinta"
+      },
+      "errors": {
+        "services_required": "Pasirinkite bent vieną paslaugą.",
+        "languages_required": "Pasirinkite bent vieną kalbą.",
+        "region_required": "Pasirinkite regioną arba pažymėkite darbą nuotoliu.",
+        "contact_required": "Užpildykite el. paštą arba svetainę.",
+        "invalid_website": "Svetainė neatrodo kaip galiojantis adresas.",
+        "generic": "Išsaugoti nepavyko. Bandykite dar kartą.",
+        "ico_required": "Pirmiausia pridėkite įmonės kodą skiltyje Nustatymai → Įmonė."
+      },
+      "needIco": "Įrašui kataloge reikia jūsų įmonės kodo (IČO). Pridėkite jį skiltyje Nustatymai → Įmonė."
+    },
+    "partner": {
+      "approved": "Jūsų buhalterių partnerių programa patvirtinta. Kreditai klientams tokie patys kaip įprastos rekomendacijos atveju.",
+      "pending": "Jūsų prašymas dalyvauti partnerių programoje laukia patvirtinimo. Jį vertiname kartu su jūsų įrašu kataloge.",
+      "intro": "Partnerių programa žymi mūsų patikrintus buhalterius. Kreditai klientams tokie patys kaip įprastos rekomendacijos atveju. Įmonės jus randa buhalterių kataloge, o su klientais dirbate per buhalterio vaidmenį ir eksportus. Programą įjungiame rankiniu būdu, kai patvirtiname jūsų įrašą buhalterių kataloge.",
+      "rejected": "Šį kartą prašymo nepatvirtinome. Galite jį pateikti dar kartą.",
+      "rejectedNote": "Prašymo nepatvirtinome. Priežastis: {note}. Galite jį pateikti dar kartą.",
+      "needListing": "Pirmiausia pateikite savo įrašą buhalterių kataloge.",
+      "ask": "Pateikti prašymą dalyvauti buhalterių partnerių programoje",
+      "profileLink": "Buhalterio profilis",
+      "sent": "Prašymas išsiųstas. Po patikros su jumis susisieksime.",
+      "errors": {
+        "listing_required": "Pirmiausia pateikite įrašą buhalterių kataloge skiltyje Buhalterio profilis.",
+        "ico_required": "Pirmiausia pridėkite įmonės kodą skiltyje Nustatymai → Įmonė.",
+        "generic": "Nepavyko išsiųsti prašymo. Bandykite dar kartą."
+      }
+    }
+  },
   "demo": {
     "cta": "Išbandyti demo",
     "ctaHint": "Be registracijos, pavyzdinė įmonė 24 valandoms",
@@ -7784,6 +7911,241 @@
     "cta": "Importuoti duomenis",
     "dismiss": "Slėpti"
   },
+  "switchPage": {
+    "seoTitle": "Pereikite į Billanta iš kitos sąskaitų programėlės",
+    "navTitle": "Pereiti į Billanta",
+    "title": "Pereikite į Billanta ir pasiimkite savo duomenis",
+    "lead": "Perkelkite kontaktus, išrašytas sąskaitas ir numerių seką iš dabartinės programėlės eksporto. Prieš išsaugant matote peržiūrą.",
+    "pickTitle": "Iš kur pereinate?",
+    "cardCta": "Perėjimo gidas",
+    "otherTitle": "Kita programėlė arba Excel",
+    "otherText": "Importas nuskaito ir jūsų pačių lentelę. Neatpažintus stulpelius priskiriate peržiūroje.",
+    "howTitle": "Kaip vyksta perėjimas",
+    "how": [
+      "Iš senos programėlės atsisiųskite sąskaitų ir kontaktų eksportą CSV arba Excel formatu.",
+      "Įkelkite rinkmeną į Billanta. Atpažįstame, iš kurios programėlės ji gauta, ir priskiriame stulpelius.",
+      "Peržiūroje patikrinkite sąskaitas, klientus ir numeraciją. Kol nepatvirtinsite, niekas neišsaugoma."
+    ],
+    "exportTitle": "Kaip išsikelti duomenis",
+    "transfersTitle": "Kas perkeliama",
+    "transfers": [
+      "Klientai su įmonės kodu, mokesčių mokėtojo kodu ir adresu. Jau esantys Billanta susiejami, o ne dubliuojami.",
+      "Išrašytos sąskaitos su datomis, sumomis, valiuta ir apmokėjimo būsena. Niekas iš naujo neišsiunčiama, priminimai neišeina.",
+      "Jūsų numerių seka: kita sąskaita tęsia paskutinę importuotą, o jei norite, perimame ir numerio formatą.",
+      "Sąskaitų eilutės, jei eksporte jos yra; kitu atveju – viena eilutė visai sumai."
+    ],
+    "note": "Žingsnius aprašome bendrai; mygtukų pavadinimai skirtingose programėlės versijose gali skirtis.",
+    "ctaTitle": "Susikurkite nemokamą paskyrą ir įkelkite eksportą",
+    "ctaLead": "Po registracijos nukreipsime jus tiesiai į importą. Senoje programėlėje niekas nepasikeis.",
+    "ctaButton": "Sukurti paskyrą ir importuoti",
+    "haveAccount": "Jau turite paskyrą? Atidarykite importą",
+    "compareLink": "Billanta palyginimas – {brand}",
+    "othersTitle": "Perėjimas iš kitų programėlių",
+    "faqTitle": "Dažnai užduodami klausimai",
+    "faq": [
+      {
+        "q": "Ar senoje programėlėje ką nors prarasiu?",
+        "a": "Ne. Importas tik nuskaito jūsų atsisiųstą rinkmeną. Senoje programėlėje niekas nesikeičia, ir galite ją naudoti, kol būsite tikri."
+      },
+      {
+        "q": "O jei importas neatpažįsta kai kurių stulpelių?",
+        "a": "Peržiūroje pasirenkate, ką kiekvienas stulpelis reiškia, ir rinkmeną patikrinate dar kartą. Be jūsų patvirtinimo niekas neišsaugoma."
+      },
+      {
+        "q": "Ar sąskaitų numeracija tęsis?",
+        "a": "Taip. Kita sąskaita gauna numerį po didžiausio importuoto. Jei sena programėlė naudojo kitą numerio formatą, peržiūra pasiūlys jį perimti."
+      },
+      {
+        "q": "Ar Excel rinkmeną reikia konvertuoti į CSV?",
+        "a": "Ne, .xlsx rinkmeną įkelkite tiesiogiai. Tik senąjį .xls formatą reikia Excel programoje išsaugoti iš naujo kaip .xlsx."
+      }
+    ],
+    "brands": {
+      "fakturoid": {
+        "title": "Perėjimas iš Fakturoid į Billanta",
+        "lead": "Iš Fakturoid galima išeiti dviem būdais: tiesioginiu API ryšiu arba CSV eksportu. Abu baigiasi peržiūra, kurioje viską patikrinate.",
+        "steps": [
+          "Fakturoid naudotojo paskyros nustatymuose gausite API v3 prieigą (Client ID ir Client secret).",
+          "Įveskite juos Billanta importe, ir iškart įkelsime sąskaitas, išankstines sąskaitas, kreditines sąskaitas ir adresų knygą.",
+          "Be API eksportuokite sąskaitų ir kontaktų sąrašus į CSV; pirmiausia įkelkite kontaktus."
+        ],
+        "extra": "Per API ryšį perkeliame ir išankstines sąskaitas, kreditines sąskaitas, mokėjimus ir originalius PDF.",
+        "seoTitle": "Perėjimas iš Fakturoid į Billanta – eksporto ir importo gidas"
+      },
+      "idoklad": {
+        "title": "Perėjimas iš iDoklad į Billanta",
+        "lead": "Iš iDoklad eksportuokite išrašytų sąskaitų sąrašą ir kontaktus. Excel rinkmeną įkeliate tiesiogiai, konvertuoti nereikia.",
+        "steps": [
+          "Išrašytų sąskaitų sąraše pažymėkite dokumentus, kuriuos norite perkelti.",
+          "Naudokite eksportą į Excel arba CSV.",
+          "Taip pat eksportuokite kontaktus ir pirmiausia įkelkite juos į Billanta."
+        ],
+        "extra": "PVM tarifą apskaičiuojame iš sumų, net jei eksporte tam nėra atskiro stulpelio.",
+        "seoTitle": "Perėjimas iš iDoklad į Billanta – eksporto ir importo gidas"
+      },
+      "superfaktura": {
+        "title": "Perėjimas iš SuperFaktura į Billanta",
+        "lead": "Iš SuperFaktura atsisiųskite sąskaitų apžvalgą ir klientų katalogą. Importas nuskaito ir čekiškus, ir slovakiškus eksportus, įskaitant sąskaitas eurais.",
+        "steps": [
+          "Sąskaitų apžvalgoje atsifiltruokite laikotarpį, kurį norite perkelti.",
+          "Atsisiųskite sąrašą Excel arba CSV formatu.",
+          "Taip pat eksportuokite klientus ir pirmiausia įkelkite juos į Billanta."
+        ],
+        "extra": "Slovakijos PVM mokėtojo kodas (IČ DPH) lieka prie kliento, atskirai nuo mokesčių mokėtojo kodo (DIČ).",
+        "seoTitle": "Perėjimas iš SuperFaktura į Billanta – eksporto ir importo gidas"
+      },
+      "vyfakturuj": {
+        "title": "Perėjimas iš Vyfakturuj į Billanta",
+        "lead": "Iš Vyfakturuj perkeliate išrašytas sąskaitas kartu su jų eilutėmis. Užtenka dokumentų ir kontaktų eksporto.",
+        "steps": [
+          "Dokumentų sąraše atsifiltruokite išrašytas sąskaitas už norimą perkelti laikotarpį.",
+          "Atsisiųskite jas CSV arba Excel formatu, geriausia su eilutėmis.",
+          "Kontaktus eksportuokite atskirai ir pirmiausia įkelkite juos į Billanta."
+        ],
+        "extra": "Eksportas su eilutėmis perkeliamas eilutė po eilutės – su kiekiu, kaina ir PVM tarifu.",
+        "seoTitle": "Perėjimas iš Vyfakturuj į Billanta – eksporto ir importo gidas"
+      },
+      "kros": {
+        "title": "Perėjimas iš KROS Fakturácia į Billanta",
+        "lead": "Iš KROS Fakturácia eksportuokite išrašytas sąskaitas ir partnerius į Excel. Importas nuskaito slovakiškus stulpelių pavadinimus ir sąskaitas eurais.",
+        "steps": [
+          "Išrašytų sąskaitų sąraše pažymėkite dokumentus, kuriuos norite perkelti.",
+          "Eksportuokite sąrašą į Excel arba CSV.",
+          "Taip pat eksportuokite partnerius ir pirmiausia įkelkite juos į Billanta."
+        ],
+        "extra": "Slovakijos PVM mokėtojo kodas (IČ DPH) lieka atskirai nuo mokesčių mokėtojo kodo (DIČ), o PVM tarifą apskaičiuojame iš sumų.",
+        "seoTitle": "Perėjimas iš KROS Fakturácia į Billanta – eksporto ir importo gidas"
+      },
+      "billdu": {
+        "title": "Perėjimas iš Billdu į Billanta",
+        "lead": "Iš Billdu atsisiųskite dokumentų eksportą žiniatinklio programėlėje. Importas supranta ir angliškus stulpelių pavadinimus.",
+        "steps": [
+          "Billdu žiniatinklio programėlėje atidarykite sąskaitų sąrašą ir raskite dokumentų eksportą.",
+          "Pasirinkite CSV arba Excel ir laikotarpį, kurį norite perkelti.",
+          "Klientus eksportuokite atskirai ir pirmiausia įkelkite juos į Billanta."
+        ],
+        "extra": "Apmokėjimo būseną ir datas YYYY-MM-DD formatu konvertuojame už jus.",
+        "seoTitle": "Perėjimas iš Billdu į Billanta – eksporto ir importo gidas"
+      },
+      "bitfaktura": {
+        "title": "Perėjimas iš BitFaktura į Billanta",
+        "lead": "Iš BitFaktura galite išeiti su API kodu arba sąskaitų CSV eksportu. Tokia seka kaip 1/09/2025 tęsiasi toliau.",
+        "steps": [
+          "BitFaktura paskyros nustatymų integracijose rasite API autorizacijos kodą.",
+          "Įveskite jį Billanta importe kartu su paskyros pavadinimu, ir įkelsime sąskaitas bei visą adresų knygą.",
+          "Be kodo eksportuokite sąskaitas į CSV ir įkelkite rinkmeną importe."
+        ],
+        "extra": "Su API kodu įkeliame ir kontaktus, kuriems dar neišrašėte sąskaitų, valiutų kursus ir mokėjimo būdus.",
+        "seoTitle": "Perėjimas iš BitFaktura į Billanta – eksporto ir importo gidas"
+      }
+    }
+  },
+  "glossaryPages": {
+    "breadcrumb": "Žodynėlis",
+    "indexTitle": "Žodynėlis: sąskaitų išrašymas ir PVM Čekijoje ir Slovakijoje",
+    "indexLead": "Trumpi terminų, su kuriais susiduriate išrašydami sąskaitas ir tvarkydami PVM Čekijoje ir Slovakijoje, paaiškinimai. Kiekvienas terminas turi apibrėžimą, pavyzdį ir nuorodą į įstatymą.",
+    "indexDescription": "Ką Čekijoje ir Slovakijoje reiškia DUZP, atvirkštinis apmokestinimas, kontrolinė ataskaita ar išankstinė sąskaita. Trumpai, su pavyzdžiu ir nuoroda į įstatymą.",
+    "groupBoth": "Abi šalys",
+    "groupCz": "Čekijos terminai",
+    "groupSk": "Slovakijos terminai",
+    "metaTitle": "{term} – reikšmė",
+    "definition": "Apibrėžimas",
+    "explanation": "Paaiškinimas",
+    "example": "Pavyzdys",
+    "law": "Įstatymas",
+    "related": "Susiję terminai",
+    "allTerms": "Visi terminai",
+    "disclaimer": "Trumpas paaiškinimas, o ne mokesčių konsultacija. Galioja susieto įstatymo tekstas.",
+    "lawRef": "{p} str.",
+    "lawRefOdst": "{p} str. {o} d.",
+    "laws": {
+      "ZDPH": "Čekijos PVM įstatymas (Nr. 235/2004 Sb.)",
+      "OZ": "Čekijos civilinis kodeksas (Nr. 89/2012 Sb.)",
+      "ZDP": "Čekijos pajamų mokesčio įstatymas (Nr. 586/1992 Sb.)",
+      "DR": "Čekijos mokesčių administravimo kodeksas (Nr. 280/2009 Sb.)",
+      "ZoDPH": "Slovakijos PVM įstatymas (Nr. 222/2004 Z. z.)",
+      "ZoDP": "Slovakijos pajamų mokesčio įstatymas (Nr. 595/2003 Z. z.)",
+      "ObZ": "Slovakijos prekybos kodeksas (Nr. 513/1991 Zb.)"
+    },
+    "otherTitle": "Šis terminas priklauso kitai šaliai",
+    "otherText": "Puslapis „{term}“ aiškina vienos šalies taisykles.",
+    "otherOriginal": "Skaityti originalą",
+    "otherEnglish": "Skaityti anglų kalba",
+    "otherCounterpart": "Atitinkamas terminas: {term}",
+    "marketCz": "Čekija",
+    "marketSk": "Slovakija",
+    "onlyCz": "Čekijos teisės terminas. Pagrindinė šio puslapio versija – čekų kalba.",
+    "onlySk": "Slovakijos teisės terminas. Pagrindinė šio puslapio versija – slovakų kalba.",
+    "readOriginal": "Skaityti originalą",
+    "tools": {
+      "heading": "Įrankiai ir gidai",
+      "createInvoice": "Sukurti sąskaitą be registracijos"
+    }
+  },
+  "businessDirectory": {
+    "title": "Verslo katalogas",
+    "seoTitle": "Individualią veiklą vykdančių asmenų ir įmonių katalogas pagal sritį ir vietovę",
+    "metaDescription": "Individualią veiklą vykdantys asmenys ir įmonės, kurie sąskaitas išrašo su {site}. Naršykite pagal sritį ir vietovę ir susisiekite tiesiogiai per jų viešą profilį.",
+    "lead": "Individualią veiklą vykdantys asmenys ir įmonės, kurie sąskaitas išrašo su {site} ir patys pasirinko būti kataloge. Naršykite pagal sritį arba vietovę.",
+    "byTrade": "Pagal sritį",
+    "byTown": "Pagal vietovę",
+    "latest": "Įtraukti",
+    "emptyAll": "Katalogas tik pradedamas pildyti. Būkite tarp pirmųjų.",
+    "emptyTrade": "Šioje srityje dar niekas neįtrauktas. Išrašote sąskaitas su Billanta? Įjunkite įrašą kataloge.",
+    "emptyTown": "Iš vietovės „{name}“ dar niekas neįtrauktas.",
+    "count": "{n, plural, one {# įmonė} few {# įmonės} many {# įmonės} other {# įmonių}}",
+    "tradeSeoTitle": "{trade} – verslo katalogas",
+    "tradeTowns": "{trade} pagal vietovę",
+    "otherTrades": "Kitos sritys",
+    "townSeoTitle": "{name}: individualią veiklą vykdantys asmenys ir įmonės",
+    "townMetaDescription": "Individualią veiklą vykdantys asmenys ir įmonės iš vietovės „{name}“, kurie sąskaitas išrašo su {site}. Jų paslaugos ir kontaktai vienoje vietoje.",
+    "townTitle": "{name}: individualią veiklą vykdantys asmenys ir įmonės, išrašantys sąskaitas su Billanta",
+    "townIntro": "Įmonės ir individualią veiklą vykdantys asmenys iš vietovės „{name}“ (rajonas: {district}, kraštas: {region}), kurie sąskaitas išrašo su {site} ir yra įtraukti į katalogą. Kiekvieną profilį paskelbė pati įmonė.",
+    "townTrades": "Sritys šioje vietovėje",
+    "townInvoicing": "Sąskaitų išrašymas – {name}: vietinė informacija",
+    "townSection": "Individualią veiklą vykdantys asmenys ir įmonės iš vietovės „{name}“, išrašantys sąskaitas su {site}",
+    "townSectionAll": "{n, plural, one {Žiūrėti įmonę kataloge} other {Žiūrėti visas kataloge esančias įmones (#)}}",
+    "howTitle": "Kaip patekti į katalogą",
+    "howBody": "Kataloge rodomos tik įmonės, kurios Billanta paskelbė profilį ir pačios įjungė įrašą kataloge. Niekas neįtraukiamas be sutikimo, o įrašą galima išjungti bet kada.",
+    "joinTitle": "Norite būti čia ir jūs?",
+    "joinBody": "Nemokamai užsiregistruokite Billanta, paskelbkite įmonės profilį ir įjunkite įrašą kataloge skiltyje Nustatymai → Viešas profilis.",
+    "joinCta": "Susikurti nemokamą paskyrą",
+    "profileListed": "Verslo kataloge:",
+    "trades": {
+      "tradesman": "Meistrai",
+      "construction": "Statyba",
+      "it": "IT ir programinė įranga",
+      "design": "Dizainas ir grafika",
+      "marketing": "Rinkodara ir reklama",
+      "photo": "Foto ir video",
+      "consulting": "Konsultacijos",
+      "education": "Švietimas ir kursai",
+      "beauty": "Grožis ir kirpyklos",
+      "health": "Sveikata ir terapija",
+      "transport": "Transportas ir perkraustymas",
+      "gastro": "Maistas ir maitinimas",
+      "eshop": "E. parduotuvės ir mažmeninė prekyba",
+      "cleaning": "Valymas ir priežiūra",
+      "other": "Kitos paslaugos"
+    },
+    "tradeIntro": {
+      "tradesman": "Elektrikai, santechnikai, staliai ir kiti meistrai, kurie sąskaitas išrašo su Billanta. Peržiūrėkite jų viešą profilį ir susisiekite tiesiogiai.",
+      "construction": "Statybos įmonės ir rangovai – nuo mūrijimo iki renovacijos „iki rakto“. Kiekviename profilyje rodomos paslaugos ir kontaktai, kuriuos įmonė nusprendė paskelbti.",
+      "it": "Laisvai samdomi programuotojai, tinklų administratoriai ir IT konsultantai, taip pat mažesnės IT įmonės. Raskite tiekėją netoliese arba bet kur šalyje.",
+      "design": "Grafikos ir interneto dizaineriai bei iliustratoriai, kurie sąskaitas išrašo su Billanta. Profilyje nurodytos paslaugos ir nuoroda į portfolio.",
+      "marketing": "Rinkodaros specialistai, tekstų kūrėjai ir agentūros mažoms ir didesnėms įmonėms. Kampanijos, socialiniai tinklai, tekstai ir PPC.",
+      "photo": "Fotografai ir videografai vestuvėms, įmonėms, produktams ir renginiams. Parašykite jiems tiesiai iš profilio.",
+      "consulting": "Verslo, finansų, teisės ir personalo konsultantai. Mažos įmonės ir nepriklausomi konsultantai.",
+      "education": "Korepetitoriai, kursai ir privatūs mokytojai – kalbos, papildomos pamokos, sportas ir įmonių mokymai.",
+      "beauty": "Kosmetologai, kirpėjai, manikiūrininkai ir kitos grožio paslaugos netoliese.",
+      "health": "Kineziterapeutai, masažuotojai, terapeutai ir kiti sveikatos bei geros savijautos paslaugų teikėjai.",
+      "transport": "Vežėjai, kurjeriai ir perkraustymo paslaugos. Nuo mažų užsakymų iki reguliarių pervežimų.",
+      "gastro": "Restoranai, kavinės, maitinimo paslaugų teikėjai ir konditeriai, kurie sąskaitas išrašo su Billanta.",
+      "eshop": "Mažos e. parduotuvės ir parduotuvės – nuo rankų darbo gaminių iki specializuotų prekių.",
+      "cleaning": "Valymo įmonės, namų ir sodo priežiūra, langų valymas ir kitos paslaugos namuose.",
+      "other": "Kiti individualią veiklą vykdantys asmenys ir įmonės, nepatenkantys į kitas sritis."
+    }
+  },
   "invoiceTemplates": {
     "menu": "Sąskaitų šablonai",
     "indexTitle": "Čekijos sąskaitų šablonai – PVM mokėtojams ir ne mokėtojams",
@@ -8315,6 +8677,148 @@
     "requirementsLink": {
       "title": "Ką privalo turėti sąskaita?",
       "text": "Pasakykite, kas esate ir ką išrašote, ir išvardysime privalomus rekvizitus būtent jūsų atvejui."
+    }
+  },
+  "paymentReminders": {
+    "indexTitle": "Nemokami priminimų apie mokėjimą ir reikalavimų šablonai",
+    "indexName": "Priminimų apie mokėjimą šablonai",
+    "indexDescription": "Priminimo apie mokėjimą, reikalavimo sumokėti ir pranešimo prieš kreipiantis į teismą šablonai pagal Čekijos teisę. Įrašykite skolininką ir sumą, pasirinkite toną, tada nukopijuokite tekstą arba atsisiųskite PDF.",
+    "indexLead": "Trys laiškai dėl pradelstos sąskaitos – nuo draugiško priminimo iki pranešimo prieš kreipiantis į teismą. Toliau esantis generatorius juos užpildo už jus – nukopijuokite tekstą į el. laišką arba atsisiųskite PDF. Be registracijos.",
+    "step": "{n} žingsnis",
+    "howTitle": "Ką daryti su neapmokėta sąskaita",
+    "how": [
+      "Praėjus kelioms dienoms po termino, išsiųskite mandagų priminimą. Dažnai sąskaita tiesiog buvo pražiūrėta.",
+      "Jei mokėjimas vis tiek neateina, išsiųskite reikalavimą sumokėti su nauju terminu ir pastaba apie delspinigius.",
+      "Prieš kreipdamiesi į teismą, bent 7 dienas iš anksto išsiųskite pranešimą. Be jo teismas gali nepriteisti jums bylinėjimosi išlaidų.",
+      "Kiekvieną laišką saugokite kartu su išsiuntimo įrodymu."
+    ],
+    "common": {
+      "whenTitle": "Kada siųsti",
+      "fieldsTitle": "Ką turi apimti laiškas",
+      "fieldsLead": "Kai reikalavimą nustato įstatymas, punktas susietas su atitinkama nuostata.",
+      "pitfallsTitle": "Į ką atkreipti dėmesį",
+      "otherTitle": "Kiti šablonai",
+      "allTemplates": "Visi priminimų šablonai",
+      "invoiceTemplates": "Sąskaitų faktūrų šablonai",
+      "rulesNote": "Šie šablonai paremti Čekijos teise ir nėra teisinė konsultacija. Dėl didelių ar ginčijamų reikalavimų pasitarkite su teisininku."
+    },
+    "auto": {
+      "title": "Leiskite Billanta siųsti priminimus už jus",
+      "text": "Kai Billanta išrašyta sąskaita tampa pradelsta, jūsų klientas automatiškai gauna mandagų el. priminimą su nuoroda į sąskaitą ir jos QR mokėjimą. Nustatote intervalą ir didžiausią priminimų skaičių, o jie liaujasi, vos sąskaita apmokama.",
+      "cta": "Susikurti nemokamą paskyrą",
+      "more": "Kaip veikia automatiniai priminimai"
+    },
+    "fromInvoices": {
+      "title": "Sąskaita pradelsta? Priminimų apie mokėjimą šablonai",
+      "text": "Priminimas, reikalavimas sumokėti ir pranešimas prieš kreipiantis į teismą. Užpildykite internetu, tada nukopijuokite arba atsisiųskite PDF."
+    },
+    "items": {
+      "reminder": {
+        "name": "Priminimas apie mokėjimą",
+        "title": "Priminimo apie neapmokėtą sąskaitą šablonas",
+        "description": "Mandagus arba griežtas priminimas dėl pradelstos sąskaitos. Užpildykite duomenis, tada nukopijuokite tekstą į el. laišką arba atsisiųskite nemokamą PDF.",
+        "lead": "Pirmasis laiškas po termino: primena apie sąskaitą ir nustato naują terminą.",
+        "when": [
+          "Priminimą siųskite praėjus kelioms dienoms po termino, paprastai po 3–7 dienų. Klientas laikomas pradelsusiu nuo kitos dienos po termino, bet pirmasis laiškas pirmiausia tik primena, kad sąskaita yra.",
+          "Įstatymas priminimo formos nenustato. Užtenka el. laiško, nebent sutartyje numatyta kitaip."
+        ],
+        "fields": [
+          {
+            "name": "Sąskaitos numeris, suma ir apmokėjimo terminas",
+            "text": "Kad klientas lengvai rastų ir susietų mokėjimą."
+          },
+          {
+            "name": "Pastaba, kad skolininkas praleido terminą",
+            "text": "Kas nesumoka laiku, tas praleidžia terminą. Pirmajame priminime užtenka dalykiško paminėjimo.",
+            "rule": "§1968 OZ"
+          },
+          {
+            "name": "Naujas terminas ir mokėjimo duomenys",
+            "text": "Konkreti data ir sąskaitos numeris, geriausia su sąskaitos faktūros numeriu kaip mokėjimo nuoroda."
+          },
+          {
+            "name": "Prašymas susisiekti, jei jau sumokėta",
+            "text": "Mokėjimai ir priminimai prasilenkia. Mandagi eilutė padeda išvengti beprasmio ginčo."
+          }
+        ],
+        "pitfalls": [
+          "Prieš siųsdami patikrinkite banko išrašą. Priminimas dėl apmokėtos sąskaitos kenkia santykiams.",
+          "Būkite dalykiški ir negrasinkite. Griežtesnis tonas tinka reikalavimui sumokėti.",
+          "Priminimas nieko nepratęsia: delspinigiai skaičiuojami nuo kitos dienos po termino, nepriklausomai nuo naujo termino."
+        ]
+      },
+      "demand": {
+        "name": "Reikalavimas sumokėti",
+        "title": "Reikalavimo sumokėti su delspinigiais šablonas",
+        "description": "Reikalavimas sumokėti, nurodant įstatyminius delspinigius ir 1 200 CZK išieškojimo išlaidų. Užpildykite internetu, tada nukopijuokite arba atsisiųskite PDF.",
+        "lead": "Antrasis laiškas: griežtesnis, su delspinigiais ir skolos išieškojimo išlaidomis.",
+        "when": [
+          "Reikalavimą sumokėti siųskite, kai priminimas nepadėjo, paprastai praėjus 2–4 savaitėms po termino.",
+          "Jis praneša skolininkui, kad be skolos jis gali būti skolingas delspinigius, o tarp įmonių – ir skolos išieškojimo išlaidas."
+        ],
+        "fields": [
+          {
+            "name": "Skolos suma ir sąskaita",
+            "text": "Sąskaitos numeris, suma ir apmokėjimo terminas, po kurio skolininkas praleido terminą.",
+            "rule": "§1968 OZ"
+          },
+          {
+            "name": "Delspinigiai",
+            "text": "Kreditorius gali reikalauti įstatyminių delspinigių. Metinė norma – Čekijos nacionalinio banko repo palūkanų norma, galiojusi pirmąją to kalendorinio pusmečio, kuriame prasidėjo pradelsimas, dieną, plius 8 procentiniai punktai.",
+            "rule": "§1970 OZ, §2 NVU"
+          },
+          {
+            "name": "Skolos išieškojimo išlaidos",
+            "text": "Ne mažiau kaip 1 200 CZK už vieną reikalavimą. Reikalaukite jų tik iš įmonių.",
+            "rule": "§3 NVU"
+          },
+          {
+            "name": "Naujas terminas ir mokėjimo duomenys",
+            "text": "Konkreti data, iki kurios mokėjimas turi ateiti, ir kur jį siųsti."
+          }
+        ],
+        "pitfalls": [
+          "Delspinigius skaičiuokite nuo kitos dienos po termino, o ne nuo priminimo datos.",
+          "Jei sutartyje nustatyta savo palūkanų norma ar netesybos, remkitės sutartimi, o ne įstatymine norma.",
+          "Iš vartotojų 1 200 CZK nereikalaukite."
+        ]
+      },
+      "preAction": {
+        "name": "Pranešimas prieš kreipiantis į teismą",
+        "title": "Pranešimo prieš kreipiantis į teismą dėl neapmokėtos sąskaitos šablonas",
+        "description": "Pranešimas prieš kreipiantis į teismą (raginimas įvykdyti pagal Čekijos civilinio proceso kodekso 142a str.). Išsiųskite jį bent 7 dienos prieš pateikdami ieškinį, kitaip galite neatgauti bylinėjimosi išlaidų.",
+        "lead": "Paskutinis laiškas prieš teismą: be jo galite neatgauti bylinėjimosi išlaidų.",
+        "when": [
+          "Pranešimą siųskite, kai nusprendėte skolą perduoti teismui.",
+          "Bylą laimėjęs ieškovas turi teisę į bylinėjimosi išlaidas tik tada, jei bent 7 dienos prieš pateikdamas ieškinį išsiuntė atsakovui raginimą įvykdyti – jo įteikimo, gyvenamosios vietos ar buveinės adresu."
+        ],
+        "fields": [
+          {
+            "name": "Aiškus raginimas įvykdyti",
+            "text": "Iš laiško turi būti aišku, ką tiksliai ir iki kada skolininkas turi sumokėti.",
+            "rule": "§142a/1 OSR"
+          },
+          {
+            "name": "Skolininko adresas",
+            "text": "Įteikimo, gyvenamosios vietos ar buveinės adresas. Patikrinkite jį prekybos registre arba ARES.",
+            "rule": "§142a/1 OSR"
+          },
+          {
+            "name": "Įspėjimas apie kreipimąsi į teismą",
+            "text": "Kad praėjus terminui be mokėjimo pateiksite ieškinį ir reikalausite bylinėjimosi išlaidų."
+          },
+          {
+            "name": "Delspinigiai ir išlaidos",
+            "text": "Prie skolos sumos pridėkite įstatyminius delspinigius, o tarp įmonių – ir skolos išieškojimo išlaidas.",
+            "rule": "§1970 OZ, §3 NVU"
+          }
+        ],
+        "pitfalls": [
+          "Nuo pranešimo išsiuntimo iki ieškinio pateikimo turi praeiti bent 7 dienos.",
+          "Siųskite registruotu paštu arba į skolininko duomenų dėžutę ir saugokite išsiuntimo įrodymą. Jo prireiks teisme.",
+          "Tik el. paštu išsiųstą pranešimą įrodyti sunkiau."
+        ]
+      }
     }
   },
   "contact": {
