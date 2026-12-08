@@ -4824,6 +4824,7 @@
             "Google : connexion avec Google et sauvegardes sur le Google Drive propre de l’utilisateur, seulement si l’utilisateur les active.",
             "Telegram et Meta (WhatsApp) : uniquement si l’utilisateur associe son compte à une application de messagerie.",
             "Microsoft (Clarity) : mesure d’audience sur les pages publiques (uniquement avec consentement là où il est requis).",
+            "Umami (sur notre propre serveur) : statistiques de visite anonymes des pages publiques, sans cookies.",
             "Google (Google Ireland Ltd. et Google LLC, Google Analytics) : statistiques de fréquentation des pages publiques (uniquement avec consentement là où il est requis).",
             "Au-delà, les données ne vont que là où l’utilisateur les envoie : à sa banque ou à PayPal via une connexion qu’il a activée (Fio, PSD2 via Enable Banking, PayPal), à ses propres webhooks et stockages de sauvegarde, et dans les e-mails à ses clients. Les recherches dans les registres publics (ARES, RPO, VIES et registres étrangers comme Companies House ou le registre IDE suisse) ne contiennent que le numéro d’entreprise, le numéro de TVA ou le nom de l’entreprise recherchée.",
             "La liste des sous-traitants de cet article est à jour à la date d’entrée en vigueur indiquée en haut. Nous annonçons les changements selon l’Accord de traitement des données."
@@ -4848,7 +4849,7 @@
         {
           "title": "Cookies et mesure d’audience",
           "body": [
-            "Les cookies nécessaires (connexion, langue, choix relatif aux cookies) sont toujours utilisés. Les cookies de mesure d’audience (Microsoft Clarity et Google Analytics) ne sont utilisés que sur les pages publiques, jamais dans l’application de facturation, et uniquement avec consentement dans l’UE/EEE et dans les autres régions où la loi l’exige. Si le navigateur envoie un signal Global Privacy Control, nous le traitons comme un refus de la mesure d’audience. Pour plus de détails, voir la Politique relative aux cookies."
+            "Les cookies nécessaires (connexion, langue, choix relatif aux cookies) sont toujours utilisés. Les cookies de mesure d’audience (Microsoft Clarity et Google Analytics) ne sont utilisés que sur les pages publiques, jamais dans l’application de facturation, et uniquement avec consentement dans l’UE/EEE et dans les autres régions où la loi l’exige. Si le navigateur envoie un signal Global Privacy Control, nous le traitons comme un refus de la mesure d’audience. Pour plus de détails, voir la Politique relative aux cookies. Nous mesurons aussi les visites des pages publiques avec Umami, sur notre propre serveur. Il n'utilise pas de cookies et ne conserve pas les adresses IP, il fonctionne donc sans consentement."
           ]
         },
         {

@@ -4824,6 +4824,7 @@
             "Google: přihlášení přes Google a zálohy na vlastní Google Disk uživatele, jen pokud je uživatel zapne.",
             "Telegram a Meta (WhatsApp): jen pokud uživatel propojí účet s chatovou aplikací.",
             "Microsoft (Clarity): analytika veřejných stránek (jen se souhlasem tam, kde se vyžaduje).",
+            "Umami (na našem vlastním serveru): anonymní měření návštěvnosti veřejných stránek, bez cookies.",
             "Google (Google Ireland Ltd. a Google LLC, Google Analytics): statistiky návštěvnosti veřejných stránek (jen se souhlasem tam, kde se vyžaduje).",
             "Údaje se dále předávají jen tam, kam je pošle sám uživatel: banka nebo PayPal přes zapnuté napojení (Fio, PSD2 přes Enable Banking, PayPal), vlastní webhooky a úložiště záloh, e-maily odběratelům. Dotazy do veřejných registrů (ARES, RPO, VIES a zahraniční registry jako Companies House nebo švýcarský registr UID) obsahují jen hledané IČO, DIČ nebo název firmy.",
             "Seznam zpracovatelů v tomto článku je aktuální k datu účinnosti uvedenému nahoře. O změnách informujeme podle Zpracovatelské smlouvy."
@@ -4848,7 +4849,7 @@
         {
           "title": "Cookies a analytika",
           "body": [
-            "Nezbytné cookies (přihlášení, jazyk, volba cookies) používáme vždy. Analytické cookies (Microsoft Clarity a Google Analytics) jen na veřejných stránkách, nikdy v aplikaci s fakturami; v EU/EHP a dalších oblastech, kde to zákon vyžaduje, jen se souhlasem. Pokud prohlížeč posílá signál Global Privacy Control, bereme ho jako odmítnutí analytiky. Podrobnosti jsou v Zásadách cookies."
+            "Nezbytné cookies (přihlášení, jazyk, volba cookies) používáme vždy. Analytické cookies (Microsoft Clarity a Google Analytics) jen na veřejných stránkách, nikdy v aplikaci s fakturami; v EU/EHP a dalších oblastech, kde to zákon vyžaduje, jen se souhlasem. Pokud prohlížeč posílá signál Global Privacy Control, bereme ho jako odmítnutí analytiky. Podrobnosti jsou v Zásadách cookies. Návštěvnost veřejných stránek měříme také nástrojem Umami na vlastním serveru. Nepoužívá cookies ani neukládá IP adresy, proto běží bez souhlasu."
           ]
         },
         {

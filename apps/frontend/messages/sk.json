@@ -4824,6 +4824,7 @@
             "Google: prihlásenie cez Google a zálohy na vlastný Google Disk používateľa, len ak ich používateľ zapne.",
             "Telegram a Meta (WhatsApp): len ak používateľ prepojí účet s chatovou aplikáciou.",
             "Microsoft (Clarity): analytika verejných stránok (len so súhlasom tam, kde sa vyžaduje).",
+            "Umami (na našom vlastnom serveri): anonymné meranie návštevnosti verejných stránok, bez cookies.",
             "Google (Google Ireland Ltd. a Google LLC, Google Analytics): štatistiky návštevnosti verejných stránok (len so súhlasom tam, kde sa vyžaduje).",
             "Údaje sa ďalej odovzdávajú len tam, kam ich pošle sám používateľ: banka alebo PayPal cez zapnuté napojenie (Fio, PSD2 cez Enable Banking, PayPal), vlastné webhooky a úložiská záloh, e-maily odberateľom. Dopyty do verejných registrov (ARES, RPO, VIES a zahraničné registre ako Companies House alebo švajčiarsky register UID) obsahujú len hľadané IČO, DIČ alebo názov firmy.",
             "Zoznam sprostredkovateľov v tomto článku je aktuálny k dátumu účinnosti uvedenému hore. O zmenách informujeme podľa Zmluvy o spracúvaní."
@@ -4848,7 +4849,7 @@
         {
           "title": "Cookies a analytika",
           "body": [
-            "Nevyhnutné cookies (prihlásenie, jazyk, voľba cookies) používame vždy. Analytické cookies (Microsoft Clarity a Google Analytics) len na verejných stránkach, nikdy v aplikácii s faktúrami; v EÚ/EHP a ďalších oblastiach, kde to zákon vyžaduje, len so súhlasom. Ak prehliadač posiela signál Global Privacy Control, berieme ho ako odmietnutie analytiky. Podrobnosti sú v Zásadách cookies."
+            "Nevyhnutné cookies (prihlásenie, jazyk, voľba cookies) používame vždy. Analytické cookies (Microsoft Clarity a Google Analytics) len na verejných stránkach, nikdy v aplikácii s faktúrami; v EÚ/EHP a ďalších oblastiach, kde to zákon vyžaduje, len so súhlasom. Ak prehliadač posiela signál Global Privacy Control, berieme ho ako odmietnutie analytiky. Podrobnosti sú v Zásadách cookies. Návštevnosť verejných stránok meriame aj nástrojom Umami na vlastnom serveri. Nepoužíva cookies ani neukladá IP adresy, preto beží bez súhlasu."
           ]
         },
         {

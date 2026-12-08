@@ -4824,6 +4824,7 @@
             "Google: autentificare cu Google și backup în propriul Google Drive al utilizatorului, doar dacă utilizatorul le activează.",
             "Telegram și Meta (WhatsApp): doar dacă utilizatorul își conectează contul la o aplicație de chat.",
             "Microsoft (Clarity): analize pe paginile publice (doar cu consimțământ, acolo unde este necesar).",
+            "Umami (pe serverul nostru): statistici anonime de vizitare a paginilor publice, fără cookie-uri.",
             "Google (Google Ireland Ltd. și Google LLC, Google Analytics): statistici de trafic pe paginile publice (doar cu consimțământ, acolo unde este necesar).",
             "În rest, datele ajung doar acolo unde le trimite utilizatorul: la banca sa sau la PayPal printr-o conexiune pe care a activat-o (Fio, PSD2 prin Enable Banking, PayPal), la propriile webhookuri și spații de stocare pentru backup și în e-mailurile către clienții săi. Interogările în registrele publice (ARES, RPO, VIES și registre străine precum Companies House sau registrul UID elvețian) conțin doar numărul firmei, codul de TVA sau denumirea firmei căutate.",
             "Lista persoanelor împuternicite din acest articol este actualizată la data intrării în vigoare indicată sus. Anunțăm modificările conform Acordului de prelucrare a datelor."
@@ -4848,7 +4849,7 @@
         {
           "title": "Cookie-uri și analize",
           "body": [
-            "Cookie-urile necesare (conectare, limbă, alegerea privind cookie-urile) sunt folosite întotdeauna. Cookie-urile de analiză (Microsoft Clarity și Google Analytics) sunt folosite doar pe paginile publice, niciodată în aplicația de facturare, și doar cu consimțământ în UE/SEE și în alte regiuni în care legea o cere. Dacă browserul trimite semnalul Global Privacy Control, îl considerăm un refuz al analizelor. Detalii găsiți în Politica privind cookie-urile."
+            "Cookie-urile necesare (conectare, limbă, alegerea privind cookie-urile) sunt folosite întotdeauna. Cookie-urile de analiză (Microsoft Clarity și Google Analytics) sunt folosite doar pe paginile publice, niciodată în aplicația de facturare, și doar cu consimțământ în UE/SEE și în alte regiuni în care legea o cere. Dacă browserul trimite semnalul Global Privacy Control, îl considerăm un refuz al analizelor. Detalii găsiți în Politica privind cookie-urile. Măsurăm vizitele pe paginile publice și cu Umami, pe serverul nostru. Nu folosește cookie-uri și nu stochează adrese IP, așa că rulează fără consimțământ."
           ]
         },
         {

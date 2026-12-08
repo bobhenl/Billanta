@@ -4824,6 +4824,7 @@
             "Google: inloggen met Google en back-ups naar de eigen Google Drive van de gebruiker, alleen als de gebruiker die aanzet.",
             "Telegram en Meta (WhatsApp): alleen als de gebruiker zijn account aan een chatapp koppelt.",
             "Microsoft (Clarity): analyse op openbare pagina’s (alleen met toestemming waar die vereist is).",
+            "Umami (op onze eigen server): anonieme bezoekstatistieken van de openbare pagina's, zonder cookies.",
             "Google (Google Ireland Ltd. en Google LLC, Google Analytics): bezoekersstatistieken op openbare pagina’s (alleen met toestemming waar die vereist is).",
             "Verder gaan gegevens alleen naar waar de gebruiker ze naartoe stuurt: zijn bank of PayPal via een koppeling die hij heeft ingeschakeld (Fio, PSD2 via Enable Banking, PayPal), zijn eigen webhooks en back-upopslag, en e-mails aan zijn klanten. Zoekopdrachten in openbare registers (ARES, RPO, VIES en buitenlandse registers zoals Companies House of het Zwitserse UID-register) bevatten alleen het gezochte bedrijfsnummer, btw-nummer of de bedrijfsnaam.",
             "De lijst van verwerkers in dit artikel is actueel op de ingangsdatum die bovenaan staat. Wijzigingen melden we volgens de verwerkersovereenkomst."
@@ -4848,7 +4849,7 @@
         {
           "title": "Cookies en analyse",
           "body": [
-            "Noodzakelijke cookies (inloggen, taal, cookiekeuze) worden altijd gebruikt. Analytische cookies (Microsoft Clarity en Google Analytics) worden alleen op openbare pagina’s gebruikt, nooit in de factuurapp zelf, en alleen met toestemming in de EU/EER en andere regio’s waar de wet dat vereist. Stuurt de browser een Global Privacy Control-signaal, dan behandelen we dat als weigering van analyse. Zie het cookiebeleid voor details."
+            "Noodzakelijke cookies (inloggen, taal, cookiekeuze) worden altijd gebruikt. Analytische cookies (Microsoft Clarity en Google Analytics) worden alleen op openbare pagina’s gebruikt, nooit in de factuurapp zelf, en alleen met toestemming in de EU/EER en andere regio’s waar de wet dat vereist. Stuurt de browser een Global Privacy Control-signaal, dan behandelen we dat als weigering van analyse. Zie het cookiebeleid voor details. Bezoeken aan de openbare pagina's meten we ook met Umami op onze eigen server. Het gebruikt geen cookies en slaat geen IP-adressen op, dus het draait zonder toestemming."
           ]
         },
         {

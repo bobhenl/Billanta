@@ -4824,6 +4824,7 @@
             "Google: bejelentkezés Google-fiókkal és mentés a felhasználó saját Google Drive-jára, csak ha a felhasználó bekapcsolja.",
             "Telegram és Meta (WhatsApp): csak ha a felhasználó csevegőalkalmazáshoz kapcsolja a fiókját.",
             "Microsoft (Clarity): analitika a nyilvános oldalakon (ahol kötelező, csak hozzájárulással).",
+            "Umami (saját szerverünkön): a nyilvános oldalak névtelen látogatottsági statisztikája, sütik nélkül.",
             "Google (Google Ireland Ltd. és Google LLC, Google Analytics): látogatottsági statisztika a nyilvános oldalakon (ahol kötelező, csak hozzájárulással).",
             "Ezen túl az adatok csak oda kerülnek, ahová a felhasználó küldi őket: a bankjához vagy a PayPalhoz az általa engedélyezett kapcsolaton keresztül (Fio, PSD2 az Enable Bankingen keresztül, PayPal), a saját webhookjaihoz és mentési tárhelyéhez, valamint e-mailben a vevőihez. A nyilvános nyilvántartásokban (ARES, RPO, VIES és külföldi nyilvántartások, például a Companies House vagy a svájci UID-nyilvántartás) végzett lekérdezések csak a keresett cégazonosítót, adószámot vagy cégnevet tartalmazzák.",
             "Az e cikkben szereplő adatfeldolgozók listája a fent megadott hatálybalépés napján érvényes. A változásokról az Adatfeldolgozási szerződés szerint tájékoztatunk."
@@ -4848,7 +4849,7 @@
         {
           "title": "Sütik és analitika",
           "body": [
-            "A szükséges sütiket (bejelentkezés, nyelv, sütiválasztás) mindig használjuk. Az analitikai sütiket (Microsoft Clarity és Google Analytics) csak a nyilvános oldalakon használjuk, a számlázó alkalmazáson belül soha, és az EU/EGT-ben, valamint más olyan régiókban, ahol a jogszabály előírja, csak hozzájárulással. Ha a böngésző Global Privacy Control jelzést küld, azt az analitika elutasításaként kezeljük. A részleteket a Süti-tájékoztató tartalmazza."
+            "A szükséges sütiket (bejelentkezés, nyelv, sütiválasztás) mindig használjuk. Az analitikai sütiket (Microsoft Clarity és Google Analytics) csak a nyilvános oldalakon használjuk, a számlázó alkalmazáson belül soha, és az EU/EGT-ben, valamint más olyan régiókban, ahol a jogszabály előírja, csak hozzájárulással. Ha a böngésző Global Privacy Control jelzést küld, azt az analitika elutasításaként kezeljük. A részleteket a Süti-tájékoztató tartalmazza. A nyilvános oldalak látogatottságát a saját szerverünkön futó Umamival is mérjük. Nem használ sütiket és nem tárol IP-címeket, ezért hozzájárulás nélkül fut."
           ]
         },
         {

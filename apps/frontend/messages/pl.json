@@ -4824,6 +4824,7 @@
             "Google: logowanie przez Google i kopie zapasowe na własny Dysk Google użytkownika, tylko jeśli użytkownik je włączy.",
             "Telegram i Meta (WhatsApp): tylko jeśli użytkownik połączy swoje konto z komunikatorem.",
             "Microsoft (Clarity): analityka na stronach publicznych (tylko za zgodą tam, gdzie jest wymagana).",
+            "Umami (na naszym własnym serwerze): anonimowe statystyki odwiedzin stron publicznych, bez plików cookie.",
             "Google (Google Ireland Ltd. i Google LLC, Google Analytics): statystyki odwiedzin stron publicznych (tylko za zgodą tam, gdzie jest wymagana).",
             "Poza tym dane trafiają tylko tam, dokąd wyśle je użytkownik: do jego banku lub PayPala przez połączenie, które włączył (Fio, PSD2 przez Enable Banking, PayPal), do jego własnych webhooków i magazynów kopii zapasowych oraz w e-mailach do jego klientów. Zapytania do publicznych rejestrów (ARES, RPO, VIES i rejestrów zagranicznych, takich jak Companies House lub szwajcarski rejestr UID) zawierają tylko wyszukiwany numer firmy, numer VAT lub nazwę firmy.",
             "Lista podmiotów przetwarzających w tym artykule jest aktualna na dzień wejścia w życie podany na górze. O zmianach informujemy zgodnie z Umową powierzenia przetwarzania."
@@ -4848,7 +4849,7 @@
         {
           "title": "Pliki cookie i analityka",
           "body": [
-            "Niezbędne pliki cookie (logowanie, język, wybór dotyczący cookie) są używane zawsze. Analityczne pliki cookie (Microsoft Clarity i Google Analytics) są używane tylko na stronach publicznych, nigdy w aplikacji do fakturowania, i tylko za zgodą w UE/EOG oraz innych regionach, w których wymaga tego prawo. Jeśli przeglądarka wysyła sygnał Global Privacy Control, traktujemy go jako odmowę analityki. Szczegóły znajdziesz w Polityce plików cookie."
+            "Niezbędne pliki cookie (logowanie, język, wybór dotyczący cookie) są używane zawsze. Analityczne pliki cookie (Microsoft Clarity i Google Analytics) są używane tylko na stronach publicznych, nigdy w aplikacji do fakturowania, i tylko za zgodą w UE/EOG oraz innych regionach, w których wymaga tego prawo. Jeśli przeglądarka wysyła sygnał Global Privacy Control, traktujemy go jako odmowę analityki. Szczegóły znajdziesz w Polityce plików cookie. Odwiedziny stron publicznych mierzymy też narzędziem Umami na własnym serwerze. Nie używa plików cookie ani nie zapisuje adresów IP, dlatego działa bez zgody."
           ]
         },
         {

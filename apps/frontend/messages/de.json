@@ -4824,6 +4824,7 @@
             "Google: Anmeldung mit Google und Sicherungen auf das eigene Google Drive des Nutzers, nur wenn der Nutzer sie einschaltet.",
             "Telegram und Meta (WhatsApp): nur wenn der Nutzer sein Konto mit einer Chat-App verknüpft.",
             "Microsoft (Clarity): Analyse auf öffentlichen Seiten (nur mit Einwilligung, wo diese erforderlich ist).",
+            "Umami (auf unserem eigenen Server): anonyme Besuchsstatistik der öffentlichen Seiten, ohne Cookies.",
             "Google (Google Ireland Ltd. und Google LLC, Google Analytics): Besucherstatistiken auf öffentlichen Seiten (nur mit Einwilligung, wo diese erforderlich ist).",
             "Darüber hinaus gelangen Daten nur dorthin, wohin der Nutzer sie sendet: an seine Bank oder PayPal über eine von ihm aktivierte Verbindung (Fio, PSD2 über Enable Banking, PayPal), an eigene Webhooks und Backup-Speicher sowie per E-Mail an seine Kunden. Abfragen in öffentlichen Registern (ARES, RPO, VIES und ausländische Register wie Companies House oder das Schweizer UID-Register) enthalten nur die gesuchte Firmennummer, USt-IdNr. oder den gesuchten Firmennamen.",
             "Die Liste der Auftragsverarbeiter in diesem Abschnitt ist zum oben angegebenen Gültigkeitsdatum aktuell. Über Änderungen informieren wir nach dem Auftragsverarbeitungsvertrag."
@@ -4848,7 +4849,7 @@
         {
           "title": "Cookies und Analyse",
           "body": [
-            "Notwendige Cookies (Anmeldung, Sprache, Cookie-Auswahl) werden immer verwendet. Analyse-Cookies (Microsoft Clarity und Google Analytics) werden nur auf öffentlichen Seiten verwendet, nie innerhalb der Rechnungs-App, und in der EU/im EWR sowie in anderen Regionen, in denen das Gesetz es verlangt, nur mit Einwilligung. Sendet der Browser ein Global-Privacy-Control-Signal, werten wir das als Ablehnung der Analyse. Einzelheiten finden Sie in der Cookie-Richtlinie."
+            "Notwendige Cookies (Anmeldung, Sprache, Cookie-Auswahl) werden immer verwendet. Analyse-Cookies (Microsoft Clarity und Google Analytics) werden nur auf öffentlichen Seiten verwendet, nie innerhalb der Rechnungs-App, und in der EU/im EWR sowie in anderen Regionen, in denen das Gesetz es verlangt, nur mit Einwilligung. Sendet der Browser ein Global-Privacy-Control-Signal, werten wir das als Ablehnung der Analyse. Einzelheiten finden Sie in der Cookie-Richtlinie. Besuche der öffentlichen Seiten messen wir außerdem mit Umami auf unserem eigenen Server. Es setzt keine Cookies und speichert keine IP-Adressen, deshalb läuft es ohne Einwilligung."
           ]
         },
         {

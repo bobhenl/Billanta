@@ -4824,6 +4824,7 @@
             "Google: accesso con Google e backup sul Google Drive dell’utente, solo se l’utente li attiva.",
             "Telegram e Meta (WhatsApp): solo se l’utente collega il proprio account a un’app di chat.",
             "Microsoft (Clarity): analisi sulle pagine pubbliche (solo con consenso dove è richiesto).",
+            "Umami (sul nostro server): statistiche anonime delle visite alle pagine pubbliche, senza cookie.",
             "Google (Google Ireland Ltd. e Google LLC, Google Analytics): statistiche sulle visite alle pagine pubbliche (solo con consenso dove è richiesto).",
             "Oltre a ciò, i dati vanno solo dove li invia l’utente: alla sua banca o a PayPal tramite una connessione da lui attivata (Fio, PSD2 tramite Enable Banking, PayPal), ai suoi webhook e archivi di backup, e nelle e-mail ai suoi clienti. Le ricerche nei registri pubblici (ARES, RPO, VIES e registri esteri come Companies House o il registro IDI svizzero) contengono solo il numero d’impresa, la partita IVA o il nome dell’azienda cercata.",
             "L’elenco dei responsabili in questo articolo è aggiornato alla data di entrata in vigore indicata in alto. Comunichiamo le modifiche secondo l’Accordo sul trattamento dei dati."
@@ -4848,7 +4849,7 @@
         {
           "title": "Cookie e analisi",
           "body": [
-            "I cookie necessari (accesso, lingua, scelta sui cookie) sono sempre usati. I cookie analitici (Microsoft Clarity e Google Analytics) sono usati solo sulle pagine pubbliche, mai all’interno dell’app di fatturazione, e solo con consenso nell’UE/SEE e nelle altre regioni in cui la legge lo richiede. Se il browser invia un segnale Global Privacy Control, lo trattiamo come rifiuto dell’analisi. Per i dettagli veda la Cookie policy."
+            "I cookie necessari (accesso, lingua, scelta sui cookie) sono sempre usati. I cookie analitici (Microsoft Clarity e Google Analytics) sono usati solo sulle pagine pubbliche, mai all’interno dell’app di fatturazione, e solo con consenso nell’UE/SEE e nelle altre regioni in cui la legge lo richiede. Se il browser invia un segnale Global Privacy Control, lo trattiamo come rifiuto dell’analisi. Per i dettagli veda la Cookie policy. Misuriamo le visite alle pagine pubbliche anche con Umami, sul nostro server. Non usa cookie e non salva indirizzi IP, quindi funziona senza consenso."
           ]
         },
         {

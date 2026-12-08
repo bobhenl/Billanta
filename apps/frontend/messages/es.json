@@ -4824,6 +4824,7 @@
             "Google: inicio de sesión con Google y copias de seguridad en el Google Drive propio del usuario, solo si el usuario las activa.",
             "Telegram y Meta (WhatsApp): solo si el usuario vincula su cuenta a una aplicación de chat.",
             "Microsoft (Clarity): analítica en las páginas públicas (solo con consentimiento donde se exige).",
+            "Umami (en nuestro propio servidor): estadísticas anónimas de visitas a las páginas públicas, sin cookies.",
             "Google (Google Ireland Ltd. y Google LLC, Google Analytics): estadísticas de visitas en las páginas públicas (solo con consentimiento donde se exige).",
             "Aparte de esto, los datos solo van donde el usuario los envía: a su banco o a PayPal mediante una conexión que haya habilitado (Fio, PSD2 a través de Enable Banking, PayPal), a sus propios webhooks y almacenamientos de copias de seguridad, y en correos a sus clientes. Las consultas en registros públicos (ARES, RPO, VIES y registros extranjeros como Companies House o el registro UID suizo) solo contienen el número de empresa, el número de IVA o el nombre de la empresa que se busca.",
             "La lista de encargados de este apartado está actualizada a la fecha de vigencia indicada arriba. Informamos de los cambios según el Contrato de encargo del tratamiento."
@@ -4848,7 +4849,7 @@
         {
           "title": "Cookies y analítica",
           "body": [
-            "Las cookies necesarias (inicio de sesión, idioma, elección de cookies) se utilizan siempre. Las cookies de analítica (Microsoft Clarity y Google Analytics) solo se utilizan en las páginas públicas, nunca dentro de la aplicación de facturación, y solo con consentimiento en la UE/EEE y en otras regiones donde la ley lo exige. Si el navegador envía una señal Global Privacy Control, la tratamos como rechazo de la analítica. Encontrará más detalles en la Política de cookies."
+            "Las cookies necesarias (inicio de sesión, idioma, elección de cookies) se utilizan siempre. Las cookies de analítica (Microsoft Clarity y Google Analytics) solo se utilizan en las páginas públicas, nunca dentro de la aplicación de facturación, y solo con consentimiento en la UE/EEE y en otras regiones donde la ley lo exige. Si el navegador envía una señal Global Privacy Control, la tratamos como rechazo de la analítica. Encontrará más detalles en la Política de cookies. También medimos las visitas a las páginas públicas con Umami en nuestro propio servidor. No usa cookies ni guarda direcciones IP, por eso funciona sin consentimiento."
           ]
         },
         {

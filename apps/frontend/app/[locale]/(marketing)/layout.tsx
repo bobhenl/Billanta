@@ -8,6 +8,7 @@ import { MarketingNavbar } from '@/components/marketing-navbar';
 import { MarketingTabBar } from '@/components/marketing-tab-bar';
 import { SiteBanner } from '@/components/site-banner';
 import { AttributionCookie } from '@/components/signup-attribution';
+import { Umami } from '@/components/umami';
 
 /**
  * Shared chrome for every public, indexable page (home, pricing, about,
@@ -40,6 +41,7 @@ export default async function MarketingLayout({ children, params }: { children: 
         <CookieConsent />
         <Clarity />
         <GoogleAnalytics />
+        <Umami />
         <AttributionCookie />
       </div>
     </MarketingCountryProvider>
