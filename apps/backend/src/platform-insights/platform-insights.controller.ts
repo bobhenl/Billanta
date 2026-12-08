@@ -8,15 +8,23 @@ import { SlidingWindowLimiter } from "../guest-invoices/guest-limits";
 import { HiddenPlatformAdminGuard } from "../partners/platform-admin.guard";
 import type { TenantScopedRequest } from "../tenancy/tenant-context.middleware";
 import {
-  CUSTOMERS_PAGE_SIZE,
-  pageNumber,
+  CUSTOMERS_CHUNK,
+  CUSTOMERS_MAX,
+  parseCustomerQuery,
   planStats,
+  queryCustomers,
+  revenueByMonth,
+  revenueRange,
+  signupWeeks,
   toCustomerDto,
   toOverviewDto,
   type AdminCustomerDto,
   type AdminOverviewDto,
   type CompanyRow,
+  type CustomerQuery,
+  type CustomersPageDto,
   type PlanRow,
+  type SaleRow,
 } from "./platform-insights";
 
 /** Read-only and cross-company on purpose: every read goes through the 0147 functions, never a tenant table from the pool. */
@@ -24,20 +32,34 @@ import {
 export class PlatformInsightsService {
   constructor(private readonly dbService: DbService) {}
 
-  async overview(now = new Date()): Promise<AdminOverviewDto> {
+  async overview(weeks: number, now = new Date()): Promise<AdminOverviewDto> {
     const db = this.dbService.db;
-    const [counts, plans] = await Promise.all([
-      db.execute<{ overview: unknown }>(sql`SELECT platform_admin_overview(12, 12) AS overview`),
+    const range = revenueRange(now);
+    const [counts, plans, sales] = await Promise.all([
+      db.execute<{ overview: unknown }>(sql`SELECT platform_admin_overview(${weeks}, 12) AS overview`),
       db.execute<PlanRow>(sql`SELECT * FROM platform_admin_plan_rows()`),
+      // The function the EC Sales List already reads (0140); only source, date, currency and amount are added up here.
+      db.execute<SaleRow>(
+        sql`SELECT source, paid_at, currency, amount_minor FROM platform_ec_sales_list(${range.from.toISOString()}::timestamptz, ${range.to.toISOString()}::timestamptz)`,
+      ),
     ]);
-    return toOverviewDto(counts[0]?.overview, planStats([...plans], now), now);
+    return toOverviewDto(counts[0]?.overview, planStats([...plans], now), now, weeks, revenueByMonth([...sales]));
   }
 
-  async customers(page: number, now = new Date()): Promise<{ page: number; pageSize: number; customers: AdminCustomerDto[] }> {
-    const rows = await this.dbService.db.execute<CompanyRow>(
-      sql`SELECT * FROM platform_admin_companies(${CUSTOMERS_PAGE_SIZE}, ${(page - 1) * CUSTOMERS_PAGE_SIZE})`,
-    );
-    return { page, pageSize: CUSTOMERS_PAGE_SIZE, customers: [...rows].map((r) => toCustomerDto(r, now)) };
+  /** Every company through 0147's function, CUSTOMERS_CHUNK at a time (its own cap), up to CUSTOMERS_MAX. */
+  private async allCustomers(now: Date): Promise<{ rows: AdminCustomerDto[]; truncated: boolean }> {
+    const out: AdminCustomerDto[] = [];
+    for (let offset = 0; offset < CUSTOMERS_MAX; offset += CUSTOMERS_CHUNK) {
+      const rows = await this.dbService.db.execute<CompanyRow>(sql`SELECT * FROM platform_admin_companies(${CUSTOMERS_CHUNK}, ${offset})`);
+      out.push(...[...rows].map((r) => toCustomerDto(r, now)));
+      if (rows.length < CUSTOMERS_CHUNK) return { rows: out, truncated: false };
+    }
+    return { rows: out, truncated: true };
+  }
+
+  async customers(query: CustomerQuery, now = new Date()): Promise<CustomersPageDto> {
+    const { rows, truncated } = await this.allCustomers(now);
+    return queryCustomers(rows, query, now, truncated);
   }
 }
 
@@ -66,15 +88,17 @@ export class PlatformInsightsController {
   }
 
   @Get("overview")
-  overview(@Req() req: TenantScopedRequest) {
+  overview(@Req() req: TenantScopedRequest, @Query("weeks") weeks?: string) {
     this.gate(req, "overview");
-    return this.insights.overview();
+    return this.insights.overview(signupWeeks(weeks));
   }
 
+  /** ?page, ?sort, ?dir, ?q, ?filter, ?plan, ?country; see parseCustomerQuery for what each accepts. */
   @Get("customers")
-  customers(@Req() req: TenantScopedRequest, @Query("page") page?: string) {
-    const n = pageNumber(page);
-    this.gate(req, `customers page ${n}`);
-    return this.insights.customers(n);
+  customers(@Req() req: TenantScopedRequest, @Query() raw: Record<string, unknown> = {}) {
+    const query = parseCustomerQuery(raw);
+    // The search term is left out of the log: it may be a name or an address.
+    this.gate(req, `customers page ${query.page}${query.q ? " (search)" : ""}`);
+    return this.insights.customers(query);
   }
 }
