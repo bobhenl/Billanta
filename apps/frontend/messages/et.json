@@ -36,7 +36,7 @@
       "referrals": "Kutsu sõpru ja teeni krediiti",
       "website": "Billanta veebileht",
       "classroom": "Klassiruum",
-      "admin": "Billanta admin"
+      "admin": "Billanta haldus"
     },
     "comingSoonBody": "See osa on alles valmimisel.",
     "logOut": "Logi välja",
@@ -1507,7 +1507,7 @@
             "title": "Kontaktvorm ja tellimused",
             "text": [
               "Nupp „Küsi hinnapakkumist“ avab külastaja e-posti, kus sinu aadress on juba täidetud. Võid sisse lülitada ka kontaktvormi; sõnumid saabuvad rakenduses teavitustena. Kui tellimused on sisse lülitatud, valib külastaja sinu teenused, täidab oma andmed (ka ettevõtte koodi otsing töötab siin) ja saadab tellimuse. See saabub sinu arvete hulka ülevaatamiseks mustandina; midagi ei väljastata ega saadeta automaatselt. Kui soovid ettemaksu, näeb külastaja pärast tellimist sinu makseandmeid koos QR-koodiga.",
-              "Each visitor can send at most 5 messages or orders an hour. With a trade and a town filled in, you can also appear in the Billanta business directory. Changes show on the profile within about a minute."
+              "Iga külastaja saab saata kõige rohkem 5 sõnumit või tellimust tunnis. Kui tegevusala ja linn on täidetud, võid ilmuda ka Billanta ettevõtete kataloogi. Muudatused ilmuvad profiilile umbes minuti jooksul."
             ]
           }
         ]
@@ -1918,8 +1918,8 @@
             "a": "Valitud aasta makstud arvetel ja kirjendatud kuludel. Kulud võivad olla kulunormina või tegelikud."
           },
           {
-            "q": "Is it on the free plan?",
-            "a": "The \"You keep\" line on invoices is. The yearly estimate comes with the paid plans, from Start."
+            "q": "Kas see on tasuta paketis?",
+            "a": "Arvete rida „Sulle jääb“ on. Aastane hinnang tuleb tasuliste pakettidega, alates paketist Start."
           }
         ]
       },
@@ -2383,8 +2383,8 @@
         "switchTitle": "Kuidas BitFakturast üle tulla",
         "switchSteps": [
           "Ava BitFakturas Seaded → Konto seaded → Liidestused ja kopeeri API autoriseerimiskood. Ilma selleta sobib arvete eksport CSV-sse.",
-          "In Billanta, go to Settings → Import from another system, pick BitFaktura and enter the account name and the code, or upload the export.",
-          "Billanta loads your invoices with their original PDFs and the whole contact list. A series like 1/09/2025 carries on, and you’ll see a preview before saving."
+          "Mine Billantas jaotisse Seaded → Import teisest süsteemist, vali BitFaktura ja sisesta konto nimi ja kood või laadi üles eksport.",
+          "Billanta laadib sinu arved koos originaal-PDF-idega ja kogu kontaktide nimekirja. Seeria nagu 1/09/2025 jätkub ja enne salvestamist näed eelvaadet."
         ],
         "faq": [
           {
@@ -4519,11 +4519,11 @@
             },
             {
               "q": "Kas see kehtib Tšehhi ettevõtete kohta, kes esitavad arveid Slovakkia klientidele?",
-              "a": "Cross-border invoices are outside the mandate until 30 June 2030, so a Czech company without Slovak VAT registration does not have to issue them. From 1 July 2030 e-invoicing extends to trade within the EU."
+              "a": "Piiriülesed arved jäävad kohustusest välja kuni 30. juunini 2030, seega Tšehhi ettevõte, kellel pole Slovakkia käibemaksukohustuslasena registreeringut, ei pea neid väljastama. Alates 1. juulist 2030 laieneb e-arveldus ELi-sisesele kaubandusele."
             },
             {
-              "q": "Has the start been postponed?",
-              "a": "No. The 1 January 2027 date stands. An amendment in the Slovak parliament (print 1454) only proposes a six-month period without fines, and it had not been passed as of 19 October 2026."
+              "q": "Kas algust on edasi lükatud?",
+              "a": "Ei. Kuupäev 1. jaanuar 2027 kehtib. Slovakkia parlamendis olev muudatusettepanek (trükis 1454) näeb ette ainult kuuekuulise trahvideta perioodi ja seda ei olnud 19. oktoobri 2026 seisuga vastu võetud."
             }
           ],
           "linksTitle": "Allikad",
@@ -5153,7 +5153,7 @@
               "regime": [
                 "Eraisikute jaoks on krüptovara kasum maksuvaba kapitalikasum ja kahjum ei ole mahaarvatav (art. 16 lg 3 DBG). Föderaalne maksuamet (ESTV) käsitleb krüptovaluutasid nagu valuutasid.",
                 "Varadele kohaldub kantoni varandusmaks. Deklareeri need turuväärtuses maksustamisperioodi lõpu seisuga. ESTV avaldab levinumate krüptovaluutade maksuväärtused oma hinnakirjas.",
-                "Depending on the type, scale and financing of your activity, trading can count as self-employment. Then gains are taxable income and losses are deductible if they are booked. ESTV applies its circular KS 36 on professional securities trading by analogy."
+                "Sõltuvalt tegevuse liigist, mahust ja rahastamisest võib kauplemist lugeda füüsilisest isikust ettevõtlusena. Siis on kasum maksustatav tulu ja kahjumid on mahaarvatavad, kui need on kirjendatud. ESTV kohaldab analoogia alusel oma ringkirja KS 36 kutselise väärtpaberikauplemise kohta."
               ],
               "holding": [
                 "ESTV tööjuhend ei sätesta eraisikust investoritele hoidmisperioodi. Seda, kas oled professionaalne kaupleja, hinnatakse ringkirja KS 36 kriteeriumide järgi."
@@ -5697,6 +5697,1114 @@
         "empty": "Sel aastal tähtaegu pole.",
         "next": "järgmine"
       }
+    }
+  },
+  "learnPages": {
+    "common": {
+      "toolsTitle": "Tööriistad ja juhendid",
+      "toolsLead": "Tasuta ja registreerumata. Arvuta, kontrolli ja loe edasi.",
+      "nextTitle": "Kuhu edasi",
+      "faqTitle": "Korduma kippuvad küsimused",
+      "signup": "Loo tasuta konto",
+      "demo": "Proovi demot",
+      "more": "Veel",
+      "allRoles": "Kõik rollid",
+      "pages": {
+        "first": {
+          "title": "Sinu esimene arve",
+          "body": "Mida arve Tšehhis ja Slovakkias sisaldama peab ja kuidas see samm-sammult väljastada."
+        },
+        "beginners": {
+          "title": "Arved algajatele",
+          "body": "Käibemaksukohustuslaseks mitteolemine, esimene klient, numeratsioon, maksed ja meeldetuletused."
+        },
+        "advanced": {
+          "title": "Arved edasijõudnutele",
+          "body": "Käibemaksukohustuslased, pöördmaksustamine, välismaised kliendid, korduvarved ja API."
+        },
+        "schools": {
+          "title": "Koolidele",
+          "body": "Õpeta arvete koostamist päris rakenduses, iga õpilase jaoks tühi ettevõte."
+        },
+        "roles": {
+          "title": "Meeskonna rollid",
+          "body": "Omanik, administraator, raamatupidaja ja ainult lugemine: kes mida näeb ja kes tohib muuta."
+        },
+        "accountants": {
+          "title": "Raamatupidajatele",
+          "body": "Klientide juurdepääs, raamatupidamise eksport ja käibemaksuandmed ühes kohas."
+        },
+        "owners": {
+          "title": "Ettevõtte omanikele",
+          "body": "Täielik ülevaade, sinu meeskond, tellimus, andmete varukoopiad ja mitu ettevõtet ühe sisselogimisega."
+        },
+        "assistants": {
+          "title": "Assistentidele ja kontorijuhtidele",
+          "body": "Administraatori roll või kitsam juurdepääs ainult arvetele või kuludele."
+        }
+      },
+      "basicsTitle": "Arvete põhitõed"
+    },
+    "firstInvoice": {
+      "title": "Sinu esimene arve",
+      "seoTitle": "Sinu esimene arve: mida see peab sisaldama ja kuidas seda väljastada",
+      "eyebrow": "Juhend alustajale",
+      "lead": "Mida arve Tšehhis ja Slovakkias sisaldama peab, kuidas see samm-sammult väljastada ja milliseid vigu vältida. Ilma juriidilise žargoonita.",
+      "guestCta": "Loo arve ilma registreerumata",
+      "demoCta": "Proovi tühja ettevõttega",
+      "contentTitle": "Mis peab arvel olema",
+      "contentLead": "Ettevõtja, kes ei ole käibemaksukohustuslane, vajab vähem andmeid kui kohustuslane. Billanta kontrollib sinu seadete põhjal, et midagi ei puuduks.",
+      "alwaysLabel": "Alati",
+      "vatLabel": "Lisaks käibemaksukohustuslastele",
+      "countries": {
+        "cz": {
+          "title": "Tšehhi",
+          "always": [
+            "Sinu nimi või ettevõtte nimi, registrijärgne aadress ja ettevõtte kood (IČO)",
+            "Sinu registrikanne (FIE võib märkida kande ettevõtlusregistris)",
+            "Klient: nimi, aadress ja ettevõtja puhul tema IČO",
+            "Unikaalne arvenumber sinu numbriseeriast",
+            "Väljastamise kuupäev ja maksetähtaeg",
+            "Mille eest arve esitad, kogus ja hind",
+            "Kogusumma ja maksmise viis; ülekande puhul kontonumber ja viitenumber"
+          ],
+          "vat": [
+            "Sinu ja kliendi KMKR number (DIČ)",
+            "Maksustatava tehingu kuupäev (DUZP)",
+            "Ühiku hind ilma käibemaksuta ja võimalik allahindlus",
+            "Maksustatav väärtus, määr (21 % või 12 %) ja käibemaksu summa kroonides (CZK)",
+            "Pöördmaksustamise korral lause, et maksu tasub klient"
+          ],
+          "law": "Tsiviilseadustiku § 435 ja käibemaksuseaduse § 29 järgi."
+        },
+        "sk": {
+          "always": [
+            "Sinu nimi või ärinimi, registrijärgne aadress ja IČO",
+            "Sinu kanne äri- või ettevõtlusregistris koos kande numbriga",
+            "Klient: nimi, aadress ja ettevõtja puhul tema IČO",
+            "Unikaalne järjestikune arvenumber",
+            "Väljastamise kuupäev ja maksetähtaeg",
+            "Mille eest arve esitad, kogus ja hind",
+            "Kogusumma ja maksmise viis; ülekande puhul IBAN ja viitenumber"
+          ],
+          "vat": [
+            "Sinu ja kliendi KMKR number (IČ DPH)",
+            "Kauba või teenuse tarne kuupäev",
+            "Ühiku hind ilma käibemaksuta ja võimalik allahindlus",
+            "Maksustatav väärtus, määr (23 %, 19 % või 5 %) ja käibemaksu summa eurodes",
+            "Pöördmaksustamise korral sõnad „prenesenie daňovej povinnosti“"
+          ],
+          "title": "Slovakkia",
+          "law": "Äriseadustiku § 3a ja käibemaksuseaduse § 74 järgi."
+        }
+      },
+      "stepsTitle": "Samm-sammult",
+      "steps": [
+        {
+          "title": "Täida oma andmed",
+          "body": "Sisesta oma IČO ja ettevõtte andmed laaditakse Tšehhi või Slovakkia äriregistrist. Lisa oma pangakonto."
+        },
+        {
+          "title": "Lisa klient",
+          "body": "Ka kliendi puhul piisab IČO-st. Eraisiku puhul sisesta nimi ja aadress."
+        },
+        {
+          "title": "Kirjelda, mille eest arve esitad",
+          "body": "Töö või kaup, kogus ja hind. Ole konkreetne: „Logo kujundus, 3 varianti“, mitte „teenused“."
+        },
+        {
+          "title": "Kontrolli kuupäevi",
+          "body": "Väljastamise kuupäev on täna, maksetähtaeg tavaliselt 14 päeva hiljem. Käibemaksukohustuslane lisab tarne kuupäeva ja väljastab arve 15 päeva jooksul pärast seda."
+        },
+        {
+          "title": "Väljasta ja saada",
+          "body": "Arve saab sinu seeria järgmise numbri ja QR-koodi maksmiseks. Saada see e-postiga või laadi PDF alla."
+        },
+        {
+          "title": "Jälgi makset",
+          "body": "Märgi arve makstuks, kui raha laekub, või lase pangamaksetel end ise siduda. Pärast maksetähtaega saada meeldetuletus."
+        }
+      ],
+      "mistakesTitle": "Levinud vead",
+      "mistakes": {
+        "vatShown": {
+          "title": "Käibemaks mittekohustuslase arvel",
+          "body": "Kui sa ei ole käibemaksukohustuslane, jäta käibemaks välja. Kui kirjutad selle arvele, oled selle riigile võlgu."
+        },
+        "numbering": {
+          "title": "Lüngad ja korduvad numbrid",
+          "body": "Numbrid peaksid järgnema üksteisele kordumata. Billanta määrab need väljastamisel ise."
+        },
+        "buyer": {
+          "title": "Valed kliendi andmed",
+          "body": "Trükiviga nimes või IČO-s lükkab makse edasi. Registrist laaditud andmed on täpsed."
+        },
+        "dates": {
+          "title": "Hilinenud või valed kuupäevad",
+          "body": "Käibemaksukohustuslane vajab õiget tarne kuupäeva ja peab arve väljastama 15 päeva jooksul pärast tarnet."
+        },
+        "editing": {
+          "title": "Väljastatud arve ümberkirjutamine",
+          "body": "Ära kirjuta väljastatud arvet üle. Paranda viga kreeditarve ja uue arvega."
+        },
+        "copies": {
+          "title": "Kadunud koopiad",
+          "body": "Arveid tuleb säilitada aastaid. Need jäävad rakendusse ja saad seadistada varukoopiad."
+        }
+      },
+      "ctaBox": {
+        "title": "Proovi kõigepealt",
+        "body": "Demo annab sulle tühja ettevõtte ja esimene arve võtab paar minutit. Midagi ei saadeta kuhugi."
+      },
+      "faq": [
+        {
+          "q": "Kas mul on esimese arve jaoks vaja Billanta kontot?",
+          "a": "Ei. Ühekordse arve saad väljastada ilma registreerumata. Konto on abiks siis, kui soovid numbriseeriaid, maksete jälgimist ja kõike ühes kohas."
+        },
+        {
+          "q": "Kas arvel peab olema tempel või allkiri?",
+          "a": "Ei, seadus ei nõua kumbagi. Oluline on kohustuslikud andmed."
+        },
+        {
+          "q": "Kas saan arve esitada ilma IČO-ta?",
+          "a": "Arveid väljastavad ettevõtjad, seega on sul vaja IČO-d. Eraisik ilma ettevõtlusloata käsitleb juhuslikku tulu teisiti."
+        },
+        {
+          "q": "Millise maksetähtaja peaksin määrama?",
+          "a": "14 päeva on tavaline. Ettevõtete vahel eeldab seadus piirangut (Tšehhis 30 päeva, Slovakkias 60), kui te selgesõnaliselt teisiti kokku ei lepi."
+        },
+        {
+          "q": "Kas e-postiga saadetud PDF-ist piisab?",
+          "a": "Jah. Elektrooniline arve kehtib sama hästi kui paberarve, kui klient sellega nõustub, mis on tänapäeval tavaline."
+        },
+        {
+          "q": "Mis siis, kui tegin arvel vea?",
+          "a": "Kuni see on mustand, muuda seda lihtsalt. Väljastatud arvet parandatakse kreeditarvega, millele järgneb uus arve."
+        }
+      ]
+    },
+    "beginners": {
+      "eyebrow": "Arved algajatele",
+      "vat": {
+        "cz": {
+          "title": "Tšehhi",
+          "points": [
+            "Piirmäär on 2 000 000 CZK käivet kalendriaastas",
+            "Kui ületad selle, saad kohustuslaseks järgmise aasta 1. jaanuarist",
+            "Kui käive ületab 2 536 500 CZK, oled kohustuslane alates järgmisest päevast",
+            "Võid registreeruda ka vabatahtlikult, näiteks kui müüd peamiselt käibemaksukohustuslastele"
+          ]
+        },
+        "sk": {
+          "title": "Slovakkia",
+          "points": [
+            "Piirmäär on 50 000 EUR käivet kalendriaastas",
+            "Kui ületad selle, pead esitama registreerimistaotluse; oled kohustuslane alates registreerimisele järgnevast päevast",
+            "Kui käive ületab 62 500 EUR, saad kohustuslaseks juba selle tarnega, millega piir ületati",
+            "Võid registreeruda ka vabatahtlikult"
+          ]
+        }
+      },
+      "seoTitle": "Arved algajatele: käibemaksu mittekohustuslane, esimene klient",
+      "title": "Alustad ettevõtlusega? Esita arveid nii",
+      "lead": "Põhitõed FIE-dele, kes ei ole käibemaksukohustuslased: esimene klient, numeratsioon, maksed, meeldetuletused ja millal saad käibemaksukohustuslaseks.",
+      "topicsTitle": "Mida pead teadma",
+      "topics": {
+        "nonVat": {
+          "title": "Ei ole käibemaksukohustuslane",
+          "body": "Esitad arveid ilma käibemaksuta ja jätad käibemaksu arvelt täielikult välja. Lisa lihtsalt rida, et sa ei ole kohustuslane."
+        },
+        "firstCustomer": {
+          "title": "Esimene klient",
+          "body": "Lepi hind, ulatus ja maksetähtaeg kokku ette. Piisab e-kirjast, mis teeb kokkuleppe selgeks."
+        },
+        "numbering": {
+          "title": "Numeratsioon",
+          "body": "Vali seeria, näiteks aasta ja järjekorranumber (2026001). Billanta määrab numbrid ise ja jätkab uues aastas."
+        },
+        "payment": {
+          "title": "Raha kättesaamine",
+          "body": "Märgi oma kontonumber ja viitenumber. Klient skannib QR-koodi oma pangarakendusega ega pea midagi sisestama."
+        },
+        "reminders": {
+          "title": "Meeldetuletused",
+          "body": "Kui makse ei laeku, saadab Billanta kliendile pärast maksetähtaega viisaka meeldetuletuse. Sina valid, millal."
+        },
+        "tax": {
+          "title": "Maksud ja sotsiaalmaksed",
+          "body": "Arved on sinu tuludeklaratsiooni alus. Arvuta kulunorm või pauškalmaks allolevate kalkulaatoritega."
+        }
+      },
+      "vatTitle": "Millal saad käibemaksukohustuslaseks",
+      "vatLead": "Piirmäär arvestab sinu käivet kalendriaasta jooksul. Billanta oskab näidata, kui kaugel sa sellest oled.",
+      "monthTitle": "Sinu esimene arvete kuu",
+      "month": [
+        {
+          "title": "Seadista oma ettevõte",
+          "body": "IČO, aadress, pangakonto ja numbriseeria. Registri abil võtab see minuteid."
+        },
+        {
+          "title": "Väljasta esimene arve",
+          "body": "Soovitatavalt kohe pärast töö tegemist, et makse ei viibiks."
+        },
+        {
+          "title": "Sisesta kulud",
+          "body": "Pildista või laadi tšekid üles. Need lähevad sinu ülevaatesse ja tuludeklaratsiooni."
+        },
+        {
+          "title": "Kontrolli makseid",
+          "body": "Ühenda oma pank või märgi maksed käsitsi. Ülevaade näitab, kes sulle võlgu on."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kas pean kirjutama, et ma ei ole käibemaksukohustuslane?",
+          "a": "Seadus seda rangelt ei nõua, kuid see on hea tava ja säästab küsimustest. Billanta lisab selle sinu eest."
+        },
+        {
+          "q": "Kas saan arveid teha Excelis või Wordis?",
+          "a": "Saad, kuid pead numeratsiooni, kuupäevade ja koopiate eest ise hoolitsema. Rakendus teeb seda sinu eest ega unusta midagi."
+        },
+        {
+          "q": "Mis on Tšehhi pauškalmaks?",
+          "a": "Üks igakuine makse, mis katab Tšehhi FIE-de tulumaksu, sotsiaal- ja ravikindlustusmakse teatud tulupiirist allpool. See ei sobi kõigile, seega arvuta läbi."
+        },
+        {
+          "q": "Kas mul on vaja raamatupidajat?",
+          "a": "Alguses sageli mitte, eriti kulunormi kasutamisel. Kui ettevõte kasvab, kutsu oma raamatupidaja Billantasse ja ta näeb dokumente ise."
+        },
+        {
+          "q": "Kui palju Billanta maksab?",
+          "a": "Põhiline arvete koostamine on tasuta. Kõrgemad paketid lisavad näiteks pangamaksete sidumise või rohkem kasutajaid. Üksikasjad leiad hinnakirjast."
+        }
+      ]
+    },
+    "advanced": {
+      "eyebrow": "Arved edasijõudnutele",
+      "topics": {
+        "roles": {
+          "title": "Meeskonna rollid",
+          "body": "Raamatupidaja, assistent või ainult lugemisõigusega kolleeg näeb ja muudab ainult seda, mida peab."
+        },
+        "vat": {
+          "title": "Käibemaksukohustuslased",
+          "body": "Määrad, tarne kuupäevad ja deklaratsiooni andmed. Tšehhi käibemaksudeklaratsioonid, kontrollaruanded ja ühendusesisese käibe aruanded saab alla laadida XML-ina EPO jaoks."
+        },
+        "reverseCharge": {
+          "title": "Pöördmaksustamine",
+          "body": "Mõne tarne ja ELi käibemaksukohustuslaste puhul tasub maksu klient. Billanta küsib tema KMKR numbrit ja lisab nõutud teksti."
+        },
+        "foreign": {
+          "title": "Välismaised kliendid",
+          "body": "Arved eurodes või dollarites, tarne kuupäeva vahetuskurss ja käibemaksu teisendus. Arved võivad olla ka kakskeelsed."
+        },
+        "recurring": {
+          "title": "Korduvarved",
+          "body": "Esita üüri või kuutasu arve ühe malli põhjal. Iga kuu tuleb arve seeria järgmise numbriga."
+        },
+        "bank": {
+          "title": "Maksete sidumine",
+          "body": "Pangamaksed seotakse viitenumbri ja summa järgi. Makstud arved märgitakse ise."
+        },
+        "api": {
+          "title": "API ja veebikonksud",
+          "body": "Ühenda oma e-pood või oma süsteem. Veebikonksud annavad teada, kui arve on makstud, vaadatud või tähtaja ületanud."
+        },
+        "companies": {
+          "title": "Mitu ettevõtet",
+          "body": "Üks sisselogimine, eraldi raamatupidamine. Igas ettevõttes võib sul olla erinev roll. Sõltub paketist."
+        },
+        "isdoc": {
+          "title": "ISDOC ja e-arved",
+          "body": "Klientide raamatupidamistarkvara loeb ISDOC-arveid ise, ilma ümber trükkimata."
+        }
+      },
+      "seoTitle": "Arved edasijõudnutele: käibemaks, välismaised kliendid, korduvarved, API",
+      "title": "Kui arvete koostamine on igapäevatöö osa",
+      "lead": "Käibemaksukohustuslastele ja kasvavatele ettevõtetele: pöördmaksustamine, välismaised kliendid, korduvarved, maksete sidumine, API, mitu ettevõtet ja meeskonna rollid.",
+      "topicsTitle": "Teemad, millega varem või hiljem kokku puutud",
+      "switch": {
+        "title": "Kolid teisest rakendusest?",
+        "body": "Too kontaktid ja väljastatud arved üle CSV-st, Fakturoidist või BitFakturast. Numeratsioon jätkub sealt, kus pooleli jäi.",
+        "cta": "Kuidas üle minna",
+        "compare": "Võrdle teistega"
+      },
+      "faq": [
+        {
+          "q": "Kas Billanta teab, millal kasutada pöördmaksustamist?",
+          "a": "Teise ELi riigi KMKR numbriga kliendi puhul pakub see pöördmaksustamist ja kontrollib numbrit VIES-is. Riigisiseste juhtumite puhul, näiteks ehitustööd, lülitad selle arvel ise sisse."
+        },
+        {
+          "q": "Kas saan arve esitada välisvaluutas?",
+          "a": "Jah. Tšehhi ettevõtetele täidetakse väljastamisel tarne kuupäeva ČNB kurss, mida saab käsitsi muuta. Käibemaks teisendatakse kroonidesse (CZK)."
+        },
+        {
+          "q": "Kas Billanta oskab Tšehhi kontrollaruannet?",
+          "a": "Jah. Tšehhi käibemaksukohustuslastele koostab see kontrollaruande XML-i kõigi dokumentidega, samuti käibemaksudeklaratsiooni ja ühendusesisese käibe aruande."
+        },
+        {
+          "q": "Kas API on igas paketis?",
+          "a": "API ja veebikonksud on tasulistes pakettides. Üksikasjad leiad hinnakirjast."
+        },
+        {
+          "q": "Kas saan hallata mitut ettevõtet?",
+          "a": "Jah, kõrgeimas paketis. Igal ettevõttel on oma andmed, numbriseeriad, pank ja meeskond."
+        }
+      ]
+    },
+    "roles": {
+      "title": "Meeskonna rollid",
+      "seoTitle": "Meeskonna rollid: omanik, administraator, raamatupidaja ja ainult lugemine",
+      "eyebrow": "Meeskond ja rollid",
+      "lead": "Kutsu oma raamatupidaja, assistent või kolleeg. Igaüks näeb ainult seda, mida vajab, ja muudab ainult seda, mida tohib. Siin on täpselt kirjas, mida.",
+      "featureLink": "Funktsioon „Meeskond ja rollid“",
+      "cards": {
+        "owner": {
+          "who": "See, kes lõi ettevõtte Billantas",
+          "body": "Näeb ja teeb kõike. Vastutab ettevõtte eest ja on ainus, kes seadistab andmete varukoopiad.",
+          "points": [
+            "Kõik arved, kulud, pank ja aruanded",
+            "Meeskond, tellimus, ettevõtte seaded ja API-võtmed",
+            "Andmete varukoopiad, ja mitte keegi teine",
+            "Omaniku rolli ei saa muuta ja omanikku ei saa eemaldada"
+          ],
+          "link": "Veel omanikele"
+        },
+        "admin": {
+          "points": [
+            "Kõik arved, kulud, pank ja aruanded",
+            "Kutsub kolleege ja määrab nende juurdepääsu",
+            "Ettevõtte seaded, tellimus, API-võtmed, ajaloo import",
+            "Ühendab pangakontosid"
+          ],
+          "who": "Kontorijuht, partner, parem käsi",
+          "body": "Juhib ettevõtet omaniku nimel. Tohib teha peaaegu kõike peale andmete varukoopiate seadistamise.",
+          "link": "Veel assistentidele"
+        },
+        "accountant": {
+          "who": "Väline raamatupidaja või maksunõustaja",
+          "body": "Töötab dokumentide ja ekspordiga ning ei sekku ettevõtte haldusesse.",
+          "points": [
+            "Arved, kontaktid, kulud ja aruanded",
+            "Sünkroonib panka, kuid ei ühenda uusi kontosid",
+            "Raamatupidamise eksport käepärast",
+            "Ei näe meeskonda, tellimust ega API-võtmeid"
+          ],
+          "link": "Veel raamatupidajatele"
+        },
+        "viewer": {
+          "who": "Partner, investor, ülevaataja",
+          "body": "Vaatab, ei muuda midagi. Sobib kõigile, kes vajavad ülevaadet.",
+          "points": [
+            "Loeb arveid, kontakte, kulusid, panka ja aruandeid",
+            "Ei saa midagi väljastada, muuta ega kustutada",
+            "Ei näe ettevõtte seadeid"
+          ]
+        }
+      },
+      "tableTitle": "Kes mida tohib",
+      "tableLead": "Iga rolli vaikimisi juurdepääs. Raamatupidaja ja ainult lugemise rolli puhul saab omanik või administraator juurdepääsu valdkonniti kohandada.",
+      "table": {
+        "area": "Valdkond",
+        "rows": {
+          "invoices": "Arved",
+          "contacts": "Kontaktid",
+          "expenses": "Kulud",
+          "bank": "Pank ja maksed",
+          "reports": "Aruanded ja eksport",
+          "settings": "Ettevõtte seaded",
+          "team": "Meeskond ja tellimus",
+          "import": "Ajaloo import",
+          "backups": "Andmete varukoopiad"
+        },
+        "levels": {
+          "write": "Muudab",
+          "read": "Loeb",
+          "none": "Ei"
+        }
+      },
+      "tableNote": "Raamatupidaja sünkroonib panka; uusi kontosid ühendab omanik või administraator. Raamatupidajad saavad maksetähtaegade kalendri integratsioonides ise sisse lülitada. Igaüks saab ettevõttest lahkuda või luua oma ettevõtte.",
+      "presetsTitle": "Valmisprofiilid",
+      "presetsLead": "Vali kutsumisel profiil ja juurdepääs seadistatakse sinu eest. Saad seda igal ajal muuta.",
+      "presets": {
+        "invoicer": {
+          "title": "Arvete koostaja",
+          "body": "Väljastab arveid ja haldab kontakte, loeb panka. Juurdepääsu kuludele ega aruannetele pole."
+        },
+        "expenses": {
+          "title": "Kulude assistent",
+          "body": "Sisestab kulusid ja tšekke, loeb arveid ja kontakte."
+        },
+        "auditor": {
+          "title": "Maksunõustaja / audiitor",
+          "body": "Loeb kõike, ei muuda midagi. Ideaalne ülevaatuseks või aastalõpu sulgemiseks."
+        },
+        "viewer": {
+          "title": "Ainult lugemine",
+          "body": "Näeb arveid, kontakte ja kulusid. Panka ja aruandeid mitte."
+        }
+      },
+      "demoTitle": "Vaata iga rolli pilguga",
+      "demoLead": "Ava demo omaniku, raamatupidaja või ainult lugemisõigusega kolleegina. Ülevaade, menüü ja seaded näitavad ainult seda, mida see roll teha saab.",
+      "faq": [
+        {
+          "q": "Kui palju inimesi saan kutsuda?",
+          "a": "See sõltub sinu paketist, ühest kasutajast kuni terve meeskonnani. Üksikasjad leiad hinnakirjast."
+        },
+        {
+          "q": "Kas mu raamatupidaja maksab konto eest?",
+          "a": "Ei. Kutsud ta e-postiga ja ta logib sisse oma kontoga, mis võib teenindada mitut klienti."
+        },
+        {
+          "q": "Mida liige näeb lehel, mida ta kasutada ei saa?",
+          "a": "Menüü ja ülevaade pakuvad ainult seda, mida ta teha saab. Kui ta avab peidetud lehe lingi kaudu, näeb ta teadet, et tal pole sellele juurdepääsu."
+        },
+        {
+          "q": "Kas saan teada, kes mida muutis?",
+          "a": "Jah. Muudatuste ajalugu näitab iga muudatuse autorit, aega ning vana ja uut väärtust."
+        },
+        {
+          "q": "Kas ühel inimesel võivad eri ettevõtetes olla erinevad rollid?",
+          "a": "Jah. Näiteks oma ettevõtte omanik ja kliendi juures raamatupidaja."
+        }
+      ]
+    },
+    "owners": {
+      "title": "Ettevõtte omanikele",
+      "cards": {
+        "companies": {
+          "title": "Mitu ettevõtet",
+          "body": "Lisa sama sisselogimise alla teine ettevõte. Andmed ja meeskonnad jäävad eraldi. Sõltub paketist."
+        },
+        "overview": {
+          "title": "Täielik ülevaade",
+          "body": "Kes sulle võlgu on, mis on tähtaja ületanud, käive ja kulud. Kõik ühel ekraanil, ka telefonis."
+        },
+        "team": {
+          "title": "Meeskond kontrolli all",
+          "body": "Jaotises Seaded → Meeskond kutsu oma raamatupidaja või assistent ja kohanda nende juurdepääsu valdkonniti."
+        },
+        "audit": {
+          "title": "Muudatuste ajalugu",
+          "body": "Iga arve puhul näed, kes seda muutis, millal ja miks. Ka siis, kui see oli AI või API."
+        },
+        "billing": {
+          "title": "Tellimus ja seaded",
+          "body": "Pakett, ettevõtte andmed, numbriseeriad ja API-võtmed on sinu või administraatori hallata."
+        },
+        "backups": {
+          "title": "Varukoopiad ainult sinu kaudu",
+          "body": "Ainult omanik määrab, kuhu ja kui tihti ettevõtte andmed varundatakse. Keegi teine ei saa seda ümber suunata."
+        }
+      },
+      "seoTitle": "Billanta ettevõtte omanikele: ülevaade, meeskond ja kontroll",
+      "eyebrow": "Omanikele",
+      "lead": "Lood ettevõtte Billantas ja viimane sõna on sinu. Näed kõike, kutsud oma meeskonna ja otsustad, kes mida tohib.",
+      "cardsTitle": "Mida saad omanikuna",
+      "stepsTitle": "Kuidas oma meeskonda üles ehitada",
+      "steps": [
+        {
+          "title": "Kutsu oma raamatupidaja",
+          "body": "Sisesta tema e-posti aadress ja roll Raamatupidaja. Ta võtab ekspordi ja dokumendid ise, nii et sa ei pea midagi saatma."
+        },
+        {
+          "title": "Kutsu assistent",
+          "body": "Anna kontorijuhile roll Administraator. Kes ainult arveid koostab, saab profiili Arvete koostaja."
+        },
+        {
+          "title": "Kohanda juurdepääsu",
+          "body": "Raamatupidaja ja ainult lugemise rolli puhul lülita üksikuid valdkondi sisse või välja, näiteks panka või aruandeid."
+        },
+        {
+          "title": "Kontrolli ajalugu",
+          "body": "Tegevuste logi näitab, kes mida muutis. Väljastatud arvet saab parandada ainult põhjuse märkimisega."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Kas keegi meeskonnast saab mind eemaldada?",
+          "a": "Ei. Omanikku ei saa ettevõttest eemaldada ja omaniku rolli ei saa muuta."
+        },
+        {
+          "q": "Miks seadistab varukoopiaid ainult omanik?",
+          "a": "Varukoopias on kõik ettevõtte andmed, seega otsustab nende sihtkoha ainult see, kes ettevõtte eest vastutab."
+        },
+        {
+          "q": "Mis siis, kui mu raamatupidaja lahkub?",
+          "a": "Eemalda ta jaotises Seaded → Meeskond ja tema juurdepääs lõpeb kohe. Andmed jäävad ettevõttele."
+        },
+        {
+          "q": "Kas näen ettevõtet nii, nagu mu raamatupidaja seda näeb?",
+          "a": "Demos jah: ava see raamatupidaja või ainult lugemise vaates."
+        }
+      ]
+    },
+    "assistants": {
+      "title": "Assistentidele ja kontorijuhtidele",
+      "cards": {
+        "invoicer": {
+          "title": "Arvete koostaja",
+          "body": "Väljastad arveid ja haldad kontakte. Näed pangamakseid, kuid mitte kulusid ega aruandeid."
+        },
+        "expenses": {
+          "title": "Kulude assistent",
+          "body": "Sisestad kulusid ja tšekke. Näed arveid ja kontakte, kuid ei muuda neid."
+        },
+        "admin": {
+          "title": "Administraator",
+          "body": "Juhid ettevõtet omaniku eest: arved, kulud, pank, meeskond ja seaded. Ainult andmete varukoopiad jäävad omanikule."
+        },
+        "contacts": {
+          "title": "Kontaktid registrist",
+          "body": "Lisa uus klient IČO järgi ja andmed laaditakse äriregistrist. Ümber trükkida pole vaja."
+        },
+        "tailored": {
+          "title": "Sinu rollile sobiv rakendus",
+          "body": "Ülevaade, menüü, otsing ja mobiilne navigeerimine näitavad ainult toiminguid, mida tohid teha."
+        },
+        "limits": {
+          "title": "Selged piirid",
+          "body": "Seadete juures, mida kasutada ei saa, on märge, et neid haldavad administraatorid. Midagi katki teha ei saa."
+        }
+      },
+      "seoTitle": "Billanta assistentidele ja kontorijuhtidele",
+      "eyebrow": "Assistentidele",
+      "lead": "Haldad kellegi teise arveid ja pabereid? Billanta annab sulle sobiva juurdepääsu: kogu ettevõttele või ainult arvetele või kuludele.",
+      "cardsTitle": "Juurdepääs, mida võid saada",
+      "stepsTitle": "Alustamine",
+      "steps": [
+        {
+          "title": "Võta kutse vastu",
+          "body": "Omanik kutsub sind e-posti teel. Logi sisse oma kontoga või loo see kohapeal."
+        },
+        {
+          "title": "Vaata ülevaade läbi",
+          "body": "Avaleht näitab ainult seda, millele sul on juurdepääs: mustandeid, maksetähtaegu või kulusid."
+        },
+        {
+          "title": "Väljasta või sisesta",
+          "body": "Arvete koostaja väljastab arve, kulude assistent laadib üles tšeki. Kõik läheb muudatuste ajalukku."
+        },
+        {
+          "title": "Vajad rohkem?",
+          "body": "Palu omanikul või administraatoril oma juurdepääsu laiendada. Muudatus kehtib kohe."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Mis vahe on administraatoril ja omanikul?",
+          "a": "Administraator tohib teha peaaegu kõike, mida omanik, kuid ei seadista andmete varukoopiaid ega saa omanikku eemaldada ega omaniku rolli muuta."
+        },
+        {
+          "q": "Kas saan töötada mitme ettevõtte heaks?",
+          "a": "Jah. Üks sisselogimine võib kuuluda mitmele ettevõttele, igas erineva rolliga."
+        },
+        {
+          "q": "Kas arvete koostajana näen kulusid või kasumit?",
+          "a": "Ei. Profiilil Arvete koostaja pole juurdepääsu kuludele ega aruannetele."
+        },
+        {
+          "q": "Mis siis, kui lahkun ettevõttest?",
+          "a": "Saad ettevõttest igal ajal ise lahkuda. Sinu väljastatud arved jäävad ettevõttele."
+        }
+      ]
+    }
+  },
+  "legal": {
+    "terms": {
+      "sections": [
+        {
+          "body": [
+            "Billantat haldab {operator} („haldaja“).",
+            "Billanta on veebirakendus (SaaS) arvete ja nendega seotud dokumentide väljastamiseks, klientide, maksete ja kulude arvestuseks ning andmete eksportimiseks. Need tingimused reguleerivad suhet haldaja ja iga konto loonud isiku („kasutaja“) vahel."
+          ],
+          "title": "Haldaja ja kohaldamisala"
+        },
+        {
+          "body": [
+            "Teenus on mõeldud ainult ettevõtjatele ja juriidilistele isikutele, kes kasutavad seda oma majandus- või kutsetegevuses (Tšehhi tsiviilseadustiku, seadus nr 89/2012 Coll., § 420 jj). See ei ole mõeldud tarbijatele.",
+            "Konto luues kinnitab kasutaja, et on vähemalt 18-aastane ja tegutseb ettevõtjana. Teenus ei ole mõeldud alla 18-aastastele ja haldaja ei kogu teadlikult nende isikuandmeid, välja arvatud koolide klassirežiimis punkti 17 alusel. Seetõttu ei kohaldu tarbijakaitse reeglid, sealhulgas sidevahendi abil sõlmitud lepingust taganemise õigus. Kui haldaja leiab, et kasutaja on tarbija, võib ta konto sulgeda."
+          ],
+          "title": "Ainult ettevõtetele (B2B)"
+        },
+        {
+          "body": [
+            "Kasutaja vastutab oma kontoandmete õigsuse ja juurdepääsu turvalisuse eest: paroolid, API-võtmed, Telegrami või WhatsAppi ühendused ja pangaühenduse tokenid. Kasutaja vastutab kõige eest, mida tema konto või võtmete kaudu tehakse.",
+            "Konto kahtlustatavast väärkasutusest tuleb haldajale viivitamata teatada."
+          ],
+          "title": "Konto ja turvalisus"
+        },
+        {
+          "body": [
+            "Lepingu kehtivuse ajaks annab haldaja kasutajale edasiandmatu lihtlitsentsi teenuse kasutamiseks kasutaja äritegevuses. Ilma haldaja nõusolekuta ei tohi teenust edasi müüa, välja rentida ega teha kättesaadavaks kellelegi väljaspool kasutaja meeskonda, samuti ei tohi seda kopeerida, dekompileerida ega pöördprojekteerida.",
+            "Eelkõige on keelatud: väljastada fiktiivseid, valesid või pettusel põhinevaid dokumente; saata teenuse kaudu soovimatuid kommertsteateid; üles laadida sisu, mis rikub kolmandate isikute õigusi või seadust; mööda minna paketi piirangutest või tehnilistest piirangutest; koguda sisu automaatselt väljaspool API-t; teha teenusele koormusteste või otsida turvaauke ilma haldaja kirjaliku nõusolekuta; kasutada teenust rahapesuks, sanktsioonidest kõrvalehoidmiseks või muuks ebaseaduslikuks tegevuseks.",
+            "Selle punkti rikkumisel võib haldaja ilma eelneva teavituseta piirata või blokeerida e-kirjade saatmise, API-võtmed või kogu konto."
+          ],
+          "title": "Litsents ja keelatud kasutus"
+        },
+        {
+          "body": [
+            "Teenust pakutakse sellisena, nagu see on ja nagu see on kättesaadav. Haldaja ei taga katkestusteta ega veatut kättesaadavust, ei lepi kokku teenustaset (SLA) ega garanteeri, et teenus sobib kasutaja konkreetseks otstarbeks.",
+            "Teenus võib katkeda hoolduse, uuenduste, tarnijate rikete (majutus, pangad, äriregistrid, AI-teenuse pakkujad, e-post) või muude põhjuste tõttu. Katkestus, viivitus või funktsiooni kadumine ei anna õigust allahindlusele ega kahjuhüvitisele, kui haldaja selgesõnaliselt teisiti ei teata.",
+            "Kättesaamatus, mille põhjustab vääramatu jõud, interneti-, elektri- või tarnijate rike, kolmandate isikute rünnak või kavandatud hooldus, ei ole lepingu rikkumine. Haldaja teeb hooldust võimaluse korral väljaspool tööaega ja teatab pikematest kavandatud katkestustest ette rakenduses või e-posti teel.",
+            "Miski selles punktis ei välista õigusi ega vastutust, mida seaduse järgi välistada ei saa, vt punkt 10.",
+            "Kasutaja peaks oma dokumente regulaarselt alla laadima või varundama (PDF, ISDOC, ekspordid, varukoopiad oma salvestusruumi). Billanta ei asenda raamatupidamisdokumentide seadusjärgset arhiveerimist, mis on kasutaja kohustus."
+          ],
+          "title": "Teenus „nagu on“ ja kättesaadavus"
+        },
+        {
+          "title": "Ei ole maksu-, raamatupidamis- ega õigusnõustamine",
+          "body": [
+            "Billanta on tööriist dokumentide koostamiseks. Vihjed, vaikimisi käibemaksumäärad, pöördmaksustamise sõnastus, eeltäidetud maksuvormid ja muu rakenduse sisu on ainult teavitava iseloomuga ega ole maksu-, raamatupidamis- ega õigusnõustamine.",
+            "Sama kehtib veebilehe ja rakenduse kalkulaatorite, juhendite ning maksu- ja kindlustushinnangute ning nende loodud failide kohta. Tulemused on ligikaudsed hinnangud ilma garantiita, ei arvesta kõiki kasutaja asjaolusid ja neid tuleb enne kasutamist kontrollida. Seadusega lubatud ulatuses ei vastuta haldaja kahju eest, mis tuleneb nende põhjal tehtud otsustest.",
+            "Billanta pakub seadeid mitme riigi jaoks (käibemaksu- või müügimaksumäärad, arve kohustuslikud andmed, sõnastus nagu pöördmaksustamise märkused, vormingud ja maksutähtajad). Haldaja koostas need reeglid, määrad ja sõnastused avalike allikate põhjal. Ükski maksunõustaja ega raamatupidaja ei ole neid ühegi riigi puhul üle vaadanud, sealhulgas Tšehhi ja Slovakkia puhul. Kasutaja peab need enne nendele tuginemist ise või spetsialisti abiga oma riigi reeglitega üle kontrollima. Maksureeglid muutuvad ja haldaja ei saa tagada, et ühegi riigi seaded on alati ajakohased."
+          ]
+        },
+        {
+          "title": "Vastutus dokumentide sisu eest",
+          "body": [
+            "Ainult kasutaja vastutab iga väljastatud, saadetud või eksporditud dokumendi õigsuse ja täielikkuse eest. See hõlmab summasid, käibemaksumäärasid ja -käsitlust, kliendi andmeid, väljastamise, tarne- ja maksetähtaja kuupäevi, numbriseeriaid ning kõiki käibemaksu- ja raamatupidamisseadusega nõutud andmeid.",
+            "Sama kehtib raamatupidamistarkvara ekspordi (ISDOC, UBL, Pohoda, Money S3, CSV), maksudeklaratsioonide ja käibemaksu kontrollaruannete andmete ning teenusest saadetud e-kirjade ja meeldetuletuste kohta. Kasutaja peab need enne kasutamist üle kontrollima.",
+            "Billanta ei esita kasutaja nimel ühelegi asutusele ühtegi maksudeklaratsiooni, aruannet ega teatist. See hõlmab näiteks käibedeklaratsioone, kontrollaruandeid ja ühendusesisese käibe aruandeid, Making Tax Digitali (MTD) esitamist Ühendkuningriigis, BAS-i Austraalias, GST-deklaratsioone Kanadas, Uus-Meremaal või Singapuris, USA müügimaksu deklaratsioone ja e-arvete reeglitega nõutud aruandeid (nt InvoiceNow Singapuris). Kui teenus valmistab faili ette deklaratsiooni või riikliku e-arvete süsteemi jaoks (näiteks XML-faili Tšehhi või Slovakkia maksuportaali, Poola KSeF-i, Itaalia FatturaPA või Rumeenia e-Factura jaoks), kontrollib ja esitab kasutaja selle ise. Maksutähtaegade meeldetuletused ja maksukalender rakenduses on ainult teavitava iseloomuga. Puuduv või hilinenud meeldetuletus ei muuda kasutaja tähtaega.",
+            "Ainus erand on dokument, mille kasutaja ise teenuse funktsiooni kaudu saadab, näiteks Peppoli võrgu kaudu saadetud e-arve, sealhulgas avalikule asutusele kui kliendile. Haldaja toimetab selle kasutaja korraldusel oma Peppoli teenusepakkuja kaudu kasutaja valitud saajale. Kui riigi reeglid nõuavad sellise saatmise osana arve andmete esitamist maksuametile, vastutab sisu ja nende reeglite täitmise eest jätkuvalt kasutaja."
+          ]
+        },
+        {
+          "title": "AI loodud mustandid",
+          "body": [
+            "Häälsõnumist, tekstist või skannitud dokumendist loodud arved on alati ainult mustandid. AI võib eksida, näiteks summa, kliendi või käibemaksumäära osas. Nupule „Väljasta“ klõpsates võtab kasutaja täieliku vastutuse dokumendi sisu eest, olenemata sellest, kuidas mustand loodi."
+          ]
+        },
+        {
+          "title": "Andmed registritest, pankadest ja muudest teenustest",
+          "body": [
+            "Ettevõtete andmed laaditakse avalikest registritest nii, nagu need seal on kirjas: Tšehhis ja Slovakkias ARES-ist ja RPO-st, mujal välismaistest äriregistritest (näiteks Ühendkuningriigi Companies House või Šveitsi UID-register), GLEIF-i andmebaasist ja ELi VIES-süsteemist. Valuutakursid pärinevad ametlikest allikatest, näiteks Tšehhi Rahvuspangalt, Euroopa Keskpangalt ning teistelt keskpankadelt ja maksuametitelt (näiteks Šveitsi föderaalne maksuamet ESTV). Kontotehingud laaditakse pangast kasutaja lubatud liidese kaudu (nt Fio API). Haldaja ei garanteeri nende allikate õigsust, täielikkust ega kättesaadavust ega seda, et makse seotakse õige arvega.",
+            "Billanta ei tee kunagi makseid kasutaja kontolt. Pangaühendused on ainult lugemiseks.",
+            "Kui kasutaja ühendab teenuse kolmandate osapoolte platvormidega (Telegram, WhatsApp, pank, Google Drive, makselahendus, oma veebikonksud), kehtivad ka nende tingimused. Haldaja ei vastuta nende teenuste muutmise, piiramise või lõpetamise eest ega selle eest, kui ühendus nende tõttu enam ei tööta."
+          ]
+        },
+        {
+          "title": "Vastutuse piiramine",
+          "body": [
+            "Seadusega lubatud ulatuses ei vastuta haldaja kaudse ega järgneva kahju eest. See hõlmab saamata jäänud tulu, andmete või äri kaotust, trahve, leppetrahve, viivist ja täiendavaid maksunõudeid ning kahju, mille põhjustab teenuse katkestus või kättesaamatus, tarnijate vead või dokumentide sisu punktide 7–9 alusel.",
+            "Haldaja kogu vastutus kõigi teenusega seoses tekkinud kahjude eest on piiratud summaga, mille kasutaja haldajale teenuse eest tegelikult maksis kahju põhjustanud sündmusele eelnenud 3 kuu jooksul. Tasuta kasutamise korral on see piiratud 500 CZK-ga.",
+            "Piirang ei kehti tahtlikult või raske hooletusega tekitatud kahjule ega isiku loomulike õiguste kahjustamisele (Tšehhi tsiviilseadustiku § 2898).",
+            "Miski nendes tingimustes, sealhulgas punktides 2 ja 5 ning selles punktis, ei välista, piira ega muuda õigust, garantiid ega vastutust, mida kasutajale kohalduva seaduse järgi välistada, piirata ega muuta ei saa. Selle punkti piirangud kehtivad ainult niivõrd, kuivõrd see seadus lubab.",
+            "Austraalia: teenusega võivad kaasneda Austraalia tarbijaõiguse (Australian Consumer Law) garantiid, mida ei saa välistada ka ettevõtete puhul. Need tingimused neid ei välista. Kui seadus lubab, piirdub haldaja vastutus sellise garantii täitmata jätmise eest haldaja valikul teenuse uuesti osutamise või selle uuesti osutamise kulu tasumisega.",
+            "Uus-Meremaa: kasutaja omandab teenuse majandustegevuses ettevõtte tarbeks. Pooled lepivad kokku, et Consumer Guarantees Act 1993 ei kohaldu (selle seaduse § 43) ja et see leping on õiglane ja mõistlik.",
+            "Ühendkuningriik: nende tingimuste välistused ja piirangud kehtivad ainult niivõrd, kuivõrd need on mõistlikud Unfair Contract Terms Act 1977 järgi. Miski nendes tingimustes ei piira vastutust hooletusest põhjustatud surma või kehavigastuse ega pettuse eest.",
+            "Kasutaja hüvitab haldajale kahju ja mõistlikud kulud (sh õigusabikulud), mis tulenevad kolmandate isikute nõuetest seoses dokumentide, sõnumite või andmetega, mille kasutaja teenusesse üles laadis või teenusest saatis, või punkti 4 rikkumisega, välja arvatud juhul, kui kahju põhjustas haldaja.",
+            "Haldaja vastu esitatud kahjunõuete aegumistähtaeg on üks aasta (Tšehhi tsiviilseadustiku § 630).",
+            "Kasutaja kinnitab, et on selle punkti läbi lugenud, sellest aru saanud ja nõustub sellega selgesõnaliselt. Ta peab piirmäära suurust teenuse hinda arvestades mõistlikuks."
+          ]
+        },
+        {
+          "title": "API, veebikonksud ja integratsioonid",
+          "body": [
+            "API on mõeldud kasutaja enda süsteemide ühendamiseks. Haldaja võib seada päringupiirangud paketi kaupa ning ajutiselt piirata või tühistada API-võtme, mille kasutamine ohustab teenuse stabiilsust või rikub neid tingimusi.",
+            "Haldaja võib API-t laiendada ja muuta. API versiooni kasutusest kõrvaldamisest või tagasiühildumatust muudatusest teatatakse vähemalt 30 päeva ette, välja arvatud turvalisuse tõttu vajalikud muudatused.",
+            "Kasutaja vastutab API-võtmete turvalisuse, veebikonksude sihtaadresside ning API või veebikonksude kaudu teenusest väljuvate andmete töötlemise eest."
+          ]
+        },
+        {
+          "title": "Tellimus ja maksed",
+          "body": [
+            "Tasulised paketid makstakse valitud perioodi eest ette, kaardiga makseteenuse pakkuja (Paddle või Stripe) kaudu või, kui seda pakutakse, pangaülekandega. Tellimus uueneb automaatselt, kui seda ei tühistata. Kasutaja saab tellimuse seadetes igal ajal tühistada ja see lõpeb makstud perioodi lõpus. Perioodi kasutamata osa ei hüvitata, välja arvatud tagastuspoliitikas (punkt 20) sätestatud juhtudel.",
+            "Haldaja võib hinda muuta, eelkõige inflatsiooni, kulude või teenuse ulatuse muutumise tõttu. Muudatusest teatatakse vähemalt 30 päeva ette ja see kehtib järgmisest arveldusperioodist; juba makstud perioodi hind ei muutu. Kasutaja, kes ei nõustu, võib tellimuse jooksva perioodi lõpus tühistada.",
+            "Kui makse on üle 7 päeva hilinenud, võib haldaja lülitada konto ainult lugemise ja ekspordi režiimi. Kui see on üle 60 päeva hilinenud, võib haldaja lepingu lõpetada. Andmed jäävad ekspordiks kättesaadavaks punkti 13 alusel.",
+            "Haldaja võib muuta tasuta paketi ulatust ja piiranguid. Tasuta kasutamine ei anna õigust ühegi kindla funktsiooni säilimisele."
+          ]
+        },
+        {
+          "title": "Kasutaja andmed ja lepingu lõpetamine",
+          "body": [
+            "Andmed, mille kasutaja teenusesse sisestab, kuuluvad kasutajale, kes saab need igal ajal eksportida. Haldaja töötleb kasutaja klientide isikuandmeid volitatud töötlejana andmetöötluslepingu (DPA) alusel, mis on nende tingimuste osa.",
+            "Kasutaja võib konto igal ajal sulgeda. Haldaja võib konto peatada või sulgeda nende tingimuste rikkumise, teenuse kuritarvitamise või punkti 12 kohase makseviivituse korral ning teatab sellest e-posti teel ette, välja arvatud kiireloomulistel juhtudel. Pärast sulgemist on andmed ekspordiks kättesaadavad 30 päeva, seejärel need kustutatakse (varukoopiatest hiljemalt 90 päeva jooksul), kui seadus ei nõua teisiti.",
+            "Enne konto sulgemist peab kasutaja eksportima dokumendid, mida ta on kohustatud arhiveerima (maksudokumendid tavaliselt 10 aastat). Pärast ekspordiperioodi möödumist ei saa haldaja neid taastada. Kasutaja enda kustutatud andmete taastamine ei ole tagatud.",
+            "Teenusepakkuja vahetamine (ELi andmemäärus). Kasutaja võib igal ajal minna üle teisele teenusepakkujale või viia oma andmed enda süsteemidesse (määrus (EL) 2023/2854). Piisab e-kirjast haldajale. Etteteatamisaeg on kuni 2 kuud ja üleminekut saab kasutaja soovil alustada varem.",
+            "Pärast etteteatamisaega järgneb 30-päevane üleminekuperiood. Selle ajal teenus töötab edasi, kasutaja saab eksportida kõik oma andmed ja haldaja abistab kolimisel mõistlikus ulatuses. Seejärel konto suletakse ja andmed jäävad ekspordiks kättesaadavaks veel 30 päeva, nagu eespool kirjeldatud. Haldaja ei võta teenusepakkuja vahetamise ega andmete eksportimise eest tasu.",
+            "Kasutaja saab eksportida: dokumendid PDF-, ISDOC- ja UBL-vormingus (ning XRechnung või ZUGFeRD, kui teenus neid pakub), arved ja kulud CSV-na, failid raamatupidamistarkvarale Pohoda ja Money S3 (neid sisaldavates pakettides) ning kõigi ettevõtte andmete täieliku varukoopia SQLite-andmebaasi või JSON-failina, mis on saadaval igas paketis allalaadimisena või kasutaja enda salvestusruumi. See hõlmab kõiki andmeid, mille kasutaja ja tema meeskond teenusesse sisestasid või seal lõid, kuid mitte haldaja siseandmeid, näiteks turvalogisid.",
+            "Haldaja võib sulgeda tasuta konto, kuhu keegi pole üle 12 kuu sisse loginud, pärast vähemalt 30 päeva ette saadetud hoiatust e-posti teel."
+          ]
+        },
+        {
+          "title": "Kasutaja sisu ja ebaseaduslikust sisust teatamine",
+          "body": [
+            "Kasutajate ning ELi liikmesriikide asutuste ja Euroopa Komisjoni ainus kontaktpunkt määruse (EL) 2022/2065 (digiteenuste määrus, DSA) alusel on punktis 1 toodud haldaja e-posti aadress. Võid kirjutada tšehhi, slovaki või inglise keeles.",
+            "Kasutajad vastutavad sisu eest, mida nad teenuse kaudu avaldavad (avalik ettevõtte profiil, kliendiportaal arvetega, manused, logo). Igaüks saab teatada sisust, mida peab ebaseaduslikuks, e-posti teel või avaliku arve puhul lingiga „Teata kahtlasest dokumendist“. Teates tuleks märkida põhjus, sisu täpne aadress (URL), teataja nimi ja e-post ning kinnitus, et teade on tehtud heas usus.",
+            "Vaatame teated läbi põhjendamatu viivituseta, kinnitame teatajale kättesaamist ja anname teada tulemusest. Kui eemaldame sisu või piirame sellele juurdepääsu, selgitame kasutajale põhjust ja seda, kuidas otsust vaidlustada (vastates meie e-kirjale). Korduv või ilmselgelt ebaseaduslik sisu võib viia konto peatamiseni punkti 4 alusel."
+          ]
+        },
+        {
+          "title": "Tingimuste muudatused",
+          "body": [
+            "Haldaja võib neid tingimusi muuta. Igast olulisest muudatusest teatab ta e-posti teel vähemalt 30 päeva ette. Kasutaja võib lepingu enne muudatuse jõustumist lõpetada. Teenuse edasine kasutamine pärast seda kuupäeva tähendab, et kasutaja nõustub muudatusega.",
+            "Nende tingimuste kohased teated saadetakse konto e-posti aadressile ja neid loetakse kätte toimetatuks saatmise päeval. Kasutaja vastutab selle eest, et konto e-posti aadress oleks ajakohane."
+          ]
+        },
+        {
+          "title": "Kohaldatav õigus ja vaidlused",
+          "body": [
+            "Lepingule kohaldatakse Tšehhi Vabariigi õigust, välja arvatud kollisiooninormid ja ÜRO rahvusvahelise kaubamüügilepingu konventsioon. Vaidlused lahendavad Tšehhi kohtud, kelle pädevusse kuulub haldaja asukoht.",
+            "Haldaja võib lepingu loovutada õigusjärglasele, kes võtab üle teenuse käitamise; kasutaja nõustub sellega ette ja teda teavitatakse.",
+            "Tingimused on välja antud mitmes keeles. Tšehhis või Slovakkias asuvate kasutajate puhul on vastuolu korral ülimuslik tšehhikeelne versioon. Kõigi teiste kasutajate puhul on siduv ingliskeelne versioon ja teised keeleversioonid on ainult informatiivsed tõlked.",
+            "Kui mõni säte on kehtetu, jäävad ülejäänud jõusse."
+          ]
+        },
+        {
+          "title": "Klassirežiim (koolid)",
+          "body": [
+            "Erandina punktist 2 pakub haldaja koolidele eraldi õppeotstarbelist klassirežiimi. Klassi loob õpetaja, kelle haldaja on kontrollinud, ja sellega võivad liituda alla 18-aastased õpilased. Õpilased ei ole nende tingimuste mõttes kasutajad ega loo endale e-posti ja parooliga kontot.",
+            "Õpilased liituvad klassiga ainult klassi koodi ja hüüdnimega, ilma e-postita. Nad töötavad väljamõeldud andmetega harjutusettevõtetes, AI-funktsioonid on klassides välja lülitatud ja dokumentidel on harjutusdokumendi vesimärk. Need ei ole maksudokumendid ja klassirežiimi ei tohi kasutada päris äritegevuseks.",
+            "Õpilaste isikuandmete vastutav töötleja on õpetaja kaudu tegutsev kool ja haldaja on ainult volitatud töötleja eraldi kooli andmetöötluslepingu alusel. Õpetaja kinnitab, et tohib kooli nimel tegutseda, ja ütleb õpilastele, et nad ei sisestaks päris isikuandmeid.",
+            "Klassi harjutusettevõtted on pärast klassi lõppu 30 päeva ainult lugemiseks ja seejärel kustutatakse. Õpilane, kelle õpetaja klassist eemaldab, kustutatakse kohe. Klassirežiim on tasuta."
+          ]
+        },
+        {
+          "title": "Rida „Made with Billanta“",
+          "body": [
+            "Teenuses väljastatud dokumentide jaluses on lühike rida „Made with Billanta“ (tšehhi keeles „Vystaveno v aplikaci Billanta“, slovaki keeles „Vystavené v aplikácii Billanta“), mis viitab Billanta veebilehele. See ilmub PDF-is, dokumentide ja meeldetuletustega e-kirjades ning dokumendi veebilehel.",
+            "Link sisaldab väljastaja soovituskoodi, nii et selle kaudu registreeruv ettevõte loetakse soovitusprogrammi punkti 19 alusel. See ei sisalda andmeid kliendi ega dokumendi kohta.",
+            "Tasuta paketis on rida alati näha. Tasulises paketis ja prooviperioodil saab kasutaja selle välja lülitada jaotises Seaded arvete all. Kui tasuline pakett lõpeb, kuvatakse rida uuesti. Ilma kontota avalike tööriistadega (näiteks meeldetuletuste generaator) tehtud dokumentidel on see alati."
+          ]
+        },
+        {
+          "title": "Soovitus- ja partnerprogramm",
+          "body": [
+            "Kasutajad saavad oma kutselingiga kutsuda teisi ettevõtteid. Uus ettevõte, kes selle kaudu registreerub, saab tervituskrediite. Kutsuja saab nii palju krediite, kui uus ettevõte maksab käibemaksuta oma esimese paketimakse eest, kuni rakenduses näidatud summani. Kehtivad preemiad on alati näha rakenduse soovituste lehel. 1 krediit võrdub 1 CZK-ga.",
+            "Preemia kantakse krediidiks pärast uue ettevõtte teist kuumakset või aastase või ettemakstud paketi puhul 30 päeva pärast esimest makset. Kui uus ettevõte enne seda makse tagasi nõuab või tühistab, preemiat ei teki.",
+            "Raamatupidajate ja raamatupidamisbüroode partnerprogramm toimib samamoodi. See on ainult raamatupidajatele, kelle kirje raamatupidajate kataloogis on haldaja heaks kiitnud.",
+            "Iseenda soovitamine ei ole lubatud. Preemiat ei teki ettevõtte eest, mis kuulub kutsujale, ega ettevõtte eest, millel on kutsujaga ühine kasutaja. Iga ettevõte loetakse kõige rohkem üks kord. Programmi kuritarvitamise korral võib haldaja preemia tagasi võtta ja kasutaja osalemise lõpetada.",
+            "Krediite saab kasutada ainult Billanta pakettide eest maksmiseks. Neil ei ole rahalist väärtust ja neid ei saa välja maksta ega teisele ettevõttele üle kanda. Krediidid ei aegu seni, kuni ettevõtte konto on olemas, ja kaovad konto sulgemisel.",
+            "Haldaja võib programmi muuta või lõpetada. Muudatusest teatab ta vähemalt 30 päeva ette rakenduses või e-posti teel. Seni antud krediite saab selle punkti alusel endiselt kasutada."
+          ]
+        },
+        {
+          "title": "Paddle edasimüüjana ja tagasimaksed",
+          "body": [
+            "Meie tellimusprotsessi viib läbi meie veebipõhine edasimüüja Paddle.com. Paddle'i makselehel makstud tellimuste puhul on Paddle.com müüja (Merchant of Record): ta müüb tellimuse kasutajale, võtab vastu makse, väljastab arve ning tegeleb makseküsimuste ja tagasimaksetega. Sellele maksele kehtivad Paddle'i ostjatingimused. Teenuse enda kasutamist reguleerivad endiselt need tingimused.",
+            "Maksed, mis ei läbi Paddle'i makselehte (näiteks kaardimakse Stripe'i kaudu või pangaülekanne), tehakse otse haldajale.",
+            "Tagasimaksed toimuvad veebilehel avaldatud tagastuspoliitika järgi, mis on nende tingimuste osa."
+          ]
+        }
+      ],
+      "title": "Kasutustingimused",
+      "intro": "Billanta arveldusteenuse kasutustingimused. Teenus on mõeldud ainult ettevõtetele (B2B). Haldaja vastutus on piiratud, vt punkt 10."
+    },
+    "updated": "Kehtib alates: 7. detsember 2026",
+    "operator": "Billanta, Příkop 843/4, 602 00 Brno, Tšehhi Vabariik, e-post hello@billanta.com",
+    "toc": "Sisukord",
+    "related": "Seotud dokumendid",
+    "privacy": {
+      "title": "Privaatsuspoliitika",
+      "intro": "Kuidas Billanta töötleb kontokasutajate, veebilehe külastajate ja arvetel nimetatud klientide isikuandmeid (GDPR).",
+      "sections": [
+        {
+          "title": "Vastutav ja volitatud töötleja",
+          "body": [
+            "Kontokasutajate ja veebilehe külastajate isikuandmete vastutav töötleja on {operator}.",
+            "Klientide andmete puhul, mille kasutajad teenusesse sisestavad (kontaktid, arved), on vastutav töötleja kasutaja ja Billanta on ainult volitatud töötleja andmetöötluslepingu (DPA) alusel.",
+            "Klassirežiimis õpilaste puhul on vastutav töötleja kool, vt punkt 16."
+          ]
+        },
+        {
+          "title": "Mida me töötleme",
+          "body": [
+            "Konto andmed: nimi, e-post, parooli räsi või Google'i sisselogimise identiteet, roll meeskonnas, seaded.",
+            "Ettevõtte ja arveldusandmed: ärinimi, ettevõtte kood, KMKR number, aadress, pangakonto, logo, väljastatud dokumendid, maksed, kulud.",
+            "Klientide andmed dokumentides: nimed, ettevõtete koodid, KMKR numbrid, aadressid, kontaktisikute e-posti aadressid ja telefoninumbrid.",
+            "Tehnilised andmed: IP-aadress, brauseri tüüp, sisselogimiste kirjed ja turvalogid. Analüütika ainult nõusolekul, vt punkt 7.",
+            "AI-funktsioonide kasutamisel: häälsõnumid, tekstid ja dokumentide fotod, mille kasutaja töötlemiseks saadab."
+          ]
+        },
+        {
+          "title": "Eesmärgid ja õiguslikud alused",
+          "body": [
+            "Teenuse osutamine lepingu alusel (GDPR art 6 lg 1 punkt b).",
+            "Juriidilised kohustused, eelkõige raamatupidamis- ja maksukohustused. Tellimuse maksete kirjeid säilitatakse 10 aastat (art 6 lg 1 punkt c).",
+            "Õigustatud huvi: teenuse turvalisus, kuritarvituste ennetamine ja nõuete maksmapanek (art 6 lg 1 punkt f).",
+            "Nõusolek: analüütikaküpsised piirkondades, kus see on nõutav (art 6 lg 1 punkt a); nõusoleku saab igal ajal tagasi võtta. Mujal meie õigustatud huvi veebilehe parandamiseks (art 6 lg 1 punkt f), millele saad igal ajal vastuväite esitada, lülitades analüütika küpsiste seadetes välja.",
+            "Konto andmeid on vaja lepingu sõlmimiseks ja täitmiseks. Ilma nendeta ei saa kontot luua. Sinu suhtes ei tehta automatiseeritud otsuseid ega profiilianalüüsi, millel oleks õiguslik mõju. Haldaja ei ole määranud andmekaitseametnikku, sest GDPR seda ei nõua."
+          ]
+        },
+        {
+          "title": "Volitatud töötlejad ja vastuvõtjad",
+          "body": [
+            "Majutus ja andmebaas: OVHcloud (OVH Hosting Inc.), virtuaalserver Kanada andmekeskuses. Kanada kohta on Euroopa Komisjoni kaitse piisavuse otsus, vt punkt 5.",
+            "Resend: e-kirjade saatmine (arved, meeldetuletused, konto kinnitamine).",
+            "Stripe ja GoPay: tellimuse maksed. Kaardiandmeid töötlevad ainult need makselahendused; Billanta neid kunagi ei näe.",
+            "Anthropic: AI arvemustandid tekstist ja piltidest. OpenAI: häälsõnumite tekstiks transkribeerimine. Mõlemad ainult siis, kui kasutaja kasutab AI-funktsiooni.",
+            "Google: Google'iga sisselogimine ja varukoopiad kasutaja enda Google Drive'i, ainult kui kasutaja need sisse lülitab.",
+            "Telegram ja Meta (WhatsApp): ainult kui kasutaja ühendab oma konto vestlusrakendusega.",
+            "Microsoft (Clarity): analüütika avalikel lehtedel (ainult nõusolekul, kus see on nõutav).",
+            "Umami (meie enda serveris): avalike lehtede anonüümne külastusstatistika, ilma küpsisteta.",
+            "Google (Google Ireland Ltd. ja Google LLC, Google Analytics): avalike lehtede külastusstatistika (ainult nõusolekul, kus see on nõutav).",
+            "Peale selle liiguvad andmed ainult sinna, kuhu kasutaja need saadab: tema panka või PayPali tema lubatud ühenduse kaudu (Fio, PSD2 Enable Bankingu kaudu, PayPal), tema enda veebikonksudesse ja varunduse salvestusruumi ning e-kirjadena tema klientidele. Päringud avalikesse registritesse (ARES, RPO, VIES ja välismaised registrid nagu Companies House või Šveitsi UID-register) sisaldavad ainult otsitava ettevõtte koodi, KMKR numbrit või ärinime.",
+            "Selle punkti volitatud töötlejate loetelu on ajakohane ülal toodud jõustumiskuupäeva seisuga. Muudatustest teatame andmetöötluslepingus kirjeldatud viisil."
+          ]
+        },
+        {
+          "title": "Edastamine väljapoole ELi",
+          "body": [
+            "Rakendust ja andmebaasi käitav server asub Kanadas. See edastamine tugineb Euroopa Komisjoni kaitse piisavuse otsusele Kanada kohta (2002/2/EÜ, GDPR art 45).",
+            "Mõned volitatud töötlejad (Anthropic, OpenAI, Stripe, Microsoft, Google, Resend) võivad töödelda andmeid USA-s. Edastamine tugineb ELi–USA andmekaitse raamistikule, kui vastuvõtja on sertifitseeritud, ja muul juhul Euroopa Komisjoni tüüplepingutingimustele (GDPR art 46)."
+          ]
+        },
+        {
+          "title": "Säilitamine",
+          "body": [
+            "Konto andmeid säilitatakse konto olemasolu ajal ja 30 päeva pärast selle sulgemist. Seejärel need kustutatakse, välja arvatud andmed, mida peame seaduse järgi säilitama (nt tellimuse maksete kirjed 10 aastat). Varukoopiatest eemaldatakse need hiljemalt 90 päeva jooksul. Tasuta konto, kuhu keegi pole üle 12 kuu sisse loginud, võidakse pärast eelnevat teavitust sulgeda.",
+            "Kasutaja dokumendid jäävad kontole, kuni kasutaja need kustutab või konto sulgeb. Kasutaja vastutab nende arhiveerimise eest seadusega nõutud aja jooksul.",
+            "Haldaja ei arhiveeri AI-teenusele saadetud häälsõnumeid ja pilte pärast töötlemist; salvestatakse ainult saadud arvemustand. AI-teenuse pakkujad võivad neid oma tingimuste alusel lühiajaliselt säilitada (nt kuritarvituste jälgimiseks) ega kasuta neid mudelite treenimiseks.",
+            "Turvalogisid säilitatakse kõige rohkem 12 kuud."
+          ]
+        },
+        {
+          "title": "Küpsised ja analüütika",
+          "body": [
+            "Vajalikke küpsiseid (sisselogimine, keel, küpsiste valik) kasutatakse alati. Analüütikaküpsiseid (Microsoft Clarity ja Google Analytics) kasutatakse ainult avalikel lehtedel, mitte kunagi arveldusrakenduses, ja ainult nõusolekul EL-is/EMP-s ja teistes piirkondades, kus seadus seda nõuab. Kui brauser saadab Global Privacy Controli signaali, käsitleme seda analüütikast keeldumisena. Üksikasjad leiad küpsiste poliitikast. Lisaks mõõdame avalike lehtede külastusi Umamiga meie enda serveris. See ei kasuta küpsiseid ega salvesta IP-aadresse, seega töötab see ilma nõusolekuta."
+          ]
+        },
+        {
+          "title": "Sinu õigused",
+          "body": [
+            "Sul on õigus tutvuda oma andmetega, nõuda nende parandamist, kustutamist, töötlemise piiramist ja andmete ülekandmist ning esitada vastuväide õigustatud huvil põhinevale töötlemisele. Nõusoleku saad igal ajal tagasi võtta.",
+            "Saada taotlused aadressile hello@billanta.com. Vastame ühe kuu jooksul. Kaebuse saad esitada Tšehhi isikuandmete kaitse ametile (www.uoou.cz) või oma riigi järelevalveasutusele."
+          ]
+        },
+        {
+          "title": "Turvalisus",
+          "body": [
+            "Andmed on edastamisel krüpteeritud (TLS). Iga ettevõtte andmed on andmebaasis isoleeritud (reataseme turvalisus). Tundlikud võtmed (pangatokenid, AI-võtmed, varunduse seadistused) salvestatakse krüpteeritult. Juurdepääs tootmisandmetele on piiratud inimestega, kes seda vajavad."
+          ]
+        },
+        {
+          "title": "Varukoopiad",
+          "body": [
+            "Varundame kogu teenuse andmebaasi igal ööl. Varukoopia krüpteeritakse serveris tööriistaga age avaliku võtme abil. Privaatvõti, millega varukoopia avada, ei ole serveris; haldaja hoiab seda võrguühenduseta. Krüpteeritud varukoopiaid hoitakse teenuse serveris ja neid ei saadeta kuhugi mujale. Kustutame need hiljemalt 90 päeva pärast (punkt 6).",
+            "Eraldi saab ettevõte sisse lülitada oma andmete varukoopiad: oma Google Drive'i, oma SFTP-serverisse, veebikonksu kaudu või allalaadimisena. Need varukoopiad lähevad ainult sinna, kuhu kasutaja need seadistab, ja kasutaja saab need krüpteerida oma age-võtme või paroolifraasiga. Google Drive'is pääseb Billanta ligi ainult enda loodud failidele. Kasutaja vastutab enda valitud salvestusruumi eest."
+          ]
+        },
+        {
+          "title": "Uudiskiri",
+          "body": [
+            "Saadame uudiskirja ainult inimestele, kes registreeruvad ja kinnitavad registreerumise e-kirjas oleva lingi kaudu (topeltkinnitus). Kinnitamata registreerumised kustutatakse 30 päeva jooksul.",
+            "Salvestame e-posti aadressi, keele, riigi, valitud teemad, registreerumise koha, nõusoleku sõnastuse ning registreerumise ja kinnitamise ajad. Õiguslik alus on nõusolek (GDPR art 6 lg 1 punkt a).",
+            "Saad igal ajal tellimusest loobuda ühe klõpsuga iga numbri jaluses. Pärast seda ei saada me sulle enam midagi ja säilitame ainult kirje nõusoleku ja loobumise kohta, et saaksime näidata, et kirjutasime sulle seaduslikult."
+          ]
+        },
+        {
+          "title": "Kust uued kasutajad tulevad",
+          "body": [
+            "Kui jõuad veebilehele kampaaniaparameetritega (utm) lingi kaudu või teiselt veebilehelt, jätame külastuse allika 90 päevaks meelde küpsisesse billanta_src: utm-parameetrid, ainult viitava saidi domeeni (ilma tee ja päringuta), esimese külastatud lehe ja aja. Kui seejärel lood konto, salvestame selle info koos kontoga, et teaksime, millised kanalid meile kasutajaid toovad.",
+            "Seame selle küpsise ainult siis, kui oled analüütikaküpsised lubanud. Õiguslik alus on nõusolek (GDPR art 6 lg 1 punkt a)."
+          ]
+        },
+        {
+          "title": "Soovitusprogramm",
+          "body": [
+            "Kui saabud kutselingi kaudu, hoiame kutsuja koodi 30 päeva küpsises billanta_ref, et kutse loetaks registreerumisel arvesse.",
+            "Ettevõtte kohta salvestame seejärel, kes selle kutsus, millal see registreerus, millal ja kui palju see paketi eest maksis, preemia oleku ja krediidiliikumised. Eesmärk on preemiate andmine ja programmi kuritarvitamise ennetamine (leping ja õigustatud huvi, GDPR art 6 lg 1 punktid b ja f).",
+            "Kutsuja ei näe kutsutud ettevõtte nime ega andmeid, ainult järjekorranumbrit, kas see maksab ja mitu krediiti ta selle eest sai."
+          ]
+        },
+        {
+          "title": "Avalikud kataloogid",
+          "body": [
+            "Ettevõtete kataloog: ettevõte ilmub sinna ainult siis, kui ta lülitab sisse oma avaliku profiili ja selles kataloogi kirje (vaikimisi välja lülitatud). Kirjes on ärinimi, lühikirjeldus, tegevusala, asula, riik, logo ja linn ainult siis, kui ettevõte näitab profiilil oma aadressi. Kataloog ei näita kunagi ettevõtte koodi, e-posti ega telefoni.",
+            "Raamatupidajate kataloog: raamatupidaja või raamatupidamisbüroo esitab kirje ise ja see avaldatakse alles pärast haldaja heakskiitu. Kirjes on nimi, kirjeldus, piirkonnad, kas töötatakse kaugtööna, teenused, keeled, soovituslik hind, kontakt-e-post või veebileht ja link avalikule profiilile, kui see on sisse lülitatud.",
+            "Avaldame mõlemad kirjed ettevõtte soovil ja ettevõte saab neid igal ajal muuta, välja lülitada või tagasi võtta."
+          ]
+        },
+        {
+          "title": "Äripartneritega ühenduse võtmine",
+          "body": [
+            "Võtame võimalike partneritega (majutusteenuse pakkujad, e-poe platvormid, agentuurid, serverite haldajad ja äri ajavad sisuloojad) ühendust ükshaaval ja käsitsi. Kasutame ainult kontakti, mille isik või ettevõte on avaldanud äri või koostöö jaoks, näiteks oma veebilehel või sotsiaalmeedia profiilil. Me ei osta kontaktinimekirju ega kogu kontakte hulgi.",
+            "Säilitame nime, avaldatud kontakti, selle leidmise koha, kuupäeva ja vestluse käigu. Õiguslik alus on meie õigustatud huvi ärisuhte alustamiseks (GDPR art 6 lg 1 punkt f).",
+            "Kui vastad, et sul pole huvi, või esitad töötlemisele vastuväite, ei võta me sinuga enam ühendust. Säilitame ainult nime märkega „mitte ühendust võtta“, et seda uuesti ei juhtuks. Kontaktid, millest partnerlust ei tekkinud, kustutatakse hiljemalt 6 kuu jooksul."
+          ]
+        },
+        {
+          "title": "Klassirežiim",
+          "body": [
+            "Klassirežiimis on õpilaste isikuandmete vastutav töötleja kool, kes tegutseb klassi loova õpetaja kaudu. Haldaja on ainult volitatud töötleja kooli andmetöötluslepingu alusel, mille avaldame lehel Kooli leping.",
+            "Õpilased liituvad klassiga ainult klassi koodi ja hüüdnimega, ilma e-posti ja paroolita. Salvestame hüüdnime, väljamõeldud andmetega harjutusettevõtte sisu, tagasitulekuks mõeldud isikliku koodi (krüpteeritult ja räsina) ning tehnilised andmed, mida on vaja teenuse käitamiseks ja kuritarvituste ennetamiseks. AI-funktsioonid on välja lülitatud ja õpilaste lehtedel pole analüütikat.",
+            "Klassi harjutusettevõtted kustutatakse 30 päeva pärast klassi lõppu ja õpetaja eemaldatud õpilane kohe. Lihtsustatud klassi privaatsusteade on mõeldud õpilastele ja vanematele. Õpilaste andmeid puudutavaid taotlusi menetleb kool.",
+            "Õpetajate andmeid (nimi, e-post, kool, õppeaine) töötleb haldaja vastutava töötlejana selle poliitika alusel, et kontrollida õpetajaid ja hallata nende kontosid."
+          ]
+        },
+        {
+          "title": "Kasutajad Ühendkuningriigis, Šveitsis ja teistes riikides",
+          "body": [
+            "See poliitika kehtib kõigi riikide kasutajatele ja külastajatele. Kui sinu riigi õigus annab sulle rohkem õigusi, austame neid. Saada kõik taotlused aadressile hello@billanta.com.",
+            "Ühendkuningriik: töötleme sinu andmeid ka UK GDPR-i ja Data Protection Act 2018 alusel. Sul on punktis 8 loetletud õigused ja saad esitada kaebuse Information Commissioner’s Office'ile (ICO, ico.org.uk). Ka Ühendkuningriigi õigus tunnustab Kanadat piisavat kaitset pakkuvana. Edastamine USA-sse tugineb ELi–USA andmekaitse raamistiku Ühendkuningriigi laiendusele, kui vastuvõtja on sertifitseeritud, ja muul juhul tüüplepingutingimustele koos Ühendkuningriigi lisaga (UK Addendum).",
+            "Šveits: kohaldub ka Šveitsi föderaalne andmekaitseseadus (FADP). Kaebuse saad esitada föderaalsele andmekaitse- ja teabevoliniku ametile (FDPIC, edoeb.admin.ch). Andmed liiguvad Kanadasse ja USA-sse (punktid 4 ja 5). Šveits tunnustab Kanadat piisavat kaitset pakkuvana. Edastamine USA-sse tugineb Šveitsi–USA andmekaitse raamistikule, kui vastuvõtja on sertifitseeritud, ja muul juhul Šveitsi õigusele kohandatud tüüplepingutingimustele. Liechtensteinis kohaldub GDPR otse ja järelevalveasutus on Datenschutzstelle Liechtenstein (datenschutzstelle.li).",
+            "Uus-Meremaa: kohaldub ka Privacy Act 2020. Kui toimub privaatsusrikkumine, mis on põhjustanud või tõenäoliselt põhjustab tõsist kahju, teavitame esimesel võimalusel Privacy Commissionerit ja mõjutatud inimesi. Kaebuse saad esitada Privacy Commissionerile (privacy.org.nz).",
+            "Kanada: käsitleme sinu isikuandmeid kooskõlas PIPEDA-ga. Nõuete täitmise eest vastutab punktis 1 nimetatud haldaja, kellega saab ühendust aadressil hello@billanta.com. Teatame rikkumistest, mis loovad tegeliku olulise kahju ohu, Kanada privaatsusvolinikule (Privacy Commissioner of Canada) ja teavitame mõjutatud inimesi. Kaebuse saad esitada Office of the Privacy Commissioner of Canada'le (priv.gc.ca).",
+            "Singapur: meie andmekaitse kontaktisik Personal Data Protection Act 2012 (PDPA) alusel on punktis 1 nimetatud haldaja, kellega saab ühendust aadressil hello@billanta.com. Võid pöörduda ka Personal Data Protection Commissioni poole (pdpc.gov.sg)."
+          ]
+        }
+      ]
+    },
+    "dpa": {
+      "title": "Andmetöötlusleping (DPA)",
+      "intro": "Leping isikuandmete töötlemise kohta GDPR art 28 alusel kasutaja (vastutav töötleja) ja haldaja (volitatud töötleja) vahel, kasutustingimuste osa.",
+      "sections": [
+        {
+          "title": "Pooled ja ese",
+          "body": [
+            "Vastutav töötleja on Billanta kasutaja. Volitatud töötleja on {operator}.",
+            "Volitatud töötleja töötleb isikuandmeid, mille vastutav töötleja teenusesse sisestab, ainult niivõrd, kuivõrd see on vajalik teenuse osutamiseks kasutustingimuste alusel, ja nii kaua, kuni need kehtivad."
+          ]
+        },
+        {
+          "title": "Olemus, eesmärk ja ulatus",
+          "body": [
+            "Eesmärk: dokumentide väljastamine ja saatmine, kontaktide, maksete ja kulude arvestus, andmete eksportimine ja varundamine ning AI dokumendimustandid, kui vastutav töötleja neid kasutab.",
+            "Andmesubjektid: vastutava töötleja kliendid ja tarnijad ning nende kontaktisikud ja vastutava töötleja meeskonna liikmed.",
+            "Andmete kategooriad: isikut tuvastavad ja kontaktandmed (nimi, ettevõte, ettevõtte kood, KMKR number, aadress, e-post, telefon), makse- ja arveldusandmed, sealhulgas pangakontode numbrid ja kontotehingud, ning kui vastutav töötleja kasutab AI-funktsioone, siis häälsõnumid, tekstid ja dokumentide fotod. Isikuandmete eriliike (GDPR art 9) ei töödelda ja vastutav töötleja ei tohiks neid üles laadida."
+          ]
+        },
+        {
+          "title": "Volitatud töötleja kohustused",
+          "body": [
+            "Töödelda andmeid ainult vastutava töötleja dokumenteeritud juhiste alusel. Juhisteks loetakse vastutava töötleja tehtud seadistused ja teenuse kasutamine.",
+            "Teavitada vastutavat töötlejat viivitamata, kui juhis tema arvates rikub GDPR-i või muud andmekaitseõigust.",
+            "Edastada andmeid kolmandatesse riikidesse ainult kooskõlas vastutava töötleja juhiste ja GDPR V peatükiga, nagu on kirjeldatud privaatsuspoliitikas (punkt 5).",
+            "Tagada, et kõigil, kellel on andmetele juurdepääs, on konfidentsiaalsuskohustus.",
+            "Rakendada GDPR art 32 kohaseid asjakohaseid tehnilisi ja korralduslikke meetmeid: krüpteerimine edastamisel, iga vastutava töötleja andmete isoleerimine, võtmete krüpteeritud hoidmine, juurdepääsukontroll ja varukoopiad.",
+            "Aidata vastutaval töötlejal menetleda andmesubjektide taotlusi ja täita GDPR art 32–36 kohaseid kohustusi.",
+            "Teavitada vastutavat töötlejat isikuandmetega seotud rikkumisest põhjendamatu viivituseta, kuid hiljemalt 48 tunni jooksul pärast sellest teada saamist."
+          ]
+        },
+        {
+          "title": "Alamtöötlejad",
+          "body": [
+            "Vastutav töötleja annab üldise loa kaasata privaatsuspoliitikas (punkt 4) loetletud alamtöötlejaid.",
+            "Volitatud töötleja teatab vastutavale töötlejale igast kavandatud muudatusest e-posti teel vähemalt 14 päeva ette. Vastutav töötleja võib põhjendatud alustel vastuväite esitada või lepingu lõpetada. Volitatud töötleja paneb oma alamtöötlejatele samad andmekaitsekohustused.",
+            "Kiireloomulise, turvalisuse või käitamise tõttu vajaliku muudatuse korral võib volitatud töötleja kaasata uue alamtöötleja kohe ja teavitada vastutavat töötlejat põhjendamatu viivituseta. Volitatud töötleja vastutab vastutava töötleja ees täielikult oma alamtöötlejate kohustuste täitmise eest (GDPR art 28 lg 4)."
+          ]
+        },
+        {
+          "title": "Lõpetamine, kustutamine ja audit",
+          "body": [
+            "Pärast lepingu lõppu võimaldab volitatud töötleja vastutaval töötlejal andmeid 30 päeva jooksul eksportida. Seejärel kustutab ta need vastutava töötleja valikul või tagastab need ekspordina, kui seadus ei nõua nende säilitamist. Varukoopiatest eemaldatakse andmed hiljemalt 90 päeva jooksul.",
+            "Volitatud töötleja annab vastutavale töötlejale teabe, mis on vajalik selle lepingu täitmise tõendamiseks. Kohapealne audit on võimalik eelneval kokkuleppel, vastutava töötleja kulul ja kõige rohkem kord aastas.",
+            "Kasutustingimuste vastutuse piiramine (punkt 10) kehtib poolte vastutusele selle lepingu alusel. See ei kehti andmesubjektide GDPR art 82 kohastele nõuetele ulatuses, milles neid ei saa lepinguga piirata."
+          ]
+        }
+      ]
+    },
+    "refunds": {
+      "title": "Tagastuspoliitika",
+      "intro": "Millal ja kuidas saad tasulise Billanta paketi eest raha tagasi. Paddle'i makselehel makstud tellimusi menetleb Paddle.com edasimüüja ja müüjana (Merchant of Record).",
+      "sections": [
+        {
+          "title": "Kes müüb ja kes makseid menetleb",
+          "body": [
+            "Billantat haldab {operator} („haldaja“).",
+            "Meie tellimusprotsessi viib läbi meie veebipõhine edasimüüja Paddle.com. Paddle.com on müüja (Merchant of Record) iga Paddle'i makselehel makstud tellimuse puhul: ta võtab vastu makse, väljastab kviitungi või arve ning tegeleb makseküsimuste ja tagasimaksetega.",
+            "Makseid, mis ei läbi Paddle'i makselehte (näiteks kaardimakse Stripe'i kaudu või pangaülekanne meie ettemaksuarve alusel), võtab vastu otse haldaja, kes tegeleb ka nende tagasimaksetega ise."
+          ]
+        },
+        {
+          "title": "Mida me tagastame",
+          "body": [
+            "Esimene makse: 14 päeva jooksul pärast tasulise paketi (kuu- või aastapaketi) esimest makset saad küsida täielikku tagasimakset. Põhjust ei pea andma. See hõlmab kõike selles makses, sealhulgas koos paketiga tellitud lisasid.",
+            "Kuu- ja aastapakettide pikendusi ei tagastata. Tellimuse saad igal ajal tühistada ja edasisi makseid ei võeta.",
+            "Ühekordsed paketid (näiteks AI-krediidid või lisadokumendid) tagastatakse 14 päeva jooksul pärast ostu, kui sa pole neist veel midagi kasutanud.",
+            "Maksevead tagastatakse alati täies ulatuses, olenemata kuupäevast: topeltmakse, makse pärast õigeaegset tühistamist või vale summa võtmine.",
+            "Me ei tagasta makseid pettuse või selle poliitika ilmse kuritarvitamise korral, näiteks korduva ostmise ja tagasimakse küsimise korral."
+          ]
+        },
+        {
+          "title": "Kuidas tagasimakset küsida",
+          "body": [
+            "Kui maksid Paddle'i kaudu: mine aadressile paddle.net, leia oma tellimus kasutatud e-posti järgi ja vali „Request refund“ või kasuta Paddle'i makse kinnituse e-kirjas olevat linki.",
+            "Võid meile kirjutada ka punktis 1 toodud e-posti aadressile, olenemata sellest, kuidas maksid. Märgi oma ettevõtte nimi, konto e-post ja makse kuupäev. Paddle'i kaudu tehtud tellimuste puhul algatame seejärel tagasimakse Paddle'is ise.",
+            "Raha läheb tagasi sama teed pidi, kust see tuli: kaardile, millega maksid, või pangakontole, kust ülekanne tuli. Kui kiiresti see kohale jõuab, sõltub sinu pangast või kaardi väljastajast."
+          ]
+        },
+        {
+          "title": "Mis juhtub pärast tagasimakset",
+          "body": [
+            "Tagasimakse lõpetab tasulise paketi ja konto läheb üle tasuta paketile. Sinu andmed jäävad kontole ja saad neid endiselt eksportida; kehtivad tasuta paketi piirangud.",
+            "Tagasimakse parandusdokumendi väljastab see, kes väljastas algse dokumendi: Paddle'i kaudu tehtud tellimuste puhul Paddle, muude maksete puhul haldaja."
+          ]
+        },
+        {
+          "title": "Tellimuse tühistamine",
+          "body": [
+            "Saad tühistada igal ajal seadete arvelduse lehel. Paddle'i kaudu tehtud tellimusi saab tühistada ka Paddle'i kliendiportaalis. Tühistamine jõustub makstud perioodi lõpus: seni teenus töötab ja edasisi makseid ei võeta.",
+            "Perioodi kasutamata osa ei tagastata, välja arvatud punktis 2 toodud juhtudel."
+          ]
+        },
+        {
+          "title": "Seos kasutustingimuste ja Paddle'i tingimustega",
+          "body": [
+            "See poliitika on kasutustingimuste osa (punktid 12 ja 20). Tingimuste reegel, et perioodi kasutamata osa ei tagastata, kehtib siin toodud eranditega.",
+            "Paddle'i kaudu tehtud tellimuste puhul kehtivad maksele ka Paddle'i ostjatingimused ja Paddle'i tagastuspoliitika. See poliitika ei piira ühtegi õigust, mis sul nende alusel on.",
+            "Billanta on mõeldud ainult ettevõtetele, seega ei kohaldu tarbija seadusjärgne õigus sidevahendi abil sõlmitud lepingust taganeda (tingimuste punkt 2). Selle poliitika tagasimaksed on haldaja vabatahtlik kohustus kõigi klientide ees.",
+            "Haldaja võib seda poliitikat muuta. Muudatus kehtib maksetele, mis on tehtud pärast selle avaldamist."
+          ]
+        }
+      ]
+    },
+    "classroomPrivacy": {
+      "title": "Privaatsus klassis",
+      "intro": "Lühike selgitus õpilastele, üliõpilastele ja nende vanematele: mida Billanta klassiga liitudes salvestab ja kes seda näeb.",
+      "sections": [
+        {
+          "title": "Mida me salvestame",
+          "body": [
+            "Sinu valitud hüüdnime. Ära kasuta oma täisnime; piisab hüüdnimest, mille järgi õpetaja sind ära tunneb.",
+            "Sinu harjutusettevõtte ja kõik, mida sa selles lood: arved, kliendid, kulud ja muud kirjed. Andmed on väljamõeldud, seega ära sisesta päris andmeid enda ega kellegi teise kohta.",
+            "Sinu isikliku koodi, millega oma ettevõttesse tagasi pääsed. Salvestame selle krüpteeritult.",
+            "Mõned tehnilised andmed, mida teenus vajab töötamiseks ja kuritarvituste ennetamiseks, näiteks mitu sisenemiskatset ebaõnnestus."
+          ]
+        },
+        {
+          "title": "Mida me ei salvesta ega kasuta",
+          "body": [
+            "Me ei küsi sinu e-posti, telefoninumbrit ega parooli.",
+            "Klassis pole tehisintellekti (AI), analüütikat ega reklaami. Me ei saada sulle midagi ega kasuta sinu andmeid turunduseks."
+          ]
+        },
+        {
+          "title": "Kes sinu andmeid näeb",
+          "body": [
+            "Sinu õpetaja ja teised sama klassi õpetajad näevad sinu ettevõtet. Nad saavad ainult vaadata, nad ei muuda selles midagi. Sinu klassikaaslased sinu ettevõtet ei näe.",
+            "Billanta inimesed pääsevad andmetele ligi ainult siis, kui see on vajalik toe või turvalisuse jaoks."
+          ]
+        },
+        {
+          "title": "Millal sinu andmed kustutatakse",
+          "body": [
+            "Pärast klassi lõppu saad oma ettevõtet veel 30 päeva vaadata. Seejärel see kustutatakse koos sinu hüüdnime ja isikliku koodiga. Krüpteeritud varukoopiatest kaob see hiljemalt 90 päeva jooksul.",
+            "Kui õpetaja eemaldab sind klassist, kustutatakse sinu ettevõte kohe."
+          ]
+        },
+        {
+          "title": "Kelle poole pöörduda",
+          "body": [
+            "Sinu andmete üle klassis otsustab sinu kool. Billanta töötleb neid ainult kooli jaoks kooliga sõlmitud lepingu alusel. Küsimuse või andmete kustutamise sooviga pöördu oma õpetaja või kooli poole.",
+            "Vanemad saavad küsida üksikasju koolilt või kirjutada Billanta haldajale: {operator}."
+          ]
+        }
+      ]
+    },
+    "schoolContract": {
+      "title": "Kooli andmetöötlusleping",
+      "intro": "Koolide tingimused ja leping õpilaste isikuandmete töötlemise kohta klassirežiimis.",
+      "sections": [
+        {
+          "title": "Varsti tulekul",
+          "body": [
+            "Kooli andmetöötlusleping avaldatakse sellel lehel enne klassirežiimi käivitamist.",
+            "Seni võtavad klassi privaatsusteade ja tingimuste punkt 17 kokku, kuidas me õpilaste andmeid käsitleme. Küsimuste korral võta ühendust: {operator}."
+          ]
+        }
+      ]
     }
   }
 }
