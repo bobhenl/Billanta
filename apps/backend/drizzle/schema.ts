@@ -3258,3 +3258,117 @@ export const taxDeadlineMutes = pgTable(
     pk: primaryKey({ columns: [table.tenantId, table.kind] }),
   }),
 );
+
+// ---------------------------------------------------------------------------
+// Double-entry accounting, phase 1 (migration 0150, src/accounting/,
+// docs/accounting/double-entry.md). All three tables are tenant-scoped.
+// The ledger is derived from invoices, expenses and bank matches; it never
+// writes back to them. Entries and lines are append-only: a correction is a
+// storno entry plus a new one (`reverses_entry_id` / `reversed_by_entry_id`).
+// ---------------------------------------------------------------------------
+
+/** A (aktivní), P (pasivní), N (náklad), V (výnos), Z (závěrkový), U (podrozvahový). */
+export type LedgerAccountKind = "A" | "P" | "N" | "V" | "Z" | "U";
+
+/**
+ * The feature flag and the period lock, one row per company. No row or a
+ * null `enabled_at` = off. `locked_through` only moves forward (trigger).
+ */
+export const ledgerSettings = pgTable("ledger_settings", {
+  tenantId: uuid("tenant_id")
+    .primaryKey()
+    .references(() => tenants.id, { onDelete: "restrict" }),
+  enabledAt: timestamp("enabled_at", { withTimezone: true }),
+  enabledBy: uuid("enabled_by").references(() => users.id, { onDelete: "set null" }),
+  lockedThrough: date("locked_through", { mode: "string" }),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** Účtový rozvrh: the seeded směrná účtová osnova plus the company's own analytics. */
+export const ledgerAccounts = pgTable(
+  "ledger_accounts",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    tenantId: uuid("tenant_id")
+      .notNull()
+      .references(() => tenants.id, { onDelete: "restrict" }),
+    /** "221" (synthetic) or "221.001" (analytic). */
+    code: varchar("code", { length: 16 }).notNull(),
+    /** The three-digit synthetic account the code starts with. */
+    synthetic: char("synthetic", { length: 3 }).notNull(),
+    name: text("name").notNull(),
+    kind: char("kind", { length: 1 }).$type<LedgerAccountKind>().notNull(),
+    /** Seeded from the chart (not added by the company). */
+    isSystem: boolean("is_system").notNull().default(false),
+    active: boolean("active").notNull().default(true),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => ({
+    tenantCodeUnique: uniqueIndex("ledger_accounts_tenant_code_unique").on(table.tenantId, table.code),
+  }),
+);
+
+/** Účetní zápis (header). Lines carry the amounts; their sides balance (deferred trigger). */
+export const journalEntries = pgTable(
+  "journal_entries",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    tenantId: uuid("tenant_id")
+      .notNull()
+      .references(() => tenants.id, { onDelete: "restrict" }),
+    /** Pořadové číslo in the deník, per company. */
+    number: integer("number").notNull(),
+    entryDate: date("entry_date", { mode: "string" }).notNull(),
+    /** YYYYMM of `entry_date` (CHECK). */
+    period: integer("period").notNull(),
+    description: text("description").notNull(),
+    /** Invoice number, supplier document number or the payment's VS, as shown in the deník. */
+    documentRef: text("document_ref"),
+    sourceType: varchar("source_type", { length: 24 }).$type<"invoice" | "expense" | "bank_transaction" | "cash_payment">().notNull(),
+    sourceId: uuid("source_id").notNull(),
+    /** SHA-256 of the posting as derived from the source; a different one means the source changed. */
+    fingerprint: varchar("fingerprint", { length: 64 }).notNull(),
+    reversesEntryId: uuid("reverses_entry_id").references((): AnyPgColumn => journalEntries.id, { onDelete: "restrict" }),
+    reversedByEntryId: uuid("reversed_by_entry_id").references((): AnyPgColumn => journalEntries.id, { onDelete: "restrict" }),
+    createdBy: uuid("created_by").references(() => users.id, { onDelete: "set null" }),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => ({
+    tenantNumberUnique: uniqueIndex("journal_entries_tenant_number_unique").on(table.tenantId, table.number),
+    // One live posting per source: what makes a re-run idempotent.
+    activeSourceUnique: uniqueIndex("journal_entries_active_source_unique")
+      .on(table.tenantId, table.sourceType, table.sourceId)
+      .where(sql`reverses_entry_id IS NULL AND reversed_by_entry_id IS NULL`),
+    reversesUnique: uniqueIndex("journal_entries_reverses_unique").on(table.reversesEntryId),
+    tenantDateIdx: index("journal_entries_tenant_date_idx").on(table.tenantId, table.entryDate),
+  }),
+);
+
+/** One side of an entry, in CZK. Negative amounts are a red storno (same side, minus). */
+export const journalLines = pgTable(
+  "journal_lines",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    tenantId: uuid("tenant_id")
+      .notNull()
+      .references(() => tenants.id, { onDelete: "restrict" }),
+    entryId: uuid("entry_id")
+      .notNull()
+      .references(() => journalEntries.id, { onDelete: "restrict" }),
+    accountId: uuid("account_id")
+      .notNull()
+      .references(() => ledgerAccounts.id, { onDelete: "restrict" }),
+    /** D = má dáti (debit), C = dal (credit). */
+    side: char("side", { length: 1 }).$type<"D" | "C">().notNull(),
+    amount: numeric("amount", { precision: 16, scale: 2 }).notNull(),
+    /** The document's own currency, when it is not CZK; all three or none. */
+    currency: char("currency", { length: 3 }),
+    foreignAmount: numeric("foreign_amount", { precision: 16, scale: 2 }),
+    rate: numeric("rate", { precision: 20, scale: 10 }),
+    sortOrder: integer("sort_order").notNull().default(0),
+  },
+  (table) => ({
+    entryIdx: index("journal_lines_entry_idx").on(table.entryId),
+    tenantAccountIdx: index("journal_lines_tenant_account_idx").on(table.tenantId, table.accountId),
+  }),
+);

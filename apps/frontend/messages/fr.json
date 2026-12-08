@@ -8630,7 +8630,8 @@
     "netIncomeLink": "Après impôts",
     "sealedNote": "{count, plural, one {# document aux montants chiffrés n’est pas inclus} other {# documents aux montants chiffrés ne sont pas inclus}} dans les totaux.",
     "paymentAuditLink": "Audit des paiements",
-    "returnSummaryLink": "Récapitulatif de déclaration TVA / GST"
+    "returnSummaryLink": "Récapitulatif de déclaration TVA / GST",
+    "accountingLink": "Comptabilité"
   },
   "siteSearch": {
     "title": "Rechercher sur le site",
@@ -17927,5 +17928,124 @@
     "rateLimited": "Trop de liens envoyés. Réessayez dans une heure.",
     "failed": "Impossible d’envoyer le lien. Réessayez plus tard.",
     "dismiss": "Fermer"
+  },
+  "accounting": {
+    "title": "Comptabilité en partie double",
+    "intro": "Journal, grand livre et balance générale établis à partir de vos factures, dépenses et paiements rapprochés. Version d’essai.",
+    "back": "Retour aux rapports",
+    "noTenant": "Choisissez d’abord une entreprise.",
+    "loadError": "Impossible de charger la comptabilité. Veuillez réessayer.",
+    "enable": {
+      "title": "Activer la comptabilité",
+      "body": "Nous créons un plan comptable selon le plan comptable tchèque, et vous pourrez comptabiliser vos pièces dans le journal. Vos factures et dépenses ne changent pas.",
+      "button": "Activer",
+      "managersOnly": "Le propriétaire ou un administrateur de l’entreprise peut l’activer."
+    },
+    "unavailable": {
+      "title": "Pas encore disponible",
+      "body": "La comptabilité en partie double est en essai pour certaines entreprises tchèques tenant leurs comptes en CZK."
+    },
+    "disable": {
+      "button": "Désactiver la comptabilité",
+      "confirm": "Masquer la comptabilité ? Les écritures restent enregistrées et reviennent à la réactivation."
+    },
+    "sync": {
+      "button": "Comptabiliser les pièces",
+      "running": "Comptabilisation…",
+      "done": "Comptabilisées : {posted}, extournées : {reversed}, inchangées : {unchanged}.",
+      "skipped": "{count, plural, one {# pièce ne peut pas encore être comptabilisée :} other {# pièces ne peuvent pas encore être comptabilisées :}}",
+      "hint": "Peut être relancé sans risque. Une pièce modifiée reçoit une extourne et une nouvelle écriture ; les écritures existantes ne sont jamais modifiées."
+    },
+    "sources": {
+      "invoice": "Facture",
+      "expense": "Dépense",
+      "bank_transaction": "Paiement",
+      "cash_payment": "Espèces"
+    },
+    "reasons": {
+      "amounts_sealed": "montants chiffrés",
+      "rate_unavailable": "pas de cours ČNB",
+      "needs_review": "en attente de vérification",
+      "currency_mismatch": "paiement dans une autre devise que la pièce",
+      "unsupported_document": "ce type de pièce n’est pas comptabilisé",
+      "missing_date": "la pièce n’a pas de date"
+    },
+    "lock": {
+      "label": "Clôturer la période jusqu’au",
+      "button": "Clôturer",
+      "confirm": "Clôturer les comptes jusqu’au {date} ? La clôture ne peut pas être annulée. Les corrections ultérieures sont passées au premier jour ouvert.",
+      "current": "Clôturé jusqu’au {date}",
+      "none": "Aucune période clôturée",
+      "hint": "Rien n’est ajouté à une période clôturée. Les corrections de pièces anciennes vont au premier jour ouvert."
+    },
+    "viewsLabel": "Rapports",
+    "views": {
+      "journal": "Journal",
+      "ledger": "Grand livre",
+      "trial": "Balance",
+      "accounts": "Plan comptable"
+    },
+    "range": {
+      "from": "Du",
+      "to": "Au",
+      "account": "Compte",
+      "show": "Afficher"
+    },
+    "empty": "Aucune écriture sur cette période.",
+    "reversed": "extournée",
+    "prev": "Précédent",
+    "next": "Suivant",
+    "pageOf": "Page {page} sur {pages}",
+    "opening": "Solde d’ouverture",
+    "turnoverAndClosing": "Mouvements et solde de clôture",
+    "unbalanced": "Les mouvements au débit et au crédit ne correspondent pas. Merci de nous prévenir.",
+    "total": "Total",
+    "cols": {
+      "number": "N°",
+      "date": "Date",
+      "text": "Libellé",
+      "debitAccount": "Débit",
+      "creditAccount": "Crédit",
+      "amount": "Montant (CZK)",
+      "account": "Compte",
+      "debit": "Débit",
+      "credit": "Crédit",
+      "balance": "Solde",
+      "name": "Intitulé",
+      "opening": "Ouverture",
+      "closing": "Clôture",
+      "kind": "Type"
+    },
+    "accounts": {
+      "code": "Numéro de compte",
+      "name": "Intitulé",
+      "add": "Ajouter un compte",
+      "addTitle": "Sous-compte personnalisé",
+      "addHint": "Saisissez le compte principal et un suffixe, p. ex. 518.010. Les pièces sont encore passées sur les comptes par défaut.",
+      "deactivate": "Désactiver",
+      "activate": "Activer"
+    },
+    "kinds": {
+      "A": "actif",
+      "P": "passif",
+      "N": "charge",
+      "V": "produit",
+      "Z": "clôture",
+      "U": "hors bilan"
+    },
+    "errors": {
+      "accounting_disabled": "La comptabilité n’est pas activée.",
+      "accounting_unavailable": "La comptabilité n’est pas encore disponible pour cette entreprise.",
+      "period_lock_backwards": "La clôture ne peut pas revenir à une date antérieure.",
+      "period_lock_future": "Seul un jour déjà terminé peut être clôturé.",
+      "period_locked": "Cette période est clôturée.",
+      "invalid_account": "Vérifiez le numéro et l’intitulé du compte.",
+      "invalid_date": "Date non valide.",
+      "invalid_range": "Période ou numéro de compte non valide.",
+      "unknown_synthetic_account": "Ce compte principal n’existe pas dans le plan.",
+      "account_code_taken": "Un compte avec ce numéro existe déjà.",
+      "account_not_found": "Compte introuvable.",
+      "generic": "Une erreur s’est produite. Veuillez réessayer."
+    }
   }
 }

@@ -8630,7 +8630,8 @@
     "netIncomeLink": "Após impostos",
     "sealedNote": "{count, plural, one {# documento com valores cifrados não está incluído} other {# documentos com valores cifrados não estão incluídos}} nos totais.",
     "paymentAuditLink": "Auditoria de pagamentos",
-    "returnSummaryLink": "Resumo para a declaração de IVA / GST"
+    "returnSummaryLink": "Resumo para a declaração de IVA / GST",
+    "accountingLink": "Contabilidade"
   },
   "siteSearch": {
     "title": "Pesquisar no site",
@@ -17927,5 +17928,124 @@
     "rateLimited": "Foram enviadas demasiadas ligações. Tente novamente dentro de uma hora.",
     "failed": "Não foi possível enviar a ligação. Tente mais tarde.",
     "dismiss": "Fechar"
+  },
+  "accounting": {
+    "title": "Contabilidade por partidas dobradas",
+    "intro": "Diário, razão geral e balancete a partir das suas faturas, despesas e pagamentos conciliados. Versão de teste.",
+    "back": "Voltar aos relatórios",
+    "noTenant": "Escolha primeiro uma empresa.",
+    "loadError": "Não foi possível carregar a contabilidade. Tente novamente.",
+    "enable": {
+      "title": "Ativar a contabilidade",
+      "body": "Criamos um plano de contas segundo o plano de contas checo e poderá lançar os seus documentos no diário. Faturas e despesas não mudam.",
+      "button": "Ativar",
+      "managersOnly": "Pode ser ativada pelo proprietário ou por um administrador da empresa."
+    },
+    "unavailable": {
+      "title": "Ainda não disponível",
+      "body": "A contabilidade por partidas dobradas está em teste para empresas checas selecionadas que mantêm os livros em CZK."
+    },
+    "disable": {
+      "button": "Desativar a contabilidade",
+      "confirm": "Ocultar a contabilidade? Os lançamentos ficam guardados e voltam quando a ativar de novo."
+    },
+    "sync": {
+      "button": "Lançar documentos",
+      "running": "A lançar…",
+      "done": "Lançados: {posted}, estornados: {reversed}, sem alterações: {unchanged}.",
+      "skipped": "{count, plural, one {# documento ainda não pode ser lançado:} other {# documentos ainda não podem ser lançados:}}",
+      "hint": "Pode repetir sem risco. Um documento alterado recebe um estorno e um novo lançamento; os lançamentos existentes nunca são editados."
+    },
+    "sources": {
+      "invoice": "Fatura",
+      "expense": "Despesa",
+      "bank_transaction": "Pagamento",
+      "cash_payment": "Numerário"
+    },
+    "reasons": {
+      "amounts_sealed": "valores cifrados",
+      "rate_unavailable": "sem câmbio do ČNB",
+      "needs_review": "a aguardar revisão",
+      "currency_mismatch": "pagamento noutra moeda que o documento",
+      "unsupported_document": "este tipo de documento não é lançado",
+      "missing_date": "o documento não tem data"
+    },
+    "lock": {
+      "label": "Fechar o período até",
+      "button": "Fechar",
+      "confirm": "Fechar os livros até {date}? O fecho não pode ser desfeito. Correções posteriores vão para o primeiro dia aberto.",
+      "current": "Fechado até {date}",
+      "none": "Nenhum período fechado",
+      "hint": "Num período fechado não entra mais nada. Correções de documentos antigos vão para o primeiro dia aberto."
+    },
+    "viewsLabel": "Relatórios",
+    "views": {
+      "journal": "Diário",
+      "ledger": "Razão geral",
+      "trial": "Balancete",
+      "accounts": "Plano de contas"
+    },
+    "range": {
+      "from": "De",
+      "to": "Até",
+      "account": "Conta",
+      "show": "Mostrar"
+    },
+    "empty": "Sem lançamentos neste período.",
+    "reversed": "estornado",
+    "prev": "Anterior",
+    "next": "Seguinte",
+    "pageOf": "Página {page} de {pages}",
+    "opening": "Saldo inicial",
+    "turnoverAndClosing": "Movimentos e saldo final",
+    "unbalanced": "Os movimentos a débito e a crédito não coincidem. Avise-nos, por favor.",
+    "total": "Total",
+    "cols": {
+      "number": "N.º",
+      "date": "Data",
+      "text": "Descrição",
+      "debitAccount": "Débito",
+      "creditAccount": "Crédito",
+      "amount": "Valor (CZK)",
+      "account": "Conta",
+      "debit": "Débito",
+      "credit": "Crédito",
+      "balance": "Saldo",
+      "name": "Nome",
+      "opening": "Inicial",
+      "closing": "Final",
+      "kind": "Tipo"
+    },
+    "accounts": {
+      "code": "Número da conta",
+      "name": "Nome",
+      "add": "Adicionar conta",
+      "addTitle": "Subconta própria",
+      "addHint": "Indique a conta principal e um sufixo, p. ex. 518.010. Por agora os lançamentos usam as contas predefinidas.",
+      "deactivate": "Desativar",
+      "activate": "Ativar"
+    },
+    "kinds": {
+      "A": "ativo",
+      "P": "passivo",
+      "N": "gasto",
+      "V": "rendimento",
+      "Z": "encerramento",
+      "U": "extrapatrimonial"
+    },
+    "errors": {
+      "accounting_disabled": "A contabilidade não está ativada.",
+      "accounting_unavailable": "A contabilidade ainda não está disponível para esta empresa.",
+      "period_lock_backwards": "O fecho não pode recuar para um dia anterior.",
+      "period_lock_future": "Só pode fechar um dia que já terminou.",
+      "period_locked": "Este período está fechado.",
+      "invalid_account": "Verifique o número e o nome da conta.",
+      "invalid_date": "Data inválida.",
+      "invalid_range": "Período ou número de conta inválido.",
+      "unknown_synthetic_account": "Essa conta principal não existe no plano.",
+      "account_code_taken": "Já existe uma conta com este número.",
+      "account_not_found": "Conta não encontrada.",
+      "generic": "Algo correu mal. Tente novamente."
+    }
   }
 }

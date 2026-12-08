@@ -8630,7 +8630,8 @@
     "netIncomeLink": "Na belastingen",
     "sealedNote": "{count, plural, one {# document met versleutelde bedragen is} other {# documenten met versleutelde bedragen zijn}} niet meegeteld in de totalen.",
     "paymentAuditLink": "Betalingsaudit",
-    "returnSummaryLink": "Overzicht voor de btw- / GST-aangifte"
+    "returnSummaryLink": "Overzicht voor de btw- / GST-aangifte",
+    "accountingLink": "Boekhouding"
   },
   "siteSearch": {
     "title": "Zoeken op de site",
@@ -17977,5 +17978,124 @@
     "rateLimited": "Te veel links verstuurd. Probeer het over een uur opnieuw.",
     "failed": "De link kon niet worden verstuurd. Probeer het later opnieuw.",
     "dismiss": "Sluiten"
+  },
+  "accounting": {
+    "title": "Dubbel boekhouden",
+    "intro": "Journaal, grootboek en proef- en saldibalans op basis van uw facturen, uitgaven en gekoppelde betalingen. Preview.",
+    "back": "Terug naar rapporten",
+    "noTenant": "Kies eerst een bedrijf.",
+    "loadError": "De boekhouding kon niet worden geladen. Probeer het opnieuw.",
+    "enable": {
+      "title": "Boekhouding aanzetten",
+      "body": "We maken een rekeningschema volgens het Tsjechische standaardschema en u kunt uw documenten in het journaal boeken. Facturen en uitgaven veranderen niet.",
+      "button": "Aanzetten",
+      "managersOnly": "De eigenaar of een beheerder van het bedrijf kan dit aanzetten."
+    },
+    "unavailable": {
+      "title": "Nog niet beschikbaar",
+      "body": "Dubbel boekhouden is een preview voor geselecteerde Tsjechische bedrijven die hun boeken in CZK voeren."
+    },
+    "disable": {
+      "button": "Boekhouding uitzetten",
+      "confirm": "Boekhouding verbergen? Geboekte posten blijven bewaard en komen terug als u het weer aanzet."
+    },
+    "sync": {
+      "button": "Documenten boeken",
+      "running": "Bezig met boeken…",
+      "done": "Geboekt: {posted}, tegengeboekt: {reversed}, ongewijzigd: {unchanged}.",
+      "skipped": "{count, plural, one {# document kan nog niet worden geboekt:} other {# documenten kunnen nog niet worden geboekt:}}",
+      "hint": "Kan veilig opnieuw draaien. Een gewijzigd document krijgt een tegenboeking en een nieuwe post; bestaande posten worden nooit aangepast."
+    },
+    "sources": {
+      "invoice": "Factuur",
+      "expense": "Uitgave",
+      "bank_transaction": "Betaling",
+      "cash_payment": "Contant"
+    },
+    "reasons": {
+      "amounts_sealed": "bedragen zijn versleuteld",
+      "rate_unavailable": "geen ČNB-koers",
+      "needs_review": "wacht op controle",
+      "currency_mismatch": "betaling in een andere valuta dan het document",
+      "unsupported_document": "dit documenttype wordt niet geboekt",
+      "missing_date": "het document heeft geen datum"
+    },
+    "lock": {
+      "label": "Periode afsluiten tot en met",
+      "button": "Afsluiten",
+      "confirm": "De boeken afsluiten tot en met {date}? Dit kan niet worden teruggedraaid. Latere correcties worden op de eerste open dag geboekt.",
+      "current": "Afgesloten tot en met {date}",
+      "none": "Geen periode afgesloten",
+      "hint": "In een afgesloten periode komt niets meer bij. Correcties van oudere documenten gaan naar de eerste open dag."
+    },
+    "viewsLabel": "Rapporten",
+    "views": {
+      "journal": "Journaal",
+      "ledger": "Grootboek",
+      "trial": "Proef- en saldibalans",
+      "accounts": "Rekeningschema"
+    },
+    "range": {
+      "from": "Van",
+      "to": "Tot",
+      "account": "Rekening",
+      "show": "Tonen"
+    },
+    "empty": "Geen posten in deze periode.",
+    "reversed": "tegengeboekt",
+    "prev": "Vorige",
+    "next": "Volgende",
+    "pageOf": "Pagina {page} van {pages}",
+    "opening": "Beginsaldo",
+    "turnoverAndClosing": "Mutaties en eindsaldo",
+    "unbalanced": "Debet- en creditmutaties komen niet overeen. Laat het ons weten.",
+    "total": "Totaal",
+    "cols": {
+      "number": "Nr.",
+      "date": "Datum",
+      "text": "Omschrijving",
+      "debitAccount": "Debet",
+      "creditAccount": "Credit",
+      "amount": "Bedrag (CZK)",
+      "account": "Rekening",
+      "debit": "Debet",
+      "credit": "Credit",
+      "balance": "Saldo",
+      "name": "Naam",
+      "opening": "Begin",
+      "closing": "Eind",
+      "kind": "Soort"
+    },
+    "accounts": {
+      "code": "Rekeningnummer",
+      "name": "Naam",
+      "add": "Rekening toevoegen",
+      "addTitle": "Eigen subrekening",
+      "addHint": "Vul de hoofdrekening en een achtervoegsel in, bijv. 518.010. Boeken gebeurt voorlopig op de standaardrekeningen.",
+      "deactivate": "Uitzetten",
+      "activate": "Aanzetten"
+    },
+    "kinds": {
+      "A": "activa",
+      "P": "passiva",
+      "N": "kosten",
+      "V": "opbrengsten",
+      "Z": "afsluiting",
+      "U": "buiten balans"
+    },
+    "errors": {
+      "accounting_disabled": "De boekhouding staat niet aan.",
+      "accounting_unavailable": "De boekhouding is voor dit bedrijf nog niet beschikbaar.",
+      "period_lock_backwards": "De afsluiting kan niet naar een eerdere dag.",
+      "period_lock_future": "Alleen een dag die al voorbij is kan worden afgesloten.",
+      "period_locked": "Deze periode is afgesloten.",
+      "invalid_account": "Controleer het rekeningnummer en de naam.",
+      "invalid_date": "Ongeldige datum.",
+      "invalid_range": "Ongeldige periode of ongeldig rekeningnummer.",
+      "unknown_synthetic_account": "Die hoofdrekening staat niet in het schema.",
+      "account_code_taken": "Er bestaat al een rekening met dit nummer.",
+      "account_not_found": "Rekening niet gevonden.",
+      "generic": "Er ging iets mis. Probeer het opnieuw."
+    }
   }
 }

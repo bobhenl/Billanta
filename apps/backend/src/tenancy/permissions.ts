@@ -168,6 +168,8 @@ const AREA_PREFIXES: [string, PermissionArea][] = [
   ["v1/expenses", "expenses"],
   ["v1/bank-reconciliation", "bank"],
   ["v1/exports", "reports"],
+  // Podvojné účetnictví: the ledger is a report on the documents; settings/* is owner and admin only.
+  ["v1/accounting", "reports"],
   // Encrypting existing documents in place ("Zašifrovat").
   ["v1/vault/invoices", "invoices"],
   // Platform payout exports become invoice and expense drafts (src/payout-imports/).
