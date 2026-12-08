@@ -3,11 +3,15 @@ import { ApiOperation, ApiTags } from "@nestjs/swagger";
 import type { RawBodyRequest } from "@nestjs/common";
 import type { Request } from "express";
 import { BillingService } from "./billing.service";
+import { PaddleBillingService } from "./paddle-billing.service";
 
 @ApiTags("billing")
 @Controller("v1/billing")
 export class BillingController {
-  constructor(private readonly billingService: BillingService) {}
+  constructor(
+    private readonly billingService: BillingService,
+    private readonly paddleBilling: PaddleBillingService,
+  ) {}
 
   /**
    * Stripe webhook (blueprint §5). Deliberately NOT behind
@@ -59,6 +63,27 @@ export class BillingController {
   handleGopayWebhook(@Req() req: RawBodyRequest<Request>, @Query("id") queryId?: string) {
     const paymentId = queryId ?? this.extractBodyPaymentId(req);
     return this.billingService.handleGopayWebhook(paymentId);
+  }
+
+  /**
+   * Paddle webhook (BILLING_PROVIDER=paddle, docs/billing/paddle.md). Same
+   * shape as Stripe's: no tenant middleware, the Paddle-Signature HMAC over
+   * the raw body authenticates it, and the tenant comes from our signed
+   * custom_data or the stored subscription id.
+   */
+  @Post("paddle/webhook")
+  @HttpCode(200)
+  @ApiOperation({
+    summary: "Paddle billing webhook",
+    description:
+      "Verifies Paddle-Signature (ts + h1, HMAC-SHA256 over the raw body, timestamp tolerance), then applies " +
+      "subscription.* and transaction.completed with subscription_events-keyed idempotency.",
+  })
+  handlePaddleWebhook(
+    @Req() req: RawBodyRequest<Request>,
+    @Headers("paddle-signature") signature: string | undefined,
+  ) {
+    return this.paddleBilling.handleWebhook(req.rawBody, signature);
   }
 
   private extractBodyPaymentId(req: RawBodyRequest<Request>): string | undefined {

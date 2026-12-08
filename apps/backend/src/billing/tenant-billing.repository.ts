@@ -79,6 +79,30 @@ export class TenantBillingRepository {
   }
 
   /**
+   * Same SECURITY DEFINER pattern, keyed on `paddle_subscription_id` (0152):
+   * Paddle events after the first one carry the subscription, not our tenant.
+   */
+  async findTenantIdByPaddleSubscriptionId(paddleSubscriptionId: string): Promise<string | null> {
+    const rows = await this.dbService.db.execute<{ id: string | null }>(
+      sql`SELECT find_tenant_id_by_paddle_subscription_id(${paddleSubscriptionId}) AS id`,
+    );
+    return rows[0]?.id ?? null;
+  }
+
+  /** The Paddle subscription the company is on now, to tell its events from an older one's. */
+  async paddleSubscriptionIdOf(tenantId: string): Promise<string | null> {
+    return this.dbService.sql.begin(async (tx) => {
+      await tx`SELECT set_config('app.current_tenant_id', ${tenantId}, true)`;
+      const [row] = await drizzleTx(tx, schema)
+        .select({ id: schema.tenants.paddleSubscriptionId })
+        .from(schema.tenants)
+        .where(eq(schema.tenants.id, tenantId))
+        .limit(1);
+      return row?.id ?? null;
+    });
+  }
+
+  /**
    * Real, RLS-safe write — mirrors `TenantContextMiddleware`'s
    * `sql.begin(...)` + `set_config('app.current_tenant_id', ...)` pattern
    * (see its long comment for the full rationale) using a `tenantId` the
@@ -90,7 +114,14 @@ export class TenantBillingRepository {
   async updateSubscriptionStatus(
     tenantId: string,
     status: SubscriptionStatus,
-    extra?: { stripeCustomerId?: string; gopayPayerId?: string; subscriptionPlan?: string; subscriptionInterval?: "month" | "year" } & Partial<SubscriptionDetails>,
+    extra?: {
+      stripeCustomerId?: string;
+      gopayPayerId?: string;
+      paddleCustomerId?: string;
+      paddleSubscriptionId?: string | null;
+      subscriptionPlan?: string;
+      subscriptionInterval?: "month" | "year";
+    } & Partial<SubscriptionDetails>,
   ): Promise<void> {
     // Details are copied as given, null included: a cleared cancel_at must reach the row.
     const details = Object.fromEntries(DETAIL_KEYS.filter((k) => extra?.[k] !== undefined).map((k) => [k, extra![k]]));
@@ -103,6 +134,9 @@ export class TenantBillingRepository {
           subscriptionStatus: status,
           ...(extra?.stripeCustomerId ? { stripeCustomerId: extra.stripeCustomerId } : {}),
           ...(extra?.gopayPayerId ? { gopayPayerId: extra.gopayPayerId } : {}),
+          ...(extra?.paddleCustomerId ? { paddleCustomerId: extra.paddleCustomerId } : {}),
+          // null clears it: the subscription ended.
+          ...(extra?.paddleSubscriptionId !== undefined ? { paddleSubscriptionId: extra.paddleSubscriptionId } : {}),
           ...(extra?.subscriptionPlan ? { subscriptionPlan: extra.subscriptionPlan } : {}),
           ...(extra?.subscriptionInterval ? { subscriptionInterval: extra.subscriptionInterval } : {}),
           ...details,

@@ -41,6 +41,8 @@ import {
   type BillingInterval,
   type PaidPlan,
 } from "./plans";
+import { billingProvider, paddlePriceId, paddleSubscriptionUpdate, paddleTenantRef, type BillingProviderName } from "./paddle";
+import { PaddleClient } from "./paddle.client";
 import { STRIPE_CLIENT } from "./stripe-client.provider";
 import { cardAddonItems, stripeSubscriptionDetails, subscriptionItem } from "./stripe-subscription";
 import { WelcomeTrialService } from "./welcome-trial.service";
@@ -90,10 +92,20 @@ export class SubscriptionService {
     private readonly config: ConfigService,
     @Inject(STRIPE_CLIENT) private readonly stripe: Stripe,
     private readonly welcomeTrial: WelcomeTrialService,
+    private readonly paddle: PaddleClient,
   ) {}
 
   get stripeConfigured(): boolean {
     return Boolean(this.config.get<string>("STRIPE_SECRET_KEY"));
+  }
+
+  /** Who sells new subscriptions. Existing ones stay with the provider they were bought from. */
+  get provider(): BillingProviderName {
+    return billingProvider({ BILLING_PROVIDER: this.config.get<string>("BILLING_PROVIDER") });
+  }
+
+  get cardConfigured(): boolean {
+    return this.provider === "paddle" ? this.paddle.configured && Boolean(this.config.get<string>("PADDLE_WEBHOOK_SECRET")) : this.stripeConfigured;
   }
 
   async tenant(db: TenantDb, tenantId: string) {
@@ -127,6 +139,8 @@ export class SubscriptionService {
           }
         : null,
       hasStripeCustomer: Boolean(t.stripeCustomerId),
+      // A Paddle customer has Paddle's portal instead.
+      hasPortal: Boolean(t.stripeCustomerId || t.paddleCustomerId),
       // Card subscription prices (the headline) and the dearer bank-transfer ones,
       // on the terms of the company's registered country.
       prices: cardPricesMinor(terms),
@@ -135,7 +149,7 @@ export class SubscriptionService {
       currencyLocked: terms.locked,
       transferPrices: transferPricesMinor(),
       transferSurchargePercent: BANK_TRANSFER_SURCHARGE_PERCENT,
-      card: { enabled: this.stripeConfigured },
+      card: { enabled: this.cardConfigured, provider: this.provider },
       // "ok", "needs_vies" (checked at purchase) or what to fill in before buying.
       buyer: businessBuyerStatus(t),
       trialOffer: this.trialOffer(t, plan.source),
@@ -173,7 +187,7 @@ export class SubscriptionService {
     email: string | undefined,
     input: { plan: PaidPlan; interval: BillingInterval; currency: CardCurrency; locale?: string },
   ): Promise<{ url: string }> {
-    if (!this.stripeConfigured) throw new ServiceUnavailableException("billing_not_configured");
+    if (!this.cardConfigured) throw new ServiceUnavailableException("billing_not_configured");
     const t = await this.tenant(db, tenantId);
     // PLN, HUF and the rest stay unpriced until PLAN_EXTRA_CURRENCIES=1; outside the EU/EEA the
     // country tiers sell in one currency.
@@ -184,6 +198,7 @@ export class SubscriptionService {
     // A second subscription would bill twice; changes go through the portal.
     if (current.source === "subscription") throw new ConflictException("already_subscribed");
     const evidence = await assertBusinessBuyer(t);
+    if (this.provider === "paddle") return this.paddleCheckout(db, t, input, tier, evidence);
     const customer = await this.billingCustomer(db, t, email, evidence, input.locale);
 
     const pmc = this.config.get<string>("STRIPE_PAYMENT_METHOD_CONFIGURATION");
@@ -228,6 +243,39 @@ export class SubscriptionService {
     if (!session.url) throw new ServiceUnavailableException("billing_not_configured");
     await recordBuyerCheck(db, tenantId, evidence, "subscription", { stripeSessionId: session.id });
     return { url: session.url };
+  }
+
+  /**
+   * A Paddle transaction for the plan's configured price. Paddle is the
+   * merchant of record: it collects the buyer's details and tax and issues
+   * the invoice, so there is no customer to sync here. The checkout page
+   * (/[locale]/pay on the frontend, an approved domain in Paddle) opens it
+   * with Paddle.js. The signed tenant reference in custom_data is what the
+   * webhook trusts (paddle.ts).
+   */
+  private async paddleCheckout(
+    db: TenantDb,
+    t: typeof schema.tenants.$inferSelect,
+    input: { plan: PaidPlan; interval: BillingInterval; currency: CardCurrency; locale?: string },
+    tier: PriceTier,
+    evidence: BuyerEvidence,
+  ): Promise<{ url: string }> {
+    const priceId = paddlePriceId(this.paddle.priceIds(), input.plan, input.interval, input.currency, tier);
+    if (!priceId) throw new BadRequestException("currency_not_offered");
+    const secret = this.config.get<string>("PADDLE_WEBHOOK_SECRET");
+    if (!secret) throw new ServiceUnavailableException("billing_not_configured");
+    const lang = input.locale === "sk" || input.locale === "en" ? input.locale : "cs";
+    const txn = await this.paddle.createTransaction({
+      priceId,
+      currency: input.currency,
+      customData: { tenantId: t.id, ref: paddleTenantRef(secret, t.id), plan: input.plan, interval: input.interval, priceTier: tier },
+      checkoutUrl: `${siteUrl()}/${lang}/pay`,
+      customerId: t.paddleCustomerId,
+    });
+    const url = txn.checkout?.url;
+    if (!url) throw new ServiceUnavailableException("billing_provider_unavailable");
+    await recordBuyerCheck(db, t.id, evidence, "subscription");
+    return { url };
   }
 
   /**
@@ -347,8 +395,12 @@ export class SubscriptionService {
 
   /** Stripe Customer Portal: change card, download invoices, cancel in one step. */
   async portal(db: TenantDb, tenantId: string, locale?: string): Promise<{ url: string }> {
-    if (!this.stripeConfigured) throw new ServiceUnavailableException("billing_not_configured");
     const t = await this.tenant(db, tenantId);
+    // Paddle's own portal for a company that bought there, whatever BILLING_PROVIDER says now.
+    if (t.paddleCustomerId && (t.paddleSubscriptionId || !t.stripeCustomerId)) {
+      return { url: await this.paddle.portalUrl(t.paddleCustomerId, t.paddleSubscriptionId) };
+    }
+    if (!this.stripeConfigured) throw new ServiceUnavailableException("billing_not_configured");
     if (!t.stripeCustomerId) throw new BadRequestException("no_stripe_customer");
     const session = await this.stripe.billingPortal.sessions.create({
       customer: t.stripeCustomerId,
@@ -402,6 +454,8 @@ export class SubscriptionService {
    * back. Nothing is refunded and nothing is charged.
    */
   async setCancelAtPeriodEnd(db: TenantDb, tenantId: string, cancel: boolean) {
+    const t = await this.tenant(db, tenantId);
+    if (t.paddleSubscriptionId) return this.setPaddleCancel(db, t, cancel);
     const { sub } = await this.liveSubscription(db, tenantId);
     // An end date set some other way (API, newer portal) is a plain cancel_at; clear that too.
     const plainCancelAt = !cancel && sub.cancel_at && !sub.cancel_at_period_end;
@@ -414,6 +468,37 @@ export class SubscriptionService {
   }
 
   /**
+   * The Paddle twin of the above. The stored id came from a signed webhook;
+   * Paddle's answer is still checked against the company's customer before
+   * anything is written.
+   */
+  private async setPaddleCancel(db: TenantDb, t: typeof schema.tenants.$inferSelect, cancel: boolean) {
+    const id = t.paddleSubscriptionId!;
+    const current = await this.paddle.getSubscription(id);
+    if (t.paddleCustomerId && current.customer_id !== t.paddleCustomerId) throw new BadRequestException("no_subscription");
+    if (current.status === "canceled") throw new BadRequestException("no_subscription");
+    const updated = cancel ? await this.paddle.cancelAtPeriodEnd(id) : await this.paddle.removeScheduledChange(id);
+    this.logger.log(`tenant ${t.id} ${cancel ? "set" : "cleared"} cancel at period end on Paddle ${id}`);
+    const u = paddleSubscriptionUpdate(updated, this.paddle.priceIds());
+    await db
+      .update(schema.tenants)
+      .set({
+        ...(u.subscriptionInterval ? { subscriptionInterval: u.subscriptionInterval } : {}),
+        ...(u.subscriptionCurrency ? { subscriptionCurrency: u.subscriptionCurrency } : {}),
+        subscriptionPeriodEnd: u.subscriptionPeriodEnd,
+        subscriptionCancelAt: u.subscriptionCancelAt,
+        updatedAt: new Date(),
+      })
+      .where(eq(schema.tenants.id, t.id));
+    return {
+      interval: u.subscriptionInterval ?? null,
+      currency: u.subscriptionCurrency ?? null,
+      periodEnd: u.subscriptionPeriodEnd?.toISOString() ?? null,
+      cancelAt: u.subscriptionCancelAt?.toISOString() ?? null,
+    };
+  }
+
+  /**
    * Monthly <-> yearly on the same plan and currency. The subscription's own
    * product is reused with a new inline price at today's card rate, the same
    * way Checkout prices it, so no Stripe Price objects have to exist. Stripe
@@ -421,6 +506,8 @@ export class SubscriptionService {
    * old one is credited on the invoice issued right away.
    */
   async changeInterval(db: TenantDb, tenantId: string, interval: BillingInterval) {
+    // A Paddle subscription has one configured price per interval; switching it is not built yet.
+    if ((await this.tenant(db, tenantId)).paddleSubscriptionId) throw new BadRequestException("subscription_not_changeable");
     const { t, sub } = await this.liveSubscription(db, tenantId);
     const item = subscriptionItem(sub);
     if (!item) throw new BadRequestException("no_subscription");
