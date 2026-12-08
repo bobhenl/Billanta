@@ -2126,6 +2126,289 @@
       "description": "Kryptera dokumenttexter, bilagor, kontakter och belopp direkt i webbläsaren. Servern får bara krypterade data och har ingen nyckel till dem."
     }
   },
+  "guestInvoice": {
+    "seoTitle": "Gratis faktura online utan registrering – PDF med QR-kod",
+    "seoDescription": "Skapa en faktura online gratis, inget konto behövs. Fyll i säljare, kund och rader och ladda ner en PDF med QR-kod för betalning. Inget sparas.",
+    "heading": "Faktura online utan registrering",
+    "lead": "Fyll i uppgifterna och ladda ner en färdig faktura som PDF. Inget konto, ingen e-post.",
+    "sections": {
+      "document": "Dokument",
+      "supplier": "Säljare (du)",
+      "customer": "Kund",
+      "items": "Rader"
+    },
+    "fields": {
+      "number": "Fakturanummer",
+      "issueDate": "Fakturadatum",
+      "dueDate": "Förfallodatum",
+      "currency": "Valuta",
+      "paymentMethod": "Betalningssätt",
+      "language": "Fakturans språk",
+      "vatPayer": "Jag är momsregistrerad",
+      "name": "Namn eller företagsnamn",
+      "street": "Gatuadress",
+      "city": "Ort",
+      "postalCode": "Postnummer",
+      "ico": "Organisationsnummer (IČO)",
+      "dic": "Momsregistreringsnummer",
+      "email": "E-post",
+      "phone": "Telefon",
+      "account": "Kontonummer",
+      "bankCode": "Bankkod",
+      "iban": "IBAN",
+      "description": "Beskrivning",
+      "quantity": "Antal",
+      "unit": "Enhet",
+      "unitPlaceholder": "st",
+      "unitPrice": "À-pris",
+      "vatRate": "Moms",
+      "note": "Anteckning på fakturan",
+      "taxableSupplyDate": "Skattepliktsdatum",
+      "accountWithCode": "Kontonummer / bankkod",
+      "paymentLabel": "Namn på betalningssätt",
+      "paymentInstructions": "Vart betalningen ska gå",
+      "swift": "SWIFT (BIC)",
+      "country": "Säljarens land"
+    },
+    "hints": {
+      "vatPayer": "Kryssa bara i om du är registrerad för moms. Fakturan visar då moms, skattepliktsdatum och en uppdelning per momssats.",
+      "iban": "Valfritt; för ett tjeckiskt konto räknar vi fram det från kontonumret. Praktiskt för betalningar från utlandet.",
+      "remembered": "Bara den här webbläsaren kommer ihåg dina säljaruppgifter, så att du slipper skriva in dem igen nästa gång.",
+      "number": "Med ett konto följer fakturanumren din nummerserie automatiskt.",
+      "duzp": "Datumet för den skattepliktiga leveransen. Oftast samma som fakturadatumet.",
+      "qr": "Vi gör om kontonumret till en QR-betalning; kunden skannar den bara i sin bankapp.",
+      "foreign": "Tips: för en kund i EU, lägg till kundens momsregistreringsnummer. Med ett konto kontrollerar vi det i VIES och hittar företaget i utländska register.",
+      "account": "Klistra in hela kontot på en gång, t.ex. 19-123456789/0100 eller ett IBAN – vi delar upp det i nummer och bankkod. Kontot blir en QR-betalning som kunden bara skannar i sin bankapp.",
+      "lookup": "Börja skriva ett företagsnamn, IČO eller momsregistreringsnummer. Vi söker i tjeckiska ARES, det slovakiska registret över juridiska personer (RPO) och EU:s VIES. Välj ett så fylls adress, IČO och momsnummer i.",
+      "paymentInstructions": "Skrivs ut på fakturan bredvid betalningssättet, så att kunden vet vart pengarna ska skickas.",
+      "swift": "Bankens identifierare för betalningar från utlandet. För de större tjeckiska och slovakiska bankerna fyller vi i den utifrån bankkoden, så du kan lämna fältet tomt."
+    },
+    "methods": {
+      "bank_transfer": "Banköverföring",
+      "cash": "Kontant",
+      "card": "Kort",
+      "cash_on_delivery": "Postförskott",
+      "other": "Annat",
+      "paypal": "PayPal",
+      "revolut": "Revolut",
+      "offset": "Kvittning"
+    },
+    "addItem": "Lägg till rad",
+    "removeItem": "Ta bort rad",
+    "total": "Att betala",
+    "download": "Ladda ner faktura som PDF",
+    "privacy": "Vi skapar fakturan och glömmer den direkt; inget blir kvar på servern.",
+    "doneTitle": "Din faktura har laddats ner.",
+    "signup": "Skapa ett gratis konto",
+    "errors": {
+      "invalid": "Vissa uppgifter är ogiltiga. Kontrollera obligatoriska fält, datum och belopp.",
+      "rateLimited": "För många fakturor på kort tid. Försök igen om några minuter.",
+      "failed": "Fakturan kunde inte skapas. Försök igen.",
+      "busy": "Tjänsten är upptagen just nu. Försök igen om en stund, eller skapa ett gratis konto."
+    },
+    "setup": {
+      "title": "Några snabba frågor",
+      "lead": "Vi visar bara de fält du faktiskt behöver.",
+      "q1": "Vilken sorts faktura behöver du?",
+      "q2": "Vad fakturerar du?",
+      "useCases": {
+        "freelancer": {
+          "title": "Inte momsregistrerad",
+          "text": "Utan moms – för enskilda näringsidkare och bolag"
+        },
+        "vat": {
+          "title": "Momsregistrerad",
+          "text": "Moms per sats, skattepliktsdatum och momsnummer"
+        },
+        "foreign": {
+          "title": "Kund i utlandet",
+          "text": "På engelska, i euro, med IBAN"
+        },
+        "oneoff": {
+          "title": "Engångsfaktura / privatperson",
+          "text": "Bara det viktigaste, inget organisationsnummer för kunden"
+        },
+        "regular": {
+          "title": "Vanlig faktura",
+          "text": "Utan försäljningsskatt, för företag och privatpersoner"
+        }
+      },
+      "billing": {
+        "hours": "Arbetade timmar",
+        "goods": "Varor per styck",
+        "project": "Ett uppdrag eller projekt"
+      },
+      "skip": "Hoppa över och visa alla fält",
+      "current": "Inställning:",
+      "change": "Ändra",
+      "showAll": "Alla fält",
+      "q0": "Var är ditt företag registrerat?",
+      "packUseCases": {
+        "freelancer": {
+          "title": "Inte registrerad för {tax}",
+          "text": "Utan {tax} – för enskilda näringsidkare och bolag"
+        },
+        "vat": {
+          "title": "Registrerad för {tax}",
+          "text": "{tax} per sats ({rates}) och ditt skattenummer"
+        },
+        "foreign": {
+          "text": "På engelska, med IBAN och SWIFT för betalning från utlandet"
+        }
+      }
+    },
+    "placeholders": {
+      "hours": "T.ex. Webbutveckling – september",
+      "goods": "T.ex. Keramikmugg 0,3 l",
+      "project": "T.ex. Logotyp och grafisk profil",
+      "paymentLabel": "t.ex. Stripe, presentkort, byteshandel",
+      "instructions": {
+        "paypal": "jan@example.com eller paypal.me/jan",
+        "revolut": "@jan eller revolut.me/jan",
+        "other": "Var och hur betalningen ska göras"
+      },
+      "iban": "CZ65 0800 0000 1920 0014 5399"
+    },
+    "dueIn": "{days} dagar",
+    "ares": {
+      "found": "Ifyllt från företagsregistret",
+      "notFound": "Vi hittade inte detta IČO i registren; fyll i uppgifterna för hand."
+    },
+    "ai": {
+      "title": "Fyll i med AI",
+      "lead": "Skriv eller diktera vad du fakturerar. AI fyller i rader, priser, förfallodatum och, utifrån ett organisationsnummer, kunden.",
+      "placeholder": {
+        "hours": "T.ex. ”faktura till org.nr 27604977, 12 timmar konsultation à 50 €, förfaller om 14 dagar”",
+        "goods": "T.ex. ”30 muggar à 10 € och 2× frakt à 6 € till Café Linden, förfaller om 7 dagar”",
+        "project": "T.ex. ”logotyp för 600 € till org.nr 27604977, förfaller om 30 dagar”"
+      },
+      "dictate": "Diktera",
+      "stop": "Stopp",
+      "run": "Fyll i",
+      "remaining": "{remaining} av {limit} gratis försök kvar",
+      "applied": "Klart, AI har fyllt i formuläret. Kontrollera uppgifterna.",
+      "exhausted": "Du har använt dagens gratis AI-försök. Med ett konto finns AI (även från ett röstmeddelande på Telegram) varje dag.",
+      "signupCta": "Skapa ett gratis konto",
+      "errors": {
+        "ai_guest_limit": "Du har använt dina AI-försök för i dag.",
+        "ai_global_limit": "Dagens gratis AI är slut för alla. Försök i morgon eller skapa ett konto.",
+        "ai_unavailable": "AI är inte tillgängligt just nu.",
+        "failed": "Vi kunde inte tolka texten. Försök formulera den på ett annat sätt."
+      },
+      "tapToSpeak": "Tryck och prata",
+      "noSpeech": "Din webbläsare kan inte ta emot diktering (till exempel Firefox). Skriv i rutan och klicka på Fyll i."
+    },
+    "showcase": {
+      "title": "Ett gratis konto kan mycket mer",
+      "lead": "Den här sidan är bara ett smakprov. I appen får du även:",
+      "all": "Alla funktioner",
+      "items": {
+        "recurring": {
+          "title": "Återkommande fakturor",
+          "text": "Fasta arvoden och abonnemang kan utfärdas och e-postas varje månad av sig själva."
+        },
+        "reminders": {
+          "title": "Påminnelser",
+          "text": "Vi håller koll på obetalda fakturor och påminner kunden vänligt."
+        },
+        "bank": {
+          "title": "Matchning av betalningar",
+          "text": "Kontoutdrag matchas mot fakturor via variabelsymbol."
+        },
+        "ai": {
+          "title": "AI och röstmeddelanden",
+          "text": "En faktura från en mening eller ett röstmeddelande på Telegram, utgifter från ett foto av kvittot."
+        },
+        "exports": {
+          "title": "Exporter till redovisningskonsulten",
+          "text": "ISDOC, XML för Pohoda och Money S3, CSV och tjeckiska momsdeklarationer för portalen EPO."
+        },
+        "registry": {
+          "title": "Företagsregister",
+          "text": "ARES, slovakiska RPO, VIES och utländska register från Frankrike till Schweiz."
+        },
+        "payments": {
+          "title": "Kortbetalningar och delbetalningar",
+          "text": "Betalning online via fakturalänken och uppföljning av delbetalningar."
+        }
+      }
+    },
+    "account": {
+      "title": "Vill du spara dina fakturor och skicka dem med e-post?",
+      "signup": "Skapa ett gratis konto",
+      "login": "Logga in",
+      "signedIn": "Du är inloggad. Du kan spara fakturan direkt i appen.",
+      "openApp": "Ny faktura i appen"
+    },
+    "faq": {
+      "title": "Frågor",
+      "items": [
+        {
+          "q": "Är det verkligen gratis att skapa fakturan?",
+          "a": "Ja. Du fyller i fakturan och laddar ner den som PDF utan registrering, utan e-post och utan avgift."
+        },
+        {
+          "q": "Sparar ni fakturans uppgifter?",
+          "a": "Nej. Vi skapar PDF-filen och inget av den blir kvar på servern. Bara din webbläsare sparar fakturorna du laddat ner, så att du kan föra över dem till ett konto – ta bort dem med Glöm dem, annars försvinner de efter 90 dagar. Om du kommer att behöva fakturan igen, spara PDF-filen eller skapa ett konto."
+        },
+        {
+          "q": "Får fakturan en QR-kod för betalning?",
+          "a": "Ja, när du fyller i ett bankkonto. Ett tjeckiskt konto får en QR Platba-kod, ett slovakiskt IBAN får PAY by square, som slovakiska banker läser."
+        },
+        {
+          "q": "Fungerar det för momsregistrerade och för Slovakien?",
+          "a": "Ja. Det klarar fakturor från momsregistrerade och icke momsregistrerade, på tjeckiska, slovakiska eller engelska. Ett tjeckiskt företag hämtas från ARES via organisationsnumret; en slovakisk kund fylls i för hand."
+        },
+        {
+          "q": "När lönar sig ett konto?",
+          "a": "När du fakturerar regelbundet. Ett konto håller nummerserien, registrerar betalningar, hjälper till med påminnelser och exporterar fakturor till ISDOC åt din redovisningskonsult. Planen Free omfattar 10 dokument i månaden."
+        }
+      ]
+    },
+    "template": {
+      "documentType": "Dokumenttyp",
+      "documentTypes": {
+        "invoice": "Faktura",
+        "proforma": "Förskottsfaktura",
+        "credit_note": "Kreditfaktura"
+      },
+      "reverseCharge": "Omvänd skattskyldighet (kunden redovisar momsen)",
+      "relatedInvoiceNumber": "Nummer på fakturan som korrigeras",
+      "hintReverseCharge": "Fakturan visar ingen moms och anger att kunden redovisar den (§ 92a i den tjeckiska momslagen). Bara mellan momsregistrerade.",
+      "hintCreditNote": "Vid prisavdrag anger du ett negativt à-pris, t.ex. -2000.",
+      "identifiedNote": "Omvänd skattskyldighet – kunden redovisar momsen."
+    },
+    "dictatePage": {
+      "seoTitle": "Diktera en faktura – klar på några sekunder",
+      "seoDescription": "Säg vem du fakturerar och för vad. AI fyller i kunden från företagsregistret, raderna, priserna och förfallodatumet, och du laddar ner en PDF med QR-kod för betalning. Gratis, utan registrering.",
+      "heading": "Diktera en faktura",
+      "lead": "Tryck på mikrofonen och säg vem du fakturerar och för vad. Formuläret fylls i av sig självt; du kontrollerar det och laddar ner PDF-filen.",
+      "example": "Prova: ”Faktura till org.nr 27604977, logotyp för 600 €, förfaller om 14 dagar.”"
+    },
+    "carryOver": {
+      "title": "Spara dina fakturor i ett konto – vi för över numreringen och kunderna.",
+      "kept": "{n, plural, one {# faktura sparas} other {# fakturor sparas}} i den här webbläsaren.",
+      "cta": "Spara i ett gratis konto",
+      "forget": "Glöm dem",
+      "signupNote": "När du har registrerat dig för vi över fakturorna du skapat i den här webbläsaren utan konto: numreringen fortsätter och kunderna sparas som kontakter.",
+      "where": "Bara den här webbläsaren sparar dem, och den tar bort dem efter 90 dagar – på en delad dator, använd Glöm dem."
+    },
+    "lookup": {
+      "placeholder": "Företagsnamn eller IČO – vi fyller i resten",
+      "placeholderShort": "Företagsnamn eller IČO"
+    },
+    "requiredLegend": "En asterisk * markerar vad dokumentet måste innehålla.",
+    "addIbanSwift": "Lägg till IBAN och SWIFT",
+    "moreDoc": "Dokumenttyp och betalningssätt",
+    "addNote": "Lägg till en anteckning på fakturan",
+    "quantityLess": "En mindre",
+    "quantityMore": "En till",
+    "pack": {
+      "note": "En faktura från {country}: i {currency}, med landets momssatser och identifikationsnummer.",
+      "localAccount": "Kontonummer",
+      "localAccountHint": "Så som dina kunder känner till det, t.ex. sort code och kontonummer, eller routing number och kontonummer."
+    }
+  },
   "comparePage": {
     "title": "Billanta jämfört med alternativen",
     "seoTitle": "Tjeckiska och slovakiska faktureringsappar jämförda: Billanta, Fakturoid, iDoklad med flera",
@@ -2741,6 +3024,110 @@
         ]
       }
     }
+  },
+  "securityPage": {
+    "seoTitle": "Konfidentiellt läge: vad servern ser och inte ser",
+    "eyebrow": "Säkerhet",
+    "title": "Konfidentiellt läge: dokumentdata som servern inte kan läsa",
+    "lead": "Du kan kryptera dokumenttexter, bilagor, kontakter och belopp direkt i webbläsaren, varje del för sig. Servern får bara krypterade data och har ingen nyckel till dem. Här kan du prova och kontrollera det själv.",
+    "featuresLink": "Alla funktioner",
+    "demoTitle": "Prova",
+    "demoLead": "Ingen inloggning behövs. Sidan krypterar din mening med samma kod som appen och skickar den verkligen till servern. Du ser sida vid sida vad du skrev, vad som skickades och vad servern fick. Appen krypterar kontakter och belopp på samma sätt.",
+    "howTitle": "Så fungerar det",
+    "howSteps": [
+      {
+        "title": "Nyckeln skapas hos dig",
+        "body": "När läget slås på skapar webbläsaren en slumpmässig AES-256-nyckel. Servern får bara kopior av den, låsta med ditt lösenord, din passkey eller din återställningskod."
+      },
+      {
+        "title": "Krypteras innan det skickas",
+        "body": "En text, en kontakt eller ett belopp krypteras innan det lämnar webbläsaren. Varje bilaga får en egen nyckel. Servern lagrar bara en krypterad sträng (enc:v1:…) och gör ingenting med den."
+      },
+      {
+        "title": "Dekrypteras bara hos dig",
+        "body": "Efter upplåsning håller webbläsaren nyckeln så att sidan kan använda den men inte läsa dess innehåll."
+      }
+    ],
+    "categoriesTitle": "Vad du kan kryptera",
+    "categoriesLead": "Du slår på de fyra delarna var för sig i inställningarna, nu eller senare. Var och en stänger bara av de funktioner som skulle behöva läsa just de data på servern. Inställningarna visar den exakta listan innan du slår på en del.",
+    "categories": [
+      {
+        "title": "Texter och anteckningar",
+        "body": "Radbeskrivningar, texten ovanför och under raderna och interna anteckningar."
+      },
+      {
+        "title": "Bilagor och kvitton",
+        "body": "Filer på dokument och kvitton på utgifter. Varje fil har en egen nyckel, och även dess namn och typ krypteras. Servern känner bara till storleken och uppladdningsdatumet."
+      },
+      {
+        "title": "Kontakter",
+        "body": "Namn, adress, kontaktperson, telefon och anteckning. E-postadressen bara om du vill: Billanta skickar då ingenting till den kunden, och du skickar dokumentet själv eller via länk. Organisationsnummer, momsnummer och land förblir läsbara. Företagsregistret får bara organisationsnumret, och svaret sparas inte."
+      },
+      {
+        "title": "Belopp",
+        "body": "Priser, antal, momssatser, rabatter, summor och betalningar. Servern lagrar nollor i stället, så ingen av dess summor innehåller ett verkligt belopp."
+      }
+    ],
+    "hiddenTitle": "Vad servern inte ser (i de delar du slår på)",
+    "hidden": [
+      "Radbeskrivningar och anteckningar",
+      "Innehåll, namn och typ för bilagor och kvitton",
+      "Namn, adresser, telefonnummer och anteckningar för kontakter, och e-postadresser om du väljer det",
+      "Priser, antal, moms, summor och betalningar",
+      "Nyckeln eller lösenordet som låser upp den"
+    ],
+    "visibleTitle": "Vad servern alltid ser och varför",
+    "visible": [
+      "Dokumentnummer och betalningsreferens – för numrering och matchning av betalningar",
+      "Fakturadatum och förfallodatum – för påminnelser",
+      "Valuta och dokumentstatus",
+      "Kontaktens organisationsnummer, momsnummer och land – för register och momskontroller",
+      "Kontaktens e-postadress, om du inte krypterar den – så att dokumentet kan skickas",
+      "Filstorlekar och uppladdningsdatum",
+      "Allt i de delar du inte har slagit på"
+    ],
+    "browserTitle": "Vad som skapas i din webbläsare",
+    "browserLead": "Filer och beräkningar som behöver krypterade data sätts bara ihop av en webbläsare där läget är upplåst.",
+    "browser": [
+      "PDF, ISDOC, UBL och QR-koden för betalning",
+      "CSV-exporten av dokument till din redovisningskonsult",
+      "Momsdeklaration, kontrollrapport och sammanställning",
+      "Sökning i krypterade texter och kontakter",
+      "Kundlänken bär nyckeln efter tecknet #. Webbläsare skickar aldrig den delen av adressen till servern, så bara kundens webbläsare öppnar dokumentet."
+    ],
+    "changesTitle": "Vad som fungerar annorlunda",
+    "changes": [
+      "Påminnelser innehåller bara dokumentnummer, förfallodatum och länk, inga krypterade data.",
+      "En betalning med matchande betalningsreferens föreslås för matchning, och du bekräftar den. Servern kan inte jämföra belopp.",
+      "Om du krypterar en kontakts e-postadress skickar Billanta ingenting till den kontakten. Du skickar dokumentet från din egen e-post eller via länk."
+    ],
+    "cspTitle": "Webbläsaren styr vart sidan får skicka data",
+    "cspBody": "Appen, dokumentlänkar och den här sidan levereras med en Content-Security-Policy-header som innehåller connect-src 'self'. Webbläsaren vägrar då själv varje anrop från en sådan sida till en annan server, även om ett skript skulle försöka. Dekrypterad text kan inte läcka ut den vägen.",
+    "cspHow": "Vem som helst kan läsa headern: i webbläsarens verktyg (F12, fliken Nätverk) klickar du på det första anropet, själva sidan, och letar upp Content-Security-Policy bland svarets headers.",
+    "protectTitle": "Att försvaga skyddet kräver en extra kontroll",
+    "protect": [
+      "Att stänga av kryptering för en del, ta bort en upplåsningsmetod eller byta valvets lösenord eller återställningskod fungerar bara efter en ny kontroll: en tvåfaktorskod, ditt lösenord eller en passkey.",
+      "Inloggning eller tvåfaktorsautentisering låser inte upp valvet. Bara valvets lösenord, en passkey eller återställningskoden öppnar nyckeln.",
+      "På din egen enhet kan du låta upplåsningen kommas ihåg. Nyckeln lagras i webbläsaren på ett sätt som inte kan läsas eller kopieras. Knappen Lås eller utloggning tar bort den."
+    ],
+    "limitsTitle": "Var gränserna går",
+    "limitsLead": "Vissa saker fungerar inte för krypterade dokument, eftersom servern skulle behöva läsa data. Andra begränsningar beror på hur webben fungerar.",
+    "limits": [
+      "Sändning via Peppol: lagen kräver att den skickade XML-filen arkiveras på servern i läsbar form.",
+      "Kortbetalningar, delbetalningar och AI-förslag med belopp, för dokument med krypterade belopp.",
+      "Exporter som servern skapar utan din webbläsare, som den automatiska säkerhetskopian eller att skicka filer till redovisningskonsulten via SFTP: krypterade data förblir krypterade i dem. Pohoda, Money S3, CSV och deklarationer skapas av din webbläsare efter upplåsning.",
+      "AI får en krypterad text eller ett kvitto bara efter att du uttryckligen bekräftat det. Det passerar servern en gång och sparas inte.",
+      "Vår server levererar appens kod. Om den komprometterades skulle den kunna leverera annan kod. Att koden och hashvärdena publiceras gör en sådan ändring upptäckbar, men förhindrar den inte i sig.",
+      "När du e-postar ett krypterat dokument med dess PDF passerar filen servern en gång, eftersom det är därifrån e-post skickas. Appen säger till först, och servern varken sparar eller loggar den. Om du bara skickar länken får servern aldrig de krypterade data.",
+      "Regeln connect-src gäller en sida som laddats direkt. Om du går in i appen från den publika webbplatsen utan omladdning gäller regeln för sidan du kom från tills du laddar om.",
+      "Den som har tillgång till din upplåsta webbläsare kan se data. Läget skyddar mot servern, inte mot någon vid din dator.",
+      "Om du glömmer både lösenordet och återställningskoden och inte har någon passkey kan ingen återställa krypterade data, inte ens vi."
+    ],
+    "verifyTitle": "Kontroll av koden",
+    "verifyLead": "Varje bygge skriver SHA-256-hashvärdena för krypteringskoden till en publik fil. Din webbläsare kan räkna om dem här och nu.",
+    "planned": [
+      "Vi kommer även att publicera en kopia av krypteringskoden i ett eget GitHub-repo, så att dess historik är publik även utanför vår server."
+    ]
   },
   "countryTools": {
     "badge": "Land: {country}",
