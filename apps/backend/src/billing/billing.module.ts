@@ -7,6 +7,8 @@ import { AdminBillingController, AdminBillingService, AdminEcSalesListController
 import { BillingController } from "./billing.controller";
 import { BillingService } from "./billing.service";
 import { GopayClient } from "./gopay.client";
+import { PaddleBillingService } from "./paddle-billing.service";
+import { PaddleClient } from "./paddle.client";
 import { SubscriptionActiveGuard } from "./require-active-subscription.guard";
 import { STRIPE_CLIENT, stripeClientFactory } from "./stripe-client.provider";
 import { SubscriptionController } from "./subscription.controller";
@@ -25,6 +27,8 @@ import { WelcomeTrialModule } from "./welcome-trial.module";
     AddonsService,
     BillingService,
     GopayClient,
+    PaddleClient,
+    PaddleBillingService,
     TenantBillingRepository,
     SubscriptionEventsRepository,
     SubscriptionActiveGuard,

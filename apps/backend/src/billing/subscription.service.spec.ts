@@ -59,7 +59,7 @@ describe("SubscriptionService bank transfer", () => {
     vi.restoreAllMocks();
   });
 
-  const service = () => new SubscriptionService({ get: () => undefined } as never, {} as never, {} as never);
+  const service = () => new SubscriptionService({ get: () => undefined } as never, {} as never, {} as never, {} as never);
 
   it("issues a month at the monthly transfer price (card price plus the surcharge)", async () => {
     const { db, inserted } = fakeDb([{ ...BUYER, pending: 0, seq: "42" }]);
@@ -127,7 +127,7 @@ describe("SubscriptionService card subscription", () => {
         update: vi.fn().mockImplementation(async (_id: string, params: Record<string, unknown>) => ({ ...sub, ...params })),
       },
     };
-    const service = new SubscriptionService({ get: () => "sk_test" } as never, stripe as never, {} as never);
+    const service = new SubscriptionService({ get: () => "sk_test" } as never, stripe as never, {} as never, {} as never);
     return { service, stripe, db: fakeDb([]).db };
   }
 
@@ -207,7 +207,7 @@ describe("SubscriptionService card subscription", () => {
       },
       checkout: { sessions: { create: vi.fn().mockResolvedValue({ id: "cs_1", url: "https://checkout.example/s" }) } },
     };
-    const service = new SubscriptionService({ get: () => undefined } as never, stripe as never, {} as never);
+    const service = new SubscriptionService({ get: () => undefined } as never, stripe as never, {} as never, {} as never);
     Object.defineProperty(service, "stripeConfigured", { value: true });
     const inserted: Record<string, unknown>[] = [];
     const db = { insert: () => ({ values: async (v: Record<string, unknown>) => void inserted.push(v) }) };
@@ -261,7 +261,7 @@ describe("SubscriptionService country price tiers", () => {
       checkout: { sessions: { create: vi.fn().mockResolvedValue({ id: "cs_1", url: "https://checkout.example/s" }) } },
       subscriptions: { retrieve: vi.fn(), list: vi.fn().mockResolvedValue({ data: [] }), update: vi.fn() },
     };
-    const service = new SubscriptionService({ get: () => "sk_test" } as never, stripe as never, {} as never);
+    const service = new SubscriptionService({ get: () => "sk_test" } as never, stripe as never, {} as never, {} as never);
     const db = { insert: () => ({ values: async () => undefined }) };
     return { service, stripe, db };
   }

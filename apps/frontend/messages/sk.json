@@ -4412,7 +4412,8 @@
       "addon_needs_active_subscription": "Ďalšie kusy doplnku sa dajú pridať až po skončení skúšobnej doby, keď predplatné beží a platí sa.",
       "addon_payment_failed": "Platba kartou neprešla, doplnok sme nepridali. Skontrolujte kartu na portáli predplatného.",
       "business_tax_id_required": "Najprv v nastaveniach firmy vyplňte platné registračné číslo firmy alebo daňové číslo (VAT, GST) vašej krajiny.",
-      "business_region_unsupported": "Firmám z Québecu zatiaľ platené tarify a doplnky nepredávame. Najprv potrebujeme obchodné podmienky vo francúzštine."
+      "business_region_unsupported": "Firmám z Québecu zatiaľ platené tarify a doplnky nepredávame. Najprv potrebujeme obchodné podmienky vo francúzštine.",
+      "billing_provider_unavailable": "Platobná brána teraz neodpovedá. Skúste to, prosím, o chvíľu."
     },
     "portalHint": "V portáli Stripe zmeníte kartu alebo fakturačné údaje a stiahnete faktúry.",
     "sub": {
@@ -4534,7 +4535,8 @@
       "heldLeft": "zostáva {left} z {units}, kúpené {date}",
       "packSuccess": "Platba prešla. Balík pripíšeme o chvíľu.",
       "packCanceled": "Platba balíka bola zrušená. Nič sme nestrhli."
-    }
+    },
+    "portalHintPaddle": "V portáli Paddle si zmeníte kartu alebo fakturačné údaje a stiahnete faktúry."
   },
   "auth": {
     "signup": {
@@ -18944,5 +18946,15 @@
       "account_not_found": "Účet sa nenašiel.",
       "generic": "Niečo sa nepodarilo. Skúste to prosím znova."
     }
+  },
+  "paddleCheckout": {
+    "title": "Bezpečná platba",
+    "opening": "Otvárame platobné okno…",
+    "reopen": "Otvoriť platbu znova",
+    "back": "Späť na predplatné",
+    "loadFailed": "Platobné okno sa nepodarilo načítať. Skontrolujte pripojenie alebo blokovač reklám a skúste to znova.",
+    "missingTransaction": "Tento odkaz na platbu nie je platný. Začnite znova na stránke predplatného.",
+    "notConfigured": "Platba kartou teraz nie je zapnutá.",
+    "merchantNote": "Platbu spracúva Paddle.com, náš predajca (merchant of record). Faktúru a DPH vybavuje Paddle."
   }
 }

@@ -50,6 +50,8 @@ export interface BillingStatus {
   /** Set while a card subscription is the company's plan. */
   subscription: SubscriptionInfo | null;
   hasStripeCustomer: boolean;
+  /** A Stripe or Paddle customer, so a portal to manage it. Missing from an older backend. */
+  hasPortal?: boolean;
   /** Card subscription prices, the headline. */
   prices: Record<PaidPlanKey, Record<Currency, { monthly: number; yearly: number }>>;
   /** The currency checkout opens with: the one of the company's registered country. */
@@ -59,7 +61,8 @@ export interface BillingStatus {
   /** The same per month when paid by bank transfer, with the surcharge (CZK and EUR only). */
   transferPrices: Record<PaidPlanKey, Partial<Record<Currency, { monthly: number; yearly: number }>>>;
   transferSurchargePercent: number;
-  card: { enabled: boolean };
+  /** `provider` sells new subscriptions (BILLING_PROVIDER); missing from an older backend means Stripe. */
+  card: { enabled: boolean; provider?: 'stripe' | 'paddle' };
   /**
    * A card saved through Stripe (nothing charged) makes the trial `totalDays`
    * long. `withheld`: the no-card trial was refused or ended; never says why.
@@ -231,8 +234,8 @@ export function BillingPanel({ status, locale, readOnly }: { status: BillingStat
           </div>
         )}
 
-        {status.hasStripeCustomer && (
-          <InfoHint hint={t('portalHint')} className="mt-3">
+        {(status.hasPortal ?? status.hasStripeCustomer) && (
+          <InfoHint hint={status.hasStripeCustomer ? t('portalHint') : t('portalHintPaddle')} className="mt-3">
             <button
               type="button"
               disabled={readOnly || pending}

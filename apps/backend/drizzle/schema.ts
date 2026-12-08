@@ -133,7 +133,7 @@ export const subscriptionStatusEnum = pgEnum("subscription_status", [
   "canceled",
 ]);
 
-export const billingProviderEnum = pgEnum("billing_provider", ["stripe", "gopay"]);
+export const billingProviderEnum = pgEnum("billing_provider", ["stripe", "gopay", "paddle"]);
 
 export const recurringFrequencyEnum = pgEnum("recurring_frequency", [
   "weekly",
@@ -358,6 +358,10 @@ export const tenants = pgTable("tenants", {
   subscriptionCurrency: varchar("subscription_currency", { length: 3 }).$type<CardCurrency>(),
   subscriptionPeriodEnd: timestamp("subscription_period_end", { withTimezone: true }),
   subscriptionCancelAt: timestamp("subscription_cancel_at", { withTimezone: true }),
+  // The same for a Paddle subscription (0152, BILLING_PROVIDER=paddle). The
+  // currency, period end and cancel_at columns above are shared.
+  paddleCustomerId: text("paddle_customer_id"),
+  paddleSubscriptionId: text("paddle_subscription_id"),
   // "Prepaid period ends in 14 / 3 days" (0063, PrepaidRemindersCron): the
   // smallest stage sent, valid only for the prepaid_until it was sent for.
   prepaidReminderUntil: date("prepaid_reminder_until"),

@@ -4412,7 +4412,8 @@
       "addon_needs_active_subscription": "Pode adicionar mais unidades do complemento quando o período de teste terminar e a subscrição for paga.",
       "addon_payment_failed": "O pagamento com cartão falhou, por isso o complemento não foi adicionado. Verifique o cartão no portal da subscrição.",
       "business_tax_id_required": "Primeiro indique nas definições da empresa um número de registo ou número fiscal (VAT, GST) válido do seu país.",
-      "business_region_unsupported": "Ainda não vendemos planos pagos nem extras a empresas do Quebeque. Primeiro precisamos de uma versão em francês dos nossos termos."
+      "business_region_unsupported": "Ainda não vendemos planos pagos nem extras a empresas do Quebeque. Primeiro precisamos de uma versão em francês dos nossos termos.",
+      "billing_provider_unavailable": "O fornecedor de pagamentos não está a responder. Tente novamente daqui a pouco."
     },
     "portalHint": "No portal da Stripe pode alterar o cartão ou os dados de faturação e descarregar faturas.",
     "sub": {
@@ -4534,7 +4535,8 @@
       "heldLeft": "restam {left} de {units}, comprado em {date}",
       "packSuccess": "Pagamento recebido. O pacote será creditado dentro de instantes.",
       "packCanceled": "O pagamento do pacote foi cancelado. Nada foi cobrado."
-    }
+    },
+    "portalHintPaddle": "No portal da Paddle pode alterar o cartão ou os dados de faturação e descarregar as faturas."
   },
   "auth": {
     "signup": {
@@ -18064,5 +18066,15 @@
       "account_not_found": "Conta não encontrada.",
       "generic": "Algo correu mal. Tente novamente."
     }
+  },
+  "paddleCheckout": {
+    "title": "Pagamento seguro",
+    "opening": "A abrir a janela de pagamento…",
+    "reopen": "Abrir o pagamento novamente",
+    "back": "Voltar à subscrição",
+    "loadFailed": "A janela de pagamento não carregou. Verifique a ligação ou o bloqueador de anúncios e tente novamente.",
+    "missingTransaction": "Esta ligação de pagamento não é válida. Comece de novo na página da subscrição.",
+    "notConfigured": "O pagamento com cartão não está ativo neste momento.",
+    "merchantNote": "O pagamento é processado pela Paddle.com, a nossa revendedora (merchant of record). A Paddle emite a fatura e trata do IVA."
   }
 }

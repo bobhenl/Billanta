@@ -394,6 +394,19 @@ $$;
 REVOKE ALL ON FUNCTION find_tenant_id_by_gopay_payer_id(text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION find_tenant_id_by_gopay_payer_id(text) TO faktur_app;
 
+-- Paddle (0152): events after the first one carry the subscription id only.
+CREATE OR REPLACE FUNCTION find_tenant_id_by_paddle_subscription_id(p_paddle_subscription_id text)
+RETURNS uuid
+LANGUAGE sql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+  SELECT id FROM tenants WHERE paddle_subscription_id = p_paddle_subscription_id LIMIT 1;
+$$;
+
+REVOKE ALL ON FUNCTION find_tenant_id_by_paddle_subscription_id(text) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION find_tenant_id_by_paddle_subscription_id(text) TO faktur_app;
+
 -- ---------------------------------------------------------------------------
 -- SECURITY DEFINER lookup function — cross-tenant scheduled-job enumeration
 -- (RecurringInvoiceGenerationService)

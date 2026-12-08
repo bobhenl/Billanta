@@ -4412,7 +4412,8 @@
       "addon_needs_active_subscription": "Altre unità del componente aggiuntivo si possono aggiungere solo dopo la prova, quando l'abbonamento è a pagamento.",
       "addon_payment_failed": "Il pagamento con carta non è andato a buon fine, quindi il componente aggiuntivo non è stato aggiunto. Controlli la carta nel portale dell'abbonamento.",
       "business_tax_id_required": "Prima inserisci nelle impostazioni dell’azienda un numero di registrazione o un numero fiscale (VAT, GST) valido del tuo paese.",
-      "business_region_unsupported": "Non vendiamo ancora piani a pagamento e componenti aggiuntivi alle aziende del Québec. Prima serve una versione francese dei nostri termini."
+      "business_region_unsupported": "Non vendiamo ancora piani a pagamento e componenti aggiuntivi alle aziende del Québec. Prima serve una versione francese dei nostri termini.",
+      "billing_provider_unavailable": "Il fornitore dei pagamenti non risponde in questo momento. Riprova tra poco."
     },
     "portalHint": "Nel portale Stripe può cambiare la carta o i dati di fatturazione e scaricare le fatture.",
     "sub": {
@@ -4534,7 +4535,8 @@
       "heldLeft": "restano {left} di {units}, acquistato il {date}",
       "packSuccess": "Pagamento ricevuto. Il pacchetto sarà accreditato a breve.",
       "packCanceled": "Il pagamento del pacchetto è stato annullato. Non è stato addebitato nulla."
-    }
+    },
+    "portalHintPaddle": "Nel portale Paddle puoi cambiare la carta o i dati di fatturazione e scaricare le fatture."
   },
   "auth": {
     "signup": {
@@ -18064,5 +18066,15 @@
       "account_not_found": "Conto non trovato.",
       "generic": "Qualcosa è andato storto. Riprovi."
     }
+  },
+  "paddleCheckout": {
+    "title": "Pagamento sicuro",
+    "opening": "Apertura della finestra di pagamento…",
+    "reopen": "Riapri il pagamento",
+    "back": "Torna all’abbonamento",
+    "loadFailed": "La finestra di pagamento non si è caricata. Controlla la connessione o il blocco annunci e riprova.",
+    "missingTransaction": "Questo link di pagamento non è valido. Ricomincia dalla pagina dell’abbonamento.",
+    "notConfigured": "Il pagamento con carta non è attivo in questo momento.",
+    "merchantNote": "Il pagamento è gestito da Paddle.com, il nostro rivenditore (merchant of record). Paddle emette la fattura e gestisce l’IVA."
   }
 }

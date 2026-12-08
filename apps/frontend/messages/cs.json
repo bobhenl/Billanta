@@ -4412,7 +4412,8 @@
       "addon_needs_active_subscription": "Další kusy doplňku jdou přidat až po skončení zkušební doby, kdy předplatné běží a platí se.",
       "addon_payment_failed": "Platba kartou neprošla, doplněk jsme nepřidali. Zkontrolujte kartu v portálu předplatného.",
       "business_tax_id_required": "Nejdřív v nastavení firmy vyplňte platné registrační číslo firmy nebo DIČ (VAT, GST) vaší země.",
-      "business_region_unsupported": "Firmám z Québecu zatím placené tarify a doplňky neprodáváme. Nejdřív potřebujeme obchodní podmínky ve francouzštině."
+      "business_region_unsupported": "Firmám z Québecu zatím placené tarify a doplňky neprodáváme. Nejdřív potřebujeme obchodní podmínky ve francouzštině.",
+      "billing_provider_unavailable": "Platební brána teď neodpovídá. Zkuste to prosím za chvíli."
     },
     "portalHint": "V portálu Stripe změníte kartu nebo fakturační údaje a stáhnete faktury.",
     "sub": {
@@ -4534,7 +4535,8 @@
       "heldLeft": "zbývá {left} z {units}, koupeno {date}",
       "packSuccess": "Platba proběhla. Balíček připíšeme během chvilky.",
       "packCanceled": "Platba balíčku byla zrušená. Nic jsme nestrhli."
-    }
+    },
+    "portalHintPaddle": "V portálu Paddle změníte kartu nebo fakturační údaje a stáhnete faktury."
   },
   "auth": {
     "signup": {
@@ -18942,5 +18944,15 @@
       "account_not_found": "Účet nebyl nalezen.",
       "generic": "Něco se nepovedlo. Zkuste to prosím znovu."
     }
+  },
+  "paddleCheckout": {
+    "title": "Bezpečná platba",
+    "opening": "Otevíráme platební okno…",
+    "reopen": "Otevřít platbu znovu",
+    "back": "Zpět na předplatné",
+    "loadFailed": "Platební okno se nepodařilo načíst. Zkontrolujte připojení nebo blokátor reklam a zkuste to znovu.",
+    "missingTransaction": "Tento odkaz na platbu není platný. Začněte znovu na stránce předplatného.",
+    "notConfigured": "Platba kartou teď není zapnutá.",
+    "merchantNote": "Platbu zpracovává Paddle.com, náš prodejce (merchant of record). Fakturu a DPH vyřizuje Paddle."
   }
 }
