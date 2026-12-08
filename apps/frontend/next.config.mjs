@@ -98,7 +98,11 @@ const nextConfig = {
       // The client's invoice link can carry the document key after #. Browsers never send the
       // fragment, but nothing from this page should leak even its address to another site.
       { source: '/i/:path*', headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }] },
-      { source: '/:locale/i/:path*', headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }] }
+      { source: '/:locale/i/:path*', headers: [{ key: 'Referrer-Policy', value: 'no-referrer' }] },
+      // Logos sit on every page and next to never change; public/ files otherwise go out with
+      // max-age=0 and cost a revalidation per page view. Not hashed, so a redrawn logo needs a
+      // new file name to reach browsers before the 30 days are up.
+      { source: '/brand/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=86400' }] }
     ];
   },
   async rewrites() {

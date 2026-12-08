@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { DOCUMENT_LANGUAGES } from '@faktur/cz-compliance';
 import { FaqList, faqLd } from '@/components/segment-page';
 import { ShareQr } from '@/components/share-qr';
+import { intlLocale } from '@/i18n/locales';
 import { Link } from '@/i18n/navigation';
 import { breadcrumbLd, jsonLd, publicPageMetadata } from '@/lib/seo';
 import { TRIAL_PLAN, trialDays } from '@/lib/plan';
@@ -52,6 +53,10 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
   const trial = trialDays();
   const { countries, defaultCountry } = pricingCountries(locale);
   const caps = Object.fromEntries(countries.map((c) => [c, pricingCaps(c)]));
+  // Named here, not in the browser: ICU versions disagree on some names (Node's "Hongkong – ZAO
+  // Číny" against a newer Chrome's "Hongkong"), and the picker's text then fails hydration.
+  const regionNames = new Intl.DisplayNames([intlLocale(locale)], { type: 'region' });
+  const countryNames = Object.fromEntries(countries.map((c) => [c, regionNames.of(c) ?? c]));
   const defaultCaps = caps[defaultCountry] ?? pricingCaps(defaultCountry);
   // What the page shows first (PricingPlans opens with initialCurrency too), so what its Offers say.
   const currency = initialCurrency(defaultCaps);
@@ -190,6 +195,7 @@ export default async function PricingPage({ params }: { params: Promise<{ locale
         copy={copy}
         locale={locale}
         countries={countries}
+        countryNames={countryNames}
         caps={caps}
         initialCountry={defaultCountry}
         labels={{

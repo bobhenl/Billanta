@@ -90,6 +90,7 @@ export function PricingPlans({
   labels,
   locale,
   countries,
+  countryNames,
   caps,
   initialCountry,
   comparison,
@@ -102,6 +103,8 @@ export function PricingPlans({
   locale: string;
   /** CZ, SK and the pack countries open on this deployment. */
   countries: string[];
+  /** Their names from the server's Intl, so the browser's ICU cannot change the hydrated text. */
+  countryNames: Record<string, string>;
   caps: Record<string, PricingCaps>;
   /** The locale's own country (defaultCountryFor), what the server rendered and the markup describes. */
   initialCountry: string;
@@ -130,8 +133,7 @@ export function PricingPlans({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shown.chosen]);
 
-  const names = new Intl.DisplayNames([intlLocale(locale)], { type: 'region' });
-  const countryName = names.of(country) ?? country;
+  const countryName = countryNames[country] ?? country;
   const format = (value: number, code: string) =>
     new Intl.NumberFormat(locale, {
       style: 'currency',
@@ -184,7 +186,7 @@ export function PricingPlans({
           >
             {countries.map((code) => (
               <option key={code} value={code}>
-                {names.of(code) ?? code}
+                {countryNames[code] ?? code}
               </option>
             ))}
           </select>
@@ -391,7 +393,8 @@ function Segmented({
             <span
               className={cn(
                 'rounded-full px-1.5 py-px text-[10px] font-bold',
-                value === option.value ? 'bg-primary-foreground/20' : 'bg-accent text-primary'
+                // Inverted on the selected pill: a translucent white tint left 10px text under 4.5:1.
+                value === option.value ? 'bg-primary-foreground text-primary' : 'bg-accent text-primary'
               )}
             >
               {option.badge}
