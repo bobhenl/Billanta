@@ -1562,6 +1562,1416 @@
       "slate": "Grå"
     }
   },
+  "settings": {
+    "title": "Indstillinger",
+    "comingSoon": "Kontoindstillinger kommer snart.",
+    "channels": {
+      "title": "Forbundne kanaler",
+      "description": "Opret fakturaer med en talebesked fra Telegram.",
+      "telegram": "Telegram",
+      "whatsapp": "WhatsApp",
+      "statusLinked": "Forbundet",
+      "statusNotLinked": "Ikke forbundet",
+      "linkedAs": "Forbundet som {handle}",
+      "whatsappComingSoon": "Kommer snart",
+      "linkAnother": "Forbind endnu en Telegram-konto til denne virksomhed.",
+      "linkTelegram": "Forbind Telegram",
+      "generating": "Genererer kode…",
+      "codeInstructions": "Klik på „Åbn i Telegram“, og tryk Start i chatten med botten, eller send den kopierede kommando til botten. Koden virker én gang.",
+      "openInTelegram": "Åbn i Telegram",
+      "copy": "Kopiér",
+      "copied": "Kopieret",
+      "expiresAt": "Koden er gyldig til {time}. Klik på Færdig, når den er forbundet.",
+      "newCode": "Generér en ny kode",
+      "done": "Færdig",
+      "unlink": "Afbryd",
+      "unlinkConfirm": "Afbryd forbindelsen til denne chat? Dens talebeskeder opretter så ikke længere fakturaer.",
+      "unlinked": "Chat afbrudt",
+      "loadError": "Forbundne kanaler kunne ikke indlæses.",
+      "readOnly": "Kun ejeren eller en administrator kan forbinde og afbryde kanaler.",
+      "linkFirst": "Forbind din Telegram, og send talebeskeder, der bliver til fakturaudkast.",
+      "securityNote": "Kun private chats kan forbindes. Koden udløber efter 30 minutter, og hver chat kan kun høre til én virksomhed."
+    },
+    "apiKeys": {
+      "title": "API-nøgler",
+      "description": "Nøgler til at forbinde dine egne systemer med Billanta API.",
+      "back": "Tilbage til indstillinger",
+      "empty": "Ingen API-nøgler endnu.",
+      "columns": {
+        "name": "Navn",
+        "prefix": "Nøgle",
+        "lastUsed": "Sidst brugt",
+        "created": "Oprettet",
+        "status": "Status"
+      },
+      "neverUsed": "Aldrig brugt",
+      "statusActive": "Aktiv",
+      "statusRevoked": "Tilbagekaldt",
+      "revoke": "Tilbagekald",
+      "revoking": "Tilbagekalder…",
+      "confirmRevoke": "Tilbagekald denne nøgle? Alt, der bruger den, holder straks op med at virke.",
+      "generate": {
+        "button": "Generér ny nøgle",
+        "title": "Generér en ny API-nøgle",
+        "nameLabel": "Navn",
+        "namePlaceholder": "f.eks. Integration med regnskabssystem",
+        "nameHint": "En betegnelse, der hjælper dig med at genkende nøglen senere – vises ikke for andre.",
+        "cancel": "Annuller",
+        "submit": "Generér nøgle",
+        "generating": "Genererer…",
+        "readOnly": "Kun læsning",
+        "readOnlyHint": "Nøglen kan kun læse data (GET). Oprettelse, ændring eller sletning giver 403. God til rapporter og integrationer, der ikke ændrer noget.",
+        "accessLabel": "Adgang",
+        "access": {
+          "full": "Læse og skrive",
+          "fullHint": "Nøglen kan læse data og oprette eller redigere udkast. Den kan ikke udstede, sende eller slette noget.",
+          "read": "Kun læsning",
+          "readHint": "Nøglen kan kun læse data (GET). Oprettelse, ændring eller sletning giver 403. God til rapporter og integrationer, der ikke ændrer noget.",
+          "orders": "Læse, skrive og udstede ordrefakturaer",
+          "ordersHint": "Som læse og skrive, og den må også udstede fakturaer for betalte ordrer (POST /api/v1/invoices/from-order), men først når du slår udstedelse af ordrer til under Indstillinger → Forbundne apps."
+        }
+      },
+      "reveal": {
+        "title": "Din nye API-nøgle",
+        "warning": "Kopiér nøglen nu – du kan ikke se den igen. Kun et kort præfiks gemmes til identifikation.",
+        "copy": "Kopiér",
+        "copied": "Kopieret",
+        "done": "Færdig",
+        "download": "Download"
+      },
+      "docsHint": "Brug den som bearer-token: Authorization: Bearer <key>. Alle endpoints er beskrevet på udviklersiden (/developers) og i Swagger-referencen (/api/docs).",
+      "loadError": "API-nøglerne kunne ikke indlæses.",
+      "readOnly": "Kun ejeren eller en administrator kan oprette og tilbagekalde nøgler.",
+      "listTitle": "Dine nøgler",
+      "listHint": "Hver nøgle har det adgangsniveau, du valgte, da du oprettede den: kun læsning, læse og skrive (kun udkast, ingen udstedelse, afsendelse eller sletning) eller også udstedelse af fakturaer for betalte ordrer. Opret én nøgle pr. forbundet system, så hver kan tilbagekaldes for sig.",
+      "showRevoked": "Vis tilbagekaldte ({count})",
+      "generateFailed": "Nøglen kunne ikke oprettes",
+      "revokeFailed": "Nøglen kunne ikke tilbagekaldes",
+      "revoked": "Nøgle tilbagekaldt",
+      "usage": {
+        "title": "Sådan bruger du en nøgle",
+        "hint": "Send kun nøglen fra en server, aldrig fra en browser eller mobilapp, hvor alle kan læse den.",
+        "description": "Send nøglen i Authorization-headeren som bearer-token. Eksempel, der henter fakturaer:",
+        "docs": "API-dokumentation (Swagger)"
+      },
+      "readOnlyBadge": "Kun læsning",
+      "twoFactorRequired": "API-nøgler kan kun oprettes med totrinsgodkendelse.",
+      "planRequired": "Denne funktion er en del af en højere plan. Vælg en under Plan og betaling.",
+      "mcp": {
+        "linkTitle": "MCP / AI-assistenter",
+        "linkDescription": "Forbind Claude, Cursor eller en anden AI-assistent med Billanta via en API-nøgle.",
+        "title": "MCP / AI-assistenter",
+        "description": "Via MCP kan en AI-assistent læse dine data i Billanta og forberede udkast. Det eneste, den behøver, er en API-nøgle.",
+        "backToKeys": "Tilbage til API-nøgler",
+        "url": {
+          "title": "MCP-serverens URL",
+          "description": "Giv denne URL til din assistent. Nøglen sendes i Authorization-headeren."
+        },
+        "step1": {
+          "title": "Opret en API-nøgle",
+          "body": "Generér en ny nøgle under API-nøgler. Skal assistenten kun læse og svare på spørgsmål, så sæt hak ved Kun læsning. For at oprette kontakter, fakturaudkast og udgifter skal den have en nøgle med læse- og skriveadgang.",
+          "link": "Gå til API-nøgler"
+        },
+        "step2": {
+          "title": "Forbind assistenten",
+          "claudeCode": "Claude Code: kør denne kommando i en terminal, og sæt din nøgle ind i stedet for sk_live_...",
+          "desktop": "Claude Desktop, Cursor og andre: tilføj denne post til MCP-serverens konfiguration. Nøglen skal kun i variablen BILLANTA_API_KEY.",
+          "desktopHint": "I Claude Desktop finder du konfigurationen under Settings → Developer → Edit config, i Cursor under Settings → MCP. Genstart appen efter at have gemt. mcp-remote hentes af npx, så Node.js skal være installeret."
+        },
+        "step3": {
+          "title": "Prøv det",
+          "body": "Spørg for eksempel: „Hvilke fakturaer er forfaldne?“ eller „Lav et fakturaudkast til Novák s.r.o. for 10 timers rådgivning.“ Du finder udkastet blandt dine fakturaer med status Venter på gennemsyn."
+        },
+        "can": {
+          "title": "Hvad assistenten kan",
+          "read": "Læse fakturaer, kontakter, udgifter, banktransaktioner og oversigten.",
+          "contacts": "Oprette og redigere kontakter og slå en virksomhed op i erhvervsregistret.",
+          "drafts": "Forberede eller redigere et fakturaudkast. Udkastet venter på dit gennemsyn.",
+          "expenses": "Registrere en udgift, som du selv tjekker.",
+          "settings": "Redigere grundlæggende virksomhedsoplysninger og fakturaindstillinger, f.eks. forfaldsdage eller nummerformater."
+        },
+        "cannot": {
+          "title": "Hvad assistenten ikke kan",
+          "issue": "Udstede eller sende en faktura eller markere den som sendt. Det gør du altid selv i appen.",
+          "bank": "Ændre bankkontoen, betalingsoplysningerne eller den e-mail, fakturaer sendes fra.",
+          "delete": "Slette noget.",
+          "admin": "Administrere API-nøgler, teamet, betaling eller webhooks."
+        },
+        "security": {
+          "title": "Behandl nøglen som en adgangskode",
+          "body": "Alle med din nøgle kan se din virksomheds data. Hold den ude af delte filer og repositories. Hvis den slipper ud, så tilbagekald den straks under API-nøgler, og opret en ny."
+        }
+      },
+      "ordersBadge": "udsteder ordrefakturaer"
+    },
+    "backup": {
+      "title": "Backupdestinationer",
+      "description": "Hvor dine virksomhedsdata automatisk sikkerhedskopieres.",
+      "empty": "Ingen backupdestinationer konfigureret endnu.",
+      "addTitle": "Tilføj en backupdestination",
+      "columns": {
+        "schedule": "Plan",
+        "lastRun": "Sidste kørsel"
+      },
+      "typeGoogleDrive": "Google Drive",
+      "typeWebhook": "Webhook",
+      "typeLocal": "Lokal download",
+      "scheduleDaily": "Dagligt",
+      "scheduleWeekly": "Ugentligt",
+      "scheduleManual": "Manuelt",
+      "neverRun": "Ikke kørt endnu",
+      "statusActive": "Aktiv",
+      "statusInactive": "Inaktiv",
+      "lastRunSuccess": "Gennemført",
+      "lastRunFailed": "Mislykkedes",
+      "runNow": "Kør nu",
+      "runningNow": "Kører…",
+      "delete": "Slet",
+      "deleting": "Sletter…",
+      "confirmDelete": "Slet denne backupdestination? Dens kørselshistorik slettes også.",
+      "connectGoogleDrive": {
+        "button": "Forbind Google Drev",
+        "connecting": "Viderestiller til Google…",
+        "connectedBanner": "Google Drev er forbundet.",
+        "errorBanner": "Forbindelsen til Google Drev mislykkedes: {error}",
+        "description": "Til en mappe i dit Google Drev. Billanta ser kun de filer, den selv opretter.",
+        "unavailable": "Google Drev er ikke konfigureret på denne server."
+      },
+      "addLocal": {
+        "button": "Tilføj lokal download",
+        "description": "En fil til download, køres manuelt.",
+        "adding": "Tilføjer…"
+      },
+      "addWebhook": {
+        "button": "Tilføj webhook",
+        "title": "Tilføj en webhook-destination",
+        "description": "Sender data som signeret JSON til din URL.",
+        "urlLabel": "Webhook-URL",
+        "urlPlaceholder": "https://example.com/faktur-webhook",
+        "urlHint": "Data sendes med POST til denne adresse som signeret JSON (headeren X-Faktur-Signature).",
+        "scheduleLabel": "Plan",
+        "cancel": "Annuller",
+        "submit": "Tilføj",
+        "submitting": "Tilføjer…"
+      },
+      "reveal": {
+        "title": "Webhookens signeringshemmelighed",
+        "warning": "Kopiér hemmeligheden nu – du kan ikke se den igen. Brug den til at verificere headeren X-Faktur-Signature.",
+        "copy": "Kopiér",
+        "copied": "Kopieret",
+        "done": "Færdig",
+        "download": "Download"
+      },
+      "runDone": "Backup gennemført.",
+      "runFailed": "Backuppen kunne ikke gennemføres.",
+      "pause": "Sæt på pause",
+      "resume": "Genoptag",
+      "ownerOnly": "Kun virksomhedens ejer kan sætte backup op.",
+      "loadError": "Backupdestinationerne kunne ikke indlæses.",
+      "typeSftp": "SFTP-server",
+      "sftpFingerprint": "Servernøgle: {fingerprint}",
+      "sftpFingerprintPending": "Servernøglen verificeres ved første backup",
+      "addSftp": {
+        "button": "Tilføj SFTP-server",
+        "description": "Til din egen server, NAS eller hosting. Valgfrit krypteret.",
+        "title": "Ny SFTP-server",
+        "hint": "Billanta forbinder kun for at tage backup: den uploader billanta-zaloha-…db og afbryder. Uden adgangskode genererer vi vores egen SSH-nøgle, som du godkender på serveren. Serverens værtsnøgle huskes ved første forbindelse, og en ændret nøgle stopper backuppen.",
+        "host": "Server",
+        "port": "Port",
+        "username": "Bruger",
+        "path": "Mappe",
+        "pathHint": "En relativ sti er relativ til brugerens hjemmemappe. En manglende mappe oprettes.",
+        "password": "Adgangskode (valgfrit)",
+        "passwordHint": "Vi anbefaler at lade den stå tom og bruge den nøgle, der vises efter gem. Adgangskoder gemmes krypteret."
+      },
+      "sftpKey": {
+        "title": "Godkend denne nøgle på serveren",
+        "instructions": "Tilføj linjen til brugerens ~/.ssh/authorized_keys på serveren. Det er kun den offentlige halvdel; den private nøgle forbliver krypteret hos os.",
+        "later": "Du kan altid vise nøglen igen fra tabellen (SSH-nøgle).",
+        "show": "SSH-nøgle"
+      },
+      "encryption": {
+        "button": "Kryptering",
+        "title": "Kryptering af backupfiler",
+        "hint": "Filerne krypteres med age (age-encryption.org), før de forlader Billanta, så hverken serveradministratoren eller Google kan læse dem uden din nøgle eller adgangsfrase. Mist dem ikke – uden dem kan en backup ikke gendannes.",
+        "mode": {
+          "none": "Ingen kryptering",
+          "key": "age offentlig nøgle",
+          "passphrase": "Adgangsfrase"
+        },
+        "keyLabel": "Offentlig nøgle (age1…)",
+        "keyHint": "Opret en nøgle med age-keygen -o klic.txt. Indsæt kun linjen „public key: age1…“ her, og gem klic.txt selv.",
+        "passphraseLabel": "Adgangsfrase til backup",
+        "passphraseHint": "Mindst 12 tegn. Den gemmes krypteret, så backups kan krypteres automatisk, og den vises aldrig igen.",
+        "decryptKey": "Sådan dekrypterer du:",
+        "decryptPassphrase": "Sådan dekrypterer du:",
+        "save": "Gem",
+        "saving": "Gemmer…",
+        "saved": "Kryptering gemt.",
+        "badgeKey": "Krypteret med nøgle",
+        "badgePassphrase": "Krypteret med adgangsfrase"
+      },
+      "twoFactorRequired": "Backupdestinationer kan kun forbindes med totrinsgodkendelse."
+    },
+    "ai": {
+      "title": "AI",
+      "lead": "Hvad der driver forudfyldning af fakturaer og andre AI-funktioner.",
+      "loadError": "AI-indstillingerne kunne ikke indlæses.",
+      "keyTitle": "Din Anthropic API-nøgle",
+      "keyHint": "Opret en nøgle på console.anthropic.com → API Keys. Du betaler så Anthropic direkte efter forbrug, uden dagligt loft. Vi verificerer nøglen, før vi gemmer den.",
+      "keySave": "Gem og brug",
+      "keyRemove": "Fjern nøgle",
+      "keyStorage": "Nøglen gemmes krypteret (AES-256) og vises aldrig i fuld længde. Model: {model}.",
+      "modeTitle": "AI-kilde",
+      "modeHint": "Egen nøgle = faktureres til din Anthropic-konto, intet loft. Billanta AI = vores nøgle med dagligt loft. Fra = ingen data sendes til AI.",
+      "own": {
+        "title": "Egen nøgle",
+        "saved": "Gemt nøgle …{last4}",
+        "needsKey": "Gem først en nøgle ovenfor."
+      },
+      "platform": {
+        "title": "Billanta AI",
+        "limit": "Op til {limit} forudfyldninger om dagen",
+        "unavailable": "Ikke konfigureret på denne server."
+      },
+      "off": {
+        "title": "Fra",
+        "note": "AI-funktioner er skjult."
+      },
+      "apiTitle": "Via API'et",
+      "apiHint": "Samme forudfyldning findes i det offentlige API: kald det med en nøgle fra Indstillinger → API-nøgler. Det bruger den AI-kilde, der er valgt ovenfor; intet gemmes.",
+      "apiExample": "faktura 27604977, 3 timers rådgivning à 1500",
+      "saved": "Gemt.",
+      "errors": {
+        "ai_key_invalid": "Nøglen virker ikke – tjek, at den er komplet og starter med sk-ant-.",
+        "ai_key_no_model_access": "Nøglen virker, men har ikke adgang til den krævede model.",
+        "ai_key_missing": "Gem først en nøgle.",
+        "ai_provider_unavailable": "Nøglen kunne ikke verificeres lige nu, prøv igen om lidt.",
+        "not_allowed": "Kun virksomhedens ejer eller en administrator kan ændre AI-indstillingerne.",
+        "save_failed": "Kunne ikke gemme."
+      }
+    },
+    "backToSettings": "Tilbage til indstillinger",
+    "hub": {
+      "title": "Indstillinger",
+      "description": "Konto, virksomhed, data og integrationer.",
+      "groups": {
+        "account": "Konto og virksomhed",
+        "data": "Data",
+        "integrations": "Integrationer",
+        "personal": "Min konto",
+        "company": "Virksomhed",
+        "invoicing": "Fakturering"
+      },
+      "items": {
+        "profile": {
+          "title": "Min profil",
+          "description": "Navn, login, sprog og tema"
+        },
+        "company": {
+          "title": "Virksomhedsoplysninger",
+          "description": "Adresse, virksomhedsnummer, bankkonto"
+        },
+        "team": {
+          "title": "Team",
+          "description": "Kolleger, revisor og rettigheder"
+        },
+        "billing": {
+          "title": "Abonnement",
+          "description": "Plan og betalinger for tjenesten"
+        },
+        "exports": {
+          "title": "Eksport til revisor",
+          "description": "Filer til din revisor og selvangivelser"
+        },
+        "backup": {
+          "title": "Sikkerhedskopier",
+          "description": "Automatiske sikkerhedskopier af data"
+        },
+        "channels": {
+          "title": "Telegram og WhatsApp",
+          "description": "Fakturaer via talebesked"
+        },
+        "ai": {
+          "title": "AI-assistent",
+          "description": "AI-kilde og din egen API-nøgle"
+        },
+        "apiKeys": {
+          "title": "API-nøgler",
+          "description": "Forbind en webshop eller dit eget system"
+        },
+        "invoices": {
+          "title": "Fakturaer",
+          "description": "Formularfelter og standardværdier"
+        },
+        "modules": {
+          "title": "Moduler og virksomhedstype",
+          "description": "Slå kun det til, du bruger"
+        },
+        "notifications": {
+          "title": "Notifikationer",
+          "description": "Klokke- og browsernotifikationer"
+        },
+        "emails": {
+          "title": "E-mails",
+          "description": "Tekster i faktura- og rykkermails"
+        },
+        "variables": {
+          "title": "Variabler",
+          "description": "Pladsholdere til e-mails og noter"
+        },
+        "integrations": {
+          "title": "Integrationer",
+          "description": "Kalender, RSS og webhooks"
+        },
+        "paymentMethods": {
+          "title": "Betalingsmetoder",
+          "description": "PayPal, modregning, betalingslink…"
+        },
+        "publicProfile": {
+          "title": "Offentlig profil",
+          "description": "Et visitkort på din egen adresse"
+        },
+        "import": {
+          "title": "Import fra et andet system",
+          "description": "Fra Fakturoid, iDoklad, Excel…"
+        },
+        "companies": {
+          "title": "Mine virksomheder",
+          "description": "Skift mellem virksomheder"
+        },
+        "activity": {
+          "title": "Aktivitetslog",
+          "description": "Hvem ændrede hvad og hvornår"
+        },
+        "numbering": {
+          "title": "Dokumentnummerering",
+          "description": "Formater for dokumentnumre"
+        },
+        "referrals": {
+          "title": "Inviter og optjen kreditter",
+          "description": "Anbefal os, og optjen kreditter"
+        },
+        "security": {
+          "title": "Sikkerhed",
+          "description": "Totrinsgodkendelse"
+        },
+        "emailNotifications": {
+          "title": "E-mailnotifikationer",
+          "description": "Hvilke e-mails du får"
+        },
+        "accountantProfile": {
+          "title": "Revisorprofil",
+          "description": "Katalog og partnerprogram"
+        },
+        "confidential": {
+          "title": "Fortrolig tilstand",
+          "description": "Kryptér dokumenter, bilag, kontakter og beløb i browseren"
+        },
+        "eet": {
+          "title": "EET",
+          "description": "Registrering af kontantsalg (EET 2.0)"
+        },
+        "payoutImports": {
+          "title": "Udbetalinger fra platforme",
+          "description": "Tebex, BuiltByBit, Herohero, Forendors…"
+        },
+        "connectedApps": {
+          "title": "Forbundne apps",
+          "description": "Webshops og platforme forbundet med din virksomhed"
+        },
+        "marketplaces": {
+          "title": "Markedspladser",
+          "description": "Ordrer fra Allegro, Kaufland og eMAG som fakturaer"
+        }
+      },
+      "managedByAdmins": "Virksomhedsoplysninger, teamet, abonnementet og andre virksomhedsindstillinger administreres af ejeren eller en administrator."
+    },
+    "profile": {
+      "title": "Min profil",
+      "description": "Dine personlige oplysninger og login. Virksomhedsoplysninger findes under Virksomhed.",
+      "memberSince": "Medlem siden {date}",
+      "personal": "Personlige oplysninger",
+      "name": "Fulde navn",
+      "namePlaceholder": "Jens Hansen",
+      "email": "E-mail",
+      "save": "Gem",
+      "nameSaved": "Navn gemt.",
+      "changePassword": "Skift adgangskode",
+      "setPassword": "Angiv en adgangskode",
+      "setPasswordHint": "Du logger ind med Google eller Seznam. Med en adgangskode kan du også logge ind med e-mail.",
+      "currentPassword": "Nuværende adgangskode",
+      "newPassword": "Ny adgangskode",
+      "confirmPassword": "Gentag ny adgangskode",
+      "passwordRules": "Mindst 8 tegn.",
+      "passwordSaved": "Adgangskode ændret.",
+      "signInMethods": "Loginmetoder",
+      "methodPassword": "E-mail og adgangskode",
+      "active": "Aktiv",
+      "notSet": "Ikke angivet",
+      "linked": "Forbundet",
+      "preferences": "Sprog og udseende",
+      "language": "Appens sprog",
+      "theme": "Tema",
+      "errors": {
+        "not_signed_in": "Du er ikke logget ind.",
+        "name_too_long": "Navnet er for langt.",
+        "too_short": "Adgangskoden skal være på mindst 8 tegn.",
+        "wrong_current": "Den nuværende adgangskode er forkert.",
+        "mismatch": "De nye adgangskoder stemmer ikke overens.",
+        "invalid_email": "Indtast en gyldig e-mail.",
+        "same_email": "Det er din nuværende e-mail.",
+        "email_taken": "Denne e-mail bruges allerede af en anden konto.",
+        "send_failed": "E-mailen kunne ikke sendes, prøv igen senere.",
+        "confirm_mismatch": "Bekræftelses-e-mailen stemmer ikke.",
+        "last_admin": "Du er den sidste administrator i {company}. Giv først administratorrollen til et andet medlem.",
+        "issued_in_shared": "Du har udstedt dokumenter i den delte virksomhed {company}, så du kan ikke fjernes. Kontakt de andre medlemmer.",
+        "delete_failed": "Sletningen mislykkedes, prøv igen.",
+        "reauth_required": "Af sikkerhedshensyn skal du logge ind igen før denne ændring: log ud, log ind igen, og prøv igen inden for 10 minutter.",
+        "too_long": "Adgangskoden er for lang. Den må højst være 72 bytes (lidt mindre med tegn med accenter)."
+      },
+      "cancel": "Annuller",
+      "emailChange": {
+        "button": "Skift",
+        "hint": "Din e-mail bruges til login. Bekræft en ændring via linket, der sendes til den nye adresse.",
+        "title": "Skift login-e-mail",
+        "body": "Vi sender et bekræftelseslink til den nye adresse (gyldigt i 1 time). Indtil du åbner det, logger du fortsat ind med den nuværende e-mail.",
+        "newEmail": "Ny e-mail",
+        "submit": "Send bekræftelse",
+        "sent": "Vi har sendt et bekræftelseslink til {email}."
+      },
+      "danger": {
+        "title": "Slet konto",
+        "body": "Sletter din konto permanent. Virksomheder, hvor du er eneste medlem, slettes sammen med alle deres dokumenter.",
+        "button": "Slet konto",
+        "modalTitle": "Vil du virkelig slette din konto?",
+        "modalBody": "Dette kan ikke fortrydes.",
+        "pointSolo": "Virksomheder, hvor du er eneste medlem, slettes med deres fakturaer, kontakter og udgifter.",
+        "pointShared": "Fra delte virksomheder bliver du kun fjernet; de andre medlemmer mister intet.",
+        "pointBackup": "Download først en sikkerhedskopi af dine data (Indstillinger → Sikkerhedskopier). Skattedokumenter skal arkiveres i 10 år.",
+        "typeEmail": "Skriv din e-mail for at bekræfte ({email})",
+        "confirm": "Slet permanent"
+      }
+    },
+    "company": {
+      "title": "Virksomhedsoplysninger",
+      "description": "Disse oplysninger trykkes på hver faktura som leverandør.",
+      "loadError": "Dine virksomhedsoplysninger kunne ikke indlæses.",
+      "readOnly": "Kun en ejer eller administrator kan ændre virksomhedsoplysningerne.",
+      "sections": {
+        "identity": "Identifikation",
+        "identityHint": "Indtast virksomhedsnummeret (IČO), og hent resten fra ARES.",
+        "address": "Registreret adresse",
+        "contact": "Kontakt",
+        "contactHint": "Vises i fakturaens hoved.",
+        "bank": "Bankkonto",
+        "bankHint": "Bruges til QR-betalingskoden på fakturaer.",
+        "defaults": "Standardværdier for fakturaer",
+        "defaultsHint": "Forudfyldes på hver ny faktura; kan ændres pr. faktura."
+      },
+      "ico": "Virksomhedsnummer (IČO)",
+      "dic": "Momsnummer (DIČ)",
+      "companyName": "Navn (kort)",
+      "legalName": "Juridisk navn",
+      "vatPayer": "Momsbetaler",
+      "vatPayerHint": "Fakturaer udstedes med moms og momsoversigt. Ikke-momsbetalere får en note „Ikke momsbetaler“ på fakturaen.",
+      "vatStatus": {
+        "title": "Momsstatus",
+        "payer": "Momsbetaler",
+        "payerHint": "Du fakturerer med moms og indsender momsangivelser og kontrolerklæringer.",
+        "identified": "Identificeret person",
+        "identifiedHint": "Ikke momsbetaler, men du betaler moms af annoncer og tjenester købt i udlandet.",
+        "non_payer": "Ikke momsbetaler",
+        "non_payerHint": "Du fakturerer uden moms og indsender ingen momsangivelser.",
+        "dicHint": "Har du et momsnummer, men er ikke momsbetaler? Køber du annoncer eller tjenester i udlandet (Google, Meta), er du sandsynligvis en identificeret person. ARES viser det ikke, så tjek det med dit skattekontor.",
+        "suggest": {
+          "payer": "{source} angiver dig som momsbetaler.",
+          "non_payer": "{source} angiver dig ikke som momsbetaler.",
+          "registry": "Registret over momsbetalere",
+          "apply": "Sæt til: {status}"
+        },
+        "pack": {
+          "title": "{tax}-registrering",
+          "payer": "Registreret for {tax}",
+          "payerHint": "Du opkræver {tax} på dine fakturaer og indsender {tax}-angivelser.",
+          "non_payer": "Ikke registreret for {tax}",
+          "non_payerHint": "Du fakturerer uden {tax}.",
+          "none": "Dit land har ingen moms eller GST, så dine fakturaer har ingen afgift."
+        }
+      },
+      "advances": {
+        "title": "Månedlige forskud",
+        "hint": "Hvert beløb gælder fra den valgte måned, indtil en nyere række erstatter det. Behold de ældre rækker: oversigten, kalenderen og årsoverslaget bruger dem for tidligere måneder. Et tomt felt beholder beløbet fra rækken før, 0 betyder intet at betale.",
+        "social": "Social sikring",
+        "health": "Sygesikring",
+        "flat_tax": "Paušální daň eller forskud på indkomstskat",
+        "short": {
+          "social": "social",
+          "health": "syge",
+          "flat_tax": "paušál"
+        },
+        "from": "Gælder fra",
+        "current": "Nuværende",
+        "inherit": "uændret",
+        "add": "Nyt beløb fra…",
+        "remove": "Slet rækken fra {month}",
+        "empty": "Ingen forskud endnu. Tilføj et beløb og den måned, det gælder fra.",
+        "duplicate": "En anden række bruger allerede denne måned.",
+        "minimum": "Lovpligtigt minimum fra {from}: {amounts}.",
+        "useMinimum": "Brug",
+        "errors": {
+          "month": "Udfyld den måned, hver række gælder fra.",
+          "duplicate": "To rækker har samme måned. Slå dem sammen til én.",
+          "amount": "Forskud skal være tal fra 0 til 10.000.000.",
+          "secondary_activity_period_invalid": "Bibeskæftigelsen kan ikke slutte, før den begynder."
+        },
+        "flatTaxLabel": {
+          "flat": "Paušální daň",
+          "advance": "Forskud på indkomstskat",
+          "unknown": "Paušální daň / skatteforskud"
+        },
+        "regime": {
+          "flatTax": "Er du i ordningen med paušální daň?",
+          "flatTaxHint": "I ordningen med paušální daň betaler du ét månedligt beløb, der dækker indkomstskat, social sikring og sygesikring. Du betaler ikke separate forskud på sikringerne.",
+          "activity": "Hoved- eller bibeskæftigelse?",
+          "activityHint": "Selvstændig virksomhed er en bibeskæftigelse, når du også har et job, studerer eller modtager pension eller forældreydelse. Minimumsforskuddet på social sikring er så lavere, og der er intet minimumsforskud på sygesikring.",
+          "yes": "Ja",
+          "no": "Nej",
+          "main": "Hovedbeskæftigelse",
+          "secondary": "Bibeskæftigelse",
+          "secondaryFrom": "Bibeskæftigelse fra",
+          "secondaryTo": "Til",
+          "secondaryPeriodHint": "Valgfrit, for eksempel hvis du kun er studerende indtil en bestemt dag. Et tomt felt betyder ingen grænse. Uden for denne periode tæller aktiviteten som hovedbeskæftigelse."
+        },
+        "minimumAsk": {
+          "flatTax": "For at vise det lovpligtige minimum skal du fortælle os, om du er i ordningen med paušální daň:",
+          "activity": "For at vise det lovpligtige minimum skal du fortælle os, om din selvstændige virksomhed er hoved- eller bibeskæftigelse:"
+        },
+        "useMinimumHint": "Udfylder det lovpligtige minimum i rækken. Andre tomme felter sættes til 0."
+      },
+      "street": "Gade og nummer",
+      "city": "By",
+      "postalCode": "Postnummer",
+      "country": "Land",
+      "email": "E-mail",
+      "phone": "Telefon",
+      "website": "Websted",
+      "registryNote": "Registrering",
+      "registryNotePlaceholder": "Registreret i handelsregistret, Prag, afdeling C, indlæg …",
+      "accountNumber": "Kontonummer",
+      "bankCode": "Bankkode",
+      "defaultLocale": "Fakturasprog",
+      "defaultDueDays": "Forfald (dage)",
+      "defaultPaymentMethod": "Betalingsmetode",
+      "defaultNoteBelow": "Tekst under linjer",
+      "defaultNotePlaceholder": "Tak for samarbejdet.",
+      "aresLoaded": "Hentet fra ARES – tjek og gem.",
+      "aresNotFound": "Ingen virksomhed med dette nummer i ARES.",
+      "aresFailed": "Opslag i ARES mislykkedes",
+      "unsaved": "{count, plural, one {# ikke-gemt ændring} other {# ikke-gemte ændringer}}",
+      "noChanges": "Alt er gemt",
+      "discard": "Kassér",
+      "save": "Gem ændringer",
+      "saved": "Virksomhedsoplysninger gemt.",
+      "saveFailed": "Kunne ikke gemme",
+      "accounts": {
+        "title": "Andre bankkonti",
+        "hint": "F.eks. en EUR-konto – bruges automatisk på fakturaer i den valuta.",
+        "add": "Tilføj konto",
+        "addTitle": "Ny bankkonto",
+        "editTitle": "Rediger konto",
+        "edit": "Rediger",
+        "delete": "Slet",
+        "label": "Navn",
+        "labelPlaceholder": "F.eks. Wise EUR",
+        "accountNumber": "Kontonummer",
+        "bankCode": "Bankkode",
+        "currency": "Automatisk for valuta",
+        "currencyNone": "Kun når den vælges manuelt",
+        "currencyHint": "Fakturaer i denne valuta får denne konto, medmindre du vælger en anden på fakturaen.",
+        "autoFor": "auto {currency}",
+        "needAccount": "Udfyld et IBAN eller et kontonummer med bankkode.",
+        "saved": "Konto gemt",
+        "deleted": "Konto slettet",
+        "saveFailed": "Kunne ikke gemme",
+        "deleteTitle": "Slet bankkonto?",
+        "deleteBody": "„{label}“ fjernes. Fakturaer, der brugte den, skifter til det automatiske valg.",
+        "cancel": "Annuller",
+        "save": "Gem"
+      },
+      "logo": {
+        "title": "Logo",
+        "hint": "Trykkes øverst til højre på fakturaer. PNG eller JPG op til 512 kB, liggende format virker bedst.",
+        "upload": "Upload logo",
+        "replace": "Erstat",
+        "remove": "Fjern",
+        "alt": "Virksomhedens logo",
+        "saved": "Logo gemt",
+        "removed": "Logo fjernet",
+        "badType": "Logoet skal være PNG eller JPG.",
+        "tooBig": "Logoet er større end 512 kB.",
+        "failed": "Upload mislykkedes (HTTP {status})"
+      },
+      "companyNameHint": "Et kort navn til appen og e-mails (f.eks. „Novák Design“). Fakturaer viser det juridiske navn.",
+      "legalNameHint": "Præcis som i erhvervsregistret – trykkes på fakturaer som leverandør. For en enkeltmandsvirksomhed er det dit fulde navn (med eventuelt tillæg).",
+      "countryHint": "Landekode på to bogstaver: CZ, SK, DE…",
+      "registryNoteHint": "Virksomheder i handelsregistret skal angive det på fakturaer. Enkeltmandsvirksomheder kan lade feltet stå tomt.",
+      "ibanHint": "Kontonummer og bankkode er nok – IBAN er primært nødvendigt til betalinger fra udlandet.",
+      "ibanHintSwissQr": "Fakturaer i CHF og EUR får en schweizisk QR-faktura med dette IBAN. Med et QR-IBAN får hver faktura en QR-reference, ellers en RF-reference dannet ud fra fakturanummeret.",
+      "defaultDueDaysHint": "Hvor mange dage efter udstedelse en ny faktura forfalder. Normalt 14.",
+      "defaultsMoved": "Standardværdier for fakturaer findes under",
+      "defaultsLink": "Indstillinger › Fakturaer",
+      "registrySearch": "Find i registret",
+      "registrySearchPlaceholder": "Virksomhedsnavn, selvstændig, virksomhedsnummer eller by",
+      "loadRegistry": "Hent fra registret",
+      "dicKeepHint": "Behold momsnummeret udfyldt, også som ikke-momsbetaler eller identificeret person. Det trykkes på dine dokumenter.",
+      "dataBoxId": "Datová schránka-ID",
+      "dataBoxIdHint": "Syv tegn, f.eks. ab12cd3. Ikke hemmeligt. Forudfyldes i årsoversigten til ČSSZ.",
+      "icoTrialHint": "Når du udfylder IČO, starter din gratis {days}-dages prøveperiode på Plus – intet kort nødvendigt, én gang pr. IČO.",
+      "taxCountry": "Skatteland",
+      "taxCountryValue": "{country} · bogføring i {currency}",
+      "taxCountryHint": "Bestemmer momssatser, bogføringsvaluta og eksport. Den registrerede adresse ændrer det ikke. Du kan ændre det i velkomstopsætningen, indtil du udsteder din første faktura.",
+      "taxCountryLocked": "Skattelandet kan ikke ændres efter den første udstedte faktura.",
+      "taxCountryChange": "Skift",
+      "filingOffices": {
+        "title": "Myndigheder for indberetninger",
+        "hint": "Hvor du indsender selvangivelser og årsopgørelser. Skattekontoret kommer i EPO-XML-filerne (momsangivelse, kontrolerklæring, EU-salgsliste, selvangivelse); sygeforsikringen og socialsikringskontoret forudfylder årsopgørelserne. Det, der står tomt, kan udfyldes ved indsendelse.",
+        "taxOffice": "Skattekontor (finanční úřad)",
+        "taxWorkplace": "Lokalafdeling (územní pracoviště)",
+        "healthInsurer": "Sygeforsikring",
+        "socialOffice": "Socialsikringskontor (OSSZ / PSSZ)",
+        "none": "Ikke valgt",
+        "residence": "Bopæl (for myndigheder)",
+        "residenceHint": "Din faste adresse, hvis den afviger fra virksomhedens adresse. Myndighederne registrerer en person under bopælen, så indberetningerne bruger den i stedet for virksomhedens adresse. Lad feltet stå tomt, hvis den er den samme.",
+        "contact": "Kontakt til myndighederne",
+        "contactHint": "E-mail og telefon, der skrives i indberetningerne (momsangivelse m.fl.). De trykkes ikke på fakturaer. Lad felterne stå tomme for at bruge virksomhedens kontakt."
+      },
+      "taxIdInvalid": "{label} er ikke gyldigt.",
+      "holidayRegion": "Regionale helligdage",
+      "holidayRegionNational": "Kun nationale helligdage",
+      "holidayRegionHint": "Delstaten eller kantonen med egne helligdage. Forfaldsdatoer og skattefrister flyttes til næste arbejdsdag omkring dem."
+    },
+    "team": {
+      "title": "Team",
+      "description": "Hvem har adgang til din virksomheds fakturering.",
+      "loadError": "Teamet kunne ikke indlæses.",
+      "members": "Medlemmer ({count})",
+      "membersHint": "Hvert medlem logger ind med sin egen konto.",
+      "invite": "Inviter medlem",
+      "you": "dig",
+      "since": "siden {date}",
+      "role": "Rolle",
+      "roles": {
+        "owner": "Ejer",
+        "admin": "Administrator",
+        "accountant": "Revisor",
+        "viewer": "Kun læsning"
+      },
+      "roleHints": {
+        "owner": "Oprettede virksomheden, fuld adgang. Kan ikke fjernes.",
+        "admin": "Fuld adgang og administrerer desuden teamet og virksomhedsoplysningerne.",
+        "accountant": "Til din revisor: dokumenter, bank og eksport. Kan ikke ændre teamet eller virksomheden.",
+        "viewer": "Til at se dokumenter og rapporter. Kan ikke ændre teamet eller virksomheden."
+      },
+      "rolesTitle": "Hvad hver rolle kan",
+      "roleChanged": "Rolle ændret.",
+      "remove": "Fjern",
+      "removeTitle": "Fjern medlem?",
+      "removeBody": "{name} mister adgangen til denne virksomhed. Kontoen bliver.",
+      "removed": "Medlem fjernet.",
+      "invitations": "Ventende invitationer ({count})",
+      "expires": "gyldig til {date}",
+      "expired": "Invitationen er udløbet",
+      "revoke": "Tilbagekald",
+      "revoked": "Invitation tilbagekaldt.",
+      "inviteTitle": "Inviter til teamet",
+      "email": "E-mail",
+      "sendInvite": "Send invitation",
+      "inviteSent": "Invitationen er sendt pr. e-mail. Du kan også selv dele linket:",
+      "inviteNotSent": "Vi kunne ikke sende invitationen pr. e-mail. Kopiér linket, og send det selv:",
+      "copied": "Link kopieret.",
+      "done": "Færdig",
+      "cancel": "Annuller",
+      "failed": "Handlingen mislykkedes",
+      "presets": {
+        "admin": "Administrator",
+        "accountant": "Revisor",
+        "invoicer": "Fakturerer",
+        "expenses": "Udgiftsassistent",
+        "auditor": "Skatterådgiver / revisor",
+        "viewer": "Kun læsning",
+        "custom": "Tilpassede rettigheder",
+        "assistant": "Assistent (kun udkast)"
+      },
+      "presetHints": {
+        "admin": "Fuld adgang inklusive teamet, virksomhedsoplysninger og betaling.",
+        "accountant": "Dokumenter, kontakter, udgifter, bank og eksport. Kan ikke ændre teamet eller virksomhedsoplysningerne.",
+        "invoicer": "Udsteder fakturaer og administrerer kontakter, ser banken med kun læseadgang. Ingen udgifter eller eksport.",
+        "expenses": "Registrerer udgifter og kvitteringer, ser fakturaer og kontakter.",
+        "auditor": "Ser alt inklusive bank og eksport, ændrer intet.",
+        "viewer": "Ser fakturaer, kontakter og udgifter. Ingen bank eller eksport.",
+        "custom": "Indstil adgang for hvert område, og fold et område ud for dets enkelte handlinger.",
+        "assistant": "Forbereder fakturaudkast og kontakter. Overlader udstedelse, afsendelse og annullering til dig."
+      },
+      "presetsHint": "Vælg en færdig profil, eller finjustér et medlems adgang pr. område (ikonet med skydeknapper).",
+      "areas": {
+        "title": "Område",
+        "invoices": "Fakturaer",
+        "contacts": "Kontakter",
+        "expenses": "Udgifter",
+        "bank": "Bank",
+        "reports": "Eksport",
+        "projects": "Projekter og tid",
+        "recurring": "Gentagne fakturaer",
+        "settings": "Indstillinger"
+      },
+      "levels": {
+        "none": "Ingen adgang",
+        "read": "Læse",
+        "write": "Redigere"
+      },
+      "editPermissions": "Rediger rettigheder",
+      "editPermissionsFor": "Rettigheder – {name}",
+      "permissionsHint": "Redigere inkluderer læse. Fold et område ud for at slå dets enkelte handlinger til eller fra. Kun administratorer styrer teamet, moduler, sikkerhedskopier og abonnementet.",
+      "save": "Gem",
+      "directory": {
+        "toggle": "Har du ingen revisor? Vælg en verificeret",
+        "hint": "Revisorer fra vores katalog, som vi har gennemgået og godkendt. Inviter udfylder kun e-mailen; du sender stadig selv invitationen.",
+        "region": "Region",
+        "anyRegion": "Alle regioner",
+        "invite": "Inviter",
+        "contact": "Kontakt",
+        "empty": "Ingen i denne region endnu.",
+        "all": "Hele revisorkataloget",
+        "picked": "{email} er udfyldt. Tjek rollen, og send invitationen."
+      },
+      "copyLink": "Kopiér link",
+      "seatLimit": "Din plan har ingen ledige pladser. Plus har 3 brugere, Business 10. Revisorer tæller ikke med (op til 2). Du kan tilføje ekstra brugere under Plan og betaling.",
+      "actions": {
+        "invoices": {
+          "create": "Oprette og redigere udkast",
+          "issue": "Udstede (tildele nummer)",
+          "send": "Sende til kunder og rykke",
+          "cancel": "Annullere og slette"
+        },
+        "expenses": {
+          "create": "Registrere og redigere",
+          "approve": "Godkende (betalte, modtagne e-fakturaer)",
+          "delete": "Slette"
+        },
+        "bank": {
+          "match": "Afstemme betalinger og synkronisere",
+          "connections": "Administrere bankforbindelser"
+        },
+        "reports": {
+          "export": "Downloade eksport"
+        },
+        "settings": {
+          "company": "Virksomhed og bankkonti",
+          "numbering": "Dokumentnummerering",
+          "templates": "Skabeloner, e-mails og variabler",
+          "paymentMethods": "Betalingsmetoder",
+          "integrations": "Integrationer og webhooks",
+          "apiKeys": "API-nøgler"
+        }
+      },
+      "actionHints": {
+        "apiKeys": "En nøgle har fuld adgang til hele virksomheden, uanset hvad disse rettigheder siger."
+      },
+      "actionsCount": "{granted}/{total}",
+      "summaryWithout": "uden: {list}",
+      "locked": {
+        "backup": "Sikkerhedskopier",
+        "billing": "Abonnement",
+        "ownerOnly": "Kun ejeren",
+        "adminsOnly": "Kun ejeren og administratorer"
+      },
+      "fillFromPreset": "Udfyld ud fra",
+      "scope": {
+        "label": {
+          "contacts": "Ser kunder",
+          "invoices": "Ser fakturaer",
+          "expenses": "Ser udgifter"
+        },
+        "all": "Hele virksomheden",
+        "edit_own": "Alle, redigerer kun egne",
+        "own": "Kun egne",
+        "hint": {
+          "contacts": "Kun egne = de kunder, du tildeler medlemmet (Tilhører). Redigerer kun egne = ser alt, men ændrer og sletter kun egne.",
+          "invoices": "Kun egne = fakturaer, medlemmet har oprettet, og fakturaer til medlemmets kunder. Redigerer kun egne = ser alt, men ændrer og sletter kun egne.",
+          "expenses": "Kun egne = udgifter, medlemmet har registreret, og udgifter fra medlemmets leverandører. Redigerer kun egne = ser alt, men ændrer og sletter kun egne."
+        },
+        "ownerOnly": "Kun virksomhedens ejer kan ændre dette.",
+        "refused": "Kun virksomhedens ejer kan ændre dette.",
+        "summaryOwn": "kun egne: {list}",
+        "summaryEditOwn": "redigerer kun egne: {list}"
+      }
+    },
+    "exports": {
+      "title": "Eksport til revisor",
+      "description": "Dokumenter for en periode, klar til din revisor.",
+      "period": "Periode",
+      "modes": {
+        "month": "Måned",
+        "quarter": "Kvartal",
+        "year": "År",
+        "range": "Valgfri"
+      },
+      "quarter": "K{q}",
+      "download": "Download",
+      "files": {
+        "invoices": {
+          "title": "Udstedte fakturaer (CSV)",
+          "hint": "Alle udstedte dokumenter med grundlag og moms pr. sats, {source}-kursen og beløbet i {home}. Til Excel og regnskabsprogrammer."
+        },
+        "expenses": {
+          "title": "Udgifter (CSV)",
+          "hint": "Modtagne fakturaer og kvitteringer med leverandør og moms."
+        },
+        "pohoda": {
+          "title": "Pohoda (XML)",
+          "hint": "Udstedte og modtagne fakturaer til import i Pohoda (dataPack)."
+        },
+        "moneyS3": {
+          "title": "Money S3 (XML)",
+          "hint": "Udstedte og modtagne fakturaer til Money S3 (File → Import → XML)."
+        }
+      },
+      "accountantHint": "En revisor med rollen Revisor kan downloade eksporten, når der er brug for det.",
+      "inviteAccountant": "Inviter revisor",
+      "vat": {
+        "title": "Tjekkiske momsindberetninger",
+        "hint": "XML-filer til import i EPO på den tjekkiske skatteportal. Dokumenter fordeles efter afgiftspligtigt tidspunkt; udenlandske valutaer bruger ČNB's kurs.",
+        "monthly": "Månedlig",
+        "quarterly": "Kvartalsvis",
+        "quarter": "K{q}",
+        "download": "Download XML",
+        "files": {
+          "dp3": {
+            "title": "Momsangivelse",
+            "hint": "DPHDP3 – udgående moms, fradrag, skyldig moms."
+          },
+          "kh1": {
+            "title": "Kontrolerklæring",
+            "hint": "DPHKH1 – dokumenter over 10.000 CZK specificeret (A.4, B.2), resten samlet."
+          },
+          "shv": {
+            "title": "EU-salgsliste",
+            "hint": "DPHSHV – tjenesteydelser til momsregistrerede kunder i andre EU-lande."
+          }
+        },
+        "nothingToReport": "Ingen EU-leverancer i denne periode – ingen EU-salgsliste skal indsendes.",
+        "missingDic": "Tilføj din virksomheds momsnummer under Indstillinger – indberetningerne kræver det.",
+        "rateUnavailable": "ČNB's valutakurs kunne ikke indlæses. Prøv igen om lidt.",
+        "failed": "Filen kunne ikke genereres.",
+        "disclaimer": "Gennemse filen i EPO før indsendelse. Skattekontoret tages fra Indstillinger → Virksomhedsoplysninger; er det ikke angivet, vælger du det i EPO. EU-leverancer indberettes som tjenesteydelser (kode 3); dokumenter uden leverandørens momsnummer går i B.3.",
+        "formVersions": "Eksporten danner XML i versionerne DPHDP3 {dp3}, DPHKH1 {kh1} og DPHSHV {shv}. Vi tjekkede senest reglerne og formularversionerne {date}.",
+        "officialLink": "Aktuelle oplysninger fra den tjekkiske skatteforvaltning",
+        "guideLink": "Vejledning til indsendelse",
+        "sk": {
+          "title": "Slovakiske momsindberetninger",
+          "hint": "XML-filer til e-indberetningstjenesten eDane hos den slovakiske skatteforvaltning. Dokumenter fordeles efter afgiftspligtigt tidspunkt; udenlandske valutaer bruger ECB's kurs fra dagen før (§ 26 i lov nr. 222/2004 Sml.).",
+          "files": {
+            "dph": {
+              "title": "Momsangivelse",
+              "hint": "DPHv25 – udgående moms pr. sats, fradrag for indgående moms, skyldig moms (§ 78)."
+            },
+            "kv": {
+              "title": "Kontrolerklæring",
+              "hint": "KVDPHv25 – fakturaer pr. kunde og leverandør (A.1, A.2, B.2), forenklede fakturaer samlet, rettelser i C.1 (§ 78a)."
+            },
+            "sv": {
+              "title": "EU-salgsliste",
+              "hint": "SVDPHv20 – tjenesteydelser til momsregistrerede kunder i andre EU-lande (§ 80)."
+            }
+          },
+          "nothingToReport": "Ingen EU-leverancer i denne periode – ingen EU-salgsliste skal indsendes.",
+          "missingDic": "Tilføj din virksomheds slovakiske momsnummer (SK efterfulgt af 10 cifre) under Indstillinger – indberetningerne kræver det.",
+          "rateUnavailable": "ECB's valutakurs kunne ikke indlæses. Prøv igen om lidt.",
+          "disclaimer": "Gennemse filen i eDane før indsendelse, og udfyld skattekontoret. EU-leverancer indberettes som tjenesteydelser (kode 2); flyt EU-leverancer af varer (linje 14) og eksport (linje 15) manuelt. Modtagne dokumenter uden leverandørens momsnummer går i B.3.1.",
+          "formVersions": "Eksporten danner XML i versionerne DPHv25, KVDPHv25 og SVDPHv20.",
+          "officialLink": "Aktuelle oplysninger fra den slovakiske skatteforvaltning"
+        },
+        "warnings": {
+          "reverse_charge_code_missing": "Dokumenter uden leverancekode: {documents}. Tilføj koden på dokumentet, og download filen igen, ellers afviser EPO den.",
+          "reverse_charge_dic_missing": "Dokumenter med omvendt betalingspligt uden kundens momsnummer, udeladt af afsnit A.1: {documents}.",
+          "received_reverse_charge_code_missing": "Modtagne dokumenter med omvendt betalingspligt uden leverancekode: {documents}. Tilføj koden på udgiften, og download filen igen, ellers afviser EPO den.",
+          "received_reverse_charge_dic_missing": "Modtagne dokumenter med omvendt betalingspligt uden leverandørens momsnummer, udeladt af afsnit B.1: {documents}.",
+          "received_reverse_charge_number_missing": "Modtagne dokumenter med omvendt betalingspligt uden dokumentnummer (vist efter dato), udeladt af afsnit B.1: {documents}.",
+          "foreign_purchase_unmarked": "Udgifter fra udenlandske leverandører uden omvendt betalingspligt eller uden momssats: {documents}. Er det en tjenesteydelse (f.eks. en annonce), så markér omvendt betalingspligt og satsen på udgiften, og download filen igen."
+        },
+        "identified": {
+          "dp3Hint": "DPHDP3 for måneden – moms af tjenesteydelser købt i udlandet (linje 5 og 6, uden for EU linje 12 og 13) og tjenesteydelser til EU (linje 21), intet fradrag.",
+          "noControlStatement": "En identificeret person indsender ikke kontrolerklæring, kun angivelsen og om nødvendigt EU-salgslisten.",
+          "nothingToReport": "Ingen tjenesteydelser købt i udlandet eller solgt til EU denne måned, så der skal ikke indsendes en angivelse."
+        },
+        "formBlocked": "Skatteforvaltningen har ændret denne formular, og vores eksport opfylder endnu ikke den nye version. Vi har slået download fra, indtil vi har rettet det, og giver dig besked, når den er tilbage.",
+        "confirm": {
+          "title": "Tjek oplysningerne, før du downloader",
+          "back": "Tilbage",
+          "downloadAndOpenEpo": "Download og åbn EPO",
+          "form": "Formular",
+          "period": "Periode",
+          "office": "Skattekontor",
+          "officeMissing": "ikke angivet, du vælger det i EPO",
+          "output": "Udgående moms",
+          "deduction": "Fradrag for indgående moms",
+          "payable": "Moms at betale",
+          "refund": "Overskydende fradrag",
+          "khRows": "Rækker i afsnit A og B",
+          "shvRows": "Rækker",
+          "shvTotal": "Værdi af leverancer",
+          "schemaProblems": "EPO vil sandsynligvis afvise filen, den stemmer ikke med det officielle skema: {problems}. Giv os besked, så retter vi det.",
+          "epoTitle": "Indsendelse via EPO",
+          "epoSteps": [
+            "Vælg i EPO Načíst ze souboru → Můj počítač → Procházet, og vælg den downloadede fil.",
+            "Gå igennem Protokol chyb. Ret fejlene; advarsler er kun til orientering.",
+            "Send den via din datová schránka eller med elektronisk signatur, og gem bekræftelsen."
+          ],
+          "responsibility": "Jeg har tjekket oplysningerne. Billanta danner angivelsen ud fra mine dokumenter, men jeg er ansvarlig for indholdet og for indsendelsen.",
+          "documents": "Dokumenter",
+          "invoices": "Fakturaer",
+          "expenses": "Udgifter"
+        }
+      },
+      "annual": {
+        "title": "Årligt overslag over skat og sikring (tjekkisk selvstændig)",
+        "hint": "Anslår indkomstskat, social sikring og sygesikring samt næste års forskud ud fra de fakturaer og udgifter, der er betalt i året.",
+        "incomeHint": "Fakturaer betalt i året ({invoices}), kreditnotaer fratrukket.",
+        "incomeHintVat": "Fakturaer betalt i året uden moms ({invoices}), kreditnotaer fratrukket.",
+        "actualExpenses": "Faktiske udgifter",
+        "flatExpenses": "Udgifter efter procentsats {rate} %",
+        "profit": "Overskud",
+        "taxBase": "Skattegrundlag",
+        "taxCredit": "Skatteyderfradrag",
+        "incomeTax": "Indkomstskat",
+        "incomeTaxHint": "15 %, 23 % over 36 gennemsnitslønninger. Kun det grundlæggende skatteyderfradrag er anvendt.",
+        "social": "Social sikring",
+        "socialHint": "29,2 % af 55 % af overskuddet, mindst minimumsgrundlaget for hovedbeskæftigelse.",
+        "health": "Sygesikring",
+        "healthHint": "13,5 % af 50 % af overskuddet, mindst halvdelen af gennemsnitslønnen.",
+        "balance": "At betale (+) / overbetalt (−)",
+        "nextAdvance": "Nyt månedligt forskud",
+        "total": "Skat + sikring i alt",
+        "missingRates": "{count, plural, one {# dokument i udenlandsk valuta} other {# dokumenter i udenlandsk valuta}} uden {source}-kurs – udeladt.",
+        "paramsFallback": "Ingen parametre for dette år endnu; bruger {year}.",
+        "downloadCsv": "Download CSV",
+        "epoLink": "EPO-formularer (skatteforvaltningen)",
+        "failed": "Overslaget kunne ikke beregnes.",
+        "disclaimer": "Et groft overslag for hovedbeskæftigelse. Det erstatter ikke selvangivelsen eller opgørelserne til sikringerne.",
+        "paidFromSettings": "Udfyldt ud fra de månedlige forskud i Virksomhedsoplysninger. Du kan ændre det.",
+        "uniformRate": "Udenlandske valutaer omregnes med den ensartede kurs for {year} (gennemsnittet af ČNB's kurser ved månedens udgang). Du kan ændre det under Indstillinger → Fakturaformular.",
+        "titleSk": "Årligt overslag over skat og sikring (slovakisk selvstændig)",
+        "hintSk": "Anslår slovakisk indkomstskat, sygesikring og social sikring ud fra de fakturaer og udgifter, der er betalt i året, i euro."
+      },
+      "epo": {
+        "title": "Sådan indsender du momsangivelse, kontrolerklæring og EU-salgsliste",
+        "lead": "Upload XML-filerne ovenfor til EPO, eller send dem via din datová schránka. Vi guider dig trin for trin gennem den valgte vej. Intet sendes herfra.",
+        "deadlines": {
+          "monthly": "Månedlig indberetning – for {period}",
+          "monthlyHint": "Momsangivelse, kontrolerklæring og EU-salgsliste skal indsendes senest den 25. i den følgende måned; falder det på en weekend eller helligdag, flyttes fristen til næste arbejdsdag.",
+          "quarterly": "Kvartalsvis indberetning – K{q} {year}",
+          "quarterlyHint": "Angivelsen skal indsendes senest den 25. efter kvartalets udløb. Fysiske personer indsender kontrolerklæringen kvartalsvis, selskaber altid månedligt.",
+          "in": "{count, plural, =0 {i dag} one {om # dag} other {om # dage}}"
+        },
+        "channelTitle": "Hvordan vil du indsende?",
+        "channelHint": "Alle med en datová schránka (alle selskaber, selvstændige siden 2023) skal indsende elektronisk. Kontrolerklæringer og EU-salgslister er altid elektroniske.",
+        "channels": {
+          "ds": {
+            "name": "Via datová schránka",
+            "when": "Nemmest, hvis du har en datová schránka: vedhæft blot XML-filen til en besked, ingen signatur nødvendig.",
+            "steps": [
+              "Download XML-filen ovenfor – hver indberetning er en separat fil.",
+              "Vi anbefaler først at indlæse den i EPO (Načíst ze souboru → Kontrola), udfylde skattekontoret og rette advarsler og derefter gemme den som XML igen.",
+              "Log ind i din datová schránka, og skriv en ny besked til dit skattekontor (dets ID står i listen over kontorer).",
+              "Vedhæft én XML-fil pr. besked.",
+              "Send den, og gem leveringskvitteringen."
+            ]
+          },
+          "epo": {
+            "name": "Via EPO",
+            "when": "Skatteforvaltningens webformular. Indsend via din datová schránka (login fra EPO) eller med en kvalificeret elektronisk signatur.",
+            "steps": [
+              "Download XML-filen ovenfor.",
+              "Åbn EPO → Načíst ze souboru → Můj počítač → Procházet, og vælg XML-filen.",
+              "Tjek afsnit D og P: skattekontor, lokalafdeling og kontaktoplysninger.",
+              "Klik på Kontrola, og ret fejl; advarsler er til orientering.",
+              "Vælg Pokračovat v podání → Odeslat přes datovou schránku, eller send med elektronisk signatur.",
+              "Gem bekræftelsen på indsendelsen (PDF) og den sendte XML."
+            ]
+          },
+          "mojeDane": {
+            "name": "Portalen MOJE daně",
+            "when": "For fysiske personer med bank-ID eller eID-kort; indberetningen sendes direkte fra portalen.",
+            "steps": [
+              "Download XML-filen ovenfor.",
+              "Log ind på portalen MOJE daně med dit bank-ID eller eID.",
+              "Vælg i EPO Načíst ze souboru, og upload XML-filen.",
+              "Tjek den, udfyld skattekontoret, og kør Kontrola.",
+              "Indsend med Podat; bekræftelsen ligger i din dokumentoversigt."
+            ]
+          }
+        },
+        "links": {
+          "epo": "Åbn EPO",
+          "mojeDane": "Portalen MOJE daně",
+          "fuList": "Skattekontorernes datová schránka-ID'er"
+        },
+        "tips": {
+          "title": "Før du indsender",
+          "items": [
+            "Dataene kommer fra de fakturaer og udgifter, der er udstedt i Billanta – sørg for, at alle dokumenter for perioden er indtastet.",
+            "En for sent indsendt kontrolerklæring betyder en bøde på 1.000 CZK; en henvendelse fra kontoret skal besvares inden for 5 arbejdsdage.",
+            "Indsend rettelser som en supplerende angivelse eller opfølgende kontrolerklæring ved at ændre indberetningstypen i EPO.",
+            "Usikker? Inviter din revisor til teamet (Indstillinger → Team) – revisoren ser eksporten og kan indsende for dig."
+          ]
+        }
+      },
+      "filings": {
+        "title": "Årlige indberetninger for {year}",
+        "hint": "Selvangivelse, opgørelsen til ČSSZ og værdierne til din sygeforsikring, forudfyldt ud fra årets fakturaer og udgifter. Du downloader, tjekker og indsender dem selv.",
+        "year": "År",
+        "expenses": "Udgifter",
+        "basis": "Bogføring",
+        "basisHint": "Skatteregnskab (daňová evidence) medregner indtægter, når fakturaer betales. Fuld bogføring medregner dem efter leveringsdato (DUZP).",
+        "basisCash": "Skatteregnskab (efter betaling)",
+        "basisAccrual": "Bogføring (efter leveringsdato)",
+        "activity": "Beskæftigelse",
+        "activityHint": "Bibeskæftigelse er for eksempel en virksomhed ved siden af et job eller forældreorlov. Sikringen begynder først over grænsebeløbet.",
+        "activityMain": "Hovedbeskæftigelse",
+        "activitySecondary": "Bibeskæftigelse",
+        "fromMonth": "Selvstændig siden",
+        "taxAdvances": "Betalte forskud på indkomstskat (CZK)",
+        "taxAdvancesHint": "Forskud på indkomstskat betalt for dette år. De fleste selvstændige betaler ingen i de første år.",
+        "spouse": "Brug fradraget for ægtefælle",
+        "spouseHint": "Kun hvis din ægtefælle havde egen indkomst på højst 68.000 CZK i året, og I bor i samme husstand.",
+        "failed": "Data til de årlige indberetninger kunne ikke indlæses.",
+        "rowNo": "linje {n}",
+        "dpfoTitle": "Selvangivelse (DPFO)",
+        "dpfo": {
+          "r101": "Indtægt fra virksomhed (§ 7)",
+          "r102": "Udgifter ({rate} % procentsats eller faktiske)",
+          "r113": "Delskattegrundlag fra virksomhed",
+          "r61": "Skattemæssigt underskud",
+          "r56": "Skattegrundlag, afrundet",
+          "r57": "Skat 15 % / 23 %",
+          "r64": "Skatteyderfradrag",
+          "r65a": "Fradrag for ægtefælle",
+          "r71": "Skat efter fradrag",
+          "r84": "Betalte forskud",
+          "r91": "Rest at betale (minus er en overbetaling)"
+        },
+        "csszTitle": "Opgørelse til ČSSZ (social sikring)",
+        "cssz": {
+          "r24": "Overskud (indtægter minus udgifter)",
+          "r25": "Beregningsgrundlag ud fra overskud",
+          "r27": "Minimumsberegningsgrundlag",
+          "r28": "Beregningsgrundlag",
+          "r32": "Skyldig sikring",
+          "r33": "Betalte forskud",
+          "r34": "Rest at betale (minus er en overbetaling)",
+          "r35": "Nyt månedligt beregningsgrundlag",
+          "r36": "Nyt månedligt forskud"
+        },
+        "csszNotInsured": "Overskuddet fra bibeskæftigelsen forblev under grænsen, så der opstod ingen pensionssikring. Du indsender stadig opgørelsen til ČSSZ med nul i sikring.",
+        "nextUnknown": "Næste års minimumsforskud kendes endnu ikke. Tjek det nye forskud i ČSSZ ePortal.",
+        "healthTitle": "Opgørelse til sygeforsikringen",
+        "health": {
+          "profit": "Overskud",
+          "baseFromProfit": "Halvdelen af overskuddet",
+          "minBase": "Minimumsberegningsgrundlag",
+          "base": "Beregningsgrundlag",
+          "premium": "Sygesikring 13,5 %",
+          "paid": "Betalte forskud",
+          "balance": "Rest at betale (minus er en overbetaling)",
+          "nextAdvance": "Nyt månedligt forskud"
+        },
+        "insurer": "Din sygeforsikring",
+        "healthHowTo": "Siden 2026 kan opgørelsen til sygeforsikringen kun indsendes elektronisk: på forsikringens portal (for eksempel Moje VZP) eller via datová schránka. Sygeforsikringerne har intet fælles XML-format, og VZP modtager en PDF via datová schránka, så vi genererer ingen fil. Kopiér værdierne til venstre over i din sygeforsikrings formular.",
+        "missingRates": "{count, plural, one {# dokument i udenlandsk valuta har} other {# dokumenter i udenlandsk valuta har}} ingen ČNB-kurs og mangler i totalerne.",
+        "personTitle": "Personlige oplysninger til filerne",
+        "personHint": "Skrives kun i den downloadede XML. Vi gemmer dem ikke, og de vises aldrig i sidens adresse.",
+        "person": {
+          "birthNumber": "Personnummer (rodné číslo)",
+          "birthNumberHint": "Indgår både i selvangivelsen og i opgørelsen til ČSSZ.",
+          "taxOffice": "Skattekontorets kode",
+          "taxOfficeHint": "Den trecifrede kode fra EPO, f.eks. 451 for Prag.",
+          "taxWorkplace": "Lokalafdelingens kode",
+          "ossz": "OSSZ-kode",
+          "osszHint": "Den trecifrede kode for dit distrikts socialsikringskontor.",
+          "variableSymbol": "ČSSZ's variable symbol",
+          "variableSymbolHint": "Vises i ČSSZ ePortal eller på dine tidligere forskudsbetalinger.",
+          "dataBox": "Datová schránka-ID",
+          "prefilled": "Kontorkoderne og datová schránka er forudfyldt ud fra adressen og oplysningerne i Virksomhedsoplysninger. Tjek dem; du kan ændre dem.",
+          "remember": "Husk i denne browser",
+          "rememberHint": "Dit personnummer og variable symbol gemmes kun i denne browser og sendes aldrig til vores server. Fjern hakket for at slette dem."
+        },
+        "downloadDpfdp": "Download selvangivelse ({form}, XML)",
+        "dpfdpMissing": "Skatteforvaltningen offentliggør som regel selvangivelsesformularen for {year} i januar {next}.",
+        "downloadCssz": "Download opgørelse til ČSSZ (XML)",
+        "csszMissing": "ČSSZ offentliggør som regel opgørelsesformularen for {year} i starten af {next}.",
+        "print": "Udskriv oversigt",
+        "epoLink": "Skatteforvaltningens EPO",
+        "epoHow": "indlæs filen med „Načíst soubor“, tjek den, og send den.",
+        "csszLink": "ČSSZ ePortal",
+        "csszHow": "upload opgørelsen som XML, eller send den via din datová schránka.",
+        "errors": {
+          "form_not_published": "Myndigheden har endnu ikke offentliggjort formularen for dette år.",
+          "year_not_supported": "Vi har endnu ikke parametrene for dette år.",
+          "invalid_filings_query": "Tjek de oplysninger, du har indtastet; noget har forkert format.",
+          "generic": "Filen kunne ikke oprettes.",
+          "form_blocked": "Skatteforvaltningen har ændret denne formular, og vores eksport opfylder endnu ikke den nye version. Vi har slået download fra, indtil vi har rettet det."
+        },
+        "disclaimer": "Forudfyldt ud fra dokumenterne i appen for den typiske selvstændige (kun indtægt fra virksomhed, grundlæggende fradrag). Dette er ikke skatterådgivning. Tjek alt før indsendelse; du indsender selv via EPO, ČSSZ ePortal, din sygeforsikrings portal eller din datová schránka.",
+        "modes": {
+          "30": "Procentsats 30 % (udlejning)",
+          "40": "Procentsats 40 % (liberale erhverv)",
+          "60": "Procentsats 60 % (næringsvirksomhed)",
+          "80": "Procentsats 80 % (håndværk)",
+          "actual": "Faktiske udgifter"
+        },
+        "schemaProblems": "Filen blev downloadet, men EPO vil sandsynligvis afvise den, den stemmer ikke med det officielle skema: {problems}. Giv os besked, så retter vi det.",
+        "beta": "Beta"
+      }
+    },
+    "invoices": {
+      "title": "Fakturaformular",
+      "description": "Standardværdier, formularfelter, PDF-udseende og rykkere.",
+      "loadError": "Indstillingerne kunne ikke indlæses.",
+      "readOnly": "Kun en ejer eller administrator kan ændre disse indstillinger.",
+      "fieldsTitle": "Synlige felter",
+      "fieldsHint": "Afkrydsede felter er altid synlige i formularen. Et felt, der allerede har en værdi på dokumentet, vises altid.",
+      "rate": {
+        "title": "Valutakurs på fakturaer i udenlandsk valuta",
+        "hint": "Hvordan beløb i udenlandsk valuta omregnes til CZK, separat på fakturaen og i dine rapporter. Kursen gemmes med dokumentet ved udstedelse og ændres ikke derefter.",
+        "invoiceTitle": "På fakturaen",
+        "modes": {
+          "cnb_daily": "ČNB's dagskurs",
+          "none": "Udskriv ikke omregning til {home}",
+          "ecb_daily": "ECB's dagskurs",
+          "official": "Officiel kurs fra {bank}"
+        },
+        "cnbDailyHint": "ČNB-kursen gældende på det afgiftspligtige tidspunkt, som § 38 i den tjekkiske momslov kræver for moms. Hvis ČNB ikke offentliggjorde en kurs den dag, bruges den seneste før. Et dokument med moms bruger altid denne kurs.",
+        "noneHint": "Dokumentet viser ingen omregning til CZK. ČNB-kursen gemmes stadig til dine rapporter.",
+        "noneIdentified": "Gælder kun dokumenter uden moms. Har et dokument moms, udskrives omregningen.",
+        "nonePayer": "En momsbetaler skal vise omregningen til CZK på dokumentet, så denne mulighed er ikke tilgængelig. Fakturaer udstedes med ČNB-kursen.",
+        "reportTitle": "I rapporter og overslaget over indkomstskat",
+        "reportModes": {
+          "daily": "Dagskurs fra dokumentet",
+          "annual": "Ensartet årskurs"
+        },
+        "reportDailyHint": "Hvert dokument omregnes med den kurs, der er gemt på det.",
+        "annualHint": "Den ensartede kurs (jednotný kurz) efter § 38, stk. 1, i den tjekkiske lov om indkomstskat. Vi beregner den selv som gennemsnittet af ČNB's kurser den sidste dag i hver måned, på samme måde som skattemyndigheden (GFŘ) offentliggør den efter årets udgang.",
+        "invoiceStaysDaily": "Fakturaer viser stadig ČNB's dagskurs, fordi momsloven kræver det, og den ensartede kurs bruges kun i dine rapporter.",
+        "computedTitle": "Beregnede ensartede kurser",
+        "computedError": "ČNB-kurserne kunne ikke indlæses lige nu. Rapporter bruger din egen kurs, ellers dokumentets kurs.",
+        "computedEmpty": "Ingen måned er afsluttet endnu, som en kurs kan beregnes ud fra.",
+        "final": "endelig",
+        "running": "foreløbig, {n, plural, one {# måned} other {# måneder}} indtil videre",
+        "computedValue": "Beregnet kurs: {rate} ({status})",
+        "annualTitle": "Din egen kurs for et år",
+        "annualEmpty": "Du behøver ikke indtaste noget. Tilføj kun din egen kurs, hvis du vil have en anden end den beregnede, for eksempel den præcise fra GFŘ's meddelelse.",
+        "annualOverrideHint": "Din kurs har forrang for den beregnede for det år og den valuta.",
+        "year": "År",
+        "currency": "Valuta",
+        "rate": "Kurs",
+        "perUnit": "CZK pr. 1 {currency}",
+        "remove": "Fjern kurs",
+        "duplicate": "Hvert år og hver valuta kan kun angives én gang.",
+        "add": "Tilføj din egen kurs",
+        "hintEur": "Hvordan et beløb i udenlandsk valuta omregnes til EUR. Kursen gemmes med dokumentet ved udstedelse og ændres ikke derefter.",
+        "ecbDailyHint": "ECB's referencekurs fra dagen før det afgiftspligtige tidspunkt (§ 26, stk. 1, i den slovakiske momslov). Slovakisk lov har ingen fast årskurs.",
+        "noneHintEcb": "Dokumentet viser ingen omregning til EUR. ECB-kursen gemmes stadig til dine rapporter.",
+        "nonePayerEcb": "En momsbetaler skal angive momsen i euro på fakturaen (§ 74, stk. 1, litra i, i den slovakiske momslov), så denne mulighed er ikke tilgængelig. Fakturaer udstedes med ECB-kursen.",
+        "hintPack": "Hvordan et beløb i udenlandsk valuta omregnes til {home}. Kursen gemmes med dokumentet ved udstedelse og ændres ikke derefter.",
+        "ecbDailyHintPack": "ECB's referencekurs for dagen (en krydskurs for valutaer uden for euroen). Hvis dit land foreskriver en anden kurs, f.eks. centralbankens, så skriv den ind på dokumentet.",
+        "nonePayerPack": "En momsbetaler skal angive momsen i {home} på fakturaen (artikel 230 i momsdirektivet), så denne mulighed er ikke tilgængelig. Fakturaer udstedes med ECB-kursen.",
+        "noneHintPack": "Dokumentet viser ingen omregning til {home}. ECB-kursen gemmes stadig til dine rapporter.",
+        "officialHintPack": "Den kurs, {bank} offentliggør for det afgiftspligtige tidspunkt, efter dit lands regler. Hvor {bank} ikke har en kurs for den valuta eller dag, bruges ECB's krydskurs, og det står på dokumentet.",
+        "nonePayerOfficial": "En momsbetaler skal angive momsen i {home} på fakturaen (artikel 230 i momsdirektivet), så denne mulighed er ikke tilgængelig. Fakturaer udstedes med kursen fra {bank}.",
+        "noneHintOfficial": "Dokumentet viser ingen omregning til {home}. Kursen fra {bank} gemmes stadig til dine rapporter."
+      },
+      "groups": {
+        "items": "Linjer",
+        "dates": "Datoer og betaling",
+        "details": "Dokumentdetaljer",
+        "notes": "Noter"
+      },
+      "hints": {
+        "itemCode": "En separat kolonne til varenummer, EAN eller katalognummer.",
+        "unit": "stk., timer, m² … udskrives efter antallet.",
+        "discount": "Procentrabat på hver linje.",
+        "taxableSupplyDate": "Ellers bruges udstedelsesdatoen.",
+        "symbols": "Konstant og specifikt symbol til betalinger (VS vises altid).",
+        "orderNumber": "Kundens ordrenummer.",
+        "issuePlace": "Udskrives i dokumentets hoved.",
+        "issuedBy": "Navnet på den person, der udstedte dokumentet, i sidefoden.",
+        "noteAbove": "Indledende tekst over linjetabellen.",
+        "internalNote": "Kun til dig, udskrives aldrig.",
+        "customFields": "Ekstra linjer i hovedet, f.eks. kontrakt- eller projektnummer.",
+        "language": "Det sprog, dokumentet udskrives på."
+      },
+      "resetDefaults": "Nulstil til standardvalg",
+      "defaultsTitle": "Standardværdier",
+      "defaultsHint": "Hver ny tom faktura starter sådan. Kopier og skabeloner beholder deres egne værdier. Du kan ændre alt på fakturaen.",
+      "registryNoteElsewhere": "Registreringen i erhvervsregistret trykkes på hver faktura. Du kan ændre den under",
+      "registryNoteLink": "Virksomhedsoplysninger",
+      "blank": {
+        "currency": "Valuta",
+        "bankAccount": "Bankkonto",
+        "bankAccountPrimary": "Hovedkonto fra virksomhedsoplysninger",
+        "customer": "Kunde",
+        "customerHint": "Praktisk, når du mest fakturerer én kunde. Ét klik ændrer det på fakturaen.",
+        "customerSearch": "Søg i dine kontakter",
+        "customerEmpty": "Ingen kontakt matcher.",
+        "customerNone": "Ingen standardkunde",
+        "customerRemove": "Fjern kunde",
+        "items": "Linjer",
+        "itemsHint": "Linjer, der vises på hver ny faktura, f.eks. et månedligt gebyr. Op til 10.",
+        "itemDescription": "Beskrivelse",
+        "itemQuantity": "Antal",
+        "itemUnit": "Enhed",
+        "itemPrice": "Enhedspris",
+        "itemVat": "Moms",
+        "noVat": "Uden moms",
+        "itemRemove": "Fjern linje",
+        "addItem": "Tilføj linje",
+        "noteAbove": "Tekst over linjerne",
+        "noteAbovePlaceholder": "f.eks. Ydelser for måneden…"
+      },
+      "customLabelsTitle": "Forudindstillede brugerdefinerede felter",
+      "customLabelsHint": "Disse navne tilbydes på hver ny faktura; udfyld bare værdien (maks. 4).",
+      "customLabelPlaceholder": "f.eks. Kontraktnummer",
+      "addLabel": "Tilføj feltnavn",
+      "remove": "Fjern",
+      "save": "Gem",
+      "saved": "Formularindstillinger gemt.",
+      "saveFailed": "Kunne ikke gemme",
+      "lookTitle": "Priser og PDF-udseende",
+      "grossPrices": "Jeg indtaster priser inkl. moms",
+      "grossPricesHint": "Nye fakturaer starter i tilstanden „priser inkl. moms“: skriv slutprisen, så beregner vi nettoprisen. Du kan skifte pr. faktura i formularen.",
+      "accent": "Dokumentets farve",
+      "accentHint": "Farven på titlen og feltet med beløb til betaling i PDF'en. Gælder nyligt downloadede PDF'er.",
+      "accentSample": "Faktura",
+      "secondLanguage": "Tosproget PDF",
+      "secondLanguageHint": "PDF-betegnelser vises også på et andet sprog, f.eks. „Datum vystavení / Issue date“. Praktisk for udenlandske kunder. En faktura, der allerede er på det sprog, forbliver ensproget.",
+      "secondLanguageNone": "Nej, kun ét sprog",
+      "secondLanguages": {
+        "en": "+ engelsk",
+        "cs": "+ tjekkisk",
+        "sk": "+ slovakisk"
+      },
+      "remindersTitle": "Rykkere",
+      "remindersHint": "Hver morgen kl. 9.00 sender vi kunden en e-mail om udstedte fakturaer, der har passeret forfaldsdatoen. Du kan også sende en manuelt fra fakturadetaljen.",
+      "remindersEnabled": "Send rykkere automatisk",
+      "remindersRule": "Gentag hver <interval></interval> dag, højst <max></max>×.",
+      "reminderInterval": "Dage mellem rykkere",
+      "reminderMax": "Maks. antal rykkere",
+      "links": {
+        "title": "Links til kunder",
+        "hint": "Hvordan linket til dokumentet, som din kunde får pr. e-mail, ser ud. Kun koden til sidst er hemmelig; teksten foran den gør linket læsbart. Linket til kundeportalen starter med kundens navn, medmindre du vælger kun koden. Links, du allerede har sendt, virker fortsat.",
+        "options": {
+          "number": "Dokumentnummer",
+          "company_number": "Virksomhed og dokumentnummer",
+          "none": "Kun tilfældig kode"
+        }
+      },
+      "brandCredit": "Vis „Lavet med {name}“ under fakturaer",
+      "brandCreditHint": "Et lille link i sidefoden på PDF'en, e-mailen og onlinefakturaen, som også inviterer din kunde til at prøve det. Betalte planer kan slå det fra.",
+      "brandCreditFree": "På gratisplanen vises linjen altid.",
+      "brandCreditUpgrade": "Opgrader til en betalt plan",
+      "advancedTitle": "Avanceret",
+      "advancedSummary": "Valutakurser og format for fakturalinks",
+      "pdfQr": "QR-kode på PDF'en",
+      "pdfQrHint": "Som standard udskriver vi en QR-betalingskode eller en QR-faktura, når der ikke er en CZK/EUR-konto. Linket til onlinefakturaen åbner en side, hvor kunden kan betale via bank, kort eller på anden måde.",
+      "pdfQrModes": {
+        "auto": "Automatisk (QR-betaling, ellers QR-faktura)",
+        "auto_link": "QR-betaling + link til onlinefakturaen (to koder)",
+        "link": "Link til fakturaen online (alle betalingsmuligheder)",
+        "payment_only": "Kun QR-betaling",
+        "off": "Ingen QR-kode"
+      },
+      "pdfQrDueDate": "Medtag forfaldsdatoen i QR-betalingen",
+      "pdfQrDueDateHint": "Nogle banker planlægger så den scannede betaling til forfaldsdatoen. Uden den tilbyder de at betale med det samme. Fakturaen viser altid forfaldsdatoen.",
+      "paymentDraftLine": "Linjebeskrivelse for udkast oprettet ud fra betalinger",
+      "paymentDraftLineHint": "Bruges, når en betaling (f.eks. fra PayPal) ikke nævner nogen linjer. For eksempel „Softwareydelser“ eller „Rådgivning“.",
+      "paymentDraftLinePlaceholder": "PayPal-betaling",
+      "paymentDraftLineAlways": "Brug den altid, også når betalingen nævner sine linjer",
+      "paymentDraftLineAlwaysHint": "Linjenavne fra PayPal ignoreres, og hvert udkast får denne linje. Næste synkronisering omskriver også ventende udkast, der stadig viser betalingens tekst."
+    },
+    "modules": {
+      "title": "Moduler og virksomhedstype",
+      "description": "Fortæl os, hvordan du driver virksomhed, så skjuler Billanta de dele, du ikke har brug for.",
+      "loadError": "Modulindstillingerne kunne ikke indlæses.",
+      "readOnly": "Kun ejeren eller en administrator kan ændre moduler.",
+      "presetsTitle": "Virksomhedstype",
+      "presetsHint": "En forudindstilling sætter modulerne nedenfor. Du kan derefter justere dem enkeltvis.",
+      "customMix": "Egen blanding af moduler",
+      "presets": {
+        "invoicingOnly": {
+          "title": "Kun fakturering",
+          "description": "Fakturaer og kontakter, intet andet."
+        },
+        "flatTax": {
+          "title": "Freelancer med paušální daň",
+          "description": "Ingen udgiftsregistrering, med afstemning af bankbetalinger og tilbud."
+        },
+        "tradesman": {
+          "title": "Selvstændig med udgifter",
+          "description": "Fakturaer, udgifter og kvitteringer, bank og tilbud."
+        },
+        "withAccountant": {
+          "title": "Virksomhed med revisor",
+          "description": "Alt inklusive eksport til revisoren (Pohoda, Money S3, CSV)."
+        },
+        "eshop": {
+          "title": "Webshop",
+          "description": "Fakturaer, udgifter, bank og eksport – ingen tilbud."
+        }
+      },
+      "modulesTitle": "Moduler",
+      "items": {
+        "expenses": {
+          "title": "Udgifter",
+          "description": "Modtagne fakturaer, kvitteringer og aflæsning af dem."
+        },
+        "bank": {
+          "title": "Bank",
+          "description": "Afstem betalinger fra kontoudtog med fakturaer."
+        },
+        "quotes": {
+          "title": "Tilbud",
+          "description": "Tilbud, du laver om til en faktura med ét klik."
+        },
+        "reports": {
+          "title": "Eksport til revisor",
+          "description": "CSV, Pohoda og Money S3 XML pr. måned, kvartal eller år."
+        },
+        "ai": {
+          "title": "AI-assistent",
+          "description": "Fakturering med stemmen og aflæsning af kvitteringer."
+        },
+        "time": {
+          "title": "Tidsregistrering",
+          "description": "Timer, projekter med timesats og fakturering af arbejdede timer."
+        }
+      },
+      "dataKept": "At slå et modul fra sletter intet – det forsvinder bare fra menuen. Slå det til igen, så er dataene der.",
+      "save": "Gem",
+      "reset": "Fortryd",
+      "saved": "Moduler gemt.",
+      "failed": "Kunne ikke gemme"
+    },
+    "notifications": {
+      "title": "Notifikationer",
+      "description": "Hvad vi fortæller dig om, og hvordan. Gælder kun dig.",
+      "loadError": "Notifikationsindstillingerne kunne ikke indlæses.",
+      "saved": "Gemt",
+      "saveFailed": "Kunne ikke gemme",
+      "eventsTitle": "Hændelser",
+      "eventsHint": "Klokke = notifikation i appens øverste bjælke (og en browserpopup, hvis du tillader det nedenfor). E-mail sendes til din kontoadresse."
+    }
+  },
   "billing": {
     "title": "Plan og betaling",
     "description": "Hvilken plan virksomheden har, hvor meget der er tilbage af prøveperioden, og hvordan du betaler.",
