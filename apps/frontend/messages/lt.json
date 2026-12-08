@@ -2030,6 +2030,162 @@
       "holidayRegionNational": "Tik valstybinės šventės",
       "holidayRegionHint": "Federalinė žemė ar kantonas su savomis šventėmis. Apmokėjimo ir mokesčių terminai, sutampantys su jomis, perkeliami į kitą darbo dieną."
     },
+    "team": {
+      "title": "Komanda",
+      "description": "Kas turi prieigą prie jūsų įmonės sąskaitų.",
+      "loadError": "Nepavyko įkelti komandos.",
+      "members": "Nariai ({count})",
+      "membersHint": "Kiekvienas narys prisijungia savo paskyra.",
+      "invite": "Pakviesti narį",
+      "you": "jūs",
+      "since": "nuo {date}",
+      "role": "Vaidmuo",
+      "roles": {
+        "owner": "Savininkas",
+        "admin": "Administratorius",
+        "accountant": "Buhalteris",
+        "viewer": "Tik skaityti"
+      },
+      "roleHints": {
+        "owner": "Sukūrė įmonę, visa prieiga. Pašalinti negalima.",
+        "admin": "Visa prieiga, be to, tvarko komandą ir įmonės duomenis.",
+        "accountant": "Jūsų buhalteriui: dokumentai, bankas ir eksportai. Negali keisti komandos ar įmonės.",
+        "viewer": "Dokumentams ir ataskaitoms peržiūrėti. Negali keisti komandos ar įmonės."
+      },
+      "rolesTitle": "Ką gali kiekvienas vaidmuo",
+      "roleChanged": "Vaidmuo pakeistas.",
+      "remove": "Pašalinti",
+      "removeTitle": "Pašalinti narį?",
+      "removeBody": "{name} praras prieigą prie šios įmonės. Paskyra lieka.",
+      "removed": "Narys pašalintas.",
+      "invitations": "Laukiantys kvietimai ({count})",
+      "expires": "galioja iki {date}",
+      "expired": "Kvietimas nebegalioja",
+      "revoke": "Atšaukti",
+      "revoked": "Kvietimas atšauktas.",
+      "inviteTitle": "Pakviesti į komandą",
+      "email": "El. paštas",
+      "sendInvite": "Siųsti kvietimą",
+      "inviteSent": "Kvietimas išsiųstas el. paštu. Nuorodą galite pasidalyti ir patys:",
+      "inviteNotSent": "Kvietimo el. paštu išsiųsti nepavyko. Nukopijuokite nuorodą ir išsiųskite ją patys:",
+      "copied": "Nuoroda nukopijuota.",
+      "done": "Atlikta",
+      "cancel": "Atšaukti",
+      "failed": "Veiksmas nepavyko",
+      "presets": {
+        "admin": "Administratorius",
+        "accountant": "Buhalteris",
+        "invoicer": "Sąskaitų išrašytojas",
+        "expenses": "Išlaidų asistentas",
+        "auditor": "Mokesčių konsultantas / auditorius",
+        "viewer": "Tik skaityti",
+        "custom": "Savos teisės",
+        "assistant": "Asistentas (tik juodraščiai)"
+      },
+      "presetHints": {
+        "admin": "Visa prieiga, įskaitant komandą, įmonės duomenis ir atsiskaitymą.",
+        "accountant": "Dokumentai, kontaktai, išlaidos, bankas ir eksportai. Negali keisti komandos ar įmonės duomenų.",
+        "invoicer": "Išrašo sąskaitas ir tvarko kontaktus, banką mato tik skaitymui. Be išlaidų ir eksportų.",
+        "expenses": "Įrašo išlaidas ir čekius, peržiūri sąskaitas ir kontaktus.",
+        "auditor": "Mato viską, įskaitant banką ir eksportus, nieko nekeičia.",
+        "viewer": "Peržiūri sąskaitas, kontaktus ir išlaidas. Be banko ir eksportų.",
+        "custom": "Nustatykite prieigą kiekvienai sričiai, o išskleidę sritį – atskiriems jos veiksmams.",
+        "assistant": "Ruošia sąskaitų juodraščius ir kontaktus. Išrašymą, siuntimą ir atšaukimą palieka jums."
+      },
+      "presetsHint": "Pasirinkite paruoštą profilį arba tiksliai nustatykite nario prieigą pagal sritis (slankiklių piktograma).",
+      "areas": {
+        "title": "Sritis",
+        "invoices": "Sąskaitos",
+        "contacts": "Kontaktai",
+        "expenses": "Išlaidos",
+        "bank": "Bankas",
+        "reports": "Eksportai",
+        "projects": "Projektai ir laikas",
+        "recurring": "Periodinės sąskaitos",
+        "settings": "Nustatymai"
+      },
+      "levels": {
+        "none": "Be prieigos",
+        "read": "Skaityti",
+        "write": "Redaguoti"
+      },
+      "editPermissions": "Redaguoti teises",
+      "editPermissionsFor": "Teisės – {name}",
+      "permissionsHint": "Redagavimas apima skaitymą. Išskleiskite sritį, kad įjungtumėte ar išjungtumėte atskirus jos veiksmus. Komandą, modulius, atsargines kopijas ir prenumeratą tvarko tik administratoriai.",
+      "save": "Išsaugoti",
+      "directory": {
+        "toggle": "Neturite buhalterio? Pasirinkite patikrintą",
+        "hint": "Buhalteriai iš mūsų katalogo, kuriuos peržiūrėjome ir patvirtinome. „Pakviesti“ tik užpildo el. paštą; kvietimą vis tiek siunčiate patys.",
+        "region": "Regionas",
+        "anyRegion": "Visi regionai",
+        "invite": "Pakviesti",
+        "contact": "Susisiekti",
+        "empty": "Šiame regione dar nieko nėra.",
+        "all": "Visas buhalterių katalogas",
+        "picked": "Įrašytas {email}. Patikrinkite vaidmenį ir išsiųskite kvietimą."
+      },
+      "copyLink": "Kopijuoti nuorodą",
+      "seatLimit": "Jūsų plane nebeliko laisvų vietų. Plus turi 3 naudotojus, Business – 10. Buhalteriai neskaičiuojami (iki 2). Papildomų naudotojų galite pridėti skiltyje Planas ir atsiskaitymas.",
+      "actions": {
+        "invoices": {
+          "create": "Kurti ir redaguoti juodraščius",
+          "issue": "Išrašyti (suteikti numerį)",
+          "send": "Siųsti klientams ir priminti",
+          "cancel": "Atšaukti ir ištrinti"
+        },
+        "expenses": {
+          "create": "Įrašyti ir redaguoti",
+          "approve": "Patvirtinti (apmokėtos, gautos e. sąskaitos)",
+          "delete": "Ištrinti"
+        },
+        "bank": {
+          "match": "Susieti mokėjimus ir sinchronizuoti",
+          "connections": "Tvarkyti banko ryšius"
+        },
+        "reports": {
+          "export": "Atsisiųsti eksportus"
+        },
+        "settings": {
+          "company": "Įmonė ir banko sąskaitos",
+          "numbering": "Dokumentų numeracija",
+          "templates": "Šablonai, laiškai ir kintamieji",
+          "paymentMethods": "Mokėjimo būdai",
+          "integrations": "Integracijos ir webhook",
+          "apiKeys": "API raktai"
+        }
+      },
+      "actionHints": {
+        "apiKeys": "Raktas turi visą prieigą prie visos įmonės, nesvarbu, ką sako šios teisės."
+      },
+      "actionsCount": "{granted}/{total}",
+      "summaryWithout": "be: {list}",
+      "locked": {
+        "backup": "Atsarginės kopijos",
+        "billing": "Prenumerata",
+        "ownerOnly": "Tik savininkas",
+        "adminsOnly": "Tik savininkas ir administratoriai"
+      },
+      "fillFromPreset": "Užpildyti pagal",
+      "scope": {
+        "label": {
+          "contacts": "Mato klientus",
+          "invoices": "Mato sąskaitas",
+          "expenses": "Mato išlaidas"
+        },
+        "all": "Visa įmonė",
+        "edit_own": "Viską, redaguoja tik savo",
+        "own": "Tik savo",
+        "hint": {
+          "contacts": "Tik savo = klientai, kuriuos jam priskiriate (Priklauso). Redaguoja tik savo = mato viską, bet keičia ir trina tik savo.",
+          "invoices": "Tik savo = jo sukurtos sąskaitos ir jo klientų sąskaitos. Redaguoja tik savo = mato viską, bet keičia ir trina tik savo.",
+          "expenses": "Tik savo = jo įrašytos išlaidos ir jo tiekėjų išlaidos. Redaguoja tik savo = mato viską, bet keičia ir trina tik savo."
+        },
+        "ownerOnly": "Tai pakeisti gali tik įmonės savininkas.",
+        "refused": "Tai pakeisti gali tik įmonės savininkas.",
+        "summaryOwn": "tik savo: {list}",
+        "summaryEditOwn": "redaguoja tik savo: {list}"
+      }
+    },
     "invoices": {
       "title": "Sąskaitos forma",
       "description": "Numatytosios reikšmės, formos laukai, PDF išvaizda ir priminimai.",
@@ -2195,6 +2351,247 @@
       "paymentDraftLineAlways": "Naudoti visada, net kai mokėjime eilutės nurodytos",
       "paymentDraftLineAlwaysHint": "Eilučių pavadinimai iš PayPal ignoruojami, ir kiekvienas juodraštis gauna šią eilutę. Kita sinchronizacija perrašys ir laukiančius juodraščius, kuriuose dar yra mokėjimo tekstas."
     },
+    "modules": {
+      "title": "Moduliai ir veiklos tipas",
+      "description": "Papasakokite, kaip vykdote veiklą, ir Billanta paslėps nereikalingas dalis.",
+      "loadError": "Nepavyko įkelti modulių nustatymų.",
+      "readOnly": "Modulius keisti gali tik savininkas arba administratorius.",
+      "presetsTitle": "Veiklos tipas",
+      "presetsHint": "Šablonas nustato toliau esančius modulius. Paskui juos galite koreguoti po vieną.",
+      "customMix": "Savas modulių rinkinys",
+      "presets": {
+        "invoicingOnly": {
+          "title": "Tik sąskaitos",
+          "description": "Sąskaitos ir kontaktai, nieko daugiau."
+        },
+        "flatTax": {
+          "title": "Laisvai samdomas su paušaliniu mokesčiu",
+          "description": "Be išlaidų apskaitos, su banko mokėjimų susiejimu ir pasiūlymais."
+        },
+        "tradesman": {
+          "title": "Individuali veikla su išlaidomis",
+          "description": "Sąskaitos, išlaidos ir čekiai, bankas ir pasiūlymai."
+        },
+        "withAccountant": {
+          "title": "Įmonė su buhalteriu",
+          "description": "Viskas, įskaitant eksportus buhalteriui (Pohoda, Money S3, CSV)."
+        },
+        "eshop": {
+          "title": "El. parduotuvė",
+          "description": "Sąskaitos, išlaidos, bankas ir eksportai – be pasiūlymų."
+        }
+      },
+      "modulesTitle": "Moduliai",
+      "items": {
+        "expenses": {
+          "title": "Išlaidos",
+          "description": "Gautos sąskaitos, čekiai ir jų nuskaitymas."
+        },
+        "bank": {
+          "title": "Bankas",
+          "description": "Banko išrašų mokėjimų susiejimas su sąskaitomis."
+        },
+        "quotes": {
+          "title": "Pasiūlymai",
+          "description": "Pasiūlymai, kuriuos vienu spustelėjimu paverčiate sąskaita."
+        },
+        "reports": {
+          "title": "Eksportai buhalteriui",
+          "description": "CSV, Pohoda ir Money S3 XML už mėnesį, ketvirtį ar metus."
+        },
+        "ai": {
+          "title": "DI asistentas",
+          "description": "Sąskaitos balsu ir čekių nuskaitymas."
+        },
+        "time": {
+          "title": "Laiko apskaita",
+          "description": "Laikmatis, projektai su valandiniu įkainiu ir išdirbtų valandų sąskaitos."
+        }
+      },
+      "dataKept": "Išjungus modulį niekas neištrinama – jis tik dingsta iš meniu. Vėl įjungus duomenys bus vietoje.",
+      "save": "Išsaugoti",
+      "reset": "Grąžinti",
+      "saved": "Moduliai išsaugoti.",
+      "failed": "Išsaugoti nepavyko"
+    },
+    "notifications": {
+      "title": "Pranešimai",
+      "description": "Apie ką ir kaip jums pranešame. Taikoma tik jums.",
+      "loadError": "Nepavyko įkelti pranešimų nustatymų.",
+      "saved": "Išsaugota",
+      "saveFailed": "Išsaugoti nepavyko",
+      "eventsTitle": "Įvykiai",
+      "eventsHint": "Varpelis = pranešimas programėlės viršutinėje juostoje (ir naršyklės langelis, jei leisite žemiau). El. laiškas siunčiamas jūsų paskyros adresu.",
+      "channels": {
+        "app": "Varpelis",
+        "email": "El. paštas"
+      },
+      "allOn": "įjungti visus",
+      "noneOn": "išjungti visus",
+      "events": {
+        "invoice_paid": {
+          "label": "Sąskaita apmokėta",
+          "hint": "Kai pažymite sąskaitą kaip apmokėtą arba ją susiejame iš banko išrašo."
+        },
+        "invoice_viewed": {
+          "label": "Klientas atidarė sąskaitą",
+          "hint": "Pirmą kartą peržiūrėjus sąskaitą kliento portale."
+        },
+        "invoice_overdue": {
+          "label": "Sąskaita pradelsta",
+          "hint": "Vieną kartą, kai sąskaita tampa pradelsta ir išsiunčiamas pirmasis automatinis priminimas."
+        },
+        "reminder_sent": {
+          "label": "Priminimas išsiųstas",
+          "hint": "Rankiniai ir automatiniai priminimai klientui."
+        },
+        "invoice_sent": {
+          "label": "Sąskaita išsiųsta",
+          "hint": "Kai sąskaitą išsiunčiate el. paštu iš programėlės."
+        },
+        "draft_ready": {
+          "label": "Naujas juodraštis peržiūrai",
+          "hint": "DI parengė sąskaitą iš balso įrašo ar žinutės arba periodinė sąskaita paliko juodraštį, ir jis laukia patvirtinimo."
+        },
+        "bank_import": {
+          "label": "Banko išrašo importas",
+          "hint": "Kiek operacijų atėjo ir kiek susiejome automatiškai."
+        },
+        "member_joined": {
+          "label": "Naujas komandos narys",
+          "hint": "Kažkas priėmė kvietimą į jūsų įmonę."
+        },
+        "quote_response": {
+          "label": "Atsakyta į pasiūlymą",
+          "hint": "Klientas portale priėmė arba atmetė pasiūlymą."
+        },
+        "buyer_details": {
+          "label": "Klientas užpildė savo duomenis",
+          "hint": "Klientas užpildė savo atsiskaitymo duomenis jūsų atsiųsta nuoroda."
+        },
+        "profile_message": {
+          "label": "Žinutė per profilį",
+          "hint": "Lankytojas jums parašė per kontaktų formą jūsų viešame profilyje."
+        },
+        "bank_consent": {
+          "label": "Prieiga prie banko sąskaitos",
+          "hint": "Likus savaitei ir dienai iki banko ryšio sutikimo pabaigos ir jam pasibaigus. Atnaujinimas – vienu spustelėjimu."
+        },
+        "vat_filing_due": {
+          "label": "Artėja PVM deklaravimo terminas",
+          "hint": "Likus 3 dienoms ir termino dieną, kai yra ką teikti: PVM deklaraciją, kontrolinę ataskaitą ar suvestinę ataskaitą."
+        }
+      },
+      "browserTitle": "Naršyklės pranešimai",
+      "browserHint": "Sistemos langelis net kai programėlė veikia fone. Veikia, kol ji atidaryta kurioje nors kortelėje.",
+      "browserToggle": "Rodyti langelius",
+      "testTitle": "Billanta – pranešimai įjungti",
+      "testBody": "Taip jums pranešime apie apmokėtas sąskaitas ir kitus įvykius.",
+      "permission": {
+        "granted": "Naršyklėje leista",
+        "denied": "Naršyklė blokuoja pranešimus – leiskite juos svetainės nustatymuose.",
+        "unsupported": "Ši naršyklė pranešimų nepalaiko.",
+        "ask": "Leisti naršyklėje"
+      },
+      "taxDeadlines": {
+        "title": "Mokesčių terminai",
+        "hint": "Taikoma visai įmonei: apžvalgai ir savaitiniam el. laiškui. Kalendoriaus sklaidos kanalas taip pat praleidžia nutildytus terminus, o atliktus palieka su žyma.",
+        "description": "Terminams, kuriuos mokate periodiniu pavedimu arba kuriuos tvarko jūsų buhalteris, priminimo nereikia.",
+        "readOnly": "Juos keisti gali įmonės savininkas, administratorius arba buhalteris.",
+        "mutedNote": "Nepriminama",
+        "remind": "priminti",
+        "on": "Primenama",
+        "off": "Nepriminama",
+        "saved": "Išsaugota",
+        "saveFailed": "Nepavyko išsaugoti, bandykite dar kartą."
+      }
+    },
+    "emails": {
+      "title": "Laiškai klientams",
+      "description": "Kaip atrodo sąskaitų ir priminimų laiškai ir nuo ko jie siunčiami.",
+      "loadError": "Nepavyko įkelti el. pašto nustatymų.",
+      "readOnly": "Šiuos nustatymus keisti gali tik savininkas arba administratorius.",
+      "senderTitle": "Siuntėjas",
+      "senderHint": "Laiškai siunčiami iš Billanta adreso, bet klientas mato jūsų vardą, o atsakymai pasiekia jus.",
+      "fromName": "Siuntėjo vardas",
+      "replyTo": "Atsakymo adresas",
+      "replyToHint": "Kur keliauja klientų atsakymai. Tuščia = įmonės el. paštas.",
+      "replyToInvalid": "Įveskite galiojantį el. pašto adresą.",
+      "bcc": "Siųsti man paslėptą kopiją",
+      "bccHint": "Kiekvieno išsiųsto laiško kopija siunčiama adresu {email}.",
+      "textsTitle": "Tema ir tekstas",
+      "textsHint": "Tuščias laukas = numatytasis tekstas (rodomas pilkai). Kintamieji riestiniuose skliaustuose siunčiant pakeičiami tikrais duomenimis.",
+      "kinds": {
+        "invoice": "Sąskaita",
+        "reminder": "Priminimas"
+      },
+      "subject": "Tema",
+      "message": "Įvadinis tekstas",
+      "signature": "Parašas",
+      "signatureHint": "Pridedamas po kiekvienu laišku – sąskaitomis ir priminimais.",
+      "signaturePlaceholder": "Pagarbiai\n{company}",
+      "placeholders": "Kintamieji",
+      "placeholdersHint": "Spustelėkite, kad įterptumėte kintamąjį žymeklio vietoje paskutiniame redaguotame lauke.",
+      "ph": {
+        "number": "numeris",
+        "amount": "suma",
+        "due_date": "terminas",
+        "company": "jūsų įmonė",
+        "customer": "klientas",
+        "link": "nuoroda",
+        "reminder_no": "priminimo nr.",
+        "vs": "kint. simbolis"
+      },
+      "attachTitle": "Priedai ir išvaizda",
+      "attachPdf": "Pridėti sąskaitos PDF",
+      "attachPdfHint": "Be jo klientas sąskaitą atidaro per nuorodą laiške.",
+      "attachIsdoc": "Pridėti ISDOC",
+      "attachIsdocHint": "Mašininiu būdu skaitoma sąskaita, kurią apskaitos programos importuoja tiesiogiai.",
+      "accent": "Mygtuko ir antraštės spalva",
+      "accentCustom": "Sava spalva",
+      "save": "Išsaugoti",
+      "saved": "El. pašto nustatymai išsaugoti",
+      "saveFailed": "Išsaugoti nepavyko",
+      "preview": "Peržiūra",
+      "previewFromAddress": "fakturace@billanta.cz",
+      "previewReplyTo": "Atsakyti",
+      "previewNote": "Pavyzdiniai duomenys. Tikras laiškas pašto programoje gali atrodyti šiek tiek kitaip.",
+      "moreVars": "Daugiau kintamųjų →",
+      "bccHintNoEmail": "Kopija siunčiama įmonės el. paštu – jis dar neįrašytas skiltyje Įmonės duomenys."
+    },
+    "companies": {
+      "title": "Mano įmonės",
+      "description": "Įmonės, prie kurių turite prieigą. Kiekviena turi savo duomenis ir prenumeratą.",
+      "loadError": "Nepavyko įkelti jūsų įmonių.",
+      "active": "Aktyvi",
+      "switch": "Perjungti",
+      "roles": {
+        "owner": "Savininkas",
+        "admin": "Administratorius",
+        "accountant": "Buhalteris",
+        "viewer": "Tik skaityti"
+      },
+      "add": {
+        "title": "Pridėti kitą įmonę",
+        "description": "Tapsite jos savininku ir iš karto į ją persijungsite.",
+        "hint": "Kiekviena įmonė turi savo duomenis, numerių serijas, komandą ir planą. Tarp jų perjunkite meniu po savo avataru. Kaip savininkas galite turėti iki {max} įmonių; į daugiau jus gali pakviesti kiti.",
+        "nameLabel": "Jūsų vardas arba įmonės pavadinimas",
+        "namePlaceholder": "Jonas Jonaitis arba Acme s.r.o.",
+        "tos": "Man yra bent 18 metų ir šiai įmonei sutinku su <tos>paslaugų teikimo sąlygomis</tos> ir <dpa>duomenų tvarkymo sutartimi</dpa>.",
+        "submit": "Sukurti įmonę",
+        "creating": "Kuriama…",
+        "nameHint": "Individualią veiklą vykdančiam asmeniui pakanka jūsų vardo.",
+        "buySlots": "Pridėti dar 10 įmonių vietų"
+      },
+      "errors": {
+        "generic": "Kažkas nepavyko. Bandykite dar kartą.",
+        "not_member": "Prieigos prie šios įmonės nebeturite.",
+        "name_required": "Įrašykite savo vardą arba įmonės pavadinimą.",
+        "name_too_long": "Pavadinimas per ilgas.",
+        "tos_required": "Sutikite su sąlygomis.",
+        "tenant_limit": "Pasiekėte {max} nuosavų įmonių limitą."
+      }
+    },
     "numbering": {
       "title": "Dokumentų numeracija",
       "description": "Sąskaitų ir kitų dokumentų numerių formatas.",
@@ -2277,6 +2674,89 @@
         "not_signed_in": "Jūsų prisijungimas baigėsi. Prisijunkite iš naujo."
       },
       "download": "Atsisiųsti"
+    },
+    "emailNotifications": {
+      "title": "El. pašto pranešimai",
+      "description": "Kokius laiškus gaunate, savaitinė suvestinė ir tylos valandos naktį.",
+      "loadError": "Nepavyko įkelti jūsų el. pašto nustatymų.",
+      "saved": "Išsaugota",
+      "saveFailed": "Nepavyko išsaugoti",
+      "otherChannels": "Varpelio ir naršyklės pranešimai yra skiltyje <link>Pranešimai</link>.",
+      "locked": "Visada",
+      "lockedHint": "Šio laiško išjungti negalima – jo reikia jūsų paskyrai ar klientams.",
+      "groups": {
+        "activity": {
+          "title": "Įmonės veikla",
+          "hint": "Mokėjimai, atidarytos sąskaitos, peržiūrėtini juodraščiai ir kt. Kai jų ateina keli vienu metu, siunčiame juos viename laiške."
+        },
+        "digest": {
+          "title": "Savaitinė suvestinė",
+          "hint": "Pirmadieniais 8:00: neapmokėtos sąskaitos, praėjusios savaitės mokėjimai ir artėjantys mokesčių terminai. Pagal numatymą išjungta."
+        },
+        "account": {
+          "title": "Paskyra ir saugumas",
+          "hint": "Saugumo įspėjimai, kvietimai į komandas, slaptažodžio atkūrimas ir el. pašto keitimas. Siunčiama visada."
+        },
+        "customers": {
+          "title": "Laiškai jūsų klientams",
+          "hint": "Sąskaitos, priminimai ir duomenų užklausos, kuriuos siunčiate klientams. Jų tekstus redaguokite skiltyje Nustatymai → El. laiškai."
+        }
+      },
+      "types": {
+        "weekly_digest": {
+          "label": "Savaitinė suvestinė el. paštu",
+          "hint": "Suvestinė kiekvieną pirmadienio rytą. Praleidžiama, kai nėra ką pranešti."
+        },
+        "security_alert": {
+          "label": "Saugumo įspėjimai",
+          "hint": "Įmonės banko sąskaitos pakeitimas. Jį gauna kiekvienas narys, kad niekas negalėtų tyliai pakeisti sąskaitos numerio."
+        },
+        "billing_notice": {
+          "label": "Prenumerata ir bandomasis laikotarpis",
+          "hint": "Bandomasis laikotarpis baigiasi, planas apmokėtas. Siunčiama įmonės savininkams ir administratoriams."
+        },
+        "team_invitation": {
+          "label": "Kvietimai į komandą",
+          "hint": "Kai kas nors pakviečia jus į savo įmonę."
+        },
+        "password_reset": {
+          "label": "Slaptažodžio atkūrimas",
+          "hint": "Nuoroda naujam slaptažodžiui nustatyti, kai jos paprašote."
+        },
+        "email_change": {
+          "label": "El. pašto keitimas",
+          "hint": "Patvirtina naują el. pašto adresą."
+        },
+        "invoice": {
+          "label": "Sąskaita klientui",
+          "hint": "Sąskaita su PDF, kurią siunčiate klientui."
+        },
+        "reminder": {
+          "label": "Priminimas klientui",
+          "hint": "Rankiniai ir automatiniai priminimai apie neapmokėtas sąskaitas."
+        },
+        "buyer_details_request": {
+          "label": "Duomenų užklausa",
+          "hint": "Nuoroda, kurioje klientas pats užpildo savo atsiskaitymo duomenis."
+        },
+        "email_verify": {
+          "label": "El. pašto patvirtinimas",
+          "hint": "Nuoroda, patvirtinanti jūsų adresą po registracijos."
+        }
+      },
+      "quiet": {
+        "title": "Tylos valandos",
+        "hint": "Naktį gauti pranešimai palaukia iki ryto ir ateina viename laiške. Saugumo laiškai ir laiškai klientams siunčiami iš karto.",
+        "toggle": "Naktį nieko nesiųsti",
+        "from": "Nuo",
+        "to": "Iki",
+        "timeZone": "Laiko juosta",
+        "note": "Numatyta 21:00–7:00 Prahos laiku.",
+        "save": "Išsaugoti tylos valandas"
+      },
+      "errors": {
+        "invalid_time_zone": "Nežinoma laiko juosta."
+      }
     },
     "noAccess": {
       "title": "Tai tvarko savininkas arba administratorius",
