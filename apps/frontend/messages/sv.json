@@ -2906,6 +2906,54 @@
       "localAccountHint": "Så som dina kunder känner till det, t.ex. sort code och kontonummer, eller routing number och kontonummer."
     }
   },
+  "siteSearch": {
+    "title": "Sök på webbplatsen",
+    "label": "Vad letar du efter",
+    "placeholder": "T.ex. kreditfaktura, QR-betalning, Brno…",
+    "submit": "Sök",
+    "count": "{count, plural, =0 {Inget hittades för ”{query}”.} one {# träff för ”{query}”} other {# träffar för ”{query}”}}",
+    "empty": "Prova ett annat ord eller något av dessa:",
+    "suggestTitle": "Populära sökningar:",
+    "kind": {
+      "page": "Sida",
+      "feature": "Funktion",
+      "faq": "Vanliga frågor",
+      "city": "Kommun",
+      "calculator": "Kalkylatorer",
+      "guide": "Guider",
+      "glossary": "Ordlista"
+    },
+    "suggest": {
+      "isdoc": "ISDOC",
+      "qr": "QR-betalning",
+      "dph": "moms",
+      "ares": "ARES",
+      "banka": "bank",
+      "dobropis": "kreditfaktura"
+    },
+    "keyboardHint": "↑ ↓ välj · Enter öppna · Esc stäng"
+  },
+  "glossary": {
+    "legendLabel": "Vad etiketterna och färgerna betyder",
+    "statusTitle": "Dokumentstatus",
+    "typeTitle": "Dokumenttyp",
+    "status": {
+      "draft": "Ett dokument under arbete, utan nummer. Redigera eller radera det fritt; kunden ser det inte än.",
+      "pending_review": "Ett utkast som AI har förberett från ett röst- eller textmeddelande. Kontrollera uppgifterna innan du utfärdar det.",
+      "issued": "Ett utfärdat, numrerat dokument som inte är betalt än. Det rättas med en kreditfaktura; en liten rättelse som ett stavfel kan göras direkt med en orsak som sparas i historiken.",
+      "paid": "Fullt betald – markerad manuellt, matchad mot banken eller betald med kort.",
+      "cancelled": "Makulerad. Numret förblir använt; dokumentet räknas inte med i rapporter och moms.",
+      "overdue": "Utfärdad, obetald och förfallen. Du kan skicka en påminnelse."
+    },
+    "type": {
+      "invoice": "Ett skattedokument för levererade varor eller tjänster.",
+      "proforma": "En begäran om förskottsbetalning. Inte ett skattedokument; när den är betald utfärdar du fakturan från den.",
+      "credit_note": "Ett rättande skattedokument som sänker eller makulerar beloppet på den ursprungliga fakturan.",
+      "quote": "Ett erbjudande till kunden. När ni är överens gör du om den till en faktura eller en proformafaktura."
+    },
+    "contactColor": "Kontaktens färgetikett ({color}). Du bestämmer själv vad den betyder i kontaktens detaljer – till exempel VIP eller långsam betalare.",
+    "contactColorPlain": "Kontaktens färgetikett. Du bestämmer själv vad den betyder i kontaktens detaljer."
+  },
   "comparePage": {
     "title": "Billanta jämfört med alternativen",
     "seoTitle": "Tjeckiska och slovakiska faktureringsappar jämförda: Billanta, Fakturoid, iDoklad med flera",
@@ -5621,6 +5669,660 @@
       }
     }
   },
+  "accountants": {
+    "eyebrow": "Partnerprogram",
+    "title": "Billanta för redovisningskonsulter, redovisningsbyråer och skatterådgivare",
+    "seoTitle": "Billanta för redovisningskonsulter och skatterådgivare – alla kunder på ett ställe, krediter",
+    "lead": "Bjud in kunder till Billanta, ha deras underlag på ett ställe och tjäna krediter till din egen plan för varje kund som börjar betala. För redovisningsbyråer och skatterådgivare.",
+    "cta": "Registrera din byrå",
+    "partnersLink": "Våra partner",
+    "benefits": {
+      "access": {
+        "title": "Rollen redovisningskonsult hos kunder",
+        "body": "Kunden bjuder in dig till sitt team. Du ser fakturor, utgifter och banken, inte företagets administration."
+      },
+      "exports": {
+        "title": "Exporter för bokföringen",
+        "body": "Momsdeklarationer och kontrollrapporter, ISDOC och CSV, utan att skriva av något."
+      },
+      "included": {
+        "title": "Ingår i kundens plan",
+        "body": "Från planen Start och uppåt ingår åtkomst för redovisningskonsulten i kundens plan. Du betalar ingenting."
+      },
+      "credits": {
+        "title": "Krediter för kunder",
+        "body": "Kunden får {welcome} krediter, du får upp till {reward} för varje kund som börjar betala. Samma som vid en vanlig värvning."
+      },
+      "clients": {
+        "title": "Alla kunder bakom en inloggning",
+        "body": "Växla mellan företagen som bjudit in dig från kontomenyn. Inga delade lösenord."
+      },
+      "directory": {
+        "title": "Lokala företag hittar dig",
+        "body": "När vi har godkänt din post under Profil som redovisningskonsult syns din byrå i katalogen över redovisningskonsulter och på faktureringssidorna för din region."
+      },
+      "shape": {
+        "title": "Funktioner formade efter din verksamhet",
+        "body": "Saknar du en export eller rapport som du använder varje dag? Berätta för oss."
+      }
+    },
+    "stepsTitle": "Så fungerar det",
+    "steps": {
+      "signup": {
+        "title": "Skapa byråns konto",
+        "body": "Registreringen är gratis. Fyll i byråns organisationsnummer i företagsinställningarna."
+      },
+      "program": {
+        "title": "Ansök om partnerprogrammet",
+        "body": "Fyll i din katalogpost under Inställningar → Profil som redovisningskonsult. Vi granskar varje post manuellt, och sedan hittar företag dig i katalogen över redovisningskonsulter och på sina ortssidor."
+      },
+      "share": {
+        "title": "Skicka länken till kunder",
+        "body": "Den som registrerar sig via din länk och börjar betala ger dig krediter."
+      }
+    },
+    "fine": {
+      "title": "Regler",
+      "points": [
+        "1 kredit = 1 CZK. Krediter betalar planen Start, Plus eller Business för en månad eller ett år.",
+        "Belöningen är engångs: lika många krediter som det inbjudna företaget betalar i CZK för sin första planbetalning, upp till programmets gräns.",
+        "Vi lägger till krediterna efter den andra betalningen på en månadsplan, eller 30 dagar efter en årsbetalning. Om företaget får återbetalning eller säger upp innan dess blir det ingen belöning.",
+        "En inbjudan räknas för företag som skapats via din länk under de senaste 30 dagarna.",
+        "Du kan inte bjuda in ditt eget företag eller ett som du redan är medlem i.",
+        "Vi slår på partnerprogrammet för redovisningskonsulter när vi har godkänt din katalogpost."
+      ]
+    },
+    "clients": {
+      "title": "Så arbetar du med kunder",
+      "lead": "Kunderna fakturerar själva i Billanta, och du har deras underlag till hands utan mejl och kalkylark.",
+      "points": [
+        "Kunden bjuder in dig via e-post med rollen redovisningskonsult och kan justera behörigheterna.",
+        "Du ser utfärdade fakturor, utgifter, banktransaktioner och skatterapporter.",
+        "Företagsinställningar, plan och team stannar hos kunden.",
+        "Från planen Start och uppåt ingår åtkomst för redovisningskonsulten i kundens plan.",
+        "Du kan själv ta med en ny kund: skicka din länk så får kunden välkomstkrediter."
+      ]
+    },
+    "directoryCta": {
+      "title": "Syns på sidan för din ort",
+      "body": "Billanta har en faktureringssida för varje stad och kommun i Tjeckien och Slovakien. Redovisningskonsulter med en godkänd katalogpost visas där för företag i samma region. Listningen är frivillig och du kan dra tillbaka den med ett klick.",
+      "example": "Bläddra bland ortssidorna",
+      "settings": "Fyll i din profil som redovisningskonsult"
+    },
+    "shapeCta": {
+      "title": "Vi bygger Billanta tillsammans med redovisningskonsulter",
+      "body": "Vi är ett litet team och bygger funktioner utifrån vad redovisningskonsulter behöver i arbetet med kunder. Berätta vilken export eller översikt som skulle spara tid åt dig.",
+      "mail": "Skriv till oss",
+      "mailSubject": "Billanta för redovisningskonsulter – en idé",
+      "signup": "Registrera din byrå och berätta för oss"
+    },
+    "faqTitle": "Vanliga frågor",
+    "faq": [
+      {
+        "q": "Vad kostar Billanta för en redovisningsbyrå?",
+        "a": "Registrering och deltagande i programmet är gratis. Från planen Start och uppåt ingår åtkomst till kundens företag i kundens plan. Krediter för betalande kunder kan betala din egen byrås plan."
+      },
+      {
+        "q": "Är Billanta även för skatterådgivare?",
+        "a": "Ja. En skatterådgivare går med i kundens företag på samma sätt som en redovisningskonsult, med rollen redovisningskonsult, och får samma exporter och rapporter, inklusive sammanställningen för inkomstskatt. Partnerprogrammet och listningen på ortssidorna fungerar på samma sätt."
+      },
+      {
+        "q": "Hur får jag åtkomst till kundens underlag?",
+        "a": "Kunden bjuder in din e-postadress med rollen redovisningskonsult under Inställningar → Team. När du accepterar visas företaget i företagsväljaren i ditt konto."
+      },
+      {
+        "q": "Vilka exporter stöder Billanta?",
+        "a": "Tjeckisk momsdeklaration, kontrollrapport och periodisk sammanställning för portalen EPO, slovakisk momsdeklaration, kontrollrapport och periodisk sammanställning för eDane, ISDOC-fakturor, exporter för Pohoda och Money S3 samt CSV."
+      },
+      {
+        "q": "Hur kommer jag med på ortssidorna?",
+        "a": "Fyll i din katalogpost med regionen du arbetar i under Inställningar → Profil som redovisningskonsult och skicka den. Vi granskar varje post manuellt. När den är godkänd syns din byrå i katalogen över redovisningskonsulter och på ortssidorna i din region, oftast inom en timme."
+      },
+      {
+        "q": "Hur många krediter får jag?",
+        "a": "Samma som vid en vanlig värvning, med eller utan partnerprogram: kunden får {welcome} krediter vid registrering via din länk. Du får lika många krediter som kunden betalar i CZK för den första planbetalningen, upp till {reward}. På en månadsplan lägger vi till dem efter den andra betalningen, på en årsplan 30 dagar efter betalningen. Om kunden får återbetalning eller säger upp innan dess blir det ingen belöning. 1 kredit = 1 CZK."
+      }
+    ]
+  },
+  "blog": {
+    "title": "Blogg",
+    "seoTitle": "Blogg om fakturering, skatter och e-fakturering",
+    "lead": "Skattedatum, lagändringar och praktiska guider för frilansare och småföretag i Tjeckien och Slovakien.",
+    "empty": "Här finns inget än. De första artiklarna håller på att skrivas.",
+    "read": "Läs artikeln",
+    "updated": "uppdaterad {date}",
+    "sources": "Källor",
+    "disclaimer": "Artikeln är en sammanfattning, inte skatte- eller juridisk rådgivning. Kontrollera källorna eller fråga en skatterådgivare innan du agerar.",
+    "ctaTitle": "Fakturering utan krångel",
+    "ctaBody": "Billanta håller koll på förfallodatum, QR-betalningar och exporter till din redovisningskonsult. Börja gratis.",
+    "ctaButton": "Skapa ett gratiskonto",
+    "aiAuto": "Den här artikeln skrevs av AI utifrån våra egna data och kontrollerades bara automatiskt före publicering. Om du hittar ett fel, <contact>hör av dig</contact>.",
+    "aiReviewed": "Den här artikeln skrevs med hjälp av AI och granskades av en person före publicering. Om du hittar ett fel, <contact>hör av dig</contact>.",
+    "toc": "Innehåll"
+  },
+  "og": {
+    "sections": {
+      "compare": "Jämförelse",
+      "forAccountants": "För redovisningskonsulter",
+      "partners": "Partner",
+      "directory": "Katalog över redovisningskonsulter",
+      "profile": "Företagsprofil"
+    },
+    "services": "{n, plural, one {# tjänst} other {# tjänster}}",
+    "privateTitle": "Delat dokument",
+    "privateSubtitle": "Öppna länken för att se dokumentet.",
+    "privateSection": "Privat länk"
+  },
+  "accountantDirectory": {
+    "seoTitle": "Söker du en redovisningskonsult? Rekommenderade redovisningskonsulter efter region",
+    "title": "Söker du en redovisningskonsult?",
+    "lead": "Redovisningskonsulter och redovisningsbyråer som arbetar med Billanta. Välj region och tjänst och kontakta dem direkt.",
+    "filters": {
+      "label": "Filtrera redovisningskonsulter",
+      "region": "Region",
+      "anyRegion": "Tjeckien och Slovakien",
+      "service": "Tjänst",
+      "anyService": "Alla tjänster",
+      "apply": "Filtrera",
+      "reset": "Rensa filter"
+    },
+    "count": "{n, plural, one {# redovisningskonsult} other {# redovisningskonsulter}}",
+    "empty": "Ingen matchar än. Prova en annan region eller tjänst.",
+    "emptyAll": "Listan har precis startat. Vi lägger till redovisningskonsulter en i taget, var och en efter en kontroll.",
+    "remote": "Även på distans",
+    "languages": "Språk",
+    "price": "Pris",
+    "contact": "Kontakt",
+    "website": "Webbplats",
+    "profile": {
+      "title": "Profil som redovisningskonsult",
+      "description": "Din post i den offentliga katalogen över redovisningskonsulter och partnerprogrammet för redovisningskonsulter. Vi godkänner båda manuellt.",
+      "loadError": "Det gick inte att läsa in profilen.",
+      "partnerTitle": "Partnerprogram för redovisningskonsulter"
+    },
+    "emailSubject": "Förfrågan om redovisningstjänster ({site})",
+    "howTitle": "Så kommer redovisningskonsulter med",
+    "howBody": "Redovisningskonsulter lägger till sig själva under Inställningar → Profil som redovisningskonsult, och vi godkänner varje post manuellt innan den publiceras. Ingen betalar för att synas. Pris och villkor kommer du överens om direkt med redovisningskonsulten; Billanta är inte part i det.",
+    "joinTitle": "Är du redovisningskonsult?",
+    "joinBody": "Fyll i en profil som redovisningskonsult och erbjud dina tjänster till företag som fakturerar med Billanta.",
+    "joinCta": "Program för redovisningskonsulter",
+    "regions": {
+      "CZ-10": "Prag",
+      "CZ-20": "Mellersta Böhmen",
+      "CZ-31": "Södra Böhmen",
+      "CZ-32": "Plzeňregionen",
+      "CZ-41": "Karlovy Varyregionen",
+      "CZ-42": "Ústí nad Labemregionen",
+      "CZ-51": "Liberecregionen",
+      "CZ-52": "Hradec Královéregionen",
+      "CZ-53": "Pardubiceregionen",
+      "CZ-63": "Vysočinaregionen",
+      "CZ-64": "Södra Mähren",
+      "CZ-71": "Olomoucregionen",
+      "CZ-72": "Zlínregionen",
+      "CZ-80": "Mähren-Schlesien",
+      "SK-BL": "Bratislavaregionen",
+      "SK-TA": "Trnavaregionen",
+      "SK-TC": "Trenčínregionen",
+      "SK-NI": "Nitraregionen",
+      "SK-ZI": "Žilinaregionen",
+      "SK-BC": "Banská Bystricaregionen",
+      "SK-PV": "Prešovregionen",
+      "SK-KI": "Košiceregionen"
+    },
+    "services": {
+      "bookkeeping": "Bokföring",
+      "tax_records": "Skatteredovisning (egenföretagare)",
+      "tax_return": "Inkomstdeklaration",
+      "vat": "Momsdeklarationer och rapporter",
+      "payroll": "Lön och personal",
+      "annual_accounts": "Årsbokslut",
+      "advisory": "Skatterådgivning",
+      "startup": "Start av bolag och enskild firma"
+    },
+    "promo": {
+      "title": "Söker du en redovisningskonsult?",
+      "body": "Ingen att skicka dina exporter till? Vår lista har redovisningskonsulter efter region och tjänst.",
+      "cta": "Hitta en redovisningskonsult"
+    },
+    "settings": {
+      "title": "Listning i katalogen över redovisningskonsulter",
+      "intro": "Företag som söker en redovisningskonsult hittar dig på sidan ”Söker du en redovisningskonsult?”. Vi publicerar din post efter en kontroll.",
+      "displayName": "Ditt namn eller byråns namn",
+      "bio": "Några ord om dig",
+      "regions": "Regioner du täcker",
+      "remote": "Jag arbetar även på distans",
+      "services": "Tjänster",
+      "languages": "Språk",
+      "priceHint": "Prisindikation",
+      "priceHintPlaceholder": "t.ex. från 1 500 CZK i månaden",
+      "contactEmail": "E-post för förfrågningar",
+      "website": "Webbplats",
+      "contactNote": "Fyll i en e-postadress, en webbplats eller båda. De visas offentligt.",
+      "save": "Skicka för granskning",
+      "withdraw": "Ta bort från listan",
+      "saved": "Skickad för granskning",
+      "withdrawn": "Listningen borttagen",
+      "editNote": "Varje ändring granskas på nytt.",
+      "viewPage": "Visa sidan",
+      "reviewNote": "Kommentar från oss: {note}",
+      "status": {
+        "pending": "Väntar på granskning",
+        "approved": "Publicerad",
+        "rejected": "Inte godkänd",
+        "withdrawn": "Borttagen"
+      },
+      "errors": {
+        "services_required": "Välj minst en tjänst.",
+        "languages_required": "Välj minst ett språk.",
+        "region_required": "Välj en region eller kryssa i distansarbete.",
+        "contact_required": "Fyll i en e-postadress eller en webbplats.",
+        "invalid_website": "Webbplatsen ser inte ut som en giltig adress.",
+        "generic": "Det gick inte att spara. Försök igen.",
+        "ico_required": "Lägg först till ditt organisationsnummer under Inställningar → Företag."
+      },
+      "needIco": "En katalogpost kräver ditt organisationsnummer (IČO). Lägg till det under Inställningar → Företag."
+    },
+    "partner": {
+      "approved": "Ditt partnerprogram för redovisningskonsulter är godkänt. Krediterna för kunder är desamma som vid en vanlig värvning.",
+      "pending": "Din ansökan till partnerprogrammet väntar på godkännande. Vi granskar den tillsammans med din katalogpost.",
+      "intro": "Partnerprogrammet markerar redovisningskonsulter som vi har granskat. Krediterna för kunder är desamma som vid en vanlig värvning. Företag hittar dig i katalogen över redovisningskonsulter, och du arbetar med kunder via rollen redovisningskonsult och exporterna. Vi slår på det manuellt när vi har godkänt din katalogpost.",
+      "rejected": "Vi godkände inte ansökan den här gången. Du kan skicka den igen.",
+      "rejectedNote": "Vi godkände inte ansökan: {note}. Du kan skicka den igen.",
+      "needListing": "Skicka först din post till katalogen över redovisningskonsulter.",
+      "ask": "Ansök om partnerprogrammet för redovisningskonsulter",
+      "profileLink": "Profil som redovisningskonsult",
+      "sent": "Ansökan skickad. Vi återkommer efter en kontroll.",
+      "errors": {
+        "listing_required": "Skicka först din katalogpost under Profil som redovisningskonsult.",
+        "ico_required": "Lägg först till ditt organisationsnummer under Inställningar → Företag.",
+        "generic": "Det gick inte att skicka ansökan. Försök igen."
+      }
+    }
+  },
+  "demo": {
+    "cta": "Prova demon",
+    "ctaHint": "Ingen registrering, ett exempelföretag i 24 timmar",
+    "meta": {
+      "title": "Gratis demo av fakturering – prova appen live, utan registrering",
+      "description": "Öppna ett exempelföretag och prova fakturering live: fakturor med QR-betalning, moms, påminnelser, utgifter och redovisningskonsultens vy. Ingen e-post, inget lösenord, och du kan ta med ditt arbete till ditt eget konto senare."
+    },
+    "page": {
+      "eyebrow": "Demo utan registrering",
+      "title": "Prova {site} med ett exempelföretag",
+      "lead": "Välj en typ av företag så är du i appen inom några sekunder. Fakturor, kontakter och rapporter är redan ifyllda, och du kan redigera, utfärda eller radera vad som helst.",
+      "points": {
+        "time": "Företaget finns i 24 timmar, sedan raderas det helt.",
+        "safe": "Alla uppgifter är påhittade. Inget mejlas och inget debiteras.",
+        "keep": "Gillar du det? Skapa ett konto och börja med ditt eget företag.",
+        "empty": "Vill du börja från noll? Välj ett tomt företag och flytta ditt arbete till ditt eget konto efter registreringen."
+      },
+      "pick": "Välj typ av företag",
+      "allFeatures": "Alla funktioner",
+      "faqTitle": "Vanliga frågor om demon",
+      "faq": [
+        {
+          "q": "Måste jag registrera mig eller ange e-post för demon?",
+          "a": "Nej. Välj en typ av företag så är du i appen på några sekunder. Ingen e-post, inget lösenord och inget kort."
+        },
+        {
+          "q": "Hur länge varar demon?",
+          "a": "Exempelföretaget finns i 24 timmar. Sedan raderas det tillsammans med allt du har skapat i det."
+        },
+        {
+          "q": "Kan jag prova redovisningskonsultens eller en kollegas vy?",
+          "a": "Ja. I demons övre fält växlar du mellan ägaren, redovisningskonsulten och en kollega med läsbehörighet. Varje roll har samma behörigheter som i ett riktigt företag."
+        },
+        {
+          "q": "Kan jag börja med ett tomt företag?",
+          "a": "Ja. Välj ett tomt företag när du startar, eller använd ”börja med ett tomt företag” i demofältet. Du får ett företag utan dokument och skapar allt själv."
+        },
+        {
+          "q": "Flyttas fakturor från demon till mitt konto?",
+          "a": "Ja, om du skapar kontot direkt från demon. Efter registreringen erbjuder vi att flytta fakturorna, kontakterna och utgifterna du skapat. Fakturorna kommer in som utkast, så du utfärdar dem med dina egna uppgifter och din egen nummerserie."
+        },
+        {
+          "q": "Når något från demon riktiga personer?",
+          "a": "Nej. Demon skickar inga mejl, kopplar ingen bank och debiterar ingenting. Alla företag och personer i den är påhittade."
+        }
+      ]
+    },
+    "kinds": {
+      "cz_vat_sro": {
+        "title": "Tjeckiskt s.r.o., momsregistrerat",
+        "description": "Ett tjeckiskt aktiebolag med moms, fakturor i CZK och EUR, utländska kunder."
+      },
+      "cz_freelancer": {
+        "title": "Tjeckisk frilansare, utan moms",
+        "description": "En egenföretagare utan moms, enkla fakturor och en översikt över inkomsterna."
+      },
+      "cz_pausal": {
+        "title": "Tjeckisk frilansare, schablonskatt",
+        "description": "Schablonskatt, bevakning av inkomstgränsen och månatliga förskott."
+      },
+      "sk_vat_sro": {
+        "title": "Slovakiskt s.r.o., momsregistrerat",
+        "description": "Ett slovakiskt bolag i euro, med slovakiska momssatser och slovakiska kunder."
+      },
+      "sk_freelancer": {
+        "title": "Slovakisk frilansare, utan moms",
+        "description": "En översättare utan moms, fakturor i euro, kunder även i Storbritannien och USA."
+      },
+      "sk_vat_freelancer": {
+        "title": "Slovakisk frilansare, momsregistrerad",
+        "description": "En elektriker med moms, omvänd skattskyldighet på byggtjänster till företag."
+      },
+      "intl_company": {
+        "title": "Företag i {country}",
+        "description": "Ett litet företag med lokala skattesatser, fakturor i lokal valuta, kunder i hemlandet och utomlands."
+      },
+      "intl_freelancer": {
+        "title": "Frilansare i {country}",
+        "description": "En egenföretagare under registreringsgränsen för skatt, enkla fakturor i lokal valuta."
+      }
+    },
+    "country": {
+      "CZ": "Tjeckien",
+      "SK": "Slovakien"
+    },
+    "start": "Öppna demon",
+    "starting": "Förbereder företaget…",
+    "banner": {
+      "label": "Demo",
+      "left": "Exempelföretag, raderas om {time}.",
+      "ai": "{n, plural, =0 {Inga AI-förfrågningar kvar} one {# AI-förfrågan kvar} other {# AI-förfrågningar kvar}}",
+      "register": "Skapa ett konto och behåll mitt arbete",
+      "restart": "Börja om",
+      "hours": "{h} h {m} min",
+      "minutes": "{m} min",
+      "viewAs": "Visa som:",
+      "empty": "Börja med ett tomt företag",
+      "emptyConfirm": "Detta öppnar ett nytt, tomt exempelföretag utan dokument. Den nuvarande demon finns kvar bara tills den går ut. Fortsätta?"
+    },
+    "expired": {
+      "metaTitle": "Demon har avslutats",
+      "title": "Exempelföretaget finns inte längre",
+      "lead": "En demo varar i 24 timmar och raderas sedan med alla data. Du kan öppna en ny eller skapa ett eget konto.",
+      "again": "Öppna en ny demo",
+      "register": "Skapa ett gratiskonto"
+    },
+    "publicNotice": "En exempelfaktura från demon av {site}. Företaget och alla uppgifter är påhittade – betala ingenting.",
+    "watermark": "DEMO",
+    "errors": {
+      "demo_locked": "Företagets identitet (namn, IČO, momsnummer, adress) kan inte ändras i demon. I ditt eget konto går det.",
+      "demo_limit": "Demoföretaget har ett begränsat antal poster. Skapa ett eget konto för fler.",
+      "demo_disabled": "Det här kan inte provas i demon. Det fungerar i ditt eget konto.",
+      "demo_no_email": "Demon skickar inga mejl. Du kan ladda ner fakturan som PDF eller öppna dess länk.",
+      "demo_ai_quota": "Den här demon har använt upp sina AI-förfrågningar.",
+      "demo_expired": "Demon har avslutats och företaget har raderats.",
+      "demo_signed_in": "Du är inloggad på ditt eget konto. Logga ut först för att öppna demon.",
+      "demo_ip_limit": "Många demor har redan öppnats från ditt nätverk i dag. Försök i morgon eller skapa ett konto.",
+      "demo_capacity": "För många demor körs just nu. Försök igen om en stund.",
+      "demo_unavailable": "Demon kunde inte förberedas just nu. Försök igen.",
+      "rate_limited": "För många försök. Försök igen om några minuter.",
+      "invalid_role": "Den här rollen kan inte provas i demon.",
+      "invalid_country": "Demon är inte tillgänglig för det här landet just nu."
+    },
+    "roles": {
+      "owner": {
+        "label": "Ägare",
+        "hint": "Ser och gör allt: fakturor, utgifter, bank, rapporter och företagsinställningar."
+      },
+      "accountant": {
+        "label": "Redovisningskonsult",
+        "hint": "Arbetar med dokument, moms, exporter och rapporter, men kommer inte åt företagsinställningar, teamet eller abonnemanget."
+      },
+      "viewer": {
+        "label": "Kollega med läsbehörighet",
+        "hint": "Kan titta på fakturor och rapporter, men kan inte utfärda eller radera något."
+      }
+    },
+    "picker": {
+      "dataTitle": "Data",
+      "filled": "Med exempeldokument",
+      "empty": "Tomt företag",
+      "filledHint": "Fakturor, kontakter, utgifter och rapporter är redan ifyllda.",
+      "emptyHint": "Bara företaget och dess inställningar. Du skapar allt själv, t.ex. för att senare flytta det till ditt eget konto.",
+      "viewTitle": "Se det som",
+      "businessTitle": "Typ av verksamhet",
+      "businessAuto": "Anpassa efter företaget",
+      "businessAutoHint": "Varje exempelföretag har påslaget det som dess typ av verksamhet brukar använda. I demon kan du också slå på och av allt under Inställningar → Moduler.",
+      "countryTitle": "Land",
+      "countryHint": "Landet styr valuta, momssatser, register och hur dokumenten ser ut.",
+      "quickStart": "Starta lektionsdemon",
+      "customize": "Ändra demons inställningar",
+      "packHint": "Företagen i {country} är påhittade. Valuta, skattesatser och ID-nummer följer det landets regler."
+    },
+    "transfer": {
+      "title": "Ta med ditt arbete från demon?",
+      "lead": "Fakturorna, kontakterna och utgifterna du skapade i demon flyttas till det här företaget som utkast. Exempeldata stannar i demon.",
+      "claim": "Ta med det",
+      "dismiss": "Nej tack",
+      "done": "Flyttade {invoices, plural, one {# faktura} other {# fakturor}}, {contacts, plural, one {# kontakt} other {# kontakter}} och {expenses, plural, one {# utgift} other {# utgifter}}. Fakturorna finns bland dina utkast.",
+      "signupNote": "Efter registreringen erbjuder vi att flytta fakturorna, kontakterna och utgifterna du skapade i demon.",
+      "errors": {
+        "demo_transfer_invalid": "Flytten är inte längre tillgänglig: demon har gått ut eller har redan använts.",
+        "forbidden": "Bara företagets ägare eller en administratör kan ta in data från demon.",
+        "generic": "Flytten fungerade inte just nu. Försök igen."
+      }
+    },
+    "ctaCard": {
+      "title": "Prova live i demon",
+      "titleFeature": "Prova {feature} live i demon",
+      "lead": "Ett exempelföretag med ifyllda data, på några sekunder. Ingen registrering.",
+      "leadView": "Demon öppnas direkt i vyn för {role}, utan registrering.",
+      "button": "Öppna demon",
+      "buttonView": "Demo som {role}"
+    },
+    "signOutAndStart": "Logga ut och öppna demon",
+    "audiences": {
+      "courses": "Förberedd för en kurs: ett tomt nytt företag, redo för en första faktura.",
+      "coworkings": "Förberedd för coworkingmedlemmar: en frilansare med exempeldokument.",
+      "communities": "Förberedd för medlemmar i nätverket: en frilansare med schablonskatt.",
+      "expats": "Förberedd för en frilansare som arbetar på engelska, med exempeldokument.",
+      "banks": "Förberedd för ett företag med redovisningskonsult och banksynkronisering.",
+      "schools": "Förberedd för en lektion: ett tomt företag med bara fakturering.",
+      "creators": "Förberedd för kreatörer: en frilansare med schablonskatt.",
+      "events": "Förberedd för deltagare: en frilansare med bara fakturering.",
+      "firstInvoice": "Förberedd för en första faktura: ett tomt företag utan moms, bara fakturering.",
+      "beginners": "Förberedd för nybörjare: en egenföretagare med exempeldokument.",
+      "advanced": "Förberedd för vana användare: ett momsregistrerat företag med redovisningskonsult och banksynkronisering."
+    },
+    "scenarios": {
+      "firstInvoice": "Förberedd för lektionen: ett tomt företag utan dokument. Du börjar i Kontakter.",
+      "invoices": "Förberedd för lektionen: ett företag med exempelfakturor. Du börjar i fakturalistan.",
+      "overdue": "Förberedd för lektionen: ett företag med exempelfakturor. Du börjar bland de förfallna fakturorna.",
+      "registries": "Förberedd för lektionen: ett företag med exempeldokument och kontakter. Du börjar i fakturalistan.",
+      "vatInvoices": "Förberedd för lektionen: ett momsregistrerat företag med exempeldokument. Du börjar i fakturalistan.",
+      "vatOverdue": "Förberedd för lektionen: ett momsregistrerat företag med exempeldokument. Du börjar bland de förfallna fakturorna.",
+      "bank": "Förberedd för lektionen: ett momsregistrerat företag med banktransaktioner att matcha. Du börjar i Bank.",
+      "accountant": "Förberedd för lektionen: ett momsregistrerat företag sett genom redovisningskonsultens ögon. Du börjar i Bank.",
+      "flatTax": "Förberedd för lektionen: en egenföretagare med schablonskatt och exempeldokument. Du börjar i fakturalistan."
+    }
+  },
+  "classroom": {
+    "title": "Klassrum",
+    "description": "Klasser där eleverna övar fakturering i ett eget företag.",
+    "loadError": "Det gick inte att läsa in klassrummet. Försök ladda om sidan.",
+    "backToClasses": "Tillbaka till klasserna",
+    "rejected": {
+      "title": "Din ansökan godkändes inte",
+      "body": "Om det var ett misstag, skicka en ny ansökan med en länk till skolans webbplats, eller skriv till oss."
+    },
+    "pending": {
+      "title": "Din ansökan väntar på godkännande",
+      "body": "Vi kontrollerar {school}. Det tar oftast upp till en arbetsdag; du får beskedet via e-post."
+    },
+    "suspended": {
+      "title": "Skolans konto är spärrat",
+      "body": "Eleverna kan inte gå med i klasser just nu. Om du inte vet varför, kontakta oss."
+    },
+    "signedInAs": "{name} · {school}",
+    "classes": {
+      "title": "Dina klasser",
+      "empty": "Inga klasser än. Skapa den första nedan.",
+      "students": "{n, plural, one {# elev} other {# elever}}",
+      "coTeaching": "medlärare",
+      "ended": "avslutad, raderas den {date}",
+      "until": "till {date}"
+    },
+    "tracks": {
+      "basic": {
+        "title": "Grund",
+        "body": "Den första fakturan, kontakter och en egenföretagare utan moms. För grundskolan."
+      },
+      "standard": {
+        "title": "Standard",
+        "body": "Moms, proformafakturor, kreditfakturor, bank, utgifter och offerter. För gymnasie- och handelsskolor."
+      },
+      "advanced": {
+        "title": "Avancerad",
+        "body": "Lägger till omvänd skattskyldighet, utländska valutor och momsrapporter. För högskolor, universitet och kurser."
+      }
+    },
+    "apply": {
+      "title": "Registrering för lärare",
+      "intro": "Klassrummet är gratis för lärare. När vi har verifierat skolan kan du skapa klasser.",
+      "country": "Land",
+      "countryCZ": "Tjeckien",
+      "countrySK": "Slovakien",
+      "ico": "Skolans organisationsnummer (IČO)",
+      "lookup": "Slå upp",
+      "schoolName": "Skolans namn",
+      "address": "Adress",
+      "level": "Skoltyp",
+      "levels": {
+        "zs": "Grundskola",
+        "ss": "Gymnasieskola",
+        "vos": "Yrkeshögskola",
+        "vs": "Universitet",
+        "course": "Kurs eller annan utbildning"
+      },
+      "webUrl": "Skolans webbplats",
+      "name": "Ditt namn",
+      "subject": "Ämne",
+      "expectedStudents": "Ungefär hur många elever",
+      "terms": "Genom att skicka godkänner du <link>villkoren för skolor</link>, inklusive personuppgiftsbiträdesavtalet. Inget att skriva under.",
+      "emailHint": "En e-postadress från skolan snabbar upp godkännandet. Kollegor på samma domän kommer då in utan att vänta.",
+      "submit": "Skicka ansökan"
+    },
+    "create": {
+      "title": "Ny klass",
+      "name": "Klassens namn",
+      "namePlaceholder": "t.ex. 3A – ekonomi",
+      "track": "Nivå",
+      "suggested": "föreslagen",
+      "kinds": "Företagstyper för eleverna",
+      "kindsHint": "Varje elev väljer en när de går med. Finns det bara en finns inget att välja.",
+      "language": "Språk",
+      "endsAt": "Undervisningen slutar",
+      "endsAtHint": "Därefter är klassen skrivskyddad i 30 dagar och raderas sedan. Lämna tomt för läsårets slut.",
+      "seeded": "Börja med exempeldata",
+      "seededHint": "Företaget får några kunder och fakturor att öva på. Annars börjar det tomt.",
+      "submit": "Skapa klassen"
+    },
+    "invite": {
+      "title": "Bjud in en kollega",
+      "body": "En kollega från {school} blir godkänd lärare så snart hen registrerar sig.",
+      "placeholder": "kollega@skola.cz",
+      "submit": "Skicka inbjudan",
+      "sent": "Inbjudan skickad."
+    },
+    "detail": {
+      "copied": "Kopierat.",
+      "owner": "Skapad av {name}",
+      "endedTitle": "Undervisningen har avslutats",
+      "endedBody": "Klassen är nu skrivskyddad. Den raderas den {date} om du inte förlänger den.",
+      "join": {
+        "title": "Anslutningskod",
+        "body": "Eleverna öppnar länken eller anger koden på /join. De behöver ingen e-post eller lösenord.",
+        "copy": "Kopiera länken",
+        "rotate": "Ny kod",
+        "rotateConfirm": "Den gamla koden slutar fungera. Elever som redan är med i klassen påverkas inte. Fortsätta?",
+        "open": "Anslutning öppen ({n} av {max})"
+      },
+      "retention": {
+        "title": "Klassens livslängd",
+        "endsAt": "Undervisningen slutar",
+        "deletesAt": "Raderas den",
+        "body": "Efter slutet kan elevernas företag ses i 30 dagar och raderas sedan. Vi mejlar dig en månad och en vecka innan undervisningen slutar.",
+        "pickDate": "Nytt slutdatum (valfritt)",
+        "extend": "Förläng med ett läsår",
+        "extendTo": "Förläng till valt datum",
+        "extended": "Klassen har förlängts.",
+        "download": "Ladda ner framsteg (CSV)"
+      },
+      "students": {
+        "title": "{n, plural, one {Elever (#)} other {Elever (#)}}",
+        "empty": "Ingen har gått med än. Skicka länken eller koden till eleverna.",
+        "nickname": "Smeknamn",
+        "code": "Personlig kod",
+        "open": "Öppna företaget",
+        "newCode": "Ny kod",
+        "newCodeConfirm": "Skapa en ny personlig kod för {name}? Den gamla slutar fungera och eleven loggas ut.",
+        "newCodeTitle": "Ny personlig kod",
+        "newCodeBody": "Ge den till eleven. Hen anger den på /join under ”Jag har en personlig kod”.",
+        "remove": "Ta bort",
+        "removeConfirm": "Ta bort {name} tillsammans med elevens företag? Det går inte att ångra.",
+        "kinds": "Företagstyper: {kinds}"
+      },
+      "teachers": {
+        "title": "Lärare",
+        "ownerLabel": "ägare",
+        "remove": "Ta bort",
+        "pick": "Välj en kollega",
+        "add": "Lägg till medlärare",
+        "none": "Ingen annan från din skola är här än. Du kan bjuda in en kollega i klassöversikten."
+      },
+      "delete": {
+        "title": "Radera klassen",
+        "body": "Raderar klassen och varje elevs företag. Det går inte att ångra.",
+        "confirm": "Vill du verkligen radera {name} och alla elevers företag?",
+        "submit": "Radera klassen"
+      }
+    },
+    "milestones": {
+      "contact_created": "Kontakt",
+      "invoice_issued": "Faktura",
+      "invoice_vat": "Faktura med moms",
+      "invoice_foreign_currency": "Utländsk valuta",
+      "invoice_reverse_charge": "Omvänd skattskyldighet",
+      "proforma_converted": "Proforma → faktura",
+      "quote_created": "Offert",
+      "credit_note_issued": "Kreditfaktura",
+      "invoice_paid": "Betalning",
+      "bank_matched": "Matchad betalning",
+      "expense_recorded": "Utgift",
+      "recurring_created": "Återkommande faktura",
+      "time_logged": "Tidrapport"
+    },
+    "banner": {
+      "student": "{nickname} · klass {className}",
+      "teacher": "{nickname}s företag · klass {className}",
+      "practice": "Ett övningsföretag; inget skickas på riktigt. Raderas den {date}.",
+      "ended": "Klassen har avslutats. Du kan fortfarande titta runt och ladda ner PDF:er, men inget kan ändras. Raderas den {date}.",
+      "showCode": "Visa personlig kod",
+      "leave": "Logga ut",
+      "leaveConfirm": "Logga ut? Du kan komma tillbaka med din personliga kod.",
+      "backToClass": "Tillbaka till klassen",
+      "team": "Lag {team} · klass {className}",
+      "teacherTeam": "Lag {team}s företag · klass {className}",
+      "teamName": "lag {team}",
+      "accountant": "Du sköter bokföringen åt {who} · klass {className}",
+      "modes": {
+        "review": "Du kontrollerar bara: du ser allt och ändrar inget.",
+        "bookkeeper": "Du bokför kostnader och betalningar och förbereder rapporter. Ägaren utfärdar fakturorna.",
+        "full": "Du sköter allt pappersarbete i företaget, även fakturorna."
+      }
+    },
+    "errors": {
+      "generic": "Något gick fel. Försök igen.",
+      "classroom_already_teacher": "Det här kontot är redan registrerat som lärare.",
+      "classroom_application_pending": "Din ansökan väntar redan på godkännande.",
+      "classroom_not_teacher": "Bara en godkänd lärare kan göra detta.",
+      "not_found": "Hittades inte."
+    }
+  },
   "schools": {
     "seoTitle": "Billanta för skolor – gratis fakturering i undervisningen",
     "eyebrow": "För skolor och lärare",
@@ -6404,6 +7106,190 @@
       "contactBody": "Berätta om er plattform och era handlare. Vi skickar en kod, en QR-kod och en kort text ni kan använda."
     }
   },
+  "posters": {
+    "scan": "Skanna eller besök",
+    "codeLabel": "Din kod",
+    "eventLine": "För deltagare på {event}",
+    "foot": "Gratis för upp till 10 dokument i månaden. Inget kort krävs.",
+    "tabTitle": "Fakturering online",
+    "templates": {
+      "school": {
+        "eyebrow": "För elever och lärare",
+        "headline": "Utfärda din första faktura innan det ringer ut.",
+        "lead": "Ett demoföretag utan e-post och lösenord. Testa moms, QR-betalningar och påminnelser med påhittade data.",
+        "benefits": [
+          {
+            "title": "Demo utan registrering",
+            "text": "Ett exempelföretag i 24 timmar. Inget mejlas och inget debiteras."
+          },
+          {
+            "title": "Som på riktigt",
+            "text": "Fakturakrav, moms, ISDOC och redovisningskonsultens vy från samma data."
+          },
+          {
+            "title": "När du startar eget",
+            "text": "Släpp exemplet och fortsätt i ditt eget konto med ditt organisationsnummer."
+          }
+        ]
+      },
+      "creators": {
+        "eyebrow": "För kreatörer och frilansare",
+        "headline": "Avtalet klart. Fakturan ute på 30 sekunder.",
+        "lead": "Fakturera varumärken och byråer i kronor eller euro, med QR-betalning och kontroll av EU-momsnummer.",
+        "benefits": [
+          {
+            "title": "QR-betalning på fakturan",
+            "text": "Kunderna betalar från bankappen utan att skriva av ditt kontonummer."
+          },
+          {
+            "title": "Kunder i EU",
+            "text": "Kontroll av momsnummer i VIES och omvänd skattskyldighet på fakturan."
+          },
+          {
+            "title": "Faktura från ett röstmeddelande",
+            "text": "Diktera den i Telegram eller WhatsApp. Billanta gör ett utkast, du kontrollerar det."
+          }
+        ]
+      },
+      "event": {
+        "eyebrow": "För workshops och träffar",
+        "headline": "Fakturera direkt härifrån. På datorn eller mobilen.",
+        "lead": "Tjeckisk och slovakisk fakturering för frilansare och småföretag. ISDOC, moms, företagsregister och VIES i alla planer.",
+        "benefits": [
+          {
+            "title": "Skriv organisationsnumret, resten fylls i",
+            "text": "Kunduppgifter från tjeckiska och slovakiska företagsregister."
+          },
+          {
+            "title": "Redovisningskonsulten får det som behövs",
+            "text": "ISDOC samt exporter för Pohoda och Money S3."
+          },
+          {
+            "title": "Håller koll på gränserna",
+            "text": "Omsättning mot momsregistrering och en skattekalender med deadlines."
+          }
+        ]
+      },
+      "local": {
+        "eyebrow": "För hantverkare och egenföretagare",
+        "headline": "Fakturera från mobilen, direkt på jobbet.",
+        "lead": "Ange kundens organisationsnummer, raderna och priset. Billanta räknar ut momsen, lägger till en QR-betalning och mejlar fakturan.",
+        "benefits": [
+          {
+            "title": "Gratis för enstaka fakturor",
+            "text": "10 dokument i månaden ingår, inget kort krävs."
+          },
+          {
+            "title": "En QR-kod till kunden",
+            "text": "Kunden betalar på plats från mobilen, utan att skriva av kontonummer."
+          },
+          {
+            "title": "Inget att installera",
+            "text": "Fungerar på mobil och dator, med säkerhetskopierade data."
+          }
+        ]
+      },
+      "generic": {
+        "eyebrow": "Fakturering online",
+        "headline": "En faktura med QR-betalning på 30 sekunder.",
+        "lead": "För frilansare och småföretag i Tjeckien, Slovakien och 20 andra länder. Inget pappersarbete, inget att installera.",
+        "benefits": [
+          {
+            "title": "ISDOC, moms, CZ och SK",
+            "text": "Fakturor i kronor eller euro, enligt tjeckiska och slovakiska regler."
+          },
+          {
+            "title": "Uppgifter från ARES",
+            "text": "Skriv organisationsnumret så fylls kunden i."
+          },
+          {
+            "title": "Påminnelser går ut av sig själva",
+            "text": "När en faktura har förfallit påminner vi kunden via e-post."
+          }
+        ]
+      },
+      "courses": {
+        "eyebrow": "För kurser i att starta eget",
+        "headline": "Ett företag börjar med sin första faktura. Skicka din i dag.",
+        "lead": "Öva på ett exempelföretag och fortsätt på riktigt när du har ditt organisationsnummer.",
+        "benefits": [
+          {
+            "title": "Demo utan registrering",
+            "text": "Ett exempelföretag i 24 timmar, utan e-post och lösenord."
+          },
+          {
+            "title": "Kund från organisationsnumret",
+            "text": "Skriv numret så fylls uppgifterna i från företagsregistret."
+          },
+          {
+            "title": "Gränser och deadlines",
+            "text": "Omsättning mot momsregistrering och en skattekalender med deadlines."
+          }
+        ]
+      },
+      "communities": {
+        "eyebrow": "För småföretagarnätverk",
+        "headline": "Mindre pappersarbete, mer tid för jobbet.",
+        "lead": "Fakturering för egenföretagare och småföretag. På mobilen eller datorn.",
+        "benefits": [
+          {
+            "title": "Fakturor med QR-betalning",
+            "text": "Kunderna betalar från bankappen utan att skriva av kontonumret."
+          },
+          {
+            "title": "Redovisningskonsulten får det som behövs",
+            "text": "ISDOC samt exporter för Pohoda och Money S3."
+          },
+          {
+            "title": "Påminnelser går ut av sig själva",
+            "text": "När en faktura har förfallit påminner vi kunden via e-post."
+          }
+        ]
+      },
+      "coworking": {
+        "eyebrow": "För coworkingmedlemmar",
+        "headline": "Fakturan är klar innan kaffet hinner kallna.",
+        "lead": "Fakturering för frilansare och småföretag. På datorn eller mobilen.",
+        "benefits": [
+          {
+            "title": "Skriv organisationsnumret, resten fylls i",
+            "text": "Kunduppgifter från tjeckiska och slovakiska företagsregister."
+          },
+          {
+            "title": "Fakturor med QR-betalning",
+            "text": "Kunderna betalar från bankappen utan att skriva av kontonumret."
+          },
+          {
+            "title": "Redovisningskonsulten får det som behövs",
+            "text": "ISDOC samt exporter för Pohoda och Money S3."
+          }
+        ]
+      },
+      "expats": {
+        "eyebrow": "För utlandsboende i Tjeckien och Slovakien",
+        "headline": "Tjeckiska fakturor, på engelska.",
+        "lead": "Hela appen fungerar på engelska. Fakturorna följer tjeckiska och slovakiska regler.",
+        "benefits": [
+          {
+            "title": "Tvåspråkiga fakturor",
+            "text": "Etiketter på tjeckiska och engelska, t.ex. Datum vystavení / Issue date."
+          },
+          {
+            "title": "Euro, dollar och mer",
+            "text": "ČNB:s kurs för leveransdagen fylls i och momsen räknas om till CZK."
+          },
+          {
+            "title": "Kund från organisationsnumret",
+            "text": "Skriv IČO så fylls uppgifterna i från registret."
+          }
+        ]
+      }
+    },
+    "scanOrType": "Skanna, eller ange koden på"
+  },
+  "join": {
+    "or": "eller"
+  },
   "learnPages": {
     "common": {
       "toolsTitle": "Verktyg och guider",
@@ -7015,6 +7901,68 @@
       ]
     }
   },
+  "newsletter": {
+    "signup": {
+      "title": "Nyheter om ändringar i skatter och fakturering",
+      "body": "Ett kort mejl då och då när satser, gränser, deadlines eller slovakisk e-fakturering ändras. Ingen spam.",
+      "email": "E-post",
+      "emailPlaceholder": "du@example.com",
+      "country": "Land",
+      "countries": {
+        "CZ": "Tjeckien",
+        "SK": "Slovakien"
+      },
+      "topicsLabel": "Vad intresserar dig",
+      "topics": {
+        "tax_rates": "Skatte- och momssatser",
+        "limits": "Gränser (moms, schablonskatt, kontanter)",
+        "deadlines": "Skattedatum",
+        "sk_einvoicing": "Slovakisk e-fakturering 2027"
+      },
+      "consent": "Jag samtycker till att få Billantas nyhetsmejl om ändringar i skatter, gränser, deadlines och e-fakturering till den här adressen. Jag kan när som helst återkalla samtycket via länken i varje mejl.",
+      "privacy": "Behandlingen beskrivs i <link>integritetspolicyn</link>. Prenumerationen börjar först när du bekräftar den från mejlet.",
+      "submit": "Prenumerera",
+      "sentTitle": "Kolla din e-post",
+      "sentBody": "Vi har skickat en länk för att bekräfta prenumerationen. Inget skickas förrän du bekräftar.",
+      "errors": {
+        "invalid_email": "Ange en giltig e-postadress.",
+        "no_topics": "Välj minst ett ämne.",
+        "consent_required": "Samtycke krävs för att prenumerera.",
+        "rate_limited": "För många försök. Försök igen senare.",
+        "failed": "Prenumerationen misslyckades. Försök igen."
+      }
+    },
+    "confirm": {
+      "metaTitle": "Bekräfta din prenumeration",
+      "title": "Bekräfta din prenumeration",
+      "intro": "Bekräfta att {email} ska få Billantas nyheter om:",
+      "button": "Bekräfta prenumerationen",
+      "doneTitle": "Prenumerationen är bekräftad",
+      "doneBody": "Tack! Vi hör av oss när något ändras. Du kan avsluta prenumerationen med ett klick i varje mejl.",
+      "backHome": "Tillbaka till Billanta",
+      "errors": {
+        "invalid_confirm_link": "Länken är ogiltig eller har redan använts för att avsluta prenumerationen. Prenumerera igen.",
+        "confirm_link_expired": "Länken har gått ut. Prenumerera igen så skickar vi en ny.",
+        "rate_limited": "För många försök. Försök igen senare.",
+        "unavailable": "Bekräftelsen misslyckades. Försök igen om en stund."
+      }
+    },
+    "settings": {
+      "title": "Nyheter från Billanta",
+      "hint": "Ett kort mejl när satser, gränser, skattedatum eller slovakisk e-fakturering ändras. Det är ett marknadsföringsutskick, så det skickas bara med ditt samtycke.",
+      "toggle": "Skicka mig nyheter om ändringar",
+      "consent": "Jag samtycker till att få Billantas nyhetsmejl om ändringar i skatter, gränser, deadlines och e-fakturering till mitt kontos e-postadress (påslaget i Inställningar). Jag kan när som helst återkalla samtycket.",
+      "pending": "Vi har skickat ett bekräftelsemejl. Prenumerationen börjar när du klickar på länken i det.",
+      "country": "Land",
+      "topics": "Ämnen",
+      "saved": "Sparat",
+      "errors": {
+        "consent_required": "Samtycke krävs för att prenumerera.",
+        "user_not_found": "Kontot hittades inte.",
+        "failed": "Det gick inte att spara."
+      }
+    }
+  },
   "switchBanner": {
     "title": "Byter du från en annan app? Importera dina data på några minuter",
     "text": "För över kontakter, utfärdade fakturor och din nummerserie från en export från Fakturoid, iDoklad, SuperFaktura eller någon annan.",
@@ -7148,6 +8096,112 @@
         "extra": "Med API-koden hämtar vi även kontakter du inte har fakturerat än, växelkurser och betalningssätt.",
         "seoTitle": "Byte från BitFaktura till Billanta – guide för export och import"
       }
+    }
+  },
+  "glossaryPages": {
+    "breadcrumb": "Ordlista",
+    "indexTitle": "Ordlista: fakturering och moms i Tjeckien och Slovakien",
+    "indexLead": "Korta förklaringar av de begrepp du stöter på när du fakturerar och hanterar moms i Tjeckien och Slovakien. Varje begrepp har en definition, ett exempel och en länk till lagen.",
+    "indexDescription": "Vad DUZP, omvänd skattskyldighet, kontrollrapporten eller en proformafaktura betyder i Tjeckien och Slovakien. Kort, med exempel och länk till lagen.",
+    "groupBoth": "Båda länderna",
+    "groupCz": "Tjeckiska begrepp",
+    "groupSk": "Slovakiska begrepp",
+    "metaTitle": "{term} – betydelse",
+    "definition": "Definition",
+    "explanation": "Förklaring",
+    "example": "Exempel",
+    "law": "Lag",
+    "related": "Relaterade begrepp",
+    "allTerms": "Alla begrepp",
+    "disclaimer": "En kort förklaring, inte skatterådgivning. Det är lagtexten som gäller.",
+    "lawRef": "§ {p}",
+    "lawRefOdst": "§ {p} st. {o}",
+    "laws": {
+      "ZDPH": "Tjeckiska mervärdesskattelagen (lag nr 235/2004 Sb.)",
+      "OZ": "Tjeckiska civillagen (lag nr 89/2012 Sb.)",
+      "ZDP": "Tjeckiska inkomstskattelagen (lag nr 586/1992 Sb.)",
+      "DR": "Tjeckiska skatteförfarandelagen (lag nr 280/2009 Sb.)",
+      "ZoDPH": "Slovakiska mervärdesskattelagen (lag nr 222/2004 Z. z.)",
+      "ZoDP": "Slovakiska inkomstskattelagen (lag nr 595/2003 Z. z.)",
+      "ObZ": "Slovakiska handelslagen (lag nr 513/1991 Zb.)"
+    },
+    "otherTitle": "Det här begreppet hör till det andra landet",
+    "otherText": "Sidan ”{term}” förklarar reglerna i ett av länderna.",
+    "otherOriginal": "Läs originalet",
+    "otherEnglish": "Läs på engelska",
+    "otherCounterpart": "Motsvarande begrepp är {term}",
+    "marketCz": "Tjeckien",
+    "marketSk": "Slovakien",
+    "onlyCz": "Ett begrepp i tjeckisk lag. Huvudversionen av sidan är på tjeckiska.",
+    "onlySk": "Ett begrepp i slovakisk lag. Huvudversionen av sidan är på slovakiska.",
+    "readOriginal": "Läs originalet",
+    "tools": {
+      "heading": "Verktyg och guider",
+      "createInvoice": "Skapa en faktura utan registrering"
+    }
+  },
+  "businessDirectory": {
+    "title": "Företagskatalog",
+    "seoTitle": "Katalog över egenföretagare och bolag efter bransch och ort",
+    "metaDescription": "Egenföretagare och bolag som fakturerar med {site}. Bläddra efter bransch och ort och kontakta dem direkt via deras offentliga profil.",
+    "lead": "Egenföretagare och bolag som fakturerar med {site} och har valt att synas här. Bläddra efter bransch eller ort.",
+    "byTrade": "Efter bransch",
+    "byTown": "Efter ort",
+    "latest": "Listade",
+    "emptyAll": "Katalogen har precis startat. Bli en av de första som syns här.",
+    "emptyTrade": "Ingen är listad i den här branschen än. Fakturerar du med Billanta? Slå på din kataloglistning.",
+    "emptyTown": "Ingen från {name} är listad än.",
+    "count": "{n, plural, one {# företag} other {# företag}}",
+    "tradeSeoTitle": "{trade} – företagskatalog",
+    "tradeTowns": "{trade} efter ort",
+    "otherTrades": "Andra branscher",
+    "townSeoTitle": "{name}: egenföretagare och bolag",
+    "townMetaDescription": "Egenföretagare och bolag från {name} som fakturerar med {site}. Deras tjänster och kontaktuppgifter på ett ställe.",
+    "townTitle": "{name}: egenföretagare och bolag som fakturerar med Billanta",
+    "townIntro": "Bolag och egenföretagare från {name} ({district} distrikt, {region}) som fakturerar med {site} och finns i katalogen. Varje profil har publicerats av företaget självt.",
+    "townTrades": "Branscher på orten",
+    "townInvoicing": "Fakturering i {name}: lokal information",
+    "townSection": "Egenföretagare och bolag från {name} som fakturerar med {site}",
+    "townSectionAll": "{n, plural, one {Se # företag i katalogen} other {Se alla # företag i katalogen}}",
+    "howTitle": "Så kommer du med",
+    "howBody": "Katalogen visar bara företag som har publicerat en profil i Billanta och själva slagit på kataloglistningen. Ingen läggs till utan samtycke, och listningen kan stängas av när som helst.",
+    "joinTitle": "Vill du också synas här?",
+    "joinBody": "Registrera dig gratis i Billanta, publicera din företagsprofil och slå på kataloglistningen under Inställningar → Offentlig profil.",
+    "joinCta": "Skapa ett gratiskonto",
+    "profileListed": "I företagskatalogen:",
+    "trades": {
+      "tradesman": "Hantverkare",
+      "construction": "Bygg",
+      "it": "IT och mjukvara",
+      "design": "Design och grafik",
+      "marketing": "Marknadsföring och reklam",
+      "photo": "Foto och video",
+      "consulting": "Rådgivning",
+      "education": "Utbildning och kurser",
+      "beauty": "Skönhet och frisör",
+      "health": "Hälsa och terapi",
+      "transport": "Transport och flytt",
+      "gastro": "Mat och catering",
+      "eshop": "E-handel och detaljhandel",
+      "cleaning": "Städning och underhåll",
+      "other": "Övriga tjänster"
+    },
+    "tradeIntro": {
+      "tradesman": "Elektriker, rörmokare, snickare och andra hantverkare som fakturerar med Billanta. Se deras offentliga profil och kontakta dem direkt.",
+      "construction": "Byggföretag och entreprenörer – från murning till nyckelfärdiga renoveringar. Varje profil visar de tjänster och kontaktuppgifter som företaget valt att publicera.",
+      "it": "Frilansande utvecklare, nätverksadministratörer och IT-konsulter samt mindre IT-företag. Hitta en leverantör i närheten eller var som helst i landet.",
+      "design": "Grafiska formgivare, webbdesigners och illustratörer som fakturerar med Billanta. Profilen visar tjänster och en länk till portfolion.",
+      "marketing": "Marknadsförare, copywriters och byråer för små och större företag. Kampanjer, sociala medier, texter och PPC.",
+      "photo": "Fotografer och videografer för bröllop, företag, produkter och evenemang. Skriv till dem direkt från profilen.",
+      "consulting": "Rådgivare inom affärer, ekonomi, juridik och HR. Små byråer och fristående konsulter.",
+      "education": "Handledare, kurser och privatlärare – språk, läxhjälp, sport och företagsutbildning.",
+      "beauty": "Kosmetologer, frisörer, nagelterapeuter och andra skönhetstjänster nära dig.",
+      "health": "Fysioterapeuter, massörer, terapeuter och andra inom hälsa och välmående.",
+      "transport": "Åkerier, budfirmor och flyttfirmor. Från små uppdrag till regelbundna transporter.",
+      "gastro": "Restauranger, kaféer, cateringfirmor och konditorier som fakturerar med Billanta.",
+      "eshop": "Små e-handlare och butiker – från hantverk till specialprodukter.",
+      "cleaning": "Städfirmor, hus- och trädgårdsskötsel, fönsterputs och andra tjänster i hemmet.",
+      "other": "Övriga egenföretagare och bolag som inte passar in i de andra branscherna."
     }
   },
   "invoiceTemplates": {
@@ -7638,6 +8692,394 @@
       "text": "Berätta vem du är och vad du utfärdar, så listar vi de obligatoriska uppgifterna för just ditt fall."
     }
   },
+  "paymentReminders": {
+    "indexTitle": "Gratis mallar för betalningspåminnelse och inkassokrav",
+    "indexName": "Mallar för betalningspåminnelser",
+    "indexDescription": "Mallar för betalningspåminnelse, betalningskrav och föravisering om rättsliga åtgärder enligt tjeckisk lag. Fyll i gäldenären och beloppet, välj ton och kopiera texten eller ladda ner en PDF.",
+    "indexLead": "Tre brev för en förfallen faktura, från en vänlig påminnelse till en föravisering före rättsliga åtgärder. Generatorn nedan fyller i dem åt dig – kopiera texten till ett mejl eller ladda ner en PDF. Ingen registrering.",
+    "step": "Steg {n}",
+    "howTitle": "Vad du gör åt en obetald faktura",
+    "how": [
+      "Några dagar efter förfallodagen skickar du en artig påminnelse. Ofta har fakturan helt enkelt missats.",
+      "Om betalningen ändå inte kommer skickar du ett betalningskrav med en ny frist och en upplysning om dröjsmålsränta.",
+      "Innan du stämmer skickar du en föravisering minst 7 dagar i förväg. Utan den kanske domstolen inte tillerkänner dig rättegångskostnader.",
+      "Spara varje brev tillsammans med bevis på att du har skickat det."
+    ],
+    "common": {
+      "whenTitle": "När du skickar det",
+      "fieldsTitle": "Vad brevet ska innehålla",
+      "fieldsLead": "Där lagen ställer ett krav länkar punkten till bestämmelsen.",
+      "pitfallsTitle": "Se upp med",
+      "otherTitle": "Andra mallar",
+      "allTemplates": "Alla påminnelsemallar",
+      "invoiceTemplates": "Fakturamallar",
+      "rulesNote": "Mallarna följer tjeckisk lag och är inte juridisk rådgivning. Vid stora eller omtvistade fordringar, tala med en jurist."
+    },
+    "auto": {
+      "title": "Låt Billanta skicka påminnelserna åt dig",
+      "text": "När en faktura utfärdad i Billanta förfaller får kunden automatiskt en artig påminnelse via e-post med en länk till fakturan och dess QR-betalning. Du ställer in intervallet och det högsta antalet påminnelser, och de upphör så snart fakturan är betald.",
+      "cta": "Skapa ett gratiskonto",
+      "more": "Så fungerar automatiska påminnelser"
+    },
+    "fromInvoices": {
+      "title": "Förfallen faktura? Mallar för betalningspåminnelser",
+      "text": "En påminnelse, ett betalningskrav och en föravisering om rättsliga åtgärder. Fyll i dem online och kopiera dem eller ladda ner en PDF."
+    },
+    "items": {
+      "reminder": {
+        "name": "Betalningspåminnelse",
+        "title": "Mall för betalningspåminnelse för en obetald faktura",
+        "description": "En artig eller bestämd påminnelse om en förfallen faktura. Fyll i uppgifterna och kopiera texten till ett mejl eller ladda ner en gratis PDF.",
+        "lead": "Det första brevet efter förfallodagen: det hänvisar till fakturan och sätter en ny frist.",
+        "when": [
+          "Skicka en påminnelse några dagar efter förfallodagen, vanligtvis 3 till 7 dagar. Kunden är i dröjsmål från dagen efter förfallodagen, men det första brevet är främst en påminnelse om att fakturan finns.",
+          "Lagen föreskriver ingen form för en påminnelse. Ett mejl räcker om inte ert avtal säger något annat."
+        ],
+        "fields": [
+          {
+            "name": "Fakturanummer, belopp och förfallodag",
+            "text": "Så att kunden lätt kan hitta och matcha betalningen."
+          },
+          {
+            "name": "En upplysning om att gäldenären är i dröjsmål",
+            "text": "Den som inte betalar i tid är i dröjsmål. I den första påminnelsen räcker ett sakligt omnämnande.",
+            "rule": "§1968 OZ"
+          },
+          {
+            "name": "Ny frist och betalningsuppgifter",
+            "text": "Ett konkret datum och kontonumret, helst med fakturanumret som betalningsreferens."
+          },
+          {
+            "name": "En uppmaning att höra av sig om det redan är betalt",
+            "text": "Betalningar och påminnelser korsar varandra. En artig rad undviker ett onödigt gräl."
+          }
+        ],
+        "pitfalls": [
+          "Kontrollera kontoutdraget innan du skickar. En påminnelse om en betald faktura skadar relationen.",
+          "Håll den saklig och utan hot. Den bestämdare tonen hör hemma i betalningskravet.",
+          "En påminnelse förlänger ingenting: dröjsmålsräntan löper från dagen efter förfallodagen, oavsett den nya fristen."
+        ]
+      },
+      "demand": {
+        "name": "Betalningskrav",
+        "title": "Mall för betalningskrav med dröjsmålsränta",
+        "description": "Ett betalningskrav som hänvisar till lagstadgad dröjsmålsränta och inkassokostnaden på 1 200 CZK. Fyll i det online och kopiera det eller ladda ner en PDF.",
+        "lead": "Det andra brevet: bestämdare, med dröjsmålsränta och kostnaderna för att driva in skulden.",
+        "when": [
+          "Skicka ett betalningskrav när påminnelsen inte hjälpte, oftast 2 till 4 veckor efter förfallodagen.",
+          "Det upplyser gäldenären om att de utöver skulden kan bli skyldiga dröjsmålsränta och, mellan näringsidkare, kostnaderna för att driva in skulden."
+        ],
+        "fields": [
+          {
+            "name": "Skuldbelopp och faktura",
+            "text": "Fakturanummer, belopp och förfallodagen efter vilken gäldenären är i dröjsmål.",
+            "rule": "§1968 OZ"
+          },
+          {
+            "name": "Dröjsmålsränta",
+            "text": "Borgenären kan kräva lagstadgad dröjsmålsränta. Årsräntan är den tjeckiska centralbankens reporänta som gällde första dagen i det kalenderhalvår då dröjsmålet började, plus 8 procentenheter.",
+            "rule": "§1970 OZ, §2 NVU"
+          },
+          {
+            "name": "Kostnader för att driva in skulden",
+            "text": "Minst 1 200 CZK per fordran. Kräv dem bara av näringsidkare.",
+            "rule": "§3 NVU"
+          },
+          {
+            "name": "Ny frist och betalningsuppgifter",
+            "text": "Ett konkret datum då betalningen senast ska vara inne, och vart den ska skickas."
+          }
+        ],
+        "pitfalls": [
+          "Räkna ränta från dagen efter förfallodagen, inte från påminnelsens datum.",
+          "Om ert avtal anger en egen räntesats eller ett avtalsvite, hänvisa till avtalet i stället för den lagstadgade räntan.",
+          "Kräv inte de 1 200 CZK av konsumenter."
+        ]
+      },
+      "preAction": {
+        "name": "Föravisering om rättsliga åtgärder",
+        "title": "Mall för föravisering om rättsliga åtgärder för en obetald faktura",
+        "description": "En föravisering om rättsliga åtgärder (uppmaning till fullgörelse enligt § 142a i tjeckiska rättegångsbalken). Skicka den minst 7 dagar innan du stämmer, annars kanske du inte får tillbaka dina rättegångskostnader.",
+        "lead": "Det sista brevet innan du går till domstol: utan det kanske du inte får tillbaka dina rättegångskostnader.",
+        "when": [
+          "Skicka en föravisering när du har bestämt dig för att ta skulden till domstol.",
+          "En kärande som vinner har rätt till rättegångskostnader bara om den skickat en uppmaning till fullgörelse till svaranden minst 7 dagar före ansökan, till delgivningsadress, bostad eller säte."
+        ],
+        "fields": [
+          {
+            "name": "En uttrycklig uppmaning till fullgörelse",
+            "text": "Brevet måste tydligt ange exakt vad gäldenären ska betala och när.",
+            "rule": "§142a/1 OSR"
+          },
+          {
+            "name": "Gäldenärens adress",
+            "text": "Delgivningsadress, bostad eller säte. Kontrollera den i handelsregistret eller ARES.",
+            "rule": "§142a/1 OSR"
+          },
+          {
+            "name": "Varsel om rättsliga åtgärder",
+            "text": "Att du stämmer och kräver rättegångskostnader om fristen går ut utan betalning."
+          },
+          {
+            "name": "Dröjsmålsränta och kostnader",
+            "text": "Lägg till den lagstadgade dröjsmålsräntan på skulden och, mellan näringsidkare, kostnaderna för att driva in skulden.",
+            "rule": "§1970 OZ, §3 NVU"
+          }
+        ],
+        "pitfalls": [
+          "Minst 7 dagar måste gå mellan att föraviseringen skickas och att stämningsansökan lämnas in.",
+          "Skicka den rekommenderat eller till gäldenärens datová schránka och spara beviset på att den skickats. Du behöver det i domstolen.",
+          "En föravisering som bara skickats via e-post är svårare att bevisa."
+        ]
+      }
+    }
+  },
+  "reminderGenerator": {
+    "title": "Fyll i brevet",
+    "preview": "Förhandsvisning",
+    "copy": "Kopiera texten",
+    "copied": "Kopierad",
+    "pdf": "Ladda ner PDF",
+    "note": "Vi sparar ingenting. PDF:en skapas bara för dig och raderas direkt.",
+    "preActionHint": "Skicka föraviseringen rekommenderat eller till gäldenärens datová schránka och spara beviset på att den skickats.",
+    "fields": {
+      "kind": "Brev",
+      "tone": "Ton",
+      "polite": "Artig",
+      "firm": "Bestämd",
+      "creditor": "Borgenär (du)",
+      "creditorPh": "Jan Novák, IČO 12345678",
+      "debtor": "Gäldenär",
+      "debtorPh": "Firma s.r.o., IČO 87654321",
+      "invoice": "Fakturanummer",
+      "due": "Förfallodag",
+      "amount": "Skuldbelopp",
+      "currency": "Valuta",
+      "account": "Kontonummer",
+      "accountPh": "123456789/0100",
+      "accountHint": "Valfritt. Annars hänvisar vi till kontot på fakturan.",
+      "deadline": "Ny betalningsfrist",
+      "days": "{n, plural, one {# dag} other {# dagar}}"
+    },
+    "blank": {
+      "invoice": "[fakturanummer]",
+      "amount": "[belopp]",
+      "due": "[förfallodag]",
+      "dayAfter": "[dagen efter förfallodagen]",
+      "deadline": "[ny frist]",
+      "creditor": "[ditt namn]",
+      "debtor": "[gäldenär]",
+      "date": "[datum]"
+    },
+    "file": {
+      "reminder": "betalningspaminnelse",
+      "demand": "betalningskrav",
+      "preAction": "foravisering-rattsliga-atgarder"
+    },
+    "errors": {
+      "copy": "Det gick inte att kopiera texten. Markera den i förhandsvisningen i stället.",
+      "rateLimited": "För många PDF:er på kort tid. Försök igen om en stund.",
+      "busy": "Servern är upptagen just nu. Försök igen om en stund.",
+      "failed": "Det gick inte att skapa PDF:en. Försök igen."
+    },
+    "letter": {
+      "from": "Från: {creditor}",
+      "to": "Till: {debtor}",
+      "date": "Datum: {date}",
+      "subject": "Ang.: {title} – faktura nr {invoice}",
+      "payAccount": "till konto {account}",
+      "payInvoice": "till kontot som anges på fakturan",
+      "closing": "Med vänliga hälsningar",
+      "reminder": {
+        "title": "Betalningspåminnelse",
+        "polite": {
+          "greeting": "Hej,",
+          "body": [
+            "vi vill vänligen påminna om att faktura nr {invoice} på {amount} förföll till betalning den {due} och att vi ännu inte har fått betalningen.",
+            "Betala {pay} senast den {deadline} och ange fakturanumret som betalningsreferens.",
+            "Om du redan har betalat kan du bortse från den här påminnelsen. Tack."
+          ]
+        },
+        "firm": {
+          "greeting": "Hej,",
+          "body": [
+            "faktura nr {invoice} på {amount} förföll till betalning den {due} och är fortfarande obetald. Du är i dröjsmål sedan den {dayAfter}.",
+            "Vi ber dig betala {pay} senast den {deadline}.",
+            "Om betalningen inte har kommit in till dess kommer vi även att kräva lagstadgad dröjsmålsränta."
+          ]
+        }
+      },
+      "demand": {
+        "title": "Betalningskrav",
+        "polite": {
+          "greeting": "Hej,",
+          "body": [
+            "trots vår påminnelse har vi ännu inte fått betalt för faktura nr {invoice} på {amount}, som förföll den {due}.",
+            "Vi ber dig därför betala {pay} senast den {deadline}.",
+            "Observera att du är i dröjsmål sedan den {dayAfter} och att vi utöver skulden kan kräva lagstadgad dröjsmålsränta.",
+            "Om du har svårt att betala, hör av dig. Vi hittar gärna en lösning tillsammans."
+          ]
+        },
+        "firm": {
+          "greeting": "Hej,",
+          "body": [
+            "vi kräver betalning av faktura nr {invoice} på {amount}, som förföll den {due}. Du är i dröjsmål sedan den {dayAfter}.",
+            "Betala skulden {pay} senast den {deadline}.",
+            "Utöver skulden kräver vi lagstadgad dröjsmålsränta motsvarande tjeckiska centralbankens reporänta plus 8 procentenheter samt 1 200 CZK i kostnader för att driva in skulden.",
+            "Om betalningen inte har kommit in till dess lämnar vi skulden till inkasso."
+          ]
+        }
+      },
+      "preAction": {
+        "title": "Föravisering om rättsliga åtgärder",
+        "polite": {
+          "greeting": "Hej,",
+          "body": [
+            "härmed uppmanar vi dig till fullgörelse enligt § 142a i tjeckiska rättegångsbalken.",
+            "Du har ännu inte betalat faktura nr {invoice} på {amount}, som förföll den {due}. Du är i dröjsmål sedan den {dayAfter}.",
+            "Betala skulden {pay} senast den {deadline}, tillsammans med lagstadgad dröjsmålsränta.",
+            "Om betalningen inte har kommit in till dess lämnar vi in en stämningsansökan och kräver även våra rättegångskostnader. Det vill vi helst undvika, så hör av dig om du har svårt att betala."
+          ]
+        },
+        "firm": {
+          "greeting": "Hej,",
+          "body": [
+            "härmed uppmanar vi dig till fullgörelse enligt § 142a i tjeckiska rättegångsbalken.",
+            "Du har inte betalat faktura nr {invoice} på {amount}, som förföll den {due}, trots våra tidigare påminnelser. Du är i dröjsmål sedan den {dayAfter}.",
+            "Betala skulden {pay} senast den {deadline}, tillsammans med lagstadgad dröjsmålsränta och 1 200 CZK i kostnader för att driva in skulden.",
+            "Om betalningen inte har kommit in till dess lämnar vi in en stämningsansökan utan ytterligare varsel och kräver även våra rättegångskostnader."
+          ]
+        }
+      }
+    }
+  },
+  "schoolLessons": {
+    "hubName": "För skolor",
+    "indexName": "Lektioner",
+    "indexTitle": "Färdiga lektioner om fakturering för skolor",
+    "indexMetaTitle": "Lektioner om fakturering för skolor och högskolor – färdiga lektioner med arbetsblad",
+    "indexLead": "Lektioner på 45 minuter om tjeckisk fakturering och moms på tre nivåer: från privatekonomi på högstadiet till momsdeklarationer och samarbete med en redovisningskonsult på högskolan. Mål, lärarhandledning, en uppgift i demon utan registrering och ett arbetsblad med facit. Gratis, för utskrift eller projektor.",
+    "indexMeta": "Färdiga lektioner på 45 minuter om tjeckisk fakturering och moms för högstadiet, gymnasiet, högskolor och kurser: vad en faktura är, fakturauppgifter, skattepliktsdatum, momssatser, kreditfakturor, förskott, påminnelser, momsdeklarationer, kontrollrapporten och bankmatchning. Arbetsblad med facit.",
+    "howTitle": "Så fungerar lektionerna",
+    "how": [
+      "Varje lektion har mål, en lektionsplan, en förklaring av nyckelbegreppen med länkar till de exakta bestämmelserna samt anteckningar för läraren.",
+      "Eleverna går igenom en uppgift steg för steg i Billantas demo. Demon kräver ingen registrering eller e-post, och varje elev får ett eget företag med exempeldata.",
+      "Skriv ut arbetsbladet i elevversionen (utan facit). Facit och utskriften med facit visas när du loggar in med ett lärarkonto."
+    ],
+    "rvpNote": "Lektionerna för högstadiet passar privatekonomi, och gymnasielektionerna passar ekonomi- och redovisningsinnehållet i de tjeckiska ramläroplanerna (RVP) för handelsakademier. Hur de fördelas på årskurser och ämnen bestämmer skolan.",
+    "lawBasis": "Lektionerna följer tjeckisk lag. Länkarna till lagstiftningen leder till de tjeckiska texterna.",
+    "minutes": "{n} min",
+    "lessonNumber": "Lektion {n}",
+    "openLesson": "Öppna lektionen",
+    "allLessons": "Alla lektioner",
+    "goals": "Lektionens mål",
+    "timeline": "Lektionsplan",
+    "teacherNotes": "Lärarhandledning",
+    "concepts": "Nyckelbegrepp",
+    "task": "Uppgift i demon",
+    "check": "Klart när",
+    "worksheet": "Arbetsblad",
+    "worksheetName": "Namn och klass:",
+    "answer": "Svar för läraren",
+    "law": "Lagstiftning",
+    "lawNote": "Länkarna leder till aktuella konsoliderade tjeckiska texter på zakonyprolidi.cz.",
+    "tools": "Relaterade guider och kalkylatorer",
+    "demoCta": "Öppna demon",
+    "demoPick": "Välj företaget ”{kind}” i demon. Ingen registrering behövs.",
+    "teacherOnly": "Bara för läraren – dolt i elevutskriften.",
+    "printStudent": "Skriv ut för elever",
+    "printTeacher": "Skriv ut med facit",
+    "checked": "Vi kontrollerade lagreferenserna senast den {date}. Lagar ändras, så kontrollera aktuell lydelse före lektionen. Lektionerna är till för undervisning och är inte skatterådgivning.",
+    "skAlternative": "Slovakisk skattekalkylator för egenföretagare",
+    "levelNav": "Nivå",
+    "tracks": {
+      "basic": {
+        "name": "Högstadiet",
+        "audience": "Privatekonomi, 13 till 15 år",
+        "lead": "Vad en faktura är, hur man utfärdar en, när den är betald och hur man skickar en artig påminnelse. Ingen skattelag för eleverna.",
+        "short": "Högstadiet"
+      },
+      "standard": {
+        "name": "Gymnasiet",
+        "audience": "Handelsakademier och ekonomiutbildningar",
+        "lead": "Fakturauppgifter, moms, förskott, kreditfakturor och påminnelser enligt lagen.",
+        "short": "Gymnasiet"
+      },
+      "advanced": {
+        "name": "Högskola, universitet och kurser",
+        "audience": "Yrkeshögskolor, universitet och omskolningskurser",
+        "lead": "Momsdeklaration och kontrollrapport, utländska kunder, bankmatchning och samarbete med en redovisningskonsult.",
+        "short": "Universitet"
+      }
+    },
+    "answersLocked": "Lärare ser facit när de har loggat in.",
+    "answersLogin": "Logga in",
+    "answersSignup": "Skapa ett lärarkonto",
+    "country": {
+      "title": "Samma övning för ett annat land",
+      "lead": "Lektionen följer tjeckisk och slovakisk lag. Välj ett annat land så får klassen samma slags frågor med det landets regler och siffror.",
+      "pick": "Land",
+      "source": "Byggt på samma landsdata som våra kalkylatorer. Kontrollera den officiella källan innan du sätter betyg utifrån en siffra.",
+      "q": {
+        "no_tax": "Finns det en rikstäckande moms eller liknande skatt i {country}?",
+        "standard_rate": "Vilken är normalsatsen för {tax} i {country}?",
+        "reduced_rates": "Vilka reducerade satser för {tax} har {country}?",
+        "tax_from_net": "Ett pris utan {tax} är {net}. Hur mycket är {tax} med {rate} %, och vad blir summan?",
+        "tax_from_gross": "Ett pris inklusive {rate} % {tax} är {gross}. Hur mycket av det är {tax}, och vad är priset utan den?",
+        "registration": "När måste ett företag i {country} registrera sig för {tax}?",
+        "small_business": "Kan ett litet företag i {country} stå utanför {tax}, och vad måste dess fakturor då ange?",
+        "required_fields": "Nämn de uppgifter som varje faktura i {country} måste innehålla.",
+        "document_title": "Vad måste en faktura i {country} ha för rubrik?",
+        "gapless": "Måste fakturanumren i {country} bilda en obruten serie?",
+        "retention": "Hur länge måste ett företag i {country} spara sina fakturor?",
+        "supply_date": "Måste en faktura i {country} visa leveransdatum utöver fakturadatum?",
+        "home_currency": "Du fakturerar i utländsk valuta. Måste en faktura i {country} även visa {tax} i {currency}?",
+        "reverse_charge": "Vad måste en faktura i {country} ange när kunden betalar skatten (omvänd skattskyldighet)?",
+        "customer_vat_id": "Måste en faktura i {country} visa kundens momsnummer?",
+        "einvoicing": "Sedan när måste företag i {country} skicka e-fakturor till varandra?"
+      },
+      "a": {
+        "no_tax": "Nej. {country} har ingen enhetlig rikstäckande sats: antingen finns ingen sådan skatt, eller så sätts satserna av delstater och regioner.",
+        "standard_rate": "{rate} %",
+        "reduced_rates": "{rates}",
+        "reduced_rates_none": "Inga, bara normalsatsen.",
+        "tax_from_net": "{tax} är {amount}, summan är {gross}.",
+        "tax_from_gross": "{tax} är {amount}, priset utan den är {net}.",
+        "registration": "När omsättningen överstiger {amount}.",
+        "small_business": "Ja, under {amount}. Fakturan anger då: {note}",
+        "document_title": "”{title}”",
+        "gapless_yes": "Ja, luckor i serien är inte tillåtna.",
+        "gapless_no": "Nej, numren måste vara unika men luckor är tillåtna.",
+        "retention": "{years, plural, one {# år} other {# år}}",
+        "supply_date_yes": "Ja, leveransdatum är en obligatorisk uppgift.",
+        "supply_date_no": "Nej, fakturadatum räcker.",
+        "home_currency_yes": "Ja, {tax} måste även visas i {currency}.",
+        "home_currency_no": "Nej, fakturans valuta räcker.",
+        "customer_vat_id_yes": "Ja, åtminstone för vissa kunder (till exempel ett företag i utlandet).",
+        "customer_vat_id_no": "Det finns inte med bland de obligatoriska uppgifterna, men det är vanlig praxis.",
+        "einvoicing_from": "Från och med {date}.",
+        "einvoicing_none": "Någon sådan skyldighet finns inte än."
+      }
+    }
+  },
+  "coworkingPoster": {
+    "title": "Affisch för coworking",
+    "lead": "En affisch med QR-kod för köket, receptionen eller mötesrummet. Skriv ut den direkt från webbläsaren eller spara den som PDF.",
+    "back": "Tillbaka till coworkingsidan",
+    "sizeLabel": "Storlek",
+    "download": "Ladda ner affischen",
+    "printHint": "Utskriftsdialogen öppnas: välj en skrivare eller Spara som PDF. Behåll skalan på 100 %.",
+    "withInvite": "QR-koden på affischen innehåller ditt företags inbjudningskod ({code}). Du får krediter för varje företag som registrerar sig via den och börjar betala.",
+    "generic": "Just nu leder QR-koden till vår webbplats. Logga in så innehåller den ditt företags inbjudningskod, och nya företag ger dig krediter.",
+    "login": "Logga in",
+    "groupCode": "Vill du ha en permanent kod för alla medlemmar, med en medlemsförmån? Vi ordnar den och sätter den på affischen.",
+    "contact": "Skriv till oss",
+    "mailSubject": "En kod och en affisch för vår coworking",
+    "qrTarget": "QR-koden leder till:",
+    "ctaTitle": "En affisch till er vägg",
+    "ctaBody": "A4 eller A3, klar att skriva ut. När du är inloggad innehåller QR-koden ditt företags inbjudningskod.",
+    "ctaButton": "Ladda ner affischen"
+  },
   "contact": {
     "title": "Kontakt",
     "lead": "Hur du når oss, vem som driver Billanta och var du hittar snabba svar.",
@@ -7772,6 +9214,28 @@
     "planned": [
       "Vi kommer även att publicera en kopia av krypteringskoden i ett eget GitHub-repo, så att dess historik är publik även utanför vår server."
     ]
+  },
+  "changelog": {
+    "seoTitle": "Billantas ändringslogg – vad vi har lagt till och rättat",
+    "title": "Ändringslogg",
+    "lead": "Vad som är nytt i Billanta, vad vi har förbättrat och vad vi har rättat. De senaste ändringarna står överst.",
+    "rss": "RSS",
+    "empty": "Här finns inget än. De första uppdateringarna kommer snart.",
+    "kind": {
+      "new": "Nytt",
+      "improved": "Förbättrat",
+      "fixed": "Rättat"
+    },
+    "breadcrumb": "Brödsmulor",
+    "feedbackCta": "Saknar du något? <link>Föreslå det eller rösta på andra idéer.</link>",
+    "quarter": "K{quarter} {year}",
+    "quarterTitle": "Ändringslogg: {period}",
+    "quarterSeoTitle": "Billantas ändringslogg för {period}",
+    "quarterLead": "Vad vi har lagt till, förbättrat och rättat i Billanta under {period}.",
+    "latestLink": "Senaste",
+    "archiveTitle": "Äldre uppdateringar",
+    "fallbackSome": "Vissa uppdateringar är inte översatta till ditt språk än, så de visas i originalet.",
+    "entryLink": "Länk till den här uppdateringen"
   },
   "nationalEInvoice": {
     "fatturapa": "FatturaPA (Italien)",
