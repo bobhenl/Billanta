@@ -198,14 +198,17 @@ export default async function sitemap({ id }: { id: number }): Promise<MetadataR
   if (!demoEnabled()) slice = slice.filter((e) => e.path !== DEMO_PATH);
 
   return [...slice.map(({ path, locale, locales, changeFrequency, priority }) => {
+    // The home page is "/": appended as-is it gives /cs/, which 308s to /cs,
+    // and a sitemap must not nominate a redirect. Same rule as localeAlternates.
+    const suffix = path === '/' ? '' : path;
     const languages: Record<string, string> = {};
     for (const l of locales) {
-      languages[l] = `${SITE_URL}/${l}${path}`;
+      languages[l] = `${SITE_URL}/${l}${suffix}`;
     }
-    languages['x-default'] = `${SITE_URL}/${locales.includes(routing.defaultLocale) ? routing.defaultLocale : locales[0]}${path}`;
+    languages['x-default'] = `${SITE_URL}/${locales.includes(routing.defaultLocale) ? routing.defaultLocale : locales[0]}${suffix}`;
 
     return {
-      url: `${SITE_URL}/${locale}${path}`,
+      url: `${SITE_URL}/${locale}${suffix}`,
       changeFrequency,
       priority,
       alternates: { languages }
