@@ -14555,5 +14555,820 @@
       "VIES": "ELi VIES-süsteemist",
       "none": "Tundmatu allikas"
     }
+  },
+  "taxReturn": {
+    "metaTitle": "Maksudeklaratsiooni kokkuvõte",
+    "title": "Maksudeklaratsiooni kokkuvõte {year}",
+    "landing": {
+      "title": "Maksudeklaratsiooni kokkuvõte {year}",
+      "features": {
+        "income": {
+          "title": "Tulu makstud arvetest",
+          "body": "Kogu aasta makse päeva järgi, kreeditarved maha arvatud, välisvaluutad konverteeritud dokumendi kursiga."
+        },
+        "categories": {
+          "title": "Kulud kategooriate kaupa",
+          "body": "Materjal, teenused, tarkvara, reisid ja muu – kaasa arvatud kategooriata kulud."
+        },
+        "deadlines": {
+          "title": "Esitamise tähtajad",
+          "body": "Paberil, elektrooniliselt ja nõustaja kaudu, nihutatud üle nädalavahetuste ja pühade."
+        },
+        "flatTax": {
+          "title": "Pauškalmaks",
+          "body": "Tšehhi FIE-dele võrdlus pauškalmaksuga ning ligikaudne maksu- ja kindlustushinnang."
+        },
+        "flat": {
+          "title": "Kulunorm või tegelikud kulud",
+          "body": "Iga kulunormi määr koos aastase ülempiiriga, sinu tegelike kulude kõrval."
+        },
+        "export": {
+          "title": "PDF ja CSV raamatupidajale",
+          "body": "Ühe klõpsuga, selgelt märgitud kui deklaratsiooni alus, mitte maksunõuanne."
+        }
+      },
+      "country": {
+        "CZ": {
+          "deadline": {
+            "paper": "Paberil",
+            "electronic": "Elektrooniliselt",
+            "advisor": "Maksunõustaja kaudu"
+          },
+          "title": "Tšehhi – deklaratsioon {year}",
+          "flat": "Kulunorm: {caps}.",
+          "extra": "Pauškalmaks mitte-käibemaksukohustuslastele tuluga kuni 2 miljonit CZK; kindlustusaruanded ČSSZ-le ja haigekassale kuu jooksul pärast deklaratsiooni."
+        },
+        "SK": {
+          "deadline": {
+            "paper": "Tavaline tähtaeg",
+            "extended": "Pärast pikendamisest teatamist"
+          },
+          "title": "Slovakkia – deklaratsioon {year}",
+          "flat": "Kulunorm {rate} % tulust, kõige rohkem {cap} aastas.",
+          "extra": "Makstud kindlustus arvatakse maha lisaks kulunormile; Slovakkias pauškalmaksu pole."
+        }
+      },
+      "seoTitle": "Tasuta maksudeklaratsiooni kokkuvõte {year} FIE-dele Tšehhis ja Slovakkias",
+      "eyebrow": "Tulumaksudeklaratsioon",
+      "lead": "Billanta liidab makstud arvete tulu ja kulud kategooriate kaupa, võrdleb neid kulunormiga ja näitab esitamise tähtaegu. Tšehhi ja Slovakkia jaoks, PDF-i ja CSV-na.",
+      "cta": "Loo tasuta konto",
+      "demo": "Proovi demot",
+      "free": "Kokkuvõte sisaldub igas paketis, ka tasuta paketis.",
+      "featuresTitle": "Mis on kokkuvõttes",
+      "calculatorsTitle": "Maksukalkulaatorid",
+      "calculatorsLead": "Registreerumiseta: Tšehhi ja Slovakkia FIE-de maks ja kindlustus, pauškalmaksu võrdlus ja minimaalsed ettemaksed.",
+      "faqTitle": "KKK",
+      "faq": [
+        {
+          "q": "Kas see on maksunõuanne?",
+          "a": "Ei. See võtab kokku sinu enda dokumendid ligikaudse arvutusega seadusjärgsete määrade järgi. Kontrolli näitajaid enne esitamist, vajaduse korral raamatupidaja või maksunõustajaga."
+        },
+        {
+          "q": "Millal on kulunorm parem kui tegelikud kulud?",
+          "a": "Kui sinu tegelikud kulud on väiksemad kui tulu osa, mida sinu tegevusala lubab. Kokkuvõte näitab mõlemat numbrit kõrvuti koos aastase ülempiiriga."
+        },
+        {
+          "q": "Kas see on tasuta?",
+          "a": "Jah, igas paketis, ka tasuta paketis, nii Tšehhi kui ka Slovakkia FIE-dele."
+        },
+        {
+          "q": "Mis siis, kui arveldan teises valuutas?",
+          "a": "Välisvaluutas arved konverteeritakse dokumendiga salvestatud kursiga. Kursita dokumendid on loetletud eraldi, et midagi kaduma ei läheks."
+        }
+      ],
+      "disclaimer": "Määrad, ülempiirid ja tähtajad järgivad antud aasta Tšehhi ja Slovakkia tulumaksuseadusi ja maksumenetluse seadustikke. Teave on soovituslik ega asenda maksunõustajat."
+    },
+    "titleSk": "Maksudeklaratsiooni kokkuvõte {year} (Slovakkia)",
+    "back": "Aruanded",
+    "notAdvice": "Sinu dokumentide kokkuvõte, mitte maksunõuanne. Kontrolli näitajaid enne esitamist, vajaduse korral raamatupidajaga. Esitatu eest vastutad sina.",
+    "noTenant": "Täida kõigepealt oma ettevõtte arveldusandmed.",
+    "loadError": "Kokkuvõtet ei õnnestunud laadida. Proovi hetke pärast uuesti.",
+    "ratesUnavailable": "Mõnel välisvaluutas dokumendil pole vahetuskurssi ja seda ei õnnestunud leida. Proovi hetke pärast uuesti.",
+    "yearLabel": "Aasta",
+    "downloadPdf": "Laadi PDF alla",
+    "downloadCsv": "Laadi CSV alla",
+    "runningYear": "Aasta {year} veel käib: näitajad muutuvad kuni selle lõpuni ja deklaratsioon esitatakse järgmisel aastal.",
+    "income": "Tulu makstud arvetest",
+    "incomeAccrual": "Tulu väljastatud arvetest",
+    "invoiceCount": "{count, plural, one {# dokument} other {# dokumenti}}, kreeditarved maha arvatud",
+    "actualExpenses": "Tegelikud kulud kokku",
+    "expenseCount": "{count, plural, one {# kulu} other {# kulu}}",
+    "basisCash": "Kassapõhine arvestus: tulu makse päeva järgi, kulud tasumise päeva järgi.",
+    "basisAccrual": "Raamatupidamine: tulu tarne kuupäeva järgi.",
+    "vatPayerYes": "Oled käibemaksukohustuslane, summad on ilma käibemaksuta.",
+    "vatPayerNo": "Sa ei ole käibemaksukohustuslane, summad on brutosummad.",
+    "missingRates": "{count, plural, one {# kursita välisvaluutas dokument on välja jäetud.} other {# kursita välisvaluutas dokumenti on välja jäetud.}}",
+    "categoriesTitle": "Kulud kategooriate kaupa",
+    "uncategorised": "Kategooriata",
+    "noExpenses": "Sel aastal kulusid pole.",
+    "legalEntity": "Äriühing esitab juriidilise isiku tulumaksudeklaratsiooni (DPPO). Kulunorm ja pauškalmaks ei kehti ning kasumi määrab raamatupidamine – kasuta neid summasid ristkontrolliks.",
+    "legalEntitySk": "Äriühing esitab juriidilise isiku tulumaksudeklaratsiooni (DPPO). Kulunorm ei kehti ning kasumi määrab raamatupidamine – kasuta neid summasid ristkontrolliks.",
+    "flatTitle": "Kulunorm vs. tegelikud kulud",
+    "flatTitleSk": "Kulunorm vs. tegelikud kulud",
+    "flatLead": "Tšehhi tulumaksuseaduse § 7 lõike 7 alusel saad tegelike kulude asemel arvata maha osa tulust. Määr sõltub tegevusalast, igaühel on aastane ülempiir.",
+    "flatLeadSk": "Slovakkias on üks kulunorm (§ 6 lõige 10 ZDP) aastase ülempiiriga; makstud kindlustusmaksed arvatakse maha lisaks.",
+    "rateLabel": "Sinu tegevusala",
+    "rates": {
+      "30": "30 % – ettevõtte vara üürileandmine.",
+      "40": "40 % – vabad elukutsed ja muu eriseaduste alusel tegutsemine, autoriõiguse tulu.",
+      "60": "60 % – muud ettevõtlusvormid (enamik kvalifikatsioonita, kvalifikatsiooniga ja litsentsiga tegevusi).",
+      "80": "80 % – käsitööndus, põllumajandus, metsandus ja veemajandus."
+    },
+    "flatRow": "Kulunorm {rate} % (max {cap})",
+    "capped": "ülempiir",
+    "better": {
+      "flat": "{rate} % kulunorm annab sulle suuremad kulud kui tegelikud kulud.",
+      "actual": "Sinu tegelikud kulud on suuremad kui {rate} % kulunorm.",
+      "equal": "{rate} % kulunorm ja tegelikud kulud tulevad võrdsed."
+    },
+    "estimateTitle": "Ligikaudne maksu- ja kindlustushinnang",
+    "estimateLead": "Tulumaks pärast maksumaksja põhisoodustust ning aasta sotsiaal- ja ravikindlustus selle aasta määrade ja miinimumidega.",
+    "estimateLeadSk": "Tulumaks pärast maksuvaba põhiosa ning aasta kindlustus selle aasta määradega.",
+    "option": {
+      "flat_expenses": "Kulunorm",
+      "actual_expenses": "Tegelikud kulud"
+    },
+    "expenses": "Kulud",
+    "profit": "Kasum",
+    "tax": "Tulumaks",
+    "social": "Sotsiaalkindlustus",
+    "health": "Ravikindlustus",
+    "socialSk": "Makstud sotsiaalkindlustus",
+    "healthSk": "Aasta ravikindlustus",
+    "total": "Aasta kokku",
+    "skInsuranceNote": "Makstud kindlustus võetakse ettemaksetest jaotises Seaded → Arveldusandmed ja see vähendab maksustatavat tulu mõlemas variandis.",
+    "noParams": "Aasta {year} määrasid ja piire pole veel avaldatud, seega maksuhinnangut pole. Summad ja tähtajad kehtivad.",
+    "flatTaxTitle": "Pauškalmaks (paušální daň)",
+    "flatTaxLead": "Üks igakuine makse, mis katab tulumaksu, sotsiaal- ja ravikindlustuse (§ 2a ZDP). Mitte-käibemaksukohustuslastele tuluga kuni 2 miljonit CZK; liitud, kui teatad sellest 10. jaanuariks.",
+    "flatTaxBand": "Selle tuluga oleksid astmes {band}: {total} aastas.",
+    "flatTaxNo": {
+      "vat_payer": "Käibemaksukohustuslane ei saa pauškalmaksu kasutada.",
+      "over_limit": "Selle tuluga pole pauškalmaks saadaval (piir 2 miljonit CZK, madalamate astmete puhul vähem).",
+      "no_data": "Selle aasta pauškalmaksu summad puuduvad."
+    },
+    "best": {
+      "flat_tax": "Selle hinnangu järgi on pauškalmaks kõige odavam.",
+      "flat_expenses": "Selle hinnangu järgi on tavarežiim kulunormiga kõige odavam.",
+      "actual_expenses": "Selle hinnangu järgi on tavarežiim tegelike kuludega kõige odavam."
+    },
+    "inFlatTaxRegime": "Sinu seadete järgi oled pauškalmaksu režiimis. Kui sa aasta jooksul sellest ei lahkunud ega piiri ei ületanud, ei esita sa tavaliselt ei deklaratsiooni ega kindlustusaruandeid.",
+    "flatTaxCalculator": "Täielik võrdlus pauškalmaksu kalkulaatoris",
+    "deadlinesTitle": "Esitamise tähtajad",
+    "deadline": {
+      "CZ": {
+        "paper": "Paberil",
+        "electronic": "Elektrooniliselt (andmekast, Moje daně)",
+        "advisor": "Maksunõustaja kaudu (volikiri esitatud esimeseks tähtajaks)"
+      },
+      "SK": {
+        "paper": "Tavaline tähtaeg",
+        "extended": "Pärast pikendamisest teatamist"
+      }
+    },
+    "diffTitle": "Tšehhi vs. Slovakkia – erinevused",
+    "diff": {
+      "cz": "Tšehhi",
+      "sk": "Slovakkia",
+      "flatLabel": "Kulunorm",
+      "flatCz": "Tegevusala järgi: {caps}.",
+      "flatSk": "Üks kulunorm {rate} %, kõige rohkem {cap} aastas.",
+      "deadlineLabel": "Deklaratsiooni tähtaeg",
+      "deadlineCz": "{paper} paberil, {electronic} elektrooniliselt, {advisor} maksunõustaja kaudu.",
+      "deadlineSk": "{paper}; pärast maksuametile teatamist {extended} (välistuluga kuni 6 kuud).",
+      "insuranceLabel": "Kindlustus",
+      "insuranceCz": "FIE enda kindlustus ei ole maksukulu (§ 25 ZDP).",
+      "insuranceSk": "Makstud kindlustus arvatakse maksustatavast tulust maha, ka lisaks kulunormile.",
+      "flatTaxLabel": "Pauškalmaks",
+      "flatTaxCz": "Jah, mitte-käibemaksukohustuslastele tuluga kuni 2 miljonit CZK.",
+      "flatTaxSk": "Ei. Madalama tulu puhul kehtib vähendatud 15 % tulumaksumäär.",
+      "formLabel": "Mida esitad",
+      "formCz": "Füüsilise isiku tulumaksudeklaratsiooni, seejärel kuu jooksul aruanded ČSSZ-le ja haigekassale.",
+      "formSk": "B-tüüpi maksudeklaratsiooni; Sotsiaalkindlustusamet võtab tulu maksuametist."
+    },
+    "notesTitle": "Märkused",
+    "noteInsurance": "FIE sotsiaal- ja ravikindlustuse ettemaksed ei ole maksukulu (§ 25 lõige 1 punkt h ZDP), seega pole need kulude hulgas.",
+    "noteInsuranceSk": "Makstud sotsiaal- ja ravikindlustus arvatakse maksustatavast tulust maha nii kulunormi kui ka tegelike kulude kõrval (§ 6 lõiked 10 ja 11 ZDP).",
+    "noteEstimate": "Hinnang kasutab ainult maksumaksja põhisoodustust, ilma muude soodustuste, mahaarvamiste või muu tuluta (palk, üür).",
+    "noteEstimateSk": "Hinnang kasutab ainult maksuvaba põhiosa, ilma muude mahaarvamiste, lastetoetuse või muu tuluta.",
+    "noteData": "Näitajad tulevad ainult rakenduses olevatest dokumentidest. Lisa ise tulud ja kulud, mida siin pole (sularaha ilma dokumendita, muud tegevused).",
+    "nudge": {
+      "title": "Maksudeklaratsioon {year}",
+      "body": "Sinu {year}. aasta tulu, kulud kategooriate kaupa, kulunormid ja tähtajad on sinu dokumentidest valmis. PDF ja CSV raamatupidajale, tasuta.",
+      "cta": "Ava kokkuvõte",
+      "dismiss": "Peida"
+    },
+    "notSupported": "Maksudeklaratsiooni alus järgib praegu ainult Tšehhi ja Slovakkia reegleid."
+  },
+  "paymentReminders": {
+    "auto": {
+      "cta": "Loo tasuta konto",
+      "title": "Lase Billantal meeldetuletused sinu eest saata",
+      "text": "Kui Billantas väljastatud arve tähtaeg möödub, saab sinu klient automaatselt viisaka e-posti meeldetuletuse lingiga arvele ja selle QR-maksele. Sina määrad intervalli ja meeldetuletuste maksimaalse arvu ning need lõpevad kohe, kui arve on makstud.",
+      "more": "Kuidas automaatsed meeldetuletused töötavad"
+    },
+    "indexTitle": "Tasuta maksemeeldetuletuse ja maksenõude mallid",
+    "indexName": "Maksemeeldetuletuse mallid",
+    "indexDescription": "Maksemeeldetuletuse, maksenõude ja kohtueelse teate mallid Tšehhi õiguse järgi. Täida võlgnik ja summa, vali toon, seejärel kopeeri tekst või laadi alla PDF.",
+    "indexLead": "Kolm kirja tähtaja ületanud arve jaoks, sõbralikust meeldetuletusest kuni teateni enne kohtusse pöördumist. Allolev generaator täidab need sinu eest – kopeeri tekst e-kirja või laadi alla PDF. Registreerumiseta.",
+    "step": "Samm {n}",
+    "howTitle": "Mida teha maksmata arvega",
+    "how": [
+      "Mõni päev pärast maksetähtaega saada viisakas meeldetuletus. Sageli jäi see lihtsalt märkamata.",
+      "Kui makset ikka ei tule, saada maksenõue uue tähtaja ja märkusega viivise kohta.",
+      "Enne kohtusse pöördumist saada kohtueelne teade vähemalt 7 päeva ette. Ilma selleta ei pruugi kohus sulle menetluskulusid välja mõista.",
+      "Hoia iga kiri alles koos tõendiga, et selle saatsid."
+    ],
+    "common": {
+      "whenTitle": "Millal saata",
+      "fieldsTitle": "Mida kiri peaks sisaldama",
+      "fieldsLead": "Kui seadus seab nõude, viitab punkt vastavale sättele.",
+      "pitfallsTitle": "Ole ettevaatlik",
+      "otherTitle": "Muud mallid",
+      "allTemplates": "Kõik meeldetuletuse mallid",
+      "invoiceTemplates": "Arvemallid",
+      "rulesNote": "Need mallid järgivad Tšehhi õigust ega ole õigusnõuanne. Suurte või vaidlusaluste nõuete puhul räägi juristiga."
+    },
+    "fromInvoices": {
+      "title": "Arve tähtaeg möödas? Maksemeeldetuletuse mallid",
+      "text": "Meeldetuletus, maksenõue ja kohtueelne teade. Täida need veebis, seejärel kopeeri või laadi alla PDF."
+    },
+    "items": {
+      "reminder": {
+        "name": "Maksemeeldetuletus",
+        "title": "Maksmata arve maksemeeldetuletuse mall",
+        "description": "Viisakas või kindel meeldetuletus tähtaja ületanud arve kohta. Täida andmed, seejärel kopeeri tekst e-kirja või laadi alla tasuta PDF.",
+        "lead": "Esimene kiri pärast maksetähtaega: see viitab arvele ja määrab uue tähtaja.",
+        "when": [
+          "Saada meeldetuletus mõni päev pärast maksetähtaega, tavaliselt 3 kuni 7 päeva. Klient on viivituses alates tähtajale järgnevast päevast, kuid esimene kiri on peamiselt meeldetuletus, et arve on olemas.",
+          "Seadus ei näe meeldetuletusele vormi ette. E-kirjast piisab, kui sinu leping ei ütle teisiti."
+        ],
+        "fields": [
+          {
+            "name": "Arve number, summa ja maksetähtaeg",
+            "text": "Et klient leiaks makse hõlpsasti üles ja saaks selle siduda."
+          },
+          {
+            "name": "Märkus, et võlgnik on viivituses",
+            "text": "Kes ei maksa õigel ajal, on viivituses. Esimeses meeldetuletuses piisab asjalikust mainimisest.",
+            "rule": "§1968 OZ"
+          },
+          {
+            "name": "Uus tähtaeg ja makseandmed",
+            "text": "Konkreetne kuupäev ja kontonumber, soovitatavalt arve numbriga makse viitena."
+          },
+          {
+            "name": "Palve ühendust võtta, kui juba makstud",
+            "text": "Maksed ja meeldetuletused lähevad teel ristamisi. Viisakas rida hoiab ära asjatu vaidluse."
+          }
+        ],
+        "pitfalls": [
+          "Kontrolli enne saatmist pangaväljavõtet. Makstud arve meeldetuletus kahjustab suhet.",
+          "Hoia see asjalik ja ähvardusteta. Kindlam toon sobib maksenõudesse.",
+          "Meeldetuletus ei pikenda midagi: viivis jookseb alates tähtajale järgnevast päevast, olenemata uuest tähtajast."
+        ]
+      },
+      "demand": {
+        "fields": [
+          {
+            "name": "Võlasumma ja arve",
+            "text": "Arve number, summa ja maksetähtaeg, millest alates on võlgnik viivituses.",
+            "rule": "§1968 OZ"
+          },
+          {
+            "name": "Viivis",
+            "text": "Võlausaldaja võib nõuda seadusjärgset viivist. Aastamäär on Tšehhi Rahvuspanga repomäär, mis kehtis selle kalendripoolaasta esimesel päeval, mil viivitus algas, pluss 8 protsendipunkti.",
+            "rule": "§1970 OZ, §2 NVU"
+          },
+          {
+            "name": "Võla sissenõudmise kulud",
+            "text": "Vähemalt 1200 CZK nõude kohta. Nõua neid ainult ettevõtetelt.",
+            "rule": "§3 NVU"
+          },
+          {
+            "name": "Uus tähtaeg ja makseandmed",
+            "text": "Konkreetne kuupäev, milleks makse peab laekuma, ja kuhu see saata."
+          }
+        ],
+        "name": "Maksenõue",
+        "title": "Viivisega maksenõude mall",
+        "description": "Maksenõue, mis viitab seadusjärgsele viivisele ja 1200 CZK sissenõudmiskuludele. Täida see veebis, seejärel kopeeri või laadi alla PDF.",
+        "lead": "Teine kiri: kindlam, viivise ja võla sissenõudmise kuludega.",
+        "when": [
+          "Saada maksenõue, kui meeldetuletus ei aidanud, tavaliselt 2 kuni 4 nädalat pärast maksetähtaega.",
+          "See teatab võlgnikule, et lisaks võlasummale võib ta võlgneda viivist ja ettevõtete vahel ka võla sissenõudmise kulusid."
+        ],
+        "pitfalls": [
+          "Arvesta viivist alates maksetähtajale järgnevast päevast, mitte meeldetuletuse kuupäevast.",
+          "Kui sinu leping määrab oma intressimäära või leppetrahvi, viita seadusjärgse määra asemel lepingule.",
+          "Ära nõua 1200 CZK tarbijatelt."
+        ]
+      },
+      "preAction": {
+        "name": "Kohtueelne teade",
+        "title": "Maksmata arve kohtueelse teate mall",
+        "description": "Kohtueelne teade (täitmisnõue Tšehhi tsiviilkohtumenetluse seadustiku § 142a alusel). Saada see vähemalt 7 päeva enne hagi esitamist, muidu ei pruugi sa menetluskulusid tagasi saada.",
+        "lead": "Viimane kiri enne kohtusse minekut: ilma selleta ei pruugi sa menetluskulusid tagasi saada.",
+        "when": [
+          "Saada kohtueelne teade, kui oled otsustanud võla kohtusse viia.",
+          "Võitnud hagejal on õigus menetluskuludele ainult siis, kui ta saatis kostjale täitmisnõude vähemalt 7 päeva enne hagi esitamist tema kättetoimetamise aadressile, elukohta või registrijärgsesse asukohta."
+        ],
+        "fields": [
+          {
+            "name": "Selge täitmisnõue",
+            "text": "Kirjast peab selgelt nähtuma, mida täpselt ja mis ajaks võlgnik maksma peab.",
+            "rule": "§142a/1 OSR"
+          },
+          {
+            "name": "Võlgniku aadress",
+            "text": "Kättetoimetamise aadress, elukoht või registrijärgne asukoht. Kontrolli seda äriregistrist või ARES-ist.",
+            "rule": "§142a/1 OSR"
+          },
+          {
+            "name": "Teade kohtusse pöördumisest",
+            "text": "Et kui tähtaeg möödub ilma makseta, pöördud kohtusse ja nõuad menetluskulusid."
+          },
+          {
+            "name": "Viivis ja kulud",
+            "text": "Lisa võlasummale seadusjärgne viivis ja ettevõtete vahel ka võla sissenõudmise kulud.",
+            "rule": "§1970 OZ, §3 NVU"
+          }
+        ],
+        "pitfalls": [
+          "Teate saatmise ja hagi esitamise vahel peab mööduma vähemalt 7 päeva.",
+          "Saada see tähitud postiga või võlgniku andmekasti ja hoia saatmise tõend alles. Seda on vaja kohtus.",
+          "Ainult e-postiga saadetud teadet on raskem tõendada."
+        ]
+      }
+    }
+  },
+  "cookies": {
+    "banner": {
+      "body": "Saidi toimimiseks vajame hädavajalikke küpsiseid. Analüütika (Microsoft Clarity, Google Analytics ja märge selle kohta, kust tulid) aitab meil saiti paremaks teha – lülitame selle sisse ainult sinu nõusolekul.",
+      "more": "Kuidas me küpsiseid kasutame",
+      "accept": "Nõustu kõigiga",
+      "reject": "Ainult hädavajalikud",
+      "settings": "Seaded",
+      "save": "Salvesta valik",
+      "necessary": "Hädavajalikud",
+      "necessaryHint": "Sisselogimine, keel, sinu küpsisevalik, kood lingist, mida järgisid. Alati sees.",
+      "analytics": "Analüütika",
+      "analyticsHint": "Microsoft Clarity: avalike lehtede anonüümsed soojuskaardid ja seansisalvestused. Google Analytics: avalike lehtede külastusstatistika (milliseid lehti loetakse ja kust külastajad tulevad), ilma reklaamifunktsioonideta. Lisaks see, kust esimest korda tulid (kampaania allikas või viitav sait), mis salvestatakse registreerumisel koos sinu kontoga.",
+      "saved": "Küpsiste eelistused salvestatud",
+      "bodyDefault": "Saidi toimimiseks vajame hädavajalikke küpsiseid. Analüütika (Microsoft Clarity, Google Analytics ja märge selle kohta, kust tulid) aitab meil saiti paremaks teha ja on sinu piirkonnas vaikimisi sees – saad selle siin välja lülitada."
+    },
+    "page": {
+      "categories": {
+        "necessary": "Hädavajalikud",
+        "analytics": "Analüütika",
+        "functional": "Funktsionaalne"
+      },
+      "title": "Küpsiste kasutamise põhimõtted",
+      "intro": "Küpsised ja sarnane salvestus, mida Billanta kasutab, milleks igaüks neist on ja kui kaua see kehtib.",
+      "columns": {
+        "name": "Nimi",
+        "purpose": "Eesmärk",
+        "category": "Kategooria",
+        "duration": "Kestus"
+      },
+      "rows": {
+        "session": {
+          "purpose": "Hoiab sind sisselogituna. Sama küpsist kasutavad demo ja klassiga liituvad õpilased.",
+          "duration": "30 päeva; demo või klassi puhul kuni selle lõpuni"
+        },
+        "csrf": {
+          "purpose": "Kaitseb sisselogimisvormi võltsimise eest ja viib sind tagasi lehele, kust tulid.",
+          "duration": "Kuni brauseri sulgemiseni"
+        },
+        "locale": {
+          "duration": "Kuni brauseri sulgemiseni",
+          "purpose": "Jätab meelde sinu keele."
+        },
+        "oauth": {
+          "purpose": "Turvab sisselogimist Google'i või muu teenusepakkujaga. Ainult sisselogimise ajal.",
+          "duration": "15 minutit"
+        },
+        "tenant": {
+          "purpose": "Jätab meelde, millises ettevõttes rakenduses töötad.",
+          "duration": "1 aasta; demo või klassi puhul kuni selle lõpuni"
+        },
+        "demoTransfer": {
+          "purpose": "Võimaldab demoandmed üle viia äsja loodud kontole.",
+          "duration": "Kuni demo lõpuni"
+        },
+        "consent": {
+          "purpose": "Salvestab sinu valiku selles küpsiste dialoogis.",
+          "duration": "6 kuud"
+        },
+        "region": {
+          "purpose": "Jätab meelde, kas analüütika vajab sinu piirkonnas nõusolekut, et seda ei peaks igal külastusel uuesti kontrollima (brauseris, ei saadeta kunagi serverisse).",
+          "duration": "7 päeva"
+        },
+        "theme": {
+          "purpose": "Jätab meelde heleda või tumeda teema (brauseris, ei saadeta kunagi serverisse).",
+          "duration": "Kuni kustutamiseni"
+        },
+        "referral": {
+          "purpose": "Soovituskood lingist, millega teine kasutaja sind kutsus, et tema preemia arvestataks sinu registreerumisel. Ainult siis, kui tuled sellise lingi kaudu.",
+          "duration": "30 päeva või kuni kasutamiseni"
+        },
+        "promo": {
+          "duration": "30 päeva või kuni kasutamiseni",
+          "purpose": "Sooduskood või sündmuse kood lingist (?promo= või /join/CODE), et see kehtiks sinu uuele ettevõttele. Ainult siis, kui tuled sellise lingi kaudu."
+        },
+        "switch": {
+          "purpose": "Rakendus, millelt üle tuled (link „Vaheta…“ registreerumisele), et tervitusekraan pakuks selle importi. Ainult siis, kui registreerud sellise lingi kaudu.",
+          "duration": "30 päeva"
+        },
+        "invoiceFilters": {
+          "purpose": "Arvete loendi kiirfiltrid rakenduses.",
+          "duration": "1 aasta"
+        },
+        "country": {
+          "duration": "1 aasta",
+          "purpose": "Riik, mille valisid saidi päises, et näited, funktsioonid ja hinnad sellele vastaksid. Ainult siis, kui selle valid."
+        },
+        "preferences": {
+          "purpose": "Väikesed valikud ja pooleli jäänud sisestus rakenduses ja tööriistades: kokku volditud jaotised, diagrammi tüüp, peidetud nõuanded, tarnija andmed registreerumiseta arvevormis. Need jäävad brauserisse ja neid ei saadeta kunagi serverisse.",
+          "duration": "Kuni kustutamiseni või vahekaardi sulgemiseni"
+        },
+        "attribution": {
+          "purpose": "Kust esimest korda tulid: kampaaniasildid (utm_*), sait, mis siia viitas (ainult domeen) ja esimene leht. Salvestatakse registreerumisel koos sinu kontoga, et teaksime, millised kanalid töötavad. Ainult analüütika nõusolekuga.",
+          "duration": "90 päeva"
+        },
+        "clarity": {
+          "purpose": "Microsoft Clarity: liikluse mõõtmine, soojuskaardid ja seansisalvestused. Ainult nõusolekuga.",
+          "duration": "1 päev kuni 1 aasta"
+        },
+        "googleAnalytics": {
+          "purpose": "Google Analytics: külastusstatistika (eristab korduvkülastajaid ja hoiab seanssi). Ilma reklaamifunktsioonideta, ilma kasutaja ID-ta. Ainult nõusolekuga.",
+          "duration": "13 kuud"
+        }
+      },
+      "functionalNote": "Funktsionaalsed küpsised luuakse ainult siis, kui kasutad linki, mis neid vajab (kutse, sooduskood, teiselt rakenduselt üleminek), või teed valiku rakenduses, ja need teenivad ainult seda, mida selle lingi või valikuga mõtlesid. Seepärast me nende jaoks nõusolekut ei küsi. Me ei jaga neid kellegagi.",
+      "analyticsNote": "Analüütikaküpsiseid kasutatakse ainult avalikel lehtedel (avaleht, hinnad, infolehed). Rakenduse sees, kus töötad arvete ja kliendiandmetega, ei käi kunagi analüütika. ELis/EMPs, Ühendkuningriigis, Šveitsis, Brasiilias, Kanadas ja USA osariikides, kus külastuse salvestamine vajab kõigi osapoolte nõusolekut (nt California, Pennsylvania, Florida, Washington), lülitame need sisse ainult sinu nõusolekul; kui me ei suuda kindlaks teha, kus sa oled, küsime samuti. Mujal töötavad need vaikimisi ja saad need igal ajal välja lülitada. Sinu asukohta hinnatakse ainult riigi ja osariigi järgi, mille teatab saiti edastav võrk, ja seda ei salvestata. Clarityt haldab Microsoft; andmeid võidakse töödelda väljaspool ELi ELi–USA andmekaitseraamistiku alusel. Google Analyticsit pakub Google Ireland Ltd. koos Google LLC-ga; andmeid võidakse töödelda ka USA-s ELi–USA andmekaitseraamistiku alusel. Kasutame seda ilma reklaamifunktsioonide ja Google'i signaalideta ning ei saada sellele kasutaja ID-d, e-posti aadressi ega arveandmeid. Kui sinu brauser saadab Global Privacy Controli (GPC) signaali, käsitleme seda kõikjal kui „Ainult hädavajalikud“ ega näita küpsiste bännerit üldse.",
+      "attributionNote": "Seda, kust tulid (billanta_src), ei salvestata enne sinu nõusolekut kuhugi: seda hoitakse ainult avatud lehe mälus ja küpsis kirjutatakse alles siis, kui lubad analüütika. Kui keeldud või võtad nõusoleku tagasi, kustutame selle.",
+      "schoolsNote": "Koolidele mõeldud lehtedel (/for-schools), klassiga liitumisel (/join) ja õpilase klassi juurdepääsus ei käita me analüütikat üldse, isegi nõusolekuga: neid kasutavad lapsed, kes ei saa ise kehtivat nõusolekut anda. Küpsiste bänner ei avane seal ise.",
+      "withdraw": "Nõusolekut saad igal ajal muuta või tagasi võtta alloleva nupuga või saidi jaluses oleva lingiga „Küpsiste seaded“.",
+      "change": "Muuda küpsiste seadeid",
+      "seoTitle": "Küpsiste ja salvestuse põhimõtted"
+    }
+  },
+  "reminderGenerator": {
+    "title": "Täida kiri",
+    "preview": "Eelvaade",
+    "copy": "Kopeeri tekst",
+    "copied": "Kopeeritud",
+    "pdf": "Laadi PDF alla",
+    "note": "Me ei salvesta midagi. PDF tehakse ainult sinu jaoks ja visatakse kohe ära.",
+    "preActionHint": "Saada teade tähitud postiga või võlgniku andmekasti ja hoia saatmise tõend alles.",
+    "fields": {
+      "kind": "Kiri",
+      "tone": "Toon",
+      "polite": "Viisakas",
+      "firm": "Kindel",
+      "creditor": "Võlausaldaja (sina)",
+      "creditorPh": "Jan Novák, ettevõtte kood 12345678",
+      "debtor": "Võlgnik",
+      "debtorPh": "Firma s.r.o., ettevõtte kood 87654321",
+      "invoice": "Arve number",
+      "due": "Maksetähtaeg",
+      "amount": "Võlasumma",
+      "currency": "Valuuta",
+      "account": "Kontonumber",
+      "accountHint": "Valikuline. Muidu viitame arvel olevale kontole.",
+      "deadline": "Uus maksetähtaeg",
+      "days": "{n, plural, one {# päev} other {# päeva}}"
+    },
+    "blank": {
+      "invoice": "[arve number]",
+      "amount": "[summa]",
+      "due": "[maksetähtaeg]",
+      "dayAfter": "[maksetähtajale järgnev päev]",
+      "deadline": "[uus tähtaeg]",
+      "creditor": "[sinu nimi]",
+      "debtor": "[võlgnik]",
+      "date": "[kuupäev]"
+    },
+    "file": {
+      "reminder": "maksemeeldetuletus",
+      "demand": "maksenoue",
+      "preAction": "kohtueelne-teade"
+    },
+    "errors": {
+      "copy": "Teksti ei õnnestunud kopeerida. Vali see eelvaates.",
+      "rateLimited": "Liiga palju PDF-e lühikese aja jooksul. Proovi hetke pärast uuesti.",
+      "busy": "Server on praegu hõivatud. Proovi hetke pärast uuesti.",
+      "failed": "PDF-i ei õnnestunud luua. Proovi uuesti."
+    },
+    "letter": {
+      "from": "Saatja: {creditor}",
+      "to": "Saaja: {debtor}",
+      "date": "Kuupäev: {date}",
+      "subject": "Teema: {title} – arve nr {invoice}",
+      "payAccount": "kontole {account}",
+      "payInvoice": "arvel märgitud kontole",
+      "closing": "Lugupidamisega",
+      "reminder": {
+        "title": "Maksemeeldetuletus",
+        "polite": {
+          "greeting": "Tere",
+          "body": [
+            "tuletame sõbralikult meelde, et arve nr {invoice} summas {amount} maksetähtaeg oli {due} ja me pole makset veel kätte saanud.",
+            "Palun maksa {pay} hiljemalt {deadline}, märkides makse viitena arve numbri.",
+            "Kui oled juba maksnud, palun ära arvesta seda meeldetuletust. Aitäh."
+          ]
+        },
+        "firm": {
+          "greeting": "Tere",
+          "body": [
+            "arve nr {invoice} summas {amount} maksetähtaeg oli {due} ja see on endiselt tasumata. Oled viivituses alates {dayAfter}.",
+            "Palume sul maksta {pay} hiljemalt {deadline}.",
+            "Kui makset selleks ajaks ei laeku, nõuame ka seadusjärgset viivist."
+          ]
+        }
+      },
+      "demand": {
+        "polite": {
+          "greeting": "Tere",
+          "body": [
+            "vaatamata meie meeldetuletusele pole me ikka veel saanud arve nr {invoice} summas {amount} makset, mille tähtaeg oli {due}.",
+            "Seetõttu palume sul maksta {pay} hiljemalt {deadline}.",
+            "Pane tähele, et oled viivituses alates {dayAfter} ja lisaks võlasummale võime nõuda seadusjärgset viivist.",
+            "Kui sul on maksmisega raskusi, võta palun ühendust. Lepime hea meelega lahenduse kokku."
+          ]
+        },
+        "firm": {
+          "greeting": "Tere",
+          "body": [
+            "nõuame arve nr {invoice} summas {amount} tasumist, mille tähtaeg oli {due}. Oled viivituses alates {dayAfter}.",
+            "Maksa võlasumma {pay} hiljemalt {deadline}.",
+            "Lisaks võlasummale nõuame seadusjärgset viivist Tšehhi Rahvuspanga repomäära ja 8 protsendipunkti ulatuses ning 1200 CZK võla sissenõudmise kuludena.",
+            "Kui makset selleks ajaks ei laeku, anname võla sissenõudmiseks edasi."
+          ]
+        },
+        "title": "Maksenõue"
+      },
+      "preAction": {
+        "polite": {
+          "greeting": "Tere",
+          "body": [
+            "esitame käesolevaga täitmisnõude Tšehhi tsiviilkohtumenetluse seadustiku § 142a alusel.",
+            "Sa pole veel tasunud arvet nr {invoice} summas {amount}, mille tähtaeg oli {due}. Oled viivituses alates {dayAfter}.",
+            "Maksa võlasumma {pay} hiljemalt {deadline} koos seadusjärgse viivisega.",
+            "Kui makset selleks ajaks ei laeku, esitame hagi ja nõuame ka menetluskulusid. Eelistaksime seda vältida, seega võta palun ühendust, kui sul on maksmisega raskusi."
+          ]
+        },
+        "firm": {
+          "greeting": "Tere",
+          "body": [
+            "esitame käesolevaga täitmisnõude Tšehhi tsiviilkohtumenetluse seadustiku § 142a alusel.",
+            "Sa pole tasunud arvet nr {invoice} summas {amount}, mille tähtaeg oli {due}, vaatamata meie varasematele meeldetuletustele. Oled viivituses alates {dayAfter}.",
+            "Maksa võlasumma {pay} hiljemalt {deadline} koos seadusjärgse viivise ja 1200 CZK võla sissenõudmise kuludega.",
+            "Kui makset selleks ajaks ei laeku, esitame hagi ilma täiendava teateta ja nõuame ka menetluskulusid."
+          ]
+        },
+        "title": "Kohtueelne teade"
+      }
+    }
+  },
+  "bankRules": {
+    "preview": {
+      "title": "Eelvaade",
+      "count": "Sellele reeglile {count, plural, one {sobib # sidumata makse} other {sobib # sidumata makset}}.",
+      "loading": "Loendamine…",
+      "incomplete": "Lisa vähemalt üks tingimus, et näha, milliseid makseid reegel puudutaks.",
+      "more": "ja veel {count}",
+      "onlyUnmatched": "Eelvaade näitab ainult makseid, mis on praegu sidumata. Veel ei muutu midagi."
+    },
+    "form": {
+      "currency": "Valuuta",
+      "titleNew": "Uus reegel",
+      "titleEdit": "Muuda reeglit",
+      "name": "Nimi",
+      "namePlaceholder": "Nt Telia – telefon",
+      "conditions": "Tingimused",
+      "conditionsHint": "Tingimuste „sisaldab“ ja „on täpselt“ puhul pole suur- ja väiketähtedel ega diakriitikutel vahet. Suund, valuuta ja summa peavad alati klappima.",
+      "field": "Väli",
+      "operator": "Võrdlus",
+      "value": "Väärtus",
+      "valuePlaceholder": "Nt Telia",
+      "addCondition": "Lisa tingimus",
+      "removeCondition": "Eemalda tingimus",
+      "advanced": "Täpsem: regulaaravaldised",
+      "regexHint": "Regulaaravaldis (JavaScript, tõstutundetu), kõige rohkem 200 märki. Nt ^TELIA või invoice \\d+/2026. Mustreid, mis võivad töötada väga kaua (pesastatud kordused nagu (a+)+, tagasiviited, ettevaated), salvestada ei saa.",
+      "direction": "Suund",
+      "currencyAny": "Mis tahes",
+      "minAmount": "Summa alates",
+      "maxAmount": "Summa kuni",
+      "amountHint": "Summasid võrreldakse ilma märgita, seega väljaminev 500 loetakse 500-ks.",
+      "action": "Mida teha",
+      "category": "Kulukategooria",
+      "categoryNone": "Kategooriata",
+      "contact": "Klient",
+      "contactNone": "Maksja e-posti järgi",
+      "enabled": "Reegel on sees",
+      "cancel": "Loobu",
+      "save": "Salvesta",
+      "saveAndApply": "Salvesta ja rakenda olemasolevatele",
+      "saved": "Reegel salvestatud.",
+      "created": "Reegel loodud.",
+      "textMatch": "Kuidas tingimusi kombineerida",
+      "textMatchAll": "Kõik tingimused peavad kehtima (JA)",
+      "textMatchAny": "Piisab ühest tingimusest (VÕI)"
+    },
+    "title": "Maksereeglid",
+    "intro": "Mida teha maksega, mis ei sobinud ühegi arvega. Reeglid käivituvad pärast iga importi ja sünkroonimist, ainult uutel sidumata maksetel. Arvega sidumine on alati esimene.",
+    "backToBank": "Tagasi panka",
+    "noTenant": "Vali või loo kõigepealt ettevõte.",
+    "loadError": "Reegleid ei õnnestunud laadida.",
+    "newRule": "Uus reegel",
+    "empty": "Reegleid veel pole",
+    "emptyHint": "Näiteks: registreeri maksed sideoperaatorile kuludena, ignoreeri pangatasusid. Reegli saad alustada ka makse menüüst.",
+    "list": {
+      "order": "Reegleid proovitakse ülevalt alla ja kasutatakse esimest, mis maksele sobib.",
+      "enabled": "Reegel sees",
+      "off": "Väljas",
+      "moveUp": "Liiguta üles",
+      "moveDown": "Liiguta alla",
+      "edit": "Muuda",
+      "delete": "Kustuta",
+      "enabledDone": "Reegel sisse lülitatud.",
+      "disabledDone": "Reegel välja lülitatud."
+    },
+    "delete": {
+      "confirm": "Kustuta",
+      "title": "Kas kustutada reegel?",
+      "body": "Reegel „{name}“ kustutatakse. Juba töödeldud maksed jäävad samaks.",
+      "done": "Reegel kustutatud."
+    },
+    "field": {
+      "counterparty_name": "Vastaspool",
+      "counterparty_account": "Maksja konto või e-post",
+      "message": "Selgitus saajale",
+      "variable_symbol": "Viitenumber",
+      "any": "Mis tahes väli"
+    },
+    "operator": {
+      "contains": "sisaldab",
+      "equals": "on täpselt",
+      "regex": "vastab regulaaravaldisele"
+    },
+    "direction": {
+      "any": "Sissetulevad ja väljaminevad",
+      "in": "Sissetulevad",
+      "out": "Väljaminevad"
+    },
+    "summary": {
+      "between": "summa {min}–{max}",
+      "atLeast": "summa alates {min}",
+      "atMost": "summa kuni {max}",
+      "and": " ja ",
+      "or": " või "
+    },
+    "action": {
+      "ignore": "Ignoreeri",
+      "draft_expense": "Loo kulu ülevaatamiseks",
+      "draft_invoice": "Loo arve mustand",
+      "import_only": "Laadi alla ainult liikumised, mis sisaldavad"
+    },
+    "actionHint": {
+      "ignore": "Makse märgitakse ignoreerituks. Saad selle igal ajal sidumiseks tagasi panna.",
+      "draft_expense": "Ainult väljaminevad maksed. Loob kulu märkega Üle vaadata, seotud maksega.",
+      "draft_invoice": "Ainult sissetulevad maksed. Loob ülevaatamiseks arve mustandi. Väljastamine on alati sinu otsus.",
+      "import_only": "PSD2 kaudu ühendatud isikliku konto jaoks: salvestatakse ainult liikumised, mille vastaspool või selgitus sisaldab mõnda sõnadest, nii sissetulevad kui väljaminevad. Muu Billantasse ei jõua. Ilma sellise reeglita konto laadib alla ainult sissetulevad maksed."
+    },
+    "apply": {
+      "button": "Rakenda olemasolevatele",
+      "confirmTitle": "Kas rakendada reeglit „{name}“ olemasolevatele maksetele?",
+      "what": {
+        "ignore": "Need märgitakse ignoreerituks.",
+        "draft_expense": "Igaühest saab kulu ülevaatamiseks.",
+        "draft_invoice": "Igaühest saab arve mustand ülevaatamiseks."
+      },
+      "rematchFirst": "Proovime esmalt makseid veel kord arvetega siduda.",
+      "done": "Reegel rakendatud {applied, plural, one {# maksele} other {# maksele}}.",
+      "doneMore": "Reegel rakendatud {applied, plural, one {# maksele} other {# maksele}}. Jäänud {remaining}, käivita uuesti.",
+      "nothing": "Praegu ei sobi sellele reeglile ükski sidumata makse."
+    },
+    "errors": {
+      "generic": "See ei õnnestunud",
+      "rule_needs_condition": "Lisa vähemalt üks teksti- või summatingimus. Ainult suund kataks iga makse.",
+      "invalid_amount_range": "Summa alates peab olema väiksem kui summa kuni või sellega võrdne.",
+      "invalid_regex": "Regulaaravaldis pole kehtiv või on pikem kui 200 märki.",
+      "unsafe_regex": "See regulaaravaldis võib töötada liiga kaua. Lihtsusta seda (ilma pesastatud korduste, tagasiviidete ja ettevaadeteta, kõige rohkem kaks * või +).",
+      "action_needs_outgoing": "Kulud saavad tulla ainult väljaminevatest maksetest. Määra suunaks Väljaminevad.",
+      "action_needs_incoming": "Arve mustandid saavad tulla ainult sissetulevatest maksetest. Määra suunaks Sissetulevad.",
+      "contact_not_found": "Valitud klienti enam ei ole.",
+      "bank_rule_not_found": "Reeglit enam ei ole.",
+      "forbidden": "Sul pole õigust reegleid muuta.",
+      "import_rule_needs_words": "Sisesta vähemalt üks sõna.",
+      "import_rule_needs_psd2": "Allalaadimisel saab filtreerida ainult PSD2 kaudu ühendatud kontosid.",
+      "import_rule_not_applicable": "See reegel otsustab ainult, mida järgmine sünkroonimine alla laadib. Seda ei saa rakendada salvestatud maksetele.",
+      "bank_connection_not_found": "Valitud kontot enam ei ole."
+    },
+    "importOnly": {
+      "account": "Konto",
+      "allAccounts": "Kõik PSD2 kaudu ühendatud kontod",
+      "removedAccount": "Eemaldatud konto",
+      "keywords": "Sõnad (komaga eraldatud)",
+      "keywordsPlaceholder": "nt Google, Meta",
+      "hint": "Suur- ja väiketähtedel pole vahet, diakriitikutel on. Sõna võib olla kus tahes vastaspoole nimes, kontonumbris või selgituses. Kehtib alates järgmisest sünkroonimisest ja mitte kunagi juba salvestatud maksetele. Mitme sellise reegli korral jäetakse liikumine alles, kui see sobib ükskõik millisega.",
+      "summary": "{account}: ainult liikumised, mis sisaldavad {words}"
+    }
+  },
+  "paymentAudit": {
+    "cols": {
+      "currency": "Valuuta",
+      "party": "Klient",
+      "number": "Arve",
+      "date": "Kuupäev",
+      "payer": "Maksja",
+      "total": "Kokku",
+      "received": "Laekunud",
+      "fee": "Tasud",
+      "difference": "Vahe",
+      "differenceHome": "Vahe ({home})",
+      "status": "Olek",
+      "sources": "Allikad",
+      "amount": "Summa",
+      "source": "Allikas"
+    },
+    "title": "Aasta maksete audit",
+    "intro": "Iga aasta arve võrreldes rahaga, mis tegelikult laekus panga, PayPali, Stripe'i või kaardi kaudu, ja maksed, mida ükski arve ei selgita. Tasub vaadata enne maksudeklaratsiooni.",
+    "back": "Tagasi aruannete juurde",
+    "prev": "Eelmine aasta",
+    "next": "Järgmine aasta",
+    "yearLabel": "Auditi aasta",
+    "filterLabel": "Filtreeri oleku järgi",
+    "export": "Ekspordi CSV",
+    "noTenant": "Seadista kõigepealt ettevõte.",
+    "loadError": "Maksete auditit ei õnnestunud laadida. Proovi lehte värskendada.",
+    "noAccess": {
+      "title": "Ainult omanikele ja administraatoritele",
+      "body": "Maksete audit näitab iga ettevõtte makset koos kliendiga, seega näevad seda ainult omanik ja administraatorid."
+    },
+    "cards": {
+      "invoices": "Aasta arved",
+      "problems": "Kontrollida",
+      "underpaid": "Veel puudu ({home})",
+      "withoutInvoice": "Maksed ilma arveta"
+    },
+    "filter": {
+      "problems": "Kontrollida",
+      "all": "Kõik"
+    },
+    "transactions": {
+      "heading": "Maksed ilma arveta",
+      "intro": "Aasta sissetulevad maksed, mis pole väljastatud arvega seotud. Sinu enda PayPali ülekanded ja valuutavahetused on välja jäetud.",
+      "empty": "Igal aasta sissetuleval maksel on oma arve.",
+      "draft": "Mustand",
+      "likelyTransfer": "Tõenäoliselt sinu enda ülekanne PayPalist"
+    },
+    "status": {
+      "paid": "Makstud",
+      "paidFee": "Makstud, tasu {fee}",
+      "paidFeeShort": "Makstud tasuga",
+      "underpaid": "Alamakstud",
+      "overpaid": "Ülemakstud",
+      "unpaid": "Maksmata",
+      "manual": "Märgitud käsitsi, makset ei leitud",
+      "sealed": "Krüpteeritud summad",
+      "unverified": "Ei saa kontrollida (kurss puudub)"
+    },
+    "txStatus": {
+      "no_invoice": "Arve puudub",
+      "not_issued": "Ainult mustandil või tühistatud arvel",
+      "ignored": "Ignoreeritud"
+    },
+    "sources": {
+      "withoutInvoice": "Arve puudub",
+      "ignored": "Ignoreeritud",
+      "incoming": "Laekunud",
+      "heading": "Allikate kaupa",
+      "empty": "Sel aastal ei laekunud ühtegi makset.",
+      "paired": "Seotud",
+      "ownMoves": "Ülekanded ja konverteerimised",
+      "feesNote": "Aasta arvete tasud kokku: {fees}."
+    },
+    "csv": {
+      "invoice": "Arve",
+      "kind": "Tüüp",
+      "payment": "Makse ilma arveta"
+    },
+    "invoices": {
+      "heading": "Arved",
+      "empty": "Selle olekuga arveid pole.",
+      "noProblems": "Iga aasta arve vastab laekunud rahale.",
+      "note": "Makstud arved loetakse aastasse, mil need maksti, maksmata arved aastasse, mil need väljastati. Registreeritud tasuga selgitatud vahe näidatakse kui „makstud tasuga“. Teises valuutas makset võrreldakse selle päeva ametliku kursiga, {percent} % tolerantsiga."
+    },
+    "sourceNames": {
+      "upload": "Üles laaditud väljavõte",
+      "card": "Kaardimakse"
+    },
+    "sealed": {
+      "locked": "Audit pole veel kontrollinud {count, plural, one {# krüpteeritud summadega arvet} other {# krüpteeritud summadega arvet}}. Ava seif ja see brauser täidab need.",
+      "unreadable": "{count, plural, one {# arvet ei õnnestunud avada} other {# arvet ei õnnestunud avada}} ja need jäävad olekusse „Krüpteeritud summad“.",
+      "failed": "Krüpteeritud arveid ({count}) ei õnnestunud laadida. Proovi lehte värskendada."
+    }
   }
 }
