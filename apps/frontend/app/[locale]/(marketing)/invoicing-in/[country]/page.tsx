@@ -263,7 +263,7 @@ export default async function InvoicingInCountry({ params }: { params: Promise<P
 function glanceLanguage(pack: CountryPack, label: string, name: (code: string) => string): [string, ReactNode][] {
   const rule = pack.invoice.language;
   if (rule?.required?.length) return [[label, rule.required.map(name).join(', ')]];
-  if (rule?.note) return [[label, <span lang="en">{rule.note}</span>]];
+  if (rule?.note) return [[label, <span key="note" lang="en">{rule.note}</span>]];
   return [];
 }
 
