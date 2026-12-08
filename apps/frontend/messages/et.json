@@ -2835,5 +2835,773 @@
         ]
       }
     }
+  },
+  "guestInvoice": {
+    "seoTitle": "Tasuta veebiarve ilma registreerumata – PDF koos QR-koodiga",
+    "seoDescription": "Koosta arve veebis tasuta, kontot pole vaja. Täida tarnija, klient ja read ning laadi alla PDF koos makse QR-koodiga. Midagi ei salvestata.",
+    "heading": "Veebiarve ilma registreerumata",
+    "lead": "Täida andmed ja laadi alla valmis PDF-arve. Ilma konto ja e-postita.",
+    "sections": {
+      "document": "Dokument",
+      "supplier": "Tarnija (sina)",
+      "customer": "Klient",
+      "items": "Read"
+    },
+    "fields": {
+      "number": "Arve number",
+      "issueDate": "Väljastamise kuupäev",
+      "dueDate": "Maksetähtaeg",
+      "currency": "Valuuta",
+      "paymentMethod": "Makseviis",
+      "language": "Arve keel",
+      "vatPayer": "Olen käibemaksukohustuslane",
+      "name": "Nimi või ettevõtte nimi",
+      "street": "Tänav ja maja number",
+      "city": "Linn",
+      "postalCode": "Postiindeks",
+      "ico": "Ettevõtte kood (IČO)",
+      "dic": "KMKR number",
+      "email": "E-post",
+      "phone": "Telefon",
+      "account": "Kontonumber",
+      "bankCode": "Panga kood",
+      "description": "Kirjeldus",
+      "quantity": "Kogus",
+      "unit": "Ühik",
+      "unitPlaceholder": "tk",
+      "unitPrice": "Ühikuhind",
+      "vatRate": "Käibemaks",
+      "note": "Märkus arvel",
+      "taxableSupplyDate": "Maksustamise kuupäev",
+      "accountWithCode": "Kontonumber / panga kood",
+      "paymentLabel": "Makseviisi nimetus",
+      "paymentInstructions": "Kuhu maksta",
+      "country": "Tarnija riik"
+    },
+    "pack": {
+      "localAccount": "Kontonumber",
+      "note": "Arve riigist {country}: valuutas {currency}, selle riigi maksumäärade ja registrinumbritega.",
+      "localAccountHint": "Nii, nagu sinu kliendid seda tunnevad, nt sort code ja kontonumber või routing number ja kontonumber."
+    },
+    "hints": {
+      "vatPayer": "Märgi ainult siis, kui oled käibemaksukohustuslasena registreeritud. Siis näitab arve käibemaksu, maksustamise kuupäeva ja jaotust määrade kaupa.",
+      "iban": "Valikuline; Tšehhi konto puhul tuletame selle kontonumbrist. Kasulik välismaalt tulevate maksete jaoks.",
+      "remembered": "Sinu tarnija andmeid mäletab ainult see brauser, et sa ei peaks neid järgmine kord uuesti sisestama.",
+      "number": "Kontoga järgivad arvenumbrid automaatselt sinu numbriseeriat.",
+      "duzp": "Maksustatava tarne kuupäev. Tavaliselt sama mis väljastamise kuupäev.",
+      "qr": "Muudame kontonumbri QR-makseks; klient skannib selle lihtsalt oma pangaäpis.",
+      "foreign": "Vihje: ELi kliendi puhul lisa tema KMKR number. Kontoga kontrollime seda VIES-is ja leiame ettevõtte välisriikide registritest.",
+      "account": "Kleebi kogu konto korraga, nt 19-123456789/0100 või IBAN – jagame selle numbriks ja panga koodiks. Kontost saab QR-makse, mille klient lihtsalt oma pangaäpis skannib.",
+      "lookup": "Hakka kirjutama ettevõtte nime, IČO-d või KMKR numbrit. Otsime Tšehhi registrist ARES, Slovakkia juriidiliste isikute registrist (RPO) ja ELi VIES-ist. Vali üks ning aadress, IČO ja KMKR number täituvad.",
+      "paymentInstructions": "Trükitakse arvele makseviisi kõrvale, et klient teaks, kuhu raha saata.",
+      "swift": "Panga tunnus välismaalt tulevate maksete jaoks. Suuremate Tšehhi ja Slovakkia pankade puhul täidame selle panga koodi järgi, nii et võid selle tühjaks jätta."
+    },
+    "methods": {
+      "bank_transfer": "Pangaülekanne",
+      "cash": "Sularaha",
+      "card": "Kaart",
+      "cash_on_delivery": "Lunamaks",
+      "other": "Muu",
+      "offset": "Tasaarveldus"
+    },
+    "addItem": "Lisa rida",
+    "removeItem": "Eemalda rida",
+    "total": "Tasuda kokku",
+    "download": "Laadi alla PDF-arve",
+    "privacy": "Koostame arve ja unustame selle kohe; serverisse ei jää midagi.",
+    "doneTitle": "Sinu arve on alla laaditud.",
+    "signup": "Loo tasuta konto",
+    "ai": {
+      "signupCta": "Loo tasuta konto",
+      "title": "Täida AI-ga",
+      "lead": "Kirjuta või dikteeri, mille eest arve teed. AI täidab read, hinnad, maksetähtaja ja ettevõtte koodi põhjal kliendi.",
+      "placeholder": {
+        "hours": "Nt „arve ettevõttele koodiga 27604977, 12 tundi konsultatsiooni à 50 €, maksetähtaeg 14 päeva“",
+        "goods": "Nt „30 kruusi à 10 € ja 2× saatmine à 6 € kohvikule Pärnaõis, maksetähtaeg 7 päeva“",
+        "project": "Nt „logo kujundus 600 € ettevõttele koodiga 27604977, maksetähtaeg 30 päeva“"
+      },
+      "dictate": "Dikteeri",
+      "stop": "Peata",
+      "run": "Täida",
+      "remaining": "Tasuta katseid jäänud: {remaining}/{limit}",
+      "applied": "Valmis, AI täitis vormi. Palun kontrolli andmed üle.",
+      "exhausted": "Oled tänased tasuta AI-katsed ära kasutanud. Kontoga on AI (isegi Telegrami häälsõnumist) saadaval iga päev.",
+      "errors": {
+        "ai_guest_limit": "Oled tänased AI-katsed ära kasutanud.",
+        "ai_global_limit": "Tänane tasuta AI on kõigi jaoks otsas. Proovi homme või loo konto.",
+        "ai_unavailable": "AI ei ole praegu saadaval.",
+        "failed": "Seda teksti ei õnnestunud töödelda. Proovi sõnastada teisiti."
+      },
+      "tapToSpeak": "Puuduta ja räägi",
+      "noSpeech": "Sinu brauser ei oska dikteerimist vastu võtta (näiteks Firefox). Kirjuta tekst kasti ja klõpsa „Täida“."
+    },
+    "account": {
+      "signup": "Loo tasuta konto",
+      "title": "Soovid oma arveid alles hoida ja e-kirjaga saata?",
+      "login": "Logi sisse",
+      "signedIn": "Oled sisse logitud. Saad arve salvestada otse rakendusse.",
+      "openApp": "Uus arve rakenduses"
+    },
+    "errors": {
+      "invalid": "Mõned andmed ei ole korrektsed. Kontrolli kohustuslikke välju, kuupäevi ja numbreid.",
+      "rateLimited": "Liiga palju arveid lühikese aja jooksul. Proovi mõne minuti pärast uuesti.",
+      "failed": "Arvet ei õnnestunud koostada. Proovi uuesti.",
+      "busy": "Teenus on praegu hõivatud. Proovi varsti uuesti või loo tasuta konto."
+    },
+    "setup": {
+      "title": "Paar kiiret küsimust",
+      "lead": "Näitame ainult neid välju, mida sul tegelikult vaja on.",
+      "q1": "Millist arvet vajad?",
+      "q2": "Mille eest arve teed?",
+      "useCases": {
+        "freelancer": {
+          "title": "Pole käibemaksukohustuslane",
+          "text": "Ilma käibemaksuta – nii FIE-dele kui ka ettevõtetele"
+        },
+        "vat": {
+          "title": "Käibemaksukohustuslane",
+          "text": "Käibemaks määrade kaupa, maksustamise kuupäev ja KMKR number"
+        },
+        "foreign": {
+          "title": "Klient välismaal",
+          "text": "Inglise keeles, eurodes, IBAN-iga"
+        },
+        "oneoff": {
+          "title": "Ühekordne / eraisik",
+          "text": "Ainult hädavajalik, ilma kliendi ettevõtte koodita"
+        },
+        "regular": {
+          "title": "Tavaline arve",
+          "text": "Ilma müügimaksuta, nii ettevõtetele kui ka eraisikutele"
+        }
+      },
+      "billing": {
+        "hours": "Töötunnid",
+        "goods": "Tükikaup",
+        "project": "Töö või projekt"
+      },
+      "skip": "Jäta vahele ja näita kõiki välju",
+      "current": "Seadistus:",
+      "change": "Muuda",
+      "showAll": "Kõik väljad",
+      "q0": "Kus sinu ettevõte on registreeritud?",
+      "packUseCases": {
+        "freelancer": {
+          "title": "Pole registreeritud {tax} maksjana",
+          "text": "Ilma maksuta {tax} – nii FIE-dele kui ka ettevõtetele"
+        },
+        "vat": {
+          "title": "Registreeritud {tax} maksjana",
+          "text": "{tax} määrade kaupa ({rates}) ja sinu maksunumber"
+        },
+        "foreign": {
+          "text": "Inglise keeles, IBAN-i ja SWIFT-iga välismaalt tuleva makse jaoks"
+        }
+      }
+    },
+    "placeholders": {
+      "hours": "Nt Veebiarendus – september",
+      "goods": "Nt Keraamiline kruus 0,3 l",
+      "project": "Nt Logo ja visuaalse identiteedi kujundus",
+      "paymentLabel": "nt Stripe, kinkekaart, bartertehing",
+      "instructions": {
+        "paypal": "jaan@example.com või paypal.me/jaan",
+        "revolut": "@jaan või revolut.me/jaan",
+        "other": "Kuhu ja kuidas maksta"
+      }
+    },
+    "dueIn": "{days} päeva",
+    "ares": {
+      "found": "Täidetud äriregistrist",
+      "notFound": "Seda IČO-d registritest ei leitud; täida andmed käsitsi."
+    },
+    "showcase": {
+      "title": "Tasuta konto teeb palju rohkem",
+      "lead": "See leht on vaid maitseproov. Rakenduses saad lisaks:",
+      "all": "Kõik funktsioonid",
+      "items": {
+        "recurring": {
+          "title": "Korduvad arved",
+          "text": "Kuutasusid ja tellimusi saab väljastada ja e-kirjaga saata iga kuu iseenesest."
+        },
+        "reminders": {
+          "title": "Meeldetuletused",
+          "text": "Jälgime maksmata arveid ja tuletame kliendile viisakalt meelde."
+        },
+        "bank": {
+          "title": "Maksete sidumine",
+          "text": "Pangaväljavõtted seotakse arvetega viitenumbri järgi."
+        },
+        "ai": {
+          "title": "AI ja häälsõnumid",
+          "text": "Arve lausest või Telegrami häälsõnumist, kulud kviitungi fotost."
+        },
+        "exports": {
+          "title": "Ekspordid raamatupidajale",
+          "text": "ISDOC, Pohoda ja Money S3 XML, CSV ning Tšehhi käibedeklaratsioonid EPO portaali jaoks."
+        },
+        "registry": {
+          "title": "Äriregistrid",
+          "text": "ARES, Slovakkia RPO, VIES ja välisriikide registrid Prantsusmaast Šveitsini."
+        },
+        "payments": {
+          "title": "Kaardimaksed ja osamaksed",
+          "text": "Veebimakse arve lingilt ja osamaksete jälgimine."
+        }
+      }
+    },
+    "faq": {
+      "title": "Küsimused",
+      "items": [
+        {
+          "q": "Kas arve koostamine on tõesti tasuta?",
+          "a": "Jah. Täidad arve ja laadid selle PDF-ina alla ilma registreerumise, e-posti ja tasuta."
+        },
+        {
+          "q": "Kas te salvestate arve andmeid?",
+          "a": "Ei. Koostame PDF-i ja sellest ei jää serverisse midagi. Ainult sinu brauser hoiab alla laaditud arveid, et saaksid need kontosse tuua – kustuta need nupuga „Unusta need“, muidu kaovad need 90 päeva pärast. Kui vajad arvet hiljem uuesti, hoia PDF alles või loo konto."
+        },
+        {
+          "q": "Kas arvel on makse QR-kood?",
+          "a": "Jah, kui täidad pangakonto. Tšehhi konto saab QR Platba koodi, Slovakkia IBAN PAY by square koodi, mida Slovakkia pangad loevad."
+        },
+        {
+          "q": "Kas see sobib käibemaksukohustuslastele ja Slovakkia jaoks?",
+          "a": "Jah. See oskab koostada arveid nii käibemaksukohustuslastele kui ka mittekohustuslastele, tšehhi, slovaki või inglise keeles. Tšehhi ettevõte laaditakse ARES-ist koodi järgi; Slovakkia klient täidetakse käsitsi."
+        },
+        {
+          "q": "Millal tasub konto luua?",
+          "a": "Kui esitad arveid regulaarselt. Konto hoiab numbriseeriat, kirjendab makseid, aitab meeldetuletustega ja ekspordib arved raamatupidaja jaoks ISDOC-i. Free-pakett sisaldab 10 dokumenti kuus."
+        }
+      ]
+    },
+    "template": {
+      "documentType": "Dokumendi tüüp",
+      "documentTypes": {
+        "invoice": "Arve",
+        "proforma": "Ettemaksuarve",
+        "credit_note": "Kreeditarve"
+      },
+      "reverseCharge": "Pöördmaksustamine (käibemaksu arvestab klient)",
+      "relatedInvoiceNumber": "Parandatava arve number",
+      "hintReverseCharge": "Arvel pole käibemaksu ja sellel on märge, et käibemaksu arvestab klient (Tšehhi käibemaksuseaduse § 92a). Ainult käibemaksukohustuslaste vahel.",
+      "hintCreditNote": "Hinnaalanduse korral sisesta negatiivne ühikuhind, nt -2000.",
+      "identifiedNote": "Pöördmaksustamine – käibemaksu arvestab klient."
+    },
+    "dictatePage": {
+      "seoTitle": "Dikteeri arve – valmis sekunditega",
+      "seoDescription": "Ütle, kellele ja mille eest arve teed. AI täidab äriregistrist kliendi, read, hinnad ja maksetähtaja ning sina laadid alla PDF-i koos makse QR-koodiga. Tasuta, ilma registreerumata.",
+      "heading": "Dikteeri arve",
+      "lead": "Puuduta mikrofoni ja ütle, kellele ja mille eest arve teed. Vorm täitub ise; sina kontrollid ja laadid PDF-i alla.",
+      "example": "Proovi: „Arve ettevõttele koodiga 27604977, logo kujundus 600 €, maksetähtaeg 14 päeva.“"
+    },
+    "carryOver": {
+      "title": "Salvesta oma arved kontosse – toome üle numeratsiooni ja kliendid.",
+      "kept": "Selles brauseris on hoiul {n, plural, one {# arve} other {# arvet}}.",
+      "cta": "Salvesta tasuta kontosse",
+      "forget": "Unusta need",
+      "signupNote": "Pärast registreerumist toome üle arved, mille tegid selles brauseris ilma kontota: numeratsioon jätkub ja kliendid salvestatakse kontaktidena.",
+      "where": "Neid hoiab ainult see brauser ja kustutab need 90 päeva pärast – jagatud arvutis kasuta nuppu „Unusta need“."
+    },
+    "lookup": {
+      "placeholder": "Ettevõtte nimi või IČO – ülejäänu täidame meie",
+      "placeholderShort": "Ettevõtte nimi või IČO"
+    },
+    "requiredLegend": "Tärn * märgib, mida see dokument peab sisaldama.",
+    "addIbanSwift": "Lisa IBAN ja SWIFT",
+    "moreDoc": "Dokumendi tüüp ja makseviis",
+    "addNote": "Lisa arvele märkus",
+    "quantityLess": "Ühe võrra vähem",
+    "quantityMore": "Ühe võrra rohkem"
+  },
+  "invoiceTemplates": {
+    "menu": "Arvemallid",
+    "indexName": "Arvemallid",
+    "indexTitle": "Tšehhi arvemallid – käibemaksukohustuslastele ja mittekohustuslastele",
+    "indexDescription": "Tšehhi seaduste järgi koostatud arvemallid: käibemaksukohustuslase ja mittekohustuslase arve, ettemaksuarve, kreeditarve, riigisisene pöördmaksustamine ja identifitseeritud isik. Igaühel kohustuslikud andmed ja tasuta veebiredaktor.",
+    "indexLead": "Vali oma olukord ja näed täidetud näidist, kohustuslikke andmeid koos viidetega seadusele ning nuppu, mis avab selle dokumendi jaoks seadistatud redaktori. PDF on tasuta ja registreeruda pole vaja.",
+    "howTitle": "Kuidas malli kasutada",
+    "how": [
+      "Vaata näidist, et näha, mis arvele kuulub ja kuhu.",
+      "Ava redaktor, kus dokumendi tüüp on juba valitud, ja lisa oma andmed.",
+      "Laadi valmis PDF koos QR-maksekoodiga alla. Midagi ei salvestata ja kontot pole vaja."
+    ],
+    "common": {
+      "sample": "Näidis",
+      "fictional": "Väljamõeldud andmed, ainult illustreerimiseks.",
+      "whenTitle": "Millal seda dokumenti kasutada",
+      "fieldsTitle": "Kohustuslikud andmed",
+      "fieldsLead": "Iga punkt viitab Tšehhi seaduse sättele, mis seda nõuab (tšehhi keeles).",
+      "pitfallsTitle": "Pane tähele",
+      "useButton": "Täida see mall veebis",
+      "useNote": "Redaktor avaneb valitud dokumendi tüübiga. PDF on tasuta ja registreeruda pole vaja.",
+      "otherTitle": "Teised mallid",
+      "allTemplates": "Kõik arvemallid",
+      "lawRef": "{law} § {p} lg {o}",
+      "lawRefShort": "{law} § {p}",
+      "rulesNote": "Need mallid järgivad Tšehhi seadusi. Erijuhtudel (välismaised kliendid, maksuvabad tehingud) kontrolli üksikasju seadusest või maksunõustajalt."
+    },
+    "laws": {
+      "ZDPH": "Käibemaksuseaduse",
+      "OZ": "Tsiviilseadustiku",
+      "ZU": "Raamatupidamisseaduse",
+      "ZoDPH": "Slovakkia käibemaksuseaduse",
+      "ObZ": "Slovakkia äriseadustiku",
+      "ZoU": "Slovakkia raamatupidamisseaduse",
+      "OSR": "Tsiviilkohtumenetluse seadustiku",
+      "NVU": "Valitsuse määruse nr 351/2013 Sb.",
+      "NVUO": "Slovakkia valitsuse määruse nr 21/2013 Z. z."
+    },
+    "doc": {
+      "supplier": "Tarnija",
+      "customer": "Klient",
+      "number": "Dokumendi nr",
+      "issueDate": "Väljastamise kuupäev",
+      "duzp": "Maksustatava tehingu kuupäev",
+      "dueDate": "Maksetähtaeg",
+      "payment": "Makse",
+      "bankTransfer": "Pangaülekanne",
+      "vs": "Viitenumber",
+      "description": "Kirjeldus",
+      "quantity": "Kogus",
+      "unitPrice": "Ühiku hind",
+      "rate": "KM",
+      "vat": "KM",
+      "amount": "Summa",
+      "base": "Maksustatav väärtus",
+      "recap": "Käibemaksu kokkuvõte",
+      "totalDue": "Tasumisele kuulub",
+      "related": "Parandab arvet",
+      "reason": "Parandamise põhjus",
+      "reverseBase": "Maksustatav väärtus (pöördmaksustamine)"
+    },
+    "items": {
+      "nonPayer": {
+        "fields": [
+          {
+            "name": "Tarnija nimi, registrijärgne aadress ja ettevõtte kood (IČO)",
+            "text": "Ettevõtja märgib need igale äridokumendile, ka arvetele.",
+            "rule": "§435/1 OZ"
+          },
+          {
+            "name": "Kanne avalikus registris",
+            "text": "Ainult siis, kui oled mõnes registris: äriühing märgib kohtu ja registrikande numbri. FIE, kes on ainult ettevõtlusregistris, ei pea seda tegema.",
+            "rule": "§435/1 OZ"
+          },
+          {
+            "name": "Klient",
+            "text": "Nimi ja aadress, ettevõtja puhul ka ettevõtte kood, et oleks selge, kes on pooled.",
+            "rule": "§11/1 ZU"
+          },
+          {
+            "name": "Dokumendi number",
+            "text": "Arve unikaalne number, soovitatavalt kasvavast numbriseeriast.",
+            "rule": "§11/1 ZU"
+          },
+          {
+            "name": "Mida tarniti ja summa",
+            "text": "Mida sa tarnisid, kui palju ja mis hinnaga. Tasumisele kuuluv kogusumma.",
+            "rule": "§11/1 ZU"
+          },
+          {
+            "name": "Väljastamise kuupäev",
+            "text": "Millal dokument koostati.",
+            "rule": "§11/1 ZU"
+          },
+          {
+            "name": "Märge, et sa ei ole käibemaksukohustuslane",
+            "text": "Rangelt võttes pole kohustuslik, kuid säästab küsimustest, miks käibemaksu pole."
+          }
+        ],
+        "notes": [
+          "Ei ole käibemaksukohustuslane.",
+          "FIE, kantud ettevõtlusregistrisse."
+        ],
+        "name": "Käibemaksu mittekohustuslane",
+        "title": "Arvemall käibemaksu mittekohustuslasele (Tšehhi)",
+        "description": "Tšehhi arvemall käibemaksu mittekohustuslasele: täidetud näidis, tsiviilseadustiku ja raamatupidamisseaduse nõutud andmed ning tasuta veebiredaktor koos PDF-iga.",
+        "lead": "Tšehhi vabakutselise kõige tavalisem arve. Mittekohustuslane ei näita käibemaksu ega maksustatava tehingu kuupäeva, kuid peab märkima, kes arve väljastas, kellele ja mille eest.",
+        "docTitle": "Arve",
+        "lines": [
+          {
+            "d": "Tootefotod e-poele (40 kaadrit)",
+            "q": 1,
+            "u": "tk",
+            "p": 8500,
+            "r": 0
+          },
+          {
+            "d": "Fotode töötlemine",
+            "q": 4,
+            "u": "h",
+            "p": 600,
+            "r": 0
+          }
+        ],
+        "when": [
+          "Sa ei ole käibemaksukohustuslasena registreeritud (käive kuni 2 000 000 CZK kalendriaastas) ja esitad arve kliendile Tšehhis.",
+          "See kehtib FIE-de ja ettevõtete kohta, kes ei ole käibemaksukohustuslased. Kui osutad teenust ettevõttele teises ELi riigis, saad tavaliselt identifitseeritud isikuks – vaata eraldi malli."
+        ],
+        "pitfalls": [
+          "Ära näita „CZ…“ KMKR numbrit, kui sa pole käibemaksukohustuslane ega identifitseeritud isik – klient võib siis oodata maksudokumenti.",
+          "Maksetähtaeg ja pangakonto pole seadusega nõutud, kuid ilma nendeta saad raha hiljem."
+        ]
+      },
+      "vatPayer": {
+        "notes": [
+          "FIE, kantud ettevõtlusregistrisse."
+        ],
+        "lines": [
+          {
+            "d": "Logo ja visuaalse identiteedi kujundus",
+            "q": 1,
+            "u": "tk",
+            "p": 12000,
+            "r": 21
+          },
+          {
+            "d": "Pakendi trükikonsultatsioon",
+            "q": 3,
+            "u": "h",
+            "p": 900,
+            "r": 21
+          }
+        ],
+        "fields": [
+          {
+            "name": "Tarnija ja tema KMKR number",
+            "text": "Nimi, registrijärgne aadress ja maksukohustuslase number (DIČ).",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Klient ja tema KMKR number",
+            "text": "Kui klient on käibemaksukohustuslane, märgitakse ka tema KMKR number.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Dokumendi number",
+            "text": "Unikaalne ühes või mitmes numbriseerias.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Tarne ulatus ja sisu",
+            "text": "Mida ja kui palju sa tarnisid.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Väljastamise kuupäev ja maksustatava tehingu kuupäev",
+            "text": "Maksustatava tehingu kuupäev on kohustuslik, kui see erineb väljastamise kuupäevast – praktikas märgi see alati.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Ühiku hind ilma käibemaksuta ja allahindlus",
+            "text": "Ühiku hind ilma käibemaksuta ja allahindlus, mis pole sellesse juba arvestatud.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Maksustatav väärtus, maksumäär ja käibemaksu summa",
+            "text": "Iga määra kohta eraldi; käibemaksu summa kroonides (CZK) ka välisvaluutas arvel.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Tsiviilseadustiku nõutud andmed",
+            "text": "Registrijärgne aadress, ettevõtte kood ja võimalik kanne avalikus registris.",
+            "rule": "§435/1 OZ"
+          }
+        ],
+        "name": "Käibemaksukohustuslane",
+        "title": "Arvemall käibemaksukohustuslasele (Tšehhi maksudokument)",
+        "description": "Tšehhi käibemaksuarve mall: maksudokument KMKR numbrite, maksustatava tehingu kuupäeva ja käibemaksu kokkuvõttega. Käibemaksuseaduse § 29 nõutud andmed ja tasuta veebiredaktor.",
+        "lead": "Käibemaksukohustuslase arve on maksudokument. Lisaks tavalistele andmetele peab sellel olema mõlema poole KMKR number, maksustatava tehingu kuupäev, maksustatav väärtus, maksumäär ja käibemaksu summa.",
+        "docTitle": "Maksuarve",
+        "when": [
+          "Sa oled Tšehhi käibemaksukohustuslane, tarnid kaupu või teenuseid Tšehhis ja tasud käibemaksu ise.",
+          "Väljasta maksudokument 15 päeva jooksul maksustatavast tehingust või makse saamisest."
+        ],
+        "pitfalls": [
+          "EUR-arvel näita käibemaksu ka kroonides (CZK) koos kasutatud vahetuskursiga.",
+          "Maksetähtaeg pole maksudokumendi kohustuslik andmeväli, kuid ilma selleta on võlga raske sisse nõuda."
+        ]
+      },
+      "proforma": {
+        "lines": [
+          {
+            "d": "50% ettemaks veebilehe loomise eest",
+            "q": 1,
+            "u": "tk",
+            "p": 20000,
+            "r": 21
+          }
+        ],
+        "name": "Ettemaksuarve",
+        "docTitle": "Ettemaksuarve",
+        "title": "Ettemaksuarve mall (Tšehhi zálohová faktura)",
+        "description": "Tšehhi ettemaksuarve mall: mida sellele märkida, miks see pole maksudokument ja milline dokument pärast tasumist väljastada. Tasuta veebiredaktor ja PDF.",
+        "lead": "Ettemaksuarvega küsitakse makset ette. See ei ole maksudokument, seega ei saa klient selle alusel käibemaksu maha arvata. Pärast tasumist väljastab käibemaksukohustuslane maksudokumendi.",
+        "notes": [
+          "See ettemaksuarve ei ole maksudokument.",
+          "Saadame makse kohta maksudokumendi, kui raha on meie kontole laekunud."
+        ],
+        "when": [
+          "Soovid makset enne töö alustamist või kauba saatmist.",
+          "Pärast tasumist väljastab käibemaksukohustuslane tavaliselt makse kohta maksudokumendi ja arvestab ettemaksu lõpparvel maha. Mittekohustuslane arvestab selle lihtsalt lõpparvel maha."
+        ],
+        "fields": [
+          {
+            "name": "Tarnija ja klient",
+            "text": "Nimi, registrijärgne aadress ja ettevõtte kood; tegu on äridokumendiga.",
+            "rule": "§435/1 OZ"
+          },
+          {
+            "name": "Ettemaksuarve number",
+            "text": "Kasuta eraldi numbriseeriat, et see ei läheks maksudokumentidega segi."
+          },
+          {
+            "name": "Ettemaksu summa ja tähtaeg",
+            "text": "Kui palju ja mis kuupäevaks, ning pangakonto."
+          },
+          {
+            "name": "Märge, et see ei ole maksudokument",
+            "text": "Soovitatav: see annab kliendile teada, et ta ei saa selle alusel käibemaksu tagasi küsida."
+          },
+          {
+            "name": "Maksudokument pärast tasumist",
+            "text": "Ettemaksu saamisel tekib tavaliselt käibemaksukohustus; käibemaksukohustuslane väljastab selle kohta maksudokumendi.",
+            "rule": "§28/1 ZDPH"
+          }
+        ],
+        "pitfalls": [
+          "Ära märgi ettemaksuarvele maksustatava tehingu kuupäeva – see tekib alles makse saamisel.",
+          "Ära unusta ettemaksu lõpparvel maha arvata, muidu maksab klient kaks korda."
+        ]
+      },
+      "creditNote": {
+        "lines": [
+          {
+            "d": "Allahindlus – logo kujundus",
+            "q": 1,
+            "u": "tk",
+            "p": -2000,
+            "r": 21
+          }
+        ],
+        "name": "Kreeditarve",
+        "docTitle": "Kreeditarve",
+        "title": "Kreeditarve mall (Tšehhi parandav maksudokument)",
+        "description": "Tšehhi kreeditarve mall: viide algsele arvele, parandamise põhjus ning maksustatava väärtuse ja käibemaksu vahe. Käibemaksuseaduse § 46 nõutud andmed.",
+        "lead": "Kui alandad hinda pärast arve esitamist (allahindlus, pretensioon, tagastatud kaup) või tõstad seda, väljastad parandava maksudokumendi. See parandab algset arvet, mitte ei asenda seda.",
+        "reason": "Hinnaalandus pärast pretensiooni logo kujunduse kohta",
+        "when": [
+          "Pärast arve esitamist antud allahindlus, rahuldatud pretensioon, tagastatud kaup või tühistatud osa tarnest.",
+          "Algne arve jääb kehtima; kreeditarvele märgitakse ainult vahe."
+        ],
+        "fields": [
+          {
+            "name": "Mõlemad pooled ja nende KMKR numbrid",
+            "text": "Samamoodi nagu tavalisel maksudokumendil.",
+            "rule": "§46/1 ZDPH"
+          },
+          {
+            "name": "Kreeditarve number",
+            "text": "Oma number sinu numbriseeriast.",
+            "rule": "§46/1 ZDPH"
+          },
+          {
+            "name": "Algse dokumendi number",
+            "text": "Arve, mida sa parandad.",
+            "rule": "§46/1 ZDPH"
+          },
+          {
+            "name": "Parandamise põhjus",
+            "text": "Lühidalt ja konkreetselt, nt allahindlus pärast pretensiooni.",
+            "rule": "§46/1 ZDPH"
+          },
+          {
+            "name": "Maksustatava väärtuse ja käibemaksu vahe",
+            "text": "Parandatud ja algse maksustatava väärtuse ning käibemaksu vahe, vähendamise korral negatiivne.",
+            "rule": "§46/1 ZDPH"
+          },
+          {
+            "name": "Maksustatava väärtuse parandamine",
+            "text": "Millal ja mis tingimustel parandus tehakse.",
+            "rule": "§42/1 ZDPH"
+          }
+        ],
+        "pitfalls": [
+          "Käibemaksu mittekohustuslane parandavat maksudokumenti ei väljasta – piisab tavalisest kreeditarvest raamatupidamisdokumendina, mis viitab algsele arvele.",
+          "Ära tühista ega kirjuta algset arvet üle; see jääb sinu dokumentide hulka."
+        ]
+      },
+      "reverseCharge": {
+        "lines": [
+          {
+            "d": "Müüritööd – vannitoa renoveerimine, korter 2.04",
+            "q": 1,
+            "u": "tk",
+            "p": 84000,
+            "r": 21
+          },
+          {
+            "d": "Seina- ja põrandaplaatide paigaldus koos materjaliga",
+            "q": 26,
+            "u": "m²",
+            "p": 1250,
+            "r": 21
+          }
+        ],
+        "docTitle": "Maksuarve",
+        "name": "Pöördmaksustamine",
+        "title": "Riigisisese pöördmaksustamise arvemall (Tšehhi)",
+        "description": "Tšehhi riigisisese pöördmaksustamise arvemall (käibemaksuseaduse § 92a), nt ehitustööde jaoks: märge „daň odvede zákazník“, kliendi KMKR number ja summa ilma käibemaksuta.",
+        "lead": "Ehitus- ja paigaldustööde, jäätmete, metallide ja muude Tšehhi käibemaksuseaduse § 92a alla kuuluvate tarnete puhul tasub käibemaksu klient. Tarnija esitab arve ilma käibemaksuta ja lisab märke „daň odvede zákazník“ (maksu tasub klient).",
+        "notes": [
+          "Daň odvede zákazník (pöördmaksustamine).",
+          "Pöördmaksustamine käibemaksuseaduse § 92e alusel (ehitus- ja paigaldustööd)."
+        ],
+        "when": [
+          "Te mõlemad olete Tšehhi käibemaksukohustuslased ja tarne kuulub selle korra alla (§-d 92b kuni 92e ja valitsuse määrus).",
+          "Kõige sagedamini ehitus- ja paigaldustööd (CZ-CPA 41 kuni 43), jäätmete ja vanametalli tarned või heitkogustega kauplemise lubatud kogused."
+        ],
+        "fields": [
+          {
+            "name": "Märge „daň odvede zákazník“",
+            "text": "Kohustuslik märge maksudokumendil, kui käibemaksu tasub klient.",
+            "rule": "§29/2 ZDPH"
+          },
+          {
+            "name": "Tarnija ja kliendi KMKR numbrid",
+            "text": "Kord kehtib ainult käibemaksukohustuslaste vahel, seega on kliendi KMKR number hädavajalik.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Maksustatav väärtus ilma käibemaksuta",
+            "text": "Käibemaksu summat sa ei näita; klient arvutab ja deklareerib selle ise. Maksumäära näitamine aitab teda.",
+            "rule": "§92a/1 ZDPH"
+          },
+          {
+            "name": "Muud maksudokumendi andmed",
+            "text": "Number, kuupäevad, tarne sisu ja ulatus, ühiku hind.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Kontrollaruanne",
+            "text": "Tarnija näitab tarnet kontrollaruande osas A.1, klient osas B.1."
+          }
+        ],
+        "pitfalls": [
+          "Kui klient pole käibemaksukohustuslane (nt eraisik), seda korda ei kohaldata ja sa lisad käibemaksu.",
+          "Enne saatmist kontrolli käibemaksukohustuslaste registrist, et klient on tõesti kohustuslane."
+        ]
+      },
+      "identified": {
+        "lines": [
+          {
+            "d": "Veebidisain – e-poe teema uuendus, oktoober 2026",
+            "q": 1,
+            "u": "tk",
+            "p": 18000,
+            "r": 0
+          }
+        ],
+        "docTitle": "Maksuarve",
+        "notes": [
+          "Daň odvede zákazník (pöördmaksustamine).",
+          "Pöördmaksustamine – nõukogu direktiivi 2006/112/EÜ artikkel 196."
+        ],
+        "fields": [
+          {
+            "name": "Tarnija KMKR number",
+            "text": "Identifitseeritud isik saab CZ… KMKR numbri ja märgib selle arvele.",
+            "rule": "§6i/1 ZDPH"
+          },
+          {
+            "name": "Kliendi KMKR number teisest riigist",
+            "text": "Kontrolli seda VIES-is; ilma kehtiva KMKR numbrita pöördmaksustamist ei ole.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Märge „daň odvede zákazník“",
+            "text": "Klient deklareerib käibemaksu oma riigis; arvel on summa ilma käibemaksuta.",
+            "rule": "§29/2 ZDPH"
+          },
+          {
+            "name": "Tarne kuupäev",
+            "text": "Päev, mil teenus osutati; sellest sõltub, millal sa selle deklareerid.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Ühendusesisese käibe aruanne",
+            "text": "Esita ühendusesisese käibe aruanne (souhrnné hlášení) selle kuu kohta, mil teenuse osutasid.",
+            "rule": "§102/1 ZDPH"
+          }
+        ],
+        "name": "Identifitseeritud isik",
+        "title": "Arvemall identifitseeritud isikule (teenused ELi)",
+        "description": "Tšehhi arvemall identifitseeritud isikule, kes esitab arve ettevõttele teises ELi riigis: mõlemad KMKR numbrid, käibemaksuta, märge „daň odvede zákazník“. Kohustuslikud andmed ja tasuta veebiredaktor.",
+        "lead": "Tšehhi käibemaksu mittekohustuslane, kes osutab teenust ettevõttele teises ELi riigis, saab identifitseeritud isikuks. Ta esitab arve ilma Tšehhi käibemaksuta, märgib enda ja kliendi KMKR numbri ning teatab, et maksu tasub klient.",
+        "when": [
+          "Sa ei ole käibemaksukohustuslane ja osutad teenust (programmeerimine, disain, turundus) ettevõttele, mis on käibemaksukohustuslasena registreeritud teises ELi riigis.",
+          "Registreeru identifitseeritud isikuks 15 päeva jooksul tarnest; käibemaksukohustuslaseks sa ei muutu."
+        ],
+        "pitfalls": [
+          "Kui esitad arve eraisikule ELis, sa identifitseeritud isikuks ei saa; see on tavaline mittekohustuslase arve.",
+          "Välismaa ettevõtetelt ostetud teenuste (Facebooki või Google'i reklaamid) eest tasud Tšehhi käibemaksu ise – see on sama kohustuse teine pool."
+        ]
+      }
+    },
+    "parties": {
+      "nonPayer": {
+        "ids": [
+          "Ettevõtte kood (IČO): 12345678",
+          "Ei ole käibemaksukohustuslane."
+        ]
+      },
+      "payer": {
+        "ids": [
+          "Ettevõtte kood (IČO): 12345678",
+          "KMKR number (DIČ): CZ7356120123"
+        ]
+      },
+      "identified": {
+        "ids": [
+          "Ettevõtte kood (IČO): 12345678",
+          "KMKR number (DIČ): CZ7356120123",
+          "Käibemaksu identifitseeritud isik"
+        ]
+      },
+      "contractor": {
+        "ids": [
+          "Ettevõtte kood (IČO): 24681357",
+          "KMKR number (DIČ): CZ24681357",
+          "Registrikanne C 98765, Brno maakohus"
+        ]
+      },
+      "domestic": {
+        "ids": [
+          "Ettevõtte kood (IČO): 87654321",
+          "KMKR number (DIČ): CZ87654321"
+        ]
+      },
+      "developer": {
+        "ids": [
+          "Ettevõtte kood (IČO): 13579246",
+          "KMKR number (DIČ): CZ13579246"
+        ]
+      },
+      "eu": {
+        "lines": [
+          "Speicherstraße 4",
+          "20457 Hamburg",
+          "Saksamaa"
+        ],
+        "ids": [
+          "USt-IdNr.: DE123456789"
+        ]
+      }
+    },
+    "requirementsLink": {
+      "title": "Mida peab arve sisaldama?",
+      "text": "Ütle meile, kes sa oled ja mida väljastad, ning me loetleme just sinu juhtumi kohustuslikud andmed."
+    }
   }
 }
