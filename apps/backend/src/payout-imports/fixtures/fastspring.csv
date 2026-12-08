@@ -1,0 +1,6 @@
+Date,Reference,Type,Product,Display,Currency,Units,Income,Expense,Amount,Split
+2026-11-03,FSP261103-1111-11111,Order,map-pack,Map Pack,EUR,1,10.00,-0.89,9.11,100
+2026-11-07,FSP261107-2222-22222,Order,pro-plan,Pro Plan,EUR,2,30.00,-2.40,27.60,100
+2026-11-12,FSP261103-1111-11111,Return,map-pack,Map Pack,EUR,1,,-10.00,-10.00,100
+2026-11-15,PAYOUT-1234,Payout,,,EUR,,,,-26.71,
+2026-11-20,FSP261120-3333-33333,Order,map-pack,Map Pack,USD,1,"1,000.00",-59.00,941.00,100

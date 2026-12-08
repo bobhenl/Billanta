@@ -36,10 +36,10 @@ export interface FintechFormat {
   parseRow(cell: CellLookup, headers: string[]): FintechRowResult;
 }
 
-const SKIP = { skip: true } as const;
+export const SKIP = { skip: true } as const;
 
 /** Builds a row, validating the parts every provider shares. */
-function buildRow(input: {
+export function buildRow(input: {
   rawDate: string;
   utc: boolean;
   amount: string | null;

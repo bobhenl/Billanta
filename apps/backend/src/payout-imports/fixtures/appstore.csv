@@ -1,0 +1,7 @@
+Start Date	End Date	UPC	ISRC/ISBN	Vendor Identifier	Quantity	Partner Share	Extended Partner Share	Partner Share Currency	Sales or Return	Apple Identifier	Artist/Show/Developer/Author	Title	Label/Studio/Network/Developer/Publisher	Grid	Product Type Identifier	ISAN/Other Identifier	Country Of Sale	Pre-order Flag	Promo Code	Customer Price	Customer Currency
+10/04/2026	10/31/2026			craft.map	3	3.50	10.50	EUR	S	1234567890	Example Dev	Map Pack	Example Dev		IA1		DE			4.99	EUR
+10/04/2026	10/31/2026			craft.map	-1	3.50	-3.50	EUR	R	1234567890	Example Dev	Map Pack	Example Dev		IA1		DE			-4.99	EUR
+10/04/2026	10/31/2026			craft.pro	2	7.10	14.20	EUR	S	1234567891	Example Dev	Pro Plan	Example Dev		IA1		FR			9.99	EUR
+Total_Rows	3
+Total_Amount	21.20
+Total_Units	4

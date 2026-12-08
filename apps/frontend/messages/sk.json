@@ -1041,16 +1041,16 @@
       "noFileSelected": "Nie je vybraný žiadny súbor",
       "submit": "Nahrať a spárovať",
       "importing": "Nahrávam a párujem…",
-      "formatHint": "Výpis z internet bankingu vo formáte camt.053 (XML), GPC/ABO alebo CSV.",
+      "formatHint": "Výpis z internet bankingu vo formáte camt.053 (XML), GPC/ABO, MT940, OFX alebo CSV.",
       "success": "Naimportovaných {total} transakcií, {matched} spárovaných automaticky.",
-      "invalidFile": "Vyberte prosím výpis vo formáte .xml (camt.053), .gpc, .abo alebo .csv.",
+      "invalidFile": "Vyberte prosím výpis vo formáte .xml (camt.053), .gpc, .abo, .sta (MT940), .ofx alebo .csv.",
       "parseError": "Súbor sa nepodarilo spracovať: {message}",
       "formatHelpLabel": "Aký súbor nahrať?",
-      "formatHelp": "Najlepšie funguje camt.053 (XML) alebo GPC/ABO, ktorý nájdete v internet bankingu pri výpisoch. Zvládneme aj CSV export z bežných bánk. Platby, ktoré už v Billante sú, druhýkrát nenahráme.",
+      "formatHelp": "Najlepšie funguje camt.053 (XML) alebo GPC/ABO, ktorý nájdete v internet bankingu pri výpisoch. Zvládneme aj CSV export z bežných bánk. Platby, ktoré už v Billante sú, druhýkrát nenahráme. Zo zahraničných bánk zvládneme MT940 (.sta), OFX a CSV export z N26, bunq, ING, Deutsche Bank, Sparkasse, Commerzbank, George, mBank, Monzo, Starling, Chase, Bank of America.",
       "sample": "Stiahnuť vzorový CSV",
       "successWithDuplicates": "Naimportovaných {total} transakcií, {matched} spárovaných automaticky. {duplicates, plural, one {# platbu už Billanta mala} few {# platby už Billanta mala} other {# platieb už Billanta mala}}, tie sme preskočili.",
       "errors": {
-        "bank_statement_unknown_format": "Tento formát nepoznáme. Nahrajte výpis ako camt.053 (XML), GPC/ABO alebo CSV.",
+        "bank_statement_unknown_format": "Tento formát nepoznáme. Nahrajte výpis ako camt.053 (XML), GPC/ABO, MT940, OFX alebo CSV.",
         "bank_statement_invalid": "Výpis je poškodený alebo neúplný.",
         "bank_statement_nothing_matches_filter": "Vo výpise nie je žiadny pohyb, ktorý by obsahoval zadané slová."
       },
@@ -4010,7 +4010,7 @@
     },
     "payoutImports": {
       "title": "Výplaty z platforiem",
-      "description": "Export z Tebexu, BuiltByBitu, voxel.shopu, Herohera, Forendors, Paddlu alebo Gumroadu prevedieme na mesačné koncepty príjmov a výdavkov.",
+      "description": "Export z Tebexu, BuiltByBitu, voxel.shopu, Herohera, Forendors, Paddlu, Gumroadu, Polaru, FastSpringu, Google Play alebo App Storu prevedieme na mesačné koncepty príjmov a výdavkov.",
       "readOnly": "Stránku si môžete pozrieť, ale na import potrebujete oprávnenie vytvárať faktúry a výdavky.",
       "platformLabel": "Platforma",
       "models": {
@@ -4046,6 +4046,22 @@
         "gumroad": {
           "treatment": "Od roku 2025 Gumroad predáva kupujúcim vo vlastnom mene a vypláca vám váš podiel. Z každého mesiaca vznikne jeden koncept príjmu voči Gumroad, Inc. na čistú sumu v USD. Túto faktúru vystavujete vy.",
           "howTo": "Na Gumroade otvorte Payouts a pri každej výplate si stiahnite CSV. Výplaty cez PayPal a poplatok za výplatu preskočíme."
+        },
+        "polar": {
+          "treatment": "Polar predáva zákazníkom vo vlastnom mene a vypláca vám váš podiel. Z každého mesiaca vznikne jeden koncept príjmu voči Polaru na čistú sumu. Faktúru za vás vystavuje Polar (ku každej výplate tzv. reverse invoice), takže iba zapíšete jej číslo a nevystavujete vlastnú.",
+          "howTo": "V Polari otvorte Finance → Income a stiahnite export za mesiac ako CSV. Výplaty na váš účet preskočíme, vrátenia a spory mesiac znižujú."
+        },
+        "fastspring": {
+          "treatment": "FastSpring predáva zákazníkom vo vlastnom mene a vypláca vám váš podiel. Z každého mesiaca vznikne jeden koncept príjmu voči FastSpringu na čistú sumu. Túto faktúru vystavujete vy.",
+          "howTo": "Vo FastSpringu otvorte Reports → Line Item Detail, vyberte mesiac a stiahnite ho ako CSV. Výplaty preskočíme, vrátenia a chargebacky mesiac znižujú."
+        },
+        "googleplay": {
+          "treatment": "Google predáva aplikácie a obsah kupujúcim vo vlastnom mene (Google Commerce Limited, Írsko) a vypláca vám váš podiel. Z každého mesiaca vznikne jeden koncept príjmu voči Googlu na čistý zárobok. Túto faktúru vystavujete vy.",
+          "howTo": "V Play Console otvorte Download reports → Financial, stiahnite mesačný Earnings report, rozbaľte ZIP a nahrajte CSV, ktoré je v ňom."
+        },
+        "appstore": {
+          "treatment": "Apple predáva aplikácie kupujúcim vo vlastnom mene (Apple Distribution International, Írsko) a vypláca vám váš podiel. Z každého mesiaca vznikne jeden koncept príjmu voči Applu na čistú sumu. Túto faktúru vystavujete vy.",
+          "howTo": "V App Store Connect otvorte Payments and Financial Reports a stiahnite finančný report za mesiac a región. Nahrajte súbor .txt tak, ako je; riadky so súčtami preskočíme."
         }
       },
       "howToTitle": "Ako získať export",

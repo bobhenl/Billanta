@@ -130,6 +130,63 @@ describe("parsePayoutTable", () => {
     expect(JSON.stringify(result.rows)).not.toContain("@example.test");
   });
 
+  it("reads Polar's income export: negative tax and fees, refunds by type, payouts skipped", () => {
+    const result = parsed("polar");
+    expect(brief(result)).toEqual([
+      ["2026-11-02T09:15:00+00:00/purchase/9.05/Map Pack", "2026-11-02", "sale", "USD", "12.10", "2.10", "0.95", "9.05"],
+      ["2026-11-05T12:00:00+00:00/subscription/22.54/Pro Plan", "2026-11-05", "sale", "USD", "24.00", "0.00", "1.46", "22.54"],
+      ["2026-11-10T08:00:00+00:00/refund/-9.60/Map Pack", "2026-11-10", "refund", "USD", "-12.10", "-2.10", "-0.40", "-9.60"],
+      // 23:30 UTC on 30 November is 1 December in Prague.
+      ["2026-11-30T23:30:00+00:00/purchase/4.40/Map Pack", "2026-12-01", "sale", "EUR", "6.05", "1.05", "0.60", "4.40"],
+    ]);
+    expect(result.skipped).toEqual([{ line: 5, reason: "withdrawal" }]);
+  });
+
+  it("uses Polar's Order ID as the id when the export has it", () => {
+    const table = [
+      ["Created At", "Type", "Product", "Gross", "Tax", "Fees", "Net", "Currency", "Status", "Order ID"],
+      ["2026-11-02", "Purchase", "Map Pack", "10.00", "0", "-0.80", "9.20", "EUR", "paid_out", "ord_1"],
+      ["2026-11-09", "refund", "Map Pack", "-10.00", "0", "0", "-10.00", "EUR", "paid_out", "ord_1"],
+    ];
+    const result = parsePayoutTable("polar", table);
+    expect(result.ok && result.rows.map((r) => [r.id, r.kind, r.fee])).toEqual([
+      ["ord_1/purchase", "sale", "0.80"],
+      ["ord_1/refund", "refund", "0.00"],
+    ]);
+  });
+
+  it("reads FastSpring's line item detail: Income gross, Amount net, returns negative, payouts skipped", () => {
+    const result = parsed("fastspring");
+    expect(brief(result)).toEqual([
+      ["FSP261103-1111-11111/map-pack/order", "2026-11-03", "sale", "EUR", "10.00", "0.00", "0.89", "9.11"],
+      ["FSP261107-2222-22222/pro-plan/order", "2026-11-07", "sale", "EUR", "30.00", "0.00", "2.40", "27.60"],
+      ["FSP261103-1111-11111/map-pack/return", "2026-11-12", "refund", "EUR", "-10.00", "0.00", "0.00", "-10.00"],
+      ["FSP261120-3333-33333/map-pack/order", "2026-11-20", "sale", "USD", "1000.00", "0.00", "59.00", "941.00"],
+    ]);
+    expect(result.skipped).toEqual([{ line: 5, reason: "withdrawal" }]);
+  });
+
+  it("adds up Google Play's charge, fee and tax rows per order, refunds apart", () => {
+    const result = parsed("googleplay");
+    expect(brief(result)).toEqual([
+      ["GPA.3300-0000-0000-00001/charge", "2026-11-03", "sale", "EUR", "4.99", "0.80", "0.63", "3.56"],
+      ["GPA.3300-0000-0000-00002/charge", "2026-11-09", "sale", "EUR", "9.99", "1.73", "1.50", "6.76"],
+      ["GPA.3300-0000-0000-00001/refund", "2026-11-12", "refund", "EUR", "-4.99", "-0.80", "-0.63", "-3.56"],
+      ["GPA.3300-0000-0000-00003/charge", "2026-11-30", "sale", "USD", "2.00", "0.00", "0.30", "1.70"],
+    ]);
+    expect(result.skipped).toEqual([]);
+  });
+
+  it("reads an App Store financial report (tab-separated): partner share, returns negative, totals left out", () => {
+    const result = parsed("appstore");
+    expect(brief(result)).toEqual([
+      ["10/31/2026/1234567890/DE/EUR/3.50/S/", "2026-10-31", "sale", "EUR", "10.50", "0.00", "0.00", "10.50"],
+      ["10/31/2026/1234567890/DE/EUR/3.50/R/", "2026-10-31", "refund", "EUR", "-3.50", "0.00", "0.00", "-3.50"],
+      ["10/31/2026/1234567891/FR/EUR/7.10/S/", "2026-10-31", "sale", "EUR", "14.20", "0.00", "0.00", "14.20"],
+    ]);
+    expect(result.skipped).toEqual([]);
+  });
+
   it("skips unreadable rows of a documented layout instead of guessing", () => {
     const head = ["Type", "Date", "Purchase ID", "Sale Price ($)", "Gumroad Fees ($)", "Net Total ($)"];
     expect(parsePayoutTable("gumroad", [head, ["Sale", "2026-10-01", "a", "1.0", "0.1", "abc"], ["Sale", "31.02.2026", "b", "1.0", "0.1", "0.9"], ["", "2026-10-01", "c", "1.0", "0.1", "0.9"]])).toEqual({

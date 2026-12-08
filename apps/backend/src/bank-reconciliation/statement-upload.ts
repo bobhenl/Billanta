@@ -4,11 +4,15 @@ import {
   detectBankStatementFormat,
   parseCamt053,
   parseGpc,
+  parseMt940,
+  parseOfx,
+  type BankStatementFormat,
   type ParsedBankStatement,
 } from "@faktur/cz-compliance";
 import { decodeBankStatement, parseBankStatementCsv, paymentSymbol, type ParsedBankTransactionRow } from "./csv-parser";
 
-export const STATEMENT_EXTENSIONS = [".csv", ".xml", ".gpc", ".abo"] as const;
+// .txt: MT940 often comes as plain text; the content decides (see detectBankStatementFormat).
+export const STATEMENT_EXTENSIONS = [".csv", ".xml", ".gpc", ".abo", ".sta", ".mt940", ".940", ".txt", ".ofx", ".qfx"] as const;
 
 export interface UploadedStatementRow extends ParsedBankTransactionRow {
   externalId: string | null;
@@ -25,12 +29,16 @@ export function hasStatementExtension(filename: string): boolean {
 }
 
 /**
- * Incoming payments of a parsed camt.053 / GPC statement as rows for
+ * Incoming payments of a parsed camt / GPC / MT940 / OFX statement as rows for
  * `persistAndMatch`. Outgoing ones are left out, as in the Fio sync: they
  * never pay an invoice. The id is namespaced by format and account, so the
  * same bank reference in another account's statement stays distinct.
+ * camt.052 and camt.054 share the camt053 prefix: the bank's reference of a
+ * movement is the same in its intraday report, its notification and the
+ * day's statement, so uploading two of them does not book it twice.
  */
 export function statementToRows(statement: ParsedBankStatement): UploadedStatementRow[] {
+  const prefix = sourceOf(statement.format);
   return statement.entries
     .filter((entry) => entry.direction === "credit")
     .map((entry) => {
@@ -46,11 +54,27 @@ export function statementToRows(statement: ParsedBankStatement): UploadedStateme
         constantSymbol: paymentSymbol(entry.constantSymbol, 4),
         specificSymbol: paymentSymbol(entry.specificSymbol, 10),
         externalId: entry.bankReference
-          ? `${statement.format}:${statement.accountNumber ?? ""}:${entry.bankReference}`.slice(0, EXTERNAL_ID_MAX)
+          ? `${prefix}:${statement.accountNumber ?? ""}:${entry.bankReference}`.slice(0, EXTERNAL_ID_MAX)
           : null,
       };
     });
 }
+
+type StatementSource = "camt053" | "gpc" | "mt940" | "ofx";
+
+/** The `bank_statement_source` value of a parsed format. */
+function sourceOf(format: BankStatementFormat): StatementSource {
+  return format === "camt052" || format === "camt054" ? "camt053" : format;
+}
+
+const PARSERS: Record<BankStatementFormat, (content: string) => ParsedBankStatement> = {
+  camt052: parseCamt053,
+  camt053: parseCamt053,
+  camt054: parseCamt053,
+  gpc: parseGpc,
+  mt940: parseMt940,
+  ofx: parseOfx,
+};
 
 /**
  * Detects the format of an uploaded statement and parses it. Parse errors
@@ -60,7 +84,7 @@ export function statementToRows(statement: ParsedBankStatement): UploadedStateme
 export function parseUploadedStatement(
   filename: string,
   file: Buffer,
-): { source: "csv" | "camt053" | "gpc"; rows: UploadedStatementRow[] } {
+): { source: "csv" | StatementSource; rows: UploadedStatementRow[] } {
   // GPC is CP1250, camt is UTF-8 by its XML declaration, CSV either; the decoder tries UTF-8 first.
   const content = decodeBankStatement(file);
   const format = detectBankStatementFormat(filename, content);
@@ -73,8 +97,8 @@ export function parseUploadedStatement(
     };
   }
   try {
-    const statement = format === "camt053" ? parseCamt053(content) : parseGpc(content);
-    return { source: format, rows: statementToRows(statement) };
+    const statement = PARSERS[format](content);
+    return { source: sourceOf(format), rows: statementToRows(statement) };
   } catch (error) {
     if (error instanceof BankStatementParseError) {
       throw new BadRequestException({ message: "bank_statement_invalid", detail: error.message, errors: error.errors });

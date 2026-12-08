@@ -7,8 +7,8 @@ import { useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/navigation';
 import { toast } from '@/components/toaster';
 
-/** What the backend parses: CSV, camt.053 XML and GPC/ABO. */
-const STATEMENT_EXTENSIONS = ['.csv', '.xml', '.gpc', '.abo'];
+/** What the backend parses: CSV, camt.052/053/054 XML, GPC/ABO, MT940 and OFX. */
+const STATEMENT_EXTENSIONS = ['.csv', '.xml', '.gpc', '.abo', '.sta', '.mt940', '.940', '.txt', '.ofx', '.qfx'];
 const STATEMENT_ERRORS = ['bank_statement_unknown_format', 'bank_statement_invalid', 'bank_statement_nothing_matches_filter'];
 
 /** Lets the bank connections box open the same file picker. */
@@ -71,7 +71,7 @@ export function BankImport() {
         ref={input}
         id={STATEMENT_INPUT_ID}
         type="file"
-        accept=".csv,.xml,.gpc,.abo,text/csv,application/xml,text/xml"
+        accept=".csv,.xml,.gpc,.abo,.sta,.mt940,.940,.txt,.ofx,.qfx,text/csv,application/xml,text/xml,text/plain"
         className="hidden"
         onChange={(e) => {
           const file = e.target.files?.[0];

@@ -1041,16 +1041,16 @@
       "noFileSelected": "Aucun fichier sélectionné",
       "submit": "Importer et rapprocher",
       "importing": "Import et rapprochement en cours…",
-      "formatHint": "Un relevé de votre banque en ligne au format camt.053 (XML), GPC/ABO ou CSV.",
+      "formatHint": "Un relevé de votre banque en ligne au format camt.053 (XML), GPC/ABO, MT940, OFX ou CSV.",
       "success": "{total} opération(s) importée(s), dont {matched} rapprochée(s) automatiquement.",
-      "invalidFile": "Choisissez un relevé au format .xml (camt.053), .gpc, .abo ou .csv.",
+      "invalidFile": "Choisissez un relevé au format .xml (camt.053), .gpc, .abo, .sta (MT940), .ofx ou .csv.",
       "parseError": "Impossible de traiter le fichier : {message}",
       "formatHelpLabel": "Quel fichier importer ?",
-      "formatHelp": "Un relevé camt.053 (XML) ou GPC/ABO (.gpc) donne les meilleurs résultats ; la plupart des banques tchèques et slovaques le proposent dans la banque en ligne, rubrique relevés ou export des opérations. Le CSV fonctionne aussi : nous reconnaissons les exports courants (Fio, ČSOB, KB, Raiffeisen, Tatra banka et autres), avec point-virgule ou virgule comme séparateur, des dates comme 31.12.2026 ou 2026-12-31 et des montants avec une virgule décimale. Les paiements déjà présents dans Billanta (issus d’un autre relevé ou de l’API Fio) sont reconnus et ne sont pas ajoutés deux fois.",
+      "formatHelp": "Un relevé camt.053 (XML) ou GPC/ABO (.gpc) donne les meilleurs résultats ; la plupart des banques tchèques et slovaques le proposent dans la banque en ligne, rubrique relevés ou export des opérations. Le CSV fonctionne aussi : nous reconnaissons les exports courants (Fio, ČSOB, KB, Raiffeisen, Tatra banka et autres), avec point-virgule ou virgule comme séparateur, des dates comme 31.12.2026 ou 2026-12-31 et des montants avec une virgule décimale. Les paiements déjà présents dans Billanta (issus d’un autre relevé ou de l’API Fio) sont reconnus et ne sont pas ajoutés deux fois. Pour les banques étrangères, nous lisons MT940 (.sta), OFX et l'export CSV de N26, bunq, ING, Deutsche Bank, Sparkasse, Commerzbank, George, mBank, Monzo, Starling, Chase, Bank of America.",
       "sample": "Télécharger un exemple de CSV",
       "successWithDuplicates": "{total} opération(s) importée(s), dont {matched} rapprochée(s) automatiquement. {duplicates, plural, one {# paiement était déjà dans Billanta et a été ignoré} other {# paiements étaient déjà dans Billanta et ont été ignorés}}.",
       "errors": {
-        "bank_statement_unknown_format": "Nous ne reconnaissons pas ce format. Importez le relevé au format camt.053 (XML), GPC/ABO ou CSV.",
+        "bank_statement_unknown_format": "Nous ne reconnaissons pas ce format. Importez le relevé au format camt.053 (XML), GPC/ABO, MT940, OFX ou CSV.",
         "bank_statement_invalid": "Le relevé est endommagé ou incomplet.",
         "bank_statement_nothing_matches_filter": "Aucune opération du relevé ne contient les mots saisis."
       },
@@ -4010,7 +4010,7 @@
     },
     "payoutImports": {
       "title": "Versements des plateformes",
-      "description": "Un export Tebex, BuiltByBit, voxel.shop, Herohero, Forendors, Paddle ou Gumroad devient des brouillons mensuels de recettes et de dépenses.",
+      "description": "Un export Tebex, BuiltByBit, voxel.shop, Herohero, Forendors, Paddle, Gumroad, Polar, FastSpring, Google Play ou App Store devient des brouillons mensuels de recettes et de dépenses.",
       "readOnly": "Vous pouvez consulter la page, mais l'import demande le droit de créer des factures et des dépenses.",
       "platformLabel": "Plateforme",
       "models": {
@@ -4046,6 +4046,22 @@
         "gumroad": {
           "treatment": "Depuis 2025, Gumroad vend à vos acheteurs en son nom et vous verse votre part. Chaque mois devient un brouillon de recette envers Gumroad, Inc. pour le montant net en USD. Cette facture, c'est vous qui l'émettez.",
           "howTo": "Sur Gumroad, ouvrez Payouts et téléchargez le CSV de chaque versement. Les versements PayPal et les frais de versement sont ignorés."
+        },
+        "polar": {
+          "treatment": "Polar vend à vos clients en son nom et vous verse votre part. Chaque mois devient un brouillon de recette envers Polar pour le montant net. Polar émet la facture à votre place (une reverse invoice pour chaque versement), vous saisissez seulement son numéro.",
+          "howTo": "Dans Polar, ouvrez Finance → Income et téléchargez l'export du mois en CSV. Les versements sur votre compte sont ignorés ; les remboursements et litiges réduisent le mois."
+        },
+        "fastspring": {
+          "treatment": "FastSpring vend à vos clients en son nom et vous verse votre part. Chaque mois devient un brouillon de recette envers FastSpring pour le montant net. Cette facture, c'est vous qui l'émettez.",
+          "howTo": "Dans FastSpring, ouvrez Reports → Line Item Detail, choisissez le mois et téléchargez-le en CSV. Les versements sont ignorés ; les retours et rétrofacturations réduisent le mois."
+        },
+        "googleplay": {
+          "treatment": "Google vend les applications et contenus aux acheteurs en son nom (Google Commerce Limited, Irlande) et vous verse votre part. Chaque mois devient un brouillon de recette envers Google pour les revenus nets. Cette facture, c'est vous qui l'émettez.",
+          "howTo": "Dans la Play Console, ouvrez Download reports → Financial, téléchargez le rapport mensuel Earnings, décompressez le ZIP et importez le CSV qu'il contient."
+        },
+        "appstore": {
+          "treatment": "Apple vend les applications aux acheteurs en son nom (Apple Distribution International, Irlande) et vous verse votre part. Chaque mois devient un brouillon de recette envers Apple pour le montant net. Cette facture, c'est vous qui l'émettez.",
+          "howTo": "Dans App Store Connect, ouvrez Payments and Financial Reports et téléchargez le rapport financier du mois et de la région. Importez le fichier .txt tel quel ; les lignes de totaux sont ignorées."
         }
       },
       "howToTitle": "Comment obtenir l'export",

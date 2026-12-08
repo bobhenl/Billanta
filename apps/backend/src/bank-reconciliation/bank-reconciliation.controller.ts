@@ -71,7 +71,7 @@ export class BankReconciliationController {
     },
   })
   @ApiOperation({
-    summary: "Import a bank statement (CSV, camt.053, GPC) and auto-match transactions against issued invoices",
+    summary: "Import a bank statement (CSV, camt.052/053/054, GPC, MT940, OFX) and auto-match transactions against issued invoices",
   })
   async importStatement(@Req() req: TenantScopedRequest, @UploadedFile() file?: UploadedCsvFile, @Body("keywords") keywords?: unknown) {
     if (!file) {

@@ -1041,16 +1041,16 @@
       "noFileSelected": "Nenhum ficheiro selecionado",
       "submit": "Carregar e conciliar",
       "importing": "A carregar e a conciliar…",
-      "formatHint": "Um extrato do seu homebanking em camt.053 (XML), GPC/ABO ou CSV.",
+      "formatHint": "Um extrato do seu homebanking em camt.053 (XML), GPC/ABO, MT940, OFX ou CSV.",
       "success": "Importada(s) {total} transação(ões), {matched} conciliada(s) automaticamente.",
-      "invalidFile": "Escolha um extrato em formato .xml (camt.053), .gpc, .abo ou .csv.",
+      "invalidFile": "Escolha um extrato em formato .xml (camt.053), .gpc, .abo, .sta (MT940), .ofx ou .csv.",
       "parseError": "Não foi possível processar o ficheiro: {message}",
       "formatHelpLabel": "Que ficheiro carregar?",
-      "formatHelp": "Um extrato camt.053 (XML) ou GPC/ABO (.gpc) funciona melhor; a maioria dos bancos checos e eslovacos disponibiliza-o em extratos ou exportação de movimentos no homebanking. CSV também funciona: reconhecemos as exportações habituais (Fio, ČSOB, KB, Raiffeisen, Tatra banka e outros), separadas por ponto e vírgula ou vírgula, datas como 31.12.2026 ou 2026-12-31 e valores com vírgula decimal. Os pagamentos que já estão na Billanta (de outro extrato ou da API da Fio) são reconhecidos e não são adicionados duas vezes.",
+      "formatHelp": "Um extrato camt.053 (XML) ou GPC/ABO (.gpc) funciona melhor; a maioria dos bancos checos e eslovacos disponibiliza-o em extratos ou exportação de movimentos no homebanking. CSV também funciona: reconhecemos as exportações habituais (Fio, ČSOB, KB, Raiffeisen, Tatra banka e outros), separadas por ponto e vírgula ou vírgula, datas como 31.12.2026 ou 2026-12-31 e valores com vírgula decimal. Os pagamentos que já estão na Billanta (de outro extrato ou da API da Fio) são reconhecidos e não são adicionados duas vezes. De bancos estrangeiros lemos MT940 (.sta), OFX e a exportação CSV de N26, bunq, ING, Deutsche Bank, Sparkasse, Commerzbank, George, mBank, Monzo, Starling, Chase, Bank of America.",
       "sample": "Descarregar um CSV de exemplo",
       "successWithDuplicates": "Importada(s) {total} transação(ões), {matched} conciliada(s) automaticamente. {duplicates, plural, one {# pagamento já estava} other {# pagamentos já estavam}} na Billanta e foram ignorados.",
       "errors": {
-        "bank_statement_unknown_format": "Não conhecemos este formato. Carregue o extrato em camt.053 (XML), GPC/ABO ou CSV.",
+        "bank_statement_unknown_format": "Não conhecemos este formato. Carregue o extrato em camt.053 (XML), GPC/ABO, MT940, OFX ou CSV.",
         "bank_statement_invalid": "O extrato está danificado ou incompleto.",
         "bank_statement_nothing_matches_filter": "Nenhum movimento do extrato contém as palavras indicadas."
       },
@@ -4010,7 +4010,7 @@
     },
     "payoutImports": {
       "title": "Pagamentos de plataformas",
-      "description": "Uma exportação do Tebex, BuiltByBit, voxel.shop, Herohero, Forendors, Paddle ou Gumroad torna-se rascunhos mensais de receitas e despesas.",
+      "description": "Uma exportação do Tebex, BuiltByBit, voxel.shop, Herohero, Forendors, Paddle, Gumroad, Polar, FastSpring, Google Play ou App Store torna-se rascunhos mensais de receitas e despesas.",
       "readOnly": "Pode ver a página, mas para importar precisa de permissão para criar faturas e despesas.",
       "platformLabel": "Plataforma",
       "models": {
@@ -4046,6 +4046,22 @@
         "gumroad": {
           "treatment": "Desde 2025 o Gumroad vende aos seus compradores em nome próprio e paga-lhe a sua parte. Cada mês torna-se um rascunho de receita para a Gumroad, Inc. pelo valor líquido em USD. Esta fatura é emitida por si.",
           "howTo": "No Gumroad, abra Payouts e descarregue o CSV de cada pagamento. Os pagamentos por PayPal e a taxa de pagamento são ignorados."
+        },
+        "polar": {
+          "treatment": "O Polar vende aos seus clientes em nome próprio e paga-lhe a sua parte. Cada mês torna-se um rascunho de receita para o Polar pelo valor líquido. O Polar emite a fatura por si (uma reverse invoice para cada pagamento), por isso só regista o número.",
+          "howTo": "No Polar, abra Finance → Income e descarregue a exportação do mês em CSV. Os pagamentos para a sua conta são ignorados; reembolsos e disputas reduzem o mês."
+        },
+        "fastspring": {
+          "treatment": "A FastSpring vende aos seus clientes em nome próprio e paga-lhe a sua parte. Cada mês torna-se um rascunho de receita para a FastSpring pelo valor líquido. Esta fatura é emitida por si.",
+          "howTo": "Na FastSpring, abra Reports → Line Item Detail, escolha o mês e descarregue-o em CSV. Os pagamentos são ignorados; devoluções e chargebacks reduzem o mês."
+        },
+        "googleplay": {
+          "treatment": "A Google vende apps e conteúdos aos compradores em nome próprio (Google Commerce Limited, Irlanda) e paga-lhe a sua parte. Cada mês torna-se um rascunho de receita para a Google pelos ganhos líquidos. Esta fatura é emitida por si.",
+          "howTo": "Na Play Console, abra Download reports → Financial, descarregue o relatório mensal Earnings, descompacte o ZIP e carregue o CSV que está dentro."
+        },
+        "appstore": {
+          "treatment": "A Apple vende apps aos compradores em nome próprio (Apple Distribution International, Irlanda) e paga-lhe a sua parte. Cada mês torna-se um rascunho de receita para a Apple pelo valor líquido. Esta fatura é emitida por si.",
+          "howTo": "No App Store Connect, abra Payments and Financial Reports e descarregue o relatório financeiro do mês e da região. Carregue o ficheiro .txt tal como está; as linhas de totais são ignoradas."
         }
       },
       "howToTitle": "Como obter a exportação",

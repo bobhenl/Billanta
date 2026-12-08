@@ -1041,16 +1041,16 @@
       "noFileSelected": "No file selected",
       "submit": "Upload and match",
       "importing": "Uploading and matching…",
-      "formatHint": "A statement from your online banking as camt.053 (XML), GPC/ABO or CSV.",
+      "formatHint": "A statement from your online banking as camt.053 (XML), GPC/ABO, MT940, OFX or CSV.",
       "success": "Imported {total} transaction(s), {matched} matched automatically.",
-      "invalidFile": "Please choose a statement in .xml (camt.053), .gpc, .abo or .csv format.",
+      "invalidFile": "Please choose a statement in .xml (camt.053), .gpc, .abo, .sta (MT940), .ofx or .csv format.",
       "parseError": "Couldn't process the file: {message}",
       "formatHelpLabel": "Which file to upload?",
-      "formatHelp": "camt.053 (XML) or GPC/ABO works best; you will find it under statements in online banking. CSV exports from the usual banks work too. Payments already in Billanta are not added twice.",
+      "formatHelp": "camt.053 (XML) or GPC/ABO works best; you will find it under statements in online banking. CSV exports from the usual banks work too. Payments already in Billanta are not added twice. From foreign banks we read MT940 (.sta), OFX and the CSV export of N26, bunq, ING, Deutsche Bank, Sparkasse, Commerzbank, George, mBank, Monzo, Starling, Chase, Bank of America.",
       "sample": "Download a sample CSV",
       "successWithDuplicates": "Imported {total} transaction(s), {matched} matched automatically. {duplicates, plural, one {# payment was} other {# payments were}} already in Billanta and skipped.",
       "errors": {
-        "bank_statement_unknown_format": "We don't know this format. Upload the statement as camt.053 (XML), GPC/ABO or CSV.",
+        "bank_statement_unknown_format": "We don't know this format. Upload the statement as camt.053 (XML), GPC/ABO, MT940, OFX or CSV.",
         "bank_statement_invalid": "The statement is damaged or incomplete.",
         "bank_statement_nothing_matches_filter": "No movement in the statement contains the words you entered."
       },
@@ -4010,7 +4010,7 @@
     },
     "payoutImports": {
       "title": "Platform payouts",
-      "description": "Turn a Tebex, BuiltByBit, voxel.shop, Herohero, Forendors, Paddle or Gumroad export into monthly income and expense drafts.",
+      "description": "Turn a Tebex, BuiltByBit, voxel.shop, Herohero, Forendors, Paddle, Gumroad, Polar, FastSpring, Google Play or App Store export into monthly income and expense drafts.",
       "readOnly": "You can look around, but importing needs permission to create invoices and expenses.",
       "platformLabel": "Platform",
       "models": {
@@ -4046,6 +4046,22 @@
         "gumroad": {
           "treatment": "Since 2025 Gumroad sells to your buyers in its own name and pays you your share. Each month becomes one income draft to Gumroad, Inc. for the net amount in USD. You issue this invoice yourself.",
           "howTo": "On Gumroad, open Payouts and download the CSV of each payout. PayPal payouts and the payout fee are skipped."
+        },
+        "polar": {
+          "treatment": "Polar sells to your customers in its own name and pays you your share. Each month becomes one income draft to Polar for the net amount. Polar issues that invoice for you (a reverse invoice for each payout), so you record its number instead of issuing your own.",
+          "howTo": "In Polar, open Finance → Income and download the export for the month as CSV. Payouts to your account are skipped; refunds and disputes lower the month."
+        },
+        "fastspring": {
+          "treatment": "FastSpring sells to your customers in its own name and pays you your share. Each month becomes one income draft to FastSpring for the net amount. You issue this invoice yourself.",
+          "howTo": "In FastSpring, open Reports → Line Item Detail, pick the month and download it as CSV. Payouts are skipped; returns and chargebacks lower the month."
+        },
+        "googleplay": {
+          "treatment": "Google sells apps and content to buyers in its own name (Google Commerce Limited, Ireland) and pays you your share. Each month becomes one income draft to Google for the net earnings. You issue this invoice yourself.",
+          "howTo": "In Play Console, open Download reports → Financial, download the monthly Earnings report, unzip it and upload the CSV inside."
+        },
+        "appstore": {
+          "treatment": "Apple sells apps to buyers in its own name (Apple Distribution International, Ireland) and pays you your share. Each month becomes one income draft to Apple for the net amount. You issue this invoice yourself.",
+          "howTo": "In App Store Connect, open Payments and Financial Reports and download the financial report for the month and region. Upload the .txt file as it is; total rows are skipped."
         }
       },
       "howToTitle": "How to get the export",

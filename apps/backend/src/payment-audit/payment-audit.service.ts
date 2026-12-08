@@ -25,7 +25,7 @@ type Connection = Pick<typeof schema.bankConnections.$inferSelect, "id" | "provi
 const dayOf = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const num = (v: unknown): number | null => (v == null || v === "" ? null : Number(v));
 
-const UPLOAD_SOURCES = new Set(["csv", "camt053", "gpc", "mt940"]);
+const UPLOAD_SOURCES = new Set(["csv", "camt053", "gpc", "mt940", "ofx"]);
 // Wise, Revolut and Stripe CSV exports are uploads too; their rows say where they came from in external_id.
 const FINTECH_PREFIXES = new Set(["wise", "revolut", "stripe", "paypal"]);
 const PROVIDER_OF: Record<string, Connection["provider"]> = { paypal: "paypal", stripe: "stripe", fio: "fio", psd2: "enable_banking" };

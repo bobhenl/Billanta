@@ -1,5 +1,6 @@
 import { BadRequestException } from "@nestjs/common";
 import { CURRENCY_PATTERN, normalizeHeader, nullIfEmpty, parseAmount, parseDate } from "./csv-values";
+import { detectBankLayout } from "./bank-csv-layouts";
 import { detectFintechFormat, type FintechFormat } from "./fintech-csv";
 
 /**
@@ -11,8 +12,10 @@ import { detectFintechFormat, type FintechFormat } from "./fintech-csv";
  * column names (Fio, ČSOB, KB, Raiffeisen, Tatra banka…), with `;` or tab
  * delimiters, DD.MM.YYYY dates, decimal commas and a few preamble lines
  * before the header. The CSV exports of Wise, Revolut and Stripe have their
- * own rules (`fintech-csv.ts`). Anything else needs a small conversion to
- * the plain format.
+ * own rules (`fintech-csv.ts`), and so do the foreign bank exports whose
+ * sign or date format the generic reader cannot guess (`bank-csv-layouts.ts`:
+ * N26, bunq, ING, Deutsche Bank, Sparkasse, mBank, Monzo, Chase…). Anything
+ * else needs a small conversion to the plain format.
  */
 export interface ParsedBankTransactionRow {
   transactionDate: Date;
@@ -54,9 +57,35 @@ const COLUMN_ALIASES = {
     "datum pohybu",
     "booking date",
     "transaction date",
+    // German, Polish, Spanish, Italian, French and Hungarian bank exports (day-first dates).
+    "buchungstag",
+    "buchungsdatum",
+    "data operacji",
+    "data ksiegowania",
+    "fecha",
+    "fecha operacion",
+    "data operazione",
+    "data contabile",
+    "date operation",
+    "konyvelesi datum",
   ],
-  amount: ["amount", "objem", "castka", "suma", "zauctovana castka", "castka v mene uctu", "objem transakcie"],
-  currency: ["currency", "mena"],
+  amount: [
+    "amount",
+    "objem",
+    "castka",
+    "suma",
+    "zauctovana castka",
+    "castka v mene uctu",
+    "objem transakcie",
+    "betrag",
+    "kwota",
+    "importe",
+    "importo",
+    "montant",
+    "osszeg",
+  ],
+  // Not "valuta": in German exports it is the value date, in Italian and Hungarian ones the currency.
+  currency: ["currency", "mena", "wahrung", "waehrung", "waluta", "divisa", "moneda", "devise", "penznem"],
   variableSymbol: ["variable_symbol", "vs", "variabilni symbol", "variabilny symbol", "variable symbol"],
   constantSymbol: ["constant_symbol", "ks", "konstantni symbol", "konstantny symbol", "constant symbol"],
   specificSymbol: ["specific_symbol", "ss", "specificky symbol", "specific symbol"],
@@ -79,9 +108,27 @@ const COLUMN_ALIASES = {
     "meno protistrany",
     "protistrana",
     "counterparty name",
+    "empfanger",
+    "auftraggeber/empfanger",
+    "kontrahent",
+    "beneficiario",
+    "beneficiaire",
   ],
   bankCode: ["kod banky", "kod banky protiuctu", "bank code"],
-  message: ["message", "zprava pro prijemce", "sprava pre prijemcu", "zprava", "sprava", "poznamka", "popis transakcie"],
+  message: [
+    "message",
+    "zprava pro prijemce",
+    "sprava pre prijemcu",
+    "zprava",
+    "sprava",
+    "poznamka",
+    "popis transakcie",
+    "verwendungszweck",
+    "concepto",
+    "causale",
+    "libelle",
+    "kozlemeny",
+  ],
 } as const;
 
 type Column = keyof typeof COLUMN_ALIASES;
@@ -91,8 +138,9 @@ type Column = keyof typeof COLUMN_ALIASES;
 const REQUIRED_COLUMNS: Column[] = ["date", "amount", "currency"];
 
 /** How many leading lines may be skipped looking for the header. Bank
- * exports (Fio especially) start with a few lines of account details. */
-const MAX_PREAMBLE_LINES = 30;
+ * exports (Fio especially) start with a few lines of account details;
+ * mBank's summary block runs to some 40 lines. */
+const MAX_PREAMBLE_LINES = 60;
 
 /** Matches `invoices.variableSymbol`'s `varchar(10)` column — validated here
  * so a too-long value fails with a clear CSV-row error instead of a raw
@@ -100,10 +148,13 @@ const MAX_PREAMBLE_LINES = 30;
 const MAX_VARIABLE_SYMBOL_LENGTH = 10;
 
 /**
- * Decodes an uploaded file: UTF-8 when it is valid UTF-8, otherwise
+ * Decodes an uploaded file: UTF-16 when it starts with a UTF-16 byte order
+ * mark (Erste George exports), UTF-8 when it is valid UTF-8, otherwise
  * Windows-1250, which older Czech and Slovak banking software still uses.
  */
 export function decodeBankStatement(buffer: Buffer): string {
+  if (buffer[0] === 0xff && buffer[1] === 0xfe) return new TextDecoder("utf-16le").decode(buffer);
+  if (buffer[0] === 0xfe && buffer[1] === 0xff) return new TextDecoder("utf-16be").decode(buffer);
   try {
     return new TextDecoder("utf-8", { fatal: true }).decode(buffer);
   } catch {
@@ -136,7 +187,7 @@ export function parseBankStatementCsv(content: string): ParsedCsvRow[] {
     const d = detectDelimiter(lines[i]);
     const headerCells = splitCsvLine(lines[i], d);
     const headers = headerCells.map(normalizeHeader);
-    const fintech = detectFintechFormat(headers);
+    const fintech = detectFintechFormat(headers) ?? detectBankLayout(headers);
     if (fintech) return parseFintechRows(fintech, headers, lines, i, d);
     const candidate = mapColumns(headerCells);
     if (candidate.date !== undefined && candidate.amount !== undefined) {
@@ -254,7 +305,7 @@ function finish(rows: ParsedCsvRow[], errors: string[], skipped = 0): ParsedCsvR
   return rows;
 }
 
-/** Rows of a Wise / Revolut / Stripe export, read by the provider's own rules. */
+/** Rows of a Wise / Revolut / Stripe or foreign bank export, read by its own rules. */
 function parseFintechRows(
   format: FintechFormat,
   headers: string[],

@@ -47,6 +47,8 @@ export * from './rpo-batch.js';
 export * from './payment-qr-scheme.js';
 export * from './bank-sync-countries.js';
 export * from './bank-statements.js';
+export * from './mt940.js';
+export * from './ofx.js';
 export * from './ics.js';
 
 export * from './tax-ids.js';

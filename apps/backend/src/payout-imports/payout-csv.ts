@@ -1,12 +1,19 @@
 import { CURRENCY_PATTERN, normalizeHeader, parseAmount, parseDate } from "../bank-reconciliation/csv-values";
-import { parseGumroadPayout, parsePaddleReport } from "./payout-layouts";
+import {
+  parseAppStoreFinancial,
+  parseFastSpringLineItems,
+  parseGooglePlayEarnings,
+  parseGumroadPayout,
+  parsePaddleReport,
+  parsePolarIncome,
+} from "./payout-layouts";
 import { PLATFORMS, type PayoutPlatform } from "./platforms";
 
 /**
  * Reads a platform's payment export (CSV or .xlsx, already split into
  * cells by `readTableFile`) into one row per payment.
  *
- * Paddle and Gumroad document their columns and are read by exact name
+ * Paddle, Gumroad, Polar, FastSpring, Google Play and the App Store document their columns and are read by exact name
  * (payout-layouts.ts). The others don't, so every field is looked up by
  * several header names, in English and Czech. A file without the needed
  * columns is refused with the list of what is missing rather than guessed.
@@ -74,6 +81,10 @@ const money = (c: number) => (c / 100).toFixed(2);
 export function parsePayoutTable(platform: PayoutPlatform, table: string[][]): PayoutParseResult {
   if (platform === "paddle") return parsePaddleReport(table);
   if (platform === "gumroad") return parseGumroadPayout(table);
+  if (platform === "polar") return parsePolarIncome(table);
+  if (platform === "fastspring") return parseFastSpringLineItems(table);
+  if (platform === "googleplay") return parseGooglePlayEarnings(table);
+  if (platform === "appstore") return parseAppStoreFinancial(table);
   const nonEmpty = table.filter((r) => r.some((c) => c.trim() !== ""));
   if (nonEmpty.length < 2) return { ok: false, error: "payout_import_empty" };
   const headerIndex = table.indexOf(nonEmpty[0]!);
