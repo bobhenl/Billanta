@@ -4010,6 +4010,28 @@
     "saveForm": "Spara formuläret (utgift, kund, inställningar…)",
     "filters": "Öppna / stäng filter"
   },
+  "notifications": {
+    "bell": "Aviseringar",
+    "bellUnread": "Aviseringar – {count} olästa",
+    "title": "Aviseringar",
+    "readAll": "Markera alla som lästa",
+    "settings": "Inställningar för aviseringar",
+    "empty": "Inget nytt än. Vi hör av oss när något händer."
+  },
+  "qrScan": {
+    "title": "Skanna fakturans QR-kod",
+    "hint": "Rikta kameran mot QR-betalningen eller QR-fakturan på dokumentet. Bilden behandlas bara på din enhet.",
+    "denied": "Ingen åtkomst till kameran. Tillåt den i webbläsaren eller ladda upp ett foto av dokumentet.",
+    "unsupported": "Den här webbläsaren stöder inte kameran. Ladda upp ett foto eller en PDF i stället.",
+    "close": "Stäng"
+  },
+  "dictation": {
+    "start": "Diktera",
+    "stop": "Sluta diktera",
+    "listening": "Lyssnar… (tryck för att stoppa)",
+    "denied": "Mikrofonen är inte tillåten. Tillåt den i webbläsaren eller skriv texten.",
+    "failed": "Det gick inte att starta dikteringen."
+  },
   "netEstimate": {
     "label": "Du behåller",
     "flatRate": "Schablonavdrag",
@@ -5785,6 +5807,44 @@
       "running": "Pågår",
       "open": "Öppna"
     }
+  },
+  "clientPortal": {
+    "title": "Dokument för {name}",
+    "lead": "Tryck på ett dokument för att se betalningsuppgifterna.",
+    "outstanding": "Kvar att betala",
+    "overdueOf": "varav {amount} förfallet",
+    "allPaid": "Allt är betalt, tack.",
+    "filterLabel": "Filtrera dokument",
+    "filters": {
+      "all": "Alla",
+      "unpaid": "Att betala",
+      "paid": "Betalda",
+      "quotes": "Offerter"
+    },
+    "empty": "Inga dokument.",
+    "unnumbered": "Utan nummer",
+    "due": "förfaller {date}",
+    "validUntil": "giltig till {date}",
+    "types": {
+      "invoice": "Faktura",
+      "proforma": "Proformafaktura",
+      "credit_note": "Kreditfaktura",
+      "quote": "Offert"
+    },
+    "state": {
+      "overdue": "Förfallen",
+      "unpaid": "Att betala",
+      "paid": "Betald",
+      "accepted": "Accepterad",
+      "rejected": "Avböjd",
+      "quote": "Offert",
+      "issued": "Utfärdad",
+      "cancelled": "Makulerad"
+    },
+    "footer": "{company} skickade dig den här länken – dela den inte vidare",
+    "notFoundTitle": "Portalen hittades inte",
+    "notFoundBody": "Länken är ogiltig eller har återkallats. Be leverantören om en ny.",
+    "titleNoName": "Dina dokument"
   },
   "reports": {
     "pageTitle": "Rapporter",
@@ -8937,6 +8997,27 @@
       }
     }
   },
+  "holidays": {
+    "newYear": "Nyårsdagen",
+    "slovakRepublic": "Dagen för Slovakiska republikens grundande",
+    "epiphany": "Trettondedag jul",
+    "goodFriday": "Långfredagen",
+    "easterMonday": "Annandag påsk",
+    "labourDay": "Första maj",
+    "victoryDay": "Segerdagen i Europa",
+    "cyrilMethodius": "De heliga Kyrillos och Methodios dag",
+    "janHus": "Jan Hus dag",
+    "snp": "Årsdagen av Slovakiska nationalupproret",
+    "constitution": "Författningsdagen",
+    "ourLadyOfSorrows": "Jungfru Maria de sju smärtornas dag",
+    "statehood": "Den tjeckiska statens dag",
+    "independence": "Självständighetsdagen",
+    "allSaints": "Alla helgons dag",
+    "freedomDemocracy": "Dagen för kampen för frihet och demokrati",
+    "christmasEve": "Julafton",
+    "christmasDay": "Juldagen",
+    "stStephen": "Annandag jul"
+  },
   "buyerDetails": {
     "title": "Fyll i dina faktureringsuppgifter",
     "intro": "{supplier} förbereder {document} åt dig. Berätta vem den ska ställas ut till.",
@@ -9237,6 +9318,13 @@
       }
     ]
   },
+  "twoFactor": {
+    "notice": {
+      "title": "Tvåfaktorsautentisering krävs",
+      "body": "Eftersom detta ger åtkomst till pengar och data kan nya anslutningar bara läggas till med tvåfaktorsautentisering. Befintliga anslutningar fortsätter att fungera.",
+      "cta": "Slå på 2FA"
+    }
+  },
   "blog": {
     "title": "Blogg",
     "seoTitle": "Blogg om fakturering, skatter och e-fakturering",
@@ -9424,6 +9512,28 @@
       }
     }
   },
+  "companyLookup": {
+    "group": "Från registret",
+    "placeholder": "Företagsnamn, enskild firma eller organisationsnummer",
+    "empty": "Inget hittades. Prova organisationsnumret eller en annan stavning.",
+    "ico": "Org.nr",
+    "searchingSlovak": "Söker även i det slovakiska registret…"
+  },
+  "vatCheck": {
+    "checking": "Kontrollerar momsnumret…",
+    "state": {
+      "payer": "Momsregistrering verifierad",
+      "unreliable": "Opålitlig momsbetalare",
+      "not_registered": "Inte momsregistrerad",
+      "valid": "Giltigt i VIES",
+      "invalid": "Inte giltigt i VIES"
+    },
+    "source": {
+      "ADIS": "Från det tjeckiska registret över momsbetalare",
+      "VIES": "Från EU:s VIES-system",
+      "none": "Okänd källa"
+    }
+  },
   "annualEstimate": {
     "year": "År",
     "incomeCzk": "Inkomst för året (CZK)",
@@ -9495,6 +9605,20 @@
     },
     "csvNote": "Anmärkning",
     "csvDisclaimer": "Grov uppskattning utan garanti. Den ersätter inte en skattedeklaration eller en skatterådgivare. Kontrollera siffrorna innan du använder dem."
+  },
+  "linkName": {
+    "title": "Kundlänk",
+    "label": "Eget namn på länken",
+    "placeholder": "t.ex. webb-redesign",
+    "hint": "Bara för läsbarhetens skull. Det är nyckeln i slutet som öppnar länken, så länkar du redan skickat fortsätter att fungera. Lämna tomt för standardformen.",
+    "save": "Spara",
+    "saved": "Länknamnet sparat",
+    "cleared": "Länken har standardformen igen",
+    "invalid": "Använd bokstäver, siffror eller bindestreck.",
+    "failed": "Det gick inte att spara",
+    "copy": "Kopiera",
+    "copied": "Länken kopierad",
+    "rename": "Byt namn på länken"
   },
   "demo": {
     "cta": "Prova demon",
@@ -10060,6 +10184,19 @@
       "ai_disabled": "AI är avslaget för det här företaget. Slå på det under Inställningar → AI eller kasta anteckningen.",
       "ai_key_missing": "Din egen AI-nyckel saknas. Lägg till den under Inställningar → AI."
     }
+  },
+  "shareQr": {
+    "button": "Dela / QR-kod",
+    "title": "Dela den här sidan",
+    "lead": "Skanna QR-koden med en mobil eller ladda ner den till en affisch eller en bild i en presentation.",
+    "alt": "QR-kod som leder till {url}",
+    "promoLabel": "Kampanjkod (valfritt)",
+    "promoPlaceholder": "t.ex. MEETUP26",
+    "promoHint": "Med en kod leder QR-koden till sidan för att gå med i en grupp, till exempel ett evenemang eller ett coworking. Koderna delas ut av oss, så en påhittad kod fungerar inte.",
+    "copy": "Kopiera länk",
+    "copied": "Länken kopierad.",
+    "failed": "Det fungerade inte, försök igen.",
+    "share": "Dela från mobilen"
   },
   "schools": {
     "seoTitle": "Billanta för skolor – gratis fakturering i undervisningen",
@@ -13532,6 +13669,31 @@
       "summary": "{account}: bara transaktioner som innehåller {words}"
     }
   },
+  "amounts": {
+    "hide": "Dölj belopp",
+    "show": "Visa belopp"
+  },
+  "updateNotice": {
+    "text": "Det finns en ny version av Billanta. Ladda om sidan så att allt fungerar.",
+    "reload": "Ladda om"
+  },
+  "planLimits": {
+    "from": "Från planen {plan}",
+    "plans": {
+      "start": "Start",
+      "plus": "Plus",
+      "business": "Business"
+    },
+    "documents": "{used} av {limit} dokument den här månaden",
+    "aiCredits": "{remaining} av {limit} AI-krediter kvar den här månaden",
+    "apiRequests": "{used} av {limit} API-anrop den här månaden",
+    "tasteLeft": "Gratis att prova: {left}×",
+    "planRequired": "Det här ingår i planen {plan}.",
+    "documentsOut": "Du har utfärdat alla {limit} dokument som ingår i din plan den här månaden. Utfärda fler från planen {plan} eller från den 1:a nästa månad.",
+    "buyPack": "Köp ett paket",
+    "packLeft": "{left} kvar i paket",
+    "documentsOutPack": "Eller köp ett paket med 10 dokument, som gäller tills du har använt upp det."
+  },
   "vault": {
     "settingsLink": "Inställningar för Konfidentiellt läge",
     "unlock": {
@@ -14186,6 +14348,31 @@
       "Vi kommer även att publicera en kopia av krypteringskoden i ett eget GitHub-repo, så att dess historik är publik även utanför vår server."
     ]
   },
+  "stepUp": {
+    "title": "Bekräfta att det är du",
+    "loading": "Läser in…",
+    "intro": {
+      "totp": "Vi frågar igen före säkerhetsändringar. Ange koden från din autentiseringsapp eller en återställningskod.",
+      "password": "Vi frågar igen före säkerhetsändringar. Ange lösenordet till ditt konto.",
+      "sign_in": "Vi frågar igen före säkerhetsändringar. Ditt konto har inget lösenord, så en nyligen gjord inloggning räcker. Om din är äldre, logga in igen."
+    },
+    "code": "Kod från appen eller återställningskod",
+    "password": "Lösenord",
+    "twoFactorHint": "Med tvåfaktorsautentisering skulle detta kräva en kod från din mobil, och lösenordet ensamt skulle inte räcka.",
+    "twoFactorLink": "Slå på tvåfaktorsautentisering",
+    "note": "Bekräftelsen gäller i 5 minuter i den här webbläsaren.",
+    "cancel": "Avbryt",
+    "confirm": "Bekräfta",
+    "errors": {
+      "invalid_code": "Koden stämmer inte. Försök igen.",
+      "wrong_current": "Lösenordet stämmer inte.",
+      "reauth_required": "Logga in igen och upprepa ändringen.",
+      "too_many_attempts": "För många försök. Försök igen om några minuter.",
+      "generic": "Bekräftelsen misslyckades.",
+      "passkey_failed": "Passkey kunde inte verifieras. Försök igen eller ange din kod eller ditt lösenord."
+    },
+    "usePasskey": "Bekräfta med passkey"
+  },
   "paymentAudit": {
     "title": "Årlig betalningsrevision",
     "intro": "Varje faktura för året mot de pengar som faktiskt kom in via bank, PayPal, Stripe eller kort, och de betalningar som ingen faktura förklarar. Värt en titt före skattedeklarationen.",
@@ -14287,6 +14474,127 @@
       "failed": "De krypterade fakturorna ({count}) kunde inte läsas in. Försök ladda om sidan."
     }
   },
+  "recordLock": {
+    "label": "Lås åtkomst",
+    "hint": "Andra hittar inte en låst post i listor, sökning, aviseringar eller ändringshistoriken. Bara den som låste den, eller företagets ägare, kan ändra den efteråt. Den räknas fortfarande med i momsdeklarationer och skattesiffror.",
+    "holderOnly": "Bara den som låste den, eller företagets ägare, kan ändra detta.",
+    "levels": {
+      "none": {
+        "invoice": "Inte låst – alla som ser fakturor",
+        "expense": "Inte låst – alla som ser utgifter",
+        "contact": "Inte låst – alla som ser kontakter"
+      },
+      "private": "Bara jag och företagets ägare",
+      "admin": "Jag, företagets ägare och administratörer",
+      "accountant": "Alla utom medlemmar med läsbehörighet"
+    },
+    "badge": {
+      "private": "Låst – privat",
+      "admin": "Låst – bara administratörer",
+      "accountant": "Låst – dold för medlemmar med läsbehörighet"
+    },
+    "locked": "Åtkomsten låst",
+    "opened": "Låset borttaget",
+    "failed": "Det gick inte att spara",
+    "errors": {
+      "visibility_owner_only": "Bara den som låste den, eller företagets ägare, kan ändra den.",
+      "visibility_would_hide": "Du skulle själv sluta se den här posten.",
+      "record_read_only": "Du kan bara visa den här posten: du får bara redigera dina egna."
+    },
+    "filingNeedsFullView": "En deklaration räknas fram från hela företagets dokument, och några av dem är dolda för dig (du ser bara dina egna, eller så är de låsta). Företagets ägare eller en medlem med full åtkomst kan förbereda den."
+  },
+  "oauthConsent": {
+    "title": "Anslut en app",
+    "heading": "Anslut {app} till Billanta",
+    "company": "Företag",
+    "forCompany": "För företaget {company}",
+    "willBeAble": "{app} kommer att kunna:",
+    "scopes": {
+      "read": "Se dina fakturor, kontakter och företagsinställningar",
+      "write": "Skapa och redigera fakturautkast och kontakter",
+      "issueOrders": "Utfärda fakturor för sina beställningar, men bara när du slår på det i Inställningar och inom dina gränser"
+    },
+    "never": "Den kan aldrig skicka, makulera eller radera fakturor eller ändra dina bankuppgifter.",
+    "revokeHint": "Du kan koppla från appen när som helst i Inställningar → Anslutna appar.",
+    "allow": "Tillåt",
+    "deny": "Neka",
+    "notManager": "Bara ett företags ägare eller administratör kan ansluta en app. Be någon av dem göra det.",
+    "errors": {
+      "oauth_client_not_found": "Den här appen är inte registrerad hos Billanta, eller så har den stängts av.",
+      "invalid_redirect_uri": "Appen skickade en returadress som den inte har registrerat. Inget delades.",
+      "invalid_scope": "Appen bad om behörigheter som den inte får begära.",
+      "unsupported_response_type": "Appen skickade en ofullständig begäran. Meddela utvecklaren.",
+      "invalid_request": "Appen skickade en ofullständig begäran. Meddela utvecklaren.",
+      "no_company": "Du har inget företag i Billanta än. Skapa ett först och anslut sedan appen igen.",
+      "unknown": "Något gick fel. Försök igen om en stund."
+    }
+  },
+  "developers": {
+    "seoTitle": "Billanta för plattformar: anslut företag och fakturera beställningar",
+    "title": "Billanta för plattformar",
+    "lead": "Låt företagen på din plattform ansluta sitt Billanta-konto med några klick, skicka sedan varje betald beställning och få fakturan tillbaka. OAuth 2.0 med PKCE, en endpoint för beställningar, säkert att försöka igen.",
+    "cta": "Ansök om en app",
+    "apiReference": "Fullständig API-referens",
+    "register": {
+      "title": "1. Registrera din app",
+      "body": "Skriv till oss med appens namn, webbplats och de exakta redirect-URI:erna (https, eller http på localhost för utveckling). Vi registrerar appen och skickar dig ett client_id och, för serverappar, en client_secret. Hemligheten visas en gång; vi sparar bara dess hash.",
+      "keys": "Bygger du för ett enda företag? En API-nyckel från Inställningar → API-nycklar fungerar med samma endpoints och kräver ingen OAuth."
+    },
+    "oauth": {
+      "title": "2. Anslut ett företag (OAuth 2.0 + PKCE)",
+      "intro": "Flödet är det vanliga authorization code-flödet. PKCE med S256 krävs för alla appar.",
+      "step1": "Skicka användaren till authorize-URL:en nedan med ditt client_id, redirect_uri, scope, state och code_challenge.",
+      "step2": "Användaren loggar in, väljer företaget och ser vad din app kommer att kunna göra. Bara en ägare eller administratör kan tillåta det.",
+      "step3": "Vi skickar tillbaka till din redirect_uri med code och state (eller error=access_denied). Koden gäller i 5 minuter och fungerar en gång.",
+      "step4": "Din server byter koden mot tokens på token-endpointen.",
+      "token": "Byt koden (klientautentisering via HTTP Basic eller client_id och client_secret i body; publika appar skickar bara client_id):",
+      "refresh": "Access tokens gäller en timme. Refresh tokens gäller 90 dagar och roteras: varje förnyelse ger en ny, och den gamla slutar fungera. Om en gammal refresh token används igen kopplas appen från, eftersom det betyder att token har läckt.",
+      "revoke": "För att koppla från på din sida, POST:a token till /api/v1/oauth/revoke. Företaget kan också koppla från din app när som helst i Inställningar → Anslutna appar."
+    },
+    "scopes": {
+      "title": "Scopes",
+      "read": "läsa fakturor, kontakter och företagsinställningar.",
+      "write": "skapa och redigera utkast och kontakter. Inkluderar read.",
+      "issueOrders": "utfärda fakturor för beställningar via from-order. Inkluderar write. Fungerar bara efter att företaget slagit på utfärdande av beställningar i sina inställningar."
+    },
+    "fromOrder": {
+      "title": "3. Skicka en beställning: POST /api/v1/invoices/from-order",
+      "body": "Ett anrop per beställning, med access token som Bearer-token. Billanta hittar eller skapar kunden och skapar fakturan.",
+      "fieldOrder": "order.id är ditt eget beställnings-id (upp till 100 tecken). order.paid (standard true) markerar fakturan som betald och förfallen samma dag.",
+      "fieldCustomer": "customer är köparen så som du känner den. Vi matchar en befintlig kontakt via organisationsnummer, sedan momsnummer, sedan e-post. Du kan skicka contact_id i stället.",
+      "fieldIssue": "issue: true begär en utfärdad faktura. Utan det, eller när något inte tillåter det, får du ett utkast som företaget granskar.",
+      "fieldRest": "Resten är den vanliga fakturakroppen: valuta, line_items, datum, variabelsymbol, anteckningar och så vidare. Se API-referensen.",
+      "response": "Svaret anger om fakturan utfärdades, och om inte, varför:"
+    },
+    "idempotency": {
+      "title": "Nya försök är säkra",
+      "body": "Varje app (eller API-nyckel) och beställnings-id ger exakt en faktura. Skickar du samma beställning igen returneras den första fakturan med replayed: true, även om det första anropet fortfarande körs. Om företaget sedan dess raderat fakturan får du 409 order_invoice_deleted och ingen ny faktura skapas."
+    },
+    "issuing": {
+      "title": "När en faktura utfärdas",
+      "body": "Utfärdande är frivilligt på båda sidor: din token behöver scopet invoices:issue_orders, och företaget måste slå på utfärdande av beställningar i Inställningar → Anslutna appar. Företaget anger också ett dagligt antal och ett högsta belopp. En beställning över en gräns nekas aldrig; den blir ett utkast med en orsak, och företaget utfärdar den med ett klick.",
+      "reasonsIntro": "Värden för draft_reason:"
+    },
+    "reasons": {
+      "issue_not_requested": "du skickade issue: false.",
+      "scope_missing": "token saknar invoices:issue_orders.",
+      "order_issuing_off": "företaget har inte slagit på utfärdande av beställningar.",
+      "issuer_missing": "personen som slog på det är inte längre ägare eller administratör.",
+      "daily_limit_reached": "den dagliga gränsen för utfärdade beställningsfakturor har nåtts.",
+      "amount_over_limit": "fakturan är större än företaget tillåter.",
+      "rate_unavailable": "växelkursen för valutan var inte tillgänglig.",
+      "issue_failed": "själva utfärdandet misslyckades, till exempel på grund av planens månadsgräns."
+    },
+    "webhooks": {
+      "title": "Webhooks",
+      "body": "Ett företag kan lägga till webhooks i Inställningar → Integrationer, till exempel för invoice_paid, och välja JSON som format. Varje anrop är en POST med den här kroppen. När webhooken har en hemlighet innehåller headern X-Billanta-Signature sha256= plus HMAC-SHA256 av den råa kroppen, så att du kan kontrollera att den kom från oss."
+    },
+    "examples": {
+      "title": "Exempel",
+      "node": "Node.js (18 eller nyare), med inbyggd fetch:",
+      "curl": "Samma sak med curl:"
+    }
+  },
   "changelog": {
     "seoTitle": "Billantas ändringslogg – vad vi har lagt till och rättat",
     "title": "Ändringslogg",
@@ -14309,12 +14617,90 @@
     "fallbackSome": "Vissa uppdateringar är inte översatta till ditt språk än, så de visas i originalet.",
     "entryLink": "Länk till den här uppdateringen"
   },
+  "whatsNew": {
+    "button": "Nyheter",
+    "buttonUnseen": "Nyheter – {count, plural, one {# ny uppdatering} other {# nya uppdateringar}}",
+    "title": "Nyheter",
+    "empty": "Inga uppdateringar än.",
+    "all": "Alla uppdateringar",
+    "kind": {
+      "new": "Nytt",
+      "improved": "Förbättrat",
+      "fixed": "Åtgärdat"
+    }
+  },
   "siteBanner": {
     "maintenance": "Planerat underhåll {time}. Billanta kan vara otillgängligt en kort stund.",
     "maintenanceNoTime": "Planerat underhåll pågår. Billanta kan vara otillgängligt en kort stund.",
     "incident": "Vi har tekniska problem och arbetar på en lösning.",
     "newFeature": "Det finns något nytt i Billanta. <link>Se vad som har ändrats.</link>",
     "dismiss": "Stäng meddelandet"
+  },
+  "feedback": {
+    "seoTitle": "Idéer och färdplan för Billanta",
+    "title": "Idéer och färdplan",
+    "lead": "Föreslå vad Billanta ska kunna och rösta på andras idéer. Se vad vi arbetar med och vad som är klart.",
+    "views": {
+      "board": "Idéer",
+      "roadmap": "Färdplan"
+    },
+    "filterAll": "Alla",
+    "status": {
+      "open": "Öppen",
+      "planned": "Planerad",
+      "done": "Klar",
+      "declined": "Avböjd"
+    },
+    "sortLabel": "Sortera",
+    "sort": {
+      "votes": "Flest röster",
+      "new": "Nyast"
+    },
+    "empty": "Inget här än. Bli först med att föreslå något.",
+    "roadmap": {
+      "planned": "Planerat",
+      "done": "Klart",
+      "empty": "Inget än."
+    },
+    "kind": {
+      "idea": "Idé",
+      "bug": "Bugg",
+      "other": "Annat"
+    },
+    "vote": "Rösta ({count})",
+    "voteHint": "Rösta på den här idén",
+    "votes": "{count, plural, one {# röst} other {# röster}}",
+    "teamNote": "Billanta-teamet:",
+    "signIn": "Logga in",
+    "signInToVote": "Logga in för att rösta.",
+    "signInToPost": "Inloggade användare kan lägga till idéer. Alla kan läsa dem och följa färdplanen.",
+    "mine": {
+      "title": "Mina inlägg",
+      "private": "privat",
+      "review": {
+        "pending": "väntar på granskning",
+        "approved": "publicerad",
+        "rejected": "inte publicerad"
+      }
+    },
+    "emails": "Mejla mig när statusen för min idé ändras.",
+    "form": {
+      "title": "Föreslå en idé",
+      "kind": "Typ",
+      "bugPrivate": "Bara vårt team ser buggrapporter. De visas aldrig på den publika tavlan.",
+      "subject": "Kort sagt, vad gäller det",
+      "body": "Beskrivning",
+      "review": "Vårt team granskar idéer innan de publiceras.",
+      "send": "Skicka",
+      "sent": "Tack! Vi publicerar din idé när vi har granskat den.",
+      "sentBug": "Tack för rapporten! Vi tittar på det."
+    },
+    "errors": {
+      "generic": "Något gick fel. Försök igen.",
+      "rate_limited": "För många förfrågningar på en gång. Försök igen om en stund.",
+      "voting_closed": "Röstningen på det här är stängd.",
+      "not_signed_in": "Logga in först."
+    }
   },
   "nationalEInvoice": {
     "fatturapa": "FatturaPA (Italien)",
@@ -14551,6 +14937,28 @@
       "invoice-requirements": "Vad en faktura måste innehålla",
       "tax-calendar": "Skattekalender"
     }
+  },
+  "returnSummary": {
+    "metaTitle": "Sammanfattning av moms-/GST-deklaration",
+    "title": "Sammanfattning av {form}",
+    "back": "← Rapporter",
+    "from": "Från",
+    "to": "Till",
+    "show": "Visa",
+    "downloadCsv": "Ladda ner CSV",
+    "box": "Ruta",
+    "label": "Etikett på blanketten",
+    "amount": "Belopp",
+    "byHand": "fyll i för hand",
+    "reverseChargeNote": "{count, plural, one {# utgift har} other {# utgifter har}} omvänd skattskyldighet. Deras skatt finns inte i någon ruta; lägg till den för hand.",
+    "exemptNote": "Billanta skiljer inte momsfri försäljning från nollskattesatt: båda finns i rutan för nollskattesats.",
+    "portal": "Lämna in på {title}",
+    "source": "Om blanketten",
+    "disclaimer": "En sammanfattning att deklarera utifrån, inte skatterådgivning. Beloppen kommer från utfärdade dokument enligt skattepliktsdatum och från utgifter enligt datum, i din hemvaluta. Blankettens rutor kontrollerades {checked}. Granska dem innan du lämnar in.",
+    "notSupported": "Den här sammanfattningen är för företag i ett land med ett eget paket (Storbritannien, Australien, Nya Zeeland, Kanada, Irland, Singapore, USA). För Tjeckien och Slovakien använder du momsexporterna i Inställningar › Exporter.",
+    "noTenant": "Skapa ett företag först.",
+    "loadError": "Det gick inte att läsa in sammanfattningen. Försök igen.",
+    "ratesUnavailable": "En växelkurs för ett dokument i utländsk valuta saknas. Försök igen senare."
   },
   "countryTools": {
     "badge": "Land: {country}",
@@ -15063,5 +15471,134 @@
     "rateLimited": "För många länkar skickade. Försök igen om en timme.",
     "failed": "Det gick inte att skicka länken. Försök igen senare.",
     "dismiss": "Stäng"
+  },
+  "accounting": {
+    "title": "Dubbel bokföring",
+    "intro": "Grundbok, huvudbok och råbalans byggda från dina fakturor, utgifter och matchade betalningar. Förhandsversion.",
+    "back": "Tillbaka till rapporterna",
+    "noTenant": "Välj ett företag först.",
+    "loadError": "Bokföringen kunde inte läsas in. Försök igen.",
+    "enable": {
+      "title": "Slå på bokföring",
+      "body": "Vi sätter upp en kontoplan baserad på den tjeckiska standardkontoplanen, och du kan bokföra dina dokument i grundboken. Dina fakturor och utgifter ändras inte.",
+      "button": "Slå på",
+      "managersOnly": "Företagets ägare eller en administratör kan slå på den."
+    },
+    "unavailable": {
+      "title": "Inte tillgängligt än",
+      "body": "Dubbel bokföring finns som förhandsversion för utvalda tjeckiska företag som bokför i CZK."
+    },
+    "disable": {
+      "button": "Slå av bokföring",
+      "confirm": "Dölja bokföringen? Bokförda verifikationer sparas och kommer tillbaka när du slår på den igen."
+    },
+    "sync": {
+      "button": "Bokför dokument",
+      "running": "Bokför…",
+      "done": "Bokförda: {posted}, återförda: {reversed}, oförändrade: {unchanged}.",
+      "skipped": "{count, plural, one {# dokument kan inte bokföras än:} other {# dokument kan inte bokföras än:}}",
+      "hint": "Säkert att köra igen. Ett ändrat dokument får en återföring och en ny verifikation; befintliga verifikationer redigeras aldrig."
+    },
+    "sources": {
+      "invoice": "Faktura",
+      "expense": "Utgift",
+      "bank_transaction": "Betalning",
+      "cash_payment": "Kontant"
+    },
+    "reasons": {
+      "amounts_sealed": "beloppen är krypterade",
+      "rate_unavailable": "ingen växelkurs från ČNB",
+      "needs_review": "väntar på granskning",
+      "currency_mismatch": "betalningens valuta skiljer sig från dokumentets",
+      "unsupported_document": "den här dokumenttypen bokförs inte",
+      "missing_date": "dokumentet har inget datum"
+    },
+    "lock": {
+      "label": "Lås perioden till och med",
+      "button": "Lås",
+      "confirm": "Låsa bokföringen till och med {date}? Låset kan inte flyttas bakåt. Senare rättelser bokförs på första öppna dag.",
+      "current": "Låst till och med {date}",
+      "none": "Ingen period är låst",
+      "hint": "Inget läggs till i en låst period. Rättelser av äldre dokument bokförs på första öppna dag."
+    },
+    "viewsLabel": "Rapporter",
+    "views": {
+      "journal": "Grundbok",
+      "ledger": "Huvudbok",
+      "trial": "Råbalans",
+      "accounts": "Kontoplan"
+    },
+    "range": {
+      "from": "Från",
+      "to": "Till",
+      "account": "Konto",
+      "show": "Visa"
+    },
+    "empty": "Inga verifikationer i den här perioden.",
+    "reversed": "återförd",
+    "prev": "Föregående",
+    "next": "Nästa",
+    "pageOf": "Sida {page} av {pages}",
+    "opening": "Ingående balans",
+    "turnoverAndClosing": "Omsättning och utgående balans",
+    "unbalanced": "Debet- och kreditomsättningen stämmer inte. Meddela oss.",
+    "total": "Totalt",
+    "cols": {
+      "number": "Nr",
+      "date": "Datum",
+      "text": "Text",
+      "debitAccount": "Debet",
+      "creditAccount": "Kredit",
+      "amount": "Belopp (CZK)",
+      "account": "Konto",
+      "debit": "Debet",
+      "credit": "Kredit",
+      "balance": "Saldo",
+      "name": "Namn",
+      "opening": "Ingående",
+      "closing": "Utgående",
+      "kind": "Typ"
+    },
+    "accounts": {
+      "code": "Kontonummer",
+      "name": "Namn",
+      "add": "Lägg till konto",
+      "addTitle": "Eget analytiskt konto",
+      "addHint": "Ange det syntetiska kontot och ett suffix, t.ex. 518.010. Bokföringen använder än så länge standardkontona.",
+      "deactivate": "Slå av",
+      "activate": "Slå på"
+    },
+    "kinds": {
+      "A": "tillgång",
+      "P": "skuld",
+      "N": "kostnad",
+      "V": "intäkt",
+      "Z": "avslutning",
+      "U": "utanför balansräkningen"
+    },
+    "errors": {
+      "accounting_disabled": "Bokföringen är inte påslagen.",
+      "accounting_unavailable": "Bokföringen är inte tillgänglig för det här företaget än.",
+      "period_lock_backwards": "Låset kan inte flyttas till en tidigare dag.",
+      "period_lock_future": "Du kan bara låsa en dag som redan har tagit slut.",
+      "period_locked": "Den här perioden är låst.",
+      "invalid_account": "Kontrollera kontonumret och namnet.",
+      "invalid_date": "Ogiltigt datum.",
+      "invalid_range": "Ogiltig period eller ogiltigt kontonummer.",
+      "unknown_synthetic_account": "Det finns inget sådant syntetiskt konto i kontoplanen.",
+      "account_code_taken": "Ett konto med det här numret finns redan.",
+      "account_not_found": "Kontot hittades inte.",
+      "generic": "Något gick fel. Försök igen."
+    }
+  },
+  "paddleCheckout": {
+    "title": "Säker betalning",
+    "opening": "Öppnar betalningsfönstret…",
+    "reopen": "Öppna betalningen igen",
+    "back": "Tillbaka till ditt abonnemang",
+    "loadFailed": "Betalningsfönstret laddades inte. Kontrollera anslutningen eller annonsblockeraren och försök igen.",
+    "missingTransaction": "Den här betalningslänken är inte giltig. Börja om från abonnemangssidan.",
+    "notConfigured": "Kortbetalningar är inte påslagna just nu.",
+    "merchantNote": "Betalningar hanteras av Paddle.com, vår återförsäljare och merchant of record. Paddle utfärdar fakturan och hanterar momsen."
   }
 }
