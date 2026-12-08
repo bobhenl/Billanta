@@ -2559,6 +2559,226 @@
       "moreVars": "Daugiau kintamųjų →",
       "bccHintNoEmail": "Kopija siunčiama įmonės el. paštu – jis dar neįrašytas skiltyje Įmonės duomenys."
     },
+    "variables": {
+      "title": "Kintamieji",
+      "description": "Parašykite tekstą vieną kartą ir naudokite jį laiškuose bei pastabose.",
+      "loadError": "Nepavyko įkelti kintamųjų.",
+      "readOnly": "Kintamuosius keisti gali tik savininkas arba administratorius.",
+      "ownTitle": "Jūsų kintamieji",
+      "ownHint": "Pvz., '{terms}' su nuoroda. Pakeiskite tekstą čia, ir jis pasikeis visur.",
+      "empty": "Savų kintamųjų dar nėra. Pridėkite vieną arba pasirinkite paruoštą žemiau.",
+      "label": "Pavadinimas",
+      "labelPlaceholder": "Pavadinimas (pvz., Sąlygos)",
+      "key": "Kintamojo raktas",
+      "value": "Reikšmė",
+      "valuePlaceholder": "Įterpiamas tekstas…",
+      "copy": "Kopijuoti '{variable}'",
+      "remove": "Pašalinti",
+      "add": "Pridėti kintamąjį",
+      "save": "Išsaugoti",
+      "saved": "Kintamieji išsaugoti",
+      "saveFailed": "Išsaugoti nepavyko",
+      "errors": {
+        "format": "Tik mažosios raidės, skaitmenys ir _ (pradedant raide).",
+        "builtin": "Šį pavadinimą jau naudoja įtaisytasis kintamasis.",
+        "duplicate": "Kintamasis tokiu pavadinimu jau yra."
+      },
+      "presets": "Paruošti kintamieji",
+      "presetsHint": "Spustelėkite, kad pridėtumėte su pavyzdiniu tekstu – tada redaguokite ir išsaugokite.",
+      "builtinTitle": "Įtaisytieji kintamieji",
+      "builtinHint": "Užpildomi pagal jūsų įmonę, dokumentą ir klientą. Spustelėkite, kad nukopijuotumėte.",
+      "groups": {
+        "document": "Dokumentas",
+        "customer": "Klientas",
+        "company": "Jūsų įmonė",
+        "other": "Kita"
+      },
+      "builtin": {
+        "number": "dokumento numeris",
+        "amount": "mokėtina suma",
+        "due_date": "apmokėjimo terminas",
+        "issue_date": "išrašymo data",
+        "vs": "kintamasis simbolis",
+        "link": "internetinės sąskaitos nuoroda",
+        "reminder_no": "priminimo numeris (tik priminimuose)",
+        "customer": "kliento pavadinimas",
+        "customer_ico": "kliento įmonės kodas (IČO)",
+        "company": "jūsų vardas arba įmonės pavadinimas",
+        "ico": "įmonės kodas (IČO)",
+        "dic": "PVM mokėtojo kodas (DIČ)",
+        "company_email": "įmonės el. paštas",
+        "phone": "telefonas",
+        "web": "svetainė",
+        "address": "registracijos adresas",
+        "bank_account": "banko sąskaita",
+        "iban": "IBAN",
+        "today": "šiandienos data",
+        "year": "einamieji metai",
+        "base": "bazė be PVM",
+        "vat": "PVM iš viso",
+        "paid": "kol kas sumokėta",
+        "remaining": "liko sumokėti",
+        "net": "numatoma suma į rankas po mokesčių ir draudimo (60 % fiksuotos išlaidos)",
+        "tax": "Pajamų mokestis nuo šios sąskaitos (įvertis, 60 % fiksuotos išlaidos)",
+        "social": "Socialinis draudimas nuo šios sąskaitos (įvertis)",
+        "health": "Sveikatos draudimas nuo šios sąskaitos (įvertis)",
+        "insurance": "Socialinis + sveikatos (įvertis)",
+        "portal_link": "kliento portalo nuoroda (kai įjungtas)"
+      },
+      "whereUsed": "Veikia laiškų temose, tekstuose ir parašuose bei pastabose virš ir po dokumento eilučių. Nežinomas kintamasis lieka toks, koks įrašytas.",
+      "numberHint": "Kintamąjį su skaičiumi (pvz., 3.4) galima naudoti ir sąskaitos savų laukų formulėse."
+    },
+    "integrations": {
+      "title": "Integracijos",
+      "description": "Prijunkite Billanta prie savo kalendoriaus, pokalbių programos ar savo sistemos.",
+      "loadError": "Nepavyko įkelti integracijų nustatymų.",
+      "copied": "Nukopijuota į iškarpinę",
+      "copy": "Kopijuoti",
+      "saved": "Išsaugota",
+      "saveFailed": "Išsaugoti nepavyko",
+      "errors": {
+        "https_only": "Webhook URL turi prasidėti https://.",
+        "private_host": "Webhook URL turi rodyti į viešą serverį, ne į vidinį tinklą.",
+        "invalid_url": "Webhook URL neteisingas.",
+        "too_many": "Galite turėti daugiausia 10 webhook.",
+        "two_factor_required": "Pirmiausia įjunkite dviejų veiksnių autentifikavimą skiltyje Nustatymai → Saugumas."
+      },
+      "feed": {
+        "title": "Kalendorius ir RSS",
+        "hint": "Slaptas adresas, kurį pridedate į Google Calendar, Outlook ar Apple Calendar (Pridėti kalendorių → Iš URL). Jis atsinaujina savaime ir apima apžvalgoje įjungtus mokesčių ir draudimo terminus, jūsų neapmokėtų sąskaitų terminus ir mokėtinas sąskaitas.",
+        "off": "Kalendorius ir RSS išjungti. Juos įjungę gausite privatų adresą, kurį žinos tik tie, kam jį duosite.",
+        "enable": "Sukurti adresą",
+        "calendar": "Kalendorius (iCal)",
+        "calendarHint": "Mokesčių terminai, išrašytų sąskaitų ir mokėtinų sąskaitų terminai metams į priekį. Kalendoriaus programos jį atsisiunčia maždaug kas 6 valandas.",
+        "rss": "Sąskaitų RSS",
+        "rssHint": "Naujausi 50 išrašytų dokumentų ir jų būsena. Patogu RSS skaitytuvui ar automatizacijoms, pvz., Zapier ar Make.",
+        "openCalendar": "Atidaryti kalendoriaus programoje",
+        "google": "Pridėti į Google Calendar",
+        "secretNote": "Kiekvienas, turintis šiuos adresus, mato jūsų terminus ir sąskaitų sąrašą (be prisijungimo). Neskelbkite jų viešai. Jei adresas nutekėtų, sugeneruokite naują – senasis iškart nustos veikti.",
+        "rotate": "Generuoti naują adresą",
+        "disable": "Išjungti",
+        "created": "Naujas adresas paruoštas",
+        "disabled": "Kalendorius ir RSS išjungti"
+      },
+      "webhooks": {
+        "title": "Webhook",
+        "hint": "Įvykus pasirinktam įvykiui (mokėjimas, peržiūrėta sąskaita, pradelsimas…), Billanta išsiunčia žinutę į URL. Discord: Kanalo nustatymai → Integrations → Webhooks → Copy URL. Slack: programėlė Incoming Webhooks. Bet kuris kitas URL gauna pasirašytą JSON.",
+        "adminOnly": "Įmonės webhook nustatyti gali tik savininkas arba administratorius.",
+        "empty": "Webhook dar nėra. Pridėkite, pvz., Discord kanalą, kuris gaus apmokėtas sąskaitas.",
+        "name": "Pavadinimas",
+        "namePlaceholder": "Pvz., #saskaitos Discord",
+        "events": "Įvykiai",
+        "enabled": "Įjungta",
+        "secret": "Pasirašymo paslaptis",
+        "secretHint": "Kiekviena užklausa turi X-Billanta-Signature: sha256=(turinio HMAC-SHA256 su šia paslaptimi) ir X-Billanta-Event su įvykio pavadinimu.",
+        "test": "Siųsti bandomąją žinutę",
+        "testOk": "Bandomoji žinutė išsiųsta",
+        "testFailed": "Bandomosios žinutės pristatyti nepavyko ({status})",
+        "saveFirst": "Pirmiausia išsaugokite pakeitimus",
+        "remove": "Pašalinti",
+        "add": "Pridėti webhook",
+        "save": "Išsaugoti webhook",
+        "kinds": {
+          "discord": "Discord",
+          "slack": "Slack",
+          "json": "JSON"
+        }
+      },
+      "api": {
+        "title": "REST API",
+        "hint": "API skaito sąskaitas ir kuria sąskaitų juodraščius, šablonus, projektus bei laiko įrašus iš jūsų el. parduotuvės ar savo sistemos.",
+        "description": "Sukurkite API raktą, kad prijungtumėte el. parduotuvę, CRM ar savo skriptus. Dokumentacijoje išvardyti visi galiniai taškai.",
+        "keys": "Tvarkyti API raktus",
+        "docs": "API dokumentacija"
+      }
+    },
+    "paymentMethods": {
+      "title": "Mokėjimo būdai",
+      "description": "Jūsų mokėjimo būdai su nurodymais, kaip sumokėti.",
+      "loadError": "Nepavyko įkelti mokėjimo būdų.",
+      "readOnly": "Mokėjimo būdus keisti gali tik savininkas arba administratorius.",
+      "ownTitle": "Savi mokėjimo būdai",
+      "ownHint": "Jie rodomi sąskaitos formoje po įtaisytųjų. Jų pavadinimas ir nurodymai spausdinami dokumente.",
+      "builtinNote": "Banko pavedimas, grynieji, kortelė, išperkamasis mokestis ir „kita“ yra visada.",
+      "empty": "Savų mokėjimo būdų dar nėra. Pridėkite vieną arba pasirinkite paruoštą žemiau.",
+      "label": "Pavadinimas",
+      "labelPlaceholder": "Pavadinimas (pvz., PayPal)",
+      "base": "Veikia kaip",
+      "baseHint": "Naudojama ataskaitoms, apskaitos eksportams ir QR mokėjimui. „Banko pavedimas“ dokumente palieka sąskaitos numerį ir QR kodą.",
+      "instructions": "Mokėjimo nurodymai",
+      "instructionsHint": "Spausdinama dokumente po eilutėmis. Galite naudoti kintamuosius, pvz., '{amount}' ar '{number}'. Sąskaitoje juos vis tiek galima redaguoti.",
+      "instructionsPlaceholder": "Pvz., Sumokėkite per paypal.me/imone ir pastaboje nurodykite sąskaitos numerį.",
+      "add": "Pridėti būdą",
+      "save": "Išsaugoti",
+      "saved": "Mokėjimo būdai išsaugoti",
+      "saveFailed": "Išsaugoti nepavyko",
+      "up": "Perkelti aukštyn",
+      "down": "Perkelti žemyn",
+      "remove": "Pašalinti",
+      "presetsTitle": "Paruošti",
+      "presetsHint": "Spustelėkite, kad pridėtumėte su užpildytais nurodymais, kuriuos paskui galėsite redaguoti.",
+      "presets": {
+        "paypal": {
+          "label": "PayPal",
+          "instructions": "Sumokėkite per PayPal …, pastaboje nurodydami '{number}'."
+        },
+        "offset": {
+          "label": "Įskaitymas",
+          "instructions": "Atsiskaitoma tarpusavio reikalavimų įskaitymu."
+        },
+        "paymentLink": {
+          "label": "Mokėjimo nuoroda",
+          "instructions": "Sumokėkite kortele per nuorodą laiške arba adresu '{link}'."
+        },
+        "crypto": {
+          "label": "Kriptovaliuta",
+          "instructions": "Siųskite '{amount}' į piniginę …"
+        },
+        "foreignTransfer": {
+          "label": "EUR pavedimas (SEPA)",
+          "instructions": "Mokėjimas eurais SEPA pavedimu, mokesčius moka mokėtojas."
+        },
+        "advance": {
+          "label": "Apmokėta avansu",
+          "instructions": "Apmokėta pagal išankstinę sąskaitą – nemokėkite."
+        }
+      },
+      "howTitle": "Kaip tai veikia",
+      "how": {
+        "form": "Sąskaitos formoje juos rasite meniu Mokėjimo būdas po įtaisytųjų.",
+        "pdf": "PDF faile vietoj įtaisytojo spausdinamas jūsų pavadinimas, o po eilutėmis – mokėjimo nurodymai.",
+        "qr": "QR mokėjimas ir sąskaitos numeris spausdinami tik būdams, kurie veikia kaip banko pavedimas.",
+        "snapshot": "Sąskaita išsaugo pavadinimo ir nurodymų kopiją. Vėlesni pakeitimai čia išrašytų dokumentų nekeičia."
+      },
+      "card": {
+        "title": "Mokėjimai kortele per sąskaitos nuorodą",
+        "description": "Klientai moka kortele, Apple Pay ar Google Pay tiesiai per sąskaitos nuorodą. Pinigai keliauja tiesiai į jūsų Stripe paskyrą.",
+        "hint": "Stripe sukurkite ribotą raktą (Developers → API keys → Create restricted key) su rašymo prieiga prie Checkout Sessions ir skaitymo prieiga prie Payment Intents, Charges ir Balance. Billanta saugo jį užšifruotą ir daugiau neberodo. Apmokėjus sąskaita pažymima kaip apmokėta, o Stripe mokestis įrašomas prie mokėjimo.",
+        "keyLabel": "Stripe slaptasis arba ribotas raktas",
+        "keyHelp": "Prasideda rk_live_ arba sk_live_. Norėdami išbandyti su bandomosiomis kortelėmis, naudokite rk_test_ / sk_test_ raktą.",
+        "connect": "Prijungti Stripe",
+        "connected": "Stripe prijungtas.",
+        "disconnected": "Stripe atjungtas, raktas ištrintas.",
+        "disconnect": "Atjungti",
+        "stripeAccount": "Stripe paskyra",
+        "mode": {
+          "live": "Tikrasis režimas",
+          "test": "Bandomasis režimas"
+        },
+        "reconnect": "Rakto nuskaityti nepavyksta, prijunkite Stripe iš naujo.",
+        "enabled": "Rodyti sąskaitose mygtuką „Mokėti kortele“",
+        "enabledOn": "Mokėjimai kortele įjungti.",
+        "enabledOff": "Mokėjimai kortele išjungti.",
+        "notConnected": "Mokėjimai kortele nenustatyti.",
+        "errors": {
+          "invalid_key_format": "Tai neatrodo kaip Stripe slaptasis raktas (sk_… arba rk_…). Viešojo pk_… rakto nepakanka.",
+          "invalid_key": "Stripe atmetė raktą. Patikrinkite, ar jis galioja ir turi reikiamas teises.",
+          "not_connected": "Pirmiausia prijunkite Stripe.",
+          "generic": "Nepavyko išsaugoti. Bandykite dar kartą.",
+          "plan_required": "Ši funkcija yra aukštesnio plano dalis. Pasirinkite planą skiltyje Planas ir atsiskaitymas."
+        }
+      }
+    },
     "companies": {
       "title": "Mano įmonės",
       "description": "Įmonės, prie kurių turite prieigą. Kiekviena turi savo duomenis ir prenumeratą.",
