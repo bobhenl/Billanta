@@ -8617,7 +8617,8 @@
     "netIncomeLink": "Po opodatkowaniu",
     "sealedNote": "{count, plural, one {# dokument z zaszyfrowanymi kwotami nie jest wliczony} few {# dokumenty z zaszyfrowanymi kwotami nie są wliczone} many {# dokumentów z zaszyfrowanymi kwotami nie jest wliczonych} other {# dokumentu z zaszyfrowanymi kwotami nie jest wliczone}} do sum.",
     "paymentAuditLink": "Audyt płatności",
-    "returnSummaryLink": "Zestawienie do deklaracji VAT / GST"
+    "returnSummaryLink": "Zestawienie do deklaracji VAT / GST",
+    "accountingLink": "Księgowość"
   },
   "siteSearch": {
     "title": "Szukaj w witrynie",
@@ -17914,5 +17915,124 @@
     "rateLimited": "Wysłano zbyt wiele linków. Spróbuj ponownie za godzinę.",
     "failed": "Nie udało się wysłać linku. Spróbuj później.",
     "dismiss": "Zamknij"
+  },
+  "accounting": {
+    "title": "Pełna księgowość",
+    "intro": "Dziennik, księga główna i zestawienie obrotów i sald z Twoich faktur, wydatków i dopasowanych płatności. Wersja testowa.",
+    "back": "Wróć do raportów",
+    "noTenant": "Najpierw wybierz firmę.",
+    "loadError": "Nie udało się wczytać księgowości. Spróbuj ponownie.",
+    "enable": {
+      "title": "Włącz księgowość",
+      "body": "Tworzymy plan kont według czeskiego wzorcowego planu kont, a dokumenty będzie można zaksięgować w dzienniku. Faktury i wydatki się nie zmieniają.",
+      "button": "Włącz",
+      "managersOnly": "Włączyć ją może właściciel lub administrator firmy."
+    },
+    "unavailable": {
+      "title": "Jeszcze niedostępne",
+      "body": "Pełna księgowość jest w wersji testowej dla wybranych czeskich firm prowadzących księgi w CZK."
+    },
+    "disable": {
+      "button": "Wyłącz księgowość",
+      "confirm": "Ukryć księgowość? Zaksięgowane zapisy zostaną zachowane i wrócą po ponownym włączeniu."
+    },
+    "sync": {
+      "button": "Zaksięguj dokumenty",
+      "running": "Księgowanie…",
+      "done": "Zaksięgowano: {posted}, wystornowano: {reversed}, bez zmian: {unchanged}.",
+      "skipped": "{count, plural, one {# dokumentu nie można jeszcze zaksięgować:} few {# dokumentów nie można jeszcze zaksięgować:} many {# dokumentów nie można jeszcze zaksięgować:} other {# dokumentu nie można jeszcze zaksięgować:}}",
+      "hint": "Można uruchamiać wielokrotnie. Zmieniony dokument dostaje storno i nowy zapis; istniejące zapisy nigdy nie są edytowane."
+    },
+    "sources": {
+      "invoice": "Faktura",
+      "expense": "Wydatek",
+      "bank_transaction": "Płatność",
+      "cash_payment": "Gotówka"
+    },
+    "reasons": {
+      "amounts_sealed": "kwoty są zaszyfrowane",
+      "rate_unavailable": "brak kursu ČNB",
+      "needs_review": "czeka na sprawdzenie",
+      "currency_mismatch": "płatność w innej walucie niż dokument",
+      "unsupported_document": "ten typ dokumentu nie jest księgowany",
+      "missing_date": "dokument nie ma daty"
+    },
+    "lock": {
+      "label": "Zamknij okres do",
+      "button": "Zamknij",
+      "confirm": "Zamknąć księgi do {date}? Zamknięcia nie można cofnąć. Późniejsze korekty trafią na pierwszy otwarty dzień.",
+      "current": "Zamknięte do {date}",
+      "none": "Żaden okres nie jest zamknięty",
+      "hint": "Do zamkniętego okresu nic już nie trafi. Korekty starszych dokumentów są księgowane na pierwszy otwarty dzień."
+    },
+    "viewsLabel": "Raporty",
+    "views": {
+      "journal": "Dziennik",
+      "ledger": "Księga główna",
+      "trial": "Obroty i salda",
+      "accounts": "Plan kont"
+    },
+    "range": {
+      "from": "Od",
+      "to": "Do",
+      "account": "Konto",
+      "show": "Pokaż"
+    },
+    "empty": "Brak zapisów w tym okresie.",
+    "reversed": "wystornowany",
+    "prev": "Poprzednia",
+    "next": "Następna",
+    "pageOf": "Strona {page} z {pages}",
+    "opening": "Saldo początkowe",
+    "turnoverAndClosing": "Obroty i saldo końcowe",
+    "unbalanced": "Obroty Wn i Ma się nie zgadzają. Daj nam znać.",
+    "total": "Razem",
+    "cols": {
+      "number": "Nr",
+      "date": "Data",
+      "text": "Opis",
+      "debitAccount": "Wn",
+      "creditAccount": "Ma",
+      "amount": "Kwota (CZK)",
+      "account": "Konto",
+      "debit": "Wn",
+      "credit": "Ma",
+      "balance": "Saldo",
+      "name": "Nazwa",
+      "opening": "Początek",
+      "closing": "Koniec",
+      "kind": "Rodzaj"
+    },
+    "accounts": {
+      "code": "Numer konta",
+      "name": "Nazwa",
+      "add": "Dodaj konto",
+      "addTitle": "Własne konto analityczne",
+      "addHint": "Podaj konto syntetyczne i końcówkę, np. 518.010. Na razie księgowanie używa kont domyślnych.",
+      "deactivate": "Wyłącz",
+      "activate": "Włącz"
+    },
+    "kinds": {
+      "A": "aktywne",
+      "P": "pasywne",
+      "N": "kosztowe",
+      "V": "przychodowe",
+      "Z": "zamknięcia",
+      "U": "pozabilansowe"
+    },
+    "errors": {
+      "accounting_disabled": "Księgowość nie jest włączona.",
+      "accounting_unavailable": "Księgowość nie jest jeszcze dostępna dla tej firmy.",
+      "period_lock_backwards": "Zamknięcia nie można przesunąć na wcześniejszy dzień.",
+      "period_lock_future": "Zamknąć można tylko dzień, który już minął.",
+      "period_locked": "Ten okres jest zamknięty.",
+      "invalid_account": "Sprawdź numer i nazwę konta.",
+      "invalid_date": "Nieprawidłowa data.",
+      "invalid_range": "Nieprawidłowy okres lub numer konta.",
+      "unknown_synthetic_account": "Takiego konta syntetycznego nie ma w planie.",
+      "account_code_taken": "Konto o tym numerze już istnieje.",
+      "account_not_found": "Nie znaleziono konta.",
+      "generic": "Coś poszło nie tak. Spróbuj ponownie."
+    }
   }
 }

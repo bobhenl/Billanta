@@ -8617,7 +8617,8 @@
     "netIncomeLink": "Adózás után",
     "sealedNote": "{count, plural, one {# titkosított összegű bizonylat} other {# titkosított összegű bizonylat}} nem szerepel az összesítésben.",
     "paymentAuditLink": "Fizetési audit",
-    "returnSummaryLink": "ÁFA / GST bevallási összesítő"
+    "returnSummaryLink": "ÁFA / GST bevallási összesítő",
+    "accountingLink": "Könyvelés"
   },
   "siteSearch": {
     "title": "Keresés a weboldalon",
@@ -17914,5 +17915,124 @@
     "rateLimited": "Túl sok linket küldtünk. Próbálja újra egy óra múlva.",
     "failed": "A linket nem sikerült elküldeni. Próbálja újra később.",
     "dismiss": "Bezárás"
+  },
+  "accounting": {
+    "title": "Kettős könyvvitel",
+    "intro": "Napló, főkönyv és főkönyvi kivonat a számláiból, kiadásaiból és párosított kifizetéseiből. Előzetes verzió.",
+    "back": "Vissza a kimutatásokhoz",
+    "noTenant": "Először válasszon céget.",
+    "loadError": "A könyvelést nem sikerült betölteni. Kérjük, próbálja újra.",
+    "enable": {
+      "title": "Könyvelés bekapcsolása",
+      "body": "A cseh egységes számlakeret alapján számlatükröt hozunk létre, és bizonylatait lekönyvelheti a naplóba. A számlák és kiadások nem változnak.",
+      "button": "Bekapcsolás",
+      "managersOnly": "A cég tulajdonosa vagy adminisztrátora kapcsolhatja be."
+    },
+    "unavailable": {
+      "title": "Még nem érhető el",
+      "body": "A kettős könyvvitel előzetes verzióban érhető el kiválasztott, CZK-ban könyvelő cseh cégeknek."
+    },
+    "disable": {
+      "button": "Könyvelés kikapcsolása",
+      "confirm": "Elrejti a könyvelést? A lekönyvelt tételek megmaradnak, és újbóli bekapcsoláskor visszatérnek."
+    },
+    "sync": {
+      "button": "Bizonylatok lekönyvelése",
+      "running": "Könyvelés…",
+      "done": "Lekönyvelve: {posted}, stornózva: {reversed}, változatlan: {unchanged}.",
+      "skipped": "{count, plural, other {# bizonylat még nem könyvelhető:}}",
+      "hint": "Többször is futtatható. A módosult bizonylat stornót és új tételt kap, a meglévő tételek sosem módosulnak."
+    },
+    "sources": {
+      "invoice": "Számla",
+      "expense": "Kiadás",
+      "bank_transaction": "Kifizetés",
+      "cash_payment": "Készpénz"
+    },
+    "reasons": {
+      "amounts_sealed": "az összegek titkosítva vannak",
+      "rate_unavailable": "nincs ČNB-árfolyam",
+      "needs_review": "ellenőrzésre vár",
+      "currency_mismatch": "a kifizetés más pénznemben van, mint a bizonylat",
+      "unsupported_document": "ez a bizonylattípus nem könyvelődik",
+      "missing_date": "a bizonylatnak nincs dátuma"
+    },
+    "lock": {
+      "label": "Időszak zárolása eddig",
+      "button": "Zárolás",
+      "confirm": "Zárolja a könyveket {date}-ig? A zárolás nem vonható vissza. A későbbi javítások az első nyitott napra kerülnek.",
+      "current": "Zárolva eddig: {date}",
+      "none": "Nincs zárolt időszak",
+      "hint": "Zárolt időszakba már nem kerül tétel. A régebbi bizonylatok javításai az első nyitott napra kerülnek."
+    },
+    "viewsLabel": "Kimutatások",
+    "views": {
+      "journal": "Napló",
+      "ledger": "Főkönyv",
+      "trial": "Főkönyvi kivonat",
+      "accounts": "Számlatükör"
+    },
+    "range": {
+      "from": "Ettől",
+      "to": "Eddig",
+      "account": "Számla",
+      "show": "Megjelenítés"
+    },
+    "empty": "Ebben az időszakban nincs tétel.",
+    "reversed": "stornózva",
+    "prev": "Előző",
+    "next": "Következő",
+    "pageOf": "{page}. oldal / {pages}",
+    "opening": "Nyitó egyenleg",
+    "turnoverAndClosing": "Forgalom és záró egyenleg",
+    "unbalanced": "A tartozik és a követel forgalom nem egyezik. Kérjük, jelezze nekünk.",
+    "total": "Összesen",
+    "cols": {
+      "number": "Sz.",
+      "date": "Dátum",
+      "text": "Szöveg",
+      "debitAccount": "Tartozik",
+      "creditAccount": "Követel",
+      "amount": "Összeg (CZK)",
+      "account": "Számla",
+      "debit": "Tartozik",
+      "credit": "Követel",
+      "balance": "Egyenleg",
+      "name": "Megnevezés",
+      "opening": "Nyitó",
+      "closing": "Záró",
+      "kind": "Típus"
+    },
+    "accounts": {
+      "code": "Számlaszám",
+      "name": "Megnevezés",
+      "add": "Számla hozzáadása",
+      "addTitle": "Saját analitikus számla",
+      "addHint": "Adja meg a főszámlát és egy utótagot, pl. 518.010. A könyvelés egyelőre az alapértelmezett számlákat használja.",
+      "deactivate": "Kikapcsolás",
+      "activate": "Bekapcsolás"
+    },
+    "kinds": {
+      "A": "eszköz",
+      "P": "forrás",
+      "N": "ráfordítás",
+      "V": "bevétel",
+      "Z": "záró",
+      "U": "mérlegen kívüli"
+    },
+    "errors": {
+      "accounting_disabled": "A könyvelés nincs bekapcsolva.",
+      "accounting_unavailable": "Ennek a cégnek a könyvelés még nem érhető el.",
+      "period_lock_backwards": "A zárolás nem tehető korábbi napra.",
+      "period_lock_future": "Csak már lezárult nap zárolható.",
+      "period_locked": "Ez az időszak zárolva van.",
+      "invalid_account": "Ellenőrizze a számlaszámot és a megnevezést.",
+      "invalid_date": "Érvénytelen dátum.",
+      "invalid_range": "Érvénytelen időszak vagy számlaszám.",
+      "unknown_synthetic_account": "Ilyen főszámla nincs a számlatükörben.",
+      "account_code_taken": "Ilyen számú számla már létezik.",
+      "account_not_found": "A számla nem található.",
+      "generic": "Valami hiba történt. Kérjük, próbálja újra."
+    }
   }
 }

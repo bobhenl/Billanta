@@ -6,6 +6,7 @@ import { apiFetch, NoTenantError, NotSignedInError } from '@/lib/api-client';
 import { canManage, fetchHomeCurrency, fetchMyAccess, fetchTaxModelAccess } from '@/lib/tenant';
 import { PERIOD_PRESETS, presetRange, type PeriodPreset } from '@/lib/period-presets';
 import { inAppCalculatorPath } from '@/lib/public-tools';
+import type { AccountingStatus } from '@/lib/accounting';
 import { isLegalEntityName } from '@/lib/tax-deadlines';
 import { countryFeatures } from '@faktur/cz-compliance';
 import { fetchTenant, taxCountryOf, type TenantSettings } from '@/lib/tenant';
@@ -33,14 +34,17 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
   let config: DashboardConfig | null;
   let tenant: TenantSettings | null;
   let access: Awaited<ReturnType<typeof fetchMyAccess>> | null;
+  // Accounting is a preview: its link shows only once the company turned it on.
+  let accounting: AccountingStatus | null;
   try {
-    [stats, usage, config, tenant, access] = await Promise.all([
+    [stats, usage, config, tenant, access, accounting] = await Promise.all([
       apiFetch<PeriodStats>(`/api/v1/dashboard/stats?from=${from}&to=${to}${preset === 'all' ? '&period=all' : ''}`),
       // Both optional: without them the report shows everything, as before.
       apiFetch<Usage>('/api/v1/dashboard/usage').catch(() => null),
       apiFetch<DashboardConfig>('/api/v1/dashboard/config').catch(() => null),
       fetchTenant().catch(() => null),
-      fetchMyAccess().catch(() => null)
+      fetchMyAccess().catch(() => null),
+      apiFetch<AccountingStatus>('/api/v1/accounting/status').catch(() => null)
     ]);
   } catch (error) {
     if (error instanceof NotSignedInError) redirect({ href: '/login', locale });
@@ -83,6 +87,11 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
           {access && canManage(access.role) && (
             <Link href="/reports/payment-audit" className={link}>
               {t('paymentAuditLink')}
+            </Link>
+          )}
+          {accounting?.enabled && (
+            <Link href="/reports/accounting" className={link}>
+              {t('accountingLink')}
             </Link>
           )}
           {taxReturn && (

@@ -8617,7 +8617,8 @@
     "netIncomeLink": "Po zdanění",
     "sealedNote": "{count, plural, one {# doklad se zašifrovanými částkami není započten} few {# doklady se zašifrovanými částkami nejsou započteny} other {# dokladů se zašifrovanými částkami není započteno}} v součtech.",
     "paymentAuditLink": "Audit plateb",
-    "returnSummaryLink": "Podklad pro daňové přiznání k DPH"
+    "returnSummaryLink": "Podklad pro daňové přiznání k DPH",
+    "accountingLink": "Účetnictví"
   },
   "siteSearch": {
     "title": "Hledat na webu",
@@ -18792,5 +18793,124 @@
     "rateLimited": "Odkazů bylo odesláno příliš mnoho. Zkuste to za hodinu.",
     "failed": "Odkaz se nepodařilo odeslat. Zkuste to později.",
     "dismiss": "Zavřít"
+  },
+  "accounting": {
+    "title": "Podvojné účetnictví",
+    "intro": "Účetní deník, hlavní kniha a obratová předvaha sestavené z vašich faktur, výdajů a spárovaných plateb. Zkušební verze.",
+    "back": "Zpět na přehledy",
+    "noTenant": "Nejdřív si vyberte firmu.",
+    "loadError": "Účetnictví se nepodařilo načíst. Zkuste to prosím znovu.",
+    "enable": {
+      "title": "Zapnout účetnictví",
+      "body": "Založíme účtový rozvrh podle směrné účtové osnovy a z dokladů budete moct zaúčtovat deník. Faktury a výdaje se tím nijak nemění.",
+      "button": "Zapnout",
+      "managersOnly": "Zapnout ho může vlastník nebo administrátor firmy."
+    },
+    "unavailable": {
+      "title": "Zatím není k dispozici",
+      "body": "Podvojné účetnictví je ve zkušebním provozu jen pro vybrané české firmy, které vedou účetnictví v CZK."
+    },
+    "disable": {
+      "button": "Vypnout účetnictví",
+      "confirm": "Skrýt účetnictví? Zaúčtované zápisy zůstanou uložené a po opětovném zapnutí se vrátí."
+    },
+    "sync": {
+      "button": "Zaúčtovat doklady",
+      "running": "Účtuji…",
+      "done": "Nově zaúčtováno: {posted}, stornováno: {reversed}, beze změny: {unchanged}.",
+      "skipped": "{count, plural, one {# doklad zatím nejde zaúčtovat:} few {# doklady zatím nejde zaúčtovat:} other {# dokladů zatím nejde zaúčtovat:}}",
+      "hint": "Dá se spouštět opakovaně. Změněný doklad dostane storno a nový zápis, existující zápisy se nikdy nepřepisují."
+    },
+    "sources": {
+      "invoice": "Faktura",
+      "expense": "Výdaj",
+      "bank_transaction": "Platba",
+      "cash_payment": "Hotovost"
+    },
+    "reasons": {
+      "amounts_sealed": "částky jsou zašifrované",
+      "rate_unavailable": "chybí kurz ČNB",
+      "needs_review": "čeká na kontrolu",
+      "currency_mismatch": "platba je v jiné měně než doklad",
+      "unsupported_document": "tento typ dokladu se neúčtuje",
+      "missing_date": "doklad nemá datum"
+    },
+    "lock": {
+      "label": "Uzamknout období do",
+      "button": "Uzamknout",
+      "confirm": "Uzamknout účetnictví do {date}? Zámek nejde posunout zpět. Pozdější opravy se zaúčtují do prvního otevřeného dne.",
+      "current": "Uzamčeno do {date}",
+      "none": "Žádné období není uzamčené",
+      "hint": "Do uzamčeného období už nic nepřibude. Opravy starších dokladů se zaúčtují do prvního otevřeného dne."
+    },
+    "viewsLabel": "Sestavy",
+    "views": {
+      "journal": "Účetní deník",
+      "ledger": "Hlavní kniha",
+      "trial": "Obratová předvaha",
+      "accounts": "Účtový rozvrh"
+    },
+    "range": {
+      "from": "Od",
+      "to": "Do",
+      "account": "Účet",
+      "show": "Zobrazit"
+    },
+    "empty": "V tomto období nejsou žádné zápisy.",
+    "reversed": "stornováno",
+    "prev": "Předchozí",
+    "next": "Další",
+    "pageOf": "Strana {page} z {pages}",
+    "opening": "Počáteční zůstatek",
+    "turnoverAndClosing": "Obraty a konečný zůstatek",
+    "unbalanced": "Obraty na straně Má dáti a Dal se neshodují. Dejte nám prosím vědět.",
+    "total": "Celkem",
+    "cols": {
+      "number": "Č.",
+      "date": "Datum",
+      "text": "Text",
+      "debitAccount": "Má dáti",
+      "creditAccount": "Dal",
+      "amount": "Částka (Kč)",
+      "account": "Účet",
+      "debit": "Má dáti",
+      "credit": "Dal",
+      "balance": "Zůstatek",
+      "name": "Název",
+      "opening": "Počáteční stav",
+      "closing": "Konečný stav",
+      "kind": "Typ"
+    },
+    "accounts": {
+      "code": "Číslo účtu",
+      "name": "Název",
+      "add": "Přidat účet",
+      "addTitle": "Vlastní analytický účet",
+      "addHint": "Zadejte syntetický účet a analytiku, např. 518.010. Účtování dokladů zatím používá výchozí účty.",
+      "deactivate": "Vypnout",
+      "activate": "Zapnout"
+    },
+    "kinds": {
+      "A": "aktivní",
+      "P": "pasivní",
+      "N": "nákladový",
+      "V": "výnosový",
+      "Z": "závěrkový",
+      "U": "podrozvahový"
+    },
+    "errors": {
+      "accounting_disabled": "Účetnictví není zapnuté.",
+      "accounting_unavailable": "Účetnictví pro tuto firmu zatím není k dispozici.",
+      "period_lock_backwards": "Zámek nejde posunout na dřívější den.",
+      "period_lock_future": "Uzamknout jde jen den, který už skončil.",
+      "period_locked": "Toto období je uzamčené.",
+      "invalid_account": "Zkontrolujte číslo a název účtu.",
+      "invalid_date": "Neplatné datum.",
+      "invalid_range": "Neplatné období nebo číslo účtu.",
+      "unknown_synthetic_account": "Takový syntetický účet v rozvrhu není.",
+      "account_code_taken": "Účet s tímto číslem už existuje.",
+      "account_not_found": "Účet nebyl nalezen.",
+      "generic": "Něco se nepovedlo. Zkuste to prosím znovu."
+    }
   }
 }

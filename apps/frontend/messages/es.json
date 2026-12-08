@@ -8617,7 +8617,8 @@
     "netIncomeLink": "Después de impuestos",
     "sealedNote": "{count, plural, one {# documento con importes cifrados no está incluido} other {# documentos con importes cifrados no están incluidos}} en los totales.",
     "paymentAuditLink": "Auditoría de pagos",
-    "returnSummaryLink": "Resumen para la declaración de IVA / GST"
+    "returnSummaryLink": "Resumen para la declaración de IVA / GST",
+    "accountingLink": "Contabilidad"
   },
   "siteSearch": {
     "title": "Buscar en el sitio",
@@ -17914,5 +17915,124 @@
     "rateLimited": "Se han enviado demasiados enlaces. Inténtelo de nuevo dentro de una hora.",
     "failed": "No se pudo enviar el enlace. Inténtelo más tarde.",
     "dismiss": "Cerrar"
+  },
+  "accounting": {
+    "title": "Contabilidad por partida doble",
+    "intro": "Libro diario, libro mayor y balance de sumas y saldos a partir de sus facturas, gastos y pagos conciliados. Versión de prueba.",
+    "back": "Volver a informes",
+    "noTenant": "Primero elija una empresa.",
+    "loadError": "No se pudo cargar la contabilidad. Inténtelo de nuevo.",
+    "enable": {
+      "title": "Activar la contabilidad",
+      "body": "Creamos un plan de cuentas según el plan contable checo y podrá contabilizar sus documentos en el diario. Sus facturas y gastos no cambian.",
+      "button": "Activar",
+      "managersOnly": "Puede activarla el propietario o un administrador de la empresa."
+    },
+    "unavailable": {
+      "title": "Aún no disponible",
+      "body": "La contabilidad por partida doble está en prueba para empresas checas seleccionadas que llevan sus libros en CZK."
+    },
+    "disable": {
+      "button": "Desactivar la contabilidad",
+      "confirm": "¿Ocultar la contabilidad? Los asientos se conservan y vuelven al activarla de nuevo."
+    },
+    "sync": {
+      "button": "Contabilizar documentos",
+      "running": "Contabilizando…",
+      "done": "Contabilizados: {posted}, anulados: {reversed}, sin cambios: {unchanged}.",
+      "skipped": "{count, plural, one {# documento aún no se puede contabilizar:} other {# documentos aún no se pueden contabilizar:}}",
+      "hint": "Se puede repetir sin riesgo. Un documento modificado recibe un asiento de anulación y uno nuevo; los asientos existentes nunca se editan."
+    },
+    "sources": {
+      "invoice": "Factura",
+      "expense": "Gasto",
+      "bank_transaction": "Pago",
+      "cash_payment": "Efectivo"
+    },
+    "reasons": {
+      "amounts_sealed": "los importes están cifrados",
+      "rate_unavailable": "falta el tipo de cambio del ČNB",
+      "needs_review": "pendiente de revisión",
+      "currency_mismatch": "el pago está en otra moneda que el documento",
+      "unsupported_document": "este tipo de documento no se contabiliza",
+      "missing_date": "el documento no tiene fecha"
+    },
+    "lock": {
+      "label": "Cerrar el periodo hasta",
+      "button": "Cerrar",
+      "confirm": "¿Cerrar los libros hasta el {date}? El cierre no se puede deshacer. Las correcciones posteriores se contabilizan el primer día abierto.",
+      "current": "Cerrado hasta el {date}",
+      "none": "Ningún periodo cerrado",
+      "hint": "En un periodo cerrado ya no se añade nada. Las correcciones de documentos antiguos van al primer día abierto."
+    },
+    "viewsLabel": "Informes",
+    "views": {
+      "journal": "Libro diario",
+      "ledger": "Libro mayor",
+      "trial": "Sumas y saldos",
+      "accounts": "Plan de cuentas"
+    },
+    "range": {
+      "from": "Desde",
+      "to": "Hasta",
+      "account": "Cuenta",
+      "show": "Mostrar"
+    },
+    "empty": "No hay asientos en este periodo.",
+    "reversed": "anulado",
+    "prev": "Anterior",
+    "next": "Siguiente",
+    "pageOf": "Página {page} de {pages}",
+    "opening": "Saldo inicial",
+    "turnoverAndClosing": "Movimientos y saldo final",
+    "unbalanced": "Los movimientos del debe y del haber no coinciden. Avísenos, por favor.",
+    "total": "Total",
+    "cols": {
+      "number": "N.º",
+      "date": "Fecha",
+      "text": "Concepto",
+      "debitAccount": "Debe",
+      "creditAccount": "Haber",
+      "amount": "Importe (CZK)",
+      "account": "Cuenta",
+      "debit": "Debe",
+      "credit": "Haber",
+      "balance": "Saldo",
+      "name": "Nombre",
+      "opening": "Inicial",
+      "closing": "Final",
+      "kind": "Tipo"
+    },
+    "accounts": {
+      "code": "Número de cuenta",
+      "name": "Nombre",
+      "add": "Añadir cuenta",
+      "addTitle": "Subcuenta propia",
+      "addHint": "Indique la cuenta principal y un sufijo, p. ej. 518.010. Por ahora se contabiliza en las cuentas predeterminadas.",
+      "deactivate": "Desactivar",
+      "activate": "Activar"
+    },
+    "kinds": {
+      "A": "activo",
+      "P": "pasivo",
+      "N": "gasto",
+      "V": "ingreso",
+      "Z": "cierre",
+      "U": "de orden"
+    },
+    "errors": {
+      "accounting_disabled": "La contabilidad no está activada.",
+      "accounting_unavailable": "La contabilidad aún no está disponible para esta empresa.",
+      "period_lock_backwards": "El cierre no se puede mover a un día anterior.",
+      "period_lock_future": "Solo se puede cerrar un día que ya terminó.",
+      "period_locked": "Este periodo está cerrado.",
+      "invalid_account": "Revise el número y el nombre de la cuenta.",
+      "invalid_date": "Fecha no válida.",
+      "invalid_range": "Periodo o número de cuenta no válido.",
+      "unknown_synthetic_account": "Esa cuenta principal no existe en el plan.",
+      "account_code_taken": "Ya existe una cuenta con este número.",
+      "account_not_found": "Cuenta no encontrada.",
+      "generic": "Algo salió mal. Inténtelo de nuevo."
+    }
   }
 }

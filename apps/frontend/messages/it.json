@@ -8617,7 +8617,8 @@
     "netIncomeLink": "Al netto delle imposte",
     "sealedNote": "{count, plural, one {# documento con importi cifrati non è incluso} other {# documenti con importi cifrati non sono inclusi}} nei totali.",
     "paymentAuditLink": "Audit pagamenti",
-    "returnSummaryLink": "Riepilogo per la dichiarazione IVA / GST"
+    "returnSummaryLink": "Riepilogo per la dichiarazione IVA / GST",
+    "accountingLink": "Contabilità"
   },
   "siteSearch": {
     "title": "Cerca nel sito",
@@ -17914,5 +17915,124 @@
     "rateLimited": "Troppi link inviati. Riprovi tra un’ora.",
     "failed": "Impossibile inviare il link. Riprovi più tardi.",
     "dismiss": "Chiudi"
+  },
+  "accounting": {
+    "title": "Contabilità in partita doppia",
+    "intro": "Libro giornale, libro mastro e bilancio di verifica costruiti dalle sue fatture, spese e pagamenti abbinati. Versione di prova.",
+    "back": "Torna ai report",
+    "noTenant": "Scelga prima un’azienda.",
+    "loadError": "Impossibile caricare la contabilità. Riprovi.",
+    "enable": {
+      "title": "Attiva la contabilità",
+      "body": "Creiamo un piano dei conti secondo il piano dei conti ceco e potrà registrare i documenti nel giornale. Fatture e spese non cambiano.",
+      "button": "Attiva",
+      "managersOnly": "Può attivarla il titolare o un amministratore dell’azienda."
+    },
+    "unavailable": {
+      "title": "Non ancora disponibile",
+      "body": "La contabilità in partita doppia è in prova per alcune aziende ceche che tengono i libri in CZK."
+    },
+    "disable": {
+      "button": "Disattiva la contabilità",
+      "confirm": "Nascondere la contabilità? Le registrazioni restano salvate e tornano quando la riattiva."
+    },
+    "sync": {
+      "button": "Registra i documenti",
+      "running": "Registrazione…",
+      "done": "Registrati: {posted}, stornati: {reversed}, invariati: {unchanged}.",
+      "skipped": "{count, plural, one {# documento non si può ancora registrare:} other {# documenti non si possono ancora registrare:}}",
+      "hint": "Si può ripetere senza rischi. Un documento modificato riceve uno storno e una nuova registrazione; quelle esistenti non vengono mai modificate."
+    },
+    "sources": {
+      "invoice": "Fattura",
+      "expense": "Spesa",
+      "bank_transaction": "Pagamento",
+      "cash_payment": "Contanti"
+    },
+    "reasons": {
+      "amounts_sealed": "importi cifrati",
+      "rate_unavailable": "manca il cambio ČNB",
+      "needs_review": "in attesa di verifica",
+      "currency_mismatch": "pagamento in una valuta diversa dal documento",
+      "unsupported_document": "questo tipo di documento non si registra",
+      "missing_date": "il documento non ha una data"
+    },
+    "lock": {
+      "label": "Chiudi il periodo fino al",
+      "button": "Chiudi",
+      "confirm": "Chiudere i libri fino al {date}? La chiusura non si può annullare. Le correzioni successive vanno al primo giorno aperto.",
+      "current": "Chiuso fino al {date}",
+      "none": "Nessun periodo chiuso",
+      "hint": "In un periodo chiuso non si aggiunge più nulla. Le correzioni di documenti più vecchi vanno al primo giorno aperto."
+    },
+    "viewsLabel": "Report",
+    "views": {
+      "journal": "Libro giornale",
+      "ledger": "Libro mastro",
+      "trial": "Bilancio di verifica",
+      "accounts": "Piano dei conti"
+    },
+    "range": {
+      "from": "Dal",
+      "to": "Al",
+      "account": "Conto",
+      "show": "Mostra"
+    },
+    "empty": "Nessuna registrazione in questo periodo.",
+    "reversed": "stornato",
+    "prev": "Precedente",
+    "next": "Successiva",
+    "pageOf": "Pagina {page} di {pages}",
+    "opening": "Saldo iniziale",
+    "turnoverAndClosing": "Movimenti e saldo finale",
+    "unbalanced": "I movimenti in dare e in avere non coincidono. Ce lo segnali, per favore.",
+    "total": "Totale",
+    "cols": {
+      "number": "N.",
+      "date": "Data",
+      "text": "Descrizione",
+      "debitAccount": "Dare",
+      "creditAccount": "Avere",
+      "amount": "Importo (CZK)",
+      "account": "Conto",
+      "debit": "Dare",
+      "credit": "Avere",
+      "balance": "Saldo",
+      "name": "Nome",
+      "opening": "Iniziale",
+      "closing": "Finale",
+      "kind": "Tipo"
+    },
+    "accounts": {
+      "code": "Numero di conto",
+      "name": "Nome",
+      "add": "Aggiungi conto",
+      "addTitle": "Sottoconto personalizzato",
+      "addHint": "Indichi il conto principale e un suffisso, ad es. 518.010. Per ora si registra sui conti predefiniti.",
+      "deactivate": "Disattiva",
+      "activate": "Attiva"
+    },
+    "kinds": {
+      "A": "attivo",
+      "P": "passivo",
+      "N": "costo",
+      "V": "ricavo",
+      "Z": "chiusura",
+      "U": "d’ordine"
+    },
+    "errors": {
+      "accounting_disabled": "La contabilità non è attiva.",
+      "accounting_unavailable": "La contabilità non è ancora disponibile per questa azienda.",
+      "period_lock_backwards": "La chiusura non può tornare a un giorno precedente.",
+      "period_lock_future": "Si può chiudere solo un giorno già concluso.",
+      "period_locked": "Questo periodo è chiuso.",
+      "invalid_account": "Controlli numero e nome del conto.",
+      "invalid_date": "Data non valida.",
+      "invalid_range": "Periodo o numero di conto non valido.",
+      "unknown_synthetic_account": "Questo conto principale non esiste nel piano.",
+      "account_code_taken": "Esiste già un conto con questo numero.",
+      "account_not_found": "Conto non trovato.",
+      "generic": "Qualcosa è andato storto. Riprovi."
+    }
   }
 }

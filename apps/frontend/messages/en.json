@@ -8617,7 +8617,8 @@
     "netIncomeLink": "After taxes",
     "sealedNote": "{count, plural, one {# document with encrypted amounts is} other {# documents with encrypted amounts are}} not included in the totals.",
     "paymentAuditLink": "Payment audit",
-    "returnSummaryLink": "VAT / GST return summary"
+    "returnSummaryLink": "VAT / GST return summary",
+    "accountingLink": "Accounting"
   },
   "siteSearch": {
     "title": "Search the site",
@@ -18792,5 +18793,124 @@
     "rateLimited": "Too many links sent. Try again in an hour.",
     "failed": "Could not send the link. Try again later.",
     "dismiss": "Close"
+  },
+  "accounting": {
+    "title": "Double-entry accounting",
+    "intro": "Journal, general ledger and trial balance built from your invoices, expenses and matched payments. Preview.",
+    "back": "Back to reports",
+    "noTenant": "Pick a company first.",
+    "loadError": "Accounting could not be loaded. Please try again.",
+    "enable": {
+      "title": "Turn on accounting",
+      "body": "We set up a chart of accounts based on the Czech standard chart, and you can post your documents to the journal. Your invoices and expenses do not change.",
+      "button": "Turn on",
+      "managersOnly": "The company's owner or an admin can turn it on."
+    },
+    "unavailable": {
+      "title": "Not available yet",
+      "body": "Double-entry accounting is in a preview for selected Czech companies keeping their books in CZK."
+    },
+    "disable": {
+      "button": "Turn off accounting",
+      "confirm": "Hide accounting? Posted entries are kept and come back when you turn it on again."
+    },
+    "sync": {
+      "button": "Post documents",
+      "running": "Posting…",
+      "done": "Posted: {posted}, reversed: {reversed}, unchanged: {unchanged}.",
+      "skipped": "{count, plural, one {# document cannot be posted yet:} other {# documents cannot be posted yet:}}",
+      "hint": "Safe to run again. A changed document gets a reversal and a new entry; existing entries are never edited."
+    },
+    "sources": {
+      "invoice": "Invoice",
+      "expense": "Expense",
+      "bank_transaction": "Payment",
+      "cash_payment": "Cash"
+    },
+    "reasons": {
+      "amounts_sealed": "amounts are encrypted",
+      "rate_unavailable": "no ČNB exchange rate",
+      "needs_review": "waiting for review",
+      "currency_mismatch": "payment currency differs from the document",
+      "unsupported_document": "this document type is not posted",
+      "missing_date": "the document has no date"
+    },
+    "lock": {
+      "label": "Lock the period through",
+      "button": "Lock",
+      "confirm": "Lock the books through {date}? The lock cannot be moved back. Later corrections are posted on the first open day.",
+      "current": "Locked through {date}",
+      "none": "No period is locked",
+      "hint": "Nothing is added to a locked period. Corrections of older documents are posted on the first open day."
+    },
+    "viewsLabel": "Reports",
+    "views": {
+      "journal": "Journal",
+      "ledger": "General ledger",
+      "trial": "Trial balance",
+      "accounts": "Chart of accounts"
+    },
+    "range": {
+      "from": "From",
+      "to": "To",
+      "account": "Account",
+      "show": "Show"
+    },
+    "empty": "No entries in this period.",
+    "reversed": "reversed",
+    "prev": "Previous",
+    "next": "Next",
+    "pageOf": "Page {page} of {pages}",
+    "opening": "Opening balance",
+    "turnoverAndClosing": "Turnover and closing balance",
+    "unbalanced": "Debit and credit turnover do not match. Please let us know.",
+    "total": "Total",
+    "cols": {
+      "number": "No.",
+      "date": "Date",
+      "text": "Text",
+      "debitAccount": "Debit",
+      "creditAccount": "Credit",
+      "amount": "Amount (CZK)",
+      "account": "Account",
+      "debit": "Debit",
+      "credit": "Credit",
+      "balance": "Balance",
+      "name": "Name",
+      "opening": "Opening",
+      "closing": "Closing",
+      "kind": "Type"
+    },
+    "accounts": {
+      "code": "Account number",
+      "name": "Name",
+      "add": "Add account",
+      "addTitle": "Your own analytic account",
+      "addHint": "Enter the synthetic account and a suffix, e.g. 518.010. Posting still uses the default accounts for now.",
+      "deactivate": "Turn off",
+      "activate": "Turn on"
+    },
+    "kinds": {
+      "A": "asset",
+      "P": "liability",
+      "N": "expense",
+      "V": "revenue",
+      "Z": "closing",
+      "U": "off-balance"
+    },
+    "errors": {
+      "accounting_disabled": "Accounting is not turned on.",
+      "accounting_unavailable": "Accounting is not available for this company yet.",
+      "period_lock_backwards": "The lock cannot be moved to an earlier day.",
+      "period_lock_future": "You can only lock a day that has already ended.",
+      "period_locked": "This period is locked.",
+      "invalid_account": "Check the account number and name.",
+      "invalid_date": "Invalid date.",
+      "invalid_range": "Invalid period or account number.",
+      "unknown_synthetic_account": "There is no such synthetic account in the chart.",
+      "account_code_taken": "An account with this number already exists.",
+      "account_not_found": "Account not found.",
+      "generic": "Something went wrong. Please try again."
+    }
   }
 }

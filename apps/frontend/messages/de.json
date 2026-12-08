@@ -8617,7 +8617,8 @@
     "netIncomeLink": "Nach Steuern",
     "sealedNote": "{count, plural, one {# Beleg mit verschlüsselten Beträgen ist} other {# Belege mit verschlüsselten Beträgen sind}} nicht in den Summen enthalten.",
     "paymentAuditLink": "Zahlungsprüfung",
-    "returnSummaryLink": "Übersicht zur USt-/GST-Erklärung"
+    "returnSummaryLink": "Übersicht zur USt-/GST-Erklärung",
+    "accountingLink": "Buchhaltung"
   },
   "siteSearch": {
     "title": "Website durchsuchen",
@@ -18183,5 +18184,124 @@
     "rateLimited": "Zu viele Links gesendet. Versuchen Sie es in einer Stunde erneut.",
     "failed": "Der Link konnte nicht gesendet werden. Versuchen Sie es später erneut.",
     "dismiss": "Schließen"
+  },
+  "accounting": {
+    "title": "Doppelte Buchführung",
+    "intro": "Journal, Hauptbuch und Summen- und Saldenliste aus Ihren Rechnungen, Ausgaben und zugeordneten Zahlungen. Vorschau.",
+    "back": "Zurück zu den Berichten",
+    "noTenant": "Wählen Sie zuerst eine Firma.",
+    "loadError": "Die Buchhaltung konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
+    "enable": {
+      "title": "Buchhaltung einschalten",
+      "body": "Wir legen einen Kontenplan nach dem tschechischen Standardkontenrahmen an, und Sie können Ihre Belege ins Journal buchen. Rechnungen und Ausgaben bleiben unverändert.",
+      "button": "Einschalten",
+      "managersOnly": "Einschalten kann der Inhaber oder ein Administrator der Firma."
+    },
+    "unavailable": {
+      "title": "Noch nicht verfügbar",
+      "body": "Die doppelte Buchführung ist eine Vorschau für ausgewählte tschechische Firmen, die ihre Bücher in CZK führen."
+    },
+    "disable": {
+      "button": "Buchhaltung ausschalten",
+      "confirm": "Buchhaltung ausblenden? Gebuchte Einträge bleiben gespeichert und kommen beim Einschalten zurück."
+    },
+    "sync": {
+      "button": "Belege buchen",
+      "running": "Wird gebucht…",
+      "done": "Gebucht: {posted}, storniert: {reversed}, unverändert: {unchanged}.",
+      "skipped": "{count, plural, one {# Beleg kann noch nicht gebucht werden:} other {# Belege können noch nicht gebucht werden:}}",
+      "hint": "Kann beliebig oft laufen. Ein geänderter Beleg bekommt eine Stornobuchung und einen neuen Eintrag; bestehende Einträge werden nie geändert."
+    },
+    "sources": {
+      "invoice": "Rechnung",
+      "expense": "Ausgabe",
+      "bank_transaction": "Zahlung",
+      "cash_payment": "Bar"
+    },
+    "reasons": {
+      "amounts_sealed": "Beträge sind verschlüsselt",
+      "rate_unavailable": "kein ČNB-Kurs",
+      "needs_review": "wartet auf Prüfung",
+      "currency_mismatch": "Zahlung in anderer Währung als der Beleg",
+      "unsupported_document": "dieser Belegtyp wird nicht gebucht",
+      "missing_date": "der Beleg hat kein Datum"
+    },
+    "lock": {
+      "label": "Zeitraum sperren bis",
+      "button": "Sperren",
+      "confirm": "Bücher bis {date} sperren? Die Sperre lässt sich nicht zurücksetzen. Spätere Korrekturen werden am ersten offenen Tag gebucht.",
+      "current": "Gesperrt bis {date}",
+      "none": "Kein Zeitraum gesperrt",
+      "hint": "In einen gesperrten Zeitraum wird nichts mehr gebucht. Korrekturen älterer Belege landen am ersten offenen Tag."
+    },
+    "viewsLabel": "Berichte",
+    "views": {
+      "journal": "Journal",
+      "ledger": "Hauptbuch",
+      "trial": "Summen- und Saldenliste",
+      "accounts": "Kontenplan"
+    },
+    "range": {
+      "from": "Von",
+      "to": "Bis",
+      "account": "Konto",
+      "show": "Anzeigen"
+    },
+    "empty": "Keine Einträge in diesem Zeitraum.",
+    "reversed": "storniert",
+    "prev": "Zurück",
+    "next": "Weiter",
+    "pageOf": "Seite {page} von {pages}",
+    "opening": "Anfangssaldo",
+    "turnoverAndClosing": "Umsätze und Endsaldo",
+    "unbalanced": "Soll- und Habenumsätze stimmen nicht überein. Bitte geben Sie uns Bescheid.",
+    "total": "Summe",
+    "cols": {
+      "number": "Nr.",
+      "date": "Datum",
+      "text": "Text",
+      "debitAccount": "Soll",
+      "creditAccount": "Haben",
+      "amount": "Betrag (CZK)",
+      "account": "Konto",
+      "debit": "Soll",
+      "credit": "Haben",
+      "balance": "Saldo",
+      "name": "Bezeichnung",
+      "opening": "Anfang",
+      "closing": "Ende",
+      "kind": "Art"
+    },
+    "accounts": {
+      "code": "Kontonummer",
+      "name": "Bezeichnung",
+      "add": "Konto hinzufügen",
+      "addTitle": "Eigenes Unterkonto",
+      "addHint": "Geben Sie das Sachkonto und eine Endung ein, z. B. 518.010. Gebucht wird vorerst auf die Standardkonten.",
+      "deactivate": "Ausschalten",
+      "activate": "Einschalten"
+    },
+    "kinds": {
+      "A": "Aktiv",
+      "P": "Passiv",
+      "N": "Aufwand",
+      "V": "Ertrag",
+      "Z": "Abschluss",
+      "U": "außerbilanziell"
+    },
+    "errors": {
+      "accounting_disabled": "Die Buchhaltung ist nicht eingeschaltet.",
+      "accounting_unavailable": "Für diese Firma ist die Buchhaltung noch nicht verfügbar.",
+      "period_lock_backwards": "Die Sperre lässt sich nicht auf einen früheren Tag setzen.",
+      "period_lock_future": "Sperren lässt sich nur ein Tag, der schon vorbei ist.",
+      "period_locked": "Dieser Zeitraum ist gesperrt.",
+      "invalid_account": "Prüfen Sie Kontonummer und Bezeichnung.",
+      "invalid_date": "Ungültiges Datum.",
+      "invalid_range": "Ungültiger Zeitraum oder ungültige Kontonummer.",
+      "unknown_synthetic_account": "Dieses Sachkonto gibt es im Kontenplan nicht.",
+      "account_code_taken": "Ein Konto mit dieser Nummer gibt es schon.",
+      "account_not_found": "Konto nicht gefunden.",
+      "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
+    }
   }
 }
