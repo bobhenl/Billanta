@@ -13,6 +13,7 @@ import { lessonContent, lessonPublishedIn, SCHOOL_LESSONS } from '@/lib/school-l
 import { SITE_NAME } from '@/lib/site';
 import { switchBrandsFor } from '@/lib/switch';
 import { pricingMetaParams } from '@/lib/pricing-caps';
+import { homeFaqTexts } from '@/lib/marketing-facts';
 
 /** The page fills `{start}` and `{plus}` from the price list; the index has to as well. */
 const fillPrices = (text: string, params: Record<string, string>) => text.replace(/\{(\w+)\}/g, (all, key: string) => params[key] ?? all);
@@ -78,7 +79,7 @@ async function buildIndex(locale: string): Promise<Entry[]> {
   // A partly translated locale searches its catalog merged over English, the text its pages show.
   const m = (await loadMessages(locale as AppLocale)) as unknown as Messages;
   const features = m.featurePages.items as unknown as Record<string, FeatureText>;
-  const homeFaq = m.marketing.faq.items as unknown as Record<string, FaqText>;
+  const homeFaq = homeFaqTexts(locale, m.marketing.faq.items as unknown as Record<string, { q: string; a?: string }>);
   const entries: Entry[] = [
     entry('page', '/', m.marketing.seo.title, m.marketing.seo.description),
     entry('page', '/create-invoice', m.guestInvoice.seoTitle, m.guestInvoice.seoDescription),

@@ -124,8 +124,7 @@
       },
       "bankSync": {
         "title": "Platby z banky a PayPalu se spárují samy",
-        "fio": "Fio, jiná banka přes PSD2 nebo PayPal – zaplacené faktury se označí samy.",
-        "psd2": "Připojte svou banku přes PSD2, PayPal nebo Stripe – zaplacené faktury se označí samy.",
+        "fio": "Připojte Fio, PayPal nebo Stripe, nebo nahrajte výpis z jiné banky – zaplacené faktury se označí samy.",
         "other": "Připojte PayPal nebo Stripe, nebo nahrajte výpis ze své banky – zaplacené faktury se označí samy."
       },
       "reminders": {
@@ -213,7 +212,7 @@
         },
         "getPaid": {
           "title": "Platby se spárují samy",
-          "description": "Z Fio, jiné banky přes PSD2 nebo z PayPalu. U faktury hned vidíte, kolik vám zůstane po dani a odvodech.",
+          "description": "Z Fio, PayPalu, Stripe nebo z nahraného výpisu. U faktury hned vidíte, kolik vám zůstane po dani a odvodech.",
           "highlight": "Zůstane vám: čistá částka"
         }
       }
@@ -292,7 +291,11 @@
         },
         "countries": {
           "q": "Můžu Billantu používat i mimo Česko a Slovensko?",
-          "a": "Ano. Zaregistrovat se mohou i firmy z Rakouska, Kypru, Dánska, Estonska, Finska, Německa, Irska, Lotyšska, Litvy, Lucemburska, Malty, Nizozemska, Švédska, Velké Británie, USA, Kanady, Austrálie, Nového Zélandu, Singapuru a Hongkongu. Faktury mají daňová čísla, sazby DPH a jazyk dané země (nebo angličtinu) a v aplikaci je daňový kalendář té země. Opakované faktury, upomínky, párování plateb z banky, klientský portál i API fungují všude stejně. Německé firmy si stáhnou soubor XRechnung, ve Velké Británii, Irsku, Austrálii, na Novém Zélandu, v Kanadě a Singapuru uvidíte čísla pro své přiznání. ISDOC, české a slovenské daňové formuláře a exporty do Pohody a Money S3 jsou jen pro české a slovenské firmy."
+          "aNone": "Zatím ne. Zaregistrovat se teď můžete s firmou z Česka nebo Slovenska. Fakturovat ale můžete odběratelům kdekoli, v jejich jazyce a měně.",
+          "aOpen": "Ano. Zaregistrovat se mohou i firmy z těchto zemí: {countries}. Faktury mají daňová čísla, sazby DPH a jazyk dané země (nebo angličtinu) a v aplikaci je daňový kalendář té země. Opakované faktury, upomínky, párování plateb, klientský portál i API fungují všude stejně.",
+          "aXrechnung": "Německé firmy si stáhnou soubor XRechnung.",
+          "aReturns": "Čísla pro své přiznání uvidíte v těchto zemích: {countries}.",
+          "aOnly": "ISDOC, české a slovenské daňové formuláře a exporty do Pohody a Money S3 jsou jen pro české a slovenské firmy."
         },
         "isdoc": {
           "q": "Co je ISDOC a proč ho potřebuji?",
@@ -324,6 +327,16 @@
     "countryPicker": {
       "label": "Vaše země",
       "hint": "Příklady, funkce a ceny na webu se řídí zemí, ze které fakturujete."
+    },
+    "countryScope": {
+      "compare": "Srovnání se týká aplikací a cen pro firmy z této země: {market}.",
+      "compareLink": "Ceny pro zemi {country}",
+      "templates": "Šablony vycházejí z práva této země: {law}. Fakturujete z jiné země ({country})? Editor fakturu nastaví podle jejích pravidel.",
+      "templatesLink": "Vystavit fakturu ze země {country}",
+      "only": "Tato funkce je jen pro firmy z těchto zemí: {countries}.",
+      "ubl": "Firmy z jiných zemí místo toho exportují faktury ve formátu UBL.",
+      "qrNone": "Faktury ze země {country} zatím nemají platební QR kód. Odběratel zaplatí podle bankovních údajů na faktuře.",
+      "yourCountry": "Vaše země: {country}."
     }
   },
   "dashboard": {
@@ -6924,24 +6937,24 @@
       "bankMatching": {
         "name": "Párování plateb z banky",
         "title": "Automatické párování plateb s fakturami",
-        "description": "Příchozí platby se spárují s fakturami podle variabilního symbolu a částky. Z Fio banky, dalších bank přes PSD2 a z PayPalu se stahují samy, z ostatních bank nahrajete výpis v CSV.",
+        "description": "Příchozí platby se spárují s fakturami podle variabilního symbolu a částky. Z Fio banky, PayPalu a Stripe se stahují samy, z ostatních bank nahrajete výpis v CSV.",
         "lead": "Místo ručního odškrtávání zaplacených faktur aplikace platby přiřadí sama a fakturu označí jako zaplacenou.",
         "points": [
-          "Fio, další banky přes PSD2 a PayPal: platby se stahují samy",
+          "Fio, PayPal a Stripe: platby se stahují samy",
           "Kterákoli jiná banka: nahrání výpisu v CSV",
           "Párování podle variabilního symbolu, částky a měny",
           "Částečné platby se připíšou k faktuře jako dílčí úhrada",
           "Nespárované platby zůstanou k ručnímu přiřazení"
         ],
         "steps": [
-          "V sekci Banka připojíte účet (Fio, banku přes PSD2 nebo PayPal), případně nahrajete výpis v CSV.",
+          "V sekci Banka připojíte Fio, PayPal nebo Stripe, případně nahrajete výpis v CSV.",
           "Aplikace platby stáhne a spáruje s fakturami.",
           "Zkontrolujete zbylé nespárované platby a přiřadíte je ručně."
         ],
         "faq": [
           {
             "q": "Které banky jsou podporované?",
-            "a": "Fio napřímo přes své bezplatné API, další české, slovenské i zahraniční banky v EHP (včetně Revolutu a Wise) přes PSD2. Kterákoli banka také přes výpis v CSV: poznáme běžné exporty českých a slovenských bank, stačí datum, částka a měna."
+            "a": "Fio napřímo přes své bezplatné API. Kterákoli jiná banka přes výpis v CSV: poznáme běžné exporty českých a slovenských bank, jinak stačí datum, částka a měna."
           },
           {
             "q": "Může Billanta z mého účtu platit?",
@@ -7432,7 +7445,7 @@
       "bankSync": {
         "name": "Napojení na banku a PayPal",
         "title": "Automatické stahování plateb z banky a PayPalu",
-        "description": "Připojte Fio, jinou banku přes PSD2 nebo PayPal a příchozí platby se samy stáhnou a spárují s fakturami. Bez exportu a nahrávání výpisů.",
+        "description": "Připojte Fio, PayPal nebo Stripe a příchozí platby se samy stáhnou a spárují s fakturami. Bez exportu a nahrávání výpisů.",
         "lead": "Fio nabízí svým klientům bezplatné API. Stačí vytvořit token jen pro čtení a vložit ho do Billanty.",
         "points": [
           "Stahování příchozích plateb každou hodinu, nebo hned tlačítkem Synchronizovat",
@@ -7440,7 +7453,6 @@
           "Spárované faktury se označí jako zaplacené a přijde vám upozornění",
           "Každá platba se stáhne jen jednou, i když se období překrývají",
           "Účet můžete kdykoli pozastavit nebo odpojit",
-          "Ostatní banky (ČSOB, KB, Česká spořitelna, Tatra banka, Revolut, Wise a další banky v EHP) přes PSD2 se souhlasem uděleným přímo v bance",
           "PayPal přes Transaction Search API, i se strženým poplatkem, který se zapíše k faktuře"
         ],
         "steps": [
@@ -7459,7 +7471,7 @@
           },
           {
             "q": "A jiné banky?",
-            "a": "Přes PSD2. V sekci Banka zvolíte Připojit banku → Banka přes PSD2, vyberete banku a v jejím bankovnictví udělíte souhlas jen ke čtení. Napojení zajišťuje licencovaný poskytovatel Enable Banking. Souhlas platí 90 až 180 dní podle banky a před vypršením vám připomeneme obnovení. Kvůli limitům PSD2 se tyto účty stahují zhruba každých 6 hodin."
+            "a": "V sekci Banka nahrajete výpis v CSV. Poznáme běžné exporty českých a slovenských bank, u ostatních stačí datum, částka a měna."
           },
           {
             "q": "A platby přes PayPal?",

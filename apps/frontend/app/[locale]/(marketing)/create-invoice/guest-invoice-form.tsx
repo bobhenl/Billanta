@@ -24,7 +24,8 @@ import { CompanyLookup, fetchPublicCompanyHits } from '@/components/company-look
 import type { CompanyHit } from '@/lib/company-lookup';
 import { forgetGuestInvoices, nextGuestNumber, readGuestInvoices, rememberGuestInvoice, type GuestInvoiceBody } from '@/lib/guest-invoices';
 import { intlLocale } from '@/i18n/locales';
-import { readPublicCountry, writePublicCountry } from '@/lib/public-country';
+import { writePublicCountry } from '@/lib/public-country';
+import { useMarketingCountry } from '@/components/marketing-country';
 import { countryPack, defaultCountryFor, homeCurrencyForCountry, invoiceCurrencyOptions, isLegacyCountry, localized, sampleTaxId, standardVatRate, taxIdFields, vatRatesOn } from '@faktur/cz-compliance';
 import { useOpenCountries } from '@/lib/use-open-countries';
 
@@ -139,7 +140,9 @@ export function GuestInvoiceForm({ dictate = false }: { dictate?: boolean }) {
   // CZ / SK, or a pack country this deployment opened (EXTRA_COUNTRIES, asked from the browser: the page is static).
   const [sellerCountry, setSellerCountry] = useState<string>(locale === 'sk' ? 'SK' : 'CZ');
   const countryTouched = useRef(false);
-  const { open: packCountries } = useOpenCountries();
+  const { open: packCountries, loaded: packsLoaded } = useOpenCountries();
+  // The site's country (the header pick, else the CDN guess); null until the browser knows it.
+  const siteCountry = useMarketingCountry(locale === 'sk' ? 'SK' : 'CZ').chosen;
   const [currency, setCurrency] = useState(locale === 'sk' ? 'EUR' : 'CZK');
   const [paymentMethod, setPaymentMethod] = useState('bank_transfer');
   const [paymentLabel, setPaymentLabel] = useState('');
@@ -188,19 +191,18 @@ export function GuestInvoiceForm({ dictate = false }: { dictate?: boolean }) {
   };
   // US sales tax and Hong Kong have no national rate: no VAT switch, prices go out without tax.
   const noTax = pack != null && (pack.indirectTax.kind === 'none' || standardVatRate(sellerCountry, isoDate(new Date())) == null);
-  // The language's own country first once the list is in (an English visitor gets the British form), unless the visitor chose.
+  // Once the open countries are in, unless the visitor chose here: `?country=GB` (a country's sample
+  // invoice, a template page's note) if open, else the site's country, else the language's own
+  // (an English visitor gets the British form). Follows a later header pick too.
   useEffect(() => {
-    if (countryTouched.current || !packCountries.length) return;
-    // `?country=GB` from a country's sample invoice wins over the language, if that country is open,
-    // and so does a country the visitor picked before here or on /pricing.
+    if (countryTouched.current || !packsLoaded) return;
     const offered = ['CZ', 'SK', ...packCountries];
     const asked = new URLSearchParams(window.location.search).get('country')?.toUpperCase();
-    const saved = readPublicCountry();
     changeCountry(
-      asked && packCountries.includes(asked) ? asked : saved && offered.includes(saved) ? saved : defaultCountryFor(locale, offered)
+      asked && offered.includes(asked) ? asked : siteCountry && offered.includes(siteCountry) ? siteCountry : defaultCountryFor(locale, offered)
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [packCountries]);
+  }, [packsLoaded, packCountries, siteCountry]);
   // The setup cards follow what the country has, not its code: without a national VAT / GST the VAT question goes.
   const useCases = noTax ? NO_TAX_USE_CASES : USE_CASES;
   const packTax = pack && !noTax ? localized(pack.indirectTax.name, locale === 'cs' || locale === 'sk' ? locale : 'en') : null;

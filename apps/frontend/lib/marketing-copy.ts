@@ -24,16 +24,16 @@ export function qrVariant(country: string, packQr: readonly string[] | null | un
 }
 
 /**
- * How paid invoices get matched. The Fio connection is the Czech one; PSD2
- * (Enable Banking) covers the EEA list in `PSD2_COUNTRIES`; PayPal, Stripe and
- * statement upload work everywhere, which is what the rest of the world gets.
+ * How paid invoices get matched. Fio (a Czech bank with Slovak branches) has
+ * its own API; PayPal, Stripe and statement upload work everywhere. PSD2 over
+ * Enable Banking is not live yet, so the public site does not promise it:
+ * `PSD2_COUNTRIES` stays in cz-compliance for when it is.
  */
-export type BankVariant = 'fio' | 'psd2' | 'other';
+export type BankVariant = 'fio' | 'other';
 
-export function bankVariant(country: string, psd2Countries: readonly string[]): BankVariant {
+export function bankVariant(country: string): BankVariant {
   const code = country.toUpperCase();
-  if (code === 'CZ') return 'fio';
-  return psd2Countries.includes(code) ? 'psd2' : 'other';
+  return code === 'CZ' || code === 'SK' ? 'fio' : 'other';
 }
 
 /**
@@ -100,4 +100,47 @@ export function homeFaqKeys(country: string): HomeFaqKey[] {
   const code = country.toUpperCase();
   if (code === 'CZ' || code === 'SK') return [...HOME_FAQ];
   return HOME_FAQ.filter((k) => k !== 'slovakia' && k !== 'isdoc' && k !== 'ares');
+}
+
+/**
+ * Countries a public feature's Czech or Slovak content holds for. Feature
+ * pages and cards outside them say so (components/marketing-country-scope.tsx):
+ * ISDOC and the XML tax filings are offered to CZ and SK companies only, and
+ * "what you keep" needs the Czech sole-trader rules. The other feature pages
+ * work in every open country, or already say where they don't.
+ */
+const CZ_SK = ['CZ', 'SK'] as const;
+export const FEATURE_SCOPES: Readonly<Record<string, readonly string[]>> = {
+  isdoc: CZ_SK,
+  vat: CZ_SK,
+  taxEstimate: ['CZ']
+};
+
+/** Whether `country` is outside `scope`; no scope covers everyone. */
+export function outsideScope(country: string, scope: readonly string[] | undefined): boolean {
+  return !!scope?.length && !scope.includes(country.toUpperCase());
+}
+
+/** The law the invoice templates follow: Slovak on the sk pages, Czech in every other language (lib/public-tools.ts). */
+export const templateLawCountry = (locale: string): 'CZ' | 'SK' => (locale === 'sk' ? 'SK' : 'CZ');
+
+/** The market /compare describes: the Slovak apps on sk, the Czech ones elsewhere (marketOf in lib/competitors.ts). */
+export const compareMarketCountry = (locale: string): 'CZ' | 'SK' => (locale === 'sk' ? 'SK' : 'CZ');
+
+/**
+ * The parts of the homepage's "outside Czechia and Slovakia?" answer, from
+ * the pack countries this deployment opened (EXTRA_COUNTRIES). With none
+ * open the answer is "not yet", so the page never names a country nobody can
+ * sign up from, and an opened country shows up without a copy change.
+ */
+export type CountriesAnswer = { kind: 'none' } | { kind: 'open'; countries: string[]; xrechnung: boolean; returns: string[] };
+
+export function countriesAnswer(packs: readonly { code: string; xrechnung: boolean; returnForm: string | null }[]): CountriesAnswer {
+  if (!packs.length) return { kind: 'none' };
+  return {
+    kind: 'open',
+    countries: packs.map((p) => p.code),
+    xrechnung: packs.some((p) => p.xrechnung),
+    returns: packs.filter((p) => p.returnForm).map((p) => p.code)
+  };
 }

@@ -3,6 +3,8 @@ import { ArrowRight, LockKeyhole } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { FEATURE_PAGES } from '@/lib/feature-pages';
+import { FeatureCardNote } from '@/components/marketing-country-scope';
+import { marketingCountryFacts } from '@/lib/marketing-facts';
 import { jsonLd, publicPageMetadata } from '@/lib/seo';
 import { SITE_URL } from '@/lib/site';
 import { buttonClass } from '@/lib/ui-classes';
@@ -27,6 +29,8 @@ export default async function FeaturesIndexPage({ params }: { params: Promise<{ 
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('featurePages');
+  // Cards of Czech or Slovak-only features say so to a visitor from elsewhere; the server renders the locale's default country.
+  const { defaultCountry, facts } = marketingCountryFacts(locale);
 
   const structuredData = {
     '@context': 'https://schema.org',
@@ -75,6 +79,7 @@ export default async function FeaturesIndexPage({ params }: { params: Promise<{ 
                 />
               </h2>
               <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{t(`items.${key}.description`)}</p>
+              <FeatureCardNote feature={key} facts={facts} defaultCountry={defaultCountry} />
             </Link>
           </li>
         ))}

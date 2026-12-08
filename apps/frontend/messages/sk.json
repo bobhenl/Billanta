@@ -20,7 +20,7 @@
     "primaryNavigation": "Hlavná navigácia",
     "time": "Čas",
     "reports": "Reporty",
-    "activity": "História zmien"
+    "activity": "Záznam aktivít"
   },
   "theme": {
     "toggle": "Prepnúť motív",
@@ -124,8 +124,7 @@
       },
       "bankSync": {
         "title": "Platby z banky a PayPalu sa spárujú samy",
-        "fio": "Fio, iná banka cez PSD2 alebo PayPal – zaplatené faktúry sa označia samy.",
-        "psd2": "Pripojte svoju banku cez PSD2, PayPal alebo Stripe – zaplatené faktúry sa označia samy.",
+        "fio": "Pripojte Fio, PayPal alebo Stripe, alebo nahrajte výpis z inej banky – zaplatené faktúry sa označia samy.",
         "other": "Pripojte PayPal alebo Stripe, alebo nahrajte výpis zo svojej banky – zaplatené faktúry sa označia samy."
       },
       "reminders": {
@@ -213,7 +212,7 @@
         },
         "getPaid": {
           "title": "Platby sa spárujú samy",
-          "description": "Z Fio, inej banky cez PSD2 alebo z PayPalu. Pri faktúre hneď vidíte, koľko vám zostane po dani a odvodoch.",
+          "description": "Z Fio, PayPalu, Stripe alebo z nahratého výpisu. Pri faktúre hneď vidíte, koľko vám zostane po dani a odvodoch.",
           "highlight": "Zostane vám: čistá suma"
         }
       }
@@ -292,7 +291,11 @@
         },
         "countries": {
           "q": "Môžem Billantu používať aj mimo Slovenska a Česka?",
-          "a": "Áno. Zaregistrovať sa môžu aj firmy z Rakúska, Cypru, Dánska, Estónska, Fínska, Nemecka, Írska, Lotyšska, Litvy, Luxemburska, Malty, Holandska, Švédska, Veľkej Británie, USA, Kanady, Austrálie, Nového Zélandu, Singapuru a Hongkongu. Faktúry majú daňové čísla, sadzby DPH a jazyk danej krajiny (alebo angličtinu) a v aplikácii je daňový kalendár tej krajiny. Opakované faktúry, upomienky, párovanie platieb z banky, klientsky portál aj API fungujú všade rovnako. Nemecké firmy si stiahnu súbor XRechnung, vo Veľkej Británii, Írsku, Austrálii, na Novom Zélande, v Kanade a Singapure uvidíte čísla pre svoje priznanie. ISDOC, slovenské a české daňové formuláre a exporty do Pohody a Money S3 sú len pre slovenské a české firmy."
+          "aNone": "Zatiaľ nie. Zaregistrovať sa teraz môžete s firmou zo Slovenska alebo z Česka. Fakturovať však môžete odberateľom kdekoľvek, v ich jazyku a mene.",
+          "aOpen": "Áno. Zaregistrovať sa môžu aj firmy z týchto krajín: {countries}. Faktúry majú daňové čísla, sadzby DPH a jazyk danej krajiny (alebo angličtinu) a v aplikácii je daňový kalendár tej krajiny. Opakované faktúry, upomienky, párovanie platieb, klientsky portál aj API fungujú všade rovnako.",
+          "aXrechnung": "Nemecké firmy si stiahnu súbor XRechnung.",
+          "aReturns": "Čísla pre svoje priznanie uvidíte v týchto krajinách: {countries}.",
+          "aOnly": "ISDOC, slovenské a české daňové formuláre a exporty do Pohody a Money S3 sú len pre slovenské a české firmy."
         },
         "isdoc": {
           "q": "Čo je ISDOC a prečo ho potrebujem?",
@@ -324,6 +327,16 @@
     "countryPicker": {
       "label": "Vaša krajina",
       "hint": "Príklady, funkcie a ceny na webe sa riadia krajinou, z ktorej fakturujete."
+    },
+    "countryScope": {
+      "compare": "Porovnanie sa týka aplikácií a cien pre firmy z tejto krajiny: {market}.",
+      "compareLink": "Ceny pre krajinu {country}",
+      "templates": "Šablóny vychádzajú z práva tejto krajiny: {law}. Fakturujete z inej krajiny ({country})? Editor faktúru nastaví podľa jej pravidiel.",
+      "templatesLink": "Vystaviť faktúru z krajiny {country}",
+      "only": "Táto funkcia je len pre firmy z týchto krajín: {countries}.",
+      "ubl": "Firmy z iných krajín namiesto toho exportujú faktúry vo formáte UBL.",
+      "qrNone": "Faktúry z krajiny {country} zatiaľ nemajú platobný QR kód. Odberateľ zaplatí podľa bankových údajov na faktúre.",
+      "yourCountry": "Vaša krajina: {country}."
     }
   },
   "dashboard": {
@@ -1927,7 +1940,7 @@
           "description": "Prepínanie medzi firmami"
         },
         "activity": {
-          "title": "História zmien",
+          "title": "Záznam aktivít",
           "description": "Kto čo kedy zmenil"
         },
         "numbering": {
@@ -5051,7 +5064,7 @@
       "companies": "Firmy a živnosti",
       "addCompany": "Pridať firmu alebo živnosť",
       "manageCompanies": "Spravovať firmy",
-      "activity": "História zmien",
+      "activity": "Záznam aktivít",
       "referrals": "Pozvať a získať kredity",
       "website": "Web Billanty",
       "classroom": "Výučba",
@@ -6924,24 +6937,24 @@
       "bankMatching": {
         "name": "Párovanie platieb z banky",
         "title": "Automatické párovanie platieb s faktúrami",
-        "description": "Prichádzajúce platby sa spárujú s faktúrami podľa variabilného symbolu a sumy. Z Fio banky, ďalších bánk cez PSD2 a z PayPalu sa sťahujú samy, z ostatných bánk nahráte výpis v CSV.",
+        "description": "Prichádzajúce platby sa spárujú s faktúrami podľa variabilného symbolu a sumy. Z Fio banky, PayPalu a Stripe sa sťahujú samy, z ostatných bánk nahráte výpis v CSV.",
         "lead": "Namiesto ručného odškrtávania zaplatených faktúr aplikácia platby priradí sama a faktúru označí ako zaplatenú.",
         "points": [
-          "Fio, ďalšie banky cez PSD2 a PayPal: platby sa sťahujú samy",
+          "Fio, PayPal a Stripe: platby sa sťahujú samy",
           "Akákoľvek iná banka: nahratie výpisu v CSV",
           "Párovanie podľa variabilného symbolu, sumy a meny",
           "Čiastočné platby sa pripíšu k faktúre ako čiastková úhrada",
           "Nespárované platby zostanú na ručné priradenie"
         ],
         "steps": [
-          "V sekcii Banka pripojíte účet (Fio, banku cez PSD2 alebo PayPal), prípadne nahráte výpis v CSV.",
+          "V sekcii Banka pripojíte Fio, PayPal alebo Stripe, prípadne nahráte výpis v CSV.",
           "Aplikácia platby stiahne a spáruje s faktúrami.",
           "Skontrolujete zvyšné nespárované platby a priradíte ich ručne."
         ],
         "faq": [
           {
             "q": "Ktoré banky sú podporované?",
-            "a": "Fio priamo cez svoje bezplatné API, ďalšie slovenské, české aj zahraničné banky v EHP (vrátane Revolutu a Wise) cez PSD2. Akákoľvek banka aj cez výpis v CSV: poznáme bežné exporty slovenských a českých bánk, stačí dátum, suma a mena."
+            "a": "Fio priamo cez svoje bezplatné API. Akákoľvek iná banka cez výpis v CSV: poznáme bežné exporty slovenských a českých bánk, inak stačí dátum, suma a mena."
           },
           {
             "q": "Môže Billanta z môjho účtu platiť?",
@@ -7432,7 +7445,7 @@
       "bankSync": {
         "name": "Napojenie na banku a PayPal",
         "title": "Automatické sťahovanie platieb z banky a PayPalu",
-        "description": "Pripojte Fio, inú banku cez PSD2 alebo PayPal a prichádzajúce platby sa samy stiahnu a spárujú s faktúrami. Bez exportu a nahrávania výpisov.",
+        "description": "Pripojte Fio, PayPal alebo Stripe a prichádzajúce platby sa samy stiahnu a spárujú s faktúrami. Bez exportu a nahrávania výpisov.",
         "lead": "Fio ponúka svojim klientom bezplatné API. Stačí vytvoriť token len na čítanie a vložiť ho do Billanty.",
         "points": [
           "Sťahovanie prichádzajúcich platieb každú hodinu, alebo hneď tlačidlom Synchronizovať",
@@ -7440,7 +7453,6 @@
           "Spárované faktúry sa označia ako zaplatené a príde vám upozornenie",
           "Každá platba sa stiahne len raz, aj keď sa obdobia prekrývajú",
           "Účet môžete kedykoľvek pozastaviť alebo odpojiť",
-          "Ostatné banky (Tatra banka, SLSP, VÚB, ČSOB, Revolut, Wise a ďalšie banky v EHP) cez PSD2 so súhlasom udeleným priamo v banke",
           "PayPal cez Transaction Search API, aj so strhnutým poplatkom, ktorý sa zapíše k faktúre"
         ],
         "steps": [
@@ -7459,7 +7471,7 @@
           },
           {
             "q": "A iné banky?",
-            "a": "Cez PSD2. V sekcii Banka zvolíte Pripojiť banku → Banka cez PSD2, vyberiete banku a v jej internet bankingu udelíte súhlas len na čítanie. Napojenie zabezpečuje licencovaný poskytovateľ Enable Banking. Súhlas platí 90 až 180 dní podľa banky a pred vypršaním vám pripomenieme obnovenie. Pre limity PSD2 sa tieto účty sťahujú zhruba každých 6 hodín."
+            "a": "V sekcii Banka nahráte výpis v CSV. Poznáme bežné exporty slovenských a českých bánk, pri ostatných stačí dátum, suma a mena."
           },
           {
             "q": "A platby cez PayPal?",
@@ -8668,7 +8680,7 @@
     "contactColorPlain": "Farebný štítok kontaktu. Význam si určujete sami v detaile kontaktu."
   },
   "audit": {
-    "title": "História zmien",
+    "title": "Záznam aktivít",
     "description": "Kto čo kedy vo firme vytvoril, upravil, odoslal alebo zmazal.",
     "filterLabel": "Filtrovať podľa typu",
     "empty": "Zatiaľ žiadne zmeny.",

@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: SITE_NAME,
     short_name: SITE_NAME,
-    description: 'Invoicing for Czech and Slovak businesses: ISDOC, ARES, QR payments.',
+    description: 'Online invoicing for freelancers and small businesses.',
     start_url: '/cs/dashboard',
     display: 'standalone',
     background_color: '#0b0c14',

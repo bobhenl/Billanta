@@ -5,6 +5,9 @@ import { Link } from '@/i18n/navigation';
 import { RemindersLink } from '@/components/public-tools/payment-reminder';
 import { TemplateTabs } from '@/components/public-tools/invoice-template';
 import { CountrySampleInvoice } from '@/components/public-tools/country-sample-invoice';
+import { TemplatesCountryNote } from '@/components/marketing-country-scope';
+import { templateLawCountry } from '@/lib/marketing-copy';
+import { pricingCountries } from '@/lib/pricing-caps';
 import { isPublishedIn, TEMPLATES } from '@/lib/public-tools';
 import { toolPageMetadata } from '@/lib/public-tool-meta';
 import { routing } from '@/i18n/routing';
@@ -57,6 +60,7 @@ export default async function InvoiceTemplatesHub({ params }: { params: Promise<
       <TemplateTabs />
       <h1 className="max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">{t('indexTitle')}</h1>
       <p className="mt-3 max-w-2xl text-muted-foreground sm:text-lg">{t('indexLead')}</p>
+      <TemplatesCountryNote defaultCountry={pricingCountries(locale).defaultCountry} law={templateLawCountry(locale)} className="mt-4 max-w-2xl" />
       <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {templates.map((x) => {
           const Icon = x.icon;

@@ -7,6 +7,7 @@ import { countryInvoiceSample, countryPack, defaultCountryFor, formatIban, hasSa
 import { Link } from '@/i18n/navigation';
 import { intlLocale } from '@/i18n/locales';
 import { useOpenCountries } from '@/lib/use-open-countries';
+import { useMarketingCountry } from '@/components/marketing-country';
 import { buttonClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
 
@@ -30,7 +31,10 @@ export function CountrySampleInvoice() {
   // The visitor's clock decides "today" (and so the rates in force), set after mount like the guest form.
   useEffect(() => setToday(isoDay(new Date())), []);
 
-  const country = picked && open.includes(picked) ? picked : open.length ? defaultCountryFor(locale, open) : null;
+  // A pick here first, then the site's country (header pick or CDN guess), then the language's.
+  const site = useMarketingCountry('CZ');
+  const preferred = picked ?? site.chosen;
+  const country = preferred && open.includes(preferred) ? preferred : open.length ? defaultCountryFor(locale, open) : null;
   // The pack's labels exist in cs / sk / en; other site languages read the English ones.
   const lang = locale === 'cs' || locale === 'sk' ? locale : 'en';
   const sample = useMemo(() => (country && today ? countryInvoiceSample(country, today, lang) : null), [country, today, lang]);
@@ -45,7 +49,10 @@ export function CountrySampleInvoice() {
       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{t('lead')}</p>
       <label className="mt-4 flex flex-wrap items-center gap-2 text-sm font-medium">
         {t('country')}
-        <select className="min-h-10 rounded-md border border-input bg-background px-3 py-2 text-sm" value={country} onChange={(e) => setPicked(e.target.value)}>
+        <select className="min-h-10 rounded-md border border-input bg-background px-3 py-2 text-sm" value={country} onChange={(e) => {
+            setPicked(e.target.value);
+            site.pick(e.target.value);
+          }}>
           {open.map((c) => (
             <option key={c} value={c}>
               {names.of(c) ?? c}

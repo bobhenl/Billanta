@@ -43,13 +43,16 @@ export function WelcomeSetup({
   importApps,
   initialImportFrom,
   managesClients = false,
-  countries
+  countries,
+  suggestedCountry = null
 }: {
   initialModules: ModuleSet;
   /** `country` is the tax country; locked once an invoice was issued (the backend refuses a change then). */
   company: { ico: string; vatPayer: boolean; country: string; countryLocked: boolean };
   /** "Where is your business registered?": the active countries first, the rest shown as coming soon. */
   countries: { code: string; active: boolean }[];
+  /** The country the public site showed, for a company whose tax country is still unset. */
+  suggestedCountry?: string | null;
   importApps: { key: string; name: string }[];
   initialImportFrom: string | null;
   /** Ticked "Spravuji účetnictví pro klienty" at sign-up: land on the accountant profile, not the dashboard. */
@@ -61,7 +64,7 @@ export function WelcomeSetup({
   const tLookup = useTranslations('companyLookup');
   const locale = useLocale();
   const router = useRouter();
-  const [country, setCountry] = useState(company.country);
+  const [country, setCountry] = useState(suggestedCountry ?? company.country);
   const regionName = useMemo(() => {
     const names = new Intl.DisplayNames([locale], { type: 'region' });
     return (code: string) => names.of(code) ?? code;

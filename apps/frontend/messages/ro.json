@@ -20,7 +20,7 @@
     "primaryNavigation": "Navigare principală",
     "time": "Timp",
     "reports": "Rapoarte",
-    "activity": "Istoric modificări"
+    "activity": "Jurnal de activitate"
   },
   "theme": {
     "toggle": "Schimbați tema",
@@ -124,8 +124,7 @@
       },
       "bankSync": {
         "title": "Plățile din bancă și PayPal se asociază singure",
-        "fio": "Conectați Fio, altă bancă prin PSD2 sau PayPal – facturile plătite se marchează singure.",
-        "psd2": "Conectați-vă banca prin PSD2, PayPal sau Stripe – facturile plătite se marchează singure.",
+        "fio": "Conectați Fio, PayPal sau Stripe ori încărcați un extras de la orice altă bancă – facturile plătite se marchează singure.",
         "other": "Conectați PayPal sau Stripe ori încărcați un extras de la banca dvs. – facturile plătite se marchează singure."
       },
       "reminders": {
@@ -213,7 +212,7 @@
         },
         "getPaid": {
           "title": "Plățile se asociază singure",
-          "description": "Din Fio, altă bancă prin PSD2 sau PayPal. Fiecare factură arată cât vă rămâne după impozitul pe venit și contribuții.",
+          "description": "Din Fio, PayPal, Stripe sau dintr-un extras bancar încărcat. Fiecare factură arată cât vă rămâne după impozitul pe venit și contribuții.",
           "highlight": "Vă rămâne: suma netă"
         }
       }
@@ -292,7 +291,11 @@
         },
         "countries": {
           "q": "Pot folosi Billanta și în afara Cehiei și Slovaciei?",
-          "a": "Da. Se pot înregistra și firme din Austria, Cipru, Danemarca, Estonia, Finlanda, Germania, Irlanda, Letonia, Lituania, Luxemburg, Malta, Țările de Jos, Suedia, Regatul Unit, SUA, Canada, Australia, Noua Zeelandă, Singapore și Hong Kong. Facturile folosesc codurile fiscale, cotele de TVA și limba țării dvs. (sau engleza), iar în aplicație vedeți calendarul fiscal al țării dvs. Facturile recurente, reminderele, potrivirea plăților bancare, portalul clientului și API-ul funcționează la fel peste tot. Firmele germane pot descărca fișiere XRechnung, iar în Regatul Unit, Irlanda, Australia, Noua Zeelandă, Canada și Singapore vedeți sumele pentru declarația dvs. ISDOC, formularele fiscale cehe și slovace și exporturile pentru Pohoda și Money S3 sunt doar pentru firmele cehe și slovace."
+          "aNone": "Încă nu. Deocamdată vă puteți înregistra cu o firmă din Cehia sau Slovacia. Puteți totuși factura clienți de oriunde, în limba și moneda lor.",
+          "aOpen": "Da. Se pot înregistra și firme din aceste țări: {countries}. Facturile folosesc codurile fiscale, cotele de TVA și limba țării dvs. (sau engleza), iar în aplicație vedeți calendarul fiscal al țării dvs. Facturile recurente, reminderele, potrivirea plăților, portalul clientului și API-ul funcționează la fel peste tot.",
+          "aXrechnung": "Firmele germane pot descărca fișiere XRechnung.",
+          "aReturns": "Sumele pentru declarația dvs. le vedeți în aceste țări: {countries}.",
+          "aOnly": "ISDOC, formularele fiscale cehe și slovace și exporturile pentru Pohoda și Money S3 sunt doar pentru firmele cehe și slovace."
         },
         "isdoc": {
           "q": "Ce este ISDOC și de ce am nevoie de el?",
@@ -324,6 +327,16 @@
     "countryPicker": {
       "label": "Țara dvs.",
       "hint": "Exemplele, funcțiile și prețurile de pe site urmează țara din care facturați."
+    },
+    "countryScope": {
+      "compare": "Această comparație se referă la aplicații și prețuri pentru firmele din această țară: {market}.",
+      "compareLink": "Prețuri pentru {country}",
+      "templates": "Aceste șabloane urmează legislația acestei țări: {law}. Facturați din altă țară ({country})? Editorul pregătește factura după regulile acelei țări.",
+      "templatesLink": "Creați o factură din {country}",
+      "only": "Această funcție este doar pentru firmele din aceste țări: {countries}.",
+      "ubl": "Firmele din alte țări exportă în schimb facturile în format UBL.",
+      "qrNone": "Facturile din această țară ({country}) nu au încă un cod QR de plată. Clientul plătește pe baza datelor bancare de pe factură.",
+      "yourCountry": "Țara dvs.: {country}."
     }
   },
   "dashboard": {
@@ -1927,7 +1940,7 @@
           "description": "Mai multe firme cu o singură conectare, cu comutare rapidă."
         },
         "activity": {
-          "title": "Istoric modificări",
+          "title": "Jurnal de activitate",
           "description": "Cine a modificat ce și când: documente, contacte, firmă, echipă și chei."
         },
         "numbering": {
@@ -5051,7 +5064,7 @@
       "companies": "Firme",
       "addCompany": "Adăugați o firmă",
       "manageCompanies": "Gestionați firmele",
-      "activity": "Istoric modificări",
+      "activity": "Jurnal de activitate",
       "referrals": "Invitați și câștigați credite",
       "website": "Site-ul Billanta",
       "classroom": "Clasă",
@@ -6924,24 +6937,24 @@
       "bankMatching": {
         "name": "Potrivirea plăților bancare",
         "title": "Potrivirea automată a plăților cu facturile",
-        "description": "Plățile primite sunt potrivite cu facturile după simbolul variabil și sumă. Fio, alte bănci prin PSD2 și PayPal se sincronizează singure; pentru orice altă bancă încărcați un extras CSV.",
+        "description": "Plățile primite sunt potrivite cu facturile după simbolul variabil și sumă. Fio, PayPal și Stripe se sincronizează singure; pentru orice altă bancă încărcați un extras CSV.",
         "lead": "În loc să bifați manual facturile plătite, aplicația atribuie singură plățile și marchează factura ca plătită.",
         "points": [
-          "Fio banka: plățile primite se descarcă în fiecare oră prin API-ul oficial",
+          "Fio, PayPal și Stripe: plățile se descarcă singure",
           "Alte bănci: importul extrasului într-un format CSV simplu",
           "Potrivire după simbolul variabil, sumă și monedă",
           "Plățile parțiale se înregistrează pe factură ca plăți parțiale",
           "Plățile nepotrivite rămân pentru atribuire manuală"
         ],
         "steps": [
-          "În secțiunea Bancă, conectați un cont (Fio cu un token doar pentru citire, alte bănci prin PSD2 sau PayPal) ori încărcați un extras CSV de la bancă.",
+          "În secțiunea Bancă conectați Fio, PayPal sau Stripe ori încărcați un extras CSV.",
           "Aplicația descarcă plățile și le potrivește cu facturile.",
           "Verificați plățile rămase nepotrivite și atribuiți-le manual."
         ],
         "faq": [
           {
             "q": "Ce bănci sunt acceptate?",
-            "a": "Fio direct prin API-ul său gratuit, alte bănci cehe, slovace și din SEE (inclusiv Revolut și Wise) prin PSD2 (furnizor licențiat Enable Banking). Orice bancă și printr-un extras CSV: recunoaștem exporturile obișnuite ale băncilor cehe și slovace, iar data, suma și moneda sunt suficiente."
+            "a": "Fio direct prin API-ul său gratuit. Orice altă bancă printr-un extras CSV: recunoaștem exporturile obișnuite ale băncilor cehe și slovace, altfel sunt suficiente data, suma și moneda."
           },
           {
             "q": "Poate Billanta să facă plăți din contul meu?",
@@ -7432,7 +7445,7 @@
       "bankSync": {
         "name": "Sincronizare bancă și PayPal",
         "title": "Descărcarea automată a plăților din bancă și din PayPal",
-        "description": "Conectați Fio, o altă bancă prin PSD2 sau PayPal, iar plățile primite se descarcă și se potrivesc singure cu facturile. Fără exporturi sau încărcări de extrase.",
+        "description": "Conectați Fio, PayPal sau Stripe, iar plățile primite se descarcă și se potrivesc singure cu facturile. Fără exportul sau încărcarea extraselor.",
         "lead": "Fio oferă clienților săi un API gratuit. Creați un token doar pentru citire și lipiți-l în Billanta.",
         "points": [
           "Plățile primite se descarcă în fiecare oră sau imediat, cu Sincronizează acum",
@@ -7440,7 +7453,6 @@
           "Facturile potrivite sunt marcate ca plătite și primiți o notificare",
           "Fiecare plată se descarcă o singură dată, chiar dacă perioadele se suprapun",
           "Puteți suspenda sau deconecta contul oricând",
-          "Alte bănci (ČSOB, KB, Česká spořitelna, Tatra banka, Revolut, Wise și alte bănci din SEE) prin PSD2, cu acordul dat direct la bancă",
           "PayPal prin Transaction Search API, inclusiv comisionul reținut, înregistrat pe factură"
         ],
         "steps": [
@@ -7459,7 +7471,7 @@
           },
           {
             "q": "Ce se întâmplă cu alte bănci?",
-            "a": "Prin PSD2: în Bancă faceți clic pe Conectați o bancă, alegeți Bancă prin PSD2, selectați banca și acordați acces doar pentru citire în internet bankingul ei. Conexiunea trece prin furnizorul licențiat Enable Banking; acordul este valabil 90 până la 180 de zile, în funcție de bancă, și vă reamintim înainte să expire. Din cauza limitelor PSD2, aceste conturi se sincronizează aproximativ o dată la 6 ore."
+            "a": "În secțiunea Bancă încărcați un extras CSV. Recunoaștem exporturile obișnuite ale băncilor cehe și slovace, iar la alte bănci sunt suficiente data, suma și moneda."
           },
           {
             "q": "Și plățile PayPal?",
@@ -8668,7 +8680,7 @@
     "contactColorPlain": "Eticheta de culoare a clientului. Ce înseamnă decideți în detaliul clientului."
   },
   "audit": {
-    "title": "Istoric modificări",
+    "title": "Jurnal de activitate",
     "description": "Fiecare acțiune importantă din firmă: cine a creat, modificat, trimis sau șters ce și când, cu valoarea veche și cea nouă a fiecărei modificări.",
     "filterLabel": "Filtrați după tip",
     "empty": "Încă nu este nimic aici. De îndată ce dumneavoastră sau colegii modificați ceva, apare aici.",

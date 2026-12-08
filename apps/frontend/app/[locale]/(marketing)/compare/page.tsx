@@ -6,7 +6,9 @@ import { ChipRow, chipClass } from '@/components/chip-row';
 import { Link } from '@/i18n/navigation';
 import { brandsFor, comparedAtLabel, rowsFor } from '@/lib/competitors';
 import { breadcrumbLd, jsonLd, publicPageMetadata, webPageLd } from '@/lib/seo';
-import { compareEntryPrice } from '@/lib/pricing-caps';
+import { compareEntryPrice, pricingCountries } from '@/lib/pricing-caps';
+import { CompareCountryNote } from '@/components/marketing-country-scope';
+import { compareMarketCountry } from '@/lib/marketing-copy';
 import { SITE_NAME } from '@/lib/site';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
@@ -48,6 +50,8 @@ export default async function ComparePage({ params }: { params: Promise<{ locale
       <div className="max-w-2xl">
         <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">{t('title')}</h1>
         <p className="mt-3 text-muted-foreground sm:text-lg">{t('lead')}</p>
+        {/* The table is one market's apps and prices; a visitor from elsewhere is told so. */}
+        <CompareCountryNote defaultCountry={pricingCountries(locale).defaultCountry} market={compareMarketCountry(locale)} className="mt-4" />
       </div>
       {/* One swipe line on a phone, so the table starts right under the lead. */}
       <ChipRow label={t('brand.othersTitle')} className="mt-5">

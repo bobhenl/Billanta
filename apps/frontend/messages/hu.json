@@ -20,7 +20,7 @@
     "primaryNavigation": "Fő navigáció",
     "time": "Munkaidő",
     "reports": "Kimutatások",
-    "activity": "Változásnapló"
+    "activity": "Tevékenységnapló"
   },
   "theme": {
     "toggle": "Téma váltása",
@@ -124,8 +124,7 @@
       },
       "bankSync": {
         "title": "A banki és PayPal-befizetések maguktól párosulnak",
-        "fio": "Kapcsolja össze a Fio-t, más bankot PSD2-n keresztül vagy a PayPalt – a kifizetett számlák maguktól megjelölődnek.",
-        "psd2": "Kapcsolja össze a bankját PSD2-n keresztül, a PayPalt vagy a Stripe-ot – a kifizetett számlák maguktól megjelölődnek.",
+        "fio": "Kapcsolja össze a Fio-t, a PayPalt vagy a Stripe-ot, vagy töltsön fel kivonatot bármely más bankból – a kifizetett számlák maguktól megjelölődnek.",
         "other": "Kapcsolja össze a PayPalt vagy a Stripe-ot, vagy töltse fel a bankja kivonatát – a kifizetett számlák maguktól megjelölődnek."
       },
       "reminders": {
@@ -213,7 +212,7 @@
         },
         "getPaid": {
           "title": "A befizetések maguktól párosulnak",
-          "description": "Fio, más bank PSD2-n keresztül vagy PayPal. Minden számlánál látja, mennyi marad Önnek jövedelemadó és járulékok után.",
+          "description": "Fio, PayPal, Stripe vagy feltöltött bankkivonat. Minden számlánál látja, mennyi marad Önnek jövedelemadó és járulékok után.",
           "highlight": "Önnek marad: a nettó összeg"
         }
       }
@@ -292,7 +291,11 @@
         },
         "countries": {
           "q": "Használhatom a Billantát Csehországon és Szlovákián kívül is?",
-          "a": "Igen. Regisztrálhatnak cégek Ausztriából, Ciprusról, Dániából, Észtországból, Finnországból, Németországból, Írországból, Lettországból, Litvániából, Luxemburgból, Máltáról, Hollandiából, Svédországból, az Egyesült Királyságból, az USA-ból, Kanadából, Ausztráliából, Új-Zélandról, Szingapúrból és Hongkongból is. A számlákon az Ön országának adószámai, áfakulcsai és nyelve (vagy az angol) szerepel, és az alkalmazásban látja az országa adónaptárát. Az ismétlődő számlák, az emlékeztetők, a banki befizetések párosítása, az ügyfélportál és az API mindenhol ugyanúgy működik. A német cégek XRechnung-fájlokat tölthetnek le, az Egyesült Királyságban, Írországban, Ausztráliában, Új-Zélandon, Kanadában és Szingapúrban pedig látja a bevallásához szükséges összegeket. Az ISDOC, a cseh és szlovák adónyomtatványok, valamint a Pohoda és Money S3 exportok csak cseh és szlovák cégeknek érhetők el."
+          "aNone": "Még nem. Egyelőre cseh vagy szlovák céggel lehet regisztrálni. Számlázni viszont bárhol lévő ügyfeleknek is tud, az ő nyelvükön és pénznemükben.",
+          "aOpen": "Igen. Ezekből az országokból is regisztrálhatnak cégek: {countries}. A számlákon az Ön országának adószámai, áfakulcsai és nyelve (vagy az angol) szerepel, és az alkalmazásban látja az országa adónaptárát. Az ismétlődő számlák, az emlékeztetők, a befizetések párosítása, az ügyfélportál és az API mindenhol ugyanúgy működik.",
+          "aXrechnung": "A német cégek XRechnung-fájlokat tölthetnek le.",
+          "aReturns": "A bevallásához szükséges összegeket ezekben az országokban látja: {countries}.",
+          "aOnly": "ISDOC, a cseh és szlovák adónyomtatványok, valamint a Pohoda és Money S3 exportok csak cseh és szlovák cégeknek érhetők el."
         },
         "isdoc": {
           "q": "Mi az ISDOC, és miért van rá szükségem?",
@@ -324,6 +327,16 @@
     "countryPicker": {
       "label": "Az Ön országa",
       "hint": "A webhely példái, funkciói és árai ahhoz az országhoz igazodnak, ahonnan számláz."
+    },
+    "countryScope": {
+      "compare": "Ez az összehasonlítás ennek az országnak a cégeire vonatkozó alkalmazásokról és árakról szól: {market}.",
+      "compareLink": "Árak – {country}",
+      "templates": "Ezek a sablonok ennek az országnak a jogát követik: {law}. Másik országból számláz ({country})? A szerkesztő annak az országnak a szabályai szerint állítja be a számlát.",
+      "templatesLink": "Számla kiállítása – {country}",
+      "only": "Ez a funkció csak ezeknek az országoknak a cégeinek érhető el: {countries}.",
+      "ubl": "Más országok cégei helyette UBL formátumban exportálják a számlákat.",
+      "qrNone": "Ebből az országból ({country}) kiállított számlákon még nincs fizetési QR-kód. Az ügyfél a számlán lévő bankadatok alapján fizet.",
+      "yourCountry": "Az Ön országa: {country}."
     }
   },
   "dashboard": {
@@ -1927,7 +1940,7 @@
           "description": "Több cég egyetlen bejelentkezéssel, gyors váltással."
         },
         "activity": {
-          "title": "Változási előzmények",
+          "title": "Tevékenységnapló",
           "description": "Ki, mit és mikor módosított: bizonylatok, partnerek, cég, csapat és kulcsok."
         },
         "numbering": {
@@ -5051,7 +5064,7 @@
       "companies": "Cégek",
       "addCompany": "Cég hozzáadása",
       "manageCompanies": "Cégek kezelése",
-      "activity": "Változásnapló",
+      "activity": "Tevékenységnapló",
       "referrals": "Ajánljon minket, és szerezzen kreditet",
       "website": "A Billanta weboldala",
       "classroom": "Tanterem",
@@ -6924,24 +6937,24 @@
       "bankMatching": {
         "name": "Banki befizetések párosítása",
         "title": "Befizetések automatikus párosítása a számlákkal",
-        "description": "A beérkező befizetéseket változó szimbólum és összeg alapján párosítjuk a számlákkal. A Fio, más bankok PSD2-n keresztül és a PayPal maguktól szinkronizálnak; bármely más banknál töltsön fel CSV-kivonatot.",
+        "description": "A beérkező befizetéseket változó szimbólum és összeg alapján párosítjuk a számlákkal. A Fio, a PayPal és a Stripe maguktól szinkronizálnak; bármely más banknál töltsön fel CSV-kivonatot.",
         "lead": "Ahelyett, hogy kézzel pipálná ki a kifizetett számlákat, az alkalmazás maga rendeli hozzá a befizetéseket, és fizetettnek jelöli a számlát.",
         "points": [
-          "Fio banka: a beérkező befizetések óránként letöltődnek a hivatalos API-n keresztül",
+          "Fio, PayPal és Stripe: a befizetések maguktól letöltődnek",
           "Más bankok: kivonat importálása egyszerű CSV formátumban",
           "Párosítás változó szimbólum, összeg és pénznem alapján",
           "A részbefizetések részletfizetésként kerülnek a számlára",
           "A párosítatlan befizetések kézi hozzárendelésre várnak"
         ],
         "steps": [
-          "A Bank menüben kapcsoljon össze egy számlát (Fio csak olvasási tokennel, más bankok PSD2-n keresztül, vagy PayPal), vagy töltsön fel CSV-kivonatot a bankjából.",
+          "A Bank részben kapcsolja össze a Fio-t, a PayPalt vagy a Stripe-ot, vagy töltsön fel CSV-kivonatot.",
           "Az alkalmazás letölti a befizetéseket, és párosítja őket a számlákkal.",
           "Nézze át a maradék párosítatlan befizetéseket, és rendelje hozzá őket kézzel."
         ],
         "faq": [
           {
             "q": "Mely bankokat támogatják?",
-            "a": "A Fio-t közvetlenül az ingyenes API-ján keresztül, más cseh, szlovák és EGT-beli bankokat (a Revolutot és a Wise-t is) PSD2-n keresztül (engedélyezett szolgáltató: Enable Banking). Bármely bank CSV-kivonattal is működik: felismerjük a szokásos cseh és szlovák banki exportokat, és elég a dátum, az összeg és a pénznem."
+            "a": "A Fio közvetlenül, az ingyenes API-ján keresztül. Bármely más bank CSV-kivonattal: a cseh és szlovák bankok szokásos exportjait felismerjük, egyébként elég a dátum, az összeg és a pénznem."
           },
           {
             "q": "Indíthat a Billanta átutalást a számlámról?",
@@ -7432,7 +7445,7 @@
       "bankSync": {
         "name": "Bank- és PayPal-szinkronizálás",
         "title": "Befizetések automatikus letöltése a bankjából és a PayPalról",
-        "description": "Kapcsolja össze a Fio-t, más bankot PSD2-n keresztül vagy a PayPalt, és a beérkező befizetések maguktól letöltődnek és párosulnak a számlákkal. Nincs kivonatexportálás és -feltöltés.",
+        "description": "Kapcsolja össze a Fio-t, a PayPalt vagy a Stripe-ot, és a beérkező befizetések maguktól letöltődnek és párosulnak a számlákkal. Kivonatok exportálása és feltöltése nélkül.",
         "lead": "A Fio ingyenes API-t kínál ügyfeleinek. Hozzon létre egy csak olvasási tokent, és illessze be a Billantába.",
         "points": [
           "A beérkező befizetések óránként letöltődnek, vagy azonnal a Szinkronizálás most gombbal",
@@ -7440,7 +7453,6 @@
           "A párosított számlák fizetettként jelölődnek, Ön pedig értesítést kap",
           "Minden befizetés csak egyszer töltődik le, akkor is, ha az időszakok átfedik egymást",
           "A számla bármikor szüneteltethető vagy leválasztható",
-          "Más bankok (ČSOB, KB, Česká spořitelna, Tatra banka, Revolut, Wise és más EGT-beli bankok) PSD2-n keresztül, a hozzájárulást közvetlenül a banknál adja meg",
           "PayPal a Transaction Search API-n keresztül, a levont díjjal együtt, a számlára könyvelve"
         ],
         "steps": [
@@ -7459,7 +7471,7 @@
           },
           {
             "q": "És a többi bank?",
-            "a": "PSD2-n keresztül: a Bank menüben kattintson a Bank összekapcsolása gombra, válassza a Bank PSD2-n keresztül lehetőséget, jelölje ki a bankját, és a netbankjában adjon csak olvasási hozzáférést. A kapcsolat az engedélyezett Enable Banking szolgáltatón keresztül működik; a hozzájárulás banktól függően 90–180 napig érvényes, és lejárta előtt emlékeztetjük. A PSD2 korlátai miatt ezek a számlák nagyjából 6 óránként szinkronizálnak."
+            "a": "A Bank részben töltsön fel CSV-kivonatot. A cseh és szlovák bankok szokásos exportjait felismerjük, más bankoknál elég a dátum, az összeg és a pénznem."
           },
           {
             "q": "És a PayPal-befizetések?",
@@ -8668,7 +8680,7 @@
     "contactColorPlain": "A partner színcímkéje. Hogy mit jelent, azt Ön dönti el a partner adatlapján."
   },
   "audit": {
-    "title": "Változásnapló",
+    "title": "Tevékenységnapló",
     "description": "Minden fontos művelet a cégben: ki mit hozott létre, szerkesztett, küldött el vagy törölt és mikor, minden változás régi és új értékével.",
     "filterLabel": "Szűrés típus szerint",
     "empty": "Itt még nincs semmi. Amint Ön vagy a kollégái módosítanak valamit, itt megjelenik.",

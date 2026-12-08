@@ -20,7 +20,7 @@
     "primaryNavigation": "Primary navigation",
     "time": "Time",
     "reports": "Reports",
-    "activity": "Change history"
+    "activity": "Activity log"
   },
   "theme": {
     "toggle": "Toggle theme",
@@ -124,8 +124,7 @@
       },
       "bankSync": {
         "title": "Bank and PayPal payments match themselves",
-        "fio": "Fio, another bank over PSD2 or PayPal – paid invoices are marked on their own.",
-        "psd2": "Connect your bank over PSD2, PayPal or Stripe – paid invoices are marked on their own.",
+        "fio": "Connect Fio, PayPal or Stripe, or upload a statement from any other bank – paid invoices are marked on their own.",
         "other": "Connect PayPal or Stripe, or upload a statement from your bank – paid invoices are marked on their own."
       },
       "reminders": {
@@ -213,7 +212,7 @@
         },
         "getPaid": {
           "title": "Payments match themselves",
-          "description": "From Fio, another bank via PSD2 or PayPal. Each invoice shows what you keep after income tax and levies.",
+          "description": "From Fio, PayPal, Stripe or an uploaded bank statement. Each invoice shows what you keep after income tax and levies.",
           "highlight": "You keep: the net amount"
         }
       }
@@ -276,8 +275,8 @@
       "navLabel": "Footer links"
     },
     "seo": {
-      "title": "Billanta – free online invoicing for Czech and Slovak businesses",
-      "description": "Online invoicing for freelancers and companies in Czechia and Slovakia. An invoice in a minute, even by voice. Bank payments match themselves and reminders go out automatically. Start free."
+      "title": "Billanta – free online invoicing for freelancers and small businesses",
+      "description": "Online invoicing for freelancers and small businesses. An invoice in a minute, even by voice. Paid invoices are matched automatically and reminders go out on their own. Start free."
     },
     "faq": {
       "title": "Frequently asked questions",
@@ -292,7 +291,11 @@
         },
         "countries": {
           "q": "Can I use Billanta outside Czechia and Slovakia?",
-          "a": "Yes. Companies from Austria, Cyprus, Denmark, Estonia, Finland, Germany, Ireland, Latvia, Lithuania, Luxembourg, Malta, the Netherlands, Sweden, the UK, the US, Canada, Australia, New Zealand, Singapore and Hong Kong can sign up too. Invoices use your country's tax IDs, VAT rates and language (or English), and you see your country's tax calendar. Recurring invoices, reminders, bank payment matching, the client portal and the API work the same everywhere. German companies can download XRechnung files, and in the UK, Ireland, Australia, New Zealand, Canada and Singapore you see the figures for your return. ISDOC, the Czech and Slovak tax forms and the Pohoda and Money S3 exports are for Czech and Slovak companies only."
+          "aNone": "Not yet. For now you can sign up with a company registered in Czechia or Slovakia. You can still invoice customers anywhere, in their language and currency.",
+          "aOpen": "Yes. Companies from {countries} can sign up too. Invoices use your country’s tax IDs, VAT rates and language (or English), and you see your country’s tax calendar. Recurring invoices, reminders, payment matching, the client portal and the API work the same everywhere.",
+          "aXrechnung": "German companies can download XRechnung files.",
+          "aReturns": "In {countries} you see the figures for your return.",
+          "aOnly": "ISDOC, the Czech and Slovak tax forms and the Pohoda and Money S3 exports are for Czech and Slovak companies only."
         },
         "isdoc": {
           "q": "What is ISDOC and why do I need it?",
@@ -324,6 +327,16 @@
     "countryPicker": {
       "label": "Your country",
       "hint": "Examples, features and prices on this site follow the country you invoice from."
+    },
+    "countryScope": {
+      "compare": "This comparison covers apps and prices for companies in {market}.",
+      "compareLink": "Prices for {country}",
+      "templates": "These templates follow {law} law. Invoicing from {country}? The editor sets the invoice up by that country’s rules.",
+      "templatesLink": "Create an invoice from {country}",
+      "only": "This feature is for companies in {countries}.",
+      "ubl": "Companies from other countries export invoices as UBL instead.",
+      "qrNone": "Invoices from {country} carry no payment QR code yet. Your customer pays from the bank details on the invoice.",
+      "yourCountry": "Your country: {country}."
     }
   },
   "dashboard": {
@@ -1927,7 +1940,7 @@
           "description": "Switch between businesses"
         },
         "activity": {
-          "title": "Change history",
+          "title": "Activity log",
           "description": "Who changed what and when"
         },
         "numbering": {
@@ -5051,7 +5064,7 @@
       "companies": "Businesses",
       "addCompany": "Add a business",
       "manageCompanies": "Manage companies",
-      "activity": "Change history",
+      "activity": "Activity log",
       "referrals": "Invite and earn credits",
       "website": "Billanta website",
       "classroom": "Classroom",
@@ -6924,24 +6937,24 @@
       "bankMatching": {
         "name": "Bank payment matching",
         "title": "Automatic matching of payments to invoices",
-        "description": "Incoming payments are matched to invoices by variable symbol and amount. Fio, other banks over PSD2 and PayPal sync by themselves; for any other bank, upload a CSV statement.",
+        "description": "Incoming payments are matched to invoices by variable symbol and amount. Fio, PayPal and Stripe sync by themselves; for any other bank, upload a CSV statement.",
         "lead": "Instead of ticking off paid invoices by hand, the app assigns payments itself and marks the invoice paid.",
         "points": [
-          "Fio, other banks over PSD2 and PayPal: payments download on their own",
+          "Fio, PayPal and Stripe: payments download on their own",
           "Any other bank: upload a CSV statement",
           "Matching by variable symbol, amount and currency",
           "Partial payments are recorded on the invoice as part-payments",
           "Unmatched payments stay for manual assignment"
         ],
         "steps": [
-          "In Bank, connect an account (Fio, a bank over PSD2 or PayPal), or upload a CSV statement.",
+          "In Bank, connect Fio, PayPal or Stripe, or upload a CSV statement.",
           "The app downloads the payments and matches them to invoices.",
           "Review the remaining unmatched payments and assign them by hand."
         ],
         "faq": [
           {
             "q": "Which banks are supported?",
-            "a": "Fio directly over its free API, other Czech, Slovak and EEA banks (Revolut and Wise included) over PSD2. Any bank also via a CSV statement: we recognise the usual Czech and Slovak bank exports, and date, amount and currency are enough."
+            "a": "Fio directly over its free API. Any other bank via a CSV statement: we recognise the usual Czech and Slovak bank exports, and date, amount and currency are enough."
           },
           {
             "q": "Can Billanta make payments from my account?",
@@ -7432,7 +7445,7 @@
       "bankSync": {
         "name": "Bank and PayPal sync",
         "title": "Automatic payment download from your bank and PayPal",
-        "description": "Connect Fio, another bank over PSD2 or PayPal, and incoming payments download and match to invoices by themselves. No statement exports or uploads.",
+        "description": "Connect Fio, PayPal or Stripe, and incoming payments download and match to invoices by themselves. No statement exports or uploads.",
         "lead": "Fio offers its clients a free API. Create a read-only token and paste it into Billanta.",
         "points": [
           "Incoming payments downloaded every hour, or right away with Sync now",
@@ -7440,7 +7453,6 @@
           "Matched invoices are marked paid and you get a notification",
           "Each payment is downloaded only once, even when periods overlap",
           "Pause or disconnect the account any time",
-          "Other banks (ČSOB, KB, Česká spořitelna, Tatra banka, Revolut, Wise and other EEA banks) over PSD2, with consent given at the bank itself",
           "PayPal over the Transaction Search API, including the fee it kept, booked on the invoice"
         ],
         "steps": [
@@ -7459,7 +7471,7 @@
           },
           {
             "q": "What about other banks?",
-            "a": "Over PSD2. In Bank choose Connect a bank → Bank over PSD2, pick your bank and grant read-only access in its online banking. The connection runs through the licensed provider Enable Banking. Consent lasts 90 to 180 days depending on the bank and we remind you before it runs out. Because of PSD2 limits these accounts sync about every 6 hours."
+            "a": "Upload a CSV statement in Bank. We recognise the usual Czech and Slovak bank exports, and for other banks date, amount and currency are enough."
           },
           {
             "q": "And PayPal payments?",
@@ -8668,7 +8680,7 @@
     "contactColorPlain": "The contact's colour label. You decide what it means in the contact detail."
   },
   "audit": {
-    "title": "Change history",
+    "title": "Activity log",
     "description": "Who created, edited, sent or deleted what in the company, and when.",
     "filterLabel": "Filter by type",
     "empty": "No changes yet.",

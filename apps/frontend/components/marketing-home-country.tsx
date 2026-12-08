@@ -5,7 +5,7 @@ import { BellRing, FileSpreadsheet, Mic, QrCode, RefreshCw, Repeat, Receipt, Use
 import { useTranslations } from 'next-intl';
 import { useMarketingCountry } from '@/components/marketing-country';
 import { FaqAccordion } from '@/components/segment-page';
-import { featureDescriptionKey, featureTitleKey, homeFaqKeys, homeFeatureKeys, type HomeFeatureKey } from '@/lib/marketing-copy';
+import { featureDescriptionKey, featureTitleKey, homeFaqKeys, homeFeatureKeys, type HomeFaqKey, type HomeFeatureKey } from '@/lib/marketing-copy';
 import type { MarketingCountryFacts } from '@/lib/marketing-facts';
 
 type Icon = ComponentType<{ className?: string }>;
@@ -65,9 +65,10 @@ export function HomeFeatures(props: Props) {
  * picks another country sees its own price and drops the Czech/Slovak-only
  * questions.
  */
-export function HomeFaq(props: Props & { className?: string }) {
+export function HomeFaq(props: Props & { answers: Partial<Record<HomeFaqKey, string>>; className?: string }) {
   const t = useTranslations('marketing.faq.items');
   const { country, f } = useFacts(props);
-  const faq = homeFaqKeys(country).map((key) => ({ q: t(`${key}.q`), a: t(`${key}.a`, { price: f.fromPrice }) }));
+  // `answers`: the ones the server puts together (the open countries), as the FAQPage markup quotes them.
+  const faq = homeFaqKeys(country).map((key) => ({ q: t(`${key}.q`), a: props.answers[key] ?? t(`${key}.a`, { price: f.fromPrice }) }));
   return <FaqAccordion faq={faq} className={props.className} />;
 }

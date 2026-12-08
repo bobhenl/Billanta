@@ -4,6 +4,8 @@ import { Check } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { DemoCta } from '@/components/demo/demo-cta';
+import { FeatureCountryNote } from '@/components/marketing-country-scope';
+import { marketingCountryFacts } from '@/lib/marketing-facts';
 import { FEATURE_LINKS, FEATURE_PAGES, featureDemo, getFeaturePage, relatedFeaturePages, type FeatureLink } from '@/lib/feature-pages';
 import { getCalculator, getGuide, getReminder, getTemplate, isPublishedIn } from '@/lib/public-tools';
 import { jsonLd, publicPageMetadata } from '@/lib/seo';
@@ -102,6 +104,7 @@ export default async function FeaturePage({ params }: { params: Promise<Params> 
     ? (await Promise.all(curated.map((l) => resolveLink(l, locale)))).filter((l): l is ResolvedLink => l !== null)
     : relatedFeaturePages(slug).map((r) => ({ href: `/features/${r.slug}`, label: t(`items.${r.key}.name`) }));
   const linksTitle = t(curated ? 'linksTitle' : 'relatedTitle');
+  const { defaultCountry, facts } = marketingCountryFacts(locale);
 
   const structuredData = [
     {
@@ -134,6 +137,7 @@ export default async function FeaturePage({ params }: { params: Promise<Params> 
       <div className="mt-4">
         <h1 className="max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">{t(`${k}.title`)}</h1>
         <p className="mt-3 max-w-2xl text-muted-foreground sm:text-lg">{t(`${k}.lead`)}</p>
+        <FeatureCountryNote feature={feature.key} facts={facts} defaultCountry={defaultCountry} className="mt-4 max-w-2xl" />
       </div>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-2">

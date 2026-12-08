@@ -7,6 +7,7 @@ import { glossaryText } from '@/lib/glossary-content';
 import { DOCUMENT_LANGUAGES } from '@faktur/cz-compliance';
 import { addonFaqParams, BANK_TRANSFER_SURCHARGE_PERCENT, COMPARISON, formatPlanPrice, PLANS, type PlanCurrency } from '@/lib/plans';
 import type { PriceTier } from '@/lib/plan-currencies';
+import { homeFaqTexts } from '@/lib/marketing-facts';
 import { marketingFromPrice, pricingCaps } from '@/lib/pricing-caps';
 import { compareRowApplies, planLines, planPrice, type PricingCurrency } from '@/lib/pricing-country';
 import { CALCULATORS, GUIDES, GUIDES_HUB_LOCALES } from '@/lib/public-tools';
@@ -300,7 +301,7 @@ function faqs(locale: string): string[] {
     ...addonFaqParams(currency, locale)
   };
   const groups: [path: string, faq: Faq][] = [
-    ['/', Object.values(m.marketing.faq.items as Record<string, { q: string; a: string }>)],
+    ['/', homeFaqTexts(locale, m.marketing.faq.items as unknown as Record<string, { q: string; a?: string }>)],
     ['/pricing', m.pricing.faq.items as Faq],
     ['/create-invoice', m.guestInvoice.faq.items as Faq],
     ['/for-accountants', m.accountants.faq as Faq]

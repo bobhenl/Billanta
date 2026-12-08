@@ -1,14 +1,18 @@
 // Run with `pnpm --filter @faktur/frontend test` (node --test, scripts/test-alias.mjs).
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { PSD2_COUNTRIES } from '@faktur/cz-compliance';
 import {
+  FEATURE_SCOPES,
   bankVariant,
+  compareMarketCountry,
+  countriesAnswer,
   featureDescriptionKey,
   featureTitleKey,
   homeFaqKeys,
   homeFeatureKeys,
+  outsideScope,
   qrVariant,
+  templateLawCountry,
   vatVariant
 } from '@/lib/marketing-copy';
 import { COUNTRY_COOKIE, cleanCountry, countryCookieString, readCountryCookie, resolveMarketingCountry } from '@/lib/marketing-country';
@@ -89,15 +93,16 @@ describe('QR line', () => {
 });
 
 describe('bank sync line', () => {
-  it('mentions Fio for Czechia only', () => {
-    assert.equal(bankVariant('CZ', PSD2_COUNTRIES), 'fio');
-    assert.equal(bankVariant('SK', PSD2_COUNTRIES), 'psd2');
+  it('mentions Fio for Czechia and Slovakia', () => {
+    assert.equal(bankVariant('CZ'), 'fio');
+    assert.equal(bankVariant('sk'), 'fio');
   });
 
-  it('promises PSD2 inside its country list, the generic line elsewhere', () => {
-    assert.equal(bankVariant('DE', PSD2_COUNTRIES), 'psd2');
-    assert.equal(bankVariant('GB', PSD2_COUNTRIES), 'other');
-    assert.equal(bankVariant('US', PSD2_COUNTRIES), 'other');
+  it('never promises PSD2, not even inside the PSD2 country list', () => {
+    assert.equal(bankVariant('DE'), 'other');
+    assert.equal(bankVariant('AT'), 'other');
+    assert.equal(bankVariant('GB'), 'other');
+    assert.equal(bankVariant('US'), 'other');
   });
 });
 
@@ -149,8 +154,8 @@ describe('marketingCountryFacts (real country packs)', async () => {
 
   it('wires each country to its own QR, bank and tax facts', () => {
     assert.deepEqual([facts.CZ!.qr, facts.CZ!.bank, facts.CZ!.vat?.kind, facts.CZ!.netIncome], ['cz', 'fio', 'cz', true]);
-    assert.deepEqual([facts.SK!.qr, facts.SK!.bank, facts.SK!.vat?.kind, facts.SK!.netIncome], ['sk', 'psd2', 'sk', false]);
-    assert.deepEqual([facts.DE!.qr, facts.DE!.bank, facts.DE!.vat], ['epc', 'psd2', null]);
+    assert.deepEqual([facts.SK!.qr, facts.SK!.bank, facts.SK!.vat?.kind, facts.SK!.netIncome], ['sk', 'fio', 'sk', false]);
+    assert.deepEqual([facts.DE!.qr, facts.DE!.bank, facts.DE!.vat], ['epc', 'other', null]);
     assert.deepEqual([facts.GB!.qr, facts.GB!.bank, facts.GB!.vat], [null, 'other', { kind: 'pack', form: 'VAT100' }]);
   });
 
@@ -160,5 +165,55 @@ describe('marketingCountryFacts (real country packs)', async () => {
     assert.match(facts.DE!.amount, /€$/);
     assert.notEqual(facts.GB!.customer, facts.DE!.customer);
     assert.match(facts.DE!.number, /^\d{4}-0004$/);
+  });
+});
+
+describe('CZ / SK only features', () => {
+  it('flags a country outside the feature’s list, case-insensitively', () => {
+    assert.equal(outsideScope('de', FEATURE_SCOPES.isdoc), true);
+    assert.equal(outsideScope('sk', FEATURE_SCOPES.isdoc), false);
+    assert.equal(outsideScope('SK', FEATURE_SCOPES.taxEstimate), true);
+    assert.equal(outsideScope('CZ', FEATURE_SCOPES.taxEstimate), false);
+  });
+
+  it('leaves a feature without a scope alone everywhere', () => {
+    assert.equal(outsideScope('US', FEATURE_SCOPES.qr), false);
+    assert.equal(outsideScope('US', []), false);
+  });
+
+  it('labels the templates and the comparison with the locale’s own market', () => {
+    assert.deepEqual([templateLawCountry('sk'), templateLawCountry('cs'), templateLawCountry('de')], ['SK', 'CZ', 'CZ']);
+    assert.deepEqual([compareMarketCountry('sk'), compareMarketCountry('en')], ['SK', 'CZ']);
+  });
+});
+
+describe('"Outside Czechia and Slovakia?" answer', () => {
+  it('says no while no pack country is open', () => {
+    assert.deepEqual(countriesAnswer([]), { kind: 'none' });
+  });
+
+  it('names only the open countries, XRechnung only with Germany, returns only for packs with a form', () => {
+    assert.deepEqual(
+      countriesAnswer([
+        { code: 'AT', xrechnung: false, returnForm: null },
+        { code: 'GB', xrechnung: false, returnForm: 'VAT100' }
+      ]),
+      { kind: 'open', countries: ['AT', 'GB'], xrechnung: false, returns: ['GB'] }
+    );
+    assert.equal((countriesAnswer([{ code: 'DE', xrechnung: true, returnForm: null }]) as { xrechnung: boolean }).xrechnung, true);
+  });
+
+  it('follows EXTRA_COUNTRIES at render time', async () => {
+    const { homeCountriesAnswer } = await import('@/lib/marketing-facts');
+    const text = { q: 'q', aNone: 'NONE', aOpen: 'OPEN {countries}.', aXrechnung: 'XR.', aReturns: 'RET {countries}.', aOnly: 'ONLY.' };
+    const saved = process.env.EXTRA_COUNTRIES;
+    try {
+      process.env.EXTRA_COUNTRIES = '';
+      assert.equal(homeCountriesAnswer('en', text), 'NONE');
+      process.env.EXTRA_COUNTRIES = 'AT,GB';
+      assert.equal(homeCountriesAnswer('en', text), 'OPEN Austria and United Kingdom. RET United Kingdom. ONLY.');
+    } finally {
+      process.env.EXTRA_COUNTRIES = saved;
+    }
   });
 });

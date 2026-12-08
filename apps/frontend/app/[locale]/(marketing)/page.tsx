@@ -8,9 +8,10 @@ import { Link } from '@/i18n/navigation';
 import { routing } from '@/i18n/routing';
 import { MarketingHeroSlides } from '@/components/marketing-hero-slides';
 import { HomeFaq, HomeFeatures } from '@/components/marketing-home-country';
+import { CompareCountryNote } from '@/components/marketing-country-scope';
 import { TEASER_ROW_KEYS, brandsFor, comparedAtLabel, rowsFor } from '@/lib/competitors';
-import { homeFaqKeys } from '@/lib/marketing-copy';
-import { marketingCountryFacts } from '@/lib/marketing-facts';
+import { compareMarketCountry, homeFaqKeys } from '@/lib/marketing-copy';
+import { homeCountriesAnswer, marketingCountryFacts, type CountriesAnswerText } from '@/lib/marketing-facts';
 import { compareEntryPrice } from '@/lib/pricing-caps';
 import { jsonLd, organizationLd, publicPageMetadata } from '@/lib/seo';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
@@ -71,6 +72,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const { defaultCountry, facts } = marketingCountryFacts(locale);
   const faqParams = { price: facts[defaultCountry]!.fromPrice };
   const faqKeys = homeFaqKeys(defaultCountry);
+  // Built from the countries open at run time; the accordion gets the same string.
+  const faqAnswers = { countries: homeCountriesAnswer(locale, t.raw('faq.items.countries') as CountriesAnswerText) };
   // The comparison teaser's Billanta entry price, as on /compare.
   const entryPrice = compareEntryPrice(locale);
   const TEASER_ROWS = rowsFor(locale).filter((r) => (TEASER_ROW_KEYS as readonly string[]).includes(r.key));
@@ -102,7 +105,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       mainEntity: faqKeys.map((key) => ({
         '@type': 'Question',
         name: t(`faq.items.${key}.q`),
-        acceptedAnswer: { '@type': 'Answer', text: t(`faq.items.${key}.a`, faqParams) }
+        acceptedAnswer: { '@type': 'Answer', text: key === 'countries' ? faqAnswers.countries : t(`faq.items.${key}.a`, faqParams) }
       }))
     }
   ];
@@ -170,6 +173,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <section id="compare" className="scroll-mt-16 border-b border-border py-12 sm:py-16">
         <div className="container">
           <SectionHeading title={t('compare.title')} lead={t('compare.lead')} />
+          <CompareCountryNote defaultCountry={defaultCountry} market={compareMarketCountry(locale)} className="mt-4" />
           <div className="mt-8 space-y-3 sm:hidden">
             {TEASER_ROWS.map(({ key: row, good }) => (
               <div key={row} className="rounded-xl border border-border bg-card p-3">
@@ -235,7 +239,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
       <section id="faq" className="scroll-mt-16 border-b border-border py-12 sm:py-16">
         <div className="container max-w-3xl">
           <SectionHeading title={t('faq.title')} />
-          <HomeFaq facts={facts} defaultCountry={defaultCountry} className="mt-8" />
+          <HomeFaq facts={facts} defaultCountry={defaultCountry} answers={faqAnswers} className="mt-8" />
         </div>
       </section>
 

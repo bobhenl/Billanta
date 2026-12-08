@@ -20,7 +20,7 @@
     "primaryNavigation": "Hoofdnavigatie",
     "time": "Tijd",
     "reports": "Rapporten",
-    "activity": "Wijzigingsgeschiedenis"
+    "activity": "Activiteitenlogboek"
   },
   "theme": {
     "toggle": "Thema wisselen",
@@ -124,8 +124,7 @@
       },
       "bankSync": {
         "title": "Betalingen via bank en PayPal koppelen zichzelf",
-        "fio": "Koppel Fio, een andere bank via PSD2 of PayPal – betaalde facturen worden vanzelf afgevinkt.",
-        "psd2": "Koppel je bank via PSD2, PayPal of Stripe – betaalde facturen worden vanzelf afgevinkt.",
+        "fio": "Koppel Fio, PayPal of Stripe, of upload een afschrift van een andere bank – betaalde facturen worden vanzelf afgevinkt.",
         "other": "Koppel PayPal of Stripe, of upload een afschrift van je bank – betaalde facturen worden vanzelf afgevinkt."
       },
       "reminders": {
@@ -213,7 +212,7 @@
         },
         "getPaid": {
           "title": "Betalingen koppelen zichzelf",
-          "description": "Vanuit Fio, een andere bank via PSD2 of PayPal. Bij elke factuur zie je wat je overhoudt na inkomstenbelasting en premies.",
+          "description": "Vanuit Fio, PayPal, Stripe of een geüpload bankafschrift. Bij elke factuur zie je wat je overhoudt na inkomstenbelasting en premies.",
           "highlight": "Je houdt over: het nettobedrag"
         }
       }
@@ -292,7 +291,11 @@
         },
         "countries": {
           "q": "Kan ik Billanta ook buiten Tsjechië en Slowakije gebruiken?",
-          "a": "Ja. Ook bedrijven uit Oostenrijk, Cyprus, Denemarken, Estland, Finland, Duitsland, Ierland, Letland, Litouwen, Luxemburg, Malta, Nederland, Zweden, het Verenigd Koninkrijk, de VS, Canada, Australië, Nieuw-Zeeland, Singapore en Hongkong kunnen zich aanmelden. Facturen krijgen de fiscale nummers, btw-tarieven en taal van je land (of Engels), en je ziet de belastingkalender van je land. Terugkerende facturen, herinneringen, het koppelen van bankbetalingen, het klantportaal en de API werken overal hetzelfde. Duitse bedrijven kunnen XRechnung-bestanden downloaden, en in het Verenigd Koninkrijk, Ierland, Australië, Nieuw-Zeeland, Canada en Singapore zie je de bedragen voor je aangifte. ISDOC, de Tsjechische en Slowaakse belastingformulieren en de exports voor Pohoda en Money S3 zijn alleen voor Tsjechische en Slowaakse bedrijven."
+          "aNone": "Nog niet. Aanmelden kan voorlopig met een bedrijf uit Tsjechië of Slowakije. Je kunt wel klanten overal factureren, in hun taal en valuta.",
+          "aOpen": "Ja. Ook bedrijven uit deze landen kunnen zich aanmelden: {countries}. Facturen krijgen de fiscale nummers, btw-tarieven en taal van je land (of Engels), en je ziet de belastingkalender van je land. Terugkerende facturen, herinneringen, het koppelen van betalingen, het klantportaal en de API werken overal hetzelfde.",
+          "aXrechnung": "Duitse bedrijven kunnen XRechnung-bestanden downloaden.",
+          "aReturns": "De bedragen voor je aangifte zie je in deze landen: {countries}.",
+          "aOnly": "ISDOC, de Tsjechische en Slowaakse belastingformulieren en de exports voor Pohoda en Money S3 zijn alleen voor Tsjechische en Slowaakse bedrijven."
         },
         "isdoc": {
           "q": "Wat is ISDOC en waarom heb ik het nodig?",
@@ -324,6 +327,16 @@
     "countryPicker": {
       "label": "Jouw land",
       "hint": "Voorbeelden, functies en prijzen op de site volgen het land van waaruit je factureert."
+    },
+    "countryScope": {
+      "compare": "Deze vergelijking gaat over apps en prijzen voor bedrijven in dit land: {market}.",
+      "compareLink": "Prijzen voor {country}",
+      "templates": "Deze sjablonen volgen het recht van dit land: {law}. Factureer je vanuit {country}? De editor stelt de factuur in volgens de regels van dat land.",
+      "templatesLink": "Factuur maken vanuit {country}",
+      "only": "Deze functie is alleen voor bedrijven uit deze landen: {countries}.",
+      "ubl": "Bedrijven uit andere landen exporteren facturen in plaats daarvan als UBL.",
+      "qrNone": "Facturen vanuit {country} hebben nog geen betaal-QR-code. Je klant betaalt met de bankgegevens op de factuur.",
+      "yourCountry": "Jouw land: {country}."
     }
   },
   "dashboard": {
@@ -1927,7 +1940,7 @@
           "description": "Meerdere bedrijven onder één login, met snel wisselen."
         },
         "activity": {
-          "title": "Wijzigingsgeschiedenis",
+          "title": "Activiteitenlogboek",
           "description": "Wie wat wanneer heeft gewijzigd: documenten, contacten, bedrijf, team en sleutels."
         },
         "numbering": {
@@ -5051,7 +5064,7 @@
       "companies": "Bedrijven",
       "addCompany": "Bedrijf toevoegen",
       "manageCompanies": "Bedrijven beheren",
-      "activity": "Wijzigingsgeschiedenis",
+      "activity": "Activiteitenlogboek",
       "referrals": "Nodig uit en verdien tegoed",
       "website": "Website van Billanta",
       "classroom": "Klas",
@@ -6924,24 +6937,24 @@
       "bankMatching": {
         "name": "Betalingen koppelen via de bank",
         "title": "Betalingen automatisch aan facturen koppelen",
-        "description": "Inkomende betalingen worden gekoppeld aan facturen op variabel symbool en bedrag. Fio, andere banken via PSD2 en PayPal synchroniseren vanzelf; voor elke andere bank upload je een csv-afschrift.",
+        "description": "Inkomende betalingen worden gekoppeld aan facturen op variabel symbool en bedrag. Fio, PayPal en Stripe synchroniseren vanzelf; voor elke andere bank upload je een csv-afschrift.",
         "lead": "In plaats van betaalde facturen met de hand af te vinken, wijst de app betalingen zelf toe en markeert de factuur als betaald.",
         "points": [
-          "Fio banka: inkomende betalingen elk uur opgehaald via de officiële API",
+          "Fio, PayPal en Stripe: betalingen worden vanzelf opgehaald",
           "Andere banken: afschrift importeren in een eenvoudig csv-formaat",
           "Koppelen op variabel symbool, bedrag en valuta",
           "Deelbetalingen worden op de factuur geboekt als gedeeltelijke betalingen",
           "Niet-gekoppelde betalingen blijven staan om met de hand toe te wijzen"
         ],
         "steps": [
-          "Koppel onder Bank een rekening (Fio met een alleen-lezen-token, andere banken via PSD2 of PayPal), of upload een csv-afschrift van je bank.",
+          "Koppel onder Bank Fio, PayPal of Stripe, of upload een csv-afschrift.",
           "De app haalt de betalingen op en koppelt ze aan facturen.",
           "Bekijk de overgebleven betalingen en wijs ze met de hand toe."
         ],
         "faq": [
           {
             "q": "Welke banken worden ondersteund?",
-            "a": "Fio rechtstreeks via de gratis API, andere Tsjechische, Slowaakse en EER-banken (ook Revolut en Wise) via PSD2 (vergunde aanbieder Enable Banking). Elke bank ook via een csv-afschrift: we herkennen de gangbare Tsjechische en Slowaakse bankexports, en datum, bedrag en valuta volstaan."
+            "a": "Fio rechtstreeks via de gratis API van de bank. Elke andere bank via een csv-afschrift: we herkennen de gangbare exports van Tsjechische en Slowaakse banken, anders zijn datum, bedrag en valuta genoeg."
           },
           {
             "q": "Kan Billanta betalingen doen vanaf mijn rekening?",
@@ -7432,7 +7445,7 @@
       "bankSync": {
         "name": "Bank- en PayPal-koppeling",
         "title": "Betalingen automatisch ophalen bij je bank en PayPal",
-        "description": "Koppel Fio, een andere bank via PSD2 of PayPal, en inkomende betalingen worden vanzelf opgehaald en aan facturen gekoppeld. Geen afschriften exporteren of uploaden.",
+        "description": "Koppel Fio, PayPal of Stripe en inkomende betalingen worden vanzelf opgehaald en aan facturen gekoppeld. Zonder afschriften te exporteren of te uploaden.",
         "lead": "Fio biedt zijn klanten een gratis API. Maak een token met alleen leesrechten en plak het in Billanta.",
         "points": [
           "Inkomende betalingen elk uur opgehaald, of meteen met Nu synchroniseren",
@@ -7440,7 +7453,6 @@
           "Gekoppelde facturen worden als betaald gemarkeerd en je krijgt een melding",
           "Elke betaling wordt maar één keer opgehaald, ook als periodes overlappen",
           "Pauzeer of ontkoppel de rekening wanneer je wilt",
-          "Andere banken (ČSOB, KB, Česká spořitelna, Tatra banka, Revolut, Wise en andere EER-banken) via PSD2, met toestemming die je bij de bank zelf geeft",
           "PayPal via de Transaction Search API, inclusief de ingehouden kosten, geboekt op de factuur"
         ],
         "steps": [
@@ -7459,7 +7471,7 @@
           },
           {
             "q": "En andere banken?",
-            "a": "Via PSD2: klik in Bank op Bank koppelen, kies Bank via PSD2, selecteer je bank en geef in je internetbankieren toegang met alleen leesrechten. De koppeling loopt via de vergunde aanbieder Enable Banking; de toestemming geldt 90 tot 180 dagen, afhankelijk van de bank, en we herinneren je eraan voordat ze afloopt. Door de beperkingen van PSD2 worden deze rekeningen ongeveer elke 6 uur gesynchroniseerd."
+            "a": "Upload onder Bank een csv-afschrift. We herkennen de gangbare exports van Tsjechische en Slowaakse banken; bij andere banken zijn datum, bedrag en valuta genoeg."
           },
           {
             "q": "En PayPal-betalingen?",
@@ -8668,7 +8680,7 @@
     "contactColorPlain": "Het kleurlabel van het contact. Wat het betekent, bepaal je zelf in de contactgegevens."
   },
   "audit": {
-    "title": "Wijzigingsgeschiedenis",
+    "title": "Activiteitenlogboek",
     "description": "Elke belangrijke actie in het bedrijf: wie wat wanneer heeft aangemaakt, bewerkt, verstuurd of verwijderd, met de oude en nieuwe waarde van elke wijziging.",
     "filterLabel": "Filteren op type",
     "empty": "Hier staat nog niets. Zodra jij of je collega's iets wijzigen, verschijnt het hier.",
