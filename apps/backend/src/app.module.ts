@@ -38,6 +38,8 @@ import { InvoicePartnerSharesController, NetIncomeController, TaxModelController
 import { NetIncomeModule } from "./net-income/net-income.module";
 import { PaymentAuditController } from "./payment-audit/payment-audit.controller";
 import { PaymentAuditModule } from "./payment-audit/payment-audit.module";
+import { AccountingController } from "./accounting/accounting.controller";
+import { AccountingModule } from "./accounting/accounting.module";
 import { InvoiceTemplatesController } from "./invoice-templates/invoice-templates.controller";
 import { InvoiceTemplatesModule } from "./invoice-templates/invoice-templates.module";
 import { TimeTrackingController } from "./time-tracking/time-tracking.controller";
@@ -170,6 +172,8 @@ import { ReferralsModule } from "./referrals/referrals.module";
     NetIncomeModule,
     // "Roční audit plateb": the year's invoices against the money in every source (read-only).
     PaymentAuditModule,
+    // Podvojné účetnictví (preview behind ACCOUNTING_PREVIEW and a per-company switch).
+    AccountingModule,
     // Bell / browser / email notifications per member and event.
     NotificationsModule,
     AuditModule,
@@ -326,6 +330,7 @@ export class AppModule implements NestModule {
         NetIncomeController,
         TaxModelController,
         PaymentAuditController,
+        AccountingController,
         // JWT only: the split between partners is internal, not in the public API.
         InvoicePartnerSharesController,
         // The consent screen's answer and Settings → Connected apps; the token endpoint has no session.

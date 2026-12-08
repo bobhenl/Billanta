@@ -39,7 +39,7 @@ export const under = (path: string, prefix: string) => path === prefix || path.s
  * audit lists every payment of the year with its customer, so it goes with it.
  * A member linked to one of the partners gets part of it back (`linkedPartnerMay`).
  */
-const OWNER_ADMIN_PREFIXES = ["v1/net-income", "v1/tenants/me/tax-model", "v1/payment-audit"];
+const OWNER_ADMIN_PREFIXES = ["v1/net-income", "v1/tenants/me/tax-model", "v1/payment-audit", "v1/accounting/settings"];
 const ownerAdminOnly = (path: string) => OWNER_ADMIN_PREFIXES.some((p) => under(path, p)) || /^v1\/invoices\/[^/]+\/(partner-shares|lock)$/.test(path);
 
 /**
