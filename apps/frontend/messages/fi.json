@@ -11304,7 +11304,306 @@
         "simplifiedLimitSk": "Slovakiassa yksinkertaistettu lasku on sallittu vain 100 euroon asti ALV mukaan lukien (Slovakian arvonlisäverolain 74 §:n 3 mom. a kohta).",
         "simplifiedNotCrossBorder": "Toiseen EU-maahan suuntautuvissa toimituksissa ja viennissä ei voi käyttää yksinkertaistettua asiakirjaa. Näytetään sen sijaan tavallinen lasku.",
         "proformaTaxDocument": "Ennakkolasku ei ole verotuksellinen asiakirja. Kun maksu saapuu, laadi siitä verotuksellinen asiakirja 15 päivän kuluessa.",
-        "identifiedNoTaxDocument": "Identifioitu henkilö ei veloita kotimaista ALV:tä ja laskuttaa kuten ei-ALV-velvollinen."
+        "identifiedNoTaxDocument": "Identifioitu henkilö ei veloita kotimaista ALV:tä ja laskuttaa kuten ei-ALV-velvollinen.",
+        "identifiedEuService": "Kun identifioitu henkilö myy palvelun yritykselle toisessa EU-maassa, myös se laatii verotositteen – ilman ALV:tä ja merkinnällä käännetystä verovelvollisuudesta.",
+        "reverseChargeDomesticOnly": "Kotimainen käännetty verovelvollisuus koskee vain lueteltuja myyntejä (rakennustyöt, romu, kulta, tietyn rajan ylittävät matkapuhelimet …).",
+        "consumerNoTaxDocumentDuty": "Kuluttajalle ei tarvitse laatia verotositetta, ellei hän pyydä sitä. Jos laadit sen, siinä on oltava kaikki alla luetellut tiedot.",
+        "nonPayerNoVat": "Kun et ole ALV-velvollinen, laskussa ei näytetä ALV:tä, eikä sitä saa periä."
+      },
+      "groups": {
+        "supplier": "Myyjä",
+        "customer": "Asiakas",
+        "document": "Asiakirja",
+        "amounts": "Summat ja ALV",
+        "payment": "Maksu"
+      },
+      "items": {
+        "supplierName": {
+          "label": "Myyjän nimi tai toiminimi",
+          "hint": "Täsmälleen kuten kaupparekisterissä tai elinkeinorekisterissä."
+        },
+        "supplierAddress": {
+          "label": "Myyjän kotipaikan osoite",
+          "hint": "Rekisteröity kotipaikka, ei pelkkä postiosoite."
+        },
+        "supplierIco": {
+          "label": "Myyjän yritystunnus (IČO)",
+          "hint": "Kahdeksan numeroa; tarkistamme tarkistusnumeron."
+        },
+        "supplierRegistry": {
+          "label": "Rekisterimerkintä",
+          "hint": "Esim. ”Merkitty Prahan kaupunkioikeuden ylläpitämään kaupparekisteriin, osasto C, kansio 123”. Tšekissä elinkeinonharjoittaja, joka on vain elinkeinorekisterissä, voi jättää sen pois."
+        },
+        "supplierDic": {
+          "label": "Myyjän ALV-tunniste",
+          "hint": "Maatunnuksen kanssa, esim. CZ tai SK."
+        },
+        "customerName": {
+          "label": "Asiakkaan nimi tai toiminimi",
+          "hint": "Kuluttajan kohdalla nimi riittää."
+        },
+        "customerAddress": {
+          "label": "Asiakkaan osoite",
+          "hint": "Kotipaikan tai kotiosoite."
+        },
+        "customerIco": {
+          "label": "Asiakkaan yritystunnus",
+          "hint": "Laki ei vaadi sitä, mutta yritykset tarvitsevat sen kirjanpitoonsa."
+        },
+        "customerDic": {
+          "label": "Asiakkaan ALV-tunniste",
+          "hint": "Maatunnuksen kanssa, esim. CZ12345678 tai DE123456789."
+        },
+        "documentLabel": {
+          "label": "Asiakirjan otsikko",
+          "hint": "Jotta on selvää, millainen asiakirja on kyseessä."
+        },
+        "number": {
+          "label": "Asiakirjan numero",
+          "hint": "Yksilöllinen numerosarjassasi; se ei saa koskaan toistua."
+        },
+        "originalNumber": {
+          "label": "Korjattavan laskun numero",
+          "hint": "Sen alkuperäisen laskun numero, jota hyvityslasku korjaa."
+        },
+        "issueDate": {
+          "label": "Laskun päivämäärä",
+          "hint": "Päivä, jona laadit asiakirjan."
+        },
+        "taxPointDate": {
+          "label": "Toimituspäivä (veron suoritusajankohta)",
+          "hint": "Milloin toimitit tavarat tai suoritit palvelun."
+        },
+        "subject": {
+          "label": "Mitä ja kuinka paljon toimitettiin",
+          "hint": "Tarkasti – ei pelkkä ”palvelut”."
+        },
+        "unitPrice": {
+          "label": "Yksikköhinta ilman ALV:tä",
+          "hint": "Hinta kappaleelta, tunnilta tai muulta yksiköltä sekä mahdollinen alennus, joka ei vielä sisälly hintaan."
+        },
+        "taxBase": {
+          "label": "Veron peruste",
+          "hint": "Summa ilman ALV:tä."
+        },
+        "vatRate": {
+          "label": "ALV-kanta",
+          "hint": "Sovellettava verokanta tai 0 % verottomasta myynnistä."
+        },
+        "vatAmount": {
+          "label": "ALV:n määrä",
+          "hint": "Peritty ALV pyöristettynä."
+        },
+        "total": {
+          "label": "Maksettava yhteensä",
+          "hint": "Kuinka paljon asiakkaan pitää maksaa."
+        },
+        "correctionReason": {
+          "label": "Korjauksen syy",
+          "hint": "Esim. palautetut tavarat, alennus tai väärä hinta."
+        },
+        "correctionDifference": {
+          "label": "Muutos veron perusteessa ja ALV:ssä",
+          "hint": "Kuinka paljon peruste ja ALV muuttuvat alkuperäiseen laskuun verrattuna (miinusmerkillä)."
+        },
+        "reverseChargeNote": {
+          "label": "Merkintä käännetystä verovelvollisuudesta",
+          "hint": "”Daň odvede zákazník” (CZ) tai ”prenesenie daňovej povinnosti” (SK) tai EU-asiakkaalle ”Reverse charge”. Asiakas tilittää ALV:n."
+        },
+        "exemptionNote": {
+          "label": "Viittaus ALV-vapautukseen",
+          "hint": "Esim. ”Vapautettu ALV-lain 64 §:n nojalla” tai viittaus ALV-direktiiviin."
+        },
+        "nonPayerNote": {
+          "label": "Merkintä ”Ei ALV-velvollinen”",
+          "hint": "Laki ei vaadi sitä, mutta asiakas näkee heti, miksi ALV:tä ei ole."
+        },
+        "dueDate": {
+          "label": "Eräpäivä",
+          "hint": "Ilman sitä sovelletaan lakisääteistä maksuaikaa, ja muistutusta on vaikeampi perustella."
+        },
+        "paymentDetails": {
+          "label": "Pankkitili ja maksuviite",
+          "hint": "Mieluiten maksun QR-koodin kanssa, jotta asiakas voi maksaa kirjoittamatta tietoja uudelleen."
+        }
+      },
+      "notes": {
+        "ifAssigned": "Jos sellainen on annettu.",
+        "ifRegistered": "Vain jos olet merkitty kaupparekisteriin tai muuhun julkiseen rekisteriin.",
+        "ifBuyerHasDic": "Jos asiakkaalla on sellainen.",
+        "ifDifferent": "Vain jos se poikkeaa laskun päivämäärästä.",
+        "buyerVatId": "Toisen EU-maan ALV-tunniste (tarkista se VIES-järjestelmästä).",
+        "perRate": "Erikseen kullekin ALV-kannalle.",
+        "inHomeCurrency": "Kotimaan valuutassa (CZK tai EUR), vaikka laskuttaisit muussa valuutassa.",
+        "noVatAmountReverse": "Vain tiedoksi – et laske ALV:tä itse, vaan asiakas laskee sen.",
+        "totalOrBase": "Summa ALV mukaan lukien tai peruste ja ALV erikseen.",
+        "proformaLabel": "Esim. ”Ennakkolasku – ei verotosite”.",
+        "creditLabel": "Esim. ”Hyvityslasku” tai ”Korjaava verotosite”.",
+        "simplifiedLabel": "Esim. ”Yksinkertaistettu verotosite”.",
+        "exemptEuGoods": "Tavaroiden myynti toiseen EU-maahan on vapautettu ALV:stä.",
+        "exportOrAbroad": "Vietävistä tavaroista tai EU:n ulkopuolelle myydystä palvelusta."
+      },
+      "levels": {
+        "required": "Pakollinen",
+        "conditional": "Ehdollinen",
+        "recommended": "Suositeltava"
+      }
+    },
+    "countryTools": {
+      "picker": "Missä yrityksesi kotipaikka on?",
+      "otherCountries": "{tool} – muut maat",
+      "suggestion": "Onko yrityksesi maassa {country}? Avaa sivu, jolla on maan {country} säännöt.",
+      "checked": "Tiedot tarkistettu {date}.",
+      "disclaimer": "Yleiskatsaus avuksi, ei veroneuvontaa. Säännöt muuttuvat, joten tarkista alla olevat viralliset lähteet ennen kuin luotat lukuun.",
+      "publicHoliday": "Yleinen vapaapäivä",
+      "scope": {
+        "appliesTo": "Koskee maita: {countries}.",
+        "forCountry": "{country}: {tool}",
+        "otherCountries": "Muut maat: {tool}"
+      },
+      "lookup": {
+        "title": "Mistä rekisteristä haetaan",
+        "lead": "Haku käyttää kunkin maan omaa kaupparekisteriä, jos olemme yhdistäneet siihen. Muualla EU:ssa se tarkistaa ALV-tunnisteen VIES-järjestelmästä, ja EU:n ulkopuolella se hakee maailmanlaajuisesta LEI-rekisteristä.",
+        "country": "Maa",
+        "source": "Rekisteri",
+        "vies": "EU:n ALV-rekisteri (VIES), ALV-tunnisteen perusteella",
+        "lei": "Maailmanlaajuinen LEI-rekisteri, vain suuremmat yritykset"
+      },
+      "hub": {
+        "title": "Laskurit muihin maihin",
+        "lead": "ALV, laskun vaatimukset ja veroaikataulut kunkin maan säännöillä, omilla sivuillaan.",
+        "vat": "ALV",
+        "invoice-requirements": "Laskun vaatimukset",
+        "tax-calendar": "Verokalenteri",
+        "landing": "Laskutuksen yleiskatsaus"
+      },
+      "vat": {
+        "title": "{tax}-laskuri – {country}",
+        "titleNone": "ALV – {country}",
+        "description": "Laske vero {tax} maassa {country} verottomasta tai verollisesta hinnasta. Nykyiset kannat: {rates}.",
+        "descriptionRegions": "Vero {tax} vaihtelee maassa {country} alueittain, {min} %:sta {max} %:iin. Valitse alue ja laske vero verottomasta tai verollisesta hinnasta.",
+        "descriptionNone": "Maassa {country} ei ole valtakunnallista ALV:tä. Mitä se tarkoittaa laskuillesi.",
+        "lead": "Valitse verokanta ja anna summa. Laskuri lisää veron verottomaan hintaan tai erottaa sen verollisesta hinnasta.",
+        "leadRegions": "Verokanta riippuu siitä, missä myyt. Valitse alue, sitten verokanta ja anna summa.",
+        "none": "Maassa {country} ei ole valtakunnallista ALV:tä eikä vastaavaa myyntiveroa.",
+        "noneDetail": "Siksi yrityksen laskussa maassa {country} ei ole ALV-riviä. Paikallisia veroja tai tiettyjen tavaroiden maksuja voi silti olla, joten tarkista alla oleva virallinen lähde.",
+        "ratesTitle": "Verokannat ({tax}) – {country}",
+        "rateCol": "Kanta",
+        "kindCol": "Tyyppi",
+        "appliesCol": "Koskee",
+        "kinds": {
+          "standard": "yleinen",
+          "reduced": "alennettu",
+          "super_reduced": "erityisen alennettu",
+          "parking": "välikanta (parking)",
+          "zero": "nolla"
+        },
+        "since": "Voimassa {date} alkaen.",
+        "upcoming": "Päivästä {date} alkaen kannat muuttuvat: {rates}.",
+        "regionsTitle": "Kannat alueittain",
+        "regionsNote": "Kaupunkien tai maakuntien paikalliset lisäverot voivat nostaa näitä kantoja.",
+        "regionCol": "Alue",
+        "registrationTitle": "Milloin sinun on rekisteröidyttävä",
+        "threshold": "Sinun on rekisteröidyttävä veroon {tax}, kun liikevaihtosi ylittää {amount}.",
+        "smallBusiness": "Jos liikevaihto jää alle rajan {amount}, pienyritys voi jäädä veron {tax} ulkopuolelle, ja sen laskuissa on silloin tämä merkintä:",
+        "reverseTitle": "Käännetty verovelvollisuus",
+        "reverseCrossBorder": "Kun myyt yritykselle toisessa maassa, asiakas maksaa veron, ja laskussa lukee:",
+        "reverseDomestic": "Joissakin kotimaisissa myynneissä asiakas maksaa veron, ja laskussa lukee:",
+        "fields": {
+          "region": "Alue",
+          "nationwide": "Valtakunnallinen kanta",
+          "rate": "Kanta",
+          "mode": "Summa on",
+          "fromNet": "ilman veroa {tax}",
+          "fromGross": "sisältäen veron {tax}",
+          "amount": "Summa"
+        },
+        "result": {
+          "net": "Ilman veroa {tax}",
+          "gross": "Sisältäen veron {tax}"
+        }
+      },
+      "invoice": {
+        "title": "Mitä laskussa on oltava – {country}",
+        "titlePractice": "Laskut – {country}: mitä niissä yleensä on",
+        "description": "{count} tietoa, jotka laskussa on oltava maassa {country}, numerointisäännöt, laskujen säilytysaika ja verkkolaskuvelvoitteet.",
+        "descriptionPractice": "Mitä laskussa yleensä on maassa {country}, miten se numeroidaan ja kuinka kauan se säilytetään.",
+        "lead": "Vastaa muutamaan kysymykseen ja näe, mitkä tiedot laskussasi on oltava.",
+        "practice": "Maan {country} laki ei määrää laskun tietoja tyhjentävästi. Alla oleva luettelo on vakiintunut käytäntö, jota asiakkaat ja verotarkastajat odottavat.",
+        "documentTitle": "Asiakirjan otsikko",
+        "docTitle": "Laskun otsikko on ”{title}”.",
+        "docTitleSimplified": "Yksinkertaistetun laskun otsikko on ”{title}”.",
+        "simplified": "Kun laskun summa on enintään {amount}, riittää yksinkertaistettu lasku, jossa on vähemmän tietoja.",
+        "numberingTitle": "Numerointi ja laskujen säilytys",
+        "gapless": "Laskunumeroiden on muodostettava yksi katkeamaton sarja.",
+        "notGapless": "Numeroiden on oltava yksilöllisiä, mutta sarjassa saa olla aukkoja.",
+        "multipleSeries": "Voit käyttää useita numerosarjoja, esimerkiksi yhden toimipistettä kohden.",
+        "seriesRegistration": "Numerosarja on rekisteröitävä verotoimistossa ennen käyttöä.",
+        "homeCurrency": "Vero on näytettävä myös valuuttana {currency}, kun laskutat muussa valuutassa.",
+        "retention": "{years, plural, one {Säilytä laskut # vuoden ajan.} other {Säilytä laskut # vuoden ajan.}}",
+        "einvoicingTitle": "Verkkolaskutus",
+        "einvoicingNone": "Maassa {country} ei ole vielä ilmoitettu verkkolaskuvelvoitetta. PDF-lasku riittää.",
+        "scope": {
+          "b2g": "Laskut julkiselle sektorille",
+          "b2b": "Yritysten väliset laskut",
+          "b2c": "Laskut kuluttajille"
+        },
+        "inForce": "voimassa",
+        "from": "{date} alkaen",
+        "model": {
+          "post_audit": "laskuja vaihdetaan vapaasti ja ne tarkistetaan jälkikäteen",
+          "clearance": "veroviranomainen hyväksyy jokaisen laskun ennen kuin se menee asiakkaalle",
+          "real_time_reporting": "laskujen tiedot ilmoitetaan veroviranomaiselle reaaliajassa",
+          "peppol_exchange": "laskuja vaihdetaan Peppol-verkon kautta"
+        },
+        "formats": "Formaatit: {formats}",
+        "yes": "Kyllä",
+        "no": "Ei",
+        "count": "{count, plural, one {# pakollinen tieto} other {# pakollista tietoa}}",
+        "ask": {
+          "taxRegistered": "Oletko rekisteröitynyt veroon {tax}?",
+          "b2b": "Onko asiakas yritys?",
+          "crossBorder": "Onko asiakas toisessa maassa?",
+          "aboveSimplified": "Onko laskun summa yli {amount}?"
+        },
+        "fields": {
+          "invoice_number": "Laskun numero",
+          "issue_date": "Laskun päivämäärä",
+          "supply_date": "Toimituspäivä",
+          "due_date": "Eräpäivä",
+          "supplier_name": "Myyjän nimi",
+          "supplier_address": "Myyjän osoite",
+          "supplier_company_id": "Myyjän yritystunnus",
+          "supplier_vat_id": "Myyjän ALV-tunniste",
+          "supplier_tax_id": "Myyjän veronumero",
+          "customer_name": "Asiakkaan nimi",
+          "customer_address": "Asiakkaan osoite",
+          "customer_vat_id": "Asiakkaan ALV-tunniste",
+          "line_description": "Tavaroiden tai palvelujen kuvaus",
+          "line_quantity": "Määrä",
+          "line_unit_price": "Yksikköhinta",
+          "tax_rate_per_line": "Kunkin rivin verokanta",
+          "tax_amount_per_rate": "Veron määrä verokannoittain",
+          "total_with_tax": "Yhteensä veroineen",
+          "tax_in_local_currency": "Vero paikallisessa valuutassa",
+          "document_title": "Asiakirjan otsikko"
+        },
+        "when": {
+          "tax_registered": "jos olet rekisteröitynyt veroon",
+          "b2b": "yritysasiakkaalle",
+          "cross_border": "ulkomaiselle asiakkaalle",
+          "above_simplified_threshold": "yksinkertaistetun laskun rajan ylittyessä"
+        }
+      },
+      "calendar": {
+        "title": "Verokalenteri {year}: {country}",
+        "description": "{count, plural, one {# veron määräpäivä} other {# veron määräpäivää}} yrityksille, maa {country}, vuosi {year}, kuukausittain.",
+        "lead": "Ilmoitusten ja maksujen määräpäivät, jotka yrityksillä maassa {country} yleensä on. Omat päiväsi voivat poiketa, esimerkiksi jos tilikautesi tai ilmoitustiheytesi on eri.",
+        "few": "Meillä on toistaiseksi vain muutama määräpäivä maalle {country}. Tarkista koko luettelo alla olevasta virallisesta lähteestä.",
+        "englishTitles": "Määräpäivien nimet ovat englanniksi.",
+        "year": "Vuosi",
+        "empty": "Tänä vuonna ei ole määräpäiviä.",
+        "next": "seuraava"
       }
     }
   },
@@ -15764,7 +16063,34 @@
   },
   "contact": {
     "title": "Yhteystiedot",
-    "lead": "Miten tavoitat meidät, kuka Billantaa ylläpitää ja mistä löydät nopeat vastaukset."
+    "lead": "Miten tavoitat meidät, kuka Billantaa ylläpitää ja mistä löydät nopeat vastaukset.",
+    "emailTitle": "Kirjoita meille",
+    "emailBody": "Lähetä sähköpostilla kysymykset laskutuksesta, tilistäsi tai yhteistyöstä.",
+    "noEmailTitle": "Mistä löydät apua",
+    "noEmailBody": "Meillä ei vielä ole julkista sähköpostiosoitetta. Usein kysytyt kysymykset vastaavat yleisimpiin kysymyksiin, ja demossa voit kokeilla sovellusta ilman tiliä.",
+    "helpTitle": "Nopeat vastaukset",
+    "links": {
+      "faq": {
+        "title": "Usein kysyttyä",
+        "body": "Hinnat, ALV, viennit kirjanpitäjälle ja muut yleiset kysymykset."
+      },
+      "demo": {
+        "title": "Kokeile demoa",
+        "body": "Sovellus esimerkkitiedoilla, ilman rekisteröitymistä."
+      },
+      "accountants": {
+        "title": "Löydä kirjanpitäjä",
+        "body": "Kirjanpitäjät ja tilitoimistot, jotka käyttävät Billantaa."
+      },
+      "partners": {
+        "title": "Kumppaneille",
+        "body": "Kurssit, coworking-tilat, yhteisöt ja muut, jotka haluavat suositella Billantaa."
+      }
+    },
+    "operatorTitle": "Palveluntarjoaja",
+    "privacyTitle": "Henkilötiedot",
+    "privacyBody": "Yllä mainittu palveluntarjoaja on henkilötietojesi rekisterinpitäjä. Tietosuojaselosteesta näet, mitä tietoja käsittelemme ja miten voit käyttää oikeuksiasi (tietojen saanti, oikaisu, poisto ja muut).",
+    "legalTitle": "Oikeudelliset asiakirjat"
   },
   "netIncome": {
     "title": "Verojen jälkeen",
@@ -15978,6 +16304,31 @@
       "note": "”Toteutunut”-merkityt rivit ovat vuodelta {year} todellisuudessa maksetut summat, jaettuina osakkaiden kesken heidän tulojensa mukaan.",
       "noteProrated": "”Toteutunut”-merkityt rivit ovat tämän jakson osuus vuodelta {year} maksetuista summista jakson osuuden mukaan vuoden tuloista, jaettuina osakkaiden kesken heidän tulojensa mukaan."
     }
+  },
+  "amounts": {
+    "hide": "Piilota summat",
+    "show": "Näytä summat"
+  },
+  "updateNotice": {
+    "text": "Billantasta on uusi versio. Lataa sivu uudelleen, jotta kaikki toimii.",
+    "reload": "Lataa uudelleen"
+  },
+  "planLimits": {
+    "from": "Paketista {plan} alkaen",
+    "plans": {
+      "start": "Start",
+      "plus": "Plus",
+      "business": "Business"
+    },
+    "documents": "{used}/{limit} asiakirjaa tässä kuussa",
+    "aiCredits": "Tekoälykrediittejä jäljellä tässä kuussa {remaining}/{limit}",
+    "apiRequests": "{used}/{limit} API-pyyntöä tässä kuussa",
+    "tasteLeft": "Kokeiltavissa ilmaiseksi: {left}×",
+    "planRequired": "Tämä sisältyy pakettiin {plan}.",
+    "documentsOut": "Olet vahvistanut tässä kuussa kaikki pakettisi {limit} asiakirjaa. Voit vahvistaa lisää paketissa {plan} tai ensi kuun 1. päivästä alkaen.",
+    "buyPack": "Osta lisäpakkaus",
+    "packLeft": "Lisäpakkauksissa jäljellä {left}",
+    "documentsOutPack": "Tai osta 10 asiakirjan lisäpakkaus, joka on voimassa, kunnes käytät sen loppuun."
   },
   "vault": {
     "settingsLink": "Luottamuksellisen tilan asetukset",
@@ -16529,6 +16880,135 @@
       "liveMissing": "Otsaketta ei voitu lukea. Löydät sen selaimesi kehitystyökaluista tämän sivun pyynnöstä."
     }
   },
+  "securityPage": {
+    "seoTitle": "Luottamuksellinen tila: mitä palvelin näkee ja mitä ei",
+    "eyebrow": "Tietoturva",
+    "title": "Luottamuksellinen tila: asiakirjojen tiedot, joita palvelin ei pysty lukemaan",
+    "lead": "Voit salata asiakirjojen tekstit, liitteet, yhteystiedot ja summat suoraan selaimessasi, jokaisen osan erikseen. Palvelin saa vain salattua dataa, eikä sillä ole siihen avainta. Voit kokeilla ja tarkistaa sen itse tällä sivulla.",
+    "featuresLink": "Kaikki ominaisuudet",
+    "demoTitle": "Kokeile",
+    "demoLead": "Kirjautumista ei tarvita. Sivu salaa kirjoittamasi lauseen samalla koodilla kuin sovellus ja lähettää sen oikeasti palvelimelle. Näet rinnakkain, mitä kirjoitit, mitä lähetettiin ja mitä palvelin sai. Sovellus salaa yhteystiedot ja summat samalla tavalla.",
+    "howTitle": "Miten se toimii",
+    "howSteps": [
+      {
+        "title": "Avain luodaan sinun päässäsi",
+        "body": "Kun tila otetaan käyttöön, selain luo satunnaisen AES-256-avaimen. Palvelin saa siitä vain kopioita, jotka on lukittu salasanallasi, pääsyavaimellasi tai palautuskoodillasi."
+      },
+      {
+        "title": "Salataan ennen lähettämistä",
+        "body": "Teksti, yhteystieto tai summa salataan ennen kuin se lähtee selaimesta. Jokainen liite saa oman avaimensa. Palvelin tallentaa vain salatun merkkijonon (enc:v1:…) eikä tee sillä mitään."
+      },
+      {
+        "title": "Salaus puretaan vain sinun päässäsi",
+        "body": "Lukituksen avaamisen jälkeen selain säilyttää avainta niin, että sivu voi käyttää sitä mutta ei pysty lukemaan sen sisältöä."
+      }
+    ],
+    "categoriesTitle": "Mitä voit salata",
+    "categoriesLead": "Otat neljä osaa käyttöön erikseen asetuksista, nyt tai myöhemmin. Kukin niistä poistaa käytöstä vain ne toiminnot, joiden pitäisi lukea kyseisiä tietoja palvelimella. Asetuksissa näet tarkan luettelon ennen kuin otat osan käyttöön.",
+    "categories": [
+      {
+        "title": "Tekstit ja muistiinpanot",
+        "body": "Rivien kuvaukset, rivien ylä- ja alapuolinen teksti sekä sisäiset muistiinpanot."
+      },
+      {
+        "title": "Liitteet ja kuitit",
+        "body": "Asiakirjojen tiedostot ja kulujen kuitit. Jokaisella tiedostolla on oma avaimensa, ja myös sen nimi ja tyyppi salataan. Palvelin tietää vain koon ja latauspäivän."
+      },
+      {
+        "title": "Yhteystiedot",
+        "body": "Nimi, osoite, yhteyshenkilö, puhelin ja muistiinpano. Sähköposti vain, jos haluat: silloin Billanta ei lähetä kyseiselle asiakkaalle mitään, vaan lähetät asiakirjan itse tai linkkinä. Yritystunnus, ALV-tunniste ja maa pysyvät luettavina. Kaupparekisteri saa vain yritystunnuksen, eikä vastausta tallenneta."
+      },
+      {
+        "title": "Summat",
+        "body": "Hinnat, määrät, ALV-kannat, alennukset, loppusummat ja maksut. Palvelin tallentaa niiden tilalle nollia, joten mikään sen laskemista summista ei sisällä oikeaa summaa."
+      }
+    ],
+    "hiddenTitle": "Mitä palvelin ei näe (käyttöön ottamissasi osissa)",
+    "hidden": [
+      "Rivien kuvaukset ja muistiinpanot",
+      "Liitteiden ja kuittien sisältö, nimet ja tyypit",
+      "Yhteystietojen nimet, osoitteet, puhelinnumerot ja muistiinpanot sekä halutessasi sähköpostiosoitteet",
+      "Hinnat, määrät, ALV, loppusummat ja maksut",
+      "Avain tai salasana, joka sen avaa"
+    ],
+    "visibleTitle": "Mitä palvelin näkee aina ja miksi",
+    "visible": [
+      "Asiakirjan numero ja maksuviite – numerointia ja maksujen kohdistusta varten",
+      "Laskun päivämäärä ja eräpäivä – muistutuksia varten",
+      "Valuutta ja asiakirjan tila",
+      "Yhteystiedon yritystunnus, ALV-tunniste ja maa – rekistereitä ja ALV-tarkistuksia varten",
+      "Yhteystiedon sähköposti, ellet salaa sitä – jotta asiakirja voidaan lähettää",
+      "Tiedostojen koot ja latauspäivät",
+      "Kaikki niissä osissa, joita et ole ottanut käyttöön"
+    ],
+    "browserTitle": "Mitä selaimesi kokoaa",
+    "browserLead": "Tiedostot ja laskelmat, jotka tarvitsevat salattuja tietoja, kokoaa vain selain, jossa tila on avattu.",
+    "browser": [
+      "PDF, ISDOC, UBL ja maksun QR-koodi",
+      "Asiakirjojen CSV-vienti kirjanpitäjälle",
+      "ALV-ilmoitus, kontrolní hlášení ja yhteenvetoilmoitus",
+      "Haku salatuista teksteistä ja yhteystiedoista",
+      "Asiakkaan linkissä avain on #-merkin jälkeen. Selaimet eivät koskaan lähetä tätä osoitteen osaa palvelimelle, joten asiakirjan avaa vain asiakkaan selain."
+    ],
+    "changesTitle": "Mikä toimii toisin",
+    "changes": [
+      "Muistutuksissa on vain asiakirjan numero, eräpäivä ja linkki, ei salattuja tietoja.",
+      "Maksu, jonka maksuviite täsmää, tarjotaan kohdistettavaksi, ja sinä vahvistat sen. Palvelin ei pysty vertaamaan summia.",
+      "Jos salaat yhteystiedon sähköpostin, Billanta ei lähetä kyseiselle yhteystiedolle mitään. Lähetät asiakirjan omasta sähköpostistasi tai linkkinä."
+    ],
+    "cspTitle": "Selain valvoo, minne sivu saa lähettää tietoja",
+    "cspBody": "Sovellus, asiakirjalinkit ja tämä sivu toimitetaan Content-Security-Policy-otsakkeella, joka sisältää säännön connect-src 'self'. Silloin selain itse estää kaikki tällaisen sivun pyynnöt muille palvelimille, vaikka jokin skripti yrittäisi. Purettu teksti ei pääse sitä kautta ulos.",
+    "cspHow": "Kuka tahansa voi lukea otsakkeen: avaa selaimen kehittäjätyökalut (F12, Network-välilehti), napsauta ensimmäistä pyyntöä eli itse sivua ja etsi vastauksen otsakkeista Content-Security-Policy.",
+    "protectTitle": "Suojauksen heikentäminen vaatii uuden tarkistuksen",
+    "protect": [
+      "Salauksen poistaminen jostakin osasta, avaustavan poistaminen tai holvin salasanan tai palautuskoodin vaihtaminen onnistuu vain uuden tarkistuksen jälkeen: kaksivaiheisen tunnistautumisen koodi, salasanasi tai pääsyavain.",
+      "Sisäänkirjautuminen tai kaksivaiheinen tunnistautuminen ei avaa holvia. Avaimen avaa vain holvin salasana, pääsyavain tai palautuskoodi.",
+      "Omalla laitteellasi voit pyytää muistamaan avauksen. Avain tallennetaan selaimeen niin, ettei sitä voi lukea eikä kopioida. Lukitse-painike tai uloskirjautuminen poistaa sen."
+    ],
+    "limitsTitle": "Missä rajat kulkevat",
+    "limitsLead": "Jotkin asiat eivät toimi salatuissa asiakirjoissa, koska palvelimen pitäisi lukea tiedot. Muut rajat johtuvat siitä, miten verkko toimii.",
+    "limits": [
+      "Lähettäminen Peppolin kautta: laki edellyttää, että lähetetty XML säilyy palvelimella arkistoituna luettavassa muodossa.",
+      "Korttimaksut, osamaksut ja summia sisältävät tekoälyehdotukset asiakirjoissa, joiden summat on salattu.",
+      "Viennit, jotka palvelin kokoaa ilman selaintasi, kuten automaattinen varmuuskopio tai tiedostojen lähetys kirjanpitäjälle SFTP:llä: salatut tiedot pysyvät niissä salattuina. Pohoda-, Money S3- ja CSV-viennit sekä ilmoitukset kokoaa selaimesi, kun olet avannut lukituksen.",
+      "Tekoäly saa salatun tekstin tai kuitin vain, kun vahvistat sen erikseen. Se kulkee palvelimen kautta kerran eikä sitä tallenneta.",
+      "Palvelimemme toimittaa sovelluksen koodin. Jos palvelin murrettaisiin, se voisi toimittaa eri koodia. Koodin ja tiivisteiden julkaiseminen tekee tällaisen muutoksen havaittavaksi, mutta ei yksinään estä sitä.",
+      "Kun lähetät salatun asiakirjan sähköpostilla PDF-tiedoston kanssa, tiedosto kulkee kerran palvelimen kautta, koska sähköposti lähetetään sieltä. Sovellus kertoo tästä ensin, eikä palvelin tallenna tai kirjaa sitä. Jos lähetät vain linkin, palvelin ei koskaan saa salattuja tietoja.",
+      "Sääntö connect-src koskee suoraan ladattua sivua. Jos siirryt julkiselta sivustolta sovellukseen lataamatta sivua uudelleen, voimassa on sen sivun sääntö, jolta tulit, kunnes lataat sivun uudelleen.",
+      "Kuka tahansa, joka pääsee avattuun selaimeesi, näkee tiedot. Tila suojaa palvelimelta, ei tietokoneesi ääressä olevalta ihmiseltä.",
+      "Jos unohdat sekä salasanan että palautuskoodin eikä sinulla ole pääsyavainta, kukaan ei voi palauttaa salattuja tietoja, emme mekään."
+    ],
+    "verifyTitle": "Koodin tarkistus",
+    "verifyLead": "Jokainen koontiversio kirjoittaa salauskoodin SHA-256-tiivisteet julkiseen tiedostoon. Selaimesi voi laskea ne uudelleen tässä.",
+    "planned": [
+      "Julkaisemme salauskoodista kopion myös omaan GitHub-repositorioonsa, jotta sen historia on julkinen myös palvelimemme ulkopuolella."
+    ]
+  },
+  "stepUp": {
+    "title": "Vahvista henkilöllisyytesi",
+    "loading": "Ladataan…",
+    "intro": {
+      "totp": "Kysymme uudelleen ennen tietoturvamuutoksia. Anna todennussovelluksesi koodi tai palautuskoodi.",
+      "password": "Kysymme uudelleen ennen tietoturvamuutoksia. Anna tilisi salasana.",
+      "sign_in": "Kysymme uudelleen ennen tietoturvamuutoksia. Tililläsi ei ole salasanaa, joten tuore sisäänkirjautuminen riittää. Jos omasi on vanhempi, kirjaudu uudelleen."
+    },
+    "code": "Sovelluksen koodi tai palautuskoodi",
+    "password": "Salasana",
+    "twoFactorHint": "Kaksivaiheisella tunnistautumisella tähän tarvittaisiin koodi puhelimestasi, eikä pelkkä salasana riittäisi.",
+    "twoFactorLink": "Ota kaksivaiheinen tunnistautuminen käyttöön",
+    "note": "Vahvistus on voimassa 5 minuuttia tässä selaimessa.",
+    "cancel": "Peruuta",
+    "confirm": "Vahvista",
+    "errors": {
+      "invalid_code": "Koodi ei täsmää. Yritä uudelleen.",
+      "wrong_current": "Salasana ei täsmää.",
+      "reauth_required": "Kirjaudu uudelleen sisään ja tee muutos uudelleen.",
+      "too_many_attempts": "Liian monta yritystä. Yritä uudelleen muutaman minuutin kuluttua.",
+      "generic": "Vahvistus epäonnistui.",
+      "passkey_failed": "Pääsyavainta ei voitu vahvistaa. Yritä uudelleen tai anna koodi tai salasana."
+    },
+    "usePasskey": "Vahvista pääsyavaimella"
+  },
   "paymentAudit": {
     "title": "Vuosittainen maksujen tarkastus",
     "intro": "Jokainen vuoden lasku verrattuna rahaan, joka todella saapui pankin, PayPalin, Stripen tai kortin kautta, sekä maksut, joille ei löydy laskua. Kannattaa katsoa ennen veroilmoitusta.",
@@ -16785,6 +17265,47 @@
       "confidentialHint": "Jätä valitsematta mobiili- tai selainsovellukselle, joka ei pysty pitämään salaisuutta.",
       "scopes": "Oikeudet, joita sovellus voi pyytää"
     }
+  },
+  "changelog": {
+    "seoTitle": "Billantan muutosloki – mitä lisäsimme ja korjasimme",
+    "title": "Muutosloki",
+    "lead": "Mitä Billantassa on uutta, mitä paransimme ja mitä korjasimme. Uusimmat muutokset ovat ylimpänä.",
+    "rss": "RSS",
+    "empty": "Täällä ei ole vielä mitään. Ensimmäiset päivitykset ovat tulossa pian.",
+    "kind": {
+      "new": "Uutta",
+      "improved": "Parannettu",
+      "fixed": "Korjattu"
+    },
+    "breadcrumb": "Murupolku",
+    "feedbackCta": "Puuttuuko jotain? <link>Ehdota sitä tai äänestä muita ideoita.</link>",
+    "quarter": "Q{quarter} {year}",
+    "quarterTitle": "Muutosloki: {period}",
+    "quarterSeoTitle": "Billantan muutosloki – {period}",
+    "quarterLead": "Mitä lisäsimme, paransimme ja korjasimme Billantassa – ajanjakso {period}.",
+    "latestLink": "Uusimmat",
+    "archiveTitle": "Vanhemmat päivitykset",
+    "fallbackSome": "Kaikkia päivityksiä ei ole vielä käännetty kielellesi, joten ne näytetään alkuperäisellä kielellä.",
+    "entryLink": "Linkki tähän päivitykseen"
+  },
+  "whatsNew": {
+    "button": "Uutta",
+    "buttonUnseen": "Uutta – {count, plural, one {# uusi päivitys} other {# uutta päivitystä}}",
+    "title": "Uutta",
+    "empty": "Ei vielä päivityksiä.",
+    "all": "Kaikki päivitykset",
+    "kind": {
+      "new": "Uutta",
+      "improved": "Parannettu",
+      "fixed": "Korjattu"
+    }
+  },
+  "siteBanner": {
+    "maintenance": "Suunniteltu huoltokatko: {time}. Billanta voi olla hetken poissa käytöstä.",
+    "maintenanceNoTime": "Suunniteltu huolto on käynnissä. Billanta voi olla hetken poissa käytöstä.",
+    "incident": "Meillä on teknisiä ongelmia, ja korjaamme niitä parhaillaan.",
+    "newFeature": "Billantassa on jotain uutta. <link>Katso, mikä muuttui.</link>",
+    "dismiss": "Sulje ilmoitus"
   },
   "feedback": {
     "seoTitle": "Billantan ideat ja tiekartta",
@@ -17722,6 +18243,26 @@
       "notLoaded": "Koko sähköpostiosoitetta, lisäosia ja toimintahistoriaa ei tarkoituksella ladata tänne. Ne tiedot pysyvät kunkin yrityksen omina."
     }
   },
+  "turnstile": {
+    "loadFailed": "Bottitarkistus ei latautunut. Poista sisällönesto käytöstä tällä sivulla tai kokeile toista verkkoa.",
+    "missing": "Tarkistus siitä, ettet ole botti, ei käynnistynyt. Jokin selainlaajennus voi estää sen – poista se käytöstä tällä sivulla ja yritä uudelleen.",
+    "expired": "Tarkistus vanheni. Lähetä lomake uudelleen.",
+    "failed": "Tarkistus siitä, ettet ole botti, ei mennyt läpi. Yritä uudelleen.",
+    "pending": "Tarkistamme vielä, ettet ole botti. Odota hetki ja lähetä uudelleen.",
+    "required": "Useiden epäonnistuneiden yritysten jälkeen vahvista, ettet ole botti, ja kirjaudu uudelleen."
+  },
+  "emailVerify": {
+    "title": "Vahvista sähköpostiosoitteesi",
+    "body": "Lähetimme linkin osoitteeseen {email}. Napsauta sitä vahvistaaksesi, että osoite on sinun. Tilisi toimii sillä välin normaalisti.",
+    "resend": "Lähetä linkki uudelleen",
+    "sending": "Lähetetään…",
+    "resent": "Linkki lähetetty",
+    "sent": "Lähetimme uuden linkin osoitteeseen {email}.",
+    "alreadyVerified": "Sähköpostiosoitteesi on jo vahvistettu.",
+    "rateLimited": "Linkkejä on lähetetty liian monta. Yritä uudelleen tunnin kuluttua.",
+    "failed": "Linkkiä ei voitu lähettää. Yritä myöhemmin uudelleen.",
+    "dismiss": "Sulje"
+  },
   "accounting": {
     "title": "Kahdenkertainen kirjanpito",
     "intro": "Päiväkirja, pääkirja ja saldolista, jotka muodostetaan laskuistasi, kuluistasi ja täsmäytetyistä maksuista. Esiversio.",
@@ -17840,5 +18381,15 @@
       "account_not_found": "Tiliä ei löytynyt.",
       "generic": "Jokin meni vikaan. Yritä uudelleen."
     }
+  },
+  "paddleCheckout": {
+    "title": "Turvallinen maksu",
+    "opening": "Avataan maksuikkunaa…",
+    "reopen": "Avaa maksu uudelleen",
+    "back": "Takaisin tilaukseesi",
+    "loadFailed": "Maksuikkuna ei latautunut. Tarkista yhteytesi tai mainosten esto ja yritä uudelleen.",
+    "missingTransaction": "Tämä maksulinkki ei ole voimassa. Aloita uudelleen tilaussivulta.",
+    "notConfigured": "Korttimaksut eivät ole juuri nyt käytössä.",
+    "merchantNote": "Maksut hoitaa Paddle.com, joka on jälleenmyyjämme ja myyjä (merchant of record). Paddle laatii laskun ja hoitaa ALV:n."
   }
 }
