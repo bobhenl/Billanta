@@ -12292,6 +12292,78 @@
       "none": "Ukendt kilde"
     }
   },
+  "annualEstimate": {
+    "year": "År",
+    "incomeCzk": "Indtægter for året (CZK)",
+    "incomeEur": "Indtægter for året (EUR)",
+    "income": "Indtægter",
+    "expenses": "Udgifter",
+    "actualMode": "Faktiske udgifter",
+    "actualExpenses": "Faktiske udgifter",
+    "start": "Virksomhed i løbet af året",
+    "startFull": "Hele året",
+    "startFrom": "Fra {date} ({months, plural, one {# måned} other {# måneder}})",
+    "paidSocial": "Betalt socialforsikring (valgfrit)",
+    "paidHealth": "Betalt sygesikring (valgfrit)",
+    "paidHint": "Aconto betalt for dette år. Udfyld dem for at se, hvad der mangler at blive betalt eller er overbetalt.",
+    "balance": "At betale (+) / overbetalt (−)",
+    "nextAdvance": "Ny månedlig aconto",
+    "total": "Skat + forsikring i alt",
+    "paramsFallback": "Endnu ingen parametre for dette år; bruger {year}.",
+    "downloadCsv": "Download CSV",
+    "csvName": "skøn-over-skat-og-forsikring",
+    "resultTitle": "Skøn",
+    "perMonth": "pr. måned",
+    "disclaimer": "Resultatet er kun et groft skøn og erstatter ikke en revisor eller skatterådgiver. Det medregner kun erhvervsindtægter med det grundlæggende nedslag eller fradrag for skatteyderen og ser bort fra børn, fradrag og anden indkomst. Før du indberetter eller betaler noget ud fra det, så tjek med din revisor eller på myndighedernes websteder.",
+    "cz": {
+      "modes": {
+        "30": "Sjablon 30 % – udlejning af erhvervsaktiver (maks. {cap} CZK)",
+        "40": "Sjablon 40 % – liberale erhverv, royalties (maks. {cap} CZK)",
+        "60": "Sjablon 60 % – øvrige næringer (maks. {cap} CZK)",
+        "80": "Sjablon 80 % – håndværk, landbrug (maks. {cap} CZK)"
+      },
+      "flatExpenses": "Sjablonudgifter {rate} %",
+      "profit": "Overskud",
+      "taxBase": "Skattegrundlag (rundet ned til hele hundreder)",
+      "taxCredit": "Nedslag for skatteyder",
+      "incomeTax": "Indkomstskat",
+      "incomeTaxHint": "15 %, 23 % over 36 gennemsnitslønninger. Kun det grundlæggende nedslag for skatteyderen anvendes, ingen børn, ægtefælle eller fradrag.",
+      "social": "Socialforsikring",
+      "socialHint": "29,2 % af 55 % af overskuddet, mindst minimumsgrundlaget for hovedbeskæftigelse for hver måned med virksomhed.",
+      "health": "Sygesikring",
+      "healthHint": "13,5 % af 50 % af overskuddet, mindst halvdelen af gennemsnitslønnen for hver måned med virksomhed.",
+      "params": "For {year} bruger vi en gennemsnitsløn på {wage} CZK, et nedslag for skatteyder på {credit} CZK og et minimumsgrundlag for socialforsikring på {share} % af gennemsnitslønnen (hovedbeskæftigelse).",
+      "paramsShareChange": "Fra {month}/{year} falder minimummet til {share} % (social aconto mindst {advance} CZK).",
+      "startHint": "Minimumsgrundlag for forsikring tæller kun månederne med virksomhed. Nedslaget for skatteyder og sjablonloftet gælder fuldt ud."
+    },
+    "sk": {
+      "flatMode": "Sjablonudgifter 60 % (maks. {cap})",
+      "actualHint": "Uden den social- og sygesikring, du har betalt; den fratrækkes særskilt.",
+      "flatExpenses": "Sjablonudgifter 60 %",
+      "paidInsurance": "Betalt forsikring",
+      "taxBase": "Skattegrundlag",
+      "allowance": "Personfradrag (nezdaniteľná časť)",
+      "taxable": "Skattepligtigt beløb",
+      "incomeTax": "Indkomstskat",
+      "incomeTaxReduced": "Indkomstskat (15 %)",
+      "incomeTaxHint": "15 % ved indtægter op til 100.000 EUR (60.000 EUR for 2024), ellers 19 % og 25 % af skattegrundlaget over 176,8 gange eksistensminimum. Fra 2026 er båndene 19 % op til 43.983 EUR, 25 % op til 60.349 EUR, 30 % op til 75.010 EUR og 35 % derover. Ingen børnebonus eller andre fradrag.",
+      "health": "Sygesikring for året",
+      "healthHint": "{rate} % af beregningsgrundlaget (overskud divideret med 1,486), mindst minimumsgrundlaget for hver måned med virksomhed.",
+      "social": "Socialforsikring fra juli {year}",
+      "socialNone": "ingen",
+      "socialHint": "Sociálna poisťovňa fastsætter den ud fra din selvangivelse: grundlaget er overskuddet divideret med 1,486 og med månederne, mellem minimums- og maksimumsgrundlaget. Under indtægtsgrænsen er der ingen pligt.",
+      "socialMicroHint": "Indtægterne er kun lidt over grænsen, så fra juli 2026 gælder et nedsat mikrobidrag (mikroodvod).",
+      "total": "Skat + forsikring for året",
+      "totalHint": "Indkomstskat, sygesikring for året og den socialforsikring, der er betalt i løbet af året.",
+      "params": "For {year} bruger vi et eksistensminimum på {zm} og et loft for sjablonudgifter på {cap}.",
+      "socialFallback": "Parametrene for socialforsikring for næste år er endnu ikke offentliggjort; bruger dem fra juli {year}.",
+      "startHint": "Minimumsgrundlaget for sygesikring tæller kun månederne med virksomhed. Sjablonloftet og personfradraget gælder fuldt ud.",
+      "paidSocialHint": "Socialforsikring betalt i løbet af året. Den nedsætter skattegrundlaget.",
+      "paidHealthHint": "Aconto til sygesikring betalt i løbet af året. De nedsætter skattegrundlaget og afregnes i den årlige opgørelse."
+    },
+    "csvNote": "Note",
+    "csvDisclaimer": "Groft skøn uden garanti. Det erstatter ikke en selvangivelse eller en skatterådgiver. Tjek tallene, før du bruger dem."
+  },
   "linkName": {
     "title": "Kundelink",
     "label": "Eget navn på linket",
@@ -16287,6 +16359,151 @@
       "noteProrated": "Linjer markeret „faktisk“ er denne periodes del af det, der blev betalt for {year}, efter dens andel af årets indtægter, fordelt mellem partnerne efter deres indtægter."
     }
   },
+  "bankRules": {
+    "title": "Betalingsregler",
+    "intro": "Hvad der skal ske med en betaling, der ikke passede til en faktura. Regler kører efter hver import og synkronisering, kun på nye uafstemte betalinger. Afstemning med en faktura kommer altid først.",
+    "backToBank": "Tilbage til bank",
+    "noTenant": "Vælg eller opret først en virksomhed.",
+    "loadError": "Reglerne kunne ikke indlæses.",
+    "newRule": "Ny regel",
+    "empty": "Ingen regler endnu",
+    "emptyHint": "For eksempel: registrér betalinger til dit teleselskab som udgifter, ignorér bankgebyrer. Du kan også starte en regel fra en betalings menu.",
+    "list": {
+      "order": "Regler prøves oppefra og ned, og den første, der passer til en betaling, bruges.",
+      "enabled": "Regel slået til",
+      "off": "Fra",
+      "moveUp": "Flyt op",
+      "moveDown": "Flyt ned",
+      "edit": "Rediger",
+      "delete": "Slet",
+      "enabledDone": "Regel slået til.",
+      "disabledDone": "Regel slået fra."
+    },
+    "field": {
+      "counterparty_name": "Modpart",
+      "counterparty_account": "Betalers konto eller e-mail",
+      "message": "Meddelelse til modtager",
+      "variable_symbol": "Variabelt symbol",
+      "any": "Ethvert felt"
+    },
+    "operator": {
+      "contains": "indeholder",
+      "equals": "er præcis",
+      "regex": "matcher regex"
+    },
+    "direction": {
+      "any": "Indgående og udgående",
+      "in": "Indgående",
+      "out": "Udgående"
+    },
+    "summary": {
+      "between": "beløb {min}–{max}",
+      "atLeast": "beløb fra {min}",
+      "atMost": "beløb op til {max}",
+      "and": " og",
+      "or": " eller"
+    },
+    "action": {
+      "ignore": "Ignorér",
+      "draft_expense": "Opret en udgift til gennemsyn",
+      "draft_invoice": "Opret et fakturaudkast",
+      "import_only": "Download kun bevægelser, der indeholder"
+    },
+    "actionHint": {
+      "ignore": "Betalingen markeres som ignoreret. Du kan til enhver tid sende den tilbage til afstemning.",
+      "draft_expense": "Kun udgående betalinger. Opretter en udgift mærket Til gennemsyn, knyttet til betalingen.",
+      "draft_invoice": "Kun indgående betalinger. Opretter et fakturaudkast til gennemsyn. Udstedelsen er altid op til dig.",
+      "import_only": "For en privat konto forbundet via PSD2: kun bevægelser, hvis modpart eller meddelelse indeholder et af ordene, gemmes, indgående og udgående. Intet andet når Billanta. En konto uden en sådan regel downloader kun indgående betalinger."
+    },
+    "form": {
+      "titleNew": "Ny regel",
+      "titleEdit": "Rediger regel",
+      "name": "Navn",
+      "namePlaceholder": "F.eks. Vodafone – telefon",
+      "conditions": "Betingelser",
+      "conditionsHint": "Store/små bogstaver og accenter betyder ikke noget for „indeholder“ og „er præcis“. Retning, valuta og beløb skal altid passe.",
+      "field": "Felt",
+      "operator": "Sammenligning",
+      "value": "Værdi",
+      "valuePlaceholder": "F.eks. Vodafone",
+      "addCondition": "Tilføj betingelse",
+      "removeCondition": "Fjern betingelse",
+      "advanced": "Avanceret: regulære udtryk",
+      "regexHint": "Et regulært udtryk (JavaScript, uden forskel på store og små bogstaver), højst 200 tegn. F.eks. ^VODAFONE eller faktura \\d+/2026. Mønstre, der kan køre ekstremt længe (indlejrede gentagelser som (a+)+, tilbagereferencer, lookaheads), kan ikke gemmes.",
+      "direction": "Retning",
+      "currency": "Valuta",
+      "currencyAny": "Enhver",
+      "minAmount": "Beløb fra",
+      "maxAmount": "Beløb op til",
+      "amountHint": "Beløb sammenlignes uden fortegn, så udgående 500 tæller som 500.",
+      "action": "Hvad skal der ske",
+      "category": "Udgiftskategori",
+      "categoryNone": "Ingen kategori",
+      "contact": "Kunde",
+      "contactNone": "Efter betalerens e-mail",
+      "enabled": "Reglen er slået til",
+      "cancel": "Annuller",
+      "save": "Gem",
+      "saveAndApply": "Gem og anvend på eksisterende",
+      "saved": "Regel gemt.",
+      "created": "Regel oprettet.",
+      "textMatch": "Sådan kombineres betingelserne",
+      "textMatchAll": "Alle betingelser skal være opfyldt (OG)",
+      "textMatchAny": "Én betingelse er nok (ELLER)"
+    },
+    "preview": {
+      "title": "Forhåndsvisning",
+      "count": "{count, plural, one {# uafstemt betaling passer} other {# uafstemte betalinger passer}} til denne regel.",
+      "loading": "Tæller…",
+      "incomplete": "Tilføj mindst én betingelse for at se, hvilke betalinger reglen ville berøre.",
+      "more": "og {count} mere",
+      "onlyUnmatched": "Forhåndsvisningen viser kun betalinger, der er uafstemte lige nu. Intet ændres endnu."
+    },
+    "apply": {
+      "button": "Anvend på eksisterende",
+      "confirmTitle": "Anvend reglen „{name}“ på eksisterende betalinger?",
+      "what": {
+        "ignore": "De markeres som ignorerede.",
+        "draft_expense": "Hver af dem bliver en udgift til gennemsyn.",
+        "draft_invoice": "Hver af dem bliver et fakturaudkast til gennemsyn."
+      },
+      "rematchFirst": "Vi prøver først at afstemme betalingerne med fakturaer én gang til.",
+      "done": "Reglen anvendt på {applied, plural, one {# betaling} other {# betalinger}}.",
+      "doneMore": "Reglen anvendt på {applied, plural, one {# betaling} other {# betalinger}}. {remaining} tilbage, kør den igen.",
+      "nothing": "Ingen uafstemt betaling passer til denne regel lige nu."
+    },
+    "delete": {
+      "title": "Slet regel?",
+      "body": "Reglen „{name}“ slettes. Betalinger, den allerede har behandlet, forbliver, som de er.",
+      "confirm": "Slet",
+      "done": "Regel slettet."
+    },
+    "errors": {
+      "generic": "Det virkede ikke",
+      "rule_needs_condition": "Tilføj mindst én tekst- eller beløbsbetingelse. En retning alene ville dække alle betalinger.",
+      "invalid_amount_range": "Beløb fra skal være mindre end eller lig med beløb op til.",
+      "invalid_regex": "Det regulære udtryk er ugyldigt eller længere end 200 tegn.",
+      "unsafe_regex": "Dette regulære udtryk kunne køre for længe. Forenkl det (ingen indlejrede gentagelser, tilbagereferencer eller lookaheads, højst to * eller +).",
+      "action_needs_outgoing": "Udgifter kan kun komme fra udgående betalinger. Sæt retningen til Udgående.",
+      "action_needs_incoming": "Fakturaudkast kan kun komme fra indgående betalinger. Sæt retningen til Indgående.",
+      "contact_not_found": "Den valgte kunde findes ikke længere.",
+      "bank_rule_not_found": "Reglen findes ikke længere.",
+      "forbidden": "Du har ikke rettighed til at ændre regler.",
+      "import_rule_needs_words": "Indtast mindst ét ord.",
+      "import_rule_needs_psd2": "Kun konti forbundet via PSD2 kan filtreres ved download.",
+      "import_rule_not_applicable": "Denne regel bestemmer kun, hvad næste synkronisering downloader. Den kan ikke anvendes på gemte betalinger.",
+      "bank_connection_not_found": "Den valgte konto findes ikke længere."
+    },
+    "importOnly": {
+      "account": "Konto",
+      "allAccounts": "Alle konti forbundet via PSD2",
+      "removedAccount": "Fjernet konto",
+      "keywords": "Ord (kommasepareret)",
+      "keywordsPlaceholder": "f.eks. Google, Meta",
+      "hint": "Store/små bogstaver betyder ikke noget, accenter gør. Et ord kan stå hvor som helst i modpartens navn, kontonummer eller meddelelse. Det gælder fra næste synkronisering og aldrig for allerede gemte betalinger. Med flere sådanne regler beholdes en bevægelse, hvis den passer til en af dem.",
+      "summary": "{account}: kun bevægelser, der indeholder {words}"
+    }
+  },
   "amounts": {
     "hide": "Skjul beløb",
     "show": "Vis beløb"
@@ -16991,6 +17208,162 @@
     },
     "usePasskey": "Bekræft med en adgangsnøgle"
   },
+  "paymentAudit": {
+    "title": "Årlig betalingsrevision",
+    "intro": "Hver faktura i året mod de penge, der reelt kom ind via bank, PayPal, Stripe eller kort, og de betalinger, ingen faktura forklarer. Værd at se på før selvangivelsen.",
+    "back": "Tilbage til rapporter",
+    "prev": "Forrige år",
+    "next": "Næste år",
+    "yearLabel": "Revisionsår",
+    "filterLabel": "Filtrér efter status",
+    "export": "Eksportér CSV",
+    "noTenant": "Opsæt først en virksomhed.",
+    "loadError": "Betalingsrevisionen kunne ikke indlæses. Prøv at genindlæse siden.",
+    "noAccess": {
+      "title": "Kun ejere og administratorer",
+      "body": "Betalingsrevisionen viser alle virksomhedens betalinger med deres kunde, så kun ejeren og administratorer kan se den."
+    },
+    "cards": {
+      "invoices": "Årets fakturaer",
+      "problems": "Til kontrol",
+      "underpaid": "Mangler stadig ({home})",
+      "withoutInvoice": "Betalinger uden faktura"
+    },
+    "filter": {
+      "problems": "Til kontrol",
+      "all": "Alle"
+    },
+    "status": {
+      "paid": "Betalt",
+      "paidFee": "Betalt, gebyr {fee}",
+      "paidFeeShort": "Betalt med gebyr",
+      "underpaid": "Underbetalt",
+      "overpaid": "Overbetalt",
+      "unpaid": "Ubetalt",
+      "manual": "Markeret manuelt, ingen betaling fundet",
+      "sealed": "Krypterede beløb",
+      "unverified": "Kan ikke verificeres (kurs mangler)"
+    },
+    "txStatus": {
+      "no_invoice": "Ingen faktura",
+      "not_issued": "Kun på et udkast eller en annulleret faktura",
+      "ignored": "Ignoreret"
+    },
+    "cols": {
+      "number": "Faktura",
+      "date": "Dato",
+      "party": "Kunde",
+      "payer": "Betaler",
+      "currency": "Valuta",
+      "total": "I alt",
+      "received": "Modtaget",
+      "fee": "Gebyrer",
+      "difference": "Forskel",
+      "differenceHome": "Forskel ({home})",
+      "status": "Status",
+      "sources": "Kilder",
+      "amount": "Beløb",
+      "source": "Kilde"
+    },
+    "csv": {
+      "kind": "Type",
+      "invoice": "Faktura",
+      "payment": "Betaling uden faktura"
+    },
+    "invoices": {
+      "heading": "Fakturaer",
+      "empty": "Ingen fakturaer med denne status.",
+      "noProblems": "Hver faktura i året passer med de penge, der kom ind.",
+      "note": "Betalte fakturaer tæller i det år, de blev betalt, ubetalte i det år, de blev udstedt. En forskel, der forklares af et registreret gebyr, vises som „betalt med gebyr“. En betaling i en anden valuta sammenlignes med dagens officielle kurs med en tolerance på {percent} %."
+    },
+    "transactions": {
+      "heading": "Betalinger uden faktura",
+      "intro": "Årets indgående betalinger, der ikke er parret med en udstedt faktura. Dine egne PayPal-overførsler og valutaomregninger er udeladt.",
+      "empty": "Hver indgående betaling i året har sin faktura.",
+      "draft": "Udkast",
+      "likelyTransfer": "Sandsynligvis din egen overførsel fra PayPal"
+    },
+    "sources": {
+      "heading": "Efter kilde",
+      "empty": "Ingen betaling kom ind i år.",
+      "incoming": "Modtaget",
+      "paired": "Parret",
+      "withoutInvoice": "Ingen faktura",
+      "ignored": "Ignoreret",
+      "ownMoves": "Overførsler og omregninger",
+      "feesNote": "Gebyrer på årets fakturaer i alt: {fees}."
+    },
+    "sourceNames": {
+      "paypal": "PayPal",
+      "stripe": "Stripe",
+      "wise": "Wise",
+      "revolut": "Revolut",
+      "fio": "Fio",
+      "psd2": "PSD2",
+      "upload": "Uploadet kontoudtog",
+      "card": "Kortbetaling"
+    },
+    "sealed": {
+      "locked": "Revisionen har endnu ikke tjekket {count, plural, one {# faktura} other {# fakturaer}} med krypterede beløb. Lås boksen op, så udfylder denne browser dem.",
+      "unreadable": "{count, plural, one {# faktura kunne ikke åbnes} other {# fakturaer kunne ikke åbnes}} og beholder status „Krypterede beløb“.",
+      "failed": "De krypterede fakturaer ({count}) kunne ikke indlæses. Prøv at genindlæse siden."
+    }
+  },
+  "recordLock": {
+    "label": "Lås adgang",
+    "hint": "Andre finder ikke en låst post i lister, søgning, notifikationer eller ændringshistorikken. Kun den, der satte låsen, eller virksomhedens ejer kan ændre den bagefter. Den tæller stadig med i momsangivelser og skattetal.",
+    "holderOnly": "Kun den, der låste den, eller virksomhedens ejer kan ændre dette.",
+    "levels": {
+      "none": {
+        "invoice": "Ikke låst – alle, der ser fakturaer",
+        "expense": "Ikke låst – alle, der ser udgifter",
+        "contact": "Ikke låst – alle, der ser kontakter"
+      },
+      "private": "Kun mig og virksomhedens ejer",
+      "admin": "Mig, virksomhedens ejer og administratorer",
+      "accountant": "Alle undtagen medlemmer med kun læseadgang"
+    },
+    "badge": {
+      "private": "Låst – privat",
+      "admin": "Låst – kun administratorer",
+      "accountant": "Låst – skjult for medlemmer med kun læseadgang"
+    },
+    "locked": "Adgang låst",
+    "opened": "Lås fjernet",
+    "failed": "Kunne ikke gemme",
+    "errors": {
+      "visibility_owner_only": "Kun den, der satte låsen, eller virksomhedens ejer kan ændre den.",
+      "visibility_would_hide": "Du ville selv holde op med at se denne post.",
+      "record_read_only": "Du kan kun se denne post: du må kun redigere dine egne."
+    },
+    "filingNeedsFullView": "En indberetning beregnes ud fra hele virksomhedens dokumenter, og nogle af dem er skjult for dig (du ser kun dine egne, eller de er låst). Virksomhedens ejer eller et medlem med fuld adgang kan forberede den."
+  },
+  "oauthConsent": {
+    "title": "Forbind en app",
+    "heading": "Forbind {app} med Billanta",
+    "company": "Virksomhed",
+    "forCompany": "For virksomheden {company}",
+    "willBeAble": "{app} vil kunne:",
+    "scopes": {
+      "read": "Se dine fakturaer, kontakter og virksomhedsindstillinger",
+      "write": "Oprette og redigere fakturaudkast og kontakter",
+      "issueOrders": "Udstede fakturaer for sine ordrer, men kun når du slår det til i Indstillinger og inden for dine grænser"
+    },
+    "never": "Den kan aldrig sende, annullere eller slette fakturaer eller ændre dine bankoplysninger.",
+    "revokeHint": "Du kan til enhver tid afbryde forbindelsen til appen under Indstillinger → Forbundne apps.",
+    "allow": "Tillad",
+    "deny": "Afvis",
+    "notManager": "Kun en ejer eller administrator af en virksomhed kan forbinde en app. Bed en af dem om at gøre det.",
+    "errors": {
+      "oauth_client_not_found": "Denne app er ikke registreret hos Billanta, eller den er slået fra.",
+      "invalid_redirect_uri": "Appen sendte en returadresse, som den ikke har registreret. Intet blev delt.",
+      "invalid_scope": "Appen bad om rettigheder, den ikke må anmode om.",
+      "unsupported_response_type": "Appen sendte en ufuldstændig anmodning. Giv dens udvikler besked.",
+      "invalid_request": "Appen sendte en ufuldstændig anmodning. Giv dens udvikler besked.",
+      "no_company": "Du har endnu ingen virksomhed i Billanta. Opret først en, og forbind så appen igen.",
+      "unknown": "Noget gik galt. Prøv igen om et øjeblik."
+    }
+  },
   "developers": {
     "seoTitle": "Billanta til platforme: forbind virksomheder, og fakturér ordrer",
     "title": "Billanta til platforme",
@@ -17399,6 +17772,28 @@
       "invoice-requirements": "Hvad en faktura skal indeholde",
       "tax-calendar": "Skattekalender"
     }
+  },
+  "returnSummary": {
+    "metaTitle": "Oversigt til moms-/GST-angivelse",
+    "title": "Oversigt til {form}",
+    "back": "← Rapporter",
+    "from": "Fra",
+    "to": "Til",
+    "show": "Vis",
+    "downloadCsv": "Download CSV",
+    "box": "Felt",
+    "label": "Betegnelse på formularen",
+    "amount": "Beløb",
+    "byHand": "udfyld manuelt",
+    "reverseChargeNote": "{count, plural, one {# udgift er} other {# udgifter er}} med omvendt betalingspligt. Deres skat er ikke i noget felt; tilføj den manuelt.",
+    "exemptNote": "Billanta skelner ikke mellem momsfritaget salg og salg med nulsats: begge står i feltet for nulsats.",
+    "portal": "Indberet hos {title}",
+    "source": "Om formularen",
+    "disclaimer": "En oversigt at indberette ud fra, ikke skatterådgivning. Beløbene kommer fra udstedte dokumenter efter afgiftspligtigt tidspunkt og fra udgifter efter dato, i din hjemmevaluta. Formularens felter tjekket {checked}. Gennemgå dem, før du indberetter.",
+    "notSupported": "Denne oversigt er til virksomheder i et land med sin egen landepakke (Storbritannien, Australien, New Zealand, Canada, Irland, Singapore, USA). For Tjekkiet og Slovakiet skal du bruge momseksporterne under Indstillinger › Eksport.",
+    "noTenant": "Opret først en virksomhed.",
+    "loadError": "Oversigten kunne ikke indlæses. Prøv igen.",
+    "ratesUnavailable": "En valutakurs for et dokument i udenlandsk valuta mangler. Prøv igen senere."
   },
   "countryTools": {
     "badge": "Land: {country}",
@@ -17911,5 +18306,134 @@
     "rateLimited": "For mange links sendt. Prøv igen om en time.",
     "failed": "Linket kunne ikke sendes. Prøv igen senere.",
     "dismiss": "Luk"
+  },
+  "accounting": {
+    "title": "Dobbelt bogholderi",
+    "intro": "Journal, hovedbog og råbalance bygget ud fra dine fakturaer, udgifter og afstemte betalinger. Forhåndsversion.",
+    "back": "Tilbage til rapporter",
+    "noTenant": "Vælg først en virksomhed.",
+    "loadError": "Bogholderiet kunne ikke indlæses. Prøv igen.",
+    "enable": {
+      "title": "Slå bogholderi til",
+      "body": "Vi opsætter en kontoplan baseret på den tjekkiske standardkontoplan, og du kan bogføre dine dokumenter i journalen. Dine fakturaer og udgifter ændres ikke.",
+      "button": "Slå til",
+      "managersOnly": "Virksomhedens ejer eller en administrator kan slå det til."
+    },
+    "unavailable": {
+      "title": "Endnu ikke tilgængeligt",
+      "body": "Dobbelt bogholderi er i en forhåndsversion for udvalgte tjekkiske virksomheder, der fører regnskab i CZK."
+    },
+    "disable": {
+      "button": "Slå bogholderi fra",
+      "confirm": "Skjul bogholderi? Bogførte posteringer bevares og kommer tilbage, når du slår det til igen."
+    },
+    "sync": {
+      "button": "Bogfør dokumenter",
+      "running": "Bogfører…",
+      "done": "Bogført: {posted}, tilbageført: {reversed}, uændret: {unchanged}.",
+      "skipped": "{count, plural, one {# dokument kan endnu ikke bogføres:} other {# dokumenter kan endnu ikke bogføres:}}",
+      "hint": "Sikkert at køre igen. Et ændret dokument får en tilbageførsel og en ny postering; eksisterende posteringer redigeres aldrig."
+    },
+    "sources": {
+      "invoice": "Faktura",
+      "expense": "Udgift",
+      "bank_transaction": "Betaling",
+      "cash_payment": "Kontant"
+    },
+    "reasons": {
+      "amounts_sealed": "beløbene er krypteret",
+      "rate_unavailable": "ingen ČNB-valutakurs",
+      "needs_review": "venter på gennemsyn",
+      "currency_mismatch": "betalingens valuta afviger fra dokumentets",
+      "unsupported_document": "denne dokumenttype bogføres ikke",
+      "missing_date": "dokumentet har ingen dato"
+    },
+    "lock": {
+      "label": "Lås perioden til og med",
+      "button": "Lås",
+      "confirm": "Lås bøgerne til og med {date}? Låsen kan ikke flyttes tilbage. Senere rettelser bogføres på første åbne dag.",
+      "current": "Låst til og med {date}",
+      "none": "Ingen periode er låst",
+      "hint": "Intet tilføjes til en låst periode. Rettelser af ældre dokumenter bogføres på første åbne dag."
+    },
+    "viewsLabel": "Rapporter",
+    "views": {
+      "journal": "Journal",
+      "ledger": "Hovedbog",
+      "trial": "Råbalance",
+      "accounts": "Kontoplan"
+    },
+    "range": {
+      "from": "Fra",
+      "to": "Til",
+      "account": "Konto",
+      "show": "Vis"
+    },
+    "empty": "Ingen posteringer i denne periode.",
+    "reversed": "tilbageført",
+    "prev": "Forrige",
+    "next": "Næste",
+    "pageOf": "Side {page} af {pages}",
+    "opening": "Primosaldo",
+    "turnoverAndClosing": "Bevægelser og ultimosaldo",
+    "unbalanced": "Debet- og kreditbevægelser stemmer ikke. Giv os besked.",
+    "total": "I alt",
+    "cols": {
+      "number": "Nr.",
+      "date": "Dato",
+      "text": "Tekst",
+      "debitAccount": "Debet",
+      "creditAccount": "Kredit",
+      "amount": "Beløb (CZK)",
+      "account": "Konto",
+      "debit": "Debet",
+      "credit": "Kredit",
+      "balance": "Saldo",
+      "name": "Navn",
+      "opening": "Primo",
+      "closing": "Ultimo",
+      "kind": "Type"
+    },
+    "accounts": {
+      "code": "Kontonummer",
+      "name": "Navn",
+      "add": "Tilføj konto",
+      "addTitle": "Din egen analytiske konto",
+      "addHint": "Indtast den syntetiske konto og et suffiks, f.eks. 518.010. Bogføring bruger indtil videre stadig standardkontiene.",
+      "deactivate": "Slå fra",
+      "activate": "Slå til"
+    },
+    "kinds": {
+      "A": "aktiv",
+      "P": "passiv",
+      "N": "omkostning",
+      "V": "indtægt",
+      "Z": "afslutning",
+      "U": "uden for balancen"
+    },
+    "errors": {
+      "accounting_disabled": "Bogholderi er ikke slået til.",
+      "accounting_unavailable": "Bogholderi er endnu ikke tilgængeligt for denne virksomhed.",
+      "period_lock_backwards": "Låsen kan ikke flyttes til en tidligere dag.",
+      "period_lock_future": "Du kan kun låse en dag, der allerede er slut.",
+      "period_locked": "Denne periode er låst.",
+      "invalid_account": "Tjek kontonummer og navn.",
+      "invalid_date": "Ugyldig dato.",
+      "invalid_range": "Ugyldig periode eller kontonummer.",
+      "unknown_synthetic_account": "Der findes ingen sådan syntetisk konto i kontoplanen.",
+      "account_code_taken": "Der findes allerede en konto med dette nummer.",
+      "account_not_found": "Konto ikke fundet.",
+      "generic": "Noget gik galt. Prøv igen."
+    }
+  },
+  "paddleCheckout": {
+    "title": "Sikker betaling",
+    "opening": "Åbner betalingsvinduet…",
+    "reopen": "Åbn betalingen igen",
+    "back": "Tilbage til dit abonnement",
+    "loadFailed": "Betalingsvinduet blev ikke indlæst. Tjek din forbindelse eller adblocker, og prøv igen.",
+    "missingTransaction": "Dette betalingslink er ikke gyldigt. Start forfra fra abonnementssiden.",
+    "notConfigured": "Kortbetalinger er ikke slået til lige nu.",
+    "merchantNote": "Betalinger håndteres af Paddle.com, vores forhandler og merchant of record. Paddle udsteder fakturaen og håndterer momsen."
   }
 }
