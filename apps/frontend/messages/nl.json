@@ -1028,16 +1028,16 @@
       "noFileSelected": "Geen bestand gekozen",
       "submit": "Uploaden en koppelen",
       "importing": "Uploaden en koppelen…",
-      "formatHint": "Een afschrift uit je internetbankieren als camt.053 (XML), GPC/ABO of CSV.",
+      "formatHint": "Een afschrift uit je internetbankieren als camt.053 (XML), GPC/ABO, MT940, OFX of CSV.",
       "success": "{total} transactie(s) geïmporteerd, {matched} automatisch gekoppeld.",
-      "invalidFile": "Kies een afschrift in het formaat .xml (camt.053), .gpc, .abo of .csv.",
+      "invalidFile": "Kies een afschrift in het formaat .xml (camt.053), .gpc, .abo, .sta (MT940), .ofx of .csv.",
       "parseError": "Het bestand kon niet worden verwerkt: {message}",
       "formatHelpLabel": "Welk bestand upload je?",
-      "formatHelp": "Een afschrift in camt.053 (XML) of GPC/ABO (.gpc) werkt het best; de meeste Tsjechische en Slowaakse banken bieden dat aan onder afschriften of transactie-export in internetbankieren. CSV werkt ook: we herkennen de gangbare exports (Fio, ČSOB, KB, Raiffeisen, Tatra banka en andere), gescheiden door puntkomma of komma, datums zoals 31.12.2026 of 2026-12-31 en bedragen met een decimale komma. Betalingen die al in Billanta staan (uit een ander afschrift of de Fio-API) worden herkend en niet dubbel toegevoegd.",
+      "formatHelp": "Een afschrift in camt.053 (XML) of GPC/ABO (.gpc) werkt het best; de meeste Tsjechische en Slowaakse banken bieden dat aan onder afschriften of transactie-export in internetbankieren. CSV werkt ook: we herkennen de gangbare exports (Fio, ČSOB, KB, Raiffeisen, Tatra banka en andere), gescheiden door puntkomma of komma, datums zoals 31.12.2026 of 2026-12-31 en bedragen met een decimale komma. Betalingen die al in Billanta staan (uit een ander afschrift of de Fio-API) worden herkend en niet dubbel toegevoegd. Van buitenlandse banken lezen we MT940 (.sta), OFX en de CSV-export van N26, bunq, ING, Deutsche Bank, Sparkasse, Commerzbank, George, mBank, Monzo, Starling, Chase, Bank of America.",
       "sample": "Voorbeeld-CSV downloaden",
       "successWithDuplicates": "{total} transactie(s) geïmporteerd, {matched} automatisch gekoppeld. {duplicates, plural, one {# betaling stond al in Billanta en is overgeslagen} other {# betalingen stonden al in Billanta en zijn overgeslagen}}.",
       "errors": {
-        "bank_statement_unknown_format": "Dit formaat kennen we niet. Upload het afschrift als camt.053 (XML), GPC/ABO of CSV.",
+        "bank_statement_unknown_format": "Dit formaat kennen we niet. Upload het afschrift als camt.053 (XML), GPC/ABO, MT940, OFX of CSV.",
         "bank_statement_invalid": "Het afschrift is beschadigd of onvolledig.",
         "bank_statement_nothing_matches_filter": "Geen enkele transactie in het afschrift bevat de opgegeven woorden."
       },
@@ -3997,7 +3997,7 @@
     },
     "payoutImports": {
       "title": "Uitbetalingen van platforms",
-      "description": "Een export van Tebex, BuiltByBit, voxel.shop, Herohero, Forendors, Paddle of Gumroad wordt maandelijkse concepten voor inkomsten en uitgaven.",
+      "description": "Een export van Tebex, BuiltByBit, voxel.shop, Herohero, Forendors, Paddle, Gumroad, Polar, FastSpring, Google Play of de App Store wordt maandelijkse concepten voor inkomsten en uitgaven.",
       "readOnly": "Je kunt rondkijken, maar voor importeren heb je het recht nodig om facturen en uitgaven aan te maken.",
       "platformLabel": "Platform",
       "models": {
@@ -4033,6 +4033,22 @@
         "gumroad": {
           "treatment": "Sinds 2025 verkoopt Gumroad op eigen naam aan je kopers en betaalt jouw deel uit. Elke maand wordt één inkomstenconcept aan Gumroad, Inc. voor het nettobedrag in USD. Deze factuur maak je zelf.",
           "howTo": "Open op Gumroad Payouts en download bij elke uitbetaling de CSV. PayPal-uitbetalingen en de uitbetalingskosten worden overgeslagen."
+        },
+        "polar": {
+          "treatment": "Polar verkoopt op eigen naam aan je klanten en betaalt jouw deel uit. Elke maand wordt één inkomstenconcept aan Polar voor het nettobedrag. Polar maakt de factuur voor je (een reverse invoice bij elke uitbetaling), je vult alleen het nummer in.",
+          "howTo": "Open in Polar Finance → Income en download de export van de maand als CSV. Uitbetalingen naar je rekening worden overgeslagen; terugbetalingen en geschillen verlagen de maand."
+        },
+        "fastspring": {
+          "treatment": "FastSpring verkoopt op eigen naam aan je klanten en betaalt jouw deel uit. Elke maand wordt één inkomstenconcept aan FastSpring voor het nettobedrag. Deze factuur maak je zelf.",
+          "howTo": "Open in FastSpring Reports → Line Item Detail, kies de maand en download die als CSV. Uitbetalingen worden overgeslagen; retouren en chargebacks verlagen de maand."
+        },
+        "googleplay": {
+          "treatment": "Google verkoopt apps en content op eigen naam aan kopers (Google Commerce Limited, Ierland) en betaalt jouw deel uit. Elke maand wordt één inkomstenconcept aan Google voor de netto-inkomsten. Deze factuur maak je zelf.",
+          "howTo": "Open in Play Console Download reports → Financial, download het maandelijkse Earnings-rapport, pak de ZIP uit en upload de CSV die erin zit."
+        },
+        "appstore": {
+          "treatment": "Apple verkoopt apps op eigen naam aan kopers (Apple Distribution International, Ierland) en betaalt jouw deel uit. Elke maand wordt één inkomstenconcept aan Apple voor het nettobedrag. Deze factuur maak je zelf.",
+          "howTo": "Open in App Store Connect Payments and Financial Reports en download het financiële rapport voor de maand en regio. Upload het .txt-bestand zoals het is; totaalregels worden overgeslagen."
         }
       },
       "howToTitle": "Zo krijg je de export",

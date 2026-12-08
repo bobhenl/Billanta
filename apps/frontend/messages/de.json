@@ -1028,16 +1028,16 @@
       "noFileSelected": "Keine Datei ausgewählt",
       "submit": "Hochladen und abgleichen",
       "importing": "Wird hochgeladen und abgeglichen…",
-      "formatHint": "Ein Kontoauszug aus Ihrem Online-Banking als camt.053 (XML), GPC/ABO oder CSV.",
+      "formatHint": "Ein Kontoauszug aus Ihrem Online-Banking als camt.053 (XML), GPC/ABO, MT940, OFX oder CSV.",
       "success": "{total} Umsatz/Umsätze importiert, {matched} automatisch zugeordnet.",
-      "invalidFile": "Bitte wählen Sie einen Kontoauszug im Format .xml (camt.053), .gpc, .abo oder .csv.",
+      "invalidFile": "Bitte wählen Sie einen Kontoauszug im Format .xml (camt.053), .gpc, .abo, .sta (MT940), .ofx oder .csv.",
       "parseError": "Die Datei konnte nicht verarbeitet werden: {message}",
       "formatHelpLabel": "Welche Datei soll ich hochladen?",
-      "formatHelp": "Am besten eignet sich ein Kontoauszug im Format camt.053 (XML) oder GPC/ABO (.gpc); die meisten tschechischen und slowakischen Banken bieten ihn im Online-Banking unter Kontoauszügen oder beim Export der Umsätze an. CSV funktioniert ebenfalls: Wir erkennen die üblichen Exporte (Fio, ČSOB, KB, Raiffeisen, Tatra banka und weitere), getrennt durch Semikolon oder Komma, Datumsangaben wie 31.12.2026 oder 2026-12-31 und Beträge mit Dezimalkomma. Zahlungen, die bereits in Billanta sind (aus einem anderen Auszug oder über die Fio-API), werden erkannt und nicht doppelt angelegt.",
+      "formatHelp": "Am besten eignet sich ein Kontoauszug im Format camt.053 (XML) oder GPC/ABO (.gpc); die meisten tschechischen und slowakischen Banken bieten ihn im Online-Banking unter Kontoauszügen oder beim Export der Umsätze an. CSV funktioniert ebenfalls: Wir erkennen die üblichen Exporte (Fio, ČSOB, KB, Raiffeisen, Tatra banka und weitere), getrennt durch Semikolon oder Komma, Datumsangaben wie 31.12.2026 oder 2026-12-31 und Beträge mit Dezimalkomma. Zahlungen, die bereits in Billanta sind (aus einem anderen Auszug oder über die Fio-API), werden erkannt und nicht doppelt angelegt. Von ausländischen Banken lesen wir MT940 (.sta), OFX und den CSV-Export von N26, bunq, ING, Deutsche Bank, Sparkasse, Commerzbank, George, mBank, Monzo, Starling, Chase, Bank of America.",
       "sample": "Beispiel-CSV herunterladen",
       "successWithDuplicates": "{total} Umsatz/Umsätze importiert, {matched} automatisch zugeordnet. {duplicates, plural, one {# Zahlung war} other {# Zahlungen waren}} bereits in Billanta und wurden übersprungen.",
       "errors": {
-        "bank_statement_unknown_format": "Dieses Format kennen wir nicht. Laden Sie den Kontoauszug als camt.053 (XML), GPC/ABO oder CSV hoch.",
+        "bank_statement_unknown_format": "Dieses Format kennen wir nicht. Laden Sie den Kontoauszug als camt.053 (XML), GPC/ABO, MT940, OFX oder CSV hoch.",
         "bank_statement_invalid": "Der Kontoauszug ist beschädigt oder unvollständig.",
         "bank_statement_nothing_matches_filter": "Kein Umsatz im Auszug enthält die eingegebenen Wörter."
       },
@@ -3997,7 +3997,7 @@
     },
     "payoutImports": {
       "title": "Auszahlungen von Plattformen",
-      "description": "Aus einem Export von Tebex, BuiltByBit, voxel.shop, Herohero, Forendors, Paddle oder Gumroad werden monatliche Entwürfe für Einnahmen und Ausgaben.",
+      "description": "Aus einem Export von Tebex, BuiltByBit, voxel.shop, Herohero, Forendors, Paddle, Gumroad, Polar, FastSpring, Google Play oder dem App Store werden monatliche Entwürfe für Einnahmen und Ausgaben.",
       "readOnly": "Sie können sich umsehen, für den Import brauchen Sie aber das Recht, Rechnungen und Ausgaben anzulegen.",
       "platformLabel": "Plattform",
       "models": {
@@ -4033,6 +4033,22 @@
         "gumroad": {
           "treatment": "Seit 2025 verkauft Gumroad im eigenen Namen an Ihre Käufer und zahlt Ihnen Ihren Anteil aus. Jeder Monat wird ein Einnahmenentwurf an Gumroad, Inc. über den Nettobetrag in USD. Diese Rechnung stellen Sie selbst aus.",
           "howTo": "Öffnen Sie auf Gumroad die Payouts und laden Sie zu jeder Auszahlung die CSV herunter. PayPal-Auszahlungen und die Auszahlungsgebühr werden übersprungen."
+        },
+        "polar": {
+          "treatment": "Polar verkauft im eigenen Namen an Ihre Kunden und zahlt Ihnen Ihren Anteil aus. Jeder Monat wird ein Einnahmenentwurf an Polar über den Nettobetrag. Die Rechnung stellt Polar für Sie aus (eine Gutschrift, „reverse invoice“, zu jeder Auszahlung), Sie erfassen nur deren Nummer.",
+          "howTo": "Öffnen Sie in Polar Finance → Income und laden Sie den Export für den Monat als CSV herunter. Auszahlungen auf Ihr Konto werden übersprungen, Erstattungen und Streitfälle mindern den Monat."
+        },
+        "fastspring": {
+          "treatment": "FastSpring verkauft im eigenen Namen an Ihre Kunden und zahlt Ihnen Ihren Anteil aus. Jeder Monat wird ein Einnahmenentwurf an FastSpring über den Nettobetrag. Diese Rechnung stellen Sie selbst aus.",
+          "howTo": "Öffnen Sie in FastSpring Reports → Line Item Detail, wählen Sie den Monat und laden Sie ihn als CSV herunter. Auszahlungen werden übersprungen, Rückgaben und Chargebacks mindern den Monat."
+        },
+        "googleplay": {
+          "treatment": "Google verkauft Apps und Inhalte im eigenen Namen an Käufer (Google Commerce Limited, Irland) und zahlt Ihnen Ihren Anteil aus. Jeder Monat wird ein Einnahmenentwurf an Google über die Nettoeinnahmen. Diese Rechnung stellen Sie selbst aus.",
+          "howTo": "Öffnen Sie in der Play Console Download reports → Financial, laden Sie den monatlichen Earnings-Bericht herunter, entpacken Sie die ZIP-Datei und laden Sie die CSV darin hoch."
+        },
+        "appstore": {
+          "treatment": "Apple verkauft Apps im eigenen Namen an Käufer (Apple Distribution International, Irland) und zahlt Ihnen Ihren Anteil aus. Jeder Monat wird ein Einnahmenentwurf an Apple über den Nettobetrag. Diese Rechnung stellen Sie selbst aus.",
+          "howTo": "Öffnen Sie in App Store Connect Payments and Financial Reports und laden Sie den Finanzbericht für Monat und Region herunter. Laden Sie die .txt-Datei unverändert hoch; Summenzeilen werden übersprungen."
         }
       },
       "howToTitle": "So erhalten Sie den Export",

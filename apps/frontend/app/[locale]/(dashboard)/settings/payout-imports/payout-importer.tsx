@@ -18,11 +18,16 @@ const PLATFORMS = [
   { id: 'herohero', label: 'Herohero', model: 'direct' },
   { id: 'forendors', label: 'Forendors', model: 'direct' },
   { id: 'paddle', label: 'Paddle', model: 'mor' },
-  { id: 'gumroad', label: 'Gumroad', model: 'mor' }
+  { id: 'gumroad', label: 'Gumroad', model: 'mor' },
+  { id: 'polar', label: 'Polar', model: 'mor' },
+  { id: 'fastspring', label: 'FastSpring', model: 'mor' },
+  { id: 'googleplay', label: 'Google Play', model: 'mor' },
+  { id: 'appstore', label: 'App Store', model: 'mor' }
 ] as const;
 type Platform = (typeof PLATFORMS)[number]['id'];
 
-const FILE_ACCEPT = '.csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+// App Store financial reports are tab-separated .txt files.
+const FILE_ACCEPT = '.csv,.xlsx,.txt,text/csv,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 
 type Totals = { gross: string; tax: string; fee: string; net: string };
 type PlannedDoc = {

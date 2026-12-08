@@ -1028,16 +1028,16 @@
       "noFileSelected": "Nincs kiválasztott fájl",
       "submit": "Feltöltés és párosítás",
       "importing": "Feltöltés és párosítás…",
-      "formatHint": "Az internetbankból letöltött kivonat camt.053 (XML), GPC/ABO vagy CSV formátumban.",
+      "formatHint": "Az internetbankból letöltött kivonat camt.053 (XML), GPC/ABO, MT940, OFX vagy CSV formátumban.",
       "success": "{total} tranzakció importálva, ebből {matched} automatikusan párosítva.",
-      "invalidFile": "Kérjük, .xml (camt.053), .gpc, .abo vagy .csv formátumú kivonatot válasszon.",
+      "invalidFile": "Kérjük, .xml (camt.053), .gpc, .abo, .sta (MT940), .ofx vagy .csv formátumú kivonatot válasszon.",
       "parseError": "A fájlt nem sikerült feldolgozni: {message}",
       "formatHelpLabel": "Milyen fájlt töltsek fel?",
-      "formatHelp": "Legjobban a camt.053 (XML) vagy GPC/ABO (.gpc) kivonat működik; a legtöbb cseh és szlovák bank az internetbankban a kivonatok vagy a tranzakciók exportálása alatt kínálja. CSV is megfelel: felismerjük a szokásos exportokat (Fio, ČSOB, KB, Raiffeisen, Tatra banka és mások), pontosvesszővel vagy vesszővel elválasztva, 31.12.2026 vagy 2026-12-31 formátumú dátumokkal és tizedesvesszős összegekkel. A Billantában már meglévő befizetéseket (egy másik kivonatból vagy a Fio API-ból) felismerjük, és nem vesszük fel kétszer.",
+      "formatHelp": "Legjobban a camt.053 (XML) vagy GPC/ABO (.gpc) kivonat működik; a legtöbb cseh és szlovák bank az internetbankban a kivonatok vagy a tranzakciók exportálása alatt kínálja. CSV is megfelel: felismerjük a szokásos exportokat (Fio, ČSOB, KB, Raiffeisen, Tatra banka és mások), pontosvesszővel vagy vesszővel elválasztva, 31.12.2026 vagy 2026-12-31 formátumú dátumokkal és tizedesvesszős összegekkel. A Billantában már meglévő befizetéseket (egy másik kivonatból vagy a Fio API-ból) felismerjük, és nem vesszük fel kétszer. Külföldi bankoktól beolvassuk az MT940 (.sta), OFX és a következők CSV-exportját: N26, bunq, ING, Deutsche Bank, Sparkasse, Commerzbank, George, mBank, Monzo, Starling, Chase, Bank of America.",
       "sample": "Minta CSV letöltése",
       "successWithDuplicates": "{total} tranzakció importálva, ebből {matched} automatikusan párosítva. {duplicates, plural, one {# befizetés már szerepelt} other {# befizetés már szerepelt}} a Billantában, ezeket kihagytuk.",
       "errors": {
-        "bank_statement_unknown_format": "Ezt a formátumot nem ismerjük. Töltse fel a kivonatot camt.053 (XML), GPC/ABO vagy CSV formátumban.",
+        "bank_statement_unknown_format": "Ezt a formátumot nem ismerjük. Töltse fel a kivonatot camt.053 (XML), GPC/ABO, MT940, OFX vagy CSV formátumban.",
         "bank_statement_invalid": "A kivonat sérült vagy hiányos.",
         "bank_statement_nothing_matches_filter": "A kivonatban egyik tétel sem tartalmazza a megadott szavakat."
       },
@@ -3997,7 +3997,7 @@
     },
     "payoutImports": {
       "title": "Platformkifizetések",
-      "description": "A Tebex, BuiltByBit, voxel.shop, Herohero, Forendors, Paddle vagy Gumroad exportjából havi bevétel- és kiadástervezetek lesznek.",
+      "description": "A Tebex, BuiltByBit, voxel.shop, Herohero, Forendors, Paddle, Gumroad, Polar, FastSpring, Google Play vagy App Store exportjából havi bevétel- és kiadástervezetek lesznek.",
       "readOnly": "Körülnézhet, de az importhoz számla- és kiadás-létrehozási jog kell.",
       "platformLabel": "Platform",
       "models": {
@@ -4033,6 +4033,22 @@
         "gumroad": {
           "treatment": "2025 óta a Gumroad saját nevében ad el a vevőinek, és kifizeti az ön részét. Minden hónapból egy bevételtervezet lesz a Gumroad, Inc. felé a nettó USD összegre. Ezt a számlát ön állítja ki.",
           "howTo": "A Gumroadon nyissa meg a Payouts oldalt, és minden kifizetéshez töltse le a CSV-t. A PayPal-kifizetéseket és a kifizetési díjat kihagyjuk."
+        },
+        "polar": {
+          "treatment": "A Polar saját nevében ad el a vevőinek, és kifizeti az ön részét. Minden hónapból egy bevételtervezet lesz a Polar felé a nettó összegre. A számlát a Polar állítja ki ön helyett (minden kifizetéshez egy reverse invoice), így csak a számát rögzíti.",
+          "howTo": "A Polarban nyissa meg a Finance → Income részt, és töltse le a havi exportot CSV-ként. A számlájára történő kifizetéseket kihagyjuk, a visszatérítések és viták csökkentik a hónapot."
+        },
+        "fastspring": {
+          "treatment": "A FastSpring saját nevében ad el a vevőinek, és kifizeti az ön részét. Minden hónapból egy bevételtervezet lesz a FastSpring felé a nettó összegre. Ezt a számlát ön állítja ki.",
+          "howTo": "A FastSpringben nyissa meg a Reports → Line Item Detail részt, válassza ki a hónapot, és töltse le CSV-ként. A kifizetéseket kihagyjuk, a visszáruk és visszaterhelések csökkentik a hónapot."
+        },
+        "googleplay": {
+          "treatment": "A Google saját nevében adja el az alkalmazásokat és tartalmakat a vevőknek (Google Commerce Limited, Írország), és kifizeti az ön részét. Minden hónapból egy bevételtervezet lesz a Google felé a nettó bevételre. Ezt a számlát ön állítja ki.",
+          "howTo": "A Play Console-ban nyissa meg a Download reports → Financial részt, töltse le a havi Earnings riportot, csomagolja ki a ZIP-et, és töltse fel a benne lévő CSV-t."
+        },
+        "appstore": {
+          "treatment": "Az Apple saját nevében adja el az alkalmazásokat a vevőknek (Apple Distribution International, Írország), és kifizeti az ön részét. Minden hónapból egy bevételtervezet lesz az Apple felé a nettó összegre. Ezt a számlát ön állítja ki.",
+          "howTo": "Az App Store Connectben nyissa meg a Payments and Financial Reports részt, és töltse le a hónap és régió pénzügyi riportját. A .txt fájlt változtatás nélkül töltse fel; az összesítő sorokat kihagyjuk."
         }
       },
       "howToTitle": "Hogyan szerezze be az exportot",

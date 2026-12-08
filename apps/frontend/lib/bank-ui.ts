@@ -178,7 +178,7 @@ export interface SourceConnection {
   bankName: string | null;
 }
 
-const UPLOAD_SOURCES = new Set(['csv', 'camt053', 'gpc', 'mt940']);
+const UPLOAD_SOURCES = new Set(['csv', 'camt053', 'gpc', 'mt940', 'ofx']);
 const PROVIDER_OF: Record<string, SourceConnection['provider']> = { paypal: 'paypal', stripe: 'stripe', fio: 'fio', psd2: 'enable_banking' };
 const squash = (s: string) => s.replace(/\s+/g, ' ').trim();
 
