@@ -433,6 +433,9 @@ describe("InvoicesService.issue", () => {
       .fn(() => makeSelectChain([])) // then: no tenant / contact row to snapshot
       .mockReturnValueOnce(makeSelectChain([invoice])) // load invoice
       .mockReturnValueOnce(makeSelectChain(lineItems)) // load line items
+      .mockReturnValueOnce(makeSelectChain([])) // parties: tenant, contact; rate settings
+      .mockReturnValueOnce(makeSelectChain([]))
+      .mockReturnValueOnce(makeSelectChain([]))
       .mockReturnValueOnce(makeSelectChain([{ numberFormats: null }])) // tenant's number formats
       .mockReturnValueOnce(makeSelectChain([])); // number not taken yet
     const insert = vi.fn().mockReturnValue(makeSequenceInsertChain(1));
@@ -462,6 +465,9 @@ describe("InvoicesService.issue", () => {
       .fn(() => makeSelectChain([]))
       .mockReturnValueOnce(makeSelectChain([invoice]))
       .mockReturnValueOnce(makeSelectChain(lineItems))
+      .mockReturnValueOnce(makeSelectChain([])) // parties: tenant, contact; rate settings
+      .mockReturnValueOnce(makeSelectChain([]))
+      .mockReturnValueOnce(makeSelectChain([]))
       .mockReturnValueOnce(makeSelectChain([{ numberFormats: { invoice: "{N}/{MM}/{YYYY}" } }]))
       .mockReturnValueOnce(makeSelectChain([{ id: "imported" }])) // 1/09/2026 taken
       .mockReturnValueOnce(makeSelectChain([])); // 2/09/2026 free
@@ -491,6 +497,9 @@ describe("InvoicesService.issue", () => {
       .fn(() => makeSelectChain([]))
       .mockReturnValueOnce(makeSelectChain([invoice]))
       .mockReturnValueOnce(makeSelectChain(lineItems))
+      .mockReturnValueOnce(makeSelectChain([])) // parties: tenant, contact; rate settings
+      .mockReturnValueOnce(makeSelectChain([]))
+      .mockReturnValueOnce(makeSelectChain([]))
       .mockReturnValueOnce(makeSelectChain([{ numberFormats: null }]))
       .mockReturnValueOnce(makeSelectChain([]));
     const update = vi.fn().mockReturnValue(makeUpdateChain([{ ...invoice, status: "issued" }]));
@@ -517,6 +526,29 @@ describe("InvoicesService.issue", () => {
     await expect(service.issue(db, "tenant-1", "inv-1", "user-1")).rejects.toBe(refusal);
     expect(insert).not.toHaveBeenCalled(); // no number allocated, so no gap in the series
     expect(update).not.toHaveBeenCalled();
+  });
+
+  it("refuses a pack company's invoice that lacks a mandatory item, before a number is taken", async () => {
+    // A fictitious German company without USt-IdNr. or Steuernummer (§ 14 Abs. 4 Nr. 2 UStG).
+    const deTenant = { ...liveTenant, country: "DE", addressCountry: "DE", dic: null, taxIds: null, vatStatus: "payer" };
+    const select = vi
+      .fn(() => makeSelectChain([]))
+      .mockReturnValueOnce(makeSelectChain([{ ...issuableInvoice(), currency: "EUR" }]))
+      .mockReturnValueOnce(makeSelectChain(lineItems))
+      .mockReturnValueOnce(makeSelectChain([deTenant]))
+      .mockReturnValueOnce(makeSelectChain([makeContact({ addressStreet: "Testallee 3", addressCity: "Köln", addressCountry: "DE" })]));
+    const insert = vi.fn();
+    const update = vi.fn();
+    limits.countIssuedDocument.mockClear();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const db = { select, insert, update } as any;
+
+    const error = await service.issue(db, "tenant-1", "inv-1", "user-1").catch((e: unknown) => e);
+    expect(error).toBeInstanceOf(BadRequestException);
+    expect((error as BadRequestException).getResponse()).toMatchObject({ error: "invoice_requirements_missing" });
+    expect(insert).not.toHaveBeenCalled(); // no number allocated, so no gap in the series
+    expect(update).not.toHaveBeenCalled();
+    expect(limits.countIssuedDocument).not.toHaveBeenCalled();
   });
 
   it("rejects issuing an already-issued invoice (400), without touching the sequence or the row", async () => {
@@ -627,6 +659,9 @@ describe("InvoicesService.issue", () => {
       .fn(() => makeSelectChain([]))
       .mockReturnValueOnce(makeSelectChain([invoice]))
       .mockReturnValueOnce(makeSelectChain(lineItems))
+      .mockReturnValueOnce(makeSelectChain([])) // parties: tenant, contact; rate settings
+      .mockReturnValueOnce(makeSelectChain([]))
+      .mockReturnValueOnce(makeSelectChain([]))
       .mockReturnValueOnce(makeSelectChain([{ numberFormats: null }]))
       .mockReturnValueOnce(makeSelectChain([]));
     const insert = vi.fn().mockReturnValue(makeSequenceInsertChain(1));
@@ -663,11 +698,11 @@ describe("InvoicesService.issue – exchange rate mode", () => {
       .fn(() => makeSelectChain([]))
       .mockReturnValueOnce(makeSelectChain([invoice]))
       .mockReturnValueOnce(makeSelectChain(items))
-      .mockReturnValueOnce(makeSelectChain([{ numberFormats: null }]))
-      .mockReturnValueOnce(makeSelectChain([])) // number free
       .mockReturnValueOnce(makeSelectChain([])) // snapshot: tenant
       .mockReturnValueOnce(makeSelectChain([])) // snapshot: contact
-      .mockReturnValueOnce(makeSelectChain([{ invoiceFormPrefs: prefs, vatStatus, country }])); // rate settings
+      .mockReturnValueOnce(makeSelectChain([{ invoiceFormPrefs: prefs, vatStatus, country }])) // rate settings
+      .mockReturnValueOnce(makeSelectChain([{ numberFormats: null }]))
+      .mockReturnValueOnce(makeSelectChain([])); // number free
     const update = vi.fn().mockReturnValue(makeUpdateChain([invoice]));
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const db = { select, insert: vi.fn().mockReturnValue(makeSequenceInsertChain(1)), update } as any;
@@ -903,11 +938,12 @@ describe("InvoicesService – supplier and buyer as on the issue date", () => {
       .fn(() => makeSelectChain([]))
       .mockReturnValueOnce(makeSelectChain([invoice]))
       .mockReturnValueOnce(makeSelectChain(lineItems))
-      .mockReturnValueOnce(makeSelectChain([{ numberFormats: null }]))
-      .mockReturnValueOnce(makeSelectChain([])) // number free
       .mockReturnValueOnce(makeSelectChain([liveTenant]))
       .mockReturnValueOnce(makeSelectChain([contact]))
-      .mockReturnValueOnce(makeSelectChain([account]));
+      .mockReturnValueOnce(makeSelectChain([account]))
+      .mockReturnValueOnce(makeSelectChain([])) // rate settings
+      .mockReturnValueOnce(makeSelectChain([{ numberFormats: null }]))
+      .mockReturnValueOnce(makeSelectChain([])); // number free
     const update = vi.fn().mockReturnValue(makeUpdateChain([invoice]));
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const db = { select, insert: vi.fn().mockReturnValue(makeSequenceInsertChain(1)), update } as any;
@@ -1134,5 +1170,44 @@ describe("InvoicesService.sendInvoice with browser-rendered files (Důvěrný re
     const { emailService, service, db } = setup(makeInvoice({ invoiceNumber: null, status: "draft" }), [sealedItem]);
     await expect(service.sendInvoice(db, "inv-1", undefined, undefined, files)).rejects.toThrow("invoice_not_issued");
     expect(emailService.sendInvoiceEmail).not.toHaveBeenCalled();
+  });
+});
+
+describe("InvoicesService UBL export of a foreign-currency invoice", () => {
+  const service = new InvoicesService({} as EmailService, {} as InvoicePdfService);
+  const tenant = {
+    legalName: "Nordljus Konsult AB",
+    country: "SE",
+    addressCountry: "SE",
+    addressStreet: "Storgatan 1",
+    addressCity: "Uppsala",
+    addressPostalCode: "75320",
+    dic: "SE556677889901",
+    dicVatPayer: true,
+    vatStatus: "payer",
+  };
+  const lineItems = [{ description: "Konsulttimmar", quantity: "10", unitPrice: "1000", vatRate: "25", discountPercent: "0", sortOrder: 0 }];
+
+  function load(invoice: Record<string, unknown>) {
+    vi.spyOn(service as never, "loadIssuedInvoiceForDocument").mockResolvedValue({
+      invoice: makeInvoice({ currency: "EUR", language: "en", ...invoice }),
+      contact: makeContact({ legalName: "Fjordvik AS", addressCountry: "SE", addressStreet: "Kungsgatan 2", addressCity: "Lund", addressPostalCode: "22350" }),
+      tenant,
+      lineItems,
+      related: null,
+    } as never);
+  }
+
+  it("gives the VAT in the company's home currency as well (art. 230, BT-6 / BT-111)", async () => {
+    load({ exchangeRate: "11.5" });
+    const xml = await service.generateInvoiceUbl({} as never, "tenant-1", "inv-1");
+    expect(xml).toContain("<cbc:TaxCurrencyCode>SEK</cbc:TaxCurrencyCode>");
+    expect(xml).toContain('<cbc:TaxAmount currencyID="SEK">28750.00</cbc:TaxAmount>');
+  });
+
+  it("adds nothing when the invoice is in the home currency", async () => {
+    load({ currency: "SEK", exchangeRate: null });
+    const xml = await service.generateInvoiceUbl({} as never, "tenant-1", "inv-1");
+    expect(xml).not.toContain("TaxCurrencyCode");
   });
 });

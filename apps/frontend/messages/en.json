@@ -6338,7 +6338,8 @@
         "companyIdMissing": "company registration number is missing",
         "vatIdOrTaxNumberMissing": "VAT number or tax number is missing, add it in Settings › Company",
         "taxNumberMissing": "tax number is missing, add it in Settings › Company"
-      }
+      },
+      "rateMissing": "We couldn't load the exchange rate for stating the VAT in your home currency. Type the rate on the document and issue it again."
     },
     "net": {
       "toggle": "Fees and exchange rate (PayPal, Stripe, Wise…)",

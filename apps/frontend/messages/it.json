@@ -6274,7 +6274,8 @@
         "companyIdMissing": "manca il numero di registrazione dell’impresa",
         "vatIdOrTaxNumberMissing": "manca la partita IVA o il codice fiscale, lo aggiunga in Impostazioni › Azienda",
         "taxNumberMissing": "manca il codice fiscale, lo aggiunga in Impostazioni › Azienda"
-      }
+      },
+      "rateMissing": "Non è stato possibile caricare il tasso di cambio per indicare l'IVA nella valuta nazionale. Inserisci il tasso sul documento ed emettilo di nuovo."
     },
     "net": {
       "toggle": "Commissioni e tasso di cambio (PayPal, Stripe, Wise…)",

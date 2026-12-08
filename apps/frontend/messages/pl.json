@@ -6274,7 +6274,8 @@
         "companyIdMissing": "brak numeru rejestrowego firmy",
         "vatIdOrTaxNumberMissing": "brak numeru VAT lub numeru podatkowego, uzupełnij w Ustawienia › Firma",
         "taxNumberMissing": "brak numeru podatkowego, uzupełnij w Ustawienia › Firma"
-      }
+      },
+      "rateMissing": "Nie udało się pobrać kursu do przeliczenia VAT na walutę krajową. Wpisz kurs na dokumencie i wystaw go ponownie."
     },
     "net": {
       "toggle": "Opłaty i kurs wymiany (PayPal, Stripe, Wise…)",

@@ -6338,7 +6338,8 @@
         "companyIdMissing": "chýba identifikačné číslo firmy",
         "vatIdOrTaxNumberMissing": "chýba IČ DPH alebo daňové číslo, doplňte v Nastavenia › Firma",
         "taxNumberMissing": "chýba daňové číslo, doplňte v Nastavenia › Firma"
-      }
+      },
+      "rateMissing": "Nepodarilo sa načítať kurz na prepočet DPH do domácej meny. Zadajte kurz na doklade ručne a vystavte ho znova."
     },
     "net": {
       "toggle": "Poplatky a kurz (PayPal, Stripe, Wise…)",

@@ -16,6 +16,7 @@ import {
   parsePeppolParticipantId,
   validatePeppolInvoice,
   validateXRechnung,
+  vatAccountingCurrency,
   type DocumentLanguage,
   type HomeCurrency,
   type PeppolIssue,
@@ -83,6 +84,7 @@ import {
   leitwegIdFor,
   xrechnungInput,
 } from "./xrechnung-input";
+import { issueRefusal, requirementsInput } from "./issue-requirements";
 import { amountLeftToPay, isRemindableDocument } from "./invoice-reminders.util";
 import { appendNoteLine } from "../bank-reconciliation/payment-note";
 import { assertLegacyCountry, tenantDocumentDefaults, tenantHomeCurrency, tenantHomeCurrencyOf, tenantTaxCountry } from "../tenants/home-currency";
@@ -2444,6 +2446,20 @@ export class InvoicesService {
     // The date the person chose on the form wins; numbering follows its year
     // (and month, for a pattern with {MM}) in the company's own number format.
     const issueDate = invoice.issueDate ?? now;
+    // The supplier and buyer as they stand right now, kept with the document
+    // so a later change of address or DIČ does not rewrite it (§29, §34–35 ZDPH).
+    const { sellerSnapshot, buyerSnapshot, tenant, contact } = await this.captureParties(db, tenantId, invoice, now);
+
+    // Foreign-currency documents carry their home-currency rate, so the PDF
+    // and the VAT returns can convert them (§38 ZDPH, § 26 SK); which rate
+    // follows the company's setting (exchange-rate-mode.ts). A failed lookup leaves it null;
+    // the VAT export looks it up again later.
+    const { exchangeRate, exchangeRateMode, exchangeRateDate } = await this.issueRate(db, tenantId, invoice, lineItems, issueDate);
+
+    // A pack company's invoice must carry what its law requires (art. 226, 230).
+    const refusal = issueRefusal(invoice, tenant, contact, lineItems, exchangeRate);
+    if (refusal) throw refusal;
+
     // Counted before the number is taken: a refusal after it would leave a gap
     // in the series, because the request's transaction commits on a 403 too.
     if (countsAsDocument(invoice.documentType)) await countIssuedDocument(db, tenantId, now);
@@ -2456,15 +2472,6 @@ export class InvoicesService {
     const settledByProforma =
       prepaidInFull ||
       (invoice.documentType === "invoice" && related?.documentType === "proforma" && related.status === "paid");
-    // The supplier and buyer as they stand right now, kept with the document
-    // so a later change of address or DIČ does not rewrite it (§29, §34–35 ZDPH).
-    const { sellerSnapshot, buyerSnapshot } = await this.captureParties(db, tenantId, invoice, now);
-
-    // Foreign-currency documents carry their home-currency rate, so the PDF
-    // and the VAT returns can convert them (§38 ZDPH, § 26 SK); which rate
-    // follows the company's setting (exchange-rate-mode.ts). A failed lookup leaves it null;
-    // the VAT export looks it up again later.
-    const { exchangeRate, exchangeRateMode, exchangeRateDate } = await this.issueRate(db, tenantId, invoice, lineItems, issueDate);
 
     const [updated] = await db
       .update(schema.invoices)
@@ -2560,6 +2567,8 @@ export class InvoicesService {
     return {
       sellerSnapshot: tenant ? sellerSnapshotOf(await resolveTenantForInvoice(db, tenant, invoice), at, source) : null,
       buyerSnapshot: contact ? buyerSnapshotOf(contact, at, source) : null,
+      tenant,
+      contact,
     };
   }
 
@@ -2812,6 +2821,9 @@ export class InvoicesService {
       // The buyer's own Peppol address wins over the one its IDs give: a
       // company may receive under another scheme (e.g. its VAT number).
       endpoints: { customer: parsePeppolParticipantId(contact?.taxIds?.peppol) },
+      // Art. 230: the VAT also in the home currency (BT-6 / BT-111), the same
+      // figure the PDF prints, so the XML is a complete tax document on its own.
+      taxCurrency: vatAccountingCurrency(input),
     };
     return { invoice, input, options, lineItems, related, tenant, contact };
   }
@@ -2886,23 +2898,8 @@ export class InvoicesService {
     const { tenant, contact } = documentParties(invoice, liveTenant, liveContact);
     const lineItems = await db.select().from(schema.invoiceLineItems).where(eq(schema.invoiceLineItems.invoiceId, invoiceId));
 
-    // Sealed amounts give no total, so a pack's threshold rules apply in full.
-    // A credit note's total is negative; the thresholds compare its size.
-    const total = amountsSealed(invoice)
-      ? undefined
-      : { amount: round2(Math.abs(computeInvoiceTotal(lineItems, { reverseCharge: invoice.reverseCharge }))), currency: invoice.currency };
     // CZ and SK get the ZDPH / ZDPH-SK rules, a country-pack company (DE, GB, AU, …) its own pack's.
-    const law = checkInvoiceRequirements({
-      country: tenantTaxCountry(tenant),
-      supplierTaxIds: tenant.taxIds ?? undefined,
-      total,
-      supplier: { ...tenantToIsdocParty(tenant), registryNote: tenant.registryNote ?? undefined },
-      customer: contact ? { ...contactToIsdocParty(contact), isPerson: contact.isPerson } : undefined,
-      vatStatus: tenant.vatStatus,
-      reverseCharge: invoice.reverseCharge,
-      taxDocument: invoice.documentType === "invoice" || invoice.documentType === "credit_note",
-      lines: lineItems.map((l) => ({ description: l.description, quantity: Number(l.quantity) })),
-    }).map((i) => ({ ...i, scheme: "law" as const }));
+    const law = checkInvoiceRequirements(requirementsInput(invoice, tenant, contact, lineItems)).map((i) => ({ ...i, scheme: "law" as const }));
 
     let peppol: (PeppolIssue & { scheme: "peppol" })[] = [];
     const eDocument = invoice.documentType === "invoice" || invoice.documentType === "credit_note";

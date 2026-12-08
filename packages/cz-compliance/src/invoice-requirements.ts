@@ -190,7 +190,13 @@ export function checkPackRequirements(pack: CountryPack, input: InvoiceRequireme
   const rules = vatInvoice
     ? pack.invoice.requirements.filter(applies)
     : euService
-      ? pack.invoice.requirements.filter((r) => applies(r) && (r.when === 'cross_border' || r.field === 'supplier_vat_id'))
+      ? // Art. 226(3)-(4): the identified person's VAT number and the buyer's, even
+        // where the pack asks for them only from registered suppliers or any business buyer.
+        pack.invoice.requirements.filter(
+          (r) =>
+            (r.field === 'supplier_vat_id' && r.when === 'tax_registered') ||
+            (applies(r) && (r.when === 'cross_border' || r.field === 'supplier_vat_id' || r.field === 'customer_vat_id'))
+        )
       : [];
 
   for (const r of rules) {
@@ -209,7 +215,8 @@ export function checkPackRequirements(pack: CountryPack, input: InvoiceRequireme
       case 'supplier_vat_id':
       case 'supplier_tax_id':
         if (filled(r.field) || (r.or && filled(r.or))) break;
-        if (r.or) add(r.rule, 'supplier', 'vatIdOrTaxNumberMissing');
+        // DK: the CVR number stands in for the VAT number, so the issue is still "VAT number missing".
+        if (r.or) add(r.rule, 'supplier', r.or === 'supplier_company_id' ? 'dicMissing' : 'vatIdOrTaxNumberMissing');
         else add(r.rule, 'supplier', r.field === 'supplier_vat_id' ? 'dicMissing' : 'taxNumberMissing');
         break;
       case 'customer_name':

@@ -6274,7 +6274,8 @@
         "companyIdMissing": "het registratienummer van het bedrijf ontbreekt",
         "vatIdOrTaxNumberMissing": "btw-nummer of fiscaal nummer ontbreekt, vul het aan bij Instellingen › Bedrijf",
         "taxNumberMissing": "fiscaal nummer ontbreekt, vul het aan bij Instellingen › Bedrijf"
-      }
+      },
+      "rateMissing": "De wisselkoers om de btw in uw eigen valuta te vermelden kon niet worden geladen. Vul de koers op het document in en geef het opnieuw uit."
     },
     "net": {
       "toggle": "Kosten en wisselkoers (PayPal, Stripe, Wise…)",

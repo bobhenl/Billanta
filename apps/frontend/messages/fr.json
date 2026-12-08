@@ -6274,7 +6274,8 @@
         "companyIdMissing": "le numéro d’immatriculation de l’entreprise manque",
         "vatIdOrTaxNumberMissing": "le numéro de TVA ou le numéro fiscal manque, ajoutez-le dans Paramètres › Entreprise",
         "taxNumberMissing": "le numéro fiscal manque, ajoutez-le dans Paramètres › Entreprise"
-      }
+      },
+      "rateMissing": "Impossible de charger le taux de change pour indiquer la TVA dans votre monnaie nationale. Saisissez le taux sur le document et émettez-le à nouveau."
     },
     "net": {
       "toggle": "Frais et taux de change (PayPal, Stripe, Wise…)",

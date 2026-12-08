@@ -1,5 +1,6 @@
 import { countryPack, isValidIban, standardVatRate, taxIdFields } from "@faktur/cz-compliance";
 import { describe, expect, it } from "vitest";
+import { issueRefusal } from "../../invoices/issue-requirements";
 import { buildBankTransactions, buildDemoDataset, PACK_DEMO_KINDS, type SeededInvoice } from "./index";
 
 const NOW = new Date("2026-10-18T14:30:00Z");
@@ -35,6 +36,32 @@ describe.each(PACK_COUNTRIES.flatMap((c) => PACK_DEMO_KINDS.map((k) => [c, k] as
     const hasVatId = taxIdFields(country).some((f) => f.column === "dic");
     expect(ds.supplier.tenant.dic != null).toBe(expected != null && hasVatId);
     for (const l of [...ds.invoices.flatMap((i) => i.lines), ...ds.recurring.flatMap((r) => r.lines)]) expect(l.vatRate).toBe(expected);
+  });
+
+  it("issues every document through the law check (InvoicesService.issue)", () => {
+    const t = ds.supplier.tenant;
+    const tenant = {
+      legalName: t.legal_name,
+      ico: t.ico,
+      dic: t.dic,
+      dicVatPayer: ds.supplier.payer,
+      vatStatus: t.vat_status,
+      addressStreet: t.address_street,
+      addressCity: t.address_city,
+      addressPostalCode: t.address_postal_code,
+      addressCountry: t.address_country,
+      country,
+      registryNote: t.registry_note,
+      taxIds: ds.supplier.taxIds ?? {},
+    } as never;
+    // A conversion takes its lines from the source document, checked on its own.
+    for (const i of ds.invoices.filter((d) => d.state !== "draft" && d.state !== "ai_draft" && !d.convertFrom)) {
+      const contact = ds.contacts.find((c) => c.key === i.contactKey) as never;
+      const lines = i.lines.map((l) => ({ description: l.description, quantity: String(l.quantity), unitPrice: String(l.unitPrice), vatRate: l.vatRate == null ? null : String(l.vatRate) })) as never[];
+      const invoice = { documentType: i.documentType, reverseCharge: i.reverseCharge, currency: i.currency, encAmounts: null } as never;
+      const rate = i.exchangeRate == null ? null : i.exchangeRate.toFixed(10);
+      expect(issueRefusal(invoice, tenant, contact, lines, rate)?.getResponse() ?? null, i.key).toBeNull();
+    }
   });
 
   it("covers every document state", () => {

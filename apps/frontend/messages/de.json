@@ -6274,7 +6274,8 @@
         "companyIdMissing": "Firmennummer fehlt",
         "vatIdOrTaxNumberMissing": "USt-IdNr. oder Steuernummer fehlt, ergänzen Sie sie unter Einstellungen › Unternehmen",
         "taxNumberMissing": "Steuernummer fehlt, ergänzen Sie sie unter Einstellungen › Unternehmen"
-      }
+      },
+      "rateMissing": "Der Wechselkurs für die Umsatzsteuer in Ihrer Landeswährung konnte nicht geladen werden. Tragen Sie den Kurs auf dem Beleg ein und stellen Sie ihn erneut aus."
     },
     "net": {
       "toggle": "Gebühren und Wechselkurs (PayPal, Stripe, Wise …)",

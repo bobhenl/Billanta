@@ -116,8 +116,9 @@ export const LU: CountryPack = {
       { field: 'customer_vat_id', when: 'cross_border', rule: 'Loi TVA art. 63, 4°' },
       { field: 'supplier_name', rule: 'Loi TVA art. 63, 5°' },
       { field: 'supplier_address', rule: 'Loi TVA art. 63, 5°' },
-      { field: 'customer_name', rule: 'Loi TVA art. 63, 5°' },
-      { field: 'customer_address', rule: 'Loi TVA art. 63, 5°' },
+      // A simplified invoice (art. 226b, see simplifiedThreshold) need not name the buyer.
+      { field: 'customer_name', rule: 'Loi TVA art. 63, 5°', when: 'above_simplified_threshold' },
+      { field: 'customer_address', rule: 'Loi TVA art. 63, 5°', when: 'above_simplified_threshold' },
       { field: 'line_quantity', rule: 'Loi TVA art. 63, 6°' },
       { field: 'line_description', rule: 'Loi TVA art. 63, 6°' },
       { field: 'supply_date', rule: 'Loi TVA art. 63, 7°' },

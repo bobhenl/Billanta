@@ -8,6 +8,7 @@ import { grantUnlock, revokeUnlock } from '@/lib/invoice-unlock';
 import { allow } from '@/lib/rate-limit';
 import { stepUpKind, verifyPassword } from '@/lib/reauth';
 import { documentsOutText } from '@/lib/plan-refusal';
+import { issueRefusalText } from '@/lib/issue-refusal';
 
 /**
  * Server actions behind the invoice detail page and the list's row menu.
@@ -174,6 +175,8 @@ async function backendMessage(error: unknown): Promise<string> {
       if (code) return (await getTranslations('invoices.sendBlocked'))(code);
       const documentsOut = await documentsOutText(error.body);
       if (documentsOut) return documentsOut;
+      const refusal = await issueRefusalText(error.body);
+      if (refusal) return refusal;
       const message = Array.isArray(body.message) ? body.message.join(', ') : body.message;
       if (typeof message === 'string' && message) return message;
       if (typeof body.error === 'string') return body.error;
