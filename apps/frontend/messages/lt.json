@@ -1562,6 +1562,481 @@
       "slate": "Pilka"
     }
   },
+  "settings": {
+    "title": "Nustatymai",
+    "comingSoon": "Paskyros nustatymai netrukus.",
+    "channels": {
+      "title": "Susieti kanalai",
+      "description": "Kurkite sąskaitas balso žinute iš Telegram.",
+      "telegram": "Telegram",
+      "whatsapp": "WhatsApp",
+      "statusLinked": "Susieta",
+      "statusNotLinked": "Nesusieta",
+      "linkedAs": "Susieta kaip {handle}",
+      "whatsappComingSoon": "Netrukus",
+      "linkAnother": "Susiekite su šia įmone dar vieną Telegram paskyrą.",
+      "linkTelegram": "Susieti Telegram",
+      "generating": "Generuojamas kodas…",
+      "codeInstructions": "Spustelėkite „Atidaryti Telegram“ ir boto pokalbyje paspauskite Start arba nusiųskite botui nukopijuotą komandą. Kodas veikia vieną kartą.",
+      "openInTelegram": "Atidaryti Telegram",
+      "copy": "Kopijuoti",
+      "copied": "Nukopijuota",
+      "expiresAt": "Kodas galioja iki {time}. Susieję spustelėkite „Atlikta“.",
+      "newCode": "Generuoti naują kodą",
+      "done": "Atlikta",
+      "unlink": "Atsieti",
+      "unlinkConfirm": "Atsieti šį pokalbį? Jo balso žinutės nebekurs sąskaitų.",
+      "unlinked": "Pokalbis atsietas",
+      "loadError": "Nepavyko įkelti susietų kanalų.",
+      "readOnly": "Kanalus susieti ir atsieti gali tik savininkas arba administratorius.",
+      "linkFirst": "Susiekite savo Telegram ir siųskite balso žinutes, kurios taps sąskaitų juodraščiais.",
+      "securityNote": "Susieti galima tik privačius pokalbius. Kodas galioja 30 minučių, o kiekvienas pokalbis gali priklausyti tik vienai įmonei."
+    },
+    "ai": {
+      "title": "DI",
+      "lead": "Kas valdo sąskaitų užpildymą ir kitas DI funkcijas.",
+      "loadError": "Nepavyko įkelti DI nustatymų.",
+      "keyTitle": "Jūsų Anthropic API raktas",
+      "keyHint": "Raktą sukurkite console.anthropic.com → API Keys. Tada už naudojimą mokate tiesiai Anthropic, be dienos limito. Prieš išsaugodami raktą jį patikriname.",
+      "keySave": "Išsaugoti ir naudoti",
+      "keyRemove": "Pašalinti raktą",
+      "keyStorage": "Raktas saugomas užšifruotas (AES-256) ir niekada nerodomas visas. Modelis: {model}.",
+      "modeTitle": "DI šaltinis",
+      "modeHint": "Savas raktas = apmokestinama jūsų Anthropic paskyroje, be limito. Billanta DI = mūsų raktas su dienos limitu. Išjungta = jokie duomenys DI nesiunčiami.",
+      "own": {
+        "title": "Savas raktas",
+        "saved": "Išsaugotas raktas …{last4}",
+        "needsKey": "Pirmiausia išsaugokite raktą aukščiau."
+      },
+      "platform": {
+        "title": "Billanta DI",
+        "limit": "Iki {limit} užpildymų per dieną",
+        "unavailable": "Šiame serveryje nenustatyta."
+      },
+      "off": {
+        "title": "Išjungta",
+        "note": "DI funkcijos paslėptos."
+      },
+      "apiTitle": "Per API",
+      "apiHint": "Tas pats užpildymas yra viešajame API: kvieskite jį su raktu iš Nustatymai → API raktai. Naudojamas aukščiau pasirinktas DI šaltinis; niekas neišsaugoma.",
+      "apiExample": "sąskaita 27604977, 3 valandos konsultacijų po 1500",
+      "saved": "Išsaugota.",
+      "errors": {
+        "ai_key_invalid": "Raktas neveikia – patikrinkite, ar jis pilnas ir prasideda sk-ant-.",
+        "ai_key_no_model_access": "Raktas veikia, bet neturi prieigos prie reikiamo modelio.",
+        "ai_key_missing": "Pirmiausia išsaugokite raktą.",
+        "ai_provider_unavailable": "Šiuo metu rakto patikrinti nepavyko, netrukus bandykite dar kartą.",
+        "not_allowed": "DI nustatymus keisti gali tik įmonės savininkas arba administratorius.",
+        "save_failed": "Išsaugoti nepavyko."
+      }
+    },
+    "backToSettings": "Atgal į nustatymus",
+    "hub": {
+      "title": "Nustatymai",
+      "description": "Paskyra, įmonė, duomenys ir integracijos.",
+      "groups": {
+        "account": "Paskyra ir įmonė",
+        "data": "Duomenys",
+        "integrations": "Integracijos",
+        "personal": "Mano paskyra",
+        "company": "Įmonė",
+        "invoicing": "Sąskaitų išrašymas"
+      },
+      "items": {
+        "profile": {
+          "title": "Mano profilis",
+          "description": "Vardas, prisijungimas, kalba ir tema"
+        },
+        "company": {
+          "title": "Įmonės duomenys",
+          "description": "Adresas, įmonės kodas, banko sąskaita"
+        },
+        "team": {
+          "title": "Komanda",
+          "description": "Kolegos, buhalteris ir teisės"
+        },
+        "billing": {
+          "title": "Prenumerata",
+          "description": "Paslaugos planas ir mokėjimai"
+        },
+        "exports": {
+          "title": "Eksportai buhalteriui",
+          "description": "Failai buhalteriui ir mokesčių deklaracijoms"
+        },
+        "backup": {
+          "title": "Atsarginės kopijos",
+          "description": "Automatinės duomenų atsarginės kopijos"
+        },
+        "channels": {
+          "title": "Telegram ir WhatsApp",
+          "description": "Sąskaitos balso žinute"
+        },
+        "ai": {
+          "title": "DI asistentas",
+          "description": "DI šaltinis ir jūsų API raktas"
+        },
+        "apiKeys": {
+          "title": "API raktai",
+          "description": "Prijunkite el. parduotuvę ar savo sistemą"
+        },
+        "invoices": {
+          "title": "Sąskaitos",
+          "description": "Formos laukai ir numatytosios reikšmės"
+        },
+        "modules": {
+          "title": "Moduliai ir veiklos tipas",
+          "description": "Įjunkite tik tai, ką naudojate"
+        },
+        "notifications": {
+          "title": "Pranešimai",
+          "description": "Varpelio ir naršyklės pranešimai"
+        },
+        "emails": {
+          "title": "El. laiškai",
+          "description": "Sąskaitų ir priminimų laiškų tekstai"
+        },
+        "variables": {
+          "title": "Kintamieji",
+          "description": "Žymės laiškams ir pastaboms"
+        },
+        "integrations": {
+          "title": "Integracijos",
+          "description": "Kalendorius, RSS ir webhook"
+        },
+        "paymentMethods": {
+          "title": "Mokėjimo būdai",
+          "description": "PayPal, įskaitymas, mokėjimo nuoroda…"
+        },
+        "publicProfile": {
+          "title": "Viešas profilis",
+          "description": "Vizitinė kortelė jūsų adresu"
+        },
+        "import": {
+          "title": "Importas iš kitos sistemos",
+          "description": "Iš Fakturoid, iDoklad, Excel…"
+        },
+        "companies": {
+          "title": "Mano įmonės",
+          "description": "Perjungimas tarp įmonių"
+        },
+        "activity": {
+          "title": "Veiklos žurnalas",
+          "description": "Kas, ką ir kada pakeitė"
+        },
+        "numbering": {
+          "title": "Dokumentų numeracija",
+          "description": "Dokumentų numerių formatai"
+        },
+        "referrals": {
+          "title": "Pakvieskite ir gaukite kreditų",
+          "description": "Rekomenduokite mus ir uždirbkite kreditų"
+        },
+        "security": {
+          "title": "Saugumas",
+          "description": "Dviejų veiksnių autentifikavimas"
+        },
+        "emailNotifications": {
+          "title": "El. pašto pranešimai",
+          "description": "Kokius laiškus gaunate"
+        },
+        "accountantProfile": {
+          "title": "Buhalterio profilis",
+          "description": "Katalogas ir partnerių programa"
+        },
+        "confidential": {
+          "title": "Konfidencialus režimas",
+          "description": "Užšifruokite dokumentus, priedus, kontaktus ir sumas naršyklėje"
+        },
+        "eet": {
+          "title": "EET",
+          "description": "Grynųjų pinigų pardavimų registravimas (EET 2.0)"
+        },
+        "payoutImports": {
+          "title": "Platformų išmokos",
+          "description": "Tebex, BuiltByBit, Herohero, Forendors…"
+        },
+        "connectedApps": {
+          "title": "Prijungtos programėlės",
+          "description": "Prie jūsų įmonės prijungtos parduotuvės ir platformos"
+        },
+        "marketplaces": {
+          "title": "Prekyvietės",
+          "description": "Allegro, Kaufland ir eMAG užsakymai kaip sąskaitos"
+        }
+      },
+      "managedByAdmins": "Įmonės duomenis, komandą, prenumeratą ir kitus įmonės nustatymus tvarko savininkas arba administratorius."
+    },
+    "profile": {
+      "title": "Mano profilis",
+      "description": "Jūsų asmens duomenys ir prisijungimas. Įmonės duomenys yra skiltyje Įmonė.",
+      "memberSince": "Narys nuo {date}",
+      "personal": "Asmens duomenys",
+      "name": "Vardas ir pavardė",
+      "namePlaceholder": "Jonas Jonaitis",
+      "email": "El. paštas",
+      "save": "Išsaugoti",
+      "nameSaved": "Vardas išsaugotas.",
+      "changePassword": "Keisti slaptažodį",
+      "setPassword": "Nustatyti slaptažodį",
+      "setPasswordHint": "Prisijungiate per Google arba Seznam. Su slaptažodžiu galėsite prisijungti ir el. paštu.",
+      "currentPassword": "Dabartinis slaptažodis",
+      "newPassword": "Naujas slaptažodis",
+      "confirmPassword": "Pakartokite naują slaptažodį",
+      "passwordRules": "Ne mažiau kaip 8 simboliai.",
+      "passwordSaved": "Slaptažodis pakeistas.",
+      "signInMethods": "Prisijungimo būdai",
+      "methodPassword": "El. paštas ir slaptažodis",
+      "active": "Aktyvus",
+      "notSet": "Nenustatyta",
+      "linked": "Susieta",
+      "preferences": "Kalba ir išvaizda",
+      "language": "Programėlės kalba",
+      "theme": "Tema",
+      "errors": {
+        "not_signed_in": "Nesate prisijungę.",
+        "name_too_long": "Vardas per ilgas.",
+        "too_short": "Slaptažodis turi būti ne trumpesnis kaip 8 simboliai.",
+        "wrong_current": "Dabartinis slaptažodis neteisingas.",
+        "mismatch": "Nauji slaptažodžiai nesutampa.",
+        "invalid_email": "Įveskite galiojantį el. pašto adresą.",
+        "same_email": "Tai jūsų dabartinis el. paštas.",
+        "email_taken": "Šį el. paštą jau naudoja kita paskyra.",
+        "send_failed": "Nepavyko išsiųsti laiško, bandykite vėliau.",
+        "confirm_mismatch": "Patvirtinimo el. paštas nesutampa.",
+        "last_admin": "Esate paskutinis įmonės „{company}“ administratorius. Pirmiausia perduokite administratoriaus vaidmenį kitam nariui.",
+        "issued_in_shared": "Bendroje įmonėje „{company}“ išrašėte dokumentų, todėl jūsų pašalinti negalima. Susisiekite su kitais nariais.",
+        "delete_failed": "Ištrinti nepavyko, bandykite dar kartą.",
+        "reauth_required": "Saugumo sumetimais prieš šį pakeitimą prisijunkite iš naujo: atsijunkite, vėl prisijunkite ir per 10 minučių bandykite dar kartą.",
+        "too_long": "Slaptažodis per ilgas. Jis gali būti daugiausia 72 baitų (su diakritiniais ženklais – šiek tiek mažiau)."
+      },
+      "cancel": "Atšaukti",
+      "emailChange": {
+        "button": "Keisti",
+        "hint": "El. paštu prisijungiate. Pakeitimą patvirtinkite nuoroda, išsiųsta naujuoju adresu.",
+        "title": "Keisti prisijungimo el. paštą",
+        "body": "Naujuoju adresu išsiųsime patvirtinimo nuorodą (galioja 1 valandą). Kol jos neatidarysite, prisijungiate dabartiniu el. paštu.",
+        "newEmail": "Naujas el. paštas",
+        "submit": "Siųsti patvirtinimą",
+        "sent": "Patvirtinimo nuorodą išsiuntėme adresu {email}."
+      },
+      "danger": {
+        "title": "Ištrinti paskyrą",
+        "body": "Visam laikui ištrina jūsų paskyrą. Įmonės, kuriose esate vienintelis narys, ištrinamos kartu su visais jų dokumentais.",
+        "button": "Ištrinti paskyrą",
+        "modalTitle": "Tikrai ištrinti paskyrą?",
+        "modalBody": "To atšaukti negalima.",
+        "pointSolo": "Įmonės, kuriose esate vienintelis narys, ištrinamos su jų sąskaitomis, kontaktais ir išlaidomis.",
+        "pointShared": "Iš bendrų įmonių esate tik pašalinami; kiti nariai nieko nepraranda.",
+        "pointBackup": "Pirmiausia atsisiųskite duomenų atsarginę kopiją (Nustatymai → Atsarginės kopijos). Mokesčių dokumentai turi būti archyvuojami 10 metų.",
+        "typeEmail": "Patvirtindami įrašykite savo el. paštą ({email})",
+        "confirm": "Ištrinti visam laikui"
+      }
+    },
+    "company": {
+      "title": "Įmonės duomenys",
+      "description": "Šie duomenys kiekvienoje sąskaitoje spausdinami kaip tiekėjo.",
+      "loadError": "Nepavyko įkelti jūsų įmonės duomenų.",
+      "readOnly": "Įmonės duomenis keisti gali tik savininkas arba administratorius.",
+      "sections": {
+        "identity": "Identifikacija",
+        "identityHint": "Įveskite įmonės kodą (IČO), o likusius duomenis įkelkite iš ARES.",
+        "address": "Registracijos adresas",
+        "contact": "Kontaktai",
+        "contactHint": "Rodoma sąskaitos antraštėje.",
+        "bank": "Banko sąskaita",
+        "bankHint": "Naudojama sąskaitose mokėjimo QR kodui.",
+        "defaults": "Numatytosios sąskaitų reikšmės",
+        "defaultsHint": "Užpildoma kiekvienoje naujoje sąskaitoje; galima keisti kiekvienoje sąskaitoje."
+      },
+      "ico": "Įmonės kodas (IČO)",
+      "dic": "PVM mokėtojo kodas (DIČ)",
+      "companyName": "Pavadinimas (trumpas)",
+      "legalName": "Teisinis pavadinimas",
+      "vatPayer": "PVM mokėtojas",
+      "vatPayerHint": "Sąskaitos išrašomos su PVM ir mokesčių suvestine. Ne mokėtojų sąskaitose pridedama pastaba „Ne PVM mokėtojas“.",
+      "vatStatus": {
+        "title": "PVM statusas",
+        "payer": "PVM mokėtojas",
+        "payerHint": "Sąskaitas išrašote su PVM ir teikiate PVM deklaracijas bei kontrolines ataskaitas.",
+        "identified": "Identifikuotas asmuo",
+        "identifiedHint": "Ne PVM mokėtojas, bet mokate PVM už reklamą ir paslaugas, pirktas iš užsienio.",
+        "non_payer": "Ne PVM mokėtojas",
+        "non_payerHint": "Sąskaitas išrašote be PVM ir PVM deklaracijų neteikiate.",
+        "dicHint": "Turite PVM kodą, bet nesate mokėtojas? Jei perkate reklamą ar paslaugas iš užsienio (Google, Meta), tikriausiai esate identifikuotas asmuo. ARES to nerodo, todėl pasitikslinkite mokesčių inspekcijoje.",
+        "suggest": {
+          "payer": "{source}: esate PVM mokėtojas.",
+          "non_payer": "{source}: nesate PVM mokėtojas.",
+          "registry": "PVM mokėtojų registras",
+          "apply": "Nustatyti: {status}"
+        },
+        "pack": {
+          "title": "Registracija: {tax}",
+          "payer": "Registruotas: {tax}",
+          "payerHint": "Sąskaitose taikote {tax} ir teikiate {tax} deklaracijas.",
+          "non_payer": "Neregistruotas: {tax}",
+          "non_payerHint": "Sąskaitas išrašote be mokesčio ({tax}).",
+          "none": "Jūsų šalyje nėra PVM ar GST, todėl sąskaitose mokesčio nėra."
+        }
+      },
+      "advances": {
+        "title": "Mėnesiniai avansai",
+        "hint": "Kiekviena suma galioja nuo pasirinkto mėnesio, kol ją pakeičia naujesnė eilutė. Senesnes eilutes palikite: apžvalga, kalendorius ir metų įvertis jas naudoja praėjusiems mėnesiams. Tuščias laukas palieka ankstesnės eilutės sumą, 0 reiškia, kad mokėti nereikia.",
+        "social": "Socialinis draudimas",
+        "health": "Sveikatos draudimas",
+        "flat_tax": "Paušalinis mokestis arba pajamų mokesčio avansas",
+        "short": {
+          "social": "socialinis",
+          "health": "sveikatos",
+          "flat_tax": "paušalinis"
+        },
+        "from": "Galioja nuo",
+        "current": "Dabartinis",
+        "inherit": "nepakitęs",
+        "add": "Nauja suma nuo…",
+        "remove": "Ištrinti eilutę nuo {month}",
+        "empty": "Avansų dar nėra. Pridėkite sumą ir mėnesį, nuo kurio ji galioja.",
+        "duplicate": "Šį mėnesį jau naudoja kita eilutė.",
+        "minimum": "Įstatyminis minimumas nuo {from}: {amounts}.",
+        "useMinimum": "Naudoti",
+        "errors": {
+          "month": "Kiekvienai eilutei nurodykite mėnesį, nuo kurio ji galioja.",
+          "duplicate": "Dvi eilutės turi tą patį mėnesį. Sujunkite jas į vieną.",
+          "amount": "Avansai turi būti skaičiai nuo 0 iki 10 000 000.",
+          "secondary_activity_period_invalid": "Papildoma veikla negali baigtis anksčiau, nei prasideda."
+        },
+        "flatTaxLabel": {
+          "flat": "Paušalinis mokestis",
+          "advance": "Pajamų mokesčio avansas",
+          "unknown": "Paušalinis mokestis / mokesčio avansas"
+        },
+        "regime": {
+          "flatTax": "Ar taikote paušalinio mokesčio režimą?",
+          "flatTaxHint": "Taikant paušalinio mokesčio režimą (paušální daň) mokate vieną mėnesinę sumą, kuri apima pajamų mokestį, socialinį ir sveikatos draudimą. Atskirų draudimo avansų nemokate.",
+          "activity": "Pagrindinė ar papildoma veikla?",
+          "activityHint": "Savarankiška veikla yra papildoma, kai kartu dirbate pagal darbo sutartį, studijuojate arba gaunate pensiją ar vaiko priežiūros išmoką. Tada minimalus socialinio draudimo avansas mažesnis, o minimalaus sveikatos draudimo avanso nėra.",
+          "yes": "Taip",
+          "no": "Ne",
+          "main": "Pagrindinė",
+          "secondary": "Papildoma",
+          "secondaryFrom": "Papildoma veikla nuo",
+          "secondaryTo": "Iki",
+          "secondaryPeriodHint": "Neprivaloma, pvz., kai studentas esate tik iki tam tikros dienos. Tuščias laukas reiškia be ribos. Už šio laikotarpio ribų veikla laikoma pagrindine."
+        },
+        "minimumAsk": {
+          "flatTax": "Kad parodytume įstatyminį minimumą, nurodykite, ar taikote paušalinio mokesčio režimą:",
+          "activity": "Kad parodytume įstatyminį minimumą, nurodykite, ar savarankiška veikla jums pagrindinė, ar papildoma:"
+        },
+        "useMinimumHint": "Į eilutę įrašo įstatyminį minimumą. Kiti tušti laukai nustatomi į 0."
+      },
+      "street": "Gatvė ir numeris",
+      "city": "Miestas",
+      "postalCode": "Pašto kodas",
+      "country": "Šalis",
+      "email": "El. paštas",
+      "phone": "Telefonas",
+      "website": "Svetainė",
+      "registryNote": "Įrašas registre",
+      "registryNotePlaceholder": "Įregistruota Prahos komerciniame registre, skyrius C, byla …",
+      "accountNumber": "Sąskaitos numeris",
+      "bankCode": "Banko kodas",
+      "defaultLocale": "Sąskaitos kalba",
+      "defaultDueDays": "Apmokėjimo terminas (dienomis)",
+      "defaultPaymentMethod": "Mokėjimo būdas",
+      "defaultNoteBelow": "Tekstas po eilutėmis",
+      "defaultNotePlaceholder": "Dėkojame už bendradarbiavimą.",
+      "aresLoaded": "Įkelta iš ARES – patikrinkite ir išsaugokite.",
+      "aresNotFound": "ARES registre įmonės su šiuo kodu nėra.",
+      "aresFailed": "Paieška ARES nepavyko",
+      "unsaved": "Neišsaugotų pakeitimų: {count}",
+      "noChanges": "Viskas išsaugota",
+      "discard": "Atmesti",
+      "save": "Išsaugoti pakeitimus",
+      "saved": "Įmonės duomenys išsaugoti.",
+      "saveFailed": "Išsaugoti nepavyko",
+      "accounts": {
+        "title": "Kitos banko sąskaitos",
+        "hint": "Pvz., EUR sąskaita – automatiškai naudojama tos valiutos sąskaitose.",
+        "add": "Pridėti sąskaitą",
+        "addTitle": "Nauja banko sąskaita",
+        "editTitle": "Redaguoti sąskaitą",
+        "edit": "Redaguoti",
+        "delete": "Ištrinti",
+        "label": "Pavadinimas",
+        "labelPlaceholder": "Pvz., Wise EUR",
+        "accountNumber": "Sąskaitos numeris",
+        "bankCode": "Banko kodas",
+        "currency": "Automatiškai valiutai",
+        "currencyNone": "Tik pasirinkus ranka",
+        "currencyHint": "Šios valiutos sąskaitose naudojama ši sąskaita, nebent sąskaitoje pasirinksite kitą.",
+        "autoFor": "auto {currency}",
+        "needAccount": "Įrašykite IBAN arba sąskaitos numerį su banko kodu.",
+        "saved": "Sąskaita išsaugota",
+        "deleted": "Sąskaita ištrinta",
+        "saveFailed": "Išsaugoti nepavyko",
+        "deleteTitle": "Ištrinti banko sąskaitą?",
+        "deleteBody": "„{label}“ bus pašalinta. Ją naudojusios sąskaitos pereis prie automatinio pasirinkimo.",
+        "cancel": "Atšaukti",
+        "save": "Išsaugoti"
+      },
+      "logo": {
+        "title": "Logotipas",
+        "hint": "Spausdinamas sąskaitų viršuje dešinėje. PNG arba JPG iki 512 kB, geriausiai tinka gulsčias.",
+        "upload": "Įkelti logotipą",
+        "replace": "Pakeisti",
+        "remove": "Pašalinti",
+        "alt": "Įmonės logotipas",
+        "saved": "Logotipas išsaugotas",
+        "removed": "Logotipas pašalintas",
+        "badType": "Logotipas turi būti PNG arba JPG.",
+        "tooBig": "Logotipas didesnis nei 512 kB.",
+        "failed": "Įkelti nepavyko (HTTP {status})"
+      },
+      "companyNameHint": "Trumpas pavadinimas programėlei ir laiškams (pvz., „Novák Design“). Sąskaitose spausdinamas teisinis pavadinimas.",
+      "legalNameHint": "Tiksliai kaip verslo registre – sąskaitose spausdinamas kaip tiekėjo. Individualią veiklą vykdančiam asmeniui tai jūsų vardas ir pavardė (su galimu veiklos priedu).",
+      "countryHint": "Dviejų raidžių šalies kodas: CZ, SK, DE…",
+      "registryNoteHint": "Komerciniame registre įregistruotos įmonės sąskaitose privalo tai nurodyti. Individualią veiklą vykdantys asmenys gali palikti tuščią.",
+      "ibanHint": "Pakanka sąskaitos numerio ir banko kodo – IBAN daugiausia reikia mokėjimams iš užsienio.",
+      "ibanHintSwissQr": "CHF ir EUR sąskaitos gauna Šveicarijos QR sąskaitą su šiuo IBAN. Su QR-IBAN kiekviena sąskaita gauna QR nuorodą, kitu atveju – RF nuorodą, sudarytą iš sąskaitos numerio.",
+      "defaultDueDaysHint": "Po kiek dienų nuo išrašymo turi būti apmokėta nauja sąskaita. Paprastai 14.",
+      "defaultsMoved": "Numatytosios sąskaitų reikšmės yra skiltyje",
+      "defaultsLink": "Nustatymai › Sąskaitos",
+      "registrySearch": "Rasti registre",
+      "registrySearchPlaceholder": "Įmonės pavadinimas, individuali veikla, įmonės kodas ar miestas",
+      "loadRegistry": "Įkelti iš registro",
+      "dicKeepHint": "Mokesčių kodą palikite užpildytą ir būdami ne mokėtojas ar identifikuotas asmuo. Jis spausdinamas jūsų dokumentuose.",
+      "dataBoxId": "Duomenų dėžutės ID",
+      "dataBoxIdHint": "Septyni simboliai, pvz., ab12cd3. Tai ne paslaptis. Įrašomas į metinę apžvalgą ČSSZ.",
+      "icoTrialHint": "Įrašius IČO prasideda nemokamas {days} dienų plano Plus bandomasis laikotarpis – be kortelės, vieną kartą vienam IČO.",
+      "taxCountry": "Mokesčių šalis",
+      "taxCountryValue": "{country} · apskaita vedama {currency}",
+      "taxCountryHint": "Nustato PVM tarifus, apskaitos valiutą ir eksportus. Registracijos adresas jos nekeičia. Pakeisti galite pasisveikinimo nustatyme, kol neišrašėte pirmosios sąskaitos.",
+      "taxCountryLocked": "Išrašius pirmąją sąskaitą, mokesčių šalies keisti negalima.",
+      "taxCountryChange": "Keisti",
+      "filingOffices": {
+        "title": "Įstaigos deklaracijoms",
+        "hint": "Kur teikiate mokesčių deklaracijas ir metines ataskaitas. Mokesčių inspekcija įrašoma į EPO XML failus (PVM deklaracija, kontrolinė ataskaita, suvestinė ataskaita, pajamų mokesčio deklaracija); sveikatos draudimo įstaiga ir socialinio draudimo įstaiga užpildomos metinėse ataskaitose. Ką paliksite tuščią, galėsite užpildyti teikdami.",
+        "taxOffice": "Mokesčių inspekcija (finanční úřad)",
+        "taxWorkplace": "Teritorinis padalinys (územní pracoviště)",
+        "healthInsurer": "Sveikatos draudimo įstaiga",
+        "socialOffice": "Socialinio draudimo įstaiga (OSSZ / PSSZ)",
+        "none": "Nepasirinkta",
+        "residence": "Gyvenamoji vieta (įstaigoms)",
+        "residenceHint": "Jūsų nuolatinis adresas, jei jis skiriasi nuo veiklos adreso. Įstaigos asmenį registruoja pagal gyvenamąją vietą, todėl deklaracijose naudojamas jis, o ne veiklos adresas. Jei sutampa, palikite tuščią.",
+        "contact": "Kontaktai įstaigoms",
+        "contactHint": "El. paštas ir telefonas, įrašomi į deklaracijas (PVM deklaraciją ir kitas). Sąskaitose jie nespausdinami. Palikite tuščią, kad būtų naudojami įmonės kontaktai."
+      },
+      "taxIdInvalid": "Neteisingas laukas: {label}.",
+      "holidayRegion": "Regioninės šventės",
+      "holidayRegionNational": "Tik valstybinės šventės",
+      "holidayRegionHint": "Federalinė žemė ar kantonas su savomis šventėmis. Apmokėjimo ir mokesčių terminai, sutampantys su jomis, perkeliami į kitą darbo dieną."
+    },
+    "noAccess": {
+      "title": "Tai tvarko savininkas arba administratorius",
+      "body": "Su vaidmeniu „{role}“ šių įmonės nustatymų keisti negalite. Jei juos reikia pakeisti, kreipkitės į įmonės savininką arba administratorių.",
+      "bodyGeneric": "Jūsų vaidmuo šioje įmonėje neturi prieigos prie šio nustatymo. Kreipkitės į įmonės savininką arba administratorių.",
+      "back": "Atgal į nustatymus"
+    }
+  },
   "billing": {
     "title": "Planas ir atsiskaitymas",
     "description": "Kokį planą turi įmonė, kiek liko bandomojo laikotarpio ir kaip mokate.",
