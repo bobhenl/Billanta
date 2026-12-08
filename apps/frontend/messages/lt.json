@@ -4017,6 +4017,129 @@
       },
       "czOnly": "EET – Čekijos pardavimų registras. Jis netaikomas įmonei, apmokestinamai kitoje šalyje."
     },
+    "payoutImports": {
+      "title": "Platformų išmokos",
+      "description": "Paverskite Tebex, BuiltByBit, voxel.shop, Herohero, Forendors, Paddle, Gumroad, Polar, FastSpring, Google Play ar App Store eksportą mėnesio pajamų ir išlaidų juodraščiais.",
+      "readOnly": "Apsižvalgyti galite, bet importui reikia teisės kurti sąskaitas ir išlaidas.",
+      "platformLabel": "Platforma",
+      "models": {
+        "mor": "Merchant of record: platforma parduoda jūsų klientams ir perka iš jūsų",
+        "direct": "Tiesioginis pardavimas: parduodate gerbėjams, platforma ima komisinį",
+        "unclear": "Neaiškus vaidmuo: apmokestinimą pasitikrinkite su buhalteriu"
+      },
+      "platforms": {
+        "tebex": {
+          "treatment": "Tebex parduoda žaidėjams savo vardu ir išmoka jums jūsų dalį. Kiekvienas mėnuo tampa vienu pajamų juodraščiu Tebex grynajai išmokai. Tą sąskaitą už jus išrašo Tebex (self-billing), todėl įrašote jos numerį, užuot išrašę savo.",
+          "howTo": "Tebex kūrėjo skydelyje eksportuokite mėnesio mokėjimus kaip CSV. Importuojami tik užbaigti mokėjimai; grąžinimai ir ginčyti mokėjimai mėnesio sumą sumažina."
+        },
+        "builtbybit": {
+          "treatment": "Mokami BuiltByBit pardavimai vyksta per Tebex kaip merchant of record. Kiekvienas mėnuo tampa vienu pajamų juodraščiu Tebex gaunamai grynajai sumai.",
+          "howTo": "BuiltByBit kūrėjo skydelyje eksportuokite pardavimus kaip CSV. Išmokos į jūsų sąskaitą praleidžiamos."
+        },
+        "voxel": {
+          "treatment": "voxel.shop sąlygose aiškiai nenurodyta, kas parduoda pirkėjui. Gaunate pajamas už pardavimus ir išlaidas už mokesčius, abu pažymėti peržiūrai.",
+          "howTo": "voxel.shop skydelyje eksportuokite užsakymus ar operacijas kaip CSV. Jei eksporto nėra, paprašykite jo palaikymo komandos."
+        },
+        "herohero": {
+          "treatment": "Herohero parduodate gerbėjams tiesiogiai. Pajamos – mokėjimai atėmus jau surinktą PVM, o Herohero komisinis tampa išlaida iš Čekijos tiekėjo su PVM.",
+          "howTo": "Herohero atsisiųskite mėnesio mokėjimų apžvalgą kaip CSV arba XLSX."
+        },
+        "forendors": {
+          "treatment": "Forendors parduodate gerbėjams tiesiogiai. Pajamos – gerbėjų mokėjimai, o Forendors komisinis tampa išlaida iš Čekijos tiekėjo su PVM.",
+          "howTo": "Forendors atsisiųskite mėnesio mokėjimų apžvalgą kaip CSV arba XLSX."
+        },
+        "paddle": {
+          "treatment": "Paddle parduoda jūsų klientams savo vardu ir išmoka jums jūsų dalį. Kiekvienas mėnuo tampa vienu pajamų juodraščiu Paddle grynajai sumai. Tą sąskaitą už jus išrašo Paddle (atvirkštinė sąskaita kiekvienai išmokai), todėl įrašote jos numerį, užuot išrašę savo.",
+          "howTo": "Paddle atidarykite Reports, sukurkite mėnesio išmokų suderinimo ataskaitą (payout reconciliation) ir atsisiųskite ją kaip CSV. Išmokos nuolaidos ir banko mokesčiai praleidžiami."
+        },
+        "gumroad": {
+          "treatment": "Nuo 2025 m. Gumroad parduoda jūsų pirkėjams savo vardu ir išmoka jums jūsų dalį. Kiekvienas mėnuo tampa vienu pajamų juodraščiu Gumroad, Inc. grynajai sumai USD. Šią sąskaitą išrašote patys.",
+          "howTo": "Gumroad atidarykite Payouts ir atsisiųskite kiekvienos išmokos CSV. PayPal išmokos ir išmokos mokestis praleidžiami."
+        },
+        "polar": {
+          "treatment": "Polar parduoda jūsų klientams savo vardu ir išmoka jums jūsų dalį. Kiekvienas mėnuo tampa vienu pajamų juodraščiu Polar grynajai sumai. Tą sąskaitą už jus išrašo Polar (atvirkštinė sąskaita kiekvienai išmokai), todėl įrašote jos numerį, užuot išrašę savo.",
+          "howTo": "Polar atidarykite Finance → Income ir atsisiųskite mėnesio eksportą kaip CSV. Išmokos į jūsų sąskaitą praleidžiamos; grąžinimai ir ginčai mėnesio sumą sumažina."
+        },
+        "fastspring": {
+          "treatment": "FastSpring parduoda jūsų klientams savo vardu ir išmoka jums jūsų dalį. Kiekvienas mėnuo tampa vienu pajamų juodraščiu FastSpring grynajai sumai. Šią sąskaitą išrašote patys.",
+          "howTo": "FastSpring atidarykite Reports → Line Item Detail, pasirinkite mėnesį ir atsisiųskite kaip CSV. Išmokos praleidžiamos; grąžinimai ir ginčyti mokėjimai mėnesio sumą sumažina."
+        },
+        "googleplay": {
+          "treatment": "Google parduoda programėles ir turinį pirkėjams savo vardu (Google Commerce Limited, Airija) ir išmoka jums jūsų dalį. Kiekvienas mėnuo tampa vienu pajamų juodraščiu Google grynajam uždarbiui. Šią sąskaitą išrašote patys.",
+          "howTo": "Play Console atidarykite Download reports → Financial, atsisiųskite mėnesio Earnings ataskaitą, išarchyvuokite ją ir įkelkite viduje esantį CSV."
+        },
+        "appstore": {
+          "treatment": "Apple parduoda programėles pirkėjams savo vardu (Apple Distribution International, Airija) ir išmoka jums jūsų dalį. Kiekvienas mėnuo tampa vienu pajamų juodraščiu Apple grynajai sumai. Šią sąskaitą išrašote patys.",
+          "howTo": "App Store Connect atidarykite Payments and Financial Reports ir atsisiųskite mėnesio ir regiono finansinę ataskaitą. Įkelkite .txt failą tokį, koks yra; sumų eilutės praleidžiamos."
+        }
+      },
+      "howToTitle": "Kaip gauti eksportą",
+      "chooseFile": "Pasirinkite CSV arba XLSX",
+      "previewButton": "Peržiūra",
+      "draftsOnly": "Niekas neišrašoma. Gaunate juodraščius patikrinti, o anksčiau importuoti mokėjimai praleidžiami.",
+      "previewTitle": "Peržiūra",
+      "summary": "Mokėjimai faile: {rows}. Importuota anksčiau: {already}. Praleista: {skipped}.",
+      "skip": {
+        "not_completed": "Neužbaigti (eilutės {lines})",
+        "withdrawal": "Išmokos jums, ne pardavimai (eilutės {lines})",
+        "duplicate_id": "Pasikartojantis mokėjimo ID (eilutės {lines})",
+        "invalid_date": "Neįskaitoma data (eilutės {lines})",
+        "invalid_amount": "Neįskaitoma suma (eilutės {lines})",
+        "invalid_currency": "Nežinoma valiuta (eilutės {lines})",
+        "missing_id": "Nėra mokėjimo ID (eilutės {lines})",
+        "payout_adjustment": "Išmokų mokesčiai ir koregavimai, ne pardavimai (eilutės {lines})"
+      },
+      "nothingNew": "Nėra ko naujo importuoti. Visi faile esantys mokėjimai jau yra Billanta.",
+      "payments": "Mokėjimai: {n}",
+      "totals": {
+        "gross": "Sumokėjo klientai",
+        "tax": "Surinktas PVM",
+        "fee": "Mokesčiai",
+        "net": "Grynoji suma"
+      },
+      "docIncome": "Pajamų juodraštis",
+      "docIncomeSelfBilled": "Pajamų juodraštis (sąskaitą išrašo platforma)",
+      "docExpense": "Išlaida",
+      "rate": "Kursas {rate} ({date}) = {home}",
+      "rateMissing": "Valiutos kursas nerastas. Įrašykite jį juodraštyje.",
+      "reverseCharge": "Atvirkštinis apmokestinimas, PVM {rate} %",
+      "vatRate": "PVM {rate} %",
+      "reviewNote": "Patikrinti",
+      "noDocuments": "Šį mėnesį nėra ką įrašyti.",
+      "confirm": "Sukurti juodraščius ({n})",
+      "cancel": "Atšaukti",
+      "done": "Sukurta pajamų juodraščių: {invoices}, išlaidų: {expenses}.",
+      "openInvoices": "Atidaryti sąskaitas",
+      "openExpenses": "Atidaryti išlaidas",
+      "fields": {
+        "id": "mokėjimo ID",
+        "date": "data",
+        "amount": "suma",
+        "currency": "valiuta"
+      },
+      "errors": {
+        "payout_import_empty": "Faile nėra eilučių.",
+        "payout_import_unknown_columns": "Kai kurių stulpelių nerasta: {missing}. Stulpeliai faile: {headers}.",
+        "payout_import_unknown_platform": "Pasirinkite platformą.",
+        "payout_import_in_progress": "Šis failas kaip tik importuojamas. Bandykite po akimirkos.",
+        "xls_unsupported": "Seni .xls failai nepalaikomi. Išsaugokite failą kaip .xlsx arba CSV.",
+        "xlsx_unreadable": "XLSX failo perskaityti nepavyko.",
+        "no_file": "Pasirinkite failą.",
+        "invoice_number_taken": "Sąskaita tokiu numeriu jau yra.",
+        "payout_draft_not_found": "Juodraštis nerastas. Galbūt jis ištrintas.",
+        "payout_draft_not_pending": "Šis juodraštis jau išrašytas arba įrašytas.",
+        "generic": "Kažkas nepavyko. Bandykite dar kartą."
+      },
+      "pending": {
+        "title": "Laukiama platformos sąskaitos numerio",
+        "description": "Šias sąskaitas už jus išrašo platforma (self-billing). Kai jos sąskaita bus išrašyta, įveskite jos numerį čia. Tada juodraštis įrašomas kaip apmokėtas tuo numeriu, už jūsų numeracijos ribų.",
+        "empty": "Niekas nelaukia.",
+        "numberPlaceholder": "pvz., TBX-2026-1234",
+        "numberLabel": "Platformos sąskaitos numeris",
+        "record": "Įrašyti",
+        "recorded": "Įrašyta."
+      }
+    },
     "connectedApps": {
       "title": "Prijungtos programėlės",
       "description": "Parduotuvės, prekyvietės ir kitos platformos, kurias prie šios įmonės prijungėte per „Connect Billanta“.",
@@ -4059,6 +4182,136 @@
           "max_amount_too_high": "Ši suma viršija leidžiamą maksimumą.",
           "owner_or_admin_required": "Tai keisti gali tik savininkas arba administratorius."
         }
+      }
+    },
+    "marketplaces": {
+      "title": "Prekyvietės",
+      "description": "Apmokėti Allegro, Kaufland ir eMAG užsakymai patys tampa sąskaitomis, o išrašyta sąskaita įkeliama atgal prie užsakymo.",
+      "loadError": "Nepavyko įkelti prekyviečių nustatymų.",
+      "connectedBanner": "{marketplace} prijungta. Nauji apmokėti užsakymai paimami kas 30 minučių.",
+      "draftsNote": "Užsakymai tampa juodraščiais, kuriuos patikrinate. Kiekvienam ryšiui galite įjungti automatinį išrašymą; užsakymai, kurių PVM ar suma kelia abejonių, visada lieka juodraščiais.",
+      "connectionsTitle": "Prijungtos paskyros",
+      "noConnections": "Dar neprijungta nė viena prekyvietė.",
+      "connectTitle": "Prijungti prekyvietę",
+      "noneOffered": "Šiame serveryje dar nėra prieinamų prekyviečių.",
+      "managersOnly": "Prekyvietę prijungti gali įmonės savininkas arba administratorius.",
+      "saved": "Išsaugota",
+      "syncDone": "Atlikta. Juodraščiai: {drafted}, išrašyta: {issued}, nepavyko: {failed}, įkelta: {uploaded}.",
+      "confirmDisconnect": "Atjungti šią paskyrą? Ištrinsime prisijungimo duomenis, bet paliksime užsakymų įrašus, kad joks užsakymas nebūtų apmokestintas dukart.",
+      "disconnected": "Atjungta",
+      "sandbox": "sandbox",
+      "capInvalid": "Dienos riba turi būti nuo 1 iki 500.",
+      "status": {
+        "active": "Aktyvi",
+        "pending": "Laukia prijungimo",
+        "error": "Klaida"
+      },
+      "paused": "Pristabdyta",
+      "lastSync": "Paskutinį kartą paimta: {date}",
+      "neverSynced": "Dar nepaimta",
+      "syncNow": "Paimti dabar",
+      "disconnect": "Atjungti",
+      "reconnectHint": "Atjunkite paskyrą ir prijunkite ją iš naujo.",
+      "enabled": "Imti užsakymus",
+      "enabledHint": "Išjunkite, kad pristabdytumėte; ryšys išlieka.",
+      "oss": "Esu įsiregistravęs OSS",
+      "ossHint": "Pardavimams vartotojams kitose ES šalyse taikomas kliento šalies PVM tarifas. Tokias sąskaitas visada tikrinate patys.",
+      "autoIssue": "Išrašyti sąskaitas automatiškai",
+      "autoIssueHint": "Tik užsakymams, kurių nereikia tikrinti, ir tik iki dienos ribos. Sąskaitos išrašomos jūsų vardu.",
+      "autoIssueConfirm": "Įjungti automatinį išrašymą? Sąskaitos gaus numerį iš jūsų numeracijos ir bus įkeltos prie užsakymo be jūsų peržiūros.",
+      "dailyCap": "Dienos riba",
+      "dailyCapHint": "Viršijus ribą užsakymai tampa juodraščiais.",
+      "showOrders": "Rodyti naujausius užsakymus",
+      "hideOrders": "Slėpti užsakymus",
+      "noOrders": "Užsakymų dar nėra.",
+      "orders": {
+        "order": "Užsakymas",
+        "outcome": "Rezultatas",
+        "invoice": "Sąskaita",
+        "upload": "Įkėlimas",
+        "draft": "Juodraštis"
+      },
+      "outcome": {
+        "drafted": "Juodraštis",
+        "issued": "Išrašyta",
+        "skipped": "Praleista",
+        "failed": "Nepavyko"
+      },
+      "notes": {
+        "review_needed": "Reikia patikrinti, todėl tai juodraštis.",
+        "daily_cap": "Pasiekta dienos riba, todėl tai juodraštis.",
+        "no_issuer": "Automatinį išrašymą įjungęs asmuo nebėra savininkas ar administratorius.",
+        "issue_failed": "Išrašyti nepavyko; juodraštis išsaugotas.",
+        "cancelled": "Atšauktas užsakymas.",
+        "marketplace_invoices": "Sąskaitą išrašo pati prekyvietė.",
+        "not_billable": "Užsakymas neapmokėtas arba neparuoštas siųsti.",
+        "draft_failed": "Nepavyko sukurti juodraščio."
+      },
+      "reasons": {
+        "not_paid": "Užsakymas dar neapmokėtas (išperkamasis mokestis arba nežinomas mokėjimas).",
+        "buyer_country_missing": "Prekyvietė neatsiuntė kliento šalies.",
+        "buyer_name_missing": "Trūksta kliento vardo.",
+        "company_without_vat_id": "Klientas nurodė įmonę be įmonės kodo ar PVM mokėtojo kodo.",
+        "eu_b2b_cross_border": "Įmonė kitoje ES šalyje: patikrinkite PVM mokėtojo kodą VIES ir taikykite atvirkštinį apmokestinimą.",
+        "eu_b2c_cross_border": "Pardavimas vartotojui kitoje ES šalyje: patikrinkite nuotolinės prekybos ribą ir OSS.",
+        "oss_rate": "Pritaikėme standartinį kliento šalies PVM tarifą (OSS); patikrinkite jį šioms prekėms.",
+        "oss_rate_unknown": "Kliento šalies PVM tarifų nežinome; įrašykite OSS tarifą.",
+        "export_outside_eu": "Eksportas už ES ribų: nulinis PVM tik turint eksporto įrodymą.",
+        "vat_rate_missing": "Prekyvietė nenurodė PVM tarifo; pritaikėme standartinį.",
+        "vat_rate_unexpected": "Prekyvietė nurodė jums netaikomą PVM tarifą; pritaikėme standartinį.",
+        "shipping_mixed_rates": "Prekėms taikomi skirtingi PVM tarifai; padalykite pristatymo kainą tarp jų.",
+        "total_mismatch": "Sąskaitos suma nesutampa su tuo, ką sumokėjo klientas.",
+        "rounding_difference": "Kainų be PVM neįmanoma suapvalinti tiksliai iki sumokėtos sumos.",
+        "no_lines": "Užsakyme nėra prekių.",
+        "discount_applied": "Užsakyme yra nuolaida ar kuponas; patikrinkite kainas."
+      },
+      "upload": {
+        "pending": "Laukiama",
+        "uploaded": "Įkelta",
+        "failed": "Nepavyko",
+        "unsupported": "Nepalaikoma"
+      },
+      "intro": {
+        "allegro": "Prisijunkite prie Allegro ir leiskite Billanta skaityti jūsų užsakymus bei įkelti prie jų sąskaitas. Veikia allegro.pl, .cz, .sk ir .hu.",
+        "kaufland": "Kliento raktą ir slaptąjį raktą rasite Kaufland Seller Portal skiltyje Account settings → API access.",
+        "emag": "Naudokite eMAG Marketplace API naudotoją ir įtraukite žemiau esantį adresą į eMAG IP baltąjį sąrašą."
+      },
+      "emagIp": "IP adresas eMAG baltajam sąrašui: {ip}",
+      "label": "Pavadinimas (neprivaloma)",
+      "labelPlaceholder": "Pvz., pagrindinė parduotuvė",
+      "storefront": "Parduotuvė",
+      "allStorefronts": "Visos",
+      "emagRegion": "Šalis",
+      "clientKey": "Kliento raktas",
+      "secretKey": "Slaptasis raktas",
+      "username": "API naudotojas",
+      "password": "Slaptažodis",
+      "useSandbox": "Allegro sandbox (bandomoji aplinka)",
+      "connectAllegro": "Prisijungti per Allegro",
+      "connect": "Prijungti",
+      "invoiceSource": "{marketplace} užsakymas {order}",
+      "invoiceBanner": "Šis juodraštis sukurtas iš prekyvietės užsakymo. Patikrinkite jį, tada išrašykite.",
+      "uploadFailedBanner": "Sąskaitos nepavyko įkelti prie užsakymo prekyvietėje {marketplace}. Įkelkite ją ten rankiniu būdu.",
+      "errors": {
+        "generic": "Kažkas nepavyko. Bandykite dar kartą.",
+        "marketplace_not_configured": "Ši prekyvietė serveryje nenustatyta.",
+        "marketplace_not_connected": "Paskyra neprijungta.",
+        "marketplace_state_invalid": "Ryšys pasibaigė arba priklauso kitai įmonei. Pradėkite iš naujo.",
+        "marketplace_access_denied": "Prekyvietėje prieigos neleidote.",
+        "marketplace_auth_failed": "Prekyvietė atmetė prisijungimą. Patikrinkite duomenis.",
+        "marketplace_unreachable": "Prekyvietė neatsako. Bandykite vėliau.",
+        "marketplace_region_invalid": "Nežinoma šalis arba parduotuvė.",
+        "marketplace_credentials_missing": "Užpildykite abu raktus.",
+        "marketplace_auto_issue_forbidden": "Automatinį išrašymą įjungti gali tik savininkas arba administratorius.",
+        "marketplace_encryption_not_configured": "Serveris neturi prisijungimo duomenų šifravimo rakto.",
+        "two_factor_required": "Pirmiausia įjunkite dviejų veiksnių autentifikavimą.",
+        "plan_required": "Prekyvietės yra mokamų planų dalis.",
+        "auth_expired": "Prieiga pasibaigė.",
+        "auth_failed": "Prekyvietė atmetė prisijungimo duomenis.",
+        "forbidden": "Prekyvietė atmetė prieigą.",
+        "rate_limited": "Prekyvietė mus laikinai riboja; bandysime kitą kartą.",
+        "sync_failed": "Paimti nepavyko.",
+        "api_error": "Prekyvietė grąžino klaidą."
       }
     }
   },
