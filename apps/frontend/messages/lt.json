@@ -3968,10 +3968,752 @@
               "summary": "Box 3 mokestis nuo sausio 1 d. turėtos vertės",
               "holdingShort": "Neaktualu",
               "description": "Kaip kriptovaliutos apmokestinamos Nyderlanduose: box 3 nuo sausio 1 d. turėtos vertės, 2026 m. numanoma grąža ir neapmokestinama suma, galimybė deklaruoti faktinę grąžą, kasimas ir deklaracija.",
-              "lead": "Nyderlanduose mokesčio nuo kiekvieno pardavimo ar keitimo nemokate. Kriptovaliutos priklauso box 3: apmokestinama numanoma grąža nuo sausio 1 d. turėtos vertės arba faktinė grąža, jei ji mažesnė."
+              "lead": "Nyderlanduose mokesčio nuo kiekvieno pardavimo ar keitimo nemokate. Kriptovaliutos priklauso box 3: apmokestinama numanoma grąža nuo sausio 1 d. turėtos vertės arba faktinė grąža, jei ji mažesnė.",
+              "regime": [
+                "Privatiems turėtojams kriptovaliutos yra box 3 turtas (santaupos ir investicijos). Jas vertinate rinkos verte sausio 1 d., pagal platformos, kurioje jas laikote, kursą.",
+                "2026 m. Belastingdienst investicijoms, pvz., kriptovaliutoms, taiko 6,00 % numanomą grąžą. Neapmokestinama suma – 59 357 € vienam asmeniui, tarifas – 36 %. Kai kurie 2026 m. skaičiai dar preliminarūs. 2025 m. buvo 5,88 %, 57 684 € ir 36 %.",
+                "Jei kriptovaliutas perkate įprastai vykdydami verslą, tai verslo turtas, o rezultatas yra verslo pelno dalis, ne box 3."
+              ],
+              "holding": [
+                "Laikymo trukmė nesvarbi. Box 3 žiūri į tai, ką turėjote sausio 1 d., o ne į tai, kada pirkote ar pardavėte."
+              ],
+              "small": [
+                "59 357 € neapmokestinama suma vienam asmeniui (2026 m.) taikoma visam jūsų box 3 turtui kartu. Skolos skaičiuojamos tik virš 3 800 € ribos.",
+                "Jei faktinė grąža buvo mažesnė už numanomą, galite ją deklaruoti (tegenbewijsregeling), ir tada apmokestinama faktinė grąža. Neigiamos grąžos negalima perkelti į vėlesnius metus, o išlaidos neatskaitomos. Nauja faktine grąža paremta box 3 sistema tikimasi nuo 2028 m. sausio 1 d."
+              ],
+              "swaps": [
+                "Belastingdienst gairės keitimų ar mokėjimų kriptovaliuta atskirai nevertina. Box 3 žiūri tik į tai, ką turite sausio 1 d., todėl svarbi tos dienos vertė."
+              ],
+              "mining": [
+                "Jei kasate kriptovaliutas, Belastingdienst rezultatą apmokestina kaip kito darbo pajamas arba, jei vykdote verslą, kaip verslo pelną.",
+                "Fork monetos patenka į box 3 kaip ir kitos kriptovaliutos (Kennisgroep KG:202:2023:12).",
+                "Mūsų tikrintos oficialios gairės staking ir airdrop neaprašo."
+              ],
+              "reporting": [
+                "Pajamų mokesčio deklaracijoje pažymite, kad turite kriptovaliutų (Cryptobezittingen), ir box 3 įrašote jų vertę sausio 1 d."
+              ]
+            },
+            "IE": {
+              "summary": "Kapitalo prieaugio mokestis 31 %",
+              "holdingShort": "Nėra",
+              "description": "Kaip kriptovaliutos apmokestinamos Airijoje: kapitalo prieaugio mokestis nuo kiekvieno perleidimo, 1 270 € metinis atleidimas, tarifo pokytis 2026 m. spalį, mokėjimo terminai ir Form 11.",
+              "lead": "Airijoje kriptovaliutų perleidimas, įskaitant išleidimą, paprastai sukuria apmokestinamąjį prieaugį kapitalo prieaugio mokesčiui. Jei jūsų veikla yra prekyba, pelnas apmokestinamas kaip pajamos.",
+              "regime": [
+                "Revenue kriptovaliutų perleidimui taiko kapitalo prieaugio mokestį (CGT), nebent prekiaujate. Ar prekiaujate, sprendžiama pagal kiekvieno atvejo faktus.",
+                "Prieaugį skaičiuojate kiekvienam perleidimui atskirai. Nuostoliai mažina prieaugį ir gali būti perkelti į vėlesnius metus.",
+                "Revenue CGT puslapyje nurodytas 31 % tarifas perleidimams nuo 2026 m. spalio 7 d. ir 33 % iki tos datos (eBrief 142/26). Deklaruodami patikrinkite galiojantį tarifą."
+              ],
+              "holding": [
+                "Nėra laikymo termino, po kurio prieaugis neapmokestinamas."
+              ],
+              "small": [
+                "Kiekvienas asmuo turi 1 270 € metinį CGT atleidimą. Apmokestinamas tik prieaugis virš jo."
+              ],
+              "swaps": [
+                "Kriptovaliutos išleidimas yra perleidimas. Revenue pavyzdys – kavos apmokėjimas kriptovaliuta. Atskiro pavyzdžio apie vienos kriptovaliutos keitimą į kitą vadove nėra."
+              ],
+              "mining": [
+                "Revenue vadovas kasimą aprašo tik PVM požiūriu. Oficialių pajamų mokesčio gairių dėl kasimo, staking ar airdrop neradome, todėl pasitarkite su Revenue ar mokesčių konsultantu."
+              ],
+              "reporting": [
+                "CGT nuo prieaugio, gauto sausio 1 d. – lapkričio 30 d., sumokėkite iki gruodžio 15 d. Mokestis nuo gruodį gauto prieaugio mokamas iki kitų metų sausio 31 d.",
+                "Prieaugį deklaruokite iki kitų metų spalio 31 d. formoje Form 11 per ROS arba formoje CG1. CGT negalima deklaruoti eForm 12. Įrašus saugokite 6 metus."
+              ]
+            },
+            "SE": {
+              "summary": "Kapitalo prieaugis apmokestinamas 30 %",
+              "holdingShort": "Nėra",
+              "description": "Kaip kriptovaliutos apmokestinamos Švedijoje: 30 % mokestis nuo kapitalo prieaugio, 70 % nuostolio atskaitoma, vidutinės kainos metodas, keitimai, kasimas, staking ir forma K4.",
+              "lead": "Švedijoje kriptovaliutos pardavimas, keitimas ar išleidimas laikomas pardavimu. Prieaugis yra kapitalo pajamos, apmokestinamos 30 %, ir deklaruojamas formoje K4.",
+              "regime": [
+                "Kriptovaliutos pardavimo prieaugis yra kapitalo pajamos, apmokestinamos 30 %. Atskaitoma 70 % nuostolio.",
+                "Privalote naudoti vidutinės kainos metodą (genomsnittsmetoden): kiekvienos monetos kaina yra visų jūsų tos pačios rūšies monetų vidutinė kaina. Supaprastintas 20 % metodas (schablonmetoden) kriptovaliutoms netaikomas."
+              ],
+              "holding": [
+                "Skatteverket jokio laikymo termino nemini. Apmokestinamas kiekvienas pardavimas, kad ir kiek laikėte kriptovaliutą."
+              ],
+              "small": [
+                "Skatteverket puslapyje neapmokestinama suma kriptovaliutoms nenurodyta."
+              ],
+              "swaps": [
+                "Vienos kriptovaliutos keitimas į kitą laikomas pirmosios pardavimu ir antrosios pirkimu. Mokėjimas kriptovaliuta už prekes ar paslaugas taip pat yra pardavimas, kaip ir jos paskolinimas."
+              ],
+              "mining": [
+                "Kasimas paprastai yra hobis ir apmokestinamas kaip darbo pajamos (inkomst av tjänst). Tik išimtiniais atvejais tai verslas.",
+                "Staking atlygiai yra kapitalo pajamos jų rinkos verte, kai monetos tampa jums prieinamos. Jie deklaruojami 7.2 punkte.",
+                "Oficialių gairių dėl airdrop neradome."
+              ],
+              "reporting": [
+                "Pardavimus deklaruokite formos K4 D skyriuje kartu su pajamų mokesčio deklaracija. Prieaugis ir nuostoliai ten įrašomi atskirai. Skatteverket pagalbinė forma SKV 2198 padeda apskaičiuoti vidutinę kainą."
+              ]
+            },
+            "DK": {
+              "summary": "Prieaugis apmokestinamas kaip asmeninės pajamos",
+              "holdingShort": "Nėra",
+              "description": "Kaip kriptovaliutos apmokestinamos Danijoje: prieaugis kaip asmeninės pajamos, nuostolis kaip atskaitymas, FIFO visose piniginėse, keitimai, staking ir kasimas bei laukai mokesčių apskaičiavime.",
+              "lead": "Danijoje kriptovaliutos paprastai laikomos pirktomis spekuliacijai. Prieaugis apmokestinamas kaip asmeninės pajamos, kaip atlyginimas, o nuostolis duoda mažesnį atskaitymą.",
+              "regime": [
+                "Skattestyrelsen kriptovaliutas paprastai laiko pirktomis spekuliacijai (statsskatteloven § 5, stk. 1, litra a). Prieaugis yra asmeninės pajamos, apmokestinamos kaip atlyginimas, bet be darbo rinkos įmokos (AM-bidrag).",
+                "Nuostolis yra atskaitymas iš apmokestinamųjų pajamų (ligningsmæssigt fradrag), kuris vertas mažiau nei mokestis nuo prieaugio. Skattestyrelsen pavyzdyje 1 000 DKK nuostolis sutaupo apie 260 DKK.",
+                "FIFO (pirmas įėjo, pirmas išėjo) taikote visoms biržoms ir piniginėms kartu.",
+                "Tai verslas (næring) tik tada, jei prekiaujate profesionaliai ir sistemingai."
+              ],
+              "holding": [
+                "Laikymo termino nėra. Prieaugis apmokestinamas, kad ir kiek laikėte kriptovaliutą."
+              ],
+              "small": [
+                "Skattestyrelsen gairėse neapmokestinama suma kriptovaliutų prieaugiui nenurodyta."
+              ],
+              "swaps": [
+                "Vienos kriptovaliutos keitimas į kitą yra pirmosios perleidimas ir antrosios įsigijimas, todėl gali susidaryti prieaugis ar nuostolis."
+              ],
+              "mining": [
+                "Staking atlygiai apmokestinami, kai jie jums priskiriami (SKM2023.5.SR).",
+                "Aukščiausiojo teismo byloje (SKM2023.188.HR) iškastų kriptovaliutų pardavimai buvo laikomi hobio verslo apyvarta.",
+                "Oficialių gairių dėl airdrop neradome."
+              ],
+              "reporting": [
+                "Skattestyrelsen pavyzdyje prieaugis įrašomas į mokesčių apskaičiavimo (årsopgørelsen) 20 lauką, o nuostolis – į 58 lauką.",
+                "Kriptovaliutų apmokestinimą pagal metinį vertės pokytį (lagerbeskatning) svarstė Mokesčių teisės taryba (Skattelovrådet). Priimto įstatymo neradome."
+              ]
+            },
+            "FI": {
+              "summary": "Kapitalo pajamų mokestis 30 % arba 34 %",
+              "holdingShort": "Nėra (po 10 metų – didesnė numanoma kaina)",
+              "description": "Kaip kriptovaliutos apmokestinamos Suomijoje: kapitalo pajamų mokestis 30 % arba 34 %, 1 000 € taisyklė, numanoma įsigijimo kaina, keitimai, kasimas, staking, airdrop ir MyTax.",
+              "lead": "Suomijoje kriptovaliutos pardavimo, keitimo ar išleidimo prieaugis yra kapitalo pajamos, apmokestinamos 30 % arba 34 %. Kasimas yra darbo pajamos, o staking atlygiai – kapitalo pajamos.",
+              "regime": [
+                "Kriptovaliutų prieaugis yra kapitalo pajamos. Tarifas – 30 % kapitalo pajamoms iki 30 000 € per metus ir 34 % virš šios sumos.",
+                "Nuostolį galima atimti iš tų pačių ir kitų penkerių metų kapitalo prieaugio. Nuostolis dėl sukčiavimo ar prarasto piniginės rakto neatskaitomas.",
+                "Naudokite FIFO (pirmas įėjo, pirmas išėjo), nebent galite parodyti, kuriuos vienetus pardavėte (KHO 2024:123).",
+                "Vietoj faktinės kainos galite naudoti numanomą įsigijimo kainą: 20 % pardavimo kainos arba 40 %, jei kriptovaliutą laikėte bent 10 metų."
+              ],
+              "holding": [
+                "Jokia laikymo trukmė neatleidžia prieaugio nuo mokesčio. Po 10 metų numanoma įsigijimo kaina padidėja nuo 20 % iki 40 % pardavimo kainos."
+              ],
+              "small": [
+                "Prieaugis neapmokestinamas, jei per metus perleisto turto pardavimo kainų suma yra 1 000 € ar mažesnė. Skaičiuojamos pardavimo kainos, ne prieaugis, ir įtraukiamas kitas jūsų turtas."
+              ],
+              "swaps": [
+                "Vienos kriptovaliutos keitimas į kitą yra apmokestinamas perleidimas, kaip ir mokėjimas kriptovaliuta už prekes ar paslaugas. Kriptovaliutos paskolinimas taip pat laikomas perleidimu."
+              ],
+              "mining": [
+                "Proof-of-work kasimas yra darbo pajamos. Staking atlygiai yra kapitalo pajamos, kai jie patenka jūsų kontrolėn.",
+                "Airdrop apmokestinamas tikrąja verte: kaip darbo pajamos, jei gavote jį už paslaugą, kaip kapitalo pajamos, jei jis remiasi jau turėtomis monetomis. Fork monetų įsigijimo kaina – 0 €."
+              ],
+              "reporting": [
+                "Kriptovaliutas deklaruokite MyTax (OmaVero) arba popierinėje formoje 9. Kasimas įrašomas formoje 50A. Įrašus saugokite 6 metus.",
+                "Nuo 2026 mokestinių metų kriptovaliutų paslaugų teikėjai teikia savo klientų sandorių duomenis Suomijos mokesčių administracijai."
+              ]
+            },
+            "CY": {
+              "summary": "8 % nuo kiekvieno perleidimo nuo 2026 m.",
+              "holdingShort": "Nėra",
+              "description": "Kaip kriptovaliutos apmokestinamos Kipre: 8 % tarifas perleidimams nuo 2026 m. sausio 1 d., nuostoliai, FIFO, keitimai ir mokėjimai, kasimas ir staking bei išankstinis mokestis.",
+              "lead": "Nuo 2026 m. sausio 1 d. Kipras kriptovaliutų perleidimo prieaugį apmokestina fiksuotu 8 % tarifu. Keitimai, mokėjimai, dovanos ir paveldėjimas laikomi perleidimais, o tarifas toks pat fiziniams asmenims ir įmonėms.",
+              "regime": [
+                "Kriptoturto perleidimo prieaugis apmokestinamas 8 % (Pajamų mokesčio įstatymo 20E str.). Tai taikoma perleidimams nuo 2026 m. sausio 1 d., kad ir kada pirkote kriptovaliutą.",
+                "Tarifas privalomas ir toks pat fiziniams asmenims ir įmonėms. Jis taikomas kiekvienam perleidimui, net atliktam vykdant verslą.",
+                "Nuostolis gali būti įskaitomas tik į tų pačių mokestinių metų kriptovaliutų prieaugį. Jo negalima perkelti, o kitos išlaidos neatskaitomos.",
+                "Nerealizuotas prieaugis neapmokestinamas. Kaina skaičiuojama FIFO metodu (pirmas įėjo, pirmas išėjo). NFT paprastai šioms taisyklėms nepriklauso."
+              ],
+              "holding": [
+                "Laikymo termino nėra. Kiekvienas perleidimas nuo 2026 m. apmokestinamas 8 %."
+              ],
+              "small": [
+                "Mokesčių departamento DUK neapmokestinama suma kriptovaliutų prieaugiui nenurodyta."
+              ],
+              "swaps": [
+                "Perleidimas apima vienos kriptovaliutos keitimą į kitą, mokėjimą kriptovaliuta ir jos dovanojimą ar perdavimą paveldėjimo būdu."
+              ],
+              "mining": [
+                "Kasimas yra verslo veikla. Rezultatas apmokestinamas įprastais tarifais, kai perleidžiate iškastas kriptovaliutas, o ne 8 %.",
+                "Staking taip pat yra verslo veikla, apmokestinama įprastais tarifais, kai atlygiai susikaupia. Vėliau atlygius perleidus taikomas 8 % tarifas.",
+                "DUK airdrop neaprašo."
+              ],
+              "reporting": [
+                "Nuo 2026 mokestinių metų kriptovaliutų prieaugis įrašomas į specialų pajamų mokesčio deklaracijos skyrių. Mokestis mokamas kaip išankstinis dviem dalimis: iki liepos 31 d. ir gruodžio 31 d."
+              ]
+            },
+            "EE": {
+              "summary": "22 % pajamų mokestis nuo prieaugio",
+              "holdingShort": "Nenurodyta",
+              "description": "Kaip kriptovaliutos apmokestinamos Estijoje: 22 % pajamų mokestis nuo prieaugio, nuostoliai tik MiCA licencijuotose platformose, keitimai ir mokėjimai, kasimas ir pajamų mokesčio deklaracijos lentelės.",
+              "lead": "Estijoje kriptovaliutų perleidimo, įskaitant keitimą, prieaugis apmokestinamas kaip pajamos 22 %. Nuostolis skaičiuojamas tik tada, jei platforma turėjo MiCA licenciją.",
+              "regime": [
+                "Kriptoturto perleidimo, įskaitant keitimą, prieaugis apmokestinamas kaip pajamos. 2025 ir 2026 m. tarifas – 22 %.",
+                "Nuostolį galima atimti iš to paties laikotarpio prieaugio tik tada, jei sandoriai atlikti MiCA licenciją turinčioje platformoje. Kitų platformų nuostoliai neskaičiuojami.",
+                "Per MiCA licenciją turintį teikėją pirktas kriptovaliutas galima laikyti investicinėje sąskaitoje (investeerimiskonto), o tai atideda mokestį."
+              ],
+              "holding": [
+                "Mokesčių ir muitinės valdybos puslapiuose apie kriptovaliutas laikymo terminas nenurodytas."
+              ],
+              "small": [
+                "Atskiros neapmokestinamos sumos kriptovaliutoms nėra. Bendras pagrindinis neapmokestinamas dydis 2026 m. yra 700 € per mėnesį, arba 8 400 € per metus, nepriklausomai nuo pajamų."
+              ],
+              "swaps": [
+                "Vienos kriptovaliutos keitimas į kitą yra apmokestinamas perleidimas. Mokėjimas kriptovaliuta už prekes ar paslaugas taip pat sukuria pajamų.",
+                "Kriptovaliutos dovanojimas ir gavimas dovanų pajamų nesukuria."
+              ],
+              "mining": [
+                "Kasimo pajamos yra fizinio asmens verslo pajamos. Staking atlygiai ir airdrop nurodyti kaip pajamos, bet nepavyko patvirtinti, į kurią deklaracijos lentelę jie įrašomi."
+              ],
+              "reporting": [
+                "Prieaugį iš platformų be MiCA licencijos deklaruokite pajamų mokesčio deklaracijos 6.3 arba 8.3 lentelėje, o iš MiCA licencijuotų platformų – 6.1 arba 8.2 lentelėje. Terminas – kitų metų balandžio 30 d."
+              ]
+            },
+            "LV": {
+              "summary": "Kapitalo prieaugio mokestis 25,5 %",
+              "holdingShort": "Nėra",
+              "description": "Kaip kriptovaliutos apmokestinamos Latvijoje: 25,5 % nuo kapitalo prieaugio, nuostoliai, FIFO arba vidutinė kaina, keitimai apmokestinami tik išėjus į pinigus, DK deklaracija ir vienkartinė 2027 m. amnestija.",
+              "lead": "Latvijoje kriptovaliutos pardavimo prieaugis yra kapitalo pajamos, apmokestinamos 25,5 %. Keitimas į kitą kriptovaliutą dar neapmokestinamas: pajamos atsiranda, kai kriptovaliutą paverčiate pinigais, prekėmis ar paslaugomis.",
+              "regime": [
+                "ES MiCA reglamentui priklausančio kriptoturto prieaugis yra kapitalo prieaugis, nuo 2025 m. apmokestinamas 25,5 %.",
+                "Kriptovaliutų nuostolis gali būti įskaitomas tik į tos pačios rūšies turto prieaugį, ir jo negalima perkelti į vėlesnius metus. Kito turto nuostoliai gali mažinti kriptovaliutų prieaugį.",
+                "Bendroms pajamoms virš 200 000 € taikomas 3 % priedas.",
+                "Kainą skaičiuokite FIFO arba svertinio vidurkio metodu ir pasirinkto metodo laikykitės bent 10 metų."
+              ],
+              "holding": [
+                "Nėra laikymo termino, po kurio prieaugis neapmokestinamas."
+              ],
+              "small": [
+                "Neapmokestinamos sumos mažam prieaugiui nėra. 1 000 € riba lemia tik tai, kaip dažnai teikiate deklaraciją (žr. Deklaravimas).",
+                "Vienkartinė amnestija leidžia deklaruoti 2026 m. gruodžio 31 d. turėtas kriptovaliutas ir sumokėti 10 % nuo jų vertės. Deklaracija teikiama 2027 m. balandžio 1 d. – gegužės 31 d., o mokestis mokamas iki 2027 m. liepos 23 d.",
+                "2025–2027 m. nerezidentai atleidžiami nuo mokesčio už viešai prekiaujamas kriptovaliutas."
+              ],
+              "swaps": [
+                "Vienos kriptovaliutos keitimas į kitą jo metu neapmokestinamas. Pajamos atsiranda tą dieną, kai keitimu gautą kriptovaliutą perleidžiate už pinigus, prekes ar paslaugas."
+              ],
+              "mining": [
+                "Jei parduodate pačių sukurtas kriptovaliutas, pvz., iškastas, pajamos yra verslo pajamos, o verslas turi būti įregistruotas prieš pradedant.",
+                "Oficialių gairių dėl staking ar airdrop patikrinti nepavyko."
+              ],
+              "reporting": [
+                "Naudokite DK formą su pajamų rūšimi K. Jei ketvirčio kapitalo pajamos viršija 1 000 €, deklaruokite iki kito mėnesio 15 d.; kitu atveju – iki kitų metų sausio 15 d. Mokestis mokamas iki 23 d.",
+                "Norėdami įskaityti kitų ketvirčių nuostolius, iki kitų metų vasario 1 d. pateikite GD formą."
+              ]
+            },
+            "LU": {
+              "summary": "Spekuliacinis prieaugis, jei parduota per 6 mėnesius, 500 € per metus neapmokestinama",
+              "holdingShort": "6 mėnesiai (spekuliacinis laikotarpis)",
+              "description": "Kaip kriptovaliutos apmokestinamos Liuksemburge: spekuliacinis prieaugis per 6 mėnesius, 500 € metinė riba, svertinė vidutinė kaina, keitimai ir mokėjimai bei kasimas pagal 2018 m. mokesčių aplinkraštį.",
+              "lead": "Liuksemburgo mokesčių administracija taisykles privatiems kriptovaliutų turėtojams nustatė 2018 m. liepos 26 d. aplinkraštyje. Per šešis mėnesius nuo pirkimo parduotos kriptovaliutos prieaugis yra spekuliacinis, ir jis neapmokestinamas, jei bendras metų prieaugis mažesnis nei 500 €.",
+              "regime": [
+                "Aplinkraštis virtualias valiutas, pvz., bitcoin, laiko nematerialiuoju turtu. Fiziniam asmeniui rezultatas yra arba komercinis pelnas (L.I.R. 14 str.), arba įvairios grynosios pajamos.",
+                "Komercinės veiklos požymiai – tam įrengtos patalpos ar organizacija, skolintų pinigų naudojimas, dažna apyvarta ir prekyba kitų naudai.",
+                "Jei atskirų monetų identifikuoti negalima, naudokite svertinę vidutinę kainą. FIFO ir LIFO neleidžiami.",
+                "Aplinkraštyje nenurodyti mokesčių tarifai ir nuostolių įskaitymo taisyklės."
+              ],
+              "holding": [
+                "Prieaugis yra spekuliacinis (L.I.R. 99bis str.), kai tarp pirkimo ir pardavimo praeina ne daugiau kaip šeši mėnesiai. Laikymo trukmę turite įrodyti patys.",
+                "Aplinkraštyje nenurodyta, kaip vertinamas prieaugis po šešių mėnesių, ir kitame oficialiame šaltinyje to nepatikrinome."
+              ],
+              "small": [
+                "Spekuliacinis prieaugis neapmokestinamas, jei bendras kalendorinių metų prieaugis mažesnis nei 500 €."
+              ],
+              "swaps": [
+                "Virtualios valiutos keitimas į kitą virtualią valiutą, į eurus ar kitą valiutą arba mokėjimas ja už prekes ar paslaugas laikomas atlygintiniu pardavimu.",
+                "Atlygio gavimas virtualia valiuta nekeičia pajamų mokestinio pobūdžio."
+              ],
+              "mining": [
+                "Kasimas paprastai atitinka komercinės veiklos sąlygas, o elektra yra veiklos išlaidos. Nekomercinis kasimas gali būti įvairios pajamos (L.I.R. 99 str. 3 p.).",
+                "Aplinkraštis staking ir airdrop neaprašo."
+              ],
+              "reporting": [
+                "Saugokite kiekvieno pirkimo ir pardavimo dokumentus. Įrodyti, kada pirkote ir pardavėte, turite jūs."
+              ]
+            },
+            "NZ": {
+              "summary": "Pajamų mokestis, jei pirkta parduoti",
+              "holdingShort": "Neaktualu",
+              "description": "Kaip kriptovaliutos apmokestinamos Naujojoje Zelandijoje: pajamų mokestis, kai kriptovaliuta pirkta parduoti, nuostoliai, keitimai ir mokėjimai, kasimas, staking, airdrop ir IR3 deklaracija.",
+              "lead": "Naujojoje Zelandijoje kriptovaliuta yra nuosavybė. Jei ją įsigijote daugiausia tam, kad parduotumėte ar iškeistumėte, arba ja prekiaujate, pelnas yra apmokestinamosios pajamos, kad ir kiek ją laikėte.",
+              "regime": [
+                "Inland Revenue kriptovaliutas laiko nuosavybe. Pelnas yra apmokestinamosios pajamos, jei kriptovaliutą įsigijote norėdami ją perleisti, jei ja prekiaujate arba jei tai pelno siekimo schemos dalis.",
+                "Svarbus pagrindinis tikslas, kurį turėjote įsigydami kriptovaliutą. Nuostolį galima pritaikyti tik tada, jei tos pačios kriptovaliutos pelnas būtų apmokestinamas."
+              ],
+              "holding": [
+                "Laikymo trukmė nieko nelemia. Lemia tikslas, kurį turėjote įsigydami kriptovaliutą."
+              ],
+              "small": [
+                "Inland Revenue kriptovaliutų puslapiuose neapmokestinama suma nenurodyta."
+              ],
+              "swaps": [
+                "Kriptovaliutos pardavimas, keitimas į kitą kriptovaliutą ir mokėjimas ja už prekes ar paslaugas yra perleidimai.",
+                "Versle už prekes ar paslaugas gauta kriptovaliuta yra verslo pajamos, vertinamos Naujosios Zelandijos doleriais. Darbdaviai, mokantys darbuotojams kriptovaliuta, apskaito PAYE arba FBT."
+              ],
+              "mining": [
+                "Kasimas paprastai apmokestinamas. Jei tai verslas, iškasta kriptovaliuta apmokestinama ją gavus. Hobio kasimas gavimo metu neapmokestinamas, bet vėlesnis pardavimas apmokestinamas, jei kasėte norėdami parduoti.",
+                "Staking ir skolinimo atlygiai apmokestinami juos gavus.",
+                "Airdrop apmokestinamas jį gavus tik tada, jei vykdote kriptovaliutų verslą, jis yra pelno siekimo schemos dalis arba gavote jį už paslaugas."
+              ],
+              "reporting": [
+                "Kriptovaliutų pajamas nurodykite IR3 deklaracijos kitų pajamų laukelyje. Įrašus saugokite 7 metus.",
+                "Nuo 2026 m. balandžio 1 d. Naujosios Zelandijos kriptovaliutų teikėjai renka informaciją apie savo naudotojus pagal tarptautines ataskaitų taisykles (CARF)."
+              ]
+            },
+            "HK": {
+              "summary": "Ilgalaikė investicija neapmokestinama, prekybos pelnas apmokestinamas",
+              "holdingShort": "Fiksuoto nėra",
+              "description": "Kaip kriptovaliutos apmokestinamos Honkonge: ilgalaikei investicijai pelno mokestis netaikomas, prekybos požymiai, pelno mokesčio tarifai verslui, mokėjimai kriptovaliuta, kasimas ir airdrop.",
+              "lead": "Honkonge kaip ilgalaikė investicija laikytų kriptovaliutų prieaugis neapmokestinamas. Jei prekiaujate ar kasate kaip verslą, Honkonge uždirbtam pelnui taikomas pelno mokestis.",
+              "regime": [
+                "Inland Revenue Department kriptovaliutas laiko virtualia preke. Kapitalo turto pardavimo pelnui pelno mokestis netaikomas.",
+                "Ar kriptovaliuta yra ilgalaikė investicija, priklauso nuo jūsų ketinimo ją įsigyjant, vertinamo pagal prekybos požymius, pvz., kaip dažnai sudarote sandorius ir kaip tai organizuota.",
+                "Neinkorporuotam verslui pelno mokestis yra 7,5 % nuo apmokestinamojo pelno iki 2 000 000 HK$ ir 15 % nuo likusios dalies. Nuostoliai perkeliami į būsimą pelną."
+              ],
+              "holding": [
+                "Fiksuoto laikymo termino nėra. Svarbu, kokį ketinimą turėjote įsigydami kriptovaliutą."
+              ],
+              "small": [
+                "Oficialiose gairėse neapmokestinamos sumos neradome."
+              ],
+              "swaps": [
+                "Versle kaip mokėjimas gauta kriptovaliuta vertinama rinkos verte sandorio dieną. Kriptovaliuta mokamas atlyginimas vertinamas jo priskaičiavimo metu.",
+                "Gairėse nenurodyta, kaip privatiems investuotojams vertinami kriptovaliutų tarpusavio keitimai."
+              ],
+              "mining": [
+                "Prekyba, biržos valdymas ir kasimas yra verslo veikla, o jų Honkonge uždirbtas pelnas apmokestinamas. Versle gauti airdrop ir fork monetos yra verslo pajamos.",
+                "Gairės staking neaprašo."
+              ],
+              "reporting": [
+                "Verslas turi saugoti įrašus pagal Inland Revenue Ordinance 51C skirsnį."
+              ]
+            },
+            "SG": {
+              "summary": "Apmokestinama tik prekiaujant",
+              "holdingShort": "Fiksuoto nėra",
+              "description": "Kaip kriptovaliutos apmokestinamos Singapūre: pirkimas ir nerealizuotas prieaugis neapmokestinami, prekybos požymiai, FIFO arba vidutinė kaina, mokėjimai ir keitimai, kasimas, airdrop ir hard fork.",
+              "lead": "Singapūre kriptovaliutų pirkimas nėra apmokestinamas įvykis, o nerealizuotas prieaugis neapmokestinamas. Pardavimo prieaugis apmokestinamas tik tada, jei jis gautas iš prekybos, o tai IRAS vertina pagal prekybos požymius.",
+              "regime": [
+                "IRAS mokėjimo žetoną laiko nematerialiuoju turtu. Jo pirkimas nėra apmokestinamas įvykis, o nerealizuotas prieaugis neapmokestinamas.",
+                "Jums pardavus, IRAS pagal prekybos požymius sprendžia, ar prieaugis yra apmokestinamos prekybos pajamos, ar neapmokestinamas kapitalo prieaugis.",
+                "Kainą skaičiuokite FIFO arba svertinio vidurkio metodu. LIFO nepriimamas. Naudojamas valiutos kursas turi būti pagrįstas ir patikrinamas."
+              ],
+              "holding": [
+                "Fiksuoto laikymo termino nėra. IRAS žiūri į prekybos požymius."
+              ],
+              "small": [
+                "e-Tax Guide neapmokestinama suma nenurodyta."
+              ],
+              "swaps": [
+                "Mokėjimas žetonu už prekes ar paslaugas laikomas barteriu. Ar vieno žetono keitimas į kitą apmokestinamas, priklauso nuo to, ar žetoną laikote kaip kapitalo, ar kaip apyvartinį turtą."
+              ],
+              "mining": [
+                "Fiziniam asmeniui kasimas iš pirmo žvilgsnio yra hobis, o iškastų žetonų pardavimo prieaugis yra neapmokestinamas kapitalo prieaugis. Jis tampa apmokestinamas, kai yra įprastos ir sistemingos pastangos gauti pelno. Mokesčiai už kasimo paslaugas apmokestinami.",
+                "Airdrop, kurio negavote mainais už prekes ar paslaugas, neapmokestinamas. Hard fork žetonai gavimo metu neapmokestinami.",
+                "Gidas staking neaprašo."
+              ],
+              "reporting": [
+                "Saugokite sandorių įrašus. e-Tax Guide išvardija įrašus, kurių tikisi IRAS."
+              ]
+            },
+            "CH": {
+              "summary": "Privatus prieaugis neapmokestinamas, turtui taikomas turto mokestis",
+              "holdingShort": "Nėra",
+              "description": "Kaip kriptovaliutos apmokestinamos Šveicarijoje: neapmokestinamas privatus kapitalo prieaugis, kantono turto mokestis, ESTV kainų sąrašas, profesionalūs prekiautojai, kasimas, staking ir airdrop.",
+              "lead": "Šveicarijoje privataus investuotojo kriptovaliutų prieaugis yra neapmokestinamas kapitalo prieaugis, o nuostolis neatskaitomas. Jūsų turimos kriptovaliutos įskaičiuojamos į kantono turto mokestį, o kasimo, staking ar airdrop pajamos apmokestinamos.",
+              "regime": [
+                "Fiziniams asmenims kriptovaliutų prieaugis yra neapmokestinamas kapitalo prieaugis, o nuostoliai neatskaitomi (DBG 16 str. 3 d.). Federalinė mokesčių administracija (ESTV) kriptovaliutas vertina kaip valiutas.",
+                "Turimoms kriptovaliutoms taikomas kantono turto mokestis. Deklaruokite jas rinkos verte mokestinio laikotarpio pabaigoje. ESTV savo kainų sąraše skelbia dažniausių kriptovaliutų mokestines vertes.",
+                "Priklausomai nuo veiklos pobūdžio, masto ir finansavimo, prekyba gali būti laikoma savarankiška veikla. Tada prieaugis yra apmokestinamosios pajamos, o nuostoliai atskaitomi, jei jie apskaityti. ESTV pagal analogiją taiko savo aplinkraštį KS 36 dėl profesionalios prekybos vertybiniais popieriais."
+              ],
+              "holding": [
+                "ESTV darbo dokumente privatiems investuotojams laikymo terminas nenustatytas. Ar esate profesionalus prekiautojas, vertinama pagal aplinkraščio KS 36 kriterijus."
+              ],
+              "small": [
+                "Darbo dokumente neapmokestinama suma nenurodyta. Privatus prieaugis vis tiek neapmokestinamas, bet turimos kriptovaliutos įskaičiuojamos į turto mokestį."
+              ],
+              "swaps": [
+                "Darbo dokumente nėra atskiros taisyklės dėl vienos kriptovaliutos keitimo į kitą ar mokėjimo kriptovaliuta."
+              ],
+              "mining": [
+                "Kasimas yra apmokestinamosios pajamos. Staking per telkinį yra pajamos iš kilnojamojo turto (DBG 20 str. 1 d.).",
+                "Airdrop apmokestinamas jo rinkos verte, kai jis jums priskiriamas.",
+                "Darbo dokumentas hard fork neaprašo."
+              ],
+              "reporting": [
+                "Kriptovaliutas deklaruokite jų rinkos verte mokestinio laikotarpio pabaigoje kantono mokesčių deklaracijoje kartu su kasimo, staking ir airdrop pajamomis. Mokesčių tarifai ir turto mokestis priklauso nuo jūsų kantono."
+              ]
+            },
+            "MT": {
+              "summary": "Monetoms kapitalo prieaugio mokestis netaikomas, prekybos pelnas apmokestinamas kaip pajamos",
+              "holdingShort": "Nenustatyta",
+              "description": "Kaip kriptovaliutos apmokestinamos Maltoje: monetoms kapitalo prieaugio mokestis netaikomas, prekybos ir kasimo pelnas apmokestinamas kaip pajamos, finansiniai žetonai, rinkos vertės ir deklaracija.",
+              "lead": "Maltoje kaip pinigai naudojama kriptovaliuta (moneta, angl. coin) vertinama kaip užsienio valiuta, ir jai kapitalo prieaugio mokestis netaikomas. Prekybos kriptovaliutomis, kasimo ir finansinių žetonų pelnas apmokestinamas kaip pajamos.",
+              "regime": [
+                "Mokesčių administracija (MTCA) kriptoturtą skirsto į monetas, finansinius žetonus ir naudos žetonus. Monetos – tai kriptovaliutos, sukurtos kaip mokėjimo ar vertės saugojimo priemonė, pvz., bitcoin.",
+                "Monetos apmokestinamos kaip fiat valiuta ir nepatenka į kapitalo prieaugio mokestį. Monetų keitimo verslo pelnas ir kaip prekių atsargos laikomos monetos yra įprastos pajamos.",
+                "Pelnas iš žetonų, pirktų perparduoti su pelnu, pardavimo yra prekybos pelnas. Ar pardavimas yra prekyba, sprendžiama pagal įprastus prekybos požymių testus ir kiekvieno atvejo faktus.",
+                "Finansinių žetonų pardavimui ne prekybos tikslais kapitalo prieaugio mokestis taikomas tik tada, jei žetonai laikomi vertybiniais popieriais pagal Pajamų mokesčio įstatymo 5 str. Naudos ir kitiems žetonams kapitalo prieaugio mokestis netaikomas.",
+                "Visos mokestinės vertės yra rinkos vertės sandorio dieną: Maltos institucijos nustatytas kursas, jei toks yra, kitu atveju – vidutinė kaina patikimose biržose."
+              ],
+              "holding": [
+                "Gairėse laikymo terminas nenustatytas. Svarbu, ar sandoris yra prekyba, o ne kiek laikėte turtą."
+              ],
+              "small": [
+                "Oficialiose gairėse neapmokestinamos sumos mažam kriptovaliutų prieaugiui neradome."
+              ],
+              "swaps": [
+                "Gairėse nėra atskiros taisyklės dėl vienos kriptovaliutos keitimo į kitą. Bet kuri mokesčiams svarbi vertė yra rinkos vertė keitimo dieną."
+              ],
+              "mining": [
+                "Kriptovaliutų kasimo prieaugis apyvartinėje sąskaitoje yra pajamos.",
+                "Finansinių žetonų grąža, pvz., dividendų ar palūkanų pobūdžio išmokos, yra pajamos, nesvarbu, ar mokama kriptovaliuta, kita valiuta, ar natūra.",
+                "Kriptovaliuta mokamas atlyginimas apmokestinamas kaip bet kuris kitas atlyginimas.",
+                "Oficialių gairių dėl staking ar airdrop patikrinti nepavyko."
+              ],
+              "reporting": [
+                "Apmokestinamos kriptovaliutų pajamos įrašomos į metinę pajamų mokesčio deklaraciją. Deklaracija ir mokestis – iki birželio 30 d.; internetu per myTax teikiamai deklaracijai – iki liepos 31 d.",
+                "Taikomos įprastos apskaitos taisyklės. Vertės kriptovaliuta turi būti perskaičiuotos į jūsų apskaitos valiutą."
+              ]
             }
           }
         }
+      }
+    },
+    "invoiceChecklist": {
+      "scenario": {
+        "country": "Pagal šalies teisę",
+        "vatStatus": "Jūs esate",
+        "document": "Dokumentas",
+        "customer": "Pirkėjas",
+        "reverseCharge": "Vidaus atvirkštinis apmokestinimas",
+        "reverseYes": "Taip",
+        "reverseNo": "Ne",
+        "euSupply": "Ką tiekiate į ES",
+        "euService": "Paslaugą",
+        "euGoods": "Prekes",
+        "countries": {
+          "CZ": "Čekija",
+          "SK": "Slovakija"
+        },
+        "vatStatuses": {
+          "payer": "PVM mokėtojas",
+          "identified": "Identifikuotas asmuo",
+          "non_payer": "Ne PVM mokėtojas"
+        },
+        "documents": {
+          "invoice": "Sąskaita faktūra",
+          "proforma": "Išankstinė sąskaita",
+          "credit_note": "Kreditinė sąskaita",
+          "simplified": "Supaprastinta sąskaita"
+        },
+        "customers": {
+          "business": "Vietinė įmonė",
+          "consumer": "Vartotojas",
+          "eu_business": "ES įmonė",
+          "non_eu": "Už ES ribų"
+        }
+      },
+      "taxDocument": "Tai mokesčių dokumentas pagal PVM įstatymą.",
+      "notTaxDocument": "Tai nėra mokesčių dokumentas – užtenka komercinės teisės reikalavimų ir geros praktikos.",
+      "notices": {
+        "simplifiedNotForNonPayer": "Supaprastintą mokesčių dokumentą išrašo tik PVM mokėtojas. Vietoj jo rodoma įprasta sąskaita.",
+        "simplifiedLimitCz": "Supaprastintas mokesčių dokumentas leidžiamas tik iki 10 000 CZK su PVM (Čekijos PVM įstatymo § 30).",
+        "simplifiedLimitSk": "Slovakijoje supaprastinta sąskaita leidžiama tik iki 100 € su PVM (Slovakijos PVM įstatymo § 74 3 d. a p.).",
+        "simplifiedNotCrossBorder": "Tiekimui į kitą ES valstybę ir eksportui supaprastinto dokumento naudoti negalima. Vietoj jo rodoma įprasta sąskaita.",
+        "proformaTaxDocument": "Išankstinė sąskaita nėra mokesčių dokumentas. Gavę mokėjimą, per 15 dienų išrašykite mokesčių dokumentą.",
+        "identifiedNoTaxDocument": "Identifikuotas asmuo neskaičiuoja vietinio PVM ir išrašo sąskaitas kaip ne mokėtojas.",
+        "identifiedEuService": "Už paslaugą įmonei kitoje ES valstybėje identifikuotas asmuo taip pat išrašo mokesčių dokumentą – be PVM ir su atvirkštinio apmokestinimo įrašu.",
+        "reverseChargeDomesticOnly": "Vidaus atvirkštinis apmokestinimas taikomas tik išvardytiems tiekimams (statybos darbai, metalo laužas, auksas, mobilieji telefonai virš ribos …).",
+        "consumerNoTaxDocumentDuty": "Vartotojui mokesčių dokumento išrašyti neprivalote, nebent jis paprašo. Jei išrašote, jame turi būti viskas, kas nurodyta žemiau.",
+        "nonPayerNoVat": "Ne mokėtojas sąskaitoje PVM nenurodo ir negali jo skaičiuoti."
+      },
+      "groups": {
+        "supplier": "Tiekėjas",
+        "customer": "Pirkėjas",
+        "document": "Dokumentas",
+        "amounts": "Sumos ir PVM",
+        "payment": "Mokėjimas"
+      },
+      "items": {
+        "supplierName": {
+          "label": "Tiekėjo vardas, pavardė arba pavadinimas",
+          "hint": "Tiksliai kaip įmonių ar verslo registre."
+        },
+        "supplierAddress": {
+          "label": "Tiekėjo registruotas adresas",
+          "hint": "Registruota buveinė, ne tik pašto adresas."
+        },
+        "supplierIco": {
+          "label": "Tiekėjo įmonės kodas (IČO)",
+          "hint": "Aštuoni skaitmenys; patikriname kontrolinį skaitmenį."
+        },
+        "supplierRegistry": {
+          "label": "Įrašas registre",
+          "hint": "Pvz., „Įregistruota Prahos miesto teismo tvarkomame komerciniame registre, skyrius C, įrašas 123“. Tik verslo registre įregistruotas savarankiškai dirbantis asmuo Čekijoje šio įrašo gali nenurodyti."
+        },
+        "supplierDic": {
+          "label": "Tiekėjo PVM mokėtojo kodas",
+          "hint": "Su šalies prefiksu, pvz., CZ arba SK."
+        },
+        "customerName": {
+          "label": "Pirkėjo vardas, pavardė arba pavadinimas",
+          "hint": "Vartotojui užtenka vardo ir pavardės."
+        },
+        "customerAddress": {
+          "label": "Pirkėjo adresas",
+          "hint": "Registruota buveinė arba gyvenamosios vietos adresas."
+        },
+        "customerIco": {
+          "label": "Pirkėjo įmonės kodas",
+          "hint": "Įstatymas jo nereikalauja, bet įmonėms jo reikia apskaitai."
+        },
+        "customerDic": {
+          "label": "Pirkėjo PVM mokėtojo kodas",
+          "hint": "Su šalies prefiksu, pvz., CZ12345678 arba DE123456789."
+        },
+        "documentLabel": {
+          "label": "Dokumento pavadinimas",
+          "hint": "Kad būtų aišku, koks tai dokumentas."
+        },
+        "number": {
+          "label": "Dokumento numeris",
+          "hint": "Unikalus jūsų numeracijos serijoje; niekada negali kartotis."
+        },
+        "originalNumber": {
+          "label": "Taisomos sąskaitos numeris",
+          "hint": "Pradinės sąskaitos, kurią taiso kreditinė sąskaita, numeris."
+        },
+        "issueDate": {
+          "label": "Išrašymo data",
+          "hint": "Diena, kai išrašėte dokumentą."
+        },
+        "taxPointDate": {
+          "label": "Tiekimo data (apmokestinimo momentas)",
+          "hint": "Kada pristatėte prekes ar suteikėte paslaugą."
+        },
+        "subject": {
+          "label": "Kas ir kiek patiekta",
+          "hint": "Konkrečiai – ne vien „paslaugos“."
+        },
+        "unitPrice": {
+          "label": "Vieneto kaina be PVM",
+          "hint": "Kaina už vienetą, valandą ar kitą matą, taip pat nuolaida, jei ji neįskaičiuota į kainą."
+        },
+        "taxBase": {
+          "label": "Apmokestinamoji vertė",
+          "hint": "Suma be PVM."
+        },
+        "vatRate": {
+          "label": "PVM tarifas",
+          "hint": "Taikomas tarifas arba 0 % neapmokestinamam tiekimui."
+        },
+        "vatAmount": {
+          "label": "PVM suma",
+          "hint": "Apskaičiuotas PVM, suapvalintas."
+        },
+        "total": {
+          "label": "Mokėtina suma",
+          "hint": "Kiek pirkėjas turi sumokėti."
+        },
+        "correctionReason": {
+          "label": "Taisymo priežastis",
+          "hint": "Pvz., grąžintos prekės, nuolaida, neteisinga kaina."
+        },
+        "correctionDifference": {
+          "label": "Apmokestinamosios vertės ir PVM pokytis",
+          "hint": "Kiek pasikeičia vertė ir PVM, palyginti su pradine sąskaita (su minuso ženklu)."
+        },
+        "reverseChargeNote": {
+          "label": "Atvirkštinio apmokestinimo įrašas",
+          "hint": "„Daň odvede zákazník“ (CZ) arba „prenesenie daňovej povinnosti“ (SK), arba „Reverse charge“ ES pirkėjui. PVM apskaito pirkėjas."
+        },
+        "exemptionNote": {
+          "label": "Nuoroda į PVM lengvatą",
+          "hint": "Pvz., „Neapmokestinama pagal PVM įstatymo § 64“ arba nuoroda į PVM direktyvą."
+        },
+        "nonPayerNote": {
+          "label": "Įrašas „Ne PVM mokėtojas“",
+          "hint": "Įstatymas jo nereikalauja, bet pirkėjas iš karto supranta, kodėl nėra PVM."
+        },
+        "dueDate": {
+          "label": "Mokėjimo terminas",
+          "hint": "Be jo taikomas įstatyminis terminas, o priminimą sunkiau pagrįsti."
+        },
+        "paymentDetails": {
+          "label": "Banko sąskaita ir mokėjimo nuoroda",
+          "hint": "Geriausia su mokėjimo QR kodu, kad pirkėjui nereikėtų perrašinėti duomenų."
+        }
+      },
+      "notes": {
+        "ifAssigned": "Jei jis suteiktas.",
+        "ifRegistered": "Tik jei esate įrašyti į komercinį ar kitą viešąjį registrą.",
+        "ifBuyerHasDic": "Jei pirkėjas jį turi.",
+        "ifDifferent": "Tik jei skiriasi nuo išrašymo datos.",
+        "buyerVatId": "Kitos ES valstybės PVM mokėtojo kodas (patikrinkite jį VIES).",
+        "perRate": "Atskirai kiekvienam PVM tarifui.",
+        "inHomeCurrency": "Nacionaline valiuta (CZK arba EUR), net jei sąskaitą išrašote kita valiuta.",
+        "noVatAmountReverse": "Tik informacijai – PVM skaičiuojate ne jūs, o pirkėjas.",
+        "totalOrBase": "Bendra suma su PVM arba apmokestinamoji vertė ir PVM atskirai.",
+        "proformaLabel": "Pvz., „Išankstinė sąskaita – ne mokesčių dokumentas“.",
+        "creditLabel": "Pvz., „Kreditinė sąskaita“ arba „Taisomasis mokesčių dokumentas“.",
+        "simplifiedLabel": "Pvz., „Supaprastintas mokesčių dokumentas“.",
+        "exemptEuGoods": "Prekių tiekimas į ES neapmokestinamas PVM.",
+        "exportOrAbroad": "Eksportuojamoms prekėms ar už ES ribų suteiktai paslaugai."
+      },
+      "levels": {
+        "required": "Privaloma",
+        "conditional": "Su sąlyga",
+        "recommended": "Rekomenduojama"
+      }
+    },
+    "countryTools": {
+      "picker": "Kur įsikūręs jūsų verslas?",
+      "otherCountries": "{tool} kitoms šalims",
+      "suggestion": "Jūsų verslas yra čia: {country}? Atidarykite puslapį su šios šalies taisyklėmis.",
+      "checked": "Duomenys patikrinti {date}.",
+      "disclaimer": "Apžvalga, padedanti susiorientuoti, o ne mokesčių konsultacija. Taisyklės keičiasi, todėl prieš remdamiesi skaičiumi patikrinkite toliau pateiktus oficialius šaltinius.",
+      "publicHoliday": "Valstybinė šventė",
+      "scope": {
+        "appliesTo": "Taikoma: {countries}.",
+        "forCountry": "{country}: {tool}",
+        "otherCountries": "Kitos šalys: {tool}"
+      },
+      "lookup": {
+        "title": "Kuriame registre ieškoma",
+        "lead": "Paieška naudoja kiekvienos šalies įmonių registrą, jei esame prie jo prisijungę. Kitur ES ji tikrina PVM mokėtojo kodą VIES sistemoje, o už ES ribų ieško pasauliniame LEI registre.",
+        "country": "Šalis",
+        "source": "Registras",
+        "vies": "ES PVM registras (VIES), pagal PVM mokėtojo kodą",
+        "lei": "Pasaulinis LEI registras, tik didesnės įmonės"
+      },
+      "hub": {
+        "title": "Skaičiuoklės kitoms šalims",
+        "lead": "PVM, sąskaitų reikalavimai ir mokesčių terminai pagal kiekvienos šalies taisykles, atskiruose puslapiuose.",
+        "vat": "PVM",
+        "invoice-requirements": "Sąskaitų reikalavimai",
+        "tax-calendar": "Mokesčių kalendorius",
+        "landing": "Sąskaitų išrašymo apžvalga"
+      },
+      "vat": {
+        "title": "{tax} skaičiuoklė – {country}",
+        "titleNone": "PVM – {country}",
+        "description": "Apskaičiuokite {tax} iš grynosios arba bendrosios kainos. Šalis: {country}. Dabartiniai tarifai: {rates}.",
+        "descriptionRegions": "Mokestis {tax} šalyje {country} skiriasi pagal regioną: nuo {min} % iki {max} %. Pasirinkite regioną ir apskaičiuokite mokestį iš grynosios arba bendrosios kainos.",
+        "descriptionNone": "Šalyje {country} nėra nacionalinio PVM. Ką tai reiškia jūsų sąskaitoms.",
+        "lead": "Pasirinkite tarifą ir įveskite sumą. Skaičiuoklė prideda mokestį prie grynosios kainos arba išskiria jį iš bendrosios.",
+        "leadRegions": "Tarifas priklauso nuo to, kur parduodate. Pasirinkite regioną, tada tarifą, ir įveskite sumą.",
+        "none": "Šalyje {country} nėra nacionalinio PVM ar panašaus pardavimo mokesčio.",
+        "noneDetail": "Todėl šios šalies ({country}) įmonės sąskaitoje PVM eilutės nėra. Vis dėlto gali būti taikomi vietiniai mokesčiai ar akcizai tam tikroms prekėms, todėl patikrinkite toliau pateiktą oficialų šaltinį.",
+        "ratesTitle": "{tax} tarifai – {country}",
+        "rateCol": "Tarifas",
+        "kindCol": "Rūšis",
+        "appliesCol": "Taikoma",
+        "kinds": {
+          "standard": "standartinis",
+          "reduced": "lengvatinis",
+          "super_reduced": "itin lengvatinis",
+          "parking": "pereinamasis",
+          "zero": "nulinis"
+        },
+        "since": "Galioja nuo {date}.",
+        "upcoming": "Nuo {date} tarifai keičiasi į {rates}.",
+        "regionsTitle": "Tarifai pagal regionus",
+        "regionsNote": "Prie šių tarifų gali būti pridėti miestų ar apskričių vietiniai priedai.",
+        "regionCol": "Regionas",
+        "registrationTitle": "Kada privalote registruotis",
+        "threshold": "Registruotis mokesčiui {tax} privalote, kai apyvarta viršija {amount}.",
+        "smallBusiness": "Kai apyvarta mažesnė nei {amount}, smulkus verslas gali likti už mokesčio {tax} ribų, o jo sąskaitose tada nurodomas šis įrašas:",
+        "reverseTitle": "Atvirkštinis apmokestinimas",
+        "reverseCrossBorder": "Tiekiant įmonei kitoje šalyje mokestį sumoka pirkėjas, o sąskaitoje nurodoma:",
+        "reverseDomestic": "Kai kuriems vidaus tiekimams mokestį sumoka pirkėjas, o sąskaitoje nurodoma:",
+        "fields": {
+          "region": "Regionas",
+          "nationwide": "Nacionalinis tarifas",
+          "rate": "Tarifas",
+          "mode": "Suma yra",
+          "fromNet": "be {tax}",
+          "fromGross": "su {tax}",
+          "amount": "Suma"
+        },
+        "result": {
+          "net": "Be {tax}",
+          "gross": "Su {tax}"
+        }
+      },
+      "invoice": {
+        "title": "Ką privalo turėti sąskaita – {country}",
+        "titlePractice": "Sąskaitos – {country}: ką jos paprastai turi",
+        "description": "Šalis: {country}. Privalomi sąskaitos rekvizitai ({count}), numeravimo taisyklės, kiek laiko saugoti sąskaitas ir e. sąskaitų prievolės.",
+        "descriptionPractice": "Šalis: {country}. Ką paprastai nurodo sąskaita, kaip ją numeruoti ir kiek laiko saugoti.",
+        "lead": "Atsakykite į kelis klausimus ir pamatysite, kokius rekvizitus privalo turėti jūsų sąskaita.",
+        "practice": "Šios šalies ({country}) teisė nenustato viso sąskaitos rekvizitų sąrašo. Toliau pateiktas sąrašas yra įprasta praktika, kurios tikisi pirkėjai ir mokesčių inspektoriai.",
+        "documentTitle": "Dokumento pavadinimas",
+        "docTitle": "Sąskaitos pavadinimas – „{title}“.",
+        "docTitleSimplified": "Supaprastintos sąskaitos pavadinimas – „{title}“.",
+        "simplified": "Iki {amount} užtenka supaprastintos sąskaitos su mažiau rekvizitų.",
+        "numberingTitle": "Numeravimas ir saugojimas",
+        "gapless": "Sąskaitų numeriai turi sudaryti vieną nenutrūkstamą seriją.",
+        "notGapless": "Numeriai turi būti unikalūs, bet tarpai serijoje leidžiami.",
+        "multipleSeries": "Galite turėti kelias numerių serijas, pvz., po vieną kiekvienam filialui.",
+        "seriesRegistration": "Numerių seriją prieš naudojant reikia užregistruoti mokesčių inspekcijoje.",
+        "homeCurrency": "Išrašant sąskaitą kita valiuta, mokestis taip pat turi būti nurodytas šia valiuta: {currency}.",
+        "retention": "{years, plural, one {Sąskaitas saugokite # metus.} few {Sąskaitas saugokite # metus.} many {Sąskaitas saugokite # metų.} other {Sąskaitas saugokite # metų.}}",
+        "einvoicingTitle": "E. sąskaitos",
+        "einvoicingNone": "Šalyje {country} e. sąskaitų prievolė dar nepaskelbta. Užtenka PDF sąskaitos.",
+        "scope": {
+          "b2g": "Sąskaitos viešojo sektoriaus institucijoms",
+          "b2b": "Sąskaitos tarp įmonių",
+          "b2c": "Sąskaitos vartotojams"
+        },
+        "inForce": "galioja",
+        "from": "nuo {date}",
+        "model": {
+          "post_audit": "sąskaitomis keičiamasi laisvai, o tikrinama vėliau",
+          "clearance": "kiekvieną sąskaitą prieš pasiekiant pirkėją patvirtina mokesčių administratorius",
+          "real_time_reporting": "sąskaitų duomenys mokesčių administratoriui teikiami realiu laiku",
+          "peppol_exchange": "sąskaitomis keičiamasi per Peppol tinklą"
+        },
+        "formats": "Formatai: {formats}",
+        "yes": "Taip",
+        "no": "Ne",
+        "count": "{count, plural, one {# privalomas rekvizitas} few {# privalomi rekvizitai} many {# privalomo rekvizito} other {# privalomų rekvizitų}}",
+        "ask": {
+          "taxRegistered": "Ar esate registruoti mokesčiui {tax}?",
+          "b2b": "Ar pirkėjas yra įmonė?",
+          "crossBorder": "Ar pirkėjas yra kitoje šalyje?",
+          "aboveSimplified": "Ar sąskaitos suma didesnė nei {amount}?"
+        },
+        "fields": {
+          "invoice_number": "Sąskaitos numeris",
+          "issue_date": "Išrašymo data",
+          "supply_date": "Tiekimo data",
+          "due_date": "Mokėjimo terminas",
+          "supplier_name": "Tiekėjo pavadinimas",
+          "supplier_address": "Tiekėjo adresas",
+          "supplier_company_id": "Tiekėjo įmonės kodas",
+          "supplier_vat_id": "Tiekėjo PVM mokėtojo kodas",
+          "supplier_tax_id": "Tiekėjo mokesčių mokėtojo numeris",
+          "customer_name": "Pirkėjo pavadinimas",
+          "customer_address": "Pirkėjo adresas",
+          "customer_vat_id": "Pirkėjo PVM mokėtojo kodas",
+          "line_description": "Prekių ar paslaugų aprašymas",
+          "line_quantity": "Kiekis",
+          "line_unit_price": "Vieneto kaina",
+          "tax_rate_per_line": "Kiekvienos eilutės mokesčio tarifas",
+          "tax_amount_per_rate": "Mokesčio suma pagal kiekvieną tarifą",
+          "total_with_tax": "Bendra suma su mokesčiu",
+          "tax_in_local_currency": "Mokestis vietine valiuta",
+          "document_title": "Dokumento pavadinimas"
+        },
+        "when": {
+          "tax_registered": "jei esate registruoti mokesčiui",
+          "b2b": "pirkėjui įmonei",
+          "cross_border": "pirkėjui užsienyje",
+          "above_simplified_threshold": "virš supaprastintos sąskaitos ribos"
+        }
+      },
+      "calendar": {
+        "title": "Mokesčių kalendorius {year}: {country}",
+        "description": "Šalis: {country}, {year} m. {count, plural, one {# mokesčių terminas} few {# mokesčių terminai} many {# mokesčių termino} other {# mokesčių terminų}} įmonėms, mėnuo po mėnesio.",
+        "lead": "Deklaracijų ir mokėjimų terminai, kuriuos paprastai turi šios šalies ({country}) įmonės. Jūsų datos gali skirtis, pvz., jei mokestiniai metai kitokie ar deklaruojate kitu dažnumu.",
+        "few": "Šiai šaliai ({country}) kol kas turime tik kelis terminus. Visą sąrašą rasite toliau pateiktame oficialiame šaltinyje.",
+        "englishTitles": "Terminų pavadinimai pateikti anglų kalba.",
+        "year": "Metai",
+        "empty": "Šiais metais terminų nėra.",
+        "next": "artimiausias"
       }
     }
   },
