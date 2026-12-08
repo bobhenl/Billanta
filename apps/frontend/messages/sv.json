@@ -2125,5 +2125,972 @@
       "name": "Konfidentiellt läge",
       "description": "Kryptera dokumenttexter, bilagor, kontakter och belopp direkt i webbläsaren. Servern får bara krypterade data och har ingen nyckel till dem."
     }
+  },
+  "comparePage": {
+    "title": "Billanta jämfört med alternativen",
+    "seoTitle": "Tjeckiska och slovakiska faktureringsappar jämförda: Billanta, Fakturoid, iDoklad med flera",
+    "lead": "Vad du får gratis, vad den billigaste betalplanen kostar och var AI, bankmatchning och API kommer in. Sida vid sida på en sida.",
+    "feature": "Jämförelse",
+    "rows": {
+      "free": {
+        "label": "Gratisplan",
+        "billanta": "10 dok./mån, sedan 5 CZK styck",
+        "fakturoid": "5 kunder",
+        "idoklad": "5 kunder",
+        "superfaktura": "5 kunder",
+        "vyfakturuj": "5 kunder",
+        "bitfaktura": "1 faktura/mån",
+        "kros": "5 kunder, bara för ej momsregistrerade",
+        "billdu": "Nej, bara provperiod"
+      },
+      "entry": {
+        "label": "Billigaste planen",
+        "billanta": "{price}/mån",
+        "fakturoid": "151 CZK/mån",
+        "idoklad": "187 CZK/mån",
+        "superfaktura": "129 CZK/mån",
+        "vyfakturuj": "175 CZK/mån",
+        "bitfaktura": "129 CZK/mån",
+        "kros": "5,90 €/mån",
+        "billdu": "4,99 €/mån, 10 kunder"
+      },
+      "bank": {
+        "label": "Bankmatchning",
+        "billanta": "Betalplaner",
+        "fakturoid": "Från 2:a betalplanen",
+        "idoklad": "Från 2:a betalplanen",
+        "superfaktura": "Betalplaner",
+        "vyfakturuj": "Betalplaner",
+        "bitfaktura": "Import från 1:a, matchning från 2:a betalplanen",
+        "kros": "Betalplaner",
+        "billdu": "–"
+      },
+      "ai": {
+        "label": "AI-avläsning av dokument",
+        "billanta": "Ja, även gratis",
+        "fakturoid": "Tillägg",
+        "idoklad": "3 gratis, sedan betalt",
+        "superfaktura": "20 gratis, sedan betalt",
+        "vyfakturuj": "–",
+        "bitfaktura": "Begränsat",
+        "kros": "Datainläsning bara i toppplanen",
+        "billdu": "–"
+      },
+      "voice": {
+        "label": "Faktura med rösten / meddelande",
+        "billanta": "Ja, Telegram och WhatsApp",
+        "fakturoid": "–",
+        "idoklad": "–",
+        "superfaktura": "–",
+        "vyfakturuj": "–",
+        "bitfaktura": "–",
+        "kros": "–",
+        "billdu": "–"
+      },
+      "taxEstimate": {
+        "label": "Uppskattning av skatt och avgifter",
+        "billanta": "På varje faktura, årsvis från Start",
+        "fakturoid": "Betalplaner",
+        "idoklad": "–",
+        "superfaktura": "–",
+        "vyfakturuj": "–",
+        "bitfaktura": "–",
+        "kros": "Inkomstdeklaration (typ A och B)",
+        "billdu": "–"
+      },
+      "import": {
+        "label": "Import från en annan app",
+        "billanta": "Känner igen exporter från Fakturoid, iDoklad, SuperFaktura, Vyfakturuj, KROS, Billdu och BitFaktura (CSV, Excel); Fakturoid och BitFaktura även via API",
+        "fakturoid": "–",
+        "idoklad": "–",
+        "superfaktura": "–",
+        "vyfakturuj": "Från Fakturoid och iDoklad",
+        "bitfaktura": "–",
+        "kros": "–",
+        "billdu": "–"
+      },
+      "api": {
+        "label": "API",
+        "billanta": "Betalplaner",
+        "fakturoid": "Även gratis",
+        "idoklad": "Från 2:a betalplanen",
+        "superfaktura": "Bara toppplanen",
+        "vyfakturuj": "Från 2:a betalplanen",
+        "bitfaktura": "Även gratis",
+        "kros": "Tillägg för 4,90 €, ingår i KROS Firma",
+        "billdu": "Bara toppplanen"
+      },
+      "recurring": {
+        "label": "Återkommande fakturor",
+        "billanta": "Ja, 2 även gratis",
+        "fakturoid": "Bara toppplanen",
+        "idoklad": "Ja",
+        "superfaktura": "Från 2:a betalplanen",
+        "vyfakturuj": "Från 2:a betalplanen",
+        "bitfaktura": "Betalplaner",
+        "kros": "Tillägg för 1,90 €, ingår i KROS Firma",
+        "billdu": "Bara toppplanen"
+      },
+      "reminders": {
+        "label": "Automatiska påminnelser",
+        "billanta": "Betalplaner",
+        "fakturoid": "Från 2:a betalplanen",
+        "idoklad": "Från 2:a betalplanen",
+        "superfaktura": "Från 2:a betalplanen, även sms",
+        "vyfakturuj": "Betalplaner",
+        "bitfaktura": "Ja, även gratis",
+        "kros": "Betalplaner",
+        "billdu": "Från 2:a betalplanen"
+      },
+      "einvoice": {
+        "label": "ISDOC / e-faktura",
+        "billanta": "ISDOC- och UBL-filer",
+        "fakturoid": "ISDOC",
+        "idoklad": "ISDOC",
+        "superfaktura": "ISDOC",
+        "vyfakturuj": "ISDOC",
+        "bitfaktura": "ISDOC, betalplaner",
+        "kros": "Aviserat, 50 skickade/mån från Základ",
+        "billdu": "Aviserat före 1 jan 2027"
+      },
+      "vatReports": {
+        "label": "Slovakiska momsrapporter (deklaration, kontrollrapport och sammanställning)",
+        "billanta": "XML att lämna in, från Plus",
+        "superfaktura": "–",
+        "kros": "–",
+        "idoklad": "–",
+        "billdu": "–",
+        "fakturoid": "Inte för Slovakien",
+        "vyfakturuj": "–",
+        "bitfaktura": "–"
+      },
+      "qr": {
+        "label": "QR-betalning",
+        "billanta": "Ja, även gratis",
+        "fakturoid": "Ja, även gratis",
+        "idoklad": "–",
+        "superfaktura": "–",
+        "vyfakturuj": "Ja",
+        "bitfaktura": "–",
+        "kros": "Ja, även i gratisplanen",
+        "billdu": "–"
+      },
+      "currencies": {
+        "label": "Utländska valutor",
+        "billanta": "Ja, ČNB-kursen fylls i",
+        "fakturoid": "–",
+        "idoklad": "Ja, med kurs",
+        "superfaktura": "–",
+        "vyfakturuj": "Ja, även gratis",
+        "bitfaktura": "Ja, ČNB- eller ECB-kurs",
+        "kros": "Betalplaner, aktuella växelkurser",
+        "billdu": "–"
+      },
+      "czsk": {
+        "label": "Tjeckien och Slovakien",
+        "billanta": "Ett konto, även slovakiska avgifter",
+        "fakturoid": "Inga slovakiska skattefunktioner",
+        "idoklad": "–",
+        "superfaktura": "–",
+        "vyfakturuj": "–",
+        "bitfaktura": "–",
+        "kros": "–",
+        "billdu": "–"
+      },
+      "mobile": {
+        "label": "Mobil",
+        "billanta": "Installerbar webbapp",
+        "fakturoid": "iOS, Android",
+        "idoklad": "iOS, Android",
+        "superfaktura": "iOS, Android",
+        "vyfakturuj": "iOS, Android",
+        "bitfaktura": "–",
+        "kros": "–",
+        "billdu": "iOS, Android"
+      },
+      "history": {
+        "label": "Ändringshistorik",
+        "billanta": "Ja",
+        "fakturoid": "–",
+        "idoklad": "–",
+        "superfaktura": "–",
+        "vyfakturuj": "–",
+        "bitfaktura": "Ja",
+        "kros": "–",
+        "billdu": "–"
+      }
+    },
+    "disclaimer": "Baserat på de offentliga tjeckiska prislistorna per {date}. Månadspriser vid årsbetalning, exkl. moms om inget annat anges. ”2:a betalplanen” = den näst billigaste betalplanen. Gränser i gratisplaner visas som kunder, även där en prislista kallar dem kontakter. Ungefärligt, kontrollera med leverantören. Namnen är varumärken som tillhör sina ägare.",
+    "reasonsTitle": "Det här skiljer Billanta från andra",
+    "reasons": [
+      {
+        "title": "Gratis utan kundgräns",
+        "body": "Fakturera vem du vill. Du betalar bara för dokument över 10 i månaden, styck för styck, inte för en hel plan."
+      },
+      {
+        "title": "AI ingår",
+        "body": "Ett kvitto från ett foto eller en faktura dikterad i telefonen. Varje plan har AI-krediter, obegränsat med din egen nyckel."
+      },
+      {
+        "title": "Tjeckien och Slovakien",
+        "body": "ARES och det slovakiska registret, kronor och euro, dokument på tjeckiska, slovakiska och engelska i ett konto."
+      },
+      {
+        "title": "Ändringshistorik",
+        "body": "Vem ändrade vad, och varför. Ett utfärdat dokument kan bara redigeras med en orsak som hela teamet ser."
+      },
+      {
+        "title": "Dina data förblir dina",
+        "body": "Automatiska säkerhetskopior till Google Drive och nedladdning av allt med ett klick."
+      },
+      {
+        "title": "Lätt att byta",
+        "body": "Från iDoklad eller Excel via CSV, från BitFaktura och Fakturoid direkt via API, med original-PDF:er."
+      }
+    ],
+    "switchTitle": "Byter du från en annan app?",
+    "switchBody": "Börja gratis och ta med dina kontakter och dokument med en import.",
+    "pricingCta": "Priser",
+    "signupCta": "Skapa ett gratiskonto",
+    "notStated": "– = anges inte i prislistan (betyder inte att det saknas)",
+    "verified": "Kontrollerat mot prislistorna i {date}",
+    "brand": {
+      "suitsUsTitle": "När Billanta är det bättre valet",
+      "suitsThemTitle": "När {brand} passar bättre",
+      "priceTitle": "Pris",
+      "tableTitle": "Billanta och {brand}, punkt för punkt",
+      "versus": "Billanta mot {brand}",
+      "importCta": "Så fungerar importen",
+      "faqTitle": "Vanliga frågor",
+      "othersTitle": "Fler jämförelser",
+      "all": "Fullständig jämförelse",
+      "switchGuide": "Guide för bytet steg för steg"
+    },
+    "brands": {
+      "fakturoid": {
+        "seoTitle": "Alternativ till Fakturoid: så står sig Billanta",
+        "title": "Billanta eller Fakturoid?",
+        "lead": "Fakturoid är en väletablerad tjeckisk faktureringsapp som många frilansare och redovisningskonsulter känner till. Billanta bygger på en annan modell: gratis utan kundgräns och med AI. Så här påverkar det dig.",
+        "suitsUs": [
+          "Du fakturerar fler än fem kunder och vill inte betala för en plan bara för det.",
+          "Du vill fota kvitton eller diktera en faktura i telefonen utan ett betalt tillägg.",
+          "Du behöver återkommande fakturor men inte toppplanen.",
+          "Du gör affärer i både Tjeckien och Slovakien, eller skickar UBL-e-fakturor (Peppol)."
+        ],
+        "suitsThem": [
+          "Du vill ha en riktig app från App Store eller Google Play i stället för en webbapp på hemskärmen.",
+          "Du kopplar ditt eget system och behöver API:et i gratisplanen.",
+          "Din redovisningskonsult har arbetat med Fakturoid i åratal och ett byte skulle inte spara dig något."
+        ],
+        "price": "Fakturoids gratisplan begränsar antalet kunder; Billantas begränsar dokument per månad. Om du fakturerar några få återkommande kunder räcker båda gratisplanerna. Om du har många små uppdrag för olika personer kostar Billanta mindre, eftersom dokument över gränsen betalas styck för styck.",
+        "switchTitle": "Så byter du från Fakturoid",
+        "switchSteps": [
+          "Kopiera Client ID och Client secret för API v3 från inställningarna för ditt användarkonto i Fakturoid. Utan API räcker en export av fakturor och kontakter till CSV.",
+          "Gå till Inställningar → Import från ett annat system i Billanta, välj Fakturoid och klistra in dem, eller ladda upp exporten. Importen mappar exportens kolumner själv.",
+          "Via API följer fakturor, förskottsfakturor, kreditfakturor, betalningar, original-PDF:er och adressboken med. Du ser en förhandsvisning innan något sparas."
+        ],
+        "faq": [
+          {
+            "q": "Är Billanta billigare än Fakturoid?",
+            "a": "Billantas billigaste betalplan, Start, kostar 119 CZK i månaden vid årsbetalning (149 CZK månadsvis); Fakturoids billigaste kostar 151 CZK. Fakturoids gratisplan är begränsad till fem kunder, Billantas till tio dokument i månaden utan kundgräns. Båda prislistorna finns ovan, med datumet då vi kontrollerade dem."
+          },
+          {
+            "q": "Vad får jag gratis i Billanta?",
+            "a": "Tio dokument i månaden utan kundgräns, sedan 5 CZK styck, så en enstaka hektisk månad tvingar dig inte att byta plan. Två återkommande fakturor, QR-betalningar, ISDOC, AI-avläsning av kvitton och fakturering med rösten (med en månadsgräns) och import av historiken är också gratis. Matchning av bankbetalningar och automatiska påminnelser ingår i betalplanerna."
+          },
+          {
+            "q": "Hur flyttar jag mina data från Fakturoid?",
+            "a": "På två sätt. Direkt via API: kopiera Client ID och Client secret från inställningarna för ditt användarkonto i Fakturoid, klistra in dem i Billanta, så följer fakturor, förskottsfakturor, kreditfakturor, betalningar, original-PDF:er och hela adressboken med. Eller ladda upp en export av fakturor och kontakter till CSV eller Excel, som importen känner igen på kolumnerna. Kolumner som den inte känner igen mappar du för hand i förhandsvisningen."
+          },
+          {
+            "q": "Vad följer med från Fakturoid?",
+            "a": "Kunder med organisationsnummer, momsregistreringsnummer och adress, utfärdade fakturor med datum, belopp, valuta och betalstatus, och rader när exporten har dem. Utan rader täcker en rad hela beloppet. Kunder som du redan har i Billanta matchas på organisationsnummer, annars på namn, så inget dubbleras. Din nästa faktura fortsätter efter det högsta importerade numret, och om den gamla serien använde ett annat nummerformat erbjuder förhandsvisningen att behålla det."
+          },
+          {
+            "q": "Ändras något i mitt Fakturoid-konto?",
+            "a": "Nej. Importen läser bara dina data; inget i Fakturoid ändras eller tas bort. Via API skickar Billanta bara läsanrop och sparar aldrig dina inloggningsuppgifter. Importerade fakturor skickas inte igen och får inga påminnelser. Du kan köra båda apparna parallellt ett tag; se bara till att fakturanumren inte upprepas. Fakturor vars nummer redan finns i Billanta hoppas över."
+          },
+          {
+            "q": "Gör Billanta ISDOC- och UBL-e-fakturor?",
+            "a": "Ja, i alla planer, även gratisplanen. För varje faktura kan du ladda ner en ISDOC-fil för tjeckiska bokföringsprogram och en UBL-e-faktura i formatet Peppol BIS 3.0, som slovakiska och andra utländska kunder efterfrågar. Fakturoids prislista innehåller ISDOC."
+          },
+          {
+            "q": "Kan jag fakturera från telefonen med Billanta, till och med med rösten?",
+            "a": "Ja. Billanta är en webbapp som du installerar på hemskärmen i en iPhone eller Android-telefon. Den har ännu ingen egen app i butikerna; det har Fakturoid. Du kan diktera en faktura eller skicka den som ett Telegram- eller WhatsApp-meddelande i alla planer, även gratisplanen. AI tar fram ett utkast och du utfärdar det själv."
+          }
+        ]
+      },
+      "idoklad": {
+        "seoTitle": "Alternativ till iDoklad: så står sig Billanta",
+        "title": "Billanta eller iDoklad?",
+        "lead": "iDoklad är en välanvänd faktureringsapp online från tillverkaren av bokföringsprogrammet Money. Vi jämförde hur den skiljer sig från Billanta och vem som passar för vilken.",
+        "suitsUs": [
+          "Du har fler än fem kunder och vill stanna på en gratisplan.",
+          "Du vill ha matchning av bankbetalningar och påminnelser i den billigaste betalplanen.",
+          "Du vill använda AI-avläsning av dokument regelbundet, inte bara för några provdokument.",
+          "Du vill ha en uppskattning av skatt och avgifter på varje faktura."
+        ],
+        "suitsThem": [
+          "Du bokför i Money och vill ha fakturering från samma leverantör.",
+          "Du vill ha en riktig mobilapp för iOS eller Android.",
+          "Du har redan iDoklad uppsatt och dess gränser stör dig inte."
+        ],
+        "price": "Båda gratisplanerna går att använda, men de begränsar olika saker: iDoklad antalet kunder, Billanta dokument per månad. I betalplanerna handlar skillnaden mest om vad den billigaste innehåller. Billantas har betalningsmatchning och påminnelser; iDoklad kräver en högre plan för det.",
+        "switchTitle": "Så byter du från iDoklad",
+        "switchSteps": [
+          "Markera dina utfärdade fakturor i iDoklad och exportera dem till Excel eller CSV. Exportera kontakter från adressboken på samma sätt.",
+          "Gå till Inställningar → Import från ett annat system i Billanta och välj iDoklad. Importen känner igen exporten på kolumnerna och mappar dem själv; ladda upp en .xlsx-fil som den är.",
+          "Ladda upp kontakterna först, sedan fakturorna. Förhandsvisningen visar kolumner, kunder och nummerserie, och inget sparas förrän du bekräftar."
+        ],
+        "faq": [
+          {
+            "q": "Är Billanta billigare än iDoklad?",
+            "a": "Billantas billigaste betalplan, Start, kostar 119 CZK i månaden vid årsbetalning; iDoklads billigaste kostar 187 CZK. Start innehåller dessutom matchning av bankbetalningar och automatiska påminnelser, som iDoklad sparar till högre planer."
+          },
+          {
+            "q": "Varför räknar iDoklads gratisplan kunder och Billantas dokument?",
+            "a": "Varje prislista mäter sin gratisplan på olika sätt. iDoklad begränsar hur många kunder du fakturerar (fem); Billanta hur många dokument du utfärdar i månaden (tio, sedan 5 CZK styck). Med många olika kunder och färre fakturor blir Billanta förmånligare. Billantas gratisplan har också två återkommande fakturor, AI-avläsning av kvitton och import av historiken."
+          },
+          {
+            "q": "Hur flyttar jag mina data från iDoklad?",
+            "a": "Exportera dina utfärdade fakturor och kontakter från iDoklad till Excel eller CSV och ladda upp dem i Billanta under Inställningar → Import från ett annat system. Du behöver inte konvertera en .xlsx-fil. Importen känner igen en export från iDoklad på kolumnnamnen, mappar dem själv och räknar ut momssatsen från beloppen. Kolumner som den inte känner igen mappar du för hand i förhandsvisningen."
+          },
+          {
+            "q": "Vad följer med från iDoklad?",
+            "a": "Kunder med organisationsnummer, momsregistreringsnummer och adress, utfärdade fakturor med datum, belopp, valuta och betalstatus, och rader när exporten har dem. Utan rader täcker en rad hela beloppet. Kunder som du redan har i Billanta matchas på organisationsnummer, annars på namn, så inget dubbleras. Din nästa faktura fortsätter efter det högsta importerade numret, och om den gamla serien använde ett annat nummerformat erbjuder förhandsvisningen att behålla det."
+          },
+          {
+            "q": "Ändras något i mitt iDoklad-konto?",
+            "a": "Nej. Importen läser bara dina data; inget i iDoklad ändras eller tas bort. Importerade fakturor skickas inte igen och får inga påminnelser. Du kan köra båda apparna parallellt ett tag; se bara till att fakturanumren inte upprepas. Fakturor vars nummer redan finns i Billanta hoppas över."
+          },
+          {
+            "q": "Gör Billanta ISDOC- och UBL-e-fakturor?",
+            "a": "Ja, i alla planer, även gratisplanen. För varje faktura kan du ladda ner en ISDOC-fil för tjeckiska bokföringsprogram och en UBL-e-faktura i formatet Peppol BIS 3.0, som slovakiska och andra utländska kunder efterfrågar. iDoklads prislista innehåller ISDOC."
+          },
+          {
+            "q": "Kan jag fakturera från telefonen med Billanta, till och med med rösten?",
+            "a": "Ja. Billanta är en webbapp som du installerar på hemskärmen i en iPhone eller Android-telefon. Den har ännu ingen egen app i butikerna; det har iDoklad. Du kan diktera en faktura eller skicka den som ett Telegram- eller WhatsApp-meddelande i alla planer, även gratisplanen. AI tar fram ett utkast och du utfärdar det själv."
+          }
+        ]
+      },
+      "superfaktura": {
+        "seoTitle": "Alternativ till SuperFaktura: så står sig Billanta",
+        "title": "Billanta eller SuperFaktura?",
+        "lead": "SuperFaktura kommer från Slovakien och har även en tjeckisk version. Billanta är en nyare faktureringsapp för båda länderna med AI. Var skiljer de sig åt, och när lönar sig vilken?",
+        "suitsUs": [
+          "Du fakturerar fler än fem kunder och vill inte betala direkt.",
+          "Du vill ha återkommande fakturor utan en högre plan.",
+          "Du behöver API:et i en vanlig betalplan, inte bara i toppplanen.",
+          "Du vill diktera en faktura i telefonen eller skicka den som ett Telegram- eller WhatsApp-meddelande."
+        ],
+        "suitsThem": [
+          "Du vill även skicka påminnelser via sms.",
+          "Du vill ha en riktig app för iOS eller Android.",
+          "Du har SuperFaktura kopplat till andra tjänster och vill inte koppla om dem."
+        ],
+        "price": "De billigaste betalplanerna ligger nära varandra i pris. Skillnaden är vad de innehåller: SuperFaktura har återkommande fakturor och API bara i högre planer, Billanta i den billigaste betalplanen. Billanta har dessutom två återkommande fakturor gratis.",
+        "switchTitle": "Så byter du från SuperFaktura",
+        "switchSteps": [
+          "Ställ in perioden i fakturaöversikten i SuperFaktura och ladda ner listan som Excel eller CSV. Exportera kundernas adressbok på samma sätt.",
+          "Gå till Inställningar → Import från ett annat system i Billanta och välj SuperFaktura. Importen känner igen exporten på kolumnerna och mappar dem själv; ladda upp en .xlsx-fil som den är.",
+          "Ladda upp kontakterna först, sedan fakturorna. Förhandsvisningen visar kolumner, kunder och nummerserie, och inget sparas förrän du bekräftar."
+        ],
+        "faq": [
+          {
+            "q": "Är Billanta billigare än SuperFaktura?",
+            "a": "De billigaste betalplanerna ligger nära: Billanta Start kostar 119 CZK i månaden vid årsbetalning, SuperFaktura 129 CZK. SuperFaktura sparar återkommande fakturor och API till högre planer. I gratisplanerna begränsar SuperFaktura kunderna till fem, Billanta dokumenten till tio i månaden, sedan 5 CZK styck."
+          },
+          {
+            "q": "Hur flyttar jag mina data från SuperFaktura?",
+            "a": "Ladda ner fakturaöversikten och kundernas adressbok från SuperFaktura som Excel eller CSV och ladda upp dem i Billanta under Inställningar → Import från ett annat system. Importen känner igen både tjeckiska och slovakiska exporter från SuperFaktura på kolumnnamnen, även fakturor i euro, och håller isär ett slovakiskt momsregistreringsnummer (IČ DPH) och skatte-ID:t. Kolumner som den inte känner igen mappar du för hand i förhandsvisningen."
+          },
+          {
+            "q": "Vad följer med från SuperFaktura?",
+            "a": "Kunder med organisationsnummer, momsregistreringsnummer och adress, utfärdade fakturor med datum, belopp, valuta och betalstatus, och rader när exporten har dem. Utan rader täcker en rad hela beloppet. Kunder som du redan har i Billanta matchas på organisationsnummer, annars på namn, så inget dubbleras. Din nästa faktura fortsätter efter det högsta importerade numret, och om den gamla serien använde ett annat nummerformat erbjuder förhandsvisningen att behålla det."
+          },
+          {
+            "q": "Ändras något i mitt SuperFaktura-konto?",
+            "a": "Nej. Importen läser bara dina data; inget i SuperFaktura ändras eller tas bort. Importerade fakturor skickas inte igen och får inga påminnelser. Du kan köra båda apparna parallellt ett tag; se bara till att fakturanumren inte upprepas. Fakturor vars nummer redan finns i Billanta hoppas över."
+          },
+          {
+            "q": "Gör Billanta ISDOC- och UBL-e-fakturor?",
+            "a": "Ja, i alla planer, även gratisplanen. För varje faktura kan du ladda ner en ISDOC-fil för tjeckiska bokföringsprogram och en UBL-e-faktura i formatet Peppol BIS 3.0, som slovakiska och andra utländska kunder efterfrågar. SuperFakturas prislista innehåller ISDOC."
+          },
+          {
+            "q": "Kan jag fakturera från telefonen med Billanta, till och med med rösten?",
+            "a": "Ja. Billanta är en webbapp som du installerar på hemskärmen i en iPhone eller Android-telefon. Den har ännu ingen egen app i butikerna; det har SuperFaktura. Du kan diktera en faktura eller skicka den som ett Telegram- eller WhatsApp-meddelande i alla planer, även gratisplanen. AI tar fram ett utkast och du utfärdar det själv."
+          },
+          {
+            "q": "Skickar Billanta påminnelser?",
+            "a": "Ja, via e-post: automatiskt i betalplanerna, för hand i gratisplanen. Billanta skickar ännu inte påminnelser via sms; det gör SuperFaktura."
+          }
+        ]
+      },
+      "vyfakturuj": {
+        "seoTitle": "Alternativ till Vyfakturuj: så står sig Billanta",
+        "title": "Billanta eller Vyfakturuj?",
+        "lead": "Vyfakturuj är en tjeckisk faktureringsapp online med mobilappar och utländska valutor även i gratisplanen. Vi jämförde den med Billanta punkt för punkt.",
+        "suitsUs": [
+          "Du vill ha en gratisplan utan kundgräns.",
+          "Du letar efter en billigare instegsplan med matchning av bankbetalningar.",
+          "Du vill ha återkommande fakturor även i gratisplanen.",
+          "Du läser av kvitton från foton eller dikterar fakturor i telefonen."
+        ],
+        "suitsThem": [
+          "Du fakturerar i utländska valutor och vill ha det i gratisplanen.",
+          "Du vill ha en riktig app för iOS eller Android.",
+          "Vyfakturuj fungerar för dig och du har inte fler kunder än gratisplanen tillåter."
+        ],
+        "price": "Vyfakturujs billigaste betalplan kostar mer och erbjuder återkommande fakturor bara i en högre plan. Billanta har två återkommande fakturor gratis, och gratisplanen har ingen kundgräns.",
+        "switchTitle": "Så byter du från Vyfakturuj",
+        "switchSteps": [
+          "Filtrera fram de utfärdade fakturorna för perioden du vill flytta i Vyfakturuj och ladda ner dem till CSV eller Excel, helst med rader. Exportera kontakterna separat.",
+          "Gå till Inställningar → Import från ett annat system i Billanta och välj Vyfakturuj. Importen känner igen exporten på kolumnerna och mappar dem själv; ladda upp en .xlsx-fil som den är.",
+          "Ladda upp kontakterna först, sedan fakturorna. Förhandsvisningen visar kolumner, kunder och nummerserie, och inget sparas förrän du bekräftar."
+        ],
+        "faq": [
+          {
+            "q": "Är Billanta billigare än Vyfakturuj?",
+            "a": "Ja. Billanta Start kostar 119 CZK i månaden vid årsbetalning; Vyfakturujs billigaste plan kostar 175 CZK. Vyfakturuj erbjuder återkommande fakturor bara i en högre plan, Billanta har två gratis. Vyfakturujs gratisplan är begränsad till fem kunder, Billantas till tio dokument i månaden utan kundgräns."
+          },
+          {
+            "q": "Hur flyttar jag fakturor från Vyfakturuj?",
+            "a": "Exportera dokumentlistan till CSV eller Excel, helst med rader, och ladda upp den i Billanta under Inställningar → Import från ett annat system. Importen känner igen en export från Vyfakturuj på kolumnerna och tar med raderna en och en, med antal, pris och momssats. Kolumner som den inte känner igen mappar du för hand i förhandsvisningen."
+          },
+          {
+            "q": "Vad följer med från Vyfakturuj?",
+            "a": "Kunder med organisationsnummer, momsregistreringsnummer och adress, utfärdade fakturor med datum, belopp, valuta och betalstatus, och rader när exporten har dem. Utan rader täcker en rad hela beloppet. Kunder som du redan har i Billanta matchas på organisationsnummer, annars på namn, så inget dubbleras. Din nästa faktura fortsätter efter det högsta importerade numret, och om den gamla serien använde ett annat nummerformat erbjuder förhandsvisningen att behålla det."
+          },
+          {
+            "q": "Ändras något i mitt Vyfakturuj-konto?",
+            "a": "Nej. Importen läser bara dina data; inget i Vyfakturuj ändras eller tas bort. Importerade fakturor skickas inte igen och får inga påminnelser. Du kan köra båda apparna parallellt ett tag; se bara till att fakturanumren inte upprepas. Fakturor vars nummer redan finns i Billanta hoppas över."
+          },
+          {
+            "q": "Gör Billanta ISDOC- och UBL-e-fakturor?",
+            "a": "Ja, i alla planer, även gratisplanen. För varje faktura kan du ladda ner en ISDOC-fil för tjeckiska bokföringsprogram och en UBL-e-faktura i formatet Peppol BIS 3.0, som slovakiska och andra utländska kunder efterfrågar. Vyfakturujs prislista innehåller ISDOC."
+          },
+          {
+            "q": "Kan jag fakturera från telefonen med Billanta, till och med med rösten?",
+            "a": "Ja. Billanta är en webbapp som du installerar på hemskärmen i en iPhone eller Android-telefon. Den har ännu ingen egen app i butikerna; det har Vyfakturuj. Du kan diktera en faktura eller skicka den som ett Telegram- eller WhatsApp-meddelande i alla planer, även gratisplanen. AI tar fram ett utkast och du utfärdar det själv."
+          },
+          {
+            "q": "Kan Billanta fakturera i utländsk valuta?",
+            "a": "Ja, i alla planer. För en faktura i euro eller annan valuta fyller Billanta själv i Tjeckiska nationalbankens kurs. Importen behåller också valuta och kurs."
+          }
+        ]
+      },
+      "bitfaktura": {
+        "seoTitle": "Alternativ till BitFaktura: så står sig Billanta",
+        "title": "Billanta eller BitFaktura?",
+        "lead": "BitFaktura har mycket i sina grundplaner, men gratisplanen är mycket snäv. Och BitFaktura är den app som är lättast att flytta från till Billanta, med original-PDF:er.",
+        "suitsUs": [
+          "Du utfärdar mer än en faktura i månaden och vill inte betala för det.",
+          "Du vill ha matchning av bankbetalningar i den billigaste betalplanen.",
+          "Du behöver återkommande fakturor även i gratisplanen.",
+          "Du vill diktera en faktura i telefonen eller fota ett kvitto."
+        ],
+        "suitsThem": [
+          "Du vill ha automatiska påminnelser i gratisplanen.",
+          "Du behöver API:et i gratisplanen.",
+          "Du fakturerar i utländsk valuta och vill kunna välja mellan ČNB:s och ECB:s kurs."
+        ],
+        "price": "BitFakturas gratisplan räcker till ungefär en faktura i månaden; Billantas till tio dokument, och varje dokument därutöver betalas separat. De billigaste betalplanerna ligger nära i pris, men Billantas innehåller redan matchning av bankbetalningar.",
+        "switchTitle": "Så byter du från BitFaktura",
+        "switchSteps": [
+          "Öppna Inställningar → Kontoinställningar → Integrationer i BitFaktura och kopiera API-auktoriseringskoden. Utan den räcker en fakturaexport till CSV.",
+          "Gå till Inställningar → Import från ett annat system i Billanta, välj BitFaktura och ange kontonamnet och koden, eller ladda upp exporten.",
+          "Billanta läser in dina fakturor med original-PDF:erna och hela kontaktlistan. En serie som 1/09/2025 fortsätter, och du ser en förhandsvisning innan något sparas."
+        ],
+        "faq": [
+          {
+            "q": "Hur många fakturor kan jag utfärda gratis i Billanta jämfört med BitFaktura?",
+            "a": "BitFakturas gratisplan räcker till ungefär en faktura i månaden; Billantas till tio dokument, oavsett hur många kunder du har, sedan 5 CZK styck. De billigaste betalplanerna ligger nära (Billanta Start 119 CZK i månaden vid årsbetalning, BitFaktura 129 CZK), men Billantas innehåller redan matchning av bankbetalningar."
+          },
+          {
+            "q": "Hur flyttar jag mina data från BitFaktura?",
+            "a": "Enklast är via API: kopiera auktoriseringskoden från Inställningar → Kontoinställningar → Integrationer i BitFaktura och ange den i Billanta tillsammans med ditt kontonamn. Utan koden exporterar du fakturorna till CSV eller Excel; importen känner igen en export från BitFaktura på kolumnerna. Kolumner som den inte känner igen mappar du för hand i förhandsvisningen."
+          },
+          {
+            "q": "Följer faktura-PDF:erna med från BitFaktura?",
+            "a": "Ja, via API. Billanta hämtar fakturorna med original-PDF:erna, hela adressboken inklusive kontakter som du ännu inte har fakturerat, växelkurser och betalningssätt. En CSV-export innehåller inte PDF:erna."
+          },
+          {
+            "q": "Vad följer med från BitFaktura?",
+            "a": "Kunder med organisationsnummer, momsregistreringsnummer och adress, utfärdade fakturor med datum, belopp, valuta och betalstatus, och rader när exporten har dem. Utan rader täcker en rad hela beloppet. Kunder som du redan har i Billanta matchas på organisationsnummer, annars på namn, så inget dubbleras. Din nästa faktura fortsätter efter det högsta importerade numret, och om den gamla serien använde ett annat nummerformat erbjuder förhandsvisningen att behålla det."
+          },
+          {
+            "q": "Ändras något i mitt BitFaktura-konto?",
+            "a": "Nej. Importen läser bara dina data; inget i BitFaktura ändras eller tas bort. Via API skickar Billanta bara läsanrop och sparar aldrig dina inloggningsuppgifter. Importerade fakturor skickas inte igen och får inga påminnelser. Du kan köra båda apparna parallellt ett tag; se bara till att fakturanumren inte upprepas. Fakturor vars nummer redan finns i Billanta hoppas över."
+          },
+          {
+            "q": "Gör Billanta ISDOC- och UBL-e-fakturor?",
+            "a": "Ja, i alla planer, även gratisplanen. För varje faktura kan du ladda ner en ISDOC-fil för tjeckiska bokföringsprogram och en UBL-e-faktura i formatet Peppol BIS 3.0, som slovakiska och andra utländska kunder efterfrågar. BitFakturas prislista har ISDOC bara i betalplanerna."
+          },
+          {
+            "q": "Kan jag fakturera från telefonen med Billanta, till och med med rösten?",
+            "a": "Ja. Billanta är en webbapp som du installerar på hemskärmen i en iPhone eller Android-telefon. Den har ännu ingen egen app i butikerna. Du kan diktera en faktura eller skicka den som ett Telegram- eller WhatsApp-meddelande i alla planer, även gratisplanen. AI tar fram ett utkast och du utfärdar det själv."
+          }
+        ]
+      },
+      "kros": {
+        "seoTitle": "Alternativ till KROS Fakturácia: jämfört med Billanta",
+        "title": "Billanta eller KROS Fakturácia?",
+        "lead": "KROS Fakturácia är faktureringsprogrammet från KROS, ett slovakiskt företag som även gör bokföringsprogram. Billanta är en nyare faktureringsapp för Slovakien och Tjeckien med AI. Var skiljer de sig åt och när är vilken vettig?",
+        "suitsUs": [
+          "Du är momsregistrerad och vill börja gratis. KROS gratisplan är bara för företag som inte är momsregistrerade.",
+          "Du fakturerar fler än fem kunder och vill inte betala direkt.",
+          "Du vill ha återkommande fakturor och API i planens pris, inte som tillägg.",
+          "Du vill få den slovakiska momsdeklarationen, kontrollrapporten och sammanställningen framtagna direkt från dina fakturor.",
+          "Du vill diktera en faktura i telefonen eller skicka den som ett Telegram- eller WhatsApp-meddelande."
+        ],
+        "suitsThem": [
+          "Din redovisningskonsult använder KROS bokföringsprogram (Alfa plus, Omega) och du vill ha en direkt koppling.",
+          "Du vill lämna in din inkomstdeklaration från samma program.",
+          "Du fakturerar sällan, är inte momsregistrerad och fem kunder räcker."
+        ],
+        "price": "Den billigaste betalplanen hos KROS kostar 5,90 € i månaden vid årsbetalning, Billanta Start 4,99 €. Återkommande fakturor (1,90 €) och API (4,90 €) är extra tillägg i KROS lägre planer; Billanta har dem i alla betalplaner, och två återkommande fakturor är gratis.",
+        "switchTitle": "Så byter du från KROS Fakturácia",
+        "switchSteps": [
+          "Markera dina utfärdade fakturor i KROS Fakturácia och exportera dem till Excel eller CSV. Exportera dina partner på samma sätt.",
+          "Gå till Inställningar → Import från ett annat system i Billanta och välj KROS. Importen känner igen exporten på kolumnerna och mappar dem själv; ladda upp en .xlsx-fil som den är.",
+          "Ladda upp kontakterna först, sedan fakturorna. Förhandsvisningen visar kolumner, kunder och nummerserie, och inget sparas förrän du bekräftar."
+        ],
+        "faq": [
+          {
+            "q": "Är Billanta billigare än KROS Fakturácia?",
+            "a": "Den billigaste betalplanen hos KROS kostar 5,90 € i månaden vid årsbetalning, Billanta Start 4,99 €. Återkommande fakturor och API är extra tillägg i KROS lägre planer; hos Billanta ingår de. KROS erbjuder en gratisplan bara till ej momsregistrerade med fem kunder; Billantas gratisplan är för alla, med tio dokument i månaden."
+          },
+          {
+            "q": "Hur flyttar jag mina data från KROS Fakturácia?",
+            "a": "Exportera dina utfärdade fakturor och partner till Excel eller CSV och ladda upp dem i Billanta under Inställningar → Import från ett annat system; en .xlsx-fil behöver inte konverteras. Importen känner igen KROS slovakiska kolumnnamn, fakturor i euro och momsregistreringsnummer, och räknar ut momssatsen från beloppen. Kolumner som den inte känner igen mappar du för hand i förhandsvisningen."
+          },
+          {
+            "q": "Vad följer med från KROS Fakturácia?",
+            "a": "Kunder med organisationsnummer, momsregistreringsnummer och adress, utfärdade fakturor med datum, belopp, valuta och betalstatus, och rader när exporten har dem. Utan rader täcker en rad hela beloppet. Kunder som du redan har i Billanta matchas på organisationsnummer, annars på namn, så inget dubbleras. Din nästa faktura fortsätter efter det högsta importerade numret, och om den gamla serien använde ett annat nummerformat erbjuder förhandsvisningen att behålla det."
+          },
+          {
+            "q": "Ändras något i mitt KROS Fakturácia-konto?",
+            "a": "Nej. Importen läser bara dina data; inget i KROS Fakturácia ändras eller tas bort. Importerade fakturor skickas inte igen och får inga påminnelser. Du kan köra båda apparna parallellt ett tag; se bara till att fakturanumren inte upprepas. Fakturor vars nummer redan finns i Billanta hoppas över."
+          },
+          {
+            "q": "Klarar Billanta den obligatoriska slovakiska eFaktúra från 2027?",
+            "a": "Billanta skapar redan en UBL-e-faktura i formatet Peppol BIS 3.0. Sändning via Peppol-nätverket, som kravet gäller från den 1 januari 2027, är på gång. KROS har aviserat det till hösten 2026."
+          },
+          {
+            "q": "Kan jag fakturera från telefonen med Billanta, till och med med rösten?",
+            "a": "Ja. Billanta är en webbapp som du installerar på hemskärmen i en iPhone eller Android-telefon. Den har ännu ingen egen app i butikerna. Du kan diktera en faktura eller skicka den som ett Telegram- eller WhatsApp-meddelande i alla planer, även gratisplanen. AI tar fram ett utkast och du utfärdar det själv."
+          },
+          {
+            "q": "Tar Billanta fram de slovakiska momsrapporterna?",
+            "a": "Ja. Från Plus-planen bygger den XML för momsdeklarationen, kontrollrapporten och sammanställningen från dina fakturor och utgifter, klara att lämna in på den slovakiska finansförvaltningens portal."
+          }
+        ]
+      },
+      "billdu": {
+        "seoTitle": "Alternativ till Billdu: jämfört med Billanta",
+        "title": "Billanta eller Billdu?",
+        "lead": "Billdu är en slovakisk faktureringsapp byggd i första hand för mobilen som också används utomlands. Billanta är en nyare faktureringsapp för Slovakien och Tjeckien med AI. Var skiljer de sig åt och när är vilken vettig?",
+        "suitsUs": [
+          "Du vill fakturera gratis för gott, inte bara under en provperiod.",
+          "Du har fler än tio kunder och vill inte ha en högre plan bara för det.",
+          "Du vill ha återkommande fakturor och API utan toppplanen.",
+          "Du vill ha matchning av bankbetalningar, PAY by square och den slovakiska momsdeklarationen med kontrollrapporten.",
+          "Du vill diktera en faktura i telefonen eller skicka den som ett Telegram- eller WhatsApp-meddelande."
+        ],
+        "suitsThem": [
+          "Du vill ha en riktig app för iOS eller Android och fakturerar mest från telefonen.",
+          "Du behöver en streckkodsläsare eller kassakvitton för en butik.",
+          "Du fakturerar även kunder utanför Slovakien och Tjeckien och vill ha en app som är känd utomlands."
+        ],
+        "price": "Billdus billigaste plan, Lite, kostar 4,99 € i månaden vid årsbetalning, lika mycket som Billanta Start, men den är begränsad till tio kunder. Vid månadsbetalning kostar Billdu Lite 7,99 € och Billanta Start 5,99 €. Billdu sparar återkommande fakturor och API till sin toppplan.",
+        "switchTitle": "Så byter du från Billdu",
+        "switchSteps": [
+          "Öppna fakturalistan i Billdus webbapp och ladda ner dokumentexporten som CSV eller Excel, om din plan tillåter det. Exportera kunderna separat.",
+          "Gå till Inställningar → Import från ett annat system i Billanta och välj Billdu. Importen känner igen exporten på kolumnerna och mappar dem själv; ladda upp en .xlsx-fil som den är.",
+          "Ladda upp kontakterna först, sedan fakturorna. Förhandsvisningen visar kolumner, kunder och nummerserie, och inget sparas förrän du bekräftar."
+        ],
+        "faq": [
+          {
+            "q": "Är Billanta billigare än Billdu?",
+            "a": "Vid årsbetalning kostar både Billdu Lite och Billanta Start 4,99 € i månaden, men Billdu Lite är begränsad till tio kunder. Vid månadsbetalning kostar Billdu Lite 7,99 € och Billanta Start 5,99 €. Billdu sparar återkommande fakturor och API till sin toppplan."
+          },
+          {
+            "q": "Har Billanta en gratisplan? Det har inte Billdu.",
+            "a": "Ja, för gott, inte bara en provperiod. Tio dokument i månaden utan kundgräns, sedan 0,20 € styck, två återkommande fakturor, AI-avläsning av kvitton och fakturering med rösten. Matchning av bankbetalningar och automatiska påminnelser ingår i betalplanerna."
+          },
+          {
+            "q": "Hur flyttar jag mina data från Billdu?",
+            "a": "Ladda ner exporterna av dokument och kunder som CSV eller Excel i Billdus webbapp och ladda upp dem i Billanta under Inställningar → Import från ett annat system. Importen förstår Billdus engelska kolumnnamn, konverterar betalstatus och datum och läser ”Client ID” som organisationsnummer. Kolumner som den inte känner igen mappar du för hand i förhandsvisningen."
+          },
+          {
+            "q": "Vad följer med från Billdu?",
+            "a": "Kunder med organisationsnummer, momsregistreringsnummer och adress, utfärdade fakturor med datum, belopp, valuta och betalstatus, och rader när exporten har dem. Utan rader täcker en rad hela beloppet. Kunder som du redan har i Billanta matchas på organisationsnummer, annars på namn, så inget dubbleras. Din nästa faktura fortsätter efter det högsta importerade numret, och om den gamla serien använde ett annat nummerformat erbjuder förhandsvisningen att behålla det."
+          },
+          {
+            "q": "Ändras något i mitt Billdu-konto?",
+            "a": "Nej. Importen läser bara dina data; inget i Billdu ändras eller tas bort. Importerade fakturor skickas inte igen och får inga påminnelser. Du kan köra båda apparna parallellt ett tag; se bara till att fakturanumren inte upprepas. Fakturor vars nummer redan finns i Billanta hoppas över."
+          },
+          {
+            "q": "Klarar Billanta den obligatoriska slovakiska eFaktúra från 2027?",
+            "a": "Billanta skapar redan en UBL-e-faktura i formatet Peppol BIS 3.0. Sändning via Peppol-nätverket, som kravet gäller från den 1 januari 2027, är på gång. Billdu har också aviserat det före början av 2027."
+          },
+          {
+            "q": "Kan jag fakturera från telefonen med Billanta, till och med med rösten?",
+            "a": "Ja. Billanta är en webbapp som du installerar på hemskärmen i en iPhone eller Android-telefon. Den har ännu ingen egen app i butikerna; det har Billdu. Du kan diktera en faktura eller skicka den som ett Telegram- eller WhatsApp-meddelande i alla planer, även gratisplanen. AI tar fram ett utkast och du utfärdar det själv."
+          }
+        ]
+      }
+    }
+  },
+  "countryTools": {
+    "badge": "Land: {country}",
+    "euroArea": "Euroområdet",
+    "checked": "Siffror och källor kontrollerades senast {date}.",
+    "index": {
+      "title": "Verktyg per land",
+      "lead": "Reglerna skiljer sig mellan länder. Vart och ett av de här verktygen följer ett lands lagstiftning eller en centralbanks kurslista, och anger vilken högst upp på sidan."
+    },
+    "rates": {
+      "name": "Växelkurser från {bank}",
+      "title": "Växelkurser från {bank} och valutaomräknare för {currency} ({country})",
+      "description": {
+        "daily": "Officiella växelkurser från {publisher} i {currency} för varje bankdag, även tidigare dagar, med en omräknare mellan två valfria valutor i listan.",
+        "monthly": "Officiella månadskurser från {publisher} i {currency}, med en omräknare mellan två valfria valutor i listan.",
+        "quarterly": "Officiella kvartalskurser från {publisher} mot {currency}, med en omräknare mellan två valfria valutor i listan."
+      },
+      "sources": {
+        "ecb": "Europeiska centralbanken publicerar referenskurser för euron varje bankdag runt kl. 16.00 CET. Många företag i euroområdet använder dem för att räkna om fakturor i utländsk valuta.",
+        "nbp": "Narodowy Bank Polski publicerar tabell A med genomsnittskurser varje polsk bankdag runt lunch. Polsk moms räknar om fakturor i utländsk valuta med tabellen från bankdagen före skattepliktsdatumet.",
+        "mnb": "Magyar Nemzeti Bank publicerar sina officiella kurser för forinten varje ungersk bankdag. Vissa valutor noteras per 100 enheter.",
+        "bnr": "Banca Națională a României publicerar sina referenskurser varje bankdag runt kl. 13.00. Rumänsk moms räknar oftast om fakturor i utländsk valuta med kursen som publicerades bankdagen före skattepliktsdatumet.",
+        "riksbank": "Sveriges riksbank publicerar dagliga mittkurser för den svenska kronan varje svensk bankdag.",
+        "nationalbanken": "Danmarks Nationalbank publicerar kurser för den danska kronan varje dansk bankdag, noterade per 100 enheter av den utländska valutan.",
+        "norges-bank": "Norges Bank publicerar växelkurser för den norska kronan varje norsk bankdag. Vissa valutor noteras per 100 enheter.",
+        "hmrc": "HM Revenue & Customs publicerar en kurs för varje månad, som brittiska företag får använda för att räkna om belopp i utländsk valuta för tull och moms.",
+        "rba": "Reserve Bank of Australia publicerar indikativa kurser för den australiska dollarn kl. 16 Sydneytid varje bankdag.",
+        "bank-of-canada": "Bank of Canada publicerar en enda daglig genomsnittskurs för varje valuta mot den kanadensiska dollarn, varje bankdag senast kl. 16.30 ET.",
+        "us-treasury": "Det amerikanska finansdepartementet publicerar rapporteringskurser varje kvartal. Federala myndigheter använder dem; företag använder dem ofta även för amerikansk rapportering.",
+        "estv": "Schweiziska federala skatteförvaltningen (ESTV) fastställer dagliga kurser för moms, som publiceras av tullverket BAZG runt kl. 07.00. En lista gäller från nästa dag; fredagens lista gäller även helgen och måndagen. Företag i Schweiz och Liechtenstein använder den för att räkna om fakturor i utländsk valuta."
+      },
+      "frequency": {
+        "daily": "publiceras varje bankdag",
+        "monthly": "en kurs för månaden",
+        "quarterly": "en kurs för kvartalet"
+      },
+      "listDate": "Lista från {bank} per {date}",
+      "code": "Valuta",
+      "perUnit": "{base} per 1 enhet",
+      "quoted": "Som publicerat",
+      "quotedPerBase": "{value} {code} = 1 {base}",
+      "quotedPerUnits": "{units} {code} = {value} {base}",
+      "source": "Källa: {publisher}",
+      "crossNote": "Korskurs via {currency}, från listan från {bank}.",
+      "unavailable": "Vi kunde inte hämta kurserna från {bank} just nu. Försök igen senare eller slå upp dem på webbplatsen för {publisher}.",
+      "fallback": "Det finns ingen lista från {bank} för {day}, så listan från {date} gäller.",
+      "latestOnly": "{bank} publicerar bara den aktuella listan som data, så tidigare dagar kan inte visas här.",
+      "vatRule": "{country}: för moms räknas en faktura i utländsk valuta om med kursen från {bank} i den senaste listan som publicerades före skattepliktsdatumet ({rule}).",
+      "noVatRule": "Skattelagstiftningen i {country} knyter inte momsomräkningen enbart till den här listan. Kontrollera vilken kurs din skattemyndighet godtar innan du använder den för en faktura.",
+      "how": {
+        "per_unit": "{bank} anger hur många {currency} en enhet (eller 100 enheter) av varje valuta kostar. Tabellen visar siffran som publicerad och omräknad per 1 enhet.",
+        "per_base": "{bank} anger hur många enheter av varje valuta en {currency} räcker till. Tabellen visar siffran som publicerad och omräknad som {currency} per 1 enhet.",
+        "cross": "Ett par utan {currency} räknas om via {currency} (korskurs), vilket är så en enskild banks lista är tänkt att kombineras.",
+        "cache": "Kurserna kommer direkt från det officiella dataflödet från {bank}. En tidigare lista ändras aldrig; den aktuella uppdateras varje timme."
+      }
+    },
+    "regimes": {
+      "common": {
+        "validFor": "Siffror för beskattningsåret {year}.",
+        "disclaimer": "Resultatet är en grov uppskattning enligt reglerna i {country} för ett typiskt fall. Det ersätter inte en lokal redovisningskonsult eller skatterådgivare och utelämnar andra inkomster, avdrag och specialfall. Kontrollera de officiella källorna nedan innan du förlitar dig på det.",
+        "sources": "Officiella källor",
+        "yes": "Ja",
+        "no": "Nej",
+        "months": "{n, plural, one {# månad} other {# månader}}"
+      },
+      "it-forfettario": {
+        "name": "Kalkylator för italienska forfettario",
+        "title": "Kalkylator för regime forfettario 2026 (Italien): 15 % eller 5 % ersättningsskatt",
+        "description": "Räkna ut skatten i den italienska regime forfettario för 2026: lönsamhetskoefficient per verksamhet, INPS-avgifter, 15 % eller 5 % för nystartade och gränserna 85 000 € och 100 000 €.",
+        "lead": "Italiens schablonsystem för enskilda näringsidkare: du betalar en ersättningsskatt på en fast andel av intäkterna i stället för inkomstskatt på den faktiska vinsten. Ange intäkter och verksamhet för att se skatten för 2026.",
+        "fields": {
+          "revenue": "Intäkter som erhållits under året",
+          "activity": "Verksamhet",
+          "contributions": "Sociala avgifter betalda under året (INPS)",
+          "startup": "Nytt företag (startåret och de fyra följande)"
+        },
+        "options": {
+          "activity": {
+            "trade": "Livsmedelsindustri, handel, logi och restauranger (40 %)",
+            "streetOther": "Gatu- och torghandel med andra varor än livsmedel (54 %)",
+            "intermediaries": "Handelsförmedlare och agenter (62 %)",
+            "construction": "Bygg och fastigheter (86 %)",
+            "professional": "Professionella, vetenskapliga, tekniska och finansiella tjänster, utbildning och vård (78 %)",
+            "other": "Övrig verksamhet (67 %)"
+          }
+        },
+        "lines": {
+          "grossIncome": "Inkomst enligt koefficient",
+          "taxableIncome": "Beskattningsbar inkomst efter avgifter",
+          "tax": "Ersättningsskatt"
+        },
+        "warnings": {
+          "exitNextYear": "Intäkter över 85 000 €: systemet upphör från nästa år.",
+          "exitNow": "Intäkter över 100 000 €: systemet upphör redan i år, och vanlig moms och inkomstskatt gäller från det ögonblick gränsen passeras."
+        },
+        "how": [
+          "Intäkterna multipliceras med lönsamhetskoefficienten för din verksamhet (ATECO-kod). Resultatet är din inkomst; faktiska kostnader dras inte av.",
+          "Sociala avgifter som betalats under året dras av från inkomsten. Ersättningsskatten ersätter inkomstskatt, regionala och kommunala tillägg och IRAP.",
+          "Skattesatsen är 15 %. För startåret och de fyra följande åren är den 5 %, om du inte drev en liknande verksamhet de tre föregående åren och den nya inte är en fortsättning på en tidigare anställning.",
+          "Du kan gå med om intäkterna föregående år var högst 85 000 €. Fakturorna har ingen moms och anger det med en notering."
+        ]
+      },
+      "fr-micro": {
+        "name": "Kalkylator för franska micro-entrepreneur",
+        "title": "Kalkylator för micro-entrepreneur 2026 (Frankrike): avgifter och inkomstskatt",
+        "description": "Uppskatta sociala avgifter och inkomstskatt för franska micro-entrepreneurs 2026: försäljning, tjänster eller fria yrken, versement libératoire eller schablonavdraget, och omsättningsgränserna.",
+        "lead": "Frankrikes system för micro-entrepreneurs: sociala avgifter är en fast andel av omsättningen, och inkomstskatten är antingen en fast andel av omsättningen (versement libératoire) eller den vanliga skatteskalan på omsättningen efter ett schablonavdrag.",
+        "fields": {
+          "revenue": "Årets omsättning",
+          "activity": "Verksamhet",
+          "liberatoire": "Versement libératoire (betala inkomstskatten med avgifterna)"
+        },
+        "options": {
+          "activity": {
+            "sales": "Försäljning av varor, mat på plats, logi",
+            "services": "Kommersiella tjänster och hantverkstjänster (BIC)",
+            "liberal": "Fria yrken (BNC, allmänt system)",
+            "cipav": "Reglerade fria yrken (CIPAV)"
+          }
+        },
+        "lines": {
+          "social": "Sociala avgifter",
+          "liberatoire": "Inkomstskatt (versement libératoire)",
+          "total": "Totalt att betala",
+          "allowance": "Schablonavdrag för kostnader",
+          "taxableIncome": "Inkomst som förs in i din deklaration"
+        },
+        "warnings": {
+          "overThreshold": "Omsättning över mikrogränsen för den här verksamheten: om den ligger över två år i rad upphör mikrosystemet."
+        },
+        "how": [
+          "Sociala avgifter är omsättningen × satsen för din verksamhet: 12,3 % för försäljning, 21,2 % för kommersiella tjänster och hantverkstjänster, 25,6 % för fria yrken i det allmänna systemet och 23,2 % för dem som är försäkrade hos CIPAV.",
+          "Utan versement libératoire dras ett schablonavdrag för kostnader av (71 %, 50 % eller 34 %, minst 305 €) och resten beskattas tillsammans med hushållets övriga inkomster enligt den progressiva skalan.",
+          "Med versement libératoire är inkomstskatten 1 %, 1,7 % eller 2,2 % av omsättningen, betald tillsammans med avgifterna. Den är bara öppen om hushållets beskattningsbara inkomst två år tidigare låg under den fastställda gränsen.",
+          "Gränser för 2026: 203 100 € för försäljning och logi, 83 600 € för tjänster. Den lilla utbildningsavgiften (CFP) och eventuella lokala skatter ingår inte."
+        ]
+      },
+      "pt-simplificado": {
+        "name": "Kalkylator för portugisiska förenklade systemet",
+        "title": "Kalkylator för regime simplificado 2026 (Portugal): beskattningsbar inkomst enligt koefficient",
+        "description": "Räkna ut den beskattningsbara inkomsten i det portugisiska regime simplificado för kategori B: koefficienterna 0,15, 0,75 och 0,35, nedsättningen för nystartade och gränsen 200 000 €.",
+        "lead": "I Portugals förenklade system beskattas enskilda näringsidkare på en fast andel av intäkterna. Ange intäkter och verksamhet för att se den inkomst som förs in i din IRS-deklaration.",
+        "fields": {
+          "revenue": "Årets intäkter",
+          "activity": "Verksamhet",
+          "start": "Verksamhetsår"
+        },
+        "options": {
+          "activity": {
+            "sales": "Försäljning av varor, restauranger och hotell (0,15)",
+            "professions": "Yrken i tabellen till art. 151 (0,75)",
+            "services": "Övriga tjänster (0,35)"
+          },
+          "start": {
+            "none": "Tredje året eller senare",
+            "first": "Första året (koefficient −50 %)",
+            "second": "Andra året (koefficient −25 %)"
+          }
+        },
+        "lines": {
+          "taxableIncome": "Beskattningsbar inkomst (kategori B)"
+        },
+        "warnings": {
+          "overThreshold": "Intäkter över 200 000 €: det förenklade systemet är tänkt för intäkter upp till det beloppet, och överskrids det kan du flyttas till organiserad bokföring. Kontrollera art. 28 i IRS-lagen."
+        },
+        "how": [
+          "Den beskattningsbara inkomsten är intäkterna × verksamhetens koefficient (CIRS art. 31): 0,15 för försäljning och hotell- och restaurangverksamhet, 0,75 för yrkena i tabellen till art. 151, 0,35 för övriga tjänster.",
+          "Under första och andra verksamhetsåret sänks koefficienterna 0,75 och 0,35 med 50 % respektive 25 %, om du inte har inkomst av anställning eller pension de åren och inte avslutade en verksamhet mindre än fem år tidigare.",
+          "Med koefficienterna 0,75 och 0,35 måste 15 % av intäkterna styrkas med utgifter eller avdrag på portalen e-fatura; ett eventuellt underskott läggs till den beskattningsbara inkomsten. Kalkylatorn utgår från att det inte finns något.",
+          "Inkomsten beskattas sedan enligt den progressiva IRS-skalan tillsammans med hushållets övriga inkomster, vilket kalkylatorn inte räknar ut."
+        ]
+      },
+      "pl-ryczalt": {
+        "name": "Kalkylator för polska ryczałt",
+        "title": "Kalkylator för ryczałt 2026 (Polen): schablonskatt och sjukförsäkringsavgift",
+        "description": "Räkna ut den polska ryczałt od przychodów ewidencjonowanych för 2026: skattesats per verksamhet, intervall för sjukförsäkringsavgiften och avdraget på 50 %, sociala avgifter och gränsen.",
+        "lead": "Polens schablonskatt på registrerade intäkter: en fast skattesats på intäkterna, inga kostnader dras av. Ange årets intäkter och satsen för din verksamhet för att se skatten och sjukförsäkringsavgiften för 2026.",
+        "fields": {
+          "revenue": "Årets intäkter",
+          "rate": "Skattesats för din verksamhet",
+          "social": "Betalda sociala avgifter (ZUS)"
+        },
+        "options": {
+          "rate": {
+            "2": "2 % – försäljning av egna jordbruksprodukter",
+            "3": "3 % – handel, restauranger (utom alkohol)",
+            "10": "10 % – försäljning av fastighetsrättigheter",
+            "12": "12 % – IT-tjänster",
+            "14": "14 % – vårdtjänster, arkitektur, ingenjörsarbete",
+            "15": "15 % – vissa tjänster, t.ex. reklam, marknadsundersökningar",
+            "17": "17 % – vissa fria yrken",
+            "8_5": "8,5 % (12,5 % över 100 000 PLN) – uthyrning och andra tjänster",
+            "5_5": "5,5 % – produktion och bygg"
+          }
+        },
+        "lines": {
+          "health": "Sjukförsäkringsavgift för året",
+          "taxBase": "Intäkter efter avdrag",
+          "tax": "Schablonskatt"
+        },
+        "warnings": {
+          "overLimit": "Intäkter över gränsen (2 000 000 €): ryczałt är inte tillgängligt nästa år."
+        },
+        "how": [
+          "Skatten är intäkterna × verksamhetens skattesats. Kostnader dras inte av, men sociala avgifter som betalats till ZUS och 50 % av den betalda sjukförsäkringsavgiften gör det.",
+          "Sjukförsäkringsavgiften 2026 är ett fast månadsbelopp beroende på årets intäkter: 498,35 PLN upp till 60 000 PLN, 830,58 PLN upp till 300 000 PLN och 1 495,04 PLN däröver. Kalkylatorn räknar med 12 månader.",
+          "Med satsen 8,5 % beskattas intäkter över 100 000 PLN per år med 12,5 %; kalkylatorn fördelar det proportionellt över underlaget efter avdrag.",
+          "Ryczałt är öppet om intäkterna föregående år var högst 2 000 000 € (8 517 200 PLN för 2026). Skattesatsen bestäms av PKWiU-koden för varje verksamhet; kontrollera din innan du förlitar dig på den."
+        ]
+      },
+      "hu-kata": {
+        "name": "Kalkylator för ungerska KATA",
+        "title": "Kalkylator för KATA 2026 (Ungern): schablonskatt och 40 % skatt över gränsen",
+        "description": "Räkna ut den ungerska schablonskatten KATA för 2026: 50 000 HUF i månaden, årsgränsen 18 miljoner HUF proportionellt per månad och 40 % skatt på intäkter över den.",
+        "lead": "Ungerns schablonskatt för små enskilda näringsidkare: ett fast månadsbelopp täcker inkomstskatt och avgifter. Ange dina intäkter och månaderna med KATA för att se vad du betalar 2026.",
+        "fields": {
+          "revenue": "Intäkter under året",
+          "months": "Månader med KATA"
+        },
+        "lines": {
+          "flat": "Schablonskatt",
+          "cap": "Intäktsgräns för de här månaderna",
+          "special": "Skatt på intäkter över gränsen",
+          "total": "Totalt för året"
+        },
+        "warnings": {
+          "overCap": "Intäkter över gränsen: 40 % skatt ska betalas på överskottet, senast den 25 februari året därpå."
+        },
+        "how": [
+          "Schablonskatten är 50 000 HUF för varje påbörjad månad med KATA. Månader som helt omfattas av sjukpenning, föräldrapenning eller vilande verksamhet är fria, om det inte finns några intäkter under dem.",
+          "Årsgränsen för intäkter är 18 miljoner HUF, eller 1,5 miljoner HUF för varje månad med KATA när det var kortare än ett helt år. Intäkter över den beskattas med 40 %.",
+          "Bara enskilda näringsidkare på heltid kan använda KATA, och bara för försäljning till privatpersoner: intäkter från ett företag eller en annan betalare avslutar KATA från dagen innan de tas emot.",
+          "Ingen kan gå med efter den 30 november 2026. Från 2027 ersätts systemet av en ny lag, och de som redan har KATA kan stanna kvar; kontrollera de nya reglerna innan du planerar för 2027."
+        ]
+      },
+      "ro-micro": {
+        "name": "Kalkylator för rumänsk mikroföretagsskatt",
+        "title": "Kalkylator för mikroföretagsskatt 2026 (Rumänien): 1 % av intäkterna",
+        "description": "Räkna ut den rumänska inkomstskatten för mikroföretag 2026: en enda skattesats på 1 % av intäkterna, för företag med intäkter upp till 100 000 €.",
+        "lead": "Rumänska mikroföretag betalar skatt på intäkterna i stället för vinsten. Från 2026 finns en enda skattesats på 1 %. Ange årets intäkter för att se skatten.",
+        "fields": {
+          "revenue": "Årets intäkter"
+        },
+        "lines": {
+          "tax": "Mikroföretagsskatt"
+        },
+        "how": [
+          "Skatten är 1 % av årets skattepliktiga intäkter och betalas kvartalsvis.",
+          "Ett företag kan använda systemet om intäkterna föregående år var högst 100 000 €, omräknat till BNR:s kurs vid årets slut, och om det uppfyller övriga villkor (minst en anställd, ägarnas andelar i andra mikroföretag).",
+          "Om intäkterna överstiger 100 000 € under året går företaget över till vinstskatt från det kvartalet.",
+          "Utdelningar till ägarna beskattas separat och ingår inte i den här beräkningen."
+        ]
+      },
+      "at-basispauschalierung": {
+        "name": "Kalkylator för österrikiska schablonkostnader",
+        "title": "Kalkylator för Basispauschalierung 2026 (Österrike): 15 % eller 6 % schablonkostnader",
+        "description": "Räkna ut vinsten enligt den österrikiska Basispauschalierung för 2026: schablonkostnader på 15 % (högst 63 000 €) eller 6 % (högst 25 200 €), kostnader som dras av därutöver och gränsen 420 000 €.",
+        "lead": "Österrike låter små företag dra av en fast andel av omsättningen som kostnader i stället för att registrera varje kostnad. Ange omsättning och verksamhet för att se den vinst som förs in i din inkomstdeklaration för 2026.",
+        "fields": {
+          "revenue": "Årets omsättning (utan moms)",
+          "activity": "Verksamhet",
+          "goods": "Varor, material och löner",
+          "social": "Betald socialförsäkring (SVS)"
+        },
+        "options": {
+          "activity": {
+            "general": "De flesta verksamheter (15 %, högst 63 000 €)",
+            "reduced": "Konsultverksamhet, skrivande, föreläsningar, undervisning (6 %, högst 25 200 €)"
+          }
+        },
+        "lines": {
+          "flat": "Schablonkostnader",
+          "profit": "Vinst"
+        },
+        "warnings": {
+          "overLimit": "Omsättning över 420 000 €: schablonen är inte tillgänglig om detta var föregående års omsättning."
+        },
+        "how": [
+          "Schablonkostnaderna är 15 % av omsättningen, högst 63 000 €. För konsultverksamhet, skrivande, föreläsningar, vetenskapligt arbete, undervisning och liknande, och för verkställande direktörer som är delägare, är de 6 %, högst 25 200 €.",
+          "Inköp av varor och material, löner och socialförsäkring dras av utöver schablonbeloppet; alla andra kostnader täcks av det.",
+          "Schablonen är tillgänglig om omsättningen föregående år var högst 420 000 €. När du lämnar den kan du inte återvända på fem år.",
+          "Vinsten beskattas sedan enligt den progressiva inkomstskatteskalan; vinstfribeloppet och andra avdrag ingår inte här."
+        ]
+      },
+      "gb-trading-allowance": {
+        "name": "Kalkylator för brittiska trading allowance",
+        "title": "Kalkylator för trading allowance 2026/27 (Storbritannien): 1 000 pund eller faktiska kostnader",
+        "description": "Kontrollera om det brittiska fribeloppet på 1 000 pund (trading allowance) eller dina faktiska kostnader ger den lägre beskattningsbara vinsten, och om du alls behöver rapportera små näringsinkomster.",
+        "lead": "I Storbritannien är de första 1 000 punden i näringsinkomst per år skattefria. Därutöver drar du av antingen 1 000 pund eller dina faktiska kostnader. Ange inkomster och kostnader för att se vad som lönar sig bäst.",
+        "fields": {
+          "revenue": "Brutto näringsinkomst för beskattningsåret",
+          "expenses": "Avdragsgilla kostnader"
+        },
+        "lines": {
+          "withAllowance": "Vinst med fribeloppet på 1 000 pund",
+          "withExpenses": "Vinst med faktiska kostnader",
+          "best": "Lägre beskattningsbar vinst"
+        },
+        "warnings": {
+          "noReport": "Inkomst på 1 000 pund eller mindre: du behöver inte meddela HMRC eller lämna en deklaration för den.",
+          "useAllowance": "Fribeloppet ger den lägre vinsten.",
+          "useExpenses": "Dina faktiska kostnader ger den lägre vinsten."
+        },
+        "how": [
+          "Upp till 1 000 pund i brutto näringsinkomst per beskattningsår (6 april till 5 april) behöver inte rapporteras och beskattas inte.",
+          "Över 1 000 pund registrerar du dig för Self Assessment och väljer: dra av fribeloppet på 1 000 pund eller dina faktiska avdragsgilla kostnader, inte båda.",
+          "Om kostnaderna är högre än inkomsten kan faktiska kostnader ge en förlust att kvitta; fribeloppet kan inte det.",
+          "Fribeloppet kan inte användas för inkomst från ditt eget bolag eller handelsbolag, eller från din eller din makes arbetsgivare. Inkomstskatt och National Insurance på vinsten räknas inte ut här."
+        ]
+      }
+    }
+  },
+  "countryHub": {
+    "title": "Fakturering per land",
+    "metaTitle": "Fakturering per land: skatt, valuta och fakturaregler",
+    "lead": "Fakturaregler för varje land som Billanta stöder: skatten och dess satser, valutan, de nummer ett företag använder och vad en faktura måste innehålla. Välj ett land för att se detaljerna och en exempelfaktura.",
+    "note": "Skattesatser och regler ändras. Varje landsida anger sina källor.",
+    "region": {
+      "eu": "Europeiska unionen",
+      "europe": "Övriga Europa",
+      "americas": "Amerika",
+      "apac": "Asien och Stillahavsområdet",
+      "mena": "Mellanöstern och Nordafrika"
+    },
+    "line": "{rates} · {currency}",
+    "breadcrumb": "Brödsmulor"
+  },
+  "usSalesTax": {
+    "title": "Sales tax i USA: när du måste registrera dig",
+    "intro": "USA har ingen federal moms. Varje delstat bestämmer sin egen sales tax, och städer och countyn lägger ofta till en egen sats ovanpå. Du tar bara ut den i delstater där du har nexus, alltså en tillräckligt stark koppling till delstaten.",
+    "nexus": "Sedan Högsta domstolens avgörande i South Dakota v. Wayfair (2018) kan en säljare utan kontor eller personal i en delstat ändå ha nexus där när försäljningen till delstaten passerar en gräns. Det kallas economic nexus.",
+    "wayfairLink": "Läs avgörandet",
+    "period": "Vad som räknas som försäljning skiljer sig mellan delstater (brutto-, detalj- eller skattepliktig försäljning), och det gör även perioden som gränsen mäts över (föregående eller innevarande kalenderår, eller de senaste 12 månaderna). Tabellen visar inte perioden, så kontrollera den med delstaten. Se en gräns som en signal om att det är dags att kontrollera, inte som ett slutgiltigt svar.",
+    "tableTitle": "Gränser för economic nexus per delstat",
+    "stateCol": "Delstat",
+    "salesCol": "Försäljning",
+    "countCol": "Transaktioner",
+    "notesCol": "Anmärkningar",
+    "count": "{n} transaktioner",
+    "noCount": "Inget krav på antal",
+    "bothNeeded": "Båda villkoren måste vara uppfyllda.",
+    "countDropped": "Inget krav på antal transaktioner från {date}.",
+    "localOnly": "Ingen delstatlig sales tax, bara lokal skatt.",
+    "measures": "Räknas:",
+    "noTaxTitle": "Delstater utan delstatlig sales tax",
+    "noTax": "{states} har ingen delstatlig sales tax. Alaska har däremot lokal sales tax, och därför finns delstaten med i tabellen ovan.",
+    "billantaTitle": "Vad Billanta gör med amerikansk sales tax",
+    "billantaRate": "Du anger själv satsen för sales tax på fakturan, och fakturan visar skatten på en egen rad.",
+    "billantaSummary": "Under Rapporter finns en sammanställning av sales tax per sats, så som du angav den, som hjälp med din deklaration. Den delar inte upp skatten per delstat, eftersom Billanta inte sparar någon delstat för varje fakturarad.",
+    "billantaNot": "Billanta talar inte om var du har nexus, registrerar dig inte i någon delstat och deklarerar eller betalar inte sales tax åt dig. Det ansvarar du eller din redovisningskonsult för.",
+    "dataNote": "Gränserna kommer från sammanställningar av utgivare av skatteprogram, kontrollerade mot varandra, inte från varje delstats skattemyndighet. Senast kontrollerade {date}. Reglerna ändras, så bekräfta med delstaten innan du registrerar dig eller slutar ta ut skatten."
   }
 }
