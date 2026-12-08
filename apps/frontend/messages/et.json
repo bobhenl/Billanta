@@ -15370,5 +15370,906 @@
       "unreadable": "{count, plural, one {# arvet ei õnnestunud avada} other {# arvet ei õnnestunud avada}} ja need jäävad olekusse „Krüpteeritud summad“.",
       "failed": "Krüpteeritud arveid ({count}) ei õnnestunud laadida. Proovi lehte värskendada."
     }
+  },
+  "accountants": {
+    "eyebrow": "Partnerprogramm",
+    "title": "Billanta raamatupidajatele, raamatupidamisbüroodele ja maksunõustajatele",
+    "seoTitle": "Billanta raamatupidajatele ja maksunõustajatele – kõik kliendid ühes kohas, krediidid",
+    "lead": "Kutsu kliendid Billantasse, hoia nende dokumente ühes kohas ja teeni iga maksma hakkava kliendi eest krediite oma paketi jaoks. Nii raamatupidamisbüroodele kui ka maksunõustajatele.",
+    "cta": "Registreeri oma büroo",
+    "partnersLink": "Meie partnerid",
+    "benefits": {
+      "access": {
+        "title": "Raamatupidaja roll klientide juures",
+        "body": "Sinu klient kutsub sind oma meeskonda. Näed arveid, kulusid ja panka, mitte ettevõtte haldust."
+      },
+      "exports": {
+        "title": "Ekspordid raamatupidamiseks",
+        "body": "Käibemaksudeklaratsioonid ja kontrollaruanded, ISDOC ja CSV, ilma midagi ümber trükkimata."
+      },
+      "included": {
+        "title": "Sisaldub kliendi paketis",
+        "body": "Alates paketist Start on raamatupidaja juurdepääs kliendi paketi osa. Sina selle eest ei maksa."
+      },
+      "credits": {
+        "title": "Krediidid klientide eest",
+        "body": "Sinu klient saab {welcome} krediiti, sina saad iga maksma hakkava kliendi eest kuni {reward}. Sama mis tavalise soovituse puhul."
+      },
+      "clients": {
+        "title": "Kõik kliendid ühe sisselogimise taga",
+        "body": "Vaheta konto menüüst ettevõtete vahel, kes sind kutsusid. Ühiseid paroole pole."
+      },
+      "directory": {
+        "title": "Kohalikud ettevõtted leiavad sind",
+        "body": "Kui oleme sinu kirje jaotises Raamatupidaja profiil heaks kiitnud, ilmub sinu büroo raamatupidajate kataloogi ja sinu piirkonna arvelduslehtedele."
+      },
+      "shape": {
+        "title": "Sinu praktika järgi kujundatud funktsioonid",
+        "body": "Puudub eksport või aruanne, mida iga päev kasutad? Räägi meile sellest."
+      }
+    },
+    "stepsTitle": "Kuidas see töötab",
+    "steps": {
+      "signup": {
+        "title": "Loo oma büroole konto",
+        "body": "Registreerumine on tasuta. Täida ettevõtte seadetes oma büroo ettevõtte kood."
+      },
+      "program": {
+        "title": "Kandideeri partnerprogrammi",
+        "body": "Täida jaotises Seaded → Raamatupidaja profiil oma kataloogikirje. Vaatame iga kirje käsitsi üle, seejärel leiavad ettevõtted sind raamatupidajate kataloogist ja oma linna lehtedelt."
+      },
+      "share": {
+        "title": "Saada link klientidele",
+        "body": "Kes sinu lingiga registreerub ja maksma hakkab, toob sulle krediite."
+      }
+    },
+    "fine": {
+      "title": "Reeglid",
+      "points": [
+        "1 krediit = 1 CZK. Krediitidega saab maksta paketi Start, Plus või Business kuu või aasta eest.",
+        "Preemia on ühekordne: nii palju krediite, kui palju kutsutud ettevõte maksab CZK-des oma esimese paketimakse eest, kuni programmi piirini.",
+        "Lisame krediidid kuupaketi puhul pärast teist makset või aastapaketi puhul 30 päeva pärast makset. Kui ettevõte saab enne seda raha tagasi või loobub, preemiat pole.",
+        "Kutse kehtib ettevõtetele, mis on loodud sinu lingiga viimase 30 päeva jooksul.",
+        "Sa ei saa kutsuda oma ettevõtet ega ettevõtet, mille liige juba oled.",
+        "Lülitame raamatupidajate partnerprogrammi sisse, kui oleme sinu kataloogikirje heaks kiitnud."
+      ]
+    },
+    "clients": {
+      "title": "Kuidas sa klientidega töötad",
+      "lead": "Kliendid arveldavad Billantas ise ja nende dokumendid on sul käepärast ilma e-kirjade ja tabeliteta.",
+      "points": [
+        "Klient kutsub sind e-postiga raamatupidaja rolli ja saab õigusi kohandada.",
+        "Näed väljastatud arveid, kulusid, pangatehinguid ja maksuaruandeid.",
+        "Ettevõtte seaded, pakett ja meeskond jäävad kliendi kätte.",
+        "Alates paketist Start sisaldub raamatupidaja juurdepääs kliendi paketis.",
+        "Uue kliendi saad tuua ise: saada talle oma link ja ta saab tervituskrediidid."
+      ]
+    },
+    "directoryCta": {
+      "title": "Ilmu oma linna lehel",
+      "body": "Billantal on arvelduse leht iga Tšehhi ja Slovakkia linna ja omavalitsuse jaoks. Heakskiidetud kataloogikirjega raamatupidajaid näidatakse seal sama piirkonna ettevõtetele. Kirje on valikuline ja selle saad ühe klõpsuga tagasi võtta.",
+      "example": "Sirvi linnade lehti",
+      "settings": "Täida oma raamatupidaja profiil"
+    },
+    "shapeCta": {
+      "title": "Teeme Billantat koos raamatupidajatega",
+      "body": "Oleme väike meeskond ja ehitame funktsioone selle järgi, mida raamatupidajad klientidega töötades vajavad. Ütle meile, milline eksport või ülevaade säästaks sinu aega.",
+      "mail": "Kirjuta meile",
+      "mailSubject": "Billanta raamatupidajatele – idee",
+      "signup": "Registreeri oma büroo ja räägi meile"
+    },
+    "faqTitle": "Korduma kippuvad küsimused",
+    "faq": [
+      {
+        "q": "Kui palju maksab Billanta raamatupidamisbüroole?",
+        "a": "Registreerumine ja programmiga liitumine on tasuta. Alates paketist Start sisaldub juurdepääs kliendi ettevõttele kliendi paketis. Maksvate klientide eest saadud krediitidega saad maksta oma büroo paketi eest."
+      },
+      {
+        "q": "Kas Billanta sobib ka maksunõustajatele?",
+        "a": "Jah. Maksunõustaja liitub kliendi ettevõttega samamoodi nagu raamatupidaja, raamatupidaja rollis, ja saab samad ekspordid ja aruanded, sealhulgas tulumaksu kokkuvõtte. Partnerprogramm ja linnalehe kirje töötavad samamoodi."
+      },
+      {
+        "q": "Kuidas saan juurdepääsu kliendi dokumentidele?",
+        "a": "Klient kutsub sinu e-posti raamatupidaja rolli jaotises Seaded → Meeskond. Kui oled vastu võtnud, ilmub tema ettevõte sinu konto ettevõtete vahetajasse."
+      },
+      {
+        "q": "Milliseid eksporte Billanta toetab?",
+        "a": "Tšehhi käibemaksudeklaratsioon, kontrollaruanne ja ühendusesisese käibe aruanne EPO portaali jaoks, Slovakkia käibemaksudeklaratsioon, kontrollaruanne ja ühendusesisese käibe aruanne eDane jaoks, ISDOC-arved, ekspordid Pohodale ja Money S3-le ning CSV."
+      },
+      {
+        "q": "Kuidas pääsen linnade lehtedele?",
+        "a": "Täida jaotises Seaded → Raamatupidaja profiil oma kataloogikirje koos piirkonnaga, kus töötad, ja saada see. Vaatame iga kirje käsitsi üle. Pärast heakskiitu ilmub sinu büroo raamatupidajate kataloogi ja oma piirkonna linnalehtedele, tavaliselt tunni jooksul."
+      },
+      {
+        "q": "Kui palju krediite saan?",
+        "a": "Sama mis tavalise soovituse puhul, partnerprogrammiga või ilma: klient saab sinu lingi kaudu registreerudes {welcome} krediiti. Sina saad nii palju krediite, kui palju klient maksab CZK-des esimese paketimakse eest, kuni {reward}. Kuupaketi puhul lisame need pärast teist makset, aastapaketi puhul 30 päeva pärast makset. Kui klient saab enne seda raha tagasi või loobub, preemiat pole. 1 krediit = 1 CZK."
+      }
+    ]
+  },
+  "adminAccountants": {
+    "partner": {
+      "label": "Partnerprogramm",
+      "status": {
+        "approved": "Heaks kiidetud",
+        "rejected": "Tagasi lükatud",
+        "none": "Pole taotletud",
+        "pending": "Ootab heakskiitu"
+      },
+      "withListing": "Kiida heaks ka raamatupidajate partnerprogramm",
+      "approve": "Kiida partnerprogramm heaks",
+      "reject": "Lükka partnerprogramm tagasi",
+      "revoke": "Tühista partnerprogramm",
+      "approvedToast": "Partnerprogramm heaks kiidetud.",
+      "rejectedToast": "Partnerprogramm tagasi lükatud.",
+      "notReviewable": "Partnerprogrammi saab heaks kiita ainult heakskiidetud kirjega."
+    },
+    "fields": {
+      "languages": "Keeled",
+      "price": "Hind",
+      "contact": "Kontakt",
+      "services": "Teenused",
+      "places": "Piirkond"
+    },
+    "title": "Raamatupidajate kataloog – ülevaatus",
+    "description": "Uued ja muudetud kirjed jäävad kataloogist välja, kuni need heaks kiidad.",
+    "loadError": "Kirjeid ei õnnestunud laadida.",
+    "statusLabel": "Kirje olek",
+    "status": {
+      "pending": "Üle vaadata",
+      "approved": "Heaks kiidetud",
+      "rejected": "Tagasi lükatud",
+      "withdrawn": "Tagasi võetud"
+    },
+    "empty": "Siin pole midagi.",
+    "updated": "muudetud {date}",
+    "ico": "Ettevõtte kood",
+    "note": "Märkus raamatupidajale",
+    "notePlaceholder": "Valikuline. Tagasilükkamisel ütle, miks.",
+    "approve": "Kiida heaks",
+    "reject": "Lükka tagasi",
+    "approved": "Kirje heaks kiidetud.",
+    "rejected": "Kirje tagasi lükatud.",
+    "changed": "Raamatupidaja muutis vahepeal kirjet. Uus versioon on laaditud, vaata see uuesti üle.",
+    "failed": "Toiming ebaõnnestus",
+    "withdrawnHint": "Raamatupidaja võttis kirje tagasi. Saad selle uuesti üle vaadata, kui ta selle salvestab."
+  },
+  "accountantDirectory": {
+    "seoTitle": "Otsid raamatupidajat? Soovitatud raamatupidajad piirkondade kaupa",
+    "title": "Otsid raamatupidajat?",
+    "promo": {
+      "title": "Otsid raamatupidajat?",
+      "body": "Pole kellelegi oma eksporte saata? Meie nimekirjas on raamatupidajad piirkondade ja teenuste kaupa.",
+      "cta": "Leia raamatupidaja"
+    },
+    "lead": "Raamatupidajad ja raamatupidamisbürood, kes töötavad Billantaga. Vali piirkond ja teenus ning võta nendega otse ühendust.",
+    "filters": {
+      "label": "Filtreeri raamatupidajaid",
+      "region": "Piirkond",
+      "anyRegion": "Tšehhi ja Slovakkia",
+      "service": "Teenus",
+      "anyService": "Mis tahes teenus",
+      "apply": "Filtreeri",
+      "reset": "Tühjenda filtrid"
+    },
+    "count": "{n, plural, one {# raamatupidaja} other {# raamatupidajat}}",
+    "empty": "Sellele ei vasta veel keegi. Proovi teist piirkonda või teenust.",
+    "emptyAll": "Nimekiri alles algab. Lisame raamatupidajaid ükshaaval, igaühe pärast kontrolli.",
+    "remote": "Ka kaugtöö",
+    "languages": "Keeled",
+    "settings": {
+      "languages": "Keeled",
+      "website": "Veebisait",
+      "title": "Kirje raamatupidajate kataloogis",
+      "intro": "Raamatupidajat otsivad ettevõtted leiavad sind lehelt „Otsid raamatupidajat?“. Avaldame sinu kirje pärast kontrolli.",
+      "displayName": "Sinu nimi või büroo nimi",
+      "bio": "Paar sõna sinust",
+      "regions": "Piirkonnad, mida katad",
+      "remote": "Töötan ka kaugtööna",
+      "services": "Teenused",
+      "priceHint": "Hinnajuhis",
+      "priceHintPlaceholder": "nt alates 1500 CZK kuus",
+      "contactEmail": "E-post päringute jaoks",
+      "contactNote": "Täida e-post, veebisait või mõlemad. Need on avalikult nähtavad.",
+      "save": "Saada ülevaatamiseks",
+      "withdraw": "Eemalda nimekirjast",
+      "saved": "Saadetud ülevaatamiseks",
+      "withdrawn": "Kirje eemaldatud",
+      "editNote": "Iga muudatus läheb uuesti ülevaatamisele.",
+      "viewPage": "Vaata lehte",
+      "reviewNote": "Märkus meilt: {note}",
+      "status": {
+        "pending": "Ootab ülevaatamist",
+        "approved": "Avaldatud",
+        "rejected": "Pole heaks kiidetud",
+        "withdrawn": "Eemaldatud"
+      },
+      "errors": {
+        "services_required": "Vali vähemalt üks teenus.",
+        "languages_required": "Vali vähemalt üks keel.",
+        "region_required": "Vali piirkond või märgi kaugtöö.",
+        "contact_required": "Täida e-post või veebisait.",
+        "invalid_website": "Veebisait ei näe välja kehtiva aadressina.",
+        "generic": "Salvestamine ebaõnnestus. Proovi uuesti.",
+        "ico_required": "Lisa kõigepealt oma ettevõtte kood jaotises Seaded → Ettevõte."
+      },
+      "needIco": "Kataloogikirje vajab sinu ettevõtte koodi (IČO). Lisa see jaotises Seaded → Ettevõte."
+    },
+    "price": "Hind",
+    "contact": "Kontakt",
+    "website": "Veebisait",
+    "profile": {
+      "title": "Raamatupidaja profiil",
+      "description": "Sinu kirje avalikus raamatupidajate kataloogis ja raamatupidajate partnerprogramm. Kiidame mõlemad käsitsi heaks.",
+      "loadError": "Raamatupidaja profiili ei õnnestunud laadida.",
+      "partnerTitle": "Raamatupidajate partnerprogramm"
+    },
+    "partner": {
+      "profileLink": "Raamatupidaja profiil",
+      "errors": {
+        "ico_required": "Lisa kõigepealt oma ettevõtte kood jaotises Seaded → Ettevõte.",
+        "listing_required": "Saada kõigepealt oma kataloogikirje jaotises Raamatupidaja profiil.",
+        "generic": "Taotlust ei õnnestunud saata. Proovi uuesti."
+      },
+      "approved": "Sinu raamatupidajate partnerprogramm on heaks kiidetud. Krediidid klientide eest on samad mis tavalise soovituse puhul.",
+      "pending": "Sinu partnerprogrammi taotlus ootab heakskiitu. Vaatame selle üle koos sinu kataloogikirjega.",
+      "intro": "Partnerprogramm tähistab raamatupidajaid, keda oleme kontrollinud. Krediidid klientide eest on samad mis tavalise soovituse puhul. Ettevõtted leiavad sind raamatupidajate kataloogist ja klientidega töötad raamatupidaja rolli ja eksportide kaudu. Lülitame selle käsitsi sisse, kui oleme sinu kataloogikirje heaks kiitnud.",
+      "rejected": "Seekord me taotlust heaks ei kiitnud. Võid selle uuesti saata.",
+      "rejectedNote": "Me ei kiitnud taotlust heaks: {note}. Võid selle uuesti saata.",
+      "needListing": "Saada kõigepealt oma raamatupidajate kataloogi kirje.",
+      "ask": "Kandideeri raamatupidajate partnerprogrammi",
+      "sent": "Taotlus saadetud. Võtame pärast kontrolli ühendust."
+    },
+    "emailSubject": "Raamatupidamisteenuste päring ({site})",
+    "howTitle": "Kuidas raamatupidajad kataloogi pääsevad",
+    "howBody": "Raamatupidajad lisavad end ise jaotises Seaded → Raamatupidaja profiil ja me kiidame iga kirje enne avaldamist käsitsi heaks. Keegi ei maksa kataloogis olemise eest. Hinna ja tingimused lepid raamatupidajaga otse kokku; Billanta selles ei osale.",
+    "joinTitle": "Oled raamatupidaja?",
+    "joinBody": "Täida raamatupidaja profiil ja paku oma teenuseid ettevõtetele, kes arveldavad Billantaga.",
+    "joinCta": "Raamatupidajate programm",
+    "regions": {
+      "CZ-10": "Praha",
+      "CZ-20": "Kesk-Böömi piirkond",
+      "CZ-31": "Lõuna-Böömi piirkond",
+      "CZ-32": "Plzeňi piirkond",
+      "CZ-41": "Karlovy Vary piirkond",
+      "CZ-42": "Ústí nad Labemi piirkond",
+      "CZ-51": "Libereci piirkond",
+      "CZ-52": "Hradec Králové piirkond",
+      "CZ-53": "Pardubice piirkond",
+      "CZ-63": "Vysočina piirkond",
+      "CZ-64": "Lõuna-Moraavia piirkond",
+      "CZ-71": "Olomouci piirkond",
+      "CZ-72": "Zlíni piirkond",
+      "CZ-80": "Määri-Sileesia piirkond",
+      "SK-BL": "Bratislava piirkond",
+      "SK-TA": "Trnava piirkond",
+      "SK-TC": "Trenčíni piirkond",
+      "SK-NI": "Nitra piirkond",
+      "SK-ZI": "Žilina piirkond",
+      "SK-BC": "Banská Bystrica piirkond",
+      "SK-PV": "Prešovi piirkond",
+      "SK-KI": "Košice piirkond"
+    },
+    "services": {
+      "bookkeeping": "Raamatupidamine",
+      "tax_records": "Maksuarvestus (FIE-d)",
+      "tax_return": "Tulumaksudeklaratsioon",
+      "vat": "Käibemaksudeklaratsioonid ja aruanded",
+      "payroll": "Palgaarvestus ja personal",
+      "annual_accounts": "Aastaaruanne",
+      "advisory": "Maksunõustamine",
+      "startup": "Ettevõtte ja tegevusloa asutamine"
+    }
+  },
+  "demo": {
+    "cta": "Proovi demot",
+    "ctaHint": "Registreerumiseta, näidisettevõte 24 tunniks",
+    "meta": {
+      "title": "Tasuta arvelduse demo – proovi rakendust otse, registreerumiseta",
+      "description": "Ava näidisettevõte ja proovi arveldust otse: QR-maksetega arved, käibemaks, meeldetuletused, kulud ja raamatupidaja vaade. Ilma e-posti ja paroolita ning töö saad hiljem oma kontole üle viia."
+    },
+    "page": {
+      "eyebrow": "Demo, registreerumiseta",
+      "title": "Proovi {site}t näidisettevõttega",
+      "lead": "Vali ettevõtte tüüp ja oled mõne sekundiga rakenduses. Arved, kontaktid ja aruanded on juba täidetud ning saad kõike muuta, väljastada või kustutada.",
+      "points": {
+        "time": "Ettevõte kestab 24 tundi, seejärel kustutatakse see täielikult.",
+        "safe": "Kõik andmed on välja mõeldud. Midagi ei saadeta e-postiga ega võeta tasu.",
+        "keep": "Meeldib? Loo konto ja alusta oma ettevõttega.",
+        "empty": "Tahad alustada nullist? Vali tühi ettevõte ja vii oma töö pärast registreerumist oma kontole."
+      },
+      "pick": "Vali ettevõtte tüüp",
+      "allFeatures": "Kõik funktsioonid",
+      "faqTitle": "Demo KKK",
+      "faq": [
+        {
+          "q": "Kas demo jaoks pean registreeruma või e-posti andma?",
+          "a": "Ei. Vali ettevõtte tüüp ja oled mõne sekundiga rakenduses. Ilma e-posti, parooli või kaardita."
+        },
+        {
+          "q": "Kui kaua demo kestab?",
+          "a": "Näidisettevõte kestab 24 tundi. Seejärel kustutatakse see koos kõigega, mida selles lõid."
+        },
+        {
+          "q": "Kas saan proovida raamatupidaja või kolleegi vaadet?",
+          "a": "Jah. Demo ülemisel ribal vahetad omaniku, raamatupidaja ja ainult lugemisõigusega kolleegi vahel. Igal rollil on samad õigused nagu päris ettevõttes."
+        },
+        {
+          "q": "Kas saan alustada tühja ettevõttega?",
+          "a": "Jah. Vali alustamisel tühi ettevõte või kasuta demo ribal valikut „alusta tühja ettevõttega“. Saad ettevõtte ilma dokumentideta ja lood kõik ise."
+        },
+        {
+          "q": "Kas demo arved liiguvad minu kontole?",
+          "a": "Jah, kui lood konto otse demost. Pärast registreerumist pakume, et viime üle sinu loodud arved, kontaktid ja kulud. Arved saabuvad mustanditena, nii et väljastad need oma andmete ja numeratsiooniga."
+        },
+        {
+          "q": "Kas demost jõuab midagi päris inimesteni?",
+          "a": "Ei. Demo ei saada e-kirju, ei ühenda panka ega võta tasu. Kõik ettevõtted ja inimesed selles on välja mõeldud."
+        }
+      ]
+    },
+    "kinds": {
+      "cz_vat_sro": {
+        "title": "Tšehhi s.r.o., käibemaksukohustuslane",
+        "description": "Tšehhi osaühing käibemaksuga, arved CZK-s ja EUR-is, välismaised kliendid."
+      },
+      "cz_freelancer": {
+        "title": "Tšehhi vabakutseline, käibemaksuta",
+        "description": "FIE ilma käibemaksuta, lihtsad arved ja tulu ülevaade."
+      },
+      "cz_pausal": {
+        "title": "Tšehhi vabakutseline, pauškalmaks",
+        "description": "Pauškalmaksu režiim, tulupiiri jälgimine ja igakuised ettemaksed."
+      },
+      "sk_vat_sro": {
+        "title": "Slovakkia s.r.o., käibemaksukohustuslane",
+        "description": "Slovakkia ettevõte eurodes, Slovakkia käibemaksumäärade ja Slovakkia klientidega."
+      },
+      "sk_freelancer": {
+        "title": "Slovakkia vabakutseline, käibemaksuta",
+        "description": "Tõlkija ilma käibemaksuta, arved eurodes, kliendid ka Ühendkuningriigis ja USA-s."
+      },
+      "sk_vat_freelancer": {
+        "title": "Slovakkia vabakutseline, käibemaksukohustuslane",
+        "description": "Elektrik käibemaksuga, ehitustööde pöördmaksustamine ettevõtetele."
+      },
+      "intl_company": {
+        "title": "Ettevõte riigis {country}",
+        "description": "Väike ettevõte kohalike maksumääradega, arved kohalikus valuutas, kliendid kodu- ja välismaal."
+      },
+      "intl_freelancer": {
+        "title": "Vabakutseline riigis {country}",
+        "description": "FIE maksukohustuslaseks registreerimise piirist allpool, lihtsad arved kohalikus valuutas."
+      }
+    },
+    "country": {
+      "CZ": "Tšehhi",
+      "SK": "Slovakkia"
+    },
+    "start": "Ava demo",
+    "ctaCard": {
+      "button": "Ava demo",
+      "title": "Proovi seda demos otse",
+      "titleFeature": "Proovi funktsiooni {feature} demos otse",
+      "lead": "Andmetega täidetud näidisettevõte mõne sekundiga. Registreerumiseta.",
+      "leadView": "Demo avaneb otse vaates {role}, registreerumiseta.",
+      "buttonView": "Demo rollis {role}"
+    },
+    "starting": "Ettevõtte seadistamine…",
+    "banner": {
+      "label": "Demo",
+      "left": "Näidisettevõte, kustutatakse {time} pärast.",
+      "ai": "{n, plural, =0 {AI-päringuid pole enam jäänud} one {Jäänud # AI-päring} other {Jäänud # AI-päringut}}",
+      "register": "Loo konto ja hoia mu töö alles",
+      "restart": "Alusta uuesti",
+      "hours": "{h} h {m} min",
+      "minutes": "{m} min",
+      "viewAs": "Vaata kui:",
+      "empty": "Alusta tühja ettevõttega",
+      "emptyConfirm": "See avab uue, tühja näidisettevõtte ilma dokumentideta. Praegune demo jääb alles ainult kuni aegumiseni. Kas jätkata?"
+    },
+    "expired": {
+      "metaTitle": "Demo on lõppenud",
+      "title": "Näidisettevõtet enam ei ole",
+      "lead": "Demo kestab 24 tundi ja kustutatakse seejärel koos kõigi andmetega. Võid avada uue või luua oma konto.",
+      "again": "Ava uus demo",
+      "register": "Loo tasuta konto"
+    },
+    "publicNotice": "Näidisarve {site} demost. Ettevõte ja kõik andmed on välja mõeldud – ära maksa midagi.",
+    "watermark": "DEMO",
+    "errors": {
+      "demo_locked": "Ettevõtte identiteeti (nimi, IČO, KMKR number, aadress) demos muuta ei saa. Oma kontol saab.",
+      "demo_limit": "Demoettevõttel on piiratud arv kirjeid. Rohkemaks loo oma konto.",
+      "demo_disabled": "Seda ei saa demos proovida. See töötab sinu oma kontol.",
+      "demo_no_email": "Demo ei saada e-kirju. Arve saad alla laadida PDF-ina või avada selle lingi.",
+      "demo_ai_quota": "See demo on oma AI-päringud ära kasutanud.",
+      "demo_expired": "Demo on lõppenud ja ettevõte kustutati.",
+      "demo_signed_in": "Oled sisse logitud oma kontole. Demo avamiseks logi kõigepealt välja.",
+      "demo_ip_limit": "Sinu võrgust on täna juba palju demosid avatud. Proovi homme või loo konto.",
+      "demo_capacity": "Praegu töötab liiga palju demosid. Proovi hetke pärast uuesti.",
+      "demo_unavailable": "Demot ei õnnestunud praegu seadistada. Proovi uuesti.",
+      "rate_limited": "Liiga palju katseid. Proovi mõne minuti pärast uuesti.",
+      "invalid_role": "Seda rolli ei saa demos proovida.",
+      "invalid_country": "Demo pole selle riigi jaoks praegu saadaval."
+    },
+    "roles": {
+      "owner": {
+        "label": "Omanik",
+        "hint": "Näeb ja teeb kõike: arved, kulud, pank, aruanded ja ettevõtte seaded."
+      },
+      "accountant": {
+        "label": "Raamatupidaja",
+        "hint": "Töötab dokumentide, käibemaksu, eksportide ja aruannetega, kuid ei saa puudutada ettevõtte seadeid, meeskonda ega tellimust."
+      },
+      "viewer": {
+        "label": "Ainult lugemisõigusega kolleeg",
+        "hint": "Saab vaadata arveid ja aruandeid, kuid ei saa midagi väljastada ega kustutada."
+      }
+    },
+    "picker": {
+      "dataTitle": "Andmed",
+      "filled": "Näidisdokumentidega",
+      "empty": "Tühi ettevõte",
+      "filledHint": "Arved, kontaktid, kulud ja aruanded on juba täidetud.",
+      "emptyHint": "Ainult ettevõte ja selle seaded. Lood kõik ise, nt et see hiljem oma kontole üle viia.",
+      "viewTitle": "Vaata kui",
+      "businessTitle": "Äri tüüp",
+      "businessAuto": "Vasta ettevõttele",
+      "businessAutoHint": "Igal näidisettevõttel on sisse lülitatud see, mida tema äritüüp tavaliselt kasutab. Demos saad ka kõike muuta jaotises Seaded → Moodulid.",
+      "countryTitle": "Riik",
+      "countryHint": "Riik määrab valuuta, käibemaksumäärad, registrid ja dokumentide välimuse.",
+      "quickStart": "Alusta tunni demot",
+      "customize": "Muuda demo seadeid",
+      "packHint": "Ettevõtted riigis {country} on välja mõeldud. Valuuta, maksumäärad ja registrinumbrid järgivad selle riigi reegleid."
+    },
+    "transfer": {
+      "title": "Kas tuua oma töö demost üle?",
+      "lead": "Demos loodud arved, kontaktid ja kulud liiguvad sellesse ettevõttesse mustanditena. Näidisandmed jäävad demosse.",
+      "claim": "Too üle",
+      "dismiss": "Ei, aitäh",
+      "done": "Üle viidud {invoices, plural, one {# arve} other {# arvet}}, {contacts, plural, one {# kontakt} other {# kontakti}} ja {expenses, plural, one {# kulu} other {# kulu}}. Arved on sinu mustandite hulgas.",
+      "signupNote": "Pärast registreerumist pakume, et viime üle demos loodud arved, kontaktid ja kulud.",
+      "errors": {
+        "demo_transfer_invalid": "Ülekanne pole enam saadaval: demo on aegunud või seda on juba kasutatud.",
+        "forbidden": "Demoandmeid saab üle tuua ainult ettevõtte omanik või administraator.",
+        "generic": "Ülekanne ei õnnestunud praegu. Proovi uuesti."
+      }
+    },
+    "signOutAndStart": "Logi välja ja ava demo",
+    "audiences": {
+      "courses": "Seadistatud kursuse jaoks: tühi uus ettevõte, valmis esimeseks arveks.",
+      "coworkings": "Seadistatud kaastöötamiskeskuse liikmetele: vabakutseline näidisdokumentidega.",
+      "communities": "Seadistatud kogukonna liikmetele: vabakutseline pauškalmaksu režiimis.",
+      "expats": "Seadistatud inglise keeles töötavale vabakutselisele, näidisdokumentidega.",
+      "banks": "Seadistatud ettevõttele raamatupidaja ja pangasünkroonimisega.",
+      "schools": "Seadistatud tunni jaoks: tühi ettevõte ainult arveldusega.",
+      "creators": "Seadistatud sisuloojatele: vabakutseline pauškalmaksu režiimis.",
+      "events": "Seadistatud osalejatele: vabakutseline ainult arveldusega.",
+      "firstInvoice": "Seadistatud esimese arve jaoks: tühi käibemaksuta ettevõte, ainult arveldus.",
+      "beginners": "Seadistatud algajatele: FIE näidisdokumentidega.",
+      "advanced": "Seadistatud edasijõudnutele: käibemaksukohustuslane raamatupidaja ja pangasünkroonimisega."
+    },
+    "scenarios": {
+      "firstInvoice": "Seadistatud tunni jaoks: tühi ettevõte ilma dokumentideta. Alustad jaotises Kontaktid.",
+      "invoices": "Seadistatud tunni jaoks: ettevõte näidisarvetega. Alustad arvete loendist.",
+      "overdue": "Seadistatud tunni jaoks: ettevõte näidisarvetega. Alustad tähtaja ületanud arvetest.",
+      "registries": "Seadistatud tunni jaoks: ettevõte näidisdokumentide ja kontaktidega. Alustad arvete loendist.",
+      "vatInvoices": "Seadistatud tunni jaoks: käibemaksukohustuslane näidisdokumentidega. Alustad arvete loendist.",
+      "vatOverdue": "Seadistatud tunni jaoks: käibemaksukohustuslane näidisdokumentidega. Alustad tähtaja ületanud arvetest.",
+      "bank": "Seadistatud tunni jaoks: käibemaksukohustuslane siduda olevate pangatehingutega. Alustad jaotises Pank.",
+      "accountant": "Seadistatud tunni jaoks: käibemaksukohustuslasest ettevõte raamatupidaja pilgu läbi. Alustad jaotises Pank.",
+      "flatTax": "Seadistatud tunni jaoks: pauškalmaksu režiimis FIE näidisdokumentidega. Alustad arvete loendist."
+    }
+  },
+  "annualEstimate": {
+    "year": "Aasta",
+    "incomeCzk": "Aasta tulu (CZK)",
+    "incomeEur": "Aasta tulu (EUR)",
+    "income": "Tulu",
+    "expenses": "Kulud",
+    "actualMode": "Tegelikud kulud",
+    "actualExpenses": "Tegelikud kulud",
+    "start": "Tegevus aasta jooksul",
+    "startFull": "Terve aasta",
+    "startFrom": "Alates {date} ({months, plural, one {# kuu} other {# kuud}})",
+    "paidSocial": "Makstud sotsiaalkindlustus (valikuline)",
+    "paidHealth": "Makstud ravikindlustus (valikuline)",
+    "paidHint": "Selle aasta eest makstud ettemaksed. Täida need, et näha, mis on veel tasuda või enam makstud.",
+    "balance": "Tasuda (+) / enam makstud (−)",
+    "nextAdvance": "Uus igakuine ettemaks",
+    "total": "Maks + kindlustus kokku",
+    "paramsFallback": "Selle aasta parameetreid veel pole; kasutame aastat {year}.",
+    "downloadCsv": "Laadi CSV alla",
+    "csvName": "maksu-ja-kindlustuse-hinnang",
+    "resultTitle": "Hinnang",
+    "perMonth": "kuus",
+    "disclaimer": "Tulemus on ainult ligikaudne hinnang ega asenda raamatupidajat ega maksunõustajat. See arvestab ainult ettevõtlustulu koos maksumaksja põhisoodustuse või maksuvaba osaga ning ei arvesta lapsi, mahaarvamisi ega muud tulu. Enne kui selle põhjal midagi esitad või maksad, kontrolli oma raamatupidajaga või ametiasutuste veebisaitidel.",
+    "cz": {
+      "modes": {
+        "30": "Kulunorm 30 % – ettevõtte vara üürileandmine (max {cap} CZK)",
+        "40": "Kulunorm 40 % – vabad elukutsed, autoritasud (max {cap} CZK)",
+        "60": "Kulunorm 60 % – muud ettevõtlusvormid (max {cap} CZK)",
+        "80": "Kulunorm 80 % – käsitöö, põllumajandus (max {cap} CZK)"
+      },
+      "flatExpenses": "Kulunorm {rate} %",
+      "profit": "Kasum",
+      "taxBase": "Maksustatav tulu (ümardatud allapoole sadadeni)",
+      "taxCredit": "Maksumaksja soodustus",
+      "incomeTax": "Tulumaks",
+      "incomeTaxHint": "15 %, 23 % üle 36 keskmise palga. Rakendatakse ainult maksumaksja põhisoodustust, ilma laste, abikaasa või mahaarvamisteta.",
+      "social": "Sotsiaalkindlustus",
+      "socialHint": "29,2 % kasumi 55 %-st, vähemalt põhitegevuse miinimumbaas iga ettevõtluskuu kohta.",
+      "health": "Ravikindlustus",
+      "healthHint": "13,5 % kasumi 50 %-st, vähemalt pool keskmisest palgast iga ettevõtluskuu kohta.",
+      "params": "Aasta {year} puhul kasutame keskmist palka {wage} CZK, maksumaksja soodustust {credit} CZK ja sotsiaalkindlustuse miinimumbaasi {share} % keskmisest palgast (põhitegevus).",
+      "paramsShareChange": "Alates {month}/{year} langeb miinimum {share} %-ni (sotsiaalkindlustuse ettemaks vähemalt {advance} CZK).",
+      "startHint": "Kindlustuse miinimumbaasid arvestavad ainult ettevõtluskuid. Maksumaksja soodustus ja kulunormi ülempiir jäävad täies ulatuses."
+    },
+    "sk": {
+      "incomeTax": "Tulumaks",
+      "flatMode": "Kulunorm 60 % (max {cap})",
+      "actualHint": "Ilma makstud sotsiaal- ja ravikindlustuseta, see arvatakse maha eraldi.",
+      "flatExpenses": "Kulunorm 60 %",
+      "paidInsurance": "Makstud kindlustus",
+      "taxBase": "Maksustatav tulu",
+      "allowance": "Maksumaksja maksuvaba osa (nezdaniteľná časť)",
+      "taxable": "Maksustatav summa",
+      "incomeTaxReduced": "Tulumaks (15 %)",
+      "incomeTaxHint": "15 % tulu korral kuni 100 000 EUR (2024. aastal 60 000 EUR), muidu 19 % ja 25 % maksustatavalt tulult, mis ületab 176,8-kordset elatusmiinimumi. Alates 2026. aastast on astmed 19 % kuni 43 983 EUR, 25 % kuni 60 349 EUR, 30 % kuni 75 010 EUR ja 35 % sellest üle. Ilma lastetoetuse ja muude mahaarvamisteta.",
+      "health": "Aasta ravikindlustus",
+      "healthHint": "{rate} % arvestusbaasist (kasum jagatud 1,486-ga), vähemalt miinimumbaas iga ettevõtluskuu kohta.",
+      "social": "Sotsiaalkindlustus alates juulist {year}",
+      "socialNone": "puudub",
+      "socialHint": "Sotsiaalkindlustusamet (Sociálna poisťovňa) määrab selle sinu maksudeklaratsiooni põhjal: baas on kasum jagatud 1,486-ga ja kuude arvuga, miinimum- ja maksimumbaasi vahel. Tulupiirist allpool kohustust pole.",
+      "socialMicroHint": "Tulu on piirist ainult veidi kõrgem, seega kehtib alates juulist 2026 vähendatud mikromakse (mikroodvod).",
+      "total": "Aasta maks + kindlustus",
+      "totalHint": "Tulumaks, aasta ravikindlustus ja aasta jooksul makstud sotsiaalkindlustus.",
+      "params": "Aasta {year} puhul kasutame elatusmiinimumi {zm} ja kulunormi ülempiiri {cap}.",
+      "socialFallback": "Järgmise aasta sotsiaalkindlustuse parameetreid pole veel avaldatud; kasutame neid, mis kehtivad alates juulist {year}.",
+      "startHint": "Ravikindlustuse miinimumbaas arvestab ainult ettevõtluskuid. Kulunormi ülempiir ja maksuvaba osa jäävad täies ulatuses.",
+      "paidSocialHint": "Aasta jooksul makstud sotsiaalkindlustus. See vähendab maksustatavat tulu.",
+      "paidHealthHint": "Aasta jooksul makstud ravikindlustuse ettemaksed. Need vähendavad maksustatavat tulu ja tasaarveldatakse aastaarvestuses."
+    },
+    "csvNote": "Märkus",
+    "csvDisclaimer": "Ligikaudne hinnang ilma garantiita. See ei asenda maksudeklaratsiooni ega maksunõustajat. Kontrolli näitajaid enne kasutamist."
+  },
+  "unsubscribe": {
+    "title": "Loobu tellimusest",
+    "confirm": "Loobu tellimusest",
+    "intro": "Sa ei saa enam {what} ettevõtte {company} kohta. Muud e-kirjad tulevad edasi.",
+    "introNoCompany": "Sa ei saa enam {what}. Muud e-kirjad tulevad edasi.",
+    "done": "Valmis, oled tellimusest loobunud. Neid e-kirju me enam ei saada.",
+    "already": "Oled nendest e-kirjadest juba loobunud.",
+    "manage": "Logi sisse ja mine jaotisse <link>Seaded → E-posti teavitused</link>, et muuta teisi e-kirju.",
+    "types": {
+      "invoice_paid": "e-kirju makstud arvete kohta",
+      "invoice_viewed": "e-kirju avatud arvete kohta",
+      "invoice_overdue": "e-kirju tähtaja ületanud arvete kohta",
+      "reminder_sent": "e-kirju saadetud meeldetuletuste kohta",
+      "invoice_sent": "e-kirju saadetud arvete kohta",
+      "draft_ready": "e-kirju uute ülevaatamist vajavate mustandite kohta",
+      "bank_import": "e-kirju pangaväljavõtete impordi kohta",
+      "member_joined": "e-kirju uute meeskonnaliikmete kohta",
+      "quote_response": "e-kirju hinnapakkumiste vastuste kohta",
+      "buyer_details": "e-kirju klientide täidetud andmete kohta",
+      "weekly_digest": "iganädalast kokkuvõtet",
+      "all": "ühtegi valikulist e-posti teavitust",
+      "newsletter": "Billanta uudiseid maksu- ja arveldusmuudatuste kohta",
+      "bank_consent": "e-kirju pangakonto juurdepääsu aegumise kohta",
+      "vat_filing_due": "e-kirju käibemaksudeklaratsiooni tähtaegade kohta",
+      "feedback_status": "e-kirju sinu ideede ja teadete oleku kohta"
+    },
+    "errors": {
+      "invalid": "See link on vigane või puudulik. Proovi kopeerida kogu link e-kirjast.",
+      "unavailable": "Praegu ei õnnestunud tellimusest loobuda. Proovi hetke pärast uuesti."
+    }
+  },
+  "og": {
+    "sections": {
+      "compare": "Võrdlus",
+      "forAccountants": "Raamatupidajatele",
+      "partners": "Partnerid",
+      "directory": "Raamatupidajate kataloog",
+      "profile": "Ettevõtte profiil"
+    },
+    "services": "{n, plural, one {# teenus} other {# teenust}}",
+    "privateTitle": "Jagatud dokument",
+    "privateSubtitle": "Dokumendi nägemiseks ava link.",
+    "privateSection": "Privaatne link"
+  },
+  "blog": {
+    "seoTitle": "Blogi arveldusest, maksudest ja e-arveldusest",
+    "lead": "Maksutähtajad, seadusemuudatused ja praktilised juhendid vabakutselistele ja väikeettevõtetele Tšehhis ja Slovakkias.",
+    "empty": "Siin pole veel midagi. Esimesed artiklid on kirjutamisel.",
+    "read": "Loe artiklit",
+    "updated": "uuendatud {date}",
+    "sources": "Allikad",
+    "disclaimer": "See artikkel on kokkuvõte, mitte maksu- ega õigusnõuanne. Kontrolli allikaid või küsi maksunõustajalt enne, kui selle põhjal tegutsed.",
+    "ctaTitle": "Arveldus ilma peavaluta",
+    "ctaBody": "Billanta jälgib maksetähtaegu, QR-makseid ja eksporte sinu raamatupidajale. Alusta tasuta.",
+    "ctaButton": "Loo tasuta konto",
+    "aiAuto": "Selle artikli kirjutas AI meie enda andmete põhjal ja seda kontrolliti enne avaldamist ainult automaatselt. Kui märkad viga, <contact>anna meile teada</contact>.",
+    "aiReviewed": "See artikkel koostati AI abiga ja inimene vaatas selle enne avaldamist üle. Kui märkad viga, <contact>anna meile teada</contact>.",
+    "toc": "Sisukord"
+  },
+  "linkName": {
+    "title": "Kliendi link",
+    "label": "Lingi kohandatud nimi",
+    "placeholder": "nt veebi-uuendus",
+    "hint": "Ainult loetavuse jaoks. Lingi avab lõpus olev võti, nii et juba saadetud lingid töötavad edasi. Vaikimisi kuju jaoks jäta tühjaks.",
+    "save": "Salvesta",
+    "saved": "Lingi nimi salvestatud",
+    "cleared": "Link on tagasi vaikimisi kujul",
+    "invalid": "Kasuta tähti, numbreid või sidekriipse.",
+    "failed": "Salvestamine ebaõnnestus",
+    "copy": "Kopeeri",
+    "copied": "Link kopeeritud",
+    "rename": "Nimeta link ümber"
+  },
+  "classroom": {
+    "title": "Klassiruum",
+    "description": "Klassid, kus õpilased harjutavad arveldamist oma ettevõttega.",
+    "loadError": "Klassiruumi ei õnnestunud laadida. Proovi lehte uuesti laadida.",
+    "backToClasses": "Tagasi klasside juurde",
+    "rejected": {
+      "title": "Sinu taotlust ei kiidetud heaks",
+      "body": "Kui see oli viga, saada uus taotlus koos lingiga kooli veebisaidile või kirjuta meile."
+    },
+    "pending": {
+      "title": "Sinu taotlus ootab heakskiitu",
+      "body": "Kontrollime kooli {school}. Tavaliselt võtab see kuni ühe tööpäeva; tulemuse saad e-postiga."
+    },
+    "suspended": {
+      "title": "Kooli konto on peatatud",
+      "body": "Õpilased ei saa praegu klassidega liituda. Kui sa ei tea, miks, võta meiega ühendust."
+    },
+    "classes": {
+      "title": "Sinu klassid",
+      "empty": "Klasse veel pole. Loo esimene allpool.",
+      "students": "{n, plural, one {# õpilane} other {# õpilast}}",
+      "coTeaching": "kaasõpetaja",
+      "ended": "lõppenud, kustutatakse {date}",
+      "until": "kuni {date}"
+    },
+    "tracks": {
+      "basic": {
+        "title": "Põhitase",
+        "body": "Esimene arve, kontaktid ja käibemaksuta FIE. Põhikoolidele."
+      },
+      "standard": {
+        "title": "Standard",
+        "body": "Käibemaks, ettemaksuarved, kreeditarved, pank, kulud ja hinnapakkumised. Keskkoolidele ja ärikoolidele."
+      },
+      "advanced": {
+        "title": "Edasijõudnud",
+        "body": "Lisab pöördmaksustamise, välisvaluutad ja käibemaksuaruanded. Kõrgkoolidele, ülikoolidele ja kursustele."
+      }
+    },
+    "apply": {
+      "title": "Õpetaja registreerimine",
+      "intro": "Klassiruum on õpetajatele tasuta. Kui oleme kooli kontrollinud, saad luua klasse.",
+      "country": "Riik",
+      "countryCZ": "Tšehhi",
+      "countrySK": "Slovakkia",
+      "ico": "Kooli registrikood (IČO)",
+      "lookup": "Otsi",
+      "schoolName": "Kooli nimi",
+      "address": "Aadress",
+      "level": "Kooli tüüp",
+      "levels": {
+        "zs": "Põhikool",
+        "ss": "Keskkool",
+        "vos": "Kutsekõrgkool",
+        "vs": "Ülikool",
+        "course": "Kursus või muu haridus"
+      },
+      "webUrl": "Kooli veebisait",
+      "name": "Sinu nimi",
+      "subject": "Õppeaine",
+      "expectedStudents": "Ligikaudu mitu õpilast",
+      "terms": "Saates nõustud <link>koolide tingimustega</link>, sealhulgas andmetöötluslepinguga. Midagi pole vaja allkirjastada.",
+      "emailHint": "Kooli e-post kiirendab heakskiitu. Sama domeeni kolleegid pääsevad siis sisse ootamata.",
+      "submit": "Saada taotlus"
+    },
+    "create": {
+      "title": "Uus klass",
+      "name": "Klassi nimi",
+      "namePlaceholder": "nt 3A – majandus",
+      "track": "Tase",
+      "suggested": "soovitatud",
+      "kinds": "Ettevõttetüübid õpilastele",
+      "kindsHint": "Iga õpilane valib liitumisel ühe. Kui on ainult üks, pole midagi valida.",
+      "language": "Keel",
+      "endsAt": "Õpe lõpeb",
+      "endsAtHint": "Pärast seda on klass 30 päeva ainult lugemiseks ja seejärel kustutatakse. Õppeaasta lõpu jaoks jäta tühjaks.",
+      "seeded": "Alusta näidisandmetega",
+      "seededHint": "Ettevõte saab harjutamiseks mõned kliendid ja arved. Muidu alustab see tühjalt.",
+      "submit": "Loo klass"
+    },
+    "detail": {
+      "retention": {
+        "endsAt": "Õpe lõpeb",
+        "title": "Klassi eluiga",
+        "deletesAt": "Kustutatakse",
+        "body": "Pärast lõppu jäävad õpilaste ettevõtted 30 päevaks vaadatavaks ja seejärel kustutatakse. Saadame sulle e-kirja kuu ja nädal enne õppe lõppu.",
+        "pickDate": "Uus lõppkuupäev (valikuline)",
+        "extend": "Pikenda õppeaasta võrra",
+        "extendTo": "Pikenda valitud kuupäevani",
+        "extended": "Klassi on pikendatud.",
+        "download": "Laadi edenemine alla (CSV)"
+      },
+      "copied": "Kopeeritud.",
+      "owner": "Loonud {name}",
+      "endedTitle": "Õpe on lõppenud",
+      "endedBody": "Klass on nüüd ainult lugemiseks. See kustutatakse {date}, kui sa seda ei pikenda.",
+      "join": {
+        "title": "Liitumiskood",
+        "body": "Õpilased avavad lingi või sisestavad koodi aadressil /join. Neil pole vaja e-posti ega parooli.",
+        "copy": "Kopeeri link",
+        "rotate": "Uus kood",
+        "rotateConfirm": "Vana kood lakkab töötamast. Klassis juba olevaid õpilasi see ei mõjuta. Kas jätkata?",
+        "open": "Liitumine on avatud ({n} / {max})"
+      },
+      "students": {
+        "newCode": "Uus kood",
+        "title": "{n, plural, one {Õpilased (#)} other {Õpilased (#)}}",
+        "empty": "Keegi pole veel liitunud. Saada õpilastele link või kood.",
+        "nickname": "Hüüdnimi",
+        "code": "Isiklik kood",
+        "open": "Ava ettevõte",
+        "newCodeConfirm": "Kas luua õpilasele {name} uus isiklik kood? Vana lakkab töötamast ja õpilane logitakse välja.",
+        "newCodeTitle": "Uus isiklik kood",
+        "newCodeBody": "Anna see õpilasele. Ta sisestab selle aadressil /join valiku „Mul on isiklik kood“ all.",
+        "remove": "Eemalda",
+        "removeConfirm": "Kas eemaldada {name} koos tema ettevõttega? Seda ei saa tagasi võtta.",
+        "kinds": "Ettevõttetüübid: {kinds}"
+      },
+      "teachers": {
+        "remove": "Eemalda",
+        "title": "Õpetajad",
+        "ownerLabel": "omanik",
+        "pick": "Vali kolleeg",
+        "add": "Lisa kaasõpetaja",
+        "none": "Sinu koolist pole siin veel kedagi teist. Kolleegi saad kutsuda klassi ülevaatest."
+      },
+      "delete": {
+        "title": "Kustuta klass",
+        "submit": "Kustuta klass",
+        "body": "Kustutab klassi ja iga õpilase ettevõtte. Seda ei saa tagasi võtta.",
+        "confirm": "Kas tõesti kustutada {name} ja kõigi selle õpilaste ettevõtted?"
+      }
+    },
+    "invite": {
+      "title": "Kutsu kolleeg",
+      "body": "Kolleeg koolist {school} saab heakskiidetud õpetajaks kohe, kui ta registreerub.",
+      "placeholder": "kolleeg@kool.ee",
+      "submit": "Saada kutse",
+      "sent": "Kutse saadetud."
+    },
+    "groups": {
+      "companies": {
+        "open": "Ava ettevõte",
+        "title": "Rohkem ettevõtteid",
+        "body": "Õpilasel või meeskonnal võib olla veel üks ettevõte, näiteks tarnija klient. See täidetakse nagu õpilaste ettevõtted ja kustutatakse koos klassiga.",
+        "empty": "Muid ettevõtteid veel pole.",
+        "owner": "Kellele",
+        "kind": "Ettevõtte tüüp",
+        "label": "Ettevõtte nimi (valikuline)",
+        "create": "Loo ettevõte",
+        "created": "Ettevõte on loodud.",
+        "delete": "Kustuta ettevõte",
+        "deleteConfirm": "Kas kustutada ettevõte {name}? Seda ei saa tagasi võtta.",
+        "progress": "{n} / {max} tehtud"
+      },
+      "accountants": {
+        "remove": "Eemalda",
+        "title": "Õpilased raamatupidajatena",
+        "body": "Õpilasest saab klassi teise ettevõtte raamatupidaja ja ta lülitub sellele nagu oma ettevõttele. Režiim määrab, mida ta seal teha tohib.",
+        "empty": "Keegi ei pea veel teise ettevõtte raamatupidamist.",
+        "student": "Õpilane",
+        "company": "Ettevõte",
+        "mode": "Režiim",
+        "assign": "Määra",
+        "row": "{student} peab raamatupidamist: {company}",
+        "modes": {
+          "review": {
+            "title": "Ülevaatus",
+            "hint": "Raamatupidaja näeb kõike, kuid ei muuda midagi. Sobib klassikaaslase dokumentide kontrollimiseks."
+          },
+          "bookkeeper": {
+            "title": "Raamatupidaja",
+            "hint": "Raamatupidaja registreerib kulud, panga ja aruanded ning ainult loeb arveid. Omanik väljastab need."
+          },
+          "full": {
+            "title": "Täielik juurdepääs",
+            "hint": "Raamatupidaja võib teha kõike, mida omanik, sealhulgas arveid väljastada ja tühistada."
+          }
+        }
+      },
+      "teamOwner": "Meeskond {name}",
+      "teams": {
+        "title": "Meeskonnad",
+        "body": "Meeskonna liikmed töötavad ühes jagatud ettevõttes. Iga õpilane saab olla kõige rohkem ühes meeskonnas.",
+        "empty": "Meeskondi veel pole.",
+        "name": "Meeskonna nimi",
+        "create": "Loo meeskond",
+        "addMember": "Lisa õpilane",
+        "removeMember": "Eemalda {name} meeskonnast",
+        "delete": "Kustuta meeskond",
+        "deleteConfirm": "Kas kustutada meeskond {name} ja selle ettevõtted? Õpilased jäävad oma ettevõtete juurde."
+      },
+      "partners": {
+        "title": "Äripartnerid",
+        "body": "Kaks klassi ettevõtet lisavad teineteise kontaktideks, et saaksid üksteisele arveid esitada. Teine ettevõte registreerib siis partneri arve kuluna.",
+        "a": "Esimene ettevõte",
+        "b": "Teine ettevõte",
+        "submit": "Ühenda",
+        "done": "{n, plural, =0 {Ettevõtted tunnevad juba teineteist.} one {Lisatud # kontakt.} other {Lisatud # kontakti.}}"
+      }
+    },
+    "milestones": {
+      "contact_created": "Kontakt",
+      "invoice_issued": "Arve",
+      "invoice_vat": "Käibemaksuga arve",
+      "invoice_foreign_currency": "Välisvaluuta",
+      "invoice_reverse_charge": "Pöördmaksustamine",
+      "proforma_converted": "Ettemaksuarve → arve",
+      "quote_created": "Hinnapakkumine",
+      "credit_note_issued": "Kreeditarve",
+      "invoice_paid": "Makse",
+      "bank_matched": "Seotud makse",
+      "expense_recorded": "Kulu",
+      "recurring_created": "Korduv arve",
+      "time_logged": "Tööajaleht"
+    },
+    "banner": {
+      "student": "{nickname} · klass {className}",
+      "teacher": "Õpilase {nickname} ettevõte · klass {className}",
+      "practice": "Harjutusettevõte; midagi ei saadeta päriselt. Kustutatakse {date}.",
+      "ended": "Klass on lõppenud. Saad endiselt ringi vaadata ja PDF-e alla laadida, kuid midagi muuta ei saa. Kustutatakse {date}.",
+      "showCode": "Näita isiklikku koodi",
+      "leave": "Logi välja",
+      "leaveConfirm": "Kas logida välja? Saad tagasi tulla oma isikliku koodiga.",
+      "backToClass": "Tagasi klassi",
+      "team": "Meeskond {team} · klass {className}",
+      "teacherTeam": "Meeskonna {team} ettevõte · klass {className}",
+      "teamName": "meeskond {team}",
+      "accountant": "Pead raamatupidamist: {who} · klass {className}",
+      "modes": {
+        "review": "Sa ainult kontrollid: näed kõike ja ei muuda midagi.",
+        "bookkeeper": "Registreerid kulud ja maksed ning valmistad ette aruanded. Arved väljastab omanik.",
+        "full": "Ajad kogu ettevõtte paberitööd, kaasa arvatud arved."
+      }
+    },
+    "errors": {
+      "generic": "Midagi läks valesti. Proovi uuesti.",
+      "classroom_already_teacher": "See konto on juba registreeritud õpetajana.",
+      "classroom_application_pending": "Sinu taotlus juba ootab heakskiitu.",
+      "classroom_too_many_applications": "Sellelt kontolt on liiga palju taotlusi. Proovi hiljem uuesti.",
+      "classroom_too_many_invites": "Oled täna kutsunud liiga palju kolleege. Proovi homme uuesti.",
+      "classroom_not_teacher": "Seda saab teha ainult heakskiidetud õpetaja.",
+      "classroom_class_limit": "Oled jõudnud aktiivsete klasside piirini. Kustuta mõni vanem või lase sel lõppeda.",
+      "classroom_invalid_end": "Lõppkuupäev peab olema tulevikus ja kõige rohkem 13 kuu kaugusel.",
+      "classroom_owner_only": "Seda saab teha ainult klassi loonud õpetaja.",
+      "classroom_invalid_teacher": "Seda kolleegi ei saa lisada. Ta peab olema sama kooli heakskiidetud õpetaja.",
+      "classroom_school_suspended": "Kooli konto on peatatud. Võta meiega ühendust.",
+      "classroom_not_found": "Klassi või õpilast enam ei ole.",
+      "classroom_ended": "Klass on lõppenud ja nüüd ainult lugemiseks.",
+      "not_found": "Ei leitud.",
+      "forbidden": "Sul pole selleks õigust.",
+      "classroom_closed": "Klass on lõppenud või peatatud; selles ei saa midagi uut luua.",
+      "classroom_invalid_kind": "Klass ei kasuta seda ettevõttetüüpi.",
+      "classroom_unavailable": "Ettevõtet ei õnnestunud praegu täita. Proovi uuesti.",
+      "classroom_team_limit": "Klassis on juba maksimaalne arv meeskondi.",
+      "classroom_team_name_taken": "Klassis on juba selle nimega meeskond.",
+      "classroom_team_taken": "Õpilane on juba teises meeskonnas.",
+      "classroom_team_full": "Meeskond on täis.",
+      "classroom_team_empty": "Meeskonnas pole veel liikmeid. Lisa kõigepealt keegi.",
+      "classroom_company_limit": "Rohkem ettevõtteid ei saa luua. Õpilasel või meeskonnal võib olla kõige rohkem kolm.",
+      "classroom_company_owner": "Vali õpilane või meeskond.",
+      "classroom_partner_same": "Vali kaks erinevat ettevõtet.",
+      "classroom_accountant_member": "Õpilane on selles ettevõttes juba omaniku või meeskonnaliikmena.",
+      "classroom_accountant_limit": "Õpilane peab juba raamatupidamist lubatud arvu ettevõtete jaoks.",
+      "classroom_invalid_mode": "Klass ei luba seda režiimi."
+    }
   }
 }
