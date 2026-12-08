@@ -340,6 +340,396 @@
       "yourCountry": "Dit land: {country}."
     }
   },
+  "dashboard": {
+    "title": "Oversigt",
+    "noTenant": "Gør først opsætningen af din virksomhed færdig, så vises din oversigt her.",
+    "loadError": "Oversigten kunne ikke indlæses. Prøv at genindlæse siden.",
+    "greeting": "Hej, {name}",
+    "newInvoice": "Ny faktura",
+    "customize": "Tilpas",
+    "showAll": "Vis alle",
+    "recent": "Seneste bilag",
+    "overdueTitle": "Forfaldne ({count})",
+    "dueOn": "forfalder {date}",
+    "topCustomers": "Største kunder",
+    "topCustomersHint": "seneste 12 måneder",
+    "foreignNote": "{count, plural, one {# bilag i fremmed valuta er} other {# bilag i fremmed valuta er}} ikke med i totalerne.",
+    "emptyTitle": "Intet her endnu",
+    "emptyHint": "Udsted din første faktura, så fyldes oversigten med omsætning, et diagram og kunder.",
+    "chart": {
+      "title": "Omsætning og udgifter",
+      "hint": "Seneste 12 måneder, ekskl. moms",
+      "revenue": "Omsætning",
+      "expenses": "Udgifter"
+    },
+    "cards": {
+      "revenue_month": {
+        "label": "Omsætning denne måned",
+        "sub": "Udstedte fakturaer ekskl. moms"
+      },
+      "unpaid": {
+        "label": "Ubetalt",
+        "sub": "{count, plural, one {# faktura} other {# fakturaer}} venter på betaling"
+      },
+      "overdue": {
+        "label": "Forfaldne",
+        "sub": "{count, plural, =0 {Alt er i orden} one {# faktura} other {# fakturaer}}"
+      },
+      "expenses_month": {
+        "label": "Udgifter denne måned",
+        "sub": "Modtagne bilag"
+      },
+      "revenue_year": {
+        "label": "Omsætning i år",
+        "sub": "År til dato"
+      },
+      "drafts": {
+        "label": "Udkast",
+        "sub": "Venter på udstedelse"
+      },
+      "profit_month": {
+        "label": "Overskud denne måned",
+        "sub": "Omsætning minus udgifter"
+      },
+      "vat_month": {
+        "label": "Moms denne måned",
+        "sub": "Udgående moms – se eksporter"
+      },
+      "due_soon": {
+        "label": "Forfalder inden for 7 dage",
+        "sub": "{count, plural, =0 {Intet presserende} one {# faktura} other {# fakturaer}}"
+      },
+      "unviewed": {
+        "label": "Uåbnede fakturaer",
+        "sub": "Sendt, endnu ikke åbnet af kunden"
+      },
+      "missing_receipts": {
+        "label": "Udgifter uden bilag",
+        "sub": "Intet bilag uploadet"
+      }
+    },
+    "tiles": {
+      "new_invoice": "Ny faktura",
+      "new_proforma": "Proformafaktura",
+      "new_quote": "Tilbud",
+      "new_expense": "Ny udgift",
+      "templates": "Skabeloner",
+      "bulk": "Massefakturering",
+      "new_contact": "Kontakter",
+      "bank": "Bank",
+      "exports": "Eksporter til revisor",
+      "scan_invoice": "Scan en faktura (QR)",
+      "dictate_invoice": "Indtal en faktura",
+      "calendar_feed": "Frister i din kalender",
+      "public_profile": "Offentlig virksomhedsprofil",
+      "migration": "Skift fra et andet system",
+      "bank_sync": "Bank- og PayPal-betalinger"
+    },
+    "sections": {
+      "showChart": "Diagram over omsætning og udgifter",
+      "showTopCustomers": "Største kunder",
+      "showRecent": "Seneste bilag",
+      "showDueSoon": "Fakturaer, der snart forfalder",
+      "showTaxDeadlines": "Skattefrister",
+      "showFxRates": "ČNB-valutakurser"
+    },
+    "customizeCards": "Talkort",
+    "customizeTiles": "Hurtige handlinger",
+    "customizeSections": "Sektioner",
+    "customizeReset": "Gendan anbefalet",
+    "customizeSaved": "Oversigten er gemt",
+    "customizeFailed": "Gemning mislykkedes: {reason}",
+    "moveUp": "Flyt op",
+    "moveDown": "Flyt ned",
+    "cancel": "Annullér",
+    "save": "Gem",
+    "dueSoonTitle": "Forfalder inden for 7 dage ({count})",
+    "taxDeadlines": {
+      "title": "Kommende skattefrister",
+      "hint": "De næste 45 dage fra skatteforvaltningens kalender; forsikringsacontoer beregnes. Afkryds det, du har betalt eller indsendt.",
+      "daysLeft": "{count, plural, =0 {i dag} one {i morgen} other {om # dage}}",
+      "customizeTitle": "Frister, der skal holdes øje med",
+      "customizeHint": "Der vises kun frister for din momsstatus og din retlige form. Kvartalsvise momsbetalere afkrydser den kvartalsvise.",
+      "kinds": {
+        "vat_monthly": "Momsangivelse og kontrolerklæring (månedlig)",
+        "vat_quarterly": "Momsangivelse og kontrolerklæring (kvartalsvis)",
+        "control_statement": "Kontrolerklæring (månedlig)",
+        "vat_identified": "Momsangivelse (identificeret person)",
+        "ec_sales_list": "EU-salgsliste",
+        "health": "Acontobidrag til sygesikring for selvstændige",
+        "social": "Acontobidrag til socialsikring for selvstændige",
+        "income_tax": "Selvangivelse",
+        "overviews": "Årsopgørelser for social- og sygesikring",
+        "road_tax": "Vejafgift",
+        "property_tax": "Ejendomsskat",
+        "vat_other": "Moms: OSS, CESOP og andre indberetninger",
+        "flat_tax": "Aconto for paušální daň",
+        "payroll": "Indeholdelse af skat for ansatte"
+      },
+      "sourceOfficial": "Skattefrister: officiel kalender",
+      "sourceLocal": "Skatteforvaltningens kalender kunne ikke indlæses lige nu; fristerne er beregnet ud fra loven.",
+      "prepareXml": "Forbered XML",
+      "amountsTitle": "Forventede beløb",
+      "amountsHint": "Din månedlige arbejdsgiverbetaling, vist ved siden af fristen.",
+      "bookExpense": "Bogfør som udgift",
+      "fillAmount": "Tilføj beløb",
+      "onlyIfForeignPurchase": "Kun hvis du har købt tjenesteydelser i udlandet den måned (f.eks. annoncer).",
+      "onlyIfEuSales": "Kun hvis du har faktureret en tjenesteydelse til en virksomhed i et andet EU-land den måned.",
+      "advancesInSettings": "Acontobetalinger til socialsikring, sygesikring og paušální daň indstilles efter periode under Virksomhedsoplysninger.",
+      "editAdvances": "Redigér acontobetalinger",
+      "manualKindsHint": "Afkryds selv ansatte, vejafgift og ejendomsskat.",
+      "regimeUnknown": "Vi ved ikke, om du er i ordningen med paušální daň, så vi holder øje med de almindelige forsikringsacontoer.",
+      "regimeAnswer": "Svar i indstillingerne",
+      "nothingOpen": "Intet forfalder de kommende dage.",
+      "markDone": "Markér som udført: {kind}, {date}",
+      "markDoneTitle": "Betalt / indsendt",
+      "markOpen": "Markér som ikke udført: {kind}, {date}",
+      "markOpenTitle": "Fortryd",
+      "markedDone": "Markeret som udført",
+      "markedOpen": "Markeret som ikke udført",
+      "menu": "Flere muligheder",
+      "muteStandingOrder": "Jeg betaler via fast overførsel – stop påmindelserne",
+      "muteKind": "Stop med at minde mig om dette",
+      "muteHint": "Den forsvinder fra oversigten og den ugentlige e-mail. Du kan slå den til igen når som helst.",
+      "mutedToast": "{kind}: påmindelser slået fra",
+      "unmutedToast": "{kind}: påmindelser slået til igen",
+      "saveFailed": "Kunne ikke gemmes, prøv igen.",
+      "doneTitle": "Udført",
+      "mutedTitle": "Ingen påmindelser",
+      "unmute": "Mind mig om det",
+      "manageInSettings": "Skift under Indstillinger → Notifikationer",
+      "hiddenLink": "{count, plural, =0 {Frister uden påmindelser} one {# skjult} other {# skjulte}}",
+      "hideHidden": "Skjul",
+      "packHint": "Frister for de næste 45 dage fra dit lands officielle kilder. Billanta ved ikke, hvor ofte du indberetter, så alle muligheder vises. Slå det fra, der ikke gælder dig, og afkryds det, du har indsendt.",
+      "packSource": "Kilde: {source} (tjekket {checked})",
+      "pack": {
+        "period": "Periode {from} – {to}",
+        "estimated": "Anslået dato, som skattemyndigheden bekræfter hvert år",
+        "customizeHint": "Der vises kun de frister i dit land, der vedrører dig. Mindre almindelige muligheder starter uden flueben; afkryds dem, hvis de gælder dig."
+      }
+    },
+    "fxRates": {
+      "title": "ČNB-valutakurser",
+      "hint": "ČNB-kursen for den valgte dag, som bruges til at omregne fakturaer i fremmed valuta til CZK. Procenten er ændringen over en uge.",
+      "customizeTitle": "Valutaer i ČNB-kurserne",
+      "weekChange": "Ændring over 7 dage",
+      "weekShort": "/ uge",
+      "date": "Dag",
+      "publishedOn": "Kurs fra {date}",
+      "fallbackNote": "ČNB offentliggjorde ingen kurs for den valgte dag",
+      "unavailable": "Kurserne for denne dag kunne ikke indlæses.",
+      "converter": "Omregn til CZK",
+      "amount": "Beløb",
+      "currency": "Valuta",
+      "add": "Tilføj valuta",
+      "remove": "Fjern {code}",
+      "limit": "Op til {max} valutaer."
+    },
+    "usage": {
+      "title": "Anbefalet ud fra det, du bruger",
+      "newAccount": "Intet her endnu, så du ser grundlayoutet.",
+      "currencies": "Du fakturerer i {list}",
+      "onlyHome": "Du fakturerer kun i {currency}",
+      "expenses": "du registrerer udgifter",
+      "noExpenses": "ingen udgifter registreret endnu",
+      "paypal": "PayPal forbundet",
+      "bank": "bank forbundet",
+      "proformas": "du udsteder proformafakturaer",
+      "quotes": "du sender tilbud"
+    },
+    "dragToReorder": "Træk for at ændre rækkefølgen",
+    "exportsCta": "Eksporter til revisor",
+    "emptyHintReadOnly": "Der er ingen bilag endnu. Når virksomheden udsteder sin første faktura, ser du omsætning, et diagram og kunder her.",
+    "sealedNote": "{count, plural, one {# bilag med krypterede beløb er} other {# bilag med krypterede beløb er}} ikke med i totalerne."
+  },
+  "invoices": {
+    "hover": {
+      "fx": "≈ {amount} ({source}-kurs {rate} {pair} pr. {date})",
+      "fxNoDate": "≈ {amount} ({source}-kurs {rate} {pair})",
+      "fxAnnual": "≈ {amount} (fast kurs {rate} {pair} for {year})",
+      "fxManual": "≈ {amount} (kurs {rate} {pair})",
+      "breakdown": "Netto {base} + moms {vat}",
+      "loading": "Indlæser…",
+      "error": "Oversigten kunne ikke indlæses.",
+      "ico": "Virksomhedsnummer",
+      "count": "{count, plural, one {# faktura} other {# fakturaer}}",
+      "none": "Ingen udstedte fakturaer endnu.",
+      "invoiced": "Faktureret",
+      "unpaid": "Ubetalt",
+      "overdue": "Forfaldent",
+      "last": "Seneste faktura",
+      "open": "Åbn kontakt"
+    },
+    "title": "Fakturaer",
+    "description": "Alle udstedte og igangværende fakturaer.",
+    "newInvoice": "Ny faktura",
+    "empty": "Der er ingen fakturaer endnu.",
+    "columns": {
+      "number": "Nummer",
+      "contact": "Kontakt",
+      "amount": "Beløb",
+      "currency": "Valuta",
+      "status": "Status",
+      "dueDate": "Forfaldsdato",
+      "actions": "Handlinger"
+    },
+    "status": {
+      "draft": "Udkast",
+      "pending_review": "Venter på gennemsyn",
+      "issued": "Udstedt",
+      "paid": "Betalt",
+      "cancelled": "Annulleret"
+    },
+    "aiDisclaimer": "Oprettet ud fra en talebesked – gennemgå alle oplysninger, før du udsteder.",
+    "unnumbered": "Nummeret tildeles ved udstedelse",
+    "noDueDate": "Ingen forfaldsdato endnu",
+    "noTenant": "Din konto er endnu ikke knyttet til et arbejdsområde. Kontakt support.",
+    "loadError": "Fakturaerne kunne ikke indlæses lige nu. Prøv igen om lidt.",
+    "duplicate": "Duplikér",
+    "view": {
+      "saveView": "Gem visning",
+      "saveHint": "Gemmer de aktuelle filtre, kolonner og sortering under et navn, du vælger.",
+      "viewName": "Navn på visning",
+      "save": "Gem",
+      "cancel": "Annullér",
+      "saved": "Visningen „{name}“ er gemt",
+      "applyView": "Anvend visning",
+      "deleteView": "Slet visningen {name}",
+      "customize": "Tilpas",
+      "customizeTitle": "Hurtigfiltre",
+      "customizeHint": "Vælg, hvilke chips der vises over listen. En skjult chip vises stadig, mens den er aktiv. Gælder for denne browser.",
+      "presetChips": "Hurtigvalg",
+      "statusChips": "Statusser",
+      "presets": {
+        "thisMonth": "Denne måned",
+        "lastMonth": "Sidste måned",
+        "thisQuarter": "Dette kvartal",
+        "thisYear": "I år",
+        "lastYear": "Sidste år",
+        "eur": "I euro",
+        "unsent": "Udstedt, ikke sendt",
+        "today": "I dag",
+        "yesterday": "I går",
+        "thisWeek": "Denne uge",
+        "lastWeek": "Sidste uge",
+        "last7": "Seneste 7 dage",
+        "last30": "Seneste 30 dage",
+        "last90": "Seneste 90 dage",
+        "lastQuarter": "Sidste kvartal",
+        "last12Months": "Seneste 12 måneder",
+        "overdue30": "Over 30 dage forfalden",
+        "partial": "Delvist betalt"
+      },
+      "inlineActions": "Handlinger i rækken",
+      "inlineActionsHint": "Viser ikoner for de mest almindelige handlinger ved siden af ⋯.",
+      "sortBy": "Sortér (klik igen for at vende, en tredje gang for at rydde)",
+      "resetSort": "Ryd sortering",
+      "sortLabel": "Sortér",
+      "sort": {
+        "default": "Senest oprettet",
+        "issueDate_desc": "Senest udstedt",
+        "issueDate_asc": "Ældst udstedt",
+        "createdAt_asc": "Først oprettet",
+        "dueDate_asc": "Forfalder først",
+        "dueDate_desc": "Forfalder sidst",
+        "overdue_desc": "Mest forfalden",
+        "total_desc": "Højeste beløb",
+        "total_asc": "Laveste beløb",
+        "amountDue_desc": "Mest tilbage at betale",
+        "totalWithoutVat_desc": "Højeste nettobeløb",
+        "customer_asc": "Kunde A–Å",
+        "customer_desc": "Kunde Å–A",
+        "number_desc": "Nummer faldende",
+        "number_asc": "Nummer stigende",
+        "paidAt_desc": "Senest betalt",
+        "sentAt_desc": "Senest sendt",
+        "taxableDate_desc": "Nyeste afgiftspligtige tidspunkt",
+        "variableSymbol_asc": "Variabelt symbol",
+        "status_asc": "Efter status",
+        "type_asc": "Efter bilagstype"
+      }
+    },
+    "sendBlocked": {
+      "EMAIL_DAILY_LIMIT": "Du har nået dagens grænse for e-mails. Nye konti har en lavere grænse den første uge; du kan sende igen i morgen eller dele linket eller PDF'en i stedet.",
+      "EMAIL_PAUSED": "Afsendelse af e-mails er sat på pause, fordi flere modtagere har anmeldt dine bilag som uopfordrede. Kontakt support, så gennemgår vi det.",
+      "ACCOUNT_SUSPENDED": "Kontoen er suspenderet på grund af mistanke om misbrug. Kontakt support."
+    },
+    "buyerDetails": {
+      "badge": {
+        "waiting": "Venter på kundens oplysninger",
+        "submitted": "Kunden har udfyldt oplysninger"
+      },
+      "button": "Bed kunden om at udfylde sine oplysninger",
+      "dialogTitle": "Lad kunden udfylde sine oplysninger",
+      "dialogHint": "Kunden får et link, hvor de ser linjerne og beløbet og udfylder navn, adresse og virksomheds- eller momsnummer. Oplysningerne lægges i dine kontakter, og intet, du har gemt, overskrives.",
+      "emailLabel": "Kundens e-mail",
+      "emailPlaceholder": "navn@firma.dk",
+      "emailHint": "Lad feltet være tomt, hvis du bare vil kopiere linket og sende det selv.",
+      "autoIssue": "Udsted og send fakturaen automatisk, når den er udfyldt",
+      "autoIssueHint": "Kun når oplysningerne ikke er i konflikt med den gemte kontakt. Ellers venter udkastet på dig.",
+      "replaceNote": "Et nyt link erstatter det gamle, som holder op med at virke.",
+      "sendEmail": "Send e-mail",
+      "createLink": "Opret link",
+      "close": "Luk",
+      "copied": "Linket er kopieret.",
+      "copyPrompt": "Kopiér linket:",
+      "emailed": "Vi har sendt linket til {email}.",
+      "cancelled": "Linket er lukket.",
+      "failed": "Mislykkedes",
+      "waitingTitle": "Venter på kundens oplysninger",
+      "waitingEmail": "Linket er sendt til {email}.",
+      "waitingLink": "Linket er klar til deling.",
+      "waitingAuto": "Når det er udfyldt, udstedes og sendes fakturaen automatisk.",
+      "waitingManual": "Når det er udfyldt, giver vi dig besked, og du udsteder selv fakturaen.",
+      "copyLink": "Kopiér link",
+      "resend": "Send igen",
+      "cancel": "Luk link",
+      "submittedTitle": "Kunden udfyldte sine oplysninger {date}",
+      "mode": {
+        "created": "Vi har oprettet en ny kontakt og sat den på udkastet.",
+        "existing": "Vi fandt en gemt kontakt ud fra virksomheds- eller momsnummer og satte den på udkastet.",
+        "filled": "Oplysningerne hører til den kontakt, der allerede var på udkastet.",
+        "pending_seal": "Dine kontakter er krypterede, så serveren kan ikke selv oprette kontakten ud fra svaret. Oplysningerne venter på, at din browser krypterer dem."
+      },
+      "filled": "Udfyldt: {fields}.",
+      "conflicts": "Afviger fra den gemte kontakt, intet blev overskrevet:",
+      "empty": "tom",
+      "auto": {
+        "sent": "Fakturaen blev udstedt og sendt automatisk.",
+        "issued": "Fakturaen blev udstedt, men e-mailen kunne ikke sendes.",
+        "failed": "Automatisk udstedelse mislykkedes. Tjek udkastet.",
+        "skipped": "Automatisk udstedelse venter på dig, oplysningerne skal tjekkes."
+      },
+      "askAgain": "Send et nyt link",
+      "field": {
+        "legalName": "navn",
+        "email": "e-mail",
+        "ico": "virksomhedsnummer",
+        "dic": "momsnummer",
+        "address": "adresse",
+        "isPerson": "privatperson",
+        "contactId": "kontakt",
+        "phone": "telefon"
+      },
+      "copyManual": "Kopiering er ikke tilgængelig her. Markér linket, og kopiér det selv.",
+      "copyManualLabel": "Link til kunden",
+      "requiredLabel": "Påkrævede oplysninger",
+      "requiredHint": "Det, kunden skal udfylde. Navn og adresse er altid påkrævet, virksomheds- og momsnummer kun for virksomheder.",
+      "requiredSaveDefault": "Brug som standard for nye links",
+      "requiredSummary": "Påkrævet: {fields}",
+      "pickCustomer": "Vælg en kunde",
+      "pendingSeal": {
+        "hint": "Indtil da holder serveren dem kun læsbare på dette udkast. Når de er krypteret, sletter den dem, og udkastet får den krypterede kontakt.",
+        "button": "Kryptér og gem kontakt",
+        "done": "Kontakten er krypteret og knyttet til udkastet."
+      }
+    },
+    "profileOrder": {
+      "badge": "Bestilling fra profil",
+      "banner": "En kunde oprettede dette udkast ved at bestille fra din offentlige profil. Tjek linjer og priser, og udsted det derefter. Intet er sendt til kunden."
+    },
+    "marketplaceBadge": "Markedsplads"
+  },
   "publicInvoice": {
     "title": "Faktura {number}",
     "unnumbered": "Udkast til faktura",
@@ -468,6 +858,640 @@
     },
     "confidentialAmount": "Fortroligt beløb",
     "paymentDisclaimerEpc": "Dette er en almindelig QR-kode til SEPA-bankoverførsel (EPC QR), ikke en kortbetaling."
+  },
+  "expenses": {
+    "title": "Udgifter",
+    "description": "En oversigt over indgående fakturaer og andre omkostninger.",
+    "newExpense": "Ny udgift",
+    "empty": "Der er ingen udgifter endnu.",
+    "columns": {
+      "date": "Dato",
+      "supplier": "Leverandør",
+      "description": "Beskrivelse",
+      "amount": "Beløb inkl. moms",
+      "vatRate": "Momssats",
+      "category": "Kategori",
+      "dueDate": "Forfalder",
+      "state": "Status"
+    },
+    "uncategorized": "Uden kategori",
+    "form": {
+      "title": "Ny udgift",
+      "supplierNameLabel": "Navn",
+      "supplierNamePlaceholder": "Leverandørens navn",
+      "descriptionLabel": "Beskrivelse",
+      "descriptionPlaceholder": "f.eks. køb af kontorartikler",
+      "amountLabel": "Beløb inkl. moms",
+      "vatRateLabel": "Momssats",
+      "currencyLabel": "Valuta",
+      "expenseDateLabel": "Udstedelses-/afgiftsdato",
+      "categoryLabel": "Kategori",
+      "receiptFileUrlLabel": "Link til bilag",
+      "receiptFileUrlPlaceholder": "https://…",
+      "cancel": "Annullér",
+      "submit": "Gem udgift",
+      "editTitle": "Redigér udgift",
+      "aiTitle": "Læs fra et foto eller en PDF",
+      "aiHint": "Tag et billede af en kvittering, eller slip en PDF, så udfyldes felterne.",
+      "aiReading": "Læser bilaget…",
+      "aiCheck": "Disse felter er udfyldt af AI – tjek dem, før du gemmer.",
+      "aiFailed": "Bilaget kunne ikke læses",
+      "aiErrors": {
+        "ai_disabled": "AI er slået fra i indstillingerne",
+        "ai_key_missing": "Din egen AI-API-nøgle mangler",
+        "unsupported_file_type": "Filtypen understøttes ikke (JPEG, PNG, WebP, GIF, PDF)",
+        "ai_refused": "AI afviste at behandle bilaget",
+        "ai_unparseable": "Der kunne ikke læses noget fra bilaget",
+        "ai_credits_exhausted": "Denne måneds AI-kreditter er brugt op. Nye kommer den 1.; en højere plan har flere, eller brug din egen nøgle."
+      },
+      "supplierSection": "Leverandør",
+      "supplierLinked": "Knyttet til en kontakt",
+      "documentNumberLabel": "Bilagsnummer",
+      "variableSymbolLabel": "Variabelt symbol",
+      "noCategory": "Ingen kategori",
+      "amountSection": "Beløb",
+      "vatBreakdown": "Grundlag {base} + moms {vat}",
+      "reverseChargeLabel": "Omvendt betalingspligt (§ 92a)",
+      "reverseChargeHint": "Indtast beløbet uden moms. Du både betaler og fradrager momsen, og bilaget går i afsnit B.1 i kontrolerklæringen.",
+      "reverseChargeHintIdentified": "Indtast beløbet uden moms. Du angiver momsen på {rate} % i momsangivelsen for bilagets måned og betaler den senest den 25. i den følgende måned. Som identificeret person kan du ikke fradrage den.",
+      "amountLabelReverseCharge": "Beløb ekskl. moms",
+      "vatBreakdownReverseCharge": "Grundlag {base}, moms til egenberegning {vat}",
+      "reverseChargeRequiredHint": "Kontrolerklæringen kræver leverandørens momsnummer og bilagsnummeret.",
+      "datesSection": "Datoer og betaling",
+      "moreDetails": "Flere oplysninger",
+      "dueDateLabel": "Forfaldsdato",
+      "paidLabel": "Allerede betalt",
+      "noteLabel": "Intern bemærkning",
+      "saveChanges": "Gem ændringer",
+      "saved": "Udgiften er gemt",
+      "saveFailed": "Udgiften kunne ikke gemmes",
+      "qrCamera": "Scan QR med kamera",
+      "qrHint": "Din browser læser selv QR-koden, uden AI.",
+      "qrFound": "Oplysninger indlæst fra QR-koden",
+      "qrCheck": "Udfyldt fra QR-fakturaen præcis som på bilaget. Tilføj en beskrivelse og en kategori.",
+      "qrCheckPayment": "QR-betalingen gav beløb, variabelt symbol og forfaldsdato. Udfyld resten, eller upload hele bilaget.",
+      "qrDescription": "Faktura {number}",
+      "aiOptIn": "Send kvitteringen til AI – den passerer serveren én gang og gemmes ikke",
+      "aiOptInHint": "Uden dette læses kun en QR-kode, direkte i din browser, og du udfylder resten.",
+      "receiptKeptLocal": "Kvitteringen blev i din browser. Den vedhæftes krypteret, når du gemmer.",
+      "receiptWillEncrypt": "Vedhæftes krypteret, når du gemmer: {name}",
+      "receiptNotStored": "Udgiften er gemt, men kvitteringen kunne ikke vedhæftes. Tilføj den på udgiftens side.",
+      "reverseChargeHintForeign": "Indtast beløbet uden moms. Du angiver og fradrager selv afgiften, og bilaget går i afsnit A.2 i kontrolerklæringen.",
+      "errors": {
+        "forbidden": "Du har ikke tilladelse til denne handling.",
+        "visibility_owner_only": "Kun virksomhedens ejer kan ændre dette.",
+        "plan_required": "Denne handling kræver en højere plan."
+      },
+      "icoLabel": "Virksomhedsnummer (IČO)",
+      "dicLabel": "Momsnummer",
+      "reverseChargeLabelGeneric": "Omvendt betalingspligt",
+      "reverseChargeHintGeneric": "Indtast beløbet uden moms. Du angiver og fradrager selv momsen i din momsangivelse.",
+      "reverseChargeRequiredHintGeneric": "Ved omvendt betalingspligt skal du gemme leverandørens momsnummer og bilagsnummeret."
+    },
+    "noTenant": "Opsæt først din virksomhed.",
+    "loadError": "Udgifterne kunne ikke indlæses",
+    "emptyFiltered": "Ingen udgift passer til filteret.",
+    "searchPlaceholder": "Søg leverandør, beskrivelse, nummer…",
+    "allStates": "Alle",
+    "selected": "Valgt: {count}",
+    "selectAll": "Vælg alle",
+    "clearSelection": "Ryd markering",
+    "bulkDone": "Udført {ok} af {total}",
+    "bulkDeleteConfirm": "Vil du virkelig slette {count} udgifter?",
+    "sumLabel": "I alt ({count})",
+    "vatIncluded": "inkl. moms {vat}",
+    "kpi": {
+      "month": "Denne måned",
+      "unpaid": "Skal betales",
+      "overdue": "Forfaldne",
+      "count": "{count, plural, one {# bilag} other {# bilag}}"
+    },
+    "state": {
+      "paid": "Betalt",
+      "unpaid": "Skal betales",
+      "overdue": "Forfalden"
+    },
+    "category": {
+      "material": "Materialer",
+      "services": "Tjenesteydelser",
+      "software": "Software",
+      "travel": "Rejser",
+      "fuel": "Brændstof",
+      "office": "Kontor",
+      "telecom": "Telefon og internet",
+      "rent": "Husleje",
+      "marketing": "Marketing",
+      "other": "Andet"
+    },
+    "detail": {
+      "title": "Udgiftsdetalje",
+      "loadError": "Udgiften kunne ikke indlæses",
+      "backToList": "Tilbage til udgifter",
+      "unknownSupplier": "Ukendt leverandør",
+      "total": "I alt inkl. moms",
+      "base": "Grundlag",
+      "vat": "Moms {rate} %",
+      "amounts": "Beløb",
+      "supplier": "Leverandør",
+      "details": "Detaljer",
+      "paidAt": "Betalt den",
+      "createdAt": "Registreret",
+      "openReceipt": "Åbn bilag",
+      "overdueBanner": "Denne udgift er forfalden (forfaldt {date}).",
+      "markPaid": "Markér som betalt",
+      "markUnpaid": "Markér som ubetalt",
+      "edit": "Redigér",
+      "duplicate": "Duplikér",
+      "delete": "Slet",
+      "deleteTitle": "Slet udgift?",
+      "deleteBody": "Udgiften fjernes permanent.",
+      "actionFailed": "Handlingen mislykkedes",
+      "done": {
+        "paid": "Markeret som betalt",
+        "unpaid": "Markeret som ubetalt",
+        "deleted": "Udgiften er slettet",
+        "confirmed": "Udgiften er bekræftet"
+      },
+      "back": "Tilbage",
+      "needsReview": "Skal gennemses",
+      "needsReviewHint": "Denne udgift blev oprettet ud fra en bankbetaling. Tjek leverandør, momssats og kategori, og gem den, så forsvinder mærket.",
+      "reverseChargeEu": "Omvendt betalingspligt – tjenesteydelse fra EU",
+      "reverseChargeThird": "Omvendt betalingspligt – tjenesteydelse fra lande uden for EU",
+      "confirm": "Bekræft"
+    },
+    "filters": {
+      "receipt": "Kvittering",
+      "receiptYes": "Uploadet",
+      "receiptNo": "Mangler",
+      "dateHint": "Vælg, hvilken dato der filtreres efter – udgiftsdato, forfaldsdato eller betalingsdato.",
+      "dateField": {
+        "expense": "Udgiftsdato",
+        "due": "Forfaldsdato",
+        "paid": "Betalt"
+      }
+    },
+    "bulkDeleteTitle": "Slet {count, plural, one {# udgift} other {# udgifter}}?",
+    "bulkDeleteBody": "De valgte udgifter fjernes permanent.",
+    "needsReview": "Skal gennemses"
+  },
+  "contacts": {
+    "title": "Kontakter",
+    "hint": "Kunder gemmes her, når du vælger dem på en faktura. Stjernemarkér dine faste kunder, så du kan vælge dem med ét tryk på en ny faktura.",
+    "filter": "Søg navn, virksomhedsnummer eller e-mail",
+    "empty": "Ingen kunder endnu. De tilføjes med din første faktura.",
+    "emptyCta": "Opret en faktura",
+    "noMatch": "Intet passer til din søgning.",
+    "star": "Stjernemarkér",
+    "unstar": "Fjern stjerne",
+    "starred": "{name} er stjernemarkeret",
+    "unstarred": "Stjernen er fjernet fra {name}",
+    "starFailed": "Stjernen kunne ikke gemmes",
+    "invoice": "Fakturér",
+    "loadError": "Kontakterne kunne ikke indlæses.",
+    "newContact": "Ny kontakt",
+    "editor": {
+      "newTitle": "Ny kontakt",
+      "editTitle": "Redigér kontakt",
+      "legalName": "Navn",
+      "street": "Gade og nummer",
+      "city": "By",
+      "postalCode": "Postnummer",
+      "country": "Land",
+      "vatPayer": "Momsbetaler",
+      "vatUnknown": "Ukendt",
+      "vatYes": "Ja",
+      "vatNo": "Nej",
+      "fromAres": "Hent fra ARES",
+      "icoInvalid": "Virksomhedsnummeret skal have 8 cifre.",
+      "aresNotFound": "Ingen virksomhed med dette nummer i ARES.",
+      "aresFailed": "Opslag i ARES mislykkedes",
+      "aresLoaded": "Hentet fra ARES.",
+      "icoTaken": "Der findes allerede en kontakt med dette virksomhedsnummer.",
+      "saveFailed": "Gemning mislykkedes",
+      "saved": "Kontakten er gemt.",
+      "cancel": "Annullér",
+      "save": "Gem",
+      "kind": "Kundetype",
+      "kindCompany": "Virksomhed",
+      "kindPerson": "Privatperson",
+      "kindHint": "En privatperson har intet virksomheds- eller momsnummer og er aldrig momsbetaler.",
+      "personName": "Fulde navn",
+      "color": "Farvemærke",
+      "colorNone": "Ingen",
+      "registrySearch": "Find virksomheden i et register",
+      "registryHint": "Søg på navn, virksomhedsnummer eller momsnummer, så udfyldes oplysningerne. Vælg registrets land til højre. Find enhver EU-virksomhed ud fra momsnummer med landepræfiks (f.eks. IT00488410010) eller store virksomheder i hele verden via „LEI“.",
+      "registryResults": "Fra registret",
+      "registryEmpty": "Intet fundet i registret",
+      "registryPlaceholder": {
+        "auto": "Navn, virksomhedsnummer eller momsnummer (f.eks. IT00488410010)",
+        "CZ": "Tjekkisk firmanavn eller IČO",
+        "SK": "Slovakisk firmanavn eller IČO",
+        "FR": "Navn eller SIREN",
+        "NO": "Navn eller org.nr.",
+        "PL": "NIP (10 cifre)",
+        "EU": "Momsnummer med landepræfiks, f.eks. DE123456789",
+        "DE": "Firmanavn eller momsnummer (DE…)",
+        "AT": "Firmanavn eller momsnummer (ATU…)",
+        "IT": "Firmanavn eller momsnummer (IT…)",
+        "GB": "Firmanavn eller company number",
+        "US": "Firmanavn (f.eks. Apple Inc)",
+        "WORLD": "Firmanavn hvor som helst i verden",
+        "FI": "Navn eller FO-nummer (1234567-8)",
+        "DK": "Navn eller CVR (8 cifre)",
+        "CH": "Navn eller UID (CHE-123.456.789)"
+      },
+      "internalNote": "Intern bemærkning",
+      "internalNoteHint": "Kun til dig – printes aldrig på bilag og vises aldrig for kunden.",
+      "internalNotePlaceholder": "F.eks. betaler altid for sent, fakturaer adresseres til fru Nová, 5 % rabat…",
+      "fromRegistry": "Hent fra register",
+      "phone": "Telefon",
+      "vatSuggestYes": "Registret angiver dem som momsbetaler. Sæt til „Ja“?",
+      "vatSuggestNo": "Registret angiver dem ikke som momsbetaler. Sæt til „Nej“?",
+      "contactPerson": "Kontaktperson",
+      "moreDetails": "Flere oplysninger",
+      "companyId": "Virksomhedsnummer",
+      "vatId": "Momsnummer",
+      "taxIdInvalid": "Dette nummer passer ikke til formatet i kundens land.",
+      "branch": "Hovedkontor eller filial",
+      "branchHint": "En thailandsk momsregistreret køber angives på skattefakturaen med sit hovedkontor (00000 eller „สำนักงานใหญ่“) eller det femcifrede filialnummer fra sit momscertifikat.",
+      "peppolId": "Kundens Peppol-ID",
+      "peppolHint": "Kundens adresse i Peppol-netværket, f.eks. 0208:0403199702 for en belgisk virksomhed eller 0192:974760673 for en norsk. Udfyld det kun, når det afviger fra den adresse, virksomhedens virksomheds- eller momsnummer giver.",
+      "peppolFormat": "Et Peppol-ID ser ud som skema:nummer, f.eks. 0208:0403199702.",
+      "peppolChecksum": "Nummeret i dette Peppol-ID fejler kontrolcifferet."
+    },
+    "detail": {
+      "title": "Kontaktdetalje",
+      "loadError": "Kontakten kunne ikke indlæses.",
+      "backToList": "Tilbage til kontakter",
+      "aresVerified": "Bekræftet i ARES",
+      "noIco": "Intet virksomhedsnummer",
+      "stats": {
+        "invoiced": "Faktureret ({currency})",
+        "open": "Ubetalt ({currency})",
+        "overdue": "Forfaldent",
+        "avgDelay": "Betalingsforsinkelse",
+        "onTime": "Betaler til tiden",
+        "days": "{count, plural, one {# dag} other {# dage}}"
+      },
+      "invoices": "Bilag",
+      "expenses": "Udgifter fra denne leverandør",
+      "noExpenses": "Ingen udgifter fra denne kontakt.",
+      "info": "Detaljer",
+      "vatPayer": "Momsbetaler",
+      "yes": "Ja",
+      "no": "Nej",
+      "aresCheck": "Bekræftet i ARES",
+      "lastInvoice": "Seneste bilag",
+      "openAres": "Åbn i ARES ↗",
+      "newInvoice": "Ny faktura",
+      "star": "Stjernemarkér",
+      "unstar": "Fjern stjerne",
+      "refreshAres": "Opdatér fra ARES",
+      "aresUpdated": "Opdateret fra ARES.",
+      "aresNotFound": "Ikke fundet i ARES.",
+      "edit": "Redigér",
+      "delete": "Slet",
+      "cancel": "Annullér",
+      "deleteTitle": "Slet kontakt?",
+      "deleteBody": "Kontakten „{name}“ fjernes permanent.",
+      "inUse": "Kontakten har bilag og kan ikke slettes.",
+      "deleted": "Kontakten er slettet.",
+      "actionFailed": "Handlingen mislykkedes",
+      "invoicesFilter": "Åbn i fakturaer med filtre",
+      "internalNote": "Intern bemærkning",
+      "portal": {
+        "title": "Kundeportal",
+        "hint": "Et fast link, hvor kunden ser sine bilag, hvad der mangler at blive betalt, og en QR-kode til betaling. Et nyt link tilbagekalder det gamle.",
+        "off": "Send kunden ét link til alle deres fakturaer og tilbud.",
+        "enable": "Slå portal til",
+        "enabled": "Portalen er slået til",
+        "copy": "Kopiér",
+        "copied": "Linket er kopieret",
+        "open": "Åbn",
+        "renew": "Nyt link",
+        "renewConfirm": "Opret et nyt link? Det nuværende holder op med at virke.",
+        "renewed": "Nyt link oprettet",
+        "disable": "Slå fra",
+        "disabled": "Portalen er slået fra",
+        "failed": "Noget gik galt",
+        "manage": "Redigér link"
+      },
+      "contactPerson": "Kontaktperson",
+      "person": "Privatperson",
+      "visibility": {
+        "title": "Hvem ser denne kunde",
+        "hint": "Hvem kunden tilhører, og hvem der ser den. Andre finder ikke en låst kunde eller dens bilag i lister, søgning, notifikationer eller ændringshistorikken. Kun virksomhedens ejer kan overdrage en låst kunde.",
+        "owner": "Tilhører",
+        "nobody": "Hele virksomheden (ingen bestemt)",
+        "formerMember": "Tidligere teammedlem",
+        "ownedBy": "Tilhører: {name}",
+        "ownerOnly": "Kun virksomhedens ejer eller den person, kunden tilhører, kan ændre dette.",
+        "saved": "Gemt",
+        "failed": "Kunne ikke gemmes",
+        "errors": {
+          "visibility_owner_only": "Kun virksomhedens ejer eller den person, kunden tilhører, kan ændre dette.",
+          "visibility_would_hide": "Så ville du selv holde op med at se kunden. Kun virksomhedens ejer kan overdrage en låst kunde.",
+          "owner_not_member": "Den person er ikke længere med i teamet."
+        }
+      }
+    },
+    "csv": {
+      "import": "Importér CSV",
+      "importHint": "Upload en CSV fra Excel, Fakturoid, iDoklad eller faktorio. Kontakter matches efter virksomhedsnummer, ellers efter navn.",
+      "export": "Eksportér CSV",
+      "done": "Færdig: {created} nye, {updated} opdaterede kontakter.",
+      "skippedTitle": "Sprungne rækker: {count}",
+      "skippedRow": "Række {line} ({name})",
+      "skippedMore": "…og {count} mere.",
+      "reasons": {
+        "missing_name": "mangler navn",
+        "invalid_ico": "ugyldigt virksomhedsnummer",
+        "invalid_email": "ugyldig e-mail",
+        "invalid_country": "ukendt land"
+      },
+      "errors": {
+        "unknown_columns": "Der blev ikke fundet en kolonne med firmanavn (Name / Název) i filen.",
+        "too_many_rows": "Filen er for stor (højst 5.000 rækker).",
+        "no_file": "Vælg en CSV-fil.",
+        "failed": "Importen mislykkedes, prøv igen."
+      }
+    },
+    "filters": {
+      "kind": "Type",
+      "activity": "Fakturering",
+      "activityHint": "Tæller udstedte fakturaer (ikke udkast eller annullerede).",
+      "activityValue": {
+        "unpaid": "Med ubetalte fakturaer",
+        "active": "Faktureret",
+        "none": "Ingen faktura endnu"
+      },
+      "starred": "Stjernemarkerede",
+      "vatPayer": "Momsbetaler",
+      "ares": "Bekræftet i ARES",
+      "email": "Har e-mail",
+      "country": "Land"
+    },
+    "sort": {
+      "label": "Sortér",
+      "name": "Efter navn",
+      "newest": "Nyeste",
+      "revenue": "Højeste omsætning",
+      "lastInvoice": "Seneste faktura",
+      "unpaid": "Mest ubetalt",
+      "city": "Efter by"
+    },
+    "stats": {
+      "invoices": "{count, plural, one {# faktura} other {# fakturaer}}",
+      "unpaid": "{count} ubetalte",
+      "unpaidTitle": "Ubetalte udstedte fakturaer"
+    },
+    "colorFilter": "Farve",
+    "colorAll": "Alle farver",
+    "colors": {
+      "red": "Rød",
+      "orange": "Orange",
+      "amber": "Gul",
+      "green": "Grøn",
+      "teal": "Blågrøn",
+      "sky": "Blå",
+      "indigo": "Indigo",
+      "violet": "Violet",
+      "pink": "Lyserød",
+      "slate": "Grå"
+    }
+  },
+  "billing": {
+    "title": "Plan og betaling",
+    "description": "Hvilken plan virksomheden har, hvor meget der er tilbage af prøveperioden, og hvordan du betaler.",
+    "loadError": "Din plan kunne ikke indlæses. Prøv at genindlæse siden.",
+    "checkoutSuccess": "Tak, betalingen er gennemført. Din plan slås til om få sekunder.",
+    "checkoutCanceled": "Du gennemførte ikke betalingen. Intet blev opkrævet.",
+    "planNames": {
+      "free": "Free",
+      "start": "Start",
+      "plus": "Plus",
+      "business": "Business"
+    },
+    "trialBanner": {
+      "active": "Du prøver {plan}-planen gratis, {days, plural, one {# dag} other {# dage}} tilbage.",
+      "ended": "Din prøveperiode med {plan} er slut. Alle dine data er der stadig; betalte funktioner er skrivebeskyttede.",
+      "choose": "Vælg en plan",
+      "upgrade": "Opgrader"
+    },
+    "current": {
+      "label": "Nuværende plan",
+      "trial": "Gratis prøveperiode, {days, plural, one {# dag} other {# dage}} tilbage (til {date}). Intet kort, intet opkræves automatisk.",
+      "trialEnded": "Din prøveperiode med {plan} er slut. Virksomheden er nu på gratisplanen. Intet er slettet; funktioner ud over den er skrivebeskyttede.",
+      "prepaid": "Betalt til {date}.",
+      "subscriptionMonth": "Abonnement, faktureres månedligt.",
+      "subscriptionYear": "Abonnement, faktureres årligt.",
+      "free": "Gratisplan. Opgrader, når du har brug for mere.",
+      "pastDue": "Den seneste betaling mislykkedes. Stripe prøver igen; i mellemtiden kan du ændre betalingsmåden i portalen."
+    },
+    "portal": "Administrér abonnement",
+    "choose": {
+      "title": "Vælg en plan",
+      "yearly": "Årligt",
+      "monthly": "Månedligt",
+      "perMonth": "/ måned",
+      "billedYearly": "{total} om året",
+      "billedMonthly": "faktureres hver måned",
+      "payCard": "Betal med kort",
+      "renewCard": "Forny med kort",
+      "cardUnavailable": "Kortbetalinger er endnu ikke slået til.",
+      "cardTitle": "Kortabonnement – fornyes automatisk, billigere",
+      "cardBody": "Kort, Apple Pay eller Google Pay. Fornyes af sig selv, og du kan opsige det her med ét klik.",
+      "transferTitle": "Bankoverførsel – ingen automatisk fornyelse",
+      "transferBody": "En proformafaktura med QR-kode for en måned eller et år frem, {percent} % dyrere. Vi sender en påmindelse, før perioden slutter.",
+      "transferPrice": "Med overførsel {price} / måned ({total})",
+      "currency": "Valuta",
+      "countryPrices": "Pris og valuta følger det land, din virksomhed er registreret i."
+    },
+    "terms": {
+      "renewYearly": "Abonnementet fornyes automatisk hvert år til samme pris, indtil du opsiger det.",
+      "renewMonthly": "Abonnementet fornyes automatisk hver måned til samme pris, indtil du opsiger det.",
+      "cancel": "Du kan opsige når som helst i ét trin direkte på denne side. Planen kører derefter til slutningen af den betalte periode.",
+      "methods": "Betal med kort, Apple Pay, Google Pay eller en anden betalingsmåde, som betalingssiden tilbyder dig.",
+      "transfer": "Med bankoverførsel betaler du et år forud, {percent} % mere end med kort. Intet fornyes af sig selv: 14 og 3 dage før udløb sender vi dig en ny proformafaktura med QR-kode på e-mail. Planen starter, så snart betalingen når vores konto.",
+      "transferMonthly": "Med bankoverførsel betaler du en måned forud, {percent} % mere end med kort. Intet fornyes af sig selv: 14 og 3 dage før udløb sender vi dig en ny proformafaktura med QR-kode på e-mail.",
+      "transferCzkOnly": "Bankoverførsel er kun tilgængelig i CZK.",
+      "vat": "Priserne er ekskl. moms."
+    },
+    "transfer": {
+      "title": "Betaling med bankoverførsel",
+      "button": "Betal med bankoverførsel",
+      "created": "Din proformafaktura er klar. Betalingsoplysningerne står nedenfor.",
+      "months": "{n, plural, one {# måned} other {# måneder}}",
+      "status": {
+        "pending": "Venter på betaling",
+        "paid": "Betalt",
+        "canceled": "Annulleret"
+      },
+      "qrAlt": "QR-kode til betalingen",
+      "amount": "Beløb",
+      "vat": "inkl. moms {rate} %",
+      "vs": "Variabelt symbol",
+      "account": "Kontonummer",
+      "due": "Forfalder",
+      "payee": "Betalingsmodtager",
+      "ico": "Virksomhedsnummer",
+      "dic": "Momsnummer",
+      "note": "Scan QR-koden i din bankapp, eller indtast konto og variabelt symbol manuelt. Vi slår planen til, når vi har matchet betalingen, som regel inden for én hverdag.",
+      "paidOn": "Betaling modtaget den {date}."
+    },
+    "errors": {
+      "generic": "Noget gik galt. Prøv igen.",
+      "billing_not_configured": "Kortbetalinger er endnu ikke slået til.",
+      "already_subscribed": "Virksomheden har allerede et abonnement. Du administrerer det øverst på denne side.",
+      "no_stripe_customer": "Virksomheden har endnu intet Stripe-abonnement.",
+      "bank_transfer_not_configured": "Bankoverførsel er endnu ikke slået til.",
+      "too_many_pending_proformas": "Du har allerede tre ubetalte proformafakturaer. Betal en af dem, eller vent, til vi har matchet den.",
+      "forbidden": "Kun virksomhedens ejer eller en administrator kan betale.",
+      "no_subscription": "Virksomheden har intet aktivt kortabonnement.",
+      "same_interval": "Du betaler allerede på den måde.",
+      "subscription_past_due": "Den seneste betaling gik ikke igennem. Skift først kortet i abonnementsportalen.",
+      "subscription_not_changeable": "Dette abonnement kan ikke ændres her. Skriv til os, så finder vi en løsning.",
+      "trial_card_disabled": "Forlængelse af prøveperioden med kort er ikke slået til lige nu.",
+      "trial_card_not_available": "Denne virksomhed kan ikke forlænge sin prøveperiode med kort.",
+      "no_ico": "Udfyld først virksomhedens IČO i virksomhedsindstillingerne.",
+      "business_ico_required": "Betalte planer og tilkøb sælges kun til virksomheder. Udfyld først et gyldigt IČO i virksomhedsindstillingerne.",
+      "business_vat_id_required": "Udfyld først virksomhedens EU-momsnummer i virksomhedsindstillingerne.",
+      "business_country_unsupported": "Vi sælger endnu ikke betalte planer og tilkøb til virksomheder i dette land.",
+      "business_vat_id_invalid": "EU's VIES-register kender ikke dette momsnummer. Tjek det i virksomhedsindstillingerne.",
+      "business_vat_check_unavailable": "Vi kan ikke tjekke momsnummeret i VIES lige nu. Prøv igen om lidt.",
+      "pack_not_on_plan": "Din plan tilbyder ikke denne pakke.",
+      "addon_not_on_plan": "Din plan tilbyder ikke dette tilkøb.",
+      "addon_unchanged": "Abonnementet har allerede dette antal.",
+      "addon_needs_active_subscription": "Flere enheder af tilkøbet kan tilføjes, når prøveperioden er slut, og abonnementet betales.",
+      "addon_payment_failed": "Kortbetalingen gik ikke igennem, så tilkøbet blev ikke tilføjet. Tjek dit kort i abonnementsportalen.",
+      "business_tax_id_required": "Udfyld først et gyldigt virksomhedsnummer eller moms-/GST-nummer fra dit land i virksomhedsindstillingerne.",
+      "business_region_unsupported": "Vi sælger endnu ikke betalte planer og tilkøb til virksomheder i Québec. Vores vilkår skal først findes på fransk.",
+      "billing_provider_unavailable": "Betalingsudbyderen svarer ikke lige nu. Prøv igen om lidt.",
+      "price_not_configured": "Dette kan endnu ikke købes med kort. Prøv igen senere, eller betal med bankoverførsel.",
+      "invalid_quantity": "Vælg et antal fra 1 til 20."
+    },
+    "portalHint": "I Stripe-portalen kan du skifte kort eller faktureringsoplysninger og downloade fakturaer.",
+    "sub": {
+      "renewsOn": "Næste betaling og fornyelse den {date}.",
+      "endsOn": "Abonnementet er opsagt og slutter den {date}. Planen kører indtil da.",
+      "cancel": "Opsig abonnement",
+      "cancelConfirm": "Abonnementet fornyes ikke. Planen kører til {date}, derefter flytter virksomheden til gratisplanen. Dine data bliver.",
+      "cancelConfirmNoDate": "Abonnementet fornyes ikke. Planen kører til slutningen af den betalte periode, derefter flytter virksomheden til gratisplanen. Dine data bliver.",
+      "cancelYes": "Ja, opsig",
+      "keep": "Behold abonnement",
+      "canceled": "Abonnementet fornyes ikke. Planen kører til slutningen af den betalte periode.",
+      "resume": "Behold mit abonnement",
+      "resumed": "Abonnementet fornyes igen.",
+      "switchToYear": "Skift til årlig fakturering ({price} / måned)",
+      "switchToMonth": "Skift til månedlig fakturering ({price} / måned)",
+      "switchNote": "Den nye periode starter med det samme. Vi trækker den ubrugte del af den nuværende fra den første betaling.",
+      "switched": "Færdig, du betaler nu {interval, select, year {årligt} other {månedligt}}."
+    },
+    "trialCard": {
+      "title": "Prøv Billanta i {days} dage",
+      "body": "Tilføj et kort, så bliver din prøveperiode i alt {days} dage. Intet opkræves, og før den slutter, spørger vi, om du vil fortsætte.",
+      "bodyWithheld": "Vi kunne ikke give denne virksomhed prøveperioden uden kort. Med et kort får du {days} dage. Intet opkræves, og før den slutter, spørger vi, om du vil fortsætte.",
+      "button": "Tilføj et kort",
+      "hint": "Stripe tjekker kortet. Hvert kort forlænger kun en prøveperiode én gang.",
+      "extended": "Færdig – din prøveperiode varer nu {days} dage. Kortet er gemt, og intet blev opkrævet.",
+      "errors": {
+        "generic": "Vi kunne ikke forlænge prøveperioden. Prøv igen.",
+        "trial_card_card_used": "Dette kort har allerede forlænget en prøveperiode.",
+        "trial_card_user_had_trial": "Din konto har allerede haft en prøveperiode med en anden virksomhed.",
+        "trial_card_trial_over": "Prøveperioden er allerede slut og kan ikke længere forlænges.",
+        "trial_card_no_ico": "Udfyld først virksomhedens IČO i virksomhedsindstillingerne.",
+        "trial_card_invalid_ico": "Virksomhedens IČO er ikke gyldigt. Ret det i virksomhedsindstillingerne.",
+        "trial_card_not_in_registry": "Vi kunne ikke finde virksomhedens IČO i erhvervsregistret. Ret det i virksomhedsindstillingerne.",
+        "trial_card_registry_down": "Erhvervsregistret svarer ikke. Prøv igen om lidt.",
+        "trial_card_not_available": "Denne virksomhed kan ikke forlænge sin prøveperiode med kort.",
+        "trial_card_invalid_session": "Dette gemte kort tilhører ikke denne virksomhed.",
+        "trial_card_incomplete": "Gemningen af kortet blev ikke fuldført. Prøv igen.",
+        "trial_card_disabled": "Forlængelse af prøveperioden med kort er ikke slået til lige nu."
+      }
+    },
+    "buyer": {
+      "business_ico_required": "Betalte planer og tilkøb sælges til virksomheder. Udfyld først et gyldigt IČO i virksomhedsindstillingerne.",
+      "business_vat_id_required": "Betalte planer og tilkøb sælges til virksomheder. Udfyld først virksomhedens EU-momsnummer i virksomhedsindstillingerne.",
+      "business_country_unsupported": "Vi sælger endnu ikke betalte planer og tilkøb til virksomheder i dette land.",
+      "link": "Åbn virksomhedsindstillinger",
+      "business_tax_id_required": "Betalte planer og tilkøb sælges til virksomheder. Udfyld først et gyldigt virksomhedsnummer eller moms-/GST-nummer fra dit land i virksomhedsindstillingerne.",
+      "business_region_unsupported": "Vi sælger ikke betalte planer og tilkøb til virksomheder i Québec, før vores vilkår findes på fransk. Du kan fortsat bruge gratisplanen."
+    },
+    "addons": {
+      "title": "Pakker og tilkøb",
+      "description": "Har du brug for lidt mere, end din plan giver? Køb en pakke eller et tilkøb, og behold din plan.",
+      "packsTitle": "Engangspakker",
+      "packs": {
+        "documents": {
+          "name": "10 bilag",
+          "body": "Ti ekstra bilag, når den månedlige grænse er brugt op."
+        },
+        "ai_credits": {
+          "name": "50 AI-kreditter",
+          "body": "Til AI-funktioner, når de månedlige kreditter slipper op."
+        },
+        "api_requests": {
+          "name": "10.000 API-kald",
+          "body": "Til API-integrationer, når den månedlige grænse slipper op."
+        },
+        "vat_filings": {
+          "name": "Én download af momsindberetning",
+          "body": "Momsangivelse, kontrolerklæring og EU-salgsliste for én periode, uden at skifte plan."
+        },
+        "accounting_export": {
+          "name": "Én eksport til revisor",
+          "body": "Én eksport til din revisor ud over den månedlige."
+        }
+      },
+      "left": "{left} tilbage",
+      "quantity": "Antal",
+      "less": "Færre",
+      "more": "Flere",
+      "payCard": "Betal {total} med kort",
+      "payTransfer": "Betal {total} med overførsel",
+      "transferCreated": "Proformafakturaen er klar. Du finder den under bankoverførsler ovenfor; vi krediterer den, når betalingen er modtaget.",
+      "recurringTitle": "Månedlige tilkøb",
+      "transferMonths": "{n, plural, one {# måned} other {# måneder}}",
+      "recurring": {
+        "extra_user": {
+          "name": "Ekstra bruger",
+          "body": "Ét teammedlem mere ud over de pladser, din plan inkluderer."
+        },
+        "extra_partner": {
+          "name": "Ekstra partner",
+          "body": "Én partner mere i fordelingen af nettoindkomst."
+        },
+        "company_slots": {
+          "name": "10 virksomhedspladser",
+          "body": "Opret 10 virksomheder mere som ejer."
+        }
+      },
+      "perMonth": "/ måned",
+      "activeCard": "{n}× på kortabonnementet",
+      "activeTransfer": "{n}× betalt til {date}",
+      "paused": "Din nuværende plan bruger ikke dette tilkøb. Det gælder igen, når du skifter til en plan, der gør.",
+      "removed": "Tilkøbet er fjernet.",
+      "updated": "Tilkøbet er opdateret.",
+      "removeCard": "Fjern fra abonnement",
+      "setCardMonthly": "Sæt til {n}× for {total} / måned",
+      "setCardYearly": "Sæt til {n}× for {total} / år",
+      "payTransferAddon": "{n}× i {months, plural, one {# måned} other {# måneder}} med overførsel, {total}",
+      "terms": {
+        "packs": "Pakker udløber ikke. De bruges først, når planens månedlige grænse er brugt op, ældste først.",
+        "cardAddons": "Tilkøb med kort faktureres sammen med dit abonnement. Tilføjer du et, opkræves resten af perioden med det samme; fjerner du et, krediteres det ved næste betaling.",
+        "cardNeedsSubscription": "Månedlige tilkøb med kort lægges på et aktivt kortabonnement.",
+        "cardUnavailable": "Kortbetalinger er endnu ikke slået til.",
+        "transfer": "Ved overførsel udsteder vi en proformafaktura, {percent} % dyrere end med kort. Pakker krediteres, når betalingen er modtaget.",
+        "transferCzkOnly": "Bankoverførsel er kun i CZK.",
+        "business": "Pakker og tilkøb sælges til virksomheder med et IČO eller et EU-momsnummer.",
+        "vat": "Priserne er ekskl. moms."
+      },
+      "heldTitle": "Dine pakker",
+      "heldLeft": "{left} af {units} tilbage, købt {date}",
+      "packSuccess": "Betalingen er modtaget. Pakken krediteres om et øjeblik.",
+      "packCanceled": "Betalingen for pakken blev annulleret. Intet blev opkrævet."
+    },
+    "portalHintPaddle": "I Paddle-portalen kan du skifte kort eller faktureringsoplysninger og downloade fakturaer."
   },
   "auth": {
     "signup": {
@@ -1557,6 +2581,299 @@
       "seoTitle": "Politik for cookies og lagring"
     }
   },
+  "invoiceForm": {
+    "title": "Ny faktura",
+    "lead": "Skriv den, vælg fra forslagene, eller beskriv fakturaen i én sætning, så udfyldes den på forhånd.",
+    "ai": {
+      "title": "Udfyld med AI",
+      "short": "Med AI",
+      "hint": "Skriv eller indtal fakturaen med dine egne ord, f.eks. „faktura til 27604977, 3 timers rådgivning à 1500, forfald om 14 dage“. AI udfylder kunden (tjekket i ARES), linjerne og forfaldsdatoen. Intet gemmes, før du har gennemgået og gemt formularen.",
+      "placeholder": "f.eks. faktura Dvořák & Partners, 2× kursus à 4.500 CZK, forfald om 30 dage",
+      "run": "Udfyld",
+      "working": "Arbejder…",
+      "applied": "Færdig – gennemgå de udfyldte felter.",
+      "usingOwn": "Bruger din API-nøgle",
+      "usingPlatform": "Bruger Billanta AI",
+      "unavailable": "Udfyldning med AI er ikke slået til.",
+      "setup": "Opsæt AI",
+      "hintGeneric": "Skriv eller indtal fakturaen med dine egne ord, f.eks. „faktura til Müller GmbH, momsnummer DE123456789, 3 timers rådgivning à 150, forfald om 14 dage“. AI udfylder kunden (tjekket i erhvervsregistret eller VIES, hvor det er muligt), linjerne, momssatsen og forfaldsdatoen. Intet gemmes, før du har gennemgået og gemt formularen.",
+      "placeholderGeneric": "f.eks. faktura Smith Ltd, 2× kursus à 450, forfald om 30 dage"
+    },
+    "customer": {
+      "draftWithout": "Du kan tilføje kunden senere. Et udkast kan gemmes uden, og du kan sende dem et link, så de selv udfylder deres oplysninger.",
+      "title": "Kunde",
+      "hint": "Søg på navn eller virksomhedsnummer (IČO). Forslagene viser dine kontakter og virksomheder fra ARES-registret; en virksomhed fra ARES føjes til dine kontakter med adresse, når du gemmer.",
+      "placeholder": "Firmanavn eller IČO",
+      "empty": "Intet fundet. Skriv et helt ord færdigt, prøv IČO eller et andet register til højre.",
+      "yourContacts": "Dine kontakter",
+      "fromAres": "Erhvervsregistre (ARES, RPO, VIES…)",
+      "change": "Skift kunde",
+      "aresBadge": "Fra register",
+      "aresWillSave": "Føjes til dine kontakter, når du gemmer.",
+      "starred": "Stjernemarkerede kunder",
+      "searchingRegisters": "Søger i erhvervsregistre…",
+      "internalNote": "Intern bemærkning om denne kontakt",
+      "contactPerson": "Kontaktperson"
+    },
+    "dates": {
+      "issue": "Udstedt",
+      "due": "Forfalder",
+      "currency": "Valuta",
+      "days": "{days} dage",
+      "title": "Datoer",
+      "taxableSupply": "Afgiftspligtigt tidspunkt",
+      "taxableSupplyHint": "Datoen for den afgiftspligtige levering. Tom = udstedelsesdato.",
+      "validUntil": "Gyldigt til",
+      "dueOnWeekend": "Forfaldsdatoen falder i en weekend.",
+      "dueOnHoliday": "Forfaldsdatoen falder på en helligdag ({name}).",
+      "shiftToWorkday": "Flyt til næste hverdag"
+    },
+    "items": {
+      "title": "Linjer",
+      "hint": "Mens du skriver en beskrivelse, foreslås linjer fra dine tidligere fakturaer med deres seneste pris og momssats.",
+      "description": "Beskrivelse af linjen",
+      "quantity": "Antal",
+      "unitPrice": "Enhedspris",
+      "vat": "Moms",
+      "remove": "Fjern linje",
+      "add": "Tilføj linje",
+      "unit": "Enhed",
+      "unitPlaceholder": "stk.",
+      "discount": "Rabat",
+      "lineTotal": "I alt ekskl. moms",
+      "duplicate": "Duplikér linje",
+      "grossPrices": "Jeg indtaster priser inkl. moms",
+      "unitPriceGross": "Enhedspris inkl. moms",
+      "lineTotalGross": "I alt inkl. moms"
+    },
+    "preview": {
+      "title": "Forhåndsvisning",
+      "empty": "Ingen linjer endnu",
+      "noCustomer": "Vælg en kunde"
+    },
+    "totals": {
+      "base": "Subtotal",
+      "vat": "Moms",
+      "total": "I alt",
+      "alreadyPaid": "Allerede betalt",
+      "alreadyPaidHint": "Et depositum eller en forudbetaling – som beløb eller procent af totalen. Er beløbet betalt fuldt ud, markeres fakturaen som betalt ved udstedelse.",
+      "remaining": "Mangler at blive betalt",
+      "alreadyPaidAdd": "Kunden har allerede betalt (helt eller delvist)",
+      "paidInFull": "Hele beløbet",
+      "paidFullNote": "Ved udstedelse markeres fakturaen som betalt."
+    },
+    "cancel": "Annullér",
+    "save": "Gem udkast",
+    "saveNote": "Udkastet får sit nummer, når det udstedes.",
+    "errors": {
+      "customer_required": "Uden en kunde kan du kun gemme et udkast. Vælg en, før du udsteder.",
+      "items_required": "Tilføj mindst én linje.",
+      "save_failed": "Fakturaen kunne ikke gemmes. Prøv igen.",
+      "not_allowed": "Du har ikke lov til dette, eller abonnementet er inaktivt.",
+      "ai_disabled": "AI er slået fra under Indstillinger → AI.",
+      "ai_key_missing": "Gem først din API-nøgle under Indstillinger → AI.",
+      "ai_key_invalid": "Den gemte API-nøgle virker ikke. Tjek den under Indstillinger → AI.",
+      "ai_platform_unavailable": "Billanta AI er ikke tilgængelig lige nu. Brug din egen nøgle under Indstillinger → AI.",
+      "ai_daily_limit": "Dagens grænse for Billanta AI er brugt op. Prøv i morgen, eller brug din egen nøgle.",
+      "ai_rate_limited": "AI er optaget, prøv igen om lidt.",
+      "ai_refused": "AI afviste at behandle denne tekst.",
+      "ai_unparseable": "AI returnerede intet brugbart. Prøv at være mere præcis.",
+      "ai_bad_request": "Teksten kunne ikke behandles. Prøv at gøre den kortere.",
+      "ai_provider_unavailable": "AI svarer ikke. Prøv igen om lidt.",
+      "empty_input": "Beskriv, hvad der skal faktureres.",
+      "symbol_invalid": "Symboler må kun indeholde cifre (VS og SS op til 10, KS op til 4).",
+      "reason_required": "Angiv en årsag til ændringen.",
+      "ai_credits_exhausted": "Denne måneds AI-kreditter er brugt op. Nye kommer den 1.; en højere plan har flere, eller brug din egen nøgle.",
+      "amounts_plaintext": "Bilaget blev ikke gemt: beløbene var ikke krypteret. Prøv igen.",
+      "amounts_sealed": "Bilagets beløb er krypteret, så serveren kan ikke gøre dette.",
+      "amounts_partly_paid": "Et delvist betalt bilag kan ikke krypteres. Kryptér det, når det er betalt fuldt ud.",
+      "record_read_only": "Du kan kun se denne post: du må kun redigere dine egne.",
+      "unsupported_currency": "Denne valuta kan ikke bruges på et bilag. Vælg en fra listen."
+    },
+    "copy": {
+      "title": "Udfyld ud fra en anden faktura",
+      "short": "Fra en faktura",
+      "hint": "Kopierer kunde, linjer, valuta, betaling, konto, sprog, bemærkninger og egne felter. Nummer, datoer og betalinger kopieres ikke, og forfaldsdatoen følger din standardfrist.",
+      "latest": "Fra den seneste faktura",
+      "other": "Fra en anden faktura…",
+      "searchLabel": "Søg fakturaer",
+      "searchPlaceholder": "Fakturanummer eller kunde",
+      "searchEmpty": "Ingen faktura passer.",
+      "draft": "Udkast",
+      "fromNumber": "Udfyldt ud fra faktura {number}: kunde, linjer og betaling er kopieret, datoerne er i dag, og forfaldsdatoen følger din standardfrist.",
+      "fromDraft": "Udfyldt ud fra et udkast: kunde, linjer og betaling er kopieret, datoerne er i dag, og forfaldsdatoen følger din standardfrist.",
+      "noneYet": "Du har endnu ingen faktura at tage udgangspunkt i. Udfyld den første manuelt."
+    },
+    "duplicate": {
+      "fromNumber": "Kopi af faktura {number}: kunde, valuta, betalingsfrist og linjer er udfyldt; datoerne er i dag.",
+      "fromDraft": "Kopi af et udkast: kunde, valuta, betalingsfrist og linjer er udfyldt; datoerne er i dag."
+    },
+    "titles": {
+      "invoice": "Ny faktura",
+      "proforma": "Ny proformafaktura",
+      "quote": "Nyt tilbud",
+      "credit_note": "Ny kreditnota"
+    },
+    "editTitle": "Redigér udkast",
+    "editLead": "Du kan frit ændre et udkast, indtil du udsteder det.",
+    "fromTemplate": "Fra skabelonen „{name}“: kunde, linjer og bemærkninger er udfyldt, datoerne er dagens.",
+    "type": {
+      "label": "Bilagstype",
+      "hint": {
+        "invoice": "Et skattebilag for leverede varer eller tjenesteydelser.",
+        "proforma": "En anmodning om forudbetaling – ikke et skattebilag. Udsted fakturaen, når den er betalt.",
+        "quote": "Et uforpligtende tilbud til kunden. Konvertér det til en faktura med ét klik, når det er godkendt.",
+        "credit_note": "Et korrigerende skattebilag til en udstedt faktura."
+      }
+    },
+    "payment": {
+      "title": "Betaling",
+      "vsAuto": "Automatisk ud fra bilagsnummeret",
+      "ks": "Konstant symbol",
+      "ss": "Specifikt symbol",
+      "more": "Konstant/specifikt symbol, ordrenummer",
+      "exchangeRate": "Kurs {pair}",
+      "exchangeRateAuto": "{source}-kurs ved udstedelse",
+      "exchangeRateLoad": "Hent fra {source}",
+      "exchangeRateFailed": "{source}-kursen kunne ikke hentes.",
+      "inCzk": "≈ {amount} i alt",
+      "bankAccount": "Betal til konto",
+      "bankAccountAuto": "Automatisk ({account})",
+      "bankAccountPrimary": "primær konto",
+      "customGroup": "Egne",
+      "instructions": "Betalingsinstruktioner",
+      "instructionsPlaceholder": "Printes på bilaget under linjerne.",
+      "bankAccountManage": "Administrér konti",
+      "bankAccountMissing": "Der er endnu ikke opsat en bankkonto, så bilaget har hverken kontonummer eller QR-kode til betaling.",
+      "bankAccountAdd": "Tilføj konto"
+    },
+    "settings": {
+      "title": "Bilagsindstillinger",
+      "language": "Bilagets sprog",
+      "languages": {
+        "cs": "Čeština",
+        "sk": "Slovenčina",
+        "en": "English"
+      },
+      "reverseCharge": "Omvendt betalingspligt",
+      "reverseChargeHint": "Kunden afregner momsen; bilaget viser ingen moms, men en bemærkning.",
+      "reverseChargeCode": "Leveringskode (kód předmětu plnění)",
+      "reverseChargeCodeNone": "Vælg en kode…",
+      "reverseChargeCodeHint": "Den tjekkiske kontrolerklæring kræver den for hvert bilag i afsnit A.1.",
+      "reverseChargeCodes": {
+        "1": "Guld",
+        "3": "Levering af fast ejendom med moms",
+        "4": "Bygge- og installationsarbejde",
+        "5": "Varer opført i bilag 5 (affald, skrot)",
+        "6": "Levering af varer, der oprindeligt blev stillet som sikkerhed",
+        "7": "Levering af varer efter overdragelse af ejendomsforbehold",
+        "11": "Emissionskvoter for drivhusgasser",
+        "12": "Korn og industriafgrøder",
+        "13": "Metaller",
+        "14": "Mobiltelefoner",
+        "15": "Integrerede kredsløb",
+        "16": "Bærbare databehandlingsenheder",
+        "17": "Spillekonsoller",
+        "18": "Elcertifikater",
+        "19": "Elektricitet leveret via net til en forhandler",
+        "20": "Gas leveret via net til en forhandler",
+        "21": "Visse elektroniske kommunikationstjenester",
+        "1a": "Formidling af levering af investeringsguld",
+        "3a": "Levering af fast ejendom ved tvangssalg",
+        "4a": "Bygge- og installationsarbejde – udlejning af arbejdskraft"
+      }
+    },
+    "notes": {
+      "title": "Bemærkninger",
+      "below": "Tekst under linjerne",
+      "belowPlaceholder": "f.eks. Tak for samarbejdet.",
+      "above": "Tekst over linjerne",
+      "abovePlaceholder": "f.eks. Vi fakturerer dig for…",
+      "internal": "Intern bemærkning",
+      "internalPlaceholder": "Kun du ser dette; det printes ikke.",
+      "more": "Tekst over linjerne, intern bemærkning",
+      "vars": "Variabler",
+      "varsHint": "Teksterne over og under linjerne kan indeholde variabler som '{number}', '{due_date}', '{vs}', '{customer}' eller dine egne. De erstattes med de rigtige værdier på bilaget. Se Indstillinger → Variabler.",
+      "preview": "Forhåndsvisning",
+      "previewLater": "Udfyldes, når bilaget udstedes"
+    },
+    "saveIssue": "Gem og udsted",
+    "saveIssueQuote": "Gem og udsted tilbud",
+    "saveChanges": "Gem ændringer",
+    "savedDraft": "Udkastet er gemt.",
+    "savedIssued": "Bilaget er udstedt.",
+    "savedChanges": "Ændringerne er gemt.",
+    "issueFailed": "Gemt som udkast, men udstedelsen mislykkedes: {reason}",
+    "customize": "Tilpas formularen",
+    "details": {
+      "title": "Bilagsdetaljer",
+      "hint": "Ekstra linjer i bilagets hoved: ordrenummer, udstedelsessted, hvem der udstedte det, og egne felter (f.eks. kontraktnummer)."
+    },
+    "fields": {
+      "itemCode": "Varenummer",
+      "itemCodePlaceholder": "Code / EAN",
+      "unit": "Enhed",
+      "discount": "Rabat på linje",
+      "taxableSupplyDate": "Dato for afgiftspligtig levering",
+      "symbols": "Konstant og specifikt symbol",
+      "orderNumber": "Ordrenummer",
+      "issuePlace": "Udstedelsessted",
+      "issuePlacePlaceholder": "Prag",
+      "issuedBy": "Udstedt af",
+      "issuedByPlaceholder": "Fulde navn",
+      "noteAbove": "Tekst over linjerne",
+      "internalNote": "Intern bemærkning",
+      "customFields": "Egne felter",
+      "customLabel": "Feltnavn",
+      "customValue": "Værdi",
+      "customAdd": "Tilføj felt",
+      "language": "Bilagets sprog",
+      "customFieldsHint": "Dine egne linjer i bilagets hoved. Tekst kan indeholde variabler som '{net}' (anslået udbetalt efter skat og forsikring), '{base}', '{vat}', '{paid}' eller '{remaining}'. Beløb formateres i bilagets valuta; % beregnes af grundlaget. Låsen gør et felt internt: kun for teamet, printes aldrig og vises aldrig for kunden, men kommer med i eksporter.",
+      "customKind": "Felttype",
+      "kindText": "Tekst",
+      "customInternal": "Internt felt (kun teamet)",
+      "customInternalOn": "Internt – kun dit team ser det",
+      "customInternalOff": "Offentligt – printes på bilaget",
+      "customHelp": "Tip: tekst kan bruge variabler, f.eks. Udbetalt '{net}'. Lås et felt for at skjule det for kunden.",
+      "kindFormula": "Formel",
+      "formulaError": "Formlen kan ikke beregnes – tjek variablerne og parenteserne.",
+      "formulaVars": "I formler:",
+      "formulaHint": "Formler bruger + − * /, parenteser og procenter, f.eks. '{base} - {costs}' eller '{amount} * 3.4 % + 10'. Du kan henvise til andre felter (ved navn uden accenter, f.eks. '{costs}') og dine egne talvariabler fra Indstillinger → Variabler. Skat og forsikring er skøn (60 % standardfradrag).",
+      "presets": {
+        "title": "Færdige felter…",
+        "groups": {
+          "profit": "Overskud og skat",
+          "fees": "Gebyrer for betalingsgateways",
+          "customer": "Til kunden"
+        },
+        "net": "Du beholder",
+        "afterTax": "Efter indkomstskat",
+        "afterTaxSocial": "Efter skat og socialsikring",
+        "reserve": "Afsæt til skat og forsikring",
+        "margin": "Avance",
+        "costsLabel": "Omkostninger",
+        "paypal": "PayPal-gebyr",
+        "stripe": "Stripe-gebyr",
+        "wise": "Wise-gebyr",
+        "gopay": "GoPay-gebyr",
+        "deposit": "Depositum"
+      }
+    },
+    "find": {
+      "placeholder": "Find et felt… (f.eks. afgiftspligtigt tidspunkt, rabat, ordre)",
+      "empty": "Intet felt passer",
+      "required": "{done} af {total} påkrævede er udfyldt",
+      "allDone": "Alle påkrævede felter er udfyldt",
+      "missing": "Gå til det første manglende påkrævede felt"
+    },
+    "editIssuedTitle": "Redigerer {number}",
+    "editIssuedLead": "Dette bilag er allerede udstedt. Nummeret bliver; hver ændring gemmes i historikken sammen med årsagen.",
+    "editReason": {
+      "label": "Årsag til ændringen",
+      "placeholder": "F.eks. en tastefejl i kundens adresse",
+      "hint": "Alle i virksomheden ser den i bilagets historik."
+    }
+  },
   "toasts": {
     "invoiceCreated": "Fakturakladde gemt",
     "saved": "Gemt",
@@ -1565,6 +2882,309 @@
     "emailChangeInvalid": "Linket er ugyldigt eller udløbet. Anmod om ændringen igen.",
     "emailVerified": "E-mail bekræftet. Tak!",
     "emailVerifyInvalid": "Linket er ugyldigt eller udløbet. Send et nyt fra overblikket."
+  },
+  "invite": {
+    "title": "Invitation til team",
+    "heading": "{company} har inviteret dig til deres team",
+    "asRole": "Du bliver medlem som {role}.",
+    "accept": "Acceptér invitation",
+    "accepted": "Du er nu medlem af teamet.",
+    "failed": "Accept mislykkedes",
+    "alreadyAccepted": "Denne invitation er allerede accepteret.",
+    "expired": "Denne invitation er udløbet. Bed om en ny.",
+    "emailMismatch": "Denne invitation er til {email}. Log ind med den e-mail.",
+    "notFound": "Invitationen blev ikke fundet",
+    "notFoundHint": "Linket er ugyldigt, eller invitationen er tilbagekaldt.",
+    "toDashboard": "Gå til oversigten",
+    "toLogin": "Log ind",
+    "signup": {
+      "intro": "Du behøver ikke din egen virksomhed. Bare et navn og en adgangskode, så kommer du direkte ind i teamet.",
+      "nameLabel": "Fulde navn",
+      "namePlaceholder": "Anna Jensen",
+      "tosLabel": "Jeg er mindst 18 år og accepterer <tos>servicevilkårene</tos>. Jeg har læst <privacy>privatlivspolitikken</privacy>.",
+      "submit": "Opret konto, og bliv medlem",
+      "emailTaken": "Du har allerede en konto med denne e-mail. Log ind for at acceptere invitationen.",
+      "invalid": "Denne invitation er ikke længere gyldig. Bed om en ny."
+    },
+    "accessTitle": "Hvad du får adgang til",
+    "accessManage": "Du kan også administrere teamet og virksomhedsindstillingerne."
+  },
+  "templates": {
+    "title": "Fakturaskabeloner",
+    "lead": "Gem tilbagevendende fakturaer som skabelon, og udsted dem med ét klik – én ad gangen eller samlet til flere kunder. Opret en skabelon fra ethvert bilag via „Gem som skabelon“, eller start fra en færdig starter.",
+    "bulkCta": "Massefakturering",
+    "loadError": "Skabelonerne kunne ikke indlæses.",
+    "saved": "Dine skabeloner ({count})",
+    "emptyTitle": "Ingen gemte skabeloner endnu",
+    "emptyHint": "Åbn en faktura, og vælg „Gem som skabelon“ i dens menu. Eller start fra en starter nedenfor.",
+    "anyCustomer": "Ingen fast kunde",
+    "menu": "Handlinger for skabelon",
+    "use": "Opret bilag",
+    "useNamed": "Opret et bilag fra skabelonen {name}",
+    "bulk": "Massefakturér",
+    "rename": "Redigér navn og beskrivelse",
+    "delete": "Slet",
+    "deleteTitle": "Slet skabelon?",
+    "deleteBody": "Skabelonen „{name}“ slettes. Bilag oprettet ud fra den forbliver uændrede.",
+    "moreItems": "+ {count} mere",
+    "usage": "Brugt {count}× · {when}",
+    "neverUsed": "Ikke brugt endnu",
+    "starters": "Startere",
+    "startersHint": "En forududfyldt formular med typiske linjer – tilføj bare kunde og priser.",
+    "name": "Navn",
+    "description": "Beskrivelse",
+    "cancel": "Annullér",
+    "save": "Gem",
+    "renamed": "Skabelonen er opdateret.",
+    "deleted": "Skabelonen er slettet.",
+    "failed": "Handlingen mislykkedes: {reason}",
+    "presets": {
+      "hourly": {
+        "name": "Timearbejde",
+        "description": "Rådgivning, udvikling eller ydelser afregnet pr. time.",
+        "items": {
+          "0": "Rådgivning"
+        }
+      },
+      "retainer": {
+        "name": "Månedligt abonnement",
+        "description": "En fast månedlig ydelse – administration, support, vedligeholdelse.",
+        "items": {
+          "0": "Månedligt servicegebyr"
+        }
+      },
+      "goods": {
+        "name": "Salg af varer",
+        "description": "Varer pr. stk. inklusive fragt.",
+        "items": {
+          "0": "Varer",
+          "1": "Fragt"
+        }
+      },
+      "advance": {
+        "name": "Aconto på projekt",
+        "description": "En proformafaktura, før arbejdet starter.",
+        "items": {
+          "0": "Aconto på projekt"
+        }
+      },
+      "quote": {
+        "name": "Projekttilbud",
+        "description": "Et tilbud opdelt i projektfaser.",
+        "items": {
+          "0": "Analyse og planlægning",
+          "1": "Visuelt design",
+          "2": "Implementering"
+        }
+      },
+      "rent": {
+        "name": "Husleje",
+        "description": "Månedlig husleje og acontobetalinger for forbrug.",
+        "items": {
+          "0": "Husleje",
+          "1": "Aconto for forbrug"
+        }
+      },
+      "units": {
+        "hour": "t.",
+        "month": "måned",
+        "piece": "stk."
+      }
+    }
+  },
+  "bulk": {
+    "title": "Massefakturering",
+    "lead": "Vælg en skabelon og kunder – hver får sit eget bilag med de samme linjer. Godt til abonnementer, medlemskaber eller husleje.",
+    "noTemplates": "Du skal først have en skabelon",
+    "noTemplatesHint": "Massefakturering starter ud fra en gemt skabelon. Opret en fra en eksisterende faktura eller fra en starter i galleriet.",
+    "step1": "1. Skabelon",
+    "step2": "2. Kunder",
+    "step3": "3. Udsted",
+    "itemsCount": "{count, plural, one {# linje} other {# linjer}}",
+    "selectedCount": "Valgt: {count}",
+    "search": "Søg kunder (navn, nummer, e-mail, by)",
+    "selectAll": "Vælg alle ({count})",
+    "noContacts": "Du har endnu ingen kontakter.",
+    "noEmail": "ingen e-mail",
+    "issueDate": "Udstedelsesdato",
+    "issueNow": "Udsted med det samme (tildel numre)",
+    "summary": "Dette opretter <b>{count, plural, one {# bilag} other {# bilag}}</b> til i alt <b>{total}</b> ekskl. moms.",
+    "submitDrafts": "Opret {count, plural, one {# udkast} other {# udkast}}",
+    "submitIssue": "Udsted {count, plural, one {# bilag} other {# bilag}}",
+    "doneDrafts": "Oprettede {count, plural, one {# udkast} other {# udkast}}.",
+    "doneIssued": "Udstedte {count, plural, one {# bilag} other {# bilag}}.",
+    "errors": {
+      "template": "Vælg en skabelon.",
+      "contacts": "Vælg mindst én kunde.",
+      "tooMany": "Højst {max} kunder ad gangen.",
+      "failed": "Massefakturering mislykkedes: {reason}"
+    }
+  },
+  "palette": {
+    "open": "Søg i appen",
+    "trigger": "Søg…",
+    "placeholder": "Søg fakturaer, kunder, sider – eller skriv, hvad der skal faktureres…",
+    "empty": "Intet fundet.",
+    "navigate": "flyt",
+    "select": "åbn",
+    "typoHint": "Stavefejl er ok",
+    "draft": "Udkast",
+    "aiInvoice": "Opret en faktura med AI: „{q}“",
+    "aiHint": "AI udfylder kunde, linjer og forfaldsdato",
+    "groups": {
+      "ai": "AI",
+      "actions": "Handlinger",
+      "invoices": "Fakturaer",
+      "contacts": "Kunder",
+      "pages": "Sider"
+    },
+    "actions": {
+      "newInvoice": "Ny faktura",
+      "newProforma": "Ny proformafaktura",
+      "newQuote": "Nyt tilbud",
+      "newExpense": "Ny udgift",
+      "newContact": "Ny kontakt",
+      "bulk": "Massefakturering",
+      "export": "Eksport til revisor",
+      "invite": "Invitér et teammedlem",
+      "shortcuts": "Tastaturgenveje"
+    },
+    "pages": {
+      "templates": "Fakturaskabeloner",
+      "netIncome": "Efter skat (nettoindkomst)",
+      "taxReturn": "Grundlag for selvangivelse",
+      "flatTax": "Kan paušální daň betale sig?",
+      "paymentAudit": "Årlig gennemgang af betalinger"
+    },
+    "keywords": {
+      "newInvoice": "udsted opret tilføj bilag faktura",
+      "newProforma": "aconto depositum proforma forudbetaling",
+      "newQuote": "overslag tilbud",
+      "newExpense": "kvittering regning udgift omkostning",
+      "newContact": "kontakt kunde virksomhed firma",
+      "bulk": "mange fakturaer samlet masse",
+      "exportData": "pohoda csv xml revisor eksport",
+      "invite": "revisor team adgang",
+      "dashboard": "hjem oversigt forside",
+      "bank": "kontoudtog betalinger matchning",
+      "profile": "adgangskode konto",
+      "company": "ičo moms cvr adresse logo",
+      "invoiceSettings": "nummerering forfaldsdato",
+      "modules": "virksomhedstype moduler",
+      "team": "revisor adgang rettigheder",
+      "billing": "plan abonnement betaling",
+      "backup": "download data sikkerhedskopi",
+      "channels": "telegram whatsapp",
+      "apiKeys": "api nøgle integration",
+      "shortcuts": "tastatur genvej ctrl",
+      "notifications": "advarsler klokke push e-mail notifikation",
+      "numbering": "nummerserie format præfiks",
+      "emails": "skabelon emne afsender e-mail tekst",
+      "variables": "pladsholder tekst variabel",
+      "paymentMethods": "betaling paypal modregning kontant",
+      "publicProfile": "visitkort website forespørgsel profil",
+      "import": "bitfaktura fakturoid idoklad excel csv migrering flyt import",
+      "integrations": "webhook discord slack kalender ics rss",
+      "bankAccounts": "iban kontonummer bank qr",
+      "logo": "underskrift stempel billede logo",
+      "invoiceFields": "formularfelter eget felt",
+      "reminders": "rykker ubetalt forfalden inkasso",
+      "invoiceDefaults": "standarder forfaldsdato moms bemærkning valuta sprog",
+      "password": "adgangskode skift log ind login",
+      "preferences": "sprog tema mørk tilstand udseende",
+      "cardPayments": "stripe kort onlinebetaling",
+      "webhooks": "discord slack webhook",
+      "calendar": "ics google kalender forfaldsdatoer",
+      "epo": "skatteportal moms kontrolerklæring xml",
+      "bankConnections": "fio psd2 paypal forbind synkronisering",
+      "taxReturn": "selvangivelse indtægter udgifter år grundlag",
+      "flatTax": "paušální daň fast skat beregner betaler sig",
+      "bankRules": "regler matchning bankbetalinger automatiske kategorier",
+      "confidential": "fortrolig tilstand kryptering e2ee boks privatliv",
+      "referrals": "invitér henvis kreditter belønning henvisning",
+      "website": "website forside priser guider",
+      "exchangeRate": "valutakurs čnb fremmed valuta eur usd",
+      "twoFactor": "2fa totrinsbekræftelse totp authenticator kode",
+      "contactVisibility": "synlighed hvem ser kunde team adgang privat",
+      "sealDocuments": "kryptér forsegl bilag fakturaer boks",
+      "sealAttachments": "kryptér forsegl vedhæftninger filer kvitteringer",
+      "sealContacts": "kryptér forsegl kontakter kunder købere",
+      "sealAmounts": "kryptér forsegl beløb priser totaler",
+      "vaultMethods": "passkey fingeraftryk ansigt boks adgangskode lås op",
+      "vaultRecovery": "gendannelseskode gendan mistet adgangskode",
+      "vaultCategories": "kategorier hvad krypteres vedhæftninger kontakter beløb",
+      "vaultEmails": "e-mails krypterede bilag pdf afsendelse",
+      "vaultOutbox": "udbakke ventende e-mails pdf send kø",
+      "vaultDevice": "enhed husk lås op browser",
+      "vaultIntegrity": "kodekontrol integritet hash signatur",
+      "serverView": "hvad serveren ser kuvert ciffertekst"
+    },
+    "aiSearch": "AI-søgning i fakturaer",
+    "aiOpen": "Spørg AI / søg med almindelige ord",
+    "aiToggle": "AI-tilstand (Tab)",
+    "aiTab": "AI-tilstand",
+    "aiPlaceholder": "Prøv: ubetalte fakturaer til Alza i september…",
+    "aiIntro": "Beskriv, hvad du leder efter, i en almindelig sætning. Vi finder status, periode, valuta og kunde og åbner den filtrerede liste. Eller beskriv en faktura, så udfylder AI den.",
+    "aiExamples": {
+      "ex1": "ubetalte fakturaer denne måned",
+      "ex2": "forfaldne",
+      "ex3": "betalt sidste måned i EUR",
+      "ex4": "proformafakturaer i år"
+    },
+    "nlStatus": {
+      "draft": "Udkast",
+      "issued": "Ubetalt",
+      "overdue": "Forfalden",
+      "paid": "Betalt",
+      "cancelled": "Annulleret"
+    },
+    "sections": {
+      "bankAccounts": "Bankkonti",
+      "logo": "Logo og underskrift",
+      "invoiceFields": "Fakturafelter",
+      "reminders": "Rykkere",
+      "invoiceDefaults": "Standarder for fakturaer",
+      "password": "Adgangskode og login",
+      "preferences": "Sprog og udseende",
+      "cardPayments": "Kortbetalinger (Stripe)",
+      "webhooks": "Discord- og Slack-webhooks",
+      "calendar": "Kalender med forfaldsdatoer",
+      "epo": "Indberetning via skatteportalen (EPO)",
+      "bankConnections": "Bankforbindelser",
+      "exchangeRate": "Valutakurs for fremmede valutaer",
+      "contactVisibilityWhere": "Kontakter – kundedetalje",
+      "vaultMethods": "Passkeys og oplåsningsmetoder",
+      "serverViewWhere": "Detalje for krypteret bilag"
+    }
+  },
+  "shortcuts": {
+    "title": "Tastaturgenveje",
+    "groups": {
+      "general": "Generelt",
+      "create": "Opret",
+      "goTo": "Gå til",
+      "invoiceForm": "Fakturaformular"
+    },
+    "palette": "Søgning og handlinger",
+    "search": "Søg på denne side",
+    "help": "Denne oversigt",
+    "newInvoice": "Ny faktura",
+    "newInvoiceAnywhere": "Ny faktura (også fra et felt)",
+    "newProforma": "Ny proformafaktura",
+    "newExpense": "Ny udgift",
+    "newContact": "Ny kontakt",
+    "goDashboard": "Oversigt",
+    "goInvoices": "Fakturaer",
+    "goExpenses": "Udgifter",
+    "goBank": "Bank",
+    "goContacts": "Kontakter",
+    "goSettings": "Indstillinger",
+    "saveDraft": "Gem",
+    "saveIssue": "Gem og udsted",
+    "runAi": "Kør AI-udfyldning",
+    "note": "Genveje med ét bogstav virker uden for tekstfelter. Browseren reserverer Ctrl+N, derfor N / Alt+N. På en Mac bruger du ⌘ i stedet for Ctrl.",
+    "saveForm": "Gem formularen (udgift, kunde, indstillinger…)",
+    "filters": "Åbn/luk filtre"
   },
   "notifications": {
     "bell": "Notifikationer",
@@ -1601,6 +3221,67 @@
       "tax": "Indkomstskat 15 %",
       "insurance": "Social- og sygesikring",
       "caveat": "Nedre grænse: indtil dit år har brugt skattefradraget og minimumsforskuddene, beholder du op til {full}."
+    }
+  },
+  "welcome": {
+    "title": "Velkommen til Billanta",
+    "subtitle": "Tre hurtige spørgsmål. Du kan ændre alt senere under Indstillinger.",
+    "companyTitle": "Din virksomhed",
+    "companyHint": "Vi udfylder fakturaoplysningerne fra registret. Du kan også springe dette over.",
+    "vatQuestion": "Er du momsregistreret?",
+    "yes": "Ja",
+    "no": "Nej",
+    "businessTitle": "Hvordan driver du din virksomhed?",
+    "businessHint": "Vi slår de moduler til, der passer.",
+    "modulesTitle": "Moduler",
+    "modulesHint": "Fakturering er altid slået til. Slå resten til eller fra.",
+    "skip": "Spring over",
+    "finish": "Færdig, lad os fakturere",
+    "saved": "Alt er klar",
+    "failed": "Kunne ikke gemmes",
+    "searchLabel": "Virksomhed, navn eller IČO",
+    "searchPlaceholder": "Firmanavn, dit navn eller IČO",
+    "searchEmpty": "Intet fundet. Prøv et andet navn eller IČO eller et andet register.",
+    "importTitle": "Kommer du fra en anden app?",
+    "importHint": "Når du har gemt, guider vi dig gennem import af kontakter, fakturaer og din nummerserie.",
+    "importNone": "Starter forfra",
+    "importOther": "En anden app / Excel",
+    "finishImport": "Færdig, lad os importere",
+    "guest": {
+      "title": "{n, plural, one {# faktura lavet uden konto} other {# fakturaer lavet uden konto}}",
+      "hint": "Vi gemmer dem som udstedte bilag og kunderne som kontakter. Nummereringen fortsætter efter den sidste.",
+      "toggle": "Hent dem ind på kontoen",
+      "done": "Hentede {invoices, plural, one {# faktura} other {# fakturaer}} og {contacts, plural, one {# ny kontakt} other {# nye kontakter}} over.",
+      "failed": "Fakturaerne lavet uden konto kunne ikke hentes over lige nu",
+      "claim": "Hent ind på kontoen",
+      "dismiss": "Glem dem",
+      "bannerHint": "Du lavede dem i denne browser uden en konto. Vi gemmer dem som udstedte bilag og kunderne som kontakter."
+    },
+    "countryQuestion": "Hvor er din virksomhed registreret?",
+    "countryHint": "Landet bestemmer momssatserne, valutaen i dit regnskab og de registre, vi søger i. Det kan ikke ændres efter din første udstedte faktura.",
+    "countrySoon": "Kommer snart",
+    "countryLocked": "Landet er låst, fordi du allerede har udstedt en faktura.",
+    "countryNotSupported": "Vi understøtter endnu ikke dette land."
+  },
+  "registry": {
+    "label": "Erhvervsregister",
+    "options": {
+      "auto": "Automatisk (CZ + SK)",
+      "CZ": "Tjekkiet – ARES",
+      "SK": "Slovakiet – RPO",
+      "FR": "Frankrig",
+      "NO": "Norge",
+      "PL": "Polen – NIP",
+      "EU": "EU – momsnummer (VIES)",
+      "DE": "Tyskland (LEI)",
+      "AT": "Østrig (LEI)",
+      "IT": "Italien (LEI)",
+      "GB": "Storbritannien",
+      "US": "USA (LEI)",
+      "WORLD": "Hele verden (LEI)",
+      "FI": "Finland",
+      "DK": "Danmark",
+      "CH": "Schweiz"
     }
   },
   "featurePages": {
@@ -3197,6 +4878,71 @@
         "serviceId": "Vælg emnet igen."
       }
     }
+  },
+  "clientPortal": {
+    "title": "Bilag til {name}",
+    "lead": "Tryk på et bilag for at se dets betalingsoplysninger.",
+    "outstanding": "Mangler at blive betalt",
+    "overdueOf": "heraf {amount} forfaldent",
+    "allPaid": "Alt er betalt, tak.",
+    "filterLabel": "Filtrér bilag",
+    "filters": {
+      "all": "Alle",
+      "unpaid": "Skal betales",
+      "paid": "Betalt",
+      "quotes": "Tilbud"
+    },
+    "empty": "Ingen bilag.",
+    "unnumbered": "Intet nummer",
+    "due": "forfalder {date}",
+    "validUntil": "gyldigt til {date}",
+    "types": {
+      "invoice": "Faktura",
+      "proforma": "Proformafaktura",
+      "credit_note": "Kreditnota",
+      "quote": "Tilbud"
+    },
+    "state": {
+      "overdue": "Forfalden",
+      "unpaid": "Skal betales",
+      "paid": "Betalt",
+      "accepted": "Accepteret",
+      "rejected": "Afvist",
+      "quote": "Tilbud",
+      "issued": "Udstedt",
+      "cancelled": "Annulleret"
+    },
+    "footer": "{company} har sendt dig dette link – del det ikke med andre",
+    "notFoundTitle": "Portalen blev ikke fundet",
+    "notFoundBody": "Linket er ugyldigt eller tilbagekaldt. Bed leverandøren om et nyt.",
+    "titleNoName": "Dine bilag"
+  },
+  "siteSearch": {
+    "title": "Søg på sitet",
+    "label": "Hvad leder du efter",
+    "placeholder": "F.eks. kreditnota, QR-betaling, Brno…",
+    "submit": "Søg",
+    "count": "{count, plural, =0 {Intet fundet for „{query}“.} one {# resultat for „{query}“} other {# resultater for „{query}“}}",
+    "empty": "Prøv et andet ord eller et af disse:",
+    "suggestTitle": "Populære søgninger:",
+    "kind": {
+      "page": "Side",
+      "feature": "Funktion",
+      "faq": "FAQ",
+      "city": "Kommune",
+      "calculator": "Beregnere",
+      "guide": "Guider",
+      "glossary": "Ordliste"
+    },
+    "suggest": {
+      "isdoc": "ISDOC",
+      "qr": "QR-betaling",
+      "dph": "moms",
+      "ares": "ARES",
+      "banka": "bank",
+      "dobropis": "kreditnota"
+    },
+    "keyboardHint": "↑ ↓ vælg · Enter åbn · Esc luk"
   },
   "glossary": {
     "legendLabel": "Hvad mærkerne og farverne betyder",
@@ -5934,6 +7680,212 @@
       }
     }
   },
+  "holidays": {
+    "newYear": "Nytårsdag",
+    "slovakRepublic": "Dagen for oprettelsen af Den Slovakiske Republik",
+    "epiphany": "Helligtrekongersdag",
+    "goodFriday": "Langfredag",
+    "easterMonday": "2. påskedag",
+    "labourDay": "Arbejdernes kampdag",
+    "victoryDay": "Sejrsdagen i Europa",
+    "cyrilMethodius": "De hellige Kyrillos og Methodios' dag",
+    "janHus": "Jan Hus-dagen",
+    "snp": "Årsdagen for den slovakiske nationale opstand",
+    "constitution": "Forfatningsdag",
+    "ourLadyOfSorrows": "Vor Frue af de syv smerter",
+    "statehood": "Den tjekkiske statsdag",
+    "independence": "Uafhængighedsdag",
+    "allSaints": "Allehelgensdag",
+    "freedomDemocracy": "Dagen for kampen for frihed og demokrati",
+    "christmasEve": "Juleaften",
+    "christmasDay": "1. juledag",
+    "stStephen": "2. juledag"
+  },
+  "buyerDetails": {
+    "title": "Udfyld dine faktureringsoplysninger",
+    "intro": "{supplier} forbereder {document} til dig. Fortæl dem, hvem det skal udstedes til.",
+    "documentType": {
+      "invoice": "en faktura",
+      "proforma": "en proformafaktura",
+      "quote": "et tilbud"
+    },
+    "supplier": "Leverandør",
+    "amount": "Beløb",
+    "withoutVat": "{amount} ekskl. moms",
+    "dueDate": "Forfalder {date}",
+    "item": "Linje",
+    "quantity": "Antal",
+    "total": "I alt",
+    "ico": "Virksomhedsnummer",
+    "dic": "Momsnummer",
+    "doneTitle": "Tak, vi har dine oplysninger",
+    "doneText": "{supplier} gør nu fakturaen færdig. Du kan lukke denne side.",
+    "privacy": "Kun {supplier} får disse oplysninger til at udstede dit bilag.",
+    "form": {
+      "title": "Faktureringsoplysninger",
+      "hint": "{supplier} udsteder bilaget til disse oplysninger.",
+      "kind": "Kunden er",
+      "company": "Virksomhed eller selvstændig",
+      "person": "Privatperson",
+      "country": "Land",
+      "ico": "Virksomhedsnummer (IČO)",
+      "dic": "Momsnummer (DIČ)",
+      "vatId": "Momsnummer",
+      "lookup": "Hent fra register",
+      "lookupNeedsIco": "Udfyld først virksomhedsnummeret.",
+      "lookupNeedsVat": "Udfyld først momsnummeret.",
+      "lookupNotFound": "Intet fundet i registret, udfyld oplysningerne selv.",
+      "lookupDone": "Oplysningerne er hentet, tjek dem.",
+      "companyName": "Virksomhedsnavn",
+      "personName": "Fulde navn",
+      "street": "Gade og nummer",
+      "city": "By",
+      "postalCode": "Postnummer",
+      "email": "E-mail til fakturaen",
+      "submit": "Send oplysninger",
+      "errors": {
+        "invalid": "Tjek de markerede felter.",
+        "closed": "Dette link virker ikke længere. Bed leverandøren om et nyt.",
+        "submitted": "Oplysningerne er allerede sendt.",
+        "limit": "For mange forsøg, prøv igen om lidt.",
+        "failed": "Noget gik galt, prøv igen.",
+        "field": "Tjek dette felt.",
+        "ico_required": "En tjekkisk eller slovakisk virksomhed skal have et virksomhedsnummer.",
+        "ico_format": "Et virksomhedsnummer har 8 cifre.",
+        "ico_foreign": "Et virksomhedsnummer (IČO) er kun for tjekkiske og slovakiske virksomheder.",
+        "dic_format": "Momsnummeret ser ikke rigtigt ud.",
+        "email_required": "Indtast din e-mail, så leverandøren kan vende tilbage til dig.",
+        "required": "Dette felt er påkrævet.",
+        "phone_format": "Dette telefonnummer ser ikke rigtigt ud."
+      },
+      "optional": "valgfrit",
+      "phone": "Telefon",
+      "companySearch": "Find din virksomhed i registret",
+      "companySearchHint": "Begynd at skrive et navn, et virksomhedsnummer eller en by, og vælg din virksomhed. Vi udfylder resten."
+    },
+    "trust": {
+      "verifiedAres": "Vi har bekræftet {supplier} i det tjekkiske erhvervsregister (ARES).",
+      "verifiedRpo": "Vi har bekræftet {supplier} i det slovakiske register over juridiske personer (RPO).",
+      "private": "Dette link er privat. Kun denne leverandør ser dine oplysninger."
+    }
+  },
+  "referrals": {
+    "title": "Invitér og optjen kreditter",
+    "description": "Invitér virksomheder, du kender, eller dine kunder. For hver, der tager en betalt plan og bliver, får du kreditter til dit eget abonnement.",
+    "loadError": "Henvisningsprogrammet kunne ikke indlæses.",
+    "failed": "Mislykkedes",
+    "readOnly": "Kun virksomhedens ejer eller en administrator kan bruge kreditter eller ændre programmet.",
+    "credits": "{credits, plural, one {# kredit} other {# kreditter}}",
+    "welcomeToast": "Velkommen! Din invitation gav dig {credits} kreditter.",
+    "copyFailed": "Linket kunne ikke kopieres. Markér det, og kopiér det manuelt.",
+    "link": {
+      "title": "Dit invitationslink",
+      "body": "En ny virksomhed får {welcome} kreditter lige efter tilmelding. Du får lige så mange kreditter, som den betaler i CZK for sin første planbetaling, op til {reward}. Vi tilføjer dem efter den anden månedlige betaling eller 30 dage efter en årlig betaling. 1 kredit = 1 CZK.",
+      "copy": "Kopiér",
+      "copied": "Kopieret",
+      "code": "Kode: {code}"
+    },
+    "stats": {
+      "balance": "Saldo",
+      "invited": "Inviterede virksomheder",
+      "paying": "Betalende"
+    },
+    "program": {
+      "title": "Program",
+      "hint": "Partnerprogrammet er for revisorer og bogføringsfirmaer, hvis profil i kataloget vi har godkendt. Kreditterne er de samme som ved henvisning af venner.",
+      "saved": "Programmet er ændret.",
+      "friend": {
+        "title": "Henvis en ven",
+        "body": "Den inviterede virksomhed får {welcome} kreditter, du får op til {reward} for hver betalende."
+      },
+      "accountant": {
+        "title": "Partnerprogram for revisorer",
+        "body": "Din kunde får {welcome} kreditter, du får op til {reward} for hver betalende kunde, det samme som ved henvisning af venner.",
+        "needsApproval": "Når vi har godkendt din profil under Revisorprofil."
+      }
+    },
+    "redeem": {
+      "title": "Betal en plan med kreditter",
+      "hint": "Et år koster prisen for årsplanen. En aktiv plan forlænges.",
+      "button": "{months, plural, one {1 måned} other {# måneder}} · {credits} kred.",
+      "done": "{plan}-planen er betalt til {until}.",
+      "running": "Din {plan}-plan er betalt med kreditter til {until}."
+    },
+    "plans": {
+      "start": "Start",
+      "plus": "Plus",
+      "business": "Business"
+    },
+    "invited": {
+      "title": "Inviterede virksomheder",
+      "empty": "Ingen har tilmeldt sig med dit link endnu.",
+      "company": "Virksomhed #{n}",
+      "paying": "Betalende · +{credits} kred.",
+      "waiting": "Betaler ikke endnu",
+      "heldUntil": "Betalt · +{credits} kred. den {date}",
+      "heldMonthly": "Betalt · +{credits} kred. efter den anden betaling",
+      "voided": "Betaling refunderet eller annulleret · ingen belønning"
+    },
+    "ledger": {
+      "title": "Kreditthistorik",
+      "empty": "Ingen bevægelser endnu.",
+      "reason": {
+        "referral_welcome": "Velkomstbonus for en invitation",
+        "referral_reward": "Belønning for en betalende virksomhed",
+        "plan_purchase": "{plan}-planen i {months, plural, one {1 måned} other {# måneder}}",
+        "adjustment": "Justering"
+      }
+    },
+    "errors": {
+      "insufficient_credits": "Du har ikke nok kreditter til denne plan.",
+      "other_plan_running": "Kreditter betaler allerede for en anden plan. Kun den aktive kan forlænges.",
+      "ico_required": "Partnerprogrammet kræver virksomhedsnummeret (Indstillinger → Virksomhed).",
+      "partner_not_approved": "Partnerprogrammet for revisorer slås til, når vi har godkendt din profil under Revisorprofil.",
+      "listing_required": "Udfyld og send først din profil under Revisorprofil."
+    },
+    "nudge": {
+      "title": "Din første faktura er betalt. Giv Billanta videre",
+      "body": "Send linket til en, der driver virksomhed. De får {welcome, plural, one {# kredit} other {# kreditter}}, når de tilmelder sig, og du får op til {reward, plural, one {# kredit} other {# kreditter}}, når de begynder at betale for en plan. Én kredit er 1 CZK i rabat på et abonnement.",
+      "copy": "Kopiér link",
+      "copied": "Kopieret",
+      "more": "Sådan fungerer henvisninger",
+      "dismiss": "Skjul"
+    },
+    "qr": {
+      "title": "En QR-kode med dit link",
+      "hint": "Print den, eller vis den på din telefon. Den, der scanner den, tilmelder sig via dit link."
+    },
+    "profileLink": {
+      "body": "Er du revisor? Din profil i kataloget og ansøgningen til partnerprogrammet findes under Revisorprofil.",
+      "cta": "Åbn Revisorprofil"
+    },
+    "shareMore": "QR-kode og mærker til websites"
+  },
+  "partners": {
+    "title": "Partnere",
+    "seoTitle": "Billanta-partnere – revisorer, banker og værktøjer",
+    "lead": "Revisorer, banker og værktøjer, der fungerer godt sammen med Billanta.",
+    "filterLabel": "Partnerkategorier",
+    "categories": {
+      "all": "Alle",
+      "accounting": "Revisorer",
+      "banking": "Banker",
+      "software": "Software",
+      "service": "Tjenester",
+      "other": "Andet"
+    },
+    "empty": "Vi er ved at tilføje partnere. Kig i mellemtiden på revisorprogrammet.",
+    "featured": "Anbefalet",
+    "visit": "Besøg",
+    "become": {
+      "title": "Vil du være partner?",
+      "body": "Revisorer og bogføringsfirmaer kan komme med i revisorkataloget, hvor virksomheder finder dem. Kreditter for betalende kunder er de samme for alle, og enhver virksomhed kan invitere folk, den kender, med linket i Indstillinger.",
+      "accountants": "Revisorprogram",
+      "signup": "Opret en konto",
+      "programmes": "Partnerprogrammer"
+    },
+    "disclosure": "Links til partnere er affiliate-links. Vi kan få en belønning for et klik eller en tilmelding; det ændrer ikke din pris."
+  },
   "accountants": {
     "eyebrow": "Partnerprogram",
     "title": "Billanta til revisorer, revisionsfirmaer og skatterådgivere",
@@ -6243,6 +8195,42 @@
       }
     }
   },
+  "companyLookup": {
+    "group": "Fra registret",
+    "placeholder": "Firmanavn, selvstændig eller virksomhedsnummer",
+    "empty": "Intet fundet. Prøv virksomhedsnummeret eller en anden stavemåde.",
+    "ico": "Nr.",
+    "searchingSlovak": "Søger også i det slovakiske register…"
+  },
+  "vatCheck": {
+    "checking": "Tjekker momsnummer…",
+    "state": {
+      "payer": "Momsbetaler bekræftet",
+      "unreliable": "Upålidelig momsbetaler",
+      "not_registered": "Ikke momsbetaler",
+      "valid": "Gyldigt i VIES",
+      "invalid": "Ikke gyldigt i VIES"
+    },
+    "source": {
+      "ADIS": "Fra det tjekkiske register over momsbetalere",
+      "VIES": "Fra EU's VIES-system",
+      "none": "Ukendt kilde"
+    }
+  },
+  "linkName": {
+    "title": "Kundelink",
+    "label": "Eget navn på linket",
+    "placeholder": "f.eks. web-redesign",
+    "hint": "Kun for læsbarhedens skyld. Det er nøglen til sidst, der åbner linket, så links, du allerede har sendt, virker stadig. Lad feltet være tomt for standardformen.",
+    "save": "Gem",
+    "saved": "Navnet på linket er gemt",
+    "cleared": "Linket har sin standardform igen",
+    "invalid": "Brug bogstaver, cifre eller bindestreger.",
+    "failed": "Kunne ikke gemmes",
+    "copy": "Kopiér",
+    "copied": "Linket er kopieret",
+    "rename": "Omdøb link"
+  },
   "demo": {
     "cta": "Prøv demoen",
     "ctaHint": "Ingen tilmelding, en eksempelvirksomhed i 24 timer",
@@ -6442,6 +8430,66 @@
       "accountant": "Opsat til lektionen: en momsregistreret virksomhed set med revisorens øjne. Du starter i Bank.",
       "flatTax": "Opsat til lektionen: en enkeltmandsvirksomhed på paušální daň med eksempelbilag. Du starter på fakturalisten."
     }
+  },
+  "offline": {
+    "offline": "Offline",
+    "offlineHint": "Ingen forbindelse. Udkast gemmes på denne enhed og sendes, når du er online igen.",
+    "waiting": "{count, plural, one {# venter} other {# venter}}",
+    "title": "Venter på synkronisering",
+    "onlineNote": "Sendes automatisk. Udkast sendes ikke til kunder og får intet nummer.",
+    "offlineNote": "Sendes, når denne enhed er online igen.",
+    "kindContact": "Kontakt",
+    "kindInvoice": "Udkast",
+    "statusPending": "Venter på synkronisering",
+    "statusFailed": "Kunne ikke gemmes ({code})",
+    "statusConflict": "Der findes allerede en kontakt med dette virksomhedsnummer: {name}",
+    "useExisting": "Brug den eksisterende kontakt",
+    "retry": "Prøv igen",
+    "discard": "Kassér",
+    "discardConfirm": "Kassér dette element? Det slettes fra denne enhed og sendes aldrig.",
+    "leaveConfirm": "{count, plural, one {# udkast er endnu ikke synkroniseret} other {# udkast er endnu ikke synkroniseret}}. Hvis du fortsætter, slettes alt, der venter på synkronisering, fra denne enhed. Fortsæt?",
+    "contactQueued": "Kontakten er gemt på denne enhed og sendes, når du er online.",
+    "invoiceQueued": "Fakturaudkastet er gemt på denne enhed og sendes, så snart du er online.",
+    "noCustomer": "Ingen kunde",
+    "queuedContact": "Kontakt venter på synkronisering",
+    "issueNeedsConnection": "Udstedelse af en faktura kræver forbindelse. Gem den som udkast, og udsted den, når du er online.",
+    "issueNeedsSyncedCustomer": "Kunden er endnu ikke nået frem til serveren. Gem fakturaen som udkast, og udsted den, når kunden er synkroniseret.",
+    "editNeedsConnection": "Redigering af et gemt bilag kræver forbindelse.",
+    "searchNeedsConnection": "Søgning i kunder og registre kræver forbindelse. Offline kan du vælge en stjernemarkeret kontakt eller en, der er oprettet offline.",
+    "formNote": "Du er offline: udkastet gemmes på denne enhed og sendes, når du er online. Det får sit nummer, når det udstedes.",
+    "aiNeedsConnection": "AI og stemmeinput kræver forbindelse. Teksten bliver her – kør den, når du er online igen.",
+    "copyNeedsConnection": "Kopiering fra en anden faktura kræver forbindelse.",
+    "kindVoice": "Talebesked",
+    "voiceRecord": "Optag en talebesked",
+    "voiceStop": "Stop optagelse {time} / {max}",
+    "voiceLabel": "Talebesked ({duration})",
+    "voiceQueued": "Talebeskeden er gemt på denne enhed. Når du er online, bliver den til et fakturaudkast, som du gennemgår.",
+    "voiceHint": "Du er offline. Indtal fakturaen som en talebesked – når du er online, transskriberer vi den og laver et udkast til gennemsyn. Du udsteder den selv.",
+    "voiceUnsupported": "Denne browser kan ikke optage lyd.",
+    "voiceMicDenied": "Billanta skal have adgang til mikrofonen. Tillad det i dine browserindstillinger.",
+    "voiceTooShort": "Optagelsen er for kort.",
+    "voiceTooLong": "Optagelsen er for stor, gør den kortere.",
+    "voiceNotSaved": "Talebeskeden kunne ikke gemmes på denne enhed.",
+    "voiceErrors": {
+      "voice_unavailable": "Talebeskeder er ikke tilgængelige lige nu. Prøv igen senere, eller kassér beskeden.",
+      "voice_empty": "Der kunne ikke høres tale i optagelsen.",
+      "voice_too_large": "Optagelsen er for stor til at blive behandlet.",
+      "ai_disabled": "AI er slået fra for denne virksomhed. Slå det til under Indstillinger → AI, eller kassér beskeden.",
+      "ai_key_missing": "Din egen AI-nøgle mangler. Tilføj den under Indstillinger → AI."
+    }
+  },
+  "shareQr": {
+    "button": "Del / QR-kode",
+    "title": "Del denne side",
+    "lead": "Scan QR-koden med en telefon, eller download den til en plakat eller et slide.",
+    "alt": "QR-kode med link til {url}",
+    "promoLabel": "Kampagnekode (valgfrit)",
+    "promoPlaceholder": "f.eks. MEETUP26",
+    "promoHint": "Med en kode fører QR-koden til siden for at blive en del af en gruppe, f.eks. et arrangement eller et coworking-sted. Vi udsteder koderne, så en opdigtet kode virker ikke.",
+    "copy": "Kopiér link",
+    "copied": "Linket er kopieret.",
+    "failed": "Det virkede ikke, prøv igen.",
+    "share": "Del fra din telefon"
   },
   "schools": {
     "seoTitle": "Billanta til skoler – gratis fakturering til undervisning",
@@ -9202,7 +11250,74 @@
       "failed": "PDF'en kunne ikke oprettes. Prøv igen."
     },
     "letter": {
-      "from": "Fra: {creditor}"
+      "from": "Fra: {creditor}",
+      "to": "Til: {debtor}",
+      "date": "Dato: {date}",
+      "subject": "Vedr.: {title} – faktura nr. {invoice}",
+      "payAccount": "til konto {account}",
+      "payInvoice": "til den konto, der står på fakturaen",
+      "closing": "Med venlig hilsen",
+      "reminder": {
+        "title": "Rykker",
+        "polite": {
+          "greeting": "Hej",
+          "body": [
+            "Dette er en venlig påmindelse om, at faktura nr. {invoice} på {amount} forfaldt den {due}, og vi har endnu ikke modtaget betalingen.",
+            "Betal venligst {pay} senest den {deadline}, og brug fakturanummeret som betalingsreference.",
+            "Hvis du allerede har betalt, kan du se bort fra denne rykker. Tak."
+          ]
+        },
+        "firm": {
+          "greeting": "Hej",
+          "body": [
+            "Faktura nr. {invoice} på {amount} forfaldt den {due} og er stadig ubetalt. Du har været i misligholdelse siden {dayAfter}.",
+            "Vi beder dig betale {pay} senest den {deadline}.",
+            "Er betalingen ikke modtaget inden da, kræver vi også lovbestemte morarenter."
+          ]
+        }
+      },
+      "demand": {
+        "title": "Betalingskrav",
+        "polite": {
+          "greeting": "Hej",
+          "body": [
+            "Trods vores rykker har vi stadig ikke modtaget betaling af faktura nr. {invoice} på {amount}, som forfaldt den {due}.",
+            "Vi beder dig derfor betale {pay} senest den {deadline}.",
+            "Bemærk, at du har været i misligholdelse siden {dayAfter}, og at vi ud over det skyldige beløb kan kræve lovbestemte morarenter.",
+            "Har du problemer med at betale, så kontakt os. Vi finder gerne en løsning."
+          ]
+        },
+        "firm": {
+          "greeting": "Hej",
+          "body": [
+            "Vi kræver betaling af faktura nr. {invoice} på {amount}, som forfaldt den {due}. Du har været i misligholdelse siden {dayAfter}.",
+            "Betal det skyldige beløb {pay} senest den {deadline}.",
+            "Ud over det skyldige beløb kræver vi lovbestemte morarenter svarende til den tjekkiske nationalbanks reporente plus 8 procentpoint samt 1.200 CZK i omkostninger ved inddrivelse af gælden.",
+            "Er betalingen ikke modtaget inden da, overdrager vi gælden til inkasso."
+          ]
+        }
+      },
+      "preAction": {
+        "title": "Varsel før retssag",
+        "polite": {
+          "greeting": "Hej",
+          "body": [
+            "Hermed opfordrer vi til opfyldelse efter § 142a i den tjekkiske retsplejelov.",
+            "Du har endnu ikke betalt faktura nr. {invoice} på {amount}, som forfaldt den {due}. Du har været i misligholdelse siden {dayAfter}.",
+            "Betal det skyldige beløb {pay} senest den {deadline} sammen med lovbestemte morarenter.",
+            "Er betalingen ikke modtaget inden da, anlægger vi sag og kræver også vores sagsomkostninger. Det vil vi helst undgå, så kontakt os, hvis du har problemer med at betale."
+          ]
+        },
+        "firm": {
+          "greeting": "Hej",
+          "body": [
+            "Hermed opfordrer vi til opfyldelse efter § 142a i den tjekkiske retsplejelov.",
+            "Du har ikke betalt faktura nr. {invoice} på {amount}, som forfaldt den {due}, trods vores tidligere rykkere. Du har været i misligholdelse siden {dayAfter}.",
+            "Betal det skyldige beløb {pay} senest den {deadline} sammen med lovbestemte morarenter og 1.200 CZK i omkostninger ved inddrivelse af gælden.",
+            "Er betalingen ikke modtaget inden da, anlægger vi sag uden yderligere varsel og kræver også vores sagsomkostninger."
+          ]
+        }
+      }
     }
   },
   "schoolLessons": {
