@@ -4857,7 +4857,7 @@
           "body": [
             "Hosting and database: OVHcloud (OVH Hosting Inc.), a virtual server in a data centre in Canada. Canada is covered by a European Commission adequacy decision, see section 5.",
             "Resend: sending email (invoices, reminders, account verification).",
-            "Stripe and GoPay: subscription payments. Card details are processed only by these gateways; Billanta never sees them.",
+            "Stripe: card payments that do not go through the Paddle checkout, where offered. Card details are processed only by the payment gateway; Billanta never sees them.",
             "Cloudflare (Cloudflare, Inc.): the network in front of the website. It protects the site against attacks, caches public pages and checks forms for bots (Turnstile). All traffic to the website, including IP addresses, passes through it. Cloudflare is certified under the EU–US Data Privacy Framework.",
             "Paddle (Paddle.com Market Ltd, United Kingdom): reseller and Merchant of Record for orders paid in the Paddle checkout. Paddle receives the billing name, e-mail, country and payment details and processes them as an independent controller under its own privacy notice. The United Kingdom is covered by a European Commission adequacy decision.",
             "Anthropic: AI invoice drafts from text and images. OpenAI: transcribing voice messages to text. Both only when the user uses an AI feature.",
