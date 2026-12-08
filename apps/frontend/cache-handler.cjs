@@ -8,7 +8,7 @@
  * dropped instead; a dropped page is simply rendered again on the next visit.
  *
  * Wired up in next.config.mjs (`cacheHandler`, with the built-in memory
- * layer turned off). Size: ISR_CACHE_MB, default 64 – the heap is 384 MB (docker-compose.prod.yml).
+ * layer turned off). Size: ISR_CACHE_MB, default 64 – the heap is 640 MB (docker-compose.prod.yml).
  */
 const MAX_BYTES = (Number(process.env.ISR_CACHE_MB) || 64) * 1024 * 1024;
 const TAGS_HEADER = 'x-next-cache-tags';

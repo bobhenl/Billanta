@@ -95,13 +95,14 @@ services:
       BACKEND_URL: http://backend:3000
       AUTH_TRUST_HOST: "true"
       # A fixed heap below mem_limit: Node's own guess left ~256 MB, which the
-      # page cache plus a crawler burst of renders kept running out of.
-      NODE_OPTIONS: --max-old-space-size=384
+      # page cache plus a crawler burst of renders kept running out of. 384 MB
+      # was not enough either (Dec 2026): ~270 MB is live right after start.
+      NODE_OPTIONS: --max-old-space-size=640
     ports:
       - "127.0.0.1:3110:3000"
     depends_on:
       - backend
-    mem_limit: 576m
+    mem_limit: 896m
     logging: *logging
     networks: [internal]
 
