@@ -112,10 +112,15 @@ export function homeCountriesAnswer(locale: string, text: CountriesAnswerText): 
     .join(' ');
 }
 
-/** The homepage FAQ as plain question / answer pairs (llms.txt, the site search), with the countries answer put together. */
+/**
+ * The homepage FAQ as plain question / answer pairs (llms.txt, the site
+ * search), with the countries answer put together and `{price}` filled like
+ * the page does: the site search shows the answer as it is.
+ */
 export function homeFaqTexts(locale: string, items: Record<string, { q: string; a?: string }>): { q: string; a: string }[] {
+  const price = marketingFromPrice(locale);
   return Object.entries(items).map(([key, item]) => ({
     q: item.q,
-    a: key === 'countries' ? homeCountriesAnswer(locale, item as CountriesAnswerText) : (item.a ?? '')
+    a: key === 'countries' ? homeCountriesAnswer(locale, item as CountriesAnswerText) : (item.a ?? '').replace(/\{price\}/g, price)
   }));
 }
