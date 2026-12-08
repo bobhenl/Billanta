@@ -3025,6 +3025,494 @@
       }
     }
   },
+  "invoiceTemplates": {
+    "menu": "Fakturamallar",
+    "indexTitle": "Tjeckiska fakturamallar – för momsregistrerade och icke momsregistrerade",
+    "indexName": "Fakturamallar",
+    "indexDescription": "Fakturamallar enligt tjeckisk lag: fakturor från icke momsregistrerade och momsregistrerade, förskottsfaktura, kreditfaktura, inhemsk omvänd skattskyldighet och identifierad person. Var och en med obligatoriska uppgifter och en gratis redigerare online.",
+    "indexLead": "Välj din situation för att se ett ifyllt exempel, de obligatoriska uppgifterna med länkar till lagen och en knapp som öppnar redigeraren förinställd för just det dokumentet. PDF-filen är gratis och kräver ingen registrering.",
+    "howTitle": "Så använder du en mall",
+    "how": [
+      "Titta på exemplet för att se vad som hör hemma på fakturan och var.",
+      "Öppna redigeraren med dokumenttypen redan vald och lägg till dina egna uppgifter.",
+      "Ladda ner den färdiga PDF-filen med QR-kod för betalning. Inget sparas, inget konto behövs."
+    ],
+    "common": {
+      "sample": "Exempel",
+      "fictional": "Påhittade uppgifter, endast som illustration.",
+      "whenTitle": "När du använder det här dokumentet",
+      "fieldsTitle": "Obligatoriska uppgifter",
+      "fieldsLead": "Varje punkt länkar till den paragraf i tjeckisk lag som kräver den (på tjeckiska).",
+      "pitfallsTitle": "Se upp med",
+      "useButton": "Fyll i den här mallen online",
+      "useNote": "Redigeraren öppnas med dokumenttypen vald. PDF-filen är gratis och kräver ingen registrering.",
+      "otherTitle": "Andra mallar",
+      "allTemplates": "Alla fakturamallar",
+      "lawRef": "§ {p} st. {o} {law}",
+      "lawRefShort": "§ {p} {law}",
+      "rulesNote": "Mallarna följer tjeckisk lag. För specialfall (utländska kunder, momsfria leveranser) kontrollera detaljerna i lagen eller med en skatterådgivare."
+    },
+    "laws": {
+      "ZDPH": "i momslagen",
+      "OZ": "i civillagen",
+      "ZU": "i bokföringslagen",
+      "ZoDPH": "i den slovakiska momslagen",
+      "ObZ": "i den slovakiska handelslagen",
+      "ZoU": "i den slovakiska bokföringslagen",
+      "OSR": "i civilprocesslagen",
+      "NVU": "i regeringsförordning nr 351/2013 Sb.",
+      "NVUO": "i slovakisk regeringsförordning nr 21/2013 Z. z."
+    },
+    "doc": {
+      "supplier": "Säljare",
+      "customer": "Kund",
+      "number": "Dokumentnr",
+      "issueDate": "Fakturadatum",
+      "duzp": "Skattepliktsdatum",
+      "dueDate": "Förfallodatum",
+      "payment": "Betalning",
+      "bankTransfer": "Banköverföring",
+      "vs": "Variabelsymbol",
+      "description": "Beskrivning",
+      "quantity": "Antal",
+      "unitPrice": "À-pris",
+      "rate": "Moms",
+      "amount": "Belopp",
+      "base": "Underlag",
+      "vat": "Moms",
+      "recap": "Momsöversikt",
+      "totalDue": "Att betala",
+      "related": "Korrigerar faktura",
+      "reason": "Orsak till korrigeringen",
+      "reverseBase": "Beskattningsunderlag (omvänd skattskyldighet)"
+    },
+    "currency": "CZK",
+    "parties": {
+      "nonPayer": {
+        "ids": [
+          "Organisationsnummer (IČO): 12345678",
+          "Inte momsregistrerad."
+        ]
+      },
+      "payer": {
+        "ids": [
+          "Organisationsnummer (IČO): 12345678",
+          "Momsregistreringsnummer (DIČ): CZ7356120123"
+        ]
+      },
+      "identified": {
+        "ids": [
+          "Organisationsnummer (IČO): 12345678",
+          "Momsregistreringsnummer (DIČ): CZ7356120123",
+          "Identifierad person för moms"
+        ]
+      },
+      "contractor": {
+        "ids": [
+          "Organisationsnummer (IČO): 24681357",
+          "Momsregistreringsnummer (DIČ): CZ24681357",
+          "Registrerat under C 98765, regionala domstolen i Brno"
+        ]
+      },
+      "domestic": {
+        "ids": [
+          "Organisationsnummer (IČO): 87654321",
+          "Momsregistreringsnummer (DIČ): CZ87654321"
+        ]
+      },
+      "developer": {
+        "ids": [
+          "Organisationsnummer (IČO): 13579246",
+          "Momsregistreringsnummer (DIČ): CZ13579246"
+        ]
+      },
+      "eu": {
+        "lines": [
+          "Speicherstraße 4",
+          "20457 Hamburg",
+          "Tyskland"
+        ]
+      }
+    },
+    "items": {
+      "nonPayer": {
+        "name": "Icke momsregistrerad",
+        "title": "Fakturamall för icke momsregistrerade (Tjeckien)",
+        "description": "Tjeckisk fakturamall för den som inte är momsregistrerad: ett ifyllt exempel, de uppgifter som civillagen och bokföringslagen kräver och en gratis redigerare online med PDF.",
+        "lead": "Den vanligaste fakturan för en tjeckisk frilansare. Den som inte är momsregistrerad visar ingen moms och inget skattepliktsdatum, men måste ange vem som utfärdade fakturan, till vem och för vad.",
+        "docTitle": "Faktura",
+        "notes": [
+          "Inte momsregistrerad.",
+          "Enskild näringsidkare registrerad i näringsregistret."
+        ],
+        "lines": [
+          {
+            "d": "Produktfotografering för en webbutik (40 bilder)",
+            "q": 1,
+            "u": "st",
+            "p": 8500,
+            "r": 0
+          },
+          {
+            "d": "Bildretuschering",
+            "q": 4,
+            "u": "h",
+            "p": 600,
+            "r": 0
+          }
+        ],
+        "when": [
+          "Du är inte registrerad för moms (omsättning upp till 2 000 000 CZK under ett kalenderår) och fakturerar en kund i Tjeckien.",
+          "Det gäller enskilda näringsidkare och bolag som inte är momsregistrerade. För tjänster till företag i ett annat EU-land blir du oftast en identifierad person – se den separata mallen."
+        ],
+        "fields": [
+          {
+            "name": "Säljarens namn, säte och organisationsnummer (IČO)",
+            "text": "Ett företag anger dem på varje affärshandling, även fakturor.",
+            "rule": "§435/1 OZ"
+          },
+          {
+            "name": "Registrering i ett offentligt register",
+            "text": "Bara om du finns i ett: ett bolag anger domstol och registreringsnummer. En enskild näringsidkare som bara finns i näringsregistret behöver inte göra det.",
+            "rule": "§435/1 OZ"
+          },
+          {
+            "name": "Kund",
+            "text": "Namn och adress, plus organisationsnummer för ett företag, så att det framgår vilka parterna är.",
+            "rule": "§11/1 ZU"
+          },
+          {
+            "name": "Dokumentnummer",
+            "text": "Ett unikt nummer för fakturan, helst från en stigande serie.",
+            "rule": "§11/1 ZU"
+          },
+          {
+            "name": "Vad som levererats och beloppet",
+            "text": "Vad du levererade, hur mycket och till vilket pris. Det totala beloppet att betala.",
+            "rule": "§11/1 ZU"
+          },
+          {
+            "name": "Fakturadatum",
+            "text": "När dokumentet skapades.",
+            "rule": "§11/1 ZU"
+          },
+          {
+            "name": "En notering om att du inte är momsregistrerad",
+            "text": "Inte strikt obligatoriskt, men det besparar frågor om varför det inte finns någon moms."
+          }
+        ],
+        "pitfalls": [
+          "Ange inget momsnummer ”CZ…” om du varken är momsregistrerad eller identifierad person – kunden kan då vänta sig en skattehandling.",
+          "Förfallodatum och bankkonto krävs inte enligt lag, men utan dem får du betalt senare."
+        ]
+      },
+      "vatPayer": {
+        "name": "Momsregistrerad",
+        "title": "Fakturamall för momsregistrerade (tjeckisk skattehandling)",
+        "description": "Tjeckisk momsfakturamall: en skattehandling med momsnummer, skattepliktsdatum och momsöversikt. Obligatoriska uppgifter enligt § 29 i momslagen och en gratis redigerare online.",
+        "lead": "En momsregistrerads faktura är en skattehandling. Utöver de vanliga uppgifterna måste den visa båda parternas momsnummer, skattepliktsdatum, beskattningsunderlag, momssats och momsbelopp.",
+        "docTitle": "Faktura (skattehandling)",
+        "notes": [
+          "Enskild näringsidkare registrerad i näringsregistret."
+        ],
+        "lines": [
+          {
+            "d": "Logotyp och grafisk profil",
+            "q": 1,
+            "u": "st",
+            "p": 12000,
+            "r": 21
+          },
+          {
+            "d": "Konsultation om förpackningstryck",
+            "q": 3,
+            "u": "h",
+            "p": 900,
+            "r": 21
+          }
+        ],
+        "when": [
+          "Du är momsregistrerad i Tjeckien och levererar varor eller tjänster i Tjeckien, där du redovisar momsen.",
+          "Utfärda skattehandlingen inom 15 dagar från den skattepliktiga leveransen eller från mottagen betalning."
+        ],
+        "fields": [
+          {
+            "name": "Säljaren och dess momsnummer",
+            "text": "Namn, säte och skatteregistreringsnummer (DIČ).",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Kunden och dess momsnummer",
+            "text": "Om kunden är momsregistrerad anges även kundens momsnummer.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Dokumentnummer",
+            "text": "Unikt inom en eller flera serier.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Leveransens omfattning och föremål",
+            "text": "Vad och hur mycket du levererade.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Fakturadatum och skattepliktsdatum",
+            "text": "Skattepliktsdatumet krävs när det skiljer sig från fakturadatumet – i praktiken, ange det alltid.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "À-pris utan moms och rabatt",
+            "text": "À-pris exklusive moms och eventuell rabatt som inte redan ingår i det.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Beskattningsunderlag, momssats och momsbelopp",
+            "text": "Per momssats; momsbeloppet i CZK även på en faktura i utländsk valuta.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Uppgifter enligt civillagen",
+            "text": "Säte, organisationsnummer och eventuell registrering i ett offentligt register.",
+            "rule": "§435/1 OZ"
+          }
+        ],
+        "pitfalls": [
+          "På en faktura i EUR, visa momsen även i CZK, med den växelkurs som använts.",
+          "Förfallodatumet är ingen obligatorisk uppgift på en skattehandling, men utan det är en skuld svår att driva in."
+        ]
+      },
+      "proforma": {
+        "name": "Förskottsfaktura",
+        "title": "Mall för förskottsfaktura (tjeckisk zálohová faktura)",
+        "description": "Tjeckisk mall för förskottsfaktura: vad den ska innehålla, varför den inte är en skattehandling och vilket dokument du utfärdar när den är betald. Gratis redigerare online och PDF.",
+        "lead": "En förskottsfaktura begär betalning i förväg. Den är ingen skattehandling, så kunden kan inte dra av moms utifrån den. När den är betald utfärdar en momsregistrerad en skattehandling.",
+        "docTitle": "Förskottsfaktura",
+        "notes": [
+          "Denna förskottsfaktura är ingen skattehandling.",
+          "Vi skickar en skattehandling för betalningen när den har kommit in på vårt konto."
+        ],
+        "lines": [
+          {
+            "d": "50 % förskott för att bygga en webbplats",
+            "q": 1,
+            "u": "st",
+            "p": 20000,
+            "r": 21
+          }
+        ],
+        "when": [
+          "Du vill ha betalt i förväg innan du börjar arbeta eller skickar varor.",
+          "När den är betald utfärdar en momsregistrerad oftast en skattehandling för betalningen och drar av förskottet på slutfakturan. Den som inte är momsregistrerad drar bara av det på slutfakturan."
+        ],
+        "fields": [
+          {
+            "name": "Säljare och kund",
+            "text": "Namn, säte och organisationsnummer; det är en affärshandling.",
+            "rule": "§435/1 OZ"
+          },
+          {
+            "name": "Förskottsfakturans nummer",
+            "text": "Använd en separat serie så att den inte blandas ihop med skattehandlingar."
+          },
+          {
+            "name": "Förskottsbelopp och förfallodatum",
+            "text": "Hur mycket och när, samt bankkontot."
+          },
+          {
+            "name": "En notering om att den inte är en skattehandling",
+            "text": "Rekommenderas: den talar om för kunden att momsen inte kan dras av utifrån den."
+          },
+          {
+            "name": "Skattehandling efter betalning",
+            "text": "En mottagen förskottsbetalning gör oftast momsen skyldig; den momsregistrerade utfärdar en skattehandling för den.",
+            "rule": "§28/1 ZDPH"
+          }
+        ],
+        "pitfalls": [
+          "Ange inget skattepliktsdatum på en förskottsfaktura – det uppstår först när betalningen tas emot.",
+          "Glöm inte att dra av förskottet på slutfakturan, annars betalar kunden två gånger."
+        ]
+      },
+      "creditNote": {
+        "name": "Kreditfaktura",
+        "title": "Mall för kreditfaktura (tjeckisk korrigerande skattehandling)",
+        "description": "Tjeckisk mall för kreditfaktura: hänvisning till den ursprungliga fakturan, orsaken till korrigeringen och skillnaden i underlag och moms. Obligatoriska uppgifter enligt § 46 i momslagen.",
+        "lead": "När du sänker priset efter faktureringen (rabatt, reklamation, returnerade varor) eller höjer det utfärdar du en korrigerande skattehandling. Den korrigerar den ursprungliga fakturan, den ersätter den inte.",
+        "docTitle": "Kreditfaktura",
+        "reason": "Prisavdrag efter reklamation av logotypen",
+        "lines": [
+          {
+            "d": "Rabatt – logotyp",
+            "q": 1,
+            "u": "st",
+            "p": -2000,
+            "r": 21
+          }
+        ],
+        "when": [
+          "En rabatt som ges efter faktureringen, en godkänd reklamation, returnerade varor eller en avbeställd del av leveransen.",
+          "Den ursprungliga fakturan förblir giltig; kreditfakturan registrerar bara skillnaden."
+        ],
+        "fields": [
+          {
+            "name": "Båda parterna och deras momsnummer",
+            "text": "Samma som på en vanlig skattehandling.",
+            "rule": "§46/1 ZDPH"
+          },
+          {
+            "name": "Kreditfakturans nummer",
+            "text": "Ett eget nummer från din serie.",
+            "rule": "§46/1 ZDPH"
+          },
+          {
+            "name": "Det ursprungliga dokumentets nummer",
+            "text": "Fakturan du korrigerar.",
+            "rule": "§46/1 ZDPH"
+          },
+          {
+            "name": "Orsak till korrigeringen",
+            "text": "Kort och konkret, t.ex. en rabatt efter reklamation.",
+            "rule": "§46/1 ZDPH"
+          },
+          {
+            "name": "Skillnad i underlag och moms",
+            "text": "Skillnaden mellan det korrigerade och det ursprungliga underlaget och momsen, negativ vid en sänkning.",
+            "rule": "§46/1 ZDPH"
+          },
+          {
+            "name": "Korrigering av beskattningsunderlaget",
+            "text": "När och på vilka villkor korrigeringen görs.",
+            "rule": "§42/1 ZDPH"
+          }
+        ],
+        "pitfalls": [
+          "Den som inte är momsregistrerad utfärdar ingen korrigerande skattehandling – det räcker med en vanlig kreditnota som bokföringsunderlag, med hänvisning till den ursprungliga fakturan.",
+          "Makulera eller skriv inte över den ursprungliga fakturan; den finns kvar i din bokföring."
+        ]
+      },
+      "reverseCharge": {
+        "name": "Omvänd skattskyldighet",
+        "title": "Fakturamall för inhemsk omvänd skattskyldighet (Tjeckien)",
+        "description": "Tjeckisk fakturamall för inhemsk omvänd skattskyldighet (§ 92a i momslagen), t.ex. för byggtjänster: noteringen ”daň odvede zákazník”, kundens momsnummer och beloppet utan moms.",
+        "lead": "För bygg- och monteringsarbeten, avfall, metaller och andra leveranser enligt § 92a i den tjeckiska momslagen redovisar kunden momsen. Säljaren fakturerar utan moms och skriver ”daň odvede zákazník” (kunden betalar skatten).",
+        "docTitle": "Faktura (skattehandling)",
+        "notes": [
+          "Daň odvede zákazník (omvänd skattskyldighet).",
+          "Omvänd skattskyldighet enligt § 92e i momslagen (bygg- och monteringsarbeten)."
+        ],
+        "lines": [
+          {
+            "d": "Murning – badrumsrenovering, lägenhet 2.04",
+            "q": 1,
+            "u": "st",
+            "p": 84000,
+            "r": 21
+          },
+          {
+            "d": "Kakel och klinker, inklusive material",
+            "q": 26,
+            "u": "m²",
+            "p": 1250,
+            "r": 21
+          }
+        ],
+        "when": [
+          "Ni är båda momsregistrerade i Tjeckien och leveransen omfattas av systemet (§§ 92b–92e och regeringsförordningen).",
+          "Oftast bygg- och monteringsarbeten (CZ-CPA 41–43), leveranser av avfall och skrot eller utsläppsrätter."
+        ],
+        "fields": [
+          {
+            "name": "Noteringen ”daň odvede zákazník”",
+            "text": "En obligatorisk uppgift på skattehandlingen när kunden redovisar momsen.",
+            "rule": "§29/2 ZDPH"
+          },
+          {
+            "name": "Säljarens och kundens momsnummer",
+            "text": "Systemet gäller bara mellan momsregistrerade, så kundens momsnummer är nödvändigt.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Beskattningsunderlag utan moms",
+            "text": "Du anger inget momsbelopp; kunden räknar ut och deklarerar det. Att ange momssatsen hjälper kunden.",
+            "rule": "§92a/1 ZDPH"
+          },
+          {
+            "name": "Övriga uppgifter i en skattehandling",
+            "text": "Nummer, datum, leveransens föremål och omfattning, à-pris.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Kontrollrapport",
+            "text": "Säljaren redovisar leveransen i avsnitt A.1 i kontrollrapporten, kunden i avsnitt B.1."
+          }
+        ],
+        "pitfalls": [
+          "Om kunden inte är momsregistrerad (t.ex. en privatperson) gäller inte systemet och du tar ut moms.",
+          "Kontrollera i registret över momsregistrerade innan du skickar att kunden verkligen är registrerad."
+        ]
+      },
+      "identified": {
+        "name": "Identifierad person",
+        "title": "Fakturamall för identifierad person (tjänster till EU)",
+        "description": "Tjeckisk fakturamall för en identifierad person som fakturerar ett företag i ett annat EU-land: båda momsnumren, ingen moms, noteringen ”daň odvede zákazník”. Obligatoriska uppgifter och en gratis redigerare online.",
+        "lead": "Den som inte är momsregistrerad i Tjeckien och levererar en tjänst till ett företag i ett annat EU-land blir en identifierad person. Hen fakturerar utan tjeckisk moms, anger sitt eget och kundens momsnummer och skriver att kunden redovisar skatten.",
+        "docTitle": "Faktura (skattehandling)",
+        "notes": [
+          "Daň odvede zákazník (omvänd skattskyldighet).",
+          "Omvänd skattskyldighet – artikel 196 i rådets direktiv 2006/112/EG."
+        ],
+        "lines": [
+          {
+            "d": "Webbdesign – uppdatering av webbutikens tema, oktober 2026",
+            "q": 1,
+            "u": "st",
+            "p": 18000,
+            "r": 0
+          }
+        ],
+        "when": [
+          "Du är inte momsregistrerad och levererar en tjänst (programmering, design, marknadsföring) till ett företag som är momsregistrerat i ett annat EU-land.",
+          "Registrera dig som identifierad person inom 15 dagar från leveransen; du blir inte momsregistrerad."
+        ],
+        "fields": [
+          {
+            "name": "Säljarens momsnummer",
+            "text": "En identifierad person får ett momsnummer CZ… och anger det på fakturan.",
+            "rule": "§6i/1 ZDPH"
+          },
+          {
+            "name": "Kundens momsnummer från ett annat land",
+            "text": "Kontrollera det i VIES; utan ett giltigt momsnummer blir det ingen omvänd skattskyldighet.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Noteringen ”daň odvede zákazník”",
+            "text": "Kunden deklarerar momsen i sitt land; fakturan visar beloppet utan moms.",
+            "rule": "§29/2 ZDPH"
+          },
+          {
+            "name": "Leveransdatum",
+            "text": "Dagen då tjänsten levererades; den avgör när du redovisar den.",
+            "rule": "§29/1 ZDPH"
+          },
+          {
+            "name": "Periodisk sammanställning",
+            "text": "Lämna den periodiska sammanställningen (souhrnné hlášení) för den månad du levererade tjänsten.",
+            "rule": "§102/1 ZDPH"
+          }
+        ],
+        "pitfalls": [
+          "Om du fakturerar en privatperson i EU blir du ingen identifierad person; det är en vanlig faktura från en som inte är momsregistrerad.",
+          "För tjänster du köper från utländska företag (annonser på Facebook eller Google) redovisar du själv tjeckisk moms – andra sidan av samma skyldighet."
+        ]
+      }
+    },
+    "requirementsLink": {
+      "title": "Vad måste en faktura innehålla?",
+      "text": "Berätta vem du är och vad du utfärdar, så listar vi de obligatoriska uppgifterna för just ditt fall."
+    }
+  },
   "securityPage": {
     "seoTitle": "Konfidentiellt läge: vad servern ser och inte ser",
     "eyebrow": "Säkerhet",
