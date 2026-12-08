@@ -2722,7 +2722,8 @@
           "80": "Forfettario 80 % (artigianato)",
           "actual": "Spese effettive"
         },
-        "schemaProblems": "Il file è stato scaricato, ma probabilmente EPO lo rifiuterà, non rispetta lo schema ufficiale: {problems}. Scrivici e lo correggiamo."
+        "schemaProblems": "Il file è stato scaricato, ma probabilmente EPO lo rifiuterà, non rispetta lo schema ufficiale: {problems}. Scrivici e lo correggiamo.",
+        "beta": "Beta"
       }
     },
     "invoices": {

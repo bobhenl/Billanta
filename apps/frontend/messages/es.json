@@ -2722,7 +2722,8 @@
           "80": "A tanto alzado 80 % (oficios artesanales)",
           "actual": "Gastos reales"
         },
-        "schemaProblems": "El archivo se descargó, pero es probable que EPO lo rechace, no cumple el esquema oficial: {problems}. Escríbanos y lo corregimos."
+        "schemaProblems": "El archivo se descargó, pero es probable que EPO lo rechace, no cumple el esquema oficial: {problems}. Escríbanos y lo corregimos.",
+        "beta": "Beta"
       }
     },
     "invoices": {

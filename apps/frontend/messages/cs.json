@@ -2722,7 +2722,8 @@
           "80": "Paušál 80 % (řemesla)",
           "actual": "Skutečné výdaje"
         },
-        "schemaProblems": "Soubor se stáhl, ale EPO ho pravděpodobně odmítne, neodpovídá oficiálnímu schématu: {problems}. Napište nám, opravíme to."
+        "schemaProblems": "Soubor se stáhl, ale EPO ho pravděpodobně odmítne, neodpovídá oficiálnímu schématu: {problems}. Napište nám, opravíme to.",
+        "beta": "Beta"
       }
     },
     "invoices": {

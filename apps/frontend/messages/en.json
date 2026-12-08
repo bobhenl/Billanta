@@ -2722,7 +2722,8 @@
           "80": "Flat rate 80 % (crafts)",
           "actual": "Actual expenses"
         },
-        "schemaProblems": "The file was downloaded, but EPO will probably reject it, it does not match the official schema: {problems}. Let us know and we will fix it."
+        "schemaProblems": "The file was downloaded, but EPO will probably reject it, it does not match the official schema: {problems}. Let us know and we will fix it.",
+        "beta": "Beta"
       }
     },
     "invoices": {

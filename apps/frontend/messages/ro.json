@@ -2722,7 +2722,8 @@
           "80": "Forfetar 80 % (meșteșuguri)",
           "actual": "Cheltuieli reale"
         },
-        "schemaProblems": "Fișierul s-a descărcat, dar EPO îl va respinge probabil, nu corespunde schemei oficiale: {problems}. Scrieți-ne și îl reparăm."
+        "schemaProblems": "Fișierul s-a descărcat, dar EPO îl va respinge probabil, nu corespunde schemei oficiale: {problems}. Scrieți-ne și îl reparăm.",
+        "beta": "Beta"
       }
     },
     "invoices": {

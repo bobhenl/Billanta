@@ -2722,7 +2722,8 @@
           "80": "80 %-os átalány (kézműipar)",
           "actual": "Tényleges költségek"
         },
-        "schemaProblems": "A fájl letöltődött, de az EPO valószínűleg elutasítja, nem felel meg a hivatalos sémának: {problems}. Írjon nekünk, kijavítjuk."
+        "schemaProblems": "A fájl letöltődött, de az EPO valószínűleg elutasítja, nem felel meg a hivatalos sémának: {problems}. Írjon nekünk, kijavítjuk.",
+        "beta": "Béta"
       }
     },
     "invoices": {

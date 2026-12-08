@@ -2722,7 +2722,8 @@
           "80": "Forfaitair 80 % (ambachten)",
           "actual": "Werkelijke kosten"
         },
-        "schemaProblems": "Het bestand is gedownload, maar EPO wijst het waarschijnlijk af, het voldoet niet aan het officiële schema: {problems}. Laat het ons weten, dan lossen we het op."
+        "schemaProblems": "Het bestand is gedownload, maar EPO wijst het waarschijnlijk af, het voldoet niet aan het officiële schema: {problems}. Laat het ons weten, dan lossen we het op.",
+        "beta": "Bèta"
       }
     },
     "invoices": {

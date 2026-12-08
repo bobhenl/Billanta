@@ -2722,7 +2722,8 @@
           "80": "Forfait 80 % (artisanat)",
           "actual": "Dépenses réelles"
         },
-        "schemaProblems": "Le fichier est téléchargé, mais EPO le refusera probablement, il ne respecte pas le schéma officiel : {problems}. Écrivez-nous, nous corrigerons."
+        "schemaProblems": "Le fichier est téléchargé, mais EPO le refusera probablement, il ne respecte pas le schéma officiel : {problems}. Écrivez-nous, nous corrigerons.",
+        "beta": "Bêta"
       }
     },
     "invoices": {

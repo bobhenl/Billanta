@@ -330,7 +330,11 @@ export function AnnualFilings({ prefill, usage }: { prefill: AnnualFilingsPrefil
       <div className="flex items-start gap-3">
         <FileText className="mt-0.5 h-6 w-6 shrink-0 text-primary print:hidden" />
         <div>
-          <h2 className="font-bold">{t('title', { year })}</h2>
+          <h2 className="flex flex-wrap items-center gap-2 font-bold">
+            {t('title', { year })}
+            {/* The tax and insurance calculation is the riskiest thing the app prefills, so it is labelled beta until reviewed. */}
+            <span className="rounded-full bg-amber-500/15 px-2 py-px text-[11px] font-semibold text-amber-700 dark:text-amber-300">{t('beta')}</span>
+          </h2>
           <p className="mt-1 text-sm text-muted-foreground print:hidden">{t('hint')}</p>
           <FeatureBadge usage={usage} className="mt-2 print:hidden" />
         </div>

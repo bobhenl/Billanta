@@ -2722,7 +2722,8 @@
           "80": "Pauschale 80 % (Handwerk)",
           "actual": "Tatsächliche Ausgaben"
         },
-        "schemaProblems": "Die Datei wurde heruntergeladen, EPO wird sie aber wahrscheinlich ablehnen, sie entspricht nicht dem offiziellen Schema: {problems}. Schreiben Sie uns, wir beheben es."
+        "schemaProblems": "Die Datei wurde heruntergeladen, EPO wird sie aber wahrscheinlich ablehnen, sie entspricht nicht dem offiziellen Schema: {problems}. Schreiben Sie uns, wir beheben es.",
+        "beta": "Beta"
       }
     },
     "invoices": {

@@ -2722,7 +2722,8 @@
           "80": "Forfetário 80 % (ofícios)",
           "actual": "Despesas efetivas"
         },
-        "schemaProblems": "O ficheiro foi transferido, mas é provável que o EPO o rejeite, não cumpre o esquema oficial: {problems}. Escreva-nos e corrigimos."
+        "schemaProblems": "O ficheiro foi transferido, mas é provável que o EPO o rejeite, não cumpre o esquema oficial: {problems}. Escreva-nos e corrigimos.",
+        "beta": "Beta"
       }
     },
     "invoices": {

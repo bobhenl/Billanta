@@ -2722,7 +2722,8 @@
           "80": "Ryczałt 80 % (rzemiosło)",
           "actual": "Rzeczywiste wydatki"
         },
-        "schemaProblems": "Plik został pobrany, ale EPO prawdopodobnie go odrzuci, nie odpowiada oficjalnemu schematowi: {problems}. Napisz do nas, poprawimy to."
+        "schemaProblems": "Plik został pobrany, ale EPO prawdopodobnie go odrzuci, nie odpowiada oficjalnemu schematowi: {problems}. Napisz do nas, poprawimy to.",
+        "beta": "Beta"
       }
     },
     "invoices": {
