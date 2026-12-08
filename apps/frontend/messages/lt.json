@@ -11726,6 +11726,274 @@
       "flatTax": "Paruošta pamokai: individualią veiklą vykdantis asmuo su paušaliniu mokesčiu ir pavyzdiniais dokumentais. Pradedate sąskaitų sąraše."
     }
   },
+  "classroom": {
+    "title": "Klasė",
+    "description": "Klasės, kuriose mokiniai mokosi išrašyti sąskaitas savo įmonėje.",
+    "loadError": "Nepavyko įkelti klasės. Pabandykite iš naujo įkelti puslapį.",
+    "backToClasses": "Atgal į klases",
+    "rejected": {
+      "title": "Jūsų paraiška nepatvirtinta",
+      "body": "Jei tai klaida, pateikite naują paraišką su nuoroda į mokyklos svetainę arba parašykite mums."
+    },
+    "pending": {
+      "title": "Jūsų paraiška laukia patvirtinimo",
+      "body": "Tikriname mokyklą „{school}“. Paprastai tai užtrunka iki vienos darbo dienos; rezultatą gausite el. paštu."
+    },
+    "suspended": {
+      "title": "Mokyklos paskyra sustabdyta",
+      "body": "Mokiniai šiuo metu negali prisijungti prie klasių. Jei nežinote kodėl, susisiekite su mumis."
+    },
+    "signedInAs": "{name} · {school}",
+    "classes": {
+      "title": "Jūsų klasės",
+      "empty": "Klasių dar nėra. Sukurkite pirmąją žemiau.",
+      "students": "Mokinių: {n}",
+      "coTeaching": "kartu mokytojaujantis",
+      "ended": "baigta, bus ištrinta {date}",
+      "until": "iki {date}"
+    },
+    "tracks": {
+      "basic": {
+        "title": "Pagrindai",
+        "body": "Pirmoji sąskaita, kontaktai ir savarankiškai dirbantis asmuo be PVM. Pagrindinėms mokykloms."
+      },
+      "standard": {
+        "title": "Standartinis",
+        "body": "PVM, išankstinės sąskaitos, kreditinės sąskaitos, bankas, išlaidos ir pasiūlymai. Vidurinėms ir verslo mokykloms."
+      },
+      "advanced": {
+        "title": "Pažengęs",
+        "body": "Papildomai atvirkštinis apmokestinimas, užsienio valiutos ir PVM ataskaitos. Kolegijoms, universitetams ir kursams."
+      }
+    },
+    "apply": {
+      "title": "Mokytojo registracija",
+      "intro": "Klasė mokytojams nemokama. Kai patikrinsime mokyklą, galėsite kurti klases.",
+      "country": "Šalis",
+      "countryCZ": "Čekija",
+      "countrySK": "Slovakija",
+      "ico": "Mokyklos kodas (IČO)",
+      "lookup": "Ieškoti",
+      "schoolName": "Mokyklos pavadinimas",
+      "address": "Adresas",
+      "level": "Mokyklos tipas",
+      "levels": {
+        "zs": "Pagrindinė mokykla",
+        "ss": "Vidurinė mokykla",
+        "vos": "Aukštesnioji profesinė mokykla",
+        "vs": "Universitetas",
+        "course": "Kursai ar kitas mokymas"
+      },
+      "webUrl": "Mokyklos svetainė",
+      "name": "Jūsų vardas",
+      "subject": "Dalykas",
+      "expectedStudents": "Maždaug kiek mokinių",
+      "terms": "Siųsdami sutinkate su <link>sąlygomis mokykloms</link>, įskaitant duomenų tvarkymo sutartį. Nieko pasirašyti nereikia.",
+      "emailHint": "Mokyklos el. paštas pagreitina patvirtinimą. Tada kolegos su tuo pačiu domenu prisijungia nelaukdami.",
+      "submit": "Siųsti paraišką"
+    },
+    "create": {
+      "title": "Nauja klasė",
+      "name": "Klasės pavadinimas",
+      "namePlaceholder": "pvz., 3A – ekonomika",
+      "track": "Lygis",
+      "suggested": "siūloma",
+      "kinds": "Įmonių tipai mokiniams",
+      "kindsHint": "Prisijungdamas kiekvienas mokinys pasirenka vieną. Jei tipas tik vienas, nėra ko rinktis.",
+      "language": "Kalba",
+      "endsAt": "Mokymas baigiasi",
+      "endsAtHint": "Po to klasė 30 dienų būna tik skaitymui, o tada ištrinama. Palikite tuščią, jei iki mokslo metų pabaigos.",
+      "seeded": "Pradėti su pavyzdiniais duomenimis",
+      "seededHint": "Įmonė gauna kelis klientus ir sąskaitas praktikai. Kitaip ji pradeda tuščia.",
+      "submit": "Sukurti klasę"
+    },
+    "invite": {
+      "title": "Pakviesti kolegą",
+      "body": "Kolega iš mokyklos „{school}“ tampa patvirtintu mokytoju, kai tik užsiregistruoja.",
+      "placeholder": "kolega@mokykla.lt",
+      "submit": "Siųsti kvietimą",
+      "sent": "Kvietimas išsiųstas."
+    },
+    "detail": {
+      "copied": "Nukopijuota.",
+      "owner": "Sukūrė {name}",
+      "endedTitle": "Mokymas baigėsi",
+      "endedBody": "Klasė dabar tik skaitymui. Ji bus ištrinta {date}, nebent ją pratęsite.",
+      "join": {
+        "title": "Prisijungimo kodas",
+        "body": "Mokiniai atidaro nuorodą arba įveda kodą adresu /join. Jiems nereikia nei el. pašto, nei slaptažodžio.",
+        "copy": "Kopijuoti nuorodą",
+        "rotate": "Naujas kodas",
+        "rotateConfirm": "Senasis kodas nustos veikti. Jau klasėje esantiems mokiniams tai neturi įtakos. Tęsti?",
+        "open": "Prisijungti galima ({n} iš {max})"
+      },
+      "retention": {
+        "title": "Klasės trukmė",
+        "endsAt": "Mokymas baigiasi",
+        "deletesAt": "Ištrinama",
+        "body": "Pasibaigus mokiniams įmonės lieka matomos 30 dienų, o tada ištrinamos. Mėnesį ir savaitę prieš mokymo pabaigą jums parašysime el. laišką.",
+        "pickDate": "Nauja pabaigos data (neprivaloma)",
+        "extend": "Pratęsti mokslo metams",
+        "extendTo": "Pratęsti iki pasirinktos datos",
+        "extended": "Klasė pratęsta.",
+        "download": "Atsisiųsti pažangą (CSV)"
+      },
+      "students": {
+        "title": "Mokiniai ({n})",
+        "empty": "Dar niekas neprisijungė. Nusiųskite mokiniams nuorodą arba kodą.",
+        "nickname": "Slapyvardis",
+        "code": "Asmeninis kodas",
+        "open": "Atidaryti įmonę",
+        "newCode": "Naujas kodas",
+        "newCodeConfirm": "Sukurti naują asmeninį kodą mokiniui {name}? Senasis nustos veikti, o mokinys bus atjungtas.",
+        "newCodeTitle": "Naujas asmeninis kodas",
+        "newCodeBody": "Perduokite jį mokiniui. Jis įveda kodą adresu /join skiltyje „Turiu asmeninį kodą“.",
+        "remove": "Pašalinti",
+        "removeConfirm": "Pašalinti mokinį {name} kartu su jo įmone? To atšaukti negalima.",
+        "kinds": "Įmonių tipai: {kinds}"
+      },
+      "teachers": {
+        "title": "Mokytojai",
+        "ownerLabel": "savininkas",
+        "remove": "Pašalinti",
+        "pick": "Pasirinkite kolegą",
+        "add": "Pridėti kartu mokytojaujantį",
+        "none": "Daugiau niekas iš jūsų mokyklos dar čia nėra. Kolegą galite pakviesti klasių apžvalgoje."
+      },
+      "delete": {
+        "title": "Ištrinti klasę",
+        "body": "Ištrina klasę ir visų mokinių įmones. To atšaukti negalima.",
+        "confirm": "Tikrai ištrinti „{name}“ ir visų jos mokinių įmones?",
+        "submit": "Ištrinti klasę"
+      }
+    },
+    "milestones": {
+      "contact_created": "Kontaktas",
+      "invoice_issued": "Sąskaita",
+      "invoice_vat": "PVM sąskaita",
+      "invoice_foreign_currency": "Užsienio valiuta",
+      "invoice_reverse_charge": "Atvirkštinis apmokestinimas",
+      "proforma_converted": "Išankstinė → sąskaita",
+      "quote_created": "Pasiūlymas",
+      "credit_note_issued": "Kreditinė sąskaita",
+      "invoice_paid": "Mokėjimas",
+      "bank_matched": "Suderintas mokėjimas",
+      "expense_recorded": "Išlaida",
+      "recurring_created": "Periodinė sąskaita",
+      "time_logged": "Darbo laikas"
+    },
+    "banner": {
+      "student": "{nickname} · klasė {className}",
+      "teacher": "Įmonė: {nickname} · klasė {className}",
+      "practice": "Praktinė įmonė; niekas iš tikrųjų nesiunčiama. Bus ištrinta {date}.",
+      "ended": "Klasė baigėsi. Vis dar galite apsižvalgyti ir atsisiųsti PDF, bet nieko keisti negalima. Bus ištrinta {date}.",
+      "showCode": "Rodyti asmeninį kodą",
+      "leave": "Atsijungti",
+      "leaveConfirm": "Atsijungti? Grįžti galėsite su savo asmeniniu kodu.",
+      "backToClass": "Atgal į klasę",
+      "team": "Komanda {team} · klasė {className}",
+      "teacherTeam": "Komandos {team} įmonė · klasė {className}",
+      "teamName": "komanda {team}",
+      "accountant": "Vedate buhalteriją: {who} · klasė {className}",
+      "modes": {
+        "review": "Jūs tik tikrinate: matote viską ir nieko nekeičiate.",
+        "bookkeeper": "Įrašote išlaidas ir mokėjimus ir rengiate ataskaitas. Sąskaitas išrašo savininkas.",
+        "full": "Tvarkote visus įmonės dokumentus, įskaitant sąskaitas."
+      }
+    },
+    "errors": {
+      "generic": "Kažkas nepavyko. Bandykite dar kartą.",
+      "classroom_already_teacher": "Ši paskyra jau užregistruota kaip mokytojo.",
+      "classroom_application_pending": "Jūsų paraiška jau laukia patvirtinimo.",
+      "classroom_too_many_applications": "Per daug paraiškų iš šios paskyros. Bandykite vėliau.",
+      "classroom_too_many_invites": "Šiandien pakvietėte per daug kolegų. Bandykite rytoj.",
+      "classroom_not_teacher": "Tai gali atlikti tik patvirtintas mokytojas.",
+      "classroom_class_limit": "Pasiekėte aktyvių klasių ribą. Ištrinkite senesnę arba leiskite jai pasibaigti.",
+      "classroom_invalid_end": "Pabaigos data turi būti ateityje ir ne vėliau kaip po 13 mėnesių.",
+      "classroom_owner_only": "Tai gali atlikti tik klasę sukūręs mokytojas.",
+      "classroom_invalid_teacher": "Šio kolegos pridėti negalima. Jis turi būti patvirtintas tos pačios mokyklos mokytojas.",
+      "classroom_school_suspended": "Mokyklos paskyra sustabdyta. Susisiekite su mumis.",
+      "classroom_not_found": "Klasės ar mokinio nebėra.",
+      "classroom_ended": "Klasė baigėsi ir dabar yra tik skaitymui.",
+      "not_found": "Nerasta.",
+      "forbidden": "Neturite teisės to atlikti.",
+      "classroom_closed": "Klasė baigėsi arba sustabdyta; joje nieko naujo sukurti negalima.",
+      "classroom_invalid_kind": "Klasė šio įmonės tipo nenaudoja.",
+      "classroom_unavailable": "Įmonės šiuo metu užpildyti nepavyko. Bandykite dar kartą.",
+      "classroom_team_limit": "Klasėje jau yra didžiausias galimas komandų skaičius.",
+      "classroom_team_name_taken": "Klasėje jau yra komanda tokiu pavadinimu.",
+      "classroom_team_taken": "Mokinys jau yra kitoje komandoje.",
+      "classroom_team_full": "Komanda pilna.",
+      "classroom_team_empty": "Komanda dar neturi narių. Pirmiausia ką nors pridėkite.",
+      "classroom_company_limit": "Daugiau įmonių sukurti negalima. Mokinys ar komanda gali turėti daugiausia tris.",
+      "classroom_company_owner": "Pasirinkite mokinį arba komandą.",
+      "classroom_partner_same": "Pasirinkite dvi skirtingas įmones.",
+      "classroom_accountant_member": "Mokinys jau yra šioje įmonėje kaip savininkas ar komandos narys.",
+      "classroom_accountant_limit": "Mokinys jau veda buhalteriją didžiausiam leidžiamam įmonių skaičiui.",
+      "classroom_invalid_mode": "Klasė šio režimo neleidžia."
+    },
+    "groups": {
+      "teamOwner": "Komanda {name}",
+      "teams": {
+        "title": "Komandos",
+        "body": "Komandos nariai dirba vienoje bendroje įmonėje. Kiekvienas mokinys gali būti daugiausia vienoje komandoje.",
+        "empty": "Komandų dar nėra.",
+        "name": "Komandos pavadinimas",
+        "create": "Sukurti komandą",
+        "addMember": "Pridėti mokinį",
+        "removeMember": "Pašalinti {name} iš komandos",
+        "delete": "Ištrinti komandą",
+        "deleteConfirm": "Ištrinti komandą „{name}“ ir jos įmones? Mokiniai išlaiko savo įmones."
+      },
+      "companies": {
+        "title": "Daugiau įmonių",
+        "body": "Mokinys ar komanda gali turėti dar vieną įmonę, pvz., klientą tiekėjui. Ji užpildoma kaip mokinių įmonės ir ištrinama kartu su klase.",
+        "empty": "Kitų įmonių dar nėra.",
+        "owner": "Kam",
+        "kind": "Įmonės tipas",
+        "label": "Įmonės pavadinimas (neprivaloma)",
+        "create": "Sukurti įmonę",
+        "created": "Įmonė sukurta.",
+        "open": "Atidaryti įmonę",
+        "delete": "Ištrinti įmonę",
+        "deleteConfirm": "Ištrinti įmonę „{name}“? To atšaukti negalima.",
+        "progress": "Atlikta {n} iš {max}"
+      },
+      "partners": {
+        "title": "Prekybos partneriai",
+        "body": "Dvi klasės įmonės prideda viena kitą kaip kontaktus, kad galėtų išrašyti viena kitai sąskaitas. Kita įmonė partnerio sąskaitą tada įrašo kaip išlaidą.",
+        "a": "Pirmoji įmonė",
+        "b": "Antroji įmonė",
+        "submit": "Sujungti",
+        "done": "{n, plural, =0 {Įmonės jau pažįsta viena kitą.} other {Pridėta kontaktų: #.}}"
+      },
+      "accountants": {
+        "title": "Mokiniai kaip buhalteriai",
+        "body": "Mokinys tampa kitos klasės įmonės buhalteriu ir persijungia į ją kaip į savo. Režimas nustato, ką jis ten gali daryti.",
+        "empty": "Dar niekas neveda kitos įmonės buhalterijos.",
+        "student": "Mokinys",
+        "company": "Įmonė",
+        "mode": "Režimas",
+        "assign": "Priskirti",
+        "remove": "Pašalinti",
+        "row": "{student} veda buhalteriją: {company}",
+        "modes": {
+          "review": {
+            "title": "Peržiūra",
+            "hint": "Buhalteris mato viską, bet nieko nekeičia. Tinka klasės draugo dokumentams patikrinti."
+          },
+          "bookkeeper": {
+            "title": "Buhalteris",
+            "hint": "Buhalteris įrašo išlaidas, banką ir ataskaitas, o sąskaitas tik skaito. Jas išrašo savininkas."
+          },
+          "full": {
+            "title": "Visa prieiga",
+            "hint": "Buhalteris gali daryti viską, ką gali savininkas, įskaitant sąskaitų išrašymą ir anuliavimą."
+          }
+        }
+      }
+    }
+  },
   "classroomJoin": {
     "title": "Prisijungti prie klasės",
     "notFound": {
