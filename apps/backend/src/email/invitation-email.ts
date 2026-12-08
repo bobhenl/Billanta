@@ -3,8 +3,8 @@ import { escapeHtml, htmlToText, type EmailLocale } from "./email-render";
 
 /**
  * The team invitation e-mail, in the inviting company's language. The
- * company name is often a person's name ("Tom Vejmelka"), so the wording
- * never puts it after a preposition ("do Tom Vejmelka" is broken Czech):
+ * company name is often a person's name ("Jan Novák"), so the wording
+ * never puts it after a preposition ("do Jan Novák" is broken Czech):
  * the company is always the one who invites.
  */
 const LABELS: Record<

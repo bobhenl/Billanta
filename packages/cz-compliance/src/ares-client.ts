@@ -222,7 +222,7 @@ const POOL_LIMIT = 1000;
 
 /**
  * Typeahead-friendly name search. ARES only matches whole words ("tom vejm"
- * finds nothing, "Tom Vejmelka" does), so when the exact query is empty and the
+ * finds nothing, "Jan Novák" does), so when the exact query is empty and the
  * last word looks unfinished, ask ARES for the finished words only and keep the
  * subjects that have a word starting with the unfinished one.
  *

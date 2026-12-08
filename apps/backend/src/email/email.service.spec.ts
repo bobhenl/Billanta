@@ -80,10 +80,10 @@ describe("EmailService links and other e-mails", () => {
   });
 
   it("asks for buyer details in the invoice's language", async () => {
-    const params = { to: "client@example.com", companyName: "Tom Vejmelka", amount: "1815.00 CZK", url: "https://x.cz/en/d/t" };
+    const params = { to: "client@example.com", companyName: "Jan Novák", amount: "1815.00 CZK", url: "https://x.cz/en/d/t" };
     const cs = setup();
     await cs.service.sendBuyerDetailsRequestEmail({ ...params, language: null }, queue);
-    expect(cs.sent().subject).toBe("Tom Vejmelka: doplňte prosím své fakturační údaje");
+    expect(cs.sent().subject).toBe("Jan Novák: doplňte prosím své fakturační údaje");
     const en = setup();
     await en.service.sendBuyerDetailsRequestEmail({ ...params, language: "en" }, queue);
     expect(en.sent().html).toContain('lang="en"');
