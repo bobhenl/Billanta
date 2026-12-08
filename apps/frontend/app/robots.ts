@@ -43,6 +43,8 @@ const PRIVATE = [
   'oauth/',
   // Paddle's checkout page, always reached with ?_ptxn= (pay/page.tsx). Not a bare 'pay': public slugs start with it.
   'pay?',
+  // The same for packs (pay/pack/page.tsx), a one-off transaction page with nothing to index.
+  'pay/pack',
   // Counting redirects to partner sites (VoxelRank: /partners/go/).
   'partners/go/'
 ].map(

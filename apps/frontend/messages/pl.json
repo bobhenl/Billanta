@@ -4413,7 +4413,9 @@
       "addon_payment_failed": "Płatność kartą nie przeszła, więc dodatek nie został dodany. Sprawdź kartę w portalu subskrypcji.",
       "business_tax_id_required": "Najpierw wpisz w ustawieniach firmy prawidłowy numer rejestrowy firmy albo numer podatkowy (VAT, GST) swojego kraju.",
       "business_region_unsupported": "Firmom z Quebecu nie sprzedajemy jeszcze płatnych planów i dodatków. Najpierw nasz regulamin musi mieć wersję francuską.",
-      "billing_provider_unavailable": "Operator płatności teraz nie odpowiada. Spróbuj ponownie za chwilę."
+      "billing_provider_unavailable": "Operator płatności teraz nie odpowiada. Spróbuj ponownie za chwilę.",
+      "price_not_configured": "Tej pozycji nie można jeszcze kupić kartą. Spróbuj później lub zapłać przelewem.",
+      "invalid_quantity": "Wybierz ilość od 1 do 20."
     },
     "portalHint": "W portalu Stripe możesz zmienić kartę lub dane rozliczeniowe i pobrać faktury.",
     "sub": {

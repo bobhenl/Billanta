@@ -4413,7 +4413,9 @@
       "addon_payment_failed": "De kaartbetaling is mislukt, dus de add-on is niet toegevoegd. Controleer uw kaart in het abonnementsportaal.",
       "business_tax_id_required": "Vul eerst in de bedrijfsinstellingen een geldig registratienummer of btw- / GST-nummer van uw land in.",
       "business_region_unsupported": "We verkopen nog geen betaalde abonnementen en add-ons aan bedrijven in Québec. Eerst moeten onze voorwaarden in het Frans beschikbaar zijn.",
-      "billing_provider_unavailable": "De betaalprovider reageert nu niet. Probeer het zo meteen opnieuw."
+      "billing_provider_unavailable": "De betaalprovider reageert nu niet. Probeer het zo meteen opnieuw.",
+      "price_not_configured": "Dit item kan nog niet met een kaart worden gekocht. Probeer het later opnieuw of betaal per overschrijving.",
+      "invalid_quantity": "Kies een aantal van 1 tot 20."
     },
     "portalHint": "In het Stripe-portaal kun je je kaart of factuurgegevens wijzigen en facturen downloaden.",
     "sub": {

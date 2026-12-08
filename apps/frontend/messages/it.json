@@ -4413,7 +4413,9 @@
       "addon_payment_failed": "Il pagamento con carta non è andato a buon fine, quindi il componente aggiuntivo non è stato aggiunto. Controlli la carta nel portale dell'abbonamento.",
       "business_tax_id_required": "Prima inserisci nelle impostazioni dell’azienda un numero di registrazione o un numero fiscale (VAT, GST) valido del tuo paese.",
       "business_region_unsupported": "Non vendiamo ancora piani a pagamento e componenti aggiuntivi alle aziende del Québec. Prima serve una versione francese dei nostri termini.",
-      "billing_provider_unavailable": "Il fornitore dei pagamenti non risponde in questo momento. Riprova tra poco."
+      "billing_provider_unavailable": "Il fornitore dei pagamenti non risponde in questo momento. Riprova tra poco.",
+      "price_not_configured": "Questo articolo non si può ancora acquistare con carta. Riprova più tardi o paga con bonifico.",
+      "invalid_quantity": "Scegli una quantità da 1 a 20."
     },
     "portalHint": "Nel portale Stripe può cambiare la carta o i dati di fatturazione e scaricare le fatture.",
     "sub": {

@@ -4414,7 +4414,9 @@
       "addon_payment_failed": "Platba kartou neprešla, doplnok sme nepridali. Skontrolujte kartu na portáli predplatného.",
       "business_tax_id_required": "Najprv v nastaveniach firmy vyplňte platné registračné číslo firmy alebo daňové číslo (VAT, GST) vašej krajiny.",
       "business_region_unsupported": "Firmám z Québecu zatiaľ platené tarify a doplnky nepredávame. Najprv potrebujeme obchodné podmienky vo francúzštine.",
-      "billing_provider_unavailable": "Platobná brána teraz neodpovedá. Skúste to, prosím, o chvíľu."
+      "billing_provider_unavailable": "Platobná brána teraz neodpovedá. Skúste to, prosím, o chvíľu.",
+      "price_not_configured": "Túto položku zatiaľ nie je možné kúpiť kartou. Skúste to neskôr alebo zvoľte platbu prevodom.",
+      "invalid_quantity": "Zvoľte počet od 1 do 20."
     },
     "portalHint": "V portáli Stripe zmeníte kartu alebo fakturačné údaje a stiahnete faktúry.",
     "sub": {

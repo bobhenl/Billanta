@@ -4413,7 +4413,9 @@
       "addon_payment_failed": "Die Kartenzahlung ist fehlgeschlagen, das Zusatzpaket wurde nicht hinzugefügt. Prüfen Sie Ihre Karte im Abo-Portal.",
       "business_tax_id_required": "Tragen Sie zuerst eine gültige Handelsregister- oder Steuernummer (VAT, GST) Ihres Landes in den Firmeneinstellungen ein.",
       "business_region_unsupported": "An Unternehmen in Québec verkaufen wir kostenpflichtige Tarife und Add-ons noch nicht. Zuerst brauchen unsere AGB eine französische Fassung.",
-      "billing_provider_unavailable": "Der Zahlungsanbieter antwortet gerade nicht. Bitte versuchen Sie es gleich noch einmal."
+      "billing_provider_unavailable": "Der Zahlungsanbieter antwortet gerade nicht. Bitte versuchen Sie es gleich noch einmal.",
+      "price_not_configured": "Dieser Artikel kann noch nicht per Karte gekauft werden. Versuchen Sie es später erneut oder zahlen Sie per Überweisung.",
+      "invalid_quantity": "Wählen Sie eine Menge von 1 bis 20."
     },
     "portalHint": "Im Stripe-Portal können Sie Karte oder Rechnungsdaten ändern und Rechnungen herunterladen.",
     "sub": {

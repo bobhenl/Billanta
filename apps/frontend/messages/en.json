@@ -4414,7 +4414,9 @@
       "addon_payment_failed": "The card payment did not go through, so the add-on was not added. Check your card in the subscription portal.",
       "business_tax_id_required": "Fill in a valid company registration number or VAT / GST number from your country in the company settings first.",
       "business_region_unsupported": "We don't sell paid plans and add-ons to companies in Québec yet. Our terms need a French version first.",
-      "billing_provider_unavailable": "The payment provider isn't responding right now. Please try again in a moment."
+      "billing_provider_unavailable": "The payment provider isn't responding right now. Please try again in a moment.",
+      "price_not_configured": "This item can't be bought by card yet. Try again later or pay by bank transfer.",
+      "invalid_quantity": "Choose a quantity from 1 to 20."
     },
     "portalHint": "In the Stripe portal you can change your card or billing details and download invoices.",
     "sub": {

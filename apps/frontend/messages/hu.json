@@ -4413,7 +4413,9 @@
       "addon_payment_failed": "A kártyás fizetés nem sikerült, ezért a kiegészítőt nem adtuk hozzá. Ellenőrizze a kártyát az előfizetési portálon.",
       "business_tax_id_required": "Először adja meg a cégbeállításokban az országa szerinti érvényes cégjegyzékszámot vagy adószámot (VAT, GST).",
       "business_region_unsupported": "Québeci cégeknek még nem értékesítünk fizetős csomagokat és kiegészítőket. Előbb francia nyelvű ÁSZF-re van szükség.",
-      "billing_provider_unavailable": "A fizetési szolgáltató most nem válaszol. Kérjük, próbálja újra egy perc múlva."
+      "billing_provider_unavailable": "A fizetési szolgáltató most nem válaszol. Kérjük, próbálja újra egy perc múlva.",
+      "price_not_configured": "Ezt a tételt még nem lehet kártyával megvenni. Próbálja újra később, vagy fizessen átutalással.",
+      "invalid_quantity": "Válasszon 1 és 20 közötti mennyiséget."
     },
     "portalHint": "A Stripe portálon módosíthatja a kártyáját vagy a számlázási adatait, és letöltheti a számlákat.",
     "sub": {

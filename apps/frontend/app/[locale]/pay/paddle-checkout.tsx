@@ -48,7 +48,18 @@ function loadPaddle(): Promise<PaddleGlobal> {
  * the buyer to the billing page once paid; closing the overlay goes back
  * there too. The plan itself switches on from the webhook, not from here.
  */
-export function PaddleCheckout({ token, sandbox, locale }: { token: string | null; sandbox: boolean; locale: string }) {
+export function PaddleCheckout({
+  token,
+  sandbox,
+  locale,
+  kind = 'plan',
+}: {
+  token: string | null;
+  sandbox: boolean;
+  locale: string;
+  /** A pack returns to the add-ons section with its own query, as Stripe's pack Checkout does. */
+  kind?: 'plan' | 'pack';
+}) {
   const t = useTranslations('paddleCheckout');
   const [state, setState] = useState<'loading' | 'open' | 'failed' | 'missing'>('loading');
   const [transactionId, setTransactionId] = useState<string | null>(null);
@@ -62,6 +73,8 @@ export function PaddleCheckout({ token, sandbox, locale }: { token: string | nul
     }
     setTransactionId(txn);
     const billing = `${window.location.origin}/${locale}/billing`;
+    const back = (result: 'success' | 'canceled') =>
+      kind === 'pack' ? `${billing}?pack=${result}#addons` : `${billing}?checkout=${result}`;
     loadPaddle()
       .then((paddle) => {
         if (!initialized) {
@@ -70,17 +83,17 @@ export function PaddleCheckout({ token, sandbox, locale }: { token: string | nul
           // With `_ptxn` in the address, Initialize opens the checkout by itself.
           paddle.Initialize({
             token,
-            checkout: { settings: { displayMode: 'overlay', successUrl: `${billing}?checkout=success` } },
+            checkout: { settings: { displayMode: 'overlay', successUrl: back('success') } },
             eventCallback: (event) => {
               if (event.name === 'checkout.completed') completed.current = true;
-              if (event.name === 'checkout.closed' && !completed.current) window.location.assign(`${billing}?checkout=canceled`);
+              if (event.name === 'checkout.closed' && !completed.current) window.location.assign(back('canceled'));
             },
           });
         }
         setState('open');
       })
       .catch(() => setState('failed'));
-  }, [token, sandbox, locale]);
+  }, [token, sandbox, locale, kind]);
 
   if (state === 'missing') {
     return (

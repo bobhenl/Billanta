@@ -4413,7 +4413,9 @@
       "addon_payment_failed": "El pago con tarjeta no se ha completado, así que no se ha añadido el complemento. Revise la tarjeta en el portal de suscripción.",
       "business_tax_id_required": "Primero indique en los ajustes de la empresa un número de registro mercantil o un número fiscal (VAT, GST) válido de su país.",
       "business_region_unsupported": "Todavía no vendemos planes de pago ni complementos a empresas de Quebec. Primero necesitamos una versión en francés de nuestras condiciones.",
-      "billing_provider_unavailable": "El proveedor de pagos no responde ahora mismo. Inténtalo de nuevo en un momento."
+      "billing_provider_unavailable": "El proveedor de pagos no responde ahora mismo. Inténtalo de nuevo en un momento.",
+      "price_not_configured": "Este artículo todavía no se puede comprar con tarjeta. Inténtalo más tarde o paga por transferencia.",
+      "invalid_quantity": "Elige una cantidad de 1 a 20."
     },
     "portalHint": "En el portal de Stripe puede cambiar su tarjeta o sus datos de facturación y descargar facturas.",
     "sub": {

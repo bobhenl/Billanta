@@ -4413,7 +4413,9 @@
       "addon_payment_failed": "Le paiement par carte a échoué, l'option n'a donc pas été ajoutée. Vérifiez votre carte dans le portail d'abonnement.",
       "business_tax_id_required": "Renseignez d’abord dans les paramètres de l’entreprise un numéro d’immatriculation ou un numéro de TVA / GST valide de votre pays.",
       "business_region_unsupported": "Nous ne vendons pas encore de forfaits payants ni d'options aux entreprises du Québec. Nos conditions doivent d'abord exister en français.",
-      "billing_provider_unavailable": "Le prestataire de paiement ne répond pas pour le moment. Réessayez dans un instant."
+      "billing_provider_unavailable": "Le prestataire de paiement ne répond pas pour le moment. Réessayez dans un instant.",
+      "price_not_configured": "Cet article ne peut pas encore être acheté par carte. Réessayez plus tard ou payez par virement.",
+      "invalid_quantity": "Choisissez une quantité de 1 à 20."
     },
     "portalHint": "Dans le portail Stripe, vous pouvez changer de carte ou de coordonnées de facturation et télécharger vos factures.",
     "sub": {
