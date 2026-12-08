@@ -730,6 +730,135 @@
     },
     "marketplaceBadge": "Tirgus vieta"
   },
+  "publicInvoice": {
+    "title": "Rēķins {number}",
+    "unnumbered": "Rēķina melnraksts",
+    "issueDateLabel": "Izrakstīšanas datums",
+    "dueDateLabel": "Apmaksas termiņš",
+    "variableSymbolLabel": "Variabilais simbols",
+    "lineItemsTitle": "Pozīcijas",
+    "columns": {
+      "description": "Apraksts",
+      "quantity": "Daudz.",
+      "unitPrice": "Vienības cena",
+      "vatRate": "PVN",
+      "lineTotal": "Kopā",
+      "discount": "Atlaide"
+    },
+    "subtotalLabel": "Starpsumma",
+    "vatTotalLabel": "PVN kopā",
+    "totalLabel": "Kopā apmaksai",
+    "paymentTitle": "Apmaksāt šo rēķinu",
+    "paymentInstructions": "Noskenējiet QR kodu savā bankas lietotnē.",
+    "paymentDisclaimer": "Šis ir standarta Čehijas/Slovākijas zibmaksājuma bankas pārskaitījuma QR kods (SPAYD / „QR Platba”), nevis maksājums ar karti.",
+    "noBankAccount": "Piegādātājs nav pievienojis bankas kontu. Lai samaksātu, lūdzu, sazinieties ar viņu tieši.",
+    "notFoundTitle": "Rēķins nav atrasts",
+    "notFoundBody": "Šī saite nav derīga vai tai beidzies derīguma termiņš. Lūdzu, prasiet sūtītājam jaunu.",
+    "attachmentsTitle": "Pielikumi",
+    "quoteTitle": "Piedāvājums {number}",
+    "validUntilLabel": "Derīgs līdz",
+    "quote": {
+      "title": "Vai pieņemat šo piedāvājumu?",
+      "hint": "Piegādātājs jūsu atbildi redz uzreiz. Pēc nosūtīšanas to vairs nevar mainīt.",
+      "previewNote": "Šis ir piegādātāja priekšskatījums – pogas ir atspējotas.",
+      "nameLabel": "Jūsu vārds",
+      "noteLabel": "Piezīme (nav obligāta)",
+      "accept": "Pieņemt piedāvājumu",
+      "reject": "Noraidīt",
+      "confirmReject": "Tiešām noraidīt šo piedāvājumu?",
+      "acceptedTitle": "Piedāvājums pieņemts",
+      "rejectedTitle": "Piedāvājums noraidīts",
+      "answeredBy": "{name}, {date}",
+      "errors": {
+        "name": "Lūdzu, ievadiet savu vārdu.",
+        "invalid": "Lūdzu, pārbaudiet datus.",
+        "closed": "Uz šo piedāvājumu vairs nevar atbildēt.",
+        "failed": "Nosūtīšana neizdevās, lūdzu, mēģiniet vēlreiz."
+      }
+    },
+    "paidSoFarLabel": "Līdz šim samaksāts",
+    "remainingLabel": "Atlikušais maksājums",
+    "payerNote": {
+      "title": "Mana piezīme",
+      "hint": "To redzat tikai jūs – tā tiek glabāta tikai šajā pārlūkprogrammā, piegādātājs to nekad neredz.",
+      "placeholder": "Piem., apstiprināts, samaksāt līdz piektdienai",
+      "saved": "Saglabāts šajā pārlūkprogrammā.",
+      "add": "Pievienot privātu piezīmi"
+    },
+    "paymentMethod": "Apmaksas veids",
+    "report": {
+      "link": "Negaidījāt šo dokumentu? Ziņojiet par to",
+      "title": "Ziņot par aizdomīgu dokumentu",
+      "hint": "Ziņojums nonāk pie {name} operatora, nevis pie izrakstītāja. Ja par dokumentu ziņo vairāki saņēmēji, mēs apturam izrakstītāja e-pasta sūtīšanu un to pārbaudām.",
+      "reason": "Iemesls",
+      "reasons": {
+        "fraud": "Krāpšana vai viltots rēķins",
+        "not_ordered": "Es neko neesmu pasūtījis",
+        "spam": "Nevēlams pasts",
+        "other": "Cits iemesls"
+      },
+      "message": "Sīkāka informācija (nav obligāta)",
+      "messagePlaceholder": "Kas šķiet aizdomīgs?",
+      "email": "Jūsu e-pasts (nav obligāts)",
+      "emailPlaceholder": "Ja mums būtu jums kas jājautā",
+      "submit": "Nosūtīt ziņojumu",
+      "sending": "Sūta…",
+      "cancel": "Atcelt",
+      "doneTitle": "Paldies, jūsu ziņojumu saņēmām",
+      "doneBody": "Mēs pārbaudīsim dokumentu. Ja tā ir krāpšana, nemaksājiet un apsveriet iespēju vērsties policijā.",
+      "errors": {
+        "invalid": "Lūdzu, pārbaudiet ievadītos datus.",
+        "limit": "Pārāk daudz ziņojumu, lūdzu, mēģiniet vēlāk.",
+        "failed": "Ziņojumu neizdevās nosūtīt, lūdzu, mēģiniet vēlreiz."
+      }
+    },
+    "card": {
+      "pay": "Samaksāt {amount} ar karti",
+      "note": "Maksājums notiek Stripe drošajā norēķinu lapā. Ne piegādātājs, ne {name} neredz jūsu kartes datus.",
+      "success": "Paldies, jūsu maksājums ar karti ir saņemts. Rēķins ir atzīmēts kā apmaksāts.",
+      "processing": "Pārbaudām maksājumu. Rēķins tiks atzīmēts kā apmaksāts, tiklīdz Stripe to apstiprinās, parasti dažu minūšu laikā.",
+      "cancelled": "Maksājums ar karti tika atcelts. Varat mēģināt vēlreiz vai samaksāt ar bankas pārskaitījumu.",
+      "errors": {
+        "unavailable": "Maksājums ar karti šim rēķinam pašlaik nav pieejams.",
+        "failed": "Neizdevās atvērt maksājuma lapu. Lūdzu, mēģiniet vēlreiz pēc brīža."
+      }
+    },
+    "paymentDisclaimerBySquare": "Šis ir standarta Slovākijas bankas pārskaitījuma QR kods (PAY by square), nevis maksājums ar karti.",
+    "madeWith": "Izveidots ar {name}",
+    "cta": {
+      "question": "Arī jūs sūtāt rēķinus?",
+      "action": "Izmēģiniet {name} bez maksas"
+    },
+    "amountDueLabel": "Summa apmaksai",
+    "dueOn": "Apmaksāt līdz {date}",
+    "validUntilOn": "Derīgs līdz {date}",
+    "overdue": "Kavēts",
+    "quoteTotalLabel": "Kopējā cena",
+    "totalShortLabel": "Kopā",
+    "issuedOn": "Izrakstīts {date}",
+    "pay": {
+      "account": "Konta numurs",
+      "iban": "IBAN",
+      "amount": "Summa",
+      "copy": "Kopēt",
+      "copied": "Nokopēts",
+      "copyLabel": "Kopēt: {label}"
+    },
+    "print": "Drukāt / PDF",
+    "downloadPdf": "Lejupielādēt PDF",
+    "downloadPdfShort": "PDF",
+    "confidentialItem": "Konfidenciāla pozīcija",
+    "sealed": {
+      "noKey": "Daži teksti ir šifrēti. Pilns teksts ir pieejams saitē no sākotnējā e-pasta.",
+      "openedLink": "Atslēga no jūsu saites atvēra šifrētos tekstus. Šī pārlūkprogramma to atceras, tāpēc arī turpmākās saites atvērs dokumentu.",
+      "openedStored": "Šifrētos tekstus atvēra atslēga, ko šī pārlūkprogramma atcerējās no iepriekšējas saites.",
+      "openedPreview": "Priekšskatījums: atslēga no saites atvēra tekstus. Tā netika saglabāta šajā pārlūkprogrammā.",
+      "forget": "Aizmirst atslēgu šajā pārlūkprogrammā",
+      "forgotten": "Atslēga ir izdzēsta no šīs pārlūkprogrammas. Pilns teksts ir pieejams saitē no sākotnējā e-pasta."
+    },
+    "confidentialAmount": "Konfidenciāla summa",
+    "paymentDisclaimerEpc": "Šis ir standarta SEPA bankas pārskaitījuma QR kods (EPC QR), nevis maksājums ar karti."
+  },
   "expenses": {
     "title": "Izdevumi",
     "description": "Saņemto rēķinu un citu izmaksu pārskats.",
@@ -3813,7 +3942,376 @@
       "scope": "EET 2.0 ir spēkā no 2027. gada 1. janvāra. Billanta reģistrē maksājumu, kad atzīmējat rēķinu kā apmaksātu skaidrā naudā (vai klātienē ar karti, ja to ieslēgsiet zemāk). Bankas pārskaitījumi, pēcmaksa un tiešsaistes maksājumi ar karti netiek reģistrēti.",
       "certificate": {
         "title": "Pokladní certifikát",
-        "eic": "EIČ"
+        "eic": "EIČ",
+        "validity": "Derīgs",
+        "validRange": "{from} – {to}",
+        "issuer": "Izdevējs",
+        "none": "Jūs vēl neesat augšupielādējuši sertifikātu. To var izveidot lietotnē DIS+ nodokļu portālā.",
+        "eicMismatch": "Sertifikātā norādītais EIČ nesakrīt ar uzņēmuma DIČ. Pārbaudiet, vai tas ir šī uzņēmuma sertifikāts.",
+        "file": "Sertifikāta fails (.p12)",
+        "password": "Sertifikāta parole",
+        "upload": "Augšupielādēt",
+        "replace": "Aizstāt",
+        "uploaded": "Sertifikāts augšupielādēts",
+        "storage": "Sertifikāts un tā parole tiek glabāti šifrēti un vairs netiek parādīti. Tos izmanto tikai reģistrēto pārdevumu parakstīšanai.",
+        "remove": "Dzēst sertifikātu (izslēdz EET)"
+      },
+      "register": {
+        "title": "Evidenční jednotka un pokladna",
+        "idJednotky": "Evidenční jednotka numurs",
+        "idJednotkyHint": "DIS+ to piešķir, kad reģistrējat tirdzniecības vietu vai citu vienību.",
+        "idPokl": "Pokladna apzīmējums",
+        "idPoklHint": "Jūsu pašu apzīmējums, līdz 20 rakstzīmēm: burti bez diakritiskajām zīmēm, cipari, atstarpe un . , : ; / # - _",
+        "save": "Saglabāt"
+      },
+      "sending": {
+        "title": "Nosūtīšana",
+        "cardInPerson": "Pieņemu maksājumus ar karti klātienē",
+        "cardInPersonHint": "Maksājums ar karti jūsu terminālī ir kontakta maksājums, un tas tiek reģistrēts. Tiešsaistes maksājums ar karti – netiek.",
+        "environment": "Vide",
+        "playground": "Testa (Playground)",
+        "production": "Produkcijas",
+        "environmentHint": "Testa vidē nekas netiek reāli reģistrēts. Pārslēdzieties uz produkcijas vidi, kad jums būs sertifikāts no DIS+.",
+        "enabled": "Reģistrēt pārdevumus",
+        "enabledHint": "Nepieciešams augšupielādēts sertifikāts, evidenční jednotka numurs un pokladna apzīmējums."
+      },
+      "records": {
+        "title": "Nosūtītie ieraksti",
+        "overdueWarning": "Nav apstiprinājuma pēc 48 stundām: {count, plural, zero {# ierakstu} one {# ieraksts} other {# ieraksti}}. Mēģiniet nosūtīt vēlreiz.",
+        "empty": "Vēl nav nosūtīts neviens pārdevums.",
+        "status": {
+          "confirmed": "Apstiprināts",
+          "pending": "Gaida atbildi",
+          "overdue": "Pagājušas 48 h",
+          "rejected": "Noraidīts"
+        },
+        "invoice": "Dokuments",
+        "resend": "Nosūtīt vēlreiz",
+        "confirmedNow": "Pārdevums ir apstiprināts",
+        "stillPending": "Atbildes vēl nav. Mēģināsim vēlreiz automātiski.",
+        "errors": {
+          "timeout": "Atbilde nepienāca laikā",
+          "network": "Neizdevās savienoties ar EET serveri",
+          "soap_fault": "EET serveris atgrieza kļūdu",
+          "other": "Kļūda: {code}"
+        }
+      },
+      "errors": {
+        "save_failed": "Neizdevās saglabāt.",
+        "certificate_missing": "Vispirms augšupielādējiet pokladní certifikát.",
+        "eet_not_configured": "Aizpildiet evidenční jednotka numuru un pokladna apzīmējumu.",
+        "certificate_expired": "Sertifikāta derīguma termiņš ir beidzies. Izveidojiet jaunu DIS+.",
+        "eet_cz_only": "EET ir paredzēta tikai uzņēmumiem Čehijā.",
+        "eet_not_for_demo": "Demo uzņēmumā EET nevar ieslēgt.",
+        "invalid_id_jednotky": "DIS+ šādu evidenční jednotka numuru nepiešķir. Lūdzu, pārbaudiet to.",
+        "invalid_id_pokl": "Pokladna apzīmējumā var būt līdz 20 rakstzīmēm: burti bez diakritiskajām zīmēm, cipari, atstarpe un . , : ; / # - _",
+        "wrong_password": "Sertifikāta parole nav pareiza.",
+        "invalid_p12": "Fails nav derīgs .p12 sertifikāts.",
+        "no_certificate": "Failā nav sertifikāta.",
+        "no_key": "Failā nav privātās atslēgas.",
+        "unsupported_algorithm": "Šo .p12 formātu nevaram nolasīt. Izveidojiet sertifikātu DIS+ vēlreiz.",
+        "certificate_not_eet": "Tas nav EET pokladní certifikát.",
+        "eet_record_not_pending": "Ieraksts jau ir apstrādāts.",
+        "eet_record_not_found": "Ieraksts nav atrasts.",
+        "invalid_body": "Nederīgi dati."
+      },
+      "czOnly": "EET ir Čehijas pārdevumu reģistrēšanas sistēma. Tā neattiecas uz uzņēmumu, kas maksā nodokļus citā valstī."
+    },
+    "payoutImports": {
+      "title": "Platformu izmaksas",
+      "description": "Pārvērtiet Tebex, BuiltByBit, voxel.shop, Herohero, Forendors, Paddle, Gumroad, Polar, FastSpring, Google Play vai App Store eksportu ikmēneša ienākumu un izdevumu melnrakstos.",
+      "readOnly": "Varat apskatīties, bet importēšanai nepieciešama atļauja veidot rēķinus un izdevumus.",
+      "platformLabel": "Platforma",
+      "models": {
+        "mor": "Merchant of record: platforma pārdod jūsu klientiem un pērk no jums",
+        "direct": "Tiešā pārdošana: jūs pārdodat faniem, platforma ietur komisiju",
+        "unclear": "Neskaidra loma: uzskaites veidu pārbaudiet ar savu grāmatvedi"
+      },
+      "platforms": {
+        "tebex": {
+          "treatment": "Tebex pārdod spēlētājiem savā vārdā un izmaksā jums jūsu daļu. Katrs mēnesis kļūst par vienu ienākumu melnrakstu Tebex par neto izmaksu. Tebex šo rēķinu izraksta jūsu vietā (pašrēķināšana), tāpēc jūs ierakstāt tā numuru, nevis izrakstāt savu rēķinu.",
+          "howTo": "Tebex veidotāju panelī eksportējiet mēneša maksājumus CSV formātā. Tiek importēti tikai pabeigtie maksājumi; atmaksas un apstrīdētie maksājumi samazina mēneša summu."
+        },
+        "builtbybit": {
+          "treatment": "Apmaksātie pārdevumi BuiltByBit notiek caur Tebex kā merchant of record. Katrs mēnesis kļūst par vienu ienākumu melnrakstu Tebex par neto summu, ko saņemat.",
+          "howTo": "BuiltByBit veidotāju panelī eksportējiet savus pārdevumus CSV formātā. Izmaksas uz jūsu kontu tiek izlaistas."
+        },
+        "voxel": {
+          "treatment": "voxel.shop noteikumos nav skaidri norādīts, kas pārdod pircējam. Jūs saņemat ienākumus par pārdevumiem un izdevumus par komisijām, abus atzīmētus pārbaudei.",
+          "howTo": "voxel.shop panelī eksportējiet savus pasūtījumus vai darījumus CSV formātā. Ja eksporta nav, palūdziet to viņu atbalsta dienestam."
+        },
+        "herohero": {
+          "treatment": "Herohero jūs pārdodat faniem tieši. Ienākumi ir maksājumi, no kuriem atskaitīts jau iekasētais PVN, un Herohero komisija kļūst par izdevumiem no Čehijas piegādātāja ar iekļautu PVN.",
+          "howTo": "Herohero lejupielādējiet mēneša maksājumu pārskatu CSV vai XLSX formātā."
+        },
+        "forendors": {
+          "treatment": "Forendors jūs pārdodat faniem tieši. Ienākumi ir fanu maksājumi, un Forendors komisija kļūst par izdevumiem no Čehijas piegādātāja ar iekļautu PVN.",
+          "howTo": "Forendors lejupielādējiet mēneša maksājumu pārskatu CSV vai XLSX formātā."
+        },
+        "paddle": {
+          "treatment": "Paddle pārdod jūsu klientiem savā vārdā un izmaksā jums jūsu daļu. Katrs mēnesis kļūst par vienu ienākumu melnrakstu Paddle par neto summu. Paddle šo rēķinu izraksta jūsu vietā (apgriezto rēķinu par katru izmaksu), tāpēc jūs ierakstāt tā numuru, nevis izrakstāt savu rēķinu.",
+          "howTo": "Paddle atveriet Reports, izveidojiet mēneša izmaksu saskaņošanas pārskatu (payout reconciliation) un lejupielādējiet to CSV formātā. Atlaides un bankas komisijas par izmaksu tiek izlaistas."
+        },
+        "gumroad": {
+          "treatment": "Kopš 2025. gada Gumroad pārdod jūsu pircējiem savā vārdā un izmaksā jums jūsu daļu. Katrs mēnesis kļūst par vienu ienākumu melnrakstu Gumroad, Inc. par neto summu USD. Šo rēķinu jūs izrakstāt paši.",
+          "howTo": "Gumroad atveriet Payouts un lejupielādējiet katras izmaksas CSV. PayPal izmaksas un izmaksas komisija tiek izlaistas."
+        },
+        "polar": {
+          "treatment": "Polar pārdod jūsu klientiem savā vārdā un izmaksā jums jūsu daļu. Katrs mēnesis kļūst par vienu ienākumu melnrakstu Polar par neto summu. Polar šo rēķinu izraksta jūsu vietā (apgriezto rēķinu par katru izmaksu), tāpēc jūs ierakstāt tā numuru, nevis izrakstāt savu rēķinu.",
+          "howTo": "Polar atveriet Finance → Income un lejupielādējiet mēneša eksportu CSV formātā. Izmaksas uz jūsu kontu tiek izlaistas; atmaksas un strīdi samazina mēneša summu."
+        },
+        "fastspring": {
+          "treatment": "FastSpring pārdod jūsu klientiem savā vārdā un izmaksā jums jūsu daļu. Katrs mēnesis kļūst par vienu ienākumu melnrakstu FastSpring par neto summu. Šo rēķinu jūs izrakstāt paši.",
+          "howTo": "FastSpring atveriet Reports → Line Item Detail, izvēlieties mēnesi un lejupielādējiet to CSV formātā. Izmaksas tiek izlaistas; atgriešanas un apstrīdētie maksājumi samazina mēneša summu."
+        },
+        "googleplay": {
+          "treatment": "Google pārdod lietotnes un saturu pircējiem savā vārdā (Google Commerce Limited, Īrija) un izmaksā jums jūsu daļu. Katrs mēnesis kļūst par vienu ienākumu melnrakstu Google par neto ieņēmumiem. Šo rēķinu jūs izrakstāt paši.",
+          "howTo": "Play Console atveriet Download reports → Financial, lejupielādējiet ikmēneša Earnings pārskatu, atarhivējiet to un augšupielādējiet tajā esošo CSV."
+        },
+        "appstore": {
+          "treatment": "Apple pārdod lietotnes pircējiem savā vārdā (Apple Distribution International, Īrija) un izmaksā jums jūsu daļu. Katrs mēnesis kļūst par vienu ienākumu melnrakstu Apple par neto summu. Šo rēķinu jūs izrakstāt paši.",
+          "howTo": "App Store Connect atveriet Payments and Financial Reports un lejupielādējiet mēneša un reģiona finanšu pārskatu. Augšupielādējiet .txt failu tādu, kāds tas ir; kopsummu rindas tiek izlaistas."
+        }
+      },
+      "howToTitle": "Kā iegūt eksportu",
+      "chooseFile": "Izvēlēties CSV vai XLSX",
+      "previewButton": "Priekšskatīt",
+      "draftsOnly": "Nekas netiek izrakstīts. Jūs saņemat melnrakstus pārbaudei, un iepriekš importētie maksājumi tiek izlaisti.",
+      "previewTitle": "Priekšskatījums",
+      "summary": "Maksājumi failā: {rows}. Importēti iepriekš: {already}. Izlaisti: {skipped}.",
+      "skip": {
+        "not_completed": "Nav pabeigti (rindas {lines})",
+        "withdrawal": "Izmaksas jums, nevis pārdevumi (rindas {lines})",
+        "duplicate_id": "Atkārtots maksājuma ID (rindas {lines})",
+        "invalid_date": "Nenolasāms datums (rindas {lines})",
+        "invalid_amount": "Nenolasāma summa (rindas {lines})",
+        "invalid_currency": "Nezināma valūta (rindas {lines})",
+        "missing_id": "Nav maksājuma ID (rindas {lines})",
+        "payout_adjustment": "Izmaksu komisijas un korekcijas, nevis pārdevumi (rindas {lines})"
+      },
+      "nothingNew": "Nav nekā jauna, ko importēt. Visi faila maksājumi jau ir Billanta.",
+      "payments": "Maksājumi: {n}",
+      "totals": {
+        "gross": "Klientu samaksātais",
+        "tax": "Iekasētais PVN",
+        "fee": "Komisijas",
+        "net": "Neto"
+      },
+      "docIncome": "Ienākumu melnraksts",
+      "docIncomeSelfBilled": "Ienākumu melnraksts (rēķinu izraksta platforma)",
+      "docExpense": "Izdevumi",
+      "rate": "Kurss {rate} ({date}) = {home}",
+      "rateMissing": "Valūtas kurss nav atrasts. Aizpildiet to melnrakstā.",
+      "reverseCharge": "Apgrieztā PVN maksāšanas kārtība, PVN {rate} %",
+      "vatRate": "PVN {rate} %",
+      "reviewNote": "Jāpārbauda",
+      "noDocuments": "Par šo mēnesi nav ko ierakstīt.",
+      "confirm": "Izveidot melnrakstus ({n})",
+      "cancel": "Atcelt",
+      "done": "Izveidoti ienākumu melnraksti: {invoices}, izdevumi: {expenses}.",
+      "openInvoices": "Atvērt rēķinus",
+      "openExpenses": "Atvērt izdevumus",
+      "fields": {
+        "id": "maksājuma ID",
+        "date": "datums",
+        "amount": "summa",
+        "currency": "valūta"
+      },
+      "errors": {
+        "payout_import_empty": "Failā nav rindu.",
+        "payout_import_unknown_columns": "Dažas kolonnas netika atrastas: {missing}. Kolonnas failā: {headers}.",
+        "payout_import_unknown_platform": "Izvēlieties platformu.",
+        "payout_import_in_progress": "Šis fails pašlaik tiek importēts. Mēģiniet vēlreiz pēc brīža.",
+        "xls_unsupported": "Vecie .xls faili netiek atbalstīti. Saglabājiet failu kā .xlsx vai CSV.",
+        "xlsx_unreadable": "XLSX failu neizdevās nolasīt.",
+        "no_file": "Izvēlieties failu.",
+        "invoice_number_taken": "Rēķins ar šādu numuru jau pastāv.",
+        "payout_draft_not_found": "Melnraksts nav atrasts. Iespējams, tas ir dzēsts.",
+        "payout_draft_not_pending": "Šis melnraksts jau ir izrakstīts vai ierakstīts.",
+        "generic": "Kaut kas nogāja greizi. Mēģiniet vēlreiz."
+      },
+      "pending": {
+        "title": "Gaida platformas rēķina numuru",
+        "description": "Šos rēķinus platforma izraksta jūsu vietā (pašrēķināšana). Kad tās rēķins ir izrakstīts, ievadiet tā numuru šeit. Melnraksts tad tiek ierakstīts kā apmaksāts ar šo numuru, ārpus jūsu numerācijas sērijas.",
+        "empty": "Nekas negaida.",
+        "numberPlaceholder": "piem., TBX-2026-1234",
+        "numberLabel": "Platformas rēķina numurs",
+        "record": "Ierakstīt",
+        "recorded": "Ierakstīts."
+      }
+    },
+    "connectedApps": {
+      "title": "Piesaistītās lietotnes",
+      "description": "Veikali, tirdzniecības platformas un citas platformas, ko esat piesaistījuši šim uzņēmumam ar „Connect Billanta”.",
+      "loadError": "Neizdevās ielādēt piesaistītās lietotnes.",
+      "appsTitle": "Lietotnes",
+      "empty": "Vēl nav piesaistīta neviena lietotne.",
+      "appDisabled": "(izslēgusi Billanta)",
+      "scopes": {
+        "read": "Redz rēķinus, kontaktus un uzņēmuma iestatījumus",
+        "write": "Veido un rediģē rēķinu melnrakstus un kontaktus",
+        "issueOrders": "Drīkst izrakstīt rēķinus saviem pasūtījumiem, ja pasūtījumu rēķinu izrakstīšana ir ieslēgta"
+      },
+      "connectedAt": "Piesaistīta {date}",
+      "lastUsed": "pēdējo reizi izmantota {date}",
+      "neverUsed": "vēl nav izmantota",
+      "confirmDisconnect": "Atvienot {app}? Tā uzreiz pārstās darboties, un to vajadzēs piesaistīt no jauna.",
+      "disconnect": "Atvienot",
+      "disconnecting": "Atvieno…",
+      "disconnected": "{app} ir atvienota.",
+      "disconnectFailed": "Lietotni neizdevās atvienot.",
+      "developersHint": "Veidojat integrāciju?",
+      "developersLink": "Izlasiet izstrādātāju dokumentāciju",
+      "issuing": {
+        "title": "Pasūtījumu rēķinu izrakstīšana",
+        "description": "Pēc noklusējuma lietotnes un API atslēgas veido tikai melnrakstus, kurus jūs pārbaudāt un izrakstāt paši. Šeit varat ļaut tām pašām izrakstīt rēķinus par apmaksātiem pasūtījumiem.",
+        "statusOn": "Ieslēgts. Rēķini tiek izrakstīti lietotāja {name} vārdā, kurš to ieslēdza {date}.",
+        "statusOff": "Izslēgts. Katrs pasūtījums nonāk kā melnraksts pārbaudei.",
+        "today": "Šodien izrakstīti: {used} no {limit}",
+        "enable": "Ļaut piesaistītajām lietotnēm un atslēgām izrakstīt rēķinus par apmaksātiem pasūtījumiem",
+        "enableHint": "Tikai lietotnes un atslēgas ar atļauju „izrakstīt pasūtījumu rēķinus”. AI asistenti nekad neko neizraksta.",
+        "dailyLimit": "Maksimālais rēķinu skaits dienā",
+        "maxAmount": "Lielākais rēķins ({currency})",
+        "maxAmountHint": "Atstājiet tukšu, lai izmantotu noklusējumu {amount}.",
+        "overLimit": "Pasūtījums virs limita netiek noraidīts: tas paliek melnraksts ar iemeslu, un jūs to izrakstāt paši.",
+        "save": "Saglabāt",
+        "saved": "Saglabāts.",
+        "saveFailed": "Iestatījumus neizdevās saglabāt.",
+        "invalid": "Pārbaudiet limitus: dienas limitam jābūt vismaz 1, un summai jābūt pozitīvai.",
+        "errors": {
+          "max_amount_too_high": "Šī summa pārsniedz atļauto maksimumu.",
+          "owner_or_admin_required": "To var mainīt tikai īpašnieks vai administrators."
+        }
+      }
+    },
+    "marketplaces": {
+      "title": "Tirdzniecības platformas",
+      "description": "Apmaksātie pasūtījumi no Allegro, Kaufland un eMAG paši kļūst par rēķiniem, un izrakstītais rēķins tiek augšupielādēts atpakaļ pie pasūtījuma.",
+      "loadError": "Neizdevās ielādēt tirdzniecības platformu iestatījumus.",
+      "connectedBanner": "{marketplace} ir piesaistīta. Jaunie apmaksātie pasūtījumi tiek ielādēti ik pēc 30 minūtēm.",
+      "draftsNote": "Pasūtījumi kļūst par melnrakstiem, kurus jūs pārbaudāt. Katram savienojumam varat ieslēgt automātisku izrakstīšanu; pasūtījumi, kuros neesam pārliecināti par PVN vai summu, vienmēr paliek melnraksti.",
+      "connectionsTitle": "Piesaistītie konti",
+      "noConnections": "Vēl nav piesaistīta neviena tirdzniecības platforma.",
+      "connectTitle": "Piesaistīt tirdzniecības platformu",
+      "noneOffered": "Šajā serverī vēl nav pieejama neviena tirdzniecības platforma.",
+      "managersOnly": "Tirdzniecības platformu var piesaistīt uzņēmuma īpašnieks vai administrators.",
+      "saved": "Saglabāts",
+      "syncDone": "Gatavs. Melnraksti: {drafted}, izrakstīti: {issued}, neizdevās: {failed}, augšupielādēti: {uploaded}.",
+      "confirmDisconnect": "Atvienot šo kontu? Mēs dzēsīsim piekļuves datus un saglabāsim pasūtījumu ierakstus, lai neviens pasūtījums nekad netiktu iekļauts rēķinā divreiz.",
+      "disconnected": "Atvienots",
+      "sandbox": "sandbox",
+      "capInvalid": "Dienas limitam jābūt no 1 līdz 500.",
+      "status": {
+        "active": "Aktīvs",
+        "pending": "Gaida piesaisti",
+        "error": "Kļūda"
+      },
+      "paused": "Apturēts",
+      "lastSync": "Pēdējoreiz ielādēts {date}",
+      "neverSynced": "Vēl nav ielādēts",
+      "syncNow": "Ielādēt tagad",
+      "disconnect": "Atvienot",
+      "reconnectHint": "Atvienojiet kontu un piesaistiet to no jauna.",
+      "enabled": "Ielādēt pasūtījumus",
+      "enabledHint": "Izslēdziet, lai apturētu ielādi; savienojums saglabājas.",
+      "oss": "Esmu reģistrējies OSS",
+      "ossHint": "Pārdevumiem patērētājiem citās ES valstīs piemēro klienta valsts PVN likmi. Šos rēķinus jūs vienmēr pārbaudāt paši.",
+      "autoIssue": "Izrakstīt rēķinus automātiski",
+      "autoIssueHint": "Tikai pasūtījumiem, kuros nav ko pārbaudīt, un tikai līdz dienas limitam. Rēķini tiek izrakstīti jūsu vārdā.",
+      "autoIssueConfirm": "Ieslēgt automātisku izrakstīšanu? Rēķini saņems numuru no jūsu sērijas un tiks augšupielādēti pie pasūtījuma bez jūsu pārbaudes.",
+      "dailyCap": "Dienas limits",
+      "dailyCapHint": "Virs limita pasūtījumi kļūst par melnrakstiem.",
+      "showOrders": "Rādīt pēdējos pasūtījumus",
+      "hideOrders": "Paslēpt pasūtījumus",
+      "noOrders": "Vēl nav pasūtījumu.",
+      "orders": {
+        "order": "Pasūtījums",
+        "outcome": "Rezultāts",
+        "invoice": "Rēķins",
+        "upload": "Augšupielāde",
+        "draft": "Melnraksts"
+      },
+      "outcome": {
+        "drafted": "Melnraksts",
+        "issued": "Izrakstīts",
+        "skipped": "Izlaists",
+        "failed": "Neizdevās"
+      },
+      "notes": {
+        "review_needed": "Jāpārbauda, tāpēc tas ir melnraksts.",
+        "daily_cap": "Sasniegts dienas limits, tāpēc tas ir melnraksts.",
+        "no_issuer": "Tas, kurš ieslēdza automātisko izrakstīšanu, vairs nav īpašnieks vai administrators.",
+        "issue_failed": "Izrakstīšana neizdevās; melnraksts ir saglabāts.",
+        "cancelled": "Atcelts pasūtījums.",
+        "marketplace_invoices": "Rēķinu izraksta pati tirdzniecības platforma.",
+        "not_billable": "Pasūtījums nav apmaksāts vai gatavs nosūtīšanai.",
+        "draft_failed": "Neizdevās izveidot melnrakstu."
+      },
+      "reasons": {
+        "not_paid": "Pasūtījums vēl nav apmaksāts (pēcmaksa vai nezināms maksājums).",
+        "buyer_country_missing": "Tirdzniecības platforma nenosūtīja klienta valsti.",
+        "buyer_name_missing": "Trūkst klienta vārda.",
+        "company_without_vat_id": "Klients norādīja uzņēmumu bez reģistrācijas numura vai PVN numura.",
+        "eu_b2b_cross_border": "Uzņēmums citā ES valstī: pārbaudiet PVN numuru VIES un piemērojiet apgriezto PVN maksāšanas kārtību.",
+        "eu_b2c_cross_border": "Pārdevums patērētājam citā ES valstī: pārbaudiet tālpārdošanas slieksni un OSS.",
+        "oss_rate": "Izmantojām klienta valsts standarta PVN likmi (OSS); pārbaudiet to šīm precēm.",
+        "oss_rate_unknown": "Mēs nezinām klienta valsts PVN likmes; aizpildiet OSS likmi.",
+        "export_outside_eu": "Eksports ārpus ES: nulles PVN tikai ar eksporta pierādījumu.",
+        "vat_rate_missing": "Tirdzniecības platforma nenorādīja PVN likmi; izmantojām standarta likmi.",
+        "vat_rate_unexpected": "Tirdzniecības platforma norādīja PVN likmi, kas uz jums neattiecas; izmantojām standarta likmi.",
+        "shipping_mixed_rates": "Precēm ir dažādas PVN likmes; sadaliet piegādes izmaksas starp tām.",
+        "total_mismatch": "Rēķina kopsumma nesakrīt ar to, ko samaksāja klients.",
+        "rounding_difference": "Neto cenas nevar noapaļot tieši līdz samaksātajai summai.",
+        "no_lines": "Pasūtījumā nav pozīciju.",
+        "discount_applied": "Pasūtījumam ir atlaide vai kupons; pārbaudiet cenas."
+      },
+      "upload": {
+        "pending": "Gaida",
+        "uploaded": "Augšupielādēts",
+        "failed": "Neizdevās",
+        "unsupported": "Netiek atbalstīts"
+      },
+      "intro": {
+        "allegro": "Piesakieties Allegro un ļaujiet Billanta lasīt jūsu pasūtījumus un augšupielādēt pie tiem rēķinus. Darbojas allegro.pl, .cz, .sk un .hu.",
+        "kaufland": "Klienta atslēgu un slepeno atslēgu atradīsiet Kaufland Seller Portal sadaļā Account settings → API access.",
+        "emag": "Izmantojiet API lietotāju no eMAG Marketplace un pievienojiet zemāk norādīto adresi eMAG IP baltajam sarakstam."
+      },
+      "emagIp": "IP adrese eMAG baltajam sarakstam: {ip}",
+      "label": "Nosaukums (neobligāti)",
+      "labelPlaceholder": "Piem., galvenais veikals",
+      "storefront": "Veikala vietne",
+      "allStorefronts": "Visas",
+      "emagRegion": "Valsts",
+      "clientKey": "Klienta atslēga",
+      "secretKey": "Slepenā atslēga",
+      "username": "API lietotājs",
+      "password": "Parole",
+      "useSandbox": "Allegro sandbox (testa vide)",
+      "connectAllegro": "Piesaistīt ar Allegro",
+      "connect": "Piesaistīt",
+      "invoiceSource": "{marketplace} pasūtījums {order}",
+      "invoiceBanner": "Šis melnraksts izveidots no tirdzniecības platformas pasūtījuma. Pārbaudiet to un tad izrakstiet.",
+      "uploadFailedBanner": "Rēķinu neizdevās augšupielādēt pie pasūtījuma {marketplace}. Augšupielādējiet to tur manuāli.",
+      "errors": {
+        "generic": "Kaut kas nogāja greizi. Lūdzu, mēģiniet vēlreiz.",
+        "marketplace_not_configured": "Šī tirdzniecības platforma serverī nav iestatīta.",
+        "marketplace_not_connected": "Konts nav piesaistīts.",
+        "marketplace_state_invalid": "Savienojuma derīgums beidzies vai tas pieder citam uzņēmumam. Sāciet no jauna.",
+        "marketplace_access_denied": "Jūs tirdzniecības platformā neatļāvāt piekļuvi.",
+        "marketplace_auth_failed": "Tirdzniecības platforma noraidīja pieteikšanos. Pārbaudiet datus.",
+        "marketplace_unreachable": "Tirdzniecības platforma neatbild. Mēģiniet vēlāk.",
+        "marketplace_region_invalid": "Nezināma valsts vai veikala vietne.",
+        "marketplace_credentials_missing": "Aizpildiet abas atslēgas.",
+        "marketplace_auto_issue_forbidden": "Automātisko izrakstīšanu var ieslēgt tikai īpašnieks vai administrators.",
+        "marketplace_encryption_not_configured": "Serverī nav šifrēšanas atslēgas piekļuves datiem.",
+        "two_factor_required": "Vispirms ieslēdziet divfaktoru autentifikāciju.",
+        "plan_required": "Tirdzniecības platformas ir pieejamas maksas plānos.",
+        "auth_expired": "Piekļuves derīgums ir beidzies.",
+        "auth_failed": "Tirdzniecības platforma noraidīja piekļuves datus.",
+        "forbidden": "Tirdzniecības platforma liedza piekļuvi.",
+        "rate_limited": "Tirdzniecības platforma mūs pagaidām ierobežo; mēģināsim vēlreiz nākamajā reizē.",
+        "sync_failed": "Ielāde neizdevās.",
+        "api_error": "Tirdzniecības platforma atgrieza kļūdu."
       }
     }
   },
@@ -5993,6 +6491,254 @@
     "accessTitle": "Kam jums būs piekļuve",
     "accessManage": "Jūs varēsiet arī pārvaldīt komandu un uzņēmuma iestatījumus."
   },
+  "templates": {
+    "title": "Rēķinu veidnes",
+    "lead": "Saglabājiet atkārtotus rēķinus kā veidni un izrakstiet tos ar vienu klikšķi – pa vienam vai masveidā vairākiem klientiem. Veidni varat izveidot no jebkura dokumenta ar „Saglabāt kā veidni” vai sākt no gatava parauga.",
+    "bulkCta": "Masveida rēķini",
+    "loadError": "Veidnes neizdevās ielādēt.",
+    "saved": "Jūsu veidnes ({count})",
+    "emptyTitle": "Vēl nav saglabātu veidņu",
+    "emptyHint": "Atveriet jebkuru rēķinu un tā izvēlnē izvēlieties „Saglabāt kā veidni”. Vai sāciet no kāda parauga zemāk.",
+    "anyCustomer": "Bez noteikta klienta",
+    "menu": "Veidnes darbības",
+    "use": "Izveidot dokumentu",
+    "useNamed": "Izveidot dokumentu no veidnes {name}",
+    "bulk": "Masveida rēķins",
+    "rename": "Rediģēt nosaukumu un aprakstu",
+    "delete": "Dzēst",
+    "deleteTitle": "Dzēst veidni?",
+    "deleteBody": "Veidne „{name}” tiks izdzēsta. No tās izveidotie dokumenti paliks nemainīti.",
+    "moreItems": "+ vēl {count}",
+    "usage": "Izmantota {count}× · {when}",
+    "neverUsed": "Vēl nav izmantota",
+    "starters": "Paraugi",
+    "startersHint": "Iepriekš aizpildīta veidlapa ar tipiskām pozīcijām – atliek pievienot klientu un cenas.",
+    "name": "Nosaukums",
+    "description": "Apraksts",
+    "cancel": "Atcelt",
+    "save": "Saglabāt",
+    "renamed": "Veidne atjaunināta.",
+    "deleted": "Veidne izdzēsta.",
+    "failed": "Darbība neizdevās: {reason}",
+    "presets": {
+      "hourly": {
+        "name": "Stundu darbs",
+        "description": "Konsultācijas, izstrāde vai pakalpojumi ar stundas apmaksu.",
+        "items": {
+          "0": "Konsultācijas"
+        }
+      },
+      "retainer": {
+        "name": "Ikmēneša abonēšanas maksa",
+        "description": "Regulārs ikmēneša pakalpojums – pārvaldība, atbalsts, uzturēšana.",
+        "items": {
+          "0": "Ikmēneša maksa par pakalpojumu"
+        }
+      },
+      "goods": {
+        "name": "Preču pārdošana",
+        "description": "Preces pa gabalam, ieskaitot piegādi.",
+        "items": {
+          "0": "Prece",
+          "1": "Piegāde"
+        }
+      },
+      "advance": {
+        "name": "Projekta avanss",
+        "description": "Avansa rēķins (proforma) pirms darba sākuma.",
+        "items": {
+          "0": "Projekta avanss"
+        }
+      },
+      "quote": {
+        "name": "Projekta piedāvājums",
+        "description": "Piedāvājums, sadalīts pa projekta posmiem.",
+        "items": {
+          "0": "Analīze un plānošana",
+          "1": "Vizuālais dizains",
+          "2": "Ieviešana"
+        }
+      },
+      "rent": {
+        "name": "Īre",
+        "description": "Ikmēneša īres maksa un avansa maksājumi par pakalpojumiem.",
+        "items": {
+          "0": "Īres maksa",
+          "1": "Avansa maksājumi par pakalpojumiem"
+        }
+      },
+      "units": {
+        "hour": "h",
+        "month": "mēn.",
+        "piece": "gab."
+      }
+    }
+  },
+  "bulk": {
+    "title": "Masveida rēķini",
+    "lead": "Izvēlieties veidni un klientus – katrs saņems savu dokumentu ar vienādām pozīcijām. Ērti abonēšanas maksām, biedru naudām vai īrei.",
+    "noTemplates": "Vispirms vajadzīga veidne",
+    "noTemplatesHint": "Masveida rēķini sākas no saglabātas veidnes. Izveidojiet to no esoša rēķina vai no parauga galerijā.",
+    "step1": "1. Veidne",
+    "step2": "2. Klienti",
+    "step3": "3. Izrakstīšana",
+    "itemsCount": "{count, plural, zero {# pozīciju} one {# pozīcija} other {# pozīcijas}}",
+    "selectedCount": "Atlasīti: {count}",
+    "search": "Meklēt klientus (nosaukums, reģ. nr., e-pasts, pilsēta)",
+    "selectAll": "Atlasīt visus ({count})",
+    "noContacts": "Jums vēl nav kontaktu.",
+    "noEmail": "nav e-pasta",
+    "issueDate": "Izrakstīšanas datums",
+    "issueNow": "Izrakstīt uzreiz (piešķirt numurus)",
+    "summary": "Tiks izveidots: <b>{count, plural, zero {# dokumentu} one {# dokuments} other {# dokumenti}}</b> par kopējo summu <b>{total}</b> bez PVN.",
+    "submitDrafts": "Izveidot {count, plural, zero {# melnrakstu} one {# melnrakstu} other {# melnrakstus}}",
+    "submitIssue": "Izrakstīt {count, plural, zero {# dokumentu} one {# dokumentu} other {# dokumentus}}",
+    "doneDrafts": "{count, plural, zero {Izveidoti # melnrakstu} one {Izveidots # melnraksts} other {Izveidoti # melnraksti}}.",
+    "doneIssued": "{count, plural, zero {Izrakstīti # dokumentu} one {Izrakstīts # dokuments} other {Izrakstīti # dokumenti}}.",
+    "errors": {
+      "template": "Izvēlieties veidni.",
+      "contacts": "Izvēlieties vismaz vienu klientu.",
+      "tooMany": "Vienlaikus ne vairāk kā {max} klientu.",
+      "failed": "Masveida rēķinu izrakstīšana neizdevās: {reason}"
+    }
+  },
+  "palette": {
+    "open": "Meklēt lietotnē",
+    "trigger": "Meklēt…",
+    "placeholder": "Meklējiet rēķinus, klientus, lapas – vai uzrakstiet, par ko izrakstīt rēķinu…",
+    "empty": "Nekas nav atrasts.",
+    "navigate": "pārvietoties",
+    "select": "atvērt",
+    "typoHint": "Drukas kļūdas netraucē",
+    "draft": "Melnraksts",
+    "aiInvoice": "Izveidot rēķinu ar AI: „{q}”",
+    "aiHint": "AI aizpildīs klientu, pozīcijas un apmaksas termiņu",
+    "groups": {
+      "ai": "AI",
+      "actions": "Darbības",
+      "invoices": "Rēķini",
+      "contacts": "Klienti",
+      "pages": "Lapas"
+    },
+    "actions": {
+      "newInvoice": "Jauns rēķins",
+      "newProforma": "Jauns avansa rēķins (proforma)",
+      "newQuote": "Jauns piedāvājums",
+      "newExpense": "Jauni izdevumi",
+      "newContact": "Jauns kontakts",
+      "bulk": "Masveida rēķini",
+      "export": "Eksports grāmatvedim",
+      "invite": "Uzaicināt komandas dalībnieku",
+      "shortcuts": "Īsinājumtaustiņi"
+    },
+    "pages": {
+      "templates": "Rēķinu veidnes",
+      "netIncome": "Pēc nodokļiem (neto ienākumi)",
+      "taxReturn": "Nodokļu deklarācijas pamats",
+      "flatTax": "Vai paušālais nodoklis atmaksājas?",
+      "paymentAudit": "Gada maksājumu audits"
+    },
+    "keywords": {
+      "newInvoice": "izrakstīt izveidot pievienot dokuments rēķins",
+      "newProforma": "avanss priekšapmaksa proforma",
+      "newQuote": "tāme piedāvājums cenu piedāvājums",
+      "newExpense": "čeks kvīts rēķins izmaksas izdevumi",
+      "newContact": "kontakts klients uzņēmums",
+      "bulk": "daudz rēķinu masveida partija",
+      "exportData": "pohoda csv xml grāmatvedis",
+      "invite": "grāmatvedis komanda piekļuve",
+      "dashboard": "sākums pārskats",
+      "bank": "izraksts maksājumi sasaiste",
+      "profile": "parole konts",
+      "company": "ico reģistrācijas numurs pvn adrese logotips",
+      "invoiceSettings": "numerācija apmaksas termiņš",
+      "modules": "uzņēmējdarbības veids",
+      "team": "grāmatvedis piekļuve atļaujas tiesības",
+      "billing": "plāns abonements maksājums",
+      "backup": "lejupielādēt dati rezerves kopija",
+      "channels": "telegram whatsapp",
+      "apiKeys": "api atslēga integrācija",
+      "shortcuts": "tastatūra īsinājumtaustiņi ctrl",
+      "notifications": "paziņojumi zvaniņš push e-pasts brīdinājumi",
+      "numbering": "numurs sērija formāts prefikss",
+      "emails": "veidne temats sūtītājs e-pasts teksts",
+      "variables": "mainīgie aizstājējteksts teksts",
+      "paymentMethods": "maksājums paypal ieskaits skaidra nauda",
+      "publicProfile": "vizītkarte tīmekļa vietne pieprasījums",
+      "import": "bitfaktura fakturoid idoklad excel csv migrācija pārcelšana",
+      "integrations": "webhook discord slack kalendārs ics rss",
+      "bankAccounts": "iban konta numurs banka qr",
+      "logo": "paraksts zīmogs attēls",
+      "invoiceFields": "veidlapa lauki pielāgots lauks",
+      "reminders": "atgādinājums neapmaksāts kavēts piedziņa",
+      "invoiceDefaults": "noklusējumi apmaksas termiņš pvn piezīme valūta valoda",
+      "password": "parole mainīt pieteikties pieteikšanās",
+      "preferences": "valoda motīvs tumšais režīms izskats",
+      "cardPayments": "stripe karte tiešsaistes maksājums",
+      "webhooks": "discord slack webhook",
+      "calendar": "ics google kalendārs apmaksas termiņi",
+      "epo": "nodokļu portāls pvn kontrolziņojums xml",
+      "bankConnections": "fio psd2 paypal savienot sinhronizēt",
+      "taxReturn": "nodokļu deklarācija ienākumi izdevumi gads pamats",
+      "flatTax": "paušālais nodoklis vienotā summa kalkulators izdevīgums",
+      "bankRules": "noteikumi sasaiste bankas maksājumi automātiski kategorijas",
+      "confidential": "konfidenciālais režīms šifrēšana e2ee seifs privātums",
+      "referrals": "uzaicināt ieteikt kredīti atlīdzība ieteikumi",
+      "website": "tīmekļa vietne sākums cenas ceļveži",
+      "exchangeRate": "valūtas kurss cnb ārvalstu valūta eur usd",
+      "twoFactor": "2fa divfaktoru autentifikācija totp autentifikators kods",
+      "contactVisibility": "redzamība kas redz klients komanda piekļuve privāts",
+      "sealDocuments": "šifrēt aizzīmogot dokumenti rēķini seifs",
+      "sealAttachments": "šifrēt aizzīmogot pielikumi faili čeki",
+      "sealContacts": "šifrēt aizzīmogot kontakti klienti pircēji",
+      "sealAmounts": "šifrēt aizzīmogot summas cenas kopsummas",
+      "vaultMethods": "piekļuves atslēga pirksta nospiedums seja seifs parole atbloķēt",
+      "vaultRecovery": "atkopšanas kods atjaunot pazaudēta parole",
+      "vaultCategories": "kategorijas kas tiek šifrēts pielikumi kontakti summas",
+      "vaultEmails": "e-pasti šifrēti dokumenti pdf sūtīšana",
+      "vaultOutbox": "izsūtne gaidošie e-pasti pdf sūtīšanas rinda",
+      "vaultDevice": "ierīce atcerēties atbloķēt pārlūkprogramma",
+      "vaultIntegrity": "kods pārbaude integritāte hash paraksts",
+      "serverView": "ko redz serveris aploksne šifrteksts"
+    },
+    "aiSearch": "AI meklēšana rēķinos",
+    "aiOpen": "Jautāt AI / meklēt vienkāršiem vārdiem",
+    "aiToggle": "AI režīms (Tab)",
+    "aiTab": "AI režīms",
+    "aiPlaceholder": "Pamēģiniet: neapmaksātie rēķini Alza septembrī…",
+    "aiIntro": "Aprakstiet, ko meklējat, parastā teikumā. Mēs atpazīsim statusu, periodu, valūtu un klientu un atvērsim filtrētu sarakstu. Vai aprakstiet rēķinu, un AI to iepriekš aizpildīs.",
+    "aiExamples": {
+      "ex1": "neapmaksātie rēķini šomēnes",
+      "ex2": "kavētie",
+      "ex3": "apmaksātie pagājušajā mēnesī EUR",
+      "ex4": "avansa rēķini šogad"
+    },
+    "nlStatus": {
+      "draft": "Melnraksts",
+      "issued": "Neapmaksāts",
+      "overdue": "Kavēts",
+      "paid": "Apmaksāts",
+      "cancelled": "Atcelts"
+    },
+    "sections": {
+      "bankAccounts": "Bankas konti",
+      "logo": "Logotips un paraksts",
+      "invoiceFields": "Rēķina lauki",
+      "reminders": "Atgādinājumi",
+      "invoiceDefaults": "Rēķina noklusējumi",
+      "password": "Parole un pieteikšanās",
+      "preferences": "Valoda un izskats",
+      "cardPayments": "Karšu maksājumi (Stripe)",
+      "webhooks": "Discord un Slack webhook",
+      "calendar": "Apmaksas termiņu kalendārs",
+      "epo": "Iesniegšana nodokļu portālā (EPO)",
+      "bankConnections": "Bankas savienojumi",
+      "exchangeRate": "Ārvalstu valūtu kurss",
+      "contactVisibilityWhere": "Kontakti – klienta detaļas",
+      "vaultMethods": "Piekļuves atslēgas un atbloķēšanas veidi",
+      "serverViewWhere": "Šifrēta dokumenta detaļas"
+    }
+  },
   "shortcuts": {
     "title": "Īsinājumtaustiņi",
     "groups": {
@@ -6043,6 +6789,21 @@
     "listening": "Klausās… (pieskarieties, lai apturētu)",
     "denied": "Mikrofons nav atļauts. Atļaujiet to pārlūkprogrammā vai ierakstiet tekstu.",
     "failed": "Neizdevās sākt diktēšanu."
+  },
+  "netEstimate": {
+    "label": "Jums paliek",
+    "flatRate": "Izdevumi pēc fiksētās likmes",
+    "rate": "fiksēti {rate} %",
+    "noFlat": "bez fiksētās likmes",
+    "lines": {
+      "withoutVat": "Bez PVN",
+      "fee": "Maksājuma komisija",
+      "fxLoss": "Zaudējumi no konvertācijas",
+      "fxGain": "Peļņa no konvertācijas",
+      "tax": "Ienākuma nodoklis 15 %",
+      "insurance": "Sociālā + veselības apdr.",
+      "caveat": "Zemākā aplēse: kamēr gada laikā neizmantojat nodokļa atlaidi un minimālos avansa maksājumus, jums paliek līdz {full}."
+    }
   },
   "welcome": {
     "title": "Laipni lūdzam Billanta",
@@ -6908,37 +7669,719 @@
           },
           {
             "q": "Kāpēc veidot rezerves kopijas?",
-            "a": "A copy on your side is insurance against an outage or the service ending. We recommend keeping it on."
+            "a": "Kopija jūsu pusē ir drošība gadījumam, ja pakalpojums nedarbojas vai beidz pastāvēt. Iesakām to atstāt ieslēgtu."
           },
           {
-            "q": "Can my data stay only with me?",
-            "a": "Send backups to your own SFTP server and encrypt them with a key only you hold – nobody else can read the file. Open it with the standard age tool and the SQLite database with any viewer."
+            "q": "Vai mani dati var palikt tikai pie manis?",
+            "a": "Sūtiet rezerves kopijas uz savu SFTP serveri un šifrējiet tās ar atslēgu, kas ir tikai jums – neviens cits failu nevar nolasīt. Atveriet to ar standarta rīku age un SQLite datubāzi ar jebkuru skatītāju."
+          }
+        ]
+      },
+      "templates": {
+        "name": "Veidnes un masveida rēķini",
+        "title": "Rēķinu veidnes un masveida rēķinu izrakstīšana",
+        "description": "Saglabājiet rēķinu kā veidni un izmantojiet to atkārtoti ar vienu klikšķi – pa vienam vai masveidā līdz 200 klientiem.",
+        "lead": "Abonēšanas maksas, biedru naudas vai īri izrakstiet visiem uzreiz. Katrs klients saņem savu dokumentu.",
+        "points": [
+          "Veidne no jebkura dokumenta ar „Saglabāt kā veidni”",
+          "Gatavu sagatavju galerija, piemēram, avansa rēķins vai īre",
+          "Vienas veidnes masveida izrakstīšana līdz 200 izvēlētiem klientiem",
+          "Melnraksti pārbaudei vai uzreiz izrakstīti dokumenti ar numuriem no jūsu sērijas"
+        ],
+        "steps": [
+          "Atveriet rēķinu un izvēlieties „Saglabāt kā veidni” vai paņemiet gatavu sagatavi.",
+          "Sadaļā „Masveida rēķini” izvēlieties veidni, klientus un izrakstīšanas datumu.",
+          "Katram klientam saņemat melnrakstu vai izrakstītu dokumentu, ja atzīmējat „Izrakstīt uzreiz”."
+        ],
+        "faq": [
+          {
+            "q": "Ar ko tas atšķiras no periodiskajiem rēķiniem?",
+            "a": "Periodiskais rēķins darbojas pēc grafika un pats izveido melnrakstu vai izraksta rēķinu un nosūta to e-pastā. Veidni izmantojat, kad vien vēlaties, vienam klientam vai daudziem uzreiz."
+          }
+        ],
+        "details": [
+          {
+            "title": "Ko veidne atceras",
+            "text": [
+              "Veidne saglabā dokumenta veidu (rēķins, avansa rēķins (proforma), kredītrēķins vai piedāvājums), klientu, ja vēlaties to nofiksēt, valūtu, apmaksas termiņu dienās, maksājuma veidu, tekstus virs un zem pozīcijām un līdz 200 pozīcijām ar daudzumu, mērvienību, cenu, PVN likmi un atlaidi. Biežāk lietotās veidnes ir saraksta sākumā.",
+              "Gatavās sagataves aptver stundu darbu, ikmēneša abonēšanas maksu, preču pārdošanu, avansa rēķinu, piedāvājumu un īri. Izvēlieties vienu, nomainiet vajadzīgo un saglabājiet kā savu."
+            ]
+          },
+          {
+            "title": "Masveida rēķini soli pa solim",
+            "text": [
+              "Atveriet Rēķini → Masveida rēķini, izvēlieties veidni un atzīmējiet klientus no saviem kontaktiem. Garos sarakstos palīdz meklēšana un „Atlasīt visus”; vienā reizē var apstrādāt līdz 200 klientiem. Iestatiet visiem vienu izrakstīšanas datumu; apmaksas termiņš ir izrakstīšanas datums plus veidnes apmaksas termiņš. Pēc noklusējuma katrs klients saņem melnrakstu, ko varat pārbaudīt un izrakstīt. Ja atzīmējat „Izrakstīt uzreiz”, katrs dokuments tiek izrakstīts nekavējoties un saņem nākamo numuru no jūsu numuru sērijas.",
+              "Katrs klients saņem tās pašas pozīcijas un summas. Masveida rēķini nesūta e-pastus; nosūtiet dokumentus no rēķinu saraksta, kad esat gatavi. Bezmaksas plānā izrakstītie dokumenti ieskaitās tā mēneša limitā – 10 dokumenti."
+            ]
+          }
+        ]
+      },
+      "aiPrefill": {
+        "name": "Rēķina aizpilde ar AI",
+        "title": "Rēķins no viena teikuma ar AI",
+        "description": "Uzrakstiet „rēķins 27604977, 3 stundas konsultāciju pa 1500 CZK”, un AI aizpildīs klientu no reģistra, pozīcijas un cenas. Jums atliek pārbaudīt un izrakstīt.",
+        "lead": "AI sagatavo melnrakstu un pats neko neizraksta. Izmantojiet Billanta AI, savu atslēgu vai izslēdziet to pavisam.",
+        "points": [
+          "Rēķina aizpilde no teksta vai balss ziņas",
+          "Čeku un saņemto rēķinu nolasīšana no fotoattēla vai PDF",
+          "Billanta AI ar dienas limitu vai jūsu Anthropic atslēga bez limita",
+          "Jūsu atslēga tiek glabāta šifrēta",
+          "Izslēgts = uz AI netiek sūtīti nekādi dati",
+          "Tā pati aizpilde publiskajā API"
+        ],
+        "steps": [
+          "Sadaļā Iestatījumi → AI izvēlieties AI avotu.",
+          "Rēķina formā uzrakstiet, ko vēlaties izrakstīt.",
+          "Pārbaudiet melnrakstu un izrakstiet to."
+        ],
+        "faq": [
+          {
+            "q": "Vai AI var kļūdīties?",
+            "a": "Jā, tāpēc rezultāts vienmēr ir melnraksts. Pirms izrakstīšanas pārbaudiet datus."
+          },
+          {
+            "q": "Kur dati tiek sūtīti?",
+            "a": "Teksts tiek apstrādāts Anthropic modelī Claude. Ja AI ir izslēgts, nekas netiek sūtīts."
+          }
+        ]
+      },
+      "bilingual": {
+        "name": "Divvalodu rēķini",
+        "title": "Divvalodu rēķini ārvalstu klientiem",
+        "description": "Uzraksti PDF rēķinā var būt divās valodās, piemēram, „Datum vystavení / Issue date”. Varat izvēlēties no 18 valodām, tostarp čehu, slovāku, angļu un vācu.",
+        "lead": "Rēķinu sapratīs gan jūsu ārvalstu klients, gan jūsu vietējais grāmatvedis.",
+        "points": [
+          "Otrā uzrakstu valoda: jebkura no 18 dokumentu valodām",
+          "Visi dokumentu veidi: rēķins, avansa rēķins (proforma), kredītrēķins un piedāvājums",
+          "Rēķini ārvalstu valūtā ar pārrēķinu pēc valūtas kursa",
+          "Ja rēķins jau ir šajā valodā, tas paliek vienā valodā"
+        ],
+        "steps": [
+          "Sadaļā Iestatījumi → Rēķini izvēlieties „Divvalodu PDF” un otro valodu.",
+          "Izrakstiet rēķinu kā parasti.",
+          "PDF ir uzraksti abās valodās."
+        ],
+        "faq": [
+          {
+            "q": "Vai tiek tulkoti arī pozīciju teksti?",
+            "a": "Nē. Divvalodu ir dokumenta uzraksti; pozīcijas rakstāt tā, kā jums vajag."
+          },
+          {
+            "q": "Vai arī e-pasts ar rēķinu ir divās valodās?",
+            "a": "Nē. E-pasts ir rēķina galvenajā valodā. E-pastus klientiem var sūtīt jebkurā no 18 dokumentu valodām."
+          }
+        ],
+        "details": [
+          {
+            "title": "Kā abas valodas tiek apvienotas",
+            "text": [
+              "Katram rēķinam ir galvenā valoda, ko izvēlaties rēķina formas laukā „Valoda”; uzņēmuma noklusējums ir rēķinu iestatījumos. Ja ir ieslēgta otrā PDF valoda, katrs uzraksts PDF failā rāda abas versijas, piemēram, „Odběratel / Customer” vai „Datum splatnosti / Due date”. Uzraksti, kas abās valodās ir vienādi, tiek drukāti vienreiz.",
+              "Varat apvienot jebkuras divas no 18 dokumentu valodām: čehu, slovāku, angļu, vācu, poļu, franču, spāņu, itāļu, nīderlandiešu, portugāļu, ungāru, rumāņu, ukraiņu, bulgāru, slovēņu, horvātu, japāņu un taju. Ja rēķinu izrakstāt tieši otrajā valodā, PDF ir tikai šajā vienā valodā, bez atkārtotiem uzrakstiem."
+            ]
+          },
+          {
+            "title": "Kas paliek vienā valodā",
+            "text": [
+              "Divvalodu ir tikai drukātie uzraksti. Pozīciju apraksti un piezīmes paliek tieši tādi, kā tos uzrakstāt, tāpēc ārvalstu klientam rakstiet tos valodā, ko viņš saprot, vai abās. E-pasts ar rēķinu, tiešsaistes rēķina lapa un ISDOC fails izmanto tikai dokumenta galveno valodu.",
+              "Otrā valoda ir viens iestatījums visam uzņēmumam. Atsevišķas otrās valodas katram klientam nav; vienam rēķinam galveno valodu maināt formā. Iestatījums ir pieejams visos plānos, un to var mainīt īpašnieki un administratori."
+            ]
           }
         ]
       },
       "emails": {
+        "name": "E-pasti un mainīgie",
+        "title": "Pielāgoti e-pastu teksti un mainīgie dokumentos",
+        "description": "Rediģējiet rēķinu un atgādinājumu e-pastus un ievietojiet tajos un dokumentu piezīmēs mainīgos, piemēram, '{number}', '{due_date}' vai savu tekstu.",
+        "lead": "Uzrakstiet tekstu vienreiz; īstie dati tiek aizpildīti nosūtīšanas brīdī.",
+        "points": [
+          "Pielāgots teksts rēķinu un atgādinājumu e-pastiem",
+          "Tukšs lauks izmanto noklusējuma tekstu",
+          "Mainīgie, piemēram, {number}, {due_date}, {vs} vai {customer}",
+          "Līdz 30 jūsu pašu mainīgajiem e-pastos un piezīmēs",
+          "Skaitliski mainīgie pielāgoto rēķina lauku formulās"
+        ],
+        "steps": [
+          "Sadaļā Iestatījumi → E-pasti klientiem rediģējiet tekstus.",
+          "Noklikšķiniet uz mainīgā, lai to ievietotu kursora vietā.",
+          "Nosūtot mainīgie tiek aizstāti ar dokumenta datiem."
+        ],
+        "faq": [
+          {
+            "q": "Kur ir mainīgo saraksts?",
+            "a": "Sadaļā Iestatījumi → Mainīgie, kur varat pievienot arī savus."
+          }
+        ],
         "details": [
           {
-            "title": "What you can set",
+            "title": "Ko varat iestatīt",
             "text": [
-              "Under Settings → Customer emails you set the sender name your customers see, the reply-to address (your company email by default) and whether you want a blind copy of each email. Then you edit the subject and text of the invoice email and the reminder email, a shared signature and the button colour. A preview shows the result.",
-              "Emails go out from Billanta’s sending address with your name and reply-to, not from your own mail server. The PDF is attached by default; for Czech and Slovak companies you can attach the ISDOC file too, plus any files you marked for sending on the invoice. The email also shows the amount, due date, variable symbol, a payment QR code and a link to the online invoice."
+              "Sadaļā Iestatījumi → E-pasti klientiem iestatāt sūtītāja vārdu, ko redz jūsu klienti, atbildes adresi (pēc noklusējuma jūsu uzņēmuma e-pasts) un to, vai vēlaties saņemt katra e-pasta slēpto kopiju. Tad rediģējat rēķina e-pasta un atgādinājuma e-pasta tēmu un tekstu, kopīgu parakstu un pogas krāsu. Priekšskatījumā redzams rezultāts.",
+              "E-pasti tiek sūtīti no Billanta sūtīšanas adreses ar jūsu vārdu un atbildes adresi, nevis no jūsu pasta servera. PDF pēc noklusējuma ir pievienots; Čehijas un Slovākijas uzņēmumi var pievienot arī ISDOC failu, kā arī visus failus, ko rēķinā atzīmējāt nosūtīšanai. E-pastā redzama arī summa, apmaksas termiņš, variabilais simbols, maksājuma QR kods un saite uz tiešsaistes rēķinu."
             ]
           },
           {
             "title": "Mainīgie",
             "text": [
-              "Built-in variables include {number}, {amount}, {remaining}, {due_date}, {issue_date}, {vs}, {customer}, {link}, {company}, {iban}, {year} and {reminder_no}; the full list is in Settings → Variables. You can add up to 30 of your own, for example a contract number, and use them in email texts, the signature and the notes above and below the items. A variable the app doesn’t know stays in the text as you typed it."
+              "Iebūvētie mainīgie ir {number}, {amount}, {remaining}, {due_date}, {issue_date}, {vs}, {customer}, {link}, {company}, {iban}, {year} un {reminder_no}; pilns saraksts ir sadaļā Iestatījumi → Mainīgie. Varat pievienot līdz 30 saviem, piemēram, līguma numuru, un izmantot tos e-pastu tekstos, parakstā un piezīmēs virs un zem pozīcijām. Mainīgais, ko lietotne nezina, paliek tekstā tā, kā to ierakstījāt."
             ]
           },
           {
-            "title": "Good to know",
+            "title": "Der zināt",
             "text": [
-              "The email follows the invoice’s language, but your custom text is one version used for every language. Reminder emails carry no attachments, only the link to the invoice. The app records whether an email was delivered or bounced, and tells you when the customer opens the online invoice; it doesn’t track email opens. Email settings are on every plan."
+              "E-pasts seko rēķina valodai, bet jūsu pielāgotais teksts ir viena versija visām valodām. Atgādinājumu e-pastiem nav pielikumu, tikai saite uz rēķinu. Lietotne reģistrē, vai e-pasts tika piegādāts vai atgriezts, un paziņo, kad klients atver tiešsaistes rēķinu; e-pastu atvēršanu tā neizseko. E-pastu iestatījumi ir pieejami visos plānos."
             ]
           }
         ]
+      },
+      "requirements": {
+        "name": "Obligāto rekvizītu pārbaude",
+        "title": "Rēķina obligāto rekvizītu pārbaude",
+        "description": "Billanta pirms izrakstīšanas brīdina, ja rēķinā trūkst likumā prasīta rekvizīta – reģistrācijas numura, PVN numura, adreses. Čehijas un Slovākijas rēķini tiek pārbaudīti pēc Čehijas un Slovākijas PVN un komerctiesību likumiem, citu valstu rēķini pēc attiecīgās valsts rēķinu noteikumiem.",
+        "lead": "Rēķins bez obligāta rekvizīta jūsu klientam var būt neizmantojams. Billanta to pārbauda pirms nosūtīšanas un precīzi pasaka, ko pievienot.",
+        "points": [
+          "Pārbauda nodokļu dokumenta prasības pēc Čehijas PVN likuma 29. panta un Civilkodeksa 435. panta",
+          "Slovākijas piegādātājiem pēc Slovākijas PVN likuma 74. panta un Komerckodeksa 3.a panta",
+          "Piegādātāja un klienta nosaukums un adrese, reģistrācijas numurs (IČO), PVN numurs un ieraksts reģistrā",
+          "Apgrieztās PVN maksāšanas kārtības rēķiniem pieprasa klienta PVN numuru",
+          "Atzīmē rēķinus bez pozīcijām, pozīcijas bez nosaukuma vai ar nulles daudzumu",
+          "Ārvalstu klientiem papildu e-rēķina pārbaude pēc Peppol BIS 3.0 (EN 16931) noteikumiem"
+        ],
+        "steps": [
+          "Sagatavojiet rēķina melnrakstu kā parasti.",
+          "Rēķina detaļās redzami trūkstošie vai nepilnīgie rekvizīti, katram ar likuma pantu, no kura tas izriet.",
+          "Aizpildiet tos un izrakstiet rēķinu."
+        ],
+        "faq": [
+          {
+            "q": "Vai pārbaude bloķē izrakstīšanu?",
+            "a": "Nē. Tā tikai brīdina – atdala kļūdas no ieteikumiem, bet lēmums ir jūsu."
+          },
+          {
+            "q": "Vai tā aizstāj grāmatvedi vai nodokļu konsultantu?",
+            "a": "Nē. Tā pārbauda dokumenta formālās prasības, nevis to, vai PVN likme vai nodokļu režīms jūsu konkrētajā gadījumā ir pareizs."
+          },
+          {
+            "q": "Kas ir Peppol pārbaude?",
+            "a": "Rēķiniem uz ārzemēm tā pārbauda, vai UBL e-rēķins atbilst galvenajiem Peppol BIS 3.0 noteikumiem – piemēram, vai klientam ir PVN numurs un vai ir norādītas valstis."
+          }
+        ]
+      },
+      "time": {
+        "name": "Laika uzskaite",
+        "title": "Laika uzskaite un nostrādāto stundu izrakstīšana",
+        "description": "Uzskaitiet darbu projektos ar taimeri vai ievadiet to manuāli. Billanta ar vienu klikšķi pārvērš neizrakstītās stundas rēķina melnrakstā pēc projekta likmes.",
+        "lead": "Strādājat par stundas likmi? Taimeris turpina darboties arī ar aizvērtu pārlūku, un mēneša beigās atlasāt ierakstus un noklikšķināt „Izrakstīt rēķinu”.",
+        "points": [
+          "Taimeris ar vienu klikšķi, ritošais laiks redzams arī pārskatā",
+          "Manuāli ieraksti ar vienkāršu ilgumu: 1:30, 1.5 vai 90m",
+          "Projekti ar klientu, stundas likmi, valūtu un krāsu",
+          "Mainiet likmi atsevišķam ierakstam vai uzskaitiet neapmaksājamu darbu informācijai",
+          "Rēķins pa projektiem, dienām vai ierakstiem – saņemat melnrakstu pārbaudei",
+          "Izrakstītie ieraksti ir bloķēti un saistīti ar savu rēķinu; melnraksta dzēšana tos atbrīvo"
+        ],
+        "steps": [
+          "Izveidojiet projektu ar klientu un stundas likmi.",
+          "Palaidiet taimeri vai pievienojiet darbu manuāli.",
+          "Atlasiet neizrakstītos ierakstus un izvēlieties, kā tos apvienot rēķina pozīcijās.",
+          "Pārbaudiet melnrakstu un izrakstiet rēķinu."
+        ],
+        "faq": [
+          {
+            "q": "Vai man vajag projektu?",
+            "a": "Nē. Ierakstam var nebūt projekta – tad klientu izvēlaties, izrakstot rēķinu."
+          },
+          {
+            "q": "Kā tiek aprēķināts daudzums rēķinā?",
+            "a": "Kā nostrādātās stundas ar trim zīmēm aiz komata un mērvienību „h”; vienības cena ir projekta vai ieraksta likme."
+          },
+          {
+            "q": "Vai kolēģi redz manu ieslēgto taimeri?",
+            "a": "Katram komandas dalībniekam ir savs taimeris. Ieraksti un projekti ir kopīgi visam uzņēmumam."
+          }
+        ]
+      },
+      "clientPortal": {
+        "name": "Klientu portāls",
+        "title": "Klientu portāls – visi klienta dokumenti vienā saitē",
+        "description": "Nosūtiet katram klientam vienu pastāvīgu saiti, kurā redzami visi viņa rēķini un piedāvājumi, kas vēl jāapmaksā un kas ir kavēts. Bez reģistrācijas, bez paroles.",
+        "lead": "Klientiem vairs nav jārakņājas vecos e-pastos. Vienā lapā ir visi viņu dokumenti, katrs rēķins ar maksājuma QR kodu un PDF.",
+        "points": [
+          "Viena saite katram klientam, ieslēdzama ar klikšķi sadaļā Kontakti",
+          "Atlikusī apmaksājamā summa katrā valūtā, ieskaitot kavēto daļu",
+          "Filtri: visi, jāapmaksā, apmaksāti, piedāvājumi",
+          "Katrs dokuments atveras ar maksājuma QR kodu, PDF un piedāvājuma apstiprināšanu",
+          "Melnraksti un dokumenti, kas gaida pārbaudi, nekad netiek rādīti",
+          "Saiti varat jebkurā laikā atjaunot vai izslēgt; vecā vairs nedarbojas",
+          "Saite automātiski tiek pievienota rēķinu un atgādinājumu e-pastiem, un veidnēs ir pieejams mainīgais {portal_link}"
+        ],
+        "steps": [
+          "Atveriet klientu sadaļā Kontakti un ieslēdziet klientu portālu.",
+          "Nokopējiet saiti vai ļaujiet, lai to aiznes nākamais rēķina e-pasts.",
+          "Klients atver pārskatu un maksā ar QR kodu.",
+          "Maksājumi tiek sasaistīti no bankas izraksta, un portāls uzreiz atjaunojas."
+        ],
+        "faq": [
+          {
+            "q": "Vai klientam vajag kontu?",
+            "a": "Nē. Piekļuvi dod pati saite, tāpēc sūtiet to tikai klientam. Ja tā nonāk svešās rokās, izveidojiet jaunu."
+          },
+          {
+            "q": "Vai klients redzēs iekšējās piezīmes?",
+            "a": "Nē. Portālā redzami tikai izrakstītie dokumenti un to publiskie dati, nekad iekšējās piezīmes vai melnraksti."
+          },
+          {
+            "q": "Vai meklētājprogrammas var atrast portālu?",
+            "a": "Nē. Lapa ir atzīmēta ar noindex, un saite netiek nodota Referer galvenē."
+          }
+        ]
+      },
+      "companies": {
+        "name": "Vairāki uzņēmumi",
+        "title": "Vairāki uzņēmumi ar vienu pieteikšanos",
+        "description": "Izrakstiet rēķinus gan savam uzņēmumam, gan kā individuālais komersants no viena konta. Katram uzņēmumam ir savi dokumenti, numuru sērijas, komanda un iestatījumi – viena klikšķa attālumā.",
+        "lead": "Viena pieteikšanās, atsevišķa uzskaite katram uzņēmumam.",
+        "points": [
+          "Pievienojiet uzņēmumu sadaļā Iestatījumi → Mani uzņēmumi",
+          "Pārslēdziet uzņēmumus izvēlnē zem sava avatara",
+          "Dati, numuru sērijas, banka un rezerves kopijas paliek atsevišķi",
+          "Katrā uzņēmumā cita loma, piemēram, šeit īpašnieks, tur grāmatvedis",
+          "Grāmatveži apkalpo vairākus klientus bez papildu kontiem"
+        ],
+        "steps": [
+          "Atveriet Iestatījumi → Mani uzņēmumi vai avatara izvēlnē „Pievienot uzņēmumu”.",
+          "Ievadiet jaunā uzņēmuma nosaukumu un pieņemiet noteikumus.",
+          "Aizpildiet uzņēmuma datus un sāciet izrakstīt rēķinus."
+        ],
+        "faq": [
+          {
+            "q": "Vai par katru uzņēmumu maksā atsevišķi?",
+            "a": "Jā, katram uzņēmumam ir savs plāns, un katram varat izmantot bezmaksas plānu. Maksas plāna bezmaksas izmēģinājuma periods parasti tiek piedāvāts vienreiz uz personu, tāpēc otrs jums piederošais uzņēmums parasti sāk ar bezmaksas plānu."
+          },
+          {
+            "q": "Vai varu pārvietot dokumentus starp uzņēmumiem?",
+            "a": "Nē, dokuments vienmēr pieder vienam uzņēmumam. Katram uzņēmumam ir arī savs kontaktu saraksts."
+          },
+          {
+            "q": "Cik uzņēmumu man var būt?",
+            "a": "Līdz 10 kā īpašniekam un vēl 10 par katru uzņēmumu papildinājumu. Uz citiem uzņēmumiem jūs var uzaicināt ikviens caur savu komandu."
+          }
+        ],
+        "details": [
+          {
+            "title": "Kā uzņēmumi tiek nodalīti",
+            "text": [
+              "Katram uzņēmumam ir savi rēķini, kontakti, izdevumi, numuru sērijas, bankas konti, iestatījumi, komanda un plāns. Nodalījums ir nodrošināts pašā datubāzē: kamēr strādājat vienā uzņēmumā, lietotne var lasīt un rakstīt tikai šī uzņēmuma ierakstus. Pārslēgšanās prasa vienu klikšķi avatara izvēlnē vai sadaļā Iestatījumi → Mani uzņēmumi, un lietotne atceras, kurš uzņēmums jums bija atvērts.",
+              "Jūsu loma katrā uzņēmumā var būt cita. Varat būt sava individuālā komersanta uzņēmuma īpašnieks, administrators drauga firmā un grāmatvedis vairākiem klientiem – viss ar vienu e-pastu un vienu paroli."
+            ]
+          },
+          {
+            "title": "Uzņēmuma pievienošana soli pa solim",
+            "text": [
+              "Atveriet Iestatījumi → Mani uzņēmumi, sadaļā „Pievienot vēl vienu uzņēmumu” ievadiet nosaukumu, pieņemiet noteikumus un noklikšķiniet „Izveidot uzņēmumu”. Jūs kļūstat par tā īpašnieku un nonākat uzņēmuma datos. Ievadiet reģistrācijas numuru, un lietotne aizpildīs nosaukumu un adresi no uzņēmumu reģistra. Pēc tam iestatiet bankas kontu un numuru sērijas un izrakstiet pirmo rēķinu.",
+              "Nodokļu valsti izvēlaties iestatīšanas laikā, un to var mainīt līdz pirmā rēķina izrakstīšanai."
+            ]
+          },
+          {
+            "title": "Limiti un maksa",
+            "text": [
+              "Jums var piederēt līdz 10 uzņēmumiem. Ja vajag vairāk, pievienojiet vēl 10 vietas par 99 CZK mēnesī jebkurā plānā. Uzņēmumi, uz kuriem esat uzaicināts, netiek skaitīti. Katram uzņēmumam ir savs plāns un savs rēķins; kopīga abonementa visiem nav, un dokumentus vai kontaktus nevar pārvietot no viena uzņēmuma uz citu."
+            ]
+          }
+        ]
+      },
+      "cardPayments": {
+        "name": "Maksājumi ar karti",
+        "title": "Maksājumi ar karti tieši no rēķina",
+        "description": "Klients atver rēķina saiti un maksā ar karti, Apple Pay vai Google Pay. Rēķins tiek atzīmēts kā apmaksāts, un maksājumu vārtejas komisija tiek reģistrēta kopā ar maksājumu.",
+        "lead": "Ātrāki maksājumi, bez kontu numuru kopēšanas.",
+        "points": [
+          "Poga „Maksāt ar karti” rēķina saitē",
+          "Nauda nonāk tieši jūsu Stripe kontā, Billanta to nekad neglabā",
+          "Rēķins automātiski tiek atzīmēts kā apmaksāts",
+          "Stripe komisija tiek reģistrēta kopā ar maksājumu – maržai un grāmatvedībai",
+          "Daļēji apmaksātam rēķinam tiek prasīts tikai atlikums",
+          "Bankas pārskaitījuma QR kods paliek blakus kartes iespējai"
+        ],
+        "steps": [
+          "Izveidojiet Stripe ierobežotu atslēgu Checkout vajadzībām.",
+          "Ielīmējiet to sadaļā Iestatījumi → Maksājuma veidi → Maksājumi ar karti.",
+          "Nosūtiet rēķinu, un klients samaksā ar karti no saites."
+        ],
+        "faq": [
+          {
+            "q": "Cik tas maksā?",
+            "a": "Billanta neko papildus neiekasē. Jūs maksājat tikai Stripe komisijas pēc sava Stripe cenrāža."
+          },
+          {
+            "q": "Kad rēķins tiek atzīmēts kā apmaksāts?",
+            "a": "Tiklīdz klients atgriežas no maksājuma lapas, un ne vēlāk kā desmit minūtes pēc samaksas."
+          },
+          {
+            "q": "Vai Billanta redz kartes datus?",
+            "a": "Nē. Klients ievada karti tikai Stripe drošajā lapā."
+          }
+        ]
+      },
+      "taxEstimate": {
+        "name": "Nodokļu un iemaksu aplēse",
+        "title": "Cik jums paliek no rēķina pēc nodokļiem un iemaksām",
+        "description": "Katrā rēķinā redzama aptuvena neto summa pēc ienākuma nodokļa un sociālās un veselības apdrošināšanas pēc Čehijas pašnodarbināto noteikumiem. Visam gadam aprēķinām nodokli, apdrošināšanu un nākamā gada avansa maksājumus.",
+        "lead": "Rēķins par 20 000 CZK nenozīmē 20 000 CZK jūsu kontā. Billanta parāda, cik jums paliek.",
+        "points": [
+          "Rinda „Jums paliek” katrā rēķinā ar aptuvenu neto summu",
+          "Darbojas ar 60, 80, 40 vai 30 % izdevumu normu vai bez tās",
+          "Ārvalstu valūtas rēķiniem pārrēķināts uz CZK",
+          "Gada ienākuma nodokļa aplēse ar nodokļu maksātāja atlaidi",
+          "Sociālā un veselības apdrošināšana, ieskaitot nākamā gada avansa maksājumus",
+          "Ievadiet samaksātos avansa maksājumus, un aplēse pielāgojas"
+        ],
+        "steps": [
+          "Izrakstiet rēķinu un uzreiz redziet, cik jums paliek.",
+          "Izvēlieties savu izdevumu normu, Billanta to atcerēsies.",
+          "Atveriet gada aplēsi sadaļā Eksports – tā veidota no apmaksātajiem rēķiniem un izdevumiem."
+        ],
+        "faq": [
+          {
+            "q": "Cik tā ir precīza?",
+            "a": "Tā ir aptuvena orientācija pēc Čehijas pašnodarbināto noteikumiem. Rēķinā tiek izmantots 15 % nodoklis un apdrošināšana no šīs summas, bez minimālajiem avansa maksājumiem un atlaidēm. Gada aplēse ņem vērā arī nodokļu maksātāja atlaidi un minimumus, taču tā neaizstāj nodokļu deklarāciju vai nodokļu konsultantu."
+          },
+          {
+            "q": "Uz ko balstās gada aplēse?",
+            "a": "Uz apmaksātajiem rēķiniem un reģistrētajiem izdevumiem par izvēlēto gadu. Izdevumi var būt pēc normas vai faktiskie."
+          },
+          {
+            "q": "Vai tā ir bezmaksas plānā?",
+            "a": "Rinda „Jums paliek” rēķinos – jā. Gada aplēse ir maksas plānos, sākot ar Start."
+          }
+        ]
+      },
+      "auditLog": {
+        "name": "Izmaiņu vēsture",
+        "title": "Izmaiņu vēsture: kas ko mainīja un kāpēc",
+        "description": "Katra izmaiņa rēķinā, kontaktā, uzņēmuma iestatījumos, bankas kontā, komandas dalībniekā vai API atslēgā tiek reģistrēta ar autoru, laiku un veco vērtību.",
+        "lead": "Kad rēķinā kaut kas mainās, jūs zināt, kas, kad un kāpēc. Arī tad, ja tas bija AI vai sistēma, kas pieslēgta caur API.",
+        "points": [
+          "Izmaiņas rēķinos, kontaktos, uzņēmumā, bankas kontos, komandā un API atslēgās",
+          "Vecā un jaunā vērtība katrai izmaiņai",
+          "Autors: komandas dalībnieks, AI, API atslēga vai sistēma",
+          "Izrakstītu dokumentu var labot tikai ar norādītu iemeslu",
+          "Visa uzņēmuma vēsture vienuviet, sadaļā Aktivitāte"
+        ],
+        "steps": [
+          "Strādājiet kā parasti, vēsture tiek reģistrēta pati.",
+          "Labojot izrakstītu dokumentu, norādiet iemeslu.",
+          "Sadaļā Aktivitāte redziet, kas uzņēmumā mainījies."
+        ],
+        "faq": [
+          {
+            "q": "Vai vēstures ierakstu var dzēst vai rediģēt?",
+            "a": "Nē. Vēsture ir notikušā pieraksts, tāpēc lietotnē to nevar rediģēt."
+          },
+          {
+            "q": "Vai mans grāmatvedis to var redzēt?",
+            "a": "Uzņēmuma dalībnieki to redz atbilstoši savām tiesībām, tātad arī uzaicināts grāmatvedis, ja viņa loma to atļauj."
+          }
+        ]
       }
+    },
+    "indexSeoTitle": "Rēķinu izrakstīšanas funkcijas ārštata speciālistiem un MVU",
+    "demo": {
+      "text": "Vēlaties vispirms izmēģināt bez reģistrācijas?",
+      "link": "Izmēģināt demo"
+    },
+    "audiences": {
+      "title": "Piemērots arī",
+      "accountants": "Grāmatvežiem",
+      "partners": "Partneriem",
+      "coworkings": "Kopstrādes telpām",
+      "schools": "Skolām un skolotājiem"
+    },
+    "confidential": {
+      "name": "Konfidenciālais režīms",
+      "description": "Šifrējiet dokumentu tekstus, pielikumus, kontaktus un summas tieši savā pārlūkā. Serveris saņem tikai šifrētus datus, un tam nav atslēgas."
+    }
+  },
+  "guestInvoice": {
+    "seoTitle": "Bezmaksas rēķins tiešsaistē bez reģistrācijas – PDF ar QR",
+    "seoDescription": "Izveidojiet rēķinu tiešsaistē bez maksas un bez konta. Ievadiet piegādātāju, klientu un pozīcijas un lejupielādējiet PDF ar QR maksājuma kodu. Nekas netiek saglabāts.",
+    "heading": "Rēķins tiešsaistē bez reģistrācijas",
+    "lead": "Aizpildiet datus un lejupielādējiet gatavu PDF rēķinu. Bez konta, bez e-pasta.",
+    "sections": {
+      "document": "Dokuments",
+      "supplier": "Piegādātājs (jūs)",
+      "customer": "Klients",
+      "items": "Pozīcijas"
+    },
+    "fields": {
+      "number": "Rēķina numurs",
+      "issueDate": "Izrakstīšanas datums",
+      "dueDate": "Apmaksas termiņš",
+      "currency": "Valūta",
+      "paymentMethod": "Apmaksas veids",
+      "language": "Rēķina valoda",
+      "vatPayer": "Esmu PVN maksātājs",
+      "name": "Vārds vai uzņēmuma nosaukums",
+      "street": "Iela un numurs",
+      "city": "Pilsēta",
+      "postalCode": "Pasta indekss",
+      "ico": "Reģistrācijas numurs (IČO)",
+      "dic": "PVN numurs",
+      "email": "E-pasts",
+      "phone": "Tālrunis",
+      "account": "Konta numurs",
+      "bankCode": "Bankas kods",
+      "iban": "IBAN",
+      "description": "Apraksts",
+      "quantity": "Daudzums",
+      "unit": "Mērvienība",
+      "unitPlaceholder": "gab.",
+      "unitPrice": "Vienības cena",
+      "vatRate": "PVN",
+      "note": "Piezīme rēķinā",
+      "taxableSupplyDate": "Darījuma datums",
+      "accountWithCode": "Konta numurs / bankas kods",
+      "paymentLabel": "Apmaksas veida nosaukums",
+      "paymentInstructions": "Kur maksāt",
+      "swift": "SWIFT (BIC)",
+      "country": "Piegādātāja valsts"
+    },
+    "hints": {
+      "vatPayer": "Atzīmējiet tikai tad, ja esat reģistrēts PVN maksātājs. Rēķinā tad tiks norādīts PVN, darījuma datums un sadalījums pa likmēm.",
+      "iban": "Nav obligāti; Čehijas kontam to aprēķinām no konta numura. Noder maksājumiem no ārvalstīm.",
+      "remembered": "Jūsu piegādātāja datus atceras tikai šī pārlūkprogramma, lai nākamreiz tie nebūtu jāraksta vēlreiz.",
+      "number": "Ar kontu rēķinu numuri automātiski seko jūsu numerācijas sērijai.",
+      "duzp": "Darījuma (ar nodokli apliekamās piegādes) datums. Parasti tas sakrīt ar izrakstīšanas datumu.",
+      "qr": "Konta numuru pārvēršam QR maksājumā; klients to vienkārši noskenē savā bankas lietotnē.",
+      "foreign": "Padoms: ES klientam pievienojiet viņa PVN numuru. Ar kontu mēs to pārbaudām VIES un atrodam uzņēmumu ārvalstu reģistros.",
+      "account": "Ielīmējiet visu kontu uzreiz, piem., 19-123456789/0100 vai IBAN – mēs to sadalīsim numurā un bankas kodā. Konts kļūst par QR maksājumu, ko klients vienkārši noskenē savā bankas lietotnē.",
+      "lookup": "Sāciet rakstīt uzņēmuma nosaukumu, IČO vai PVN numuru. Meklējam Čehijas ARES, Slovākijas juridisko personu reģistrā (RPO) un ES VIES. Izvēlieties uzņēmumu, un adrese, IČO un PVN numurs tiks aizpildīti.",
+      "paymentInstructions": "Tiek drukāts rēķinā blakus apmaksas veidam, lai klients zinātu, kur sūtīt naudu.",
+      "swift": "Bankas identifikators maksājumiem no ārvalstīm. Galvenajām Čehijas un Slovākijas bankām to aizpildām pēc bankas koda, tāpēc varat atstāt tukšu."
+    },
+    "methods": {
+      "bank_transfer": "Bankas pārskaitījums",
+      "cash": "Skaidra nauda",
+      "card": "Karte",
+      "cash_on_delivery": "Pēcmaksa",
+      "other": "Cits",
+      "paypal": "PayPal",
+      "revolut": "Revolut",
+      "offset": "Ieskaits"
+    },
+    "addItem": "Pievienot pozīciju",
+    "removeItem": "Noņemt pozīciju",
+    "total": "Kopā apmaksai",
+    "download": "Lejupielādēt PDF rēķinu",
+    "privacy": "Rēķinu izveidojam un uzreiz aizmirstam; serverī nekas nepaliek.",
+    "doneTitle": "Jūsu rēķins ir lejupielādēts.",
+    "signup": "Izveidot bezmaksas kontu",
+    "errors": {
+      "invalid": "Daži dati nav derīgi. Pārbaudiet obligātos laukus, datumus un skaitļus.",
+      "rateLimited": "Pārāk daudz rēķinu īsā laikā. Lūdzu, mēģiniet vēlreiz pēc dažām minūtēm.",
+      "failed": "Rēķinu neizdevās izveidot. Lūdzu, mēģiniet vēlreiz.",
+      "busy": "Pakalpojums šobrīd ir noslogots. Lūdzu, mēģiniet vēlreiz pēc brīža vai izveidojiet bezmaksas kontu."
+    },
+    "setup": {
+      "title": "Daži ātri jautājumi",
+      "lead": "Parādīsim tikai tos laukus, kas jums tiešām vajadzīgi.",
+      "q1": "Kāds rēķins jums vajadzīgs?",
+      "q2": "Par ko izrakstāt rēķinu?",
+      "useCases": {
+        "freelancer": {
+          "title": "Neesmu PVN maksātājs",
+          "text": "Bez PVN – gan individuālajiem komersantiem, gan uzņēmumiem"
+        },
+        "vat": {
+          "title": "PVN maksātājs",
+          "text": "PVN pa likmēm, darījuma datums un PVN numurs"
+        },
+        "foreign": {
+          "title": "Klients ārvalstīs",
+          "text": "Angliski, eiro valūtā, ar IBAN"
+        },
+        "oneoff": {
+          "title": "Vienreizējs / privātpersona",
+          "text": "Tikai pats nepieciešamākais, bez klienta reģistrācijas numura"
+        },
+        "regular": {
+          "title": "Parasts rēķins",
+          "text": "Bez apgrozījuma nodokļa, gan uzņēmumiem, gan privātpersonām"
+        }
+      },
+      "billing": {
+        "hours": "Darba stundas",
+        "goods": "Preces pa gabalam",
+        "project": "Darbs vai projekts"
+      },
+      "skip": "Izlaist un rādīt visus laukus",
+      "current": "Iestatījums:",
+      "change": "Mainīt",
+      "showAll": "Visi lauki",
+      "q0": "Kur ir reģistrēts jūsu uzņēmums?",
+      "packUseCases": {
+        "freelancer": {
+          "title": "Neesmu reģistrēts {tax} maksātājs",
+          "text": "Bez {tax} – gan individuālajiem komersantiem, gan uzņēmumiem"
+        },
+        "vat": {
+          "title": "Reģistrēts {tax} maksātājs",
+          "text": "{tax} pa likmēm ({rates}) un jūsu nodokļu numurs"
+        },
+        "foreign": {
+          "text": "Angliski, ar IBAN un SWIFT maksājumam no ārvalstīm"
+        }
+      }
+    },
+    "placeholders": {
+      "hours": "Piem., Tīmekļa vietnes izstrāde – septembris",
+      "goods": "Piem., Keramikas krūze 0,3 l",
+      "project": "Piem., Logotipa un vizuālās identitātes dizains",
+      "paymentLabel": "piem., Stripe, dāvanu karte, barters",
+      "instructions": {
+        "paypal": "jan@example.com vai paypal.me/jan",
+        "revolut": "@jan vai revolut.me/jan",
+        "other": "Kur un kā maksāt"
+      },
+      "iban": "CZ65 0800 0000 1920 0014 5399"
+    },
+    "dueIn": "{days} dienas",
+    "ares": {
+      "found": "Aizpildīts no uzņēmumu reģistra",
+      "notFound": "Šo IČO reģistros neatradām; aizpildiet datus manuāli."
+    },
+    "ai": {
+      "title": "Aizpildīt ar AI",
+      "lead": "Uzrakstiet vai nodiktējiet, par ko izrakstāt rēķinu. AI aizpildīs pozīcijas, cenas, apmaksas termiņu un pēc reģistrācijas numura arī klientu.",
+      "placeholder": {
+        "hours": "Piem., „rēķins uzņēmumam ar reģ. nr. 27604977, 12 stundas konsultāciju pa 50 €, apmaksa 14 dienās”",
+        "goods": "Piem., „30 krūzes pa 10 € un 2× piegāde pa 6 € kafejnīcai Liepa, apmaksa 7 dienās”",
+        "project": "Piem., „logotipa dizains par 600 € uzņēmumam ar reģ. nr. 27604977, apmaksa 30 dienās”"
+      },
+      "dictate": "Diktēt",
+      "stop": "Apturēt",
+      "run": "Aizpildīt",
+      "remaining": "Atlikuši {remaining} no {limit} bezmaksas mēģinājumiem",
+      "applied": "Gatavs, AI aizpildīja veidlapu. Lūdzu, pārbaudiet datus.",
+      "exhausted": "Šodienas bezmaksas AI mēģinājumi ir izmantoti. Ar kontu AI (arī no Telegram balss ziņas) ir pieejams katru dienu.",
+      "signupCta": "Izveidot bezmaksas kontu",
+      "errors": {
+        "ai_guest_limit": "Šodienas AI mēģinājumi ir izmantoti.",
+        "ai_global_limit": "Šodienas bezmaksas AI ir izlietots visiem. Mēģiniet rīt vai izveidojiet kontu.",
+        "ai_unavailable": "AI šobrīd nav pieejams.",
+        "failed": "Šo tekstu neizdevās apstrādāt. Mēģiniet to formulēt citādi."
+      },
+      "tapToSpeak": "Pieskarieties un runājiet",
+      "noSpeech": "Jūsu pārlūkprogramma neatbalsta diktēšanu (piemēram, Firefox). Ierakstiet tekstu lodziņā un noklikšķiniet „Aizpildīt”."
+    },
+    "showcase": {
+      "title": "Bezmaksas konts spēj daudz vairāk",
+      "lead": "Šī lapa ir tikai ieskats. Lietotnē jūs iegūstat arī:",
+      "all": "Visas funkcijas",
+      "items": {
+        "recurring": {
+          "title": "Periodiskie rēķini",
+          "text": "Abonēšanas maksas un pastāvīgie līgumi tiek izrakstīti un nosūtīti pa e-pastu katru mēnesi automātiski."
+        },
+        "reminders": {
+          "title": "Atgādinājumi",
+          "text": "Sekojam neapmaksātajiem rēķiniem un pieklājīgi atgādinām klientam."
+        },
+        "bank": {
+          "title": "Maksājumu sasaiste",
+          "text": "Bankas izraksti tiek sasaistīti ar rēķiniem pēc variabilā simbola."
+        },
+        "ai": {
+          "title": "AI un balss ziņas",
+          "text": "Rēķins no viena teikuma vai Telegram balss ziņas, izdevumi no čeka fotoattēla."
+        },
+        "exports": {
+          "title": "Eksports grāmatvedim",
+          "text": "ISDOC, Pohoda un Money S3 XML, CSV un Čehijas PVN deklarācijas EPO portālam."
+        },
+        "registry": {
+          "title": "Uzņēmumu reģistri",
+          "text": "ARES, Slovākijas RPO, VIES un ārvalstu reģistri no Francijas līdz Šveicei."
+        },
+        "payments": {
+          "title": "Karšu maksājumi un daļēji maksājumi",
+          "text": "Tiešsaistes maksājums no rēķina saites un daļējo maksājumu uzskaite."
+        }
+      }
+    },
+    "account": {
+      "title": "Vēlaties saglabāt rēķinus un sūtīt tos pa e-pastu?",
+      "signup": "Izveidot bezmaksas kontu",
+      "login": "Pieteikties",
+      "signedIn": "Jūs esat pieteicies. Rēķinu varat saglabāt tieši lietotnē.",
+      "openApp": "Jauns rēķins lietotnē"
+    },
+    "faq": {
+      "title": "Jautājumi",
+      "items": [
+        {
+          "q": "Vai rēķina izveide tiešām ir bez maksas?",
+          "a": "Jā. Jūs aizpildāt rēķinu un lejupielādējat to kā PDF bez reģistrācijas, bez e-pasta un bez maksas."
+        },
+        {
+          "q": "Vai jūs saglabājat rēķina datus?",
+          "a": "Nē. Mēs izveidojam PDF, un serverī no tā nekas nepaliek. Lejupielādētos rēķinus glabā tikai jūsu pārlūkprogramma, lai varētu tos pārnest uz kontu – izdzēsiet tos ar „Aizmirst tos”, citādi tie pazūd pēc 90 dienām. Ja rēķins jums vēl būs vajadzīgs, saglabājiet PDF vai izveidojiet kontu."
+        },
+        {
+          "q": "Vai rēķinā būs QR maksājuma kods?",
+          "a": "Jā, ja norādāt bankas kontu. Čehijas kontam tiek izveidots QR Platba kods, Slovākijas IBAN – PAY by square kods, ko nolasa Slovākijas bankas."
+        },
+        {
+          "q": "Vai tas der PVN maksātājiem un Slovākijai?",
+          "a": "Jā. Tas apstrādā gan PVN maksātāju, gan nemaksātāju rēķinus čehu, slovāku vai angļu valodā. Čehijas uzņēmums tiek ielādēts no ARES pēc reģistrācijas numura; Slovākijas klientu aizpilda manuāli."
+        },
+        {
+          "q": "Kad konts atmaksājas?",
+          "a": "Ja rēķinus izrakstāt regulāri. Konts uztur numerācijas sēriju, reģistrē maksājumus, palīdz ar atgādinājumiem un eksportē rēķinus ISDOC formātā grāmatvedim. Bezmaksas plānā ir 10 dokumenti mēnesī."
+        }
+      ]
+    },
+    "template": {
+      "documentType": "Dokumenta veids",
+      "documentTypes": {
+        "invoice": "Rēķins",
+        "proforma": "Avansa rēķins (proforma)",
+        "credit_note": "Kredītrēķins"
+      },
+      "reverseCharge": "Apgrieztā PVN maksāšanas kārtība (PVN aprēķina klients)",
+      "relatedInvoiceNumber": "Labojamā rēķina numurs",
+      "hintReverseCharge": "Rēķinā nav PVN, un ir norādīts, ka to aprēķina klients (Čehijas PVN likuma 92.a pants). Tikai starp PVN maksātājiem.",
+      "hintCreditNote": "Cenas samazinājumam ievadiet negatīvu vienības cenu, piem., -2000.",
+      "identifiedNote": "Apgrieztā PVN maksāšanas kārtība – PVN aprēķina klients."
+    },
+    "dictatePage": {
+      "seoTitle": "Nodiktējiet rēķinu – gatavs dažās sekundēs",
+      "seoDescription": "Pasakiet, kam un par ko izrakstāt rēķinu. AI aizpildīs klientu no uzņēmumu reģistra, pozīcijas, cenas un apmaksas termiņu, un jūs lejupielādēsiet PDF ar QR maksājuma kodu. Bez maksas, bez reģistrācijas.",
+      "heading": "Nodiktējiet rēķinu",
+      "lead": "Pieskarieties mikrofonam un pasakiet, kam un par ko izrakstāt rēķinu. Veidlapa aizpildīsies pati; jūs to pārbaudāt un lejupielādējat PDF.",
+      "example": "Pamēģiniet: „Rēķins uzņēmumam ar reģ. nr. 27604977, logotipa dizains par 600 €, apmaksa 14 dienās.”"
+    },
+    "carryOver": {
+      "title": "Saglabājiet rēķinus kontā – pārnesīsim numerāciju un klientus.",
+      "kept": "{n, plural, zero {# rēķinu glabājas} one {# rēķins glabājas} other {# rēķini glabājas}} šajā pārlūkprogrammā.",
+      "cta": "Saglabāt bezmaksas kontā",
+      "forget": "Aizmirst tos",
+      "signupNote": "Pēc reģistrācijas pārnesīsim rēķinus, ko šajā pārlūkprogrammā izveidojāt bez konta: numerācija turpināsies, un klienti tiks saglabāti kā kontakti.",
+      "where": "Tos glabā tikai šī pārlūkprogramma un pēc 90 dienām izdzēš – koplietošanas datorā izmantojiet „Aizmirst tos”."
+    },
+    "lookup": {
+      "placeholder": "Uzņēmuma nosaukums vai IČO – pārējo aizpildīsim",
+      "placeholderShort": "Uzņēmuma nosaukums vai IČO"
+    },
+    "requiredLegend": "Ar zvaigznīti * atzīmēts tas, kas šajā dokumentā ir obligāts.",
+    "addIbanSwift": "Pievienot IBAN un SWIFT",
+    "moreDoc": "Dokumenta veids un apmaksas veids",
+    "addNote": "Pievienot piezīmi rēķinam",
+    "quantityLess": "Par vienu mazāk",
+    "quantityMore": "Par vienu vairāk",
+    "pack": {
+      "note": "Rēķins no valsts: {country} – valūtā {currency}, ar šīs valsts nodokļu likmēm un identifikācijas numuriem.",
+      "localAccount": "Konta numurs",
+      "localAccountHint": "Tā, kā to zina jūsu klienti, piem., sort code un konta numurs vai routing number un konta numurs."
     }
   },
   "publicProfile": {
@@ -7018,6 +8461,111 @@
       }
     }
   },
+  "time": {
+    "title": "Laika uzskaite",
+    "description": "Uzskaitiet savu darbu un pārvērtiet neizrakstītās stundas rēķina melnrakstā.",
+    "noTenant": "Vispirms pabeidziet uzņēmuma iestatīšanu.",
+    "loadError": "Laika uzskaiti neizdevās ielādēt.",
+    "error": "Kaut kas nogāja greizi.",
+    "kpi": {
+      "week": "Šonedēļ",
+      "unbilled": "Neizrakstīts",
+      "unbilledHours": "{hours} h izrakstīšanai",
+      "projects": "Aktīvie projekti"
+    },
+    "period": {
+      "week": "Šonedēļ",
+      "month": "Šomēnes",
+      "lastMonth": "Iepriekšējais mēnesis",
+      "all": "Viss"
+    },
+    "allStates": "Visi",
+    "state": {
+      "unbilled": "Jāizraksta",
+      "billed": "Izrakstīts",
+      "nonbillable": "Neapmaksājams"
+    },
+    "searchPlaceholder": "Meklēt aprakstu, projektu, klientu…",
+    "columns": {
+      "date": "Datums",
+      "description": "Apraksts",
+      "project": "Projekts",
+      "contact": "Klients",
+      "duration": "Laiks",
+      "amount": "Summa",
+      "state": "Statuss",
+      "rate": "Likme"
+    },
+    "whatAreYouWorkingOn": "Pie kā strādājat?",
+    "noProject": "Bez projekta",
+    "noDescription": "(bez apraksta)",
+    "start": "Sākt",
+    "stop": "Apturēt",
+    "stopped": "Reģistrētas {time} h",
+    "addManual": "Pievienot manuāli",
+    "editEntry": "Rediģēt ierakstu",
+    "from": "No",
+    "durationHint": "Piem., 1:30, 1,5 vai 90m.",
+    "durationRead": "Tiks reģistrētas {time} h.",
+    "rateHint": "Tukšs = projekta likme.",
+    "billable": "Apmaksājams",
+    "save": "Saglabāt",
+    "cancel": "Atcelt",
+    "saved": "Saglabāts",
+    "added": "Ieraksts pievienots",
+    "delete": "Dzēst",
+    "deleted": "Izdzēsts",
+    "deleteConfirm": "Dzēst šo ierakstu?",
+    "draft": "melnraksts",
+    "select": "Atlasīt",
+    "selectAll": "Atlasīt visus izrakstīšanai",
+    "selected": "Atlasīti: {count}",
+    "clearSelection": "Notīrīt atlasi",
+    "sumLabel": "Kopā {count, plural, zero {# ierakstiem} one {# ierakstam} other {# ierakstiem}}",
+    "empty": "Šeit vēl nekā nav. Palaidiet taimeri vai pievienojiet darbu manuāli.",
+    "emptyFiltered": "Filtriem neatbilst neviens ieraksts.",
+    "invoice": {
+      "action": "Izrakstīt rēķinu",
+      "groupBy": "Rēķina rindas",
+      "groupHint": "Kā apvienot ierakstus rēķina rindās. Pirms izrakstīšanas saņemsiet melnrakstu pārbaudei.",
+      "group": {
+        "project": "Viena rinda katram projektam",
+        "day": "Viena rinda katrai dienai",
+        "entry": "Viena rinda katram ierakstam"
+      },
+      "pickContact": "Izvēlieties klientu…",
+      "manyContacts": "Atlasiet tikai viena klienta ierakstus.",
+      "manyCurrencies": "Atlasiet ierakstus vienā valūtā.",
+      "done": "Rēķina melnraksts izveidots"
+    },
+    "projects": {
+      "title": "Projekti",
+      "new": "Jauns projekts",
+      "edit": "Rediģēt projektu",
+      "name": "Nosaukums",
+      "noContact": "Bez klienta",
+      "contactHint": "Projekta ierakstiem rēķins tiek izrakstīts šim klientam.",
+      "currency": "Valūta",
+      "color": "Krāsa",
+      "total": "Kopā",
+      "archive": "Arhivēt",
+      "restore": "Atjaunot",
+      "archived": "Projekts arhivēts",
+      "restored": "Projekts atjaunots",
+      "showArchived": "Arhivētie ({count})",
+      "hideArchived": "Slēpt arhivētos",
+      "deleteConfirm": "Dzēst projektu? Tā ieraksti paliks, tikai bez projekta.",
+      "deleted": "Projekts izdzēsts",
+      "empty": "Projekts glabā likmi un klientu, tāpēc stundu izrakstīšana ir ātra."
+    },
+    "dashboard": {
+      "title": "Laika uzskaite",
+      "week": "Šonedēļ",
+      "unbilled": "Jāizraksta",
+      "running": "Darbojas",
+      "open": "Atvērt"
+    }
+  },
   "clientPortal": {
     "title": "Dokumenti – {name}",
     "lead": "Pieskarieties dokumentam, lai redzētu maksājuma datus.",
@@ -7055,6 +8603,128 @@
     "notFoundTitle": "Portāls nav atrasts",
     "notFoundBody": "Saite nav derīga vai ir atsaukta. Palūdziet piegādātājam jaunu.",
     "titleNoName": "Jūsu dokumenti"
+  },
+  "reports": {
+    "pageTitle": "Pārskati",
+    "exportsLink": "Eksports grāmatvedim un iestādēm →",
+    "noTenant": "Vispirms iestatiet uzņēmumu.",
+    "loadError": "Pārskatu neizdevās ielādēt.",
+    "title": "Perioda pārskats",
+    "hint": "Bez PVN, salīdzinājumā ar tikpat garu iepriekšējo periodu",
+    "openReports": "Detalizēti pārskati →",
+    "from": "No",
+    "to": "Līdz",
+    "vsPrevious": "pret iepriekšējo",
+    "paidCount": "{count, plural, zero {# rēķinu apmaksāts} one {# rēķins apmaksāts} other {# rēķini apmaksāti}}",
+    "days": "{count, number} d.",
+    "exportCsv": "Eksports grāmatvedim (CSV)",
+    "exportHint": "Izvēlētā perioda un filtru dokumenti, gatavi atvēršanai Excel. Periods tiek noteikts pēc darījuma datuma.",
+    "docCount": "{count, plural, zero {# dokumentu} one {# dokuments} other {# dokumenti}}",
+    "inCurrency": "Summas ir {currency}, bez pārrēķina.",
+    "converted": "{count, plural, zero {# dokumentu citās valūtās ir pārrēķināti} one {# dokuments citā valūtā ir pārrēķināts} other {# dokumenti citās valūtās ir pārrēķināti}} uz {home} pēc dokumentā saglabātā kursa.",
+    "missingRate": "{count, plural, zero {# dokumentiem citās valūtās nav saglabāta kursa, tāpēc tie nav iekļauti.} one {# dokumentam citā valūtā nav saglabāta kursa, tāpēc tas nav iekļauts.} other {# dokumentiem citās valūtās nav saglabāta kursa, tāpēc tie nav iekļauti.}}",
+    "expensesUnfiltered": "Izdevumi tiek filtrēti tikai pēc valūtas, citi filtri uz tiem neattiecas.",
+    "outstandingHint": "Neapmaksāti un kavēti: ar PVN, no perioda dokumentiem, atskaitot daļējos maksājumus.",
+    "byCurrency": "Apgrozījums pa valūtām",
+    "noRate": "nav kursa",
+    "chartKind": {
+      "label": "Diagrammas veids",
+      "bars": "Stabiņi",
+      "line": "Līnija",
+      "area": "Laukums"
+    },
+    "filters": {
+      "label": "Filtri",
+      "currency": "Valūta",
+      "allCurrencies": "Visas valūtas ({home})",
+      "language": "Dokumenta valoda",
+      "allLanguages": "Visas valodas",
+      "customer": "Klients",
+      "allCustomers": "Visi klienti",
+      "type": "Dokumenta veids",
+      "allTypes": "Visi veidi",
+      "status": "Statuss",
+      "allStatuses": "Visi statusi",
+      "clear": "Notīrīt filtrus"
+    },
+    "docTypes": {
+      "invoice": "Rēķini",
+      "proforma": "Avansa rēķini (proforma)",
+      "credit_note": "Kredītrēķini"
+    },
+    "statuses": {
+      "paid": "Apmaksāts",
+      "unpaid": "Neapmaksāts",
+      "overdue": "Kavēts",
+      "cancelled": "Atcelts"
+    },
+    "pies": {
+      "customers": "Apgrozījums pa klientiem",
+      "currencies": "Apgrozījums pa valūtām",
+      "types": "Dokumenti pa veidiem (ar PVN)",
+      "payment": "Apmaksāti un neapmaksāti (ar PVN)",
+      "empty": "Šajā periodā nekā nav.",
+      "others": "Citi",
+      "unpaidNotDue": "Neapmaksāti, termiņš vēl nav pienācis"
+    },
+    "topCustomers": "Lielākie klienti periodā",
+    "customerMeta": "{count, plural, zero {# rēķinu} one {# rēķins} other {# rēķini}} · {share} %",
+    "presets": {
+      "thisMonth": "Šis mēnesis",
+      "lastMonth": "Iepriekšējais mēnesis",
+      "thisQuarter": "Šis ceturksnis",
+      "lastQuarter": "Iepriekšējais ceturksnis",
+      "thisYear": "Šis gads",
+      "lastYear": "Iepriekšējais gads",
+      "last12": "12 mēneši",
+      "all": "Viss laiks"
+    },
+    "grain": {
+      "day": "pa dienām",
+      "week": "pa nedēļām",
+      "month": "pa mēnešiem"
+    },
+    "kpi": {
+      "revenue": "Apgrozījums",
+      "expenses": "Izdevumi",
+      "profit": "Peļņa",
+      "collected": "Saņemtie maksājumi",
+      "invoiceCount": "Izrakstītie rēķini",
+      "averageInvoice": "Vidējais rēķins",
+      "vat": "Aprēķinātais PVN",
+      "daysToPay": "Vidējais apmaksas laiks",
+      "outstanding": "Neapmaksāts",
+      "overdue": "Kavēts",
+      "customers": "Klienti",
+      "newCustomers": "Jauni klienti"
+    },
+    "customize": {
+      "button": "Pielāgot",
+      "title": "Pārskata rādītāji",
+      "recommendedTitle": "Ieteicams pēc tā, ko izmantojat",
+      "noVat": "Jūs neesat PVN maksātājs, tāpēc PVN ir paslēpts.",
+      "noVatIdentified": "Jūs esat identificēta persona bez rēķiniem ar apgriezto PVN maksāšanas kārtību, tāpēc PVN ir paslēpts.",
+      "noExpenses": "Vēl nav reģistrēti izdevumi, tāpēc izdevumi un peļņa ir paslēpti.",
+      "allRelevant": "Tiek rādīts viss, kas uz jums attiecas.",
+      "noExpensesHint": "Vēl nav reģistrētu izdevumu",
+      "reset": "Atjaunot ieteiktos",
+      "cancel": "Atcelt",
+      "save": "Saglabāt",
+      "saved": "Saglabāts",
+      "failed": "Neizdevās saglabāt: {reason}",
+      "notUsed": "vēl netiek izmantots",
+      "notVatPayer": "nav PVN maksātājs",
+      "moveUp": "Pārvietot uz augšu",
+      "moveDown": "Pārvietot uz leju",
+      "dragToReorder": "Velciet, lai mainītu secību"
+    },
+    "flatTaxLink": "Vai paušālais nodoklis atmaksājas? →",
+    "taxReturnLink": "Nodokļu deklarācijas kopsavilkums →",
+    "netIncomeLink": "Pēc nodokļiem",
+    "sealedNote": "{count, plural, zero {# dokumentu ar šifrētām summām nav iekļauti} one {# dokuments ar šifrētām summām nav iekļauts} other {# dokumenti ar šifrētām summām nav iekļauti}} kopsummās.",
+    "paymentAuditLink": "Maksājumu audits",
+    "returnSummaryLink": "PVN / GST deklarācijas kopsavilkums",
+    "accountingLink": "Grāmatvedība"
   },
   "siteSearch": {
     "title": "Meklēt vietnē",
@@ -7103,6 +8773,272 @@
     },
     "contactColor": "Kontakta krāsas atzīme ({color}). Ko tā nozīmē, jūs nosakāt kontakta detaļās – piemēram, VIP vai lēns maksātājs.",
     "contactColorPlain": "Kontakta krāsas atzīme. Ko tā nozīmē, jūs nosakāt kontakta detaļās."
+  },
+  "audit": {
+    "title": "Darbību žurnāls",
+    "description": "Kas un kad uzņēmumā ko izveidoja, rediģēja, nosūtīja vai dzēsa.",
+    "filterLabel": "Filtrēt pēc veida",
+    "empty": "Izmaiņu vēl nav.",
+    "loadError": "Vēsturi neizdevās ielādēt.",
+    "loadMore": "Ielādēt vecākus",
+    "loading": "Ielādē…",
+    "reason": "Iemesls",
+    "changed": "mainīts",
+    "reordered": "mainīta secība",
+    "yes": "Jā",
+    "no": "Nē",
+    "actor": {
+      "user": "Lietotājs",
+      "ai": "AI asistents",
+      "api_key": "API atslēga",
+      "system": "Sistēma",
+      "customer": "Klients"
+    },
+    "entities": {
+      "all": "Visi",
+      "invoice": "Dokumenti",
+      "contact": "Kontakti",
+      "tenant": "Uzņēmuma dati",
+      "bank_account": "Bankas konti",
+      "member": "Komanda",
+      "api_key": "API atslēgas",
+      "import": "Imports",
+      "expense": "Izdevumi",
+      "oauth_app": "Pievienotās lietotnes"
+    },
+    "docTypes": {
+      "invoice": "rēķinu",
+      "proforma": "avansa rēķinu (proforma)",
+      "credit_note": "kredītrēķinu",
+      "quote": "cenu piedāvājumu"
+    },
+    "actions": {
+      "converted": "izveidoja {to} no",
+      "any": {
+        "created": "izveidoja",
+        "updated": "rediģēja",
+        "deleted": "dzēsa"
+      },
+      "invoice": {
+        "created": "izveidoja melnrakstu",
+        "updated": "rediģēja melnrakstu",
+        "edited_issued": "rediģēja izrakstīto dokumentu",
+        "deleted": "dzēsa melnrakstu",
+        "issued": "izrakstīja",
+        "sent": "nosūtīja pa e-pastu",
+        "reminder_sent": "nosūtīja atgādinājumu par",
+        "marked_paid": "atzīmēja kā apmaksātu",
+        "partial_payment": "reģistrēja daļēju maksājumu par",
+        "marked_unpaid": "atzīmēja kā neapmaksātu",
+        "paid_from_bank": "piesaistīja bankas maksājumu dokumentam",
+        "link_rotated": "nomainīja publisko saiti dokumentam",
+        "cancelled": "anulēja",
+        "sent_corrected": "nosūtīja laboto versiju dokumentam",
+        "buyer_details_requested": "nosūtīja klientam, lai tas aizpilda savus datus:",
+        "buyer_details_submitted": "aizpildīja savus norēķinu datus dokumentam",
+        "buyer_details_cancelled": "slēdza klienta datu pieprasījumu dokumentam",
+        "profile_order": "izveidots, pasūtot no publiskā profila:",
+        "link_renamed": "pārdēvēja publisko saiti",
+        "send_waiting_pdf": "ierindoja sūtīšanai kopā ar PDF",
+        "locked": "bloķēja",
+        "unlocked": "atbloķēja",
+        "made_private": "slēdza piekļuvi dokumentam",
+        "made_shared": "atvēra piekļuvi dokumentam",
+        "order_invoice": "izveidots no platformas pasūtījuma:",
+        "downloaded": "lejupielādēja",
+        "downloaded_public": "lejupielādēja caur publisko saiti"
+      },
+      "tenant": {
+        "updated": "rediģēja uzņēmuma datus",
+        "logo_uploaded": "augšupielādēja logotipu",
+        "logo_removed": "noņēma logotipu",
+        "number_formats_updated": "mainīja dokumentu numerāciju",
+        "vault_wrap_removed": "noņēma seifa atbloķēšanas veidu",
+        "vault_password_replaced": "nomainīja seifa paroli",
+        "vault_seal_new_off": "izslēdza jaunu dokumentu šifrēšanu",
+        "vault_recovery_replaced": "nomainīja seifa atkopšanas kodu",
+        "vault_enabled": "ieslēdza Konfidenciālo režīmu",
+        "vault_categories_changed": "mainīja Konfidenciālā režīma kategorijas",
+        "vault_passkey_added": "pievienoja piekļuves atslēgu sensitīvu izmaiņu apstiprināšanai",
+        "order_issuing_changed": "mainīja pasūtījumu rēķinu izrakstīšanu"
+      },
+      "bank_account": {
+        "created": "pievienoja bankas kontu",
+        "updated": "rediģēja bankas kontu",
+        "deleted": "noņēma bankas kontu"
+      },
+      "contact": {
+        "created": "pievienoja kontaktu",
+        "updated": "rediģēja kontaktu",
+        "deleted": "dzēsa kontaktu",
+        "visibility_changed": "mainīja īpašnieku un redzamību kontaktam"
+      },
+      "member": {
+        "invited": "uzaicināja",
+        "invitation_revoked": "atsauca uzaicinājumu dalībniekam",
+        "updated": "mainīja tiesības dalībniekam",
+        "removed": "izņēma no komandas",
+        "left": "pameta uzņēmumu"
+      },
+      "api_key": {
+        "created": "izveidoja API atslēgu",
+        "revoked": "atsauca API atslēgu"
+      },
+      "import": {
+        "bitfaktura": "importēja datus no BitFaktura",
+        "csv": "importēja dokumentus no CSV",
+        "contacts_csv": "importēja kontaktus no CSV",
+        "fakturoid": "importēja datus no Fakturoid",
+        "guest": "pārnesa rēķinus, kas izveidoti bez konta"
+      },
+      "expense": {
+        "made_private": "slēdza piekļuvi izdevumam",
+        "made_shared": "atvēra piekļuvi izdevumam"
+      },
+      "oauth_app": {
+        "oauth_granted": "pievienoja lietotni",
+        "oauth_revoked": "atvienoja lietotni"
+      }
+    },
+    "fields": {
+      "documentType": "Dokumenta veids",
+      "contactId": "Klients",
+      "issueDate": "Izrakstīšanas datums",
+      "dueDate": "Apmaksas termiņš",
+      "taxableSupplyDate": "Darījuma datums",
+      "currency": "Valūta",
+      "bankAccountId": "Bankas konts",
+      "exchangeRate": "Valūtas kurss",
+      "paymentMethod": "Maksājuma veids",
+      "paymentMethodLabel": "Maksājuma nosaukums",
+      "paymentInstructions": "Maksājuma norādījumi",
+      "variableSymbol": "Variabilais simbols",
+      "constantSymbol": "Konstantais simbols",
+      "specificSymbol": "Specifiskais simbols",
+      "orderNumber": "Pasūtījuma numurs",
+      "noteAbove": "Teksts virs pozīcijām",
+      "noteBelow": "Teksts zem pozīcijām",
+      "internalNote": "Iekšēja piezīme",
+      "issuePlace": "Izrakstīšanas vieta",
+      "issuedByName": "Izrakstīja",
+      "customFields": "Pielāgoti lauki",
+      "amountPaid": "Apmaksāts",
+      "language": "Dokumenta valoda",
+      "reverseCharge": "Apgrieztā PVN maksāšanas kārtība",
+      "lineItems": "Pozīcijas",
+      "total": "Kopā",
+      "email": "E-pasts",
+      "invoiceNumber": "Dokumenta numurs",
+      "role": "Loma",
+      "permissions": "Tiesības",
+      "account": "Konts",
+      "label": "Nosaukums",
+      "accountNumber": "Konta numurs",
+      "bankCode": "Bankas kods",
+      "iban": "IBAN",
+      "swift": "SWIFT",
+      "sortOrder": "Secība",
+      "companyName": "Uzņēmuma nosaukums",
+      "legalName": "Nosaukums",
+      "ico": "Reģistrācijas numurs",
+      "dic": "Nodokļu maksātāja numurs",
+      "dicVatPayer": "PVN maksātājs",
+      "isVatPayer": "PVN maksātājs",
+      "addressStreet": "Iela",
+      "addressCity": "Pilsēta",
+      "addressPostalCode": "Pasta indekss",
+      "addressCountry": "Valsts",
+      "bankAccountNumber": "Konta numurs rēķinos",
+      "bankAccountBankCode": "Bankas kods rēķinos",
+      "bankAccountIban": "IBAN rēķinos",
+      "bankAccountSwift": "SWIFT rēķinos",
+      "defaultLocale": "Noklusējuma valoda",
+      "defaultDueDays": "Noklusējuma apmaksas termiņš (dienas)",
+      "defaultPaymentMethod": "Noklusējuma maksājuma veids",
+      "defaultNoteBelow": "Noklusējuma teksts zem pozīcijām",
+      "phone": "Tālrunis",
+      "website": "Tīmekļa vietne",
+      "registryNote": "Ieraksts reģistrā",
+      "emailPrefs": "E-pasta iestatījumi",
+      "templateVars": "Mainīgie",
+      "paymentMethods": "Maksājuma veidi",
+      "publicProfile": "Publiskais profils",
+      "enabledModules": "Moduļi",
+      "webhooks": "Webhooks",
+      "aiMode": "AI režīms",
+      "cardPaymentsEnabled": "Maksājumi ar karti",
+      "isPerson": "Fiziska persona",
+      "isStarred": "Atzīmēts ar zvaigznīti",
+      "color": "Krāsa",
+      "importedInvoices": "Jauni dokumenti",
+      "importedContacts": "Jauni kontakti",
+      "updatedContacts": "Atjaunināti kontakti",
+      "archivedPdfs": "Saglabāti oriģinālie PDF",
+      "skippedRows": "Izlaistas rindas",
+      "numberFormat": "Numura formāts",
+      "nextNumber": "Nākamais numurs",
+      "publicSlug": "Saites nosaukums",
+      "stepUp": "Apstiprināts ar",
+      "vaultWrap": "Seifa atbloķēšanas veids",
+      "sealNew": "Šifrēt jaunus dokumentus",
+      "isPrivate": "Privāts",
+      "ownerUserId": "Pieder",
+      "contactScope": "Redz klientus",
+      "vaultCategories": "Izslēgtās kategorijas",
+      "accessLock": "Piekļuves bloķēšana",
+      "accessLockUserId": "Bloķēja",
+      "invoiceScope": "Redz rēķinus",
+      "expenseScope": "Redz izdevumus",
+      "orderId": "Pasūtījums",
+      "oauthClientId": "Lietotne",
+      "draftReason": "Atstāts kā melnraksts, jo",
+      "orderIssuing": "Pasūtījumu rēķinu izrakstīšana",
+      "orderIssuingDailyLimit": "Rēķini dienā",
+      "orderIssuingMaxAmount": "Lielākais rēķins",
+      "format": "Formāts"
+    },
+    "values": {
+      "invoice": "Rēķins",
+      "proforma": "Avansa rēķins (proforma)",
+      "credit_note": "Kredītrēķins",
+      "quote": "Cenu piedāvājums",
+      "bank_transfer": "Bankas pārskaitījums",
+      "cash": "Skaidra nauda",
+      "card": "Karte",
+      "cash_on_delivery": "Pēcmaksa",
+      "other": "Cits",
+      "owner": "Īpašnieks",
+      "admin": "Administrators",
+      "accountant": "Grāmatvedis",
+      "viewer": "Tikai lasīšana",
+      "totp": "Lietotnes kods",
+      "recovery": "Atkopšanas kods",
+      "password": "Parole",
+      "recent_sign_in": "Nesena pieteikšanās",
+      "passkey": "Piekļuves atslēga",
+      "private": "Privāts",
+      "own": "Tikai savus",
+      "edit_own": "Rediģē tikai savus",
+      "all": "Visu uzņēmumu",
+      "issue_not_requested": "izrakstīšana netika pieprasīta",
+      "scope_missing": "lietotnei vai atslēgai nav tiesību izrakstīt",
+      "order_issuing_off": "pasūtījumu rēķinu izrakstīšana ir izslēgta",
+      "issuer_missing": "tas, kurš to ieslēdza, vairs nav īpašnieks vai administrators",
+      "daily_limit_reached": "sasniegts dienas limits",
+      "amount_over_limit": "summa pārsniedz limitu",
+      "rate_unavailable": "valūtas kurss nebija pieejams",
+      "issue_failed": "izrakstīšana neizdevās"
+    },
+    "cleared": "notīrīts",
+    "filters": {
+      "action": "Darbība",
+      "anyAction": "Visas darbības",
+      "member": "Kas",
+      "anyMember": "Jebkurš",
+      "from": "No",
+      "to": "Līdz",
+      "reset": "Notīrīt filtrus"
+    }
   },
   "comparePage": {
     "title": "Billanta un alternatīvas",
@@ -9840,6 +11776,74 @@
     "christmasDay": "Pirmie Ziemassvētki",
     "stStephen": "Otrie Ziemassvētki (Sv. Stefana diena)"
   },
+  "buyerDetails": {
+    "title": "Lūdzu, ievadiet savus norēķinu datus",
+    "intro": "{supplier} jums gatavo {document}. Norādiet, uz kā vārda tam jābūt izrakstītam.",
+    "documentType": {
+      "invoice": "rēķinu",
+      "proforma": "avansa rēķinu (proforma)",
+      "quote": "piedāvājumu"
+    },
+    "supplier": "Piegādātājs",
+    "amount": "Summa",
+    "withoutVat": "{amount} bez PVN",
+    "dueDate": "Apmaksāt līdz {date}",
+    "item": "Pozīcija",
+    "quantity": "Daudzums",
+    "total": "Kopā",
+    "ico": "Reģistrācijas numurs",
+    "dic": "PVN numurs",
+    "doneTitle": "Paldies, jūsu dati ir saņemti",
+    "doneText": "{supplier} tagad pabeigs rēķinu. Varat aizvērt šo lapu.",
+    "privacy": "Šos datus saņem tikai {supplier}, lai izrakstītu jūsu dokumentu.",
+    "form": {
+      "title": "Norēķinu dati",
+      "hint": "{supplier} izrakstīs dokumentu uz šiem datiem.",
+      "kind": "Klients ir",
+      "company": "Uzņēmums vai individuālais komersants",
+      "person": "Privātpersona",
+      "country": "Valsts",
+      "ico": "Reģistrācijas numurs (IČO)",
+      "dic": "PVN numurs (DIČ)",
+      "vatId": "PVN numurs",
+      "lookup": "Ielādēt no reģistra",
+      "lookupNeedsIco": "Vispirms ievadiet reģistrācijas numuru.",
+      "lookupNeedsVat": "Vispirms ievadiet PVN numuru.",
+      "lookupNotFound": "Reģistrā nekas netika atrasts, lūdzu, ievadiet datus paši.",
+      "lookupDone": "Dati ielādēti, lūdzu, pārbaudiet tos.",
+      "companyName": "Uzņēmuma nosaukums",
+      "personName": "Vārds un uzvārds",
+      "street": "Iela un numurs",
+      "city": "Pilsēta",
+      "postalCode": "Pasta indekss",
+      "email": "E-pasts rēķinam",
+      "submit": "Nosūtīt datus",
+      "errors": {
+        "invalid": "Lūdzu, pārbaudiet iezīmētos laukus.",
+        "closed": "Šī saite vairs nedarbojas. Palūdziet piegādātājam jaunu.",
+        "submitted": "Dati jau ir nosūtīti.",
+        "limit": "Pārāk daudz mēģinājumu, lūdzu, mēģiniet vēlreiz pēc brīža.",
+        "failed": "Kaut kas nogāja greizi, lūdzu, mēģiniet vēlreiz.",
+        "field": "Lūdzu, pārbaudiet šo lauku.",
+        "ico_required": "Čehijas vai Slovākijas uzņēmumam nepieciešams reģistrācijas numurs.",
+        "ico_format": "Reģistrācijas numurā ir 8 cipari.",
+        "ico_foreign": "Reģistrācijas numurs (IČO) ir tikai Čehijas un Slovākijas uzņēmumiem.",
+        "dic_format": "PVN numurs neizskatās pareizs.",
+        "email_required": "Ievadiet savu e-pastu, lai piegādātājs varētu ar jums sazināties.",
+        "required": "Šis lauks ir obligāts.",
+        "phone_format": "Šis tālruņa numurs neizskatās pareizs."
+      },
+      "optional": "nav obligāts",
+      "phone": "Tālrunis",
+      "companySearch": "Atrodiet savu uzņēmumu reģistrā",
+      "companySearchHint": "Sāciet rakstīt nosaukumu, reģistrācijas numuru vai pilsētu un izvēlieties savu uzņēmumu. Pārējo aizpildīsim mēs."
+    },
+    "trust": {
+      "verifiedAres": "Mēs pārbaudījām {supplier} Čehijas uzņēmumu reģistrā (ARES).",
+      "verifiedRpo": "Mēs pārbaudījām {supplier} Slovākijas juridisko personu reģistrā (RPO).",
+      "private": "Šī saite ir privāta. Jūsu datus redz tikai šis piegādātājs."
+    }
+  },
   "referrals": {
     "title": "Ieaiciniet un nopelniet kredītus",
     "description": "Ieaiciniet pazīstamus uzņēmumus vai savus klientus. Par katru, kas izvēlas maksas plānu un paliek, jūs saņemat kredītus sava abonementa apmaksai.",
@@ -9931,6 +11935,146 @@
       "cta": "Atvērt Grāmatveža profilu"
     },
     "shareMore": "QR kods un emblēmas tīmekļa vietnei"
+  },
+  "partners": {
+    "title": "Partneri",
+    "seoTitle": "Billanta partneri – grāmatveži, bankas un rīki",
+    "lead": "Grāmatveži, bankas un rīki, kas labi sadarbojas ar Billanta.",
+    "filterLabel": "Partneru kategorijas",
+    "categories": {
+      "all": "Visi",
+      "accounting": "Grāmatveži",
+      "banking": "Bankas",
+      "software": "Programmatūra",
+      "service": "Pakalpojumi",
+      "other": "Citi"
+    },
+    "empty": "Partnerus pašlaik pievienojam. Pa to laiku apskatiet grāmatvežu programmu.",
+    "featured": "Ieteicams",
+    "visit": "Apmeklēt",
+    "become": {
+      "title": "Vēlaties kļūt par partneri?",
+      "body": "Grāmatveži un grāmatvedības uzņēmumi var pievienoties grāmatvežu katalogam, kurā tos atrod uzņēmumi. Kredīti par maksājošiem klientiem visiem ir vienādi, un jebkurš uzņēmums var uzaicināt pazīstamus cilvēkus ar saiti sadaļā Iestatījumi.",
+      "accountants": "Grāmatvežu programma",
+      "signup": "Izveidot kontu",
+      "programmes": "Partneru programmas"
+    },
+    "disclosure": "Saites uz partneriem ir partneru (affiliate) saites. Mēs varam saņemt atlīdzību par klikšķi vai reģistrāciju; jūsu cenu tas nemaina."
+  },
+  "accountants": {
+    "eyebrow": "Partneru programma",
+    "title": "Billanta grāmatvežiem, grāmatvedības uzņēmumiem un nodokļu konsultantiem",
+    "seoTitle": "Billanta grāmatvežiem un nodokļu konsultantiem – visi klienti vienuviet, kredīti",
+    "lead": "Uzaiciniet klientus uz Billanta, turiet viņu dokumentus vienuviet un par katru klientu, kas sāk maksāt, saņemiet kredītus sava plāna apmaksai. Gan grāmatvedības uzņēmumiem, gan nodokļu konsultantiem.",
+    "cta": "Reģistrēt savu uzņēmumu",
+    "partnersLink": "Mūsu partneri",
+    "benefits": {
+      "access": {
+        "title": "Grāmatveža loma pie klientiem",
+        "body": "Klients jūs uzaicina savā komandā. Jūs redzat rēķinus, izdevumus un banku, bet ne uzņēmuma administrēšanu."
+      },
+      "exports": {
+        "title": "Eksporti grāmatvedībai",
+        "body": "PVN deklarācijas un kontrolziņojumi, ISDOC un CSV – bez nekādas pārrakstīšanas."
+      },
+      "included": {
+        "title": "Iekļauts klienta plānā",
+        "body": "Sākot ar plānu Start, grāmatveža piekļuve ir daļa no klienta plāna. Jūs par to nemaksājat neko."
+      },
+      "credits": {
+        "title": "Kredīti par klientiem",
+        "body": "Jūsu klients saņem {welcome} kredītus, jūs – līdz {reward} par katru, kas sāk maksāt. Tāpat kā parastā ieteikumu programmā."
+      },
+      "clients": {
+        "title": "Visi klienti ar vienu pieteikšanos",
+        "body": "Pārslēdzieties starp uzņēmumiem, kas jūs uzaicināja, konta izvēlnē. Bez kopīgām parolēm."
+      },
+      "directory": {
+        "title": "Vietējie uzņēmumi jūs atrod",
+        "body": "Kad apstiprināsim jūsu ierakstu sadaļā Grāmatveža profils, jūsu uzņēmums parādīsies grāmatvežu katalogā un jūsu reģiona rēķinu izrakstīšanas lapās."
+      },
+      "shape": {
+        "title": "Funkcijas, kas veidotas pēc jūsu prakses",
+        "body": "Trūkst eksporta vai pārskata, ko izmantojat katru dienu? Pastāstiet mums."
+      }
+    },
+    "stepsTitle": "Kā tas darbojas",
+    "steps": {
+      "signup": {
+        "title": "Izveidojiet sava uzņēmuma kontu",
+        "body": "Reģistrācija ir bez maksas. Uzņēmuma iestatījumos ievadiet sava uzņēmuma reģistrācijas numuru."
+      },
+      "program": {
+        "title": "Piesakieties partneru programmai",
+        "body": "Sadaļā Iestatījumi → Grāmatveža profils aizpildiet savu kataloga ierakstu. Katru ierakstu pārbaudām manuāli, pēc tam uzņēmumi jūs atrod grāmatvežu katalogā un savu pilsētu lapās."
+      },
+      "share": {
+        "title": "Nosūtiet saiti klientiem",
+        "body": "Ikviens, kas reģistrējas ar jūsu saiti un sāk maksāt, jums atnes kredītus."
+      }
+    },
+    "fine": {
+      "title": "Noteikumi",
+      "points": [
+        "1 kredīts = 1 CZK. Ar kredītiem var apmaksāt plānu Start, Plus vai Business uz mēnesi vai gadu.",
+        "Atlīdzība ir vienreizēja: tik kredītu, cik uzaicinātais uzņēmums samaksā CZK par pirmo plāna maksājumu, līdz programmas limitam.",
+        "Kredītus pieskaitām pēc otrā maksājuma mēneša plānā vai 30 dienas pēc gada maksājuma. Ja uzņēmums pirms tam saņem atmaksu vai atsakās no plāna, atlīdzības nav.",
+        "Ielūgums ir spēkā uzņēmumiem, kas izveidoti ar jūsu saiti pēdējo 30 dienu laikā.",
+        "Nevarat uzaicināt savu uzņēmumu vai uzņēmumu, kurā jau esat dalībnieks.",
+        "Grāmatvežu partneru programmu ieslēdzam, kad apstiprinām jūsu ierakstu grāmatvežu katalogā."
+      ]
+    },
+    "clients": {
+      "title": "Kā strādājat ar klientiem",
+      "lead": "Klienti paši izraksta rēķinus Billanta, un jums viņu dokumenti ir pa rokai bez e-pastiem un izklājlapām.",
+      "points": [
+        "Klients jūs uzaicina pa e-pastu ar grāmatveža lomu un var pielāgot atļaujas.",
+        "Jūs redzat izrakstītos rēķinus, izdevumus, bankas darījumus un nodokļu pārskatus.",
+        "Uzņēmuma iestatījumi, plāns un komanda paliek klienta rokās.",
+        "Sākot ar plānu Start, grāmatveža piekļuve ir iekļauta klienta plānā.",
+        "Jaunu klientu varat atvest arī pats: nosūtiet viņam savu saiti, un viņš saņems sveiciena kredītus."
+      ]
+    },
+    "directoryCta": {
+      "title": "Parādieties savas pilsētas lapā",
+      "body": "Billanta ir rēķinu izrakstīšanas lapa katrai Čehijas un Slovākijas pilsētai un pašvaldībai. Grāmatveži ar apstiprinātu kataloga ierakstu tur tiek rādīti tā paša reģiona uzņēmumiem. Ieraksts nav obligāts, un to var atsaukt ar vienu klikšķi.",
+      "example": "Apskatīt pilsētu lapas",
+      "settings": "Aizpildīt grāmatveža profilu"
+    },
+    "shapeCta": {
+      "title": "Billanta veidojam kopā ar grāmatvežiem",
+      "body": "Esam neliela komanda un veidojam funkcijas pēc tā, kas grāmatvežiem vajadzīgs darbā ar klientiem. Pastāstiet, kurš eksports vai pārskats jums ietaupītu laiku.",
+      "mail": "Rakstiet mums",
+      "mailSubject": "Billanta grāmatvežiem – ideja",
+      "signup": "Reģistrējiet uzņēmumu un pastāstiet mums"
+    },
+    "faqTitle": "Biežāk uzdotie jautājumi",
+    "faq": [
+      {
+        "q": "Cik Billanta maksā grāmatvedības uzņēmumam?",
+        "a": "Reģistrācija un dalība programmā ir bez maksas. Sākot ar plānu Start, piekļuve klienta uzņēmumam ir iekļauta klienta plānā. Ar kredītiem par maksājošiem klientiem varat apmaksāt sava uzņēmuma plānu."
+      },
+      {
+        "q": "Vai Billanta ir piemērota arī nodokļu konsultantiem?",
+        "a": "Jā. Nodokļu konsultants pievienojas klienta uzņēmumam tāpat kā grāmatvedis – ar grāmatveža lomu – un saņem tos pašus eksportus un pārskatus, arī ienākuma nodokļa kopsavilkumu. Partneru programma un ieraksts pilsētu lapās darbojas tāpat."
+      },
+      {
+        "q": "Kā iegūt piekļuvi klienta dokumentiem?",
+        "a": "Klients sadaļā Iestatījumi → Komanda uzaicina jūsu e-pastu ar grāmatveža lomu. Kad ielūgumu pieņemat, viņa uzņēmums parādās uzņēmumu pārslēdzējā jūsu kontā."
+      },
+      {
+        "q": "Kādus eksportus Billanta atbalsta?",
+        "a": "Čehijas PVN deklarāciju, kontrolní hlášení un kopsavilkuma pārskatu portālam EPO, Slovākijas PVN deklarāciju, kontrolziņojumu un kopsavilkuma ziņojumu portālam eDane, ISDOC rēķinus, eksportus uz Pohoda un Money S3, kā arī CSV."
+      },
+      {
+        "q": "Kā nokļūt pilsētu lapās?",
+        "a": "Sadaļā Iestatījumi → Grāmatveža profils aizpildiet kataloga ierakstu ar reģionu, kurā strādājat, un nosūtiet to. Katru ierakstu pārbaudām manuāli. Pēc apstiprināšanas jūsu uzņēmums parādās grāmatvežu katalogā un jūsu reģiona pilsētu lapās, parasti stundas laikā."
+      },
+      {
+        "q": "Cik kredītu es saņemu?",
+        "a": "Tikpat, cik parastā ieteikumu programmā – neatkarīgi no partneru programmas: klients, reģistrējoties ar jūsu saiti, saņem {welcome} kredītus. Jūs saņemat tik kredītu, cik klients samaksā CZK par pirmo plāna maksājumu, līdz {reward}. Mēneša plānā tos pieskaitām pēc otrā maksājuma, gada plānā – 30 dienas pēc maksājuma. Ja klients pirms tam saņem atmaksu vai atsakās no plāna, atlīdzības nav. 1 kredīts = 1 CZK."
+      }
+    ]
   },
   "twoFactor": {
     "notice": {
@@ -10100,12 +12244,154 @@
     "privateSubtitle": "Atveriet saiti, lai redzētu dokumentu.",
     "privateSection": "Privāta saite"
   },
+  "accountantDirectory": {
+    "seoTitle": "Meklējat grāmatvedi? Ieteiktie grāmatveži pa reģioniem",
+    "title": "Meklējat grāmatvedi?",
+    "lead": "Grāmatveži un grāmatvedības uzņēmumi, kas strādā ar Billanta. Izvēlieties reģionu un pakalpojumu un sazinieties ar viņiem tieši.",
+    "filters": {
+      "label": "Filtrēt grāmatvežus",
+      "region": "Reģions",
+      "anyRegion": "Čehija un Slovākija",
+      "service": "Pakalpojums",
+      "anyService": "Jebkurš pakalpojums",
+      "apply": "Filtrēt",
+      "reset": "Notīrīt filtrus"
+    },
+    "count": "{n, plural, zero {# grāmatvežu} one {# grāmatvedis} other {# grāmatveži}}",
+    "empty": "Pagaidām neviens neatbilst. Izmēģiniet citu reģionu vai pakalpojumu.",
+    "emptyAll": "Saraksts tikai sāk veidoties. Grāmatvežus pievienojam pa vienam, katru pēc pārbaudes.",
+    "remote": "Arī attālināti",
+    "languages": "Valodas",
+    "price": "Cena",
+    "contact": "Sazināties",
+    "website": "Tīmekļa vietne",
+    "profile": {
+      "title": "Grāmatveža profils",
+      "description": "Jūsu ieraksts publiskajā grāmatvežu katalogā un grāmatvežu partneru programmā. Abus apstiprinām manuāli.",
+      "loadError": "Neizdevās ielādēt grāmatveža profilu.",
+      "partnerTitle": "Grāmatvežu partneru programma"
+    },
+    "emailSubject": "Jautājums par grāmatvedības pakalpojumiem ({site})",
+    "howTitle": "Kā grāmatveži nokļūst sarakstā",
+    "howBody": "Grāmatveži paši pievienojas sadaļā Iestatījumi → Grāmatveža profils, un katru ierakstu pirms publicēšanas apstiprinām manuāli. Par ierakstu neviens nemaksā. Cenu un noteikumus jūs saskaņojat tieši ar grāmatvedi – Billanta tajā nepiedalās.",
+    "joinTitle": "Esat grāmatvedis?",
+    "joinBody": "Aizpildiet grāmatveža profilu un piedāvājiet savus pakalpojumus uzņēmumiem, kas izraksta rēķinus ar Billanta.",
+    "joinCta": "Grāmatvežu programma",
+    "regions": {
+      "CZ-10": "Prāga",
+      "CZ-20": "Centrālbohēmijas apgabals",
+      "CZ-31": "Dienvidbohēmijas apgabals",
+      "CZ-32": "Pilzenes apgabals",
+      "CZ-41": "Karlovi Varu apgabals",
+      "CZ-42": "Ūsti pie Labas apgabals",
+      "CZ-51": "Liberecas apgabals",
+      "CZ-52": "Hradeckrāloves apgabals",
+      "CZ-53": "Pardubices apgabals",
+      "CZ-63": "Visočinas apgabals",
+      "CZ-64": "Dienvidmorāvijas apgabals",
+      "CZ-71": "Olomoucas apgabals",
+      "CZ-72": "Zlīnas apgabals",
+      "CZ-80": "Morāvijas-Silēzijas apgabals",
+      "SK-BL": "Bratislavas apgabals",
+      "SK-TA": "Trnavas apgabals",
+      "SK-TC": "Trenčīnas apgabals",
+      "SK-NI": "Nitras apgabals",
+      "SK-ZI": "Žilinas apgabals",
+      "SK-BC": "Banska Bistricas apgabals",
+      "SK-PV": "Prešovas apgabals",
+      "SK-KI": "Košices apgabals"
+    },
+    "services": {
+      "bookkeeping": "Grāmatvedība",
+      "tax_records": "Nodokļu uzskaite (individuālie komersanti)",
+      "tax_return": "Ienākuma nodokļa deklarācija",
+      "vat": "PVN deklarācijas un ziņojumi",
+      "payroll": "Algas un personāls",
+      "annual_accounts": "Gada pārskats",
+      "advisory": "Nodokļu konsultācijas",
+      "startup": "Uzņēmuma un darbības reģistrēšana"
+    },
+    "promo": {
+      "title": "Meklējat grāmatvedi?",
+      "body": "Nav, kam sūtīt eksportus? Mūsu sarakstā ir grāmatveži pa reģioniem un pakalpojumiem.",
+      "cta": "Atrast grāmatvedi"
+    },
+    "settings": {
+      "title": "Ieraksts grāmatvežu katalogā",
+      "intro": "Uzņēmumi, kas meklē grāmatvedi, jūs atradīs lapā „Meklējat grāmatvedi?”. Jūsu ierakstu publicējam pēc pārbaudes.",
+      "displayName": "Jūsu vārds vai uzņēmuma nosaukums",
+      "bio": "Daži vārdi par jums",
+      "regions": "Reģioni, kuros strādājat",
+      "remote": "Strādāju arī attālināti",
+      "services": "Pakalpojumi",
+      "languages": "Valodas",
+      "priceHint": "Orientējošā cena",
+      "priceHintPlaceholder": "piem., no 1 500 CZK mēnesī",
+      "contactEmail": "E-pasts jautājumiem",
+      "website": "Tīmekļa vietne",
+      "contactNote": "Norādiet e-pastu, tīmekļa vietni vai abus. Tie tiek rādīti publiski.",
+      "save": "Iesniegt pārbaudei",
+      "withdraw": "Izņemt no saraksta",
+      "saved": "Iesniegts pārbaudei",
+      "withdrawn": "Ieraksts izņemts",
+      "editNote": "Katras izmaiņas atkal nonāk pārbaudē.",
+      "viewPage": "Skatīt lapu",
+      "reviewNote": "Mūsu piezīme: {note}",
+      "status": {
+        "pending": "Gaida pārbaudi",
+        "approved": "Publicēts",
+        "rejected": "Nav apstiprināts",
+        "withdrawn": "Izņemts"
+      },
+      "errors": {
+        "services_required": "Izvēlieties vismaz vienu pakalpojumu.",
+        "languages_required": "Izvēlieties vismaz vienu valodu.",
+        "region_required": "Izvēlieties reģionu vai atzīmējiet attālināto darbu.",
+        "contact_required": "Norādiet e-pastu vai tīmekļa vietni.",
+        "invalid_website": "Tīmekļa vietne neizskatās pēc derīgas adreses.",
+        "generic": "Neizdevās saglabāt. Lūdzu, mēģiniet vēlreiz.",
+        "ico_required": "Vispirms pievienojiet uzņēmuma reģistrācijas numuru sadaļā Iestatījumi → Uzņēmums."
+      },
+      "needIco": "Kataloga ierakstam vajadzīgs jūsu uzņēmuma reģistrācijas numurs (IČO). Pievienojiet to sadaļā Iestatījumi → Uzņēmums."
+    },
+    "partner": {
+      "approved": "Jūsu dalība grāmatvežu partneru programmā ir apstiprināta. Kredīti par klientiem ir tādi paši kā parastā ieteikumu programmā.",
+      "pending": "Jūsu pieteikums partneru programmai gaida apstiprinājumu. To pārbaudām kopā ar jūsu kataloga ierakstu.",
+      "intro": "Partneru programma iezīmē grāmatvežus, kurus esam pārbaudījuši. Kredīti par klientiem ir tādi paši kā parastā ieteikumu programmā. Uzņēmumi jūs atrod grāmatvežu katalogā, un ar klientiem strādājat, izmantojot grāmatveža lomu un eksportus. Programmu ieslēdzam manuāli, kad apstiprinām jūsu ierakstu grāmatvežu katalogā.",
+      "rejected": "Šoreiz pieteikumu neapstiprinājām. Varat to nosūtīt vēlreiz.",
+      "rejectedNote": "Pieteikumu neapstiprinājām: {note}. Varat to nosūtīt vēlreiz.",
+      "needListing": "Vispirms nosūtiet savu ierakstu grāmatvežu katalogam.",
+      "ask": "Pieteikties grāmatvežu partneru programmai",
+      "profileLink": "Grāmatveža profils",
+      "sent": "Pieteikums nosūtīts. Pēc pārbaudes ar jums sazināsimies.",
+      "errors": {
+        "listing_required": "Vispirms nosūtiet savu kataloga ierakstu sadaļā Grāmatveža profils.",
+        "ico_required": "Vispirms pievienojiet uzņēmuma reģistrācijas numuru sadaļā Iestatījumi → Uzņēmums.",
+        "generic": "Neizdevās nosūtīt pieteikumu. Lūdzu, mēģiniet vēlreiz."
+      }
+    }
+  },
   "companyLookup": {
     "group": "No reģistra",
     "placeholder": "Uzņēmuma nosaukums, individuālais komersants vai reģistrācijas numurs",
     "empty": "Nekas netika atrasts. Mēģiniet ar reģistrācijas numuru vai citu rakstību.",
     "ico": "Reģ. nr.",
     "searchingSlovak": "Meklē arī Slovākijas reģistrā…"
+  },
+  "vatCheck": {
+    "checking": "Pārbauda PVN numuru…",
+    "state": {
+      "payer": "PVN maksātājs pārbaudīts",
+      "unreliable": "Neuzticams PVN maksātājs",
+      "not_registered": "Nav PVN maksātājs",
+      "valid": "Derīgs VIES",
+      "invalid": "Nav derīgs VIES"
+    },
+    "source": {
+      "ADIS": "No Čehijas PVN maksātāju reģistra",
+      "VIES": "No ES VIES sistēmas",
+      "none": "Nezināms avots"
+    }
   },
   "adminAccountants": {
     "title": "Grāmatvežu katalogs – pārbaude",
@@ -10974,6 +13260,157 @@
     "otherCountries": "Demonstrācijā ir arī uzņēmumi no šādām valstīm: {countries} – ar to valūtu, nodokļu likmēm un reģistrācijas numuriem. Stundu uzdevumi darbojas arī tur, izņemot tos, kas attiecas uz Čehijas un Slovākijas noteikumiem.",
     "otherCountriesLink": "Izvēlieties valsti demonstrācijā"
   },
+  "creators": {
+    "seoTitle": "Rēķini satura veidotājiem un influenceriem – zīmoli, aģentūras, eiro",
+    "eyebrow": "Satura veidotājiem",
+    "title": "Rēķini par sadarbību ar zīmoliem bez galvassāpēm",
+    "lead": "Kampaņa zīmolam, honorārs no aģentūras, izmaksa no ārvalstu platformas. Billanta izraksta rēķinu jūsu valūtā vai eiro, piemēro apgriezto PVN maksāšanas kārtību un atgādina klientiem, kuri vēl nav samaksājuši.",
+    "cta": "Izveidot bezmaksas kontu",
+    "demo": "Izmēģināt bez reģistrācijas",
+    "topicsTitle": "Ar ko satura veidotāji saskaras visbiežāk",
+    "topics": {
+      "brands": {
+        "title": "Zīmoli un aģentūras",
+        "body": "Viens rēķins par kampaņu vai par katru nodevumu. Pozīcijās precīzi norādīts, ko piegādājat: ierakstu vai video skaits, licence satura izmantošanai."
+      },
+      "eur": {
+        "title": "Rēķini eiro",
+        "body": "Izrakstiet rēķinus EUR un citās valūtās. Centrālās bankas kurss tiek aizpildīts pats, un rēķinā redzama arī pārrēķinātā summa."
+      },
+      "reverseCharge": {
+        "title": "Apgrieztā PVN maksāšanas kārtība",
+        "body": "Uzņēmums citā ES valstī parasti PVN nomaksā pats. Tad rēķinā ir klienta PVN numurs un norāde par apgriezto maksāšanas kārtību. Persona, kas nav PVN maksātājs, šī iemesla dēļ bieži ir jāreģistrējas PVN vajadzībām."
+      },
+      "abroad": {
+        "title": "Klienti ārpus ES",
+        "body": "Darījums ar ASV zīmolu vai platformu: rēķins angļu valodā, dolāros vai eiro, ar pareizu formulējumu par piegādes vietu."
+      },
+      "advance": {
+        "title": "Avansi un piedāvājumi",
+        "body": "Nosūtiet piedāvājumu, saņemiet avansu un pēc kampaņas izrakstiet gala rēķinu. Viss vienuviet un savstarpēji saistīts."
+      },
+      "recurring": {
+        "title": "Ilgtermiņa sadarbība",
+        "body": "Vēstnieka līgums ar ikmēneša maksu? Periodisko rēķinu var katru mēnesi automātiski izrakstīt un nosūtīt e-pastā, vai arī tas gaidīs jūs kā melnraksts."
+      }
+    },
+    "flatTax": {
+      "title": "Paušālais nodoklis un izdevumu norma",
+      "body": "Čehijā un Slovākijā lielākā daļa satura veidotāju ir pašnodarbinātie un izmanto paušālo režīmu. Billanta rāda, cik šogad esat izrakstījis rēķinos, tāpēc zināt, kur esat attiecībā pret limitiem.",
+      "points": [
+        "Čehijā – paušālais nodoklis: viens ikmēneša maksājums par ienākuma nodokli un apdrošināšanu, ja neesat PVN maksātājs un nepārsniedzat ienākumu limitu.",
+        "Vai izdevumu norma kā procents no ienākumiem, ar nodokļa un apdrošināšanas aplēsi lietotnē.",
+        "Slovākijā – izdevumu norma un nodokļa un iemaksu aplēse pašnodarbinātajiem.",
+        "Savu situāciju vienmēr pārbaudiet pie grāmatveža, kurš jūsu rēķinu datus var redzēt tieši Billanta."
+      ]
+    },
+    "linksTitle": "Lasiet tālāk",
+    "links": {
+      "currencies": "Rēķini ārvalstu valūtās",
+      "bilingual": "Divvalodu rēķini",
+      "quotes": "Piedāvājumi un avansa rēķini (proforma)",
+      "taxEstimate": "Nodokļu un apdrošināšanas aplēse"
+    },
+    "partner": {
+      "title": "Vēlaties savu kodu savai auditorijai?",
+      "body": "Sadarbojamies ar satura veidotājiem, kuri saviem sekotājiem stāsta par biznesu un naudu. Jūsu auditorija reģistrējoties saņem bonusu, un jūs redzat, cik cilvēku izmantoja jūsu kodu.",
+      "points": [
+        "Kodu izsniedzam pēc īsas sarunas.",
+        "Bonusu jūsu sekotājiem un noteikumus vienojamies kopā.",
+        "Un jā, rēķinu par sadarbību mums varat izrakstīt no Billanta.",
+        "Apmaksātie un partneru ieraksti skaidri jāmarķē kā reklāma vai sadarbība."
+      ],
+      "cta": "Pieprasīt kodu",
+      "mailSubject": "Billanta – promo kods satura veidotājiem"
+    },
+    "faqTitle": "Ko jautā satura veidotāji",
+    "faq": [
+      {
+        "q": "Vai man jābūt PVN maksātājam, lai izrakstītu rēķinus ārvalstu uzņēmumiem?",
+        "a": "Ne obligāti. Tomēr persona, kas nav PVN maksātājs un sniedz pakalpojumus uzņēmumam citā ES valstī, parasti ir jāreģistrējas PVN vajadzībām un jāiesniedz kopsavilkuma pārskati. Billanta rēķinā ievieto pareizo norādi, bet par reģistrāciju un deklarācijām rūpējaties jūs un jūsu grāmatvedis vai nodokļu iestāde."
+      },
+      {
+        "q": "Vai varu izrakstīt rēķinu Čehijas aģentūrai eiro?",
+        "a": "Jā, ja par to vienojaties. Billanta aizpilda centrālās bankas kursu un summu kronās, kas vajadzīga nodokļiem."
+      },
+      {
+        "q": "Ko darīt, ja zīmols man maksā ar produktiem, nevis naudu?",
+        "a": "Arī bartera darījums parasti ir apliekams ienākums. Kā to uzskaitīt, atkarīgs no darījuma, tāpēc jautājiet grāmatvedim. Pēc tam dokumentu Billanta izrakstāt kā jebkuru citu rēķinu."
+      },
+      {
+        "q": "Kā iegūt promo kodu saviem sekotājiem?",
+        "a": "Uzrakstiet mums. Kodus izsniedzam paši, kad esam vienojušies par noteikumiem, un tad jūs tos vienkārši kopīgojat, piemēram, kā QR kodu no šīs lapas."
+      }
+    ]
+  },
+  "events": {
+    "seoTitle": "Billanta tikšanās pasākumiem, kopstrādes telpām un kopienām",
+    "eyebrow": "Pasākumu organizatoriem",
+    "title": "Ļaujiet dalībniekiem izmēģināt rēķinu izrakstīšanu uz vietas",
+    "lead": "Tikšanās pasākumam, kursam vai kopstrādes telpai sagatavosim jūsu kodu un QR kodu. Dalībnieki izmēģina Billanta 30 sekundēs, bez reģistrācijas.",
+    "demoCta": "Izmēģināt demo",
+    "offerTitle": "Ko jūs saņemat no mums",
+    "offer": {
+      "code": {
+        "title": "Kods dalībniekiem",
+        "body": "Bonuss reģistrējoties, piemēram, daži mēneši bez maksas. Noteikumus vienojamies katram pasākumam."
+      },
+      "qr": {
+        "title": "QR kods plakātiem un slaidiem",
+        "body": "Lejupielādējiet to PNG vai SVG formātā un drukājiet jebkurā izmērā. Kods jau ir iekļauts saitē."
+      },
+      "demo": {
+        "title": "Demo 30 sekundēs",
+        "body": "Dalībnieki noskenē QR kodu un nonāk parauga uzņēmumā ar rēķiniem, maksājumiem un PVN. Bez e-pasta, bez paroles."
+      }
+    },
+    "stepsTitle": "Kā tas darbojas",
+    "steps": {
+      "write": {
+        "title": "Uzrakstiet mums",
+        "body": "Kad un kur notiek pasākums, cik cilvēku gaidāt un kas viņi ir."
+      },
+      "print": {
+        "title": "Mēs nosūtām kodu",
+        "body": "Saņemat kodu un QR kodu. To pašu QR kodu varat izveidot arī šeit ar pogu „Kopīgot”."
+      },
+      "scan": {
+        "title": "Dalībnieki skenē",
+        "body": "Ikviens var izmēģināt demo turpat uz vietas. Tie, kas vēlas palikt, reģistrējas ar jūsu kodu."
+      }
+    },
+    "contact": {
+      "title": "Parunāsim",
+      "body": "Organizatoriem tas ir bez maksas. Pietiek ar dažām rindiņām par jūsu pasākumu, un mēs atbildēsim ar piedāvājumu.",
+      "cta": "Pastāstiet par savu pasākumu",
+      "mailSubject": "Billanta – kods pasākumam",
+      "schools": "Mācāt? Billanta skolām"
+    },
+    "faqTitle": "Ko jautā organizatori",
+    "faq": [
+      {
+        "q": "Cik tas maksā?",
+        "a": "Organizatoriem neko. Kodu dalībniekiem un QR kodu sagatavojam bez maksas."
+      },
+      {
+        "q": "Vai dalībniekiem kaut kas jāinstalē?",
+        "a": "Nē. Demo darbojas pārlūkā telefonā vai datorā, un reģistrācija nav vajadzīga."
+      },
+      {
+        "q": "Ko tieši dalībnieki saņem ar kodu?",
+        "a": "Bonusu reģistrējoties, par kuru vienojamies, piemēram, dažus mēnešus bez maksas. Kodu viņi ievada reģistrācijā, vai arī tas jau ir saitē no QR koda."
+      }
+    ],
+    "coworking": {
+      "title": "Kopstrādes telpām: viens QR kods visiem biedriem",
+      "body": "Kopstrādes telpai nav vajadzīgs pasākums, pietiek ar pastāvīgu kodu. Izvietojiet QR kodu pie reģistratūras vai virtuvē vai pasakiet biedriem paroli.",
+      "points": [
+        "Viens pastāvīgs QR kods vai parole visiem biedriem.",
+        "Noskenē, un viss. Jums nekad nav jāveido konti pa vienam.",
+        "Par biedriem, kuri paliek ar Billanta, kopstrādes telpa var nopelnīt ieteikumu kredītus."
+      ]
+    }
+  },
   "partnerSegments": {
     "common": {
       "contact": "Sazinieties ar mums",
@@ -11732,6 +14169,34 @@
       }
     },
     "scanOrType": "Noskenējiet vai ievadiet kodu vietnē"
+  },
+  "promo": {
+    "signupNote": "Promo kods {code} tiks piemērots, tiklīdz iestatīsiet savu uzņēmumu.",
+    "appliedToast": "Promo kods {code} piemērots: {benefit}.",
+    "notAppliedToast": "Promo kodu neizdevās piemērot. {reason}",
+    "benefit": {
+      "trial_days": "{count, plural, zero {# dienu} one {# diena} other {# dienas}} plāna {plan} izmēģināšanai",
+      "free_months": "{count, plural, zero {# mēnešu} one {# mēnesis} other {# mēneši}} plāna {plan} bez maksas"
+    },
+    "card": {
+      "title": "Man ir promo kods",
+      "hint": "Kods no pasākuma, satura veidotāja vai skolas. Katrs uzņēmums var izmantot vienu.",
+      "label": "Promo kods",
+      "placeholder": "piem., STARTUP-WEEK",
+      "submit": "Piemērot",
+      "applied": "Kods {code} piemērots ({date})"
+    },
+    "errors": {
+      "generic": "Kaut kas nogāja greizi. Lūdzu, mēģiniet vēlreiz.",
+      "promo_invalid": "Šis kods nav derīgs. Pārbaudiet, vai tas ir ierakstīts pareizi.",
+      "promo_expired": "Šī koda derīguma termiņš ir beidzies.",
+      "promo_used_up": "Šis kods ir sasniedzis izmantošanas limitu.",
+      "promo_already_applied": "Jūsu uzņēmums jau ir izmantojis promo kodu. Kodus nevar apvienot.",
+      "promo_subscription_active": "Uzņēmums maksā ar kartes abonementu, tāpēc bezmaksas mēnešus nevar pievienot. Uzrakstiet mums, un mēs to atrisināsim.",
+      "promo_plan_conflict": "Uzņēmumam ir apmaksāts cits plāns. Kodu varēs izmantot, kad šis periods beigsies.",
+      "promo_rate_limited": "Pārāk daudz mēģinājumu. Lūdzu, mēģiniet vēlreiz pēc stundas.",
+      "forbidden": "Promo kodu var izmantot tikai uzņēmuma īpašnieks vai administrators."
+    }
   },
   "adminPromoCodes": {
     "title": "Promo kodi",
@@ -12696,6 +15161,52 @@
       }
     }
   },
+  "adminNewsletter": {
+    "title": "Jaunumu vēstule",
+    "description": "Jaunumi abonentiem ar apstiprinātu piekrišanu. Izdevums tiek sūtīts pa daļām caur e-pasta rindu, vienmēr ar atrakstīšanās saiti.",
+    "loadError": "Neizdevās ielādēt jaunumu vēstuli.",
+    "stats": "Abonenti",
+    "statuses": {
+      "pending": "Gaida apstiprinājumu",
+      "confirmed": "Apstiprināts",
+      "unsubscribed": "Atrakstījies"
+    },
+    "topicCounts": "Pa tēmām (apstiprinātie)",
+    "newIssue": "Jauns izdevums",
+    "draftFromBlog": "Melnraksts no bloga un termiņiem",
+    "locale": "Valoda",
+    "country": "Valsts",
+    "allCountries": "Čehija un Slovākija",
+    "topics": "Tēmas (kas saņems)",
+    "subject": "Temats",
+    "body": "Teksts (markdown: ## virsraksts, - saraksts, **treknraksts**, [saite](https://…))",
+    "save": "Saglabāt melnrakstu",
+    "delete": "Dzēst",
+    "deleteConfirm": "Dzēst šo melnrakstu?",
+    "preview": "Priekšskatījums",
+    "send": "Nosūtīt",
+    "sendConfirm": "Nosūtīt šo izdevumu abonentiem ({count})? To nevar atsaukt.",
+    "audience": "Saņēmēji: {count}",
+    "queued": "Rindā: {count}",
+    "issues": "Izdevumi",
+    "noIssues": "Izdevumu vēl nav.",
+    "issueStatuses": {
+      "draft": "Melnraksts",
+      "sending": "Sūta",
+      "sent": "Nosūtīts"
+    },
+    "edit": "Rediģēt",
+    "close": "Aizvērt",
+    "saved": "Saglabāts",
+    "sendStarted": "Sūtīšana sākta",
+    "errors": {
+      "issue_not_editable": "Nosūtītu izdevumu nevar rediģēt.",
+      "issue_already_sent": "Izdevums jau ir nosūtīts.",
+      "issue_not_found": "Izdevums nav atrasts.",
+      "unsubscribe_unavailable": "Trūkst parakstīšanas atslēgas atrakstīšanās saitēm.",
+      "failed": "Darbība neizdevās."
+    }
+  },
   "embeds": {
     "qr": {
       "title": "QR maksājums",
@@ -12975,6 +15486,70 @@
     "tools": {
       "heading": "Rīki un ceļveži",
       "createInvoice": "Izveidot rēķinu bez reģistrācijas"
+    }
+  },
+  "businessDirectory": {
+    "title": "Uzņēmumu katalogs",
+    "seoTitle": "Individuālo komersantu un uzņēmumu katalogs pa nozarēm un pilsētām",
+    "metaDescription": "Individuālie komersanti un uzņēmumi, kas izraksta rēķinus ar {site}. Pārlūkojiet pa nozarēm un pilsētām un sazinieties tieši no viņu publiskā profila.",
+    "lead": "Individuālie komersanti un uzņēmumi, kas izraksta rēķinus ar {site} un paši izvēlējās būt katalogā. Pārlūkojiet pa nozarēm vai pilsētām.",
+    "byTrade": "Pa nozarēm",
+    "byTown": "Pa pilsētām",
+    "latest": "Katalogā",
+    "emptyAll": "Katalogs tikai sāk veidoties. Esiet starp pirmajiem, kas tajā parādās.",
+    "emptyTrade": "Šajā nozarē pagaidām neviena nav. Izrakstāt rēķinus ar Billanta? Ieslēdziet savu ierakstu katalogā.",
+    "emptyTown": "No pilsētas {name} katalogā pagaidām neviena nav.",
+    "count": "{n, plural, zero {# uzņēmumu} one {# uzņēmums} other {# uzņēmumi}}",
+    "tradeSeoTitle": "{trade} – uzņēmumu katalogs",
+    "tradeTowns": "{trade} pa pilsētām",
+    "otherTrades": "Citas nozares",
+    "townSeoTitle": "{name}: individuālie komersanti un uzņēmumi",
+    "townMetaDescription": "Individuālie komersanti un uzņēmumi no pilsētas {name}, kas izraksta rēķinus ar {site}. Viņu pakalpojumi un kontakti vienuviet.",
+    "townTitle": "{name}: individuālie komersanti un uzņēmumi, kas izraksta rēķinus ar Billanta",
+    "townIntro": "Uzņēmumi un individuālie komersanti no pilsētas {name} (rajons: {district}, {region}), kas izraksta rēķinus ar {site} un ir iekļauti katalogā. Katru profilu publicējis pats uzņēmums.",
+    "townTrades": "Nozares šajā pilsētā",
+    "townInvoicing": "Rēķinu izrakstīšana – {name}: vietējā informācija",
+    "townSection": "Individuālie komersanti un uzņēmumi no pilsētas {name}, kas izraksta rēķinus ar {site}",
+    "townSectionAll": "{n, plural, zero {Skatīt visus # uzņēmumus katalogā} one {Skatīt # uzņēmumu katalogā} other {Skatīt visus # uzņēmumus katalogā}}",
+    "howTitle": "Kā nokļūt katalogā",
+    "howBody": "Katalogā redzami tikai uzņēmumi, kas Billanta publicēja profilu un paši ieslēdza ierakstu katalogā. Bez piekrišanas neviens netiek pievienots, un ierakstu var jebkurā brīdī izslēgt.",
+    "joinTitle": "Vēlaties būt arī šeit?",
+    "joinBody": "Reģistrējieties Billanta bez maksas, publicējiet sava uzņēmuma profilu un ieslēdziet ierakstu katalogā sadaļā Iestatījumi → Publiskais profils.",
+    "joinCta": "Izveidot bezmaksas kontu",
+    "profileListed": "Uzņēmumu katalogā:",
+    "trades": {
+      "tradesman": "Amatnieki",
+      "construction": "Būvniecība",
+      "it": "IT un programmatūra",
+      "design": "Dizains un grafika",
+      "marketing": "Mārketings un reklāma",
+      "photo": "Foto un video",
+      "consulting": "Konsultācijas",
+      "education": "Izglītība un kursi",
+      "beauty": "Skaistumkopšana un frizieri",
+      "health": "Veselība un terapija",
+      "transport": "Transports un pārvākšanās",
+      "gastro": "Ēdināšana",
+      "eshop": "E-veikali un tirdzniecība",
+      "cleaning": "Uzkopšana un apkope",
+      "other": "Citi pakalpojumi"
+    },
+    "tradeIntro": {
+      "tradesman": "Elektriķi, santehniķi, galdnieki un citi amatnieki, kas izraksta rēķinus ar Billanta. Apskatiet viņu publisko profilu un sazinieties tieši.",
+      "construction": "Būvniecības uzņēmumi un darbu veicēji – no mūrēšanas līdz pilnai renovācijai „atslēgas galā”. Katrā profilā redzami pakalpojumi un kontakti, ko uzņēmums izvēlējās publicēt.",
+      "it": "Ārštata izstrādātāji, tīklu administratori un IT konsultanti, kā arī mazāki IT uzņēmumi. Atrodiet piegādātāju tuvumā vai jebkur valstī.",
+      "design": "Grafiskie dizaineri, tīmekļa dizaineri un ilustratori, kas izraksta rēķinus ar Billanta. Profilā ir pakalpojumi un saite uz portfolio.",
+      "marketing": "Mārketinga speciālisti, tekstu autori un aģentūras maziem un lielākiem uzņēmumiem. Kampaņas, sociālie tīkli, teksti un PPC.",
+      "photo": "Fotogrāfi un videogrāfi kāzām, uzņēmumiem, produktiem un pasākumiem. Rakstiet viņiem tieši no profila.",
+      "consulting": "Konsultanti biznesa, finanšu, juridiskos un personāla jautājumos. Nelieli uzņēmumi un neatkarīgi konsultanti.",
+      "education": "Pasniedzēji, kursi un privātskolotāji – valodas, mācību palīdzība, sports un korporatīvās apmācības.",
+      "beauty": "Kosmetologi, frizieri, nagu meistari un citi skaistumkopšanas pakalpojumi jūsu tuvumā.",
+      "health": "Fizioterapeiti, masieri, terapeiti un citi veselības un labsajūtas pakalpojumu sniedzēji.",
+      "transport": "Pārvadātāji, kurjeri un pārvākšanās pakalpojumi. No nelieliem darbiem līdz regulāriem pārvadājumiem.",
+      "gastro": "Restorāni, kafejnīcas, ēdinātāji un konditori, kas izraksta rēķinus ar Billanta.",
+      "eshop": "Nelieli e-veikali un veikali – no rokdarbiem līdz specializētām precēm.",
+      "cleaning": "Uzkopšanas uzņēmumi, mājas un dārza apkope, logu mazgāšana un citi pakalpojumi mājsaimniecībai.",
+      "other": "Citi individuālie komersanti un uzņēmumi, kas neiederas pārējās nozarēs."
     }
   },
   "invoiceTemplates": {
@@ -13508,6 +16083,148 @@
     "requirementsLink": {
       "title": "Kas jānorāda rēķinā?",
       "text": "Pastāstiet, kas esat un ko izrakstāt, un mēs uzskaitīsim obligātās ziņas tieši jūsu gadījumam."
+    }
+  },
+  "paymentReminders": {
+    "indexTitle": "Bezmaksas maksājuma atgādinājumu un pieprasījuma vēstuļu veidnes",
+    "indexName": "Maksājuma atgādinājumu veidnes",
+    "indexDescription": "Maksājuma atgādinājuma, maksājuma pieprasījuma un pirmstiesas brīdinājuma veidnes saskaņā ar Čehijas tiesībām. Ievadiet parādnieku un summu, izvēlieties toni un kopējiet tekstu vai lejupielādējiet PDF.",
+    "indexLead": "Trīs vēstules kavētam rēķinam – no draudzīga atgādinājuma līdz brīdinājumam pirms vēršanās tiesā. Zemāk esošais ģenerators tās aizpilda jūsu vietā – iekopējiet tekstu e-pastā vai lejupielādējiet PDF. Bez reģistrācijas.",
+    "step": "{n}. solis",
+    "howTitle": "Ko darīt ar neapmaksātu rēķinu",
+    "how": [
+      "Dažas dienas pēc apmaksas termiņa nosūtiet pieklājīgu atgādinājumu. Bieži rēķins ir vienkārši palaists garām.",
+      "Ja maksājums joprojām nepienāk, nosūtiet maksājuma pieprasījumu ar jaunu termiņu un norādi par nokavējuma procentiem.",
+      "Pirms vēršaties tiesā, vismaz 7 dienas iepriekš nosūtiet pirmstiesas brīdinājumu. Bez tā tiesa var nepiespriest jums tiesāšanās izdevumus.",
+      "Glabājiet katru vēstuli kopā ar pierādījumu, ka to nosūtījāt."
+    ],
+    "common": {
+      "whenTitle": "Kad to sūtīt",
+      "fieldsTitle": "Kas jāiekļauj vēstulē",
+      "fieldsLead": "Ja prasību nosaka likums, punkts satur saiti uz attiecīgo normu.",
+      "pitfallsTitle": "Uzmanību",
+      "otherTitle": "Citas veidnes",
+      "allTemplates": "Visas atgādinājumu veidnes",
+      "invoiceTemplates": "Rēķinu veidnes",
+      "rulesNote": "Šīs veidnes atbilst Čehijas tiesībām un nav juridiska konsultācija. Lielu vai strīdīgu prasījumu gadījumā konsultējieties ar juristu."
+    },
+    "auto": {
+      "title": "Ļaujiet Billanta sūtīt atgādinājumus jūsu vietā",
+      "text": "Kad Billanta izrakstītam rēķinam nokavēts apmaksas termiņš, jūsu klients automātiski saņem pieklājīgu e-pasta atgādinājumu ar saiti uz rēķinu un tā QR maksājumu. Jūs iestatāt intervālu un maksimālo atgādinājumu skaitu, un tie apstājas, tiklīdz rēķins ir apmaksāts.",
+      "cta": "Izveidot bezmaksas kontu",
+      "more": "Kā darbojas automātiskie atgādinājumi"
+    },
+    "fromInvoices": {
+      "title": "Rēķina termiņš nokavēts? Maksājuma atgādinājumu veidnes",
+      "text": "Atgādinājums, maksājuma pieprasījums un pirmstiesas brīdinājums. Aizpildiet tos tiešsaistē, tad kopējiet vai lejupielādējiet PDF."
+    },
+    "items": {
+      "reminder": {
+        "name": "Maksājuma atgādinājums",
+        "title": "Maksājuma atgādinājuma veidne neapmaksātam rēķinam",
+        "description": "Pieklājīgs vai stingrs atgādinājums par kavētu rēķinu. Aizpildiet datus un iekopējiet tekstu e-pastā vai lejupielādējiet bezmaksas PDF.",
+        "lead": "Pirmā vēstule pēc apmaksas termiņa: tā norāda uz rēķinu un nosaka jaunu termiņu.",
+        "when": [
+          "Nosūtiet atgādinājumu dažas dienas pēc apmaksas termiņa, parasti pēc 3–7 dienām. Klients ir nokavējumā no nākamās dienas pēc apmaksas termiņa, taču pirmā vēstule galvenokārt atgādina, ka rēķins vispār pastāv.",
+          "Likums atgādinājumam nenosaka formu. Pietiek ar e-pastu, ja vien jūsu līgumā nav noteikts citādi."
+        ],
+        "fields": [
+          {
+            "name": "Rēķina numurs, summa un apmaksas termiņš",
+            "text": "Lai klients var viegli atrast rēķinu un sasaistīt maksājumu."
+          },
+          {
+            "name": "Norāde, ka parādnieks ir nokavējumā",
+            "text": "Kas nesamaksā laikā, ir nokavējumā. Pirmajā atgādinājumā pietiek ar lietišķu pieminējumu.",
+            "rule": "§1968 OZ"
+          },
+          {
+            "name": "Jauns termiņš un maksājuma rekvizīti",
+            "text": "Konkrēts datums un konta numurs, ieteicams ar rēķina numuru kā maksājuma mērķi."
+          },
+          {
+            "name": "Lūgums sazināties, ja jau samaksāts",
+            "text": "Maksājumi un atgādinājumi mēdz pārklāties laikā. Pieklājīga rindiņa novērš lieku strīdu."
+          }
+        ],
+        "pitfalls": [
+          "Pirms sūtīšanas pārbaudiet bankas izrakstu. Atgādinājums par apmaksātu rēķinu kaitē attiecībām.",
+          "Rakstiet lietišķi un bez draudiem. Stingrākais tonis pienākas maksājuma pieprasījumam.",
+          "Atgādinājums neko nepagarina: nokavējuma procenti tiek skaitīti no nākamās dienas pēc apmaksas termiņa neatkarīgi no jaunā termiņa."
+        ]
+      },
+      "demand": {
+        "name": "Maksājuma pieprasījums",
+        "title": "Maksājuma pieprasījuma veidne ar nokavējuma procentiem",
+        "description": "Maksājuma pieprasījums ar atsauci uz likumiskajiem nokavējuma procentiem un 1 200 CZK piedziņas izmaksām. Aizpildiet to tiešsaistē, tad kopējiet vai lejupielādējiet PDF.",
+        "lead": "Otrā vēstule: stingrāka, ar nokavējuma procentiem un parāda piedziņas izmaksām.",
+        "when": [
+          "Nosūtiet maksājuma pieprasījumu, ja atgādinājums nelīdzēja, parasti 2–4 nedēļas pēc apmaksas termiņa.",
+          "Tas paziņo parādniekam, ka papildus parāda summai viņam var nākties maksāt nokavējuma procentus un, darījumos starp uzņēmumiem, arī parāda piedziņas izmaksas."
+        ],
+        "fields": [
+          {
+            "name": "Parāda summa un rēķins",
+            "text": "Rēķina numurs, summa un apmaksas termiņš, pēc kura parādnieks ir nokavējumā.",
+            "rule": "§1968 OZ"
+          },
+          {
+            "name": "Nokavējuma procenti",
+            "text": "Kreditors var prasīt likumiskos nokavējuma procentus. Gada likme ir Čehijas Nacionālās bankas repo likme, kas bija spēkā tā kalendārā pusgada pirmajā dienā, kurā sākās nokavējums, plus 8 procentpunkti.",
+            "rule": "§1970 OZ, §2 NVU"
+          },
+          {
+            "name": "Parāda piedziņas izmaksas",
+            "text": "Vismaz 1 200 CZK par katru prasījumu. Prasiet tās tikai no uzņēmumiem.",
+            "rule": "§3 NVU"
+          },
+          {
+            "name": "Jauns termiņš un maksājuma rekvizīti",
+            "text": "Konkrēts datums, līdz kuram maksājumam jāpienāk, un kur to nosūtīt."
+          }
+        ],
+        "pitfalls": [
+          "Procentus skaitiet no nākamās dienas pēc apmaksas termiņa, nevis no atgādinājuma datuma.",
+          "Ja jūsu līgumā noteikta sava procentu likme vai līgumsods, atsaucieties uz līgumu, nevis uz likumisko likmi.",
+          "Neprasiet 1 200 CZK no patērētājiem."
+        ]
+      },
+      "preAction": {
+        "name": "Pirmstiesas brīdinājums",
+        "title": "Pirmstiesas brīdinājuma veidne neapmaksātam rēķinam",
+        "description": "Pirmstiesas brīdinājums (aicinājums izpildīt saistības saskaņā ar Čehijas Civilprocesa kodeksa § 142a). Nosūtiet to vismaz 7 dienas pirms prasības celšanas, citādi varat neatgūt tiesāšanās izdevumus.",
+        "lead": "Pēdējā vēstule pirms vēršanās tiesā: bez tās varat neatgūt tiesāšanās izdevumus.",
+        "when": [
+          "Nosūtiet pirmstiesas brīdinājumu, kad esat nolēmuši parādu piedzīt tiesā.",
+          "Prasītājam, kurš uzvar, ir tiesības uz tiesāšanās izdevumu atlīdzību tikai tad, ja viņš vismaz 7 dienas pirms prasības celšanas nosūtīja atbildētājam aicinājumu izpildīt saistības uz tā piegādes adresi, dzīvesvietu vai juridisko adresi."
+        ],
+        "fields": [
+          {
+            "name": "Skaidrs aicinājums izpildīt saistības",
+            "text": "No vēstules jābūt skaidri redzamam, ko tieši un līdz kuram datumam parādniekam jāsamaksā.",
+            "rule": "§142a/1 OSR"
+          },
+          {
+            "name": "Parādnieka adrese",
+            "text": "Piegādes adrese, dzīvesvieta vai juridiskā adrese. Pārbaudiet to komercreģistrā vai ARES.",
+            "rule": "§142a/1 OSR"
+          },
+          {
+            "name": "Paziņojums par vēršanos tiesā",
+            "text": "Ka gadījumā, ja termiņš paies bez samaksas, jūs celsiet prasību un prasīsiet tiesāšanās izdevumu atlīdzību."
+          },
+          {
+            "name": "Nokavējuma procenti un izmaksas",
+            "text": "Pieskaitiet parāda summai likumiskos nokavējuma procentus un, darījumos starp uzņēmumiem, parāda piedziņas izmaksas.",
+            "rule": "§1970 OZ, §3 NVU"
+          }
+        ],
+        "pitfalls": [
+          "Starp brīdinājuma nosūtīšanu un prasības iesniegšanu jāpaiet vismaz 7 dienām.",
+          "Sūtiet to ierakstītā vēstulē vai uz parādnieka datu kastīti (datová schránka) un saglabājiet nosūtīšanas pierādījumu. Tas jums būs vajadzīgs tiesā.",
+          "Brīdinājumu, kas nosūtīts tikai pa e-pastu, ir grūtāk pierādīt."
+        ]
+      }
     }
   },
   "reminderGenerator": {
@@ -14849,6 +17566,136 @@
     },
     "usePasskey": "Apstiprināt ar piekļuves atslēgu"
   },
+  "paymentAudit": {
+    "title": "Gada maksājumu audits",
+    "intro": "Katrs gada rēķins pretstatā naudai, kas tiešām ienāca caur banku, PayPal, Stripe vai ar karti, kā arī maksājumi, kurus neizskaidro neviens rēķins. Vērts apskatīt pirms nodokļu deklarācijas.",
+    "back": "Atpakaļ uz pārskatiem",
+    "prev": "Iepriekšējais gads",
+    "next": "Nākamais gads",
+    "yearLabel": "Audita gads",
+    "filterLabel": "Filtrēt pēc statusa",
+    "export": "Eksportēt CSV",
+    "noTenant": "Vispirms iestatiet uzņēmumu.",
+    "loadError": "Maksājumu auditu neizdevās ielādēt. Mēģiniet atsvaidzināt lapu.",
+    "noAccess": {
+      "title": "Tikai īpašniekiem un administratoriem",
+      "body": "Maksājumu audits rāda katru uzņēmuma maksājumu kopā ar klientu, tāpēc to var redzēt tikai īpašnieks un administratori."
+    },
+    "cards": {
+      "invoices": "Gada rēķini",
+      "problems": "Jāpārbauda",
+      "underpaid": "Vēl trūkst ({home})",
+      "withoutInvoice": "Maksājumi bez rēķina"
+    },
+    "filter": {
+      "problems": "Jāpārbauda",
+      "all": "Visi"
+    },
+    "status": {
+      "paid": "Apmaksāts",
+      "paidFee": "Apmaksāts, komisija {fee}",
+      "paidFeeShort": "Apmaksāts ar komisiju",
+      "underpaid": "Nepietiekami apmaksāts",
+      "overpaid": "Pārmaksāts",
+      "unpaid": "Neapmaksāts",
+      "manual": "Atzīmēts manuāli, maksājums nav atrasts",
+      "sealed": "Šifrētas summas",
+      "unverified": "Nevar pārbaudīt (trūkst kursa)"
+    },
+    "txStatus": {
+      "no_invoice": "Nav rēķina",
+      "not_issued": "Tikai melnrakstā vai anulētā rēķinā",
+      "ignored": "Ignorēts"
+    },
+    "cols": {
+      "number": "Rēķins",
+      "date": "Datums",
+      "party": "Klients",
+      "payer": "Maksātājs",
+      "currency": "Valūta",
+      "total": "Kopā",
+      "received": "Saņemts",
+      "fee": "Komisijas",
+      "difference": "Starpība",
+      "differenceHome": "Starpība ({home})",
+      "status": "Statuss",
+      "sources": "Avoti",
+      "amount": "Summa",
+      "source": "Avots"
+    },
+    "csv": {
+      "kind": "Veids",
+      "invoice": "Rēķins",
+      "payment": "Maksājums bez rēķina"
+    },
+    "invoices": {
+      "heading": "Rēķini",
+      "empty": "Nav rēķinu ar šo statusu.",
+      "noProblems": "Katrs gada rēķins sakrīt ar ienākušo naudu.",
+      "note": "Apmaksātie rēķini tiek uzskaitīti apmaksas gadā, neapmaksātie – izrakstīšanas gadā. Starpība, ko izskaidro reģistrēta komisija, tiek rādīta kā „apmaksāts ar komisiju”. Maksājums citā valūtā tiek salīdzināts pēc attiecīgās dienas oficiālā kursa ar {percent} % pielaidi."
+    },
+    "transactions": {
+      "heading": "Maksājumi bez rēķina",
+      "intro": "Gada ienākošie maksājumi, kas nav sasaistīti ar izrakstītu rēķinu. Jūsu pašu PayPal pārskaitījumi un valūtas konvertācijas netiek ņemtas vērā.",
+      "empty": "Katram gada ienākošajam maksājumam ir savs rēķins.",
+      "draft": "Melnraksts",
+      "likelyTransfer": "Visticamāk, jūsu pašu pārskaitījums no PayPal"
+    },
+    "sources": {
+      "heading": "Pēc avota",
+      "empty": "Šogad nav ienācis neviens maksājums.",
+      "incoming": "Saņemts",
+      "paired": "Sasaistīts",
+      "withoutInvoice": "Nav rēķina",
+      "ignored": "Ignorēts",
+      "ownMoves": "Pārskaitījumi un konvertācijas",
+      "feesNote": "Komisijas par gada rēķiniem kopā: {fees}."
+    },
+    "sourceNames": {
+      "paypal": "PayPal",
+      "stripe": "Stripe",
+      "wise": "Wise",
+      "revolut": "Revolut",
+      "fio": "Fio",
+      "psd2": "PSD2",
+      "upload": "Augšupielādēts izraksts",
+      "card": "Maksājums ar karti"
+    },
+    "sealed": {
+      "locked": "Audits vēl nav pārbaudījis {count, plural, zero {# rēķinu} one {# rēķinu} other {# rēķinus}} ar šifrētām summām. Atbloķējiet seifu, un šī pārlūkprogramma tos aizpildīs.",
+      "unreadable": "{count, plural, zero {# rēķinu neizdevās atvērt} one {# rēķinu neizdevās atvērt} other {# rēķinus neizdevās atvērt}}, un tiem paliek statuss „Šifrētas summas”.",
+      "failed": "Šifrētos rēķinus ({count}) neizdevās ielādēt. Mēģiniet atsvaidzināt lapu."
+    }
+  },
+  "recordLock": {
+    "label": "Bloķēt piekļuvi",
+    "hint": "Citi neatradīs bloķētu ierakstu sarakstos, meklēšanā, paziņojumos vai izmaiņu vēsturē. Vēlāk to var mainīt tikai tas, kurš bloķēšanu iestatīja, vai uzņēmuma īpašnieks. Ieraksts joprojām tiek ieskaitīts PVN deklarācijās un nodokļu aprēķinos.",
+    "holderOnly": "To var mainīt tikai tas, kurš to bloķēja, vai uzņēmuma īpašnieks.",
+    "levels": {
+      "none": {
+        "invoice": "Nav bloķēts – visi, kas redz rēķinus",
+        "expense": "Nav bloķēts – visi, kas redz izdevumus",
+        "contact": "Nav bloķēts – visi, kas redz kontaktus"
+      },
+      "private": "Tikai es un uzņēmuma īpašnieks",
+      "admin": "Es, uzņēmuma īpašnieks un administratori",
+      "accountant": "Visi, izņemot dalībniekus ar tiesībām tikai lasīt"
+    },
+    "badge": {
+      "private": "Bloķēts – privāts",
+      "admin": "Bloķēts – tikai administratoriem",
+      "accountant": "Bloķēts – paslēpts no dalībniekiem ar tiesībām tikai lasīt"
+    },
+    "locked": "Piekļuve bloķēta",
+    "opened": "Bloķēšana noņemta",
+    "failed": "Neizdevās saglabāt",
+    "errors": {
+      "visibility_owner_only": "To var mainīt tikai tas, kurš iestatīja bloķēšanu, vai uzņēmuma īpašnieks.",
+      "visibility_would_hide": "Tad jūs vairs neredzētu šo ierakstu.",
+      "record_read_only": "Šo ierakstu varat tikai skatīt: rediģēt drīkstat tikai savus ierakstus."
+    },
+    "filingNeedsFullView": "Deklarāciju aprēķina no visiem uzņēmuma dokumentiem, un daži no tiem jums nav redzami (jūs redzat tikai savus vai tie ir bloķēti). To var sagatavot uzņēmuma īpašnieks vai dalībnieks ar pilnu piekļuvi."
+  },
   "oauthConsent": {
     "title": "Pievienot lietotni",
     "heading": "Savienot {app} ar Billanta",
@@ -14939,6 +17786,41 @@
       "title": "Piemēri",
       "node": "Node.js (18 vai jaunāka versija), izmantojot iebūvēto fetch:",
       "curl": "Tas pats ar curl:"
+    }
+  },
+  "adminOAuthClients": {
+    "title": "Platformas lietotnes",
+    "description": "Lietotnes, kas var piedāvāt „Savienot ar Billanta”. Lietotnes tiek izslēgtas, nekad dzēstas.",
+    "loadError": "Neizdevās ielādēt lietotnes.",
+    "new": "Reģistrēt lietotni",
+    "newTitle": "Jauna lietotne",
+    "editTitle": "Rediģēt lietotni",
+    "edit": "Rediģēt",
+    "rotate": "Jauns noslēpums",
+    "disable": "Izslēgt",
+    "enable": "Ieslēgt",
+    "disabled": "(izslēgta)",
+    "public": "publiska lietotne, bez noslēpuma",
+    "empty": "Neviena lietotne vēl nav reģistrēta.",
+    "cancel": "Atcelt",
+    "save": "Saglabāt",
+    "saved": "Saglabāts.",
+    "created": "Lietotne reģistrēta: {clientId}",
+    "saveFailed": "Nav saglabāts: {error}",
+    "confirmDisable": "Izslēgt {name}? Visi tās tokeni uzreiz pārstās darboties.",
+    "confirmRotate": "Izveidot jaunu noslēpumu lietotnei {name}? Pašreizējais uzreiz pārstās darboties.",
+    "secretTitle": "Klienta noslēpums – {clientId}",
+    "secretWarning": "Nokopējiet to tagad un droši nosūtiet izstrādātājam. Tas vairs netiks parādīts.",
+    "copy": "Kopēt",
+    "done": "Gatavs",
+    "fields": {
+      "name": "Lietotājiem rādītais nosaukums",
+      "homepage": "Tīmekļa vietne",
+      "redirectUris": "Novirzīšanas URI",
+      "redirectUrisHint": "Pa vienam rindā. Jāsakrīt precīzi. Tikai https vai http uz localhost.",
+      "confidential": "Servera lietotne ar klienta noslēpumu",
+      "confidentialHint": "Neatzīmējiet mobilajai vai pārlūka lietotnei, kas nevar glabāt noslēpumu.",
+      "scopes": "Tvērumi, ko lietotne drīkst pieprasīt"
     }
   },
   "changelog": {
@@ -15047,6 +17929,171 @@
       "voting_closed": "Balsošana par šo ierakstu ir slēgta.",
       "not_signed_in": "Lūdzu, vispirms piesakieties."
     }
+  },
+  "adminChangelog": {
+    "title": "Izmaiņu žurnāls",
+    "description": "Katrai izmaiņai ir viena rinda katrā valodā ar kopīgu sērijas atslēgu. Publicējot pirmo rindu, tā tiek nosūtīta uz Discord, ja ir iestatīts webhook.",
+    "new": "Jauns ieraksts",
+    "empty": "Ierakstu vēl nav.",
+    "announced": "paziņots Discord",
+    "addTranslation": "Pievienot tulkojumu",
+    "published": "Publicēts",
+    "draft": "Melnraksts",
+    "editTitle": "Rediģēt ierakstu",
+    "fields": {
+      "locale": "Valoda",
+      "kind": "Veids",
+      "publishedAt": "Publicēšanas datums",
+      "slug": "Slug (URL)",
+      "seriesKey": "Sērijas atslēga",
+      "title": "Virsraksts",
+      "body": "Teksts (Markdown)"
+    },
+    "seriesHint": "Vienas izmaiņas tulkojumiem ir kopīga sērijas atslēga. Ja atslēga ir tukša, tiek izmantots slug.",
+    "edit": "Rediģēt",
+    "preview": "Priekšskatījums",
+    "bodyHint": "Markdown, tāpat kā blogā. Pirmā rindkopa ir fragments, ko rāda lietotnē.",
+    "save": "Saglabāt",
+    "saved": "Saglabāts.",
+    "publish": "Publicēt",
+    "publishedToast": "Publicēts.",
+    "unpublish": "Atcelt publicēšanu",
+    "unpublished": "Publicēšana atcelta.",
+    "delete": "Dzēst",
+    "deleteConfirm": "Dzēst šo rindu? To nevar atsaukt.",
+    "deleted": "Dzēsts.",
+    "announcedHint": "Šī izmaiņa jau ir paziņota Discord.",
+    "notAnnouncedHint": "Vēl nav publicēts Discord (webhook nav iestatīts vai publicēšana neizdevās).",
+    "errors": {
+      "generic": "Neizdevās saglabāt.",
+      "slug_taken": "Šis slug šajā valodā jau pastāv.",
+      "series_locale_taken": "Šai sērijai jau ir rinda šajā valodā."
+    }
+  },
+  "adminFeedback": {
+    "title": "Atsauksmes",
+    "description": "Apstipriniet idejas publiskajam dēlim, lasiet kļūdu ziņojumus un iestatiet statusus. Pārvietojot vienumu uz Plānots, Paveikts vai Noraidīts, autors vienreiz saņem e-pastu, ja vien nav to izslēdzis.",
+    "filter": "Filtrēt pēc pārbaudes",
+    "filters": {
+      "pending": "Jāpārbauda",
+      "approved": "Apstiprināti",
+      "rejected": "Noraidīti",
+      "all": "Visi"
+    },
+    "empty": "Šeit nekā nav.",
+    "reviewed": {
+      "pending": "Atkal pārbaudē.",
+      "approved": "Apstiprināts.",
+      "rejected": "Noraidīts."
+    },
+    "votes": "{n, plural, zero {# balsu} one {# balss} other {# balsis}}",
+    "author": "Autors",
+    "page": "Lapa",
+    "mailed": "E-pasts nosūtīts par statusu",
+    "approve": "Publicēt",
+    "accept": "Pieņemt",
+    "reject": "Noraidīt",
+    "delete": "Dzēst",
+    "deleteConfirm": "Dzēst šo vienumu un tā balsis?",
+    "deleted": "Dzēsts.",
+    "bugPrivate": "Kļūdu ziņojumi nekad netiek rādīti publiski, pat ne pēc pieņemšanas.",
+    "status": "Statuss",
+    "note": "Komandas piezīme (publiska)",
+    "saveStatus": "Saglabāt statusu",
+    "statusSaved": "Statuss saglabāts.",
+    "statusSavedMailed": "Statuss saglabāts, un autoram nosūtīts e-pasts.",
+    "mailHint": "Autors saņem ne vairāk kā vienu e-pastu par katru statusu.",
+    "errors": {
+      "generic": "Darbība neizdevās."
+    }
+  },
+  "adminSiteBanner": {
+    "title": "Vietnes paziņojums",
+    "description": "Viens paziņojums tīmekļa vietnes un lietotnes augšdaļā. Apmeklētāji to var aizvērt; tas parādās atkal, kad mainās teksts vai derīguma termiņš.",
+    "live": "Paziņojums pašlaik tiek rādīts.",
+    "hidden": "Paziņojums pašlaik netiek rādīts.",
+    "fields": {
+      "enabled": "Rādīt paziņojumu",
+      "preset": "Sagatavots teksts",
+      "severity": "Krāsa",
+      "at": "Apkopes laiks",
+      "customText": "Savs teksts",
+      "expiresAt": "Paslēpt pēc"
+    },
+    "presets": {
+      "none": "Nav (tikai savs teksts)",
+      "maintenance": "Plānota apkope",
+      "incident": "Tehniskas problēmas",
+      "new_feature": "Jauna funkcija"
+    },
+    "severities": {
+      "info": "Informācija",
+      "warn": "Brīdinājums",
+      "err": "Darbības traucējumi"
+    },
+    "customTextHint": "Tiek rādīts nemainīts visās valodās, tāpēc rakstiet čehu un angļu valodā vai izmantojiet tikai sagatavoto tekstu.",
+    "expiresHint": "Ja tukšs, tiek rādīts, līdz to izslēdzat.",
+    "preview": "Priekšskatījums",
+    "previewEmpty": "Izvēlieties sagatavotu tekstu vai uzrakstiet savu.",
+    "save": "Saglabāt",
+    "savedLive": "Saglabāts. Paziņojums tiek rādīts.",
+    "savedHidden": "Saglabāts. Paziņojums netiek rādīts.",
+    "errors": {
+      "generic": "Neizdevās saglabāt.",
+      "empty_banner": "Ieslēgtam paziņojumam vajadzīgs sagatavots vai savs teksts.",
+      "maintenance_needs_time": "Norādiet apkopes laiku."
+    }
+  },
+  "nationalEInvoice": {
+    "fatturapa": "FatturaPA (Itālija)",
+    "fatturapaHint": "XML Itālijas SdI sistēmai. To augšupielādējat paši portālā Fatture e Corrispettivi.",
+    "roEfactura": "e-Factura (Rumānija)",
+    "roEfacturaHint": "XML Rumānijas RO e-Factura sistēmai. To augšupielādējat paši SPV (ANAF).",
+    "supplyQuestion": "Jūs izrakstāt rēķinu par pakalpojumiem vai precēm?",
+    "supplyHint": "Rēķinam uz ārzemēm bez Itālijas PVN nepieciešams Natura kods, kas pakalpojumiem un precēm atšķiras.",
+    "services": "Pakalpojumi",
+    "goods": "Preces",
+    "contactSection": "E-rēķini (Itālija)",
+    "contactHint": "SDI kods vai PEC norāda SdI, kur piegādāt rēķinu. Bez tiem klients to atradīs savā portālā. Privātpersonai nepieciešams codice fiscale.",
+    "codiceFiscale": "Codice fiscale",
+    "sdiCode": "SDI kods",
+    "party": {
+      "supplier": "Piegādātājs",
+      "customer": "Klients"
+    },
+    "errors": {
+      "generic": "Failu neizdevās izveidot.",
+      "country_not_supported": "Šis fails paredzēts tikai uzņēmumiem no attiecīgās valsts.",
+      "no_lines": "Dokumentā nav pozīciju.",
+      "number_without_digit": "Dokumenta numurā jābūt vismaz vienam ciparam.",
+      "number_too_long": "Dokumenta numurs ir pārāk garš.",
+      "currency_invalid": "Dokumenta valūta nav derīgs ISO kods.",
+      "exchange_rate_missing": "Dokumentam ārvalstu valūtā nav valūtas kursa pret jūsu pamatvalūtu.",
+      "preceding_missing": "Kredītrēķins neatsaucas uz rēķinu, ko tas labo.",
+      "public_administration": "Sešu rakstzīmju SDI kods pieder valsts iestādei. Rēķinus tām (FPA12) mēs pagaidām neveidojam.",
+      "sdi_code_invalid": "Klienta SDI kodā jābūt 7 burtiem vai cipariem.",
+      "domestic_reverse_charge": "Iekšzemes apgrieztā PVN maksāšanas kārtība (N6 kodi) pagaidām netiek atbalstīta.",
+      "zero_rate_natura": "Pozīcijai ar 0 % PVN Itālijas klientam nepieciešams atbrīvojuma iemesls (Natura kods), ko mēs pagaidām neprasām.",
+      "note_too_long": "Piezīme dokumentā ir garāka par 300 rakstzīmēm.",
+      "party_street_missing": "{party}: adresē trūkst ielas.",
+      "party_city_missing": "{party}: adresē trūkst pilsētas.",
+      "party_country_missing": "{party}: adresē trūkst valsts.",
+      "party_cap_invalid": "{party}: Itālijas pasta indeksā (CAP) ir 5 cipari.",
+      "party_codice_fiscale_invalid": "{party}: codice fiscale nav derīgs.",
+      "party_street_too_long": "{party}: iela ir garāka par 150 rakstzīmēm.",
+      "party_city_too_long": "{party}: pilsēta ir garāka par 50 rakstzīmēm.",
+      "party_postal_code_too_long": "{party}: pasta indekss ir garāks par 20 rakstzīmēm.",
+      "party_county_unknown": "{party}: pēc Rumānijas pasta indeksa nevar noteikt apgabalu. Ievadiet sešciparu pasta indeksu.",
+      "party_name_missing": "{party}: trūkst nosaukuma.",
+      "party_name_too_long": "{party}: nosaukums ir garāks par 200 rakstzīmēm.",
+      "party_id_missing": "{party}: nav PVN numura vai reģistrācijas numura. Privātpersonu kontaktā atzīmējiet kā privātpersonu; Itālijā pievienojiet codice fiscale.",
+      "party_is_supplier": "{party}: PVN numurs ir tāds pats kā piegādātājam.",
+      "party_vat_missing": "{party}: trūkst PVN numura (Itālijā – 11 ciparu Partita IVA).",
+      "party_tax_id_missing": "{party}: nav ne PVN numura, ne reģistrācijas numura (CUI)."
+    },
+    "leitweg": "Leitweg-ID",
+    "leitwegHint": "Identifikators, ar kuru Vācijas valsts iestāde saņem e-rēķinus (XRechnung, ZUGFeRD). Tas norādīts iestādes pasūtījumā. Uzņēmumiem atstājiet tukšu.",
+    "leitwegInvalid": "Šim Leitweg-ID ir nepareizs formāts vai kontrolcipari (piem., 04011000-1234512345-06)."
   },
   "countrySample": {
     "title": "Rēķina paraugs citām valstīm",
@@ -15581,6 +18628,31 @@
     "line": "{rates} · {currency}",
     "breadcrumb": "Navigācijas ceļš"
   },
+  "usSalesTax": {
+    "title": "Pārdošanas nodoklis ASV: kad jāreģistrējas",
+    "intro": "ASV nav federālā PVN. Katrs štats nosaka savu pārdošanas nodokli (sales tax), un pilsētas un apgabali bieži pieskaita arī savu likmi. Nodoklis jāiekasē tikai tajos štatos, kur jums ir nexus, t. i., pietiekami cieša saikne ar štatu.",
+    "nexus": "Kopš Augstākās tiesas lēmuma lietā South Dakota v. Wayfair (2018) pārdevējam, kuram štatā nav ne biroja, ne darbinieku, tur tik un tā var rasties nexus, tiklīdz pārdevumi šajā štatā pārsniedz noteiktu slieksni. To sauc par ekonomisko nexus.",
+    "wayfairLink": "Izlasīt lēmumu",
+    "period": "Katrā štatā atšķiras, kas tiek uzskatīts par pārdevumiem (bruto, mazumtirdzniecības vai ar nodokli apliekamie pārdevumi), un arī periods, par kuru slieksni mēra (iepriekšējais vai tekošais kalendārais gads vai pēdējie 12 mēneši). Tabulā periods nav norādīts, tāpēc pārbaudiet to štatā. Uztveriet slieksni kā signālu, ka laiks pārbaudīt, nevis kā galīgo atbildi.",
+    "tableTitle": "Ekonomiskā nexus sliekšņi pa štatiem",
+    "stateCol": "Štats",
+    "salesCol": "Pārdevumi",
+    "countCol": "Darījumi",
+    "notesCol": "Piezīmes",
+    "count": "{n} darījumi",
+    "noCount": "Nav darījumu skaita kritērija",
+    "bothNeeded": "Jāizpilda abi kritēriji.",
+    "countDropped": "No {date} darījumu skaita kritērija nav.",
+    "localOnly": "Nav štata pārdošanas nodokļa, tikai vietējais nodoklis.",
+    "measures": "Ieskaita:",
+    "noTaxTitle": "Štati bez štata pārdošanas nodokļa",
+    "noTax": "Štatos {states} nav štata pārdošanas nodokļa. Aļaskā gan ir vietējais pārdošanas nodoklis, tāpēc tā ir iekļauta tabulā augstāk.",
+    "billantaTitle": "Ko Billanta dara ar ASV pārdošanas nodokli",
+    "billantaRate": "Pārdošanas nodokļa likmi rēķinā ievadāt paši, un rēķinā nodoklis tiek parādīts atsevišķā rindā.",
+    "billantaSummary": "Sadaļā Pārskati ir pārdošanas nodokļa kopsavilkums pa likmēm, kā tās ievadījāt, lai atvieglotu deklarācijas aizpildīšanu. Tas nesadala nodokli pa štatiem, jo Billanta katrai rēķina pozīcijai štatu neglabā.",
+    "billantaNot": "Billanta jums nepasaka, kur jums ir nexus, nereģistrē jūs nevienā štatā un nedeklarē un nemaksā pārdošanas nodokli jūsu vietā. Tas paliek jūsu vai jūsu grāmatveža ziņā.",
+    "dataNote": "Sliekšņi ņemti no nodokļu programmatūras izstrādātāju kopsavilkumiem, kas savstarpēji salīdzināti, nevis no katra štata nodokļu iestādes. Pēdējoreiz pārbaudīts {date}. Noteikumi mainās, tāpēc pirms reģistrēšanās vai nodokļa iekasēšanas pārtraukšanas pārliecinieties štatā."
+  },
   "recurring": {
     "title": "Periodiskie rēķini",
     "lead": "Rēķini, kas atkārtojas pēc grafika. Katrā reizē tiek izveidots melnraksts jūsu pārbaudei vai arī rēķins tiek izrakstīts un nosūtīts klientam pa e-pastu – kā izvēlaties.",
@@ -15722,6 +18794,153 @@
       }
     }
   },
+  "adminInsights": {
+    "title": "Billanta statistika",
+    "description": "Tikai īpašniekam. Kopsummas un uzņēmumu saraksts bez rēķinu satura un kontaktiem.",
+    "loadError": "Neizdevās ielādēt statistiku.",
+    "rateLimited": "Pārāk daudz ielāžu. Mēģiniet vēlreiz pēc dažām minūtēm.",
+    "never": "nekad",
+    "generatedAt": "Stāvoklis uz {at}",
+    "stepUp": {
+      "title": "Apstipriniet, ka tas esat jūs",
+      "text": "Šajā lapā redzami visu uzņēmumu dati, tāpēc vispirms lūdzam vēlreiz apstiprināt jūsu identitāti.",
+      "failed": "Pārbaude neizdevās.",
+      "button": "Pārbaudīt un parādīt"
+    },
+    "stats": {
+      "users": "Lietotāji",
+      "companies": "Uzņēmumi",
+      "demoCompanies": "Demo netiek skaitīti: {n}",
+      "paying": "Maksājošie",
+      "trials": "Izmēģinājumā",
+      "pastDue": "Kavēts maksājums",
+      "mrr": "MRR (aplēse)",
+      "mrrNote": "Cenrāža cenas, katrai valūtai atsevišķi, bez atlaidēm.",
+      "conversion": "Maksājošo daļa",
+      "conversionHint": "{paying} no {companies} uzņēmumiem"
+    },
+    "paying": {
+      "title": "Maksājošie uzņēmumi pa plāniem",
+      "plan": "Plāns",
+      "currency": "Valūta",
+      "source": "Maksājums",
+      "companies": "Uzņēmumi",
+      "card": "Karte",
+      "prepaid": "Priekšapmaksa",
+      "empty": "Maksājošu uzņēmumu vēl nav."
+    },
+    "signups": {
+      "title": "Reģistrācijas pa nedēļām",
+      "note": "Pēdējās {weeks} nedēļas, jauni uzņēmumi (un lietotāji).",
+      "row": "{companies} / {users}",
+      "range": "Periods",
+      "weeks": "Nedēļas: {n}"
+    },
+    "invoices": {
+      "title": "Izrakstītie rēķini pa mēnešiem",
+      "note": "Tikai skaits, bez summām. Demo uzņēmumi nav iekļauti."
+    },
+    "countries": {
+      "title": "Uzņēmumu valstis",
+      "empty": "Nav uzņēmumu.",
+      "note": "Noklikšķiniet uz valsts, lai filtrētu klientu sarakstu."
+    },
+    "customers": {
+      "title": "Klienti",
+      "note": "Noklikšķiniet uz kolonnas virsraksta, lai kārtotu, un uz rindas, lai redzētu detaļas. E-pasti ir maskēti.",
+      "company": "Uzņēmums",
+      "plan": "Plāns",
+      "created": "Izveidots",
+      "trialEnds": "Izmēģinājums beidzas",
+      "lastLogin": "Pēdējā pieteikšanās",
+      "lastActivity": "Pēdējā aktivitāte",
+      "users": "Lietotāji",
+      "invoices": "Rēķini",
+      "owner": "Īpašnieks",
+      "verified": "apstiprināts",
+      "unverified": "neapstiprināts",
+      "source": "Avots",
+      "ownerLastLogin": "pieteikšanās",
+      "ownerLastActivity": "aktivitāte",
+      "dormant": "Neaktīvs",
+      "dormantHint": "Izmēģinājumā bez aktivitātes 7 dienas vai ilgāk.",
+      "empty": "Nav klientu.",
+      "prev": "← Iepriekšējā",
+      "next": "Nākamā →",
+      "page": "{page}. lapa",
+      "pages": "Klientu lapas",
+      "search": "Meklēt",
+      "searchPlaceholder": "Uzņēmums, e-pasts, valsts vai avots",
+      "searchLabel": "Meklēt klientus",
+      "clear": "Notīrīt filtrus",
+      "showing": "{from}–{to} no {total}",
+      "filteredOf": "atlasīti no {n}",
+      "pageOf": "{page}. lapa no {pages}",
+      "allPlans": "Visi plāni",
+      "planLabel": "Plāns",
+      "truncated": "Sarakstā ir tikai {n} jaunākie uzņēmumi."
+    },
+    "status": {
+      "paying": "Maksā",
+      "past_due": "Kavēts maksājums",
+      "trial": "Izmēģinājums",
+      "free": "Bezmaksas"
+    },
+    "plans": {
+      "free": "Free",
+      "start": "Start",
+      "plus": "Plus",
+      "business": "Business"
+    },
+    "nav": {
+      "title": "Citi rīki",
+      "pending": "Gaida: {n}"
+    },
+    "cards": {
+      "title": "Ātrie filtri",
+      "note": "Noklikšķiniet uz kartītes, lai zemāk parādītu tikai šos uzņēmumus. Noklikšķiniet vēlreiz, lai filtru noņemtu.",
+      "paying": "Maksājošie",
+      "past_due": "Kavēts maksājums",
+      "trial": "Izmēģinājumā",
+      "free": "Bezmaksas",
+      "dormant": "Neaktīvi izmēģinājumi",
+      "trial_ending": "Izmēģinājums beidzas 7 dienu laikā",
+      "new30": "Jauni 30 dienās",
+      "active7": "Aktīvi 7 dienās",
+      "inactive30": "Bez aktivitātes 30 dienas",
+      "no_invoices": "Nav izrakstīts neviens rēķins",
+      "unverified": "Īpašnieka e-pasts nav apstiprināts"
+    },
+    "mrrByPlan": {
+      "title": "MRR pa plāniem",
+      "note": "Tā pati aplēse kā augstāk, sadalīta pa plāniem.",
+      "empty": "Maksājošu uzņēmumu vēl nav."
+    },
+    "revenue": {
+      "title": "Saņemtie maksājumi pa mēnešiem",
+      "note": "Pēdējie 12 mēneši, bez PVN, katra valūta atsevišķi. Maksājumi caur Paddle pagaidām nav iekļauti.",
+      "month": "Mēnesis",
+      "currency": "Valūta",
+      "card": "Karte (Stripe)",
+      "transfer": "Bankas pārskaitījums",
+      "payments": "Maksājumi",
+      "amount": "Summa",
+      "empty": "Maksājumi vēl nav saņemti."
+    },
+    "sources": {
+      "title": "Reģistrāciju avoti",
+      "note": "No kurienes atnāca uzņēmumu īpašnieki, top 10. Noklikšķiniet uz avota, lai to meklētu.",
+      "unknown": "nezināms"
+    },
+    "detail": {
+      "show": "Rādīt detaļas",
+      "ageLabel": "Vecums",
+      "trialLeftLabel": "Atlicis izmēģinājuma",
+      "days": "{n, plural, zero {# dienu} one {# diena} other {# dienas}}",
+      "invoicesPerUser": "Rēķini uz lietotāju",
+      "notLoaded": "Pilns e-pasts, papildinājumi un aktivitāšu vēsture šeit apzināti netiek ielādēti. Šie dati paliek pie katra uzņēmuma."
+    }
+  },
   "turnstile": {
     "loadFailed": "Robotu pārbaudi neizdevās ielādēt. Izslēdziet satura bloķēšanu šai lapai vai izmēģiniet citu tīklu.",
     "missing": "Pārbaude, ka neesat robots, netika palaista. Iespējams, to bloķē pārlūka paplašinājums – izslēdziet to šai lapai un mēģiniet vēlreiz.",
@@ -15741,6 +18960,125 @@
     "rateLimited": "Nosūtīts pārāk daudz saišu. Mēģiniet vēlreiz pēc stundas.",
     "failed": "Saiti neizdevās nosūtīt. Mēģiniet vēlāk.",
     "dismiss": "Aizvērt"
+  },
+  "accounting": {
+    "title": "Divkāršā ieraksta grāmatvedība",
+    "intro": "Žurnāls, virsgrāmata un apgrozījuma pārskats, kas veidots no jūsu rēķiniem, izdevumiem un sasaistītajiem maksājumiem. Priekšskatījums.",
+    "back": "Atpakaļ uz pārskatiem",
+    "noTenant": "Vispirms izvēlieties uzņēmumu.",
+    "loadError": "Grāmatvedību neizdevās ielādēt. Lūdzu, mēģiniet vēlreiz.",
+    "enable": {
+      "title": "Ieslēgt grāmatvedību",
+      "body": "Mēs izveidosim kontu plānu pēc Čehijas standarta kontu plāna, un jūs varēsiet grāmatot savus dokumentus žurnālā. Jūsu rēķini un izdevumi nemainās.",
+      "button": "Ieslēgt",
+      "managersOnly": "To var ieslēgt uzņēmuma īpašnieks vai administrators."
+    },
+    "unavailable": {
+      "title": "Vēl nav pieejams",
+      "body": "Divkāršā ieraksta grāmatvedība ir priekšskatījumā atsevišķiem Čehijas uzņēmumiem, kas kārto grāmatvedību CZK."
+    },
+    "disable": {
+      "button": "Izslēgt grāmatvedību",
+      "confirm": "Paslēpt grāmatvedību? Iegrāmatotie ieraksti tiek saglabāti un atkal parādīsies, kad to ieslēgsiet."
+    },
+    "sync": {
+      "button": "Grāmatot dokumentus",
+      "running": "Grāmato…",
+      "done": "Iegrāmatoti: {posted}, stornēti: {reversed}, bez izmaiņām: {unchanged}.",
+      "skipped": "{count, plural, zero {# dokumentus vēl nevar iegrāmatot:} one {# dokumentu vēl nevar iegrāmatot:} other {# dokumentus vēl nevar iegrāmatot:}}",
+      "hint": "Droši var palaist atkārtoti. Mainītam dokumentam tiek izveidots storno un jauns ieraksts; esošie ieraksti nekad netiek laboti."
+    },
+    "sources": {
+      "invoice": "Rēķins",
+      "expense": "Izdevumi",
+      "bank_transaction": "Maksājums",
+      "cash_payment": "Skaidra nauda"
+    },
+    "reasons": {
+      "amounts_sealed": "summas ir šifrētas",
+      "rate_unavailable": "nav ČNB valūtas kursa",
+      "needs_review": "gaida pārbaudi",
+      "currency_mismatch": "maksājuma valūta atšķiras no dokumenta valūtas",
+      "unsupported_document": "šis dokumenta veids netiek grāmatots",
+      "missing_date": "dokumentam nav datuma"
+    },
+    "lock": {
+      "label": "Slēgt periodu līdz",
+      "button": "Slēgt",
+      "confirm": "Slēgt grāmatvedību līdz {date}? Slēgšanu nevar pārcelt atpakaļ. Vēlākas korekcijas tiks iegrāmatotas pirmajā atvērtajā dienā.",
+      "current": "Slēgts līdz {date}",
+      "none": "Neviens periods nav slēgts",
+      "hint": "Slēgtam periodam nekas netiek pievienots. Vecāku dokumentu korekcijas tiek iegrāmatotas pirmajā atvērtajā dienā."
+    },
+    "viewsLabel": "Pārskati",
+    "views": {
+      "journal": "Žurnāls",
+      "ledger": "Virsgrāmata",
+      "trial": "Apgrozījuma pārskats",
+      "accounts": "Kontu plāns"
+    },
+    "range": {
+      "from": "No",
+      "to": "Līdz",
+      "account": "Konts",
+      "show": "Rādīt"
+    },
+    "empty": "Šajā periodā nav ierakstu.",
+    "reversed": "stornēts",
+    "prev": "Iepriekšējā",
+    "next": "Nākamā",
+    "pageOf": "{page}. lapa no {pages}",
+    "opening": "Sākuma atlikums",
+    "turnoverAndClosing": "Apgrozījums un beigu atlikums",
+    "unbalanced": "Debeta un kredīta apgrozījums nesakrīt. Lūdzu, paziņojiet mums.",
+    "total": "Kopā",
+    "cols": {
+      "number": "Nr.",
+      "date": "Datums",
+      "text": "Teksts",
+      "debitAccount": "Debets",
+      "creditAccount": "Kredīts",
+      "amount": "Summa (CZK)",
+      "account": "Konts",
+      "debit": "Debets",
+      "credit": "Kredīts",
+      "balance": "Atlikums",
+      "name": "Nosaukums",
+      "opening": "Sākumā",
+      "closing": "Beigās",
+      "kind": "Veids"
+    },
+    "accounts": {
+      "code": "Konta numurs",
+      "name": "Nosaukums",
+      "add": "Pievienot kontu",
+      "addTitle": "Jūsu analītiskais konts",
+      "addHint": "Ievadiet sintētisko kontu un sufiksu, piemēram, 518.010. Grāmatošanā pagaidām joprojām tiek izmantoti noklusējuma konti.",
+      "deactivate": "Izslēgt",
+      "activate": "Ieslēgt"
+    },
+    "kinds": {
+      "A": "aktīvs",
+      "P": "pasīvs",
+      "N": "izdevumi",
+      "V": "ieņēmumi",
+      "Z": "noslēguma",
+      "U": "ārpusbilances"
+    },
+    "errors": {
+      "accounting_disabled": "Grāmatvedība nav ieslēgta.",
+      "accounting_unavailable": "Šim uzņēmumam grāmatvedība vēl nav pieejama.",
+      "period_lock_backwards": "Slēgšanu nevar pārcelt uz agrāku dienu.",
+      "period_lock_future": "Slēgt var tikai dienu, kas jau ir beigusies.",
+      "period_locked": "Šis periods ir slēgts.",
+      "invalid_account": "Pārbaudiet konta numuru un nosaukumu.",
+      "invalid_date": "Nederīgs datums.",
+      "invalid_range": "Nederīgs periods vai konta numurs.",
+      "unknown_synthetic_account": "Kontu plānā nav šāda sintētiskā konta.",
+      "account_code_taken": "Konts ar šo numuru jau pastāv.",
+      "account_not_found": "Konts nav atrasts.",
+      "generic": "Kaut kas nogāja greizi. Lūdzu, mēģiniet vēlreiz."
+    }
   },
   "paddleCheckout": {
     "title": "Droša apmaksa",
