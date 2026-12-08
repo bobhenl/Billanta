@@ -8207,6 +8207,128 @@
       }
     }
   },
+  "reports": {
+    "pageTitle": "Ataskaitos",
+    "exportsLink": "Eksportai buhalteriams ir institucijoms →",
+    "noTenant": "Pirmiausia nustatykite įmonę ar veiklą.",
+    "loadError": "Nepavyko įkelti ataskaitos.",
+    "title": "Laikotarpio apžvalga",
+    "hint": "Be PVM, palyginti su tokios pat trukmės ankstesniu laikotarpiu",
+    "openReports": "Išsamios ataskaitos →",
+    "from": "Nuo",
+    "to": "Iki",
+    "vsPrevious": "palyginti su ankstesniu",
+    "paidCount": "Apmokėta sąskaitų: {count}",
+    "days": "{count, number} d.",
+    "exportCsv": "Eksportas buhalteriui (CSV)",
+    "exportHint": "Pasirinkto laikotarpio ir filtrų dokumentai, paruošti Excel. Laikotarpis nustatomas pagal apmokestinimo datą.",
+    "docCount": "Dokumentų: {count}",
+    "inCurrency": "Sumos valiuta {currency}, neperskaičiuotos.",
+    "converted": "Kitos valiutos dokumentų, perskaičiuotų į {home} dokumente išsaugotu kursu: {count}.",
+    "missingRate": "Kitos valiutos dokumentų be išsaugoto kurso, todėl neįtrauktų: {count}.",
+    "expensesUnfiltered": "Išlaidos filtruojamos tik pagal valiutą, kiti filtrai joms netaikomi.",
+    "outstandingHint": "Neapmokėta ir pradelsta: su PVM, iš laikotarpio dokumentų, atėmus dalinius mokėjimus.",
+    "byCurrency": "Pajamos pagal valiutą",
+    "noRate": "nėra kurso",
+    "chartKind": {
+      "label": "Diagramos tipas",
+      "bars": "Stulpeliai",
+      "line": "Linija",
+      "area": "Plotas"
+    },
+    "filters": {
+      "label": "Filtrai",
+      "currency": "Valiuta",
+      "allCurrencies": "Visos valiutos (valiuta {home})",
+      "language": "Dokumento kalba",
+      "allLanguages": "Visos kalbos",
+      "customer": "Klientas",
+      "allCustomers": "Visi klientai",
+      "type": "Dokumento tipas",
+      "allTypes": "Visi tipai",
+      "status": "Būsena",
+      "allStatuses": "Visos būsenos",
+      "clear": "Išvalyti filtrus"
+    },
+    "docTypes": {
+      "invoice": "Sąskaitos faktūros",
+      "proforma": "Išankstinės sąskaitos",
+      "credit_note": "Kreditinės sąskaitos"
+    },
+    "statuses": {
+      "paid": "Apmokėta",
+      "unpaid": "Neapmokėta",
+      "overdue": "Pradelsta",
+      "cancelled": "Anuliuota"
+    },
+    "pies": {
+      "customers": "Pajamos pagal klientą",
+      "currencies": "Pajamos pagal valiutą",
+      "types": "Dokumentai pagal tipą (su PVM)",
+      "payment": "Apmokėta ir neapmokėta (su PVM)",
+      "empty": "Šiuo laikotarpiu nieko nėra.",
+      "others": "Kiti",
+      "unpaidNotDue": "Neapmokėta, terminas dar nesuėjo"
+    },
+    "topCustomers": "Didžiausi laikotarpio klientai",
+    "customerMeta": "Sąskaitų: {count} · {share} %",
+    "presets": {
+      "thisMonth": "Šis mėnuo",
+      "lastMonth": "Praėjęs mėnuo",
+      "thisQuarter": "Šis ketvirtis",
+      "lastQuarter": "Praėjęs ketvirtis",
+      "thisYear": "Šie metai",
+      "lastYear": "Praėję metai",
+      "last12": "12 mėnesių",
+      "all": "Visas laikas"
+    },
+    "grain": {
+      "day": "pagal dieną",
+      "week": "pagal savaitę",
+      "month": "pagal mėnesį"
+    },
+    "kpi": {
+      "revenue": "Pajamos",
+      "expenses": "Išlaidos",
+      "profit": "Pelnas",
+      "collected": "Gauti mokėjimai",
+      "invoiceCount": "Išrašytos sąskaitos",
+      "averageInvoice": "Vidutinė sąskaita",
+      "vat": "Pardavimo PVM",
+      "daysToPay": "Vidutinis apmokėjimo laikas",
+      "outstanding": "Neapmokėta",
+      "overdue": "Pradelsta",
+      "customers": "Klientai",
+      "newCustomers": "Nauji klientai"
+    },
+    "customize": {
+      "button": "Pritaikyti",
+      "title": "Ataskaitos rodikliai",
+      "recommendedTitle": "Rekomenduojama pagal tai, ką naudojate",
+      "noVat": "Nesate PVM mokėtojas, todėl PVM paslėptas.",
+      "noVatIdentified": "Esate identifikuotas asmuo be atvirkštinio apmokestinimo sąskaitų, todėl PVM paslėptas.",
+      "noExpenses": "Išlaidų dar neįrašyta, todėl išlaidos ir pelnas paslėpti.",
+      "allRelevant": "Rodoma viskas, kas jums taikoma.",
+      "noExpensesHint": "Išlaidų dar neįrašyta",
+      "reset": "Atkurti rekomenduojamus",
+      "cancel": "Atšaukti",
+      "save": "Išsaugoti",
+      "saved": "Išsaugota",
+      "failed": "Nepavyko išsaugoti: {reason}",
+      "notUsed": "dar nenaudojama",
+      "notVatPayer": "ne PVM mokėtojas",
+      "moveUp": "Perkelti anksčiau",
+      "moveDown": "Perkelti vėliau",
+      "dragToReorder": "Vilkite, kad pakeistumėte tvarką"
+    },
+    "flatTaxLink": "Ar apsimoka fiksuotas mokestis? →",
+    "taxReturnLink": "Mokesčių deklaracijos suvestinė →",
+    "netIncomeLink": "Po mokesčių",
+    "sealedNote": "Į sumas neįtraukta dokumentų su užšifruotomis sumomis: {count}.",
+    "paymentAuditLink": "Mokėjimų auditas",
+    "returnSummaryLink": "PVM / GST deklaracijos suvestinė",
+    "accountingLink": "Apskaita"
+  },
   "siteSearch": {
     "title": "Paieška svetainėje",
     "label": "Ko ieškote",
@@ -16959,6 +17081,147 @@
     "billantaNot": "Billanta nenurodo, kur turite nexus, neregistruoja jūsų jokioje valstijoje ir nedeklaruoja bei nemoka už jus pardavimo mokesčio. Tai lieka jums arba jūsų buhalteriui.",
     "dataNote": "Ribos paimtos iš mokesčių programinės įrangos leidėjų santraukų, patikrintų tarpusavyje, o ne iš kiekvienos valstijos mokesčių departamento. Paskutinį kartą patikrinta {date}. Taisyklės keičiasi, todėl prieš registruodamiesi ar nustodami rinkti mokestį pasitikrinkite valstijoje."
   },
+  "recurring": {
+    "title": "Periodinės sąskaitos",
+    "lead": "Sąskaitos, kurios kartojasi pagal tvarkaraštį. Kiekvienas paleidimas sukuria juodraštį peržiūrai arba išrašo sąskaitą ir išsiunčia ją klientui el. paštu – kaip pasirinksite.",
+    "new": "Naujas tvarkaraštis",
+    "newTitle": "Nauja periodinė sąskaita",
+    "loadError": "Nepavyko įkelti periodinių sąskaitų. Pabandykite atnaujinti puslapį.",
+    "unknownContact": "Nežinomas klientas",
+    "sealedTotal": "Užšifruota",
+    "nextRun": "Kitas paleidimas",
+    "runsOf": "Sukurta sąskaitų: {done} iš {max}",
+    "runsDone": "Sukurta sąskaitų: {done}",
+    "endsOn": "baigiasi {date}",
+    "fromInvoice": "Užpildyta pagal sąskaitą {number}. Patikrinkite eilutes ir pasirinkite, kaip dažnai kartoti.",
+    "fromDraft": "Užpildyta pagal juodraštį. Patikrinkite eilutes ir pasirinkite, kaip dažnai kartoti.",
+    "fromSealed": "Šioje sąskaitoje yra užšifruotų sumų ar tekstų, todėl jos čia nukopijuoti negalima. Eilutes užpildykite ranka.",
+    "lastSkipped": "{date} paleidimas liko juodraščiu ir nebuvo išsiųstas.",
+    "empty": {
+      "title": "Periodinių sąskaitų dar nėra",
+      "hint": "Vieną kartą nustatykite nuomą, prenumeratą ar mėnesinį abonentinį mokestį, ir sąskaitos atsiras pačios."
+    },
+    "modeShort": {
+      "draft": "Juodraštis peržiūrai",
+      "auto": "Išrašyti ir išsiųsti automatiškai"
+    },
+    "status": {
+      "active": "Aktyvus",
+      "paused": "Pristabdytas",
+      "ended": "Baigtas"
+    },
+    "interval": {
+      "weekly": "{n, plural, =1 {Kas savaitę} one {Kas # savaitę} few {Kas # savaites} many {Kas # savaitės} other {Kas # savaičių}}",
+      "monthly": "{n, plural, =1 {Kas mėnesį} one {Kas # mėnesį} few {Kas # mėnesius} many {Kas # mėnesio} other {Kas # mėnesių}}",
+      "quarterly": "{n, plural, =1 {Kas ketvirtį} one {Kas # ketvirtį} few {Kas # ketvirčius} many {Kas # ketvirčio} other {Kas # ketvirčių}}",
+      "yearly": "{n, plural, =1 {Kas metus} one {Kas # metus} few {Kas # metus} many {Kas # metų} other {Kas # metų}}"
+    },
+    "skip": {
+      "plan_lapsed": "Prenumerata neaktyvi.",
+      "no_issuer": "Automatinį išrašymą įjungęs asmuo nebegali išrašyti ir siųsti sąskaitų. Išsaugokite tvarkaraštį dar kartą, kad jį perimtumėte.",
+      "no_email": "Klientas neturi el. pašto adreso.",
+      "email_sealed": "Kliento el. paštas užšifruotas, todėl serveris jo perskaityti negali.",
+      "sealed": "Sąskaitoje yra užšifruotų duomenų, kurių serveris negali atspausdinti.",
+      "issue_failed": "Išrašyti nepavyko.",
+      "send_failed": "Sąskaita išrašyta, bet laiško išsiųsti nepavyko."
+    },
+    "history": {
+      "title": "Šio tvarkaraščio sąskaitos",
+      "empty": "Kol kas nieko. Pirmoji sąskaita sukuriama pradžios dieną.",
+      "attention": "Reikia dėmesio",
+      "sent": "Išsiųsta"
+    },
+    "actions": {
+      "pause": "Pristabdyti",
+      "resume": "Tęsti",
+      "delete": "Ištrinti",
+      "deleteTitle": "Ištrinti šį tvarkaraštį?",
+      "deleteBody": "Daugiau sąskaitų nebus kuriama. Jau sukurtos sąskaitos lieka tokios, kokios yra.",
+      "back": "Atgal",
+      "paused": "Tvarkaraštis pristabdytas",
+      "resumed": "Tvarkaraštis tęsiamas. Pristabdymo metu praleisti laikotarpiai praleidžiami.",
+      "deleted": "Tvarkaraštis ištrintas"
+    },
+    "errors": {
+      "generic": "Nepavyko išsaugoti. Bandykite dar kartą.",
+      "start_in_past": "Pradžios data negali būti praeityje.",
+      "end_before_start": "Pabaigos data turi būti po pradžios datos.",
+      "contact_not_found": "Šio kliento nebėra.",
+      "recurring_auto_sealed": "Sąskaitų su užšifruotais duomenimis negalima išrašyti automatiškai. Naudokite juodraštį peržiūrai.",
+      "subscription_inactive": "Automatiniam išrašymui reikia aktyvios prenumeratos.",
+      "schedule_ended": "Šis tvarkaraštis jau baigėsi. Pirmiausia pakeiskite jo pabaigą ir išsaugokite.",
+      "recurring_not_found": "Šio tvarkaraščio nebėra.",
+      "plan_required": "Jūsų planas daugiau periodinių sąskaitų neleidžia. Patobulinkite planą, kad pridėtumėte daugiau.",
+      "permission_denied": "Automatiniam išrašymui reikia teisės išrašyti ir siųsti sąskaitas."
+    },
+    "form": {
+      "contact": "Klientas",
+      "contactPick": "Pasirinkite klientą",
+      "sealedContact": "Užšifruotas pavadinimas",
+      "noContacts": "Klientų dar neturite. Pirmiausia pridėkite klientą skiltyje Kontaktai.",
+      "currency": "Valiuta",
+      "items": "Eilutės",
+      "sealedItems": "Eilutės užšifruotos ir atsidaro tik sąskaitos formoje. Čia galite pakeisti tvarkaraštį; eilutės lieka tokios, kokios yra.",
+      "item": {
+        "description": "Aprašymas",
+        "quantity": "Kiekis",
+        "unit": "Vienetas",
+        "unitPrice": "Vieneto kaina",
+        "vatRate": "PVM",
+        "discount": "Nuolaida %",
+        "add": "Pridėti eilutę",
+        "remove": "Pašalinti eilutę"
+      },
+      "total": "Iš viso už sąskaitą:",
+      "schedule": "Tvarkaraštis",
+      "interval": "Kartojasi",
+      "intervals": {
+        "monthly": "Kas mėnesį",
+        "quarterly": "Kas ketvirtį",
+        "yearly": "Kas metus",
+        "everyN": "Kas kelis mėnesius",
+        "weekly": "Kas savaitę"
+      },
+      "everyN": "Kas kiek mėnesių",
+      "startDate": "Pirmoji sąskaita",
+      "startHint": "Vėlesnės sąskaitos išlaiko šią mėnesio dieną. 31 diena trumpesniais mėnesiais tampa paskutine diena.",
+      "dueInDays": "Apmokėjimo terminas (dienomis)",
+      "dueHint": "Jei tuščia, naudojamas jūsų numatytasis terminas – {days} d.",
+      "end": "Baigiasi",
+      "ends": {
+        "never": "Niekada",
+        "date": "Nurodytą dieną",
+        "count": "Po tam tikro sąskaitų skaičiaus"
+      },
+      "mode": "Kas vyksta kiekvieno paleidimo metu",
+      "modes": {
+        "draft": {
+          "label": "Sukurti juodraštį peržiūrai",
+          "hint": "Gaunate pranešimą, patikrinate juodraštį ir išrašote jį patys."
+        },
+        "auto": {
+          "label": "Išrašyti ir išsiųsti automatiškai",
+          "hint": "Paleidimo dieną sąskaita gauna numerį ir išsiunčiama klientui el. paštu. Jei kas nors trukdo, ji lieka juodraščiu, o jūs gaunate pranešimą."
+        }
+      },
+      "noEmail": "Šis klientas neturi el. pašto adreso. Automatiniai paleidimai liks juodraščiais, kol jo nepridėsite.",
+      "sealedEmail": "Šio kliento el. paštas užšifruotas, todėl serveris juo siųsti negali. Automatiniai paleidimai liks juodraščiais.",
+      "autoSealed": "Užšifruotų eilučių negalima išrašyti automatiškai.",
+      "create": "Sukurti tvarkaraštį",
+      "save": "Išsaugoti pakeitimus",
+      "created": "Tvarkaraštis sukurtas",
+      "saved": "Pakeitimai išsaugoti",
+      "errors": {
+        "contact": "Pasirinkite klientą.",
+        "items": "Pridėkite bent vieną eilutę su aprašymu.",
+        "numbers": "Patikrinkite kiekius, kainas ir nuolaidas.",
+        "everyN": "Įveskite mėnesių skaičių nuo 2 iki 36.",
+        "endDate": "Pasirinkite pabaigos datą.",
+        "maxRuns": "Įveskite sąskaitų skaičių nuo 1 iki 1000.",
+        "dueInDays": "Įveskite nuo 0 iki 365 dienų arba palikite tuščią."
+      }
+    }
+  },
   "turnstile": {
     "loadFailed": "Nepavyko įkelti apsaugos nuo robotų. Šiame puslapyje išjunkite turinio blokavimą arba pabandykite kitą tinklą.",
     "missing": "Patikra, ar nesate robotas, neįvyko. Ją gali blokuoti naršyklės plėtinys – išjunkite jį šiame puslapyje ir bandykite dar kartą.",
@@ -16978,6 +17241,125 @@
     "rateLimited": "Išsiųsta per daug nuorodų. Pabandykite po valandos.",
     "failed": "Nepavyko išsiųsti nuorodos. Pabandykite vėliau.",
     "dismiss": "Uždaryti"
+  },
+  "accounting": {
+    "title": "Dvejybinis buhalterinis įrašas",
+    "intro": "Žurnalas, didžioji knyga ir bandomasis balansas, sudaryti iš jūsų sąskaitų, išlaidų ir suderintų mokėjimų. Peržiūros versija.",
+    "back": "Atgal į ataskaitas",
+    "noTenant": "Pirmiausia pasirinkite įmonę.",
+    "loadError": "Nepavyko įkelti apskaitos. Bandykite dar kartą.",
+    "enable": {
+      "title": "Įjungti apskaitą",
+      "body": "Sudarome sąskaitų planą pagal Čekijos standartinį sąskaitų planą, ir galite registruoti savo dokumentus žurnale. Jūsų sąskaitos ir išlaidos nesikeičia.",
+      "button": "Įjungti",
+      "managersOnly": "Įjungti gali įmonės savininkas arba administratorius."
+    },
+    "unavailable": {
+      "title": "Dar neprieinama",
+      "body": "Dvejybinis įrašas yra peržiūros versijoje pasirinktoms Čekijos įmonėms, vedančioms apskaitą CZK."
+    },
+    "disable": {
+      "button": "Išjungti apskaitą",
+      "confirm": "Paslėpti apskaitą? Užregistruoti įrašai išsaugomi ir grįžta, kai vėl ją įjungsite."
+    },
+    "sync": {
+      "button": "Registruoti dokumentus",
+      "running": "Registruojama…",
+      "done": "Užregistruota: {posted}, stornuota: {reversed}, nepakeista: {unchanged}.",
+      "skipped": "Dokumentų, kurių dar negalima užregistruoti: {count}:",
+      "hint": "Saugu paleisti dar kartą. Pakeistas dokumentas gauna storno ir naują įrašą; esami įrašai niekada neredaguojami."
+    },
+    "sources": {
+      "invoice": "Sąskaita",
+      "expense": "Išlaida",
+      "bank_transaction": "Mokėjimas",
+      "cash_payment": "Grynieji"
+    },
+    "reasons": {
+      "amounts_sealed": "sumos užšifruotos",
+      "rate_unavailable": "nėra ČNB valiutos kurso",
+      "needs_review": "laukia peržiūros",
+      "currency_mismatch": "mokėjimo valiuta skiriasi nuo dokumento",
+      "unsupported_document": "šio tipo dokumentai neregistruojami",
+      "missing_date": "dokumentas neturi datos"
+    },
+    "lock": {
+      "label": "Užrakinti laikotarpį iki",
+      "button": "Užrakinti",
+      "confirm": "Užrakinti apskaitą iki {date}? Užrakto perkelti atgal negalima. Vėlesni pataisymai registruojami pirmąją atvirą dieną.",
+      "current": "Užrakinta iki {date}",
+      "none": "Joks laikotarpis neužrakintas",
+      "hint": "Į užrakintą laikotarpį nieko nepridedama. Senesnių dokumentų pataisymai registruojami pirmąją atvirą dieną."
+    },
+    "viewsLabel": "Ataskaitos",
+    "views": {
+      "journal": "Žurnalas",
+      "ledger": "Didžioji knyga",
+      "trial": "Bandomasis balansas",
+      "accounts": "Sąskaitų planas"
+    },
+    "range": {
+      "from": "Nuo",
+      "to": "Iki",
+      "account": "Sąskaita",
+      "show": "Rodyti"
+    },
+    "empty": "Šiuo laikotarpiu įrašų nėra.",
+    "reversed": "stornuota",
+    "prev": "Ankstesnis",
+    "next": "Kitas",
+    "pageOf": "Puslapis {page} iš {pages}",
+    "opening": "Pradinis likutis",
+    "turnoverAndClosing": "Apyvarta ir galutinis likutis",
+    "unbalanced": "Debeto ir kredito apyvartos nesutampa. Praneškite mums.",
+    "total": "Iš viso",
+    "cols": {
+      "number": "Nr.",
+      "date": "Data",
+      "text": "Tekstas",
+      "debitAccount": "Debetas",
+      "creditAccount": "Kreditas",
+      "amount": "Suma (CZK)",
+      "account": "Sąskaita",
+      "debit": "Debetas",
+      "credit": "Kreditas",
+      "balance": "Likutis",
+      "name": "Pavadinimas",
+      "opening": "Pradinis",
+      "closing": "Galutinis",
+      "kind": "Tipas"
+    },
+    "accounts": {
+      "code": "Sąskaitos numeris",
+      "name": "Pavadinimas",
+      "add": "Pridėti sąskaitą",
+      "addTitle": "Jūsų analitinė sąskaita",
+      "addHint": "Įveskite sintetinę sąskaitą ir priesagą, pvz., 518.010. Registruojant kol kas naudojamos numatytosios sąskaitos.",
+      "deactivate": "Išjungti",
+      "activate": "Įjungti"
+    },
+    "kinds": {
+      "A": "turtas",
+      "P": "įsipareigojimai",
+      "N": "sąnaudos",
+      "V": "pajamos",
+      "Z": "uždarymo",
+      "U": "nebalansinė"
+    },
+    "errors": {
+      "accounting_disabled": "Apskaita neįjungta.",
+      "accounting_unavailable": "Šiai įmonei apskaita dar neprieinama.",
+      "period_lock_backwards": "Užrakto negalima perkelti į ankstesnę dieną.",
+      "period_lock_future": "Užrakinti galima tik jau pasibaigusią dieną.",
+      "period_locked": "Šis laikotarpis užrakintas.",
+      "invalid_account": "Patikrinkite sąskaitos numerį ir pavadinimą.",
+      "invalid_date": "Neteisinga data.",
+      "invalid_range": "Neteisingas laikotarpis arba sąskaitos numeris.",
+      "unknown_synthetic_account": "Tokios sintetinės sąskaitos plane nėra.",
+      "account_code_taken": "Sąskaita tokiu numeriu jau yra.",
+      "account_not_found": "Sąskaita nerasta.",
+      "generic": "Kažkas nepavyko. Bandykite dar kartą."
+    }
   },
   "paddleCheckout": {
     "title": "Saugus mokėjimas",
