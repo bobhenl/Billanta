@@ -340,6 +340,135 @@
       "yourCountry": "Jūsų šalis: {country}."
     }
   },
+  "publicInvoice": {
+    "title": "Sąskaita {number}",
+    "unnumbered": "Sąskaitos juodraštis",
+    "issueDateLabel": "Išrašymo data",
+    "dueDateLabel": "Mokėjimo terminas",
+    "variableSymbolLabel": "Kintamasis simbolis",
+    "lineItemsTitle": "Prekės ir paslaugos",
+    "columns": {
+      "description": "Aprašymas",
+      "quantity": "Kiekis",
+      "unitPrice": "Vieneto kaina",
+      "vatRate": "PVM",
+      "lineTotal": "Iš viso",
+      "discount": "Nuolaida"
+    },
+    "subtotalLabel": "Tarpinė suma",
+    "vatTotalLabel": "PVM iš viso",
+    "totalLabel": "Mokėti iš viso",
+    "paymentTitle": "Apmokėti šią sąskaitą",
+    "paymentInstructions": "Nuskenuokite QR kodą banko programėlėje.",
+    "paymentDisclaimer": "Tai standartinis Čekijos ir Slovakijos momentinio banko pavedimo QR kodas (SPAYD / „QR Platba“), o ne mokėjimas kortele.",
+    "noBankAccount": "Tiekėjas nenurodė banko sąskaitos. Dėl apmokėjimo kreipkitės tiesiai į jį.",
+    "notFoundTitle": "Sąskaita nerasta",
+    "notFoundBody": "Ši nuoroda negalioja arba nebegalioja. Paprašykite siuntėjo naujos.",
+    "attachmentsTitle": "Priedai",
+    "quoteTitle": "Pasiūlymas {number}",
+    "validUntilLabel": "Galioja iki",
+    "quote": {
+      "title": "Ar priimate šį pasiūlymą?",
+      "hint": "Tiekėjas jūsų atsakymą pamato iš karto. Išsiuntus jo pakeisti nebegalima.",
+      "previewNote": "Tai tiekėjo peržiūra – mygtukai išjungti.",
+      "nameLabel": "Jūsų vardas",
+      "noteLabel": "Pastaba (neprivaloma)",
+      "accept": "Priimti pasiūlymą",
+      "reject": "Atmesti",
+      "confirmReject": "Tikrai atmesti šį pasiūlymą?",
+      "acceptedTitle": "Pasiūlymas priimtas",
+      "rejectedTitle": "Pasiūlymas atmestas",
+      "answeredBy": "{name}, {date}",
+      "errors": {
+        "name": "Įrašykite savo vardą.",
+        "invalid": "Patikrinkite duomenis.",
+        "closed": "Į šį pasiūlymą atsakyti nebegalima.",
+        "failed": "Išsiųsti nepavyko, bandykite dar kartą."
+      }
+    },
+    "paidSoFarLabel": "Jau sumokėta",
+    "remainingLabel": "Liko sumokėti",
+    "payerNote": {
+      "title": "Mano pastaba",
+      "hint": "Ją matote tik jūs – ji saugoma tik šioje naršyklėje, tiekėjas jos niekada nemato.",
+      "placeholder": "Pvz., patvirtinta, sumokėti iki penktadienio",
+      "saved": "Išsaugota šioje naršyklėje.",
+      "add": "Pridėti privačią pastabą"
+    },
+    "paymentMethod": "Mokėjimo būdas",
+    "report": {
+      "link": "Nesitikėjote šio dokumento? Praneškite",
+      "title": "Pranešti apie įtartiną dokumentą",
+      "hint": "Pranešimas siunčiamas {name} valdytojui, o ne išrašytojui. Jei apie dokumentą praneša keli gavėjai, sustabdome išrašytojo el. laiškų siuntimą ir jį peržiūrime.",
+      "reason": "Priežastis",
+      "reasons": {
+        "fraud": "Sukčiavimas ar netikra sąskaita",
+        "not_ordered": "Nieko neužsakiau",
+        "spam": "Nepageidaujamas laiškas",
+        "other": "Kita priežastis"
+      },
+      "message": "Išsamiau (neprivaloma)",
+      "messagePlaceholder": "Kas atrodo įtartina?",
+      "email": "Jūsų el. paštas (neprivaloma)",
+      "emailPlaceholder": "Jei mums reikėtų ko nors paklausti",
+      "submit": "Siųsti pranešimą",
+      "sending": "Siunčiama…",
+      "cancel": "Atšaukti",
+      "doneTitle": "Ačiū, pranešimą gavome",
+      "doneBody": "Dokumentą peržiūrėsime. Jei tai sukčiavimas, nemokėkite ir apsvarstykite galimybę kreiptis į policiją.",
+      "errors": {
+        "invalid": "Patikrinkite įvestus duomenis.",
+        "limit": "Per daug pranešimų, bandykite vėliau.",
+        "failed": "Pranešimo išsiųsti nepavyko, bandykite dar kartą."
+      }
+    },
+    "card": {
+      "pay": "Mokėti kortele – {amount}",
+      "note": "Mokėjimas vyksta saugiame Stripe mokėjimo lange. Nei tiekėjas, nei {name} jūsų kortelės duomenų nemato.",
+      "success": "Ačiū, mokėjimą kortele gavome. Sąskaita pažymėta kaip apmokėta.",
+      "processing": "Tikriname mokėjimą. Sąskaita bus pažymėta kaip apmokėta, kai tik Stripe jį patvirtins, paprastai per kelias minutes.",
+      "cancelled": "Mokėjimas kortele atšauktas. Galite bandyti dar kartą arba sumokėti banko pavedimu.",
+      "errors": {
+        "unavailable": "Mokėjimas kortele šiai sąskaitai šiuo metu negalimas.",
+        "failed": "Nepavyko atidaryti mokėjimo puslapio. Bandykite dar kartą po akimirkos."
+      }
+    },
+    "paymentDisclaimerBySquare": "Tai standartinis Slovakijos banko pavedimo QR kodas (PAY by square), o ne mokėjimas kortele.",
+    "madeWith": "Sukurta su {name}",
+    "cta": {
+      "question": "Ir jūs siunčiate sąskaitas?",
+      "action": "Išbandykite {name} nemokamai"
+    },
+    "amountDueLabel": "Mokėtina suma",
+    "dueOn": "Terminas: {date}",
+    "validUntilOn": "Galioja iki: {date}",
+    "overdue": "Vėluoja",
+    "quoteTotalLabel": "Bendra kaina",
+    "totalShortLabel": "Iš viso",
+    "issuedOn": "Išrašyta: {date}",
+    "pay": {
+      "account": "Sąskaitos numeris",
+      "iban": "IBAN",
+      "amount": "Suma",
+      "copy": "Kopijuoti",
+      "copied": "Nukopijuota",
+      "copyLabel": "Kopijuoti: {label}"
+    },
+    "print": "Spausdinti / PDF",
+    "downloadPdf": "Atsisiųsti PDF",
+    "downloadPdfShort": "PDF",
+    "confidentialItem": "Konfidenciali eilutė",
+    "sealed": {
+      "noKey": "Kai kurie tekstai užšifruoti. Visas tekstas pasiekiamas per nuorodą iš pradinio el. laiško.",
+      "openedLink": "Raktas iš jūsų nuorodos atrakino užšifruotus tekstus. Ši naršyklė jį įsimena, todėl dokumentą atidarys ir vėlesnės nuorodos.",
+      "openedStored": "Užšifruotus tekstus atrakino raktas, kurį ši naršyklė įsiminė iš ankstesnės nuorodos.",
+      "openedPreview": "Peržiūra: raktas iš nuorodos atrakino tekstus. Šioje naršyklėje jis neišsaugotas.",
+      "forget": "Pamiršti raktą šioje naršyklėje",
+      "forgotten": "Raktas ištrintas iš šios naršyklės. Visas tekstas pasiekiamas per nuorodą iš pradinio el. laiško."
+    },
+    "confidentialAmount": "Konfidenciali suma",
+    "paymentDisclaimerEpc": "Tai standartinis SEPA banko pavedimo QR kodas (EPC QR), o ne mokėjimas kortele."
+  },
   "auth": {
     "signup": {
       "title": "Sukurkite paskyrą",
@@ -2905,6 +3034,104 @@
       "localAccount": "Sąskaitos numeris",
       "localAccountHint": "Kaip jį žino jūsų klientai, pvz., sort code ir sąskaitos numeris arba routing ir sąskaitos numeris."
     }
+  },
+  "publicProfile": {
+    "services": "Paslaugos",
+    "contact": "Kontaktai",
+    "ico": "Įmonės kodas",
+    "dic": "PVM mokėtojo kodas",
+    "cta": {
+      "button": "Siųsti užklausą",
+      "subject": "Užklausa – {company}",
+      "body": "Sveiki,\n\nmane domina:\n\n"
+    },
+    "poweredBy": "Profilis sukurtas su <brand>Billanta</brand> – sąskaitos laisvai samdomiems ir verslui",
+    "order": {
+      "button": "Užsakyti",
+      "title": "Užsakymas",
+      "hint": "Pasirinkite paslaugą ir užpildykite atsiskaitymo duomenis. Užsakymą peržiūrės ir su jumis susisieks {company}.",
+      "service": "Paslauga",
+      "noService": "Tik mano pačio eilutės",
+      "quantity": "Kiekis",
+      "estimate": "Apie {amount}. Galutinę kainą patvirtina tiekėjas.",
+      "priceLater": "Kainą nurodys tiekėjas.",
+      "customItems": "Kitos eilutės",
+      "customItemsHint": "Parašykite, ko dar jums reikia. Kainą nurodys tiekėjas.",
+      "itemDescription": "Ko jums reikia",
+      "addItem": "Pridėti eilutę",
+      "removeItem": "Pašalinti eilutę",
+      "buyerTitle": "Atsiskaitymo duomenys",
+      "note": "Pastaba",
+      "notePlaceholder": "Terminas, detalės, bet kas kita",
+      "submit": "Siųsti užsakymą",
+      "legal": "Siųsdami pateikiate savo duomenis tiekėjui, kad jis galėtų įvykdyti užsakymą ir išrašyti sąskaitą.",
+      "doneTitle": "Užsakymas išsiųstas",
+      "doneText": "Dabar jį peržiūrės ir sąskaitą išrašys {company}. Daugiau nieko daryti nereikia.",
+      "payTitle": "Išankstinis mokėjimas",
+      "payHint": "{company} prašo sumokėti iš anksto. Sumokėkite pagal šiuos duomenis arba nuskenuokite QR kodą banko programėlėje.",
+      "payAmount": "Suma",
+      "payAccount": "Sąskaitos numeris",
+      "payVs": "Kintamasis simbolis",
+      "payRecipient": "Gavėjas",
+      "payNote": "Naudokite būtent šį kintamąjį simbolį, kad tiekėjas galėtų susieti jūsų mokėjimą. Sąskaitą atsiųs tiekėjas.",
+      "errors": {
+        "invalid": "Patikrinkite pažymėtus laukus.",
+        "closed": "Ši įmonė šiuo metu užsakymų nepriima.",
+        "limit": "Per daug bandymų, pabandykite po akimirkos.",
+        "daily_cap": "Ši įmonė šiandien gavo daug užsakymų. Bandykite rytoj.",
+        "unknown_service": "Ši paslauga nebesiūloma. Perkraukite puslapį.",
+        "custom_items_disabled": "Ši įmonė savų eilučių nepriima. Perkraukite puslapį.",
+        "empty_order": "Pasirinkite paslaugą arba pridėkite eilutę.",
+        "items": "Patikrinkite eilutes (aprašymas – bent 2 simboliai).",
+        "failed": "Kažkas nepavyko, bandykite dar kartą."
+      }
+    },
+    "message": {
+      "button": "Susisiekti",
+      "title": "Parašykite mums",
+      "hint": "Jūsų žinutė keliauja tiesiai į {company}. Atsakymą gausite el. paštu.",
+      "name": "Vardas",
+      "email": "El. paštas",
+      "about": "Tema",
+      "aboutGeneral": "Bendras klausimas",
+      "message": "Žinutė",
+      "submit": "Siųsti žinutę",
+      "legal": "Siųsdami pateikiate įmonei savo vardą, el. paštą ir žinutę, kad ji galėtų atsakyti.",
+      "doneTitle": "Žinutė išsiųsta",
+      "doneText": "{company} ją gavo ir atsakys jūsų el. paštu.",
+      "errors": {
+        "invalid": "Patikrinkite pažymėtus laukus.",
+        "closed": "Ši įmonė šiuo metu nepriima žinučių per savo profilį.",
+        "limit": "Per daug žinučių, pabandykite po akimirkos.",
+        "daily_cap": "Ši įmonė šiandien gavo daug žinučių. Bandykite rytoj.",
+        "failed": "Kažkas nepavyko, bandykite dar kartą.",
+        "name": "Įrašykite vardą (bent 2 simboliai).",
+        "email": "Įrašykite galiojantį el. pašto adresą.",
+        "message": "Žinutėje turi būti nuo 5 iki 2000 simbolių.",
+        "serviceId": "Iš naujo pasirinkite temą."
+      }
+    }
+  },
+  "glossary": {
+    "legendLabel": "Ką reiškia žymos ir spalvos",
+    "statusTitle": "Dokumento būsena",
+    "typeTitle": "Dokumento tipas",
+    "status": {
+      "draft": "Rengiamas dokumentas be numerio. Jį galite laisvai redaguoti ar ištrinti, klientas jo dar nemato.",
+      "pending_review": "Juodraštis, kurį DI parengė iš balso ar teksto žinutės. Prieš išrašydami patikrinkite duomenis.",
+      "issued": "Išrašytas sunumeruotas dokumentas, kuris dar neapmokėtas. Jis taisomas kreditine sąskaita; smulkią klaidą, pvz., rašybos, galima ištaisyti vietoje nurodant priežastį, kuri įrašoma į istoriją.",
+      "paid": "Apmokėta visa suma – pažymėta rankiniu būdu, susieta su banku arba apmokėta kortele.",
+      "cancelled": "Anuliuota. Numeris lieka panaudotas; dokumentas neįtraukiamas į ataskaitas ir PVM.",
+      "overdue": "Išrašyta, neapmokėta ir praėjęs mokėjimo terminas. Galite išsiųsti priminimą."
+    },
+    "type": {
+      "invoice": "Mokesčių dokumentas už pristatytas prekes ar suteiktas paslaugas.",
+      "proforma": "Išankstinio mokėjimo prašymas. Tai ne mokesčių dokumentas; gavę mokėjimą, iš jo išrašote sąskaitą.",
+      "credit_note": "Koreguojamasis mokesčių dokumentas, mažinantis ar anuliuojantis pradinės sąskaitos sumą.",
+      "quote": "Pasiūlymas jūsų klientui. Susitarę paverskite jį sąskaita arba išankstine sąskaita."
+    },
+    "contactColor": "Kontakto spalvos žyma ({color}). Ką ji reiškia, nusprendžiate kontakto kortelėje – pvz., VIP ar vėluojantis mokėtojas.",
+    "contactColorPlain": "Kontakto spalvos žyma. Ką ji reiškia, nusprendžiate kontakto kortelėje."
   },
   "comparePage": {
     "title": "Billanta ir alternatyvos",
@@ -5621,12 +5848,168 @@
       }
     }
   },
+  "partners": {
+    "title": "Partneriai",
+    "seoTitle": "Billanta partneriai – buhalteriai, bankai ir įrankiai",
+    "lead": "Buhalteriai, bankai ir įrankiai, kurie gerai veikia kartu su Billanta.",
+    "filterLabel": "Partnerių kategorijos",
+    "categories": {
+      "all": "Visi",
+      "accounting": "Buhalteriai",
+      "banking": "Bankai",
+      "software": "Programinė įranga",
+      "service": "Paslaugos",
+      "other": "Kita"
+    },
+    "empty": "Partnerius kaip tik dabar pridedame. Tuo tarpu pažiūrėkite buhalterių programą.",
+    "featured": "Rekomenduojama",
+    "visit": "Apsilankyti",
+    "become": {
+      "title": "Norite tapti partneriu?",
+      "body": "Buhalteriai ir apskaitos įmonės gali prisijungti prie buhalterių katalogo, kuriame juos randa verslai. Kreditai už mokančius klientus visiems vienodi, o bet kuri įmonė gali pakviesti pažįstamus nuoroda iš Nustatymų.",
+      "accountants": "Buhalterių programa",
+      "signup": "Sukurti paskyrą",
+      "programmes": "Partnerių programos"
+    },
+    "disclosure": "Nuorodos į partnerius yra partnerių nuorodos. Už paspaudimą ar registraciją galime gauti atlygį; jūsų kaina dėl to nesikeičia."
+  },
+  "accountants": {
+    "eyebrow": "Partnerių programa",
+    "title": "Billanta buhalteriams, apskaitos įmonėms ir mokesčių konsultantams",
+    "seoTitle": "Billanta buhalteriams ir mokesčių konsultantams – visi klientai vienoje vietoje, kreditai",
+    "lead": "Pakvieskite klientus į Billanta, laikykite jų dokumentus vienoje vietoje ir už kiekvieną pradėjusį mokėti klientą gaukite kreditų savo planui. Tinka ir apskaitos įmonėms, ir mokesčių konsultantams.",
+    "cta": "Užregistruoti savo įmonę",
+    "partnersLink": "Mūsų partneriai",
+    "benefits": {
+      "access": {
+        "title": "Buhalterio vaidmuo klientų paskyrose",
+        "body": "Klientas pakviečia jus į savo komandą. Matote sąskaitas, išlaidas ir banką, bet ne įmonės administravimą."
+      },
+      "exports": {
+        "title": "Eksportai apskaitai",
+        "body": "PVM deklaracijos ir kontrolinės ataskaitos, ISDOC ir CSV – nieko nereikia perrašinėti."
+      },
+      "included": {
+        "title": "Įskaičiuota į kliento planą",
+        "body": "Nuo Start plano buhalterio prieiga yra kliento plano dalis. Jūs už ją nieko nemokate."
+      },
+      "credits": {
+        "title": "Kreditai už klientus",
+        "body": "Klientas gauna {welcome} kreditų, o jūs – iki {reward} už kiekvieną pradėjusį mokėti klientą. Taip pat kaip ir įprastos rekomendacijos atveju."
+      },
+      "clients": {
+        "title": "Visi klientai po vienu prisijungimu",
+        "body": "Tarp jus pakvietusių įmonių perjunginėjate paskyros meniu. Jokių bendrų slaptažodžių."
+      },
+      "directory": {
+        "title": "Jus randa vietos verslai",
+        "body": "Kai patvirtiname jūsų įrašą skiltyje „Buhalterio profilis“, jūsų įmonė rodoma buhalterių kataloge ir jūsų regiono sąskaitų puslapiuose."
+      },
+      "shape": {
+        "title": "Funkcijos pagal jūsų praktiką",
+        "body": "Trūksta eksporto ar ataskaitos, kurią naudojate kasdien? Papasakokite mums."
+      }
+    },
+    "stepsTitle": "Kaip tai veikia",
+    "steps": {
+      "signup": {
+        "title": "Sukurkite savo įmonės paskyrą",
+        "body": "Registracija nemokama. Įmonės nustatymuose įrašykite savo įmonės kodą."
+      },
+      "program": {
+        "title": "Prisijunkite prie partnerių programos",
+        "body": "Skiltyje Nustatymai → Buhalterio profilis užpildykite įrašą kataloge. Kiekvieną peržiūrime rankiniu būdu, o tada verslai jus randa buhalterių kataloge ir savo vietovės puslapiuose."
+      },
+      "share": {
+        "title": "Nusiųskite nuorodą klientams",
+        "body": "Kiekvienas, kuris užsiregistruoja per jūsų nuorodą ir pradeda mokėti, jums atneša kreditų."
+      }
+    },
+    "fine": {
+      "title": "Taisyklės",
+      "points": [
+        "1 kreditas = 1 CZK. Kreditais galima apmokėti Start, Plus ar Business planą mėnesiui ar metams.",
+        "Atlygis vienkartinis: tiek kreditų, kiek CZK pakviesta įmonė sumoka už pirmąjį plano mokėjimą, iki programos limito.",
+        "Kreditus pridedame po antrojo mėnesinio plano mokėjimo arba praėjus 30 dienų po metinio mokėjimo. Jei įmonė iki tol susigrąžina pinigus ar atšaukia planą, atlygio nėra.",
+        "Kvietimas įskaitomas įmonėms, sukurtoms per jūsų nuorodą per pastarąsias 30 dienų.",
+        "Negalite pakviesti savo įmonės ar įmonės, kurios narys jau esate.",
+        "Buhalterių partnerių programą įjungiame, kai patvirtiname jūsų įrašą buhalterių kataloge."
+      ]
+    },
+    "clients": {
+      "title": "Kaip dirbate su klientais",
+      "lead": "Klientai sąskaitas Billanta išrašo patys, o jų dokumentai jums po ranka be el. laiškų ir skaičiuoklių.",
+      "points": [
+        "Klientas pakviečia jus el. paštu su buhalterio vaidmeniu ir gali koreguoti teises.",
+        "Matote išrašytas sąskaitas, išlaidas, banko operacijas ir mokesčių ataskaitas.",
+        "Įmonės nustatymai, planas ir komanda lieka kliento rankose.",
+        "Nuo Start plano buhalterio prieiga įskaičiuota į kliento planą.",
+        "Naują klientą galite atvesti ir patys: nusiųskite jam savo nuorodą, ir jis gaus pasveikinimo kreditų."
+      ]
+    },
+    "directoryCta": {
+      "title": "Atsidurkite savo vietovės puslapyje",
+      "body": "Billanta turi sąskaitų puslapį kiekvienam Čekijos ir Slovakijos miestui ir savivaldybei. Ten to paties regiono verslams rodomi buhalteriai su patvirtintu įrašu kataloge. Įrašas neprivalomas, ir jį galite atšaukti vienu paspaudimu.",
+      "example": "Naršyti vietovių puslapius",
+      "settings": "Užpildyti buhalterio profilį"
+    },
+    "shapeCta": {
+      "title": "Billanta kuriame kartu su buhalteriais",
+      "body": "Esame nedidelė komanda ir funkcijas kuriame pagal tai, ko buhalteriams reikia dirbant su klientais. Parašykite, koks eksportas ar apžvalga sutaupytų jums laiko.",
+      "mail": "Parašykite mums",
+      "mailSubject": "Billanta buhalteriams – idėja",
+      "signup": "Užregistruokite įmonę ir papasakokite"
+    },
+    "faqTitle": "Dažniausi klausimai",
+    "faq": [
+      {
+        "q": "Kiek Billanta kainuoja apskaitos įmonei?",
+        "a": "Registracija ir dalyvavimas programoje nemokami. Nuo Start plano prieiga prie kliento įmonės įskaičiuota į kliento planą. Kreditais už mokančius klientus galima apmokėti jūsų pačių įmonės planą."
+      },
+      {
+        "q": "Ar Billanta tinka ir mokesčių konsultantams?",
+        "a": "Taip. Mokesčių konsultantas prie kliento įmonės prisijungia taip pat kaip buhalteris, su buhalterio vaidmeniu, ir gauna tuos pačius eksportus bei ataskaitas, įskaitant pajamų mokesčio suvestinę. Partnerių programa ir įrašas vietovių puslapiuose veikia taip pat."
+      },
+      {
+        "q": "Kaip gauti prieigą prie kliento dokumentų?",
+        "a": "Klientas skiltyje Nustatymai → Komanda pakviečia jūsų el. paštą su buhalterio vaidmeniu. Kai priimate kvietimą, jo įmonė atsiranda jūsų paskyros įmonių perjungiklyje."
+      },
+      {
+        "q": "Kokius eksportus palaiko Billanta?",
+        "a": "Čekijos PVM deklaraciją, kontrolinę ataskaitą ir Bendrijos vidaus tiekimo ataskaitą EPO portalui, Slovakijos PVM deklaraciją, kontrolinę ataskaitą ir Bendrijos vidaus tiekimo ataskaitą eDane portalui, ISDOC sąskaitas, eksportus į Pohoda ir Money S3 bei CSV."
+      },
+      {
+        "q": "Kaip patekti į vietovių puslapius?",
+        "a": "Skiltyje Nustatymai → Buhalterio profilis užpildykite įrašą kataloge, nurodykite regioną, kuriame dirbate, ir jį išsiųskite. Kiekvieną įrašą peržiūrime rankiniu būdu. Patvirtinus jūsų įmonė atsiranda buhalterių kataloge ir jūsų regiono vietovių puslapiuose, paprastai per valandą."
+      },
+      {
+        "q": "Kiek kreditų gausiu?",
+        "a": "Tiek pat, kiek už įprastą rekomendaciją, nesvarbu, ar dalyvaujate partnerių programoje: klientas, užsiregistravęs per jūsų nuorodą, gauna {welcome} kreditų. Jūs gaunate tiek kreditų, kiek CZK klientas sumoka už pirmąjį plano mokėjimą, iki {reward}. Mėnesinio plano atveju juos pridedame po antrojo mokėjimo, metinio – praėjus 30 dienų po mokėjimo. Jei klientas iki tol susigrąžina pinigus ar atšaukia planą, atlygio nėra. 1 kreditas = 1 CZK."
+      }
+    ]
+  },
   "twoFactor": {
     "notice": {
       "title": "Būtinas dviejų veiksnių autentifikavimas",
       "body": "Kadangi tai suteikia prieigą prie pinigų ir duomenų, naujus ryšius galima pridėti tik su dviejų veiksnių autentifikavimu. Esami ryšiai toliau veikia.",
       "cta": "Įjungti 2FA"
     }
+  },
+  "blog": {
+    "title": "Tinklaraštis",
+    "seoTitle": "Tinklaraštis apie sąskaitas, mokesčius ir e. sąskaitas",
+    "lead": "Mokesčių terminai, teisės aktų pakeitimai ir praktiniai patarimai laisvai samdomiems ir smulkiajam verslui Čekijoje ir Slovakijoje.",
+    "empty": "Kol kas čia tuščia. Pirmieji straipsniai rašomi.",
+    "read": "Skaityti straipsnį",
+    "updated": "atnaujinta {date}",
+    "sources": "Šaltiniai",
+    "disclaimer": "Šis straipsnis yra santrauka, o ne mokesčių ar teisinė konsultacija. Prieš ja remdamiesi patikrinkite šaltinius arba pasitarkite su mokesčių konsultantu.",
+    "ctaTitle": "Sąskaitos be vargo",
+    "ctaBody": "Billanta seka mokėjimo terminus, QR mokėjimus ir eksportus jūsų buhalteriui. Pradėkite nemokamai.",
+    "ctaButton": "Sukurti nemokamą paskyrą",
+    "aiAuto": "Šį straipsnį iš mūsų pačių duomenų parašė DI, o prieš paskelbiant jis buvo patikrintas tik automatiškai. Jei pastebėjote klaidą, <contact>praneškite mums</contact>.",
+    "aiReviewed": "Šis straipsnis parengtas padedant DI, o prieš paskelbiant jį peržiūrėjo žmogus. Jei pastebėjote klaidą, <contact>praneškite mums</contact>.",
+    "toc": "Turinys"
   },
   "og": {
     "sections": {
@@ -5640,6 +6023,315 @@
     "privateTitle": "Bendrinamas dokumentas",
     "privateSubtitle": "Atidarykite nuorodą, kad pamatytumėte dokumentą.",
     "privateSection": "Privati nuoroda"
+  },
+  "demo": {
+    "cta": "Išbandyti demo",
+    "ctaHint": "Be registracijos, pavyzdinė įmonė 24 valandoms",
+    "meta": {
+      "title": "Nemokamas sąskaitų išrašymo demo – išbandykite programą be registracijos",
+      "description": "Atidarykite pavyzdinę įmonę ir išbandykite sąskaitų išrašymą: sąskaitos su QR mokėjimais, PVM, priminimai, išlaidos ir buhalterio vaizdas. Be el. pašto, be slaptažodžio, o darbą vėliau galite perkelti į savo paskyrą."
+    },
+    "page": {
+      "eyebrow": "Demo be registracijos",
+      "title": "Išbandykite {site} su pavyzdine įmone",
+      "lead": "Pasirinkite įmonės tipą ir po kelių sekundžių būsite programoje. Sąskaitos, kontaktai ir ataskaitos jau užpildyti, ir bet ką galite redaguoti, išrašyti ar ištrinti.",
+      "points": {
+        "time": "Įmonė galioja 24 valandas, tada visiškai ištrinama.",
+        "safe": "Visi duomenys išgalvoti. Niekas nesiunčiama el. paštu ir niekas neapmokestinama.",
+        "keep": "Patiko? Susikurkite paskyrą ir pradėkite su savo įmone.",
+        "empty": "Norite pradėti nuo nulio? Pasirinkite tuščią įmonę, o užsiregistravę perkelkite darbą į savo paskyrą."
+      },
+      "pick": "Pasirinkite įmonės tipą",
+      "allFeatures": "Visos funkcijos",
+      "faqTitle": "Demo DUK",
+      "faq": [
+        {
+          "q": "Ar demo reikia registruotis ar nurodyti el. paštą?",
+          "a": "Ne. Pasirinkite įmonės tipą ir po kelių sekundžių būsite programoje. Be el. pašto, slaptažodžio ar kortelės."
+        },
+        {
+          "q": "Kiek laiko veikia demo?",
+          "a": "Pavyzdinė įmonė galioja 24 valandas. Tada ji ištrinama kartu su viskuo, ką joje sukūrėte."
+        },
+        {
+          "q": "Ar galiu išbandyti buhalterio ar kolegos vaizdą?",
+          "a": "Taip. Viršutinėje demo juostoje perjungiate savininką, buhalterį ir kolegą, kuris gali tik peržiūrėti. Kiekvienas vaidmuo turi tokias pačias teises kaip tikroje įmonėje."
+        },
+        {
+          "q": "Ar galiu pradėti su tuščia įmone?",
+          "a": "Taip. Paleisdami pasirinkite tuščią įmonę arba demo juostoje spauskite „Pradėti su tuščia įmone“. Gausite įmonę be dokumentų ir viską sukursite patys."
+        },
+        {
+          "q": "Ar demo sąskaitos persikels į mano paskyrą?",
+          "a": "Taip, jei paskyrą susikuriate tiesiai iš demo. Užsiregistravus pasiūlysime perkelti jūsų sukurtas sąskaitas, kontaktus ir išlaidas. Sąskaitos atkeliauja kaip juodraščiai, todėl jas išrašote su savo duomenimis ir numeracija."
+        },
+        {
+          "q": "Ar kas nors iš demo pasiekia tikrus žmones?",
+          "a": "Ne. Demo nesiunčia el. laiškų, nejungia banko ir nieko neapmokestina. Visos jame esančios įmonės ir žmonės išgalvoti."
+        }
+      ]
+    },
+    "kinds": {
+      "cz_vat_sro": {
+        "title": "Čekijos s.r.o., PVM mokėtoja",
+        "description": "Čekijos ribotos atsakomybės bendrovė su PVM, sąskaitos CZK ir EUR, užsienio klientai."
+      },
+      "cz_freelancer": {
+        "title": "Čekijos laisvai samdomas, be PVM",
+        "description": "Individualią veiklą vykdantis asmuo be PVM, paprastos sąskaitos ir pajamų apžvalga."
+      },
+      "cz_pausal": {
+        "title": "Čekijos laisvai samdomas, paušalinis mokestis",
+        "description": "Paušalinio mokesčio režimas, pajamų ribos stebėjimas ir mėnesiniai avansai."
+      },
+      "sk_vat_sro": {
+        "title": "Slovakijos s.r.o., PVM mokėtoja",
+        "description": "Slovakijos įmonė eurais, su Slovakijos PVM tarifais ir Slovakijos klientais."
+      },
+      "sk_freelancer": {
+        "title": "Slovakijos laisvai samdomas, be PVM",
+        "description": "Vertėjas be PVM, sąskaitos eurais, klientai ir JK bei JAV."
+      },
+      "sk_vat_freelancer": {
+        "title": "Slovakijos laisvai samdomas, PVM mokėtojas",
+        "description": "Elektrikas su PVM, atvirkštinis apmokestinimas statybos darbams verslui."
+      },
+      "intl_company": {
+        "title": "Įmonė – {country}",
+        "description": "Nedidelė įmonė su vietos mokesčių tarifais, sąskaitos vietos valiuta, klientai šalyje ir užsienyje."
+      },
+      "intl_freelancer": {
+        "title": "Laisvai samdomas – {country}",
+        "description": "Individualią veiklą vykdantis asmuo, neviršijantis mokesčių registracijos ribos, paprastos sąskaitos vietos valiuta."
+      }
+    },
+    "country": {
+      "CZ": "Čekija",
+      "SK": "Slovakija"
+    },
+    "start": "Atidaryti demo",
+    "starting": "Kuriama įmonė…",
+    "banner": {
+      "label": "Demo",
+      "left": "Pavyzdinė įmonė, bus ištrinta po: {time}.",
+      "ai": "{n, plural, =0 {DI užklausų neliko} one {Liko # DI užklausa} few {Liko # DI užklausos} many {Liko # DI užklausos} other {Liko # DI užklausų}}",
+      "register": "Sukurti paskyrą ir išsaugoti darbą",
+      "restart": "Pradėti iš naujo",
+      "hours": "{h} val. {m} min.",
+      "minutes": "{m} min.",
+      "viewAs": "Žiūrėti kaip:",
+      "empty": "Pradėti su tuščia įmone",
+      "emptyConfirm": "Bus atidaryta nauja tuščia pavyzdinė įmonė be dokumentų. Dabartinis demo liks tik iki galiojimo pabaigos. Tęsti?"
+    },
+    "expired": {
+      "metaTitle": "Demo baigėsi",
+      "title": "Pavyzdinės įmonės nebėra",
+      "lead": "Demo galioja 24 valandas, tada ištrinamas su visais duomenimis. Galite atidaryti naują arba susikurti savo paskyrą.",
+      "again": "Atidaryti naują demo",
+      "register": "Sukurti nemokamą paskyrą"
+    },
+    "publicNotice": "Pavyzdinė sąskaita iš {site} demo. Įmonė ir visi duomenys išgalvoti – nieko nemokėkite.",
+    "watermark": "DEMO",
+    "errors": {
+      "demo_locked": "Demo režime įmonės tapatybės (pavadinimo, įmonės kodo, PVM mokėtojo kodo, adreso) keisti negalima. Savo paskyroje galima.",
+      "demo_limit": "Demo įmonė turi ribotą įrašų skaičių. Daugiau – susikūrus savo paskyrą.",
+      "demo_disabled": "To demo režime išbandyti negalima. Tai veikia jūsų paskyroje.",
+      "demo_no_email": "Demo nesiunčia el. laiškų. Sąskaitą galite atsisiųsti kaip PDF arba atidaryti jos nuorodą.",
+      "demo_ai_quota": "Šis demo išnaudojo savo DI užklausas.",
+      "demo_expired": "Demo baigėsi, ir įmonė ištrinta.",
+      "demo_signed_in": "Esate prisijungę prie savo paskyros. Norėdami atidaryti demo, pirmiausia atsijunkite.",
+      "demo_ip_limit": "Iš jūsų tinklo šiandien jau atidaryta daug demo. Bandykite rytoj arba susikurkite paskyrą.",
+      "demo_capacity": "Šiuo metu veikia per daug demo. Bandykite dar kartą po akimirkos.",
+      "demo_unavailable": "Demo šiuo metu nepavyko paruošti. Bandykite dar kartą.",
+      "rate_limited": "Per daug bandymų. Pabandykite po kelių minučių.",
+      "invalid_role": "Šio vaidmens demo režime išbandyti negalima.",
+      "invalid_country": "Šiai šaliai demo šiuo metu neprieinamas."
+    },
+    "roles": {
+      "owner": {
+        "label": "Savininkas",
+        "hint": "Mato ir daro viską: sąskaitos, išlaidos, bankas, ataskaitos ir įmonės nustatymai."
+      },
+      "accountant": {
+        "label": "Buhalteris",
+        "hint": "Dirba su dokumentais, PVM, eksportais ir ataskaitomis, bet negali keisti įmonės nustatymų, komandos ar prenumeratos."
+      },
+      "viewer": {
+        "label": "Kolega (tik peržiūra)",
+        "hint": "Gali peržiūrėti sąskaitas ir ataskaitas, bet negali nieko išrašyti ar ištrinti."
+      }
+    },
+    "picker": {
+      "dataTitle": "Duomenys",
+      "filled": "Su pavyzdiniais dokumentais",
+      "empty": "Tuščia įmonė",
+      "filledHint": "Sąskaitos, kontaktai, išlaidos ir ataskaitos jau užpildyti.",
+      "emptyHint": "Tik įmonė ir jos nustatymai. Viską sukuriate patys, pvz., kad vėliau perkeltumėte į savo paskyrą.",
+      "viewTitle": "Žiūrėti kaip",
+      "businessTitle": "Veiklos tipas",
+      "businessAuto": "Pagal įmonę",
+      "businessAutoHint": "Kiekvienoje pavyzdinėje įmonėje įjungta tai, ką jos veiklos tipas paprastai naudoja. Demo režime bet ką galite perjungti ir skiltyje Nustatymai → Moduliai.",
+      "countryTitle": "Šalis",
+      "countryHint": "Šalis nustato valiutą, PVM tarifus, registrus ir dokumentų išvaizdą.",
+      "quickStart": "Paleisti pamokos demo",
+      "customize": "Keisti demo nustatymus",
+      "packHint": "Įmonės ({country}) yra išgalvotos. Valiuta, mokesčių tarifai ir identifikavimo numeriai atitinka tos šalies taisykles."
+    },
+    "transfer": {
+      "title": "Perkelti darbą iš demo?",
+      "lead": "Demo režime sukurtos sąskaitos, kontaktai ir išlaidos persikels į šią įmonę kaip juodraščiai. Pavyzdiniai duomenys lieka demo.",
+      "claim": "Perkelti",
+      "dismiss": "Ne, ačiū",
+      "done": "Perkelta – sąskaitos: {invoices, plural, one {#} few {#} many {#} other {#}}, kontaktai: {contacts, plural, one {#} few {#} many {#} other {#}}, išlaidos: {expenses, plural, one {#} few {#} many {#} other {#}}. Sąskaitas rasite tarp juodraščių.",
+      "signupNote": "Užsiregistravus pasiūlysime perkelti demo režime sukurtas sąskaitas, kontaktus ir išlaidas.",
+      "errors": {
+        "demo_transfer_invalid": "Perkelti nebegalima: demo baigėsi arba perkėlimas jau panaudotas.",
+        "forbidden": "Demo duomenis perkelti gali tik įmonės savininkas ar administratorius.",
+        "generic": "Perkelti šiuo metu nepavyko. Bandykite dar kartą."
+      }
+    },
+    "ctaCard": {
+      "title": "Išbandykite gyvai demo režime",
+      "titleFeature": "Išbandykite gyvai demo režime: {feature}",
+      "lead": "Pavyzdinė įmonė su užpildytais duomenimis per kelias sekundes. Be registracijos.",
+      "leadView": "Demo atsidaro iškart vaidmens „{role}“ vaizde, be registracijos.",
+      "button": "Atidaryti demo",
+      "buttonView": "Demo kaip „{role}“"
+    },
+    "signOutAndStart": "Atsijungti ir atidaryti demo",
+    "audiences": {
+      "courses": "Paruošta kursams: tuščias naujas verslas, pasiruošęs pirmajai sąskaitai.",
+      "coworkings": "Paruošta bendradarbystės erdvių nariams: laisvai samdomas su pavyzdiniais dokumentais.",
+      "communities": "Paruošta bendruomenės nariams: laisvai samdomas su paušaliniu mokesčiu.",
+      "expats": "Paruošta angliškai dirbančiam laisvai samdomam, su pavyzdiniais dokumentais.",
+      "banks": "Paruošta įmonei su buhalteriu ir banko sinchronizavimu.",
+      "schools": "Paruošta pamokai: tuščias verslas tik su sąskaitų išrašymu.",
+      "creators": "Paruošta turinio kūrėjams: laisvai samdomas su paušaliniu mokesčiu.",
+      "events": "Paruošta dalyviams: laisvai samdomas tik su sąskaitų išrašymu.",
+      "firstInvoice": "Paruošta pirmajai sąskaitai: tuščias ne PVM mokėtojo verslas, tik sąskaitų išrašymas.",
+      "beginners": "Paruošta pradedantiesiems: individualią veiklą vykdantis asmuo su pavyzdiniais dokumentais.",
+      "advanced": "Paruošta pažengusiems: PVM mokėtojas su buhalteriu ir banko sinchronizavimu."
+    },
+    "scenarios": {
+      "firstInvoice": "Paruošta pamokai: tuščia įmonė be dokumentų. Pradedate skiltyje Kontaktai.",
+      "invoices": "Paruošta pamokai: įmonė su pavyzdinėmis sąskaitomis. Pradedate sąskaitų sąraše.",
+      "overdue": "Paruošta pamokai: įmonė su pavyzdinėmis sąskaitomis. Pradedate nuo vėluojančių sąskaitų.",
+      "registries": "Paruošta pamokai: įmonė su pavyzdiniais dokumentais ir kontaktais. Pradedate sąskaitų sąraše.",
+      "vatInvoices": "Paruošta pamokai: PVM mokėtojas su pavyzdiniais dokumentais. Pradedate sąskaitų sąraše.",
+      "vatOverdue": "Paruošta pamokai: PVM mokėtojas su pavyzdiniais dokumentais. Pradedate nuo vėluojančių sąskaitų.",
+      "bank": "Paruošta pamokai: PVM mokėtojas su banko operacijomis, kurias reikia susieti. Pradedate skiltyje Bankas.",
+      "accountant": "Paruošta pamokai: PVM mokėtoja įmonė buhalterio akimis. Pradedate skiltyje Bankas.",
+      "flatTax": "Paruošta pamokai: individualią veiklą vykdantis asmuo su paušaliniu mokesčiu ir pavyzdiniais dokumentais. Pradedate sąskaitų sąraše."
+    }
+  },
+  "schools": {
+    "seoTitle": "Billanta mokykloms – nemokamas sąskaitų išrašymas mokymui",
+    "eyebrow": "Mokykloms ir mokytojams",
+    "title": "Sąskaitų išrašymas, kurį mokiniai tikrai išbando",
+    "lead": "Billanta mokymui nemokama. Mokomosiose įmonėse mokiniai pereina visą sąskaitos gyvenimą: ją išrašo, pataiso, siunčia priminimą ir išrašo sąskaitą užsienio klientui pagal Čekijos ir Slovakijos taisykles.",
+    "freeBadge": "Nemokama mokymui",
+    "lessonsLink": "Pamokos ir užduočių lapai",
+    "practiceTitle": "Ką mokiniai praktikuoja",
+    "practiceLead": "Tie patys žingsniai, kuriuos atlieka kiekvienas laisvai samdomas ir kiekvienas buhalteris, tik be rizikos ką nors sugadinti.",
+    "practice": {
+      "vatInvoice": {
+        "title": "PVM sąskaita",
+        "body": "Privalomi rekvizitai, PVM tarifai, apmokestinamojo sandorio data ir kodėl jie svarbūs. Privalomų rekvizitų patikra iškart parodo, ko trūksta."
+      },
+      "creditNote": {
+        "title": "Kreditinė sąskaita",
+        "body": "Nuolaida po išrašymo, grąžintos prekės ar neteisinga kaina. Mokiniai mato, kaip taisoma pradinė sąskaita ir ką tai keičia PVM."
+      },
+      "reminder": {
+        "title": "Priminimas ir mokėjimas",
+        "body": "Vėluojanti sąskaita, priminimas, dalinis mokėjimas ir jo susiejimas. Praktika, iki kurios mokykloje retai prieinama."
+      },
+      "foreign": {
+        "title": "Užsienio klientas",
+        "body": "Sąskaita eurais, centrinio banko kursas, atvirkštinis apmokestinimas ir dvikalbis dokumentas klientui iš kitos ES šalies."
+      },
+      "czsk": {
+        "title": "Čekijos ir Slovakijos taisyklės",
+        "body": "Ta pati sąskaita pagal Čekijos ir Slovakijos taisykles: skirtingi PVM tarifai ir skirtingi mokesčių identifikatoriai."
+      },
+      "roles": {
+        "title": "Savininkas ir mokytojas",
+        "body": "Kas ką gali matyti ir keisti. Kiekvienas mokinys valdo savo įmonę kaip savininkas, o mokytojas gali ją peržiūrėti. Užduotis su buhalterio prieiga rengiama."
+      }
+    },
+    "access": {
+      "title": "Kaip gauti Billanta savo klasei",
+      "lead": "Baigiame kurti klasės režimą. Mokytojai, kurie susisieks dabar, jį gaus tarp pirmųjų.",
+      "steps": {
+        "request": {
+          "title": "Parašykite mums",
+          "body": "Mokykla, dalykas, klasė ir maždaug kiek mokinių. Jei rašote iš mokyklos el. pašto, patikrinti jus galime greičiau."
+        },
+        "setup": {
+          "title": "Sukuriame klasę",
+          "body": "Gaunate mokytojo prieigą ir mokomąsias įmones mokiniams. Netrukus jas kursite patys."
+        },
+        "teach": {
+          "title": "Jūs mokote",
+          "body": "Mokiniai išrašo dokumentus savo mokomosiose įmonėse, o jūs matote jų darbą ir galite jį aptarti kartu."
+        }
+      },
+      "soon": "Iki tol mokiniams projektoriumi galite parodyti demo be registracijos.",
+      "cta": "Prašyti prieigos savo mokyklai",
+      "signup": "Sukurti mokytojo paskyrą",
+      "mailSubject": "Billanta mokykloms – prašymas suteikti prieigą"
+    },
+    "safeguardsTitle": "Mokomoji aplinka, o ne tikras verslas",
+    "safeguards": {
+      "practice": {
+        "title": "Mokomosios įmonės",
+        "body": "Mokiniai dirba su išgalvotomis įmonėmis ir klientais. Jiems nereikia įvesti jokių tikrų asmens duomenų."
+      },
+      "watermark": {
+        "title": "Dokumentai su vandens ženklu",
+        "body": "Klasės režimo dokumentai turės matomą mokomąją žymą, kad niekas jų nepalaikytų tikra sąskaita."
+      },
+      "notReal": {
+        "title": "Tik mokymui",
+        "body": "Mokomoji prieiga neskirta tikram verslui. Kas pradeda tikrai išrašinėti sąskaitas, atsidaro įprastą paskyrą."
+      }
+    },
+    "privacyLink": "Trumpas <link>privatumo pranešimas mokiniams ir tėvams</link> paaiškina, kas saugoma apie mokinius ir kas tai gali matyti.",
+    "resourcesTitle": "Mokymo medžiaga",
+    "resourcesLead": "Pamokos ir užduočių lapai, teisės aktų gidai ir puslapiai, išsamiai paaiškinantys kiekvieną temą.",
+    "resources": {
+      "firstInvoice": "Pirmoji sąskaita: ką ji turi apimti",
+      "beginners": "Sąskaitų išrašymas pradedantiesiems",
+      "requiredFields": "Privalomi sąskaitos rekvizitai",
+      "currencies": "Sąskaitos užsienio valiuta",
+      "reminders": "Priminimai ir vėluojantys mokėjimai",
+      "vatCalculator": "PVM skaičiuoklė"
+    },
+    "faqTitle": "Ko klausia mokytojai",
+    "faq": [
+      {
+        "q": "Ar Billanta mokykloms tikrai nemokama?",
+        "a": "Taip. Mokykla, mokytojas ir mokiniai už mokymą nieko nemoka. Mokama tik įprasta paskyra tikram verslui."
+      },
+      {
+        "q": "Kokioms mokykloms skirta mokomoji prieiga?",
+        "a": "Pagrindinėms ir vidurinėms mokykloms, ypač verslo akademijoms ir mokykloms su ekonomikos dalykais, kolegijoms ir universitetams bei perkvalifikavimo kursams. Jei sąskaitų išrašymo mokote kitur, taip pat parašykite."
+      },
+      {
+        "q": "Kada bus paruoštas klasės režimas?",
+        "a": "Netrukus. Mokytojai, kurie prašo prieigos dabar, ją gauna tarp pirmųjų ir gali pasakyti, ko jiems reikia klasėje."
+      },
+      {
+        "q": "Ar mokiniai gali naudoti Billanta savo verslui?",
+        "a": "Su mokomąja prieiga – ne, ji skirta tik praktikai. Tikroms sąskaitoms mokinys atsidaro įprastą paskyrą, kuri veikia nepriklausomai nuo mokyklos."
+      },
+      {
+        "q": "O kaip mokinių asmens duomenys?",
+        "a": "Praktikai jų nereikia. Mokiniai prie klasės prisijungia tik su klasės kodu ir slapyvardžiu, be el. pašto ar slaptažodžio. Įmonės ir klientai išgalvoti, o mokomosios įmonės ištrinamos praėjus 30 dienų po klasės pabaigos."
+      }
+    ],
+    "otherCountries": "Demo taip pat turi įmonių iš šių šalių: {countries} – su jų valiuta, mokesčių tarifais ir įmonių numeriais. Pamokų užduotys ten irgi veikia, išskyrus susijusias su Čekijos ir Slovakijos taisyklėmis.",
+    "otherCountriesLink": "Pasirinkite šalį demo režime"
   },
   "switchBanner": {
     "title": "Pereinate iš kitos programos? Perkelkite duomenis per kelias minutes",
