@@ -2088,6 +2088,14 @@
           "non_payer": "{source} nu vă indică drept plătitor de TVA.",
           "registry": "Registrul plătitorilor de TVA",
           "apply": "Setați: {status}"
+        },
+        "pack": {
+          "title": "Înregistrare în scopuri de {tax}",
+          "payer": "Înregistrat în scopuri de {tax}",
+          "payerHint": "Facturați cu {tax} și depuneți declarațiile aferente.",
+          "non_payer": "Neînregistrat în scopuri de {tax}",
+          "non_payerHint": "Facturați fără {tax}.",
+          "none": "În țara dumneavoastră nu există TVA sau GST, așa că facturile nu conțin taxe."
         }
       },
       "advances": {

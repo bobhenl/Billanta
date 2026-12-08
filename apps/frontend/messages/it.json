@@ -2088,6 +2088,14 @@
           "non_payer": "{source} non La indica come soggetto IVA.",
           "registry": "Il registro dei soggetti IVA",
           "apply": "Imposta: {status}"
+        },
+        "pack": {
+          "title": "Registrazione {tax}",
+          "payer": "Registrato ai fini {tax}",
+          "payerHint": "Addebita la {tax} in fattura e presenta le relative dichiarazioni.",
+          "non_payer": "Non registrato ai fini {tax}",
+          "non_payerHint": "Fattura senza {tax}.",
+          "none": "Nel suo paese non esistono né IVA né GST, quindi le fatture non riportano alcuna imposta."
         }
       },
       "advances": {

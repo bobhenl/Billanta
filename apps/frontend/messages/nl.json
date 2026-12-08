@@ -2088,6 +2088,14 @@
           "non_payer": "{source} vermeldt je niet als btw-plichtige.",
           "registry": "Het register van btw-plichtigen",
           "apply": "Instellen op: {status}"
+        },
+        "pack": {
+          "title": "Registratie voor {tax}",
+          "payer": "Geregistreerd voor {tax}",
+          "payerHint": "Je rekent {tax} op je facturen en dient de aangiften in.",
+          "non_payer": "Niet geregistreerd voor {tax}",
+          "non_payerHint": "Je factureert zonder {tax}.",
+          "none": "Jouw land kent geen btw of GST, dus je facturen bevatten geen belasting."
         }
       },
       "advances": {

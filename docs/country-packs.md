@@ -356,6 +356,60 @@ CZ / SK never reach it.
   - CA uses one simplified threshold (CAD 100), although the CRA rules
     have a second tier at CAD 500.
 
+### Invoice check for the non-EU packs (2026-12-08)
+
+GB, AU, NZ, HK, US, CA, SG, CH, LI and JP were checked for the invoice a
+registered and a non-registered seller can issue. Tests:
+`countries-non-eu-invoices.test.ts` (one complete and one incomplete
+invoice per country) and the "non-EU pack" block of
+`invoice-pdf.service.spec.ts` (title, tax name, seller note, reverse
+charge, home-currency VAT).
+
+Fixed:
+
+- A non-registered seller no longer prints the Czech "Not a VAT payer".
+  `unregisteredSellerNote` prints the pack's own note (CA, CH, LI, JP) or
+  "Not registered for VAT/GST." (GB, AU, NZ, SG), and nothing in the US and
+  HK, where there is no such status to state.
+- US and HK have no reverse charge (`countryFeatures().reverseCharge`):
+  the form hides the option and the PDF prints no EU or Czech wording.
+- CA in French says TPS/TVH and CH / LI in German say MWST in the tax
+  column, the summary and the home-currency line (`indirectTax.shortName`).
+- CH / LI have an Italian note for a supply taxed abroad.
+- A GB seller invoicing an EU business without a VAT number gets a warning,
+  not an error. The VAT number is needed only for some supplies (NI goods),
+  which the form cannot tell apart from services outside the scope of UK VAT.
+  With reverse charge ticked it is still an error.
+- Settings → Company shows "Registered for {tax}" / "Not registered" outside
+  the EU, without the identified person (an EU status), and a plain note in
+  HK, which has no consumption tax.
+
+Open items, not guessed (owner or tax adviser to confirm):
+
+- **Issuing is not blocked.** The requirement check feeds the banner on the
+  invoice detail page; `issue()` does not refuse an invoice with errors.
+  This applies to CZ / SK too, so it is a product decision.
+- **CA**: the law has two tiers, CAD 100 and CAD 500 (Input Tax Credit
+  Information Regulations, since 2021); one threshold is modelled, so the
+  buyer name and description are asked for from CAD 100. Provincial PST
+  (BC, SK, MB) must be shown apart from GST; there is no per-line province.
+- **SG**: on a foreign-currency tax invoice, is the net amount in SGD needed
+  too, or only the GST in SGD (reg 11(2))? Only the GST and the total are
+  printed in SGD today.
+- **NZ**: the GST in NZD on a foreign-currency invoice is printed when a
+  rate is set; confirm whether the IRD rate source is required.
+- **CH**: is the "VAT" suffix acceptable after the UID, or must the number
+  read "CHE-… MWST / TVA / IVA" in the document language? Goods exported
+  have no 0 % rate in the pack (exports are exempt with credit, Art. 23
+  MWSTG), so an export invoice needs the exemption note by hand.
+- **LI**: the MWST number format (5–6 digits) is unconfirmed.
+- **HK**: Cap. 622B may ask for the company name on invoices of a company
+  in some cases; the BR number is not required. Nothing enforced.
+- **JP**: the pack's cross-border note is about 特定課税仕入れ (the buyer's
+  reverse charge), which a seller's invoice rarely needs. Kept as is.
+- **GB**: the title stays "Tax invoice"; HMRC calls it a VAT invoice but
+  prescribes no heading.
+
 ## What each bigger market still needs
 
 Sending through an authority's API needs a government registration or

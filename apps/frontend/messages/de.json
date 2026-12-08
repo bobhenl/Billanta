@@ -2088,6 +2088,14 @@
           "non_payer": "{source} führt Sie nicht als umsatzsteuerpflichtig.",
           "registry": "Das Register der Umsatzsteuerpflichtigen",
           "apply": "Festlegen auf: {status}"
+        },
+        "pack": {
+          "title": "Registrierung: {tax}",
+          "payer": "Für {tax} registriert",
+          "payerHint": "Sie weisen {tax} auf Ihren Rechnungen aus und reichen die Abrechnungen dafür ein.",
+          "non_payer": "Nicht für {tax} registriert",
+          "non_payerHint": "Sie stellen Rechnungen ohne {tax} aus.",
+          "none": "In Ihrem Land gibt es weder Mehrwertsteuer noch GST, Ihre Rechnungen enthalten daher keine Steuer."
         }
       },
       "advances": {

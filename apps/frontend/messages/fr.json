@@ -2088,6 +2088,14 @@
           "non_payer": "{source} ne vous indique pas comme assujetti à la TVA.",
           "registry": "Le registre des assujettis à la TVA",
           "apply": "Définir sur : {status}"
+        },
+        "pack": {
+          "title": "Immatriculation à la {tax}",
+          "payer": "Inscrit à la {tax}",
+          "payerHint": "Vous facturez la {tax} et déposez les déclarations correspondantes.",
+          "non_payer": "Non inscrit à la {tax}",
+          "non_payerHint": "Vous facturez sans {tax}.",
+          "none": "Votre pays n’a ni TVA ni GST, vos factures ne portent donc aucune taxe."
         }
       },
       "advances": {

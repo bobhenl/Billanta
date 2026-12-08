@@ -14,7 +14,7 @@ import { lookupCompanyById } from '@/lib/company-lookup-actions';
 import { buttonClass, inputClass } from '@/components/modal';
 import { toast } from '@/components/toaster';
 import { cn } from '@/lib/utils';
-import { countryFeatures, hasSwissQrBill, homeCurrencyForCountry, isLegacyCountry, isLegalEntityName, localized, packHolidayRegions, taxIdFields, type VatStatus } from '@faktur/cz-compliance';
+import { countryFeatures, hasSwissQrBill, homeCurrencyForCountry, indirectTaxName, isEuCountry, isLegacyCountry, isLegalEntityName, localized, packHolidayRegions, taxIdFields, type VatStatus } from '@faktur/cz-compliance';
 import { taxCountryOf } from '@/lib/tax-country';
 import type { BankAccount, TenantSettings } from '@/lib/tenant';
 import { vatStatusOf } from '@/lib/vat-status';
@@ -89,6 +89,18 @@ export function CompanyForm({
   const taxCountry = taxCountryOf(tenant);
   const pack = !isLegacyCountry(taxCountry);
   const features = countryFeatures(taxCountry);
+  // Outside the EU there is no identified person and the tax is not always VAT (GST in AU, sales tax in
+  // the US), so the status reads as a plain registration for that tax. HK has none to register for.
+  const nonEuPack = pack && !isEuCountry(taxCountry);
+  const packTax = nonEuPack ? indirectTaxName(taxCountry, locale) : null;
+  const vatStatusOptions = nonEuPack
+    ? VAT_STATUS_OPTIONS.filter((s) => s !== 'identified' || values.vatStatus === 'identified')
+    : VAT_STATUS_OPTIONS;
+  const statusText = (s: VatStatus, hint = false) => {
+    const suffix = hint ? 'Hint' : '';
+    return packTax && s !== 'identified' ? t(`vatStatus.pack.${s}${suffix}`, { tax: packTax }) : t(`vatStatus.${s}${suffix}`);
+  };
+  const vatStatusTitle = packTax ? t('vatStatus.pack.title', { tax: packTax }) : t('vatStatus.title');
   const idFields = useMemo(() => taxIdFields(taxCountry), [taxCountry]);
   // Only packs that declare holiday regions (DE Länder, CH cantons) get the picker.
   const holidayRegions = packHolidayRegions(taxCountry);
@@ -385,11 +397,14 @@ export function CompanyForm({
         </Section>
       )}
 
-      <Section icon={Percent} title={t('vatStatus.title')}>
+      <Section icon={Percent} title={vatStatusTitle}>
+        {nonEuPack && !packTax ? (
+          <p className="text-sm text-muted-foreground">{t('vatStatus.pack.none')}</p>
+        ) : (
         <fieldset className="text-sm">
-          <legend className="sr-only">{t('vatStatus.title')}</legend>
-          <div className="grid gap-2 sm:grid-cols-3">
-            {VAT_STATUS_OPTIONS.map((s) => (
+          <legend className="sr-only">{vatStatusTitle}</legend>
+          <div className={cn('grid gap-2', vatStatusOptions.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3')}>
+            {vatStatusOptions.map((s) => (
               <label
                 key={s}
                 className={`flex cursor-pointer gap-2 rounded-lg border p-3 ${values.vatStatus === s ? 'border-primary bg-primary/5' : 'border-border'}`}
@@ -403,13 +418,13 @@ export function CompanyForm({
                   onChange={() => setValues((v) => ({ ...v, vatStatus: s }))}
                 />
                 <span>
-                  <span className="block font-medium">{t(`vatStatus.${s}`)}</span>
-                  <span className="block text-xs text-muted-foreground">{t(`vatStatus.${s}Hint`)}</span>
+                  <span className="block font-medium">{statusText(s)}</span>
+                  <span className="block text-xs text-muted-foreground">{statusText(s, true)}</span>
                 </span>
               </label>
             ))}
           </div>
-          {values.dic.trim() && values.vatStatus === 'non_payer' && (
+          {!nonEuPack && values.dic.trim() && values.vatStatus === 'non_payer' && (
             <p className="mt-2 text-xs text-muted-foreground">{t('vatStatus.dicHint')}</p>
           )}
           {suggestion && !readOnly && (
@@ -424,6 +439,7 @@ export function CompanyForm({
             </div>
           )}
         </fieldset>
+        )}
       </Section>
 
       {!isLegalEntityName(values.legalName) && features.selfEmployedTaxTools && (

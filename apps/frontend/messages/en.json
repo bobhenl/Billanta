@@ -2089,6 +2089,14 @@
           "non_payer": "{source} does not list you as a VAT payer.",
           "registry": "The register of VAT payers",
           "apply": "Set to: {status}"
+        },
+        "pack": {
+          "title": "{tax} registration",
+          "payer": "Registered for {tax}",
+          "payerHint": "You charge {tax} on your invoices and file {tax} returns.",
+          "non_payer": "Not registered for {tax}",
+          "non_payerHint": "You invoice without {tax}.",
+          "none": "Your country has no VAT or GST, so your invoices carry no tax."
         }
       },
       "advances": {
