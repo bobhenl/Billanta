@@ -133,3 +133,11 @@ REVOKE UPDATE ON tax_deadline_marks, tax_deadline_mutes FROM faktur_app;
 -- never rewrites the check itself or deletes it.
 REVOKE UPDATE, DELETE ON platform_buyer_checks FROM faktur_app;
 GRANT UPDATE (checkout_country, checkout_tax_ids, checkout_mismatch, completed_at) ON platform_buyer_checks TO faktur_app;
+
+-- Double-entry ledger (0150): the deník is append-only. A correction is a storno
+-- entry plus a new one; the only update is linking an entry to its storno
+-- (reversed_by_entry_id, guarded by a trigger). Accounts and the settings row
+-- are edited in place, never deleted (lines point at accounts).
+REVOKE UPDATE, DELETE ON journal_entries, journal_lines FROM faktur_app;
+GRANT UPDATE (reversed_by_entry_id) ON journal_entries TO faktur_app;
+REVOKE DELETE ON ledger_settings, ledger_accounts FROM faktur_app;

@@ -1,3 +1,5 @@
+import { LOCALES } from '../i18n/locales';
+
 const BACKEND_URL = (process.env.BACKEND_URL ?? 'http://localhost:3000').replace(/\/$/, '');
 
 export const PARTNER_CATEGORIES = ['accounting', 'banking', 'software', 'service', 'other'] as const;
@@ -47,3 +49,13 @@ export async function fetchPartners(opts: { category?: PartnerCategory; footer?:
  * `<Link>` could prefetch the route handler and count clicks nobody made.
  */
 export const partnerHref = (locale: string, slug: string) => `/${locale}/partners/go/${slug}`;
+
+/**
+ * Where the counting redirect sends a visitor when the partner is unknown.
+ * The locale comes from the URL and Next decodes it, so `/%2Fevil.example/…`
+ * would make `/${locale}` protocol-relative: only a routed locale is used.
+ */
+export function partnersFallbackUrl(locale: string, site: string): URL {
+  const safe = (LOCALES as readonly string[]).includes(locale) ? locale : 'cs';
+  return new URL(`/${safe}/partners`, site);
+}

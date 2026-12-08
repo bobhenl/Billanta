@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { clientIp } from '@/lib/client-ip';
+import { partnersFallbackUrl } from '@/lib/partners';
 import { SITE_URL } from '@/lib/site';
 
 const BACKEND_URL = (process.env.BACKEND_URL ?? 'http://localhost:3000').replace(/\/$/, '');
@@ -13,7 +14,7 @@ const SLUG = /^[a-z0-9-]{1,60}$/;
  */
 export async function GET(request: Request, { params }: { params: Promise<{ locale: string; slug: string }> }) {
   const { locale, slug } = await params;
-  const fallback = new URL(`/${locale}/partners`, SITE_URL);
+  const fallback = partnersFallbackUrl(locale, SITE_URL);
   if (!SLUG.test(slug)) return NextResponse.redirect(fallback, 302);
   const ip = clientIp(request);
   try {

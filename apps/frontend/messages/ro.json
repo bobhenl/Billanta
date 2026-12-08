@@ -8630,7 +8630,8 @@
     "netIncomeLink": "După impozite",
     "sealedNote": "{count, plural, one {# document cu sume criptate nu este inclus} few {# documente cu sume criptate nu sunt incluse} other {# de documente cu sume criptate nu sunt incluse}} în totaluri.",
     "paymentAuditLink": "Audit plăți",
-    "returnSummaryLink": "Sinteză pentru decontul de TVA / GST"
+    "returnSummaryLink": "Sinteză pentru decontul de TVA / GST",
+    "accountingLink": "Contabilitate"
   },
   "siteSearch": {
     "title": "Căutați pe site",
@@ -17927,5 +17928,124 @@
     "rateLimited": "Prea multe linkuri trimise. Încercați din nou peste o oră.",
     "failed": "Linkul nu a putut fi trimis. Încercați mai târziu.",
     "dismiss": "Închideți"
+  },
+  "accounting": {
+    "title": "Contabilitate în partidă dublă",
+    "intro": "Registru jurnal, cartea mare și balanța de verificare din facturile, cheltuielile și plățile asociate. Versiune de test.",
+    "back": "Înapoi la rapoarte",
+    "noTenant": "Alegeți mai întâi o firmă.",
+    "loadError": "Contabilitatea nu a putut fi încărcată. Încercați din nou.",
+    "enable": {
+      "title": "Activați contabilitatea",
+      "body": "Creăm un plan de conturi după planul de conturi ceh și veți putea înregistra documentele în jurnal. Facturile și cheltuielile nu se schimbă.",
+      "button": "Activați",
+      "managersOnly": "O poate activa proprietarul sau un administrator al firmei."
+    },
+    "unavailable": {
+      "title": "Încă indisponibil",
+      "body": "Contabilitatea în partidă dublă este în test pentru firme cehe selectate care țin evidența în CZK."
+    },
+    "disable": {
+      "button": "Dezactivați contabilitatea",
+      "confirm": "Ascundeți contabilitatea? Înregistrările rămân salvate și revin la reactivare."
+    },
+    "sync": {
+      "button": "Înregistrați documentele",
+      "running": "Se înregistrează…",
+      "done": "Înregistrate: {posted}, stornate: {reversed}, neschimbate: {unchanged}.",
+      "skipped": "{count, plural, one {# document nu poate fi încă înregistrat:} few {# documente nu pot fi încă înregistrate:} other {# de documente nu pot fi încă înregistrate:}}",
+      "hint": "Poate fi rulat din nou fără risc. Un document modificat primește o stornare și o înregistrare nouă; înregistrările existente nu se modifică niciodată."
+    },
+    "sources": {
+      "invoice": "Factură",
+      "expense": "Cheltuială",
+      "bank_transaction": "Plată",
+      "cash_payment": "Numerar"
+    },
+    "reasons": {
+      "amounts_sealed": "sumele sunt criptate",
+      "rate_unavailable": "lipsește cursul ČNB",
+      "needs_review": "așteaptă verificare",
+      "currency_mismatch": "plata este în altă monedă decât documentul",
+      "unsupported_document": "acest tip de document nu se înregistrează",
+      "missing_date": "documentul nu are dată"
+    },
+    "lock": {
+      "label": "Închideți perioada până la",
+      "button": "Închideți",
+      "confirm": "Închideți evidența până la {date}? Închiderea nu poate fi anulată. Corecturile ulterioare se înregistrează în prima zi deschisă.",
+      "current": "Închis până la {date}",
+      "none": "Nicio perioadă închisă",
+      "hint": "Într-o perioadă închisă nu se mai adaugă nimic. Corecturile documentelor mai vechi merg în prima zi deschisă."
+    },
+    "viewsLabel": "Rapoarte",
+    "views": {
+      "journal": "Registru jurnal",
+      "ledger": "Cartea mare",
+      "trial": "Balanța de verificare",
+      "accounts": "Plan de conturi"
+    },
+    "range": {
+      "from": "De la",
+      "to": "Până la",
+      "account": "Cont",
+      "show": "Afișați"
+    },
+    "empty": "Nicio înregistrare în această perioadă.",
+    "reversed": "stornat",
+    "prev": "Anterioara",
+    "next": "Următoarea",
+    "pageOf": "Pagina {page} din {pages}",
+    "opening": "Sold inițial",
+    "turnoverAndClosing": "Rulaje și sold final",
+    "unbalanced": "Rulajele debitoare și creditoare nu coincid. Vă rugăm să ne anunțați.",
+    "total": "Total",
+    "cols": {
+      "number": "Nr.",
+      "date": "Data",
+      "text": "Explicație",
+      "debitAccount": "Debit",
+      "creditAccount": "Credit",
+      "amount": "Sumă (CZK)",
+      "account": "Cont",
+      "debit": "Debit",
+      "credit": "Credit",
+      "balance": "Sold",
+      "name": "Denumire",
+      "opening": "Inițial",
+      "closing": "Final",
+      "kind": "Tip"
+    },
+    "accounts": {
+      "code": "Număr de cont",
+      "name": "Denumire",
+      "add": "Adăugați cont",
+      "addTitle": "Cont analitic propriu",
+      "addHint": "Introduceți contul sintetic și un sufix, de ex. 518.010. Deocamdată înregistrarea folosește conturile implicite.",
+      "deactivate": "Dezactivați",
+      "activate": "Activați"
+    },
+    "kinds": {
+      "A": "activ",
+      "P": "pasiv",
+      "N": "cheltuieli",
+      "V": "venituri",
+      "Z": "închidere",
+      "U": "în afara bilanțului"
+    },
+    "errors": {
+      "accounting_disabled": "Contabilitatea nu este activată.",
+      "accounting_unavailable": "Contabilitatea nu este încă disponibilă pentru această firmă.",
+      "period_lock_backwards": "Închiderea nu poate fi mutată pe o zi anterioară.",
+      "period_lock_future": "Se poate închide doar o zi care s-a încheiat.",
+      "period_locked": "Această perioadă este închisă.",
+      "invalid_account": "Verificați numărul și denumirea contului.",
+      "invalid_date": "Dată nevalidă.",
+      "invalid_range": "Perioadă sau număr de cont nevalid.",
+      "unknown_synthetic_account": "Acest cont sintetic nu există în plan.",
+      "account_code_taken": "Există deja un cont cu acest număr.",
+      "account_not_found": "Contul nu a fost găsit.",
+      "generic": "Ceva nu a mers. Încercați din nou."
+    }
   }
 }

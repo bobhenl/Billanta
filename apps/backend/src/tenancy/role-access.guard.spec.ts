@@ -34,6 +34,16 @@ describe("RoleAccessGuard", () => {
 });
 
 describe("roleMayWrite", () => {
+  it("reads the ledger by the reports area and keeps its settings to owners and admins", () => {
+    expect(roleMayAccess("viewer", "GET", "v1/accounting/journal")).toBe(true);
+    expect(roleMayAccess("viewer", "POST", "v1/accounting/sync")).toBe(false);
+    expect(roleMayAccess("accountant", "POST", "v1/accounting/sync")).toBe(true);
+    expect(roleMayAccess("accountant", "GET", "v1/accounting/journal", { reports: "none" })).toBe(false);
+    expect(roleMayAccess("accountant", "POST", "v1/accounting/settings/enable")).toBe(false);
+    expect(roleMayAccess("accountant", "POST", "v1/accounting/settings/lock")).toBe(false);
+    expect(roleMayAccess("admin", "POST", "v1/accounting/settings/lock")).toBe(true);
+  });
+
   it("lets every role read", () => {
     for (const role of ["owner", "admin", "accountant", "viewer"]) {
       expect(roleMayWrite(role, "GET", "v1/tenants/me")).toBe(true);
