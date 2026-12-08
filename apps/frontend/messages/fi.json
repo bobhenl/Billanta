@@ -15546,7 +15546,10 @@
       "beauty": "Kosmetologit, kampaajat, kynsiteknikot ja muut kauneuspalvelut lähelläsi.",
       "health": "Fysioterapeutit, hierojat, terapeutit ja muut terveys- ja hyvinvointipalvelujen tarjoajat.",
       "transport": "Kuljetusliikkeet, lähetit ja muuttopalvelut. Pienistä keikoista säännöllisiin kuljetuksiin.",
-      "gastro": "Ravintolat, kahvilat, pitopalvelut ja leipomot, jotka laskuttavat Billantalla."
+      "gastro": "Ravintolat, kahvilat, pitopalvelut ja leipomot, jotka laskuttavat Billantalla.",
+      "eshop": "Pienet verkkokaupat ja myymälät – käsityötuotteista erikoistuotteisiin.",
+      "cleaning": "Siivousyritykset, kodin ja puutarhan hoito, ikkunanpesu ja muut kotiin liittyvät palvelut.",
+      "other": "Muut elinkeinonharjoittajat ja yritykset, jotka eivät sovi muihin toimialoihin."
     }
   },
   "invoiceTemplates": {
@@ -16080,6 +16083,267 @@
     "requirementsLink": {
       "title": "Mitä laskussa on oltava?",
       "text": "Kerro, kuka olet ja mitä laadit, niin listaamme pakolliset tiedot juuri sinun tapaukseesi."
+    }
+  },
+  "paymentReminders": {
+    "indexTitle": "Ilmaiset maksumuistutus- ja maksukehotuspohjat",
+    "indexName": "Maksumuistutuspohjat",
+    "indexDescription": "Maksumuistutus-, maksukehotus- ja oikeudenkäyntiä edeltävän vaatimuksen pohjat Tšekin lain mukaan. Täytä velallinen ja summa, valitse sävy ja kopioi teksti tai lataa PDF.",
+    "indexLead": "Kolme kirjettä erääntyneeseen laskuun ystävällisestä muistutuksesta ilmoitukseen ennen oikeustoimia. Alla oleva generaattori täyttää ne puolestasi – kopioi teksti sähköpostiin tai lataa PDF. Ei rekisteröitymistä.",
+    "step": "Vaihe {n}",
+    "howTitle": "Mitä tehdä maksamattomalle laskulle",
+    "how": [
+      "Lähetä kohtelias muistutus muutama päivä eräpäivän jälkeen. Usein lasku on vain jäänyt huomaamatta.",
+      "Jos maksua ei vieläkään kuulu, lähetä maksukehotus, jossa on uusi määräaika ja maininta viivästyskorosta.",
+      "Ennen kanteen nostamista lähetä oikeudenkäyntiä edeltävä vaatimus vähintään 7 päivää etukäteen. Ilman sitä tuomioistuin ei välttämättä määrää oikeudenkäyntikulujasi korvattaviksi.",
+      "Säilytä jokainen kirje yhdessä lähetystodistuksen kanssa."
+    ],
+    "common": {
+      "whenTitle": "Milloin lähettää",
+      "fieldsTitle": "Mitä kirjeessä pitää olla",
+      "fieldsLead": "Jos laki asettaa vaatimuksen, kohdassa on linkki säännökseen.",
+      "pitfallsTitle": "Huomioi",
+      "otherTitle": "Muut pohjat",
+      "allTemplates": "Kaikki muistutuspohjat",
+      "invoiceTemplates": "Laskupohjat",
+      "rulesNote": "Nämä pohjat noudattavat Tšekin lakia eivätkä ole oikeudellista neuvontaa. Suurissa tai riitaisissa saatavissa käänny juristin puoleen."
+    },
+    "auto": {
+      "title": "Anna Billantan lähettää muistutukset puolestasi",
+      "text": "Kun Billantassa vahvistettu lasku erääntyy, asiakkaasi saa automaattisesti kohteliaan sähköpostimuistutuksen, jossa on linkki laskuun ja sen QR-maksuun. Sinä määrität välin ja muistutusten enimmäismäärän, ja ne loppuvat heti, kun lasku on maksettu.",
+      "cta": "Luo ilmainen tili",
+      "more": "Miten automaattiset muistutukset toimivat"
+    },
+    "fromInvoices": {
+      "title": "Lasku erääntynyt? Maksumuistutuspohjat",
+      "text": "Muistutus, maksukehotus ja oikeudenkäyntiä edeltävä vaatimus. Täytä ne verkossa ja kopioi tai lataa PDF."
+    },
+    "items": {
+      "reminder": {
+        "name": "Maksumuistutus",
+        "title": "Maksumuistutuspohja maksamattomaan laskuun",
+        "description": "Kohtelias tai jämäkkä muistutus erääntyneestä laskusta. Täytä tiedot ja kopioi teksti sähköpostiin tai lataa ilmainen PDF.",
+        "lead": "Ensimmäinen kirje eräpäivän jälkeen: se viittaa laskuun ja asettaa uuden määräajan.",
+        "when": [
+          "Lähetä muistutus muutama päivä eräpäivän jälkeen, tyypillisesti 3–7 päivää. Asiakas on viivästyksessä eräpäivää seuraavasta päivästä alkaen, mutta ensimmäinen kirje on lähinnä tönäisy siitä, että lasku on olemassa.",
+          "Laki ei määrää muistutukselle muotoa. Sähköposti riittää, ellei sopimuksessasi toisin sanota."
+        ],
+        "fields": [
+          {
+            "name": "Laskun numero, summa ja eräpäivä",
+            "text": "Jotta asiakas löytää laskun ja kohdistaa maksun helposti."
+          },
+          {
+            "name": "Maininta, että velallinen on viivästyksessä",
+            "text": "Joka ei maksa ajallaan, on viivästyksessä. Ensimmäisessä muistutuksessa asiallinen maininta riittää.",
+            "rule": "§1968 OZ"
+          },
+          {
+            "name": "Uusi määräaika ja maksutiedot",
+            "text": "Tarkka päivämäärä ja tilinumero, mieluiten laskun numero maksuviitteenä."
+          },
+          {
+            "name": "Pyyntö ottaa yhteyttä, jos lasku on jo maksettu",
+            "text": "Maksut ja muistutukset menevät joskus ristiin. Kohtelias lause välttää turhan kiistan."
+          }
+        ],
+        "pitfalls": [
+          "Tarkista tiliotteesi ennen lähettämistä. Muistutus jo maksetusta laskusta vahingoittaa asiakassuhdetta.",
+          "Pidä sävy asiallisena ja vältä uhkauksia. Jämäkämpi sävy kuuluu maksukehotukseen.",
+          "Muistutus ei pidennä mitään: viivästyskorko juoksee eräpäivää seuraavasta päivästä uudesta määräajasta riippumatta."
+        ]
+      },
+      "demand": {
+        "name": "Maksukehotus",
+        "title": "Maksukehotuspohja viivästyskorolla",
+        "description": "Maksukehotus, jossa vedotaan lakisääteiseen viivästyskorkoon ja 1 200 CZK:n perintäkuluihin. Täytä se verkossa ja kopioi tai lataa PDF.",
+        "lead": "Toinen kirje: jämäkämpi, mukana viivästyskorko ja saatavan perintäkulut.",
+        "when": [
+          "Lähetä maksukehotus, kun muistutus ei auttanut, yleensä 2–4 viikkoa eräpäivän jälkeen.",
+          "Se kertoo velalliselle, että velan lisäksi hän voi joutua maksamaan viivästyskorkoa ja yritysten välillä myös saatavan perintäkulut."
+        ],
+        "fields": [
+          {
+            "name": "Velan määrä ja lasku",
+            "text": "Laskun numero, summa ja eräpäivä, jonka jälkeen velallinen on viivästyksessä.",
+            "rule": "§1968 OZ"
+          },
+          {
+            "name": "Viivästyskorko",
+            "text": "Velkoja voi vaatia lakisääteistä viivästyskorkoa. Vuosikorko on Tšekin keskuspankin repokorko, joka oli voimassa sen kalenteripuolivuotiskauden ensimmäisenä päivänä, jolloin viivästys alkoi, lisättynä 8 prosenttiyksiköllä.",
+            "rule": "§1970 OZ, §2 NVU"
+          },
+          {
+            "name": "Saatavan perintäkulut",
+            "text": "Vähintään 1 200 CZK saatavaa kohden. Vaadi niitä vain yrityksiltä.",
+            "rule": "§3 NVU"
+          },
+          {
+            "name": "Uusi määräaika ja maksutiedot",
+            "text": "Tarkka päivämäärä, johon mennessä maksun on oltava perillä, ja minne se maksetaan."
+          }
+        ],
+        "pitfalls": [
+          "Laske korko eräpäivää seuraavasta päivästä, ei muistutuksen päivämäärästä.",
+          "Jos sopimuksessasi on oma korkokanta tai sopimussakko, viittaa sopimukseen lakisääteisen koron sijaan.",
+          "Älä vaadi 1 200 CZK:ta kuluttajilta."
+        ]
+      },
+      "preAction": {
+        "name": "Oikeudenkäyntiä edeltävä vaatimus",
+        "title": "Pohja oikeudenkäyntiä edeltävään vaatimukseen maksamattomasta laskusta",
+        "description": "Oikeudenkäyntiä edeltävä vaatimus (suoritusvaatimus Tšekin siviiliprosessilain 142a §:n mukaan). Lähetä se vähintään 7 päivää ennen kanteen nostamista, muuten et ehkä saa oikeudenkäyntikulujasi korvatuiksi.",
+        "lead": "Viimeinen kirje ennen tuomioistuinta: ilman sitä et ehkä saa oikeudenkäyntikulujasi takaisin.",
+        "when": [
+          "Lähetä oikeudenkäyntiä edeltävä vaatimus, kun olet päättänyt viedä saatavan tuomioistuimeen.",
+          "Voittanut kantaja on oikeutettu oikeudenkäyntikuluihinsa vain, jos se lähetti vastaajalle suoritusvaatimuksen vähintään 7 päivää ennen kanteen nostamista tämän toimitusosoitteeseen, asuinpaikkaan tai kotipaikkaan."
+        ],
+        "fields": [
+          {
+            "name": "Nimenomainen suoritusvaatimus",
+            "text": "Kirjeestä on käytävä selvästi ilmi, mitä velallisen on maksettava ja mihin mennessä.",
+            "rule": "§142a/1 OSR"
+          },
+          {
+            "name": "Velallisen osoite",
+            "text": "Toimitusosoite, asuinpaikka tai kotipaikka. Tarkista se kaupparekisteristä tai ARES-järjestelmästä.",
+            "rule": "§142a/1 OSR"
+          },
+          {
+            "name": "Ilmoitus oikeustoimista",
+            "text": "Että jos määräaika kuluu ilman maksua, nostat kanteen ja vaadit oikeudenkäyntikulujesi korvaamista."
+          },
+          {
+            "name": "Viivästyskorko ja kulut",
+            "text": "Lisää velan määrään lakisääteinen viivästyskorko ja yritysten välillä saatavan perintäkulut.",
+            "rule": "§1970 OZ, §3 NVU"
+          }
+        ],
+        "pitfalls": [
+          "Vaatimuksen lähettämisen ja kanteen nostamisen välillä on oltava vähintään 7 päivää.",
+          "Lähetä se kirjattuna kirjeenä tai velallisen datová schránka -postilaatikkoon ja säilytä lähetystodistus. Tarvitset sitä tuomioistuimessa.",
+          "Pelkällä sähköpostilla lähetettyä vaatimusta on vaikeampi todistaa."
+        ]
+      }
+    }
+  },
+  "reminderGenerator": {
+    "title": "Täytä kirje",
+    "preview": "Esikatselu",
+    "copy": "Kopioi teksti",
+    "copied": "Kopioitu",
+    "pdf": "Lataa PDF",
+    "note": "Emme tallenna mitään. PDF tehdään vain sinua varten ja hävitetään heti.",
+    "preActionHint": "Lähetä vaatimus kirjattuna kirjeenä tai velallisen datová schránka -postilaatikkoon ja säilytä lähetystodistus.",
+    "fields": {
+      "kind": "Kirje",
+      "tone": "Sävy",
+      "polite": "Kohtelias",
+      "firm": "Jämäkkä",
+      "creditor": "Velkoja (sinä)",
+      "creditorPh": "Jan Novák, yritystunnus 12345678",
+      "debtor": "Velallinen",
+      "debtorPh": "Firma s.r.o., yritystunnus 87654321",
+      "invoice": "Laskun numero",
+      "due": "Eräpäivä",
+      "amount": "Velan määrä",
+      "currency": "Valuutta",
+      "account": "Tilinumero",
+      "accountPh": "123456789/0100",
+      "accountHint": "Valinnainen. Muuten viittaamme laskussa olevaan tiliin.",
+      "deadline": "Uusi maksun määräaika",
+      "days": "{n, plural, one {# päivä} other {# päivää}}"
+    },
+    "blank": {
+      "invoice": "[laskun numero]",
+      "amount": "[summa]",
+      "due": "[eräpäivä]",
+      "dayAfter": "[eräpäivää seuraava päivä]",
+      "deadline": "[uusi määräaika]",
+      "creditor": "[nimesi]",
+      "debtor": "[velallinen]",
+      "date": "[päivämäärä]"
+    },
+    "file": {
+      "reminder": "maksumuistutus",
+      "demand": "maksukehotus",
+      "preAction": "vaatimus-ennen-oikeudenkayntia"
+    },
+    "errors": {
+      "copy": "Tekstiä ei voitu kopioida. Valitse se esikatselusta.",
+      "rateLimited": "Liian monta PDF:ää lyhyessä ajassa. Yritä hetken kuluttua uudelleen.",
+      "busy": "Palvelin on juuri nyt kiireinen. Yritä hetken kuluttua uudelleen.",
+      "failed": "PDF:ää ei voitu luoda. Yritä uudelleen."
+    },
+    "letter": {
+      "from": "Lähettäjä: {creditor}",
+      "to": "Vastaanottaja: {debtor}",
+      "date": "Päivämäärä: {date}",
+      "subject": "Asia: {title} – lasku nro {invoice}",
+      "payAccount": "tilille {account}",
+      "payInvoice": "laskussa mainitulle tilille",
+      "closing": "Ystävällisin terveisin",
+      "reminder": {
+        "title": "Maksumuistutus",
+        "polite": {
+          "greeting": "Hei,",
+          "body": [
+            "Muistutamme ystävällisesti, että lasku nro {invoice} (summa {amount}) erääntyi {due}, emmekä ole vielä saaneet maksua.",
+            "Pyydämme maksamaan sen {pay} viimeistään {deadline} ja käyttämään laskun numeroa maksuviitteenä.",
+            "Jos olet jo maksanut, voit jättää tämän muistutuksen huomiotta. Kiitos."
+          ]
+        },
+        "firm": {
+          "greeting": "Hei,",
+          "body": [
+            "Lasku nro {invoice} (summa {amount}) erääntyi {due} ja on edelleen maksamatta. Olet ollut viivästyksessä {dayAfter} alkaen.",
+            "Pyydämme maksamaan sen {pay} viimeistään {deadline}.",
+            "Jos maksua ei ole saapunut siihen mennessä, vaadimme myös lakisääteistä viivästyskorkoa."
+          ]
+        }
+      },
+      "demand": {
+        "title": "Maksukehotus",
+        "polite": {
+          "greeting": "Hei,",
+          "body": [
+            "Muistutuksestamme huolimatta emme ole vielä saaneet maksua laskusta nro {invoice} (summa {amount}, eräpäivä {due}).",
+            "Pyydämme siksi maksamaan sen {pay} viimeistään {deadline}.",
+            "Huomaathan, että olet ollut viivästyksessä {dayAfter} alkaen ja että velan lisäksi voimme vaatia lakisääteistä viivästyskorkoa.",
+            "Jos maksamisessa on vaikeuksia, ota yhteyttä. Sovimme mielellämme ratkaisusta."
+          ]
+        },
+        "firm": {
+          "greeting": "Hei,",
+          "body": [
+            "Vaadimme maksua laskusta nro {invoice} (summa {amount}), joka erääntyi {due}. Olet ollut viivästyksessä {dayAfter} alkaen.",
+            "Maksa velka {pay} viimeistään {deadline}.",
+            "Velan lisäksi vaadimme lakisääteistä viivästyskorkoa, joka on Tšekin keskuspankin repokorko lisättynä 8 prosenttiyksiköllä, sekä 1 200 CZK saatavan perintäkuluina.",
+            "Jos maksua ei ole saapunut siihen mennessä, siirrämme saatavan perintään."
+          ]
+        }
+      },
+      "preAction": {
+        "title": "Oikeudenkäyntiä edeltävä vaatimus",
+        "polite": {
+          "greeting": "Hei,",
+          "body": [
+            "Vaadimme täten suoritusta Tšekin siviiliprosessilain 142a §:n mukaisesti.",
+            "Et ole vielä maksanut laskua nro {invoice} (summa {amount}, eräpäivä {due}). Olet ollut viivästyksessä {dayAfter} alkaen.",
+            "Maksa velka {pay} viimeistään {deadline} lakisääteisen viivästyskoron kanssa.",
+            "Jos maksua ei ole saapunut siihen mennessä, nostamme kanteen ja vaadimme myös oikeudenkäyntikulujemme korvaamista. Haluaisimme välttää sen, joten ota yhteyttä, jos maksamisessa on vaikeuksia."
+          ]
+        },
+        "firm": {
+          "greeting": "Hei,",
+          "body": [
+            "Vaadimme täten suoritusta Tšekin siviiliprosessilain 142a §:n mukaisesti.",
+            "Et ole maksanut laskua nro {invoice} (summa {amount}, eräpäivä {due}) aiemmista muistutuksistamme huolimatta. Olet ollut viivästyksessä {dayAfter} alkaen.",
+            "Maksa velka {pay} viimeistään {deadline} lakisääteisen viivästyskoron ja saatavan perintäkuluina perittävän 1 200 CZK:n kanssa.",
+            "Jos maksua ei ole saapunut siihen mennessä, nostamme kanteen ilman erillistä ilmoitusta ja vaadimme myös oikeudenkäyntikulujemme korvaamista."
+          ]
+        }
+      }
     }
   },
   "schoolLessons": {
