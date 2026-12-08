@@ -715,6 +715,141 @@ describe("a company of a pack country (DE)", () => {
   });
 });
 
+describe("a company of a non-EU pack country", () => {
+  // Fictitious sellers; the IDs only need to be present, the PDF does not validate them.
+  const SELLERS: Record<string, { currency: string; dic: string | null; ico: string | null; city: string; rate: string }> = {
+    GB: { currency: "GBP", dic: "GB123456789", ico: "01234567", city: "Leeds", rate: "20" },
+    AU: { currency: "AUD", dic: null, ico: "51824753556", city: "Perth", rate: "10" },
+    NZ: { currency: "NZD", dic: "123-456-789", ico: null, city: "Nelson", rate: "15" },
+    HK: { currency: "HKD", dic: null, ico: null, city: "Kowloon", rate: "0" },
+    US: { currency: "USD", dic: null, ico: null, city: "Austin", rate: "8.25" },
+    CA: { currency: "CAD", dic: "123456789RT0001", ico: null, city: "Halifax", rate: "14" },
+    SG: { currency: "SGD", dic: "M90312345X", ico: null, city: "Singapore", rate: "9" },
+    CH: { currency: "CHF", dic: "CHE-123.456.789 MWST", ico: null, city: "Bern", rate: "8.1" },
+    LI: { currency: "CHF", dic: "12345", ico: null, city: "Vaduz", rate: "8.1" },
+    JP: { currency: "JPY", dic: "T1234567890123", ico: null, city: "Sapporo", rate: "10" },
+  };
+  const seller = (country: string, registered = true) => {
+    const s = SELLERS[country]!;
+    return makeTenant({
+      country,
+      legalName: "Juniper Example Co",
+      ico: s.ico,
+      dic: registered ? s.dic : null,
+      vatStatus: registered ? "payer" : "non_payer",
+      dicVatPayer: registered,
+      bankAccountNumber: null,
+      bankAccountBankCode: null,
+      bankAccountIban: null,
+      taxIds: {},
+      addressStreet: "1 Sample Street",
+      addressCity: s.city,
+      addressPostalCode: "1000",
+      addressCountry: country,
+    } as Partial<TenantRow>);
+  };
+  const buyer = (country: string, overrides: Partial<ContactRow> = {}) =>
+    makeContact({ legalName: "Heron Test Ltd", ico: null, dic: null, addressCountry: country, addressCity: SELLERS[country]?.city ?? "Köln", ...overrides } as Partial<ContactRow>);
+  const model = (country: string, invoice: Partial<InvoiceRow> = {}, opts: { registered?: boolean; contact?: ContactRow } = {}) => {
+    const registered = opts.registered ?? true;
+    const s = SELLERS[country]!;
+    const items = makeLineItems().map((i) => ({ ...i, description: "Consulting", vatRate: registered && !invoice.reverseCharge ? s.rate : "0" }));
+    return new InvoicePdfService().buildModel(
+      makeInvoice({ currency: s.currency, language: "en", ...invoice }),
+      opts.contact ?? buyer(country),
+      seller(country, registered),
+      items,
+      computeVatBreakdown(items, { reverseCharge: !!invoice.reverseCharge }),
+    );
+  };
+  const supplierTexts = async (m: ReturnType<typeof model>) => (await m).supplier.lines.map((l) => l.text);
+
+  it.each([
+    ["GB", "Tax invoice", "VAT summary"],
+    ["AU", "Tax invoice", "GST summary"],
+    ["NZ", "Tax invoice", "GST summary"],
+    ["SG", "Tax Invoice", "GST summary"],
+    ["CA", "Tax invoice", "GST/HST summary"],
+    ["US", "Invoice", "Sales tax summary"],
+    ["HK", "Invoice", "VAT summary"],
+    ["CH", "Tax invoice", "VAT (MWST) summary"],
+    ["JP", "Tax invoice", "Consumption tax summary"],
+  ])("%s: a registered seller's English invoice is titled %s with a %s", async (country, title, recap) => {
+    const m = await model(country);
+    expect(m.title).toBe(title);
+    expect(m.labels.vatRecap).toBe(recap);
+    const lines = await supplierTexts(model(country));
+    const dic = SELLERS[country]!.dic;
+    if (dic) expect(lines.some((l) => l.endsWith(`: ${dic}`))).toBe(true);
+  });
+
+  it.each([
+    ["GB", "Not registered for VAT."],
+    ["AU", "Not registered for GST."],
+    ["NZ", "Not registered for GST."],
+    ["SG", "Not registered for GST."],
+    ["CH", "Not registered for VAT."],
+  ])("%s: a seller outside the tax says so in its own terms", async (country, note) => {
+    const lines = await supplierTexts(model(country, {}, { registered: false }));
+    expect(lines).toContain(note);
+    expect(lines).not.toContain("Not a VAT payer");
+  });
+
+  it.each(["US", "HK"])("%s: no registration note, there is no such status to state", async (country) => {
+    const lines = await supplierTexts(model(country, {}, { registered: false }));
+    expect(lines.some((l) => /VAT|registered/i.test(l))).toBe(false);
+  });
+
+  it.each(["US", "HK"])("%s: a ticked reverse charge prints no EU or Czech wording", async (country) => {
+    expect((await model(country, { reverseCharge: true }, { contact: buyer(country, { dic: "X1" } as Partial<ContactRow>) })).notes.reverseCharge).toBeNull();
+  });
+
+  it("GB keeps its reverse charge note", async () => {
+    expect((await model("GB", { reverseCharge: true }, { contact: buyer("GB", { dic: "GB987654321" } as Partial<ContactRow>) })).notes.reverseCharge).toBeTruthy();
+  });
+
+  it("CA in French names TPS/TVH, not the French TVA", async () => {
+    const m = await model("CA", { language: "fr" });
+    expect(m.labels.vat).toBe("TPS/TVH");
+    expect(m.labels.vatRecap).toBe("Récapitulatif TPS/TVH");
+  });
+
+  it.each(["CH", "LI"])("%s in German names MWST, not the German USt.", async (country) => {
+    const m = await model(country, { language: "de" });
+    expect(m.labels.vat).toBe("MWST");
+    expect(m.labels.vatRecap).toBe("MWST-Übersicht");
+  });
+
+  it("CH in Italian prints the note for a supply taxed abroad in Italian", async () => {
+    const tenant = seller("CH");
+    const items = makeLineItems().map((i) => ({ ...i, vatRate: "0" }));
+    const m = await new InvoicePdfService().buildModel(
+      makeInvoice({ currency: "CHF", language: "it", reverseCharge: true }),
+      buyer("CH", { dic: "CHE-987.654.321 MWST" } as Partial<ContactRow>),
+      tenant,
+      items,
+      computeVatBreakdown(items, { reverseCharge: true }),
+    );
+    expect(m.notes.reverseCharge).toContain("Prestazione imponibile all’estero");
+  });
+
+  it("GB: an invoice in euro states the VAT in sterling", async () => {
+    const m = await model("GB", { currency: "EUR", exchangeRate: "0.85" });
+    expect(JSON.stringify(m.totals)).toContain("VAT in GBP");
+  });
+});
+
+describe("packLabels outside English", () => {
+  const de = { vat: "USt.", vatRecap: "Umsatzsteuer-Übersicht", vatInHome: "USt. in {currency}", total: "Gesamt" };
+  it("keeps the EU packs' German labels", () => {
+    expect(packLabels(de as never, "DE", "de")).toBe(de);
+    expect(packLabels(de as never, "AT", "de")).toBe(de);
+  });
+  it("swaps in MWST for CH", () => {
+    expect(packLabels(de as never, "CH", "de")).toEqual({ vat: "MWST", vatRecap: "MWST-Übersicht", vatInHome: "MWST in {currency}", total: "Gesamt" });
+  });
+});
+
 /** The PDF's object text plus every compressed stream inflated. */
 function pdfText(pdf: Buffer): string {
   const body = pdf.toString("latin1");

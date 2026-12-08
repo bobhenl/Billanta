@@ -111,6 +111,8 @@ export function swissStyleIndirectTax(lawName: string, source: { title: string; 
   return {
     kind: 'vat',
     name: { de: 'Mehrwertsteuer (MWST)', fr: 'TVA', it: 'IVA', en: 'VAT (MWST)' },
+    // The ESTV writes MWST; "USt." is the German Umsatzsteuer and reads as foreign on a Swiss invoice.
+    shortName: { de: 'MWST', fr: 'TVA', it: 'IVA' },
     rateSets: SWISS_RATE_SETS,
     smallBusiness: {
       threshold: 100_000,
@@ -129,6 +131,7 @@ export function swissStyleIndirectTax(lawName: string, source: { title: string; 
       crossBorder: {
         de: 'Leistung im Ausland steuerbar (Empfängerortsprinzip).',
         fr: 'Prestation imposable à l’étranger (lieu du destinataire).',
+        it: 'Prestazione imponibile all’estero (luogo del destinatario).',
         en: 'Supply taxable abroad (place of the recipient).',
       },
     },

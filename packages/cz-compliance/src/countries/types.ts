@@ -106,6 +106,12 @@ export interface IndirectTax {
   kind: 'vat' | 'gst' | 'sales_tax' | 'none';
   /** Local name, e.g. 'DPH', 'MwSt.', 'TVA', 'GST/HST', 'Sales tax'. */
   name: LocalizedText;
+  /**
+   * The short form printed in column headings and totals, per language, where
+   * it differs from `name` or from the document language's generic word
+   * (CH 'MWST' instead of the German "USt.", CA 'TPS/TVH' instead of "TVA").
+   */
+  shortName?: Readonly<Record<string, string>>;
   rateSets: readonly TaxRateSet[];
   /** Small-business exemption (Kleinunternehmer, franchise en base, KOR…) – the threshold and the note the invoice must carry. */
   smallBusiness?: {
