@@ -6460,6 +6460,143 @@
     },
     "recurringLink": "Periodinė"
   },
+  "invite": {
+    "title": "Kvietimas į komandą",
+    "heading": "{company} pakvietė jus į savo komandą",
+    "asRole": "Prisijungsite kaip: {role}.",
+    "accept": "Priimti kvietimą",
+    "accepted": "Dabar esate komandos narys.",
+    "failed": "Priimti nepavyko",
+    "alreadyAccepted": "Šis kvietimas jau priimtas.",
+    "expired": "Šio kvietimo galiojimas baigėsi. Paprašykite naujo.",
+    "emailMismatch": "Šis kvietimas skirtas adresui {email}. Prisijunkite su juo.",
+    "notFound": "Kvietimas nerastas",
+    "notFoundHint": "Nuoroda neteisinga arba kvietimas atšauktas.",
+    "toDashboard": "Į valdymo skydą",
+    "toLogin": "Prisijungti",
+    "signup": {
+      "intro": "Savo įmonės jums nereikia. Užtenka vardo ir slaptažodžio, ir iškart patenkate į komandą.",
+      "nameLabel": "Vardas ir pavardė",
+      "namePlaceholder": "Jonas Jonaitis",
+      "tosLabel": "Man yra bent 18 metų ir sutinku su <tos>paslaugų teikimo sąlygomis</tos>. Perskaičiau <privacy>privatumo politiką</privacy>.",
+      "submit": "Sukurti paskyrą ir prisijungti",
+      "emailTaken": "Su šiuo el. paštu jau turite paskyrą. Prisijunkite, kad priimtumėte kvietimą.",
+      "invalid": "Šis kvietimas nebegalioja. Paprašykite naujo."
+    },
+    "accessTitle": "Ką galėsite pasiekti",
+    "accessManage": "Taip pat galėsite valdyti komandą ir įmonės nustatymus."
+  },
+  "templates": {
+    "title": "Sąskaitų šablonai",
+    "lead": "Pasikartojančias sąskaitas išsaugokite kaip šabloną ir išrašykite vienu paspaudimu – po vieną arba keliems klientams iš karto. Šabloną sukursite iš bet kurio dokumento per „Išsaugoti kaip šabloną“ arba pradėkite nuo paruošto pavyzdžio.",
+    "bulkCta": "Masinis sąskaitų išrašymas",
+    "loadError": "Nepavyko įkelti šablonų.",
+    "saved": "Jūsų šablonai ({count})",
+    "emptyTitle": "Išsaugotų šablonų dar nėra",
+    "emptyHint": "Atidarykite bet kurią sąskaitą ir jos meniu pasirinkite „Išsaugoti kaip šabloną“. Arba pradėkite nuo pavyzdžio žemiau.",
+    "anyCustomer": "Be konkretaus kliento",
+    "menu": "Šablono veiksmai",
+    "use": "Sukurti dokumentą",
+    "useNamed": "Sukurti dokumentą pagal šabloną „{name}“",
+    "bulk": "Masinė sąskaita",
+    "rename": "Redaguoti pavadinimą ir aprašymą",
+    "delete": "Ištrinti",
+    "deleteTitle": "Ištrinti šabloną?",
+    "deleteBody": "Šablonas „{name}“ bus ištrintas. Pagal jį sukurti dokumentai nepasikeis.",
+    "moreItems": "+ dar {count}",
+    "usage": "Panaudota {count}× · {when}",
+    "neverUsed": "Dar nenaudotas",
+    "starters": "Pavyzdžiai",
+    "startersHint": "Iš anksto užpildyta forma su tipinėmis eilutėmis – tik pridėkite klientą ir kainas.",
+    "name": "Pavadinimas",
+    "description": "Aprašymas",
+    "cancel": "Atšaukti",
+    "save": "Išsaugoti",
+    "renamed": "Šablonas atnaujintas.",
+    "deleted": "Šablonas ištrintas.",
+    "failed": "Veiksmas nepavyko: {reason}",
+    "presets": {
+      "hourly": {
+        "name": "Valandinis darbas",
+        "description": "Konsultacijos, programavimas ar paslaugos, apmokamos valandomis.",
+        "items": {
+          "0": "Konsultacijos"
+        }
+      },
+      "retainer": {
+        "name": "Mėnesinis abonentinis mokestis",
+        "description": "Reguliari mėnesinė paslauga – administravimas, palaikymas, priežiūra.",
+        "items": {
+          "0": "Mėnesinis paslaugos mokestis"
+        }
+      },
+      "goods": {
+        "name": "Prekių pardavimas",
+        "description": "Prekės vienetais su pristatymu.",
+        "items": {
+          "0": "Prekės",
+          "1": "Pristatymas"
+        }
+      },
+      "advance": {
+        "name": "Projekto avansas",
+        "description": "Išankstinė sąskaita prieš pradedant darbą.",
+        "items": {
+          "0": "Projekto avansas"
+        }
+      },
+      "quote": {
+        "name": "Projekto pasiūlymas",
+        "description": "Pasiūlymas, padalytas į projekto etapus.",
+        "items": {
+          "0": "Analizė ir planavimas",
+          "1": "Vizualinis dizainas",
+          "2": "Įgyvendinimas"
+        }
+      },
+      "rent": {
+        "name": "Nuoma",
+        "description": "Mėnesio nuoma ir avansai už paslaugas.",
+        "items": {
+          "0": "Nuoma",
+          "1": "Avansai už paslaugas"
+        }
+      },
+      "units": {
+        "hour": "val.",
+        "month": "mėn.",
+        "piece": "vnt."
+      }
+    }
+  },
+  "bulk": {
+    "title": "Masinis sąskaitų išrašymas",
+    "lead": "Pasirinkite šabloną ir klientus – kiekvienas gaus savo dokumentą su tomis pačiomis eilutėmis. Puikiai tinka abonentiniams mokesčiams, narystėms ar nuomai.",
+    "noTemplates": "Pirmiausia reikia šablono",
+    "noTemplatesHint": "Masinis išrašymas prasideda nuo išsaugoto šablono. Sukurkite jį iš esamos sąskaitos arba iš galerijos pavyzdžio.",
+    "step1": "1. Šablonas",
+    "step2": "2. Klientai",
+    "step3": "3. Išrašymas",
+    "itemsCount": "{count, plural, =1 {# eilutė} one {# eilutė} few {# eilutės} many {# eilutės} other {# eilučių}}",
+    "selectedCount": "Pažymėta: {count}",
+    "search": "Ieškoti klientų (pavadinimas, kodas, el. paštas, miestas)",
+    "selectAll": "Pažymėti visus ({count})",
+    "noContacts": "Kontaktų dar neturite.",
+    "noEmail": "be el. pašto",
+    "issueDate": "Išrašymo data",
+    "issueNow": "Iškart išrašyti (suteikti numerius)",
+    "summary": "Bus sukurta dokumentų: <b>{count}</b>, iš viso <b>{total}</b> be PVM.",
+    "submitDrafts": "Sukurti juodraščius ({count})",
+    "submitIssue": "Išrašyti dokumentus ({count})",
+    "doneDrafts": "Sukurta juodraščių: {count}.",
+    "doneIssued": "Išrašyta dokumentų: {count}.",
+    "errors": {
+      "template": "Pasirinkite šabloną.",
+      "contacts": "Pasirinkite bent vieną klientą.",
+      "tooMany": "Vienu metu daugiausia {max} klientų.",
+      "failed": "Masinis išrašymas nepavyko: {reason}"
+    }
+  },
   "palette": {
     "open": "Ieškoti programėlėje",
     "trigger": "Ieškoti…",
@@ -6597,6 +6734,57 @@
       "serverViewWhere": "Užšifruoto dokumento informacija"
     }
   },
+  "shortcuts": {
+    "title": "Spartieji klavišai",
+    "groups": {
+      "general": "Bendri",
+      "create": "Sukurti",
+      "goTo": "Pereiti į",
+      "invoiceForm": "Sąskaitos forma"
+    },
+    "palette": "Paieška ir veiksmai",
+    "search": "Ieškoti šiame puslapyje",
+    "help": "Ši apžvalga",
+    "newInvoice": "Nauja sąskaita",
+    "newInvoiceAnywhere": "Nauja sąskaita (net iš laukelio)",
+    "newProforma": "Nauja išankstinė sąskaita",
+    "newExpense": "Naujos išlaidos",
+    "newContact": "Naujas kontaktas",
+    "goDashboard": "Valdymo skydas",
+    "goInvoices": "Sąskaitos",
+    "goExpenses": "Išlaidos",
+    "goBank": "Bankas",
+    "goContacts": "Kontaktai",
+    "goSettings": "Nustatymai",
+    "saveDraft": "Išsaugoti",
+    "saveIssue": "Išsaugoti ir išrašyti",
+    "runAi": "Paleisti DI užpildymą",
+    "note": "Vienos raidės klavišai veikia už teksto laukų ribų. Naršyklė rezervuoja Ctrl+N, todėl N / Alt+N. Mac kompiuteryje vietoj Ctrl naudokite ⌘.",
+    "saveForm": "Išsaugoti formą (išlaidos, klientas, nustatymai…)",
+    "filters": "Atidaryti / uždaryti filtrus"
+  },
+  "notifications": {
+    "bell": "Pranešimai",
+    "bellUnread": "Pranešimai – neperskaitytų: {count}",
+    "title": "Pranešimai",
+    "readAll": "Pažymėti visus kaip perskaitytus",
+    "settings": "Pranešimų nustatymai",
+    "empty": "Kol kas nieko naujo. Pranešime, kai kas nors įvyks."
+  },
+  "qrScan": {
+    "title": "Nuskenuokite sąskaitos QR kodą",
+    "hint": "Nukreipkite kamerą į dokumento QR mokėjimo ar QR sąskaitos kodą. Vaizdas apdorojamas tik jūsų įrenginyje.",
+    "denied": "Nėra prieigos prie kameros. Leiskite ją naršyklėje arba įkelkite dokumento nuotrauką.",
+    "unsupported": "Ši naršyklė nepalaiko kameros. Vietoj to įkelkite nuotrauką ar PDF.",
+    "close": "Uždaryti"
+  },
+  "dictation": {
+    "start": "Diktuoti",
+    "stop": "Baigti diktuoti",
+    "listening": "Klausausi… (bakstelėkite, kad sustabdytumėte)",
+    "denied": "Mikrofonas neleidžiamas. Leiskite jį naršyklėje arba įveskite tekstą.",
+    "failed": "Nepavyko pradėti diktavimo."
+  },
   "netEstimate": {
     "label": "Jums lieka",
     "flatRate": "Fiksuotos išlaidos",
@@ -6610,6 +6798,67 @@
       "tax": "Pajamų mokestis 15 %",
       "insurance": "Socialinis + sveikatos",
       "caveat": "Mažiausias įvertis: kol jūsų metai neišnaudoja mokesčio lengvatos ir minimalių avansų, jums lieka iki {full}."
+    }
+  },
+  "welcome": {
+    "title": "Sveiki atvykę į Billanta",
+    "subtitle": "Trys trumpi klausimai. Viską vėliau galėsite pakeisti nustatymuose.",
+    "companyTitle": "Jūsų verslas",
+    "companyHint": "Sąskaitos duomenis užpildome iš registro. Šį žingsnį galite praleisti.",
+    "vatQuestion": "Ar esate PVM mokėtojas?",
+    "yes": "Taip",
+    "no": "Ne",
+    "businessTitle": "Kaip vykdote veiklą?",
+    "businessHint": "Įjungsime tinkamus modulius.",
+    "modulesTitle": "Moduliai",
+    "modulesHint": "Sąskaitų išrašymas įjungtas visada. Kitus įjunkite ar išjunkite.",
+    "skip": "Praleisti",
+    "finish": "Baigta, išrašykime sąskaitas",
+    "saved": "Viskas paruošta",
+    "failed": "Nepavyko išsaugoti",
+    "searchLabel": "Įmonė, vardas ar įmonės kodas",
+    "searchPlaceholder": "Įmonės pavadinimas, jūsų vardas ar įmonės kodas",
+    "searchEmpty": "Nieko nerasta. Pabandykite kitą pavadinimą ar kodą arba kitą registrą.",
+    "importTitle": "Ateinate iš kitos programos?",
+    "importHint": "Kai išsaugosite, padėsime perkelti kontaktus, sąskaitas ir numeracijos seką.",
+    "importNone": "Pradedu iš naujo",
+    "importOther": "Kita programa / Excel",
+    "finishImport": "Baigta, perkelkime duomenis",
+    "guest": {
+      "title": "Sąskaitos, sukurtos be paskyros: {n}",
+      "hint": "Išsaugosime jas kaip išrašytus dokumentus, o klientus – kaip kontaktus. Numeracija tęsis po paskutinės.",
+      "toggle": "Perkelti jas į paskyrą",
+      "done": "Perkelta sąskaitų: {invoices}, naujų kontaktų: {contacts}.",
+      "failed": "Be paskyros sukurtų sąskaitų šiuo metu perkelti nepavyko",
+      "claim": "Perkelti į paskyrą",
+      "dismiss": "Pamiršti jas",
+      "bannerHint": "Sukūrėte jas šioje naršyklėje be paskyros. Išsaugosime jas kaip išrašytus dokumentus, o klientus – kaip kontaktus."
+    },
+    "countryQuestion": "Kurioje šalyje registruotas jūsų verslas?",
+    "countryHint": "Šalis lemia PVM tarifus, apskaitos valiutą ir registrus, kuriuose ieškome. Po pirmosios išrašytos sąskaitos jos pakeisti nebegalima.",
+    "countrySoon": "Netrukus",
+    "countryLocked": "Šalis užfiksuota, nes jau išrašėte sąskaitą.",
+    "countryNotSupported": "Šios šalies kol kas nepalaikome."
+  },
+  "registry": {
+    "label": "Įmonių registras",
+    "options": {
+      "auto": "Automatiškai (CZ + SK)",
+      "CZ": "Čekija – ARES",
+      "SK": "Slovakija – RPO",
+      "FR": "Prancūzija",
+      "NO": "Norvegija",
+      "PL": "Lenkija – NIP",
+      "EU": "ES – PVM kodas (VIES)",
+      "DE": "Vokietija (LEI)",
+      "AT": "Austrija (LEI)",
+      "IT": "Italija (LEI)",
+      "GB": "Jungtinė Karalystė",
+      "US": "JAV (LEI)",
+      "WORLD": "Visas pasaulis (LEI)",
+      "FI": "Suomija",
+      "DK": "Danija",
+      "CH": "Šveicarija"
     }
   },
   "featurePages": {
@@ -8311,6 +8560,44 @@
       "running": "Vyksta",
       "open": "Atidaryti"
     }
+  },
+  "clientPortal": {
+    "title": "Dokumentai: {name}",
+    "lead": "Bakstelėkite dokumentą, kad pamatytumėte mokėjimo duomenis.",
+    "outstanding": "Liko sumokėti",
+    "overdueOf": "Iš jų pradelsta: {amount}",
+    "allPaid": "Viskas apmokėta, ačiū.",
+    "filterLabel": "Filtruoti dokumentus",
+    "filters": {
+      "all": "Visi",
+      "unpaid": "Mokėtini",
+      "paid": "Apmokėti",
+      "quotes": "Pasiūlymai"
+    },
+    "empty": "Dokumentų nėra.",
+    "unnumbered": "Be numerio",
+    "due": "apmokėti iki {date}",
+    "validUntil": "galioja iki {date}",
+    "types": {
+      "invoice": "Sąskaita faktūra",
+      "proforma": "Išankstinė sąskaita",
+      "credit_note": "Kreditinė sąskaita",
+      "quote": "Pasiūlymas"
+    },
+    "state": {
+      "overdue": "Pradelsta",
+      "unpaid": "Mokėtina",
+      "paid": "Apmokėta",
+      "accepted": "Priimtas",
+      "rejected": "Atmestas",
+      "quote": "Pasiūlymas",
+      "issued": "Išrašyta",
+      "cancelled": "Anuliuota"
+    },
+    "footer": "Šią nuorodą jums atsiuntė {company} – prašome ja nesidalyti",
+    "notFoundTitle": "Portalas nerastas",
+    "notFoundBody": "Nuoroda neteisinga arba atšaukta. Paprašykite tiekėjo naujos.",
+    "titleNoName": "Jūsų dokumentai"
   },
   "reports": {
     "pageTitle": "Ataskaitos",
@@ -11463,6 +11750,95 @@
       }
     }
   },
+  "holidays": {
+    "newYear": "Naujieji metai",
+    "slovakRepublic": "Slovakijos Respublikos įkūrimo diena",
+    "epiphany": "Trys Karaliai",
+    "goodFriday": "Didysis penktadienis",
+    "easterMonday": "Velykų pirmadienis",
+    "labourDay": "Darbo diena",
+    "victoryDay": "Pergalės Europoje diena",
+    "cyrilMethodius": "Šventųjų Kirilo ir Metodijaus diena",
+    "janHus": "Jano Huso diena",
+    "snp": "Slovakų nacionalinio sukilimo metinės",
+    "constitution": "Konstitucijos diena",
+    "ourLadyOfSorrows": "Švč. Mergelės Marijos Sopulingosios diena",
+    "statehood": "Čekijos valstybingumo diena",
+    "independence": "Nepriklausomybės diena",
+    "allSaints": "Visų šventųjų diena",
+    "freedomDemocracy": "Kovos už laisvę ir demokratiją diena",
+    "christmasEve": "Kūčios",
+    "christmasDay": "Kalėdos",
+    "stStephen": "Antroji Kalėdų diena"
+  },
+  "buyerDetails": {
+    "title": "Užpildykite savo atsiskaitymo duomenis",
+    "intro": "{supplier} jums ruošia dokumentą: {document}. Nurodykite, kam jis turi būti išrašytas.",
+    "documentType": {
+      "invoice": "sąskaita faktūra",
+      "proforma": "išankstinė sąskaita",
+      "quote": "pasiūlymas"
+    },
+    "supplier": "Tiekėjas",
+    "amount": "Suma",
+    "withoutVat": "{amount} be PVM",
+    "dueDate": "Apmokėti iki {date}",
+    "item": "Eilutė",
+    "quantity": "Kiekis",
+    "total": "Iš viso",
+    "ico": "Įmonės kodas",
+    "dic": "PVM mokėtojo kodas",
+    "doneTitle": "Ačiū, jūsų duomenis gavome",
+    "doneText": "{supplier} dabar užbaigs sąskaitą. Šį puslapį galite uždaryti.",
+    "privacy": "Šiuos duomenis gauna tik {supplier}, kad išrašytų jūsų dokumentą.",
+    "form": {
+      "title": "Atsiskaitymo duomenys",
+      "hint": "{supplier} išrašys dokumentą pagal šiuos duomenis.",
+      "kind": "Klientas yra",
+      "company": "Įmonė ar individuali veikla",
+      "person": "Privatus asmuo",
+      "country": "Šalis",
+      "ico": "Įmonės kodas (IČO)",
+      "dic": "PVM mokėtojo kodas (DIČ)",
+      "vatId": "PVM mokėtojo kodas",
+      "lookup": "Įkelti iš registro",
+      "lookupNeedsIco": "Pirmiausia įveskite įmonės kodą.",
+      "lookupNeedsVat": "Pirmiausia įveskite PVM mokėtojo kodą.",
+      "lookupNotFound": "Registre nieko nerasta, užpildykite duomenis patys.",
+      "lookupDone": "Duomenys įkelti, patikrinkite juos.",
+      "companyName": "Įmonės pavadinimas",
+      "personName": "Vardas ir pavardė",
+      "street": "Gatvė ir numeris",
+      "city": "Miestas",
+      "postalCode": "Pašto kodas",
+      "email": "El. paštas sąskaitai",
+      "submit": "Siųsti duomenis",
+      "errors": {
+        "invalid": "Patikrinkite pažymėtus laukus.",
+        "closed": "Ši nuoroda nebeveikia. Paprašykite tiekėjo naujos.",
+        "submitted": "Duomenys jau išsiųsti.",
+        "limit": "Per daug bandymų, pabandykite po akimirkos.",
+        "failed": "Kažkas nepavyko, bandykite dar kartą.",
+        "field": "Patikrinkite šį lauką.",
+        "ico_required": "Čekijos ar Slovakijos įmonei reikia įmonės kodo.",
+        "ico_format": "Įmonės kodas turi 8 skaitmenis.",
+        "ico_foreign": "Įmonės kodas (IČO) skirtas tik Čekijos ir Slovakijos įmonėms.",
+        "dic_format": "PVM mokėtojo kodas atrodo neteisingas.",
+        "email_required": "Įveskite el. paštą, kad tiekėjas galėtų su jumis susisiekti.",
+        "required": "Šis laukas privalomas.",
+        "phone_format": "Šis telefono numeris atrodo neteisingas."
+      },
+      "optional": "nebūtina",
+      "phone": "Telefonas",
+      "companySearch": "Raskite savo įmonę registre",
+      "companySearchHint": "Pradėkite rašyti pavadinimą, įmonės kodą ar miestą ir pasirinkite savo įmonę. Kita užpildysime mes."
+    },
+    "trust": {
+      "verifiedAres": "{supplier} patikrinome Čekijos verslo registre (ARES).",
+      "verifiedRpo": "{supplier} patikrinome Slovakijos juridinių asmenų registre (RPO).",
+      "private": "Ši nuoroda privati. Jūsų duomenis mato tik šis tiekėjas."
+    }
+  },
   "referrals": {
     "title": "Pakvieskite ir gaukite kreditų",
     "description": "Pakvieskite pažįstamus verslus ar savo klientus. Už kiekvieną, kuris pasirenka mokamą planą ir lieka, gaunate kreditų savo prenumeratai.",
@@ -12614,6 +12990,53 @@
       "rate_limited": "Per daug bandymų iš šio tinklo. Bandykite po kelių minučių.",
       "not_found": "Klasės neįjungtos.",
       "forbidden": "Užklausa atmesta. Įkelkite puslapį iš naujo ir bandykite dar kartą."
+    }
+  },
+  "offline": {
+    "offline": "Neprisijungta",
+    "offlineHint": "Nėra ryšio. Juodraščiai laikomi šiame įrenginyje ir išsiunčiami, kai vėl prisijungsite.",
+    "waiting": "Laukia: {count}",
+    "title": "Laukia sinchronizavimo",
+    "onlineNote": "Siunčiama automatiškai. Juodraščiai klientams nesiunčiami ir negauna numerio.",
+    "offlineNote": "Bus išsiųsta, kai šis įrenginys vėl prisijungs.",
+    "kindContact": "Kontaktas",
+    "kindInvoice": "Juodraštis",
+    "statusPending": "Laukia sinchronizavimo",
+    "statusFailed": "Nepavyko išsaugoti ({code})",
+    "statusConflict": "Kontaktas su šiuo įmonės kodu jau yra: {name}",
+    "useExisting": "Naudoti esamą kontaktą",
+    "retry": "Bandyti dar kartą",
+    "discard": "Atmesti",
+    "discardConfirm": "Atmesti šį elementą? Jis bus ištrintas iš šio įrenginio ir niekada neišsiųstas.",
+    "leaveConfirm": "Nesinchronizuotų juodraščių: {count}. Jei tęsite, viskas, kas laukia sinchronizavimo, bus ištrinta iš šio įrenginio. Tęsti?",
+    "contactQueued": "Kontaktas išsaugotas šiame įrenginyje ir bus išsiųstas, kai prisijungsite.",
+    "invoiceQueued": "Sąskaitos juodraštis išsaugotas šiame įrenginyje ir bus išsiųstas, kai tik prisijungsite.",
+    "noCustomer": "Be kliento",
+    "queuedContact": "Kontaktas laukia sinchronizavimo",
+    "issueNeedsConnection": "Sąskaitai išrašyti reikia ryšio. Išsaugokite ją kaip juodraštį ir išrašykite prisijungę.",
+    "issueNeedsSyncedCustomer": "Klientas dar nepasiekė serverio. Išsaugokite sąskaitą kaip juodraštį ir išrašykite, kai klientas bus sinchronizuotas.",
+    "editNeedsConnection": "Išsaugotam dokumentui redaguoti reikia ryšio.",
+    "searchNeedsConnection": "Klientų ir registrų paieškai reikia ryšio. Neprisijungę galite pasirinkti kontaktą su žvaigždute arba sukurtą neprisijungus.",
+    "formNote": "Esate neprisijungę: juodraštis laikomas šiame įrenginyje ir bus išsiųstas, kai prisijungsite. Numerį jis gaus išrašant.",
+    "aiNeedsConnection": "DI ir balso įvedimui reikia ryšio. Tekstas lieka čia – paleiskite jį, kai vėl prisijungsite.",
+    "copyNeedsConnection": "Kopijuoti iš kitos sąskaitos galima tik prisijungus.",
+    "kindVoice": "Balso žinutė",
+    "voiceRecord": "Įrašyti balso žinutę",
+    "voiceStop": "Sustabdyti įrašymą {time} / {max}",
+    "voiceLabel": "Balso žinutė ({duration})",
+    "voiceQueued": "Balso žinutė išsaugota šiame įrenginyje. Kai prisijungsite, ji taps sąskaitos juodraščiu, kurį peržiūrėsite.",
+    "voiceHint": "Esate neprisijungę. Padiktuokite sąskaitą balso žinute – kai prisijungsite, ją transkribuosime ir paruošime juodraštį peržiūrai. Išrašote jūs patys.",
+    "voiceUnsupported": "Ši naršyklė negali įrašyti garso.",
+    "voiceMicDenied": "Billanta reikia prieigos prie mikrofono. Leiskite ją naršyklės nustatymuose.",
+    "voiceTooShort": "Įrašas per trumpas.",
+    "voiceTooLong": "Įrašas per didelis, įrašykite trumpesnį.",
+    "voiceNotSaved": "Balso žinutės nepavyko išsaugoti šiame įrenginyje.",
+    "voiceErrors": {
+      "voice_unavailable": "Balso žinutės šiuo metu nepasiekiamos. Bandykite vėliau arba atmeskite žinutę.",
+      "voice_empty": "Įraše nepavyko išgirsti kalbos.",
+      "voice_too_large": "Įrašas per didelis apdoroti.",
+      "ai_disabled": "Šiai įmonei DI išjungtas. Įjunkite jį skiltyje Nustatymai → DI arba atmeskite žinutę.",
+      "ai_key_missing": "Trūksta jūsų DI rakto. Pridėkite jį skiltyje Nustatymai → DI."
     }
   },
   "shareQr": {
@@ -16217,6 +16640,11 @@
   },
   "planLimits": {
     "from": "Nuo plano {plan}",
+    "plans": {
+      "start": "Start",
+      "plus": "Plus",
+      "business": "Business"
+    },
     "documents": "Šį mėnesį: {used} iš {limit} dokumentų",
     "aiCredits": "Šį mėnesį liko {remaining} iš {limit} DI kreditų",
     "apiRequests": "Šį mėnesį: {used} iš {limit} API užklausų",
@@ -17007,6 +17435,61 @@
       "failed": "Nepavyko įkelti užšifruotų sąskaitų ({count}). Pabandykite atnaujinti puslapį."
     }
   },
+  "recordLock": {
+    "label": "Užrakinti prieigą",
+    "hint": "Kiti neras užrakinto įrašo sąrašuose, paieškoje, pranešimuose ar pakeitimų istorijoje. Vėliau jį pakeisti gali tik užrakinęs asmuo arba įmonės savininkas. Jis vis tiek įskaičiuojamas į PVM deklaracijas ir mokesčių skaičiavimus.",
+    "holderOnly": "Tai pakeisti gali tik užrakinęs asmuo arba įmonės savininkas.",
+    "levels": {
+      "none": {
+        "invoice": "Neužrakinta – visi, kurie mato sąskaitas",
+        "expense": "Neužrakinta – visi, kurie mato išlaidas",
+        "contact": "Neužrakinta – visi, kurie mato kontaktus"
+      },
+      "private": "Tik aš ir įmonės savininkas",
+      "admin": "Aš, įmonės savininkas ir administratoriai",
+      "accountant": "Visi, išskyrus narius tik su skaitymo teise"
+    },
+    "badge": {
+      "private": "Užrakinta – privatu",
+      "admin": "Užrakinta – tik administratoriams",
+      "accountant": "Užrakinta – paslėpta nuo narių tik su skaitymo teise"
+    },
+    "locked": "Prieiga užrakinta",
+    "opened": "Užraktas pašalintas",
+    "failed": "Nepavyko išsaugoti",
+    "errors": {
+      "visibility_owner_only": "Užraktą pakeisti gali tik jį nustatęs asmuo arba įmonės savininkas.",
+      "visibility_would_hide": "Šio įrašo nebematytumėte ir jūs patys.",
+      "record_read_only": "Šį įrašą galite tik peržiūrėti: redaguoti galite tik savo."
+    },
+    "filingNeedsFullView": "Deklaracija skaičiuojama iš visų įmonės dokumentų, o kai kurie jų nuo jūsų paslėpti (matote tik savo arba jie užrakinti). Ją gali paruošti įmonės savininkas arba narys su visa prieiga."
+  },
+  "oauthConsent": {
+    "title": "Prijungti programą",
+    "heading": "Prijunkite {app} prie Billanta",
+    "company": "Įmonė",
+    "forCompany": "Įmonei {company}",
+    "willBeAble": "{app} galės:",
+    "scopes": {
+      "read": "Matyti jūsų sąskaitas, kontaktus ir įmonės nustatymus",
+      "write": "Kurti ir redaguoti sąskaitų juodraščius ir kontaktus",
+      "issueOrders": "Išrašyti sąskaitas savo užsakymams, bet tik kai tai įjungsite nustatymuose, ir neviršijant jūsų ribų"
+    },
+    "never": "Ji niekada negalės siųsti, anuliuoti ar trinti sąskaitų ar keisti jūsų banko duomenų.",
+    "revokeHint": "Programą bet kada galite atjungti skiltyje Nustatymai → Prijungtos programos.",
+    "allow": "Leisti",
+    "deny": "Atmesti",
+    "notManager": "Programą prijungti gali tik įmonės savininkas arba administratorius. Paprašykite, kad tai padarytų kuris nors iš jų.",
+    "errors": {
+      "oauth_client_not_found": "Ši programa neužregistruota Billanta arba buvo išjungta.",
+      "invalid_redirect_uri": "Programa atsiuntė grįžimo adresą, kurio nėra užregistravusi. Niekuo nepasidalyta.",
+      "invalid_scope": "Programa paprašė leidimų, kurių prašyti negali.",
+      "unsupported_response_type": "Programa atsiuntė neišsamią užklausą. Praneškite jos kūrėjui.",
+      "invalid_request": "Programa atsiuntė neišsamią užklausą. Praneškite jos kūrėjui.",
+      "no_company": "Billanta dar neturite įmonės. Pirmiausia ją sukurkite, tada vėl prijunkite programą.",
+      "unknown": "Kažkas nepavyko. Bandykite po akimirkos."
+    }
+  },
   "developers": {
     "seoTitle": "Billanta platformoms: prijunkite įmones ir išrašykite sąskaitas už užsakymus",
     "title": "Billanta platformoms",
@@ -17113,6 +17596,72 @@
     "incident": "Susidūrėme su techninėmis problemomis ir jas taisome.",
     "newFeature": "Billanta yra naujovių. <link>Pažiūrėkite, kas pasikeitė.</link>",
     "dismiss": "Uždaryti pranešimą"
+  },
+  "feedback": {
+    "seoTitle": "Billanta idėjos ir planai",
+    "title": "Idėjos ir planai",
+    "lead": "Pasiūlykite, ką Billanta turėtų daryti, ir balsuokite už kitų idėjas. Matykite, prie ko dirbame ir kas jau padaryta.",
+    "views": {
+      "board": "Idėjos",
+      "roadmap": "Planai"
+    },
+    "filterAll": "Visos",
+    "status": {
+      "open": "Atvira",
+      "planned": "Suplanuota",
+      "done": "Padaryta",
+      "declined": "Atmesta"
+    },
+    "sortLabel": "Rikiuoti",
+    "sort": {
+      "votes": "Daugiausia balsų",
+      "new": "Naujausios"
+    },
+    "empty": "Čia dar nieko nėra. Būkite pirmas, kuris ką nors pasiūlys.",
+    "roadmap": {
+      "planned": "Suplanuota",
+      "done": "Padaryta",
+      "empty": "Kol kas nieko."
+    },
+    "kind": {
+      "idea": "Idėja",
+      "bug": "Klaida",
+      "other": "Kita"
+    },
+    "vote": "Balsuoti ({count})",
+    "voteHint": "Balsuoti už šią idėją",
+    "votes": "{count, plural, =1 {# balsas} one {# balsas} few {# balsai} many {# balso} other {# balsų}}",
+    "teamNote": "Billanta komanda:",
+    "signIn": "Prisijungti",
+    "signInToVote": "Prisijunkite, kad galėtumėte balsuoti.",
+    "signInToPost": "Idėjas gali pridėti prisijungę naudotojai. Skaityti jas ir sekti planus gali visi.",
+    "mine": {
+      "title": "Mano įrašai",
+      "private": "privatus",
+      "review": {
+        "pending": "laukia peržiūros",
+        "approved": "paskelbta",
+        "rejected": "nepaskelbta"
+      }
+    },
+    "emails": "Rašykite man el. paštu, kai pasikeis mano idėjos būsena.",
+    "form": {
+      "title": "Pasiūlyti idėją",
+      "kind": "Tipas",
+      "bugPrivate": "Pranešimus apie klaidas mato tik mūsų komanda. Viešoje lentoje jie niekada nerodomi.",
+      "subject": "Trumpai, apie ką tai",
+      "body": "Aprašymas",
+      "review": "Mūsų komanda peržiūri idėjas prieš jas paskelbdama.",
+      "send": "Siųsti",
+      "sent": "Ačiū! Jūsų idėją paskelbsime, kai ją peržiūrėsime.",
+      "sentBug": "Ačiū už pranešimą! Panagrinėsime."
+    },
+    "errors": {
+      "generic": "Kažkas nepavyko. Bandykite dar kartą.",
+      "rate_limited": "Per daug užklausų vienu metu. Bandykite po akimirkos.",
+      "voting_closed": "Balsavimas už šį elementą uždarytas.",
+      "not_signed_in": "Pirmiausia prisijunkite."
+    }
   },
   "nationalEInvoice": {
     "fatturapa": "FatturaPA (Italija)",
