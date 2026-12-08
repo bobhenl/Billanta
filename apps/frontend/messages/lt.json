@@ -2407,6 +2407,333 @@
         "summaryEditOwn": "redaguoja tik savo: {list}"
       }
     },
+    "exports": {
+      "title": "Eksportai buhalteriui",
+      "description": "Laikotarpio dokumentai, paruošti jūsų buhalteriui.",
+      "period": "Laikotarpis",
+      "modes": {
+        "month": "Mėnuo",
+        "quarter": "Ketvirtis",
+        "year": "Metai",
+        "range": "Pasirinktinis"
+      },
+      "quarter": "{q} ketv.",
+      "download": "Atsisiųsti",
+      "files": {
+        "invoices": {
+          "title": "Išrašytos sąskaitos (CSV)",
+          "hint": "Visi išrašyti dokumentai su baze ir PVM pagal tarifą, {source} kursu ir suma valiuta {home}. Excel ir apskaitos programoms."
+        },
+        "expenses": {
+          "title": "Išlaidos (CSV)",
+          "hint": "Gautos sąskaitos ir kvitai su tiekėju ir PVM."
+        },
+        "pohoda": {
+          "title": "Pohoda (XML)",
+          "hint": "Išrašytos ir gautos sąskaitos importui į Pohoda (dataPack)."
+        },
+        "moneyS3": {
+          "title": "Money S3 (XML)",
+          "hint": "Išrašytos ir gautos sąskaitos Money S3 programai (File → Import → XML)."
+        }
+      },
+      "accountantHint": "Buhalteris, turintis buhalterio vaidmenį, eksportus gali atsisiųsti bet kada.",
+      "inviteAccountant": "Pakviesti buhalterį",
+      "vat": {
+        "title": "Čekijos PVM deklaracijos",
+        "hint": "XML failai importui į EPO Čekijos mokesčių portale. Dokumentai priskiriami pagal apmokestinamojo tiekimo datą; užsienio valiutoms taikomas ČNB kursas.",
+        "monthly": "Kas mėnesį",
+        "quarterly": "Kas ketvirtį",
+        "quarter": "{q} ketv.",
+        "download": "Atsisiųsti XML",
+        "files": {
+          "dp3": {
+            "title": "PVM deklaracija",
+            "hint": "DPHDP3 – pardavimo PVM, atskaita, mokėtinas mokestis."
+          },
+          "kh1": {
+            "title": "Kontrolinė ataskaita",
+            "hint": "DPHKH1 – dokumentai virš 10 000 CZK išvardijami atskirai (A.4, B.2), kiti sumuojami."
+          },
+          "shv": {
+            "title": "Suvestinė ataskaita",
+            "hint": "DPHSHV – paslaugos PVM mokėtojams kitose ES valstybėse."
+          }
+        },
+        "nothingToReport": "Šiuo laikotarpiu tiekimų į ES nėra – suvestinės ataskaitos teikti nereikia.",
+        "missingDic": "Įrašykite įmonės PVM mokėtojo kodą nustatymuose – deklaracijoms jo reikia.",
+        "rateUnavailable": "Nepavyko įkelti ČNB valiutos kurso. Netrukus bandykite dar kartą.",
+        "failed": "Failo sugeneruoti nepavyko.",
+        "disclaimer": "Prieš pateikdami patikrinkite failą EPO. Mokesčių inspekcija paimama iš Nustatymai → Įmonės duomenys; jei ji nenurodyta, pasirinkite ją EPO. Tiekimai į ES deklaruojami kaip paslaugos (kodas 3); dokumentai be tiekėjo PVM mokėtojo kodo patenka į B.3.",
+        "formVersions": "Eksportas kuria XML versijomis DPHDP3 {dp3}, DPHKH1 {kh1} ir DPHSHV {shv}. Taisykles ir formų versijas paskutinį kartą tikrinome: {date}.",
+        "officialLink": "Naujausia Čekijos finansų administracijos informacija",
+        "guideLink": "Deklaravimo vadovas",
+        "sk": {
+          "title": "Slovakijos PVM deklaracijos",
+          "hint": "XML failai Slovakijos finansų administracijos e. deklaravimo paslaugai eDane. Dokumentai priskiriami pagal apmokestinimo momentą; užsienio valiutoms taikomas praėjusios dienos ECB kursas (Įstatymo Nr. 222/2004 Rink. 26 str.).",
+          "files": {
+            "dph": {
+              "title": "PVM deklaracija",
+              "hint": "DPHv25 – pardavimo PVM pagal tarifą, pirkimo PVM atskaita, mokėtinas mokestis (78 str.)."
+            },
+            "kv": {
+              "title": "Kontrolinė ataskaita",
+              "hint": "KVDPHv25 – sąskaitos pagal klientą ir tiekėją (A.1, A.2, B.2), supaprastintos sąskaitos sumuojamos, pataisymai C.1 dalyje (78a str.)."
+            },
+            "sv": {
+              "title": "Suvestinė ataskaita",
+              "hint": "SVDPHv20 – paslaugos PVM mokėtojams kitose ES valstybėse (80 str.)."
+            }
+          },
+          "nothingToReport": "Šiuo laikotarpiu tiekimų į ES nėra – suvestinės ataskaitos teikti nereikia.",
+          "missingDic": "Įrašykite įmonės Slovakijos PVM mokėtojo kodą (SK ir 10 skaitmenų) nustatymuose – deklaracijoms jo reikia.",
+          "rateUnavailable": "Nepavyko įkelti ECB valiutos kurso. Netrukus bandykite dar kartą.",
+          "disclaimer": "Prieš pateikdami patikrinkite failą eDane ir nurodykite mokesčių inspekciją. Tiekimai į ES deklaruojami kaip paslaugos (kodas 2); prekių tiekimą į ES (14 eilutė) ir eksportą (15 eilutė) perkelkite rankiniu būdu. Gauti dokumentai be tiekėjo PVM mokėtojo kodo patenka į B.3.1.",
+          "formVersions": "Eksportas kuria XML versijomis DPHv25, KVDPHv25 ir SVDPHv20.",
+          "officialLink": "Naujausia Slovakijos finansų administracijos informacija"
+        },
+        "warnings": {
+          "reverse_charge_code_missing": "Dokumentai be tiekimo kodo: {documents}. Įrašykite kodą dokumente ir atsisiųskite failą iš naujo, kitaip EPO jį atmes.",
+          "reverse_charge_dic_missing": "Atvirkštinio apmokestinimo dokumentai be kliento PVM mokėtojo kodo, neįtraukti į A.1 dalį: {documents}.",
+          "received_reverse_charge_code_missing": "Gauti atvirkštinio apmokestinimo dokumentai be tiekimo kodo: {documents}. Įrašykite kodą išlaidoje ir atsisiųskite failą iš naujo, kitaip EPO jį atmes.",
+          "received_reverse_charge_dic_missing": "Gauti atvirkštinio apmokestinimo dokumentai be tiekėjo PVM mokėtojo kodo, neįtraukti į B.1 dalį: {documents}.",
+          "received_reverse_charge_number_missing": "Gauti atvirkštinio apmokestinimo dokumentai be dokumento numerio (rodomi pagal datą), neįtraukti į B.1 dalį: {documents}.",
+          "foreign_purchase_unmarked": "Užsienio tiekėjų išlaidos be atvirkštinio apmokestinimo arba be PVM tarifo: {documents}. Jei tai paslauga (pvz., reklama), išlaidoje pažymėkite atvirkštinį apmokestinimą ir tarifą, tada atsisiųskite failą iš naujo."
+        },
+        "identified": {
+          "dp3Hint": "DPHDP3 už mėnesį – mokestis už užsienyje pirktas paslaugas (5 ir 6 eilutės, ne ES – 12 ir 13) ir paslaugas į ES (21 eilutė), be atskaitos.",
+          "noControlStatement": "Identifikuotas asmuo kontrolinės ataskaitos neteikia, tik deklaraciją ir, jei reikia, suvestinę ataskaitą.",
+          "nothingToReport": "Šį mėnesį jokios paslaugos nepirkote užsienyje ir nepardavėte į ES, todėl deklaracijos teikti nereikia."
+        },
+        "formBlocked": "Mokesčių administratorius pakeitė šią formą, o mūsų eksportas dar neatitinka naujos versijos. Atsisiuntimą išjungėme, kol pataisysime, ir pranešime, kai jis vėl veiks.",
+        "confirm": {
+          "title": "Prieš atsisiųsdami patikrinkite duomenis",
+          "back": "Atgal",
+          "downloadAndOpenEpo": "Atsisiųsti ir atidaryti EPO",
+          "form": "Forma",
+          "period": "Laikotarpis",
+          "office": "Mokesčių inspekcija",
+          "officeMissing": "nenurodyta, pasirinksite EPO",
+          "output": "Pardavimo PVM",
+          "deduction": "Pirkimo PVM atskaita",
+          "payable": "Mokėtinas mokestis",
+          "refund": "Atskaitos perviršis",
+          "khRows": "Eilutės A ir B dalyse",
+          "shvRows": "Eilutės",
+          "shvTotal": "Tiekimų vertė",
+          "schemaProblems": "EPO greičiausiai failą atmes, nes jis neatitinka oficialios schemos: {problems}. Praneškite mums ir pataisysime.",
+          "epoTitle": "Pateikimas per EPO",
+          "epoSteps": [
+            "EPO pasirinkite Načíst ze souboru → Můj počítač → Procházet ir pasirinkite atsisiųstą failą.",
+            "Peržiūrėkite Protokol chyb. Pataisykite klaidas; įspėjimai tik informaciniai.",
+            "Išsiųskite per duomenų dėžutę arba su elektroniniu parašu ir išsaugokite patvirtinimą."
+          ],
+          "responsibility": "Duomenis patikrinau. Billanta sudaro deklaraciją iš mano dokumentų, bet už jos turinį ir pateikimą atsakau aš.",
+          "documents": "Dokumentai",
+          "invoices": "Sąskaitos",
+          "expenses": "Išlaidos"
+        }
+      },
+      "annual": {
+        "title": "Metinis mokesčių ir draudimo įvertis (Čekijos savarankiškai dirbantis asmuo)",
+        "hint": "Įvertina pajamų mokestį, socialinį ir sveikatos draudimą bei kitų metų avansus pagal per metus apmokėtas sąskaitas ir išlaidas.",
+        "incomeHint": "Per metus apmokėtos sąskaitos ({invoices}), atėmus kreditines sąskaitas.",
+        "incomeHintVat": "Per metus apmokėtos sąskaitos be PVM ({invoices}), atėmus kreditines sąskaitas.",
+        "actualExpenses": "Faktinės išlaidos",
+        "flatExpenses": "Fiksuotos išlaidos {rate} %",
+        "profit": "Pelnas",
+        "taxBase": "Mokesčio bazė",
+        "taxCredit": "Mokesčių mokėtojo nuolaida",
+        "incomeTax": "Pajamų mokestis",
+        "incomeTaxHint": "15 %, 23 % virš 36 vidutinių darbo užmokesčių. Taikoma tik pagrindinė mokesčių mokėtojo nuolaida.",
+        "social": "Socialinis draudimas",
+        "socialHint": "29,2 % nuo 55 % pelno, ne mažiau kaip minimali pagrindinės veiklos bazė.",
+        "health": "Sveikatos draudimas",
+        "healthHint": "13,5 % nuo 50 % pelno, ne mažiau kaip pusė vidutinio darbo užmokesčio.",
+        "balance": "Mokėti (+) / permoka (−)",
+        "nextAdvance": "Naujas mėnesinis avansas",
+        "total": "Mokesčiai + draudimas iš viso",
+        "missingRates": "Dokumentų užsienio valiuta be {source} kurso: {count} – jie neįtraukti.",
+        "paramsFallback": "Šių metų parametrų dar nėra; naudojami {year} m.",
+        "downloadCsv": "Atsisiųsti CSV",
+        "epoLink": "EPO formos (Finansų administracija)",
+        "failed": "Įverčio apskaičiuoti nepavyko.",
+        "disclaimer": "Apytikslis pagrindinės veiklos įvertis. Jis nepakeičia mokesčių deklaracijos ir draudimo pažymų.",
+        "paidFromSettings": "Užpildyta pagal mėnesinius avansus skiltyje Įmonės duomenys. Galite pakeisti.",
+        "uniformRate": "Užsienio valiutos perskaičiuojamos vieningu {year} m. kursu (ČNB mėnesio pabaigos kursų vidurkis). Tai galite pakeisti skiltyje Nustatymai → Sąskaitos forma.",
+        "titleSk": "Metinis mokesčių ir draudimo įvertis (Slovakijos savarankiškai dirbantis asmuo)",
+        "hintSk": "Įvertina Slovakijos pajamų mokestį, sveikatos ir socialinį draudimą pagal per metus apmokėtas sąskaitas ir išlaidas, eurais."
+      },
+      "epo": {
+        "title": "Kaip pateikti PVM deklaraciją, kontrolinę ir suvestinę ataskaitas",
+        "lead": "Įkelkite aukščiau esančius XML failus į EPO arba išsiųskite juos per duomenų dėžutę. Pasirinktu būdu vesime jus žingsnis po žingsnio. Iš čia niekas nesiunčiama.",
+        "deadlines": {
+          "monthly": "Mėnesinis deklaruotojas – už {period}",
+          "monthlyHint": "PVM deklaracija, kontrolinė ir suvestinė ataskaitos teikiamos iki kito mėnesio 25 d.; savaitgalis ar šventė terminą perkelia į kitą darbo dieną.",
+          "quarterly": "Ketvirtinis deklaruotojas – {year} m. {q} ketv.",
+          "quarterlyHint": "Deklaracija teikiama iki 25 d. po ketvirčio pabaigos. Fiziniai asmenys kontrolinę ataskaitą teikia kas ketvirtį, įmonės – visada kas mėnesį.",
+          "in": "{count, plural, =0 {šiandien} =1 {po 1 dienos} one {po # dienos} few {po # dienų} many {po # dienos} other {po # dienų}}"
+        },
+        "channelTitle": "Kaip norite pateikti?",
+        "channelHint": "Kiekvienas, turintis duomenų dėžutę (visos įmonės, savarankiškai dirbantys asmenys nuo 2023 m.), privalo teikti elektroniniu būdu. Kontrolinės ir suvestinės ataskaitos visada teikiamos elektroniniu būdu.",
+        "channels": {
+          "ds": {
+            "name": "Per duomenų dėžutę",
+            "when": "Paprasčiausia, jei turite duomenų dėžutę: tiesiog prisekite XML prie žinutės, parašo nereikia.",
+            "steps": [
+              "Atsisiųskite XML aukščiau – kiekviena deklaracija yra atskiras failas.",
+              "Rekomenduojame pirmiausia įkelti jį į EPO (Načíst ze souboru → Kontrola), nurodyti mokesčių inspekciją ir pataisyti įspėjimus, tada vėl išsaugoti kaip XML.",
+              "Prisijunkite prie duomenų dėžutės ir parašykite naują žinutę savo mokesčių inspekcijai (jos dėžutės ID rasite inspekcijų sąraše).",
+              "Prie kiekvienos žinutės prisekite vieną XML failą.",
+              "Išsiųskite ir išsaugokite pristatymo patvirtinimą."
+            ]
+          },
+          "epo": {
+            "name": "Per EPO",
+            "when": "Finansų administracijos interneto forma. Pateikite per duomenų dėžutę (prisijungę iš EPO) arba su kvalifikuotu elektroniniu parašu.",
+            "steps": [
+              "Atsisiųskite XML aukščiau.",
+              "Atidarykite EPO → Načíst ze souboru → Můj počítač → Procházet ir pasirinkite XML.",
+              "Patikrinkite D ir P dalis: mokesčių inspekciją, teritorinį skyrių ir kontaktus.",
+              "Spustelėkite Kontrola ir pataisykite klaidas; įspėjimai informaciniai.",
+              "Pasirinkite Pokračovat v podání → Odeslat přes datovou schránku arba išsiųskite su elektroniniu parašu.",
+              "Išsaugokite pateikimo patvirtinimą (PDF) ir išsiųstą XML."
+            ]
+          },
+          "mojeDane": {
+            "name": "Portalas MOJE daně",
+            "when": "Fiziniams asmenims su banko tapatybe ar eID kortele; deklaracija keliauja tiesiai iš portalo.",
+            "steps": [
+              "Atsisiųskite XML aukščiau.",
+              "Prisijunkite prie portalo MOJE daně su banko tapatybe ar eID.",
+              "EPO pasirinkite Načíst ze souboru ir įkelkite XML.",
+              "Patikrinkite, nurodykite mokesčių inspekciją ir paleiskite Kontrola.",
+              "Pateikite mygtuku Podat; patvirtinimas bus jūsų dokumentų apžvalgoje."
+            ]
+          }
+        },
+        "links": {
+          "epo": "Atidaryti EPO",
+          "mojeDane": "Portalas MOJE daně",
+          "fuList": "Mokesčių inspekcijų duomenų dėžučių ID"
+        },
+        "tips": {
+          "title": "Prieš pateikdami",
+          "items": [
+            "Duomenys imami iš Billanta išrašytų sąskaitų ir išlaidų – įsitikinkite, kad įvesti visi laikotarpio dokumentai.",
+            "Pavėluota kontrolinė ataskaita – 1 000 CZK bauda; į inspekcijos užklausą reikia atsakyti per 5 darbo dienas.",
+            "Pataisymus teikite kaip patikslintą deklaraciją ar tolesnę kontrolinę ataskaitą, EPO pakeisdami pateikimo tipą.",
+            "Abejojate? Pakvieskite buhalterį į komandą (Nustatymai → Komanda) – jis matys eksportus ir galės pateikti už jus."
+          ]
+        }
+      },
+      "filings": {
+        "title": "{year} m. metinės deklaracijos",
+        "hint": "Pajamų mokesčio deklaracija, ČSSZ pažyma ir duomenys sveikatos draudimo įstaigai, iš anksto užpildyti pagal metų sąskaitas ir išlaidas. Atsisiunčiate, tikrinate ir pateikiate patys.",
+        "year": "Metai",
+        "expenses": "Išlaidos",
+        "basis": "Apskaita",
+        "basisHint": "Mokesčių apskaita (daňová evidence) pajamas skaičiuoja, kai sąskaitos apmokamos. Pilna buhalterinė apskaita – pagal tiekimo datą (DUZP).",
+        "basisCash": "Mokesčių apskaita (pagal mokėjimą)",
+        "basisAccrual": "Buhalterinė apskaita (pagal tiekimo datą)",
+        "activity": "Veikla",
+        "activityHint": "Šalutinė veikla – pvz., verslas šalia darbo ar vaiko priežiūros atostogų metu. Draudimas atsiranda tik viršijus ribinę sumą.",
+        "activityMain": "Pagrindinė",
+        "activitySecondary": "Šalutinė",
+        "fromMonth": "Veikla vykdoma nuo",
+        "taxAdvances": "Sumokėti pajamų mokesčio avansai (CZK)",
+        "taxAdvancesHint": "Už šiuos metus sumokėti pajamų mokesčio avansai. Dauguma savarankiškai dirbančių pirmaisiais metais jų nemoka.",
+        "spouse": "Taikyti sutuoktinio nuolaidą",
+        "spouseHint": "Tik jei sutuoktinio nuosavos metinės pajamos neviršijo 68 000 CZK ir gyvenate viename namų ūkyje.",
+        "failed": "Nepavyko įkelti metinių deklaracijų duomenų.",
+        "rowNo": "eilutė {n}",
+        "dpfoTitle": "Pajamų mokesčio deklaracija (DPFO)",
+        "dpfo": {
+          "r101": "Verslo pajamos (7 str.)",
+          "r102": "Išlaidos ({rate} % fiksuotos arba faktinės)",
+          "r113": "Dalinė verslo mokesčio bazė",
+          "r61": "Mokestiniai nuostoliai",
+          "r56": "Mokesčio bazė, suapvalinta",
+          "r57": "Mokestis 15 % / 23 %",
+          "r64": "Mokesčių mokėtojo nuolaida",
+          "r65a": "Sutuoktinio nuolaida",
+          "r71": "Mokestis po nuolaidų",
+          "r84": "Sumokėti avansai",
+          "r91": "Liko mokėti (minusas – permoka)"
+        },
+        "csszTitle": "ČSSZ pažyma (socialinis draudimas)",
+        "cssz": {
+          "r24": "Pelnas (pajamos minus išlaidos)",
+          "r25": "Įmokų bazė iš pelno",
+          "r27": "Minimali įmokų bazė",
+          "r28": "Įmokų bazė",
+          "r32": "Mokėtinas draudimas",
+          "r33": "Sumokėti avansai",
+          "r34": "Liko mokėti (minusas – permoka)",
+          "r35": "Nauja mėnesinė įmokų bazė",
+          "r36": "Naujas mėnesinis avansas"
+        },
+        "csszNotInsured": "Šalutinės veiklos pelnas neviršijo ribos, todėl pensijų draudimas neatsirado. ČSSZ pažymą vis tiek teikiate, su nuliniu draudimu.",
+        "nextUnknown": "Kitų metų minimalus avansas dar nežinomas. Naują avansą patikrinkite ČSSZ ePortal.",
+        "healthTitle": "Pažyma sveikatos draudimo įstaigai",
+        "health": {
+          "profit": "Pelnas",
+          "baseFromProfit": "Pusė pelno",
+          "minBase": "Minimali įmokų bazė",
+          "base": "Įmokų bazė",
+          "premium": "Draudimas 13,5 %",
+          "paid": "Sumokėti avansai",
+          "balance": "Liko mokėti (minusas – permoka)",
+          "nextAdvance": "Naujas mėnesinis avansas"
+        },
+        "insurer": "Jūsų draudimo įstaiga",
+        "healthHowTo": "Nuo 2026 m. sveikatos draudimo pažymą galima pateikti tik elektroniniu būdu: draudimo įstaigos portale (pvz., Moje VZP) arba per duomenų dėžutę. Draudimo įstaigos neturi bendro XML formato, o VZP per duomenų dėžutę priima PDF, todėl failo negeneruojame. Nukopijuokite kairėje esančias reikšmes į savo draudimo įstaigos formą.",
+        "missingRates": "Dokumentų užsienio valiuta be ČNB kurso: {count} – jie neįtraukti į sumas.",
+        "personTitle": "Asmens duomenys failams",
+        "personHint": "Įrašomi tik į atsisiųstą XML. Jų nesaugome ir jie niekada nepatenka į puslapio adresą.",
+        "person": {
+          "birthNumber": "Gimimo numeris (rodné číslo)",
+          "birthNumberHint": "Įrašomas ir į mokesčių deklaraciją, ir į ČSSZ pažymą.",
+          "taxOffice": "Mokesčių inspekcijos kodas",
+          "taxOfficeHint": "Triženklis kodas iš EPO, pvz., 451 Prahos miestui.",
+          "taxWorkplace": "Teritorinio skyriaus kodas",
+          "ossz": "OSSZ kodas",
+          "osszHint": "Jūsų rajono socialinio draudimo skyriaus triženklis kodas.",
+          "variableSymbol": "ČSSZ kintamasis simbolis",
+          "variableSymbolHint": "Rodomas ČSSZ ePortal arba ankstesniuose avanso mokėjimuose.",
+          "dataBox": "Duomenų dėžutės ID",
+          "prefilled": "Inspekcijų kodai ir duomenų dėžutė užpildyti pagal adresą ir duomenis skiltyje Atsiskaitymo duomenys. Patikrinkite juos; galite pakeisti.",
+          "remember": "Įsiminti šioje naršyklėje",
+          "rememberHint": "Gimimo numeris ir kintamasis simbolis saugomi tik šioje naršyklėje ir niekada nesiunčiami į mūsų serverį. Nuimkite žymėjimą, kad juos ištrintumėte."
+        },
+        "downloadDpfdp": "Atsisiųsti mokesčių deklaraciją ({form}, XML)",
+        "dpfdpMissing": "Finansų administracija {year} m. deklaracijos formą paprastai paskelbia {next} m. sausį.",
+        "downloadCssz": "Atsisiųsti ČSSZ pažymą (XML)",
+        "csszMissing": "ČSSZ {year} m. pažymos formą paprastai paskelbia {next} m. pradžioje.",
+        "print": "Spausdinti suvestinę",
+        "epoLink": "Finansų administracijos EPO",
+        "epoHow": "įkelkite failą per „Načíst soubor“, patikrinkite ir išsiųskite.",
+        "csszLink": "ČSSZ ePortal",
+        "csszHow": "įkelkite pažymą kaip XML arba išsiųskite per duomenų dėžutę.",
+        "errors": {
+          "form_not_published": "Institucija šių metų formos dar nepaskelbė.",
+          "year_not_supported": "Šių metų parametrų dar neturime.",
+          "invalid_filings_query": "Patikrinkite įvestus duomenis – kažkas neteisingo formato.",
+          "generic": "Nepavyko sukurti failo.",
+          "form_blocked": "Mokesčių administratorius pakeitė šią formą, o mūsų eksportas dar neatitinka naujos versijos. Atsisiuntimą išjungėme, kol pataisysime."
+        },
+        "disclaimer": "Iš anksto užpildyta pagal programėlės dokumentus tipiniam savarankiškai dirbančio asmens atvejui (tik verslo pajamos, pagrindinės nuolaidos). Tai nėra mokesčių konsultacija. Prieš pateikdami viską patikrinkite; teikiate patys per EPO, ČSSZ ePortal, draudimo įstaigos portalą ar duomenų dėžutę.",
+        "modes": {
+          "30": "Fiksuotos 30 % (nuoma)",
+          "40": "Fiksuotos 40 % (laisvosios profesijos)",
+          "60": "Fiksuotos 60 % (kitas verslas)",
+          "80": "Fiksuotos 80 % (amatai)",
+          "actual": "Faktinės išlaidos"
+        },
+        "schemaProblems": "Failas atsisiųstas, bet EPO greičiausiai jį atmes, nes jis neatitinka oficialios schemos: {problems}. Praneškite mums ir pataisysime.",
+        "beta": "Beta"
+      }
+    },
     "invoices": {
       "title": "Sąskaitos forma",
       "description": "Numatytosios reikšmės, formos laukai, PDF išvaizda ir priminimai.",
