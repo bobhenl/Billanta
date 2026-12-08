@@ -1119,7 +1119,1720 @@
       "accounting": {
         "name": "Ekspordid raamatupidajale",
         "title": "Arvete eksport Pohodasse, Money S3-sse ja CSV-na raamatupidajale",
-        "description": "Ekspordi arveid Pohoda või Money S3 XML-ina, Exceli jaoks CSV-na ja aastase tulude-kulude kokkuvõttena."
+        "description": "Ekspordi arveid Pohoda või Money S3 XML-ina, Exceli jaoks CSV-na ja aastase tulude-kulude kokkuvõttena.",
+        "lead": "Sinu raamatupidaja ei pea midagi ümber trükkima. Saada fail, mida tema tarkvara oskab importida.",
+        "points": [
+          "Pohoda ja Money S3 XML väljastatud arvete ja kuludega",
+          "Arvete ja kulude CSV Exceli või muude tööriistade jaoks",
+          "Filtreeri väljastamise või maksustamise kuupäeva, valuuta ja dokumendi tüübi järgi",
+          "Raamatupidaja roll omaenda kohtadega igas paketis"
+        ],
+        "steps": [
+          "Ava Seaded → Ekspordid raamatupidajale ja vali kuu või kuupäevavahemik.",
+          "Vali vorming – Pohoda XML, Money S3 XML või CSV.",
+          "Saada fail raamatupidajale või kutsu ta see ise eksportima."
+        ],
+        "faq": [
+          {
+            "q": "Kas toetate ka muud raamatupidamistarkvara peale Pohoda?",
+            "a": "Money S3 saab samuti oma XML-i. Enamik teisi programme impordib CSV-d ja iga arve saab alla laadida ka ISDOC-ina."
+          },
+          {
+            "q": "Kuidas välisvaluutad ümber arvestatakse?",
+            "a": "Tšehhi ettevõtete aruannetes arvestatakse välisvaluutas arved ümber Tšehhi Rahvapanga kursiga."
+          }
+        ],
+        "details": [
+          {
+            "title": "Mida iga fail sisaldab",
+            "text": [
+              "Arvete CSV loetleb perioodi väljastatud dokumendid; kuupäevaks saad valida väljastamise või maksustamise kuupäeva ja filtreerida valuuta, keele, kliendi, dokumendi tüübi ja oleku järgi. Kulude CSV-s on kuupäev, tarnija, ettevõtte kood, dokumendi number, viitenumber, kirjeldus, kategooria, summa, käibemaksumäär, valuuta, maksetähtaeg ja makse.",
+              "Pohoda ja Money S3 failid on XML-id vormingus, mida kumbki programm impordib. Need sisaldavad väljastatud dokumente ja ka sinu kulusid saadud arvetena, nii et raamatupidaja laadib terve perioodi ühe korraga."
+            ]
+          },
+          {
+            "title": "Paketid ja riigid",
+            "text": [
+              "CSV-failid on tasuta igas paketis. Pohoda ja Money S3 kuuluvad Start-paketti ja kõrgematesse; Free’s saad ühe sellise ekspordi kuus ja võid osta veel ühe hinnaga 19 CZK. Pohoda ja Money S3 on Tšehhi ja Slovakkia ettevõtetele; CSV töötab kõikjal.",
+              "Failide saatmise asemel võid raamatupidaja meeskonda kutsuda. Igas paketis on lisaks kaasatud kasutajatele ruumi 2 raamatupidajale ja raamatupidaja saab ekspordid ise teha."
+            ]
+          },
+          {
+            "title": "Mida see ei tee",
+            "text": [
+              "Rakendus ei saada andmeid ise Pohodasse ega Moneysse; faili impordib raamatupidaja. ISDOC laaditakse alla arve kaupa, mitte terve perioodi kohta. Sinu andmete täielik koopia on jaotises Seaded → Varukoopiad."
+            ]
+          }
+        ]
+      },
+      "partialPayments": {
+        "name": "Osamaksed",
+        "title": "Osamaksed ja järelmaksud",
+        "description": "Kirjenda arvele osamakseid ja näe alati, kui palju on makstud ja kui palju veel jäänud.",
+        "lead": "Iga arvet ei maksta korraga. Jälgi osamakseid ja hoia jäägil silm peal.",
+        "points": [
+          "Mitu makset arve kohta, summana või protsendina",
+          "Jääk PDF-il, nimekirjades ja veebilingil",
+          "QR-makse küsib ainult jääki",
+          "Arve märgitakse makstuks, kui kogu summa on laekunud"
+        ],
+        "steps": [
+          "Ava arve, vali „Märgi makstuks“ ja sisesta laekunud osa.",
+          "Rakendus liidab selle varem makstule ja näitab jääki.",
+          "Kui kogu summa on laekunud, märgitakse arve makstuks."
+        ],
+        "faq": [
+          {
+            "q": "Kas osamakseid seotakse ka väljavõtetest?",
+            "a": "Automaatne sidumine seob ainult makse, mis võrdub järelejäänud summaga. Väiksem makse ootab pangalehel ja kui seod selle käsitsi, kirjendatakse see osamaksena."
+          },
+          {
+            "q": "Kas meeldetuletused jätkuvad pärast osamakset?",
+            "a": "Jah, arve jääb maksmata seni, kuni kogu summa on laekunud, ja meeldetuletus küsib järelejäänud summat."
+          }
+        ],
+        "details": [
+          {
+            "title": "Kuidas osamakse kirjendatakse",
+            "text": [
+              "Vali arve detailvaates „Märgi makstuks“, seejärel „Osamakse“ ja sisesta summa või, kui nii on lihtsam, protsent kogusummast. Rakendus liidab iga makse seni makstud summale. Osaliselt makstud arve jääb maksmata olekusse; arvete nimekirjas saad filtreerida maksmata, osaliselt makstud või täielikult makstud arveid. Kui summa jõuab kogusummani, läheb arve ise makstud olekusse.",
+              "Pangast seob automaatne sidumine makse ainult siis, kui see võrdub järelejäänud summaga. Väiksem makse ootab sind pangalehel; kui seod selle arvega käsitsi, kirjendatakse see osamaksena."
+            ]
+          },
+          {
+            "title": "Kus jääki näidatakse",
+            "text": [
+              "PDF näitab, kui palju on veel maksta, ja makse QR-kood küsib ainult seda summat. Meeldetuletustes on järelejäänud summa, kliendiportaal näitab jääki ja veebiarvel pakutakse kaardimakset ainult ülejäänud summa eest. E-kirjade tekstides saad kasutada muutujaid {paid} ja {remaining}."
+            ]
+          },
+          {
+            "title": "Piirangud",
+            "text": [
+              "Rakendus hoiab kokku makstud summat, mitte üksikute maksete nimekirja kuupäevadega; iga osamakse kirjutatakse auditilogisse. Kui klient maksab rohkem kui kogusumma, märgitakse arve makstuks ja ülejääki kuhugi ei kirjendata, nii et tagasimakse või krediit jääb sinu otsustada. Osamaksed töötavad igas paketis."
+            ]
+          }
+        ]
+      },
+      "integrations": {
+        "name": "API, veebikonksud ja kalender",
+        "title": "API, Discordi ja Slacki veebikonksud, RSS ja iCal",
+        "description": "Ühenda arveldus oma teiste tööriistadega: REST API võtmetega, veebikonksud Discordi, Slacki ja oma süsteemide jaoks, arvete RSS-voog ja maksetähtajad sinu kalendris.",
+        "lead": "Saada teavitused meeskonna vestlusesse ja maksetähtajad kalendrisse.",
+        "points": [
+          "REST API omaenda võtmetega: ainult lugemine, lugemine ja kirjutamine või tellimuste väljastamine",
+          "Veebikonksud 13 sündmuse jaoks, nt makstud, vaadatud või tähtaja ületanud – Discord, Slack või allkirjastatud JSON",
+          "MCP-server AI-assistentidele nagu Claude või Cursor",
+          "iCal maksetähtaegade kalender Google’i, Apple’i ja Outlooki jaoks",
+          "Väljastatud arvete RSS-voog"
+        ],
+        "steps": [
+          "Veebikonksud, RSS ja kalender on jaotises Seaded → Liidestused.",
+          "Loo API-võti jaotises Seaded → API-võtmed.",
+          "Vali veebikonksu jaoks sündmused, millest soovid teada saada."
+        ],
+        "faq": [
+          {
+            "q": "Kuidas kontrollida, et veebikonks tuli teilt?",
+            "a": "JSON-veebikonksudel on HMAC päis X-Billanta-Signature, mis on allkirjastatud seadetes näidatud saladusega."
+          },
+          {
+            "q": "Kas kalender on avalik?",
+            "a": "Link sisaldab salajast tokenit, mida teab ainult see, kellega selle jagad, ja saad selle igal ajal välja vahetada."
+          }
+        ],
+        "details": [
+          {
+            "title": "API-võtmed ja mida nendega teha saab",
+            "text": [
+              "Omanik või administraator loob võtme jaotises Seaded → API-võtmed ja valib selle õigused: ainult lugemine, lugemine ja kirjutamine või lugemine, kirjutamine ja tellimuste arvete väljastamine. Täielikku võtit näidatakse ainult üks kord; rakendus hoiab vaid selle sõrmejälge ja saad võtme igal ajal tühistada. Saada see päises Authorization Bearer-tokenina.",
+              "Võtmega saad lugeda ja luua arveid ja mustandeid, märkida neid makstuks, kasutada arvemalle ning kirjendada projekte ja aega. Võtmega ei saa arveid väljastada ega saata ega PDF-e alla laadida; ainus erand on e-poe tellimuste arvete väljastamine, mis vajab eraldi õigust ja jääb sinu määratud päevalimiitide piiresse. Tellimus, mis kontrolli ei läbi, salvestatakse sulle ülevaatamiseks mustandina."
+            ]
+          },
+          {
+            "title": "Veebikonksud, kalender ja RSS",
+            "text": [
+              "Jaotises Seaded → Liidestused saad lisada kuni 10 veebikonksu. Rakendus tunneb ära Discordi ja Slacki aadressid ja vormindab sõnumi nende jaoks; teised aadressid saavad JSON-i, mis on allkirjastatud päisega X-Billanta-Signature. Vali sündmused, näiteks arve makstud, vaadatud, tähtaja ületanud, meeldetuletus saadetud, pangaimport või käibemaksu tähtaeg, ja saada testsõnum. Kohaletoimetamist proovitakse üks kord, ilma kordusteta.",
+              "Kalendri ja RSS-i aadressid sisaldavad sinu enda salajast tokenit. Kalendris on maksmata arvete ja saadud arvete maksetähtajad ning Tšehhi ja Slovakkia ettevõtetel ka eelseisva aasta maksutähtajad."
+            ]
+          },
+          {
+            "title": "AI-assistendid ja piirangud",
+            "text": [
+              "MCP-server võimaldab AI-assistendil lugeda sinu arveid, kontakte, kulusid ja pangamakseid ning luua kontakte, kulusid ja arvete mustandeid. See ei väljasta, saada ega kustuta kunagi midagi. Seadistamise sammud on jaotises Seaded → API-võtmed.",
+              "API-võtmed ja veebikonksud kuuluvad Start-paketti ja kõrgematesse. API päringuid kuus: Start 1000, Plus 10 000, Business 50 000; veel 10 000 maksavad 49 CZK ega aegu. Kalender ja RSS töötavad igas paketis."
+            ]
+          }
+        ]
+      },
+      "migration": {
+        "name": "Üleminek teisest süsteemist",
+        "title": "Tule üle BitFakturast, Fakturoidist, iDokladist või Excelist",
+        "description": "Too üle kontaktid ja kogu arvete ajalugu teisest arveldussüsteemist või Excelist. Eelvaade enne salvestamist, e-kirju ei saadeta, numeratsioon jätkub.",
+        "lead": "Uuesti alustamine ei tähenda ajaloo kaotamist. Vaja on vaid vana süsteemi CSV-eksporti.",
+        "points": [
+          "Impordi kontaktid ja väljastatud arved CSV-st",
+          "BitFakturast ja Fakturoidist otse API kaudu: arved, aadressiraamat ja algsed PDF-id",
+          "Fakturoidi, iDokladi, faktorio, Invoice Ninja või sinu enda tabeli veerud tuntakse ära automaatselt",
+          "Eelvaade arvete arvu, perioodi ja summadega enne salvestamist",
+          "Mitme reaga arved, ettemaksuarved ja kreeditarved",
+          "Midagi ei saadeta ja imporditud arved meeldetuletusi ei saa",
+          "Numeratsioon jätkub viimasest imporditud numbrist"
+        ],
+        "steps": [
+          "Ekspordi vanast süsteemist kontaktid ja arved CSV-sse.",
+          "Laadi failid üles jaotises Seaded → Üleminek teisest süsteemist.",
+          "Kontrolli eelvaadet ja kinnita import."
+        ],
+        "faq": [
+          {
+            "q": "Mis siis, kui käivitan impordi kaks korda?",
+            "a": "Arved, mille number sul juba on, jäetakse vahele, nii et importi saab ohutult korrata, näiteks uuendatud failiga."
+          },
+          {
+            "q": "Kas mu kliendid märkavad importi?",
+            "a": "Ei. Imporditud arved salvestatakse juba väljastatuna; e-kirju ega meeldetuletusi ei saadeta."
+          },
+          {
+            "q": "Kas pean kõigepealt kontaktid üles laadima?",
+            "a": "Ei. Arvete import loob kliendid, keda sul veel pole. Eraldi kontaktide import on kasulik klientidele, kellele sa pole veel arvet teinud."
+          }
+        ]
+      },
+      "quotes": {
+        "name": "Hinnapakkumised ja ettemaksuarved",
+        "title": "Hinnapakkumised ja ettemaksuarved",
+        "description": "Saada hinnapakkumine, lase kliendil see veebis heaks kiita ja muuda see ühe klikiga ettemaksuarveks või lõplikuks arveks. Igal dokumenditüübil oma numbriseeria.",
+        "lead": "Hinnapakkumisest ettemaksu ja lõpparveni, midagi ümber trükkimata.",
+        "points": [
+          "Hinnapakkumised, ettemaksuarved, arved ja kreeditarved",
+          "Klient kiidab hinnapakkumise veebis heaks või lükkab tagasi, koos märkusega",
+          "Muuda hinnapakkumine ühe klikiga ettemaksuarveks või arveks",
+          "Makstud ettemaksuarve järel väljastatakse arve ettemaksuga tasaarveldatuna",
+          "Eraldi numbriseeriad: ZF ettemaksuarvetele, OD kreeditarvetele, NA hinnapakkumistele"
+        ],
+        "steps": [
+          "Koosta hinnapakkumine ja saada kliendile link.",
+          "Klient kiidab selle heaks ja sina saad teavituse.",
+          "Väljasta hinnapakkumisest ühe klikiga ettemaksuarve või arve."
+        ],
+        "faq": [
+          {
+            "q": "Kas ettemaksuarve on maksudokument?",
+            "a": "Ei. Maksudokument on pärast ettemaksu laekumist väljastatud arve, mille rakendus koostab makstud ettemaksuarve põhjal."
+          },
+          {
+            "q": "Kas klient vajab hinnapakkumise heakskiitmiseks kontot?",
+            "a": "Ei. Piisab lingist, mille talle e-kirjaga saadad."
+          }
+        ]
+      },
+      "currencies": {
+        "name": "Arved välisvaluutas",
+        "title": "Arved eurodes ja muudes valuutades ametlike vahetuskurssidega",
+        "description": "Esita arveid EUR-is, USD-s ja muudes valuutades. Tarnekuupäeva vahetuskurss täitub ise ja käibemaks arvestatakse ümber sinu koduvaluutasse: Tšehhi ettevõtetel Tšehhi Rahvapanga kursiga, teistel Euroopa Keskpanga kursiga.",
+        "lead": "Välismaised kliendid maksavad oma valuutas ja sinu käibemaks on õigesti koduvaluutas.",
+        "points": [
+          "Arved eurodes, dollarites ja muudes valuutades",
+          "Maksustatava tarne kuupäeva kurss täidetakse väljastamisel: Tšehhi ettevõtetel ČNB, teistel EKP",
+          "Kurssi saab käsitsi muuta",
+          "Summad arvestatakse käibemaksudeklaratsioonide ja aruannete jaoks ümber koduvaluutasse",
+          "Arvel näidatakse pangakontot arve valuutas",
+          "Pöördmaksustamine välismaistele käibemaksukohustuslastele"
+        ],
+        "steps": [
+          "Vali arvel valuuta.",
+          "Vahetuskurss täidetakse väljastamisel.",
+          "Käibemaksu ekspordid ja aruanded arvestavad summad ümber sinu koduvaluutasse."
+        ],
+        "faq": [
+          {
+            "q": "Millist kurssi kasutatakse?",
+            "a": "Tšehhi ettevõttel ČNB kurss maksustatava tarne kuupäeval; kui seda ei õnnestu sel hetkel laadida, täidetakse see käibemaksu ekspordi ajal. Slovakkia ja teiste riikide ettevõtetel Euroopa Keskpanga võrdluskurss. Kurssi saad alati käsitsi muuta."
+          },
+          {
+            "q": "Kas mul võib olla eurokonto?",
+            "a": "Jah. Lisa ettevõtte seadetes mitu pangakontot; arve valuutas konto valitakse automaatselt."
+          }
+        ]
+      },
+      "team": {
+        "name": "Meeskond ja rollid",
+        "title": "Arveldus meeskondadele ja raamatupidajatele",
+        "description": "Kutsu kolleegid ja raamatupidaja. Omaniku, administraatori, raamatupidaja ja vaataja rollid, õigused valdkonniti ja mitu ettevõtet ühe sisselogimisega.",
+        "lead": "Igaüks näeb ja muudab ainult seda, mida peab.",
+        "points": [
+          "E-posti kutsed kolleegidele ja välistele raamatupidajatele",
+          "Omaniku, administraatori, raamatupidaja ja vaataja rollid",
+          "Lugemis- või kirjutamisõigus valdkonniti: arved, kontaktid, kulud, pank, aruanded, projektid ja korduvad arved",
+          "Mitu ettevõtet ühe sisselogimisega",
+          "Ettevõtte seaded ja API-võtmed omanikele ja administraatoritele, kui nad neid kellelegi teisele ei anna"
+        ],
+        "steps": [
+          "Saada kutse jaotises Seaded → Meeskond.",
+          "Kolleeg võtab kutse vastu ja logib sisse.",
+          "Vajadusel kohanda tema õigusi."
+        ],
+        "faq": [
+          {
+            "q": "Kas raamatupidaja saab ainult lugeda?",
+            "a": "Jah. Anna talle vaataja roll või sea üksikud valdkonnad ainult lugemiseks. Pane tähele, et raamatupidaja roll saab vaikimisi muuta."
+          },
+          {
+            "q": "Kas maksan kasutaja kohta?",
+            "a": "Iga pakett sisaldab kindlat arvu inimesi: Free ja Start 1, Plus 3, Business 10, lisaks igas paketis kuni 2 raamatupidajat. Lisakasutajaid saab osta Plusis ja Businessis."
+          }
+        ],
+        "details": [
+          {
+            "title": "Neli rolli",
+            "text": [
+              "Omanik saab teha kõike ja teda ei saa eemaldada. Administraator saab samuti teha kõike, sealhulgas inimesi kutsuda ja ettevõtte seadeid muuta. Raamatupidaja saab vaikimisi muuta arveid, kontakte, kulusid, pangamakseid ja eksporte ning seadeid ainult lugeda. Vaataja näeb kõike ja ei muuda midagi.",
+              "Iga inimese puhul saad minna kaugemale: seada igale valdkonnale õiguse puudub, lugemine või kirjutamine, lubada või keelata üksikuid toiminguid nagu väljastamine, saatmine, tühistamine või kulude kinnitamine ning piirata, milliseid kirjeid ta näeb – kogu ettevõte, kõik, aga muuta ainult enda omi, või ainult enda omad. Valmis eelseadistused nagu Arvete koostaja, Kulude assistent või Maksunõustaja täidavad selle sinu eest."
+            ]
+          },
+          {
+            "title": "Mitu inimest saad lisada",
+            "text": [
+              "Inimeste arv sõltub paketist, omanik kaasa arvatud: Free 1, Start 1, Plus 3, Business 10. Igas paketis saad lisaks lisada kuni 2 raamatupidajat. Plusis ja Businessis saad osta lisakasutajaid. Pärast madalamale paketile minekut kedagi ei eemaldata; rakendus lihtsalt keeldub uutest kutsetest."
+            ]
+          },
+          {
+            "title": "Kutsed ja turvalisus",
+            "text": [
+              "Kutse kehtib 7 päeva. Kolleeg näeb, millise ettevõtte ja rolli jaoks see on, ja peab sisse logima sama e-posti aadressiga, kuhu kutse saadeti. Kellegi õiguste laiendamine nõuab uut kinnitust parooli, autentimiskoodi või pääsuvõtmega. Kutsed ja rollimuudatused kirjutatakse auditilogisse."
+            ]
+          }
+        ]
+      },
+      "bankSync": {
+        "name": "Panga ja PayPali sünkroonimine",
+        "title": "Maksete automaatne allalaadimine pangast ja PayPalist",
+        "description": "Ühenda Fio, PayPal või Stripe ning laekuvad maksed laaditakse alla ja seotakse arvetega ise. Ei mingit väljavõtete eksportimist ega üleslaadimist.",
+        "lead": "Fio pakub oma klientidele tasuta API-t. Loo ainult lugemisõigusega token ja kleebi see Billantasse.",
+        "points": [
+          "Laekuvad maksed laaditakse alla iga tund või kohe nupuga „Sünkrooni kohe“",
+          "Ainult vaatamisõigusega token, hoitakse krüpteeritult ja seda ei näidata enam kunagi",
+          "Seotud arved märgitakse makstuks ja saad teavituse",
+          "Iga makse laaditakse alla ainult üks kord, isegi kui perioodid kattuvad",
+          "Peata või katkesta konto ühendus igal ajal",
+          "PayPal Transaction Search API kaudu, koos PayPali kinni peetud tasuga, mis kirjendatakse arvele"
+        ],
+        "steps": [
+          "Ava Fio internetipangas Seaded → API ja lisa token õigusega „ainult konto vaatamine“.",
+          "Mine Billantas jaotisse Pank, klõpsa „Ühenda pank“, vali Fio banka ja kleebi token.",
+          "Edaspidi laaditakse maksed alla ja seotakse ise."
+        ],
+        "faq": [
+          {
+            "q": "Kui palju see maksab?",
+            "a": "Fio API on tema klientidele tasuta ja ühendus on Billanta osa."
+          },
+          {
+            "q": "Kui kaugelt tagasi makseid alla laaditakse?",
+            "a": "Esimesel allalaadimisel viimased 30 päeva, seejärel alati eelmisest allalaadimisest alates."
+          },
+          {
+            "q": "Aga teised pangad?",
+            "a": "Laadi jaotises Pank üles CSV-väljavõte. Tunneme ära tavalised Tšehhi ja Slovakkia pankade ekspordid ning teiste pankade puhul piisab kuupäevast, summast ja valuutast."
+          },
+          {
+            "q": "Ja PayPali maksed?",
+            "a": "Klõpsa jaotises Pank „Ühenda pank“, vali PayPal ja kleebi oma REST-rakenduse Client ID ja Secret, kus on Transaction search lubatud. Saadud maksed seotakse arve numbri või viitenumbri ja summa järgi ning PayPali tasu kirjendatakse arvele. PayPal avaldab tehingud kuni 3-tunnise viivitusega."
+          }
+        ]
+      },
+      "paymentMethods": {
+        "name": "Kohandatud makseviisid",
+        "title": "Kohandatud makseviisid arvetel",
+        "description": "Lisaks pangaülekandele, sularahale, kaardile ja lunamaksule lisa oma makseviisid, näiteks PayPal või makselahendus, koos juhistega, kuidas maksta.",
+        "lead": "Klient näeb täpselt, kuidas maksta, ja sa ei pea juhiseid iga kord uuesti kirjutama.",
+        "points": [
+          "Ülekanne, sularaha, kaart, lunamaks ja „muu“ on alati saadaval",
+          "Kohandatud makseviisil on nimi, käitumine (nagu ülekanne, sularaha…) ja juhised",
+          "Juhised trükitakse dokumendile ridade alla",
+          "Juhistes töötavad muutujad, nt {amount} või {number}",
+          "Valmis eelseadistused valimiseks"
+        ],
+        "steps": [
+          "Lisa jaotises Seaded → Makseviisid oma makseviis või vali eelseadistus.",
+          "Vali see arvevormis makseviisiks.",
+          "Juhised trükitakse arvele ja seal saad neid veel muuta."
+        ],
+        "faq": [
+          {
+            "q": "Kas Billanta saab vastu võtta kaardimakseid?",
+            "a": "Jah. Kui ühendad oma Stripe’i konto, saab iga arve nupu „Maksa kaardiga“ ja makstud arve märgitakse ise, koos tasuga. PayPali makseid seotakse siis, kui ühendad PayPali jaotises Pank. Igal arvel on ka QR-makse."
+          },
+          {
+            "q": "Kes saab makseviise muuta?",
+            "a": "Ettevõtte omanik või administraator."
+          }
+        ]
+      },
+      "publicProfile": {
+        "name": "Ettevõtte avalik profiil",
+        "title": "Ettevõtte avalik profiil sinu oma aadressil",
+        "description": "Lihtne avalik leht sinu ettevõttele: mida teed, mis see maksab ja kuidas sinuga ühendust võtta. Pane link e-kirja allkirja, arvetele või sotsiaalmeediasse.",
+        "lead": "Visiitkaart veebis ilma veebilehte ehitamata. Lülita sisse, täida, jaga linki.",
+        "points": [
+          "Sinu oma profiili aadress, mille vabadust kontrollitakse kohe",
+          "Kirjeldus, kuni 12 teenust hindadega ja kontaktid",
+          "Valikuline kontaktvorm ja tellimused, mis saabuvad mustanditena",
+          "Välja lülitatud profiil on peidetud ja selle seaded jäävad salvestatuks"
+        ],
+        "steps": [
+          "Vali jaotises Seaded → Avalik profiil aadress.",
+          "Täida kirjeldus, teenused ja kontaktid.",
+          "Avalda profiil ja kopeeri link."
+        ],
+        "faq": [
+          {
+            "q": "Mis saab vanast aadressist pärast muutmist?",
+            "a": "See lakkab töötamast. Jaga uut aadressi uuesti."
+          },
+          {
+            "q": "Kas mu arved on profiilil nähtavad?",
+            "a": "Ei. Profiil näitab seda, mida sinna kirjutad, ja ettevõtte andmeid, mida otsustad näidata. Arveid ja pangaandmeid seal kunagi ei ole."
+          }
+        ],
+        "details": [
+          {
+            "title": "Mida profiil näitab",
+            "text": [
+              "Profiil asub Billantas oma aadressil, näiteks /p/sinu-nimi. Vali aadress jaotises Seaded → Avalik profiil: 3 kuni 40 märki, väiketähed, numbrid ja sidekriipsud. Rakendus kontrollib kohe, kas see on vaba.",
+              "Kirjuta lühike loosung ja tekst oma ettevõtte kohta ning lisa kuni 12 teenust kirjelduse ja hinnaga, kas tekstina („alates 500 CZK“) või ühikuhinnana. Lisaks saab profiil näidata sinu ettevõtte nime, logo, ettevõtte koodi ja KMKR numbrit, aadressi, e-posti, veebilehte ja telefoni. Sina otsustad, millised neist andmetest kuvatakse; telefon on peidetud, kui sa seda sisse ei lülita. Pangaandmeid ei näidata kunagi."
+            ]
+          },
+          {
+            "title": "Kontaktvorm ja tellimused",
+            "text": [
+              "Nupp „Küsi hinnapakkumist“ avab külastaja e-posti, kus sinu aadress on juba täidetud. Võid sisse lülitada ka kontaktvormi; sõnumid saabuvad rakenduses teavitustena. Kui tellimused on sisse lülitatud, valib külastaja sinu teenused, täidab oma andmed (ka ettevõtte koodi otsing töötab siin) ja saadab tellimuse. See saabub sinu arvete hulka ülevaatamiseks mustandina; midagi ei väljastata ega saadeta automaatselt. Kui soovid ettemaksu, näeb külastaja pärast tellimist sinu makseandmeid koos QR-koodiga.",
+              "Each visitor can send at most 5 messages or orders an hour. With a trade and a town filled in, you can also appear in the Billanta business directory. Changes show on the profile within about a minute."
+            ]
+          }
+        ]
+      },
+      "backups": {
+        "name": "Andmete varukoopiad",
+        "title": "Automaatsed varukoopiad sinu enda salvestusse",
+        "description": "Sinu ettevõtte andmed eksporditakse regulaarselt sinu serverisse SFTP kaudu, Google Drive’i või veebikonksu – soovi korral sinu võtmega krüpteeritult. Kogu andmebaasi saad alla laadida ka igal ajal.",
+        "lead": "Sul on alati koopia oma arvetest ja kuludest, meist sõltumata.",
+        "points": [
+          "Sinu server, NAS või majutus SFTP kaudu SSH-võtmega",
+          "Varukoopiad krüpteeritakse age’iga sinu võtme või paroolifraasiga",
+          "Google Drive: rakendus näeb ainult enda loodud faile",
+          "Veebikonks: saadame varukoopia allkirjastatult sinu serverisse",
+          "Kogu andmebaasi käsitsi allalaadimine SQLite-failina",
+          "Igal sihtkohal oma ajakava"
+        ],
+        "steps": [
+          "Lisa jaotises Seaded → Andmete varukoopiad sihtkoht.",
+          "Vali, kui tihti varukoopia tehakse.",
+          "Varukoopiad salvestatakse automaatselt ja nende olekut näed ülevaates."
+        ],
+        "faq": [
+          {
+            "q": "Kas varukoopiad on tasuta?",
+            "a": "Käsitsi allalaadimine ja oma salvestusse salvestamine on saadaval ka tasuta paketis."
+          },
+          {
+            "q": "Miks varukoopiaid teha?",
+            "a": "Koopia sinu pool on kindlustus katkestuse või teenuse lõppemise vastu. Soovitame selle sisse jätta."
+          },
+          {
+            "q": "Kas mu andmed võivad jääda ainult minu kätte?",
+            "a": "Saada varukoopiad oma SFTP-serverisse ja krüpteeri need võtmega, mis on ainult sinul – keegi teine faili lugeda ei saa. Ava see standardse age’i tööriistaga ja SQLite andmebaas suvalise vaaturiga."
+          }
+        ]
+      },
+      "templates": {
+        "name": "Mallid ja hulgiarveldus",
+        "title": "Arvemallid ja hulgiarveldus",
+        "description": "Salvesta arve mallina ja kasuta seda ühe klikiga uuesti, ükshaaval või hulgi kuni 200 kliendile.",
+        "lead": "Arvelda kuutasud, liikmemaksud või üür kõigile korraga. Iga klient saab oma dokumendi.",
+        "points": [
+          "Mall igast dokumendist käsuga „Salvesta mallina“",
+          "Valmis eelseadistuste galerii, nt ettemaksuarve või üür",
+          "Ühe malli hulgiarveldus kuni 200 valitud kliendile",
+          "Mustandid ülevaatamiseks või kohe väljastatud dokumendid sinu seeria numbritega"
+        ],
+        "steps": [
+          "Ava arve ja vali „Salvesta mallina“ või vali eelseadistus.",
+          "Vali hulgiarvelduses mall, kliendid ja väljastamise kuupäev.",
+          "Iga klient saab mustandi või, kui märgid „Väljasta kohe“, väljastatud dokumendi."
+        ],
+        "faq": [
+          {
+            "q": "Mille poolest see erineb korduvatest arvetest?",
+            "a": "Korduv arve käivitub ajakava järgi ning kas loob mustandi või väljastab arve ja saadab selle ise e-kirjaga. Malli kasutad siis, kui soovid, ühele kliendile või paljudele korraga."
+          }
+        ],
+        "details": [
+          {
+            "title": "Mida mall meeles peab",
+            "text": [
+              "Mall hoiab dokumendi tüüpi (arve, ettemaksuarve, kreeditarve või hinnapakkumine), soovi korral kindlat klienti, valuutat, maksetingimust päevades, makseviisi, tekste ridade kohal ja all ning kuni 200 rida koguse, ühiku, hinna, käibemaksumäära ja allahindlusega. Enim kasutatud mallid on nimekirjas eespool.",
+              "Valmis eelseadistused katavad tunnitöö, igakuise kuutasu, kaupade müügi, ettemaksuarve, hinnapakkumise ja üüri. Vali üks, muuda vajalik ja salvesta enda omana."
+            ]
+          },
+          {
+            "title": "Hulgiarveldus samm-sammult",
+            "text": [
+              "Ava Arved → Hulgiarveldus, vali mall ja märgi kliendid oma kontaktide hulgast. Pikkade nimekirjade puhul aitavad otsing ja „Vali kõik“; ühe korraga saab kuni 200 klienti. Määra kõigile üks väljastamise kuupäev; maksetähtaeg on väljastamise kuupäev pluss malli maksetingimus. Vaikimisi saab iga klient mustandi, mida saad kontrollida ja väljastada. Kui märgid „Väljasta kohe“, väljastatakse iga dokument kohe ja see saab sinu numbriseeria järgmise numbri.",
+              "Iga klient saab samad read ja summad. Hulgiarveldus e-kirju ei saada; saada dokumendid arvete nimekirjast, kui oled valmis. Free-paketis lähevad väljastatud dokumendid arvesse selle kuulimiidi 10 hulka."
+            ]
+          }
+        ]
+      },
+      "aiPrefill": {
+        "name": "AI arve eeltäitmine",
+        "title": "Arve ühest lausest AI abil",
+        "description": "Kirjuta „arve ettevõttele 27604977, 3 tundi konsultatsiooni à 1500 CZK“ ja AI täidab registrist kliendi, read ja hinnad. Sina ainult vaatad üle ja väljastad.",
+        "lead": "AI koostab mustandi ega väljasta kunagi midagi ise. Kasuta Billanta AI-d, oma võtit või lülita see täielikult välja.",
+        "points": [
+          "Arve eeltäitmine tekstist või häälsõnumist",
+          "Kviitungite ja saadud arvete andmete lugemine fotolt või PDF-ist",
+          "Billanta AI päevalimiidiga või sinu enda Anthropicu võti ilma piiranguta",
+          "Sinu enda võtit hoitakse krüpteeritult",
+          "Väljas = AI-le ei saadeta andmeid",
+          "Sama eeltäitmine avalikus API-s"
+        ],
+        "steps": [
+          "Vali jaotises Seaded → AI AI allikas.",
+          "Kirjuta arvevormi, mille eest soovid arve teha.",
+          "Vaata mustand üle ja väljasta."
+        ],
+        "faq": [
+          {
+            "q": "Kas AI võib eksida?",
+            "a": "Jah, seepärast on tulemus alati mustand. Kontrolli andmed enne väljastamist üle."
+          },
+          {
+            "q": "Kuhu andmed saadetakse?",
+            "a": "Tekst läheb töötlemiseks Anthropicu Claude’i mudelile. Kui AI on välja lülitatud, ei saadeta midagi."
+          }
+        ]
+      },
+      "bilingual": {
+        "name": "Kakskeelsed arved",
+        "title": "Kakskeelsed arved välismaistele klientidele",
+        "description": "PDF-arve sildid võivad olla kahes keeles, nt „Datum vystavení / Issue date“. Valida saab 18 keele hulgast, sealhulgas tšehhi, slovaki, inglise ja saksa keel.",
+        "lead": "Sinu välismaine klient saab arvest aru ja kohalik raamatupidaja samuti.",
+        "points": [
+          "Siltide teine keel: ükskõik milline 18 dokumendikeelest",
+          "Iga dokumendi tüüp: arve, ettemaksuarve, kreeditarve ja hinnapakkumine",
+          "Arved välisvaluutas koos vahetuskursi ümberarvestusega",
+          "Kui arve on juba selles keeles, jääb see ühekeelseks"
+        ],
+        "steps": [
+          "Vali jaotises Seaded → Arved „Kakskeelne PDF“ ja teine keel.",
+          "Väljasta arve nagu tavaliselt.",
+          "PDF-il on sildid mõlemas keeles."
+        ],
+        "faq": [
+          {
+            "q": "Kas ka ridade tekstid tõlgitakse?",
+            "a": "Ei. Dokumendi sildid on kakskeelsed; read kirjutad nii, nagu vajad."
+          },
+          {
+            "q": "Kas arvega e-kiri on samuti kakskeelne?",
+            "a": "Ei. E-kiri on arve põhikeeles. E-kirjad klientidele võivad olla ükskõik millises 18 dokumendikeelest."
+          }
+        ],
+        "details": [
+          {
+            "title": "Kuidas kaks keelt kokku pannakse",
+            "text": [
+              "Igal arvel on põhikeel, mille valid arvevormi väljal Keel; ettevõtte vaikekeel on arvete seadetes. Kui teine PDF-keel on sisse lülitatud, näitab iga PDF-i silt mõlemat versiooni, näiteks „Odběratel / Customer“ või „Datum splatnosti / Due date“. Sildid, mis on mõlemas keeles ühesugused, trükitakse üks kord.",
+              "Kombineerida saad ükskõik milliseid kahte 18 dokumendikeelest: tšehhi, slovaki, inglise, saksa, poola, prantsuse, hispaania, itaalia, hollandi, portugali, ungari, rumeenia, ukraina, bulgaaria, sloveeni, horvaadi, jaapani ja tai keel. Kui väljastad arve otse teises keeles, on PDF ainult selles ühes keeles, ilma korduvate siltideta."
+            ]
+          },
+          {
+            "title": "Mis jääb ühte keelde",
+            "text": [
+              "Kakskeelsed on ainult trükitud sildid. Ridade kirjeldused ja märkused jäävad täpselt selliseks, nagu need kirjutad, nii et välismaisele kliendile kirjuta need keeles, millest ta aru saab, või mõlemas. Arvega e-kiri, veebiarve leht ja ISDOC-fail kasutavad ainult dokumendi põhikeelt.",
+              "Teine keel on üks seade kogu ettevõtte jaoks. Eraldi teist keelt kliendi kohta ei ole; üksiku arve puhul muudad vormis põhikeelt. Seade kuulub igasse paketti ning omanikud ja administraatorid saavad seda muuta."
+            ]
+          }
+        ]
+      },
+      "emails": {
+        "name": "E-kirjad ja muutujad",
+        "title": "Kohandatud e-kirjade tekstid ja muutujad dokumentidel",
+        "description": "Muuda arve ja meeldetuletuse e-kirju ning lisa neisse ja dokumendi märkustesse muutujaid nagu '{number}', '{due_date}' või oma tekst.",
+        "lead": "Kirjuta tekst üks kord; tegelikud andmed täidetakse saatmisel.",
+        "points": [
+          "Kohandatud tekst arve ja meeldetuletuse e-kirjadele",
+          "Tühi väli kasutab vaiketeksti",
+          "Muutujad nagu {number}, {due_date}, {vs} või {customer}",
+          "Kuni 30 oma muutujat e-kirjades ja märkustes",
+          "Arvulised muutujad arve kohandatud väljade valemites"
+        ],
+        "steps": [
+          "Muuda tekste jaotises Seaded → E-kirjad klientidele.",
+          "Klõpsa muutujal, et see kursori kohale lisada.",
+          "Saatmisel asendatakse muutujad dokumendi andmetega."
+        ],
+        "faq": [
+          {
+            "q": "Kus on muutujate nimekiri?",
+            "a": "Jaotises Seaded → Muutujad, kus saad lisada ka oma muutujaid."
+          }
+        ],
+        "details": [
+          {
+            "title": "Mida saad seadistada",
+            "text": [
+              "Jaotises Seaded → E-kirjad klientidele määrad saatja nime, mida kliendid näevad, vastuse aadressi (vaikimisi sinu ettevõtte e-post) ja kas soovid igast e-kirjast pimekoopiat. Seejärel muudad arve ja meeldetuletuse e-kirja pealkirja ja teksti, ühist allkirja ja nupu värvi. Eelvaade näitab tulemust.",
+              "E-kirjad lähevad välja Billanta saatmisaadressilt sinu nime ja vastuse aadressiga, mitte sinu enda meiliserverist. PDF lisatakse vaikimisi; Tšehhi ja Slovakkia ettevõtted saavad lisada ka ISDOC-faili ning arvel saatmiseks märgitud failid. E-kirjas on ka summa, maksetähtaeg, viitenumber, makse QR-kood ja link veebiarvele."
+            ]
+          },
+          {
+            "title": "Muutujad",
+            "text": [
+              "Sisseehitatud muutujad on näiteks {number}, {amount}, {remaining}, {due_date}, {issue_date}, {vs}, {customer}, {link}, {company}, {iban}, {year} ja {reminder_no}; täielik nimekiri on jaotises Seaded → Muutujad. Lisada saad kuni 30 oma muutujat, näiteks lepingu numbri, ja kasutada neid e-kirjade tekstides, allkirjas ning märkustes ridade kohal ja all. Muutuja, mida rakendus ei tunne, jääb teksti nii, nagu selle kirjutasid."
+            ]
+          },
+          {
+            "title": "Hea teada",
+            "text": [
+              "E-kiri järgib arve keelt, kuid sinu kohandatud tekst on üks versioon kõigi keelte jaoks. Meeldetuletuse e-kirjadel manuseid pole, ainult link arvele. Rakendus märgib, kas e-kiri jõudis kohale või põrkas tagasi, ja annab teada, kui klient avab veebiarve; e-kirjade avamist see ei jälgi. E-kirjade seaded on igas paketis."
+            ]
+          }
+        ]
+      },
+      "requirements": {
+        "name": "Kohustuslike andmete kontroll",
+        "title": "Arve kohustuslike andmete kontroll",
+        "description": "Billanta hoiatab enne väljastamist, kui arvelt puudub seadusega nõutud andmeväli – ettevõtte kood, KMKR number, aadress. Tšehhi ja Slovakkia arveid kontrollitakse Tšehhi ja Slovakkia käibemaksu- ja äriõiguse järgi, teiste riikide arveid selle riigi arvenõuete järgi.",
+        "lead": "Kohustusliku andmeväljata arve võib kliendile kasutu olla. Billanta kontrollib seda enne saatmist ja ütleb täpselt, mida lisada.",
+        "points": [
+          "Kontrollib maksudokumendi nõudeid Tšehhi käibemaksuseaduse § 29 ja tsiviilseadustiku § 435 järgi",
+          "Slovakkia tarnijatel Slovakkia käibemaksuseaduse § 74 ja äriseadustiku § 3a järgi",
+          "Tarnija ja kliendi nimi ja aadress, ettevõtte kood (IČO), KMKR number ja registrikanne",
+          "Pöördmaksustatud arvetel nõutakse kliendi KMKR numbrit",
+          "Märgib arved, millel pole ridu, ridu ilma nimetuseta või nullkogusega",
+          "Välismaiste klientide puhul täiendav e-arve kontroll Peppol BIS 3.0 (EN 16931) reeglite järgi"
+        ],
+        "steps": [
+          "Koosta arve mustand nagu tavaliselt.",
+          "Arve detailvaade loetleb puuduvad või poolikud andmed, igaüks koos seaduse sättega, millest see tuleneb.",
+          "Täida need ja väljasta arve."
+        ],
+        "faq": [
+          {
+            "q": "Kas kontroll takistab väljastamist?",
+            "a": "Ei. See ainult hoiatab – eristab vead soovitustest, kuid otsus on sinu."
+          },
+          {
+            "q": "Kas see asendab raamatupidajat või maksunõustajat?",
+            "a": "Ei. See kontrollib dokumendi vorminõudeid, mitte seda, kas käibemaksumäär või maksurežiim on sinu konkreetsel juhul õige."
+          },
+          {
+            "q": "Mis on Peppoli kontroll?",
+            "a": "Välismaale minevate arvete puhul kontrollib see, et UBL e-arve läbib Peppol BIS 3.0 peamised reeglid – näiteks et kliendil on KMKR number ja riigid on täidetud."
+          }
+        ]
+      },
+      "time": {
+        "name": "Ajaarvestus",
+        "title": "Ajaarvestus ja arveldatavate tundide arveldamine",
+        "description": "Jälgi projektitööd taimeriga või kirjenda see käsitsi. Billanta muudab arveldamata tunnid ühe klikiga arve mustandiks projekti tunnihinnaga.",
+        "lead": "Arveldad tunnipõhiselt? Taimer töötab edasi ka suletud brauseriga ja kuu lõpus valid kanded ja klõpsad „Arve“.",
+        "points": [
+          "Ühe klikiga taimer, mille jooksev aeg on näha ka töölaual",
+          "Käsitsi kanded lihtsate kestustega: 1:30, 1.5 või 90m",
+          "Projektid kliendi, tunnihinna, valuuta ja värviga",
+          "Muuda üksiku kande hinda või kirjenda mittearveldatav töö arvestuse jaoks",
+          "Arve projekti, päeva või kande kaupa – saad ülevaatamiseks mustandi",
+          "Arveldatud kanded lukustatakse ja seotakse arvega; mustandi kustutamine vabastab need"
+        ],
+        "steps": [
+          "Loo projekt kliendi ja tunnihinnaga.",
+          "Käivita taimer või lisa töö käsitsi.",
+          "Vali arveldamata kanded ja vali, kuidas need arve ridadeks ühendada.",
+          "Vaata mustand üle ja väljasta arve."
+        ],
+        "faq": [
+          {
+            "q": "Kas mul on projekti vaja?",
+            "a": "Ei. Kandel võib projekt puududa – siis valid kliendi arveldamisel."
+          },
+          {
+            "q": "Kuidas arve kogus arvutatakse?",
+            "a": "Töötatud tundidena kolme komakohani, ühikuga „h“; ühikuhind on projekti või kande tunnihind."
+          },
+          {
+            "q": "Kas kolleegid näevad mu jooksvat taimerit?",
+            "a": "Igal meeskonnaliikmel on oma taimer. Kanded ja projektid on kogu ettevõttes ühised."
+          }
+        ]
+      },
+      "clientPortal": {
+        "name": "Kliendiportaal",
+        "title": "Kliendiportaal – kõik kliendi dokumendid ühe lingi taga",
+        "description": "Saada igale kliendile üks püsiv link, mis näitab kõiki tema arveid ja hinnapakkumisi, mis on veel maksta ja mis on tähtaja ületanud. Ilma registreerumise ja paroolita.",
+        "lead": "Kliendid ei pea enam vanu e-kirju läbi tuhnima. Ühel lehel on kõik nende dokumendid, iga arve koos makse QR-koodi ja PDF-iga.",
+        "points": [
+          "Üks link kliendi kohta, lülitatakse sisse ühe klikiga jaotises Kontaktid",
+          "Maksmata summa valuutade kaupa, sealhulgas tähtaja ületanud osa",
+          "Filtrid: kõik, maksta, makstud, hinnapakkumised",
+          "Iga dokument avaneb koos makse QR-koodi, PDF-i ja hinnapakkumise heakskiitmisega",
+          "Mustandeid ja ülevaatust ootavaid dokumente ei näidata kunagi",
+          "Uuenda või lülita link igal ajal välja; vana lakkab töötamast",
+          "Link lisatakse arve ja meeldetuletuse e-kirjadesse automaatselt ning mallid saavad muutuja {portal_link}"
+        ],
+        "steps": [
+          "Ava klient jaotises Kontaktid ja lülita kliendiportaal sisse.",
+          "Kopeeri link või lase järgmisel arve e-kirjal see kaasa võtta.",
+          "Klient avab ülevaate ja maksab QR-koodiga.",
+          "Maksed seotakse pangaväljavõttest ja portaal uueneb kohe."
+        ],
+        "faq": [
+          {
+            "q": "Kas klient vajab kontot?",
+            "a": "Ei. Ligipääsu annab link ise, nii et saada see ainult kliendile. Kui see lekib, loo uus."
+          },
+          {
+            "q": "Kas klient näeb sisemärkusi?",
+            "a": "Ei. Portaal näitab ainult väljastatud dokumente ja nende avalikke andmeid, mitte kunagi sisemärkusi ega mustandeid."
+          },
+          {
+            "q": "Kas otsingumootorid leiavad portaali?",
+            "a": "Ei. Leht on märgitud noindex ja link ei edastata Referer-päises."
+          }
+        ]
+      },
+      "companies": {
+        "name": "Mitu ettevõtet",
+        "title": "Mitu ettevõtet ühe sisselogimisega",
+        "description": "Esita arveid oma ettevõtte ja FIE nimel ühest kontost. Igal ettevõttel on oma dokumendid, numbriseeriad, meeskond ja seaded, ühe kliki kaugusel.",
+        "lead": "Üks sisselogimine, iga ettevõtte jaoks eraldi raamatud.",
+        "points": [
+          "Lisa ettevõte jaotises Seaded → Minu ettevõtted",
+          "Vaheta ettevõtet avatari all olevast menüüst",
+          "Andmed, numbriseeriad, pank ja varukoopiad jäävad eraldi",
+          "Igas ettevõttes erinev roll, nt siin omanik, seal raamatupidaja",
+          "Raamatupidajad teenindavad mitut klienti ilma lisakontodeta"
+        ],
+        "steps": [
+          "Ava Seaded → Minu ettevõtted või avatari menüüs „Lisa ettevõte“.",
+          "Sisesta uue ettevõtte nimi ja nõustu tingimustega.",
+          "Täida ettevõtte andmed ja alusta arveldamist."
+        ],
+        "faq": [
+          {
+            "q": "Kas iga ettevõtet arveldatakse eraldi?",
+            "a": "Jah, igal ettevõttel on oma pakett ja iga ettevõtte jaoks saad kasutada tasuta paketti. Tasulise paketi tasuta prooviperioodi pakutakse tavaliselt üks kord inimese kohta, nii et sinu teine ettevõte alustab tavaliselt Free-paketiga."
+          },
+          {
+            "q": "Kas saan dokumente ettevõtete vahel liigutada?",
+            "a": "Ei, dokument kuulub alati ühele ettevõttele. Igal ettevõttel on ka oma kontaktide nimekiri."
+          },
+          {
+            "q": "Mitu ettevõtet mul võib olla?",
+            "a": "Omanikuna kuni 10 ja iga ettevõttekohtade lisateenusega 10 juurde. Igaüks saab sind oma meeskonna kaudu kutsuda veel teistesse ettevõtetesse."
+          }
+        ],
+        "details": [
+          {
+            "title": "Kuidas ettevõtteid lahus hoitakse",
+            "text": [
+              "Igal ettevõttel on oma arved, kontaktid, kulud, numbriseeriad, pangakontod, seaded, meeskond ja pakett. Eraldatus on tagatud andmebaasis endas: kui töötad ühes ettevõttes, saab rakendus lugeda ja kirjutada ainult selle ettevõtte kirjeid. Vahetamine käib ühe klikiga avatari menüüs või jaotises Seaded → Minu ettevõtted ja rakendus mäletab, milline ettevõte sul avatud oli.",
+              "Sinu roll võib igas ettevõttes erineda. Võid olla oma FIE omanik, sõbra firmas administraator ja mitme kliendi raamatupidaja – kõik ühe e-posti ja ühe parooliga."
+            ]
+          },
+          {
+            "title": "Ettevõtte lisamine samm-sammult",
+            "text": [
+              "Mine jaotisse Seaded → Minu ettevõtted, täida nimi jaotises „Lisa veel üks ettevõte“, nõustu tingimustega ja klõpsa „Loo ettevõte“. Sinust saab selle omanik ja jõuad lehele Ettevõtte andmed. Sisesta ettevõtte kood ja rakendus täidab äriregistrist nime ja aadressi. Seejärel seadista pangakonto ja numbriseeria ning väljasta esimene arve.",
+              "Maksuriik valitakse seadistamisel ja seda saab muuta kuni esimese arve väljastamiseni."
+            ]
+          },
+          {
+            "title": "Piirangud ja arveldus",
+            "text": [
+              "Omada saad kuni 10 ettevõtet. Kui vajad rohkem, lisa 10 kohta juurde hinnaga 99 CZK kuus, igas paketis. Ettevõtted, kuhu sind kutsuti, ei lähe arvesse. Igal ettevõttel on oma pakett ja oma arve; kõigi jaoks ühist tellimust ei ole ning dokumente ega kontakte ei saa ühest ettevõttest teise liigutada."
+            ]
+          }
+        ]
+      },
+      "cardPayments": {
+        "name": "Kaardimaksed",
+        "title": "Kaardimaksed otse arvelt",
+        "description": "Klient avab arve lingi ja maksab kaardi, Apple Pay või Google Payga. Arve märgitakse makstuks ja makselahenduse tasu kirjendatakse koos maksega.",
+        "lead": "Kiiremad maksed, kontonumbreid kopeerimata.",
+        "points": [
+          "Nupp „Maksa kaardiga“ arve lingil",
+          "Raha läheb otse sinu Stripe’i kontole, Billanta seda kunagi ei hoia",
+          "Arve märgitakse makstuks automaatselt",
+          "Stripe’i tasu kirjendatakse koos maksega marginaalide ja raamatupidamise jaoks",
+          "Osaliselt makstud arve küsib ainult ülejäänud summat",
+          "Pangaülekande QR-kood jääb kaardivaliku kõrvale"
+        ],
+        "steps": [
+          "Loo Stripe’is Checkouti jaoks piiratud võti.",
+          "Kleebi see jaotisse Seaded → Makseviisid → Kaardimaksed.",
+          "Saada arve ja klient maksab lingilt kaardiga."
+        ],
+        "faq": [
+          {
+            "q": "Mis see maksab?",
+            "a": "Billanta ei võta midagi lisaks. Maksad ainult Stripe’i tasusid oma Stripe’i hinnakirja järgi."
+          },
+          {
+            "q": "Millal arve makstuks märgitakse?",
+            "a": "Niipea kui klient makselehelt tagasi tuleb, hiljemalt kümme minutit pärast maksmist."
+          },
+          {
+            "q": "Kas Billanta näeb kaardiandmeid?",
+            "a": "Ei. Klient sisestab kaardi ainult Stripe’i turvalisel lehel."
+          }
+        ]
+      },
+      "taxEstimate": {
+        "name": "Maksude ja maksete hinnang",
+        "title": "Mis sulle arvest pärast makse jääb",
+        "description": "Iga arve näitab ligikaudset netosummat pärast tulumaksu ning sotsiaal- ja ravikindlustusmakseid Tšehhi FIE reeglite järgi. Terve aasta kohta arvutame maksu, kindlustusmaksed ja järgmise aasta ettemaksed.",
+        "lead": "Arve 20 000 CZK peale ei tähenda 20 000 CZK sinu kontol. Billanta näitab, mis sulle jääb.",
+        "points": [
+          "Igal arvel rida „Sulle jääb“ ligikaudse netosummaga",
+          "Töötab 60, 80, 40 või 30 % kulunormiga või ilma",
+          "Välisvaluutas arvetel arvestatakse ümber CZK-desse",
+          "Aastase tulumaksu hinnang koos maksumaksja soodustusega",
+          "Sotsiaal- ja ravikindlustus, sealhulgas järgmise aasta ettemaksed",
+          "Sisesta makstud ettemaksed ja hinnang kohandub"
+        ],
+        "steps": [
+          "Väljasta arve ja näe kohe, mis sulle jääb.",
+          "Vali oma kulunorm, Billanta jätab selle meelde.",
+          "Ava aastane hinnang jaotises Ekspordid – see põhineb makstud arvetel ja kuludel."
+        ],
+        "faq": [
+          {
+            "q": "Kui täpne see on?",
+            "a": "See on ligikaudne juhis Tšehhi FIE reeglite järgi. Arvel kasutab see 15 % maksu ja sellelt summalt kindlustusmakseid, ilma miinimumettemaksete ja soodustusteta. Aastane hinnang arvestab ka maksumaksja soodustust ja miinimume, kuid see ei asenda maksudeklaratsiooni ega maksunõustajat."
+          },
+          {
+            "q": "Millel aastane hinnang põhineb?",
+            "a": "Valitud aasta makstud arvetel ja kirjendatud kuludel. Kulud võivad olla kulunormina või tegelikud."
+          },
+          {
+            "q": "Is it on the free plan?",
+            "a": "The \"You keep\" line on invoices is. The yearly estimate comes with the paid plans, from Start."
+          }
+        ]
+      },
+      "auditLog": {
+        "name": "Muudatuste ajalugu",
+        "title": "Muudatuste ajalugu: kes mida muutis ja miks",
+        "description": "Iga muudatus arvel, kontaktis, ettevõtte seadetes, pangakontos, meeskonnaliikmes või API-võtmes salvestatakse koos autori, aja ja vana väärtusega.",
+        "lead": "Kui arvel midagi muutub, tead, kes, millal ja miks. Isegi siis, kui seda tegi AI või API kaudu ühendatud süsteem.",
+        "points": [
+          "Muudatused arvetes, kontaktides, ettevõttes, pangakontodes, meeskonnas ja API-võtmetes",
+          "Iga muudatuse vana ja uus väärtus",
+          "Autor: meeskonnaliige, AI, API-võti või süsteem",
+          "Väljastatud dokumenti saab parandada ainult põhjust märkides",
+          "Kogu ettevõtte ajalugu ühes kohas, jaotises Tegevus"
+        ],
+        "steps": [
+          "Tööta nagu tavaliselt, ajalugu salvestub ise.",
+          "Väljastatud dokumendi parandamisel märgi põhjus.",
+          "Vaata jaotises Tegevus, mis ettevõttes muutus."
+        ],
+        "faq": [
+          {
+            "q": "Kas ajaloo kirjet saab kustutada või muuta?",
+            "a": "Ei. Ajalugu on toimunu kirje, seega ei saa seda rakenduses muuta."
+          },
+          {
+            "q": "Kas mu raamatupidaja näeb seda?",
+            "a": "Ettevõtte liikmed näevad seda vastavalt oma õigustele, seega ka kutsutud raamatupidaja, kui tema roll seda lubab."
+          }
+        ]
+      }
+    },
+    "indexSeoTitle": "Arveldusfunktsioonid vabakutselistele ja VKE-dele",
+    "demo": {
+      "text": "Soovid enne proovida, ilma registreerumata?",
+      "link": "Proovi demot"
+    },
+    "audiences": {
+      "title": "Sobib ka",
+      "accountants": "Raamatupidajatele",
+      "partners": "Partneritele",
+      "coworkings": "Kaastöötamiskeskustele",
+      "schools": "Koolidele ja õpetajatele"
+    },
+    "confidential": {
+      "name": "Konfidentsiaalne režiim",
+      "description": "Krüpteeri dokumentide tekstid, manused, kontaktid ja summad otse oma brauseris. Server saab ainult krüpteeritud andmed ja tal pole nende võtit."
+    }
+  },
+  "comparePage": {
+    "title": "Billanta vs. alternatiivid",
+    "seoTitle": "Tšehhi ja Slovakkia arveldusrakenduste võrdlus: Billanta, Fakturoid, iDoklad ja teised",
+    "lead": "Mida saad tasuta, mis maksab odavaim tasuline pakett ning kus tulevad mängu AI, pangamaksete sidumine ja API. Kõrvuti ühel lehel.",
+    "feature": "Võrreldav",
+    "rows": {
+      "free": {
+        "label": "Tasuta pakett",
+        "billanta": "10 dok/kuus, edasi 5 CZK tükk",
+        "fakturoid": "5 klienti",
+        "idoklad": "5 klienti",
+        "superfaktura": "5 klienti",
+        "vyfakturuj": "5 klienti",
+        "bitfaktura": "1 arve/kuus",
+        "kros": "5 klienti, ainult mittekäibemaksukohustuslastele",
+        "billdu": "Ei, ainult prooviperiood"
+      },
+      "entry": {
+        "label": "Odavaim pakett",
+        "billanta": "{price}/kuus",
+        "fakturoid": "151 CZK/kuus",
+        "idoklad": "187 CZK/kuus",
+        "superfaktura": "129 CZK/kuus",
+        "bitfaktura": "129 CZK/kuus",
+        "vyfakturuj": "175 CZK/kuus",
+        "kros": "5,90 €/kuus",
+        "billdu": "4,99 €/kuus, 10 klienti"
+      },
+      "bank": {
+        "label": "Pangamaksete sidumine",
+        "billanta": "Tasulised paketid",
+        "superfaktura": "Tasulised paketid",
+        "vyfakturuj": "Tasulised paketid",
+        "kros": "Tasulised paketid",
+        "fakturoid": "Alates 2. tasulisest paketist",
+        "idoklad": "Alates 2. tasulisest paketist",
+        "bitfaktura": "Import alates 1., sidumine alates 2. tasulisest paketist"
+      },
+      "taxEstimate": {
+        "fakturoid": "Tasulised paketid",
+        "label": "Maksude ja maksete hinnang",
+        "billanta": "Igal arvel, aastane alates Startist",
+        "kros": "Tulumaksudeklaratsioon (tüüp A ja B)"
+      },
+      "api": {
+        "billanta": "Tasulised paketid",
+        "idoklad": "Alates 2. tasulisest paketist",
+        "vyfakturuj": "Alates 2. tasulisest paketist",
+        "fakturoid": "Ka tasuta",
+        "bitfaktura": "Ka tasuta",
+        "superfaktura": "Ainult kõrgeim pakett",
+        "billdu": "Ainult kõrgeim pakett",
+        "kros": "Lisateenus 4,90 €, KROS Firmas hinna sees"
+      },
+      "recurring": {
+        "bitfaktura": "Tasulised paketid",
+        "superfaktura": "Alates 2. tasulisest paketist",
+        "vyfakturuj": "Alates 2. tasulisest paketist",
+        "fakturoid": "Ainult kõrgeim pakett",
+        "billdu": "Ainult kõrgeim pakett",
+        "label": "Korduvad arved",
+        "billanta": "Jah, 2 ka tasuta",
+        "idoklad": "Jah",
+        "kros": "Lisateenus 1,90 €, KROS Firmas hinna sees"
+      },
+      "reminders": {
+        "billanta": "Tasulised paketid",
+        "vyfakturuj": "Tasulised paketid",
+        "kros": "Tasulised paketid",
+        "fakturoid": "Alates 2. tasulisest paketist",
+        "idoklad": "Alates 2. tasulisest paketist",
+        "bitfaktura": "Jah, ka tasuta",
+        "label": "Automaatsed meeldetuletused",
+        "superfaktura": "Alates 2. tasulisest paketist, ka SMS",
+        "billdu": "Alates 2. tasulisest paketist"
+      },
+      "ai": {
+        "label": "Dokumentide lugemine AI-ga",
+        "billanta": "Jah, ka tasuta",
+        "fakturoid": "Lisateenus",
+        "idoklad": "3 tasuta, edasi tasuline",
+        "superfaktura": "20 tasuta, edasi tasuline",
+        "bitfaktura": "Piiratud",
+        "kros": "Andmete lugemine ainult kõrgeimas paketis"
+      },
+      "qr": {
+        "billanta": "Jah, ka tasuta",
+        "fakturoid": "Jah, ka tasuta",
+        "vyfakturuj": "Jah",
+        "label": "QR-makse",
+        "kros": "Jah, ka tasuta paketis"
+      },
+      "currencies": {
+        "vyfakturuj": "Jah, ka tasuta",
+        "label": "Välisvaluutad",
+        "billanta": "Jah, ČNB kurss täidetakse",
+        "idoklad": "Jah, kursiga",
+        "bitfaktura": "Jah, ČNB või EKP kurss",
+        "kros": "Tasulised paketid, jooksvad vahetuskursid"
+      },
+      "voice": {
+        "label": "Arve häälega / sõnumiga",
+        "billanta": "Jah, Telegram ja WhatsApp"
+      },
+      "import": {
+        "label": "Import teisest rakendusest",
+        "billanta": "Tunneb ära Fakturoidi, iDokladi, SuperFaktura, Vyfakturuji, KROSi, Billdu ja BitFaktura ekspordid (CSV, Excel); Fakturoid ja BitFaktura ka API kaudu",
+        "vyfakturuj": "Fakturoidist ja iDokladist"
+      },
+      "history": {
+        "billanta": "Jah",
+        "bitfaktura": "Jah",
+        "label": "Muudatuste ajalugu"
+      },
+      "einvoice": {
+        "label": "ISDOC / e-arve",
+        "billanta": "ISDOC ja UBL failid",
+        "bitfaktura": "ISDOC, tasulised paketid",
+        "kros": "Välja kuulutatud, 50 saadetist/kuus alates paketist Základ",
+        "billdu": "Välja kuulutatud enne 1. jaanuari 2027"
+      },
+      "vatReports": {
+        "label": "Slovakkia käibemaksudeklaratsioonid (deklaratsioon, kontrollaruanne ja ühendusesisese käibe aruanne)",
+        "billanta": "XML esitamiseks, alates Plusist",
+        "fakturoid": "Mitte Slovakkia jaoks"
+      },
+      "czsk": {
+        "label": "Tšehhi ja Slovakkia",
+        "billanta": "Üks konto, ka Slovakkia maksed",
+        "fakturoid": "Slovakkia maksufunktsioone pole"
+      },
+      "mobile": {
+        "label": "Mobiil",
+        "billanta": "Paigaldatav veebirakendus"
+      }
+    },
+    "reasons": [
+      {
+        "title": "Tasuta, ilma klientide piiranguta",
+        "body": "Esita arveid kellele tahes. Maksad ainult dokumentide eest üle 10 kuus, ükshaaval, mitte terve paketi eest."
+      },
+      {
+        "title": "AI hinna sees",
+        "body": "Kviitung fotolt või telefoni dikteeritud arve. Igas paketis on AI-krediite, oma võtmega piiramatult."
+      },
+      {
+        "title": "Tšehhi ja Slovakkia",
+        "body": "ARES ja Slovakkia register, kroonid ja eurod, dokumendid tšehhi, slovaki ja inglise keeles ühes kontos."
+      },
+      {
+        "title": "Muudatuste ajalugu",
+        "body": "Kes mida muutis ja miks. Väljastatud dokumenti saab muuta ainult põhjusega, mida näeb kogu meeskond."
+      },
+      {
+        "title": "Sinu andmed jäävad sinu omaks",
+        "body": "Automaatsed varukoopiad Google Drive’i ja kõige allalaadimine ühe klikiga."
+      },
+      {
+        "title": "Lihtne üle tulla",
+        "body": "iDokladist või Excelist CSV kaudu, BitFakturast ja Fakturoidist otse API kaudu, koos algsete PDF-idega."
+      }
+    ],
+    "disclaimer": "Põhineb avalikel Tšehhi hinnakirjadel seisuga {date}. Kuuhinnad aastase arveldusega, ilma käibemaksuta, kui pole märgitud teisiti. „2. tasuline pakett“ = odavuselt teine tasuline pakett. Tasuta paketi piirangud on näidatud klientidena, isegi kui hinnakiri nimetab neid kontaktideks. Ligikaudne, kontrolli teenusepakkujalt. Nimed on nende omanike kaubamärgid.",
+    "reasonsTitle": "Mis teeb Billanta teistsuguseks",
+    "switchTitle": "Tuled üle teisest rakendusest?",
+    "switchBody": "Alusta tasuta ja too oma kontaktid ja dokumendid impordiga üle.",
+    "pricingCta": "Hinnad",
+    "signupCta": "Loo tasuta konto",
+    "notStated": "– = hinnakirjas pole märgitud (ei tähenda, et see puudub)",
+    "verified": "Kontrollitud hinnakirjade järgi seisuga {date}",
+    "brand": {
+      "suitsUsTitle": "Millal on Billanta parem valik",
+      "suitsThemTitle": "Millal on mõistlikum {brand}",
+      "priceTitle": "Hind",
+      "tableTitle": "Billanta ja {brand} punkt-punktilt",
+      "versus": "Billanta vs. {brand}",
+      "importCta": "Kuidas import töötab",
+      "faqTitle": "Korduma kippuvad küsimused",
+      "othersTitle": "Veel võrdlusi",
+      "all": "Täielik võrdlus",
+      "switchGuide": "Ülemineku juhend samm-sammult"
+    },
+    "brands": {
+      "fakturoid": {
+        "seoTitle": "Fakturoidi alternatiiv: kuidas Billanta võrdleb",
+        "title": "Billanta või Fakturoid?",
+        "lead": "Fakturoid on pikaajaline Tšehhi arveldusrakendus, mida tunnevad paljud vabakutselised ja raamatupidajad. Billanta töötab teistsuguse mudeli järgi: tasuta ilma klientide piiranguta ja AI hinna sees. Siin on, mida see sinu jaoks tähendab.",
+        "suitsUs": [
+          "Esitad arveid enam kui viiele kliendile ega taha ainult selle pärast paketi eest maksta.",
+          "Soovid pildistada kviitungeid või dikteerida arve telefoni ilma tasulise lisateenuseta.",
+          "Vajad korduvaid arveid, aga mitte kõrgeimat paketti.",
+          "Tegutsed nii Tšehhis kui ka Slovakkias või saadad UBL (Peppol) e-arveid."
+        ],
+        "suitsThem": [
+          "Soovid App Store’i või Google Play põhirakendust, mitte avaekraanile lisatud veebirakendust.",
+          "Ühendad oma süsteemi ja vajad API-t tasuta paketis.",
+          "Sinu raamatupidaja on aastaid Fakturoidiga töötanud ja üleminek ei säästaks sulle midagi."
+        ],
+        "price": "Fakturoidi tasuta pakett piirab klientide arvu, Billanta oma dokumente kuus. Kui arveldad paari püsikliendiga, sobivad mõlemad tasuta paketid. Kui sul on palju väikesi töid eri inimestele, maksab Billanta vähem, sest piiri ületavate dokumentide eest makstakse ükshaaval.",
+        "switchTitle": "Kuidas Fakturoidist üle tulla",
+        "switchSteps": [
+          "Kopeeri Fakturoidis oma kasutajakonto seadetest API v3 Client ID ja Client secret. Ilma API-ta sobib ka arvete ja kontaktide eksport CSV-sse.",
+          "Mine Billantas jaotisse Seaded → Import teisest süsteemist, vali Fakturoid ja kleebi need või laadi üles eksport. Import paigutab ekspordi veerud ise.",
+          "API kaudu tulevad üle arved, ettemaksuarved, kreeditarved, maksed, algsed PDF-id ja aadressiraamat. Enne salvestamist näed eelvaadet."
+        ],
+        "faq": [
+          {
+            "q": "Kas Billanta on Fakturoidist odavam?",
+            "a": "Billanta odavaim tasuline pakett Start maksab 119 CZK kuus aastase arveldusega (149 CZK kuise arveldusega); Fakturoidi odavaim 151 CZK. Fakturoidi tasuta pakett on piiratud viie kliendiga, Billanta oma kümne dokumendiga kuus ilma klientide piiranguta. Mõlemad hinnakirjad on ülal koos kuupäevaga, millal neid kontrollisime."
+          },
+          {
+            "q": "Mida saan Billantas tasuta?",
+            "a": "Kümme dokumenti kuus ilma klientide piiranguta, edasi 5 CZK tükk, nii et aeg-ajalt kiirem kuu ei sunni paketti vahetama. Tasuta on ka kaks korduvat arvet, QR-maksed, ISDOC, AI-ga kviitungite lugemine ja arveldamine häälega (kuulimiidiga) ning ajaloo import. Pangamaksete sidumine ja automaatsed meeldetuletused tulevad tasuliste pakettidega."
+          },
+          {
+            "q": "Kuidas oma andmed Fakturoidist üle tuua?",
+            "a": "Kahel viisil. Otse API kaudu: kopeeri Fakturoidi kasutajakonto seadetest Client ID ja Client secret, kleebi need Billantasse ning üle tulevad arved, ettemaksuarved, kreeditarved, maksed, algsed PDF-id ja kogu aadressiraamat. Või laadi üles arvete ja kontaktide eksport CSV- või Exceli-vormingus, mille import tunneb ära veergude järgi. Veerud, mida see ei tunne, paiguta eelvaates käsitsi."
+          },
+          {
+            "q": "Mis Fakturoidist üle tuleb?",
+            "a": "Kliendid koos ettevõtte koodi, KMKR numbri ja aadressiga, väljastatud arved kuupäevade, summade, valuuta ja makseolekuga ning arve read, kui eksport neid sisaldab. Ilma ridadeta katab kogu summa üks rida. Kliendid, kes sul Billantas juba on, seotakse ettevõtte koodi, muidu nime järgi, nii et midagi ei dubleerita. Järgmine arve jätkab suurimast imporditud numbrist ja kui vana seeria kasutas teist numbrivormingut, pakub eelvaade selle säilitamist."
+          },
+          {
+            "q": "Kas minu Fakturoidi kontol muutub midagi?",
+            "a": "Ei. Import ainult loeb sinu andmeid; Fakturoidis ei muudeta ega kustutata midagi. API kaudu saadab Billanta ainult lugemispäringuid ega salvesta kunagi sinu mandaate. Imporditud arveid uuesti ei saadeta ja need meeldetuletusi ei saa. Võid mõnda aega kasutada mõlemat rakendust kõrvuti; jälgi vaid, et arvenumbrid ei korduks. Arved, mille numbrid on Billantas juba olemas, jäetakse vahele."
+          },
+          {
+            "q": "Kas Billanta teeb ISDOC- ja UBL-e-arveid?",
+            "a": "Jah, igas paketis, ka tasuta paketis. Iga arve kohta saad alla laadida ISDOC-faili Tšehhi raamatupidamistarkvara jaoks ja UBL e-arve Peppol BIS 3.0 vormingus, mida küsivad Slovakkia ja teised välismaised kliendid. Fakturoidi hinnakiri sisaldab ISDOC-i."
+          },
+          {
+            "q": "Kas saan Billantaga arveid telefonist esitada, isegi häälega?",
+            "a": "Jah. Billanta on veebirakendus, mille paigaldad iPhone’i või Android-telefoni avaekraanile. Põhirakendust poodides tal veel pole; Fakturoidil on. Arve saad dikteerida või saata Telegrami või WhatsAppi sõnumina igas paketis, ka tasuta paketis. AI koostab mustandi ja väljastad selle ise."
+          }
+        ]
+      },
+      "idoklad": {
+        "faq": [
+          {
+            "q": "Kas Billanta on iDokladist odavam?",
+            "a": "Billanta odavaim tasuline pakett Start maksab 119 CZK kuus aastase arveldusega; iDokladi odavaim 187 CZK. Start sisaldab ka pangamaksete sidumist ja automaatseid meeldetuletusi, mis iDokladis on kõrgemate pakettide jaoks."
+          },
+          {
+            "q": "Miks loeb iDokladi tasuta pakett kliente ja Billanta oma dokumente?",
+            "a": "Iga hinnakiri mõõdab oma tasuta paketti erinevalt. iDoklad piirab, mitmele kliendile arveid esitad (viis); Billanta, mitu dokumenti kuus väljastad (kümme, edasi 5 CZK tükk). Paljude eri klientide ja vähemate arvete korral tuleb Billanta soodsam. Billanta tasuta paketis on ka kaks korduvat arvet, AI-ga kviitungite lugemine ja ajaloo import."
+          },
+          {
+            "q": "Kuidas oma andmed iDokladist üle tuua?",
+            "a": "Ekspordi oma väljastatud arved ja kontaktid iDokladist Excelisse või CSV-sse ja laadi need Billantas üles jaotises Seaded → Import teisest süsteemist. .xlsx-faili pole vaja teisendada. Import tunneb iDokladi ekspordi ära veergude nimede järgi, paigutab need ise ja tuletab summadest käibemaksumäära. Veerud, mida see ei tunne, paiguta eelvaates käsitsi."
+          },
+          {
+            "q": "Mis iDokladist üle tuleb?",
+            "a": "Kliendid koos ettevõtte koodi, KMKR numbri ja aadressiga, väljastatud arved kuupäevade, summade, valuuta ja makseolekuga ning arve read, kui eksport neid sisaldab. Ilma ridadeta katab kogu summa üks rida. Kliendid, kes sul Billantas juba on, seotakse ettevõtte koodi, muidu nime järgi, nii et midagi ei dubleerita. Järgmine arve jätkab suurimast imporditud numbrist ja kui vana seeria kasutas teist numbrivormingut, pakub eelvaade selle säilitamist."
+          },
+          {
+            "q": "Kas minu iDokladi kontol muutub midagi?",
+            "a": "Ei. Import ainult loeb sinu andmeid; iDokladis ei muudeta ega kustutata midagi. Imporditud arveid uuesti ei saadeta ja need meeldetuletusi ei saa. Võid mõnda aega kasutada mõlemat rakendust kõrvuti; jälgi vaid, et arvenumbrid ei korduks. Arved, mille numbrid on Billantas juba olemas, jäetakse vahele."
+          },
+          {
+            "q": "Kas Billanta teeb ISDOC- ja UBL-e-arveid?",
+            "a": "Jah, igas paketis, ka tasuta paketis. Iga arve kohta saad alla laadida ISDOC-faili Tšehhi raamatupidamistarkvara jaoks ja UBL e-arve Peppol BIS 3.0 vormingus, mida küsivad Slovakkia ja teised välismaised kliendid. iDokladi hinnakiri sisaldab ISDOC-i."
+          },
+          {
+            "q": "Kas saan Billantaga arveid telefonist esitada, isegi häälega?",
+            "a": "Jah. Billanta on veebirakendus, mille paigaldad iPhone’i või Android-telefoni avaekraanile. Põhirakendust poodides tal veel pole; iDokladil on. Arve saad dikteerida või saata Telegrami või WhatsAppi sõnumina igas paketis, ka tasuta paketis. AI koostab mustandi ja väljastad selle ise."
+          }
+        ],
+        "seoTitle": "iDokladi alternatiiv: kuidas Billanta võrdleb",
+        "title": "Billanta või iDoklad?",
+        "lead": "iDoklad on laialt kasutatav veebipõhine arveldusrakendus Money raamatupidamistarkvara tegijalt. Võrdlesime, mille poolest see Billantast erineb ja kellele kumb sobib.",
+        "suitsUs": [
+          "Sul on rohkem kui viis klienti ja soovid jääda tasuta paketile.",
+          "Soovid pangamaksete sidumist ja meeldetuletusi odavaimas tasulises paketis.",
+          "Soovid AI-ga dokumentide lugemist kasutada regulaarselt, mitte ainult paari proovidokumendi jaoks.",
+          "Soovid igal arvel maksude ja sotsiaalmaksete hinnangut."
+        ],
+        "suitsThem": [
+          "Teed raamatupidamist Moneys ja soovid arveldust samalt tootjalt.",
+          "Soovid iOS-i või Androidi põhirakendust.",
+          "Sul on iDoklad juba seadistatud ja selle piirangud sind ei sega."
+        ],
+        "price": "Mõlemad tasuta paketid on kasutatavad, kuid piiravad eri asju: iDoklad klientide arvu, Billanta dokumente kuus. Tasulistes pakettides on erinevus peamiselt selles, mida odavaim sisaldab. Billanta omas on maksete sidumine ja meeldetuletused; iDokladis on nende jaoks vaja kõrgemat paketti.",
+        "switchTitle": "Kuidas iDokladist üle tulla",
+        "switchSteps": [
+          "Vali iDokladis oma väljastatud arved ja ekspordi need Excelisse või CSV-sse. Samamoodi ekspordi kontaktid aadressiraamatust.",
+          "Mine Billantas jaotisse Seaded → Import teisest süsteemist ja vali iDoklad. Import tunneb ekspordi ära veergude järgi ja paigutab need ise; .xlsx-faili laadi üles nii, nagu see on.",
+          "Laadi kõigepealt üles kontaktid, seejärel arved. Eelvaade näitab veerge, kliente ja numeratsiooni ning midagi ei salvestata enne, kui kinnitad."
+        ]
+      },
+      "superfaktura": {
+        "faq": [
+          {
+            "q": "Kas Billanta on SuperFakturast odavam?",
+            "a": "Odavaimad tasulised paketid on lähedal: Billanta Start maksab 119 CZK kuus aastase arveldusega, SuperFaktura 129 CZK. SuperFaktura hoiab korduvad arved ja API kõrgemate pakettide jaoks. Tasuta pakettides piirab SuperFaktura kliente viiega, Billanta dokumente kümnega kuus, edasi 5 CZK tükk."
+          },
+          {
+            "q": "Kuidas oma andmed SuperFakturast üle tuua?",
+            "a": "Laadi SuperFakturast alla arvete ülevaade ja klientide aadressiraamat Exceli või CSV-na ning laadi need Billantas üles jaotises Seaded → Import teisest süsteemist. Import tunneb nii Tšehhi kui ka Slovakkia SuperFaktura ekspordid ära veergude nimede järgi, ka eurodes arved, ja hoiab Slovakkia KMKR numbri (IČ DPH) maksukoodist eraldi. Veerud, mida see ei tunne, paiguta eelvaates käsitsi."
+          },
+          {
+            "q": "Mis SuperFakturast üle tuleb?",
+            "a": "Kliendid koos ettevõtte koodi, KMKR numbri ja aadressiga, väljastatud arved kuupäevade, summade, valuuta ja makseolekuga ning arve read, kui eksport neid sisaldab. Ilma ridadeta katab kogu summa üks rida. Kliendid, kes sul Billantas juba on, seotakse ettevõtte koodi, muidu nime järgi, nii et midagi ei dubleerita. Järgmine arve jätkab suurimast imporditud numbrist ja kui vana seeria kasutas teist numbrivormingut, pakub eelvaade selle säilitamist."
+          },
+          {
+            "q": "Kas minu SuperFaktura kontol muutub midagi?",
+            "a": "Ei. Import ainult loeb sinu andmeid; SuperFakturas ei muudeta ega kustutata midagi. Imporditud arveid uuesti ei saadeta ja need meeldetuletusi ei saa. Võid mõnda aega kasutada mõlemat rakendust kõrvuti; jälgi vaid, et arvenumbrid ei korduks. Arved, mille numbrid on Billantas juba olemas, jäetakse vahele."
+          },
+          {
+            "q": "Kas Billanta teeb ISDOC- ja UBL-e-arveid?",
+            "a": "Jah, igas paketis, ka tasuta paketis. Iga arve kohta saad alla laadida ISDOC-faili Tšehhi raamatupidamistarkvara jaoks ja UBL e-arve Peppol BIS 3.0 vormingus, mida küsivad Slovakkia ja teised välismaised kliendid. SuperFaktura hinnakiri sisaldab ISDOC-i."
+          },
+          {
+            "q": "Kas saan Billantaga arveid telefonist esitada, isegi häälega?",
+            "a": "Jah. Billanta on veebirakendus, mille paigaldad iPhone’i või Android-telefoni avaekraanile. Põhirakendust poodides tal veel pole; SuperFaktural on. Arve saad dikteerida või saata Telegrami või WhatsAppi sõnumina igas paketis, ka tasuta paketis. AI koostab mustandi ja väljastad selle ise."
+          },
+          {
+            "q": "Kas Billanta saadab meeldetuletusi?",
+            "a": "Jah, e-kirjaga: tasulistes pakettides automaatselt, tasuta paketis käsitsi. SMS-meeldetuletusi Billanta veel ei saada; SuperFaktura saadab."
+          }
+        ],
+        "switchSteps": [
+          "Määra SuperFakturas arvete ülevaates periood ja laadi nimekiri alla Exceli või CSV-na. Samamoodi ekspordi klientide aadressiraamat.",
+          "Mine Billantas jaotisse Seaded → Import teisest süsteemist ja vali SuperFaktura. Import tunneb ekspordi ära veergude järgi ja paigutab need ise; .xlsx-faili laadi üles nii, nagu see on.",
+          "Laadi kõigepealt üles kontaktid, seejärel arved. Eelvaade näitab veerge, kliente ja numeratsiooni ning midagi ei salvestata enne, kui kinnitad."
+        ],
+        "seoTitle": "SuperFaktura alternatiiv: kuidas Billanta võrdleb",
+        "title": "Billanta või SuperFaktura?",
+        "lead": "SuperFaktura on pärit Slovakkiast ja sellel on ka Tšehhi versioon. Billanta on uuem arveldusrakendus mõlema riigi jaoks, AI hinna sees. Mille poolest need erinevad ja millal kumb end ära tasub?",
+        "suitsUs": [
+          "Esitad arveid enam kui viiele kliendile ega taha kohe maksma hakata.",
+          "Soovid korduvaid arveid ilma kõrgema paketita.",
+          "Vajad API-t tavalises tasulises paketis, mitte ainult kõrgeimas.",
+          "Soovid arve telefoni dikteerida või saata selle Telegrami või WhatsAppi sõnumina."
+        ],
+        "suitsThem": [
+          "Soovid saata meeldetuletusi ka SMS-iga.",
+          "Soovid iOS-i või Androidi põhirakendust.",
+          "Sul on SuperFaktura ühendatud teiste teenustega ja sa ei taha neid uuesti ühendada."
+        ],
+        "price": "Odavaimad tasulised paketid on hinnalt lähedal. Erinevus on selles, mida need sisaldavad: SuperFakturas on korduvad arved ja API ainult kõrgemates pakettides, Billantas odavaimas tasulises. Billanta sisaldab ka kahte korduvat arvet tasuta.",
+        "switchTitle": "Kuidas SuperFakturast üle tulla"
+      },
+      "vyfakturuj": {
+        "faq": [
+          {
+            "q": "Kas Billanta on Vyfakturujist odavam?",
+            "a": "Jah. Billanta Start maksab 119 CZK kuus aastase arveldusega; Vyfakturuji odavaim pakett 175 CZK. Vyfakturuj pakub korduvaid arveid ainult kõrgemas paketis, Billanta sisaldab kahte tasuta. Vyfakturuji tasuta pakett on piiratud viie kliendiga, Billanta oma kümne dokumendiga kuus ilma klientide piiranguta."
+          },
+          {
+            "q": "Kuidas arveid Vyfakturujist üle tuua?",
+            "a": "Ekspordi dokumentide nimekiri CSV- või Exceli-vormingus, eelistatult koos ridadega, ja laadi see Billantas üles jaotises Seaded → Import teisest süsteemist. Import tunneb Vyfakturuji ekspordi ära veergude järgi ja toob read üle ükshaaval koos koguse, hinna ja käibemaksumääraga. Veerud, mida see ei tunne, paiguta eelvaates käsitsi."
+          },
+          {
+            "q": "Mis Vyfakturujist üle tuleb?",
+            "a": "Kliendid koos ettevõtte koodi, KMKR numbri ja aadressiga, väljastatud arved kuupäevade, summade, valuuta ja makseolekuga ning arve read, kui eksport neid sisaldab. Ilma ridadeta katab kogu summa üks rida. Kliendid, kes sul Billantas juba on, seotakse ettevõtte koodi, muidu nime järgi, nii et midagi ei dubleerita. Järgmine arve jätkab suurimast imporditud numbrist ja kui vana seeria kasutas teist numbrivormingut, pakub eelvaade selle säilitamist."
+          },
+          {
+            "q": "Kas minu Vyfakturuji kontol muutub midagi?",
+            "a": "Ei. Import ainult loeb sinu andmeid; Vyfakturujis ei muudeta ega kustutata midagi. Imporditud arveid uuesti ei saadeta ja need meeldetuletusi ei saa. Võid mõnda aega kasutada mõlemat rakendust kõrvuti; jälgi vaid, et arvenumbrid ei korduks. Arved, mille numbrid on Billantas juba olemas, jäetakse vahele."
+          },
+          {
+            "q": "Kas Billanta teeb ISDOC- ja UBL-e-arveid?",
+            "a": "Jah, igas paketis, ka tasuta paketis. Iga arve kohta saad alla laadida ISDOC-faili Tšehhi raamatupidamistarkvara jaoks ja UBL e-arve Peppol BIS 3.0 vormingus, mida küsivad Slovakkia ja teised välismaised kliendid. Vyfakturuji hinnakiri sisaldab ISDOC-i."
+          },
+          {
+            "q": "Kas saan Billantaga arveid telefonist esitada, isegi häälega?",
+            "a": "Jah. Billanta on veebirakendus, mille paigaldad iPhone’i või Android-telefoni avaekraanile. Põhirakendust poodides tal veel pole; Vyfakturujil on. Arve saad dikteerida või saata Telegrami või WhatsAppi sõnumina igas paketis, ka tasuta paketis. AI koostab mustandi ja väljastad selle ise."
+          },
+          {
+            "q": "Kas Billanta saab esitada arveid välisvaluutas?",
+            "a": "Jah, igas paketis. Eurodes või muus valuutas arve puhul täidab Billanta ise Tšehhi Rahvapanga kursi. Ka import säilitab valuuta ja kursi."
+          }
+        ],
+        "switchSteps": [
+          "Filtreeri Vyfakturujis väljastatud arved perioodi järgi, mida soovid üle tuua, ja laadi need alla CSV- või Exceli-vormingus, eelistatult koos ridadega. Kontaktid ekspordi eraldi.",
+          "Mine Billantas jaotisse Seaded → Import teisest süsteemist ja vali Vyfakturuj. Import tunneb ekspordi ära veergude järgi ja paigutab need ise; .xlsx-faili laadi üles nii, nagu see on.",
+          "Laadi kõigepealt üles kontaktid, seejärel arved. Eelvaade näitab veerge, kliente ja numeratsiooni ning midagi ei salvestata enne, kui kinnitad."
+        ],
+        "suitsThem": [
+          "Esitad arveid välisvaluutas ja soovid seda tasuta paketis.",
+          "Soovid iOS-i või Androidi põhirakendust.",
+          "Vyfakturuj sobib sulle ja sul pole rohkem kliente, kui selle tasuta pakett lubab."
+        ],
+        "seoTitle": "Vyfakturuji alternatiiv: kuidas Billanta võrdleb",
+        "title": "Billanta või Vyfakturuj?",
+        "lead": "Vyfakturuj on Tšehhi veebipõhine arveldusrakendus, millel on mobiilirakendused ja välisvaluutad isegi tasuta paketis. Võrdlesime seda Billantaga punkt-punktilt.",
+        "suitsUs": [
+          "Soovid tasuta paketti ilma klientide piiranguta.",
+          "Otsid odavamat algpaketti koos pangamaksete sidumisega.",
+          "Soovid korduvaid arveid ka tasuta paketis.",
+          "Loed kviitungeid fotodelt või dikteerid arveid telefoni."
+        ],
+        "price": "Vyfakturuji odavaim tasuline pakett on kallim ja pakub korduvaid arveid alles kõrgemas paketis. Billanta sisaldab kahte korduvat arvet tasuta ja selle tasuta paketil pole klientide piirangut.",
+        "switchTitle": "Kuidas Vyfakturujist üle tulla"
+      },
+      "bitfaktura": {
+        "seoTitle": "BitFaktura alternatiiv: kuidas Billanta võrdleb",
+        "title": "Billanta või BitFaktura?",
+        "lead": "BitFaktura mahutab oma põhipakettidesse palju, kuid tasuta pakett on väga kitsas. Ja BitFakturast on Billantasse kõige lihtsam üle tulla, koos algsete PDF-idega.",
+        "suitsUs": [
+          "Väljastad rohkem kui ühe arve kuus ega taha selle eest maksta.",
+          "Soovid pangamaksete sidumist odavaimas tasulises paketis.",
+          "Vajad korduvaid arveid ka tasuta paketis.",
+          "Soovid arve telefoni dikteerida või kviitungit pildistada."
+        ],
+        "suitsThem": [
+          "Soovid automaatseid meeldetuletusi tasuta paketis.",
+          "Vajad API-t tasuta paketis.",
+          "Esitad arveid välisvaluutas ja soovid valida ČNB ja EKP kursi vahel."
+        ],
+        "price": "BitFaktura tasuta pakett katab umbes ühe arve kuus; Billanta oma kümme dokumenti ja iga järgmise eest makstakse eraldi. Odavaimad tasulised paketid on hinnalt lähedal, kuid Billanta oma sisaldab juba pangamaksete sidumist.",
+        "switchTitle": "Kuidas BitFakturast üle tulla",
+        "switchSteps": [
+          "Ava BitFakturas Seaded → Konto seaded → Liidestused ja kopeeri API autoriseerimiskood. Ilma selleta sobib arvete eksport CSV-sse.",
+          "In Billanta, go to Settings → Import from another system, pick BitFaktura and enter the account name and the code, or upload the export.",
+          "Billanta loads your invoices with their original PDFs and the whole contact list. A series like 1/09/2025 carries on, and you’ll see a preview before saving."
+        ],
+        "faq": [
+          {
+            "q": "Mitu arvet saan Billantas tasuta väljastada võrreldes BitFakturaga?",
+            "a": "BitFaktura tasuta pakett katab umbes ühe arve kuus; Billanta oma kümme dokumenti, ükskõik kui palju sul kliente on, edasi 5 CZK tükk. Odavaimad tasulised paketid on lähedal (Billanta Start 119 CZK kuus aastase arveldusega, BitFaktura 129 CZK), kuid Billanta oma sisaldab juba pangamaksete sidumist."
+          },
+          {
+            "q": "Kuidas oma andmed BitFakturast üle tuua?",
+            "a": "Kõige lihtsam on API: kopeeri BitFakturas jaotisest Seaded → Konto seaded → Liidestused autoriseerimiskood ja sisesta see Billantas koos oma konto nimega. Ilma koodita ekspordi arved CSV- või Exceli-vormingus; import tunneb BitFaktura ekspordi ära veergude järgi. Veerud, mida see ei tunne, paiguta eelvaates käsitsi."
+          },
+          {
+            "q": "Kas arvete PDF-id tulevad BitFakturast üle?",
+            "a": "Jah, API kaudu. Billanta laadib alla arved koos algsete PDF-idega, kogu aadressiraamatu, sealhulgas kontaktid, kellele sa pole veel arvet teinud, vahetuskursid ja makseviisid. CSV-eksport PDF-e kaasa ei too."
+          },
+          {
+            "q": "Mis BitFakturast üle tuleb?",
+            "a": "Kliendid koos ettevõtte koodi, KMKR numbri ja aadressiga, väljastatud arved kuupäevade, summade, valuuta ja makseolekuga ning arve read, kui eksport neid sisaldab. Ilma ridadeta katab kogu summa üks rida. Kliendid, kes sul Billantas juba on, seotakse ettevõtte koodi, muidu nime järgi, nii et midagi ei dubleerita. Järgmine arve jätkab suurimast imporditud numbrist ja kui vana seeria kasutas teist numbrivormingut, pakub eelvaade selle säilitamist."
+          },
+          {
+            "q": "Kas minu BitFaktura kontol muutub midagi?",
+            "a": "Ei. Import ainult loeb sinu andmeid; BitFakturas ei muudeta ega kustutata midagi. API kaudu saadab Billanta ainult lugemispäringuid ega salvesta kunagi sinu mandaate. Imporditud arveid uuesti ei saadeta ja need meeldetuletusi ei saa. Võid mõnda aega kasutada mõlemat rakendust kõrvuti; jälgi vaid, et arvenumbrid ei korduks. Arved, mille numbrid on Billantas juba olemas, jäetakse vahele."
+          },
+          {
+            "q": "Kas Billanta teeb ISDOC- ja UBL-e-arveid?",
+            "a": "Jah, igas paketis, ka tasuta paketis. Iga arve kohta saad alla laadida ISDOC-faili Tšehhi raamatupidamistarkvara jaoks ja UBL e-arve Peppol BIS 3.0 vormingus, mida küsivad Slovakkia ja teised välismaised kliendid. BitFaktura hinnakirjas on ISDOC ainult tasulistes pakettides."
+          },
+          {
+            "q": "Kas saan Billantaga arveid telefonist esitada, isegi häälega?",
+            "a": "Jah. Billanta on veebirakendus, mille paigaldad iPhone’i või Android-telefoni avaekraanile. Põhirakendust poodides tal veel pole. Arve saad dikteerida või saata Telegrami või WhatsAppi sõnumina igas paketis, ka tasuta paketis. AI koostab mustandi ja väljastad selle ise."
+          }
+        ]
+      },
+      "kros": {
+        "faq": [
+          {
+            "q": "Kas Billanta on KROS Fakturáciast odavam?",
+            "a": "KROSi odavaim tasuline pakett maksab 5,90 € kuus aastase arveldusega, Billanta Start 4,99 €. Korduvad arved ja API on KROSi madalamates pakettides lisateenused; Billanta sisaldab neid. KROS pakub tasuta paketti ainult mittekäibemaksukohustuslastele viie kliendiga; Billanta tasuta pakett on kõigile, kümne dokumendiga kuus."
+          },
+          {
+            "q": "Kuidas oma andmed KROS Fakturáciast üle tuua?",
+            "a": "Ekspordi oma väljastatud arved ja partnerid Excelisse või CSV-sse ja laadi need Billantas üles jaotises Seaded → Import teisest süsteemist; .xlsx-faili pole vaja teisendada. Import tunneb ära KROSi slovakikeelsed veerunimed, eurodes arved ja KMKR numbrid ning tuletab summadest käibemaksumäära. Veerud, mida see ei tunne, paiguta eelvaates käsitsi."
+          },
+          {
+            "q": "Mis KROS Fakturáciast üle tuleb?",
+            "a": "Kliendid koos ettevõtte koodi, KMKR numbri ja aadressiga, väljastatud arved kuupäevade, summade, valuuta ja makseolekuga ning arve read, kui eksport neid sisaldab. Ilma ridadeta katab kogu summa üks rida. Kliendid, kes sul Billantas juba on, seotakse ettevõtte koodi, muidu nime järgi, nii et midagi ei dubleerita. Järgmine arve jätkab suurimast imporditud numbrist ja kui vana seeria kasutas teist numbrivormingut, pakub eelvaade selle säilitamist."
+          },
+          {
+            "q": "Kas minu KROS Fakturácia kontol muutub midagi?",
+            "a": "Ei. Import ainult loeb sinu andmeid; KROS Fakturácias ei muudeta ega kustutata midagi. Imporditud arveid uuesti ei saadeta ja need meeldetuletusi ei saa. Võid mõnda aega kasutada mõlemat rakendust kõrvuti; jälgi vaid, et arvenumbrid ei korduks. Arved, mille numbrid on Billantas juba olemas, jäetakse vahele."
+          },
+          {
+            "q": "Kas Billanta saab hakkama Slovakkia kohustusliku eFaktúraga alates 2027?",
+            "a": "Billanta loob juba praegu UBL e-arve faili Peppol BIS 3.0 vormingus. Saatmine Peppoli võrgu kaudu, mida kohustus nõuab alates 1. jaanuarist 2027, on töös. KROS kuulutas selle välja 2026. aasta sügiseks."
+          },
+          {
+            "q": "Kas saan Billantaga arveid telefonist esitada, isegi häälega?",
+            "a": "Jah. Billanta on veebirakendus, mille paigaldad iPhone’i või Android-telefoni avaekraanile. Põhirakendust poodides tal veel pole. Arve saad dikteerida või saata Telegrami või WhatsAppi sõnumina igas paketis, ka tasuta paketis. AI koostab mustandi ja väljastad selle ise."
+          },
+          {
+            "q": "Kas Billanta koostab Slovakkia käibemaksudeklaratsioonid?",
+            "a": "Jah. Alates Plus-paketist koostab see sinu arvetest ja kuludest käibedeklaratsiooni, kontrollaruande ja ühendusesisese käibe aruande XML-i, valmis esitamiseks Slovakkia maksuhalduri portaalis."
+          }
+        ],
+        "seoTitle": "KROS Fakturácia alternatiiv: võrdlus Billantaga",
+        "title": "Billanta või KROS Fakturácia?",
+        "lead": "KROS Fakturácia on Slovakkia ettevõtte KROS arveldusprogramm; KROS teeb ka raamatupidamistarkvara. Billanta on uuem arveldusrakendus Slovakkia ja Tšehhi jaoks, AI hinna sees. Mille poolest need erinevad ja millal kumb on mõistlik?",
+        "suitsUs": [
+          "Oled käibemaksukohustuslane ja soovid alustada tasuta. KROSi tasuta pakett on ainult mittekäibemaksukohustuslastele.",
+          "Esitad arveid enam kui viiele kliendile ega taha kohe maksma hakata.",
+          "Soovid korduvaid arveid ja API-t paketi hinna sees, mitte lisateenustena.",
+          "Soovid Slovakkia käibedeklaratsiooni, kontrollaruannet ja ühendusesisese käibe aruannet otse oma arvetest.",
+          "Soovid arve telefoni dikteerida või saata selle Telegrami või WhatsAppi sõnumina."
+        ],
+        "suitsThem": [
+          "Sinu raamatupidaja kasutab KROSi raamatupidamistarkvara (Alfa plus, Omega) ja soovid otseühendust.",
+          "Soovid esitada tulumaksudeklaratsiooni samast programmist.",
+          "Esitad arveid harva, ei ole käibemaksukohustuslane ja viiest kliendist piisab."
+        ],
+        "price": "KROSi odavaim tasuline pakett maksab 5,90 € kuus aastase arveldusega, Billanta Start 4,99 €. Korduvad arved (1,90 €) ja API (4,90 €) on KROSi madalamates pakettides lisateenused; Billanta sisaldab neid igas tasulises paketis ja kaks korduvat arvet on tasuta.",
+        "switchTitle": "Kuidas KROS Fakturáciast üle tulla",
+        "switchSteps": [
+          "Vali KROS Fakturácias oma väljastatud arved ja ekspordi need Excelisse või CSV-sse. Samamoodi ekspordi oma partnerid.",
+          "Mine Billantas jaotisse Seaded → Import teisest süsteemist ja vali KROS. Import tunneb ekspordi ära veergude järgi ja paigutab need ise; .xlsx-faili laadi üles nii, nagu see on.",
+          "Laadi kõigepealt üles kontaktid, seejärel arved. Eelvaade näitab veerge, kliente ja numeratsiooni ning midagi ei salvestata enne, kui kinnitad."
+        ]
+      },
+      "billdu": {
+        "faq": [
+          {
+            "q": "Kas Billanta on Billdust odavam?",
+            "a": "Aastase arveldusega maksavad Billdu Lite ja Billanta Start mõlemad 4,99 € kuus, kuid Billdu Lite on piiratud kümne kliendiga. Kuise maksmise korral maksab Billdu Lite 7,99 € ja Billanta Start 5,99 €. Billdu hoiab korduvad arved ja API oma kõrgeima paketi jaoks."
+          },
+          {
+            "q": "Kas Billantal on tasuta pakett? Billdul ei ole.",
+            "a": "Jah, jäädavalt, mitte ainult prooviperioodina. Kümme dokumenti kuus ilma klientide piiranguta, edasi 0,20 € tükk, kaks korduvat arvet, AI-ga kviitungite lugemine ja arveldamine häälega. Pangamaksete sidumine ja automaatsed meeldetuletused tulevad tasuliste pakettidega."
+          },
+          {
+            "q": "Kuidas oma andmed Billdust üle tuua?",
+            "a": "Laadi Billdu veebirakendusest alla dokumentide ja klientide ekspordid CSV- või Exceli-vormingus ja laadi need Billantas üles jaotises Seaded → Import teisest süsteemist. Import mõistab Billdu ingliskeelseid veerunimesid, teisendab makseoleku ja kuupäevad ning loeb „Client ID“ ettevõtte koodina. Veerud, mida see ei tunne, paiguta eelvaates käsitsi."
+          },
+          {
+            "q": "Mis Billdust üle tuleb?",
+            "a": "Kliendid koos ettevõtte koodi, KMKR numbri ja aadressiga, väljastatud arved kuupäevade, summade, valuuta ja makseolekuga ning arve read, kui eksport neid sisaldab. Ilma ridadeta katab kogu summa üks rida. Kliendid, kes sul Billantas juba on, seotakse ettevõtte koodi, muidu nime järgi, nii et midagi ei dubleerita. Järgmine arve jätkab suurimast imporditud numbrist ja kui vana seeria kasutas teist numbrivormingut, pakub eelvaade selle säilitamist."
+          },
+          {
+            "q": "Kas minu Billdu kontol muutub midagi?",
+            "a": "Ei. Import ainult loeb sinu andmeid; Billdus ei muudeta ega kustutata midagi. Imporditud arveid uuesti ei saadeta ja need meeldetuletusi ei saa. Võid mõnda aega kasutada mõlemat rakendust kõrvuti; jälgi vaid, et arvenumbrid ei korduks. Arved, mille numbrid on Billantas juba olemas, jäetakse vahele."
+          },
+          {
+            "q": "Kas Billanta saab hakkama Slovakkia kohustusliku eFaktúraga alates 2027?",
+            "a": "Billanta loob juba praegu UBL e-arve faili Peppol BIS 3.0 vormingus. Saatmine Peppoli võrgu kaudu, mida kohustus nõuab alates 1. jaanuarist 2027, on töös. Ka Billdu on selle välja kuulutanud enne 2027. aasta algust."
+          },
+          {
+            "q": "Kas saan Billantaga arveid telefonist esitada, isegi häälega?",
+            "a": "Jah. Billanta on veebirakendus, mille paigaldad iPhone’i või Android-telefoni avaekraanile. Põhirakendust poodides tal veel pole; Billdul on. Arve saad dikteerida või saata Telegrami või WhatsAppi sõnumina igas paketis, ka tasuta paketis. AI koostab mustandi ja väljastad selle ise."
+          }
+        ],
+        "suitsUs": [
+          "Soovid esitada arveid tasuta jäädavalt, mitte ainult prooviperioodi ajal.",
+          "Sul on rohkem kui kümme klienti ega taha ainult selle pärast kõrgemat paketti.",
+          "Soovid korduvaid arveid ja API-t ilma kõrgeima paketita.",
+          "Soovid pangamaksete sidumist, PAY by square’i ja Slovakkia käibedeklaratsiooni koos kontrollaruandega.",
+          "Soovid arve telefoni dikteerida või saata selle Telegrami või WhatsAppi sõnumina."
+        ],
+        "switchSteps": [
+          "Ava Billdu veebirakenduses arvete nimekiri ja laadi dokumentide eksport alla CSV- või Exceli-vormingus, kui sinu pakett seda lubab. Kliendid ekspordi eraldi.",
+          "Mine Billantas jaotisse Seaded → Import teisest süsteemist ja vali Billdu. Import tunneb ekspordi ära veergude järgi ja paigutab need ise; .xlsx-faili laadi üles nii, nagu see on.",
+          "Laadi kõigepealt üles kontaktid, seejärel arved. Eelvaade näitab veerge, kliente ja numeratsiooni ning midagi ei salvestata enne, kui kinnitad."
+        ],
+        "seoTitle": "Billdu alternatiiv: võrdlus Billantaga",
+        "title": "Billanta või Billdu?",
+        "lead": "Billdu on eelkõige mobiilile mõeldud Slovakkia arveldusrakendus, mida kasutatakse ka välismaal. Billanta on uuem arveldusrakendus Slovakkia ja Tšehhi jaoks, AI hinna sees. Mille poolest need erinevad ja millal kumb on mõistlik?",
+        "suitsThem": [
+          "Soovid iOS-i või Androidi põhirakendust ja esitad arveid peamiselt telefonist.",
+          "Vajad poe jaoks vöötkoodilugejat või kassatšekke.",
+          "Esitad arveid ka klientidele väljaspool Slovakkiat ja Tšehhit ning soovid välismaal tuntud rakendust."
+        ],
+        "price": "Billdu odavaim pakett Lite maksab 4,99 € kuus aastase arveldusega, sama palju kui Billanta Start, kuid see on piiratud kümne kliendiga. Kuise maksmise korral maksab Billdu Lite 7,99 € ja Billanta Start 5,99 €. Billdu hoiab korduvad arved ja API oma kõrgeima paketi jaoks.",
+        "switchTitle": "Kuidas Billdust üle tulla"
+      }
+    }
+  },
+  "countryTools": {
+    "badge": "Riik: {country}",
+    "euroArea": "Euroala",
+    "checked": "Arvud ja allikad viimati kontrollitud: {date}.",
+    "index": {
+      "title": "Tööriistad riikide kaupa",
+      "lead": "Reeglid erinevad riigiti. Kõik need tööriistad järgivad ühe riigi õigust või ühe keskpanga kursinimekirja ning ütlevad lehe ülaosas, millist."
+    },
+    "rates": {
+      "name": "{bank} vahetuskursid",
+      "title": "{bank} vahetuskursid ja {currency} kalkulaator ({country})",
+      "description": {
+        "daily": "{publisher} ametlikud vahetuskursid valuutas {currency} iga tööpäeva kohta, ka möödunud päevad, ning kalkulaator nimekirja mis tahes kahe valuuta vahel.",
+        "monthly": "{publisher} ametlikud kuised vahetuskursid valuutas {currency} ning kalkulaator nimekirja mis tahes kahe valuuta vahel.",
+        "quarterly": "{publisher} ametlikud kvartaalsed vahetuskursid valuuta {currency} suhtes ning kalkulaator nimekirja mis tahes kahe valuuta vahel."
+      },
+      "sources": {
+        "ecb": "Euroopa Keskpank avaldab euro võrdluskursid igal tööpäeval umbes kell 16.00 Kesk-Euroopa aja järgi. Paljud euroala ettevõtted kasutavad neid välisvaluutas arvete ümberarvestamiseks.",
+        "nbp": "Narodowy Bank Polski avaldab keskmiste kursside tabeli A igal Poola tööpäeval umbes keskpäeval. Poola käibemaksu puhul arvestatakse välisvaluutas arved ümber maksustamise kuupäevale eelnenud tööpäeva tabeli järgi.",
+        "mnb": "Magyar Nemzeti Bank avaldab ametlikud forindi kursid igal Ungari tööpäeval. Mõne valuuta kurss on antud 100 ühiku kohta.",
+        "bnr": "Banca Națională a României avaldab võrdluskursid igal pangapäeval umbes kell 13.00. Rumeenia käibemaksu puhul arvestatakse välisvaluutas arved tavaliselt ümber maksustamise kuupäevale eelnenud pangapäeval avaldatud kursiga.",
+        "riksbank": "Sveriges Riksbank avaldab Rootsi krooni päevased keskmised kursid igal Rootsi pangapäeval.",
+        "nationalbanken": "Danmarks Nationalbank avaldab Taani krooni kursid igal Taani pangapäeval, 100 välisvaluuta ühiku kohta.",
+        "norges-bank": "Norges Bank avaldab Norra krooni vahetuskursid igal Norra pangapäeval. Mõne valuuta kurss on antud 100 ühiku kohta.",
+        "hmrc": "HM Revenue & Customs avaldab kursi iga kuu kohta; Ühendkuningriigi ettevõtted võivad seda kasutada välisvaluutas summade ümberarvestamiseks tolli ja käibemaksu jaoks.",
+        "rba": "Austraalia Reservpank avaldab Austraalia dollari indikatiivsed kursid igal tööpäeval kell 16 Sydney aja järgi.",
+        "bank-of-canada": "Kanada Pank avaldab iga valuuta kohta Kanada dollari suhtes ühe päevase keskmise kursi igal tööpäeval hiljemalt kell 16.30 idaranniku aja järgi.",
+        "us-treasury": "USA rahandusministeerium avaldab aruandluse vahetuskursid iga kvartali kohta. Föderaalasutused kasutavad neid; ettevõtted kasutavad neid sageli ka USA aruandluses.",
+        "estv": "Šveitsi föderaalne maksuamet (ESTV) määrab käibemaksu jaoks päevased kursid, mille tolliamet BAZG avaldab umbes kell 07.00. Nimekiri kehtib järgmisest päevast; reedene nimekiri katab ka nädalavahetuse ja esmaspäeva. Šveitsi ja Liechtensteini ettevõtted kasutavad seda välisvaluutas arvete ümberarvestamiseks."
+      },
+      "frequency": {
+        "daily": "avaldatakse igal tööpäeval",
+        "monthly": "üks kurss kuu kohta",
+        "quarterly": "üks kurss kvartali kohta"
+      },
+      "listDate": "{bank} nimekiri, {date}",
+      "code": "Valuuta",
+      "perUnit": "{base} 1 ühiku kohta",
+      "quoted": "Avaldatud kujul",
+      "source": "Allikas: {publisher}",
+      "crossNote": "Ristkurss valuuta {currency} kaudu, nimekirjast {bank}.",
+      "unavailable": "{bank} kursse ei õnnestunud praegu laadida. Proovi hiljem uuesti või vaata neid veebilehelt {publisher}.",
+      "fallback": "{day} kohta {bank} nimekirja ei ole, seega kehtib nimekiri seisuga {date}.",
+      "latestOnly": "{bank} avaldab andmetena ainult kehtiva nimekirja, seega möödunud päevi siin näidata ei saa.",
+      "vatRule": "{country}: käibemaksu jaoks arvestatakse välisvaluutas arve ümber {bank} kursiga viimasest enne maksustamise kuupäeva avaldatud nimekirjast ({rule}).",
+      "noVatRule": "Riigi {country} maksuseadus ei seo käibemaksu ümberarvestust ainult selle nimekirjaga. Enne arvel kasutamist kontrolli, millist kurssi sinu maksuhaldur aktsepteerib.",
+      "how": {
+        "per_unit": "{bank} näitab, mitu {currency} maksab iga valuuta üks ühik (või 100 ühikut). Tabel näitab seda arvu avaldatud kujul ja ümber arvutatuna 1 ühiku kohta.",
+        "per_base": "{bank} näitab, mitu ühikut iga valuutat saab ühe {currency} eest. Tabel näitab seda arvu avaldatud kujul ja ümber arvutatuna kui {currency} 1 ühiku kohta.",
+        "cross": "Paar, milles pole valuutat {currency}, arvestatakse ümber valuuta {currency} kaudu (ristkurss) – nii on ühe panga nimekirja mõeldud kombineerida.",
+        "cache": "Kursid tulevad otse ametlikust {bank} andmevoost. Möödunud nimekiri ei muutu kunagi; kehtivat värskendatakse iga tund."
+      }
+    },
+    "regimes": {
+      "common": {
+        "validFor": "Arvud maksuaasta {year} kohta.",
+        "disclaimer": "Tulemus on ligikaudne hinnang tüüpilise juhtumi kohta riigi {country} reeglite järgi. See ei asenda kohalikku raamatupidajat ega maksunõustajat ning jätab välja muud tulud, mahaarvamised ja erijuhud. Enne sellele tuginemist kontrolli allpool olevaid ametlikke allikaid.",
+        "sources": "Ametlikud allikad",
+        "yes": "Jah",
+        "no": "Ei",
+        "months": "{n, plural, one {# kuu} other {# kuud}}"
+      },
+      "it-forfettario": {
+        "name": "Itaalia forfettario kalkulaator",
+        "title": "Regime forfettario kalkulaator 2026 (Itaalia): 15 % või 5 % asendusmaks",
+        "description": "Arvuta Itaalia regime forfettario maks 2026. aastaks: tasuvuskoefitsient tegevusala järgi, INPS-i maksed, 15 % või 5 % alustava ettevõtja määr ning 85 000 € ja 100 000 € piirid.",
+        "lead": "Itaalia FIE-de kindlamääraline režiim: tegeliku kasumi tulumaksu asemel maksad ühte asendusmaksu kindlalt osalt oma tulust. Sisesta oma tulu ja tegevusala, et näha 2026. aasta maksu.",
+        "fields": {
+          "revenue": "Aasta jooksul laekunud tulu",
+          "activity": "Tegevusala",
+          "contributions": "Aasta jooksul makstud sotsiaalmaksed (INPS)",
+          "startup": "Uus ettevõte (alustamise aasta ja neli järgmist)"
+        },
+        "options": {
+          "activity": {
+            "trade": "Toidu- ja joogitööstus, kaubandus, majutus ja toitlustus (40 %)",
+            "streetOther": "Tänava- ja turukaubandus mittetoidukaupadega (54 %)",
+            "intermediaries": "Kaubandusvahendajad ja agendid (62 %)",
+            "construction": "Ehitus ja kinnisvara (86 %)",
+            "professional": "Kutse-, teadus-, tehnika-, finants-, haridus- ja tervishoiuteenused (78 %)",
+            "other": "Muud tegevusalad (67 %)"
+          }
+        },
+        "lines": {
+          "grossIncome": "Tulu koefitsiendi järgi",
+          "taxableIncome": "Maksustatav tulu pärast sotsiaalmakseid",
+          "tax": "Asendusmaks"
+        },
+        "warnings": {
+          "exitNextYear": "Tulu üle 85 000 €: režiim lõpeb järgmisest aastast.",
+          "exitNow": "Tulu üle 100 000 €: režiim lõpeb juba sel aastal ning tavaline käibemaks ja tulumaks kehtivad alates piiri ületamise hetkest."
+        },
+        "how": [
+          "Tulu korrutatakse sinu tegevusala (ATECO kood) tasuvuskoefitsiendiga. Tulemus on sinu tulu; tegelikke kulusid maha ei arvata.",
+          "Sellest tulust arvatakse maha aasta jooksul makstud sotsiaalmaksed. Asendusmaks asendab tulumaksu, piirkondlikud ja kohalikud lisamaksud ning IRAP-i.",
+          "Määr on 15 %. Ettevõtte alustamise aastal ja neljal järgmisel on määr 5 %, kui sa ei tegutsenud eelneva kolme aasta jooksul sarnases äris ja uus äri ei ole endise töö jätk.",
+          "Liituda saad, kui eelmise aasta tulu oli kõige rohkem 85 000 €. Arvetel ei ole käibemaksu ja see on märkusega välja öeldud."
+        ]
+      },
+      "fr-micro": {
+        "fields": {
+          "activity": "Tegevusala",
+          "revenue": "Aasta käive",
+          "liberatoire": "Versement libératoire (tulumaks makstakse koos sotsiaalmaksetega)"
+        },
+        "name": "Prantsuse mikroettevõtja kalkulaator",
+        "title": "Mikroettevõtja kalkulaator 2026 (Prantsusmaa): sotsiaalmaksed ja tulumaks",
+        "description": "Hinda Prantsuse mikroettevõtja sotsiaalmakseid ja tulumaksu 2026. aastaks: kaupade müük, teenused või vabad elukutsed, versement libératoire või kindel mahaarvamine ning käibepiirid.",
+        "lead": "Prantsusmaa mikroettevõtja skeem: sotsiaalmaksed on kindel osa käibest ja tulumaks on kas kindel osa käibest (versement libératoire) või tavaline skaala käibelt pärast kindlat mahaarvamist.",
+        "options": {
+          "activity": {
+            "sales": "Kaupade müük, kohapeal toitlustamine, majutus",
+            "services": "Äri- ja käsitööteenused (BIC)",
+            "liberal": "Vabad elukutsed (BNC, üldskeem)",
+            "cipav": "Reguleeritud vabad elukutsed (CIPAV)"
+          }
+        },
+        "lines": {
+          "social": "Sotsiaalmaksed",
+          "liberatoire": "Tulumaks (versement libératoire)",
+          "total": "Kokku maksta",
+          "allowance": "Kindel mahaarvamine kulude jaoks",
+          "taxableIncome": "Maksudeklaratsiooni lisatav tulu"
+        },
+        "warnings": {
+          "overThreshold": "Käive ületab selle tegevusala mikropiiri: kui see püsib piirist kõrgemal kaks aastat järjest, lõpeb mikroskeem."
+        },
+        "how": [
+          "Sotsiaalmaksed on käive × sinu tegevusala määr: müügil 12,3 %, äri- ja käsitööteenustel 21,2 %, üldskeemi vabadel elukutsetel 25,6 % ja CIPAV-is kindlustatutel 23,2 %.",
+          "Ilma versement libératoire’ita arvatakse maha kindel kulude osa (71 %, 50 % või 34 %, vähemalt 305 €) ja ülejäänut maksustatakse koos leibkonna muu tuluga progressiivse skaala järgi.",
+          "Versement libératoire’iga on tulumaks 1 %, 1,7 % või 2,2 % käibest ja seda makstakse koos sotsiaalmaksetega. See on võimalik ainult siis, kui sinu leibkonna maksustatav tulu kaks aastat varem oli alla kehtestatud piiri.",
+          "Piirid 2026. aastaks: müügil ja majutusel 203 100 €, teenustel 83 600 €. Väike koolitusmakse (CFP) ja võimalikud kohalikud maksud pole arvestatud."
+        ]
+      },
+      "pt-simplificado": {
+        "fields": {
+          "activity": "Tegevusala",
+          "revenue": "Aasta tulu",
+          "start": "Tegevusaasta"
+        },
+        "name": "Portugali lihtsustatud režiimi kalkulaator",
+        "title": "Regime simplificado kalkulaator 2026 (Portugal): maksustatav tulu koefitsiendi järgi",
+        "description": "Arvuta maksustatav tulu Portugali regime simplificado järgi kategoorias B: koefitsiendid 0,15, 0,75 ja 0,35, alustava ettevõtja vähendus ja 200 000 € piir.",
+        "lead": "Portugali lihtsustatud režiimis maksustatakse FIE-sid kindla osa järgi nende tulust. Sisesta oma tulu ja tegevusala, et näha tulu, mis läheb sinu IRS-deklaratsiooni.",
+        "options": {
+          "activity": {
+            "sales": "Kaupade müük, restoranid ja hotellid (0,15)",
+            "professions": "Art. 151 tabelis loetletud elukutsed (0,75)",
+            "services": "Muud teenused (0,35)"
+          },
+          "start": {
+            "none": "Kolmas aasta või hilisem",
+            "first": "Esimene aasta (koefitsient −50 %)",
+            "second": "Teine aasta (koefitsient −25 %)"
+          }
+        },
+        "lines": {
+          "taxableIncome": "Maksustatav tulu (kategooria B)"
+        },
+        "warnings": {
+          "overThreshold": "Tulu üle 200 000 €: lihtsustatud režiim on mõeldud tulule kuni selle summani ja selle ületamine võib viia sind täieliku raamatupidamise juurde. Kontrolli IRS-seadustiku art. 28."
+        },
+        "how": [
+          "Maksustatav tulu on tulu × tegevusala koefitsient (CIRS art. 31): müügil ja majutusel-toitlustusel 0,15, art. 151 tabelis loetletud elukutsetel 0,75, muudel teenustel 0,35.",
+          "Esimesel ja teisel tegevusaastal vähendatakse koefitsiente 0,75 ja 0,35 vastavalt 50 % ja 25 %, kui sul neil aastatel töö- ega pensionitulu ei ole ja sa ei lõpetanud tegevust vähem kui viis aastat tagasi.",
+          "Koefitsientide 0,75 ja 0,35 puhul peab 15 % tulust olema kaetud kulude või mahaarvamistega e-fatura portaalis; puudujääk lisatakse maksustatavale tulule. See kalkulaator eeldab, et puudujääki pole.",
+          "Seejärel maksustatakse tulu koos leibkonna muu tuluga progressiivse IRS-skaala järgi, mida see kalkulaator ei arvuta."
+        ]
+      },
+      "at-basispauschalierung": {
+        "fields": {
+          "activity": "Tegevusala",
+          "revenue": "Aasta käive (ilma käibemaksuta)",
+          "goods": "Kaubad, materjalid ja palgad",
+          "social": "Makstud sotsiaalkindlustus (SVS)"
+        },
+        "name": "Austria kulunormi kalkulaator",
+        "title": "Basispauschalierung kalkulaator 2026 (Austria): 15 % või 6 % kulunorm",
+        "description": "Arvuta kasum Austria Basispauschalierungi järgi 2026. aastaks: kulunorm 15 % (kuni 63 000 €) või 6 % (kuni 25 200 €), lisaks maha arvatavad kulud ja 420 000 € piir.",
+        "lead": "Austria lubab väikeettevõtetel arvata kuludena maha kindla osa käibest, selle asemel et iga kulu kirjendada. Sisesta käive ja tegevusala, et näha kasumit, mis läheb sinu 2026. aasta tulumaksudeklaratsiooni.",
+        "options": {
+          "activity": {
+            "general": "Enamik ettevõtteid (15 %, kuni 63 000 €)",
+            "reduced": "Nõustamine, kirjutamine, loengud, õpetamine (6 %, kuni 25 200 €)"
+          }
+        },
+        "lines": {
+          "flat": "Kulunorm",
+          "profit": "Kasum"
+        },
+        "warnings": {
+          "overLimit": "Käive üle 420 000 €: kulunorm ei ole saadaval, kui see oli eelmise aasta käive."
+        },
+        "how": [
+          "Kulunorm on 15 % käibest, kuni 63 000 €. Nõustamise, kirjutamise, loengute, teadus-, õppe- ja sarnase töö ning osanikest juhatuse liikmete puhul on see 6 %, kuni 25 200 €.",
+          "Kaupade ja materjalide ostud, palgad ja sotsiaalkindlustus arvatakse maha lisaks kulunormile; kõik muud kulud on sellega kaetud.",
+          "Kulunorm on saadaval, kui eelmise aasta käive oli kõige rohkem 420 000 €. Kui sellest loobud, ei saa viie aasta jooksul tagasi tulla.",
+          "Seejärel maksustatakse kasum progressiivse tulumaksuskaala järgi; kasumivabastust ja muid mahaarvamisi siin ei arvestata."
+        ]
+      },
+      "pl-ryczalt": {
+        "fields": {
+          "revenue": "Aasta tulu",
+          "rate": "Sinu tegevusala määr",
+          "social": "Makstud sotsiaalmaksed (ZUS)"
+        },
+        "name": "Poola ryczałt’i kalkulaator",
+        "title": "Ryczałt’i kalkulaator 2026 (Poola): kindlamääraline maks ja ravikindlustusmakse",
+        "description": "Arvuta Poola ryczałt od przychodów ewidencjonowanych 2026. aastaks: määr tegevusala järgi, ravikindlustusmakse vahemik ja selle 50 % mahaarvamine, sotsiaalmaksed ja piir.",
+        "lead": "Poola kindlamääraline maks registreeritud tulult: kindel määr tulult, kulusid maha ei arvata. Sisesta aastane tulu ja oma tegevusala määr, et näha 2026. aasta maksu ja ravikindlustusmakset.",
+        "options": {
+          "rate": {
+            "2": "2 % – oma talutoodangu müük",
+            "3": "3 % – kaubandus, restoranid (v.a alkohol)",
+            "10": "10 % – kinnisvaraõiguste müük",
+            "12": "12 % – IT-teenused",
+            "14": "14 % – tervishoiuteenused, arhitektuur, inseneeria",
+            "15": "15 % – mõned teenused, nt reklaam, turu-uuringud",
+            "17": "17 % – mõned vabad elukutsed",
+            "8_5": "8,5 % (üle 100 000 PLN 12,5 %) – üürimine ja muud teenused",
+            "5_5": "5,5 % – tootmine ja ehitus"
+          }
+        },
+        "lines": {
+          "health": "Aasta ravikindlustusmakse",
+          "taxBase": "Tulu pärast mahaarvamisi",
+          "tax": "Kindlamääraline maks"
+        },
+        "warnings": {
+          "overLimit": "Tulu üle piiri (2 000 000 €): ryczałt ei ole järgmisel aastal saadaval."
+        },
+        "how": [
+          "Maks on tulu × tegevusala määr. Kulusid maha ei arvata, kuid ZUS-ile makstud sotsiaalmaksed ja 50 % makstud ravikindlustusmaksest arvatakse.",
+          "Ravikindlustusmakse on 2026. aastal kindel kuusumma aastase tulu järgi: kuni 60 000 PLN 498,35 PLN, kuni 300 000 PLN 830,58 PLN ja üle selle 1 495,04 PLN. Kalkulaator arvestab 12 kuud.",
+          "8,5 % määra puhul maksustatakse aastane tulu üle 100 000 PLN 12,5 %-ga; kalkulaator jaotab selle proportsionaalselt mahaarvatud baasile.",
+          "Ryczałt on võimalik, kui eelmise aasta tulu oli kõige rohkem 2 000 000 € (2026. aastaks 8 517 200 PLN). Määr sõltub iga tegevuse PKWiU koodist; kontrolli enda oma enne, kui sellele tugined."
+        ]
+      },
+      "ro-micro": {
+        "fields": {
+          "revenue": "Aasta tulu"
+        },
+        "name": "Rumeenia mikroettevõtte maksu kalkulaator",
+        "title": "Mikroettevõtte maksu kalkulaator 2026 (Rumeenia): 1 % tulust",
+        "description": "Arvuta Rumeenia mikroettevõtte tulumaks 2026. aastaks: üks määr 1 % tulust, ettevõtetele tuluga kuni 100 000 €.",
+        "lead": "Rumeenia mikroettevõtted maksavad maksu kasumi asemel tulult. Alates 2026. aastast on üks määr 1 %. Sisesta aasta tulu, et näha maksu.",
+        "lines": {
+          "tax": "Mikroettevõtte maks"
+        },
+        "how": [
+          "Maks on 1 % aasta maksustatavast tulust ja seda makstakse kord kvartalis.",
+          "Ettevõte saab režiimi kasutada, kui selle eelmise aasta tulu oli kõige rohkem 100 000 €, arvestatuna ümber BNR-i kursiga selle aasta lõpus, ja see vastab muudele tingimustele (vähemalt üks töötaja, omanike osalused teistes mikroettevõtetes).",
+          "Kui tulu ületab aasta jooksul 100 000 €, läheb ettevõte sellest kvartalist üle kasumimaksule.",
+          "Omanikele makstud dividende maksustatakse eraldi ja need ei kuulu sellesse arvutusse."
+        ]
+      },
+      "hu-kata": {
+        "name": "Ungari KATA kalkulaator",
+        "title": "KATA kalkulaator 2026 (Ungari): kindlamääraline maks ja 40 % maks üle piiri",
+        "description": "Arvuta Ungari KATA kindlamääraline maks 2026. aastaks: 50 000 HUF kuus, 18 miljoni HUF aastapiir proportsionaalselt kuude järgi ja 40 % maks seda ületavalt tulult.",
+        "lead": "Ungari kindlamääraline maks väikestele FIE-dele: kindel kuusumma katab tulumaksu ja sotsiaalmaksed. Sisesta oma tulu ja KATA all oldud kuud, et näha, mida 2026. aastal maksad.",
+        "fields": {
+          "revenue": "Aasta tulu",
+          "months": "Kuud KATA all"
+        },
+        "lines": {
+          "flat": "Kindlamääraline maks",
+          "cap": "Tulupiir nende kuude kohta",
+          "special": "Maks piiri ületavalt tulult",
+          "total": "Kokku aasta kohta"
+        },
+        "warnings": {
+          "overCap": "Tulu üle piiri: ülejäägilt tuleb tasuda 40 % maksu järgmise aasta 25. veebruariks."
+        },
+        "how": [
+          "Kindlamääraline maks on 50 000 HUF iga alustatud KATA kuu eest. Kuud, mis möödusid täielikult haigushüvitisel, vanemahüvitisel või peatatud tegevusega, on tasuta, kui neil kuudel tulu ei olnud.",
+          "Aastane tulupiir on 18 miljonit HUF või 1,5 miljonit HUF iga KATA kuu kohta, kui KATA all oldi vähem kui terve aasta. Seda ületavat tulu maksustatakse 40 %-ga.",
+          "KATA-t saavad kasutada ainult täiskohaga FIE-d ja ainult müügil eraisikutele: tulu ettevõttelt või muult maksjalt lõpetab KATA selle laekumisele eelnevast päevast.",
+          "Pärast 30. novembrit 2026 ei saa keegi liituda. Alates 2027. aastast asendab selle uus seadus ja juba KATA all olijad võivad jääda; enne 2027. aasta planeerimist kontrolli uusi reegleid."
+        ]
+      },
+      "gb-trading-allowance": {
+        "name": "Ühendkuningriigi trading allowance’i kalkulaator",
+        "title": "Trading allowance’i kalkulaator 2026/27 (Ühendkuningriik): 1000 £ või tegelikud kulud",
+        "description": "Kontrolli, kas Ühendkuningriigi 1000 £ trading allowance või sinu tegelikud kulud annavad väiksema maksustatava kasumi ja kas väikest ettevõtlustulu on üldse vaja deklareerida.",
+        "lead": "Ühendkuningriigis on esimesed 1000 £ ettevõtlustulu aastas maksuvabad. Sellest üle arvad maha kas 1000 £ või oma tegelikud kulud. Sisesta oma tulu ja kulud, et näha, kumb on parem.",
+        "fields": {
+          "revenue": "Maksuaasta brutoettevõtlustulu",
+          "expenses": "Lubatud kulud"
+        },
+        "lines": {
+          "withAllowance": "Kasum 1000 £ mahaarvamisega",
+          "withExpenses": "Kasum tegelike kuludega",
+          "best": "Väiksem maksustatav kasum"
+        },
+        "warnings": {
+          "noReport": "Tulu 1000 £ või vähem: sa ei pea sellest HMRC-le teatama ega deklaratsiooni esitama.",
+          "useAllowance": "Trading allowance annab väiksema kasumi.",
+          "useExpenses": "Sinu tegelikud kulud annavad väiksema kasumi."
+        },
+        "how": [
+          "Kuni 1000 £ brutoettevõtlustulu maksuaastas (6. aprillist 5. aprillini) ei pea deklareerima ja seda ei maksustata.",
+          "Üle 1000 £ registreerud Self Assessmenti ja valid: arvad maha kas 1000 £ mahaarvamise või oma tegelikud lubatud kulud, mitte mõlemat.",
+          "Kui kulud on tulust suuremad, võivad tegelikud kulud anda kahjumi, mida tasaarveldada; mahaarvamine seda ei võimalda.",
+          "Mahaarvamist ei saa kasutada tulule oma ettevõttelt või partnerlusest ega oma tööandjalt või abikaasa tööandjalt. Kasumi tulumaksu ja National Insurance’i siin ei arvutata."
+        ]
       }
     }
   }
