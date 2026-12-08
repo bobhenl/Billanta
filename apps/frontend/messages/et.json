@@ -1,0 +1,1126 @@
+{
+  "app": {
+    "tagline": "Veebipõhine arveldus ja raamatupidamine ettevõtetele ja vabakutselistele",
+    "readOnlyRole": "Sinu roll on „Ainult lugemine“ – saad dokumente vaadata, aga mitte muuta.",
+    "readOnly": {
+      "title": "Sa saad seda ainult vaadata",
+      "body": "Sinu õigused selles ettevõttes ei luba dokumente luua ega muuta. Vajadusel küsi omanikult või administraatorilt.",
+      "back": "Tagasi"
+    }
+  },
+  "nav": {
+    "dashboard": "Töölaud",
+    "invoices": "Arved",
+    "expenses": "Kulud",
+    "bank": "Pank",
+    "contacts": "Kontaktid",
+    "settings": "Seaded",
+    "billing": "Arveldus",
+    "primaryNavigation": "Põhinavigatsioon",
+    "time": "Aeg",
+    "reports": "Aruanded",
+    "activity": "Tegevuslogi"
+  },
+  "common": {
+    "userMenu": {
+      "settings": "Seaded",
+      "activity": "Tegevuslogi",
+      "profile": "Minu profiil",
+      "company": "Ettevõtte andmed",
+      "team": "Meeskond",
+      "exports": "Ekspordid raamatupidajale",
+      "billing": "Tellimus",
+      "companies": "Ettevõtted",
+      "addCompany": "Lisa ettevõte",
+      "manageCompanies": "Halda ettevõtteid",
+      "referrals": "Kutsu sõpru ja teeni krediiti",
+      "website": "Billanta veebileht",
+      "classroom": "Klassiruum",
+      "admin": "Billanta admin"
+    },
+    "comingSoonBody": "See osa on alles valmimisel.",
+    "logOut": "Logi välja",
+    "accountMenu": "Konto menüü",
+    "moreInfo": "Rohkem infot",
+    "installApp": {
+      "label": "Paigalda rakendus",
+      "iosTitle": "Lisa avaekraanile (iPhone/iPad)",
+      "iosBody": "Puuduta Safaris jagamisikooni (noolega ruut) ja vali „Lisa avaekraanile“. Rakendus avaneb siis täisekraanil nagu iga teine rakendus.",
+      "manualTitle": "Paigalda rakendus",
+      "manualBody": "Ava brauseri menüü (⋮ või ⋯) ja vali „Paigalda rakendus“ või „Lisa avaekraanile“. Arvuti Chrome’is ja Edge’is on aadressiriba paremas servas ka paigaldusikoon.",
+      "ok": "Selge"
+    },
+    "close": "Sulge",
+    "showPassword": "Näita parooli",
+    "hidePassword": "Peida parool",
+    "moreActions": "Rohkem toiminguid",
+    "actionErrors": {
+      "forbidden": "Sinu roll selles ettevõttes seda ei luba.",
+      "not_found": "Seda kirjet enam ei ole. Värskenda lehte.",
+      "server_error": "Serveris läks midagi valesti. Proovi uuesti.",
+      "transaction_not_unmatched": "See makse on juba seotud või lahendatud.",
+      "transaction_not_incoming": "See toimib ainult laekuvate maksete puhul.",
+      "transaction_not_outgoing": "See toimib ainult väljaminevate maksete puhul.",
+      "invoice_already_linked": "Arve on juba seotud teise maksega.",
+      "contact_not_found": "Seda kontakti enam ei ole.",
+      "contact_in_use": "Kontakti on kasutatud dokumentidel ja seda ei saa kustutada."
+    }
+  },
+  "theme": {
+    "toggle": "Vaheta teemat",
+    "light": "Hele režiim",
+    "dark": "Tume režiim",
+    "short": {
+      "system": "Süsteemi järgi",
+      "light": "Hele",
+      "dark": "Tume"
+    }
+  },
+  "language": {
+    "label": "Keel"
+  },
+  "mobile": {
+    "language": "Keel",
+    "more": "Veel",
+    "explore": "Avasta",
+    "appearance": "Välimus",
+    "create": "Loo",
+    "groupWork": "Töö",
+    "groupAccount": "Konto",
+    "groupProduct": "Toode",
+    "groupResources": "Materjalid",
+    "groupPartners": "Raamatupidajad ja partnerid",
+    "groupHelp": "Abi"
+  },
+  "marketing": {
+    "nav": {
+      "account": "Konto",
+      "features": "Funktsioonid",
+      "pricing": "Hinnad",
+      "login": "Logi sisse",
+      "signup": "Loo konto",
+      "label": "Peamenüü",
+      "home": "Avaleht",
+      "start": "Alusta",
+      "cities": "Linnad",
+      "about": "Meist",
+      "faq": "KKK",
+      "guestInvoice": "Arve ilma registreerumata",
+      "createInvoice": "Koosta arve",
+      "createInvoiceShort": "Arve",
+      "search": "Otsi",
+      "app": "Rakendus",
+      "accountants": "Raamatupidajatele",
+      "partners": "Partnerid",
+      "schools": "Koolidele",
+      "creators": "Loojatele",
+      "events": "Üritustele ja kogukondadele",
+      "forPartners": "Partneritele",
+      "firstInvoice": "Esimene arve",
+      "teamRoles": "Meeskonna rollid"
+    },
+    "footer": {
+      "account": {
+        "title": "Konto",
+        "login": "Logi sisse",
+        "signup": "Loo konto",
+        "openApp": "Ava rakendus"
+      },
+      "product": {
+        "title": "Toode",
+        "features": "Funktsioonid",
+        "pricing": "Hinnad",
+        "faq": "KKK",
+        "guestInvoice": "Arve ilma registreerumata",
+        "teamRoles": "Meeskonna rollid",
+        "compare": "Võrdle teistega",
+        "firstInvoice": "Sinu esimene arve",
+        "beginners": "Algajatele",
+        "advanced": "Edasijõudnutele",
+        "developers": "Arendajatele"
+      },
+      "company": {
+        "about": "Meist",
+        "accountants": "Raamatupidajatele",
+        "partners": "Partnerid",
+        "schools": "Koolidele",
+        "creators": "Loojatele",
+        "events": "Üritustele ja kogukondadele",
+        "forPartners": "Partneritele",
+        "title": "Ettevõte",
+        "changelog": "Muudatuste logi",
+        "feedback": "Ideed ja arengukava",
+        "community": "Discordi kogukond",
+        "hosting": "Majutusteenuse pakkujatele"
+      },
+      "partners": {
+        "title": "Partnerid",
+        "all": "Kõik partnerid"
+      },
+      "tagline": "Kaasaegne arveldus ettevõtetele ja vabakutselistele.",
+      "legal": {
+        "title": "Õiguslik teave",
+        "terms": "Kasutustingimused",
+        "privacy": "Privaatsuspoliitika",
+        "cookies": "Küpsiste poliitika",
+        "cookieSettings": "Küpsiste seaded",
+        "dpa": "Isikuandmete töötlemise leping",
+        "refunds": "Tagastuspoliitika",
+        "contact": "Kontakt",
+        "confidential": "Konfidentsiaalne režiim ja turvalisus"
+      },
+      "navLabel": "Jaluse lingid"
+    },
+    "hero": {
+      "title": "Veebipõhine arveldus, mis hoiab maksetel silma peal",
+      "subtitle": "Koosta arve minutiga, kasvõi häälega. Pangamaksed seotakse sellega ise.",
+      "cta": "Loo tasuta konto",
+      "note": "Krediitkaarti pole vaja. Või jäta registreerumine vahele: <write>täida arve</write> · <voice>dikteeri see</voice>"
+    },
+    "finalCta": {
+      "cta": "Loo tasuta konto",
+      "title": "Alusta oma esimesest arvest",
+      "subtitle": "Tasuta, krediitkaardita."
+    },
+    "heroSlides": {
+      "voice": {
+        "step": "Dikteeri",
+        "reply": "Sinu arve mustand on ülevaatamiseks valmis"
+      },
+      "send": {
+        "step": "Saada",
+        "sent": "Saadetud koos makse QR-koodiga",
+        "sentLink": "Saadetud koos arve lingiga"
+      },
+      "paid": {
+        "step": "Saa raha kätte",
+        "title": "Laekuv makse",
+        "matched": "Seotud arvega {number}"
+      }
+    },
+    "features": {
+      "title": "Kõik arveldamiseks",
+      "isdoc": {
+        "title": "ISDOC eksport",
+        "description": "Arved ISDOC-vormingus, valmis sinu raamatupidajale ja maksuametile – ilma käsitsi ümber trükkimata."
+      },
+      "aiVoice": {
+        "title": "Arve häälsõnumist",
+        "description": "Saada Telegramis või WhatsAppis häälsõnum ja AI koostab ülevaatamiseks mustandi."
+      },
+      "compliance": {
+        "title": "Kohustuslike andmete kontroll",
+        "description": "Enne arve väljastamist kontrollime, et sellel oleks kõik, mida nõuab Tšehhi või Slovakkia käibemaksu- ja äriõigus – ettevõtte kood, KMKR number, aadressid, read. Kliendi andmed tulevad registrist ARES."
+      },
+      "multilang": {
+        "title": "Tšehhi, slovaki ja inglise keel",
+        "description": "Kogu rakendus ja sinu arved töötavad esimesest päevast kolmes keeles."
+      },
+      "qr": {
+        "title": "Makse QR-kood sinu arvetel",
+        "cz": "Igal arvel on QR Platba kood. Klient skannib selle oma pangaäpis ja maksab.",
+        "sk": "Igal arvel on PAY by square kood. Klient skannib selle oma pangaäpis ja maksab.",
+        "epc": "Eurodes arvetel on SEPA ülekande jaoks EPC QR-kood. Klient skannib selle oma pangaäpis ja maksab.",
+        "swiss": "Igal arvel on Šveitsi QR-arve makseosa, mida kliendi pank oskab lugeda."
+      },
+      "bankSync": {
+        "title": "Panga- ja PayPali maksed seotakse ise",
+        "fio": "Ühenda Fio, PayPal või Stripe või laadi üles mõne muu panga väljavõte – makstud arved märgitakse ise.",
+        "other": "Ühenda PayPal või Stripe või laadi üles oma panga väljavõte – makstud arved märgitakse ise."
+      },
+      "reminders": {
+        "title": "Meeldetuletused tähtaja ületamisel",
+        "description": "Kui arve tähtaeg on möödas, saab klient meeldetuletuse arve lingi ja QR-maksega.",
+        "descriptionLink": "Kui arve tähtaeg on möödas, saab klient meeldetuletuse arve lingiga."
+      },
+      "vat": {
+        "title": "Käibedeklaratsioonid sinu arvetest",
+        "cz": "Tšehhi käibedeklaratsioon, kontrollaruanne ja ühendusesisese käibe aruanne XML-ina, valmis EPO portaali üles laadimiseks.",
+        "sk": "Slovakkia käibedeklaratsioon, kontrollaruanne ja ühendusesisese käibe aruanne XML-ina, valmis eDane’i üles laadimiseks.",
+        "titlePack": "Deklaratsiooni numbrid sinu arvetest",
+        "pack": "Iga perioodi kohta näed summat iga lahtri jaoks deklaratsioonis {form}."
+      },
+      "expenses": {
+        "title": "Kviitungid fotost",
+        "description": "Pildista kviitung või laadi üles PDF ja AI täidab tarnija, summa, käibemaksu ja maksetähtaja."
+      },
+      "recurring": {
+        "title": "Korduvad ja hulgiarved",
+        "description": "Kuutasud ja üür arveldatakse graafiku järgi – kontrollimiseks mustandina või saadetakse automaatselt. Mallist saad arveldada korraga paljusid kliente."
+      },
+      "templates": {
+        "title": "Mallid ja kohandatud muutujad",
+        "description": "Salvesta dokument mallina, muuda e-kirjade tekste ja lisa muutujaid nagu '{number}' või '{due_date}'."
+      },
+      "time": {
+        "title": "Ajaarvestus",
+        "description": "Taimer ja käsitsi sissekanded projektide kaupa. Muuda arveldamata töö ühe klikiga arveks projekti tunnihinnaga."
+      },
+      "taxEstimate": {
+        "title": "Mis sulle jääb",
+        "description": "Iga arve juures näed ligikaudset summat pärast makse ja kindlustusmakseid Tšehhi FIE reeglite järgi; aasta kohta ka järgmisi ettemakseid."
+      },
+      "currencies": {
+        "title": "Arved välisvaluutas",
+        "description": "EUR, USD ja muud. ČNB kurss tarnekuupäeva seisuga täitub ise ja käibemaksu jaoks arvutatakse see ümber kroonideks (CZK)."
+      },
+      "clientPortal": {
+        "title": "Kliendiportaal",
+        "description": "Üks püsiv link kliendi kohta: kõik tema arved ja pakkumised, mis on veel maksmata ja mis on tähtaja ületanud."
+      },
+      "migration": {
+        "title": "Tule üle teisest rakendusest",
+        "description": "BitFakturast ja Fakturoidist otse API kaudu koos algsete PDF-idega, iDokladist või Excelist CSV kaudu. Enne salvestamist näed eelvaadet."
+      },
+      "api": {
+        "title": "API ja veebikonksud",
+        "description": "REST API omaenda võtmetega, veebikonksud Slacki, Discordi või oma süsteemi jaoks ning maksetähtaegade kalender."
+      },
+      "team": {
+        "title": "Meeskond, raamatupidaja, mitu ettevõtet",
+        "description": "Kutsu kolleegid ja raamatupidaja, igaüks oma rolliga. Halda FIE-d ja ettevõtet ühest kontost."
+      },
+      "auditLog": {
+        "title": "Muudatuste ajalugu",
+        "description": "Kes mida ja millal muutis, sealhulgas AI ja API kaudu tehtud muudatused. Väljastatud dokumenti saab parandada ainult põhjust märkides."
+      },
+      "reports": {
+        "title": "Aruanded perioodide kaupa",
+        "description": "Tulud, kulud ja suurimad kliendid kuu, kvartali või aasta kohta, võrdlusega eelmise perioodiga."
+      },
+      "backups": {
+        "title": "Varukoopiad sinu enda salvestusse",
+        "description": "Ettevõtte andmed salvestatakse regulaarselt Google Drive’i, SFTP kaudu sinu serverisse või veebikonksu. Laadi kõik alla ühe klikiga."
+      }
+    },
+    "howItWorks": {
+      "title": "Kuidas see töötab",
+      "steps": {
+        "capture": {
+          "title": "Dikteeri või kirjuta",
+          "description": "Häälsõnum Telegramis või WhatsAppis, foto kviitungist või üks lause. AI täidab kliendi registrist ARES ja arve read.",
+          "highlight": "AI ka tasuta paketis"
+        },
+        "draft": {
+          "title": "Kontrolli mustandit",
+          "description": "Billanta kontrollib kohustuslikke andmeid, käibemaksu ja numeratsiooni. Midagi ei väljastata enne, kui sina kinnitad.",
+          "highlight": "Kohustuslike andmete kontroll"
+        },
+        "issue": {
+          "title": "Väljasta ja saada",
+          "description": "PDF makse QR-koodiga, ISDOC ja Slovakkia jaoks UBL. Klient saab e-kirja arve lingiga.",
+          "highlight": "10 dokumenti kuus tasuta"
+        },
+        "getPaid": {
+          "title": "Maksed seotakse ise",
+          "description": "Fio, PayPali, Stripe’i või üles laaditud pangaväljavõtte põhjal. Iga arve juures näed, mis sulle jääb pärast tulumaksu ja makseid.",
+          "highlight": "Sulle jääb: netosumma"
+        }
+      }
+    },
+    "seo": {
+      "title": "Billanta – tasuta veebiarveldus vabakutselistele ja väikeettevõtetele",
+      "description": "Veebipõhine arveldus vabakutselistele ja väikeettevõtetele. Arve minutiga, kasvõi häälega. Makstud arved seotakse automaatselt ja meeldetuletused lähevad välja ise. Alusta tasuta."
+    },
+    "faq": {
+      "title": "Korduma kippuvad küsimused",
+      "items": {
+        "free": {
+          "q": "Kui palju Billanta maksab?",
+          "a": "Saad alustada tasuta, ilma kaardita, 10 dokumendiga kuus. Tasulised paketid algavad hinnast {price} kuus (ilma käibemaksuta, aastase arveldusega); täpsemalt vaata hinnalehte."
+        },
+        "slovakia": {
+          "q": "Kas Billanta sobib Slovakkia jaoks?",
+          "a": "Jah. Rakendus on saadaval slovaki keeles, otsib kliente Slovakkia registrist RPO, lisab arvetele PAY by square QR-koodi ja paketid on hinnastatud eurodes. Plus-paketis koostab see Slovakkia käibedeklaratsiooni, kontrollaruande ja ühendusesisese käibe aruande eDane’i jaoks. UBL e-arvete faile (Peppol BIS 3.0) loob see juba praegu; saatmine Peppoli võrgu kaudu 2027. aastast kehtiva e-arvete kohustuse jaoks on töös."
+        },
+        "countries": {
+          "q": "Kas saan Billantat kasutada väljaspool Tšehhit ja Slovakkiat?",
+          "aNone": "Veel mitte. Praegu saad registreeruda Tšehhis või Slovakkias registreeritud ettevõttega. Arveid saad siiski esitada klientidele kõikjal, nende keeles ja valuutas.",
+          "aOpen": "Jah. Registreeruda saavad ka ettevõtted järgmistest riikidest: {countries}. Arvetel on sinu riigi maksukoodid, käibemaksumäärad ja keel (või inglise keel) ning näed oma riigi maksukalendrit. Korduvad arved, meeldetuletused, maksete sidumine, kliendiportaal ja API töötavad kõikjal ühtemoodi.",
+          "aXrechnung": "Saksa ettevõtted saavad alla laadida XRechnung-faile.",
+          "aReturns": "Järgmistes riikides näed oma deklaratsiooni numbreid: {countries}.",
+          "aOnly": "ISDOC, Tšehhi ja Slovakkia maksuvormid ning Pohoda ja Money S3 ekspordid on ainult Tšehhi ja Slovakkia ettevõtetele."
+        },
+        "isdoc": {
+          "q": "Mis on ISDOC ja milleks seda vaja on?",
+          "a": "ISDOC on Tšehhi e-arve standard. Raamatupidamistarkvara oskab seda automaatselt importida, nii et raamatupidaja ei pea midagi ümber trükkima."
+        },
+        "ares": {
+          "q": "Kuidas ARES-i päring töötab?",
+          "a": "Sisesta ettevõtte kood (IČO) ja Billanta võtab kliendi nime, aadressi ja KMKR numbri otse avalikust registrist ARES – midagi ei pea ümber trükkima ja trükivigu ei teki."
+        },
+        "voice": {
+          "q": "Kas saan arve dikteerida?",
+          "a": "Jah. Saada Telegramis või WhatsAppis häälsõnum ja AI koostab selle põhjal arve mustandi. Lõplikuks muutub see alles siis, kui oled selle ise üle vaadanud ja kinnitanud."
+        },
+        "data": {
+          "q": "Mis saab minu andmetest?",
+          "a": "Iga ettevõtte andmed on andmebaasis kõigist teistest ettevõtetest eraldatud. Varukoopia saad alla laadida igal ajal või lasta selle seadetes automaatselt oma salvestusse salvestada."
+        }
+      }
+    },
+    "compare": {
+      "title": "Võrdlus alternatiividega",
+      "lead": "Rohkem tasuta, madalam hind ja AI igas paketis.",
+      "more": "Täielik võrdlus Fakturoidi, iDokladi ja teistega"
+    },
+    "notFound": {
+      "title": "Seda lehte siin ei ole",
+      "body": "Link võib olla vana või on aadressis trükiviga. Proovi selle asemel mõnda neist:"
+    },
+    "countryPicker": {
+      "label": "Sinu riik",
+      "hint": "Selle saidi näited, funktsioonid ja hinnad järgivad riiki, kust sa arveid väljastad."
+    },
+    "countryScope": {
+      "compare": "See võrdlus käsitleb rakendusi ja hindu ettevõtetele turul: {market}.",
+      "compareLink": "Hinnad – {country}",
+      "templates": "Need mallid järgivad õigust: {law}. Väljastad arveid mujalt ({country})? Redaktor seadistab arve selle riigi reeglite järgi.",
+      "templatesLink": "Koosta arve – {country}",
+      "only": "See funktsioon on ettevõtetele järgmistest riikidest: {countries}.",
+      "ubl": "Teiste riikide ettevõtted ekspordivad arved selle asemel UBL-ina.",
+      "qrNone": "Arvetel riigist {country} ei ole veel makse QR-koodi. Klient maksab arvel olevate pangaandmete järgi.",
+      "yourCountry": "Sinu riik: {country}."
+    }
+  },
+  "pricing": {
+    "title": "Hinnad",
+    "lead": "Alusta tasuta, kaarti pole vaja. Vali suurem pakett siis, kui seda vajad.",
+    "seoTitle": "Arveldustarkvara hinnad – alusta tasuta",
+    "metaDescription": "Billanta hinnad: Free 10 dokumendiga kuus, Start alates {start}, Plus koos AI-ga alates {plus} ja Business meeskondadele. Kaarti pole vaja, hinnad ilma käibemaksuta.",
+    "yearly": "Aastane",
+    "monthly": "Kuine",
+    "yearlySave": "2 kuud tasuta",
+    "currency": "Valuuta",
+    "period": "Arveldus",
+    "perMonth": "/ kuus",
+    "billedYearly": "aastane arveldus, {total}",
+    "billedMonthly": "igakuine arveldus",
+    "forever": "igavesti",
+    "popular": "Populaarseim",
+    "vatNote": "Hinnad ei sisalda käibemaksu. Paketti saad muuta või tühistada igal ajal.",
+    "aiKeyNote": "Sul on oma AI-võti? Ühenda see seadetes ja maksa AI-funktsioonide eest otse oma teenusepakkujale, ilma paketi piiranguteta.",
+    "plans": {
+      "free": {
+        "tagline": "Proovimiseks ja aeg-ajalt arve tegemiseks",
+        "cta": "Alusta tasuta",
+        "features": {
+          "docs": "10 dokumenti kuus hinna sees",
+          "users": "1 kasutaja + raamatupidaja",
+          "isdoc": "ISDOC, QR-makse, registripäring ja VIES",
+          "ai": "5 AI-krediiti kuus",
+          "czTax": "Käibemaksukohustuse piiri jälgimine ja maksukalender",
+          "timeBackups": "Ajaarvestus ja andmete varukoopiad",
+          "csv": "Arvete ja kulude CSV-eksport"
+        }
+      },
+      "start": {
+        "tagline": "Vabakutselistele, kes esitavad arveid regulaarselt",
+        "cta": "Vali Start",
+        "features": {
+          "unlimited": "Piiramatult dokumente",
+          "bankPaypal": "Panga- ja PayPali maksete sidumine",
+          "reminders": "Automaatsed meeldetuletused",
+          "recurringPortal": "Korduvad arved ja kliendiportaal",
+          "incomeTax": "Tulumaksu arvestus",
+          "pohoda": "Eksport Pohodasse ja Money S3-sse",
+          "api1k": "API ja veebikonksud (1000 päringut)",
+          "ai30": "30 AI-krediiti kuus",
+          "accountantFree": "Tasuta ligipääs raamatupidajale",
+          "noFooter": "Arved ilma Billanta jaluseta"
+        }
+      },
+      "plus": {
+        "tagline": "AI teeb suurema osa tööst",
+        "cta": "Vali Plus",
+        "features": {
+          "allStart": "Kõik, mis on Startis",
+          "ai150": "150 AI-krediiti kuus",
+          "vatFilings": "Käibedeklaratsioon, kontrollaruanne ja koondaruanne CZ ja SK jaoks",
+          "cards": "Kaardimaksed arvetel",
+          "users3": "3 kasutajat + raamatupidaja",
+          "api10k": "API ja veebikonksud (10 000 päringut)",
+          "priority": "Eelistatud tugi"
+        }
+      },
+      "business": {
+        "features": {
+          "priority": "Eelistatud tugi",
+          "allPlus": "Kõik, mis on Plusis",
+          "netIncome": "Netotulu jagamine kuni 10 partneri vahel",
+          "users10": "10 kasutajat rollidega",
+          "ai500": "500 AI-krediiti kuus",
+          "api50k": "API ja veebikonksud (50 000 päringut)"
+        },
+        "tagline": "Meeskondadele ja mitmele ettevõttele",
+        "cta": "Vali Business"
+      }
+    },
+    "compare": {
+      "rows": {
+        "isdoc": "ISDOC, QR-makse, registripäring ja VIES",
+        "vatLimit": "Käibemaksukohustuse piiri jälgimine ja maksukalender",
+        "csvExport": "Arvete ja kulude CSV-eksport",
+        "annual": "Tulumaksu arvestus",
+        "cards": "Kaardimaksed arvetel",
+        "docs": "Dokumente kuus",
+        "types": "Arved, ettemaksuarved, kreeditarved ja hinnapakkumised",
+        "currencies": "Välisvaluutad keskpanga kurssidega",
+        "languages": "Dokumendid {count} keeles",
+        "recurring": "Korduvad arved",
+        "reminders": "Meeldetuletused tähtaja ületamisel",
+        "bank": "Pangamaksete sidumine",
+        "paypal": "PayPali sünkroonimine",
+        "portal": "Kliendiportaal",
+        "aiCredits": "AI-krediite kuus",
+        "voice": "Arved hääl- ja tekstisõnumitest",
+        "receipts": "Kviitungid fotost",
+        "ownKey": "Oma AI-võti, ilma piiranguta",
+        "vatFilings": "Käibedeklaratsioon, kontrollaruanne ja koondaruanne (CZ)",
+        "accountantExport": "Eksport raamatupidajale",
+        "users": "Kasutajad",
+        "companies": "Ettevõtted ühe konto all",
+        "api": "API (päringuid kuus)",
+        "time": "Ajaarvestus",
+        "backups": "Andmete varukoopiad (Google Drive, SFTP, krüpteeritud, allalaadimine)",
+        "invoiceLock": "Parooliga lukustatud arved",
+        "brandFooter": "Ilma jaluseta „Made with Billanta“",
+        "stripe": "Stripe’i maksete sünkroonimine",
+        "vatFilingsSk": "Käibedeklaratsioon, kontrollaruanne ja koondaruanne (SK)",
+        "netIncome": "Netotulu: partnerid jaotuses",
+        "packCalendar": "Maksukalender – {country}",
+        "returnSummary": "Deklaratsiooni {form} kokkuvõte"
+      },
+      "title": "Võrdle pakette",
+      "feature": "Funktsioon",
+      "yes": "Jah",
+      "no": "Ei",
+      "groups": {
+        "invoicing": "Arveldus",
+        "payments": "Maksed ja pank",
+        "ai": "AI",
+        "tax": "Maksud ja raamatupidaja",
+        "team": "Meeskond ja andmed"
+      },
+      "cell": {
+        "unlimited": "Piiramatu",
+        "twoTemplates": "2 aktiivset ajakava",
+        "manual": "Käsitsi",
+        "automatic": "Automaatne",
+        "threeAccountant": "3 + raamatupidaja",
+        "email": "E-post",
+        "priority": "Eelistatud",
+        "onScreen": "Ekraanil",
+        "oneDownload": "1 proovi-allalaadimine",
+        "csvTaste": "CSV, Pohoda ja Money S3 kord kuus",
+        "oneAccountant": "1 + raamatupidaja",
+        "tenAccountant": "10 + raamatupidaja",
+        "ownPlan": "Kuni 10, igaüks oma paketiga"
+      },
+      "swipe": "Libista tabelit küljele, et näha kõiki pakette.",
+      "addonHint": "Rohkem lisateenusega"
+    },
+    "limitsNote": "Free sisaldab 10 dokumenti kuus; kreeditarveid ei arvestata. Pohoda või Money S3 eksporti saad proovida kord kuus ja käibemaksufaile ühe korra.",
+    "aiCreditNote": "Üks AI-krediit = üks arve hääl- või tekstisõnumist või üks fotolt loetud kviitung.",
+    "packTax": {
+      "calendar": "Maksukalender – {country}",
+      "return": "Deklaratsiooni {form} kokkuvõte",
+      "calendarReturn": "Maksukalender ja deklaratsiooni {form} kokkuvõte – {country}"
+    },
+    "compareCompetitors": "Billanta võrreldes Fakturoidi, iDokladi ja teistega",
+    "trialNote": "{plan} {days, plural, one {# päev} other {# päeva}} tasuta, üks kord ettevõtte koodi (IČO) kohta. Seejärel läheb ettevõte ise üle Free-paketile ja andmed jäävad alles.",
+    "trialCard": "Esimesed {days, plural, one {# päev} other {# päeva}} tasuta, kaardita",
+    "methods": {
+      "title": "Kuidas maksta",
+      "card": {
+        "title": "Kaardiga",
+        "body": "Ülaltoodud hinnad kehtivad tellimusele kaardi, Apple Pay või Google Payga. See uueneb ise ja saad selle igal ajal tühistada."
+      },
+      "transfer": {
+        "title": "Pangaülekandega",
+        "body": "Kuuks või aastaks QR-koodiga ettemaksuarve alusel, {percent} % kallim, sest seome maksed käsitsi. Midagi ei uuene automaatselt."
+      }
+    },
+    "transferPrice": "ülekandega {price} / kuus",
+    "transferCzkOnly": "Pangaülekanne on võimalik ainult Tšehhi kroonides.",
+    "faq": {
+      "title": "Küsimused hindade kohta",
+      "items": [
+        {
+          "q": "Kas Billanta on tasuta?",
+          "a": "Jah. Free-paketil pole ajapiirangut ja kaarti pole vaja. See sisaldab 10 dokumenti kuus. Kui vajad rohkem, siis Startil dokumentide piirangut pole. ISDOC, QR-maksed ja ettevõtete otsing registrist ARES on igas paketis.",
+          "aOther": "Jah. Free-paketil pole ajapiirangut ja kaarti pole vaja. See sisaldab 10 dokumenti kuus. Kui vajad rohkem, siis Startil dokumentide piirangut pole."
+        },
+        {
+          "q": "Kas hinnad sisaldavad käibemaksu?",
+          "a": "Ei, kõik hinnad on näidatud ilma käibemaksuta."
+        },
+        {
+          "q": "Kas saan paketti igal ajal muuta või tühistada?",
+          "a": "Jah. Kaarditellimuse saab igal ajal tühistada ja pakett kehtib makstud perioodi lõpuni. Andmete varukoopia saad alla laadida igas paketis."
+        },
+        {
+          "q": "Kas saan maksta pangaülekandega?",
+          "a": "Jah, kuu või aasta ette ettemaksuarve alusel, {percent} % kallim kui kaardiga, sest seome need maksed käsitsi. Pangaülekanne on võimalik ainult Tšehhi kroonides."
+        },
+        {
+          "q": "Mis on AI-krediit?",
+          "a": "Üks hääl- või tekstisõnumist koostatud arve või üks loetud kviitung. Oma AI-võtmega maksad otse oma AI-teenuse pakkujale, ilma paketi piiranguteta."
+        },
+        {
+          "q": "Kas mu raamatupidaja vajab oma paketti?",
+          "a": "Ei. Igas paketis, ka Free’s, saavad kuni 2 raamatupidajat sinu ettevõttele tasuta ligi."
+        },
+        {
+          "q": "Miks on arvetel kiri „Made with Billanta“?",
+          "a": "Tasuta paketis on igal dokumendil PDF-i, e-kirja ja veebiarve jaluses väike link Billantale. Nii katab Free-pakett oma kulud. Tasulises paketis ja prooviperioodil saad selle välja lülitada seadetes arvete all."
+        },
+        {
+          "q": "Mis saab, kui dokumendid või AI-krediidid saavad otsa?",
+          "a": "Osta ühekordne pakk: 10 dokumenti hinnaga {documentsPack} Free-paketis või 50 AI-krediiti hinnaga {aiCreditsPack} igas paketis. Pakk ei aegu ja seda kasutatakse alles siis, kui paketi kuulimiit on täis."
+        },
+        {
+          "q": "Kas saan lisada kasutajaid või ettevõtteid ilma suurema paketita?",
+          "a": "Jah. Plusis ja Businessis saad lisada kasutaja hinnaga {extraUser} kuus, tasulistes pakettides partneri netotulu jaotusse hinnaga {extraPartner} ja igas paketis 10 ettevõtet juurde hinnaga {companySlots} kuus. Lisateenuse saad tühistada igal ajal.",
+          "aOther": "Jah. Plusis ja Businessis saad lisada kasutaja hinnaga {extraUser} kuus ja igas paketis 10 ettevõtet juurde hinnaga {companySlots} kuus. Lisateenuse saad tühistada igal ajal."
+        }
+      ]
+    },
+    "addons": {
+      "title": "Pakid ja lisateenused",
+      "lead": "Puudu jääb vaid natuke? Suuremale paketile pole vaja minna. Osta rakenduses jaotises „Pakett ja arveldus“ ühekordne pakk või igakuine lisateenus.",
+      "packsTitle": "Ühekordsed pakid",
+      "recurringTitle": "Igakuised lisateenused",
+      "transferPrice": "ülekandega {price}",
+      "allPlans": "Igas paketis",
+      "forPlans": "Paketid: {plans}",
+      "notes": {
+        "packs": "Pakid ei aegu ja neid kasutatakse alles pärast paketi kuulimiidi täitumist.",
+        "recurring": "Igakuiste lisateenuste eest maksad seni, kuni neid kasutad, ja saad need igal ajal tühistada.",
+        "payment": "Kaardiga maksad ühekordselt või koos tellimusega. Pangaülekandega ettemaksuarve alusel Tšehhi kroonides, {percent} % kallim.",
+        "business": "Tasulisi pakette ja lisateenuseid müüme ettevõtetele, kellel on IČO või ELi KMKR number. Hinnad ei sisalda käibemaksu."
+      },
+      "packs": {
+        "documents": {
+          "name": "10 dokumenti",
+          "body": "Kümme lisadokumenti pärast kuulimiidi täitumist."
+        },
+        "ai_credits": {
+          "name": "50 AI-krediiti",
+          "body": "AI-funktsioonide jaoks, kui kuu krediidid on otsas."
+        },
+        "api_requests": {
+          "name": "10 000 API päringut",
+          "body": "API-liidestuste jaoks, kui kuulimiit on täis."
+        },
+        "vat_filings": {
+          "name": "Üks käibemaksufailide allalaadimine",
+          "body": "Käibedeklaratsioon, kontrollaruanne ja ühendusesisese käibe aruanne ühe perioodi kohta, ilma paketti vahetamata."
+        },
+        "accounting_export": {
+          "name": "Üks eksport raamatupidajale",
+          "body": "Üks eksport raamatupidajale lisaks igakuisele."
+        }
+      },
+      "recurring": {
+        "extra_user": {
+          "name": "Lisakasutaja",
+          "body": "Üks meeskonnaliige lisaks sinu paketi kohtadele."
+        },
+        "extra_partner": {
+          "name": "Lisapartner",
+          "body": "Üks partner veel netotulu jaotusse."
+        },
+        "company_slots": {
+          "name": "10 ettevõtte kohta",
+          "body": "Loo omanikuna 10 ettevõtet juurde."
+        }
+      },
+      "currencyNote": "Pakid ja lisateenused on hinnastatud ainult eurodes ja kroonides, seega ei saa neid veel lisada paketile, mille eest makstakse valuutas {currency}."
+    },
+    "standards": {
+      "ubl": "UBL e-arve",
+      "ksef": "KSeF-fail",
+      "epcQr": "EPC makse QR-kood",
+      "vies": "KMKR numbri kontroll VIES-is"
+    },
+    "limitsNotePack": "Free sisaldab 10 dokumenti kuus; kreeditarveid ei arvestata.",
+    "notOnSale": "Selle riigi ettevõtetele me tasulisi pakette veel ei müü. Free töötab kõikjal, ilma ajapiiranguta.",
+    "countryLabel": "Sinu ettevõtte riik"
+  },
+  "auth": {
+    "signup": {
+      "title": "Loo konto",
+      "subtitle": "Sinu esimene arve on vaid mõne minuti kaugusel.",
+      "companyNameLabel": "Sinu nimi või ettevõtte nimi",
+      "companyNamePlaceholder": "Mari Maasikas või Näidis OÜ",
+      "emailLabel": "E-post",
+      "emailPlaceholder": "sina@email.ee",
+      "passwordLabel": "Parool",
+      "passwordPlaceholder": "Vali tugev parool",
+      "tosLabel": "Olen vähemalt 18-aastane, tegutsen ettevõtjana ning nõustun <tos>kasutustingimustega</tos>, sealhulgas vastutuse piiramisega, ja <dpa>isikuandmete töötlemise lepinguga</dpa>.",
+      "submit": "Loo konto",
+      "emailTakenError": "Selle e-posti aadressiga konto on juba olemas.",
+      "genericError": "Midagi läks valesti. Proovi uuesti.",
+      "rateLimitedError": "Liiga palju katseid. Proovi hetke pärast uuesti.",
+      "hasAccount": "Sul on juba konto?",
+      "loginLink": "Logi sisse",
+      "companyNameHint": "Oled FIE? Piisab sinu enda nimest. Ettevõtte koodi (IČO) ja arveldusandmed lisad järgmises sammus.",
+      "aboutYouLegend": "Sinust (valikuline)",
+      "managesClientsLabel": "Pean klientide raamatupidamist",
+      "isTeacherLabel": "Olen õpetaja",
+      "trialNote": "{plan} {days, plural, one {# päev} other {# päeva}} tasuta, kaardita. Prooviperiood algab, kui sisestad ettevõtte koodi (IČO), seejärel jätkad Free-paketiga."
+    },
+    "login": {
+      "emailLabel": "E-post",
+      "emailPlaceholder": "sina@email.ee",
+      "passwordLabel": "Parool",
+      "title": "Logi sisse",
+      "submit": "Logi sisse",
+      "subtitle": "Tere tulemast tagasi.",
+      "passwordPlaceholder": "Sinu parool",
+      "orContinueWith": "või jätka teenusega",
+      "error": "Vale e-posti aadress või parool.",
+      "noAccount": "Sul pole veel kontot?",
+      "signupLink": "Registreeru",
+      "forgotPasswordLink": "Unustasid parooli?",
+      "continueWith": "Jätka: {provider}"
+    },
+    "forgotPassword": {
+      "emailLabel": "E-post",
+      "emailPlaceholder": "sina@email.ee",
+      "title": "Unustasid parooli?",
+      "subtitle": "Sisesta oma e-posti aadress ja saadame sulle lingi parooli lähtestamiseks.",
+      "submit": "Saada lähtestamise link",
+      "successMessage": "Kui selle e-posti aadressiga konto on olemas, saatsime lingi parooli lähtestamiseks. Vaata oma postkasti (ja rämpsposti kausta).",
+      "backToLogin": "Tagasi sisselogimisse"
+    },
+    "resetPassword": {
+      "passwordPlaceholder": "Vali tugev parool",
+      "genericError": "Midagi läks valesti. Proovi uuesti.",
+      "rateLimitedError": "Liiga palju katseid. Proovi hetke pärast uuesti.",
+      "title": "Lähtesta parool",
+      "subtitle": "Vali oma kontole uus parool.",
+      "passwordLabel": "Uus parool",
+      "confirmPasswordLabel": "Kinnita uus parool",
+      "confirmPasswordPlaceholder": "Sisesta uuesti",
+      "submit": "Lähtesta parool",
+      "mismatchError": "Paroolid ei kattu.",
+      "invalidInputError": "Parool peab olema vähemalt 8 tähemärki pikk.",
+      "invalidTokenError": "See lähtestamise link on vigane või aegunud.",
+      "successMessage": "Sinu parool on lähtestatud. Nüüd saad uue parooliga sisse logida.",
+      "goToLogin": "Mine sisselogimisse",
+      "requestNewLink": "Küsi uus lähtestamise link"
+    },
+    "twoFactor": {
+      "title": "Kaheastmeline autentimine",
+      "subtitle": "Logid sisse kui {email}. Sisesta oma autentimisrakenduse kuuekohaline kood.",
+      "codeLabel": "Kinnituskood",
+      "recoveryHint": "Telefoni pole käepärast? Sisesta üks oma taastekoodidest.",
+      "submit": "Kinnita",
+      "cancel": "Tühista ja logi välja",
+      "errors": {
+        "invalid_code": "See kood ei sobi. Kontrolli telefoni kellaaega ja proovi uuesti.",
+        "rate_limited": "Liiga palju katseid. Proovi mõne minuti pärast uuesti.",
+        "not_signed_in": "Sinu sisselogimine aegus. Logi uuesti sisse."
+      }
+    },
+    "passwordStrength": {
+      "label": "Parooli tugevus: {level}",
+      "tooWeak": "liiga nõrk",
+      "weak": "nõrk",
+      "fair": "rahuldav",
+      "good": "hea",
+      "strong": "tugev"
+    }
+  },
+  "featurePages": {
+    "indexTitle": "Arveldusfunktsioonid",
+    "indexHeading": "Kõik, mida vabakutseline ja väikeettevõte arveldamiseks vajab",
+    "indexLead": "Igal funktsioonil on oma leht, kus on kirjas, kuidas see töötab, ja vastused levinud küsimustele. ISDOC, Tšehhi ja Slovakkia käibemaksudeklaratsioonid ning Pohoda ja Money S3 ekspordid on ainult Tšehhi ja Slovakkia ettevõtetele.",
+    "indexDescription": "Arveldusfunktsioonid: meeldetuletused, pangamaksete sidumine, korduvad arved, QR-maksed, AI-mustandid ja API, lisaks Tšehhi ja Slovakkia ettevõtetele ISDOC, käibemaksudeklaratsioonid ning Pohoda ja Money S3 ekspordid.",
+    "breadcrumb": "Funktsioonid",
+    "allFeatures": "Kõik funktsioonid",
+    "pointsTitle": "Mida see teeb",
+    "stepsTitle": "Kuidas see töötab",
+    "faqTitle": "KKK",
+    "relatedTitle": "Veel funktsioone",
+    "linksTitle": "Seotud funktsioonid, kalkulaatorid ja juhendid",
+    "cta": "Loo tasuta konto",
+    "ctaNote": "Krediitkaarti pole vaja.",
+    "more": "Loe lähemalt",
+    "items": {
+      "qr": {
+        "name": "QR-makse arvetel",
+        "title": "Makse QR-koodid arvetel (SPAYD)",
+        "description": "Iga arve saab Tšehhi SPAYD-standardile vastava makse QR-koodi. Klient skannib selle oma pangaäpis ja maksab.",
+        "lead": "Klient ei pea kontonumbrit, summat ega viitenumbrit ümber trükkima. Ta skannib QR-koodi oma pangaäpis ja makse on valmis.",
+        "points": [
+          "QR-kood SPAYD-standardis, mida toetavad kõik Tšehhi pangad",
+          "Konto, summa, valuuta, viitenumber ja maksetähtaeg tulevad otse arvelt",
+          "Kood on PDF-il ja veebiarve lingil, mille saadad",
+          "Osaliselt makstud arve puhul küsib kood ainult järelejäänud summat"
+        ],
+        "steps": [
+          "Lisa seadetes oma pangakonto (kontonumber või IBAN).",
+          "Väljasta arve – QR-kood luuakse automaatselt.",
+          "Klient skannib ja maksab ning sina seod makse arvega."
+        ],
+        "faq": [
+          {
+            "q": "Kas QR-makse töötab iga pangaga?",
+            "a": "SPAYD (QR Platba) standardit toetavad kõigi suuremate Tšehhi pankade ja enamiku Slovakkia pankade mobiilirakendused."
+          },
+          {
+            "q": "Kas pean selle sisse lülitama?",
+            "a": "Ei. Kui pangakonto on täidetud, näitavad arved koodi automaatselt."
+          }
+        ]
+      },
+      "isdoc": {
+        "name": "ISDOC eksport",
+        "title": "Arved ISDOC-vormingus",
+        "description": "Ekspordi arveid ISDOC-vormingus – see on Tšehhi e-arvete standard, mida enamik raamatupidamistarkvarasid oskab importida.",
+        "lead": "ISDOC on Tšehhi e-arve vorming. Sinu raamatupidaja impordib selle ilma midagi ümber trükkimata.",
+        "points": [
+          "Iga väljastatud arve ISDOC 6.0.2 allalaadimine",
+          "Sisaldab tarnijat, klienti, arve ridu, käibemaksumäärasid ja makseandmeid",
+          "Soovi korral lisatakse arve e-kirjale manusena",
+          "Saadaval on ka PDF-i allalaadimine",
+          "UBL 2.1 e-arve fail (Peppol BIS 3.0), nt Slovakkia klientidele"
+        ],
+        "steps": [
+          "Väljasta arve nagu tavaliselt.",
+          "Vali arve detailvaates ISDOC eksport.",
+          "Saada fail importimiseks raamatupidajale või kliendile."
+        ],
+        "faq": [
+          {
+            "q": "Kes vajab ISDOC-i?",
+            "a": "Peamiselt raamatupidajad ja ettevõtted, kes impordivad arveid automaatselt. Mõned avaliku sektori asutused ja suurettevõtted nõuavad e-arveid."
+          },
+          {
+            "q": "Kas ISDOC asendab PDF-i?",
+            "a": "Ei, see täiendab seda. Klient saab ikka loetava PDF-i; ISDOC on masinatele."
+          }
+        ],
+        "details": [
+          {
+            "title": "Kuidas faili kätte saad",
+            "text": [
+              "Väljasta arve, ava see ja vali menüüst „Veel“ ISDOC. Fail luuakse väljastatud dokumendi praegustest andmetest ISDOC versioonis 6.0.2. Mustanditel ISDOC-faili ei ole, sest need pole veel lõplikud.",
+              "Kui klient või tema raamatupidaja soovib ISDOC-i iga arvega, lülita sisse ISDOC-manus jaotises Seaded → E-kirjad klientidele. Siis on igal arve e-kirjal koos PDF ja .isdoc-fail."
+            ]
+          },
+          {
+            "title": "UBL ja Peppol",
+            "text": [
+              "ISDOC-i kõrval saad arvete ja kreeditarvete jaoks alla laadida UBL 2.1 faili Peppol BIS 3.0 vormingus. Slovakkia kavatseb 2027. aastast nõuda struktureeritud e-arveid ja seal kasutatakse UBL-i. Enne allalaadimist oskab rakendus kontrollida, kas arvel on olemas kõik, mida Peppol vajab. Fail on allalaadimiseks; rakendus ei saada seda sinu eest Peppoli võrgu kaudu."
+            ]
+          },
+          {
+            "title": "Kes saab seda kasutada",
+            "text": [
+              "ISDOC on Tšehhi vorming ja seda pakutakse Tšehhi ja Slovakkia ettevõtetele; teiste riikide ettevõtted saavad UBL-i. Allalaadimised kuuluvad igasse paketti. Rakendus ei impordi saadud ISDOC-faile. Faili sisu vaatamiseks ava see tasuta ISDOC-vaaturis, mis kontrollib ka kohustuslikke arveandmeid."
+            ]
+          }
+        ]
+      },
+      "registry": {
+        "name": "Ettevõtete otsing ARES-ist ja registritest",
+        "title": "Täida kliendi andmed ARES-ist ettevõtte koodi või nime järgi",
+        "description": "Sisesta ettevõtte kood või nimi ja kliendi andmed tulevad registrist ARES. Otsime ka Slovakkia registrist RPO, ELi VIES-ist ja välisriikide registritest.",
+        "lead": "Sisesta paar tähte nimest või ettevõtte kood. Aadress, KMKR number ja ametlik nimi tulevad ametlikust registrist, nii et arvele trükivigu ei teki.",
+        "points": [
+          "Tšehhi ettevõtted ARES-ist koodi või nime järgi",
+          "Slovakkia ettevõtted RPO-st, iga ELi ettevõte KMKR numbri järgi VIES-i kaudu",
+          "Välisriikide registrid: Prantsusmaa, Norra, Soome, Taani, Šveits, Poola, Ühendkuningriik ja ülemaailmne LEI-register",
+          "Sinu salvestatud kontaktid ilmuvad kohe, registri tulemused lisanduvad jooksvalt"
+        ],
+        "steps": [
+          "Sisesta kliendi väljale ettevõtte kood või nimi.",
+          "Vali ettevõte – andmed täituvad.",
+          "Klient salvestatakse järgmiseks korraks sinu kontaktidesse."
+        ],
+        "faq": [
+          {
+            "q": "Kas otsing on tasuta?",
+            "a": "Jah. Registrid on avalikud ja otsing on rakenduse osa."
+          },
+          {
+            "q": "Kas saan FIE leida nime järgi?",
+            "a": "Jah. Sisesta ees- ja perekonnanimi – ARES otsib terveid sõnu, nii et kirjuta vähemalt üks sõna lõpuni."
+          }
+        ]
+      },
+      "reminders": {
+        "name": "Automaatsed meeldetuletused",
+        "title": "Automaatsed maksemeeldetuletused tähtaja ületanud arvetele",
+        "description": "Pärast maksetähtaega saadame kliendile viisaka meeldetuletuse e-kirjaga. Sina valid intervalli ja meeldetuletuste maksimaalse arvu.",
+        "lead": "Lõpeta jälgimine, kes on maksmata. Meeldetuletused lähevad välja automaatselt, kui arve tähtaeg on ületatud.",
+        "points": [
+          "Meeldetuletused tähtaja ületamisel saadetakse automaatselt e-kirjaga",
+          "Seadistatav vahe meeldetuletuste vahel ja maksimaalne arv",
+          "Iga meeldetuletus viitab arvele koos QR-maksega",
+          "Meeldetuletused lõpevad kohe, kui arve on makstud"
+        ],
+        "steps": [
+          "Meeldetuletused on vaikimisi sees; intervalli ja maksimumi saad määrata jaotises Seaded → Arved.",
+          "Tähtaja ületanud arve märgitakse hilinenuks.",
+          "Klient saab meeldetuletusi, kuni ta maksab või piir täitub."
+        ],
+        "faq": [
+          {
+            "q": "Kui tihti meeldetuletusi saadetakse?",
+            "a": "Vaikimisi iga 7 päeva järel, kõige rohkem 3 korda. Mõlemat saad muuta jaotises Seaded → Arved."
+          },
+          {
+            "q": "Kas saan meeldetuletuse saata käsitsi?",
+            "a": "Jah, arve detailvaatest igal ajal, ka enne maksetähtaega ja Free-paketis."
+          }
+        ],
+        "details": [
+          {
+            "title": "Millal meeldetuletus välja läheb",
+            "text": [
+              "Kord päevas otsib rakendus väljastatud arveid ja ettemaksuarveid, mille maksetähtaeg on möödas ja mis pole veel täielikult makstud. Esimene meeldetuletus läheb välja esimesel käivitusel pärast maksetähtaega, järgmised pärast sinu määratud vahet. Vaikimisi on vahe 7 päeva ja maksimum 3 meeldetuletust; vahe saab olla 1 kuni 60 päeva ja maksimum 1 kuni 10. Hinnapakkumised ja kreeditarved meeldetuletusi ei saa, samuti mitte e-posti aadressita kliendid.",
+              "Iga meeldetuletus on arve keeles ning sisaldab järelejäänud summat, maksetähtaega, viitenumbrit ja makse QR-koodi koos lingiga veebiarvele. Alates teisest meeldetuletusest on sõnastus kindlam. Pealkirja ja teksti saad ümber kirjutada jaotises Seaded → E-kirjad klientidele, kasutades muutujaid nagu {reminder_no} või {remaining}."
+            ]
+          },
+          {
+            "title": "Paketid ja käsitsi meeldetuletused",
+            "text": [
+              "Automaatsed meeldetuletused kuuluvad Start-paketti ja kõrgematesse. Igas paketis, ka Free’s, saad arve detailvaatest meeldetuletuse käsitsi saata, isegi enne maksetähtaega. Rakendus teavitab sind tähtaja ületanud arvetest ja igast saadetud meeldetuletusest.",
+              "Meeldetuletused ei lisa viivist ega tasusid ja neid saadetakse ainult e-kirjaga. Ametliku kirja jaoks kasuta tasuta meeldetuletuse ja maksenõude malle."
+            ]
+          }
+        ]
+      },
+      "bankMatching": {
+        "name": "Pangamaksete sidumine",
+        "title": "Maksete automaatne sidumine arvetega",
+        "description": "Laekuvad maksed seotakse arvetega viitenumbri ja summa järgi. Fio, PayPal ja Stripe sünkroonivad end ise; muu panga puhul laadi üles CSV-väljavõte.",
+        "lead": "Selle asemel, et makstud arveid käsitsi ära märkida, seob rakendus maksed ise ja märgib arve makstuks.",
+        "points": [
+          "Fio, PayPal ja Stripe: maksed laaditakse alla ise",
+          "Iga muu pank: laadi üles CSV-väljavõte",
+          "Sidumine viitenumbri, summa ja valuuta järgi",
+          "Osalised maksed kirjendatakse arvele osamaksetena",
+          "Sidumata maksed jäävad käsitsi määramiseks"
+        ],
+        "steps": [
+          "Ühenda jaotises Pank Fio, PayPal või Stripe või laadi üles CSV-väljavõte.",
+          "Rakendus laadib maksed alla ja seob need arvetega.",
+          "Vaata üle ülejäänud sidumata maksed ja määra need käsitsi."
+        ],
+        "faq": [
+          {
+            "q": "Milliseid panku toetatakse?",
+            "a": "Fio otse tema tasuta API kaudu. Iga muu pank CSV-väljavõtte kaudu: tunneme ära tavalised Tšehhi ja Slovakkia pankade ekspordid ning piisab kuupäevast, summast ja valuutast."
+          },
+          {
+            "q": "Kas Billanta saab minu kontolt makseid teha?",
+            "a": "Ei. Fio token luuakse õigusega „ainult konto vaatamine“, millega ei saa midagi saata. Hoiame seda krüpteeritult."
+          },
+          {
+            "q": "Mis siis, kui klient unustab viitenumbri?",
+            "a": "Makse jääb sidumata ja sa määrad selle arvele käsitsi."
+          }
+        ]
+      },
+      "recurring": {
+        "name": "Korduvad arved",
+        "title": "Korduvad arved",
+        "description": "Seadista regulaarsetele teenustele korduv arve. Igal kuupäeval loob see sulle kontrollimiseks mustandi või väljastab arve ja saadab selle kliendile ise e-kirjaga.",
+        "lead": "Üür, kuutasud, veebilehe hooldus – arved, mida saadad iga kuu ühtemoodi. Vali, kas iga arve ootab sind mustandina või läheb välja iseseisvalt.",
+        "points": [
+          "Iga nädal, kuu, kvartal, aasta või iga paari kuu tagant",
+          "Kaks režiimi: mustand ülevaatamiseks või automaatne väljastamine ja e-kirjaga saatmine",
+          "Iga väljastatud arve saab sinu numbriseeria järgmise numbri ja käivituspäeva kuupäeva",
+          "Lõpeb kuupäeval, pärast kindlat arvu arveid või siis, kui selle peatad",
+          "Peata, jätka või kustuta igal ajal; ajalugu näitab iga loodud arvet"
+        ],
+        "steps": [
+          "Loo ajakava nullist või ava arve ja vali „Muuda korduvaks“.",
+          "Vali intervall, alguskuupäev ja režiim.",
+          "Igal kuupäeval loob rakendus arve. Mustandirežiimis kontrollid ja saadad selle ise; automaatrežiimis see väljastatakse ja saadetakse kliendile e-kirjaga."
+        ],
+        "faq": [
+          {
+            "q": "Kas saan korduva arve summat muuta?",
+            "a": "Jah, muuda ajakava igal ajal. Muudatus kehtib järgmistele loodavatele arvetele; juba loodud jäävad samaks."
+          },
+          {
+            "q": "Kas iga arve saab uue numbri?",
+            "a": "Jah, iga väljastatud arve võtab sinu seeria järgmise numbri. Mustand saab numbri väljastamisel."
+          },
+          {
+            "q": "Mis siis, kui automaatset arvet ei saa saata?",
+            "a": "Kui kliendil pole e-posti aadressi, sinu tellimus pole aktiivne, automaatse saatmise sisse lülitanud inimene ei saa enam arveid väljastada või arvel on krüpteeritud andmeid, jääb arve mustandiks ja saad teavituse."
+          },
+          {
+            "q": "Mis saab 31. kuupäeval ja pärast pausi?",
+            "a": "31. kuupäevale seatud ajakava käivitub lühemates kuudes kuu viimasel päeval. Pärast pausi jätkab see järgmisest kuupäevast; vahele jäänud kuupäevi tagantjärele ei arveldata."
+          }
+        ]
+      },
+      "voice": {
+        "name": "Arve häälega",
+        "title": "Koosta arveid häälega Telegrami kaudu",
+        "description": "Dikteeri arve telefoni. AI muudab häälsõnumi arve mustandiks, mille sa vaid üle vaatad.",
+        "lead": "Oled teel ja pead kellelegi arve tegema? Saada häälsõnum ja mustand ootab sind rakenduses.",
+        "points": [
+          "Häälsõnumid seotud Telegrami konto kaudu",
+          "AI leiab üles kliendi nime, read, kogused ja hinnad",
+          "See loob mustandi – midagi ei väljastata ega saadeta ilma sinu ülevaatuseta",
+          "Loodud tšehhi ja slovaki kõne jaoks"
+        ],
+        "steps": [
+          "Omanik või administraator seob Telegrami jaotises Seaded → Telegram ja WhatsApp.",
+          "Saada botile häälsõnum: kellele ja mille eest arve teed.",
+          "Ava mustand jaotises Arved, kontrolli klienti ja ridu ning väljasta."
+        ],
+        "faq": [
+          {
+            "q": "Kas arve võib välja minna ilma minu ülevaatuseta?",
+            "a": "Ei. Häälsõnum loob alati ainult mustandi, mille sa kinnitad."
+          },
+          {
+            "q": "Kas pean rääkima ametlikult?",
+            "a": "Ei, tavaline kõnekeel sobib."
+          },
+          {
+            "q": "Kas häälsõnum kulutab mu AI-krediite?",
+            "a": "Ei. Telegrami kaudu saadetud häälsõnumid ei lähe sinu paketi igakuiste AI-krediitide hulka."
+          }
+        ],
+        "details": [
+          {
+            "title": "Mis sinu häälsõnumiga juhtub",
+            "text": [
+              "Bot laadib salvestise alla, muudab selle tekstiks ja leiab üles, mida arve vajab: kliendi nime, ettevõtte koodi, kui selle ütled, read koguse ja ühikuhinnaga, käibemaksumäära, kui seda mainid, valuuta ja märkuse. Kui ütled ettevõtte koodi, kontrollib rakendus seda registrist ARES.",
+              "Tulemuseks on mustand sinu arvete nimekirjas, märgitud ülevaatamiseks, veel ilma numbrita. Kui ettevõtte koodi registrist ei leita, märgitakse mustand, et vaataksid seda hoolikamalt. Vali klient oma kontaktide hulgast, lisa maksetähtaeg, kontrolli summasid ja väljasta arve ühe klikiga."
+            ]
+          },
+          {
+            "title": "Sidumine ja piirangud",
+            "text": [
+              "Telegrami saab siduda ainult ettevõtte omanik või administraator. Rakendus näitab ühekordset koodi, mis kehtib 30 minutit; nupp avab boti, kood on juba sisestatud. Seo see privaatvestlusest. Üks Telegrami konto kuulub ühele ettevõttele, kuid mitu kolleegi saavad igaüks siduda samale ettevõttele oma konto.",
+              "Häälsõnum võib olla kuni 10 minutit pikk ja üks inimene saab saata kuni 20 sõnumit tunnis. Pikemad sõnumid jäetakse vahele."
+            ]
+          },
+          {
+            "title": "Mida see ei tee",
+            "text": [
+              "Hääle kaudu ei väljastata, nummerdata ega saadeta kunagi arvet. Väljastamine on alati inimese klikk rakenduses. WhatsApp pole veel ühendatud; praegu töötab ainult Telegram. Bot vastab tšehhi keeles. Kui soovid tellimuse teksti pigem kirjutada või kleepida, kasuta arvevormis AI eeltäitmist."
+            ]
+          }
+        ]
+      },
+      "expenses": {
+        "name": "Kulude arvestus",
+        "title": "Kulude ja väljaminekute arvestus",
+        "description": "Kirjenda saadud arved ja kulud ühes kohas ning näe oma tulusid, kulusid ja hinnangulist puhaskasumit.",
+        "lead": "Kulud kuuluvad arvete kõrvale. Jälgi neid samas rakenduses ja näe oma äri tegelikku tulemust.",
+        "points": [
+          "Saadud arved ja kulud koos käibemaksuga",
+          "Kviitungi foto või PDF loetakse ja vorm täidetakse",
+          "Kuni 10 manust kulu kohta",
+          "Kategooriad ja filtrid",
+          "Tulud vs. kulud töölaual"
+        ],
+        "steps": [
+          "Lisa kulu või lohista sisse kviitungi foto või PDF.",
+          "Kontrolli täidetud tarnijat, summat, käibemaksu ja kuupäeva ning salvesta.",
+          "See läheb arvesse sinu ülevaadetes, maksuhinnangus ja eksportides."
+        ],
+        "faq": [
+          {
+            "q": "Kas kulud lähevad käibedeklaratsiooni?",
+            "a": "Jah, käibemaksuga kulud lähevad Tšehhi ja Slovakkia käibedeklaratsiooni ja kontrollaruande failidesse."
+          },
+          {
+            "q": "Kas saan kulusid eksportida?",
+            "a": "Jah, CSV-na ning raamatupidaja jaoks ka Pohoda ja Money S3 failides."
+          }
+        ],
+        "details": [
+          {
+            "title": "Kviitungite lugemine",
+            "text": [
+              "Lohista foto või PDF uue kulu vormi. Rakendus otsib dokumendilt esmalt QR-koodi. Kui QR-kood sisaldab arve andmeid, täidetakse vorm selle põhjal, ilma AI-ta. Muul juhul loeb faili AI (JPEG, PNG, WebP, GIF või PDF kuni 10 MB) ja täidab tarnija, ettevõtte koodi, KMKR numbri, dokumendi numbri, viitenumbri, kuupäevad, kogusumma, käibemaksumäära, valuuta ja kategooria. Midagi ei salvestata enne, kui oled kontrollinud ja vajutanud „Salvesta“.",
+              "Üks AI-lugemine kulutab ühe AI-krediidi. Free’s on 5 krediiti kuus, Startis 30, Plusis 150 ja Businessis 500; ebaõnnestunud lugemine annab krediidi tagasi. Oma AI-võtmega lugemised krediite ei kuluta."
+            ]
+          },
+          {
+            "title": "Mida kulu sisaldab",
+            "text": [
+              "Tarnija, kirjeldus, summa ühe käibemaksumääraga, valuuta, kuupäev, kategooria, dokumendi number, viitenumber, maksetähtaeg ja kas see on makstud. Kategooriaid on kümme, näiteks materjal, teenused, tarkvara, reisid, kütus või üür. Lisada saad kuni 10 faili, igaüks kuni 5 MB: PDF, pildid, CSV, TXT või XML. Tšehhi ettevõtete puhul võib kulul olla riigisisene pöördmaksustamine.",
+              "Väljaminev pangamakse, mis pole millegagi seotud, saab ühe klikiga kuluks; rakendus seob makse ja märgib kulu makstuks."
+            ]
+          },
+          {
+            "title": "Kuhu kulud lähevad",
+            "text": [
+              "Kulud kajastuvad töölaua ülevaadetes ja maksuhinnangus, kulude CSV-s, Pohoda ja Money S3 failides saadud arvetena ning Tšehhi ja Slovakkia käibemaksufailides. Kulude kirjendamine kuulub igasse paketti. Üks käibemaksumäär kulu kohta; kahe määraga kviitung vajab kahte kulu. Saadud ISDOC-faile ei impordita."
+            ]
+          }
+        ]
+      },
+      "vat": {
+        "name": "Tšehhi käibedeklaratsioonid EPO jaoks",
+        "title": "Tšehhi käibedeklaratsioon, kontrollaruanne ja ühendusesisese käibe aruanne XML-ina EPO jaoks",
+        "description": "Sinu arvetest ja kuludest koostame Tšehhi käibedeklaratsiooni, kontrollaruande ja ühendusesisese käibe aruande XML-failid, valmis üles laadimiseks maksuportaali EPO.",
+        "lead": "Tšehhi käibemaksukohustuslased ei pea numbreid vormidesse ümber trükkima. Laadi XML alla ja üles maksuportaali.",
+        "points": [
+          "Käibedeklaratsioon (DPHDP3) XML-ina",
+          "Kontrollaruanne (DPHKH1) iga dokumendiga",
+          "Ühendusesisese käibe aruanne (DPHSHV) ELi tarnete kohta",
+          "Iga faili kontrollitakse maksuameti kehtiva XML-skeemi järgi"
+        ],
+        "steps": [
+          "Väljasta perioodi jooksul arveid ja kirjenda kulusid.",
+          "Vali jaotises Ekspordid periood ja laadi XML alla.",
+          "Laadi see üles EPO-sse, kontrolli ja esita."
+        ],
+        "faq": [
+          {
+            "q": "Kas rakendus esitab deklaratsiooni minu eest?",
+            "a": "Ei. Meie koostame faili; sina laadid selle üles ja esitad ise ning vastutad deklaratsiooni eest."
+          },
+          {
+            "q": "Kas see on ka mittekäibemaksukohustuslastele?",
+            "a": "Mittekohustuslased neid faile ei vaja; nad saavad kasutada aastast tulude ja kulude kokkuvõtet."
+          }
+        ],
+        "details": [
+          {
+            "title": "Kuidas faile koostad",
+            "text": [
+              "Ava Seaded → Ekspordid raamatupidajale, vali igakuine või kvartaalne deklareerimine ja periood ning laadi alla vajalik fail. Andmed tulevad sinu väljastatud arvetest ja kirjendatud kuludest. Kontrollaruandes on üle 10 000 CZK dokumendid eraldi ja väiksemad liidetakse kokku. Ühendusesisese käibe aruanne luuakse ainult siis, kui on midagi deklareerida.",
+              "Iga faili kontrollitakse skeemi järgi, mille maksuamet parasjagu avaldab. Kui midagi ei sobi, ütleb rakendus, mis, ning hoiatab ka puuduvate pöördmaksustamise koodide või KMKR numbrite eest. Laadi fail üles EPO portaali, kontrolli seal ja esita. Rakendus näitab EPO kohta lühijuhendit."
+            ]
+          },
+          {
+            "title": "Slovakkia ja identifitseeritud isikud",
+            "text": [
+              "Slovakkia ettevõtted saavad Slovakkia käibedeklaratsiooni, kontrollaruande ja ühendusesisese käibe aruande XML-ina portaali eDane jaoks. Identifitseeritud isikule koostab rakendus igakuise käibedeklaratsiooni ja jätab välja kontrollaruande, mida identifitseeritud isikud ei esita."
+            ]
+          },
+          {
+            "title": "Pakett ja tähtajad",
+            "text": [
+              "Käibemaksufailid kuuluvad Plus-paketti ja kõrgematesse. Free’s ja Startis saad ühe deklaratsiooni proovimiseks alla laadida ja järgmisi osta hinnaga 49 CZK tükk. Tšehhi ja Slovakkia käibemaksukohustuslased ja identifitseeritud isikud saavad meeldetuletuse e-kirjaga ja rakenduses paar päeva enne tähtaega ning tähtaja päeval.",
+              "Rakendus ei esita midagi EPO-sse, eDane’i ega andmekasti. Faili laadid üles ja esitad ise ning vastutad deklaratsiooni eest."
+            ]
+          }
+        ]
+      },
+      "accounting": {
+        "name": "Ekspordid raamatupidajale",
+        "title": "Arvete eksport Pohodasse, Money S3-sse ja CSV-na raamatupidajale",
+        "description": "Ekspordi arveid Pohoda või Money S3 XML-ina, Exceli jaoks CSV-na ja aastase tulude-kulude kokkuvõttena."
+      }
+    }
+  }
+}
