@@ -340,6 +340,135 @@
       "yourCountry": "Ditt land: {country}."
     }
   },
+  "publicInvoice": {
+    "title": "Faktura {number}",
+    "unnumbered": "Fakturautkast",
+    "issueDateLabel": "Fakturadatum",
+    "dueDateLabel": "Förfallodag",
+    "variableSymbolLabel": "Variabelsymbol",
+    "lineItemsTitle": "Rader",
+    "columns": {
+      "description": "Beskrivning",
+      "quantity": "Antal",
+      "unitPrice": "À-pris",
+      "vatRate": "Moms",
+      "lineTotal": "Summa",
+      "discount": "Rabatt"
+    },
+    "subtotalLabel": "Delsumma",
+    "vatTotalLabel": "Moms totalt",
+    "totalLabel": "Att betala",
+    "paymentTitle": "Betala fakturan",
+    "paymentInstructions": "Skanna QR-koden i din bankapp.",
+    "paymentDisclaimer": "Detta är en vanlig tjeckisk/slovakisk QR-kod för omedelbar banköverföring (SPAYD / ”QR Platba”), inte en kortbetalning.",
+    "noBankAccount": "Leverantören har inte lagt till något bankkonto. Kontakta leverantören direkt för att betala.",
+    "notFoundTitle": "Fakturan hittades inte",
+    "notFoundBody": "Länken är ogiltig eller har gått ut. Be avsändaren om en ny.",
+    "attachmentsTitle": "Bilagor",
+    "quoteTitle": "Offert {number}",
+    "validUntilLabel": "Giltig till",
+    "quote": {
+      "title": "Accepterar du offerten?",
+      "hint": "Leverantören ser ditt svar direkt. Det kan inte ändras när det har skickats.",
+      "previewNote": "Detta är leverantörens förhandsvisning – knapparna är inaktiverade.",
+      "nameLabel": "Ditt namn",
+      "noteLabel": "Kommentar (valfritt)",
+      "accept": "Acceptera offerten",
+      "reject": "Avböj",
+      "confirmReject": "Vill du verkligen avböja offerten?",
+      "acceptedTitle": "Offerten accepterad",
+      "rejectedTitle": "Offerten avböjd",
+      "answeredBy": "{name}, {date}",
+      "errors": {
+        "name": "Fyll i ditt namn.",
+        "invalid": "Kontrollera uppgifterna.",
+        "closed": "Offerten kan inte längre besvaras.",
+        "failed": "Det gick inte att skicka, försök igen."
+      }
+    },
+    "paidSoFarLabel": "Betalt hittills",
+    "remainingLabel": "Kvar att betala",
+    "payerNote": {
+      "title": "Min anteckning",
+      "hint": "Bara du ser den – den sparas bara i den här webbläsaren, leverantören ser den aldrig.",
+      "placeholder": "T.ex. godkänd, betala senast fredag",
+      "saved": "Sparad i den här webbläsaren.",
+      "add": "Lägg till en privat anteckning"
+    },
+    "paymentMethod": "Betalningssätt",
+    "report": {
+      "link": "Väntade du dig inte det här dokumentet? Rapportera det",
+      "title": "Rapportera ett misstänkt dokument",
+      "hint": "Rapporten går till operatören av {name}, inte till utfärdaren. Om flera mottagare rapporterar ett dokument pausar vi utfärdarens e-postutskick och granskar det.",
+      "reason": "Orsak",
+      "reasons": {
+        "fraud": "Bedrägeri eller falsk faktura",
+        "not_ordered": "Jag har inte beställt något",
+        "spam": "Oönskad post",
+        "other": "Annan orsak"
+      },
+      "message": "Detaljer (valfritt)",
+      "messagePlaceholder": "Vad verkar misstänkt?",
+      "email": "Din e-post (valfritt)",
+      "emailPlaceholder": "Om vi behöver fråga dig något",
+      "submit": "Skicka rapporten",
+      "sending": "Skickar…",
+      "cancel": "Avbryt",
+      "doneTitle": "Tack, vi har tagit emot din rapport",
+      "doneBody": "Vi granskar dokumentet. Om det är ett bedrägeri, betala inte och överväg att kontakta polisen.",
+      "errors": {
+        "invalid": "Kontrollera uppgifterna du angav.",
+        "limit": "För många rapporter, försök igen senare.",
+        "failed": "Rapporten kunde inte skickas, försök igen."
+      }
+    },
+    "card": {
+      "pay": "Betala {amount} med kort",
+      "note": "Betalningen sker via Stripes säkra kassa. Varken leverantören eller {name} ser dina kortuppgifter.",
+      "success": "Tack, din kortbetalning har tagits emot. Fakturan är markerad som betald.",
+      "processing": "Vi verifierar betalningen. Fakturan markeras som betald så snart Stripe bekräftar den, oftast inom några minuter.",
+      "cancelled": "Kortbetalningen avbröts. Du kan försöka igen eller betala med banköverföring.",
+      "errors": {
+        "unavailable": "Kortbetalning är inte tillgänglig för den här fakturan just nu.",
+        "failed": "Det gick inte att öppna betalningssidan. Försök igen om en stund."
+      }
+    },
+    "paymentDisclaimerBySquare": "Detta är en vanlig slovakisk QR-kod för banköverföring (PAY by square), inte en kortbetalning.",
+    "madeWith": "Skapad med {name}",
+    "cta": {
+      "question": "Skickar du också fakturor?",
+      "action": "Prova {name} gratis"
+    },
+    "amountDueLabel": "Belopp att betala",
+    "dueOn": "Förfaller {date}",
+    "validUntilOn": "Giltig till {date}",
+    "overdue": "Förfallen",
+    "quoteTotalLabel": "Totalpris",
+    "totalShortLabel": "Summa",
+    "issuedOn": "Utfärdad {date}",
+    "pay": {
+      "account": "Kontonummer",
+      "iban": "IBAN",
+      "amount": "Belopp",
+      "copy": "Kopiera",
+      "copied": "Kopierat",
+      "copyLabel": "Kopiera {label}"
+    },
+    "print": "Skriv ut / PDF",
+    "downloadPdf": "Ladda ner PDF",
+    "downloadPdfShort": "PDF",
+    "confidentialItem": "Konfidentiell rad",
+    "sealed": {
+      "noKey": "Vissa texter är krypterade. Hela texten finns i länken från det ursprungliga mejlet.",
+      "openedLink": "Nyckeln från din länk öppnade de krypterade texterna. Den här webbläsaren kommer ihåg den, så senare länkar öppnar också dokumentet.",
+      "openedStored": "En nyckel som den här webbläsaren kom ihåg från en tidigare länk öppnade de krypterade texterna.",
+      "openedPreview": "Förhandsvisning: nyckeln från länken öppnade texterna. Den sparades inte i den här webbläsaren.",
+      "forget": "Glöm nyckeln i den här webbläsaren",
+      "forgotten": "Nyckeln är raderad från den här webbläsaren. Hela texten finns i länken från det ursprungliga mejlet."
+    },
+    "confidentialAmount": "Konfidentiellt belopp",
+    "paymentDisclaimerEpc": "Detta är en vanlig SEPA-QR-kod för banköverföring (EPC QR), inte en kortbetalning."
+  },
   "auth": {
     "signup": {
       "title": "Skapa ett konto",
@@ -2904,6 +3033,83 @@
       "note": "En faktura från {country}: i {currency}, med landets momssatser och identifikationsnummer.",
       "localAccount": "Kontonummer",
       "localAccountHint": "Så som dina kunder känner till det, t.ex. sort code och kontonummer, eller routing number och kontonummer."
+    }
+  },
+  "publicProfile": {
+    "services": "Tjänster",
+    "contact": "Kontakt",
+    "ico": "Organisationsnummer",
+    "dic": "Momsnummer",
+    "cta": {
+      "button": "Skicka förfrågan",
+      "subject": "Förfrågan – {company}",
+      "body": "Hej,\n\njag är intresserad av:\n\n"
+    },
+    "poweredBy": "Profilen är skapad med <brand>Billanta</brand> – fakturering för frilansare och företag",
+    "order": {
+      "button": "Beställ",
+      "title": "Beställning",
+      "hint": "Välj en tjänst och fyll i dina faktureringsuppgifter. {company} granskar beställningen och återkommer till dig.",
+      "service": "Tjänst",
+      "noService": "Bara mina egna rader",
+      "quantity": "Antal",
+      "estimate": "Cirka {amount}. Leverantören bekräftar slutpriset.",
+      "priceLater": "Leverantören lägger till priset.",
+      "customItems": "Övriga rader",
+      "customItemsHint": "Berätta vad du mer behöver. Leverantören lägger till priset.",
+      "itemDescription": "Vad du behöver",
+      "addItem": "Lägg till rad",
+      "removeItem": "Ta bort rad",
+      "buyerTitle": "Faktureringsuppgifter",
+      "note": "Kommentar",
+      "notePlaceholder": "Deadline, detaljer, något annat",
+      "submit": "Skicka beställningen",
+      "legal": "Genom att skicka delar du dina uppgifter med leverantören så att den kan hantera beställningen och utfärda en faktura.",
+      "doneTitle": "Beställningen skickad",
+      "doneText": "{company} granskar den nu och utfärdar fakturan själv. Du behöver inte göra något mer.",
+      "payTitle": "Förskottsbetalning",
+      "payHint": "{company} begär förskottsbetalning. Betala med de här uppgifterna eller skanna QR-koden i din bankapp.",
+      "payAmount": "Belopp",
+      "payAccount": "Kontonummer",
+      "payVs": "Variabelsymbol",
+      "payRecipient": "Mottagare",
+      "payNote": "Använd exakt den här variabelsymbolen så att leverantören kan matcha din betalning. Fakturan kommer från leverantören.",
+      "errors": {
+        "invalid": "Kontrollera de markerade fälten.",
+        "closed": "Företaget tar inte emot beställningar just nu.",
+        "limit": "För många försök, försök igen om en stund.",
+        "daily_cap": "Företaget har fått många beställningar i dag. Försök igen i morgon.",
+        "unknown_service": "Tjänsten erbjuds inte längre. Ladda om sidan.",
+        "custom_items_disabled": "Företaget tar inte emot egna rader. Ladda om sidan.",
+        "empty_order": "Välj en tjänst eller lägg till en rad.",
+        "items": "Kontrollera raderna (beskrivning på minst 2 tecken).",
+        "failed": "Något gick fel, försök igen."
+      }
+    },
+    "message": {
+      "button": "Kontakt",
+      "title": "Skriv till oss",
+      "hint": "Ditt meddelande går direkt till {company}. De svarar till din e-post.",
+      "name": "Namn",
+      "email": "E-post",
+      "about": "Ämne",
+      "aboutGeneral": "Allmän fråga",
+      "message": "Meddelande",
+      "submit": "Skicka meddelandet",
+      "legal": "Genom att skicka delar du ditt namn, din e-post och ditt meddelande med företaget så att det kan svara.",
+      "doneTitle": "Meddelandet skickat",
+      "doneText": "{company} har tagit emot det och svarar till din e-post.",
+      "errors": {
+        "invalid": "Kontrollera de markerade fälten.",
+        "closed": "Företaget tar inte emot meddelanden via profilen just nu.",
+        "limit": "För många meddelanden, försök igen om en stund.",
+        "daily_cap": "Företaget har fått många meddelanden i dag. Försök igen i morgon.",
+        "failed": "Något gick fel, försök igen.",
+        "name": "Ange ditt namn (minst 2 tecken).",
+        "email": "Ange en giltig e-postadress.",
+        "message": "Meddelandet måste vara 5 till 2000 tecken långt.",
+        "serviceId": "Välj ämnet igen."
+      }
     }
   },
   "siteSearch": {
@@ -5669,6 +5875,123 @@
       }
     }
   },
+  "referrals": {
+    "title": "Bjud in och tjäna krediter",
+    "description": "Bjud in företag du känner eller dina kunder. För varje som tar en betald plan och stannar får du krediter till ditt eget abonnemang.",
+    "loadError": "Det gick inte att läsa in värvningsprogrammet.",
+    "failed": "Misslyckades",
+    "readOnly": "Bara företagets ägare eller en administratör kan använda krediter eller ändra programmet.",
+    "credits": "{credits, plural, one {# kredit} other {# krediter}}",
+    "welcomeToast": "Välkommen! Din inbjudan gav dig {credits} krediter.",
+    "copyFailed": "Det gick inte att kopiera länken. Markera den och kopiera den manuellt.",
+    "link": {
+      "title": "Din inbjudningslänk",
+      "body": "Ett nytt företag får {welcome} krediter direkt efter registreringen. Du får lika många krediter som det betalar i CZK för sin första planbetalning, upp till {reward}. Vi lägger till dem efter den andra månadsbetalningen, eller 30 dagar efter en årsbetalning. 1 kredit = 1 CZK.",
+      "copy": "Kopiera",
+      "copied": "Kopierad",
+      "code": "Kod: {code}"
+    },
+    "stats": {
+      "balance": "Saldo",
+      "invited": "Inbjudna företag",
+      "paying": "Betalande"
+    },
+    "program": {
+      "title": "Program",
+      "hint": "Partnerprogrammet är för redovisningskonsulter och redovisningsbyråer vars katalogpost vi har godkänt. Krediterna är desamma som vid värvning av vänner.",
+      "saved": "Programmet ändrat.",
+      "friend": {
+        "title": "Värva en vän",
+        "body": "Det inbjudna företaget får {welcome} krediter, du får upp till {reward} för varje betalande."
+      },
+      "accountant": {
+        "title": "Partnerprogram för redovisningskonsulter",
+        "body": "Kunden får {welcome} krediter, du får upp till {reward} för varje betalande kund, samma som vid värvning av vänner.",
+        "needsApproval": "När vi har godkänt din post under Profil som redovisningskonsult."
+      }
+    },
+    "redeem": {
+      "title": "Betala en plan med krediter",
+      "hint": "Ett år kostar årsplanens pris. En pågående plan förlängs.",
+      "button": "{months, plural, one {1 månad} other {# månader}} · {credits} kred.",
+      "done": "Planen {plan} är betald till {until}.",
+      "running": "Din plan {plan} är betald med krediter till {until}."
+    },
+    "plans": {
+      "start": "Start",
+      "plus": "Plus",
+      "business": "Business"
+    },
+    "invited": {
+      "title": "Inbjudna företag",
+      "empty": "Ingen har registrerat sig via din länk än.",
+      "company": "Företag #{n}",
+      "paying": "Betalande · +{credits} kred.",
+      "waiting": "Betalar inte än",
+      "heldUntil": "Betalt · +{credits} kred. den {date}",
+      "heldMonthly": "Betalt · +{credits} kred. efter den andra betalningen",
+      "voided": "Betalningen återbetald eller annullerad · ingen belöning"
+    },
+    "ledger": {
+      "title": "Kredithistorik",
+      "empty": "Inga rörelser än.",
+      "reason": {
+        "referral_welcome": "Välkomstbonus för en inbjudan",
+        "referral_reward": "Belöning för ett betalande företag",
+        "plan_purchase": "Planen {plan} för {months, plural, one {1 månad} other {# månader}}",
+        "adjustment": "Justering"
+      }
+    },
+    "errors": {
+      "insufficient_credits": "Du har inte tillräckligt med krediter för den här planen.",
+      "other_plan_running": "Krediterna betalar redan för en annan plan. Bara den pågående kan förlängas.",
+      "ico_required": "Partnerprogrammet kräver organisationsnumret (Inställningar → Företag).",
+      "partner_not_approved": "Partnerprogrammet för redovisningskonsulter slås på när vi har godkänt din post under Profil som redovisningskonsult.",
+      "listing_required": "Fyll först i och skicka din post under Profil som redovisningskonsult."
+    },
+    "nudge": {
+      "title": "Din första faktura har betalats. Tipsa andra om Billanta",
+      "body": "Skicka länken till någon som driver företag. De får {welcome, plural, one {# kredit} other {# krediter}} när de registrerar sig, och du får upp till {reward, plural, one {# kredit} other {# krediter}} när de börjar betala för en plan. En kredit är 1 CZK i rabatt på abonnemanget.",
+      "copy": "Kopiera länken",
+      "copied": "Kopierad",
+      "more": "Så fungerar värvning",
+      "dismiss": "Dölj"
+    },
+    "qr": {
+      "title": "En QR-kod med din länk",
+      "hint": "Skriv ut den eller visa den på mobilen. Den som skannar den registrerar sig via din länk."
+    },
+    "profileLink": {
+      "body": "Är du redovisningskonsult? Din katalogpost och ansökan till partnerprogrammet finns under Profil som redovisningskonsult.",
+      "cta": "Öppna Profil som redovisningskonsult"
+    },
+    "shareMore": "QR-kod och märken för webbplatsen"
+  },
+  "partners": {
+    "title": "Partner",
+    "seoTitle": "Billantas partner – redovisningskonsulter, banker och verktyg",
+    "lead": "Redovisningskonsulter, banker och verktyg som fungerar bra med Billanta.",
+    "filterLabel": "Partnerkategorier",
+    "categories": {
+      "all": "Alla",
+      "accounting": "Redovisningskonsulter",
+      "banking": "Banker",
+      "software": "Mjukvara",
+      "service": "Tjänster",
+      "other": "Övrigt"
+    },
+    "empty": "Vi lägger till partner just nu. Under tiden kan du titta på programmet för redovisningskonsulter.",
+    "featured": "Rekommenderad",
+    "visit": "Besök",
+    "become": {
+      "title": "Vill du bli partner?",
+      "body": "Redovisningskonsulter och redovisningsbyråer kan gå med i katalogen över redovisningskonsulter, där företag hittar dem. Krediterna för betalande kunder är desamma för alla, och varje företag kan bjuda in bekanta med länken i Inställningar.",
+      "accountants": "Program för redovisningskonsulter",
+      "signup": "Skapa ett konto",
+      "programmes": "Partnerprogram"
+    },
+    "disclosure": "Länkar till partner är affiliatelänkar. Vi kan få ersättning för ett klick eller en registrering; det ändrar inte ditt pris."
+  },
   "accountants": {
     "eyebrow": "Partnerprogram",
     "title": "Billanta för redovisningskonsulter, redovisningsbyråer och skatterådgivare",
@@ -5799,6 +6122,37 @@
     "aiAuto": "Den här artikeln skrevs av AI utifrån våra egna data och kontrollerades bara automatiskt före publicering. Om du hittar ett fel, <contact>hör av dig</contact>.",
     "aiReviewed": "Den här artikeln skrevs med hjälp av AI och granskades av en person före publicering. Om du hittar ett fel, <contact>hör av dig</contact>.",
     "toc": "Innehåll"
+  },
+  "unsubscribe": {
+    "title": "Avsluta prenumeration",
+    "intro": "Du slutar få {what} för {company}. Andra mejl fortsätter att komma.",
+    "introNoCompany": "Du slutar få {what}. Andra mejl fortsätter att komma.",
+    "confirm": "Avsluta prenumeration",
+    "done": "Klart, prenumerationen är avslutad. Vi skickar inte de här mejlen igen.",
+    "already": "Du har redan avslutat prenumerationen på de här mejlen.",
+    "manage": "Logga in och gå till <link>Inställningar → E-postaviseringar</link> för att ändra andra mejl.",
+    "types": {
+      "invoice_paid": "mejl om betalda fakturor",
+      "invoice_viewed": "mejl om öppnade fakturor",
+      "invoice_overdue": "mejl om förfallna fakturor",
+      "reminder_sent": "mejl om skickade påminnelser",
+      "invoice_sent": "mejl om skickade fakturor",
+      "draft_ready": "mejl om nya utkast att granska",
+      "bank_import": "mejl om import av kontoutdrag",
+      "member_joined": "mejl om nya teammedlemmar",
+      "quote_response": "mejl om svar på offerter",
+      "buyer_details": "mejl om uppgifter som kunder har fyllt i",
+      "weekly_digest": "veckosammanfattningen",
+      "all": "alla valfria e-postaviseringar",
+      "newsletter": "Billantas nyheter om ändringar i skatter och fakturering",
+      "bank_consent": "mejl om att åtkomsten till bankkontot går ut",
+      "vat_filing_due": "mejl om deadlines för momsdeklaration",
+      "feedback_status": "mejl om status för dina idéer och rapporter"
+    },
+    "errors": {
+      "invalid": "Länken är ogiltig eller ofullständig. Försök kopiera hela länken från mejlet.",
+      "unavailable": "Det gick inte att avsluta prenumerationen just nu. Försök igen om en stund."
+    }
   },
   "og": {
     "sections": {
@@ -6322,6 +6676,59 @@
       "classroom_not_teacher": "Bara en godkänd lärare kan göra detta.",
       "not_found": "Hittades inte."
     }
+  },
+  "classroomJoin": {
+    "title": "Gå med i en klass",
+    "notFound": {
+      "title": "Vi hittade inte klassen",
+      "body": "Kontrollera koden eller be läraren om en ny länk.",
+      "retry": "Ange koden igen"
+    },
+    "signedIn": {
+      "title": "Du är inloggad på ditt konto",
+      "body": "Man går med i klasser utan konto. Logga ut eller öppna länken i ett privat fönster."
+    },
+    "heading": "Klass {className}",
+    "ended": "Undervisningen i den här klassen har avslutats. Du kan bara titta på ditt företag.",
+    "closed": "Läraren har stängt anslutningen. Om du redan är med i klassen, använd din personliga kod.",
+    "nickname": "Smeknamn",
+    "nicknameHint": "Använd inte ditt fullständiga namn. Ett smeknamn som läraren känner igen räcker.",
+    "kind": "Vilket företag vill du driva?",
+    "join": "Gå med i klassen",
+    "joining": "Förbereder ditt företag…",
+    "privacy": "Ingen e-post eller lösenord behövs. Företaget är för övning och raderas 30 dagar efter att klassen avslutats.",
+    "privacyLink": "<link>Vad vi sparar och vem som ser det</link>",
+    "haveCode": "Jag är redan med i klassen och har en personlig kod",
+    "personalCode": "Personlig kod",
+    "personalCodeHint": "Du fick koden när du gick med första gången. Om du inte har den, be läraren om en ny.",
+    "reenter": "Fortsätt med mitt företag",
+    "newHere": "Jag är ny här",
+    "done": {
+      "title": "Välkommen, {nickname}!",
+      "body": "Det här är din personliga kod. Skriv upp den: med den kommer du tillbaka till ditt företag på en annan enhet eller efter utloggning.",
+      "copy": "Kopiera koden",
+      "copied": "Koden kopierad.",
+      "continue": "Jag har skrivit upp den, fortsätt"
+    },
+    "errors": {
+      "classroom_not_found": "Vi hittade ingen klass med den här koden.",
+      "classroom_closed": "Anslutningen till klassen är stängd.",
+      "classroom_class_full": "Klassen är full. Säg till läraren.",
+      "classroom_school_full": "Skolan har nått sin elevgräns. Säg till läraren.",
+      "classroom_nickname_taken": "Någon i klassen har redan det smeknamnet. Välj ett annat.",
+      "classroom_invalid_nickname": "Ett smeknamn behöver 2 till 30 tecken: bokstäver, siffror, mellanslag eller punkt.",
+      "classroom_invalid_kind": "Välj en av de erbjudna företagstyperna.",
+      "classroom_reenter_invalid": "Vi känner inte igen den personliga koden. Kontrollera den eller be läraren om en ny.",
+      "classroom_locked_out": "För många försök. Försök igen om en stund.",
+      "classroom_signed_in": "Du är inloggad på ditt konto. Logga ut eller använd ett privat fönster.",
+      "classroom_unavailable": "Anslutningen fungerar inte just nu. Försök igen om en stund.",
+      "rate_limited": "För många försök från det här nätverket. Försök igen om några minuter.",
+      "not_found": "Klasser är inte påslagna.",
+      "forbidden": "Begäran avvisades. Ladda om sidan och försök igen."
+    }
+  },
+  "offline": {
+    "offline": "Offline"
   },
   "schools": {
     "seoTitle": "Billanta för skolor – gratis fakturering i undervisningen",
@@ -7287,8 +7694,58 @@
     },
     "scanOrType": "Skanna, eller ange koden på"
   },
+  "promo": {
+    "signupNote": "Kampanjkoden {code} tillämpas så snart du har skapat ditt företag.",
+    "appliedToast": "Kampanjkoden {code} tillämpad: {benefit}.",
+    "notAppliedToast": "Kampanjkoden kunde inte tillämpas. {reason}",
+    "benefit": {
+      "trial_days": "{count, plural, one {# dag} other {# dagar}} av planen {plan} att prova",
+      "free_months": "{count, plural, one {# månad} other {# månader}} av planen {plan} gratis"
+    },
+    "card": {
+      "title": "Jag har en kampanjkod",
+      "hint": "En kod från ett evenemang, en kreatör eller en skola. Varje företag kan lösa in en.",
+      "label": "Kampanjkod",
+      "placeholder": "t.ex. STARTUP-WEEK",
+      "submit": "Tillämpa",
+      "applied": "Koden {code} tillämpad ({date})"
+    },
+    "errors": {
+      "generic": "Något gick fel. Försök igen.",
+      "promo_invalid": "Koden är ogiltig. Kontrollera att den är rätt skriven.",
+      "promo_expired": "Koden har gått ut.",
+      "promo_used_up": "Koden har nått sin gräns för inlösen.",
+      "promo_already_applied": "Ditt företag har redan löst in en kampanjkod. Koder kan inte kombineras.",
+      "promo_subscription_active": "Företaget betalar med kortabonnemang, så gratismånader kan inte läggas till. Skriv till oss så löser vi det.",
+      "promo_plan_conflict": "Företaget har en annan plan betald. Koden kan lösas in när den perioden är slut.",
+      "promo_rate_limited": "För många försök. Försök igen om en timme.",
+      "forbidden": "Bara företagets ägare eller en administratör kan lösa in en kampanjkod."
+    }
+  },
   "join": {
-    "or": "eller"
+    "metaTitle": "Gå med med en kod",
+    "from": "Inbjudan från {owner}",
+    "fromBillanta": "Inbjudan till Billanta",
+    "title": "Fakturera med Billanta",
+    "benefit": "Den här koden ger dig {benefit}.",
+    "preset": "Vi ställer in appen för din typ av verksamhet: {preset}.",
+    "email": "Fortsätt med e-post",
+    "or": "eller",
+    "try": "Bara prova",
+    "trying": "Förbereder demon…",
+    "tryHint": "Ett exempelföretag, ingen registrering. Koden sparas tills du skapar ett konto.",
+    "remembered": "Vi kommer ihåg koden {code} i 30 dagar.",
+    "haveAccount": "Har du redan ett konto? Logga in.",
+    "signedIn": "Du är inloggad. Koden gäller för företaget du har öppet, om du kan hantera dess abonnemang.",
+    "toDashboard": "Fortsätt till appen",
+    "invalid": "Koden är ogiltig eller har gått ut. Kontrollera att den är rätt skriven.",
+    "form": {
+      "title": "Ange din kod",
+      "hint": "Koden eller lösenfrasen från affischen, bilden eller inbjudan. Stora eller små bokstäver spelar ingen roll.",
+      "label": "Kod",
+      "placeholder": "t.ex. KAVARNA-BRNO",
+      "submit": "Fortsätt"
+    }
   },
   "learnPages": {
     "common": {
@@ -7960,6 +8417,78 @@
         "consent_required": "Samtycke krävs för att prenumerera.",
         "user_not_found": "Kontot hittades inte.",
         "failed": "Det gick inte att spara."
+      }
+    }
+  },
+  "embeds": {
+    "qr": {
+      "title": "QR-betalning",
+      "alt": "QR-kod för betalning",
+      "scan": "Skanna den i din bankapp.",
+      "account": "Konto",
+      "vs": "Variabelsymbol",
+      "message": "Meddelande",
+      "invalid": "Kontonumret i den här länken är ogiltigt."
+    },
+    "vat": {
+      "frameTitle": "Momskalkylator"
+    },
+    "builder": {
+      "tabs": {
+        "badge": "Märke",
+        "qr": "QR-betalning",
+        "pay": "Betalknapp",
+        "vat": "Momskalkylator"
+      },
+      "lang": "Språk",
+      "langs": {
+        "cs": "Tjeckiska",
+        "sk": "Slovakiska",
+        "en": "Engelska"
+      },
+      "theme": "Stil",
+      "light": "Ljus",
+      "dark": "Mörk",
+      "kind": "Märke",
+      "format": "Format",
+      "image": "Bild",
+      "html": "Ren HTML",
+      "account": "Kontonummer eller IBAN",
+      "name": "Betalningsmottagare",
+      "nameHint": "Slovakiska banker (PAY by square) kräver det.",
+      "amount": "Belopp (valfritt)",
+      "currency": "Valuta",
+      "vs": "Variabelsymbol",
+      "message": "Meddelande till mottagaren",
+      "invoice": "Offentlig fakturalänk",
+      "invoiceHint": "Kopiera den från fakturans detaljer (Dela länk).",
+      "invalidAccount": "Kontonumret eller IBAN är ogiltigt.",
+      "needAccount": "Fyll i ett kontonummer för att se förhandsvisningen och koden.",
+      "invalidInvoice": "Det här är ingen offentlig fakturalänk.",
+      "needInvoice": "Klistra in en offentlig fakturalänk för att se knappen och koden.",
+      "preview": "Förhandsvisning",
+      "code": "Kod för din webbplats",
+      "copy": "Kopiera koden",
+      "copied": "Kopierad",
+      "copyFailed": "Det gick inte att kopiera koden.",
+      "keepLink": "Behåll länken under widgeten – det är den som håller widgeten gratis."
+    },
+    "sections": {
+      "settings": {
+        "title": "Märken och widgetar för din webbplats",
+        "description": "Lägg ett märke, en QR-betalning eller en kalkylator på din webbplats. Länkarna innehåller din kod, så registreringar via dem räknas för dig."
+      },
+      "partners": {
+        "title": "Ett märke för din webbplats",
+        "description": "Visa besökarna att du samarbetar med oss. Kopiera bara koden till din webbplats."
+      },
+      "accountants": {
+        "title": "Märket Billanta Partner",
+        "description": "Visa kunderna att du kan appen. Lägg koden i sidfoten på din webbplats eller på sidan med dina tjänster."
+      },
+      "calculator": {
+        "title": "Lägg kalkylatorn på din webbplats",
+        "description": "Skriver du om skatter eller driver du företag? Bädda in momskalkylatorn i en artikel med ett kodstycke, gratis, utan annonser och spårning."
       }
     }
   },
@@ -9111,6 +9640,50 @@
     "privacyBody": "Operatören som anges ovan är personuppgiftsansvarig för dina personuppgifter. Integritetspolicyn förklarar vad vi behandlar och hur du använder dina rättigheter (tillgång, rättelse, radering med mera).",
     "legalTitle": "Juridiska dokument"
   },
+  "vaultPublic": {
+    "integrity": {
+      "title": "Kodkontroll",
+      "lead": "Varje bygge av appen registrerar SHA-256-hashar för krypteringskoden och för filerna som innehåller den.",
+      "sourceHash": "Källfil {path}",
+      "repo": "Offentlig källkod",
+      "chunks": "Filer som din webbläsare läser in",
+      "check": "Kontrollera i den här webbläsaren",
+      "match": "Stämmer",
+      "mismatch": "Stämmer inte",
+      "error": "Det gick inte att ladda ner filen",
+      "loadedHere": "inläst på den här sidan",
+      "missing": "Manifestet är inte tillgängligt än. Det skapas av produktionsbygget.",
+      "honest": "Samma server skickar manifestet och filerna, så en matchning visar bara att manifestet beskriver det som serveras. Den verkliga kontrollen är att jämföra hasharna med ett bygge av den publicerade källkoden.",
+      "download": "Ladda ner källfilen (confidential.ts)"
+    },
+    "demo": {
+      "label": "Skriv valfri mening",
+      "placeholder": "Till exempel: Rådgivning om försäljning av bolaget, 12 timmar",
+      "send": "Kryptera och skicka",
+      "keyNote": "Nyckeln skapas bara för den här sidan och skickas aldrig. Den försvinner när du laddar om.",
+      "typed": "Det du skrev",
+      "typedHint": "Stannar bara i din webbläsare.",
+      "sent": "Det som skickades till servern",
+      "sentHint": "Den exakta kroppen i POST-begäran {path}.",
+      "received": "Det servern fick (HTTP {status})",
+      "receivedHint": "Servern returnerar exakt det den tog emot. Den sparar ingenting.",
+      "open": "Dekryptera här",
+      "openedAs": "Din webbläsare dekrypterade det tillbaka till:",
+      "rateLimited": "För många försök. Vänta några minuter.",
+      "failed": "Begäran misslyckades. Försök igen.",
+      "devtoolsTitle": "Kontrollera själv i webbläsarens verktyg",
+      "devtoolsSteps": [
+        "Tryck F12 (Cmd+Option+I på Mac) och öppna fliken Nätverk.",
+        "Klicka på Kryptera och skicka igen.",
+        "Klicka på begäran ”echo” i listan och öppna Payload och Response.",
+        "Du ser bara en sträng enc:v1:…, inte din mening. Ctrl+F på fliken Nätverk söker i alla begäranden: försök hitta ett ord från din mening."
+      ]
+    },
+    "csp": {
+      "liveTitle": "Den här sidans Content-Security-Policy-huvud, hämtat just nu",
+      "liveMissing": "Det gick inte att läsa huvudet. Du hittar det i webbläsarens verktyg på begäran för den här sidan."
+    }
+  },
   "securityPage": {
     "seoTitle": "Konfidentiellt läge: vad servern ser och inte ser",
     "eyebrow": "Säkerhet",
@@ -9236,6 +9809,13 @@
     "archiveTitle": "Äldre uppdateringar",
     "fallbackSome": "Vissa uppdateringar är inte översatta till ditt språk än, så de visas i originalet.",
     "entryLink": "Länk till den här uppdateringen"
+  },
+  "siteBanner": {
+    "maintenance": "Planerat underhåll {time}. Billanta kan vara otillgängligt en kort stund.",
+    "maintenanceNoTime": "Planerat underhåll pågår. Billanta kan vara otillgängligt en kort stund.",
+    "incident": "Vi har tekniska problem och arbetar på en lösning.",
+    "newFeature": "Det finns något nytt i Billanta. <link>Se vad som har ändrats.</link>",
+    "dismiss": "Stäng meddelandet"
   },
   "nationalEInvoice": {
     "fatturapa": "FatturaPA (Italien)",
