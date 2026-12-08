@@ -11,7 +11,7 @@
  * - `unclear`: the terms don't say who the seller is. Drafts follow the
  *   `direct` reading, with a note that explains the other one.
  */
-export const PAYOUT_PLATFORMS = ["tebex", "builtbybit", "voxel", "herohero", "forendors", "paddle", "gumroad"] as const;
+export const PAYOUT_PLATFORMS = ["tebex", "builtbybit", "voxel", "herohero", "forendors", "paddle", "gumroad", "polar", "fastspring", "googleplay", "appstore"] as const;
 export type PayoutPlatform = (typeof PAYOUT_PLATFORMS)[number];
 
 export const isPayoutPlatform = (v: unknown): v is PayoutPlatform => typeof v === "string" && (PAYOUT_PLATFORMS as readonly string[]).includes(v);
@@ -57,4 +57,12 @@ export const PLATFORMS: Record<PayoutPlatform, PlatformInfo> = {
   paddle: { label: "Paddle", model: "mor", selfBilled: true, party: { legalName: "Paddle.com Market Limited", country: "GB" } },
   // Merchant of record (reseller) since 1 January 2025. The payout report is in USD.
   gumroad: { label: "Gumroad", model: "mor", selfBilled: false, party: { legalName: "Gumroad, Inc.", country: "US" }, defaultCurrency: "USD" },
+  // Merchant of record; it prepares a reverse invoice for each payout in the dashboard.
+  polar: { label: "Polar", model: "mor", selfBilled: true, party: { legalName: "Polar Software, Inc.", country: "US" } },
+  // Reseller; the seller invoices FastSpring for the period from its statements.
+  fastspring: { label: "FastSpring", model: "mor", selfBilled: false, party: { legalName: "Bright Market, LLC (FastSpring)", country: "US" } },
+  // Google sells apps to EU buyers as merchant of record through Google Commerce Limited (Ireland).
+  googleplay: { label: "Google Play", model: "mor", selfBilled: false, party: { legalName: "Google Commerce Limited", country: "IE" } },
+  // Apple is the commissionaire (merchant of record) for EU App Store sales through its Irish company.
+  appstore: { label: "App Store", model: "mor", selfBilled: false, party: { legalName: "Apple Distribution International Ltd", country: "IE" } },
 };

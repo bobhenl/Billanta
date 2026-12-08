@@ -1,0 +1,12 @@
+Description,Transaction Date,Transaction Time,Tax Type,Transaction Type,Refund Type,Product Title,Product id,Product Type,Sku Id,Hardware,Buyer Country,Buyer State,Buyer Postal Code,Buyer Currency,Amount (Buyer Currency),Currency Conversion Rate,Merchant Currency,Amount (Merchant Currency)
+GPA.3300-0000-0000-00001,"Nov 3, 2026",10:00:00 AM PST,,Charge,,Map Pack (Craft),com.example.craft,inapp,map_pack,,DE,,,EUR,4.99,1.000000,EUR,4.99
+GPA.3300-0000-0000-00001,"Nov 3, 2026",10:00:00 AM PST,,Google fee,,Map Pack (Craft),com.example.craft,inapp,map_pack,,DE,,,EUR,-0.63,1.000000,EUR,-0.63
+GPA.3300-0000-0000-00001,"Nov 3, 2026",10:00:00 AM PST,VAT,Tax,,Map Pack (Craft),com.example.craft,inapp,map_pack,,DE,,,EUR,-0.80,1.000000,EUR,-0.80
+GPA.3300-0000-0000-00002,"Nov 9, 2026",10:00:00 AM PST,,Charge,,Pro Plan (Craft),com.example.craft,inapp,pro_plan,,CZ,,,EUR,9.99,1.000000,EUR,9.99
+GPA.3300-0000-0000-00002,"Nov 9, 2026",10:00:00 AM PST,,Google fee,,Pro Plan (Craft),com.example.craft,inapp,pro_plan,,CZ,,,EUR,-1.50,1.000000,EUR,-1.50
+GPA.3300-0000-0000-00002,"Nov 9, 2026",10:00:00 AM PST,VAT,Tax,,Pro Plan (Craft),com.example.craft,inapp,pro_plan,,CZ,,,EUR,-1.73,1.000000,EUR,-1.73
+GPA.3300-0000-0000-00001,"Nov 12, 2026",10:00:00 AM PST,,Charge refund,Full,Map Pack (Craft),com.example.craft,inapp,map_pack,,DE,,,EUR,-4.99,1.000000,EUR,-4.99
+GPA.3300-0000-0000-00001,"Nov 12, 2026",10:00:00 AM PST,,Google fee refund,Full,Map Pack (Craft),com.example.craft,inapp,map_pack,,DE,,,EUR,0.63,1.000000,EUR,0.63
+GPA.3300-0000-0000-00001,"Nov 12, 2026",10:00:00 AM PST,VAT,Tax refund,Full,Map Pack (Craft),com.example.craft,inapp,map_pack,,DE,,,EUR,0.80,1.000000,EUR,0.80
+GPA.3300-0000-0000-00003,"Nov 30, 2026",10:00:00 AM PST,,Charge,,Map Pack (Craft),com.example.craft,inapp,map_pack,,US,,,USD,2.00,1.000000,USD,2.00
+GPA.3300-0000-0000-00003,"Nov 30, 2026",10:00:00 AM PST,,Google fee,,Map Pack (Craft),com.example.craft,inapp,map_pack,,US,,,USD,-0.30,1.000000,USD,-0.30

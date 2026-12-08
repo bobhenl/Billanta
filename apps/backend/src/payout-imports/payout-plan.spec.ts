@@ -91,6 +91,28 @@ describe("buildPayoutPlan", () => {
     expect(plan[0]!.expense).toBeNull();
   });
 
+  it("Polar: a self-billed income at the net with the generic reverse-invoice note", () => {
+    const rows = [row("2026-11-02", "USD", "12.10", "2.10", "0.95", "9.05"), row("2026-11-10", "USD", "-12.10", "-2.10", "-0.40", "-9.60"), row("2026-11-05", "USD", "24.00", "0.00", "1.46", "22.54")];
+    const [group] = buildPayoutPlan("polar", rows, ctx({ vatStatus: "payer" }));
+    expect(group!.income).toMatchObject({ selfBilled: true, amount: "21.99", vatRate: 0, customer: { legalName: "Polar Software, Inc.", country: "US" } });
+    expect(group!.income!.note).toMatch(/^Samofakturace: Polar je obchodník/);
+    expect(group!.income!.noteBelow).toBe("Místo plnění mimo tuzemsko (§ 9 odst. 1 zákona o DPH).");
+    expect(group!.expense).toBeNull();
+  });
+
+  it("Google Play and the App Store: the Irish customer gets reverse charge and the EC Sales List note", () => {
+    const rows = [row("2026-11-03", "EUR", "4.99", "0.80", "0.63", "3.56"), row("2026-11-09", "EUR", "9.99", "1.73", "1.50", "6.76")];
+    const [play] = buildPayoutPlan("googleplay", rows, ctx({ vatStatus: "payer", locale: "en" }));
+    expect(play!.income).toMatchObject({ selfBilled: false, amount: "10.32", vatRate: 0, customer: { legalName: "Google Commerce Limited", country: "IE" } });
+    expect(play!.income!.noteBelow).toBe("Place of supply outside the Czech Republic (Section 9(1) of the VAT Act). Reverse charge: the customer accounts for the VAT.");
+    expect(play!.income!.note).toContain("you invoice it to Google Commerce Limited");
+    expect(play!.income!.note).toContain("EC Sales List");
+
+    const [apple] = buildPayoutPlan("appstore", rows, ctx({ vatStatus: "non_payer", locale: "sk" }));
+    expect(apple!.income).toMatchObject({ vatRate: null, noteBelow: null, customer: { legalName: "Apple Distribution International Ltd" } });
+    expect(apple!.income!.note).not.toContain("súhrnnom hlásení");
+  });
+
   it("Gumroad: an income the creator issues to Gumroad, Inc. at the net, no fee expense", () => {
     const plan = buildPayoutPlan("gumroad", [row("2026-10-02", "USD", "10.00", "0.00", "1.30", "8.70"), row("2026-10-05", "USD", "20.00", "0.00", "2.30", "17.70")], ctx({ locale: "en", vatStatus: "payer" }));
     expect(plan[0]!.income).toMatchObject({ selfBilled: false, amount: "26.40", vatRate: 0, customer: { legalName: "Gumroad, Inc.", country: "US" } });
