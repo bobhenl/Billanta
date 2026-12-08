@@ -1592,6 +1592,227 @@
       "linkFirst": "Susiekite savo Telegram ir siųskite balso žinutes, kurios taps sąskaitų juodraščiais.",
       "securityNote": "Susieti galima tik privačius pokalbius. Kodas galioja 30 minučių, o kiekvienas pokalbis gali priklausyti tik vienai įmonei."
     },
+    "apiKeys": {
+      "title": "API raktai",
+      "description": "Raktai jūsų sistemoms prijungti prie Billanta API.",
+      "back": "Atgal į nustatymus",
+      "empty": "API raktų dar nėra.",
+      "columns": {
+        "name": "Pavadinimas",
+        "prefix": "Raktas",
+        "lastUsed": "Paskutinį kartą naudotas",
+        "created": "Sukurtas",
+        "status": "Būsena"
+      },
+      "neverUsed": "Niekada nenaudotas",
+      "statusActive": "Aktyvus",
+      "statusRevoked": "Atšauktas",
+      "revoke": "Atšaukti",
+      "revoking": "Atšaukiama…",
+      "confirmRevoke": "Atšaukti šį raktą? Viskas, kas jį naudoja, iškart nustos veikti.",
+      "generate": {
+        "button": "Generuoti naują raktą",
+        "title": "Generuoti naują API raktą",
+        "nameLabel": "Pavadinimas",
+        "namePlaceholder": "pvz., Apskaitos sistemos integracija",
+        "nameHint": "Žyma, padėsianti vėliau atpažinti šį raktą – niekam kitam nerodoma.",
+        "cancel": "Atšaukti",
+        "submit": "Generuoti raktą",
+        "generating": "Generuojama…",
+        "readOnly": "Tik skaityti",
+        "readOnlyHint": "Raktas gali tik skaityti duomenis (GET). Kūrimas, keitimas ar trynimas grąžina 403. Tinka ataskaitoms ir integracijoms, kurios nieko nekeičia.",
+        "accessLabel": "Prieiga",
+        "access": {
+          "full": "Skaityti ir rašyti",
+          "fullHint": "Raktas gali skaityti duomenis ir kurti ar redaguoti juodraščius. Nieko negali išrašyti, siųsti ar ištrinti.",
+          "read": "Tik skaityti",
+          "readHint": "Raktas gali tik skaityti duomenis (GET). Kūrimas, keitimas ar trynimas grąžina 403. Tinka ataskaitoms ir integracijoms, kurios nieko nekeičia.",
+          "orders": "Skaityti, rašyti ir išrašyti užsakymų sąskaitas",
+          "ordersHint": "Kaip skaitymas ir rašymas, be to, gali išrašyti sąskaitas už apmokėtus užsakymus (POST /api/v1/invoices/from-order), bet tik įjungus užsakymų išrašymą skiltyje Nustatymai → Prijungtos programėlės."
+        }
+      },
+      "reveal": {
+        "title": "Jūsų naujas API raktas",
+        "warning": "Nukopijuokite šį raktą dabar – vėliau jo nebematysite. Atpažinimui saugoma tik trumpa pradžia.",
+        "copy": "Kopijuoti",
+        "copied": "Nukopijuota",
+        "done": "Atlikta",
+        "download": "Atsisiųsti"
+      },
+      "docsHint": "Naudokite kaip bearer žetoną: antraštė Authorization: Bearer ir jūsų raktas. Kiekvienas galinis taškas aprašytas kūrėjų puslapyje (/developers) ir Swagger žinyne (/api/docs).",
+      "loadError": "Nepavyko įkelti API raktų.",
+      "readOnly": "Raktus kurti ir atšaukti gali tik savininkas arba administratorius.",
+      "listTitle": "Jūsų raktai",
+      "listHint": "Kiekvienas raktas turi prieigos lygį, kurį pasirinkote jį kurdami: tik skaityti, skaityti ir rašyti (tik juodraščiai, be išrašymo, siuntimo ar trynimo) arba dar ir išrašyti sąskaitas už apmokėtus užsakymus. Kiekvienai prijungtai sistemai sukurkite atskirą raktą, kad kiekvieną galėtumėte atšaukti atskirai.",
+      "showRevoked": "Rodyti atšauktus ({count})",
+      "generateFailed": "Nepavyko sukurti rakto",
+      "revokeFailed": "Nepavyko atšaukti rakto",
+      "revoked": "Raktas atšauktas",
+      "usage": {
+        "title": "Kaip naudoti raktą",
+        "hint": "Raktą siųskite tik iš serverio, niekada iš naršyklės ar mobiliosios programėlės, kur jį galėtų perskaityti bet kas.",
+        "description": "Siųskite raktą Authorization antraštėje kaip bearer žetoną. Sąskaitų sąrašo pavyzdys:",
+        "docs": "API dokumentacija (Swagger)"
+      },
+      "readOnlyBadge": "Tik skaityti",
+      "twoFactorRequired": "API raktus galima kurti tik įjungus dviejų veiksnių autentifikavimą.",
+      "planRequired": "Ši funkcija yra aukštesnio plano dalis. Pasirinkite planą skiltyje Planas ir atsiskaitymas.",
+      "mcp": {
+        "linkTitle": "MCP / DI asistentai",
+        "linkDescription": "Prijunkite Claude, Cursor ar kitą DI asistentą prie Billanta su API raktu.",
+        "title": "MCP / DI asistentai",
+        "description": "Per MCP DI asistentas gali skaityti jūsų Billanta duomenis ir ruošti juodraščius. Jam tereikia API rakto.",
+        "backToKeys": "Atgal į API raktus",
+        "url": {
+          "title": "MCP serverio URL",
+          "description": "Duokite šį URL savo asistentui. Raktas dedamas į Authorization antraštę."
+        },
+        "step1": {
+          "title": "Sukurkite API raktą",
+          "body": "Sugeneruokite naują raktą skiltyje API raktai. Jei asistentas turi tik skaityti ir atsakinėti į klausimus, pažymėkite „Tik skaityti“. Kontaktams, sąskaitų juodraščiams ir išlaidoms kurti reikia rakto su skaitymo ir rašymo teise.",
+          "link": "Eiti į API raktus"
+        },
+        "step2": {
+          "title": "Prijunkite asistentą",
+          "claudeCode": "Claude Code: paleiskite šią komandą terminale ir vietoj sk_live_... įrašykite savo raktą",
+          "desktop": "Claude Desktop, Cursor ir kiti: pridėkite šį įrašą į MCP serverio konfigūraciją. Raktas įrašomas tik į kintamąjį BILLANTA_API_KEY.",
+          "desktopHint": "Claude Desktop konfigūracija yra Settings → Developer → Edit config, Cursor – Settings → MCP. Išsaugoję paleiskite programą iš naujo. mcp-remote atsisiunčia npx, todėl turi būti įdiegtas Node.js."
+        },
+        "step3": {
+          "title": "Išbandykite",
+          "body": "Paklauskite, pavyzdžiui: „Kurios sąskaitos pradelstos?“ arba „Parenkite sąskaitos juodraštį Novák s.r.o. už 10 valandų konsultacijų.“ Juodraštį rasite tarp savo sąskaitų su būsena „Laukia peržiūros“."
+        },
+        "can": {
+          "title": "Ką asistentas gali",
+          "read": "Skaityti sąskaitas, kontaktus, išlaidas, banko operacijas ir apžvalgos suvestinę.",
+          "contacts": "Kurti ir redaguoti kontaktus bei ieškoti įmonės verslo registre.",
+          "drafts": "Parengti ar redaguoti sąskaitos juodraštį. Juodraštis laukia jūsų peržiūros.",
+          "expenses": "Įrašyti išlaidą, kurią patikrinsite.",
+          "settings": "Redaguoti pagrindinius įmonės duomenis ir sąskaitų nustatymus, pvz., apmokėjimo terminą ar numerių formatus."
+        },
+        "cannot": {
+          "title": "Ko asistentas negali",
+          "issue": "Išrašyti ar išsiųsti sąskaitos arba pažymėti jos kaip išsiųstos. Tai visada darote patys programėlėje.",
+          "bank": "Keisti banko sąskaitos, mokėjimo duomenų ar el. pašto, iš kurio siunčiamos sąskaitos.",
+          "delete": "Ką nors ištrinti.",
+          "admin": "Tvarkyti API raktų, komandos, atsiskaitymo ar webhook."
+        },
+        "security": {
+          "title": "Su raktu elkitės kaip su slaptažodžiu",
+          "body": "Kiekvienas, turintis jūsų raktą, mato jūsų įmonės duomenis. Nelaikykite jo bendrinamuose failuose ar repozitorijose. Jei nutekėtų, iškart atšaukite jį skiltyje API raktai ir sukurkite naują."
+        }
+      },
+      "ordersBadge": "išrašo užsakymų sąskaitas"
+    },
+    "backup": {
+      "title": "Atsarginių kopijų vietos",
+      "description": "Kur automatiškai kuriamos jūsų įmonės duomenų atsarginės kopijos.",
+      "empty": "Atsarginių kopijų vietų dar nenustatyta.",
+      "addTitle": "Pridėti atsarginių kopijų vietą",
+      "columns": {
+        "schedule": "Tvarkaraštis",
+        "lastRun": "Paskutinis vykdymas"
+      },
+      "typeGoogleDrive": "Google Drive",
+      "typeWebhook": "Webhook",
+      "typeLocal": "Vietinis atsisiuntimas",
+      "scheduleDaily": "Kasdien",
+      "scheduleWeekly": "Kas savaitę",
+      "scheduleManual": "Rankiniu būdu",
+      "neverRun": "Dar nevykdyta",
+      "statusActive": "Aktyvi",
+      "statusInactive": "Neaktyvi",
+      "lastRunSuccess": "Pavyko",
+      "lastRunFailed": "Nepavyko",
+      "runNow": "Vykdyti dabar",
+      "runningNow": "Vykdoma…",
+      "delete": "Ištrinti",
+      "deleting": "Trinama…",
+      "confirmDelete": "Ištrinti šią atsarginių kopijų vietą? Kartu ištrinama jos vykdymo istorija.",
+      "connectGoogleDrive": {
+        "button": "Prijungti Google Drive",
+        "connecting": "Nukreipiama į Google…",
+        "connectedBanner": "Google Drive sėkmingai prijungtas.",
+        "errorBanner": "Nepavyko prijungti Google Drive: {error}",
+        "description": "Į aplanką jūsų Google Drive. Billanta mato tik savo sukurtus failus.",
+        "unavailable": "Šiame serveryje Google Drive nenustatytas."
+      },
+      "addLocal": {
+        "button": "Pridėti vietinį atsisiuntimą",
+        "description": "Atsisiunčiamas failas, vykdomas rankiniu būdu.",
+        "adding": "Pridedama…"
+      },
+      "addWebhook": {
+        "button": "Pridėti webhook",
+        "title": "Pridėti webhook vietą",
+        "description": "Siunčia duomenis kaip pasirašytą JSON į jūsų URL.",
+        "urlLabel": "Webhook URL",
+        "urlPlaceholder": "https://example.com/faktur-webhook",
+        "urlHint": "Duomenys šiuo adresu siunčiami POST kaip pasirašytas JSON (antraštė X-Faktur-Signature).",
+        "scheduleLabel": "Tvarkaraštis",
+        "cancel": "Atšaukti",
+        "submit": "Pridėti",
+        "submitting": "Pridedama…"
+      },
+      "reveal": {
+        "title": "Webhook pasirašymo paslaptis",
+        "warning": "Nukopijuokite šią paslaptį dabar – vėliau jos nebematysite. Naudokite ją X-Faktur-Signature antraštei patikrinti.",
+        "copy": "Kopijuoti",
+        "copied": "Nukopijuota",
+        "done": "Atlikta",
+        "download": "Atsisiųsti"
+      },
+      "runDone": "Atsarginė kopija sukurta.",
+      "runFailed": "Atsarginės kopijos sukurti nepavyko.",
+      "pause": "Pristabdyti",
+      "resume": "Tęsti",
+      "ownerOnly": "Atsargines kopijas nustatyti gali tik įmonės savininkas.",
+      "loadError": "Nepavyko įkelti atsarginių kopijų vietų.",
+      "typeSftp": "SFTP serveris",
+      "sftpFingerprint": "Serverio raktas: {fingerprint}",
+      "sftpFingerprintPending": "Serverio raktas patikrinamas per pirmą atsarginę kopiją",
+      "addSftp": {
+        "button": "Pridėti SFTP serverį",
+        "description": "Į jūsų serverį, NAS ar prieglobą. Pasirinktinai užšifruota.",
+        "title": "Naujas SFTP serveris",
+        "hint": "Billanta jungiasi tik atsarginei kopijai: įkelia billanta-zaloha-…db ir atsijungia. Be slaptažodžio sugeneruojame savo SSH raktą, kurį autorizuojate serveryje. Serverio raktas įsimenamas per pirmą prisijungimą, o pakitęs raktas sustabdo atsarginę kopiją.",
+        "host": "Serveris",
+        "port": "Prievadas",
+        "username": "Naudotojas",
+        "path": "Aplankas",
+        "pathHint": "Santykinis kelias skaičiuojamas nuo naudotojo namų aplanko. Trūkstamas aplankas sukuriamas.",
+        "password": "Slaptažodis (neprivaloma)",
+        "passwordHint": "Rekomenduojame palikti tuščią ir naudoti raktą, rodomą išsaugojus. Slaptažodžiai saugomi užšifruoti."
+      },
+      "sftpKey": {
+        "title": "Autorizuokite šį raktą serveryje",
+        "instructions": "Pridėkite eilutę į naudotojo ~/.ssh/authorized_keys serveryje. Tai tik viešoji dalis; privatusis raktas lieka užšifruotas pas mus.",
+        "later": "Raktą bet kada vėl parodysite iš lentelės (SSH raktas).",
+        "show": "SSH raktas"
+      },
+      "encryption": {
+        "button": "Šifravimas",
+        "title": "Atsarginių kopijų failų šifravimas",
+        "hint": "Failai užšifruojami age (age-encryption.org) prieš paliekant Billanta, todėl nei serverio administratorius, nei Google be jūsų rakto ar slaptafrazės jų neperskaitys. Nepameskite jų – be jų atsarginės kopijos atkurti nepavyks.",
+        "mode": {
+          "none": "Be šifravimo",
+          "key": "age viešasis raktas",
+          "passphrase": "Slaptafrazė"
+        },
+        "keyLabel": "Viešasis raktas (age1…)",
+        "keyHint": "Sukurkite raktą komanda age-keygen -o klic.txt. Čia įklijuokite tik eilutę „public key: age1…“, o klic.txt pasilikite sau.",
+        "passphraseLabel": "Atsarginių kopijų slaptafrazė",
+        "passphraseHint": "Ne mažiau kaip 12 simbolių. Ji saugoma užšifruota, kad atsarginės kopijos būtų šifruojamos automatiškai, ir daugiau niekada nerodoma.",
+        "decryptKey": "Iššifruoti:",
+        "decryptPassphrase": "Iššifruoti:",
+        "save": "Išsaugoti",
+        "saving": "Išsaugoma…",
+        "saved": "Šifravimas išsaugotas.",
+        "badgeKey": "Užšifruota raktu",
+        "badgePassphrase": "Užšifruota slaptafraze"
+      },
+      "twoFactorRequired": "Atsarginių kopijų vietas galima prijungti tik įjungus dviejų veiksnių autentifikavimą."
+    },
     "ai": {
       "title": "DI",
       "lead": "Kas valdo sąskaitų užpildymą ir kitas DI funkcijas.",
