@@ -15,8 +15,9 @@ import { Link } from '@/i18n/navigation';
 export function GuestAccountCta() {
   const t = useTranslations('guestInvoice.account');
   const { status } = useSession();
-  if (status === 'loading') return <div className="mt-4 h-5" aria-hidden="true" />;
 
+  // While the session loads (and in the static HTML) the visitor's line shows: most people here have no
+  // account, and a fixed-height placeholder moved the form down once the line wrapped on a phone.
   if (status === 'authenticated') {
     return (
       <div className="mt-6 flex flex-col gap-3 rounded-xl border border-border bg-card p-4 sm:flex-row sm:items-center sm:justify-between">

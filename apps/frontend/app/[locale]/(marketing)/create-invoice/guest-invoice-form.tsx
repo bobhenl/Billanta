@@ -122,8 +122,11 @@ function writeStorage(key: string, value: unknown) {
   }
 }
 
-/** `dictate`: the /dictate-invoice share page, where the voice fill is the whole point. */
-export function GuestInvoiceForm({ dictate = false }: { dictate?: boolean }) {
+/**
+ * `dictate`: the /dictate-invoice share page, where the voice fill is the whole point.
+ * `openCountries`: the pack countries the server rendered with, so the country buttons do not grow after load.
+ */
+export function GuestInvoiceForm({ dictate = false, openCountries }: { dictate?: boolean; openCountries?: string[] }) {
   const t = useTranslations('guestInvoice');
   const tDemo = useTranslations('demo');
   const locale = useLocale();
@@ -140,7 +143,7 @@ export function GuestInvoiceForm({ dictate = false }: { dictate?: boolean }) {
   // CZ / SK, or a pack country this deployment opened (EXTRA_COUNTRIES, asked from the browser: the page is static).
   const [sellerCountry, setSellerCountry] = useState<string>(locale === 'sk' ? 'SK' : 'CZ');
   const countryTouched = useRef(false);
-  const { open: packCountries, loaded: packsLoaded } = useOpenCountries();
+  const { open: packCountries, loaded: packsLoaded } = useOpenCountries(openCountries);
   // The site's country (the header pick, else the CDN guess); null until the browser knows it.
   const siteCountry = useMarketingCountry(locale === 'sk' ? 'SK' : 'CZ').chosen;
   const [currency, setCurrency] = useState(locale === 'sk' ? 'EUR' : 'CZK');

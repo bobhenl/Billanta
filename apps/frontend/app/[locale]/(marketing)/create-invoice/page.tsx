@@ -4,7 +4,12 @@ import { jsonLd, publicPageMetadata } from '@/lib/seo';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 import { GuestAccountCta } from '@/components/account-cta';
 import { FaqList, faqLd } from '@/components/segment-page';
+import { openPackCountries } from '@/lib/open-countries';
 import { GuestInvoiceForm } from './guest-invoice-form';
+
+// Like the homepage: rebuilt at run time, so the country buttons come with the deployment's open
+// countries (EXTRA_COUNTRIES is a run-time value) instead of appearing after load and pushing the form down.
+export const revalidate = 3600;
 
 /**
  * Public "invoice without registration" tool: a full invoice form whose PDF
@@ -49,7 +54,7 @@ export default async function GuestInvoicePage({ params }: { params: Promise<{ l
           never record what visitors type here: names, addresses, amounts,
           the AI prompt. data-clarity-mask hides the whole subtree. */}
       <div data-clarity-mask="true">
-        <GuestInvoiceForm />
+        <GuestInvoiceForm openCountries={openPackCountries()} />
       </div>
       <FaqList title={t('faq.title')} faq={faq} />
     </section>

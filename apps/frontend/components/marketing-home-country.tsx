@@ -39,10 +39,13 @@ export function HomeFeatures(props: Props) {
   const { f } = useFacts(props);
   return (
     <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {homeFeatureKeys(f).map((key) => {
+      {homeFeatureKeys(f).map((key, slot) => {
         const FeatureIcon = ICONS[key];
         return (
-          <li key={key} className="flex gap-3 rounded-xl border border-border bg-card p-4">
+          // Keyed by slot, not feature: when the visitor's country swaps a feature out after hydration,
+          // the cards keep their place and only their text changes, instead of React moving them around
+          // the grid (a layout shift).
+          <li key={slot} className="flex gap-3 rounded-xl border border-border bg-card p-4">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
               <FeatureIcon className="h-4 w-4" aria-hidden="true" />
             </span>

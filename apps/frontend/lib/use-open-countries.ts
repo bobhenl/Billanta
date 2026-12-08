@@ -10,10 +10,12 @@ let cached: Promise<OpenCountries> | null = null;
 /**
  * The pack countries this deployment opened (EXTRA_COUNTRIES), for the
  * static public pages. Empty until it loads, and on any error, so the page
- * falls back to the CZ / SK content it always had.
+ * falls back to the CZ / SK content it always had. `initial`: the list a
+ * revalidated page already rendered with on the server, so the first paint
+ * matches what the fetch brings and nothing moves when it lands.
  */
-export function useOpenCountries(): OpenCountries & { loaded: boolean } {
-  const [state, setState] = useState<OpenCountries & { loaded: boolean }>({ ...EMPTY, loaded: false });
+export function useOpenCountries(initial?: string[]): OpenCountries & { loaded: boolean } {
+  const [state, setState] = useState<OpenCountries & { loaded: boolean }>({ ...EMPTY, open: initial ?? [], loaded: false });
   useEffect(() => {
     cached ??= fetch('/api/public/countries')
       .then((r) => (r.ok ? (r.json() as Promise<OpenCountries>) : EMPTY))
