@@ -4635,7 +4635,7 @@
     }
   },
   "legal": {
-    "updated": "In vigore dal: 07/12/2026",
+    "updated": "In vigore dal: 09/12/2026",
     "operator": "Billanta, Příkop 843/4, 602 00 Brno, Repubblica Ceca, e-mail hello@billanta.com",
     "toc": "Indice",
     "related": "Documenti correlati",
@@ -4849,6 +4849,8 @@
             "Hosting e database: OVHcloud (OVH Hosting Inc.), un server virtuale in un data center in Canada. Il Canada è coperto da una decisione di adeguatezza della Commissione europea, vedi la sezione 5.",
             "Resend: invio di e-mail (fatture, solleciti, verifica dell’account).",
             "Stripe e GoPay: pagamenti degli abbonamenti. I dati delle carte sono trattati solo da questi gateway; Billanta non li vede mai.",
+            "Cloudflare (Cloudflare, Inc.): la rete davanti al sito web. Protegge il sito dagli attacchi, memorizza in cache le pagine pubbliche e controlla i moduli contro i bot (Turnstile). Tutto il traffico del sito, compresi gli indirizzi IP, passa attraverso di essa. Cloudflare è certificata nell'ambito dell'EU–US Data Privacy Framework.",
+            "Paddle (Paddle.com Market Ltd, Regno Unito): rivenditore e Merchant of Record per gli ordini pagati nel checkout Paddle. Paddle riceve il nome di fatturazione, l'e-mail, il paese e i dati di pagamento e li tratta come titolare autonomo secondo la propria informativa privacy. Per il Regno Unito vale una decisione di adeguatezza della Commissione europea.",
             "Anthropic: bozze di fattura con IA da testi e immagini. OpenAI: trascrizione dei messaggi vocali in testo. Entrambi solo quando l’utente usa una funzione di IA.",
             "Google: accesso con Google e backup sul Google Drive dell’utente, solo se l’utente li attiva.",
             "Telegram e Meta (WhatsApp): solo se l’utente collega il proprio account a un’app di chat.",

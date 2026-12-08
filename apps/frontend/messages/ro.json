@@ -4635,7 +4635,7 @@
     }
   },
   "legal": {
-    "updated": "În vigoare de la: 07.12.2026",
+    "updated": "În vigoare de la: 09.12.2026",
     "operator": "Billanta, Příkop 843/4, 602 00 Brno, Republica Cehă, e-mail hello@billanta.com",
     "toc": "Cuprins",
     "related": "Documente conexe",
@@ -4849,6 +4849,8 @@
             "Găzduire și bază de date: OVHcloud (OVH Hosting Inc.), un server virtual într-un centru de date din Canada. Pentru Canada există o decizie de adecvare a Comisiei Europene, vedeți secțiunea 5.",
             "Resend: trimiterea e-mailurilor (facturi, remindere, verificarea contului).",
             "Stripe și GoPay: plățile pentru abonament. Datele cardului sunt prelucrate doar de aceste procesatoare de plăți; Billanta nu le vede niciodată.",
+            "Cloudflare (Cloudflare, Inc.): rețeaua prin care funcționează site-ul. Protejează site-ul de atacuri, păstrează paginile publice în cache și verifică formularele împotriva roboților (Turnstile). Tot traficul site-ului, inclusiv adresele IP, trece prin ea. Cloudflare este certificată în cadrul EU–US Data Privacy Framework.",
+            "Paddle (Paddle.com Market Ltd, Regatul Unit): revânzător și Merchant of Record pentru comenzile plătite în casa de plată Paddle. Paddle primește numele de facturare, e-mailul, țara și datele de plată și le prelucrează ca operator independent, conform propriei politici de confidențialitate. Pentru Regatul Unit există o decizie de adecvare a Comisiei Europene.",
             "Anthropic: ciorne de facturi generate de AI din text și imagini. OpenAI: transcrierea mesajelor vocale în text. Ambele doar când utilizatorul folosește o funcție AI.",
             "Google: autentificare cu Google și backup în propriul Google Drive al utilizatorului, doar dacă utilizatorul le activează.",
             "Telegram și Meta (WhatsApp): doar dacă utilizatorul își conectează contul la o aplicație de chat.",

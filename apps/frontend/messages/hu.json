@@ -4635,7 +4635,7 @@
     }
   },
   "legal": {
-    "updated": "Hatályos: 2026. 12. 07-től",
+    "updated": "Hatályos: 2026. 12. 09-től",
     "operator": "Billanta, Příkop 843/4, 602 00 Brno, Csehország, e-mail hello@billanta.com",
     "toc": "Tartalom",
     "related": "Kapcsolódó dokumentumok",
@@ -4849,6 +4849,8 @@
             "Tárhely és adatbázis: OVHcloud (OVH Hosting Inc.), virtuális szerver egy kanadai adatközpontban. Kanadára az Európai Bizottság megfelelőségi határozata vonatkozik, lásd az 5. pontot.",
             "Resend: e-mailek küldése (számlák, emlékeztetők, fiókellenőrzés).",
             "Stripe és GoPay: előfizetési díjak fizetése. A kártyaadatokat kizárólag ezek a fizetési kapuk kezelik; a Billanta soha nem látja őket.",
+            "Cloudflare (Cloudflare, Inc.): a hálózat, amelyen keresztül a weboldal fut. Védi az oldalt a támadásoktól, gyorsítótárazza a nyilvános oldalakat, és ellenőrzi az űrlapokat robotok ellen (Turnstile). A weboldal teljes forgalma, az IP-címeket is beleértve, rajta halad át. A Cloudflare rendelkezik EU–US Data Privacy Framework tanúsítással.",
+            "Paddle (Paddle.com Market Ltd, Egyesült Királyság): viszonteladó és Merchant of Record a Paddle pénztárban fizetett rendeléseknél. A Paddle megkapja a számlázási nevet, az e-mail-címet, az országot és a fizetési adatokat, és ezeket önálló adatkezelőként, saját adatvédelmi tájékoztatója szerint kezeli. Az Egyesült Királyságra az Európai Bizottság megfelelőségi határozata vonatkozik.",
             "Anthropic: AI-alapú számlapiszkozatok szövegből és képekből. OpenAI: hangüzenetek szöveggé alakítása. Mindkettő csak akkor, ha a felhasználó AI-funkciót használ.",
             "Google: bejelentkezés Google-fiókkal és mentés a felhasználó saját Google Drive-jára, csak ha a felhasználó bekapcsolja.",
             "Telegram és Meta (WhatsApp): csak ha a felhasználó csevegőalkalmazáshoz kapcsolja a fiókját.",

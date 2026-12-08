@@ -6627,7 +6627,7 @@
       "title": "Kasutustingimused",
       "intro": "Billanta arveldusteenuse kasutustingimused. Teenus on mõeldud ainult ettevõtetele (B2B). Haldaja vastutus on piiratud, vt punkt 10."
     },
-    "updated": "Kehtib alates: 7. detsember 2026",
+    "updated": "Kehtib alates: 9. detsember 2026",
     "operator": "Billanta, Příkop 843/4, 602 00 Brno, Tšehhi Vabariik, e-post hello@billanta.com",
     "toc": "Sisukord",
     "related": "Seotud dokumendid",
@@ -6669,6 +6669,8 @@
             "Majutus ja andmebaas: OVHcloud (OVH Hosting Inc.), virtuaalserver Kanada andmekeskuses. Kanada kohta on Euroopa Komisjoni kaitse piisavuse otsus, vt punkt 5.",
             "Resend: e-kirjade saatmine (arved, meeldetuletused, konto kinnitamine).",
             "Stripe ja GoPay: tellimuse maksed. Kaardiandmeid töötlevad ainult need makselahendused; Billanta neid kunagi ei näe.",
+            "Cloudflare (Cloudflare, Inc.): võrk, mille kaudu veebisait töötab. See kaitseb saiti rünnakute eest, hoiab avalikke lehti vahemälus ja kontrollib vorme robotite suhtes (Turnstile). Kogu saidi liiklus, sh IP-aadressid, läbib selle. Cloudflare on sertifitseeritud EU–US Data Privacy Frameworki alusel.",
+            "Paddle (Paddle.com Market Ltd, Ühendkuningriik): edasimüüja ja Merchant of Record Paddle'i kassas makstud tellimuste puhul. Paddle saab arveldusnime, e-posti, riigi ja makseandmed ning töötleb neid iseseisva vastutava töötlejana oma privaatsusteate alusel. Ühendkuningriigi kohta kehtib Euroopa Komisjoni piisavusotsus.",
             "Anthropic: AI arvemustandid tekstist ja piltidest. OpenAI: häälsõnumite tekstiks transkribeerimine. Mõlemad ainult siis, kui kasutaja kasutab AI-funktsiooni.",
             "Google: Google'iga sisselogimine ja varukoopiad kasutaja enda Google Drive'i, ainult kui kasutaja need sisse lülitab.",
             "Telegram ja Meta (WhatsApp): ainult kui kasutaja ühendab oma konto vestlusrakendusega.",

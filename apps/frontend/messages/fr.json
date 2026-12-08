@@ -4635,7 +4635,7 @@
     }
   },
   "legal": {
-    "updated": "En vigueur à partir du : 07/12/2026",
+    "updated": "En vigueur à partir du : 09/12/2026",
     "operator": "Billanta, Příkop 843/4, 602 00 Brno, République tchèque, e-mail hello@billanta.com",
     "toc": "Sommaire",
     "related": "Documents associés",
@@ -4849,6 +4849,8 @@
             "Hébergement et base de données : OVHcloud (OVH Hosting Inc.), un serveur virtuel dans un centre de données au Canada. Le Canada bénéficie d’une décision d’adéquation de la Commission européenne, voir l’article 5.",
             "Resend : envoi d’e-mails (factures, relances, vérification du compte).",
             "Stripe et GoPay : paiement des abonnements. Les données de carte sont traitées uniquement par ces passerelles ; Billanta ne les voit jamais.",
+            "Cloudflare (Cloudflare, Inc.) : le réseau placé devant le site. Il protège le site contre les attaques, met en cache les pages publiques et vérifie les formulaires contre les robots (Turnstile). Tout le trafic du site, y compris les adresses IP, passe par lui. Cloudflare est certifié au titre du EU–US Data Privacy Framework.",
+            "Paddle (Paddle.com Market Ltd, Royaume-Uni) : revendeur et Merchant of Record pour les commandes payées dans le checkout Paddle. Paddle reçoit le nom de facturation, l'e-mail, le pays et les données de paiement et les traite en tant que responsable de traitement indépendant, selon sa propre politique de confidentialité. Le Royaume-Uni bénéficie d'une décision d'adéquation de la Commission européenne.",
             "Anthropic : brouillons de facture par IA à partir de textes et d’images. OpenAI : transcription des messages vocaux en texte. Les deux uniquement lorsque l’utilisateur utilise une fonction d’IA.",
             "Google : connexion avec Google et sauvegardes sur le Google Drive propre de l’utilisateur, seulement si l’utilisateur les active.",
             "Telegram et Meta (WhatsApp) : uniquement si l’utilisateur associe son compte à une application de messagerie.",

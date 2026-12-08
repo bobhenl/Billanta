@@ -4565,7 +4565,7 @@
     }
   },
   "legal": {
-    "updated": "施行日：2026年12月7日",
+    "updated": "施行日：2026年12月9日",
     "operator": "Billanta, Příkop 843/4, 602 00 Brno, チェコ共和国, メール hello@billanta.com",
     "toc": "目次",
     "related": "関連文書",
@@ -4787,6 +4787,8 @@
             "ホスティングとデータベース：OVHcloud（OVH Hosting Inc.）、カナダのデータセンターにある仮想サーバー。カナダは欧州委員会の十分性認定の対象です。第5条をご参照ください。",
             "Resend：メールの送信（請求書、リマインダー、アカウントの確認）。",
             "Stripe と GoPay：サブスクリプションの支払い。カード情報はこれらの決済ゲートウェイのみが処理し、Billanta がそれを見ることはありません。",
+            "Cloudflare（Cloudflare, Inc.）：ウェブサイトの前段にあるネットワークです。サイトを攻撃から守り、公開ページをキャッシュし、フォームをボットからチェックします（Turnstile）。IPアドレスを含むサイトへのすべての通信がここを通ります。CloudflareはEU–US Data Privacy Frameworkの認証を受けています。",
+            "Paddle（Paddle.com Market Ltd、英国）：Paddleのチェックアウトで支払われた注文の再販業者兼Merchant of Recordです。Paddleは請求先の氏名、メールアドレス、国、支払い情報を受け取り、自社のプライバシーポリシーに基づき独立した管理者として処理します。英国については欧州委員会の十分性認定があります。",
             "Anthropic：テキストと画像からの AI による請求書の下書き作成。OpenAI：音声メッセージのテキストへの書き起こし。いずれもユーザーが AI 機能を使用した場合のみです。",
             "Google：Google でのログインと、ユーザー自身の Google Drive へのバックアップ。ユーザーが有効にした場合のみです。",
             "Telegram と Meta（WhatsApp）：ユーザーがアカウントをチャットアプリと連携した場合のみです。",

@@ -4635,7 +4635,7 @@
     }
   },
   "legal": {
-    "updated": "Voimassa alkaen: 7. joulukuuta 2026",
+    "updated": "Voimassa alkaen: 9. joulukuuta 2026",
     "operator": "Billanta, Příkop 843/4, 602 00 Brno, Tšekki, sähköposti hello@billanta.com",
     "toc": "Sisällys",
     "related": "Liittyvät asiakirjat",
@@ -4857,6 +4857,8 @@
             "Palvelinympäristö ja tietokanta: OVHcloud (OVH Hosting Inc.), virtuaalipalvelin kanadalaisessa datakeskuksessa. Kanadaa koskee Euroopan komission tietosuojan riittävyyttä koskeva päätös, ks. kohta 5.",
             "Resend: sähköpostien lähettäminen (laskut, muistutukset, tilin vahvistus).",
             "Stripe ja GoPay: tilausmaksut. Korttitietoja käsittelevät vain nämä maksunvälittäjät; Billanta ei näe niitä koskaan.",
+            "Cloudflare (Cloudflare, Inc.): verkko verkkosivuston edessä. Se suojaa sivustoa hyökkäyksiltä, tallentaa julkiset sivut välimuistiin ja tarkistaa lomakkeet bottien varalta (Turnstile). Kaikki sivuston liikenne IP-osoitteineen kulkee sen kautta. Cloudflare on sertifioitu EU–US Data Privacy Frameworkin mukaisesti.",
+            "Paddle (Paddle.com Market Ltd, Yhdistynyt kuningaskunta): jälleenmyyjä ja Merchant of Record Paddlen kassalla maksetuissa tilauksissa. Paddle saa laskutusnimen, sähköpostin, maan ja maksutiedot ja käsittelee niitä itsenäisenä rekisterinpitäjänä oman tietosuojaselosteensa mukaisesti. Yhdistyneestä kuningaskunnasta on Euroopan komission tietosuojan riittävyyttä koskeva päätös.",
             "Anthropic: tekoälyn laatimat laskuluonnokset tekstistä ja kuvista. OpenAI: ääniviestien litterointi tekstiksi. Molemmat vain, kun käyttäjä käyttää tekoälyominaisuutta.",
             "Google: Google-kirjautuminen ja varmuuskopiot käyttäjän omaan Google Driveen, vain jos käyttäjä ottaa ne käyttöön.",
             "Telegram ja Meta (WhatsApp): vain jos käyttäjä yhdistää tilinsä viestisovellukseen.",

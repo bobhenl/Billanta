@@ -4636,7 +4636,7 @@
     }
   },
   "legal": {
-    "updated": "Účinné od: 7. 12. 2026",
+    "updated": "Účinné od: 9. 12. 2026",
     "operator": "Billanta, Příkop 843/4, 602 00 Brno, Česká republika, e-mail hello@billanta.com",
     "toc": "Obsah",
     "related": "Súvisiace dokumenty",
@@ -4858,6 +4858,8 @@
             "Hosting a databáza: OVHcloud (OVH Hosting Inc.), virtuálny server v dátovom centre v Kanade. Pre Kanadu platí rozhodnutie Európskej komisie o primeranej ochrane, pozri článok 5.",
             "Resend: odosielanie e-mailov (faktúry, upomienky, overenie účtu).",
             "Stripe a GoPay: platby predplatného. Údaje o platobných kartách spracúvajú len tieto brány, Billanta ich nevidí.",
+            "Cloudflare (Cloudflare, Inc.): sieť, cez ktorú web beží. Chráni ho pred útokmi, ukladá verejné stránky do vyrovnávacej pamäte a kontroluje formuláre proti robotom (Turnstile). Prechádza ňou všetka prevádzka webu vrátane IP adries. Cloudflare je certifikovaný v rámci EU–US Data Privacy Framework.",
+            "Paddle (Paddle.com Market Ltd, Spojené kráľovstvo): predajca a obchodník (Merchant of Record) pri objednávkach zaplatených v pokladni Paddle. Dostáva fakturačné meno, e-mail, krajinu a platobné údaje a spracúva ich ako samostatný prevádzkovateľ podľa vlastných zásad ochrany osobných údajov. Pre Spojené kráľovstvo platí rozhodnutie Európskej komisie o primeranej ochrane.",
             "Anthropic: AI návrhy faktúr z textu a obrázkov. OpenAI: prepis hlasových správ na text. Oboje len vtedy, keď používateľ AI funkciu použije.",
             "Google: prihlásenie cez Google a zálohy na vlastný Google Disk používateľa, len ak ich používateľ zapne.",
             "Telegram a Meta (WhatsApp): len ak používateľ prepojí účet s chatovou aplikáciou.",

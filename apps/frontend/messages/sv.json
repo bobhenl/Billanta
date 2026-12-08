@@ -4635,7 +4635,7 @@
     }
   },
   "legal": {
-    "updated": "Gäller från: 7 december 2026",
+    "updated": "Gäller från: 9 december 2026",
     "operator": "Billanta, Příkop 843/4, 602 00 Brno, Tjeckien, e-post hello@billanta.com",
     "toc": "Innehåll",
     "related": "Relaterade dokument",
@@ -4857,6 +4857,8 @@
             "Hosting och databas: OVHcloud (OVH Hosting Inc.), en virtuell server i ett datacenter i Kanada. Kanada omfattas av ett beslut om adekvat skyddsnivå från Europeiska kommissionen, se avsnitt 5.",
             "Resend: utskick av e-post (fakturor, påminnelser, kontoverifiering).",
             "Stripe och GoPay: betalningar för abonnemang. Kortuppgifter behandlas endast av dessa betalningsleverantörer; Billanta ser dem aldrig.",
+            "Cloudflare (Cloudflare, Inc.): nätverket framför webbplatsen. Det skyddar webbplatsen mot attacker, cachar offentliga sidor och kontrollerar formulär mot bottar (Turnstile). All trafik till webbplatsen, inklusive IP-adresser, går genom det. Cloudflare är certifierat enligt EU–US Data Privacy Framework.",
+            "Paddle (Paddle.com Market Ltd, Storbritannien): återförsäljare och Merchant of Record för beställningar som betalas i Paddles kassa. Paddle får faktureringsnamn, e-post, land och betalningsuppgifter och behandlar dem som självständig personuppgiftsansvarig enligt sin egen integritetspolicy. För Storbritannien gäller ett beslut om adekvat skyddsnivå från Europeiska kommissionen.",
             "Anthropic: AI-utkast till fakturor från text och bilder. OpenAI: transkribering av röstmeddelanden till text. Båda endast när användaren använder en AI-funktion.",
             "Google: inloggning med Google och säkerhetskopior till användarens egen Google Drive, endast om användaren slår på dem.",
             "Telegram och Meta (WhatsApp): endast om användaren kopplar sitt konto till en chattapp.",
