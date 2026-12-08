@@ -27,6 +27,29 @@ export async function creditPack(
 }
 
 /**
+ * Takes back up to `units` unused units of the pack credited under
+ * `reference`, for a refund. The app role may only move `used` (rows are
+ * append-only otherwise), so refunded units are booked as used: the pack
+ * then has nothing left to draw on. Units already used stay used. Returns
+ * how many were taken back.
+ */
+export async function takeBackPackUnits(db: TenantDb, tenantId: string, reference: string, units: number): Promise<number> {
+  if (units <= 0) return 0;
+  const [row] = await db
+    .select({ id: schema.tenantPacks.id, used: schema.tenantPacks.used })
+    .from(schema.tenantPacks)
+    .where(and(eq(schema.tenantPacks.tenantId, tenantId), eq(schema.tenantPacks.reference, reference)))
+    .limit(1);
+  if (!row) return 0;
+  const [after] = await db
+    .update(schema.tenantPacks)
+    .set({ used: sql`LEAST(${schema.tenantPacks.units}, ${schema.tenantPacks.used} + ${units})` })
+    .where(eq(schema.tenantPacks.id, row.id))
+    .returning({ used: schema.tenantPacks.used });
+  return Math.max(0, (after?.used ?? row.used) - row.used);
+}
+
+/**
  * Makes the card add-on rows match the subscription's add-on items: new
  * items start today, changed quantities are copied, items no longer on the
  * subscription (or all of them, when it ended) get `ended_at`. Ended rows

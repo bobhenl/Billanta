@@ -9,6 +9,14 @@ vi.mock("./addons.repository", () => ({ syncCardAddons: mocks.syncCardAddons, ad
 vi.mock("./usage.repository", () => ({ packBalances: mocks.packBalances }));
 
 import { AddonsService } from "./addons.service";
+import { parsePaddlePriceIds, verifiedPaddleTenantId } from "./paddle";
+
+const PADDLE_PRICES = {
+  "plus.year.EUR": "pri_plusyeur",
+  "plus.month.EUR": "pri_plusmeur",
+  "addon.extra_user.year.EUR": "pri_useryeur",
+  "pack.ai_credits.CZK": "pri_aicz",
+};
 
 const inserted: Record<string, unknown>[] = [];
 const db = {
@@ -32,7 +40,7 @@ function planItem() {
   return { id: "si_plan", quantity: 1, metadata: {}, price: { currency: "eur", recurring: { interval: "year" }, product: "prod_plan" } };
 }
 
-function setup(tenant: Record<string, unknown> = PLUS_ON_CARD, items: unknown[] = [planItem()], status = "active") {
+function setup(tenant: Record<string, unknown> = PLUS_ON_CARD, items: unknown[] = [planItem()], status = "active", paddleSub?: Record<string, unknown>) {
   const sub = { id: "sub_1", status, items: { data: items } };
   const stripe = {
     subscriptionItems: { create: vi.fn(async () => ({})), update: vi.fn(async () => ({})), del: vi.fn(async () => ({})) },
@@ -42,14 +50,23 @@ function setup(tenant: Record<string, unknown> = PLUS_ON_CARD, items: unknown[] 
   };
   const subscriptions = {
     stripeConfigured: true,
+    cardConfigured: true,
+    provider: paddleSub ? "paddle" : "stripe",
+    livePaddleSubscription: vi.fn(async () => paddleSub),
     tenant: vi.fn(async () => tenant),
     liveSubscription: vi.fn(async () => ({ t: tenant, sub })),
     issueProforma: vi.fn(async () => "PF2026000050"),
     proformas: vi.fn(async () => [{ number: "PF2026000050" }]),
     billingCustomer: vi.fn(async () => "cus_1"),
   };
-  const service = new AddonsService(stripe as never, subscriptions as never);
-  return { service, stripe, subscriptions };
+  const paddle = {
+    priceIds: () => parsePaddlePriceIds(JSON.stringify(PADDLE_PRICES)),
+    updateItems: vi.fn(async (_id: string, items: { price_id: string; quantity: number }[]) => ({ ...paddleSub, items: items.map((i) => ({ price: { id: i.price_id }, quantity: i.quantity })) })),
+    createTransaction: vi.fn(async () => ({ id: "txn_1", checkout: { url: "https://billanta.example/cs/pay/pack?_ptxn=txn_1" } })),
+  };
+  const config = { get: (k: string) => (k === "PADDLE_WEBHOOK_SECRET" ? "pdl_test_secret" : undefined) };
+  const service = new AddonsService(stripe as never, subscriptions as never, paddle as never, config as never);
+  return { service, stripe, subscriptions, paddle };
 }
 
 beforeEach(() => {
@@ -167,5 +184,61 @@ describe("packs", () => {
     // Dearer than three card packs (3 x 49 Kč), VAT on top.
     expect(item.amountMinor).toBeGreaterThan(3 * 4900);
     expect(item.totalMinor).toBe(Number(item.amountMinor) + Math.round((Number(item.amountMinor) * 21) / 100));
+  });
+});
+
+describe("on Paddle", () => {
+  const ON_PADDLE = { ...PLUS_ON_CARD, stripeSubscriptionId: null, stripeCustomerId: null, paddleSubscriptionId: "sub_p", paddleCustomerId: "ctm_1" };
+  const paddleSub = (items: unknown[], status = "active") => ({ id: "sub_p", status, items });
+  const planP = { price: { id: "pri_plusyeur" }, quantity: 1 };
+
+  it("adds an add-on as an item on the plan's interval and currency, charged now, keeping the plan item", async () => {
+    const { service, paddle, stripe } = setup(ON_PADDLE, [], "active", paddleSub([planP]));
+    await service.setCardAddon(db, "tenant-1", "extra_user", 2);
+    expect(paddle.updateItems).toHaveBeenCalledWith(
+      "sub_p",
+      [
+        { price_id: "pri_plusyeur", quantity: 1 },
+        { price_id: "pri_useryeur", quantity: 2 },
+      ],
+      "now",
+    );
+    expect(stripe.subscriptionItems.create).not.toHaveBeenCalled();
+    expect(mocks.syncCardAddons).toHaveBeenCalledWith(db, "tenant-1", [{ stripeItemId: "paddle:sub_p:extra_user", addon: "extra_user", quantity: 2 }], expect.any(String));
+  });
+
+  it("credits a decrease on the next bill and refuses an increase during a trial", async () => {
+    const withUsers = paddleSub([planP, { price: { id: "pri_useryeur" }, quantity: 3 }], "trialing");
+    const { service, paddle } = setup(ON_PADDLE, [], "active", withUsers);
+    await expect(service.setCardAddon(db, "tenant-1", "extra_user", 4)).rejects.toThrow("addon_needs_active_subscription");
+    expect(paddle.updateItems).not.toHaveBeenCalled();
+    await service.setCardAddon(db, "tenant-1", "extra_user", 0);
+    expect(paddle.updateItems).toHaveBeenCalledWith("sub_p", [{ price_id: "pri_plusyeur", quantity: 1 }], "next_bill");
+  });
+
+  it("refuses cleanly when the add-on's price is not configured", async () => {
+    const monthly = paddleSub([{ price: { id: "pri_plusmeur" }, quantity: 1 }]);
+    const { service, paddle } = setup(ON_PADDLE, [], "active", monthly);
+    await expect(service.setCardAddon(db, "tenant-1", "extra_user", 1)).rejects.toThrow("price_not_configured");
+    expect(paddle.updateItems).not.toHaveBeenCalled();
+  });
+
+  it("sells a pack as a one-time transaction signed for the tenant", async () => {
+    const { service, paddle, stripe } = setup(ON_PADDLE, [], "active", paddleSub([planP]));
+    const out = await service.packCheckout(db, "tenant-1", undefined, { pack: "ai_credits", quantity: 2, currency: "CZK", locale: "de" });
+    expect(out.url).toContain("_ptxn=txn_1");
+    expect(stripe.checkout.sessions.create).not.toHaveBeenCalled();
+    const args = (paddle.createTransaction.mock.calls[0] as unknown as [{ items: unknown; currency: string; customData: Record<string, string>; checkoutUrl: string; customerId: string }])[0];
+    expect(args).toMatchObject({ items: [{ price_id: "pri_aicz", quantity: 2 }], currency: "CZK", customerId: "ctm_1" });
+    // /pay exists in cs, sk and en only.
+    expect(args.checkoutUrl).toMatch(/\/cs\/pay\/pack$/);
+    expect(verifiedPaddleTenantId("pdl_test_secret", args.customData)).toBe("tenant-1");
+    expect(inserted).toEqual([expect.objectContaining({ tenantId: "tenant-1", purpose: "pack" })]);
+  });
+
+  it("refuses a pack whose price is not configured, before any transaction", async () => {
+    const { service, paddle } = setup(ON_PADDLE, [], "active", paddleSub([planP]));
+    await expect(service.packCheckout(db, "tenant-1", undefined, { pack: "ai_credits", quantity: 1, currency: "EUR" })).rejects.toThrow("price_not_configured");
+    expect(paddle.createTransaction).not.toHaveBeenCalled();
   });
 });

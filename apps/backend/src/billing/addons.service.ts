@@ -1,4 +1,5 @@
 import { BadRequestException, ConflictException, Inject, Injectable, Logger, ServiceUnavailableException } from "@nestjs/common";
+import { ConfigService } from "@nestjs/config";
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import type Stripe from "stripe";
 import * as schema from "../../drizzle/schema";
@@ -20,9 +21,11 @@ import {
   type PlanCurrency,
   type RecurringAddonKey,
 } from "./plans";
+import { paddleAddonChange, paddlePackCheckout, paddleSubscriptionAddons } from "./paddle";
+import { PaddleClient } from "./paddle.client";
 import { STRIPE_CLIENT } from "./stripe-client.provider";
 import { cardAddonItems, subscriptionItem } from "./stripe-subscription";
-import { SubscriptionService } from "./subscription.service";
+import { SubscriptionService, paddleChangeError } from "./subscription.service";
 import { usageDay } from "./usage";
 import { packBalances } from "./usage.repository";
 
@@ -73,6 +76,8 @@ export class AddonsService {
   constructor(
     @Inject(STRIPE_CLIENT) private readonly stripe: Stripe,
     private readonly subscriptions: SubscriptionService,
+    private readonly paddle: PaddleClient,
+    private readonly config: ConfigService,
   ) {}
 
   async status(db: TenantDb, tenantId: string) {
@@ -81,7 +86,7 @@ export class AddonsService {
     const today = usageDay();
     const payee = platformBillingEntity();
     const holdings = await addonHoldings(db, tenantId, today);
-    const onCard = summary.source === "subscription" && Boolean(t.stripeSubscriptionId);
+    const onCard = summary.source === "subscription" && Boolean(t.stripeSubscriptionId || t.paddleSubscriptionId);
     return {
       plan: summary.plan,
       prices: addonPriceList(),
@@ -89,7 +94,8 @@ export class AddonsService {
       packs: holdings.packs.map((p) => ({ ...p, left: p.units - p.used })),
       addons: holdings.addons,
       card: {
-        enabled: this.subscriptions.stripeConfigured,
+        // A Paddle subscription takes add-ons whatever BILLING_PROVIDER says now, like its portal and cancel.
+        enabled: this.subscriptions.cardConfigured || Boolean(onCard && t.paddleSubscriptionId),
         // Card add-ons ride on the plan's subscription, in its currency and interval.
         subscription: onCard ? { currency: t.subscriptionCurrency, interval: t.subscriptionInterval } : null,
       },
@@ -127,8 +133,9 @@ export class AddonsService {
     email: string | undefined,
     input: { pack: PackKey; quantity: number; currency: PlanCurrency; locale?: string },
   ): Promise<{ url: string }> {
-    if (!this.subscriptions.stripeConfigured) throw new ServiceUnavailableException("billing_not_configured");
+    if (!this.subscriptions.cardConfigured) throw new ServiceUnavailableException("billing_not_configured");
     const { t, evidence } = await this.buyer(db, tenantId, { kind: "pack", key: input.pack });
+    if (this.subscriptions.provider === "paddle") return this.paddlePackCheckout(db, t, evidence, input);
     const lang = siteLocale(input.locale);
     const customer = await this.subscriptions.billingCustomer(db, t, email, evidence, input.locale);
     const invoice = stripeInvoiceSettings(evidence, input.locale ?? t.defaultLocale);
@@ -169,6 +176,36 @@ export class AddonsService {
     if (!session.url) throw new ServiceUnavailableException("billing_not_configured");
     await recordBuyerCheck(db, tenantId, evidence, "pack", { stripeSessionId: session.id });
     return { url: session.url };
+  }
+
+  /**
+   * A one-time Paddle transaction for the pack's configured price. Paddle
+   * collects the buyer's details and tax as merchant of record; the
+   * `transaction.completed` webhook credits the pack (PaddleBillingService).
+   */
+  private async paddlePackCheckout(
+    db: TenantDb,
+    t: { id: string; paddleCustomerId: string | null },
+    evidence: BuyerEvidence,
+    input: { pack: PackKey; quantity: number; currency: PlanCurrency; locale?: string },
+  ): Promise<{ url: string }> {
+    const secret = this.config.get<string>("PADDLE_WEBHOOK_SECRET");
+    if (!secret) throw new ServiceUnavailableException("billing_not_configured");
+    const body = paddlePackCheckout(this.paddle.priceIds(), secret, t.id, input);
+    if (!body.ok) throw body.error === "price_not_configured" ? new ServiceUnavailableException(body.error) : new BadRequestException(body.error);
+    // /pay is routed in cs, sk and en only, like the plan checkout.
+    const lang = input.locale === "sk" || input.locale === "en" ? input.locale : "cs";
+    const txn = await this.paddle.createTransaction({
+      items: body.items,
+      currency: input.currency,
+      customData: body.customData,
+      checkoutUrl: `${siteUrl()}/${lang}/pay/pack`,
+      customerId: t.paddleCustomerId,
+    });
+    const url = txn.checkout?.url;
+    if (!url) throw new ServiceUnavailableException("billing_provider_unavailable");
+    await recordBuyerCheck(db, t.id, evidence, "pack");
+    return { url };
   }
 
   /** A proforma for `quantity` packs, with the transfer surcharge; credited when paid. */
@@ -222,6 +259,8 @@ export class AddonsService {
    */
   async setCardAddon(db: TenantDb, tenantId: string, addon: RecurringAddonKey, quantity: number) {
     if (quantity > 0) await this.buyer(db, tenantId, { kind: "addon", key: addon });
+    const own = await this.subscriptions.tenant(db, tenantId);
+    if (own.paddleSubscriptionId) return this.setPaddleAddon(db, own, addon, quantity);
     const { sub } = await this.subscriptions.liveSubscription(db, tenantId);
     if (sub.status === "past_due") throw new ConflictException("subscription_past_due");
     const plan = subscriptionItem(sub);
@@ -262,6 +301,27 @@ export class AddonsService {
     await syncCardAddons(db, tenantId, cardAddonItems(updated), usageDay());
     this.logger.log(`tenant ${tenantId} set ${addon} to ${quantity} on ${sub.id}`);
     return this.status(db, tenantId);
+  }
+
+  /**
+   * The Paddle twin of the above: the add-on is an item of the Paddle
+   * subscription on its configured price for the plan's interval and
+   * currency. More units are charged at once and a declined payment leaves
+   * the subscription unchanged; fewer are credited on the next bill. The
+   * webhook syncs the rows too.
+   */
+  private async setPaddleAddon(db: TenantDb, t: Parameters<SubscriptionService["livePaddleSubscription"]>[0], addon: RecurringAddonKey, quantity: number) {
+    const sub = await this.subscriptions.livePaddleSubscription(t);
+    if (sub.status === "past_due") throw new ConflictException("subscription_past_due");
+    const ids = this.paddle.priceIds();
+    const change = paddleAddonChange(sub, ids, addon, quantity);
+    if (!change.ok) throw paddleChangeError(change.error);
+    const increase = quantity > (change.was ?? 0);
+    if (increase && sub.status !== "active") throw new ConflictException("addon_needs_active_subscription");
+    const updated = await this.paddle.updateItems(sub.id, change.items, increase ? "now" : "next_bill");
+    await syncCardAddons(db, t.id, paddleSubscriptionAddons(updated, ids), usageDay());
+    this.logger.log(`tenant ${t.id} set ${addon} to ${quantity} on Paddle ${sub.id}`);
+    return this.status(db, t.id);
   }
 
   private async changeAddonItem(

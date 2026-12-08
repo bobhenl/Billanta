@@ -3,7 +3,12 @@ import { describe, expect, it } from "vitest";
 import {
   billingProvider,
   mapPaddleSubscriptionStatus,
+  paddleAddonChange,
   paddleApiBase,
+  paddleIntervalChange,
+  paddlePackCheckout,
+  paddlePackLines,
+  paddlePriceRef,
   paddleEventSubscriptionId,
   paddlePriceId,
   paddleSubscriptionUpdate,
@@ -125,6 +130,68 @@ describe("price ids", () => {
     expect(parsePaddlePriceIds("{not json").size).toBe(0);
     expect(parsePaddlePriceIds(undefined).size).toBe(0);
     expect(parsePaddlePriceIds("[1,2]").size).toBe(0);
+  });
+
+  it("knows pack and add-on keys, in CZK and EUR only", () => {
+    const more = parsePaddlePriceIds(
+      JSON.stringify({
+        "pack.ai_credits.CZK": "pri_aicz",
+        "addon.extra_user.month.EUR": "pri_usermeur",
+        "pack.ai_credits.USD": "pri_aiusd",
+        "pack.gold.CZK": "pri_x1",
+        "addon.extra_user.week.EUR": "pri_x2",
+        "plus.month.czk": "pri_x3",
+      }),
+    );
+    expect([...more.keys()]).toEqual(["pack.ai_credits.CZK", "addon.extra_user.month.EUR"]);
+    expect(paddlePriceRef(more, "pri_aicz")).toEqual({ kind: "pack", pack: "ai_credits", currency: "CZK" });
+    expect(paddlePriceRef(more, "pri_usermeur")).toEqual({ kind: "addon", addon: "extra_user", interval: "month", currency: "EUR" });
+  });
+});
+
+describe("Paddle items", () => {
+  const ids = parsePaddlePriceIds(
+    JSON.stringify({
+      "plus.month.CZK": "pri_plusmczk",
+      "plus.year.CZK": "pri_plusyczk",
+      "addon.extra_user.month.CZK": "pri_usermczk",
+      "addon.extra_user.year.CZK": "pri_useryczk",
+      "pack.ai_credits.CZK": "pri_aicz",
+    }),
+  );
+  const sub = (items: PaddleSubscription["items"]): PaddleSubscription => ({ id: "sub_01", status: "active", items });
+
+  it("sends the whole item list with the add-on changed, and drops items that ended", () => {
+    const s = sub([{ price: { id: "pri_plusmczk" }, quantity: 1 }, { price: { id: "pri_usermczk" }, quantity: 2 }, { status: "inactive", price: { id: "pri_old" }, quantity: 1 }]);
+    expect(paddleAddonChange(s, ids, "extra_user", 5)).toEqual({ ok: true, was: 2, items: [{ price_id: "pri_plusmczk", quantity: 1 }, { price_id: "pri_usermczk", quantity: 5 }] });
+    expect(paddleAddonChange(s, ids, "extra_user", 0)).toEqual({ ok: true, was: 2, items: [{ price_id: "pri_plusmczk", quantity: 1 }] });
+    expect(paddleAddonChange(s, ids, "extra_user", 2)).toEqual({ ok: false, error: "addon_unchanged" });
+    expect(paddleAddonChange(sub([{ price: { id: "pri_unknown" }, quantity: 1 }]), ids, "extra_user", 1)).toEqual({ ok: false, error: "subscription_not_changeable" });
+  });
+
+  it("switches the plan and every add-on to the other interval, or refuses", () => {
+    const s = sub([{ price: { id: "pri_plusmczk" }, quantity: 1 }, { price: { id: "pri_usermczk" }, quantity: 2 }]);
+    expect(paddleIntervalChange(s, ids, "year")).toEqual({ ok: true, items: [{ price_id: "pri_plusyczk", quantity: 1 }, { price_id: "pri_useryczk", quantity: 2 }] });
+    expect(paddleIntervalChange(s, ids, "month")).toEqual({ ok: false, error: "same_interval" });
+    const withStranger = sub([{ price: { id: "pri_plusmczk" }, quantity: 1 }, { price: { id: "pri_unknown" }, quantity: 1 }]);
+    expect(paddleIntervalChange(withStranger, ids, "year")).toEqual({ ok: false, error: "subscription_not_changeable" });
+    const noYearly = parsePaddlePriceIds(JSON.stringify({ "plus.month.CZK": "pri_plusmczk" }));
+    expect(paddleIntervalChange(sub([{ price: { id: "pri_plusmczk" }, quantity: 1 }]), noYearly, "year")).toEqual({ ok: false, error: "price_not_configured" });
+  });
+
+  it("builds a signed pack checkout within the quantity limit", () => {
+    const out = paddlePackCheckout(ids, SECRET, "tenant-1", { pack: "ai_credits", quantity: 3, currency: "CZK" });
+    expect(out).toMatchObject({ ok: true, items: [{ price_id: "pri_aicz", quantity: 3 }], customData: { tenantId: "tenant-1", purpose: "pack" } });
+    expect(out.ok && verifiedPaddleTenantId(SECRET, out.customData)).toBe("tenant-1");
+    expect(paddlePackCheckout(ids, SECRET, "tenant-1", { pack: "ai_credits", quantity: 21, currency: "CZK" })).toEqual({ ok: false, error: "invalid_quantity" });
+    expect(paddlePackCheckout(ids, SECRET, "tenant-1", { pack: "ai_credits", quantity: 1, currency: "EUR" })).toEqual({ ok: false, error: "price_not_configured" });
+  });
+
+  it("reads packs only from completed one-time transactions", () => {
+    const txn = { id: "txn_1", status: "completed", items: [{ price: { id: "pri_aicz" }, quantity: 2 }, { price_id: "pri_plusmczk", quantity: 1 }] } as PaddleTransaction;
+    expect(paddlePackLines(txn, ids)).toEqual([{ pack: "ai_credits", quantity: 2, capped: false }]);
+    expect(paddlePackLines({ ...txn, status: "billed" }, ids)).toEqual([]);
+    expect(paddlePackLines({ ...txn, subscription_id: "sub_01" }, ids)).toEqual([]);
   });
 });
 

@@ -1,6 +1,13 @@
 import { Injectable, Logger, ServiceUnavailableException } from "@nestjs/common";
 import { ConfigService } from "@nestjs/config";
-import { paddleApiBase, parsePaddlePriceIds, type PaddlePriceIds, type PaddleSubscription, type PaddleTransaction } from "./paddle";
+import {
+  paddleApiBase,
+  parsePaddlePriceIds,
+  type PaddleItem,
+  type PaddlePriceIds,
+  type PaddleSubscription,
+  type PaddleTransaction,
+} from "./paddle";
 
 /** Paddle answers in well under a second; a hung call must not hold the request's DB transaction. */
 const TIMEOUT_MS = 15_000;
@@ -53,14 +60,14 @@ export class PaddleClient {
    * approved domain) opens the checkout for it through `?_ptxn=`.
    */
   createTransaction(input: {
-    priceId: string;
+    items: PaddleItem[];
     currency: string;
     customData: Record<string, string>;
     checkoutUrl: string;
     customerId?: string | null;
   }): Promise<PaddleTransaction> {
     return this.request<PaddleTransaction>("POST", "/transactions", {
-      items: [{ price_id: input.priceId, quantity: 1 }],
+      items: input.items,
       currency_code: input.currency,
       custom_data: input.customData,
       checkout: { url: input.checkoutUrl },
@@ -68,8 +75,32 @@ export class PaddleClient {
     });
   }
 
+  getTransaction(id: string): Promise<PaddleTransaction> {
+    return this.request<PaddleTransaction>("GET", `/transactions/${encodeURIComponent(id)}`);
+  }
+
   getSubscription(id: string): Promise<PaddleSubscription> {
     return this.request<PaddleSubscription>("GET", `/subscriptions/${encodeURIComponent(id)}`);
+  }
+
+  /**
+   * Replaces the subscription's items. Paddle wants the whole list. More is
+   * charged at once (`prorated_immediately`) and with `prevent_change` a
+   * declined payment leaves the subscription as it was; less is credited on
+   * the next bill.
+   */
+  updateItems(id: string, items: PaddleItem[], charge: "now" | "next_bill"): Promise<PaddleSubscription> {
+    return this.request<PaddleSubscription>("PATCH", `/subscriptions/${encodeURIComponent(id)}`, {
+      items,
+      ...(charge === "now"
+        ? { proration_billing_mode: "prorated_immediately", on_payment_failure: "prevent_change" }
+        : { proration_billing_mode: "prorated_next_billing_period" }),
+    });
+  }
+
+  /** Ends the subscription now, for a refunded first payment. Refunding itself is done in Paddle. */
+  cancelNow(id: string): Promise<PaddleSubscription> {
+    return this.request<PaddleSubscription>("POST", `/subscriptions/${encodeURIComponent(id)}/cancel`, { effective_from: "immediately" });
   }
 
   /** Stops renewal at the end of the paid period; nothing is refunded. */

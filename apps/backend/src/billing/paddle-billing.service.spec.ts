@@ -18,6 +18,8 @@ function signed(payload: unknown, secret = SECRET) {
   return { raw: Buffer.from(body), header: `ts=${ts};h1=${h1}` };
 }
 
+const PRICES = { "plus.month.CZK": "pri_plusmczk", "pack.ai_credits.CZK": "pri_aicz", "addon.extra_user.month.CZK": "pri_usermczk" };
+
 const ours = { tenantId: TENANT, ref: paddleTenantRef(SECRET, TENANT), plan: "plus", interval: "month" };
 
 function subscriptionEvent(type: string, data: Record<string, unknown>, eventId = "evt_01") {
@@ -43,6 +45,7 @@ describe("PaddleBillingService", () => {
   let tenantBilling: Record<string, ReturnType<typeof vi.fn>>;
   let events: Record<string, ReturnType<typeof vi.fn>>;
   let service: PaddleBillingService;
+  let paddle: { priceIds: () => unknown; getTransaction: ReturnType<typeof vi.fn>; cancelNow: ReturnType<typeof vi.fn> };
 
   beforeEach(() => {
     tenantBilling = {
@@ -53,13 +56,19 @@ describe("PaddleBillingService", () => {
       recordReferralPayment: vi.fn().mockResolvedValue(0),
       voidReferralReward: vi.fn().mockResolvedValue(false),
       syncCardAddons: vi.fn().mockResolvedValue(undefined),
+      creditPack: vi.fn().mockResolvedValue(true),
+      takeBackPackUnits: vi.fn().mockResolvedValue(0),
     };
     events = { insertIfNew: vi.fn().mockResolvedValue(true), markProcessed: vi.fn().mockResolvedValue(undefined) };
     const config = { get: (k: string) => (k === "PADDLE_WEBHOOK_SECRET" ? SECRET : undefined) } as unknown as ConfigService;
-    const paddle = { priceIds: () => parsePaddlePriceIds(JSON.stringify({ "plus.month.CZK": "pri_plusmczk" })) } as unknown as PaddleClient;
+    paddle = {
+      priceIds: () => parsePaddlePriceIds(JSON.stringify(PRICES)),
+      getTransaction: vi.fn(),
+      cancelNow: vi.fn().mockResolvedValue({ id: "sub_01", status: "canceled", items: [] }),
+    };
     service = new PaddleBillingService(
       config,
-      paddle,
+      paddle as unknown as PaddleClient,
       tenantBilling as unknown as TenantBillingRepository,
       events as unknown as SubscriptionEventsRepository,
     );
@@ -171,5 +180,165 @@ describe("PaddleBillingService", () => {
   it("rejects a signed body that is not an event", async () => {
     const { raw, header } = signed({ hello: "world" });
     await expect(service.handleWebhook(raw, header)).rejects.toBeInstanceOf(BadRequestException);
+  });
+
+  it("keeps the add-on rows in step with the items Paddle bills", async () => {
+    tenantBilling.paddleSubscriptionIdOf.mockResolvedValue("sub_01");
+    const items = [{ price: { id: "pri_plusmczk" }, quantity: 1 }, { price: { id: "pri_usermczk" }, quantity: 3 }];
+    const { raw, header } = signed(subscriptionEvent("subscription.updated", { items }));
+    await service.handleWebhook(raw, header);
+    expect(tenantBilling.syncCardAddons).toHaveBeenCalledWith(TENANT, [{ stripeItemId: "paddle:sub_01:extra_user", addon: "extra_user", quantity: 3 }], expect.any(String));
+
+    tenantBilling.syncCardAddons.mockClear();
+    const canceled = signed(subscriptionEvent("subscription.canceled", { status: "canceled", items }, "evt_09"));
+    await service.handleWebhook(canceled.raw, canceled.header);
+    expect(tenantBilling.syncCardAddons).toHaveBeenCalledWith(TENANT, [], expect.any(String));
+  });
+});
+
+describe("PaddleBillingService packs and refunds", () => {
+  const packData = {
+    id: "txn_pack",
+    status: "completed",
+    origin: "web",
+    subscription_id: null,
+    currency_code: "CZK",
+    custom_data: { tenantId: TENANT, ref: paddleTenantRef(SECRET, TENANT), purpose: "pack", pack: "ai_credits", quantity: "50" },
+    items: [{ price: { id: "pri_aicz" }, quantity: 2 }],
+    details: { totals: { total: "19800", grand_total: "19800" }, line_items: [{ id: "txnitm_1", price_id: "pri_aicz", quantity: 2, totals: { total: "19800" } }] },
+  };
+  const subData = {
+    id: "txn_first",
+    status: "completed",
+    origin: "web",
+    subscription_id: "sub_01",
+    currency_code: "CZK",
+    custom_data: ours,
+    details: { totals: { total: "36300", grand_total: "36300" }, line_items: [{ id: "txnitm_p", price_id: "pri_plusmczk", quantity: 1, totals: { total: "36300" } }] },
+  };
+  const refund = (data: Record<string, unknown>, eventId = "evt_r1", type = "adjustment.created") => ({
+    event_id: eventId,
+    event_type: type,
+    data: { id: "adj_01", action: "refund", status: "approved", type: "full", transaction_id: "txn_pack", ...data },
+  });
+
+  let tenantBilling: Record<string, ReturnType<typeof vi.fn>>;
+  let events: Record<string, ReturnType<typeof vi.fn>>;
+  let paddle: { priceIds: () => unknown; getTransaction: ReturnType<typeof vi.fn>; cancelNow: ReturnType<typeof vi.fn> };
+  let service: PaddleBillingService;
+  const seen = new Set<string>();
+
+  beforeEach(() => {
+    seen.clear();
+    tenantBilling = {
+      findTenantIdByPaddleSubscriptionId: vi.fn().mockResolvedValue(null),
+      paddleSubscriptionIdOf: vi.fn().mockResolvedValue("sub_01"),
+      updateSubscriptionStatus: vi.fn().mockResolvedValue(undefined),
+      clearPastDue: vi.fn().mockResolvedValue(undefined),
+      recordReferralPayment: vi.fn().mockResolvedValue(0),
+      voidReferralReward: vi.fn().mockResolvedValue(false),
+      syncCardAddons: vi.fn().mockResolvedValue(undefined),
+      creditPack: vi.fn().mockResolvedValue(true),
+      takeBackPackUnits: vi.fn().mockResolvedValue(0),
+    };
+    // Behaves like the unique (provider, provider_event_id) index.
+    events = {
+      insertIfNew: vi.fn(async (_t: string, _p: string, id: string) => (seen.has(id) ? false : (seen.add(id), true))),
+      markProcessed: vi.fn().mockResolvedValue(undefined),
+    };
+    paddle = {
+      priceIds: () => parsePaddlePriceIds(JSON.stringify(PRICES)),
+      getTransaction: vi.fn().mockResolvedValue(packData),
+      cancelNow: vi.fn().mockResolvedValue({ id: "sub_01", status: "canceled", items: [] }),
+    };
+    const config = { get: (k: string) => (k === "PADDLE_WEBHOOK_SECRET" ? SECRET : undefined) } as unknown as ConfigService;
+    service = new PaddleBillingService(config, paddle as unknown as PaddleClient, tenantBilling as unknown as TenantBillingRepository, events as unknown as SubscriptionEventsRepository);
+  });
+
+  it("credits the packs that were paid for, not what custom_data claims, once per transaction", async () => {
+    const { raw, header } = signed({ event_id: "evt_p1", event_type: "transaction.completed", data: packData });
+    await expect(service.handleWebhook(raw, header)).resolves.toEqual({ received: true });
+    expect(tenantBilling.creditPack).toHaveBeenCalledWith(TENANT, "ai_credits", 2, "paddle:txn_pack:ai_credits");
+    // A pack is not a subscription payment: no plan change, no referral share.
+    expect(tenantBilling.updateSubscriptionStatus).not.toHaveBeenCalled();
+    expect(tenantBilling.recordReferralPayment).not.toHaveBeenCalled();
+
+    tenantBilling.creditPack.mockClear();
+    await expect(service.handleWebhook(raw, header)).resolves.toEqual({ received: true, skipped: "duplicate" });
+    expect(tenantBilling.creditPack).not.toHaveBeenCalled();
+  });
+
+  it("caps an oversized pack quantity", async () => {
+    const big = { ...packData, items: [{ price: { id: "pri_aicz" }, quantity: 500 }] };
+    const { raw, header } = signed({ event_id: "evt_p2", event_type: "transaction.completed", data: big });
+    await service.handleWebhook(raw, header);
+    expect(tenantBilling.creditPack).toHaveBeenCalledWith(TENANT, "ai_credits", 20, "paddle:txn_pack:ai_credits");
+  });
+
+  it("does not credit a pack for an unsigned transaction", async () => {
+    const forged = { ...packData, custom_data: { tenantId: TENANT } };
+    const { raw, header } = signed({ event_id: "evt_p3", event_type: "transaction.completed", data: forged });
+    await expect(service.handleWebhook(raw, header)).resolves.toEqual({ received: true, skipped: "tenant-not-resolved" });
+    expect(tenantBilling.creditPack).not.toHaveBeenCalled();
+  });
+
+  it("takes back the units of a refunded pack once, found through the refunded transaction", async () => {
+    const created = signed(refund({}));
+    await service.handleWebhook(created.raw, created.header);
+    expect(paddle.getTransaction).toHaveBeenCalledWith("txn_pack");
+    // 2 packs of 50 AI credits.
+    expect(tenantBilling.takeBackPackUnits).toHaveBeenCalledWith(TENANT, "paddle:txn_pack:ai_credits", 100);
+    expect(tenantBilling.voidReferralReward).toHaveBeenCalledWith(TENANT, "refunded");
+    expect(paddle.cancelNow).not.toHaveBeenCalled();
+
+    // adjustment.updated for the same refund is a new event, but the refund is not applied twice.
+    tenantBilling.takeBackPackUnits.mockClear();
+    const updated = signed(refund({}, "evt_r2", "adjustment.updated"));
+    await service.handleWebhook(updated.raw, updated.header);
+    expect(tenantBilling.takeBackPackUnits).not.toHaveBeenCalled();
+  });
+
+  it("takes back the refunded share of a partial pack refund, rounded up", async () => {
+    const partial = refund({ type: "partial", items: [{ item_id: "txnitm_1", type: "partial", amount: "5000", totals: { total: "5000" } }] });
+    const { raw, header } = signed(partial);
+    await service.handleWebhook(raw, header);
+    // 5000 of 19800 of 100 units is 25.3.
+    expect(tenantBilling.takeBackPackUnits).toHaveBeenCalledWith(TENANT, "paddle:txn_pack:ai_credits", 26);
+  });
+
+  it("ignores a refund that is not approved yet", async () => {
+    const { raw, header } = signed(refund({ status: "pending_approval" }));
+    await expect(service.handleWebhook(raw, header)).resolves.toEqual({ received: true, skipped: "tenant-not-resolved" });
+    expect(paddle.getTransaction).not.toHaveBeenCalled();
+    expect(tenantBilling.takeBackPackUnits).not.toHaveBeenCalled();
+  });
+
+  it("fails the delivery when the refunded transaction cannot be fetched, before recording it", async () => {
+    paddle.getTransaction.mockRejectedValueOnce(new Error("paddle down"));
+    const { raw, header } = signed(refund({}));
+    await expect(service.handleWebhook(raw, header)).rejects.toThrow("paddle down");
+    expect(events.insertIfNew).not.toHaveBeenCalled();
+  });
+
+  it("ends the subscription at once when the first plan payment is refunded in full", async () => {
+    tenantBilling.findTenantIdByPaddleSubscriptionId.mockResolvedValue(TENANT);
+    paddle.getTransaction.mockResolvedValue(subData);
+    const { raw, header } = signed(refund({ transaction_id: "txn_first", subscription_id: "sub_01" }));
+    await service.handleWebhook(raw, header);
+    expect(paddle.cancelNow).toHaveBeenCalledWith("sub_01");
+    expect(tenantBilling.updateSubscriptionStatus).toHaveBeenCalledWith(TENANT, "canceled", expect.objectContaining({ paddleSubscriptionId: null }));
+    expect(tenantBilling.takeBackPackUnits).not.toHaveBeenCalled();
+  });
+
+  it("keeps the subscription after a partial refund of the first payment or a refund of a renewal", async () => {
+    tenantBilling.findTenantIdByPaddleSubscriptionId.mockResolvedValue(TENANT);
+    paddle.getTransaction.mockResolvedValue(subData);
+    const partial = signed(refund({ id: "adj_02", type: "partial", transaction_id: "txn_first", subscription_id: "sub_01", totals: { total: "10000" } }));
+    await service.handleWebhook(partial.raw, partial.header);
+    paddle.getTransaction.mockResolvedValue({ ...subData, id: "txn_renew", origin: "subscription_recurring" });
+    const renewal = signed(refund({ id: "adj_03", transaction_id: "txn_renew", subscription_id: "sub_01" }, "evt_r3"));
+    await service.handleWebhook(renewal.raw, renewal.header);
+    expect(paddle.cancelNow).not.toHaveBeenCalled();
+    expect(tenantBilling.voidReferralReward).toHaveBeenCalledTimes(2);
   });
 });

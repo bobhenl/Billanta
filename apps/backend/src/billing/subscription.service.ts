@@ -41,7 +41,16 @@ import {
   type BillingInterval,
   type PaidPlan,
 } from "./plans";
-import { billingProvider, paddlePriceId, paddleSubscriptionUpdate, paddleTenantRef, type BillingProviderName } from "./paddle";
+import {
+  billingProvider,
+  paddleIntervalChange,
+  paddlePriceId,
+  paddleSubscriptionUpdate,
+  paddleTenantRef,
+  type BillingProviderName,
+  type PaddleItemsChange,
+  type PaddleSubscription,
+} from "./paddle";
 import { PaddleClient } from "./paddle.client";
 import { STRIPE_CLIENT } from "./stripe-client.provider";
 import { cardAddonItems, stripeSubscriptionDetails, subscriptionItem } from "./stripe-subscription";
@@ -61,6 +70,20 @@ function siteUrl(): string {
 
 function isoDate(d: Date): string {
   return d.toISOString().slice(0, 10);
+}
+
+/** A refused Paddle item change as the HTTP error the Stripe path answers for the same case. */
+export function paddleChangeError(code: Exclude<PaddleItemsChange, { ok: true }>["error"]) {
+  switch (code) {
+    case "same_interval":
+    case "addon_unchanged":
+      return new ConflictException(code);
+    // The env lacks a price id: our setup, not the buyer's mistake.
+    case "price_not_configured":
+      return new ServiceUnavailableException(code);
+    default:
+      return new BadRequestException(code);
+  }
 }
 
 /** Stable error codes for the frontend; anything unexpected is one generic code. */
@@ -266,7 +289,7 @@ export class SubscriptionService {
     if (!secret) throw new ServiceUnavailableException("billing_not_configured");
     const lang = input.locale === "sk" || input.locale === "en" ? input.locale : "cs";
     const txn = await this.paddle.createTransaction({
-      priceId,
+      items: [{ price_id: priceId, quantity: 1 }],
       currency: input.currency,
       customData: { tenantId: t.id, ref: paddleTenantRef(secret, t.id), plan: input.plan, interval: input.interval, priceTier: tier },
       checkoutUrl: `${siteUrl()}/${lang}/pay`,
@@ -473,12 +496,27 @@ export class SubscriptionService {
    * anything is written.
    */
   private async setPaddleCancel(db: TenantDb, t: typeof schema.tenants.$inferSelect, cancel: boolean) {
-    const id = t.paddleSubscriptionId!;
-    const current = await this.paddle.getSubscription(id);
-    if (t.paddleCustomerId && current.customer_id !== t.paddleCustomerId) throw new BadRequestException("no_subscription");
-    if (current.status === "canceled") throw new BadRequestException("no_subscription");
+    const { id } = await this.livePaddleSubscription(t);
     const updated = cancel ? await this.paddle.cancelAtPeriodEnd(id) : await this.paddle.removeScheduledChange(id);
     this.logger.log(`tenant ${t.id} ${cancel ? "set" : "cleared"} cancel at period end on Paddle ${id}`);
+    return this.savePaddleSubscription(db, t.id, updated);
+  }
+
+  /**
+   * The company's running Paddle subscription. The stored id came from a
+   * signed webhook; Paddle's answer is still checked against the company's
+   * customer before anything is changed. AddonsService changes its items.
+   */
+  async livePaddleSubscription(t: typeof schema.tenants.$inferSelect): Promise<PaddleSubscription> {
+    if (!t.paddleSubscriptionId) throw new BadRequestException("no_subscription");
+    const current = await this.paddle.getSubscription(t.paddleSubscriptionId);
+    if (t.paddleCustomerId && current.customer_id !== t.paddleCustomerId) throw new BadRequestException("no_subscription");
+    if (current.status === "canceled") throw new BadRequestException("no_subscription");
+    return current;
+  }
+
+  /** Writes what Paddle answered, so the panel is right before the webhook arrives. */
+  async savePaddleSubscription(db: TenantDb, tenantId: string, updated: PaddleSubscription) {
     const u = paddleSubscriptionUpdate(updated, this.paddle.priceIds());
     await db
       .update(schema.tenants)
@@ -489,7 +527,7 @@ export class SubscriptionService {
         subscriptionCancelAt: u.subscriptionCancelAt,
         updatedAt: new Date(),
       })
-      .where(eq(schema.tenants.id, t.id));
+      .where(eq(schema.tenants.id, tenantId));
     return {
       interval: u.subscriptionInterval ?? null,
       currency: u.subscriptionCurrency ?? null,
@@ -506,8 +544,8 @@ export class SubscriptionService {
    * old one is credited on the invoice issued right away.
    */
   async changeInterval(db: TenantDb, tenantId: string, interval: BillingInterval) {
-    // A Paddle subscription has one configured price per interval; switching it is not built yet.
-    if ((await this.tenant(db, tenantId)).paddleSubscriptionId) throw new BadRequestException("subscription_not_changeable");
+    const own = await this.tenant(db, tenantId);
+    if (own.paddleSubscriptionId) return this.changePaddleInterval(db, own, interval);
     const { t, sub } = await this.liveSubscription(db, tenantId);
     const item = subscriptionItem(sub);
     if (!item) throw new BadRequestException("no_subscription");
@@ -552,6 +590,23 @@ export class SubscriptionService {
     });
     this.logger.log(`tenant ${tenantId} switched ${sub.id} to ${interval}ly billing`);
     return this.saveSubscription(db, tenantId, updated);
+  }
+
+  /**
+   * The Paddle twin: every item moves to its configured price for the other
+   * interval (paddleIntervalChange), charged or credited at once like the
+   * Stripe switch. A missing price id is refused before Paddle is called.
+   */
+  private async changePaddleInterval(db: TenantDb, t: typeof schema.tenants.$inferSelect, interval: BillingInterval) {
+    const sub = await this.livePaddleSubscription(t);
+    if (sub.status === "past_due") throw new ConflictException("subscription_past_due");
+    // Paddle keeps a scheduled cancellation across an item change; switching a plan that is ending makes no sense.
+    if (sub.scheduled_change) throw new BadRequestException("subscription_not_changeable");
+    const change = paddleIntervalChange(sub, this.paddle.priceIds(), interval);
+    if (!change.ok) throw paddleChangeError(change.error);
+    const updated = await this.paddle.updateItems(sub.id, change.items, "now");
+    this.logger.log(`tenant ${t.id} switched Paddle ${sub.id} to ${interval}ly billing`);
+    return this.savePaddleSubscription(db, t.id, updated);
   }
 
   /**

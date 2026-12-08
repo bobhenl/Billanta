@@ -3,12 +3,19 @@ import { ConfigService } from "@nestjs/config";
 // Value imports: Nest resolves these constructor params by their runtime class (see billing.service.ts).
 import { PaddleClient } from "./paddle.client";
 import {
+  isPaddleRefund,
   isPaddleSubscriptionEvent,
   paddleEventSubscriptionId,
+  paddlePackLines,
+  paddlePackReference,
+  paddlePackRefund,
+  paddleSubscriptionAddons,
   paddleSubscriptionUpdate,
   paddleTransactionReferralPayment,
+  refundsFirstPlanPayment,
   verifiedPaddleTenantId,
   verifyPaddleSignature,
+  type PaddleAdjustment,
   type PaddleEvent,
   type PaddleSubscription,
   type PaddleTransaction,
@@ -64,7 +71,10 @@ export class PaddleBillingService {
 
   async handleWebhook(rawBody: Buffer | undefined, signature: string | undefined): Promise<WebhookResult> {
     const event = this.verify(rawBody, signature);
-    const tenantId = await this.resolveTenantId(event);
+    // A refund needs the transaction it refunds. It is fetched before the event is recorded,
+    // so a Paddle API outage fails the delivery and Paddle sends it again.
+    const refunded = await this.refundedTransaction(event);
+    const tenantId = (await this.resolveTenantId(event)) ?? (refunded ? verifiedPaddleTenantId(this.secret(), refunded.custom_data) : null);
     if (!tenantId) {
       this.logger.warn(`Paddle event ${event.event_id} (${event.event_type}): could not resolve a tenant – skipping`);
       return { received: true, skipped: "tenant-not-resolved" };
@@ -74,7 +84,7 @@ export class PaddleBillingService {
       this.logger.log(`Paddle event ${event.event_id} already recorded – skipping duplicate delivery`);
       return { received: true, skipped: "duplicate" };
     }
-    const applied = await this.apply(tenantId, event);
+    const applied = await this.apply(tenantId, event, refunded);
     await this.subscriptionEvents.markProcessed(tenantId, "paddle", event.event_id);
     return applied ? { received: true } : { received: true, skipped: "stale-subscription" };
   }
@@ -91,8 +101,16 @@ export class PaddleBillingService {
     return subscriptionId ? this.tenantBilling.findTenantIdByPaddleSubscriptionId(subscriptionId) : null;
   }
 
+  /** The transaction behind an approved refund or chargeback; null for any other event. */
+  private async refundedTransaction(event: PaddleEvent): Promise<PaddleTransaction | null> {
+    if (event.event_type !== "adjustment.created" && event.event_type !== "adjustment.updated") return null;
+    const adj = event.data as unknown as PaddleAdjustment;
+    if (!isPaddleRefund(adj) || typeof adj.transaction_id !== "string") return null;
+    return this.paddle.getTransaction(adj.transaction_id);
+  }
+
   /** False when the event was about an older subscription than the company's current one. */
-  private async apply(tenantId: string, event: PaddleEvent): Promise<boolean> {
+  private async apply(tenantId: string, event: PaddleEvent, refunded: PaddleTransaction | null): Promise<boolean> {
     if (isPaddleSubscriptionEvent(event.event_type)) {
       const sub = event.data as unknown as PaddleSubscription;
       const update = paddleSubscriptionUpdate(sub, this.paddle.priceIds());
@@ -103,17 +121,22 @@ export class PaddleBillingService {
       if (current && current !== sub.id && !live) return false;
       const { status, ...extra } = update;
       await this.tenantBilling.updateSubscriptionStatus(tenantId, status, extra);
-      if (status === "canceled") {
-        // Card add-ons are Stripe items; a Paddle subscription carries none, but stale rows must not outlive it.
-        await this.tenantBilling.syncCardAddons(tenantId, [], usageDay());
-        await this.tenantBilling.voidReferralReward(tenantId, "canceled");
-      }
+      // Add-ons are extra items on the subscription: our counts follow what Paddle bills.
+      await this.tenantBilling.syncCardAddons(
+        tenantId,
+        status === "canceled" ? [] : paddleSubscriptionAddons(sub, this.paddle.priceIds()),
+        usageDay(),
+      );
+      if (status === "canceled") await this.tenantBilling.voidReferralReward(tenantId, "canceled");
       return true;
     }
     switch (event.event_type) {
       case "transaction.completed": {
         const txn = event.data as unknown as PaddleTransaction;
-        if (!txn.subscription_id) return true;
+        if (!txn.subscription_id) {
+          await this.creditPacks(tenantId, txn);
+          return true;
+        }
         if (txn.origin === "web") {
           // The first payment of our checkout: the plan starts now, even if subscription.created is late.
           const plan = txn.custom_data?.plan;
@@ -137,15 +160,47 @@ export class PaddleBillingService {
       }
       case "adjustment.created":
       case "adjustment.updated": {
-        const adj = event.data as { action?: string; status?: string };
-        if ((adj.action === "refund" || adj.action === "chargeback") && adj.status === "approved") {
-          await this.tenantBilling.voidReferralReward(tenantId, "refunded");
+        const adj = event.data as unknown as PaddleAdjustment;
+        if (!isPaddleRefund(adj)) return true;
+        // created and updated can both arrive approved: the refund itself is applied once.
+        if (refunded && (await this.subscriptionEvents.insertIfNew(tenantId, "paddle", `adjustment-applied:${adj.id}`, "adjustment.applied", adj))) {
+          await this.applyRefund(tenantId, adj, refunded);
         }
+        await this.tenantBilling.voidReferralReward(tenantId, "refunded");
         return true;
       }
       default:
         this.logger.debug(`Paddle event type ${event.event_type} recorded for tenant ${tenantId}; no state change wired up for it`);
         return true;
+    }
+  }
+
+  /**
+   * Packs are credited from the items Paddle charged, not from custom_data,
+   * so the quantity is what was paid for. The reference holds the
+   * transaction id and is unique: a second delivery credits nothing.
+   */
+  private async creditPacks(tenantId: string, txn: PaddleTransaction): Promise<void> {
+    for (const line of paddlePackLines(txn, this.paddle.priceIds())) {
+      if (line.capped) this.logger.warn(`Paddle transaction ${txn.id}: ${line.pack} quantity over the limit, crediting the maximum`);
+      await this.tenantBilling.creditPack(tenantId, line.pack, line.quantity, paddlePackReference(txn.id, line.pack));
+    }
+  }
+
+  private async applyRefund(tenantId: string, adj: PaddleAdjustment, txn: PaddleTransaction): Promise<void> {
+    for (const { pack, units } of paddlePackRefund(adj, txn, this.paddle.priceIds())) {
+      await this.tenantBilling.takeBackPackUnits(tenantId, paddlePackReference(txn.id, pack), units);
+    }
+    if (refundsFirstPlanPayment(adj, txn) && txn.subscription_id) {
+      try {
+        const sub = await this.paddle.cancelNow(txn.subscription_id);
+        const { status, ...extra } = paddleSubscriptionUpdate(sub, this.paddle.priceIds());
+        await this.tenantBilling.updateSubscriptionStatus(tenantId, status, extra);
+        await this.tenantBilling.syncCardAddons(tenantId, [], usageDay());
+      } catch (err) {
+        // subscription.canceled follows if it worked anyway; otherwise someone has to end it by hand.
+        this.logger.error(`Paddle subscription ${txn.subscription_id}: cancel after a full first-payment refund failed – ${(err as Error).message}`);
+      }
     }
   }
 }
