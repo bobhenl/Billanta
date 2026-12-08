@@ -1562,6 +1562,2759 @@
       "slate": "Grå"
     }
   },
+  "settings": {
+    "title": "Inställningar",
+    "comingSoon": "Kontoinställningar kommer snart.",
+    "channels": {
+      "title": "Länkade kanaler",
+      "description": "Skapa fakturor med ett röstmeddelande från Telegram.",
+      "telegram": "Telegram",
+      "whatsapp": "WhatsApp",
+      "statusLinked": "Länkad",
+      "statusNotLinked": "Inte länkad",
+      "linkedAs": "Länkad som {handle}",
+      "whatsappComingSoon": "Kommer snart",
+      "linkAnother": "Länka ytterligare ett Telegram-konto till det här företaget.",
+      "linkTelegram": "Länka Telegram",
+      "generating": "Skapar kod…",
+      "codeInstructions": "Klicka på ”Öppna i Telegram” och tryck på Start i chatten med boten, eller skicka det kopierade kommandot till boten. Koden fungerar en gång.",
+      "openInTelegram": "Öppna i Telegram",
+      "copy": "Kopiera",
+      "copied": "Kopierat",
+      "expiresAt": "Koden gäller till {time}. Klicka på Klar när den är länkad.",
+      "newCode": "Skapa en ny kod",
+      "done": "Klar",
+      "unlink": "Ta bort länk",
+      "unlinkConfirm": "Ta bort länken till den här chatten? Dess röstmeddelanden kommer inte längre att skapa fakturor.",
+      "unlinked": "Chattens länk borttagen",
+      "loadError": "Det gick inte att läsa in länkade kanaler.",
+      "readOnly": "Bara ägaren eller en administratör kan länka och ta bort länkar till kanaler.",
+      "linkFirst": "Länka din Telegram och skicka röstmeddelanden som blir fakturautkast.",
+      "securityNote": "Bara privata chattar kan länkas. Koden går ut efter 30 minuter och varje chatt kan bara höra till ett företag."
+    },
+    "apiKeys": {
+      "title": "API-nycklar",
+      "description": "Nycklar för att ansluta dina egna system till Billantas API.",
+      "back": "Tillbaka till inställningar",
+      "empty": "Inga API-nycklar än.",
+      "columns": {
+        "name": "Namn",
+        "prefix": "Nyckel",
+        "lastUsed": "Senast använd",
+        "created": "Skapad",
+        "status": "Status"
+      },
+      "neverUsed": "Aldrig använd",
+      "statusActive": "Aktiv",
+      "statusRevoked": "Återkallad",
+      "revoke": "Återkalla",
+      "revoking": "Återkallar…",
+      "confirmRevoke": "Återkalla den här nyckeln? Allt som använder den slutar fungera direkt.",
+      "generate": {
+        "button": "Skapa ny nyckel",
+        "title": "Skapa en ny API-nyckel",
+        "nameLabel": "Namn",
+        "namePlaceholder": "t.ex. Integration med bokföringssystemet",
+        "nameHint": "En etikett som hjälper dig att känna igen nyckeln senare – visas inte för någon annan.",
+        "cancel": "Avbryt",
+        "submit": "Skapa nyckel",
+        "generating": "Skapar…",
+        "readOnly": "Bara läsning",
+        "readOnlyHint": "Nyckeln kan bara läsa data (GET). Att skapa, uppdatera eller radera ger 403. Passar för rapporter och integrationer som inte ändrar något.",
+        "accessLabel": "Åtkomst",
+        "access": {
+          "full": "Läsa och skriva",
+          "fullHint": "Nyckeln kan läsa data och skapa eller redigera utkast. Den kan inte utfärda, skicka eller radera något.",
+          "read": "Bara läsning",
+          "readHint": "Nyckeln kan bara läsa data (GET). Att skapa, uppdatera eller radera ger 403. Passar för rapporter och integrationer som inte ändrar något.",
+          "orders": "Läsa, skriva och utfärda beställningsfakturor",
+          "ordersHint": "Som läsa och skriva, och den får även utfärda fakturor för betalda beställningar (POST /api/v1/invoices/from-order), men bara efter att du slagit på utfärdande av beställningar i Inställningar → Anslutna appar."
+        }
+      },
+      "reveal": {
+        "title": "Din nya API-nyckel",
+        "warning": "Kopiera nyckeln nu – du kommer inte att kunna se den igen. Bara ett kort prefix sparas för identifiering.",
+        "copy": "Kopiera",
+        "copied": "Kopierat",
+        "done": "Klar",
+        "download": "Ladda ner"
+      },
+      "docsHint": "Använd den som bearer-token: Authorization: Bearer <key>. Varje endpoint beskrivs på utvecklarsidan (/developers) och i Swagger-referensen (/api/docs).",
+      "loadError": "Det gick inte att läsa in API-nycklar.",
+      "readOnly": "Bara ägaren eller en administratör kan skapa och återkalla nycklar.",
+      "listTitle": "Dina nycklar",
+      "listHint": "Varje nyckel har den åtkomstnivå du valde när du skapade den: bara läsning, läsa och skriva (bara utkast, inget utfärdande, skickande eller raderande) eller även utfärdande av fakturor för betalda beställningar. Skapa en nyckel per anslutet system så att var och en kan återkallas för sig.",
+      "showRevoked": "Visa återkallade ({count})",
+      "generateFailed": "Det gick inte att skapa nyckeln",
+      "revokeFailed": "Det gick inte att återkalla nyckeln",
+      "revoked": "Nyckeln återkallad",
+      "usage": {
+        "title": "Så använder du en nyckel",
+        "hint": "Skicka bara nyckeln från en server, aldrig från en webbläsare eller mobilapp där vem som helst kan läsa den.",
+        "description": "Skicka nyckeln i Authorization-headern som bearer-token. Exempel som listar fakturor:",
+        "docs": "API-dokumentation (Swagger)"
+      },
+      "readOnlyBadge": "Bara läsning",
+      "twoFactorRequired": "API-nycklar kan bara skapas med tvåfaktorsautentisering.",
+      "planRequired": "Den här funktionen ingår i en högre plan. Välj en under Plan och fakturering.",
+      "mcp": {
+        "linkTitle": "MCP / AI-assistenter",
+        "linkDescription": "Anslut Claude, Cursor eller en annan AI-assistent till Billanta med en API-nyckel.",
+        "title": "MCP / AI-assistenter",
+        "description": "Via MCP kan en AI-assistent läsa dina Billanta-data och förbereda utkast. Allt den behöver är en API-nyckel.",
+        "backToKeys": "Tillbaka till API-nycklar",
+        "url": {
+          "title": "MCP-serverns URL",
+          "description": "Ge den här URL:en till din assistent. Nyckeln skickas i Authorization-headern."
+        },
+        "step1": {
+          "title": "Skapa en API-nyckel",
+          "body": "Skapa en ny nyckel under API-nycklar. Om assistenten bara ska läsa och svara på frågor, kryssa i Bara läsning. För att skapa kontakter, fakturautkast och utgifter behöver den en nyckel för läsa och skriva.",
+          "link": "Gå till API-nycklar"
+        },
+        "step2": {
+          "title": "Anslut assistenten",
+          "claudeCode": "Claude Code: kör det här kommandot i en terminal och sätt din nyckel i stället för sk_live_...",
+          "desktop": "Claude Desktop, Cursor och andra: lägg till den här posten i MCP-serverkonfigurationen. Nyckeln läggs bara i variabeln BILLANTA_API_KEY.",
+          "desktopHint": "I Claude Desktop finns konfigurationen under Settings → Developer → Edit config, i Cursor under Settings → MCP. Starta om appen efter att du sparat. mcp-remote hämtas av npx, så Node.js måste vara installerat."
+        },
+        "step3": {
+          "title": "Prova",
+          "body": "Fråga till exempel: ”Vilka fakturor är förfallna?” eller ”Gör ett fakturautkast till Novák s.r.o. för 10 timmars konsultation.” Du hittar utkastet bland dina fakturor med statusen Väntar på granskning."
+        },
+        "can": {
+          "title": "Vad assistenten kan göra",
+          "read": "Läsa fakturor, kontakter, utgifter, banktransaktioner och översikten på startsidan.",
+          "contacts": "Skapa och redigera kontakter och slå upp ett företag i företagsregistret.",
+          "drafts": "Förbereda eller redigera ett fakturautkast. Utkastet väntar på din granskning.",
+          "expenses": "Registrera en utgift som du sedan kontrollerar.",
+          "settings": "Redigera grundläggande företagsuppgifter och fakturainställningar, till exempel betalningsvillkor eller nummerformat."
+        },
+        "cannot": {
+          "title": "Vad assistenten inte kan göra",
+          "issue": "Utfärda eller skicka en faktura eller markera den som skickad. Det gör du alltid själv i appen.",
+          "bank": "Ändra bankkontot, betalningsuppgifterna eller e-postadressen som fakturor skickas från.",
+          "delete": "Radera något.",
+          "admin": "Hantera API-nycklar, teamet, fakturering eller webhooks."
+        },
+        "security": {
+          "title": "Behandla nyckeln som ett lösenord",
+          "body": "Alla som har din nyckel kan se företagets data. Håll den borta från delade filer och repositorier. Om den läcker, återkalla den direkt under API-nycklar och skapa en ny."
+        }
+      },
+      "ordersBadge": "utfärdar beställningsfakturor"
+    },
+    "backup": {
+      "title": "Backupmål",
+      "description": "Var företagets data säkerhetskopieras automatiskt.",
+      "empty": "Inga backupmål inställda än.",
+      "addTitle": "Lägg till ett backupmål",
+      "columns": {
+        "schedule": "Schema",
+        "lastRun": "Senaste körning"
+      },
+      "typeGoogleDrive": "Google Drive",
+      "typeWebhook": "Webhook",
+      "typeLocal": "Lokal nedladdning",
+      "scheduleDaily": "Dagligen",
+      "scheduleWeekly": "Varje vecka",
+      "scheduleManual": "Manuellt",
+      "neverRun": "Aldrig körd än",
+      "statusActive": "Aktiv",
+      "statusInactive": "Inaktiv",
+      "lastRunSuccess": "Lyckades",
+      "lastRunFailed": "Misslyckades",
+      "runNow": "Kör nu",
+      "runningNow": "Kör…",
+      "delete": "Radera",
+      "deleting": "Raderar…",
+      "confirmDelete": "Radera det här backupmålet? Dess körhistorik raderas också.",
+      "connectGoogleDrive": {
+        "button": "Anslut Google Drive",
+        "connecting": "Skickar dig till Google…",
+        "connectedBanner": "Google Drive har anslutits.",
+        "errorBanner": "Anslutningen till Google Drive misslyckades: {error}",
+        "description": "Till en mapp i din Google Drive. Billanta ser bara filerna den själv skapar.",
+        "unavailable": "Google Drive är inte konfigurerat på den här servern."
+      },
+      "addLocal": {
+        "button": "Lägg till lokal nedladdning",
+        "description": "En fil att ladda ner, körs för hand.",
+        "adding": "Lägger till…"
+      },
+      "addWebhook": {
+        "button": "Lägg till webhook",
+        "title": "Lägg till ett webhook-mål",
+        "description": "Skickar data som signerad JSON till din URL.",
+        "urlLabel": "Webhook-URL",
+        "urlPlaceholder": "https://example.com/faktur-webhook",
+        "urlHint": "Data skickas med POST till den här adressen som signerad JSON (headern X-Faktur-Signature).",
+        "scheduleLabel": "Schema",
+        "cancel": "Avbryt",
+        "submit": "Lägg till",
+        "submitting": "Lägger till…"
+      },
+      "reveal": {
+        "title": "Webhookens signeringshemlighet",
+        "warning": "Kopiera hemligheten nu – du kommer inte att kunna se den igen. Använd den för att verifiera headern X-Faktur-Signature.",
+        "copy": "Kopiera",
+        "copied": "Kopierat",
+        "done": "Klar",
+        "download": "Ladda ner"
+      },
+      "runDone": "Backupen är klar.",
+      "runFailed": "Backupen kunde inte slutföras.",
+      "pause": "Pausa",
+      "resume": "Återuppta",
+      "ownerOnly": "Bara företagets ägare kan ställa in backuper.",
+      "loadError": "Det gick inte att läsa in backupmål.",
+      "typeSftp": "SFTP-server",
+      "sftpFingerprint": "Servernyckel: {fingerprint}",
+      "sftpFingerprintPending": "Servernyckeln verifieras vid första backupen",
+      "addSftp": {
+        "button": "Lägg till SFTP-server",
+        "description": "Till din egen server, NAS eller ditt webbhotell. Valfritt krypterat.",
+        "title": "Ny SFTP-server",
+        "hint": "Billanta ansluter bara för att göra backup: den laddar upp billanta-zaloha-…db och kopplar från. Utan lösenord skapar vi en egen SSH-nyckel som du godkänner på servern. Serverns värdnyckel sparas vid första anslutningen, och en ändrad nyckel stoppar backupen.",
+        "host": "Server",
+        "port": "Port",
+        "username": "Användare",
+        "path": "Mapp",
+        "pathHint": "En relativ sökväg utgår från användarens hemmapp. En mapp som saknas skapas.",
+        "password": "Lösenord (valfritt)",
+        "passwordHint": "Vi rekommenderar att du lämnar det tomt och använder nyckeln som visas efter att du sparat. Lösenord sparas krypterade."
+      },
+      "sftpKey": {
+        "title": "Godkänn den här nyckeln på servern",
+        "instructions": "Lägg till raden i användarens ~/.ssh/authorized_keys på servern. Det är bara den publika halvan; den privata nyckeln förblir krypterad hos oss.",
+        "later": "Du kan visa nyckeln igen när som helst från tabellen (SSH-nyckel).",
+        "show": "SSH-nyckel"
+      },
+      "encryption": {
+        "button": "Kryptering",
+        "title": "Kryptering av backupfiler",
+        "hint": "Filerna krypteras med age (age-encryption.org) innan de lämnar Billanta, så varken serveradministratören eller Google kan läsa dem utan din nyckel eller lösenfras. Tappa inte bort dem – utan dem kan en backup inte återställas.",
+        "mode": {
+          "none": "Ingen kryptering",
+          "key": "Publik age-nyckel",
+          "passphrase": "Lösenfras"
+        },
+        "keyLabel": "Publik nyckel (age1…)",
+        "keyHint": "Skapa en nyckel med age-keygen -o klic.txt. Klistra bara in raden ”public key: age1…” här och behåll klic.txt själv.",
+        "passphraseLabel": "Lösenfras för backup",
+        "passphraseHint": "Minst 12 tecken. Den sparas krypterad så att backuper kan krypteras automatiskt, och den visas aldrig igen.",
+        "decryptKey": "För att dekryptera:",
+        "decryptPassphrase": "För att dekryptera:",
+        "save": "Spara",
+        "saving": "Sparar…",
+        "saved": "Krypteringen sparad.",
+        "badgeKey": "Krypterad med nyckel",
+        "badgePassphrase": "Krypterad med lösenfras"
+      },
+      "twoFactorRequired": "Backupmål kan bara anslutas med tvåfaktorsautentisering."
+    },
+    "ai": {
+      "title": "AI",
+      "lead": "Vad som driver förifyllning av fakturor och andra AI-funktioner.",
+      "loadError": "AI-inställningarna kunde inte läsas in.",
+      "keyTitle": "Din Anthropic API-nyckel",
+      "keyHint": "Skapa en nyckel på console.anthropic.com → API Keys. Du betalar då Anthropic direkt efter användning, utan daglig gräns. Vi verifierar nyckeln innan vi sparar den.",
+      "keySave": "Spara och använd",
+      "keyRemove": "Ta bort nyckel",
+      "keyStorage": "Nyckeln sparas krypterad (AES-256) och visas aldrig i sin helhet. Modell: {model}.",
+      "modeTitle": "AI-källa",
+      "modeHint": "Egen nyckel = debiteras ditt Anthropic-konto, ingen gräns. Billanta AI = vår nyckel med en daglig gräns. Av = inga data skickas till AI.",
+      "own": {
+        "title": "Egen nyckel",
+        "saved": "Sparad nyckel …{last4}",
+        "needsKey": "Spara först en nyckel ovan."
+      },
+      "platform": {
+        "title": "Billanta AI",
+        "limit": "Upp till {limit} förifyllningar per dag",
+        "unavailable": "Inte konfigurerat på den här servern."
+      },
+      "off": {
+        "title": "Av",
+        "note": "AI-funktionerna är dolda."
+      },
+      "apiTitle": "Via API:et",
+      "apiHint": "Samma förifyllning finns i det publika API:et: anropa den med en nyckel från Inställningar → API-nycklar. Den använder AI-källan som valts ovan; inget sparas.",
+      "apiExample": "faktura 27604977, 3 timmar konsultation à 1500",
+      "saved": "Sparat.",
+      "errors": {
+        "ai_key_invalid": "Nyckeln fungerar inte – kontrollera att den är fullständig och börjar med sk-ant-.",
+        "ai_key_no_model_access": "Nyckeln fungerar men har ingen åtkomst till den modell som krävs.",
+        "ai_key_missing": "Spara en nyckel först.",
+        "ai_provider_unavailable": "Nyckeln kunde inte verifieras just nu, försök igen om en stund.",
+        "not_allowed": "Bara företagets ägare eller en administratör kan ändra AI-inställningarna.",
+        "save_failed": "Det gick inte att spara."
+      }
+    },
+    "backToSettings": "Tillbaka till inställningar",
+    "hub": {
+      "title": "Inställningar",
+      "description": "Konto, företag, data och integrationer.",
+      "groups": {
+        "account": "Konto och företag",
+        "data": "Data",
+        "integrations": "Integrationer",
+        "personal": "Mitt konto",
+        "company": "Företag",
+        "invoicing": "Fakturering"
+      },
+      "items": {
+        "profile": {
+          "title": "Min profil",
+          "description": "Namn, inloggning, språk och tema"
+        },
+        "company": {
+          "title": "Företagsuppgifter",
+          "description": "Adress, organisationsnummer, bankkonto"
+        },
+        "team": {
+          "title": "Team",
+          "description": "Kollegor, redovisningskonsult och behörigheter"
+        },
+        "billing": {
+          "title": "Abonnemang",
+          "description": "Plan och betalningar för tjänsten"
+        },
+        "exports": {
+          "title": "Exporter till redovisningskonsulten",
+          "description": "Filer till redovisningskonsulten och skattedeklarationer"
+        },
+        "backup": {
+          "title": "Backuper",
+          "description": "Automatiska backuper av data"
+        },
+        "channels": {
+          "title": "Telegram och WhatsApp",
+          "description": "Fakturor via röstmeddelande"
+        },
+        "ai": {
+          "title": "AI-assistent",
+          "description": "AI-källa och din egen API-nyckel"
+        },
+        "apiKeys": {
+          "title": "API-nycklar",
+          "description": "Anslut en webbutik eller ditt eget system"
+        },
+        "invoices": {
+          "title": "Fakturor",
+          "description": "Formulärfält och standardvärden"
+        },
+        "modules": {
+          "title": "Moduler och verksamhetstyp",
+          "description": "Slå bara på det du använder"
+        },
+        "notifications": {
+          "title": "Aviseringar",
+          "description": "Klockan och webbläsaraviseringar"
+        },
+        "emails": {
+          "title": "E-post",
+          "description": "Texter i e-post för fakturor och påminnelser"
+        },
+        "variables": {
+          "title": "Variabler",
+          "description": "Platshållare för e-post och anteckningar"
+        },
+        "integrations": {
+          "title": "Integrationer",
+          "description": "Kalender, RSS och webhooks"
+        },
+        "paymentMethods": {
+          "title": "Betalningsmetoder",
+          "description": "PayPal, kvittning, betalningslänk…"
+        },
+        "publicProfile": {
+          "title": "Publik profil",
+          "description": "Ett visitkort på din egen adress"
+        },
+        "import": {
+          "title": "Import från ett annat system",
+          "description": "Från Fakturoid, iDoklad, Excel…"
+        },
+        "companies": {
+          "title": "Mina företag",
+          "description": "Växla mellan företag"
+        },
+        "activity": {
+          "title": "Aktivitetslogg",
+          "description": "Vem ändrade vad och när"
+        },
+        "numbering": {
+          "title": "Dokumentnumrering",
+          "description": "Format för dokumentnummer"
+        },
+        "referrals": {
+          "title": "Bjud in och tjäna krediter",
+          "description": "Rekommendera oss och tjäna krediter"
+        },
+        "security": {
+          "title": "Säkerhet",
+          "description": "Tvåfaktorsautentisering"
+        },
+        "emailNotifications": {
+          "title": "E-postaviseringar",
+          "description": "Vilka mejl du får"
+        },
+        "accountantProfile": {
+          "title": "Profil som redovisningskonsult",
+          "description": "Katalog och partnerprogram"
+        },
+        "confidential": {
+          "title": "Konfidentiellt läge",
+          "description": "Kryptera dokument, bilagor, kontakter och belopp i webbläsaren"
+        },
+        "eet": {
+          "title": "EET",
+          "description": "Registrering av kontantförsäljning (EET 2.0)"
+        },
+        "payoutImports": {
+          "title": "Utbetalningar från plattformar",
+          "description": "Tebex, BuiltByBit, Herohero, Forendors…"
+        },
+        "connectedApps": {
+          "title": "Anslutna appar",
+          "description": "Webbutiker och plattformar anslutna till ditt företag"
+        },
+        "marketplaces": {
+          "title": "Marknadsplatser",
+          "description": "Beställningar från Allegro, Kaufland och eMAG som fakturor"
+        }
+      },
+      "managedByAdmins": "Företagsuppgifter, teamet, abonnemanget och andra företagsinställningar hanteras av ägaren eller en administratör."
+    },
+    "profile": {
+      "title": "Min profil",
+      "description": "Dina personuppgifter och din inloggning. Företagsuppgifter finns under Företag.",
+      "memberSince": "Medlem sedan {date}",
+      "personal": "Personuppgifter",
+      "name": "Fullständigt namn",
+      "namePlaceholder": "Anna Andersson",
+      "email": "E-post",
+      "save": "Spara",
+      "nameSaved": "Namnet sparat.",
+      "changePassword": "Byt lösenord",
+      "setPassword": "Ange ett lösenord",
+      "setPasswordHint": "Du loggar in med Google eller Seznam. Med ett lösenord kan du även logga in med e-post.",
+      "currentPassword": "Nuvarande lösenord",
+      "newPassword": "Nytt lösenord",
+      "confirmPassword": "Upprepa nytt lösenord",
+      "passwordRules": "Minst 8 tecken.",
+      "passwordSaved": "Lösenordet ändrat.",
+      "signInMethods": "Inloggningsmetoder",
+      "methodPassword": "E-post och lösenord",
+      "active": "Aktiv",
+      "notSet": "Inte inställt",
+      "linked": "Länkad",
+      "preferences": "Språk och utseende",
+      "language": "Appens språk",
+      "theme": "Tema",
+      "errors": {
+        "not_signed_in": "Du är inte inloggad.",
+        "name_too_long": "Namnet är för långt.",
+        "too_short": "Lösenordet måste ha minst 8 tecken.",
+        "wrong_current": "Det nuvarande lösenordet är fel.",
+        "mismatch": "De nya lösenorden stämmer inte överens.",
+        "invalid_email": "Ange en giltig e-postadress.",
+        "same_email": "Det är din nuvarande e-postadress.",
+        "email_taken": "Den här e-postadressen används redan av ett annat konto.",
+        "send_failed": "Det gick inte att skicka mejlet, försök igen senare.",
+        "confirm_mismatch": "Bekräftelseadressen stämmer inte.",
+        "last_admin": "Du är den sista administratören för {company}. Lämna först över administratörsrollen till en annan medlem.",
+        "issued_in_shared": "Du har utfärdat dokument i det delade företaget {company}, så du kan inte tas bort. Kontakta de andra medlemmarna.",
+        "delete_failed": "Raderingen misslyckades, försök igen.",
+        "reauth_required": "För din säkerhet, logga in igen före den här ändringen: logga ut, logga in igen och försök på nytt inom 10 minuter.",
+        "too_long": "Lösenordet är för långt. Det får vara högst 72 byte (lite mindre med accenttecken)."
+      },
+      "cancel": "Avbryt",
+      "emailChange": {
+        "button": "Ändra",
+        "hint": "Din e-postadress används för inloggning. Bekräfta en ändring via länken som skickas till den nya adressen.",
+        "title": "Ändra e-postadress för inloggning",
+        "body": "Vi skickar en bekräftelselänk till den nya adressen (giltig i 1 timme). Tills du öppnar den loggar du fortfarande in med den nuvarande adressen.",
+        "newEmail": "Ny e-postadress",
+        "submit": "Skicka bekräftelse",
+        "sent": "Vi skickade en bekräftelselänk till {email}."
+      },
+      "danger": {
+        "title": "Radera konto",
+        "body": "Raderar ditt konto permanent. Företag där du är den enda medlemmen raderas tillsammans med alla sina dokument.",
+        "button": "Radera konto",
+        "modalTitle": "Vill du verkligen radera ditt konto?",
+        "modalBody": "Det här kan inte ångras.",
+        "pointSolo": "Företag där du är den enda medlemmen raderas med sina fakturor, kontakter och utgifter.",
+        "pointShared": "Från delade företag tas du bara bort; de andra medlemmarna förlorar inget.",
+        "pointBackup": "Ladda först ner en backup av dina data (Inställningar → Backuper). Skattedokument ska arkiveras i 10 år.",
+        "typeEmail": "Skriv din e-postadress för att bekräfta ({email})",
+        "confirm": "Radera permanent"
+      }
+    },
+    "company": {
+      "title": "Företagsuppgifter",
+      "description": "Dessa uppgifter skrivs ut på varje faktura som leverantör.",
+      "loadError": "Det gick inte att läsa in dina företagsuppgifter.",
+      "readOnly": "Bara en ägare eller administratör kan ändra företagsuppgifterna.",
+      "sections": {
+        "identity": "Identifiering",
+        "identityHint": "Ange organisationsnumret (IČO) och hämta resten från ARES.",
+        "address": "Registrerad adress",
+        "contact": "Kontakt",
+        "contactHint": "Visas i fakturans sidhuvud.",
+        "bank": "Bankkonto",
+        "bankHint": "Används för QR-betalkoden på fakturor.",
+        "defaults": "Standardvärden för fakturor",
+        "defaultsHint": "Fylls i på varje ny faktura; kan ändras per faktura."
+      },
+      "ico": "Organisationsnummer (IČO)",
+      "dic": "Momsnummer (DIČ)",
+      "companyName": "Namn (kort)",
+      "legalName": "Juridiskt namn",
+      "vatPayer": "Momsregistrerad",
+      "vatPayerHint": "Fakturor utfärdas med moms och en momssammanställning. Den som inte är momsregistrerad får anteckningen ”Inte momsregistrerad” på fakturan.",
+      "vatStatus": {
+        "title": "Momsstatus",
+        "payer": "Momsregistrerad",
+        "payerHint": "Du fakturerar med moms och lämnar momsdeklarationer och kontrollrapporter.",
+        "identified": "Identifierad person",
+        "identifiedHint": "Inte momsregistrerad, men du betalar moms på annonser och tjänster köpta från utlandet.",
+        "non_payer": "Inte momsregistrerad",
+        "non_payerHint": "Du fakturerar utan moms och lämnar inga momsdeklarationer.",
+        "dicHint": "Har du momsnummer men är inte momsregistrerad? Om du köper annonser eller tjänster från utlandet (Google, Meta) är du troligen en identifierad person. ARES visar inte detta, så kontrollera det med ditt skattekontor.",
+        "suggest": {
+          "payer": "{source} anger dig som momsregistrerad.",
+          "non_payer": "{source} anger dig inte som momsregistrerad.",
+          "registry": "Registret över momsbetalare",
+          "apply": "Ställ in: {status}"
+        },
+        "pack": {
+          "title": "Registrering för {tax}",
+          "payer": "Registrerad för {tax}",
+          "payerHint": "Du tar ut {tax} på dina fakturor och lämnar {tax}-deklarationer.",
+          "non_payer": "Inte registrerad för {tax}",
+          "non_payerHint": "Du fakturerar utan {tax}.",
+          "none": "Ditt land har ingen moms eller GST, så dina fakturor har ingen skatt."
+        }
+      },
+      "advances": {
+        "title": "Månatliga förskott",
+        "hint": "Varje belopp gäller från vald månad tills en nyare rad ersätter det. Behåll de äldre raderna: startsidan, kalendern och årsuppskattningen använder dem för tidigare månader. Ett tomt fält behåller beloppet från raden före, 0 betyder inget att betala.",
+        "social": "Socialförsäkring",
+        "health": "Sjukförsäkring",
+        "flat_tax": "Schablonskatt eller förskott på inkomstskatt",
+        "short": {
+          "social": "social",
+          "health": "sjuk",
+          "flat_tax": "schablonskatt"
+        },
+        "from": "Gäller från",
+        "current": "Aktuell",
+        "inherit": "oförändrat",
+        "add": "Nytt belopp från…",
+        "remove": "Radera raden från {month}",
+        "empty": "Inga förskott än. Lägg till ett belopp och månaden det gäller från.",
+        "duplicate": "En annan rad använder redan den här månaden.",
+        "minimum": "Lagstadgat minimum från {from}: {amounts}.",
+        "useMinimum": "Använd",
+        "errors": {
+          "month": "Fyll i månaden som varje rad gäller från.",
+          "duplicate": "Två rader har samma månad. Slå ihop dem till en.",
+          "amount": "Förskott måste vara tal från 0 till 10 000 000.",
+          "secondary_activity_period_invalid": "Bisysslan kan inte sluta innan den börjar."
+        },
+        "flatTaxLabel": {
+          "flat": "Schablonskatt",
+          "advance": "Förskott på inkomstskatt",
+          "unknown": "Schablonskatt / skatteförskott"
+        },
+        "regime": {
+          "flatTax": "Har du schablonskatt?",
+          "flatTaxHint": "Med schablonskatt (paušální daň) betalar du ett månatligt belopp som täcker inkomstskatt, social- och sjukförsäkring. Du betalar inga separata försäkringsförskott.",
+          "activity": "Huvudsyssla eller bisyssla?",
+          "activityHint": "Egenföretagandet är en bisyssla när du också har en anställning, studerar eller får pension eller föräldrapenning. Lägsta förskott på socialförsäkringen är då lägre, och det finns inget lägsta förskott på sjukförsäkringen.",
+          "yes": "Ja",
+          "no": "Nej",
+          "main": "Huvudsyssla",
+          "secondary": "Bisyssla",
+          "secondaryFrom": "Bisyssla från",
+          "secondaryTo": "Till",
+          "secondaryPeriodHint": "Valfritt, till exempel när du bara är student fram till en viss dag. Ett tomt fält betyder ingen gräns. Utanför den här perioden räknas verksamheten som huvudsyssla."
+        },
+        "minimumAsk": {
+          "flatTax": "För att visa det lagstadgade minimumet, ange om du har schablonskatt:",
+          "activity": "För att visa det lagstadgade minimumet, ange om egenföretagandet är din huvudsyssla eller bisyssla:"
+        },
+        "useMinimumHint": "Fyller i det lagstadgade minimumet på raden. Andra tomma fält sätts till 0."
+      },
+      "street": "Gata och nummer",
+      "city": "Ort",
+      "postalCode": "Postnummer",
+      "country": "Land",
+      "email": "E-post",
+      "phone": "Telefon",
+      "website": "Webbplats",
+      "registryNote": "Registeruppgift",
+      "registryNotePlaceholder": "Registrerat i handelsregistret, Prag, avdelning C, akt …",
+      "accountNumber": "Kontonummer",
+      "bankCode": "Bankkod",
+      "defaultLocale": "Fakturaspråk",
+      "defaultDueDays": "Förfaller om (dagar)",
+      "defaultPaymentMethod": "Betalningsmetod",
+      "defaultNoteBelow": "Text under raderna",
+      "defaultNotePlaceholder": "Tack för att du handlar hos oss.",
+      "aresLoaded": "Hämtat från ARES – kontrollera och spara.",
+      "aresNotFound": "Inget företag med det här numret i ARES.",
+      "aresFailed": "Sökningen i ARES misslyckades",
+      "unsaved": "{count, plural, one {# osparad ändring} other {# osparade ändringar}}",
+      "noChanges": "Allt sparat",
+      "discard": "Släng",
+      "save": "Spara ändringar",
+      "saved": "Företagsuppgifterna sparade.",
+      "saveFailed": "Det gick inte att spara",
+      "accounts": {
+        "title": "Andra bankkonton",
+        "hint": "T.ex. ett EUR-konto – används automatiskt på fakturor i den valutan.",
+        "add": "Lägg till konto",
+        "addTitle": "Nytt bankkonto",
+        "editTitle": "Redigera konto",
+        "edit": "Redigera",
+        "delete": "Radera",
+        "label": "Namn",
+        "labelPlaceholder": "T.ex. Wise EUR",
+        "accountNumber": "Kontonummer",
+        "bankCode": "Bankkod",
+        "currency": "Automatiskt för valuta",
+        "currencyNone": "Bara när det väljs manuellt",
+        "currencyHint": "Fakturor i den här valutan får det här kontot om du inte väljer ett annat på fakturan.",
+        "autoFor": "auto {currency}",
+        "needAccount": "Fyll i ett IBAN eller ett kontonummer med bankkod.",
+        "saved": "Kontot sparat",
+        "deleted": "Kontot raderat",
+        "saveFailed": "Det gick inte att spara",
+        "deleteTitle": "Radera bankkontot?",
+        "deleteBody": "”{label}” tas bort. Fakturor som använde det går över till det automatiska valet.",
+        "cancel": "Avbryt",
+        "save": "Spara"
+      },
+      "logo": {
+        "title": "Logotyp",
+        "hint": "Skrivs ut uppe till höger på fakturor. PNG eller JPG upp till 512 kB, liggande format fungerar bäst.",
+        "upload": "Ladda upp logotyp",
+        "replace": "Byt",
+        "remove": "Ta bort",
+        "alt": "Företagets logotyp",
+        "saved": "Logotypen sparad",
+        "removed": "Logotypen borttagen",
+        "badType": "Logotypen måste vara PNG eller JPG.",
+        "tooBig": "Logotypen är större än 512 kB.",
+        "failed": "Uppladdningen misslyckades (HTTP {status})"
+      },
+      "companyNameHint": "Ett kort namn för appen och e-post (t.ex. ”Novák Design”). På fakturor skrivs det juridiska namnet ut.",
+      "legalNameHint": "Exakt som i företagsregistret – skrivs ut på fakturor som leverantör. För en enskild näringsidkare är det ditt fullständiga namn (med eventuellt tillägg).",
+      "countryHint": "Landskod med två bokstäver: CZ, SK, DE…",
+      "registryNoteHint": "Företag i handelsregistret måste ange det på fakturor. Enskilda näringsidkare kan lämna det tomt.",
+      "ibanHint": "Kontonummer och bankkod räcker – IBAN behövs främst för betalningar från utlandet.",
+      "ibanHintSwissQr": "Fakturor i CHF och EUR får en schweizisk QR-faktura med detta IBAN. Med ett QR-IBAN får varje faktura en QR-referens, annars en RF-referens skapad från fakturanumret.",
+      "defaultDueDaysHint": "Hur många dagar efter utfärdandet en ny faktura förfaller. Oftast 14.",
+      "defaultsMoved": "Standardvärden för fakturor finns i",
+      "defaultsLink": "Inställningar › Fakturor",
+      "registrySearch": "Sök i registret",
+      "registrySearchPlaceholder": "Företagsnamn, enskild firma, organisationsnummer eller ort",
+      "loadRegistry": "Hämta från registret",
+      "dicKeepHint": "Behåll momsnumret ifyllt även om du inte är momsregistrerad eller är en identifierad person. Det skrivs ut på dina dokument.",
+      "dataBoxId": "Datové schránka-ID",
+      "dataBoxIdHint": "Sju tecken, t.ex. ab12cd3. Inte hemligt. Fylls i i årsöversikten för ČSSZ.",
+      "icoTrialHint": "När du fyller i IČO startar din kostnadsfria provperiod på Plus i {days} dagar – inget kort behövs, en gång per IČO.",
+      "taxCountry": "Skatteland",
+      "taxCountryValue": "{country} · bokföring i {currency}",
+      "taxCountryHint": "Styr momssatser, bokföringsvaluta och exporter. Den registrerade adressen ändrar det inte. Du kan ändra det i välkomstguiden tills du utfärdar din första faktura.",
+      "taxCountryLocked": "Skattelandet kan inte ändras efter den första utfärdade fakturan.",
+      "taxCountryChange": "Ändra",
+      "filingOffices": {
+        "title": "Myndigheter för deklarationer",
+        "hint": "Var du lämnar skattedeklarationer och årsöversikter. Skattekontoret skrivs in i EPO-XML-filerna (momsdeklaration, kontrollrapport, periodisk sammanställning, inkomstdeklaration); sjukförsäkringskassan och socialförsäkringskontoret fylls i i årsöversikterna. Det som lämnas tomt kan fyllas i vid inlämningen.",
+        "taxOffice": "Skattekontor (finanční úřad)",
+        "taxWorkplace": "Lokalkontor (územní pracoviště)",
+        "healthInsurer": "Sjukförsäkringskassa",
+        "socialOffice": "Socialförsäkringskontor (OSSZ / PSSZ)",
+        "none": "Inte valt",
+        "residence": "Bostadsadress (för myndigheter)",
+        "residenceHint": "Din permanenta adress, om den skiljer sig från verksamhetens adress. Myndigheterna registrerar en person under bostadsadressen, så deklarationerna använder den i stället för verksamhetens adress. Lämna tomt om den är densamma.",
+        "contact": "Kontakt för myndigheterna",
+        "contactHint": "E-post och telefon som skrivs in i deklarationerna (momsdeklaration med flera). De skrivs inte ut på fakturor. Lämna tomt för att använda företagets kontakt."
+      },
+      "taxIdInvalid": "{label} är inte giltigt.",
+      "holidayRegion": "Regionala helgdagar",
+      "holidayRegionNational": "Bara nationella helgdagar",
+      "holidayRegionHint": "Delstaten eller kantonen med egna helgdagar. Förfallodatum och skattefrister flyttas till nästa arbetsdag runt dem."
+    },
+    "team": {
+      "title": "Team",
+      "description": "Vem som har åtkomst till företagets fakturering.",
+      "loadError": "Det gick inte att läsa in teamet.",
+      "members": "Medlemmar ({count})",
+      "membersHint": "Varje medlem loggar in med sitt eget konto.",
+      "invite": "Bjud in medlem",
+      "you": "du",
+      "since": "sedan {date}",
+      "role": "Roll",
+      "roles": {
+        "owner": "Ägare",
+        "admin": "Administratör",
+        "accountant": "Redovisningskonsult",
+        "viewer": "Bara läsning"
+      },
+      "roleHints": {
+        "owner": "Skapade företaget, full åtkomst. Kan inte tas bort.",
+        "admin": "Full åtkomst, och hanterar dessutom teamet och företagsuppgifterna.",
+        "accountant": "För din redovisningskonsult: dokument, bank och exporter. Kan inte ändra teamet eller företaget.",
+        "viewer": "För att titta på dokument och rapporter. Kan inte ändra teamet eller företaget."
+      },
+      "rolesTitle": "Vad varje roll kan göra",
+      "roleChanged": "Rollen ändrad.",
+      "remove": "Ta bort",
+      "removeTitle": "Ta bort medlemmen?",
+      "removeBody": "{name} förlorar åtkomsten till det här företaget. Kontot finns kvar.",
+      "removed": "Medlemmen borttagen.",
+      "invitations": "Väntande inbjudningar ({count})",
+      "expires": "giltig till {date}",
+      "expired": "Inbjudan har gått ut",
+      "revoke": "Återkalla",
+      "revoked": "Inbjudan återkallad.",
+      "inviteTitle": "Bjud in till teamet",
+      "email": "E-post",
+      "sendInvite": "Skicka inbjudan",
+      "inviteSent": "Inbjudan har mejlats. Du kan också dela länken själv:",
+      "inviteNotSent": "Vi kunde inte skicka inbjudan via e-post. Kopiera länken och skicka den själv:",
+      "copied": "Länken kopierad.",
+      "done": "Klar",
+      "cancel": "Avbryt",
+      "failed": "Åtgärden misslyckades",
+      "presets": {
+        "admin": "Administratör",
+        "accountant": "Redovisningskonsult",
+        "invoicer": "Fakturerare",
+        "expenses": "Assistent för utgifter",
+        "auditor": "Skatterådgivare / revisor",
+        "viewer": "Bara läsning",
+        "custom": "Egna behörigheter",
+        "assistant": "Assistent (bara utkast)"
+      },
+      "presetHints": {
+        "admin": "Full åtkomst inklusive teamet, företagsuppgifterna och faktureringen.",
+        "accountant": "Dokument, kontakter, utgifter, bank och exporter. Kan inte ändra teamet eller företagsuppgifterna.",
+        "invoicer": "Utfärdar fakturor och hanterar kontakter, ser banken med bara läsning. Inga utgifter eller exporter.",
+        "expenses": "Registrerar utgifter och kvitton, ser fakturor och kontakter.",
+        "auditor": "Ser allt inklusive bank och exporter, ändrar inget.",
+        "viewer": "Ser fakturor, kontakter och utgifter. Ingen bank eller exporter.",
+        "custom": "Ställ in åtkomst för varje område och fäll ut ett område för dess enskilda åtgärder.",
+        "assistant": "Förbereder fakturautkast och kontakter. Lämnar utfärdande, skickande och makulering åt dig."
+      },
+      "presetsHint": "Välj en färdig profil eller finjustera en medlems åtkomst per område (ikonen med reglage).",
+      "areas": {
+        "title": "Område",
+        "invoices": "Fakturor",
+        "contacts": "Kontakter",
+        "expenses": "Utgifter",
+        "bank": "Bank",
+        "reports": "Exporter",
+        "projects": "Projekt och tid",
+        "recurring": "Återkommande fakturor",
+        "settings": "Inställningar"
+      },
+      "levels": {
+        "none": "Ingen åtkomst",
+        "read": "Läsa",
+        "write": "Redigera"
+      },
+      "editPermissions": "Redigera behörigheter",
+      "editPermissionsFor": "Behörigheter – {name}",
+      "permissionsHint": "Redigera inkluderar läsa. Fäll ut ett område för att slå på eller av dess enskilda åtgärder. Bara administratörer hanterar teamet, moduler, backuper och abonnemanget.",
+      "save": "Spara",
+      "directory": {
+        "toggle": "Har du ingen redovisningskonsult? Välj en verifierad",
+        "hint": "Redovisningskonsulter från vår katalog som vi har granskat och godkänt. Bjud in fyller bara i e-postadressen; du skickar fortfarande inbjudan själv.",
+        "region": "Region",
+        "anyRegion": "Alla regioner",
+        "invite": "Bjud in",
+        "contact": "Kontakta",
+        "empty": "Ingen i den här regionen än.",
+        "all": "Hela katalogen över redovisningskonsulter",
+        "picked": "{email} är ifyllt. Kontrollera rollen och skicka inbjudan."
+      },
+      "copyLink": "Kopiera länk",
+      "seatLimit": "Din plan har inga lediga platser kvar. Plus har 3 användare, Business 10. Redovisningskonsulter räknas inte (upp till 2). Du kan lägga till extra användare under Plan och fakturering.",
+      "actions": {
+        "invoices": {
+          "create": "Skapa och redigera utkast",
+          "issue": "Utfärda (tilldela nummer)",
+          "send": "Skicka till kunder och påminna",
+          "cancel": "Makulera och radera"
+        },
+        "expenses": {
+          "create": "Registrera och redigera",
+          "approve": "Godkänna (betalda, mottagna e-fakturor)",
+          "delete": "Radera"
+        },
+        "bank": {
+          "match": "Matcha betalningar och synkronisera",
+          "connections": "Hantera bankanslutningar"
+        },
+        "reports": {
+          "export": "Ladda ner exporter"
+        },
+        "settings": {
+          "company": "Företag och bankkonton",
+          "numbering": "Dokumentnumrering",
+          "templates": "Mallar, e-post och variabler",
+          "paymentMethods": "Betalningsmetoder",
+          "integrations": "Integrationer och webhooks",
+          "apiKeys": "API-nycklar"
+        }
+      },
+      "actionHints": {
+        "apiKeys": "En nyckel har full åtkomst till hela företaget, oavsett vad de här behörigheterna säger."
+      },
+      "actionsCount": "{granted}/{total}",
+      "summaryWithout": "utan: {list}",
+      "locked": {
+        "backup": "Backuper",
+        "billing": "Abonnemang",
+        "ownerOnly": "Bara ägaren",
+        "adminsOnly": "Bara ägaren och administratörer"
+      },
+      "fillFromPreset": "Fyll i från",
+      "scope": {
+        "label": {
+          "contacts": "Ser kunder",
+          "invoices": "Ser fakturor",
+          "expenses": "Ser utgifter"
+        },
+        "all": "Hela företaget",
+        "edit_own": "Alla, redigerar bara egna",
+        "own": "Bara egna",
+        "hint": {
+          "contacts": "Bara egna = de kunder du tilldelar dem (Tillhör). Redigerar bara egna = ser allt, men ändrar och raderar bara sina egna.",
+          "invoices": "Bara egna = fakturor de skapat och fakturor till deras kunder. Redigerar bara egna = ser allt, men ändrar och raderar bara sina egna.",
+          "expenses": "Bara egna = utgifter de registrerat och utgifter från deras leverantörer. Redigerar bara egna = ser allt, men ändrar och raderar bara sina egna."
+        },
+        "ownerOnly": "Bara företagets ägare kan ändra detta.",
+        "refused": "Bara företagets ägare kan ändra detta.",
+        "summaryOwn": "bara egna: {list}",
+        "summaryEditOwn": "redigerar bara egna: {list}"
+      }
+    },
+    "exports": {
+      "title": "Exporter till redovisningskonsulten",
+      "description": "Dokument för en period, klara för din redovisningskonsult.",
+      "period": "Period",
+      "modes": {
+        "month": "Månad",
+        "quarter": "Kvartal",
+        "year": "År",
+        "range": "Eget"
+      },
+      "quarter": "K{q}",
+      "download": "Ladda ner",
+      "files": {
+        "invoices": {
+          "title": "Utfärdade fakturor (CSV)",
+          "hint": "Alla utfärdade dokument med underlag och moms per skattesats, kursen från {source} och beloppet i {home}. För Excel och bokföringsprogram."
+        },
+        "expenses": {
+          "title": "Utgifter (CSV)",
+          "hint": "Mottagna fakturor och kvitton med leverantör och moms."
+        },
+        "pohoda": {
+          "title": "Pohoda (XML)",
+          "hint": "Utfärdade och mottagna fakturor för import i Pohoda (dataPack)."
+        },
+        "moneyS3": {
+          "title": "Money S3 (XML)",
+          "hint": "Utfärdade och mottagna fakturor för Money S3 (Soubor → Import → XML)."
+        }
+      },
+      "accountantHint": "En redovisningskonsult med rollen Redovisningskonsult kan ladda ner exporterna när som helst.",
+      "inviteAccountant": "Bjud in redovisningskonsult",
+      "vat": {
+        "title": "Tjeckiska momsdeklarationer",
+        "hint": "XML-filer att importera i EPO på den tjeckiska skatteportalen. Dokument fördelas efter skattepliktsdatum; utländska valutor använder ČNB:s kurs.",
+        "monthly": "Månadsvis",
+        "quarterly": "Kvartalsvis",
+        "quarter": "K{q}",
+        "download": "Ladda ner XML",
+        "files": {
+          "dp3": {
+            "title": "Momsdeklaration",
+            "hint": "DPHDP3 – utgående moms, avdrag, skatt att betala."
+          },
+          "kh1": {
+            "title": "Kontrollrapport",
+            "hint": "DPHKH1 – dokument över 10 000 CZK specificerade (A.4, B.2), resten sammanräknat."
+          },
+          "shv": {
+            "title": "Periodisk sammanställning",
+            "hint": "DPHSHV – tjänster till momsregistrerade kunder i andra EU-länder."
+          }
+        },
+        "nothingToReport": "Inga EU-leveranser i den här perioden – ingen periodisk sammanställning ska lämnas.",
+        "missingDic": "Lägg till företagets momsnummer i Inställningar – deklarationerna behöver det.",
+        "rateUnavailable": "ČNB:s växelkurs kunde inte läsas in. Försök igen om en stund.",
+        "failed": "Filen kunde inte skapas.",
+        "disclaimer": "Granska filen i EPO innan du lämnar in den. Skattekontoret hämtas från Inställningar → Företagsuppgifter; om det inte är angivet väljer du det i EPO. EU-leveranser rapporteras som tjänster (kod 3); dokument utan leverantörens momsnummer hamnar i B.3.",
+        "formVersions": "Exporten skapar XML i versionerna DPHDP3 {dp3}, DPHKH1 {kh1} och DPHSHV {shv}. Vi kontrollerade reglerna och blankettversionerna senast {date}.",
+        "officialLink": "Aktuell information från tjeckiska skatteförvaltningen",
+        "guideLink": "Guide för inlämning",
+        "sk": {
+          "title": "Slovakiska momsdeklarationer",
+          "hint": "XML-filer för e-tjänsten eDane hos slovakiska skatteförvaltningen. Dokument fördelas efter skattepliktsdatum; utländska valutor använder ECB:s kurs från föregående dag (§ 26 i lag nr 222/2004 Zb.).",
+          "files": {
+            "dph": {
+              "title": "Momsdeklaration",
+              "hint": "DPHv25 – utgående moms per skattesats, avdrag för ingående moms, skatt att betala (§ 78)."
+            },
+            "kv": {
+              "title": "Kontrollrapport",
+              "hint": "KVDPHv25 – fakturor per kund och leverantör (A.1, A.2, B.2), förenklade fakturor sammanräknade, rättelser i C.1 (§ 78a)."
+            },
+            "sv": {
+              "title": "Periodisk sammanställning",
+              "hint": "SVDPHv20 – tjänster till momsregistrerade kunder i andra EU-länder (§ 80)."
+            }
+          },
+          "nothingToReport": "Inga EU-leveranser i den här perioden – ingen periodisk sammanställning ska lämnas.",
+          "missingDic": "Lägg till företagets slovakiska momsnummer (SK följt av 10 siffror) i Inställningar – deklarationerna behöver det.",
+          "rateUnavailable": "ECB:s växelkurs kunde inte läsas in. Försök igen om en stund.",
+          "disclaimer": "Granska filen i eDane innan du lämnar in den och fyll i skattekontoret. EU-leveranser rapporteras som tjänster (kod 2); flytta EU-leveranser av varor (rad 14) och export (rad 15) för hand. Mottagna dokument utan leverantörens momsnummer hamnar i B.3.1.",
+          "formVersions": "Exporten skapar XML i versionerna DPHv25, KVDPHv25 och SVDPHv20.",
+          "officialLink": "Aktuell information från slovakiska skatteförvaltningen"
+        },
+        "warnings": {
+          "reverse_charge_code_missing": "Dokument utan leveranskod: {documents}. Lägg till koden på dokumentet och ladda ner filen igen, annars avvisar EPO den.",
+          "reverse_charge_dic_missing": "Dokument med omvänd skattskyldighet utan kundens momsnummer, utelämnade från avsnitt A.1: {documents}.",
+          "received_reverse_charge_code_missing": "Mottagna dokument med omvänd skattskyldighet utan leveranskod: {documents}. Lägg till koden på utgiften och ladda ner filen igen, annars avvisar EPO den.",
+          "received_reverse_charge_dic_missing": "Mottagna dokument med omvänd skattskyldighet utan leverantörens momsnummer, utelämnade från avsnitt B.1: {documents}.",
+          "received_reverse_charge_number_missing": "Mottagna dokument med omvänd skattskyldighet utan dokumentnummer (visas med datum), utelämnade från avsnitt B.1: {documents}.",
+          "foreign_purchase_unmarked": "Utgifter från utländska leverantörer utan omvänd skattskyldighet eller utan momssats: {documents}. Om det är en tjänst (till exempel en annons), markera omvänd skattskyldighet och skattesatsen på utgiften och ladda ner filen igen."
+        },
+        "identified": {
+          "dp3Hint": "DPHDP3 för månaden – skatt på tjänster köpta från utlandet (rad 5 och 6, utanför EU rad 12 och 13) och tjänster till EU (rad 21), inget avdrag.",
+          "noControlStatement": "En identifierad person lämnar ingen kontrollrapport, bara deklarationen och vid behov den periodiska sammanställningen.",
+          "nothingToReport": "Ingen tjänst köpt från utlandet eller såld till EU den här månaden, så ingen deklaration ska lämnas."
+        },
+        "formBlocked": "Skatteförvaltningen har ändrat den här blanketten och vår export uppfyller ännu inte den nya versionen. Vi har stängt av nedladdningen tills vi har åtgärdat det och meddelar dig när den är tillbaka.",
+        "confirm": {
+          "title": "Kontrollera uppgifterna innan du laddar ner",
+          "back": "Tillbaka",
+          "downloadAndOpenEpo": "Ladda ner och öppna EPO",
+          "form": "Blankett",
+          "period": "Period",
+          "office": "Skattekontor",
+          "officeMissing": "inte angivet, du väljer det i EPO",
+          "output": "Utgående skatt",
+          "deduction": "Avdrag för ingående skatt",
+          "payable": "Skatt att betala",
+          "refund": "Överskjutande avdrag",
+          "khRows": "Rader i avsnitt A och B",
+          "shvRows": "Rader",
+          "shvTotal": "Värde på leveranser",
+          "schemaProblems": "EPO kommer troligen att avvisa filen, den stämmer inte med det officiella schemat: {problems}. Meddela oss så åtgärdar vi det.",
+          "epoTitle": "Inlämning via EPO",
+          "epoSteps": [
+            "I EPO väljer du Načíst ze souboru → Můj počítač → Procházet och väljer den nedladdade filen.",
+            "Gå igenom Protokol chyb. Åtgärda felen; varningarna är bara för information.",
+            "Skicka den via din datová schránka eller med elektronisk signatur och spara kvittot."
+          ],
+          "responsibility": "Jag har kontrollerat uppgifterna. Billanta bygger deklarationen från mina dokument, men jag ansvarar för dess innehåll och för att lämna in den.",
+          "documents": "Dokument",
+          "invoices": "Fakturor",
+          "expenses": "Utgifter"
+        }
+      },
+      "annual": {
+        "title": "Årsuppskattning av skatt och försäkringar (tjeckisk egenföretagare)",
+        "hint": "Uppskattar inkomstskatt, social- och sjukförsäkring och nästa års förskott utifrån fakturorna och utgifterna som betalats under året.",
+        "incomeHint": "Fakturor betalda under året ({invoices}), kreditfakturor avdragna.",
+        "incomeHintVat": "Fakturor betalda under året exkl. moms ({invoices}), kreditfakturor avdragna.",
+        "actualExpenses": "Faktiska utgifter",
+        "flatExpenses": "Schablonavdrag {rate} %",
+        "profit": "Vinst",
+        "taxBase": "Skatteunderlag",
+        "taxCredit": "Reduktion för skattebetalaren",
+        "incomeTax": "Inkomstskatt",
+        "incomeTaxHint": "15 %, 23 % över 36 genomsnittslöner. Bara grundreduktionen för skattebetalaren tillämpas.",
+        "social": "Socialförsäkring",
+        "socialHint": "29,2 % av 55 % av vinsten, minst minimiunderlaget för huvudsyssla.",
+        "health": "Sjukförsäkring",
+        "healthHint": "13,5 % av 50 % av vinsten, minst halva genomsnittslönen.",
+        "balance": "Att betala (+) / överbetalt (−)",
+        "nextAdvance": "Nytt månatligt förskott",
+        "total": "Skatt + försäkringar totalt",
+        "missingRates": "{count, plural, one {# dokument i utländsk valuta} other {# dokument i utländsk valuta}} utan kurs från {source} – utelämnade.",
+        "paramsFallback": "Inga parametrar för det här året än; använder {year}.",
+        "downloadCsv": "Ladda ner CSV",
+        "epoLink": "EPO-blanketter (skatteförvaltningen)",
+        "failed": "Uppskattningen kunde inte beräknas.",
+        "disclaimer": "En grov uppskattning för huvudsyssla. Den ersätter inte skattedeklarationen eller försäkringsöversikterna.",
+        "paidFromSettings": "Ifyllt från de månatliga förskotten i Företagsuppgifter. Du kan ändra det.",
+        "uniformRate": "Utländska valutor räknas om till den enhetliga kursen för {year} (genomsnittet av ČNB:s kurser vid månadsskiften). Du kan ändra detta i Inställningar → Fakturaformulär.",
+        "titleSk": "Årsuppskattning av skatt och försäkringar (slovakisk egenföretagare)",
+        "hintSk": "Uppskattar slovakisk inkomstskatt, sjuk- och socialförsäkring utifrån fakturorna och utgifterna som betalats under året, i euro."
+      },
+      "epo": {
+        "title": "Så lämnar du momsdeklaration, kontrollrapport och periodisk sammanställning",
+        "lead": "Ladda upp XML-filerna ovan till EPO eller skicka dem via din datová schránka. Vi guidar dig steg för steg genom den valda vägen. Inget skickas härifrån.",
+        "deadlines": {
+          "monthly": "Månadsredovisare – för {period}",
+          "monthlyHint": "Momsdeklaration, kontrollrapport och periodisk sammanställning ska lämnas senast den 25:e i följande månad; en helg eller helgdag flyttar det till nästa arbetsdag.",
+          "quarterly": "Kvartalsredovisare – K{q} {year}",
+          "quarterlyHint": "Deklarationen ska lämnas senast den 25:e efter kvartalets slut. Fysiska personer lämnar kontrollrapporten kvartalsvis, företag alltid månadsvis.",
+          "in": "{count, plural, =0 {i dag} one {om # dag} other {om # dagar}}"
+        },
+        "channelTitle": "Hur vill du lämna in?",
+        "channelHint": "Alla med en datová schránka (alla företag, egenföretagare sedan 2023) måste lämna in elektroniskt. Kontrollrapporter och periodiska sammanställningar är alltid elektroniska.",
+        "channels": {
+          "ds": {
+            "name": "Via datová schránka",
+            "when": "Enklast om du har en datová schránka: bifoga bara XML-filen till ett meddelande, ingen signatur behövs.",
+            "steps": [
+              "Ladda ner XML-filen ovan – varje deklaration är en separat fil.",
+              "Vi rekommenderar att du först läser in den i EPO (Načíst ze souboru → Kontrola), fyller i skattekontoret och åtgärdar varningar och sedan sparar den som XML igen.",
+              "Logga in i din datová schránka och skriv ett nytt meddelande till ditt skattekontor (dess schránka-ID finns i listan över kontor).",
+              "Bifoga en XML-fil per meddelande.",
+              "Skicka det och spara leveranskvittot."
+            ]
+          },
+          "epo": {
+            "name": "Via EPO",
+            "when": "Skatteförvaltningens webbformulär. Lämna in via din datová schránka (inloggning från EPO) eller med kvalificerad elektronisk signatur.",
+            "steps": [
+              "Ladda ner XML-filen ovan.",
+              "Öppna EPO → Načíst ze souboru → Můj počítač → Procházet och välj XML-filen.",
+              "Kontrollera avsnitt D och P: skattekontor, lokalkontor och kontaktuppgifter.",
+              "Klicka på Kontrola och åtgärda felen; varningarna är bara för information.",
+              "Välj Pokračovat v podání → Odeslat přes datovou schránku, eller skicka med elektronisk signatur.",
+              "Spara inlämningsbekräftelsen (PDF) och den skickade XML-filen."
+            ]
+          },
+          "mojeDane": {
+            "name": "Portalen MOJE daně",
+            "when": "För fysiska personer med bank-id eller eID-kort; deklarationen skickas direkt från portalen.",
+            "steps": [
+              "Ladda ner XML-filen ovan.",
+              "Logga in på portalen MOJE daně med bank-id eller eID.",
+              "I EPO väljer du Načíst ze souboru och laddar upp XML-filen.",
+              "Kontrollera den, fyll i skattekontoret och kör Kontrola.",
+              "Lämna in med Podat; bekräftelsen finns i din dokumentöversikt."
+            ]
+          }
+        },
+        "links": {
+          "epo": "Öppna EPO",
+          "mojeDane": "Portalen MOJE daně",
+          "fuList": "Skattekontorens schránka-ID"
+        },
+        "tips": {
+          "title": "Innan du lämnar in",
+          "items": [
+            "Uppgifterna kommer från fakturorna och utgifterna i Billanta – se till att alla dokument för perioden är inlagda.",
+            "En försenad kontrollrapport innebär en avgift på 1 000 CZK; en förfrågan från skattekontoret måste besvaras inom 5 arbetsdagar.",
+            "Lämna rättelser som tilläggsdeklaration eller uppföljande kontrollrapport genom att ändra typ av inlämning i EPO.",
+            "Osäker? Bjud in din redovisningskonsult till teamet (Inställningar → Team) – hen ser exporterna och kan lämna in åt dig."
+          ]
+        }
+      },
+      "filings": {
+        "title": "Årliga deklarationer för {year}",
+        "hint": "Inkomstdeklaration, översikten för ČSSZ och värdena för din sjukförsäkringskassa, ifyllda från årets fakturor och utgifter. Du laddar ner, kontrollerar och lämnar in dem själv.",
+        "year": "År",
+        "expenses": "Utgifter",
+        "basis": "Bokföring",
+        "basisHint": "Skatteredovisning (daňová evidence) räknar inkomst när fakturor betalas. Full bokföring räknar den efter leveransdatum (DUZP).",
+        "basisCash": "Skatteredovisning (efter betalning)",
+        "basisAccrual": "Bokföring (efter leveransdatum)",
+        "activity": "Verksamhet",
+        "activityHint": "Bisyssla är till exempel en verksamhet vid sidan av en anställning eller föräldraledighet. Försäkringen börjar först över tröskelbeloppet.",
+        "activityMain": "Huvudsyssla",
+        "activitySecondary": "Bisyssla",
+        "fromMonth": "Verksam sedan",
+        "taxAdvances": "Betalda förskott på inkomstskatt (CZK)",
+        "taxAdvancesHint": "Förskott på inkomstskatt som betalats för det här året. De flesta egenföretagare betalar inga de första åren.",
+        "spouse": "Begär reduktion för make/maka",
+        "spouseHint": "Bara om din make/maka hade egna inkomster på upp till 68 000 CZK för året och ni bor i samma hushåll.",
+        "failed": "Det gick inte att läsa in uppgifterna för årsdeklarationerna.",
+        "rowNo": "rad {n}",
+        "dpfoTitle": "Inkomstdeklaration (DPFO)",
+        "dpfo": {
+          "r101": "Inkomst av näringsverksamhet (§ 7)",
+          "r102": "Utgifter ({rate} % schablon eller faktiska)",
+          "r113": "Delskatteunderlag från näringsverksamhet",
+          "r61": "Skattemässig förlust",
+          "r56": "Skatteunderlag, avrundat",
+          "r57": "Skatt 15 % / 23 %",
+          "r64": "Reduktion för skattebetalaren",
+          "r65a": "Reduktion för make/maka",
+          "r71": "Skatt efter reduktioner",
+          "r84": "Betalda förskott",
+          "r91": "Kvar att betala (minus är överbetalning)"
+        },
+        "csszTitle": "Översikt för ČSSZ (socialförsäkring)",
+        "cssz": {
+          "r24": "Vinst (inkomster minus utgifter)",
+          "r25": "Avgiftsunderlag från vinsten",
+          "r27": "Minsta avgiftsunderlag",
+          "r28": "Avgiftsunderlag",
+          "r32": "Försäkringsavgift att betala",
+          "r33": "Betalda förskott",
+          "r34": "Kvar att betala (minus är överbetalning)",
+          "r35": "Nytt månatligt avgiftsunderlag",
+          "r36": "Nytt månatligt förskott"
+        },
+        "csszNotInsured": "Vinsten från bisysslan låg under tröskeln, så ingen pensionsförsäkring uppstod. Du lämnar ändå översikten till ČSSZ, med noll i försäkring.",
+        "nextUnknown": "Nästa års lägsta förskott är inte känt än. Kontrollera det nya förskottet i ČSSZ:s ePortál.",
+        "healthTitle": "Översikt för sjukförsäkringskassan",
+        "health": {
+          "profit": "Vinst",
+          "baseFromProfit": "Halva vinsten",
+          "minBase": "Minsta avgiftsunderlag",
+          "base": "Avgiftsunderlag",
+          "premium": "Försäkring 13,5 %",
+          "paid": "Betalda förskott",
+          "balance": "Kvar att betala (minus är överbetalning)",
+          "nextAdvance": "Nytt månatligt förskott"
+        },
+        "insurer": "Din försäkringskassa",
+        "healthHowTo": "Sedan 2026 kan översikten för sjukförsäkringen bara lämnas elektroniskt: på försäkringskassans portal (till exempel Moje VZP) eller via en datová schránka. Försäkringskassorna har inget gemensamt XML-format och VZP tar emot en PDF via datová schránka, så vi skapar ingen fil. Kopiera värdena till vänster till din försäkringskassas formulär.",
+        "missingRates": "{count, plural, one {# dokument i utländsk valuta saknar} other {# dokument i utländsk valuta saknar}} ČNB-kurs och saknas i summorna.",
+        "personTitle": "Personuppgifter för filerna",
+        "personHint": "Skrivs bara in i den nedladdade XML-filen. Vi sparar dem inte och de visas aldrig i sidans adress.",
+        "person": {
+          "birthNumber": "Personnummer (rodné číslo)",
+          "birthNumberHint": "Skrivs in både i inkomstdeklarationen och i översikten för ČSSZ.",
+          "taxOffice": "Skattekontorets kod",
+          "taxOfficeHint": "Den tresiffriga koden från EPO, t.ex. 451 för Prag.",
+          "taxWorkplace": "Lokalkontorets kod",
+          "ossz": "OSSZ-kod",
+          "osszHint": "Den tresiffriga koden för ditt distriktskontor för socialförsäkring.",
+          "variableSymbol": "ČSSZ:s variabelsymbol",
+          "variableSymbolHint": "Visas i ČSSZ:s ePortál eller på dina tidigare förskottsbetalningar.",
+          "dataBox": "Datové schránka-ID",
+          "prefilled": "Myndighetskoderna och datová schránka fylls i från adressen och uppgifterna i Företagsuppgifter. Kontrollera dem; du kan ändra dem.",
+          "remember": "Kom ihåg i den här webbläsaren",
+          "rememberHint": "Personnummer och variabelsymbol sparas bara i den här webbläsaren och skickas aldrig till vår server. Avmarkera för att radera dem."
+        },
+        "downloadDpfdp": "Ladda ner inkomstdeklaration ({form}, XML)",
+        "dpfdpMissing": "Skatteförvaltningen publicerar vanligtvis deklarationsblanketten för {year} i januari {next}.",
+        "downloadCssz": "Ladda ner översikt för ČSSZ (XML)",
+        "csszMissing": "ČSSZ publicerar vanligtvis blanketten för {year} i början av {next}.",
+        "print": "Skriv ut sammanfattning",
+        "epoLink": "Skatteförvaltningens EPO",
+        "epoHow": "läs in filen med ”Načíst soubor”, kontrollera den och skicka den.",
+        "csszLink": "ČSSZ:s ePortál",
+        "csszHow": "ladda upp översikten som XML eller skicka den via din datová schránka.",
+        "errors": {
+          "form_not_published": "Myndigheten har inte publicerat blanketten för det här året än.",
+          "year_not_supported": "Vi har inte parametrarna för det här året än.",
+          "invalid_filings_query": "Kontrollera uppgifterna du angav; något har fel format.",
+          "generic": "Det gick inte att skapa filen.",
+          "form_blocked": "Skatteförvaltningen har ändrat den här blanketten och vår export uppfyller ännu inte den nya versionen. Vi har stängt av nedladdningen tills vi har åtgärdat det."
+        },
+        "disclaimer": "Ifyllt från dokumenten i appen för det typiska fallet med en egenföretagare (bara inkomst av näringsverksamhet, grundreduktioner). Detta är inte skatterådgivning. Kontrollera allt innan du lämnar in; du lämnar in själv via EPO, ČSSZ:s ePortál, försäkringskassans portal eller din datová schránka.",
+        "modes": {
+          "30": "Schablon 30 % (uthyrning)",
+          "40": "Schablon 40 % (fria yrken)",
+          "60": "Schablon 60 % (näringar)",
+          "80": "Schablon 80 % (hantverk)",
+          "actual": "Faktiska utgifter"
+        },
+        "schemaProblems": "Filen laddades ner, men EPO kommer troligen att avvisa den, den stämmer inte med det officiella schemat: {problems}. Meddela oss så åtgärdar vi det.",
+        "beta": "Beta"
+      }
+    },
+    "invoices": {
+      "title": "Fakturaformulär",
+      "description": "Standardvärden, formulärfält, PDF-utseende och påminnelser.",
+      "loadError": "Det gick inte att läsa in inställningarna.",
+      "readOnly": "Bara en ägare eller administratör kan ändra de här inställningarna.",
+      "fieldsTitle": "Synliga fält",
+      "fieldsHint": "Markerade fält syns alltid i formuläret. Ett fält som redan har ett värde på dokumentet visas alltid.",
+      "rate": {
+        "title": "Växelkurs på fakturor i utländsk valuta",
+        "hint": "Hur belopp i utländsk valuta räknas om till CZK, separat på fakturan och i dina rapporter. Kursen sparas med dokumentet när det utfärdas och ändras inte efter det.",
+        "invoiceTitle": "På fakturan",
+        "modes": {
+          "cnb_daily": "Dagskurs från ČNB",
+          "none": "Skriv inte ut omräkningen till {home}",
+          "ecb_daily": "Dagskurs från ECB",
+          "official": "Officiell kurs från {bank}"
+        },
+        "cnbDailyHint": "ČNB:s kurs som gäller på skattepliktsdatumet, som § 38 i den tjeckiska momslagen kräver för moms. Om ČNB inte publicerade någon kurs den dagen används den senaste tidigare. Ett dokument med moms använder alltid den här kursen.",
+        "noneHint": "Dokumentet visar ingen omräkning till CZK. ČNB:s kurs sparas ändå för dina rapporter.",
+        "noneIdentified": "Gäller bara dokument utan moms. Om ett dokument har moms skrivs omräkningen ut.",
+        "nonePayer": "En momsregistrerad måste visa omräkningen till CZK på dokumentet, så det här alternativet är inte tillgängligt. Fakturor utfärdas med ČNB:s kurs.",
+        "reportTitle": "I rapporter och uppskattningen av inkomstskatt",
+        "reportModes": {
+          "daily": "Dagskurs från dokumentet",
+          "annual": "Enhetlig årskurs"
+        },
+        "reportDailyHint": "Varje dokument räknas om till kursen som sparats på det.",
+        "annualHint": "Den enhetliga kursen (jednotný kurz) enligt § 38 st. 1 i den tjeckiska inkomstskattelagen. Vi räknar ut den själva som genomsnittet av ČNB:s kurser den sista dagen i varje månad, på samma sätt som skattemyndigheten (GFŘ) publicerar den efter årets slut.",
+        "invoiceStaysDaily": "Fakturor visar fortfarande ČNB:s dagskurs eftersom momslagen kräver det, och den enhetliga kursen används bara i dina rapporter.",
+        "computedTitle": "Beräknade enhetliga kurser",
+        "computedError": "ČNB:s kurser kunde inte läsas in just nu. Rapporterna använder din egen kurs, annars dokumentets kurs.",
+        "computedEmpty": "Ingen månad har avslutats än att räkna ut en kurs från.",
+        "final": "slutlig",
+        "running": "preliminär, {n, plural, one {# månad} other {# månader}} hittills",
+        "computedValue": "Beräknad kurs: {rate} ({status})",
+        "annualTitle": "Egen kurs för ett år",
+        "annualEmpty": "Du behöver inte ange något. Lägg bara till en egen kurs om du vill ha en annan än den beräknade, till exempel den exakta från GFŘ:s meddelande.",
+        "annualOverrideHint": "Din kurs har företräde framför den beräknade för det året och den valutan.",
+        "year": "År",
+        "currency": "Valuta",
+        "rate": "Kurs",
+        "perUnit": "CZK per 1 {currency}",
+        "remove": "Ta bort kurs",
+        "duplicate": "Varje år och valuta kan bara anges en gång.",
+        "add": "Lägg till egen kurs",
+        "hintEur": "Hur ett belopp i utländsk valuta räknas om till EUR. Kursen sparas med dokumentet när det utfärdas och ändras inte efter det.",
+        "ecbDailyHint": "ECB:s referenskurs från dagen före skattepliktsdatumet (§ 26 st. 1 i den slovakiska momslagen). Slovakisk lag har ingen fast årskurs.",
+        "noneHintEcb": "Dokumentet visar ingen omräkning till EUR. ECB:s kurs sparas ändå för dina rapporter.",
+        "nonePayerEcb": "En momsregistrerad måste ange momsen i euro på fakturan (§ 74 st. 1 i) i den slovakiska momslagen), så det här alternativet är inte tillgängligt. Fakturor utfärdas med ECB:s kurs.",
+        "hintPack": "Hur ett belopp i utländsk valuta räknas om till {home}. Kursen sparas med dokumentet när det utfärdas och ändras inte efter det.",
+        "ecbDailyHintPack": "ECB:s referenskurs för dagen (en korskurs för valutor utanför euron). Om ditt land föreskriver en annan kurs, till exempel centralbankens, skriv in den på dokumentet.",
+        "nonePayerPack": "En momsregistrerad måste ange momsen i {home} på fakturan (artikel 230 i momsdirektivet), så det här alternativet är inte tillgängligt. Fakturor utfärdas med ECB:s kurs.",
+        "noneHintPack": "Dokumentet visar ingen omräkning till {home}. ECB:s kurs sparas ändå för dina rapporter.",
+        "officialHintPack": "Kursen som {bank} publicerar för skattepliktsdatumet, enligt ditt lands regler. Där {bank} inte har någon kurs för den valutan eller dagen används ECB:s korskurs, och dokumentet anger det.",
+        "nonePayerOfficial": "En momsregistrerad måste ange momsen i {home} på fakturan (artikel 230 i momsdirektivet), så det här alternativet är inte tillgängligt. Fakturor utfärdas med kursen från {bank}.",
+        "noneHintOfficial": "Dokumentet visar ingen omräkning till {home}. Kursen från {bank} sparas ändå för dina rapporter."
+      },
+      "groups": {
+        "items": "Rader",
+        "dates": "Datum och betalning",
+        "details": "Dokumentuppgifter",
+        "notes": "Anteckningar"
+      },
+      "hints": {
+        "itemCode": "En separat kolumn för produktkod, EAN eller katalognummer.",
+        "unit": "st, tim, m² … skrivs ut efter antalet.",
+        "discount": "Procentuell rabatt på varje rad.",
+        "taxableSupplyDate": "Annars används fakturadatumet.",
+        "symbols": "Konstant och specifik symbol för betalningar (VS visas alltid).",
+        "orderNumber": "Kundens ordernummer.",
+        "issuePlace": "Skrivs ut i dokumentets sidhuvud.",
+        "issuedBy": "Namnet på personen som utfärdade dokumentet, i sidfoten.",
+        "noteAbove": "Inledande text ovanför radtabellen.",
+        "internalNote": "Bara för dig, skrivs aldrig ut.",
+        "customFields": "Valfria extra rader i sidhuvudet, t.ex. avtals- eller projektnummer.",
+        "language": "Språket som dokumentet skrivs ut på."
+      },
+      "resetDefaults": "Återställ standardurvalet",
+      "defaultsTitle": "Standardvärden",
+      "defaultsHint": "Varje ny tom faktura börjar så här. Kopior och mallar behåller sina egna värden. Du kan ändra allt på fakturan.",
+      "registryNoteElsewhere": "Uppgiften om företagsregistret skrivs ut på varje faktura. Du kan ändra den i",
+      "registryNoteLink": "Företagsuppgifter",
+      "blank": {
+        "currency": "Valuta",
+        "bankAccount": "Bankkonto",
+        "bankAccountPrimary": "Huvudkonto från företagsuppgifterna",
+        "customer": "Kund",
+        "customerHint": "Praktiskt när du mest fakturerar en kund. Ett klick ändrar det på fakturan.",
+        "customerSearch": "Sök bland dina kontakter",
+        "customerEmpty": "Ingen kontakt matchar.",
+        "customerNone": "Ingen standardkund",
+        "customerRemove": "Ta bort kund",
+        "items": "Rader",
+        "itemsHint": "Rader som visas på varje ny faktura, t.ex. en månadsavgift. Upp till 10.",
+        "itemDescription": "Beskrivning",
+        "itemQuantity": "Antal",
+        "itemUnit": "Enhet",
+        "itemPrice": "À-pris",
+        "itemVat": "Moms",
+        "noVat": "Ingen moms",
+        "itemRemove": "Ta bort rad",
+        "addItem": "Lägg till rad",
+        "noteAbove": "Text ovanför raderna",
+        "noteAbovePlaceholder": "t.ex. Tjänster för månaden…"
+      },
+      "customLabelsTitle": "Förinställda egna fält",
+      "customLabelsHint": "De här namnen erbjuds på varje ny faktura; fyll bara i värdet (max 4).",
+      "customLabelPlaceholder": "t.ex. Avtalsnummer",
+      "addLabel": "Lägg till fältnamn",
+      "remove": "Ta bort",
+      "save": "Spara",
+      "saved": "Formulärinställningarna sparade.",
+      "saveFailed": "Det gick inte att spara",
+      "lookTitle": "Priser och PDF-utseende",
+      "grossPrices": "Jag anger priser inkl. moms",
+      "grossPricesHint": "Nya fakturor börjar i läget ”priser inkl. moms”: skriv slutpriset så räknar vi ut nettopriset. Du kan ändra det per faktura i formuläret.",
+      "accent": "Dokumentets färg",
+      "accentHint": "Färg på rubriken och rutan med belopp att betala i PDF:en. Gäller nyligen nedladdade PDF:er.",
+      "accentSample": "Faktura",
+      "secondLanguage": "Tvåspråkig PDF",
+      "secondLanguageHint": "PDF-etiketterna visas även på ett andra språk, t.ex. ”Datum vystavení / Issue date”. Praktiskt för utländska kunder. En faktura som redan är på det språket förblir enspråkig.",
+      "secondLanguageNone": "Nej, bara ett språk",
+      "secondLanguages": {
+        "en": "+ engelska",
+        "cs": "+ tjeckiska",
+        "sk": "+ slovakiska"
+      },
+      "remindersTitle": "Påminnelser",
+      "remindersHint": "Varje morgon kl. 9.00 mejlar vi kunden om utfärdade fakturor som passerat förfallodatum. Du kan också skicka en för hand från fakturans detaljsida.",
+      "remindersEnabled": "Skicka påminnelser automatiskt",
+      "remindersRule": "Upprepa var <interval></interval>:e dag, högst <max></max>×.",
+      "reminderInterval": "Dagar mellan påminnelser",
+      "reminderMax": "Högst antal påminnelser",
+      "links": {
+        "title": "Kundlänkar",
+        "hint": "Hur dokumentlänken som kunden får via e-post ser ut. Bara koden i slutet är hemlig; texten före den gör den läsbar. Länken till kundportalen börjar med kundens namn om du inte väljer bara koden. Länkar du redan skickat fortsätter att fungera.",
+        "options": {
+          "number": "Dokumentnummer",
+          "company_number": "Företag och dokumentnummer",
+          "none": "Bara slumpmässig kod"
+        }
+      },
+      "brandCredit": "Visa ”Skapad med {name}” under fakturor",
+      "brandCreditHint": "En liten länk i sidfoten på PDF:en, i e-posten och på onlinefakturan, som också bjuder in din kund att prova. Betalda planer kan slå av den.",
+      "brandCreditFree": "På gratisplanen visas raden alltid.",
+      "brandCreditUpgrade": "Uppgradera till en betald plan",
+      "advancedTitle": "Avancerat",
+      "advancedSummary": "Växelkurser och format för fakturalänkar",
+      "pdfQr": "QR-kod på PDF:en",
+      "pdfQrHint": "Som standard skriver vi ut en QR-betalkod, eller en QR-faktura när det inte finns något CZK/EUR-konto. Länken till onlinefakturan öppnar en sida där kunden kan betala via bank, kort eller på annat sätt.",
+      "pdfQrModes": {
+        "auto": "Automatiskt (QR-betalning, annars QR-faktura)",
+        "auto_link": "QR-betalning + länk till onlinefakturan (två koder)",
+        "link": "Länk till fakturan online (alla betalningsalternativ)",
+        "payment_only": "Bara QR-betalning",
+        "off": "Ingen QR-kod"
+      },
+      "pdfQrDueDate": "Ta med förfallodatumet i QR-betalningen",
+      "pdfQrDueDateHint": "Vissa banker schemalägger då den skannade betalningen till förfallodatumet. Utan det erbjuder de att betala direkt. Fakturan visar alltid förfallodatumet.",
+      "paymentDraftLine": "Radbeskrivning för utkast skapade från betalningar",
+      "paymentDraftLineHint": "Används när en betalning (till exempel från PayPal) inte anger några rader. Till exempel ”Programvarutjänster” eller ”Konsultation”.",
+      "paymentDraftLinePlaceholder": "PayPal-betalning",
+      "paymentDraftLineAlways": "Använd den alltid, även när betalningen anger sina rader",
+      "paymentDraftLineAlwaysHint": "Radnamn från PayPal ignoreras och varje utkast får den här raden. Nästa synkronisering skriver också om väntande utkast som fortfarande visar betalningens text."
+    },
+    "modules": {
+      "title": "Moduler och verksamhetstyp",
+      "description": "Berätta hur du driver din verksamhet så döljer Billanta de delar du inte behöver.",
+      "loadError": "Det gick inte att läsa in modulinställningarna.",
+      "readOnly": "Bara ägaren eller en administratör kan ändra moduler.",
+      "presetsTitle": "Verksamhetstyp",
+      "presetsHint": "En förinställning ställer in modulerna nedan. Sedan kan du justera dem en och en.",
+      "customMix": "Egen blandning av moduler",
+      "presets": {
+        "invoicingOnly": {
+          "title": "Bara fakturering",
+          "description": "Fakturor och kontakter, inget annat."
+        },
+        "flatTax": {
+          "title": "Frilansare med schablonskatt",
+          "description": "Ingen utgiftsuppföljning, med matchning av bankbetalningar och offerter."
+        },
+        "tradesman": {
+          "title": "Egenföretagare med utgifter",
+          "description": "Fakturor, utgifter och kvitton, bank och offerter."
+        },
+        "withAccountant": {
+          "title": "Företag med redovisningskonsult",
+          "description": "Allt inklusive exporter till redovisningskonsulten (Pohoda, Money S3, CSV)."
+        },
+        "eshop": {
+          "title": "Webbutik",
+          "description": "Fakturor, utgifter, bank och exporter – inga offerter."
+        }
+      },
+      "modulesTitle": "Moduler",
+      "items": {
+        "expenses": {
+          "title": "Utgifter",
+          "description": "Mottagna fakturor, kvitton och tolkning av dem."
+        },
+        "bank": {
+          "title": "Bank",
+          "description": "Matcha betalningar från kontoutdrag mot fakturor."
+        },
+        "quotes": {
+          "title": "Offerter",
+          "description": "Offerter som du gör om till en faktura med ett klick."
+        },
+        "reports": {
+          "title": "Exporter till redovisningskonsulten",
+          "description": "CSV, Pohoda och Money S3 XML per månad, kvartal eller år."
+        },
+        "ai": {
+          "title": "AI-assistent",
+          "description": "Fakturering med rösten och läsning av kvitton."
+        },
+        "time": {
+          "title": "Tidrapportering",
+          "description": "Timer, projekt med timpris och fakturering av arbetade timmar."
+        }
+      },
+      "dataKept": "Att slå av en modul raderar inget – den försvinner bara från menyn. Slå på den igen så finns datan kvar.",
+      "save": "Spara",
+      "reset": "Återställ",
+      "saved": "Modulerna sparade.",
+      "failed": "Det gick inte att spara"
+    },
+    "notifications": {
+      "title": "Aviseringar",
+      "description": "Vad vi meddelar dig om och hur. Gäller bara dig.",
+      "loadError": "Det gick inte att läsa in aviseringsinställningarna.",
+      "saved": "Sparat",
+      "saveFailed": "Det gick inte att spara",
+      "eventsTitle": "Händelser",
+      "eventsHint": "Klocka = avisering i appens övre fält (och en popup i webbläsaren om du tillåter det nedan). E-post går till ditt kontos adress.",
+      "channels": {
+        "app": "Klocka",
+        "email": "E-post"
+      },
+      "allOn": "slå på alla",
+      "noneOn": "slå av alla",
+      "events": {
+        "invoice_paid": {
+          "label": "Faktura betald",
+          "hint": "När du markerar en faktura som betald eller vi matchar den från ett kontoutdrag."
+        },
+        "invoice_viewed": {
+          "label": "Kunden öppnade fakturan",
+          "hint": "Första gången fakturan visas i kundportalen."
+        },
+        "invoice_overdue": {
+          "label": "Faktura förfallen",
+          "hint": "En gång, när en faktura förfaller och den första automatiska påminnelsen skickas."
+        },
+        "reminder_sent": {
+          "label": "Påminnelse skickad",
+          "hint": "Manuella och automatiska påminnelser till kunden."
+        },
+        "invoice_sent": {
+          "label": "Faktura skickad",
+          "hint": "När du mejlar en faktura från appen."
+        },
+        "draft_ready": {
+          "label": "Nytt utkast att granska",
+          "hint": "AI skapade ett fakturautkast från ett röstmeddelande eller meddelande, eller en återkommande faktura lämnade ett utkast, och det väntar på godkännande."
+        },
+        "bank_import": {
+          "label": "Import av kontoutdrag",
+          "hint": "Hur många transaktioner som kom in och hur många vi matchade automatiskt."
+        },
+        "member_joined": {
+          "label": "Ny teammedlem",
+          "hint": "Någon accepterade en inbjudan till ditt företag."
+        },
+        "quote_response": {
+          "label": "Offert besvarad",
+          "hint": "En kund accepterade eller avböjde en offert i portalen."
+        },
+        "buyer_details": {
+          "label": "Kunden fyllde i sina uppgifter",
+          "hint": "Kunden fyllde i sina faktureringsuppgifter via länken du skickade."
+        },
+        "profile_message": {
+          "label": "Meddelande via profilen",
+          "hint": "En besökare skrev till dig via kontaktformuläret på din publika profil."
+        },
+        "bank_consent": {
+          "label": "Åtkomst till bankkontot",
+          "hint": "En vecka och en dag innan samtycket för din bankanslutning går ut, och när det går ut. Förnyelsen tar ett klick."
+        },
+        "vat_filing_due": {
+          "label": "Momsdeklaration ska lämnas",
+          "hint": "3 dagar före och på förfallodagen, när det finns något att lämna: momsdeklaration, kontrollrapport eller periodisk sammanställning."
+        }
+      },
+      "browserTitle": "Webbläsaraviseringar",
+      "browserHint": "En systempopup även när appen ligger i bakgrunden. Fungerar så länge den är öppen i någon flik.",
+      "browserToggle": "Visa popupfönster",
+      "testTitle": "Billanta – aviseringar på",
+      "testBody": "Så här meddelar vi dig om betalda fakturor och andra händelser.",
+      "permission": {
+        "granted": "Tillåtet i webbläsaren",
+        "denied": "Webbläsaren blockerar aviseringar – tillåt dem i webbplatsinställningarna.",
+        "unsupported": "Den här webbläsaren stöder inte aviseringar.",
+        "ask": "Tillåt i webbläsaren"
+      },
+      "taxDeadlines": {
+        "title": "Skattefrister",
+        "hint": "Gäller hela företaget: startsidan och veckomejlet. Kalenderflödet utelämnar också tystade frister och behåller avklarade, märkta.",
+        "description": "Frister som du betalar med stående order eller som din redovisningskonsult sköter behöver ingen påminnelse.",
+        "readOnly": "Företagets ägare, administratör eller redovisningskonsult kan ändra dessa.",
+        "mutedNote": "Ingen påminnelse",
+        "remind": "påminn",
+        "on": "Påminns",
+        "off": "Påminns inte",
+        "saved": "Sparat",
+        "saveFailed": "Det gick inte att spara, försök igen."
+      }
+    },
+    "emails": {
+      "title": "E-post till kunder",
+      "description": "Hur e-post med fakturor och påminnelser ser ut och vem de kommer från.",
+      "loadError": "Det gick inte att läsa in e-postinställningarna.",
+      "readOnly": "Bara ägaren eller en administratör kan ändra de här inställningarna.",
+      "senderTitle": "Avsändare",
+      "senderHint": "E-posten skickas från en Billanta-adress, men kunden ser ditt namn och svaren når dig.",
+      "fromName": "Avsändarnamn",
+      "replyTo": "Svarsadress",
+      "replyToHint": "Vart kundernas svar går. Tomt = företagets e-post.",
+      "replyToInvalid": "Ange en giltig e-postadress.",
+      "bcc": "Skicka en dold kopia till mig",
+      "bccHint": "En kopia av varje skickat mejl går till {email}.",
+      "textsTitle": "Ämne och text",
+      "textsHint": "Tomt fält = standardtexten (visas i grått). Variabler inom klammerparenteser ersätts med riktiga uppgifter när mejlet skickas.",
+      "kinds": {
+        "invoice": "Faktura",
+        "reminder": "Påminnelse"
+      },
+      "subject": "Ämne",
+      "message": "Inledande text",
+      "signature": "Signatur",
+      "signatureHint": "Läggs till under varje mejl – fakturor och påminnelser.",
+      "signaturePlaceholder": "Vänliga hälsningar\n{company}",
+      "placeholders": "Variabler",
+      "placeholdersHint": "Klicka för att infoga variabeln vid markören i fältet du redigerade senast.",
+      "ph": {
+        "number": "nummer",
+        "amount": "belopp",
+        "due_date": "förfallodatum",
+        "company": "ditt företag",
+        "customer": "kund",
+        "link": "länk",
+        "reminder_no": "påminnelse nr",
+        "vs": "var. symbol"
+      },
+      "attachTitle": "Bilagor och utseende",
+      "attachPdf": "Bifoga fakturans PDF",
+      "attachPdfHint": "Utan den öppnar kunden fakturan via länken i mejlet.",
+      "attachIsdoc": "Bifoga ISDOC",
+      "attachIsdocHint": "Maskinläsbar faktura som bokföringsprogram importerar direkt.",
+      "accent": "Färg på knapp och sidhuvud",
+      "accentCustom": "Egen färg",
+      "save": "Spara",
+      "saved": "E-postinställningarna sparade",
+      "saveFailed": "Det gick inte att spara",
+      "preview": "Förhandsvisning",
+      "previewFromAddress": "fakturace@billanta.cz",
+      "previewReplyTo": "Svara till",
+      "previewNote": "Exempeldata. Det riktiga mejlet kan se lite annorlunda ut i ett e-postprogram.",
+      "moreVars": "Fler variabler →",
+      "bccHintNoEmail": "Kopian går till företagets e-post – den är inte ifylld under Företagsuppgifter än."
+    },
+    "variables": {
+      "title": "Variabler",
+      "description": "Skriv en text en gång och återanvänd den i e-post och anteckningar.",
+      "loadError": "Det gick inte att läsa in variablerna.",
+      "readOnly": "Bara ägaren eller en administratör kan ändra variabler.",
+      "ownTitle": "Dina variabler",
+      "ownHint": "T.ex. '{terms}' med en länk. Ändra texten här så ändras den överallt.",
+      "empty": "Inga egna variabler än. Lägg till en eller välj en färdig nedan.",
+      "label": "Namn",
+      "labelPlaceholder": "Namn (t.ex. Villkor)",
+      "key": "Variabelns nyckel",
+      "value": "Värde",
+      "valuePlaceholder": "Text att infoga…",
+      "copy": "Kopiera '{variable}'",
+      "remove": "Ta bort",
+      "add": "Lägg till variabel",
+      "save": "Spara",
+      "saved": "Variablerna sparade",
+      "saveFailed": "Det gick inte att spara",
+      "errors": {
+        "format": "Bara små bokstäver, siffror och _ (börja med en bokstav).",
+        "builtin": "En inbyggd variabel använder redan det här namnet.",
+        "duplicate": "En variabel med det här namnet finns redan."
+      },
+      "presets": "Färdiga variabler",
+      "presetsHint": "Klicka för att lägga till med en exempeltext – redigera sedan och spara.",
+      "builtinTitle": "Inbyggda variabler",
+      "builtinHint": "Fylls i från ditt företag, dokumentet och kunden. Klicka för att kopiera.",
+      "groups": {
+        "document": "Dokument",
+        "customer": "Kund",
+        "company": "Ditt företag",
+        "other": "Övrigt"
+      },
+      "builtin": {
+        "number": "dokumentnummer",
+        "amount": "belopp att betala",
+        "due_date": "förfallodatum",
+        "issue_date": "fakturadatum",
+        "vs": "variabelsymbol",
+        "link": "länk till onlinefakturan",
+        "reminder_no": "påminnelsens nummer (bara påminnelser)",
+        "customer": "kundens namn",
+        "customer_ico": "kundens organisationsnummer (IČO)",
+        "company": "ditt namn eller företagsnamn",
+        "ico": "organisationsnummer (IČO)",
+        "dic": "momsnummer (DIČ)",
+        "company_email": "företagets e-post",
+        "phone": "telefon",
+        "web": "webbplats",
+        "address": "registrerad adress",
+        "bank_account": "bankkonto",
+        "iban": "IBAN",
+        "today": "dagens datum",
+        "year": "innevarande år",
+        "base": "underlag exkl. moms",
+        "vat": "moms totalt",
+        "paid": "betalt hittills",
+        "remaining": "kvar att betala",
+        "net": "uppskattat netto efter skatt och försäkringar (60 % schablon)",
+        "tax": "Inkomstskatt på den här fakturan (uppskattning, 60 % schablon)",
+        "social": "Socialförsäkring på den här fakturan (uppskattning)",
+        "health": "Sjukförsäkring på den här fakturan (uppskattning)",
+        "insurance": "Social + sjuk (uppskattning)",
+        "portal_link": "länk till kundportalen (när den är påslagen)"
+      },
+      "whereUsed": "Fungerar i e-postämnen, texter och signaturer och i anteckningarna ovanför/under dokumentets rader. En okänd variabel blir kvar som den skrevs.",
+      "numberHint": "En variabel som innehåller ett tal (t.ex. 3.4) kan också användas i formler för egna fält på fakturan."
+    },
+    "integrations": {
+      "title": "Integrationer",
+      "description": "Anslut Billanta till din kalender, chatt eller ditt eget system.",
+      "loadError": "Det gick inte att läsa in integrationsinställningarna.",
+      "copied": "Kopierat till urklipp",
+      "copy": "Kopiera",
+      "saved": "Sparat",
+      "saveFailed": "Det gick inte att spara",
+      "errors": {
+        "https_only": "Webhook-URL:en måste börja med https://.",
+        "private_host": "Webhook-URL:en måste peka på en publik server, inte ett internt nätverk.",
+        "invalid_url": "Webhook-URL:en är inte giltig.",
+        "too_many": "Du kan ha högst 10 webhooks.",
+        "two_factor_required": "Slå först på tvåfaktorsautentisering i Inställningar → Säkerhet."
+      },
+      "feed": {
+        "title": "Kalender och RSS",
+        "hint": "En hemlig adress som du lägger till i Google Kalender, Outlook eller Apple Kalender (Lägg till kalender → Från URL). Den uppdateras av sig själv och innehåller skatte- och försäkringsfristerna som är påslagna på startsidan, förfallodatum för dina obetalda fakturor och räkningar att betala.",
+        "off": "Kalender och RSS är avstängda. Slår du på dem får du en privat adress som bara de du delar den med känner till.",
+        "enable": "Skapa adress",
+        "calendar": "Kalender (iCal)",
+        "calendarHint": "Skattefrister, förfallodatum för utfärdade fakturor och räkningar att betala, ett år framåt. Kalenderappar hämtar den ungefär var 6:e timme.",
+        "rss": "RSS för fakturor",
+        "rssHint": "De senaste 50 utfärdade dokumenten och deras status. Praktiskt för en RSS-läsare eller automatiseringar som Zapier eller Make.",
+        "openCalendar": "Öppna i kalenderappen",
+        "google": "Lägg till i Google Kalender",
+        "secretNote": "Alla som har de här adresserna kan se dina frister och din fakturalista (utan inloggning). Dela dem inte offentligt. Om en läcker, skapa en ny – den gamla adressen slutar fungera direkt.",
+        "rotate": "Skapa en ny adress",
+        "disable": "Stäng av",
+        "created": "Den nya adressen är klar",
+        "disabled": "Kalender och RSS är avstängda"
+      },
+      "webhooks": {
+        "title": "Webhooks",
+        "hint": "Billanta skickar ett meddelande till URL:en när en vald händelse inträffar (betalning, faktura visad, förfallen…). Discord: Kanalinställningar → Integrationer → Webhooks → Kopiera URL. Slack: appen Incoming Webhooks. Alla andra URL:er får signerad JSON.",
+        "adminOnly": "Bara en ägare eller administratör kan ställa in företagets webhooks.",
+        "empty": "Inga webhooks än. Lägg till exempelvis en Discord-kanal som får betalda fakturor.",
+        "name": "Namn",
+        "namePlaceholder": "T.ex. #fakturor på Discord",
+        "events": "Händelser",
+        "enabled": "Aktiverad",
+        "secret": "Signeringshemlighet",
+        "secretHint": "Varje anrop innehåller X-Billanta-Signature: sha256=(HMAC-SHA256 av kroppen med den här hemligheten) och X-Billanta-Event med händelsens namn.",
+        "test": "Skicka ett testmeddelande",
+        "testOk": "Testmeddelandet skickat",
+        "testFailed": "Testmeddelandet kunde inte levereras ({status})",
+        "saveFirst": "Spara dina ändringar först",
+        "remove": "Ta bort",
+        "add": "Lägg till webhook",
+        "save": "Spara webhooks",
+        "kinds": {
+          "discord": "Discord",
+          "slack": "Slack",
+          "json": "JSON"
+        }
+      },
+      "api": {
+        "title": "REST API",
+        "hint": "API:et läser fakturor och skapar fakturautkast, mallar, projekt och tidsposter från din webbutik eller ditt eget system.",
+        "description": "Skapa en API-nyckel för att ansluta en webbutik, ett CRM eller dina egna skript. Dokumentationen listar alla endpoints.",
+        "keys": "Hantera API-nycklar",
+        "docs": "API-dokumentation"
+      }
+    },
+    "paymentMethods": {
+      "title": "Betalningsmetoder",
+      "description": "Dina egna betalningsmetoder med instruktioner om hur man betalar.",
+      "loadError": "Det gick inte att läsa in betalningsmetoderna.",
+      "readOnly": "Bara ägaren eller en administratör kan ändra betalningsmetoder.",
+      "ownTitle": "Egna betalningsmetoder",
+      "ownHint": "De visas i fakturaformuläret under de inbyggda. Deras namn och instruktioner skrivs ut på dokumentet.",
+      "builtinNote": "Banköverföring, kontant, kort, postförskott och ”annat” finns alltid.",
+      "empty": "Inga egna betalningsmetoder än. Lägg till en eller välj en färdig nedan.",
+      "label": "Namn",
+      "labelPlaceholder": "Namn (t.ex. PayPal)",
+      "base": "Fungerar som",
+      "baseHint": "Används för rapporter, bokföringsexporter och QR-betalningen. ”Banköverföring” behåller kontonumret och QR-koden på dokumentet.",
+      "instructions": "Betalningsinstruktioner",
+      "instructionsHint": "Skrivs ut på dokumentet under raderna. Du kan använda variabler som '{amount}' eller '{number}'. De kan fortfarande redigeras på fakturan.",
+      "instructionsPlaceholder": "T.ex. Betala på paypal.me/foretag och ange fakturanumret i meddelandet.",
+      "add": "Lägg till metod",
+      "save": "Spara",
+      "saved": "Betalningsmetoderna sparade",
+      "saveFailed": "Det gick inte att spara",
+      "up": "Flytta upp",
+      "down": "Flytta ner",
+      "remove": "Ta bort",
+      "presetsTitle": "Färdiga",
+      "presetsHint": "Klicka för att lägga till med förifyllda instruktioner som du sedan kan redigera.",
+      "presets": {
+        "paypal": {
+          "label": "PayPal",
+          "instructions": "Betala via PayPal till …, med '{number}' i meddelandet."
+        },
+        "offset": {
+          "label": "Kvittning",
+          "instructions": "Regleras genom ömsesidig kvittning av fordringar."
+        },
+        "paymentLink": {
+          "label": "Betalningslänk",
+          "instructions": "Betala med kort via länken i mejlet eller på '{link}'."
+        },
+        "crypto": {
+          "label": "Kryptovaluta",
+          "instructions": "Skicka '{amount}' till plånboken …"
+        },
+        "foreignTransfer": {
+          "label": "EUR-överföring (SEPA)",
+          "instructions": "Betalning i EUR via SEPA-överföring, avgifter betalas av betalaren."
+        },
+        "advance": {
+          "label": "Betald via förskott",
+          "instructions": "Betald via förskottsfakturan – betala inte."
+        }
+      },
+      "howTitle": "Så fungerar det",
+      "how": {
+        "form": "I fakturaformuläret hittar du dem i menyn Betalningsmetod under de inbyggda.",
+        "pdf": "PDF:en skriver ut ditt namn i stället för det inbyggda, plus betalningsinstruktionerna under raderna.",
+        "qr": "QR-betalningen och kontonumret skrivs bara ut för metoder som fungerar som banköverföring.",
+        "snapshot": "Fakturan behåller en kopia av namnet och instruktionerna. Ändrar du dem här senare påverkas inte utfärdade dokument."
+      },
+      "card": {
+        "title": "Kortbetalningar från fakturalänken",
+        "description": "Kunder betalar med kort, Apple Pay eller Google Pay direkt från fakturalänken. Pengarna går direkt till ditt Stripe-konto.",
+        "hint": "I Stripe skapar du en begränsad nyckel (Developers → API keys → Create restricted key) med skrivåtkomst till Checkout Sessions och läsåtkomst till Payment Intents, Charges och Balance. Billanta sparar den krypterad och visar den aldrig igen. När fakturan är betald markeras den som betald och Stripes avgift registreras med betalningen.",
+        "keyLabel": "Stripes hemliga eller begränsade nyckel",
+        "keyHelp": "Börjar med rk_live_ eller sk_live_. Använd en nyckel rk_test_ / sk_test_ för att prova med testkort.",
+        "connect": "Anslut Stripe",
+        "connected": "Stripe är anslutet.",
+        "disconnected": "Stripe är frånkopplat och nyckeln raderad.",
+        "disconnect": "Koppla från",
+        "stripeAccount": "Stripe-konto",
+        "mode": {
+          "live": "Skarpt läge",
+          "test": "Testläge"
+        },
+        "reconnect": "Nyckeln kan inte läsas, anslut Stripe igen.",
+        "enabled": "Visa en knapp ”Betala med kort” på fakturor",
+        "enabledOn": "Kortbetalningar är påslagna.",
+        "enabledOff": "Kortbetalningar är avstängda.",
+        "notConnected": "Kortbetalningar är inte inställda.",
+        "errors": {
+          "invalid_key_format": "Det ser inte ut som en hemlig Stripe-nyckel (sk_… eller rk_…). En publik pk_…-nyckel räcker inte.",
+          "invalid_key": "Stripe avvisade nyckeln. Kontrollera att den är giltig och har de behörigheter som krävs.",
+          "not_connected": "Anslut Stripe först.",
+          "generic": "Det gick inte att spara. Försök igen.",
+          "plan_required": "Den här funktionen ingår i en högre plan. Välj en under Plan och fakturering."
+        }
+      }
+    },
+    "publicProfile": {
+      "title": "Publik profil",
+      "description": "En publik sida för ditt företag: vad du gör, priser och kontakt.",
+      "loadError": "Det gick inte att läsa in den publika profilen.",
+      "readOnly": "Bara ägaren eller en administratör kan ändra den publika profilen.",
+      "enabled": "Publicera profil",
+      "enabledHint": "En opublicerad profil är osynlig och dess adress ger ”sidan hittades inte”. Dina inställningar sparas.",
+      "copy": "Kopiera länk",
+      "open": "Öppna profil",
+      "addressTitle": "Profilens adress",
+      "slug": {
+        "label": "Adress",
+        "hint": "Små bokstäver, siffror och bindestreck, 3–40 tecken. Ändrar du den slutar den gamla adressen fungera.",
+        "hintDomain": "Profilen körs på en egen underdomän din-adress.{domain}. Små bokstäver, siffror och bindestreck, 3–40 tecken.",
+        "checking": "Kontrollerar…",
+        "available": "Adressen är ledig",
+        "invalid": "Bara små bokstäver, siffror och bindestreck (3–40 tecken, inte i början eller slutet).",
+        "reserved": "Den här adressen kan inte användas.",
+        "taken": "Ett annat företag använder redan den här adressen."
+      },
+      "contentTitle": "Innehåll",
+      "tagline": "Slogan",
+      "taglineHint": "En mening under företagsnamnet. Visas också i sökresultat och länkförhandsvisningar.",
+      "taglinePlaceholder": "T.ex. Webbplatser och webbutiker för småföretag",
+      "about": "Om oss",
+      "aboutHint": "En längre text om företaget. Radbrytningar behålls.",
+      "aboutPlaceholder": "Vad du gör, vem du arbetar för, vad du är bra på…",
+      "services": "Tjänster och priser",
+      "servicesHint": "Upp till 12 poster. Priset är fritext, så ”från 500 kr” eller ”på förfrågan” fungerar också.",
+      "servicesEmpty": "Inga tjänster än.",
+      "serviceTitle": "Tjänstens namn",
+      "serviceDescription": "Beskrivning (valfritt)",
+      "servicePrice": "Pris (t.ex. från 490 kr)",
+      "addService": "Lägg till tjänst",
+      "up": "Flytta upp",
+      "down": "Flytta ner",
+      "remove": "Ta bort",
+      "showTitle": "Vilka företagsuppgifter som visas",
+      "showHint": "Uppgifterna kommer från Inställningar → Företag, så du har dem på ett ställe.",
+      "show": {
+        "email": "E-post",
+        "phone": "Telefon",
+        "website": "Webbplats",
+        "address": "Registrerad adress",
+        "ico": "Organisationsnummer, momsnummer och registeruppgift",
+        "logo": "Logotyp"
+      },
+      "cta": "Knappen ”Skicka förfrågan”",
+      "ctaHint": "Öppnar ett mejl med förifyllt ämne för besökaren. Inget sparas, inget formulär behövs.",
+      "missing": "Saknas i företagsuppgifterna: {fields}.",
+      "missingLink": "Fyll i",
+      "neverShown": "Bankuppgifter, abonnemangsdata och dokument visas aldrig på profilen.",
+      "save": "Spara",
+      "publish": "Spara och publicera",
+      "saved": "Profilen sparad",
+      "savedLive": "Profilen är publicerad",
+      "saveFailed": "Det gick inte att spara",
+      "serviceUnitPrice": "À-pris",
+      "serviceUnitPriceHint": "Ett tal utan moms som hamnar på beställningen. Utan det lägger du till priset själv.",
+      "serviceUnit": "Enhet (st, tim)",
+      "copyOrderLink": "Kopiera beställningslänk",
+      "copyOrderLinkSaveFirst": "Länken finns när profilen är sparad och publicerad.",
+      "orders": {
+        "title": "Beställningar och meddelanden",
+        "enabled": "Ta emot beställningar från profilen",
+        "enabledHint": "Varje tjänst får en Beställ-knapp. Beställningar sparas som fakturautkast som du granskar; inget utfärdas eller skickas automatiskt.",
+        "customItems": "Tillåt egna rader",
+        "customItemsHint": "Kunder kan lägga till vad mer de vill ha. Dessa rader kommer utan pris och du lägger till det själv.",
+        "prepay": "Förskottsbetalning",
+        "prepayHint": "Efter beställningen ser kunden kontonummer, belopp, variabelsymbol och en QR-kod. Bara för tjänster med à-pris. Du utfärdar fortfarande fakturan för hand.",
+        "prepayNoAccount": "Lägg till företagets bankkonto för att begära förskottsbetalning.",
+        "contactForm": "Kontaktformulär",
+        "contactFormHint": "Besökare kan skriva till dig direkt från profilen. Meddelandena hamnar i aviseringarna i appen; vi skickar inget till besökaren.",
+        "linksHint": "Kopiera en länk för att beställa en viss tjänst med kedjeikonen bredvid den. Praktiskt för e-post eller sociala medier."
+      },
+      "directory": {
+        "enabled": "Visa i företagskatalogen",
+        "enabledHint": "Din profil visas i företagskatalogen efter bransch och ort, och på din orts sida.",
+        "noTown": "En katalogpost kräver orten från företagets adress. Lägg till adressen i företagsuppgifterna.",
+        "trade": "Bransch",
+        "pickTrade": "Välj en bransch",
+        "town": "Ort",
+        "pickTown": "Välj en ort",
+        "townWithDistrict": "{name} (distriktet {district})",
+        "needsProfile": "Katalogen visar bara publicerade profiler. Slå också på publicering av profilen ovan.",
+        "consentTitle": "Vad som publiceras när du slår på detta",
+        "consentShown": "Katalogen visar ditt företagsnamn, slogan, logotyp, bransch och ort, med en länk till den här profilen.",
+        "consentShownNoCity": "Katalogen visar ditt företagsnamn, slogan, logotyp, bransch och ort, med en länk till den här profilen (även om du döljer adressen på profilen).",
+        "consentNever": "Ditt organisationsnummer, din e-post och din telefon visas aldrig i katalogen.",
+        "consentSearch": "Katalogsidorna kan indexeras av sökmotorer (Google med flera).",
+        "consentWithdraw": "Du kan stänga av posten när som helst. Den försvinner från katalogen inom några minuter och från ortssidorna inom en timme; sökmotorer kan ta längre tid.",
+        "consentBasis": "Posten är frivillig och bygger på ditt samtycke (art. 6.1 a GDPR), som du ger genom att slå på detta och återkallar genom att stänga av det.",
+        "trades": {
+          "tradesman": "Hantverkare",
+          "construction": "Bygg",
+          "it": "IT och programvara",
+          "design": "Design och grafik",
+          "marketing": "Marknadsföring och reklam",
+          "photo": "Foto och video",
+          "consulting": "Konsulttjänster",
+          "education": "Utbildning och kurser",
+          "beauty": "Skönhet och frisör",
+          "health": "Hälsa och terapi",
+          "transport": "Transport och flytt",
+          "gastro": "Mat och catering",
+          "eshop": "Webbutiker och detaljhandel",
+          "cleaning": "Städning och underhåll",
+          "other": "Övriga tjänster"
+        }
+      }
+    },
+    "import": {
+      "title": "Byt från ett annat system",
+      "description": "Kontakter och fakturor från ditt gamla system, förhandsvisade innan de sparas.",
+      "readOnly": "Bara företagets ägare eller en administratör kan köra en import.",
+      "template": "Ladda ner CSV-mall",
+      "step1": {
+        "title": "Exportera från det gamla systemet",
+        "hint": "En vanlig CSV-fil räcker (separerad med semikolon, komma eller tabb, UTF-8 eller Windows-1250). Kolumnnamn känns igen automatiskt: tjeckiska, slovakiska och engelska."
+      },
+      "sources": {
+        "fakturoid": {
+          "name": "Fakturoid",
+          "steps": [
+            "Snabbast är en direktanslutning: i Fakturoid öppnar du inställningarna för ditt användarkonto och kopierar Client ID och Client secret från avsnittet API v3.",
+            "Fyll i dem i steg 3 nedan. Vi läser in fakturor, proformafakturor, rättelser, hela din adressbok, växelkurser, betalningar och original-PDF:erna. Du kan sedan hoppa över steget med kontakter.",
+            "Utan anslutningen exporterar du både fakturalistan och kontakterna till CSV och laddar upp dem nedan, kontakterna först."
+          ]
+        },
+        "idoklad": {
+          "name": "iDoklad",
+          "steps": [
+            "I listan över utfärdade fakturor markerar du fakturorna och exporterar dem till Excel eller CSV.",
+            "Om du fick en Excel-fil, spara den som CSV (UTF-8).",
+            "Exportera kontakter från adressboken på samma sätt."
+          ]
+        },
+        "bitfaktura": {
+          "name": "bitfaktura",
+          "steps": [
+            "Snabbast är en direktanslutning: i BitFaktura öppnar du Inställningar → Kontoinställningar → Integration och kopierar API-auktoriseringskoden.",
+            "Fyll i kontonamnet (t.ex. company från company.bitfaktura.cz) och koden i steg 3 nedan. Vi läser in fakturorna och hela din kontaktlista (inklusive kontakter du inte fakturerat än), växelkurser och betalningsmetoder. Du kan sedan hoppa över kontakt-CSV:n i steg 2.",
+            "Utan koden kan du exportera fakturorna till CSV och ladda upp filen nedan."
+          ]
+        },
+        "faktorio": {
+          "name": "faktorio",
+          "steps": [
+            "Exportera dina utfärdade fakturor och kontakter till CSV.",
+            "Ladda upp kontakterna först, sedan fakturorna."
+          ]
+        },
+        "invoiceNinja": {
+          "name": "Invoice Ninja",
+          "steps": [
+            "I Settings öppnar du Import | Export och exporterar Invoices och Clients till CSV.",
+            "Ladda upp kunderna som kontakter först, sedan fakturorna."
+          ]
+        },
+        "excel": {
+          "name": "Excel / annat",
+          "steps": [
+            "Ladda ner mallen nedan eller använd ditt eget kalkylark med fakturanummer, kund, fakturadatum och belopp.",
+            "En rad = en faktura. Flera rader med samma nummer blir en faktura med flera rader (kolumnerna Rad, Antal, À-pris).",
+            "Spara kalkylarket som CSV och ladda upp det nedan."
+          ]
+        },
+        "superfaktura": {
+          "name": "SuperFaktura",
+          "steps": [
+            "I fakturaöversikten filtrerar du på perioden du vill flytta.",
+            "Ladda ner listan som Excel (.xlsx) eller CSV.",
+            "Exportera kundregistret på samma sätt och ladda upp det först."
+          ]
+        },
+        "vyfakturuj": {
+          "name": "Vyfakturuj",
+          "steps": [
+            "I dokumentlistan filtrerar du utfärdade fakturor för perioden du vill flytta.",
+            "Ladda ner dem som CSV eller Excel. Om exporten erbjuder rader, ta med dem så för vi över varje fakturarad.",
+            "Exportera kontakter separat och ladda upp dem först."
+          ]
+        },
+        "kros": {
+          "name": "KROS Fakturácia",
+          "steps": [
+            "I listan över utfärdade fakturor markerar du dokumenten som ska flyttas.",
+            "Exportera listan till Excel (.xlsx) eller CSV.",
+            "Exportera dina kunder från partnerlistan och ladda upp dem först."
+          ]
+        },
+        "billdu": {
+          "name": "Billdu",
+          "steps": [
+            "I Billdus webbapp öppnar du fakturalistan och hittar exporten av dokument.",
+            "Välj CSV eller Excel och perioden du vill flytta.",
+            "Exportera kunder separat och ladda upp dem först."
+          ]
+        }
+      },
+      "step2": {
+        "title": "Kontakter",
+        "hint": "Kontakter matchas via organisationsnummer (IČO), annars via namn. Befintliga kontakter kompletteras, inget raderas. Du kan hoppa över det här steget: fakturaimporten skapar själv kunder som saknas.",
+        "lead": "Valfritt men rekommenderat: du för också över kontakter som du inte fakturerat än.",
+        "upload": "Ladda upp kontakter (CSV)",
+        "done": "Klart: {created} nya, {updated} uppdaterade",
+        "skipped": "{count, plural, one {# rad kunde inte användas} other {# rader kunde inte användas}}."
+      },
+      "step3": {
+        "title": "Fakturor",
+        "hint": "Fakturor sparas som de är: originalnummer, datum och betalningsstatus. Inget skickas till någon och importerade fakturor får inga påminnelser. Nummer som du redan har här hoppas över, så importen är säker att upprepa. Om numren följer vårt format (t.ex. 2025-0042) fortsätter numreringen efter det högsta.",
+        "lead": "Du ser en förhandsvisning först. Inget sparas förrän du bekräftar.",
+        "upload": "Välj fakturafil",
+        "nothing": "Det finns inget nytt att importera i den här filen.",
+        "extraOnly": "Inga nya dokument. Vi lägger bara till detta:",
+        "summary": "{count, plural, one {# faktura klar} other {# fakturor klara}}",
+        "range": "Period: {from} – {to}",
+        "statuses": "Betalda: {paid} · obetalda: {issued} · makulerade: {cancelled}",
+        "totals": "Totalt: {totals}",
+        "contacts": "Kontakter – nya: {created}, befintliga: {matched}",
+        "source": "Vi läste in {invoices, plural, one {# dokument} other {# dokument}} och {contacts, plural, one {# kontakt} other {# kontakter}} från BitFaktura.",
+        "sourceAll": "Allt förs över, inget hoppades över.",
+        "sourceSkipped": "{count, plural, one {# dokument hoppas över} other {# dokument hoppas över}}, orsaken för vart och ett anges nedan.",
+        "business": "Vi fyller i de tomma företagsuppgifterna: {fields}",
+        "businessDone": "Vi fyllde i dina företagsuppgifter: {fields}.",
+        "businessCheck": "Kontrollera dem",
+        "businessFields": {
+          "ico": "organisationsnummer (IČO)",
+          "dic": "momsnummer (DIČ)",
+          "registryNote": "registeruppgift",
+          "address": "registrerad adress"
+        },
+        "more": "…och {count} till.",
+        "confirm": "{count, plural, one {Importera # faktura} other {Importera # fakturor}}",
+        "confirmExtra": "Lägg till",
+        "done": "{count, plural, one {# faktura importerad} other {# fakturor importerade}}, nya kontakter: {contacts}.",
+        "open": "Visa fakturor",
+        "openContacts": "Visa kontakter",
+        "columns": {
+          "number": "Nummer",
+          "customer": "Kund",
+          "date": "Utfärdad",
+          "total": "Totalt",
+          "status": "Status"
+        },
+        "api": {
+          "lead": "Läs in direkt från BitFaktura via API:et: fakturor, kontakter och original-PDF:erna. Koden används bara för den här importen och vi sparar den inte. Du kan gärna skapa en ny i BitFaktura efteråt.",
+          "account": "BitFaktura-konto",
+          "accountPlaceholder": "company.bitfaktura.cz",
+          "token": "API-auktoriseringskod",
+          "load": "Läs in förhandsvisning",
+          "privacy": "Vi läser bara från BitFaktura och ändrar inget där."
+        },
+        "pdfs": "Original-PDF:er från BitFaktura: {archived} sparade som arkivbilagor (skickas inte till kunder).",
+        "pdfsMissing": "{missing} kunde inte laddas ner.",
+        "sellers": {
+          "title": "Fakturorna kommer från {count, plural, one {# leverantör} other {# olika leverantörer}}",
+          "lead": "Mer än ett företag använder det här BitFaktura-kontot. Välj vems fakturor som hör hit. Vi skapar inget nytt företag av detta.",
+          "choose": "Importera fakturor från",
+          "all": "Alla leverantörer",
+          "row": "{name} (org.nr {ico}): {count, plural, one {# faktura} other {# fakturor}}"
+        },
+        "sellerUpdate": {
+          "title": "Den senaste fakturan ({number}, {date}) visar andra leverantörsuppgifter än dina företagsuppgifter.",
+          "fields": {
+            "name": "Namn",
+            "dic": "Momsnummer (DIČ)",
+            "address": "Registrerad adress"
+          },
+          "empty": "tomt",
+          "apply": "Använd uppgifterna från den senaste fakturan",
+          "applied": "Dina företagsuppgifter är uppdaterade.",
+          "failed": "Uppgifterna kunde inte sparas."
+        },
+        "fakturoid": {
+          "lead": "Läs in direkt från Fakturoid via API:et: fakturor, kontakter och original-PDF:erna. Inloggningsuppgifterna används bara för den här importen och vi sparar dem inte. Du kan gärna skapa en ny Client secret i Fakturoid efteråt.",
+          "clientId": "Client ID",
+          "clientSecret": "Client secret",
+          "account": "Konto (valfritt)",
+          "accountPlaceholder": "mittforetag",
+          "accountHint": "Behövs bara om du har mer än ett Fakturoid-konto. Det går också att klistra in adressen från webbläsaren.",
+          "privacy": "Vi läser bara från Fakturoid och ändrar inget där.",
+          "source": "Vi läste in {invoices, plural, one {# dokument} other {# dokument}} och {contacts, plural, one {# kontakt} other {# kontakter}} från Fakturoid.",
+          "pdfs": "Original-PDF:er från Fakturoid: {archived} sparade som arkivbilagor (skickas inte till kunder).",
+          "sellersLead": "Fakturorna i Fakturoid anger mer än en leverantör. Välj vems fakturor som hör hit. Vi skapar inget nytt företag av detta."
+        }
+      },
+      "status": {
+        "issued": "Obetald",
+        "paid": "Betald",
+        "cancelled": "Makulerad"
+      },
+      "skipped": {
+        "title": "{count, plural, one {# rad hoppades över} other {# rader hoppades över}}",
+        "row": "Rad {line} ({number}):",
+        "reasons": {
+          "missing_number": "fakturanumret saknas.",
+          "missing_customer": "kunden saknas.",
+          "invalid_date": "fakturadatumet saknas eller går inte att läsa.",
+          "invalid_amount": "beloppet går inte att läsa.",
+          "duplicate_in_file": "numret finns redan tidigare i filen.",
+          "already_exists": "du har redan en faktura med det här numret.",
+          "unsupported_kind": "vi kan inte importera den här dokumenttypen.",
+          "unsupported_discount": "fakturan har en radrabatt, som vi inte importerar än.",
+          "other_seller": "utfärdad av en annan leverantör (org.nr) än den du valde."
+        }
+      },
+      "errors": {
+        "unknown_columns": "Det här ser inte ut som en fakturalista: ingen kolumn med fakturanummer, kund eller belopp.",
+        "too_many_rows": "Filen är för stor; dela upp den i mindre delar (max 5 000 fakturor).",
+        "no_file": "Välj en CSV-fil.",
+        "forbidden": "Bara ägaren eller en administratör kan köra en import.",
+        "failed": "Importen misslyckades, försök igen.",
+        "bitfaktura_account": "Vi hittade inte det BitFaktura-kontot. Ange det som company.bitfaktura.cz.",
+        "bitfaktura_unauthorized": "BitFaktura godtog inte koden. Kontrollera API-auktoriseringskoden under Inställningar → Integration.",
+        "bitfaktura_unreachable": "BitFaktura svarar inte just nu, försök igen om en stund.",
+        "fakturoid_unauthorized": "Fakturoid godtog inte inloggningsuppgifterna. Kontrollera Client ID och Client secret i inställningarna för ditt användarkonto.",
+        "fakturoid_account": "Vi ser inte det Fakturoid-kontot. Ange det som det visas i app.fakturoid.cz/mittforetag, eller lämna fältet tomt.",
+        "fakturoid_blocked": "Fakturoid-kontot är blockerat eller dess plan är obetald, så det lämnar inte ut data via API:et.",
+        "fakturoid_unreachable": "Fakturoid svarar inte just nu, försök igen om en stund.",
+        "xls_unsupported": "Vi kan inte läsa det gamla .xls-formatet. Öppna filen i Excel och spara den som .xlsx eller CSV.",
+        "xlsx_unreadable": "Vi kunde inte läsa den här .xlsx-filen. Spara den igen, eller som CSV.",
+        "invalid_mapping": "Kolumnmappningen är ogiltig. Ladda upp filen igen.",
+        "pattern_clash": "Den importerade nummerserien kan inte tas över eftersom den överlappar en annan. Justera den i Inställningar → Numrering."
+      },
+      "mapping": {
+        "detected": "Den här filen ser ut som en export från {source}; vi matchade kolumnerna själva.",
+        "notDetected": "Vi kunde inte avgöra var filen kommer ifrån, så vi matchade kolumnerna efter deras namn.",
+        "title": "Så läste vi kolumnerna",
+        "requiredTitle": "Matcha kolumnerna",
+        "requiredLead": "Vi kunde inte hitta vilken kolumn som innehåller {fields}. Välj den nedan och kontrollera filen igen.",
+        "required": {
+          "number": "fakturanummer",
+          "customer": "kund",
+          "amount": "belopp (totalt, netto eller à-pris)"
+        },
+        "noHeader": "Kolumn {n}",
+        "empty": "(tom)",
+        "selectLabel": "Data i kolumn {column}",
+        "ignore": "Importera inte",
+        "apply": "Kontrollera igen",
+        "fields": {
+          "number": "Fakturanummer",
+          "customer": "Kund",
+          "issueDate": "Fakturadatum",
+          "dueDate": "Förfallodatum",
+          "taxableSupplyDate": "Skattepliktsdatum",
+          "totalNet": "Netto totalt",
+          "totalVat": "Moms totalt",
+          "totalGross": "Totalt inkl. moms",
+          "vatRate": "Momssats",
+          "currency": "Valuta",
+          "status": "Status",
+          "paidDate": "Betald den",
+          "paidAmount": "Betalt belopp",
+          "variableSymbol": "Variabelsymbol",
+          "documentType": "Dokumenttyp",
+          "ico": "Organisationsnummer (IČO)",
+          "dic": "Skattenummer (DIČ)",
+          "vatId": "Momsnummer (IČ DPH)",
+          "email": "E-post",
+          "phone": "Telefon",
+          "street": "Gata",
+          "city": "Ort",
+          "postalCode": "Postnummer",
+          "country": "Land",
+          "contactPerson": "Kontaktperson",
+          "description": "Rad",
+          "quantity": "Antal",
+          "unit": "Enhet",
+          "unitPrice": "À-pris",
+          "lineVatRate": "Radens momssats",
+          "note": "Anteckning",
+          "internalNote": "Intern anteckning",
+          "orderNumber": "Ordernummer",
+          "constantSymbol": "Konstant symbol",
+          "paymentMethod": "Betalningsmetod",
+          "issuePlace": "Utfärdandeort",
+          "issuedBy": "Utfärdad av",
+          "reverseCharge": "Omvänd skattskyldighet",
+          "reverseChargeCode": "Kod för omvänd skattskyldighet",
+          "exchangeRate": "Växelkurs",
+          "exchangeRateCnb": "ČNB-kurs",
+          "exchangeRateKind": "Kurstyp",
+          "exchangeRateDate": "Kursdatum"
+        }
+      },
+      "numbering": {
+        "title": "Nummerserie",
+        "row": "{type}: nummer som {pattern}, senaste {current}, nästa blir {next}.",
+        "types": {
+          "invoice": "Fakturor",
+          "proforma": "Proformafakturor",
+          "credit_note": "Kreditfakturor",
+          "quote": "Offerter"
+        },
+        "existing": "{count, plural, one {Du har redan # eget dokument i en annan serie.} other {Du har redan # egna dokument i en annan serie.}}",
+        "adopt": "Fortsätt den importerade nummerserien (ändrar dina numreringsinställningar)",
+        "adopted": "Numreringen fortsätter nu den importerade serien.",
+        "check": "Kontrollera numrering"
+      }
+    },
+    "companies": {
+      "title": "Mina företag",
+      "description": "Företag som du har åtkomst till. Vart och ett har egna data och eget abonnemang.",
+      "loadError": "Det gick inte att läsa in dina företag.",
+      "active": "Aktivt",
+      "switch": "Växla",
+      "roles": {
+        "owner": "Ägare",
+        "admin": "Administratör",
+        "accountant": "Redovisningskonsult",
+        "viewer": "Bara läsning"
+      },
+      "add": {
+        "title": "Lägg till ytterligare ett företag",
+        "description": "Du blir dess ägare och växlar till det direkt.",
+        "hint": "Varje företag har egna data, nummerserier, team och plan. Växla mellan dem i menyn under din avatar. Som ägare kan du ha upp till {max} företag; andra kan bjuda in dig till fler.",
+        "nameLabel": "Ditt namn eller företagsnamn",
+        "namePlaceholder": "Anna Andersson eller Acme s.r.o.",
+        "tos": "Jag är minst 18 år och godkänner för det här företaget <tos>användarvillkoren</tos> och <dpa>personuppgiftsbiträdesavtalet</dpa>.",
+        "submit": "Skapa företag",
+        "creating": "Skapar…",
+        "nameHint": "För en enskild näringsidkare räcker ditt eget namn.",
+        "buySlots": "Lägg till 10 platser för företag till"
+      },
+      "errors": {
+        "generic": "Något gick fel. Försök igen.",
+        "not_member": "Du har inte längre åtkomst till det här företaget.",
+        "name_required": "Ange ditt namn eller företagsnamn.",
+        "name_too_long": "Namnet är för långt.",
+        "tos_required": "Godkänn villkoren.",
+        "tenant_limit": "Du har nått gränsen på {max} ägda företag."
+      }
+    },
+    "numbering": {
+      "title": "Dokumentnumrering",
+      "description": "Nummerformatet för fakturor och andra dokument.",
+      "loadError": "Det gick inte att läsa in numreringsinställningarna.",
+      "readOnly": "Bara en ägare eller administratör kan ändra dokumentnumreringen.",
+      "pattern": "Nummerformat",
+      "patternHint": "Text runt symbolerna kopieras som den är. Tillåtet: bokstäver utan accent, siffror, mellanslag och - / . _",
+      "nextNumber": "Nästa nummer",
+      "nextNumberHint": "Löpnumret som serien fortsätter med den här månaden eller det här året. Lämna tomt för att behålla det som det är.",
+      "preview": "Nästa dokument får",
+      "then": "(sedan {number})",
+      "resetMonthly": "Serien börjar om varje månad.",
+      "resetYearly": "Serien börjar om varje år.",
+      "lastUsed": "Senast använda löpnummer i den här perioden: {number}.",
+      "lowerWarning": "Det här är lägre än eller lika med det senast använda numret. Du kan bara spara det så länge det inte finns något dokument av den här typen i perioden än.",
+      "save": "Spara",
+      "saved": "Numreringen sparad",
+      "saveFailed": "Det gick inte att spara",
+      "tokensTitle": "Symboler och regler",
+      "tokens": {
+        "YYYY": "år, t.ex. 2026",
+        "YY": "tvåsiffrigt år, t.ex. 26",
+        "MM": "månad, t.ex. 03 – serien börjar då om varje månad",
+        "N": "löpnummer utan nollor, t.ex. 7",
+        "NNNN": "löpnummer utfyllt med nollor ('{NN}' till '{NNNNN}'), t.ex. 0007"
+      },
+      "how": {
+        "rules": "Formatet behöver exakt ett löpnummer och ett år. Ett nummer får vara högst 32 tecken långt.",
+        "reset": "Med '{MM}' i formatet börjar räkningen om från 1 varje månad, annars varje år.",
+        "issued": "Ändringen gäller bara dokument som utfärdas från och med nu. Redan utfärdade dokument behåller sina nummer.",
+        "separate": "Varje dokumenttyp har sin egen obrutna serie. Om ett nummer redan finns (till exempel från en import) används nästa lediga."
+      },
+      "errors": {
+        "empty": "Ange ett format.",
+        "invalid_character": "Formatet innehåller ett tecken som inte är tillåtet. Använd bokstäver utan accent, siffror, mellanslag eller - / . _",
+        "unknown_token": "Okänd symbol. Använd '{YYYY}', '{YY}', '{MM}', '{N}' till '{NNNNN}'.",
+        "no_sequence": "Löpnumret saknas, t.ex. '{NNNN}'.",
+        "multiple_sequences": "Löpnumret får bara förekomma en gång.",
+        "no_year": "Året saknas – '{YYYY}' eller '{YY}'.",
+        "multiple_years": "Året får bara förekomma en gång.",
+        "multiple_months": "Månaden får bara förekomma en gång.",
+        "too_long": "Numret skulle bli längre än {max} tecken.",
+        "pattern_clash": "En annan dokumenttyp använder redan det här formatet. Varje typ behöver ett eget.",
+        "next_number_too_low": "Nästa nummer är lägre än det senast använda, och det finns redan dokument i den här perioden."
+      }
+    },
+    "security": {
+      "title": "Säkerhet",
+      "description": "Tvåfaktorsautentisering och skydd av kontot.",
+      "usedRecovery": "Du loggade in med en återställningskod. {n, plural, one {# kod kvar} other {# koder kvar}}. Överväg att skapa nya.",
+      "twoFactorTitle": "Tvåfaktorsautentisering (2FA)",
+      "statusOn": "På · {n, plural, one {# återställningskod} other {# återställningskoder}}",
+      "statusOff": "Av",
+      "why": "Förutom ditt lösenord anger du en kod från en app (Google Authenticator, 1Password, Authy…) när du loggar in. Utan 2FA kan du inte ansluta en bank eller skapa API-nycklar, webhooks eller backuper.",
+      "enable": "Slå på tvåfaktorsautentisering",
+      "step1": "Installera en autentiseringsapp.",
+      "step2": "Skanna QR-koden eller skriv in nyckeln manuellt.",
+      "step3": "Ange den sexsiffriga koden som appen visar.",
+      "manualKey": "Nyckel för manuell inmatning:",
+      "qrAlt": "QR-kod för din autentiseringsapp",
+      "codeLabel": "Kod från appen eller återställningskod",
+      "codeLabelApp": "Kod från din autentiseringsapp",
+      "confirm": "Bekräfta och slå på",
+      "cancel": "Avbryt",
+      "regenerate": "Nya återställningskoder",
+      "disable": "Slå av 2FA",
+      "codesTitle": "Återställningskoder",
+      "codesHint": "Förvara dem på ett säkert ställe. Varje kod fungerar en gång, för när du inte har din mobil. Du kommer inte att se dem igen.",
+      "copy": "Kopiera",
+      "copied": "Koderna kopierade",
+      "codesSaved": "Jag har sparat dem",
+      "enabledToast": "Tvåfaktorsautentisering är på",
+      "disabledToast": "Tvåfaktorsautentisering är av",
+      "errors": {
+        "generic": "Något gick fel. Försök igen.",
+        "invalid_code": "Koden stämmer inte. Försök igen.",
+        "rate_limited": "För många försök. Försök igen om några minuter.",
+        "already_enabled": "Tvåfaktorsautentisering är redan på.",
+        "not_enabled": "Tvåfaktorsautentisering är inte på.",
+        "not_signed_in": "Din inloggning har gått ut. Logga in igen."
+      },
+      "download": "Ladda ner"
+    },
+    "emailNotifications": {
+      "title": "E-postaviseringar",
+      "description": "Vilka mejl du får, veckosammanfattningen och tysta timmar på natten.",
+      "loadError": "Det gick inte att läsa in dina e-postinställningar.",
+      "saved": "Sparat",
+      "saveFailed": "Det gick inte att spara",
+      "otherChannels": "Klockan och webbläsaraviseringar finns under <link>Aviseringar</link>.",
+      "locked": "Alltid",
+      "lockedHint": "Det här mejlet kan inte stängas av – ditt konto eller dina kunder behöver det.",
+      "groups": {
+        "activity": {
+          "title": "Aktivitet i företaget",
+          "hint": "Betalningar, öppnade fakturor, utkast att granska och mer. När flera kommer samtidigt skickar vi dem i ett mejl."
+        },
+        "digest": {
+          "title": "Veckosammanfattning",
+          "hint": "Måndagar kl. 8.00: obetalda fakturor, förra veckans betalningar och kommande skattefrister. Av som standard."
+        },
+        "account": {
+          "title": "Konto och säkerhet",
+          "hint": "Säkerhetsvarningar, teaminbjudningar, återställning av lösenord och byte av e-post. Skickas alltid."
+        },
+        "customers": {
+          "title": "E-post till dina kunder",
+          "hint": "Fakturor, påminnelser och förfrågningar om uppgifter som du skickar till kunder. Redigera formuleringarna i Inställningar → E-post."
+        }
+      },
+      "types": {
+        "weekly_digest": {
+          "label": "Veckosammanfattning via e-post",
+          "hint": "En sammanfattning varje måndagsmorgon. Hoppas över när det inte finns något att rapportera."
+        },
+        "security_alert": {
+          "label": "Säkerhetsvarningar",
+          "hint": "En ändring av företagets bankkonto. Varje medlem får den, så ingen kan i smyg byta till ett annat kontonummer."
+        },
+        "billing_notice": {
+          "label": "Abonnemang och provperiod",
+          "hint": "Provperioden slutar, planen betald. Skickas till företagets ägare och administratörer."
+        },
+        "team_invitation": {
+          "label": "Teaminbjudningar",
+          "hint": "När någon bjuder in dig till sitt företag."
+        },
+        "password_reset": {
+          "label": "Återställning av lösenord",
+          "hint": "En länk för att ange ett nytt lösenord, när du ber om det."
+        },
+        "email_change": {
+          "label": "Byte av e-post",
+          "hint": "Bekräftar en ny e-postadress."
+        },
+        "invoice": {
+          "label": "Faktura till en kund",
+          "hint": "En faktura med PDF som du skickar till en kund."
+        },
+        "reminder": {
+          "label": "Påminnelse till en kund",
+          "hint": "Manuella och automatiska påminnelser om obetalda fakturor."
+        },
+        "buyer_details_request": {
+          "label": "Förfrågan om uppgifter",
+          "hint": "En länk där kunden fyller i sina egna faktureringsuppgifter."
+        },
+        "email_verify": {
+          "label": "Bekräftelse av e-post",
+          "hint": "Länken som bekräftar din adress efter registreringen."
+        }
+      },
+      "quiet": {
+        "title": "Tysta timmar",
+        "hint": "Aviseringar som kommer på natten väntar till morgonen och kommer i ett mejl. Säkerhetsmejl och mejl till kunder skickas direkt.",
+        "toggle": "Skicka inget på natten",
+        "from": "Från",
+        "to": "Till",
+        "timeZone": "Tidszon",
+        "note": "Standard är 21.00–7.00 Prag-tid.",
+        "save": "Spara tysta timmar"
+      },
+      "errors": {
+        "invalid_time_zone": "Okänd tidszon."
+      }
+    },
+    "noAccess": {
+      "title": "Ägaren eller en administratör hanterar detta",
+      "body": "Med rollen ”{role}” kan du inte ändra de här företagsinställningarna. Om de behöver ändras, be företagets ägare eller en administratör.",
+      "bodyGeneric": "Din roll i det här företaget har ingen åtkomst till den här inställningen. Be företagets ägare eller en administratör.",
+      "back": "Tillbaka till inställningar"
+    },
+    "eet": {
+      "title": "EET 2.0",
+      "lead": "Registrering av försäljning som betalas kontant eller med kort på plats.",
+      "loadError": "EET-inställningarna kunde inte läsas in.",
+      "saved": "Sparat",
+      "scope": "EET 2.0 gäller från den 1 januari 2027. Billanta registrerar en betalning när du markerar en faktura som betald kontant (eller med kort på plats, om du slår på det nedan). Banköverföringar, postförskott och kortbetalningar online registreras inte.",
+      "certificate": {
+        "title": "Pokladní certifikát",
+        "eic": "EIČ",
+        "validity": "Giltigt",
+        "validRange": "{from} – {to}",
+        "issuer": "Utfärdat av",
+        "none": "Du har inte laddat upp något certifikat än. Du kan skapa ett i appen DIS+ på skatteportalen.",
+        "eicMismatch": "EIČ i certifikatet stämmer inte med företagets DIČ. Kontrollera att det är det här företagets certifikat.",
+        "file": "Certifikatfil (.p12)",
+        "password": "Certifikatets lösenord",
+        "upload": "Ladda upp",
+        "replace": "Byt",
+        "uploaded": "Certifikatet uppladdat",
+        "storage": "Certifikatet och dess lösenord sparas krypterade och visas aldrig igen. De används bara för att signera registrerad försäljning.",
+        "remove": "Radera certifikat (stänger av EET)"
+      },
+      "register": {
+        "title": "Evidenční jednotka och pokladna",
+        "idJednotky": "Nummer för evidenční jednotka",
+        "idJednotkyHint": "DIS+ tilldelar det när du registrerar ett försäljningsställe eller en annan enhet.",
+        "idPokl": "Beteckning för pokladna",
+        "idPoklHint": "Din egen beteckning, upp till 20 tecken: bokstäver utan accent, siffror, mellanslag och . , : ; / # - _",
+        "save": "Spara"
+      },
+      "sending": {
+        "title": "Sändning",
+        "cardInPerson": "Jag tar emot kortbetalningar på plats",
+        "cardInPersonHint": "Ett kort som betalas i din terminal är en kontaktbetalning och registreras. En kortbetalning online registreras inte.",
+        "environment": "Miljö",
+        "playground": "Test (Playground)",
+        "production": "Produktion",
+        "environmentHint": "Inget registreras på riktigt i testmiljön. Byt till produktion när du har ett certifikat från DIS+.",
+        "enabled": "Registrera försäljning",
+        "enabledHint": "Kräver ett uppladdat certifikat, numret för evidenční jednotka och beteckningen för pokladna."
+      },
+      "records": {
+        "title": "Skickade registreringar",
+        "overdueWarning": "Ingen bekräftelse efter 48 timmar: {count, plural, one {# registrering} other {# registreringar}}. Försök skicka igen.",
+        "empty": "Ingen försäljning har skickats än.",
+        "status": {
+          "confirmed": "Bekräftad",
+          "pending": "Väntar på svar",
+          "overdue": "Över 48 h",
+          "rejected": "Avvisad"
+        },
+        "invoice": "Dokument",
+        "resend": "Skicka igen",
+        "confirmedNow": "Försäljningen är bekräftad",
+        "stillPending": "Inget svar än. Vi försöker igen automatiskt.",
+        "errors": {
+          "timeout": "Svaret kom inte i tid",
+          "network": "Det gick inte att ansluta till EET-servern",
+          "soap_fault": "EET-servern returnerade ett fel",
+          "other": "Fel: {code}"
+        }
+      },
+      "errors": {
+        "save_failed": "Det gick inte att spara.",
+        "certificate_missing": "Ladda först upp pokladní certifikát.",
+        "eet_not_configured": "Fyll i numret för evidenční jednotka och beteckningen för pokladna.",
+        "certificate_expired": "Certifikatet har gått ut. Skapa ett nytt i DIS+.",
+        "eet_cz_only": "EET gäller bara företag i Tjeckien.",
+        "eet_not_for_demo": "EET kan inte slås på i ett demoföretag.",
+        "invalid_id_jednotky": "DIS+ tilldelar inte det här numret för evidenční jednotka. Kontrollera det.",
+        "invalid_id_pokl": "Beteckningen för pokladna får ha upp till 20 tecken: bokstäver utan accent, siffror, mellanslag och . , : ; / # - _",
+        "wrong_password": "Certifikatets lösenord stämmer inte.",
+        "invalid_p12": "Filen är inte ett giltigt .p12-certifikat.",
+        "no_certificate": "Filen innehåller inget certifikat.",
+        "no_key": "Filen innehåller ingen privat nyckel.",
+        "unsupported_algorithm": "Vi kan inte läsa det här .p12-formatet. Skapa certifikatet i DIS+ igen.",
+        "certificate_not_eet": "Det här är inte ett pokladní certifikát för EET.",
+        "eet_record_not_pending": "Registreringen är redan avklarad.",
+        "eet_record_not_found": "Registreringen hittades inte.",
+        "invalid_body": "Ogiltiga data."
+      },
+      "czOnly": "EET är det tjeckiska försäljningsregistret. Det gäller inte ett företag som beskattas i ett annat land."
+    },
+    "payoutImports": {
+      "title": "Utbetalningar från plattformar",
+      "description": "Gör om en export från Tebex, BuiltByBit, voxel.shop, Herohero, Forendors, Paddle, Gumroad, Polar, FastSpring, Google Play eller App Store till månatliga utkast för intäkter och utgifter.",
+      "readOnly": "Du kan titta runt, men import kräver behörighet att skapa fakturor och utgifter.",
+      "platformLabel": "Plattform",
+      "models": {
+        "mor": "Merchant of record: plattformen säljer till dina kunder och köper av dig",
+        "direct": "Direktförsäljning: du säljer till fans, plattformen tar en provision",
+        "unclear": "Oklar roll: kontrollera hanteringen med din redovisningskonsult"
+      },
+      "platforms": {
+        "tebex": {
+          "treatment": "Tebex säljer till spelare i eget namn och betalar dig din andel. Varje månad blir ett intäktsutkast till Tebex för nettoutbetalningen. Tebex utfärdar den fakturan åt dig (självfakturering), så du registrerar dess nummer i stället för att utfärda en egen.",
+          "howTo": "I Tebex creator-panel exporterar du månadens betalningar som CSV. Bara slutförda betalningar importeras; återbetalningar och chargebacks minskar månaden."
+        },
+        "builtbybit": {
+          "treatment": "Betalda försäljningar på BuiltByBit går via Tebex som merchant of record. Varje månad blir ett intäktsutkast till Tebex för nettobeloppet du får.",
+          "howTo": "I BuiltByBits creator-dashboard exporterar du din försäljning som CSV. Uttag till ditt konto hoppas över."
+        },
+        "voxel": {
+          "treatment": "voxel.shops villkor säger inte tydligt vem som säljer till köparen. Du får en intäkt för försäljningen och en utgift för avgifterna, båda märkta för granskning.",
+          "howTo": "I voxel.shops dashboard exporterar du dina beställningar eller transaktioner som CSV. Om det inte finns någon export, be deras support om en."
+        },
+        "herohero": {
+          "treatment": "På Herohero säljer du direkt till fans. Intäkten är betalningarna minus redan uppburen moms, och Heroheros provision blir en utgift från en tjeckisk leverantör inklusive moms.",
+          "howTo": "På Herohero laddar du ner översikten över månadens betalningar som CSV eller XLSX."
+        },
+        "forendors": {
+          "treatment": "På Forendors säljer du direkt till fans. Intäkten är fansens betalningar och Forendors provision blir en utgift från en tjeckisk leverantör inklusive moms.",
+          "howTo": "På Forendors laddar du ner översikten över månadens betalningar som CSV eller XLSX."
+        },
+        "paddle": {
+          "treatment": "Paddle säljer till dina kunder i eget namn och betalar dig din andel. Varje månad blir ett intäktsutkast till Paddle för nettobeloppet. Paddle utfärdar den fakturan åt dig (en omvänd faktura för varje utbetalning), så du registrerar dess nummer i stället för att utfärda en egen.",
+          "howTo": "I Paddle öppnar du Reports, skapar en payout reconciliation-rapport för månaden och laddar ner den som CSV. Rabatter och bankavgifter på utbetalningen hoppas över."
+        },
+        "gumroad": {
+          "treatment": "Sedan 2025 säljer Gumroad till dina köpare i eget namn och betalar dig din andel. Varje månad blir ett intäktsutkast till Gumroad, Inc. för nettobeloppet i USD. Den här fakturan utfärdar du själv.",
+          "howTo": "På Gumroad öppnar du Payouts och laddar ner CSV:n för varje utbetalning. PayPal-utbetalningar och utbetalningsavgiften hoppas över."
+        },
+        "polar": {
+          "treatment": "Polar säljer till dina kunder i eget namn och betalar dig din andel. Varje månad blir ett intäktsutkast till Polar för nettobeloppet. Polar utfärdar den fakturan åt dig (en omvänd faktura för varje utbetalning), så du registrerar dess nummer i stället för att utfärda en egen.",
+          "howTo": "I Polar öppnar du Finance → Income och laddar ner exporten för månaden som CSV. Utbetalningar till ditt konto hoppas över; återbetalningar och tvister minskar månaden."
+        },
+        "fastspring": {
+          "treatment": "FastSpring säljer till dina kunder i eget namn och betalar dig din andel. Varje månad blir ett intäktsutkast till FastSpring för nettobeloppet. Den här fakturan utfärdar du själv.",
+          "howTo": "I FastSpring öppnar du Reports → Line Item Detail, väljer månaden och laddar ner den som CSV. Utbetalningar hoppas över; returer och chargebacks minskar månaden."
+        },
+        "googleplay": {
+          "treatment": "Google säljer appar och innehåll till köpare i eget namn (Google Commerce Limited, Irland) och betalar dig din andel. Varje månad blir ett intäktsutkast till Google för nettointäkterna. Den här fakturan utfärdar du själv.",
+          "howTo": "I Play Console öppnar du Download reports → Financial, laddar ner den månatliga Earnings-rapporten, packar upp den och laddar upp CSV:n som finns i den."
+        },
+        "appstore": {
+          "treatment": "Apple säljer appar till köpare i eget namn (Apple Distribution International, Irland) och betalar dig din andel. Varje månad blir ett intäktsutkast till Apple för nettobeloppet. Den här fakturan utfärdar du själv.",
+          "howTo": "I App Store Connect öppnar du Payments and Financial Reports och laddar ner den finansiella rapporten för månaden och regionen. Ladda upp .txt-filen som den är; summarader hoppas över."
+        }
+      },
+      "howToTitle": "Så får du exporten",
+      "chooseFile": "Välj CSV eller XLSX",
+      "previewButton": "Förhandsvisning",
+      "draftsOnly": "Inget utfärdas. Du får utkast att kontrollera, och betalningar som importerats tidigare hoppas över.",
+      "previewTitle": "Förhandsvisning",
+      "summary": "Betalningar i filen: {rows}. Importerade tidigare: {already}. Överhoppade: {skipped}.",
+      "skip": {
+        "not_completed": "Inte slutförda (rader {lines})",
+        "withdrawal": "Utbetalningar till dig, inte försäljning (rader {lines})",
+        "duplicate_id": "Upprepat betalnings-ID (rader {lines})",
+        "invalid_date": "Oläsligt datum (rader {lines})",
+        "invalid_amount": "Oläsligt belopp (rader {lines})",
+        "invalid_currency": "Okänd valuta (rader {lines})",
+        "missing_id": "Inget betalnings-ID (rader {lines})",
+        "payout_adjustment": "Utbetalningsavgifter och justeringar, inte försäljning (rader {lines})"
+      },
+      "nothingNew": "Inget nytt att importera. Alla betalningar i filen finns redan i Billanta.",
+      "payments": "Betalningar: {n}",
+      "totals": {
+        "gross": "Betalt av kunder",
+        "tax": "Uppburen moms",
+        "fee": "Avgifter",
+        "net": "Netto"
+      },
+      "docIncome": "Intäktsutkast",
+      "docIncomeSelfBilled": "Intäktsutkast (plattformen utfärdar fakturan)",
+      "docExpense": "Utgift",
+      "rate": "Kurs {rate} ({date}) = {home}",
+      "rateMissing": "Växelkursen hittades inte. Fyll i den på utkastet.",
+      "reverseCharge": "Omvänd skattskyldighet, moms {rate} %",
+      "vatRate": "Moms {rate} %",
+      "reviewNote": "Att kontrollera",
+      "noDocuments": "Inget att registrera för den här månaden.",
+      "confirm": "Skapa utkast ({n})",
+      "cancel": "Avbryt",
+      "done": "Skapade intäktsutkast: {invoices}, utgifter: {expenses}.",
+      "openInvoices": "Öppna fakturor",
+      "openExpenses": "Öppna utgifter",
+      "fields": {
+        "id": "betalnings-ID",
+        "date": "datum",
+        "amount": "belopp",
+        "currency": "valuta"
+      },
+      "errors": {
+        "payout_import_empty": "Filen har inga rader.",
+        "payout_import_unknown_columns": "Några kolumner hittades inte: {missing}. Kolumner i filen: {headers}.",
+        "payout_import_unknown_platform": "Välj en plattform.",
+        "payout_import_in_progress": "Den här filen importeras just nu. Försök igen om en stund.",
+        "xls_unsupported": "Gamla .xls-filer stöds inte. Spara filen som .xlsx eller CSV.",
+        "xlsx_unreadable": "XLSX-filen kunde inte läsas.",
+        "no_file": "Välj en fil.",
+        "invoice_number_taken": "En faktura med det här numret finns redan.",
+        "payout_draft_not_found": "Utkastet hittades inte. Det kan ha raderats.",
+        "payout_draft_not_pending": "Det här utkastet har redan utfärdats eller registrerats.",
+        "generic": "Något gick fel. Försök igen."
+      },
+      "pending": {
+        "title": "Väntar på plattformens fakturanummer",
+        "description": "Plattformen utfärdar de här fakturorna åt dig (självfakturering). När dess faktura är utfärdad anger du numret här. Utkastet registreras då som betalt under det numret, utanför din egen nummerserie.",
+        "empty": "Inget väntar.",
+        "numberPlaceholder": "t.ex. TBX-2026-1234",
+        "numberLabel": "Plattformens fakturanummer",
+        "record": "Registrera",
+        "recorded": "Registrerat."
+      }
+    },
+    "connectedApps": {
+      "title": "Anslutna appar",
+      "description": "Webbutiker, marknadsplatser och andra plattformar som du anslutit till det här företaget med ”Anslut Billanta”.",
+      "loadError": "Anslutna appar kunde inte läsas in.",
+      "appsTitle": "Appar",
+      "empty": "Ingen app är ansluten än.",
+      "appDisabled": "(avstängd av Billanta)",
+      "scopes": {
+        "read": "Ser fakturor, kontakter och företagsinställningar",
+        "write": "Skapar och redigerar fakturautkast och kontakter",
+        "issueOrders": "Får utfärda fakturor för sina beställningar, om utfärdande av beställningar är påslaget"
+      },
+      "connectedAt": "Ansluten {date}",
+      "lastUsed": "senast använd {date}",
+      "neverUsed": "inte använd än",
+      "confirmDisconnect": "Koppla från {app}? Den slutar fungera direkt och måste anslutas igen.",
+      "disconnect": "Koppla från",
+      "disconnecting": "Kopplar från…",
+      "disconnected": "{app} är frånkopplad.",
+      "disconnectFailed": "Appen kunde inte kopplas från.",
+      "developersHint": "Bygger du en integration?",
+      "developersLink": "Läs utvecklardokumentationen",
+      "issuing": {
+        "title": "Utfärdande av beställningsfakturor",
+        "description": "Som standard skapar appar och API-nycklar bara utkast som du granskar och utfärdar själv. Här kan du låta dem utfärda fakturor för betalda beställningar på egen hand.",
+        "statusOn": "På. Fakturor utfärdas i namnet {name}, som slog på det {date}.",
+        "statusOff": "Av. Varje beställning hamnar som ett utkast för granskning.",
+        "today": "Utfärdade i dag: {used} av {limit}",
+        "enable": "Låt anslutna appar och nycklar utfärda fakturor för betalda beställningar",
+        "enableHint": "Bara appar och nycklar som har behörigheten ”utfärda beställningsfakturor”. AI-assistenter utfärdar aldrig något.",
+        "dailyLimit": "Högst antal fakturor per dag",
+        "maxAmount": "Största faktura ({currency})",
+        "maxAmountHint": "Lämna tomt för standardvärdet {amount}.",
+        "overLimit": "En beställning över en gräns nekas inte: den blir kvar som utkast med orsaken, och du utfärdar den själv.",
+        "save": "Spara",
+        "saved": "Sparat.",
+        "saveFailed": "Inställningarna kunde inte sparas.",
+        "invalid": "Kontrollera gränserna: den dagliga gränsen måste vara minst 1 och beloppet måste vara positivt.",
+        "errors": {
+          "max_amount_too_high": "Det här beloppet är över det tillåtna maximumet.",
+          "owner_or_admin_required": "Bara en ägare eller administratör kan ändra detta."
+        }
+      }
+    },
+    "marketplaces": {
+      "title": "Marknadsplatser",
+      "description": "Betalda beställningar från Allegro, Kaufland och eMAG blir fakturor av sig själva, och den utfärdade fakturan laddas upp tillbaka till beställningen.",
+      "loadError": "Det gick inte att läsa in inställningarna för marknadsplatser.",
+      "connectedBanner": "{marketplace} är anslutet. Nya betalda beställningar hämtas var 30:e minut.",
+      "draftsNote": "Beställningar blir utkast som du kontrollerar. Du kan slå på automatiskt utfärdande för varje anslutning; beställningar där vi är osäkra på moms eller belopp förblir alltid utkast.",
+      "connectionsTitle": "Anslutna konton",
+      "noConnections": "Ingen marknadsplats ansluten än.",
+      "connectTitle": "Anslut en marknadsplats",
+      "noneOffered": "Ingen marknadsplats är tillgänglig på den här servern än.",
+      "managersOnly": "Företagets ägare eller en administratör kan ansluta en marknadsplats.",
+      "saved": "Sparat",
+      "syncDone": "Klart. Utkast: {drafted}, utfärdade: {issued}, misslyckade: {failed}, uppladdade: {uploaded}.",
+      "confirmDisconnect": "Koppla från det här kontot? Vi raderar inloggningsuppgifterna och behåller beställningsposterna, så att ingen beställning faktureras två gånger.",
+      "disconnected": "Frånkopplad",
+      "sandbox": "sandbox",
+      "capInvalid": "Den dagliga gränsen måste vara mellan 1 och 500.",
+      "status": {
+        "active": "Aktiv",
+        "pending": "Väntar på anslutning",
+        "error": "Fel"
+      },
+      "paused": "Pausad",
+      "lastSync": "Senast hämtat {date}",
+      "neverSynced": "Inte hämtat än",
+      "syncNow": "Hämta nu",
+      "disconnect": "Koppla från",
+      "reconnectHint": "Koppla från kontot och anslut det igen.",
+      "enabled": "Hämta beställningar",
+      "enabledHint": "Stäng av för att pausa hämtningen; anslutningen finns kvar.",
+      "oss": "Jag är registrerad för OSS",
+      "ossHint": "Försäljning till konsumenter i andra EU-länder får momssatsen i kundens land. De fakturorna kontrollerar du alltid själv.",
+      "autoIssue": "Utfärda fakturor automatiskt",
+      "autoIssueHint": "Bara för beställningar utan något att kontrollera, och bara upp till den dagliga gränsen. Fakturorna utfärdas i ditt namn.",
+      "autoIssueConfirm": "Slå på automatiskt utfärdande? Fakturorna får ett nummer från din serie och laddas upp till beställningen utan din granskning.",
+      "dailyCap": "Daglig gräns",
+      "dailyCapHint": "Över gränsen blir beställningar utkast.",
+      "showOrders": "Visa senaste beställningar",
+      "hideOrders": "Dölj beställningar",
+      "noOrders": "Inga beställningar än.",
+      "orders": {
+        "order": "Beställning",
+        "outcome": "Resultat",
+        "invoice": "Faktura",
+        "upload": "Uppladdning",
+        "draft": "Utkast"
+      },
+      "outcome": {
+        "drafted": "Utkast",
+        "issued": "Utfärdad",
+        "skipped": "Överhoppad",
+        "failed": "Misslyckad"
+      },
+      "notes": {
+        "review_needed": "Behöver kontrolleras, så det är ett utkast.",
+        "daily_cap": "Den dagliga gränsen nådd, så det är ett utkast.",
+        "no_issuer": "Den som slog på automatiskt utfärdande är inte längre ägare eller administratör.",
+        "issue_failed": "Utfärdandet misslyckades; utkastet finns kvar.",
+        "cancelled": "Avbruten beställning.",
+        "marketplace_invoices": "Marknadsplatsen utfärdar fakturan själv.",
+        "not_billable": "Beställningen är inte betald eller klar att skickas.",
+        "draft_failed": "Det gick inte att skapa utkastet."
+      },
+      "reasons": {
+        "not_paid": "Beställningen är inte betald än (postförskott eller okänd betalning).",
+        "buyer_country_missing": "Marknadsplatsen skickade inget land för kunden.",
+        "buyer_name_missing": "Kundens namn saknas.",
+        "company_without_vat_id": "Kunden angav ett företag utan organisationsnummer eller momsnummer.",
+        "eu_b2b_cross_border": "Företag i ett annat EU-land: kontrollera momsnumret i VIES och tillämpa omvänd skattskyldighet.",
+        "eu_b2c_cross_border": "Försäljning till en konsument i ett annat EU-land: kontrollera tröskeln för distansförsäljning och OSS.",
+        "oss_rate": "Vi använde normalskattesatsen i kundens land (OSS); kontrollera den för de här varorna.",
+        "oss_rate_unknown": "Vi känner inte till momssatserna i kundens land; fyll i OSS-satsen.",
+        "export_outside_eu": "Export utanför EU: nollmoms bara med bevis på export.",
+        "vat_rate_missing": "Marknadsplatsen angav ingen momssats; vi använde normalskattesatsen.",
+        "vat_rate_unexpected": "Marknadsplatsen angav en momssats som inte gäller för dig; vi använde normalskattesatsen.",
+        "shipping_mixed_rates": "Varorna har olika momssatser; fördela frakten mellan dem.",
+        "total_mismatch": "Fakturans totalbelopp stämmer inte med vad kunden betalade.",
+        "rounding_difference": "Nettopriserna kan inte avrundas till exakt det betalda beloppet.",
+        "no_lines": "Beställningen har inga rader.",
+        "discount_applied": "Beställningen har en rabatt eller kupong; kontrollera priserna."
+      },
+      "upload": {
+        "pending": "Väntar",
+        "uploaded": "Uppladdad",
+        "failed": "Misslyckad",
+        "unsupported": "Stöds inte"
+      },
+      "intro": {
+        "allegro": "Logga in på Allegro och låt Billanta läsa dina beställningar och ladda upp fakturor till dem. Fungerar för allegro.pl, .cz, .sk och .hu.",
+        "kaufland": "Klientnyckeln och den hemliga nyckeln hittar du i Kaufland Seller Portal under Kontoinställningar → API-åtkomst.",
+        "emag": "Använd en API-användare från eMAG Marketplace och lägg till adressen nedan i IP-vitlistan i eMAG."
+      },
+      "emagIp": "IP-adress för eMAG-vitlistan: {ip}",
+      "label": "Namn (valfritt)",
+      "labelPlaceholder": "T.ex. huvudbutik",
+      "storefront": "Butik",
+      "allStorefronts": "Alla",
+      "emagRegion": "Land",
+      "clientKey": "Klientnyckel",
+      "secretKey": "Hemlig nyckel",
+      "username": "API-användare",
+      "password": "Lösenord",
+      "useSandbox": "Allegro sandbox (testmiljö)",
+      "connectAllegro": "Anslut med Allegro",
+      "connect": "Anslut",
+      "invoiceSource": "{marketplace}-beställning {order}",
+      "invoiceBanner": "Det här utkastet skapades från en beställning på en marknadsplats. Kontrollera det och utfärda det sedan.",
+      "uploadFailedBanner": "Fakturan kunde inte laddas upp till beställningen på {marketplace}. Ladda upp den där för hand.",
+      "errors": {
+        "generic": "Något gick fel. Försök igen.",
+        "marketplace_not_configured": "Den här marknadsplatsen är inte inställd på servern.",
+        "marketplace_not_connected": "Kontot är inte anslutet.",
+        "marketplace_state_invalid": "Anslutningen har gått ut eller hör till ett annat företag. Börja om.",
+        "marketplace_access_denied": "Du tillät inte åtkomst på marknadsplatsen.",
+        "marketplace_auth_failed": "Marknadsplatsen nekade inloggningen. Kontrollera uppgifterna.",
+        "marketplace_unreachable": "Marknadsplatsen svarar inte. Försök igen senare.",
+        "marketplace_region_invalid": "Okänt land eller okänd butik.",
+        "marketplace_credentials_missing": "Fyll i båda nycklarna.",
+        "marketplace_auto_issue_forbidden": "Bara en ägare eller administratör kan slå på automatiskt utfärdande.",
+        "marketplace_encryption_not_configured": "Servern har ingen krypteringsnyckel för inloggningsuppgifter.",
+        "two_factor_required": "Slå först på tvåfaktorsautentisering.",
+        "plan_required": "Marknadsplatser ingår i de betalda planerna.",
+        "auth_expired": "Åtkomsten har gått ut.",
+        "auth_failed": "Marknadsplatsen nekade inloggningsuppgifterna.",
+        "forbidden": "Marknadsplatsen nekade åtkomst.",
+        "rate_limited": "Marknadsplatsen begränsar oss just nu; vi försöker igen nästa gång.",
+        "sync_failed": "Hämtningen misslyckades.",
+        "api_error": "Marknadsplatsen returnerade ett fel."
+      }
+    }
+  },
   "billing": {
     "title": "Plan och betalning",
     "description": "Vilken plan företaget har, hur mycket av provperioden som återstår och hur du betalar.",
