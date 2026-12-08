@@ -4,17 +4,18 @@ import { Link } from '@/i18n/navigation';
 import { breadcrumbLd, jsonLd, webPageLd } from '@/lib/seo';
 import { SITE_NAME } from '@/lib/site';
 
-export type LegalDocKey = 'terms' | 'privacy' | 'dpa' | 'classroomPrivacy' | 'schoolContract';
+export type LegalDocKey = 'terms' | 'privacy' | 'dpa' | 'refunds' | 'classroomPrivacy' | 'schoolContract';
 
 interface LegalSection {
   title: string;
   body: string[];
 }
 
-const DOCS: { key: 'terms' | 'privacy' | 'dpa'; href: string }[] = [
+const DOCS: { key: 'terms' | 'privacy' | 'dpa' | 'refunds'; href: string }[] = [
   { key: 'terms', href: '/legal/terms' },
   { key: 'privacy', href: '/legal/privacy' },
-  { key: 'dpa', href: '/legal/dpa' }
+  { key: 'dpa', href: '/legal/dpa' },
+  { key: 'refunds', href: '/legal/refunds' }
 ];
 
 /** The classroom texts are not in the footer, so their URL is not their key. */
@@ -22,12 +23,13 @@ const PATHS: Record<LegalDocKey, string> = {
   terms: '/legal/terms',
   privacy: '/legal/privacy',
   dpa: '/legal/dpa',
+  refunds: '/legal/refunds',
   classroomPrivacy: '/legal/classroom-privacy',
   schoolContract: '/legal/school-contract'
 };
 
 /**
- * Shared renderer for the terms, privacy policy and DPA. The text lives in
+ * Shared renderer for the terms, privacy policy, DPA and refund policy. The text lives in
  * `legal.<doc>.sections` as an array of { title, body[] } read with `t.raw`,
  * so adding a clause is a message-only change. `{operator}` inside a body is
  * replaced with the operator identity from `legal.operator`.

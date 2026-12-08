@@ -259,6 +259,7 @@
         "cookies": "Zásady cookies",
         "cookieSettings": "Nastavenia cookies",
         "dpa": "Zmluva o spracúvaní (DPA)",
+        "refunds": "Vrátenie peňazí",
         "contact": "Kontakt",
         "confidential": "Dôverný režim a zabezpečenie"
       },
@@ -4729,7 +4730,7 @@
         {
           "title": "Predplatné a platby",
           "body": [
-            "Platené tarify sa hradia vopred na zvolené obdobie cez platobnú bránu (Stripe alebo GoPay). Ak ho používateľ nezruší, predplatné sa automaticky obnovuje. Zrušiť ho možno kedykoľvek v nastaveniach s účinnosťou ku koncu zaplateného obdobia. Za nevyčerpanú časť obdobia sa peniaze nevracajú.",
+            "Platené tarify sa hradia vopred na zvolené obdobie, kartou cez poskytovateľa platieb (Paddle alebo Stripe), alebo tam, kde je to ponúkané, bankovým prevodom. Ak ho používateľ nezruší, predplatné sa automaticky obnovuje. Zrušiť ho možno kedykoľvek v nastaveniach s účinnosťou ku koncu zaplateného obdobia. Za nevyčerpanú časť obdobia sa peniaze nevracajú, s výnimkami podľa Zásad vrátenia peňazí (článok 20).",
             "Prevádzkovateľ môže cenu zmeniť, najmä z dôvodu inflácie, zmeny nákladov alebo rozsahu služby. Zmenu oznámi najmenej 30 dní vopred a nová cena platí až od ďalšieho predplateného obdobia. Cena už zaplateného obdobia sa nemení. Ak používateľ so zmenou nesúhlasí, môže predplatné zrušiť ku koncu aktuálneho obdobia.",
             "Pri omeškaní s platbou dlhšom ako 7 dní môže prevádzkovateľ prepnúť účet do režimu len na čítanie a export. Pri omeškaní dlhšom ako 60 dní môže zmluvu vypovedať. Dáta zostávajú na export podľa článku 13.",
             "Rozsah a limity bezplatnej tarify môže prevádzkovateľ meniť. Bezplatné používanie nezakladá nárok na zachovanie konkrétnych funkcií."
@@ -4797,6 +4798,14 @@
             "Odporučiť sám seba nie je možné. Odmena nevzniká za firmu, ktorú pozývateľ sám vlastní, ani za firmu, s ktorou má spoločného používateľa. Každá firma sa započíta najviac raz. Pri zneužití programu môže prevádzkovateľ odmenu odobrať a účasť v programe ukončiť.",
             "Kredity sa dajú použiť len na platbu tarifov Billanty. Nemajú peňažnú hodnotu, nedajú sa vyplatiť ani previesť na inú firmu. Kredity nepropadajú, kým účet firmy existuje, a zrušením účtu zanikajú.",
             "Prevádzkovateľ môže program zmeniť alebo ukončiť. Zmenu oznámi aspoň 30 dní vopred v aplikácii alebo e-mailom. Kredity pripísané dovtedy sa dajú ďalej využiť podľa tohto článku."
+          ]
+        },
+        {
+          "title": "Paddle ako predajca a vrátenie peňazí",
+          "body": [
+            "Objednávky vybavuje náš online predajca Paddle.com. Pri objednávkach zaplatených v pokladni Paddle je Paddle.com obchodníkom zodpovedným za predaj (Merchant of Record): predáva používateľovi predplatné, prijíma platbu, vystavuje faktúru a vybavuje otázky k platbe aj vrátenie peňazí. Pre túto platbu platia podmienky pre kupujúcich Paddle (Paddle Buyer Terms). Používanie samotnej služby sa naďalej riadi týmito podmienkami.",
+            "Platby, ktoré neprechádzajú pokladňou Paddle (napríklad platba kartou cez Stripe alebo bankový prevod), sa hradia priamo prevádzkovateľovi.",
+            "Vrátenie peňazí sa riadi Zásadami vrátenia peňazí zverejnenými na webe, ktoré sú súčasťou týchto podmienok."
           ]
         }
       ]
@@ -4997,6 +5006,62 @@
             "Po skončení zmluvy umožní sprostredkovateľ prevádzkovateľovi 30 dní export údajov. Potom ich podľa voľby prevádzkovateľa vymaže alebo mu ich odovzdá formou exportu, ak ich uloženie nevyžaduje zákon. Zo záloh sa údaje odstránia najneskôr do 90 dní.",
             "Sprostredkovateľ poskytne prevádzkovateľovi informácie potrebné na preukázanie plnenia tejto zmluvy. Audit na mieste je možný po predchádzajúcej dohode, na náklady prevádzkovateľa a najviac raz ročne.",
             "Pre zodpovednosť strán podľa tejto zmluvy platí obmedzenie zodpovednosti z obchodných podmienok (článok 10). Obmedzenie sa nevzťahuje na nároky dotknutých osôb podľa čl. 82 GDPR v rozsahu, v akom ich nemožno zmluvne obmedziť."
+          ]
+        }
+      ]
+    },
+    "refunds": {
+      "title": "Zásady vrátenia peňazí",
+      "intro": "Kedy a ako môžete dostať späť peniaze za platenú tarifu Billanta. Objednávky zaplatené v pokladni Paddle vybavuje Paddle.com ako predajca (Merchant of Record).",
+      "sections": [
+        {
+          "title": "Kto predáva a kto vybavuje platby",
+          "body": [
+            "Službu Billanta prevádzkuje {operator} (ďalej len „prevádzkovateľ“).",
+            "Objednávky vybavuje náš online predajca Paddle.com. Pri každej objednávke zaplatenej v pokladni Paddle je Paddle.com obchodníkom zodpovedným za predaj (Merchant of Record): prijíma platbu, vystavuje doklad o kúpe a vybavuje otázky k platbe aj vrátenie peňazí.",
+            "Platby, ktoré neprechádzajú pokladňou Paddle (napríklad platba kartou cez Stripe alebo prevod na našu zálohovú faktúru), prijíma priamo prevádzkovateľ a vrátenie peňazí pri nich vybavuje sám."
+          ]
+        },
+        {
+          "title": "Čo vraciame",
+          "body": [
+            "Prvá platba: do 14 dní od prvej platby za platenú tarifu (mesačnú aj ročnú) môžete požiadať o vrátenie celej sumy. Dôvod uvádzať nemusíte. Týka sa to všetkého, čo v tej platbe bolo, vrátane doplnkov objednaných spolu s tarifou.",
+            "Obnovenie ročnej tarify: keď sa ročná tarifa automaticky obnoví, môžete požiadať o vrátenie celej sumy do 14 dní od platby za obnovenie.",
+            "Platby za obnovenie mesačnej tarify nevraciame. Predplatné môžete kedykoľvek zrušiť a ďalšia platba už neprebehne.",
+            "Jednorazové balíky (napríklad AI kredity alebo doklady navyše) vraciame do 14 dní od kúpy, ak ste z nich ešte nič nevyužili.",
+            "Chybné platby vraciame vždy v plnej výške, bez ohľadu na lehotu: dvojité stiahnutie, platbu stiahnutú po včasnom zrušení predplatného alebo platbu v nesprávnej výške.",
+            "Peniaze nevraciame pri podvode alebo zjavnom zneužití týchto zásad, napríklad pri opakovanej kúpe a žiadosti o vrátenie."
+          ]
+        },
+        {
+          "title": "Ako o vrátenie požiadať",
+          "body": [
+            "Ak ste platili cez Paddle: otvorte paddle.net, vyhľadajte objednávku podľa e-mailu, ktorý ste pri platbe zadali, a zvoľte žiadosť o vrátenie peňazí („Request refund“). Môžete použiť aj odkaz v e-maile od Paddle, ktorý potvrdzuje platbu.",
+            "Bez ohľadu na spôsob platby nám môžete napísať aj na e-mail uvedený v článku 1. Uveďte názov firmy, e-mail účtu a dátum platby. Pri objednávkach cez Paddle potom vrátenie zadáme v Paddle sami.",
+            "Peniaze sa vracajú rovnakou cestou, akou prišli: na kartu, ktorou ste platili, alebo na účet, z ktorého prišiel prevod. Ako rýchlo sa na účte objavia, závisí od vašej banky alebo vydavateľa karty."
+          ]
+        },
+        {
+          "title": "Čo sa stane po vrátení peňazí",
+          "body": [
+            "Vrátením peňazí platená tarifa končí a účet prejde na bezplatnú tarifu. Dáta v účte zostávajú a môžete ich ďalej exportovať, platia len limity bezplatnej tarify.",
+            "Opravný doklad k vrátenej platbe vystaví ten, kto vystavil pôvodný doklad: pri objednávkach cez Paddle je to Paddle, pri ostatných platbách prevádzkovateľ."
+          ]
+        },
+        {
+          "title": "Zrušenie predplatného",
+          "body": [
+            "Predplatné môžete kedykoľvek zrušiť na stránke predplatného v nastaveniach. Pri objednávkach cez Paddle ho môžete zrušiť aj v zákazníckom portáli Paddle. Zrušenie platí ku koncu zaplateného obdobia: dovtedy služba normálne funguje a ďalšia platba už neprebehne.",
+            "Za nevyčerpanú časť obdobia peniaze nevraciame, okrem prípadov uvedených v článku 2."
+          ]
+        },
+        {
+          "title": "Vzťah k obchodným podmienkam a podmienkam Paddle",
+          "body": [
+            "Tieto zásady sú súčasťou obchodných podmienok (články 12 a 20). Pravidlo z obchodných podmienok, že sa za nevyčerpanú časť obdobia peniaze nevracajú, platí s výnimkami uvedenými tu.",
+            "Pri objednávkach cez Paddle platia pre platbu aj podmienky pre kupujúcich Paddle (Paddle Buyer Terms) a zásady vrátenia peňazí Paddle. Tieto zásady vaše práva podľa nich nijako neobmedzujú.",
+            "Billanta je len pre podnikateľov, preto sa zákonné právo spotrebiteľa odstúpiť od zmluvy uzavretej na diaľku neuplatní (článok 2 obchodných podmienok). Vrátenie peňazí podľa týchto zásad je dobrovoľný záväzok prevádzkovateľa voči všetkým zákazníkom.",
+            "Prevádzkovateľ môže tieto zásady zmeniť. Zmena platí pre platby vykonané po jej zverejnení."
           ]
         }
       ]

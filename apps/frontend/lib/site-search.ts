@@ -91,6 +91,7 @@ async function buildIndex(locale: string): Promise<Entry[]> {
     entry('page', '/legal/terms', m.legal.terms.title, m.legal.terms.intro),
     entry('page', '/legal/privacy', m.legal.privacy.title, m.legal.privacy.intro),
     entry('page', '/legal/dpa', m.legal.dpa.title, m.legal.dpa.intro),
+    entry('page', '/legal/refunds', m.legal.refunds.title, m.legal.refunds.intro),
     entry('page', '/legal/cookies', m.cookies.page.seoTitle, m.cookies.page.intro),
     entry('page', '/legal/classroom-privacy', m.legal.classroomPrivacy.title, m.legal.classroomPrivacy.intro),
     entry('page', '/legal/school-contract', m.legal.schoolContract.title, m.legal.schoolContract.intro),

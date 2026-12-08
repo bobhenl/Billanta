@@ -69,6 +69,7 @@ const STATIC_ENTRIES: UrlEntry[] = [
   { path: '/legal/terms', changeFrequency: 'yearly', priority: 0.3 },
   { path: '/legal/privacy', changeFrequency: 'yearly', priority: 0.3 },
   { path: '/legal/dpa', changeFrequency: 'yearly', priority: 0.2 },
+  { path: '/legal/refunds', changeFrequency: 'yearly', priority: 0.2 },
   { path: '/legal/cookies', changeFrequency: 'yearly', priority: 0.2 },
   { path: '/legal/classroom-privacy', changeFrequency: 'yearly', priority: 0.2 },
   { path: '/contact', changeFrequency: 'yearly', priority: 0.4 },

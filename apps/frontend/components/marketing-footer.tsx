@@ -69,6 +69,7 @@ export async function MarketingFooter() {
     [
       { href: '/legal/terms', label: t('legal.terms') },
       { href: '/legal/privacy', label: t('legal.privacy') },
+      { href: '/legal/refunds', label: t('legal.refunds') },
       { href: '/legal/dpa', label: t('legal.dpa') },
       { href: '/legal/cookies', label: t('legal.cookies') },
       ...(DISCORD_INVITE_URL ? [{ href: '/contact', label: t('legal.contact') }] : [])

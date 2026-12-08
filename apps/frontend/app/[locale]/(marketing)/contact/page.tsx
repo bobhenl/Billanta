@@ -21,6 +21,7 @@ const HELP_LINKS = [
 const LEGAL_LINKS = [
   { key: 'privacy', href: '/legal/privacy' },
   { key: 'terms', href: '/legal/terms' },
+  { key: 'refunds', href: '/legal/refunds' },
   { key: 'cookies', href: '/legal/cookies' }
 ] as const;
 

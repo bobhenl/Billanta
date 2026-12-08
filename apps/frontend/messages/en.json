@@ -259,6 +259,7 @@
         "cookies": "Cookie Policy",
         "cookieSettings": "Cookie settings",
         "dpa": "Data Processing Agreement",
+        "refunds": "Refund Policy",
         "contact": "Contact",
         "confidential": "Confidential mode and security"
       },
@@ -4729,7 +4730,7 @@
         {
           "title": "Subscription and payments",
           "body": [
-            "Paid plans are paid in advance for the chosen period through a payment gateway (Stripe or GoPay). Subscriptions renew automatically unless cancelled. The user can cancel at any time in settings, effective at the end of the paid period. Unused parts of a period are not refunded.",
+            "Paid plans are paid in advance for the chosen period, by card through a payment provider (Paddle or Stripe) or, where offered, by bank transfer. Subscriptions renew automatically unless cancelled. The user can cancel at any time in settings, effective at the end of the paid period. Unused parts of a period are not refunded, except as set out in the Refund Policy (section 20).",
             "The operator may change the price, in particular due to inflation or changes in costs or in the scope of the service. A change is announced at least 30 days in advance and applies from the next billing period; the price of a period already paid does not change. A user who disagrees may cancel the subscription at the end of the current period.",
             "If a payment is more than 7 days overdue, the operator may switch the account to read-only and export mode. If it is more than 60 days overdue, the operator may terminate the agreement. Data remain available for export under section 13.",
             "The operator may change the scope and limits of the free plan. Free use gives no right to keep any particular feature."
@@ -4797,6 +4798,14 @@
             "Self-referral is not allowed. No reward arises for a business the inviter owns, or for a business that shares a user with the inviter. Each business counts at most once. If the programme is abused, the operator may withdraw the reward and end the user’s participation.",
             "Credits can only be used to pay for Billanta plans. They have no cash value and cannot be paid out or transferred to another business. Credits do not expire while the business’s account exists and lapse when the account is closed.",
             "The operator may change or end the programme. It will announce the change at least 30 days in advance in the app or by email. Credits granted until then can still be used under this section."
+          ]
+        },
+        {
+          "title": "Paddle as reseller and refunds",
+          "body": [
+            "Our order process is conducted by our online reseller Paddle.com. For orders paid in the Paddle checkout, Paddle.com is the Merchant of Record: it sells the subscription to the user, takes the payment, issues the invoice and handles payment questions and refunds. Paddle's Buyer Terms apply to that payment. The use of the service itself is still governed by these terms.",
+            "Payments that do not go through the Paddle checkout (for example a card payment through Stripe or a bank transfer) are made directly to the operator.",
+            "Refunds follow the Refund Policy published on the website, which forms part of these terms."
           ]
         }
       ]
@@ -4997,6 +5006,62 @@
             "After the agreement ends, the processor lets the controller export the data for 30 days. Then, at the controller's choice, it deletes them or returns them as an export, unless the law requires them to be kept. Data are removed from backups within 90 days at the latest.",
             "The processor will give the controller the information needed to show compliance with this agreement. An on-site audit is possible by prior arrangement, at the controller's cost and at most once a year.",
             "The limitation of liability in the Terms (section 10) applies to the parties' liability under this agreement. It does not apply to claims of data subjects under Art. 82 GDPR to the extent they cannot be limited by contract."
+          ]
+        }
+      ]
+    },
+    "refunds": {
+      "title": "Refund Policy",
+      "intro": "When and how you can get your money back for a paid Billanta plan. Orders paid in the Paddle checkout are handled by Paddle.com as reseller and Merchant of Record.",
+      "sections": [
+        {
+          "title": "Who sells and who handles payments",
+          "body": [
+            "Billanta is operated by {operator} (the \"operator\").",
+            "Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for every order paid in the Paddle checkout: it takes the payment, issues the receipt or invoice, and handles payment questions and refunds.",
+            "Payments that do not go through the Paddle checkout (for example a card payment through Stripe or a bank transfer against our proforma invoice) are received by the operator directly, and the operator handles their refunds itself."
+          ]
+        },
+        {
+          "title": "What we refund",
+          "body": [
+            "First payment: within 14 days of the first payment for a paid plan (monthly or yearly) you can ask for a full refund. You do not have to give a reason. This covers everything in that payment, including add-ons ordered together with the plan.",
+            "Yearly renewal: when a yearly plan renews automatically, you can ask for a full refund within 14 days of the renewal payment.",
+            "Monthly renewals are not refunded. You can cancel the subscription at any time and no further payment will be taken.",
+            "One-time packs (for example AI credits or extra documents) are refunded within 14 days of purchase if you have not used any of them yet.",
+            "Payment errors are always refunded in full, whatever the date: a double charge, a charge made after you cancelled in time, or a charge of the wrong amount.",
+            "We do not refund payments in cases of fraud or clear abuse of this policy, such as repeatedly buying and asking for a refund."
+          ]
+        },
+        {
+          "title": "How to ask for a refund",
+          "body": [
+            "If you paid through Paddle: go to paddle.net, find your order by the e-mail you used and choose \"Request refund\", or use the link in the payment confirmation e-mail from Paddle.",
+            "You can also write to us at the e-mail address in section 1, whatever way you paid. Give your company name, the e-mail of your account and the date of the payment. For orders through Paddle we then start the refund in Paddle ourselves.",
+            "The money goes back the same way it came: to the card you paid with, or to the bank account the transfer came from. How soon it shows up depends on your bank or card issuer."
+          ]
+        },
+        {
+          "title": "What happens after a refund",
+          "body": [
+            "A refund ends the paid plan and the account moves to the free plan. Your data stay in the account and you can still export them; the limits of the free plan apply.",
+            "The corrective document for the refund is issued by whoever issued the original one: Paddle for orders through Paddle, the operator for other payments."
+          ]
+        },
+        {
+          "title": "Cancelling a subscription",
+          "body": [
+            "You can cancel at any time on the billing page in settings. For orders through Paddle you can also cancel in the Paddle customer portal. The cancellation takes effect at the end of the paid period: until then the service keeps working and no further payment is taken.",
+            "Unused parts of a period are not refunded, except in the cases in section 2."
+          ]
+        },
+        {
+          "title": "Relation to the Terms of Service and Paddle's terms",
+          "body": [
+            "This policy forms part of the Terms of Service (sections 12 and 20). The rule in the terms that unused parts of a period are not refunded applies with the exceptions set out here.",
+            "For orders through Paddle, Paddle's Buyer Terms and Paddle's refund policy also apply to the payment. This policy does not limit any rights you have under them.",
+            "Billanta is for businesses only, so the statutory consumer right to withdraw from a distance contract does not apply (section 2 of the terms). The refunds in this policy are a voluntary commitment of the operator to all customers.",
+            "The operator may change this policy. A change applies to payments made after it is published."
           ]
         }
       ]
