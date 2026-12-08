@@ -426,6 +426,503 @@
       "strong": "starkt"
     }
   },
+  "legal": {
+    "updated": "Gäller från: 7 december 2026",
+    "operator": "Billanta, Příkop 843/4, 602 00 Brno, Tjeckien, e-post hello@billanta.com",
+    "toc": "Innehåll",
+    "related": "Relaterade dokument",
+    "terms": {
+      "title": "Användarvillkor",
+      "intro": "Villkor för användning av faktureringstjänsten Billanta. Tjänsten är endast avsedd för företag (B2B). Operatörens ansvar är begränsat, se avsnitt 10.",
+      "sections": [
+        {
+          "title": "Operatör och tillämpningsområde",
+          "body": [
+            "Billanta drivs av {operator} (”operatören”).",
+            "Billanta är en webbapplikation (SaaS) för att utfärda fakturor och relaterade dokument, föra register över kunder, betalningar och utgifter samt exportera data. Dessa villkor reglerar förhållandet mellan operatören och var och en som skapar ett konto (”användaren”)."
+          ]
+        },
+        {
+          "title": "Endast för företag (B2B)",
+          "body": [
+            "Tjänsten är uteslutande avsedd för näringsidkare och juridiska personer som använder den i sin näringsverksamhet eller yrkesutövning (§ 420 och följande i den tjeckiska civillagen, lag nr 89/2012 Sb.). Den är inte avsedd för konsumenter.",
+            "Genom att skapa ett konto intygar användaren att hen är minst 18 år och agerar som näringsidkare. Tjänsten är inte avsedd för personer under 18 år, och operatören samlar inte medvetet in deras personuppgifter, utom i klassrumsläget för skolor enligt avsnitt 17. Konsumentskyddsregler, inklusive ångerrätt vid distansavtal, gäller därför inte. Om operatören konstaterar att en användare är konsument får operatören avsluta kontot."
+          ]
+        },
+        {
+          "title": "Konto och säkerhet",
+          "body": [
+            "Användaren ansvarar för att kontouppgifterna är korrekta och för att åtkomsten hålls säker: lösenord, API-nycklar, kopplingar till Telegram eller WhatsApp och token för bankkopplingar. Användaren ansvarar för allt som görs via hens konto eller nycklar.",
+            "Misstänkt missbruk av ett konto ska utan dröjsmål anmälas till operatören."
+          ]
+        },
+        {
+          "title": "Licens och förbjuden användning",
+          "body": [
+            "Under avtalets löptid ger operatören användaren en icke-exklusiv, icke överlåtbar licens att använda tjänsten i användarens verksamhet. Utan operatörens samtycke får tjänsten inte säljas vidare, hyras ut eller göras tillgänglig för någon utanför användarens team, och inte heller kopieras, dekompileras eller bakåtkompileras.",
+            "Det är särskilt förbjudet att: utfärda fiktiva, falska eller bedrägliga dokument; skicka oönskade kommersiella meddelanden via tjänsten; ladda upp innehåll som gör intrång i tredje parts rättigheter eller bryter mot lag; kringgå planers begränsningar eller tekniska begränsningar; skrapa innehåll utanför API:t; belastningstesta eller söka efter sårbarheter i tjänsten utan operatörens skriftliga samtycke; använda tjänsten för penningtvätt, kringgående av sanktioner eller annan olaglig verksamhet.",
+            "Vid överträdelse av detta avsnitt får operatören utan föregående meddelande begränsa eller blockera e-postutskick, API-nycklar eller hela kontot."
+          ]
+        },
+        {
+          "title": "Tjänsten i befintligt skick och tillgänglighet",
+          "body": [
+            "Tjänsten tillhandahålls i befintligt skick och i mån av tillgänglighet. Operatören garanterar inte avbrottsfri eller felfri tillgänglighet, avtalar ingen servicenivå (SLA) och garanterar inte att tjänsten är lämplig för något visst ändamål hos användaren.",
+            "Tjänsten kan avbrytas för underhåll, uppdateringar, avbrott hos leverantörer (hosting, banker, företagsregister, AI-leverantörer, e-post) eller av andra skäl. Ett avbrott, en försening eller förlust av en funktion ger ingen rätt till prisavdrag eller skadestånd om inte operatören uttryckligen anger något annat.",
+            "Otillgänglighet som orsakas av force majeure, avbrott i internet, el eller hos leverantörer, angrepp från tredje part eller planerat underhåll utgör inte avtalsbrott. Operatören utför underhåll utanför kontorstid när det är möjligt och meddelar längre planerade avbrott i förväg i appen eller via e-post.",
+            "Inget i detta avsnitt utesluter rättigheter eller ansvar som enligt lag inte kan uteslutas, se avsnitt 10.",
+            "Användaren bör regelbundet ladda ner eller säkerhetskopiera sina dokument (PDF, ISDOC, exporter, säkerhetskopior till egen lagring). Billanta ersätter inte den lagstadgade arkiveringen av räkenskapsinformation, som är användarens skyldighet."
+          ]
+        },
+        {
+          "title": "Ingen skatte-, redovisnings- eller juridisk rådgivning",
+          "body": [
+            "Billanta är ett verktyg för att skapa dokument. Tips, förvalda momssatser, formuleringar om omvänd skattskyldighet, förifyllda skatteformulär och annat innehåll i appen är endast information och utgör inte skatte-, redovisnings- eller juridisk rådgivning.",
+            "Detsamma gäller kalkylatorerna, guiderna och uppskattningarna av skatter och avgifter på webbplatsen och i appen, och de filer de skapar. Resultaten är grova uppskattningar utan garanti, tar inte hänsyn till alla användarens omständigheter och måste kontrolleras före användning. I den utsträckning lagen tillåter ansvarar operatören inte för förlust som uppstår av beslut som grundar sig på dem.",
+            "Billanta erbjuder inställningar för flera länder (moms- eller försäljningsskattesatser, obligatoriska fakturauppgifter, formuleringar som noteringar om omvänd skattskyldighet, format och skattedatum). Operatören har tagit fram dessa regler, satser och formuleringar från offentliga källor. Ingen skatterådgivare eller redovisningskonsult har granskat dem för något land, inklusive Tjeckien och Slovakien. Användaren måste kontrollera dem mot reglerna i sitt land, själv eller med en sakkunnig, innan hen förlitar sig på dem. Skatteregler ändras, och operatören kan inte garantera att inställningarna för något land alltid är aktuella."
+          ]
+        },
+        {
+          "title": "Ansvar för dokumentens innehåll",
+          "body": [
+            "Användaren ensam ansvarar för att varje dokument hen utfärdar, skickar eller exporterar är korrekt och fullständigt. Det omfattar belopp, momssatser och momsbehandling, kunduppgifter, faktura-, leverans- och förfallodatum, nummerserier och alla uppgifter som krävs enligt moms- och bokföringslagstiftning.",
+            "Detsamma gäller exporter till bokföringsprogram (ISDOC, UBL, Pohoda, Money S3, CSV), siffror till skattedeklarationer och kontrollrapporter för moms, samt e-post och påminnelser som skickas från tjänsten. Användaren måste kontrollera dem före användning.",
+            "Billanta lämnar inte in någon skattedeklaration, rapport eller redovisning till någon myndighet för användarens räkning. Det gäller till exempel momsdeklarationer, kontrollrapporter och periodiska sammanställningar, inlämningar enligt Making Tax Digital (MTD) i Storbritannien, BAS i Australien, GST-deklarationer i Kanada, Nya Zeeland eller Singapore, deklarationer av sales tax i USA och rapporter som krävs enligt regler för e-fakturering (som InvoiceNow i Singapore). Där tjänsten tar fram en fil för en deklaration eller för ett nationellt e-faktureringssystem (till exempel en XML-fil för den tjeckiska eller slovakiska skatteportalen, KSeF i Polen, FatturaPA i Italien eller e-Factura i Rumänien) kontrollerar användaren den och lämnar in den själv. Påminnelser om skattedatum och skattekalendern i appen är endast information. En utebliven eller sen påminnelse ändrar inte användarens tidsfrist.",
+            "Det enda undantaget är ett dokument som användaren själv skickar via en funktion i tjänsten, till exempel en e-faktura som skickas via Peppol-nätverket, även till en offentlig myndighet som kund. Operatören levererar det på användarens instruktion, via sin Peppol-tjänsteleverantör, till den mottagare användaren valt. Om ett lands regler kräver att fakturauppgifter rapporteras till skattemyndigheten som en del av ett sådant utskick förblir användaren ansvarig för innehållet och för att reglerna följs."
+          ]
+        },
+        {
+          "title": "Utkast skapade av AI",
+          "body": [
+            "Fakturor som skapas från ett röstmeddelande, en text eller ett skannat dokument är alltid bara utkast. AI kan ha fel, till exempel om beloppet, kunden eller momssatsen. Genom att klicka på ”Utfärda” tar användaren fullt ansvar för dokumentets innehåll, oavsett hur utkastet skapades."
+          ]
+        },
+        {
+          "title": "Uppgifter från register, banker och andra tjänster",
+          "body": [
+            "Företagsuppgifter hämtas från offentliga register så som de är registrerade där: i Tjeckien och Slovakien från ARES och RPO, i övriga länder från utländska företagsregister (till exempel Companies House i Storbritannien eller det schweiziska UID-registret), GLEIF-databasen och EU:s VIES-system. Växelkurser kommer från officiella källor, som tjeckiska centralbanken, Europeiska centralbanken och andra centralbanker och skattemyndigheter (till exempel schweiziska federala skatteförvaltningen, ESTV). Kontotransaktioner hämtas från banken via ett gränssnitt som användaren har aktiverat (t.ex. Fios API). Operatören garanterar inte att dessa källor är korrekta, fullständiga eller tillgängliga, och inte heller att en betalning matchas mot rätt faktura.",
+            "Billanta gör aldrig betalningar från användarens konto. Bankkopplingar är endast läsande.",
+            "När användaren kopplar tjänsten till tredjepartsplattformar (Telegram, WhatsApp, en bank, Google Drive, en betalningsleverantör, egna webhooks) gäller även deras villkor. Operatören ansvarar inte för ändringar, begränsningar eller nedläggning av dessa tjänster, eller för att en koppling slutar fungera på grund av dem."
+          ]
+        },
+        {
+          "title": "Ansvarsbegränsning",
+          "body": [
+            "I den utsträckning lagen tillåter ansvarar operatören inte för indirekt skada eller följdskada. Det omfattar utebliven vinst, förlust av data eller affärer, böter, sanktionsavgifter, dröjsmålsränta och efterbeskattning, samt förlust som orsakas av avbrott eller otillgänglighet i tjänsten, av leverantörers fel eller av dokumentinnehåll enligt avsnitt 7–9.",
+            "Operatörens sammanlagda ansvar för all förlust som uppstår i samband med tjänsten är begränsat till det belopp användaren faktiskt betalat till operatören för tjänsten under de 3 månader som föregick den händelse som orsakade förlusten. Vid gratis användning är det begränsat till 500 CZK.",
+            "Begränsningen gäller inte skada som orsakats uppsåtligen eller genom grov vårdslöshet, och inte heller skada på en persons naturliga rättigheter (§ 2898 i den tjeckiska civillagen).",
+            "Inget i dessa villkor, inklusive avsnitt 2 och 5 och detta avsnitt, utesluter, begränsar eller ändrar någon rättighet, garanti eller ansvar som inte kan uteslutas, begränsas eller ändras enligt den lag som gäller för användaren. Begränsningarna i detta avsnitt gäller endast i den mån den lagen tillåter.",
+            "Australien: tjänsten kan omfattas av garantier enligt Australian Consumer Law som inte kan uteslutas, även för företag. Dessa villkor utesluter dem inte. Där lagen tillåter är operatörens ansvar för att inte uppfylla en sådan garanti begränsat, efter operatörens val, till att tillhandahålla tjänsten på nytt eller betala kostnaden för att få den tillhandahållen på nytt.",
+            "Nya Zeeland: användaren förvärvar tjänsten i näringsverksamhet, för ett företags ändamål. Parterna är överens om att Consumer Guarantees Act 1993 inte gäller (avsnitt 43 i den lagen) och att detta avtal är skäligt och rimligt.",
+            "Storbritannien: undantagen och begränsningarna i dessa villkor gäller endast i den mån de är skäliga enligt Unfair Contract Terms Act 1977. Inget i dessa villkor begränsar ansvar för dödsfall eller personskada som orsakats av vårdslöshet, eller för bedrägeri.",
+            "Användaren ska ersätta operatören för skada och skäliga kostnader (inklusive advokatkostnader) som uppstår av anspråk från tredje part avseende dokument, meddelanden eller data som användaren laddat upp till eller skickat från tjänsten, eller avseende överträdelse av avsnitt 4, utom när skadan orsakats av operatören.",
+            "Skadeståndsanspråk mot operatören omfattas av en preskriptionstid på ett år (§ 630 i den tjeckiska civillagen).",
+            "Användaren intygar att hen har läst och förstått detta avsnitt och uttryckligen godtar det. Hen anser att takbeloppet är skäligt med hänsyn till tjänstens pris."
+          ]
+        },
+        {
+          "title": "API, webhooks och integrationer",
+          "body": [
+            "API:t är avsett för att koppla användarens egna system. Operatören får sätta gränser för antal anrop per plan och tillfälligt begränsa eller återkalla en API-nyckel vars användning äventyrar tjänstens stabilitet eller bryter mot dessa villkor.",
+            "Operatören får utöka och ändra API:t. Att en API-version tas ur bruk eller att en bakåtinkompatibel ändring görs meddelas minst 30 dagar i förväg, utom ändringar som krävs av säkerhetsskäl.",
+            "Användaren ansvarar för att skydda API-nycklar, för webhooks måladresser och för behandlingen av data som lämnar tjänsten via API:t eller webhooks."
+          ]
+        },
+        {
+          "title": "Abonnemang och betalningar",
+          "body": [
+            "Betalda planer betalas i förskott för den valda perioden, med kort via en betalningsleverantör (Paddle eller Stripe) eller, där det erbjuds, med banköverföring. Abonnemang förnyas automatiskt om de inte sägs upp. Användaren kan när som helst säga upp i inställningarna, med verkan vid slutet av den betalda perioden. Outnyttjade delar av en period återbetalas inte, utom enligt återbetalningspolicyn (avsnitt 20).",
+            "Operatören får ändra priset, särskilt på grund av inflation eller förändrade kostnader eller förändrad omfattning av tjänsten. En ändring meddelas minst 30 dagar i förväg och gäller från nästa faktureringsperiod; priset för en redan betald period ändras inte. En användare som inte godtar ändringen kan säga upp abonnemanget till slutet av den aktuella perioden.",
+            "Om en betalning är mer än 7 dagar försenad får operatören ställa kontot i läge för endast läsning och export. Om den är mer än 60 dagar försenad får operatören säga upp avtalet. Data förblir tillgängliga för export enligt avsnitt 13.",
+            "Operatören får ändra gratisplanens omfattning och begränsningar. Gratis användning ger ingen rätt att behålla någon viss funktion."
+          ]
+        },
+        {
+          "title": "Användarens data och avslut",
+          "body": [
+            "Data som användaren lägger in i tjänsten tillhör användaren, som när som helst kan exportera dem. Operatören behandlar personuppgifter om användarens kunder som personuppgiftsbiträde enligt personuppgiftsbiträdesavtalet (DPA), som utgör en del av dessa villkor.",
+            "Användaren kan när som helst avsluta kontot. Operatören får stänga av eller avsluta ett konto vid brott mot dessa villkor, missbruk av tjänsten eller försenad betalning enligt avsnitt 12, och meddelar det i förväg via e-post utom i brådskande fall. Efter avslut förblir data tillgängliga för export i 30 dagar, därefter raderas de (från säkerhetskopior senast inom 90 dagar) om inte lagen kräver något annat.",
+            "Innan kontot avslutas måste användaren exportera de dokument hen är skyldig att arkivera (skattehandlingar vanligen i 10 år). När exportperioden har löpt ut kan operatören inte återställa dem. Återställning av data som användaren själv har raderat garanteras inte.",
+            "Byte av leverantör (EU:s dataförordning). Användaren kan när som helst byta till en annan leverantör eller flytta sina data till egna system (förordning (EU) 2023/2854). Det räcker med ett e-postmeddelande till operatören. Uppsägningstiden är högst 2 månader, och bytet kan påbörjas tidigare om användaren vill.",
+            "Efter uppsägningstiden följer en övergångsperiod på 30 dagar. Under den fortsätter tjänsten att fungera, användaren kan exportera alla sina data och operatören ger skälig hjälp med flytten. Kontot avslutas därefter och data förblir tillgängliga för export i ytterligare 30 dagar, enligt ovan. Operatören tar ingen avgift för byte eller för export av data.",
+            "Användaren kan exportera: dokument som PDF, ISDOC och UBL (och XRechnung eller ZUGFeRD där tjänsten erbjuder dem), fakturor och utgifter som CSV, filer för bokföringsprogrammen Pohoda och Money S3 (i planer som omfattar dem) och en fullständig säkerhetskopia av alla företagets data som SQLite-databas eller JSON-fil, tillgänglig i alla planer, som nedladdning eller till användarens egen lagring. Detta omfattar alla data som användaren och hens team har lagt in i eller skapat i tjänsten, men inte operatörens interna data som säkerhetsloggar.",
+            "Operatören får avsluta ett gratiskonto som ingen har loggat in på på mer än 12 månader, efter en varning via e-post minst 30 dagar i förväg."
+          ]
+        },
+        {
+          "title": "Användarinnehåll och anmälan av olagligt innehåll",
+          "body": [
+            "Den gemensamma kontaktpunkten för användare och för EU-medlemsstaters myndigheter och Europeiska kommissionen enligt förordning (EU) 2022/2065 (förordningen om digitala tjänster, DSA) är operatörens e-postadress som anges i avsnitt 1. Du kan skriva på tjeckiska, slovakiska eller engelska.",
+            "Användare ansvarar för det innehåll de publicerar via tjänsten (publik företagsprofil, kundportal med fakturor, bilagor, logotyp). Vem som helst kan anmäla innehåll som hen anser vara olagligt via e-post eller, för en publik faktura, med länken ”Anmäl ett misstänkt dokument”. En anmälan bör ange skälet, innehållets exakta adress (URL), anmälarens namn och e-post samt ett intygande om att den görs i god tro.",
+            "Vi granskar anmälningar utan onödigt dröjsmål, bekräftar mottagandet till anmälaren och meddelar resultatet. Om vi tar bort eller spärrar innehåll talar vi om för användaren varför och hur beslutet kan bestridas (genom att svara på vårt e-postmeddelande). Upprepat eller uppenbart olagligt innehåll kan leda till att kontot stängs av enligt avsnitt 4."
+          ]
+        },
+        {
+          "title": "Ändringar av dessa villkor",
+          "body": [
+            "Operatören får ändra dessa villkor. Operatören meddelar varje väsentlig ändring via e-post minst 30 dagar i förväg. Användaren kan säga upp avtalet innan ändringen träder i kraft. Fortsatt användning efter det datumet innebär att användaren godtar ändringen.",
+            "Meddelanden enligt dessa villkor skickas till kontots e-postadress och anses ha mottagits samma dag som de skickas. Användaren ansvarar för att hålla kontots e-postadress aktuell."
+          ]
+        },
+        {
+          "title": "Tillämplig lag och tvister",
+          "body": [
+            "Avtalet regleras av tjeckisk rätt, med undantag för lagvalsregler och FN:s konvention om avtal om internationella köp av varor. Tvister avgörs av den tjeckiska domstol som är behörig för operatörens säte.",
+            "Operatören får överlåta avtalet till en efterträdare som tar över driften av tjänsten; användaren samtycker till detta i förväg och kommer att underrättas.",
+            "Villkoren ges ut på flera språk. För användare etablerade i Tjeckien eller Slovakien gäller den tjeckiska versionen vid motstridighet. För alla övriga användare är den engelska versionen bindande och övriga språkversioner är översättningar endast för information.",
+            "Om någon bestämmelse är ogiltig förblir övriga bestämmelser i kraft."
+          ]
+        },
+        {
+          "title": "Klassrumsläge (skolor)",
+          "body": [
+            "Som undantag från avsnitt 2 erbjuder operatören skolor ett separat klassrumsläge för undervisning. En klass läggs upp av en lärare som operatören har verifierat, och elever under 18 år får gå med i den. Elever är inte användare enligt dessa villkor och skapar inget eget konto med e-post och lösenord.",
+            "Elever går med i en klass med endast klasskoden och ett smeknamn, utan e-post. De arbetar i övningsföretag med påhittade uppgifter, AI-funktioner är avstängda i klasser och dokumenten har en vattenstämpel för övningsdokument. De är inte skattehandlingar, och klassrumsläget får inte användas för verklig affärsverksamhet.",
+            "För elevers personuppgifter är skolan, genom läraren, personuppgiftsansvarig och operatören endast personuppgiftsbiträde enligt ett separat personuppgiftsbiträdesavtal för skolor. Läraren intygar att hen får företräda skolan och uppmanar eleverna att inte ange verkliga personuppgifter.",
+            "En klass övningsföretag är skrivskyddade i 30 dagar efter att klassen avslutats och raderas sedan. En elev som läraren tar bort från klassen raderas direkt. Klassrumsläget är gratis."
+          ]
+        },
+        {
+          "title": "Raden ”Made with Billanta”",
+          "body": [
+            "Dokument som utfärdas i tjänsten har en kort rad i sidfoten, ”Made with Billanta” (”Vystaveno v aplikaci Billanta” på tjeckiska, ”Vystavené v aplikácii Billanta” på slovakiska), med en länk till Billantas webbplats. Den visas i PDF-filen, i e-post med dokument och påminnelser och på dokumentets sida online.",
+            "Länken innehåller utfärdarens värvningskod, så att ett företag som registrerar sig via den räknas i värvningsprogrammet enligt avsnitt 19. Den innehåller inga uppgifter om kunden eller dokumentet.",
+            "I gratisplanen visas raden alltid. I en betald plan och under en provperiod kan användaren stänga av den i Inställningar under fakturor. När den betalda planen upphör visas raden igen. Dokument som skapas med publika verktyg utan konto (som påminnelsegeneratorn) har den alltid."
+          ]
+        },
+        {
+          "title": "Värvnings- och partnerprogram",
+          "body": [
+            "Användare kan bjuda in andra företag med sin inbjudningslänk. Ett nytt företag som registrerar sig via den får välkomstkrediter. Den inbjudande får lika många krediter som det nya företaget betalar, exklusive moms, för sin första planbetalning, upp till det belopp som visas i appen. De aktuella belöningarna visas alltid på sidan för värvning i appen. 1 kredit motsvarar 1 CZK.",
+            "Belöningen krediteras efter det nya företagets andra månadsbetalning, eller 30 dagar efter den första betalningen för en årsplan eller förbetald plan. Om det nya företaget återbetalar eller avbryter betalningen innan dess uppstår ingen belöning.",
+            "Partnerprogrammet för redovisningskonsulter och redovisningsbyråer fungerar på samma sätt. Det är endast för redovisningskonsulter vars post i katalogen över redovisningskonsulter operatören har godkänt.",
+            "Självvärvning är inte tillåten. Ingen belöning uppstår för ett företag som den inbjudande äger, eller för ett företag som delar en användare med den inbjudande. Varje företag räknas högst en gång. Vid missbruk av programmet får operatören dra tillbaka belöningen och avsluta användarens deltagande.",
+            "Krediter kan endast användas för att betala för Billantas planer. De har inget kontantvärde och kan inte betalas ut eller överföras till ett annat företag. Krediter förfaller inte så länge företagets konto finns och upphör när kontot avslutas.",
+            "Operatören får ändra eller avsluta programmet. Operatören meddelar ändringen minst 30 dagar i förväg i appen eller via e-post. Krediter som beviljats fram till dess kan fortfarande användas enligt detta avsnitt."
+          ]
+        },
+        {
+          "title": "Paddle som återförsäljare och återbetalningar",
+          "body": [
+            "Vår beställningsprocess hanteras av vår återförsäljare online Paddle.com. För beställningar som betalas i Paddles kassa är Paddle.com Merchant of Record: Paddle säljer abonnemanget till användaren, tar emot betalningen, utfärdar fakturan och hanterar frågor om betalningar och återbetalningar. Paddles köparvillkor (Buyer Terms) gäller för den betalningen. Användningen av själva tjänsten regleras fortfarande av dessa villkor.",
+            "Betalningar som inte går via Paddles kassa (till exempel en kortbetalning via Stripe eller en banköverföring) görs direkt till operatören.",
+            "Återbetalningar följer den återbetalningspolicy som publiceras på webbplatsen och som utgör en del av dessa villkor."
+          ]
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Integritetspolicy",
+      "intro": "Hur Billanta behandlar personuppgifter om kontoanvändare, besökare på webbplatsen och de kunder som anges på fakturor (GDPR).",
+      "sections": [
+        {
+          "title": "Personuppgiftsansvarig och personuppgiftsbiträde",
+          "body": [
+            "Personuppgiftsansvarig för personuppgifter om kontoanvändare och besökare på webbplatsen är {operator}.",
+            "För kunduppgifter som användare lägger in i tjänsten (kontakter, fakturor) är användaren personuppgiftsansvarig och Billanta endast personuppgiftsbiträde enligt personuppgiftsbiträdesavtalet (DPA).",
+            "För elever i klassrumsläget är skolan personuppgiftsansvarig, se avsnitt 16."
+          ]
+        },
+        {
+          "title": "Vad vi behandlar",
+          "body": [
+            "Kontouppgifter: namn, e-post, lösenordshash eller identitet för inloggning med Google, roll i teamet, inställningar.",
+            "Företags- och faktureringsuppgifter: företagsnamn, organisationsnummer, momsregistreringsnummer, adress, bankkonto, logotyp, utfärdade dokument, betalningar, utgifter.",
+            "Kunduppgifter i dokument: namn, organisationsnummer, momsregistreringsnummer, adresser, kontaktpersoners e-postadresser och telefonnummer.",
+            "Tekniska uppgifter: IP-adress, webbläsartyp, inloggningsposter och säkerhetsloggar. Analys endast med samtycke; se avsnitt 7.",
+            "När AI-funktioner används: de röstmeddelanden, texter och foton av dokument som användaren skickar för behandling."
+          ]
+        },
+        {
+          "title": "Ändamål och rättslig grund",
+          "body": [
+            "Tillhandahållande av tjänsten enligt avtalet (art. 6.1 b GDPR).",
+            "Rättsliga förpliktelser, särskilt bokföring och skatt. Uppgifter om betalningar för abonnemang sparas i 10 år (art. 6.1 c).",
+            "Berättigat intresse: tjänstens säkerhet, förebyggande av missbruk och hävdande av anspråk (art. 6.1 f).",
+            "Samtycke: analyscookies i de regioner där det krävs (art. 6.1 a); samtycket kan återkallas när som helst. I övriga regioner vårt berättigade intresse av att förbättra webbplatsen (art. 6.1 f), som du när som helst kan invända mot genom att stänga av analys i cookieinställningarna.",
+            "Vi behöver kontouppgifterna för att ingå och fullgöra avtalet. Utan dem kan inget konto skapas. Det förekommer inget automatiserat beslutsfattande eller profilering med rättsliga följder för dig. Operatören har inte utsett något dataskyddsombud eftersom GDPR inte kräver det."
+          ]
+        },
+        {
+          "title": "Personuppgiftsbiträden och mottagare",
+          "body": [
+            "Hosting och databas: OVHcloud (OVH Hosting Inc.), en virtuell server i ett datacenter i Kanada. Kanada omfattas av ett beslut om adekvat skyddsnivå från Europeiska kommissionen, se avsnitt 5.",
+            "Resend: utskick av e-post (fakturor, påminnelser, kontoverifiering).",
+            "Stripe och GoPay: betalningar för abonnemang. Kortuppgifter behandlas endast av dessa betalningsleverantörer; Billanta ser dem aldrig.",
+            "Anthropic: AI-utkast till fakturor från text och bilder. OpenAI: transkribering av röstmeddelanden till text. Båda endast när användaren använder en AI-funktion.",
+            "Google: inloggning med Google och säkerhetskopior till användarens egen Google Drive, endast om användaren slår på dem.",
+            "Telegram och Meta (WhatsApp): endast om användaren kopplar sitt konto till en chattapp.",
+            "Microsoft (Clarity): analys på publika sidor (endast med samtycke där det krävs).",
+            "Umami (på vår egen server): anonym besöksstatistik för de publika sidorna, utan cookies.",
+            "Google (Google Ireland Ltd. och Google LLC, Google Analytics): besöksstatistik för publika sidor (endast med samtycke där det krävs).",
+            "Utöver detta går uppgifter bara dit användaren skickar dem: till användarens bank eller PayPal via en koppling som användaren har aktiverat (Fio, PSD2 via Enable Banking, PayPal), användarens egna webhooks och lagring för säkerhetskopior, samt e-post till användarens kunder. Sökningar i offentliga register (ARES, RPO, VIES och utländska register som Companies House eller det schweiziska UID-registret) innehåller endast det organisationsnummer, momsregistreringsnummer eller företagsnamn som söks.",
+            "Förteckningen över personuppgiftsbiträden i detta avsnitt gäller per det ikraftträdandedatum som anges ovan. Vi meddelar ändringar enligt personuppgiftsbiträdesavtalet."
+          ]
+        },
+        {
+          "title": "Överföringar utanför EU",
+          "body": [
+            "Servern som kör appen och databasen finns i Kanada. Den överföringen grundar sig på Europeiska kommissionens beslut om adekvat skyddsnivå för Kanada (2002/2/EG, art. 45 GDPR).",
+            "Vissa personuppgiftsbiträden (Anthropic, OpenAI, Stripe, Microsoft, Google, Resend) kan behandla uppgifter i USA. Överföringar grundar sig på EU–US Data Privacy Framework där mottagaren är certifierad, och annars på Europeiska kommissionens standardavtalsklausuler (art. 46 GDPR)."
+          ]
+        },
+        {
+          "title": "Lagringstid",
+          "body": [
+            "Kontouppgifter sparas så länge kontot finns och i 30 dagar efter att det avslutats. De raderas sedan, utom uppgifter som vi enligt lag måste spara (t.ex. uppgifter om betalningar för abonnemang i 10 år). De tas bort från säkerhetskopior senast inom 90 dagar. Ett gratiskonto som ingen har loggat in på på mer än 12 månader kan avslutas efter föregående meddelande.",
+            "Användarens dokument finns kvar i kontot tills användaren raderar dem eller avslutar kontot. Användaren ansvarar för att arkivera dem under den lagstadgade tiden.",
+            "Operatören arkiverar inte röstmeddelanden och bilder som skickats till AI-tjänsten efter behandlingen; endast det resulterande fakturautkastet sparas. AI-leverantörer kan spara dem en kort tid enligt sina egna villkor (t.ex. för övervakning av missbruk) och använder dem inte för att träna modeller.",
+            "Säkerhetsloggar sparas i högst 12 månader."
+          ]
+        },
+        {
+          "title": "Cookies och analys",
+          "body": [
+            "Nödvändiga cookies (inloggning, språk, cookieval) används alltid. Analyscookies (Microsoft Clarity och Google Analytics) används endast på publika sidor, aldrig i själva faktureringsappen, och endast med samtycke i EU/EES och andra regioner där lagen kräver det. Om webbläsaren skickar en Global Privacy Control-signal behandlar vi det som att analys avböjs. Se cookiepolicyn för detaljer. Vi mäter också besök på de publika sidorna med Umami på vår egen server. Den använder inga cookies och sparar inga IP-adresser, så den körs utan samtycke."
+          ]
+        },
+        {
+          "title": "Dina rättigheter",
+          "body": [
+            "Du har rätt till tillgång, rättelse, radering, begränsning av behandling och dataportabilitet, samt rätt att invända mot behandling som grundar sig på berättigat intresse. Du kan när som helst återkalla ditt samtycke.",
+            "Skicka begäranden till hello@billanta.com. Vi svarar inom en månad. Du kan lämna in ett klagomål till den tjeckiska dataskyddsmyndigheten (www.uoou.cz) eller tillsynsmyndigheten i ditt land."
+          ]
+        },
+        {
+          "title": "Säkerhet",
+          "body": [
+            "Uppgifter krypteras under överföring (TLS). Varje företags data är isolerade i databasen (säkerhet på radnivå). Känsliga nycklar (banktoken, AI-nycklar, konfigurationer för säkerhetskopior) lagras krypterade. Åtkomst till produktionsdata är begränsad till de personer som behöver den."
+          ]
+        },
+        {
+          "title": "Säkerhetskopior",
+          "body": [
+            "Vi säkerhetskopierar tjänstens hela databas varje natt. Säkerhetskopian krypteras på servern med verktyget age med en publik nyckel. Den privata nyckel som öppnar säkerhetskopian finns inte på servern; operatören förvarar den offline. De krypterade säkerhetskopiorna lagras på tjänstens server och skickas inte någon annanstans. Vi raderar dem senast efter 90 dagar (avsnitt 6).",
+            "Separat kan ett företag slå på säkerhetskopior av sina egna data: till sin egen Google Drive, till sin egen SFTP-server, via en webhook eller som nedladdning. Dessa säkerhetskopior går endast dit användaren ställer in, och användaren kan kryptera dem med en egen age-nyckel eller en lösenfras. På Google Drive kommer Billanta endast åt de filer som Billanta har skapat. Användaren ansvarar för den lagring hen väljer."
+          ]
+        },
+        {
+          "title": "Nyhetsbrev",
+          "body": [
+            "Vi skickar nyhetsbrevet endast till personer som anmäler sig och bekräftar via en länk i ett e-postmeddelande (dubbel opt-in). Obekräftade anmälningar raderas inom 30 dagar.",
+            "Vi sparar e-postadress, språk, land, valda ämnen, var du anmälde dig, samtyckets lydelse och tidpunkterna för anmälan och bekräftelse. Den rättsliga grunden är samtycke (art. 6.1 a GDPR).",
+            "Du kan när som helst avregistrera dig med ett klick i sidfoten i varje utskick. Därefter skickar vi inget mer och sparar endast en uppgift om samtycket och avregistreringen, så att vi kan visa att vi skrev till dig på laglig grund."
+          ]
+        },
+        {
+          "title": "Var nya användare kommer ifrån",
+          "body": [
+            "När du kommer till webbplatsen via en länk med kampanjparametrar (utm) eller från en annan webbplats sparar vi besökets källa i cookien billanta_src i 90 dagar: utm-parametrarna, endast domänen för den hänvisande webbplatsen (ingen sökväg eller frågesträng), den första sidan du besökte och tidpunkten. Om du sedan skapar ett konto sparar vi detta med kontot så att vi vet vilka kanaler som ger oss användare.",
+            "Vi sätter denna cookie endast om du har tillåtit analyscookies. Den rättsliga grunden är samtycke (art. 6.1 a GDPR)."
+          ]
+        },
+        {
+          "title": "Värvningsprogram",
+          "body": [
+            "När du kommer via en inbjudningslänk sparar vi den inbjudandes kod i cookien billanta_ref i 30 dagar så att inbjudan räknas när du registrerar dig.",
+            "För företaget registrerar vi sedan vem som bjöd in det, när det registrerade sig, när och hur mycket det betalade för en plan, belöningens status och kreditrörelser. Syftet är att bevilja belöningar och förhindra missbruk av programmet (avtal och berättigat intresse, art. 6.1 b och f GDPR).",
+            "Den inbjudande ser inte det inbjudna företagets namn eller uppgifter, endast ett löpnummer, om det betalar och hur många krediter hen fått för det."
+          ]
+        },
+        {
+          "title": "Offentliga kataloger",
+          "body": [
+            "Företagskatalog: ett företag visas i den endast om det slår på sin publika profil och, i den, katalogposten (avstängd som standard). Posten visar företagsnamn, en kort beskrivning, bransch, ort, land, logotyp, och staden endast om företaget visar sin adress i profilen. Katalogen visar aldrig organisationsnummer, e-post eller telefon.",
+            "Katalog över redovisningskonsulter: redovisningskonsulten eller redovisningsbyrån skickar själv in posten, och den publiceras först efter att operatören har godkänt den. Den visar namn, beskrivning, regioner, om de arbetar på distans, tjänster, språk, ett riktpris, en kontaktadress eller webbplats, och en länk till den publika profilen om den är påslagen.",
+            "Vi publicerar båda posterna på företagets begäran, och företaget kan när som helst redigera, stänga av eller dra tillbaka dem."
+          ]
+        },
+        {
+          "title": "Kontakt med affärspartner",
+          "body": [
+            "Vi kontaktar möjliga partner (hostingleverantörer, e-handelsplattformar, byråer, serveroperatörer och kreatörer som driver företag) en och en, manuellt. Vi använder endast en kontaktuppgift som personen eller företaget har publicerat för affärer eller samarbete, till exempel på sin webbplats eller sin profil i sociala medier. Vi köper inga kontaktlistor och samlar inte in kontaktuppgifter i stor skala.",
+            "Vi sparar namnet, den publicerade kontaktuppgiften, var vi hittade den, datumet och samtalets förlopp. Den rättsliga grunden är vårt berättigade intresse av att inleda en affärsrelation (art. 6.1 f GDPR).",
+            "Om du svarar att du inte är intresserad, eller invänder mot behandlingen, kontaktar vi dig inte igen. Vi sparar endast namnet med en notering om ”kontakta inte” så att det inte händer igen. Kontakter som inte ledde till ett partnerskap raderas senast inom 6 månader."
+          ]
+        },
+        {
+          "title": "Klassrumsläge",
+          "body": [
+            "I klassrumsläget är skolan personuppgiftsansvarig för elevernas personuppgifter, genom den lärare som lägger upp klassen. Operatören är endast personuppgiftsbiträde enligt skolans personuppgiftsbiträdesavtal, som vi kommer att publicera på sidan Avtal för skolor.",
+            "Elever går med i en klass med endast klasskoden och ett smeknamn, utan e-post eller lösenord. Vi sparar smeknamnet, innehållet i övningsföretaget med påhittade uppgifter, den personliga koden för att komma tillbaka (krypterad och som hash) och tekniska uppgifter som behövs för att driva tjänsten och förhindra missbruk. AI-funktioner är avstängda och elevernas sidor har ingen analys.",
+            "En klass övningsföretag raderas 30 dagar efter att klassen avslutats, och en elev som läraren tar bort raderas direkt. Ett förenklat integritetsmeddelande för klassrummet är avsett för elever och föräldrar. Begäranden om elevers uppgifter hanteras av skolan.",
+            "Lärares uppgifter (namn, e-post, skola, ämne) behandlas av operatören som personuppgiftsansvarig enligt denna policy, för att verifiera lärare och driva deras konton."
+          ]
+        },
+        {
+          "title": "Användare i Storbritannien, Schweiz och andra länder",
+          "body": [
+            "Denna policy gäller användare och besökare från alla länder. Där lagen i ditt land ger dig fler rättigheter respekterar vi dem. Skicka alla begäranden till hello@billanta.com.",
+            "Storbritannien: vi behandlar även dina uppgifter enligt UK GDPR och Data Protection Act 2018. Du har de rättigheter som anges i avsnitt 8 och kan klaga till Information Commissioner’s Office (ICO, ico.org.uk). Brittisk lag erkänner också att Kanada har adekvat skyddsnivå. Överföringar till USA grundar sig på UK Extension to the EU–US Data Privacy Framework där mottagaren är certifierad, och annars på standardavtalsklausuler med UK Addendum.",
+            "Schweiz: den schweiziska dataskyddslagen (FADP) gäller också. Du kan klaga till Federal Data Protection and Information Commissioner (FDPIC, edoeb.admin.ch). Uppgifter går till Kanada och USA (avsnitt 4 och 5). Schweiz erkänner att Kanada har adekvat skyddsnivå. Överföringar till USA grundar sig på Swiss–US Data Privacy Framework där mottagaren är certifierad, och annars på standardavtalsklausuler anpassade för schweizisk rätt. I Liechtenstein gäller GDPR direkt och tillsynsmyndighet är Datenschutzstelle Liechtenstein (datenschutzstelle.li).",
+            "Nya Zeeland: Privacy Act 2020 gäller också. Om en integritetsincident inträffar som har orsakat eller sannolikt kan orsaka allvarlig skada underrättar vi Privacy Commissioner och de berörda så snart det är praktiskt möjligt. Du kan klaga till Privacy Commissioner (privacy.org.nz).",
+            "Kanada: vi hanterar dina personuppgifter i enlighet med PIPEDA. Den som ansvarar för efterlevnaden är den operatör som anges i avsnitt 1, nåbar på hello@billanta.com. Vi rapporterar incidenter som medför en verklig risk för betydande skada till Privacy Commissioner of Canada och underrättar de berörda. Du kan klaga till Office of the Privacy Commissioner of Canada (priv.gc.ca).",
+            "Singapore: vår kontakt för dataskydd enligt Personal Data Protection Act 2012 (PDPA) är den operatör som anges i avsnitt 1, nåbar på hello@billanta.com. Du kan också kontakta Personal Data Protection Commission (pdpc.gov.sg)."
+          ]
+        }
+      ]
+    },
+    "dpa": {
+      "title": "Personuppgiftsbiträdesavtal (DPA)",
+      "intro": "Avtal om behandling av personuppgifter enligt art. 28 GDPR mellan användaren (personuppgiftsansvarig) och operatören (personuppgiftsbiträde), en del av användarvillkoren.",
+      "sections": [
+        {
+          "title": "Parter och föremål",
+          "body": [
+            "Personuppgiftsansvarig är användaren av Billanta. Personuppgiftsbiträde är {operator}.",
+            "Personuppgiftsbiträdet behandlar de personuppgifter som den personuppgiftsansvarige lägger in i tjänsten endast i den mån det behövs för att tillhandahålla tjänsten enligt användarvillkoren, och så länge de gäller."
+          ]
+        },
+        {
+          "title": "Behandlingens art, ändamål och omfattning",
+          "body": [
+            "Ändamål: att utfärda och skicka dokument, föra register över kontakter, betalningar och utgifter, exportera och säkerhetskopiera data samt AI-utkast till dokument om den personuppgiftsansvarige använder dem.",
+            "Registrerade: den personuppgiftsansvariges kunder och leverantörer och deras kontaktpersoner samt medlemmar i den personuppgiftsansvariges team.",
+            "Kategorier av uppgifter: identifierings- och kontaktuppgifter (namn, företag, organisationsnummer, momsregistreringsnummer, adress, e-post, telefon), betalnings- och faktureringsuppgifter inklusive bankkontonummer och kontotransaktioner och, där den personuppgiftsansvarige använder AI-funktioner, röstmeddelanden, texter och foton av dokument. Särskilda kategorier av uppgifter (art. 9 GDPR) behandlas inte och den personuppgiftsansvarige bör inte ladda upp sådana."
+          ]
+        },
+        {
+          "title": "Personuppgiftsbiträdets skyldigheter",
+          "body": [
+            "Behandla uppgifter endast enligt den personuppgiftsansvariges dokumenterade instruktioner. Den personuppgiftsansvariges konfiguration och användning av tjänsten räknas som instruktioner.",
+            "Omedelbart informera den personuppgiftsansvarige om en instruktion enligt biträdets uppfattning strider mot GDPR eller annan dataskyddslagstiftning.",
+            "Överföra uppgifter till tredjeländer endast i enlighet med den personuppgiftsansvariges instruktioner och kapitel V i GDPR, enligt beskrivningen i integritetspolicyn (avsnitt 5).",
+            "Se till att alla som har tillgång till uppgifterna omfattas av tystnadsplikt.",
+            "Vidta lämpliga tekniska och organisatoriska åtgärder enligt art. 32 GDPR: kryptering under överföring, isolering av varje personuppgiftsansvarigs data, krypterad lagring av nycklar, åtkomstkontroll och säkerhetskopior.",
+            "Hjälpa den personuppgiftsansvarige att hantera begäranden från registrerade och att fullgöra sina skyldigheter enligt art. 32–36 GDPR.",
+            "Underrätta den personuppgiftsansvarige om en personuppgiftsincident utan onödigt dröjsmål, och senast inom 48 timmar efter att ha fått kännedom om den."
+          ]
+        },
+        {
+          "title": "Underbiträden",
+          "body": [
+            "Den personuppgiftsansvarige ger ett allmänt tillstånd att anlita de underbiträden som anges i integritetspolicyn (avsnitt 4).",
+            "Personuppgiftsbiträdet informerar den personuppgiftsansvarige om varje planerad ändring via e-post minst 14 dagar i förväg. Den personuppgiftsansvarige kan invända på rimliga grunder eller säga upp avtalet. Personuppgiftsbiträdet ålägger sina underbiträden samma skyldigheter avseende dataskydd.",
+            "Vid en brådskande ändring av säkerhets- eller driftskäl får personuppgiftsbiträdet anlita ett nytt underbiträde omedelbart och informera den personuppgiftsansvarige utan onödigt dröjsmål. Personuppgiftsbiträdet förblir fullt ansvarigt gentemot den personuppgiftsansvarige för att underbiträdena fullgör sina skyldigheter (art. 28.4 GDPR)."
+          ]
+        },
+        {
+          "title": "Upphörande, radering och granskning",
+          "body": [
+            "När avtalet upphör låter personuppgiftsbiträdet den personuppgiftsansvarige exportera uppgifterna i 30 dagar. Därefter, efter den personuppgiftsansvariges val, raderas de eller lämnas tillbaka som en export, om inte lagen kräver att de sparas. Uppgifterna tas bort från säkerhetskopior senast inom 90 dagar.",
+            "Personuppgiftsbiträdet ger den personuppgiftsansvarige den information som behövs för att visa att detta avtal efterlevs. En granskning på plats är möjlig efter överenskommelse i förväg, på den personuppgiftsansvariges bekostnad och högst en gång per år.",
+            "Ansvarsbegränsningen i villkoren (avsnitt 10) gäller för parternas ansvar enligt detta avtal. Den gäller inte för registrerades anspråk enligt art. 82 GDPR i den mån de inte kan begränsas genom avtal."
+          ]
+        }
+      ]
+    },
+    "refunds": {
+      "title": "Återbetalningspolicy",
+      "intro": "När och hur du kan få tillbaka pengarna för en betald plan i Billanta. Beställningar som betalats i Paddles kassa hanteras av Paddle.com som återförsäljare och Merchant of Record.",
+      "sections": [
+        {
+          "title": "Vem som säljer och vem som hanterar betalningar",
+          "body": [
+            "Billanta drivs av {operator} (”operatören”).",
+            "Vår beställningsprocess hanteras av vår återförsäljare online Paddle.com. Paddle.com är Merchant of Record för varje beställning som betalas i Paddles kassa: Paddle tar emot betalningen, utfärdar kvittot eller fakturan och hanterar frågor om betalningar och återbetalningar.",
+            "Betalningar som inte går via Paddles kassa (till exempel en kortbetalning via Stripe eller en banköverföring mot vår förskottsfaktura) tas emot direkt av operatören, och operatören hanterar själv återbetalningen av dem."
+          ]
+        },
+        {
+          "title": "Vad vi återbetalar",
+          "body": [
+            "Första betalningen: inom 14 dagar från den första betalningen för en betald plan (månads- eller årsplan) kan du begära full återbetalning. Du behöver inte ange något skäl. Det omfattar allt i den betalningen, inklusive tillägg som beställts tillsammans med planen.",
+            "Förnyelser av månads- och årsplaner återbetalas inte. Du kan när som helst säga upp abonnemanget, och ingen ytterligare betalning dras.",
+            "Engångspaket (till exempel AI-krediter eller extra dokument) återbetalas inom 14 dagar från köpet om du inte har använt något av dem än.",
+            "Betalningsfel återbetalas alltid i sin helhet, oavsett datum: en dubbel debitering, en debitering efter att du sagt upp i tid eller en debitering av fel belopp.",
+            "Vi återbetalar inte betalningar vid bedrägeri eller uppenbart missbruk av denna policy, till exempel upprepade köp följda av begäran om återbetalning."
+          ]
+        },
+        {
+          "title": "Så begär du återbetalning",
+          "body": [
+            "Om du betalade via Paddle: gå till paddle.net, hitta din beställning med den e-postadress du använde och välj ”Request refund”, eller använd länken i betalningsbekräftelsen från Paddle.",
+            "Du kan också skriva till oss på e-postadressen i avsnitt 1, oavsett hur du betalade. Ange ditt företagsnamn, kontots e-postadress och betalningens datum. För beställningar via Paddle startar vi då själva återbetalningen i Paddle.",
+            "Pengarna går tillbaka samma väg som de kom: till kortet du betalade med, eller till det bankkonto som överföringen kom från. Hur snart de syns beror på din bank eller kortutgivare."
+          ]
+        },
+        {
+          "title": "Vad som händer efter en återbetalning",
+          "body": [
+            "En återbetalning avslutar den betalda planen och kontot går över till gratisplanen. Dina data finns kvar i kontot och du kan fortfarande exportera dem; gratisplanens begränsningar gäller.",
+            "Det korrigerande dokumentet för återbetalningen utfärdas av den som utfärdade det ursprungliga: Paddle för beställningar via Paddle, operatören för andra betalningar."
+          ]
+        },
+        {
+          "title": "Uppsägning av abonnemang",
+          "body": [
+            "Du kan när som helst säga upp på faktureringssidan i inställningarna. För beställningar via Paddle kan du också säga upp i Paddles kundportal. Uppsägningen gäller från slutet av den betalda perioden: fram till dess fortsätter tjänsten att fungera och ingen ytterligare betalning dras.",
+            "Outnyttjade delar av en period återbetalas inte, utom i de fall som anges i avsnitt 2."
+          ]
+        },
+        {
+          "title": "Förhållande till användarvillkoren och Paddles villkor",
+          "body": [
+            "Denna policy utgör en del av användarvillkoren (avsnitt 12 och 20). Regeln i villkoren om att outnyttjade delar av en period inte återbetalas gäller med de undantag som anges här.",
+            "För beställningar via Paddle gäller även Paddles köparvillkor (Buyer Terms) och Paddles återbetalningspolicy för betalningen. Denna policy begränsar inte några rättigheter du har enligt dem.",
+            "Billanta är endast för företag, så den lagstadgade ångerrätten för konsumenter vid distansavtal gäller inte (avsnitt 2 i villkoren). Återbetalningarna i denna policy är ett frivilligt åtagande från operatören gentemot alla kunder.",
+            "Operatören får ändra denna policy. En ändring gäller betalningar som görs efter att den publicerats."
+          ]
+        }
+      ]
+    },
+    "classroomPrivacy": {
+      "title": "Integritet i klassrummet",
+      "intro": "En kort förklaring för elever, studenter och deras föräldrar: vad Billanta sparar när du går med i en klass, och vem som kan se det.",
+      "sections": [
+        {
+          "title": "Vad vi sparar",
+          "body": [
+            "Smeknamnet du väljer. Använd inte ditt fullständiga namn; ett smeknamn som din lärare känner igen räcker.",
+            "Ditt övningsföretag och allt du skapar i det: fakturor, kunder, utgifter och andra uppgifter. Uppgifterna är påhittade, så skriv inte in verkliga uppgifter om dig själv eller någon annan.",
+            "Din personliga kod för att komma tillbaka till ditt företag. Vi sparar den krypterad.",
+            "Några tekniska uppgifter som tjänsten behöver för att fungera och för att förhindra missbruk, till exempel hur många inloggningsförsök som misslyckats."
+          ]
+        },
+        {
+          "title": "Vad vi inte sparar eller använder",
+          "body": [
+            "Vi frågar inte efter din e-post, ditt telefonnummer eller ett lösenord.",
+            "Det finns ingen artificiell intelligens (AI), analys eller reklam i klassen. Vi skickar ingenting till dig och använder inte dina uppgifter för marknadsföring."
+          ]
+        },
+        {
+          "title": "Vem som kan se dina uppgifter",
+          "body": [
+            "Din lärare, och eventuella andra lärare i samma klass, kan se ditt företag. De kan bara titta; de ändrar ingenting i det. Dina klasskamrater kan inte se ditt företag.",
+            "Personer på Billanta kommer bara åt uppgifterna när det behövs för support eller säkerhet."
+          ]
+        },
+        {
+          "title": "När dina uppgifter raderas",
+          "body": [
+            "När klassen är slut kan du fortfarande titta på ditt företag i 30 dagar. Sedan raderas det, tillsammans med ditt smeknamn och din personliga kod. Det försvinner från krypterade säkerhetskopior senast inom 90 dagar.",
+            "Om din lärare tar bort dig från klassen raderas ditt företag direkt."
+          ]
+        },
+        {
+          "title": "Vem du kontaktar",
+          "body": [
+            "Din skola bestämmer över dina uppgifter i klassen. Billanta behandlar dem bara åt skolan enligt ett avtal med skolan. Om du har en fråga eller vill att dina uppgifter raderas, prata med din lärare eller skolan.",
+            "Föräldrar kan be skolan om mer information, eller skriva till operatören av Billanta: {operator}."
+          ]
+        }
+      ]
+    },
+    "schoolContract": {
+      "title": "Personuppgiftsbiträdesavtal för skolor",
+      "intro": "Villkoren för skolor och avtalet om behandling av elevers personuppgifter i klassrumsläget.",
+      "sections": [
+        {
+          "title": "Kommer snart",
+          "body": [
+            "Personuppgiftsbiträdesavtalet för skolor kommer att publiceras på den här sidan innan klassrumsläget lanseras.",
+            "Till dess sammanfattar integritetsmeddelandet för klassrummet och avsnitt 17 i villkoren hur vi hanterar elevers uppgifter. Vid frågor, kontakta {operator}."
+          ]
+        }
+      ]
+    }
+  },
   "about": {
     "title": "Om Billanta",
     "lead": "Billanta är ett faktureringsverktyg online för frilansare och småföretag. Det började i Tjeckien och Slovakien, byggt på de öppna standarder som den lokala faktureringen redan bygger på, och är nu öppet för företag från ytterligare 20 länder.",
