@@ -1,0 +1,127 @@
+// Run with `pnpm --filter @faktur/frontend test` (node --test, scripts/test-alias.mjs).
+import assert from 'node:assert/strict';
+import { before, describe, it } from 'node:test';
+
+// LOCALES is fixed when i18n/locales.ts loads, so the switches are set first
+// and the modules imported after: German on, French off.
+process.env.NEXT_PUBLIC_EXTRA_LOCALES = 'de';
+process.env.EXTRA_COUNTRIES = 'DE,AT,CH,US,CA,GB,JP';
+process.env.NEXT_PUBLIC_SITE_URL = 'https://example.test';
+
+type Mod = typeof import('./foreign-cities');
+let m: Mod;
+let data: typeof import('./foreign-cities.data');
+before(async () => {
+  m = await import('./foreign-cities');
+  data = await import('./foreign-cities.data');
+});
+
+const OPEN = ['DE', 'AT', 'CH', 'US', 'CA', 'GB', 'JP'];
+const DAY = '2026-12-08';
+const city = (cc: string, slug: string) => {
+  const c = m.getForeignCity(cc, slug);
+  assert.ok(c, `${cc}/${slug} on file`);
+  return c;
+};
+const sitemapUrls = (open: readonly string[], date = DAY) => new Set(m.foreignCitySitemapEntries(open, date).map((e) => e.url));
+const url = (c: { cc: string; slug: string }, locale: string) => `https://example.test/${locale}${m.cityPath(c as never)}`;
+
+describe('foreign city data', () => {
+  it('has unique slugs per country, only cities over 100,000 and no Québec', () => {
+    const seen = new Set<string>();
+    for (const c of data.FOREIGN_CITIES) {
+      const key = `${c.cc}/${c.slug}`;
+      assert.ok(!seen.has(key), `duplicate ${key}`);
+      seen.add(key);
+      assert.ok(c.pop > 100_000, `${key} population`);
+      assert.match(c.slug, /^[a-z0-9]+(-[a-z0-9]+)*$/, key);
+      assert.notEqual(c.region, 'CA-QC', key);
+      assert.ok(!['CZ', 'SK'].includes(c.cc), key);
+    }
+  });
+});
+
+describe('route predicate and sitemap', () => {
+  it('lists exactly the indexed cities, each once, in its own language only', () => {
+    const entries = m.foreignCitySitemapEntries(OPEN, DAY);
+    const urls = new Set(entries.map((e) => e.url));
+    assert.equal(urls.size, entries.length);
+    for (const c of data.FOREIGN_CITIES) {
+      const indexed = m.isIndexedForeignCity(c, OPEN, DAY);
+      const loc = m.cityLocale(c);
+      assert.equal(urls.has(url(c, loc ?? '?')), indexed, `${c.cc}/${c.slug}`);
+      if (indexed) assert.ok(m.cityFacts(c, DAY).length >= m.MIN_LOCAL_FACTS, `${c.cc}/${c.slug} facts`);
+    }
+    for (const e of entries) {
+      assert.deepEqual(Object.keys(e.alternates.languages).sort(), [new URL(e.url).pathname.split('/')[1]!, 'x-default'].sort());
+    }
+  });
+
+  it('indexes the German cities (Hebesatz plus Land holidays) in German', () => {
+    const muc = city('DE', 'muenchen');
+    assert.equal(m.cityLocale(muc), 'de');
+    assert.ok(m.isIndexedForeignCity(muc, OPEN, DAY));
+    const facts = m.cityFacts(muc, DAY);
+    assert.ok(facts.some((f) => f.id === 'hebesatz' && f.value.includes('490')), JSON.stringify(facts));
+    assert.ok(sitemapUrls(OPEN).has('https://example.test/de/invoicing-in/de/muenchen'));
+    assert.equal(data.FOREIGN_CITIES.filter((c) => c.cc === 'DE').every((c) => m.isIndexedForeignCity(c, OPEN, DAY)), true);
+  });
+
+  it('serves Austrian cities without facts, but keeps them out of the index', () => {
+    const wien = city('AT', 'wien');
+    assert.ok(m.isServedForeignCity(wien, OPEN));
+    assert.equal(m.isIndexedForeignCity(wien, OPEN, DAY), false);
+    assert.ok(!sitemapUrls(OPEN).has(url(wien, 'de')));
+  });
+
+  it('drops a closed country from both the route and the sitemap', () => {
+    const austin = city('US', 'austin');
+    assert.ok(m.isIndexedForeignCity(austin, OPEN, DAY));
+    const closed = OPEN.filter((c) => c !== 'US');
+    assert.equal(m.isServedForeignCity(austin, closed), false);
+    assert.equal(m.isIndexedForeignCity(austin, closed, DAY), false);
+    assert.ok(![...sitemapUrls(closed)].some((u) => u.includes('/invoicing-in/us/')));
+  });
+
+  it('serves nothing for an open country without a module, or a city whose language is off', () => {
+    const tokyo = data.FOREIGN_CITIES.find((c) => c.cc === 'JP')!;
+    assert.equal(m.isServedForeignCity(tokyo, OPEN), false);
+    // Geneva is French; French is switched off in this run, Zürich (German) is not.
+    assert.equal(m.cityLocale(city('CH', 'geneve')), 'fr');
+    assert.equal(m.isServedForeignCity(city('CH', 'geneve'), OPEN), false);
+    assert.ok(m.isIndexedForeignCity(city('CH', 'zuerich'), OPEN, DAY));
+  });
+
+  it('indexes a US state without sales tax on the rate and the agency', () => {
+    const portland = city('US', 'portland');
+    const ids = m.cityFacts(portland, DAY).map((f) => f.id);
+    assert.deepEqual(ids, ['state-rate', 'agency']);
+    assert.ok(m.isIndexedForeignCity(portland, OPEN, DAY));
+  });
+
+  it('gives Canadian cities the provincial tax and where to file', () => {
+    const halifax = city('CA', 'halifax');
+    const tax = m.cityFacts(halifax, DAY).find((f) => f.id === 'sales-tax');
+    assert.match(tax!.value, /14.*HST/);
+    const calgary = m.cityFacts(city('CA', 'calgary'), DAY).find((f) => f.id === 'sales-tax');
+    assert.match(calgary!.value, /no provincial sales tax/);
+  });
+
+  it('stops indexing English cities once the income-tax year on file has ended', () => {
+    const london = city('GB', 'london');
+    assert.ok(m.isIndexedForeignCity(london, OPEN, '2027-04-05'));
+    // Only the bank holidays are left the day after: one fact, so noindex and out of the sitemap.
+    assert.deepEqual(m.cityFacts(london, '2027-04-06').map((f) => f.id), ['bank-holidays']);
+    assert.equal(m.isIndexedForeignCity(london, OPEN, '2027-04-06'), false);
+    assert.ok(!sitemapUrls(OPEN, '2027-04-06').has(url(london, 'en')));
+    // Northern Ireland keeps a second fact (the XI number), so Belfast stays.
+    assert.ok(m.isIndexedForeignCity(city('GB', 'belfast'), OPEN, '2027-04-06'));
+  });
+
+  it('suggests nearby cities from the same country and language only', () => {
+    const near = m.nearbyCities(city('DE', 'koeln'), 3, OPEN);
+    assert.equal(near.length, 3);
+    assert.ok(near.every((c) => c.cc === 'DE'));
+    assert.ok(near.some((c) => c.slug === 'leverkusen' || c.slug === 'bonn'));
+  });
+});

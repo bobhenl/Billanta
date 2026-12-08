@@ -5,6 +5,7 @@ import { ArrowRight, ExternalLink, X } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { countryDeadlineList, countryInvoiceSample, countryPack, localized, type CountryInvoiceSample, type CountryPack } from '@faktur/cz-compliance';
 import { Breadcrumbs } from '@/components/breadcrumbs';
+import { CountryCities } from '@/components/public-tools/country-cities';
 import { CountryMoreLinks } from '@/components/public-tools/country-more-links';
 import { CountryInvoiceDetails } from '@/components/public-tools/country-sample-invoice';
 import { UsSalesTaxSection } from '@/components/public-tools/us-sales-tax';
@@ -35,6 +36,7 @@ import { cn } from '@/lib/utils';
  * row and its BreadcrumbList are both drawn (components/breadcrumbs.tsx),
  * the middle rung labelled from the hub's own title key.
  * The US page adds the sales-tax section (components/public-tools/us-sales-tax.tsx).
+ * Below the links: the country's city pages (lib/cities), when it has any.
  */
 type Params = { locale: string; country: string };
 
@@ -239,6 +241,8 @@ export default async function InvoicingInCountry({ params }: { params: Promise<P
       <div className="mt-12">
         <CountryMoreLinks code={code} locale={locale} current={landingPath(code)} />
       </div>
+
+      <CountryCities code={code} country={v.country} />
 
       {pack.sources.length > 0 && (
         <aside className="mt-12 space-y-2 rounded-xl border border-border bg-card p-4 text-sm">

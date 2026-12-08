@@ -61,6 +61,8 @@ export * from './countries/contract.js';
 export * from './countries/index.js';
 // The US sales-tax tables, for the public /invoicing-in/us page.
 export { NO_STATE_SALES_TAX, US_ECONOMIC_NEXUS, US_STATES, type UsEconomicNexus } from './countries/us/index.js';
+// Bank holidays per UK nation (the GB pack lists England only), for the city pages.
+export { ukBankHolidays, type UkNation } from './countries/gb/index.js';
 export * from './tenant-country.js';
 export * from './country-profile.js';
 export * from './platform-sales.js';

@@ -18419,5 +18419,29 @@
     "missingTransaction": "Dieser Zahlungslink ist ungültig. Beginnen Sie erneut auf der Abo-Seite.",
     "notConfigured": "Kartenzahlung ist derzeit nicht aktiviert.",
     "merchantNote": "Die Zahlung wickelt Paddle.com ab, unser Wiederverkäufer (Merchant of Record). Rechnung und Umsatzsteuer übernimmt Paddle."
+  },
+  "foreignCityPages": {
+    "metaTitle": "Rechnungen schreiben in {city}, {country}",
+    "metaDescription": "Rechnungen in {city}: die geprüften Sätze und Regeln für {region}, was in ganz {country} gilt und wie Sie mit Billanta korrekte Rechnungen verschicken.",
+    "heading": "Rechnungen schreiben in {city}",
+    "lead": "Was ein Unternehmen in {city} ({region}, {country}) vor dem Rechnungsversand wissen sollte: zuerst die geprüften örtlichen Regeln, dann das, was in ganz {country} gleich ist.",
+    "factsTitle": "{city} auf einen Blick",
+    "population": "Einwohner",
+    "country": "Land",
+    "currency": "Währung",
+    "localTitle": "Örtliche Regeln in {city}",
+    "scopeCity": "Gilt in {city}",
+    "scopeRegion": "Gilt in ganz {region}",
+    "source": "Quelle",
+    "noLocalFacts": "Für {city} liegen uns noch keine geprüften örtlichen Daten vor. Diese Seite behandelt daher nur die Regeln für ganz {country}.",
+    "countryTitle": "Was in ganz {country} gilt",
+    "countryText": "Steuersätze, Pflichtangaben auf der Rechnung, Steuernummern und Abgabefristen sind in {city} dieselben wie im übrigen {country}. Die Länderseite führt sie mit Quellen auf.",
+    "billantaTitle": "So macht es Billanta",
+    "billantaText": "Billanta erstellt Rechnungen in {currency} mit den Angaben, die {country} verlangt, nummeriert sie fortlaufend und archiviert sie. Steuererklärungen gibt Billanta nicht ab, und es meldet Sie bei keiner Behörde an. Die örtlichen Angaben oben dienen der Orientierung; prüfen Sie die verlinkte Quelle, bevor Sie sich darauf verlassen.",
+    "cta": "Kostenloses Konto anlegen",
+    "nearbyTitle": "Weitere Städte in {country}",
+    "attribution": "Städtenamen, Einwohnerzahlen und Koordinaten: {geonames}, Lizenz {license}.",
+    "citiesTitle": "Rechnungen in Städten: {country}",
+    "citiesMore": "{n, plural, one {# weitere Stadt} other {# weitere Städte}}"
   }
 }

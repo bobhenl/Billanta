@@ -19092,5 +19092,29 @@
     "missingTransaction": "This payment link isn't valid. Start again from the subscription page.",
     "notConfigured": "Card payments aren't switched on right now.",
     "merchantNote": "Payments are handled by Paddle.com, our reseller and merchant of record. Paddle issues the invoice and handles VAT."
+  },
+  "foreignCityPages": {
+    "metaTitle": "Invoicing in {city}, {country}",
+    "metaDescription": "Invoicing in {city}: the local rates and rules on file for {region}, what applies across {country}, and how to send correct invoices with Billanta.",
+    "heading": "Invoicing in {city}",
+    "lead": "What a business in {city} ({region}, {country}) should know before sending an invoice: the local rules we have checked, then what is the same everywhere in {country}.",
+    "factsTitle": "{city} at a glance",
+    "population": "Population",
+    "country": "Country",
+    "currency": "Currency",
+    "localTitle": "Local rules in {city}",
+    "scopeCity": "Applies in {city}",
+    "scopeRegion": "Applies across {region}",
+    "source": "Source",
+    "noLocalFacts": "We have no checked local data for {city} yet, so this page only covers the rules for all of {country}.",
+    "countryTitle": "What applies across {country}",
+    "countryText": "Tax rates, what an invoice must show, tax numbers and filing deadlines are the same in {city} as in the rest of {country}. The country page lists them with their sources.",
+    "billantaTitle": "How Billanta handles it",
+    "billantaText": "Billanta writes invoices in {currency} with the details {country} requires, numbers them in sequence and keeps the archive. It does not file tax returns or register you with any authority. The local figures above are for orientation; check the linked source before you rely on one.",
+    "cta": "Create a free account",
+    "nearbyTitle": "Other cities in {country}",
+    "attribution": "City names, population and coordinates: {geonames}, licensed under {license}.",
+    "citiesTitle": "Invoicing in cities of {country}",
+    "citiesMore": "{n, plural, one {# more city} other {# more cities}}"
   }
 }

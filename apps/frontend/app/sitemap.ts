@@ -10,6 +10,7 @@ import { RATE_SOURCES, SIMPLIFIED_REGIMES } from '@faktur/cz-compliance';
 import { ratePagePath, regimePagePath } from '@/lib/country-tools';
 import { fetchBlogSitemap } from '@/lib/blog';
 import { landingCountries } from '@/lib/open-countries';
+import { foreignCitySitemapEntries } from '@/lib/cities/foreign-cities';
 import { getAllMunicipalities, isIndexedMunicipality, municipalityLocale } from '@/lib/municipalities';
 import { SITE_URL } from '@/lib/site';
 import { demoEnabled } from '@/lib/demo';
@@ -211,7 +212,7 @@ export default async function sitemap({ id }: { id: number }): Promise<MetadataR
       priority,
       alternates: { languages }
     };
-  }), ...(Number(id) === 0 ? [...countryEntries(), ...(await blogEntries()), ...(await directoryEntries())] : [])];
+  }), ...(Number(id) === 0 ? [...countryEntries(), ...foreignCitySitemapEntries(), ...(await blogEntries()), ...(await directoryEntries())] : [])];
 }
 
 /**
@@ -220,7 +221,9 @@ export default async function sitemap({ id }: { id: number }): Promise<MetadataR
  * landingCountries() the route checks, so a closed country is neither served
  * nor listed. Every indexed locale, like the other marketing pages. The
  * /invoicing-in hub lists the same countries and 404s when there are none,
- * so it is listed under the same condition.
+ * so it is listed under the same condition. The city pages below them
+ * (foreignCitySitemapEntries) use the predicate their route uses, see
+ * lib/cities/foreign-cities.ts.
  */
 function countryEntries(): MetadataRoute.Sitemap {
   const locales = INDEXED_LOCALES.filter(isIndexedLocale);
