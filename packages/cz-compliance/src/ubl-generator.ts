@@ -357,8 +357,24 @@ function itemNameXml(description: string, maxLength = 200): string {
   return whole + el('cbc:Name', escapeXml(description.slice(0, maxLength) || '-'));
 }
 
+/**
+ * The VAT accounting currency (BT-6) of a VAT payer's document in a foreign
+ * currency: the home currency and the rate the PDF converts at. Art. 230 of
+ * Directive 2006/112/EC wants the VAT payable in the home currency on such an
+ * invoice, and an e-invoice is the invoice, so it must carry BT-111 too
+ * (§ 29 odst. 2 ZDPH, § 74 ods. 1 ZoDPH, § 14 Abs. 4 Nr. 8 UStG…).
+ * Undefined in the home currency, without a rate, or for a seller outside VAT.
+ */
+export function vatAccountingCurrency(input: IsdocInvoiceInput): { code: string; rate: number } | undefined {
+  const home = input.localCurrency?.toUpperCase();
+  const rate = input.exchangeRate;
+  if (!home || home === input.currency.toUpperCase() || !rate || !(rate > 0)) return undefined;
+  const vatPayer = input.supplier.isVatPayer ?? input.lineItems.some((l) => l.vatRatePercent > 0);
+  return vatPayer ? { code: home, rate } : undefined;
+}
+
 /** VAT per rate converted and rounded on its own, then summed. */
-function taxCurrencyAmount(subtotals: { tax: number }[], rate: number): number {
+export function taxCurrencyAmount(subtotals: { tax: number }[], rate: number): number {
   return round2(subtotals.reduce((sum, s) => sum + round2(s.tax * rate), 0));
 }
 

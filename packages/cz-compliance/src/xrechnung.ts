@@ -33,7 +33,7 @@
  * (same rounding, same sign rules), so a change to one belongs in the other.
  */
 import { escapeXml, type IsdocAddress, type IsdocInvoiceInput, type IsdocParty } from './isdoc-generator.js';
-import { PEPPOL_PROFILE_ID, peppolEndpoint, ublPaymentMeansCode, ublUnitCode, type UblOptions } from './ubl-generator.js';
+import { PEPPOL_PROFILE_ID, peppolEndpoint, taxCurrencyAmount, ublPaymentMeansCode, ublUnitCode, type UblOptions } from './ubl-generator.js';
 
 export const XRECHNUNG_CUSTOMIZATION_ID = 'urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0';
 
@@ -247,6 +247,7 @@ export function generateXRechnungXml(input: IsdocInvoiceInput, options: XRechnun
     )
     .join('');
 
+  const taxCurrency = options.taxCurrency && options.taxCurrency.code !== currency ? options.taxCurrency : undefined;
   const taxTotalXml =
     '<cac:TaxTotal>' +
     amountEl('cbc:TaxAmount', taxTotal, currency) +
@@ -260,7 +261,9 @@ export function generateXRechnungXml(input: IsdocInvoiceInput, options: XRechnun
           '</cac:TaxSubtotal>'
       )
       .join('') +
-    '</cac:TaxTotal>';
+    '</cac:TaxTotal>' +
+    // BT-111 (BR-53): the VAT in the accounting currency, a TaxTotal without subtotals.
+    (taxCurrency ? `<cac:TaxTotal>${amountEl('cbc:TaxAmount', taxCurrencyAmount(subtotals, taxCurrency.rate), taxCurrency.code)}</cac:TaxTotal>` : '');
 
   const monetary =
     '<cac:LegalMonetaryTotal>' +
@@ -298,6 +301,7 @@ export function generateXRechnungXml(input: IsdocInvoiceInput, options: XRechnun
     el('cbc:IssueDate', date(input.issueDate)) +
     header +
     el('cbc:DocumentCurrencyCode', escapeXml(currency)) +
+    (taxCurrency ? el('cbc:TaxCurrencyCode', escapeXml(taxCurrency.code)) : '') +
     el('cbc:BuyerReference', escapeXml(buyerReference)) +
     (input.orderNumber ? `<cac:OrderReference>${el('cbc:ID', escapeXml(input.orderNumber))}</cac:OrderReference>` : '') +
     billingReference +

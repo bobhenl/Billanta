@@ -16,7 +16,7 @@
  * the backend tests against the vendored schema in schemas/cii-d16b.
  */
 import { escapeXml, type IsdocAddress, type IsdocInvoiceInput, type IsdocParty } from './isdoc-generator.js';
-import { PEPPOL_PROFILE_ID, ublUnitCode } from './ubl-generator.js';
+import { PEPPOL_PROFILE_ID, taxCurrencyAmount, ublUnitCode } from './ubl-generator.js';
 import {
   validateXRechnung,
   XRECHNUNG_CUSTOMIZATION_ID,
@@ -163,6 +163,9 @@ export function generateCiiXml(input: IsdocInvoiceInput, options: CiiOptions = {
 
   const lineTotal = round2(lines.reduce((sum, l) => sum + l.net, 0));
   const taxTotal = round2(subtotals.reduce((sum, s) => sum + s.tax, 0));
+  // BT-6 / BT-111: VAT also in the seller's accounting currency (VAT Directive art. 230).
+  const taxCurrency =
+    options.taxCurrency && options.taxCurrency.code.toUpperCase() !== input.currency.toUpperCase() ? options.taxCurrency : undefined;
   const grand = round2(lineTotal + taxTotal);
   const roundingDiff = round2(sign * input.totals.totalWithVat - grand);
   const rounding = roundingDiff !== 0 && Math.abs(roundingDiff) < 1 ? roundingDiff : 0;
@@ -249,6 +252,9 @@ export function generateCiiXml(input: IsdocInvoiceInput, options: CiiOptions = {
     el('ram:LineTotalAmount', money(lineTotal)) +
     el('ram:TaxBasisTotalAmount', money(lineTotal)) +
     `<ram:TaxTotalAmount currencyID="${currency}">${money(taxTotal)}</ram:TaxTotalAmount>` +
+    (taxCurrency
+      ? `<ram:TaxTotalAmount currencyID="${escapeXml(taxCurrency.code)}">${money(taxCurrencyAmount(subtotals, taxCurrency.rate))}</ram:TaxTotalAmount>`
+      : '') +
     (rounding ? el('ram:RoundingAmount', money(rounding)) : '') +
     el('ram:GrandTotalAmount', money(grand)) +
     (prepaid ? el('ram:TotalPrepaidAmount', money(prepaid)) : '') +
@@ -267,6 +273,7 @@ export function generateCiiXml(input: IsdocInvoiceInput, options: CiiOptions = {
     '<ram:ApplicableHeaderTradeSettlement>' +
     // BT-83, the "Verwendungszweck" the payer quotes.
     el('ram:PaymentReference', escapeXml(input.variableSymbol || input.invoiceNumber)) +
+    (taxCurrency ? el('ram:TaxCurrencyCode', escapeXml(taxCurrency.code)) : '') +
     el('ram:InvoiceCurrencyCode', currency) +
     paymentMeans +
     taxes +
