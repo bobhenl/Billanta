@@ -4010,6 +4010,21 @@
     "saveForm": "Spara formuläret (utgift, kund, inställningar…)",
     "filters": "Öppna / stäng filter"
   },
+  "netEstimate": {
+    "label": "Du behåller",
+    "flatRate": "Schablonavdrag",
+    "rate": "schablon {rate} %",
+    "noFlat": "ingen schablon",
+    "lines": {
+      "withoutVat": "Exkl. moms",
+      "fee": "Betalningsavgift",
+      "fxLoss": "Växlingsförlust",
+      "fxGain": "Växlingsvinst",
+      "tax": "Inkomstskatt 15 %",
+      "insurance": "Social- + sjukförsäkring",
+      "caveat": "Lägsta nivå: tills ditt år har förbrukat skattereduktionen och minimiförskotten behåller du upp till {full}."
+    }
+  },
   "welcome": {
     "title": "Välkommen till Billanta",
     "subtitle": "Tre snabba frågor. Du kan ändra allt senare under Inställningar.",
@@ -9409,6 +9424,78 @@
       }
     }
   },
+  "annualEstimate": {
+    "year": "År",
+    "incomeCzk": "Inkomst för året (CZK)",
+    "incomeEur": "Inkomst för året (EUR)",
+    "income": "Inkomst",
+    "expenses": "Utgifter",
+    "actualMode": "Faktiska utgifter",
+    "actualExpenses": "Faktiska utgifter",
+    "start": "Verksamhet under året",
+    "startFull": "Hela året",
+    "startFrom": "Från {date} ({months, plural, one {# månad} other {# månader}})",
+    "paidSocial": "Betald socialförsäkring (valfritt)",
+    "paidHealth": "Betald sjukförsäkring (valfritt)",
+    "paidHint": "Förskott som betalats för det här året. Fyll i dem för att se vad som återstår att betala eller har överbetalats.",
+    "balance": "Att betala (+) / överbetalt (−)",
+    "nextAdvance": "Nytt månatligt förskott",
+    "total": "Skatt + försäkringar totalt",
+    "paramsFallback": "Inga parametrar för det här året än; använder {year}.",
+    "downloadCsv": "Ladda ner CSV",
+    "csvName": "uppskattning-skatt-och-forsakringar",
+    "resultTitle": "Uppskattning",
+    "perMonth": "per månad",
+    "disclaimer": "Resultatet är bara en grov uppskattning och ersätter inte en redovisningskonsult eller skatterådgivare. Det räknar bara inkomster från verksamheten, med grundreduktionen eller grundavdraget för skattebetalaren, och bortser från barn, avdrag och andra inkomster. Innan du lämnar in eller betalar något utifrån det, kontrollera med din redovisningskonsult eller på myndigheternas webbplatser.",
+    "cz": {
+      "modes": {
+        "30": "Schablon 30 % – uthyrning av rörelsetillgångar (max. {cap} CZK)",
+        "40": "Schablon 40 % – fria yrken, royalties (max. {cap} CZK)",
+        "60": "Schablon 60 % – övriga näringar (max. {cap} CZK)",
+        "80": "Schablon 80 % – hantverk, jordbruk (max. {cap} CZK)"
+      },
+      "flatExpenses": "Schablonavdrag {rate} %",
+      "profit": "Vinst",
+      "taxBase": "Skatteunderlag (avrundat nedåt till hundratal)",
+      "taxCredit": "Reduktion för skattebetalaren",
+      "incomeTax": "Inkomstskatt",
+      "incomeTaxHint": "15 %, 23 % över 36 genomsnittslöner. Bara grundreduktionen för skattebetalaren tillämpas, inga barn, make/maka eller avdrag.",
+      "social": "Socialförsäkring",
+      "socialHint": "29,2 % av 55 % av vinsten, minst minimiunderlaget för huvudsyssla för varje månad med verksamhet.",
+      "health": "Sjukförsäkring",
+      "healthHint": "13,5 % av 50 % av vinsten, minst halva genomsnittslönen för varje månad med verksamhet.",
+      "params": "För {year} använder vi en genomsnittslön på {wage} CZK, en reduktion för skattebetalaren på {credit} CZK och ett minimiunderlag för socialförsäkringen på {share} % av genomsnittslönen (huvudsyssla).",
+      "paramsShareChange": "Från {month}/{year} sjunker minimum till {share} % (socialförsäkringsförskott minst {advance} CZK).",
+      "startHint": "Minimiunderlagen för försäkringarna räknar bara månader med verksamhet. Reduktionen för skattebetalaren och schablontaket gäller fullt ut."
+    },
+    "sk": {
+      "flatMode": "Schablonavdrag 60 % (max. {cap})",
+      "actualHint": "Utan den social- och sjukförsäkring du betalat, den dras av separat.",
+      "flatExpenses": "Schablonavdrag 60 %",
+      "paidInsurance": "Betalda försäkringar",
+      "taxBase": "Skatteunderlag",
+      "allowance": "Grundavdrag (nezdaniteľná časť)",
+      "taxable": "Beskattningsbart belopp",
+      "incomeTax": "Inkomstskatt",
+      "incomeTaxReduced": "Inkomstskatt (15 %)",
+      "incomeTaxHint": "15 % vid inkomster upp till 100 000 EUR (60 000 EUR för 2024), annars 19 % och 25 % på skatteunderlaget över 176,8 gånger existensminimum. Från 2026 är skikten 19 % upp till 43 983 EUR, 25 % upp till 60 349 EUR, 30 % upp till 75 010 EUR och 35 % därutöver. Ingen barnbonus eller andra avdrag.",
+      "health": "Sjukförsäkring för året",
+      "healthHint": "{rate} % av avgiftsunderlaget (vinsten delad med 1,486), minst minimiunderlaget för varje månad med verksamhet.",
+      "social": "Socialförsäkring från juli {year}",
+      "socialNone": "ingen",
+      "socialHint": "Socialförsäkringsverket (Sociálna poisťovňa) fastställer den utifrån din skattedeklaration: underlaget är vinsten delad med 1,486 och med antalet månader, mellan minimi- och maximiunderlaget. Under inkomstgränsen finns ingen skyldighet.",
+      "socialMicroHint": "Inkomsten ligger bara strax över gränsen, så från juli 2026 gäller en sänkt mikroavgift (mikroodvod).",
+      "total": "Skatt + försäkringar för året",
+      "totalHint": "Inkomstskatt, sjukförsäkring för året och socialförsäkringen som betalats under året.",
+      "params": "För {year} använder vi ett existensminimum på {zm} och ett tak för schablonavdrag på {cap}.",
+      "socialFallback": "Parametrarna för socialförsäkringen nästa år är inte publicerade än; använder dem från juli {year}.",
+      "startHint": "Minimiunderlaget för sjukförsäkringen räknar bara månader med verksamhet. Schablontaket och grundavdraget gäller fullt ut.",
+      "paidSocialHint": "Socialförsäkring som betalats under året. Den sänker skatteunderlaget.",
+      "paidHealthHint": "Förskott på sjukförsäkringen som betalats under året. De sänker skatteunderlaget och stäms av i den årliga avstämningen."
+    },
+    "csvNote": "Anmärkning",
+    "csvDisclaimer": "Grov uppskattning utan garanti. Den ersätter inte en skattedeklaration eller en skatterådgivare. Kontrollera siffrorna innan du använder dem."
+  },
   "demo": {
     "cta": "Prova demon",
     "ctaHint": "Ingen registrering, ett exempelföretag i 24 timmar",
@@ -13445,6 +13532,512 @@
       "summary": "{account}: bara transaktioner som innehåller {words}"
     }
   },
+  "vault": {
+    "settingsLink": "Inställningar för Konfidentiellt läge",
+    "unlock": {
+      "title": "Lås upp Konfidentiellt läge",
+      "lead": "Krypterade texter öppnas bara i din webbläsare. Ditt lösenord och din kod skickas aldrig till servern.",
+      "cancel": "Tillbaka",
+      "submit": "Lås upp",
+      "passkeyButton": "Använd en passkey",
+      "methods": {
+        "password": "Valvlösenord",
+        "recovery": "Återställningskod",
+        "passkey": "Passkey"
+      },
+      "password": "Valvlösenord",
+      "currentPassword": "Nuvarande valvlösenord",
+      "recovery": "Återställningskod",
+      "newPasswordRequired": "Nytt valvlösenord (minst 10 tecken)",
+      "newPasswordOptional": "Nytt valvlösenord (valfritt, om du har glömt ditt)",
+      "passkeyLead": "Din webbläsare ber om fingeravtryck, ansikte eller säkerhetsnyckel.",
+      "settingsHint": "Hantera ditt lösenord, dina passkeys och din återställningskod i",
+      "errors": {
+        "passwordShort": "Det nya lösenordet måste ha minst 10 tecken.",
+        "passkeyFailed": "Passkey fungerade inte. Prova ditt lösenord eller återställningskoden.",
+        "saveFailed": "Det nya lösenordet kunde inte sparas. Försök igen.",
+        "recoveryMalformed": "Återställningskoden har 30 tecken (6 grupper om 5). Kontrollera den.",
+        "noPassword": "Du har inget valvlösenord än. Lås upp med återställningskoden och ställ in ett.",
+        "wrongSecret": "Lösenordet eller koden stämmer inte.",
+        "unlockFailed": "Upplåsningen misslyckades. Försök igen."
+      }
+    },
+    "text": {
+      "locked": "Krypterat",
+      "otherKey": "Krypterat med en annan nyckel",
+      "unlock": "Lås upp"
+    },
+    "seal": {
+      "button": {
+        "invoice": "Kryptera",
+        "contact": "Kryptera kundens dokument",
+        "company": "Kryptera hela företaget"
+      },
+      "title": {
+        "invoice": "Kryptera det här dokumentet",
+        "contact": "Kryptera alla dokument för den här kunden",
+        "company": "Kryptera alla företagets dokument"
+      },
+      "cancel": "Tillbaka",
+      "confirm": "Kryptera",
+      "progress": "Krypterar… {n}",
+      "lead": "Kryptera – bara du och medlemmar med nyckeln ser innehållet, servern kan inte läsa det.",
+      "what": "Radbeskrivningar och anteckningar (ovanför raderna, under raderna och interna) krypteras.",
+      "keeps": "Rapporter och översikter fortsätter att fungera. Den här knappen krypterar inte belopp, datum eller variabelsymboler; belopp har sin egen kategori Belopp.",
+      "loses": "För krypterade dokument skapar bara din webbläsare PDF, ISDOC och UBL. Servern bifogar dem till ett e-postmeddelande bara när filen från din webbläsare passerar den en gång, och den sparar den inte. Textsökning körs bara i din webbläsare efter upplåsning.",
+      "locked": "Låsta dokument hoppas över.",
+      "done": "{n, plural, one {# dokument krypterat} other {# dokument krypterade}}.",
+      "nothing": "Det fanns inget att kryptera.",
+      "failed": "Krypteringen misslyckades. Dokument som redan är krypterade förblir krypterade."
+    },
+    "editor": {
+      "lockedTitle": "Det här dokumentet är krypterat",
+      "lockedLead": "Lås upp det för att redigera. Det öppnas bara i din webbläsare.",
+      "otherKey": "Det här dokumentet är krypterat med en nyckel som det här företaget inte har.",
+      "unlock": "Lås upp",
+      "sealFailed": "Dokumentet kunde inte krypteras. Inget sparades.",
+      "sealToggle": "Kryptera det här dokumentet",
+      "sealOnHint": "Bara du och medlemmar med nyckeln ser radbeskrivningar och anteckningar. Din webbläsare skapar PDF, ISDOC och UBL; radförslag matchas bara i din webbläsare.",
+      "sealOffHint": "Dokumentet sparas utan kryptering, som tidigare.",
+      "aiConsent": "Skicka den här texten till AI – den går till servern och AI-leverantören en gång och sparas inte",
+      "aiConsentHint": "Servern sparar eller loggar inte texten. Det som AI returnerar krypteras i din webbläsare när du sparar. Samtycket gäller bara den här körningen.",
+      "amountsPartlyPaid": "Krypterade belopp kan inte sparas med en delbetalning. Rensa det betalda beloppet och markera dokumentet som betalt när det är betalt."
+    },
+    "actions": {
+      "blocked": "De krypterade texterna kunde inte öppnas. Lås upp valvet med rätt nyckel och försök igen.",
+      "sendHint": "Det här dokumentet är krypterat, så servern kan inte själv skapa PDF eller ISDOC. Beroende på dina inställningar för Konfidentiellt läge skickas länken nu och PDF:en från din webbläsare, eller bara länken.",
+      "linkCopied": "Länk med nyckel kopierad",
+      "keyLink": "Kundlänk med nyckel",
+      "copyLink": "Kopiera",
+      "emailWaiting": "E-postmeddelandet väntar på PDF:en. Det skickas från en webbläsare med läget upplåst, se meddelandet högst upp.",
+      "pdfFollows": "Länken skickad. Skicka PDF:en som ett uppföljande e-postmeddelande från meddelandet högst upp.",
+      "unlockFirst": "Krypterade bilagor kan inte läggas till utan upplåsning.",
+      "decryptFailed": "En bilaga kunde inte dekrypteras.",
+      "passFiles": "{n, plural, one {Bifoga # krypterad fil} other {Bifoga # krypterade filer}}",
+      "passFilesHint": "Din webbläsare dekrypterar dem och de passerar servern en gång, in i det här e-postmeddelandet. Servern sparar eller loggar dem inte.",
+      "passFilesWaiting": "Det här dokumentet väntar på att en webbläsare skapar PDF:en, och bilagorna får inte vänta på servern. Kryssa också i Bifoga PDF/ISDOC för att skicka allt på en gång, eller skicka e-postmeddelandet utan dem.",
+      "pdfLocal": "Din webbläsare skapar PDF:en, servern ser aldrig de krypterade texterna.",
+      "isdocLocal": "Din webbläsare skapar ISDOC, servern ser aldrig de krypterade texterna.",
+      "attachOnce": "Bifoga PDF/ISDOC – filen passerar servern en gång för att skickas och sparas inte",
+      "attachOnceHint": "Din webbläsare skapar PDF och ISDOC. Servern skickar dem vidare till kunden i det här enda e-postmeddelandet och sparar eller loggar dem inte.",
+      "ublLocal": "Din webbläsare skapar UBL, servern ser aldrig de krypterade texterna."
+    },
+    "categories": {
+      "recommended": "Rekommenderas",
+      "planned": "Kommer snart",
+      "losesTitle": "Vad som slutar fungera:",
+      "texts": {
+        "title": "Radbeskrivningar och anteckningar",
+        "description": "Vad du levererade och anteckningarna på dokumentet. Belopp, datum och symboler förblir läsbara.",
+        "loses": [
+          "Sändning via Peppol: ett dokument med krypterad text kan inte gå via Peppol, eftersom lagen kräver att den skickade XML-filen arkiveras på servern i läsbar form",
+          "Textsökning och radförslag på servern (din webbläsare sköter dem efter upplåsning)",
+          "AI-ifyllning utan ett uttryckligt klick (texten passerar servern till AI en gång, bara när du bekräftar, och sparas inte)",
+          "Offentlig länk: kunden ser hela texten bara via länken med nyckeln från dokumentdetaljen. En länk utan nyckeln (t.ex. från en automatisk påminnelse) visar den bara på en enhet där kunden tidigare har öppnat den fullständiga länken",
+          "Läsbara texter i serverns exporter till redovisningskonsulten (Pohoda, Money och CSV visar ”[Důvěrný obsah]”; din webbläsare bygger exporten med dekrypterade texter)"
+        ],
+        "changes": [
+          "Din webbläsare skapar PDF, ISDOC och UBL",
+          "PDF/ISDOC som bilaga i e-post: din webbläsare skapar filen, den passerar servern en gång och sparas inte"
+        ]
+      },
+      "attachments": {
+        "title": "Bilagor och kvitton",
+        "description": "Filer på dokument och kvitton på utgifter.",
+        "loses": [
+          "AI läser ett kvitto bara med ditt engångssamtycke: filen passerar servern och sparas inte",
+          "Krypterade bilagor finns inte i den delade länken till kunden",
+          "Fakturans e-post innehåller dem bara om du låser upp och bekräftar vid sändning",
+          "Din redovisningskonsult kan bara öppna dem som teammedlem med egen nyckel; exporter innehåller inga filer"
+        ],
+        "how": [
+          "Varje fil krypteras i din webbläsare med en egen nyckel innan den går till servern.",
+          "Filnamnet och filtypen krypteras också. Servern känner bara till storleken och uppladdningsdatumet.",
+          "Förhandsvisningar och nedladdningar dekrypteras i din webbläsare.",
+          "Äldre bilagor förblir läsbara tills du krypterar dem med Kryptera befintliga bilagor."
+        ]
+      },
+      "contacts": {
+        "title": "Kontakters namn och adresser",
+        "description": "Kundnamn, adresser, kontaktpersoner, telefonnummer och interna anteckningar. Organisationsnummer, momsnummer och land förblir läsbara.",
+        "loses": [
+          "Sökning och förslag bland kontakter körs bara i din webbläsare",
+          "ARES svarar bara utifrån organisationsnummer och sparar inget; namn skickas aldrig till registret",
+          "Matchning av bankbetalningar enligt betalarens namn ser inte krypterade namn (matchning enligt variabelsymbol fungerar fortfarande)",
+          "Krypterad e-post hos kontakten: servern skickar inget till den, så du skickar fakturan från din egen e-post eller via länk",
+          "Servern kan inte skapa PDF eller ISDOC för ett dokument med krypterad kund",
+          "Påminnelser innehåller bara dokumentnummer, belopp och länk",
+          "Sändning via Peppol: ett dokument med krypterad kund kan inte gå via Peppol (den skickade XML-filen måste arkiveras på servern i läsbar form)"
+        ],
+        "how": [
+          "Namn, gata, ort, postnummer, kontaktperson, telefon och intern anteckning krypteras i din webbläsare innan de går till servern.",
+          "Kunden som kopieras till varje dokument och dess kontaktperson krypteras på samma sätt.",
+          "Organisationsnummer, momsnummer och land förblir läsbara för register, momskontrollen och QR-betalningen. E-posten förblir läsbar om du inte krypterar den på kontakten.",
+          "Äldre kontakter förblir läsbara tills du krypterar dem med Kryptera befintliga kontakter."
+        ]
+      },
+      "amounts": {
+        "title": "Belopp",
+        "description": "Antal, à-priser, momssatser, rabatter och dokumentsummor. Dokumentnummer, variabelsymbol, förfallodatum, valuta och status förblir läsbara.",
+        "loses": [
+          "Automatisk matchning av betalningar på servern: när du har låst upp valvet föreslår din webbläsare matchningar och du bekräftar dem",
+          "Betalningar räknas bara i din webbläsare: för ett krypterat dokument känner servern bara till betalningsdatum och status, inte belopp eller avgift",
+          "Sändning via Peppol och AI-förslag med belopp. Kortbetalning bara på ett dokument där du tillåter det – beloppet att betala går då läsbart till Billanta och Stripe. När du låser upp valvet krypterar din webbläsare det betalda beloppet i betalningarna och Billanta raderar belopp och avgift",
+          "Påminnelser, veckosammanfattningen och summor för förfallna fakturor i e-post utelämnar beloppet"
+        ],
+        "how": [
+          "Varje rad krypteras i din webbläsare som en helhet: antal, pris, momssats och rabatt. Dokumentsummorna får ett eget kuvert. Allt under dokumentets nyckel, så kundlänken öppnar dem också.",
+          "Servern sparar nollor i stället för siffrorna, så ingen av dess summor innehåller ett verkligt belopp.",
+          "Dokument från AI (Telegram, WhatsApp) behåller läsbara belopp tills du sparar dem i redigeraren.",
+          "Tidigare dokument förblir läsbara tills du krypterar dem med knappen Kryptera befintliga belopp."
+        ],
+        "changes": [
+          "PDF, ISDOC, UBL och QR-betalningen skapas av din webbläsare, och på kundlänken av kundens webbläsare",
+          "Exporter till redovisningskonsulten (CSV, Pohoda, Money S3), momsdeklarationer och rapporter, underlaget för skattedeklarationen, årssammanställningen, inkomstdeklarationen och översikterna för ČSSZ och sjukförsäkringen byggs av din webbläsare när du låser upp valvet. Ett dokument som den inte kan öppna stoppar filen",
+          "Översikten och periodrapporten lägger till de förseglade dokumenten medan valvet är upplåst",
+          "Nettoinkomsten och förifyllningen i kalkylatorn för schablonskatt beräknas av din webbläsare när du låser upp valvet",
+          "Återkommande fakturor kopierar de krypterade beloppen oförändrade"
+        ]
+      },
+      "howTitle": "Så fungerar det:",
+      "changesTitle": "Fungerar annorlunda:"
+    },
+    "enable": {
+      "offTitle": "Konfidentiellt läge är av",
+      "ownerOnly": "Bara företagets ägare kan slå på det.",
+      "introTitle": "Konfidentiellt läge",
+      "intro": "Utvalda texter krypteras direkt i din webbläsare med en nyckel som bara ditt företag känner till. Servern, dess säkerhetskopior och vi kan inte läsa dem.",
+      "notE2eeNote": "Du låser upp det med ett valvlösenord, en passkey eller återställningskoden. Inloggning eller tvåfaktorsautentisering öppnar inte nyckeln – annars skulle servern behöva känna till den.",
+      "chooseTitle": "Vad ska krypteras",
+      "chooseLead": "Varje alternativ slår av funktioner som behöver läsa texten. Resten av appen fortsätter att fungera.",
+      "warningsTitle": "Innan du slår på det",
+      "warnings": {
+        "lost": "Jag förstår att om vi förlorar alla valvlösenord och återställningskoden kan krypterade data inte återställas. Inte heller supporten kan öppna dem.",
+        "archive": "Jag förstår att vi måste spara dokument i 10 år och själva lämna in momsdeklarationer och rapporter. Vi laddar regelbundet ner dokumentarkivet.",
+        "features": "Jag förstår vilka funktioner som slutar fungera för krypterade dokument."
+      },
+      "next": "Fortsätt",
+      "back": "Tillbaka",
+      "passwordTitle": "Valvlösenord",
+      "passwordLead": "Ett annat än ditt inloggningslösenord, minst {n} tecken. Det skickas aldrig till servern.",
+      "password": "Valvlösenord",
+      "passwordAgain": "Lösenordet igen",
+      "codeTitle": "Återställningskod",
+      "codeLead": "Visas bara nu. Skriv ut den eller spara den utanför datorn. Den låser upp data om du glömmer ditt lösenord, och du ger den till kollegor som ska ha åtkomst.",
+      "copied": "Kopierat",
+      "copy": "Kopiera",
+      "download": "Ladda ner som fil",
+      "codeFileHeader": "Återställningskod för Konfidentiellt läge ({site}). Förvara den på ett säkert ställe.",
+      "retype": "Skriv koden igen för att kontrollera den",
+      "retypeMismatch": "Koden stämmer inte än.",
+      "submit": "Slå på Konfidentiellt läge",
+      "done": "Konfidentiellt läge är på.",
+      "errors": {
+        "acks": "Bekräfta alla varningar.",
+        "passwordShort": "Lösenordet måste ha minst {n} tecken.",
+        "passwordMismatch": "Lösenorden stämmer inte överens.",
+        "failed": "Det gick inte att slå på. Försök igen.",
+        "vault_already_enabled": "Konfidentiellt läge är redan på.",
+        "owner_only": "Bara företagets ägare kan slå på det.",
+        "plan_required": "Konfidentiellt läge ingår i planerna Plus och Business."
+      }
+    },
+    "settings": {
+      "title": "Konfidentiellt läge",
+      "description": "Kryptera dokument, bilagor, kontakter och belopp i din webbläsare.",
+      "loadError": "Det gick inte att läsa in inställningarna.",
+      "failed": "Det fungerade inte. Försök igen.",
+      "onTitle": "Konfidentiellt läge är på",
+      "unlockedHere": "Upplåst i den här webbläsaren. Nyckeln raderas när du loggar ut.",
+      "lockedHere": "Låst i den här webbläsaren.",
+      "lock": "Lås",
+      "unlock": "Lås upp",
+      "archiveTitle": "Arkivet är ditt ansvar",
+      "archiveBody": "Du måste spara dokument i 10 år, och momsdeklarationer och rapporter förblir din skyldighet. Ladda regelbundet ner dokumentarkivet och förvara återställningskoden utanför datorn.",
+      "archiveLink": "Exporter och arkiv",
+      "sealTitle": "Kryptera befintliga dokument",
+      "sealLead": "Äldre dokument förblir okrypterade tills du redigerar dem eller krypterar dem här.",
+      "sealNew": "Kryptera nya dokument automatiskt",
+      "sealNewHint": "Alternativet Kryptera det här dokumentet är påslaget som standard i redigeraren.",
+      "saved": "Sparat",
+      "methodsTitle": "Mina sätt att låsa upp",
+      "passwordSet": "Valvlösenord är inställt",
+      "passwordMissing": "Du har inget valvlösenord än",
+      "changePassword": "Ändra",
+      "setPassword": "Ställ in",
+      "passkeyUnnamed": "Passkey",
+      "passkeyRemoved": "Passkey borttagen",
+      "removePasskey": "Ta bort passkey",
+      "passkeyLead": "Lås upp med fingeravtryck eller ansikte",
+      "addPasskey": "Lägg till en passkey",
+      "newPassword": "Nytt valvlösenord (minst {n} tecken)",
+      "savePassword": "Spara lösenordet",
+      "passwordShort": "Lösenordet måste ha minst {n} tecken.",
+      "passwordSaved": "Valvlösenordet sparat",
+      "passkeyHint": "Bekräfta med ditt nuvarande lösenord eller återställningskoden, sedan ber din webbläsare dig skapa en passkey.",
+      "passkeyLabel": "Namn (t.ex. Laptop)",
+      "passkeyNoPrf": "Den här enheten eller webbläsaren stöder inte passkeys för kryptering.",
+      "passkeyAdded": "Passkey tillagd",
+      "recoveryTitle": "Återställningskod",
+      "recoveryLead": "En ny kod ogiltigförklarar den gamla direkt. Kollegor som låste upp med den gamla koden behåller sitt eget lösenord.",
+      "recoveryShownOnce": "Koden visas bara nu. Förvara den på ett säkert ställe.",
+      "recoveryWritten": "Jag har sparat den",
+      "recoveryNew": "Skapa en ny återställningskod",
+      "recoveryReplaced": "Den nya återställningskoden är aktiv",
+      "categoriesTitle": "Vad som krypteras",
+      "categoriesLead": "Du kan lägga till en kategori senare. Att slå av en slutar bara kryptera nya data; det som är krypterat förblir krypterat.",
+      "categoriesMin": "Behåll minst en kategori påslagen.",
+      "categoryOffConfirm": "Slå av den här kategorin? Nya filer och texter krypteras inte längre. Det som redan är krypterat förblir krypterat.",
+      "passkeyStepUp": "Låser upp valvet och bekräftar känsliga ändringar",
+      "passkeyUnlockOnly": "Låser bara upp valvet. För att den också ska bekräfta känsliga ändringar, lägg till den igen och ta bort den här.",
+      "categoryOffTitle": "Sluta kryptera den här kategorin?",
+      "categoryOff": "Slå av",
+      "categoryOffBack": "Tillbaka"
+    },
+    "plan": {
+      "title": "Konfidentiellt läge ingår i planerna Plus och Business",
+      "body": "Efter uppgraderingen slår företagets ägare på det här. Om du senare nedgraderar kan redan krypterade dokument fortfarande låsas upp och läsas.",
+      "upgrade": "Se planerna",
+      "downgradedTitle": "För att kryptera fler dokument krävs planen Plus eller Business",
+      "downgradedBody": "Du kan fortfarande låsa upp, läsa och redigera krypterade dokument. Nya dokument sparas utan kryptering."
+    },
+    "clientLink": {
+      "ready": "Länken bär nyckeln till de krypterade texterna (efter #). Kunden ser hela texten med den; servern får aldrig nyckeln.",
+      "locked": "Det här dokumentet är krypterat. Lås upp valvet så får länken nyckeln som kunden behöver för att läsa hela texten.",
+      "prepare": "Det här dokumentet krypterades innan kundnycklar fanns. Ge det en egen nyckel, sedan kan du skicka det i länken. Bara omkrypterade texter går till servern.",
+      "failed": "Det gick inte att förbereda kundnyckeln. Försök igen.",
+      "loading": "Förbereder kundnyckeln…",
+      "unlock": "Lås upp valvet",
+      "prepareButton": "Förbered kundlänken",
+      "shareOnly": "Skicka den bara till kunden. Alla som har den fullständiga länken kan också läsa de krypterade texterna.",
+      "serverEmail": "E-postmeddelandet som servern skickar har länken utan nyckeln. Kunden ser beloppen där men inte de krypterade texterna, om de inte tidigare öppnat länken med nyckeln i samma webbläsare. För att de ska kunna läsa texterna, skicka själv länken ovan."
+    },
+    "search": {
+      "lockedHint": "{n, plural, one {# dokument har krypterade texter som servern inte kan söka i.} other {# dokument har krypterade texter som servern inte kan söka i.}} Lås upp så söker din webbläsare i dem.",
+      "unlock": "Lås upp och sök",
+      "searching": "Söker i krypterade texter i din webbläsare…",
+      "included": "Resultaten omfattar krypterade texter, sökta bara i din webbläsare.",
+      "failed": "Det gick inte att söka i de krypterade texterna. Resultaten omfattar bara läsbara texter.",
+      "skippedLocked": "{n, plural, one {# låst dokument söktes inte igenom.} other {# låsta dokument söktes inte igenom.}}"
+    },
+    "export": {
+      "title": "Export med dekrypterade texter",
+      "lead": "Dokument från den valda perioden, inklusive radbeskrivningar och anteckningar. Filen byggs i din webbläsare och sparas direkt på din dator; servern ser den aldrig. Behandla den som ett känsligt dokument.",
+      "csv": "Ladda ner CSV",
+      "json": "Ladda ner JSON",
+      "working": "Dekrypterar…",
+      "done": "{n, plural, one {Sparade # dokument.} other {Sparade # dokument.}}",
+      "failed": "Det gick inte att förbereda exporten. Försök igen.",
+      "needsUnlock": "Du ombeds först låsa upp Konfidentiellt läge.",
+      "skippedLocked": "{n, plural, one {# låst dokument saknas i exporten.} other {# låsta dokument saknas i exporten.}}",
+      "unreadable": "[Kan inte dekrypteras]",
+      "unreadableCount": "{n, plural, one {# text kunde inte dekrypteras.} other {# texter kunde inte dekrypteras.}}",
+      "accountingNote": "Om du krypterar belopp eller kontakter bygger din webbläsare de här exporterna efter upplåsning, och data i dem är fullständiga. Annars bygger servern dem och de visar ”[Důvěrný obsah]” i stället för krypterade texter.",
+      "columns": {
+        "documentType": "Dokumenttyp",
+        "invoiceNumber": "Nummer",
+        "status": "Status",
+        "issueDate": "Fakturadatum",
+        "taxableSupplyDate": "Skattepliktsdatum",
+        "dueDate": "Förfallodatum",
+        "paidAt": "Betald",
+        "contactName": "Kund",
+        "contactIco": "Organisationsnummer",
+        "variableSymbol": "Variabelsymbol",
+        "currency": "Valuta",
+        "totalWithoutVat": "Exkl. moms",
+        "totalVat": "Moms",
+        "total": "Totalt",
+        "noteAbove": "Text ovanför raderna",
+        "noteBelow": "Text under raderna",
+        "internalNote": "Intern anteckning",
+        "itemDescription": "Rad",
+        "itemCode": "Radkod",
+        "quantity": "Antal",
+        "unit": "Enhet",
+        "unitPrice": "À-pris",
+        "vatRate": "Momssats %",
+        "discountPercent": "Rabatt %"
+      }
+    },
+    "outbox": {
+      "badge": "{n, plural, one {# e-postmeddelande väntar} other {# e-postmeddelanden väntar}} på att skickas med PDF:en",
+      "open": "Visa",
+      "title": "E-postmeddelanden som väntar på PDF:en",
+      "back": "Stäng",
+      "send": "Skicka ({n})",
+      "unlockAndSend": "Lås upp och skicka ({n})",
+      "lead": "Servern kan inte själv göra om ett krypterat dokument till en PDF. PDF:en skapas här, i en webbläsare med Konfidentiellt läge upplåst.",
+      "passThroughPdf": "PDF:en skapas i din webbläsare. Servern skickar den vidare till mottagaren en gång och sparar den inte.",
+      "unnumbered": "Inget nummer",
+      "kind": {
+        "invoice": "Hela e-postmeddelandet väntar",
+        "invoice_pdf": "PDF till en skickad länk"
+      },
+      "dismiss": "Skicka inte",
+      "settingsHint": "Välj när och hur PDF:en skickas i",
+      "settingsLink": "inställningarna för Konfidentiellt läge",
+      "sent": "{n, plural, one {# e-postmeddelande skickat} other {# e-postmeddelanden skickade}}",
+      "failed": "{n, plural, one {# e-postmeddelande kunde inte skickas} other {# e-postmeddelanden kunde inte skickas}}"
+    },
+    "emailSettings": {
+      "title": "E-post för krypterade dokument",
+      "lead": "Vad som händer när du skickar ett krypterat dokument. Länk, belopp, förfallodatum, betalningsreferens och QR-betalning skickas alltid.",
+      "mode": {
+        "link_now": "Länken nu, PDF:en senare",
+        "wait": "Vänta och skicka allt på en gång",
+        "link_only": "Bara länken, aldrig en PDF"
+      },
+      "modeHint": {
+        "link_now": "Kunden får direkt ett e-postmeddelande med länken. PDF:en följer i ett andra meddelande när en teammedlem skickar den från en webbläsare med läget upplåst.",
+        "wait": "E-postmeddelandet skickas bara med PDF:en, från webbläsaren hos en teammedlem med läget upplåst. Tills dess får kunden ingenting.",
+        "link_only": "Kunden får bara länken och öppnar dokumentet där. Servern tar aldrig emot dess texter."
+      },
+      "autoSend": "Skicka PDF:er automatiskt",
+      "autoSendHint": "Så snart en teammedlem öppnar appen med läget upplåst skickas väntande PDF:er utan ytterligare klick.",
+      "passThrough": "Varje skickad PDF passerar servern en gång, eftersom e-post skickas därifrån. Servern sparar eller loggar den inte.",
+      "saved": "Sparat",
+      "failed": "Det gick inte att spara"
+    },
+    "device": {
+      "title": "Kom ihåg upplåsningen på den här enheten",
+      "hint": "Läget förblir upplåst efter att webbläsaren stängts, utan 12-timmarsgränsen, så att väntande PDF:er kan skickas när du öppnar appen. Nyckeln sparas i webbläsaren på ett sätt som inte kan läsas eller kopieras. Lås, att slå av detta eller utloggning tar bort den.",
+      "risk": "Slå bara på detta för din egen enhet som ingen annan använder. Alla som öppnar den här webbläsaren ser de krypterade texterna.",
+      "on": "Den här enheten kommer ihåg upplåsningen",
+      "off": "Upplåsningen går ut efter 12 timmar igen",
+      "failed": "Det fungerade inte. Lås först upp läget."
+    },
+    "serverView": {
+      "title": "Vad servern ser",
+      "lead": "Så här lagras texterna i det här dokumentet på servern. Bara en webbläsare med läget upplåst kan dekryptera dem.",
+      "server": "Servern har:",
+      "you": "Du ser:",
+      "noteAbove": "Text ovanför raderna",
+      "noteBelow": "Text under raderna",
+      "internalNote": "Intern anteckning",
+      "item": "Rad {n}",
+      "notSealed": "Servern ser alltid dokumentnummer, variabelsymbol, förfallodatum, valuta och status, så att den kan numrera dokument, bevaka förfallodatum och matcha betalningar. Den ser köparen och beloppen bara om du inte har slagit på kryptering för kontakter och belopp.",
+      "more": "Hur det fungerar och hur du kontrollerar det"
+    },
+    "sealFiles": {
+      "button": "Kryptera befintliga bilagor",
+      "title": "Kryptera befintliga bilagor",
+      "what": "Din webbläsare laddar ner de dokumentbilagor och utgiftskvitton som servern fortfarande kan läsa, krypterar dem och laddar upp dem igen i deras ställe.",
+      "loses": "Krypterade bilagor försvinner från kundens delade länk, och fakturans e-post innehåller dem bara efter att du bekräftat vid sändning.",
+      "resumable": "Bilagor till låsta dokument hoppas över. Om du stänger fönstret fortsätter nästa körning där du slutade.",
+      "cancel": "Tillbaka",
+      "confirm": "Kryptera",
+      "progress": "Krypterar… {n}",
+      "done": "{n, plural, one {# bilaga krypterad} other {# bilagor krypterade}}.",
+      "partial": "{n} krypterade, {failed} misslyckades. Försök igen senare.",
+      "nothing": "Det fanns inget att kryptera.",
+      "failed": "Krypteringen misslyckades. Bilagor som redan är krypterade förblir krypterade."
+    },
+    "contactEditor": {
+      "locked": "Den här kontakten är krypterad. Lås upp den för att redigera den.",
+      "otherKey": "Den här kontakten är krypterad med en annan nyckel och kan inte öppnas på den här enheten.",
+      "unlock": "Lås upp",
+      "sealedNote": "Konfidentiellt läge: namn, adress, kontaktperson, telefon och anteckning sparas krypterade. Organisationsnummer, momsnummer och land förblir läsbara.",
+      "sealEmail": "Kryptera även e-posten",
+      "sealEmailWarning": "Servern skickar då ingen faktura eller påminnelse till den här kontakten. Skicka den från din egen e-post eller kopiera länken.",
+      "errors": {
+        "contact_plaintext": "Kontakten sparades inte: vissa uppgifter var inte krypterade. Försök igen.",
+        "contact_partly_sealed": "Kontakten sparades inte: den har krypterade uppgifter, men Konfidentiellt läge för kontakter är av.",
+        "contact_sealed": "Den här kontakten är krypterad. Lås upp den och spara igen så att den förblir krypterad.",
+        "vault_category_off": "Kryptering av kontakter är av. Slå på den i inställningarna för Konfidentiellt läge.",
+        "plan_required": "Kryptering av kontakter ingår i en högre plan."
+      },
+      "documentsNote": "Utkast tar själva upp de redigerade uppgifterna. Utfärdade dokument behåller kunden per fakturadatum, och att redigera kontakten ändrar dem inte. Om kunden fortfarande är läsbar på dem, kryptera den med Kryptera befintliga kontakter i",
+      "documentsLink": "inställningarna för Konfidentiellt läge"
+    },
+    "sealContacts": {
+      "button": "Kryptera befintliga kontakter",
+      "title": "Kryptera befintliga kontakter",
+      "what": "Din webbläsare läser in de kontakter som servern fortfarande kan läsa, krypterar namn, adress, kontaktperson, telefon och anteckning och sparar dem igen. Sedan gör den likadant med kunden som kopierats till deras dokument.",
+      "keeps": "Organisationsnummer, momsnummer, land och e-post förblir läsbara. Du kan kryptera e-posten på varje kontakt separat.",
+      "loses": "Sökning bland kontakter körs då bara i din webbläsare, och servern kan inte längre skapa PDF eller ISDOC för de här kunderna.",
+      "resumable": "Låsta dokument hoppas över. Om du stänger fönstret fortsätter nästa körning där du slutade.",
+      "cancel": "Tillbaka",
+      "confirm": "Kryptera",
+      "progress": "Krypterar… {n}",
+      "done": "{n, plural, one {# kontakt krypterad} other {# kontakter krypterade}}.",
+      "nothing": "Det fanns inget att kryptera.",
+      "failed": "Krypteringen misslyckades. Kontakter som redan är krypterade förblir krypterade."
+    },
+    "emailSealed": "Kundens e-post är krypterad, så servern skickar inget till den. Skicka fakturan från din egen e-post eller kopiera kundlänken.",
+    "sealAmounts": {
+      "button": "Kryptera befintliga belopp",
+      "title": "Kryptera befintliga belopp",
+      "what": "Din webbläsare läser in dokumenten vars belopp är läsbara på servern, krypterar antal, priser, momssatser, rabatter och summor och sparar dem igen. På servern blir nollor kvar i deras ställe.",
+      "keeps": "Dokumentnummer, variabelsymbol, förfallodatum, valuta och status förblir läsbara, så du kan fortfarande hitta betalningar via variabelsymbol.",
+      "loses": "Servern skapar då inte PDF:er, ISDOC eller exporter för de här dokumenten; din webbläsare bygger dem när du låser upp valvet. Nettoinkomsten utelämnar dem. Ett betalt dokument förblir betalt.",
+      "resumable": "Låsta dokument hoppas över. Det som redan betalats krypteras som en betalning av dokumentet. Om du stänger fönstret fortsätter nästa körning där du slutade.",
+      "cancel": "Tillbaka",
+      "confirm": "Kryptera",
+      "progress": "Krypterar… {n}",
+      "done": "{n, plural, one {Krypterade beloppen i # dokument} other {Krypterade beloppen i # dokument}}.",
+      "nothing": "Inget att kryptera.",
+      "failed": "Krypteringen misslyckades. Dokument som redan är krypterade förblir krypterade."
+    },
+    "amounts": {
+      "paidSealed": "Dokumentets belopp är krypterade, så det här registrerar en betalning av hela beloppet. Lägg till en delbetalning eller en avgift under Betalningar på dokumentsidan.",
+      "leftOut": "Utesluter {count, plural, one {# dokument} other {# dokument}} med krypterade belopp – lås upp valvet",
+      "exportLocked": "Dokument med krypterade belopp kan bara tas med i filen när valvet är upplåst.",
+      "exportUnreadable": "Ingen fil skapades: {count, plural, one {# dokument} other {# dokument}} kan inte öppnas med den här nyckeln. Ett saknat dokument skulle göra filen felaktig.",
+      "creditNoteLocked": "En kreditfaktura till en faktura med krypterade belopp förbereds när valvet är upplåst.",
+      "creditNoteUnreadable": "Fakturans belopp kan inte öppnas med den här nyckeln, så ingen kreditfaktura skapades.",
+      "bulkSealed": "Mallens belopp är krypterade. Lås upp valvet så krypteras varje utkast med sin egen nyckel.",
+      "reportIncluded": "Omfattar {count, plural, one {# dokument} other {# dokument}} med förseglade belopp, öppnade av den här webbläsaren.",
+      "reportOpening": "Öppnar de förseglade beloppen…",
+      "reportUnreadable": "Ingen rapport: {count, plural, one {# dokument} other {# dokument}} kan inte öppnas med den här nyckeln. Utan dem skulle siffrorna bli för låga.",
+      "reportLocked": "Några av årets dokument har förseglade belopp. Din webbläsare räknar ut siffrorna när du låser upp valvet.",
+      "unlock": "Lås upp valvet",
+      "bulkSealedDrafts": "En mall med krypterade belopp skapar bara utkast. Utfärda dem ett i taget efteråt."
+    },
+    "payments": {
+      "title": "Betalningar",
+      "locked": "Betalningsbeloppen är krypterade. Lås upp valvet för att se dem.",
+      "otherKey": "En betalning kan inte öppnas med den här nyckeln, så det återstående beloppet visas inte.",
+      "unlock": "Lås upp",
+      "paid": "Betalt {amount}",
+      "remaining": "{amount} av {total} kvar",
+      "feeShort": "avgift {amount}",
+      "carried": "från en tidigare betalning",
+      "fromBank": "från banken",
+      "delete": "Radera betalning",
+      "confirmDelete": "Radera den här betalningen? Utifrån de återstående betalningarna blir dokumentet obetalt eller delvis betalt igen.",
+      "amount": "Belopp",
+      "fee": "Avgift",
+      "date": "Betalningsdatum",
+      "add": "Lägg till betalning",
+      "invalid": "Ange ett positivt belopp och en avgift på noll eller mer.",
+      "failed": "Betalningen kunde inte sparas. Försök igen.",
+      "added": "Betalningen sparad, resten är fortfarande obetald.",
+      "paidInFull": "Dokumentet är betalt i sin helhet.",
+      "card": {
+        "label": "Tillåt kortbetalning",
+        "hint": "Kunden kan då betala {amount} med kort från länken. Just det här beloppet sparas okrypterat, och Billanta och Stripe kommer att se det.",
+        "on": "Kortbetalning är påslagen för {amount}. Det här beloppet sparas okrypterat, och Billanta och Stripe ser det. Nästa betalning slår av det."
+      },
+      "cardWaiting": "med kort, väntar på kryptering",
+      "cardSealed": "{n, plural, one {En kortbetalning krypterades och lades till betalningarna.} other {# kortbetalningar krypterades och lades till betalningarna.}}"
+    },
+    "bankMatch": {
+      "title": "Föreslagna matchningar för krypterade dokument",
+      "hint": "Din webbläsare jämförde de omatchade betalningarna med de öppnade beloppen. Servern känner inte till beloppen, så inget matchas förrän du bekräftar det.",
+      "locked": "Några dokument har krypterade belopp. Lås upp valvet så föreslår vi vilka betalningar som hör till dem.",
+      "unlock": "Lås upp",
+      "confirm": "Matcha",
+      "failed": "Betalningen kunde inte matchas. Försök igen.",
+      "matched": "Betalningen är matchad mot dokument {number}.",
+      "ambiguous": "ett annat dokument passar också, kontrollera",
+      "reason": {
+        "vs_amount": "variabelsymbol och belopp stämmer",
+        "vs_partial": "variabelsymbolen stämmer, delbetalning",
+        "amount_date": "belopp och datum stämmer, ingen variabelsymbol"
+      }
+    }
+  },
   "vaultPublic": {
     "integrity": {
       "title": "Kodkontroll",
@@ -13592,6 +14185,107 @@
     "planned": [
       "Vi kommer även att publicera en kopia av krypteringskoden i ett eget GitHub-repo, så att dess historik är publik även utanför vår server."
     ]
+  },
+  "paymentAudit": {
+    "title": "Årlig betalningsrevision",
+    "intro": "Varje faktura för året mot de pengar som faktiskt kom in via bank, PayPal, Stripe eller kort, och de betalningar som ingen faktura förklarar. Värt en titt före skattedeklarationen.",
+    "back": "Tillbaka till rapporterna",
+    "prev": "Föregående år",
+    "next": "Nästa år",
+    "yearLabel": "Revisionsår",
+    "filterLabel": "Filtrera på status",
+    "export": "Exportera CSV",
+    "noTenant": "Ställ först in ett företag.",
+    "loadError": "Det gick inte att läsa in betalningsrevisionen. Försök ladda om sidan.",
+    "noAccess": {
+      "title": "Bara för ägare och administratörer",
+      "body": "Betalningsrevisionen visar varje betalning i företaget med dess kund, så bara ägaren och administratörer kan se den."
+    },
+    "cards": {
+      "invoices": "Årets fakturor",
+      "problems": "Att kontrollera",
+      "underpaid": "Saknas fortfarande ({home})",
+      "withoutInvoice": "Betalningar utan faktura"
+    },
+    "filter": {
+      "problems": "Att kontrollera",
+      "all": "Alla"
+    },
+    "status": {
+      "paid": "Betald",
+      "paidFee": "Betald, avgift {fee}",
+      "paidFeeShort": "Betald med avgift",
+      "underpaid": "Underbetald",
+      "overpaid": "Överbetald",
+      "unpaid": "Obetald",
+      "manual": "Markerad för hand, ingen betalning hittad",
+      "sealed": "Krypterade belopp",
+      "unverified": "Kan inte kontrolleras (kurs saknas)"
+    },
+    "txStatus": {
+      "no_invoice": "Ingen faktura",
+      "not_issued": "Bara på ett utkast eller en makulerad faktura",
+      "ignored": "Ignorerad"
+    },
+    "cols": {
+      "number": "Faktura",
+      "date": "Datum",
+      "party": "Kund",
+      "payer": "Betalare",
+      "currency": "Valuta",
+      "total": "Totalt",
+      "received": "Mottaget",
+      "fee": "Avgifter",
+      "difference": "Differens",
+      "differenceHome": "Differens ({home})",
+      "status": "Status",
+      "sources": "Källor",
+      "amount": "Belopp",
+      "source": "Källa"
+    },
+    "csv": {
+      "kind": "Typ",
+      "invoice": "Faktura",
+      "payment": "Betalning utan faktura"
+    },
+    "invoices": {
+      "heading": "Fakturor",
+      "empty": "Inga fakturor med den här statusen.",
+      "noProblems": "Varje faktura för året stämmer med pengarna som kom in.",
+      "note": "Betalda fakturor räknas till året de betalades, obetalda till året de utfärdades. En differens som förklaras av en registrerad avgift visas som ”betald med avgift”. En betalning i en annan valuta jämförs till den officiella kursen för dagen, med en tolerans på {percent} %."
+    },
+    "transactions": {
+      "heading": "Betalningar utan faktura",
+      "intro": "Årets inkommande betalningar som inte är kopplade till en utfärdad faktura. Dina egna PayPal-överföringar och valutaväxlingar är utelämnade.",
+      "empty": "Varje inkommande betalning för året har sin faktura.",
+      "draft": "Utkast",
+      "likelyTransfer": "Troligen din egen överföring från PayPal"
+    },
+    "sources": {
+      "heading": "Per källa",
+      "empty": "Ingen betalning kom in det här året.",
+      "incoming": "Mottaget",
+      "paired": "Kopplat",
+      "withoutInvoice": "Ingen faktura",
+      "ignored": "Ignorerat",
+      "ownMoves": "Överföringar och växlingar",
+      "feesNote": "Avgifter på årets fakturor totalt: {fees}."
+    },
+    "sourceNames": {
+      "paypal": "PayPal",
+      "stripe": "Stripe",
+      "wise": "Wise",
+      "revolut": "Revolut",
+      "fio": "Fio",
+      "psd2": "PSD2",
+      "upload": "Uppladdat kontoutdrag",
+      "card": "Kortbetalning"
+    },
+    "sealed": {
+      "locked": "Revisionen har ännu inte kontrollerat {count, plural, one {# faktura} other {# fakturor}} med krypterade belopp. Lås upp valvet så fyller den här webbläsaren i dem.",
+      "unreadable": "{count, plural, one {# faktura kunde inte öppnas} other {# fakturor kunde inte öppnas}} och behåller statusen ”Krypterade belopp”.",
+      "failed": "De krypterade fakturorna ({count}) kunde inte läsas in. Försök ladda om sidan."
+    }
   },
   "changelog": {
     "seoTitle": "Billantas ändringslogg – vad vi har lagt till och rättat",
