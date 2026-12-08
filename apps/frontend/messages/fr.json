@@ -18150,5 +18150,30 @@
     "missingTransaction": "Ce lien de paiement n’est pas valide. Recommencez depuis la page d’abonnement.",
     "notConfigured": "Le paiement par carte n’est pas activé pour le moment.",
     "merchantNote": "Le paiement est traité par Paddle.com, notre revendeur (merchant of record). Paddle émet la facture et gère la TVA."
+  },
+  "foreignCityPages": {
+    "metaTitle": "Facturer à {city}, {country}",
+    "metaDescription": "Facturer à {city} : les taux et règles vérifiés pour {region}, ce qui vaut dans tout le pays ({country}) et comment envoyer des factures correctes avec Billanta.",
+    "metaDescriptionBasic": "Facturer à {city} ({country}) : les règles nationales pour les factures et comment envoyer des factures correctes avec Billanta.",
+    "heading": "Facturer à {city}",
+    "lead": "Ce qu’une entreprise de {city} ({region}, {country}) doit savoir avant d’envoyer une facture : d’abord les règles locales que nous avons vérifiées, puis ce qui est identique dans tout le pays.",
+    "factsTitle": "{city} en bref",
+    "population": "Population",
+    "country": "Pays",
+    "currency": "Monnaie",
+    "localTitle": "Règles locales à {city}",
+    "scopeCity": "S’applique à {city}",
+    "scopeRegion": "Vaut pour {region} dans son ensemble",
+    "source": "Source",
+    "noLocalFacts": "Nous n’avons pas encore de données locales vérifiées pour {city}. Cette page ne couvre donc que les règles valables dans tout le pays ({country}).",
+    "countryTitle": "Ce qui vaut dans tout le pays ({country})",
+    "countryText": "Les taux de TVA, les mentions obligatoires, les numéros fiscaux et les délais de déclaration sont les mêmes à {city} que dans le reste du pays. La page du pays les détaille avec leurs sources.",
+    "billantaTitle": "Ce que fait Billanta",
+    "billantaText": "Billanta établit des factures en {currency} avec les mentions exigées ({country}), les numérote à la suite et les archive. Billanta ne dépose aucune déclaration fiscale et ne vous inscrit auprès d’aucune administration. Les données locales ci-dessus servent de repère ; vérifiez la source indiquée avant de vous y fier.",
+    "cta": "Créer un compte gratuit",
+    "nearbyTitle": "Autres villes ({country})",
+    "attribution": "Noms de villes, population et coordonnées : {geonames}, sous licence {license}.",
+    "citiesTitle": "Facturer dans les villes ({country})",
+    "citiesMore": "{n, plural, one {# autre ville} other {# autres villes}}"
   }
 }

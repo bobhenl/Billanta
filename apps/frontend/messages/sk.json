@@ -19094,5 +19094,30 @@
     "missingTransaction": "Tento odkaz na platbu nie je platný. Začnite znova na stránke predplatného.",
     "notConfigured": "Platba kartou teraz nie je zapnutá.",
     "merchantNote": "Platbu spracúva Paddle.com, náš predajca (merchant of record). Faktúru a DPH vybavuje Paddle."
+  },
+  "foreignCityPages": {
+    "metaTitle": "Fakturácia v {city}, {country}",
+    "metaDescription": "Fakturácia v {city}: miestne sadzby a pravidlá, ktoré máme overené pre {region}, čo platí v celej krajine {country} a ako s Billantou posielať správne faktúry.",
+    "metaDescriptionBasic": "Fakturácia v {city} ({country}): celoštátne pravidlá pre faktúry a ako s Billantou posielať správne faktúry.",
+    "heading": "Fakturácia v {city}",
+    "lead": "Čo by mala firma z {city} ({region}, {country}) vedieť pred vystavením faktúry: miestne pravidlá, ktoré sme overili, a potom to, čo platí v celej krajine {country}.",
+    "factsTitle": "{city} v skratke",
+    "population": "Počet obyvateľov",
+    "country": "Krajina",
+    "currency": "Mena",
+    "localTitle": "Miestne pravidlá v {city}",
+    "scopeCity": "Platí v {city}",
+    "scopeRegion": "Platí v celom regióne {region}",
+    "source": "Zdroj",
+    "noLocalFacts": "Pre {city} zatiaľ nemáme overené miestne údaje, preto stránka opisuje len pravidlá pre celú krajinu {country}.",
+    "countryTitle": "Čo platí v celej krajine {country}",
+    "countryText": "Sadzby dane, povinné údaje na faktúre, daňové čísla a termíny podania sú v {city} rovnaké ako vo zvyšku krajiny {country}. Stránka krajiny ich uvádza aj so zdrojmi.",
+    "billantaTitle": "Ako to rieši Billanta",
+    "billantaText": "Billanta vystaví faktúru v mene {currency} s údajmi, ktoré {country} vyžaduje, čísluje faktúry v rade a vedie archív. Nepodáva daňové priznania a nikde vás neregistruje. Miestne údaje vyššie slúžia na orientáciu; skôr než sa na niektorý spoľahnete, overte si ho v uvedenom zdroji.",
+    "cta": "Vytvoriť účet zadarmo",
+    "nearbyTitle": "Ďalšie mestá v krajine {country}",
+    "attribution": "Názvy miest, počet obyvateľov a súradnice: {geonames}, licencia {license}.",
+    "citiesTitle": "Fakturácia v mestách: {country}",
+    "citiesMore": "{n, plural, one {Ďalšie # mesto} few {Ďalšie # mestá} other {Ďalších # miest}}"
   }
 }

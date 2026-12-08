@@ -5,6 +5,7 @@ import { ArrowRight, ExternalLink, X } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { countryDeadlineList, countryInvoiceSample, countryPack, localized, type CountryInvoiceSample, type CountryPack } from '@faktur/cz-compliance';
 import { Breadcrumbs } from '@/components/breadcrumbs';
+import { CountryCities } from '@/components/public-tools/country-cities';
 import { CountryMoreLinks } from '@/components/public-tools/country-more-links';
 import { CountryInvoiceDetails } from '@/components/public-tools/country-sample-invoice';
 import { UsSalesTaxSection } from '@/components/public-tools/us-sales-tax';
@@ -15,7 +16,7 @@ import { demoEnabled } from '@/lib/demo';
 import { landingCountries } from '@/lib/open-countries';
 import { jsonLd, publicPageMetadata, webPageLd } from '@/lib/seo';
 import { SITE_NAME } from '@/lib/site';
-import { countryToolPath, toolCountries } from '@/lib/tool-countries';
+import { countryInText, countryToolPath, toolCountries } from '@/lib/tool-countries';
 import { buttonClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
 
@@ -35,6 +36,7 @@ import { cn } from '@/lib/utils';
  * row and its BreadcrumbList are both drawn (components/breadcrumbs.tsx),
  * the middle rung labelled from the hub's own title key.
  * The US page adds the sales-tax section (components/public-tools/us-sales-tax.tsx).
+ * Below the links: the country's city pages (lib/cities), when it has any.
  */
 type Params = { locale: string; country: string };
 
@@ -54,9 +56,14 @@ function landingCode(segment: string): string | null {
 const isoToday = () => new Date().toISOString().slice(0, 10);
 const contentLang = (locale: string) => (locale === 'cs' || locale === 'sk' ? locale : 'en');
 
+/**
+ * `country` is the name as it reads inside a sentence ("Invoicing in the
+ * United States"): every countryLanding string puts it after a preposition.
+ * `name` is the bare name, for where it stands alone (the breadcrumb).
+ */
 function texts(sample: CountryInvoiceSample, locale: string, fallbackTax: string) {
-  const country = new Intl.DisplayNames([intlLocale(locale)], { type: 'region' }).of(sample.country) ?? sample.country;
-  return { country, tax: sample.taxName ?? fallbackTax, currency: sample.currency };
+  const name = new Intl.DisplayNames([intlLocale(locale)], { type: 'region' }).of(sample.country) ?? sample.country;
+  return { country: countryInText(sample.country, locale, name), name, tax: sample.taxName ?? fallbackTax, currency: sample.currency };
 }
 
 /** Text the pack gives in the country's language and English: the own one first, the English one in brackets when it differs. */
@@ -147,7 +154,7 @@ export default async function InvoicingInCountry({ params }: { params: Promise<P
         crumbs={[
           [SITE_NAME, '/'],
           [tHub('title'), '/invoicing-in'],
-          [v.country, path]
+          [v.name, path]
         ]}
       />
       <h1 className="mt-6 text-3xl font-extrabold tracking-tight sm:text-4xl">{title}</h1>
@@ -240,6 +247,8 @@ export default async function InvoicingInCountry({ params }: { params: Promise<P
         <CountryMoreLinks code={code} locale={locale} current={landingPath(code)} />
       </div>
 
+      <CountryCities code={code} country={v.country} />
+
       {pack.sources.length > 0 && (
         <aside className="mt-12 space-y-2 rounded-xl border border-border bg-card p-4 text-sm">
           <h2 className="font-semibold">{t('sourcesTitle', { date: day(pack.verifiedAt, { dateStyle: 'long' }) })}</h2>
@@ -267,7 +276,7 @@ function glanceLanguage(pack: CountryPack, label: string, name: (code: string) =
   return [];
 }
 
-type Vars = { country: string; tax: string; currency: string };
+type Vars = { country: string; name: string; tax: string; currency: string };
 
 /** Every number a business of the country can have, its format and whether the invoice must show it. */
 async function TaxIds({ pack, locale, v }: { pack: CountryPack; locale: string; v: Vars }) {

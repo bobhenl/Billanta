@@ -19092,5 +19092,30 @@
     "missingTransaction": "Tento odkaz na platbu není platný. Začněte znovu na stránce předplatného.",
     "notConfigured": "Platba kartou teď není zapnutá.",
     "merchantNote": "Platbu zpracovává Paddle.com, náš prodejce (merchant of record). Fakturu a DPH vyřizuje Paddle."
+  },
+  "foreignCityPages": {
+    "metaTitle": "Fakturace v {city}, {country}",
+    "metaDescription": "Fakturace v {city}: místní sazby a pravidla, která máme ověřená pro {region}, co platí v celé zemi {country} a jak s Billantou posílat správné faktury.",
+    "metaDescriptionBasic": "Fakturace v {city} ({country}): celostátní pravidla pro faktury a jak s Billantou posílat správné faktury.",
+    "heading": "Fakturace v {city}",
+    "lead": "Co by měla firma z {city} ({region}, {country}) vědět před vystavením faktury: místní pravidla, která jsme ověřili, a pak to, co platí v celé zemi {country}.",
+    "factsTitle": "{city} v kostce",
+    "population": "Počet obyvatel",
+    "country": "Země",
+    "currency": "Měna",
+    "localTitle": "Místní pravidla v {city}",
+    "scopeCity": "Platí v {city}",
+    "scopeRegion": "Platí v celém regionu {region}",
+    "source": "Zdroj",
+    "noLocalFacts": "Pro {city} zatím nemáme ověřená místní data, proto stránka popisuje jen pravidla pro celou zemi {country}.",
+    "countryTitle": "Co platí v celé zemi {country}",
+    "countryText": "Sazby daně, povinné údaje na faktuře, daňová čísla a termíny podání jsou v {city} stejné jako ve zbytku země {country}. Stránka země je uvádí i se zdroji.",
+    "billantaTitle": "Jak to řeší Billanta",
+    "billantaText": "Billanta vystaví fakturu v měně {currency} s údaji, které {country} vyžaduje, čísluje faktury v řadě a vede archiv. Nepodává daňová přiznání a nikde vás neregistruje. Místní údaje výše slouží pro orientaci; než se na některý spolehnete, ověřte si ho v uvedeném zdroji.",
+    "cta": "Založit účet zdarma",
+    "nearbyTitle": "Další města v zemi {country}",
+    "attribution": "Názvy měst, počet obyvatel a souřadnice: {geonames}, licence {license}.",
+    "citiesTitle": "Fakturace ve městech: {country}",
+    "citiesMore": "{n, plural, one {Další # město} few {Další # města} other {Dalších # měst}}"
   }
 }

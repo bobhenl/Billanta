@@ -2,7 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { countryLinks, type CountryLink } from '@/lib/country-links';
 import { getRateSource } from '@/lib/country-tools';
-import { countryName } from '@/lib/tool-countries';
+import { countryInText } from '@/lib/tool-countries';
 
 /**
  * "More about <country>": plain, server-rendered links between the public
@@ -14,7 +14,8 @@ export async function CountryMoreLinks({ code, locale, current }: { code: string
   const links = countryLinks(code).filter((l): l is Exclude<CountryLink, { kind: 'calculator' }> => l.kind !== 'calculator' && l.href !== current);
   if (links.length === 0) return null;
   const t = await getTranslations();
-  const country = countryName(code, locale);
+  // Every label below puts the name after a preposition ("More about the United States").
+  const country = countryInText(code, locale);
   const label = (l: (typeof links)[number]) => {
     switch (l.kind) {
       case 'landing':
