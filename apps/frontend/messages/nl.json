@@ -4395,7 +4395,8 @@
       "addon_needs_active_subscription": "Extra eenheden van een add-on kunt u pas toevoegen na de proefperiode, als het abonnement betaald wordt.",
       "addon_payment_failed": "De kaartbetaling is mislukt, dus de add-on is niet toegevoegd. Controleer uw kaart in het abonnementsportaal.",
       "business_tax_id_required": "Vul eerst in de bedrijfsinstellingen een geldig registratienummer of btw- / GST-nummer van uw land in.",
-      "business_region_unsupported": "We verkopen nog geen betaalde abonnementen en add-ons aan bedrijven in Québec. Eerst moeten onze voorwaarden in het Frans beschikbaar zijn."
+      "business_region_unsupported": "We verkopen nog geen betaalde abonnementen en add-ons aan bedrijven in Québec. Eerst moeten onze voorwaarden in het Frans beschikbaar zijn.",
+      "billing_provider_unavailable": "De betaalprovider reageert nu niet. Probeer het zo meteen opnieuw."
     },
     "portalHint": "In het Stripe-portaal kun je je kaart of factuurgegevens wijzigen en facturen downloaden.",
     "sub": {
@@ -4517,7 +4518,8 @@
       "heldLeft": "nog {left} van {units}, gekocht op {date}",
       "packSuccess": "Betaling ontvangen. De bundel wordt zo bijgeschreven.",
       "packCanceled": "De betaling voor de bundel is geannuleerd. Er is niets afgeschreven."
-    }
+    },
+    "portalHintPaddle": "In het Paddle-portaal wijzig je je kaart of factuurgegevens en download je facturen."
   },
   "auth": {
     "signup": {
@@ -18097,5 +18099,15 @@
       "account_not_found": "Rekening niet gevonden.",
       "generic": "Er ging iets mis. Probeer het opnieuw."
     }
+  },
+  "paddleCheckout": {
+    "title": "Veilig betalen",
+    "opening": "Het betaalvenster wordt geopend…",
+    "reopen": "Betaling opnieuw openen",
+    "back": "Terug naar het abonnement",
+    "loadFailed": "Het betaalvenster is niet geladen. Controleer je verbinding of adblocker en probeer het opnieuw.",
+    "missingTransaction": "Deze betaallink is niet geldig. Begin opnieuw op de abonnementspagina.",
+    "notConfigured": "Betalen met een kaart staat nu niet aan.",
+    "merchantNote": "De betaling wordt verwerkt door Paddle.com, onze wederverkoper (merchant of record). Paddle maakt de factuur en regelt de btw."
   }
 }

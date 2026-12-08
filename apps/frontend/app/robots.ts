@@ -41,6 +41,8 @@ const PRIVATE = [
   'demo/expired',
   // The "Connect Billanta" consent screen: only reached from a platform, with one-off parameters.
   'oauth/',
+  // Paddle's checkout page, always reached with ?_ptxn= (pay/page.tsx). Not a bare 'pay': public slugs start with it.
+  'pay?',
   // Counting redirects to partner sites (VoxelRank: /partners/go/).
   'partners/go/'
 ].map(

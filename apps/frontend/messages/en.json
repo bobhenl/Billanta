@@ -4395,7 +4395,8 @@
       "addon_needs_active_subscription": "More add-on units can be added once the trial is over and the subscription is being paid.",
       "addon_payment_failed": "The card payment did not go through, so the add-on was not added. Check your card in the subscription portal.",
       "business_tax_id_required": "Fill in a valid company registration number or VAT / GST number from your country in the company settings first.",
-      "business_region_unsupported": "We don't sell paid plans and add-ons to companies in Québec yet. Our terms need a French version first."
+      "business_region_unsupported": "We don't sell paid plans and add-ons to companies in Québec yet. Our terms need a French version first.",
+      "billing_provider_unavailable": "The payment provider isn't responding right now. Please try again in a moment."
     },
     "portalHint": "In the Stripe portal you can change your card or billing details and download invoices.",
     "sub": {
@@ -4517,7 +4518,8 @@
       "heldLeft": "{left} of {units} left, bought {date}",
       "packSuccess": "Payment received. The pack will be credited in a moment.",
       "packCanceled": "The pack payment was canceled. Nothing was charged."
-    }
+    },
+    "portalHintPaddle": "In the Paddle portal you can change your card or billing details and download invoices."
   },
   "auth": {
     "signup": {
@@ -18925,5 +18927,15 @@
       "account_not_found": "Account not found.",
       "generic": "Something went wrong. Please try again."
     }
+  },
+  "paddleCheckout": {
+    "title": "Secure payment",
+    "opening": "Opening the payment window…",
+    "reopen": "Open the payment again",
+    "back": "Back to your subscription",
+    "loadFailed": "The payment window didn't load. Check your connection or ad blocker and try again.",
+    "missingTransaction": "This payment link isn't valid. Start again from the subscription page.",
+    "notConfigured": "Card payments aren't switched on right now.",
+    "merchantNote": "Payments are handled by Paddle.com, our reseller and merchant of record. Paddle issues the invoice and handles VAT."
   }
 }

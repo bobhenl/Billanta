@@ -4395,7 +4395,8 @@
       "addon_needs_active_subscription": "Weitere Einheiten eines Zusatzpakets lassen sich erst nach der Testphase hinzufügen, wenn das Abo bezahlt wird.",
       "addon_payment_failed": "Die Kartenzahlung ist fehlgeschlagen, das Zusatzpaket wurde nicht hinzugefügt. Prüfen Sie Ihre Karte im Abo-Portal.",
       "business_tax_id_required": "Tragen Sie zuerst eine gültige Handelsregister- oder Steuernummer (VAT, GST) Ihres Landes in den Firmeneinstellungen ein.",
-      "business_region_unsupported": "An Unternehmen in Québec verkaufen wir kostenpflichtige Tarife und Add-ons noch nicht. Zuerst brauchen unsere AGB eine französische Fassung."
+      "business_region_unsupported": "An Unternehmen in Québec verkaufen wir kostenpflichtige Tarife und Add-ons noch nicht. Zuerst brauchen unsere AGB eine französische Fassung.",
+      "billing_provider_unavailable": "Der Zahlungsanbieter antwortet gerade nicht. Bitte versuchen Sie es gleich noch einmal."
     },
     "portalHint": "Im Stripe-Portal können Sie Karte oder Rechnungsdaten ändern und Rechnungen herunterladen.",
     "sub": {
@@ -4517,7 +4518,8 @@
       "heldLeft": "noch {left} von {units}, gekauft am {date}",
       "packSuccess": "Zahlung erhalten. Das Paket wird gleich gutgeschrieben.",
       "packCanceled": "Die Zahlung für das Paket wurde abgebrochen. Es wurde nichts abgebucht."
-    }
+    },
+    "portalHintPaddle": "Im Paddle-Portal ändern Sie Karte oder Rechnungsdaten und laden Rechnungen herunter."
   },
   "auth": {
     "signup": {
@@ -18316,5 +18318,15 @@
       "account_not_found": "Konto nicht gefunden.",
       "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
     }
+  },
+  "paddleCheckout": {
+    "title": "Sichere Zahlung",
+    "opening": "Das Zahlungsfenster wird geöffnet…",
+    "reopen": "Zahlung erneut öffnen",
+    "back": "Zurück zum Abo",
+    "loadFailed": "Das Zahlungsfenster konnte nicht geladen werden. Prüfen Sie Ihre Verbindung oder Ihren Werbeblocker und versuchen Sie es erneut.",
+    "missingTransaction": "Dieser Zahlungslink ist ungültig. Beginnen Sie erneut auf der Abo-Seite.",
+    "notConfigured": "Kartenzahlung ist derzeit nicht aktiviert.",
+    "merchantNote": "Die Zahlung wickelt Paddle.com ab, unser Wiederverkäufer (Merchant of Record). Rechnung und Umsatzsteuer übernimmt Paddle."
   }
 }

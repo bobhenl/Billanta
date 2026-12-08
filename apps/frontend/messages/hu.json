@@ -4395,7 +4395,8 @@
       "addon_needs_active_subscription": "További kiegészítő egységeket csak a próbaidő után lehet hozzáadni, amikor az előfizetés fizetős.",
       "addon_payment_failed": "A kártyás fizetés nem sikerült, ezért a kiegészítőt nem adtuk hozzá. Ellenőrizze a kártyát az előfizetési portálon.",
       "business_tax_id_required": "Először adja meg a cégbeállításokban az országa szerinti érvényes cégjegyzékszámot vagy adószámot (VAT, GST).",
-      "business_region_unsupported": "Québeci cégeknek még nem értékesítünk fizetős csomagokat és kiegészítőket. Előbb francia nyelvű ÁSZF-re van szükség."
+      "business_region_unsupported": "Québeci cégeknek még nem értékesítünk fizetős csomagokat és kiegészítőket. Előbb francia nyelvű ÁSZF-re van szükség.",
+      "billing_provider_unavailable": "A fizetési szolgáltató most nem válaszol. Kérjük, próbálja újra egy perc múlva."
     },
     "portalHint": "A Stripe portálon módosíthatja a kártyáját vagy a számlázási adatait, és letöltheti a számlákat.",
     "sub": {
@@ -4517,7 +4518,8 @@
       "heldLeft": "{units}-ból maradt {left}, vásárolva: {date}",
       "packSuccess": "A fizetés megérkezett. A csomagot hamarosan jóváírjuk.",
       "packCanceled": "A csomag fizetése megszakadt. Semmit sem terheltünk."
-    }
+    },
+    "portalHintPaddle": "A Paddle portálon módosíthatja a kártyát vagy a számlázási adatokat, és letöltheti a számlákat."
   },
   "auth": {
     "signup": {
@@ -18047,5 +18049,15 @@
       "account_not_found": "A számla nem található.",
       "generic": "Valami hiba történt. Kérjük, próbálja újra."
     }
+  },
+  "paddleCheckout": {
+    "title": "Biztonságos fizetés",
+    "opening": "Megnyitjuk a fizetési ablakot…",
+    "reopen": "Fizetés újbóli megnyitása",
+    "back": "Vissza az előfizetéshez",
+    "loadFailed": "A fizetési ablak nem töltődött be. Ellenőrizze a kapcsolatot vagy a reklámblokkolót, és próbálja újra.",
+    "missingTransaction": "Ez a fizetési link érvénytelen. Kezdje újra az előfizetés oldalán.",
+    "notConfigured": "A kártyás fizetés most nincs bekapcsolva.",
+    "merchantNote": "A fizetést a Paddle.com kezeli, viszonteladónk (merchant of record). A számlát és az áfát a Paddle intézi."
   }
 }

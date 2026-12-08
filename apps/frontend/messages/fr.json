@@ -4395,7 +4395,8 @@
       "addon_needs_active_subscription": "Vous pourrez ajouter d'autres unités de l'option une fois l'essai terminé et l'abonnement payant.",
       "addon_payment_failed": "Le paiement par carte a échoué, l'option n'a donc pas été ajoutée. Vérifiez votre carte dans le portail d'abonnement.",
       "business_tax_id_required": "Renseignez d’abord dans les paramètres de l’entreprise un numéro d’immatriculation ou un numéro de TVA / GST valide de votre pays.",
-      "business_region_unsupported": "Nous ne vendons pas encore de forfaits payants ni d'options aux entreprises du Québec. Nos conditions doivent d'abord exister en français."
+      "business_region_unsupported": "Nous ne vendons pas encore de forfaits payants ni d'options aux entreprises du Québec. Nos conditions doivent d'abord exister en français.",
+      "billing_provider_unavailable": "Le prestataire de paiement ne répond pas pour le moment. Réessayez dans un instant."
     },
     "portalHint": "Dans le portail Stripe, vous pouvez changer de carte ou de coordonnées de facturation et télécharger vos factures.",
     "sub": {
@@ -4517,7 +4518,8 @@
       "heldLeft": "reste {left} sur {units}, acheté le {date}",
       "packSuccess": "Paiement reçu. Le pack sera crédité dans un instant.",
       "packCanceled": "Le paiement du pack a été annulé. Rien n'a été débité."
-    }
+    },
+    "portalHintPaddle": "Dans le portail Paddle, vous pouvez changer de carte ou de coordonnées de facturation et télécharger vos factures."
   },
   "auth": {
     "signup": {
@@ -18047,5 +18049,15 @@
       "account_not_found": "Compte introuvable.",
       "generic": "Une erreur s’est produite. Veuillez réessayer."
     }
+  },
+  "paddleCheckout": {
+    "title": "Paiement sécurisé",
+    "opening": "Ouverture de la fenêtre de paiement…",
+    "reopen": "Rouvrir le paiement",
+    "back": "Retour à l’abonnement",
+    "loadFailed": "La fenêtre de paiement ne s’est pas chargée. Vérifiez votre connexion ou votre bloqueur de publicités, puis réessayez.",
+    "missingTransaction": "Ce lien de paiement n’est pas valide. Recommencez depuis la page d’abonnement.",
+    "notConfigured": "Le paiement par carte n’est pas activé pour le moment.",
+    "merchantNote": "Le paiement est traité par Paddle.com, notre revendeur (merchant of record). Paddle émet la facture et gère la TVA."
   }
 }

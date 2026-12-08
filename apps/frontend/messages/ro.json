@@ -4395,7 +4395,8 @@
       "addon_needs_active_subscription": "Puteți adăuga mai multe unități ale suplimentului abia după perioada de probă, când abonamentul se plătește.",
       "addon_payment_failed": "Plata cu cardul nu a reușit, așa că suplimentul nu a fost adăugat. Verificați cardul în portalul abonamentului.",
       "business_tax_id_required": "Completați mai întâi în setările firmei un număr de înregistrare al firmei sau un cod fiscal (VAT, GST) valid din țara dvs.",
-      "business_region_unsupported": "Încă nu vindem planuri plătite și suplimente companiilor din Québec. Mai întâi avem nevoie de termenii noștri în franceză."
+      "business_region_unsupported": "Încă nu vindem planuri plătite și suplimente companiilor din Québec. Mai întâi avem nevoie de termenii noștri în franceză.",
+      "billing_provider_unavailable": "Procesatorul de plăți nu răspunde acum. Încercați din nou peste un moment."
     },
     "portalHint": "În portalul Stripe puteți schimba cardul sau datele de facturare și puteți descărca facturile.",
     "sub": {
@@ -4517,7 +4518,8 @@
       "heldLeft": "au rămas {left} din {units}, cumpărat {date}",
       "packSuccess": "Plata a fost primită. Pachetul va fi creditat imediat.",
       "packCanceled": "Plata pachetului a fost anulată. Nu s-a încasat nimic."
-    }
+    },
+    "portalHintPaddle": "În portalul Paddle puteți schimba cardul sau datele de facturare și descărca facturile."
   },
   "auth": {
     "signup": {
@@ -18047,5 +18049,15 @@
       "account_not_found": "Contul nu a fost găsit.",
       "generic": "Ceva nu a mers. Încercați din nou."
     }
+  },
+  "paddleCheckout": {
+    "title": "Plată securizată",
+    "opening": "Deschidem fereastra de plată…",
+    "reopen": "Deschide din nou plata",
+    "back": "Înapoi la abonament",
+    "loadFailed": "Fereastra de plată nu s-a încărcat. Verificați conexiunea sau blocantul de reclame și încercați din nou.",
+    "missingTransaction": "Acest link de plată nu este valid. Începeți din nou de pe pagina abonamentului.",
+    "notConfigured": "Plata cu cardul nu este activată acum.",
+    "merchantNote": "Plata este procesată de Paddle.com, revânzătorul nostru (merchant of record). Factura și TVA-ul sunt gestionate de Paddle."
   }
 }

@@ -4395,7 +4395,8 @@
       "addon_needs_active_subscription": "Kolejne sztuki dodatku można dodać dopiero po okresie próbnym, gdy subskrypcja jest opłacana.",
       "addon_payment_failed": "Płatność kartą nie przeszła, więc dodatek nie został dodany. Sprawdź kartę w portalu subskrypcji.",
       "business_tax_id_required": "Najpierw wpisz w ustawieniach firmy prawidłowy numer rejestrowy firmy albo numer podatkowy (VAT, GST) swojego kraju.",
-      "business_region_unsupported": "Firmom z Quebecu nie sprzedajemy jeszcze płatnych planów i dodatków. Najpierw nasz regulamin musi mieć wersję francuską."
+      "business_region_unsupported": "Firmom z Quebecu nie sprzedajemy jeszcze płatnych planów i dodatków. Najpierw nasz regulamin musi mieć wersję francuską.",
+      "billing_provider_unavailable": "Operator płatności teraz nie odpowiada. Spróbuj ponownie za chwilę."
     },
     "portalHint": "W portalu Stripe możesz zmienić kartę lub dane rozliczeniowe i pobrać faktury.",
     "sub": {
@@ -4517,7 +4518,8 @@
       "heldLeft": "zostało {left} z {units}, kupiono {date}",
       "packSuccess": "Płatność przyjęta. Pakiet zaksięgujemy za chwilę.",
       "packCanceled": "Płatność za pakiet została anulowana. Nic nie pobraliśmy."
-    }
+    },
+    "portalHintPaddle": "W portalu Paddle zmienisz kartę lub dane rozliczeniowe i pobierzesz faktury."
   },
   "auth": {
     "signup": {
@@ -18047,5 +18049,15 @@
       "account_not_found": "Nie znaleziono konta.",
       "generic": "Coś poszło nie tak. Spróbuj ponownie."
     }
+  },
+  "paddleCheckout": {
+    "title": "Bezpieczna płatność",
+    "opening": "Otwieramy okno płatności…",
+    "reopen": "Otwórz płatność ponownie",
+    "back": "Wróć do subskrypcji",
+    "loadFailed": "Nie udało się załadować okna płatności. Sprawdź połączenie lub blokadę reklam i spróbuj ponownie.",
+    "missingTransaction": "Ten link do płatności jest nieprawidłowy. Zacznij od nowa na stronie subskrypcji.",
+    "notConfigured": "Płatności kartą są teraz wyłączone.",
+    "merchantNote": "Płatność obsługuje Paddle.com, nasz sprzedawca (merchant of record). Fakturę i VAT obsługuje Paddle."
   }
 }
