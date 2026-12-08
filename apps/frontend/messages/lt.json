@@ -6258,6 +6258,28 @@
       }
     }
   },
+  "companyLookup": {
+    "group": "Iš registro",
+    "placeholder": "Įmonės pavadinimas, individuali veikla arba įmonės kodas",
+    "empty": "Nieko nerasta. Išbandykite įmonės kodą arba kitokią rašybą.",
+    "ico": "Kodas",
+    "searchingSlovak": "Ieškoma ir Slovakijos registre…"
+  },
+  "vatCheck": {
+    "checking": "Tikrinamas PVM mokėtojo kodas…",
+    "state": {
+      "payer": "PVM mokėtojas patvirtintas",
+      "unreliable": "Nepatikimas PVM mokėtojas",
+      "not_registered": "Ne PVM mokėtojas",
+      "valid": "Galioja VIES sistemoje",
+      "invalid": "Negalioja VIES sistemoje"
+    },
+    "source": {
+      "ADIS": "Iš Čekijos PVM mokėtojų registro",
+      "VIES": "Iš ES VIES sistemos",
+      "none": "Nežinomas šaltinis"
+    }
+  },
   "annualEstimate": {
     "year": "Metai",
     "incomeCzk": "Metų pajamos (CZK)",
@@ -6329,6 +6351,20 @@
     },
     "csvNote": "Pastaba",
     "csvDisclaimer": "Apytikslė sąmata be jokių garantijų. Ji nepakeičia mokesčių deklaracijos ar mokesčių konsultanto. Prieš naudodami skaičius, juos patikrinkite."
+  },
+  "linkName": {
+    "title": "Nuoroda klientui",
+    "label": "Savas nuorodos pavadinimas",
+    "placeholder": "pvz., svetaines-atnaujinimas",
+    "hint": "Tik dėl skaitomumo. Nuorodą atidaro raktas pabaigoje, todėl jau išsiųstos nuorodos veikia toliau. Palikite tuščią, jei norite numatytosios formos.",
+    "save": "Išsaugoti",
+    "saved": "Nuorodos pavadinimas išsaugotas",
+    "cleared": "Nuorodai grąžinta numatytoji forma",
+    "invalid": "Naudokite raides, skaitmenis arba brūkšnelius.",
+    "failed": "Nepavyko išsaugoti",
+    "copy": "Kopijuoti",
+    "copied": "Nuoroda nukopijuota",
+    "rename": "Pervadinti nuorodą"
   },
   "demo": {
     "cta": "Išbandyti demo",
@@ -6529,6 +6565,69 @@
       "accountant": "Paruošta pamokai: PVM mokėtoja įmonė buhalterio akimis. Pradedate skiltyje Bankas.",
       "flatTax": "Paruošta pamokai: individualią veiklą vykdantis asmuo su paušaliniu mokesčiu ir pavyzdiniais dokumentais. Pradedate sąskaitų sąraše."
     }
+  },
+  "classroomJoin": {
+    "title": "Prisijungti prie klasės",
+    "notFound": {
+      "title": "Tokios klasės neradome",
+      "body": "Patikrinkite kodą arba paprašykite mokytojo naujos nuorodos.",
+      "retry": "Įvesti kodą iš naujo"
+    },
+    "signedIn": {
+      "title": "Esate prisijungę prie savo paskyros",
+      "body": "Prie klasių jungiamasi be paskyros. Atsijunkite arba atidarykite nuorodą privačiame lange."
+    },
+    "heading": "Klasė {className}",
+    "ended": "Mokymas šioje klasėje baigėsi. Savo įmonę galite tik peržiūrėti.",
+    "closed": "Mokytojas uždarė prisijungimą. Jei jau esate klasėje, naudokite savo asmeninį kodą.",
+    "nickname": "Slapyvardis",
+    "nicknameHint": "Nenaudokite viso vardo ir pavardės. Užtenka slapyvardžio, kurį mokytojas atpažins.",
+    "kind": "Kokią įmonę norite valdyti?",
+    "join": "Prisijungti prie klasės",
+    "joining": "Kuriama jūsų įmonė…",
+    "privacy": "El. pašto ar slaptažodžio nereikia. Įmonė skirta praktikai ir ištrinama praėjus 30 dienų po klasės pabaigos.",
+    "privacyLink": "<link>Ką saugome ir kas tai mato</link>",
+    "haveCode": "Jau esu klasėje ir turiu asmeninį kodą",
+    "personalCode": "Asmeninis kodas",
+    "personalCodeHint": "Kodą gavote pirmą kartą prisijungę. Jei jo neturite, paprašykite mokytojo naujo.",
+    "reenter": "Tęsti su savo įmone",
+    "newHere": "Esu čia naujas",
+    "done": {
+      "title": "Sveiki, {nickname}!",
+      "body": "Tai jūsų asmeninis kodas. Užsirašykite jį: su juo grįšite į savo įmonę kitame įrenginyje arba atsijungę.",
+      "copy": "Kopijuoti kodą",
+      "copied": "Kodas nukopijuotas.",
+      "continue": "Užsirašiau, tęsti"
+    },
+    "errors": {
+      "classroom_not_found": "Klasės su šiuo kodu neradome.",
+      "classroom_closed": "Prisijungimas prie šios klasės uždarytas.",
+      "classroom_class_full": "Klasė pilna. Praneškite mokytojui.",
+      "classroom_school_full": "Mokykla pasiekė mokinių limitą. Praneškite mokytojui.",
+      "classroom_nickname_taken": "Kažkas klasėje jau turi šį slapyvardį. Pasirinkite kitą.",
+      "classroom_invalid_nickname": "Slapyvardį turi sudaryti 2–30 simbolių: raidės, skaitmenys, tarpai arba taškas.",
+      "classroom_invalid_kind": "Pasirinkite vieną iš siūlomų įmonės tipų.",
+      "classroom_reenter_invalid": "Tokio asmeninio kodo nežinome. Patikrinkite jį arba paprašykite mokytojo naujo.",
+      "classroom_locked_out": "Per daug bandymų. Bandykite po akimirkos.",
+      "classroom_signed_in": "Esate prisijungę prie savo paskyros. Atsijunkite arba naudokite privatų langą.",
+      "classroom_unavailable": "Prisijungimas šiuo metu neveikia. Bandykite po akimirkos.",
+      "rate_limited": "Per daug bandymų iš šio tinklo. Bandykite po kelių minučių.",
+      "not_found": "Klasės neįjungtos.",
+      "forbidden": "Užklausa atmesta. Įkelkite puslapį iš naujo ir bandykite dar kartą."
+    }
+  },
+  "shareQr": {
+    "button": "Bendrinti / QR kodas",
+    "title": "Bendrinti šį puslapį",
+    "lead": "Nuskaitykite QR kodą telefonu arba atsisiųskite jį plakatui ar skaidrei.",
+    "alt": "QR kodas, vedantis į {url}",
+    "promoLabel": "Akcijos kodas (neprivaloma)",
+    "promoPlaceholder": "pvz., MEETUP26",
+    "promoHint": "Su kodu QR veda į prisijungimo prie grupės puslapį, pavyzdžiui, renginio ar bendradarbystės erdvės. Kodus išduodame mes, todėl išgalvotas neveiks.",
+    "copy": "Kopijuoti nuorodą",
+    "copied": "Nuoroda nukopijuota.",
+    "failed": "Nepavyko, bandykite dar kartą.",
+    "share": "Bendrinti iš telefono"
   },
   "schools": {
     "seoTitle": "Billanta mokykloms – nemokamas sąskaitų išrašymas mokymui",
@@ -7977,6 +8076,140 @@
       ]
     }
   },
+  "newsletter": {
+    "signup": {
+      "title": "Naujienos apie mokesčių ir sąskaitų išrašymo pokyčius",
+      "body": "Trumpas el. laiškas retkarčiais, kai keičiasi tarifai, ribos, terminai ar Slovakijos e. sąskaitos. Jokio šlamšto.",
+      "email": "El. paštas",
+      "emailPlaceholder": "jus@pavyzdys.lt",
+      "country": "Šalis",
+      "countries": {
+        "CZ": "Čekija",
+        "SK": "Slovakija"
+      },
+      "topicsLabel": "Kas jus domina",
+      "topics": {
+        "tax_rates": "Mokesčių ir PVM tarifai",
+        "limits": "Ribos (PVM, paušalinis mokestis, grynieji)",
+        "deadlines": "Mokesčių terminai",
+        "sk_einvoicing": "Slovakijos e. sąskaitos 2027"
+      },
+      "consent": "Sutinku šiuo adresu gauti Billanta naujienas el. paštu apie mokesčių, ribų, terminų ir e. sąskaitų pokyčius. Šį sutikimą galiu bet kada atšaukti per nuorodą kiekviename laiške.",
+      "privacy": "Duomenų tvarkymas aprašytas <link>Privatumo politikoje</link>. Prenumerata prasideda tik tada, kai ją patvirtinate el. laiške.",
+      "submit": "Prenumeruoti",
+      "sentTitle": "Patikrinkite el. paštą",
+      "sentBody": "Atsiuntėme nuorodą prenumeratai patvirtinti. Kol nepatvirtinsite, nieko nesiųsime.",
+      "errors": {
+        "invalid_email": "Įveskite galiojantį el. pašto adresą.",
+        "no_topics": "Pasirinkite bent vieną temą.",
+        "consent_required": "Prenumeratai reikia sutikimo.",
+        "rate_limited": "Per daug bandymų. Bandykite vėliau.",
+        "failed": "Prenumeruoti nepavyko. Bandykite dar kartą."
+      }
+    },
+    "confirm": {
+      "metaTitle": "Patvirtinkite prenumeratą",
+      "title": "Patvirtinkite prenumeratą",
+      "intro": "Patvirtinkite, kad adresas {email} turi gauti Billanta naujienas apie:",
+      "button": "Patvirtinti prenumeratą",
+      "doneTitle": "Prenumerata patvirtinta",
+      "doneBody": "Ačiū! Parašysime, kai kas nors pasikeis. Atsisakyti galite vienu paspaudimu kiekviename laiške.",
+      "backHome": "Atgal į Billanta",
+      "errors": {
+        "invalid_confirm_link": "Nuoroda negalioja arba jau buvo panaudota prenumeratai atsisakyti. Užsiprenumeruokite iš naujo.",
+        "confirm_link_expired": "Nuorodos galiojimas baigėsi. Užsiprenumeruokite iš naujo, ir atsiųsime naują.",
+        "rate_limited": "Per daug bandymų. Bandykite vėliau.",
+        "unavailable": "Patvirtinti nepavyko. Bandykite po akimirkos."
+      }
+    },
+    "settings": {
+      "title": "Billanta naujienos",
+      "hint": "Trumpas el. laiškas, kai keičiasi tarifai, ribos, mokesčių terminai ar Slovakijos e. sąskaitos. Tai komercinis pranešimas, todėl siunčiamas tik gavus jūsų sutikimą.",
+      "toggle": "Siųsti man naujienas apie pokyčius",
+      "consent": "Sutinku savo paskyros el. pašto adresu gauti Billanta naujienas apie mokesčių, ribų, terminų ir e. sąskaitų pokyčius (įjungta nustatymuose). Šį sutikimą galiu bet kada atšaukti.",
+      "pending": "Atsiuntėme patvirtinimo laišką. Prenumerata prasidės, kai paspausite jame esančią nuorodą.",
+      "country": "Šalis",
+      "topics": "Temos",
+      "saved": "Išsaugota",
+      "errors": {
+        "consent_required": "Prenumeratai reikia sutikimo.",
+        "user_not_found": "Paskyra nerasta.",
+        "failed": "Išsaugoti nepavyko."
+      }
+    }
+  },
+  "embeds": {
+    "qr": {
+      "title": "QR mokėjimas",
+      "alt": "Mokėjimo QR kodas",
+      "scan": "Nuskaitykite jį banko programėlėje.",
+      "account": "Sąskaita",
+      "vs": "Kintamasis simbolis",
+      "message": "Žinutė",
+      "invalid": "Šioje nuorodoje esantis sąskaitos numeris negalioja."
+    },
+    "vat": {
+      "frameTitle": "PVM skaičiuoklė"
+    },
+    "builder": {
+      "tabs": {
+        "badge": "Ženklelis",
+        "qr": "QR mokėjimas",
+        "pay": "Mokėjimo mygtukas",
+        "vat": "PVM skaičiuoklė"
+      },
+      "lang": "Kalba",
+      "langs": {
+        "cs": "Čekų",
+        "sk": "Slovakų",
+        "en": "Anglų"
+      },
+      "theme": "Stilius",
+      "light": "Šviesus",
+      "dark": "Tamsus",
+      "kind": "Ženklelis",
+      "format": "Formatas",
+      "image": "Paveikslėlis",
+      "html": "Paprastas HTML",
+      "account": "Sąskaitos numeris arba IBAN",
+      "name": "Gavėjas",
+      "nameHint": "To reikalauja Slovakijos bankai (PAY by square).",
+      "amount": "Suma (neprivaloma)",
+      "currency": "Valiuta",
+      "vs": "Kintamasis simbolis",
+      "message": "Žinutė gavėjui",
+      "invoice": "Viešoji sąskaitos nuoroda",
+      "invoiceHint": "Nukopijuokite ją iš sąskaitos išsamaus rodinio (Bendrinti nuorodą).",
+      "invalidAccount": "Sąskaitos numeris arba IBAN negalioja.",
+      "needAccount": "Įveskite sąskaitos numerį, kad matytumėte peržiūrą ir kodą.",
+      "invalidInvoice": "Tai ne viešoji sąskaitos nuoroda.",
+      "needInvoice": "Įklijuokite viešąją sąskaitos nuorodą, kad matytumėte mygtuką ir kodą.",
+      "preview": "Peržiūra",
+      "code": "Kodas jūsų svetainei",
+      "copy": "Kopijuoti kodą",
+      "copied": "Nukopijuota",
+      "copyFailed": "Nepavyko nukopijuoti kodo.",
+      "keepLink": "Palikite nuorodą po valdikliu – būtent ji leidžia valdiklį siūlyti nemokamai."
+    },
+    "sections": {
+      "settings": {
+        "title": "Ženkleliai ir valdikliai jūsų svetainei",
+        "description": "Įdėkite į savo svetainę ženklelį, QR mokėjimą ar skaičiuoklę. Nuorodose yra jūsų kodas, todėl per jas užsiregistravę naudotojai skaičiuojami jums."
+      },
+      "partners": {
+        "title": "Ženklelis jūsų svetainei",
+        "description": "Parodykite lankytojams, kad dirbate su mumis. Tiesiog nukopijuokite kodą į savo svetainę."
+      },
+      "accountants": {
+        "title": "Ženklelis Billanta Partner",
+        "description": "Parodykite klientams, kad išmanote programėlę. Įdėkite kodą į svetainės poraštę arba paslaugų puslapį."
+      },
+      "calculator": {
+        "title": "Įdėkite skaičiuoklę į savo svetainę",
+        "description": "Rašote apie mokesčius ar vadovaujate verslui? Įterpkite PVM skaičiuoklę į straipsnį vienu kodo fragmentu – nemokamai, be reklamos ir sekimo."
+      }
+    }
+  },
   "switchBanner": {
     "title": "Pereinate iš kitos programos? Perkelkite duomenis per kelias minutes",
     "text": "Perkelkite kontaktus, išrašytas sąskaitas ir numeracijos seką iš Fakturoid, iDoklad, SuperFaktura ar kitos programos eksporto.",
@@ -9391,6 +9624,62 @@
     "text": "Išleista nauja Billanta versija. Atnaujinkite puslapį, kad viskas veiktų.",
     "reload": "Atnaujinti"
   },
+  "planLimits": {
+    "from": "Nuo plano {plan}",
+    "documents": "Šį mėnesį: {used} iš {limit} dokumentų",
+    "aiCredits": "Šį mėnesį liko {remaining} iš {limit} DI kreditų",
+    "apiRequests": "Šį mėnesį: {used} iš {limit} API užklausų",
+    "tasteLeft": "Išbandyti nemokamai: {left}×",
+    "planRequired": "Tai įeina į planą {plan}.",
+    "documentsOut": "Šį mėnesį išrašėte visus į jūsų planą įeinančius dokumentus ({limit}). Daugiau išrašysite su planu {plan} arba nuo kito mėnesio 1 d.",
+    "buyPack": "Pirkti paketą",
+    "packLeft": "Paketuose liko: {left}",
+    "documentsOutPack": "Arba nusipirkite 10 dokumentų paketą, kuris galioja, kol jį išnaudosite."
+  },
+  "vaultPublic": {
+    "integrity": {
+      "title": "Kodo patikra",
+      "lead": "Kiekvienas programėlės build įrašo šifravimo kodo ir jį turinčių rinkmenų SHA-256 maišos reikšmes.",
+      "sourceHash": "Šaltinio rinkmena {path}",
+      "repo": "Viešas šaltinio kodas",
+      "chunks": "Rinkmenos, kurias įkelia jūsų naršyklė",
+      "check": "Patikrinti šioje naršyklėje",
+      "match": "Sutampa",
+      "mismatch": "Nesutampa",
+      "error": "Nepavyko atsisiųsti rinkmenos",
+      "loadedHere": "įkelta šiame puslapyje",
+      "missing": "Manifestas dar nepasiekiamas. Jį sukuria gamybinis build.",
+      "honest": "Manifestą ir rinkmenas siunčia tas pats serveris, todėl sutapimas rodo tik tai, kad manifestas aprašo tai, kas pateikiama. Tikroji patikra – palyginti maišos reikšmes su paskelbto šaltinio kodo build.",
+      "download": "Atsisiųsti šaltinio rinkmeną (confidential.ts)"
+    },
+    "demo": {
+      "label": "Įrašykite bet kokį sakinį",
+      "placeholder": "Pavyzdžiui: Konsultacija dėl įmonės pardavimo, 12 valandų",
+      "send": "Užšifruoti ir išsiųsti",
+      "keyNote": "Raktas sukuriamas tik šiam puslapiui ir niekada neišsiunčiamas. Įkėlus puslapį iš naujo, jo nebelieka.",
+      "typed": "Ką įrašėte",
+      "typedHint": "Lieka tik jūsų naršyklėje.",
+      "sent": "Kas buvo išsiųsta serveriui",
+      "sentHint": "Tikslus užklausos POST {path} turinys.",
+      "received": "Ką gavo serveris (HTTP {status})",
+      "receivedHint": "Serveris grąžina tiksliai tai, ką gavo. Nieko nesaugo.",
+      "open": "Iššifruoti čia",
+      "openedAs": "Jūsų naršyklė iššifravo atgal į:",
+      "rateLimited": "Per daug bandymų. Palaukite kelias minutes.",
+      "failed": "Užklausa nepavyko. Bandykite dar kartą.",
+      "devtoolsTitle": "Patikrinkite patys naršyklės įrankiuose",
+      "devtoolsSteps": [
+        "Paspauskite F12 (Mac kompiuteryje Cmd+Option+I) ir atidarykite skirtuką Network.",
+        "Dar kartą spustelėkite „Užšifruoti ir išsiųsti“.",
+        "Sąraše spustelėkite užklausą „echo“ ir atidarykite Payload ir Response.",
+        "Matysite tik eilutę enc:v1:…, o ne savo sakinį. Ctrl+F skirtuke Network ieško visose užklausose: pabandykite rasti žodį iš savo sakinio."
+      ]
+    },
+    "csp": {
+      "liveTitle": "Šio puslapio Content-Security-Policy antraštė, gauta ką tik",
+      "liveMissing": "Nepavyko perskaityti antraštės. Ją rasite naršyklės įrankiuose prie šio puslapio užklausos."
+    }
+  },
   "securityPage": {
     "seoTitle": "Konfidencialus režimas: ką serveris mato ir ko nemato",
     "eyebrow": "Saugumas",
@@ -10233,5 +10522,15 @@
     "rateLimited": "Išsiųsta per daug nuorodų. Pabandykite po valandos.",
     "failed": "Nepavyko išsiųsti nuorodos. Pabandykite vėliau.",
     "dismiss": "Uždaryti"
+  },
+  "paddleCheckout": {
+    "title": "Saugus mokėjimas",
+    "opening": "Atidaromas mokėjimo langas…",
+    "reopen": "Atidaryti mokėjimą dar kartą",
+    "back": "Atgal į prenumeratą",
+    "loadFailed": "Mokėjimo langas neįsikėlė. Patikrinkite ryšį ar reklamų blokavimo priemonę ir bandykite dar kartą.",
+    "missingTransaction": "Ši mokėjimo nuoroda negalioja. Pradėkite iš naujo prenumeratos puslapyje.",
+    "notConfigured": "Mokėjimai kortele šiuo metu neįjungti.",
+    "merchantNote": "Mokėjimus tvarko Paddle.com – mūsų perpardavėjas ir pardavėjas (merchant of record). Paddle išrašo sąskaitą ir tvarko PVM."
   }
 }
