@@ -13,6 +13,7 @@ import type { ForeignCity } from '@/lib/cities/types';
 import { landingPath } from '@/lib/country-links';
 import { jsonLd, publicPageMetadata, webPageLd } from '@/lib/seo';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
+import { countryInText } from '@/lib/tool-countries';
 import { buttonClass } from '@/lib/ui-classes';
 import { cn } from '@/lib/utils';
 
@@ -24,9 +25,10 @@ import { cn } from '@/lib/utils';
  *
  * Doorway-page risk, same reasoning as the CZ/SK town pages: the product
  * does not change per city. A page is indexed only with at least two
- * checked local facts (a city's trade-tax multiplier, a state's sales tax
- * and nexus threshold, a nation's bank holidays...); the rest is served
- * noindex for visitors who land on it from the country page. The page
+ * checked local facts, one of them about the city alone (a German city's
+ * trade-tax multiplier); pages with state, canton or nation facts only would
+ * be the same page for every city there, so they are served noindex for
+ * visitors who land on them from the country page. The page
  * claims no local customers or presence and emits no LocalBusiness markup.
  *
  * One language per city, like the town pages: every other locale 308s to
@@ -59,7 +61,8 @@ const countryName = (cc: string, locale: string) => new Intl.DisplayNames([intlL
 function vars(city: ForeignCity, locale: string) {
   const country = countryName(city.cc, locale);
   const region = CITY_MODULES[city.cc]?.regionName(city, locale) ?? country;
-  return { city: city.name, country, region };
+  // countryIn reads inside a sentence ("in the United States"); country is the bare name.
+  return { city: city.name, country, countryIn: countryInText(city.cc, locale, country), region };
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
@@ -116,7 +119,7 @@ export default async function ForeignCityPage({ params }: { params: Promise<Para
         label={tHub('breadcrumb')}
         crumbs={[
           [SITE_NAME, '/'],
-          [tLanding('title', { country: v.country }), landing],
+          [tLanding('title', { country: v.countryIn }), landing],
           [city.name, path]
         ]}
       />
@@ -162,7 +165,7 @@ export default async function ForeignCityPage({ params }: { params: Promise<Para
       <p className="mt-2 text-sm leading-relaxed">
         {t('countryText', v)}{' '}
         <Link href={landing} className="font-medium text-primary hover:underline">
-          {tLanding('title', { country: v.country })} →
+          {tLanding('title', { country: v.countryIn })} →
         </Link>
       </p>
 

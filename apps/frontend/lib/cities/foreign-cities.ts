@@ -19,10 +19,19 @@ import type { CityFact, ForeignCity } from './types';
  * 2. home locale: a served page exists in that one language. The route
  *    308s every other locale to it and gives those requests no metadata,
  *    so a crawler cannot turn 978 cities × 13 locales into ISR renders.
- * 3. indexed: served, the language is indexable, and the page carries at
- *    least MIN_LOCAL_FACTS verified local facts. A page below that is still
- *    served and linked, but noindex and out of the sitemap: without local
- *    facts it would be the country page again with another name on it.
+ * 3. indexed: served, the language is indexable, and hasEnoughLocalFacts():
+ *    at least MIN_LOCAL_FACTS verified facts, at least one of them with
+ *    scope 'city'. A page below that is still served and linked, but
+ *    noindex and out of the sitemap. Region facts alone are not enough:
+ *    every city of the state or Land would show the same ones, and ~70
+ *    Californian pages that differ only in the name are doorway pages.
+ *
+ * What counts as a 'city' fact: a value the city (or its municipality) sets
+ * or that is recorded for it alone, and that differs between cities of the
+ * same region – a trade-tax multiplier (DE Hebesatz), a combined local sales
+ * tax rate, a municipal tax multiplier (CH Steuerfuss), local business rates.
+ * A state, province, canton or nation-wide rule is 'region', even when the
+ * page shows it under the city's name.
  *
  * The route's metadata and the sitemap both call isIndexedForeignCity(), and
  * foreign-cities.test.ts checks them against each other.
@@ -56,9 +65,14 @@ export function cityFacts(city: ForeignCity, date = today()): CityFact[] {
   return mod && locale ? mod.facts(city, { locale, today: date }) : [];
 }
 
+/** The thin-content bar (gate 3 above): enough facts, and at least one only this city has. */
+export function hasEnoughLocalFacts(facts: readonly CityFact[]): boolean {
+  return facts.length >= MIN_LOCAL_FACTS && facts.some((f) => f.scope === 'city');
+}
+
 export function isIndexedForeignCity(city: ForeignCity, open: readonly string[] = landingCountries(), date = today()): boolean {
   if (!isServedForeignCity(city, open)) return false;
-  return isIndexedLocale(cityLocale(city)!) && cityFacts(city, date).length >= MIN_LOCAL_FACTS;
+  return isIndexedLocale(cityLocale(city)!) && hasEnoughLocalFacts(cityFacts(city, date));
 }
 
 /** The served cities of one country: the list on the country page and the "nearby" pool. */

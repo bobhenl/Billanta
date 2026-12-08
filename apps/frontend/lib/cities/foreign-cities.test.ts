@@ -75,12 +75,33 @@ describe('route predicate and sitemap', () => {
   });
 
   it('drops a closed country from both the route and the sitemap', () => {
+    const muc = city('DE', 'muenchen');
+    const closed = OPEN.filter((c) => c !== 'DE');
+    assert.equal(m.isServedForeignCity(muc, closed), false);
+    assert.equal(m.isIndexedForeignCity(muc, closed, DAY), false);
+    assert.ok(![...sitemapUrls(closed)].some((u) => u.includes('/invoicing-in/de/')));
+  });
+
+  it('needs at least two facts, one of them about the city alone', () => {
+    const fact = (scope: 'city' | 'region') => ({ id: scope, scope, label: 'x', value: 'y' });
+    assert.equal(m.hasEnoughLocalFacts([fact('city')]), false);
+    assert.equal(m.hasEnoughLocalFacts([fact('region'), fact('region'), fact('region')]), false);
+    assert.equal(m.hasEnoughLocalFacts([fact('city'), fact('region')]), true);
+  });
+
+  it('serves cities with region facts only, but keeps them out of the index', () => {
+    // Austin has three checked facts, all about Texas: every Texan city would show the same page.
     const austin = city('US', 'austin');
-    assert.ok(m.isIndexedForeignCity(austin, OPEN, DAY));
-    const closed = OPEN.filter((c) => c !== 'US');
-    assert.equal(m.isServedForeignCity(austin, closed), false);
-    assert.equal(m.isIndexedForeignCity(austin, closed, DAY), false);
-    assert.ok(![...sitemapUrls(closed)].some((u) => u.includes('/invoicing-in/us/')));
+    assert.equal(m.cityFacts(austin, DAY).length, 3);
+    assert.ok(m.isServedForeignCity(austin, OPEN));
+    assert.equal(m.isIndexedForeignCity(austin, OPEN, DAY), false);
+    const urls = sitemapUrls(OPEN);
+    for (const cc of ['US', 'CA', 'CH', 'GB']) {
+      const cities = data.FOREIGN_CITIES.filter((c) => c.cc === cc && m.isServedForeignCity(c, OPEN));
+      assert.ok(cities.length > 0, cc);
+      assert.ok(cities.every((c) => !m.isIndexedForeignCity(c, OPEN, DAY)), cc);
+      assert.ok(![...urls].some((u) => u.includes(`/invoicing-in/${cc.toLowerCase()}/`)), cc);
+    }
   });
 
   it('serves nothing for an open country without a module, or a city whose language is off', () => {
@@ -92,14 +113,12 @@ describe('route predicate and sitemap', () => {
     // Geneva is French; French is switched off in this run, Zürich (German) is not.
     assert.equal(m.cityLocale(city('CH', 'geneve')), 'fr');
     assert.equal(m.isServedForeignCity(city('CH', 'geneve'), OPEN), false);
-    assert.ok(m.isIndexedForeignCity(city('CH', 'zuerich'), OPEN, DAY));
+    assert.ok(m.isServedForeignCity(city('CH', 'zuerich'), OPEN));
   });
 
-  it('indexes a US state without sales tax on the rate and the agency', () => {
-    const portland = city('US', 'portland');
-    const ids = m.cityFacts(portland, DAY).map((f) => f.id);
+  it('shows the rate and the agency for a US state without sales tax', () => {
+    const ids = m.cityFacts(city('US', 'portland'), DAY).map((f) => f.id);
     assert.deepEqual(ids, ['state-rate', 'agency']);
-    assert.ok(m.isIndexedForeignCity(portland, OPEN, DAY));
   });
 
   it('gives Canadian cities the provincial tax and where to file', () => {
@@ -110,15 +129,11 @@ describe('route predicate and sitemap', () => {
     assert.match(calgary!.value, /no provincial sales tax/);
   });
 
-  it('stops indexing English cities once the income-tax year on file has ended', () => {
+  it('drops the UK income tax bands once the tax year on file has ended', () => {
     const london = city('GB', 'london');
-    assert.ok(m.isIndexedForeignCity(london, OPEN, '2027-04-05'));
-    // Only the bank holidays are left the day after: one fact, so noindex and out of the sitemap.
+    assert.deepEqual(m.cityFacts(london, '2027-04-05').map((f) => f.id), ['bank-holidays', 'income-tax']);
     assert.deepEqual(m.cityFacts(london, '2027-04-06').map((f) => f.id), ['bank-holidays']);
-    assert.equal(m.isIndexedForeignCity(london, OPEN, '2027-04-06'), false);
-    assert.ok(!sitemapUrls(OPEN, '2027-04-06').has(url(london, 'en')));
-    // Northern Ireland keeps a second fact (the XI number), so Belfast stays.
-    assert.ok(m.isIndexedForeignCity(city('GB', 'belfast'), OPEN, '2027-04-06'));
+    assert.deepEqual(m.cityFacts(city('GB', 'belfast'), '2027-04-06').map((f) => f.id), ['bank-holidays', 'xi-vat']);
   });
 
   it('suggests nearby cities from the same country and language only', () => {

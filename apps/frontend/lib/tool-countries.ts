@@ -67,6 +67,19 @@ export function countryName(code: string, locale: string): string {
   }
 }
 
+/** English country names that take "the" inside a sentence ("Invoicing in the United States"). */
+const EN_WITH_ARTICLE = new Set(['AE', 'BS', 'CF', 'CK', 'DO', 'FK', 'FO', 'GB', 'GM', 'KM', 'KY', 'MH', 'MV', 'NL', 'PH', 'SB', 'TC', 'US', 'VG', 'VI']);
+
+/**
+ * The name as it reads after a preposition: "the United States" in English,
+ * the plain name otherwise (cs/sk/de/fr strings carry their own wording
+ * around it). Not for a name standing alone, such as a breadcrumb rung, nor
+ * at the start of a sentence.
+ */
+export function countryInText(code: string, locale: string, name: string = countryName(code, locale)): string {
+  return locale === 'en' && EN_WITH_ARTICLE.has(code.toUpperCase()) ? `the ${name}` : name;
+}
+
 /** Codes in the order a picker shows them: CZ and SK first, the rest by their name in `locale`. */
 export function sortCountries(codes: readonly string[], locale: string): string[] {
   const legacy = codes.filter((c) => isLegacyCountry(c));
