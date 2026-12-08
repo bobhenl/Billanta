@@ -426,6 +426,195 @@
       "strong": "stiprus"
     }
   },
+  "legal": {
+    "updated": "Galioja nuo: 2026 m. gruodžio 7 d.",
+    "operator": "Billanta, Příkop 843/4, 602 00 Brno, Čekija, el. paštas hello@billanta.com",
+    "toc": "Turinys",
+    "related": "Susiję dokumentai",
+    "terms": {
+      "title": "Paslaugų teikimo sąlygos",
+      "intro": "Billanta sąskaitų išrašymo paslaugos naudojimo sąlygos. Paslauga skirta tik verslui (B2B). Valdytojo atsakomybė ribota, žr. 10 skirsnį.",
+      "sections": [
+        {
+          "title": "Valdytojas ir taikymo sritis",
+          "body": [
+            "Billanta valdo {operator} (toliau – valdytojas).",
+            "Billanta – žiniatinklio programėlė (SaaS), skirta sąskaitoms ir susijusiems dokumentams išrašyti, klientų, mokėjimų ir išlaidų apskaitai vesti ir duomenims eksportuoti. Šios sąlygos reglamentuoja valdytojo ir kiekvieno paskyrą susikūrusio asmens (toliau – naudotojas) santykius."
+          ]
+        },
+        {
+          "title": "Tik verslui (B2B)",
+          "body": [
+            "Paslauga skirta tik verslininkams ir juridiniams asmenims, naudojantiems ją savo verslo ar profesinėje veikloje (Čekijos civilinio kodekso, įstatymo Nr. 89/2012 Sb., 420 ir paskesni skirsniai). Ji neskirta vartotojams.",
+            "Susikurdamas paskyrą naudotojas pareiškia, kad jam yra bent 18 metų ir jis veikia kaip verslininkas. Paslauga neskirta jaunesniems nei 18 metų asmenims, ir valdytojas sąmoningai nerenka jų asmens duomenų, išskyrus mokyklų klasės režimą pagal 17 skirsnį. Todėl vartotojų apsaugos taisyklės, įskaitant teisę atsisakyti nuotolinės sutarties, netaikomos. Nustatęs, kad naudotojas yra vartotojas, valdytojas gali paskyrą uždaryti."
+          ]
+        },
+        {
+          "title": "Paskyra ir saugumas",
+          "body": [
+            "Naudotojas atsako už savo paskyros duomenų teisingumą ir prieigos saugumą: slaptažodžius, API raktus, Telegram ar WhatsApp susiejimus ir banko jungčių žetonus. Naudotojas atsako už viską, kas atliekama per jo paskyrą ar raktus.",
+            "Įtarus piktnaudžiavimą paskyra, apie tai būtina nedelsiant pranešti valdytojui."
+          ]
+        },
+        {
+          "title": "Licencija ir draudžiamas naudojimas",
+          "body": [
+            "Sutarties galiojimo laikotarpiu valdytojas suteikia naudotojui neišimtinę, neperleidžiamą licenciją naudoti paslaugą naudotojo verslui. Be valdytojo sutikimo paslaugos negalima perparduoti, nuomoti ar suteikti asmenims už naudotojo komandos ribų, taip pat kopijuoti, dekompiliuoti ar atkurti jos veikimo principų.",
+            "Visų pirma draudžiama: išrašyti fiktyvius, melagingus ar apgaulingus dokumentus; per paslaugą siųsti nepageidaujamus komercinius pranešimus; įkelti trečiųjų asmenų teises ar įstatymus pažeidžiantį turinį; apeiti plano limitus ar techninius apribojimus; rinkti turinį automatiškai ne per API; be rašytinio valdytojo sutikimo atlikti paslaugos apkrovos testus ar ieškoti joje pažeidžiamumų; naudoti paslaugą pinigų plovimui, sankcijų apėjimui ar kitai neteisėtai veiklai.",
+            "Pažeidus šį skirsnį, valdytojas gali be išankstinio įspėjimo apriboti ar užblokuoti el. laiškų siuntimą, API raktus ar visą paskyrą."
+          ]
+        },
+        {
+          "title": "Paslauga „tokia, kokia yra“ ir prieinamumas",
+          "body": [
+            "Paslauga teikiama tokia, kokia yra, ir tiek, kiek yra prieinama. Valdytojas negarantuoja nepertraukiamo ar klaidų neturinčio veikimo, nesutaria dėl paslaugos lygio (SLA) ir negarantuoja, kad paslauga tinka kokiam nors konkrečiam naudotojo tikslui.",
+            "Paslauga gali būti pertraukta dėl priežiūros, atnaujinimų, tiekėjų sutrikimų (talpinimo, bankų, įmonių registrų, DI teikėjų, el. pašto) ar kitų priežasčių. Sutrikimas, vėlavimas ar funkcijos praradimas nesuteikia teisės į nuolaidą ar žalos atlyginimą, nebent valdytojas aiškiai nurodo kitaip.",
+            "Neprieinamumas dėl nenugalimos jėgos, interneto, elektros ar tiekėjų sutrikimų, trečiųjų asmenų atakų ar planinės priežiūros nėra sutarties pažeidimas. Valdytojas priežiūrą, kai įmanoma, atlieka ne darbo valandomis, o ilgesnius planinius sutrikimus iš anksto praneša programėlėje ar el. paštu.",
+            "Niekas šiame skirsnyje nepanaikina teisių ar atsakomybės, kurių pagal įstatymą panaikinti negalima, žr. 10 skirsnį.",
+            "Naudotojui rekomenduojama reguliariai atsisiųsti ar atsargines kopijas daryti savo dokumentų (PDF, ISDOC, eksportai, atsarginės kopijos į savo saugyklą). Billanta nepakeičia įstatyme numatyto apskaitos dokumentų archyvavimo, kuris yra naudotojo pareiga."
+          ]
+        },
+        {
+          "title": "Jokių mokesčių, apskaitos ar teisinių konsultacijų",
+          "body": [
+            "Billanta – dokumentų kūrimo įrankis. Patarimai, numatytieji PVM tarifai, atvirkštinio apmokestinimo formuluotės, iš anksto užpildytos mokesčių formos ir bet koks kitas programėlės turinys yra tik informacinio pobūdžio ir nėra mokesčių, apskaitos ar teisinė konsultacija.",
+            "Tas pats taikoma skaičiuoklėms, gidams ir mokesčių bei draudimo įmokų įverčiams svetainėje ir programėlėje bei jų sukuriamiems failams. Rezultatai yra apytikriai įverčiai be jokios garantijos, neatsižvelgia į visas naudotojo aplinkybes ir prieš naudojant turi būti patikrinti. Kiek leidžia įstatymas, valdytojas neatsako už nuostolius dėl jais pagrįstų sprendimų.",
+            "Billanta siūlo nustatymus kelioms šalims (PVM ar pardavimo mokesčio tarifai, privalomi sąskaitos rekvizitai, formuluotės, pvz., atvirkštinio apmokestinimo įrašai, formatai ir mokesčių terminai). Šias taisykles, tarifus ir formuluotes valdytojas parengė iš viešų šaltinių. Jų jokiai šaliai, įskaitant Čekiją ir Slovakiją, neperžiūrėjo mokesčių konsultantas ar buhalteris. Prieš remdamasis jomis naudotojas turi jas patikrinti pagal savo šalies taisykles pats arba su specialistu. Mokesčių taisyklės keičiasi, ir valdytojas negali garantuoti, kad bet kurios šalies nustatymai visada bus atnaujinti."
+          ]
+        },
+        {
+          "title": "Atsakomybė už dokumentų turinį",
+          "body": [
+            "Tik naudotojas atsako už kiekvieno savo išrašyto, išsiųsto ar eksportuoto dokumento teisingumą ir išsamumą. Tai apima sumas, PVM tarifus ir apmokestinimą, pirkėjo duomenis, išrašymo, tiekimo ir mokėjimo datas, numerių serijas ir visus PVM bei apskaitos teisės reikalaujamus rekvizitus.",
+            "Tas pats taikoma eksportams į apskaitos programas (ISDOC, UBL, Pohoda, Money S3, CSV), duomenims mokesčių deklaracijoms ir PVM kontrolinėms ataskaitoms bei iš paslaugos siunčiamiems el. laiškams ir priminimams. Naudotojas privalo juos patikrinti prieš naudodamas.",
+            "Billanta naudotojo vardu neteikia jokių mokesčių deklaracijų, ataskaitų ar pranešimų jokiai institucijai. Tai apima, pvz., PVM deklaracijas, kontrolines ataskaitas ir Bendrijos vidaus tiekimo ataskaitas, Making Tax Digital (MTD) teikimus JK, BAS Australijoje, GST deklaracijas Kanadoje, Naujojoje Zelandijoje ar Singapūre, JAV pardavimo mokesčio deklaracijas ir e. sąskaitų taisyklių reikalaujamas ataskaitas (pvz., InvoiceNow Singapūre). Jei paslauga parengia failą deklaracijai ar nacionalinei e. sąskaitų sistemai (pvz., XML failą Čekijos ar Slovakijos mokesčių portalui, KSeF Lenkijoje, FatturaPA Italijoje ar e-Factura Rumunijoje), naudotojas jį patikrina ir pateikia pats. Mokesčių terminų priminimai ir mokesčių kalendorius programėlėje yra tik informacinio pobūdžio. Neatsiųstas ar pavėluotas priminimas naudotojo termino nekeičia.",
+            "Vienintelė išimtis – dokumentas, kurį naudotojas pats siunčia per paslaugos funkciją, pvz., e. sąskaita per Peppol tinklą, taip pat ir viešajai institucijai kaip pirkėjui. Valdytojas jį naudotojo nurodymu per savo Peppol paslaugų teikėją pristato naudotojo pasirinktam gavėjui. Jei šalies taisyklės reikalauja, kad siunčiant sąskaitos duomenys būtų pranešti mokesčių administratoriui, naudotojas lieka atsakingas už turinį ir tų taisyklių laikymąsi."
+          ]
+        },
+        {
+          "title": "DI sukurti juodraščiai",
+          "body": [
+            "Iš balso žinutės, teksto ar nuskaityto dokumento sukurtos sąskaitos visada yra tik juodraščiai. DI gali suklysti, pvz., dėl sumos, pirkėjo ar PVM tarifo. Spustelėdamas „Išrašyti“ naudotojas prisiima visą atsakomybę už dokumento turinį, kad ir kaip buvo sukurtas juodraštis."
+          ]
+        },
+        {
+          "title": "Duomenys iš registrų, bankų ir kitų paslaugų",
+          "body": [
+            "Įmonių duomenys įkeliami iš viešųjų registrų tokie, kokie ten įrašyti: Čekijoje ir Slovakijoje – iš ARES ir RPO, kitur – iš užsienio įmonių registrų (pvz., Companies House JK ar Šveicarijos UID registro), GLEIF duomenų bazės ir ES VIES sistemos. Valiutų kursai gaunami iš oficialių šaltinių, pvz., Čekijos nacionalinio banko, Europos centrinio banko ir kitų centrinių bankų bei mokesčių administratorių (pvz., Šveicarijos federalinės mokesčių administracijos, ESTV). Sąskaitos operacijos gaunamos iš banko per naudotojo įjungtą sąsają (pvz., Fio API). Valdytojas negarantuoja šių šaltinių tikslumo, išsamumo ar prieinamumo, nei to, kad mokėjimas bus susietas su tinkama sąskaita.",
+            "Billanta niekada neatlieka mokėjimų iš naudotojo sąskaitos. Banko jungtys skirtos tik skaitymui.",
+            "Kai naudotojas sujungia paslaugą su trečiųjų šalių platformomis (Telegram, WhatsApp, banku, Google Drive, mokėjimų sąsaja, savo webhook), taikomos ir jų sąlygos. Valdytojas neatsako už tų paslaugų pakeitimus, apribojimus ar nutraukimą arba už tai, kad dėl jų jungtis nustoja veikti."
+          ]
+        },
+        {
+          "title": "Atsakomybės apribojimas",
+          "body": [
+            "Kiek leidžia įstatymas, valdytojas neatsako už netiesioginius ar pasekminius nuostolius. Tai apima negautą pelną, duomenų ar verslo praradimą, baudas, delspinigius, palūkanas už pavėluotą mokėjimą ir papildomai priskaičiuotus mokesčius, taip pat nuostolius dėl paslaugos sutrikimo ar neprieinamumo, tiekėjų klaidų ar dokumentų turinio pagal 7–9 skirsnius.",
+            "Bendra valdytojo atsakomybė už visus su paslauga susijusius nuostolius ribojama suma, kurią naudotojas faktiškai sumokėjo valdytojui už paslaugą per 3 mėnesius iki nuostolį sukėlusio įvykio. Nemokamo naudojimo atveju ji ribojama 500 CZK.",
+            "Apribojimas netaikomas žalai, padarytai tyčia ar dėl didelio neatsargumo, taip pat žalai asmens prigimtinėms teisėms (Čekijos civilinio kodekso 2898 skirsnis).",
+            "Niekas šiose sąlygose, įskaitant 2 ir 5 skirsnius bei šį skirsnį, nepanaikina, neriboja ir nekeičia jokios teisės, garantijos ar atsakomybės, kurios pagal naudotojui taikomą teisę negalima panaikinti, riboti ar keisti. Šio skirsnio ribos taikomos tik tiek, kiek leidžia ta teisė.",
+            "Australija: paslaugai gali būti taikomos Australijos vartotojų teisės garantijos, kurių negalima panaikinti, taip pat ir verslui. Šios sąlygos jų nepanaikina. Kiek leidžia įstatymas, valdytojo atsakomybė už tokios garantijos nevykdymą valdytojo pasirinkimu ribojama paslaugos suteikimu iš naujo arba jos pakartotinio suteikimo išlaidų apmokėjimu.",
+            "Naujoji Zelandija: naudotojas paslaugą įsigyja prekybos tikslais, verslui. Šalys susitaria, kad Consumer Guarantees Act 1993 netaikomas (to įstatymo 43 skirsnis) ir kad ši sutartis yra sąžininga ir pagrįsta.",
+            "Jungtinė Karalystė: šių sąlygų išimtys ir ribos taikomos tik tiek, kiek jos pagrįstos pagal Unfair Contract Terms Act 1977. Niekas šiose sąlygose neriboja atsakomybės už mirtį ar sužalojimą dėl neatsargumo arba už sukčiavimą.",
+            "Naudotojas atlygina valdytojui žalą ir pagrįstas išlaidas (įskaitant teisines išlaidas), kylančias iš trečiųjų asmenų reikalavimų, susijusių su dokumentais, pranešimais ar duomenimis, kuriuos naudotojas įkėlė į paslaugą ar iš jos išsiuntė, arba su 4 skirsnio pažeidimu, išskyrus atvejus, kai žalą padarė valdytojas.",
+            "Reikalavimams dėl žalos atlyginimo valdytojui taikomas vienerių metų ieškinio senaties terminas (Čekijos civilinio kodekso 630 skirsnis).",
+            "Naudotojas pareiškia, kad perskaitė ir suprato šį skirsnį ir jį aiškiai priima. Ribos dydį jis laiko pagrįstu atsižvelgiant į paslaugos kainą."
+          ]
+        },
+        {
+          "title": "API, webhook ir integracijos",
+          "body": [
+            "API skirta naudotojo sistemoms prijungti. Valdytojas gali nustatyti užklausų limitus pagal planą ir laikinai apriboti ar atšaukti API raktą, kurio naudojimas kelia grėsmę paslaugos stabilumui ar pažeidžia šias sąlygas.",
+            "Valdytojas gali plėsti ir keisti API. Apie API versijos nutraukimą ar atgaliniu būdu nesuderinamą pakeitimą pranešama bent prieš 30 dienų, išskyrus saugumo reikalaujamus pakeitimus.",
+            "Naudotojas atsako už API raktų apsaugą, webhook paskirties adresus ir duomenų, kurie per API ar webhook palieka paslaugą, tvarkymą."
+          ]
+        },
+        {
+          "title": "Prenumerata ir mokėjimai",
+          "body": [
+            "Mokami planai apmokami iš anksto už pasirinktą laikotarpį kortele per mokėjimų teikėją (Paddle arba Stripe) arba, jei siūloma, banko pavedimu. Prenumeratos pratęsiamos automatiškai, jei neatšaukiamos. Naudotojas gali bet kada atšaukti nustatymuose, atšaukimas įsigalioja apmokėto laikotarpio pabaigoje. Už nepanaudotą laikotarpio dalį pinigai negrąžinami, išskyrus Pinigų grąžinimo politikoje (20 skirsnis) numatytus atvejus.",
+            "Valdytojas gali keisti kainą, visų pirma dėl infliacijos ar išlaidų ar paslaugos apimties pokyčių. Apie pakeitimą pranešama bent prieš 30 dienų, ir jis taikomas nuo kito atsiskaitymo laikotarpio; jau apmokėto laikotarpio kaina nesikeičia. Nesutinkantis naudotojas gali atšaukti prenumeratą einamojo laikotarpio pabaigoje.",
+            "Jei mokėjimas vėluoja daugiau nei 7 dienas, valdytojas gali perjungti paskyrą į tik skaitymo ir eksporto režimą. Jei vėluoja daugiau nei 60 dienų, valdytojas gali nutraukti sutartį. Duomenys lieka prieinami eksportui pagal 13 skirsnį.",
+            "Valdytojas gali keisti nemokamo plano apimtį ir limitus. Nemokamas naudojimas nesuteikia teisės išlaikyti kurią nors konkrečią funkciją."
+          ]
+        },
+        {
+          "title": "Naudotojo duomenys ir sutarties nutraukimas",
+          "body": [
+            "Duomenys, kuriuos naudotojas įveda į paslaugą, priklauso naudotojui, kuris gali juos bet kada eksportuoti. Naudotojo klientų asmens duomenis valdytojas tvarko kaip duomenų tvarkytojas pagal Duomenų tvarkymo sutartį (DPA), kuri yra šių sąlygų dalis.",
+            "Naudotojas gali bet kada uždaryti paskyrą. Valdytojas gali sustabdyti ar uždaryti paskyrą dėl šių sąlygų pažeidimo, piktnaudžiavimo paslauga ar pavėluoto mokėjimo pagal 12 skirsnį ir, išskyrus skubius atvejus, iš anksto praneša el. paštu. Uždarius paskyrą, duomenys 30 dienų lieka prieinami eksportui, po to ištrinami (iš atsarginių kopijų – ne vėliau kaip per 90 dienų), nebent įstatymas reikalauja kitaip.",
+            "Prieš uždarydamas paskyrą naudotojas privalo eksportuoti dokumentus, kuriuos privalo archyvuoti (mokesčių dokumentus paprastai 10 metų). Pasibaigus eksporto laikotarpiui valdytojas jų atkurti negali. Paties naudotojo ištrintų duomenų atkūrimas negarantuojamas.",
+            "Teikėjo keitimas (ES Duomenų aktas). Naudotojas bet kada gali pereiti pas kitą teikėją arba perkelti savo duomenis į savo sistemas (Reglamentas (ES) 2023/2854). Užtenka el. laiško valdytojui. Įspėjimo terminas – ne daugiau kaip 2 mėnesiai, o perėjimas gali prasidėti anksčiau, jei naudotojas to nori.",
+            "Pasibaigus įspėjimo terminui prasideda 30 dienų pereinamasis laikotarpis. Jo metu paslauga toliau veikia, naudotojas gali eksportuoti visus savo duomenis, o valdytojas pagrįstai padeda persikelti. Tada paskyra uždaroma, o duomenys, kaip nurodyta pirmiau, dar 30 dienų lieka prieinami eksportui. Valdytojas už teikėjo keitimą ar duomenų eksportą mokesčio neima.",
+            "Naudotojas gali eksportuoti: dokumentus kaip PDF, ISDOC ir UBL (bei XRechnung ar ZUGFeRD, jei paslauga juos siūlo), sąskaitas ir išlaidas kaip CSV, failus Pohoda ir Money S3 apskaitos programoms (planuose, kurie juos apima) ir visų įmonės duomenų atsarginę kopiją kaip SQLite duomenų bazę ar JSON failą, prieinamą visuose planuose, atsisiunčiant arba į savo saugyklą. Tai apima visus duomenis, kuriuos naudotojas ir jo komanda įvedė ar sukūrė paslaugoje, bet ne valdytojo vidinius duomenis, pvz., saugumo žurnalus.",
+            "Valdytojas gali uždaryti nemokamą paskyrą, prie kurios niekas neprisijungė daugiau nei 12 mėnesių, bent prieš 30 dienų įspėjęs el. paštu."
+          ]
+        },
+        {
+          "title": "Naudotojų turinys ir pranešimai apie neteisėtą turinį",
+          "body": [
+            "Bendras kontaktinis punktas naudotojams, ES valstybių narių institucijoms ir Europos Komisijai pagal Reglamentą (ES) 2022/2065 (Skaitmeninių paslaugų aktas, DSA) yra 1 skirsnyje nurodytas valdytojo el. paštas. Galite rašyti čekų, slovakų ar anglų kalba.",
+            "Naudotojai atsako už turinį, kurį skelbia per paslaugą (viešas įmonės profilis, klientų portalas su sąskaitomis, priedai, logotipas). Kiekvienas gali pranešti apie turinį, kurį laiko neteisėtu, el. paštu arba, viešos sąskaitos atveju, nuoroda „Pranešti apie įtartiną dokumentą“. Pranešime turėtų būti nurodyta priežastis, tikslus turinio adresas (URL), pranešėjo vardas, pavardė ir el. paštas bei pareiškimas, kad pranešama sąžiningai.",
+            "Pranešimus nagrinėjame be nepagrįsto delsimo, patvirtiname pranešėjui jų gavimą ir pranešame rezultatą. Jei turinį pašaliname ar padarome neprieinamą, pranešame naudotojui priežastį ir kaip ginčyti sprendimą (atsakant į mūsų el. laišką). Pakartotinis ar akivaizdžiai neteisėtas turinys gali lemti paskyros sustabdymą pagal 4 skirsnį."
+          ]
+        },
+        {
+          "title": "Šių sąlygų pakeitimai",
+          "body": [
+            "Valdytojas gali keisti šias sąlygas. Apie bet kokį esminį pakeitimą jis praneša el. paštu bent prieš 30 dienų. Naudotojas gali nutraukti sutartį, kol pakeitimas neįsigaliojo. Tęsiant naudojimąsi po tos datos laikoma, kad naudotojas pakeitimą priima.",
+            "Pranešimai pagal šias sąlygas pristatomi į paskyros el. paštą ir laikomi pristatytais jų išsiuntimo dieną. Naudotojas atsako už tai, kad paskyros el. paštas būtų aktualus."
+          ]
+        },
+        {
+          "title": "Taikoma teisė ir ginčai",
+          "body": [
+            "Sutarčiai taikoma Čekijos Respublikos teisė, išskyrus kolizines normas ir JT konvenciją dėl tarptautinio prekių pirkimo–pardavimo sutarčių. Ginčus sprendžia Čekijos teismai, kurių jurisdikcijai priklauso valdytojo buveinė.",
+            "Valdytojas gali perleisti sutartį teisių perėmėjui, perimančiam paslaugos valdymą; naudotojas tam iš anksto sutinka, ir jam bus pranešta.",
+            "Sąlygos išleidžiamos keliomis kalbomis. Naudotojams, įsisteigusiems Čekijoje ar Slovakijoje, prieštaravimo atveju viršenybę turi čekiška versija. Visiems kitiems naudotojams privaloma angliška versija, o kitų kalbų versijos yra tik informaciniai vertimai.",
+            "Jei kuri nors nuostata negalioja, kitos lieka galioti."
+          ]
+        },
+        {
+          "title": "Klasės režimas (mokykloms)",
+          "body": [
+            "Kaip 2 skirsnio išimtį valdytojas mokykloms siūlo atskirą mokomąjį klasės režimą. Klasę sukuria valdytojo patikrintas mokytojas, ir prie jos gali prisijungti jaunesni nei 18 metų mokiniai. Mokiniai nėra naudotojai pagal šias sąlygas ir nesikuria savo paskyros su el. paštu ir slaptažodžiu.",
+            "Mokiniai prie klasės prisijungia tik su klasės kodu ir slapyvardžiu, be el. pašto. Jie dirba mokomosiose įmonėse su išgalvotais duomenimis, DI funkcijos klasėse išjungtos, o dokumentai pažymėti mokomojo dokumento vandens ženklu. Tai nėra mokesčių dokumentai, ir klasės režimo negalima naudoti tikram verslui.",
+            "Mokinių asmens duomenų valdytoja yra mokykla, veikianti per mokytoją, o valdytojas yra tik duomenų tvarkytojas pagal atskirą mokyklos duomenų tvarkymo sutartį. Mokytojas patvirtina, kad gali veikti mokyklos vardu, ir nurodo mokiniams neįvesti tikrų asmens duomenų.",
+            "Klasės mokomosios įmonės 30 dienų po klasės pabaigos lieka tik skaitymui, o po to ištrinamos. Mokytojo iš klasės pašalintas mokinys ištrinamas iš karto. Klasės režimas nemokamas."
+          ]
+        },
+        {
+          "title": "Eilutė „Made with Billanta“",
+          "body": [
+            "Paslaugoje išrašytų dokumentų poraštėje yra trumpa eilutė „Made with Billanta“ (čekiškai „Vystaveno v aplikaci Billanta“, slovakiškai „Vystavené v aplikácii Billanta“) su nuoroda į Billanta svetainę. Ji rodoma PDF, el. laiškuose su dokumentais ir priminimais bei internetiniame dokumento puslapyje.",
+            "Nuorodoje yra išrašytojo rekomendacijos kodas, todėl per ją užsiregistravęs verslas įskaitomas į rekomendacijų programą pagal 19 skirsnį. Joje nėra jokių duomenų apie pirkėją ar dokumentą.",
+            "Nemokamame plane eilutė rodoma visada. Mokamame plane ir bandomuoju laikotarpiu naudotojas gali ją išjungti nustatymuose, skiltyje apie sąskaitas. Pasibaigus mokamam planui, eilutė vėl rodoma. Dokumentuose, sukurtuose viešais įrankiais be paskyros (pvz., priminimų generatoriumi), ji yra visada."
+          ]
+        },
+        {
+          "title": "Rekomendacijų ir partnerių programa",
+          "body": [
+            "Naudotojai gali pakviesti kitus verslus savo kvietimo nuoroda. Per ją užsiregistravęs naujas verslas gauna pasveikinimo kreditų. Kviečiantysis gauna tiek kreditų, kiek naujas verslas sumoka be PVM už pirmąjį plano mokėjimą, iki programėlėje nurodytos sumos. Dabartiniai atlygiai visada rodomi programėlės rekomendacijų puslapyje. 1 kreditas lygus 1 CZK.",
+            "Atlygis priskiriamas po antrojo naujo verslo mėnesinio mokėjimo arba, metinio ar iš anksto apmokėto plano atveju, praėjus 30 dienų nuo pirmojo mokėjimo. Jei naujas verslas iki tol susigrąžina ar atšaukia mokėjimą, atlygis neatsiranda.",
+            "Partnerių programa buhalteriams ir apskaitos įmonėms veikia taip pat. Ji skirta tik buhalteriams, kurių įrašą buhalterių kataloge patvirtino valdytojas.",
+            "Rekomenduoti patiems sau neleidžiama. Atlygis neatsiranda už verslą, kurio savininkas yra kviečiantysis, ar už verslą, turintį bendrą naudotoją su kviečiančiuoju. Kiekvienas verslas skaičiuojamas daugiausia vieną kartą. Piktnaudžiaujant programa valdytojas gali atšaukti atlygį ir nutraukti naudotojo dalyvavimą.",
+            "Kreditais galima mokėti tik už Billanta planus. Jie neturi piniginės vertės, jų negalima išmokėti ar perleisti kitam verslui. Kreditai nenustoja galioti, kol egzistuoja verslo paskyra, ir panaikinami uždarius paskyrą.",
+            "Valdytojas gali keisti ar nutraukti programą. Apie pakeitimą jis praneša bent prieš 30 dienų programėlėje ar el. paštu. Iki tol suteiktus kreditus vis tiek galima naudoti pagal šį skirsnį."
+          ]
+        },
+        {
+          "title": "Paddle kaip perpardavėjas ir pinigų grąžinimas",
+          "body": [
+            "Mūsų užsakymų procesą vykdo mūsų internetinis perpardavėjas Paddle.com. Užsakymams, apmokėtiems Paddle mokėjimo lange, Paddle.com yra prekybininkas (Merchant of Record): jis parduoda naudotojui prenumeratą, priima mokėjimą, išrašo sąskaitą ir sprendžia mokėjimų klausimus bei pinigų grąžinimą. Šiam mokėjimui taikomos Paddle pirkėjo sąlygos (Buyer Terms). Pačiam paslaugos naudojimui toliau taikomos šios sąlygos.",
+            "Mokėjimai, kurie neina per Paddle mokėjimo langą (pvz., mokėjimas kortele per Stripe ar banko pavedimas), atliekami tiesiogiai valdytojui.",
+            "Pinigai grąžinami pagal svetainėje paskelbtą Pinigų grąžinimo politiką, kuri yra šių sąlygų dalis."
+          ]
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Privatumo politika"
+    }
+  },
   "about": {
     "title": "Apie Billanta",
     "lead": "Billanta – internetinis sąskaitų išrašymo įrankis laisvai samdomiems specialistams ir smulkiam verslui. Jis pradėjo Čekijoje ir Slovakijoje, remdamasis atvirais standartais, kuriais ten jau veikia sąskaitų išrašymas, o dabar atviras ir įmonėms iš dar 20 šalių.",
