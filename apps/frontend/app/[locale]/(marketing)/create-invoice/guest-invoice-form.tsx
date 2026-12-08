@@ -210,7 +210,7 @@ export function GuestInvoiceForm({ dictate = false }: { dictate?: boolean }) {
     .filter((r) => r > 0)
     .map((r) => `${r} %`)
     .join(', ');
-  const useCaseText = (id: UseCase, part: 'title' | 'text') =>
+  const caseLabel = (id: UseCase, part: 'title' | 'text') =>
     packTax && (id === 'freelancer' || id === 'vat')
       ? t(`setup.packUseCases.${id}.${part}`, { tax: packTax, rates: packRates })
       : pack && id === 'foreign' && part === 'text'
@@ -452,8 +452,8 @@ export function GuestInvoiceForm({ dictate = false }: { dictate?: boolean }) {
             >
               <Icon className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden="true" />
               <span>
-                <span className="block text-sm font-semibold">{useCaseText(id, 'title')}</span>
-                <span className="block text-xs text-muted-foreground">{useCaseText(id, 'text')}</span>
+                <span className="block text-sm font-semibold">{caseLabel(id, 'title')}</span>
+                <span className="block text-xs text-muted-foreground">{caseLabel(id, 'text')}</span>
               </span>
             </button>
           ))}
@@ -579,7 +579,7 @@ export function GuestInvoiceForm({ dictate = false }: { dictate?: boolean }) {
       <div className="mt-8 flex flex-wrap items-center gap-2 rounded-xl border border-border bg-secondary/50 px-4 py-3 text-sm">
         <span className="text-muted-foreground">{t('setup.current')}</span>
         <span className="font-semibold">
-          {new Intl.DisplayNames([intlLocale(locale)], { type: 'region' }).of(sellerCountry) ?? sellerCountry} · {useCaseText(profile.useCase, 'title')} · {t(`setup.billing.${profile.billing}`)}
+          {new Intl.DisplayNames([intlLocale(locale)], { type: 'region' }).of(sellerCountry) ?? sellerCountry} · {caseLabel(profile.useCase, 'title')} · {t(`setup.billing.${profile.billing}`)}
         </span>
         <button
           type="button"
