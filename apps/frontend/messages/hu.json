@@ -17865,7 +17865,9 @@
       "trials": "Próbaidőszakban",
       "pastDue": "Lejárt",
       "mrr": "MRR (becslés)",
-      "mrrNote": "Listaár, pénznemenként, kedvezmények nélkül."
+      "mrrNote": "Listaár, pénznemenként, kedvezmények nélkül.",
+      "conversion": "Fizetők aránya",
+      "conversionHint": "{companies} cégből {paying}"
     },
     "paying": {
       "title": "Fizető cégek csomag szerint",
@@ -17879,8 +17881,10 @@
     },
     "signups": {
       "title": "Regisztrációk hetente",
-      "note": "Az utolsó 12 hét, új cégek (és felhasználók).",
-      "row": "{companies} / {users}"
+      "note": "Az utolsó {weeks} hét, új cégek (és felhasználók).",
+      "row": "{companies} / {users}",
+      "range": "Időszak",
+      "weeks": "{n} hét"
     },
     "invoices": {
       "title": "Kiállított számlák havonta",
@@ -17888,11 +17892,12 @@
     },
     "countries": {
       "title": "Cégek országai",
-      "empty": "Nincsenek cégek."
+      "empty": "Nincsenek cégek.",
+      "note": "Egy országra kattintva szűrheti az ügyféllistát."
     },
     "customers": {
       "title": "Ügyfelek",
-      "note": "A legújabbak felül. Az e-mail-címek rövidítve.",
+      "note": "Az oszlopfejlécre kattintva rendez, egy sorra kattintva megnyitja a részleteket. Az e-mail-címek rövidítve.",
       "company": "Cég",
       "plan": "Csomag",
       "created": "Létrehozva",
@@ -17913,7 +17918,17 @@
       "prev": "← Előző",
       "next": "Következő →",
       "page": "{page}. oldal",
-      "pages": "Ügyféloldalak"
+      "pages": "Ügyféloldalak",
+      "search": "Keresés",
+      "searchPlaceholder": "Cég, e-mail, ország vagy forrás",
+      "searchLabel": "Ügyfelek keresése",
+      "clear": "Szűrők törlése",
+      "showing": "{from}–{to} / {total}",
+      "filteredOf": "{n} közül szűrve",
+      "pageOf": "{page}. oldal / {pages}",
+      "allPlans": "Minden csomag",
+      "planLabel": "Csomag",
+      "truncated": "A listában csak a {n} legújabb cég szerepel."
     },
     "status": {
       "paying": "Fizet",
@@ -17926,6 +17941,54 @@
       "start": "Start",
       "plus": "Plus",
       "business": "Business"
+    },
+    "nav": {
+      "title": "További eszközök",
+      "pending": "{n} vár"
+    },
+    "cards": {
+      "title": "Gyorsszűrők",
+      "note": "Egy kártyára kattintva lent csak ezek a cégek látszanak. Újabb kattintás törli a szűrőt.",
+      "paying": "Fizet",
+      "past_due": "Lejárt",
+      "trial": "Próbaidőben",
+      "free": "Ingyenes",
+      "dormant": "Alvó próbák",
+      "trial_ending": "A próba 7 napon belül lejár",
+      "new30": "Új az elmúlt 30 napban",
+      "active7": "Aktív az elmúlt 7 napban",
+      "inactive30": "30 napja nincs aktivitás",
+      "no_invoices": "Nincs kiállított számla",
+      "unverified": "A tulajdonos e-mailje nincs megerősítve"
+    },
+    "mrrByPlan": {
+      "title": "MRR csomagonként",
+      "note": "Ugyanaz a becslés, mint fent, csomagonként bontva.",
+      "empty": "Még nincs fizető cég."
+    },
+    "revenue": {
+      "title": "Beérkezett fizetések havonta",
+      "note": "Az utolsó 12 hónap, ÁFA nélkül, minden pénznem külön. A Paddle-en át érkezett fizetések még nincsenek benne.",
+      "month": "Hónap",
+      "currency": "Pénznem",
+      "card": "Kártya (Stripe)",
+      "transfer": "Átutalás",
+      "payments": "Fizetések",
+      "amount": "Összeg",
+      "empty": "Még nem érkezett fizetés."
+    },
+    "sources": {
+      "title": "Regisztrációk forrása",
+      "note": "Honnan jöttek a cégtulajdonosok, az első 10. Kattintással rákereshet.",
+      "unknown": "ismeretlen"
+    },
+    "detail": {
+      "show": "Részletek",
+      "ageLabel": "Kor",
+      "trialLeftLabel": "Hátralévő próba",
+      "days": "{n, plural, one {# nap} other {# nap}}",
+      "invoicesPerUser": "Számla felhasználónként",
+      "notLoaded": "A teljes e-mail, a kiegészítők és az aktivitási előzmények szándékosan nem töltődnek be ide. Ezek az adatok az egyes cégeknél maradnak."
     }
   },
   "turnstile": {

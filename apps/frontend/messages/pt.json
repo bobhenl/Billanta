@@ -17865,7 +17865,9 @@
       "trials": "Em teste",
       "pastDue": "Em atraso",
       "mrr": "MRR (estimativa)",
-      "mrrNote": "Preços de tabela, por moeda, sem descontos."
+      "mrrNote": "Preços de tabela, por moeda, sem descontos.",
+      "conversion": "Parte pagante",
+      "conversionHint": "{paying} de {companies} empresas"
     },
     "paying": {
       "title": "Empresas pagantes por plano",
@@ -17879,8 +17881,10 @@
     },
     "signups": {
       "title": "Registos por semana",
-      "note": "Últimas 12 semanas, novas empresas (e utilizadores).",
-      "row": "{companies} / {users}"
+      "note": "Últimas {weeks} semanas, novas empresas (e utilizadores).",
+      "row": "{companies} / {users}",
+      "range": "Período",
+      "weeks": "{n} semanas"
     },
     "invoices": {
       "title": "Faturas emitidas por mês",
@@ -17888,11 +17892,12 @@
     },
     "countries": {
       "title": "Países das empresas",
-      "empty": "Sem empresas."
+      "empty": "Sem empresas.",
+      "note": "Clique num país para filtrar a lista de clientes."
     },
     "customers": {
       "title": "Clientes",
-      "note": "Os mais recentes primeiro. Os e-mails estão mascarados.",
+      "note": "Clique no cabeçalho de uma coluna para ordenar e numa linha para ver os detalhes. Os e-mails estão mascarados.",
       "company": "Empresa",
       "plan": "Plano",
       "created": "Criada",
@@ -17913,7 +17918,17 @@
       "prev": "← Anterior",
       "next": "Seguinte →",
       "page": "Página {page}",
-      "pages": "Páginas de clientes"
+      "pages": "Páginas de clientes",
+      "search": "Pesquisar",
+      "searchPlaceholder": "Empresa, e-mail, país ou origem",
+      "searchLabel": "Pesquisar clientes",
+      "clear": "Limpar filtros",
+      "showing": "{from}–{to} de {total}",
+      "filteredOf": "filtrado de {n}",
+      "pageOf": "Página {page} de {pages}",
+      "allPlans": "Todos os planos",
+      "planLabel": "Plano",
+      "truncated": "A lista só inclui as {n} empresas mais recentes."
     },
     "status": {
       "paying": "Pagante",
@@ -17926,6 +17941,54 @@
       "start": "Start",
       "plus": "Plus",
       "business": "Business"
+    },
+    "nav": {
+      "title": "Outras ferramentas",
+      "pending": "{n} pendentes"
+    },
+    "cards": {
+      "title": "Filtros rápidos",
+      "note": "Clique num cartão para ver abaixo só essas empresas. Outro clique remove o filtro.",
+      "paying": "Pagantes",
+      "past_due": "Em atraso",
+      "trial": "Em teste",
+      "free": "Grátis",
+      "dormant": "Testes inativos",
+      "trial_ending": "O teste termina em 7 dias",
+      "new30": "Novas em 30 dias",
+      "active7": "Ativas em 7 dias",
+      "inactive30": "Sem atividade há 30 dias",
+      "no_invoices": "Sem fatura emitida",
+      "unverified": "E-mail do titular por verificar"
+    },
+    "mrrByPlan": {
+      "title": "MRR por plano",
+      "note": "A mesma estimativa de cima, dividida por plano.",
+      "empty": "Ainda nenhuma empresa pagante."
+    },
+    "revenue": {
+      "title": "Pagamentos recebidos por mês",
+      "note": "Últimos 12 meses, sem IVA, cada moeda à parte. Os pagamentos pelo Paddle ainda não estão incluídos.",
+      "month": "Mês",
+      "currency": "Moeda",
+      "card": "Cartão (Stripe)",
+      "transfer": "Transferência",
+      "payments": "Pagamentos",
+      "amount": "Montante",
+      "empty": "Ainda sem pagamentos recebidos."
+    },
+    "sources": {
+      "title": "Origem dos registos",
+      "note": "De onde vieram os titulares, as 10 primeiras. Clique para a pesquisar.",
+      "unknown": "desconhecida"
+    },
+    "detail": {
+      "show": "Ver detalhes",
+      "ageLabel": "Antiguidade",
+      "trialLeftLabel": "Teste restante",
+      "days": "{n, plural, one {# dia} other {# dias}}",
+      "invoicesPerUser": "Faturas por utilizador",
+      "notLoaded": "O e-mail completo, os extras e o histórico de atividade não são carregados aqui de propósito. Esses dados ficam em cada empresa."
     }
   },
   "turnstile": {

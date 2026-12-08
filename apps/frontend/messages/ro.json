@@ -17865,7 +17865,9 @@
       "trials": "În perioada de probă",
       "pastDue": "Restante",
       "mrr": "MRR (estimare)",
-      "mrrNote": "Prețuri de listă, pe monedă, fără reduceri."
+      "mrrNote": "Prețuri de listă, pe monedă, fără reduceri.",
+      "conversion": "Pondere plătitori",
+      "conversionHint": "{paying} din {companies} firme"
     },
     "paying": {
       "title": "Firme plătitoare după plan",
@@ -17879,8 +17881,10 @@
     },
     "signups": {
       "title": "Înregistrări pe săptămână",
-      "note": "Ultimele 12 săptămâni, firme noi (și utilizatori).",
-      "row": "{companies} / {users}"
+      "note": "Ultimele {weeks} săptămâni, firme noi (și utilizatori).",
+      "row": "{companies} / {users}",
+      "range": "Interval",
+      "weeks": "{n} săptămâni"
     },
     "invoices": {
       "title": "Facturi emise pe lună",
@@ -17888,11 +17892,12 @@
     },
     "countries": {
       "title": "Țările firmelor",
-      "empty": "Nicio firmă."
+      "empty": "Nicio firmă.",
+      "note": "Dați clic pe o țară pentru a filtra lista de clienți."
     },
     "customers": {
       "title": "Clienți",
-      "note": "Cei mai noi primii. Adresele de e-mail sunt mascate.",
+      "note": "Clic pe antetul unei coloane pentru sortare și pe un rând pentru detalii. Adresele de e-mail sunt mascate.",
       "company": "Firmă",
       "plan": "Plan",
       "created": "Creat",
@@ -17913,7 +17918,17 @@
       "prev": "← Anterioara",
       "next": "Următoarea →",
       "page": "Pagina {page}",
-      "pages": "Pagini de clienți"
+      "pages": "Pagini de clienți",
+      "search": "Caută",
+      "searchPlaceholder": "Firmă, e-mail, țară sau sursă",
+      "searchLabel": "Caută clienți",
+      "clear": "Anulează filtrele",
+      "showing": "{from}–{to} din {total}",
+      "filteredOf": "filtrat din {n}",
+      "pageOf": "Pagina {page} din {pages}",
+      "allPlans": "Toate planurile",
+      "planLabel": "Plan",
+      "truncated": "Lista conține doar cele mai noi {n} firme."
     },
     "status": {
       "paying": "Plătește",
@@ -17926,6 +17941,54 @@
       "start": "Start",
       "plus": "Plus",
       "business": "Business"
+    },
+    "nav": {
+      "title": "Alte instrumente",
+      "pending": "{n} în așteptare"
+    },
+    "cards": {
+      "title": "Filtre rapide",
+      "note": "Dați clic pe un card pentru a vedea mai jos doar aceste firme. Un nou clic anulează filtrul.",
+      "paying": "Plătesc",
+      "past_due": "Restante",
+      "trial": "În perioada de probă",
+      "free": "Gratuite",
+      "dormant": "Probe inactive",
+      "trial_ending": "Proba se încheie în 7 zile",
+      "new30": "Noi în 30 de zile",
+      "active7": "Active în 7 zile",
+      "inactive30": "Fără activitate de 30 de zile",
+      "no_invoices": "Nicio factură emisă",
+      "unverified": "E-mailul titularului neconfirmat"
+    },
+    "mrrByPlan": {
+      "title": "MRR pe plan",
+      "note": "Aceeași estimare ca mai sus, împărțită pe plan.",
+      "empty": "Încă nicio firmă plătitoare."
+    },
+    "revenue": {
+      "title": "Plăți primite pe lună",
+      "note": "Ultimele 12 luni, fără TVA, fiecare monedă separat. Plățile prin Paddle nu sunt încă incluse.",
+      "month": "Luna",
+      "currency": "Moneda",
+      "card": "Card (Stripe)",
+      "transfer": "Transfer bancar",
+      "payments": "Plăți",
+      "amount": "Suma",
+      "empty": "Încă nu s-au primit plăți."
+    },
+    "sources": {
+      "title": "Sursele înregistrărilor",
+      "note": "De unde au venit titularii, primele 10. Clic pentru a o căuta.",
+      "unknown": "necunoscută"
+    },
+    "detail": {
+      "show": "Arată detalii",
+      "ageLabel": "Vechime",
+      "trialLeftLabel": "Probă rămasă",
+      "days": "{n, plural, one {# zi} few {# zile} other {# de zile}}",
+      "invoicesPerUser": "Facturi per utilizator",
+      "notLoaded": "E-mailul complet, suplimentele și istoricul activității nu se încarcă aici intenționat. Aceste date rămân la fiecare firmă."
     }
   },
   "turnstile": {

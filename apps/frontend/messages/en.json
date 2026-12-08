@@ -18807,7 +18807,9 @@
       "trials": "On trial",
       "pastDue": "Past due",
       "mrr": "MRR (estimate)",
-      "mrrNote": "List prices, per currency, no discounts."
+      "mrrNote": "List prices, per currency, no discounts.",
+      "conversion": "Paying share",
+      "conversionHint": "{paying} of {companies} companies"
     },
     "paying": {
       "title": "Paying companies by plan",
@@ -18821,8 +18823,10 @@
     },
     "signups": {
       "title": "Signups per week",
-      "note": "Last 12 weeks, new companies (and users).",
-      "row": "{companies} / {users}"
+      "note": "Last {weeks} weeks, new companies (and users).",
+      "row": "{companies} / {users}",
+      "range": "Range",
+      "weeks": "{n} weeks"
     },
     "invoices": {
       "title": "Invoices issued per month",
@@ -18830,11 +18834,12 @@
     },
     "countries": {
       "title": "Company countries",
-      "empty": "No companies."
+      "empty": "No companies.",
+      "note": "Click a country to filter the customer list."
     },
     "customers": {
       "title": "Customers",
-      "note": "Newest first. Emails are masked.",
+      "note": "Click a column header to sort and a row to see its details. Emails are masked.",
       "company": "Company",
       "plan": "Plan",
       "created": "Created",
@@ -18855,7 +18860,17 @@
       "prev": "← Previous",
       "next": "Next →",
       "page": "Page {page}",
-      "pages": "Customer pages"
+      "pages": "Customer pages",
+      "search": "Search",
+      "searchPlaceholder": "Company, email, country or source",
+      "searchLabel": "Search customers",
+      "clear": "Clear filters",
+      "showing": "{from}–{to} of {total}",
+      "filteredOf": "filtered from {n}",
+      "pageOf": "Page {page} of {pages}",
+      "allPlans": "All plans",
+      "planLabel": "Plan",
+      "truncated": "Only the {n} newest companies are in the list."
     },
     "status": {
       "paying": "Paying",
@@ -18868,6 +18883,54 @@
       "start": "Start",
       "plus": "Plus",
       "business": "Business"
+    },
+    "nav": {
+      "title": "Other tools",
+      "pending": "{n} waiting"
+    },
+    "cards": {
+      "title": "Quick filters",
+      "note": "Click a card to list only those companies below. Click it again to clear the filter.",
+      "paying": "Paying",
+      "past_due": "Past due",
+      "trial": "In trial",
+      "free": "Free",
+      "dormant": "Dormant trials",
+      "trial_ending": "Trial ends within 7 days",
+      "new30": "New in 30 days",
+      "active7": "Active in 7 days",
+      "inactive30": "No activity for 30 days",
+      "no_invoices": "No invoice issued",
+      "unverified": "Owner's email unverified"
+    },
+    "mrrByPlan": {
+      "title": "MRR by plan",
+      "note": "The same estimate as above, split by plan.",
+      "empty": "No paying company yet."
+    },
+    "revenue": {
+      "title": "Payments received by month",
+      "note": "Last 12 months, net of VAT, each currency separately. Payments through Paddle are not included yet.",
+      "month": "Month",
+      "currency": "Currency",
+      "card": "Card (Stripe)",
+      "transfer": "Bank transfer",
+      "payments": "Payments",
+      "amount": "Amount",
+      "empty": "No payments received yet."
+    },
+    "sources": {
+      "title": "Signup sources",
+      "note": "Where company owners came from, top 10. Click one to search for it.",
+      "unknown": "unknown"
+    },
+    "detail": {
+      "show": "Show details",
+      "ageLabel": "Age",
+      "trialLeftLabel": "Trial left",
+      "days": "{n, plural, one {# day} other {# days}}",
+      "invoicesPerUser": "Invoices per user",
+      "notLoaded": "The full email, add-ons and activity history are not loaded here on purpose. That data stays with each company."
     }
   },
   "turnstile": {

@@ -17915,7 +17915,9 @@
       "trials": "In proefperiode",
       "pastDue": "Achterstallig",
       "mrr": "MRR (schatting)",
-      "mrrNote": "Lijstprijzen, per valuta, zonder kortingen."
+      "mrrNote": "Lijstprijzen, per valuta, zonder kortingen.",
+      "conversion": "Aandeel betalend",
+      "conversionHint": "{paying} van {companies} bedrijven"
     },
     "paying": {
       "title": "Betalende bedrijven per abonnement",
@@ -17929,8 +17931,10 @@
     },
     "signups": {
       "title": "Aanmeldingen per week",
-      "note": "Laatste 12 weken, nieuwe bedrijven (en gebruikers).",
-      "row": "{companies} / {users}"
+      "note": "Laatste {weeks} weken, nieuwe bedrijven (en gebruikers).",
+      "row": "{companies} / {users}",
+      "range": "Periode",
+      "weeks": "{n} weken"
     },
     "invoices": {
       "title": "Uitgegeven facturen per maand",
@@ -17938,11 +17942,12 @@
     },
     "countries": {
       "title": "Landen van bedrijven",
-      "empty": "Geen bedrijven."
+      "empty": "Geen bedrijven.",
+      "note": "Klik op een land om de klantenlijst te filteren."
     },
     "customers": {
       "title": "Klanten",
-      "note": "Nieuwste eerst. E-mailadressen zijn gemaskeerd.",
+      "note": "Klik op een kolomkop om te sorteren en op een rij voor de details. E-mailadressen zijn gemaskeerd.",
       "company": "Bedrijf",
       "plan": "Abonnement",
       "created": "Aangemaakt",
@@ -17963,7 +17968,17 @@
       "prev": "← Vorige",
       "next": "Volgende →",
       "page": "Pagina {page}",
-      "pages": "Klantpagina’s"
+      "pages": "Klantpagina’s",
+      "search": "Zoeken",
+      "searchPlaceholder": "Bedrijf, e-mail, land of herkomst",
+      "searchLabel": "Klanten zoeken",
+      "clear": "Filters wissen",
+      "showing": "{from}–{to} van {total}",
+      "filteredOf": "gefilterd uit {n}",
+      "pageOf": "Pagina {page} van {pages}",
+      "allPlans": "Alle abonnementen",
+      "planLabel": "Abonnement",
+      "truncated": "De lijst bevat alleen de {n} nieuwste bedrijven."
     },
     "status": {
       "paying": "Betaalt",
@@ -17976,6 +17991,54 @@
       "start": "Start",
       "plus": "Plus",
       "business": "Business"
+    },
+    "nav": {
+      "title": "Andere hulpmiddelen",
+      "pending": "{n} wachtend"
+    },
+    "cards": {
+      "title": "Snelfilters",
+      "note": "Klik op een kaart om hieronder alleen die bedrijven te zien. Klik nog eens om het filter te wissen.",
+      "paying": "Betalend",
+      "past_due": "Achterstallig",
+      "trial": "In proefperiode",
+      "free": "Gratis",
+      "dormant": "Slapende proeven",
+      "trial_ending": "Proef eindigt binnen 7 dagen",
+      "new30": "Nieuw in 30 dagen",
+      "active7": "Actief in 7 dagen",
+      "inactive30": "30 dagen geen activiteit",
+      "no_invoices": "Geen factuur uitgegeven",
+      "unverified": "E-mail van eigenaar niet bevestigd"
+    },
+    "mrrByPlan": {
+      "title": "MRR per abonnement",
+      "note": "Dezelfde schatting als hierboven, per abonnement verdeeld.",
+      "empty": "Nog geen betalend bedrijf."
+    },
+    "revenue": {
+      "title": "Ontvangen betalingen per maand",
+      "note": "Laatste 12 maanden, exclusief btw, elke valuta apart. Betalingen via Paddle zitten er nog niet in.",
+      "month": "Maand",
+      "currency": "Valuta",
+      "card": "Kaart (Stripe)",
+      "transfer": "Overboeking",
+      "payments": "Betalingen",
+      "amount": "Bedrag",
+      "empty": "Nog geen betalingen ontvangen."
+    },
+    "sources": {
+      "title": "Herkomst van aanmeldingen",
+      "note": "Waar de eigenaars vandaan kwamen, de eerste 10. Klik om erop te zoeken.",
+      "unknown": "onbekend"
+    },
+    "detail": {
+      "show": "Details tonen",
+      "ageLabel": "Leeftijd",
+      "trialLeftLabel": "Proef nog",
+      "days": "{n, plural, one {# dag} other {# dagen}}",
+      "invoicesPerUser": "Facturen per gebruiker",
+      "notLoaded": "Het volledige e-mailadres, add-ons en de activiteitsgeschiedenis worden hier bewust niet geladen. Die gegevens blijven bij elk bedrijf."
     }
   },
   "turnstile": {

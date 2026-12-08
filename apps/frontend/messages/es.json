@@ -17865,7 +17865,9 @@
       "trials": "En prueba",
       "pastDue": "Vencidas",
       "mrr": "MRR (estimación)",
-      "mrrNote": "Precios de tarifa, por moneda, sin descuentos."
+      "mrrNote": "Precios de tarifa, por moneda, sin descuentos.",
+      "conversion": "Proporción de pago",
+      "conversionHint": "{paying} de {companies} empresas"
     },
     "paying": {
       "title": "Empresas de pago por plan",
@@ -17879,8 +17881,10 @@
     },
     "signups": {
       "title": "Registros por semana",
-      "note": "Últimas 12 semanas, empresas nuevas (y usuarios).",
-      "row": "{companies} / {users}"
+      "note": "Últimas {weeks} semanas, empresas nuevas (y usuarios).",
+      "row": "{companies} / {users}",
+      "range": "Periodo",
+      "weeks": "{n} semanas"
     },
     "invoices": {
       "title": "Facturas emitidas por mes",
@@ -17888,11 +17892,12 @@
     },
     "countries": {
       "title": "Países de las empresas",
-      "empty": "No hay empresas."
+      "empty": "No hay empresas.",
+      "note": "Haga clic en un país para filtrar la lista de clientes."
     },
     "customers": {
       "title": "Clientes",
-      "note": "Los más nuevos primero. Los correos están enmascarados.",
+      "note": "Haga clic en el encabezado de una columna para ordenar y en una fila para ver el detalle. Los correos están enmascarados.",
       "company": "Empresa",
       "plan": "Plan",
       "created": "Creada",
@@ -17913,7 +17918,17 @@
       "prev": "← Anterior",
       "next": "Siguiente →",
       "page": "Página {page}",
-      "pages": "Páginas de clientes"
+      "pages": "Páginas de clientes",
+      "search": "Buscar",
+      "searchPlaceholder": "Empresa, correo, país u origen",
+      "searchLabel": "Buscar clientes",
+      "clear": "Quitar filtros",
+      "showing": "{from}–{to} de {total}",
+      "filteredOf": "filtrado de {n}",
+      "pageOf": "Página {page} de {pages}",
+      "allPlans": "Todos los planes",
+      "planLabel": "Plan",
+      "truncated": "La lista solo incluye las {n} empresas más recientes."
     },
     "status": {
       "paying": "De pago",
@@ -17926,6 +17941,54 @@
       "start": "Start",
       "plus": "Plus",
       "business": "Business"
+    },
+    "nav": {
+      "title": "Otras herramientas",
+      "pending": "{n} pendientes"
+    },
+    "cards": {
+      "title": "Filtros rápidos",
+      "note": "Haga clic en una tarjeta para ver abajo solo esas empresas. Otro clic quita el filtro.",
+      "paying": "De pago",
+      "past_due": "Vencidas",
+      "trial": "En prueba",
+      "free": "Gratis",
+      "dormant": "Pruebas inactivas",
+      "trial_ending": "La prueba termina en 7 días",
+      "new30": "Nuevas en 30 días",
+      "active7": "Activas en 7 días",
+      "inactive30": "Sin actividad en 30 días",
+      "no_invoices": "Sin factura emitida",
+      "unverified": "Correo del titular sin verificar"
+    },
+    "mrrByPlan": {
+      "title": "MRR por plan",
+      "note": "La misma estimación de arriba, dividida por plan.",
+      "empty": "Aún no hay empresas de pago."
+    },
+    "revenue": {
+      "title": "Pagos recibidos por mes",
+      "note": "Últimos 12 meses, sin IVA, cada moneda por separado. Los pagos por Paddle aún no están incluidos.",
+      "month": "Mes",
+      "currency": "Moneda",
+      "card": "Tarjeta (Stripe)",
+      "transfer": "Transferencia",
+      "payments": "Pagos",
+      "amount": "Importe",
+      "empty": "Aún no hay pagos recibidos."
+    },
+    "sources": {
+      "title": "Origen de los registros",
+      "note": "De dónde vinieron los titulares, los 10 primeros. Haga clic para buscarlo.",
+      "unknown": "desconocido"
+    },
+    "detail": {
+      "show": "Ver detalle",
+      "ageLabel": "Antigüedad",
+      "trialLeftLabel": "Queda de prueba",
+      "days": "{n, plural, one {# día} other {# días}}",
+      "invoicesPerUser": "Facturas por usuario",
+      "notLoaded": "El correo completo, los complementos y el historial de actividad no se cargan aquí a propósito. Esos datos se quedan en cada empresa."
     }
   },
   "turnstile": {
