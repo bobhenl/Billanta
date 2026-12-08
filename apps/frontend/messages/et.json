@@ -6,7 +6,8 @@
       "title": "Sa saad seda ainult vaadata",
       "body": "Sinu õigused selles ettevõttes ei luba dokumente luua ega muuta. Vajadusel küsi omanikult või administraatorilt.",
       "back": "Tagasi"
-    }
+    },
+    "name": "Billanta"
   },
   "nav": {
     "dashboard": "Töölaud",
@@ -77,7 +78,20 @@
     }
   },
   "language": {
-    "label": "Keel"
+    "label": "Keel",
+    "cs": "Čeština",
+    "sk": "Slovenčina",
+    "en": "English",
+    "de": "Deutsch",
+    "pl": "Polski",
+    "uk": "Українська",
+    "hu": "Magyar",
+    "ro": "Română",
+    "fr": "Français",
+    "es": "Español",
+    "it": "Italiano",
+    "nl": "Nederlands",
+    "pt": "Português"
   },
   "mobile": {
     "language": "Keel",
@@ -151,7 +165,8 @@
         "changelog": "Muudatuste logi",
         "feedback": "Ideed ja arengukava",
         "community": "Discordi kogukond",
-        "hosting": "Majutusteenuse pakkujatele"
+        "hosting": "Majutusteenuse pakkujatele",
+        "blog": "Blogi"
       },
       "partners": {
         "title": "Partnerid",
@@ -412,7 +427,8 @@
           "czTax": "Käibemaksukohustuse piiri jälgimine ja maksukalender",
           "timeBackups": "Ajaarvestus ja andmete varukoopiad",
           "csv": "Arvete ja kulude CSV-eksport"
-        }
+        },
+        "name": "Free"
       },
       "start": {
         "tagline": "Vabakutselistele, kes esitavad arveid regulaarselt",
@@ -428,7 +444,8 @@
           "ai30": "30 AI-krediiti kuus",
           "accountantFree": "Tasuta ligipääs raamatupidajale",
           "noFooter": "Arved ilma Billanta jaluseta"
-        }
+        },
+        "name": "Start"
       },
       "plus": {
         "tagline": "AI teeb suurema osa tööst",
@@ -441,7 +458,8 @@
           "users3": "3 kasutajat + raamatupidaja",
           "api10k": "API ja veebikonksud (10 000 päringut)",
           "priority": "Eelistatud tugi"
-        }
+        },
+        "name": "Plus"
       },
       "business": {
         "features": {
@@ -453,7 +471,8 @@
           "api50k": "API ja veebikonksud (50 000 päringut)"
         },
         "tagline": "Meeskondadele ja mitmele ettevõttele",
-        "cta": "Vali Business"
+        "cta": "Vali Business",
+        "name": "Business"
       }
     },
     "compare": {
@@ -489,7 +508,9 @@
         "vatFilingsSk": "Käibedeklaratsioon, kontrollaruanne ja koondaruanne (SK)",
         "netIncome": "Netotulu: partnerid jaotuses",
         "packCalendar": "Maksukalender – {country}",
-        "returnSummary": "Deklaratsiooni {form} kokkuvõte"
+        "returnSummary": "Deklaratsiooni {form} kokkuvõte",
+        "support": "Tugi",
+        "webhooks": "Veebikonksud"
       },
       "title": "Võrdle pakette",
       "feature": "Funktsioon",
@@ -515,7 +536,9 @@
         "csvTaste": "CSV, Pohoda ja Money S3 kord kuus",
         "oneAccountant": "1 + raamatupidaja",
         "tenAccountant": "10 + raamatupidaja",
-        "ownPlan": "Kuni 10, igaüks oma paketiga"
+        "ownPlan": "Kuni 10, igaüks oma paketiga",
+        "docsFree": "10",
+        "csvPlus": "CSV, Pohoda, Money S3"
       },
       "swipe": "Libista tabelit küljele, et näha kõiki pakette.",
       "addonHint": "Rohkem lisateenusega"
@@ -642,7 +665,8 @@
       "ubl": "UBL e-arve",
       "ksef": "KSeF-fail",
       "epcQr": "EPC makse QR-kood",
-      "vies": "KMKR numbri kontroll VIES-is"
+      "vies": "KMKR numbri kontroll VIES-is",
+      "xrechnung": "XRechnung"
     },
     "limitsNotePack": "Free sisaldab 10 dokumenti kuus; kreeditarveid ei arvestata.",
     "notOnSale": "Selle riigi ettevõtetele me tasulisi pakette veel ei müü. Free töötab kõikjal, ilma ajapiiranguta.",
@@ -2005,13 +2029,19 @@
         "kros": "Tasulised paketid",
         "fakturoid": "Alates 2. tasulisest paketist",
         "idoklad": "Alates 2. tasulisest paketist",
-        "bitfaktura": "Import alates 1., sidumine alates 2. tasulisest paketist"
+        "bitfaktura": "Import alates 1., sidumine alates 2. tasulisest paketist",
+        "billdu": "–"
       },
       "taxEstimate": {
         "fakturoid": "Tasulised paketid",
         "label": "Maksude ja maksete hinnang",
         "billanta": "Igal arvel, aastane alates Startist",
-        "kros": "Tulumaksudeklaratsioon (tüüp A ja B)"
+        "kros": "Tulumaksudeklaratsioon (tüüp A ja B)",
+        "idoklad": "–",
+        "superfaktura": "–",
+        "vyfakturuj": "–",
+        "bitfaktura": "–",
+        "billdu": "–"
       },
       "api": {
         "billanta": "Tasulised paketid",
@@ -2021,7 +2051,8 @@
         "bitfaktura": "Ka tasuta",
         "superfaktura": "Ainult kõrgeim pakett",
         "billdu": "Ainult kõrgeim pakett",
-        "kros": "Lisateenus 4,90 €, KROS Firmas hinna sees"
+        "kros": "Lisateenus 4,90 €, KROS Firmas hinna sees",
+        "label": "API"
       },
       "recurring": {
         "bitfaktura": "Tasulised paketid",
@@ -2052,14 +2083,20 @@
         "idoklad": "3 tasuta, edasi tasuline",
         "superfaktura": "20 tasuta, edasi tasuline",
         "bitfaktura": "Piiratud",
-        "kros": "Andmete lugemine ainult kõrgeimas paketis"
+        "kros": "Andmete lugemine ainult kõrgeimas paketis",
+        "vyfakturuj": "–",
+        "billdu": "–"
       },
       "qr": {
         "billanta": "Jah, ka tasuta",
         "fakturoid": "Jah, ka tasuta",
         "vyfakturuj": "Jah",
         "label": "QR-makse",
-        "kros": "Jah, ka tasuta paketis"
+        "kros": "Jah, ka tasuta paketis",
+        "idoklad": "–",
+        "superfaktura": "–",
+        "bitfaktura": "–",
+        "billdu": "–"
       },
       "currencies": {
         "vyfakturuj": "Jah, ka tasuta",
@@ -2067,42 +2104,87 @@
         "billanta": "Jah, ČNB kurss täidetakse",
         "idoklad": "Jah, kursiga",
         "bitfaktura": "Jah, ČNB või EKP kurss",
-        "kros": "Tasulised paketid, jooksvad vahetuskursid"
+        "kros": "Tasulised paketid, jooksvad vahetuskursid",
+        "fakturoid": "–",
+        "superfaktura": "–",
+        "billdu": "–"
       },
       "voice": {
         "label": "Arve häälega / sõnumiga",
-        "billanta": "Jah, Telegram ja WhatsApp"
+        "billanta": "Jah, Telegram ja WhatsApp",
+        "fakturoid": "–",
+        "idoklad": "–",
+        "superfaktura": "–",
+        "vyfakturuj": "–",
+        "bitfaktura": "–",
+        "kros": "–",
+        "billdu": "–"
       },
       "import": {
         "label": "Import teisest rakendusest",
         "billanta": "Tunneb ära Fakturoidi, iDokladi, SuperFaktura, Vyfakturuji, KROSi, Billdu ja BitFaktura ekspordid (CSV, Excel); Fakturoid ja BitFaktura ka API kaudu",
-        "vyfakturuj": "Fakturoidist ja iDokladist"
+        "vyfakturuj": "Fakturoidist ja iDokladist",
+        "fakturoid": "–",
+        "idoklad": "–",
+        "superfaktura": "–",
+        "bitfaktura": "–",
+        "kros": "–",
+        "billdu": "–"
       },
       "history": {
         "billanta": "Jah",
         "bitfaktura": "Jah",
-        "label": "Muudatuste ajalugu"
+        "label": "Muudatuste ajalugu",
+        "fakturoid": "–",
+        "idoklad": "–",
+        "superfaktura": "–",
+        "vyfakturuj": "–",
+        "kros": "–",
+        "billdu": "–"
       },
       "einvoice": {
         "label": "ISDOC / e-arve",
         "billanta": "ISDOC ja UBL failid",
         "bitfaktura": "ISDOC, tasulised paketid",
         "kros": "Välja kuulutatud, 50 saadetist/kuus alates paketist Základ",
-        "billdu": "Välja kuulutatud enne 1. jaanuari 2027"
+        "billdu": "Välja kuulutatud enne 1. jaanuari 2027",
+        "fakturoid": "ISDOC",
+        "idoklad": "ISDOC",
+        "superfaktura": "ISDOC",
+        "vyfakturuj": "ISDOC"
       },
       "vatReports": {
         "label": "Slovakkia käibemaksudeklaratsioonid (deklaratsioon, kontrollaruanne ja ühendusesisese käibe aruanne)",
         "billanta": "XML esitamiseks, alates Plusist",
-        "fakturoid": "Mitte Slovakkia jaoks"
+        "fakturoid": "Mitte Slovakkia jaoks",
+        "superfaktura": "–",
+        "kros": "–",
+        "idoklad": "–",
+        "billdu": "–",
+        "vyfakturuj": "–",
+        "bitfaktura": "–"
       },
       "czsk": {
         "label": "Tšehhi ja Slovakkia",
         "billanta": "Üks konto, ka Slovakkia maksed",
-        "fakturoid": "Slovakkia maksufunktsioone pole"
+        "fakturoid": "Slovakkia maksufunktsioone pole",
+        "idoklad": "–",
+        "superfaktura": "–",
+        "vyfakturuj": "–",
+        "bitfaktura": "–",
+        "kros": "–",
+        "billdu": "–"
       },
       "mobile": {
         "label": "Mobiil",
-        "billanta": "Paigaldatav veebirakendus"
+        "billanta": "Paigaldatav veebirakendus",
+        "fakturoid": "iOS, Android",
+        "idoklad": "iOS, Android",
+        "superfaktura": "iOS, Android",
+        "vyfakturuj": "iOS, Android",
+        "bitfaktura": "–",
+        "kros": "–",
+        "billdu": "iOS, Android"
       }
     },
     "reasons": [
@@ -2578,7 +2660,9 @@
         "per_base": "{bank} näitab, mitu ühikut iga valuutat saab ühe {currency} eest. Tabel näitab seda arvu avaldatud kujul ja ümber arvutatuna kui {currency} 1 ühiku kohta.",
         "cross": "Paar, milles pole valuutat {currency}, arvestatakse ümber valuuta {currency} kaudu (ristkurss) – nii on ühe panga nimekirja mõeldud kombineerida.",
         "cache": "Kursid tulevad otse ametlikust {bank} andmevoost. Möödunud nimekiri ei muutu kunagi; kehtivat värskendatakse iga tund."
-      }
+      },
+      "quotedPerBase": "{value} {code} = 1 {base}",
+      "quotedPerUnits": "{units} {code} = {value} {base}"
     },
     "regimes": {
       "common": {
@@ -2876,7 +2960,9 @@
       "accountWithCode": "Kontonumber / panga kood",
       "paymentLabel": "Makseviisi nimetus",
       "paymentInstructions": "Kuhu maksta",
-      "country": "Tarnija riik"
+      "country": "Tarnija riik",
+      "iban": "IBAN",
+      "swift": "SWIFT (BIC)"
     },
     "pack": {
       "localAccount": "Kontonumber",
@@ -2902,7 +2988,9 @@
       "card": "Kaart",
       "cash_on_delivery": "Lunamaks",
       "other": "Muu",
-      "offset": "Tasaarveldus"
+      "offset": "Tasaarveldus",
+      "paypal": "PayPal",
+      "revolut": "Revolut"
     },
     "addItem": "Lisa rida",
     "removeItem": "Eemalda rida",
@@ -3008,7 +3096,8 @@
         "paypal": "jaan@example.com või paypal.me/jaan",
         "revolut": "@jaan või revolut.me/jaan",
         "other": "Kuhu ja kuidas maksta"
-      }
+      },
+      "iban": "CZ65 0800 0000 1920 0014 5399"
     },
     "dueIn": "{days} päeva",
     "ares": {
@@ -3245,7 +3334,8 @@
         "pitfalls": [
           "Ära näita „CZ…“ KMKR numbrit, kui sa pole käibemaksukohustuslane ega identifitseeritud isik – klient võib siis oodata maksudokumenti.",
           "Maksetähtaeg ja pangakonto pole seadusega nõutud, kuid ilma nendeta saad raha hiljem."
-        ]
+        ],
+        "number": "2026-0018"
       },
       "vatPayer": {
         "notes": [
@@ -3321,7 +3411,8 @@
         "pitfalls": [
           "EUR-arvel näita käibemaksu ka kroonides (CZK) koos kasutatud vahetuskursiga.",
           "Maksetähtaeg pole maksudokumendi kohustuslik andmeväli, kuid ilma selleta on võlga raske sisse nõuda."
-        ]
+        ],
+        "number": "2026-0042"
       },
       "proforma": {
         "lines": [
@@ -3373,7 +3464,8 @@
         "pitfalls": [
           "Ära märgi ettemaksuarvele maksustatava tehingu kuupäeva – see tekib alles makse saamisel.",
           "Ära unusta ettemaksu lõpparvel maha arvata, muidu maksab klient kaks korda."
-        ]
+        ],
+        "number": "ZF-2026-0007"
       },
       "creditNote": {
         "lines": [
@@ -3430,7 +3522,9 @@
         "pitfalls": [
           "Käibemaksu mittekohustuslane parandavat maksudokumenti ei väljasta – piisab tavalisest kreeditarvest raamatupidamisdokumendina, mis viitab algsele arvele.",
           "Ära tühista ega kirjuta algset arvet üle; see jääb sinu dokumentide hulka."
-        ]
+        ],
+        "number": "OD-2026-0003",
+        "related": "2026-0042"
       },
       "reverseCharge": {
         "lines": [
@@ -3491,7 +3585,8 @@
         "pitfalls": [
           "Kui klient pole käibemaksukohustuslane (nt eraisik), seda korda ei kohaldata ja sa lisad käibemaksu.",
           "Enne saatmist kontrolli käibemaksukohustuslaste registrist, et klient on tõesti kohustuslane."
-        ]
+        ],
+        "number": "2026-0115"
       },
       "identified": {
         "lines": [
@@ -3546,7 +3641,8 @@
         "pitfalls": [
           "Kui esitad arve eraisikule ELis, sa identifitseeritud isikuks ei saa; see on tavaline mittekohustuslase arve.",
           "Välismaa ettevõtetelt ostetud teenuste (Facebooki või Google'i reklaamid) eest tasud Tšehhi käibemaksu ise – see on sama kohustuse teine pool."
-        ]
+        ],
+        "number": "2026-0021"
       }
     },
     "parties": {
@@ -3554,12 +3650,22 @@
         "ids": [
           "Ettevõtte kood (IČO): 12345678",
           "Ei ole käibemaksukohustuslane."
+        ],
+        "name": "Jana Nováková",
+        "lines": [
+          "Vinohradská 12",
+          "120 00 Praha 2"
         ]
       },
       "payer": {
         "ids": [
           "Ettevõtte kood (IČO): 12345678",
           "KMKR number (DIČ): CZ7356120123"
+        ],
+        "name": "Jana Nováková",
+        "lines": [
+          "Vinohradská 12",
+          "120 00 Praha 2"
         ]
       },
       "identified": {
@@ -3567,6 +3673,11 @@
           "Ettevõtte kood (IČO): 12345678",
           "KMKR number (DIČ): CZ7356120123",
           "Käibemaksu identifitseeritud isik"
+        ],
+        "name": "Jana Nováková",
+        "lines": [
+          "Vinohradská 12",
+          "120 00 Praha 2"
         ]
       },
       "contractor": {
@@ -3574,18 +3685,33 @@
           "Ettevõtte kood (IČO): 24681357",
           "KMKR number (DIČ): CZ24681357",
           "Registrikanne C 98765, Brno maakohus"
+        ],
+        "name": "Stavby Kučera s.r.o.",
+        "lines": [
+          "Lidická 45",
+          "602 00 Brno"
         ]
       },
       "domestic": {
         "ids": [
           "Ettevõtte kood (IČO): 87654321",
           "KMKR number (DIČ): CZ87654321"
+        ],
+        "name": "Pekárna U Mlýna s.r.o.",
+        "lines": [
+          "Mlýnská 8",
+          "602 00 Brno"
         ]
       },
       "developer": {
         "ids": [
           "Ettevõtte kood (IČO): 13579246",
           "KMKR number (DIČ): CZ13579246"
+        ],
+        "name": "Rezidence Hájek s.r.o.",
+        "lines": [
+          "Na Pankráci 30",
+          "140 00 Praha 4"
         ]
       },
       "eu": {
@@ -3596,12 +3722,18 @@
         ],
         "ids": [
           "USt-IdNr.: DE123456789"
-        ]
+        ],
+        "name": "Hafenstadt Media GmbH"
       }
     },
     "requirementsLink": {
       "title": "Mida peab arve sisaldama?",
       "text": "Ütle meile, kes sa oled ja mida väljastad, ning me loetleme just sinu juhtumi kohustuslikud andmed."
+    },
+    "currency": "CZK",
+    "bank": {
+      "account": "1920014539/0800",
+      "iban": "CZ65 0800 0000 0019 2001 4539"
     }
   },
   "tools": {
@@ -3621,7 +3753,8 @@
       "businessDirectoryHint": "FIE-d ja ettevõtted tegevusala ja linna järgi",
       "templatesHint": "Näidised igat tüüpi arvete jaoks",
       "reminders": "Maksemeeldetuletuste mallid",
-      "remindersHint": "Meeldetuletus, maksenõue, kohtueelne hoiatus"
+      "remindersHint": "Meeldetuletus, maksenõue, kohtueelne hoiatus",
+      "blog": "Blogi"
     },
     "common": {
       "relatedGuides": "Juhendid",
@@ -3877,7 +4010,8 @@
             "address": "Registrijärgne aadress",
             "source": "Allikas: {source}",
             "invoice": "Esita sellele ettevõttele arve",
-            "empty": "Sisesta IČO, KMKR number või nimi ja tulemus ilmub siia."
+            "empty": "Sisesta IČO, KMKR number või nimi ja tulemus ilmub siia.",
+            "ico": "IČO"
           },
           "howTitle": "Kuidas see töötab",
           "name": "Ettevõtte otsing IČO, KMKR numbri või nime järgi",
@@ -3934,7 +4068,8 @@
             "today": "Tänased kursid",
             "fallback": "ČNB ei avaldanud kursse kuupäeval {day} (nädalavahetus või riigipüha), seega kehtib kursileht seisuga {date}.",
             "notYet": "ČNB pole veel tänaseid kursse avaldanud (teeb seda tööpäevadel pärast kella 14.30), seega kehtib kursileht seisuga {date}."
-          }
+          },
+          "code": "Kood"
         },
         "qrPayment": {
           "fields": {
@@ -4317,7 +4452,8 @@
           "status": {
             "missing": "Puudub",
             "invalid": "Vigane väärtus",
-            "unknown": "Ei saa kontrollida"
+            "unknown": "Ei saa kontrollida",
+            "ok": "OK"
           },
           "kinds": {
             "invoice": "Arve",
@@ -7563,7 +7699,8 @@
         "wise": "Wise'i tasu",
         "gopay": "GoPay tasu",
         "deposit": "Ettemaks"
-      }
+      },
+      "itemCodePlaceholder": "Kood / EAN"
     },
     "preview": {
       "title": "Eelvaade",
@@ -7692,6 +7829,11 @@
         "1a": "Investeeringukulla tarne vahendamine",
         "3a": "Kinnisvara võõrandamine sundmüügil",
         "4a": "Ehitus- ja paigaldustööd – töötajate andmine"
+      },
+      "languages": {
+        "cs": "Čeština",
+        "sk": "Slovenčina",
+        "en": "English"
       }
     },
     "saveIssue": "Salvesta ja väljasta",
@@ -8185,7 +8327,8 @@
       "dicLabel": "KMKR number",
       "reverseChargeLabelGeneric": "Pöördmaksustamine",
       "reverseChargeHintGeneric": "Sisesta summa ilma KM-ta. Deklareerid ja arvad käibemaksu ise maha oma käibedeklaratsioonis.",
-      "reverseChargeRequiredHintGeneric": "Pöördmaksustamise puhul säilita tarnija KMKR number ja dokumendi number."
+      "reverseChargeRequiredHintGeneric": "Pöördmaksustamise puhul säilita tarnija KMKR number ja dokumendi number.",
+      "receiptFileUrlPlaceholder": "https://…"
     },
     "empty": "Kulusid veel pole.",
     "columns": {
@@ -8278,7 +8421,8 @@
       "office": "Kontor",
       "telecom": "Telefon ja internet",
       "rent": "Üür",
-      "other": "Muu"
+      "other": "Muu",
+      "marketing": "Turundus"
     },
     "needsReview": "Üle vaadata",
     "bulkDeleteTitle": "Kas kustutada {count, plural, one {# kulu} other {# kulu}}?",
@@ -8509,7 +8653,13 @@
       "switchNote": "Uus periood algab kohe. Praeguse perioodi kasutamata osa arvame esimesest maksest maha.",
       "switched": "Valmis, nüüd maksad {interval, select, year {kord aastas} other {kord kuus}}."
     },
-    "portalHintPaddle": "Paddle'i portaalis saad muuta kaarti või arveldusandmeid ja alla laadida arveid."
+    "portalHintPaddle": "Paddle'i portaalis saad muuta kaarti või arveldusandmeid ja alla laadida arveid.",
+    "planNames": {
+      "free": "Free",
+      "start": "Start",
+      "plus": "Plus",
+      "business": "Business"
+    }
   },
   "bank": {
     "title": "Pank",
@@ -8610,7 +8760,8 @@
         "backfillRun": "Sünkrooni",
         "backfillDone": "Laaditi {total, plural, one {# vanem makse} other {# vanemat makset}}, {matched} seoti.",
         "backfillNothing": "Uusi vanemaid makseid pole. Kõik, mis teenusel {provider} selle perioodi kohta on, on Billantas juba olemas.",
-        "backfillNets": "Täideti summa pärast valuuta konverteerimist {count, plural, one {# maksel} other {# maksel}}."
+        "backfillNets": "Täideti summa pärast valuuta konverteerimist {count, plural, one {# maksel} other {# maksel}}.",
+        "secret": "Saladus"
       },
       "connectBank": "Ühenda pank",
       "chooseProvider": "Mida soovid ühendada?",
@@ -8620,13 +8771,16 @@
           "text": "ČSOB, KB, Tatra banka, Revolut ja teised EMP pangad."
         },
         "fio": {
-          "text": "Ainult lugemise API-token, sünkroonitakse iga tund."
+          "text": "Ainult lugemise API-token, sünkroonitakse iga tund.",
+          "title": "Fio banka"
         },
         "paypal": {
-          "text": "Client ID ja Secret; tasu kirjendatakse arvele."
+          "text": "Client ID ja Secret; tasu kirjendatakse arvele.",
+          "title": "PayPal"
         },
         "stripe": {
-          "text": "Ainult lugemise piiratud võti; tasu kirjendatakse arvele."
+          "text": "Ainult lugemise piiratud võti; tasu kirjendatakse arvele.",
+          "title": "Stripe"
         }
       },
       "syncPending": "Fio on valmis. Maksed tulevad järgmise sünkroonimisega, proovi 30 sekundi pärast uuesti.",
@@ -9031,7 +9185,8 @@
       "sky": "Sinine",
       "violet": "Violetne",
       "pink": "Roosa",
-      "slate": "Hall"
+      "slate": "Hall",
+      "indigo": "Indigo"
     }
   },
   "settings": {
@@ -9144,10 +9299,12 @@
           "description": "Krüpteeri dokumendid, manused, kontaktid ja summad brauseris"
         },
         "eet": {
-          "description": "Sularahamüügi registreerimine (EET 2.0)"
+          "description": "Sularahamüügi registreerimine (EET 2.0)",
+          "title": "EET"
         },
         "payoutImports": {
-          "title": "Platvormide väljamaksed"
+          "title": "Platvormide väljamaksed",
+          "description": "Tebex, BuiltByBit, Herohero, Forendors…"
         },
         "connectedApps": {
           "title": "Ühendatud rakendused",
@@ -9193,7 +9350,9 @@
       "loadError": "Ühendatud kanaleid ei õnnestunud laadida.",
       "readOnly": "Kanaleid saavad ühendada ja lahti ühendada ainult omanik või administraator.",
       "linkFirst": "Ühenda oma Telegram ja saada häälsõnumeid, millest saavad arvete mustandid.",
-      "securityNote": "Ühendada saab ainult privaatvestlusi. Kood aegub 30 minutiga ja iga vestlus saab kuuluda ainult ühele ettevõttele."
+      "securityNote": "Ühendada saab ainult privaatvestlusi. Kood aegub 30 minutiga ja iga vestlus saab kuuluda ainult ühele ettevõttele.",
+      "telegram": "Telegram",
+      "whatsapp": "WhatsApp"
     },
     "profile": {
       "linked": "Ühendatud",
@@ -9392,7 +9551,8 @@
         "description": "Saadab andmed allkirjastatud JSON-ina sinu URL-ile.",
         "urlLabel": "Veebikonksu URL",
         "urlHint": "Andmed saadetakse sellele aadressile POST-päringuga allkirjastatud JSON-ina (päis X-Faktur-Signature).",
-        "submit": "Lisa"
+        "submit": "Lisa",
+        "urlPlaceholder": "https://example.com/faktur-webhook"
       },
       "title": "Varunduse sihtkohad",
       "description": "Kuhu sinu ettevõtte andmed automaatselt varundatakse.",
@@ -9477,7 +9637,9 @@
         "badgeKey": "Krüpteeritud võtmega",
         "badgePassphrase": "Krüpteeritud paroolfraasiga"
       },
-      "twoFactorRequired": "Varunduse sihtkohti saab ühendada ainult kaheastmelise autentimisega."
+      "twoFactorRequired": "Varunduse sihtkohti saab ühendada ainult kaheastmelise autentimisega.",
+      "typeGoogleDrive": "Google Drive",
+      "typeWebhook": "Veebikonks"
     },
     "backToSettings": "Tagasi seadetesse",
     "ai": {
@@ -9646,7 +9808,8 @@
         "deleteTitle": "Kas kustutada pangakonto?",
         "deleteBody": "„{label}“ eemaldatakse. Seda kasutanud arved lähevad üle automaatsele valikule.",
         "cancel": "Loobu",
-        "save": "Salvesta"
+        "save": "Salvesta",
+        "autoFor": "auto {currency}"
       },
       "bankCode": "Panga kood",
       "defaultLocale": "Arve keel",
@@ -9673,7 +9836,8 @@
         "removed": "Logo eemaldatud",
         "badType": "Logo peab olema PNG või JPG.",
         "tooBig": "Logo on suurem kui 512 kB.",
-        "failed": "Üleslaadimine ebaõnnestus (HTTP {status})"
+        "failed": "Üleslaadimine ebaõnnestus (HTTP {status})",
+        "title": "Logo"
       },
       "companyNameHint": "Lühike nimi rakenduse ja e-kirjade jaoks (nt „Novák Design“). Arvetele prinditakse juriidiline nimi.",
       "legalNameHint": "Täpselt nagu äriregistris – prinditakse arvetele tarnijana. FIE puhul on see sinu täisnimi (koos võimaliku ärinime lisandiga).",
@@ -9867,7 +10031,8 @@
         "refused": "Seda saab muuta ainult ettevõtte omanik.",
         "summaryOwn": "ainult enda omad: {list}",
         "summaryEditOwn": "muudab ainult enda omi: {list}"
-      }
+      },
+      "actionsCount": "{granted}/{total}"
     },
     "exports": {
       "title": "Ekspordid raamatupidajale",
@@ -9986,10 +10151,12 @@
           "hint": "Vastuvõetud arved ja tšekid koos tarnija ja käibemaksuga."
         },
         "pohoda": {
-          "hint": "Väljastatud ja vastuvõetud arved Pohodasse importimiseks (dataPack)."
+          "hint": "Väljastatud ja vastuvõetud arved Pohodasse importimiseks (dataPack).",
+          "title": "Pohoda (XML)"
         },
         "moneyS3": {
-          "hint": "Väljastatud ja vastuvõetud arved Money S3 jaoks (File → Import → XML)."
+          "hint": "Väljastatud ja vastuvõetud arved Money S3 jaoks (File → Import → XML).",
+          "title": "Money S3 (XML)"
         }
       },
       "accountantHint": "Raamatupidaja rolliga raamatupidaja saab eksporte alla laadida, millal iganes vaja.",
@@ -10399,7 +10566,8 @@
         "social": "Selle arve sotsiaalkindlustus (prognoos)",
         "health": "Selle arve ravikindlustus (prognoos)",
         "insurance": "Sotsiaal- + ravikindlustus (prognoos)",
-        "portal_link": "kliendiportaali link (kui see on sees)"
+        "portal_link": "kliendiportaali link (kui see on sees)",
+        "iban": "IBAN"
       },
       "description": "Kirjuta tekst üks kord ja kasuta seda uuesti e-kirjades ja märkustes.",
       "loadError": "Muutujaid ei õnnestunud laadida.",
@@ -10540,7 +10708,8 @@
       "previewReplyTo": "Vasta aadressile",
       "previewNote": "Näidisandmed. Päris e-kiri võib e-posti kliendis veidi erineda.",
       "moreVars": "Rohkem muutujaid →",
-      "bccHintNoEmail": "Koopia läheb ettevõtte e-postile – see pole ettevõtte andmetes veel täidetud."
+      "bccHintNoEmail": "Koopia läheb ettevõtte e-postile – see pole ettevõtte andmetes veel täidetud.",
+      "previewFromAddress": "fakturace@billanta.cz"
     },
     "notifications": {
       "title": "Teavitused",
@@ -10682,7 +10851,13 @@
         "saveFirst": "Salvesta esmalt oma muudatused",
         "remove": "Eemalda",
         "add": "Lisa veebikonks",
-        "save": "Salvesta veebikonksud"
+        "save": "Salvesta veebikonksud",
+        "title": "Veebikonksud",
+        "kinds": {
+          "discord": "Discord",
+          "slack": "Slack",
+          "json": "JSON"
+        }
       },
       "api": {
         "title": "REST API",
@@ -10719,7 +10894,8 @@
       "presetsHint": "Klõpsa, et lisada eeltäidetud juhistega, mida saad seejärel muuta.",
       "presets": {
         "paypal": {
-          "instructions": "Palun maksa PayPali kaudu aadressile …, selgitusse '{number}'."
+          "instructions": "Palun maksa PayPali kaudu aadressile …, selgitusse '{number}'.",
+          "label": "PayPal"
         },
         "offset": {
           "label": "Tasaarvestus",
@@ -10824,7 +11000,8 @@
         "phone": "Telefon",
         "website": "Veebisait",
         "address": "Registrijärgne aadress",
-        "ico": "Ettevõtte kood, KMKR number ja registrikanne"
+        "ico": "Ettevõtte kood, KMKR number ja registrikanne",
+        "logo": "Logo"
       },
       "cta": "Nupp „Saada päring“",
       "ctaHint": "Avab külastajale eeltäidetud teemaga e-kirja. Midagi ei salvestata, vormi pole vaja.",
@@ -10903,33 +11080,38 @@
             "Kõige kiirem on otseühendus: ava Fakturoidis oma kasutajakonto seaded ja kopeeri jaotisest API v3 Client ID ja Client secret.",
             "Täida need allpool 3. sammus. Laadime arved, ettemaksuarved, parandused, kogu sinu aadressiraamatu, vahetuskursid, maksed ja algsed PDF-id. Seejärel saad kontaktide sammu vahele jätta.",
             "Ilma ühenduseta ekspordi nii arvete loend kui ka kontaktid CSV-sse ja laadi need allpool üles, kontaktid esimesena."
-          ]
+          ],
+          "name": "Fakturoid"
         },
         "idoklad": {
           "steps": [
             "Vali väljastatud arvete loendis arved ja ekspordi need Excelisse või CSV-sse.",
             "Kui said Exceli faili, salvesta see CSV-na (UTF-8).",
             "Ekspordi kontaktid aadressiraamatust samamoodi."
-          ]
+          ],
+          "name": "iDoklad"
         },
         "bitfaktura": {
           "steps": [
             "Kõige kiirem on otseühendus: ava BitFakturas Settings → Account settings → Integration ja kopeeri API autoriseerimiskood.",
             "Täida allpool 3. sammus konto nimi (nt company aadressist company.bitfaktura.cz) ja kood. Laadime arved ja kogu sinu kontaktide loendi (ka kontaktid, kellele sa pole veel arvet esitanud), vahetuskursid ja makseviisid. Seejärel saad 2. sammus kontaktide CSV vahele jätta.",
             "Ilma koodita saad arved CSV-sse eksportida ja faili allpool üles laadida."
-          ]
+          ],
+          "name": "bitfaktura"
         },
         "faktorio": {
           "steps": [
             "Ekspordi oma väljastatud arved ja kontaktid CSV-sse.",
             "Laadi esmalt üles kontaktid, seejärel arved."
-          ]
+          ],
+          "name": "faktorio"
         },
         "invoiceNinja": {
           "steps": [
             "Ava seadetes Import | Export ja ekspordi Invoices ja Clients CSV-sse.",
             "Laadi esmalt üles kliendid kontaktidena, seejärel arved."
-          ]
+          ],
+          "name": "Invoice Ninja"
         },
         "excel": {
           "name": "Excel / muu",
@@ -10944,28 +11126,32 @@
             "Filtreeri arvete ülevaates periood, mida soovid üle tuua.",
             "Laadi loend alla Excelina (.xlsx) või CSV-na.",
             "Ekspordi kliendikataloog samamoodi ja laadi see esimesena üles."
-          ]
+          ],
+          "name": "SuperFaktura"
         },
         "vyfakturuj": {
           "steps": [
             "Filtreeri dokumentide loendis väljastatud arved perioodi kohta, mida soovid üle tuua.",
             "Laadi need alla CSV või Excelina. Kui eksport pakub arve ridu, lisa need ja me toome üle iga arve rea.",
             "Ekspordi kontaktid eraldi ja laadi need esimesena üles."
-          ]
+          ],
+          "name": "Vyfakturuj"
         },
         "kros": {
           "steps": [
             "Vali väljastatud arvete loendis dokumendid, mida soovid üle tuua.",
             "Ekspordi loend Excelisse (.xlsx) või CSV-sse.",
             "Ekspordi oma kliendid partnerite loendist ja laadi need esimesena üles."
-          ]
+          ],
+          "name": "KROS Fakturácia"
         },
         "billdu": {
           "steps": [
             "Ava Billdu veebirakenduses arvete loend ja leia dokumentide eksport.",
             "Vali CSV või Excel ja periood, mida soovid üle tuua.",
             "Ekspordi kliendid eraldi ja laadi need esimesena üles."
-          ]
+          ],
+          "name": "Billdu"
         }
       },
       "step2": {
@@ -11030,7 +11216,8 @@
           "account": "BitFaktura konto",
           "token": "API autoriseerimiskood",
           "load": "Laadi eelvaade",
-          "privacy": "Me ainult loeme BitFakturast ega muuda seal midagi."
+          "privacy": "Me ainult loeme BitFakturast ega muuda seal midagi.",
+          "accountPlaceholder": "company.bitfaktura.cz"
         },
         "pdfs": "BitFaktura algsed PDF-id: {archived} salvestati arhiivimanustena (klientidele ei saadeta).",
         "pdfsMissing": "{missing} ei õnnestunud alla laadida.",
@@ -11050,7 +11237,8 @@
           "privacy": "Me ainult loeme Fakturoidist ega muuda seal midagi.",
           "source": "Laadisime Fakturoidist {invoices, plural, one {# dokumendi} other {# dokumenti}} ja {contacts, plural, one {# kontakti} other {# kontakti}}.",
           "pdfs": "Fakturoidi algsed PDF-id: {archived} salvestati arhiivimanustena (klientidele ei saadeta).",
-          "sellersLead": "Fakturoidi arvetel on rohkem kui üks tarnija. Vali, kelle arved siia kuuluvad. Uut ettevõtet me sellest ei loo."
+          "sellersLead": "Fakturoidi arvetel on rohkem kui üks tarnija. Vali, kelle arved siia kuuluvad. Uut ettevõtet me sellest ei loo.",
+          "clientId": "Client ID"
         }
       },
       "numbering": {
@@ -11389,7 +11577,10 @@
         "replace": "Asenda",
         "uploaded": "Sertifikaat üles laaditud",
         "storage": "Sertifikaat ja selle parool salvestatakse krüpteeritult ja neid ei näidata kunagi tagasi. Neid kasutatakse ainult registreeritud müükide allkirjastamiseks.",
-        "remove": "Kustuta sertifikaat (lülitab EET välja)"
+        "remove": "Kustuta sertifikaat (lülitab EET välja)",
+        "title": "Pokladní certifikát",
+        "eic": "EIČ",
+        "validRange": "{from} – {to}"
       },
       "register": {
         "title": "Evidenční jednotka ja pokladna",
@@ -11407,7 +11598,8 @@
         "production": "Toodang",
         "environmentHint": "Testkeskkonnas ei registreerita päriselt midagi. Lülitu toodangukeskkonnale, kui sul on DIS+ sertifikaat.",
         "enabled": "Registreeri müügid",
-        "enabledHint": "Vajab üles laaditud sertifikaati, evidenční jednotka numbrit ja pokladna silti."
+        "enabledHint": "Vajab üles laaditud sertifikaati, evidenční jednotka numbrit ja pokladna silti.",
+        "playground": "Test (Playground)"
       },
       "records": {
         "title": "Saadetud kirjed",
@@ -11449,7 +11641,8 @@
         "eet_record_not_found": "Kirjet ei leitud.",
         "invalid_body": "Vigased andmed."
       },
-      "czOnly": "EET on Tšehhi müügiregister. See ei kehti ettevõttele, mida maksustatakse teises riigis."
+      "czOnly": "EET on Tšehhi müügiregister. See ei kehti ettevõttele, mida maksustatakse teises riigis.",
+      "title": "EET 2.0"
     },
     "marketplaces": {
       "saved": "Salvestatud",
@@ -11826,7 +12019,9 @@
         "ai": "AI (hääl, Telegram/WhatsApp)",
         "recurring": "Korduvarve",
         "profile_order": "Profiili tellimus",
-        "marketplace": "Turuplats"
+        "marketplace": "Turuplats",
+        "api": "API",
+        "import": "Import"
       },
       "bankAccount": "Pangakonto",
       "attachments": "Manustega",
@@ -11887,7 +12082,8 @@
       "status": "Olek",
       "paidAt": "Makstud",
       "sentAt": "Saadetud",
-      "partners": "Partnerid"
+      "partners": "Partnerid",
+      "variableSymbol": "Viitenr"
     },
     "peppol": {
       "field": {
@@ -12270,7 +12466,8 @@
         "other": "muu viga"
       }
     },
-    "recurringLink": "Korduv"
+    "recurringLink": "Korduv",
+    "sumHome": "≈ {amount}"
   },
   "publicInvoice": {
     "title": "Arve {number}",
@@ -12316,7 +12513,8 @@
         "invalid": "Kontrolli andmeid.",
         "closed": "Sellele hinnapakkumisele ei saa enam vastata.",
         "failed": "Saatmine ebaõnnestus, proovi uuesti."
-      }
+      },
+      "answeredBy": "{name}, {date}"
     },
     "paidSoFarLabel": "Seni makstud",
     "remainingLabel": "Jääk tasuda",
@@ -12382,7 +12580,8 @@
       "amount": "Summa",
       "copy": "Kopeeri",
       "copied": "Kopeeritud",
-      "copyLabel": "Kopeeri: {label}"
+      "copyLabel": "Kopeeri: {label}",
+      "iban": "IBAN"
     },
     "print": "Prindi / PDF",
     "downloadPdf": "Laadi PDF alla",
@@ -12396,7 +12595,8 @@
       "forgotten": "Võti on sellest brauserist kustutatud. Täistekst on algse e-kirja lingis."
     },
     "confidentialAmount": "Konfidentsiaalne summa",
-    "paymentDisclaimerEpc": "See on tavaline SEPA pangaülekande QR-kood (EPC QR), mitte kaardimakse."
+    "paymentDisclaimerEpc": "See on tavaline SEPA pangaülekande QR-kood (EPC QR), mitte kaardimakse.",
+    "downloadPdfShort": "PDF"
   },
   "palette": {
     "nlStatus": {
@@ -12500,7 +12700,9 @@
       "vaultOutbox": "väljaminevad ootel e-kirjad pdf saatmise järjekord",
       "vaultDevice": "seade jäta meelde ava brauser",
       "vaultIntegrity": "kood kontroll terviklus räsi allkiri",
-      "serverView": "mida server näeb ümbrik krüptotekst"
+      "serverView": "mida server näeb ümbrik krüptotekst",
+      "channels": "telegram whatsapp",
+      "webhooks": "discord slack webhook"
     },
     "aiSearch": "AI otsing arvetes",
     "aiOpen": "Küsi AI-lt / otsi tavaliste sõnadega",
@@ -12542,7 +12744,7 @@
     "unknownContact": "Tundmatu klient",
     "sealedTotal": "Krüpteeritud",
     "nextRun": "Järgmine käivitus",
-    "runsOf": "Loodud {done} arvet {max}-st",
+    "runsOf": "Loodud {done} / {max} arvet",
     "runsDone": "Loodud arveid: {done}",
     "endsOn": "lõpeb {date}",
     "fromInvoice": "Täidetud arve {number} põhjal. Kontrolli ridu ja vali, kui tihti see kordub.",
@@ -13013,7 +13215,10 @@
       "orderIssuing": "Tellimuste arvete väljastamine",
       "orderIssuingDailyLimit": "Arveid päevas",
       "orderIssuingMaxAmount": "Suurim arve",
-      "format": "Vorming"
+      "format": "Vorming",
+      "iban": "IBAN",
+      "swift": "SWIFT",
+      "webhooks": "Veebikonksud"
     },
     "entities": {
       "all": "Kõik",
@@ -13150,7 +13355,8 @@
       "daily_limit_reached": "päevane limiit sai täis",
       "amount_over_limit": "summa ületab limiiti",
       "rate_unavailable": "vahetuskurss polnud saadaval",
-      "issue_failed": "väljastamine ebaõnnestus"
+      "issue_failed": "väljastamine ebaõnnestus",
+      "passkey": "Pääsuvõti"
     },
     "cleared": "tühjendatud",
     "filters": {
@@ -14388,13 +14594,16 @@
       "city": "Omavalitsus",
       "calculator": "Kalkulaatorid",
       "guide": "Juhendid",
-      "glossary": "Sõnastik"
+      "glossary": "Sõnastik",
+      "faq": "KKK"
     },
     "suggest": {
       "qr": "QR-makse",
       "dph": "käibemaks",
       "banka": "pank",
-      "dobropis": "kreeditarve"
+      "dobropis": "kreeditarve",
+      "isdoc": "ISDOC",
+      "ares": "ARES"
     },
     "keyboardHint": "↑ ↓ vali · Enter ava · Esc sulge"
   },
@@ -14525,7 +14734,12 @@
       "body": "Oled raamatupidaja? Sinu kataloogikirje ja partnerprogrammi taotlus on jaotises Raamatupidaja profiil.",
       "cta": "Ava raamatupidaja profiil"
     },
-    "shareMore": "QR-kood ja veebisaidi märgid"
+    "shareMore": "QR-kood ja veebisaidi märgid",
+    "plans": {
+      "start": "Start",
+      "plus": "Plus",
+      "business": "Business"
+    }
   },
   "twoFactor": {
     "notice": {
@@ -14914,7 +15128,8 @@
       "analytics": "Analüütika",
       "analyticsHint": "Microsoft Clarity: avalike lehtede anonüümsed soojuskaardid ja seansisalvestused. Google Analytics: avalike lehtede külastusstatistika (milliseid lehti loetakse ja kust külastajad tulevad), ilma reklaamifunktsioonideta. Lisaks see, kust esimest korda tulid (kampaania allikas või viitav sait), mis salvestatakse registreerumisel koos sinu kontoga.",
       "saved": "Küpsiste eelistused salvestatud",
-      "bodyDefault": "Saidi toimimiseks vajame hädavajalikke küpsiseid. Analüütika (Microsoft Clarity, Google Analytics ja märge selle kohta, kust tulid) aitab meil saiti paremaks teha ja on sinu piirkonnas vaikimisi sees – saad selle siin välja lülitada."
+      "bodyDefault": "Saidi toimimiseks vajame hädavajalikke küpsiseid. Analüütika (Microsoft Clarity, Google Analytics ja märge selle kohta, kust tulid) aitab meil saiti paremaks teha ja on sinu piirkonnas vaikimisi sees – saad selle siin välja lülitada.",
+      "title": "Küpsised"
     },
     "page": {
       "categories": {
@@ -15037,7 +15252,8 @@
       "account": "Kontonumber",
       "accountHint": "Valikuline. Muidu viitame arvel olevale kontole.",
       "deadline": "Uus maksetähtaeg",
-      "days": "{n, plural, one {# päev} other {# päeva}}"
+      "days": "{n, plural, one {# päev} other {# päeva}}",
+      "accountPh": "123456789/0100"
     },
     "blank": {
       "invoice": "[arve number]",
@@ -15363,7 +15579,13 @@
     },
     "sourceNames": {
       "upload": "Üles laaditud väljavõte",
-      "card": "Kaardimakse"
+      "card": "Kaardimakse",
+      "paypal": "PayPal",
+      "stripe": "Stripe",
+      "wise": "Wise",
+      "revolut": "Revolut",
+      "fio": "Fio",
+      "psd2": "PSD2"
     },
     "sealed": {
       "locked": "Audit pole veel kontrollinud {count, plural, one {# krüpteeritud summadega arvet} other {# krüpteeritud summadega arvet}}. Ava seif ja see brauser täidab need.",
@@ -15669,7 +15891,7 @@
     },
     "page": {
       "eyebrow": "Demo, registreerumiseta",
-      "title": "Proovi {site}t näidisettevõttega",
+      "title": "Proovi rakendust {site} näidisettevõttega",
       "lead": "Vali ettevõtte tüüp ja oled mõne sekundiga rakenduses. Arved, kontaktid ja aruanded on juba täidetud ning saad kõike muuta, väljastada või kustutada.",
       "points": {
         "time": "Ettevõte kestab 24 tundi, seejärel kustutatakse see täielikult.",
@@ -15989,7 +16211,8 @@
     "ctaButton": "Loo tasuta konto",
     "aiAuto": "Selle artikli kirjutas AI meie enda andmete põhjal ja seda kontrolliti enne avaldamist ainult automaatselt. Kui märkad viga, <contact>anna meile teada</contact>.",
     "aiReviewed": "See artikkel koostati AI abiga ja inimene vaatas selle enne avaldamist üle. Kui märkad viga, <contact>anna meile teada</contact>.",
-    "toc": "Sisukord"
+    "toc": "Sisukord",
+    "title": "Blogi"
   },
   "linkName": {
     "title": "Kliendi link",
@@ -16270,7 +16493,8 @@
       "classroom_accountant_member": "Õpilane on selles ettevõttes juba omaniku või meeskonnaliikmena.",
       "classroom_accountant_limit": "Õpilane peab juba raamatupidamist lubatud arvu ettevõtete jaoks.",
       "classroom_invalid_mode": "Klass ei luba seda režiimi."
-    }
+    },
+    "signedInAs": "{name} · {school}"
   },
   "classroomJoin": {
     "title": "Liitu klassiga",
@@ -16793,7 +17017,8 @@
       "presetNone": "lase neil valida",
       "defaultLocale": "Lehe keel",
       "localeVisitor": "külastaja enda oma",
-      "moreDetails": "Rohkem seadeid"
+      "moreDetails": "Rohkem seadeid",
+      "code": "Kood"
     },
     "errors": {
       "code_taken": "See kood on juba olemas.",
@@ -17035,7 +17260,8 @@
       "title": "Sisesta oma kood",
       "hint": "Kood või salasõna plakatilt, slaidilt või kutselt. Suur- või väiketähtedel pole vahet.",
       "placeholder": "nt KOHVIK-TARTU",
-      "submit": "Jätka"
+      "submit": "Jätka",
+      "label": "Kood"
     }
   },
   "newsletter": {
@@ -17153,7 +17379,8 @@
       "tabs": {
         "qr": "QR-makse",
         "vat": "Käibemaksu kalkulaator",
-        "pay": "Maksenupp"
+        "pay": "Maksenupp",
+        "badge": "Märk"
       },
       "vs": "Viitenumber",
       "langs": {
@@ -17183,7 +17410,8 @@
       "copy": "Kopeeri kood",
       "copied": "Kopeeritud",
       "copyFailed": "Koodi ei õnnestunud kopeerida.",
-      "keepLink": "Palun jäta vidina alla olev link alles – just see hoiab vidina tasuta."
+      "keepLink": "Palun jäta vidina alla olev link alles – just see hoiab vidina tasuta.",
+      "kind": "Märk"
     },
     "qr": {
       "title": "QR-makse",
@@ -17213,6 +17441,38 @@
       "calculator": {
         "title": "Pane kalkulaator oma veebisaidile",
         "description": "Kirjutad maksudest või ettevõtlusest? Põimi käibemaksu kalkulaator artiklisse ühe koodijupiga, tasuta, ilma reklaamide ja jälgimiseta."
+      }
+    },
+    "snippet": {
+      "cs": {
+        "customer": "Fakturujeme s Billantou",
+        "partner": "Partner Billanty",
+        "qrTitle": "QR platba",
+        "qrLink": "Generátor QR plateb – {name}",
+        "payButton": "Zaplatit fakturu",
+        "payLink": "Online platby faktur – {name}",
+        "vatTitle": "Kalkulačka DPH",
+        "vatLink": "Kalkulačka DPH – {name}"
+      },
+      "sk": {
+        "customer": "Fakturujeme s Billantou",
+        "partner": "Partner Billanty",
+        "qrTitle": "QR platba",
+        "qrLink": "Generátor QR platieb – {name}",
+        "payButton": "Zaplatiť faktúru",
+        "payLink": "Online platby faktúr – {name}",
+        "vatTitle": "Kalkulačka DPH",
+        "vatLink": "Kalkulačka DPH – {name}"
+      },
+      "en": {
+        "customer": "We invoice with Billanta",
+        "partner": "Billanta Partner",
+        "qrTitle": "QR payment",
+        "qrLink": "QR payment generator – {name}",
+        "payButton": "Pay invoice",
+        "payLink": "Online invoice payments – {name}",
+        "vatTitle": "VAT calculator",
+        "vatLink": "VAT calculator – {name}"
       }
     }
   },
@@ -17560,7 +17820,9 @@
         "customer_vat_id_yes": "Jah, vähemalt mõne kliendi puhul (näiteks välismaine ettevõte).",
         "customer_vat_id_no": "See ei ole kohustuslike andmete loendis, kuid see on tavapärane.",
         "einvoicing_from": "Alates {date}.",
-        "einvoicing_none": "Sellist kohustust veel pole."
+        "einvoicing_none": "Sellist kohustust veel pole.",
+        "standard_rate": "{rate} %",
+        "reduced_rates": "{rates}"
       }
     }
   },
@@ -17659,7 +17921,8 @@
     "accountantsEmpty": "Siin pole end veel ükski raamatupidaja kirja pannud. Kui otsid raamatupidajat, annab Billanta talle juurdepääsu sinu dokumentidele ilma faile e-postiga saatmata.",
     "accountantsJoin": "Oled raamatupidaja kohas {name} või selle lähedal? Pane end tasuta kirja →",
     "populationCz": "{count, plural, one {# elanik} other {# elanikku}} (Tšehhi Statistikaamet, 1. jaan 2025).",
-    "populationSk": "{count, plural, one {# elanik} other {# elanikku}} (Slovakkia Statistikaamet, 30. juuni 2025)."
+    "populationSk": "{count, plural, one {# elanik} other {# elanikku}} (Slovakkia Statistikaamet, 30. juuni 2025).",
+    "km": "{km, number} km"
   },
   "amounts": {
     "hide": "Peida summad",
@@ -17679,7 +17942,12 @@
     "documentsOut": "Oled sel kuul väljastanud kõik {limit} dokumenti, mis sinu paketis sisalduvad. Rohkem saad väljastada alates paketist {plan} või järgmise kuu 1. kuupäevast.",
     "buyPack": "Osta pakk",
     "packLeft": "Pakkides on jäänud {left}",
-    "documentsOutPack": "Või osta 10 dokumendi pakk, mis jääb alles, kuni selle ära kasutad."
+    "documentsOutPack": "Või osta 10 dokumendi pakk, mis jääb alles, kuni selle ära kasutad.",
+    "plans": {
+      "start": "Start",
+      "plus": "Plus",
+      "business": "Business"
+    }
   },
   "vaultPublic": {
     "integrity": {
@@ -17897,7 +18165,8 @@
       "issue_failed": "väljastamine ise ebaõnnestus, näiteks paketi kuupiiri tõttu."
     },
     "webhooks": {
-      "body": "Ettevõte saab lisada veebikonkse jaotises Seaded → Integratsioonid, näiteks invoice_paid jaoks, ja valida vorminguks JSON-i. Iga päring on POST selle sisuga. Kui veebikonksul on saladus, sisaldab päis X-Billanta-Signature väärtust sha256= pluss toorsisu HMAC-SHA256, nii et saad kontrollida, et see tuli meilt."
+      "body": "Ettevõte saab lisada veebikonkse jaotises Seaded → Integratsioonid, näiteks invoice_paid jaoks, ja valida vorminguks JSON-i. Iga päring on POST selle sisuga. Kui veebikonksul on saladus, sisaldab päis X-Billanta-Signature väärtust sha256= pluss toorsisu HMAC-SHA256, nii et saad kontrollida, et see tuli meilt.",
+      "title": "Veebikonksud"
     },
     "examples": {
       "title": "Näited",
@@ -17924,7 +18193,8 @@
     "latestLink": "Viimased",
     "archiveTitle": "Vanemad uuendused",
     "fallbackSome": "Mõni uuendus pole veel sinu keelde tõlgitud, seega näidatakse seda originaalis.",
-    "entryLink": "Link sellele uuendusele"
+    "entryLink": "Link sellele uuendusele",
+    "rss": "RSS"
   },
   "adminChangelog": {
     "title": "Muudatuste logi",
@@ -18172,7 +18442,9 @@
       "party_tax_id_missing": "{party}: pole ei KMKR numbrit ega registrikoodi (CUI)."
     },
     "leitwegHint": "Tunnus, mille all Saksamaa avaliku sektori asutus e-arveid vastu võtab (XRechnung, ZUGFeRD). See on nende tellimusel. Ettevõtete puhul jäta tühjaks.",
-    "leitwegInvalid": "Sellel Leitweg-ID-l on vale vorming või kontrollnumbrid (nt 04011000-1234512345-06)."
+    "leitwegInvalid": "Sellel Leitweg-ID-l on vale vorming või kontrollnumbrid (nt 04011000-1234512345-06).",
+    "codiceFiscale": "Codice fiscale",
+    "leitweg": "Leitweg-ID"
   },
   "countrySample": {
     "supplier": "Tarnija",
@@ -18327,7 +18599,27 @@
       "eft": "EFT pangaülekanne",
       "fast": "FAST ülekanne",
       "giro": "GIRO otsekorraldus",
-      "lsv": "LSV+ otsekorraldus"
+      "lsv": "LSV+ otsekorraldus",
+      "eps": "eps",
+      "paypal": "PayPal",
+      "jcc": "JCC",
+      "wero": "Wero",
+      "mobilepay": "MobilePay",
+      "ideal": "iDEAL",
+      "payconiq": "Payconiq",
+      "bankgiro": "Bankgiro",
+      "plusgiro": "Plusgiro",
+      "swish": "Swish",
+      "bacs": "Bacs",
+      "payid": "PayID",
+      "bpay": "BPAY",
+      "zelle": "Zelle",
+      "interac": "Interac e-Transfer",
+      "paynow": "PayNow",
+      "twint": "TWINT",
+      "ebill": "eBill",
+      "faster_payments": "Faster Payments",
+      "fps": "FPS"
     },
     "deadlinesTitle": "Järgmised maksutähtajad riigis {country}",
     "deadlinesLink": "Riigi {country} täielik maksukalender",
@@ -18373,7 +18665,8 @@
       "apac": "Aasia ja Vaikse ookeani piirkond",
       "mena": "Lähis-Ida ja Põhja-Aafrika"
     },
-    "breadcrumb": "Navigeerimisrada"
+    "breadcrumb": "Navigeerimisrada",
+    "line": "{rates} · {currency}"
   },
   "usSalesTax": {
     "title": "Müügimaks USA-s: millal pead registreeruma",
@@ -18506,7 +18799,8 @@
       "title": "Registreerumised nädalas",
       "note": "Viimased {weeks} nädalat, uued ettevõtted (ja kasutajad).",
       "range": "Vahemik",
-      "weeks": "{n} nädalat"
+      "weeks": "{n} nädalat",
+      "row": "{companies} / {users}"
     },
     "invoices": {
       "title": "Väljastatud arved kuus",
@@ -18538,6 +18832,12 @@
       "days": "{n, plural, one {# päev} other {# päeva}}",
       "invoicesPerUser": "Arveid kasutaja kohta",
       "notLoaded": "Täielikku e-posti aadressi, lisasid ja tegevuste ajalugu ei laadita siia meelega. Need andmed jäävad iga ettevõtte juurde."
+    },
+    "plans": {
+      "free": "Free",
+      "start": "Start",
+      "plus": "Plus",
+      "business": "Business"
     }
   },
   "turnstile": {
@@ -18688,5 +18988,106 @@
     "missingTransaction": "See makselink ei kehti. Alusta uuesti tellimuse lehelt.",
     "notConfigured": "Kaardimaksed pole praegu sisse lülitatud.",
     "merchantNote": "Makseid haldab Paddle.com, meie edasimüüja ja ametlik müüja (merchant of record). Paddle väljastab arve ja tegeleb käibemaksuga."
+  },
+  "adminBlog": {
+    "description": "AI-mustandite järjekord ja kõik postitused. Ilma klõpsuta ei lähe midagi avalikuks.",
+    "empty": "Postitusi veel pole.",
+    "editTitle": "Muuda postitust",
+    "warningCount": "{n, plural, one {# hoiatus} other {# hoiatust}}",
+    "status": {
+      "draft": "Mustand",
+      "pending_review": "Üle vaadata",
+      "published": "Avaldatud",
+      "rejected": "Tagasi lükatud"
+    },
+    "kind": {
+      "manual": "Käsitsi",
+      "tax_deadlines": "Maksutähtajad",
+      "brief": "AI lähteülesandest",
+      "tool_howto": "Tööriista juhend",
+      "trade_invoicing": "Arveldus tegevusala järgi"
+    },
+    "drafts": {
+      "taxTitle": "Kuu maksutähtajad",
+      "taxHint": "AI kirjutab sissejuhatuse ja nõuanded; tähtaegade loendi koostab kood maksukalendrist.",
+      "year": "Aasta",
+      "month": "Kuu",
+      "generate": "Loo mustand",
+      "briefTitle": "Postitus lähteülesandest",
+      "briefHint": "Anna teema, kontrollitud faktid ja allikad. AI kirjutab nende põhjal mustandi (kõige rohkem 3 nädalas).",
+      "topic": "Teema",
+      "nothingNew": "Sellel kuul on juba postitus või pole tähtaegu.",
+      "created": "Mustand loodud."
+    },
+    "fields": {
+      "locale": "Keel",
+      "translationKey": "Tõlkevõti",
+      "title": "Pealkiri",
+      "description": "Kokkuvõte",
+      "body": "Sisu",
+      "bodyHint": "Eralda lõigud tühja reaga. Lubatud: ## pealkiri, ### alapealkiri, - täpid, **paks**, [link](https://…).",
+      "sources": "Allikad",
+      "sourcesPlaceholder": "Pealkiri | https://…  (üks rea kohta)",
+      "facts": "Faktid",
+      "factsHint": "Materjal kontrollide jaoks: iga tekstis olev number peab esinema siin või allika pealkirjas. Tühi = numbreid ei kontrollita.",
+      "slug": "Slug"
+    },
+    "warningsTitle": "Kontrollid leidsid probleeme",
+    "warningsAfterSave": "Hoiatused arvutatakse salvestamisel uuesti.",
+    "edit": "Muuda",
+    "preview": "Eelvaade",
+    "save": "Salvesta",
+    "saved": "Salvestatud.",
+    "publishAnyway": "Lugesin hoiatusi, avalda siiski",
+    "publish": "Avalda",
+    "published": "Postitus on avaldatud.",
+    "reject": "Lükka tagasi",
+    "rejected": "Postitus on tagasi lükatud.",
+    "unpublish": "Tühista avaldamine",
+    "unpublished": "Postitus on tagasi mustandites.",
+    "delete": "Kustuta",
+    "deleteConfirm": "Kas kustutada see postitus? Seda ei saa tagasi võtta.",
+    "deleted": "Kustutatud.",
+    "saveBeforePublish": "Avaldatakse salvestatud versioon. Salvesta kõigepealt oma muudatused.",
+    "errors": {
+      "post_has_warnings": "Postitusel on hoiatusi. Märgi kast, et kinnitada, et oled need läbi lugenud.",
+      "slug_taken": "See slug on selles keeles juba olemas.",
+      "weekly_draft_limit": "Sel nädalal on juba loodud kolm mustandit lähteülesandest. Proovi järgmisel nädalal uuesti.",
+      "ai_platform_unavailable": "AI pole seadistatud (API-võti puudub).",
+      "ai_refused": "AI keeldus seda postitust kirjutamast. Muuda lähteülesannet.",
+      "ai_unparseable": "AI vastust ei õnnestunud töödelda. Proovi uuesti.",
+      "generic": "Toiming ebaõnnestus ({code})."
+    },
+    "warnings": {
+      "title_length": "Pealkiri peaks olema 10–140 märki.",
+      "description_length": "Kokkuvõte peaks olema 50–320 märki.",
+      "body_too_short": "Sisu on liiga lühike.",
+      "body_truncated": "Sisu ei lõpe täislausega; see võib olla ära lõigatud.",
+      "no_sources": "Allikad puuduvad.",
+      "banned_phrase": "Tekst sisaldab keelatud lubadust või fraasi (nt „garanteeritud“).",
+      "raw_html": "Tekst sisaldab HTML-i.",
+      "bad_link": "Lingid tohivad viidata ainult aadressile https:// või selle saidi lehele (/…).",
+      "unknown_number": "Tekst sisaldab numbrit, mida pole faktides ega allikates.",
+      "absolute_claim": "Tekst ütleb „alati“ või „mitte kunagi“ seal, kus faktid seda ei ütle.",
+      "em_dash": "Tekst sisaldab pikka mõttekriipsu (em dash). Kasuta lühikest kriipsu „–“.",
+      "law_reference": "Tekst viitab paragrahvile, mida pole faktides, või seadusele ilma teadaoleva lingita."
+    },
+    "autopublish": {
+      "title": "Automaatsed postitused",
+      "hint": "Mustandid meie enda andmetest (tööriistad, äritüübid). Sisselülitatud tüüp läheb ise avalikuks ainult siis, kui see läbib kõik kontrollid, ei käsitle seadusemuudatust ja selles keeles pole viimase 7 päeva jooksul ilmunud rohkem kui {n} automaatset postitust. Kõik muu ootab heakskiitu, maksutähtaegade postitused alati.",
+      "kinds": {
+        "tool_howto": "Üks uus juhend igal teisipäeval, tšehhi ja slovaki keeles.",
+        "trade_invoicing": "Üks uus tegevusala igal teisipäeval, tšehhi ja slovaki keeles."
+      },
+      "thisWeek": "Viimase 7 päeva jooksul automaatselt avaldatud: cs {cs}/{n}, sk {sk}/{n}.",
+      "on": "Automaatne avaldamine on sees.",
+      "off": "Automaatne avaldamine on väljas.",
+      "topic": "Postituse tüüp",
+      "draftNext": "Kirjuta järgmine teema",
+      "allWritten": "Selle tüübi igal teemal on selles keeles juba postitus.",
+      "published": "Postitus läbis kõik kontrollid ja on avaldatud.",
+      "badge": "auto"
+    },
+    "title": "Blogi"
   }
 }
