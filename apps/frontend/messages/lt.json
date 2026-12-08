@@ -1,0 +1,2078 @@
+{
+  "app": {
+    "name": "Billanta",
+    "tagline": "Internetinė sąskaitų išrašymo ir apskaitos programa įmonėms ir laisvai samdomiems",
+    "readOnlyRole": "Jūsų vaidmuo – tik skaitymas: dokumentus galite peržiūrėti, bet ne keisti.",
+    "readOnly": {
+      "title": "Galite tik peržiūrėti",
+      "body": "Jūsų prieiga šioje įmonėje neleidžia kurti ar keisti dokumentų. Jei reikia, kreipkitės į savininką arba administratorių.",
+      "back": "Atgal"
+    }
+  },
+  "nav": {
+    "dashboard": "Apžvalga",
+    "invoices": "Sąskaitos",
+    "expenses": "Išlaidos",
+    "bank": "Bankas",
+    "contacts": "Kontaktai",
+    "settings": "Nustatymai",
+    "billing": "Prenumerata",
+    "primaryNavigation": "Pagrindinė navigacija",
+    "time": "Laikas",
+    "reports": "Ataskaitos",
+    "activity": "Veiksmų žurnalas"
+  },
+  "theme": {
+    "toggle": "Perjungti temą",
+    "light": "Šviesi tema",
+    "dark": "Tamsi tema",
+    "short": {
+      "system": "Sistemos",
+      "light": "Šviesi",
+      "dark": "Tamsi"
+    }
+  },
+  "language": {
+    "label": "Kalba",
+    "cs": "Čeština",
+    "sk": "Slovenčina",
+    "en": "English",
+    "de": "Deutsch",
+    "pl": "Polski",
+    "uk": "Українська",
+    "hu": "Magyar",
+    "ro": "Română",
+    "fr": "Français",
+    "es": "Español",
+    "it": "Italiano",
+    "nl": "Nederlands",
+    "pt": "Português"
+  },
+  "marketing": {
+    "nav": {
+      "features": "Funkcijos",
+      "pricing": "Kainos",
+      "login": "Prisijungti",
+      "signup": "Sukurti paskyrą",
+      "label": "Pagrindinė navigacija",
+      "home": "Pradžia",
+      "start": "Pradėti",
+      "cities": "Miestai",
+      "about": "Apie mus",
+      "faq": "DUK",
+      "guestInvoice": "Sąskaita be registracijos",
+      "createInvoice": "Išrašyti sąskaitą",
+      "createInvoiceShort": "Sąskaita",
+      "search": "Paieška",
+      "app": "Programa",
+      "account": "Paskyra",
+      "accountants": "Buhalteriams",
+      "partners": "Partneriai",
+      "schools": "Mokykloms",
+      "creators": "Kūrėjams",
+      "events": "Renginiams ir bendruomenėms",
+      "forPartners": "Partneriams",
+      "firstInvoice": "Pirmoji sąskaita",
+      "teamRoles": "Komandos vaidmenys"
+    },
+    "hero": {
+      "title": "Sąskaitos internetu, kurios pačios seka mokėjimus",
+      "subtitle": "Sąskaitą išrašysite per minutę – net balsu. Banko mokėjimai prie jos priskiriami patys.",
+      "cta": "Sukurti nemokamą paskyrą",
+      "note": "Kortelės nereikia. Arba be registracijos: <write>užpildykite sąskaitą</write> · <voice>padiktuokite ją</voice>"
+    },
+    "heroSlides": {
+      "voice": {
+        "step": "Padiktuokite",
+        "reply": "Sąskaitos juodraštis paruoštas peržiūrai"
+      },
+      "send": {
+        "step": "Išsiųskite",
+        "sent": "Išsiųsta su mokėjimo QR kodu",
+        "sentLink": "Išsiųsta su nuoroda į sąskaitą"
+      },
+      "paid": {
+        "step": "Gaukite apmokėjimą",
+        "title": "Gautas mokėjimas",
+        "matched": "Priskirta sąskaitai {number}"
+      }
+    },
+    "features": {
+      "title": "Viskas, ko reikia sąskaitoms",
+      "isdoc": {
+        "title": "ISDOC eksportas",
+        "description": "Sąskaitos ISDOC formatu, paruoštos buhalteriui ir mokesčių institucijoms – nieko nereikia perrašinėti ranka."
+      },
+      "aiVoice": {
+        "title": "Sąskaita iš balso žinutės",
+        "description": "Išsiųskite balso žinutę per Telegram arba WhatsApp, o DI paruoš juodraštį peržiūrai."
+      },
+      "compliance": {
+        "title": "Privalomų rekvizitų patikra",
+        "description": "Prieš išrašant sąskaitą patikriname, ar joje yra viskas, ko reikalauja Čekijos ar Slovakijos PVM ir komercinė teisė – įmonės kodas, PVM mokėtojo kodas, adresai, eilutės. Pirkėjo duomenys paimami iš ARES."
+      },
+      "multilang": {
+        "title": "Čekų, slovakų ir anglų kalbos",
+        "description": "Visa programa ir jūsų sąskaitos nuo pirmos dienos veikia trimis kalbomis."
+      },
+      "qr": {
+        "title": "Mokėjimo QR kodas sąskaitose",
+        "cz": "Kiekvienoje sąskaitoje yra QR Platba kodas. Pirkėjas jį nuskenuoja banko programėle ir sumoka.",
+        "sk": "Kiekvienoje sąskaitoje yra PAY by square kodas. Pirkėjas jį nuskenuoja banko programėle ir sumoka.",
+        "epc": "Sąskaitose eurais yra EPC QR kodas SEPA pavedimui. Pirkėjas jį nuskenuoja banko programėle ir sumoka.",
+        "swiss": "Prie kiekvienos sąskaitos pridedama šveicariškos QR sąskaitos mokėjimo dalis, kurią nuskaito pirkėjo bankas."
+      },
+      "bankSync": {
+        "title": "Banko ir PayPal mokėjimai priskiriami patys",
+        "fio": "Prijunkite Fio, PayPal ar Stripe arba įkelkite išrašą iš bet kurio kito banko – apmokėtos sąskaitos pažymimos pačios.",
+        "other": "Prijunkite PayPal ar Stripe arba įkelkite savo banko išrašą – apmokėtos sąskaitos pažymimos pačios."
+      },
+      "reminders": {
+        "title": "Priminimai apie vėluojančius mokėjimus",
+        "description": "Kai sąskaitos terminas praeina, pirkėjas gauna priminimą su nuoroda į sąskaitą ir QR mokėjimu.",
+        "descriptionLink": "Kai sąskaitos terminas praeina, pirkėjas gauna priminimą su nuoroda į sąskaitą."
+      },
+      "vat": {
+        "title": "PVM deklaracijos iš jūsų sąskaitų",
+        "cz": "Čekijos PVM deklaracija, kontrolinė ataskaita ir ES pardavimų sąrašas XML formatu, paruošti įkelti į EPO portalą.",
+        "sk": "Slovakijos PVM deklaracija, kontrolinė ataskaita ir ES pardavimų sąrašas XML formatu, paruošti įkelti į eDane.",
+        "titlePack": "Deklaracijos skaičiai iš jūsų sąskaitų",
+        "pack": "Kiekvienam laikotarpiui matote sumą kiekvienam deklaracijos langeliui (forma {form})."
+      },
+      "expenses": {
+        "title": "Čekiai iš nuotraukos",
+        "description": "Nufotografuokite čekį arba įkelkite PDF, o DI užpildys tiekėją, sumą, PVM ir mokėjimo terminą."
+      },
+      "recurring": {
+        "title": "Periodinės ir masinės sąskaitos",
+        "description": "Abonentiniai mokesčiai ir nuoma išrašomi pagal grafiką – kaip juodraštis patikrinti arba išsiunčiami automatiškai. Iš šablono galite išrašyti sąskaitas daugeliui klientų iš karto."
+      },
+      "templates": {
+        "title": "Šablonai ir savi kintamieji",
+        "description": "Išsaugokite dokumentą kaip šabloną, redaguokite el. laiškų tekstus ir įterpkite kintamuosius, pvz., '{number}' ar '{due_date}'."
+      },
+      "time": {
+        "title": "Laiko apskaita",
+        "description": "Laikmatis ir rankiniai įrašai pagal projektą. Neapmokėtą darbą vienu paspaudimu paverskite sąskaita pagal projekto įkainį."
+      },
+      "taxEstimate": {
+        "title": "Kiek jums lieka",
+        "description": "Prie kiekvienos sąskaitos matote apytikslę sumą po mokesčių ir įmokų pagal Čekijos savarankiškai dirbančiųjų taisykles, o metams – ir kitus avansinius mokėjimus."
+      },
+      "currencies": {
+        "title": "Sąskaitos užsienio valiuta",
+        "description": "EUR, USD ir kitos. ČNB kursas tiekimo dienai įrašomas pats ir PVM tikslais perskaičiuojamas į CZK."
+      },
+      "clientPortal": {
+        "title": "Klientų portalas",
+        "description": "Viena nuolatinė nuoroda kiekvienam klientui: visos jo sąskaitos ir pasiūlymai, kiek liko sumokėti ir kas vėluoja."
+      },
+      "migration": {
+        "title": "Pereikite iš kitos programos",
+        "description": "Iš BitFaktura ir Fakturoid tiesiai per API su originaliais PDF, iš iDoklad ar Excel per CSV. Prieš išsaugodami matote peržiūrą."
+      },
+      "api": {
+        "title": "API ir webhook'ai",
+        "description": "REST API su savais raktais, webhook'ai į Slack, Discord ar jūsų sistemą ir mokėjimo terminų kalendorius."
+      },
+      "team": {
+        "title": "Komanda, buhalteris, kelios įmonės",
+        "description": "Pakvieskite kolegas ir buhalterį su atskirais vaidmenimis. Individualią veiklą ir įmonę valdykite iš vienos paskyros."
+      },
+      "auditLog": {
+        "title": "Pakeitimų istorija",
+        "description": "Kas, ką ir kada pakeitė – įskaitant DI ir API atliktus pakeitimus. Išrašytą dokumentą galima taisyti tik nurodžius priežastį."
+      },
+      "reports": {
+        "title": "Ataskaitos pagal laikotarpį",
+        "description": "Pajamos, išlaidos ir didžiausi klientai per mėnesį, ketvirtį ar metus, palyginti su ankstesniu laikotarpiu."
+      },
+      "backups": {
+        "title": "Atsarginės kopijos į jūsų saugyklą",
+        "description": "Įmonės duomenys reguliariai išsaugomi Google Drive, jūsų serveryje per SFTP arba per webhook. Viską atsisiųsite vienu paspaudimu."
+      }
+    },
+    "howItWorks": {
+      "title": "Kaip tai veikia",
+      "steps": {
+        "capture": {
+          "title": "Padiktuokite arba įrašykite",
+          "description": "Balso žinutė per Telegram ar WhatsApp, čekio nuotrauka arba vienas sakinys. DI užpildo pirkėją iš ARES ir eilutes.",
+          "highlight": "DI ir nemokamame plane"
+        },
+        "draft": {
+          "title": "Patikrinkite juodraštį",
+          "description": "Billanta patikrina privalomus rekvizitus, PVM ir numeraciją. Niekas neišrašoma, kol nepatvirtinate.",
+          "highlight": "Privalomų rekvizitų patikra"
+        },
+        "issue": {
+          "title": "Išrašykite ir išsiųskite",
+          "description": "PDF su mokėjimo QR kodu, ISDOC ir UBL Slovakijai. Klientas gauna el. laišką su nuoroda į sąskaitą.",
+          "highlight": "10 dokumentų per mėnesį nemokamai"
+        },
+        "getPaid": {
+          "title": "Mokėjimai priskiriami patys",
+          "description": "Iš Fio, PayPal, Stripe arba įkelto banko išrašo. Prie kiekvienos sąskaitos matote, kiek lieka po pajamų mokesčio ir įmokų.",
+          "highlight": "Jums lieka: grynoji suma"
+        }
+      }
+    },
+    "finalCta": {
+      "title": "Pradėkite nuo pirmos sąskaitos",
+      "subtitle": "Nemokamai, be kortelės.",
+      "cta": "Sukurti nemokamą paskyrą"
+    },
+    "footer": {
+      "tagline": "Šiuolaikiškas sąskaitų išrašymas įmonėms ir laisvai samdomiems.",
+      "product": {
+        "title": "Produktas",
+        "features": "Funkcijos",
+        "pricing": "Kainos",
+        "faq": "DUK",
+        "guestInvoice": "Sąskaita be registracijos",
+        "compare": "Palyginimas su kitais",
+        "firstInvoice": "Jūsų pirmoji sąskaita",
+        "beginners": "Pradedantiesiems",
+        "advanced": "Pažengusiems",
+        "teamRoles": "Komandos vaidmenys",
+        "developers": "Programuotojams"
+      },
+      "company": {
+        "title": "Įmonė",
+        "about": "Apie mus",
+        "accountants": "Buhalteriams",
+        "partners": "Partneriai",
+        "blog": "Tinklaraštis",
+        "schools": "Mokykloms",
+        "creators": "Kūrėjams",
+        "events": "Renginiams ir bendruomenėms",
+        "forPartners": "Partneriams",
+        "changelog": "Pakeitimų žurnalas",
+        "feedback": "Idėjos ir planai",
+        "community": "Discord bendruomenė",
+        "hosting": "Prieglobos paslaugų teikėjams"
+      },
+      "legal": {
+        "title": "Teisinė informacija",
+        "terms": "Naudojimo sąlygos",
+        "privacy": "Privatumo politika",
+        "cookies": "Slapukų politika",
+        "cookieSettings": "Slapukų nustatymai",
+        "dpa": "Duomenų tvarkymo sutartis",
+        "refunds": "Pinigų grąžinimo politika",
+        "contact": "Kontaktai",
+        "confidential": "Konfidencialus režimas ir saugumas"
+      },
+      "account": {
+        "title": "Paskyra",
+        "login": "Prisijungti",
+        "signup": "Sukurti paskyrą",
+        "openApp": "Į programą"
+      },
+      "partners": {
+        "title": "Partneriai",
+        "all": "Visi partneriai"
+      },
+      "navLabel": "Poraštės nuorodos"
+    },
+    "seo": {
+      "title": "Billanta – nemokamas sąskaitų išrašymas internetu laisvai samdomiems ir mažoms įmonėms",
+      "description": "Sąskaitų išrašymas internetu laisvai samdomiems ir mažoms įmonėms. Sąskaita per minutę, net balsu. Apmokėtos sąskaitos priskiriamos automatiškai, priminimai išsiunčiami patys. Pradėkite nemokamai."
+    },
+    "faq": {
+      "title": "Dažnai užduodami klausimai",
+      "items": {
+        "free": {
+          "q": "Kiek kainuoja Billanta?",
+          "a": "Galite pradėti nemokamai, be kortelės – 10 dokumentų per mėnesį. Mokami planai prasideda nuo {price} per mėnesį be PVM, mokant už metus; daugiau informacijos rasite kainų puslapyje."
+        },
+        "slovakia": {
+          "q": "Ar Billanta tinka Slovakijai?",
+          "a": "Taip. Programa veikia slovakų kalba, pirkėjus ieško Slovakijos RPO registre, sąskaitose pateikia PAY by square QR kodą, o planų kainos nurodytos eurais. Plus plane paruošia Slovakijos PVM deklaraciją, kontrolinę ataskaitą ir ES pardavimų sąrašą eDane sistemai. Jau dabar kuria UBL e. sąskaitų failus (Peppol BIS 3.0); siuntimas per Peppol tinklą pagal nuo 2027 m. privalomą e. sąskaitų reikalavimą ruošiamas."
+        },
+        "countries": {
+          "q": "Ar galiu naudoti Billanta ne Čekijoje ir Slovakijoje?",
+          "aNone": "Kol kas ne. Šiuo metu užsiregistruoti gali Čekijoje arba Slovakijoje registruotos įmonės. Vis dėlto sąskaitas klientams galite išrašyti bet kur, jų kalba ir valiuta.",
+          "aOpen": "Taip. Užsiregistruoti gali ir šių šalių įmonės: {countries}. Sąskaitose naudojami jūsų šalies mokesčių identifikatoriai, PVM tarifai ir kalba (arba anglų), o mokesčių kalendorius rodomas pagal jūsų šalį. Periodinės sąskaitos, priminimai, mokėjimų priskyrimas, klientų portalas ir API visur veikia vienodai.",
+          "aXrechnung": "Vokietijos įmonės gali atsisiųsti XRechnung failus.",
+          "aReturns": "Šiose šalyse matote deklaracijos skaičius: {countries}.",
+          "aOnly": "ISDOC, Čekijos ir Slovakijos mokesčių formos bei Pohoda ir Money S3 eksportas skirti tik Čekijos ir Slovakijos įmonėms."
+        },
+        "isdoc": {
+          "q": "Kas yra ISDOC ir kam jo reikia?",
+          "a": "ISDOC – Čekijos elektroninių sąskaitų standartas. Apskaitos programos jį importuoja automatiškai, todėl buhalteriui nieko nereikia perrašinėti."
+        },
+        "ares": {
+          "q": "Kaip veikia paieška ARES registre?",
+          "a": "Įveskite įmonės kodą (IČO), ir Billanta paims pirkėjo pavadinimą, adresą ir PVM mokėtojo kodą tiesiai iš viešo ARES registro – nieko neperrašinėjate ir neprisidarote klaidų."
+        },
+        "voice": {
+          "q": "Ar galiu sąskaitą padiktuoti?",
+          "a": "Taip. Išsiųskite balso žinutę per Telegram arba WhatsApp, ir DI iš jos paruoš sąskaitos juodraštį. Galutine ji tampa tik tada, kai pats ją peržiūrite ir patvirtinate."
+        },
+        "data": {
+          "q": "Kas nutinka su mano duomenimis?",
+          "a": "Kiekvienos įmonės duomenys duomenų bazėje atskirti nuo visų kitų įmonių. Atsarginę kopiją galite atsisiųsti bet kada arba nustatymuose įjungti automatinį išsaugojimą į savo saugyklą."
+        }
+      }
+    },
+    "compare": {
+      "title": "Palyginimas su alternatyvomis",
+      "lead": "Daugiau nemokamai, mažesnė kaina ir DI kiekviename plane.",
+      "more": "Išsamus palyginimas su Fakturoid, iDoklad ir kitais"
+    },
+    "notFound": {
+      "title": "Šio puslapio nėra",
+      "body": "Nuoroda gali būti pasenusi arba adrese yra klaida. Pabandykite vieną iš šių:"
+    },
+    "countryPicker": {
+      "label": "Jūsų šalis",
+      "hint": "Pavyzdžiai, funkcijos ir kainos šioje svetainėje atitinka šalį, iš kurios išrašote sąskaitas."
+    },
+    "countryScope": {
+      "compare": "Šis palyginimas apima programas ir kainas įmonėms šioje rinkoje: {market}.",
+      "compareLink": "Kainos šaliai: {country}",
+      "templates": "Šie šablonai atitinka šios šalies teisę: {law}. Išrašote sąskaitas iš kitos šalies ({country})? Redaktorius sąskaitą sutvarkys pagal tos šalies taisykles.",
+      "templatesLink": "Sukurti sąskaitą – šalis: {country}",
+      "only": "Ši funkcija skirta šių šalių įmonėms: {countries}.",
+      "ubl": "Kitų šalių įmonės sąskaitas eksportuoja UBL formatu.",
+      "qrNone": "Sąskaitose iš šios šalies ({country}) mokėjimo QR kodo dar nėra. Pirkėjas moka pagal sąskaitoje nurodytus banko rekvizitus.",
+      "yourCountry": "Jūsų šalis: {country}."
+    }
+  },
+  "auth": {
+    "signup": {
+      "title": "Sukurkite paskyrą",
+      "subtitle": "Iki pirmos sąskaitos – vos kelios minutės.",
+      "companyNameLabel": "Jūsų vardas ar įmonės pavadinimas",
+      "companyNamePlaceholder": "Jonas Jonaitis arba UAB „Pavyzdys“",
+      "emailLabel": "El. paštas",
+      "emailPlaceholder": "jusu@pastas.lt",
+      "passwordLabel": "Slaptažodis",
+      "passwordPlaceholder": "Sugalvokite stiprų slaptažodį",
+      "tosLabel": "Man yra bent 18 metų, veikiu kaip verslo subjektas ir sutinku su <tos>Naudojimo sąlygomis</tos>, įskaitant atsakomybės apribojimą, ir <dpa>Duomenų tvarkymo sutartimi</dpa>.",
+      "submit": "Sukurti paskyrą",
+      "emailTakenError": "Paskyra su šiuo el. pašto adresu jau yra.",
+      "genericError": "Kažkas nepavyko. Bandykite dar kartą.",
+      "rateLimitedError": "Per daug bandymų. Pabandykite po akimirkos.",
+      "hasAccount": "Jau turite paskyrą?",
+      "loginLink": "Prisijunkite",
+      "companyNameHint": "Dirbate savarankiškai? Užtenka jūsų vardo. Įmonės kodą ir rekvizitus įvesite kitame žingsnyje.",
+      "aboutYouLegend": "Apie jus (neprivaloma)",
+      "managesClientsLabel": "Vedu buhalteriją klientams",
+      "isTeacherLabel": "Esu mokytojas",
+      "trialNote": "Plano {plan} bandomasis laikotarpis: {days, plural, one {# diena} few {# dienos} many {# dienos} other {# dienų}} nemokamai, be kortelės. Jis prasideda, kai įvedate įmonės kodą (IČO), paskui tęsiate su Free planu."
+    },
+    "login": {
+      "title": "Prisijungimas",
+      "subtitle": "Sveiki sugrįžę.",
+      "emailLabel": "El. paštas",
+      "emailPlaceholder": "jusu@pastas.lt",
+      "passwordLabel": "Slaptažodis",
+      "passwordPlaceholder": "Jūsų slaptažodis",
+      "submit": "Prisijungti",
+      "orContinueWith": "arba tęskite su",
+      "error": "Neteisingas el. paštas arba slaptažodis.",
+      "noAccount": "Neturite paskyros?",
+      "signupLink": "Užsiregistruokite",
+      "forgotPasswordLink": "Pamiršote slaptažodį?",
+      "continueWith": "Tęsti su {provider}"
+    },
+    "forgotPassword": {
+      "title": "Pamiršote slaptažodį?",
+      "subtitle": "Įveskite el. pašto adresą ir atsiųsime nuorodą slaptažodžiui atkurti.",
+      "emailLabel": "El. paštas",
+      "emailPlaceholder": "jusu@pastas.lt",
+      "submit": "Siųsti atkūrimo nuorodą",
+      "successMessage": "Jei paskyra su šiuo el. pašto adresu yra, išsiuntėme nuorodą slaptažodžiui atkurti. Patikrinkite pašto dėžutę (ir šlamšto aplanką).",
+      "backToLogin": "Atgal į prisijungimą"
+    },
+    "resetPassword": {
+      "title": "Slaptažodžio atkūrimas",
+      "subtitle": "Sugalvokite naują paskyros slaptažodį.",
+      "passwordLabel": "Naujas slaptažodis",
+      "passwordPlaceholder": "Sugalvokite stiprų slaptažodį",
+      "confirmPasswordLabel": "Pakartokite naują slaptažodį",
+      "confirmPasswordPlaceholder": "Įveskite dar kartą",
+      "submit": "Atkurti slaptažodį",
+      "mismatchError": "Slaptažodžiai nesutampa.",
+      "invalidInputError": "Slaptažodį turi sudaryti bent 8 simboliai.",
+      "invalidTokenError": "Ši atkūrimo nuoroda negalioja arba baigė galioti.",
+      "genericError": "Kažkas nepavyko. Bandykite dar kartą.",
+      "successMessage": "Slaptažodis atkurtas. Dabar galite prisijungti nauju slaptažodžiu.",
+      "goToLogin": "Į prisijungimą",
+      "requestNewLink": "Prašyti naujos atkūrimo nuorodos",
+      "rateLimitedError": "Per daug bandymų. Pabandykite po akimirkos."
+    },
+    "twoFactor": {
+      "title": "Dviejų veiksnių autentifikavimas",
+      "subtitle": "Prisijungiate kaip {email}. Įveskite šešiaženklį kodą iš autentifikavimo programėlės.",
+      "codeLabel": "Patvirtinimo kodas",
+      "recoveryHint": "Telefono nėra po ranka? Įveskite vieną iš atkūrimo kodų.",
+      "submit": "Patvirtinti",
+      "cancel": "Atšaukti ir atsijungti",
+      "errors": {
+        "invalid_code": "Kodas netinka. Patikrinkite telefono laikrodį ir bandykite dar kartą.",
+        "rate_limited": "Per daug bandymų. Pabandykite po kelių minučių.",
+        "not_signed_in": "Prisijungimas baigė galioti. Prisijunkite dar kartą."
+      }
+    },
+    "passwordStrength": {
+      "label": "Slaptažodžio stiprumas: {level}",
+      "tooWeak": "per silpnas",
+      "weak": "silpnas",
+      "fair": "vidutinis",
+      "good": "geras",
+      "strong": "stiprus"
+    }
+  },
+  "common": {
+    "comingSoonBody": "Šis skyrius dar kuriamas.",
+    "logOut": "Atsijungti",
+    "accountMenu": "Paskyros meniu",
+    "moreInfo": "Daugiau informacijos",
+    "userMenu": {
+      "profile": "Mano profilis",
+      "company": "Įmonės duomenys",
+      "team": "Komanda",
+      "exports": "Eksportas buhalteriui",
+      "billing": "Prenumerata",
+      "settings": "Nustatymai",
+      "companies": "Įmonės",
+      "addCompany": "Pridėti įmonę",
+      "manageCompanies": "Tvarkyti įmones",
+      "activity": "Veiksmų žurnalas",
+      "referrals": "Pakvieskite ir gaukite kreditų",
+      "website": "Billanta svetainė",
+      "classroom": "Klasė",
+      "admin": "Billanta administravimas"
+    },
+    "installApp": {
+      "label": "Įdiegti programėlę",
+      "iosTitle": "Pridėti prie pradžios ekrano (iPhone / iPad)",
+      "iosBody": "Safari naršyklėje bakstelėkite bendrinimo piktogramą (kvadratas su rodykle) ir pasirinkite „Pridėti prie pradžios ekrano“. Tada programėlė atsidarys per visą ekraną kaip ir bet kuri kita.",
+      "manualTitle": "Įdiegti programėlę",
+      "manualBody": "Atidarykite naršyklės meniu (⋮ arba ⋯) ir pasirinkite „Įdiegti programą“ arba „Pridėti prie pradžios ekrano“. Kompiuterio Chrome ir Edge naršyklėse diegimo piktograma yra ir adreso juostos dešinėje.",
+      "ok": "Supratau"
+    },
+    "close": "Uždaryti",
+    "showPassword": "Rodyti slaptažodį",
+    "hidePassword": "Slėpti slaptažodį",
+    "moreActions": "Daugiau veiksmų",
+    "actionErrors": {
+      "forbidden": "Jūsų vaidmuo šioje įmonėje to neleidžia.",
+      "not_found": "Šio įrašo nebėra. Atnaujinkite puslapį.",
+      "server_error": "Serveryje įvyko klaida. Bandykite dar kartą.",
+      "transaction_not_unmatched": "Šis mokėjimas jau susietas arba išspręstas.",
+      "transaction_not_incoming": "Tai veikia tik su gaunamais mokėjimais.",
+      "transaction_not_outgoing": "Tai veikia tik su išeinančiais mokėjimais.",
+      "invoice_already_linked": "Sąskaita jau susieta su kitu mokėjimu.",
+      "contact_not_found": "Šio kontakto nebėra.",
+      "contact_in_use": "Kontaktas naudojamas dokumentuose, todėl jo ištrinti negalima."
+    }
+  },
+  "mobile": {
+    "more": "Daugiau",
+    "explore": "Naršyti",
+    "language": "Kalba",
+    "appearance": "Išvaizda",
+    "create": "Sukurti",
+    "groupWork": "Darbas",
+    "groupAccount": "Paskyra",
+    "groupProduct": "Produktas",
+    "groupResources": "Ištekliai",
+    "groupPartners": "Buhalteriai ir partneriai",
+    "groupHelp": "Pagalba"
+  },
+  "pricing": {
+    "title": "Kainos",
+    "lead": "Pradėkite nemokamai, kortelės nereikia. Pereikite į aukštesnį planą, kai prireiks.",
+    "seoTitle": "Sąskaitų išrašymo kainos – pradėkite nemokamai",
+    "metaDescription": "Billanta kainos: Free su 10 dokumentų per mėnesį, Start nuo {start}, Plus su DI nuo {plus} ir Business komandoms. Kortelės nereikia, kainos be PVM.",
+    "yearly": "Metinis",
+    "monthly": "Mėnesinis",
+    "yearlySave": "2 mėnesiai nemokamai",
+    "currency": "Valiuta",
+    "period": "Atsiskaitymas",
+    "perMonth": "/ mėn.",
+    "billedYearly": "mokant už metus: {total}",
+    "billedMonthly": "mokant kas mėnesį",
+    "forever": "visam laikui",
+    "popular": "Populiariausias",
+    "vatNote": "Kainos nurodytos be PVM. Planą galite pakeisti ar atšaukti bet kada.",
+    "aiKeyNote": "Turite savo DI raktą? Prijunkite jį nustatymuose ir už DI funkcijas mokėkite tiesiai savo teikėjui, be plano limitų.",
+    "plans": {
+      "free": {
+        "name": "Free",
+        "tagline": "Išbandyti ir retkarčiais išrašyti sąskaitą",
+        "cta": "Pradėti nemokamai",
+        "features": {
+          "docs": "10 dokumentų per mėnesį",
+          "users": "1 naudotojas + buhalteris",
+          "isdoc": "ISDOC, QR mokėjimas, paieška registre ir VIES",
+          "ai": "5 DI kreditai per mėnesį",
+          "czTax": "PVM ribos stebėjimas ir mokesčių kalendorius",
+          "timeBackups": "Laiko apskaita ir atsarginės kopijos",
+          "csv": "Sąskaitų ir išlaidų eksportas į CSV"
+        }
+      },
+      "start": {
+        "name": "Start",
+        "tagline": "Laisvai samdomiems, kurie sąskaitas išrašo reguliariai",
+        "cta": "Rinktis Start",
+        "features": {
+          "unlimited": "Neribotas dokumentų skaičius",
+          "bankPaypal": "Banko ir PayPal mokėjimų priskyrimas",
+          "reminders": "Automatiniai priminimai",
+          "recurringPortal": "Periodinės sąskaitos ir klientų portalas",
+          "incomeTax": "Pajamų mokesčio skaičiai",
+          "pohoda": "Eksportas į Pohoda ir Money S3",
+          "api1k": "API ir webhook'ai (1 000 užklausų)",
+          "ai30": "30 DI kreditų per mėnesį",
+          "accountantFree": "Nemokama prieiga buhalteriui",
+          "noFooter": "Sąskaitos be Billanta poraštės"
+        }
+      },
+      "plus": {
+        "name": "Plus",
+        "tagline": "Didžiąją darbo dalį atlieka DI",
+        "cta": "Rinktis Plus",
+        "features": {
+          "allStart": "Viskas, kas yra Start plane",
+          "ai150": "150 DI kreditų per mėnesį",
+          "vatFilings": "PVM deklaracija, kontrolinė ir suvestinė ataskaitos CZ ir SK",
+          "cards": "Mokėjimai kortele sąskaitose",
+          "users3": "3 naudotojai + buhalteris",
+          "api10k": "API ir webhook'ai (10 000 užklausų)",
+          "priority": "Prioritetinė pagalba"
+        }
+      },
+      "business": {
+        "name": "Business",
+        "tagline": "Komandoms ir kelioms įmonėms",
+        "cta": "Rinktis Business",
+        "features": {
+          "allPlus": "Viskas, kas yra Plus plane",
+          "netIncome": "Grynųjų pajamų paskirstymas iki 10 partnerių",
+          "users10": "10 naudotojų su vaidmenimis",
+          "ai500": "500 DI kreditų per mėnesį",
+          "api50k": "API ir webhook'ai (50 000 užklausų)",
+          "priority": "Prioritetinė pagalba"
+        }
+      }
+    },
+    "limitsNote": "Free apima 10 dokumentų per mėnesį; kreditinės sąskaitos neįskaičiuojamos. Pohoda ar Money S3 eksportą galite išbandyti kartą per mėnesį, o PVM failus – vieną kartą.",
+    "aiCreditNote": "Vienas DI kreditas = viena sąskaita iš balso ar teksto žinutės arba vienas čekis, nuskaitytas iš nuotraukos.",
+    "compare": {
+      "title": "Planų palyginimas",
+      "feature": "Funkcija",
+      "yes": "Taip",
+      "no": "Ne",
+      "groups": {
+        "invoicing": "Sąskaitų išrašymas",
+        "payments": "Mokėjimai ir bankas",
+        "ai": "DI",
+        "tax": "Mokesčiai ir buhalteris",
+        "team": "Komanda ir duomenys"
+      },
+      "rows": {
+        "docs": "Dokumentų per mėnesį",
+        "types": "Sąskaitos, išankstinės sąskaitos, kreditinės sąskaitos ir pasiūlymai",
+        "isdoc": "ISDOC, QR mokėjimas, paieška registre ir VIES",
+        "currencies": "Užsienio valiutos pagal centrinio banko kursus",
+        "languages": "Dokumentų kalbų: {count}",
+        "recurring": "Periodinės sąskaitos",
+        "reminders": "Priminimai apie vėluojančius mokėjimus",
+        "bank": "Banko mokėjimų priskyrimas",
+        "paypal": "PayPal sinchronizavimas",
+        "portal": "Klientų portalas",
+        "cards": "Mokėjimai kortele sąskaitose",
+        "aiCredits": "DI kreditų per mėnesį",
+        "voice": "Sąskaitos iš balso ir teksto žinučių",
+        "receipts": "Čekiai iš nuotraukos",
+        "ownKey": "Savas DI raktas be limito",
+        "vatLimit": "PVM ribos stebėjimas ir mokesčių kalendorius",
+        "annual": "Pajamų mokesčio skaičiai",
+        "vatFilings": "PVM deklaracija, kontrolinė ir suvestinė ataskaitos (CZ)",
+        "accountantExport": "Eksportas buhalteriui",
+        "users": "Naudotojai",
+        "companies": "Įmonių vienoje paskyroje",
+        "api": "API (užklausų per mėnesį)",
+        "time": "Laiko apskaita",
+        "backups": "Atsarginės kopijos (Google Drive, SFTP, šifruotos, atsisiuntimas)",
+        "support": "Pagalba",
+        "invoiceLock": "Slaptažodžiu užrakintos sąskaitos",
+        "brandFooter": "Be poraštės „Sukurta su Billanta“",
+        "stripe": "Stripe mokėjimų sinchronizavimas",
+        "vatFilingsSk": "PVM deklaracija, kontrolinė ir suvestinė ataskaitos (SK)",
+        "netIncome": "Grynosios pajamos: partneriai paskirstyme",
+        "webhooks": "Webhook'ai",
+        "packCalendar": "Mokesčių kalendorius – {country}",
+        "returnSummary": "Deklaracijos suvestinė ({form})",
+        "csvExport": "Sąskaitų ir išlaidų eksportas į CSV"
+      },
+      "cell": {
+        "docsFree": "10",
+        "unlimited": "Neribotai",
+        "twoTemplates": "2 aktyvūs grafikai",
+        "manual": "Rankiniu būdu",
+        "automatic": "Automatiškai",
+        "csvPlus": "CSV, Pohoda, Money S3",
+        "threeAccountant": "3 + buhalteris",
+        "email": "El. paštu",
+        "priority": "Prioritetinė",
+        "onScreen": "Ekrane",
+        "oneDownload": "1 bandomasis atsisiuntimas",
+        "csvTaste": "CSV, Pohoda ir Money S3 kartą per mėnesį",
+        "oneAccountant": "1 + buhalteris",
+        "tenAccountant": "10 + buhalteris",
+        "ownPlan": "Iki 10, kiekviena su savo planu"
+      },
+      "swipe": "Perbraukite lentelę į šoną, kad matytumėte visus planus.",
+      "addonHint": "Daugiau su priedu"
+    },
+    "compareCompetitors": "Kaip Billanta atrodo šalia Fakturoid, iDoklad ir kitų",
+    "trialNote": "Plano {plan} bandomasis laikotarpis: {days, plural, one {# diena} few {# dienos} many {# dienos} other {# dienų}} nemokamai, vieną kartą vienam įmonės kodui (IČO). Paskui įmonė pati pereina į Free, o duomenys lieka.",
+    "trialCard": "Pirmos {days, plural, one {# diena} few {# dienos} many {# dienos} other {# dienų}} nemokamai, be kortelės",
+    "methods": {
+      "title": "Kaip mokėti",
+      "card": {
+        "title": "Kortele",
+        "body": "Aukščiau nurodytos kainos taikomos prenumeratai kortele, Apple Pay ar Google Pay. Ji atsinaujina pati, o atšaukti galite bet kada."
+      },
+      "transfer": {
+        "title": "Banko pavedimu",
+        "body": "Mėnesiui arba metams pagal išankstinę sąskaitą su QR kodu, {percent} % brangiau, nes mokėjimus priskiriame rankiniu būdu. Niekas neatsinaujina automatiškai."
+      }
+    },
+    "transferPrice": "pavedimu {price} / mėn.",
+    "transferCzkOnly": "Banko pavedimu galima mokėti tik Čekijos kronomis.",
+    "faq": {
+      "title": "Klausimai apie kainas",
+      "items": [
+        {
+          "q": "Ar Billanta nemokama?",
+          "a": "Taip. Free planas neturi laiko limito ir kortelės nereikia. Jis apima 10 dokumentų per mėnesį. Jei reikia daugiau, Start plane dokumentų skaičius neribojamas. ISDOC, QR mokėjimai ir įmonių paieška ARES registre yra kiekviename plane.",
+          "aOther": "Taip. Free planas neturi laiko limito ir kortelės nereikia. Jis apima 10 dokumentų per mėnesį. Jei reikia daugiau, Start plane dokumentų skaičius neribojamas."
+        },
+        {
+          "q": "Ar kainos su PVM?",
+          "a": "Ne, visos kainos nurodytos be PVM."
+        },
+        {
+          "q": "Ar galiu planą pakeisti ar atšaukti bet kada?",
+          "a": "Taip. Prenumeratą kortele galima atšaukti bet kada, o planas galioja iki apmokėto laikotarpio pabaigos. Duomenų atsarginę kopiją galite atsisiųsti bet kuriame plane."
+        },
+        {
+          "q": "Ar galiu mokėti banko pavedimu?",
+          "a": "Taip, už mėnesį arba metus į priekį pagal išankstinę sąskaitą, {percent} % brangiau nei kortele, nes tokius mokėjimus priskiriame rankiniu būdu. Banko pavedimu galima mokėti tik Čekijos kronomis."
+        },
+        {
+          "q": "Kas yra DI kreditas?",
+          "a": "Viena sąskaita, parengta iš balso ar teksto žinutės, arba vienas nuskaitytas čekis. Su savo DI raktu mokate tiesiai DI teikėjui, be plano limitų."
+        },
+        {
+          "q": "Ar mano buhalteriui reikia atskiro plano?",
+          "a": "Ne. Kiekviename plane, įskaitant Free, iki 2 buhalterių gali nemokamai prieiti prie jūsų įmonės."
+        },
+        {
+          "q": "Kodėl sąskaitose parašyta „Sukurta su Billanta“?",
+          "a": "Nemokamame plane kiekvieno dokumento PDF, el. laiško ir internetinės sąskaitos poraštėje yra maža nuoroda į Billanta. Taip Free planas atsiperka. Mokamame plane ir bandomuoju laikotarpiu ją galite išjungti nustatymų skiltyje apie sąskaitas."
+        },
+        {
+          "q": "Ką daryti, jei pritrūksta dokumentų ar DI kreditų?",
+          "a": "Įsigykite vienkartinį paketą: 10 dokumentų už {documentsPack} Free plane arba 50 DI kreditų už {aiCreditsPack} bet kuriame plane. Paketas nepasibaigia ir naudojamas tik tada, kai išnaudojamas mėnesio plano limitas."
+        },
+        {
+          "q": "Ar galiu pridėti naudotojų ar įmonių nekeisdamas plano?",
+          "a": "Taip. Plus ir Business planuose naudotoją galite pridėti už {extraUser} per mėnesį, mokamuose planuose partnerį grynųjų pajamų paskirstyme – už {extraPartner}, o bet kuriame plane 10 papildomų įmonių – už {companySlots} per mėnesį. Priedą galite atšaukti bet kada.",
+          "aOther": "Taip. Plus ir Business planuose naudotoją galite pridėti už {extraUser} per mėnesį, o bet kuriame plane 10 papildomų įmonių – už {companySlots} per mėnesį. Priedą galite atšaukti bet kada."
+        }
+      ]
+    },
+    "addons": {
+      "title": "Paketai ir priedai",
+      "lead": "Trūksta tik truputėlio? Plano keisti nebūtina. Vienkartinį paketą ar mėnesinį priedą įsigysite programoje, skiltyje „Planas ir atsiskaitymas“.",
+      "packsTitle": "Vienkartiniai paketai",
+      "recurringTitle": "Mėnesiniai priedai",
+      "transferPrice": "pavedimu {price}",
+      "allPlans": "Visuose planuose",
+      "forPlans": "Planuose: {plans}",
+      "notes": {
+        "packs": "Paketai nepasibaigia ir naudojami tik išnaudojus mėnesio plano limitą.",
+        "recurring": "Už mėnesinius priedus mokate tol, kol juos naudojate, ir galite juos atšaukti bet kada.",
+        "payment": "Kortele mokate vieną kartą arba kartu su prenumerata. Banko pavedimu – pagal išankstinę sąskaitą Čekijos kronomis, {percent} % brangiau.",
+        "business": "Mokami planai ir priedai parduodami įmonėms, turinčioms IČO arba ES PVM mokėtojo kodą. Kainos be PVM."
+      },
+      "packs": {
+        "documents": {
+          "name": "10 dokumentų",
+          "body": "Dešimt papildomų dokumentų, kai mėnesio limitas išnaudotas."
+        },
+        "ai_credits": {
+          "name": "50 DI kreditų",
+          "body": "DI funkcijoms, kai baigiasi mėnesio kreditai."
+        },
+        "api_requests": {
+          "name": "10 000 API užklausų",
+          "body": "API integracijoms, kai baigiasi mėnesio limitas."
+        },
+        "vat_filings": {
+          "name": "Vienas PVM failų atsisiuntimas",
+          "body": "PVM deklaracija, kontrolinė ataskaita ir ES pardavimų sąrašas vienam laikotarpiui, nekeičiant plano."
+        },
+        "accounting_export": {
+          "name": "Vienas eksportas buhalteriui",
+          "body": "Papildomas eksportas buhalteriui be mėnesinio."
+        }
+      },
+      "recurring": {
+        "extra_user": {
+          "name": "Papildomas naudotojas",
+          "body": "Dar vienas komandos narys virš plane numatytų vietų."
+        },
+        "extra_partner": {
+          "name": "Papildomas partneris",
+          "body": "Dar vienas partneris grynųjų pajamų paskirstyme."
+        },
+        "company_slots": {
+          "name": "10 įmonių vietų",
+          "body": "Sukurkite dar 10 įmonių, kurių savininkas būsite jūs."
+        }
+      },
+      "currencyNote": "Paketų ir priedų kainos nurodomos tik eurais ir kronomis, todėl prie plano, apmokamo valiuta {currency}, jų kol kas pridėti negalima."
+    },
+    "standards": {
+      "ubl": "UBL e. sąskaita",
+      "xrechnung": "XRechnung",
+      "ksef": "KSeF failas",
+      "epcQr": "EPC mokėjimo QR kodas",
+      "vies": "PVM kodo patikra VIES"
+    },
+    "packTax": {
+      "calendar": "Mokesčių kalendorius – {country}",
+      "calendarReturn": "Mokesčių kalendorius ir deklaracijos suvestinė ({form}) – {country}",
+      "return": "Deklaracijos suvestinė ({form})"
+    },
+    "limitsNotePack": "Free apima 10 dokumentų per mėnesį; kreditinės sąskaitos neįskaičiuojamos.",
+    "notOnSale": "Šios šalies įmonėms mokamų planų kol kas neparduodame. Free veikia visur ir neturi laiko limito.",
+    "countryLabel": "Jūsų įmonės šalis"
+  },
+  "toasts": {
+    "invoiceCreated": "Sąskaitos juodraštis išsaugotas",
+    "saved": "Išsaugota",
+    "emailChanged": "El. pašto adresas pakeistas. Kitą kartą prisijunkite nauju adresu.",
+    "emailChangeTaken": "Šį adresą tuo metu jau užėmė kita paskyra.",
+    "emailChangeInvalid": "Nuoroda negalioja arba baigė galioti. Paprašykite pakeitimo dar kartą.",
+    "emailVerified": "El. paštas patvirtintas. Ačiū!",
+    "emailVerifyInvalid": "Nuoroda negalioja arba baigė galioti. Naują išsiųskite iš apžvalgos puslapio."
+  },
+  "featurePages": {
+    "indexTitle": "Sąskaitų išrašymo funkcijos",
+    "indexHeading": "Viskas, ko reikia sąskaitoms išrašyti laisvai samdomiems ir mažoms įmonėms",
+    "indexLead": "Kiekviena funkcija turi savo puslapį su paaiškinimu, kaip ji veikia, ir atsakymais į dažnus klausimus. ISDOC, Čekijos ir Slovakijos PVM deklaracijos bei Pohoda ir Money S3 eksportas skirti tik Čekijos ir Slovakijos įmonėms.",
+    "indexDescription": "Sąskaitų išrašymo funkcijos: priminimai, banko mokėjimų priskyrimas, periodinės sąskaitos, QR mokėjimai, DI juodraščiai ir API, o Čekijos ir Slovakijos įmonėms – ISDOC, PVM deklaracijos ir eksportas į Pohoda bei Money S3.",
+    "breadcrumb": "Funkcijos",
+    "allFeatures": "Visos funkcijos",
+    "pointsTitle": "Ką tai daro",
+    "stepsTitle": "Kaip tai veikia",
+    "faqTitle": "DUK",
+    "relatedTitle": "Daugiau funkcijų",
+    "linksTitle": "Susijusios funkcijos, skaičiuoklės ir gidai",
+    "cta": "Sukurti nemokamą paskyrą",
+    "ctaNote": "Be kredito kortelės.",
+    "more": "Sužinoti daugiau",
+    "items": {
+      "qr": {
+        "name": "QR mokėjimas sąskaitose",
+        "title": "Mokėjimo QR kodai sąskaitose (SPAYD)",
+        "description": "Kiekviena sąskaita gauna mokėjimo QR kodą pagal Čekijos SPAYD standartą. Pirkėjas jį nuskenuoja banko programėle ir sumoka.",
+        "lead": "Pirkėjui nereikia perrašinėti sąskaitos numerio, sumos ar kintamojo simbolio. Jis nuskenuoja QR kodą banko programėlėje, ir mokėjimas paruoštas.",
+        "points": [
+          "QR kodas pagal SPAYD standartą, kurį palaiko visi Čekijos bankai",
+          "Sąskaita, suma, valiuta, kintamasis simbolis ir terminas paimami tiesiai iš sąskaitos",
+          "Kodas yra PDF dokumente ir jūsų siunčiamoje internetinėje sąskaitoje",
+          "Iš dalies apmokėtos sąskaitos kodas prašo tik likusios sumos"
+        ],
+        "steps": [
+          "Nustatymuose įveskite banko sąskaitą (sąskaitos numerį arba IBAN).",
+          "Išrašykite sąskaitą – QR kodas sugeneruojamas automatiškai.",
+          "Pirkėjas nuskenuoja ir sumoka, o jūs mokėjimą priskiriate sąskaitai."
+        ],
+        "faq": [
+          {
+            "q": "Ar QR mokėjimas veikia su visais bankais?",
+            "a": "SPAYD (QR Platba) standartą palaiko visų didžiųjų Čekijos bankų ir daugumos Slovakijos bankų mobiliosios programėlės."
+          },
+          {
+            "q": "Ar reikia jį įjungti?",
+            "a": "Ne. Kai įvesta banko sąskaita, sąskaitose kodas rodomas automatiškai."
+          }
+        ]
+      },
+      "isdoc": {
+        "name": "ISDOC eksportas",
+        "title": "Sąskaitos ISDOC formatu",
+        "description": "Eksportuokite sąskaitas ISDOC formatu – tai Čekijos e. sąskaitų standartas, kurį importuoja dauguma apskaitos programų.",
+        "lead": "ISDOC – Čekijos elektroninių sąskaitų formatas. Buhalteris jį importuoja nieko neperrašinėdamas.",
+        "points": [
+          "Bet kurios išrašytos sąskaitos atsisiuntimas ISDOC 6.0.2 formatu",
+          "Apima tiekėją, pirkėją, eilutes, PVM tarifus ir mokėjimo duomenis",
+          "Pasirinktinai pridedamas prie sąskaitos el. laiško",
+          "Galima atsisiųsti ir PDF",
+          "UBL 2.1 e. sąskaitos failas (Peppol BIS 3.0), pvz., Slovakijos pirkėjams"
+        ],
+        "steps": [
+          "Išrašykite sąskaitą kaip įprastai.",
+          "Sąskaitos išsamioje informacijoje pasirinkite ISDOC eksportą.",
+          "Nusiųskite failą buhalteriui arba pirkėjui importuoti."
+        ],
+        "faq": [
+          {
+            "q": "Kam reikia ISDOC?",
+            "a": "Dažniausiai buhalteriams ir įmonėms, kurios sąskaitas importuoja automatiškai. Kai kurios viešosios įstaigos ir didelės įmonės reikalauja e. sąskaitų."
+          },
+          {
+            "q": "Ar ISDOC pakeičia PDF?",
+            "a": "Ne, jį papildo. Pirkėjas vis tiek gauna įskaitomą PDF; ISDOC skirtas mašinoms."
+          }
+        ],
+        "details": [
+          {
+            "title": "Kaip gauti failą",
+            "text": [
+              "Išrašykite sąskaitą, atidarykite ją ir meniu „Daugiau“ pasirinkite ISDOC. Failas sukuriamas iš dabartinių išrašyto dokumento duomenų ISDOC 6.0.2 versija. Juodraščiai ISDOC failo neturi, nes dar nėra galutiniai.",
+              "Jei pirkėjas ar jo buhalteris nori ISDOC su kiekviena sąskaita, įjunkite ISDOC priedą skiltyje Nustatymai → Laiškai klientams. Tada kiekviename sąskaitos laiške bus ir PDF, ir .isdoc failas."
+            ]
+          },
+          {
+            "title": "UBL ir Peppol",
+            "text": [
+              "Šalia ISDOC galite atsisiųsti UBL 2.1 failą Peppol BIS 3.0 formatu sąskaitoms ir kreditinėms sąskaitoms. Slovakija nuo 2027 m. planuoja reikalauti struktūrizuotų e. sąskaitų, o ten naudojamas būtent UBL. Prieš atsisiunčiant programa gali patikrinti, ar sąskaitoje yra viskas, ko reikia Peppol. Failas skirtas atsisiųsti; programa jo už jus per Peppol tinklą nesiunčia."
+            ]
+          },
+          {
+            "title": "Kas gali naudoti",
+            "text": [
+              "ISDOC – Čekijos formatas, siūlomas Čekijos ir Slovakijos įmonėms; kitų šalių įmonės gauna UBL. Atsisiuntimai įeina į kiekvieną planą. Gautų ISDOC failų programa neimportuoja. Norėdami pažiūrėti, kas viename iš jų, atidarykite jį nemokamoje ISDOC peržiūros priemonėje, kuri kartu patikrina privalomus sąskaitos rekvizitus."
+            ]
+          }
+        ]
+      },
+      "registry": {
+        "name": "Įmonių paieška ARES ir registruose",
+        "title": "Pirkėjų duomenys iš ARES pagal įmonės kodą ar pavadinimą",
+        "description": "Įveskite įmonės kodą ar pavadinimą, ir pirkėjo duomenys paimami iš ARES. Ieškome ir Slovakijos RPO, ES VIES bei užsienio registruose.",
+        "lead": "Įveskite kelias pavadinimo raides arba įmonės kodą. Adresas, PVM mokėtojo kodas ir teisinis pavadinimas paimami iš oficialaus registro, todėl sąskaitoje neatsiras klaidų.",
+        "points": [
+          "Čekijos įmonės iš ARES pagal kodą ar pavadinimą",
+          "Slovakijos įmonės iš RPO, bet kuri ES įmonė pagal PVM kodą per VIES",
+          "Užsienio registrai: Prancūzija, Norvegija, Suomija, Danija, Šveicarija, Lenkija, Jungtinė Karalystė ir pasaulinis LEI indeksas",
+          "Išsaugoti kontaktai pasirodo iš karto, registrų rezultatai įkeliami palaipsniui"
+        ],
+        "steps": [
+          "Pirkėjo lauke įveskite įmonės kodą arba pavadinimą.",
+          "Pasirinkite įmonę – duomenys užpildomi.",
+          "Pirkėjas išsaugomas kontaktuose kitam kartui."
+        ],
+        "faq": [
+          {
+            "q": "Ar paieška nemokama?",
+            "a": "Taip. Registrai vieši, o paieška yra programos dalis."
+          },
+          {
+            "q": "Ar galiu rasti savarankiškai dirbantį asmenį pagal vardą?",
+            "a": "Taip. Įveskite vardą ir pavardę – ARES ieško pagal visus žodžius, todėl bent vieną žodį parašykite iki galo."
+          }
+        ]
+      },
+      "reminders": {
+        "name": "Automatiniai priminimai",
+        "title": "Automatiniai mokėjimo priminimai apie vėluojančias sąskaitas",
+        "description": "Praėjus terminui pirkėjui el. paštu išsiunčiame mandagų priminimą. Jūs pasirenkate intervalą ir didžiausią priminimų skaičių.",
+        "lead": "Nebereikia sekti, kas nesumokėjo. Kai sąskaitos terminas praeina, priminimai išsiunčiami automatiškai.",
+        "points": [
+          "Priminimai apie vėlavimą siunčiami el. paštu automatiškai",
+          "Nustatomas tarpas tarp priminimų ir didžiausias jų skaičius",
+          "Kiekviename priminime yra nuoroda į sąskaitą su QR mokėjimu",
+          "Priminimai nustoja eiti, kai tik sąskaita apmokama"
+        ],
+        "steps": [
+          "Priminimai įjungti pagal numatytuosius nustatymus; intervalą ir didžiausią skaičių nustatykite skiltyje Nustatymai → Sąskaitos.",
+          "Sąskaita, kurios terminas praėjo, pažymima kaip vėluojanti.",
+          "Pirkėjas gauna priminimus, kol sumoka arba pasiekiamas limitas."
+        ],
+        "faq": [
+          {
+            "q": "Kaip dažnai siunčiami priminimai?",
+            "a": "Pagal numatytuosius nustatymus kas 7 dienas, ne daugiau kaip 3 kartus. Abu nustatymus galite pakeisti skiltyje Nustatymai → Sąskaitos."
+          },
+          {
+            "q": "Ar galiu priminimą išsiųsti rankiniu būdu?",
+            "a": "Taip, iš sąskaitos išsamios informacijos bet kada, net prieš terminą ir Free plane."
+          }
+        ],
+        "details": [
+          {
+            "title": "Kada išsiunčiamas priminimas",
+            "text": [
+              "Kartą per dieną programa ieško išrašytų sąskaitų ir išankstinių sąskaitų, kurių terminas praėjo ir kurios dar nėra visiškai apmokėtos. Pirmasis priminimas išsiunčiamas per pirmąjį patikrinimą po termino, kiti – po jūsų nustatyto tarpo. Numatytasis tarpas – 7 dienos, o daugiausia – 3 priminimai; tarpą galite nustatyti nuo 1 iki 60 dienų, o didžiausią skaičių – nuo 1 iki 10. Pasiūlymams ir kreditinėms sąskaitoms priminimai nesiunčiami, taip pat ir pirkėjams be el. pašto adreso.",
+              "Kiekvienas priminimas rašomas sąskaitos kalba ir jame nurodyta likusi suma, terminas, kintamasis simbolis ir mokėjimo QR kodas su nuoroda į internetinę sąskaitą. Nuo antrojo priminimo tonas griežtesnis. Temą ir tekstą galite perrašyti skiltyje Nustatymai → Laiškai klientams, naudodami kintamuosius, pvz., {reminder_no} ar {remaining}."
+            ]
+          },
+          {
+            "title": "Planai ir rankiniai priminimai",
+            "text": [
+              "Automatiniai priminimai įeina į Start ir aukštesnius planus. Bet kuriame plane, įskaitant Free, priminimą galite išsiųsti rankiniu būdu iš sąskaitos išsamios informacijos, net prieš terminą. Programa praneša apie vėluojančias sąskaitas ir apie kiekvieną išsiųstą priminimą.",
+              "Priminimai nepriskaičiuoja delspinigių ar mokesčių ir siunčiami tik el. paštu. Oficialiam laiškui naudokite nemokamus priminimo ir reikalavimo sumokėti šablonus."
+            ]
+          }
+        ]
+      },
+      "bankMatching": {
+        "name": "Banko mokėjimų priskyrimas",
+        "title": "Automatinis mokėjimų priskyrimas sąskaitoms",
+        "description": "Gauti mokėjimai sąskaitoms priskiriami pagal kintamąjį simbolį ir sumą. Fio, PayPal ir Stripe sinchronizuojami patys; kitiems bankams įkelkite CSV išrašą.",
+        "lead": "Užuot rankomis žymėjusi apmokėtas sąskaitas, programa pati priskiria mokėjimus ir pažymi sąskaitą kaip apmokėtą.",
+        "points": [
+          "Fio, PayPal ir Stripe: mokėjimai atsisiunčiami patys",
+          "Bet kuris kitas bankas: įkelkite CSV išrašą",
+          "Priskyrimas pagal kintamąjį simbolį, sumą ir valiutą",
+          "Daliniai mokėjimai sąskaitoje įrašomi kaip dalinės įmokos",
+          "Nepriskirti mokėjimai lieka priskirti rankiniu būdu"
+        ],
+        "steps": [
+          "Skiltyje Bankas prijunkite Fio, PayPal ar Stripe arba įkelkite CSV išrašą.",
+          "Programa atsisiunčia mokėjimus ir priskiria juos sąskaitoms.",
+          "Peržiūrėkite likusius nepriskirtus mokėjimus ir priskirkite juos rankiniu būdu."
+        ],
+        "faq": [
+          {
+            "q": "Kurie bankai palaikomi?",
+            "a": "Fio – tiesiogiai per jo nemokamą API. Bet kuris kitas bankas – per CSV išrašą: atpažįstame įprastus Čekijos ir Slovakijos bankų eksportus, o užtenka datos, sumos ir valiutos."
+          },
+          {
+            "q": "Ar Billanta gali atlikti mokėjimus iš mano sąskaitos?",
+            "a": "Ne. Fio raktas kuriamas su teise „tik peržiūrėti sąskaitą“, kuri nieko negali išsiųsti. Jį saugome užšifruotą."
+          },
+          {
+            "q": "O jei pirkėjas pamiršta kintamąjį simbolį?",
+            "a": "Mokėjimas lieka nepriskirtas, ir jūs jį sąskaitai priskiriate rankiniu būdu."
+          }
+        ]
+      },
+      "recurring": {
+        "name": "Periodinės sąskaitos",
+        "title": "Periodinės sąskaitos",
+        "description": "Reguliarioms paslaugoms nustatykite periodinę sąskaitą. Kiekvieną datą ji sukuria juodraštį, kurį patikrinate, arba pati išrašo sąskaitą ir išsiunčia ją pirkėjui el. paštu.",
+        "lead": "Nuoma, abonentiniai mokesčiai, svetainės priežiūra – sąskaitos, kurias kas mėnesį siunčiate taip pat. Pasirinkite, ar kiekviena jūsų lauks kaip juodraštis, ar išeis pati.",
+        "points": [
+          "Kas savaitę, kas mėnesį, kas ketvirtį, kas metus arba kas kelis mėnesius",
+          "Du režimai: juodraštis peržiūrai arba automatinis išrašymas ir išsiuntimas",
+          "Kiekviena išrašyta sąskaita gauna kitą jūsų serijos numerį ir sukūrimo dienos datą",
+          "Baigiasi nurodytą dieną, po nustatyto sąskaitų skaičiaus arba kai sustabdote",
+          "Bet kada pristabdykite, tęskite ar ištrinkite; istorijoje matomos visos sukurtos sąskaitos"
+        ],
+        "steps": [
+          "Sukurkite grafiką nuo nulio arba atidarykite sąskaitą ir pasirinkite „Paversti periodine“.",
+          "Pasirinkite intervalą, pradžios datą ir režimą.",
+          "Kiekvieną datą programa sukuria sąskaitą. Juodraščio režimu ją patikrinate ir išsiunčiate patys; automatiniu režimu ji išrašoma ir išsiunčiama pirkėjui el. paštu."
+        ],
+        "faq": [
+          {
+            "q": "Ar galiu pakeisti periodinės sąskaitos sumą?",
+            "a": "Taip, grafiką redaguokite bet kada. Pakeitimas taikomas toliau kuriamoms sąskaitoms; jau sukurtos lieka nepakitusios."
+          },
+          {
+            "q": "Ar kiekviena sąskaita gauna naują numerį?",
+            "a": "Taip, kiekviena išrašyta sąskaita gauna kitą jūsų serijos numerį. Juodraštis numerį gauna, kai jį išrašote."
+          },
+          {
+            "q": "O jei automatinės sąskaitos nepavyksta išsiųsti?",
+            "a": "Jei pirkėjas neturi el. pašto adreso, jūsų prenumerata neaktyvi, automatinį siuntimą įjungęs asmuo nebegali išrašyti sąskaitų arba sąskaitoje yra užšifruotų duomenų, ji lieka juodraščiu, o jūs gaunate pranešimą."
+          },
+          {
+            "q": "Kas nutinka 31-ąją dieną ir po pristabdymo?",
+            "a": "Grafikas, nustatytas 31-ajai dienai, trumpesniais mėnesiais vykdomas paskutinę mėnesio dieną. Po pristabdymo jis tęsiamas nuo kitos datos; praleistos datos vėliau neišrašomos."
+          }
+        ]
+      },
+      "voice": {
+        "name": "Sąskaita balsu",
+        "title": "Sąskaitų kūrimas balsu per Telegram",
+        "description": "Padiktuokite sąskaitą į telefoną. DI balso žinutę paverčia sąskaitos juodraščiu, kurį jums lieka tik peržiūrėti.",
+        "lead": "Esate kelyje ir reikia kam nors išrašyti sąskaitą? Išsiųskite balso žinutę, ir juodraštis jūsų lauks programoje.",
+        "points": [
+          "Balso žinutės per susietą Telegram paskyrą",
+          "DI atpažįsta pirkėjo pavadinimą, eilutes, kiekius ir kainas",
+          "Sukuriamas juodraštis – be jūsų peržiūros niekas neišrašoma ir neišsiunčiama",
+          "Pritaikyta čekų ir slovakų kalbai"
+        ],
+        "steps": [
+          "Savininkas arba administratorius susieja Telegram skiltyje Nustatymai → Telegram ir WhatsApp.",
+          "Išsiųskite botui balso žinutę: kam ir už ką išrašote sąskaitą.",
+          "Atidarykite juodraštį skiltyje Sąskaitos, patikrinkite pirkėją ir eilutes ir išrašykite."
+        ],
+        "faq": [
+          {
+            "q": "Ar sąskaita išeis be mano peržiūros?",
+            "a": "Ne. Balso žinutė visada sukuria tik juodraštį, kurį patvirtinate."
+          },
+          {
+            "q": "Ar reikia kalbėti oficialiai?",
+            "a": "Ne, užtenka įprastos kalbos."
+          },
+          {
+            "q": "Ar balso žinutė naudoja mano DI kreditus?",
+            "a": "Ne. Per Telegram siunčiamos balso žinutės į mėnesio DI kreditų limitą neįskaičiuojamos."
+          }
+        ],
+        "details": [
+          {
+            "title": "Kas nutinka su jūsų balso žinute",
+            "text": [
+              "Botas atsisiunčia įrašą, paverčia jį tekstu ir atrenka tai, ko reikia sąskaitai: pirkėjo pavadinimą, įmonės kodą, jei jį pasakote, eilutes su kiekiu ir vieneto kaina, PVM tarifą, jei jį paminite, valiutą ir pastabą. Jei pasakote įmonės kodą, programa jį patikrina ARES registre.",
+              "Rezultatas – juodraštis jūsų sąskaitų sąraše, pažymėtas peržiūrai, dar be numerio. Jei įmonės kodo registre rasti nepavyksta, juodraštis pažymimas, kad atidžiau jį patikrintumėte. Pasirinkite pirkėją iš kontaktų, įrašykite terminą, patikrinkite sumas ir išrašykite sąskaitą vienu paspaudimu."
+            ]
+          },
+          {
+            "title": "Susiejimas ir limitai",
+            "text": [
+              "Telegram susieti gali tik įmonės savininkas arba administratorius. Programa parodo vienkartinį kodą, galiojantį 30 minučių; mygtukas atidaro botą su jau įrašytu kodu. Susiekite iš privataus pokalbio. Viena Telegram paskyra priklauso vienai įmonei, bet keli kolegos prie tos pačios įmonės gali susieti kiekvienas savo paskyrą.",
+              "Balso žinutė gali būti iki 10 minučių ilgio, o vienas žmogus per valandą gali išsiųsti iki 20 žinučių. Ilgesnės žinutės praleidžiamos."
+            ]
+          },
+          {
+            "title": "Ko ji nedaro",
+            "text": [
+              "Balso kanalas niekada neišrašo, nenumeruoja ir neišsiunčia sąskaitos. Išrašymas visada yra žmogaus paspaudimas programoje. WhatsApp dar neprijungtas; šiuo metu veikia tik Telegram. Botas atsako čekiškai. Jei verčiau norite užsakymo tekstą įrašyti ar įklijuoti, naudokite DI sąskaitos užpildymą sąskaitos formoje."
+            ]
+          }
+        ]
+      },
+      "expenses": {
+        "name": "Išlaidų apskaita",
+        "title": "Išlaidų ir sąnaudų apskaita",
+        "description": "Gautas sąskaitas ir išlaidas registruokite vienoje vietoje ir matykite pajamas, sąnaudas bei apytikslį grynąjį pelną.",
+        "lead": "Išlaidų vieta – šalia sąskaitų. Sekite jas toje pačioje programoje ir matykite tikrąjį savo verslo rezultatą.",
+        "points": [
+          "Gautos sąskaitos ir išlaidos su PVM",
+          "Čekio nuotraukos ar PDF nuskaitymas ir formos užpildymas",
+          "Iki 10 priedų prie vienos išlaidos",
+          "Kategorijos ir filtrai",
+          "Pajamos ir išlaidos apžvalgos puslapyje"
+        ],
+        "steps": [
+          "Pridėkite išlaidą arba įmeskite čekio nuotrauką ar PDF.",
+          "Patikrinkite užpildytą tiekėją, sumą, PVM ir datą ir išsaugokite.",
+          "Išlaida įskaičiuojama į apžvalgas, mokesčių įvertinimą ir eksportus."
+        ],
+        "faq": [
+          {
+            "q": "Ar išlaidos patenka į PVM deklaraciją?",
+            "a": "Taip, išlaidos su PVM įtraukiamos į Čekijos ir Slovakijos PVM deklaracijos ir kontrolinės ataskaitos failus."
+          },
+          {
+            "q": "Ar galiu išlaidas eksportuoti?",
+            "a": "Taip, į CSV, o buhalteriui – ir Pohoda bei Money S3 failuose."
+          }
+        ],
+        "details": [
+          {
+            "title": "Čekių nuskaitymas",
+            "text": [
+              "Įmeskite nuotrauką ar PDF į naujos išlaidos formą. Programa pirmiausia dokumente ieško QR kodo. Jei QR kode yra sąskaitos duomenys, forma užpildoma iš jo, be DI. Kitu atveju DI nuskaito failą (JPEG, PNG, WebP, GIF ar PDF iki 10 MB) ir užpildo tiekėją, įmonės kodą, PVM mokėtojo kodą, dokumento numerį, kintamąjį simbolį, datas, bendrą sumą, PVM tarifą, valiutą ir kategoriją. Niekas neišsaugoma, kol nepatikrinate ir nepaspaudžiate „Išsaugoti“.",
+              "Vienas DI nuskaitymas naudoja vieną DI kreditą. Free plane yra 5 kreditai per mėnesį, Start – 30, Plus – 150, Business – 500; nepavykęs nuskaitymas kreditą grąžina. Su savo DI raktu nuskaitymai kreditų nenaudoja."
+            ]
+          },
+          {
+            "title": "Ką apima išlaida",
+            "text": [
+              "Tiekėją, aprašymą, sumą su vienu PVM tarifu, valiutą, datą, kategoriją, dokumento numerį, kintamąjį simbolį, terminą ir ar ji apmokėta. Yra dešimt kategorijų, pvz., medžiagos, paslaugos, programinė įranga, kelionės, kuras ar nuoma. Galite pridėti iki 10 failų po 5 MB: PDF, paveikslėlius, CSV, TXT ar XML. Čekijos įmonėms išlaidai galima taikyti vidaus atvirkštinį PVM apmokestinimą.",
+              "Išeinantis banko mokėjimas, kuris niekam nepriskirtas, vienu paspaudimu gali tapti išlaida; programa susieja mokėjimą ir pažymi išlaidą kaip apmokėtą."
+            ]
+          },
+          {
+            "title": "Kur patenka išlaidos",
+            "text": [
+              "Išlaidos rodomos apžvalgos puslapyje ir mokesčių įvertinime, išlaidų CSV, Pohoda ir Money S3 failuose kaip gautos sąskaitos bei Čekijos ir Slovakijos PVM failuose. Išlaidų registravimas įeina į kiekvieną planą. Vienai išlaidai – vienas PVM tarifas; čekiui su dviem tarifais reikia dviejų išlaidų. Gauti ISDOC failai neimportuojami."
+            ]
+          }
+        ]
+      },
+      "vat": {
+        "name": "Čekijos PVM deklaracijos EPO portalui",
+        "title": "Čekijos PVM deklaracija, kontrolinė ataskaita ir ES pardavimų sąrašas XML formatu EPO portalui",
+        "description": "Iš jūsų sąskaitų ir išlaidų paruošiame Čekijos PVM deklaracijos, kontrolinės ataskaitos ir ES pardavimų sąrašo XML failus, paruoštus įkelti į EPO mokesčių portalą.",
+        "lead": "Čekijos PVM mokėtojams nereikia perrašinėti skaičių į formas. Atsisiųskite XML ir įkelkite jį į mokesčių portalą.",
+        "points": [
+          "PVM deklaracija (DPHDP3) XML formatu",
+          "Kontrolinė ataskaita (DPHKH1) su visais dokumentais",
+          "ES pardavimų sąrašas (DPHSHV) tiekimams ES",
+          "Kiekvienas failas tikrinamas pagal galiojančią mokesčių administratoriaus XML schemą"
+        ],
+        "steps": [
+          "Laikotarpio metu išrašykite sąskaitas ir registruokite išlaidas.",
+          "Skiltyje Eksportas pasirinkite laikotarpį ir atsisiųskite XML.",
+          "Įkelkite jį į EPO, patikrinkite ir pateikite."
+        ],
+        "faq": [
+          {
+            "q": "Ar programa pateiks deklaraciją už mane?",
+            "a": "Ne. Mes paruošiame failą; įkeliate ir pateikiate jį patys ir už deklaraciją atsakote jūs."
+          },
+          {
+            "q": "Ar tai skirta ir PVM nemokėtojams?",
+            "a": "Nemokėtojams šių failų nereikia; jie gali naudoti metinę pajamų ir išlaidų suvestinę."
+          }
+        ],
+        "details": [
+          {
+            "title": "Kaip paruošiami failai",
+            "text": [
+              "Atidarykite Nustatymai → Eksportas buhalteriui, pasirinkite mėnesinį ar ketvirtinį deklaravimą ir laikotarpį, ir atsisiųskite reikiamą failą. Duomenys imami iš jūsų išrašytų sąskaitų ir užregistruotų išlaidų. Kontrolinėje ataskaitoje dokumentai virš 10 000 CZK pateikiami po vieną, o mažesni sumuojami. ES pardavimų sąrašas sukuriamas tik tada, kai yra ką deklaruoti.",
+              "Kiekvienas failas tikrinamas pagal šiuo metu mokesčių administratoriaus skelbiamą schemą. Jei kažkas netinka, programa praneša ką, taip pat įspėja apie trūkstamus atvirkštinio apmokestinimo kodus ar PVM mokėtojo kodus. Įkelkite failą į EPO portalą, ten patikrinkite ir pateikite. Programa rodo trumpą EPO gidą."
+            ]
+          },
+          {
+            "title": "Slovakija ir identifikuoti asmenys",
+            "text": [
+              "Slovakijos įmonės gauna Slovakijos PVM deklaraciją, kontrolinę ataskaitą ir ES pardavimų sąrašą XML formatu eDane portalui. Identifikuotam asmeniui programa paruošia mėnesinę PVM deklaraciją ir praleidžia kontrolinę ataskaitą, kurios identifikuoti asmenys neteikia."
+            ]
+          },
+          {
+            "title": "Planas ir terminai",
+            "text": [
+              "PVM failai įeina į Plus ir aukštesnius planus. Free ir Start planuose vieną deklaraciją galite atsisiųsti išbandymui, o kitas įsigyti po 49 CZK. Čekijos ir Slovakijos PVM mokėtojai ir identifikuoti asmenys likus kelioms dienoms iki termino ir tą pačią dieną gauna priminimą el. paštu ir programoje.",
+              "Programa nieko nepateikia į EPO, eDane ar duomenų dėžutę. Failą įkeliate ir pateikiate patys ir už deklaraciją atsakote jūs."
+            ]
+          }
+        ]
+      },
+      "accounting": {
+        "name": "Eksportas buhalteriui",
+        "title": "Sąskaitų eksportas į Pohoda, Money S3 ir CSV buhalteriui",
+        "description": "Eksportuokite sąskaitas kaip Pohoda ar Money S3 XML, CSV Excel programai ir metinę pajamų bei išlaidų suvestinę.",
+        "lead": "Buhalteriui nieko nereikia perrašinėti. Nusiųskite failą, kurį importuoja jo programa.",
+        "points": [
+          "Pohoda ir Money S3 XML su išrašytomis sąskaitomis ir išlaidomis",
+          "Sąskaitų ir išlaidų CSV Excel ar kitoms priemonėms",
+          "Filtras pagal išrašymo arba apmokestinimo datą, valiutą ir dokumento tipą",
+          "Buhalterio vaidmuo su atskiromis vietomis kiekviename plane"
+        ],
+        "steps": [
+          "Atidarykite Nustatymai → Eksportas buhalteriui ir pasirinkite mėnesį arba datų intervalą.",
+          "Pasirinkite formatą – Pohoda XML, Money S3 XML arba CSV.",
+          "Nusiųskite failą buhalteriui arba pakvieskite jį eksportuoti pačiam."
+        ],
+        "faq": [
+          {
+            "q": "Ar palaikote kitas apskaitos programas be Pohoda?",
+            "a": "Money S3 taip pat gauna savo XML. Dauguma kitų programų importuoja CSV, o kiekvieną sąskaitą galima atsisiųsti ir ISDOC formatu."
+          },
+          {
+            "q": "Kaip perskaičiuojamos užsienio valiutos?",
+            "a": "Čekijos įmonių ataskaitose sąskaitos užsienio valiuta perskaičiuojamos Čekijos nacionalinio banko kursu."
+          }
+        ],
+        "details": [
+          {
+            "title": "Ką apima kiekvienas failas",
+            "text": [
+              "Sąskaitų CSV pateikia laikotarpio išrašytus dokumentus; juos galite datuoti pagal išrašymo arba apmokestinimo datą ir filtruoti pagal valiutą, kalbą, pirkėją, dokumento tipą ir būseną. Išlaidų CSV apima datą, tiekėją, įmonės kodą, dokumento numerį, kintamąjį simbolį, aprašymą, kategoriją, sumą, PVM tarifą, valiutą, terminą ir mokėjimą.",
+              "Pohoda ir Money S3 failai – XML tokiu formatu, kokį importuoja kiekviena programa. Juose yra išrašyti dokumentai ir jūsų išlaidos kaip gautos sąskaitos, todėl buhalteris visą laikotarpį įkelia vienu kartu."
+            ]
+          },
+          {
+            "title": "Planai ir šalys",
+            "text": [
+              "CSV failai nemokami kiekviename plane. Pohoda ir Money S3 įeina į Start ir aukštesnius planus; Free plane gaunate vieną tokį eksportą per mėnesį ir dar vieną galite įsigyti už 19 CZK. Pohoda ir Money S3 skirti Čekijos ir Slovakijos įmonėms; CSV veikia visur.",
+              "Užuot siuntę failus, galite pakviesti buhalterį į komandą. Kiekviename plane be įtrauktų naudotojų yra vietos 2 buhalteriams, o buhalteris eksportą gali atlikti pats."
+            ]
+          },
+          {
+            "title": "Ko jis nedaro",
+            "text": [
+              "Programa duomenų į Pohoda ar Money nesiunčia; failą importuoja buhalteris. ISDOC atsisiunčiamas kiekvienai sąskaitai atskirai, o ne visam laikotarpiui. Visą duomenų kopiją rasite skiltyje Nustatymai → Atsarginės kopijos."
+            ]
+          }
+        ]
+      },
+      "partialPayments": {
+        "name": "Daliniai mokėjimai",
+        "title": "Daliniai mokėjimai ir įmokos",
+        "description": "Registruokite dalines įmokas pagal sąskaitą ir visada matykite, kiek sumokėta ir kiek liko.",
+        "lead": "Ne kiekviena sąskaita apmokama iš karto. Sekite įmokas ir stebėkite likutį.",
+        "points": [
+          "Keli mokėjimai vienai sąskaitai – suma arba procentais",
+          "Likusi suma PDF dokumente, sąrašuose ir internetinėje nuorodoje",
+          "QR mokėjimas prašo tik likučio",
+          "Sąskaita pažymima kaip apmokėta, kai gaunama visa suma"
+        ],
+        "steps": [
+          "Atidarykite sąskaitą, pasirinkite „Pažymėti kaip apmokėtą“ ir įveskite gautą dalį.",
+          "Programa ją prideda prie anksčiau sumokėtos sumos ir parodo likutį.",
+          "Kai gaunama visa suma, sąskaita pažymima kaip apmokėta."
+        ],
+        "faq": [
+          {
+            "q": "Ar daliniai mokėjimai priskiriami ir iš išrašų?",
+            "a": "Automatinis priskyrimas susieja tik mokėjimą, lygų likusiai sumai. Mažesnis mokėjimas laukia banko puslapyje, o kai jį priskiriate rankiniu būdu, jis įrašomas kaip dalinis mokėjimas."
+          },
+          {
+            "q": "Ar po dalinio mokėjimo priminimai tęsiasi?",
+            "a": "Taip, sąskaita lieka neapmokėta, kol gaunama visa suma, o priminime prašoma likusios sumos."
+          }
+        ],
+        "details": [
+          {
+            "title": "Kaip įrašoma dalinė įmoka",
+            "text": [
+              "Sąskaitos išsamioje informacijoje pasirinkite „Pažymėti kaip apmokėtą“, tada „Dalinis mokėjimas“ ir įveskite sumą arba, jei patogiau, procentą nuo bendros sumos. Programa kiekvieną mokėjimą prideda prie iki šiol sumokėtos sumos. Iš dalies apmokėta sąskaita lieka neapmokėta; sąskaitų sąraše galite filtruoti neapmokėtas, iš dalies apmokėtas ar visiškai apmokėtas sąskaitas. Kai suma pasiekia bendrą sumą, sąskaita pati tampa apmokėta.",
+              "Iš banko automatinis priskyrimas susieja mokėjimą tik tada, kai jis lygus likusiai sumai. Mažesnis mokėjimas jūsų laukia banko puslapyje; kai jį rankiniu būdu priskiriate sąskaitai, jis įrašomas kaip dalinė įmoka."
+            ]
+          },
+          {
+            "title": "Kur rodomas likutis",
+            "text": [
+              "PDF dokumente nurodyta, kiek liko sumokėti, o mokėjimo QR kodas prašo tik šios sumos. Priminimuose nurodoma likusi suma, klientų portale rodomas likutis, o mokėjimas kortele internetinėje sąskaitoje siūlomas tik likusiai daliai. El. laiškų tekstuose galite naudoti kintamuosius {paid} ir {remaining}."
+            ]
+          },
+          {
+            "title": "Apribojimai",
+            "text": [
+              "Programa saugo bendrą sumokėtą sumą, o ne atskirų mokėjimų su datomis sąrašą; kiekviena dalinė įmoka įrašoma į audito žurnalą. Jei pirkėjas sumoka daugiau nei bendra suma, sąskaita pažymima kaip apmokėta, o permoka niekur neįrašoma, todėl grąžinimas ar kreditas – jūsų rūpestis. Daliniai mokėjimai veikia kiekviename plane."
+            ]
+          }
+        ]
+      },
+      "integrations": {
+        "name": "API, webhook'ai ir kalendorius",
+        "title": "API, Discord ir Slack webhook'ai, RSS ir iCal",
+        "description": "Sujunkite sąskaitų išrašymą su kitomis priemonėmis: REST API su raktais, webhook'ai į Discord, Slack ir jūsų sistemas, sąskaitų RSS srautas ir terminai jūsų kalendoriuje.",
+        "lead": "Siųskite pranešimus į komandos pokalbį, o terminus – į kalendorių.",
+        "points": [
+          "REST API su savais raktais: tik skaitymas, skaitymas ir rašymas arba užsakymų sąskaitų išrašymas",
+          "Webhook'ai 13 įvykių, pvz., apmokėta, peržiūrėta ar vėluoja – Discord, Slack arba pasirašytas JSON",
+          "MCP serveris DI asistentams, tokiems kaip Claude ar Cursor",
+          "iCal terminų kalendorius Google, Apple ir Outlook",
+          "Išrašytų sąskaitų RSS srautas"
+        ],
+        "steps": [
+          "Webhook'ai, RSS ir kalendorius yra skiltyje Nustatymai → Integracijos.",
+          "API raktą sukurkite skiltyje Nustatymai → API raktai.",
+          "Webhook'ui pasirinkite įvykius, apie kuriuos norite sužinoti."
+        ],
+        "faq": [
+          {
+            "q": "Kaip patikrinti, ar webhook'as tikrai iš jūsų?",
+            "a": "JSON webhook'uose yra HMAC antraštė X-Billanta-Signature, pasirašyta nustatymuose rodoma slaptąja reikšme."
+          },
+          {
+            "q": "Ar kalendorius viešas?",
+            "a": "Nuorodoje yra slaptas raktas, kurį žino tik tie, kam ją davėte, ir jį galite bet kada pakeisti."
+          }
+        ],
+        "details": [
+          {
+            "title": "API raktai ir ką jie gali",
+            "text": [
+              "Savininkas arba administratorius sukuria raktą skiltyje Nustatymai → API raktai ir pasirenka prieigą: tik skaitymas, skaitymas ir rašymas arba skaitymas, rašymas ir užsakymų sąskaitų išrašymas. Visas raktas parodomas tik kartą; programa saugo tik jo pirštų atspaudą, o atšaukti jį galite bet kada. Siųskite jį Authorization antraštėje kaip Bearer raktą.",
+              "Su raktu galite skaityti ir kurti sąskaitas bei juodraščius, žymėti jas apmokėtomis, naudoti sąskaitų šablonus ir registruoti projektus bei laiką. Raktas negali išrašyti ar išsiųsti sąskaitų arba atsisiųsti PDF; vienintelė išimtis – sąskaitų išrašymas parduotuvės užsakymams, kuriam reikia atskiro leidimo ir kuris neviršija jūsų nustatytų dienos limitų. Užsakymas, neišlaikęs patikros, išsaugomas kaip juodraštis jūsų peržiūrai."
+            ]
+          },
+          {
+            "title": "Webhook'ai, kalendorius ir RSS",
+            "text": [
+              "Skiltyje Nustatymai → Integracijos galite pridėti iki 10 webhook'ų. Programa atpažįsta Discord ir Slack adresus ir suformatuoja jiems pranešimą; kiti adresai gauna JSON, pasirašytą X-Billanta-Signature antrašte. Pasirinkite įvykius, pvz., sąskaita apmokėta, peržiūrėta, vėluoja, išsiųstas priminimas, banko importas ar PVM terminas, ir išsiųskite bandomąjį pranešimą. Pristatyti bandoma vieną kartą, be pakartojimų.",
+              "Kalendoriaus ir RSS adresuose yra jūsų slaptas raktas. Kalendoriuje yra neapmokėtų sąskaitų ir gautų sąskaitų terminai, o Čekijos ir Slovakijos įmonėms – ir ateinančių metų mokesčių terminai."
+            ]
+          },
+          {
+            "title": "DI asistentai ir limitai",
+            "text": [
+              "MCP serveris leidžia DI asistentui skaityti jūsų sąskaitas, kontaktus, išlaidas ir banko mokėjimus bei kurti kontaktus, išlaidas ir sąskaitų juodraščius. Jis niekada nieko neišrašo, neišsiunčia ir netrina. Nustatymo žingsniai – skiltyje Nustatymai → API raktai.",
+              "API raktai ir webhook'ai įeina į Start ir aukštesnius planus. API užklausų per mėnesį: Start – 1 000, Plus – 10 000, Business – 50 000; dar 10 000 kainuoja 49 CZK ir nepasibaigia. Kalendorius ir RSS veikia kiekviename plane."
+            ]
+          }
+        ]
+      },
+      "migration": {
+        "name": "Perėjimas iš kitos sistemos",
+        "title": "Perėjimas iš BitFaktura, Fakturoid, iDoklad ar Excel",
+        "description": "Perkelkite kontaktus ir visą sąskaitų istoriją iš kitos sąskaitų sistemos ar Excel. Peržiūra prieš išsaugant, jokių el. laiškų, numeracija tęsiasi.",
+        "lead": "Pradėti iš naujo nereiškia prarasti istoriją. Užtenka CSV eksporto iš senos sistemos.",
+        "points": [
+          "Kontaktų ir išrašytų sąskaitų importas iš CSV",
+          "Iš BitFaktura ir Fakturoid tiesiai per API: sąskaitos, adresų knyga ir originalūs PDF",
+          "Fakturoid, iDoklad, faktorio, Invoice Ninja ar jūsų lentelės stulpeliai atpažįstami automatiškai",
+          "Peržiūra su sąskaitų skaičiumi, laikotarpiu ir sumomis prieš išsaugant",
+          "Kelių eilučių sąskaitos, išankstinės ir kreditinės sąskaitos",
+          "Niekas neišsiunčiama, o importuotoms sąskaitoms priminimai nesiunčiami",
+          "Numeracija tęsiama nuo paskutinio importuoto numerio"
+        ],
+        "steps": [
+          "Eksportuokite kontaktus ir sąskaitas iš senos sistemos į CSV.",
+          "Įkelkite failus skiltyje Nustatymai → Perėjimas iš kitos sistemos.",
+          "Patikrinkite peržiūrą ir patvirtinkite importą."
+        ],
+        "faq": [
+          {
+            "q": "O jei importą paleisiu du kartus?",
+            "a": "Sąskaitos, kurių numerį jau turite, praleidžiamos, todėl importą galite saugiai pakartoti, pvz., su atnaujintu failu."
+          },
+          {
+            "q": "Ar mano klientai pastebės importą?",
+            "a": "Ne. Importuotos sąskaitos išsaugomos kaip jau išrašytos; jokie el. laiškai ar priminimai nesiunčiami."
+          },
+          {
+            "q": "Ar pirmiausia turiu įkelti kontaktus?",
+            "a": "Ne. Sąskaitų importas sukuria pirkėjus, kurių dar neturite. Atskiras kontaktų importas naudingas klientams, kuriems dar neišrašėte sąskaitų."
+          }
+        ]
+      },
+      "quotes": {
+        "name": "Pasiūlymai ir išankstinės sąskaitos",
+        "title": "Pasiūlymai ir išankstinės sąskaitos",
+        "description": "Išsiųskite pasiūlymą, leiskite klientui jį priimti internetu ir vienu paspaudimu paverskite jį išankstine arba galutine sąskaita. Atskiros numeracijos serijos kiekvienam dokumento tipui.",
+        "lead": "Nuo pasiūlymo iki avanso ir galutinės sąskaitos – nieko neperrašinėjant.",
+        "points": [
+          "Pasiūlymai, išankstinės sąskaitos, sąskaitos ir kreditinės sąskaitos",
+          "Klientas pasiūlymą priima arba atmeta internetu, su pastaba",
+          "Pasiūlymą vienu paspaudimu paverskite išankstine sąskaita ar sąskaita",
+          "Sąskaita po apmokėtos išankstinės sąskaitos išrašoma kaip padengta avansu",
+          "Atskiros numeracijos serijos: ZF išankstinėms, OD kreditinėms, NA pasiūlymams"
+        ],
+        "steps": [
+          "Sukurkite pasiūlymą ir nusiųskite klientui nuorodą.",
+          "Klientas jį priima, o jūs gaunate pranešimą.",
+          "Iš pasiūlymo vienu paspaudimu išrašykite išankstinę sąskaitą ar sąskaitą."
+        ],
+        "faq": [
+          {
+            "q": "Ar išankstinė sąskaita yra mokesčių dokumentas?",
+            "a": "Ne. Mokesčių dokumentas yra sąskaita, išrašyta sumokėjus avansą, kurią programa paruošia iš apmokėtos išankstinės sąskaitos."
+          },
+          {
+            "q": "Ar klientui reikia paskyros, kad priimtų pasiūlymą?",
+            "a": "Ne. Užtenka nuorodos, kurią jam išsiunčiate el. paštu."
+          }
+        ]
+      },
+      "currencies": {
+        "name": "Sąskaitos užsienio valiuta",
+        "title": "Sąskaitos eurais ir kitomis valiutomis pagal oficialius kursus",
+        "description": "Išrašykite sąskaitas EUR, USD ir kitomis valiutomis. Tiekimo dienos valiutos kursas įrašomas pats, o PVM perskaičiuojamas į jūsų nacionalinę valiutą: Čekijos įmonėms – Čekijos nacionalinio banko kursu, kitoms – Europos centrinio banko kursu.",
+        "lead": "Užsienio klientai moka savo valiuta, o jūsų PVM teisingas jūsų nacionaline valiuta.",
+        "points": [
+          "Sąskaitos eurais, doleriais ir kitomis valiutomis",
+          "Apmokestinamojo tiekimo dienos kursas įrašomas išrašant: Čekijos įmonėms ČNB, kitoms ECB",
+          "Kursą galima pakoreguoti rankiniu būdu",
+          "Sumos PVM deklaracijoms ir ataskaitoms perskaičiuojamos į nacionalinę valiutą",
+          "Sąskaitoje rodoma banko sąskaita sąskaitos valiuta",
+          "Atvirkštinis apmokestinimas užsienio PVM mokėtojams"
+        ],
+        "steps": [
+          "Sąskaitoje pasirinkite valiutą.",
+          "Valiutos kursas įrašomas išrašant sąskaitą.",
+          "PVM eksportas ir ataskaitos sumas perskaičiuoja į jūsų nacionalinę valiutą."
+        ],
+        "faq": [
+          {
+            "q": "Koks kursas naudojamas?",
+            "a": "Čekijos įmonei – ČNB kursas apmokestinamojo tiekimo dienai; jei tuo metu jo įkelti nepavyksta, jis įrašomas per PVM eksportą. Slovakijos ir kitų šalių įmonėms – Europos centrinio banko orientacinis kursas. Kursą visada galite pakeisti rankiniu būdu."
+          },
+          {
+            "q": "Ar galiu turėti sąskaitą eurais?",
+            "a": "Taip. Įmonės nustatymuose pridėkite kelias banko sąskaitas; sąskaitos valiutą atitinkanti banko sąskaita parenkama automatiškai."
+          }
+        ]
+      },
+      "team": {
+        "name": "Komanda ir vaidmenys",
+        "title": "Sąskaitų išrašymas komandoms ir buhalteriams",
+        "description": "Pakvieskite kolegas ir buhalterį. Savininko, administratoriaus, buhalterio ir stebėtojo vaidmenys, teisės pagal sritis ir kelios įmonės su vienu prisijungimu.",
+        "lead": "Kiekvienas mato ir keičia tik tai, ką turi.",
+        "points": [
+          "Kvietimai el. paštu kolegoms ir išorės buhalteriams",
+          "Savininko, administratoriaus, buhalterio ir stebėtojo vaidmenys",
+          "Skaitymo ar rašymo prieiga pagal sritį: sąskaitos, kontaktai, išlaidos, bankas, ataskaitos, projektai ir periodinės sąskaitos",
+          "Kelios įmonės su vienu prisijungimu",
+          "Įmonės nustatymai ir API raktai – savininkams ir administratoriams, nebent jie juos kam nors suteikia"
+        ],
+        "steps": [
+          "Išsiųskite kvietimą skiltyje Nustatymai → Komanda.",
+          "Kolega jį priima ir prisijungia.",
+          "Jei reikia, pakoreguokite jo teises."
+        ],
+        "faq": [
+          {
+            "q": "Ar buhalteris gali tik skaityti?",
+            "a": "Taip. Suteikite jam stebėtojo vaidmenį arba atskiras sritis nustatykite tik skaitymui. Atminkite, kad buhalterio vaidmuo pagal numatytuosius nustatymus gali redaguoti."
+          },
+          {
+            "q": "Ar moku už kiekvieną naudotoją?",
+            "a": "Kiekvienas planas apima tam tikrą žmonių skaičių: Free ir Start – 1, Plus – 3, Business – 10, ir bet kuriame plane papildomai iki 2 buhalterių. Papildomų naudotojų galima įsigyti Plus ir Business planuose."
+          }
+        ],
+        "details": [
+          {
+            "title": "Keturi vaidmenys",
+            "text": [
+              "Savininkas gali viską ir negali būti pašalintas. Administratorius taip pat gali viską, įskaitant žmonių kvietimą ir įmonės nustatymų keitimą. Buhalteris pagal numatytuosius nustatymus gali redaguoti sąskaitas, kontaktus, išlaidas, banko mokėjimus ir eksportus, o nustatymus tik skaityti. Stebėtojas mato viską ir nieko nekeičia.",
+              "Kiekvienam žmogui galite nustatyti daugiau: kiekvienai sričiai – jokios prieigos, skaitymą ar rašymą, leisti ar drausti atskirus veiksmus, pvz., išrašymą, siuntimą, anuliavimą ar išlaidų tvirtinimą, ir apriboti, kuriuos įrašus jis mato – visos įmonės, visus, bet redaguoti tik savo, arba tik savo. Paruošti šablonai, pvz., „Sąskaitų išrašytojas“, „Išlaidų asistentas“ ar „Mokesčių konsultantas“, tai užpildo už jus."
+            ]
+          },
+          {
+            "title": "Kiek žmonių galite pridėti",
+            "text": [
+              "Žmonių skaičius priklauso nuo plano, įskaitant savininką: Free – 1, Start – 1, Plus – 3, Business – 10. Kiekviename plane papildomai galite pridėti iki 2 buhalterių. Plus ir Business planuose galite įsigyti papildomų naudotojų. Perėjus į žemesnį planą niekas nepašalinamas; programa tik nebeleidžia naujų kvietimų."
+            ]
+          },
+          {
+            "title": "Kvietimai ir saugumas",
+            "text": [
+              "Kvietimas galioja 7 dienas. Kolega mato, kuriai įmonei ir kokiam vaidmeniui jis skirtas, ir turi prisijungti tuo pačiu el. pašto adresu, kuriuo kvietimas išsiųstas. Kieno nors prieigos išplėtimui reikia naujo patvirtinimo slaptažodžiu, autentifikavimo kodu arba prieigos raktu. Kvietimai ir vaidmenų pakeitimai įrašomi į audito žurnalą."
+            ]
+          }
+        ]
+      },
+      "bankSync": {
+        "name": "Banko ir PayPal sinchronizavimas",
+        "title": "Automatinis mokėjimų atsisiuntimas iš banko ir PayPal",
+        "description": "Prijunkite Fio, PayPal ar Stripe, ir gaunami mokėjimai patys atsisiunčiami ir priskiriami sąskaitoms. Jokių išrašų eksportavimo ar įkėlimo.",
+        "lead": "Fio savo klientams siūlo nemokamą API. Sukurkite tik skaitymo raktą ir įklijuokite jį į Billanta.",
+        "points": [
+          "Gaunami mokėjimai atsisiunčiami kas valandą arba iš karto mygtuku „Sinchronizuoti dabar“",
+          "Tik peržiūros raktas, saugomas užšifruotas ir daugiau nerodomas",
+          "Priskirtos sąskaitos pažymimos kaip apmokėtos, o jūs gaunate pranešimą",
+          "Kiekvienas mokėjimas atsisiunčiamas tik kartą, net jei laikotarpiai persidengia",
+          "Sąskaitą bet kada pristabdykite ar atjunkite",
+          "PayPal per Transaction Search API, įskaitant jo išskaičiuotą mokestį, įrašytą sąskaitoje"
+        ],
+        "steps": [
+          "Fio internetinėje bankininkystėje atidarykite Nustatymai → API ir pridėkite raktą „tik peržiūrėti sąskaitą“.",
+          "Billanta programoje eikite į Bankas, spauskite „Prijungti banką“, pasirinkite Fio banka ir įklijuokite raktą.",
+          "Nuo tol mokėjimai atsisiunčiami ir priskiriami patys."
+        ],
+        "faq": [
+          {
+            "q": "Kiek tai kainuoja?",
+            "a": "Fio API jo klientams nemokamas, o prijungimas yra Billanta dalis."
+          },
+          {
+            "q": "Kiek seniai mokėjimai atsisiunčiami?",
+            "a": "Pirmą kartą – paskutinių 30 dienų, vėliau visada nuo ankstesnio atsisiuntimo."
+          },
+          {
+            "q": "O kiti bankai?",
+            "a": "Skiltyje Bankas įkelkite CSV išrašą. Atpažįstame įprastus Čekijos ir Slovakijos bankų eksportus, o kitiems bankams užtenka datos, sumos ir valiutos."
+          },
+          {
+            "q": "O PayPal mokėjimai?",
+            "a": "Skiltyje Bankas spauskite „Prijungti banką“, pasirinkite PayPal ir įklijuokite savo REST programos Client ID ir Secret su įjungta Transaction search funkcija. Gauti mokėjimai priskiriami pagal sąskaitos numerį arba kintamąjį simbolį ir sumą, o PayPal mokestis įrašomas sąskaitoje. PayPal operacijas skelbia iki 3 valandų vėluodamas."
+          }
+        ]
+      },
+      "paymentMethods": {
+        "name": "Savi mokėjimo būdai",
+        "title": "Savi mokėjimo būdai sąskaitose",
+        "description": "Be banko pavedimo, grynųjų, kortelės ir išperkamojo mokesčio pridėkite savų mokėjimo būdų, pvz., PayPal ar mokėjimų platformą, su instrukcijomis, kaip sumokėti.",
+        "lead": "Pirkėjas tiksliai mato, kaip sumokėti, o jums nereikia kaskart perrašinėti instrukcijų.",
+        "points": [
+          "Pavedimas, grynieji, kortelė, išperkamasis mokestis ir „kita“ visada prieinami",
+          "Savas būdas turi pavadinimą, elgseną (kaip pavedimas, grynieji…) ir instrukcijas",
+          "Instrukcijos spausdinamos dokumente po eilutėmis",
+          "Instrukcijose veikia kintamieji, pvz., {amount} ar {number}",
+          "Paruošti šablonai, iš kurių galite rinktis"
+        ],
+        "steps": [
+          "Skiltyje Nustatymai → Mokėjimo būdai pridėkite savo būdą arba pasirinkite šabloną.",
+          "Sąskaitos formoje pasirinkite jį kaip mokėjimo būdą.",
+          "Instrukcijos išspausdinamos sąskaitoje, o ten jas dar galite redaguoti."
+        ],
+        "faq": [
+          {
+            "q": "Ar Billanta gali priimti mokėjimus kortele?",
+            "a": "Taip. Prijungus savo Stripe paskyrą, kiekviena sąskaita gauna mygtuką „Mokėti kortele“, o apmokėta sąskaita pažymima pati, įskaitant mokestį. PayPal mokėjimai priskiriami, kai prijungiate PayPal skiltyje Bankas. Kiekvienoje sąskaitoje taip pat yra QR mokėjimas."
+          },
+          {
+            "q": "Kas gali keisti mokėjimo būdus?",
+            "a": "Įmonės savininkas arba administratorius."
+          }
+        ]
+      },
+      "publicProfile": {
+        "name": "Viešas įmonės profilis",
+        "title": "Viešas įmonės profilis jūsų adresu",
+        "description": "Paprastas viešas jūsų verslo puslapis: ką darote, kiek tai kainuoja ir kaip su jumis susisiekti. Įdėkite nuorodą į el. laiško parašą, sąskaitas ar socialinius tinklus.",
+        "lead": "Vizitinė kortelė internete be svetainės kūrimo. Įjunkite, užpildykite, pasidalykite nuoroda.",
+        "points": [
+          "Savas profilio adresas su tiesiogine patikra, ar jis laisvas",
+          "Aprašymas, iki 12 paslaugų su kainomis ir kontaktai",
+          "Pasirinktinė kontaktų forma ir užsakymai, gaunami kaip juodraščiai",
+          "Išjungtas profilis paslepiamas, o jo nustatymai lieka išsaugoti"
+        ],
+        "steps": [
+          "Skiltyje Nustatymai → Viešas profilis pasirinkite adresą.",
+          "Užpildykite aprašymą, paslaugas ir kontaktus.",
+          "Paskelbkite profilį ir nukopijuokite nuorodą."
+        ],
+        "faq": [
+          {
+            "q": "Kas nutinka senam adresui po pakeitimo?",
+            "a": "Jis nustoja veikti. Pasidalykite nauju adresu iš naujo."
+          },
+          {
+            "q": "Ar mano sąskaitos matomos profilyje?",
+            "a": "Ne. Profilyje rodoma tai, ką į jį įrašote, ir įmonės duomenys, kuriuos pasirenkate rodyti. Sąskaitų ir banko rekvizitų jame niekada nėra."
+          }
+        ],
+        "details": [
+          {
+            "title": "Ką rodo profilis",
+            "text": [
+              "Profilis turi savo adresą Billanta svetainėje, pvz., /p/jusu-vardas. Adresą pasirinkite skiltyje Nustatymai → Viešas profilis: nuo 3 iki 40 simbolių, mažosios raidės, skaitmenys ir brūkšneliai. Programa iš karto patikrina, ar jis laisvas.",
+              "Parašykite trumpą šūkį ir tekstą apie savo verslą ir pridėkite iki 12 paslaugų su aprašymu ir kaina – tekstu („nuo 500 CZK“) arba vieneto kaina. Be to, profilyje gali būti rodomas įmonės pavadinimas, logotipas, įmonės kodas ir PVM mokėtojo kodas, adresas, el. paštas, svetainė ir telefonas. Jūs sprendžiate, kurie duomenys rodomi; telefonas paslėptas, kol jo neįjungiate. Banko rekvizitai niekada nerodomi."
+            ]
+          },
+          {
+            "title": "Kontaktų forma ir užsakymai",
+            "text": [
+              "Mygtukas „Prašyti pasiūlymo“ atidaro lankytojo el. paštą su jau įrašytu jūsų adresu. Taip pat galite įjungti kontaktų formą; žinutės ateina kaip pranešimai programoje. Įjungus užsakymus, lankytojas pasirenka jūsų paslaugas, užpildo savo duomenis (čia veikia ir įmonės kodo paieška) ir išsiunčia užsakymą. Jis patenka į jūsų sąskaitas kaip juodraštis peržiūrai; niekas neišrašoma ir neišsiunčiama automatiškai. Jei norite išankstinio apmokėjimo, po užsakymo lankytojas mato jūsų mokėjimo duomenis su QR kodu.",
+              "Kiekvienas lankytojas per valandą gali išsiųsti ne daugiau kaip 5 žinutes ar užsakymus. Užpildę veiklos sritį ir miestą, galite atsirasti ir Billanta verslų kataloge. Pakeitimai profilyje matomi maždaug per minutę."
+            ]
+          }
+        ]
+      },
+      "backups": {
+        "name": "Duomenų atsarginės kopijos",
+        "title": "Automatinės atsarginės kopijos į jūsų saugyklą",
+        "description": "Jūsų įmonės duomenys reguliariai eksportuojami į jūsų serverį per SFTP, į Google Drive arba į webhook – pasirinktinai užšifruoti jūsų raktu. Visą duomenų bazę taip pat galite atsisiųsti bet kada.",
+        "lead": "Visada turite savo sąskaitų ir išlaidų kopiją, nepriklausomą nuo mūsų.",
+        "points": [
+          "Jūsų serveris, NAS ar prieglobos paslauga per SFTP su SSH raktu",
+          "Atsarginės kopijos šifruojamos age įrankiu jūsų raktu ar slaptafraze",
+          "Google Drive: programa mato tik savo sukurtus failus",
+          "Webhook: atsarginę kopiją siunčiame į jūsų serverį, pasirašytą",
+          "Visos duomenų bazės atsisiuntimas rankiniu būdu SQLite failu",
+          "Atskiras grafikas kiekvienai paskirties vietai"
+        ],
+        "steps": [
+          "Skiltyje Nustatymai → Atsarginės kopijos pridėkite paskirties vietą.",
+          "Pasirinkite, kaip dažnai daroma atsarginė kopija.",
+          "Atsarginės kopijos išsaugomos automatiškai, o jų būseną matote apžvalgoje."
+        ],
+        "faq": [
+          {
+            "q": "Ar atsarginės kopijos nemokamos?",
+            "a": "Rankinis atsisiuntimas ir išsaugojimas į savo saugyklą prieinami ir nemokamame plane."
+          },
+          {
+            "q": "Kam daryti atsargines kopijas?",
+            "a": "Kopija jūsų pusėje – tai apsauga nuo sutrikimo ar paslaugos nutraukimo. Rekomenduojame ją palikti įjungtą."
+          },
+          {
+            "q": "Ar mano duomenys gali likti tik pas mane?",
+            "a": "Siųskite atsargines kopijas į savo SFTP serverį ir šifruokite jas raktu, kurį turite tik jūs – niekas kitas failo perskaityti negalės. Atidarykite jį standartiniu age įrankiu, o SQLite duomenų bazę – bet kuria peržiūros programa."
+          }
+        ]
+      },
+      "templates": {
+        "name": "Šablonai ir masinis išrašymas",
+        "title": "Sąskaitų šablonai ir masinis išrašymas",
+        "description": "Išsaugokite sąskaitą kaip šabloną ir naudokite ją vienu paspaudimu – po vieną arba masiškai iki 200 pirkėjų.",
+        "lead": "Abonentinius mokesčius, nario mokesčius ar nuomą išrašykite visiems iš karto. Kiekvienas pirkėjas gauna savo dokumentą.",
+        "points": [
+          "Šablonas iš bet kurio dokumento per „Išsaugoti kaip šabloną“",
+          "Paruoštų šablonų galerija, pvz., išankstinė sąskaita ar nuoma",
+          "Vieno šablono masinis išrašymas iki 200 pasirinktų pirkėjų",
+          "Juodraščiai peržiūrai arba iš karto išrašyti su jūsų serijos numeriais"
+        ],
+        "steps": [
+          "Atidarykite sąskaitą ir pasirinkite „Išsaugoti kaip šabloną“ arba pasirinkite paruoštą šabloną.",
+          "Skiltyje „Masinis išrašymas“ pasirinkite šabloną, pirkėjus ir išrašymo datą.",
+          "Kiekvienam pirkėjui gaunate juodraštį arba išrašytus dokumentus, jei pažymite „Išrašyti iš karto“."
+        ],
+        "faq": [
+          {
+            "q": "Kuo tai skiriasi nuo periodinių sąskaitų?",
+            "a": "Periodinė sąskaita vykdoma pagal grafiką ir sukuria juodraštį arba pati išrašo ir išsiunčia sąskaitą. Šabloną naudojate, kada norite, vienam ar daugeliui pirkėjų iš karto."
+          }
+        ],
+        "details": [
+          {
+            "title": "Ką įsimena šablonas",
+            "text": [
+              "Šablonas išsaugo dokumento tipą (sąskaita, išankstinė sąskaita, kreditinė sąskaita ar pasiūlymas), pirkėją, jei norite jį užfiksuoti, valiutą, mokėjimo terminą dienomis, mokėjimo būdą, tekstus virš ir po eilutėmis ir iki 200 eilučių su kiekiu, mato vienetu, kaina, PVM tarifu ir nuolaida. Dažniausiai naudojami šablonai rodomi pirmi.",
+              "Paruošti šablonai apima valandinį darbą, mėnesinį abonentinį mokestį, prekių pardavimą, išankstinę sąskaitą, pasiūlymą ir nuomą. Pasirinkite vieną, pakeiskite, ką reikia, ir išsaugokite kaip savo."
+            ]
+          },
+          {
+            "title": "Masinis išrašymas žingsnis po žingsnio",
+            "text": [
+              "Atidarykite Sąskaitos → Masinis išrašymas, pasirinkite šabloną ir pažymėkite pirkėjus iš kontaktų. Ilgiems sąrašams padeda paieška ir „Pažymėti visus“; vienu kartu – iki 200 pirkėjų. Nustatykite vieną išrašymo datą visiems; terminas – išrašymo data plius šablono mokėjimo terminas. Pagal numatytuosius nustatymus kiekvienas pirkėjas gauna juodraštį, kurį galite patikrinti ir išrašyti. Jei pažymite „Išrašyti iš karto“, kiekvienas dokumentas iš karto išrašomas ir gauna kitą jūsų numeracijos serijos numerį.",
+              "Kiekvienas pirkėjas gauna tas pačias eilutes ir sumas. Masinis išrašymas el. laiškų nesiunčia; dokumentus išsiųskite iš sąskaitų sąrašo, kai būsite pasiruošę, o Free plane išrašyti dokumentai įskaičiuojami į mėnesio 10 dokumentų limitą."
+            ]
+          }
+        ]
+      },
+      "aiPrefill": {
+        "name": "DI sąskaitos užpildymas",
+        "title": "Sąskaita iš vieno sakinio su DI",
+        "description": "Parašykite „sąskaita 27604977, 3 valandos konsultacijų po 1500 CZK“, ir DI užpildys pirkėją iš registro, eilutes ir kainas. Jums lieka tik peržiūrėti ir išrašyti.",
+        "lead": "DI paruošia juodraštį ir niekada nieko neišrašo pats. Naudokite Billanta DI, savo raktą arba visiškai jį išjunkite.",
+        "points": [
+          "Sąskaitos užpildymas iš teksto ar balso žinutės",
+          "Čekių ir gautų sąskaitų nuskaitymas iš nuotraukos ar PDF",
+          "Billanta DI su dienos limitu arba jūsų Anthropic raktas be limito",
+          "Jūsų raktas saugomas užšifruotas",
+          "Išjungta = jokie duomenys DI nesiunčiami",
+          "Tas pats užpildymas viešame API"
+        ],
+        "steps": [
+          "Skiltyje Nustatymai → DI pasirinkite DI šaltinį.",
+          "Sąskaitos formoje parašykite, ką norite apmokestinti.",
+          "Peržiūrėkite juodraštį ir išrašykite."
+        ],
+        "faq": [
+          {
+            "q": "Ar DI gali suklysti?",
+            "a": "Taip, todėl rezultatas visada yra juodraštis. Prieš išrašydami patikrinkite duomenis."
+          },
+          {
+            "q": "Kur siunčiami duomenys?",
+            "a": "Tekstas apdoroti siunčiamas Anthropic Claude modeliui. Išjungus DI, niekas nesiunčiama."
+          }
+        ]
+      },
+      "bilingual": {
+        "name": "Dvikalbės sąskaitos",
+        "title": "Dvikalbės sąskaitos užsienio pirkėjams",
+        "description": "PDF sąskaitos antraštės gali būti dviem kalbomis, pvz., „Datum vystavení / Issue date“. Galite rinktis iš 18 kalbų, įskaitant čekų, slovakų, anglų ir vokiečių.",
+        "lead": "Užsienio pirkėjas supranta sąskaitą, o jūsų vietinis buhalteris – taip pat.",
+        "points": [
+          "Antroji antraščių kalba: bet kuri iš 18 dokumentų kalbų",
+          "Visi dokumentų tipai: sąskaita, išankstinė sąskaita, kreditinė sąskaita ir pasiūlymas",
+          "Sąskaitos užsienio valiuta su perskaičiavimu pagal kursą",
+          "Jei sąskaita jau ta kalba, ji lieka vienakalbė"
+        ],
+        "steps": [
+          "Skiltyje Nustatymai → Sąskaitos pasirinkite „Dvikalbis PDF“ ir antrąją kalbą.",
+          "Išrašykite sąskaitą kaip įprastai.",
+          "PDF antraštės bus abiem kalbomis."
+        ],
+        "faq": [
+          {
+            "q": "Ar verčiami ir eilučių tekstai?",
+            "a": "Ne. Dvikalbės yra dokumento antraštės; eilutes rašote taip, kaip jums reikia."
+          },
+          {
+            "q": "Ar el. laiškas su sąskaita taip pat dvikalbis?",
+            "a": "Ne. El. laiškas rašomas pagrindine sąskaitos kalba. Laiškai klientams gali būti bet kuria iš 18 dokumentų kalbų."
+          }
+        ],
+        "details": [
+          {
+            "title": "Kaip derinamos dvi kalbos",
+            "text": [
+              "Kiekviena sąskaita turi pagrindinę kalbą, kurią pasirenkate sąskaitos formos lauke „Kalba“; įmonės numatytoji kalba nurodoma sąskaitų nustatymuose. Įjungus antrąją PDF kalbą, kiekviena PDF antraštė rodo abi versijas, pvz., „Odběratel / Customer“ ar „Datum splatnosti / Due date“. Antraštės, kurios abiem kalbomis vienodos, spausdinamos vieną kartą.",
+              "Galite derinti bet kurias dvi iš 18 dokumentų kalbų: čekų, slovakų, anglų, vokiečių, lenkų, prancūzų, ispanų, italų, olandų, portugalų, vengrų, rumunų, ukrainiečių, bulgarų, slovėnų, kroatų, japonų ir tajų. Jei sąskaitą išrašote tiesiai antrąja kalba, PDF bus tik ta viena kalba, be pasikartojančių antraščių."
+            ]
+          },
+          {
+            "title": "Kas lieka viena kalba",
+            "text": [
+              "Dvikalbės yra tik spausdinamos antraštės. Eilučių aprašymai ir pastabos lieka tiksliai tokie, kokius parašote, todėl užsienio pirkėjui rašykite juos jam suprantama kalba arba abiem. El. laiškas su sąskaita, internetinės sąskaitos puslapis ir ISDOC failas naudoja tik pagrindinę dokumento kalbą.",
+              "Antroji kalba – vienas nustatymas visai įmonei. Atskiros antrosios kalbos kiekvienam pirkėjui nėra; vienai sąskaitai pakeiskite pagrindinę kalbą formoje. Nustatymas yra kiekviename plane, o keisti jį gali savininkai ir administratoriai."
+            ]
+          }
+        ]
+      },
+      "emails": {
+        "name": "El. laiškai ir kintamieji",
+        "title": "Savi el. laiškų tekstai ir kintamieji dokumentuose",
+        "description": "Redaguokite sąskaitų ir priminimų el. laiškus ir įterpkite į juos bei dokumentų pastabas kintamuosius, pvz., '{number}', '{due_date}' ar savo tekstą.",
+        "lead": "Tekstą parašote kartą, o tikri duomenys įrašomi siunčiant.",
+        "points": [
+          "Savas sąskaitos ir priminimo el. laiškų tekstas",
+          "Tuščias laukas naudoja numatytąjį tekstą",
+          "Kintamieji, pvz., {number}, {due_date}, {vs} ar {customer}",
+          "Iki 30 savų kintamųjų el. laiškuose ir pastabose",
+          "Skaitiniai kintamieji savų sąskaitos laukų formulėse"
+        ],
+        "steps": [
+          "Skiltyje Nustatymai → Laiškai klientams redaguokite tekstus.",
+          "Spustelėkite kintamąjį, kad jį įterptumėte žymeklio vietoje.",
+          "Siunčiant kintamieji pakeičiami dokumento duomenimis."
+        ],
+        "faq": [
+          {
+            "q": "Kur rasti kintamųjų sąrašą?",
+            "a": "Skiltyje Nustatymai → Kintamieji, kur galite pridėti ir savų."
+          }
+        ],
+        "details": [
+          {
+            "title": "Ką galite nustatyti",
+            "text": [
+              "Skiltyje Nustatymai → Laiškai klientams nustatote siuntėjo vardą, kurį mato jūsų klientai, atsakymų adresą (pagal numatytuosius nustatymus – jūsų įmonės el. paštas) ir ar norite slaptos kiekvieno laiško kopijos. Tada redaguojate sąskaitos ir priminimo laiškų temą ir tekstą, bendrą parašą ir mygtuko spalvą. Peržiūroje matote rezultatą.",
+              "El. laiškai siunčiami iš Billanta siuntimo adreso su jūsų vardu ir atsakymų adresu, o ne iš jūsų pašto serverio. PDF pridedamas pagal numatytuosius nustatymus; Čekijos ir Slovakijos įmonės gali pridėti ir ISDOC failą bei bet kokius failus, kuriuos sąskaitoje pažymėjote siuntimui. Laiške taip pat rodoma suma, terminas, kintamasis simbolis, mokėjimo QR kodas ir nuoroda į internetinę sąskaitą."
+            ]
+          },
+          {
+            "title": "Kintamieji",
+            "text": [
+              "Įtaisytieji kintamieji: {number}, {amount}, {remaining}, {due_date}, {issue_date}, {vs}, {customer}, {link}, {company}, {iban}, {year} ir {reminder_no}; visas sąrašas – skiltyje Nustatymai → Kintamieji. Galite pridėti iki 30 savų, pvz., sutarties numerį, ir naudoti juos el. laiškų tekstuose, paraše ir pastabose virš bei po eilutėmis. Programai nežinomas kintamasis lieka tekste taip, kaip jį įrašėte."
+            ]
+          },
+          {
+            "title": "Naudinga žinoti",
+            "text": [
+              "El. laiškas rašomas sąskaitos kalba, bet jūsų savas tekstas – viena versija visoms kalboms. Priminimų laiškuose priedų nėra, tik nuoroda į sąskaitą. Programa fiksuoja, ar laiškas pristatytas, ar atmestas, ir praneša, kai pirkėjas atidaro internetinę sąskaitą; laiškų atidarymo ji neseka. El. laiškų nustatymai yra kiekviename plane."
+            ]
+          }
+        ]
+      },
+      "requirements": {
+        "name": "Privalomų rekvizitų patikra",
+        "title": "Privalomų sąskaitos rekvizitų patikra",
+        "description": "Prieš išrašant Billanta įspėja, jei sąskaitoje trūksta įstatymo reikalaujamo rekvizito – įmonės kodo, PVM mokėtojo kodo, adreso. Čekijos ir Slovakijos sąskaitos tikrinamos pagal Čekijos ir Slovakijos PVM ir komercinę teisę, kitų šalių sąskaitos – pagal tos šalies sąskaitų taisykles.",
+        "lead": "Sąskaita be privalomo rekvizito pirkėjui gali būti netinkama. Billanta ją patikrina prieš išsiunčiant ir tiksliai pasako, ką pridėti.",
+        "points": [
+          "Tikrina mokesčių dokumento reikalavimus pagal Čekijos PVM įstatymo 29 str. ir Civilinio kodekso 435 str.",
+          "Slovakijos tiekėjams – pagal Slovakijos PVM įstatymo 74 str. ir Komercinio kodekso 3a str.",
+          "Tiekėjo ir pirkėjo pavadinimas ir adresas, įmonės kodas (IČO), PVM mokėtojo kodas ir įrašas registre",
+          "Atvirkštinio apmokestinimo sąskaitoms reikalauja pirkėjo PVM mokėtojo kodo",
+          "Pažymi sąskaitas be eilučių, eilutes be pavadinimo ar su nuliniu kiekiu",
+          "Užsienio pirkėjams – papildoma e. sąskaitos patikra pagal Peppol BIS 3.0 (EN 16931) taisykles"
+        ],
+        "steps": [
+          "Paruoškite sąskaitos juodraštį kaip įprastai.",
+          "Sąskaitos išsamioje informacijoje išvardyti trūkstami ar neišsamūs rekvizitai, prie kiekvieno – įstatymo straipsnis.",
+          "Užpildykite juos ir išrašykite sąskaitą."
+        ],
+        "faq": [
+          {
+            "q": "Ar patikra blokuoja išrašymą?",
+            "a": "Ne. Ji tik įspėja – atskiria klaidas nuo rekomendacijų, bet sprendžiate jūs."
+          },
+          {
+            "q": "Ar ji pakeičia buhalterį ar mokesčių konsultantą?",
+            "a": "Ne. Ji tikrina formalius dokumento reikalavimus, o ne tai, ar PVM tarifas ar mokesčių režimas tinka būtent jūsų atveju."
+          },
+          {
+            "q": "Kas yra Peppol patikra?",
+            "a": "Sąskaitoms į užsienį ji tikrina, ar UBL e. sąskaita atitinka pagrindines Peppol BIS 3.0 taisykles – pvz., ar pirkėjas turi PVM mokėtojo kodą ir ar užpildytos šalys."
+          }
+        ]
+      },
+      "time": {
+        "name": "Laiko apskaita",
+        "title": "Laiko apskaita ir apmokamų valandų sąskaitos",
+        "description": "Sekite projektų darbą laikmačiu arba įrašykite rankiniu būdu. Billanta vienu paspaudimu paverčia neapmokėtas valandas sąskaitos juodraščiu pagal projekto įkainį.",
+        "lead": "Imate mokestį už valandą? Laikmatis veikia net uždarius naršyklę, o mėnesio pabaigoje pažymite įrašus ir spaudžiate „Išrašyti sąskaitą“.",
+        "points": [
+          "Laikmatis vienu paspaudimu, einantis laikas rodomas ir apžvalgos puslapyje",
+          "Rankiniai įrašai su paprasta trukme: 1:30, 1.5 arba 90m",
+          "Projektai su pirkėju, valandiniu įkainiu, valiuta ir spalva",
+          "Pakeiskite įkainį atskiram įrašui arba registruokite neapmokamą darbą apskaitai",
+          "Sąskaita pagal projektą, dieną ar įrašą – gaunate juodraštį peržiūrai",
+          "Įtraukti į sąskaitą įrašai užrakinami ir susiejami su sąskaita; ištrynus juodraštį jie atlaisvinami"
+        ],
+        "steps": [
+          "Sukurkite projektą su pirkėju ir valandiniu įkainiu.",
+          "Paleiskite laikmatį arba pridėkite darbą rankiniu būdu.",
+          "Pažymėkite neapmokėtus įrašus ir pasirinkite, kaip juos sujungti į sąskaitos eilutes.",
+          "Peržiūrėkite juodraštį ir išrašykite sąskaitą."
+        ],
+        "faq": [
+          {
+            "q": "Ar man reikia projekto?",
+            "a": "Ne. Įrašas gali būti be projekto – tada pirkėją pasirenkate išrašydami sąskaitą."
+          },
+          {
+            "q": "Kaip apskaičiuojamas kiekis sąskaitoje?",
+            "a": "Kaip dirbtos valandos trijų skaitmenų po kablelio tikslumu, mato vienetas „h“; vieneto kaina – projekto ar įrašo įkainis."
+          },
+          {
+            "q": "Ar kolegos mato mano veikiantį laikmatį?",
+            "a": "Kiekvienas komandos narys turi savo laikmatį. Įrašai ir projektai bendri visai įmonei."
+          }
+        ]
+      },
+      "clientPortal": {
+        "name": "Klientų portalas",
+        "title": "Klientų portalas – visi pirkėjo dokumentai vienoje nuorodoje",
+        "description": "Siųskite kiekvienam pirkėjui vieną nuolatinę nuorodą su visomis jo sąskaitomis ir pasiūlymais, kiek liko sumokėti ir kas vėluoja. Be registracijos ir slaptažodžio.",
+        "lead": "Pirkėjams nebereikia rausis senuose laiškuose. Viename puslapyje – visi jų dokumentai, kiekviena sąskaita su mokėjimo QR ir PDF.",
+        "points": [
+          "Viena nuoroda kiekvienam pirkėjui, įjungiama vienu paspaudimu skiltyje Kontaktai",
+          "Likusi mokėti suma pagal valiutą, įskaitant vėluojančią dalį",
+          "Filtrai: visi, mokėtini, apmokėti, pasiūlymai",
+          "Kiekvienas dokumentas atsidaro su mokėjimo QR, PDF ir pasiūlymo priėmimu",
+          "Juodraščiai ir peržiūros laukiantys dokumentai niekada nerodomi",
+          "Nuorodą bet kada atnaujinkite arba išjunkite; senoji nustoja veikti",
+          "Nuoroda automatiškai pridedama prie sąskaitų ir priminimų laiškų, o šablonai gauna kintamąjį {portal_link}"
+        ],
+        "steps": [
+          "Atidarykite pirkėją skiltyje Kontaktai ir įjunkite klientų portalą.",
+          "Nukopijuokite nuorodą arba leiskite ją nunešti kitam sąskaitos laiškui.",
+          "Pirkėjas atidaro apžvalgą ir sumoka QR kodu.",
+          "Mokėjimai priskiriami iš banko išrašo, o portalas atsinaujina iš karto."
+        ],
+        "faq": [
+          {
+            "q": "Ar pirkėjui reikia paskyros?",
+            "a": "Ne. Prieigą suteikia pati nuoroda, todėl siųskite ją tik pirkėjui. Jei ji nutekėtų, sukurkite naują."
+          },
+          {
+            "q": "Ar pirkėjas matys vidines pastabas?",
+            "a": "Ne. Portale rodomi tik išrašyti dokumentai ir jų vieši duomenys, niekada ne vidinės pastabos ar juodraščiai."
+          },
+          {
+            "q": "Ar paieškos sistemos gali rasti portalą?",
+            "a": "Ne. Puslapis pažymėtas noindex, o nuoroda neperduodama Referer antraštėje."
+          }
+        ]
+      },
+      "companies": {
+        "name": "Kelios įmonės",
+        "title": "Kelios įmonės su vienu prisijungimu",
+        "description": "Išrašykite sąskaitas savo įmonei ir individualiai veiklai iš vienos paskyros. Kiekviena įmonė turi savo dokumentus, numeracijos serijas, komandą ir nustatymus – vos vieno paspaudimo atstumu.",
+        "lead": "Vienas prisijungimas, atskira apskaita kiekvienai įmonei.",
+        "points": [
+          "Įmonę pridėkite skiltyje Nustatymai → Mano įmonės",
+          "Įmones perjunkite meniu po savo avataru",
+          "Duomenys, numeracijos serijos, bankas ir atsarginės kopijos lieka atskiri",
+          "Skirtingas vaidmuo kiekvienoje įmonėje, pvz., čia savininkas, ten buhalteris",
+          "Buhalteriai aptarnauja kelis klientus be papildomų paskyrų"
+        ],
+        "steps": [
+          "Atidarykite Nustatymai → Mano įmonės arba avataro meniu pasirinkite „Pridėti įmonę“.",
+          "Įveskite naujos įmonės pavadinimą ir sutikite su sąlygomis.",
+          "Užpildykite įmonės duomenis ir pradėkite išrašinėti sąskaitas."
+        ],
+        "faq": [
+          {
+            "q": "Ar už kiekvieną įmonę mokama atskirai?",
+            "a": "Taip, kiekviena įmonė turi savo planą, ir kiekvienai galite naudoti nemokamą planą. Mokamo plano nemokamas bandymas paprastai siūlomas vieną kartą vienam asmeniui, todėl antra jūsų įmonė dažniausiai pradeda nuo Free."
+          },
+          {
+            "q": "Ar galiu perkelti dokumentus tarp įmonių?",
+            "a": "Ne, dokumentas visada priklauso vienai įmonei. Kiekviena įmonė turi ir savo kontaktų sąrašą."
+          },
+          {
+            "q": "Kiek įmonių galiu turėti?",
+            "a": "Iki 10 kaip savininkas ir dar po 10 su kiekvienu įmonių vietų priedu. Į kitas įmones jus gali pakviesti bet kas per savo komandą."
+          }
+        ],
+        "details": [
+          {
+            "title": "Kaip įmonės atskiriamos",
+            "text": [
+              "Kiekviena įmonė turi savo sąskaitas, kontaktus, išlaidas, numeracijos serijas, banko sąskaitas, nustatymus, komandą ir planą. Atskyrimas užtikrinamas pačioje duomenų bazėje: kol dirbate vienoje įmonėje, programa gali skaityti ir rašyti tik tos įmonės įrašus. Perjungti galima vienu paspaudimu avataro meniu arba skiltyje Nustatymai → Mano įmonės, o programa įsimena, kurią įmonę turėjote atsidarę.",
+              "Jūsų vaidmuo kiekvienoje įmonėje gali skirtis. Galite būti savo individualios veiklos savininkas, administratorius draugo įmonėje ir buhalteris keliems klientams – su vienu el. paštu ir vienu slaptažodžiu."
+            ]
+          },
+          {
+            "title": "Įmonės pridėjimas žingsnis po žingsnio",
+            "text": [
+              "Eikite į Nustatymai → Mano įmonės, skiltyje „Pridėti kitą įmonę“ įrašykite pavadinimą, sutikite su sąlygomis ir spauskite „Sukurti įmonę“. Tampate jos savininku ir patenkate į Įmonės duomenis. Įveskite įmonės kodą, ir programa pavadinimą bei adresą užpildys iš įmonių registro. Tada nustatykite banko sąskaitą ir numeracijos serijas ir išrašykite pirmą sąskaitą.",
+              "Mokesčių šalis pasirenkama sąrankos metu ir gali būti keičiama, kol neišrašyta pirmoji sąskaita."
+            ]
+          },
+          {
+            "title": "Limitai ir atsiskaitymas",
+            "text": [
+              "Galite būti iki 10 įmonių savininkas. Jei reikia daugiau, bet kuriame plane pridėkite dar 10 vietų už 99 CZK per mėnesį. Įmonės, į kurias buvote pakviesti, neįskaičiuojamos. Kiekviena įmonė turi savo planą ir savo sąskaitą; bendros prenumeratos visoms nėra, o dokumentų ar kontaktų perkelti iš vienos įmonės į kitą negalima."
+            ]
+          }
+        ]
+      },
+      "cardPayments": {
+        "name": "Mokėjimai kortele",
+        "title": "Mokėjimai kortele tiesiai iš sąskaitos",
+        "description": "Klientas atidaro sąskaitos nuorodą ir sumoka kortele, Apple Pay ar Google Pay. Sąskaita pažymima kaip apmokėta, o mokėjimų platformos mokestis įrašomas prie mokėjimo.",
+        "lead": "Greitesni mokėjimai, be sąskaitų numerių kopijavimo.",
+        "points": [
+          "Mygtukas „Mokėti kortele“ sąskaitos nuorodoje",
+          "Pinigai keliauja tiesiai į jūsų Stripe paskyrą, Billanta jų niekada nelaiko",
+          "Sąskaita automatiškai pažymima kaip apmokėta",
+          "Stripe mokestis įrašomas prie mokėjimo maržoms ir apskaitai",
+          "Iš dalies apmokėta sąskaita prašo tik likučio",
+          "Banko pavedimo QR kodas lieka šalia mokėjimo kortele"
+        ],
+        "steps": [
+          "Stripe sistemoje sukurkite apribotą Checkout raktą.",
+          "Įklijuokite jį skiltyje Nustatymai → Mokėjimo būdai → Mokėjimai kortele.",
+          "Išsiųskite sąskaitą, o klientas sumoka kortele per nuorodą."
+        ],
+        "faq": [
+          {
+            "q": "Kiek tai kainuoja?",
+            "a": "Billanta papildomai nieko neima. Mokate tik Stripe mokesčius pagal savo Stripe įkainius."
+          },
+          {
+            "q": "Kada sąskaita pažymima kaip apmokėta?",
+            "a": "Kai tik klientas grįžta iš mokėjimo puslapio, o vėliausiai – praėjus dešimčiai minučių po apmokėjimo."
+          },
+          {
+            "q": "Ar Billanta mato kortelės duomenis?",
+            "a": "Ne. Klientas kortelę įveda tik saugiame Stripe puslapyje."
+          }
+        ]
+      },
+      "taxEstimate": {
+        "name": "Mokesčių ir įmokų įvertinimas",
+        "title": "Kiek iš sąskaitos lieka po mokesčių ir įmokų",
+        "description": "Prie kiekvienos sąskaitos rodoma apytikslė grynoji suma po pajamų mokesčio ir socialinio bei sveikatos draudimo įmokų pagal Čekijos savarankiškai dirbančiųjų taisykles. Visiems metams apskaičiuojame mokestį, įmokas ir kitų metų avansus.",
+        "lead": "Sąskaita 20 000 CZK nereiškia 20 000 CZK jūsų sąskaitoje. Billanta parodo, kiek jums lieka.",
+        "points": [
+          "Eilutė „Jums lieka“ kiekvienoje sąskaitoje su apytiksle grynąja suma",
+          "Veikia su 60, 80, 40 ar 30 % fiksuotomis išlaidomis arba be jų",
+          "Sąskaitose užsienio valiuta perskaičiuojama į CZK",
+          "Metinio pajamų mokesčio įvertinimas su mokesčių mokėtojo lengvata",
+          "Socialinio ir sveikatos draudimo įmokos, įskaitant kitų metų avansus",
+          "Įveskite sumokėtus avansus, ir įvertinimas prisitaikys"
+        ],
+        "steps": [
+          "Išrašykite sąskaitą ir iš karto pamatykite, kiek jums lieka.",
+          "Pasirinkite fiksuotų išlaidų normą – Billanta ją įsimena.",
+          "Skiltyje Eksportas atidarykite metinį įvertinimą, sudarytą iš apmokėtų sąskaitų ir išlaidų."
+        ],
+        "faq": [
+          {
+            "q": "Kiek tai tikslu?",
+            "a": "Tai apytikslė gairė pagal Čekijos savarankiškai dirbančiųjų taisykles. Sąskaitoje naudojamas 15 % mokestis ir įmokos nuo tos sumos, be minimalių avansų ar lengvatų. Metinis įvertinimas įskaičiuoja ir mokesčių mokėtojo lengvatą bei minimumus, tačiau nepakeičia mokesčių deklaracijos ar mokesčių konsultanto."
+          },
+          {
+            "q": "Kuo remiasi metinis įvertinimas?",
+            "a": "Pasirinktų metų apmokėtomis sąskaitomis ir užregistruotomis išlaidomis. Išlaidos gali būti fiksuotos arba faktinės."
+          },
+          {
+            "q": "Ar tai yra nemokamame plane?",
+            "a": "Eilutė „Jums lieka“ sąskaitose – taip. Metinis įvertinimas yra mokamuose planuose nuo Start."
+          }
+        ]
+      },
+      "auditLog": {
+        "name": "Pakeitimų istorija",
+        "title": "Pakeitimų istorija: kas, ką ir kodėl pakeitė",
+        "description": "Kiekvienas sąskaitos, kontakto, įmonės nustatymų, banko sąskaitos, komandos nario ar API rakto pakeitimas įrašomas su autoriumi, laiku ir sena reikšme.",
+        "lead": "Kai sąskaitoje kas nors pasikeičia, žinote kas, kada ir kodėl. Net jei tai buvo DI ar per API prijungta sistema.",
+        "points": [
+          "Sąskaitų, kontaktų, įmonės, banko sąskaitų, komandos ir API raktų pakeitimai",
+          "Sena ir nauja kiekvieno pakeitimo reikšmė",
+          "Autorius: komandos narys, DI, API raktas arba sistema",
+          "Išrašytą dokumentą galima taisyti tik nurodžius priežastį",
+          "Visa įmonės istorija vienoje vietoje, skiltyje Veiksmai"
+        ],
+        "steps": [
+          "Dirbkite kaip įprastai – istorija įrašoma pati.",
+          "Taisydami išrašytą dokumentą, nurodykite priežastį.",
+          "Skiltyje Veiksmai matykite, kas įmonėje pasikeitė."
+        ],
+        "faq": [
+          {
+            "q": "Ar istorijos įrašą galima ištrinti ar redaguoti?",
+            "a": "Ne. Istorija – tai įvykių įrašas, todėl programoje jos redaguoti negalima."
+          },
+          {
+            "q": "Ar ją mato mano buhalteris?",
+            "a": "Įmonės nariai ją mato pagal savo teises, todėl pakviestas buhalteris taip pat, jei jo vaidmuo tai leidžia."
+          }
+        ]
+      }
+    },
+    "indexSeoTitle": "Sąskaitų išrašymo funkcijos laisvai samdomiems ir MVĮ",
+    "demo": {
+      "text": "Norite pirmiausia išbandyti be registracijos?",
+      "link": "Išbandyti demo"
+    },
+    "audiences": {
+      "title": "Taip pat skirta",
+      "accountants": "Buhalteriams",
+      "partners": "Partneriams",
+      "coworkings": "Bendradarbystės erdvėms",
+      "schools": "Mokykloms ir mokytojams"
+    },
+    "confidential": {
+      "name": "Konfidencialus režimas",
+      "description": "Šifruokite dokumentų tekstus, priedus, kontaktus ir sumas tiesiai naršyklėje. Serveris gauna tik užšifruotus duomenis ir neturi jiems rakto."
+    }
+  },
+  "twoFactor": {
+    "notice": {
+      "title": "Būtinas dviejų veiksnių autentifikavimas",
+      "body": "Kadangi tai suteikia prieigą prie pinigų ir duomenų, naujus ryšius galima pridėti tik su dviejų veiksnių autentifikavimu. Esami ryšiai toliau veikia.",
+      "cta": "Įjungti 2FA"
+    }
+  },
+  "switchBanner": {
+    "title": "Pereinate iš kitos programos? Perkelkite duomenis per kelias minutes",
+    "text": "Perkelkite kontaktus, išrašytas sąskaitas ir numeracijos seką iš Fakturoid, iDoklad, SuperFaktura ar kitos programos eksporto.",
+    "cta": "Importuoti duomenis",
+    "dismiss": "Slėpti"
+  },
+  "amounts": {
+    "hide": "Slėpti sumas",
+    "show": "Rodyti sumas"
+  },
+  "updateNotice": {
+    "text": "Išleista nauja Billanta versija. Atnaujinkite puslapį, kad viskas veiktų.",
+    "reload": "Atnaujinti"
+  },
+  "stepUp": {
+    "title": "Patvirtinkite, kad tai jūs",
+    "loading": "Įkeliama…",
+    "intro": {
+      "totp": "Prieš saugumo pakeitimus klausiame dar kartą. Įveskite kodą iš autentifikavimo programėlės arba atkūrimo kodą.",
+      "password": "Prieš saugumo pakeitimus klausiame dar kartą. Įveskite paskyros slaptažodį.",
+      "sign_in": "Prieš saugumo pakeitimus klausiame dar kartą. Jūsų paskyra neturi slaptažodžio, todėl užtenka neseniai prisijungti. Jei prisijungėte seniau, prisijunkite iš naujo."
+    },
+    "code": "Programėlės kodas arba atkūrimo kodas",
+    "password": "Slaptažodis",
+    "twoFactorHint": "Su dviejų veiksnių autentifikavimu čia reikėtų kodo iš telefono, o vien slaptažodžio nepakaktų.",
+    "twoFactorLink": "Įjungti dviejų veiksnių autentifikavimą",
+    "note": "Patvirtinimas šioje naršyklėje galioja 5 minutes.",
+    "cancel": "Atšaukti",
+    "confirm": "Patvirtinti",
+    "errors": {
+      "invalid_code": "Kodas netinka. Bandykite dar kartą.",
+      "wrong_current": "Slaptažodis netinka.",
+      "reauth_required": "Prisijunkite dar kartą ir pakartokite pakeitimą.",
+      "too_many_attempts": "Per daug bandymų. Pabandykite po kelių minučių.",
+      "generic": "Patvirtinti nepavyko.",
+      "passkey_failed": "Nepavyko patikrinti prieigos rakto. Bandykite dar kartą arba įveskite kodą ar slaptažodį."
+    },
+    "usePasskey": "Patvirtinti prieigos raktu"
+  },
+  "siteBanner": {
+    "maintenance": "Planuojami priežiūros darbai: {time}. Billanta trumpam gali būti nepasiekiama.",
+    "maintenanceNoTime": "Vyksta planuoti priežiūros darbai. Billanta trumpam gali būti nepasiekiama.",
+    "incident": "Susidūrėme su techninėmis problemomis ir jas taisome.",
+    "newFeature": "Billanta yra naujovių. <link>Pažiūrėkite, kas pasikeitė.</link>",
+    "dismiss": "Uždaryti pranešimą"
+  },
+  "turnstile": {
+    "loadFailed": "Nepavyko įkelti apsaugos nuo robotų. Šiame puslapyje išjunkite turinio blokavimą arba pabandykite kitą tinklą.",
+    "missing": "Patikra, ar nesate robotas, neįvyko. Ją gali blokuoti naršyklės plėtinys – išjunkite jį šiame puslapyje ir bandykite dar kartą.",
+    "expired": "Patikra baigė galioti. Išsiųskite formą dar kartą.",
+    "failed": "Patikra, ar nesate robotas, nepavyko. Bandykite dar kartą.",
+    "pending": "Vis dar tikriname, ar nesate robotas. Palaukite akimirką ir išsiųskite dar kartą.",
+    "required": "Po kelių nesėkmingų bandymų patvirtinkite, kad nesate robotas, ir prisijunkite dar kartą."
+  },
+  "emailVerify": {
+    "title": "Patvirtinkite el. pašto adresą",
+    "body": "Išsiuntėme nuorodą adresu {email}. Paspauskite ją, kad patvirtintumėte, jog adresas jūsų. Tuo tarpu paskyra veikia įprastai.",
+    "resend": "Siųsti nuorodą dar kartą",
+    "sending": "Siunčiama…",
+    "resent": "Nuoroda išsiųsta",
+    "sent": "Naują nuorodą išsiuntėme adresu {email}.",
+    "alreadyVerified": "Jūsų el. pašto adresas jau patvirtintas.",
+    "rateLimited": "Išsiųsta per daug nuorodų. Pabandykite po valandos.",
+    "failed": "Nepavyko išsiųsti nuorodos. Pabandykite vėliau.",
+    "dismiss": "Uždaryti"
+  }
+}
