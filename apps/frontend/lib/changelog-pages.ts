@@ -118,27 +118,3 @@ export function pageLocales(rows: readonly ChangelogRowRef[], layout: ChangelogL
   if (path !== CHANGELOG_PATH && keys.size < MIN_ARCHIVE_SERIES) return [];
   return candidates.filter((l) => rows.some((r) => r.locale === l && keys.has(r.seriesKey)));
 }
-
-export interface ChangelogSitemapPage {
-  path: string;
-  locales: string[];
-  /** Newest edit per language on the page. */
-  lastModified: Record<string, string>;
-}
-
-/** Every changelog page worth nominating, with the languages it is listed in. No per-entry URLs. */
-export function changelogSitemapPages(rows: readonly ChangelogRowRef[], candidates: readonly string[]): ChangelogSitemapPage[] {
-  const layout = changelogLayout(rows);
-  const paths = [...(layout.latest.length ? [CHANGELOG_PATH] : []), ...layout.archives.map(quarterPath)];
-  return paths
-    .map((path) => {
-      const keys = seriesOnPage(layout, path);
-      const locales = pageLocales(rows, layout, path, candidates);
-      const lastModified: Record<string, string> = {};
-      for (const l of locales) {
-        lastModified[l] = rows.filter((r) => r.locale === l && keys.has(r.seriesKey)).reduce((max, r) => (r.updatedAt > max ? r.updatedAt : max), '');
-      }
-      return { path, locales, lastModified };
-    })
-    .filter((p) => p.locales.length > 0);
-}

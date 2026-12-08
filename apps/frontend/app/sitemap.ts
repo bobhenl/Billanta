@@ -9,8 +9,6 @@ import { CALCULATORS, GUIDES, GUIDES_HUB_LOCALES, REMINDERS, TEMPLATES } from '@
 import { RATE_SOURCES, SIMPLIFIED_REGIMES } from '@faktur/cz-compliance';
 import { ratePagePath, regimePagePath } from '@/lib/country-tools';
 import { fetchBlogSitemap } from '@/lib/blog';
-import { fetchChangelogSitemap } from '@/lib/changelog';
-import { CHANGELOG_PATH, changelogSitemapPages } from '@/lib/changelog-pages';
 import { landingCountries } from '@/lib/open-countries';
 import { getAllMunicipalities, isIndexedMunicipality, municipalityLocale } from '@/lib/municipalities';
 import { SITE_URL } from '@/lib/site';
@@ -213,7 +211,7 @@ export default async function sitemap({ id }: { id: number }): Promise<MetadataR
       priority,
       alternates: { languages }
     };
-  }), ...(Number(id) === 0 ? [...countryEntries(), ...(await blogEntries()), ...(await changelogEntries()), ...(await directoryEntries())] : [])];
+  }), ...(Number(id) === 0 ? [...countryEntries(), ...(await blogEntries()), ...(await directoryEntries())] : [])];
 }
 
 /**
@@ -232,30 +230,6 @@ function countryEntries(): MetadataRoute.Sitemap {
     const languages: Record<string, string> = Object.fromEntries(locales.map((l) => [l, `${SITE_URL}/${l}${path}`]));
     languages['x-default'] = `${SITE_URL}/${locales.includes(routing.defaultLocale) ? routing.defaultLocale : locales[0]}${path}`;
     return locales.map((l) => ({ url: `${SITE_URL}/${l}${path}`, changeFrequency: 'monthly' as const, priority: 0.6, alternates: { languages } }));
-  });
-}
-
-/**
- * Changelog pages, from the backend like the blog: /changelog and the
- * archive quarters (lib/changelog-pages.ts), never one URL per entry (those
- * only redirect now). A page is listed in the languages that have an entry
- * of their own on it, the same pageLocales() the page's metadata reads, so
- * no listed URL is noindex and no hreflang points at a fallback copy. The
- * layout is built from every row, as the route builds it.
- */
-async function changelogEntries(): Promise<MetadataRoute.Sitemap> {
-  const pages = changelogSitemapPages(await fetchChangelogSitemap(), INDEXED_LOCALES);
-  return pages.flatMap(({ path, locales, lastModified }) => {
-    const languages: Record<string, string> = Object.fromEntries(locales.map((l) => [l, `${SITE_URL}/${l}${path}`]));
-    languages['x-default'] = `${SITE_URL}/${locales.includes(routing.defaultLocale) ? routing.defaultLocale : locales[0]}${path}`;
-    return locales.map((l) => ({
-      url: `${SITE_URL}/${l}${path}`,
-      lastModified: lastModified[l],
-      // The main page changes with every entry; an archive quarter is done.
-      changeFrequency: path === CHANGELOG_PATH ? ('weekly' as const) : ('yearly' as const),
-      priority: path === CHANGELOG_PATH ? 0.5 : 0.3,
-      alternates: { languages }
-    }));
   });
 }
 

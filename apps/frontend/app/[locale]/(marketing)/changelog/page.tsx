@@ -16,8 +16,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const meta = publicPageMetadata({ locale, path: CHANGELOG_PATH, title: t('seoTitle'), description: t('lead'), locales: locales.length ? locales : [locale] });
   return {
     ...meta,
-    // An empty changelog is a thin page; a language with no entry of its own here only repeats another one.
-    ...(locales.includes(locale) ? {} : { robots: UNINDEXED_LOCALE }),
+    // The changelog is for customers, not for search: short release notes rank
+    // for nothing and only thin out the site. Reachable and followed, never indexed.
+    robots: UNINDEXED_LOCALE,
     alternates: { ...meta.alternates, types: { 'application/rss+xml': `/${locale}/changelog/rss.xml` } }
   };
 }

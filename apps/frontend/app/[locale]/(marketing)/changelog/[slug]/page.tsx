@@ -39,8 +39,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const path = quarterPath(quarter);
   const locales = pageLocales(rows, layout, path, routing.locales);
   const meta = publicPageMetadata({ locale, path, title: t('quarterSeoTitle', { period }), description: t('quarterLead', { period }), locales: locales.length ? locales : [locale] });
-  // No own entry in this language, or fewer than MIN_ARCHIVE_SERIES changes: reachable, not indexed.
-  return locales.includes(locale) ? meta : { ...meta, robots: UNINDEXED_LOCALE };
+  // Never indexed, like /changelog itself (see there).
+  return { ...meta, robots: UNINDEXED_LOCALE };
 }
 
 export default async function ChangelogSegmentPage({ params }: { params: Promise<Params> }) {
