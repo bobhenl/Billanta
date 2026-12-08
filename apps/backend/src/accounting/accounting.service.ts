@@ -44,9 +44,11 @@ export class AccountingService {
       .from(schema.tenants)
       .where(eq(schema.tenants.id, tenantId));
     const [settings] = await db.select().from(schema.ledgerSettings).where(eq(schema.ledgerSettings.tenantId, tenantId));
+    const available = tenant ? accountingAvailable(tenant) : false;
     return {
-      available: tenant ? accountingAvailable(tenant) : false,
-      enabled: Boolean(settings?.enabledAt),
+      available,
+      // Taking a company off ACCOUNTING_PREVIEW closes it again; the switch alone is not enough.
+      enabled: available && Boolean(settings?.enabledAt),
       enabledAt: settings?.enabledAt ?? null,
       lockedThrough: settings?.lockedThrough ?? null,
     };
@@ -56,6 +58,11 @@ export class AccountingService {
   async requireEnabled(db: TenantDb, tenantId: string) {
     const [settings] = await db.select().from(schema.ledgerSettings).where(eq(schema.ledgerSettings.tenantId, tenantId));
     if (!settings?.enabledAt) throw new NotFoundException("accounting_disabled");
+    const [tenant] = await db
+      .select({ id: schema.tenants.id, country: schema.tenants.country, homeCurrency: schema.tenants.homeCurrency })
+      .from(schema.tenants)
+      .where(eq(schema.tenants.id, tenantId));
+    if (!tenant || !accountingAvailable(tenant)) throw new NotFoundException("accounting_disabled");
     return settings;
   }
 
