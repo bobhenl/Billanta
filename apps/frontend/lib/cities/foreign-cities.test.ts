@@ -5,7 +5,7 @@ import { before, describe, it } from 'node:test';
 // LOCALES is fixed when i18n/locales.ts loads, so the switches are set first
 // and the modules imported after: German on, French off.
 process.env.NEXT_PUBLIC_EXTRA_LOCALES = 'de';
-process.env.EXTRA_COUNTRIES = 'DE,AT,CH,US,CA,GB,JP';
+process.env.EXTRA_COUNTRIES = 'DE,AT,CH,US,CA,GB,JP,NZ';
 process.env.NEXT_PUBLIC_SITE_URL = 'https://example.test';
 
 type Mod = typeof import('./foreign-cities');
@@ -16,7 +16,7 @@ before(async () => {
   data = await import('./foreign-cities.data');
 });
 
-const OPEN = ['DE', 'AT', 'CH', 'US', 'CA', 'GB', 'JP'];
+const OPEN = ['DE', 'AT', 'CH', 'US', 'CA', 'GB', 'JP', 'NZ'];
 const DAY = '2026-12-08';
 const city = (cc: string, slug: string) => {
   const c = m.getForeignCity(cc, slug);
@@ -86,6 +86,9 @@ describe('route predicate and sitemap', () => {
   it('serves nothing for an open country without a module, or a city whose language is off', () => {
     const tokyo = data.FOREIGN_CITIES.find((c) => c.cc === 'JP')!;
     assert.equal(m.isServedForeignCity(tokyo, OPEN), false);
+    // New Zealand is open and its language (English) is on; only the missing module keeps Auckland out.
+    assert.equal(m.cityLocale(city('NZ', 'auckland')), 'en');
+    assert.equal(m.isServedForeignCity(city('NZ', 'auckland'), OPEN), false);
     // Geneva is French; French is switched off in this run, Zürich (German) is not.
     assert.equal(m.cityLocale(city('CH', 'geneve')), 'fr');
     assert.equal(m.isServedForeignCity(city('CH', 'geneve'), OPEN), false);
